@@ -1,0 +1,8 @@
+{
+  "name": "next-deimos",
+  "version": "1.0.0",
+  "main": "index.js",
+  "repository": "git@github.com:headout/next-deimos.git",
+  "author": "Aakash Goel <aakash.lpin@gmail.com>",
+  "license": "MIT"
+}
