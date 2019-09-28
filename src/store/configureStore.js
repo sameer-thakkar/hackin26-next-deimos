@@ -1,8 +1,9 @@
 import thunkMiddleware from 'redux-thunk';
 import { applyMiddleware, compose, createStore } from 'redux';
+import {Map} from 'immutable';
 import rootReducer from '../reducers/reducers';
 
-const configureStore = (initialState = {}) => {
+const configureStore = (initialState = new Map) => {
     /*
      Instead of window.devToolsExtension (which was planned to be deprecated in
      favour of window.__REDUX_DEVTOOLS_EXTENSION__),

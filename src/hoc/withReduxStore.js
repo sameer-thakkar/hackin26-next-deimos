@@ -1,5 +1,6 @@
 import React from 'react'
 import configureStore from '../store/configureStore'
+import {fromJS} from "immutable";
 
 const isServer = typeof window === 'undefined';
 const __NEXT_REDUX_STORE__ = '__NEXT_REDUX_STORE__';
@@ -17,13 +18,12 @@ const getOrCreateStore = (initialState) => {
     return window[__NEXT_REDUX_STORE__]
 };
 
-const App = () => {
-    return class AppWithRedux extends React.Component {
+export default App => {
+     return class AppWithRedux extends React.Component {
         static async getInitialProps (appContext) {
             // Get or Create the store with `undefined` as initialState
             // This allows you to set a custom default initialState
             const reduxStore = getOrCreateStore();
-
             // Provide the store to getInitialProps of pages
             appContext.ctx.reduxStore = reduxStore;
 
@@ -40,7 +40,7 @@ const App = () => {
 
         constructor (props) {
             super(props);
-            this.reduxStore = getOrCreateStore(props.initialReduxState);
+            this.reduxStore = getOrCreateStore(fromJS(props.initialReduxState));
         }
 
         render () {
@@ -49,4 +49,3 @@ const App = () => {
     }
 };
 
-export default App;

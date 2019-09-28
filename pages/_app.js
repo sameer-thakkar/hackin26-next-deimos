@@ -1,17 +1,18 @@
-import BaseApp from 'next/app'
 import React from 'react'
-import withReduxStore from '../src/hoc/withReduxStore'
+import App from 'next/app'
 import { Provider } from 'react-redux'
+import withReduxStore from '../src/hoc/withReduxStore'
 
-class App extends BaseApp {
+class AppElements extends App {
     render () {
         const { Component, pageProps, store } = this.props;
         return (
             <Provider store={store}>
                 <Component {...pageProps} />
             </Provider>
+
         )
     }
 }
 
-export default withReduxStore(App)
+export default withReduxStore(AppElements)

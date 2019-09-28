@@ -11,6 +11,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "immutable": "^4.0.0-rc.12",
     "next": "^9.0.6",
     "react": "^16.9.0",
     "react-dom": "^16.9.0",
