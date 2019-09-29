@@ -1,10 +1,9 @@
 /* eslint-disable max-len */
 import StateUtils from '../utils/stateUtils';
-import { decrementAPICount } from '../actions/apiCount';
 import fetch from '../utils/fetchWrapper';
 import LogUtils from '../utils/logUtils';
 import UrlUtils from '../utils/urlUtils';
-import { notify } from '../utils/notify';
+// import { notify } from '../utils/notify';
 import { receiveProductList, requestProductList } from '../actions/product';
 
 export const fetchProductList = ({
@@ -45,7 +44,6 @@ export const fetchProductList = ({
 		})
 		.catch(err => {
 			LogUtils.error(err);
-			dispatch(decrementAPICount());
-			notify.showNetworkError(err);
+			// notify.showNetworkError(err);
 		});
 };

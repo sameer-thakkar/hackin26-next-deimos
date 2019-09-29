@@ -2,7 +2,7 @@ import { List } from 'immutable';
 import fetch from '../utils/fetchWrapper';
 import LogUtils from '../utils/logUtils';
 import UrlUtils from '../utils/urlUtils';
-import { notify } from '../utils/notify';
+// import { notify } from '../utils/notify';
 import StateUtils from '../utils/stateUtils';
 import { receiveLanguages, requestLanguages } from '../actions/language';
 
@@ -21,6 +21,6 @@ export const fetchLanguages = () => (dispatch, getState) => {
 		})
 		.catch(err => {
 			LogUtils.error(err);
-			notify.showNetworkError(err);
+			// notify.showNetworkError(err);
 		});
 };

@@ -1,20 +1,20 @@
-import { browserHistory } from 'react-router';
-import queryParser from 'query-string';
+// import { browserHistory } from 'react-router';
+// import queryParser from 'query-string';
 import { Map } from 'immutable';
-import { ProfileType } from 'Models/user';
+//import { ProfileType } from 'Models/user';
 import EnvUtils from './envUtils';
-import StateUtils from './stateUtils';
-import StringUtils from './stringUtils';
-import { validateDate, validateTime } from './validationUtils';
-import Gen from './gen';
-import DateUtils from './dateUtils';
+//import StateUtils from './stateUtils';
+// import StringUtils from './stringUtils';
+// import { validateDate, validateTime } from './validationUtils';
+// import Gen from './gen';
+// import DateUtils from './dateUtils';
 import {
 	FILTER_KEYS,
 	FLEXIBLE_START_TIME,
 	PAX_QUERY_PREFIX,
 	PRODUCT_BOOKING_STAGE,
-} from 'Constants/constants';
-import { hasValidPax } from './bookingFlowUtils';
+} from '../constants/constants';
+// import { hasValidPax } from './bookingFlowUtils';
 
 class UrlUtils {
 	static getWebPathString(str) {
@@ -39,10 +39,7 @@ class UrlUtils {
 	}
 
 	static getApiCDNBaseUrl({ state = new Map() }) {
-		if (StateUtils.getUserProfileType(state) === ProfileType.AFFILIATE) {
-			return UrlUtils.getApiBaseUrl();
-		}
-		return process.env.API_CDN_BASE_URL;
+		return 'https://api.test-headout.com';
 	}
 
 	/**
