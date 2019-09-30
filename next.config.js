@@ -1,6 +1,7 @@
 const path = require('path');
+const withImages = require('next-images');
 
-module.exports = {
+module.exports = withImages({
     webpack (config, options) {
         config.resolve.alias['Components'] = path.join(__dirname, 'src/components');
         config.resolve.alias['Containers'] = path.join(__dirname, 'src/containers');
@@ -12,4 +13,4 @@ module.exports = {
         config.resolve.alias['Models'] = path.join(__dirname, 'src/models');
         return config;
     }
-};
+});

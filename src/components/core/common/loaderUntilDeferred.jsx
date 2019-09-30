@@ -19,7 +19,7 @@ const loaderUntilDeferred = (Comp, LoaderComp) => {
 			this.mounted = true;
 			if (EnvUtils.isServer() || IS_FIRST_RENDER) this.showComp();
 			if (IS_FIRST_RENDER) IS_FIRST_RENDER = false;
-			this.doNextFrame(() => this.doNextFrame(this.showComp));
+			// this.doNextFrame(() => this.doNextFrame(this.showComp));
 		}
 
 		componentWillUnmount() {

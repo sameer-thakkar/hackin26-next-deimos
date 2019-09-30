@@ -236,7 +236,7 @@ const mapStateToProps = (state, ownProps) => {
 	return {
 		productCard,
 		city,
-		paramLang: ownProps.params.lang,
+		paramLang: ownProps.lang,
 	};
 };
 

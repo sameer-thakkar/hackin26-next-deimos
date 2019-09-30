@@ -212,6 +212,7 @@ class BookButtonCardClass extends React.PureComponent {
 								: null}
 							<ContentBookButton
 								openDateCalendar={this.onClickGetTickets}
+								id={id}
 							/>
 						</div>
 						{isInventoryAvailable &&
@@ -243,7 +244,7 @@ class BookButtonCardClass extends React.PureComponent {
 	}
 }
 const mapStateToProps = (state, ownProps) => ({
-	booking: StateUtils.getBooking(state, ownProps.params.id),
+	booking: StateUtils.getBooking(state, ownProps.id),
 	user: StateUtils.getUser(state),
 	host: StateUtils.getHost(state),
 });

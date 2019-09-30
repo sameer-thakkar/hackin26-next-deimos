@@ -60,9 +60,9 @@ class ContentBookButton extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => ({
-	product: StateUtils.getProduct(state, ownProps.params.id),
-	pricing: StateUtils.getPricing(state, ownProps.params.id),
-	booking: StateUtils.getBooking(state, ownProps.params.id),
+	product: StateUtils.getProduct(state, ownProps.id),
+	pricing: StateUtils.getPricing(state, ownProps.id),
+	booking: StateUtils.getBooking(state, ownProps.id),
 	location: ownProps.location,
 });
 

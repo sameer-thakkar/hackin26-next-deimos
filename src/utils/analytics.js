@@ -53,9 +53,9 @@ class Analytics {
 		if (EnvUtils.isServer()) return;
 		// Sending data to GTM
 		const allProps = { event: eventName, ...labelProps };
-		window.dataLayer.push(allProps);
+		// window.dataLayer.push(allProps);
 		// VERO Event
-		Vero.trackEvent(eventName, { ...labelProps });
+		// Vero.trackEvent(eventName, { ...labelProps });
 	}
 
 	/**

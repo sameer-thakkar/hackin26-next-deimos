@@ -40,7 +40,7 @@ export default class ReviewSection extends React.PureComponent {
 		this.props.userReviews.slice(0, showCount);
 
 	render() {
-		const { product, collapsed, userReviews, params } = this.props;
+		const { product, collapsed, userReviews, lang } = this.props;
 
 		if (!product || !userReviews) {
 			return null;
@@ -84,7 +84,7 @@ export default class ReviewSection extends React.PureComponent {
 			this.props.totalReviews || this.props.userReviews.size;
 		const reviewsPageUrl = ProductUtils.getReviewsPageUrl({
 			product,
-			paramLang: params.lang,
+			paramLang: lang,
 		});
 		return (
 			<div className='reviews-section'>

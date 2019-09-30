@@ -19,6 +19,7 @@
         },
         "extensions": [".js", ".jsx", ".tsx", ".ts"]
       }
-    ]
+    ],
+    ["extensible-destructuring", {"mode": "optout", "impl": "immutable"}]
   ]
 }

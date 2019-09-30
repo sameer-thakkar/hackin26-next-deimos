@@ -21,7 +21,7 @@ export default class ProductOverview extends React.PureComponent {
 		const { displayName, cityFeedLink } = this.getCity();
 
 		const { categoriesFromRoot } = this.props.product;
-		const { lang } = this.props.params;
+		const { lang } = this.props;
 		const langPrefix = lang ? `/${lang}` : '';
 
 		const linkTexts = [displayName].concat(

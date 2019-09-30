@@ -27,6 +27,7 @@ class ProductCardList extends React.PureComponent {
 			elementsToShow,
 			className,
 			showCityName,
+			lang
 		} = this.props;
 		const cardClassName = productIds.size
 			? 'product-card-v2'
@@ -41,6 +42,7 @@ class ProductCardList extends React.PureComponent {
 				const renderImage = renderImagesInServer && index < 4;
 				return (
 					<ProductCard
+						lang={lang}
 						{...props}
 						key={productId}
 						renderImageInServer={renderImage}
