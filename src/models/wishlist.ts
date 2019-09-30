@@ -31,7 +31,7 @@ export class WishlistForModal extends Record({
 	targetProductId: null,
 }) {
 	public open: boolean;
-	public targetProductId?: number;
+	public targetProductId: number;
 
 	constructor(props) {
 		super(props);

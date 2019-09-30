@@ -39,22 +39,22 @@ class BookingResponse extends Record(
 	public inventoryLocalDate: string;
 	public inventoryLocalTime: string;
 	public freeTourInfo: FreeTourInfo;
-	public microauthDetails?: MicroauthDetails;
+	public microauthDetails: MicroauthDetails;
 	public paymentTransactionId: number;
-	public priceCouponDiscount?: number;
+	public priceCouponDiscount: number;
 	public pricePayable: number;
-	public pricePayableClientCurrencyAmount?: number;
-	public pricePayableClientCurrencyCode?: string;
-	public pricePayableClientCurrencySymbol?: string;
+	public pricePayableClientCurrencyAmount: number;
+	public pricePayableClientCurrencyCode: string;
+	public pricePayableClientCurrencySymbol: string;
 	public pricePayableUsd: number;
 	public pricePayableCurrencyCode: string;
 	public secureId: string;
 	public securePaymentVerificationInfo: SecurePaymentVerification;
 	public status: string;
-	public seatmapInfo?: List<SeatmapInfo>;
-	public totalCashback?: number;
-	public totalExtraCharges?: number;
-	public transactionAmount?: number;
+	public seatmapInfo: List<SeatmapInfo>;
+	public totalCashback: number;
+	public totalExtraCharges: number;
+	public transactionAmount: number;
 }
 
 export default BookingResponse;

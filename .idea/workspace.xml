@@ -2,36 +2,35 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="b270318b-9b89-4967-bdb1-d3997a92a50c" name="Default Changelist" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/_app.js" beforeDir="false" afterPath="$PROJECT_DIR$/pages/_app.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/about.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/pages/about.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/pages/index.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/actions/actions.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/actions/actions.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/actions/city.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/actions/city.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/actions/currency.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/actions/currency.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/actions/language.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/actions/language.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/actions/product.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/actions/product.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/constants/constants.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/constants/constants.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/hoc/withReduxStore.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/hoc/withReduxStore.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/AMBooking/bookingDetails.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/AMBooking/bookingDetails.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/AMBooking/peopleProfile.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/AMBooking/peopleProfile.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/Arrow.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/Arrow.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/banner.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/banner.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/booking.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/booking.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/bookingRequest.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/bookingRequest.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/bookingResponse.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/bookingResponse.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/breakup.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/breakup.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/models/category.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/category.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/collectionSearchResult.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/collectionSearchResult.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/image.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/image.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/inventory.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/inventory.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/listingPrice.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/listingPrice.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/location.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/location.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/orderDetails.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/orderDetails.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/orderStatus.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/orderStatus.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/paymentCard.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/paymentCard.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/priceProfile.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/priceProfile.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/pricing.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/pricing.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/product.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/product.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/productCard.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/productCard.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/productSearchResult.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/productSearchResult.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/referral.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/referral.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/review.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/review.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/superCategory.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/superCategory.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/tour.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/tour.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/models/user.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/user.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/reducers/category.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/reducers/category.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/reducers/city.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/reducers/city.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/reducers/currency.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/reducers/currency.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/reducers/language.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/reducers/language.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/reducers/reducers.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/reducers/reducers.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/store/configureStore.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/store/configureStore.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/thunks/category.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/thunks/category.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/thunks/city.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/thunks/city.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/thunks/currency.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/thunks/currency.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/thunks/language.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/thunks/language.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/thunks/productList.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/thunks/productList.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/utils/fetchWrapper.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/utils/fetchWrapper.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/utils/stateUtils.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/utils/stateUtils.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/utils/urlUtils.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/utils/urlUtils.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/yarn.lock" beforeDir="false" afterPath="$PROJECT_DIR$/yarn.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/userField.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/userField.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/wishlist.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/wishlist.ts" afterDir="false" />
     </list>
     <ignored path="$PROJECT_DIR$/.tmp/" />
     <ignored path="$PROJECT_DIR$/temp/" />
@@ -45,6 +44,17 @@
   <component name="FileEditorManager">
     <leaf>
       <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/src/models/microauth/microauthCreation.ts">
+          <provider selected="true" editor-type-id="text-editor">
+            <state>
+              <folding>
+                <element signature="e#0#35#0" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/src/models/AMBooking/booking.ts">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="260">
@@ -56,44 +66,19 @@
           </provider>
         </entry>
       </file>
-      <file pinned="false" current-in-tab="true">
-        <entry file="file://$PROJECT_DIR$/src/models/AMBooking/bookingDetails.ts">
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/src/models/booking.ts">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="180">
-              <caret line="11" column="20" lean-forward="true" selection-start-line="11" selection-start-column="20" selection-end-line="11" selection-end-column="20" />
+            <state relative-caret-position="197">
+              <caret line="49" column="36" selection-start-line="49" selection-start-column="36" selection-end-line="49" selection-end-column="36" />
             </state>
           </provider>
         </entry>
       </file>
       <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/tsconfig.json">
+        <entry file="file://$PROJECT_DIR$/src/models/orderStatus.ts">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="720">
-              <caret line="36" column="8" selection-start-line="36" selection-start-column="8" selection-end-line="36" selection-end-column="8" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/models/AMBooking/bookable.ts">
-          <provider selected="true" editor-type-id="text-editor" />
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/models/AMBooking/groupProfile.ts">
-          <provider selected="true" editor-type-id="text-editor" />
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/models/AMBooking/paymentDetails.ts">
-          <provider selected="true" editor-type-id="text-editor" />
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/models/AMBooking/peopleProfile.ts">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="360">
-              <caret line="18" selection-start-line="18" selection-end-line="18" />
+            <state>
               <folding>
                 <element signature="e#0#41#0" expanded="true" />
               </folding>
@@ -102,28 +87,65 @@
         </entry>
       </file>
       <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/next.config.js">
+        <entry file="file://$PROJECT_DIR$/src/models/orderDetails.ts">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="300">
-              <caret line="15" selection-start-line="15" selection-end-line="15" />
+            <state relative-caret-position="-1263">
+              <caret line="10" column="21" selection-start-line="10" selection-start-column="21" selection-end-line="10" selection-end-column="21" />
+              <folding>
+                <element signature="e#0#35#0" expanded="true" />
+              </folding>
             </state>
           </provider>
         </entry>
       </file>
       <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/package.json">
+        <entry file="file://$PROJECT_DIR$/src/models/paymentCard.ts">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="357">
-              <caret line="80" selection-start-line="80" selection-end-line="80" />
+            <state relative-caret-position="155">
+              <caret line="17" column="3" selection-start-line="17" selection-start-column="3" selection-end-line="17" selection-end-column="3" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/src/models/product.ts">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="184">
+              <caret line="107" column="28" lean-forward="true" selection-start-line="107" selection-start-column="28" selection-end-line="107" selection-end-column="28" />
+              <folding>
+                <element signature="e#0#41#0" expanded="true" />
+              </folding>
             </state>
           </provider>
         </entry>
       </file>
       <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/src/models/booking.ts">
+        <entry file="file://$PROJECT_DIR$/src/models/store/pricing.ts">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="520">
-              <caret line="31" column="5" selection-start-line="31" selection-start-column="5" selection-end-line="31" selection-end-column="5" />
+            <state>
+              <folding>
+                <element signature="e#0#40#0" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/src/models/store/city.ts">
+          <provider selected="true" editor-type-id="text-editor">
+            <state>
+              <folding>
+                <element signature="e#0#40#0" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/src/models/Arrow.ts">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="160">
+              <caret line="8" column="14" selection-start-line="8" selection-start-column="14" selection-end-line="8" selection-end-column="14" />
             </state>
           </provider>
         </entry>
@@ -158,6 +180,7 @@
       <find>window.</find>
       <find>deferUtils</find>
       <find>usingHeadoutWalletPay</find>
+      <find>?:</find>
     </findStrings>
     <replaceStrings>
       <replace />
@@ -166,6 +189,7 @@
       <replace>// notify.</replace>
       <replace>// import { notify } from '../utils/notify';</replace>
       <replace>../models/</replace>
+      <replace>:</replace>
     </replaceStrings>
   </component>
   <component name="Git.Settings">
@@ -191,7 +215,6 @@
         <option value="$PROJECT_DIR$/src/constants/constants.js" />
         <option value="$PROJECT_DIR$/src/thunks/productList.js" />
         <option value="$PROJECT_DIR$/src/thunks/currency.js" />
-        <option value="$PROJECT_DIR$/src/models/user.ts" />
         <option value="$PROJECT_DIR$/src/thunks/category.js" />
         <option value="$PROJECT_DIR$/src/utils/stateUtils.js" />
         <option value="$PROJECT_DIR$/src/reducers/city.js" />
@@ -213,6 +236,18 @@
         <option value="$PROJECT_DIR$/src/models/AMBooking/booking.ts" />
         <option value="$PROJECT_DIR$/package.json" />
         <option value="$PROJECT_DIR$/src/models/AMBooking/bookingDetails.ts" />
+        <option value="$PROJECT_DIR$/src/models/AMBooking/peopleProfile.ts" />
+        <option value="$PROJECT_DIR$/src/models/review.ts" />
+        <option value="$PROJECT_DIR$/src/models/banner.ts" />
+        <option value="$PROJECT_DIR$/src/models/wishlist.ts" />
+        <option value="$PROJECT_DIR$/src/models/bookingRequest.ts" />
+        <option value="$PROJECT_DIR$/src/models/user.ts" />
+        <option value="$PROJECT_DIR$/src/models/userField.ts" />
+        <option value="$PROJECT_DIR$/src/models/Arrow.ts" />
+        <option value="$PROJECT_DIR$/src/models/booking.ts" />
+        <option value="$PROJECT_DIR$/src/models/orderDetails.ts" />
+        <option value="$PROJECT_DIR$/src/models/paymentCard.ts" />
+        <option value="$PROJECT_DIR$/src/models/product.ts" />
       </list>
     </option>
   </component>
@@ -242,13 +277,6 @@
               <item name="next-deimos" type="462c0819:PsiDirectoryNode" />
               <item name="src" type="462c0819:PsiDirectoryNode" />
               <item name="models" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="next-deimos" type="b2602c69:ProjectViewProjectNode" />
-              <item name="next-deimos" type="462c0819:PsiDirectoryNode" />
-              <item name="src" type="462c0819:PsiDirectoryNode" />
-              <item name="models" type="462c0819:PsiDirectoryNode" />
-              <item name="AMBooking" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
               <item name="next-deimos" type="b2602c69:ProjectViewProjectNode" />
@@ -306,13 +334,13 @@
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="37342000" />
+    <option name="totallyTimeSpent" value="38188000" />
   </component>
   <component name="ToolWindowManager">
     <frame x="0" y="0" width="1680" height="1050" extended-state="0" />
     <editor active="true" />
     <layout>
-      <window_info content_ui="combo" id="Project" order="0" visible="true" weight="0.24954791" />
+      <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.24954791" />
       <window_info id="Structure" order="1" side_tool="true" weight="0.25" />
       <window_info id="npm" order="2" side_tool="true" />
       <window_info id="Favorites" order="3" side_tool="true" />
@@ -326,7 +354,7 @@
       <window_info anchor="bottom" id="Docker" order="7" show_stripe_button="false" />
       <window_info anchor="bottom" id="Version Control" order="8" weight="0.3291536" />
       <window_info anchor="bottom" id="TypeScript" order="9" weight="0.3291536" />
-      <window_info active="true" anchor="bottom" id="Terminal" order="10" visible="true" weight="0.4754441" />
+      <window_info anchor="bottom" id="Terminal" order="10" visible="true" weight="0.4754441" />
       <window_info anchor="bottom" id="Event Log" order="11" side_tool="true" />
       <window_info anchor="right" id="Commander" internal_type="SLIDING" order="0" type="SLIDING" weight="0.4" />
       <window_info anchor="right" id="Ant Build" order="1" weight="0.25" />
@@ -337,133 +365,6 @@
     <option name="version" value="1" />
   </component>
   <component name="editorHistoryManager">
-    <entry file="file://$PROJECT_DIR$/src/models/user.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="240">
-          <caret line="12" column="31" selection-start-line="12" selection-start-column="31" selection-end-line="12" selection-end-column="31" />
-          <folding>
-            <element signature="e#0#35#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/utils/logUtils.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="180">
-          <caret line="9" column="36" selection-start-line="9" selection-start-column="36" selection-end-line="9" selection-end-column="36" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/utils/fetchUtils.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state>
-          <folding>
-            <element signature="n#!!doc" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/utils/resolveResponse.js">
-      <provider selected="true" editor-type-id="text-editor" />
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/utils/fetchWrapper.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state>
-          <caret column="8" selection-start-column="8" selection-end-column="24" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/utils/envUtils.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="338">
-          <caret line="19" column="31" selection-start-line="19" selection-start-column="31" selection-end-line="19" selection-end-column="31" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/reducers/city.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="362">
-          <caret line="43" column="29" selection-start-line="43" selection-start-column="29" selection-end-line="43" selection-end-column="29" />
-          <folding>
-            <element signature="e#0#58#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/reducers/language.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="160">
-          <caret line="10" column="6" selection-start-line="10" selection-start-column="6" selection-end-line="10" selection-end-column="6" />
-          <folding>
-            <element signature="e#0#32#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/thunks/category.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="312">
-          <caret line="17" column="26" selection-start-line="17" selection-start-column="26" selection-end-line="17" selection-end-column="26" />
-          <folding>
-            <element signature="e#0#35#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/thunks/currency.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="460">
-          <caret line="24" column="32" selection-start-line="24" selection-start-column="32" selection-end-line="24" selection-end-column="32" />
-          <folding>
-            <element signature="e#0#33#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/thunks/city.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="420">
-          <caret line="24" selection-start-line="24" selection-end-line="24" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/utils/stateUtils.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="7280">
-          <caret line="364" column="16" selection-start-line="364" selection-start-column="16" selection-end-line="364" selection-end-column="16" />
-          <folding>
-            <element signature="e#0#38#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/pages/about.jsx">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="60">
-          <caret line="3" selection-start-line="3" selection-end-line="3" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/store/configureStore.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="280">
-          <caret line="31" selection-start-line="31" selection-end-line="31" />
-          <folding>
-            <element signature="e#0#42#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/hoc/withReduxStore.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="100">
-          <caret line="5" column="52" selection-start-line="5" selection-start-column="52" selection-end-line="5" selection-end-column="52" />
-          <folding>
-            <element signature="e#0#25#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/pages/_app.js">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="280">
@@ -574,9 +475,6 @@
     <entry file="file://$PROJECT_DIR$/src/models/availability.ts">
       <provider selected="true" editor-type-id="text-editor" />
     </entry>
-    <entry file="file://$PROJECT_DIR$/src/models/Arrow.ts">
-      <provider selected="true" editor-type-id="text-editor" />
-    </entry>
     <entry file="file://$PROJECT_DIR$/next-env.d.ts">
       <provider selected="true" editor-type-id="text-editor">
         <state>
@@ -641,32 +539,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/src/models/booking.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="520">
-          <caret line="31" column="5" selection-start-line="31" selection-start-column="5" selection-end-line="31" selection-end-column="5" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/models/AMBooking/bookable.ts">
-      <provider selected="true" editor-type-id="text-editor" />
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/models/AMBooking/groupProfile.ts">
-      <provider selected="true" editor-type-id="text-editor" />
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/models/AMBooking/paymentDetails.ts">
-      <provider selected="true" editor-type-id="text-editor" />
-    </entry>
-    <entry file="file://$PROJECT_DIR$/src/models/AMBooking/peopleProfile.ts">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="360">
-          <caret line="18" selection-start-line="18" selection-end-line="18" />
-          <folding>
-            <element signature="e#0#41#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/next.config.js">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="300">
@@ -688,6 +560,120 @@
         </state>
       </provider>
     </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/AMBooking/bookable.ts">
+      <provider selected="true" editor-type-id="text-editor" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/AMBooking/bookingDetails.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="280">
+          <caret line="16" column="24" selection-start-line="16" selection-start-column="24" selection-end-line="16" selection-end-column="24" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/AMBooking/groupProfile.ts">
+      <provider selected="true" editor-type-id="text-editor" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/AMBooking/paymentDetails.ts">
+      <provider selected="true" editor-type-id="text-editor" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/AMBooking/peopleProfile.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="240">
+          <caret line="12" column="15" selection-start-line="12" selection-start-column="15" selection-end-line="12" selection-end-column="15" />
+          <folding>
+            <element signature="e#0#41#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/AMBooking/personProfile.ts">
+      <provider selected="true" editor-type-id="text-editor" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/microauth/microauth.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state>
+          <folding>
+            <element signature="e#0#35#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/microauth/microauthDetails.ts">
+      <provider selected="true" editor-type-id="text-editor" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/microauth/microauthResponse.ts">
+      <provider selected="true" editor-type-id="text-editor" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/store/ticket.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state>
+          <folding>
+            <element signature="e#0#40#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/store/superCategory.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state>
+          <folding>
+            <element signature="e#0#40#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/store/referral.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state>
+          <folding>
+            <element signature="e#0#40#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/store/product.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state>
+          <folding>
+            <element signature="e#0#40#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/store/pricing.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state>
+          <folding>
+            <element signature="e#0#40#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/store/city.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state>
+          <folding>
+            <element signature="e#0#40#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/Arrow.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="160">
+          <caret line="8" column="14" selection-start-line="8" selection-start-column="14" selection-end-line="8" selection-end-column="14" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/microauth/microauthCreation.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state>
+          <folding>
+            <element signature="e#0#35#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
     <entry file="file://$PROJECT_DIR$/src/models/AMBooking/booking.ts">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="260">
@@ -698,10 +684,46 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/src/models/AMBooking/bookingDetails.ts">
+    <entry file="file://$PROJECT_DIR$/src/models/booking.ts">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="180">
-          <caret line="11" column="20" lean-forward="true" selection-start-line="11" selection-start-column="20" selection-end-line="11" selection-end-column="20" />
+        <state relative-caret-position="197">
+          <caret line="49" column="36" selection-start-line="49" selection-start-column="36" selection-end-line="49" selection-end-column="36" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/orderStatus.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state>
+          <folding>
+            <element signature="e#0#41#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/orderDetails.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="-1263">
+          <caret line="10" column="21" selection-start-line="10" selection-start-column="21" selection-end-line="10" selection-end-column="21" />
+          <folding>
+            <element signature="e#0#35#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/paymentCard.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="155">
+          <caret line="17" column="3" selection-start-line="17" selection-start-column="3" selection-end-line="17" selection-end-column="3" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/src/models/product.ts">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="184">
+          <caret line="107" column="28" lean-forward="true" selection-start-line="107" selection-start-column="28" selection-end-line="107" selection-end-column="28" />
+          <folding>
+            <element signature="e#0#41#0" expanded="true" />
+          </folding>
         </state>
       </provider>
     </entry>

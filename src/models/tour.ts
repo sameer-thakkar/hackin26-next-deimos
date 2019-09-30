@@ -27,15 +27,15 @@ class Tour extends Record(
 	public duration: number;
 	public tourGroupId: number;
 	public inventoryType: string;
-	public minPax?: number;
-	public maxPax?: number;
+	public minPax: number;
+	public maxPax: number;
 	public cashbackValue: number;
 	public cashbackType: string;
-	public confirmedTicketInfo?: string;
-	public remaining?: number;
-	public variantInfo?: string; // description
+	public confirmedTicketInfo: string;
+	public remaining: number;
+	public variantInfo: string; // description
 	public userFields: List<TourUserField>;
-	public ticketDeliveryInfo?: string;
+	public ticketDeliveryInfo: string;
 
 	constructor(props) {
 		super(props);

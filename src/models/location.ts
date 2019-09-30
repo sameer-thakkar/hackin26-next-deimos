@@ -13,8 +13,8 @@ class Location extends Record(
 	},
 	'Location',
 ) {
-	public latitude?: number;
-	public longitude?: number;
+	public latitude: number;
+	public longitude: number;
 	public addressLine1: string;
 	public addressLine2: string;
 	public cityName: string;

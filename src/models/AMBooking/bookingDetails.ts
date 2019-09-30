@@ -35,8 +35,8 @@ class BookingDetails extends Record(
 	public bookables: List<Bookable>;
 	public clientCurrency: string;
 	public clientLanguage: string;
-	public billableValue?: number;
-	public itineraryComment?: string;
+	public billableValue: number;
+	public itineraryComment: string;
 }
 
 export default BookingDetails;

@@ -21,11 +21,11 @@ export class TourUserCustomField extends Record(
 	},
 	'TourUserCustomField',
 ) {
-	public id?: number;
-	public name?: string;
-	public tourUserFieldId?: number;
-	public type?: string;
-	public tourUserCustomFieldEnumValues?: List<TourUserCustomFieldEnumValues>;
+	public id: number;
+	public name: string;
+	public tourUserFieldId: number;
+	public type: string;
+	public tourUserCustomFieldEnumValues: List<TourUserCustomFieldEnumValues>;
 
 	constructor(props) {
 		super(props);
@@ -47,12 +47,12 @@ export class TourUserFieldType extends Record(
 ) {
 	public name: string;
 	public displayName: string;
-	public dataType?: string;
-	public minLength?: number;
-	public maxLength?: number;
-	public minValue?: number;
-	public maxValue?: number;
-	public errorMessage?: string;
+	public dataType: string;
+	public minLength: number;
+	public maxLength: number;
+	public minValue: number;
+	public maxValue: number;
+	public errorMessage: string;
 
 	constructor(props) {
 		super(props);

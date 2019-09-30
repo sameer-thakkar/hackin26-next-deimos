@@ -11,8 +11,8 @@ class Banner extends Record(
 ) {
 	public imageUrl: string;
 	public redirectUrl: string;
-	public imageHtml?: string;
-	public alt?: string;
+	public imageHtml: string;
+	public alt: string;
 }
 
 export default Banner;

@@ -47,7 +47,7 @@ class OrderStatus extends Record(
 	},
 	'OrderStatus',
 ) {
-	public items?: List<Item>;
+	public items: List<Item>;
 	public total: number;
 }
 

@@ -22,7 +22,7 @@ class Inventory extends Record({
 	public originalPriceProfileId: number;
 	public discount: number;
 	public finalPriceProfile: PriceProfile;
-	public remaining?: number;
+	public remaining: number;
 	public availability: string;
 	public inventoryId: number;
 

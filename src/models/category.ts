@@ -31,9 +31,9 @@ export class Category extends Record({
 	public heroImageUrl: string;
 	public cardImageUrl: string;
 	public title: string;
-	public subtext?: string;
-	public longFormDescription?: string;
-	public metaDescription?: string;
+	public subtext: string;
+	public longFormDescription: string;
+	public metaDescription: string;
 	public primaryParentId: string;
 	public heading: string;
 	public tags: List<string>;
@@ -41,7 +41,7 @@ export class Category extends Record({
 	public childrenIds: List<string>;
 	public super: boolean;
 	public noIndex: boolean;
-	public canonicalUrl?: string;
+	public canonicalUrl: string;
 	public language: string;
 	public supportedLanguages: List<string>;
 

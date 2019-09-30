@@ -28,17 +28,17 @@ class User extends Record(
 ) {
 	public customerId: number;
 	public email: string;
-	public imageUrl?: string;
-	public landingUrl?: string;
+	public imageUrl: string;
+	public landingUrl: string;
 	public name: string;
 	public phoneNumber: string;
 	public referralToken: string;
 	public walletCredits: number;
 	public walletCurrency: Currency;
-	public baseCurrency?: Currency;
-	public walletToBaseCurrencyConversionRate?: number;
+	public baseCurrency: Currency;
+	public walletToBaseCurrencyConversionRate: number;
 	public userProfileType: ProfileType;
-	public affiliateDetails?: MarkupDetails;
+	public affiliateDetails: MarkupDetails;
 }
 
 export default User;

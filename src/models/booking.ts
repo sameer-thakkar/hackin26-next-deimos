@@ -34,13 +34,13 @@ class Booking extends Record(
 	public id: number;
 	public bookingId: number;
 	public language: string;
-	public microauth?: Microauth;
-	public selectedDate?: string;
-	public selectedTime?: string;
-	public selectedTourId?: number;
+	public microauth: Microauth;
+	public selectedDate: string;
+	public selectedTime: string;
+	public selectedTourId: number;
 	public seatMapInfo: any;
-	public stage?: string;
-	public selectionMap?: Map<string, number>;
+	public stage: string;
+	public selectionMap: Map<string, number>;
 	public groupSize: number;
 	public promoObject: PromoObject;
 	public paymentCard: PaymentCard;
@@ -48,10 +48,10 @@ class Booking extends Record(
 	public bookingResponse: BookingResponse;
 	public breakup: Breakup;
 	public fetchingBreakup: boolean;
-	public itineraryComment?: string;
-	public variantOrdering: string[];
-	public isBookButtonLocked?: boolean;
-	public itineraryDetails?: BookingResponse;
+	public itineraryComment: string;
+	public variantOrdering: any;
+	public isBookButtonLocked: boolean;
+	public itineraryDetails: BookingResponse;
 }
 
 export default Booking;

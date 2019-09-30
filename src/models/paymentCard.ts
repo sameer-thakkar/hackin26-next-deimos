@@ -21,12 +21,12 @@ class PaymentCard extends Record(
 	public month: '';
 	public year: '';
 	public cvv: '';
-	public addressLine1?: string;
-	public addressLine2?: string;
-	public addressCity?: string;
-	public addressState?: string;
-	public addressCountry?: string;
-	public addressZip?: string;
+	public addressLine1: string;
+	public addressLine2: string;
+	public addressCity: string;
+	public addressState: string;
+	public addressCountry: string;
+	public addressZip: string;
 }
 
 export default PaymentCard;

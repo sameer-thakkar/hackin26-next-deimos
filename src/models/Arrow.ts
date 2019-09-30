@@ -12,12 +12,12 @@ class Arrow extends Record({
 	translateY: 0,
 	width: 100,
 }) {
-	public scaleX?: number;
-	public scaleY?: number;
-	public translateX?: number;
-	public translateY?: number;
-	public height?: number;
-	public width?: number;
+	public scaleX: number;
+	public scaleY: number;
+	public translateX: number;
+	public translateY: number;
+	public height: number;
+	public width: number;
 
 	constructor(props) {
 		super(props);

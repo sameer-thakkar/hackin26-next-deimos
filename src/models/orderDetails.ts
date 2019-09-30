@@ -17,7 +17,7 @@ class Card extends Record(
 	public expYear: number;
 	public funding: string;
 	public last4: string;
-	public method?: string;
+	public method: string;
 }
 
 class StartPoint extends Record(
@@ -35,12 +35,12 @@ class StartPoint extends Record(
 ) {
 	public latitude: number;
 	public longitude: number;
-	public addressLine1?: string;
-	public addressLine2?: string;
-	public cityName?: string;
-	public postalCode?: string;
-	public state?: string;
-	public countryCode?: string;
+	public addressLine1: string;
+	public addressLine2: string;
+	public cityName: string;
+	public postalCode: string;
+	public state: string;
+	public countryCode: string;
 }
 
 class OrderDetails extends Record(
@@ -78,12 +78,12 @@ class OrderDetails extends Record(
 	public groupSize: number;
 	public bookingSplitUp: any;
 	public emailId: string;
-	public phonenumber?: string;
+	public phonenumber: string;
 	public pricePayed: number;
 	public pricePayedCurrency: Currency;
 	public orderStatus: string;
 	public wasLoggedIn: boolean;
-	public card?: Card;
+	public card: Card;
 	public startPoint: StartPoint;
 	public elapsed: boolean;
 }

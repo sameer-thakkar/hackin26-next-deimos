@@ -45,8 +45,8 @@ class Pricing extends Record({
 	public tourMap: Map<string, List<Tour>>;
 	public currency: Currency;
 	public inventoryStructure: string;
-	public seatingChartUpload?: SeatingChartUpload;
-	public seatmapEmbeddedUrl?: string;
+	public seatingChartUpload: SeatingChartUpload;
+	public seatmapEmbeddedUrl: string;
 	public vendorCode: string;
 	public fromDate: string;
 	public toDate: string;

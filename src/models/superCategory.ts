@@ -9,7 +9,7 @@ class SubCategory extends Record({
 	public displayName: string;
 	public imageUrl: string;
 	public clickUrl: string;
-	public desc?: string;
+	public desc: string;
 
 	constructor(props) {
 		super(props);
@@ -44,8 +44,8 @@ class SuperCategory extends Record({
 	public BANNER_HEADING: string;
 	public BANNER_DESCRIPTION: string;
 	public META_DESCRIPTION: string;
-	public DESC_HEADING?: string;
-	public DESC_TEXT?: string;
+	public DESC_HEADING: string;
+	public DESC_TEXT: string;
 	public BESTSELLER_URL: string;
 	public SUB_CATEGORIES: List<SubCategory>;
 
