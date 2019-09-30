@@ -1,6 +1,6 @@
 import React from 'react';
 import { OrderedMap } from 'immutable';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import PropTypes from 'prop-types';
 import ReviewElement from './reviewElement';
 import ProductUtils from 'Utils/productUtils';
@@ -110,7 +110,7 @@ export default class ReviewSection extends React.PureComponent {
 					<Conditional if={this.state.showCount < totalReviews}>
 						<Link
 							className='show-more-reviews-link block'
-							to={reviewsPageUrl}
+							href={reviewsPageUrl}
 							target='_blank'
 							rel='nofollow noreferrer noopener'
 						>

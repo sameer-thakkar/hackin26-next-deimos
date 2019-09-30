@@ -1,7 +1,8 @@
 import React from 'react';
+import Link from 'next/link';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { Link, withRouter } from 'react-router';
+import { withRouter } from 'react-router';
 import { Cookies, withCookies } from 'react-cookie';
 import Gen from 'Utils/gen';
 import { isAffiliate } from 'Utils/conciergeUtils';
@@ -133,7 +134,7 @@ class ProductCardComponentElements extends React.PureComponent {
 						)}
 						<Link
 							className='product-title block'
-							to={productUrl}
+							href={productUrl}
 							onClick={this.handleClick}
 						>
 							{Gen.truncateWithEllipsis({

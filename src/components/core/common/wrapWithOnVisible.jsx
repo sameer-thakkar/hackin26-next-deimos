@@ -5,19 +5,14 @@ const wrapWithOnVisible = (WrappedComp, onVisibleProps) => {
 	class Wrapper extends React.PureComponent {
 		constructor(...args) {
 			super(...args);
-			this.state = { visible: false };
+			this.state = { visible: true };
 		}
 		onVisibilityChange = visible => {
 			this.setState({ visible });
 		};
 		render() {
 			return (
-				<OnVisible
-					onChange={this.onVisibilityChange}
-					{...onVisibleProps}
-				>
-					<WrappedComp visible={this.state.visible} {...this.props} />
-				</OnVisible>
+				<WrappedComp visible={this.state.visible} {...this.props} />
 			);
 		}
 	}
@@ -25,3 +20,11 @@ const wrapWithOnVisible = (WrappedComp, onVisibleProps) => {
 };
 
 export default wrapWithOnVisible;
+
+
+{/*<OnVisible*/}
+{/*	onChange={this.onVisibilityChange}*/}
+{/*	{...onVisibleProps}*/}
+{/*>*/}
+{/*	<WrappedComp visible={this.state.visible} {...this.props} />*/}
+{/*</OnVisible>*/}

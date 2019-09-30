@@ -58,24 +58,28 @@ class ProductPageElements extends React.PureComponent {
 	};
 
 	static async getInitialProps ({store, query, pathname, isServer, asPath, req}) {
-		const {id, lang} = query;
-		await store.dispatch(changePage(PAGE_TYPES.PRODUCT));
-		await store.dispatch(resetBookingStore({ id }));
-		await store.dispatch(fetchProduct({ id, lang, req }));
-		await store.dispatch(
-			fetchSimilarProducts({ id, lang, req }),
-		);
-		await store.dispatch(fetchSlots({ id, forDays: 10 }));
-		// TODO: Implement pagination in mobile and get rid of limit.
-		// TODO: Implement async fetch of reviews in mobile and get rid of this call itself.
-		await store.dispatch(fetchReviewsByTgid({ tgId: id, limit: 10 }));
-		await store.dispatch(
-			fetchReviewsByTgid({
-				tgId: id,
-				filterType: REVIEW_FILTER_TYPE.TOP,
-			}),
-		);
-		await store.dispatch(fetchCities());
+		const {lang} = query;
+		const id = '7442';
+		console.log("aaaya", id);
+		if(id !== '<anonymous>') {
+			await store.dispatch(changePage(PAGE_TYPES.PRODUCT));
+			await store.dispatch(resetBookingStore({id}));
+			await store.dispatch(fetchProduct({id, lang, req}));
+			await store.dispatch(
+				fetchSimilarProducts({id, lang, req}),
+			);
+			await store.dispatch(fetchSlots({id, forDays: 10}));
+			// TODO: Implement pagination in mobile and get rid of limit.
+			// TODO: Implement async fetch of reviews in mobile and get rid of this call itself.
+			await store.dispatch(fetchReviewsByTgid({tgId: id, limit: 10}));
+			await store.dispatch(
+				fetchReviewsByTgid({
+					tgId: id,
+					filterType: REVIEW_FILTER_TYPE.TOP,
+				}),
+			);
+			await store.dispatch(fetchCities());
+		}
 		return {
 			id,
 			lang: lang || 'en'

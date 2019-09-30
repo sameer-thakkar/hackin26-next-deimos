@@ -39,8 +39,9 @@ const commonFetchSimilarProducts = ({
 		});
 };
 
-export const fetchSimilarProducts = PlatformUtils.isDesktop()
-	? ({ id, count, lang, req }) =>
+export const fetchSimilarProducts = () => {
+	return PlatformUtils.isDesktop()
+		? ({ id, count, lang, req }) =>
 			commonFetchSimilarProducts({
 				id,
 				count,
@@ -48,7 +49,7 @@ export const fetchSimilarProducts = PlatformUtils.isDesktop()
 				useSeatmapPrices: true,
 				req,
 			})
-	: ({ id, count, lang, req }) =>
+		: ({ id, count, lang, req }) =>
 			commonFetchSimilarProducts({
 				id,
 				count,
@@ -56,3 +57,4 @@ export const fetchSimilarProducts = PlatformUtils.isDesktop()
 				useSeatmapPrices: false,
 				req,
 			});
+};

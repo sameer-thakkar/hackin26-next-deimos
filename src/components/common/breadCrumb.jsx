@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import Gen from 'Utils/gen';
 
 class BreadCrumb extends React.PureComponent {
@@ -41,10 +41,10 @@ class BreadCrumb extends React.PureComponent {
 						itemScope
 						itemType='https://schema.org/Thing'
 						itemProp='item'
-						to={link}
+						href={link}
 					>
-						<meta itemProp='name' content={text} />
-						<meta itemProp='url' content={link} />
+						{/*<meta itemProp='name' content={text} />*/}
+						{/*<meta itemProp='url' content={link} />*/}
 						{text}
 					</Link>
 					<meta itemProp='position' content={index + 1} />
