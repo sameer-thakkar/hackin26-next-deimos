@@ -1,0 +1,49 @@
+.toast-notification {
+	position: fixed;
+	margin: 0 auto;
+	right: 0;
+	top: -50px;
+	left: 0;
+	text-align: center;
+	z-index: 99999;
+	pointer-events: none;
+	transition: all 300ms ease;
+	transform: translateY(0px);
+
+	&.show {
+		transform: translateY(108px);
+	}
+
+	&.hide {
+		transform: translateY(-108px);
+	}
+
+	span {
+		cursor: pointer;
+		width: auto;
+		border-radius: 4px;
+		background: white;
+		padding: 10px 30px;
+		pointer-events: all;
+	}
+
+	.success {
+		background: #55ca92;
+		color: white;
+	}
+
+	.error {
+		background: #e85742;
+		color: white;
+	}
+
+	.info {
+		background: #bababa;
+		color: #ffffff;
+	}
+
+	.warning {
+		background: #f5e273;
+		color: #333333;
+	}
+}

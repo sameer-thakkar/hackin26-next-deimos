@@ -1,10 +1,10 @@
 import { List } from 'immutable';
-import fetch from '../utils/fetchWrapper';
-import LogUtils from '../utils/logUtils';
-import UrlUtils from '../utils/urlUtils';
-// import { notify } from '../utils/notify';
-import StateUtils from '../utils/stateUtils';
-import { receiveLanguages, requestLanguages } from '../actions/language';
+import fetch from 'Utils/fetchWrapper';
+import LogUtils from 'Utils/logUtils';
+import UrlUtils from 'Utils/urlUtils';
+import { notify } from 'Utils/notify';
+import StateUtils from 'Utils/stateUtils';
+import { receiveLanguages, requestLanguages } from 'Actions/language';
 
 export const fetchLanguages = () => (dispatch, getState) => {
 	const url = `${UrlUtils.getApiCDNBaseUrl({
@@ -21,6 +21,6 @@ export const fetchLanguages = () => (dispatch, getState) => {
 		})
 		.catch(err => {
 			LogUtils.error(err);
-			// notify.showNetworkError(err);
+			notify.showNetworkError(err);
 		});
 };

@@ -1,0 +1,68 @@
+@import "./common.less";
+@import "dropdown-field-animated";
+@import "input-field-validated";
+@import "./trust-icons.less";
+
+.product-checkout-wrapper {
+
+	.breakup-divider {
+		border-bottom: 0.4em solid @off-white;
+		margin-bottom: 1em;
+	}
+
+	.breakup-divider.loading-breakup {
+		border-bottom: 0.4em solid @pink;
+	}
+
+	.sub-header {
+		font-family: @font-family;
+		text-transform: uppercase;
+		margin: 0;
+		span {
+			font-size: 1.2em;
+		}
+	}
+
+	.guest-details-header {
+		padding: 0 1.6em;
+		font-family: @font-family;
+		margin: 1em 0 0.5em 0;
+
+		span {
+			color: @charcoal;
+		}
+	}
+
+	padding-bottom: 6em;
+
+	.hero-button.disabled {
+		animation: pulse 1.2s infinite;
+		@keyframes pulse {
+			0% {background: @gray}
+			50% {background: @gray-dark}
+			100% {background: @gray}
+		}
+	}
+
+	.seat-details-header {
+		display: flex;
+		align-items: center;
+		margin-bottom: 0.4em;
+		.tool-tip-info {
+			width: 1em;
+			height: 1em;
+			margin-left: 0.4em;
+			svg {
+				fill: @gray;
+			}
+		}
+	}
+
+	.product-checkout-book-button-wrapper {
+		display: flex;
+		align-items: center;
+		.product-checkout-button {
+			width: 20em;
+		}
+	}
+}

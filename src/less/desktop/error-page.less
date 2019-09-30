@@ -1,0 +1,45 @@
+@import 'common';
+
+#error-page,
+#not-found-page {
+	padding-bottom: 5em;
+
+	#main-fold-wrapper {
+		display: flex;
+		height: 40em;
+		align-items: center;
+		justify-content: center;
+
+		#main-fold-content {
+			#page-header {
+				display: flex;
+				padding: 5em;
+				margin: 0 auto;
+				justify-content: center;
+				align-items: center;
+
+				svg {
+					width: 30em;
+					height: 17.6em;
+					margin-top: 2.6em;
+				}
+
+				#section-error-code {
+					padding-right: 10em;
+					h1 {
+						color: @gray-light;
+						font-size: 18.4em !important;
+						line-height: 1;
+						font-weight: 900;
+						font-family: @font-family-bold;
+					}
+
+					h2 {
+						margin-left: 0.2em;
+						color: @gray;
+					}
+				}
+			}
+		}
+	}
+}

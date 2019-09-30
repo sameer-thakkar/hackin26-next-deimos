@@ -1,0 +1,46 @@
+@import './common.less';
+
+.concierge-on-request {
+	.limited-availability-subtext {
+		max-width: 40em;
+		line-height: 1.6;
+
+		li {
+			margin: 0.5em 1.6em;
+		}
+	}
+
+	.help-sections-wrapper {
+		margin-top: 2em;
+		display: flex;
+	}
+
+	.help-section {
+		display: inline-flex;
+		border-radius: 3px;
+		border: 1px solid @gray-lighter;
+		padding: 0.8em 1em;
+		align-items: center;
+		margin-right: 1em;
+
+		svg {
+			width: 2em;
+			height: 2em;
+			fill: @pink;
+		}
+
+		.help-section-item {
+			display: inline-block;
+			margin-left: 1.2em;
+
+			span {
+				font-size: 1.6em;
+			}
+		}
+	}
+
+	.mail-section,
+	.chat-section {
+		cursor: pointer;
+	}
+}

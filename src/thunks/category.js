@@ -1,11 +1,11 @@
 import { fromJS } from 'immutable';
-import { receiveCategories, requestCategories } from '../actions/category';
+import { receiveCategories, requestCategories } from 'Actions/category';
 import { fetchProductList } from './productList';
-import fetch from '../utils/fetchWrapper';
-import LogUtils from '../utils/logUtils';
-import StateUtils from '../utils/stateUtils';
-import UrlUtils from '../utils/urlUtils';
-// import { notify } from '../utils/notify';
+import fetch from 'Utils/fetchWrapper';
+import LogUtils from 'Utils/logUtils';
+import StateUtils from 'Utils/stateUtils';
+import UrlUtils from 'Utils/urlUtils';
+import { notify } from 'Utils/notify';
 
 export const fetchSuperCategoriesAll = ({ lang = 'en' }) => (
 	dispatch,
@@ -27,7 +27,7 @@ export const fetchSuperCategoriesAll = ({ lang = 'en' }) => (
 		})
 		.catch(err => {
 			LogUtils.error(err);
-			// // notify.showNetworkError(err);
+			notify.showNetworkError(err);
 		});
 };
 
@@ -56,7 +56,7 @@ export const fetchCategoriesByCityCodeWithDepth = ({
 		})
 		.catch(err => {
 			LogUtils.error(err);
-			//// notify.showNetworkError(err);
+			notify.showNetworkError(err);
 		});
 };
 
@@ -86,7 +86,7 @@ export const fetchCategoriesByIdWithDepth = ({
 		})
 		.catch(err => {
 			LogUtils.error(err);
-			// notify.showNetworkError(err);
+			notify.showNetworkError(err);
 		});
 };
 

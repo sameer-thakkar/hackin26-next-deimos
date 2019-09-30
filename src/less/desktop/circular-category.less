@@ -1,0 +1,27 @@
+@import './common.less';
+
+.circular-category-wrapper {
+	width: 15em;
+	padding: 1.6em 1em;
+	text-align: center;
+	cursor: pointer;
+	transition: all 0.3s ease-in-out;
+	background: fade(@off-white, 0%);
+	height: 100%;
+	&:hover {
+		background: @off-white;
+	}
+	.category-image {
+		width: 7.5em;
+		height: 7.5em;
+		margin: auto;
+		object-fit: cover;
+		background: @gray-light;
+		border-radius: 50%;
+	}
+	.category-name {
+		span {
+			font-weight: 500;
+		}
+	}
+}

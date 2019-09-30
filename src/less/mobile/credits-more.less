@@ -1,0 +1,87 @@
+@import 'common';
+
+.credits-more-wrapper {
+	padding: 1.4rem 2rem 4rem 2rem;
+	margin: auto;
+
+	.credits-more {
+		padding: 3.8rem 2.8rem 3.2rem 2.8rem;
+		border-radius: 5px;
+		background-color: #ffffff;
+		box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+		color: @charcoal;
+
+		.credits-more-heading {
+			font-family: @font-family-bold;
+			font-size: 1.6em;
+			font-weight: 600;
+			text-align: center;
+			line-height: 1;
+		}
+
+		.credits-more-desc {
+			font-family: @font-family;
+			font-size: 1.6em;
+			font-weight: 300;
+			margin: 1em auto;
+			max-width: 17em;
+			text-align: center;
+		}
+
+		.fb-login-wrapper {
+			text-align: center;
+
+			.fb-login-button {
+				border: solid 1px #3c5a99;
+				border-radius: 2px;
+				background: white;
+				padding: 1.2em;
+				width: 26em;
+				display: inline-block;
+
+				svg {
+					fill: #3c5a99;
+				}
+
+				span {
+					color: #3c5a99;
+					margin-left: 1em;
+					line-height: 1em;
+				}
+			}
+		}
+
+		.credits-more-social {
+			margin: auto;
+			display: flex;
+			justify-content: center;
+
+			.credits-more-email,
+			.credits-more-text,
+			.credits-more-twitter {
+				width: 8em;
+				margin: 1em;
+
+				.svg {
+					height: 4.8em;
+					width: 4.8em;
+					object-fit: contain;
+					background-image: linear-gradient(135deg, #5cdbfd, #4fc3f7);
+					border-radius: 10em;
+					margin: auto;
+
+					svg {
+						width: 100%;
+						height: 100%;
+					}
+				}
+
+				.text {
+					text-align: center;
+					padding: 1em;
+					font-size: 1.4em;
+				}
+			}
+		}
+	}
+}

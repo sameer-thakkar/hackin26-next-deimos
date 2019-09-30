@@ -19,7 +19,7 @@ const getOrCreateStore = (initialState) => {
 };
 
 export default App => {
-     return class AppWithRedux extends React.Component {
+    return class AppWithRedux extends React.Component {
         static async getInitialProps (appContext) {
             // Get or Create the store with `undefined` as initialState
             // This allows you to set a custom default initialState
@@ -48,4 +48,3 @@ export default App => {
         }
     }
 };
-

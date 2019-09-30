@@ -1,7 +1,7 @@
 import { Map } from 'immutable';
-import { ActionTypes } from '../actions/actions';
-import { DATA_SOURCE_TYPE } from '../constants/constants';
-import Currency from '../models/currency.ts';
+import { ActionTypes } from 'Actions/actions';
+import { DATA_SOURCE_TYPE } from 'Constants/constants';
+import Currency from 'Models/currency';
 
 export const currencies = (
 	state = new Map({

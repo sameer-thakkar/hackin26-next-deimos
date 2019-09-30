@@ -1,6 +1,6 @@
 import { Map } from 'immutable';
-import { ActionTypes } from '../actions/actions';
-import Language from '../models/language.ts';
+import { ActionTypes } from 'Actions/actions';
+import Language from 'Models/language';
 
 export const languageReducer = (
 	state = new Map({

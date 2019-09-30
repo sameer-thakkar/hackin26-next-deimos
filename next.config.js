@@ -1,0 +1,15 @@
+const path = require('path');
+
+module.exports = {
+    webpack (config, options) {
+        config.resolve.alias['Components'] = path.join(__dirname, 'src/components');
+        config.resolve.alias['Containers'] = path.join(__dirname, 'src/containers');
+        config.resolve.alias['Constants'] = path.join(__dirname, 'src/constants');
+        config.resolve.alias['Utils'] = path.join(__dirname, 'src/utils');
+        config.resolve.alias['Thunks'] = path.join(__dirname, 'src/thunks');
+        config.resolve.alias['Actions'] = path.join(__dirname, 'src/actions');
+        config.resolve.alias['Reducers'] = path.join(__dirname, 'src/reducers');
+        config.resolve.alias['Models'] = path.join(__dirname, 'src/models');
+        return config;
+    }
+};

@@ -1,8 +1,8 @@
 import { fromJS, List, Map } from 'immutable';
-import { ActionTypes } from '../actions/actions';
-import { categoryActions } from '../actions/category';
-import { Category, CategoryByCityCode } from '../models/category.ts';
-import { CategoryStore } from '../models/store/category.ts';
+import { ActionTypes } from 'Actions/actions';
+import { categoryActions } from 'Actions/category';
+import { Category, CategoryByCityCode } from 'Models/category';
+import { CategoryStore } from 'Models/store/category';
 
 const initialState = new CategoryStore({
 	byId: fromJS({}),

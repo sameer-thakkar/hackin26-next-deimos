@@ -1,6 +1,6 @@
 import { List, Set } from 'immutable';
-import { BANNER_NON_CITY_KEY, CARD_BIN_LENGTH } from '../constants/constants';
-import { ProfileType } from '../models/user.ts';
+import { BANNER_NON_CITY_KEY, CARD_BIN_LENGTH } from 'Constants/constants';
+import { ProfileType } from 'Models/user';
 
 /**
  * Contains access functions for common data in redux store
@@ -353,12 +353,11 @@ class StateUtils {
 	}
 
 	static shouldFetch(state, url, cacheTimeInSeconds) {
-		// const fetches = state.get('fetchStore');
-		// if (!fetches.has(url)) return true;
-		// const lastFetched = fetches.get(url);
-		// const now = new Date().getTime();
-		// return now > lastFetched + cacheTimeInSeconds * 1000;
-		return true;
+		const fetches = state.get('fetchStore');
+		if (!fetches.has(url)) return true;
+		const lastFetched = fetches.get(url);
+		const now = new Date().getTime();
+		return now > lastFetched + cacheTimeInSeconds * 1000;
 	}
 
 	static getPaymentGateway(

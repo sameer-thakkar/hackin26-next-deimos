@@ -1,0 +1,24 @@
+{
+  "presets": ["next/babel"],
+  "plugins": [
+    [
+      "module-resolver",
+      {
+        "root": ["./"],
+        "alias": {
+          "Components": "./src/components",
+          "Containers": "./src/containers",
+          "Constants": "./src/constants",
+          "Utils": "./src/utils",
+          "Thunks": "./src/thunks",
+          "Actions": "./src/actions",
+          "Reducers": "./src/reducers",
+          "Models": "./src/models",
+          "Server": "./src/server",
+          "Static": "./static"
+        },
+        "extensions": [".js", ".jsx", ".tsx", ".ts"]
+      }
+    ]
+  ]
+}

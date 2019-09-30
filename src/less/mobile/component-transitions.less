@@ -1,0 +1,127 @@
+@import './common';
+
+/***********************
+** Fade
+************************/
+
+@slideTime: 300ms;
+@slideDelay: 50ms;
+@fadeTime: 200ms;
+
+.component-fade-enter {
+	opacity: 0;
+	transform: translateY(+2em);
+	transition: opacity @fadeTime ease-out, transform @fadeTime ease-in;
+}
+
+.component-fade-enter.component-fade-enter-active {
+	opacity: 1;
+	transform: translateY(0em);
+	overflow: hidden;
+}
+
+.component-fade-leave {
+	transform: translateY(0em);
+	opacity: 1;
+	transition: opacity @fadeTime ease-in, transform @fadeTime ease-in;
+}
+
+.component-fade-leave.component-fade-leave-active {
+	transform: translateY(+2em);
+	opacity: 0;
+	overflow: hidden;
+}
+
+.component-fade-appear {
+	opacity: 0;
+	transform: translateY(+2em);
+	transition: opacity @fadeTime ease-out, transform @fadeTime ease-in;
+}
+
+.component-fade-appear.component-fade-appear-active {
+	opacity: 1;
+	transform: translateY(0em);
+	overflow: hidden;
+}
+
+/***********************
+** Slide In
+************************/
+
+.component-slide-in-enter {
+	transform: translateX(+100vw);
+	z-index: 99;
+	position: absolute;
+	width: 100vw;
+	transition: all @slideTime ease-out @slideDelay;
+	height: ~'calc(100vh - 5em)';
+	top: 0;
+}
+
+.component-slide-in-enter.component-slide-in-enter-active {
+	transition: all @slideTime ease-out @slideDelay;
+	transform: translateX(0);
+	overflow: hidden;
+}
+
+.component-slide-in-leave {
+	position: absolute;
+	width: 100vw;
+}
+
+.component-slide-in-leave.component-slide-in-leave-active {
+}
+
+/***********************
+** Slide Out
+************************/
+
+.component-slide-out-enter {
+	position: absolute;
+	width: 100vw;
+}
+
+.component-slide-out-enter.component-slide-out-enter-active {
+}
+
+.component-slide-out-leave {
+	transform: translateX(0);
+	z-index: 99;
+	position: absolute;
+	width: 100vw;
+	transition: all @slideTime ease-out @slideDelay;
+}
+
+.component-slide-out-leave.component-slide-out-leave-active {
+	transform: translateX(+100vw);
+	transition: all @slideTime ease-out @slideDelay;
+	overflow: hidden;
+}
+
+/***********************
+** Header Slide
+************************/
+
+.component-header-slide-enter {
+	transform: translateY(-5em);
+	z-index: 99;
+	position: absolute;
+	width: 100vw;
+}
+
+.component-header-slide-enter.component-header-slide-enter-active {
+	transform: translateY(0);
+	transition: all @slideTime ease-out @slideDelay;
+}
+
+.component-header-slide-leave {
+	transform: translateY(0);
+	z-index: 99;
+	position: absolute;
+	width: 100vw;
+}
+
+.component-header-slide-leave.component-header-slide-leave-active {
+	transform: translateY(-5em);
+	transition: all @slideTime ease-out @slideDelay;
+}

@@ -1,0 +1,19 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+
+const PageLoader = ({ className, textToDisplay }) => (
+	<div className={!className ? 'page-loader' : `page-loader ${className}`}>
+		{textToDisplay ? (
+			<div className='loader-text'>{textToDisplay}</div>
+		) : (
+			<div className='spinning-loader' />
+		)}
+	</div>
+);
+
+PageLoader.propTypes = {
+	className: PropTypes.string,
+	textToDisplay: PropTypes.string,
+};
+
+export default PageLoader;

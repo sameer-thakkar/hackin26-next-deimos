@@ -1,6 +1,6 @@
 import { List } from 'immutable';
 import { ActionTypes } from './actions';
-import { DATA_SOURCE_TYPE } from '../constants/constants';
+import { DATA_SOURCE_TYPE } from 'Constants/constants';
 
 export const requestProducts = ({ productIds }) => ({
 	productIds,

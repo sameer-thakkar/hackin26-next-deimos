@@ -1,0 +1,24 @@
+@import './common.less';
+@import 'show-more.less';
+@import 'city-selector-search-strip.less';
+@import 'arrow-button-list.less';
+@import 'square-categories';
+
+.feed-wrapper {
+	overflow: auto;
+	.feed-elements-heading {
+		margin-top: 4em;
+		margin-bottom: 1em;
+	}
+
+	.product-list-wrapper {
+		width: @desktop-general-width;
+	}
+
+	.section-divider {
+		width: @desktop-general-width - 10em;
+		margin: 3em auto 0 auto;
+		border: 0;
+		border-bottom: 1px @gray-lighter solid;
+	}
+}

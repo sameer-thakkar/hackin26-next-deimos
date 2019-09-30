@@ -1,0 +1,39 @@
+@import '../common/common.less';
+
+.login-wrapper {
+	width: 100%;
+
+	.or-guest {
+		padding: 2em 0 0 1em;
+	}
+
+	.login-button {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: @login-button-padding-small;
+		cursor: pointer;
+		border-radius: 2px;
+		margin-bottom: 1em;
+		.-transition();
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+
+		svg {
+			width: 1.5em;
+			height: 1.5em;
+			margin-right: 0;
+
+			&.fb-svg {
+				fill: white;
+			}
+		}
+
+		span {
+			margin-left: 0.75em;
+			font-weight: 300;
+		}
+	}
+}

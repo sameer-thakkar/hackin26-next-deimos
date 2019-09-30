@@ -1,0 +1,61 @@
+{
+  "compilerOptions": {
+    "module": "esnext",
+    "target": "es2015",
+    "sourceMap": true,
+    "jsx": "preserve",
+    "allowJs": true,
+    "watch": true,
+    "lib": [
+      "es2015"
+    ],
+    "baseUrl": "./",
+    "paths": {
+      "Components/*": [
+        "src/components/*"
+      ],
+      "Containers/*": [
+        "src/containers/*"
+      ],
+      "Constants/*": [
+        "src/constants/*"
+      ],
+      "Utils/*": [
+        "src/utils/*"
+      ],
+      "Thunks/*": [
+        "src/thunks/*"
+      ],
+      "Actions/*": [
+        "src/actions/*"
+      ],
+      "Reducers/*": [
+        "src/reducers/*"
+      ],
+      "Models/*": [
+        "src/models/*"
+      ],
+      "Server/*": [
+        "src/server/*"
+      ],
+      "Static/*": [
+        "static/*"
+      ]
+    },
+    "skipLibCheck": true,
+    "strict": false,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "isolatedModules": true
+  },
+  "include": [
+    "src",
+    "test"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

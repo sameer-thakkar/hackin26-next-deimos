@@ -1,0 +1,29 @@
+@import 'common.less';
+
+.select-screen-page-wrapper {
+	background: @white;
+	min-height: calc(100vh - 10rem);
+
+	.more-dates-wrapper {
+		display: flex;
+		flex-direction: row;
+		cursor: pointer;
+		align-items: center;
+
+		.more-dates-text {
+			font-family: @font-family;
+			font-size: 1.2em;
+			font-weight: 500;
+			line-height: 1.04;
+			color: @gray-77;
+			margin-left: 0.5em;
+		}
+
+		svg {
+			width: 1.1em;
+			height: 1.1em;
+			object-fit: contain;
+			fill: @gray-77;
+		}
+	}
+}

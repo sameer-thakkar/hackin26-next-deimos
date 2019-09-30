@@ -1,4 +1,5 @@
-import { COOKIE, CUSTOM_DIMENSIONS_KEYS } from '../constants/constants';
+import { COOKIE, CUSTOM_DIMENSIONS_KEYS } from 'Constants/constants';
+import Analytics from 'Utils/analytics';
 
 export const cityActions = {
 	// using v2 actions to prevent collisions with previous reducer
@@ -10,12 +11,21 @@ export const cityActions = {
 };
 
 export const changeCity = ({ cityCode = 'NEW_YORK', cookies }) => {
-	// if (cookies) {
-	// 	cookies.set(COOKIE.CURRENT_CITY_CODE, cityCode, {
-	// 		httpOnly: false,
-	// 		path: '/',
-	// 	});
-	// }
+	if (cookies) {
+		cookies.set(COOKIE.CURRENT_CITY_CODE, cityCode, {
+			httpOnly: false,
+			path: '/',
+		});
+	}
+	// Updating the custom dimension: City
+	Analytics.sendVariableToDataLayer({
+		name: CUSTOM_DIMENSIONS_KEYS.CITY,
+		value: cityCode,
+	});
+	Analytics.sendVariableToDataLayer({
+		name: CUSTOM_DIMENSIONS_KEYS.CURRENT_CITY_CODE,
+		value: cityCode,
+	});
 	return {
 		cityCode,
 		type: cityActions.CHANGE_CITY,

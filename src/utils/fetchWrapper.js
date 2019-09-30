@@ -18,7 +18,7 @@ const fetchWrapper = (source, options = {}) =>
 			// 	const strigifiedOptions = JSON.stringify(options);
 			// 	const errorLog = `[API REQUEST FAILED] [${response.status}] - ${source} - ${strigifiedOptions}`;
 			//
-			// 	// PaperTrail.logAPIRequest(errorLog);
+			// 	PaperTrail.logAPIRequest(errorLog);
 			// }
 
 			return resolveResponse(response);

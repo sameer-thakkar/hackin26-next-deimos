@@ -1,0 +1,87 @@
+@import './common.less';
+@import 'circular-category.less';
+@import 'product-grid.less';
+@import './product-card-v2.less';
+@import 'square-category.less';
+@import 'arrow-button-list.less';
+@import 'square-categories';
+
+.broadway-page-wrapper {
+	.broadway-banner-wrapper {
+		height: 24em;
+		position: relative;
+
+		@media only screen and (-webkit-min-device-pixel-ratio: 2),
+			only screen and (min--moz-device-pixel-ratio: 2),
+			only screen and (-o-min-device-pixel-ratio: 2/1),
+			only screen and (min-device-pixel-ratio: 2),
+			only screen and (min-resolution: 192dpi),
+			only screen and (min-resolution: 2dppx) {
+			/* Retina-specific stuff here */
+			height: 28em;
+		}
+
+		.banner-image {
+			position: absolute;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			filter: brightness(0.5);
+		}
+
+		.banner-content {
+			max-width: @desktop-general-width;
+			margin: auto;
+			position: relative;
+			z-index: 1;
+			display: flex;
+			padding: 0 5em;
+			height: 100%;
+			flex-direction: column;
+			justify-content: center;
+
+			.banner-heading {
+				color: white;
+				font-family: @font-family-bold;
+				font-weight: 600;
+				font-size: 6em !important;
+				margin: 0;
+				line-height: 1.2;
+			}
+
+			.banner-description {
+				color: white;
+				line-height: 1.4;
+				font-size: 1.7em;
+				margin: 0 0.4em;
+				max-width: 90%;
+			}
+		}
+	}
+	.broadway-content-wrapper {
+		background: #fdfdfd;
+
+		.related-categories-wrapper {
+			background: white;
+			box-shadow: 2px 0 10px fade(black, 20%);
+
+			.related-categories {
+				display: flex;
+				justify-content: center;
+				max-width: @desktop-general-width;
+				margin: auto;
+			}
+		}
+
+		.products-wrapper {
+			width: (@product-card-v2-width + @product-card-v2-margin) * 4 + 6em;
+			margin: auto;
+
+			.product-grid-wrapper {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: flex-start;
+			}
+		}
+	}
+}

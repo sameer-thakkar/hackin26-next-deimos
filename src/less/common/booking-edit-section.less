@@ -1,0 +1,47 @@
+@import 'common.less';
+
+.booking-edit-section {
+	display: flex;
+	align-items: center;
+	cursor: pointer;
+	padding: 2em 1em;
+
+	&:hover {
+		.svg-go-back {
+			transform: translateX(-0.6em) rotate(180deg);
+		}
+	}
+
+	.svg-go-back {
+		width: 2.4em;
+		height: 2.4em;
+		margin-right: 2em;
+		fill: @white;
+		transform: rotate(180deg);
+		transition: all 0.2s ease-in-out;
+	}
+
+	.booking-slot-slot-edit {
+		margin-left: 1em;
+		width: 1.6em;
+		height: 1.6em;
+		fill: @white;
+
+		&:hover {
+			font-weight: 500;
+			cursor: pointer;
+		}
+	}
+
+	.booking-edit-section-info {
+		flex: 1;
+
+		.booking-edit-section-sub-title {
+			margin-top: 0.5em;
+			span {
+				font-size: @font-size;
+				color: white;
+			}
+		}
+	}
+}

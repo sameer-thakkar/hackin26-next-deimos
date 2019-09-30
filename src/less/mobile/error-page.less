@@ -1,0 +1,26 @@
+@import 'common';
+
+#error-page,
+#not-found-page {
+	#main-fold-wrapper {
+		display: flex;
+		height: 70vh;
+		justify-content: center;
+		align-items: center;
+		#main-fold-content {
+			padding: 5vh 10vw;
+			text-align: center;
+			h1 {
+				color: @gray-light;
+				font-weight: 900;
+				font-family: @font-family-bold;
+				font-size: 4.6em !important;
+				line-height: 1;
+			}
+			h2 {
+				margin-top: 5vh;
+				color: @gray;
+			}
+		}
+	}
+}

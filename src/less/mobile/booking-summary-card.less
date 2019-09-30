@@ -1,0 +1,317 @@
+@import '../core/common/colors';
+@import '../common/variables';
+
+.booking-summary-container {
+	position: relative;
+	margin: 2em;
+	border: solid rgba(186, 186, 186, 0.5) 1.5px;
+	border-top: 2px solid #ec1943;
+
+	.product-summary {
+		position: relative;
+		display: flex;
+		align-items: center;
+		box-sizing: border-box;
+		flex-wrap: wrap;
+		padding: 1em 2em 0 2em;
+		border-top-left-radius: 0.5em;
+		border-top-right-radius: 0.5em;
+
+		.image {
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			background-size: cover;
+			background-position: center;
+			background-repeat: no-repeat;
+		}
+
+		.gradient {
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			background-image: linear-gradient(
+				to bottom,
+				rgba(0, 0, 0, 0.3),
+				rgba(0, 0, 0, 0.5)
+			);
+		}
+
+		.name {
+			font-family: @font-family;
+			font-size: 1.6em;
+			font-weight: 900;
+			text-align: left;
+			margin: 0;
+		}
+
+		.review {
+			width: 100%;
+			display: flex;
+			align-items: center;
+
+			.review-count {
+				font-size: 1.3em;
+				margin: 0 0 0 1em;
+			}
+		}
+	}
+
+	.booking-summary {
+		width: 100%;
+		position: relative;
+		box-sizing: border-box;
+		padding: 1em 2em;
+		border-bottom: dotted rgba(186, 186, 186, 0.5) 1.5px;
+
+		p {
+			font-family: @font-family;
+			font-size: 1.5em;
+			color: @core-charcoal;
+			margin: 0.3em 0;
+			text-align: justify;
+
+			svg {
+				width: 1.6rem;
+				height: 1.6rem;
+				margin-right: 1rem;
+			}
+		}
+
+		.cta {
+			color: @core-yellow;
+			font-weight: 500;
+		}
+
+		.cvr-boosters {
+			font-weight: 500;
+		}
+
+		.timer {
+			color: @core-red;
+		}
+
+		.seats-left {
+			color: @core-yellow;
+			display: flex;
+			align-items: center;
+		}
+
+		.bite {
+			position: absolute;
+			bottom: -1.7em;
+			background: @white;
+			width: 1.6em;
+			height: 3.2em;
+			border: solid rgba(186, 186, 186, 0.5) 1.5px;
+		}
+
+		.bite-left {
+			left: -2.5px;
+			border-top-right-radius: 4em;
+			border-bottom-right-radius: 4em;
+			border-left: solid @white 1.5px;
+		}
+
+		.bite-right {
+			right: -2.5px;
+			border-bottom-left-radius: 4em;
+			border-top-left-radius: 4em;
+			border-right: solid @white 1.5px;
+		}
+	}
+
+	.price-summary {
+		width: 100%;
+		box-sizing: border-box;
+		border-bottom: solid rgba(186, 186, 186, 0.5) 0.5px;
+
+		.price-summary-container {
+			padding: 2em 2em 1.5em;
+		}
+
+		.stoked {
+			font-size: 1.3em;
+			font-weight: normal;
+			text-decoration: line-through;
+			opacity: 0.5;
+			margin-right: 0.5em;
+			text-align: right;
+			font-family: @font-family-bold;
+		}
+
+		.block-inline-flex {
+			display: flex;
+		}
+
+		.breakup-item {
+			display: flex;
+			align-items: center;
+			margin-top: 1em;
+			width: 100%;
+			padding: 0;
+
+			span {
+				font-family: @font-family;
+				font-size: 1.5rem;
+				color: @core-charcoal;
+				text-align: left;
+				text-transform: capitalize;
+			}
+
+			.bolder {
+				font-weight: 600;
+			}
+
+			.bold {
+				font-weight: 500;
+			}
+
+			.fs-19 {
+				font-size: 1.9em;
+			}
+
+			.item-name {
+				text-align: left;
+				font-family: @font-family;
+			}
+
+			.value {
+				text-align: right;
+				font-family: @font-family-bold;
+			}
+
+			&.promo-code-applied {
+				.item-name {
+					color: @cyan;
+					display: flex;
+					align-items: center;
+
+					.promo-code {
+						text-transform: uppercase;
+						flex: 0;
+						margin-right: 0.4rem;
+						font-size: 1.5rem !important;
+					}
+
+					svg {
+						fill: @cyan;
+						width: 1rem;
+						height: 1rem;
+						margin-left: 0.8rem;
+					}
+				}
+			}
+
+			.info-item-wrapper {
+				display: flex;
+				margin: 0.6em 0;
+				align-items: center;
+				width: 100%;
+
+				.info-item {
+					cursor: pointer;
+					display: flex;
+					justify-content: center;
+					align-items: center;
+				}
+
+				.tooltip-svg {
+					width: 1.2rem;
+					height: 1.2rem;
+					margin: 0 1em;
+					fill: @charcoal;
+				}
+
+				span {
+					font-size: 1.2em !important;
+					text-align: left;
+					font-family: @font-family;
+					text-transform: none !important;
+				}
+
+				.info-item-tooltip-container {
+					.core-tooltip-text {
+						font-size: 1.2em !important;
+						text-transform: none;
+					}
+				}
+			}
+		}
+
+		.price-summary-inner-wrapper {
+			padding: 0.5em 1.5em 1.5em 1.5em;
+			background-color: rgba(123, 104, 219, 0.05);
+
+			.breakup-item {
+				justify-content: space-between;
+
+				p,
+				span {
+					text-transform: none;
+				}
+
+				&.total-payable {
+					p {
+						font-size: 2em;
+						font-weight: 600;
+					}
+				}
+
+				.discount-box {
+					display: flex;
+					align-items: center;
+					font-weight: 400;
+					font-size: 1.1em;
+					align-self: flex-end;
+					margin-left: auto;
+
+					span {
+						display: flex;
+						align-items: center;
+						height: 100%;
+						text-align: left;
+						font-size: 1.2em !important;
+					}
+
+					.saved-money {
+						width: 1.6em;
+						height: 1.6em;
+					}
+
+					.bold {
+						font-weight: 500;
+					}
+				}
+			}
+		}
+
+		p {
+			font-family: @font-family;
+			margin: 0.3em 0;
+			text-align: justify;
+
+			svg {
+				width: 1.6rem;
+				height: 1.6rem;
+				margin-right: 1rem;
+			}
+		}
+
+		.cvr-boosters {
+			font-weight: 500;
+		}
+
+		.no-additional-fee {
+			color: @cyan;
+		}
+
+		.free-cancellation {
+			color: @cyan;
+		}
+	}
+}

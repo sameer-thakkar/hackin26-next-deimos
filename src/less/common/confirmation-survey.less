@@ -1,0 +1,164 @@
+@import '../core/common/mixins';
+@import '../common/common.less';
+
+/**
+ * @NOTE: the !important modifiers are needed to override
+ * some other CSS defaults (@TODO fix this)
+ */
+.confirmation-popup-content {
+	width: 100%;
+	height: 100%;
+	padding: 3em;
+
+	.confirmation-popup-header {
+		display: block;
+		font-size: 4em;
+		font-weight: 400;
+		text-align: center;
+	}
+
+	.confirmation-popup-text {
+		margin: 0.5em 0;
+		font-size: 2em;
+		text-align: center;
+	}
+
+	.confirmation-popup-inline-text {
+		margin: 1em 2em;
+		display: inline-block;
+		font-size: 2em;
+	}
+
+	.confirmation-popup-button-wrapper {
+		&.desktop {
+			display: flex;
+			justify-content: center;
+			padding-bottom: 25em;
+		}
+
+		width: 100%;
+		text-align: center;
+		margin-top: 2em;
+	}
+
+	.confirmation-popup-button {
+		width: 260px;
+		height: 60px;
+		font-size: 2em;
+		.core-border-radius(6px);
+	}
+
+	.city-selector-wrapper {
+		position: relative;
+		width: 260px;
+		align-items: center;
+		display: flex;
+		background-image: linear-gradient(109deg, #5cdbfd, #4fc3f7);
+		box-shadow: 0 1px 10px 0 rgba(0, 0, 0, 0.1);
+		height: 60px;
+		border-radius: 6px;
+
+		> svg {
+			position: absolute;
+			left: 2em;
+			top: 2em;
+			width: 2em;
+			height: 2em;
+			fill: @white;
+		}
+
+		.dropdown-selector-wrapper {
+			position: relative;
+			width: 100%;
+
+			.city-selector {
+				width: 100%;
+				display: flex;
+				align-items: center;
+				padding: 2em 1em 2em 2.6em;
+				height: 100%;
+				cursor: pointer;
+
+				.default-name-wrapper,
+				.dropdown-svg-wrapper {
+					display: inline-block;
+				}
+
+				.default-name-wrapper {
+					margin-left: 0.4em;
+					flex: 1;
+
+					span {
+						font-size: 2em;
+						font-weight: 900;
+						color: @white;
+						.-transition();
+					}
+				}
+
+				.dropdown-svg-wrapper {
+					svg {
+						.-transition();
+						fill: @white;
+						width: 2em;
+						height: 2em;
+						margin-top: 0.4em;
+						margin-right: 2em;
+					}
+
+					&.hovered {
+						svg {
+							.-rotate(180deg);
+						}
+					}
+				}
+			}
+
+			.drop-down-list {
+				position: absolute;
+				top: 6.4em;
+				width: 33em;
+				left: -2.6em;
+				.-border-radius();
+				.-box-shadow(0 -1px 12px rgba(0, 0, 0, 0.1));
+				.-transition();
+				max-height: 0;
+				overflow-y: scroll;
+				z-index: 10;
+				background-color: white;
+				.-opacity(0);
+
+				&.hovered {
+					max-height: 30em;
+					.-opacity(1);
+					top: 6.4em;
+				}
+
+				.option {
+					width: 16em;
+					float: left;
+					border-bottom: 1px solid @gray-lighter;
+					text-align: center;
+					padding: 1.5em 2.5em;
+					.-transition();
+					cursor: pointer;
+
+					span {
+						font-size: 1.2em;
+						color: @gray;
+					}
+
+					&.selected {
+						span {
+							color: @pink;
+						}
+					}
+
+					&:hover {
+						background-color: @gray-lighter;
+					}
+				}
+			}
+		}
+	}
+}

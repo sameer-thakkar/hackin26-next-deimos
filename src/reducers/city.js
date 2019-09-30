@@ -1,9 +1,9 @@
 import { fromJS, List, Map, OrderedMap } from 'immutable';
-import Currency from '../models/currency.ts';
-import { CityByCode, CityStore, CountryByCode } from '../models/store/city.ts';
-import { cityActions } from '../actions/city';
-import { referralActions } from '../actions/referral';
-import City from '../models/city.ts';
+import Currency from 'Models/currency';
+import { CityByCode, CityStore, CountryByCode } from 'Models/store/city';
+import { cityActions } from 'Actions/city';
+import { referralActions } from 'Actions/referral';
+import City from 'Models/city';
 
 const initialStateReducer = new CityStore({
 	cityByCode: fromJS({}),

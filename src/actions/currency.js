@@ -1,9 +1,10 @@
 import { ActionTypes } from './actions';
+import Analytics from 'Utils/analytics';
 import {
 	COOKIE,
 	CUSTOM_DIMENSIONS_KEYS,
 	DATA_SOURCE_TYPE,
-} from '../constants/constants';
+} from 'Constants/constants';
 
 export const requestCurrencies = () => ({
 	type: ActionTypes.REQUEST_CURRENCIES,
@@ -22,17 +23,17 @@ export const receiveCurrencies = ({
 });
 
 export const changeCurrency = ({ currencyCode = 'USD', cookies }) => {
-	// if (cookies) {
-	// 	cookies.set(COOKIE.CURRENT_CURRENCY, currencyCode, {
-	// 		httpOnly: false,
-	// 		path: '/',
-	// 	});
-	// }
-	// // Setting the updated Custom Dimension - Currency
-	// Analytics.sendVariableToDataLayer({
-	// 	name: CUSTOM_DIMENSIONS_KEYS.CURRENCY,
-	// 	value: currencyCode,
-	// });
+	if (cookies) {
+		cookies.set(COOKIE.CURRENT_CURRENCY, currencyCode, {
+			httpOnly: false,
+			path: '/',
+		});
+	}
+	// Setting the updated Custom Dimension - Currency
+	Analytics.sendVariableToDataLayer({
+		name: CUSTOM_DIMENSIONS_KEYS.CURRENCY,
+		value: currencyCode,
+	});
 	return {
 		currency: currencyCode,
 		type: ActionTypes.CHANGE_CURRENCY,

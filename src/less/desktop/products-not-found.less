@@ -1,0 +1,17 @@
+@import 'common';
+
+.products-not-found {
+	text-align: center;
+	padding: 8em 5em;
+	p {
+		.text-link {
+			cursor: pointer;
+			color: @blue;
+			font-weight: 600;
+			.-transition();
+			&:hover {
+				color: darken(@blue, 20%);
+			}
+		}
+	}
+}

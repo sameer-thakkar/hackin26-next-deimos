@@ -1,6 +1,7 @@
 /**
  * Generic constants used throughout
  */
+import { strings } from './strings';
 
 // @NOTE: IMPORTANT. If you are changing the versions.
 // All of our users current store data is cleared. We need to do this ONLY when
@@ -365,6 +366,47 @@ export const PAYMENT_FIELD_NAME = {
 	YEAR: 'year',
 	CVV: 'cvv',
 };
+
+export const FIELD_ERROR = {
+	NAME: strings.CPUD_ERROR_NAME,
+	EMAIL: strings.CPUD_ERROR_EMAIL,
+	PHONE: strings.CPUD_ERROR_PHONE,
+	WEIGHT: strings.CPUD_ERROR_WEIGHT,
+};
+
+export const FIELD_DESCRIPTION = {
+	EMAIL: strings.CPUD_YOUR_TICKETS_SENT_HERE,
+	PHONE: strings.CPUD_MENTION_COUNTRY,
+};
+
+export const MORE_LINKS_LIST = [
+	{
+		displayName: strings.CMN_ABOUT_US,
+		trackingName: 'about',
+		link: '/about-us',
+	},
+	{
+		displayName: 'Careers',
+		trackingName: 'careers',
+		link: '/careers',
+	},
+	{
+		displayName: 'Our Blog',
+		trackingName: 'blog',
+		link: '//blog.headout.com/',
+	},
+	{
+		displayName: 'Privacy Policy',
+		trackingName: 'privacy-policy',
+		link: '/privacy-policy',
+	},
+	{
+		displayName: 'Terms of Usage',
+		trackingName: 'terms-of-use',
+		link: '/terms-of-use',
+	},
+];
+
 export const BANNERS_PLATFORM = {
 	MOBILE: 'web',
 	DESKTOP: 'desktop',

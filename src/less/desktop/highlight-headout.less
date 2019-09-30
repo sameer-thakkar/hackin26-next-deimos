@@ -1,0 +1,46 @@
+@import './common';
+
+.highlight-headout-section {
+	margin: 0 auto;
+	max-width: 135em;
+	&.bottom-styling {
+		margin-top: 5em;
+		padding-bottom: 5em;
+		border-bottom: solid @core-gray 1px;
+	}
+	.content-wrap {
+		.items-wrapper {
+			display: flex;
+			align-items: flex-start;
+			.one-item {
+				padding: 0 4em;
+				.top-part {
+					display: flex;
+					align-items: center;
+					margin-bottom: 0.75em;
+					.svg-image {
+						margin-right: 1em;
+						display: flex;
+						align-items: center;
+						svg {
+							width: 1.75em;
+							height: 1.75em;
+						}
+					}
+					.title {
+						font-family: @font-family;
+						font-size: 1.5em;
+						font-weight: 900;
+						color: @charcoal;
+					}
+				}
+				.description {
+					font-family: @font-family;
+					font-size: 1.3em;
+					font-weight: 300;
+					color: @charcoal;
+				}
+			}
+		}
+	}
+}

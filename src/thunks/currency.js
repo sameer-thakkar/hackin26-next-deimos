@@ -1,10 +1,11 @@
 import { List } from 'immutable';
-import fetch from '../utils/fetchWrapper';
-import LogUtils from '../utils/logUtils';
-import UrlUtils from '../utils/urlUtils';
-// import { notify } from '../utils/notify';
-import StateUtils from '../utils/stateUtils';
-import { receiveCurrencies, requestCurrencies } from '../actions/currency';
+import { decrementAPICount } from 'Actions/apiCount';
+import fetch from 'Utils/fetchWrapper';
+import LogUtils from 'Utils/logUtils';
+import UrlUtils from 'Utils/urlUtils';
+import { notify } from 'Utils/notify';
+import StateUtils from 'Utils/stateUtils';
+import { receiveCurrencies, requestCurrencies } from 'Actions/currency';
 
 export const fetchCurrencies = () => (dispatch, getState) => {
 	const url = `${UrlUtils.getApiCDNBaseUrl({
@@ -23,6 +24,7 @@ export const fetchCurrencies = () => (dispatch, getState) => {
 		})
 		.catch(err => {
 			LogUtils.error(err);
-			// notify.showNetworkError(err);
+			dispatch(decrementAPICount());
+			notify.showNetworkError(err);
 		});
 };

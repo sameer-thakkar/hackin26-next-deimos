@@ -1,3 +1,10 @@
+// TODO: Remove this if no dependency.
+export {
+	receiveUserDetails,
+	requestUserDetails,
+	deleteUserDetails,
+} from './user';
+
 /**
  * This file (at least for now) contains all the action types, actions, and action generators listed.
  */

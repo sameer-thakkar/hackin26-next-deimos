@@ -1,0 +1,49 @@
+@import './common.less';
+
+.product-rating-wrapper {
+	display: flex;
+	align-items: center;
+	margin: 2em 0;
+	cursor: pointer;
+
+	.product-rating-value {
+		display: inline-block;
+		border-radius: 3px;
+		background: @yellow;
+		color: @white;
+		padding: 0 0.5em;
+		height: 2em;
+		line-height: 2em;
+
+		span {
+			font-size: 1.2em;
+			.-bold();
+		}
+	}
+
+	.rating-container {
+		display: inline-block;
+		margin: 0.2em 1.5em 0 1.5em;
+	}
+
+	.product-review {
+		display: inline-block;
+		padding-top: 0.2em;
+		margin: 0 1em;
+		span {
+			color: @blue;
+			.-bold();
+		}
+	}
+
+	.product-review-link {
+		display: inline-block;
+		padding-top: 0.2em;
+		margin: 0 1em;
+		border-bottom: 1px solid @blue;
+		span {
+			color: @blue;
+			.-bold();
+		}
+	}
+}

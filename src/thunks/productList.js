@@ -1,10 +1,11 @@
 /* eslint-disable max-len */
-import StateUtils from '../utils/stateUtils';
-import fetch from '../utils/fetchWrapper';
-import LogUtils from '../utils/logUtils';
-import UrlUtils from '../utils/urlUtils';
-// import { notify } from '../utils/notify';
-import { receiveProductList, requestProductList } from '../actions/product';
+import StateUtils from 'Utils/stateUtils';
+import { decrementAPICount } from 'Actions/apiCount';
+import fetch from 'Utils/fetchWrapper';
+import LogUtils from 'Utils/logUtils';
+import UrlUtils from 'Utils/urlUtils';
+import { notify } from 'Utils/notify';
+import { receiveProductList, requestProductList } from 'Actions/product';
 
 export const fetchProductList = ({
 	cityCode,
@@ -44,6 +45,7 @@ export const fetchProductList = ({
 		})
 		.catch(err => {
 			LogUtils.error(err);
-			// notify.showNetworkError(err);
+			dispatch(decrementAPICount());
+			notify.showNetworkError(err);
 		});
 };

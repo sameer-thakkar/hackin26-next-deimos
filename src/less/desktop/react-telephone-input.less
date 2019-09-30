@@ -1,0 +1,105 @@
+@import '../common/common';
+
+.react-tel-input {
+	width: 100% !important;
+	padding: 2em 0.5em 0em 0;
+
+	input[type='tel'] {
+		border: none !important;
+		box-shadow: none !important;
+		padding: 0 0 0 44px !important;
+		// Animations
+		&.hidden {
+			visibility: hidden;
+		}
+
+		&:focus {
+			border-color: @white !important;
+			outline: none !important;
+		}
+
+		&.invalid-number {
+			background-color: @white !important;
+		}
+	}
+
+	.flag-dropdown {
+		border: none !important;
+		background-color: @white !important;
+		outline: none !important;
+		top: 2em !important;
+
+		.selected-flag {
+			width: 40px !important;
+			border: none !important;
+			padding: 0 !important;
+			background-color: @white !important;
+			outline: none !important;
+
+			.flag {
+				margin-top: 8px !important;
+				outline: none !important;
+			}
+
+			.arrow {
+				margin-left: 8px;
+				border-left: 4.3px solid transparent;
+				border-right: 4.3px solid transparent;
+				border-top: 4.3px solid @charcoal;
+
+				&.up {
+					border-top: none !important;
+					border-bottom: 4.3px solid @charcoal;
+				}
+			}
+		}
+	}
+
+	.country-list {
+		width: 28em !important;
+		height: 28em !important;
+		top: 3.5em !important;
+		box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.16) !important;
+		border: none !important;
+
+		.country {
+			display: flex !important;
+			white-space: normal !important;
+
+			&:hover {
+				background-color: @gray-eb !important;
+			}
+
+			&.highlight {
+				background-color: @gray-eb !important;
+			}
+		}
+
+		.preferred:nth-child(4) {
+			border-bottom: 0.5px solid @gray-light;
+		}
+
+		.country-name {
+			font-family: @font-family !important;
+			font-weight: normal !important;
+			line-height: 1.36 !important;
+			font-size: 1.4em !important;
+		}
+
+		.dial-code {
+			font-family: @font-family !important;
+			font-weight: 300 !important;
+			line-height: 1.36 !important;
+			font-size: 1.4em !important;
+			color: #595959 !important;
+		}
+	}
+}
+
+.telephone-input-label-animated {
+	color: @gray !important;
+	font-size: 10px !important;
+	text-transform: uppercase !important;
+	transform: translate3d(0, -1.4em, 0) !important;
+	transition: all 0.2s ease-in-out;
+}
