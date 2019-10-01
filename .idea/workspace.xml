@@ -2,21 +2,7 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="b270318b-9b89-4967-bdb1-d3997a92a50c" name="Default Changelist" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/_app.js" beforeDir="false" afterPath="$PROJECT_DIR$/pages/_app.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/common/citySelector.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/common/citySelector.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/common/citySelectorSearchStrip.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/common/citySelectorSearchStrip.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/common/searchBox.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/common/searchBox.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/core/common/languageSelector.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/core/common/languageSelector.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/core/common/linkWrapper.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/core/common/linkWrapper.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/desktop/browseByCategories.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/desktop/browseByCategories.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/desktop/hoverLink.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/desktop/hoverLink.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/containers/common/footer.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/containers/common/footer.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/containers/common/header.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/containers/common/header.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/containers/common/logo.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/containers/common/logo.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/containers/desktop/headerLoginBoxWrapper.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/containers/desktop/headerLoginBoxWrapper.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/thunks/user.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/thunks/user.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static/css/desktopStyles.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/desktopStyles.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/common/headoutPitch.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/common/headoutPitch.jsx" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
