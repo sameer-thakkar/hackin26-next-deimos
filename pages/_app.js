@@ -140,7 +140,7 @@ class AppElements extends App {
                 !UrlUtils.doesLocationIncludeString('help', location) ? (
                     <WhyHeadoutStrip key='whyHeadoutStrip' host={host} />
                 ) : null}
-                {this.shouldShowFooter() ? <Footer key='footer' /> : null}
+                {this.shouldShowFooter() ? <Footer key='footer' lang={paramLang} pathname={pathname} query={query} /> : null}
                 {/*<ServiceWorker key='service-worker' />*/}
                 {/*{this.shouldShowFooter() ? (*/}
                 {/*    <TimerBanner*/}

@@ -40,11 +40,11 @@ class FooterElements extends React.PureComponent {
 	socialSvg = require('Static/svg/social.svg');
 
 	render() {
-		const { landingUrl, city, host } = this.props;
+		const { landingUrl, city, host, location } = this.props;
 		const { citiesModalOpen, CitiesExpandedModal } = this.state;
 		const citiesMap = city.get('citiesMap');
 		const currentCityCode = city.get('currentCityCode');
-		const isNonHeadoutWhitelabelHost = isNonHeadoutWhitelabel({ host });
+		const isNonHeadoutWhitelabelHost = isNonHeadoutWhitelabel({ host: 'www.localhost.com' });
 		if (isNonHeadoutWhitelabelHost || host.startsWith('book.')) {
 			return null;
 		}
@@ -56,8 +56,8 @@ class FooterElements extends React.PureComponent {
 			>
 				<div className='footer'>
 					<div className='footer-left'>
-						<Logo clickUrl={landingUrl || '/'} />
-						<Conditional if={showPoweredByLogo({ host })}>
+						<Logo clickUrl={landingUrl || '/'}  host={host} location={location} />
+						<Conditional if={showPoweredByLogo({ host: 'www.localhost.com' })}>
 							<div className='powered-by-logo-image-wrapper'>
 								<img
 									src={constructImgixSourceUrl(
@@ -100,7 +100,7 @@ class FooterElements extends React.PureComponent {
 							<p>&copy; Headout Inc.</p>
 						</div>
 					</div>
-					<Conditional if={!isWhitelabel({ host })}>
+					<Conditional if={!isWhitelabel({ host: 'www.localhost.com' })}>
 						<div className='cities'>
 							<div className='footer-heading'>
 								<LSpan>{strings.FOOTER.HEADING.CITIES}</LSpan>
