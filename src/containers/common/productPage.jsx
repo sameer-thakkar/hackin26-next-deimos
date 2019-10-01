@@ -60,7 +60,7 @@ class ProductPageElements extends React.PureComponent {
 	static async getInitialProps ({store, query, pathname, isServer, asPath, req}) {
 		const {lang} = query;
 		const id = '7442';
-		console.log("aaaya", id);
+		// HACK
 		if(id !== '<anonymous>') {
 			await store.dispatch(changePage(PAGE_TYPES.PRODUCT));
 			await store.dispatch(resetBookingStore({id}));

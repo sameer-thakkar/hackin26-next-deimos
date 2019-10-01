@@ -10,6 +10,7 @@ import { fetchLanguages } from 'Thunks/language';
 import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category'
 import UrlUtils from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
+import "../static/css/desktopStyles.css";
 
 
 class AppElements extends App {
