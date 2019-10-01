@@ -48,7 +48,8 @@ const setIsLoggedInCookie = ({ isLoggedIn, cookies }) => {
 };
 
 export const fetchUserDetails = ({ cookies, req }) => (dispatch, getState) => {
-	const isLoggedInCookie = cookies.get(COOKIE.IS_LOGGED_IN);
+	// const isLoggedInCookie = cookies.get(COOKIE.IS_LOGGED_IN);
+	const isLoggedInCookie = false;
 	if (!isLoggedInCookie) return Promise.resolve();
 	const state = getState();
 	const currencyCode = StateUtils.getCurrentCurrency(state);

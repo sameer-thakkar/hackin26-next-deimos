@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import CategoryUtils from 'Utils/categoryUtils';
 import HeaderCategories from 'Containers/desktop/headerCategories';
 import CategoryImage from './categoryImage';
@@ -48,22 +48,29 @@ class BrowseByCategories extends React.Component {
 		return (
 			<div className='left-navigation'>
 				{superCategories.map((d, i) => {
-					const { id, childrenIds, displayName } = d;
+					const category = d.toJS();
+					const { id, childrenIds, displayName } = category;
 					return (
-						<Link
-							to={CategoryUtils.getCategoryUrl({
-								category: d,
-								paramLang,
-							})}
-							key={i}
-							className={`left-nav-anchor ${
-								superCategoryId === id ? 'active' : ''
-							}`}
-							onMouseEnter={() => this.setSuperCategoryId(id)}
-						>
-							<span>{displayName}</span>
-							{childrenIds.size > 0 ? this.downArrowSvg : null}
-						</Link>
+						<div className={`left-nav-anchor ${
+							superCategoryId === id ? 'active' : ''
+						}`} >
+							<Link
+								href={CategoryUtils.getCategoryUrl({
+									category: d,
+									paramLang,
+								})}
+								key={i}
+								className={`left-nav-anchor ${
+									superCategoryId === id ? 'active' : ''
+								}`}
+								onMouseEnter={() => this.setSuperCategoryId(id)}
+							>
+								<div>
+									<span>{displayName}</span>
+									{childrenIds.size > 0 ? this.downArrowSvg : null}
+								</div>
+							</Link>
+						</div>
 					);
 				})}
 			</div>

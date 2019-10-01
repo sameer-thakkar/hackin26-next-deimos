@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link, withRouter } from 'react-router';
+import {  withRouter } from 'react-router';
+import Link from 'next/link';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
 import { Cookies, withCookies } from 'react-cookie';
@@ -300,10 +301,12 @@ class HeaderElements extends React.PureComponent {
 	render() {
 		const {
 			landingUrl,
-			host,
 			fetchingStatus,
 			currentPage,
 			location,
+			query,
+			host,
+			lang
 		} = this.props;
 		if (isBookingFlowPage({ currentPage, location })) {
 			return null;
@@ -315,12 +318,15 @@ class HeaderElements extends React.PureComponent {
 					<div className={`header ${headerClass}`.trim()}>
 						<div className='header-first-row'>
 							<div className='left'>
-								<Logo clickUrl={landingUrl || '/'} />
+								<Logo clickUrl={landingUrl || '/'}  host={host} location={location}/>
 								<div className='city-search-box-wrapper'>
 									<CitySelectorSearchStrip
 										searchLocation={SEARCH_LOCATION.TOP}
 										onCityChange={this.cityChange}
 										host={host}
+										location={location}
+										query={query}
+										lang={lang}
 									/>
 								</div>
 							</div>
@@ -353,7 +359,7 @@ class HeaderElements extends React.PureComponent {
 									isLink={false}
 								>
 									<div className='content-wrapper display-flex'>
-										<LanguageSelector />
+										<LanguageSelector  	host={host}  location={location} query={query}/>
 										<div className='spacing' />
 										<CurrencySelector />
 									</div>
@@ -402,7 +408,10 @@ HeaderElements.propTypes = {
 
 const mapStateToProps = (state, ownProps) => {
 	const currentCityCode = StateUtils.getCurrentCityCode(state);
-	const paramLang = ownProps.params.lang;
+	const paramLang = ownProps.lang;
+	const location = {
+		pathname: ownProps.pathname
+	};
 	// fallback to default number on non-cities page
 	let categories;
 	let superCategories;
@@ -444,9 +453,10 @@ const mapStateToProps = (state, ownProps) => {
 		categoriesList: categories,
 		superCategories,
 		paramLang,
+		location,
 		languageMap: StateUtils.getLanguageMap(state),
 		citiesMap: StateUtils.getCitiesMap(state),
-		host: StateUtils.getHost(state),
+		host: 'www.localhost.com',
 		landingUrl: StateUtils.getUserLandingUrl(state),
 		isBot: StateUtils.isBot(state),
 	};
@@ -458,11 +468,11 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 				fetchCategoriesByCityCodeWithDepth({
 					cityCode,
 					depth: 3,
-					lang: ownProps.params.lang,
+					lang: ownProps.lang,
 				}),
 			);
 		} else {
-			dispatch(fetchSuperCategoriesAll({ lang: ownProps.params.lang }));
+			dispatch(fetchSuperCategoriesAll({ lang: ownProps.lang }));
 		}
 	},
 	onCitySelected: ({ cityCode, cookies }) => {
@@ -474,21 +484,21 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 			fetchCategoriesByCityCodeWithDepth({
 				cityCode,
 				depth: 3,
-				lang: ownProps.params.lang,
+				lang: ownProps.lang,
 			}),
 		);
 		dispatch(
 			fetchProductList({
 				cityCode,
 				params: 'sort-type=TRENDING',
-				lang: ownProps.params.lang,
+				lang: ownProps.lang,
 			}),
 		);
 		dispatch(
 			fetchProductList({
 				cityCode,
 				params: 'sort-type=POPULARITY',
-				lang: ownProps.params.lang,
+				lang: ownProps.lang,
 			}),
 		);
 	},
@@ -497,7 +507,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 			fetchCategoriesByCityCodeWithDepth({
 				cityCode,
 				depth: 3,
-				lang: ownProps.params.lang,
+				lang: ownProps.lang,
 			}),
 		);
 	},

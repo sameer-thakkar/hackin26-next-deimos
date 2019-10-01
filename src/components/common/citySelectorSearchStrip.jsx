@@ -40,18 +40,22 @@ class CitySelectorSearchStrip extends React.PureComponent {
 	};
 
 	render() {
-		const { host, searchLocation, shallNotTransit } = this.props;
+		const { host, searchLocation, shallNotTransit, query,location, lang } = this.props;
 		return (
 			<div className='city-selector-search-strip'>
 				<Conditional if={!isWhitelabel({ host })}>
 					<CitySelector
 						onCitySelected={this.onCitySelected}
 						shallNotTransit={shallNotTransit}
+						lang={lang}
+						location={location}
 					/>
 				</Conditional>
 				<SearchBox
 					registerOnSubmit={this.registerOnSubmit}
 					searchLocation={searchLocation}
+					location={location}
+					query={query}
 				/>
 				<div className='search-button' onClick={this.onSearchClick}>
 					<LSpan>{strings.SEARCH_BAR.CTA}</LSpan>

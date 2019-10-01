@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { withRouter } from 'react-router';
 import { connect } from 'react-redux';
 import StateUtils from 'Utils/stateUtils';
 import { defaultLogo, getLogo, getLogoUrl } from 'Constants/logo';
@@ -76,15 +75,14 @@ LogoSection.propTypes = {
 };
 
 const mapStateToProps = state => ({
-	host: StateUtils.getHost(state),
 	currentPage: StateUtils.getCurrentPage(state),
 });
 
-const Logo = withRouter(
+const Logo = (
 	connect(
 		mapStateToProps,
 		null,
-	)(LogoSection),
+	)(LogoSection)
 );
 
 export default Logo;

@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { browserHistory, Link, withRouter } from 'react-router';
+import { browserHistory} from 'react-router';
+import Link from 'next/link'
 import { connect } from 'react-redux';
 import { List } from 'immutable';
 import UrlUtils from 'Utils/urlUtils';
@@ -28,7 +29,7 @@ class CitySelectorElements extends React.PureComponent {
 			onCitySelected,
 			currentPage,
 			shallNotTransit,
-			params: { lang: paramLang },
+			lang: paramLang,
 		} = this.props;
 		const selectedCityCode = cityCodes.get(index);
 		onCitySelected(selectedCityCode);
@@ -59,7 +60,7 @@ class CitySelectorElements extends React.PureComponent {
 			.map(city => {
 				const { cityCode, displayName } = city;
 				const {
-					params: { lang: paramLang },
+					lang: paramLang,
 					location,
 				} = this.props;
 				const { q: searchQuery } = UrlUtils.getQueryObject(location);
@@ -74,7 +75,7 @@ class CitySelectorElements extends React.PureComponent {
 							cityCode,
 					  )}`;
 				return (
-					<Link to={url} className='block city-dropdown-link'>
+					<Link href={url} className='block city-dropdown-link'>
 						{displayName}
 					</Link>
 				);
@@ -116,6 +117,6 @@ const mapStateToProps = (state, ownProps) => ({
 	params: ownProps.params,
 });
 
-const CitySelector = withRouter(connect(mapStateToProps)(CitySelectorElements));
+const CitySelector = (connect(mapStateToProps)(CitySelectorElements));
 
 export default CitySelector;

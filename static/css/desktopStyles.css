@@ -2472,6 +2472,10 @@ p {
 .header-wrapper .header .header-second-row .left {
     display: flex;
     flex: 1;
+    align-items: flex-end;
+}
+.header-element{
+    margin-left: 3em;
 }
 .header-wrapper .header .header-second-row .left .header-element-wrapper {
     line-height: 6em;
@@ -2479,6 +2483,7 @@ p {
 }
 .header-wrapper .header .header-second-row .right {
     display: flex;
+    align-items: flex-end;
 }
 .header-wrapper .header .header-second-row .right .help-section {
     line-height: 6em;

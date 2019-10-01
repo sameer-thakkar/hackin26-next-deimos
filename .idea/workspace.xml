@@ -3,11 +3,20 @@
   <component name="ChangeListManager">
     <list default="true" id="b270318b-9b89-4967-bdb1-d3997a92a50c" name="Default Changelist" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/next.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/next.config.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pages/_app.js" beforeDir="false" afterPath="$PROJECT_DIR$/pages/_app.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/containers/common/productPage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/containers/common/productPage.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/yarn.lock" beforeDir="false" afterPath="$PROJECT_DIR$/yarn.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/common/citySelector.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/common/citySelector.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/common/citySelectorSearchStrip.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/common/citySelectorSearchStrip.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/common/searchBox.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/common/searchBox.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/core/common/languageSelector.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/core/common/languageSelector.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/core/common/linkWrapper.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/core/common/linkWrapper.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/desktop/browseByCategories.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/desktop/browseByCategories.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/desktop/hoverLink.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/desktop/hoverLink.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/containers/common/footer.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/containers/common/footer.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/containers/common/header.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/containers/common/header.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/containers/common/logo.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/containers/common/logo.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/containers/desktop/headerLoginBoxWrapper.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/containers/desktop/headerLoginBoxWrapper.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/thunks/user.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/thunks/user.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/css/desktopStyles.css" beforeDir="false" afterPath="$PROJECT_DIR$/static/css/desktopStyles.css" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -21,52 +30,6 @@
         <option value="JavaScript File" />
       </list>
     </option>
-  </component>
-  <component name="FindInProjectRecents">
-    <findStrings>
-      <find>notify.</find>
-      <find>Models/user</find>
-      <find>isomorphic-fetch</find>
-      <find>import { notify } from '../utils/notify';</find>
-      <find>console.log</find>
-      <find>IsomorphicServer/paperTrail</find>
-      <find>Models/AMBooking/bookable</find>
-      <find>./src/utils/bookingFlowUtils</find>
-      <find>../servers/errors</find>
-      <find>dateformat</find>
-      <find>window.</find>
-      <find>deferUtils</find>
-      <find>usingHeadoutWalletPay</find>
-      <find>?:</find>
-      <find>requestCurrencies</find>
-      <find>requestAnimFrameShimLayer</find>
-      <find>getProductPageTitle</find>
-      <find>params</find>
-      <find>fetchProduct</find>
-      <find>getAddressAsString</find>
-      <find>param</find>
-      <find>ProductOverview</find>
-      <find>ContentBookButton</find>
-      <find>location</find>
-      <find>import { Link } from 'react-router';</find>
-      <find>Link</find>
-      <find>wrap</find>
-      <find>fetch-collection-svg=false&amp;fetch-all-listing-prices=1&amp;language=en&amp;use-seatmap-prices=false</find>
-      <find>ProductCardComponentElements</find>
-      <find>onMountDispatch</find>
-    </findStrings>
-    <replaceStrings>
-      <replace />
-      <replace>../actions/</replace>
-      <replace>../utils/</replace>
-      <replace>// notify.</replace>
-      <replace>// import { notify } from '../utils/notify';</replace>
-      <replace>:</replace>
-      <replace>../models/</replace>
-    </replaceStrings>
-    <dirStrings>
-      <dir>$PROJECT_DIR$/src</dir>
-    </dirStrings>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -87,7 +50,7 @@
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
     <property name="nodejs_package_manager_path" value="yarn" />
     <property name="settings.editor.selected.configurable" value="preferences.sourceCode.JavaScript" />
-    <property name="ts.external.directory.path" value="$APPLICATION_HOME_DIR$/plugins/JavaScriptLanguage/jsLanguageServicesImpl/external" />
+    <property name="ts.external.directory.path" value="$PROJECT_DIR$/node_modules/typescript/lib" />
   </component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
@@ -117,7 +80,7 @@
       <option name="presentableId" value="Default" />
       <updated>1569509042629</updated>
       <workItem from="1569509043942" duration="23865000" />
-      <workItem from="1569938988565" duration="300000" />
+      <workItem from="1569938988565" duration="10272000" />
     </task>
     <servers />
   </component>

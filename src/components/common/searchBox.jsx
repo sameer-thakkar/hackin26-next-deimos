@@ -26,7 +26,6 @@ class SearchBoxElements extends React.PureComponent {
 		super(props, context);
 		this.state = {
 			isFocused: false,
-			query: props.query,
 		};
 	}
 
@@ -50,8 +49,8 @@ class SearchBoxElements extends React.PureComponent {
 
 	getPlaceholder = () => {
 		const { placeholder, query } = this.props;
-		if (query) return query;
-		if (placeholder) return placeholder;
+		// if (query) return query;
+		// if (placeholder) return placeholder;
 		return strings.SEARCH_BAR.PLACEHOLDER;
 	};
 
@@ -130,9 +129,9 @@ class SearchBoxElements extends React.PureComponent {
 
 const mapStateToProps = (state, ownProps) => {
 	const location = ownProps.location;
-	const { c, q: query } = location.query;
+	const query = ownProps.query;
 	const cityCode = UrlUtils.getApiString(
-		c || state.getIn(['city', 'currentCityCode']) || '',
+		 state.getIn(['city', 'currentCityCode']) || '',
 	);
 	return {
 		cityCode,

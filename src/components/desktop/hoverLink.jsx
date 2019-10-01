@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router';
+import Link from 'next/link';
 
 class HoverLink extends React.Component {
 	constructor(props) {
@@ -54,24 +54,28 @@ class HoverLink extends React.Component {
 			);
 		}
 		return (
-			<Link
-				to={to}
-				className={className}
-				onClick={this.onClick}
-				onMouseEnter={this.showPopupBox}
-				onMouseLeave={this.hidePopupBox}
-			>
-				<div className='header-element'>
-					<span>{text}</span>
-				</div>
-				<div
-					className={`popup-container ${
-						showPopup ? 'show-popup' : ''
-					}`}
+			<div className={className}>
+				<Link
+					href={to}
+					className={className}
+					onClick={this.onClick}
+					onMouseEnter={this.showPopupBox}
+					onMouseLeave={this.hidePopupBox}
 				>
-					{children}
-				</div>
-			</Link>
+					<div>
+						<div className='header-element'>
+							<span>{text}</span>
+						</div>
+						<div
+							className={`popup-container ${
+								showPopup ? 'show-popup' : ''
+							}`}
+						>
+							{children}
+						</div>
+					</div>
+				</Link>
+			</div>
 		);
 	};
 	toggleHover = () => {

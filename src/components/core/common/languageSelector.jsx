@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
 import { Cookies, withCookies } from 'react-cookie';
 import { Map } from 'immutable';
 import EmbedSVG from './embedSVG';
@@ -86,16 +85,15 @@ const mapStateToProps = (state, ownProps) => {
 
 	return {
 		languageMap,
-		paramLang: ownProps.params.lang,
-		location: ownProps.location,
+		paramLang: ownProps.query.lang,
 	};
 };
 
-const LanguageSelector = withRouter(
+const LanguageSelector = (
 	connect(
 		mapStateToProps,
 		null,
-	)(LanguageSelectorElements),
+	)(LanguageSelectorElements)
 );
 
 export default withCookies(LanguageSelector);

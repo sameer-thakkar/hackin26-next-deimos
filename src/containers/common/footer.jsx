@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import { connect } from 'react-redux';
 import { Cookies, withCookies } from 'react-cookie';
 import { List } from 'immutable/dist/immutable';
@@ -106,28 +106,28 @@ class FooterElements extends React.PureComponent {
 								<LSpan>{strings.FOOTER.HEADING.CITIES}</LSpan>
 							</div>
 							<div>
-								<Link to='/cities/new-york'>New York</Link>
+								<Link href='/cities/new-york'>New York</Link>
 							</div>
 							<div>
-								<Link to='/cities/las-vegas'>Las Vegas</Link>
+								<Link href='/cities/las-vegas'>Las Vegas</Link>
 							</div>
 							<div>
-								<Link to='/cities/rome'>Rome</Link>
+								<Link href='/cities/rome'>Rome</Link>
 							</div>
 							<div>
-								<Link to='/cities/paris'>Paris</Link>
+								<Link href='/cities/paris'>Paris</Link>
 							</div>
 							<div>
-								<Link to='/cities/london'>London</Link>
+								<Link href='/cities/london'>London</Link>
 							</div>
 							<div>
-								<Link to='/cities/dubai'>Dubai</Link>
+								<Link href='/cities/dubai'>Dubai</Link>
 							</div>
 							<div>
-								<Link to='/cities/barcelona'>Barcelona</Link>
+								<Link href='/cities/barcelona'>Barcelona</Link>
 							</div>
 							<div>
-								<Link to='/cities'>
+								<Link href='/cities'>
 									{this.getShowMoreText()}
 								</Link>
 							</div>
@@ -151,7 +151,7 @@ class FooterElements extends React.PureComponent {
 						</div>
 						<div>
 							<Link
-								to='/about-us'
+								href='/about-us'
 								rel='noreferrer noopener'
 								target='_blank'
 							>
@@ -160,7 +160,7 @@ class FooterElements extends React.PureComponent {
 						</div>
 						<div>
 							<Link
-								to='/help'
+								href='/help'
 								rel='noreferrer noopener'
 								target='_blank'
 							>
@@ -169,7 +169,7 @@ class FooterElements extends React.PureComponent {
 						</div>
 						<div>
 							<Link
-								to='/careers'
+								href='/careers'
 								rel='nofollow noreferrer noopener'
 								target='_blank'
 							>
@@ -178,7 +178,7 @@ class FooterElements extends React.PureComponent {
 						</div>
 						<div>
 							<Link
-								to='https://blog.headout.com/'
+								href='https://blog.headout.com/'
 								rel='noreferrer noopener'
 								target='_blank'
 							>
@@ -187,7 +187,7 @@ class FooterElements extends React.PureComponent {
 						</div>
 						<div>
 							<Link
-								to='/privacy-policy'
+								href='/privacy-policy'
 								rel='nofollow noreferrer noopener'
 								target='_blank'
 							>
@@ -196,7 +196,7 @@ class FooterElements extends React.PureComponent {
 						</div>
 						<div>
 							<Link
-								to='/terms-of-use'
+								href='/terms-of-use'
 								rel='nofollow noreferrer noopener'
 								target='_blank'
 							>
