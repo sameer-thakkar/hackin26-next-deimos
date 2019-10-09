@@ -36,7 +36,7 @@ class UrlUtils {
 		// 		// 	return process.env.API_BASE_URL_INTERNAL;
 		// 		// }
 		// 		// return process.env.API_BASE_URL;
-		return 'https://api.test-headout.com';
+		return 'https://api.headout.com';
 	}
 
 	static getApiCDNBaseUrl({ state = new Map() }) {
@@ -44,7 +44,7 @@ class UrlUtils {
 		// 	return UrlUtils.getApiBaseUrl();
 		// }
 		// return process.env.API_CDN_BASE_URL;
-		return 'https://api.test-headout.com';
+		return 'https://api.headout.com';
 	}
 
 	/**
