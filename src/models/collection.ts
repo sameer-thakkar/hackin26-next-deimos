@@ -2,7 +2,7 @@ import { List, Record } from 'immutable';
 
 class Collection extends Record({
 	displayName: '',
-	id: Number,
+	id: null,
 	imageUrl: '',
 	name: '',
 	tags: null,
