@@ -6,9 +6,9 @@ class CollectionSearchResult extends Record(
 		displayName: '',
 		id: null,
 		imageUrl: '',
-		isHidden: Boolean,
+		isHidden: null,
 		name: null,
-		tags: Array,
+		tags: null,
 	},
 	'CollectionSearchResult',
 ) {
