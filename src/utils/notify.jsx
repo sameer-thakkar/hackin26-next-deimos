@@ -70,7 +70,7 @@ const show = (text, type, timeout = defaultTimeout) => {
 const showNetworkError = err => {
 	if (EnvUtils.isServer() || !err) return;
 	// Send Analytics Events in case of API Failure
-	sendAnalyticsEvent(err);
+	// sendAnalyticsEvent(err);
 	if (err.status) show(err.message, 'error');
 };
 
