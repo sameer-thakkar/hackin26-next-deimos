@@ -58,8 +58,7 @@ class ProductPageElements extends React.PureComponent {
 	};
 
 	static async getInitialProps ({store, query, pathname, isServer, asPath, req}) {
-		const {lang} = query;
-		const id = '7442';
+		const {id, lang} = query;
 		// HACK
 		if(id !== '<anonymous>') {
 			await store.dispatch(changePage(PAGE_TYPES.PRODUCT));
@@ -82,7 +81,8 @@ class ProductPageElements extends React.PureComponent {
 		}
 		return {
 			id,
-			lang: lang || 'en'
+			lang: lang || 'en',
+			query
 		}
 	}
 
@@ -160,7 +160,7 @@ class ProductPageElements extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const {id, lang} = ownProps;
+	const {id, lang, query} = ownProps;
 	const currentCityCode = state.getIn(['city', 'currentCityCode']);
 	const similarProductIds =
 		state.getIn(['similarProductStore', String(id), 'productIdList']) ||

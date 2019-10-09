@@ -11,7 +11,6 @@ import LoadingDots from 'Components/core/common/loadingDots';
 class HeaderLoginBoxElement extends React.PureComponent {
 	componentDidMount() {
 		const { onFetchUserDetails, cookies } = this.props;
-		console.log("aaya1", cookies);
 		onFetchUserDetails({ cookies });
 	}
 

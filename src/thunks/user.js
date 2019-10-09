@@ -57,7 +57,6 @@ export const fetchUserDetails = ({ cookies, req }) => (dispatch, getState) => {
 	dispatch(requestUserDetails(currencyCode));
 	const url = `${UrlUtils.getApiBaseUrl()}/api/v2/account/get/customer-details${currencyParam}`;
 	const options = { headers: { cookie: cookies } };
-	console.log("options ka ka ", options);
 	return fetch(url, options)
 		.then(response => {
 			return response.json()

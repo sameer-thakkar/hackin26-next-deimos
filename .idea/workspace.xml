@@ -2,17 +2,10 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="b270318b-9b89-4967-bdb1-d3997a92a50c" name="Default Changelist" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/next-deimos.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/next-deimos.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/_app.js" beforeDir="false" afterPath="$PROJECT_DIR$/pages/_app.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/common/headerLoginBox.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/common/headerLoginBox.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/containers/common/facebookLoginButton.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/containers/common/facebookLoginButton.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/containers/common/header.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/containers/common/header.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/containers/common/productPage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/containers/common/productPage.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/containers/desktop/headerLoginBoxWrapper.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/containers/desktop/headerLoginBoxWrapper.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/thunks/user.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/thunks/user.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/utils/hostUtils.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/utils/hostUtils.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/yarn.lock" beforeDir="false" afterPath="$PROJECT_DIR$/yarn.lock" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
