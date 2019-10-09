@@ -52,7 +52,7 @@ export const isWhitelabel = ({ host }) => {
 			return false;
 		}
 		default:
-			return true;
+			return false;
 	}
 };
 

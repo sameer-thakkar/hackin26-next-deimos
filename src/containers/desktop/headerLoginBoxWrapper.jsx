@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { Cookies, withCookies } from 'react-cookie';
 import StateUtils from 'Utils/stateUtils';
 import { fetchUserDetails, signOut } from 'Thunks/user';
 import HeaderLoginBox from 'Components/common/headerLoginBox';
@@ -12,6 +11,7 @@ import LoadingDots from 'Components/core/common/loadingDots';
 class HeaderLoginBoxElement extends React.PureComponent {
 	componentDidMount() {
 		const { onFetchUserDetails, cookies } = this.props;
+		console.log("aaya1", cookies);
 		onFetchUserDetails({ cookies });
 	}
 
@@ -29,7 +29,7 @@ class HeaderLoginBoxElement extends React.PureComponent {
 			cookies,
 			isFetchingUser,
 		} = this.props;
-		const isLoggedInCookie = false;
+		const isLoggedInCookie = cookies[COOKIE.IS_LOGGED_IN];
 		if (user) {
 			return (
 				<HeaderUserBox
@@ -41,11 +41,12 @@ class HeaderLoginBoxElement extends React.PureComponent {
 				/>
 			);
 		}
-		return !isFetchingUser && !isLoggedInCookie ? (
-			<HeaderLoginBox />
-		) : (
-			<LoadingDots />
-		);
+		// return !isFetchingUser && !isLoggedInCookie ? (
+		// 	<HeaderLoginBox  cookies={cookies}/>
+		// ) : (
+		// 	<LoadingDots />
+		// );
+		return <HeaderLoginBox  cookies={cookies}/>
 	}
 }
 
@@ -55,7 +56,6 @@ HeaderLoginBoxElement.propTypes = {
 	wishlistCount: PropTypes.number.isRequired,
 	onSignOut: PropTypes.func.isRequired,
 	showWishlist: PropTypes.bool,
-	cookies: PropTypes.instanceOf(Cookies).isRequired,
 	onFetchUserDetails: PropTypes.func.isRequired,
 	isFetchingUser: PropTypes.bool,
 };
@@ -76,11 +76,10 @@ const mapDispatchToProps = dispatch => ({
 	},
 });
 
-const HeaderLoginBoxWrapper = withCookies(
+const HeaderLoginBoxWrapper =
 	connect(
 		mapStateToProps,
 		mapDispatchToProps,
-	)(HeaderLoginBoxElement),
-);
+	)(HeaderLoginBoxElement);
 
 export default HeaderLoginBoxWrapper;

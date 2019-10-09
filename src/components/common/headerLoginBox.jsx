@@ -83,7 +83,7 @@ class HeaderLoginBox extends React.Component {
 					className={`login-popup ${showHover ? 'hovered' : ''}`}
 					onMouseEnter={this.onMouseEnter}
 				>
-					<LoginWrapper />
+					<LoginWrapper  cookies={this.props.cookies}/>
 					<div className='login-pitch'>
 						<div className='login-pitch-header'>
 							<LSpan>

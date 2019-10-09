@@ -4,7 +4,6 @@ import {  withRouter } from 'react-router';
 import Link from 'next/link';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
-import { Cookies, withCookies } from 'react-cookie';
 import CitySelectorSearchStrip from 'Components/common/citySelectorSearchStrip';
 import { fetchProductList } from 'Thunks/productList';
 import { changeCity } from 'Actions/city';
@@ -229,11 +228,12 @@ class HeaderElements extends React.PureComponent {
 		return new List([headoutPicks, bestSellers, ...topThreeCategories]);
 	};
 
-	cityChange = ({ cityCode: nextCityCode, cookies }) => {
+	cityChange = ({ cityCode: nextCityCode }) => {
 		const {
 			currentCityCode: prevCityCode,
 			onCitySelected,
 			onCityChange,
+			cookies
 		} = this.props;
 		const isSearchPage = this.checkIfSearchPage(this.props);
 		if (isSearchPage && prevCityCode !== nextCityCode) {
@@ -306,7 +306,8 @@ class HeaderElements extends React.PureComponent {
 			location,
 			query,
 			host,
-			lang
+			lang,
+			cookies
 		} = this.props;
 		if (isBookingFlowPage({ currentPage, location })) {
 			return null;
@@ -331,7 +332,7 @@ class HeaderElements extends React.PureComponent {
 								</div>
 							</div>
 							<div className='right'>
-								<HeaderLoginBoxWrapper showWishlist={true} />
+								<HeaderLoginBoxWrapper showWishlist={true} cookies={cookies}/>
 							</div>
 							<Loader fetchingStatus={fetchingStatus} />
 						</div>
@@ -402,7 +403,6 @@ HeaderElements.propTypes = {
 	superCategories: PropTypes.object,
 	languageMap: PropTypes.object,
 	citiesMap: PropTypes.object,
-	cookies: PropTypes.instanceOf(Cookies).isRequired,
 	host: PropTypes.string.isRequired,
 };
 
@@ -514,13 +514,11 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 });
 
 const Header = noSSR(
-	withCookies(
 		withRouter(
 			connect(
 				mapStateToProps,
 				mapDispatchToProps,
 			)(HeaderElements),
-		),
 	),
 );
 

@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { Cookies, withCookies } from 'react-cookie';
 import { fetchUserDetails, submitFbLoginToken } from 'Thunks/user';
 import KeyUtils from 'Utils/keyUtils';
 import EmbedSvg from 'Components/core/common/embedSVG';
@@ -25,7 +24,6 @@ class FacebookLoginButtonElements extends React.PureComponent {
 		version: PropTypes.string,
 		children: PropTypes.object,
 		onClick: PropTypes.func,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
 	};
 
 	static defaultProps = {
@@ -175,11 +173,11 @@ const mapDispatchToProps = dispatch => ({
 	},
 });
 
-const FacebookLoginButton = withCookies(
+const FacebookLoginButton =
 	connect(
 		null,
 		mapDispatchToProps,
-	)(FacebookLoginButtonElements),
+	)(FacebookLoginButtonElements
 );
 
 export default FacebookLoginButton;

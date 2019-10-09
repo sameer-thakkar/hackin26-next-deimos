@@ -8,6 +8,7 @@ import {
 	requestAffiliateResetPassword,
 	requestUserDetails,
 } from 'Actions/user';
+import clientCookies from 'js-cookie';
 import { COOKIE, LOGIN_TYPE, TIME } from 'Constants/constants';
 import UrlUtils from 'Utils/urlUtils';
 import LogUtils from 'Utils/logUtils';
@@ -22,14 +23,14 @@ import StringUtils from 'Utils/stringUtils';
 
 const setUserProfileTypeCookie = ({ userProfileType, cookies }) => {
 	if (userProfileType === ProfileType.AFFILIATE) {
-		cookies.set(COOKIE.USER_PROFILE_TYPE, ProfileType.AFFILIATE, {
+		clientCookies.set(COOKIE.USER_PROFILE_TYPE, ProfileType.AFFILIATE, {
 			httpOnly: false,
 			secure: true,
 			maxAge: 1 * TIME.SECONDS_IN_YEARS,
 			path: '/',
 		});
 	} else {
-		cookies.set(COOKIE.USER_PROFILE_TYPE, ProfileType.CUSTOMER, {
+		clientCookies.set(COOKIE.USER_PROFILE_TYPE, ProfileType.CUSTOMER, {
 			httpOnly: false,
 			secure: true,
 			maxAge: 1 * TIME.SECONDS_IN_YEARS,
@@ -39,7 +40,7 @@ const setUserProfileTypeCookie = ({ userProfileType, cookies }) => {
 };
 
 const setIsLoggedInCookie = ({ isLoggedIn, cookies }) => {
-	cookies.set(COOKIE.IS_LOGGED_IN, isLoggedIn, {
+	clientCookies.set(COOKIE.IS_LOGGED_IN, isLoggedIn, {
 		httpOnly: false,
 		secure: true,
 		maxAge: 1 * TIME.SECONDS_IN_YEARS,
@@ -48,17 +49,19 @@ const setIsLoggedInCookie = ({ isLoggedIn, cookies }) => {
 };
 
 export const fetchUserDetails = ({ cookies, req }) => (dispatch, getState) => {
-	// const isLoggedInCookie = cookies.get(COOKIE.IS_LOGGED_IN);
-	const isLoggedInCookie = false;
-	if (!isLoggedInCookie) return Promise.resolve();
+	// const isLoggedInCookie = cookies[COOKIE.IS_LOGGED_IN];
+	// if (!isLoggedInCookie) return Promise.resolve();
 	const state = getState();
 	const currencyCode = StateUtils.getCurrentCurrency(state);
 	const currencyParam = currencyCode ? `?base-currency=${currencyCode}` : '';
 	dispatch(requestUserDetails(currencyCode));
 	const url = `${UrlUtils.getApiBaseUrl()}/api/v2/account/get/customer-details${currencyParam}`;
-	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
+	const options = { headers: { cookie: cookies } };
+	console.log("options ka ka ", options);
 	return fetch(url, options)
-		.then(response => response.json())
+		.then(response => {
+			return response.json()
+		})
 		.then(json => {
 			setUserProfileTypeCookie({
 				userProfileType: json.userProfileType,
@@ -270,8 +273,8 @@ export const signOut = ({ cookies }) => (dispatch, getState) => {
 			if (json.success !== true) {
 				throw new Error('Logout failed');
 			}
-			cookies.remove(COOKIE.USER_PROFILE_TYPE, { domain });
-			cookies.remove(COOKIE.IS_LOGGED_IN, { domain });
+			clientCookies.remove(COOKIE.USER_PROFILE_TYPE, { domain });
+			clientCookies.remove(COOKIE.IS_LOGGED_IN, { domain });
 			dispatch(deleteUserDetails());
 		})
 		.then(() => {

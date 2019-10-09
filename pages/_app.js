@@ -1,7 +1,10 @@
 import React from 'react'
 import App from 'next/app'
+import Head from 'next/head'
 import { Provider } from 'react-redux'
 import withRedux from 'next-redux-wrapper'
+import nextCookie from 'next-cookies'
+import cookie from 'js-cookie'
 import configureStore from '../src/store/configureStore'
 import { GoogleTranslate } from 'Components/common/googleTranslate';
 import PromotionalPopup from 'Components/desktop/promotionalPopup'
@@ -27,15 +30,19 @@ import WhyHeadoutStrip from 'Components/desktop/whyHeadoutStrip';
 import FacebookSDK from 'Components/common/facebookSDK';
 import SiftAnalytics from 'Components/common/sift';
 import GoogleAuth from 'Components/common/googleAuth';
+import initCookies from 'Utils/initialiseCookies';
 import EnvUtils from 'Utils/envUtils';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import "../static/css/desktopStyles.css";
 
 class AppElements extends App {
     static async getInitialProps ({ Component, ctx }) {
-        const {query, store, pathname} = ctx;
+        const {query, store, pathname, res, req} = ctx;
         const paramLang = query.lang || 'en';
-
+        const allCookies = nextCookie(ctx);
+        // if(req){
+        //     initCookies(req, res, allCookies, ctx);
+        // }
         const pageProps = Component.getInitialProps
             ? await Component.getInitialProps(ctx)
             : {};
@@ -52,7 +59,6 @@ class AppElements extends App {
                 }),
             )
             : null;
-
         await  store.dispatch(fetchCities());
         await  store.dispatch(fetchCurrencies());
         await  store.dispatch(fetchLanguages());
@@ -61,8 +67,13 @@ class AppElements extends App {
             pathname,
             query,
             paramLang,
-            host: 'www.localhost.com'
+            host: 'www.localhost.com',
+            allCookies
         }
+    }
+
+    componentDidMount() {
+        cookie.set('is-logged-in', false);
     }
 
     /* Hacky solution to not show footer in variant and seatmap page */
@@ -99,7 +110,8 @@ class AppElements extends App {
             Component,
             pageProps,
             store,
-            query
+            query,
+            allCookies
         } = this.props;
         const location = {
             pathname
@@ -111,8 +123,11 @@ class AppElements extends App {
                 : 'header-spacing';
         return (
             <Provider store={store}>
+                <Head>
+                    <script src='https://apis.google.com/js/platform.js'></script>
+                </Head>
                 <Notifications key='notifications' />
-                {this.shouldShowHeader() ? <Header key='header'  lang={paramLang} pathname={pathname} query={query}/> : null}
+                {this.shouldShowHeader() ? <Header key='header'  lang={paramLang} pathname={pathname} query={query} cookies={allCookies}/> : null}
                 {!UrlUtils.doesLocationIncludeString('help', location) ? (
                     <LiveChat key='live-chat' />
                 ) : null}
