@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Cookies, withCookies } from 'react-cookie';
+import cookie from 'js-cookie';
 import { connect } from 'react-redux';
 import KeyUtils from 'Utils/keyUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -11,7 +11,6 @@ import LogUtils from 'Utils/logUtils';
 
 class FullStory extends React.Component {
 	static propTypes = {
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
 		isBot: PropTypes.bool.isRequired,
 		currentPage: PropTypes.string,
 	};
@@ -41,7 +40,7 @@ class FullStory extends React.Component {
 	}
 
 	initializeIfApplicable() {
-		const { cookies, isBot, currentPage } = this.props;
+		const { isBot, currentPage } = this.props;
 
 		// Only proceed if not already initialized.
 		if (this.state && this.state.initialized) {
@@ -49,7 +48,7 @@ class FullStory extends React.Component {
 		}
 
 		// Do not proceed forward for bots or display traffic.
-		if (isBot || cookies.get(COOKIE.IS_DISPLAY_TRAFFIC)) {
+		if (isBot || cookie.get(COOKIE.IS_DISPLAY_TRAFFIC)) {
 			return;
 		}
 
@@ -139,9 +138,4 @@ const mapStateToProps = (state, _ownProps) => ({
 	currentPage: StateUtils.getCurrentPage(state),
 });
 
-export default withCookies(
-	connect(
-		mapStateToProps,
-		null,
-	)(FullStory),
-);
+export default connect(mapStateToProps, null)(FullStory);

@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import React from 'react';
-import { withRouter } from 'react-router';
-import { Cookies, withCookies } from 'react-cookie';
+import cookie from 'js-cookie';
+import {withRouter} from 'next/router';
 import { connect } from 'react-redux';
 import {
 	HASOFFER_OFFER_ID_COOKIE_KEY,
@@ -15,22 +15,21 @@ const TIME_ONE_MONTH = 30 * 24 * 3600; // in secs
 
 class HasOffers extends React.Component {
 	static propTypes = {
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
 		location: PropTypes.object.isRequired,
 	};
 
 	componentDidMount() {
-		const { cookies, location } = this.props;
+		const { location } = this.props;
 		const hasofferTransactionId =
 			location.query[HASOFFER_TRANSACTION_ID_KEY];
 		const hasofferOfferId = location.query[HASOFFER_OFFER_ID_KEY];
 		if (hasofferOfferId && hasofferTransactionId) {
-			cookies.set(
+			cookie.set(
 				HASOFFER_TRANSACTION_ID_COOKIE_KEY,
 				hasofferTransactionId,
 				{ maxAge: TIME_ONE_MONTH, path: '/' },
 			);
-			cookies.set(HASOFFER_OFFER_ID_COOKIE_KEY, hasofferOfferId, {
+			cookie.set(HASOFFER_OFFER_ID_COOKIE_KEY, hasofferOfferId, {
 				maxAge: TIME_ONE_MONTH,
 				path: '/',
 			});
@@ -47,8 +46,8 @@ class HasOffers extends React.Component {
 }
 
 const mapStateToProps = (state, ownProps) => ({
-	location: ownProps.location,
+	location: ownProps.router,
 });
-const connectHasOffers = withRouter(connect(mapStateToProps)(HasOffers));
+const connectHasOffers = withRouter(connect(mapStateToProps, null)(HasOffers));
 
-export default withCookies(connectHasOffers);
+export default connectHasOffers;
