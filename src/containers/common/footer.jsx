@@ -2,7 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
 import { connect } from 'react-redux';
-import { Cookies, withCookies } from 'react-cookie';
+import { withRouter } from 'next/router';
+import cookie from 'js-cookie';
 import { List } from 'immutable/dist/immutable';
 import Conditional from 'Components/core/common/conditional';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
@@ -24,7 +25,6 @@ class FooterElements extends React.PureComponent {
 		currentPage: PropTypes.string.isRequired,
 		landingUrl: PropTypes.string,
 		currentCityCode: PropTypes.string,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
 		cityCodes: PropTypes.instanceOf(List).isRequired,
 	};
 
@@ -40,7 +40,7 @@ class FooterElements extends React.PureComponent {
 	socialSvg = require('Static/svg/social.svg');
 
 	render() {
-		const { landingUrl, city, host, location } = this.props;
+		const { landingUrl, city, host, router:location } = this.props;
 		const { citiesModalOpen, CitiesExpandedModal } = this.state;
 		const citiesMap = city.get('citiesMap');
 		const currentCityCode = city.get('currentCityCode');
@@ -295,7 +295,7 @@ const mapStateToProps = (state, _ownProps) => ({
 
 const mapDispatchToProps = _dispatch => ({});
 
-const Footer = withCookies(
+const Footer = withRouter(
 	connect(
 		mapStateToProps,
 		mapDispatchToProps,

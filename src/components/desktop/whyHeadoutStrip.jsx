@@ -1,12 +1,15 @@
 /* Node modules */
 import React from 'react';
 import PropTypes from 'prop-types';
+import {withRouter} from 'next/router';
 /* Comps */
 import EmbedSvg from '../core/common/embedSVG';
 /* Const */
 import { strings } from 'Constants/strings';
 import LSpan from '../core/common/localizedTags/localizedSpan';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
+import UrlUtils from "Utils/urlUtils";
+import PlatformUtils from "Utils/platformUtils";
 
 class WhyHeadoutStrip extends React.PureComponent {
 	static propTypes = {
@@ -18,6 +21,16 @@ class WhyHeadoutStrip extends React.PureComponent {
 		super(props);
 		this.bookingFlowSvgs = require('Static/svg/trust.svg');
 	}
+
+	shouldShowWhyTrustElement = () => {
+		const { router : location} = this.props;
+		return (
+			PlatformUtils.isDesktop() &&
+			!UrlUtils.doesLocationIncludeString('svg-variant', location) &&
+			!UrlUtils.doesLocationIncludeString('seatmap-variant', location) &&
+			!UrlUtils.doesLocationIncludeString('help', location)
+		);
+	};
 
 	getWhyBlock(svg, title, description) {
 		return (
@@ -31,10 +44,17 @@ class WhyHeadoutStrip extends React.PureComponent {
 				<LSpan className='block-description'>{description}</LSpan>
 			</div>
 		);
-	}
+	};
 
 	render() {
+		if(!this.shouldShowWhyTrustElement()){
+			return null;
+		}
 		const { host } = this.props;
+		const isNonHeadoutWhitelabelHost = isNonHeadoutWhitelabel({ host });
+		if (isNonHeadoutWhitelabelHost) {
+			return null;
+		}
 		const feefoStarsSvg = (
 			<div>
 				{'4.4/5  '}
@@ -45,10 +65,6 @@ class WhyHeadoutStrip extends React.PureComponent {
 				/>
 			</div>
 		);
-		const isNonHeadoutWhitelabelHost = isNonHeadoutWhitelabel({ host });
-		if (isNonHeadoutWhitelabelHost) {
-			return null;
-		}
 		return (
 			<div className='why-headout-strip-container'>
 				<LSpan className='title'>{strings.GWHS_TITLE_DESKTOP}</LSpan>
@@ -83,4 +99,4 @@ class WhyHeadoutStrip extends React.PureComponent {
 	}
 }
 
-export default WhyHeadoutStrip;
+export default withRouter(WhyHeadoutStrip);

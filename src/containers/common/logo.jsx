@@ -76,6 +76,7 @@ LogoSection.propTypes = {
 
 const mapStateToProps = state => ({
 	currentPage: StateUtils.getCurrentPage(state),
+	host: StateUtils.getHost(state)
 });
 
 const Logo = (

@@ -1,7 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {  withRouter } from 'react-router';
 import Link from 'next/link';
+import cookie from 'js-cookie';
+import {withRouter} from 'next/router';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
 import CitySelectorSearchStrip from 'Components/common/citySelectorSearchStrip';
@@ -39,7 +40,6 @@ import CategoryUtils from 'Utils/categoryUtils';
 import HeaderLoginBoxWrapper from '../desktop/headerLoginBoxWrapper';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import noSSR from 'Components/core/common/noSSR';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 
 class HeaderElements extends React.PureComponent {
@@ -319,7 +319,7 @@ class HeaderElements extends React.PureComponent {
 					<div className={`header ${headerClass}`.trim()}>
 						<div className='header-first-row'>
 							<div className='left'>
-								<Logo clickUrl={landingUrl || '/'}  host={host} location={location}/>
+								<Logo clickUrl={landingUrl || '/'}  location={location}/>
 								<div className='city-search-box-wrapper'>
 									<CitySelectorSearchStrip
 										searchLocation={SEARCH_LOCATION.TOP}
@@ -408,10 +408,12 @@ HeaderElements.propTypes = {
 
 const mapStateToProps = (state, ownProps) => {
 	const currentCityCode = StateUtils.getCurrentCityCode(state);
-	const paramLang = ownProps.lang;
-	const location = {
-		pathname: ownProps.pathname
-	};
+	const {
+		router: location,
+	} = ownProps;
+	const {query} = location;
+	const {lang} = query;
+	const paramLang = lang || 'en';
 	// fallback to default number on non-cities page
 	let categories;
 	let superCategories;
@@ -440,23 +442,26 @@ const mapStateToProps = (state, ownProps) => {
 	// limit categories to 16 max
 	categories = categories.slice(0, 16);
 	const user = StateUtils.getUser(state);
+	const cookies = cookie.get();
 	return {
-		currentPage: StateUtils.getCurrentPage(state),
 		currentCityCode,
+		user,
+		query,
+		cookies,
+		superCategories,
+		paramLang,
+		location,
+		currentPage: StateUtils.getCurrentPage(state),
 		languageCode: StateUtils.getCurrentLanguageCode(state),
 		currencyCode: StateUtils.getCurrentCurrency(state),
 		currentCityPhoneNumber: StateUtils.getCurrentCity(state)
 			? StateUtils.getCurrentCity(state).get('phoneNumber')
 			: HEADOUT_SUPPORT_LINE,
 		fetchingStatus: StateUtils.getFetchingStatus(state),
-		user,
 		categoriesList: categories,
-		superCategories,
-		paramLang,
-		location,
 		languageMap: StateUtils.getLanguageMap(state),
 		citiesMap: StateUtils.getCitiesMap(state),
-		host: 'www.localhost.com',
+		host: StateUtils.getHost(state),
 		landingUrl: StateUtils.getUserLandingUrl(state),
 		isBot: StateUtils.isBot(state),
 	};
@@ -513,13 +518,8 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 });
 
-const Header = noSSR(
-		withRouter(
-			connect(
-				mapStateToProps,
-				mapDispatchToProps,
-			)(HeaderElements),
-	),
+const Header =
+	withRouter(connect(mapStateToProps, mapDispatchToProps)(HeaderElements)
 );
 
 export default Header;

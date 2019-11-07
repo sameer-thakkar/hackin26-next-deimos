@@ -28,7 +28,9 @@ class Image extends React.PureComponent {
 		const otherProps = this.getOtherProps();
 		const isImgixUrl = /imgix/.test(url);
 		/* eslint-disable jsx-a11y/img-has-alt */
-		if (!isImgixUrl) return <img src={url} {...otherProps} />;
+		if (!isImgixUrl) {
+			return <img src={url} {...otherProps} />;
+		}
 		const strippedUrl = url ? url.split('?')[0] : '';
 		const cdnUrl = strippedUrl.replace(
 			'headout-s3.imgix.net',

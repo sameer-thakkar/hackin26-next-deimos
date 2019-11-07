@@ -131,11 +131,6 @@ class ProductPageElements extends React.PureComponent {
 		// this.updateDocumentTitle();
 	}
 
-	shouldDisableTranslate = () => {
-		const { language } = this.props.product;
-		return language === this.props.lang.toUpperCase();
-	};
-
 	updateDocumentTitle = () => {
 		const { product } = this.props;
 		document.title =

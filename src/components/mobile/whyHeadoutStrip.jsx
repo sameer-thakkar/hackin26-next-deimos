@@ -4,7 +4,7 @@ import EmbedSvg from 'Components/core/common/embedSVG';
 import { strings } from 'Constants/strings';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 
-class WhyHeadoutStrip extends React.PureComponent {
+class WhyHeadoutStrip extends React.Component {
 	static propTypes = {
 		footerMode: PropTypes.bool,
 		host: PropTypes.string.isRequired,

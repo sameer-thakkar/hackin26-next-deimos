@@ -38,11 +38,10 @@ import ReadMoreBox from 'Components/core/common/readMoreBox';
 import Summary from 'Components/common/summary';
 import MissingAnyInfo from 'Components/common/missingAnyInfo';
 
-class ProductPageElements extends ProductPageBase {
+class ProductPageElement extends React.Component{
 	productPageSvg = require('Static/svg/product.svg');
 
 	componentDidMount() {
-		super.componentDidMount();
 		const { product, topReviews } = this.props;
 		if (product && topReviews) {
 			this.preCalculate(this.props);
@@ -52,7 +51,6 @@ class ProductPageElements extends ProductPageBase {
 
 	componentDidUpdate(prevProps, prevState) {
 		const { product, topReviews } = this.props;
-		super.componentDidUpdate(prevProps, prevState);
 		if (product && product !== prevProps.product) {
 			this.setupExitIntent();
 		}
@@ -60,6 +58,12 @@ class ProductPageElements extends ProductPageBase {
 			this.preCalculate(this.props);
 		}
 	}
+
+	shouldDisableTranslate = () => {
+		const { language } = this.props.product;
+		return language === this.props.lang.toUpperCase();
+	};
+
 
 	preCalculate = props => {
 		this.address = ProductUtils.getAddressAsString(props.product);
@@ -366,7 +370,7 @@ class ProductPageElements extends ProductPageBase {
 						</div>
 						<Sticky>
 							<div className='product-wrapper-right'>
-								<BookButtonCard product={product} host={host} />
+								<BookButtonCard product={product} host={host} id={id} />
 								{isInventoryAvailable ? (
 									''
 								) : (
@@ -427,10 +431,14 @@ class ProductPageElements extends ProductPageBase {
 	}
 }
 
-const asDesktopProductPage = asDesktopServerPage(serverFunctions);
-const makeDesktopProductPage = comp =>
-	asDesktopProductPage(connectProductPage(comp));
+// const asDesktopProductPage = asDesktopServerPage(serverFunctions);
+// const makeDesktopProductPage = comp =>
+// 	asDesktopProductPage(connectProductPage(comp));
+//
+// const ProductPage = makeDesktopProductPage(ProductPageElements);
+//
+// export default withCookies(ProductPage);
 
-const ProductPage = makeDesktopProductPage(ProductPageElements);
+const ProductPage = connectProductPage(ProductPageElement);
 
 export default withCookies(ProductPage);

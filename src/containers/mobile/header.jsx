@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link, withRouter } from 'react-router';
+import { withRouter } from 'next/router';
+import Link from 'next/link';
 import { connect } from 'react-redux';
 import EnvUtils from 'Utils/envUtils';
 import UrlUtils from 'Utils/urlUtils';
@@ -20,17 +21,12 @@ import { getExperimentVariables } from 'Utils/experiments/experimentUtils';
 import { EXPERIMENTS } from 'Constants/experiments';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 
-if (!EnvUtils.isServer()) {
-	require('Less/mobile/currency-language-popup.less');
-}
-
 class HeaderElements extends React.Component {
 	static propTypes = {
 		citiesMap: PropTypes.object,
 		currentCityCode: PropTypes.string,
 		currencyCode: PropTypes.string,
 		currentPage: PropTypes.string,
-		lang: PropTypes.string,
 		location: PropTypes.object,
 		host: PropTypes.string.isRequired,
 	};
@@ -78,7 +74,7 @@ class HeaderElements extends React.Component {
 		return (
 			<div className='mobile-header'>
 				<div className='left'>
-					<Logo clickUrl={this.getLogoClickUrl()} />
+					<Logo clickUrl={this.getLogoClickUrl()} location={location} />
 				</div>
 				<Conditional
 					if={
@@ -90,7 +86,7 @@ class HeaderElements extends React.Component {
 					<div className='right'>
 						<Link
 							className='header-search-icon'
-							to={'/search'}
+							href={'/search'}
 							rel='noopener noreferrer'
 							onClick={this.sendSearchInitiatedEvent}
 						>
@@ -106,22 +102,25 @@ class HeaderElements extends React.Component {
 	}
 }
 
-const mapStateToProps = (state, ownProps) => ({
-	citiesMap: StateUtils.getCitiesMap(state),
-	currentCityCode: StateUtils.getCurrentCityCode(state),
-	currentPage: StateUtils.getCurrentPage(state),
-	lang: ownProps.params.lang || 'en',
-	currencyCode: StateUtils.getCurrentCurrency(state),
-	host: StateUtils.getHost(state),
-});
+const mapStateToProps = (state, ownProps) => {
+	const {
+		router: location
+	} = ownProps;
+	return {
+		citiesMap: StateUtils.getCitiesMap(state),
+		currentCityCode: StateUtils.getCurrentCityCode(state),
+		currentPage: StateUtils.getCurrentPage(state),
+		location,
+		currencyCode: StateUtils.getCurrentCurrency(state),
+		host: StateUtils.getHost(state),
+	}
+};
 
 const Header = withRouter(
-	noSSR(
 		connect(
 			mapStateToProps,
 			null,
-		)(HeaderElements),
-	),
+		)(HeaderElements)
 );
 
 export default Header;

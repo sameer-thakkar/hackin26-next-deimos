@@ -23,17 +23,7 @@ import PlatformUtils from 'Utils/platformUtils';
 const MODE = { CATEGORY_PAGE: 'CATEGORY_PAGE', PRODUCT_PAGE: 'PRODUCT_PAGE' };
 const MIN_STORIES_ALLOWED = 3;
 
-// FIXME: The library uses DOm node manipulation. Not good. Entire component needs refactor.
-
-if (!EnvUtils.isServer()) {
-	if (PlatformUtils.isDesktop()) {
-		require('Less/desktop/user-stories-list.less');
-	} else {
-		require('Less/mobile/user-stories-list.less');
-	}
-}
-
-class UserStoriesListElements extends React.PureComponent {
+class UserStoriesListElements extends React.Component {
 	static propTypes = {
 		categoryId: PropTypes.string,
 		productId: PropTypes.number,
@@ -140,7 +130,7 @@ class UserStoriesListElements extends React.PureComponent {
 		return `${url}?auto=compress&fit=fill&fm=pjpg&h=1920&w=1080&bg=000000`;
 	}
 
-	getFakeDatTimestampFromUrl({ url }) {
+	getFakeDatTimestampFromUrl({url}) {
 		const hrsAgoInt = IntegerUtils.intInRangeFromString(url, 3, 48);
 		return moment()
 			.subtract('hours', hrsAgoInt)

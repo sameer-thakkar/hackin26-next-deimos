@@ -1,5 +1,6 @@
 import React from 'react';
-import { Link, withRouter } from 'react-router';
+import { withRouter } from 'next/router';
+import Link from 'next/link';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import UrlUtils from 'Utils/urlUtils';
@@ -7,7 +8,6 @@ import { SEARCH_EVENT, SEARCH_LOCATION } from 'Constants/constants';
 import EmbedSvg from 'Components/core/common/embedSVG';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import noSSR from 'Components/core/common/noSSR';
 import { getExperimentVariables } from 'Utils/experiments/experimentUtils';
 import { EXPERIMENTS } from 'Constants/experiments';
 import StateUtils from 'Utils/stateUtils';
@@ -47,37 +47,39 @@ class FooterElements extends React.Component {
 	getMiddleItem = () =>
 		this.state.showSearchInFooter ? (
 			<Link
-				className={'tile block tab-search-icon'}
-				to='/search'
+				href='/search'
 				title={strings.FOOTER.HEADING.SEARCH}
 				onClick={this.handleSearchTabClick}
 			>
-				<div className='icon'>
-					<EmbedSvg
-						path={this.footerSvg}
-						symbolID='search-icon-mobile'
-					/>
-				</div>
-				<div className='text'>
-					<LSpan id='tabBarExploreCurrentCity'>
-						{strings.FOOTER.HEADING.SEARCH}
-					</LSpan>
+				<div className={'tile block tab-search-icon'}>
+					<div className='icon'>
+						<EmbedSvg
+							path={this.footerSvg}
+							symbolID='search-icon-mobile'
+						/>
+					</div>
+					<div className='text'>
+						<LSpan id='tabBarExploreCurrentCity'>
+							{strings.FOOTER.HEADING.SEARCH}
+						</LSpan>
+					</div>
 				</div>
 			</Link>
 		) : (
 			<Link
-				className={'tile block tab-collections'}
-				to={this.getLogoClickUrl()}
+				href={this.getLogoClickUrl()}
 				title={strings.FOOTER.HEADING.COLLECTIONS}
 				onClick={this.switchActiveTab}
 			>
-				<div className='icon'>
-					<EmbedSvg path={this.footerSvg} symbolID='collections' />
-				</div>
-				<div className='text'>
-					<LSpan id='tabBarExploreCurrentCity'>
-						{strings.FOOTER.HEADING.COLLECTIONS}
-					</LSpan>
+				<div className={'tile block tab-collections'}>
+					<div className='icon'>
+						<EmbedSvg path={this.footerSvg} symbolID='collections' />
+					</div>
+					<div className='text'>
+						<LSpan id='tabBarExploreCurrentCity'>
+							{strings.FOOTER.HEADING.COLLECTIONS}
+						</LSpan>
+					</div>
 				</div>
 			</Link>
 		);
@@ -112,7 +114,7 @@ class FooterElements extends React.Component {
 	render() {
 		const {
 			currentPage,
-			location,
+			router: location,
 			host,
 			citiesMap,
 			currentCityCode,
@@ -128,41 +130,43 @@ class FooterElements extends React.Component {
 				<div className='mobile-footer' ref={this.footerNode}>
 					<Conditional if={cityDisplayName}>
 						<Link
-							className={'tile block tab-feed'}
-							to={this.getLogoClickUrl('cities')}
+							href={this.getLogoClickUrl('cities')}
 							title={`Explore ${cityDisplayName}`}
 							onClick={this.switchActiveTab}
 						>
-							<div className='icon'>
-								<EmbedSvg
-									path={this.footerSvg}
-									symbolID='explore'
-								/>
-							</div>
-							<div className='text'>
-								<LSpan id='tabBarExploreCurrentCity'>
-									{strings.FOOTER.HEADING.EXPLORE}
-								</LSpan>
+							<div className={'tile block tab-feed'}>
+								<div className='icon'>
+									<EmbedSvg
+										path={this.footerSvg}
+										symbolID='explore'
+									/>
+								</div>
+								<div className='text'>
+									<LSpan id='tabBarExploreCurrentCity'>
+										{strings.FOOTER.HEADING.EXPLORE}
+									</LSpan>
+								</div>
 							</div>
 						</Link>
 					</Conditional>
 					{this.getMiddleItem()}
 					<Link
-						className={'tile block tab-search-icon'}
-						to='/profile'
+						href='/profile'
 						title={strings.FOOTER.HEADING.ACCOUNT}
 						onClick={this.switchActiveTab}
 					>
-						<div className='icon'>
-							<EmbedSvg
-								path={this.footerSvg}
-								symbolID='account'
-							/>
-						</div>
-						<div className='text'>
-							<LSpan id='tabBarExploreCurrentCity'>
-								{strings.FOOTER.HEADING.ACCOUNT}
-							</LSpan>
+						<div className={'tile block tab-search-icon'}>
+							<div className='icon'>
+								<EmbedSvg
+									path={this.footerSvg}
+									symbolID='account'
+								/>
+							</div>
+							<div className='text'>
+								<LSpan id='tabBarExploreCurrentCity'>
+									{strings.FOOTER.HEADING.ACCOUNT}
+								</LSpan>
+							</div>
 						</div>
 					</Link>
 				</div>
@@ -178,6 +182,6 @@ const mapStateToProps = state => ({
 	currentCityCode: StateUtils.getCurrentCityCode(state),
 });
 
-const Footer = withRouter(noSSR(connect(mapStateToProps)(FooterElements)));
+const Footer = withRouter(connect(mapStateToProps)(FooterElements));
 
 export default Footer;

@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
 import React from 'react';
+import cookie from 'js-cookie';
 import { connect } from 'react-redux';
 import { browserHistory } from 'react-router';
-import { Cookies, withCookies } from 'react-cookie';
 import { changeLanguage } from 'Actions/language';
 import { ACTIVE_LANGUAGE_CODES, COOKIE } from 'Constants/constants';
 import embedScript from './embedScript';
@@ -15,7 +15,6 @@ class GoogleTranslateElements extends React.Component {
 		paramLang: PropTypes.string,
 		location: PropTypes.object.isRequired,
 		onLanguageChange: PropTypes.func.isRequired,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
 	};
 
 	componentDidMount() {
@@ -67,7 +66,7 @@ class GoogleTranslateElements extends React.Component {
 
 	ensurePathLangPrefix = () => {
 		const { paramLang, location, cookies, onLanguageChange } = this.props;
-		const cookieLang = cookies.get(COOKIE.CONTENT_LANG);
+		const cookieLang = cookie.get(COOKIE.CONTENT_LANG);
 		if (paramLang && !ACTIVE_LANGUAGE_CODES.includes(paramLang)) {
 			const sanitizedPathname = location.pathname.replace(
 				`/${paramLang}/`,
@@ -98,17 +97,10 @@ class GoogleTranslateElements extends React.Component {
 	}
 }
 
-const mapStateToProps = (_state, _ownProps) => ({});
-
 const mapDispatchToProps = dispatch => ({
 	onLanguageChange({ code, cookies }) {
 		dispatch(changeLanguage({ code, cookies }));
 	},
 });
 
-export const GoogleTranslate = withCookies(
-	connect(
-		mapStateToProps,
-		mapDispatchToProps,
-	)(GoogleTranslateElements),
-);
+export const GoogleTranslate = connect(null, mapDispatchToProps)(GoogleTranslateElements);

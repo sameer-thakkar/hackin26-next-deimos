@@ -9,7 +9,7 @@ import { ProfileType } from 'Models/user';
  */
 class StateUtils {
 	static getHost(state) {
-		return state.getIn(['deviceStore', 'host']);
+		return 'www.localhost.com'; //Fix  Host
 	}
 
 	static isBot(state) {

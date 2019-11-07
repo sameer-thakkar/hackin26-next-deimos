@@ -252,10 +252,11 @@ class UrlUtils {
 	}
 
 	static doesLocationIncludeString = (stringToCheck, location) => {
-		if (!location) {
+		const currentLocation = location;
+		if (!currentLocation) {
 			return false;
 		}
-		const { pathname } = location;
+		const {pathname} = currentLocation;
 		return pathname.includes(stringToCheck);
 	};
 

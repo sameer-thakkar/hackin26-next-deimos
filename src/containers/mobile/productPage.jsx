@@ -35,7 +35,7 @@ import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import Analytics from 'Utils/analytics';
 
-class ProductPageElements extends ProductPageBase {
+class ProductPageElements extends React.Component {
 	static propTypes = {
 		product: PropTypes.object, // product might not exist on navigation from one product to another
 		reviews: PropTypes.object,
@@ -58,7 +58,6 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	componentDidMount() {
-		super.componentDidMount();
 		this.sendAnalyticEvents();
 	}
 
@@ -71,6 +70,11 @@ class ProductPageElements extends ProductPageBase {
 		this.setState({
 			overlayVisible: false,
 		});
+	};
+
+	shouldDisableTranslate = () => {
+		const { language } = this.props.product;
+		return language === this.props.lang.toUpperCase();
 	};
 
 	getBanners = () => {
@@ -257,6 +261,7 @@ class ProductPageElements extends ProductPageBase {
 			return <PageLoader />;
 		}
 		const {
+			id,
 			summary,
 			shortSummary,
 			highlights,
@@ -488,8 +493,7 @@ class ProductPageElements extends ProductPageBase {
 						<MissingAnyInfo product={product} />
 						<div className='similar-product-wrapper'>
 							{/* Remove smilar products for localization */}
-							{this.props.similarProductIds.size > 0 &&
-							lang === 'en' ? (
+							{this.props.similarProductIds.size > 0 ? (
 								<div className='similar-product-container'>
 									<HtmlSection
 										heading='Similar Experiences '
@@ -513,7 +517,7 @@ class ProductPageElements extends ProductPageBase {
 					</div>
 				</div>
 				<div className='product-footer'>
-					<ContentBookButton />
+					<ContentBookButton id={id}/>
 				</div>
 				<ContentOverlay visible={this.state.overlayVisible}>
 					<div className='content-overlay-wrapper'>
@@ -547,11 +551,15 @@ class ProductPageElements extends ProductPageBase {
 		);
 	}
 }
+//
+// const asMobileProductPage = asMobileServerPage(serverFunctions);
+// const makeMobileProductPage = comp =>
+// 	asMobileProductPage(connectProductPage(comp));
+//
+// const ProductPage = makeMobileProductPage(ProductPageElements);
+//
+// export default withCookies(ProductPage);
 
-const asMobileProductPage = asMobileServerPage(serverFunctions);
-const makeMobileProductPage = comp =>
-	asMobileProductPage(connectProductPage(comp));
-
-const ProductPage = makeMobileProductPage(ProductPageElements);
+const ProductPage = connectProductPage(ProductPageElements);
 
 export default withCookies(ProductPage);

@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link, withRouter } from 'react-router';
+import {withRouter} from 'next/router';
+import Link from 'next/link'
 import { connect } from 'react-redux';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import StateUtils from 'Utils/stateUtils';
@@ -35,7 +36,7 @@ class ContentBookButtonElements extends React.Component {
 			<Link
 				className='book-now-wrapper block'
 				rel='nofollow noreferrer noopener'
-				to={getBookingFlowUrl({ productId: id, lang })}
+				href={getBookingFlowUrl({ productId: id, lang })}
 			>
 				<div
 					className={`book-now ${
@@ -54,11 +55,11 @@ class ContentBookButtonElements extends React.Component {
 }
 
 const mapStateToProps = (state, ownProps) => ({
-	product: StateUtils.getProduct(state, ownProps.params.id),
-	pricing: StateUtils.getPricing(state, ownProps.params.id),
-	booking: StateUtils.getBooking(state, ownProps.params.id),
+	product: StateUtils.getProduct(state, ownProps.id),
+	pricing: StateUtils.getPricing(state, ownProps.id),
+	booking: StateUtils.getBooking(state, ownProps.id),
 	location: ownProps.location,
-	params: ownProps.params,
+	params: ownProps.router.query,
 });
 
 const ContentBookButton = withRouter(

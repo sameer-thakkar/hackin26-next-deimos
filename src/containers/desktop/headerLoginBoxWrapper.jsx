@@ -28,7 +28,8 @@ class HeaderLoginBoxElement extends React.PureComponent {
 			cookies,
 			isFetchingUser,
 		} = this.props;
-		const isLoggedInCookie = cookies[COOKIE.IS_LOGGED_IN];
+		// const isLoggedInCookie = cookies[COOKIE.IS_LOGGED_IN];
+		const isLoggedInCookie = false;
 		if (user) {
 			return (
 				<HeaderUserBox

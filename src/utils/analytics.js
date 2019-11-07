@@ -286,7 +286,7 @@ class Analytics {
 
 	static sendVariableToDataLayer({ name, value }) {
 		if (EnvUtils.isServer()) return;
-		if (window && window.dataLayer) {
+		if (process.browser  && window && typeof window !== 'undefined' && window.dataLayer) {
 			window.dataLayer.push({
 				[name]: value,
 			});

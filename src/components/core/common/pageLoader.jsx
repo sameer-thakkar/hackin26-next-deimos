@@ -11,6 +11,8 @@ const PageLoader = ({ className, textToDisplay }) => (
 	</div>
 );
 
+export const emptyPageLoader = () => null;
+
 PageLoader.propTypes = {
 	className: PropTypes.string,
 	textToDisplay: PropTypes.string,

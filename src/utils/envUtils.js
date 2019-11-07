@@ -14,7 +14,7 @@ class EnvUtils {
 	}
 
 	static isServer() {
-		return process.env.PLATFORM === 'server';
+		return !process.browser;
 	}
 
 	static isTestingViaJest() {
