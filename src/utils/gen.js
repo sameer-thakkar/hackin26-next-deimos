@@ -191,14 +191,13 @@ class Gen {
 
 	static getValidBannerInfoFromLocalStore = (
 		location,
-		params,
 		currentCity,
 		bannerDataFromLocalStore,
 	) => {
 		const bannerType = bannerDataFromLocalStore.type;
 		switch (bannerType) {
 			case BANNER_TYPES.COUPON: {
-				const currentTourGroupId = params.id;
+				const currentTourGroupId = location.query.id;
 				const tourGroupIdFromStore = bannerDataFromLocalStore.validId;
 				return currentTourGroupId === tourGroupIdFromStore &&
 					!location.pathname.includes('category')
@@ -231,7 +230,7 @@ class Gen {
 		storeValue.background === bannerInfo.background &&
 		storeValue.isBannerSticky === bannerInfo.isBannerSticky;
 
-	static getBannerInfo = (location, city, params) => {
+	static getBannerInfo = (location, city) => {
 		const bannerInfoRaw = location.query.bi;
 		const currentCity = city.get('currentCityCode');
 		let bannerInfo;
@@ -253,13 +252,13 @@ class Gen {
 				) {
 					storeValue.openModal = true;
 					storeValue.validCity = currentCity;
-					storeValue.validId = params ? params.id : null;
+					storeValue.validId = location.query ? location.query.id : null;
 					LocalStorage.write(TIMER_INFO_EXPERIMENT, storeValue);
 					return storeValue;
 				}
 				bannerInfo.openModal = true;
 				bannerInfo.validCity = currentCity;
-				bannerInfo.validId = params ? params.id : null;
+				bannerInfo.validId = location.query ? location.query.id : null;
 				// Can add some checks before writing to local storage
 				LocalStorage.write(TIMER_INFO_EXPERIMENT, bannerInfo);
 				return bannerInfo;
@@ -272,7 +271,6 @@ class Gen {
 		const validBannerInfoFromLocalStore = bannerInfoFromStore
 			? Gen.getValidBannerInfoFromLocalStore(
 					location,
-					params,
 					currentCity,
 					bannerInfoFromStore,
 			  )

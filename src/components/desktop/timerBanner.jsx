@@ -110,8 +110,8 @@ class TimerBanner extends React.PureComponent {
 			isNegativeTime: true,
 			isModelOpen: true,
 		};
-		const { location, city, params } = this.props;
-		this.bannerInfo = Gen.getBannerInfo(location, city, params);
+		const { location, city } = this.props;
+		this.bannerInfo = Gen.getBannerInfo(location, city);
 		this.closeIconSVG = require('Static/svg/feed-page.svg');
 	}
 

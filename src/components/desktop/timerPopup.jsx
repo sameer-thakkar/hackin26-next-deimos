@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import moment from 'moment';
-import { browserHistory, withRouter } from 'react-router';
+import { browserHistory } from 'react-router';
 import Gen from 'Utils/gen';
 import EmbedSVG from '../core/common/embedSVG';
 import {
@@ -161,8 +161,8 @@ class TimerPopup extends React.PureComponent {
 			isNegativeTime: true,
 			openModal: false,
 		};
-		const { location, city, params } = this.props;
-		this.bannerInfo = Gen.getBannerInfo(location, city, params);
+		const { location, city } = this.props;
+		this.bannerInfo = Gen.getBannerInfo(location, city);
 		this.feedPageSVG = require('Static/svg/feed-page.svg');
 	}
 
@@ -573,4 +573,4 @@ class TimerPopup extends React.PureComponent {
 	}
 }
 
-export default noSSR(withRouter(TimerPopup));
+export default noSSR(TimerPopup);

@@ -32,7 +32,8 @@ import CommonFooter from 'Containers/common/commonFooter';
 import CommonHeader from 'Containers/common/commonHeader';
 import LiveChat from 'Containers/common/liveChat';
 import StickyBanner from 'Containers/common/StickyBanners';
-import TimeUrgencyBanner from 'containers/common/timeUrgencyBanner'
+import TimeUrgencyBanner from 'Containers/common/timeUrgencyBanner'
+import TimeUrgencyPopup from 'Containers/common/timeUrgencyPopup'
 import WebEngage from 'Components/common/webEngage';
 import FullStory from 'Components/common/fullstory';
 import Vero from 'Components/common/vero';
@@ -88,7 +89,8 @@ class AppElements extends App {
             deviceType,
             router: location
         } = this.props;
-        const {pathname, lang, query} = location;
+        const {showTimerPopUp} = this.state;
+        const {lang} = location;
         const paramLang = lang || 'en';
         const headerClass =
             PlatformUtils.isDesktop()  &&
@@ -117,12 +119,7 @@ class AppElements extends App {
                     >
                         <Component {...pageProps} deviceType={deviceType} />
                     </div>
-                    {/*<TimerPopup*/}
-                    {/*    key='timer-popup'*/}
-                    {/*    location={location}*/}
-                    {/*    city={city}*/}
-                    {/*    params={params}*/}
-                    {/*/>*/}
+                    <TimeUrgencyPopup showTimerPopUp={showTimerPopUp} setShowTimerPopUp={this.setShowTimerPopUp}/>
                     <GoogleAuth key='google-auth' host={host} />
                     <FacebookSDK key='fb-sdk' />
                     <SiftAnalytics key='sift-sdk' />
