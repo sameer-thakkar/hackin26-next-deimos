@@ -3,6 +3,7 @@ import React from 'react';
 import App from 'next/app';
 import Head from 'next/head';
 import cookie from 'nookies';
+import clientSideCookies from 'nookies';
 import withRedux from 'next-redux-wrapper';
 import {withRouter} from 'next/router';
 import { Provider } from 'react-redux';
@@ -11,9 +12,10 @@ import { fromJS } from 'immutable'
 /* Redux Store */
 import { fetchCities }  from 'Thunks/city';
 import { fetchCurrencies } from 'Thunks/currency';
-import {setUserAgent} from 'Actions/device';
+import { pingSession } from 'Thunks/session';
 import { fetchLanguages } from 'Thunks/language';
 import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
+import {setUserAgent} from 'Actions/device';
 import configureStore from '../src/store/configureStore';
 
 /* Utilities */
@@ -24,6 +26,7 @@ import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import Notifications from 'Utils/notify';
 import Gen from 'Utils/gen'
+import AnalyticsUtils from 'Utils/analyticsUtils';
 import EnvUtils from 'Utils/envUtils';
 
 /* Components/Containers */
@@ -43,6 +46,10 @@ import WhyHeadoutStrip from 'Components/desktop/whyHeadoutStrip';
 import FacebookSDK from 'Components/common/facebookSDK';
 import SiftAnalytics from 'Components/common/sift';
 import GoogleAuth from 'Components/common/googleAuth';
+import {
+    ACTIVE_LANGUAGE_CODES,
+    CUSTOM_DIMENSIONS_KEYS,
+} from 'Constants/constants';
 
 /* Styles */
 import '../static//css/mobileStyles.css';
@@ -52,6 +59,48 @@ class AppElements extends App {
 
     state = {
         showTimerPopUp: false,
+    };
+
+    componentDidMount() {
+        const {store} = this.props;
+        store.dispatch(pingSession());
+        this.setCustomDimension();
+    }
+
+    componentDidUpdate() {
+        this.setCustomDimension();
+    }
+
+     getCustomProperties = () => {
+        const {store} = this.props;
+        const state = store.getState();
+        return {
+            city: state.get('city'),
+            backendExperimentMap: state.get('experimentVariantMap'),
+            currentPage: state.get('page').get('currentPage'),
+            currencyCode: StateUtils.getCurrentCurrency(state),
+            user: StateUtils.getUser(state),
+        }
+    };
+
+    setCustomDimension = () => {
+        const {
+            user,
+            city: { currentCityCode },
+            currentPage,
+            paramLang,
+            params,
+        } = this.getCustomProperties();
+        AnalyticsUtils.setCustomDimensions({
+            isSignedIn: !!user,
+            hsId: clientSideCookies.get(CUSTOM_DIMENSIONS_KEYS.HSID),
+            currentCity: currentCityCode,
+            currentPageType: currentPage,
+            currentLanguage: paramLang ? paramLang.toUpperCase() : 'EN',
+            pageId: (params && params.id) || null,
+            lastVisitedCategoryId: AnalyticsUtils.getLastVisitedCategoryId(),
+            lastVisitedCategoryName: AnalyticsUtils.getLastVisitedCategoryName(),
+        });
     };
 
     selfRef = React.createRef();
@@ -105,9 +154,6 @@ class AppElements extends App {
                     paramLang={paramLang}
                     key='google-translate'
                 >
-                    <Head>
-                        <script src='https://apis.google.com/js/platform.js'></script>
-                    </Head>
                     <Notifications key='notifications' />
                     <CommonHeader />
                     <LiveChat />
@@ -180,9 +226,17 @@ AppElements. getInitialProps  = async ({ Component, ctx }) => {
     }
 };
 
+// const mapDispatchToProps = dispatch => ({
+//     onMountDispatch: () => {
+//         // NOTE: Right now this is the single point of update for cookies
+//         dispatch(pingSession());
+//     },
+// });
+
+
 const AppWithRedux = withRedux(configureStore, {
     serializeState: state => state.toJS(),
     deserializeState: state => fromJS(state)
 })(AppElements);
 
-export default withRouter(AppWithRedux)
+export default withRouter(AppWithRedux);
