@@ -1,5 +1,5 @@
 import React from 'react';
-import { withRouter } from 'react-router';
+import {withRouter} from 'next/router';
 import { connect } from 'react-redux';
 import { OrderedMap } from 'immutable';
 import moment from 'moment';
@@ -23,6 +23,7 @@ import { PAGE_TYPES } from 'Constants/constants';
 const MonthScrollDir = { LEFT: -1, RIGHT: +1 };
 
 class BookingCalendarPopup extends DatePickerBigBase {
+
 	componentDidMount() {
 		const { inventoryMap, shouldScrollIntoView } = this.props;
 		if (inventoryMap) {
@@ -327,13 +328,12 @@ class BookingCalendarPopup extends DatePickerBigBase {
 }
 
 const mapStateToProps = (state, ownProps) => ({
-	pricing: StateUtils.getPricing(state, ownProps.id),
-	booking: StateUtils.getBooking(state, ownProps.id),
 	inventoryMap: StateUtils.getPricing(state, ownProps.id)
 		? StateUtils.getInventoryMap(state, ownProps.id)
 		: null,
 	selectedDate: StateUtils.getSelectedDate(state, ownProps.id),
 	currentPage: StateUtils.getCurrentPage(state),
+	location: ownProps.router
 });
 
 const mapDispatchToProps = dispatch => ({

@@ -31,7 +31,7 @@
     "express-session": "^1.15.0",
     "extensible-runtime": "^4.1.0",
     "hoist-non-react-statics": "^1.2.0",
-    "immutable": "^4.0.0-rc.12",
+    "immutable": "^3.8.2",
     "isomorphic-fetch": "^2.2.1",
     "js-cookie": "^2.2.1",
     "libphonenumber-js": "^1.7.20",

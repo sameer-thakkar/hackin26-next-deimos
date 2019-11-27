@@ -52,8 +52,8 @@ import {
 } from 'Constants/constants';
 
 /* Styles */
-import '../static//css/mobileStyles.css';
-// import '../static/css/desktopStyles.css';
+// import '../static/css/mobileStyles.css';
+import '../static/css/desktopStyles.css';
 
 class AppElements extends App {
 

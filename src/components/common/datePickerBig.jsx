@@ -9,7 +9,7 @@ import StateUtils from 'Utils/stateUtils';
 import ProductUtils from 'Utils/productUtils';
 import Gen from 'Utils/gen';
 
-export class DatePickerBig extends React.PureComponent {
+export class DatePickerBig extends React.Component {
 	static propTypes = {
 		id: PropTypes.string,
 		product: PropTypes.object,
@@ -93,7 +93,8 @@ export class DatePickerBig extends React.PureComponent {
 		));
 
 	getMonthDateList = (month, allDates) => {
-		const { priceProfileMap, currency } = this.props.pricing;
+		const {pricing} = this.props;
+		const { priceProfileMap, currency } = pricing;
 		const monthDates = allDates.filter(
 			x => DateUtils.formatInMonthTitleFormat(x) === month,
 		);
@@ -225,10 +226,10 @@ export class DatePickerBig extends React.PureComponent {
 }
 
 export const mapStateToProps = (state, ownProps) => ({
-	product: StateUtils.getProduct(state, ownProps.params.id),
-	pricing: StateUtils.getPricing(state, ownProps.params.id),
-	booking: StateUtils.getBooking(state, ownProps.params.id),
-	inventoryMap: StateUtils.getInventoryMap(state, ownProps.params.id),
+	product: StateUtils.getProduct(state, ownProps.id),
+	pricing: StateUtils.getPricing(state, ownProps.id),
+	booking: StateUtils.getBooking(state, ownProps.id),
+	inventoryMap: StateUtils.getInventoryMap(state, ownProps.id),
 	location: ownProps.location,
 });
 

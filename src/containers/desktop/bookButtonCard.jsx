@@ -108,9 +108,10 @@ class BookButtonCardClass extends React.PureComponent {
 	};
 
 	getBookingCalendarHTML() {
+		const {booking, pricing, product} = this.props;
 		return (
 			<DualMonthCalendar
-				id={String(this.props.product.get('id'))}
+				id={String(product.get('id'))}
 				onClose={() => this.setState({ isCalendarOpen: false })}
 				isGetTicketsClicked={this.state.isGetTicketsClicked}
 				useGetTicketsClicked={true}
@@ -120,6 +121,9 @@ class BookButtonCardClass extends React.PureComponent {
 					'dropdown-div',
 					'dropdown-svg',
 				]}
+				product={product}
+				boooking={booking}
+				pricing={pricing}
 			/>
 		);
 	}
@@ -245,6 +249,7 @@ class BookButtonCardClass extends React.PureComponent {
 }
 const mapStateToProps = (state, ownProps) => ({
 	booking: StateUtils.getBooking(state, ownProps.id),
+	pricing: StateUtils.getPricing(state, ownProps.id),
 	user: StateUtils.getUser(state),
 	host: StateUtils.getHost(state),
 });
