@@ -1,0 +1,3 @@
+[submodule "deoxys"]
+	path = deoxys
+	url = git@github.com:headout/deimos.git

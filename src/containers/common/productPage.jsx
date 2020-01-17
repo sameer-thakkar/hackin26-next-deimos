@@ -60,7 +60,13 @@ class ProductPageElements extends React.PureComponent {
 	static async getInitialProps ({store, query, pathname, isServer, asPath, req}) {
 		const {id, lang} = query;
 		// HACK
+		console.log("GetInitialProps",id);
 		if(id !== '<anonymous>') {
+			const { url } = await fetch(`${UrlUtils.getApiCDNBaseUrl({
+					state: store.getState(),
+				})}api/v2/tour-group/basic-info/get/id/${id}`
+			).then(res => res.json());
+			console.log("aaaya Idhar",url);
 			await store.dispatch(changePage(PAGE_TYPES.PRODUCT));
 			await store.dispatch(resetBookingStore({id}));
 			await store.dispatch(fetchProduct({id, lang, req}));
@@ -68,8 +74,6 @@ class ProductPageElements extends React.PureComponent {
 				fetchSimilarProducts({id, lang, req}),
 			);
 			await store.dispatch(fetchSlots({id, forDays: 10}));
-			// TODO: Implement pagination in mobile and get rid of limit.
-			// TODO: Implement async fetch of reviews in mobile and get rid of this call itself.
 			await store.dispatch(fetchReviewsByTgid({tgId: id, limit: 10}));
 			await store.dispatch(
 				fetchReviewsByTgid({
