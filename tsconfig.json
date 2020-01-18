@@ -12,34 +12,34 @@
     "baseUrl": "./",
     "paths": {
       "Components/*": [
-        "src/components/*"
+        "deoxys/src/components/*"
       ],
       "Containers/*": [
-        "src/containers/*"
+        "deoxys/src/containers/*"
       ],
       "Constants/*": [
-        "src/constants/*"
+        "deoxys/src/constants/*"
       ],
       "Utils/*": [
-        "src/utils/*"
+        "deoxys/src/utils/*"
       ],
       "Thunks/*": [
-        "src/thunks/*"
+        "deoxys/src/thunks/*"
       ],
       "Actions/*": [
-        "src/actions/*"
+        "deoxys/src/actions/*"
       ],
       "Reducers/*": [
-        "src/reducers/*"
+        "deoxys/src/reducers/*"
       ],
       "Models/*": [
-        "src/models/*"
+        "deoxys/src/models/*"
       ],
       "Server/*": [
-        "src/server/*"
+        "deoxys/src/server/*"
       ],
       "Static/*": [
-        "static/*"
+        "deoxys/static/*"
       ]
     },
     "skipLibCheck": true,
