@@ -1,3 +1,4 @@
 [submodule "deoxys"]
 	path = deoxys
 	url = git@github.com:headout/deimos.git
+	branch = ft-using-deimos-as-submodule
