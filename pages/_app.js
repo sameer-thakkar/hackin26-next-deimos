@@ -21,7 +21,7 @@ import configureStore from '../src/store/configureStore';
 /* Utilities */
 import UrlUtils from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
-import initCookies from 'Utils/initialiseCookies';
+import initCookies from '../src/utils/initialiseCookies';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import Notifications from 'Utils/notify';
