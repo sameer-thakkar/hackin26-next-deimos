@@ -11,6 +11,15 @@
     ],
     "baseUrl": "./",
     "paths": {
+      "Static/*": [
+        "deoxys/static/*"
+      ],
+      "Server/*": [
+        "deoxys/src/server/*"
+      ],
+      "Client/*": [
+        "deoxys/src/client/*"
+      ],
       "Components/*": [
         "deoxys/src/components/*"
       ],
@@ -22,6 +31,9 @@
       ],
       "Utils/*": [
         "deoxys/src/utils/*"
+      ],
+      "Less/*": [
+        "deoxys/src/less/*"
       ],
       "Thunks/*": [
         "deoxys/src/thunks/*"
@@ -35,11 +47,8 @@
       "Models/*": [
         "deoxys/src/models/*"
       ],
-      "Server/*": [
-        "deoxys/src/server/*"
-      ],
-      "Static/*": [
-        "deoxys/static/*"
+      "react-cookie": [
+        "node_modules/react-cookie/lib/index.js"
       ]
     },
     "skipLibCheck": true,

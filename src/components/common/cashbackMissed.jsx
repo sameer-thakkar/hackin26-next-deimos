@@ -44,7 +44,7 @@ class CashbackMissed extends React.Component {
 		</div>
 	);
 
-	productPageSvg = require('Static/svg/product');
+	productPageSvg = require('Static/svg/product.svg');
 
 	render() {
 		const { currentCityCode, cashback } = this.props;

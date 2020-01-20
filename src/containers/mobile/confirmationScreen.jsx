@@ -372,7 +372,7 @@ class ConfirmationPage extends React.Component {
 
 	productSvg = require('Static/svg/product.svg');
 
-	needToKnowSvg = require('Static/svg/mobile/need-to-know');
+	needToKnowSvg = require('Static/svg/mobile/need-to-know.svg');
 
 	render() {
 		const {

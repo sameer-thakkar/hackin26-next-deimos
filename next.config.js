@@ -12,6 +12,10 @@ module.exports = withCSS(withImages({
         config.resolve.alias['Actions'] = path.join(__dirname, 'deoxys/src/actions');
         config.resolve.alias['Reducers'] = path.join(__dirname, 'deoxys/src/reducers');
         config.resolve.alias['Models'] = path.join(__dirname, 'deoxys/src/models');
+        config.resolve.alias['Server'] = path.join(__dirname, 'deoxys/src/server');
+        config.resolve.alias['Static'] = path.join(__dirname, 'deoxys/static');
         return config;
+    },
+    env: {
     }
 }));

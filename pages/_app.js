@@ -25,7 +25,7 @@ import initCookies from '../src/utils/initialiseCookies';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import Notifications from 'Utils/notify';
-import Gen from 'Utils/gen'
+import Gen from 'Utils/gen';
 import AnalyticsUtils from 'Utils/analyticsUtils';
 import EnvUtils from 'Utils/envUtils';
 
@@ -52,8 +52,8 @@ import {
 } from 'Constants/constants';
 
 /* Styles */
-// import '../static/css/mobileStyles.css';
-import '../static/css/desktopStyles.css';
+// import 'Static/css/mobileStyles.css';
+import 'Static/css/desktopStyles.css';
 
 class AppElements extends App {
 
