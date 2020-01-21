@@ -46,9 +46,6 @@
       ],
       "Models/*": [
         "deoxys/src/models/*"
-      ],
-      "react-cookie": [
-        "node_modules/react-cookie/lib/index.js"
       ]
     },
     "skipLibCheck": true,

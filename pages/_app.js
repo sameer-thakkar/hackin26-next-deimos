@@ -3,11 +3,10 @@ import React from 'react';
 import App from 'next/app';
 import Head from 'next/head';
 import cookie from 'nookies';
-import clientSideCookies from 'nookies';
 import withRedux from 'next-redux-wrapper';
 import {withRouter} from 'next/router';
 import { Provider } from 'react-redux';
-import { fromJS } from 'immutable'
+import { fromJS } from 'immutable';
 
 /* Redux Store */
 import { fetchCities }  from 'Thunks/city';
@@ -55,6 +54,9 @@ import {
 // import 'Static/css/mobileStyles.css';
 import 'Static/css/desktopStyles.css';
 
+/* Context */
+import CookiesContext from '../deoxys/src/contexts/cookiesContext';
+
 class AppElements extends App {
 
     state = {
@@ -93,7 +95,7 @@ class AppElements extends App {
         } = this.getCustomProperties();
         AnalyticsUtils.setCustomDimensions({
             isSignedIn: !!user,
-            hsId: clientSideCookies.get(CUSTOM_DIMENSIONS_KEYS.HSID),
+            hsId: cookie.get(CUSTOM_DIMENSIONS_KEYS.HSID),
             currentCity: currentCityCode,
             currentPageType: currentPage,
             currentLanguage: paramLang ? paramLang.toUpperCase() : 'EN',
@@ -136,7 +138,8 @@ class AppElements extends App {
             pageProps,
             store,
             deviceType,
-            router: location
+            router: location,
+            cookies
         } = this.props;
         const {showTimerPopUp} = this.state;
         const {lang} = location;
@@ -149,37 +152,38 @@ class AppElements extends App {
                 : 'header-spacing';
         return (
             <Provider store={store}>
-                <GoogleTranslate
-                    location={location}
-                    paramLang={paramLang}
-                    key='google-translate'
-                >
-                    <Notifications key='notifications' />
-                    <CommonHeader />
-                    <LiveChat />
-                    <StickyBanner />
-                    <div
-                        key='content-main'
-                        className={`content-main ${headerClass}`}
-                        ref={this.selfRef}
-                    >
-                        <Component {...pageProps} deviceType={deviceType} />
-                    </div>
-                    <TimeUrgencyPopup showTimerPopUp={showTimerPopUp} setShowTimerPopUp={this.setShowTimerPopUp}/>
-                    <GoogleAuth key='google-auth' host={host} />
-                    <FacebookSDK key='fb-sdk' />
-                    <SiftAnalytics key='sift-sdk' />
-                    <FullStory key='fullstory' />
-                    <Vero key='vero' />
-                    <WebEngage key='webengage' />
-                    <HasOffers key='has-offers' />
-                    <WhyHeadoutStrip key='whyHeadoutStrip' host={host}/>
-                    <CommonFooter />
-                    <ServiceWorker key='service-worker' />
-                    <TimeUrgencyBanner callback={() => this.setPaddingForMainContainer()} setShowTimerPopUp={this.setShowTimerPopUp} />
-                </GoogleTranslate>
+                {/*<CookiesContext.Provider value={cookies}>*/}
+                    {/*<GoogleTranslate*/}
+                    {/*    location={location}*/}
+                    {/*    paramLang={paramLang}*/}
+                    {/*    key='google-translate'*/}
+                    {/*>*/}
+                        <Notifications key='notifications' />
+                        <CommonHeader />
+                        <LiveChat />
+                        <StickyBanner />
+                        <div
+                            key='content-main'
+                            className={`content-main ${headerClass}`}
+                            ref={this.selfRef}
+                        >
+                            <Component {...pageProps} deviceType={deviceType} />
+                        </div>
+                        <TimeUrgencyPopup showTimerPopUp={showTimerPopUp} setShowTimerPopUp={this.setShowTimerPopUp}/>
+                        <GoogleAuth key='google-auth' host={host} />
+                        <FacebookSDK key='fb-sdk' />
+                        <SiftAnalytics key='sift-sdk' />
+                        <FullStory key='fullstory' />
+                        <Vero key='vero' />
+                        <WebEngage key='webengage' />
+                        <HasOffers key='has-offers' />
+                        <WhyHeadoutStrip key='whyHeadoutStrip' host={host}/>
+                        <CommonFooter />
+                        <ServiceWorker key='service-worker' />
+                        <TimeUrgencyBanner callback={() => this.setPaddingForMainContainer()} setShowTimerPopUp={this.setShowTimerPopUp} />
+                    {/*</GoogleTranslate>*/}
+                {/*</CookiesContext.Provider>*/}
             </Provider>
-
         )
     }
 }
@@ -188,7 +192,7 @@ AppElements. getInitialProps  = async ({ Component, ctx }) => {
     const {query, store, req, res} = ctx;
     const userAgent = req ? req.headers['user-agent'] : navigator.userAgent;
     const deviceType = PlatformUtils.deviceType(userAgent);
-    const cookies = cookie.get(ctx);
+    const cookies = cookie.get(req ? ctx: '');
     if(req){
         initCookies(req, res, ctx);
     }
@@ -199,7 +203,7 @@ AppElements. getInitialProps  = async ({ Component, ctx }) => {
     await store.dispatch(
         setUserAgent({
             userAgent
-            // host: req ?  req.headers['host'] : 'www.localhost.com', //Later Setup
+            // host: req ?  req.headers['host'] : 'www.localhost.com', //Fix me
         }),
     );
     await cityCode
@@ -222,7 +226,8 @@ AppElements. getInitialProps  = async ({ Component, ctx }) => {
         pageProps,
         host: 'www.localhost.com',
         cookies,
-        deviceType
+        deviceType,
+        store
     }
 };
 

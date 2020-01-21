@@ -3,7 +3,7 @@ const withImages = require('next-images');
 const withCSS = require('@zeit/next-css');
 
 module.exports = withCSS(withImages({
-    webpack (config, options) {
+    webpack (config, { isServer }) {
         config.resolve.alias['Components'] = path.join(__dirname, 'deoxys/src/components');
         config.resolve.alias['Containers'] = path.join(__dirname, 'deoxys/src/containers');
         config.resolve.alias['Constants'] = path.join(__dirname, 'deoxys/src/constants');
@@ -14,6 +14,11 @@ module.exports = withCSS(withImages({
         config.resolve.alias['Models'] = path.join(__dirname, 'deoxys/src/models');
         config.resolve.alias['Server'] = path.join(__dirname, 'deoxys/src/server');
         config.resolve.alias['Static'] = path.join(__dirname, 'deoxys/static');
+        if (!isServer) {
+            config.node = {
+                fs: 'empty'
+            }
+        }
         return config;
     },
     env: {

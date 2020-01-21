@@ -20,6 +20,6 @@
         "extensions": [".js", ".jsx", ".tsx", ".ts"]
       }
     ],
-    ["extensible-destructuring", {"mode": "optout", "impl": "immutable"}]
+    ["extensible-destructuring", {"mode": "optout", "impl": "immutable"}],
   ]
 }
