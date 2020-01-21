@@ -15,7 +15,7 @@ class CouponCodeBanner extends React.PureComponent {
 			code: null,
 			value: null,
 		};
-		this.feedPageSVG = require('Static/svg/feed-page.svg');
+		this.feedPageSVG = require('../../../static/svg/feed-page.svg');
 	}
 
 	componentDidMount() {

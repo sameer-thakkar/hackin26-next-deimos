@@ -20,7 +20,7 @@ import DateListWrapper from './dateListWrapper';
 import ImageModal from 'Components/desktop/imageModal';
 import VariantWrapper from './variantWrapper';
 import TimeListWrapper from './timeList';
-import BookingFlowHeader from './header';
+import CheckoutHeader from 'Containers/desktop/checkoutHeader';
 import { strings } from 'Constants/strings';
 import { VARIANT_FLOW_TYPE } from 'Constants/constants';
 
@@ -44,6 +44,7 @@ class selectScreen extends React.PureComponent {
 			false,
 			ExitIntentExpUtils.getOnMouseExitBehaviourConfig(this),
 		);
+		this.sendAnalyticsEvent();
 	}
 
 	componentDidUpdate(prevProps) {
@@ -99,7 +100,7 @@ class selectScreen extends React.PureComponent {
 		const { isFlexiHomo } = isFlexiTourInfo(tourMap);
 		return (
 			<div className='desktop-select-screen-page-container'>
-				<BookingFlowHeader id={id} />
+				<CheckoutHeader />
 				<div className='desktop-select-screen-page-wrapper'>
 					<BookingFlowTitle
 						title={

@@ -48,7 +48,7 @@ class UserWishlistPageElements extends React.Component {
 
 	componentName = 'user-wishlist-page';
 
-	emptyStateSvg = require('Static/svg/wishlist-empty.svg');
+	emptyStateSvg = require('../../../static/svg/wishlist-empty.svg');
 
 	renderNoWishlists() {
 		return (

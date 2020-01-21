@@ -8,7 +8,7 @@ import { SORT_MODE } from 'Models/sort';
 import Analytics from 'Utils/analytics';
 import LSpan from '../core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import { EN } from 'Static/labels/english';
+import { EN } from '../../../static/labels/english';
 
 /**
  * The component that allows user to change the sorting order

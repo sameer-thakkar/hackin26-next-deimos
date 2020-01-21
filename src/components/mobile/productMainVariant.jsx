@@ -22,6 +22,7 @@ class ProductMainVariant extends ProductMainVariantBase {
 		onStageChange: PropTypes.func.isRequired,
 		availableSeatsMap: PropTypes.object,
 		bookingFlowStage: PropTypes.string,
+		children: PropTypes.node,
 	};
 
 	componentDidMount() {
@@ -63,7 +64,7 @@ class ProductMainVariant extends ProductMainVariantBase {
 			// Analytics Mobile Events # Experience Selected: SVG FLOW
 			Analytics.trackEvent({
 				eventName: 'Experience Selected',
-				tourGroupId: id,
+				tourGroupID: id,
 				date: selectedDate,
 				time: selectedTime,
 				variantList: structuredVariantList,
@@ -80,10 +81,10 @@ class ProductMainVariant extends ProductMainVariantBase {
 			booking,
 			onStageChange,
 			availableSeatsMap,
+			children,
 		} = this.props;
 		const { selectedDate, selectedTime } = booking;
 		const { seatingChartUpload } = pricing;
-
 		return (
 			<div className='product-page-wrapper product-booking-wrapper'>
 				<div className='after-date-wrapper'>
@@ -104,6 +105,7 @@ class ProductMainVariant extends ProductMainVariantBase {
 						/>
 					)}
 				</div>
+				{children}
 			</div>
 		);
 	}

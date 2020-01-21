@@ -4,7 +4,7 @@ import EmbedSvg from 'Components/core/common/embedSVG';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 
 const SelectScreenPopupHeader = ({ heading, onClose }) => {
-	const svgFileLocation = require('Static/svg/product.svg');
+	const svgFileLocation = require('../../../static/svg/product.svg');
 	return (
 		<div className='select-screen-popup-header'>
 			<div className='exit-button-div' onClick={onClose}>

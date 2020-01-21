@@ -52,7 +52,7 @@ class WeekAvailabilityElements extends React.PureComponent {
 		return isAvailableThisWeek ? weekAvailability : null;
 	};
 
-	tourListPageSVG = require('Static/svg/product.svg');
+	tourListPageSVG = require('../../../static/svg/product.svg');
 
 	render() {
 		const weekAvailability = this.getWeekAvailability();

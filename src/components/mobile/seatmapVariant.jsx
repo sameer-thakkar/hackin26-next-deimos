@@ -26,23 +26,43 @@ class SeatmapVariant extends SeatmapVariantBase {
 	isSingleVariant = () => this.props.pricing.get('tours').size === 1;
 
 	render() {
-		const { selectedDate, selectedTime } = this.props.booking;
+		const {
+			booking,
+			seatSVG,
+			pricing,
+			product,
+			onTimeChange,
+			availableSeatsMap,
+			onFetchSelectedSeatsValidationDetails,
+			selectedSeatsValidationDetails,
+			onDeleteSeatFromSelectedSeatsValidationDetails,
+		} = this.props;
+		const { selectedDate, selectedTime } = booking;
 
 		return (
 			<div className='product-page-wrapper product-booking-wrapper'>
 				<div className='seatmap-all-elements-wrapper'>
 					<SeatmapTimeSelection
-						seatSVG={this.props.seatSVG}
-						pricing={this.props.pricing}
-						product={this.props.product}
-						booking={this.props.booking}
+						seatSVG={seatSVG}
+						pricing={pricing}
+						product={product}
+						booking={booking}
 						date={selectedDate}
 						filteredTime={selectedTime}
-						onTimeChange={this.props.onTimeChange}
+						onTimeChange={onTimeChange}
 						onSlotChange={this.onSlotChange}
 						onStageChange={this.onStageChange}
 						onSeatMapChange={this.onSeatMapChange}
-						availableSeatsMap={this.props.availableSeatsMap}
+						availableSeatsMap={availableSeatsMap}
+						onDeleteSeatFromSelectedSeatsValidationDetails={
+							onDeleteSeatFromSelectedSeatsValidationDetails
+						}
+						onFetchSelectedSeatsValidationDetails={
+							onFetchSelectedSeatsValidationDetails
+						}
+						selectedSeatsValidationDetails={
+							selectedSeatsValidationDetails
+						}
 					/>
 				</div>
 			</div>

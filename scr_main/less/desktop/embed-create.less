@@ -1,0 +1,64 @@
+@import '../core/common/mixins';
+@import '../core/common/colors';
+
+.embed-create-container {
+	width: 100%;
+
+	.input-container {
+		position: relative;
+		display: flex;
+		width: 100%;
+		align-items: center;
+		margin: 2rem 0;
+
+		.input-box {
+			flex-grow: 1;
+		}
+
+		.input-button {
+			width: 20rem;
+		}
+	}
+
+	.affiliate-input-container {
+		position: relative;
+		display: flex;
+		width: 100%;
+		align-items: center;
+		margin: 2rem 0;
+
+		.offer-id-box {
+			margin: 0 2rem;
+			flex-grow: 1;
+		}
+
+		.affiliate-id-box {
+			margin-left: 2rem;
+			flex-grow: 1;
+		}
+	}
+
+	.headout-embed-preview {
+		.core-box-sizing();
+		margin: 2rem 0;
+		background-color: rgba(231, 231, 231, 0.2);
+		min-height: 5em;
+	}
+
+	.embed-snippet-container {
+		width: 100%;
+		text-align: center;
+		.embed-snippet {
+			.core-webkit-scrollbar();
+			margin: 2rem auto;
+			resize: none;
+			width: 100%;
+			height: auto;
+			white-space: pre;
+			overflow: auto;
+			padding-bottom: 0;
+			background-color: rgba(231, 231, 231, 0.2);
+			border: dotted @core-light-gray 2px;
+		}
+	}
+}

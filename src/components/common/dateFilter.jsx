@@ -7,7 +7,7 @@ import MonthView from './monthView';
 class DateFilter extends React.PureComponent {
 	constructor(props, ...args) {
 		super(props, ...args);
-		this.tourListPageSVG = require('Static/svg/tour-list-page.svg');
+		this.tourListPageSVG = require('../../../static/svg/tour-list-page.svg');
 		this.state = {
 			currentDate: props.startDate, // to represent current month
 		};

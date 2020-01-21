@@ -1,18 +1,16 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-/* Utils */
+
 import DateUtils from 'Utils/dateUtils';
 import { openChat } from 'Utils/chatUtils';
 import Gen from 'Utils/gen';
 import { isFixedTypeProduct, isFlexiProduct } from 'Utils/bookingFlowUtils';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
-
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import EmbedSVG from 'Components/core/common/embedSVG';
-import Conditional from 'Components/core/common/conditional';
-import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
-
-/* Constants */
+import LSpan from '../core/common/localizedTags/localizedSpan';
+import EmbedSVG from '../core/common/embedSVG';
+import Conditional from '../core/common/conditional';
+import { isNonHeadoutWhitelabel } from '../../utils/hostUtils';
+import searchIconSvg from '../../../static/svg/feed-page';
 
 class NewBookingFlowHeader extends React.PureComponent {
 	onClickOpenChat = () => {
@@ -35,7 +33,6 @@ class NewBookingFlowHeader extends React.PureComponent {
 				case BOOKING_FLOW_STAGE.SELECT:
 					return 1;
 				case BOOKING_FLOW_STAGE.CHECKOUT:
-				case BOOKING_FLOW_STAGE.CHECKOUT_OLD:
 					return 2;
 				case BOOKING_FLOW_STAGE.PAYMENT:
 					return 3;
@@ -52,7 +49,6 @@ class NewBookingFlowHeader extends React.PureComponent {
 					return 2;
 				case BOOKING_FLOW_STAGE.SVG_CHECKOUT:
 				case BOOKING_FLOW_STAGE.SEATMAP_CHECKOUT:
-				case BOOKING_FLOW_STAGE.CHECKOUT_OLD:
 					return 3;
 				case BOOKING_FLOW_STAGE.PAYMENT:
 					return 4;
@@ -86,8 +82,6 @@ class NewBookingFlowHeader extends React.PureComponent {
 	getTitle = () => {
 		const { stage } = this.props;
 		switch (stage) {
-			case BOOKING_FLOW_STAGE.SEATMAP_CHECKOUT:
-			case BOOKING_FLOW_STAGE.SVG_CHECKOUT:
 			case BOOKING_FLOW_STAGE.CHECKOUT:
 			case BOOKING_FLOW_STAGE.PAYMENT:
 				return this.getCheckoutAndPaymentScreenText();
@@ -97,8 +91,6 @@ class NewBookingFlowHeader extends React.PureComponent {
 				return this.getTourName();
 		}
 	};
-
-	searchIconSvg = require('Static/svg/feed-page.svg');
 
 	isFixedTypeProduct = isFixedTypeProduct(this.props.pricing);
 
@@ -121,7 +113,7 @@ class NewBookingFlowHeader extends React.PureComponent {
 				<Conditional if={!isNonHeadoutWhitelabel({ host })}>
 					<a className='header-chat-button' href={'/help'}>
 						<EmbedSVG
-							path={this.searchIconSvg}
+							path={searchIconSvg}
 							symbolID='help-icon-mobile'
 						/>
 					</a>

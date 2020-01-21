@@ -21,7 +21,7 @@ class ConciergeOnRequestElements extends React.Component {
 	};
 
 	componentDidMount() {
-		this.tourListPageSVG = require('Static/svg/product.svg');
+		this.tourListPageSVG = require('../../../static/svg/product.svg');
 	}
 
 	onMailClick = () => {

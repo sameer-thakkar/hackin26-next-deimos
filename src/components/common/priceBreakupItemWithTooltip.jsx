@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import enhanceWithClickOutside from 'react-click-outside';
+import PlatformUtils from 'Utils/platformUtils';
 import Tooltip from '../core/common/toolTip';
 import EmbedSvg from '../core/common/embedSVG';
 import Conditional from '../core/common/conditional';
@@ -9,11 +10,13 @@ const TRIGGER_CONDITION = { CLICK: 'CLICK', HOVER: 'HOVER' };
 
 class PriceBreakupItemTooltip extends React.PureComponent {
 	static propTypes = {
-		text: PropTypes.string,
+		text: PropTypes.any,
 		tooltipHTML: PropTypes.node.isRequired,
 		position: PropTypes.string,
 		triggerCondition: PropTypes.string,
 		walletIcon: PropTypes.bool,
+		disableToolTipIcon: PropTypes.bool,
+		children: PropTypes.element,
 	};
 
 	state = { isTooltipOpen: false };
@@ -56,31 +59,34 @@ class PriceBreakupItemTooltip extends React.PureComponent {
 		}
 	};
 
-	walletSvg = require('Static/svg/product.svg');
+	walletSvg = require('../../../static/svg/product.svg');
 
-	checkoutSvg = require('Static/svg/checkout.svg');
+	checkoutSvg = require('../../../static/svg/checkout.svg');
 
 	render() {
-		const { walletIcon, text, position, tooltipHTML } = this.props;
+		const {
+			walletIcon,
+			text,
+			position,
+			tooltipHTML,
+			children,
+		} = this.props;
 		const { isTooltipOpen } = this.state;
 		return (
 			<div className='breakup-item'>
-				<div
-					className='info-item-wrapper'
-					onClick={this.toggleTooltip}
-					onMouseEnter={() => this.setState({ isTooltipOpen: true })}
-					onMouseLeave={() => this.setState({ isTooltipOpen: false })}
-				>
+				<div className='info-item-wrapper' onClick={this.toggleTooltip}>
 					<div className='info-item'>
 						<Conditional if={walletIcon}>
 							{this.getSvg('wallet')}
 						</Conditional>
-						<span>{text}</span>
-						<EmbedSvg
-							path={this.checkoutSvg}
-							className='tooltip-svg'
-							symbolID='info-icon'
-						/>
+						<span>{text || children}</span>
+						{!PlatformUtils.isDesktop() ? (
+							<EmbedSvg
+								path={this.checkoutSvg}
+								className='tooltip-svg'
+								symbolID='info-icon'
+							/>
+						) : null}
 					</div>
 					<Conditional if={isTooltipOpen}>
 						<Tooltip

@@ -6,7 +6,7 @@ import { strings } from 'Constants/strings';
 import LSpan from '../core/common/localizedTags/localizedSpan';
 
 const ConfirmationPageCTA = ({ phoneNumber, email }) => {
-	const ctaSvg = require('Static/svg/confirmation-page-cta.svg');
+	const ctaSvg = require('../../../static/svg/confirmation-page-cta.svg');
 	return (
 		<div className='confirmation-page-cta'>
 			<div className='chat' onClick={openChat}>

@@ -1,4 +1,3 @@
-/* eslint-disable max-len */
 import EnvUtils from 'Utils/envUtils';
 import StateUtils from 'Utils/stateUtils';
 import { fetchSeatingSVG } from 'Thunks/seatingSVG';
@@ -21,7 +20,9 @@ export const fetchPricing = ({
 	const currencyParam = currencyCode ? `&currency=${currencyCode}` : '';
 	const daysParam =
 		EnvUtils.isServer() && inventoryDateLimit ? '&for-days=7' : '';
-	const url = `${UrlUtils.getApiBaseUrl()}/api/v5/tour-group/inventory/get/${productId}?use-seatmap-prices=${useSeatmapPrices}${langParam}${daysParam}${currencyParam}`;
+	const url = `${UrlUtils.getApiCDNBaseUrl({
+		state: getState(),
+	})}/api/v5/tour-group/inventory/get/${productId}?use-seatmap-prices=${useSeatmapPrices}${langParam}${daysParam}${currencyParam}`;
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 	return fetch(url, options)
 		.then(response => response.json())

@@ -13,12 +13,12 @@ export class ReferralInformation extends Record({
 }) {
 	public name: string;
 	public imageUrl: string;
-	public signupReferralCredits: number | string;
-	public bookingReferralCredits: number | string;
+	public signupReferralCredits?: number | string;
+	public bookingReferralCredits?: number | string;
 	public currencyCode: string;
 	public localSymbol: string;
-	public currentUserCurrencyCode: string;
-	public currencyToCurrentUserCurrencyConversionRate: number;
+	public currentUserCurrencyCode?: string;
+	public currencyToCurrentUserCurrencyConversionRate?: number;
 
 	constructor(props) {
 		super(props);
@@ -35,8 +35,8 @@ export class ReferralUsageInformation extends Record({
 	walletCurrency: null,
 }) {
 	public success: boolean;
-	public walletAmount: number | string;
-	public transactionAmount: number | string;
+	public walletAmount?: number | string;
+	public transactionAmount?: number | string;
 	public walletCurrency: Currency;
 	public transactionType: string;
 

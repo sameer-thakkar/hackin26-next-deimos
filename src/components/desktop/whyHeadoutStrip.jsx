@@ -1,44 +1,24 @@
-/* Node modules */
 import React from 'react';
 import PropTypes from 'prop-types';
-import {withRouter} from 'next/router';
-/* Comps */
 import EmbedSvg from '../core/common/embedSVG';
-/* Const */
 import { strings } from 'Constants/strings';
 import LSpan from '../core/common/localizedTags/localizedSpan';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
-import UrlUtils from "Utils/urlUtils";
-import PlatformUtils from "Utils/platformUtils";
+import TrustSvg from '../../../static/svg/trust.svg';
 
-class WhyHeadoutStrip extends React.PureComponent {
+class WhyHeadoutStrip extends React.Component {
 	static propTypes = {
 		footerMode: PropTypes.bool,
 		host: PropTypes.string.isRequired,
 	};
 
-	constructor(props) {
-		super(props);
-		this.bookingFlowSvgs = require('Static/svg/trust.svg');
-	}
-
-	shouldShowWhyTrustElement = () => {
-		const { router : location} = this.props;
-		return (
-			PlatformUtils.isDesktop() &&
-			!UrlUtils.doesLocationIncludeString('svg-variant', location) &&
-			!UrlUtils.doesLocationIncludeString('seatmap-variant', location) &&
-			!UrlUtils.doesLocationIncludeString('help', location)
-		);
-	};
-
-	getWhyBlock(svg, title, description) {
+	getWhyBlock = (symbol, title, description) => {
 		return (
 			<div className='why-block'>
 				<EmbedSvg
 					className='block-svg'
-					path={this.bookingFlowSvgs}
-					symbolID={svg}
+					path={TrustSvg}
+					symbolID={symbol}
 				/>
 				<LSpan className='block-title'>{title}</LSpan>
 				<LSpan className='block-description'>{description}</LSpan>
@@ -47,24 +27,21 @@ class WhyHeadoutStrip extends React.PureComponent {
 	};
 
 	render() {
-		if(!this.shouldShowWhyTrustElement()){
-			return null;
-		}
 		const { host } = this.props;
+		const feefoStarsSvg = (
+			<div className='trustpilot-stars'>
+				<span className='trustpilot-stars-text'>{'4.4/5'}</span>
+				<EmbedSvg
+					className='block-svg'
+					path={TrustSvg}
+					symbolID='trustpilot-stars'
+				/>
+			</div>
+		);
 		const isNonHeadoutWhitelabelHost = isNonHeadoutWhitelabel({ host });
 		if (isNonHeadoutWhitelabelHost) {
 			return null;
 		}
-		const feefoStarsSvg = (
-			<div>
-				{'4.4/5  '}
-				<EmbedSvg
-					className='block-svg'
-					path={this.bookingFlowSvgs}
-					symbolID='feefo-stars'
-				/>
-			</div>
-		);
 		return (
 			<div className='why-headout-strip-container'>
 				<LSpan className='title'>{strings.GWHS_TITLE_DESKTOP}</LSpan>
@@ -77,7 +54,7 @@ class WhyHeadoutStrip extends React.PureComponent {
 					)}
 					<hr className='vertical-separator' />
 					{this.getWhyBlock(
-						'feefo-logo',
+						'trustpilot-logo',
 						feefoStarsSvg,
 						strings.GWHS_ITEMS_MOBILE[1].description,
 					)}
@@ -99,4 +76,4 @@ class WhyHeadoutStrip extends React.PureComponent {
 	}
 }
 
-export default withRouter(WhyHeadoutStrip);
+export default WhyHeadoutStrip;

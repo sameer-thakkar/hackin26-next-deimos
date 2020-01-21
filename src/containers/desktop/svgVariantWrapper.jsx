@@ -18,19 +18,14 @@ import PricingUtils from 'Utils/pricingUtils';
 import SvgMapDisplay from 'Components/desktop/svgMapDisplay';
 import SvgVariantSlotList from 'Components/desktop/svgVariantSlotList';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
-import LoginWrapper from 'Components/common/loginWrapper';
 import EmbedSvg from 'Components/core/common/embedSVG';
 import Conditional from 'Components/core/common/conditional';
 /* Utils */
-import {
-	getBookingFlowUrl,
-	showCashbackInfoSection,
-} from 'Utils/bookingFlowUtils';
-import ProductUtils from 'Utils/productUtils';
+import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 /* Consts */
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+import { CashbackBlock } from 'Components/common/cashbackBlock';
 
 class SvgVariantWrapperElement extends React.PureComponent {
 	static propTypes = {
@@ -130,7 +125,7 @@ class SvgVariantWrapperElement extends React.PureComponent {
 		const nextUrl = getBookingFlowUrl({
 			productId: id,
 			lang: paramLang,
-			stage: BOOKING_FLOW_STAGE.SVG_CHECKOUT,
+			stage: BOOKING_FLOW_STAGE.CHECKOUT,
 			date: selectedDate,
 			time: selectedTime,
 			variantId,
@@ -158,7 +153,7 @@ class SvgVariantWrapperElement extends React.PureComponent {
 			: null;
 	}
 
-	productPageSvg = require('Static/svg/product-page.svg');
+	productPageSvg = require('../../../static/svg/product-page.svg');
 
 	cashWings = <EmbedSvg path={this.productPageSvg} symbolID='cash-wings' />;
 
@@ -184,51 +179,15 @@ class SvgVariantWrapperElement extends React.PureComponent {
 		if (highlightedTourId) {
 			highlightedTour = PricingUtils.getTour(pricing, highlightedTourId);
 		}
-
-		/* Can be moved to a separate component */
-		const cashbackAmount = ProductUtils.getCashbackAmount(product);
-		const cashbackText = ProductUtils.getCashbackString(product);
-		const tooltipText = user ? (
-			<div className='product-page-tooltip'>
-				<LSpan>
-					{strings.formatString(
-						strings.BBC_CASHBACK_INFO,
-						cashbackAmount || '',
-					)}
-				</LSpan>
-			</div>
-		) : (
-			<div>
-				<LSpan>
-					{strings.formatString(
-						strings.BBC_LOGIN_INFO,
-						cashbackAmount || '',
-					)}
-				</LSpan>
-				<LoginWrapper user={user} />
-			</div>
-		);
 		return (
 			<div className='new-variant-time-selection-wrapper'>
 				<div className='general-info-section'>
-					<Conditional
-						if={
-							cashbackText &&
-							showCashbackInfoSection(cookies, host)
-						}
-					>
-						<div className='horizontal-align cashback-info-section'>
-							<div className='display-flex'>
-								{this.cashWings}
-								<BreakupItemTooltip
-									text={cashbackText}
-									tooltipHTML={tooltipText}
-									position='tr'
-									triggerCondition='HOVER'
-								/>
-							</div>
-						</div>
-					</Conditional>
+					<CashbackBlock
+						product={product}
+						cookies={cookies}
+						host={host}
+						user={user}
+					/>
 					<div className='horizontal-align seats-arrangement'>
 						<div className='display-flex'>
 							{this.seatIcon}

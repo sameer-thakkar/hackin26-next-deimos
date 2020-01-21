@@ -1,6 +1,5 @@
 import { List, Map } from 'immutable';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
-// import PaperTrail from 'IsomorphicServer/paperTrail';
 import { fetchProduct } from './product';
 import { fetchPricing } from './pricing';
 import { fetchCities } from './city';
@@ -145,7 +144,6 @@ const hydrateApplicationState = ({ json, lang, piid, callback }) => (
 		})
 		.then(() => Promise.resolve())
 		.catch(err => {
-			// PaperTrail.logger.info(err);
 			Promise.reject(err);
 		});
 };

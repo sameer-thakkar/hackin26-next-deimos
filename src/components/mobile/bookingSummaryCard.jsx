@@ -9,7 +9,7 @@ import Rating from 'Components/common/rating';
 import Gen from 'Utils/gen';
 import BookingUtils from 'Utils/bookingUtils';
 import SeatmapUtils from 'Utils/seatmapUtils';
-import { isSeatmap, showCashbackInfoSection } from 'Utils/bookingFlowUtils';
+import { isSeatmap } from 'Utils/bookingFlowUtils';
 import PromoUtils from 'Utils/promoUtils';
 import EmbedSvg from 'Components/core/common/embedSVG';
 import {
@@ -43,6 +43,7 @@ import Conditional from 'Components/core/common/conditional';
 /* Constants */
 import { strings } from 'Constants/strings';
 import { setPromoCode } from 'Actions/booking';
+import { showCashbackInfoSection } from 'Utils/hostUtils';
 
 if (!EnvUtils.isServer()) {
 	require('Less/mobile/booking-summary-card.less');
@@ -315,9 +316,9 @@ class BookingSummaryCardElements extends React.PureComponent {
 		}
 	};
 
-	checkoutPageSvg = require('Static/svg/checkout.svg');
+	checkoutPageSvg = require('../../../static/svg/checkout.svg');
 
-	boostersSvg = require('Static/svg/boosters.svg');
+	boostersSvg = require('../../../static/svg/boosters.svg');
 
 	renderPriceSummary = () => {
 		const {
@@ -453,17 +454,20 @@ class BookingSummaryCardElements extends React.PureComponent {
 							tooltipHTML={tooltipText}
 						/>
 					) : null}
-					{billableCurrency.get('code') !== currency.get('code') ? (
+					{billableCurrency &&
+					billableCurrency !== currency.get('code') ? (
 						<BreakupItemTooltip
-							text={`${
-								strings.CP_BILLABLE_CURRENCY
-							} ${billableCurrency.get('code')}`}
+							text={strings.formatString(
+								strings.CP_BILLABLE.CURRENCY,
+								billableCurrency.get('code'),
+							)}
 							tooltipHTML={
 								<LP>
-									{strings.CP_BILLABLE_DESCRIPTION.line1}{' '}
-									<b>{billableCurrency.get('code')}</b>.
-									{strings.CP_BILLABLE_DESCRIPTION.line2}
-									{strings.CP_BILLABLE_DESCRIPTION.line3}
+									{strings.formatString(
+										strings.CP_BILLABLE.DESCRIPTION,
+										<b>{currency.get('code')}</b>,
+										<b>{billableCurrency.get('code')}</b>,
+									)}
 								</LP>
 							}
 						/>
@@ -510,7 +514,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 										symbolID='saved-money'
 										className='saved-money'
 									/>
-									<span>You saved&nbsp;</span>{' '}
+									<LSpan>{strings.YOU_SAVED}&nbsp;</LSpan>{' '}
 									<span className='bold'>
 										{priceSavedAsString}
 									</span>

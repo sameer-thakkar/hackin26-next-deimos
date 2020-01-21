@@ -1,0 +1,36 @@
+@import './common.less';
+
+.user-details-wrapper {
+	.sub-header {
+		margin-bottom: 0.4em;
+	}
+
+	.user-fields-wrapper {
+		display: flex;
+		align-items: flex-start;
+
+		.full-name-wrapper {
+			flex: 3;
+		}
+
+		.email-id-wrapper {
+			flex: 4;
+		}
+
+		.phone-number-wrapper {
+			flex: 2.5;
+			margin-right: 0;
+		}
+	}
+
+	.user-details-subtext {
+		margin-top: 0;
+		margin-bottom: 1.2em;
+
+		span {
+			font-family: @font-family;
+			font-size: 1.6em;
+			font-weight: 400;
+		}
+	}
+}

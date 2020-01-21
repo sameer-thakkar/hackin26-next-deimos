@@ -4,7 +4,7 @@ import { connect } from 'react-redux';
 import { withRouter } from 'react-router';
 import { Map } from 'immutable';
 import { Cookies, withCookies } from 'react-cookie';
-import { VARIANT_FLOW_TYPE } from 'Constants/constants';
+import { BOOKING_FLOW_TYPE, VARIANT_FLOW_TYPE } from 'Constants/constants';
 import { setBookingPeople } from 'Actions/booking';
 import BookingUtils from 'Utils/bookingUtils';
 import EnvUtils from 'Utils/envUtils';
@@ -13,6 +13,7 @@ import Gen from 'Utils/gen';
 import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
 import Analytics from 'Utils/analytics';
 import PricingUtils from 'Utils/pricingUtils';
+import { hasSeatingChart } from 'Utils/bookingFlowUtils';
 
 if (!EnvUtils.isServer()) {
 	require('Less/mobile/group-selection.less');
@@ -74,6 +75,9 @@ class GroupSelectionElements extends React.PureComponent {
 		const isMultiVariant = !BookingFlowUtils.isSingleVariantProduct(
 			inventoryStructure,
 		);
+		const variantFlowType = isMultiVariant
+			? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
+			: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW;
 		// Analytics Mobile Events # Pax Selected: VARIANT FLOW
 		Analytics.trackEvent({
 			eventName: 'Pax Selected',
@@ -82,9 +86,9 @@ class GroupSelectionElements extends React.PureComponent {
 			time: selectedTime,
 			variantId: selectedTourId,
 			paxSelected: { groupSize },
-			flowType: isMultiVariant
-				? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
-				: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW,
+			flowType: hasSeatingChart(pricing)
+				? BOOKING_FLOW_TYPE.SVG
+				: variantFlowType,
 		});
 	};
 

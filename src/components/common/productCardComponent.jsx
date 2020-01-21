@@ -1,8 +1,7 @@
 import React from 'react';
-import Link from 'next/link';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
+import { Link, withRouter } from 'react-router';
 import { Cookies, withCookies } from 'react-cookie';
 import Gen from 'Utils/gen';
 import { isAffiliate } from 'Utils/conciergeUtils';
@@ -18,7 +17,7 @@ import LSpan from '../core/common/localizedTags/localizedSpan';
 class ProductCardComponentElements extends React.PureComponent {
 	constructor(props) {
 		super(props);
-		this.svg = require('Static/svg/feed-page.svg');
+		this.svg = require('../../../static/svg/feed-page.svg');
 	}
 
 	handleClick = e => {
@@ -134,7 +133,7 @@ class ProductCardComponentElements extends React.PureComponent {
 						)}
 						<Link
 							className='product-title block'
-							href={productUrl}
+							to={productUrl}
 							onClick={this.handleClick}
 						>
 							{Gen.truncateWithEllipsis({
@@ -237,7 +236,7 @@ const mapStateToProps = (state, ownProps) => {
 	return {
 		productCard,
 		city,
-		paramLang: ownProps.lang,
+		paramLang: ownProps.params.lang,
 	};
 };
 

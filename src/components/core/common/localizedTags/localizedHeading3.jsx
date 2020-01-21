@@ -6,7 +6,7 @@ import PropTypes from 'prop-types';
  * Disable google-translate by default
  */
 const LH3 = ({ id, className, onClick, children }) => (
-	<h3 id={id} className={`${className || ''} notranslate`} onClick={onClick}>
+	<h3 id={id} className={`notranslate ${className || ''}`} onClick={onClick}>
 		{children}
 	</h3>
 );

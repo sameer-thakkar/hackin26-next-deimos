@@ -5,7 +5,7 @@ import EmbedSvg from './embedSVG';
 class CollapsibleSection extends React.PureComponent {
 	constructor(props) {
 		super(props);
-		this.tourListPageSVG = require('Static/svg/tour-list-page.svg');
+		this.tourListPageSVG = require('../../../../static/svg/tour-list-page.svg');
 		this.state = {
 			isCollapsed: this.props.initiallyClosed,
 		};

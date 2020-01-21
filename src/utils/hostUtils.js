@@ -1,3 +1,6 @@
+import { isAffiliate } from 'Utils/conciergeUtils';
+import EnvUtils from 'Utils/envUtils';
+
 export const showPoweredByLogo = ({ host }) => {
 	const subdomain = host.split('.')[0];
 	switch (subdomain) {
@@ -43,6 +46,24 @@ export const getRedirectUrlForRestrictedDomain = ({ host }) => {
 	}
 };
 
+export const getTermsLink = ({ host }) => {
+	switch (host) {
+		case 'book.tickets.co.uk':
+			return 'https://tickets.co.uk/terms-conditions/';
+		default:
+			return '/terms-of-use';
+	}
+};
+
+export const getPrivacyPolicyLink = ({ host }) => {
+	switch (host) {
+		case 'book.tickets.co.uk':
+			return 'https://tickets.co.uk/privacy-policy/';
+		default:
+			return '/privacy-policy';
+	}
+};
+
 export const isWhitelabel = ({ host }) => {
 	switch (host) {
 		case 'www.localhost.com':
@@ -52,12 +73,9 @@ export const isWhitelabel = ({ host }) => {
 			return false;
 		}
 		default:
-			return false;
+			return true;
 	}
 };
-
-export const isNonHeadoutWhitelabel = ({ host }) =>
-	!(host.includes('headout') || host.includes('localhost'));
 
 export const isExternalWhitelabel = ({ host }) => {
 	switch (host) {
@@ -70,3 +88,39 @@ export const isExternalWhitelabel = ({ host }) => {
 			return false;
 	}
 };
+
+export const isNonHeadoutWhitelabel = ({ host }) =>
+	!(host.includes('headout') || host.includes('localhost')) ||
+	isExternalWhitelabel({ host });
+
+export const showCashbackInfoSection = (cookies, host) =>
+	!isAffiliate(cookies) && !isExternalWhitelabel({ host });
+
+export const showTermsSection = ({ host }) =>
+	!isNonHeadoutWhitelabel({ host }) || host === 'book.tickets.co.uk';
+
+export const showUserSubscriptionCheckbox = ({ host }) =>
+	host === 'book.tickets.co.uk' || !EnvUtils.isProductionEnvironment();
+
+export const showGoogleLoginButton = ({ host }) => {
+	if (!isWhitelabel({ host })) {
+		return true;
+	}
+	switch (host) {
+		case 'book.broadway-show-tickets.com':
+		case 'book.london-theater-tickets.com':
+		case 'book.vaticantickets.org':
+		case 'book.colosseum-rome-tickets.com':
+		case 'book.eiffeltickets.com':
+		case 'book.tickets-barcelona.org':
+			return true;
+		default:
+			return false;
+	}
+};
+
+export const getBaseHostName = ({ host }) =>
+	host
+		.split('.')
+		.slice(1)
+		.join('.');

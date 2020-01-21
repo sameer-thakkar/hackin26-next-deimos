@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { browserHistory, withRouter } from 'react-router';
+import { browserHistory } from 'react-router';
 import UrlUtils from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
 import { PAGE_TYPES, SEARCH_EVENT } from 'Constants/constants';
@@ -48,7 +48,7 @@ class SearchBoxElements extends React.PureComponent {
 	);
 
 	getPlaceholder = () => {
-		const { placeholder, query } = this.props;
+		const { placeholder, query } = this.props; // Fix Me
 		// if (query) return query;
 		// if (placeholder) return placeholder;
 		return strings.SEARCH_BAR.PLACEHOLDER;
@@ -92,7 +92,7 @@ class SearchBoxElements extends React.PureComponent {
 		browserHistory.replace(`/search?q=${value}${city}`);
 	};
 
-	svg = require('Static/svg/feed-page.svg');
+	svg = require('../../../static/svg/feed-page.svg');
 
 	render = () => (
 		<div
@@ -102,7 +102,7 @@ class SearchBoxElements extends React.PureComponent {
 		>
 			<input
 				type='text'
-				value={this.state.query || ''}
+				value={this.state.query || ''} //FIX Me
 				onChange={e => {
 					this.setState({ query: e.target.value });
 				}}
@@ -131,7 +131,7 @@ const mapStateToProps = (state, ownProps) => {
 	const location = ownProps.location;
 	const query = ownProps.query;
 	const cityCode = UrlUtils.getApiString(
-		 state.getIn(['city', 'currentCityCode']) || '',
+		state.getIn(['city', 'currentCityCode']) || '',
 	);
 	return {
 		cityCode,
@@ -140,6 +140,6 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const SearchBox = withRouter(connect(mapStateToProps)(SearchBoxElements));
+const SearchBox = (connect(mapStateToProps)(SearchBoxElements));
 
 export default SearchBox;

@@ -22,7 +22,6 @@ import {
 	mapStateToProps,
 	sendAnalyticsSearchEvents,
 	sendSearchPageViewEvent,
-	trackSearch,
 } from 'Utils/searchListPage';
 
 class SearchListPageElements extends React.PureComponent {
@@ -65,10 +64,12 @@ class SearchListPageElements extends React.PureComponent {
 			worldWideSearchResults,
 			isFetchingCityBasedResults,
 			isFetchingWorldWideResults,
+			cityCode,
 		} = this.props;
 		if (
 			prevProps.isFetchingCityBasedResults &&
-			!isFetchingCityBasedResults
+			!isFetchingCityBasedResults &&
+			!hasSearchResults(worldWideSearchResults)
 		) {
 			onAddWorldWideProduct({ query });
 		}
@@ -78,9 +79,9 @@ class SearchListPageElements extends React.PureComponent {
 				worldWideSearchResults,
 				isFetchingCityBasedResults,
 				isFetchingWorldWideResults,
+				cityCode,
 			})
 		) {
-			trackSearch(query, cityBasedSearchResults);
 			sendAnalyticsSearchEvents(
 				query,
 				cityBasedSearchResults,
@@ -199,7 +200,7 @@ class SearchListPageElements extends React.PureComponent {
 		);
 	};
 
-	locationSVG = require('Static/svg/alert.svg');
+	locationSVG = require('../../../static/svg/alert.svg');
 
 	render() {
 		const {
@@ -207,6 +208,7 @@ class SearchListPageElements extends React.PureComponent {
 			worldWideSearchResults,
 			isFetchingCityBasedResults,
 			isFetchingWorldWideResults,
+			cityCode,
 		} = this.props;
 		if (
 			!haveSearchResultsLoaded({
@@ -214,13 +216,14 @@ class SearchListPageElements extends React.PureComponent {
 				worldWideSearchResults,
 				isFetchingCityBasedResults,
 				isFetchingWorldWideResults,
+				cityCode,
 			})
 		) {
 			return <PageLoader />;
 		}
 		return (
 			<div className='search-page-wrapper'>
-				{hasSearchResults(cityBasedSearchResults)
+				{hasSearchResults(cityBasedSearchResults) && cityCode
 					? this.getProductAndCollectionSection(
 							cityBasedSearchResults,
 							true,

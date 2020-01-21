@@ -12,13 +12,16 @@ class SeatmapSeatDetails extends React.Component {
 		section: PropTypes.string,
 		priceWithCurrency: PropTypes.string,
 		color: PropTypes.string,
+		currency: PropTypes.string,
 		originalPrice: PropTypes.number,
 		price: PropTypes.number,
+		netPrice: PropTypes.number,
 		description: PropTypes.string,
 		discount: PropTypes.string,
 		onCloseClick: PropTypes.func,
 		onUndoClick: PropTypes.func,
 		isSelectedSeat: PropTypes.bool,
+		seatInvalidityDetails: PropTypes.object,
 	};
 
 	constructor(props) {
@@ -26,7 +29,7 @@ class SeatmapSeatDetails extends React.Component {
 		this.state = {
 			isRemovedSeat: !this.props.isSelectedSeat,
 		};
-		this.svg = require('Static/svg/product.svg');
+		this.svg = require('../../../static/svg/product.svg');
 	}
 
 	getToolTipItemHtml(item, value) {
@@ -58,53 +61,68 @@ class SeatmapSeatDetails extends React.Component {
 			priceWithCurrency,
 			color,
 			description,
-			originalPrice,
-			discount,
+			netPrice,
+			currency,
 			price,
+			seatInvalidityDetails,
+			onCloseClick,
 		} = this.props;
 		const { isRemovedSeat } = this.state;
 		const seatColorStyle = {
 			color,
 		};
-		let netPrice = originalPrice;
+		let originalPrice = netPrice;
 		if (!originalPrice) {
-			netPrice = price;
+			originalPrice = price;
 		}
 		return !isRemovedSeat ? (
-			<div className='seat-details-wrapper'>
-				<div className='seat-details'>
-					<div className='seat-details-section start'>
-						<span className='seat section-name'>{section}</span>
-						<span
-							className='seat-heading name'
-							style={seatColorStyle}
-						>{`${row}${seat}`}</span>
-						<span className='seat addInfo'>
-							{description || ''}
-						</span>
+			<div
+				className={`seat-details-wrapper ${
+					seatInvalidityDetails ? 'error-border' : ''
+				}`}
+			>
+				<div className='seat-details-info'>
+					<div className='seat-details'>
+						<div className='seat-details-section start'>
+							<span className='seat section-name'>{section}</span>
+							<span
+								className='seat-heading name'
+								style={seatColorStyle}
+							>{`${row}${seat}`}</span>
+						</div>
+						<div className='seat-details-section end'>
+							<span
+								className={`seat original-price ${
+									originalPrice <= price ? 'non-visible' : ''
+								}`}
+							>
+								{`${currency}${originalPrice}`}
+							</span>
+							<span className='seat-heading price'>
+								{priceWithCurrency || 'NA'}
+							</span>
+						</div>
 					</div>
-					<div className='seat-details-section end'>
-						<span
-							className={`seat original-price ${
-								netPrice <= price ? 'non-visible' : ''
-							}`}
-						>
-							{netPrice}
-						</span>
-						<span className='seat-heading price'>
-							{priceWithCurrency || 'NA'}
-						</span>
-						<span className='seat discount'>
-							{discount
-								? strings.formatString(
-										strings.VPPI_DISCOUNT,
-										discount.toString(),
-								  )
-								: ''}
-						</span>
-					</div>
+					{description ? (
+						<div className='seat-description'>
+							<span className='seat addInfo'>
+								{description || ''}
+							</span>
+						</div>
+					) : null}
+					{seatInvalidityDetails ? (
+						<div className='seat-description'>
+							<span className='seat invalid-seat'>
+								{strings.SEATMAP_SEATS_SELECTION[
+									seatInvalidityDetails.get(
+										'unvalidityReason',
+									)
+								] || ''}
+							</span>
+						</div>
+					) : null}
 				</div>
-				{this.props.onCloseClick || false ? (
+				{onCloseClick || false ? (
 					<div
 						className='seat-details-close'
 						onClick={this.handleSeatRemove}
@@ -125,9 +143,6 @@ class SeatmapSeatDetails extends React.Component {
 							{section}
 						</span>
 						<span className='seat-heading-undo'>{`${row}${seat}`}</span>
-						<span className='seat section-name non-visible'>
-							{description || ''}
-						</span>
 					</div>
 					<div className='seat-details-section-undo end'>
 						<LSpan className='seat undoInfo'>
@@ -135,7 +150,7 @@ class SeatmapSeatDetails extends React.Component {
 						</LSpan>
 					</div>
 				</div>
-				{this.props.onCloseClick || false ? (
+				{onCloseClick || false ? (
 					<div
 						className='seat-details-close-undo'
 						onClick={this.handleSeatUndo}

@@ -4,7 +4,7 @@ import LSpan from '../core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 const BestPriceGuaranteed = () => {
-	const productPageSvg = require('Static/svg/product-page.svg');
+	const productPageSvg = require('../../../static/svg/product-page.svg');
 	return (
 		<div className='best-price-guaranteed-wrapper'>
 			<EmbedSvg path={productPageSvg} symbolID='emoji100' />

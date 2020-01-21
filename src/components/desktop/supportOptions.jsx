@@ -29,9 +29,9 @@ class SupportOptionsDropdown extends React.PureComponent {
 		openChat();
 	};
 
-	supportSVG = require('Static/svg/support.svg');
+	supportSVG = require('../../../static/svg/support.svg');
 
-	tourListPageSVG = require('Static/svg/tour-list-page.svg');
+	tourListPageSVG = require('../../../static/svg/tour-list-page.svg');
 
 	render() {
 		return (

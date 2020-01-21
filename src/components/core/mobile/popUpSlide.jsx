@@ -18,7 +18,7 @@ class PopUpSlide extends React.Component {
 		}
 	};
 
-	tourListPageSVG = require('Static/svg/product.svg');
+	tourListPageSVG = require('../../../../static/svg/product.svg');
 
 	render() {
 		const { visible, heading, children } = this.props;

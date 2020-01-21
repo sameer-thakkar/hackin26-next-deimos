@@ -42,7 +42,7 @@ class PersonNumberPicker extends PersonNumberPickerBase {
 		);
 	};
 
-	productSvg = require('Static/svg/product.svg');
+	productSvg = require('../../../static/svg/product.svg');
 
 	render() {
 		const {

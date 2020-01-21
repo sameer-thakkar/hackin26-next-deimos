@@ -4,6 +4,7 @@ import SeatmapSeatDetails from './seatmapSeatDetails';
 import Conditional from 'Components/core/common/conditional';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import SeatmapUtils from 'Utils/seatmapUtils';
 
 class SeatmapSeatsColumn extends React.Component {
 	static propTypes = {
@@ -17,6 +18,9 @@ class SeatmapSeatsColumn extends React.Component {
 		lastRemovedSeat: PropTypes.object,
 		enableUndoMode: PropTypes.func,
 		isUndoMode: PropTypes.bool,
+		invalidBookableFromSelectedSeats: PropTypes.object,
+		nextButtonClicked: PropTypes.bool,
+		toastMessageShown: PropTypes.bool,
 	};
 
 	state = {
@@ -41,13 +45,19 @@ class SeatmapSeatsColumn extends React.Component {
 		// }
 	}
 
-	componentDidUpdate(_prevProps) {
-		const { isUndoMode } = this.props;
+	componentDidUpdate(prevProps) {
+		const { isUndoMode, toastMessageShown, selectedSeats } = this.props;
 		if (isUndoMode && !this.state.isSaveState) {
 			this.setState({
-				previousSelectedSeats: this.props.selectedSeats,
+				previousSelectedSeats: selectedSeats,
 				isSaveState: true,
 			});
+		}
+		if (
+			toastMessageShown !== prevProps.toastMessageShown &&
+			toastMessageShown
+		) {
+			this.handleToggleView();
 		}
 	}
 
@@ -65,7 +75,12 @@ class SeatmapSeatsColumn extends React.Component {
 		const seats = this.state.peek
 			? [this.state.peekSeat]
 			: previousSelectedSeats;
-		return seats
+		const { invalidBookableFromSelectedSeats } = this.props;
+		const orderedSeatSelection = SeatmapUtils.getOrderedSeatSelection(
+			seats,
+			invalidBookableFromSelectedSeats,
+		);
+		return orderedSeatSelection
 			.map((seat, _index) => {
 				const seatCopy = Object.assign({}, seat);
 				seatCopy.priceWithCurrency = `${currency}${seat.price}`;
@@ -80,6 +95,8 @@ class SeatmapSeatsColumn extends React.Component {
 					priceWithCurrency,
 					color,
 					price,
+					description,
+					netPrice,
 				} = seat;
 				const isSelectedSeat = selectedSeats.some(
 					selectedSeat => selectedSeat.id === id,
@@ -94,6 +111,15 @@ class SeatmapSeatsColumn extends React.Component {
 						isSelectedSeat={isSelectedSeat}
 						price={price}
 						color={color}
+						seatInvalidityDetails={
+							invalidBookableFromSelectedSeats &&
+							invalidBookableFromSelectedSeats.get(id)
+								? invalidBookableFromSelectedSeats.get(id)
+								: null
+						}
+						netPrice={netPrice}
+						currency={currency}
+						description={description}
 						priceWithCurrency={priceWithCurrency}
 						onCloseClick={identity => this.onSeatRemoved(identity)}
 						onUndoClick={identity => onSeatAdd(identity)}
@@ -159,10 +185,16 @@ class SeatmapSeatsColumn extends React.Component {
 		e.stopPropagation();
 	};
 
-	svg = require('Static/svg/feed-page.svg');
+	svg = require('../../../static/svg/feed-page.svg');
 
 	render() {
-		const { selectedSeats, currency, inventoryMap } = this.props;
+		const {
+			selectedSeats,
+			currency,
+			inventoryMap,
+			nextButtonClicked,
+			onNextClick,
+		} = this.props;
 		const { collapsed, peek, previousSelectedSeats } = this.state;
 		const totalPrice = this.getTotalPriceWithCurrency(
 			selectedSeats,
@@ -263,13 +295,17 @@ class SeatmapSeatsColumn extends React.Component {
 						</div>
 						<div
 							className={`next-button ${
-								totalPrice === ''
+								totalPrice === '' || nextButtonClicked
 									? ''
 									: 'core-primary-button selectable'
 							}`}
-							onClick={this.props.onNextClick}
+							onClick={onNextClick}
 						>
-							<LSpan>{strings.CMN_NEXT}</LSpan>
+							{nextButtonClicked ? (
+								<div className='spinning-loader' />
+							) : (
+								<LSpan>{strings.CMN_NEXT}</LSpan>
+							)}
 						</div>
 					</div>
 				</div>

@@ -6,7 +6,7 @@ import PersonSelectionBase from '../common/personSelection';
 import LSpan from '../core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import Conditional from '../core/common/conditional';
-
+import { Container, TextBlock as Text } from '@headout/aer';
 export default class PersonSelection extends PersonSelectionBase {
 	getNonGroupComponents() {
 		const {
@@ -64,12 +64,15 @@ export default class PersonSelection extends PersonSelectionBase {
 		const nonGroupComponents = this.getNonGroupComponents();
 		const { minNumber } = this.props;
 		return (
-			<div className='non-group-selection-wrapper'>
-				<LSpan className='non-group-selection-heading'>
-					{strings.CP_GUEST_DETAILS}
-				</LSpan>
+			<Container direction='column' className='w-full'>
 				<Conditional if={this.getTotalSelections() < minNumber}>
-					<div className='validation-text'>
+					<Text
+						size='2'
+						color='rhapsody'
+						tailwind='mb-4'
+						weight='bold'
+						style={{ marginTop: -24 }}
+					>
 						<LSpan>
 							{strings.formatString(
 								strings.CP_VALIDATION_TEXT,
@@ -77,10 +80,10 @@ export default class PersonSelection extends PersonSelectionBase {
 								minNumber > 1 ? 'tickets' : 'ticket',
 							)}
 						</LSpan>
-					</div>
+					</Text>
 				</Conditional>
 				{nonGroupComponents}
-			</div>
+			</Container>
 		);
 	}
 }

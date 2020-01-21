@@ -29,7 +29,7 @@ class ReferralNotificationBar extends React.Component {
 		this.state = {
 			transition: false,
 		};
-		this.rcInviteSvg = require('Static/svg/referral-notification-bar.svg');
+		this.rcInviteSvg = require('../../../static/svg/referral-notification-bar.svg');
 	}
 
 	componentDidMount() {

@@ -177,7 +177,7 @@ class seatmapSelectScreen extends React.PureComponent {
 		}
 	};
 
-	bookingFlowSvgs = require('Static/svg/mobile/booking-page.svg');
+	bookingFlowSvgs = require('../../../static/svg/mobile/booking-page.svg');
 
 	render() {
 		const {

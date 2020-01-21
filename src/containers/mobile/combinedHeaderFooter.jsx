@@ -1,17 +1,22 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import Footer from './footer';
 import Header from './header';
-import loaderUntilDeferred from 'Components/core/common/loaderUntilDeferred';
-import { emptyPageLoader } from 'Components/core/common/pageLoader';
+import Conditional from 'Components/core/common/conditional';
 
-function HeaderFooter() {
-    return (
-        <React.Fragment>
-            <Header />
-            <Footer />
-        </React.Fragment>
-    );
-}
-const defferedHeaderFooter = loaderUntilDeferred(HeaderFooter, emptyPageLoader);
+const HeaderFooter = ({ show }) => (
+	<Conditional if={show}>
+		<Header />
+		<Footer />
+	</Conditional>
+);
 
-export default defferedHeaderFooter;
+HeaderFooter.propTypes = {
+	show: PropTypes.bool,
+};
+
+HeaderFooter.propTypes = {
+	isHelpPage: PropTypes.bool,
+};
+
+export default HeaderFooter;

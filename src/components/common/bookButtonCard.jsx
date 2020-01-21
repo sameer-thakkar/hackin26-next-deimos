@@ -8,8 +8,8 @@ import EmbedSvg from '../core/common/embedSVG';
 import BestPriceGuaranteed from '../desktop/bestPriceGuaranteed';
 import { strings } from 'Constants/strings';
 import LSpan from '../core/common/localizedTags/localizedSpan';
-import { showCashbackInfoSection } from 'Utils/bookingFlowUtils';
 import Conditional from '../core/common/conditional';
+import { showCashbackInfoSection } from 'Utils/hostUtils';
 
 class BookButtonCard extends React.PureComponent {
 	static propTypes = {
@@ -64,7 +64,7 @@ class BookButtonCard extends React.PureComponent {
 		return Boolean(listingPrice);
 	}
 
-	productSvg = require('Static/svg/product.svg');
+	productSvg = require('../../../static/svg/product.svg');
 
 	render() {
 		const { product, cookies, host } = this.props;

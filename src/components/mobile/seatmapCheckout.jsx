@@ -3,7 +3,6 @@ import { withRouter } from 'react-router';
 import PropTypes from 'prop-types';
 import { Cookies, withCookies } from 'react-cookie';
 import EnvUtils from 'Utils/envUtils';
-import { SeatmapCheckout as SeatmapCheckoutBase } from 'Components/common/seatmapCheckout';
 import { notify } from 'Utils/notify';
 import BookingSummarySeatmapCard from './bookingSummarySeatmapCard';
 import { BOOKING_STATUS, PAYMENT_METHOD } from 'Constants/constants';
@@ -14,6 +13,7 @@ import BookingUserDetails from './bookingUserDetails';
 import BookingPaymentDetails from './bookingPaymentDetails';
 import { strings } from 'Constants/strings';
 import WhyHeadoutStrip from './whyHeadoutStrip';
+import { ProductMainCheckout } from 'Components/common/productMainCheckout';
 
 if (!EnvUtils.isServer()) {
 	require('Less/mobile/product-main-checkout.less');
@@ -21,7 +21,7 @@ if (!EnvUtils.isServer()) {
 	require('Less/mobile/checkout-screen.less');
 }
 
-class SeatmapCheckout extends SeatmapCheckoutBase {
+class SeatmapCheckout extends ProductMainCheckout {
 	static propTypes = {
 		product: PropTypes.object,
 		pricing: PropTypes.object,
@@ -176,7 +176,7 @@ class SeatmapCheckout extends SeatmapCheckoutBase {
 	getButtonAction = () => ({
 		callToAction: this.state.isBookingDetailsError
 			? strings.CP_ADD_DETAILS
-			: strings.CP_CONFIRM_BOOKING,
+			: strings.CPCB_CONFIRM_N_PAY,
 		onClickCallback: this.onClickBook,
 	});
 
@@ -214,6 +214,9 @@ class SeatmapCheckout extends SeatmapCheckoutBase {
 							}
 							isSeatMap={true}
 							profileType={profileType}
+							host={host}
+							checkboxState={this.state.userSubscribed}
+							onCheckboxToggle={this.onCheckboxToggle}
 						/>
 					) : (
 						<p id='payment-details-title' />

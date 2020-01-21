@@ -68,7 +68,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		let priceAsString = '';
 		if (priceTag) {
 			const { price, currency } = priceTag;
-			priceAsString = Gen.formatPriceValue(price, currency);
+			priceAsString = Gen.formatPriceValue(price, currency, true);
 		}
 		return (
 			<DateBig

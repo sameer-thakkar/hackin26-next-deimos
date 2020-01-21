@@ -1,0 +1,32 @@
+@import './common';
+
+.read-more-wrapper {
+	.line-clamp();
+	.read-more-text {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		&.show-full {
+			overflow: visible;
+			text-overflow: initial;
+			display: block;
+		}
+	}
+	.read-more-button-wrapper {
+		cursor: pointer;
+		margin-top: 0.2em;
+		.read-more-button {
+			line-height: 1.33;
+			font-size: 1.2rem;
+			color: @cyan;
+			font-weight: 500;
+		}
+	}
+}
+.line-clamp(@index: 1) when (@index =< 6) {
+	.line-clamp((@index + 1));
+	.line-clamp-@{index} {
+		-webkit-line-clamp: @index;
+	}
+}

@@ -12,7 +12,11 @@ import Analytics from 'Utils/analytics';
 import { LOGIN_EVENT, LOGIN_TYPE } from 'Constants/constants';
 import StateUtils from 'Utils/stateUtils';
 import Conditional from 'Components/core/common/conditional';
-import { isWhitelabel } from 'Utils/hostUtils';
+import { showGoogleLoginButton } from 'Utils/hostUtils';
+import GoogleAuth from 'Components/common/googleAuth';
+import embedScript from 'Components/common/embedScript';
+import KeyUtils from 'Utils/keyUtils';
+import SignInSvg from '../../../static/svg/sign-in.svg';
 
 class GoogleLoginButtonElements extends React.PureComponent {
 	static propTypes = {
@@ -26,11 +30,29 @@ class GoogleLoginButtonElements extends React.PureComponent {
 
 	state = {
 		isProcessing: false,
+		loading: true,
 	};
 
 	componentDidMount() {
 		const { onFetchUserDetails, cookies } = this.props;
 		onFetchUserDetails({ cookies });
+
+		const { host } = this.props;
+		if (!showGoogleLoginButton({ host })) {
+			return;
+		}
+		if (!window || !window.gapi) {
+			embedScript({
+				id: 'googleMerchantSurveyLib',
+				type: 'text/javascript',
+				scriptAsync: true,
+				scriptSrc: 'https://apis.google.com/js/platform.js',
+				isServer: typeof window === 'undefined',
+				callback: this.googleScriptLoadObserver,
+			});
+		} else {
+			this.setState({ loading: false });
+		}
 	}
 
 	onSignIn = () => {
@@ -62,13 +84,31 @@ class GoogleLoginButtonElements extends React.PureComponent {
 		});
 	};
 
+	hasGoogleAuthLoaded = () => {
+		if (!window || !window.gapi) {
+			return;
+		}
+
+		window.gapi.load('auth2', () => {
+			window.gapi.auth2.init({
+				client_id: KeyUtils.getGoogleAppClientId(),
+			});
+
+			this.setState({ loading: false });
+			clearInterval(this.timer);
+		});
+	};
+	googleScriptLoadObserver = () => {
+		this.timer = setInterval(this.hasGoogleAuthLoaded, 100);
+	};
+
 	handleClick = () => {
 		const { onClick } = this.props;
 		const { isProcessing } = this.state;
 		if (onClick) {
 			onClick();
 		}
-		if (!window.gapi || !window.gapi.auth2 || isProcessing) {
+		if (!window.gapi || isProcessing) {
 			return;
 		}
 		this.setState({ isProcessing: true });
@@ -91,18 +131,21 @@ class GoogleLoginButtonElements extends React.PureComponent {
 		});
 	};
 
-	signInSvg = require('Static/svg/sign-in.svg');
-
 	render = () => {
 		const { host } = this.props;
 		return (
-			<Conditional if={!isWhitelabel({ host })}>
+			<Conditional if={showGoogleLoginButton({ host })}>
+				<GoogleAuth key='google-auth' host={host} />
 				<div
 					onClick={() => this.handleClick()}
-					className='google-login-button login-button'
+					className={
+						this.state.loading
+							? 'google-login-button login-button google-login-button-disabled'
+							: 'google-login-button login-button'
+					}
 				>
 					<EmbedSvg
-						path={this.signInSvg}
+						path={SignInSvg}
 						className='google-svg'
 						symbolID='google-icon'
 					/>

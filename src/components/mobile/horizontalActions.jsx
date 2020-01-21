@@ -10,7 +10,7 @@ if (!EnvUtils.isServer()) {
 }
 
 const HorizontalAction = ({ addToCalendar, shareExperience }) => {
-	const productSvg = require('Static/svg/product.svg');
+	const productSvg = require('../../../static/svg/product.svg');
 	return (
 		<div className='horizontal-actions-wrapper'>
 			<div className='one-item' onClick={addToCalendar}>

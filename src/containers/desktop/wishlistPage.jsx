@@ -26,7 +26,7 @@ class WishlistPageElements extends React.Component {
 		onMountDispatch(params.userId);
 	}
 
-	emptyStateSvg = require('Static/svg/wishlist-empty.svg');
+	emptyStateSvg = require('../../../static/svg/wishlist-empty.svg');
 
 	renderEmpty() {
 		return (
@@ -68,18 +68,19 @@ class WishlistPageElements extends React.Component {
 		}
 
 		return (
-			<div className='wishlist-grid'>
-				{renderProductIds.map((id, i) => {
-					const props = { id: Number(id), showCityName: true };
-					return (
-						<div key={i} className='wishlist-grid-product-item'>
+			<div className='wishlist-list-wrapper'>
+				<div className='wishlist-grid-wrapper'>
+					{renderProductIds.map((id, i) => {
+						const props = { id: Number(id), showCityName: true };
+						return (
 							<ProductCard
+								key={i}
 								{...props}
-								className='product-card-v2'
+								className='product-card-v2 wishlist-card'
 							/>
-						</div>
-					);
-				})}
+						);
+					})}
+				</div>
 			</div>
 		);
 	}

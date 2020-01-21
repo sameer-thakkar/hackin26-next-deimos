@@ -4,8 +4,8 @@ import EmbedSvg from '../core/common/embedSVG';
 
 const ArrowButton = ({ className, flatArrows }) => {
 	const arrowSvg = flatArrows
-		? require('Static/svg/rc-invite.svg')
-		: require('Static/svg/feed-page.svg');
+		? require('../../../static/svg/rc-invite.svg')
+		: require('../../../static/svg/feed-page.svg');
 	return (
 		<div
 			className={`arrow-button ${className} ${

@@ -52,7 +52,7 @@ class VariantTimeSelection extends VariantTimeSelectionBase {
 			// Analytics Mobile Events # TimeSlots Viewed : SVG Flow
 			Analytics.trackEvent({
 				eventName: 'TimeSlots Viewed',
-				tourGroupId: id,
+				tourGroupID: id,
 				date: selectedDate,
 				variantID: selectedTourId,
 				timeSlots: allTimeSlots,

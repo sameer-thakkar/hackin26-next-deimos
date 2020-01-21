@@ -6,7 +6,7 @@ import { strings } from 'Constants/strings';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 
 const HeadoutPitch = ({ host }) => (
-	<Conditional if={!isNonHeadoutWhitelabel({ host: 'www.localhost.com' })}>
+	<Conditional if={!isNonHeadoutWhitelabel({ host })}>
 		<div className='headout-pitch-wrapper'>
 			<div className='pitch-header'>
 				<svg version='1.1' viewBox='0 0 58 58'>

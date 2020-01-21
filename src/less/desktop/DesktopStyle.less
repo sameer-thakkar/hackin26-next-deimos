@@ -12,7 +12,6 @@
 @import 'footer.less';
 @import '../common/horizontal-scroll.less';
 @import 'shadow-header.less';
-@import 'notify.less';
 @import 'product-grid.less';
 @import '../common/affiliates-login';
 @import 'product-page.less';
@@ -72,6 +71,8 @@
 @import '../common/google-login-button.less';
 @import '../core/common/tooltip.less';
 @import '../desktop/login-wrapper.less';
+@import '../core/desktop/currency-selector';
+@import '../core/desktop/language-selector';
 // Individual Components
 @import 'best-price-guaranteed';
 @import 'promotional-popup';
@@ -79,7 +80,7 @@
 @import 'feed-page.less';
 @import 'product-main-content.less';
 @import 'product-booking-page.less';
-@import 'product-confirm-page.less';
+@import 'confirmation-screen.less';
 @import 'products-page.less';
 @import 'broadway-page.less';
 @import 'collections-page.less';
@@ -108,8 +109,7 @@
 @import 'vertical-product-cards';
 @import 'no-bookings-found';
 @import 'confirmation-page-cta';
-@import 'feefo-carousel';
-@import 'jet-privilege';
+@import 'intermiles';
 // Timer banner
 @import 'timer-banner';
 @import 'timer-popup';
@@ -156,6 +156,10 @@
 //React Telephone
 @import '../common/react-telephone';
 @import 'react-telephone-input';
+
+//Help page
+@import './help-page.less';
+@import './tooltip.less';
 
 .cls-1 {
 	fill: none;
@@ -208,3 +212,10 @@
 .hidden-element {
 	display: none;
 }
+
+#hotel-to-be-picked-up-from-0 .react-select__menu-list {
+	min-height: 297px; //9 Item
+}
+
+// /** Absolute path for tailwind css, dont' change**/
+@import '../../../node_modules/@headout/aer/other/output.less';

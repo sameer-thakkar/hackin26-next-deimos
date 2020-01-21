@@ -6,7 +6,7 @@ import { fromJS } from 'immutable';
 import Button from '../core/common/button';
 import DropdownFieldValidated from '../common/dropdownFieldValidated';
 import Input from '../core/common/textInputBox';
-import { CURRENCY_CONVERSION_CODES } from 'Constants/constants';
+import { CURRENCY_CODES } from 'Constants/constants';
 import LSpan from '../core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
@@ -57,7 +57,7 @@ class AffiliatesPreferences extends React.Component {
 
 	getCurrencyList = () => {
 		const { currenciesMap } = this.props;
-		const currencyList = CURRENCY_CONVERSION_CODES.map(currencyCode => {
+		const currencyList = CURRENCY_CODES.map(currencyCode => {
 			const currency = currenciesMap.get(currencyCode);
 			if (!currency) return null;
 			const { code } = currency;
@@ -104,7 +104,7 @@ class AffiliatesPreferences extends React.Component {
 	render() {
 		const { markUpEnabled, markupValue, markupType } = this.state;
 		return markUpEnabled === true ? (
-			<div className='invite-popup-content'>
+			<div className='modal-content'>
 				<div className='title-content'>
 					<LSpan>
 						{strings.PROFILE_PAGE.MARKUP_SECTION.UPDATE_DESC}

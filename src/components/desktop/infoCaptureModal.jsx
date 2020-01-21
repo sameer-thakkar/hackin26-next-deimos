@@ -36,7 +36,7 @@ class InfoCaptureModal extends React.Component {
 			inputValue: '',
 			hasShake: false,
 		};
-		this.modalSvg = require('Static/svg/modal-icon.svg');
+		this.modalSvg = require('../../../static/svg/modal-icon.svg');
 	}
 
 	onLoginSucceeded = () => {

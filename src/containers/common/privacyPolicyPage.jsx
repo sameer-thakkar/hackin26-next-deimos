@@ -206,14 +206,13 @@ class PrivacyPolicyElements extends React.Component {
 				<p>
 					Our Website may offer the capability for Users to
 					communicate with each other through online community
-					discussion boards. <b>Headout</b>
-					does not filter or monitor what is posted on such discussion
-					boards. If you chose to post on these discussion boards, you
-					should use care when exposing any Personally Identifiable
-					Information as such information is not protected by our
-					Privacy Policy nor are we liable should you choose to
-					disclose Personally Identifiable Information through such
-					postings.
+					discussion boards. <b>Headout</b> does not filter or monitor
+					what is posted on such discussion boards. If you chose to
+					post on these discussion boards, you should use care when
+					exposing any Personally Identifiable Information as such
+					information is not protected by our Privacy Policy nor are
+					we liable should you choose to disclose Personally
+					Identifiable Information through such postings.
 				</p>
 				<h3>Legally Required Releases of Information</h3>
 				<p>
@@ -342,7 +341,6 @@ class PrivacyPolicyElements extends React.Component {
 					<a className='block' href='mailto:privacy@headout.com'>
 						privacy@headout.com
 					</a>
-					.
 				</p>
 
 				<h2>Your California Privacy Rights</h2>
@@ -361,7 +359,7 @@ class PrivacyPolicyElements extends React.Component {
 					shared, if any, with other businesses for their own direct
 					marketing uses. Where applicable, this information would
 					include the categories of personal information, and the
-					names and addresses of those businesses with which
+					names and addresses of those businesses with which{' '}
 					<b>Headout</b> shared personal information for the prior
 					calendar year.
 				</p>

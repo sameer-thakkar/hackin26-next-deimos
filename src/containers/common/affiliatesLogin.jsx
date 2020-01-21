@@ -90,7 +90,7 @@ class AffiliatesLogin extends React.PureComponent {
 							/>
 						</label>
 						<Button
-							styleClassName='d-block m-y-1'
+							styleClassName='d-block m-y-1 f-12'
 							type='submit'
 							disabled={tryingAuth}
 						>

@@ -20,8 +20,6 @@ import PromoUtils from 'Utils/promoUtils';
 import Gen from 'Utils/gen';
 import Analytics from 'Utils/analytics';
 import Conditional from 'Components/core/common/conditional';
-import LocalStore from 'Utils/localStoreUtils';
-import { APPLIED_PROMO_CODE } from 'Constants/constants';
 
 if (!EnvUtils.isServer()) {
 	require('Less/mobile/booking-summary-promo-code.less');
@@ -74,7 +72,7 @@ class PromoCode extends React.Component {
 
 	componentDidUpdate(prevProps, prevState) {
 		const { booking, onSetPromoCode, onPromoCodeApply } = this.props;
-		const { id } = booking;
+		const { id, autoAppliedCoupon } = booking;
 		const breakup = getBreakup(booking);
 		const { showPromoInput: showPromoInputPrev } = prevState;
 		const { showPromoInput, autoApplyAttempted } = this.state;
@@ -84,9 +82,8 @@ class PromoCode extends React.Component {
 		if (showPromoInput !== showPromoInputPrev && showPromoInput === true) {
 			this.tryPromoInputFocus();
 		}
-		const appliedCouponCode = LocalStore.read(APPLIED_PROMO_CODE);
 		if (
-			appliedCouponCode &&
+			autoAppliedCoupon &&
 			!autoApplyAttempted &&
 			breakup &&
 			breakup !== prevProps.booking.get('breakup')
@@ -97,9 +94,8 @@ class PromoCode extends React.Component {
 				},
 				() => {
 					this.tryPromoInputFocus();
-					onSetPromoCode(appliedCouponCode);
+					onSetPromoCode(autoAppliedCoupon);
 					onPromoCodeApply({ id, booking });
-					LocalStore.clear(APPLIED_PROMO_CODE);
 				},
 			);
 		}

@@ -10,7 +10,7 @@ import { strings } from 'Constants/strings';
 class ProductsNotFoundElements extends React.PureComponent {
 	constructor(...args) {
 		super(...args);
-		this.notFoundSvgPath = require('Static/svg/alert.svg');
+		this.notFoundSvgPath = require('../../../static/svg/alert.svg');
 	}
 
 	onFiltersResetClick = () => {

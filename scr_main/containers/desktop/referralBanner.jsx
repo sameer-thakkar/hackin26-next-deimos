@@ -1,0 +1,190 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import { connect } from 'react-redux';
+import { Link } from 'react-router';
+import Button from 'Components/core/common/button';
+import EmbedSVG from 'Components/core/common/embedSVG';
+import Conditional from 'Components/core/common/conditional';
+import LoginWrapper from 'Components/common/loginWrapper';
+import StateUtils from 'Utils/stateUtils';
+
+class ReferralBannerElements extends React.Component {
+	static propTypes = {
+		personImage: PropTypes.string,
+		align: PropTypes.string,
+		credit: PropTypes.string,
+		user: PropTypes.object,
+		isCashback: PropTypes.bool,
+		imgUrl: PropTypes.string,
+		onSuccessLogin: PropTypes.func,
+		trackClick: PropTypes.func,
+		componentName: PropTypes.string,
+		showLoginButtons: PropTypes.bool,
+		appDownloadLink: PropTypes.string,
+	};
+
+	static defaultProps = {
+		align: 'left',
+		showLoginButtons: true,
+	};
+
+	constructor(props) {
+		super(props);
+		this.svg = require('static/svg/rc-invite.svg');
+	}
+
+	bannerText(align) {
+		const { credit, isCashback } = this.props;
+		if (align === 'center') {
+			return (
+				<div className='banner-text-container'>
+					<div className='banner-text-body-center'>
+						<div className='core-text-header'>
+							<span className='banner-text-h'>
+								{isCashback
+									? `Hey, your ${credit} is waiting for you`
+									: 'Sorry, our referral program is currently offline. We will be back soon.'}
+							</span>
+						</div>
+						<div className='banner-text-body'>
+							<span className='banner-text-s'>
+								{isCashback
+									? 'You can use your credit to discover and book amazing tours, activities and experiences.'
+									: 'However, you can still discover and book amazing tours, activities and experiences.'}
+							</span>
+						</div>
+					</div>
+				</div>
+			);
+		}
+		return (
+			<div className='banner-text-container'>
+				<div className='banner-text-body-left'>
+					<span className='banner-text-s'>
+						Bored during the weekend?
+					</span>
+				</div>
+				{isCashback ? (
+					<div className='banner-text-body-left'>
+						<span className='core-text-header banner-text-m'>
+							Get {credit} Headout credit
+						</span>
+					</div>
+				) : null}
+				<div className='banner-text-body-left'>
+					<span className='banner-text-s'>
+						Headout to discover the new you!
+					</span>
+				</div>
+			</div>
+		);
+	}
+
+	render() {
+		const {
+			personImage,
+			appDownloadLink,
+			credit,
+			align,
+			imgUrl,
+			showLoginButtons,
+			componentName,
+			isCashback,
+			onSuccessLogin,
+			trackClick,
+			user,
+		} = this.props;
+		const wrapperStyle = {
+			backgroundImage: `url(${imgUrl})`,
+		};
+		const barText = showLoginButtons
+			? `Continue to Claim ${credit} Now`
+			: 'Download App to Claim Now';
+		return (
+			<div className={`banner-container-full ${componentName}`}>
+				<div
+					className={`banner-wrapper ${
+						align === 'center' ? 'banner-center' : ''
+					}`}
+					style={wrapperStyle}
+				>
+					<div
+						className={`overlay ${
+							align === 'center' ? 'overlay-center' : ''
+						}`}
+					/>
+					<div
+						className={`banner-container core-column-container ${
+							align === 'center' ? 'banner-center' : ''
+						}`}
+					>
+						<div className='banner-content'>
+							<Conditional if={isCashback}>
+								<div className='circular-profile-image-div'>
+									<img
+										src={personImage}
+										alt='person'
+										className='circular-profile-image'
+									/>
+								</div>
+							</Conditional>
+							<div className='text-wrapper'>
+								{this.bannerText(align)}
+								{isCashback ? (
+									<div className='button-wrapper'>
+										{showLoginButtons ? (
+											<LoginWrapper
+												onSuccess={onSuccessLogin}
+												onClick={() => {
+													trackClick(
+														componentName,
+														barText,
+													);
+												}}
+												user={user}
+											/>
+										) : (
+											<Link
+												to={appDownloadLink}
+												target='_blank'
+												onClick={() => {
+													trackClick(
+														componentName,
+														barText,
+													);
+												}}
+											>
+												<Button styleClassName='download-app-button'>
+													<div className='download-svg'>
+														<EmbedSVG
+															path={this.svg}
+															symbolID='download'
+														/>
+													</div>
+													<div className='bar-text'>
+														{barText}
+													</div>
+												</Button>
+											</Link>
+										)}
+									</div>
+								) : null}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		);
+	}
+}
+
+const mapStateToProps = state => ({
+	user: StateUtils.getUser(state),
+});
+
+const ReferralBanner = connect(
+	mapStateToProps,
+	null,
+)(ReferralBannerElements);
+
+export default ReferralBanner;

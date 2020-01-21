@@ -174,71 +174,73 @@ class FiltersElements extends React.PureComponent {
 		const endPrice = Number(filters.get('filter-price-high'));
 		// How much the sticky element should stick from the top. So, buffer = header height 110px + additional 30px gap.
 		return (
-			<Sticky>
-				<div className='filters-wrapper'>
-					<div className='filters-header'>
-						<h2>
-							<LSpan>{strings.CPF_TITLE}</LSpan>
-						</h2>
-						<div
-							className={`filters-reset ${
-								filters.size === 0 ? 'disabled' : ''
-							}`}
-							onClick={this.onFiltersResetClick}
-						>
-							<LSpan>{strings.CPF_RESET}</LSpan>
+			<div>
+				<Sticky>
+					<div className='filters-wrapper'>
+						<div className='filters-header'>
+							<h2>
+								<LSpan>{strings.CPF_TITLE}</LSpan>
+							</h2>
+							<div
+								className={`filters-reset ${
+									filters.size === 0 ? 'disabled' : ''
+								}`}
+								onClick={this.onFiltersResetClick}
+							>
+								<LSpan>{strings.CPF_RESET}</LSpan>
+							</div>
 						</div>
+						{showCategories({ host }) ? (
+							<CollapsibleSection
+								className='collections-filter-section'
+								sectionName={strings.CTP_CFP_COLLECTIONS.title}
+							>
+								<CollectionsFilter
+									params={this.props.params}
+									categories={this.getCategories()}
+									categoryStore={this.props.categoryStore}
+									currentCategoryId={categoryId.toString()}
+									onCategorySelected={this.onCategorySelected}
+								/>
+							</CollapsibleSection>
+						) : null}
+						<Conditional if={minPrice < maxPrice}>
+							<CollapsibleSection
+								className='price-filter-section'
+								sectionName={strings.CPF_PRICE_RANGE}
+							>
+								<PriceFilter
+									min={minPrice}
+									max={maxPrice}
+									start={startPrice}
+									end={endPrice}
+									currency={currency}
+									onChange={this.onPriceFiltersChanged}
+								/>
+							</CollapsibleSection>
+						</Conditional>
+						<CollapsibleSection
+							className='time-filter-section'
+							sectionName={strings.CPF_EVENT_TIME}
+						>
+							<TimeFilter
+								filterTimes={this.getFilterTimesAsSet()}
+								onChange={this.onTimeFiltersChanged}
+							/>
+						</CollapsibleSection>
+						<CollapsibleSection
+							className='date-filter-section'
+							sectionName={strings.CPF_EVENT_DATE}
+						>
+							<DateFilter
+								filterDates={this.getFilterDatesAsSet()}
+								onChange={this.onDateFiltersChanged}
+								startDate={this.getStartDate()}
+							/>
+						</CollapsibleSection>
 					</div>
-					{showCategories({ host }) ? (
-						<CollapsibleSection
-							className='collections-filter-section'
-							sectionName={strings.CTP_CFP_COLLECTIONS.title}
-						>
-							<CollectionsFilter
-								params={this.props.params}
-								categories={this.getCategories()}
-								categoryStore={this.props.categoryStore}
-								currentCategoryId={categoryId.toString()}
-								onCategorySelected={this.onCategorySelected}
-							/>
-						</CollapsibleSection>
-					) : null}
-					<Conditional if={minPrice < maxPrice}>
-						<CollapsibleSection
-							className='price-filter-section'
-							sectionName={strings.CPF_PRICE_RANGE}
-						>
-							<PriceFilter
-								min={minPrice}
-								max={maxPrice}
-								start={startPrice}
-								end={endPrice}
-								currency={currency}
-								onChange={this.onPriceFiltersChanged}
-							/>
-						</CollapsibleSection>
-					</Conditional>
-					<CollapsibleSection
-						className='time-filter-section'
-						sectionName={strings.CPF_EVENT_TIME}
-					>
-						<TimeFilter
-							filterTimes={this.getFilterTimesAsSet()}
-							onChange={this.onTimeFiltersChanged}
-						/>
-					</CollapsibleSection>
-					<CollapsibleSection
-						className='date-filter-section'
-						sectionName={strings.CPF_EVENT_DATE}
-					>
-						<DateFilter
-							filterDates={this.getFilterDatesAsSet()}
-							onChange={this.onDateFiltersChanged}
-							startDate={this.getStartDate()}
-						/>
-					</CollapsibleSection>
-				</div>
-			</Sticky>
+				</Sticky>
+			</div>
 		);
 	}
 }

@@ -1,37 +1,32 @@
-import React from 'react';
+import React, { Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { Link } from 'react-router';
+import { Link, withRouter } from 'react-router';
 import { Cookies, withCookies } from 'react-cookie';
 import EnvUtils from 'Utils/envUtils';
 import CityUtils from 'Utils/cityUtils';
 import StateUtils from 'Utils/stateUtils';
 import UrlUtils from 'Utils/urlUtils';
 import Analytics from 'Utils/analytics';
-import { COOKIE, PAGE_TYPES } from 'Constants/constants';
+import { COOKIE, PAGE_TYPES, PROFILE_PAGE_MODAL } from 'Constants/constants';
 import { changePage } from 'Actions/page';
 import { fetchCurrencies } from 'Thunks/currency';
 import { fetchUserDetails, signOut, updateAffiliateDetails } from 'Thunks/user';
 import asMobileServerPage from 'Server/mobile/asMobileServerPage';
 import Modal from 'Components/core/common/modal';
 import EmbedSVG from 'Components/core/common/embedSVG';
-import FriendsInvite from 'Components/common/friendsInvite';
-import CurrencySelector from 'Components/core/common/currencySelector';
-import LanguageSelector from 'Components/core/common/languageSelector';
+import CurrencySelector from 'Containers/mobile/currencySelector';
+import LanguageSelector from 'Containers/mobile/languageSelector';
 import AffiliatesPreferences from 'Components/desktop/AffiliatesPreferences';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import LoginWrapper from 'Components/common/loginWrapper';
 import Conditional from 'Components/core/common/conditional';
 import LoadingDots from 'Components/core/common/loadingDots';
-
-const PROFILE_PAGE_POPUPS = {
-	EARN_CREDITS: 'EARN_CREDITS',
-	ASK_FOR_LOGIN: 'ASK_FOR_LOGIN',
-	CHANGE_CURRENCY: 'CHANGE_CURRENCY',
-	CHANGE_LANGUAGE: 'CHANGE_LANGUAGE',
-	PRICE_MARKUP: 'PRICE_MARKUP',
-};
+import locationSVG from '../../../static/svg/tour-list-page.svg';
+import bookingPageSvg from '../../../static/svg/mobile/booking-page.svg';
+import profilePageSvg from '../../../static/svg/profile-page.svg';
+import socialSvg from '../../../static/svg/social.svg';
 
 class ProfilePageElements extends React.PureComponent {
 	static propTypes = {
@@ -47,29 +42,38 @@ class ProfilePageElements extends React.PureComponent {
 		currenciesMap: PropTypes.object,
 		onFetchUserDetails: PropTypes.func.isRequired,
 		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		location: PropTypes.object.isRequired,
 	};
 
 	state = {
-		whichPopupOpen: 'NONE',
+		activeModal: PROFILE_PAGE_MODAL.NONE,
 	};
 
 	componentDidMount() {
-		const { onFetchUserDetails, onMountDispatch, cookies } = this.props;
+		const {
+			onFetchUserDetails,
+			onMountDispatch,
+			cookies,
+			location,
+		} = this.props;
 		if (!EnvUtils.isServer()) onMountDispatch({ cookies });
 		onFetchUserDetails({ cookies });
 		Analytics.sendPageView({ pageType: PAGE_TYPES.PROFILE_PAGE });
+		const modalToActivate = UrlUtils.getSelectorModalFromUrl(location);
+		if (modalToActivate) {
+			const modal = String(modalToActivate).toUpperCase();
+			if (Object.values(PROFILE_PAGE_MODAL).includes(modal)) {
+				this.setState({
+					activeModal: modal,
+				});
+			} else {
+				UrlUtils.removePageQuery('selector');
+			}
+		}
 	}
 
 	getCrossIconSvg = () => (
-		<EmbedSVG path={this.bookingPageSvg} symbolID='cross-icon' />
-	);
-
-	getPiggyBankSvg = () => (
-		<EmbedSVG path={this.profilePageSvg} symbolID='piggy-bank' />
-	);
-
-	getPriceMarkupSvg = () => (
-		<EmbedSVG path={this.profilePageSvg} symbolID='price-markup' />
+		<EmbedSVG path={bookingPageSvg} symbolID='cross-icon' />
 	);
 
 	getLoginSection(user, cookies) {
@@ -80,18 +84,14 @@ class ProfilePageElements extends React.PureComponent {
 		return !isLoggedInCookie ? this.getLoggedOutContent() : <LoadingDots />;
 	}
 
-	getDefaultUserImage() {
-		const xlinkHref =
-			'/static/svg/mobile/profile-page.svg#defaultUserImage';
-		return (
-			<svg viewBox='0 0 448 448' xmlns='http://www.w3.org/2000/svg'>
-				<use xlinkHref={xlinkHref} />
-			</svg>
-		);
-	}
+	getDefaultUserImage = () => (
+		<EmbedSVG path={profilePageSvg} symbolID='defaultUserImage' />
+	);
 
 	getUserImage() {
-		const { name, imageUrl } = this.props.user;
+		const {
+			user: { name, imageUrl },
+		} = this.props;
 		return (
 			<div className='user-image'>
 				{imageUrl ? (
@@ -104,7 +104,9 @@ class ProfilePageElements extends React.PureComponent {
 	}
 
 	getUserInfo() {
-		const { name, email } = this.props.user;
+		const {
+			user: { name, email },
+		} = this.props;
 		return (
 			<div className='user-info'>
 				<div className='user-name'>
@@ -126,14 +128,7 @@ class ProfilePageElements extends React.PureComponent {
 		);
 	}
 
-	getFlyerSvg() {
-		const xlinkHref = '/static/svg/mobile/profile-page.svg#flyer';
-		return (
-			<svg viewBox='0 0 243 158' xmlns='http://www.w3.org/2000/svg'>
-				<use xlinkHref={xlinkHref} />
-			</svg>
-		);
-	}
+	getFlyerSvg = () => <EmbedSVG path={profilePageSvg} symbolID='flyer' />;
 
 	getLoggedOutContent() {
 		const { user } = this.props;
@@ -155,8 +150,8 @@ class ProfilePageElements extends React.PureComponent {
 
 	getWalletInfo() {
 		const { user } = this.props;
-		return this.props.user ? (
-			<div className='one-link wallet'>
+		return user ? (
+			<div className='profile-page-item wallet'>
 				<div className='left-side'>
 					<span>Wallet</span>
 				</div>
@@ -174,31 +169,28 @@ class ProfilePageElements extends React.PureComponent {
 
 	getCityInfo() {
 		const { currentCity } = this.props;
-		const cityInfo = currentCity ? (
-			<div className='one-link city'>
+		return currentCity ? (
+			<div className='profile-page-item city'>
 				<div className='left-side'>
 					<span>City</span>
 				</div>
 				<div className='right-side'>
-					<div className='city-change'>
-						<Link to={'/cities'}>
-							<span>{currentCity.get('displayName')}</span>
-						</Link>
-						<EmbedSVG
-							className='currency-down-arrow'
-							path={this.locationSVG}
-							symbolID='right-no-tail-arrow'
-						/>
-					</div>
+					<Link to={'/cities'}>
+						<span>{currentCity.get('displayName')}</span>
+					</Link>
+					<EmbedSVG
+						className='down-arrow'
+						path={locationSVG}
+						symbolID='right-no-tail-arrow'
+					/>
 				</div>
 			</div>
 		) : null;
-		return cityInfo;
 	}
 
-	getSimpleLink(displayName, url) {
+	getSimpleLink(className, displayName, url) {
 		return (
-			<div className='one-link'>
+			<div className={`profile-page-item ${className}`}>
 				<Link to={url} className={'left-side'} key={displayName}>
 					<span>{displayName}</span>
 				</Link>
@@ -210,7 +202,7 @@ class ProfilePageElements extends React.PureComponent {
 		const { user, onSignOut, cookies } = this.props;
 		return (
 			<Conditional if={user}>
-				<div className='one-link sign-out'>
+				<div className='profile-page-item sign-out'>
 					<div className='left-side'>
 						<LSpan onClick={() => onSignOut({ cookies })}>
 							{strings.UPP_TABS.SIGN_OUT}
@@ -221,228 +213,128 @@ class ProfilePageElements extends React.PureComponent {
 		);
 	}
 
-	getHelpSection() {
-		return (
-			<div className='help-section'>
-				<div className='help-desc'>
-					<LSpan>{strings.PROFILE_PAGE.HELP_SECTION.DESC}</LSpan>
-				</div>
-				<div className='help-link'>
-					<Link to='/help' className='left-side'>
-						<LSpan>{strings.PROFILE_PAGE.HELP_SECTION.LINK}</LSpan>
-					</Link>
-					<EmbedSVG
-						className='help-arrow'
-						path={this.locationSVG}
-						symbolID='right-no-tail-arrow'
-					/>
-				</div>
+	getHelpSection = () => (
+		<div className='help-section'>
+			<div className='help-desc'>
+				<LSpan>{strings.PROFILE_PAGE.HELP_SECTION.DESC}</LSpan>
 			</div>
-		);
-	}
-
-	getFooter() {
-		return (
-			<div className='profile-page-footer'>
-				<div className='flying-zeplin' />
-				<div className='headout-text'>
-					<span>Headout Inc</span>
-				</div>
-				<div className='cityline-illustration' />
-			</div>
-		);
-	}
-
-	getReferralToken() {
-		const { user } = this.props;
-		if (user) {
-			return user.get('referralToken');
-		}
-		return '';
-	}
-
-	getChangeCurrencyModal() {
-		return (
-			<Modal
-				open={
-					this.state.whichPopupOpen ===
-					PROFILE_PAGE_POPUPS.CHANGE_CURRENCY
-				}
-				contentClassName='confirmation-popup-content currency-popup-content'
-			>
-				<div className='invite-popup-content'>
-					<div
-						className='cross-icon'
-						onClick={() =>
-							this.setState({ whichPopupOpen: 'NONE' })
-						}
-					>
-						{this.getCrossIconSvg()}
-					</div>
-					<CurrencySelector
-						onChange={() =>
-							this.setState({ whichPopupOpen: 'NONE' })
-						}
-					/>
-				</div>
-			</Modal>
-		);
-	}
-
-	getChangeLanguageModal() {
-		return (
-			<Modal
-				open={
-					this.state.whichPopupOpen ===
-					PROFILE_PAGE_POPUPS.CHANGE_LANGUAGE
-				}
-				contentClassName='confirmation-popup-content language-popup-content'
-			>
-				<div className='invite-popup-content'>
-					<div
-						className='cross-icon'
-						onClick={() =>
-							this.setState({ whichPopupOpen: 'NONE' })
-						}
-					>
-						{this.getCrossIconSvg()}
-					</div>
-					<LanguageSelector
-						onChange={() =>
-							this.setState({ whichPopupOpen: 'NONE' })
-						}
-					/>
-				</div>
-			</Modal>
-		);
-	}
-
-	getEarnCreditsModal() {
-		const { user } = this.props;
-		const referralToken = this.getReferralToken();
-		return (
-			<Modal
-				open={
-					this.state.whichPopupOpen ===
-					PROFILE_PAGE_POPUPS.EARN_CREDITS
-				}
-				contentClassName='confirmation-popup-content'
-			>
-				<div className='invite-popup-content'>
-					<div
-						className='cross-icon'
-						onClick={() =>
-							this.setState({ whichPopupOpen: 'NONE' })
-						}
-					>
-						{this.getCrossIconSvg()}
-					</div>
-					<div className='title-content'>
-						<LSpan>
-							{strings.PROFILE_PAGE.INVITE_SECTION.INVITE_FRIENDS}
-						</LSpan>
-					</div>
-					<div className='piggy-bank-wrapper'>
-						{this.getPiggyBankSvg()}
-					</div>
-					<div className='invite-text'>
-						<LSpan>
-							{strings.PROFILE_PAGE.INVITE_SECTION.TEXT}
-						</LSpan>
-					</div>
-					<div className='horizontal-line' />
-					<div className='invite-title'>
-						<LSpan>
-							{strings.PROFILE_PAGE.INVITE_SECTION.TITLE}
-						</LSpan>
-					</div>
-					<div className='invite-link'>
-						<span>{referralToken || '- - - - - -'}</span>
-					</div>
-					<div className='horizontal-line' />
-					<FriendsInvite referralToken={referralToken} user={user} />
-				</div>
-			</Modal>
-		);
-	}
-
-	getAskForLoginModal() {
-		const { user } = this.props;
-		const { whichPopupOpen } = this.state;
-		return (
-			<Modal
-				open={whichPopupOpen === PROFILE_PAGE_POPUPS.ASK_FOR_LOGIN}
-				contentClassName='confirmation-popup-content'
-			>
-				<div className='ask-for-login-wrapper'>
-					<div
-						className='cross-icon'
-						onClick={() =>
-							this.setState({ whichPopupOpen: 'NONE' })
-						}
-					>
-						{this.getCrossIconSvg()}
-					</div>
-					<div className='top-image'>
-						<img
-							alt='facebook-graphics'
-							src='https://cdn-imgix.headout.com/assets/images/views/new-user-credits/happy-alex.png'
-						/>
-					</div>
-					<div className='bold-heading'>
-						<span>Login to start inviting</span>
-					</div>
-					<div className='sub-heading'>
-						<span>
-							No fees, sale alerts, personal recommendation and
-							faster checkout.
-						</span>
-					</div>
-					<div
-						className='facebook-button'
-						onClick={() =>
-							this.setState({ whichPopupOpen: 'EARN_CREDITS' })
-						}
-					>
-						<LoginWrapper user={user} />
-					</div>
-					<div className='facebook-promise'>
-						<span>We promise we won't post to your timeline</span>
-					</div>
-				</div>
-			</Modal>
-		);
-	}
-
-	getEarnCredits = () => (
-		<div className='one-link'>
-			<div className='left-side'>
-				<LSpan onClick={this.earnCreditsOnClick}>
-					{strings.UPP_TABS.CREDITS}
-				</LSpan>
+			<div className='help-link'>
+				<a href='/help' className='left-side'>
+					<LSpan>{strings.PROFILE_PAGE.HELP_SECTION.LINK}</LSpan>
+				</a>
+				<EmbedSVG
+					className='help-arrow'
+					path={locationSVG}
+					symbolID='right-no-tail-arrow'
+				/>
 			</div>
 		</div>
 	);
 
+	getSocialMediaLinks = () => (
+		<div className='social-media-links'>
+			<a
+				className='footer-tc-content icon-text'
+				href='https://www.facebook.com/headoutapp'
+				rel='noopener noreferrer'
+				target='_blank'
+				title='Headout - Facebook'
+			>
+				<EmbedSVG
+					className='icon facebook-logo'
+					path={socialSvg}
+					symbolID='fb-logo'
+				/>
+			</a>
+			<a
+				className='footer-tc-content icon-text'
+				href='https://twitter.com/headout'
+				rel='noopener noreferrer'
+				target='_blank'
+				title='Headout - Twitter'
+			>
+				<EmbedSVG
+					className='icon twitter-logo'
+					path={socialSvg}
+					symbolID='twitter-logo'
+				/>
+			</a>
+			<a
+				className='footer-tc-content icon-text'
+				href='https://instagram.com/headoutApp'
+				rel='noopener noreferrer'
+				target='_blank'
+				title='Headout - Instagram'
+			>
+				<EmbedSVG
+					className='icon instagram-logo'
+					path={socialSvg}
+					symbolID='instagram-logo'
+				/>
+			</a>
+		</div>
+	);
+
+	getBottomSection = () => (
+		<Fragment>
+			<div className='profile-page-item bottom-item'>
+				<span>&copy; Headout Inc.</span>
+			</div>
+			<div className='profile-page-item bottom-item'>
+				<LSpan>{strings.FT_MADE_WITH_LOVE_IN_HEADOUT.firstHalf}</LSpan>
+				<EmbedSVG
+					className='heart-svg'
+					path={profilePageSvg}
+					symbolID='heart'
+				/>
+				<LSpan className='text'>
+					{strings.FT_MADE_WITH_LOVE_IN_HEADOUT.secondHalf}
+				</LSpan>
+			</div>
+		</Fragment>
+	);
+
+	getCurrencySelectorModal() {
+		return (
+			<Modal
+				open={this.state.activeModal === PROFILE_PAGE_MODAL.CURRENCY}
+				contentClassName='confirmation-popup-content currency-popup-content'
+			>
+				<div className='modal-content'>
+					<CurrencySelector deactivateModal={this.deactivateModal} />
+				</div>
+			</Modal>
+		);
+	}
+
+	getLanguageSelectorModal() {
+		return (
+			<Modal
+				open={this.state.activeModal === PROFILE_PAGE_MODAL.LANGUAGE}
+				contentClassName='confirmation-popup-content language-popup-content'
+			>
+				<div className='modal-content'>
+					<LanguageSelector deactivateModal={this.deactivateModal} />
+				</div>
+			</Modal>
+		);
+	}
+
 	getPriceMarkupModal() {
 		const { user, onUpdateAffiliateDetails, currenciesMap } = this.props;
-		const { whichPopupOpen } = this.state;
+		const { activeModal } = this.state;
 		if (user) {
 			const { affiliateDetails } = user;
 			if (affiliateDetails && affiliateDetails.markUpEnabled) {
 				return (
 					<Modal
-						open={
-							whichPopupOpen === PROFILE_PAGE_POPUPS.PRICE_MARKUP
-						}
+						open={activeModal === PROFILE_PAGE_MODAL.MARKUP}
 						contentClassName='confirmation-popup-content'
 					>
-						<div className='invite-popup-content'>
+						<div className='modal-content'>
 							<div
 								className='cross-icon'
-								onClick={() =>
-									this.setState({ whichPopupOpen: 'NONE' })
-								}
+								onClick={this.deactivateModal}
 							>
 								{this.getCrossIconSvg()}
 							</div>
@@ -467,7 +359,7 @@ class ProfilePageElements extends React.PureComponent {
 			const { affiliateDetails } = user;
 			if (affiliateDetails && affiliateDetails.markUpEnabled) {
 				return (
-					<div className='one-link'>
+					<div className='profile-page-item'>
 						<div className='left-side'>
 							<span onClick={this.priceMarkupOnClick}>
 								Price Markup
@@ -491,7 +383,10 @@ class ProfilePageElements extends React.PureComponent {
 		}
 		const currentCurrencyCode = currencyCode || defaultCurrencyCode;
 		return (
-			<div className='one-link' onClick={this.changeCurrencyOnClick}>
+			<div
+				className='profile-page-item'
+				onClick={this.changeCurrencyOnClick}
+			>
 				<div className='left-side'>
 					<span>Currency</span>
 				</div>
@@ -499,8 +394,8 @@ class ProfilePageElements extends React.PureComponent {
 					<div className='right-side'>
 						<span>{currentCurrencyCode}</span>
 						<EmbedSVG
-							className='currency-down-arrow'
-							path={this.locationSVG}
+							className='down-arrow'
+							path={locationSVG}
 							symbolID='right-no-tail-arrow'
 						/>
 					</div>
@@ -512,7 +407,10 @@ class ProfilePageElements extends React.PureComponent {
 	getChangeLanguage = () => {
 		const { languageMap, languageCode } = this.props;
 		return (
-			<div className='one-link' onClick={this.changeLanguageOnClick}>
+			<div
+				className='profile-page-item'
+				onClick={this.changeLanguageOnClick}
+			>
 				<div className='left-side'>
 					<span>Language</span>
 				</div>
@@ -522,8 +420,8 @@ class ProfilePageElements extends React.PureComponent {
 							{languageMap.get(languageCode).get('displayName')}
 						</span>
 						<EmbedSVG
-							className='currency-down-arrow'
-							path={this.locationSVG}
+							className='down-arrow'
+							path={locationSVG}
 							symbolID='right-no-tail-arrow'
 						/>
 					</div>
@@ -533,22 +431,22 @@ class ProfilePageElements extends React.PureComponent {
 	};
 
 	changeCurrencyOnClick = () => {
-		this.setState({ whichPopupOpen: PROFILE_PAGE_POPUPS.CHANGE_CURRENCY });
+		UrlUtils.changePageQuery({
+			selector: PROFILE_PAGE_MODAL.CURRENCY.toLowerCase(),
+		});
+		this.setState({ activeModal: PROFILE_PAGE_MODAL.CURRENCY });
 	};
 
 	changeLanguageOnClick = () => {
-		this.setState({ whichPopupOpen: PROFILE_PAGE_POPUPS.CHANGE_LANGUAGE });
+		UrlUtils.changePageQuery({
+			selector: PROFILE_PAGE_MODAL.LANGUAGE.toLowerCase(),
+		});
+		this.setState({ activeModal: PROFILE_PAGE_MODAL.LANGUAGE });
 	};
 
-	earnCreditsOnClick = () => {
-		const { user } = this.props;
-		if (user) {
-			this.setState({ whichPopupOpen: PROFILE_PAGE_POPUPS.EARN_CREDITS });
-		} else {
-			this.setState({
-				whichPopupOpen: PROFILE_PAGE_POPUPS.ASK_FOR_LOGIN,
-			});
-		}
+	deactivateModal = () => {
+		UrlUtils.removePageQuery('selector');
+		this.setState({ activeModal: PROFILE_PAGE_MODAL.NONE });
 	};
 
 	priceMarkupOnClick = () => {
@@ -556,18 +454,15 @@ class ProfilePageElements extends React.PureComponent {
 		if (user) {
 			const { affiliateDetails } = user;
 			if (affiliateDetails && affiliateDetails.markUpEnabled) {
+				UrlUtils.changePageQuery({
+					selector: PROFILE_PAGE_MODAL.MARKUP.toLowerCase(),
+				});
 				this.setState({
-					whichPopupOpen: PROFILE_PAGE_POPUPS.PRICE_MARKUP,
+					activeModal: PROFILE_PAGE_MODAL.MARKUP,
 				});
 			}
 		}
 	};
-
-	locationSVG = require('Static/svg/tour-list-page.svg');
-
-	bookingPageSvg = require('Static/svg/mobile/booking-page.svg');
-
-	profilePageSvg = require('Static/svg/mobile/profile-page.svg');
 
 	render() {
 		const { user, cookies } = this.props;
@@ -578,28 +473,37 @@ class ProfilePageElements extends React.PureComponent {
 						{this.getLoginSection(user, cookies)}
 					</div>
 				</div>
-				<div className='profile-page-links'>
+				<div className='profile-page-body'>
 					{this.getCityInfo()}
 					{this.getChangeCurrency()}
 					{this.getChangeLanguage()}
 					{user
 						? this.getSimpleLink(
+								'bookings-link',
 								strings.UPP_TABS.RESERVATIONS,
 								'profile/bookings',
 						  )
 						: null}
 					{this.getPriceMarkupLink()}
 					{this.getWalletInfo()}
-					{this.getSimpleLink('Terms of use', '/terms-of-use')}
-					{this.getSimpleLink('Privacy Policy', '/privacy-policy')}
 					{this.getLogoutLink()}
 					{this.getHelpSection()}
+					{this.getSocialMediaLinks()}
+					{this.getSimpleLink(
+						'bottom-item',
+						'Privacy Policy',
+						'/privacy-policy',
+					)}
+					{this.getSimpleLink(
+						'bottom-item',
+						'Terms of Use',
+						'/terms-of-use',
+					)}
+					{this.getBottomSection()}
 				</div>
 				{this.getPriceMarkupModal()}
-				{this.getChangeCurrencyModal()}
-				{this.getChangeLanguageModal()}
-				{this.getAskForLoginModal()}
-				{this.getFooter()}
+				{this.getCurrencySelectorModal()}
+				{this.getLanguageSelectorModal()}
 			</div>
 		);
 	}
@@ -612,7 +516,7 @@ const mapStateToProps = state => ({
 	currentCity: StateUtils.getCurrentCity(state),
 	user: StateUtils.getUser(state),
 	languageMap: state.getIn(['languageStore', 'languageMap']) || new Map(),
-	currenciesMap: state.getIn(['currencies', 'currenciesMap']) || new Map(),
+	currenciesMap: StateUtils.getCurrenciesMap(state) || new Map(),
 });
 
 const mapDispatchToProps = dispatch => ({
@@ -660,4 +564,4 @@ const ProfilePage = asProfileServerPage(
 	connectProfilePage(ProfilePageElements),
 );
 
-export default withCookies(ProfilePage);
+export default withRouter(withCookies(ProfilePage));

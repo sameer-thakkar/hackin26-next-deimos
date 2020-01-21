@@ -74,7 +74,7 @@ const prePush = ({ store, params, location }) => {
 			}${correctQueryString}`;
 
 			if (
-				currentBaseUrl !== correctBaseUrl ||
+				currentBaseUrl !== encodeURI(correctBaseUrl) ||
 				correctQuery !== currentQuery
 			) {
 				return Promise.reject(redirect(correctUrl, true));

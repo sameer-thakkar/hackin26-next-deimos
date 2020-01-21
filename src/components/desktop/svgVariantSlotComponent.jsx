@@ -41,7 +41,7 @@ export default class SvgVariantSlotComponent extends React.Component {
 			</div>
 		) : null;
 
-	bookingPageSvg = require('Static/svg/desktop/booking-page.svg');
+	bookingPageSvg = require('../../../static/svg/desktop/booking-page.svg');
 
 	render() {
 		const {

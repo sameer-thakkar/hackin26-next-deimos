@@ -6,7 +6,7 @@ import { strings } from 'Constants/strings';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 
 const NeedToKnow = ({ addToCalendar, shareExperience }) => {
-	const svg = require('Static/svg/mobile/need-to-know.svg');
+	const svg = require('../../../static/svg/mobile/need-to-know.svg');
 	return (
 		<div className='need-to-know-content-wrapper'>
 			<EmbedSvg

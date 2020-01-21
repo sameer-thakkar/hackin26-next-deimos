@@ -13,7 +13,7 @@ if (!EnvUtils.isServer()) {
 class ShareExperience extends React.Component {
 	constructor(props, context) {
 		super(props, context);
-		this.svg = require('Static/svg/share-items.svg');
+		this.svg = require('../../../static/svg/share-items.svg');
 		this.state = {
 			isIE: false,
 		};

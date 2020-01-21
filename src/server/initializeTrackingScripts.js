@@ -1,7 +1,8 @@
 import React from 'react';
 
 const initializeGTM = key =>
-    <script dangerouslySetInnerHTML={{
+    <script
+dangerouslySetInnerHTML={{
         __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -10,13 +11,14 @@ const initializeGTM = key =>
     }}/>;
 
 const initializeNoScriptGTM = key =>
-<noscript>
-    <iframe src={`https://www.googletagmanager.com/ns.html?id=${key}`} height="0" width="0" style="display:none;visibility:hidden"></iframe>
-</noscript>
+    <noscript>
+        <iframe src={`https://www.googletagmanager.com/ns.html?id=${key}`} height="0" width="0" style="display:none;visibility:hidden" />
+    </noscript>
 ;
 
 const initializeAmplitude = key =>
-<script type="text/javascript"  dangerouslySetInnerHTML={{__html: ` (function(e,t){var n=e.amplitude||{_q:[],_iq:{}};var r=t.createElement("script")
+    <script
+type="text/javascript"  dangerouslySetInnerHTML={{__html: ` (function(e,t){var n=e.amplitude||{_q:[],_iq:{}};var r=t.createElement("script")
     ;r.type="text/javascript"
     ;r.integrity="sha384-a+mq7tiLwde/00Oc7avFHLn/ttGfdAq1rtZc7u97SEzIiyYoT2IsOKWCkAThwdEu"
     ;r.crossOrigin="anonymous";r.async=true

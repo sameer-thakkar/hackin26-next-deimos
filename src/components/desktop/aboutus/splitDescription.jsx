@@ -12,7 +12,7 @@ class SplitDescription extends React.PureComponent {
 
 	constructor(props, context) {
 		super(props, context);
-		this.aboutUsSvg = require('Static/svg/about-us.svg');
+		this.aboutUsSvg = require('../../../../static/svg/about-us.svg');
 	}
 
 	render() {

@@ -10,7 +10,7 @@ if (!EnvUtils.isServer()) {
 }
 
 class WantMoreCredits extends React.Component {
-	shareSvg = require('Static/svg/share-items.svg');
+	shareSvg = require('../../../static/svg/share-items.svg');
 
 	render() {
 		/* eslint-disable max-len */

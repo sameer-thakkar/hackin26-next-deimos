@@ -55,7 +55,7 @@ const loadStripeLibrary = onLoadListener => {
 		const script = document.createElement('script');
 		script.id = STRIPE_LIB_ID;
 		script.src = 'https://js.stripe.com/v2/';
-		script.async = true;
+		script.defer = true;
 		script.onload = onStripeLoaded;
 		document.body.appendChild(script);
 	}

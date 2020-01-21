@@ -18,7 +18,7 @@ class OrderCardPopup extends React.Component {
 	constructor(props) {
 		super(props);
 		this.componentName = 'orderCardPopup';
-		this.bookingPageSvg = require('Static/svg/desktop/booking-page.svg');
+		this.bookingPageSvg = require('../../../static/svg/desktop/booking-page.svg');
 	}
 
 	componentDidMount() {

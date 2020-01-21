@@ -1,56 +1,91 @@
 import React from 'react';
-import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
-import { withRouter } from 'react-router';
-import HtmlSection from 'Components/common/htmlSection';
-import { helpPageContent } from 'Constants/helpPageContent';
-import EnvUtils from 'Utils/envUtils';
-import StateUtils from 'Utils/stateUtils';
-import { loadChat } from 'Utils/chatUtils';
-import { changePage } from 'Actions/page';
-import { PAGE_TYPES } from 'Constants/constants';
+import { Container } from '@headout/aer';
+import Form from '../../components/desktop/helpPage/helpPageForm';
+import getHelpPageComponent from '../common/helpPage';
+import LiveChat from 'Components/desktop/liveChat';
 
-class HelpPage extends React.Component {
+class HelpPageDesktop extends React.Component {
 	static propTypes = {
-		isBot: PropTypes.bool.isRequired,
-		onMountDispatch: PropTypes.func.isRequired,
+		error: PropTypes.object.isRequired,
+		submitButtonText: PropTypes.string.isRequired,
+		helperLineText: PropTypes.string.isRequired,
+		handleBlur: PropTypes.func.isRequired,
+		handleSubmit: PropTypes.func.isRequired,
+		bookingIdExists: PropTypes.bool.isRequired,
+		bookingId: PropTypes.string.isRequired,
+		handleRadioClick: PropTypes.func.isRequired,
+		handleHelperLineClick: PropTypes.func.isRequired,
+		userValidated: PropTypes.bool.isRequired,
+		selectedFlow: PropTypes.string.isRequired,
+		errorMessage: PropTypes.string.isRequired,
+		email: PropTypes.string.isRequired,
+		handleInputChange: PropTypes.func.isRequired,
+		children: PropTypes.node.isRequired,
 	};
-
-	componentDidMount() {
-		const { isBot, onMountDispatch } = this.props;
-		onMountDispatch();
-		// Loading the chat if not loaded yet
-		if (!EnvUtils.isServer() && !window.LC_API && !isBot) {
-			loadChat({ isDelayed: true, isMobile: false });
-		}
+	constructor(props) {
+		super(props);
+		this.state = {
+			showForm: true,
+		};
 	}
-
+	hideForm = () => this.setState({ showForm: false });
 	render() {
+		const {
+			error,
+			submitButtonText,
+			helperLineText,
+			handleBlur,
+			handleSubmit,
+			bookingIdExists,
+			bookingId,
+			handleRadioClick,
+			handleHelperLineClick,
+			userValidated,
+			selectedFlow,
+			errorMessage,
+			email,
+			handleInputChange,
+			children,
+		} = this.props;
+		const { showForm } = this.state;
 		return (
-			<div className={'custom-page-wrapper'}>
-				<HtmlSection
-					htmlContent={helpPageContent}
-					disableTranslate={true}
-					isCustomPage={true}
-				/>
-			</div>
+			<>
+				<Container
+					weight='normal'
+					direction='col'
+					maxWidth={1248}
+					minWidth={1048}
+					tailwind='py-2.5 pt-6.5 ml-auto mr-auto w-full'
+				>
+					{showForm && (
+						<Form
+							error={error}
+							submitButtonText={submitButtonText}
+							helperLineText={helperLineText}
+							handleSubmit={handleSubmit}
+							bookingIdExists={bookingIdExists}
+							handleHelperLineClick={handleHelperLineClick}
+							userValidated={userValidated}
+							handleRadioClick={e => handleRadioClick(e)}
+							selectedFlow={selectedFlow}
+							errorMessage={errorMessage}
+							email={email}
+							bookingId={bookingId}
+							handleInputChange={(val, component) =>
+								handleInputChange(val, component)
+							}
+							handleBlur={component => handleBlur(component)}
+						/>
+					)}
+					<LiveChat isHelpPage={true} hideForm={this.hideForm} />
+					{children}
+				</Container>
+			</>
 		);
 	}
 }
 
-const mapStateToProps = (state, _ownProps) => ({
-	isBot: StateUtils.isBot(state),
-});
+const HelpPage = getHelpPageComponent(HelpPageDesktop);
 
-const mapDispatchToProps = dispatch => ({
-	onMountDispatch() {
-		dispatch(changePage(PAGE_TYPES.HELP_PAGE));
-	},
-});
-
-export default withRouter(
-	connect(
-		mapStateToProps,
-		mapDispatchToProps,
-	)(HelpPage),
-);
+export default HelpPage;

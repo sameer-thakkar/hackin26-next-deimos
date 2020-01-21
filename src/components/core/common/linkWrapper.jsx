@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Link  from 'next/link';
+import { Link } from 'react-router';
 
 const LinkWrapper = ({ url, isExternalLink, children, className, linkProps }) =>
 	isExternalLink ? (
@@ -13,11 +13,9 @@ const LinkWrapper = ({ url, isExternalLink, children, className, linkProps }) =>
 			{children}
 		</a>
 	) : (
-		<div className={className}>
-			<Link className={className} href={url} {...linkProps}>
-				{children}
-			</Link>
-		</div>
+		<Link className={className} href={url} {...linkProps}>
+			{children}
+		</Link>
 	);
 
 LinkWrapper.propTypes = {

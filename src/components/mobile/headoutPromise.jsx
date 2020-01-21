@@ -6,7 +6,7 @@ import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 
 const HeadoutPromise = ({ host }) => {
-	const checkoutPageSvg = require('Static/svg/checkout.svg');
+	const checkoutPageSvg = require('../../../static/svg/checkout.svg');
 	const isNonHeadoutWhitelabelHost = isNonHeadoutWhitelabel({ host });
 	if (isNonHeadoutWhitelabelHost) {
 		return null;

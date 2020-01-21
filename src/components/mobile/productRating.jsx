@@ -15,7 +15,7 @@ class ProductRating extends React.PureComponent {
 		}
 	};
 
-	productPageSvg = require('Static/svg/product.svg');
+	productPageSvg = require('../../../static/svg/product.svg');
 
 	render() {
 		const { avgRating, numRatings } = this.props;

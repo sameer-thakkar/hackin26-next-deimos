@@ -30,7 +30,7 @@ class ReferralBannerElements extends React.Component {
 
 	constructor(props) {
 		super(props);
-		this.rcInviteSvg = require('Static/svg/rc-invite.svg');
+		this.rcInviteSvg = require('../../../static/svg/rc-invite.svg');
 	}
 
 	showButton() {
@@ -148,7 +148,7 @@ class ReferralBannerElements extends React.Component {
 							<div className='column-info-wrapper'>
 								<div className='column-info-container'>
 									<div className='column-info-h'>
-										1+ Million
+										5 Million +
 									</div>
 									<div className='column-info-c'>
 										have joined us

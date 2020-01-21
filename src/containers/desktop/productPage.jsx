@@ -38,10 +38,11 @@ import ReadMoreBox from 'Components/core/common/readMoreBox';
 import Summary from 'Components/common/summary';
 import MissingAnyInfo from 'Components/common/missingAnyInfo';
 
-class ProductPageElement extends React.Component{
-	productPageSvg = require('Static/svg/product.svg');
+class ProductPageElements extends ProductPageBase {
+	productPageSvg = require('../../../static/svg/product.svg');
 
 	componentDidMount() {
+		super.componentDidMount();
 		const { product, topReviews } = this.props;
 		if (product && topReviews) {
 			this.preCalculate(this.props);
@@ -51,6 +52,7 @@ class ProductPageElement extends React.Component{
 
 	componentDidUpdate(prevProps, prevState) {
 		const { product, topReviews } = this.props;
+		super.componentDidUpdate(prevProps, prevState);
 		if (product && product !== prevProps.product) {
 			this.setupExitIntent();
 		}
@@ -58,12 +60,6 @@ class ProductPageElement extends React.Component{
 			this.preCalculate(this.props);
 		}
 	}
-
-	shouldDisableTranslate = () => {
-		const { language } = this.props.product;
-		return language === this.props.lang.toUpperCase();
-	};
-
 
 	preCalculate = props => {
 		this.address = ProductUtils.getAddressAsString(props.product);
@@ -368,36 +364,43 @@ class ProductPageElement extends React.Component{
 							) : null}
 							<MissingAnyInfo product={product} />
 						</div>
-						<Sticky>
-							<div className='product-wrapper-right'>
-								<BookButtonCard product={product} host={host} id={id} />
-								{isInventoryAvailable ? (
-									''
-								) : (
-									<SideBarAlert
-										tourId={id}
-										imageSvgSymbol='emailBox'
-										alertHeader={
-											INVENTORY_ALERT.ALERT_HEADER
-										}
-										alertContent={
-											INVENTORY_ALERT.ALERT_CONTENT
-										}
-										buttonText={INVENTORY_ALERT.BUTTON_TEXT}
-										buttonColor={
-											INVENTORY_ALERT.BUTTON_COLOR
-										}
-										sendAlertData={sendAlertData}
-										alertType={
-											ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT
-										}
-										currentCityCode={code}
+						<div style={{ width: '33em' }}>
+							<Sticky>
+								<div className='product-wrapper-right'>
+									<BookButtonCard
+										product={product}
+										host={host}
 									/>
-								)}
-								{/* <SupportCard currentCity={this.props.currentCity} /> */}
-								<HeadoutPitch host={host} />
-							</div>
-						</Sticky>
+									{isInventoryAvailable ? (
+										''
+									) : (
+										<SideBarAlert
+											tourId={id}
+											imageSvgSymbol='emailBox'
+											alertHeader={
+												INVENTORY_ALERT.ALERT_HEADER
+											}
+											alertContent={
+												INVENTORY_ALERT.ALERT_CONTENT
+											}
+											buttonText={
+												INVENTORY_ALERT.BUTTON_TEXT
+											}
+											buttonColor={
+												INVENTORY_ALERT.BUTTON_COLOR
+											}
+											sendAlertData={sendAlertData}
+											alertType={
+												ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT
+											}
+											currentCityCode={code}
+										/>
+									)}
+									{/* <SupportCard currentCity={this.props.currentCity} /> */}
+									<HeadoutPitch host={host} />
+								</div>
+							</Sticky>
+						</div>
 					</div>
 					{similarProductIds.size ? (
 						<div className='similar-products-container'>
@@ -431,14 +434,10 @@ class ProductPageElement extends React.Component{
 	}
 }
 
-// const asDesktopProductPage = asDesktopServerPage(serverFunctions);
-// const makeDesktopProductPage = comp =>
-// 	asDesktopProductPage(connectProductPage(comp));
-//
-// const ProductPage = makeDesktopProductPage(ProductPageElements);
-//
-// export default withCookies(ProductPage);
+const asDesktopProductPage = asDesktopServerPage(serverFunctions);
+const makeDesktopProductPage = comp =>
+	asDesktopProductPage(connectProductPage(comp));
 
-const ProductPage = connectProductPage(ProductPageElement);
+const ProductPage = makeDesktopProductPage(ProductPageElements);
 
 export default withCookies(ProductPage);

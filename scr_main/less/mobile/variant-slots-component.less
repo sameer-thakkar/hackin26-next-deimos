@@ -1,0 +1,150 @@
+@import './common.less';
+@import './variant-time-selection';
+@import '../core/mobile/layout';
+
+.time-list {
+	.times-wrapper {
+		padding-top: @time-scroll-height;
+	}
+}
+.seat-list {
+	.times-wrapper {
+		padding-top: @seat-scroll-padding;
+	}
+}
+
+.times-wrapper {
+	.variant-slots-list-wrapper {
+		width: 100%;
+		background: white;
+		overflow-y: scroll;
+		-webkit-overflow-scrolling: touch; /* iOS velocity scrolling */
+
+		&.selection {
+			padding-bottom: ~'calc(100vh - @{variant-slot-height} - @{seat-scroll-padding} - @{header-height})'; // Header(5em) + Seat/TimeSelector(35em) + VariantSlot(10em)
+
+			.variant-slots-wrapper {
+				// border-left: .9em solid @white;
+
+				&.highlighted {
+					background: rgba(36, 161, 178, 0.1);
+					padding: 1.5em 1.5em;
+
+					.variant-timeslots-wrapper {
+						.time-slot-price-tag-wrapper {
+							.time-slot-prices {
+								.time-slot-price {
+									color: @blue;
+								}
+							}
+						}
+					}
+				}
+
+				.button-wrapper {
+					padding: 1em 0 1em 0.5em;
+					font-size: 1em;
+					font-weight: 600;
+					i {
+						.core-transition(all 0.3s ease);
+						border: solid @blue;
+						border-width: 0 0.3em 0.3em 0;
+						display: inline-block;
+						padding: 0.3em;
+					}
+
+					.right {
+						transform: rotate(-45deg);
+						-webkit-transform: rotate(-45deg);
+					}
+
+					.variant-select-button {
+						height: 3rem;
+						border-radius: 3px;
+					}
+				}
+			}
+		}
+
+		:not(.selection) {
+		}
+
+		.variant-slots-wrapper {
+			display: flex;
+			align-items: center;
+			transition: all 0.3s ease-in-out;
+			position: relative;
+			border-bottom: 1px solid @gray-light;
+			padding: 1.5em 1.5em;
+			min-height: 8em;
+			overflow: hidden;
+
+			&.hidden {
+				max-height: 0;
+				margin-bottom: 0;
+			}
+
+			&.unavailable {
+				opacity: 0.5;
+			}
+
+			.variant-description-wrapper {
+				flex: 1;
+				align-items: flex-start;
+				align-content: initial;
+				justify-content: center;
+				padding-right: 1em;
+
+				.variant-name {
+					font-weight: 500;
+
+					span {
+						color: @charcoal;
+						font-size: 1.5em;
+					}
+				}
+
+				.variant-description {
+					margin-top: 0.8em;
+				}
+
+				.variant-schedule-info {
+					font-size: 0.9em;
+					color: @pink;
+				}
+			}
+
+			.time-slot-price-tag-wrapper {
+				display: flex;
+				flex-direction: column;
+				text-align: right;
+
+				span {
+					display: block;
+				}
+
+				.time-slot-price {
+					color: @charcoal;
+					font-weight: 600;
+					font-size: 1.4em;
+				}
+
+				.time-slot-original-price {
+					text-decoration: line-through;
+					font-size: 1.1em;
+					color: @gray;
+				}
+
+				.time-slot-discount span {
+					font-size: 1.2em;
+				}
+
+				&.highlighted {
+					.time-slot-price {
+						color: @cyan;
+					}
+				}
+			}
+		}
+	}
+}

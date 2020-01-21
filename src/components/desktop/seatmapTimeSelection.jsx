@@ -9,6 +9,8 @@ import SeatmapSeatsColumn from './seatmapSeatsColumn';
 import { notify } from 'Utils/notify';
 import Analytics from 'Utils/analytics';
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 
 class SeatmapTimeSelection extends VariantTimeSelectionBase {
 	seatmapListener = {
@@ -108,7 +110,13 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 	refreshTime = Date.now();
 
 	componentDidMount() {
-		const { onSlotChange, filteredTime, date, pricing } = this.props;
+		const {
+			onSlotChange,
+			filteredTime,
+			date,
+			pricing,
+			cookies,
+		} = this.props;
 		window.addEventListener('resize', this.onIframeResized);
 		if (date && filteredTime) {
 			onSlotChange({
@@ -119,6 +127,10 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 				),
 			});
 		}
+		const experimentName = 'SEATS_SELECTION_VALIDATION';
+		this.triggerSeatsValidation =
+			getABTestingVariant(experimentName, cookies) === 'SHOW';
+		console.log('isSeatValidation', this.triggerSeatsValidation); //eslint-disable-line
 	}
 
 	componentWillReceiveProps(nextProps) {
@@ -144,9 +156,22 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 	}
 
 	componentDidUpdate(prevProps, prevState) {
-		const { booking } = this.props;
-		const { currentInventoryMap, currentAppliedFilters } = this.state;
+		const {
+			booking,
+			selectedSeatsValidationDetails,
+			onSeatMapChange,
+		} = this.props;
+		const {
+			currentInventoryMap,
+			currentAppliedFilters,
+			currentSelectedSeats,
+			toastMessageShown,
+		} = this.state || {};
 		const { selectedTime, selectedDate } = booking;
+		const {
+			isFetching,
+			isSelectedSeatsValid,
+		} = selectedSeatsValidationDetails;
 		if (
 			selectedTime !== prevProps.booking.get('selectedTime') ||
 			selectedDate !== prevProps.booking.get('selectedDate') ||
@@ -154,6 +179,35 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 			currentAppliedFilters !== prevState.currentAppliedFilters
 		) {
 			this.sendAnalyticsEvent();
+		}
+		if (
+			selectedSeatsValidationDetails !==
+				prevProps.selectedSeatsValidationDetails &&
+			this.triggerSeatsValidation
+		) {
+			if (!isFetching && !isSelectedSeatsValid && !toastMessageShown) {
+				this.setState(
+					{
+						toastMessageShown: true,
+						nextButtonClicked: false,
+					},
+					() => {
+						const errorMessage =
+							strings.SEATMAP_SEATS_SELECTION.ERROR_MESSAGE;
+						Analytics.trackEvent({
+							eventName: 'Error Viewed',
+							'Error Message': errorMessage,
+						});
+						notify.show(errorMessage, 'error', 4000);
+					},
+				);
+			}
+
+			if (!isFetching && isSelectedSeatsValid) {
+				onSeatMapChange({
+					seatMapInfo: fromJS(currentSelectedSeats),
+				});
+			}
 		}
 	}
 
@@ -175,6 +229,7 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 	};
 
 	removedSeatWithId = id => {
+		const { onDeleteSeatFromSelectedSeatsValidationDetails } = this.props;
 		notify.show('Seat Removed', 'success', 2000);
 		const { currentSelectedSeats } = this.state || {};
 		if (
@@ -182,21 +237,51 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 			this.seatmapIframe.contentWindow &&
 			currentSelectedSeats
 		) {
+			onDeleteSeatFromSelectedSeatsValidationDetails(id);
 			this.seatmapIframe.contentWindow.removeSeat(id);
 		}
 	};
 
 	submittingSeatsUsingColumn = () => {
 		const { currentSelectedSeats } = this.state || {};
+		const {
+			onFetchSelectedSeatsValidationDetails,
+			booking,
+			product,
+			onSeatMapChange,
+		} = this.props;
+		const { id, selectedTime, selectedDate, selectedTourId } = booking;
+		const { venueId } = product;
 		if (
 			this.seatmapIframe &&
 			this.seatmapIframe.contentWindow &&
 			currentSelectedSeats &&
 			currentSelectedSeats.length > 0
 		) {
-			this.props.onSeatMapChange({
-				seatMapInfo: fromJS(currentSelectedSeats),
-			});
+			if (this.triggerSeatsValidation) {
+				this.setState(
+					{
+						nextButtonClicked: true,
+						toastMessageShown: false,
+					},
+					() => {
+						onFetchSelectedSeatsValidationDetails({
+							id,
+							venueId,
+							tourId: selectedTourId,
+							inventoryDate: selectedDate,
+							inventoryTime: selectedTime,
+							bookableIds: currentSelectedSeats.map(
+								bookable => bookable.id,
+							),
+						});
+					},
+				);
+			} else {
+				onSeatMapChange({
+					seatMapInfo: fromJS(currentSelectedSeats),
+				});
+			}
 		}
 	};
 
@@ -225,7 +310,7 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 			// Analytics Desktop Events # Experience Selected: SEATMAP FLOW
 			Analytics.trackEvent({
 				eventName: 'Experience Selected',
-				tourGroupId: id,
+				tourGroupID: id,
 				date: selectedDate,
 				time: selectedTime,
 				seatFilterList: priceSeatMapping,
@@ -236,13 +321,21 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 	};
 
 	render() {
-		const { pricing, date, filteredTime } = this.props;
+		const {
+			pricing,
+			date,
+			filteredTime,
+			selectedSeatsValidationDetails: {
+				modifiedInvalidBookableFromSelectedSeats,
+			},
+		} = this.props;
 		const { seatmapEmbeddedUrl } = pricing;
 		const {
 			currentSelectedSeats: seats,
 			currentCurrency: currency,
 			currentInventoryMap: inventoryMap,
 			seatmapLoaded,
+			nextButtonClicked,
 		} = this.state;
 		return (
 			<div className={'seatmap-time-selection-wrapper has-seats-column'}>
@@ -273,6 +366,10 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 							currency={
 								currency ? currency.localSymbol || '$' : '$'
 							}
+							invalidBookableFromSelectedSeats={
+								modifiedInvalidBookableFromSelectedSeats
+							}
+							nextButtonClicked={nextButtonClicked}
 							onSeatRemoved={this.removedSeatWithId}
 							onNextClick={this.submittingSeatsUsingColumn}
 						/>

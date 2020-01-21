@@ -37,11 +37,19 @@ class Sticky extends React.Component {
 		let p = document
 			? document.getElementsByClassName('core-sticky-parent')[0]
 			: null; // parent
+
+		const coreStickyElement = document.querySelector(
+			'.core-sticky-element',
+		);
 		if (!p) {
 			p = w.parentElement;
 			p.className = `${p.className} core-sticky-parent`;
+			w.style.width = `${p.offsetWidth}px`;
+			coreStickyElement.style.width = `${p.offsetWidth}px`;
 		}
-		w.style.width = `${w.offsetWidth}px`;
+		const parentWidth = `${p.offsetWidth}px`;
+		w.style.width = parentWidth;
+		coreStickyElement.style.width = parentWidth;
 		this.eventListener();
 	};
 

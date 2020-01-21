@@ -27,7 +27,7 @@ class TimeListItem extends React.PureComponent {
 
 	constructor(props) {
 		super(props);
-		this.bookingPageSvg = require('Static/svg/desktop/booking-page.svg');
+		this.bookingPageSvg = require('../../../static/svg/desktop/booking-page.svg');
 	}
 
 	onClick = () => {

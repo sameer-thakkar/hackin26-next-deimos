@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {withRouter} from 'next/router';
-import Link from 'next/link'
+import { Link, withRouter } from 'react-router';
 import { connect } from 'react-redux';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import StateUtils from 'Utils/stateUtils';
@@ -32,34 +31,32 @@ class ContentBookButtonElements extends React.Component {
 			params: { lang },
 		} = this.props;
 		const isProductAvailable = this.isProductAvailable();
-		return (
+		return isProductAvailable ? (
 			<Link
 				className='book-now-wrapper block'
 				rel='nofollow noreferrer noopener'
-				href={getBookingFlowUrl({ productId: id, lang })}
+				to={getBookingFlowUrl({ productId: id, lang })}
 			>
-				<div
-					className={`book-now ${
-						isProductAvailable ? 'available' : 'not-available'
-					}`}
-				>
-					<LSpan>
-						{isProductAvailable
-							? strings.CBB_CTA
-							: strings.CMN_UNAVAILABLE}
-					</LSpan>
+				<div className='book-now available'>
+					<LSpan>{strings.CBB_CTA}</LSpan>
 				</div>
 			</Link>
+		) : (
+			<div className='book-now-wrapper block'>
+				<div className='book-now not-available'>
+					<LSpan>{strings.CMN_UNAVAILABLE}</LSpan>
+				</div>
+			</div>
 		);
 	}
 }
 
 const mapStateToProps = (state, ownProps) => ({
-	product: StateUtils.getProduct(state, ownProps.id),
-	pricing: StateUtils.getPricing(state, ownProps.id),
-	booking: StateUtils.getBooking(state, ownProps.id),
+	product: StateUtils.getProduct(state, ownProps.params.id),
+	pricing: StateUtils.getPricing(state, ownProps.params.id),
+	booking: StateUtils.getBooking(state, ownProps.params.id),
 	location: ownProps.location,
-	params: ownProps.router.query,
+	params: ownProps.params,
 });
 
 const ContentBookButton = withRouter(

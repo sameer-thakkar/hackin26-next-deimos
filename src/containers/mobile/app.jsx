@@ -9,13 +9,10 @@ import {
 	ACTIVE_LANGUAGE_CODES,
 	CUSTOM_DIMENSIONS_KEYS,
 } from 'Constants/constants';
-import { redirect } from 'Server/errors';
-import WebEngage from 'Components/common/webEngage';
+import { redirect, notFound } from 'Server/errors';
 import Notifications from 'Utils/notify';
 import { fetchCities } from 'Thunks/city';
 import { fetchCurrencies } from 'Thunks/currency';
-import Footer from './footer';
-import Header from './header';
 import embedScript from 'Components/common/embedScript';
 import TimerPopup from 'Components/mobile/timerPopup';
 import schemaMetaData from 'Constants/schema';
@@ -30,10 +27,12 @@ import SiftAnalytics from 'Components/common/sift';
 import UrlUtils from 'Utils/urlUtils';
 import AnalyticsUtils from 'Utils/analyticsUtils';
 import StateUtils from 'Utils/stateUtils';
-import GoogleAuth from 'Components/common/googleAuth';
 import TimerBanner from 'Components/mobile/timerBanner';
 import EnvUtils from 'Utils/envUtils';
 import Gen from 'Utils/gen';
+import CombinedHeaderFooter from './combinedHeaderFooter';
+import Security from 'Server/security';
+import Conditional from 'Components/core/common/conditional';
 
 class MobileAppElements extends React.Component {
 	static propTypes = {
@@ -46,6 +45,7 @@ class MobileAppElements extends React.Component {
 		booking: PropTypes.object,
 		currentPage: PropTypes.string.isRequired,
 		location: PropTypes.object,
+		user: PropTypes.object,
 		host: PropTypes.string.isRequired,
 		isTimerBannerOpen: PropTypes.bool,
 		cookies: PropTypes.instanceOf(Cookies).isRequired,
@@ -73,6 +73,7 @@ class MobileAppElements extends React.Component {
 
 	setCustomDimension = () => {
 		const {
+			user,
 			cookies,
 			city: { currentCityCode },
 			currentPage,
@@ -80,6 +81,7 @@ class MobileAppElements extends React.Component {
 			params,
 		} = this.props;
 		AnalyticsUtils.setCustomDimensions({
+			isSignedIn: !!user,
 			hsId: cookies.get(CUSTOM_DIMENSIONS_KEYS.HSID),
 			currentCity: currentCityCode,
 			currentPageType: currentPage,
@@ -106,6 +108,10 @@ class MobileAppElements extends React.Component {
 				: 0)}px`;
 	};
 
+	shouldShowHeaderFooter = () =>
+		UrlUtils.getSourceFromUrl(this.props.location) !== 'ios_app' &&
+		UrlUtils.getSourceFromUrl(this.props.location) !== 'android_app';
+
 	shouldShowTimerBanner = () =>
 		!UrlUtils.doesLocationIncludeString(
 			'seatmap-variant',
@@ -115,18 +121,13 @@ class MobileAppElements extends React.Component {
 	selfRef = React.createRef();
 
 	render() {
-		const {
-			location,
-			paramLang,
-			children,
-			host,
-			city,
-			params,
-		} = this.props;
+		const { location, paramLang, children, city, params } = this.props;
+		const showHeaderFooter = this.shouldShowHeaderFooter();
+		const isHelpPage = UrlUtils.doesLocationIncludeString('help', location);
 		return (
 			<GoogleTranslate location={location} paramLang={paramLang}>
 				<Notifications />
-				<Header />
+				<CombinedHeaderFooter show={showHeaderFooter} />
 				<CouponCodeBanner location={location} />
 				<TimerPopup
 					location={location}
@@ -145,16 +146,20 @@ class MobileAppElements extends React.Component {
 					/>
 				) : null}
 				<FacebookSDK />
-				<div className='content-main' ref={this.selfRef}>
+				<div
+					className={`content-main ${
+						!showHeaderFooter || isHelpPage ? 'no-padding' : ''
+					}${isHelpPage ? ' bg-white' : ''}`}
+					ref={this.selfRef}
+				>
 					{children}
 				</div>
-				<GoogleAuth host={host} />
-				<Footer />
-				<LiveChat />
+				<Conditional if={!isHelpPage}>
+					<LiveChat />
+				</Conditional>
 				<SiftAnalytics />
 				<FullStory />
 				<Vero />
-				<WebEngage />
 				<HasOffers key='has-offers' />
 				<ServiceWorker />
 			</GoogleTranslate>
@@ -180,6 +185,7 @@ const mapStateToProps = (state, ownProps) => ({
 	currentPage: state.get('page').get('currentPage'),
 	currencyCode: StateUtils.getCurrentCurrency(state),
 	location: ownProps.location,
+	user: StateUtils.getUser(state),
 	host: StateUtils.getHost(state),
 });
 
@@ -197,7 +203,11 @@ const fetchData = ({ store, _params }) =>
 		store.dispatch(fetchLanguages()),
 	]);
 
-const checkForRedirect = ({ params, location }) => {
+const handlePageRequest = ({ params, location, cookies: { cookies } }) => {
+	if (!Security.hasValidCookie(cookies)) {
+		return Promise.reject(notFound(`Page not found`));
+	}
+
 	const { lang: paramLang } = params;
 	if (paramLang && ACTIVE_LANGUAGE_CODES.indexOf(paramLang) < 0) {
 		const sanitizedPathname = location.pathname.replace(
@@ -211,7 +221,7 @@ const checkForRedirect = ({ params, location }) => {
 	return Promise.resolve();
 };
 
-const prePush = pageInfo => checkForRedirect(pageInfo);
+const prePush = pageInfo => handlePageRequest(pageInfo);
 
 const connectApp = connect(
 	mapStateToProps,

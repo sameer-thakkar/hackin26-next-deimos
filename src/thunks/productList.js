@@ -6,7 +6,6 @@ import LogUtils from 'Utils/logUtils';
 import UrlUtils from 'Utils/urlUtils';
 import { notify } from 'Utils/notify';
 import { receiveProductList, requestProductList } from 'Actions/product';
-
 export const fetchProductList = ({
 	cityCode,
 	params,
@@ -17,6 +16,7 @@ export const fetchProductList = ({
 	req,
 }) => (dispatch, getState) => {
 	const currencyCode = StateUtils.getCurrentCurrency(getState());
+
 	const currencyParam = currencyCode ? `&currency=${currencyCode}` : '';
 	const limitParam = params.indexOf('limit=') > -1 ? '' : `&limit=${limit}`;
 	const langParam = lang ? `&language=${lang}` : '';

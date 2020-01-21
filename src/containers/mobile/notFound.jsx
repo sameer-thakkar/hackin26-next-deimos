@@ -9,7 +9,7 @@ import { notFound } from 'Server/errors';
 class NotFound extends React.PureComponent {
 	constructor(...args) {
 		super(...args);
-		this.errorSvgPath = require('Static/svg/alert.svg');
+		this.errorSvgPath = require('../../../static/svg/alert.svg');
 	}
 	componentDidMount() {
 		Analytics.sendPageView({

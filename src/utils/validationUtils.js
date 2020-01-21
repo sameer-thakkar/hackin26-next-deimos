@@ -224,9 +224,13 @@ export const getPaymentFieldErrorMessage = name => {
 };
 
 const isNumberExcludedFromValidation = (phoneNumber, startsWith, minDigits) => {
-	Raven.captureMessage(
-		`Invalid Phone number: ${phoneNumber} Country Code: ${startsWith}  Reason: Specific Country Issue)`,
-	);
+	Raven.captureMessage(INVALID_PHONE_NUMBER_ERROR, {
+		extra: {
+			countryCode: startsWith,
+			phoneNumber,
+			Reason: 'Specific Country Issue',
+		},
+	});
 	return !!(
 		phoneNumber.startsWith(startsWith) &&
 		phoneNumber.length >= minDigits &&
@@ -393,7 +397,7 @@ export const validateBookingDetails = booking => {
 	const numberOfTixError = () =>
 		getTotalPassengersFromBooking(booking) > 0
 			? ''
-			: 'Please select at least one ticket';
+			: 'Please select at least one ticket to continue.';
 
 	const userFieldsError = () => {
 		const userFieldsValidity = validateUserFieldsInBookingData(booking);
@@ -425,7 +429,7 @@ export const validateBookingDataOnCheckoutPage = ({
 	const numberOfTixError = () =>
 		getTotalPassengersFromBooking(booking) > 0
 			? ''
-			: 'Please select at least one ticket';
+			: 'Please select at least one ticket to continue.';
 
 	const maxNumberOfBookingError = () =>
 		getTotalPassengersFromBooking(booking) > maxNumber

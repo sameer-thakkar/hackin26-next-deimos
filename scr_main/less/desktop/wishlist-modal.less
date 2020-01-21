@@ -1,0 +1,118 @@
+@import '../core/common/colors';
+@import '../core/common/mixins';
+
+.wishlist-modal-container {
+	.wishlist-modal-content {
+		min-width: 72rem;
+		min-height: 44rem;
+
+		.login-button-container {
+			width: 100%;
+			margin: 3rem 0;
+
+			.fb-login-button {
+				height: 4rem;
+			}
+		}
+
+		.modal-close {
+			position: absolute;
+			top: 1.6rem;
+			right: 1.6rem;
+			width: 1.8rem;
+			height: 1.8rem;
+			cursor: pointer;
+		}
+
+		.image-container {
+			display: flex;
+			align-items: center;
+			position: absolute;
+			top: 0;
+			left: 0;
+			bottom: 0;
+			right: 60%;
+			background-color: @core-gray;
+			background-size: cover;
+			background-repeat: no-repeat;
+			background-position: center;
+		}
+
+		.wishlist-container {
+			position: absolute;
+			top: 0;
+			left: 40%;
+			bottom: 0;
+			right: 0;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			justify-content: center;
+			padding: 3rem;
+
+			.wishlist-header-text {
+				display: block;
+				font-size: 2.7rem;
+				width: 100%;
+			}
+
+			.wishlist-text {
+				font-size: 1.7rem;
+			}
+
+			.section-divider {
+				width: 20%;
+				margin: 1rem 0;
+			}
+
+			.wishlist-action-container {
+				display: flex;
+				margin: 2rem 0;
+				width: 100%;
+				.core-box-sizing();
+
+				.core-text-input-box {
+					flex-grow: 1;
+					height: 4rem;
+				}
+
+				.cta-button {
+					width: 10rem;
+				}
+			}
+
+			.title-container {
+				display: block;
+				max-height: 25rem;
+				overflow-x: hidden;
+				overflow-y: auto;
+				width: 100%;
+				.core-webkit-scrollbar();
+
+				.title-item {
+					display: flex;
+					position: relative;
+					width: 100%;
+					cursor: pointer;
+					padding: 1rem;
+
+					&:hover {
+						background-color: @core-off-white;
+					}
+
+					.title-text {
+						font-size: 1.5rem;
+						color: @core-charcoal;
+					}
+
+					.heart-svg {
+						position: absolute;
+						right: 1rem;
+						width: 2.2rem;
+						height: 2.2rem;
+					}
+				}
+			}
+		}
+	}
+}

@@ -14,8 +14,8 @@ class TermsOfUseElements extends React.Component {
 
 	render() {
 		return (
-			<div className='core-column-container core-content-container-pad core-container-content-pad-mobile'>
-				<h1>Terms of Use</h1>
+			<div className='core-column-container core-content-container-pad core-container-content-pad-mobile terms-page'>
+				<h1 className='terms-heading-1'>Terms of Use</h1>
 				<p>
 					This web page represents a legal document that serves as the
 					terms of use for our website (“Terms of Use”),
@@ -55,7 +55,7 @@ class TermsOfUseElements extends React.Component {
 					discontinue use of our Website.
 				</p>
 
-				<h2>Definitions</h2>
+				<h2 className='terms-heading-2'>Definitions</h2>
 				<p>
 					The terms: “us” or “we” or “our” refers to Headout, the
 					owner of the Website.
@@ -89,7 +89,7 @@ class TermsOfUseElements extends React.Component {
 					to our Website, our Content is included by reference.
 				</p>
 
-				<h2>Limited License</h2>
+				<h2 className='terms-heading-2'>Limited License</h2>
 				<p>
 					<b>
 						Headout grants you a non-exclusive, non-transferable,
@@ -99,7 +99,7 @@ class TermsOfUseElements extends React.Component {
 					</b>
 				</p>
 
-				<h2>Our Relationship to You</h2>
+				<h2 className='terms-heading-2'>Our Relationship to You</h2>
 				<p>
 					Headout is strictly a venue does NOT enter into any other
 					relationship with you, other than that of an independent
@@ -109,7 +109,7 @@ class TermsOfUseElements extends React.Component {
 					other Users, or our affiliates.
 				</p>
 
-				<h2>Legal Compliance</h2>
+				<h2 className='terms-heading-2'>Legal Compliance</h2>
 				<p>
 					You agree to comply with all applicable domestic and
 					international laws, statutes, ordinances, and regulations
@@ -125,7 +125,9 @@ class TermsOfUseElements extends React.Component {
 					information, as allowed under our Privacy Policy.
 				</p>
 
-				<h2>Eligibility and Registration for Membership</h2>
+				<h2 className='terms-heading-2'>
+					Eligibility and Registration for Membership
+				</h2>
 				<p>
 					<b>
 						You may view some of our Content without becoming a
@@ -175,13 +177,15 @@ class TermsOfUseElements extends React.Component {
 					as discussed herein.
 				</p>
 
-				<h2>Information From Children</h2>
+				<h2 className='terms-heading-2'>Information From Children</h2>
 				<p>
 					We do not knowingly solicit, collect or retain information
 					from any individuals under the age of 13.
 				</p>
 
-				<h2>Providers and Sales of Goods/Services</h2>
+				<h2 className='terms-heading-2'>
+					Providers and Sales of Goods/Services
+				</h2>
 				<p>
 					As a Provider, you can upload information about your
 					business, including address, phone, hours of operation, and
@@ -217,7 +221,7 @@ class TermsOfUseElements extends React.Component {
 					with no notice to you.
 				</p>
 
-				<h2>Member Content</h2>
+				<h2 className='terms-heading-2'>Member Content</h2>
 				<p>
 					As a Member, any information you upload to our Website is
 					considered Member Content. By uploading Member Content, you
@@ -267,7 +271,9 @@ class TermsOfUseElements extends React.Component {
 					see fit.
 				</p>
 
-				<h2>Digital Millennium Copyright Act Compliance</h2>
+				<h2 className='terms-heading-2'>
+					Digital Millennium Copyright Act Compliance
+				</h2>
 				<p>
 					If you believe that your work has been copied on our
 					Website, or any of our other systems or networks in a way
@@ -291,7 +297,7 @@ class TermsOfUseElements extends React.Component {
 						A description of where the material that you claim is
 						infringing is located on the site;{' '}
 					</li>
-					<li>Your address, telephone number, and email address; </li>
+					<li>Your address, telephone number, and email address;</li>
 					<li>
 						A statement by you that you have a good faith belief
 						that the disputed use is not authorized by the copyright
@@ -323,7 +329,7 @@ class TermsOfUseElements extends React.Component {
 					contact you used to file your notice with us.
 				</p>
 
-				<h2>Member Conduct</h2>
+				<h2 className='terms-heading-2'>Member Conduct</h2>
 				<p>
 					As a Member, you agree not to use our Website to do any of
 					the following:
@@ -432,7 +438,7 @@ class TermsOfUseElements extends React.Component {
 					</li>
 				</ul>
 
-				<h2>Intellectual Property</h2>
+				<h2 className='terms-heading-2'>Intellectual Property</h2>
 				<p>
 					Our Website may contain our trademarks as well as those of
 					Providers, our affiliates, and other companies, in the form
@@ -450,7 +456,7 @@ class TermsOfUseElements extends React.Component {
 					belongs to you already.
 				</p>
 
-				<h2>Linking to Our Website</h2>
+				<h2 className='terms-heading-2'>Linking to Our Website</h2>
 				<p>
 					You may provide links to our Website, provided (a) that you
 					do not remove or obscure, by framing or otherwise, any
@@ -460,7 +466,7 @@ class TermsOfUseElements extends React.Component {
 					us.
 				</p>
 
-				<h2>Links to Other Websites</h2>
+				<h2 className='terms-heading-2'>Links to Other Websites</h2>
 				<p>
 					Our Website may contain links to third party websites
 					(“Third Party Websites”). These links are provided solely as
@@ -474,7 +480,7 @@ class TermsOfUseElements extends React.Component {
 					access any such Third Party Websites at your own risk.
 				</p>
 
-				<h2>Warranty Disclaimer</h2>
+				<h2 className='terms-heading-2'>Warranty Disclaimer</h2>
 				<p>
 					Headout reserves the right to change any and all Content and
 					features of our Website, at any time without notice. Our
@@ -538,7 +544,7 @@ class TermsOfUseElements extends React.Component {
 					EXPRESSLY STATED IN OUR LEGAL TERMS.
 				</p>
 
-				<h2>Limitation of Liability</h2>
+				<h2 className='terms-heading-2'>Limitation of Liability</h2>
 				<p>
 					<b>Headout</b>, as well as all our affiliates, shall not be
 					liable for any loss, injury, claim, liability, or damage of
@@ -572,7 +578,7 @@ class TermsOfUseElements extends React.Component {
 					CEASING USE OF OUR WEBSITE.
 				</p>
 
-				<h2>
+				<h2 className='terms-heading-2'>
 					<LSpan>{strings.CP_BREAKUP_SECTION_TYPES.FEES}</LSpan>
 				</h2>
 				<p>
@@ -612,7 +618,7 @@ class TermsOfUseElements extends React.Component {
 					Headout and the service providers.
 				</p>
 
-				<h2>Use of Information</h2>
+				<h2 className='terms-heading-2'>Use of Information</h2>
 				<p>
 					We reserve the right, and you authorize us, to the use and
 					assignment of all of your Profile information and usage
@@ -641,7 +647,7 @@ class TermsOfUseElements extends React.Component {
 					copyright.
 				</p>
 
-				<h2>Indemnification</h2>
+				<h2 className='terms-heading-2'>Indemnification</h2>
 				<p>
 					You agree to indemnify, defend and hold harmless Headout and
 					our partners, agents, officers, directors, employees,
@@ -650,7 +656,7 @@ class TermsOfUseElements extends React.Component {
 					loss, claim and expense, including
 				</p>
 
-				<h2>Termination of Your Account</h2>
+				<h2 className='terms-heading-2'>Termination of Your Account</h2>
 				<p>
 					You acknowledge that if you violate the terms of our Legal
 					Terms, Headout reserves the right to terminate your account
@@ -663,7 +669,7 @@ class TermsOfUseElements extends React.Component {
 					Website.
 				</p>
 
-				<h2>Arbitration</h2>
+				<h2 className='terms-heading-2'>Arbitration</h2>
 				<p>
 					Any legal controversy or legal claim arising out of or
 					relating to our Legal Terms and/or our Website, excluding
@@ -688,27 +694,65 @@ class TermsOfUseElements extends React.Component {
 					and reasonable attorney fees.
 				</p>
 
-				<h2>General Terms</h2>
+				<h2 className='terms-heading-2'>Promotions</h2>
 				<p>
-					Our Legal Terms shall be treated as though it were executed
-					and performed in New York, NY, USA, and shall be governed by
-					and construed in accordance with the laws of the State of
-					New York, USA, without regard to conflict of law principles.
-					In addition, you agree to submit to the personal
-					jurisdiction and venue of such courts. Any cause of action
-					by you with respect to our Website, must be instituted
-					within one (1) year after the cause of action arose or be
-					forever waived and barred. Should any part of our Legal
-					Terms be held invalid or unenforceable, that portion shall
-					be construed consistent with applicable law and the
-					remaining portions shall remain in full force and effect. To
-					the extent that any Content in our Website conflicts or is
-					inconsistent with our Legal Terms, our Legal Terms shall
-					take precedence. Our failure to enforce any provision of our
-					Legal Terms shall not be deemed a waiver of such provision
-					nor of the right to enforce such provision. The rights of
-					Headout under our Legal Terms shall survive the termination
-					of our Legal Terms.
+					Headout and its partners may, from time to time, choose to
+					run certain marketing promotions. These promotions may be
+					made available to some or all customers at the discretion of
+					the company.
+				</p>
+				<p>
+					<b>Promotion code:</b> If you have a valid promotion code,
+					you may use this during checkout to avail the necessary
+					offer. The promotion discount, if applicable, will be
+					deducted directly from your final price payable. Promotions
+					are governed by the terms and conditions of individual
+					offers and Headout reserves the right to cancel any orders
+					that are found to be violating these terms. Customers who
+					repeatedly abuse promotion terms may, at the discretion of
+					the company, find their accounts blocked and they will be
+					unable to reserve on the Headout platform any further.
+				</p>
+				<p>
+					Headout Credits can be earned on completing eligible
+					purchases, successfully referring a new customer or
+					completing other eligible activity for earning such credits
+					as determined by Headout. Headout Credits can be applied to
+					any future reservation up to the full amount of the order.
+					Headout Credits cannot be paid out in cash or used to pay
+					for an existing reservation. If a customer cancels the
+					original reservation they received credits for, the
+					associated Headout Credits will be reversed as well. Headout
+					Credits automatically expire 12 months after they are
+					credited to your account. No refund is provided for any
+					expired or unused credits.
+				</p>
+
+				<h2 className='terms-heading-2'>General Terms</h2>
+				<p>
+					For Headout Inc. legal terms shall be treated as though it
+					were executed and performed in New York,, USA, without
+					regard to conflict of law principles. In addition, you agree
+					to submit to the personal jurisdiction and venue of such
+					courts. Any cause of action by you with respect to our
+					Website, must be instituted within one (1) year after the
+					cause of action arose or be forever waived and barred.
+					Should any part of our Legal Terms be held invalid or
+					unenforceable, that portion shall be construed consistent
+					with applicable law and the remaining portions shall remain
+					in full force and effect. To the extent that any Content in
+					our Website conflicts or is inconsistent with our Legal
+					Terms, our Legal Terms shall take precedence. Our failure to
+					enforce any provision of our Legal Terms shall not be deemed
+					a waiver of such provision nor of the right to enforce such
+					provision. The rights of Headout under our Legal Terms shall
+					survive the termination of our Legal Terms.
+				</p>
+				<p>
+					Headout UK Ltd. is a contracting party to Headout Inc. and
+					the Legal Terms shall be treated as though it were executed
+					and performed in United Kingdom and shall be governed by and
+					construed in accordance with the laws of the United Kingdom
 				</p>
 			</div>
 		);

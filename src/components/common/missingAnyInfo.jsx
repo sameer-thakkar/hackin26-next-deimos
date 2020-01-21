@@ -29,7 +29,7 @@ class MissingAnyInfo extends React.PureComponent {
 
 	componentName = 'missing-info';
 
-	productSvg = require('Static/svg/product.svg');
+	productSvg = require('../../../static/svg/product.svg');
 
 	render() {
 		if (this.state.noClick) {

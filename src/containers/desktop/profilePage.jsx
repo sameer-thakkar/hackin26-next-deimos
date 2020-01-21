@@ -9,7 +9,7 @@ import ImageUtils from 'Utils/imageUtils';
 import StateUtils from 'Utils/stateUtils';
 import UrlUtils from 'Utils/urlUtils';
 import Analytics from 'Utils/analytics';
-import { CITY_CODES, PAGE_TYPES } from 'Constants/constants';
+import { CITIES, PAGE_TYPES } from 'Constants/constants';
 import { changePage } from 'Actions/page';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchCurrencies } from 'Thunks/currency';
@@ -28,6 +28,7 @@ import WishlistModal from 'Components/desktop/wishlistModal';
 import AffiliatesPreferences from 'Components/desktop/AffiliatesPreferences';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import profilePageSvg from '../../../static/svg/profile-page.svg';
 
 const LINK_OPTIONS = {
 	BOOKING: 'BOOKING',
@@ -43,24 +44,15 @@ class ProfilePageElements extends React.PureComponent {
 		onMountDispatch: PropTypes.func,
 		user: PropTypes.object,
 		onSignOut: PropTypes.func,
-		resetAffiliatePassword: PropTypes.func,
+		onResetAffiliatePassword: PropTypes.func,
 		location: PropTypes.object.isRequired,
 		currentCityCode: PropTypes.string,
 		recommendedProductIds: PropTypes.instanceOf(List).isRequired,
-		updateAffiliateDetails: PropTypes.func.isRequired,
+		onUpdateAffiliateDetails: PropTypes.func.isRequired,
 		currenciesMap: PropTypes.object,
 		cookies: PropTypes.instanceOf(Cookies).isRequired,
 		resetPassword: PropTypes.object,
 	};
-
-	constructor(props) {
-		super(props);
-		this.state = {
-			whichPopupOpen: 'NONE',
-		};
-		this.bookingPageSvg = require('Static/svg/desktop/booking-page.svg');
-		this.profilePageSvg = require('Static/svg/desktop/profile-page.svg');
-	}
 
 	componentDidMount() {
 		if (!EnvUtils.isServer()) {
@@ -84,19 +76,7 @@ class ProfilePageElements extends React.PureComponent {
 		browserHistory.replace('/');
 	};
 
-	getSvg = symbolId => (
-		<EmbedSVG path={this.profilePageSvg} symbolID={symbolId} />
-	);
-
-	getDefaultUserImage = () => {
-		const xlinkHref =
-			'/static/svg/mobile/profile-page.svg#defaultUserImage';
-		return (
-			<svg viewBox='0 0 448 448' xmlns='http://www.w3.org/2000/svg'>
-				<use xlinkHref={xlinkHref} />
-			</svg>
-		);
-	};
+	getSvg = symbolId => <EmbedSVG path={profilePageSvg} symbolID={symbolId} />;
 
 	getActiveTab = () =>
 		LINK_OPTIONS[this.props.location.query.nav] || LINK_OPTIONS.BOOKING;
@@ -115,7 +95,7 @@ class ProfilePageElements extends React.PureComponent {
 						)}
 					/>
 				) : (
-					this.getDefaultUserImage()
+					this.getSvg('defaultUserImage')
 				)}
 			</div>
 		);
@@ -130,8 +110,14 @@ class ProfilePageElements extends React.PureComponent {
 	}
 
 	getBannerSection = () => {
-		const { user } = this.props;
-		const { name, email } = user;
+		const {
+			user: {
+				name,
+				email,
+				walletCredits,
+				walletCurrency: { localSymbol },
+			},
+		} = this.props;
 		return (
 			<div className='banner-section-wrapper'>
 				<div className='horizontal-content'>
@@ -146,10 +132,7 @@ class ProfilePageElements extends React.PureComponent {
 					<div className='horizontal-items-section'>
 						<div className='item wallet'>
 							<div className='upper-text'>
-								<span>{`${user.getIn([
-									'walletCurrency',
-									'localSymbol',
-								])} ${user.get('walletCredits')}`}</span>
+								<span>{`${localSymbol} ${walletCredits}`}</span>
 							</div>
 							<div className='bottom-text'>
 								<span>Wallet</span>
@@ -164,7 +147,6 @@ class ProfilePageElements extends React.PureComponent {
 	getLeftNavigationSection = () => {
 		const activeTab = this.getActiveTab();
 		const { affiliateDetails, userProfileType } = this.props.user;
-
 		return (
 			<div className='profile-left-navigation'>
 				<div className='content-wrapper'>
@@ -272,13 +254,22 @@ class ProfilePageElements extends React.PureComponent {
 	};
 
 	getMiddleContentSection = () => {
+		const {
+			location,
+			currentCityCode,
+			user,
+			onUpdateAffiliateDetails,
+			currenciesMap,
+			resetPassword,
+			onResetAffiliatePassword,
+		} = this.props;
 		const activeTab = this.getActiveTab();
 		switch (activeTab) {
 			case LINK_OPTIONS.BOOKING: {
 				return (
 					<BookingsPage
-						location={this.props.location}
-						currentCityCode={this.props.currentCityCode}
+						location={location}
+						currentCityCode={currentCityCode}
 					/>
 				);
 			}
@@ -289,13 +280,11 @@ class ProfilePageElements extends React.PureComponent {
 			}*/
 			case LINK_OPTIONS.PRICE_MARKUP: {
 				return (
-					<div className='invite-popup-content'>
+					<div className='modal-content'>
 						<AffiliatesPreferences
-							user={this.props.user}
-							updateAffiliateDetails={
-								this.props.updateAffiliateDetails
-							}
-							currenciesMap={this.props.currenciesMap}
+							user={user}
+							updateAffiliateDetails={onUpdateAffiliateDetails}
+							currenciesMap={currenciesMap}
 						/>
 					</div>
 				);
@@ -303,16 +292,14 @@ class ProfilePageElements extends React.PureComponent {
 			case LINK_OPTIONS.RESET_PASSWORD: {
 				return (
 					<ResetPassword
-						user={this.props.user}
-						resetPassword={this.props.resetPassword}
-						resetAffiliatePassword={
-							this.props.resetAffiliatePassword
-						}
+						user={user}
+						resetPassword={resetPassword}
+						resetAffiliatePassword={onResetAffiliatePassword}
 					/>
 				);
 			}
 			default:
-				return <BookingsPage location={this.props.location} />;
+				return <BookingsPage location={location} />;
 		}
 	};
 
@@ -324,7 +311,7 @@ class ProfilePageElements extends React.PureComponent {
 					<Link
 						className='view-all-link'
 						to={`/tours/${UrlUtils.getWebPathString(
-							this.props.currentCityCode || CITY_CODES.NEW_YORK,
+							this.props.currentCityCode || CITIES.NEW_YORK,
 						)}?sort-type=RECOMMENDED`}
 						rel='noopener noreferrer'
 					>
@@ -382,8 +369,7 @@ const mapStateToProps = state => {
 			'RECOMMENDED',
 		);
 	}
-	const currenciesMap =
-		state.getIn(['currencies', 'currenciesMap']) || new Map();
+	const currenciesMap = StateUtils.getCurrenciesMap(state) || new Map();
 	return {
 		user: StateUtils.getUser(state),
 		resetPassword: StateUtils.getResetPassword(state),
@@ -426,10 +412,10 @@ const mapDispatchToProps = dispatch => ({
 	onSignOut: ({ cookies }) => {
 		dispatch(signOut({ cookies }));
 	},
-	updateAffiliateDetails: val => {
+	onUpdateAffiliateDetails: val => {
 		dispatch(updateAffiliateDetails(val));
 	},
-	resetAffiliatePassword: data => {
+	onResetAffiliatePassword: data => {
 		dispatch(resetAffiliatePassword(data));
 	},
 });

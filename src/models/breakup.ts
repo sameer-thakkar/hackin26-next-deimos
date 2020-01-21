@@ -23,7 +23,7 @@ class PricePayableBreakup extends Record(
 ) {
 	public type: string;
 	public value: number;
-	public breakupDetails: List<BreakupItems>;
+	public breakupDetails?: List<BreakupItems>;
 	public name: string;
 }
 
@@ -38,7 +38,7 @@ class AdditionalInfo extends Record(
 ) {
 	public type: string;
 	public value: number;
-	public breakupDetails: List<BreakupItems>;
+	public breakupDetails?: List<BreakupItems>;
 	public name: string;
 }
 
@@ -56,9 +56,9 @@ class PriceBreakup extends Record(
 	public currency: Currency;
 	public originalPrice: number;
 	public finalPrice: number;
-	public pricePayableBreakup: List<PricePayableBreakup>;
+	public pricePayableBreakup?: List<PricePayableBreakup>;
 	public pricePayable: number;
-	public additionalInfo: List<AdditionalInfo>;
+	public additionalInfo?: List<AdditionalInfo>;
 }
 
 class ErrorObject extends Record(
@@ -69,9 +69,9 @@ class ErrorObject extends Record(
 	},
 	'ErrorObject',
 ) {
-	public code: string;
-	public title: string;
-	public message: string;
+	public code?: string;
+	public title?: string;
+	public message?: string;
 }
 
 class CouponError extends Record(
@@ -80,7 +80,7 @@ class CouponError extends Record(
 	},
 	'CouponError',
 ) {
-	public error: ErrorObject;
+	public error?: ErrorObject;
 }
 
 class BillablePrice extends Record(
@@ -103,10 +103,10 @@ class Breakup extends Record(
 	},
 	'Breakup',
 ) {
-	public priceBreakup: PriceBreakup;
-	public couponError: CouponError;
+	public priceBreakup?: PriceBreakup;
+	public couponError?: CouponError;
 	public usingCoupon: boolean;
-	public billablePrice: BillablePrice;
+	public billablePrice?: BillablePrice;
 }
 
 export default Breakup;

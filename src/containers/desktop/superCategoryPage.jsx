@@ -33,7 +33,6 @@ import {
 } from '../common/categoryPage';
 import { isNoIndex } from '../common/superCategoryPage';
 import AnalyticsUtils from 'Utils/analyticsUtils';
-import noSSR from 'Components/core/common/noSSR';
 
 class SuperCategoryPageElements extends React.PureComponent {
 	static propTypes = {
@@ -58,15 +57,13 @@ class SuperCategoryPageElements extends React.PureComponent {
 			superCategory,
 			fetchSuperCategory,
 			onSuperCategoryChange,
-			bestSellersProductIds,
 		} = this.props;
 		this.sendPageView();
 		if (this.shouldFetchSuperCategory()) fetchSuperCategory(categoryId);
 		else onSuperCategoryChange({ superCategory, cookies });
 		this.setLastVisitedCategory(superCategory);
 		// Analytics Desktop Events # Category Viewed
-		this.sendAnalyticsEvent(categoryId);
-		AnalyticsUtils.setTopProductIds(bestSellersProductIds);
+		this.sendAnalyticsEvent();
 	}
 
 	componentDidUpdate(prevProps) {
@@ -76,6 +73,7 @@ class SuperCategoryPageElements extends React.PureComponent {
 			superCategory,
 			fetchSuperCategory,
 			onSuperCategoryChange,
+			bestSellersProductIds,
 		} = this.props;
 		if (categoryId !== prevProps.categoryId) {
 			fetchSuperCategory(categoryId);
@@ -84,8 +82,10 @@ class SuperCategoryPageElements extends React.PureComponent {
 			fetchSuperCategory(categoryId);
 			this.updateDocumentTitle();
 			this.setLastVisitedCategory(superCategory);
-			this.sendAnalyticsEvent(categoryId);
 			onSuperCategoryChange({ superCategory, cookies });
+		}
+		if (prevProps.bestSellersProductIds !== bestSellersProductIds) {
+			this.sendAnalyticsEvent();
 		}
 	}
 
@@ -147,13 +147,20 @@ class SuperCategoryPageElements extends React.PureComponent {
 		}
 	};
 
-	sendAnalyticsEvent = categoryId => {
+	sendAnalyticsEvent = () => {
+		const { categoryId, bestSellersProductIds } = this.props;
+		const top10Products = AnalyticsUtils.getTopProductIds(
+			bestSellersProductIds,
+		);
 		// Analytics Desktop Events # Category Viewed
-		Analytics.trackEvent({
-			eventName: 'Category Viewed',
-			pageType: 'superCategory',
-			categoryId,
-		});
+		if (Array.isArray(top10Products) && top10Products.length) {
+			Analytics.trackEvent({
+				eventName: 'Category Viewed',
+				pageType: 'superCategory',
+				categoryId,
+				top10Products,
+			});
+		}
 	};
 
 	sendPageView = () => {
@@ -368,7 +375,7 @@ const connectSuperCategoryPage = connect(
 );
 const SuperCategoryPage = asSuperCategoryServerPage(
 	withRouter(
-		connectSuperCategoryPage(noSSR(withCookies(SuperCategoryPageElements))),
+		connectSuperCategoryPage(withCookies(SuperCategoryPageElements)),
 	),
 );
 

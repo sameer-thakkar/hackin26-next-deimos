@@ -1,10 +1,9 @@
-/* Node modules */
 import React from 'react';
 import { browserHistory, withRouter } from 'react-router';
-import PropTypes from 'prop-types';
+import { Cookies, withCookies } from 'react-cookie';
 import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
 import { List } from 'immutable';
-/* Actions */
 import {
 	setBookingDate,
 	setBookingSlot,
@@ -13,12 +12,9 @@ import {
 	setVariantOrdering,
 } from 'Actions/booking';
 import { strings } from 'Constants/strings';
-/* Components */
 import VariantItem from 'Components/desktop/variantItem';
 import Button from 'Components/core/common/button';
-/* Constant */
 import { BOOKING_FLOW_STAGE, FLEXIBLE_START_TIME } from 'Constants/constants';
-/* Utilities */
 import StateUtils from 'Utils/stateUtils';
 import DateUtils from 'Utils/dateUtils';
 import LogUtils from 'Utils/logUtils';
@@ -27,10 +23,14 @@ import {
 	getBookingFlowUrl,
 	getFirstAvailableTimeAcrossVariants,
 	getFlexiTours,
+	isMultiVariantProduct,
 } from 'Utils/bookingFlowUtils';
 import Gen from 'Utils/gen';
+import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
+import { isExternalWhitelabel } from 'Utils/hostUtils';
 
-class variantWrapper extends React.PureComponent {
+class variantWrapper extends React.Component {
 	static propTypes = {
 		id: PropTypes.string.isRequired,
 		params: PropTypes.object.isRequired,
@@ -42,6 +42,8 @@ class variantWrapper extends React.PureComponent {
 		variantOrdering: PropTypes.instanceOf(List),
 		setNextAvailableDate: PropTypes.func,
 		setNextAvailableTime: PropTypes.func,
+		host: PropTypes.string.isRequired,
+		cookies: PropTypes.instanceOf(Cookies).isRequired,
 	};
 
 	/*
@@ -175,6 +177,7 @@ class variantWrapper extends React.PureComponent {
 				id,
 			);
 			let { nextAvailableDate, nextAvailableTime } = nextAvailableInfo;
+			const nextAvailableDateInfo = nextAvailableDate;
 			const nextAvailableJsTime = nextAvailableTime;
 			const nextAvailableJsDate = nextAvailableDate;
 			if (nextAvailableTime && nextAvailableDate) {
@@ -189,7 +192,7 @@ class variantWrapper extends React.PureComponent {
 					nextAvailableDate,
 					nextAvailableTime,
 					nextAvailableInventory: this.getNextAvailableInventory(
-						nextAvailableDate,
+						nextAvailableDateInfo,
 						id,
 					),
 					nextAvailableJsTime,
@@ -415,6 +418,7 @@ class variantWrapper extends React.PureComponent {
 					currency={currency}
 					priceProfileMap={priceProfileMap}
 					customStyle={customStyle}
+					showAlternateDesign={this.shouldVariantItemChange()}
 				/>
 			),
 		);
@@ -429,11 +433,11 @@ class variantWrapper extends React.PureComponent {
 		2. If next available not present, keep at last
 	*/
 	variantSortingLogic = (a, b) => {
-		if (a.inventory && !b.inventory) {
+		if (a.isAvailable && !b.isAvailable) {
 			return -1; // a < b
-		} else if (!a.inventory && b.inventory) {
+		} else if (!a.isAvailable && b.isAvailable) {
 			return 1; // // a > b
-		} else if (a.inventory && b.inventory) {
+		} else if (a.isAvailable && b.isAvailable) {
 			// Both Available case: Sort by price
 			const { currency, priceProfileMap } = this.props.pricing;
 			const { price: priceOfA } = PricingUtils.getPriceTag(
@@ -461,10 +465,31 @@ class variantWrapper extends React.PureComponent {
 		return 0;
 	};
 
+	shouldVariantItemChange = () => {
+		const { cookies, host, pricing } = this.props;
+		if (
+			!pricing ||
+			isExternalWhitelabel({ host }) ||
+			host === 'book.tickets-barcelona.org'
+		) {
+			return false;
+		}
+		const { inventoryStructure } = pricing;
+		if (!isMultiVariantProduct(inventoryStructure)) {
+			return false;
+		}
+		if (typeof this.showAternateDesign === 'undefined') {
+			const experimentName = 'VARIANT_ITEM_CHANGE';
+			this.showAternateDesign =
+				getABTestingVariant(experimentName, cookies) === 'SHOW';
+		}
+		return this.showAternateDesign;
+	};
+
 	render() {
 		const { selectedDate, pricing, selectedTime } = this.props;
 		if (!selectedDate || !selectedTime) {
-			return <span>Select date and time.</span>;
+			return <LSpan>{strings.SELECT_DATE_AND_TIME}</LSpan>;
 		}
 		if (!pricing) {
 			return <span>Pricing object not found.</span>;
@@ -484,6 +509,7 @@ const mapStateToProps = (state, ownProps) => ({
 	selectedTime: StateUtils.getSelectedTime(state, ownProps.id),
 	variantOrdering: StateUtils.getVariantOrdering(state, ownProps.id),
 	pricing: StateUtils.getPricing(state, ownProps.id),
+	host: StateUtils.getHost(state),
 });
 
 const mapDispatchToProps = dispatch => ({
@@ -510,9 +536,12 @@ const mapDispatchToProps = dispatch => ({
 });
 
 const variantWrapperSection = withRouter(
-	connect(
-		mapStateToProps,
-		mapDispatchToProps,
-	)(variantWrapper),
+	withCookies(
+		connect(
+			mapStateToProps,
+			mapDispatchToProps,
+		)(variantWrapper),
+	),
 );
+
 export default variantWrapperSection;

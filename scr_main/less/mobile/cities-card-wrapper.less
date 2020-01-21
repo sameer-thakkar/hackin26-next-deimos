@@ -1,0 +1,53 @@
+@import './common.less';
+@import '../common/city.less';
+
+.cities-card-wrapper {
+	white-space: nowrap;
+	overflow: auto;
+	-webkit-overflow-scrolling: touch;
+	padding: 0 1.4em 6.5em;
+	.category-card-link-wrapper {
+		display: inline-block !important;
+		margin: 0 0.6em;
+		vertical-align: top;
+		.city-card-wrapper {
+			padding: 0;
+			min-width: 0;
+			height: auto;
+			.city-card {
+				padding: 0;
+				height: auto;
+				text-align: center;
+				width: 8.6em;
+				.city-image {
+					position: static;
+					height: 6em;
+					width: 6em;
+					border-radius: 50%;
+					display: inline-block;
+				}
+				.city-content-wrapper {
+					margin: 0;
+					box-shadow: none;
+					height: auto;
+					padding: 0;
+					.city-title {
+						margin-top: 1em;
+						span {
+							font-size: 1.4em;
+							font-weight: 300;
+							text-transform: capitalize;
+							overflow: hidden;
+							text-overflow: ellipsis;
+							display: block;
+							font-family: @font-family;
+						}
+					}
+					.city-tag-line {
+						display: none;
+					}
+				}
+			}
+		}
+	}
+}

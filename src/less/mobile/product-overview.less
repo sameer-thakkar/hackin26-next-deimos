@@ -25,34 +25,42 @@
 
 			.product-rating-wrapper {
 				margin-top: 0.5em;
+
 				.product-review {
 					color: @core-blue;
 				}
 			}
 		}
+
 		.product-price-wrapper {
 			text-align: right;
 			display: table-cell;
 			vertical-align: top;
 			padding-left: 2.4em;
+
 			div {
 				display: block;
 			}
+
 			span {
 				white-space: nowrap;
 			}
+
 			.original-price-text {
 				margin-top: 0.3em;
 				opacity: 0.7;
+
 				span:first-child {
 					font-size: 1.2em;
 					font-weight: 400;
 				}
 			}
+
 			.final-price-currency {
 				font-size: 0.6em;
 				font-weight: 400;
 			}
+
 			.final-price-text {
 				font-weight: 600;
 				margin-top: 1px;
@@ -63,6 +71,7 @@
 					color: #121212;
 				}
 			}
+
 			.discount-percentage {
 				float: right;
 				border-radius: 2px;
@@ -73,6 +82,7 @@
 				);
 				margin-top: 0.7em;
 				text-align: center;
+
 				span {
 					color: #fff;
 					padding: 0em 0.8em;
@@ -82,19 +92,64 @@
 				}
 			}
 		}
+
+		&.columnize {
+			display: flex;
+			flex-direction: column;
+
+			.name-rating-wrapper {
+				margin-right: 0;
+			}
+
+			.product-price-wrapper {
+				text-align: left;
+				padding-left: 0;
+				display: grid;
+				grid-template-areas: 'original-price original-price' 'final-price discount';
+				grid-template-columns: auto 1fr;
+				grid-column-gap: 1em;
+				margin-top: 1em;
+
+				.original-price-text {
+					grid-area: original-price;
+				}
+
+				.final-price-text {
+					grid-area: final-price;
+				}
+
+				.discount-percentage {
+					grid-area: discount;
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					margin-top: 0.5em;
+					width: fit-content;
+					height: fit-content;
+
+					span {
+						padding: 0.35em 0.8em;
+						line-height: 1;
+					}
+				}
+			}
+		}
 	}
+
 	.cvr-boosters {
 		font-family: @font-family;
 		font-size: 1.4em;
 		margin: 0.7em 0 0.3em 0;
 		display: flex;
 		align-items: center;
+
 		svg {
 			width: 1.6rem;
 			height: 1.6rem;
 			margin-right: 1rem;
 		}
 	}
+
 	.people-watching {
 		color: @core-red;
 		font-weight: 500;

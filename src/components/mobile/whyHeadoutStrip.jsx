@@ -3,23 +3,20 @@ import PropTypes from 'prop-types';
 import EmbedSvg from 'Components/core/common/embedSVG';
 import { strings } from 'Constants/strings';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
+import TrustSvg from '../../../static/svg/trust';
 
-class WhyHeadoutStrip extends React.Component {
+class WhyHeadoutStrip extends React.PureComponent {
 	static propTypes = {
 		footerMode: PropTypes.bool,
 		host: PropTypes.string.isRequired,
 	};
 
-	constructor(props) {
-		super(props);
-		this.bookingFlowSvgs = require('Static/svg/trust.svg');
-	}
 	getWhyBlock(svg, title, description) {
 		return (
 			<div className='why-block'>
 				<EmbedSvg
 					className='block-svg'
-					path={this.bookingFlowSvgs}
+					path={TrustSvg}
 					symbolID={svg}
 				/>
 				<span className='block-title'>{title}</span>
@@ -29,13 +26,13 @@ class WhyHeadoutStrip extends React.Component {
 	}
 	render() {
 		const { host } = this.props;
-		const feefoStarsSvg = (
-			<div>
-				{'4.4/5  '}
+		const trustpilotStarsSvg = (
+			<div className='trustpilot-stars'>
+				<span className='trustpilot-stars-text'>{'4.4/5'}</span>
 				<EmbedSvg
 					className='block-svg'
-					path={this.bookingFlowSvgs}
-					symbolID='feefo-stars'
+					path={TrustSvg}
+					symbolID='trustpilot-stars'
 				/>
 			</div>
 		);
@@ -53,8 +50,8 @@ class WhyHeadoutStrip extends React.Component {
 						strings.GWHS_ITEMS_MOBILE[0].description,
 					)}
 					{this.getWhyBlock(
-						'feefo-logo',
-						feefoStarsSvg,
+						'trustpilot-logo',
+						trustpilotStarsSvg,
 						strings.GWHS_ITEMS_MOBILE[1].description,
 					)}
 					{this.getWhyBlock(

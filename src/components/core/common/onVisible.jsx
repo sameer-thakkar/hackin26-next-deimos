@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import EnvUtils from 'Utils/envUtils';
 import addPassiveEventListener from 'Utils/addPassiveEventListener';
 import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
-const window = {};
 
 const isIntersectionSupported =
 	!EnvUtils.isServer() &&

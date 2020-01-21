@@ -9,8 +9,6 @@ import { validateBookingData } from 'Utils/validationUtils';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
 import PageLoader from 'Components/core/common/pageLoader';
 import { notify } from 'Utils/notify';
-import ProductUtils from 'Utils/productUtils';
-import Analytics from 'Utils/analytics';
 import { strings } from 'Constants/strings';
 /* Constants */
 import {
@@ -28,6 +26,8 @@ import BookingPaymentDetails from './bookingPaymentDetails';
 import Button from 'Components/core/common/button';
 /* Utils */
 import WhyHeadoutStrip from './whyHeadoutStrip';
+import BookingUtils from 'Utils/bookingUtils';
+import { browserHistory } from 'react-router';
 
 if (!EnvUtils.isServer()) {
 	require('Less/mobile/product-main-checkout.less');
@@ -73,7 +73,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 	componentDidMount() {
 		super.componentDidMount();
 		const {
-			product,
 			booking,
 			pricing,
 			user,
@@ -86,10 +85,16 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		if (!user) {
 			fetchUserDetails({ cookies });
 		}
-		Analytics.trackAddToCardForFBPixel(
-			ProductUtils.getProductPropertiesForAnalytics(product),
-		);
 		window.addEventListener('resize', this.handleResize);
+
+		const paxSelections = BookingUtils.getPeopleSelections(booking);
+
+		if (
+			BookingUtils.isBroadwayShow(id) &&
+			paxSelections[0].number % 2 === 1
+		) {
+			browserHistory.replace(`/book/${id}`);
+		}
 	}
 
 	componentDidUpdate(prevProps, prevState) {
@@ -204,7 +209,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 	getButtonAction = () => ({
 		callToAction: this.state.isBookingDetailsError
 			? strings.CP_ADD_DETAILS
-			: strings.CP_CONFIRM_BOOKING,
+			: strings.CPCB_CONFIRM_N_PAY,
 		onClickCallback: this.onClickBook,
 	});
 
@@ -261,6 +266,9 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 								this.onPaymentMethodSelected
 							}
 							profileType={profileType}
+							host={host}
+							checkboxState={this.state.userSubscribed}
+							onCheckboxToggle={this.onCheckboxToggle}
 						/>
 					) : (
 						<p id='payment-details-title' />

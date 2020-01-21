@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Link from 'next/link';
+import { Link } from 'react-router';
 import CategoryUtils from 'Utils/categoryUtils';
 import HeaderCategories from 'Containers/desktop/headerCategories';
 import CategoryImage from './categoryImage';
@@ -13,7 +13,7 @@ class BrowseByCategories extends React.Component {
 			superCategoryId: '-1',
 			showFullMenu: false,
 		};
-		const tourListPageSVG = require('Static/svg/tour-list-page.svg');
+		const tourListPageSVG = require('../../../static/svg/tour-list-page.svg');
 		this.downArrowSvg = (
 			<EmbedSvg
 				path={tourListPageSVG}
@@ -48,29 +48,22 @@ class BrowseByCategories extends React.Component {
 		return (
 			<div className='left-navigation'>
 				{superCategories.map((d, i) => {
-					const category = d.toJS();
-					const { id, childrenIds, displayName } = category;
+					const { id, childrenIds, displayName } = d;
 					return (
-						<div className={`left-nav-anchor ${
-							superCategoryId === id ? 'active' : ''
-						}`} >
-							<Link
-								href={CategoryUtils.getCategoryUrl({
-									category: d,
-									paramLang,
-								})}
-								key={i}
-								className={`left-nav-anchor ${
-									superCategoryId === id ? 'active' : ''
-								}`}
-								onMouseEnter={() => this.setSuperCategoryId(id)}
-							>
-								<div>
-									<span>{displayName}</span>
-									{childrenIds.size > 0 ? this.downArrowSvg : null}
-								</div>
-							</Link>
-						</div>
+						<Link
+							to={CategoryUtils.getCategoryUrl({
+								category: d,
+								paramLang,
+							})}
+							key={i}
+							className={`left-nav-anchor ${
+								superCategoryId === id ? 'active' : ''
+							}`}
+							onMouseEnter={() => this.setSuperCategoryId(id)}
+						>
+							<span>{displayName}</span>
+							{childrenIds.size > 0 ? this.downArrowSvg : null}
+						</Link>
 					);
 				})}
 			</div>

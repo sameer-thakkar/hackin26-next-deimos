@@ -68,7 +68,7 @@ class SearchCardGridElements extends React.Component {
 		}
 	};
 
-	downArrowSvg = require('Static/svg/product.svg');
+	downArrowSvg = require('../../../static/svg/product.svg');
 
 	render() {
 		const searchCards = this.getProcessedCards();

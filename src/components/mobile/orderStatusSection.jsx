@@ -7,7 +7,7 @@ import { strings } from 'Constants/strings';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 
 const OrderStatusSection = ({ orderStatusText, className }) => {
-	const confirmationPageSvg = require('Static/svg/order-status-section.svg');
+	const confirmationPageSvg = require('../../../static/svg/order-status-section.svg');
 	let statusText;
 	let statusSectionClass;
 	let processSectionClass;

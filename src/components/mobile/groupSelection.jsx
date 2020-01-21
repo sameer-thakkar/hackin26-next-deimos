@@ -11,6 +11,7 @@ export default class GroupSelection extends GroupSelectionBase {
 			groupSize,
 			minNumber,
 			maxNumber,
+			onGroupSizeChange,
 		} = this.props;
 		const originalPriceMap = this.getOriginalPriceMap();
 		const groupSizeAndPrices = finalProfileGroups
@@ -30,7 +31,7 @@ export default class GroupSelection extends GroupSelectionBase {
 				selectedSize={groupSize}
 				minNumber={minNumber}
 				maxNumber={maxNumber}
-				onSelectionChange={this.handleSelectionChange}
+				onGroupSizeChange={onGroupSizeChange}
 			/>
 		);
 	}

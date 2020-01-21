@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import EmbedSvg from 'Components/core/common/embedSVG';
 
 const PushNotificationPermission = ({ onClick }) => {
-	const productSvg = require('Static/svg/product.svg');
+	const productSvg = require('../../../static/svg/product.svg');
 	return (
 		<div className='push-notification-wrapper'>
 			<div className='push-notification-container'>

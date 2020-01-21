@@ -65,21 +65,18 @@ const getSearchResultCount = searchResults => {
 		.reduce((count, list) => count + list.length, 0);
 };
 
-const trackSearch = (query, searchResults) => {
+const getTop10Products = searchResults => {
 	if (!searchResults) {
-		return;
+		return [];
 	}
-	const { products } = searchResults;
-	const topProductIdsArray = products
-		.get('hits')
-		.filter(x => x.isHidden !== true)
-		.take(10)
-		.map(product => product.get('id'))
-		.toArray();
-	Analytics.trackSearch({
-		search_string: query,
-		product_ids: topProductIdsArray,
-	});
+	let top10ProductIds;
+	const cityBasedExperiencesIds = searchResults.cityBasedExperiences;
+	const worldWideExperiencesIds = searchResults.worldWideExperiences;
+	top10ProductIds = cityBasedExperiencesIds.concat(worldWideExperiencesIds);
+	if (top10ProductIds.length > 10) {
+		top10ProductIds = top10ProductIds.splice(0, 10);
+	}
+	return top10ProductIds;
 };
 
 const sendAnalyticsSearchEvents = (
@@ -94,11 +91,13 @@ const sendAnalyticsSearchEvents = (
 		worldWideCollections: getCategoryIds(worldWideSearchResults),
 	};
 	const searchResultCount = getSearchResultCount(searchResults);
+	const top10Products = getTop10Products(searchResults);
 	Analytics.trackEvent({
 		eventName: SEARCH_EVENT.SEARCH_RESULTS_VIEWED,
 		searchTerm: query,
 		searchResults,
 		searchResultCount,
+		top10Products,
 	});
 };
 
@@ -124,11 +123,21 @@ const haveSearchResultsLoaded = ({
 	worldWideSearchResults,
 	isFetchingCityBasedResults,
 	isFetchingWorldWideResults,
-}) =>
-	!isFetchingCityBasedResults &&
-	!isFetchingWorldWideResults &&
-	hasSearchResults(cityBasedSearchResults) &&
-	hasSearchResults(worldWideSearchResults);
+	cityCode,
+}) => {
+	if (!cityCode) {
+		return (
+			!isFetchingWorldWideResults &&
+			hasSearchResults(worldWideSearchResults)
+		);
+	}
+	return (
+		!isFetchingCityBasedResults &&
+		!isFetchingWorldWideResults &&
+		hasSearchResults(cityBasedSearchResults) &&
+		hasSearchResults(worldWideSearchResults)
+	);
+};
 
 const mapStateToProps = (state, ownProps) => {
 	const queryParams = ownProps.location.query;
@@ -306,7 +315,6 @@ export {
 	isNoIndex,
 	backClick,
 	getTotalUnavailableResults,
-	trackSearch,
 	sendAnalyticsSearchEvents,
 	sendSearchPageViewEvent,
 	hasAvailableSearchResults,

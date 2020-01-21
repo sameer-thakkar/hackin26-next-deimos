@@ -18,8 +18,8 @@ class OrderCardComponent extends React.Component {
 
 	constructor(props, context) {
 		super(props, context);
-		this.bookingPageSvg = require('Static/svg/mobile/booking-page.svg');
-		this.orderStatusSvg = require('Static/svg/order-status-section.svg');
+		this.bookingPageSvg = require('../../../static/svg/mobile/booking-page.svg');
+		this.orderStatusSvg = require('../../../static/svg/order-status-section.svg');
 	}
 
 	onClickOpen = () => {

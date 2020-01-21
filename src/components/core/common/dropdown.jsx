@@ -27,7 +27,7 @@ class Dropdown extends React.PureComponent {
 
 	constructor(props) {
 		super(props);
-		this.tourListPageSVG = require('Static/svg/tour-list-page.svg');
+		this.tourListPageSVG = require('../../../../static/svg/tour-list-page.svg');
 	}
 
 	handleClickOutside() {

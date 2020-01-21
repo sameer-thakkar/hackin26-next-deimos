@@ -1,0 +1,84 @@
+@import 'common';
+
+.product-overview-wrapper-v2 {
+	.product-description-wrapper {
+		display: table;
+		width: 100%;
+
+		.name-rating-wrapper {
+			display: table-cell;
+			margin-right: 1em;
+			width: 100%;
+
+			.product-name-wrapper {
+				font-weight: 900;
+				display: table-cell;
+				vertical-align: middle;
+
+				.product-name {
+					margin: 0;
+					line-height: 1.3em;
+					font-size: 1.8em;
+				}
+			}
+
+			.product-rating-wrapper {
+				margin-top: 0.5em;
+				.product-review {
+					color: @core-blue;
+				}
+			}
+		}
+		.product-price-wrapper {
+			text-align: right;
+			display: table-cell;
+			vertical-align: top;
+			padding-left: 2.4em;
+			div {
+				display: block;
+			}
+			span {
+				white-space: nowrap;
+			}
+			.original-price-text {
+				margin-top: 0.3em;
+				opacity: 0.7;
+				span:first-child {
+					font-size: 1.2em;
+					font-weight: 400;
+				}
+			}
+			.final-price-currency {
+				font-size: 0.6em;
+				font-weight: 400;
+			}
+			.final-price-text {
+				font-weight: 600;
+				margin-top: 1px;
+				font-family: @font-family-bold;
+
+				span {
+					font-size: 2.2em;
+				}
+			}
+			.discount-percentage {
+				float: right;
+				border-radius: 2px;
+				background-image: linear-gradient(
+					to bottom right,
+					rgb(92, 219, 253),
+					rgb(79, 195, 247)
+				);
+				margin-top: 0.7em;
+				text-align: center;
+				span {
+					color: #fff;
+					padding: 0em 0.8em;
+					line-height: 1.85em;
+					font-weight: 500;
+					font-size: 1.2em;
+				}
+			}
+		}
+	}
+}

@@ -5,7 +5,7 @@ import LSpan from '../core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 const SeatsInfo = ({ seats }) => {
-	const tourListPageSVG = require('Static/svg/product.svg');
+	const tourListPageSVG = require('../../../static/svg/product.svg');
 	return (
 		<div className='seats-info'>
 			<div className='seat-details-header sub-header'>

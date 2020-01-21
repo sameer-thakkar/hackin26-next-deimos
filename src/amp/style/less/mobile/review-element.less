@@ -1,0 +1,70 @@
+@import '../common/variables.less';
+@import '../common/genericality.less';
+
+.review-element {
+	position: relative;
+	padding: 2em 0 1em 0;
+
+	background-image: linear-gradient(
+		to right,
+		@gray-ba 10%,
+		rgba(255, 255, 255, 0) 0%
+	);
+	background-position: top;
+	background-size: 5px 1px;
+	background-repeat: repeat-x;
+
+	.review-element-center {
+		padding-top: 0.4em;
+
+		.reviewer-name {
+			font-weight: 500;
+			font-family: @font-family-bold;
+		}
+	}
+
+	.rating-container {
+		margin-top: 0.5em;
+	}
+
+	.review-element-top {
+		display: flex;
+		flex-direction: row;
+		margin-bottom: 1.6em;
+
+		.review-element-left {
+			display: inline-block;
+			width: 6em;
+
+			.reviewer-image {
+				width: 4.5em;
+				height: 4.5em;
+				border-radius: 50%;
+			}
+		}
+
+		.review-element-right {
+			margin-left: auto;
+
+			.review-time {
+				color: @gray;
+				font-size: @font-size-s1;
+				margin: 0.3em 0 1em 0;
+				display: block;
+			}
+		}
+	}
+
+	.review-element-bottom {
+		width: 100%;
+
+		.review-title {
+			color: @cyan;
+			font-weight: 400;
+		}
+
+		.review-content {
+			margin: 0.6em 0em;
+		}
+	}
+}

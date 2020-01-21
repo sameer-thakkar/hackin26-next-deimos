@@ -18,7 +18,7 @@ export default class BookingFlowHeader extends React.PureComponent {
 
 	constructor(props) {
 		super(props);
-		this.chatSvg = require('Static/svg/chat.svg');
+		this.chatSvg = require('../../../static/svg/chat.svg');
 	}
 
 	onDateClick = () => {
@@ -76,8 +76,6 @@ export default class BookingFlowHeader extends React.PureComponent {
 				break;
 			case BOOKING_FLOW_STAGE.SEATMAP_CHECKOUT:
 			case BOOKING_FLOW_STAGE.SVG_CHECKOUT:
-			case BOOKING_FLOW_STAGE.SEATMAP_PAYMENT:
-			case BOOKING_FLOW_STAGE.SVG_PAYMENT:
 				date = DateUtils.format(date, 'dd mmm', timeZone);
 				time = DateUtils.formatTime(time);
 				details = 'Details';

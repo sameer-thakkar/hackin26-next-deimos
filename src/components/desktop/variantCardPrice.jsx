@@ -1,8 +1,7 @@
-/* Node modules */
 import React from 'react';
 import PropTypes from 'prop-types';
-/* Utilities */
 import PricingUtils from 'Utils/pricingUtils';
+import Gen from 'Utils/gen';
 
 const VariantCardPrice = ({ inventory, priceProfileMap, currency }) => {
 	const {
@@ -11,16 +10,14 @@ const VariantCardPrice = ({ inventory, priceProfileMap, currency }) => {
 		discount,
 		discountInPercent,
 	} = PricingUtils.getPriceTag(inventory, priceProfileMap, currency);
-	const { localSymbol } = currency;
 	return (
 		<div className='variant-card-price-wrapper'>
 			<span className='final-price'>
-				{localSymbol}
-				{price}
+				{Gen.formatPrice(price, currency)}
 			</span>
 			{originalPrice > price ? (
 				<span className='original-price'>
-					{`${localSymbol}${originalPrice}`}
+					{Gen.formatPrice(originalPrice, currency)}
 				</span>
 			) : null}
 			{discount && discount >= 3 ? (

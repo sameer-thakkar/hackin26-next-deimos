@@ -341,7 +341,7 @@ class HorizontalDateList extends React.PureComponent {
 		});
 	};
 
-	moreDatesSVG = require('Static/svg/mobile/booking-page.svg');
+	moreDatesSVG = require('../../../static/svg/mobile/booking-page.svg');
 
 	render() {
 		const { pricing } = this.props;

@@ -41,7 +41,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 	constructor(props) {
 		super(props);
 		this.selfRef = React.createRef();
-		this.arrowSvg = require('Static/svg/feed-page.svg');
+		this.arrowSvg = require('../../../static/svg/feed-page.svg');
 	}
 
 	componentDidMount() {
@@ -127,7 +127,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		let priceAsString = '';
 		if (priceTag) {
 			const { price, currency } = priceTag;
-			priceAsString = Gen.formatPrice(price, currency);
+			priceAsString = Gen.formatPrice(price, currency, true);
 		}
 		return (
 			<DateBig

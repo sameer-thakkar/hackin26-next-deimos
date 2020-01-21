@@ -28,7 +28,7 @@ class SideBarAlert extends React.Component {
 			hasShake: false,
 			transitioning: false,
 		};
-		this.alertSvg = require('Static/svg/alert.svg');
+		this.alertSvg = require('../../../static/svg/alert.svg');
 	}
 
 	onEmailInputChange = e => {

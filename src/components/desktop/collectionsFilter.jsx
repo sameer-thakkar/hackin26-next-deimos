@@ -11,7 +11,7 @@ class CollectionsFilter extends React.PureComponent {
 		this.state = {
 			parentBreadCrumbs: new List(),
 		};
-		this.tourListPageSVG = require('Static/svg/tour-list-page.svg');
+		this.tourListPageSVG = require('../../../static/svg/tour-list-page.svg');
 	}
 
 	componentDidMount() {
@@ -82,7 +82,7 @@ class CollectionsFilter extends React.PureComponent {
 		// NOTE: there can be a diff. path to current category, highlight the one we identified
 		const selectedCategory =
 			id === currentCategoryId && level === parentBreadCrumbs.size;
-		const className = `category-link-text block ${
+		const className = `category-link-text ${
 			selectedCategory ? 'highlighted' : ''
 		} ${showChildren ? 'show-children' : ''}`;
 		const { lang } = params;

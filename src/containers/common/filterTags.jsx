@@ -157,7 +157,7 @@ class FilterTagsElements extends React.PureComponent {
 
 	tags = this.getTags(this.props.location);
 
-	tourListPageSVG = require('Static/svg/product.svg');
+	tourListPageSVG = require('../../../static/svg/product.svg');
 
 	render() {
 		const tagsList = this.getFilterTags();

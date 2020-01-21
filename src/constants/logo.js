@@ -2,7 +2,13 @@ export const defaultLogo = 'www-desktop-8743256.png';
 
 export const defaultIcon = 'www-mobile-2016478.png';
 
+export const domainsWithDefaultLogo = ['book.tickets-london.co.uk'];
+
 export const getLogo = ({ host }) => {
+	if (domainsWithDefaultLogo.includes(host)) {
+		return defaultLogo;
+	}
+
 	switch (host) {
 		case 'book.versailles-palace-tickets.com':
 			return 'versailles-powered-logo.png';
@@ -126,6 +132,8 @@ export const getLogo = ({ host }) => {
 		case 'rome-city-pass.com':
 		case 'book.rome-city-pass.com':
 			return 'rome-pass.png';
+		case 'book.tickets-rome.com':
+			return 'tickets-rome-logo.png';
 		case 'margotickets.localhost.com':
 		case 'margotickets.headout.com':
 			return 'margo.png';
@@ -147,6 +155,18 @@ export const getLogo = ({ host }) => {
 		case 'barcelonapass.headout.com':
 		case 'barcelonapass.localhost.com':
 			return 'barcelonapass.png';
+		case 'grand-canyon-helicopters.com':
+		case 'book.grand-canyon-helicopters.com':
+			return 'Grand-Canyon-Helicopters-Header.png';
+		case 'sevilletickets.com':
+		case 'book.sevilletickets.com':
+			return 'seville-logo.png';
+		case 'paris-tickets.org':
+		case 'book.paris-tickets.org':
+			return 'paris-tickets-logo.svg';
+		case 'tickets-naples.com':
+		case 'book.tickets-naples.com':
+			return 'naples-tickets-logo.png';
 		default:
 			return defaultLogo;
 	}
@@ -227,6 +247,8 @@ export const getIcon = ({ host }) => {
 		case 'budapest-cruises.com':
 		case 'book.budapest-cruises.com':
 			return 'Budapest-m.png';
+		case 'book.tickets-rome.com':
+			return 'tickets-rome.png';
 		case 'canal-cruise-amsterdam.com':
 		case 'book.canal-cruise-amsterdam.com':
 			return 'Canal%20Amsterdam-m.png';
@@ -254,6 +276,18 @@ export const getIcon = ({ host }) => {
 			return 'lny-m.png';
 		case 'book.tickets.co.uk':
 			return 'ticketsUK-cropped.png';
+		case 'grand-canyon-helicopters.com':
+		case 'book.grand-canyon-helicopters.com':
+			return 'Grand-Canyon-Helicopters-Favicon.png';
+		case 'sevilletickets.com':
+		case 'book.sevilletickets.com':
+			return 'seville-logo-favicon.png';
+		case 'paris-tickets.org':
+		case 'book.paris-tickets.org':
+			return 'paris-tickets-favicon.png';
+		case 'tickets-naples.com':
+		case 'book.tickets-naples.com':
+			return 'naples-tickets-favicon.png';
 		default:
 			return null;
 	}

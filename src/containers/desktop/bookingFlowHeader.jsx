@@ -65,7 +65,7 @@ class BookingFlowHeaderElements extends React.PureComponent {
 			);
 		});
 
-	headerSVG = require('Static/svg/product-page.svg');
+	headerSVG = require('../../../static/svg/product-page.svg');
 
 	render() {
 		const { currentCity, showBreadCrumbs } = this.props;

@@ -24,10 +24,10 @@ class BookingFlowHeaderElem extends React.PureComponent {
 	getProductImage() {
 		const { product } = this.props;
 		const imageUrl = ProductUtils.getPrimaryImageUrl(product);
-		return ImageUtils.getImgixImageUrlFixed(imageUrl, 1200, 400);
+		return ImageUtils.getImgixImageUrlFixed(imageUrl, 400, 300, 30);
 	}
 
-	bookingPageSvg = require('Static/svg/booking-page.svg');
+	bookingPageSvg = require('../../../static/svg/booking-page.svg');
 
 	render() {
 		const { product } = this.props;

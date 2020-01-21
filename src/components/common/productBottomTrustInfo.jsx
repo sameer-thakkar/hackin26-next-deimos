@@ -9,7 +9,7 @@ import { strings } from 'Constants/strings';
 class ProductBottomTrustInfo extends React.Component {
 	constructor(props) {
 		super(props);
-		this.svg = require('Static/svg/trust.svg');
+		this.svg = require('../../../static/svg/trust.svg');
 	}
 
 	shouldComponentUpdate() {

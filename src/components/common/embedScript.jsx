@@ -5,6 +5,7 @@ const EmbedScript = ({
 	scriptAsync,
 	type,
 	isServer,
+	callback,
 }) => {
 	if (!isServer) {
 		const script = document.createElement('script');
@@ -21,6 +22,7 @@ const EmbedScript = ({
 		}
 		script.async = !(scriptAsync === false);
 		document.body.appendChild(script);
+		if (typeof callback !== 'undefined') callback();
 		return script;
 	}
 	const typeText = type ? `type="${type}"` : '';

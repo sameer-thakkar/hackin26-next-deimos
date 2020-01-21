@@ -1,0 +1,34 @@
+@import '../common/variables.less';
+
+.faq-container {
+	display: block;
+
+	.label-container {
+		width: 2em;
+		font-weight: bold;
+	}
+
+	.question-container {
+		display: flex;
+		flex-direction: row;
+
+		.question {
+			flex: 1;
+			font-weight: bold;
+		}
+	}
+
+	.answer-container {
+		display: flex;
+		flex-direction: row;
+
+		.answer {
+			color: @gray;
+		}
+	}
+
+	hr {
+		margin-right: 2em;
+		color: @gray-lighter;
+	}
+}

@@ -1,5 +1,5 @@
 import StringUtils from 'Utils/stringUtils';
-import { DEVICE_TYPE, MOBILE_SITE } from 'Constants/constants';
+import { DEVICE_TYPE, MOBILE_SITE, APP_DEEP_LINKS } from 'Constants/constants';
 import KeyUtils from 'Utils/keyUtils';
 import { getFaviconUrl } from 'Constants/logo';
 import UrlUtils from 'Utils/urlUtils';
@@ -8,8 +8,11 @@ import {
 	initializeGTM,
 	initializeNoScriptGTM,
 } from 'Server/initializeTrackingScripts';
+import fontStyle from '../../client/fontsStyle';
 
 const assetsLoc = require('../../../build/config/assets.json');
+const commonBundleLoc = require('../../../build/config/commonChunkAssets.json');
+const { isDev } = require('../../../config/util');
 
 /* eslint-disable max-len */
 class Template {
@@ -19,27 +22,46 @@ class Template {
 			<html class='${MOBILE_SITE}'>
 				<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# product: http://ogp.me/ns/product#">
 					<meta charset='UTF-8' />
-					<!-- Anti-flicker snippet (recommended)  -->
-					<style>.async-hide { opacity: 0 !important} </style>
-					<script>(function(a,s,y,n,c,h,i,d,e){s.className+=' '+y;h.start=1*new Date;
-					h.end=i=function(){s.className=s.className.replace(RegExp(' ?'+y),'')};
-					(a[n]=a[n]||[]).hide=h;setTimeout(function(){i();h.end=null},c);h.timeout=c;
-					})(window,document.documentElement,'async-hide','dataLayer',2000,
-					{'${KeyUtils.getGTMKey(DEVICE_TYPE.MOBILE)}':true});</script>
-					${isBot ? '' : `<script async src="${assetsLoc.Runtime.js}"></script>`}
-					${isBot ? '' : `<script async src='${assetsLoc.React.js}'></script>`}
-					${isBot ? '' : `<script async src='${assetsLoc.Vendor.js}'></script>`}
-					${isBot ? '' : `<script async src='${assetsLoc.Immutable.js}'></script>`}
-					${isBot ? '' : `<script async src='${assetsLoc.Moment.js}'></script>`}
-					${isBot ? '' : `<script async src='${assetsLoc.Core.js}'></script>`}
-					<script src='https://apis.google.com/js/platform.js' async defer></script>
+					
+					<!-- ViewAction Tags -->
+					<link rel="alternate" href="${APP_DEEP_LINKS.ANDROID}" />
+					<link rel="alternate" href="${APP_DEEP_LINKS.IOS}" />
+
+					${isBot ? '' : `<script async src='${assetsLoc.Runtime.js}'></script>`}
+						${
+							!isBot && !isDev()
+								? `<script async src='${commonBundleLoc.CommonBundle.js}'></script>`
+								: ''
+						}
+
+						${isDev() ? `<script async src='${assetsLoc.React.js}'></script>` : ''}
+						${isDev() ? `<script async src='${assetsLoc.Vendor.js}'></script>` : ''}
+						${isDev() ? `<script async src='${assetsLoc.Immutable.js}'></script>` : ''}
+						${isDev() ? `<script async src='${assetsLoc.Moment.js}'></script>` : ''}
+						${isDev() ? `<script async src='${assetsLoc.Core.js}'></script>` : ''}
+											<link rel="preload" as="font" href="https://cdn-s3.headout.com/assets/fonts/avenir-roman.woff2" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" as="font" href="https://cdn-s3.headout.com/assets/fonts/avenir-black.woff2" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" as="font" href="https://cdn-s3.headout.com/assets/fonts/Graphik-Regular-Web.woff2" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" as="font" href="https://cdn-s3.headout.com/assets/fonts/Graphik-Medium-Web.woff2" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" as="font" href="https://cdn-s3.headout.com/assets/fonts/Graphik-Semibold-Web.woff" type="font/woff" crossorigin="anonymous">
+
+						${isBot ? '' : `<script defer src='${assetsLoc.Mobile.js}'></script>`}
 					${initializeGTM(KeyUtils.getGTMKey(DEVICE_TYPE.MOBILE))}
 					${externalGTMKey ? initializeGTM(externalGTMKey) : ''}
 					${initializeAmplitude(KeyUtils.getAmplitudeKey())}
-					<link rel="stylesheet" type="text/css" href='${assetsLoc.MobileStyle.css}'>
+
 					<link rel="preconnect dns-prefetch" href="//cdn-imgix.headout.com">
 					<link rel="preconnect dns-prefetch" href="//assets-web.headout.com">
 					<link rel="preconnect dns-prefetch" href="//cdn-s3.headout.com">
+											<link rel="preconnect dns-prefetch" href="//api.headout.com">
+
+
+																									<link rel="preload stylesheet" as="style" type="text/css" href='${
+																										assetsLoc
+																											.MobileStyle
+																											.css
+																									}'>
+
 					${
 						isWhitelabelHost && getFaviconUrl({ host })
 							? `<link rel="apple-touch-icon" type="image/png" href='${getFaviconUrl(
@@ -91,6 +113,7 @@ class Template {
 							: '<meta name="msapplication-config" content="/static/favicons/browserconfig.xml">'
 					}
 					<meta name='apple-mobile-web-app-title' content='Headout'>
+			
 					<meta name="viewport" content="initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,width=device-width,user-scalable=no">
 					<meta name="apple-mobile-web-app-capable" content="yes">
 					<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -116,7 +139,9 @@ class Template {
 							: `<meta property="fb:pages" content=${KeyUtils.getFBPageId()} />`
 					}
 					<meta name="theme-color" content="#ffffff">
+					${fontStyle}
 					<link rel="search" href="/opensearch.xml" type="application/opensearchdescription+xml" title="headout.com" />
+
 					${styles}
 			`.replace(/[\s]+/g, ' ');
 	};
@@ -156,6 +181,7 @@ class Template {
 							? '<meta name="robots" content="noindex" />'
 							: '<meta name="robots" content="index, follow" />'
 					}
+
 				</head>
 				<body>
 					${initializeNoScriptGTM(KeyUtils.getGTMKey(DEVICE_TYPE.MOBILE))}
@@ -166,7 +192,7 @@ class Template {
 	};
 
 	static renderStore = ({ preloadedState, isBot }) =>
-		`		${
+		`${
 			isBot
 				? ''
 				: `<script defer>window.__PRELOADED_STATE__ = ${JSON.stringify(
@@ -176,7 +202,7 @@ class Template {
 				<script defer>window.__RELEASE_VERSION__ = '${
 					process.env.RELEASE_VERSION
 				}';</script>
-				${isBot ? '' : `<script async defer src='${assetsLoc.Mobile.js}'></script>`}
+
 			</body>
 		</html>
 		`.replace(/[\s]+/g, ' ');

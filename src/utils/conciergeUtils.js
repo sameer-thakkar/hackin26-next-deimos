@@ -1,4 +1,8 @@
-import { CITY_CODES, COOKIE } from 'Constants/constants';
+import {
+	CITIES,
+	COOKIE,
+	NYC_CONCIERGE_SUPPORT_PHONE_NUMBER,
+} from 'Constants/constants';
 import BookingUtils from './bookingUtils';
 import DateUtils from './dateUtils';
 import PricingUtils from './pricingUtils';
@@ -31,7 +35,7 @@ export const shouldAllowBooking = (pricing, booking) => {
  */
 export const getPhoneNumber = city => {
 	const { cityCode, phoneNumber } = city;
-	if (cityCode === CITY_CODES.NEW_YORK) return '+1 347-474-6777';
+	if (cityCode === CITIES.NEW_YORK) return NYC_CONCIERGE_SUPPORT_PHONE_NUMBER;
 	return phoneNumber;
 };
 

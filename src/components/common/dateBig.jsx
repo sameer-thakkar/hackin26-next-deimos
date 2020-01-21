@@ -23,7 +23,7 @@ class DateBig extends React.PureComponent {
 		if (onClick) onClick();
 	};
 
-	getPriceDiv() {
+	getPriceDiv = () => {
 		const {
 			priceAsString,
 			cutPriceAsString,
@@ -31,11 +31,11 @@ class DateBig extends React.PureComponent {
 			localSymbol,
 			isMinPrice,
 		} = this.props;
-		const isLocalSymbol = !!(localSymbol && localSymbol.length === 1);
+		const hasLocalSymbol = !!(localSymbol && localSymbol.length === 1);
 		const cutPriceDiv = cutPriceAsString ? (
 			<div className='cut-price'>
 				<span>{`${
-					isLocalSymbol ? localSymbol : ''
+					hasLocalSymbol ? localSymbol : ''
 				}${cutPriceAsString}`}</span>
 			</div>
 		) : (
@@ -45,7 +45,7 @@ class DateBig extends React.PureComponent {
 			<div className='price-wrapper'>
 				<div className={`price ${isMinPrice ? 'min-price' : ''}`}>
 					<span>{`${
-						isLocalSymbol ? localSymbol : ''
+						hasLocalSymbol ? localSymbol : ''
 					}${priceAsString}`}</span>
 				</div>
 				{cutPriceDiv}
@@ -55,7 +55,7 @@ class DateBig extends React.PureComponent {
 				<span>Unavailable</span>
 			</div>
 		);
-	}
+	};
 
 	render() {
 		const {

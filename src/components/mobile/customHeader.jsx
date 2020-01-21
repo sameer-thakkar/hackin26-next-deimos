@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import EmbedSvg from 'Components/core/common/embedSVG';
 
 const CustomHeader = ({ onSVGClick, children, className, svgSymbolId }) => {
-	const productPageSvg = require('Static/svg/product.svg');
+	const productPageSvg = require('../../../static/svg/product.svg');
 	return (
 		<div
 			className={`custom-header-container ${

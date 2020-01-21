@@ -1,5 +1,5 @@
 export const INPUT_FIELD_IDS = {
-	USER_FIELD_FULL_NAME: 'user_field_full_name',
+	USER_FIELD_PMPCMN_FULL_NAME: 'user_field_PMPCMN_FULL_NAME',
 	USER_FIELD_EMAIL: 'user_field_email',
 	USER_FIELD_PHONE: 'user_field_phone',
 	PAYMENT_FIELD_CARD_NUMBER: 'payment_field_card_number',

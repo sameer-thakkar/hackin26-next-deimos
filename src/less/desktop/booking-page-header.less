@@ -2,6 +2,18 @@
 @import 'filter-time';
 @import '../core/desktop/layout';
 
+.main-logo-wrapper {
+	height: 24px;
+
+	img {
+		height: 100%;
+
+		&.whitewash {
+			filter: brightness(0) invert(1);
+		}
+	}
+}
+
 .booking-page-header {
 	width: 100%;
 	height: @booking-page-header-height;
@@ -37,18 +49,6 @@
 				display: flex;
 				justify-content: center;
 				flex-direction: column;
-
-				.main-logo-wrapper {
-					height: 2.5em;
-
-					img {
-						height: 100%;
-
-						&.whitewash {
-							filter: brightness(0) invert(1);
-						}
-					}
-				}
 			}
 
 			span {
@@ -82,6 +82,7 @@
 
 				.product-name {
 					color: white;
+					font-size: 2rem;
 				}
 			}
 

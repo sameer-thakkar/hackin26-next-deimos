@@ -1,0 +1,128 @@
+@import './common.less';
+@import './layout-variables';
+
+@import 'product-main-payment.less';
+@import 'person-number-picker.less';
+@import 'user-details.less';
+@import 'custom-fields.less';
+@import '../common/facebook-login-button.less';
+@import './promo-code.less';
+@import 'breakup-item.less';
+@import 'booking-summary.less';
+@import './trust-icons.less';
+@import './press.less';
+
+.product-checkout-wrapper {
+	background: @white;
+
+	.product-page-center {
+		.group-selection-wrapper,
+		.non-group-selection-wrapper {
+			padding: 0 @mobile-horizontal-padding;
+		}
+
+		.press-wrapper,
+		.trust-icons-wrapper {
+			padding: 1rem @mobile-horizontal-padding / 2;
+		}
+
+		.booking-summary-wrapper {
+			padding: 2em @mobile-horizontal-padding @mobile-vertical-padding;
+			border-bottom: 0.4em solid @off-white;
+		}
+	}
+
+	/****************************
+	** checkoutDetailsComponent
+	*****************************/
+
+	.checkout-details-wrapper {
+		.condensed-details-wrapper {
+			padding: 1.8em @mobile-horizontal-padding 1.4em
+				@mobile-horizontal-padding;
+			background: white;
+
+			.description-price-wrapper {
+				display: flex;
+
+				.description-wrapper {
+					flex: 1 1 auto;
+
+					.product-name {
+						font-weight: 400;
+
+						span {
+							font-weight: 500;
+							font-size: 1.6em;
+						}
+					}
+
+					.ticket-description,
+					.slot-description {
+						margin-top: 0.2em;
+						color: @gray;
+
+						span {
+							font-size: 1.2em;
+						}
+					}
+				}
+
+				.checkout-price {
+					flex: 0 0 auto;
+					font-size: 1.5em;
+					padding-left: 2em;
+					font-weight: 400;
+					color: @cyan;
+				}
+			}
+		}
+
+		.condensed-price-breakup-wrapper {
+			padding-top: 0.6em;
+			font-size: 0.9em;
+			color: @cyan;
+			display: flex;
+			justify-content: flex-end;
+			align-items: center;
+
+			span {
+				flex: 1 0 auto;
+			}
+
+			.down-arrow-svg {
+				height: 2em;
+				width: 2em;
+				fill: #545454;
+				padding: 0.5em;
+				transform: rotate(+180deg);
+				transition: transform 0.3s linear;
+
+				svg {
+					height: 100%;
+					width: 100%;
+				}
+			}
+		}
+
+		.price-breakup-wrapper {
+			font-size: 0.95em;
+			background: white;
+			max-height: 500px;
+			transition: max-height 0.3s linear;
+			overflow: hidden;
+		}
+
+		&.condensed {
+			.price-breakup-wrapper {
+				&.hidden {
+					max-height: 0;
+				}
+			}
+
+			.down-arrow-svg {
+				transform: rotate(0deg);
+			}
+		}
+	}
+}

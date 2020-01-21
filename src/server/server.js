@@ -2,6 +2,7 @@ import 'babel-polyfill';
 import path from 'path';
 import express from 'express';
 import PaperTrail from 'Server/paperTrail';
+// import expressStaticGzip from 'express-static-gzip';
 import session from 'express-session';
 import addRequestId from 'express-request-id';
 import RavenUtils from 'Utils/ravenUtils';
@@ -11,8 +12,14 @@ import respond from './respond';
 import ampRespond from '../amp/router/respond';
 import errorHandler from './errorHandler';
 import ServerUtils from './serverUtils';
-import { PAYMENT_FAILURE_MESSAGE } from 'Constants/constants';
 import { PORT, SESSION_MANAGER_SETTINGS } from './constants';
+import {
+	BOOKING_FLOW_STAGE,
+	PAYMENT_FAILURE_MESSAGE,
+	THREE_DS_MESSAGE,
+} from 'Constants/constants';
+import redirectToLandingPage from '../html/redirect3DS';
+import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 
 const stackdriverErrorReporter = require('@google-cloud/error-reporting').ErrorReporting(
 	{
@@ -52,6 +59,7 @@ app.use(addRequestId());
 app.use(cookieParser());
 app.use(cookiesMiddleware());
 app.use(initCookies());
+
 app.use(PaperTrail.logRequest());
 
 app.use(session(SESSION_MANAGER_SETTINGS));
@@ -61,6 +69,18 @@ app.use(
 	'/dist/client',
 	express.static(path.join(__dirname, '../../build/client')),
 );
+
+// app.use(
+// 	'/dist/client',
+// 	expressStaticGzip(path.join(__dirname, '../../build/client'), {
+// 		enableBrotli: true,
+// 		orderPreference: ['br', 'gz'],
+// 		setHeaders: (res, _path) => {
+// 			res.setHeader('Cache-Control', 'public, max-age=31536000');
+// 		},
+// 	}),
+// );
+
 app.use(
 	'/dist/svg',
 	express.static(path.join(__dirname, '../../build/svg'), { maxage: '365d' }),
@@ -114,8 +134,8 @@ app.get('/health-check', (req, res) => {
 // 	res.sendFile('src/html/vendor-eticket-redeem.html', {root: path.join(__dirname, '/../../')});
 // });
 
-app.get('/jetprivilege/form', (req, res) => {
-	res.sendFile('src/html/jet-privilege-redeem.html', {
+app.get('/intermiles/form', (req, res) => {
+	res.sendFile('src/html/intermiles-redeem.html', {
 		root: path.join(__dirname, '/../../'),
 	});
 });
@@ -123,8 +143,22 @@ app.get('/jetprivilege/form', (req, res) => {
 app.get('/3ds-verification/:piid/success', (req, res) => {
 	const { piid } = req.params;
 	const sessionId = req.query['cko-session-id'];
+	Raven.captureMessage(THREE_DS_MESSAGE.SUCCESS, {
+		extra: {
+			piid,
+			sessionId,
+		},
+	});
 	PaymentUtils.confirmPayment(piid, sessionId);
-	res.redirect(`/confirmation/${piid}`);
+	res.send(
+		redirectToLandingPage(
+			getBookingFlowUrl({
+				stage: BOOKING_FLOW_STAGE.CONFIRMATION,
+				key: piid,
+				trackConversion: true,
+			}),
+		),
+	);
 });
 
 app.get('/3ds-verification/:piid/failure', (req, res) => {
@@ -132,10 +166,19 @@ app.get('/3ds-verification/:piid/failure', (req, res) => {
 	const sessionId = req.query['cko-session-id'];
 	const tourGroupId = req.query.tgid;
 	PaymentUtils.confirmPayment(piid, sessionId);
-	res.redirect(
-		`/book/${tourGroupId}?sourcePiid=${piid}&errorMessage=${encodeURIComponent(
-			PAYMENT_FAILURE_MESSAGE,
-		)}`,
+	Raven.captureMessage(THREE_DS_MESSAGE.FAILURE, {
+		extra: {
+			piid,
+			sessionId,
+			tourGroupId,
+		},
+	});
+	res.send(
+		redirectToLandingPage(
+			`/book/${tourGroupId}?sourcePiid=${piid}&errorMessage=${encodeURIComponent(
+				PAYMENT_FAILURE_MESSAGE,
+			)}`,
+		),
 	);
 });
 

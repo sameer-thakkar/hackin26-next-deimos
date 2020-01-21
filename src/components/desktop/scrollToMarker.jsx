@@ -3,7 +3,7 @@ import EmbedSvg from '../core/common/embedSVG';
 import smoothScroll from 'Utils/scrollUtils';
 
 const ScrollToMarker = () => {
-	const productPageSvg = require('Static/svg/product.svg');
+	const productPageSvg = require('../../../static/svg/product.svg');
 	return (
 		<div
 			className='scroll-to-marker-wrapper'

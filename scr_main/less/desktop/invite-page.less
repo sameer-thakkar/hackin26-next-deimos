@@ -1,0 +1,259 @@
+@import './common';
+@import 'static-banner';
+@import 'city-card-circle';
+@import '../core/common/mixins';
+@import '../core/common/colors';
+
+.invite-wrapper {
+	@media (max-width: 1390px) {
+		.core-column-container {
+			padding: 0 1rem;
+		}
+	}
+
+	.description-wrapper {
+		overflow-x: visible;
+		padding: 8.8em 0;
+		color: @core-charcoal;
+		position: relative;
+		width: 100%;
+
+		.margin-adjust {
+			margin-bottom: 5.6em;
+		}
+
+		.description-header {
+			font-size: 3em;
+			margin-bottom: 6em;
+		}
+
+		ul {
+			list-style-type: none;
+
+			li.desc-list {
+				display: flex;
+				font-size: 1.7em;
+				margin-bottom: 2.3rem;
+
+				.list-text {
+					line-height: 3rem;
+					margin-left: 2rem;
+				}
+
+				&:last-child {
+					margin-bottom: 0;
+				}
+
+				.checkbox {
+					width: 3rem;
+					height: 3rem;
+				}
+
+				.special {
+					font-weight: 500;
+					color: @core-red;
+				}
+			}
+		}
+
+		.illustration-div {
+			width: 50%;
+			margin-top: 4rem;
+
+			.illustration {
+				margin-left: 4rem;
+				width: 35.4rem;
+				height: 17.8rem;
+			}
+		}
+
+		.mobile-screens-wrapper {
+			width: 50%;
+			position: absolute;
+			left: 50%;
+			top: -8rem;
+			bottom: -3rem;
+			display: flex;
+			overflow: hidden;
+			@media (min-width: 1900px) {
+				& {
+					left: 46%;
+				}
+			}
+
+			.mobile-left,
+			.mobile-right {
+				width: 44rem;
+				height: 68rem;
+				position: absolute;
+
+				.mobile-img {
+					width: 100%;
+					background: none;
+				}
+			}
+
+			.mobile-left {
+				top: 0;
+			}
+
+			.mobile-right {
+				left: 38rem;
+				bottom: 0rem;
+			}
+		}
+	}
+
+	.review-section-wrapper {
+		.reviews-wrapper {
+			margin: 6rem 0;
+			display: flex;
+			justify-content: space-around;
+
+			.review-card {
+				.-box-shadow(0px 5px 20px rgba(0, 0, 0, 0.1));
+
+				.review-card-right {
+					.review-content {
+						-webkit-line-clamp: initial;
+						overflow: visible;
+						text-overflow: initial;
+						height: auto;
+						max-height: none;
+					}
+
+					.review-read-more {
+						display: none;
+					}
+				}
+			}
+		}
+	}
+
+	.reasons-why-section-wrapper {
+		margin: 8rem auto;
+
+		.reasons-why-wrapper {
+			width: 110rem;
+			margin: 6rem auto;
+			display: flex;
+			justify-content: space-around;
+
+			.reasons-why-container {
+				text-align: center;
+				width: 25rem;
+
+				svg {
+					width: 8em;
+					height: 8em;
+				}
+
+				.reasons-why-title {
+					font-size: 1.8rem;
+					font-weight: 500;
+					color: @core-charcoal;
+					line-height: 2.5rem;
+					margin-bottom: 1rem;
+					margin-top: 2rem;
+				}
+
+				.reasons-why-text {
+					font-size: 1.4rem;
+					line-height: 1.29;
+					color: @core-charcoal;
+				}
+			}
+		}
+	}
+
+	.collections-section-wrapper {
+		margin-bottom: 6rem;
+
+		.square-categories-wrapper {
+			margin: 5rem auto;
+		}
+	}
+
+	.get-inspired-section-wrapper {
+		.products-wrapper {
+			display: flex;
+			justify-content: center;
+			margin: 3.6rem auto;
+		}
+	}
+
+	.city-card-circle-section-wrapper {
+		margin-bottom: 8rem;
+
+		.card-list-wrapper {
+			margin-top: 6rem;
+
+			.arrow-button-wrapper {
+				height: 18rem;
+				bottom: auto;
+			}
+		}
+	}
+
+	.invite-footer-wrapper {
+		display: flex;
+		padding: 4.8rem 0 3rem;
+		justify-content: space-between;
+		align-items: center;
+		border-bottom: solid #e7e7e7 1px;
+		border-top: solid #e7e7e7 1px;
+
+		.footer-text-container {
+			.footer-title span {
+				font-size: 2rem;
+				line-height: 1.3;
+			}
+
+			.footer-body span {
+				font-size: 1.8rem;
+				color: @core-charcoal;
+			}
+		}
+
+		.button-wrapper {
+			display: flex;
+
+			a {
+				text-decoration: none;
+			}
+
+			.login-wrapper {
+				.login-button {
+					border: none;
+				}
+			}
+
+			.download-app-button {
+				padding: 0 4rem;
+				height: 4.8rem;
+				margin: 0;
+
+				.download-svg {
+					margin-top: 0.3rem;
+
+					svg {
+						width: 1.4rem;
+						height: 1.34rem;
+					}
+				}
+
+				.bar-text {
+					font-size: 1.8rem;
+					padding: 0 0.6rem;
+					font-weight: 500;
+				}
+			}
+
+			.download-app-button {
+				display: flex;
+				justify-content: center;
+				align-items: center;
+			}
+		}
+	}
+}

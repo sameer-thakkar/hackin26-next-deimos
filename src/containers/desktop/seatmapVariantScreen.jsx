@@ -22,6 +22,10 @@ function propsGetterWrapper(WrappedComponent) {
 			onTimeChange: PropTypes.func.isRequired,
 			onSlotChange: PropTypes.func.isRequired,
 			onSeatMapChange: PropTypes.func.isRequired,
+			onFetchSelectedSeatsValidationDetails: PropTypes.func.isRequired,
+			onDeleteSeatFromSelectedSeatsValidationDetails:
+				PropTypes.func.isRequired,
+			selectedSeatsValidationDetails: PropTypes.object,
 			currentCity: PropTypes.object,
 			seatSVG: PropTypes.string,
 			seatMap: PropTypes.object,
@@ -62,7 +66,7 @@ function propsGetterWrapper(WrappedComponent) {
 			const nextUrl = getBookingFlowUrl({
 				productId: id,
 				lang,
-				stage: BOOKING_FLOW_STAGE.SEATMAP_CHECKOUT,
+				stage: BOOKING_FLOW_STAGE.CHECKOUT,
 				date: selectedDate,
 				time: selectedTime,
 			});
@@ -83,6 +87,15 @@ function propsGetterWrapper(WrappedComponent) {
 				seatSVG={this.props.seatSVG}
 				onStageChange={this.onVariantStageChange}
 				availableSeatsMap={this.props.seatMap}
+				onFetchSelectedSeatsValidationDetails={
+					this.props.onFetchSelectedSeatsValidationDetails
+				}
+				selectedSeatsValidationDetails={
+					this.props.selectedSeatsValidationDetails
+				}
+				onDeleteSeatFromSelectedSeatsValidationDetails={
+					this.props.onDeleteSeatFromSelectedSeatsValidationDetails
+				}
 			/>
 		);
 

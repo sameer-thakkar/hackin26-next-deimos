@@ -86,9 +86,9 @@ class WishlistModalElements extends React.PureComponent {
 		});
 	}
 
-	heartSvg = require('Static/svg/heart-icon.svg');
+	heartSvg = require('../../../static/svg/heart-icon.svg');
 
-	closeSvg = require('Static/svg/product-card.svg');
+	closeSvg = require('../../../static/svg/product-card.svg');
 
 	render() {
 		const {

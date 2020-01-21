@@ -4,7 +4,7 @@ import EmbedSvg from '../core/common/embedSVG';
 import LSpan from '../core/common/localizedTags/localizedSpan';
 
 const TourDescriptor = ({ icon, label, onClick }) => {
-	const productSvg = require('Static/svg/product.svg');
+	const productSvg = require('../../../static/svg/product.svg');
 	return (
 		<div className='descriptor' onClick={onClick}>
 			<div className='svg-image'>

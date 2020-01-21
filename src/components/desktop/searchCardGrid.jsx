@@ -66,7 +66,7 @@ class SearchCardGridElements extends React.PureComponent {
 		this.props.showMoreClickCallback();
 	};
 
-	downArrowSvg = require('Static/svg/product.svg');
+	downArrowSvg = require('../../../static/svg/product.svg');
 
 	render = () => {
 		const { showShowMore, className } = this.props;

@@ -8,7 +8,7 @@ class Carousel extends React.PureComponent {
 		this.state = {
 			activeIndex: props.defaultIndex,
 		};
-		this.productPageSvg = require('Static/svg/product-page.svg');
+		this.productPageSvg = require('../../../../static/svg/product-page.svg');
 	}
 
 	componentDidMount() {

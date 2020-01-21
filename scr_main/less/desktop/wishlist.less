@@ -1,0 +1,94 @@
+@import '../core/common/colors';
+@import '../core/common/mixins';
+
+.wishlist-wrapper {
+	padding-top: 6em;
+	.loader-container {
+		width: 10rem;
+		margin: 10rem auto;
+	}
+
+	.cta-button {
+		width: 12rem;
+		height: 4rem;
+		font-size: 1.5rem;
+		font-weight: 500;
+	}
+
+	.cta-share {
+		margin-left: 1.5rem;
+		background: @core-white;
+		color: @core-charcoal;
+		.core-box-shadow(0 2px 9px 0 rgba(0, 0, 0, 0.05));
+	}
+
+	.cta-create-textbox {
+		width: 20rem;
+
+		&:focus {
+			width: 30rem;
+		}
+	}
+
+	.share-button-icon-image {
+		height: 100%;
+		width: 3rem;
+		padding: 0.5rem;
+		vertical-align: middle;
+		.core-box-sizing();
+	}
+
+	.empty-state-container {
+		width: 100%;
+		text-align: center;
+		padding: 1rem;
+		.core-box-sizing();
+
+		.text-header {
+			// override necessary as h1 has been set with !important property in some base CSS
+			font-size: 2.7rem !important;
+		}
+
+		.empty-svg {
+			width: 100%;
+			height: 12rem;
+			margin: 5rem 0;
+		}
+	}
+
+	.cta-container {
+		width: 100%;
+		text-align: center;
+		padding: 1rem;
+
+		.empty-explore {
+			width: 20rem;
+			height: 4.5rem;
+			margin: 2rem auto;
+			font-size: 1.7rem;
+			font-weight: 500;
+		}
+	}
+
+	.wishlist-grid {
+		width: 100%;
+		display: flex;
+		flex-wrap: wrap;
+
+		.wishlist-grid-item {
+			width: 33.33%;
+			padding: 1rem;
+			.core-box-sizing();
+		}
+
+		.wishlist-grid-product-item {
+			width: 25%;
+			padding: 1rem;
+			.core-box-sizing();
+
+			.product-card-v2 {
+				margin: 0;
+			}
+		}
+	}
+}

@@ -62,7 +62,7 @@ class CheckoutDetailsComponent extends React.PureComponent {
 		return [];
 	};
 
-	productPageSvg = require('Static/svg/product.svg');
+	productPageSvg = require('../../../static/svg/product.svg');
 
 	render() {
 		const {

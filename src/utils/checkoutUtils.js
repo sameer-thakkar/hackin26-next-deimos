@@ -56,7 +56,7 @@ const loadCheckoutLibrary = onLoadListener => {
 		script.src = EnvUtils.isProductionEnvironment()
 			? 'https://cdn.checkout.com/js/checkoutkit.js'
 			: 'https://cdn.checkout.com/sandbox/js/checkoutkit.js';
-		script.async = true;
+		script.defer = true;
 		script.onload = onCheckoutLoaded;
 		document.body.appendChild(script);
 	}

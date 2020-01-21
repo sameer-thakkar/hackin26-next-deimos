@@ -13,7 +13,7 @@ class ReasonsWhySection extends React.PureComponent {
 
 	constructor(props) {
 		super(props);
-		this.svg = require('Static/svg/rc-invite.svg');
+		this.svg = require('../../../static/svg/rc-invite.svg');
 	}
 
 	render() {

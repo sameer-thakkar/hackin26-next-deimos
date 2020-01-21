@@ -25,6 +25,12 @@ export const setBookingDate = ({ id, date }, changeQuery = true) => {
 	};
 };
 
+export const setAutoAppliedCoupon = ({ id, couponCode }) => ({
+	id: String(id),
+	couponCode,
+	type: ActionTypes.SET_AUTO_APPLIED_COUPON,
+});
+
 export const setBookingTime = ({ id, time }, changeQuery = true) => {
 	if (changeQuery && time) {
 		UrlUtils.changePageQuery({ time });

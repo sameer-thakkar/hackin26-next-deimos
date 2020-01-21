@@ -32,10 +32,11 @@ class UrlUtils {
 	 * @returns string - The api server location
 	 */
 	static getApiBaseUrl() {
+		// Fix Me
 		// if (EnvUtils.isServer()) {
-		// 		// 	return process.env.API_BASE_URL_INTERNAL;
-		// 		// }
-		// 		// return process.env.API_BASE_URL;
+		// 	return process.env.API_BASE_URL_INTERNAL;
+		// }
+		// return process.env.API_BASE_URL;
 		return 'https://api.headout.com';
 	}
 
@@ -186,10 +187,46 @@ class UrlUtils {
 		return null;
 	}
 
+	static getSourceFromUrl(location) {
+		const query = this.getQueryObject(location);
+		if (query && query.source && !Array.isArray(query.source)) {
+			return query.source;
+		}
+		return null;
+	}
+
 	static getSourcePiidFromUrl(location) {
 		const query = this.getQueryObject(location);
 		if (query && query.sourcePiid && !Array.isArray(query.sourcePiid)) {
 			return query.sourcePiid;
+		}
+		return null;
+	}
+
+	static getCouponCodeFromUrl(location) {
+		const query = this.getQueryObject(location);
+		if (query && query.couponCode && !Array.isArray(query.couponCode)) {
+			return query.couponCode;
+		}
+		return null;
+	}
+
+	static getConversionTrackingParameterFromUrl(location) {
+		const query = this.getQueryObject(location);
+		if (
+			query &&
+			query.trackConversion &&
+			!Array.isArray(query.trackConversion)
+		) {
+			return query.trackConversion;
+		}
+		return null;
+	}
+
+	static getSelectorModalFromUrl(location) {
+		const query = this.getQueryObject(location);
+		if (query && query.selector && !Array.isArray(query.selector)) {
+			return query.selector;
 		}
 		return null;
 	}
@@ -251,12 +288,21 @@ class UrlUtils {
 		UrlUtils.replacePageQuery({ ...currentQuery, ...query });
 	}
 
+	static removePageQuery(queryParam) {
+		const { query: currentQuery } = browserHistory.getCurrentLocation();
+		const newQuery = Gen.fromEntries(
+			Object.entries(currentQuery).filter(
+				([param]) => param !== queryParam,
+			),
+		);
+		UrlUtils.replacePageQuery({ ...newQuery });
+	}
+
 	static doesLocationIncludeString = (stringToCheck, location) => {
-		const currentLocation = location;
-		if (!currentLocation) {
+		if (!location) {
 			return false;
 		}
-		const {pathname} = currentLocation;
+		const { pathname } = location;
 		return pathname.includes(stringToCheck);
 	};
 

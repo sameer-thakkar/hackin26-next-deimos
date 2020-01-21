@@ -18,7 +18,7 @@ import {
 	SEGMENT_KEY_PROD,
 	VERO_KEY_DEV,
 	VERO_KEY_PROD,
-	WEBENGAGE_LICENSE_CODE,
+	LIVE_CHAT_LICENCE_KEY,
 } from 'Constants/constants';
 
 class KeyUtils {
@@ -107,7 +107,7 @@ class KeyUtils {
 		if (EnvUtils.isProductionEnvironment()) {
 			return AMPLITUDE_KEY.PROD;
 		}
-		return AMPLITUDE_KEY.TEST;
+		return AMPLITUDE_KEY.SANDBOX;
 	};
 
 	static getVeroKey = (deviceType = DEVICE_TYPE.DESKTOP) => {
@@ -126,12 +126,9 @@ class KeyUtils {
 		return GCLOUD_KEY.DEV;
 	};
 
-	static getWebEngageLicenseCode = () =>
-		EnvUtils.isProductionEnvironment()
-			? WEBENGAGE_LICENSE_CODE.PROD
-			: WEBENGAGE_LICENSE_CODE.STAGING;
-
 	static getPaperTrailConfig = () => PAPERTRAIL_CONFIG;
+
+	static getLiveChatLicenceKey = () => LIVE_CHAT_LICENCE_KEY;
 }
 
 export default KeyUtils;

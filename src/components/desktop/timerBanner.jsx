@@ -110,9 +110,9 @@ class TimerBanner extends React.PureComponent {
 			isNegativeTime: true,
 			isModelOpen: true,
 		};
-		const { location, city } = this.props;
-		this.bannerInfo = Gen.getBannerInfo(location, city);
-		this.closeIconSVG = require('Static/svg/feed-page.svg');
+		const { location, city, params } = this.props;
+		this.bannerInfo = Gen.getBannerInfo(location, city, params);
+		this.closeIconSVG = require('../../../static/svg/feed-page.svg');
 	}
 
 	componentDidMount() {
@@ -318,7 +318,7 @@ class TimerBanner extends React.PureComponent {
 	};
 
 	handlePrimaryBannerClick = action => {
-		const { c: code, isBannerSticky = true } = this.bannerInfo;
+		const { c: code, isBannerSticky = false } = this.bannerInfo;
 		switch (action) {
 			case 'COPY': {
 				ClipboardUtils.copyTextToClipboard(code, 'Coupon code copied!');
@@ -372,7 +372,7 @@ class TimerBanner extends React.PureComponent {
 			actionSecondary,
 			type,
 			c: code,
-			isBannerSticky = true,
+			isBannerSticky = false,
 		} = this.bannerInfo;
 		const description =
 			desc ||

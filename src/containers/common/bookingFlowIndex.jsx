@@ -13,6 +13,7 @@ import {
 	setBookingSlot,
 	setBookingTime,
 	setBookingTourId,
+	setAutoAppliedCoupon,
 } from 'Actions/booking';
 import { changeCurrency } from 'Actions/currency';
 import { changeLanguage } from 'Actions/language';
@@ -23,6 +24,7 @@ import {
 	getValidPax,
 	hasValidCurrencyCode,
 	hasValidDate,
+	hasValidCouponCode,
 	hasValidLanguageCode,
 	hasValidPax,
 	hasValidSourcePiid,
@@ -60,6 +62,7 @@ class BookingIndexScreen extends React.PureComponent {
 		onPeopleChange: PropTypes.func.isRequired,
 		onFetchBreakup: PropTypes.func.isRequired,
 		onFetchSeatmapBreakup: PropTypes.func.isRequired,
+		onSetAutoAppliedCoupon: PropTypes.func.isRequired,
 		onFetchItineraryDetails: PropTypes.func.isRequired,
 		cookies: PropTypes.instanceOf(Cookies).isRequired,
 	};
@@ -129,11 +132,13 @@ class BookingIndexScreen extends React.PureComponent {
 		timeFromUrl: UrlUtils.getTimeFromUrl(location),
 		variantFromUrl: UrlUtils.getVariantFromUrl(location),
 		paxFromUrl: UrlUtils.getPaxFromUrl(location),
+		couponCodeFromUrl: UrlUtils.getCouponCodeFromUrl(location),
 		sourcePiidFromUrl: UrlUtils.getSourcePiidFromUrl(location),
 	});
 
 	tryAutoSelectAndRoute = () => {
 		const {
+			id,
 			pricing,
 			location,
 			params: { lang: paramLang },
@@ -141,13 +146,19 @@ class BookingIndexScreen extends React.PureComponent {
 			onCurrencySelected,
 			onLanguageChange,
 			cookies,
+			onSetAutoAppliedCoupon,
 			onFetchItineraryDetails,
 		} = this.props;
 		const {
 			currencyFromUrl,
 			languageFromUrl,
 			sourcePiidFromUrl,
+			couponCodeFromUrl,
 		} = this.getSelectionInfoFromUrl(location);
+
+		if (hasValidCouponCode(couponCodeFromUrl)) {
+			onSetAutoAppliedCoupon({ id, couponCode: couponCodeFromUrl });
+		}
 		if (hasValidCurrencyCode(currencyFromUrl, currentCurrencyCode)) {
 			onCurrencySelected({ currencyCode: currencyFromUrl, cookies });
 			return true;
@@ -433,6 +444,9 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 	onPeopleChange({ id, pricing, people }) {
 		dispatch(setBookingPeople({ id, pricing, people }));
+	},
+	onSetAutoAppliedCoupon({ id, couponCode }) {
+		dispatch(setAutoAppliedCoupon({ id, couponCode }));
 	},
 });
 

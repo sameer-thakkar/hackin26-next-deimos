@@ -12,7 +12,7 @@ const HtmlSectionFragment = props => {
 		heading,
 		htmlContent = '',
 		isCustomPage,
-		lang = 'en',
+		params: { lang = 'en' },
 	} = props;
 	const className =
 		disableTranslate ||

@@ -9,14 +9,28 @@ import { LIVE_CHAT_DELAY } from 'Constants/constants';
 class LiveChat extends React.Component {
 	static propTypes = {
 		isBot: PropTypes.bool.isRequired,
+		isHelpPage: PropTypes.bool,
+		hideForm: PropTypes.func,
 	};
 
 	componentDidMount() {
-		const { isBot } = this.props;
+		const { isBot, isHelpPage, hideForm } = this.props;
 		if (!EnvUtils.isServer() && !window.LC_API && !isBot) {
-			setTimeout(() => {
-				loadChat({ isDelayed: false, isMobile: false });
-			}, LIVE_CHAT_DELAY);
+			isHelpPage
+				? loadChat({
+						isDelayed: false,
+						isMobile: false,
+						isHelpPage,
+						hideForm,
+				  })
+				: setTimeout(() => {
+						loadChat({
+							isDelayed: false,
+							isMobile: false,
+							isHelpPage,
+							hideForm,
+						});
+				  }, LIVE_CHAT_DELAY);
 		}
 	}
 

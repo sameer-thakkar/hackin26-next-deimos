@@ -29,13 +29,13 @@ class Toast extends React.PureComponent {
 	};
 
 	render() {
-		const { text, type } = this.state;
+		const { text, type, className } = this.state;
 		return (
 			<div
-				className={`toast-notification ${this.state.className}`}
+				className={`toast-notification ${type} ${className}`}
 				id='toast'
 			>
-				<LSpan className={type}>{text}</LSpan>
+				<LSpan>{text}</LSpan>
 			</div>
 		);
 	}
@@ -70,8 +70,13 @@ const show = (text, type, timeout = defaultTimeout) => {
 const showNetworkError = err => {
 	if (EnvUtils.isServer() || !err) return;
 	// Send Analytics Events in case of API Failure
-	// sendAnalyticsEvent(err);
+	sendAnalyticsEvent(err);
 	if (err.status) show(err.message, 'error');
+};
+
+const showConfirmation = (msg, timeout) => {
+	if (EnvUtils.isServer() || !msg) return;
+	show(msg, 'confirmation', timeout);
 };
 
 /* Export notification container */
@@ -80,5 +85,5 @@ export default function() {
 }
 
 /* Export notification functions */
-export const notify = { show, showNetworkError };
+export const notify = { show, showNetworkError, showConfirmation };
 /* eslint-enable react/no-multi-comp */

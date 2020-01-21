@@ -1,6 +1,5 @@
-import PropTypes from 'prop-types';
 import React from 'react';
-import cookie from 'js-cookie';
+import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { browserHistory } from 'react-router';
 import { changeLanguage } from 'Actions/language';
@@ -15,10 +14,11 @@ class GoogleTranslateElements extends React.Component {
 		paramLang: PropTypes.string,
 		location: PropTypes.object.isRequired,
 		onLanguageChange: PropTypes.func.isRequired,
+		cookies: PropTypes.object
 	};
 
 	componentDidMount() {
-		const { paramLang, cookies, location } = this.props;
+		const { paramLang, location, cookies } = this.props;
 		initGlobalLocale({ lang: paramLang || 'en', cookies });
 		this.queryLang = UrlUtils.getLanguageFromUrl(location);
 		this.ensurePathLangPrefix();
@@ -31,10 +31,11 @@ class GoogleTranslateElements extends React.Component {
 	}
 
 	componentWillUpdate(nextProps) {
+		const {cookies} = this.props;
 		if (nextProps.paramLang !== this.props.paramLang) {
 			initGlobalLocale({
 				lang: nextProps.paramLang || 'en',
-				cookies: nextProps.cookies,
+				cookies,
 			});
 			this.forceUpdate();
 		}
@@ -65,8 +66,8 @@ class GoogleTranslateElements extends React.Component {
 	};
 
 	ensurePathLangPrefix = () => {
-		const { paramLang, location, cookies, onLanguageChange } = this.props;
-		const cookieLang = cookie.get(COOKIE.CONTENT_LANG);
+		const { paramLang, location, onLanguageChange, cookies } = this.props;
+		const cookieLang = cookies[COOKIE.CONTENT_LANG];
 		if (paramLang && !ACTIVE_LANGUAGE_CODES.includes(paramLang)) {
 			const sanitizedPathname = location.pathname.replace(
 				`/${paramLang}/`,

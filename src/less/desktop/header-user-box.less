@@ -6,7 +6,6 @@
 	margin-left: 40px;
 	display: flex;
 	align-items: center;
-	height: 40px;
 
 	.user-info-wrapper {
 		height: 100%;
@@ -15,8 +14,8 @@
 		align-items: center;
 
 		.user-image {
-			width: 2.4em;
-			height: 2.4em;
+			width: 24px;
+			height: 24px;
 			.-border-radius(50%);
 			overflow: hidden;
 
@@ -40,6 +39,7 @@
 				height: 1em;
 				margin-left: 1em;
 				fill: @cyan;
+				display: inline-block !important;
 			}
 		}
 	}
@@ -172,7 +172,7 @@
 				.label {
 					flex: 1;
 					color: @charcoal;
-
+					text-align: left;
 					span {
 						font-size: 1.4rem;
 					}

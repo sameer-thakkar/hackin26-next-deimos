@@ -1,0 +1,8 @@
+<svg xmlns='http://www.w3.org/2000/svg' version='1.1'>
+    <symbol id="tick-filled" width="140" height="140" viewBox="0 0 140 140">
+        <g fill="none" fill-rule="evenodd">
+            <circle cx="69.517" cy="69.517" r="69.517" fill="#6EDB75"/>
+            <path fill="#FFF" fill-rule="nonzero" d="M54.481 96.727l-19.32-19.128a5.194 5.194 0 0 1 0-7.383 5.301 5.301 0 0 1 7.46.001L55.711 83.18l38.783-38.396a5.301 5.301 0 0 1 7.458 0 5.194 5.194 0 0 1 .001 7.382l-45.01 44.562a1.75 1.75 0 0 1-2.463 0z"/>
+        </g>
+    </symbol>
+</svg>

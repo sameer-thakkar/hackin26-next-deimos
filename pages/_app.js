@@ -15,12 +15,12 @@ import { pingSession } from 'Thunks/session';
 import { fetchLanguages } from 'Thunks/language';
 import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
 import {setUserAgent} from 'Actions/device';
-import configureStore from '../src/store/configureStore';
+import configureStore from '../scr_main/store/configureStore';
 
 /* Utilities */
 import UrlUtils from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
-import initCookies from '../src/utils/initialiseCookies';
+import initCookies from '../scr_main/utils/initialiseCookies';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import Notifications from 'Utils/notify';
@@ -34,9 +34,8 @@ import CommonFooter from 'Containers/common/commonFooter';
 import CommonHeader from 'Containers/common/commonHeader';
 import LiveChat from 'Containers/common/liveChat';
 import StickyBanner from 'Containers/common/StickyBanners';
-import TimeUrgencyBanner from 'Containers/common/timeUrgencyBanner'
-import TimeUrgencyPopup from 'Containers/common/timeUrgencyPopup'
-import WebEngage from 'Components/common/webEngage';
+import TimeUrgencyBanner from 'Containers/common/timeUrgencyBanner';
+import TimeUrgencyPopup from 'Containers/common/timeUrgencyPopup';
 import FullStory from 'Components/common/fullstory';
 import Vero from 'Components/common/vero';
 import HasOffers from 'Components/common/hasOffers';
@@ -52,10 +51,10 @@ import {
 
 /* Styles */
 // import 'Static/css/mobileStyles.css';
-import 'Static/css/desktopStyles.css';
+import 'static/css/desktopStyles.css';
 
-/* Context */
-import CookiesContext from '../deoxys/src/contexts/cookiesContext';
+/*Context*/
+import CookiesContext from "../src/contexts/cookiesContext";
 
 class AppElements extends App {
 
@@ -150,18 +149,21 @@ class AppElements extends App {
             UrlUtils.doesLocationIncludeString('help', location)
                 ? ''
                 : 'header-spacing';
+
         return (
             <Provider store={store}>
-                {/*<CookiesContext.Provider value={cookies}>*/}
-                    {/*<GoogleTranslate*/}
-                    {/*    location={location}*/}
-                    {/*    paramLang={paramLang}*/}
-                    {/*    key='google-translate'*/}
-                    {/*>*/}
+                <CookiesContext.Provider value={cookies}>
+                    <GoogleTranslate
+                        location={location}
+                        paramLang={paramLang}
+                        key='google-translate'
+                        cookies={cookies}
+                    >
+                        Hey Bhai
                         <Notifications key='notifications' />
                         <CommonHeader />
                         <LiveChat />
-                        <StickyBanner />
+                        {/*<StickyBanner />*/}
                         <div
                             key='content-main'
                             className={`content-main ${headerClass}`}
@@ -169,20 +171,19 @@ class AppElements extends App {
                         >
                             <Component {...pageProps} deviceType={deviceType} />
                         </div>
-                        <TimeUrgencyPopup showTimerPopUp={showTimerPopUp} setShowTimerPopUp={this.setShowTimerPopUp}/>
+                        {/*<TimeUrgencyPopup showTimerPopUp={showTimerPopUp} setShowTimerPopUp={this.setShowTimerPopUp}/>*/}
                         <GoogleAuth key='google-auth' host={host} />
                         <FacebookSDK key='fb-sdk' />
                         <SiftAnalytics key='sift-sdk' />
-                        <FullStory key='fullstory' />
+                        {/*<FullStory key='fullstory' />*/}
                         <Vero key='vero' />
-                        <WebEngage key='webengage' />
                         <HasOffers key='has-offers' />
                         <WhyHeadoutStrip key='whyHeadoutStrip' host={host}/>
-                        <CommonFooter />
+                        {/*<CommonFooter />*/}
                         <ServiceWorker key='service-worker' />
-                        <TimeUrgencyBanner callback={() => this.setPaddingForMainContainer()} setShowTimerPopUp={this.setShowTimerPopUp} />
-                    {/*</GoogleTranslate>*/}
-                {/*</CookiesContext.Provider>*/}
+                        {/*<TimeUrgencyBanner callback={() => this.setPaddingForMainContainer()} setShowTimerPopUp={this.setShowTimerPopUp} />*/}
+                    </GoogleTranslate>
+                </CookiesContext.Provider>
             </Provider>
         )
     }

@@ -1,0 +1,44 @@
+@import './common.less';
+
+.arrow-button-list-wrapper {
+	position: relative;
+
+	.arrow-button-list {
+		width: ~'calc(100% - 2em)';
+		height: 100%;
+		overflow: hidden;
+		margin: 1em auto 0 auto;
+
+		&.flat-arrows {
+			width: ~'calc(100% - 10em)';
+		}
+	}
+
+	.prev-button-wrapper,
+	.next-button-wrapper {
+		width: 5em;
+		height: 100%;
+		position: absolute;
+		top: 0;
+		bottom: 100%;
+		cursor: pointer;
+		z-index: 5;
+	}
+
+	.prev-button-wrapper {
+		left: -2em;
+	}
+
+	.next-button-wrapper {
+		right: -2em;
+	}
+}
+
+.hide-arrows {
+	.arrow-button-list-wrapper {
+		.prev-button-wrapper,
+		.next-button-wrapper {
+			display: none;
+		}
+	}
+}

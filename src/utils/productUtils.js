@@ -206,25 +206,12 @@ class ProductUtils {
 						'@type': 'AggregateRating',
 						bestRating: 5,
 						worstRating: 1,
+						...(averageRating && { ratingValue: averageRating }),
+						...(ratingsCount && { ratingCount: ratingsCount }),
+						...(reviewsCount && { reviewCount: reviewsCount }),
 					};
-					Gen.assignPositiveValuedPropertyToObject(
-						metaData.aggregateRating,
-						averageRating,
-						'ratingValue',
-					);
-					Gen.assignPositiveValuedPropertyToObject(
-						metaData.aggregateRating,
-						ratingsCount,
-						'ratingCount',
-					);
-					Gen.assignPositiveValuedPropertyToObject(
-						metaData.aggregateRating,
-						reviewsCount,
-						'reviewCount',
-					);
 				}
 			}
-
 			// Adding Reviews as a part of StructuredData
 			if (topReviews) {
 				const reviewSchemaData = ProductUtils.getReviewsSchema({
@@ -234,7 +221,6 @@ class ProductUtils {
 				metaData.reviews = reviewSchemaData;
 			}
 		}
-
 		const breadcrumbData = {
 			'@context': 'https://schema.org',
 			'@type': 'BreadcrumbList',
@@ -438,7 +424,7 @@ class ProductUtils {
 				product,
 			)}" />`,
 			'<meta name="twitter:card" content="summary_large_image" />',
-			'<meta name="twitter:site" content="@Headout_App" />',
+			'<meta name="twitter:site" content="@headout" />',
 			`<meta property="og:availability" content="${
 				listingPrice ? 'instock' : 'out of stock'
 			}" />`,
@@ -527,7 +513,7 @@ class ProductUtils {
 			name,
 			productId: id, // Note: Ideally produtId and Name should be removed. Keeping them for backward compat reasons.
 			productName: name,
-			tourGroupId: id,
+			tourGroupID: id,
 			tourGroupName: name,
 			currency: product.getIn(['currency', 'code']),
 			cityCode: ProductUtils.getTourCityCode(product),
@@ -599,6 +585,9 @@ class ProductUtils {
 	static getPaxDetails = ({ booking, pricing }) => {
 		const { selectionMap, seatMapInfo, groupSize } = booking;
 		const priceProfile = BookingUtils.getPriceProfile(pricing, booking);
+		if (!priceProfile) {
+			return null;
+		}
 		const profileType = priceProfile.get('type');
 		let paxDetails;
 		if (profileType === PROFILE_TYPE.PER_PERSON && !isSeatmap(pricing)) {
@@ -665,7 +654,6 @@ class ProductUtils {
 			priceProfileMap,
 			currency,
 		} = pricing;
-		const { localSymbol } = currency;
 		const allKeys = tourMap.keySeq().toArray();
 		const variantsList = [];
 		if (selectedDate && selectedTime) {
@@ -699,8 +687,11 @@ class ProductUtils {
 						variantsList.push({
 							id: variantId,
 							availability: true,
-							netPrice: `${localSymbol}${price}`,
-							originalPrice: `${localSymbol}${originalPrice}`,
+							netPrice: Gen.formatPrice(price, currency),
+							originalPrice: Gen.formatPrice(
+								originalPrice,
+								currency,
+							),
 						});
 					});
 			} else {
@@ -729,8 +720,11 @@ class ProductUtils {
 						variantsList.push({
 							id: variantId,
 							availability: true,
-							netPrice: `${localSymbol}${price}`,
-							originalPrice: `${localSymbol}${originalPrice}`,
+							netPrice: Gen.formatPrice(price, currency),
+							originalPrice: Gen.formatPrice(
+								originalPrice,
+								currency,
+							),
 							inventoryType,
 						});
 					});
@@ -757,7 +751,6 @@ class ProductUtils {
 
 	static getStructuredVariantListMobile = (selectedDate, pricing) => {
 		const { inventoryMap, tourMap, priceProfileMap, currency } = pricing;
-		const { localSymbol } = currency;
 		const allKeys = tourMap.keySeq().toArray();
 		const variantsList = [];
 		if (selectedDate) {
@@ -785,8 +778,8 @@ class ProductUtils {
 					variantsList.push({
 						id: variantId,
 						availability: true,
-						netPrice: `${localSymbol}${price}`,
-						originalPrice: `${localSymbol}${originalPrice}`,
+						netPrice: Gen.formatPrice(price, currency),
+						originalPrice: Gen.formatPrice(originalPrice, currency),
 						inventoryType,
 					});
 				});
@@ -825,7 +818,7 @@ class ProductUtils {
 			name,
 			productId: id, // Note: Ideally productId and productName should be removed, keeping them for backward compatibility reasons
 			productName: name,
-			tourGroupId: id,
+			tourGroupID: id,
 			tourGroupName: name,
 			currency: product.getIn(['currency', 'code']),
 			cityCode: ProductUtils.getTourCityCode(product),

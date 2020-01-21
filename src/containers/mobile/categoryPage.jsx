@@ -30,7 +30,6 @@ import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 /* Const */
 import { strings } from 'Constants/strings';
 import AnalyticsUtils from 'Utils/analyticsUtils';
-import noSSR from 'Components/core/common/noSSR';
 
 /* Comp */
 
@@ -66,8 +65,8 @@ class CategoryPageElements extends React.PureComponent {
 			sortShow: false,
 		};
 
-		this.tourListPageSVG = require('Static/svg/tour-list-page.svg');
-		this.notFoundSVG = require('Static/svg/alert.svg');
+		this.tourListPageSVG = require('../../../static/svg/tour-list-page.svg');
+		this.notFoundSVG = require('../../../static/svg/alert.svg');
 	}
 
 	componentDidMount() {
@@ -77,9 +76,7 @@ class CategoryPageElements extends React.PureComponent {
 			nextPageUrl,
 			cookies,
 			category,
-			categoryId,
 			onMountDispatch,
-			productIds,
 		} = this.props;
 		if (city) {
 			onMountDispatch({
@@ -93,8 +90,7 @@ class CategoryPageElements extends React.PureComponent {
 		this.setLastVisitedCategory(category);
 		this.updateDocumentTitle();
 		// Analytics Mobile Events # Category Viewed
-		this.sendAnalyticsEvent(categoryId);
-		AnalyticsUtils.setTopProductIds(productIds);
+		this.sendAnalyticsEvent();
 	}
 
 	componentWillReceiveProps(nextProps) {
@@ -112,11 +108,13 @@ class CategoryPageElements extends React.PureComponent {
 	}
 
 	componentDidUpdate(prevProps) {
-		const { category, categoryId } = this.props;
+		const { category, productIds } = this.props;
 		this.updateDocumentTitle();
-		if (prevProps.category !== this.props.category) {
+		if (prevProps.category !== category) {
 			this.setLastVisitedCategory(category);
-			this.sendAnalyticsEvent(categoryId);
+		}
+		if (prevProps.productIds !== productIds) {
+			this.sendAnalyticsEvent();
 		}
 	}
 
@@ -241,13 +239,18 @@ class CategoryPageElements extends React.PureComponent {
 		});
 	};
 
-	sendAnalyticsEvent = categoryId => {
+	sendAnalyticsEvent = () => {
+		const { categoryId, productIds } = this.props;
+		const top10Products = AnalyticsUtils.getTopProductIds(productIds);
 		// Analytics Mobile Events # Category Viewed
-		Analytics.trackEvent({
-			eventName: 'Category Viewed',
-			pageType: 'Category',
-			categoryId,
-		});
+		if (Array.isArray(top10Products) && top10Products.length) {
+			Analytics.trackEvent({
+				eventName: 'Category Viewed',
+				pageType: 'Category',
+				categoryId,
+				top10Products,
+			});
+		}
 	};
 
 	showFilter = () => {
@@ -511,7 +514,7 @@ const connectCategoryPage = connect(
 	mapDispatchToProps,
 );
 const CategoryPage = asCategoryServerPage(
-	withRouter(connectCategoryPage(noSSR(withCookies(CategoryPageElements)))),
+	withRouter(connectCategoryPage(withCookies(CategoryPageElements))),
 );
 
 export { CategoryPage, fetchData };

@@ -62,7 +62,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 		const {
 			// Data from breakup
 			priceAsString,
-			billableCurency,
+			billableCurrency,
 			billablePriceAsString,
 			conversionString,
 			promoCodeDiscount,
@@ -107,12 +107,12 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 						</div>
 						<div className='breakup-item total'>
 							<LSpan className='breakup-item-left'>
-								{strings.formatString(
-									strings.CP_TOTAL_IN_CURRENCY,
-									billableCurency
-										? billableCurency.get('symbol')
-										: '',
-								)}
+								{billableCurrency
+									? strings.formatString(
+											strings.CP_TOTAL_IN_CURRENCY,
+											billableCurrency.get('symbol'),
+									  )
+									: null}
 							</LSpan>
 							<span className='breakup-item-right'>
 								{billablePriceAsString}

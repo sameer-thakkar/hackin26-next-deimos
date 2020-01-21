@@ -68,18 +68,20 @@ class ReviewsPageElements extends ReviewsPageBase {
 								) : null}
 							</div>
 						</div>
-						<Sticky>
-							<div className='product-wrapper-right'>
-								{booking ? (
-									<BookButtonCard
-										product={product}
-										host={host}
-										booking={booking}
-									/>
-								) : null}
-								<HeadoutPitch host={host} />
-							</div>
-						</Sticky>
+						<div style={{ width: '32em' }}>
+							<Sticky>
+								<div className='product-wrapper-right'>
+									{booking ? (
+										<BookButtonCard
+											product={product}
+											host={host}
+											booking={booking}
+										/>
+									) : null}
+									<HeadoutPitch host={host} />
+								</div>
+							</Sticky>
+						</div>
 					</div>
 					<div className='reviews-wrapper-bottom'>
 						<ProductBottomTrustInfo />

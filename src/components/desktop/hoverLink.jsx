@@ -54,28 +54,26 @@ class HoverLink extends React.Component {
 			);
 		}
 		return (
-			<div className={className}>
-				<Link
-					href={to}
-					className={className}
-					onClick={this.onClick}
-					onMouseEnter={this.showPopupBox}
-					onMouseLeave={this.hidePopupBox}
-				>
-					<div>
-						<div className='header-element'>
-							<span>{text}</span>
-						</div>
-						<div
-							className={`popup-container ${
-								showPopup ? 'show-popup' : ''
-							}`}
-						>
-							{children}
-						</div>
+			<Link
+				href={to}
+				className={className}
+				onClick={this.onClick}
+				onMouseEnter={this.showPopupBox}
+				onMouseLeave={this.hidePopupBox}
+			>
+				<div className='header-element'>
+					<div className='header-element'>
+						<span>{text}</span>
 					</div>
-				</Link>
-			</div>
+					<div
+						className={`popup-container ${
+							showPopup ? 'show-popup' : ''
+						}`}
+					>
+						{children}
+					</div>
+				</div>
+			</Link>
 		);
 	};
 	toggleHover = () => {
@@ -99,7 +97,7 @@ class HoverLink extends React.Component {
 }
 
 HoverLink.propTypes = {
-	to: PropTypes.string,
+	href: PropTypes.string,
 	className: PropTypes.string,
 	onClick: PropTypes.func,
 	text: PropTypes.node.isRequired,

@@ -9,7 +9,7 @@ import FilterTime from './filterTime';
 import Logo from 'Containers/common/logo';
 
 class ProductMainVariant extends ProductMainVariantBase {
-	svg = require('Static/svg/booking-page.svg');
+	svg = require('../../../static/svg/booking-page.svg');
 
 	componentDidMount() {
 		super.componentDidMount();

@@ -1,9 +1,6 @@
 @import 'common.less';
 
-.invite-popup-content {
-	margin: 0.5em 0;
-	background-color: #ffffff;
-	padding: 3em;
+.modal-content {
 	.title-content {
 		span {
 			font-family: Graphik;
@@ -14,6 +11,7 @@
 			color: #545454;
 		}
 	}
+
 	.markup-type-wrapper {
 		margin-bottom: 3em;
 		border-bottom: dotted 1px #bababa;
@@ -26,19 +24,23 @@
 		line-height: 0.94;
 		text-align: left;
 		color: #9e9e9e;
+
 		div {
 			&:first-child {
 				margin-right: 4em;
 			}
+
 			input {
 				margin: 0 2em;
 				background-color: #23a1b2;
 			}
 		}
 	}
+
 	.markup-details {
 		margin-bottom: 3em;
 		text-transform: uppercase;
+
 		.percentage-details {
 			.markup-amount {
 				width: 100%;
@@ -46,10 +48,12 @@
 				box-shadow: 0 0 3px 0 rgba(0, 0, 0, 0.1);
 				text-align: left;
 				padding-left: 1em;
+
 				.markup-text {
 					color: #9a9a9a;
 					font-size: 10px !important;
 				}
+
 				.percentage-input {
 					.-appearance (none);
 					background: @white;
@@ -71,30 +75,36 @@
 			.content-wrapper {
 				display: flex;
 				align-items: flex-start;
+
 				.input-field-validated-wrapper {
 					width: 40%;
 					cursor: pointer;
 					border: 1px solid #bababa;
 					margin-right: 1em;
 					height: 6em;
+
 					label {
 						padding-left: 1em !important;
 					}
+
 					svg {
 						right: 1em !important;
 						bottom: 2.5em !important;
 					}
 				}
+
 				.markup-amount {
 					width: 100%;
 					height: 6em;
 					text-align: left;
 					padding-left: 1em;
 					box-shadow: 0 0 3px 0 rgba(0, 0, 0, 0.1);
+
 					.markup-text {
 						color: #9a9a9a;
 						font-size: 10px !important;
 					}
+
 					.absolute-input {
 						.-appearance (none);
 						background: @white;

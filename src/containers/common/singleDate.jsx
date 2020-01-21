@@ -4,6 +4,8 @@ import { connect } from 'react-redux';
 import moment from 'moment';
 import StateUtils from 'Utils/stateUtils';
 import { setBookingDate, setBookingTime } from 'Actions/booking';
+import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import { strings } from 'Constants/strings';
 
 class SingleDateElem extends React.PureComponent {
 	static propTypes = {
@@ -42,7 +44,7 @@ class SingleDateElem extends React.PureComponent {
 		if (!this.props.inventory) {
 			return (
 				<div className='single-date-container p-lr-20'>
-					<span className='date-time'>Not Available</span>
+					<LSpan className='date-time'>{strings.NOT_AVAILABLE}</LSpan>
 				</div>
 			);
 		}

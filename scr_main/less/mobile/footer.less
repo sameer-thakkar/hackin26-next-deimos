@@ -1,0 +1,66 @@
+@import 'common.less';
+@import 'product-footer';
+@import '../core/mobile/layout';
+
+.mobile-footer {
+	position: fixed;
+	bottom: 0;
+	width: 100%;
+	background-color: @white;
+	z-index: 100;
+	box-shadow: 0 -0.1em 0.2em rgba(0, 0, 0, 0.05);
+	display: flex;
+	justify-content: space-around;
+	height: @mobile-footer-height;
+
+	.tile {
+		width: 33%;
+		height: @footer-height;
+		cursor: pointer;
+		text-align: center;
+
+		.icon {
+			padding-top: 0.5em;
+
+			svg {
+				width: 2.2em;
+				height: 2.2em;
+				fill: #545454;
+				stroke: #545454;
+				transition: all 0.2s ease-in-out 0s;
+			}
+		}
+
+		.text {
+			transition: color 0.2s ease-in-out 0s;
+
+			span {
+				font-size: 1.2em;
+			}
+		}
+
+		&.active-tab,
+		&:hover {
+			.icon {
+				svg {
+					fill: #ec1943;
+					stroke: #ec1943;
+				}
+			}
+
+			.text {
+				color: #ec1943;
+			}
+		}
+	}
+
+	.tab-search-icon,
+	.tab-help-icon,
+	.tab-profile {
+		.icon {
+			svg {
+				width: 2em;
+			}
+		}
+	}
+}

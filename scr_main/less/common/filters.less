@@ -1,0 +1,36 @@
+@import 'common';
+@import '../core/common/collapsible-section';
+@import '../desktop/collections-filter';
+@import '../desktop/time-filter';
+@import '../desktop/date-filter';
+@import '../desktop/price-filter';
+
+.filters-wrapper {
+	border-right: 1px solid @gray-lighter;
+	.filters-header {
+		padding: 1.2em 0;
+		display: flex;
+		align-items: center;
+		border-bottom: 1px solid @gray-lighter;
+		h2 {
+			flex: 1;
+			font-family: @font-family-bold;
+			font-weight: 600;
+			font-size: 1.5em !important;
+		}
+		.filters-reset {
+			cursor: pointer;
+			span {
+				font-weight: 500;
+				font-family: @font-family-bold;
+			}
+			&.disabled {
+				pointer-events: none;
+				cursor: auto;
+				span {
+					color: @gray-ba;
+				}
+			}
+		}
+	}
+}

@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { browserHistory, withRouter } from 'react-router';
-import { BOOKING_FLOW_STAGE } from 'Constants/constants';
+import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import ProductMainVariant from 'Components/mobile/productMainVariant';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
@@ -17,12 +17,12 @@ function propsGetterWrapper(WrappedComponent) {
 			booking: PropTypes.object.isRequired,
 			product: PropTypes.object.isRequired,
 			location: PropTypes.object.isRequired,
-			params: PropTypes.object.isRequired,
 			onDateChange: PropTypes.func.isRequired,
 			onTimeChange: PropTypes.func.isRequired,
 			onSlotChange: PropTypes.func.isRequired,
 			onSeatMapChange: PropTypes.func.isRequired,
 			onFetchPricing: PropTypes.func.isRequired,
+			params: PropTypes.object.isRequired,
 			currentCity: PropTypes.object,
 			seatSVG: PropTypes.string,
 		};
@@ -74,7 +74,8 @@ function propsGetterWrapper(WrappedComponent) {
 			const nextUrl = getBookingFlowUrl({
 				productId: id,
 				lang,
-				stage: BOOKING_FLOW_STAGE.CHECKOUT_OLD,
+				stage: BOOKING_FLOW_STAGE.SVG_VARIANT,
+				subStage: BOOKING_FLOW_SUBSTAGE.PAX,
 				date: selectedDate,
 				time: selectedTime,
 				variantId,

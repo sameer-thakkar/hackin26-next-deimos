@@ -1,8 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 
 const TitleSelectScreen = ({ text }) => (
-	<div className='select-screen-title'>{text}</div>
+	<div className='select-screen-title'>
+		<LSpan>{text}</LSpan>
+	</div>
 );
 
 TitleSelectScreen.propTypes = {

@@ -8,7 +8,7 @@ import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import LoginWrapper from 'Components/common/loginWrapper';
 
 const CashbackEligible = ({ user, cashbackAsString }) => {
-	const productSvg = require('Static/svg/product.svg');
+	const productSvg = require('../../../static/svg/product.svg');
 	const cashbackText = strings.formatString(
 		strings.CNF_CASHBACK_ELIGIBLE,
 		cashbackAsString,

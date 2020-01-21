@@ -31,6 +31,8 @@ import { wishlistStore } from './wishlist';
 import { ticketStore } from './ticket';
 import { userGeoLocation } from './userGeoLocation';
 import { paymentGatewayStore } from './paymentGateway';
+import { gtm } from './gtm';
+import { selectedSeatsValidationDetails } from './selectedSeatsValidation';
 
 const rootReducer = combineReducers({
 	city,
@@ -69,6 +71,8 @@ const rootReducer = combineReducers({
 	thunkErrorStore,
 	ugcUploads,
 	userGeoLocation,
+	gtm,
+	selectedSeatsValidationDetails,
 });
 
 export default rootReducer;

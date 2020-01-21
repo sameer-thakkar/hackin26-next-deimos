@@ -12,10 +12,7 @@ import loaderUntilDeferred from 'Components/core/common/loaderUntilDeferred';
 import noSSR from 'Components/core/common/noSSR';
 import BottomBar from './bottomBar';
 import { strings } from 'Constants/strings';
-import {
-	BOOKING_FLOW_SELECT_SUBSTAGE,
-	BOOKING_FLOW_STAGE,
-} from 'Constants/constants';
+import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
 
 class selectTimeScreen extends React.PureComponent {
 	static propTypes = {
@@ -73,7 +70,8 @@ class selectTimeScreen extends React.PureComponent {
 		const nextUrl = getBookingFlowUrl({
 			productId: id,
 			lang: langPrefix,
-			stage: BOOKING_FLOW_SELECT_SUBSTAGE.PAX,
+			stage: BOOKING_FLOW_STAGE.SELECT,
+			subStage: BOOKING_FLOW_SUBSTAGE.PAX,
 			date: selectedDate,
 			time: selectedTime,
 			variantId: selectedVariantId,

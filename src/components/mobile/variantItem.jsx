@@ -19,6 +19,7 @@ import {
 /* Constants */
 import { INVENTORY_STRUCTURE, INVENTORY_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+import Analytics from 'Utils/analytics';
 
 class VariantItem extends React.PureComponent {
 	static propTypes = {
@@ -35,11 +36,6 @@ class VariantItem extends React.PureComponent {
 		getNextAvailableDate: PropTypes.func,
 		onClickNextAvailableDate: PropTypes.func,
 	};
-
-	constructor(props) {
-		super(props);
-		this.bookingPageSvg = require('Static/svg/mobile/booking-page.svg');
-	}
 
 	onClick = () => {
 		const { variantId, isAvailable, onVariantItemClick } = this.props;
@@ -166,6 +162,10 @@ class VariantItem extends React.PureComponent {
 			nextAvailableJsDate,
 			onClickNextAvailableDate,
 		} = this.props;
+		Analytics.trackEvent({
+			eventName: 'Next Availability Clicked',
+			tourGroupId: id,
+		});
 		if (selectedDate !== nextAvailableJsDate) {
 			onClickNextAvailableDate(true);
 			getNextAvailableDate({ id, date: nextAvailableJsDate });

@@ -1,6 +1,6 @@
 import React from 'react';
 import { OrderedMap } from 'immutable';
-import Link from 'next/link';
+import { Link } from 'react-router';
 import PropTypes from 'prop-types';
 import ReviewElement from './reviewElement';
 import ProductUtils from 'Utils/productUtils';
@@ -40,7 +40,7 @@ export default class ReviewSection extends React.PureComponent {
 		this.props.userReviews.slice(0, showCount);
 
 	render() {
-		const { product, collapsed, userReviews, lang } = this.props;
+		const { product, collapsed, userReviews, params } = this.props;
 
 		if (!product || !userReviews) {
 			return null;
@@ -84,7 +84,7 @@ export default class ReviewSection extends React.PureComponent {
 			this.props.totalReviews || this.props.userReviews.size;
 		const reviewsPageUrl = ProductUtils.getReviewsPageUrl({
 			product,
-			paramLang: lang,
+			paramLang: params.lang,
 		});
 		return (
 			<div className='reviews-section'>
@@ -110,7 +110,7 @@ export default class ReviewSection extends React.PureComponent {
 					<Conditional if={this.state.showCount < totalReviews}>
 						<Link
 							className='show-more-reviews-link block'
-							href={reviewsPageUrl}
+							to={reviewsPageUrl}
 							target='_blank'
 							rel='nofollow noreferrer noopener'
 						>

@@ -5,7 +5,7 @@ import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import LoginWrapper from 'Components/common/loginWrapper';
 
 const AskForLogin = () => {
-	const productSvg = require('Static/svg/product.svg');
+	const productSvg = require('../../../static/svg/product.svg');
 	return (
 		<div className='ask-for-login-wrapper'>
 			<div className='ask-for-login-content'>

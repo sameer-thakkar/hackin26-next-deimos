@@ -92,28 +92,18 @@ class MicroauthPage extends React.Component {
 	componentDidUpdate(prevProps) {
 		const {
 			booking,
-			params: { lang, piid },
 			changeMicroauthStatus,
 			setBookingStage,
+			params: { lang, piid },
 		} = this.props;
 		if (!booking) {
 			return;
 		}
 		const { microauthFailed, microauthAmount } = this.state;
-		const { id, stage } = booking;
+		const { id } = booking;
 		const microauthVerificationStatus = BookingUtils.getMicroauthVerificationStatus(
 			booking,
 		);
-
-		if (stage === BOOKING_FLOW_STAGE.CONFIRMATION) {
-			const nextUrl = getBookingFlowUrl({
-				productId: id,
-				lang,
-				stage,
-				key: piid,
-			});
-			browserHistory.push(nextUrl);
-		}
 
 		this.checkMicroauthStatus();
 
@@ -146,6 +136,13 @@ class MicroauthPage extends React.Component {
 					});
 				}
 				setBookingStage({ id, stage: BOOKING_FLOW_STAGE.CONFIRMATION });
+				const nextUrl = getBookingFlowUrl({
+					lang,
+					stage: BOOKING_FLOW_STAGE.CONFIRMATION,
+					key: piid,
+					trackConversion: true,
+				});
+				browserHistory.push(nextUrl);
 			} else if (
 				!success &&
 				msg &&
@@ -205,10 +202,14 @@ class MicroauthPage extends React.Component {
 	};
 
 	checkMicroauthStatus = () => {
-		const { pricing, params, booking, setBookingStage } = this.props;
+		const {
+			pricing,
+			params: { lang, piid },
+			booking,
+			setBookingStage,
+		} = this.props;
 		const { storeHasData } = this.state;
 		const { id, stage } = booking;
-		const { lang } = params;
 		const {
 			id: microauthTransactionId,
 			status,
@@ -221,6 +222,12 @@ class MicroauthPage extends React.Component {
 		) {
 			if (status === MICROAUTH_STATUS.VERIFIED) {
 				setBookingStage({ id, stage: BOOKING_FLOW_STAGE.CONFIRMATION });
+				const nextUrl = getBookingFlowUrl({
+					lang,
+					stage: BOOKING_FLOW_STAGE.CONFIRMATION,
+					key: piid,
+				});
+				browserHistory.replace(nextUrl);
 			} else if (status === MICROAUTH_STATUS.INVALID) {
 				resetBookingFlow({ id, lang, pricing });
 			} else if (status === MICROAUTH_STATUS.FAILED) {
@@ -293,7 +300,7 @@ class MicroauthPage extends React.Component {
 		}
 	};
 
-	alertSvg = require('Static/svg/alert.svg');
+	alertSvg = require('../../../static/svg/alert.svg');
 
 	render() {
 		const {

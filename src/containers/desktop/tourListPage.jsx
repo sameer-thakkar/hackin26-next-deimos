@@ -44,19 +44,20 @@ class TourListPageElements extends React.Component {
 	constructor(props, context) {
 		super(props, context);
 		this.state = { isExitIntentPopupOpen: false };
-	}
 
-	componentDidMount() {
 		const {
 			hasSuperCategories,
 			fetchSuperCategories,
 			fetchCategory,
 			cityCode,
 			categoryId,
-			cookies,
-			params,
-			isBot,
-		} = this.props;
+		} = props;
+		if (!hasSuperCategories) fetchSuperCategories(cityCode, categoryId);
+		if (!cityCode) fetchCategory(cityCode, categoryId);
+	}
+
+	componentDidMount() {
+		const { categoryId, cookies, params, isBot } = this.props;
 		const { lang = 'en' } = params;
 		if (
 			CategoryUtils.isCustomHtmlExperimentApplicable(
@@ -73,8 +74,6 @@ class TourListPageElements extends React.Component {
 			);
 			LocalStore.write('customHtmlExperimentVariant', this.variantName);
 		}
-		if (!hasSuperCategories) fetchSuperCategories(cityCode, categoryId);
-		if (!cityCode) fetchCategory(cityCode, categoryId);
 	}
 
 	getPage() {

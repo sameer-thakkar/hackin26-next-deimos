@@ -25,8 +25,8 @@ class SortOrders extends React.PureComponent {
 
 	constructor(props) {
 		super(props);
-		this.svgFileLocationPopularity = require('Static/svg/feed-page.svg');
-		this.svgFileLocationPrice = require('Static/svg/tour-list-page.svg');
+		this.svgFileLocationPopularity = require('../../../static/svg/feed-page.svg');
+		this.svgFileLocationPrice = require('../../../static/svg/tour-list-page.svg');
 	}
 
 	onPopularityClicked = () => {

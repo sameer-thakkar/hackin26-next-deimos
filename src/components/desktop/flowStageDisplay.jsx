@@ -38,7 +38,6 @@ class FlowStageDisplay extends React.PureComponent {
 			case BOOKING_FLOW_STAGE.SVG_VARIANT:
 				return STAGES.TICKETS;
 			case BOOKING_FLOW_STAGE.SVG_CHECKOUT:
-			case BOOKING_FLOW_STAGE.SVG_CHECKOUT_OLD:
 				return STAGES.PAY;
 			default:
 				return STAGES.TICKETS;

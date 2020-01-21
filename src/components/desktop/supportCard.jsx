@@ -7,7 +7,7 @@ import LSpan from '../core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 const SupportCard = ({ currentCity, cookies }) => {
-	const tourListPageSVG = require('Static/svg/product.svg');
+	const tourListPageSVG = require('../../../static/svg/product.svg');
 	return (
 		<div className='support-card-wrapper'>
 			<div className='support-title'>

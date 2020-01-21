@@ -157,7 +157,7 @@ class BookingUserDetailsElements extends React.PureComponent {
 		}
 	};
 
-	boostersSvg = require('Static/svg/boosters.svg');
+	boostersSvg = require('../../../static/svg/boosters.svg');
 
 	renderUserFields = () => {
 		const { booking, cookies, user } = this.props;

@@ -1,0 +1,97 @@
+@import './common.less';
+
+.payment-card-wrapper {
+	.payment-card-header-wrapper {
+		display: flex;
+		align-items: center;
+
+		.payment-secure-svg-group {
+			margin-left: 5em;
+			height: 2.4em;
+
+			svg {
+				height: 2.4em;
+				margin-left: 2em;
+				padding: 0.3em 0;
+
+				&:last-child {
+					padding: 0;
+				}
+			}
+		}
+
+		span {
+			color: @charcoal;
+		}
+	}
+
+	.card-user-fields-wrapper {
+		.card-holder-name-wrapper {
+			width: 28em;
+		}
+
+		.card-details-wrapper {
+			display: flex;
+			align-items: flex-start;
+			margin-top: 1em;
+
+			.field-wrapper {
+				margin-right: 3em;
+			}
+
+			.card-number-wrapper {
+				width: 28em;
+				display: flex;
+				align-items: flex-end;
+				border-bottom: 2px solid @gray-lighter;
+
+				&.error {
+					border-bottom: 2px solid @pink;
+					svg {
+						width: 2.4em;
+						height: 2.4em;
+						margin-bottom: 0.4em;
+					}
+				}
+
+				.input-field-animated-wrapper {
+					flex: 1;
+				}
+
+				svg {
+					width: 6em;
+					height: 3.6em;
+				}
+			}
+
+			.card-expiry-wrapper {
+				width: 22em;
+			}
+
+			.card-cvv-wrapper {
+				width: 15em;
+			}
+		}
+
+		.address-wrapper {
+			display: flex;
+		}
+
+		.address-sub-wrapper {
+			border-bottom: 2px solid @gray-lighter;
+			flex: 1;
+		}
+
+		.address-zip-wrapper {
+			width: 25em;
+			border-bottom: 2px solid @gray-lighter;
+		}
+
+		.address-error {
+			font-size: 1.4em;
+			color: @pink;
+			padding: 2em 0 1em;
+			display: inline-block;
+		}
+	}
+}

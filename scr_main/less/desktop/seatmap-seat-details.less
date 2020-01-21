@@ -1,0 +1,124 @@
+@import './common.less';
+
+@gray_s: #9e9e9e;
+@lightergray_s: #f1f1f1;
+@lightgray_s: #f4f8f9;
+@green_s: #b8e986;
+@black_s: #000;
+@blue_s: #4a90e2;
+
+.seat-details-wrapper {
+	padding: 1em 0em;
+	background-color: white;
+	border-bottom: 1px solid @gray-eb;
+	border-right: 1px solid @gray-eb;
+
+	.seat-details {
+		padding: 0em 1.9em 0em 1.9em;
+		display: flex;
+
+		.seat-details-section {
+			display: flex;
+			flex-direction: column;
+			flex: 1;
+
+			.seat {
+				font-family: @font-family-bold;
+				font-size: 1.3em;
+				font-weight: normal;
+				color: @charcoal;
+				margin: 0.2em;
+			}
+
+			.name {
+				color: #ffbb58;
+			}
+
+			.addInfo {
+				font-family: @font-family;
+				opacity: 0.6;
+			}
+
+			.seat-heading {
+				font-family: @font-family-bold;
+				font-size: 2em;
+				font-weight: 500;
+			}
+
+			.non-visible {
+				visibility: hidden;
+			}
+
+			.original-price {
+				font-size: 1.1em;
+				text-decoration: line-through;
+			}
+
+			.discount {
+				color: @blue;
+			}
+
+			.item-value {
+				text-align: left;
+
+				span {
+					font-size: 1em;
+					font-weight: normal;
+					color: @black_s;
+				}
+			}
+		}
+
+		.start {
+			justify-content: center;
+			align-items: flex-start;
+		}
+
+		.end {
+			justify-content: center;
+			align-items: flex-end;
+		}
+
+		.seat-details-price {
+			display: flex;
+			flex: 1;
+
+			.seat-details-item {
+				display: inline-block;
+				float: left;
+				margin-right: 2em;
+
+				.item-heading {
+					text-align: left;
+
+					span {
+						font-size: 1.1em;
+						font-weight: 500;
+						color: @gray_s;
+					}
+				}
+
+				.item-value {
+					text-align: left;
+
+					span {
+						font-weight: 900;
+						font-size: 1.5em;
+					}
+				}
+
+				&.item-price {
+					padding-left: 2em;
+					margin-right: 1em;
+					float: right;
+
+					.item-value {
+						span {
+							color: @blue_s;
+						}
+					}
+				}
+			}
+		}
+	}
+}

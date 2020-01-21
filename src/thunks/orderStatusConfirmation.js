@@ -5,7 +5,6 @@ import {
 import fetch from 'Utils/fetchWrapper';
 import UrlUtils from 'Utils/urlUtils';
 import LogUtils from 'Utils/logUtils';
-import { notify } from 'Utils/notify';
 
 export const fetchOrderStatusConfirmation = id => dispatch => {
 	dispatch(fetchingOrderStatusConfirmation());
@@ -16,6 +15,5 @@ export const fetchOrderStatusConfirmation = id => dispatch => {
 		})
 		.catch(err => {
 			LogUtils.error(err);
-			notify.showNetworkError(err);
 		});
 };

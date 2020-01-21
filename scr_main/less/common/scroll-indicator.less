@@ -1,0 +1,48 @@
+@import 'common.less';
+
+.scroll-indicator {
+	display: inline-block;
+	position: absolute;
+	left: 50%;
+	padding: 0.5em;
+	border-radius: 50%;
+	background: fade(@blue, 30%);
+	transition: all 0.3s ease-in-out;
+	cursor: pointer;
+	margin: 2em 0;
+	.scroll-indicator-inner {
+		border-radius: 50%;
+		background: fade(@blue, 80%);
+		padding: 1em 1em 0.6em 1em;
+		transition: all 0.3s ease-in-out;
+		svg {
+			fill: fade(white, 80%);
+			transition: all 0.3s ease-in-out;
+			width: 1.8em;
+			height: 1.8em;
+		}
+	}
+
+	&.to-top {
+		.scroll-indicator-inner {
+			padding: 0.8em 1em;
+			svg {
+				transform: rotate(180deg);
+			}
+		}
+	}
+
+	&.hidden {
+		opacity: 0;
+	}
+
+	&:hover {
+		background: fade(@blue, 50%);
+		.scroll-indicator-inner {
+			background: @blue;
+			svg {
+				fill: white;
+			}
+		}
+	}
+}

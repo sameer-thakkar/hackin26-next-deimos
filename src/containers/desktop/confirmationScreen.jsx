@@ -1,29 +1,27 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import { Cookies, withCookies } from 'react-cookie';
-import { withRouter } from 'react-router';
+import { browserHistory, withRouter } from 'react-router';
 import styled from 'styled-components';
 import Heading from 'Components/common/heading';
 import ProductCardList from 'Components/common/productCardList';
 import VoucherConfirmation from 'Components/common/voucherConfirmation';
 import FreeTourSection from 'Components/desktop/freeTourSection';
-import { getPricePayableUsd } from 'Utils/breakupUtils';
 import BookingUtils from 'Utils/bookingUtils';
 import StringUtils from 'Utils/stringUtils';
-import LiveChatSalesTracker from 'Components/common/liveChatSalesTracker';
 import OrderStatusSection from 'Components/desktop/orderStatusSection';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import EmbedSvg from 'Components/core/common/embedSVG';
 import ConfirmationPageCTA from 'Components/desktop/confirmationPageCTA';
-import JetPrivilege from 'Components/desktop/jetPrivilege';
+import InterMiles from 'Components/desktop/interMiles';
 import ReadMoreBox from 'Components/core/common/readMoreBox';
 import HtmlSection from 'Components/common/htmlSection';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/core/common/conditional';
 import PageLoader from 'Components/core/common/pageLoader';
 import {
+	getBookingFlowUrl,
 	isCityExcludedFromViewingTickets,
-	isFirstVisitToSecureLink,
 } from 'Utils/bookingFlowUtils';
 import Logo from '../common/logo';
 import CashbackSection from 'Components/common/cashbackSection';
@@ -46,9 +44,11 @@ import {
 	mapStateToProps,
 	sendPageViewEvent,
 	shouldDisableTranslate,
+	trackLiveChatSales,
 } from 'Utils/confirmationScreen';
 import Analytics from 'Utils/analytics';
 import { notify } from 'Utils/notify';
+import UrlUtils from 'Utils/urlUtils';
 
 const VoucherAndFreeTourWrapper = styled.div`
 	position: relative;
@@ -95,7 +95,6 @@ class ConfirmationPage extends React.Component {
 		if (booking) {
 			this.onPageLoad();
 			this.setState({ storeHasData: true });
-			notify.show('Booking Successful', 'success', 3000);
 		} else {
 			fetchItineraryDetails(lang, piid, this.onBookingStoreHydration);
 		}
@@ -104,29 +103,19 @@ class ConfirmationPage extends React.Component {
 	componentDidUpdate() {
 		const {
 			booking,
-			product,
-			pricing,
 			orderStatusConfirmation,
 			tickets,
 			fetchTickets,
 			currentCityCode,
 		} = this.props;
-		const { fetchedOrderStatus } = this.state;
+		if (!booking) {
+			return;
+		}
 		const {
-			bookingResponse: {
-				secureId,
-				id: bookingId,
-				status: bookingStatus,
-				pricePayableUsd,
-				pricePayable,
-			},
+			bookingResponse: { secureId, id: bookingId, status: bookingStatus },
 			stage,
 		} = booking;
 		const { storeHasData } = this.state;
-		const orderStatus = getStatusText(
-			orderStatusConfirmation,
-			bookingStatus,
-		);
 		if (
 			getStatusText(orderStatusConfirmation, bookingStatus) ===
 				ORDER_STATUS_TYPES.COMPLETED &&
@@ -135,32 +124,7 @@ class ConfirmationPage extends React.Component {
 		) {
 			fetchTickets({ secureId, bookingId });
 		}
-		if (
-			orderStatus !== ORDER_STATUS_TYPES.UNCAPTURED &&
-			!fetchedOrderStatus &&
-			storeHasData
-		) {
-			this.setState(
-				{
-					fetchedOrderStatus: true,
-				},
-				() => {
-					Analytics.trackConversion({
-						product,
-						pricePayableUsd,
-						bookingId,
-						booking,
-						pricing,
-						pricePayable,
-					});
-					Analytics.sendOrderPurchaseAnalyticsEvent({
-						booking,
-						pricing,
-						product,
-					});
-				},
-			);
-		}
+		this.sendAnalyticsEvents();
 		if (!storeHasData && stage === BOOKING_FLOW_STAGE.CONFIRMATION) {
 			this.onPageLoad();
 			this.setState({ storeHasData: true });
@@ -194,12 +158,17 @@ class ConfirmationPage extends React.Component {
 		const {
 			bookingResponse: { id: orderId },
 		} = booking;
+		const email = BookingUtils.getUserEmailFromUserFields(booking);
 		fetchProductList({
 			cityCode: ProductUtils.getTourCityCode(product),
 			params: 'sort-type=TRENDING',
 		});
 		this.startApiCallTimer(orderId);
 		sendPageViewEvent({ product });
+		Analytics.sendVariableToDataLayer({
+			name: 'customerEmail',
+			value: email,
+		});
 	};
 
 	getProductList = () => (
@@ -210,6 +179,70 @@ class ConfirmationPage extends React.Component {
 		/>
 	);
 
+	sendAnalyticsEvents = () => {
+		const {
+			booking,
+			product,
+			pricing,
+			orderStatusConfirmation,
+			params: { lang, piid },
+			location,
+		} = this.props;
+		const { fetchedOrderStatus } = this.state;
+		const {
+			bookingResponse: {
+				id: bookingId,
+				status: bookingStatus,
+				pricePayableUsd,
+				pricePayable,
+			},
+		} = booking;
+		const { storeHasData } = this.state;
+		const shouldTrackConversion = UrlUtils.getConversionTrackingParameterFromUrl(
+			location,
+		);
+		const orderStatus = getStatusText(
+			orderStatusConfirmation,
+			bookingStatus,
+		);
+		if (
+			orderStatus !== ORDER_STATUS_TYPES.UNCAPTURED &&
+			!fetchedOrderStatus &&
+			storeHasData &&
+			shouldTrackConversion
+		) {
+			this.setState(
+				{
+					fetchedOrderStatus: true,
+				},
+				() => {
+					Analytics.trackConversion({
+						product,
+						pricePayableUsd,
+						bookingId,
+						booking,
+						pricing,
+						pricePayable,
+					});
+					Analytics.sendOrderPurchaseAnalyticsEvent({
+						booking,
+						pricing,
+						product,
+					});
+					trackLiveChatSales(booking, false);
+				},
+			);
+			notify.show('Booking Successful', 'success', 3000);
+			browserHistory.replace(
+				getBookingFlowUrl({
+					lang,
+					stage: BOOKING_FLOW_STAGE.CONFIRMATION,
+					key: piid,
+				}),
+			);
+		}
+	};
+
 	startApiCallTimer = orderId => {
 		this.apiCallTimer = setInterval(() => {
 			this.props.fetchOrderStatusConfirmation(orderId);
@@ -218,7 +251,7 @@ class ConfirmationPage extends React.Component {
 
 	showViewBooking = !!this.props.user;
 
-	productDesktopPageSvg = require('Static/svg/product');
+	productDesktopPageSvg = require('../../../static/svg/product.svg');
 
 	render() {
 		const { storeHasData } = this.state;
@@ -237,7 +270,6 @@ class ConfirmationPage extends React.Component {
 			user,
 			cookies,
 			host,
-			currentCityCode,
 		} = this.props;
 		const {
 			faq,
@@ -261,7 +293,6 @@ class ConfirmationPage extends React.Component {
 			status: bookingStatus,
 		} = bookingResponse;
 		const disableTranslate = shouldDisableTranslate({ product, params });
-		const pricePayableUsd = getPricePayableUsd(booking);
 		const isBroadwayProduct = CategoryUtils.isBroadwayBTTFProduct(id);
 		return (
 			<div className='product-booking-wrapper'>
@@ -399,13 +430,14 @@ class ConfirmationPage extends React.Component {
 						</Conditional>
 						<ConfirmationPageCTA phoneNumber={phoneNumber} />
 						<CashbackSection
+							product={product}
 							booking={booking}
-							currentCityCode={currentCityCode}
+							city={currentCity}
 							user={user}
 							cookies={cookies}
 							host={host}
 						/>
-						<JetPrivilege orderId={orderId} email={email} />
+						<InterMiles orderId={orderId} email={email} />
 					</div>
 					<div className='feed-container'>
 						<div className='heading-container'>
@@ -425,12 +457,6 @@ class ConfirmationPage extends React.Component {
 					</div>
 					<WishlistModal />
 				</div>
-				{isFirstVisitToSecureLink(booking) ? (
-					<LiveChatSalesTracker
-						amount={pricePayableUsd}
-						id={orderId}
-					/>
-				) : null}
 			</div>
 		);
 	}

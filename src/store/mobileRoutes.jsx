@@ -234,7 +234,17 @@ const paths = [
 					.then(loadRoute(cb))
 					.catch(errorLoading);
 			}}
-		/>
+		>
+			<Route
+				key='svgPaxScreen'
+				path='pax'
+				getComponent={(location, cb) => {
+					import('Containers/mobile/svgSelectPaxScreen.jsx')
+						.then(loadRoute(cb))
+						.catch(errorLoading);
+				}}
+			/>
+		</Route>
 		<Route
 			key='checkoutScreen-checkout'
 			path='checkout'
@@ -258,24 +268,6 @@ const paths = [
 			path='svg-checkout'
 			getComponent={(location, cb) => {
 				import('Containers/mobile/checkoutScreen.jsx')
-					.then(loadRoute(cb))
-					.catch(errorLoading);
-			}}
-		/>
-		<Route
-			key='oldCheckoutScreen'
-			path='checkout-old'
-			getComponent={(location, cb) => {
-				import('Containers/mobile/oldCheckoutScreen.jsx')
-					.then(loadRoute(cb))
-					.catch(errorLoading);
-			}}
-		/>
-		<Route
-			key='oldPaymentScreen'
-			path='payment'
-			getComponent={(location, cb) => {
-				import('Containers/mobile/oldPaymentScreen.jsx')
 					.then(loadRoute(cb))
 					.catch(errorLoading);
 			}}

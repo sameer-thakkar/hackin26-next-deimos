@@ -1,0 +1,214 @@
+@import 'common';
+@import 'seating-chart.less';
+@import '../core/desktop/layout';
+
+@tour-name-height: 4em;
+@seating-chart-padding: 3em;
+
+.new-variant-time-selection-wrapper {
+	.general-info-section {
+		display: flex;
+		align-items: flex-start;
+		padding: 2em 0 5rem 0;
+
+		.horizontal-align {
+			width: 20em;
+
+			.display-flex {
+				display: flex;
+				align-items: flex-start;
+			}
+
+			span {
+				font-size: 1.3rem;
+			}
+
+			svg {
+				width: 1.8em;
+				height: 1.8em;
+				fill: @charcoal;
+				margin-right: 1.2em;
+
+				&.tooltip-svg {
+					margin-left: 0.5em;
+				}
+			}
+		}
+
+		.cashback-info-section {
+			flex: none;
+
+			#info-icon {
+				margin-left: 2em;
+			}
+
+			.info-item {
+				cursor: pointer;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+			}
+		}
+
+		.seats-arrangement {
+			flex: 1;
+		}
+
+		// Adding extra styles to fb icon
+		.info-item-tooltip-container {
+			.core-tooltip-container {
+				z-index: 2323232;
+				transform: translate(-3em, 0.4em);
+				width: 27em;
+				margin-top: 0;
+				top: -0.5em;
+
+				.core-tooltip {
+					border: 1px solid #f3f3f3;
+					box-shadow: 0 2px 15px 0 rgba(103, 103, 103, 0.27);
+
+					.core-tooltip-text {
+						font-size: 1.2rem;
+					}
+				}
+
+				.core-tooltip:before {
+					box-shadow: -18px -8px 45px 0 hsla(0, 0%, 59%, 0.46);
+					right: 9em;
+				}
+
+				.product-page-tooltip {
+					font-size: 1.2rem;
+				}
+			}
+		}
+	}
+
+	.variant-seat-times-wrapper {
+		display: flex;
+		justify-content: flex-start;
+
+		.variant-slots-scrolling-wrapper {
+			border-top: solid 1px #eeeff2;
+		}
+
+		.seat-map-wrapper {
+			width: 37.5em;
+			margin-top: -5em;
+			padding: 0;
+			height: auto;
+
+			.svg-map-display-wrapper {
+				max-height: none;
+
+				.seating-chart-svg {
+					svg {
+						display: block;
+						margin: auto;
+					}
+				}
+			}
+
+			.tour-name {
+				height: @tour-name-height;
+				margin: 1em 2em 1em 0;
+				text-align: center;
+				display: none;
+
+				span {
+					font-size: 1.8em;
+					font-weight: 500;
+				}
+			}
+		}
+
+		.times-wrapper {
+			height: ~'calc(100vh - @{booking-page-header-height})';
+			flex: 1;
+			max-width: 130em;
+			overflow-y: auto;
+			margin: auto;
+
+			.schedule-info {
+				background: #f2f2f2;
+				display: inline-block;
+				border-radius: 3px;
+				padding: 0.8em 1.8em;
+				margin: 1em 3em 1em 0;
+			}
+
+			.scroll-indicator {
+				position: absolute;
+				left: 50%;
+				transform: translateX(-50%);
+			}
+		}
+
+		.variant-slots-outer-wrapper {
+			max-height: 1000em;
+			transition: all 0.3s ease-in-out;
+			border-bottom: 1px solid @gray-lighter;
+
+			&:last-child {
+				border-bottom: none;
+			}
+
+			&.hidden {
+				max-height: 0;
+				opacity: 0;
+			}
+		}
+	}
+
+	.scroll-indicator {
+		display: inline-block;
+		position: fixed;
+		left: ~'calc(50% - (@{booking-card-width} + 2*@{general-grid-padding})/2)';
+		bottom: 2em;
+		padding: 0.5em;
+		border-radius: 50%;
+		background: fade(@blue, 30%);
+		transition: all 0.3s ease-in-out;
+		cursor: pointer;
+
+		.scroll-indicator-inner {
+			border-radius: 50%;
+			background: fade(@blue, 80%);
+			padding: 1em 1em 0.6em 1em;
+			transition: all 0.3s ease-in-out;
+
+			svg {
+				fill: fade(white, 80%);
+				transition: all 0.3s ease-in-out;
+				width: 1.8em;
+				height: 1.8em;
+			}
+		}
+
+		&.to-top {
+			.scroll-indicator-inner {
+				padding: 0.8em 1em;
+
+				svg {
+					transform: rotate(180deg);
+				}
+			}
+		}
+
+		&.hidden {
+			opacity: 0;
+		}
+
+		&:hover {
+			background: fade(@blue, 50%);
+
+			.scroll-indicator-inner {
+				background: @blue;
+
+				svg {
+					fill: white;
+				}
+			}
+		}
+	}
+}

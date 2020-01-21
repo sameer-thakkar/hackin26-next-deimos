@@ -13,7 +13,7 @@ import {
 import StateUtils from 'Utils/stateUtils';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { checkPhoneNumberValidity } from 'Utils/validationUtils';
-import WebEngage from 'Components/common/webEngage';
+import Analytics from 'Utils/analytics';
 
 class CustomPhoneField extends React.Component {
 	static propTypes = {
@@ -106,7 +106,7 @@ class CustomPhoneField extends React.Component {
 				`+${countryDialCode}`,
 			);
 			onUserDetailsChange(id, newUserField);
-			WebEngage.setUserAttributes({
+			Analytics.setUserAttributes({
 				phoneCountryName: selectedCountry.name,
 				countryDialCode,
 			});

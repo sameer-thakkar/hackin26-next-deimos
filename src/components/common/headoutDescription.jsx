@@ -40,7 +40,7 @@ class HeadoutDescription extends React.PureComponent {
 		);
 	}
 
-	rcInviteSvg = require('Static/svg/rc-invite.svg');
+	rcInviteSvg = require('../../../static/svg/rc-invite.svg');
 
 	embeddedSvg = (
 		<EmbedSvg

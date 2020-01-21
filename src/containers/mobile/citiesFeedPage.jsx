@@ -61,23 +61,25 @@ class CitiesPageElements extends React.PureComponent {
 	};
 
 	componentDidMount() {
-		const {
-			cityCode,
-			cookies,
-			onMountDispatch,
-			trendingProductIds,
-		} = this.props;
+		const { cityCode, cookies, onMountDispatch } = this.props;
 		this.sendPageView();
 		onMountDispatch({ cityCode, cookies });
 		this.updateDocumentTitle();
-		AnalyticsUtils.setTopProductIds(trendingProductIds);
+		this.sendAnalyticEvents();
 	}
 
 	componentDidUpdate(prevProps) {
+		const {
+			cityCode,
+			cookies,
+			onCityChange,
+			trendingProductIds,
+		} = this.props;
 		this.updateDocumentTitle();
-		const { cityCode, cookies, onCityChange } = this.props;
 		if (cityCode !== prevProps.cityCode) {
 			onCityChange({ cityCode, cookies });
+		}
+		if (prevProps.trendingProductIds !== trendingProductIds) {
 			this.sendAnalyticEvents();
 		}
 	}
@@ -106,8 +108,17 @@ class CitiesPageElements extends React.PureComponent {
 	}
 
 	sendAnalyticEvents() {
-		const { cityDisplayName } = this.props;
+		const { cityDisplayName, trendingProductIds } = this.props;
+		const top10Products = AnalyticsUtils.getTopProductIds(
+			trendingProductIds,
+		);
 		updateUserAttributes({ lastCityViewed: cityDisplayName });
+		if (Array.isArray(top10Products) && top10Products.length) {
+			Analytics.trackEvent({
+				eventName: 'City Viewed',
+				top10Products,
+			});
+		}
 	}
 
 	updateDocumentTitle() {

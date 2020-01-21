@@ -12,7 +12,7 @@ class NoBookingsFound extends React.Component {
 
 	constructor(props) {
 		super(props);
-		this.noBookings = require('Static/svg/noBooking.svg');
+		this.noBookings = require('../../../static/svg/noBooking.svg');
 	}
 
 	onExploreClickLink = () => {

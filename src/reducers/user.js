@@ -1,5 +1,4 @@
 import { fromJS } from 'immutable';
-import WebEngage from 'Components/common/webEngage';
 import { CUSTOM_DIMENSIONS_KEYS, UserProfileTypes } from 'Constants/constants';
 import { ActionTypes } from 'Actions/user';
 import Analytics from 'Utils/analytics';
@@ -66,7 +65,7 @@ const onDeleteUser = () => {
 		name: CUSTOM_DIMENSIONS_KEYS.SIGNED_IN,
 		value: false,
 	});
-	WebEngage.trackUserLogout();
+	Analytics.trackUserLogout();
 	return initialStateReducer;
 };
 

@@ -7,6 +7,7 @@ import {
 	STORE_ENTITY_TYPE,
 	STORE_JS_VERSION,
 	TIMER_INFO_EXPERIMENT,
+	UNIT_ABBREVIATIONS,
 } from 'Constants/constants';
 import LocalStorage from './localStoreUtils';
 import LogUtils from './logUtils';
@@ -15,20 +16,6 @@ import { computeTimestampFromWildcard } from './timeUrgencyUtils';
 import { strings } from 'Constants/strings';
 
 class Gen {
-	/**
-	 * @deprecated use UrlUtils.getWepPathString() instead
-	 */
-	static getWebPathString(str) {
-		return str.toLowerCase().replace('_', '-');
-	}
-
-	/**
-	 * @deprecated use UrlUtils.getApiString() instead
-	 */
-	static getApiString(str) {
-		return str.toUpperCase().replace('-', '_');
-	}
-
 	static truncateWithEllipsis({ text = '', limit = 54 }) {
 		if (text.length < limit) {
 			return text;
@@ -60,35 +47,55 @@ class Gen {
 
 	/**
 	 * Formats the price with currency symbol and its precision
-	 * @param price number of string that can be parsed to number
-	 * @param currency Currency object with localSymbol and precision
+	 * @param price: Price Value as a Number
+	 * @param currency: Currency object with localSymbol and precision
+	 * @param truncate: Boolean value which governs whether the resulting price is truncated or not
 	 */
-	static formatPrice(price, currency) {
+	static formatPrice(price, currency, truncate = false) {
 		const { localSymbol } = currency;
-		return `${localSymbol}${Gen.formatPriceValue(price, currency)}`;
+		return `${localSymbol}${Gen.formatPriceValue(
+			price,
+			currency,
+			truncate,
+		)}`;
 	}
 
 	static floorPrice(price) {
-		let priceAsFloat = 0;
-		if (typeof price === 'string') {
-			priceAsFloat = parseFloat(price);
-		} else if (typeof price === 'number') {
-			priceAsFloat = price;
-		}
-		return Math.floor(priceAsFloat);
+		return Math.floor(parseFloat(price));
 	}
 
-	static formatPriceValue(price, currency) {
+	static formatPriceValue(price, currency, truncate = false) {
 		const { precision } = currency;
-		let priceAsFloat = 0;
-		if (typeof price === 'string') {
-			priceAsFloat = parseFloat(price);
-		} else if (typeof price === 'number') {
-			priceAsFloat = price;
+		const priceAsString = Gen.toFixedWithoutRounding(
+			parseFloat(price),
+			precision || 2,
+		);
+		if (truncate) {
+			return Gen.truncateNumber(parseFloat(priceAsString));
 		}
-		let priceAsString = `${priceAsFloat.toFixed(precision || 2)}`;
-		priceAsString = StringUtils.stripUnnecessaryDecimals(priceAsString);
-		return priceAsString;
+		return StringUtils.stripUnnecessaryDecimals(
+			parseFloat(priceAsString).toLocaleString(),
+		);
+	}
+
+	static truncateNumber(num) {
+		let truncatedNumber = num;
+		for (let i = UNIT_ABBREVIATIONS.length - 1; i >= 0; i--) {
+			const truncationSize = 10 ** ((i + 1) * 3);
+			if (num >= truncationSize) {
+				truncatedNumber =
+					Number(
+						Gen.toFixedWithoutRounding(num / truncationSize, 1),
+					).toLocaleString() + UNIT_ABBREVIATIONS[i];
+				break;
+			}
+		}
+		return truncatedNumber;
+	}
+
+	static toFixedWithoutRounding(num, precision) {
+		const precisionExp = 10 ** precision;
+		return Math.trunc(num * precisionExp) / precisionExp;
 	}
 
 	static clone(obj) {
@@ -271,6 +278,7 @@ class Gen {
 		const validBannerInfoFromLocalStore = bannerInfoFromStore
 			? Gen.getValidBannerInfoFromLocalStore(
 					location,
+					params,
 					currentCity,
 					bannerInfoFromStore,
 			  )
@@ -326,6 +334,20 @@ class Gen {
 		const height = BANNER_IMAGE_SIZE.HEIGHT;
 		const width = BANNER_IMAGE_SIZE.WIDTH;
 		return { height, width };
+	};
+
+	static filterPredicateFactory = () => {
+		const searchResultsByQuery = {};
+		return ({ query, list }) => {
+			if (searchResultsByQuery[query]) {
+				return searchResultsByQuery[query];
+			}
+			const filteredList = list.filter(({ selectionText }) =>
+				selectionText.toLowerCase().includes(query.toLowerCase()),
+			);
+			searchResultsByQuery[query] = filteredList;
+			return filteredList;
+		};
 	};
 }
 

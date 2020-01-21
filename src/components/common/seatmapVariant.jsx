@@ -53,7 +53,7 @@ export default class SeatmapVariant extends React.Component {
 	getProductImage() {
 		const { product } = this.props;
 		const imageUrl = ProductUtils.getPrimaryImageUrl(product);
-		return ImageUtils.getImgixImageUrlFixed(imageUrl, 1200, 400);
+		return ImageUtils.getImgixImageUrlFixed(imageUrl, 400, 300, 30);
 	}
 
 	componentName = 'product-select-page';

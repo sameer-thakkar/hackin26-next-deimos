@@ -4,12 +4,15 @@
 .core-tooltip-wrapper {
 	position: relative;
 	height: 0;
-
 	.core-tooltip-container {
 		position: absolute;
-		max-width: 25em;
+		width: 330px !important;
 		background-color: white;
 
+		.core-tooltip:before {
+			bottom: -0.6em;
+			left: 56% !important;
+		}
 		.core-tooltip {
 			position: relative;
 			padding: 1.5em 2em;
@@ -20,6 +23,7 @@
 				display: block;
 				width: 1.2em;
 				height: 1.2em;
+				display: none;
 				position: absolute;
 				background: white;
 				transform: rotateZ(45deg);
@@ -88,7 +92,7 @@
 
 	.core-tooltip-container {
 		position: static;
-		width: 25em;
+		width: 35em;
 
 		.core-tooltip {
 			position: static;
@@ -132,8 +136,9 @@
 
 	.core-tooltip-container {
 		bottom: 0;
-		margin-bottom: 1.2em;
+		margin-bottom: 2.5em;
 		width: 25em;
+		left: 0;
 	}
 
 	.core-tooltip:before {
@@ -180,4 +185,54 @@
 
 .core-tooltip-hide {
 	display: none !important;
+}
+
+.cashback-info-section {
+	text-align: left;
+	font-size: 1.2rem;
+	font-weight: 300;
+	cursor: pointer;
+
+	.display-flex {
+		display: flex;
+		align-items: center;
+		padding-right: 1em;
+	}
+
+	svg {
+		width: 1.2em;
+		height: 1.2em;
+		margin-right: 0.3em;
+
+		&.tooltip-svg {
+			fill: @charcoal;
+			margin-left: 0.5em;
+		}
+	}
+
+	#info-icon {
+		margin-left: 2em;
+	}
+
+	.info-item-wrapper {
+		margin-bottom: -2em;
+		padding-bottom: 2em;
+
+		.info-item {
+			cursor: pointer;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.tooltip-container {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+		.tooltip-icon {
+			margin-left: 4px;
+			height: 1.2em;
+		}
+	}
 }

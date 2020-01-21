@@ -115,9 +115,9 @@ class DateSelectorElement extends React.PureComponent {
 		});
 	};
 
-	productPageSvg = require('Static/svg/product-page.svg');
+	productPageSvg = require('../../../static/svg/product-page.svg');
 
-	arrowSvg = require('Static/svg/tour-list-page.svg');
+	arrowSvg = require('../../../static/svg/tour-list-page.svg');
 
 	render() {
 		const { isSeatMap } = this.props;

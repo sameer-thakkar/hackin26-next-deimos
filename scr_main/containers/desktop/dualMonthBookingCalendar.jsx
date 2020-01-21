@@ -1,0 +1,354 @@
+import React from 'react';
+import {withRouter} from 'next/router';
+import { connect } from 'react-redux';
+import { OrderedMap } from 'immutable';
+import moment from 'moment';
+/* Utils */
+import StateUtils from 'Utils/stateUtils';
+import DateUtils from 'Utils/dateUtils';
+import Gen from 'Utils/gen';
+import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
+import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
+/* Actions */
+import { setBookingDate, setBookingTime } from 'Actions/booking';
+/* Components */
+import DateBig from 'Components/common/dateBig';
+import DatePickerBigBase from 'Components/common/datePickerBig';
+import EmbedSvg from 'Components/core/common/embedSVG';
+import Loader from 'Components/core/common/pageLoader';
+import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
+import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import { PAGE_TYPES } from 'Constants/constants';
+
+const MonthScrollDir = { LEFT: -1, RIGHT: +1 };
+
+class BookingCalendarPopup extends DatePickerBigBase {
+
+	componentDidMount() {
+		const { inventoryMap, shouldScrollIntoView } = this.props;
+		if (inventoryMap) {
+			this.computeMonthDateMap();
+		}
+		if (shouldScrollIntoView) {
+			requestAnimFrame(() => {
+				const elem = this.selfRef.current;
+				elem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+			});
+		}
+	}
+
+	componentDidUpdate(prevProps) {
+		if (this.props.inventoryMap !== prevProps.inventoryMap) {
+			this.computeMonthDateMap();
+		}
+	}
+
+	computeMonthDateMap() {
+		this.computeMinInventoryMap();
+		this.monthDateMap = new OrderedMap(
+			this.getDateLists().map(item => [item.name, item.dates]),
+		);
+		if (this.props.selectedDate) {
+			const currentVisibleMonth = DateUtils.formatInMonthTitleFormat(
+				this.props.selectedDate,
+			);
+			let currMonthIndex = this.monthDateMap
+				.keySeq()
+				.findIndex(x => x === currentVisibleMonth);
+			let nextVisibleMonthIndex =
+				currMonthIndex >= this.monthDateMap.size - 1
+					? null
+					: currMonthIndex + 1;
+			//If users selects last month, show nextMonth as currentMonth
+			if (nextVisibleMonthIndex === null && this.monthDateMap.size > 1) {
+				currMonthIndex -= 1;
+				nextVisibleMonthIndex = this.monthDateMap.size - 1;
+			}
+			this.setState({
+				currVisibleMonth:
+					currMonthIndex || currMonthIndex === 0
+						? this.monthDateMap.keySeq().toArray()[currMonthIndex]
+						: null,
+				nextVisibleMonth: nextVisibleMonthIndex
+					? this.monthDateMap.keySeq().toArray()[
+							nextVisibleMonthIndex
+					  ]
+					: null,
+			});
+		} else {
+			this.setState({
+				currVisibleMonth: this.monthDateMap.keySeq().first(),
+				nextVisibleMonth: this.monthDateMap.keySeq().toArray()[1],
+			});
+		}
+	}
+
+	contains(target) {
+		this.base.contains(target);
+	}
+
+	getFirstAvailableTimeKey = timeInventoryMap =>
+		timeInventoryMap
+			.valueSeq()
+			.flatten(true)
+			.groupBy(inv => inv.get('startTime'))
+			.keySeq()
+			.get(0);
+
+	onDateSelected = dateString => {
+		const {
+			pricing,
+			booking,
+			useGetTicketsClicked,
+			isGetTicketsClicked,
+			onDateSelected,
+			onTimeSelected,
+			onClose,
+			currentPage,
+		} = this.props;
+		const { id } = booking;
+		const timeInventoryMap = pricing.getIn(['inventoryMap', dateString]);
+		const changeQuery = currentPage === PAGE_TYPES.BOOKING;
+		onDateSelected({ id, date: dateString }, changeQuery);
+		// set the first available date on date change
+		onTimeSelected(
+			{ id, time: this.getFirstAvailableTimeKey(timeInventoryMap) },
+			changeQuery,
+		);
+		onClose();
+		// Automatically move to next page
+		if (useGetTicketsClicked && isGetTicketsClicked) {
+			// NOTE: setting selectedDate explicitly since booking object doesn't update via mapStateToProps
+			BookingFlowUtils.routeToBookingFlow(
+				id,
+				pricing,
+				booking.set('selectedDate', dateString),
+			);
+		}
+	};
+
+	getCalendarHTML(isSecondMonth) {
+		const { currVisibleMonth, nextVisibleMonth } = this.state;
+		const monthDivs = this.getMonthDiv(currVisibleMonth);
+		const nextMonthDivs = this.getMonthDiv(nextVisibleMonth);
+		return (
+			<div className='date-picker-big-dual-month'>
+				<div className='date-picker'>
+					{isSecondMonth ? nextMonthDivs : monthDivs}
+				</div>
+			</div>
+		);
+	}
+
+	getDaysDiv = () => {
+		const dayInitials = moment.weekdaysMin();
+		const divArray = dayInitials.map((day, index) => (
+			<div className='day-wrapper' key={index}>
+				<LSpan>{day}</LSpan>
+			</div>
+		));
+		return (
+			<div className='day-list-container-dual-month'>
+				<div className='day-list first-mont'>{divArray}</div>
+			</div>
+		);
+	};
+
+	onClickDateBig = (priceTag, date) => {
+		const { selectedDate, onClose } = this.props;
+		const selectedDateAsString = String(selectedDate);
+		const fullDateAsString = DateUtils.format(date, 'yyyy-mm-dd');
+		if (selectedDateAsString === fullDateAsString) {
+			onClose();
+		} else if (priceTag) {
+			this.onDateSelected(fullDateAsString);
+		}
+	};
+
+	getDateComp = (date, priceTag, key) => {
+		const { selectedDate } = this.props;
+		let priceAsString = '';
+		if (priceTag) {
+			const { price, currency } = priceTag;
+			priceAsString = Gen.formatPrice(Gen.floorPrice(price), currency);
+		}
+		const selectedDateAsString = String(selectedDate);
+		const fullDateAsString = DateUtils.format(date, 'yyyy-mm-dd');
+		return (
+			<DateBig
+				isAvailable={Boolean(priceTag)}
+				dateAsString={String(date.getDate())}
+				priceAsString={priceAsString}
+				cutPriceAsString={''}
+				onClick={() => this.onClickDateBig(priceTag, date)}
+				isEmpty={false}
+				key={key}
+				isSeatMap={true}
+				fullDate={fullDateAsString}
+				selectedDate={selectedDateAsString}
+			/>
+		);
+	};
+
+	getMonthDiv(month) {
+		return (
+			<div className='month-list' key={month}>
+				<div className='month-wrapper'>
+					<div className='date-list'>
+						{this.monthDateMap.get(month)}
+					</div>
+				</div>
+			</div>
+		);
+	}
+
+	onMonthChange = direction => {
+		const { nextVisibleMonth, currVisibleMonth } = this.state;
+		const availMonths = this.monthDateMap.keySeq();
+		const currIndex = availMonths.findIndex(x => x === currVisibleMonth);
+		const nextIndex = nextVisibleMonth
+			? availMonths.findIndex(x => x === nextVisibleMonth)
+			: null;
+		if (currIndex < 0 || currIndex >= availMonths.size) {
+			return;
+		}
+		this.setState({
+			currVisibleMonth: availMonths.get(currIndex + direction),
+			nextVisibleMonth: nextIndex
+				? availMonths.get(nextIndex + direction)
+				: null,
+		});
+	};
+
+	getMonthHead = isSecondMonth => {
+		// TODO: Adjust arrows here
+		const { nextVisibleMonth, currVisibleMonth } = this.state;
+		const currMonthIndex = this.monthDateMap
+			.keySeq()
+			.findIndex(x => x === currVisibleMonth);
+		const leftButton = !isSecondMonth ? (
+			<div
+				className='scroll-left'
+				onClick={() => this.onMonthChange(MonthScrollDir.LEFT)}
+			>
+				<EmbedSvg path={this.arrowSvg} symbolID='left-arrow' />
+			</div>
+		) : null;
+		const rightButton = isSecondMonth ? (
+			<div
+				className='scroll-right'
+				onClick={() => this.onMonthChange(MonthScrollDir.RIGHT)}
+			>
+				<EmbedSvg path={this.arrowSvg} symbolID='left-arrow' />
+			</div>
+		) : null;
+		return (
+			<div className='month-title'>
+				{currMonthIndex <= 0 ? null : leftButton}
+				{!isSecondMonth ? (
+					<span className='monthName first'>{currVisibleMonth}</span>
+				) : null}
+				{nextVisibleMonth && isSecondMonth ? (
+					<span className='monthName second'>{nextVisibleMonth}</span>
+				) : null}
+				{currMonthIndex >= this.monthDateMap.size - 2
+					? null
+					: rightButton}
+			</div>
+		);
+	};
+
+	getCalendarLoaderView = () => (
+		<div
+			className='booking-calendar-container-dual-month'
+			onClick={e => this.onOutsideClick(e)}
+		>
+			<div className='booking-calendar-wrapper-dual-month'>
+				<Loader />
+			</div>
+		</div>
+	);
+
+	onOutsideClick = e => {
+		if (e.target.className === 'booking-calendar-container-dual-month') {
+			this.props.onClose();
+		}
+	};
+
+	// enhance with Click Outside
+	handleClickOutside = e => {
+		const { excludedClassesForClosingCalendar, onClose } = this.props;
+		if (
+			!excludedClassesForClosingCalendar.includes(
+				e.target.getAttribute('class'),
+			)
+		) {
+			onClose();
+		}
+	};
+
+	selfRef = React.createRef();
+
+	arrowSvg = require('static/svg/product-page.svg');
+
+	render() {
+		if (!this.monthDateMap) {
+			return this.getCalendarLoaderView();
+		}
+		return (
+			<div
+				className={`booking-calendar-container-dual-month ${
+					this.monthDateMap.size === 1 ? 'single-month' : null
+				}`}
+				onClick={e => this.onOutsideClick(e)}
+			>
+				<div
+					className='booking-calendar-wrapper-dual-month first-month notranslate'
+					ref={this.selfRef}
+				>
+					<div className='top-bar'>
+						{this.getMonthHead(false)}
+						{this.getDaysDiv()}
+					</div>
+					{this.getCalendarHTML(false)}
+					{/*<div className='bottom-bar'>*/}
+					{/*<LSpan>{strings.formatString(strings.HORIZONTAL_DATE_LIST.FOOTNOTE, `${currencyName} (${localSymbol})`)}</LSpan>*/}
+					{/*</div>*/}
+				</div>
+				<div className='booking-calendar-wrapper-dual-month next-month notranslate'>
+					<div className='top-bar'>
+						{this.getMonthHead(true)}
+						{this.getDaysDiv()}
+					</div>
+					{this.getCalendarHTML(true)}
+				</div>
+			</div>
+		);
+	}
+}
+
+const mapStateToProps = (state, ownProps) => ({
+	inventoryMap: StateUtils.getPricing(state, ownProps.id)
+		? StateUtils.getInventoryMap(state, ownProps.id)
+		: null,
+	selectedDate: StateUtils.getSelectedDate(state, ownProps.id),
+	currentPage: StateUtils.getCurrentPage(state),
+	location: ownProps.router
+});
+
+const mapDispatchToProps = dispatch => ({
+	onDateSelected({ id, date }, changeQuery) {
+		dispatch(setBookingDate({ id, date }, changeQuery));
+	},
+	onTimeSelected({ id, time }, changeQuery) {
+		dispatch(setBookingTime({ id, time }, changeQuery));
+	},
+});
+
+const DualMonthCalendar = withRouter(
+	connect(
+		mapStateToProps,
+		mapDispatchToProps,
+	)(enhanceWithClickOutside(BookingCalendarPopup)),
+);
+export default DualMonthCalendar;

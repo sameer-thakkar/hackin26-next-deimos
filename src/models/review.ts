@@ -17,8 +17,8 @@ export class Review extends Record({
 	public tourId: number;
 	public customerUserId: number;
 	public nonCustomerName: string;
-	public nonCustomerCountryCode: string;
-	public reviewerImageUrl: string;
+	public nonCustomerCountryCode?: string;
+	public reviewerImageUrl?: string;
 	public rating: number;
 	public title: string;
 	public content: string;

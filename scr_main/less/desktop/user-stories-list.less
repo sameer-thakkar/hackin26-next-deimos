@@ -1,0 +1,30 @@
+@import 'common.less';
+
+.user-stories-container {
+	max-width: 135rem;
+	margin-left: auto;
+	margin-right: auto;
+	overflow-y: hidden;
+	overflow-x: hidden;
+	padding-bottom: 4em;
+
+	.page-loader {
+		height: auto;
+		.spinning-loader {
+			top: 1em;
+		}
+	}
+
+	.arrow-button-list-wrapper {
+		max-width: 130em;
+		// margin-left: auto;
+		margin-right: auto;
+		padding: 0 4em;
+	}
+
+	&.arrows-hidden {
+		.arrow-button-wrapper {
+			display: none;
+		}
+	}
+}

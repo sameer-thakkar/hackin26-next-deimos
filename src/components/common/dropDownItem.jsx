@@ -13,7 +13,7 @@ class DropDownItem extends React.Component {
 
 	constructor(props) {
 		super(props);
-		this.alertSVG = require('Static/svg/alert.svg');
+		this.alertSVG = require('../../../static/svg/alert.svg');
 	}
 
 	onClick = () => {

@@ -1,0 +1,50 @@
+@import './common.less';
+
+.week-availability-wrapper {
+	overflow: auto hidden;
+	max-height: 10em;
+	opacity: 1;
+	.-transition();
+	&.hidden {
+		opacity: 0;
+		max-height: 0;
+		.week-availability-card {
+			margin-top: 0;
+		}
+	}
+	.week-availability-card {
+		margin-top: 1.6em;
+		.-box-shadow(0 2.5px 12.5px 0 rgba(0, 0, 0, 0.08));
+		border-radius: 2px;
+		padding: 1.2em;
+		display: flex;
+		cursor: pointer;
+
+		&:active {
+			background: @gray-lighter;
+		}
+	}
+	.week-availability {
+		flex: 1;
+		display: flex;
+		justify-content: space-between;
+
+		.day-availability {
+			color: @gray-light;
+			span {
+				font-size: @font-size-s1;
+				text-transform: uppercase;
+			}
+
+			&.available {
+				color: @cyan;
+			}
+		}
+	}
+	svg {
+		margin-left: 2em;
+		fill: @cyan;
+		width: 1.4em;
+		height: 1.4em;
+	}
+}

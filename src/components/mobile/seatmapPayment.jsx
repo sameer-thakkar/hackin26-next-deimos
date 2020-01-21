@@ -7,12 +7,12 @@ import { SeatmapCheckout as SeatmapCheckoutBase } from 'Components/common/seatma
 import { notify } from 'Utils/notify';
 import CashbackEligible from './cashbackEligible';
 import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
-import { showCashbackInfoSection } from 'Utils/bookingFlowUtils';
 import ProductFooterButton from './productFooterButton';
 import EmbedSvg from 'Components/core/common/embedSVG';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import Conditional from 'Components/core/common/conditional';
+import { showCashbackInfoSection } from 'Utils/hostUtils';
 
 class SeatmapPayment extends SeatmapCheckoutBase {
 	static propTypes = {
@@ -205,7 +205,7 @@ class SeatmapPayment extends SeatmapCheckoutBase {
 		);
 	};
 
-	productPageSvg = require('Static/svg/product.svg');
+	productPageSvg = require('../../../static/svg/product.svg');
 
 	render() {
 		return <div key={true}>{this.getPaymentScreen()}</div>;

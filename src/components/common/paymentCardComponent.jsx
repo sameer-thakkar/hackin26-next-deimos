@@ -131,6 +131,7 @@ export default class PaymentCardComponent extends React.PureComponent {
 			) {
 				onCardNumberChange(normalizedNewValue);
 			}
+			this.setPaymentCardIcon(normalizedNewValue);
 		}
 	};
 

@@ -16,7 +16,7 @@ import smoothScroll from 'Utils/scrollUtils';
 import { getBookingHeaderHeight } from 'Utils/domUtils';
 import Conditional from 'Components/core/common/conditional';
 import { setUserDetails } from 'Actions/booking';
-import WebEngage from 'Components/common/webEngage';
+import Analytics from 'Utils/analytics';
 
 class CustomPhoneField extends React.Component {
 	static propTypes = {
@@ -138,11 +138,11 @@ class CustomPhoneField extends React.Component {
 				errorMessage: null,
 			});
 			const newUserField = userFields.setIn(
-				[0, 2, 'countryDialCode'],
+				[0, 1, 'countryDialCode'],
 				`+${countryDialCode}`,
 			);
 			onUserDetailsChange(id, newUserField);
-			WebEngage.setUserAttributes({
+			Analytics.setUserAttributes({
 				phoneCountryName: selectedCountry.name,
 				countryDialCode,
 			});

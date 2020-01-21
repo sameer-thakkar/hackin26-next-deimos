@@ -12,10 +12,9 @@ import {
 import { fetchCities } from 'Thunks/city';
 import { fetchCurrencies } from 'Thunks/currency';
 import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
-import Footer from '../common/footer';
+import Footer from './footer';
 import Header from '../common/header';
-import { redirect } from 'Server/errors';
-import WebEngage from 'Components/common/webEngage';
+import { redirect, notFound } from 'Server/errors';
 import Notifications from 'Utils/notify';
 import UrlUtils from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
@@ -34,8 +33,9 @@ import FacebookSDK from 'Components/common/facebookSDK';
 import SiftAnalytics from 'Components/common/sift';
 import AnalyticsUtils from 'Utils/analyticsUtils';
 import EnvUtils from 'Utils/envUtils';
-import GoogleAuth from 'Components/common/googleAuth';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
+import Security from 'Server/security';
+import Conditional from 'Components/core/common/conditional';
 
 class AppElements extends React.Component {
 	static propTypes = {
@@ -48,6 +48,7 @@ class AppElements extends React.Component {
 		backendExperimentMap: PropTypes.object,
 		currentPage: PropTypes.string,
 		location: PropTypes.object,
+		user: PropTypes.object,
 		host: PropTypes.string.isRequired,
 		cookies: PropTypes.instanceOf(Cookies).isRequired,
 	};
@@ -63,6 +64,7 @@ class AppElements extends React.Component {
 
 	setCustomDimension = () => {
 		const {
+			user,
 			cookies,
 			city: { currentCityCode },
 			currentPage,
@@ -70,6 +72,7 @@ class AppElements extends React.Component {
 			params,
 		} = this.props;
 		AnalyticsUtils.setCustomDimensions({
+			isSignedIn: !!user,
 			hsId: cookies.get(CUSTOM_DIMENSIONS_KEYS.HSID),
 			currentCity: currentCityCode,
 			currentPageType: currentPage,
@@ -112,9 +115,9 @@ class AppElements extends React.Component {
 			city,
 			params,
 		} = this.props;
+		const isHelpPage = UrlUtils.doesLocationIncludeString('help', location);
 		const headerClass =
-			isBookingFlowPage({ currentPage, location }) ||
-			UrlUtils.doesLocationIncludeString('help', location)
+			isBookingFlowPage({ currentPage, location }) || isHelpPage
 				? ''
 				: 'header-spacing';
 		return (
@@ -126,9 +129,9 @@ class AppElements extends React.Component {
 				<Notifications key='notifications' />
 				{this.shouldShowHeader() ? <Header key='header' /> : null}
 				{this.applyLanguageSupport(paramLang)}
-				{!UrlUtils.doesLocationIncludeString('help', location) ? (
+				<Conditional if={!isHelpPage}>
 					<LiveChat key='live-chat' />
-				) : null}
+				</Conditional>
 				<PromotionalPopup key='promotional-popup' location={location} />
 				<div
 					key='content-main'
@@ -142,12 +145,11 @@ class AppElements extends React.Component {
 					city={city}
 					params={params}
 				/>
-				<GoogleAuth key='google-auth' host={host} />
+
 				<FacebookSDK key='fb-sdk' />
 				<SiftAnalytics key='sift-sdk' />
 				<FullStory key='fullstory' />
 				<Vero key='vero' />
-				<WebEngage key='webengage' />
 				<HasOffers key='has-offers' />
 				{this.shouldShowFooter() &&
 				!UrlUtils.doesLocationIncludeString('help', location) ? (
@@ -186,6 +188,7 @@ const mapStateToProps = (state, ownProps) => ({
 	backendExperimentMap: state.get('experimentVariantMap'),
 	currentPage: state.get('page').get('currentPage'),
 	currencyCode: StateUtils.getCurrentCurrency(state),
+	user: StateUtils.getUser(state),
 	host: StateUtils.getHost(state),
 });
 
@@ -217,7 +220,11 @@ const fetchData = ({ store, params }) => {
 	]);
 };
 
-const checkForRedirect = ({ params, location }) => {
+const handlePageRequest = ({ params, location, cookies: { cookies } }) => {
+	if (!Security.hasValidCookie(cookies)) {
+		return Promise.reject(notFound(`Page not found`));
+	}
+
 	const { lang: paramLang } = params;
 	if (paramLang && ACTIVE_LANGUAGE_CODES.indexOf(paramLang) < 0) {
 		const sanitizedPathname = location.pathname.replace(
@@ -231,7 +238,7 @@ const checkForRedirect = ({ params, location }) => {
 	return Promise.resolve();
 };
 
-const prePush = pageInfo => checkForRedirect(pageInfo);
+const prePush = pageInfo => handlePageRequest(pageInfo);
 
 const connectApp = connect(
 	mapStateToProps,

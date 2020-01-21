@@ -4,7 +4,7 @@ import EmbedSvg from 'Components/core/common/embedSVG';
 import LoginWrapper from 'Components/common/loginWrapper';
 
 const CreditsShare = ({ priceString, user }) => {
-	const productSvg = require('Static/svg/product.svg');
+	const productSvg = require('../../../static/svg/product.svg');
 	return (
 		<div className='credits-share-wrapper'>
 			<div className='credits-share'>

@@ -2,17 +2,13 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import { connect } from 'react-redux';
-import { Link, withRouter } from 'react-router';
+import { browserHistory, Link, withRouter } from 'react-router';
 import { Cookies, withCookies } from 'react-cookie';
 import EnvUtils from 'Utils/envUtils';
 import Heading from 'Components/common/heading';
 import ProductCardGrid from 'Components/mobile/productCardGrid';
 import Gen from 'Utils/gen';
-import {
-	getBreakup,
-	getPricePayable,
-	getPricePayableUsd,
-} from 'Utils/breakupUtils';
+import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
 import OrderStatusSection from 'Components/mobile/orderStatusSection';
 import EmbedSvg from 'Components/core/common/embedSVG';
 import UrlUtils from 'Utils/urlUtils';
@@ -28,15 +24,14 @@ import {
 	ORDER_STATUS_API_POLLING_INTERVAL,
 	ORDER_STATUS_TYPES,
 } from 'Constants/constants';
-import LiveChatSalesTracker from 'Components/common/liveChatSalesTracker';
 import ReadMoreBox from 'Components/core/common/readMoreBox';
 import HtmlSection from 'Components/common/htmlSection';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import PageLoader from 'Components/core/common/pageLoader';
 import {
+	getBookingFlowUrl,
 	isCityExcludedFromViewingTickets,
-	isFirstVisitToSecureLink,
 	isSeatmap,
 } from 'Utils/bookingFlowUtils';
 import Conditional from 'Components/core/common/conditional';
@@ -54,6 +49,7 @@ import {
 	onViewMoreTrendingClick,
 	sendPageViewEvent,
 	shouldDisableTranslate,
+	trackLiveChatSales,
 } from 'Utils/confirmationScreen';
 import loaderUntilDeferred from 'Components/core/common/loaderUntilDeferred';
 import Analytics from 'Utils/analytics';
@@ -61,7 +57,7 @@ import SeatmapUtils from 'Utils/seatmapUtils';
 import { notify } from 'Utils/notify';
 
 if (!EnvUtils.isServer()) {
-	require('Less/mobile/product-confirm-page.less');
+	require('Less/mobile/confirmation-screen.less');
 }
 
 class ConfirmationPage extends React.Component {
@@ -105,7 +101,6 @@ class ConfirmationPage extends React.Component {
 		if (booking) {
 			this.onPageLoad();
 			this.setState({ storeHasData: true });
-			notify.show('Booking Successful', 'success', 3000);
 		} else {
 			fetchItineraryDetails(lang, piid, this.onBookingStoreHydration);
 		}
@@ -114,29 +109,19 @@ class ConfirmationPage extends React.Component {
 	componentDidUpdate() {
 		const {
 			booking,
-			product,
-			pricing,
 			orderStatusConfirmation,
 			tickets,
 			fetchTickets,
 			currentCityCode,
 		} = this.props;
-		const { fetchedOrderStatus } = this.state;
+		if (!booking) {
+			return;
+		}
 		const {
-			bookingResponse: {
-				secureId,
-				id: bookingId,
-				status: bookingStatus,
-				pricePayableUsd,
-				pricePayable,
-			},
+			bookingResponse: { secureId, id: bookingId, status: bookingStatus },
 			stage,
 		} = booking;
 		const { storeHasData } = this.state;
-		const orderStatus = getStatusText(
-			orderStatusConfirmation,
-			bookingStatus,
-		);
 		if (
 			getStatusText(orderStatusConfirmation, bookingStatus) ===
 				ORDER_STATUS_TYPES.COMPLETED &&
@@ -145,32 +130,7 @@ class ConfirmationPage extends React.Component {
 		) {
 			fetchTickets({ secureId, bookingId });
 		}
-		if (
-			orderStatus !== ORDER_STATUS_TYPES.UNCAPTURED &&
-			!fetchedOrderStatus &&
-			storeHasData
-		) {
-			this.setState(
-				{
-					fetchedOrderStatus: true,
-				},
-				() => {
-					Analytics.trackConversion({
-						product,
-						pricePayableUsd,
-						bookingId,
-						booking,
-						pricing,
-						pricePayable,
-					});
-					Analytics.sendOrderPurchaseAnalyticsEvent({
-						booking,
-						pricing,
-						product,
-					});
-				},
-			);
-		}
+		this.sendAnalyticsEvents();
 		if (!storeHasData && stage === BOOKING_FLOW_STAGE.CONFIRMATION) {
 			this.onPageLoad();
 			this.setState({ storeHasData: true });
@@ -204,12 +164,17 @@ class ConfirmationPage extends React.Component {
 		const {
 			bookingResponse: { id: orderId },
 		} = booking;
+		const email = BookingUtils.getUserEmailFromUserFields(booking);
 		fetchProductList({
 			cityCode: ProductUtils.getTourCityCode(product),
 			params: 'sort-type=TRENDING',
 		});
 		this.startApiCallTimer(orderId);
 		sendPageViewEvent({ product });
+		Analytics.sendVariableToDataLayer({
+			name: 'customerEmail',
+			value: email,
+		});
 	};
 
 	getProductList = () => (
@@ -305,6 +270,7 @@ class ConfirmationPage extends React.Component {
 				<EmbedSvg symbolID='pin-icon' path={this.productSvg} />
 				<div className='pinned-section-content'>
 					<LSpan>{strings.CNFCM_THIS_IS_NOT_FINAL_TICKET}</LSpan>
+					&nbsp;
 					<span className='email'>{email}</span>
 				</div>
 			</div>
@@ -314,7 +280,10 @@ class ConfirmationPage extends React.Component {
 		const { product, pricing, booking } = this.props;
 		const { name: productName, currency } = product;
 		const { bookingResponse } = booking;
-		const { pricePayableClientCurrencyAmount } = bookingResponse;
+		const {
+			pricePayableClientCurrencyAmount,
+			pricePayableClientCurrencySymbol,
+		} = bookingResponse;
 		const isSeatmapProduct = isSeatmap(pricing);
 		const ticketDesc = isSeatmapProduct
 			? SeatmapUtils.getTicketDescription(booking, pricing)
@@ -326,6 +295,11 @@ class ConfirmationPage extends React.Component {
 		const pricePayable =
 			getPricePayable(breakup) || pricePayableClientCurrencyAmount;
 		const { localSymbol } = currency;
+		const currencyPrefix = pricePayableClientCurrencySymbol || localSymbol;
+		const price = `${currencyPrefix}${Gen.formatPriceValue(
+			pricePayable,
+			currency,
+		)}`;
 		return (
 			<div className='ticket-details'>
 				<div className='line-one'>
@@ -336,10 +310,7 @@ class ConfirmationPage extends React.Component {
 						)}`}</span>
 					</div>
 					<div className='price-right'>
-						<div className='price-currency'>{localSymbol}</div>
-						<div className='price-value'>
-							{Gen.formatPriceValue(pricePayable, currency)}
-						</div>
+						{price}
 						{this.showViewBooking ? (
 							<EmbedSvg
 								path={this.productSvg}
@@ -358,6 +329,70 @@ class ConfirmationPage extends React.Component {
 		);
 	};
 
+	sendAnalyticsEvents = () => {
+		const {
+			booking,
+			product,
+			pricing,
+			orderStatusConfirmation,
+			params: { lang, piid },
+			location,
+		} = this.props;
+		const { fetchedOrderStatus } = this.state;
+		const {
+			bookingResponse: {
+				id: bookingId,
+				status: bookingStatus,
+				pricePayableUsd,
+				pricePayable,
+			},
+		} = booking;
+		const { storeHasData } = this.state;
+		const shouldTrackConversion = UrlUtils.getConversionTrackingParameterFromUrl(
+			location,
+		);
+		const orderStatus = getStatusText(
+			orderStatusConfirmation,
+			bookingStatus,
+		);
+		if (
+			orderStatus !== ORDER_STATUS_TYPES.UNCAPTURED &&
+			!fetchedOrderStatus &&
+			storeHasData &&
+			shouldTrackConversion
+		) {
+			this.setState(
+				{
+					fetchedOrderStatus: true,
+				},
+				() => {
+					Analytics.trackConversion({
+						product,
+						pricePayableUsd,
+						bookingId,
+						booking,
+						pricing,
+						pricePayable,
+					});
+					Analytics.sendOrderPurchaseAnalyticsEvent({
+						booking,
+						pricing,
+						product,
+					});
+					trackLiveChatSales(booking, true);
+				},
+			);
+			notify.show('Booking Successful', 'success', 3000);
+			browserHistory.replace(
+				getBookingFlowUrl({
+					lang,
+					stage: BOOKING_FLOW_STAGE.CONFIRMATION,
+					key: piid,
+				}),
+			);
+		}
+	};
+
 	addToCalendar = () => this.setState({ showAddToCalendarPopup: true });
 
 	shareExperience = () => this.setState({ showShareExperiencePopup: true });
@@ -370,9 +405,9 @@ class ConfirmationPage extends React.Component {
 
 	showViewBooking = !!this.props.user;
 
-	productSvg = require('Static/svg/product.svg');
+	productSvg = require('../../../static/svg/product.svg');
 
-	needToKnowSvg = require('Static/svg/mobile/need-to-know.svg');
+	needToKnowSvg = require('../../../static/svg/mobile/need-to-know.svg');
 
 	render() {
 		const {
@@ -393,12 +428,10 @@ class ConfirmationPage extends React.Component {
 			tickets,
 			citiesMap,
 			currentCity,
-			currentCityCode,
 			user,
 			cookies,
 			host,
 		} = this.props;
-		const pricePayableUsd = getPricePayableUsd(booking);
 		const {
 			faq,
 			cancellation,
@@ -555,8 +588,9 @@ class ConfirmationPage extends React.Component {
 				/>
 				<div>
 					<CashbackSection
+						product={product}
 						booking={booking}
-						currentCityCode={currentCityCode}
+						city={currentCity}
 						user={user}
 						cookies={cookies}
 						host={host}
@@ -579,12 +613,6 @@ class ConfirmationPage extends React.Component {
 						event={event}
 					/>
 				</PopUpFooter>
-				{isFirstVisitToSecureLink(booking) ? (
-					<LiveChatSalesTracker
-						amount={pricePayableUsd}
-						id={orderId}
-					/>
-				) : null}
 			</div>
 		);
 	}

@@ -1,0 +1,298 @@
+@import 'common.less';
+
+.sticky-booker {
+	.-transition();
+
+	&.sticky {
+		width: @sticky-booker-length;
+		position: absolute;
+		top: 0;
+		left: @desktop-general-width - 2 * @general-grid-padding -
+			@sticky-booker-length;
+		.-border-radius(5px);
+		.-box-shadow(0px 2px 6px rgba(0, 0, 0, 0.3));
+		padding: 2em;
+		background-color: white;
+	}
+
+	&.fixed {
+		position: fixed;
+		top: @header-height;
+	}
+
+	.book-now {
+		background-color: @yellow;
+		.-border-radius(5px);
+		padding: 1em 0em;
+		text-align: center;
+		margin-bottom: 2em;
+		span {
+			color: white;
+			text-transform: uppercase;
+			font-family: Graphik;
+		}
+		pointer-events: all;
+
+		&.available {
+			cursor: pointer;
+		}
+
+		&.not-available {
+			background-color: @gray;
+			pointer-events: none;
+
+			&:hover {
+				cursor: default;
+			}
+		}
+	}
+
+	.date-time-wrapper {
+		margin-top: 1em;
+	}
+
+	.booker-component-heading {
+		overflow: auto;
+
+		.schedule-heading,
+		.schedule-month {
+			display: inline-block;
+		}
+		.schedule-heading {
+			float: left;
+			span {
+				font-size: 1.1em;
+				text-transform: uppercase;
+				color: @charcoal;
+				font-weight: 500;
+				font-family: Graphik;
+			}
+		}
+		.schedule-month {
+			float: left;
+			span {
+				color: @yellow;
+				font-size: 1.1em;
+			}
+		}
+	}
+
+	.date-list {
+		margin: 0.75em 0em;
+		min-width: 20em;
+		overflow: auto;
+
+		.date-list-item {
+			display: inline-block;
+			float: left;
+			width: 4em;
+			cursor: default;
+			pointer-events: none;
+
+			.date-list-item-inner-wrapper {
+				width: 2.25em;
+				padding: 0.5em 0em;
+				.-border-radius(3px);
+				.-transition();
+				margin: auto;
+
+				.date-list-day {
+					text-align: center;
+					span {
+						font-size: 1.3em;
+						color: @gray-light;
+						.-transition();
+						font-family: Graphik;
+					}
+				}
+
+				.date-list-date {
+					text-align: center;
+					span {
+						font-size: 1.1em;
+						color: @gray-light;
+						.-transition();
+						font-family: Graphik;
+					}
+				}
+			}
+
+			&.possible {
+				cursor: pointer;
+				pointer-events: all;
+
+				.date-list-item-inner-wrapper {
+					.date-list-day {
+						span {
+							color: @charcoal;
+						}
+					}
+
+					.date-list-date {
+						span {
+							color: @gray-dark;
+						}
+					}
+				}
+
+				&:hover {
+					.date-list-item-inner-wrapper {
+						.date-list-date,
+						.date-list-day {
+							span {
+								color: @yellow;
+							}
+						}
+					}
+				}
+			}
+
+			&.selected {
+				.date-list-item-inner-wrapper {
+					background-color: @yellow;
+					.date-list-day,
+					.date-list-date {
+						span {
+							color: white;
+						}
+					}
+				}
+
+				&:hover {
+					.date-list-item-inner-wrapper {
+						.date-list-day,
+						.date-list-date {
+							span {
+								color: white;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	.time-list {
+		margin: 0.75em 0em;
+		width: 100%;
+		display: inline-flex;
+		flex-wrap: wrap;
+
+		.time-list-item {
+			width: ~'calc(100%/6)';
+			text-align: center;
+			.-transition();
+			cursor: pointer;
+			text-align: center;
+			line-height: 2em;
+
+			.time-list-item-inner-wrapper {
+				padding: 0.25em;
+				.-border-radius(3px);
+				background-color: white;
+				width: 6em;
+				text-align: center;
+
+				span {
+					font-size: 1.2em;
+					color: @charcoal;
+					.-transition();
+					font-family: Graphik;
+				}
+			}
+
+			&.selected {
+				.time-list-item-inner-wrapper {
+					background-color: @yellow;
+
+					span {
+						color: white;
+					}
+				}
+				&:hover {
+					.time-list-item-inner-wrapper {
+						span {
+							color: white;
+						}
+					}
+				}
+			}
+
+			&:hover {
+				.time-list-item-inner-wrapper {
+					span {
+						color: @yellow;
+					}
+				}
+			}
+		}
+	}
+
+	.basic-price-wrapper {
+		.from-text {
+			span {
+				color: @gray;
+			}
+		}
+		.listing-price {
+			overflow: hidden;
+			margin-bottom: 0.75em;
+
+			.final-price-text,
+			.original-price-text {
+				display: inline-block;
+				float: left;
+
+				span {
+					font-family: Graphik;
+					font-weight: 500;
+					font-size: 2.5em;
+				}
+			}
+
+			.final-price-text {
+				margin-right: 0.75em;
+				span {
+					color: @charcoal;
+				}
+			}
+
+			.original-price-text {
+				span {
+					color: @gray;
+					text-decoration: line-through;
+				}
+			}
+		}
+		.listing-cta {
+			overflow: auto;
+			margin-bottom: 1em;
+
+			.listing-cta-svg,
+			.listing-cta-text {
+				display: inline-block;
+				float: left;
+			}
+
+			.listing-cta-svg {
+				margin-right: 0.5em;
+				svg {
+					width: 2.8em;
+					height: 2.8em;
+					fill: @blue;
+				}
+			}
+			.listing-cta-text {
+				span {
+					font-size: 1.4em;
+					padding-top: 0.2em;
+					color: @blue;
+				}
+			}
+		}
+	}
+
+	.schedule-info {
+		text-align: left;
+	}
+}

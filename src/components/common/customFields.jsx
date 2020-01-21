@@ -6,30 +6,25 @@ import CustomDropdownField from './customDropdownField';
 import CustomFullnameField from './customFullnameField';
 import BookingUtils from 'Utils/bookingUtils';
 import StringUtils from 'Utils/stringUtils';
-import { FIELD_NAME } from 'Constants/constants';
 import EmbedSvg from '../core/common/embedSVG';
 import { strings } from 'Constants/strings';
 import LSpan from '../core/common/localizedTags/localizedSpan';
 import CustomEmailField from './customEmailField';
 import CustomPhoneField from 'Containers/desktop/customPhoneField';
 import PlatformUtils from 'Utils/platformUtils';
-import Gen from 'Utils/gen';
 
 class CustomFields extends React.PureComponent {
 	static propTypes = {
-		userFields: PropTypes.object.isRequired,
+		userFields: PropTypes.object,
 		forceValidate: PropTypes.bool.isRequired,
-		handleBlur: PropTypes.func.isRequired,
+		handleBlur: PropTypes.func,
+		onUserDetailsChange: PropTypes.func,
+		userGeoLocation: PropTypes.object,
+		currentCountryCode: PropTypes.string,
 		cookies: PropTypes.instanceOf(Cookies).isRequired,
 	};
 
 	getValidateFunction = ({ name }) => {
-		if (name === FIELD_NAME.NAME) {
-			// we override this because we split the name
-			// field into first name and last name and
-			// they just need to be checked for empty string
-			return Gen.isEmptyString;
-		}
 		return BookingUtils.getUserFieldValidationFunc({ name });
 	};
 
@@ -39,7 +34,7 @@ class CustomFields extends React.PureComponent {
 
 	getIncorrectHTML = name => {
 		if (name === 'EMAIL' || name === 'PHONE') {
-			return 'INVALID';
+			return strings.INPUT_SECTION.INVALID;
 		}
 		return this.getErrorSvg();
 	};
@@ -219,7 +214,7 @@ class CustomFields extends React.PureComponent {
 		return result;
 	};
 
-	productPageSvg = require('Static/svg/product.svg');
+	productPageSvg = require('../../../static/svg/product.svg');
 }
 
 export default CustomFields;

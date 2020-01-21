@@ -1,0 +1,219 @@
+@import './common.less';
+@import '../core/common/colors';
+
+.header-user-box-wrapper {
+	position: relative;
+	margin-left: 40px;
+	display: flex;
+	align-items: center;
+	height: 40px;
+
+	.user-info-wrapper {
+		height: 100%;
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+
+		.user-image {
+			width: 2.4em;
+			height: 2.4em;
+			.-border-radius(50%);
+			overflow: hidden;
+
+			svg,
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+		}
+
+		.user-name {
+			margin-left: 1em;
+
+			.highlight {
+				color: @cyan;
+			}
+
+			svg {
+				width: 1em;
+				height: 1em;
+				margin-left: 1em;
+				fill: @cyan;
+			}
+		}
+	}
+
+	.wishlist-svg-container {
+		margin-right: 40px;
+		color: white;
+		text-decoration: none;
+		display: flex;
+		align-items: center;
+
+		.yellow-block {
+			width: 1.67em;
+			height: 1.5em;
+			border-radius: 2px;
+			display: inline-block;
+			background: linear-gradient(132deg, #ffd08c, #ffbb58);
+			margin-left: 10px;
+			text-align: center;
+			font-size: 0.8em;
+			line-height: 1.6em;
+			font-weight: 900;
+			color: white;
+		}
+
+		&:hover {
+			color: @pink;
+		}
+	}
+
+	.heart-container-black {
+		color: @core-charcoal;
+	}
+
+	.user-popup {
+		position: absolute;
+		width: 30em;
+		.core-transform(scaleY(0));
+		transform-origin: top;
+		top: 40px;
+		right: 0;
+		.-box-shadow (0 -1px 12px rgba(0, 0, 0, 0.1));
+		.-transition();
+		max-height: 0;
+		overflow: hidden;
+		z-index: 300;
+		background-color: white;
+		.-opacity(0);
+		pointer-events: none;
+
+		&.hovered {
+			z-index: 9999;
+			top: 40px;
+			max-height: 50em;
+			.core-transform(scaleY(1));
+			.-opacity(1);
+			pointer-events: auto;
+		}
+
+		.divider {
+			margin: 0 2em;
+			border: 0;
+			border-bottom: 1px @gray-lighter solid;
+		}
+
+		.user-details-wrapper {
+			margin: 2em;
+			display: flex;
+
+			.user-image {
+				width: 5em;
+				height: 5em;
+				flex-shrink: 0;
+				overflow: hidden;
+				.-border-radius(50%);
+
+				svg,
+				img {
+					width: 100%;
+					height: 100%;
+					object-fit: cover;
+				}
+			}
+
+			.user-name-email-wrapper {
+				display: flex;
+				flex-direction: column;
+				flex: 1;
+				margin-left: 1.2em;
+
+				.user-name {
+					width: 100%;
+					margin-bottom: 0.6em;
+
+					span {
+						font-weight: 500;
+					}
+				}
+
+				.user-email {
+					width: 100%;
+
+					span {
+						color: @gray;
+					}
+				}
+			}
+
+			.user-image-large {
+				cursor: pointer;
+			}
+		}
+
+		.account-items {
+			margin: 1em 2em;
+
+			.account-item {
+				padding: 1em 0;
+				cursor: pointer;
+				display: flex;
+				align-items: center;
+				text-decoration: none;
+
+				&:hover {
+					.label {
+						color: @pink;
+					}
+				}
+
+				.label {
+					flex: 1;
+					color: @charcoal;
+
+					span {
+						font-size: 1.4rem;
+					}
+				}
+
+				&.wallet-wrapper {
+					cursor: auto;
+
+					&:hover {
+						.label {
+							color: @charcoal;
+						}
+					}
+
+					.wallet-amount {
+						color: @pink;
+
+						span {
+							font-size: 1.4em;
+							font-weight: 500;
+						}
+					}
+				}
+
+				&.sign-out-wrapper {
+					.label {
+						color: @gray;
+						.-transition();
+					}
+
+					&:hover {
+						.label {
+							color: @charcoal;
+						}
+					}
+				}
+			}
+		}
+
+		.extra-items-list {
+			margin: 0 20px 25px;
+		}
+	}
+}

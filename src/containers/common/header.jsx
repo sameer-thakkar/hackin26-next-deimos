@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import cookie from 'js-cookie';
+import cookie from 'nookies';
 import {withRouter} from 'next/router';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
@@ -32,8 +32,8 @@ import {
 	fetchSuperCategoriesAll,
 } from 'Thunks/category';
 import EmbedSVG from 'Components/core/common/embedSVG';
-import CurrencySelector from 'Components/core/common/currencySelector';
-import LanguageSelector from 'Components/core/common/languageSelector';
+import CurrencySelector from 'Containers/desktop/currencySelector';
+import LanguageSelector from 'Containers/desktop/languageSelector';
 import Logo from './logo';
 import Analytics from 'Utils/analytics';
 import CategoryUtils from 'Utils/categoryUtils';
@@ -143,7 +143,7 @@ class HeaderElements extends React.PureComponent {
 			.slice(0, numCategories)
 			.map(item => (
 				<Link
-					to={CategoryUtils.getCategoryUrl({
+					href={CategoryUtils.getCategoryUrl({
 						category: item,
 						paramLang,
 					})}
@@ -211,7 +211,7 @@ class HeaderElements extends React.PureComponent {
 
 		const bestSellers = (
 			<Link
-				to={this.getProductClickUrl()}
+				href={this.getProductClickUrl()}
 				className={`header-element-wrapper block ${
 					currentPage === PAGE_TYPES.TOUR_LIST ? 'selected' : ''
 				}`}
@@ -228,12 +228,11 @@ class HeaderElements extends React.PureComponent {
 		return new List([headoutPicks, bestSellers, ...topThreeCategories]);
 	};
 
-	cityChange = ({ cityCode: nextCityCode }) => {
+	cityChange = ({ cityCode: nextCityCode, cookies }) => {
 		const {
 			currentCityCode: prevCityCode,
 			onCitySelected,
 			onCityChange,
-			cookies
 		} = this.props;
 		const isSearchPage = this.checkIfSearchPage(this.props);
 		if (isSearchPage && prevCityCode !== nextCityCode) {
@@ -290,9 +289,9 @@ class HeaderElements extends React.PureComponent {
 
 	isScrollIncreasing = false;
 
-	tourListPageSVG = require('Static/svg/tour-list-page.svg');
+	tourListPageSVG = require('../../../static/svg/tour-list-page.svg');
 
-	headerSVG = require('Static/svg/header.svg');
+	headerSVG = require('../../../static/svg/header.svg');
 
 	componentDidCatch(err, errInfo) {
 		LogUtils.error(err, errInfo);
@@ -301,13 +300,12 @@ class HeaderElements extends React.PureComponent {
 	render() {
 		const {
 			landingUrl,
+			host,
 			fetchingStatus,
 			currentPage,
 			location,
 			query,
-			host,
-			lang,
-			cookies
+			paramLang,
 		} = this.props;
 		if (isBookingFlowPage({ currentPage, location })) {
 			return null;
@@ -327,12 +325,12 @@ class HeaderElements extends React.PureComponent {
 										host={host}
 										location={location}
 										query={query}
-										lang={lang}
+										lang={paramLang}
 									/>
 								</div>
 							</div>
 							<div className='right'>
-								<HeaderLoginBoxWrapper showWishlist={true} cookies={cookies}/>
+								<HeaderLoginBoxWrapper showWishlist={true} />
 							</div>
 							<Loader fetchingStatus={fetchingStatus} />
 						</div>
@@ -360,7 +358,7 @@ class HeaderElements extends React.PureComponent {
 									isLink={false}
 								>
 									<div className='content-wrapper display-flex'>
-										<LanguageSelector  	host={host}  location={location} query={query}/>
+										<LanguageSelector location={location} query={query} paramLang={paramLang} />
 										<div className='spacing' />
 										<CurrencySelector />
 									</div>
@@ -473,11 +471,11 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 				fetchCategoriesByCityCodeWithDepth({
 					cityCode,
 					depth: 3,
-					lang: ownProps.lang,
+					lang: ownProps.paramLang,
 				}),
 			);
 		} else {
-			dispatch(fetchSuperCategoriesAll({ lang: ownProps.lang }));
+			dispatch(fetchSuperCategoriesAll({ lang: ownProps.paramLang }));
 		}
 	},
 	onCitySelected: ({ cityCode, cookies }) => {
@@ -489,21 +487,21 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 			fetchCategoriesByCityCodeWithDepth({
 				cityCode,
 				depth: 3,
-				lang: ownProps.lang,
+				lang:ownProps.paramLang,
 			}),
 		);
 		dispatch(
 			fetchProductList({
 				cityCode,
 				params: 'sort-type=TRENDING',
-				lang: ownProps.lang,
+				lang: ownProps.paramLang,
 			}),
 		);
 		dispatch(
 			fetchProductList({
 				cityCode,
 				params: 'sort-type=POPULARITY',
-				lang: ownProps.lang,
+				lang: ownProps.paramLang,
 			}),
 		);
 	},
@@ -512,14 +510,11 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 			fetchCategoriesByCityCodeWithDepth({
 				cityCode,
 				depth: 3,
-				lang: ownProps.lang,
+				lang: ownProps.paramLang,
 			}),
 		);
 	},
 });
 
-const Header =
-	withRouter(connect(mapStateToProps, mapDispatchToProps)(HeaderElements)
-);
-
+const Header = withRouter(connect(mapStateToProps, mapDispatchToProps)(HeaderElements));
 export default Header;

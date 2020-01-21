@@ -12,7 +12,7 @@ class ViewAllLink extends React.Component {
 			hover: false,
 		};
 
-		this.arrowSvg = require('Static/svg/feed-page.svg');
+		this.arrowSvg = require('../../../static/svg/feed-page.svg');
 	}
 
 	render() {

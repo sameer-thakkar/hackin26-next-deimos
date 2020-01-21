@@ -15,37 +15,37 @@
         "deoxys/static/*"
       ],
       "Server/*": [
-        "deoxys/src/server/*"
+        "src/server/*"
       ],
       "Client/*": [
-        "deoxys/src/client/*"
+        "src/client/*"
       ],
       "Components/*": [
-        "deoxys/src/components/*"
+        "src/components/*"
       ],
       "Containers/*": [
-        "deoxys/src/containers/*"
+        "src/containers/*"
       ],
       "Constants/*": [
-        "deoxys/src/constants/*"
+        "src/constants/*"
       ],
       "Utils/*": [
-        "deoxys/src/utils/*"
+        "src/utils/*"
       ],
       "Less/*": [
-        "deoxys/src/less/*"
+        "src/less/*"
       ],
       "Thunks/*": [
-        "deoxys/src/thunks/*"
+        "src/thunks/*"
       ],
       "Actions/*": [
-        "deoxys/src/actions/*"
+        "src/actions/*"
       ],
       "Reducers/*": [
-        "deoxys/src/reducers/*"
+        "src/reducers/*"
       ],
       "Models/*": [
-        "deoxys/src/models/*"
+        "src/models/*"
       ]
     },
     "skipLibCheck": true,

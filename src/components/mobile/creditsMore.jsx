@@ -7,7 +7,7 @@ import UrlUtils from 'Utils/urlUtils';
 class CreditsMore extends React.Component {
 	constructor(props) {
 		super(props);
-		this.shareSvg = require('Static/svg/mobile/share.svg');
+		this.shareSvg = require('../../../static/svg/mobile/share.svg');
 	}
 
 	render() {

@@ -56,7 +56,7 @@ class DropDownSelector extends React.Component {
 		this.setState({ showHover: false });
 	}
 
-	tourListPageSVG = require('Static/svg/tour-list-page.svg');
+	tourListPageSVG = require('../../../static/svg/tour-list-page.svg');
 
 	render() {
 		const { className, defaultSelectedIndex, items } = this.props;

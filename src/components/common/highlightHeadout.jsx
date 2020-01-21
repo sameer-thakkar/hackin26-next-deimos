@@ -9,7 +9,7 @@ class HighlightHeadout extends React.Component {
 
 	constructor(props) {
 		super(props);
-		this.highlightSVG = require('Static/svg/highlight-headout.svg');
+		this.highlightSVG = require('../../../static/svg/highlight-headout.svg');
 	}
 
 	render() {

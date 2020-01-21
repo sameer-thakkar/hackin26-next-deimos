@@ -16,7 +16,7 @@ class InviteFooter extends React.PureComponent {
 
 	constructor(props) {
 		super(props);
-		this.rcInviteSvg = require('Static/svg/rc-invite.svg');
+		this.rcInviteSvg = require('../../../static/svg/rc-invite.svg');
 	}
 
 	render() {

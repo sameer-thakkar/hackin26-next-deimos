@@ -144,7 +144,7 @@ class BookingsPageElements extends React.Component {
 		return items && items.size > 0;
 	};
 
-	bookingPageSvg = require('Static/svg/mobile/booking-page.svg');
+	bookingPageSvg = require('../../../static/svg/mobile/booking-page.svg');
 
 	render() {
 		const totalOrders = this.getTotalOrders();

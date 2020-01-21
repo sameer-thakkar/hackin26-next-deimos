@@ -22,7 +22,7 @@ const VoucherConfirmation = ({
 	imageNumber,
 	showViewBooking,
 }) => {
-	const productSvg = require('Static/svg/product.svg');
+	const productSvg = require('../../../static/svg/product.svg');
 	const { name: productName, currency, imageUploads = new List() } = product;
 	const { userFields, bookingId, bookingResponse } = booking;
 	const {

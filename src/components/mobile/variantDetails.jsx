@@ -31,7 +31,7 @@ class VariantDetails extends React.PureComponent {
 
 	constructor(props) {
 		super(props);
-		this.bookingPageSvg = require('Static/svg/mobile/booking-page.svg');
+		this.bookingPageSvg = require('../../../static/svg/mobile/booking-page.svg');
 	}
 
 	getDurationText = (inventoryType, inventoryStructure, duration) => {

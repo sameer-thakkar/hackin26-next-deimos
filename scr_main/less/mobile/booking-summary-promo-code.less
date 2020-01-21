@@ -1,0 +1,116 @@
+@import 'common.less';
+@import '../core/common/mixins';
+@import '../core/common/colors';
+
+.booking-summary-promo-code-wrapper {
+	position: relative;
+
+	.promo-code-call {
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		margin-top: 1em;
+		margin-bottom: 1em;
+
+		svg {
+			height: 1.6rem;
+			width: 1.6rem;
+			margin-right: 1rem;
+		}
+
+		span {
+			color: @core-charcoal;
+			border-bottom: 0.1px solid @core-charcoal;
+			font-size: 1.5em;
+			font-family: @font-family;
+
+			&:hover {
+				text-decoration: underline;
+			}
+		}
+	}
+
+	.promo-code-input {
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	.promo-code-inner-wrapper {
+		.promo-code-form-row {
+			display: none;
+
+			&.shown {
+				display: grid;
+				grid-template-columns: 2fr 1fr;
+				grid-template-rows: 1fr;
+				grid-template-areas: 'promo-input promo-button';
+				margin-top: 1.7em;
+			}
+
+			.promo-code-field-wrapper {
+				grid-area: promo-input;
+				justify-self: start;
+			}
+
+			.promo-code-apply-button {
+				grid-area: promo-button;
+				justify-self: stretch;
+				align-self: start;
+				font-size: 1.4em;
+			}
+		}
+
+		.promo-code-applied-wrapper {
+			font-size: 1.2em;
+
+			.success-message {
+				margin-bottom: 1rem;
+			}
+
+			.promo-edit-wrapper {
+				display: flex;
+				align-items: center;
+
+				.edit-promo-code {
+					font-weight: 500;
+					color: #b2b4bc;
+				}
+
+				.reset-promo-code {
+					display: flex;
+					justify-content: center;
+					.core-border-radius(50%);
+					border: 0.5px solid @core-charcoal;
+					margin-left: 0.8rem;
+					width: 1.2rem;
+					height: 1.2rem;
+					font-size: 1rem;
+					line-height: 0.8rem;
+					cursor: pointer;
+				}
+			}
+		}
+
+		.promo-code-success-message {
+			color: @cyan;
+		}
+
+		.promo-code-fail-message {
+			color: @pink;
+			font-size: 1.3em;
+		}
+
+		.promo-success {
+			font-size: 0.9em;
+			margin: 0.4em 0.2em;
+		}
+	}
+
+	.fb-login-modal-wrapper {
+		z-index: 9999;
+		position: fixed;
+
+		.capture-modal-wrapper {
+			height: auto;
+		}
+	}
+}

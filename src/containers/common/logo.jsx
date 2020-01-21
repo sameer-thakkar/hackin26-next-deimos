@@ -2,7 +2,12 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import StateUtils from 'Utils/stateUtils';
-import { defaultLogo, getLogo, getLogoUrl } from 'Constants/logo';
+import {
+	defaultLogo,
+	getLogo,
+	getLogoUrl,
+	domainsWithDefaultLogo,
+} from 'Constants/logo';
 import {
 	getRedirectUrlForRestrictedDomain,
 	isExternalWhitelabel,
@@ -22,20 +27,29 @@ const LogoSection = ({
 	width,
 	height,
 	layout,
+	whitewash = true,
 }) => {
 	const isNonHeadoutWhitelabelHost = isNonHeadoutWhitelabel({ host });
-	if (isNonHeadoutWhitelabelHost && getLogo({ host }) === defaultLogo) {
+	const showDefaultLogo = domainsWithDefaultLogo.includes(host);
+	if (
+		isNonHeadoutWhitelabelHost &&
+		getLogo({ host }) === defaultLogo &&
+		!showDefaultLogo
+	) {
 		return null;
 	}
 	const whitewashLogo =
+		whitewash &&
 		isBookingFlowPage({ currentPage, location }) &&
 		PlatformUtils.isDesktop() &&
 		(!isExternalWhitelabel({ host }) || host.startsWith('book.'));
+
 	const externalRedirectUrl = getRedirectUrlForRestrictedDomain({ host });
 	const url = externalRedirectUrl || clickUrl;
+	const logoUrl = getLogoUrl({ host });
 	return (
 		<LinkWrapper
-			className='logo-wrapper block'
+			className='logo-wrapper'
 			url={url}
 			isExternalLink={!!externalRedirectUrl}
 			linkProps={linkProps}
@@ -43,14 +57,14 @@ const LogoSection = ({
 			<div className='main-logo-wrapper'>
 				{isAmp ? (
 					<amp-img
-						src={getLogoUrl({ host })}
+						src={logoUrl}
 						width={width}
 						height={height}
 						layout={layout}
 					/>
 				) : (
 					<img
-						src={getLogoUrl({ host })}
+						src={logoUrl}
 						className={`logo-image-wrapper ${
 							whitewashLogo ? 'whitewash' : ''
 						}`}
@@ -72,18 +86,13 @@ LogoSection.propTypes = {
 	width: PropTypes.number,
 	height: PropTypes.number,
 	layout: PropTypes.string,
+	whitewash: PropTypes.bool,
 };
 
 const mapStateToProps = state => ({
+	host: StateUtils.getHost(state),
 	currentPage: StateUtils.getCurrentPage(state),
-	host: StateUtils.getHost(state)
 });
 
-const Logo = (
-	connect(
-		mapStateToProps,
-		null,
-	)(LogoSection)
-);
-
+const Logo = connect(mapStateToProps, null)(LogoSection);
 export default Logo;

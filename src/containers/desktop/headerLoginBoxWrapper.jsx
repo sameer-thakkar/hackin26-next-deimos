@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import cookies from 'nookies';
 import StateUtils from 'Utils/stateUtils';
 import { fetchUserDetails, signOut } from 'Thunks/user';
 import HeaderLoginBox from 'Components/common/headerLoginBox';
@@ -10,12 +11,12 @@ import LoadingDots from 'Components/core/common/loadingDots';
 
 class HeaderLoginBoxElement extends React.PureComponent {
 	componentDidMount() {
-		const { onFetchUserDetails, cookies } = this.props;
+		const { onFetchUserDetails } = this.props;
 		onFetchUserDetails({ cookies });
 	}
 
 	onSignOut = () => {
-		const { onSignOut, cookies } = this.props;
+		const { onSignOut } = this.props;
 		onSignOut({ cookies });
 	};
 
@@ -25,11 +26,9 @@ class HeaderLoginBoxElement extends React.PureComponent {
 			wishlistCount,
 			currentPage,
 			showWishlist,
-			cookies,
 			isFetchingUser,
 		} = this.props;
-		// const isLoggedInCookie = cookies[COOKIE.IS_LOGGED_IN];
-		const isLoggedInCookie = false;
+		const isLoggedInCookie = cookies.get(COOKIE.IS_LOGGED_IN);
 		if (user) {
 			return (
 				<HeaderUserBox
@@ -41,12 +40,11 @@ class HeaderLoginBoxElement extends React.PureComponent {
 				/>
 			);
 		}
-		// return !isFetchingUser && !isLoggedInCookie ? (
-		// 	<HeaderLoginBox  cookies={cookies}/>
-		// ) : (
-		// 	<LoadingDots />
-		// );
-		return <HeaderLoginBox  cookies={cookies}/>
+		return !isFetchingUser && !isLoggedInCookie ? (
+			<HeaderLoginBox />
+		) : (
+			<LoadingDots />
+		);
 	}
 }
 
@@ -76,10 +74,6 @@ const mapDispatchToProps = dispatch => ({
 	},
 });
 
-const HeaderLoginBoxWrapper =
-	connect(
-		mapStateToProps,
-		mapDispatchToProps,
-	)(HeaderLoginBoxElement);
+const HeaderLoginBoxWrapper = (connect(mapStateToProps, mapDispatchToProps)(HeaderLoginBoxElement));
 
 export default HeaderLoginBoxWrapper;

@@ -14,7 +14,6 @@ import StateUtils from 'Utils/stateUtils';
 import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
 import ProductUtils from 'Utils/productUtils';
 import PaymentUtils from 'Utils/paymentUtils';
-import ImageUtils from 'Utils/imageUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import PlatformUtils from 'Utils/platformUtils';
 import Analytics from 'Utils/analytics';
@@ -23,7 +22,6 @@ import asDesktopServerPage from 'Server/desktop/asDesktopServerPage';
 import asMobileServerPage from 'Server/mobile/asMobileServerPage';
 /* Thunks */
 import { fetchProduct } from 'Thunks/product';
-import { fetchPricing } from 'Thunks/pricing';
 import { fetchCities } from 'Thunks/city';
 /* Actions */
 import { changePage } from 'Actions/page';
@@ -34,29 +32,27 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_STAGES_WITH_HEADER,
 	CUSTOM_DIMENSIONS_KEYS,
-	FLAGS_IMAGE,
 	PAGE_TYPES,
 	POST_CHECKOUT_STAGES,
 } from 'Constants/constants';
 /* Components */
 import CustomHeader from 'Components/mobile/customHeader';
 import NewBookingFlowHeader from 'Components/mobile/newBookingFlowHeader';
-import BookingFlowHeaderV2 from 'Components/desktop/bookingFlowHeaderV2';
-import WebEngage from 'Components/common/webEngage';
+import loaderUntilDeferred from 'Components/core/common/loaderUntilDeferred';
+import PageLoader from 'Components/core/common/pageLoader';
 
 class BookingFlowEntry extends React.Component {
 	static propTypes = {
 		id: PropTypes.string.isRequired,
 		children: PropTypes.node.isRequired,
 		product: PropTypes.object.isRequired,
-		pricing: PropTypes.object.isRequired,
+		pricing: PropTypes.object,
 		booking: PropTypes.object.isRequired,
 		host: PropTypes.string.isRequired,
 		currencyCode: PropTypes.string.isRequired,
 		citiesMap: PropTypes.object,
 		location: PropTypes.object,
 		params: PropTypes.object,
-		user: PropTypes.object,
 		userGeoLocation: PropTypes.object,
 		paymentGateway: PropTypes.string,
 		onBookingFlowMount: PropTypes.func.isRequired,
@@ -69,7 +65,6 @@ class BookingFlowEntry extends React.Component {
 			product,
 			onBookingFlowMount,
 			paymentGateway,
-			user,
 			currencyCode,
 		} = this.props;
 		onBookingFlowMount(product);
@@ -81,12 +76,6 @@ class BookingFlowEntry extends React.Component {
 			);
 		}
 		Analytics.setBookingFlowVariablesInDataLayer(product, currencyCode);
-		if (!user) {
-			WebEngage.trackUserLogout();
-		}
-		// Note: This is to prefetch the flags png we use in checkout page
-		const flagImg = new Image();
-		flagImg.src = ImageUtils.getImgixCompressedImageUrl(FLAGS_IMAGE);
 	}
 
 	componentDidUpdate(prevProps) {
@@ -124,7 +113,7 @@ class BookingFlowEntry extends React.Component {
 		const curStage = BookingFlowUtils.getCurrentBookingStage(location);
 		switch (curStage) {
 			case BOOKING_FLOW_STAGE.CHECKOUT:
-			case BOOKING_FLOW_STAGE.CHECKOUT_OLD: {
+			case BOOKING_FLOW_STAGE.SVG_CHECKOUT: {
 				if (
 					!BookingFlowUtils.isSingleVariantProduct(inventoryStructure)
 				) {
@@ -178,16 +167,8 @@ class BookingFlowEntry extends React.Component {
 	render() {
 		const { location, children } = this.props;
 		const stage = BookingFlowUtils.getCurrentBookingStage(location);
-		const showDesktopHeader = this.shouldShowDesktopHeader(stage);
 		return PlatformUtils.isDesktop() ? (
-			<div
-				className={`desktop-booking-flow-entry-wrapper ${
-					showDesktopHeader ? 'pad-top' : ''
-				}`}
-			>
-				<BookingFlowHeaderV2 showHeader={showDesktopHeader} />
-				{children}
-			</div>
+			<div>{children}</div>
 		) : (
 			<div className='booking-flow-entry-wrapper'>
 				{this.getMobileBookingFlowHeader(stage)}
@@ -197,14 +178,11 @@ class BookingFlowEntry extends React.Component {
 	}
 }
 
-const fetchData = ({ store, params, cookies, req }) =>
+const fetchData = ({ store, params, cookies }) =>
 	Promise.all([
 		store.dispatch(resetBookingStore({ id: params.id })),
 		store.dispatch(changePage(PAGE_TYPES.BOOKING)),
 		store.dispatch(fetchProduct({ id: params.id, lang: params.lang })),
-		store.dispatch(
-			fetchPricing({ productId: params.id, lang: params.lang, req }),
-		),
 		store.dispatch(fetchCities()),
 	]).then(() => {
 		store.dispatch(
@@ -250,4 +228,4 @@ const makeBookingFlowPage = comp =>
 
 const BookingFlowEntryPage = makeBookingFlowPage(BookingFlowEntry);
 
-export default BookingFlowEntryPage;
+export default loaderUntilDeferred(BookingFlowEntryPage, PageLoader, true);

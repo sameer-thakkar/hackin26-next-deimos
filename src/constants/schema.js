@@ -15,10 +15,10 @@ const schemaMetaData = [
 			'Headout Inc. is an on-demand mobile concierge service that helps travelers and natives to discover and book tours, local experiences and various other activities on the go.', // eslint-disable-line
 		address: {
 			'@type': 'PostalAddress',
-			streetAddress: '349 5th Avenue',
+			streetAddress: '1501 Broadway',
 			addressLocality: 'New York City',
 			addressRegion: 'NY',
-			postalCode: '10016',
+			postalCode: '10036',
 			addressCountry: 'USA',
 		},
 		contactPoint: {
@@ -27,12 +27,12 @@ const schemaMetaData = [
 			contactType: 'customer service',
 		},
 		sameAs: [
-			'https://www.wikidata.org/wiki/Q24884318',
-			'https://twitter.com/headout_app',
+			'https://www.wikidata.org/wiki/Q56290808',
+			'https://twitter.com/headout',
 			'https://www.facebook.com/headoutapp',
 			'https://www.pinterest.com/headoutapp/',
 			'https://www.instagram.com/headoutApp/',
-			'https://in.linkedin.com/company/tourlandish-com',
+			'https://in.linkedin.com/company/headout-com',
 			'https://www.youtube.com/channel/UCb6JNJlk_HwKF0XWsIEIkDA',
 		],
 	},

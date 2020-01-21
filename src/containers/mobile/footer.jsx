@@ -1,6 +1,5 @@
 import React from 'react';
-import { withRouter } from 'next/router';
-import Link from 'next/link';
+import { Link, withRouter } from 'react-router';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import UrlUtils from 'Utils/urlUtils';
@@ -15,6 +14,8 @@ import Analytics from 'Utils/analytics';
 import { hideMobileFooter } from 'Utils/bookingFlowUtils';
 import Conditional from 'Components/core/common/conditional';
 import CityUtils from 'Utils/cityUtils';
+import { setGTMExperimentData } from 'Thunks/gtm';
+import footerSvg from '../../../static/svg/footer.svg';
 
 class FooterElements extends React.Component {
 	static propTypes = {
@@ -23,6 +24,8 @@ class FooterElements extends React.Component {
 		currentPage: PropTypes.string.isRequired,
 		citiesMap: PropTypes.object,
 		currentCityCode: PropTypes.string,
+		setGTMData: PropTypes.func,
+		gtm: PropTypes.object,
 	};
 
 	state = {
@@ -30,10 +33,27 @@ class FooterElements extends React.Component {
 	};
 
 	componentDidMount() {
-		const { showSearchInFooter } = getExperimentVariables(
-			EXPERIMENTS.MOBILE_NAVIGATION_EXPERIMENT,
-		);
+		const { gtm } = this.props;
+		// If showSearchInFooter already in store, pick it.
+		const { showSearchInFooter } =
+			typeof gtm !== 'undefined' && gtm && gtm.showSearchInFooter
+				? gtm.showSearchInFooter
+				: getExperimentVariables(
+						EXPERIMENTS.MOBILE_NAVIGATION_EXPERIMENT,
+				  );
+		// Save optimize in state.
+		if (typeof window !== 'undefined' && window.google_optimize) {
+			this.props.setGTMData({
+				gtmLoaded: true,
+				showSearchInFooter,
+			});
+		}
 		this.setState({ showSearchInFooter });
+		this.updateActiveTab();
+	}
+
+	componentDidUpdate() {
+		this.updateActiveTab();
 	}
 
 	getLogoClickUrl = (pageType = 'categories') => {
@@ -47,39 +67,30 @@ class FooterElements extends React.Component {
 	getMiddleItem = () =>
 		this.state.showSearchInFooter ? (
 			<Link
-				href='/search'
+				className={'tile block search-tab'}
+				to='/search'
 				title={strings.FOOTER.HEADING.SEARCH}
 				onClick={this.handleSearchTabClick}
 			>
-				<div className={'tile block tab-search-icon'}>
-					<div className='icon'>
-						<EmbedSvg
-							path={this.footerSvg}
-							symbolID='search-icon-mobile'
-						/>
-					</div>
-					<div className='text'>
-						<LSpan id='tabBarExploreCurrentCity'>
-							{strings.FOOTER.HEADING.SEARCH}
-						</LSpan>
-					</div>
+				<div className='icon'>
+					<EmbedSvg path={footerSvg} symbolID='search-icon-mobile' />
+				</div>
+				<div className='text'>
+					<LSpan>{strings.FOOTER.HEADING.SEARCH}</LSpan>
 				</div>
 			</Link>
 		) : (
 			<Link
-				href={this.getLogoClickUrl()}
+				className={'tile block collections-tab'}
+				to={this.getLogoClickUrl()}
 				title={strings.FOOTER.HEADING.COLLECTIONS}
 				onClick={this.switchActiveTab}
 			>
-				<div className={'tile block tab-collections'}>
-					<div className='icon'>
-						<EmbedSvg path={this.footerSvg} symbolID='collections' />
-					</div>
-					<div className='text'>
-						<LSpan id='tabBarExploreCurrentCity'>
-							{strings.FOOTER.HEADING.COLLECTIONS}
-						</LSpan>
-					</div>
+				<div className='icon'>
+					<EmbedSvg path={footerSvg} symbolID='collections' />
+				</div>
+				<div className='text'>
+					<LSpan>{strings.FOOTER.HEADING.COLLECTIONS}</LSpan>
 				</div>
 			</Link>
 		);
@@ -96,25 +107,63 @@ class FooterElements extends React.Component {
 		});
 	};
 
-	switchActiveTab = e => {
-		const activeTabClassName = 'active-tab';
-		const currentActiveTab = this.footerNode.current.querySelector(
-			`.${activeTabClassName}`,
-		);
-		if (currentActiveTab) {
-			currentActiveTab.classList.remove(activeTabClassName);
+	removeActiveTab = () => {
+		const node = this.footerNode.current;
+		if (node) {
+			const currentActiveTab = node.querySelector(
+				`.${this.activeTabClassName}`,
+			);
+			if (currentActiveTab) {
+				currentActiveTab.classList.remove(this.activeTabClassName);
+			}
 		}
-		e.currentTarget.classList.add(activeTabClassName);
+	};
+
+	switchActiveTab = e => {
+		this.removeActiveTab();
+		e.currentTarget.classList.add(this.activeTabClassName);
+	};
+
+	activateTab = className => {
+		const node = this.footerNode.current;
+		if (node) {
+			const activatedTab = node.querySelector(`.${className}`);
+			if (activatedTab) {
+				activatedTab.classList.add(this.activeTabClassName);
+			}
+		}
+	};
+
+	updateActiveTab = () => {
+		const {
+			location: { pathname },
+		} = this.props;
+		this.removeActiveTab();
+		switch (true) {
+			case pathname.includes('/cities'):
+				this.activateTab('feed-tab');
+				break;
+			case pathname.includes('/search'):
+				this.activateTab('search-tab');
+				break;
+			case pathname.includes('/categories'):
+				this.activateTab('collections-tab');
+				break;
+			case pathname.includes('/profile'):
+				this.activateTab('account-tab');
+				break;
+			default:
+		}
 	};
 
 	footerNode = React.createRef();
 
-	footerSvg = require('Static/svg/footer.svg');
+	activeTabClassName = 'active-tab';
 
 	render() {
 		const {
 			currentPage,
-			router: location,
+			location,
 			host,
 			citiesMap,
 			currentCityCode,
@@ -130,43 +179,31 @@ class FooterElements extends React.Component {
 				<div className='mobile-footer' ref={this.footerNode}>
 					<Conditional if={cityDisplayName}>
 						<Link
-							href={this.getLogoClickUrl('cities')}
+							className={'tile block feed-tab'}
+							to={this.getLogoClickUrl('cities')}
 							title={`Explore ${cityDisplayName}`}
 							onClick={this.switchActiveTab}
 						>
-							<div className={'tile block tab-feed'}>
-								<div className='icon'>
-									<EmbedSvg
-										path={this.footerSvg}
-										symbolID='explore'
-									/>
-								</div>
-								<div className='text'>
-									<LSpan id='tabBarExploreCurrentCity'>
-										{strings.FOOTER.HEADING.EXPLORE}
-									</LSpan>
-								</div>
+							<div className='icon'>
+								<EmbedSvg path={footerSvg} symbolID='explore' />
+							</div>
+							<div className='text'>
+								<LSpan>{strings.FOOTER.HEADING.EXPLORE}</LSpan>
 							</div>
 						</Link>
 					</Conditional>
 					{this.getMiddleItem()}
 					<Link
-						href='/profile'
+						className={'tile block account-tab'}
+						to='/profile'
 						title={strings.FOOTER.HEADING.ACCOUNT}
 						onClick={this.switchActiveTab}
 					>
-						<div className={'tile block tab-search-icon'}>
-							<div className='icon'>
-								<EmbedSvg
-									path={this.footerSvg}
-									symbolID='account'
-								/>
-							</div>
-							<div className='text'>
-								<LSpan id='tabBarExploreCurrentCity'>
-									{strings.FOOTER.HEADING.ACCOUNT}
-								</LSpan>
-							</div>
+						<div className='icon'>
+							<EmbedSvg path={footerSvg} symbolID='account' />
+						</div>
+						<div className='text'>
+							<LSpan>{strings.FOOTER.HEADING.ACCOUNT}</LSpan>
 						</div>
 					</Link>
 				</div>
@@ -175,13 +212,25 @@ class FooterElements extends React.Component {
 	}
 }
 
+const mapDispatchToProps = dispatch => ({
+	setGTMData(data) {
+		dispatch(setGTMExperimentData(data));
+	},
+});
+
 const mapStateToProps = state => ({
 	host: StateUtils.getHost(state),
 	currentPage: StateUtils.getCurrentPage(state),
 	citiesMap: StateUtils.getCitiesMap(state),
+	gtm: state.get('gtm'),
 	currentCityCode: StateUtils.getCurrentCityCode(state),
 });
 
-const Footer = withRouter(connect(mapStateToProps)(FooterElements));
+const Footer = withRouter(
+	connect(
+		mapStateToProps,
+		mapDispatchToProps,
+	)(FooterElements),
+);
 
 export default Footer;

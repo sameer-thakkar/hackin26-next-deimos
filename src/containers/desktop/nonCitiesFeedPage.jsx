@@ -31,7 +31,6 @@ import {
 import Analytics from 'Utils/analytics';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import { strings } from 'Constants/strings';
-import noSSR from 'Components/core/common/noSSR';
 import { getWhitelistedCategoryUrl } from 'Utils/hostUtils';
 
 class NonCitiesPageElements extends React.Component {
@@ -351,8 +350,6 @@ const connectNonCitiesPage = connect(
 const createNonCitiesPage = comp =>
 	asNonCitiesServerPage(connectNonCitiesPage(comp));
 
-const NonCitiesPage = createNonCitiesPage(
-	noSSR(withCookies(NonCitiesPageElements)),
-);
+const NonCitiesPage = createNonCitiesPage(withCookies(NonCitiesPageElements));
 
 export default NonCitiesPage;

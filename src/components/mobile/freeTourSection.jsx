@@ -7,6 +7,8 @@ import EmbedSVG from 'Components/core/common/embedSVG';
 import { strings } from 'Constants/strings';
 import Gen from 'Utils/gen';
 import Analytics from 'Utils/analytics';
+import giftWrapperSVG from '../../../static/svg/giftWrapper';
+import { CITIES } from 'Constants/constants';
 
 class FreeTourSection extends React.Component {
 	static propTypes = {
@@ -20,7 +22,6 @@ class FreeTourSection extends React.Component {
 			freeTourInfo: { id, code },
 			orderId,
 		} = this.props;
-		this.giftWrapperSVG = require('Static/svg/giftWrapper.svg');
 		Analytics.trackEvent({
 			eventName: 'FreeTour Section Viewed',
 			FTCouponCode: code,
@@ -31,22 +32,27 @@ class FreeTourSection extends React.Component {
 
 	render() {
 		const {
-			currentCity: { displayName },
+			currentCity: { displayName, cityCode },
 			freeTourInfo,
 		} = this.props;
 		const { id, biLink, discount, currency } = freeTourInfo;
-		const heading = strings.formatString(
-			strings.FREE_TOUR_CONTENT.CNF_HEADING,
-			Gen.formatPrice(discount, currency),
-		);
-		const information = strings.formatString(
-			strings.FREE_TOUR_CONTENT.CNF_INFORMATION,
-			displayName,
-			Gen.formatPrice(discount, currency),
-			displayName,
-		);
-		const actionText = strings.FREE_TOUR_CONTENT.CNF_CTA;
-		const freeLinkUrl = `${UrlUtils.getBaseUrl()}/tour/${id}?bi=${biLink}`;
+		const isCurrentCityDubai = cityCode === CITIES.DUBAI;
+		const heading = isCurrentCityDubai
+			? strings.FREE_SIM_CONTENT.HEADING
+			: strings.formatString(
+					strings.FREE_TOUR_CONTENT.HEADING,
+					Gen.formatPrice(discount, currency),
+			  );
+		const information = isCurrentCityDubai
+			? strings.FREE_SIM_CONTENT.INFORMATION
+			: strings.formatString(
+					strings.FREE_TOUR_CONTENT.INFORMATION,
+					displayName,
+					Gen.formatPrice(discount, currency),
+					displayName,
+			  );
+		const actionText = strings.FREE_TOUR_CONTENT.CTA;
+		const freeTourLink = `${UrlUtils.getBaseUrl()}/tour/${id}?bi=${biLink}`;
 		return (
 			<div className='free-tour-wrapper-mobile'>
 				<div className='title'>
@@ -55,7 +61,7 @@ class FreeTourSection extends React.Component {
 					</div>
 					<div className='right'>
 						<EmbedSVG
-							path={this.giftWrapperSVG}
+							path={giftWrapperSVG}
 							symbolID='gift-wrapper-mobile'
 						/>
 					</div>
@@ -65,7 +71,7 @@ class FreeTourSection extends React.Component {
 				</div>
 				<Link
 					className='actionable-button'
-					to={freeLinkUrl}
+					to={freeTourLink}
 					rel='noopener noreferrer'
 					target='_blank'
 				>

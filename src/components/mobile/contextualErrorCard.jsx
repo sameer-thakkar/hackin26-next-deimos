@@ -19,7 +19,7 @@ class ContextualErrorCard extends React.Component {
 		);
 	}
 
-	checkoutSvg = require('Static/svg/checkout.svg');
+	checkoutSvg = require('../../../static/svg/checkout.svg');
 
 	render() {
 		const { title, description, showCta, onClickCta, ctaText } = this.props;

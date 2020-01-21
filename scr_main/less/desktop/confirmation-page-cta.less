@@ -1,0 +1,28 @@
+@import './common.less';
+
+.confirmation-page-cta {
+	display: flex;
+	margin-bottom: 3em;
+	.chat,
+	.email,
+	.call {
+		padding: 0 1em;
+		border-radius: 4px;
+		border: solid 0.5px @off-white;
+		display: flex;
+		align-items: center;
+		margin-right: 1rem;
+		height: 3.5rem;
+		text-decoration: none;
+		color: @charcoal;
+		svg {
+			width: 1.4rem;
+			height: 1.4rem;
+			margin-right: 0.7em;
+		}
+	}
+	.chat,
+	.email {
+		cursor: pointer;
+	}
+}

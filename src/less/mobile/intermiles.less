@@ -1,0 +1,53 @@
+@import 'common';
+
+.jet-mobile {
+	background: @white;
+	padding: 2em;
+	.title {
+		display: flex;
+		align-items: flex-start;
+		margin-bottom: 2em;
+		justify-content: space-between;
+		.left {
+			span {
+				color: @charcoal;
+				font-family: @font-family-bold;
+				font-size: 2em;
+				font-weight: 600;
+				line-height: 26px;
+			}
+		}
+		.right {
+			padding-left: 1em;
+			margin-top: 4px;
+		}
+	}
+	.center-text {
+		span {
+			color: @gray-77;
+			font-family: @font-family;
+			font-size: 1.6em;
+			font-weight: 300;
+			line-height: 24px;
+		}
+		margin-bottom: 2em;
+	}
+	.actionable-button {
+		height: 4.8rem;
+		width: 100%;
+		border: 1px solid @cyan;
+		background-color: @white;
+		justify-content: center;
+		display: flex;
+		align-items: center;
+		cursor: pointer;
+		text-decoration: none;
+		span {
+			color: @cyan;
+			font-family: @font-family;
+			font-size: 1.6rem;
+			font-weight: 500;
+			line-height: 22px;
+		}
+	}
+}

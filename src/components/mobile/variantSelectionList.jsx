@@ -11,7 +11,7 @@ import { setBookingDate, setBookingTourId } from 'Actions/booking';
 /* Components */
 import VariantItem from './variantItem';
 /* Constants */
-import { BOOKING_FLOW_SELECT_SUBSTAGE } from 'Constants/constants';
+import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
 
 class VariantSelectionList extends React.PureComponent {
 	static propTypes = {
@@ -36,7 +36,8 @@ class VariantSelectionList extends React.PureComponent {
 			getBookingFlowUrl({
 				productId: id,
 				lang,
-				stage: BOOKING_FLOW_SELECT_SUBSTAGE.TIME,
+				stage: BOOKING_FLOW_STAGE.SELECT,
+				subStage: BOOKING_FLOW_SUBSTAGE.TIME,
 				date: selectedDate,
 				variantId,
 			}),

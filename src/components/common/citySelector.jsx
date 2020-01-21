@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { browserHistory} from 'react-router';
-import Link from 'next/link'
+import { browserHistory } from 'react-router';
+import Link from 'next/link';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
 import UrlUtils from 'Utils/urlUtils';
@@ -81,7 +81,7 @@ class CitySelectorElements extends React.PureComponent {
 				);
 			});
 
-	feedPageSvg = require('Static/svg/feed-page.svg');
+	feedPageSvg = require('../../../static/svg/feed-page.svg');
 
 	render() {
 		const { currentCityCode, citiesMap } = this.props;
@@ -114,7 +114,6 @@ const mapStateToProps = (state, ownProps) => ({
 	cityCodes: StateUtils.getDiscoverableCityCodes(state),
 	currentCityCode: StateUtils.getCurrentCityCode(state),
 	currentPage: StateUtils.getCurrentPage(state),
-	params: ownProps.params,
 });
 
 const CitySelector = (connect(mapStateToProps)(CitySelectorElements));

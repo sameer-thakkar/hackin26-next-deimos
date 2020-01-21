@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import { Cookies, withCookies } from 'react-cookie';
 import { fetchUserDetails, submitFbLoginToken } from 'Thunks/user';
 import KeyUtils from 'Utils/keyUtils';
 import EmbedSvg from 'Components/core/common/embedSVG';
@@ -10,6 +11,7 @@ import { notify } from 'Utils/notify';
 import { strings } from 'Constants/strings';
 import Analytics from 'Utils/analytics';
 import { LOGIN_EVENT, LOGIN_TYPE } from 'Constants/constants';
+import embedScript from 'Components/common/embedScript';
 
 class FacebookLoginButtonElements extends React.PureComponent {
 	static propTypes = {
@@ -24,6 +26,7 @@ class FacebookLoginButtonElements extends React.PureComponent {
 		version: PropTypes.string,
 		children: PropTypes.object,
 		onClick: PropTypes.func,
+		cookies: PropTypes.instanceOf(Cookies).isRequired,
 	};
 
 	static defaultProps = {
@@ -37,13 +40,27 @@ class FacebookLoginButtonElements extends React.PureComponent {
 		super(props);
 		this.state = {
 			isProcessing: false,
+			loading: true,
 		};
-		this.svg = require('Static/svg/sign-in.svg');
+		this.svg = require('../../../static/svg/sign-in.svg');
 	}
 
 	componentDidMount() {
 		const { onFetchUserDetails, cookies } = this.props;
 		onFetchUserDetails({ cookies });
+
+		if (!window || !window.FB) {
+			embedScript({
+				id: 'facebookMerchantSurveyLib',
+				type: 'text/javascript',
+				scriptAsync: true,
+				scriptSrc: 'https://connect.facebook.net/en_US/sdk.js',
+				isServer: typeof window === 'undefined',
+				callback: this.facebookScriptLoadObserver,
+			});
+		} else {
+			this.setState({ loading: false });
+		}
 	}
 
 	onSuccessfulLogin = () => {
@@ -55,6 +72,18 @@ class FacebookLoginButtonElements extends React.PureComponent {
 			eventName: LOGIN_EVENT.SUCCESSFUL,
 			source: LOGIN_TYPE.FACEBOOK,
 		});
+	};
+
+	facebookScriptLoadObserver = () => {
+		this.timer = setInterval(this.hasFacebookAuthLoaded, 100);
+	};
+
+	hasFacebookAuthLoaded = () => {
+		if (!window || !window.FB) {
+			return;
+		}
+		this.setState({ loading: false });
+		clearInterval(this.timer);
 	};
 
 	checkPermissions = () => {
@@ -132,7 +161,7 @@ class FacebookLoginButtonElements extends React.PureComponent {
 		});
 	};
 
-	signInSvg = require('Static/svg/sign-in.svg');
+	signInSvg = require('../../../static/svg/sign-in.svg');
 
 	render = () => {
 		const { children } = this.props;
@@ -141,7 +170,11 @@ class FacebookLoginButtonElements extends React.PureComponent {
 		) : (
 			<div
 				onClick={() => this.handleClick()}
-				className='fb-login-button login-button'
+				className={
+					this.state.loading
+						? 'fb-login-button login-button fb-login-button-disabled'
+						: 'fb-login-button login-button'
+				}
 			>
 				<EmbedSvg
 					path={this.signInSvg}
@@ -173,11 +206,11 @@ const mapDispatchToProps = dispatch => ({
 	},
 });
 
-const FacebookLoginButton =
+const FacebookLoginButton = withCookies(
 	connect(
 		null,
 		mapDispatchToProps,
-	)(FacebookLoginButtonElements
+	)(FacebookLoginButtonElements),
 );
 
 export default FacebookLoginButton;

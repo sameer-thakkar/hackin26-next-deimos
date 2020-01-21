@@ -20,7 +20,6 @@ import {
 	mapStateToProps,
 	sendAnalyticsSearchEvents,
 	sendSearchPageViewEvent,
-	trackSearch,
 } from 'Utils/searchListPage';
 
 class SearchListPageElements extends React.Component {
@@ -63,10 +62,12 @@ class SearchListPageElements extends React.Component {
 			isFetchingWorldWideResults,
 			cityBasedSearchResults,
 			worldWideSearchResults,
+			cityCode,
 		} = this.props;
 		if (
 			prevProps.isFetchingCityBasedResults &&
-			!isFetchingCityBasedResults
+			!isFetchingCityBasedResults &&
+			!hasSearchResults(worldWideSearchResults)
 		) {
 			onAddWorldWideProduct({ query });
 		}
@@ -76,9 +77,9 @@ class SearchListPageElements extends React.Component {
 				worldWideSearchResults,
 				isFetchingCityBasedResults,
 				isFetchingWorldWideResults,
+				cityCode,
 			})
 		) {
-			trackSearch(query, cityBasedSearchResults);
 			sendAnalyticsSearchEvents(
 				query,
 				cityBasedSearchResults,
@@ -173,6 +174,7 @@ class SearchListPageElements extends React.Component {
 			worldWideSearchResults,
 			isFetchingCityBasedResults,
 			isFetchingWorldWideResults,
+			cityCode,
 		} = this.props;
 		if (!query) {
 			return (
@@ -194,6 +196,7 @@ class SearchListPageElements extends React.Component {
 				worldWideSearchResults,
 				isFetchingCityBasedResults,
 				isFetchingWorldWideResults,
+				cityCode,
 			})
 		) {
 			return <PageLoader />;
@@ -201,7 +204,7 @@ class SearchListPageElements extends React.Component {
 		return (
 			<div className='search-page-wrapper'>
 				<SearchHeader searched={query} backClick={backClick} />
-				{hasSearchResults(cityBasedSearchResults)
+				{hasSearchResults(cityBasedSearchResults) && cityCode
 					? this.getProductAndCollectionSection(
 							cityBasedSearchResults,
 							true,

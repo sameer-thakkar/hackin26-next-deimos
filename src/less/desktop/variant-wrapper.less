@@ -12,6 +12,7 @@
 		margin-top: 0em;
 		background: @white;
 		.-transition();
+
 		.variant-select-button {
 			width: 100%;
 			line-height: 6rem;
@@ -23,7 +24,6 @@
 	}
 }
 
-// Can be move to a different file
 .variant-item-wrapper {
 	margin: 2em 1.75em;
 	width: 26em;
@@ -32,12 +32,22 @@
 	border: solid 1px #eee;
 	background: @gray-fa;
 	cursor: pointer;
+
 	.variant-item-content {
 		height: 100%;
+
+		.center-section {
+			.next-available {
+				margin: 0;
+				cursor: pointer;
+			}
+		}
+
 		.content {
 			height: 100%;
 			display: flex;
 			flex-direction: column;
+
 			.center-section {
 				flex: 1;
 				display: flex;
@@ -45,6 +55,7 @@
 			}
 		}
 	}
+
 	&.is-available {
 		&:hover {
 			.-box-shadow(0px 3px 4px @gray-light);
@@ -57,8 +68,11 @@
 			}
 		}
 	}
+
 	&.is-unavailable {
 		background-color: #fff;
+		cursor: default;
+
 		.content {
 			.top-section {
 				.name {
@@ -67,6 +81,7 @@
 					}
 				}
 			}
+
 			.center-section {
 				.desc {
 					opacity: 0.5;
@@ -74,6 +89,7 @@
 			}
 		}
 	}
+
 	.top-section {
 		width: 100%;
 		background: #fafafa;
@@ -81,6 +97,7 @@
 		display: flex;
 		justify-content: space-between;
 		flex-direction: column;
+
 		.name {
 			span {
 				font-family: @font-family-bold;
@@ -91,21 +108,25 @@
 				color: @charcoal;
 			}
 		}
+
 		.top-bottom {
 			.price-spacing {
 				height: 8em;
 				display: flex;
 				align-items: center;
 			}
+
 			.seats-left {
 				display: flex;
 				align-items: center;
+
 				span {
 					font-size: 1.5rem;
 					text-align: left;
 					color: @yellow;
 					display: flex;
 					align-items: center;
+
 					svg {
 						fill: @yellow;
 						width: 1.2em;
@@ -114,11 +135,15 @@
 					}
 				}
 			}
+
 			.empty-space {
 				width: 100%;
 			}
+
 			.next-available {
 				height: 3em;
+				cursor: pointer;
+
 				.text-copy {
 					span {
 						font-size: 1.2rem;
@@ -133,6 +158,7 @@
 						font-family: @font-family-bold;
 						font-weight: 500;
 						color: @cyan;
+
 						&:hover {
 							text-decoration: underline;
 						}
@@ -141,9 +167,11 @@
 			}
 		}
 	}
+
 	.center-section {
 		width: 100%;
 		background: @white;
+
 		.desc {
 			// Don't add any styles here, this is to align duration, 1866
 			> span {
@@ -157,29 +185,40 @@
 				color: @charcoal;
 			}
 		}
+
 		.variant-schedule-wrapper {
 			padding: 2em;
 			border-bottom: 1px dotted #eee;
+
 			svg {
 				fill: @blue;
 				width: 1.4em;
 				height: 1.3em;
 				margin-right: 0.8em;
 			}
+
 			.duration-wrapper {
 				margin-top: 1em;
+
 				.duration-text {
 					font-size: 1.3em;
 				}
 			}
 		}
 	}
+
 	.button-wrapper {
 		width: 100%;
 		background: @white;
 		.-transition();
 		height: 10.8rem;
 		padding: 2em 0 4em 0;
+
+		.variant-unavailable-button {
+			display: none;
+			cursor: not-allowed;
+		}
+
 		.variant-select-button {
 			width: 22.2rem;
 			margin: 0 auto;
@@ -193,6 +232,237 @@
 			font-weight: 600;
 			display: block;
 			font-family: @font-family-bold;
+		}
+	}
+}
+
+.content {
+	> .next-available {
+		display: none;
+	}
+}
+
+.alternate-design {
+	&.variant-item-wrapper {
+		margin: 2em 1.75em;
+		width: 26em;
+		position: relative;
+		.-transition();
+		border: solid 1px #eee;
+		background: @gray-fa;
+		cursor: pointer;
+
+		.variant-item-content {
+			height: 100%;
+
+			.content {
+				height: 100%;
+				display: flex;
+				flex-direction: column;
+
+				.center-section {
+					flex: 1;
+					display: flex;
+					flex-direction: column;
+				}
+			}
+		}
+
+		&.is-available {
+			&:hover {
+				.-box-shadow(0px 3px 4px @gray-light);
+				// border-color: @pink;
+				.button-wrapper {
+					.variant-select-button {
+						background-image: linear-gradient(
+							109deg,
+							#fd6280,
+							#ec1943
+						);
+						color: @white;
+					}
+				}
+			}
+		}
+
+		&.is-unavailable {
+			background-color: #fff;
+
+			.content {
+				.top-section {
+					.name {
+						span {
+							opacity: 0.5;
+						}
+					}
+				}
+
+				.center-section {
+					.desc {
+						opacity: 0.5;
+					}
+				}
+			}
+		}
+
+		.top-section {
+			width: 100%;
+			background: #fafafa;
+			padding: 2em;
+			display: flex;
+			justify-content: space-between;
+			flex-direction: column;
+
+			.name {
+				span {
+					font-family: @font-family-bold;
+					font-size: 1.8em;
+					font-weight: 500;
+					line-height: 1.28;
+					text-align: left;
+					color: @charcoal;
+				}
+			}
+
+			.top-bottom {
+				.price-spacing {
+					height: 5em;
+					display: flex;
+					align-items: center;
+				}
+
+				.seats-left {
+					display: flex;
+					align-items: center;
+
+					span {
+						font-size: 1.5rem;
+						text-align: left;
+						color: @yellow;
+						display: flex;
+						align-items: center;
+
+						svg {
+							fill: @yellow;
+							width: 1.2em;
+							height: 1.2em;
+							margin-right: 1em;
+						}
+					}
+				}
+
+				.empty-space {
+					width: 100%;
+				}
+			}
+		}
+
+		.center-section {
+			width: 100%;
+			background: @white;
+
+			.desc {
+				// Don't add any styles here, this is to align duration, 1866
+				> span {
+					margin: 2em;
+					display: block;
+					font-family: @font-family;
+					font-size: 1.5rem;
+					font-weight: 400;
+					line-height: 1.77;
+					text-align: left;
+					color: @charcoal;
+				}
+			}
+
+			.variant-schedule-wrapper {
+				padding: 2em;
+				border-bottom: 1px dotted #eee;
+
+				svg {
+					fill: @blue;
+					width: 1.4em;
+					height: 1.3em;
+					margin-right: 0.8em;
+				}
+
+				.duration-wrapper {
+					.duration-text {
+						font-size: 1.3em;
+					}
+				}
+			}
+		}
+
+		.button-wrapper {
+			width: 100%;
+			background: @white;
+			.-transition();
+			height: auto;
+			padding: 2em 0;
+
+			.variant-button {
+				width: 22.2rem;
+				margin: 0 auto;
+				line-height: 4.8rem;
+				height: 4.8rem;
+				text-transform: uppercase;
+				background-image: linear-gradient(109deg, @white, @white);
+				font-size: 1.6rem;
+				font-weight: 600;
+				display: block;
+				font-family: @font-family-bold;
+			}
+
+			.variant-select-button {
+				color: @pink;
+				border: 1px solid @pink;
+			}
+
+			.variant-unavailable-button {
+				opacity: 0.5;
+				color: @charcoal;
+				border: 1px solid @charcoal;
+			}
+		}
+	}
+
+	.next-available {
+		height: 3em;
+		margin: 2em;
+		display: block !important;
+		cursor: pointer;
+
+		.text-copy {
+			span {
+				font-size: 1.2rem;
+				font-weight: 300;
+				color: @gray-77;
+			}
+		}
+
+		.exact-time {
+			span {
+				font-size: 1.5rem;
+				font-family: @font-family-bold;
+				font-weight: 500;
+				text-decoration: underline;
+				color: @cyan;
+			}
+		}
+	}
+
+	&.is-unavailable {
+		cursor: default;
+
+		.top-section {
+			padding-bottom: 5em !important;
+		}
+	}
+
+	.top-section {
+		.next-available {
+			display: none !important;
 		}
 	}
 }

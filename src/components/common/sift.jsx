@@ -19,6 +19,7 @@ class SiftAnalytics extends React.Component {
 			function ls() {
 				var e = document.createElement('script');
 				e.src = 'https://cdn.sift.com/s.js';
+				e.defer = true;
 				document.body.appendChild(e);
 			}
 			if (window.attachEvent) {

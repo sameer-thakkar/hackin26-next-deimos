@@ -8,7 +8,9 @@
   "scripts": {
     "dev": "next",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "syncDeimosDeoxys": "node syncDeimosDeoxys.js copySrcFromDeimosToDeoxys",
+    "syncDeoxysDeimos": "node syncDeimosDeoxys.js copySrcFromDeoxysToDeimos"
   },
   "dependencies": {
     "@google-cloud/error-reporting": "^0.5.1",
@@ -31,6 +33,7 @@
     "express-session": "^1.15.0",
     "extensible-runtime": "^4.1.0",
     "fs": "^0.0.1-security",
+    "fs-extra": "^8.1.0",
     "hoist-non-react-statics": "^1.2.0",
     "immutable": "^3.8.2",
     "isomorphic-fetch": "^2.2.1",
@@ -55,6 +58,7 @@
     "react-dom": "^16.9.0",
     "react-gmaps": "^1.6.0",
     "react-input-range": "^1.0.2",
+    "react-lazyload": "^2.6.5",
     "react-localization": "^1.0.8",
     "react-redux": "^7.1.1",
     "react-router": "^3.0.1",

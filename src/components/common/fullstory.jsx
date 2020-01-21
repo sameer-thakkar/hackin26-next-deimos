@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import cookie from 'js-cookie';
+import cookie from 'nookies';
 import { connect } from 'react-redux';
 import KeyUtils from 'Utils/keyUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -8,6 +8,7 @@ import { COOKIE, PAGE_TYPES } from 'Constants/constants';
 import EnvUtils from 'Utils/envUtils';
 import StateUtils from 'Utils/stateUtils';
 import LogUtils from 'Utils/logUtils';
+import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 
 class FullStory extends React.Component {
 	static propTypes = {
@@ -39,8 +40,16 @@ class FullStory extends React.Component {
 		this.initializeIfApplicable();
 	}
 
+	shouldFullStoryLoad = () => {
+		const experimentName = 'FULLSTORY_RANDOMIZATION';
+		return getABTestingVariant(experimentName, cookie) === 'SHOW';
+	};
+
 	initializeIfApplicable() {
 		const { isBot, currentPage } = this.props;
+		if (!this.isFullStoryLoadRequired) {
+			return;
+		}
 
 		// Only proceed if not already initialized.
 		if (this.state && this.state.initialized) {
@@ -89,7 +98,7 @@ class FullStory extends React.Component {
 			};
 			g.q = [];
 			o = n.createElement(t);
-			o.async = 1;
+			o.defer = 1;
 			o.src = 'https://' + _fs_host + '/s/fs.js';
 			y = n.getElementsByTagName(t)[0];
 			y.parentNode.insertBefore(o, y);
@@ -128,6 +137,8 @@ class FullStory extends React.Component {
 		/* eslint-enable */
 	}
 
+	isFullStoryLoadRequired = this.shouldFullStoryLoad();
+
 	render() {
 		return null;
 	}
@@ -138,4 +149,4 @@ const mapStateToProps = (state, _ownProps) => ({
 	currentPage: StateUtils.getCurrentPage(state),
 });
 
-export default connect(mapStateToProps, null)(FullStory);
+export default connect( mapStateToProps, null,)(FullStory);

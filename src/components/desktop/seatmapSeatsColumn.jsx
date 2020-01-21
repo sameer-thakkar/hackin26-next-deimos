@@ -4,6 +4,7 @@ import SeatmapSeatDetails from './seatmapSeatDetails';
 import { strings } from 'Constants/strings';
 import LSpan from '../core/common/localizedTags/localizedSpan';
 import { getTotalPriceOfSeats } from 'Utils/breakupUtils';
+import SeatmapUtils from 'Utils/seatmapUtils';
 
 class SeatmapSeatsColumn extends React.Component {
 	static propTypes = {
@@ -12,6 +13,8 @@ class SeatmapSeatsColumn extends React.Component {
 		currency: PropTypes.string.isRequired,
 		onSeatRemoved: PropTypes.func.isRequired,
 		onNextClick: PropTypes.func.isRequired,
+		invalidBookableFromSelectedSeats: PropTypes.object,
+		nextButtonClicked: PropTypes.bool,
 	};
 
 	componentDidUpdate(prevProps) {
@@ -21,7 +24,12 @@ class SeatmapSeatsColumn extends React.Component {
 	}
 
 	getSeats(seats, currency, onRemoveFunc) {
-		return seats
+		const { invalidBookableFromSelectedSeats } = this.props;
+		const orderedSeatSelection = SeatmapUtils.getOrderedSeatSelection(
+			seats,
+			invalidBookableFromSelectedSeats,
+		);
+		return orderedSeatSelection
 			.map((seat, _index) => {
 				const seatCopy = Object.assign({}, seat);
 				seatCopy.priceWithCurrency = `${currency}${seat.price}`;
@@ -34,15 +42,30 @@ class SeatmapSeatsColumn extends React.Component {
 					seatRow,
 					seatNumber,
 					priceWithCurrency,
+					description,
+					color,
+					price,
+					netPrice,
 				} = seat;
 				return (
 					<SeatmapSeatDetails
 						id={id}
 						seat={seatNumber}
 						section={seatSection}
+						price={price}
+						description={description}
+						color={color}
 						row={seatRow}
 						key={id}
+						currency={currency}
+						netPrice={netPrice}
 						priceWithCurrency={priceWithCurrency}
+						seatInvalidityDetails={
+							invalidBookableFromSelectedSeats &&
+							invalidBookableFromSelectedSeats.get(id)
+								? invalidBookableFromSelectedSeats.get(id)
+								: null
+						}
 						onCloseClick={identity => onRemoveFunc(identity)}
 					/>
 				);
@@ -56,6 +79,7 @@ class SeatmapSeatsColumn extends React.Component {
 			inventoryMap,
 			onSeatRemoved,
 			onNextClick,
+			nextButtonClicked,
 		} = this.props;
 		const totalPrice = getTotalPriceOfSeats(selectedSeats, currency);
 		let showText = strings.VPSM_YOUR_SEATS;
@@ -63,8 +87,8 @@ class SeatmapSeatsColumn extends React.Component {
 			showText = strings.VPSM_LOADING_SEATS;
 		} else if (Object.keys(inventoryMap).length === 0) {
 			showText = strings.VPSM_SEAT_SOLD_OUT;
-		} else if (totalPrice === '') {
-			showText = strings.VPSM_SELECT_SEATS;
+		} else {
+			showText = SeatmapUtils.getSeatSelectionInfo(selectedSeats);
 		}
 		return (
 			<div
@@ -83,15 +107,23 @@ class SeatmapSeatsColumn extends React.Component {
 				>
 					{this.getSeats(selectedSeats, currency, onSeatRemoved)}
 				</div>
+
 				<div
 					className={`next-button ${
-						totalPrice === '' ? '' : 'selectable'
+						totalPrice === '' || nextButtonClicked
+							? ''
+							: 'selectable'
 					}`}
 					onClick={onNextClick}
 				>
-					<span>
-						{totalPrice === '' ? '' : `${totalPrice} | `} NEXT
-					</span>
+					{nextButtonClicked ? (
+						<div className='spinning-loader' />
+					) : (
+						<span>
+							{totalPrice === '' ? '' : `${totalPrice} | `}{' '}
+							{strings.CMN_NEXT}
+						</span>
+					)}
 				</div>
 			</div>
 		);

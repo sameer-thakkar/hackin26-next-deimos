@@ -31,8 +31,6 @@ import { isNoIndex } from '../common/superCategoryPage';
 import ExpandedCategory from 'Components/mobile/expandedCategory';
 import UserStoriesList from './userStories';
 import AnalyticsUtils from 'Utils/analyticsUtils';
-import noSSR from 'Components/core/common/noSSR';
-
 export class SuperCategoryPageElements extends React.Component {
 	static propTypes = {
 		params: PropTypes.object,
@@ -59,18 +57,13 @@ export class SuperCategoryPageElements extends React.Component {
 			superCategory,
 			fetchSuperCategory,
 			onSuperCategoryChange,
-			productIds,
 		} = this.props;
 		this.sendPageView();
 		if (categoryId) fetchSuperCategory(categoryId);
 		if (superCategory) onSuperCategoryChange({ superCategory, cookies });
-
-		const { name } = superCategory;
 		this.setLastVisitedCategory(superCategory);
-		this.sendAnalyticsEvents(productIds, name);
 		// Analytics Mobile Events # Category Viewed
-		this.sendAnalyticsEvent(categoryId);
-		AnalyticsUtils.setTopProductIds(productIds);
+		this.sendAnalyticsEvent();
 	}
 
 	componentDidUpdate(prevProps) {
@@ -80,16 +73,18 @@ export class SuperCategoryPageElements extends React.Component {
 			superCategory,
 			fetchSuperCategory,
 			onSuperCategoryChange,
+			productIds,
 		} = this.props;
 		if (prevProps.categoryId !== categoryId && categoryId)
 			fetchSuperCategory(categoryId);
 		if (prevProps.superCategory !== superCategory && superCategory) {
 			this.updateDocumentTitle();
 			this.setLastVisitedCategory(superCategory);
-			// Analytics Mobile Events # Category Viewed
-			this.sendAnalyticsEvent(categoryId);
 			onSuperCategoryChange({ superCategory, cookies });
 			scrollTo();
+		}
+		if (prevProps.productIds !== productIds) {
+			this.sendAnalyticsEvent();
 		}
 	}
 
@@ -189,20 +184,18 @@ export class SuperCategoryPageElements extends React.Component {
 		});
 	};
 
-	sendAnalyticsEvents = (productIds, displayName) => {
-		Analytics.trackCategoryView({
-			category_name: displayName,
-			product_ids: productIds ? productIds.take(10).toArray() : [],
-		});
-	};
-
-	sendAnalyticsEvent = categoryId => {
+	sendAnalyticsEvent = () => {
+		const { productIds, categoryId } = this.props;
+		const top10Products = AnalyticsUtils.getTopProductIds(productIds);
 		// Analytics Mobile Events # Category Viewed
-		Analytics.trackEvent({
-			eventName: 'Category Viewed',
-			pageType: 'superCategory',
-			categoryId,
-		});
+		if (Array.isArray(top10Products) && top10Products.length) {
+			Analytics.trackEvent({
+				eventName: 'Category Viewed',
+				pageType: 'superCategory',
+				categoryId,
+				top10Products,
+			});
+		}
 	};
 
 	componentName = 'super-category-page';
@@ -385,7 +378,7 @@ const connectSuperCategoryPage = connect(
 );
 const SuperCategoryPage = asSuperCategoryServerPage(
 	withRouter(
-		noSSR(connectSuperCategoryPage(withCookies(SuperCategoryPageElements))),
+		connectSuperCategoryPage(withCookies(SuperCategoryPageElements)),
 	),
 );
 

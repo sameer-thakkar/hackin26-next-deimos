@@ -9,7 +9,8 @@ import { ProfileType } from 'Models/user';
  */
 class StateUtils {
 	static getHost(state) {
-		return 'www.localhost.com'; //Fix  Host
+		// return state.getIn(['deviceStore', 'host']);
+		return 'www.localhost.com'
 	}
 
 	static isBot(state) {
@@ -25,6 +26,10 @@ class StateUtils {
 			state.getIn(['currencies', 'currentCurrencyCode']) ||
 			state.getIn(['currencies', 'locationCurrencyCode'])
 		);
+	}
+
+	static getCurrenciesMap(state) {
+		return state.getIn(['currencies', 'currenciesMap']);
 	}
 
 	static getCurrentLanguageCode(state) {
@@ -446,6 +451,10 @@ class StateUtils {
 
 	static hasAssociatedPaymentGateway(state, cardBin) {
 		return state.hasIn(['paymentGatewayDetails', String(cardBin)]);
+	}
+
+	static getSelectedSeatsValidationDetails(state) {
+		return state.get('selectedSeatsValidationDetails');
 	}
 }
 

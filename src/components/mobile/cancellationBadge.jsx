@@ -12,7 +12,7 @@ class CancellationBadge extends React.PureComponent {
 
 	constructor(props) {
 		super(props);
-		this.bookingFlowSvgs = require('Static/svg/mobile/booking-page.svg');
+		this.bookingFlowSvgs = require('../../../static/svg/mobile/booking-page.svg');
 	}
 
 	componentDidMount() {

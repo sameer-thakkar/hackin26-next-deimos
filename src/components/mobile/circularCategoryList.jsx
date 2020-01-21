@@ -64,7 +64,7 @@ class CircularCategoryListElements extends React.Component {
 									category.get('cityCode'),
 							  )}`
 					}
-					moreText={`+${categoryIds.size - limit - 1} more`}
+					moreText={`+${categoryIds.size - limit + 1} more`}
 				/>
 			);
 		}

@@ -13,16 +13,15 @@
 	flex-wrap: wrap;
 
 	.person-profile {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		grid-column-gap: 1em;
 		width: 100%;
 		box-sizing: border-box;
-		display: flex;
 		font-family: @font-family;
 		margin: 1em 0;
-		justify-content: space-between;
 
 		.profile-description {
-			flex: 1;
-			margin-right: 0.3em;
 			.profile-type {
 				width: 100%;
 				font-size: 1.6em;
@@ -31,23 +30,27 @@
 				margin: 0;
 				text-transform: capitalize;
 			}
+
 			.profile-text {
 				width: 100%;
 				font-size: 1.2em;
 				color: #999;
 				margin: 0;
 			}
+
 			.price-tag {
 				display: flex;
-				flex: 1;
+				flex-direction: column;
+
 				.final-price {
 					margin: 0;
 					font-size: 1.2em;
 					font-weight: 500;
 					color: @core-charcoal;
 				}
+
 				.original-price {
-					margin: 0 0.5em;
+					margin: 0;
 					font-size: 1.2em;
 					font-weight: 500;
 					opacity: 0.5;
@@ -56,8 +59,10 @@
 				}
 			}
 		}
+
 		.profile-price {
-			width: 9em;
+			width: 12em;
+
 			.list-price {
 				margin: 0;
 				font-family: @font-family-bold;
@@ -84,6 +89,7 @@
 				font-weight: 900;
 			}
 		}
+
 		.split-right {
 			span {
 				font-family: @font-family-bold;
@@ -145,6 +151,7 @@
 				margin-bottom: 0.5em;
 				border-bottom: solid 0.5px @core-lightest-gray;
 			}
+
 			.person-profile {
 				height: 7em;
 				position: relative;
@@ -162,16 +169,20 @@
 						width: initial;
 						display: inline-block;
 					}
+
 					.profile-text {
 						margin-top: 0.3em;
 						margin-left: 1em;
+
 						&:before {
 							content: '(';
 						}
+
 						&:after {
 							content: ')';
 						}
 					}
+
 					.price-tag {
 						display: flex;
 						position: absolute;
@@ -180,6 +191,7 @@
 						width: initial;
 						font-size: 1.2rem;
 						font-weight: 400;
+
 						&:after {
 							content: '';
 						}
@@ -190,6 +202,7 @@
 							font-weight: 400;
 							color: @core-charcoal;
 						}
+
 						.original-price {
 							display: none;
 							margin: 0 0.5em;
@@ -201,6 +214,7 @@
 						}
 					}
 				}
+
 				.profile-price {
 					display: flex;
 					flex-direction: column;
@@ -210,6 +224,7 @@
 					width: 10em;
 					font-size: 1.2rem;
 					font-weight: 400;
+
 					&:after {
 						content: '';
 					}
@@ -224,6 +239,7 @@
 					}
 				}
 			}
+
 			.core-button {
 				width: 12.6rem;
 				margin-top: 1em;

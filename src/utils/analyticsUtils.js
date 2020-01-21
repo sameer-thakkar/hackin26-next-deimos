@@ -6,6 +6,7 @@ class AnalyticsUtils {
 	static setCustomDimensions = values => {
 		const {
 			hsId,
+			isSignedIn,
 			currentCity,
 			currentPageType,
 			currentLanguage,
@@ -18,7 +19,7 @@ class AnalyticsUtils {
 				case CUSTOM_DIMENSIONS_KEYS.SIGNED_IN:
 					Analytics.sendVariableToDataLayer({
 						name: key,
-						value: false,
+						value: isSignedIn,
 					});
 					break;
 				case CUSTOM_DIMENSIONS_KEYS.HSID:
@@ -107,18 +108,16 @@ class AnalyticsUtils {
 			CUSTOM_DIMENSIONS_KEYS.LAST_VISITED_CATEGORY_NAME,
 		);
 
-	static setTopProductIds = productIds => {
+	static getTopProductIds = productIds => {
 		if (productIds) {
 			const topProductIds = productIds.toJS();
 			let top10ProductIds = topProductIds;
 			if (topProductIds.length > 10) {
 				top10ProductIds = topProductIds.splice(0, 10);
 			}
-			Analytics.sendVariableToDataLayer({
-				name: CUSTOM_DIMENSIONS_KEYS.TOP_PRODUCT_IDS,
-				value: top10ProductIds,
-			});
+			return top10ProductIds;
 		}
+		return null;
 	};
 }
 

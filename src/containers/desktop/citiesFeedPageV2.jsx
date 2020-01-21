@@ -42,7 +42,7 @@ import ExpandedSubCategory from 'Components/desktop/expandedSubCategory';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import { fetchCities } from 'Thunks/city';
 import { updateUserAttributes } from 'Actions/user';
-import noSSR from 'Components/core/common/noSSR';
+// import noSSR from 'Components/core/common/noSSR';
 import { strings } from 'Constants/strings';
 import AnalyticsUtils from 'Utils/analyticsUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/hostUtils';
@@ -65,23 +65,16 @@ class CitiesPageElements extends React.Component {
 	};
 
 	componentDidMount() {
-		const {
-			cityCode,
-			cookies,
-			onMountDispatch,
-			recommendedProductIds,
-		} = this.props;
+		const { cityCode, cookies, onMountDispatch } = this.props;
 		this.sendPageView();
 		onMountDispatch({ cityCode, cookies });
 		this.updateDocumentTitle();
-		AnalyticsUtils.setTopProductIds(recommendedProductIds);
 		this.sendAnalyticEvents();
 	}
 
 	componentWillUpdate(nextProps) {
 		const { cityCode, onCityChange } = this.props;
 		if (cityCode !== nextProps.cityCode) {
-			this.sendAnalyticEvents();
 			onCityChange({
 				cityCode: nextProps.cityCode,
 				cookies: nextProps.cookies,
@@ -89,7 +82,11 @@ class CitiesPageElements extends React.Component {
 		}
 	}
 
-	componentDidUpdate() {
+	componentDidUpdate(prevProps) {
+		const { recommendedProductIds } = this.props;
+		if (prevProps.recommendedProductIds !== recommendedProductIds) {
+			this.sendAnalyticEvents();
+		}
 		this.updateDocumentTitle();
 	}
 
@@ -112,7 +109,20 @@ class CitiesPageElements extends React.Component {
 	};
 
 	sendAnalyticEvents() {
-		const { sendUserAttributes, cityDisplayName } = this.props;
+		const {
+			sendUserAttributes,
+			cityDisplayName,
+			recommendedProductIds,
+		} = this.props;
+		const top10Products = AnalyticsUtils.getTopProductIds(
+			recommendedProductIds,
+		);
+		if (Array.isArray(top10Products) && top10Products.length) {
+			Analytics.trackEvent({
+				eventName: 'City Viewed',
+				top10Products,
+			});
+		}
 		sendUserAttributes({ lastCityViewed: cityDisplayName });
 		exitIntentDetector(false, Analytics.getExitIntentConfiguration({}));
 	}
@@ -360,6 +370,6 @@ const connectCitiesPage = connect(
 );
 const createCitiesPage = comp => asCitiesServerPage(connectCitiesPage(comp));
 
-const CitiesPage = createCitiesPage(noSSR(withCookies(CitiesPageElements)));
+const CitiesPage = createCitiesPage(withCookies(CitiesPageElements));
 
 export default CitiesPage;

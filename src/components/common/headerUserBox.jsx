@@ -1,11 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { browserHistory, Link } from 'react-router';
-import Gen from 'Utils/gen';
 import { PAGE_TYPES } from 'Constants/constants';
-import EmbedSVG from '../core/common/embedSVG';
-import LSpan from '../core/common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
 
 class HeaderUserBox extends React.Component {
 	static propTypes = {
@@ -21,7 +17,7 @@ class HeaderUserBox extends React.Component {
 		this.state = {
 			showHover: false,
 		};
-		this.tourListPageSVG = require('Static/svg/tour-list-page.svg');
+		this.tourListPageSVG = require('../../../static/svg/tour-list-page.svg');
 	}
 
 	onSignOut = () => {
@@ -123,7 +119,7 @@ class HeaderUserBox extends React.Component {
 	};
 
 	gotToProfilePage = () => {
-		browserHistory.push('/profile');
+		browserHistory.push('/profile/bookings');
 	};
 
 	renderWishlistCount = () => {
@@ -139,98 +135,16 @@ class HeaderUserBox extends React.Component {
 	};
 
 	render() {
-		const { user, wishlistCount, showWishlist } = this.props;
-		const { name, email, walletCredits, walletCurrency } = user;
-		const formattedWalletAmount = Gen.formatPrice(
-			walletCredits,
-			walletCurrency,
-		);
-		const firstName = name.split(' ')[0];
+		const { showWishlist } = this.props;
 		return (
 			<div className='header-user-box-wrapper'>
 				{showWishlist ? this.renderWishlistCount() : null}
-				<div
-					className='header-user-wrapper'
-					onMouseLeave={this.onMouseLeave}
-				>
+				<div className='header-user-wrapper'>
 					<div
 						className='user-info-wrapper'
-						onMouseEnter={this.onMouseEnter}
 						onClick={() => this.gotToProfilePage()}
 					>
 						{this.getUserImage()}
-						<div className='user-name'>
-							<span>
-								Hi,{' '}
-								<span className='highlight'>{firstName}</span>
-							</span>
-							<EmbedSVG
-								path={this.tourListPageSVG}
-								symbolID='down-no-tail-arrow'
-							/>
-						</div>
-					</div>
-					<div
-						className={`user-popup ${
-							this.state.showHover ? 'hovered' : ''
-						}`}
-						onMouseEnter={this.onMouseEnter}
-					>
-						<div className='user-details-wrapper'>
-							<div
-								className='user-image-large'
-								onClick={() => this.gotToProfilePage()}
-							>
-								{this.getUserImage()}
-							</div>
-							<div className='user-name-email-wrapper'>
-								<div className='user-name'>
-									<span>{name}</span>
-								</div>
-								<div className='user-email'>
-									<span>{email}</span>
-								</div>
-							</div>
-						</div>
-						<div className='account-items'>
-							<Link
-								className='account-item'
-								href='/profile/bookings'
-								rel='noreferrer noopener'
-							>
-								<div className='label'>
-									<LSpan>
-										{strings.UPP_TABS.RESERVATIONS}
-									</LSpan>
-								</div>
-							</Link>
-							<div className='account-item wallet-wrapper'>
-								<div className='label'>
-									<span>Wallet</span>
-								</div>
-								<div className='wallet-amount'>
-									<span>{formattedWalletAmount}</span>
-								</div>
-							</div>
-							<Link
-								className='account-item'
-								to={`/wishlists/user/${user.get('customerId')}`}
-								target='_blank'
-								rel='noreferrer noopener'
-							>
-								<div className='label'>
-									<span>Wishlists ({wishlistCount})</span>
-								</div>
-							</Link>
-							<div
-								className='account-item sign-out-wrapper'
-								onClick={this.onSignOut}
-							>
-								<div className='label'>
-									<LSpan>{strings.UPP_TABS.SIGN_OUT}</LSpan>
-								</div>
-							</div>
-						</div>
 					</div>
 				</div>
 			</div>

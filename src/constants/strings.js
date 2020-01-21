@@ -1,12 +1,12 @@
 import LocalizedStrings from 'react-localization';
-import { EN } from 'Static/labels/english';
-import { ES } from 'Static/labels/español';
-import { FR } from 'Static/labels/français';
-import { DE } from 'Static/labels/deutsch';
-import { IT } from 'Static/labels/italiano';
-import { PT } from 'Static/labels/português';
-import { NL } from 'Static/labels/nederlands';
-import { ZH } from 'Static/labels/chinese';
+import { EN } from '../../static/labels/english';
+import { ES } from '../../static/labels/español';
+import { FR } from '../../static/labels/français';
+import { DE } from '../../static/labels/deutsch';
+import { IT } from '../../static/labels/italiano';
+import { PT } from '../../static/labels/português';
+import { NL } from '../../static/labels/nederlands';
+import { ZH } from '../../static/labels/chinese';
 
 export const strings = new LocalizedStrings({
 	en: EN,

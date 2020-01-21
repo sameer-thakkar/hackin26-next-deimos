@@ -8,7 +8,6 @@ import BookingCardBooking from '../common/bookingCardBooking';
 import SupportCard from './supportCard';
 import HeadoutPitch from '../common/headoutPitch';
 import ProductUtils from 'Utils/productUtils';
-import EmbedSvg from '../core/common/embedSVG';
 import ImageUtils from 'Utils/imageUtils';
 import {
 	getBookingFlowUrl,
@@ -16,15 +15,17 @@ import {
 	skipDateSelection,
 } from 'Utils/bookingFlowUtils';
 import Analytics from 'Utils/analytics';
-import Logo from 'Containers/common/logo';
+import CheckoutHeader from 'Containers/desktop/checkoutHeader';
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
+import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import { strings } from 'Constants/strings';
 
 class ProductMainSelect extends ProductMainSelectBase {
 	static propTypes = {
 		cookies: PropTypes.instanceOf(Cookies).isRequired,
 	};
 
-	svg = require('Static/svg/booking-page.svg');
+	svg = require('../../../static/svg/booking-page.svg');
 
 	componentDidMount() {
 		super.componentDidMount();
@@ -52,7 +53,7 @@ class ProductMainSelect extends ProductMainSelectBase {
 	getProductImage() {
 		const { product } = this.props;
 		const imageUrl = ProductUtils.getPrimaryImageUrl(product);
-		return ImageUtils.getImgixImageUrlFixed(imageUrl, 1200, 400);
+		return ImageUtils.getImgixImageUrlFixed(imageUrl, 400, 300, 30);
 	}
 
 	sendAnalyticsEvent = () => {
@@ -75,35 +76,13 @@ class ProductMainSelect extends ProductMainSelectBase {
 		const address = ProductUtils.getAddressAsString(product);
 		return (
 			<div className='product-booking-wrapper'>
-				<div className='booking-page-header'>
-					<img
-						className='product-image-top-banner'
-						role='presentation'
-						src={this.getProductImage()}
-					/>
-					<div className='booking-slot'>
-						<div className='booking-slot-left'>
-							<Logo clickUrl='/' />
-							<div
-								className='product-name-wrapper'
-								onClick={this.onGoBackClicked}
-							>
-								<EmbedSvg
-									className='go-back'
-									path={this.svg}
-									symbolID='long-right-arrow'
-								/>
-								<h1 className='product-name'>{name}</h1>
-							</div>
-						</div>
-					</div>
-				</div>
+				<CheckoutHeader />
 				<div className='product-page-wrapper product-select-wrapper'>
 					<div className='product-page-pane-wrapper'>
 						<div className='product-page-center'>
 							<div className='before-date-wrapper'>
 								<div className='product-booking-header'>
-									<span>PICK A DATE</span>
+									<LSpan>{strings.BBC_CTA_PICK_DATE}</LSpan>
 								</div>
 								<DatePickerBig
 									onDateChange={this.onDateChange}

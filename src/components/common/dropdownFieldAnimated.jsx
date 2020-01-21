@@ -55,7 +55,7 @@ class DropdownFieldAnimated extends React.PureComponent {
 	getDesiredOptions = options =>
 		options.map(option => option.set('label', option.get('value')));
 
-	downArrowSvg = require('Static/svg/product.svg');
+	downArrowSvg = require('../../../static/svg/product.svg');
 
 	render() {
 		const { selectedOption } = this.state;

@@ -1,0 +1,118 @@
+@import 'common';
+
+.product-list-wrapper {
+	width: auto;
+	overflow: hidden;
+	padding: 0;
+	margin-bottom: 2em;
+
+	&.two-column {
+		.product-grid-wrapper {
+			white-space: normal;
+			padding: 0 0.4em;
+
+			.product-card-on-visible {
+				width: 50%;
+				padding: 0 0.55em 1.1em;
+				margin: 0;
+				float: left;
+
+				.product-card-wrapper {
+					height: auto;
+
+					.product-card {
+						.product-image {
+							height: 16em;
+							object-fit: cover;
+						}
+						.product-content-wrapper {
+							padding: 0 1em 0;
+							height: 14em;
+
+							.product-title {
+								margin: 1em 0;
+								line-height: 1.43em;
+							}
+							.product-price {
+								width: auto;
+								font-size: 1.6em;
+								display: inline-block;
+								span {
+									font-size: 1.6em;
+								}
+							}
+							.product-from-text {
+								text-align: left;
+								span {
+									font-size: 1.2em;
+									color: @gray;
+									font-weight: 500;
+								}
+							}
+							.product-cut-price {
+								width: auto;
+								display: inline-block;
+								height: auto;
+								line-height: 1em;
+								vertical-align: top;
+								margin: 0.2em 0 0 0.5em;
+							}
+							.product-review {
+								margin: 1.2em 0 1.4em;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	.product-grid-wrapper {
+		white-space: nowrap;
+		overflow: auto;
+		-webkit-overflow-scrolling: touch;
+		padding: 0 1.5em;
+		transform: translateZ(0);
+
+		&::-webkit-scrollbar-track {
+			border-radius: 10px;
+			background-color: rgba(186, 186, 186, 0.2);
+			margin: 0 20px;
+		}
+		&::-webkit-scrollbar {
+			width: 2px;
+			height: 2px;
+			background-color: transparent;
+		}
+		&::-webkit-scrollbar-thumb {
+			border-radius: 10px;
+			width: 75px;
+			background-color: rgb(79, 195, 247);
+		}
+
+		.horizontal {
+			&:active {
+				color: @charcoal;
+			}
+
+			.product-card-wrapper {
+				overflow: hidden;
+			}
+		}
+	}
+	.show-more {
+		position: absolute;
+		top: 2em;
+		right: 2em;
+		width: auto;
+		height: auto;
+		background: none;
+		margin: 0;
+		padding: 0;
+		text-decoration: none;
+		color: @blue;
+		font-weight: 500;
+		&:hover {
+			box-shadow: none;
+		}
+	}
+}

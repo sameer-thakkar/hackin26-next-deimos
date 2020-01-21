@@ -99,7 +99,7 @@ class selectPaxScreen extends React.PureComponent {
 		// Analytics Mobile Events # Pax Viewed: VARIANT FLOW
 		Analytics.trackEvent({
 			eventName: 'Pax Viewed',
-			tourGroupId: id,
+			tourGroupID: id,
 			date: selectedDate,
 			time: selectedTime,
 			variantId: selectedTourId,

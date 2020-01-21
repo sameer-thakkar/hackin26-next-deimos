@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import EmbedSVG from '../core/common/embedSVG';
 
 const Star = ({ fillValue }) => {
-	const starSvg = require('Static/svg/star.svg');
+	const starSvg = require('../../../static/svg/star.svg');
 	let symbolID = 'star-full';
 	if (fillValue < 0.25) {
 		symbolID = 'star-empty';

@@ -162,7 +162,7 @@ class BookingsPageElements extends React.Component {
 		smoothScroll(domElement, 500, null, window, false, 120);
 	};
 
-	bookingPageSvg = require('Static/svg/desktop/booking-page.svg');
+	bookingPageSvg = require('../../../static/svg/desktop/booking-page.svg');
 
 	render() {
 		const { orderStatus, isFetchingOrderStatus } = this.props;

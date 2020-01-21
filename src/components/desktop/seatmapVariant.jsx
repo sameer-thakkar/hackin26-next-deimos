@@ -12,6 +12,8 @@ import DateUtils from 'Utils/dateUtils';
 import EmbedSvg from '../core/common/embedSVG';
 import FilterTime from './filterTime';
 import Logo from 'Containers/common/logo';
+import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 
 if (!EnvUtils.isServer()) {
 	require('Less/desktop/seatmap-time-selection.less');
@@ -23,7 +25,7 @@ class SeatmapVariant extends SeatmapVariantBase {
 		cookies: PropTypes.instanceOf(Cookies).isRequired,
 	};
 
-	svg = require('Static/svg/booking-page.svg');
+	svg = require('../../../static/svg/booking-page.svg');
 
 	componentDidMount() {
 		super.componentDidMount();
@@ -59,6 +61,18 @@ class SeatmapVariant extends SeatmapVariantBase {
 		}
 	};
 
+	goToDateSelectionStage = () => {
+		const {
+			product: { id },
+		} = this.props;
+		browserHistory.push(
+			getBookingFlowUrl({
+				productId: id,
+				stage: BOOKING_FLOW_STAGE.SEATMAP_SELECT,
+			}),
+		);
+	};
+
 	render() {
 		const {
 			product,
@@ -67,6 +81,9 @@ class SeatmapVariant extends SeatmapVariantBase {
 			seatSVG,
 			booking,
 			availableSeatsMap,
+			onFetchSelectedSeatsValidationDetails,
+			selectedSeatsValidationDetails,
+			onDeleteSeatFromSelectedSeatsValidationDetails,
 		} = this.props;
 		const { name } = product;
 		const { selectedDate, selectedTime } = booking;
@@ -94,7 +111,7 @@ class SeatmapVariant extends SeatmapVariantBase {
 							</div>
 							<div
 								className='selected-date-wrapper'
-								onClick={this.onGoBackClicked}
+								onClick={this.goToDateSelectionStage}
 							>
 								<span className='selected-date'>
 									{DateUtils.format(
@@ -144,6 +161,15 @@ class SeatmapVariant extends SeatmapVariantBase {
 						onSlotChange={this.onSlotChange}
 						onSeatMapChange={this.onSeatMapChange}
 						availableSeatsMap={availableSeatsMap}
+						onDeleteSeatFromSelectedSeatsValidationDetails={
+							onDeleteSeatFromSelectedSeatsValidationDetails
+						}
+						onFetchSelectedSeatsValidationDetails={
+							onFetchSelectedSeatsValidationDetails
+						}
+						selectedSeatsValidationDetails={
+							selectedSeatsValidationDetails
+						}
 					/>
 				</div>
 			</div>

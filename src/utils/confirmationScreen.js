@@ -4,6 +4,7 @@ import Analytics from './analytics';
 import ImageUtils from './imageUtils';
 import { List } from 'immutable';
 import StateUtils from './stateUtils';
+import liveChatSalesTracker from 'Utils/liveChatSalesTracker';
 import { setBookingStage } from 'Actions/booking';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchOrderStatusConfirmation } from 'Thunks/orderStatusConfirmation';
@@ -18,6 +19,7 @@ import {
 } from 'Constants/constants';
 import UrlUtils from './urlUtils';
 import PricingUtils from './pricingUtils';
+import { getPricePayableUsd } from 'Utils/breakupUtils';
 
 const getEventDetails = ({ product, pricing, booking, citiesMap }) => {
 	const { name: productName, startLocation } = product;
@@ -52,7 +54,7 @@ const getEventDetails = ({ product, pricing, booking, citiesMap }) => {
 
 const getProductImage = ({ product }) => {
 	const imageUrl = ProductUtils.getPrimaryImageUrl(product);
-	return ImageUtils.getImgixImageUrlFixed(imageUrl, 1200, 400);
+	return ImageUtils.getImgixImageUrlFixed(imageUrl, 400, 300, 30);
 };
 
 const getStatusText = (orderStatusConfirmation, bookingStatus = null) => {
@@ -155,6 +157,14 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
+const trackLiveChatSales = (booking, isMobile) => {
+	const {
+		bookingResponse: { id: orderId },
+	} = booking;
+	const pricePayableUsd = getPricePayableUsd(booking);
+	liveChatSalesTracker(orderId, pricePayableUsd, isMobile);
+};
+
 const mapDispatchToProps = {
 	setBookingStage,
 	fetchProductList,
@@ -172,6 +182,7 @@ export {
 	shouldDisableTranslate,
 	onViewMoreTrendingClick,
 	handleBookingStage,
+	trackLiveChatSales,
 	mapStateToProps,
 	mapDispatchToProps,
 };

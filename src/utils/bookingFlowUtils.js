@@ -6,11 +6,11 @@ import DateUtils from './dateUtils';
 import { notFound, redirect } from 'Server/errors';
 import {
 	ACTIVE_LANGUAGE_CODES,
-	BOOKING_FLOW_SELECT_SUBSTAGE,
 	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
 	CITIES_EXCLUDED_FROM_VIEWING_TICKETS,
-	CURRENCY_CONVERSION_CODES,
+	CURRENCY_CODES,
 	FLEXIBLE_START_TIME,
 	INVENTORY_STRUCTURE,
 	INVENTORY_TYPE,
@@ -23,35 +23,50 @@ import PricingUtils from './pricingUtils';
 import { List, Map } from 'immutable';
 import Gen from './gen';
 import PlatformUtils from './platformUtils';
-import { isAffiliate } from './conciergeUtils';
-import { isExternalWhitelabel, isWhitelabel } from './hostUtils';
+import { isWhitelabel, showCashbackInfoSection } from './hostUtils';
 
-export const getSelectionStateQuery = ({ date, time, variantId, pax }) => ({
+export const getSelectionStateQuery = ({
+	date,
+	time,
+	variantId,
+	pax,
+	couponCode,
+}) => ({
 	...(date && { date }),
 	...(time && { time }),
 	...(variantId && { variantId }),
 	...pax,
+	...(couponCode && { couponCode }),
 });
 
 export const getBookingFlowUrl = ({
 	productId,
 	lang,
 	stage,
+	subStage,
 	key,
 	date,
 	time,
 	variantId,
 	pax,
+	trackConversion,
 }) => {
 	const langPrefix = lang ? `/${lang}` : '';
 	const routeWithId = POST_CHECKOUT_STAGES.includes(stage)
 		? ''
 		: `/book/${productId}`;
-	const flowStage = stage ? `/${stage}` : '';
+	const flowSubStage = subStage ? `/${subStage}` : '';
+	const flowStage = stage ? `/${stage}${flowSubStage}` : '';
 	const keySuffix = key ? `/${key}` : '';
 	const baseUrl = `${langPrefix}${routeWithId}${flowStage}${keySuffix}`;
 	const query = UrlUtils.getStringifiedQueryFromObject(
-		getSelectionStateQuery({ date, time, variantId, pax }),
+		{
+			...getSelectionStateQuery({ date, time, variantId, pax }),
+			...(trackConversion &&
+				stage === BOOKING_FLOW_STAGE.CONFIRMATION && {
+					trackConversion,
+				}),
+		},
 		{ sort: false },
 	);
 	return query ? `${baseUrl}?${query}` : baseUrl;
@@ -68,9 +83,6 @@ export const isCityExcludedFromViewingTickets = currentCityCode =>
 
 export const isFirstVisitToSecureLink = ({ itineraryDetails, stage }) =>
 	doesStageHaveASecureLink(stage) && !itineraryDetails;
-
-export const showCashbackInfoSection = (cookies, host) =>
-	!isAffiliate(cookies) && !isExternalWhitelabel({ host });
 
 export const getCurrentBookingStage = location => {
 	const pathArray = location.pathname.split('/');
@@ -387,6 +399,10 @@ export const isFixedTypeProduct = pricing =>
 	!hasSeatingChart(pricing) &&
 	!isFlexiProduct(pricing);
 
+export const getConfirmationStage = () => {
+	return BOOKING_FLOW_STAGE.CONFIRMATION;
+};
+
 export const getFlowType = pricing => {
 	if (hasSeatmapEmbeddedUrl(pricing)) {
 		return BOOKING_FLOW_TYPE.SEATMAP;
@@ -414,13 +430,6 @@ export const resetBookingFlow = ({ id, lang, pricing }) => {
 	browserHistory.replace(initUrl);
 };
 
-export const getPaymentStage = pricing => {
-	if (isSeatmap(pricing)) {
-		return BOOKING_FLOW_STAGE.SEATMAP_PAYMENT;
-	}
-	return BOOKING_FLOW_STAGE.PAYMENT;
-};
-
 export const skipDateSelection = flowStage => {
 	if (flowStage === BOOKING_FLOW_STAGE.SVG_SELECT) {
 		return BOOKING_FLOW_STAGE.SVG_VARIANT;
@@ -438,10 +447,11 @@ export const getDesktopFlowStage = (flowType, validSelectionInfo, booking) => {
 		flowStage = BOOKING_FLOW_STAGE.CHECKOUT;
 	} else {
 		flowStage = BOOKING_FLOW_STAGE.SELECT;
+		if (flowType) {
+			flowStage = `${flowType}-${flowStage}`;
+		}
 	}
-	if (flowType) {
-		flowStage = `${flowType}-${flowStage}`;
-	}
+
 	if (date || selectedDate) {
 		flowStage = skipDateSelection(flowStage);
 	}
@@ -452,33 +462,25 @@ export const getMobileFlowStage = (flowType, validSelectionInfo, booking) => {
 	const { date, time, variantId, pax } = validSelectionInfo;
 	const { selectedDate, selectedTime } = booking;
 	let flowStage;
-	if (
-		date &&
-		time &&
-		variantId &&
-		(pax || flowType === BOOKING_FLOW_TYPE.SVG)
-	) {
+	if (date && time && variantId && pax) {
 		flowStage = BOOKING_FLOW_STAGE.CHECKOUT;
 	} else {
 		flowStage = BOOKING_FLOW_STAGE.SELECT;
 	}
-	if (
-		flowType === BOOKING_FLOW_TYPE.SVG &&
-		flowStage === BOOKING_FLOW_STAGE.CHECKOUT
-	) {
-		flowStage = BOOKING_FLOW_STAGE.CHECKOUT_OLD;
-	} else if (flowType) {
+	if (flowType) {
 		flowStage = `${flowType}-${flowStage}`;
-	} else if (date && variantId && !pax) {
-		flowStage = time
-			? BOOKING_FLOW_SELECT_SUBSTAGE.PAX
-			: BOOKING_FLOW_SELECT_SUBSTAGE.TIME;
 	}
 	if (
 		(date || selectedDate) &&
 		(flowType === BOOKING_FLOW_TYPE.SVG || time || selectedTime)
 	) {
 		flowStage = skipDateSelection(flowStage);
+	}
+	if (date && variantId && !pax && flowType !== BOOKING_FLOW_TYPE.SEATMAP) {
+		const subStage = time
+			? BOOKING_FLOW_SUBSTAGE.PAX
+			: BOOKING_FLOW_SUBSTAGE.TIME;
+		flowStage = `${flowStage}/${subStage}`;
 	}
 	return flowStage;
 };
@@ -528,13 +530,22 @@ export const replaceRouteToBookingFlow = (
 	selectionInfoFromUrl,
 ) => {
 	const { date, time, variantId, pax } = selectionInfoFromUrl;
+	const couponCode = UrlUtils.getCouponCodeFromUrl(
+		browserHistory.getCurrentLocation(),
+	);
 	const finalLocation = getRoutingUrl(
 		id,
 		pricing,
 		booking,
 		selectionInfoFromUrl,
 	);
-	const newQuery = getSelectionStateQuery({ date, time, variantId, pax });
+	const newQuery = getSelectionStateQuery({
+		date,
+		time,
+		variantId,
+		pax,
+		couponCode,
+	});
 	const newLocation = browserHistory.createLocation({
 		pathname: finalLocation.pathname,
 		query: { ...newQuery },
@@ -544,7 +555,7 @@ export const replaceRouteToBookingFlow = (
 
 export const hasValidCurrencyCode = (currencyFromUrl, currentCurrencyCode) =>
 	currencyFromUrl &&
-	CURRENCY_CONVERSION_CODES.includes(currencyFromUrl) &&
+	CURRENCY_CODES.includes(currencyFromUrl) &&
 	currentCurrencyCode !== currencyFromUrl;
 
 export const hasValidLanguageCode = (languageFromUrl, currentLanguageCode) =>
@@ -553,6 +564,8 @@ export const hasValidLanguageCode = (languageFromUrl, currentLanguageCode) =>
 	currentLanguageCode !== languageFromUrl;
 
 export const hasValidSourcePiid = piid => !!piid;
+
+export const hasValidCouponCode = couponCode => !!couponCode;
 
 export const hasValidDate = (pricing, dateFromUrl) => {
 	const availableDates = PricingUtils.getAvailableDates(pricing);

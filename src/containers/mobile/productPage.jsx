@@ -35,7 +35,7 @@ import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import Analytics from 'Utils/analytics';
 
-class ProductPageElements extends React.Component {
+class ProductPageElements extends ProductPageBase {
 	static propTypes = {
 		product: PropTypes.object, // product might not exist on navigation from one product to another
 		reviews: PropTypes.object,
@@ -58,6 +58,7 @@ class ProductPageElements extends React.Component {
 	};
 
 	componentDidMount() {
+		super.componentDidMount();
 		this.sendAnalyticEvents();
 	}
 
@@ -70,11 +71,6 @@ class ProductPageElements extends React.Component {
 		this.setState({
 			overlayVisible: false,
 		});
-	};
-
-	shouldDisableTranslate = () => {
-		const { language } = this.props.product;
-		return language === this.props.lang.toUpperCase();
 	};
 
 	getBanners = () => {
@@ -253,7 +249,7 @@ class ProductPageElements extends React.Component {
 		});
 	};
 
-	productPageSvg = require('Static/svg/product.svg');
+	productPageSvg = require('../../../static/svg/product.svg');
 
 	render() {
 		const { product, lang, params, host, reviews, topReviews } = this.props;
@@ -261,7 +257,6 @@ class ProductPageElements extends React.Component {
 			return <PageLoader />;
 		}
 		const {
-			id,
 			summary,
 			shortSummary,
 			highlights,
@@ -493,7 +488,8 @@ class ProductPageElements extends React.Component {
 						<MissingAnyInfo product={product} />
 						<div className='similar-product-wrapper'>
 							{/* Remove smilar products for localization */}
-							{this.props.similarProductIds.size > 0 ? (
+							{this.props.similarProductIds.size > 0 &&
+							lang === 'en' ? (
 								<div className='similar-product-container'>
 									<HtmlSection
 										heading='Similar Experiences '
@@ -517,7 +513,7 @@ class ProductPageElements extends React.Component {
 					</div>
 				</div>
 				<div className='product-footer'>
-					<ContentBookButton id={id}/>
+					<ContentBookButton />
 				</div>
 				<ContentOverlay visible={this.state.overlayVisible}>
 					<div className='content-overlay-wrapper'>
@@ -551,15 +547,11 @@ class ProductPageElements extends React.Component {
 		);
 	}
 }
-//
-// const asMobileProductPage = asMobileServerPage(serverFunctions);
-// const makeMobileProductPage = comp =>
-// 	asMobileProductPage(connectProductPage(comp));
-//
-// const ProductPage = makeMobileProductPage(ProductPageElements);
-//
-// export default withCookies(ProductPage);
 
-const ProductPage = connectProductPage(ProductPageElements);
+const asMobileProductPage = asMobileServerPage(serverFunctions);
+const makeMobileProductPage = comp =>
+	asMobileProductPage(connectProductPage(comp));
+
+const ProductPage = makeMobileProductPage(ProductPageElements);
 
 export default withCookies(ProductPage);

@@ -27,7 +27,7 @@ class FooterEmailAlert extends React.Component {
 			transitioning: false,
 			hasAlreadySubscribed: true,
 		};
-		this.alertSvg = require('Static/svg/alert.svg');
+		this.alertSvg = require('../../../static/svg/alert.svg');
 	}
 
 	componentDidMount() {

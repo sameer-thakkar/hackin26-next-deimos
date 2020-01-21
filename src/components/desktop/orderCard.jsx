@@ -93,9 +93,9 @@ class OrderCardComponent extends React.Component {
 		return !orderCard.get('elapsed');
 	}
 
-	bookingPageSvg = require('Static/svg/desktop/booking-page.svg');
+	bookingPageSvg = require('../../../static/svg/desktop/booking-page.svg');
 
-	orderStatusSvg = require('Static/svg/order-status-section.svg');
+	orderStatusSvg = require('../../../static/svg/order-status-section.svg');
 
 	render() {
 		const {

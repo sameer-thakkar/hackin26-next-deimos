@@ -199,7 +199,7 @@ class SlotSelection extends React.PureComponent {
 		}
 	};
 
-	productSvg = require('Static/svg/product.svg');
+	productSvg = require('../../../static/svg/product.svg');
 
 	render() {
 		const { pricing, onRemoveClickedTour, clickedTourId } = this.props;

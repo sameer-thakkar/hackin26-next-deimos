@@ -112,7 +112,7 @@ class UserDetails extends React.Component {
 								value={userFields.get('email')}
 								onChange={this.onEmailChange}
 								autoComplete='email'
-								errorText='INVALID'
+								errorText={strings.INPUT_SECTION.INVALID}
 								forceValidate={this.props.forceValidate}
 								validationFunc={ValidationUtils.checkEmail}
 							/>
@@ -129,7 +129,7 @@ class UserDetails extends React.Component {
 								value={userFields.get('phone')}
 								onChange={this.onPhoneChange}
 								autoComplete='tel'
-								errorText='INVALID'
+								errorText={strings.INPUT_SECTION.INVALID}
 								forceValidate={this.props.forceValidate}
 								validationFunc={ValidationUtils.checkPhone}
 							/>

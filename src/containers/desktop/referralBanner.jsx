@@ -30,7 +30,7 @@ class ReferralBannerElements extends React.Component {
 
 	constructor(props) {
 		super(props);
-		this.svg = require('Static/svg/rc-invite.svg');
+		this.svg = require('../../../static/svg/rc-invite.svg');
 	}
 
 	bannerText(align) {
