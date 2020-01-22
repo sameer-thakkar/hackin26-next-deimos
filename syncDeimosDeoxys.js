@@ -1,17 +1,17 @@
 const fs = require('fs-extra');
 
 const copySrcFromDeimosToDeoxys = () => {
-    if (fs.pathExistsSync('./deoxys/src') && fs.pathExistsSync('./deoxys/static') ) {
-        fs.copySync('./deoxys/src', './src', {overwrite: true});
-        fs.copySync('./deoxys/static', './static', {overwrite: true})
+    if (fs.pathExistsSync('./deimos/src') && fs.pathExistsSync('./deimos/static') ) {
+        fs.copySync('./deimos/src', './src', {overwrite: true});
+        fs.copySync('./deimos/static', './static', {overwrite: true})
     }
 };
 
 
 const copySrcFromDeoxysToDeimos = () => {
     if ( fs.pathExistsSync('./src') && fs.pathExistsSync('./static'))   {
-        fs.copySync('./src', './deoxys/src', {overwrite: true});
-        fs.copySync('./static', './deoxys/static', {overwrite: true})
+        fs.copySync('./src', './deimos/src', {overwrite: true});
+        fs.copySync('./static', './deimos/static', {overwrite: true})
     }
 };
 
