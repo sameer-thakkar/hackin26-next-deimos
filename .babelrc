@@ -6,15 +6,15 @@
       {
         "root": ["./"],
         "alias": {
-          "Components": "./src/components",
-          "Containers": "./src/containers",
-          "Constants": "./src/constants",
-          "Utils": "./src/utils",
-          "Thunks": "./src/thunks",
-          "Actions": "./src/actions",
-          "Reducers": "./src/reducers",
-          "Models": "./src/models",
-          "Server": "./src/server",
+          "Components": "./deoxys/src/components",
+          "Containers": "./deoxys/src/containers",
+          "Constants": "./deoxys/src/constants",
+          "Utils": "./deoxys/src/utils",
+          "Thunks": "./deoxys/src/thunks",
+          "Actions": "./deoxys/src/actions",
+          "Reducers": "./deoxys/src/reducers",
+          "Models": "./deoxys/src/models",
+          "Server": "./deoxys/src/server",
           "Static": "./deoxys/static"
         },
         "extensions": [".js", ".jsx", ".tsx", ".ts"]

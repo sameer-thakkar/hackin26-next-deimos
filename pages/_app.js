@@ -54,7 +54,7 @@ import {
 import 'static/css/desktopStyles.css';
 
 /*Context*/
-import CookiesContext from "../src/contexts/cookiesContext";
+// import CookiesContext from "../src/contexts/cookiesContext";
 
 class AppElements extends App {
 
@@ -152,16 +152,15 @@ class AppElements extends App {
 
         return (
             <Provider store={store}>
-                <CookiesContext.Provider value={cookies}>
+                {/*<CookiesContext.Provider value={cookies}>*/}
                     <GoogleTranslate
                         location={location}
                         paramLang={paramLang}
                         key='google-translate'
                         cookies={cookies}
                     >
-                        Hey Bhai
                         <Notifications key='notifications' />
-                        <CommonHeader />
+                        {/*<CommonHeader />*/}
                         <LiveChat />
                         {/*<StickyBanner />*/}
                         <div
@@ -179,11 +178,11 @@ class AppElements extends App {
                         <Vero key='vero' />
                         <HasOffers key='has-offers' />
                         <WhyHeadoutStrip key='whyHeadoutStrip' host={host}/>
-                        {/*<CommonFooter />*/}
+                        <CommonFooter />
                         <ServiceWorker key='service-worker' />
                         {/*<TimeUrgencyBanner callback={() => this.setPaddingForMainContainer()} setShowTimerPopUp={this.setShowTimerPopUp} />*/}
                     </GoogleTranslate>
-                </CookiesContext.Provider>
+                {/*</CookiesContext.Provider>*/}
             </Provider>
         )
     }
