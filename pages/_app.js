@@ -15,12 +15,12 @@ import { pingSession } from 'Thunks/session';
 import { fetchLanguages } from 'Thunks/language';
 import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
 import {setUserAgent} from 'Actions/device';
-import configureStore from '../scr_main/store/configureStore';
+import configureStore from '../deimos/src/store/configureStore';
 
 /* Utilities */
 import UrlUtils from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
-import initCookies from '../scr_main/utils/initialiseCookies';
+import initCookies from 'Utils/initialiseCookies';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import Notifications from 'Utils/notify';
