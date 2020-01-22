@@ -12,40 +12,40 @@
     "baseUrl": "./",
     "paths": {
       "Static/*": [
-        "deoxys/static/*"
+        "deimos/static/*"
       ],
       "Server/*": [
-        "deoxys/src/server/*"
+        "deimos/src/server/*"
       ],
       "Client/*": [
-        "deoxys/src/client/*"
+        "deimos/src/client/*"
       ],
       "Components/*": [
-        "deoxys/src/components/*"
+        "deimos/src/components/*"
       ],
       "Containers/*": [
-        "deoxys/src/containers/*"
+        "deimos/src/containers/*"
       ],
       "Constants/*": [
-        "deoxys/src/constants/*"
+        "deimos/src/constants/*"
       ],
       "Utils/*": [
-        "deoxys/src/utils/*"
+        "deimos/src/utils/*"
       ],
       "Less/*": [
-        "deoxys/src/less/*"
+        "deimos/src/less/*"
       ],
       "Thunks/*": [
-        "deoxys/src/thunks/*"
+        "deimos/src/thunks/*"
       ],
       "Actions/*": [
-        "deoxys/src/actions/*"
+        "deimos/src/actions/*"
       ],
       "Reducers/*": [
-        "deoxys/src/reducers/*"
+        "deimos/src/reducers/*"
       ],
       "Models/*": [
-        "deoxys/src/models/*"
+        "deimos/src/models/*"
       ]
     },
     "skipLibCheck": true,
