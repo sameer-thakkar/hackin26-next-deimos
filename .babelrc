@@ -1,10 +1,14 @@
 {
-  "presets": ["next/babel"],
+  "presets": [
+    "next/babel"
+  ],
   "plugins": [
     [
       "module-resolver",
       {
-        "root": ["./"],
+        "root": [
+          "./"
+        ],
         "alias": {
           "Components": "./deimos/src/components",
           "Containers": "./deimos/src/containers",
@@ -17,9 +21,20 @@
           "Server": "./deimos/src/server",
           "Static": "./deimos/static"
         },
-        "extensions": [".js", ".jsx", ".tsx", ".ts"]
+        "extensions": [
+          ".js",
+          ".jsx",
+          ".tsx",
+          ".ts"
+        ]
       }
     ],
-    ["extensible-destructuring", {"mode": "optout", "impl": "immutable"}],
+    [
+      "extensible-destructuring",
+      {
+        "mode": "optout",
+        "impl": "immutable"
+      }
+    ]
   ]
 }

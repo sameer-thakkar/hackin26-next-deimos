@@ -5,7 +5,7 @@ import ProductPageBase, {
     connectProductPage,
     serverFunctions,
 } from 'Containers/common/productPage';
-import PlatformUtils from "../../src/utils/platformUtils";
+import PlatformUtils from "../../deimos/src/utils/platformUtils";
 
 class ProductPageElements extends ProductPageBase {
 

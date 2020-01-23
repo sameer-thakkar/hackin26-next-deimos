@@ -16,7 +16,6 @@ import { fetchLanguages } from 'Thunks/language';
 import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
 import {setUserAgent} from 'Actions/device';
 import configureStore from '../deimos/src/store/configureStore';
-
 /* Utilities */
 import UrlUtils from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
@@ -29,7 +28,7 @@ import AnalyticsUtils from 'Utils/analyticsUtils';
 import EnvUtils from 'Utils/envUtils';
 
 /* Components/Containers */
-import { GoogleTranslate } from 'Components/common/googleTranslate';
+import {GoogleTranslate} from 'Components/common/googleTranslate'
 import CommonFooter from 'Containers/common/commonFooter';
 import CommonHeader from 'Containers/common/commonHeader';
 import LiveChat from 'Containers/common/liveChat';
@@ -51,7 +50,7 @@ import {
 
 /* Styles */
 // import 'Static/css/mobileStyles.css';
-import 'static/css/desktopStyles.css';
+import 'Static/css/desktopStyles.css';
 
 /*Context*/
 // import CookiesContext from "../src/contexts/cookiesContext";
@@ -132,7 +131,6 @@ class AppElements extends App {
         const {
             host,
             currentPage,
-            city,
             Component,
             pageProps,
             store,
@@ -149,7 +147,10 @@ class AppElements extends App {
             UrlUtils.doesLocationIncludeString('help', location)
                 ? ''
                 : 'header-spacing';
-
+        const citiesMap = StateUtils.getCitiesMap(store.getState());
+        const check = citiesMap.get('SEVILLE');
+        const { cityCode, displayName } = check;
+        console.log("APP",cityCode, displayName);
         return (
             <Provider store={store}>
                 {/*<CookiesContext.Provider value={cookies}>*/}
@@ -160,7 +161,7 @@ class AppElements extends App {
                         cookies={cookies}
                     >
                         <Notifications key='notifications' />
-                        {/*<CommonHeader />*/}
+                        <CommonHeader  check={check}/>
                         <LiveChat />
                         {/*<StickyBanner />*/}
                         <div
@@ -221,13 +222,11 @@ AppElements. getInitialProps  = async ({ Component, ctx }) => {
     const pageProps = Component.getInitialProps
         ? await Component.getInitialProps(ctx)
         : {};
-
     return {
         pageProps,
-        host: 'www.localhost.com',
+        host: 'www.localhost.com', // Fix Me
         cookies,
         deviceType,
-        store
     }
 };
 

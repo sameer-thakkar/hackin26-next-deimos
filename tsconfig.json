@@ -58,7 +58,7 @@
     "isolatedModules": true
   },
   "include": [
-    "src",
+    "deimos/src/",
     "test"
   ],
   "exclude": [
