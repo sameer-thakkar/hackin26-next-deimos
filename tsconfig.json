@@ -32,6 +32,9 @@
       "Utils/*": [
         "deimos/src/utils/*"
       ],
+      "HOC/*": [
+        "deimos/src/hoc/*"
+      ],
       "Less/*": [
         "deimos/src/less/*"
       ],

@@ -14,6 +14,7 @@ module.exports = withCSS(withImages({
         config.resolve.alias['Models'] = path.join(__dirname, 'deimos/src/models');
         config.resolve.alias['Server'] = path.join(__dirname, 'deimos/src/server');
         config.resolve.alias['Static'] = path.join(__dirname, 'deimos/static');
+        config.resolve.alias['HOC'] = path.join(__dirname, 'deimos/src/hoc');
         if (!isServer) {
             config.node = {
                 fs: 'empty'

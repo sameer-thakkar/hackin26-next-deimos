@@ -49,8 +49,8 @@ import {
 } from 'Constants/constants';
 
 /* Styles */
-// import 'Static/css/mobileStyles.css';
-import 'Static/css/desktopStyles.css';
+import 'Static/css/mobileStyles.css';
+// import 'Static/css/desktopStyles.css';
 
 /*Context*/
 // import CookiesContext from "../src/contexts/cookiesContext";
@@ -147,10 +147,7 @@ class AppElements extends App {
             UrlUtils.doesLocationIncludeString('help', location)
                 ? ''
                 : 'header-spacing';
-        const citiesMap = StateUtils.getCitiesMap(store.getState());
-        const check = citiesMap.get('SEVILLE');
-        const { cityCode, displayName } = check;
-        console.log("APP",cityCode, displayName);
+
         return (
             <Provider store={store}>
                 {/*<CookiesContext.Provider value={cookies}>*/}
@@ -161,7 +158,7 @@ class AppElements extends App {
                         cookies={cookies}
                     >
                         <Notifications key='notifications' />
-                        <CommonHeader  check={check}/>
+                        <CommonHeader/>
                         <LiveChat />
                         {/*<StickyBanner />*/}
                         <div
