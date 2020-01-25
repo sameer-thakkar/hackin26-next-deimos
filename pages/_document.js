@@ -1,9 +1,9 @@
-import Document, { Html, Head, Main, NextScript } from 'next/document';
-import { DEVICE_TYPE } from 'Constants/constants';
+import Document, {Html, Head, Main, NextScript} from 'next/document';
+import {DEVICE_TYPE, APP_DEEP_LINKS} from 'Constants/constants';
 import StringUtils from 'Utils/stringUtils';
 import UrlUtils from 'Utils/urlUtils';
 import KeyUtils from 'Utils/keyUtils';
-import { getFaviconUrl } from 'Constants/logo';
+import {getFaviconUrl} from 'Constants/logo';
 import {
     initializeAmplitude,
     initializeGTM,
@@ -13,7 +13,7 @@ import {
 class MyDocument extends Document {
     static async getInitialProps(ctx) {
         const initialProps = await Document.getInitialProps(ctx);
-        return { ...initialProps }
+        return {...initialProps}
     }
 
     render() {
@@ -24,52 +24,58 @@ class MyDocument extends Document {
             <Html>
                 <Head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# product: http://ogp.me/ns/product#">
                     <meta charSet='UTF-8'/>
-                    <script dangerouslySetInnerHTML={{ __html: `(function(a,s,y,n,c,h,i,d,e){s.className += ' ' + y;h.start=1*new Date;
-                        h.end=i=function(){s.className=s.className.replace(RegExp(' ?'+y),'')};
-                        (a[n]=a[n]||[]).hide=h;setTimeout(function(){i();h.end=null},c);h.timeout=c;
-                    })(window,document.documentElement,'async-hide','dataLayer',2000,
-                        {'${KeyUtils.getGTMKey(DEVICE_TYPE.DESKTOP)}':true});`}} />
-                    <script src='https://apis.google.com/js/platform.js' async defer/>
-                    {initializeGTM(KeyUtils.getGTMKey(DEVICE_TYPE.DESKTOP))}
+                    <link rel="alternate" href={APP_DEEP_LINKS.ANDROID}/>
+                    <link rel="alternate" href={APP_DEEP_LINKS.IOS}/>
+                    {initializeGTM(KeyUtils.getGTMKey(DEVICE_TYPE.COMMON))}
                     {externalGTMKey ? initializeGTM(externalGTMKey) : null}
                     {initializeAmplitude(KeyUtils.getAmplitudeKey())}
-                    <link rel="preconnect dns-prefetch" href="//cdn-imgix.headout.com" />
-                    <link rel="preconnect dns-prefetch" href="//assets-web.headout.com" />
-                    <link rel="preconnect dns-prefetch" href="//cdn-s3.headout.com" />
+                    <link rel="preload" as="font" href="https://cdn-s3.headout.com/assets/fonts/avenir-roman.woff2" type="font/woff2" crossOrigin="anonymous" />
+                    <link rel="preload" as="font" href="https://cdn-s3.headout.com/assets/fonts/avenir-black.woff2" type="font/woff2" crossOrigin="anonymous" />
+                    <link rel="preload" as="font" href="https://cdn-s3.headout.com/assets/fonts/Graphik-Regular-Web.woff2" type="font/woff2" crossOrigin="anonymous"/>
+                    <link rel="preload" as="font" href="https://cdn-s3.headout.com/assets/fonts/Graphik-Medium-Web.woff2" type="font/woff2" crossOrigin="anonymous"/>
+                    <link rel="preload" as="font" href="https://cdn-s3.headout.com/assets/fonts/Graphik-Semibold-Web.woff" type="font/woff" crossOrigin="anonymous"/>
+                    <link rel="preconnect dns-prefetch" href="//cdn-imgix.headout.com"/>
+                    <link rel="preconnect dns-prefetch" href="//assets-web.headout.com"/>
+                    <link rel="preconnect dns-prefetch" href="//cdn-s3.headout.com"/>
+                    <link rel="preconnect dns-prefetch" href="//api.headout.com"/>
                     {
                         isWhitelabelHost && getFaviconUrl({host})
-                        ? <link rel="apple-touch-icon" type="image/png" href= {getFaviconUrl({host, size: 180})} sizes="180x180" />
-                        : <link rel="apple-touch-icon" sizes="180x180" href="/static/favicons/apple-touch-icon.png" />
+                            ? <link rel="apple-touch-icon" type="image/png" href={getFaviconUrl({host, size: 180})}
+                                    sizes="180x180"/>
+                            :
+                            <link rel="apple-touch-icon" sizes="180x180" href="/static/favicons/apple-touch-icon.png"/>
                     }
                     {
                         isWhitelabelHost && getFaviconUrl({host})
-                            ? <link rel="icon" type="image/png" href={getFaviconUrl({host, size: 32})} sizes="32x32" />
-                            : <link rel="icon" type="image/png" href="/static/favicons/favicon-32x32.png" sizes="32x32" />
+                            ? <link rel="icon" type="image/png" href={getFaviconUrl({host, size: 32})} sizes="32x32"/>
+                            :
+                            <link rel="icon" type="image/png" href="/static/favicons/favicon-32x32.png" sizes="32x32"/>
                     }
                     {
                         isWhitelabelHost && getFaviconUrl({host})
-                            ? <link rel="icon" type="image/png" href={getFaviconUrl({host, size: 16})} sizes="16x16" />
-                            : <link rel="icon" type="image/png" href="/static/favicons/favicon-16x16.png" sizes="16x16" />
+                            ? <link rel="icon" type="image/png" href={getFaviconUrl({host, size: 16})} sizes="16x16"/>
+                            :
+                            <link rel="icon" type="image/png" href="/static/favicons/favicon-16x16.png" sizes="16x16"/>
                     }
                     {
                         isWhitelabelHost && getFaviconUrl({host})
-                            ? <link rel="shortcut icon" href={getFaviconUrl({host, size: 16})} />
-                            : <link rel="shortcut icon" href="/static/favicons/favicon.ico" />
+                            ? <link rel="shortcut icon" href={getFaviconUrl({host, size: 16})}/>
+                            : <link rel="shortcut icon" href="/static/favicons/favicon.ico"/>
                     }
-                    {   isWhitelabelHost ? null : <link rel="manifest" href="/manifest.json" />}
+                    {isWhitelabelHost ? null : <link rel="manifest" href="/manifest.json"/>}
                     {isWhitelabelHost ? null
-                            : <link rel="mask-icon" href="/static/favicons/safari-pinned-tab.svg" color="#5bbad5" />
+                        : <link rel="mask-icon" href="/static/favicons/safari-pinned-tab.svg" color="#5bbad5"/>
                     }
                     {
                         isWhitelabelHost
                             ? null
-                            : <meta name="apple-mobile-web-app-title" content="Headout" />
-                                }
-                    {isWhitelabelHost ? null : <meta name="application-name" content="Headout" />}
+                            : <meta name="apple-mobile-web-app-title" content="Headout"/>
+                    }
+                    {isWhitelabelHost ? null : <meta name="application-name" content="Headout"/>}
                     {
                         isWhitelabelHost
                             ? null
-                            : <meta name="msapplication-config" content="/static/favicons/browserconfig.xml" />
+                            : <meta name="msapplication-config" content="/static/favicons/browserconfig.xml"/>
                     }
                     {
                         isWhitelabelHost
@@ -84,20 +90,21 @@ class MyDocument extends Document {
                     {
                         isWhitelabelHost
                             ? null
-                            : <meta property="fb:app_id" content={`${KeyUtils.getFBAppId()}`} />
+                            : <meta property="fb:app_id" content={`${KeyUtils.getFBAppId()}`}/>
                     }
                     {
                         isWhitelabelHost
                             ? null
-                            : <meta property="fb:pages" content={`${KeyUtils.getFBPageId()}`} />
+                            : <meta property="fb:pages" content={`${KeyUtils.getFBPageId()}`}/>
                     }
-                    <meta name="google-signin-client_id" content={`${KeyUtils.getGoogleAppClientId()}`} />
-                    <meta name="theme-color" content="#ffffff" />
-                    <link rel="search" href="/opensearch.xml" type="application/opensearchdescription+xml" title="headout.com"/>
+                    <meta name="google-signin-client_id" content={`${KeyUtils.getGoogleAppClientId()}`}/>
+                    <meta name="theme-color" content="#ffffff"/>
+                    <link rel="search" href="/opensearch.xml" type="application/opensearchdescription+xml"
+                          title="headout.com"/>
                 </Head>
                 <body>
-                    <Main />
-                    <NextScript />
+                <Main/>
+                <NextScript/>
                 </body>
             </Html>
         )
