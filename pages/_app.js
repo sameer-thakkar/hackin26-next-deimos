@@ -26,6 +26,7 @@ import Notifications from 'Utils/notify';
 import Gen from 'Utils/gen';
 import AnalyticsUtils from 'Utils/analyticsUtils';
 import EnvUtils from 'Utils/envUtils';
+import 'Utils/nodeFillers';
 
 /* Components/Containers */
 import {GoogleTranslate} from 'Components/common/googleTranslate'
@@ -42,18 +43,18 @@ import ServiceWorker from 'Components/common/serviceWorker';
 import WhyHeadoutStrip from 'Components/desktop/whyHeadoutStrip';
 import FacebookSDK from 'Components/common/facebookSDK';
 import SiftAnalytics from 'Components/common/sift';
-import GoogleAuth from 'Components/common/googleAuth';
+import Conditional from 'Components/core/common/conditional';
 import {
     ACTIVE_LANGUAGE_CODES,
     CUSTOM_DIMENSIONS_KEYS,
 } from 'Constants/constants';
 
 /* Styles */
-import 'Static/css/mobileStyles.css';
-// import 'Static/css/desktopStyles.css';
+// import 'Static/css/mobileStyles.css';
+import 'Static/css/desktopStyles.css';
 
 /*Context*/
-// import CookiesContext from "../src/contexts/cookiesContext";
+
 
 class AppElements extends App {
 
@@ -141,13 +142,13 @@ class AppElements extends App {
         const {showTimerPopUp} = this.state;
         const {lang} = location;
         const paramLang = lang || 'en';
+        const isHelpPage = UrlUtils.doesLocationIncludeString('help', location);
         const headerClass =
             PlatformUtils.isDesktop()  &&
             isBookingFlowPage({ currentPage, location }) ||
             UrlUtils.doesLocationIncludeString('help', location)
                 ? ''
                 : 'header-spacing';
-
         return (
             <Provider store={store}>
                 {/*<CookiesContext.Provider value={cookies}>*/}
@@ -159,8 +160,10 @@ class AppElements extends App {
                     >
                         <Notifications key='notifications' />
                         <CommonHeader/>
-                        <LiveChat />
-                        {/*<StickyBanner />*/}
+                        <Conditional if={!isHelpPage}>
+                            <LiveChat />
+                        </Conditional>
+                        <StickyBanner />
                         <div
                             key='content-main'
                             className={`content-main ${headerClass}`}
@@ -168,17 +171,16 @@ class AppElements extends App {
                         >
                             <Component {...pageProps} deviceType={deviceType} />
                         </div>
-                        {/*<TimeUrgencyPopup showTimerPopUp={showTimerPopUp} setShowTimerPopUp={this.setShowTimerPopUp}/>*/}
-                        <GoogleAuth key='google-auth' host={host} />
+                        <TimeUrgencyPopup showTimerPopUp={showTimerPopUp} setShowTimerPopUp={this.setShowTimerPopUp}/>
                         <FacebookSDK key='fb-sdk' />
                         <SiftAnalytics key='sift-sdk' />
-                        {/*<FullStory key='fullstory' />*/}
+                        <FullStory key='fullstory' cookies={fromJS(cookies)} />
                         <Vero key='vero' />
                         <HasOffers key='has-offers' />
                         <WhyHeadoutStrip key='whyHeadoutStrip' host={host}/>
                         <CommonFooter />
                         <ServiceWorker key='service-worker' />
-                        {/*<TimeUrgencyBanner callback={() => this.setPaddingForMainContainer()} setShowTimerPopUp={this.setShowTimerPopUp} />*/}
+                        <TimeUrgencyBanner callback={() => this.setPaddingForMainContainer()} setShowTimerPopUp={this.setShowTimerPopUp} />
                     </GoogleTranslate>
                 {/*</CookiesContext.Provider>*/}
             </Provider>
@@ -190,7 +192,7 @@ AppElements. getInitialProps  = async ({ Component, ctx }) => {
     const {query, store, req, res} = ctx;
     const userAgent = req ? req.headers['user-agent'] : navigator.userAgent;
     const deviceType = PlatformUtils.deviceType(userAgent);
-    const cookies = cookie.get(req ? ctx: '');
+    const cookies = req ? cookie.get(ctx): cookie.get() ;
     if(req){
         initCookies(req, res, ctx);
     }
