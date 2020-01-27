@@ -1,6 +1,6 @@
 import React from 'react';
 import ProductPageDesktop from 'Containers/desktop/productPage'
-import ProductPageMobile from 'Containers/mobile/productPage'
+// import ProductPageMobile from 'Containers/mobile/productPage'
 import ProductPageBase, {
     connectProductPage,
     serverFunctions,
@@ -20,7 +20,8 @@ class ProductPageElements extends ProductPageBase {
     render() {
         return(
             PlatformUtils.isDesktop() ? <ProductPageDesktop {...this.props}/>
-            : <ProductPageMobile {...this.props}/>
+                // : <ProductPageMobile {...this.props}/>
+            : <ProductPageDesktop {...this.props}/>
         )
     }
 }
