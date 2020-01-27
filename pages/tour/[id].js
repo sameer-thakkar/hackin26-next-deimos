@@ -1,11 +1,11 @@
 import React from 'react';
 import ProductPageDesktop from 'Containers/desktop/productPage'
-// import ProductPageMobile from 'Containers/mobile/productPage'
+import ProductPageMobile from 'Containers/mobile/productPage'
 import ProductPageBase, {
     connectProductPage,
     serverFunctions,
 } from 'Containers/common/productPage';
-import PlatformUtils from "../../deimos/src/utils/platformUtils";
+import PlatformUtils from 'Utils/platformUtils';
 
 class ProductPageElements extends ProductPageBase {
 
@@ -18,10 +18,8 @@ class ProductPageElements extends ProductPageBase {
     }
 
     render() {
-        return(
-            PlatformUtils.isDesktop() ? <ProductPageDesktop {...this.props}/>
-                // : <ProductPageMobile {...this.props}/>
-            : <ProductPageDesktop {...this.props}/>
+        return (
+            PlatformUtils.isDesktop() ? <ProductPageDesktop {...this.props}/> : <ProductPageMobile {...this.props}/>
         )
     }
 }
