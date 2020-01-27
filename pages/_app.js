@@ -1,7 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
 import App from 'next/app';
-import Head from 'next/head';
 import cookie from 'nookies';
 import withRedux from 'next-redux-wrapper';
 import {withRouter} from 'next/router';
@@ -16,6 +15,7 @@ import { fetchLanguages } from 'Thunks/language';
 import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
 import {setUserAgent} from 'Actions/device';
 import configureStore from '../deimos/src/store/configureStore';
+
 /* Utilities */
 import UrlUtils from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
