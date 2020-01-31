@@ -11,13 +11,13 @@ import {changePage} from 'Actions/page';
 import {changeCity} from 'Actions/city';
 import {fetchCityFeed} from 'Thunks/feed';
 
-const CitiesPage = (props) => {
+const CityPage = (props) => {
     return (
         PlatformUtils.isDesktop() ? <CitiesFeedPageDesktop {...props} /> : <CitiesFeedPageMobile {...props} />
     )
 };
 
-CitiesPage.getInitialProps = async ({store, query, req}) => {
+CityPage.getInitialProps = async ({store, query, req}) => {
     const {city, lang = 'en'} = query;
     const currentCityCode = Gen.getSanitizedCityName(city);
     await store.dispatch(changePage(PAGE_TYPES.CITY_FEED));
@@ -71,4 +71,4 @@ CitiesPage.getInitialProps = async ({store, query, req}) => {
     return {params: query}
 };
 
-export default CitiesPage;
+export default CityPage;
