@@ -4,7 +4,7 @@ import AppShowCaseMobile from 'Containers/mobile/appShowcasePage'
 import PlatformUtils from 'Utils/platformUtils';
 import {fetchCities} from 'Thunks/city';
 import {PAGE_TYPES} from 'Constants/constants';
-import {changePage} from "../deimos/src/actions/page";
+import {changePage} from 'Actions/page';
 
 const AppShowCasePage = () => {
     return (
