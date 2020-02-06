@@ -44,6 +44,10 @@ import WhyHeadoutStrip from 'Components/desktop/whyHeadoutStrip';
 import FacebookSDK from 'Components/common/facebookSDK';
 import SiftAnalytics from 'Components/common/sift';
 import Conditional from 'Components/core/common/conditional';
+import embedScript from 'Components/common/embedScript';
+
+/* Constants */
+import schemaMetaData from 'Constants/schema';
 import {
     ACTIVE_LANGUAGE_CODES,
     CUSTOM_DIMENSIONS_KEYS,
@@ -236,10 +240,21 @@ AppElements. getInitialProps  = async ({ Component, ctx }) => {
 //     },
 // });
 
+AppElements.getMetaScript = ({ isServer }) =>
+    embedScript({
+        id: 'appSchemaMetaData',
+        type: 'application/ld+json',
+        scriptAsString: JSON.stringify(schemaMetaData),
+        isServer,
+    });
+
+const getMetaScript = () => AppElements.getMetaScript({ isServer: true });
 
 const AppWithRedux = withRedux(configureStore, {
     serializeState: state => state.toJS(),
     deserializeState: state => fromJS(state)
 })(AppElements);
+
+
 
 export default withRouter(AppWithRedux);
