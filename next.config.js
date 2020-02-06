@@ -4,7 +4,7 @@ const withCSS = require('@zeit/next-css');
 
 module.exports = withCSS(withImages({
     webpack (config, { isServer }) {
-        config.resolve.alias['Components'] = path.join(__dirname, 'deimos/src//components');
+        config.resolve.alias['Components'] = path.join(__dirname, 'deimos/src/components');
         config.resolve.alias['Containers'] = path.join(__dirname, 'deimos/src/containers');
         config.resolve.alias['Constants'] = path.join(__dirname, 'deimos/src/constants');
         config.resolve.alias['Utils'] = path.join(__dirname, 'deimos/src/utils');
