@@ -54,8 +54,8 @@ import {
 } from 'Constants/constants';
 
 /* Styles */
-import 'Static/css/mobileStyles.css';
-// import 'Static/css/desktopStyles.css';
+// import 'Static/css/mobileStyles.css';
+import 'Static/css/desktopStyles.css';
 
 /*Context*/
 
