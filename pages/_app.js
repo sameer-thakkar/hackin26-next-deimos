@@ -1,18 +1,19 @@
 /* Node Dependencies */
 import React from 'react';
+import Head from 'next/head';
 import App from 'next/app';
 import cookie from 'nookies';
 import withRedux from 'next-redux-wrapper';
 import {withRouter} from 'next/router';
-import { Provider } from 'react-redux';
-import { fromJS } from 'immutable';
+import {Provider} from 'react-redux';
+import {fromJS} from 'immutable';
 
-/* Redux Store */
-import { fetchCities }  from 'Thunks/city';
-import { fetchCurrencies } from 'Thunks/currency';
-import { pingSession } from 'Thunks/session';
-import { fetchLanguages } from 'Thunks/language';
-import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
+/* Redux Store/Thunks */
+import {fetchCities} from 'Thunks/city';
+import {fetchCurrencies} from 'Thunks/currency';
+import {pingSession} from 'Thunks/session';
+import {fetchLanguages} from 'Thunks/language';
+import {fetchCategoriesByCityCodeWithDepth} from 'Thunks/category';
 import {setUserAgent} from 'Actions/device';
 import configureStore from '../deimos/src/store/configureStore';
 
@@ -20,7 +21,7 @@ import configureStore from '../deimos/src/store/configureStore';
 import UrlUtils from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
 import initCookies from 'Utils/initialiseCookies';
-import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
+import {isBookingFlowPage} from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import Notifications from 'Utils/notify';
 import Gen from 'Utils/gen';
@@ -54,8 +55,8 @@ import {
 } from 'Constants/constants';
 
 /* Styles */
-// import 'Static/css/mobileStyles.css';
-import 'Static/css/desktopStyles.css';
+import 'Static/css/mobileStyles.css';
+// import 'Static/css/desktopStyles.css';
 
 /*Context*/
 
@@ -76,7 +77,7 @@ class AppElements extends App {
         this.setCustomDimension();
     }
 
-     getCustomProperties = () => {
+    getCustomProperties = () => {
         const {store} = this.props;
         const state = store.getState();
         return {
@@ -91,7 +92,7 @@ class AppElements extends App {
     setCustomDimension = () => {
         const {
             user,
-            city: { currentCityCode },
+            city: {currentCityCode},
             currentPage,
             paramLang,
             params,
@@ -132,7 +133,7 @@ class AppElements extends App {
             : 0)}px`;
     };
 
-    render () {
+    render() {
         const {
             host,
             currentPage,
@@ -141,63 +142,74 @@ class AppElements extends App {
             store,
             deviceType,
             router: location,
-            cookies
+            cookies,
+            isServer
         } = this.props;
         const {showTimerPopUp} = this.state;
         const {lang} = location;
         const paramLang = lang || 'en';
         const isHelpPage = UrlUtils.doesLocationIncludeString('help', location);
         const headerClass =
-            PlatformUtils.isDesktop()  &&
-            isBookingFlowPage({ currentPage, location }) ||
+            PlatformUtils.isDesktop() &&
+            isBookingFlowPage({currentPage, location}) ||
             UrlUtils.doesLocationIncludeString('help', location)
                 ? ''
                 : 'header-spacing';
         return (
             <Provider store={store}>
-                {/*<CookiesContext.Provider value={cookies}>*/}
-                    <GoogleTranslate
-                        location={location}
-                        paramLang={paramLang}
-                        key='google-translate'
-                        cookies={cookies}
+                <Head>
+                    {
+                        embedScript({
+                            id: 'appSchemaMetaData',
+                            type: 'application/ld+json',
+                            scriptAsString: JSON.stringify(schemaMetaData),
+                            isServer,
+                        })
+                    }
+                </Head>
+                <GoogleTranslate
+                    location={location}
+                    paramLang={paramLang}
+                    key='google-translate'
+                    cookies={cookies}
+                >
+                    <Notifications key='notifications'/>
+                    <CommonHeader/>
+                    <Conditional if={!isHelpPage}>
+                        <LiveChat/>
+                    </Conditional>
+                    <StickyBanner/>
+                    <div
+                        key='content-main'
+                        className={`content-main ${headerClass}`}
+                        ref={this.selfRef}
                     >
-                        <Notifications key='notifications' />
-                        <CommonHeader/>
-                        <Conditional if={!isHelpPage}>
-                            <LiveChat />
-                        </Conditional>
-                        <StickyBanner />
-                        <div
-                            key='content-main'
-                            className={`content-main ${headerClass}`}
-                            ref={this.selfRef}
-                        >
-                            <Component {...pageProps} deviceType={deviceType} />
-                        </div>
-                        <TimeUrgencyPopup showTimerPopUp={showTimerPopUp} setShowTimerPopUp={this.setShowTimerPopUp}/>
-                        <FacebookSDK key='fb-sdk' />
-                        <SiftAnalytics key='sift-sdk' />
-                        <FullStory key='fullstory' cookies={fromJS(cookies)} />
-                        <Vero key='vero' />
-                        <HasOffers key='has-offers' />
-                        <WhyHeadoutStrip key='whyHeadoutStrip' host={host}/>
-                        <CommonFooter />
-                        <ServiceWorker key='service-worker' />
-                        <TimeUrgencyBanner callback={() => this.setPaddingForMainContainer()} setShowTimerPopUp={this.setShowTimerPopUp} />
-                    </GoogleTranslate>
-                {/*</CookiesContext.Provider>*/}
+                        <Component {...pageProps} deviceType={deviceType}/>
+                    </div>
+                    <TimeUrgencyPopup showTimerPopUp={showTimerPopUp} setShowTimerPopUp={this.setShowTimerPopUp}/>
+                    <FacebookSDK key='fb-sdk'/>
+                    <SiftAnalytics key='sift-sdk'/>
+                    <FullStory key='fullstory' cookies={fromJS(cookies)}/>
+                    <Vero key='vero'/>
+                    <HasOffers key='has-offers'/>
+                    <WhyHeadoutStrip key='whyHeadoutStrip' host={host}/>
+                    <CommonFooter/>
+                    <ServiceWorker key='service-worker'/>
+                    <TimeUrgencyBanner callback={() => this.setPaddingForMainContainer()}
+                                       setShowTimerPopUp={this.setShowTimerPopUp}/>
+                </GoogleTranslate>
             </Provider>
         )
     }
 }
 
-AppElements. getInitialProps  = async ({ Component, ctx }) => {
+AppElements.getInitialProps = async ({Component, ctx}) => {
     const {query, store, req, res} = ctx;
     const userAgent = req ? req.headers['user-agent'] : navigator.userAgent;
     const deviceType = PlatformUtils.deviceType(userAgent);
-    const cookies = req ? cookie.get(ctx): cookie.get() ;
-    if(req){
+    const cookies = req ? cookie.get(ctx) : cookie.get();
+    const isServer = !!req;
+    if (req) {
         initCookies(req, res, ctx);
     }
     const cityCode =
@@ -230,6 +242,7 @@ AppElements. getInitialProps  = async ({ Component, ctx }) => {
         host: 'www.localhost.com', // Fix Me
         cookies,
         deviceType,
+        isServer
     }
 };
 
@@ -240,7 +253,7 @@ AppElements. getInitialProps  = async ({ Component, ctx }) => {
 //     },
 // });
 
-AppElements.getMetaScript = ({ isServer }) =>
+AppElements.getMetaScript = ({isServer}) =>
     embedScript({
         id: 'appSchemaMetaData',
         type: 'application/ld+json',
@@ -248,13 +261,12 @@ AppElements.getMetaScript = ({ isServer }) =>
         isServer,
     });
 
-const getMetaScript = () => AppElements.getMetaScript({ isServer: true });
+const getMetaScript = () => AppElements.getMetaScript({isServer: true});
 
 const AppWithRedux = withRedux(configureStore, {
     serializeState: state => state.toJS(),
     deserializeState: state => fromJS(state)
 })(AppElements);
-
 
 
 export default withRouter(AppWithRedux);
