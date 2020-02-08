@@ -87,7 +87,7 @@ HomePage.getInitialProps = async ({store, query, req}) => {
         const getTitle = () => 'Headout: Discover Attractions, Activities & Events In Your City';
         const getCanonicalUrl = (query) => {
             const lang = (query && query.lang ) || 'en';
-             const langPrefix = lang && lang.toUpperCase() !== 'EN' ? `/${lang}` : ``;
+            const langPrefix = lang && lang.toUpperCase() !== 'EN' ? `/${lang}` : ``;
             return `${UrlUtils.getBaseUrl()}${langPrefix}`;
         };
         const getMetaTags = () => {
