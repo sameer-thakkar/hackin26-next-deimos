@@ -14,6 +14,7 @@ import DesktopCSS from 'Static/css/desktopStyles.css';
 import MobileCSS from 'Static/css/mobileStyles.css';
 
 class MyDocument extends Document {
+
     static async getInitialProps(ctx) {
         const initialProps = await Document.getInitialProps(ctx);
         return {...initialProps}

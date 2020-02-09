@@ -5,6 +5,7 @@ import React from 'react';
 import CitiesFeedPageDesktop from 'Containers/desktop/citiesFeedPageV2'
 import CitiesFeedPageMobile from 'Containers/mobile/citiesFeedPage'
 
+/* Constants */
 import { BANNERS_PLATFORM, PAGE_TYPES} from 'Constants/constants';
 
 /* Utilities */
