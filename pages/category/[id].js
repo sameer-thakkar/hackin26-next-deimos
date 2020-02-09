@@ -4,11 +4,21 @@ import React from 'react';
 /* Components/Containers */
 import CategoryPageDesktop from 'Containers/desktop/tourListPage';
 import CategoryPageMobile from 'Containers/mobile/tourListPage';
+import {
+    getAmpUrl,
+    getCanonicalUrl,
+    getMetaDescription,
+    getMetaTags,
+    getTitle,
+    isNoIndex,
+} from 'Containers/common/categoryPage';
+import { isNoIndex as isNoIndexSuperCategory } from 'Containers/common/superCategoryPage';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import CategoryUtils from 'Utils/categoryUtils';
 import StateUtils from 'Utils/stateUtils';
+import UrlUtils from 'Utils/urlUtils';
 
 /* Redux Store */
 import {fetchCities} from 'Thunks/city';
@@ -33,6 +43,7 @@ const CategoryPage = (props) => {
 
 CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath}) => {
     const categoryId = query.id || query.categoryId;
+    const currentUrl = req ? UrlUtils.getCurrentUrl(req) : window.location.href;
     const location = {
         query,
         pathname,
@@ -45,6 +56,7 @@ CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath}) => 
         location,
         params,
     });
+    let indexingInfo = isNoIndex({store, params: query, location});
     if (categoryId) {
         if (PlatformUtils.isDesktop()) {
             await store.dispatch(
@@ -62,6 +74,7 @@ CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath}) => 
     }
     const isSuperCategory = CategoryUtils.isSuperCategory({store, location, params});
     if (isSuperCategory) {
+        indexingInfo = isNoIndexSuperCategory({store, params: query, location});
         if (PlatformUtils.isDesktop()) {
             Promise.all([
                 store.dispatch(changePage(PAGE_TYPES.TOUR_LIST)),
@@ -142,7 +155,21 @@ CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath}) => 
         }
 
     }
-    return {location, params}
+
+    return {
+        location,
+        params,
+        helmetFunctions: {
+            title: getTitle({store, params: query, location}),
+            canonicalUrl: getCanonicalUrl({store, params: query, location}),
+            metaDescription: getMetaDescription({store, params: query, location}),
+            // metaTags: getMetaTags({store, params: query, location}), // FIX ME
+            isNoIndex: indexingInfo,
+            ampUrl: getAmpUrl({store, params: query, location}),
+            // scripts: getMetaScript({store, params: query, location}), // FIX ME
+            currentUrl
+        }
+    }
 };
 
 export default CategoryPage;
