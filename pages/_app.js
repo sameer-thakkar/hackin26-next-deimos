@@ -200,7 +200,7 @@ class AppElements extends App {
                 </GoogleTranslate>
             </Provider>
         )
-    }
+    }1
 }
 
 AppElements.getInitialProps = async ({Component, ctx}) => {
