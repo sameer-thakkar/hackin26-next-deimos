@@ -1,0 +1,20 @@
+language: node_js
+node_js:
+  - "11.6.0"
+branches:
+  only:
+    - ft-adding-deimos-as-submodule
+    - master
+deploy:
+  - provider: elasticbeanstalk
+    access_key_id: $AWS_ACCESS_KEY_ID
+    secret_access_key: $AWS_SECRET_ACCESS_KEY
+    region: $AWS_DEFAULT_REGION
+    app: "next-deimos"
+    env: "next-deimos-env"
+    bucket_name: ${AWS_S3_BUCKET}
+    on:
+      branch: "ft-adding-deimos-as-submodule"
+
+after_deploy:
+  - echo "Application Deployed!"
