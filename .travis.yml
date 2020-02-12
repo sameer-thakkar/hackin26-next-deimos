@@ -13,7 +13,7 @@ deploy:
     app: "next-deimos"
     env: "next-deimos-env"
     bucket_name: $AWS_EB_S3_BUCKET
-    bucket_path: deimos
+    bucket_path: next-deimos
     on:
       branch: "ft-adding-deimos-as-submodule"
 
