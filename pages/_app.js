@@ -34,7 +34,7 @@ import {GoogleTranslate} from 'Components/common/googleTranslate'
 import CommonFooter from 'Containers/common/commonFooter';
 import CommonHeader from 'Containers/common/commonHeader';
 import LiveChat from 'Containers/common/liveChat';
-import StickyBanner from 'Containers/common/StickyBanners';
+import StickyBanner from 'Containers/common/stickyBanners';
 import TimeUrgencyBanner from 'Containers/common/timeUrgencyBanner';
 import TimeUrgencyPopup from 'Containers/common/timeUrgencyPopup';
 import FullStory from 'Components/common/fullstory';
