@@ -1,4 +1,20 @@
+# .DS_Store files for mac
+*.DS_Store
+
+
+# IDEA(WebStorm) files for desktop app
+.idea/
+
+# Visual studio files
+.vscode/
+
+# npm Debug Logs for desktop app
+npm-debug.log*
+
+# Dependency directories for desktop app
 node_modules
+
+
+# Build files
 .next
-.idea
 .now
