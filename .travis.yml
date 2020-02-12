@@ -12,11 +12,10 @@ before_install:
   - curl -o- -s -L https://yarnpkg.com/install.sh | bash
 
 before_script:
-  - npm install
   - yarn
 
 script:
-  - npm run build-staging
+  - yarn build-staging
 
 deploy:
   - provider: elasticbeanstalk
