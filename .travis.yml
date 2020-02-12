@@ -5,6 +5,15 @@ branches:
   only:
     - ft-adding-deimos-as-submodule
     - master
+
+before_deploy:
+  - export DOCKER_IMAGE_TAG=${TRAVIS_TAG:-$TRAVIS_BRANCH}-$(git show -s --format=%h)-$(date -u +%s)-$TRAVIS_JOB_ID
+  # create zip for eb
+  - ./ci/scripts/eb.sh
+  - zip -r build/deimos-$DOCKER_IMAGE_TAG.zip .ebextensions/
+  # set label for application version
+  - export ELASTIC_BEANSTALK_LABEL=travis-$APP_ENV-$DOCKER_IMAGE_TAG
+
 deploy:
   - provider: elasticbeanstalk
     access_key_id: $AWS_ACCESS_KEY_ID
@@ -14,6 +23,7 @@ deploy:
     env: "next-deimos-env"
     bucket_name: $AWS_EB_S3_BUCKET
     bucket_path: next-deimos
+    zip_file: build/next-deimos-$DOCKER_IMAGE_TAG.zip
     on:
       branch: "ft-adding-deimos-as-submodule"
 
