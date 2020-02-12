@@ -16,7 +16,7 @@ before_script:
   - yarn
 
 script:
-  - npm run build-staging
+  - yarn build-staging
 
 deploy:
   - provider: elasticbeanstalk
