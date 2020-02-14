@@ -7,30 +7,53 @@ set -e
 mkdir -p .ebextensions
 rm -rf .ebextensions/*
 
-cat > .ebextensions/config.config << EOC
-packages:
-  yum:
-    gcc: []
-    make: []
-    openssl-devel: []
-    libxml2: []
-    libxml2-devel: []
-files:
-  "/opt/elasticbeanstalk/hooks/appdeploy/pre/50npm.sh" :
-    mode: "000775"
-    owner: root
-    group: root
-    content: |
-      #!/bin/bash
-      function error_exit
-      {
-      eventHelper.py --msg "$1" --severity ERROR
-      exit $2
-      }
-
-      export HOME=/home/ec2-user # ADDED EXPORT COMMAND
-      echo "export home" # JUST FOR REMARK
-
-      OUT=$(/opt/elasticbeanstalk/containerfiles/ebnode.py --action npm- install 2>&1) || error_exit "Failed to run npm install. $OUT" $?
-      echo $OUT
+cat > .ebextensions/app.config << EOC
+option_settings:
+  aws:elasticbeanstalk:application:
+    'Application Healthcheck URL': 'HTTP:80/health-check'
 EOC
+
+cat > Dockerrun.aws.json << EOL
+{
+  "AWSEBDockerrunVersion": 2,
+  "authentication": {
+    "bucket": "$AWS_EB_S3_BUCKET",
+    "key": "docker/.dockercfg"
+  },
+  "volumes": [
+    {
+      "name": "next-deimos-logs",
+      "host": {
+        "sourcePath": "/var/log/next-deimos"
+      }
+    }
+  ],
+  "containerDefinitions": [
+    {
+      "name": "next-deimos",
+      "image": "$ECR_DOCKER_REPO_HOST/headout/next-deimos:$DOCKER_IMAGE_TAG",
+      "essential": true,
+      "memoryReservation": 1536,
+      "dockerLabels": {
+        "git_hash": "$(git show -s --format=%h)",
+        "git_version": "${TRAVIS_TAG:-$TRAVIS_BRANCH}",
+        "app_env": "$APP_ENV"
+      },
+      "portMappings": [
+        {"hostPort": 80, "containerPort": 3000}
+      ],
+      "environment": [
+        {"name": "NODE_ENV", "value": "$APP_ENV"},
+        {"name": "PORT", "value": "3000"}
+      ],
+      "mountPoints": [
+        {
+          "sourceVolume": "next-deimos-logs",
+          "containerPath": "/next-deimos/log",
+          "readOnly": false
+        }
+      ]
+    }
+  ]
+}
+EOL
