@@ -23,7 +23,7 @@ deploy:
     secret_access_key: $AWS_SECRET_ACCESS_KEY
     region: $AWS_DEFAULT_REGION
     app: "deimos"
-    env: "next-deimos-env"
+    env: "next-deimos-1"
     bucket_name: $AWS_EB_S3_BUCKET
     bucket_path: next-deimos
     on:
