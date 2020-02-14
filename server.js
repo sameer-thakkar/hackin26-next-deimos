@@ -9,14 +9,12 @@ app.prepare()
     .then(() => {
         const server = express();
 
-        server.get('/health-check', (res,req) => {
-            res.json({
-                status: 'ok'
-            })
-        });
-
         server.get('*', (req, res) => {
             return handle(req, res);
+        });
+
+        server.get('/health-check', (res,req) => {
+            return res.sendStatus(200);
         });
 
         server.listen(port, (err) => {
