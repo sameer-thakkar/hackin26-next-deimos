@@ -14,8 +14,30 @@ before_install:
 before_script:
   - yarn
 
+before_script:
+  - aws --version
+  - docker info
+
 script:
-  - yarn build-staging
+  - DIST_URL_PATH=${TRAVIS_TAG:-$TRAVIS_BRANCH} RELEASE_VERSION=${TRAVIS_TAG:-$TRAVIS_BRANCH} npm run build-staging
+  - docker build -f ci/Dockerfile -t $TRAVIS_REPO_SLUG:latest .
+
+before_deploy:
+  #  - aws s3 sync build/embed s3://$AWS_CDN_ASSETS_BUCKET/$APP_ENV/widget/latest --exclude "*" --include "*.js" --acl public-read --delete
+  # setup and deploy docker authentication
+  - eval $(aws ecr get-login --no-include-email)
+  - cat $HOME/.docker/config.json | jq -M '.auths' > .dockercfg
+  - aws s3 mv .dockercfg s3://$AWS_EB_S3_BUCKET/docker/.dockercfg
+  # setup docker tags and push
+  - export DOCKER_IMAGE_TAG=${TRAVIS_TAG:-$TRAVIS_BRANCH}-$(git show -s --format=%h)-$(date -u +%s)-$TRAVIS_JOB_ID
+  - docker tag $TRAVIS_REPO_SLUG:latest $ECR_DOCKER_REPO_HOST/headout/next-deimos:$DOCKER_IMAGE_TAG
+  - docker push $ECR_DOCKER_REPO_HOST/headout/next-deimos:$DOCKER_IMAGE_TAG
+  - docker images
+  # create zip for eb
+  - ./ci/scripts/eb.sh
+  - zip -r next-deimos-$DOCKER_IMAGE_TAG.zip Dockerrun.aws.json .ebextensions/
+  # set label for application version
+  - export ELASTIC_BEANSTALK_LABEL=travis-$APP_ENV-$DOCKER_IMAGE_TAG
 
 deploy:
   - provider: elasticbeanstalk
@@ -23,9 +45,12 @@ deploy:
     secret_access_key: $AWS_SECRET_ACCESS_KEY
     region: $AWS_DEFAULT_REGION
     app: "deimos"
-    env: "next-deimos-env"
+    env: "next-deimos-env-1"
     bucket_name: $AWS_EB_S3_BUCKET
     bucket_path: next-deimos
+    skip_cleanup: true
+    only_create_app_version: true
+    zip_file: next-deimos-$DOCKER_IMAGE_TAG.zip
     on:
       branch: "ft-adding-deimos-as-submodule"
 
