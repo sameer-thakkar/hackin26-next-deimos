@@ -3,7 +3,7 @@ import CitiesPageDesktop from 'Containers/desktop/citiesPage'
 import CitiesPageMobile from 'Containers/mobile/citiesPage'
 import PlatformUtils from 'Utils/platformUtils';
 import {fetchCities} from 'Thunks/city';
-import UrlUtils from "../deimos/src/utils/urlUtils";
+import UrlUtils from 'Utils/urlUtils';
 
 const CitiesPage = (props) => {
     return (
