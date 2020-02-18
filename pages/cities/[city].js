@@ -6,19 +6,21 @@ import CitiesFeedPageDesktop from 'Containers/desktop/citiesFeedPageV2'
 import CitiesFeedPageMobile from 'Containers/mobile/citiesFeedPage'
 
 /* Constants */
-import { BANNERS_PLATFORM, PAGE_TYPES} from 'Constants/constants';
+import { BANNERS_PLATFORM, PAGE_TYPES, SORT_TYPE} from 'Constants/constants';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import UrlUtils from 'Utils/urlUtils';
+import StateUtils from 'Utils/stateUtils';
 import Gen from 'Utils/gen';
 import {
     getCanonicalUrl,
     getMetaDescription,
     getTitle,
-    prePush,
     getMetaTags,
-} from 'Containers/common/citiesFeedPage';
+} from 'Utils/citiesFeedPage';
+import { getWhitelistedCategoryUrl } from 'Utils/hostUtils';
+import { redirectTo, renderError } from 'Utils/redirectUtils';
 
 /* Redux Store/Thunks */
 import {fetchCities} from 'Thunks/city';
@@ -27,6 +29,9 @@ import {fetchBanners} from 'Thunks/banner';
 import {changePage} from 'Actions/page';
 import {changeCity} from 'Actions/city';
 import {fetchCityFeed} from 'Thunks/feed';
+import {
+    fetchSuperCategoriesAll,
+} from 'Thunks/category';
 
 const CityPage = (props) => {
     return (
@@ -34,8 +39,23 @@ const CityPage = (props) => {
     )
 };
 
-CityPage.getInitialProps = async ({store, query, req}) => {
-    const {city, lang = 'en'} = query;
+CityPage.getInitialProps = async ({store, query, req, res}) => {
+    /* PrePush Server Functions */
+    await store.dispatch(fetchCities()).then(() => {
+        const host = StateUtils.getHost(store.getState());
+        const redirectUrl = getWhitelistedCategoryUrl({ host });
+        if (redirectUrl) {
+            return redirectTo(res, redirectUrl);
+        }
+        const citiesMap = StateUtils.getCitiesMap(store.getState());
+        const cityCode = UrlUtils.getApiString(query.city);
+        if (!citiesMap.get(cityCode)){
+            renderError(res, 404);
+        }
+    });
+
+    /* PreRender Server Functions */
+    const {city, lang} = query;
     const currentUrl = req ? UrlUtils.getCurrentUrl(req) : window.location.href;
     const currentCityCode = Gen.getSanitizedCityName(city);
     await store.dispatch(changePage(PAGE_TYPES.CITY_FEED));
@@ -49,10 +69,11 @@ CityPage.getInitialProps = async ({store, query, req}) => {
         }),
     );
     if( PlatformUtils.isDesktop()) {
+        await store.dispatch(fetchSuperCategoriesAll({ lang }));
         await store.dispatch(
             fetchProductList({
                 cityCode: currentCityCode,
-                params: 'sort-type=RECOMMENDED',
+                params: `sort-type=${SORT_TYPE.RECOMMENDED}`,
                 lang,
                 req,
             }),
@@ -60,21 +81,21 @@ CityPage.getInitialProps = async ({store, query, req}) => {
         await store.dispatch(
             fetchBanners({
                 cityCode: currentCityCode,
-                params: `platform=${BANNERS_PLATFORM.MOBILE}`,
+                params: `platform=${BANNERS_PLATFORM.DESKTOP}`,
             }),
         );
     }else{
         await store.dispatch(
             fetchProductList({
                 cityCode: currentCityCode,
-                params: 'sort-type=TRENDING',
+                params: `sort-type=${SORT_TYPE.TRENDING}`,
                 lang,
             }),
         );
         await store.dispatch(
             fetchProductList({
                 cityCode: currentCityCode,
-                params: 'sort-type=POPULARITY',
+                params: `sort-type=${SORT_TYPE.POPULARITY}`,
                 lang,
             }),
         );

@@ -1,9 +1,17 @@
 /* Node Dependencies */
 import React from 'react';
+import { fromJS } from 'immutable';
 
 /* Components/Containers */
 import CategoryPageDesktop from 'Containers/desktop/tourListPage';
 import CategoryPageMobile from 'Containers/mobile/tourListPage';
+
+/* Utilities */
+import PlatformUtils from 'Utils/platformUtils';
+import CategoryUtils from 'Utils/categoryUtils';
+import StateUtils from 'Utils/stateUtils';
+import UrlUtils from 'Utils/urlUtils';
+import { isNoIndex as isNoIndexSuperCategory } from 'Utils/superCategoryPage';
 import {
     getAmpUrl,
     getCanonicalUrl,
@@ -11,14 +19,9 @@ import {
     getMetaTags,
     getTitle,
     isNoIndex,
-} from 'Containers/common/categoryPage';
-import { isNoIndex as isNoIndexSuperCategory } from 'Containers/common/superCategoryPage';
+} from 'Utils/tourListPage';
+import { redirectTo, renderError } from 'Utils/redirectUtils';
 
-/* Utilities */
-import PlatformUtils from 'Utils/platformUtils';
-import CategoryUtils from 'Utils/categoryUtils';
-import StateUtils from 'Utils/stateUtils';
-import UrlUtils from 'Utils/urlUtils';
 
 /* Redux Store */
 import {fetchCities} from 'Thunks/city';
@@ -41,7 +44,7 @@ const CategoryPage = (props) => {
     )
 };
 
-CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath}) => {
+CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath, res}) => {
     const categoryId = query.id || query.categoryId;
     const currentUrl = req ? UrlUtils.getCurrentUrl(req) : window.location.href;
     const location = {
@@ -50,7 +53,77 @@ CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath}) => 
         search: asPath.indexOf('?') !== -1 ? `?${asPath.split('?')[1]}`: ''
     };
     const params = query;
-    const cityCode = CategoryUtils.getCityCode({store, location, params});
+    /* PrePush Server Functions */
+    if(categoryId){
+        await store.dispatch(
+            fetchCategoriesByIdWithDepth({
+                categoryId,
+                depth: 1,
+                lang: params.lang,
+            })
+        )
+    }
+    const cityCode = CategoryUtils.getCityCode({ store, location, params });
+    const currentBaseUrl = location.pathname;
+    const currentQuery = fromJS(UrlUtils.getQueryObject(location));
+
+    if (categoryId) {
+        const category = CategoryUtils.getCategory({
+            store,
+            location,
+            params,
+        });
+        if (!category){
+            renderError(res, 404)
+        }
+        const categoryTags = category.get('tags').toJS();
+        const filteredTags = fromJS(
+            (currentQuery.get('tags') || '').split(','),
+        )
+            .filter(item => categoryTags.indexOf(item) === -1)
+            .toJS()
+            .join(',');
+        const correctQuery =
+            filteredTags.length > 0
+                ? currentQuery
+                    .delete('categoryId')
+                    .set('tags', filteredTags)
+                : currentQuery.delete('categoryId').delete('tags');
+        const correctQueryString = UrlUtils.getStringifiedQueryFromObject(
+            correctQuery.toJS(),
+        );
+        const correctBaseUrl = CategoryUtils.getCategoryUrl({
+            category,
+            paramLang: params.lang,
+        });
+        const correctUrl = `${CategoryUtils.getCategoryUrl({
+            category,
+            paramLang: params.lang,
+        })}${
+            correctQueryString.length > 0 ? '?' : ''
+        }${correctQueryString}`;
+
+        if (
+            currentBaseUrl !== encodeURI(correctBaseUrl) ||
+            correctQuery !== currentQuery
+        ) {
+            return redirectTo(res, correctUrl);
+        }
+    }
+
+    await store.dispatch(fetchCities());
+    await store.dispatch(
+        fetchCategoriesByCityCodeWithDepth({
+            cityCode,
+            lang: params.lang,
+        }),
+    );
+    const state = store.getState();
+    const citiesMap = StateUtils.getCitiesMap(state);
+    if (!citiesMap.get(cityCode))
+        renderError(res, 404);
+
+    /* PreRender Server Functions */
     const currentCityCode = CategoryUtils.getCityCode({
         store,
         location,
@@ -153,7 +226,6 @@ CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath}) => 
             await store.dispatch(changePage(PAGE_TYPES.TOUR_LIST));
             await store.dispatch(changeCity({cityCode}));
         }
-
     }
 
     return {
@@ -163,10 +235,9 @@ CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath}) => 
             title: getTitle({store, params: query, location}),
             canonicalUrl: getCanonicalUrl({store, params: query, location}),
             metaDescription: getMetaDescription({store, params: query, location}),
-            // metaTags: getMetaTags({store, params: query, location}), // FIX ME
+            metaTags: getMetaTags({store, params: query, location}),
             isNoIndex: indexingInfo,
             ampUrl: getAmpUrl({store, params: query, location}),
-            // scripts: getMetaScript({store, params: query, location}), // FIX ME
             currentUrl
         }
     }

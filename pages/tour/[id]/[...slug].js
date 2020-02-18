@@ -14,6 +14,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import ProductUtils from 'Utils/productUtils';
 import UrlUtils from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
+import {redirectTo, renderError} from 'Utils/redirectUtils';
 
 /* Redux Store/Thunks */
 import {changePage} from 'Actions/page';
@@ -23,9 +24,10 @@ import {fetchSimilarProducts} from 'Thunks/similarProducts';
 import {fetchSlots} from 'Thunks/slots';
 import {fetchReviewsByTgid, FILTER_TYPE as REVIEW_FILTER_TYPE} from 'Thunks/review';
 import {fetchCities} from 'Thunks/city';
+import {changeCity} from 'Actions/city';
 
 /* Constants */
-import {PAGE_TYPES} from 'Constants/constants';
+import {PAGE_TYPES, TOUR_TYPE, } from 'Constants/constants';
 
 class ProductPageElements extends ProductPageBase {
 
@@ -44,7 +46,7 @@ class ProductPageElements extends ProductPageBase {
     }
 }
 
-ProductPageElements.getMetaScript = ({ product, lang, slots, isServer }) => {
+ProductPageElements.getMetaScript = ({product, lang, slots, isServer}) => {
     const schemaMetaData = ProductUtils.getSiteMapMetaData({
         product,
         lang,
@@ -58,9 +60,52 @@ ProductPageElements.getMetaScript = ({ product, lang, slots, isServer }) => {
     });
 };
 
-ProductPageElements.getInitialProps = async ({store, query, req}) => {
+ProductPageElements.getInitialProps = async ({store, query, req, pathname, asPath, res}) => {
     const {id, lang} = query;
     const currentUrl = req ? UrlUtils.getCurrentUrl(req) : window.location.href;
+    const location = {
+        query,
+        pathname,
+        search: asPath.indexOf('?') !== -1 ? `?${asPath.split('?')[1]}` : ''
+    };
+    const url = `${location.pathname}${location.search}`;
+    if (!UrlUtils.isNumericProductId(id)) {
+        renderError(res, 404);
+    }
+
+    /* PrePush Server Functions */
+
+    await fetch(
+        `${UrlUtils.getApiCDNBaseUrl({
+            state: store.getState(),
+        })}/api/v2/tour-group/basic-info/get/id/${id}`,
+    )
+        .then(response => response.json())
+        .then(json => {
+            const {city, allTags, url: sanitizedUrl} = json;
+            store.dispatch(changeCity({cityCode: city.code}));
+            const isOneTimeEvent = allTags.indexOf(TOUR_TYPE.ONE_TIME) !== -1;
+            if (isOneTimeEvent) {
+                const computedUrl = `${UrlUtils.getBookingLandingStageUrl(
+                    sanitizedUrl,
+                )}${location.search}`;
+                return redirectTo(res, computedUrl);
+            }
+            const langParam = lang ? `/${lang.toLowerCase()}` : '';
+            const computedUrl = `${langParam}${sanitizedUrl}${location.search}`;
+            if (computedUrl !== url) {
+                return redirectTo(res, computedUrl);
+            }
+        })
+        .catch(err => {
+            if (err && err.status === 404) {
+                renderError(res, 404);
+            }
+            renderError(res, 500);
+        });
+
+    /* PreRender Server Functions */
+
     await store.dispatch(fetchCities());
     await store.dispatch(changePage(PAGE_TYPES.PRODUCT));
     await store.dispatch(resetBookingStore({id}));
@@ -76,41 +121,41 @@ ProductPageElements.getInitialProps = async ({store, query, req}) => {
             filterType: REVIEW_FILTER_TYPE.TOP,
         }),
     );
-    const getTitle = ({ store, params }) =>
+    const getTitle = ({store, params}) =>
         ProductUtils.getProductPageTitle(
             StateUtils.getProduct(store.getState(), params.id),
         );
-    const getAmpUrl = ({ store, params }) =>
+    const getAmpUrl = ({store, params}) =>
         ProductUtils.getCanonicalURL({
             product: StateUtils.getProduct(store.getState(), params.id),
             paramLang: params.lang,
             isAmp: true,
         });
 
-    const getCanonicalUrl = ({ store, params }) =>
+    const getCanonicalUrl = ({store, params}) =>
         ProductUtils.getCanonicalURL({
             product: StateUtils.getProduct(store.getState(), params.id),
             paramLang: params.lang,
         });
 
-    const getMetaDescription = ({ store, params }) =>
+    const getMetaDescription = ({store, params}) =>
         ProductUtils.getProductMetaDescription(
             StateUtils.getProduct(store.getState(), params.id),
         );
 
-    const isNoIndex = ({ store, params }) =>
+    const isNoIndex = ({store, params}) =>
         ProductUtils.isNoIndex({
             product: StateUtils.getProduct(store.getState(), params.id),
             paramLang: params.lang,
         });
 
-    const getMetaTags = ({ store, params }) =>
+    const getMetaTags = ({store, params}) =>
         ProductUtils.getProductMetaTags({
             product: StateUtils.getProduct(store.getState(), params.id),
             isAmp: false,
         });
 
-    const getMetaScript = ({ store, params }) => {
+    const getMetaScript = ({store, params}) => {
         const state = store.getState();
         const product = StateUtils.getProduct(state, params.id);
         const slots = StateUtils.getSlots(state, params.id);

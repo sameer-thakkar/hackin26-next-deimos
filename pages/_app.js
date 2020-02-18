@@ -23,7 +23,6 @@ import StateUtils from 'Utils/stateUtils';
 import initCookies from 'Utils/initialiseCookies';
 import {isBookingFlowPage} from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import Notifications from 'Utils/notify';
 import Gen from 'Utils/gen';
 import AnalyticsUtils from 'Utils/analyticsUtils';
 import EnvUtils from 'Utils/envUtils';
@@ -31,8 +30,9 @@ import 'Utils/nodeFillers';
 
 /* Components/Containers */
 import {GoogleTranslate} from 'Components/common/googleTranslate'
-import CommonFooter from 'Containers/common/commonFooter';
+import Footer from 'Containers/common/footer';
 import CommonHeader from 'Containers/common/commonHeader';
+import Notifications from 'Components/core/common/notify';
 import LiveChat from 'Containers/common/liveChat';
 import StickyBanner from 'Containers/common/stickyBanners';
 import TimeUrgencyBanner from 'Containers/common/timeUrgencyBanner';
@@ -193,7 +193,7 @@ class AppElements extends App {
                     <Vero key='vero'/>
                     <HasOffers key='has-offers'/>
                     <WhyHeadoutStrip key='whyHeadoutStrip' host={host}/>
-                    <CommonFooter/>
+                    <Footer />
                     <ServiceWorker key='service-worker'/>
                     <TimeUrgencyBanner callback={() => this.setPaddingForMainContainer()}
                                        setShowTimerPopUp={this.setShowTimerPopUp}/>
@@ -209,6 +209,7 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
     const deviceType = PlatformUtils.deviceType(userAgent);
     const cookies = req ? cookie.get(ctx) : cookie.get();
     const isServer = !!req;
+    const host = req && req.headers.host || UrlUtils.getBaseUrl();
     if (req) {
         initCookies(req, res, ctx);
     }
@@ -216,12 +217,14 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
         UrlUtils.getApiString(query.city || '') ||
         StateUtils.getCurrentCityCode(store.getState()) ||
         '';
-    await store.dispatch(
-        setUserAgent({
-            userAgent
-            // host: req ?  req.headers['host'] : 'www.localhost.com', //Fix me
-        }),
-    );
+    if(isServer){
+        await store.dispatch(
+            setUserAgent({
+                userAgent,
+                host
+            }),
+        );
+    }
     await cityCode
         ? store.dispatch(
         fetchCategoriesByCityCodeWithDepth({
@@ -234,34 +237,19 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
     await store.dispatch(fetchCities());
     await store.dispatch(fetchCurrencies());
     await store.dispatch(fetchLanguages());
+
     const pageProps = Component.getInitialProps
         ? await Component.getInitialProps(ctx)
         : {};
+
     return {
         pageProps,
-        host: 'www.localhost.com', // Fix Me
+        host,
         cookies,
         deviceType,
         isServer
     }
 };
-
-// const mapDispatchToProps = dispatch => ({
-//     onMountDispatch: () => {
-//         // NOTE: Right now this is the single point of update for cookies
-//         dispatch(pingSession());
-//     },
-// });
-
-AppElements.getMetaScript = ({isServer}) =>
-    embedScript({
-        id: 'appSchemaMetaData',
-        type: 'application/ld+json',
-        scriptAsString: JSON.stringify(schemaMetaData),
-        isServer,
-    });
-
-const getMetaScript = () => AppElements.getMetaScript({isServer: true});
 
 const AppWithRedux = withRedux(configureStore, {
     serializeState: state => state.toJS(),
