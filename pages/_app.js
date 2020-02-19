@@ -4,7 +4,6 @@ import Head from 'next/head';
 import App from 'next/app';
 import cookie from 'nookies';
 import withRedux from 'next-redux-wrapper';
-import {withRouter} from 'next/router';
 import {Provider} from 'react-redux';
 import {fromJS} from 'immutable';
 
@@ -147,7 +146,7 @@ class AppElements extends App {
             pageProps,
             store,
             deviceType,
-            router: location,
+            location,
             cookies,
             isServer
         } = this.props;
@@ -210,10 +209,11 @@ class AppElements extends App {
 }
 
 AppElements.getInitialProps = async ({Component, ctx}) => {
-    const {query, store, req, res} = ctx;
+    const {query, store, req, res, pathname, asPath} = ctx;
     const userAgent = req ? req.headers['user-agent'] : navigator.userAgent;
     const deviceType = PlatformUtils.deviceType(userAgent);
     const cookies = req ? cookie.get(ctx) : cookie.get();
+    const location = UrlUtils.getLocationObjectFromRouter(query, pathname, asPath);
     const isServer = !!req;
     const host = req && req.headers.host || UrlUtils.getBaseUrl();
     if (isServer) {
@@ -287,7 +287,8 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
         host,
         cookies,
         deviceType,
-        isServer
+        isServer,
+        location
     }
 };
 
@@ -297,4 +298,4 @@ const AppWithRedux = withRedux(configureStore, {
 })(AppElements);
 
 
-export default withRouter(AppWithRedux);
+export default AppWithRedux;
