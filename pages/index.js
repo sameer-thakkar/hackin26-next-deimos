@@ -127,7 +127,8 @@ HomePage.getInitialProps = async ({store, query, req, res, pathname, asPath}) =>
             metaTags: getMetaTags(),
             currentUrl
         },
-        params: query
+        params: query,
+        location
     }
 };
 

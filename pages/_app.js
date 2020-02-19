@@ -15,7 +15,12 @@ import {pingSession} from 'Thunks/session';
 import {fetchLanguages} from 'Thunks/language';
 import {fetchCategoriesByCityCodeWithDepth} from 'Thunks/category';
 import {setUserAgent} from 'Actions/device';
+import {changeCity} from 'Actions/city';
+import {changeCurrency} from 'Actions/currency';
+import {changeLanguage} from 'Actions/language';
+import {changeUserProfileType} from 'Actions/user';
 import configureStore from '../deimos/src/store/configureStore';
+import { ProfileType } from 'Models/user';
 
 /* Utilities */
 import UrlUtils from 'Utils/urlUtils';
@@ -52,6 +57,7 @@ import schemaMetaData from 'Constants/schema';
 import {
     ACTIVE_LANGUAGE_CODES,
     CUSTOM_DIMENSIONS_KEYS,
+    COOKIE
 } from 'Constants/constants';
 
 /* Styles */
@@ -193,14 +199,14 @@ class AppElements extends App {
                     <Vero key='vero'/>
                     <HasOffers key='has-offers'/>
                     <WhyHeadoutStrip key='whyHeadoutStrip' host={host}/>
-                    <Footer />
+                    <Footer/>
                     <ServiceWorker key='service-worker'/>
                     <TimeUrgencyBanner callback={() => this.setPaddingForMainContainer()}
                                        setShowTimerPopUp={this.setShowTimerPopUp}/>
                 </GoogleTranslate>
             </Provider>
         )
-    }1
+    }
 }
 
 AppElements.getInitialProps = async ({Component, ctx}) => {
@@ -210,30 +216,64 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
     const cookies = req ? cookie.get(ctx) : cookie.get();
     const isServer = !!req;
     const host = req && req.headers.host || UrlUtils.getBaseUrl();
-    if (req) {
+    if (isServer) {
         initCookies(req, res, ctx);
-    }
-    const cityCode =
-        UrlUtils.getApiString(query.city || '') ||
-        StateUtils.getCurrentCityCode(store.getState()) ||
-        '';
-    if(isServer){
+        await store.dispatch(
+            changeLanguage({
+                code: cookies[COOKIE.CONTENT_LANG] || 'en',
+            }),
+        );
+        if(cookies[COOKIE.CURRENT_CURRENCY]){
+            await store.dispatch(
+                changeCurrency({
+                    currencyCode:
+                        cookies[COOKIE.CURRENT_CURRENCY] ||
+                        'USD',
+                })
+            );
+        }
+
+        if(cookies[COOKIE.CURRENT_CITY_CODE]){
+            store.dispatch(
+                changeCity({
+                    cityCode:
+                        cookies[COOKIE.CURRENT_CITY_CODE] ||
+                        'ROME',
+                })
+            );
+        }
+
+        await store.dispatch(
+            changeUserProfileType({
+                userProfileType:
+                    cookies[COOKIE.USER_PROFILE_TYPE] ||
+                    ProfileType.ANONYMOUS,
+            }),
+        );
+
         await store.dispatch(
             setUserAgent({
                 userAgent,
                 host
             }),
         );
+
     }
-    await cityCode
-        ? store.dispatch(
-        fetchCategoriesByCityCodeWithDepth({
-            cityCode,
-            depth: 3,
-            lang: query.lang,
-        }),
+
+    const cityCode =
+        UrlUtils.getApiString(query.city || '') ||
+        StateUtils.getCurrentCityCode(store.getState()) ||
+        '';
+
+    if (cityCode){
+        await store.dispatch(
+            fetchCategoriesByCityCodeWithDepth({
+                cityCode,
+                depth: 3,
+                lang: query.lang,
+            }),
         )
-        : null;
+    }
     await store.dispatch(fetchCities());
     await store.dispatch(fetchCurrencies());
     await store.dispatch(fetchLanguages());
