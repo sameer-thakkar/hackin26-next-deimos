@@ -63,12 +63,7 @@ ProductPageElements.getMetaScript = ({product, lang, slots, isServer}) => {
 ProductPageElements.getInitialProps = async ({store, query, req, pathname, asPath, res}) => {
     const {id, lang} = query;
     const currentUrl = req ? UrlUtils.getCurrentUrl(req) : window.location.href;
-    const location = {
-        query,
-        pathname,
-        search: asPath.indexOf('?') !== -1 ? `?${asPath.split('?')[1]}` : '',
-        asPath
-    };
+    const location = UrlUtils.getLocationObjectFromRouter(query, pathname, asPath);
     const url = `${location.href}${location.search}`;
     if (!UrlUtils.isNumericProductId(id)) {
         renderError(res, 404);
@@ -184,10 +179,10 @@ ProductPageElements.getInitialProps = async ({store, query, req, pathname, asPat
             title: getTitle({store, params: query}),
             canonicalUrl: getCanonicalUrl({store, params: query}),
             metaDescription: getMetaDescription({store, params: query}),
-            // metaTags: getMetaTags({store, params: query}), // FIX ME
+            metaTagString: getMetaTags({store, params: query}),
             isNoIndex: isNoIndex({store, params: query}),
             ampUrl: getAmpUrl({store, params: query}),
-            // scripts: getMetaScript({store, params: query}), // FIX ME
+            scripts: getMetaScript({store, params: query}),
             currentUrl
         }
 

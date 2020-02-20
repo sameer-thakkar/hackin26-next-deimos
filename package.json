@@ -44,6 +44,7 @@
     "immutable": "^3.8.2",
     "isomorphic-fetch": "^2.2.1",
     "js-cookie": "^2.2.1",
+    "jsdom": "^16.2.0",
     "libphonenumber-js": "^1.7.20",
     "memory-cache": "^0.1.6",
     "moment": "^2.22.1",
