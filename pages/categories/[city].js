@@ -49,7 +49,7 @@ CollectionsPageElements.getInitialProps = async ({store, query, req}) => {
             title: getTitle({store}),
             canonicalUrl: getCanonicalUrl({params: query}),
             metaDescription: getMetaDescription({store}),
-            // metaTags: getMetaTags({params:query}), FIX ME
+            metaTags: getMetaTags({params:query}),
             isNoIndex: isNoIndex(),
             currentUrl
         }

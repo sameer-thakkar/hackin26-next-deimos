@@ -12,12 +12,15 @@ import { PAGE_TYPES} from 'Constants/constants';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import UrlUtils from 'Utils/urlUtils';
+import LogUtils from 'Utils/logUtils';
 
 /* Redux Store/Thunks */
+import { changeCity } from 'Actions/city';
 import { fetchCities } from 'Thunks/city';
 import { fetchProduct } from 'Thunks/product';
 import { fetchReviewsByTgid } from 'Thunks/review';
 import { changePage } from 'Actions/page';
+import {redirectTo, renderError} from 'Utils/redirectUtils';
 
 
 const ReviewsPageElements = (props) => {
@@ -26,10 +29,43 @@ const ReviewsPageElements = (props) => {
     )
 };
 
-ReviewsPageElements.getInitialProps = async ({store, query, req}) => {
-    const {id, lang = 'en'} = query;
+ReviewsPageElements.getInitialProps = async ({store, query, req, pathname, asPath, res}) => {
+    const {id, lang} = query;
     const currentUrl = req ? UrlUtils.getCurrentUrl(req) : window.location.href;
     const {isNoIndex, getTitle, getCanonicalUrl, getMetaScript, getMetaDescription} = serverFunctions;
+
+    /* PrePush Server Functions */
+    const location = UrlUtils.getLocationObjectFromRouter(query, pathname, asPath);
+    const url = `${location.href}${location.search}`;
+
+    await fetch(
+        `${UrlUtils.getApiCDNBaseUrl({
+            state: store.getState(),
+        })}/api/v2/tour-group/basic-info/get/id/${id}`,
+    )
+        .then(response => response.json())
+        .then(json => {
+            const { city, url: sanitizedUrl } = json;
+            store.dispatch(changeCity({ cityCode: city.code }));
+            const langPrefix = lang ? `/${lang.toLowerCase()}` : '';
+            const computedUrl = `${langPrefix}${sanitizedUrl}${location.search}`.replace(
+                '/tour/',
+                '/reviews/',
+            );
+            if (computedUrl !== url) {
+                return redirectTo(res, computedUrl);
+            }
+            LogUtils.log(computedUrl, url);
+        })
+        .catch(err => {
+            if (err && err.status === 404) {
+                renderError(res, 404);
+            }
+            renderError(res, 500);
+        });
+
+    /* PreRender Server Functions */
+
     await store.dispatch(changePage(PAGE_TYPES.REVIEWS));
     await store.dispatch(fetchProduct({ id, lang }));
     await store.dispatch(fetchReviewsByTgid({ tgId: id, limit: 1000 }));
@@ -41,7 +77,7 @@ ReviewsPageElements.getInitialProps = async ({store, query, req}) => {
             canonicalUrl: getCanonicalUrl({store, params: query}),
             metaDescription: getMetaDescription({store, params: query}),
             isNoIndex: isNoIndex({store, params: query}),
-            // scripts: getMetaScript({store, params: query}), // FIX ME
+            scripts: getMetaScript({store, params: query}),
             currentUrl
         }
     }

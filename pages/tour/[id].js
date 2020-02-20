@@ -69,7 +69,7 @@ ProductPageElements.getInitialProps = async ({store, query, req, pathname, asPat
         search: asPath.indexOf('?') !== -1 ? `?${asPath.split('?')[1]}` : '',
         asPath
     };
-    const url = `${location.pathname}${location.search}`;
+    const url = `${location.href}${location.search}`;
     if (!UrlUtils.isNumericProductId(id)) {
         renderError(res, 404);
     }
@@ -94,6 +94,9 @@ ProductPageElements.getInitialProps = async ({store, query, req, pathname, asPat
             }
             const langParam = lang ? `/${lang.toLowerCase()}` : '';
             const computedUrl = `${langParam}${sanitizedUrl}${location.search}`;
+            if (computedUrl === url) {
+                return Promise.resolve();
+            }
             if (computedUrl !== url) {
                 return redirectTo(res, computedUrl);
             }
