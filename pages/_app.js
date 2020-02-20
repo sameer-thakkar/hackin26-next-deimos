@@ -60,8 +60,8 @@ import {
 } from 'Constants/constants';
 
 /* Styles */
-// import 'Static/css/mobileStyles.css';
-import 'Static/css/desktopStyles.css';
+import 'Static/css/mobileStyles.css';
+// import 'Static/css/desktopStyles.css';
 
 /*Context*/
 
@@ -296,6 +296,5 @@ const AppWithRedux = withRedux(configureStore, {
     serializeState: state => state.toJS(),
     deserializeState: state => fromJS(state)
 })(AppElements);
-
 
 export default AppWithRedux;

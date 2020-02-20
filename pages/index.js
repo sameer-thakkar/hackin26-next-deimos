@@ -48,7 +48,7 @@ HomePage.getInitialProps = async ({store, query, req, res, pathname, asPath}) =>
     }
     const userLandingUrl = StateUtils.getUserLandingUrl(state);
     if (userLandingUrl) {
-        return (redirectTo(res, userLandingUrl));
+        return redirectTo(res, userLandingUrl);
     }
     const cityCode = StateUtils.getCurrentCityCode(state);
     if (cityCode && !isBot) {

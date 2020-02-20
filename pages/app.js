@@ -42,7 +42,7 @@ AppShowCasePage.getInitialProps = async ({store, req}) => {
             title: getTitle(),
             canonicalUrl: getCanonicalUrl(),
             metaDescription: getMetaDescription(),
-            // metaTags: getMetaTags(), // FIX ME BRO
+            metaDescriptionTags: getMetaTags(),
             isNoIndex: isNoIndex(),
             currentUrl
         }

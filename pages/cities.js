@@ -1,9 +1,19 @@
+/* Node Dependencies */
 import React from 'react';
+
+/* Components/Containers */
 import CitiesPageDesktop from 'Containers/desktop/citiesPage'
 import CitiesPageMobile from 'Containers/mobile/citiesPage'
+
+/* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
-import {fetchCities} from 'Thunks/city';
 import UrlUtils from 'Utils/urlUtils';
+import StateUtils from 'Utils/stateUtils';
+import { getWhitelistedCategoryUrl } from 'Utils/hostUtils';
+import {redirectTo} from 'Utils/redirectUtils';
+
+/* Redux Store/Thunks */
+import {fetchCities} from 'Thunks/city';
 
 const CitiesPage = (props) => {
     return (
@@ -11,8 +21,17 @@ const CitiesPage = (props) => {
     )
 };
 
-CitiesPage.getInitialProps = async ({store, req}) => {
+CitiesPage.getInitialProps = async ({store, req, res}) => {
     if( !PlatformUtils.isDesktop()) {
+
+        /* PrePush Server Functions */
+        const host = StateUtils.getHost(store.getState());
+        const redirectUrl = getWhitelistedCategoryUrl({ host });
+        if (redirectUrl) {
+            return redirectTo(res, redirectUrl);
+        }
+
+        /* PreRender Server Functions */
         const currentUrl = req ? UrlUtils.getCurrentUrl(req) : window.location.href;
         await store.dispatch(fetchCities());
         const getTitle = () => 'Experience the world with Headout';
