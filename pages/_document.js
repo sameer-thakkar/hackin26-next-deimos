@@ -67,7 +67,7 @@ class MyDocument extends Document {
                             ? <link rel="shortcut icon" href={getFaviconUrl({host, size: 16})}/>
                             : <link rel="shortcut icon" href="../deimos/static/favicons/favicon.ico"/>
                     }
-                    {isWhitelabelHost ? null : <link rel="manifest" href="../manifest.json"/>}
+                    {/*{isWhitelabelHost ? null : <link rel="manifest" href="../manifest.json" />}*/}
                     {isWhitelabelHost ? null
                         : <link rel="mask-icon" href="../deimos/static/favicons/safari-pinned-tab.svg" color="#5bbad5"/>
                     }

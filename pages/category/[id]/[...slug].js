@@ -50,7 +50,8 @@ CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath, res}
     const location = {
         query,
         pathname,
-        search: asPath.indexOf('?') !== -1 ? `?${asPath.split('?')[1]}`: ''
+        search: asPath.indexOf('?') !== -1 ? `?${asPath.split('?')[1]}`: '',
+        asPath
     };
     const params = query;
     /* PrePush Server Functions */
@@ -64,7 +65,7 @@ CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath, res}
         )
     }
     const cityCode = CategoryUtils.getCityCode({ store, location, params });
-    const currentBaseUrl = location.pathname;
+    const currentBaseUrl = asPath;
     const currentQuery = fromJS(UrlUtils.getQueryObject(location));
 
     if (categoryId) {
@@ -99,10 +100,7 @@ CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath, res}
         const correctUrl = `${CategoryUtils.getCategoryUrl({
             category,
             paramLang: params.lang,
-        })}${
-            correctQueryString.length > 0 ? '?' : ''
-        }${correctQueryString}`;
-
+        })}${correctQueryString.length > 0 ? '?' : ''}${correctQueryString}`;
         if (
             currentBaseUrl !== encodeURI(correctBaseUrl) ||
             correctQuery !== currentQuery

@@ -37,7 +37,8 @@ ReferralElements.getInitialProps = async (ctx) => {
     const location = {
         query,
         pathname,
-        search: asPath.indexOf('?') !== -1 ? `?${asPath.split('?')[1]}`: ''
+        search: asPath.indexOf('?') !== -1 ? `?${asPath.split('?')[1]}`: '',
+        asPath
     };
     const cookies = req ? cookie.get(ctx) : cookie.get();
     const currentUrl = req ? UrlUtils.getCurrentUrl(req) : window.location.href;

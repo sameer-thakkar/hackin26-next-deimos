@@ -50,7 +50,8 @@ CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath, res}
     const location = {
         query,
         pathname,
-        search: asPath.indexOf('?') !== -1 ? `?${asPath.split('?')[1]}`: ''
+        search: asPath.indexOf('?') !== -1 ? `?${asPath.split('?')[1]}`: '',
+        asPath
     };
     const params = query;
     /* PrePush Server Functions */

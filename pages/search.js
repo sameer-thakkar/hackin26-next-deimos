@@ -34,7 +34,8 @@ SearchListPageElements.getInitialProps = async ({store, query, req, pathname, as
     const location = {
         query,
         pathname,
-        search: asPath.indexOf('?') !== -1 ? `?${asPath.split('?')[1]}`: ''
+        search: asPath.indexOf('?') !== -1 ? `?${asPath.split('?')[1]}`: '',
+        asPath
     };
     const cityCode =
         UrlUtils.getApiString(c || '') ||

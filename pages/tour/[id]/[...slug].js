@@ -66,7 +66,8 @@ ProductPageElements.getInitialProps = async ({store, query, req, pathname, asPat
     const location = {
         query,
         pathname,
-        search: asPath.indexOf('?') !== -1 ? `?${asPath.split('?')[1]}` : ''
+        search: asPath.indexOf('?') !== -1 ? `?${asPath.split('?')[1]}` : '',
+        asPath
     };
     const url = `${location.pathname}${location.search}`;
     if (!UrlUtils.isNumericProductId(id)) {
