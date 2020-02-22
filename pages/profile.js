@@ -13,7 +13,6 @@ import ProfilePageMobile from 'Containers/mobile/profilePage';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import UrlUtils from 'Utils/urlUtils';
-import Gen from 'Utils/gen';
 
 /* Redux Store/Thunks */
 import {fetchUserDetails} from 'Thunks/user';
