@@ -125,6 +125,7 @@ ProductPageElements.getInitialProps = async ({store, query, req, pathname, asPat
             filterType: REVIEW_FILTER_TYPE.TOP,
         }),
     );
+
     const getTitle = ({store, params}) =>
         ProductUtils.getProductPageTitle(
             StateUtils.getProduct(store.getState(), params.id),

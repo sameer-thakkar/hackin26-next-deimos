@@ -39,7 +39,7 @@ ReviewsPageElements.getInitialProps = async ({store, query, req, pathname, asPat
     const location = UrlUtils.getLocationObjectFromRouter(query, pathname, asPath);
     const url = `${location.href}${location.search}`;
 
-    await fetch(
+    const checkForRedirect = await fetch(
         `${UrlUtils.getApiCDNBaseUrl({
             state: store.getState(),
         })}/api/v2/tour-group/basic-info/get/id/${id}`,
@@ -63,7 +63,12 @@ ReviewsPageElements.getInitialProps = async ({store, query, req, pathname, asPat
                 renderError(res, 404);
             }
             renderError(res, 500);
+            return err;
         });
+
+    if(checkForRedirect){
+        return {};
+    }
 
     /* PreRender Server Functions */
 

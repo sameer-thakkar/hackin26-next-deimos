@@ -64,8 +64,8 @@ import {
 } from 'Constants/constants';
 
 /* Styles */
-// import 'Static/css/mobileStyles.css';
-import 'Static/css/desktopStyles.css';
+import 'Static/css/mobileStyles.css';
+// import 'Static/css/desktopStyles.css';
 
 /*Context*/
 
@@ -155,8 +155,7 @@ class AppElements extends App {
             isServer,
             serverStatusCode
         } = this.props;
-        const showComponent = serverStatusCode === null;
-        console.log("ye hai error walla", serverStatusCode, showComponent);
+        const showComponent = !serverStatusCode;
         const {showTimerPopUp} = this.state;
         const {lang} = location;
         const paramLang = lang || 'en';
@@ -201,7 +200,7 @@ class AppElements extends App {
                         </div>
                     </Conditional>
                     <Conditional if={!showComponent && serverStatusCode}>
-                        <Error statusCode={serverStatusCode} />
+                        <Error statusCode={serverStatusCode} location={location} query={location.query} />
                     </Conditional>
                     <TimeUrgencyPopup showTimerPopUp={showTimerPopUp} setShowTimerPopUp={this.setShowTimerPopUp}/>
                     <FacebookSDK key='fb-sdk'/>
@@ -297,9 +296,9 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
     const url = req ? req.url : window.location.href;
     await store.dispatch(setServerPageStatus(url, pageStatusCode));
 
-    const APIServerStatusCode = StateUtils.getAPIServerError(store.getState());
+    const APIServerStatus = StateUtils.getAPIServerError(store.getState());
+    const APIServerStatusCode = APIServerStatus.statusCode;
     const serverStatusCode = ErrorCode(pageStatusCode, APIServerStatusCode);
-    console.log("pageStatusCode, APIServerStatusCode", pageStatusCode, APIServerStatusCode);
     return {
         pageProps,
         host,
