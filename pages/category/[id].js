@@ -20,7 +20,8 @@ import {
     getTitle,
     isNoIndex,
 } from 'Utils/tourListPage';
-import { redirectTo, renderError } from 'Utils/redirectUtils';
+import {renderError} from 'Server/errors';
+import { redirectTo } from 'Utils/redirectUtils';
 
 
 /* Redux Store */

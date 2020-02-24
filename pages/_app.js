@@ -8,6 +8,7 @@ import {Provider} from 'react-redux';
 import {fromJS} from 'immutable';
 
 /* Redux Store/Thunks */
+import {setServerPageStatus} from 'Actions/serverStatus';
 import {fetchCities} from 'Thunks/city';
 import {fetchCurrencies} from 'Thunks/currency';
 import {pingSession} from 'Thunks/session';
@@ -19,7 +20,7 @@ import {changeCurrency} from 'Actions/currency';
 import {changeLanguage} from 'Actions/language';
 import {changeUserProfileType} from 'Actions/user';
 import configureStore from '../deimos/src/store/configureStore';
-import { ProfileType } from 'Models/user';
+import {ProfileType} from 'Models/user';
 
 /* Utilities */
 import UrlUtils from 'Utils/urlUtils';
@@ -31,6 +32,9 @@ import Gen from 'Utils/gen';
 import AnalyticsUtils from 'Utils/analyticsUtils';
 import EnvUtils from 'Utils/envUtils';
 import 'Utils/nodeFillers';
+
+/* Server Functions */
+import {ErrorCode} from 'Server/errors';
 
 /* Components/Containers */
 import {GoogleTranslate} from 'Components/common/googleTranslate'
@@ -50,18 +54,18 @@ import FacebookSDK from 'Components/common/facebookSDK';
 import SiftAnalytics from 'Components/common/sift';
 import Conditional from 'Components/core/common/conditional';
 import embedScript from 'Components/common/embedScript';
+import Error from './_error';
 
 /* Constants */
 import schemaMetaData from 'Constants/schema';
 import {
-    ACTIVE_LANGUAGE_CODES,
     CUSTOM_DIMENSIONS_KEYS,
     COOKIE
 } from 'Constants/constants';
 
 /* Styles */
-import 'Static/css/mobileStyles.css';
-// import 'Static/css/desktopStyles.css';
+// import 'Static/css/mobileStyles.css';
+import 'Static/css/desktopStyles.css';
 
 /*Context*/
 
@@ -148,8 +152,11 @@ class AppElements extends App {
             deviceType,
             location,
             cookies,
-            isServer
+            isServer,
+            serverStatusCode
         } = this.props;
+        const showComponent = serverStatusCode === null;
+        console.log("ye hai error walla", serverStatusCode, showComponent);
         const {showTimerPopUp} = this.state;
         const {lang} = location;
         const paramLang = lang || 'en';
@@ -184,13 +191,18 @@ class AppElements extends App {
                         <LiveChat/>
                     </Conditional>
                     <StickyBanner/>
-                    <div
-                        key='content-main'
-                        className={`content-main ${headerClass}`}
-                        ref={this.selfRef}
-                    >
-                        <Component {...pageProps} deviceType={deviceType}/>
-                    </div>
+                    <Conditional if={showComponent}>
+                        <div
+                            key='content-main'
+                            className={`content-main ${headerClass}`}
+                            ref={this.selfRef}
+                        >
+                            <Component {...pageProps} deviceType={deviceType}/>
+                        </div>
+                    </Conditional>
+                    <Conditional if={!showComponent && serverStatusCode}>
+                        <Error statusCode={serverStatusCode} />
+                    </Conditional>
                     <TimeUrgencyPopup showTimerPopUp={showTimerPopUp} setShowTimerPopUp={this.setShowTimerPopUp}/>
                     <FacebookSDK key='fb-sdk'/>
                     <SiftAnalytics key='sift-sdk'/>
@@ -223,7 +235,7 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
                 code: cookies[COOKIE.CONTENT_LANG] || 'en',
             }),
         );
-        if(cookies[COOKIE.CURRENT_CURRENCY]){
+        if (cookies[COOKIE.CURRENT_CURRENCY]) {
             await store.dispatch(
                 changeCurrency({
                     currencyCode:
@@ -233,7 +245,7 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
             );
         }
 
-        if(cookies[COOKIE.CURRENT_CITY_CODE]){
+        if (cookies[COOKIE.CURRENT_CITY_CODE]) {
             store.dispatch(
                 changeCity({
                     cityCode:
@@ -265,7 +277,7 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
         StateUtils.getCurrentCityCode(store.getState()) ||
         '';
 
-    if (cityCode){
+    if (cityCode) {
         await store.dispatch(
             fetchCategoriesByCityCodeWithDepth({
                 cityCode,
@@ -281,14 +293,21 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
     const pageProps = Component.getInitialProps
         ? await Component.getInitialProps(ctx)
         : {};
+    const pageStatusCode = res ? res.statusCode : null;
+    const url = req ? req.url : window.location.href;
+    await store.dispatch(setServerPageStatus(url, pageStatusCode));
 
+    const APIServerStatusCode = StateUtils.getAPIServerError(store.getState());
+    const serverStatusCode = ErrorCode(pageStatusCode, APIServerStatusCode);
+    console.log("pageStatusCode, APIServerStatusCode", pageStatusCode, APIServerStatusCode);
     return {
         pageProps,
         host,
         cookies,
         deviceType,
         isServer,
-        location
+        location,
+        serverStatusCode
     }
 };
 

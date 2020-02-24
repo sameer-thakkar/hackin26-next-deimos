@@ -20,7 +20,8 @@ import { fetchCities } from 'Thunks/city';
 import { fetchProduct } from 'Thunks/product';
 import { fetchReviewsByTgid } from 'Thunks/review';
 import { changePage } from 'Actions/page';
-import {redirectTo, renderError} from 'Utils/redirectUtils';
+import {renderError} from 'Server/errors';
+import {redirectTo} from 'Utils/redirectUtils';
 
 
 const ReviewsPageElements = (props) => {

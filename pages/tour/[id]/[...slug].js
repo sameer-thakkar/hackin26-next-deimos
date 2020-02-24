@@ -14,7 +14,9 @@ import PlatformUtils from 'Utils/platformUtils';
 import ProductUtils from 'Utils/productUtils';
 import UrlUtils from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
-import {redirectTo, renderError} from 'Utils/redirectUtils';
+import fetch from 'Utils/fetchWrapper';
+import {renderError} from 'Server/errors';
+import {redirectTo} from 'Utils/redirectUtils';
 
 /* Redux Store/Thunks */
 import {changePage} from 'Actions/page';
@@ -70,8 +72,7 @@ ProductPageElements.getInitialProps = async ({store, query, req, pathname, asPat
     }
 
     /* PrePush Server Functions */
-
-    await fetch(
+    const checkForRedirect = await fetch(
         `${UrlUtils.getApiCDNBaseUrl({
             state: store.getState(),
         })}/api/v2/tour-group/basic-info/get/id/${id}`,
@@ -101,8 +102,12 @@ ProductPageElements.getInitialProps = async ({store, query, req, pathname, asPat
                 renderError(res, 404);
             }
             renderError(res, 500);
+            return err;
         });
 
+    if(checkForRedirect){
+        return {};
+    }
     /* PreRender Server Functions */
 
     await store.dispatch(fetchCities());
@@ -120,6 +125,7 @@ ProductPageElements.getInitialProps = async ({store, query, req, pathname, asPat
             filterType: REVIEW_FILTER_TYPE.TOP,
         }),
     );
+
     const getTitle = ({store, params}) =>
         ProductUtils.getProductPageTitle(
             StateUtils.getProduct(store.getState(), params.id),
@@ -185,7 +191,6 @@ ProductPageElements.getInitialProps = async ({store, query, req, pathname, asPat
             scripts: getMetaScript({store, params: query}),
             currentUrl
         }
-
     };
 };
 

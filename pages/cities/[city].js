@@ -20,7 +20,8 @@ import {
     getMetaTags,
 } from 'Utils/citiesFeedPage';
 import { getWhitelistedCategoryUrl } from 'Utils/hostUtils';
-import { redirectTo, renderError } from 'Utils/redirectUtils';
+import {renderError} from 'Server/errors';
+import { redirectTo } from 'Utils/redirectUtils';
 
 /* Redux Store/Thunks */
 import {fetchCities} from 'Thunks/city';
