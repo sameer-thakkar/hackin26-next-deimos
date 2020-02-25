@@ -2,7 +2,7 @@
 import React from 'react';
 
 /* Components/Containers */
-import WishlistPage from 'Containers/desktop/WishlistPage';
+import WishlistPage from 'Containers/desktop/wishlistPage';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
