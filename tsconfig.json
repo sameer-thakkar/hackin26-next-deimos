@@ -12,7 +12,7 @@
     "baseUrl": "./",
     "paths": {
       "Static/*": [
-        "deimos/static/*"
+        "public/static/*"
       ],
       "Server/*": [
         "deimos/src/server/*"

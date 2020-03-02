@@ -23,7 +23,7 @@ script:
   - docker build -f ci/Dockerfile -t $TRAVIS_REPO_SLUG:latest .
 
 before_deploy:
-  #  - aws s3 sync build/embed s3://$AWS_CDN_ASSETS_BUCKET/$APP_ENV/widget/latest --exclude "*" --include "*.js" --acl public-read --delete
+  #  - aws s3 sync build/embed s3://$AWS_CDN_ASSETS_BUCKET/$APP_ENV/widget/latest --exclude "*" --include "*.js" --acl static-read --delete
   # setup and deploy docker authentication
   - eval $(aws ecr get-login --no-include-email)
   - cat $HOME/.docker/config.json | jq -M '.auths' > .dockercfg

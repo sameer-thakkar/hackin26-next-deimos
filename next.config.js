@@ -14,7 +14,7 @@ module.exports = withCSS(withImages({
         config.resolve.alias['Reducers'] = path.resolve(__dirname, 'deimos/src/reducers');
         config.resolve.alias['Models'] = path.resolve(__dirname, 'deimos/src/models');
         config.resolve.alias['Server'] = path.resolve(__dirname, 'deimos/src/server');
-        config.resolve.alias['Static'] = path.resolve(__dirname, 'deimos/static');
+        config.resolve.alias['Static'] = path.resolve(__dirname, 'public/static');
         config.resolve.alias['HOC'] = path.resolve(__dirname, 'deimos/src/hoc');
         if (!isServer) {
             config.node = {

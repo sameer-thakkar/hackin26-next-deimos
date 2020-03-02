@@ -2,6 +2,7 @@
 import React from 'react';
 import Head from 'next/head';
 import App from 'next/app';
+import Router from 'next/router';
 import cookie from 'nookies';
 import withRedux from 'next-redux-wrapper';
 import {Provider} from 'react-redux';
@@ -54,6 +55,8 @@ import FacebookSDK from 'Components/common/facebookSDK';
 import SiftAnalytics from 'Components/common/sift';
 import Conditional from 'Components/core/common/conditional';
 import embedScript from 'Components/common/embedScript';
+import TransitionLoader from 'Components/core/common/transitionLoader';
+import PageLoader from 'Components/core/common/pageLoader';
 import Error from './_error';
 
 /* Constants */
@@ -63,12 +66,9 @@ import {
     COOKIE
 } from 'Constants/constants';
 
+
 /* Styles */
-// import 'Static/css/mobileStyles.css';
-import 'Static/css/desktopStyles.css';
-
 /*Context*/
-
 
 class AppElements extends App {
 
@@ -78,8 +78,11 @@ class AppElements extends App {
 
     componentDidMount() {
         const {store} = this.props;
+        this.setState({ pageLoaded: true });
         store.dispatch(pingSession());
         this.setCustomDimension();
+        Router.events.on('routeChangeStart', () => this.setState({ pageLoaded: false }));
+        Router.events.on('routeChangeComplete', () => this.setState({ pageLoaded: true }));
     }
 
     componentDidUpdate() {
@@ -156,7 +159,7 @@ class AppElements extends App {
             serverStatusCode
         } = this.props;
         const showComponent = !serverStatusCode;
-        const {showTimerPopUp} = this.state;
+        const {showTimerPopUp, pageLoaded} = this.state;
         const {lang} = location;
         const paramLang = lang || 'en';
         const isHelpPage = UrlUtils.doesLocationIncludeString('help', location);
@@ -184,6 +187,9 @@ class AppElements extends App {
                     key='google-translate'
                     cookies={cookies}
                 >
+                    <Conditional if={!pageLoaded}>
+                        <PageLoader />
+                    </Conditional>
                     <Notifications key='notifications'/>
                     <CommonHeader/>
                     <Conditional if={!isHelpPage}>

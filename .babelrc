@@ -19,7 +19,7 @@
           "Reducers": "./deimos/src/reducers",
           "Models": "./deimos/src/models",
           "Server": "./deimos/src/server",
-          "Static": "./deimos/static",
+          "Static": "./public/static",
           "HOC": "./deimos/src/hoc"
         },
         "extensions": [

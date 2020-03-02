@@ -10,8 +10,6 @@ import {
     initializeGTM,
     initializeNoScriptGTM,
 } from 'Server/initializeTrackingScripts';
-import DesktopCSS from 'Static/css/desktopStyles.css';
-import MobileCSS from 'Static/css/mobileStyles.css';
 
 class MyDocument extends Document {
 
@@ -42,34 +40,34 @@ class MyDocument extends Document {
                     <link rel="preconnect dns-prefetch" href="//assets-web.headout.com"/>
                     <link rel="preconnect dns-prefetch" href="//cdn-s3.headout.com"/>
                     <link rel="preconnect dns-prefetch" href="//api.headout.com"/>
-                    {/*{PlatformUtils.isDesktop() ? <link rel="stylesheet" type="text/css" href='Static/css/desktopStyles.css' /> : <link rel="stylesheet" type="text/css" href={MobileCSS} /> }*/}
+                    {PlatformUtils.isDesktop() ? <link rel="stylesheet" type="text/css" href='/static/css/desktopStyles.css' /> : <link rel="stylesheet" type="text/css" href='/static/css/mobileStyles.css' /> }
                     {
                         isWhitelabelHost && getFaviconUrl({host})
                             ? <link rel="apple-touch-icon" type="image/png" href={getFaviconUrl({host, size: 180})}
                                     sizes="180x180"/>
                             :
-                            <link rel="apple-touch-icon" sizes="180x180" href="../deimos/static/favicons/apple-touch-icon.png"/>
+                            <link rel="apple-touch-icon" sizes="180x180" href="/static/favicons/apple-touch-icon.png"/>
                     }
                     {
                         isWhitelabelHost && getFaviconUrl({host})
                             ? <link rel="icon" type="image/png" href={getFaviconUrl({host, size: 32})} sizes="32x32"/>
                             :
-                            <link rel="icon" type="image/png" href="../deimos/static/favicons/favicon-32x32.png" sizes="32x32"/>
+                            <link rel="icon" type="image/png" href="/static/favicons/favicon-32x32.png" sizes="32x32"/>
                     }
                     {
                         isWhitelabelHost && getFaviconUrl({host})
                             ? <link rel="icon" type="image/png" href={getFaviconUrl({host, size: 16})} sizes="16x16"/>
                             :
-                            <link rel="icon" type="image/png" href="../deimos/static/favicons/favicon-16x16.png" sizes="16x16"/>
+                            <link rel="icon" type="image/png" href="/static/favicons/favicon-16x16.png" sizes="16x16"/>
                     }
                     {
                         isWhitelabelHost && getFaviconUrl({host})
                             ? <link rel="shortcut icon" href={getFaviconUrl({host, size: 16})}/>
-                            : <link rel="shortcut icon" href="../deimos/static/favicons/favicon.ico"/>
+                            : <link rel="shortcut icon" href="/static/favicons/favicon.ico"/>
                     }
-                    {/*{isWhitelabelHost ? null : <link rel="manifest" href="../manifest.json" />}*/}
+                    {isWhitelabelHost ? null : <link rel="manifest" href="/static/json/manifest.json" />}
                     {isWhitelabelHost ? null
-                        : <link rel="mask-icon" href="../deimos/static/favicons/safari-pinned-tab.svg" color="#5bbad5"/>
+                        : <link rel="mask-icon" href="/static/favicons/safari-pinned-tab.svg" color="#5bbad5"/>
                     }
                     {
                         isWhitelabelHost
@@ -80,7 +78,7 @@ class MyDocument extends Document {
                     {
                         isWhitelabelHost
                             ? null
-                            : <meta name="msapplication-config" content="../deimos/static/favicons/browserconfig.xml"/>
+                            : <meta name="msapplication-config" content="/static/favicons/browserconfig.xml"/>
                     }
                     {
                         isWhitelabelHost
@@ -104,7 +102,7 @@ class MyDocument extends Document {
                     }
                     <meta name="google-signin-client_id" content={`${KeyUtils.getGoogleAppClientId()}`}/>
                     <meta name="theme-color" content="#ffffff"/>
-                    <link rel="search" href="../opensearch.xml" type="application/opensearchdescription+xml"
+                    <link rel="search" href="/static/json/opensearch.xml" type="application/opensearchdescription+xml"
                           title="headout.com"/>
                 </Head>
                 <body>
