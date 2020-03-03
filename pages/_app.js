@@ -55,7 +55,6 @@ import FacebookSDK from 'Components/common/facebookSDK';
 import SiftAnalytics from 'Components/common/sift';
 import Conditional from 'Components/core/common/conditional';
 import embedScript from 'Components/common/embedScript';
-import TransitionLoader from 'Components/core/common/transitionLoader';
 import PageLoader from 'Components/core/common/pageLoader';
 import Error from './_error';
 
