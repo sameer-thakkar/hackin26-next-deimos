@@ -154,13 +154,12 @@ class AppElements extends App {
             deviceType,
             location,
             cookies,
-            isServer,
             serverStatusCode
         } = this.props;
         const showComponent = !serverStatusCode;
         const {showTimerPopUp, pageLoaded} = this.state;
-        const {lang} = location;
-        const paramLang = lang || 'en';
+        const {query: {lang}} = location;
+        const paramLang = lang;
         const isHelpPage = UrlUtils.doesLocationIncludeString('help', location);
         const headerClass =
             PlatformUtils.isDesktop() &&
@@ -176,7 +175,7 @@ class AppElements extends App {
                             id: 'appSchemaMetaData',
                             type: 'application/ld+json',
                             scriptAsString: JSON.stringify(schemaMetaData),
-                            isServer,
+                            isServer: true,
                         })
                     }
                 </Head>
@@ -239,16 +238,13 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
                 code: cookies[COOKIE.CONTENT_LANG] || 'en',
             }),
         );
-        if (cookies[COOKIE.CURRENT_CURRENCY]) {
-            await store.dispatch(
-                changeCurrency({
-                    currencyCode:
-                        cookies[COOKIE.CURRENT_CURRENCY] ||
-                        'USD',
-                })
-            );
-        }
-
+        await store.dispatch(
+            changeCurrency({
+                currencyCode:
+                    cookies[COOKIE.CURRENT_CURRENCY] ||
+                    'USD',
+            })
+        );
         if (cookies[COOKIE.CURRENT_CITY_CODE]) {
             store.dispatch(
                 changeCity({

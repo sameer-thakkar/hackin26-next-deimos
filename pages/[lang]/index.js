@@ -44,11 +44,11 @@ HomePage.getInitialProps = async ({store, query, req, res, pathname, asPath}) =>
 
     /* PrePush Server Functions */
     if (redirectUrl) {
-        return redirectTo(res, redirectUrl);
+        redirectTo(res, redirectUrl);
     }
     const userLandingUrl = StateUtils.getUserLandingUrl(state);
     if (userLandingUrl) {
-        return redirectTo(res, userLandingUrl);
+        redirectTo(res, userLandingUrl);
     }
     const cityCode = StateUtils.getCurrentCityCode(state);
     if (cityCode && !isBot) {

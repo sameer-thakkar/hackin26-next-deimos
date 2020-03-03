@@ -68,7 +68,6 @@ CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath, res}
     const cityCode = CategoryUtils.getCityCode({ store, location, params });
     const currentBaseUrl = asPath;
     const currentQuery = fromJS(UrlUtils.getQueryObject(location));
-
     if (categoryId) {
         const category = CategoryUtils.getCategory({
             store,
@@ -106,7 +105,7 @@ CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath, res}
             currentBaseUrl !== encodeURI(correctBaseUrl) ||
             correctQuery !== currentQuery
         ) {
-            return redirectTo(res, correctUrl);
+            redirectTo(res, correctUrl);
         }
     }
 
@@ -226,7 +225,6 @@ CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath, res}
             await store.dispatch(changeCity({cityCode}));
         }
     }
-
     return {
         location,
         params,

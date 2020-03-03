@@ -54,7 +54,7 @@ ReviewsPageElements.getInitialProps = async ({store, query, req, pathname, asPat
                 '/reviews/',
             );
             if (computedUrl !== url) {
-                return redirectTo(res, computedUrl);
+                redirectTo(res, computedUrl);
             }
             LogUtils.log(computedUrl, url);
         })

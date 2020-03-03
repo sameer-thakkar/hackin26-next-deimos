@@ -106,7 +106,7 @@ CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath, res}
             currentBaseUrl !== encodeURI(correctBaseUrl) ||
             correctQuery !== currentQuery
         ) {
-            return redirectTo(res, correctUrl);
+            redirectTo(res, correctUrl);
         }
     }
 

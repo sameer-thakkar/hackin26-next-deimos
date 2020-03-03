@@ -86,7 +86,7 @@ ProductPageElements.getInitialProps = async ({store, query, req, pathname, asPat
                 const computedUrl = `${UrlUtils.getBookingLandingStageUrl(
                     sanitizedUrl,
                 )}${location.search}`;
-                return redirectTo(res, computedUrl);
+                redirectTo(res, computedUrl);
             }
             const langParam = lang ? `/${lang.toLowerCase()}` : '';
             const computedUrl = `${langParam}${sanitizedUrl}${location.search}`;
@@ -94,7 +94,7 @@ ProductPageElements.getInitialProps = async ({store, query, req, pathname, asPat
                 return Promise.resolve();
             }
             if (computedUrl !== url) {
-                return redirectTo(res, computedUrl);
+                redirectTo(res, computedUrl);
             }
         })
         .catch(err => {

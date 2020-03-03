@@ -46,7 +46,7 @@ CityPage.getInitialProps = async ({store, query, req, res}) => {
         const host = StateUtils.getHost(store.getState());
         const redirectUrl = getWhitelistedCategoryUrl({ host });
         if (redirectUrl) {
-            return redirectTo(res, redirectUrl);
+            redirectTo(res, redirectUrl);
         }
         const citiesMap = StateUtils.getCitiesMap(store.getState());
         const cityCode = UrlUtils.getApiString(query.city);

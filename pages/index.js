@@ -40,24 +40,22 @@ HomePage.getInitialProps = async ({store, query, req, res, pathname, asPath}) =>
     const isBot = StateUtils.isBot(state);
     const host = StateUtils.getHost(state);
     const redirectUrl = getWhitelistedCategoryUrl({host});
-    const location = UrlUtils.getLocationObjectFromRouter(query, pathname, asPath);
-
     /* PrePush Server Functions */
     if (redirectUrl) {
-        return redirectTo(res, redirectUrl);
+        redirectTo(res, redirectUrl);
     }
     const userLandingUrl = StateUtils.getUserLandingUrl(state);
     if (userLandingUrl) {
-        return redirectTo(res, userLandingUrl);
+        redirectTo(res, userLandingUrl);
     }
     const cityCode = StateUtils.getCurrentCityCode(state);
+    const location = UrlUtils.getLocationObjectFromRouter(query, pathname, asPath);
     if (cityCode && !isBot) {
-        return redirectTo(
+         return redirectTo(
             res,
             `/cities/${UrlUtils.getWebPathString(cityCode)}${location.search}`
         );
     }
-
     /* PreRender Server Functions */
     await store.dispatch(fetchCities());
     await store.dispatch(fetchSuperCategoriesAll({lang}));
