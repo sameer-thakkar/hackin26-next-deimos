@@ -23,7 +23,6 @@ import {
 import { redirectTo } from 'Utils/redirectUtils';
 import {renderError} from 'Server/errors';
 
-
 /* Redux Store */
 import {fetchCities} from 'Thunks/city';
 import {changePage} from 'Actions/page';
@@ -40,6 +39,7 @@ import {fetchCategoryFeed} from 'Thunks/feed';
 import {PAGE_TYPES} from 'Constants/constants';
 
 const CategoryPage = (props) => {
+    console.log("props", props);
     return (
         PlatformUtils.isDesktop() ? <CategoryPageDesktop {...props} /> : <CategoryPageMobile {...props} />
     )
@@ -48,12 +48,8 @@ const CategoryPage = (props) => {
 CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath, res}) => {
     const categoryId = query.id || query.categoryId;
     const currentUrl = req ? UrlUtils.getCurrentUrl(req) : window.location.href;
-    const location = {
-        query,
-        pathname,
-        search: asPath.indexOf('?') !== -1 ? `?${asPath.split('?')[1]}`: '',
-        asPath
-    };
+    const location = UrlUtils.getLocationObjectFromRouter(query, pathname, asPath);
+    const{href} = location;
     const params = query;
     /* PrePush Server Functions */
     if(categoryId){
@@ -66,7 +62,7 @@ CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath, res}
         )
     }
     const cityCode = CategoryUtils.getCityCode({ store, location, params });
-    const currentBaseUrl = asPath;
+    const currentBaseUrl = href;
     const currentQuery = fromJS(UrlUtils.getQueryObject(location));
     if (categoryId) {
         const category = CategoryUtils.getCategory({
@@ -108,7 +104,6 @@ CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath, res}
             redirectTo(res, correctUrl);
         }
     }
-
     await store.dispatch(fetchCities());
     await store.dispatch(
         fetchCategoriesByCityCodeWithDepth({
@@ -149,7 +144,7 @@ CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath, res}
         if (PlatformUtils.isDesktop()) {
             Promise.all([
                 store.dispatch(changePage(PAGE_TYPES.TOUR_LIST)),
-                store.dispatch(changeCity({cityCode})),
+                // store.dispatch(changeCity({cityCode})),
                 store.dispatch(fetchCities()),
             ]).then(() =>
                 store.dispatch(
@@ -162,7 +157,7 @@ CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath, res}
             );
         } else {
             Promise.all([
-                store.dispatch(changeCity({cityCode})),
+                // store.dispatch(changeCity({cityCode})),
                 store.dispatch(fetchCities()),
                 store.dispatch(
                     fetchCategoryFeed({categoryId, depth: 1, lang: params.lang}),
@@ -184,7 +179,7 @@ CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath, res}
         const queryParams = CategoryUtils.getApiQuery({store, location, params});
         if (PlatformUtils.isDesktop()) {
             await store.dispatch(changePage(PAGE_TYPES.TOUR_LIST));
-            await store.dispatch(changeCity({cityCode: currentCityCode}));
+            // await store.dispatch(changeCity({cityCode: currentCityCode}));
             await store.dispatch(
                 fetchCategoriesByCityCodeWithDepth({
                     cityCode: currentCityCode,
@@ -222,7 +217,7 @@ CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath, res}
             }
             await store.dispatch(fetchCities());
             await store.dispatch(changePage(PAGE_TYPES.TOUR_LIST));
-            await store.dispatch(changeCity({cityCode}));
+            // await store.dispatch(changeCity({cityCode}));
         }
     }
     return {

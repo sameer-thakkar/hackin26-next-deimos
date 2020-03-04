@@ -185,9 +185,9 @@ class AppElements extends App {
                     key='google-translate'
                     cookies={cookies}
                 >
-                    <Conditional if={!pageLoaded}>
-                        <PageLoader />
-                    </Conditional>
+                    {/*<Conditional if={!pageLoaded}>*/}
+                    {/*    <PageLoader />*/}
+                    {/*</Conditional>*/}
                     <Notifications key='notifications'/>
                     <CommonHeader/>
                     <Conditional if={!isHelpPage}>
@@ -245,6 +245,7 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
                     'USD',
             })
         );
+
         if (cookies[COOKIE.CURRENT_CITY_CODE]) {
             store.dispatch(
                 changeCity({
@@ -269,14 +270,12 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
                 host
             }),
         );
-
     }
 
     const cityCode =
         UrlUtils.getApiString(query.city || '') ||
         StateUtils.getCurrentCityCode(store.getState()) ||
         '';
-
     if (cityCode) {
         await store.dispatch(
             fetchCategoriesByCityCodeWithDepth({
