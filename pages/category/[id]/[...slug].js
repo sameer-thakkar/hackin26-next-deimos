@@ -39,7 +39,6 @@ import {fetchCategoryFeed} from 'Thunks/feed';
 import {PAGE_TYPES} from 'Constants/constants';
 
 const CategoryPage = (props) => {
-    console.log("props", props);
     return (
         PlatformUtils.isDesktop() ? <CategoryPageDesktop {...props} /> : <CategoryPageMobile {...props} />
     )

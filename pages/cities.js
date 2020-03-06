@@ -17,13 +17,13 @@ import {fetchCities} from 'Thunks/city';
 
 const CitiesPage = (props) => {
     return (
-        PlatformUtils.isDesktop() ? <CitiesPageDesktop /> : <CitiesPageMobile {...props} />
+        PlatformUtils.isDesktop() ? <CitiesPageDesktop  {...props} /> : <CitiesPageMobile {...props} />
     )
 };
 
-CitiesPage.getInitialProps = async ({store, req, res}) => {
+CitiesPage.getInitialProps = async ({store, req, res, query}) => {
+    const params = query;
     if( !PlatformUtils.isDesktop()) {
-
         /* PrePush Server Functions */
         const host = StateUtils.getHost(store.getState());
         const redirectUrl = getWhitelistedCategoryUrl({ host });
@@ -41,6 +41,7 @@ CitiesPage.getInitialProps = async ({store, req, res}) => {
         /* eslint-enable max-len */
         const getCanonicalUrl = () => `${UrlUtils.getBaseUrl()}`;
         return {
+            params,
             helmetFunctions: {
                 title: getTitle(),
                 canonicalUrl: getCanonicalUrl(),
