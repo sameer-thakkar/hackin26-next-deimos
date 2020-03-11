@@ -85,6 +85,8 @@ class AppElements extends App {
     }
 
     componentDidUpdate() {
+        Router.events.on('routeChangeStart', () => this.setState({ pageLoaded: false }));
+        Router.events.on('routeChangeComplete', () => this.setState({ pageLoaded: true }));
         this.setCustomDimension();
     }
 
@@ -185,9 +187,9 @@ class AppElements extends App {
                     key='google-translate'
                     cookies={cookies}
                 >
-                    {/*<Conditional if={!pageLoaded}>*/}
-                    {/*    <PageLoader />*/}
-                    {/*</Conditional>*/}
+                    <Conditional if={!pageLoaded}>
+                        <PageLoader />
+                    </Conditional>
                     <Notifications key='notifications'/>
                     <CommonHeader/>
                     <Conditional if={!isHelpPage}>
