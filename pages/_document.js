@@ -1,27 +1,28 @@
 import Document, {Html, Head, Main, NextScript} from 'next/document';
 import {DEVICE_TYPE, APP_DEEP_LINKS} from 'Constants/constants';
-import StringUtils from 'Utils/stringUtils';
-import UrlUtils from 'Utils/urlUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import KeyUtils from 'Utils/keyUtils';
 import {getFaviconUrl} from 'Constants/logo';
 import {
     initializeAmplitude,
     initializeGTM,
-    initializeNoScriptGTM,
 } from 'Server/initializeTrackingScripts';
+import { isWhitelabel } from 'Utils/hostUtils';
+import StateUtils from '../deimos/src/utils/stateUtils';
 
 class MyDocument extends Document {
 
     static async getInitialProps(ctx) {
+        const {store} = ctx;
+        const host =  StateUtils.getHost(store.getState());
         const initialProps = await Document.getInitialProps(ctx);
-        return {...initialProps}
+        return {...initialProps, host }
     }
 
     render() {
-        const host = 'www.localhost.com'; // Fix Me
+        const {host} = this.props;
         const externalGTMKey = KeyUtils.getExternalGTMKey(host);
-        const isWhitelabelHost = false;
+        const isWhitelabelHost = isWhitelabel({ host });
         return (
             <Html>
                 <Head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# product: http://ogp.me/ns/product#">
