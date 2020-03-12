@@ -127,7 +127,7 @@ const ENV_NODE_VARS = () =>  {
 		case 'stage':
 			return NODE_VARS_STAGE;
 		case 'production':
-			return NODE_VARS_TEST;
+			return NODE_VARS_PRODUCTION;
 		default:
 			return NODE_VARS_PRODUCTION;
 

@@ -24,16 +24,16 @@ module.exports = withCSS(withImages({
         return config;
     },
     env: {
-        LOG_LEVEL: JSON.stringify(process.env.LOG_LEVEL || 'info'),
-        LOG: JSON.stringify(NODE_VARS.LOG_ENV),
-        RELEASE_VERSION: JSON.stringify(NODE_VARS.RELEASE_VERSION),
-        BASE_URL: JSON.stringify(NODE_VARS.BASE_URL),
-        API_BASE_URL: JSON.stringify(NODE_VARS.API_BASE_URL),
-        API_CDN_BASE_URL: JSON.stringify(NODE_VARS.API_CDN_BASE_URL),
-        GCLOUD_PROJECT: JSON.stringify(NODE_VARS.GCLOUD_PROJECT),
-        GOOGLE_APPLICATION_CREDENTIALS: JSON.stringify(
-            NODE_VARS.GOOGLE_APPLICATION_CREDENTIALS,
-        ),
-        API_BASE_URL_INTERNAL: JSON.stringify(NODE_VARS.API_BASE_URL_INTERNAL || ''),
+        LOG_LEVEL: process.env.LOG_LEVEL || 'info',
+        LOG: NODE_VARS.LOG_ENV,
+        RELEASE_VERSION: NODE_VARS.RELEASE_VERSION,
+        BASE_URL: NODE_VARS.BASE_URL,
+        API_BASE_URL: NODE_VARS.API_BASE_URL,
+        API_CDN_BASE_URL: NODE_VARS.API_CDN_BASE_URL,
+        GCLOUD_PROJECT: NODE_VARS.GCLOUD_PROJECT,
+        GOOGLE_APPLICATION_CREDENTIALS:
+            NODE_VARS.GOOGLE_APPLICATION_CREDENTIALS
+        ,
+        API_BASE_URL_INTERNAL: NODE_VARS.API_BASE_URL_INTERNAL || '',
     }
 }));
