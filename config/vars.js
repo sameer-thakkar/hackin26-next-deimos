@@ -31,8 +31,8 @@ const NODE_VARS_DEVELOPMENT = {
 
 const NODE_VARS_TEST = {
 	BASE_URL: process.env.BASE_URL || 'https://www.test-headout.com',
-		BASE_HOST: process.env.BASE_HOST || 'www.test-headout.com',
-		API_BASE_URL:
+	BASE_HOST: process.env.BASE_HOST || 'www.test-headout.com',
+	API_BASE_URL:
 	process.env.API_BASE_URL || 'https://www.test-headout.com',
 		API_CDN_BASE_URL:
 	process.env.API_CDN_BASE_URL || 'https://api.test-headout.com',
@@ -119,7 +119,6 @@ const NODE_VARS_PRODUCTION = {
 
 const ENV_NODE_VARS = () =>  {
 	const type = process.env.NODE_ENV;
-	console.log(type);
 	switch (type) {
 		case 'development':
 			return NODE_VARS_DEVELOPMENT;
@@ -128,7 +127,7 @@ const ENV_NODE_VARS = () =>  {
 		case 'stage':
 			return NODE_VARS_STAGE;
 		case 'production':
-			return NODE_VARS_PRODUCTION;
+			return NODE_VARS_TEST;
 		default:
 			return NODE_VARS_PRODUCTION;
 
