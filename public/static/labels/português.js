@@ -206,7 +206,7 @@ export const PT = {
 	VPVS_STARTS: 'Início: {0}',
 	VPVS_CLOSES: 'Término: {0}',
 	VPVS_CLOSES_AT: 'Fecha às: {0}',
-	VPVS_OPERATING_HOURS: 'Horário de Funcionamento: {0} - {1}',
+	VPVS_OPERATING_HOURS: 'Horário de Funcionamento:\n{0} - {1}',
 	// fromPrice.jsx
 	SAVE_PERCENT: 'Economize {0}%',
 	SAVE_UPTO_PERCENT: 'Economize até {0}%',
@@ -511,7 +511,7 @@ export const PT = {
 	// whyHeadoutStrip.jsx
 	GMHS_WHY_HEADOUT: 'Por que escolher a Headout?',
 	GWHS_TITLE_DESKTOP:
-		'Já servimos mais de 5 milhão de viajantes e estamos aqui para você',
+		'Já servimos mais de 5 milhões de viajantes e estamos aqui para ajudar',
 	GWHS_TITLE_MOBILE: 'Por que confiar na Headout?',
 	GWHS_ITEMS_DESKTOP: [
 		{
@@ -583,6 +583,50 @@ export const PT = {
 				'A ajuda está a apenas um clique de distância.' +
 				'Faça seu pedido com segurança e reserve com o melhor preço agora',
 			LINK: 'Obter Ajuda',
+		},
+		CREDITS_SECTION: {
+			EMPTY_CREDITS: {
+				TITLE: 'Total de Créditos',
+				NOTE:
+					'Você não tem créditos ainda. Reserve experiências com a Headout e receba créditos. Simples assim.',
+			},
+			TOTAL_CREDITS: {
+				TITLE: 'Total de Créditos válido até 31 de dezembro de 2021',
+				NOTE:
+					'Podem estar incluídos 25% de bônus para cancelamentos relacionados ao COVID-19.',
+			},
+			INFO: {
+				TITLE: 'Como funcionam os Créditos da Headout?',
+				DESC:
+					'Você pode usar os créditos para adquirir qualquer experiência da Headout em qualquer parte do mundo e economizar. ' +
+					'Os créditos serão automaticamente aplicados no pagamento. O que está esperando?',
+			},
+			EXPLORE: 'Explore as Cidades Mais Populares',
+			BROWSE: 'Navegue pelas Seleções da Headout',
+			REFUND: {
+				INFO: {
+					TITLE:
+						'Prefere um reembolso em seu cartão sem o bônus de 25%?',
+					DESC:
+						'Seus créditos Headout incluem um bônus de 25% além do total já pago em créditos. ' +
+						'Você pode usá-los para reservar qualquer experiência em qualquer parte do mundo, quando quiser. ' +
+						'Se preferir receber o reembolso em seu cartão, você não receberá o bônus. ' +
+						'Além disso, o reembolso levará mais de 7 dias úteis, a depender do seu cartão ou banco.',
+					BUTTON: 'Reembolso para o cartão',
+				},
+				PROMPT: {
+					TITLE: 'Tem certeza?',
+					CONFIRM_BUTTON: 'Sim',
+					CANCEL_BUTTON: 'Cancelar',
+					DUPLICATE_ERROR: 'Iniciamos o reembolso para o seu cartão',
+				},
+				CONFIRMED: {
+					TITLE: 'Reembolso para o cartão confirmado',
+					DESC:
+						'Iniciamos o reembolso para o seu cartão. O reembolso levará de 4 a 7 dias úteis, a depender do seu cartão e banco.',
+					BUTTON: 'Reembolso Confirmado',
+				},
+			},
 		},
 	},
 	//wishListModal.jsx
@@ -702,7 +746,7 @@ export const PT = {
 	CMN_FROM: 'de',
 	CMN_NOW: 'Agora',
 	CMN_NOTE: 'NOTA:',
-	CMN_PROCESSING: 'Processando...',
+	CMN_PROCESSING: 'Processando',
 	CMN_NEXT: 'PRÓXIMO',
 	CMN_SELECT: 'SELECIONE',
 	CMN_BOOK: 'RESERVAR',
@@ -960,5 +1004,24 @@ export const PT = {
 			TOOLTIP_TEXT:
 				'As taxas incluem cobranças de processamento de pagamentos e custos relativos aos fornecedores. Além de permitir que tenhamos um serviço de suporte disponível 24h e a oferecer um mercado global seguro',
 		},
+	},
+	// COVID-19 SANITARY ALERT
+	SANITARY_ALERT: {
+		TITLE: 'Sua segurança é nossa prioridade',
+		DESCRIPTION:
+			'Estamos tomando medidas significativas para melhorar a higienização do local, utilizando desinfectantes e a limpeza constante de superfícies. Há também um controle das multidões para evitar aglomerações de pessoas.',
+		READ_MORE: 'Saiba mais',
+	},
+	EMERGENCY_BANNER: {
+		MAIN_HEADING: 'Atualização sobre o COVID-19',
+		SUB_HEADING:
+			'Você é nossa prioridade. Consulte nossa página de ajuda para encontrar informações atualizadas sobre nossa política de cancelamento flexível.',
+		READ_MORE: 'Saiba mais',
+	},
+	FREE_CANCELLATION_BANNER: {
+		CANCELLATION_BEFORE_X_HOURS:
+			'Free cancellation up to {0} hours before the start of your experience',
+		CANCELLATION_ANYTIME:
+			'Free cancellation anytime before the start of your experience',
 	},
 };

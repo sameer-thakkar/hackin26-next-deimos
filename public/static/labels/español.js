@@ -235,7 +235,7 @@ export const ES = {
 	VPVS_STARTS: 'Empieza: {0}',
 	VPVS_CLOSES: 'Cierra: {0}',
 	VPVS_CLOSES_AT: 'Cierra en: {0}',
-	VPVS_OPERATING_HOURS: 'Horarios de funcionamiento: {0} - {1}',
+	VPVS_OPERATING_HOURS: 'Horarios de funcionamiento:\n{0} - {1}',
 
 	// fromPrice.jsx
 	SAVE_PERCENT: 'Ahorra {0}%',
@@ -609,7 +609,7 @@ export const ES = {
 	],
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: 'Más de 1 millón de Clientes',
+			title: 'Más de 5 millón de Clientes',
 			description: 'Clientes satisfechos con más de 10,000 experiencias',
 		},
 		{
@@ -656,6 +656,53 @@ export const ES = {
 				'Help is just a click away. ' +
 				'You can also get your questions answered by using our help section.',
 			LINK: 'Get Help',
+		},
+		CREDITS_SECTION: {
+			EMPTY_CREDITS: {
+				TITLE: 'Total de Créditos',
+				NOTE:
+					'No tienes ningún crédito. Empieza a comprar experiencias en Headout y consigue créditos. Así de simple.',
+			},
+			TOTAL_CREDITS: {
+				TITLE:
+					'El total de Créditos es válido hasta el 31 de diciembre de 2021',
+				NOTE:
+					'Puede incluir una bonificación del 25% adicional por la cancelación relacionada con COVID-19.',
+			},
+			INFO: {
+				TITLE: '¿Cómo funcionan los créditos de Headout?',
+				DESC:
+					'Puedes usar estos créditos para comprar cualquier experiencia en Headout, en cualquier parte del mundo y ahorrar dinero. ' +
+					'Se aplicarán automáticamente en el último paso de tu reserva. Así de fácil, ¿qué estás esperando?',
+			},
+			EXPLORE: 'Explora los Mejores Destinos',
+			BROWSE: 'Explora la Mejor Selección de Headout',
+			REFUND: {
+				INFO: {
+					TITLE:
+						'¿Prefieres un reembolso a tu tarjeta sin la bonificación adicional del 25%?',
+					DESC:
+						'Tus Créditos de Headout incluyen una bonificación del 25% adicional al monto total de tu reembolso. ' +
+						'Puedes usar estos créditos para cualquier experiencia en cualquier lugar del mundo, cuando quieras. ' +
+						'Si decides irte por la opción de reembolso a tu tarjeta, perderás esta bonificación. ' +
+						'Además, el reembolso tardará más de 7 días hábiles, dependiendo de tu tarjeta o banco emisor.',
+					BUTTON: 'Reembolsar a la Tarjeta',
+				},
+				PROMPT: {
+					TITLE: '¿Está seguro?',
+					CONFIRM_BUTTON: 'Sí',
+					CANCEL_BUTTON: 'Cancelar',
+					DUPLICATE_ERROR:
+						'Hemos iniciado el proceso de reembolso a tu tarjeta',
+				},
+				CONFIRMED: {
+					TITLE: 'Reembolso a la tarjeta confirmado',
+					DESC:
+						'Hemos iniciado el proceso de reembolso a tu tarjeta. ' +
+						'Esto tomará de 4 a 7 días hábiles dependiendo del proceso de tu tarjeta y del banco emisor.',
+					BUTTON: 'Reembolso confirmado',
+				},
+			},
 		},
 	},
 	//wishListModal.jsx
@@ -766,7 +813,7 @@ export const ES = {
 	CMN_FROM: 'Desde',
 	CMN_NOW: 'Ahora',
 	CMN_NOTE: 'Tener en cuenta:',
-	CMN_PROCESSING: 'Tu pedido se está procesando...',
+	CMN_PROCESSING: 'Tu pedido se está procesando',
 	CMN_NEXT: 'Continuar',
 	CMN_SELECT: 'Seleccionar',
 	CMN_BOOK: 'Reservar Ahora',
@@ -1037,5 +1084,24 @@ export const ES = {
 			TOOLTIP_TEXT:
 				'Esta tarifa incluye cargos por procesamiento de pago y gastos de envío. Esto nos ayuda a ofrecer un servicio de atención al cliente 24/7 y gestionar una plataforma segura y global.',
 		},
+	},
+	// COVID-19 SANITARY ALERT
+	SANITARY_ALERT: {
+		TITLE: 'Tu seguridad es nuestra prioridad',
+		DESCRIPTION:
+			'Hemos tomado las medidas necesarias para aumentar el nivel de limpieza, utilizando frecuentemente productos desinfectantes para una limpieza exhaustiva de las superficies. Asimismo, se están controlando las multitudes para prevenir aglomeraciones.',
+		READ_MORE: 'Leer Más',
+	},
+	EMERGENCY_BANNER: {
+		MAIN_HEADING: 'Información actualizada sobre COVID-19',
+		SUB_HEADING:
+			'Tú eres nuestra prioridad. Por favor, consulta nuestra página de ayuda para encontrar las últimas actualizaciones en nuestras políticas de cancelación flexibles. ',
+		READ_MORE: 'Leer Más',
+	},
+	FREE_CANCELLATION_BANNER: {
+		CANCELLATION_BEFORE_X_HOURS:
+			'Free cancellation up to {0} hours before the start of your experience',
+		CANCELLATION_ANYTIME:
+			'Free cancellation anytime before the start of your experience',
 	},
 };

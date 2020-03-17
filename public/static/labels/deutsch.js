@@ -228,7 +228,7 @@ export const DE = {
 	VPVS_STARTS: 'Startet: {0}',
 	VPVS_CLOSES: 'Endet: {0}',
 	VPVS_CLOSES_AT: 'Endet um: {0}',
-	VPVS_OPERATING_HOURS: 'Betriebsstunden: {0} - {1}',
+	VPVS_OPERATING_HOURS: 'Betriebsstunden:\n{0} - {1}',
 
 	// fromPrice.jsx
 	SAVE_PERCENT: 'Spare {0}%',
@@ -586,7 +586,7 @@ export const DE = {
 	],
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: 'Über 1 Million Kunden',
+			title: 'Über 5 Million Kunden',
 			description: 'Zufriedene Kunden bei mehr als 10.000 Erfahrungen',
 		},
 		{
@@ -633,6 +633,52 @@ export const DE = {
 				'Hilfe ist nur einen Klick entfernt. ' +
 				'Sie können auch Antworten auf Ihre Fragen auf unserer Hilfe-Seite finden.',
 			LINK: 'Hilfe erhalten',
+		},
+		CREDITS_SECTION: {
+			EMPTY_CREDITS: {
+				TITLE: 'Credits Insgesamt',
+				NOTE:
+					'Sie haben keine Credits. Buchen Sie Erlebnisse mit Headout und Sie erhalten Credits – ganz einfach.',
+			},
+			TOTAL_CREDITS: {
+				TITLE: 'Credits insgesamt, gültig bis zum 31.12.2021.',
+				NOTE:
+					'Enthält ggf. einen Bonus von 25 % für eine Stornierung aufgrund von Covid-19.',
+			},
+			INFO: {
+				TITLE: 'Wie funktionieren Credits von Headout?',
+				DESC:
+					'Mit Credits können Sie bei Headout jedes Erlebnis auf der ganzen Welt kaufen und Geld sparen. ' +
+					'Credits werden bei der Buchung automatisch angewendet. Also – worauf warten Sie noch?',
+			},
+			EXPLORE: 'Die besten Städte entdecken',
+			BROWSE: 'Headout Tipps ansehen',
+			REFUND: {
+				INFO: {
+					TITLE:
+						'Möchten Sie lieber eine Rückerstattung auf Ihre Karte ohne den Bonus von 25 % erhalten?',
+					DESC:
+						'Ihre Headout Credits enthalten zusätzlich zur Rückerstattung einen Bonus von 25 %. ' +
+						'Sie können diese Credits für jedes Erlebnis auf der ganzen Welt verwenden, wann immer Sie möchten. ' +
+						'Wenn Sie sich für eine Rückerstattung auf Ihre Karte entscheiden, verlieren Sie den Bonus. ' +
+						'Des Weiteren dauert die Rückerstattung je nach Karte oder Bank mehr als 7 Werktage.',
+					BUTTON: 'Kartenrückerstattung',
+				},
+				PROMPT: {
+					TITLE: 'Sind Sie sicher?',
+					CONFIRM_BUTTON: 'Ja',
+					CANCEL_BUTTON: 'Abbrechen',
+					DUPLICATE_ERROR:
+						'Wir haben eine Rückerstattung auf Ihre Karte veranlasst.',
+				},
+				CONFIRMED: {
+					TITLE: 'Kartenrückerstattung bestätigt',
+					DESC:
+						'Wir haben eine Rückerstattung auf Ihre Karte veranlasst. ' +
+						'Diese erfolgt je nach Kartenabwicklung und Bankunternehmen innerhalb von 4 bis 7 Werktagen.',
+					BUTTON: 'Rückerstattung bestätigt',
+				},
+			},
 		},
 	},
 	//wishListModal.jsx
@@ -761,7 +807,7 @@ export const DE = {
 	CMN_FROM: 'von',
 	CMN_NOW: 'JETZT',
 	CMN_NOTE: 'HINWEIS:',
-	CMN_PROCESSING: 'Wird bearbeitet...',
+	CMN_PROCESSING: 'Wird bearbeitet',
 	CMN_NEXT: 'Nächster Schritt',
 	CMN_BOOK: 'Buchen',
 	CMN_SELECT: 'Wählen',
@@ -1038,5 +1084,24 @@ export const DE = {
 			TOOLTIP_TEXT:
 				'Die Gebühren beinhalten die Kosten für die Zahlungsabwicklung und die Lieferung. Dadurch können wir einen 24-stündigen Concierge-Support anbieten und einen sicheren, globalen Marktplatz betreiben.',
 		},
+	},
+	// COVID-19 SANITARY ALERT
+	SANITARY_ALERT: {
+		TITLE: 'Ihr Wohlergehen ist unsere Priorität',
+		DESCRIPTION:
+			'Wir haben wichtige Schritte unternommen, um die Sauberkeit durch Desinfektionsmittel mit umfassender und häufiger Oberflächenreinigung zu verbessern. Außerdem wird die Besucherzahl kontrolliert, um einen zu hohen Andrang zu vermeiden.',
+		READ_MORE: 'Weiterlesen',
+	},
+	EMERGENCY_BANNER: {
+		MAIN_HEADING: 'Update Covid-19',
+		SUB_HEADING:
+			'Ihr Wohlergehen ist unsere Priorität. Weitere Informationen zu unseren flexiblen Stornierungsbedingungen finden Sie auf der Seite „Hilfe & FAQs“.',
+		READ_MORE: 'Weiterlesen',
+	},
+	FREE_CANCELLATION_BANNER: {
+		CANCELLATION_BEFORE_X_HOURS:
+			'Free cancellation up to {0} hours before the start of your experience',
+		CANCELLATION_ANYTIME:
+			'Free cancellation anytime before the start of your experience',
 	},
 };

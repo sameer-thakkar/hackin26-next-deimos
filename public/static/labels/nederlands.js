@@ -227,7 +227,7 @@ export const NL = {
 	VPVS_STARTS: 'Begint: {0}',
 	VPVS_CLOSES: 'Sluit: {0}',
 	VPVS_CLOSES_AT: 'Sluit om: {0}',
-	VPVS_OPERATING_HOURS: 'Openingstijden: {0} - {1}',
+	VPVS_OPERATING_HOURS: 'Openingstijden:\n{0} - {1}',
 
 	// fromPrice.jsx
 	SAVE_PERCENT: 'Bespaar {0}%',
@@ -575,7 +575,7 @@ export const NL = {
 	],
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: '1 million +',
+			title: '5 million +',
 			description: 'Tevreden klanten voor meer dan 10.000+ ervaringen',
 		},
 		{
@@ -622,6 +622,51 @@ export const NL = {
 				'Krijg snel en moeiteloos hulp. ' +
 				'Je kan je vragen ook beantwoorden door gebruik te maken van onze hulp pagina.',
 			LINK: 'Krijg hulp',
+		},
+		CREDITS_SECTION: {
+			EMPTY_CREDITS: {
+				TITLE: 'Totaal tegoed',
+				NOTE:
+					'Je hebt nul credits. Koop ervaringen op Headout en ontvang credits. Dat is simpel.',
+			},
+			TOTAL_CREDITS: {
+				TITLE: 'Totaal tegoed geldig tot 31 december 2021',
+				NOTE:
+					'Kan een bonus van 25% bevatten voor annulering door COVID-19',
+			},
+			INFO: {
+				TITLE: 'Hoe werken Headout-credits?',
+				DESC:
+					'Je kunt deze credits gebruiken om elke ervaring op Headout overal ter wereld te kopen en geld te besparen.' +
+					'Ze worden automatisch toegepast bij het uitchecken. Dus waar wacht je op?',
+			},
+			EXPLORE: 'Verken Top Cities',
+			BROWSE: 'Blader door Headout Picks',
+			REFUND: {
+				INFO: {
+					TITLE:
+						'Liever een terugbetaling op je kaart zonder de 25% bonus?',
+					DESC:
+						'Uw Headout-tegoed is inclusief een bonus van 25% bovenop uw terugbetaling.' +
+						'Je kunt deze credits gebruiken voor elke ervaring overal ter wereld wanneer je maar wilt. ' +
+						'Als je ervoor kiest om de terugbetaling op je kaart te zetten, verlies je deze bonus. ' +
+						'Bovendien duurt de terugbetaling 7+ werkdagen, afhankelijk van uw kaart of bank.',
+					BUTTON: 'Terugbetaling naar kaart',
+				},
+				PROMPT: {
+					TITLE: 'Weet je het zeker?',
+					CONFIRM_BUTTON: 'Ja',
+					CANCEL_BUTTON: 'annuleren',
+					DUPLICATE_ERROR:
+						'We hebben al een terugbetaling op uw kaart uitgevoerd',
+				},
+				CONFIRMED: {
+					TITLE: 'Terugbetaling naar kaart bevestigd',
+					DESC:
+						'We hebben een terugbetaling op uw kaart uitgevoerd. Dit duurt 4-7 werkdagen, afhankelijk van uw kaartproces en uw bank.',
+					BUTTON: 'Terugbetaling bevestigd',
+				},
+			},
 		},
 	},
 	//wishListModal.jsx
@@ -749,7 +794,7 @@ export const NL = {
 	CMN_FROM: 'van',
 	CMN_NOW: 'Nu',
 	CMN_NOTE: 'LET OP:',
-	CMN_PROCESSING: 'In Verwerking...',
+	CMN_PROCESSING: 'In Verwerking',
 	CMN_NEXT: 'VOLGENDE',
 	CMN_SELECT: 'KIES',
 	CMN_BOOK: 'BOEK',
@@ -1006,5 +1051,26 @@ export const NL = {
 			TOOLTIP_TEXT:
 				'De kosten zijn inclusief verwerkingskosten en aan levering gerelateerde kosten. Het helpt ons 24/7 conciërgeondersteuning te bieden en een veilige, wereldwijde markt te runnen.',
 		},
+	},
+
+	// COVID-19 SANITARY ALERT
+	SANITARY_ALERT: {
+		TITLE: 'Uw veiligheid is onze prioriteit',
+		DESCRIPTION:
+			'We hebben aanzienlijke stappen ondernomen om de netheid te verbeteren met behulp van desinfectiemiddelen met uitgebreide en frequente oppervlaktereiniging. Menigten worden ook gecontroleerd om congestie te voorkomen.',
+		READ_MORE: 'Lees verder',
+	},
+
+	EMERGENCY_BANNER: {
+		MAIN_HEADING: 'Update over COVID-19',
+		SUB_HEADING:
+			'Jij bent onze prioriteit. Kijk op onze helppagina voor de laatste updates over ons flexibele annuleringsbeleid.',
+		READ_MORE: 'Lees verder',
+	},
+	FREE_CANCELLATION_BANNER: {
+		CANCELLATION_BEFORE_X_HOURS:
+			'Free cancellation up to {0} hours before the start of your experience',
+		CANCELLATION_ANYTIME:
+			'Free cancellation anytime before the start of your experience',
 	},
 };

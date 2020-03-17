@@ -210,12 +210,12 @@ export const ZH = {
 
 	// variantUtils.js
 	VPVD_FIXED: '可使用时段： {0}',
-	VPVD_FIX_FLEXI: '可使用时段：灵活时段',
-	VPVD_FLEXI_FLEXI: '可使用时段：任您畅想',
+	VPVD_FIX_FLEXI: '可使用时段： 灵活时段',
+	VPVD_FLEXI_FLEXI: '可使用时段： 任您畅想',
 	VPVS_STARTS: '开始： {0}',
-	VPVS_CLOSES: '结束：{0}',
+	VPVS_CLOSES: '结束： {0}',
 	VPVS_CLOSES_AT: '关闭时间： {0}',
-	VPVS_OPERATING_HOURS: '运营时间： {0} - {1}',
+	VPVS_OPERATING_HOURS: '运营时间：\n{0} - {1}',
 
 	// fromPrice.jsx
 	SAVE_PERCENT: '节省{0}%',
@@ -507,7 +507,7 @@ export const ZH = {
 		},
 	],
 	GWHS_ITEMS_MOBILE: [
-		{ title: '超过一百万', description: '满意的用户和超过一万款的体验' },
+		{ title: '超过五百万', description: '满意的用户和超过一万款的体验' },
 		{ title: '', description: '超过五千条认证评价和高达90%的评分' },
 		{ title: '媒体评论', description: '被最佳媒体报道及推荐' },
 	],
@@ -542,9 +542,51 @@ export const ZH = {
 		},
 		HELP_SECTION: {
 			DESC:
-				'Help is just a click away. ' +
-				'You can also get your questions answered by using our help section.',
-			LINK: 'Get Help',
+				'只需单击即可获得帮助。' +
+				'您也可以使用我们的帮助部分来回答您的问题。',
+			LINK: '得到帮助',
+		},
+		CREDITS_SECTION: {
+			EMPTY_CREDITS: {
+				TITLE: '总学分',
+				NOTE:
+					'您的积分为零。开始在Headout上购买体验并获得积分。这么简单。',
+			},
+			TOTAL_CREDITS: {
+				TITLE: '有效期至2021年12月31日的总积分',
+				NOTE: '可能包括25％的COVID-19相关取消奖金',
+			},
+			INFO: {
+				TITLE: '停学积分如何工作？',
+				DESC:
+					'您可以使用这些积分在世界上任何地方购买Headout上的任何体验并节省资金。' +
+					'它们将在结帐时自动应用。你还在等什么？',
+			},
+			EXPLORE: '探索热门城市',
+			BROWSE: '浏览宣传精选',
+			REFUND: {
+				INFO: {
+					TITLE: '是否希望在无25％奖金的情况下退款至您的卡？',
+					DESC:
+						'您的Headout抵免额中包括25％的退款红利。' +
+						'您可以随时将这些积分用于世界上任何地方的任何体验。' +
+						'如果您选择将退款退还到您的卡中，则会失去这笔奖金。' +
+						'此外，退款将需要7个工作日以上，具体取决于您的卡或银行。',
+					BUTTON: '退款至卡',
+				},
+				PROMPT: {
+					TITLE: '你确定吗？',
+					CONFIRM_BUTTON: '是',
+					CANCEL_BUTTON: '取消',
+					DUPLICATE_ERROR: '我们已经开始退款给您的卡',
+				},
+				CONFIRMED: {
+					TITLE: '退款至已确认的卡',
+					DESC:
+						'我们已开始退款给您的卡。这将需要4-7个工作日，具体取决于您的卡处理程序和银行。',
+					BUTTON: '退款已确认',
+				},
+			},
 		},
 	},
 	//wishListModal.jsx
@@ -663,7 +705,7 @@ export const ZH = {
 	CMN_FROM: '从',
 	CMN_NOW: '现在',
 	CMN_NOTE: '提示：',
-	CMN_PROCESSING: '处理中...',
+	CMN_PROCESSING: '处理中',
 	CMN_NEXT: '下一个',
 	CMN_SELECT: '选择',
 	CMN_BOOK: '预定',
@@ -912,5 +954,24 @@ export const ZH = {
 			TOOLTIP_TEXT:
 				'费用包括付款处理费和与供应有关的费用。它可以帮助我们提供24/7礼宾服务，并运营一个安全的全球市场。',
 		},
+	},
+	// COVID-19 SANITARY ALERT
+	SANITARY_ALERT: {
+		TITLE: '您的安全是我们的首要任务',
+		DESCRIPTION:
+			'我们已采取重要步骤，通过使用消毒剂进行全面且频繁的表面清洁，以提高清洁度。人群也受到控制，以防止交通拥堵。',
+		READ_MORE: '阅读更多',
+	},
+	EMERGENCY_BANNER: {
+		MAIN_HEADING: '更新COVID-19',
+		SUB_HEADING:
+			'您是我们的首要任务。请查看我们的帮助页面以找到有关我们灵活取消政策的最新更新。',
+		READ_MORE: '阅读更多',
+	},
+	FREE_CANCELLATION_BANNER: {
+		CANCELLATION_BEFORE_X_HOURS:
+			'Free cancellation up to {0} hours before the start of your experience',
+		CANCELLATION_ANYTIME:
+			'Free cancellation anytime before the start of your experience',
 	},
 };

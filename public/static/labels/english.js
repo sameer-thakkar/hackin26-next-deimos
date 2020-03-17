@@ -223,7 +223,7 @@ export const EN = {
 	VPVS_STARTS: 'Starts: {0}',
 	VPVS_CLOSES: 'Closes: {0}',
 	VPVS_CLOSES_AT: 'Closes at: {0}',
-	VPVS_OPERATING_HOURS: 'Operating hours: {0} - {1}',
+	VPVS_OPERATING_HOURS: 'Operating hours:\n{0} - {1}',
 
 	// fromPrice.jsx
 	SAVE_PERCENT: 'Save {0}%',
@@ -576,7 +576,7 @@ export const EN = {
 	],
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: '1 million +',
+			title: '5 million +',
 			description: 'Happy customers across 10,000+ experiences',
 		},
 		{
@@ -622,6 +622,50 @@ export const EN = {
 				'Help is just a click away. ' +
 				'You can also get your questions answered by using our help section.',
 			LINK: 'Get Help',
+		},
+		CREDITS_SECTION: {
+			EMPTY_CREDITS: {
+				TITLE: 'Total Credits',
+				NOTE:
+					'You have zero credits. Start buying experiences on Headout and get credits. That simple.',
+			},
+			TOTAL_CREDITS: {
+				TITLE: 'Total Credits valid until 31st Dec, 2021',
+				NOTE: 'May include 25% bonus for COVID-19 related cancellation',
+			},
+			INFO: {
+				TITLE: 'How do Headout Credits work?',
+				DESC:
+					'You can use these credits to buy any experience on Headout anywhere in the world and save money. ' +
+					"They'll be automatically applied on check out. So what are you waiting for?",
+			},
+			EXPLORE: 'Explore Top Cities',
+			BROWSE: 'Browse Headout Picks',
+			REFUND: {
+				INFO: {
+					TITLE:
+						'Prefer a refund to your card without the 25% bonus?',
+					DESC:
+						'Your Headout credits include a 25% bonus on top of your refund. ' +
+						'You can use these credits for any experience anywhere in the world whenever you want. ' +
+						"If you choose to take the refund to your card, you'll lose this bonus. " +
+						'Additionally, the refund will take 7+ business days depending on your card or bank.',
+					BUTTON: 'Refund to Card',
+				},
+				PROMPT: {
+					TITLE: 'Are you sure?',
+					CONFIRM_BUTTON: 'Yes',
+					CANCEL_BUTTON: 'Cancel',
+					DUPLICATE_ERROR:
+						'We have already initiated a refund to your card',
+				},
+				CONFIRMED: {
+					TITLE: 'Refund to Card Confirmed',
+					DESC:
+						"We've initiated a refund to your card. This will take 4-7 business days depending on your card process and your bank.",
+					BUTTON: 'Refund Confirmed',
+				},
+			},
 		},
 	},
 	//wishListModal.jsx
@@ -750,7 +794,7 @@ export const EN = {
 	CMN_FROM: 'from',
 	CMN_NOW: 'Now',
 	CMN_NOTE: 'NOTE:',
-	CMN_PROCESSING: 'Processing...',
+	CMN_PROCESSING: 'Processing',
 	CMN_NEXT: 'NEXT',
 	CMN_SELECT: 'SELECT',
 	CMN_SOLD_OUT: 'SOLD OUT',
@@ -814,7 +858,7 @@ export const EN = {
 	// User Profile Page
 	UPP_TABS: {
 		RESERVATIONS: 'My Reservations',
-		CREDITS: 'Earn Credits',
+		CREDITS: 'Credits',
 		SIGN_OUT: 'Sign out',
 		UPCOMING_RESERVATIONS: 'Upcoming Reservations',
 		PREV_RESERVATIONS: 'Previous Reservations',
@@ -1027,5 +1071,24 @@ export const EN = {
 			TOOLTIP_TEXT:
 				'The fees includes payment processing charges and supply related costs. It helps us offer 24/7 concierge support and run a safe, global marketplace.',
 		},
+	},
+	// COVID-19 SANITARY ALERT
+	SANITARY_ALERT: {
+		TITLE: 'Your safety is our priority',
+		DESCRIPTION:
+			'We have taken significant steps to improve cleanliness using disinfectants with comprehensive and frequent surface cleaning. Crowds are also being controlled to prevent congestion.',
+		READ_MORE: 'Read More',
+	},
+	EMERGENCY_BANNER: {
+		MAIN_HEADING: 'Update on COVID-19',
+		SUB_HEADING:
+			'You are our priority. Please check our help page to find the latest updates on our flexible cancellation policies.',
+		READ_MORE: 'Read More',
+	},
+	FREE_CANCELLATION_BANNER: {
+		CANCELLATION_BEFORE_X_HOURS:
+			'Free cancellation up to {0} hours before the start of your experience',
+		CANCELLATION_ANYTIME:
+			'Free cancellation anytime before the start of your experience',
 	},
 };
