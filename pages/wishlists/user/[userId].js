@@ -6,7 +6,7 @@ import UserWishList from 'Containers/desktop/userWishlistPage';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
-import UrlUtils from 'Utils/urlUtils';
+import {getCurrentUrl} from 'Utils/urlUtils';
 
 /* Redux Store/Thunks */
 import {fetchCities} from 'Thunks/city';
@@ -24,7 +24,7 @@ const UserWishListPage = (props) => {
 
 UserWishListPage.getInitialProps = async ({store, req, query}) => {
     const {userId} = query;
-    const currentUrl = req ? UrlUtils.getCurrentUrl(req) : window.location.href;
+    const currentUrl = req ? getCurrentUrl(req) : window.location.href;
     const getTitle = () => 'Wishlists';
     const getCanonicalUrl = ({ params }) => `/wishlists/user/${params.userId}`;
     const isNoIndex = () => true;

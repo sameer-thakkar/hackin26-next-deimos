@@ -10,7 +10,7 @@ import CategoryPageMobile from 'Containers/mobile/tourListPage';
 import PlatformUtils from 'Utils/platformUtils';
 import CategoryUtils from 'Utils/categoryUtils';
 import StateUtils from 'Utils/stateUtils';
-import UrlUtils from 'Utils/urlUtils';
+import {getLocationObjectFromRouter, getCurrentUrl , getLocationObjectFromRouter, getQueryObject, getStringifiedQueryFromObject } from 'Utils/urlUtils';
 import { isNoIndex as isNoIndexSuperCategory } from 'Utils/superCategoryPage';
 import {
     getAmpUrl,
@@ -46,8 +46,8 @@ const CategoryPage = (props) => {
 
 CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath, res}) => {
     const categoryId = query.id || query.categoryId;
-    const currentUrl = req ? UrlUtils.getCurrentUrl(req) : window.location.href;
-    const location = UrlUtils.getLocationObjectFromRouter(query, pathname, asPath);
+    const currentUrl = req ? getCurrentUrl(req) : window.location.href;
+    const location = getLocationObjectFromRouter(query, pathname, asPath);
     const{href} = location;
     const params = query;
     /* PrePush Server Functions */
@@ -62,7 +62,7 @@ CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath, res}
     }
     const cityCode = CategoryUtils.getCityCode({ store, location, params });
     const currentBaseUrl = href;
-    const currentQuery = fromJS(UrlUtils.getQueryObject(location));
+    const currentQuery = fromJS(getQueryObject(location));
     if (categoryId) {
         const category = CategoryUtils.getCategory({
             store,
@@ -85,7 +85,7 @@ CategoryPage.getInitialProps = async ({store, query, pathname, req, asPath, res}
                     .delete('categoryId')
                     .set('tags', filteredTags)
                 : currentQuery.delete('categoryId').delete('tags');
-        const correctQueryString = UrlUtils.getStringifiedQueryFromObject(
+        const correctQueryString = getStringifiedQueryFromObject(
             correctQuery.toJS(),
         );
         const correctBaseUrl = CategoryUtils.getCategoryUrl({

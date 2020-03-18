@@ -7,7 +7,7 @@ import AppShowCaseMobile from 'Containers/mobile/appShowcasePage'
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
-import UrlUtils from 'Utils/urlUtils';
+import {getCurrentUrl, getBaseUrl} from 'Utils/urlUtils';
 import AppUtils from 'Utils/appUtils';
 
 /* Redux Store/Thunks */
@@ -24,9 +24,9 @@ const AppShowCasePage = (props) => {
 };
 
 AppShowCasePage.getInitialProps = async ({store, req}) => {
-    const currentUrl = req ? UrlUtils.getCurrentUrl(req) : window.location.href;
+    const currentUrl = req ? getCurrentUrl(req) : window.location.href;
     const getTitle = () => 'Headout on the go - Your City On-Demand';
-    const getCanonicalUrl = () => `${UrlUtils.getBaseUrl()}/app`;
+    const getCanonicalUrl = () => `${getBaseUrl()}/app`;
     const getMetaDescription = () =>
         `Explore the best things to do in your city with Headout on the go. ${SEO_META_DESC}`; // eslint-disable-line max-len
     const getMetaTags = () => AppUtils.getAppMetaTags();

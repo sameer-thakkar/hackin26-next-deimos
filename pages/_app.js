@@ -24,7 +24,6 @@ import configureStore from '../deimos/src/store/configureStore';
 import {ProfileType} from 'Models/user';
 
 /* Utilities */
-import UrlUtils from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
 import initCookies from 'Utils/initialiseCookies';
 import {isBookingFlowPage} from 'Utils/bookingFlowUtils';
@@ -33,6 +32,7 @@ import Gen from 'Utils/gen';
 import AnalyticsUtils from 'Utils/analyticsUtils';
 import EnvUtils from 'Utils/envUtils';
 import 'Utils/nodeFillers';
+import {getLocationObjectFromRouter, getBaseUrl, getApiString, doesLocationIncludeString} from 'Utils/urlUtils'
 
 /* Server Functions */
 import {ErrorCode} from 'Server/errors';
@@ -46,7 +46,7 @@ import LiveChat from 'Containers/common/liveChat';
 import StickyBanner from 'Containers/common/stickyBanners';
 import TimeUrgencyBanner from 'Containers/common/timeUrgencyBanner';
 import TimeUrgencyPopup from 'Containers/common/timeUrgencyPopup';
-import FullStory from 'Components/common/fullstory';
+import SmartLook from 'Components/common/smartLook';
 import Vero from 'Components/common/vero';
 import HasOffers from 'Components/common/hasOffers';
 import ServiceWorker from 'Components/common/serviceWorker';
@@ -162,11 +162,11 @@ class AppElements extends App {
         const {showTimerPopUp, pageLoaded} = this.state;
         const {query: {lang}} = location;
         const paramLang = lang;
-        const isHelpPage = UrlUtils.doesLocationIncludeString('help', location);
+        const isHelpPage = doesLocationIncludeString('help', location);
         const headerClass =
             PlatformUtils.isDesktop() &&
             isBookingFlowPage({currentPage, location}) ||
-            UrlUtils.doesLocationIncludeString('help', location)
+            doesLocationIncludeString('help', location)
                 ? ''
                 : 'header-spacing';
         return (
@@ -211,7 +211,7 @@ class AppElements extends App {
                     <TimeUrgencyPopup showTimerPopUp={showTimerPopUp} setShowTimerPopUp={this.setShowTimerPopUp}/>
                     <FacebookSDK key='fb-sdk'/>
                     <SiftAnalytics key='sift-sdk'/>
-                    <FullStory key='fullstory' cookies={fromJS(cookies)}/>
+                    <SmartLook key='smartlook' cookies={fromJS(cookies)}/>
                     <Vero key='vero'/>
                     <HasOffers key='has-offers'/>
                     <WhyHeadoutStrip key='whyHeadoutStrip' host={host}/>
@@ -230,9 +230,9 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
     const userAgent = req ? req.headers['user-agent'] : navigator.userAgent;
     const deviceType = PlatformUtils.deviceType(userAgent);
     const cookies = req ? cookie.get(ctx) : cookie.get();
-    const location = UrlUtils.getLocationObjectFromRouter(query, pathname, asPath);
+    const location = getLocationObjectFromRouter(query, pathname, asPath);
     const isServer = !!req;
-    const host = req && req.headers.host || UrlUtils.getBaseUrl();
+    const host = req && req.headers.host || getBaseUrl();
     if (isServer) {
         initCookies(req, res, ctx);
         await store.dispatch(
@@ -275,7 +275,7 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
     }
 
     const cityCode =
-        UrlUtils.getApiString(query.city || '') ||
+        getApiString(query.city || '') ||
         StateUtils.getCurrentCityCode(store.getState()) ||
         '';
     if (cityCode) {

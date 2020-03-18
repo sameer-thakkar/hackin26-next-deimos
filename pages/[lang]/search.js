@@ -10,7 +10,7 @@ import {PAGE_TYPES} from 'Constants/constants';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
-import UrlUtils from 'Utils/urlUtils';
+import {getApiString, getCurrentUrl} from 'Utils/urlUtils';
 import StateUtils from 'Utils//stateUtils';
 
 /* Redux Store/Thunks */
@@ -38,10 +38,10 @@ SearchListPageElements.getInitialProps = async ({store, query, req, pathname, as
         asPath
     };
     const cityCode =
-        UrlUtils.getApiString(c || '') ||
+        getApiString(c || '') ||
         StateUtils.getCurrentCityCode(store.getState()) ||
         '';
-    const currentUrl = req ? UrlUtils.getCurrentUrl(req) : window.location.href;
+    const currentUrl = req ? getCurrentUrl(req) : window.location.href;
     await store.dispatch(changeCity({cityCode}));
     if (cityCode) {
         await store.dispatch(

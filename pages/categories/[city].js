@@ -12,7 +12,7 @@ import { PAGE_TYPES} from 'Constants/constants';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
-import UrlUtils from 'Utils/urlUtils';
+import {getCurrentUrl} from 'Utils/urlUtils';
 import Gen from 'Utils/gen';
 
 /* Redux Store/Thunks */
@@ -30,7 +30,7 @@ const CollectionsPageElements = (props) => {
 CollectionsPageElements.getInitialProps = async ({store, query, req}) => {
     const {city, lang = 'en'} = query;
     const {isNoIndex, getTitle, getCanonicalUrl, getMetaTags, getMetaDescription} = serverFunctions;
-    const currentUrl = req ? UrlUtils.getCurrentUrl(req) : window.location.href;
+    const currentUrl = req ? getCurrentUrl(req) : window.location.href;
     const currentCityCode = Gen.getSanitizedCityName(city);
     await store.dispatch(changePage(PAGE_TYPES.COLLECTIONS));
     await store.dispatch(fetchCities());

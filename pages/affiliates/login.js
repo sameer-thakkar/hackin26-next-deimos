@@ -6,10 +6,10 @@ import AffiliatesLoginPage from 'Containers/common/affiliatesLogin';
 
 /* Utilities */
 import HelmetUtilities from 'Utils/helmetUtils';
-import UrlUtils from 'Utils/urlUtils';
+import {getBaseUrl} from 'Utils/urlUtils';
 
 const getTitle = () => 'Affiliates | Headout';
-const getCanonicalUrl = () => `${UrlUtils.getBaseUrl()}/affiliates/login`;
+const getCanonicalUrl = () => `${getBaseUrl()}/affiliates/login`;
 
 const AffiliatesLogin = () => {
     return (

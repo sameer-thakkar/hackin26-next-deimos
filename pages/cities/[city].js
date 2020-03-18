@@ -10,7 +10,7 @@ import { BANNERS_PLATFORM, PAGE_TYPES, SORT_TYPE} from 'Constants/constants';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
-import UrlUtils from 'Utils/urlUtils';
+import {getApiString , getCurrentUrl} from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
 import Gen from 'Utils/gen';
 import {
@@ -49,7 +49,7 @@ CityPage.getInitialProps = async ({store, query, req, res}) => {
             redirectTo(res, redirectUrl);
         }
         const citiesMap = StateUtils.getCitiesMap(store.getState());
-        const cityCode = UrlUtils.getApiString(query.city);
+        const cityCode = getApiString(query.city);
         if (!citiesMap.get(cityCode)){
             renderError(res, 404);
         }
@@ -57,7 +57,7 @@ CityPage.getInitialProps = async ({store, query, req, res}) => {
 
     /* PreRender Server Functions */
     const {city, lang} = query;
-    const currentUrl = req ? UrlUtils.getCurrentUrl(req) : window.location.href;
+    const currentUrl = req ? getCurrentUrl(req) : window.location.href;
     const currentCityCode = Gen.getSanitizedCityName(city);
     await store.dispatch(changePage(PAGE_TYPES.CITY_FEED));
     await store.dispatch(fetchCities());

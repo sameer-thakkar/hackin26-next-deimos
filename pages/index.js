@@ -7,7 +7,7 @@ import HomePageMobile from 'Containers/mobile/homePage'
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
-import UrlUtils from 'Utils/urlUtils';
+import {getCurrentUrl, getWebPathString, getLocationObjectFromRouter} from 'Utils/urlUtils';
 import {
     getCanonicalUrl,
     getMetaDescription,
@@ -36,7 +36,7 @@ const HomePage = (props) => {
 HomePage.getInitialProps = async ({store, query, req, res, pathname, asPath}) => {
     const {lang} = query;
     const state = store.getState();
-    const currentUrl = req ? UrlUtils.getCurrentUrl(req) : window.location.href;
+    const currentUrl = req ? getCurrentUrl(req) : window.location.href;
     const isBot = StateUtils.isBot(state);
     const host = StateUtils.getHost(state);
     const redirectUrl = getWhitelistedCategoryUrl({host});
@@ -49,11 +49,11 @@ HomePage.getInitialProps = async ({store, query, req, res, pathname, asPath}) =>
         redirectTo(res, userLandingUrl);
     }
     const cityCode = StateUtils.getCurrentCityCode(state);
-    const location = UrlUtils.getLocationObjectFromRouter(query, pathname, asPath);
+    const location = getLocationObjectFromRouter(query, pathname, asPath);
     if (cityCode && !isBot) {
          return redirectTo(
             res,
-            `/cities/${UrlUtils.getWebPathString(cityCode)}${location.search}`
+            `/cities/${getWebPathString(cityCode)}${location.search}`
         );
     }
     /* PreRender Server Functions */
