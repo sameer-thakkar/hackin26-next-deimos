@@ -54,6 +54,7 @@
     "next-redux-wrapper": "^4.0.0",
     "nookies": "^2.0.8",
     "nprogress": "^0.2.0",
+    "nuka-carousel": "^4.6.6",
     "ouibounce": "0.0.12",
     "prop-types": "^15.7.2",
     "query-string": "^6.1.0",

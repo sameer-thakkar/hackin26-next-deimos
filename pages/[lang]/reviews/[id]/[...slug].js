@@ -11,7 +11,7 @@ import { PAGE_TYPES} from 'Constants/constants';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
-import {getCurrentUrl} from 'Utils/urlUtils';
+import {getCurrentUrl, getLocationObjectFromRouter, getApiCDNBaseUrl} from 'Utils/urlUtils';
 import LogUtils from 'Utils/logUtils';
 
 /* Redux Store/Thunks */
@@ -36,11 +36,11 @@ ReviewsPageElements.getInitialProps = async ({store, query, req, pathname, asPat
     const {isNoIndex, getTitle, getCanonicalUrl, getMetaScript, getMetaDescription} = serverFunctions;
 
     /* PrePush Server Functions */
-    const location = UrlUtils.getLocationObjectFromRouter(query, pathname, asPath);
+    const location = getLocationObjectFromRouter(query, pathname, asPath);
     const url = `${location.href}${location.search}`;
 
     const checkForRedirect = await fetch(
-        `${UrlUtils.getApiCDNBaseUrl({
+        `${getApiCDNBaseUrl({
             state: store.getState(),
         })}/api/v2/tour-group/basic-info/get/id/${id}`,
     )

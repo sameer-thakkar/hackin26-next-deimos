@@ -8,7 +8,7 @@ import {
     initializeGTM,
 } from 'Server/initializeTrackingScripts';
 import { isWhitelabel } from 'Utils/hostUtils';
-import StateUtils from '../deimos/src/utils/stateUtils';
+import StateUtils from 'Utils/stateUtils';
 
 class MyDocument extends Document {
 
