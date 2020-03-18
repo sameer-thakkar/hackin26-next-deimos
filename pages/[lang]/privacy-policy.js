@@ -6,10 +6,10 @@ import PrivacyPolicy from 'Containers/common/privacyPolicyPage';
 
 /* Utilities */
 import HelmetUtilities from 'Utils/helmetUtils';
-import UrlUtils from 'Utils/urlUtils';
+import {getBaseUrl} from 'Utils/urlUtils';
 
 const getTitle = () => 'Privacy Policy';
-const getCanonicalUrl = () => `${UrlUtils.getBaseUrl()}/privacy-policy`;
+const getCanonicalUrl = () => `${getBaseUrl()}/privacy-policy`;
 
 const PrivacyPolicyElements = () => {
     return (

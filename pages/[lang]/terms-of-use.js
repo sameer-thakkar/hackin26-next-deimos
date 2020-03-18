@@ -6,10 +6,10 @@ import TermsOfUsePage from 'Containers/common/termsOfUsePage';
 
 /* Utilities */
 import HelmetUtilities from 'Utils/helmetUtils';
-import UrlUtils from 'Utils/urlUtils';
+import {getBaseUrl} from 'Utils/urlUtils';
 
 const getTitle = () => 'Terms of Use';
-const getCanonicalUrl = () => `${UrlUtils.getBaseUrl()}/terms-of-use`;
+const getCanonicalUrl = () => `${getBaseUrl()}/terms-of-use`;
 
 const TermsOfUseElements = () => {
     return (

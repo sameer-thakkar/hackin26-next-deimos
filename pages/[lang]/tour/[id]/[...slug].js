@@ -12,7 +12,7 @@ import embedScript from 'Components/common/embedScript';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import ProductUtils from 'Utils/productUtils';
-import UrlUtils from 'Utils/urlUtils';
+import {getLocationObjectFromRouter, getCurrentUrl, getBookingLandingStageUrl, isNumericProductId, getApiCDNBaseUrl} from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
 import fetch from 'Utils/fetchWrapper';
 import {renderError} from 'Server/errors';
@@ -64,16 +64,16 @@ ProductPageElements.getMetaScript = ({product, lang, slots, isServer}) => {
 
 ProductPageElements.getInitialProps = async ({store, query, req, pathname, asPath, res}) => {
     const {id, lang} = query;
-    const currentUrl = req ? UrlUtils.getCurrentUrl(req) : window.location.href;
-    const location = UrlUtils.getLocationObjectFromRouter(query, pathname, asPath);
+    const currentUrl = req ? getCurrentUrl(req) : window.location.href;
+    const location = getLocationObjectFromRouter(query, pathname, asPath);
     const url = `${location.href}${location.search}`;
-    if (!UrlUtils.isNumericProductId(id)) {
+    if (!isNumericProductId(id)) {
         renderError(res, 404);
     }
 
     /* PrePush Server Functions */
     const checkForRedirect = await fetch(
-        `${UrlUtils.getApiCDNBaseUrl({
+        `${getApiCDNBaseUrl({
             state: store.getState(),
         })}/api/v2/tour-group/basic-info/get/id/${id}`,
     )
@@ -83,7 +83,7 @@ ProductPageElements.getInitialProps = async ({store, query, req, pathname, asPat
             store.dispatch(changeCity({cityCode: city.code}));
             const isOneTimeEvent = allTags.indexOf(TOUR_TYPE.ONE_TIME) !== -1;
             if (isOneTimeEvent) {
-                const computedUrl = `${UrlUtils.getBookingLandingStageUrl(
+                const computedUrl = `${getBookingLandingStageUrl(
                     sanitizedUrl,
                 )}${location.search}`;
                 redirectTo(res, computedUrl);

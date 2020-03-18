@@ -13,7 +13,7 @@ import {serverFunctions} from 'Containers/common/referralPage';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
-import UrlUtils from 'Utils/urlUtils';
+import {getCurrentUrl} from 'Utils/urlUtils';
 
 /* Redux Store/Thunks */
 import { fetchProductList } from 'Thunks/productList';
@@ -41,7 +41,7 @@ ReferralElements.getInitialProps = async (ctx) => {
         asPath
     };
     const cookies = req ? cookie.get(ctx) : cookie.get();
-    const currentUrl = req ? UrlUtils.getCurrentUrl(req) : window.location.href;
+    const currentUrl = req ? getCurrentUrl(req) : window.location.href;
     const {isNoIndex, getTitle, getCanonicalUrl} = serverFunctions;
     await store.dispatch(fetchReferralInformation({ req, token }));
     await store.dispatch(fetchCities());
