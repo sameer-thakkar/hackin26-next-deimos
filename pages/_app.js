@@ -19,7 +19,7 @@ import {setUserAgent} from 'Actions/device';
 import {changeCity} from 'Actions/city';
 import {changeCurrency} from 'Actions/currency';
 import {changeLanguage} from 'Actions/language';
-import {changeUserProfileType} from 'Actions/user';
+import {changeUserProfileType, receiveUserDetails} from 'Actions/user';
 import configureStore from '../deimos/src/store/configureStore';
 import {ProfileType} from 'Models/user';
 
@@ -241,6 +241,10 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
     const location = getLocationObjectFromRouter(query, pathname, asPath);
     const isServer = !!req;
     const host = req && req.headers.host || getBaseUrl();
+    const json = {"accessToken":"AQAAAXD0CyYfAQJNEUvLK6V/NxF2vRxPnif0+mGCQmJq","userId":150801,"userProfileType":"CUSTOMER","email":"tariksahni@gmail.com","name":"Tarik Sahni","imageUrl":"","phoneNumber":"","customerId":175399,"walletCredits":25.74,"walletCurrency":{"code":"USD","currencyName":"United States Dollar","symbol":"US$","localSymbol":"$","precision":2,"currency":"USD"},"affiliateDetails":null,"referralToken":"TARIKSK","baseCurrency":{"code":"USD","currencyName":"United States Dollar","symbol":"US$","localSymbol":"$","precision":2,"currency":"USD"},"walletToBaseCurrencyConversionRate":1.00000000,"loginCredsSuccessMessage":null,"landingUrl":null};
+    await  store.dispatch(
+        receiveUserDetails({ json })
+    );
     if (isServer) {
         initCookies(req, res, ctx);
         await store.dispatch(

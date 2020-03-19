@@ -6,7 +6,7 @@
   "author": "",
   "license": "MIT",
   "scripts": {
-    "dev": "yarn dev",
+    "dev": "next",
     "build": "next build",
     "start": "next start",
     "test": "node --version",
