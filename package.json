@@ -6,14 +6,14 @@
   "author": "",
   "license": "MIT",
   "scripts": {
-    "dev": "NODE_ENV=development node ./server.js",
+    "dev": "yarn dev",
     "build": "next build",
     "start": "next start",
     "test": "node --version",
     "build-staging": "NODE_ENV=staging next build",
-    "deploy-staging": "NODE_ENV=staging node ./server.js",
+    "deploy-staging": "NODE_ENV=staging next start",
     "build-production": "NODE_ENV=production next build",
-    "deploy-production": "NODE_ENV=production node ./server.js",
+    "deploy-production": "NODE_ENV=production next start",
     "syncDeimosDeoxys": "node syncDeimosDeoxys.js copySrcFromDeimosToDeoxys",
     "syncDeoxysDeimos": "node syncDeimosDeoxys.js copySrcFromDeoxysToDeimos"
   },

@@ -10,7 +10,7 @@ rm -rf .ebextensions/*
 cat > .ebextensions/app.config << EOC
 option_settings:
   aws:elasticbeanstalk:application:
-    'Application Healthcheck URL': 'HTTP:80/health-check'
+    'Application Healthcheck URL': 'HTTP:80/api/health-check'
 EOC
 
 cat > Dockerrun.aws.json << EOL
