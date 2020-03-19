@@ -10,7 +10,7 @@ import CategoryPageMobile from 'Containers/mobile/tourListPage';
 import PlatformUtils from 'Utils/platformUtils';
 import CategoryUtils from 'Utils/categoryUtils';
 import StateUtils from 'Utils/stateUtils';
-import {getLocationObjectFromRouter, getCurrentUrl , getLocationObjectFromRouter, getQueryObject, getStringifiedQueryFromObject } from 'Utils/urlUtils';
+import {getLocationObjectFromRouter, getCurrentUrl , getQueryObject, getStringifiedQueryFromObject } from 'Utils/urlUtils';
 import { isNoIndex as isNoIndexSuperCategory } from 'Utils/superCategoryPage';
 import {
     getAmpUrl,
