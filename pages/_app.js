@@ -195,7 +195,7 @@ class AppElements extends App {
                     <Conditional if={!isHelpPage}>
                         <LiveChat/>
                     </Conditional>
-                    <StickyBanner/>
+                    <StickyBanner location={location}/>
                     <Conditional if={showComponent}>
                         <div
                             key='content-main'
@@ -208,7 +208,11 @@ class AppElements extends App {
                     <Conditional if={!showComponent && serverStatusCode}>
                         <Error statusCode={serverStatusCode} location={location} query={location.query} />
                     </Conditional>
-                    <TimeUrgencyPopup showTimerPopUp={showTimerPopUp} setShowTimerPopUp={this.setShowTimerPopUp}/>
+                    <TimeUrgencyPopup
+                        showTimerPopUp={showTimerPopUp}
+                        setShowTimerPopUp={this.setShowTimerPopUp}
+                        location={location}
+                    />
                     <FacebookSDK key='fb-sdk'/>
                     <SiftAnalytics key='sift-sdk'/>
                     <SmartLook key='smartlook' cookies={fromJS(cookies)}/>
@@ -217,8 +221,12 @@ class AppElements extends App {
                     <WhyHeadoutStrip key='whyHeadoutStrip' host={host}/>
                     <Footer/>
                     <ServiceWorker key='service-worker'/>
-                    <TimeUrgencyBanner callback={() => this.setPaddingForMainContainer()}
-                                       setShowTimerPopUp={this.setShowTimerPopUp}/>
+                    <TimeUrgencyBanner
+                        callback={() => this.setPaddingForMainContainer()}
+                        setShowTimerPopUp={this.setShowTimerPopUp}
+                        location={location}
+                        currentPage={currentPage}
+                    />
                 </GoogleTranslate>
             </Provider>
         )
@@ -305,6 +313,7 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
         pageProps,
         host,
         cookies,
+        currentPage: StateUtils.getCurrentPage(store.getState()),
         deviceType,
         isServer,
         location,
