@@ -13,13 +13,13 @@ const getCanonicalUrl = () => `${getBaseUrl()}/privacy-policy`;
 
 const PrivacyPolicyElements = () => {
     return (
-        <React.Fragment>
+        <>
             <HelmetUtilities
                 title={getTitle()}
                 canonicalUrl={getCanonicalUrl()}
             />
             <PrivacyPolicy  />
-        </React.Fragment>
+        </>
     )
 };
 
