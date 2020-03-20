@@ -26,13 +26,25 @@ import {ProfileType} from 'Models/user';
 /* Utilities */
 import StateUtils from 'Utils/stateUtils';
 import initCookies from 'Utils/initialiseCookies';
-import {isBookingFlowPage} from 'Utils/bookingFlowUtils';
+import {
+    isBookingFlowPage,
+    hasValidCurrencyCode,
+    hasValidLanguageCode,
+} from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import Gen from 'Utils/gen';
 import AnalyticsUtils from 'Utils/analyticsUtils';
 import EnvUtils from 'Utils/envUtils';
 import 'Utils/nodeFillers';
-import {getLocationObjectFromRouter, getBaseUrl, getApiString, doesLocationIncludeString} from 'Utils/urlUtils'
+import {
+    getLocationObjectFromRouter,
+    getBaseUrl,
+    getApiString,
+    doesLocationIncludeString,
+    getCurrencyFromUrl,
+    getLanguageFromUrl,
+    removePageQuery,
+} from 'Utils/urlUtils'
 
 /* Server Functions */
 import {ErrorCode} from 'Server/errors';
@@ -67,6 +79,7 @@ import {
 
 
 /* Styles */
+
 /*Context*/
 
 class AppElements extends App {
@@ -77,16 +90,17 @@ class AppElements extends App {
 
     componentDidMount() {
         const {store} = this.props;
-        this.setState({ pageLoaded: true });
+        this.setState({pageLoaded: true});
         store.dispatch(pingSession());
         this.setCustomDimension();
-        Router.events.on('routeChangeStart', () => this.setState({ pageLoaded: false }));
-        Router.events.on('routeChangeComplete', () => this.setState({ pageLoaded: true }));
+        this.handleUrlParameters();
+        Router.events.on('routeChangeStart', () => this.setState({pageLoaded: false}));
+        Router.events.on('routeChangeComplete', () => this.setState({pageLoaded: true}));
     }
 
     componentDidUpdate() {
-        Router.events.on('routeChangeStart', () => this.setState({ pageLoaded: false }));
-        Router.events.on('routeChangeComplete', () => this.setState({ pageLoaded: true }));
+        Router.events.on('routeChangeStart', () => this.setState({pageLoaded: false}));
+        Router.events.on('routeChangeComplete', () => this.setState({pageLoaded: true}));
         this.setCustomDimension();
     }
 
@@ -130,6 +144,40 @@ class AppElements extends App {
         });
     };
 
+    switchLanguage = () => {
+        const {
+            location,
+            paramLang,
+            changeLanguage: onLanguageChange,
+            store
+        } = this.props;
+        const languageFromUrl = getLanguageFromUrl(location);
+        if (languageFromUrl) {
+            const {asPath, query, pathname} = location;
+            if (hasValidLanguageCode(languageFromUrl, paramLang)) {
+                store.dispatch(onLanguageChange({code: languageFromUrl}));
+            }
+            removePageQuery(pathname, asPath, query, 'languageCode');
+        }
+    };
+
+    switchCurrency = () => {
+        const {
+            location,
+            currencyCode: currentCurrencyCode,
+            changeCurrency: onCurrencyChange,
+            store
+        } = this.props;
+        const currencyFromUrl = getCurrencyFromUrl(location);
+        if (currencyFromUrl) {
+            const {asPath, query, pathname} = location;
+            if (hasValidCurrencyCode(currencyFromUrl, currentCurrencyCode)) {
+                store.dispatch(onCurrencyChange({currencyCode: currencyFromUrl}));
+            }
+            removePageQuery(pathname, asPath, query, 'currencyCode');
+        }
+    };
+
     setPaddingForMainContainer = () => {
         if (EnvUtils.isServer()) {
             return;
@@ -144,6 +192,11 @@ class AppElements extends App {
                 Gen.getNodeFromClassName('timer-banner'),
             )
             : 0)}px`;
+    };
+
+    handleUrlParameters = () => {
+        this.switchLanguage();
+        this.switchCurrency();
     };
 
     render() {
@@ -188,7 +241,7 @@ class AppElements extends App {
                     cookies={cookies}
                 >
                     <Conditional if={!pageLoaded}>
-                        <PageLoader />
+                        <PageLoader/>
                     </Conditional>
                     <Notifications key='notifications'/>
                     <CommonHeader/>
@@ -206,7 +259,7 @@ class AppElements extends App {
                         </div>
                     </Conditional>
                     <Conditional if={!showComponent && serverStatusCode}>
-                        <Error statusCode={serverStatusCode} location={location} query={location.query} />
+                        <Error statusCode={serverStatusCode} location={location} query={location.query}/>
                     </Conditional>
                     <TimeUrgencyPopup
                         showTimerPopUp={showTimerPopUp}
@@ -241,10 +294,41 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
     const location = getLocationObjectFromRouter(query, pathname, asPath);
     const isServer = !!req;
     const host = req && req.headers.host || getBaseUrl();
-    // const json = {"accessToken":"AQAAAXD0CyYfAQJNEUvLK6V/NxF2vRxPnif0+mGCQmJq","userId":150801,"userProfileType":"CUSTOMER","email":"tariksahni@gmail.com","name":"Tarik Sahni","imageUrl":"","phoneNumber":"","customerId":175399,"walletCredits":25.74,"walletCurrency":{"code":"USD","currencyName":"United States Dollar","symbol":"US$","localSymbol":"$","precision":2,"currency":"USD"},"affiliateDetails":null,"referralToken":"TARIKSK","baseCurrency":{"code":"USD","currencyName":"United States Dollar","symbol":"US$","localSymbol":"$","precision":2,"currency":"USD"},"walletToBaseCurrencyConversionRate":1.00000000,"loginCredsSuccessMessage":null,"landingUrl":null};
-    // await  store.dispatch(
-    //     receiveUserDetails({ json })
-    // );
+    const json = {
+        'accessToken': 'AQAAAXD0CyYfAQJNEUvLK6V/NxF2vRxPnif0+mGCQmJq',
+        'userId': 150801,
+        'userProfileType': 'CUSTOMER',
+        'email': 'tariksahni@gmail.com',
+        'name': 'Tarik Sahni',
+        'imageUrl': '',
+        'phoneNumber': '',
+        'customerId': 175399,
+        'walletCredits': 25.74,
+        'walletCurrency': {
+            'code': 'USD',
+            'currencyName': 'United States Dollar',
+            'symbol': 'US$',
+            'localSymbol': '$',
+            'precision': 2,
+            'currency': 'USD'
+        },
+        'affiliateDetails': null,
+        'referralToken': 'TARIKSK',
+        'baseCurrency': {
+            'code': 'USD',
+            'currencyName': 'United States Dollar',
+            'symbol': 'US$',
+            'localSymbol': '$',
+            'precision': 2,
+            'currency': 'USD'
+        },
+        'walletToBaseCurrencyConversionRate': 1.00000000,
+        'loginCredsSuccessMessage': null,
+        'landingUrl': null
+    };
+    await store.dispatch(
+        receiveUserDetails({json})
+    );
     if (isServer) {
         initCookies(req, res, ctx);
         await store.dispatch(

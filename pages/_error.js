@@ -16,6 +16,7 @@ import {fetchCities} from 'Thunks/city';
 
 /* Constants */
 import { PAGE_TYPES } from 'Constants/constants';
+import {getLocationObjectFromRouter} from '../deimos/src/utils/urlUtils';
 
 const Error = (props) => {
     const {statusCode} = props;
@@ -24,10 +25,11 @@ const Error = (props) => {
     return PlatformUtils.isDesktop() ? desktopError : mobileError;
 };
 
-Error.getInitialProps = async ({ store }) => {
+Error.getInitialProps = async ({ store, query, pathname, asPath }) => {
+    const location = getLocationObjectFromRouter(query, pathname, asPath);
     await store.dispatch(changePage(PAGE_TYPES.ERROR));
     await store.dispatch(fetchCities());
-    return {}
+    return {location}
 };
 
 export default Error;
