@@ -12,6 +12,7 @@ import {PROFILE_PAGE_TAB} from 'Constants/constants';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
+import {redirectTo} from 'Utils/redirectUtils';
 import {getCurrentUrl, getBaseUrl, getLocationObjectFromRouter} from 'Utils/urlUtils';
 
 /* Redux Store/Thunks */
@@ -25,13 +26,10 @@ const ProfilePageElements = (props) => {
 };
 
 ProfilePageElements.getInitialProps = async (ctx) => {
-    const {store, query, req, pathname, asPath} = ctx;
+    const {store, query, req, pathname, asPath, res} = ctx;
     const {lang} = query;
     if(PlatformUtils.isDesktop()){
-        Router.replace(
-            `${lang ? '/[lang]': ''}/profile/[profileTypePage]`,
-            `${lang ? `/${lang}`: ''}/profile/${PROFILE_PAGE_TAB.BOOKING}`,
-        )
+        redirectTo(res, `${lang ? `/${lang}`: ''}/profile/${PROFILE_PAGE_TAB.BOOKING}`);
     }
     const cookies = req ? cookie.get(ctx) : cookie.get();
     const currentUrl = req ? getCurrentUrl(req) : window.location.href;
