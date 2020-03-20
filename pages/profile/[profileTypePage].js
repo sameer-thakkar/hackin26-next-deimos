@@ -21,7 +21,7 @@ import {fetchOrderStatus} from 'Thunks/orderStatus';
 import {changePage} from 'Actions/page';
 
 const ProfileTypePageElements = (props) => {
-    const {profileTypePage} = query;
+    const {profileTypePage} = props.params;
     return (
         PlatformUtils.isDesktop() ? <ProfilePageDesktop {...props} /> : profileTypePage === PROFILE_PAGE_TAB.BOOKING ?
             <ProfileBookingPage {...props} /> : <ProfileCreditsPage {...props} />
