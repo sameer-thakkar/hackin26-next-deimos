@@ -272,7 +272,7 @@ class AppElements extends App {
                     <Vero key='vero'/>
                     <HasOffers key='has-offers'/>
                     <WhyHeadoutStrip key='whyHeadoutStrip' host={host}/>
-                    <Footer/>
+                    <Footer location={location}/>
                     <ServiceWorker key='service-worker'/>
                     <TimeUrgencyBanner
                         callback={() => this.setPaddingForMainContainer()}

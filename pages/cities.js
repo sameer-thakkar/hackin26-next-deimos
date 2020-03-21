@@ -22,7 +22,6 @@ const CitiesPage = (props) => {
 };
 
 CitiesPage.getInitialProps = async ({store, req, res, query}) => {
-    const params = query;
     if( !PlatformUtils.isDesktop()) {
         /* PrePush Server Functions */
         const host = StateUtils.getHost(store.getState());
@@ -41,7 +40,7 @@ CitiesPage.getInitialProps = async ({store, req, res, query}) => {
         /* eslint-enable max-len */
         const getCanonicalUrl = () => `${getBaseUrl()}`;
         return {
-            params,
+            params: query,
             helmetFunctions: {
                 title: getTitle(),
                 canonicalUrl: getCanonicalUrl(),
