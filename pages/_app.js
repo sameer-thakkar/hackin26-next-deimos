@@ -44,7 +44,8 @@ import {
     getCurrencyFromUrl,
     getLanguageFromUrl,
     removePageQuery,
-} from 'Utils/urlUtils'
+} from 'Utils/urlUtils';
+import {redirectTo} from 'Utils/redirectUtils';
 
 /* Server Functions */
 import {ErrorCode} from 'Server/errors';
@@ -74,9 +75,9 @@ import Error from './_error';
 import schemaMetaData from 'Constants/schema';
 import {
     CUSTOM_DIMENSIONS_KEYS,
-    COOKIE, TIME
+    COOKIE,
+    ACTIVE_LANGUAGE_CODES
 } from 'Constants/constants';
-
 
 /* Styles */
 
@@ -292,6 +293,24 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
     const deviceType = PlatformUtils.deviceType(userAgent);
     const cookies = req ? cookie.get(ctx) : cookie.get();
     const location = getLocationObjectFromRouter(query, pathname, asPath);
+    const cookieLang = cookies[COOKIE.CONTENT_LANG];
+    const paramLang = query.lang;
+    const queryLang = getLanguageFromUrl(location);
+    if (paramLang && !ACTIVE_LANGUAGE_CODES.includes(paramLang)) {
+        redirectTo(res, `/en${location.asPath}`)
+    }
+    if (paramLang !== cookieLang) {
+        if (paramLang && !queryLang) {
+            await store.dispatch(
+                changeLanguage({
+                    code: paramLang,
+                }),
+            );
+        }
+        if (cookieLang !== 'en' && !paramLang) {
+            redirectTo(res, `/${cookieLang}${location.asPath}`)
+        }
+    }
     const isServer = !!req;
     const host = req && req.headers.host || getBaseUrl();
     const json = {
@@ -386,7 +405,6 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
     await store.dispatch(fetchCities());
     await store.dispatch(fetchCurrencies());
     await store.dispatch(fetchLanguages());
-
     const pageProps = Component.getInitialProps
         ? await Component.getInitialProps(ctx)
         : {};
