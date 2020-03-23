@@ -18,9 +18,6 @@
     "syncDeoxysDeimos": "node syncDeimosDeoxys.js copySrcFromDeoxysToDeimos"
   },
   "dependencies": {
-    "@google-cloud/error-reporting": "^0.5.1",
-    "@google-cloud/logging": "^2.0.0",
-    "@google-cloud/logging-winston": "^0.9.0",
     "@headout/aer": "git+https://79a51ca7a1dd4d382d4719fc1e4f50f24605ab7a:x-oauth-basic@github.com/headout/aer.git#f3c52535cf991093adf0da96f6fc16a33c0da4dc",
     "@zeit/next-css": "^1.0.1",
     "algoliasearch": "^3.27.0",

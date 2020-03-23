@@ -19,7 +19,8 @@ import {setUserAgent} from 'Actions/device';
 import {changeCity} from 'Actions/city';
 import {changeCurrency} from 'Actions/currency';
 import {changeLanguage} from 'Actions/language';
-import {changeUserProfileType, receiveUserDetails} from 'Actions/user';
+import {changeUserProfileType} from 'Actions/user';
+import { getDomainConfig } from 'Thunks/domain';
 import configureStore from '../deimos/src/store/configureStore';
 import {ProfileType} from 'Models/user';
 
@@ -69,6 +70,7 @@ import SiftAnalytics from 'Components/common/sift';
 import Conditional from 'Components/core/common/conditional';
 import embedScript from 'Components/common/embedScript';
 import PageLoader from 'Components/core/common/pageLoader';
+import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 import Error from './_error';
 
 /* Constants */
@@ -200,6 +202,9 @@ class AppElements extends App {
         this.switchCurrency();
     };
 
+    shouldShowBreadcrumbs = () =>
+        doesLocationIncludeString('tour', this.props.location);
+
     render() {
         const {
             host,
@@ -214,7 +219,8 @@ class AppElements extends App {
         } = this.props;
         const showComponent = !serverStatusCode;
         const {showTimerPopUp, pageLoaded} = this.state;
-        const {query: {lang}} = location;
+        const {query} = location;
+        const {lang} = query;
         const paramLang = lang;
         const isHelpPage = doesLocationIncludeString('help', location);
         const headerClass =
@@ -250,6 +256,9 @@ class AppElements extends App {
                         <LiveChat/>
                     </Conditional>
                     <StickyBanner location={location}/>
+                    <Conditional if={this.shouldShowBreadcrumbs(location, )}>
+                        <BreadCrumbs params={query} currentPage={currentPage} />
+                    </Conditional>
                     <Conditional if={showComponent}>
                         <div
                             key='content-main'
@@ -352,6 +361,9 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
                 host
             }),
         );
+
+        const domainConfig = await getDomainConfig(req.hostname);
+        await store.dispatch(domainConfig);
     }
 
     const cityCode =

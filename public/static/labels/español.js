@@ -1093,9 +1093,9 @@ export const ES = {
 		READ_MORE: 'Leer Más',
 	},
 	EMERGENCY_BANNER: {
-		MAIN_HEADING: 'Información actualizada sobre COVID-19',
+		MAIN_HEADING: 'Aviso COVID-19',
 		SUB_HEADING:
-			'Tú eres nuestra prioridad. Por favor, consulta nuestra página de ayuda para encontrar las últimas actualizaciones en nuestras políticas de cancelación flexibles. ',
+			'Tú eres nuestra prioridad. Por favor, consulta aquí las últimas actualizaciones de nuestra política de cancelación flexible.',
 		READ_MORE: 'Leer Más',
 	},
 	FREE_CANCELLATION_BANNER: {
