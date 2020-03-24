@@ -13,8 +13,6 @@ before_install:
 
 before_script:
   - yarn
-
-before_script:
   - aws --version
   - docker info
 
