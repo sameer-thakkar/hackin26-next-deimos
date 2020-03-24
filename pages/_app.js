@@ -362,7 +362,7 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
             }),
         );
 
-        const domainConfig = await getDomainConfig(req.hostname);
+        const domainConfig = getDomainConfig(req.hostname);
         await store.dispatch(domainConfig);
     }
 
