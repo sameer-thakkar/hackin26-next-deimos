@@ -361,11 +361,9 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
                 host
             }),
         );
-
-        const domainConfig = getDomainConfig(req.hostname);
+        const domainConfig = getDomainConfig(req.headers.host);
         await store.dispatch(domainConfig);
     }
-
     const cityCode =
         getApiString(query.city || '') ||
         StateUtils.getCurrentCityCode(store.getState()) ||
