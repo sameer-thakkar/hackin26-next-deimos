@@ -256,9 +256,6 @@ class AppElements extends App {
                         <LiveChat/>
                     </Conditional>
                     <StickyBanner location={location}/>
-                    <Conditional if={this.shouldShowBreadcrumbs(location, )}>
-                        <BreadCrumbs params={query} currentPage={currentPage} />
-                    </Conditional>
                     <Conditional if={showComponent}>
                         <div
                             key='content-main'
@@ -282,6 +279,9 @@ class AppElements extends App {
                     <Vero key='vero'/>
                     <HasOffers key='has-offers'/>
                     <WhyHeadoutStrip key='whyHeadoutStrip' host={host}/>
+                    <Conditional if={this.shouldShowBreadcrumbs()}>
+                        <BreadCrumbs params={query} currentPage={currentPage} />
+                    </Conditional>
                     <Footer location={location}/>
                     <ServiceWorker key='service-worker'/>
                     <TimeUrgencyBanner
