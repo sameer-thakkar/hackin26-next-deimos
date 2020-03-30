@@ -317,6 +317,14 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
     if (paramLang && !ACTIVE_LANGUAGE_CODES.includes(paramLang)) {
         redirectTo(res, `/en${location.asPath}`)
     }
+    if(paramLang){
+        await store.dispatch(
+            changeLanguage({
+                code: paramLang,
+                context: ctx
+            }),
+        );
+    }
     if (paramLang !== cookieLang) {
         if (paramLang && !queryLang) {
             await store.dispatch(
@@ -327,6 +335,12 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
             );
         }
         if (cookieLang !== 'en' && !paramLang) {
+            await store.dispatch(
+                changeLanguage({
+                    code: cookieLang,
+                    context: ctx
+                }),
+            );
             redirectTo(res, `/${cookieLang}${location.asPath}`)
         }
     }
