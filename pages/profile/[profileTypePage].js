@@ -46,6 +46,7 @@ ProfileTypePageElements.getInitialProps = async (ctx) => {
         await store.dispatch(fetchOrderStatus());
     } else {
         if (profileTypePage === PROFILE_PAGE_TAB.BOOKING) {
+            await store.dispatch(fetchOrderStatus());
             await store.dispatch(changePage(PAGE_TYPES.ORDER_STATUS_PAGE));
         }
     }

@@ -35,7 +35,6 @@ ProfilePageElements.getInitialProps = async (ctx) => {
     const currentUrl = req ? getCurrentUrl(req) : window.location.href;
     const location = getLocationObjectFromRouter(query, pathname, asPath);
     await store.dispatch(fetchUserDetails({ req, cookies: fromJS(cookies) }));
-    await store.dispatch(fetchOrderStatus());
     const getTitle = () => 'Headout: Profile Page';
     /* eslint-disable max-len */
     const getMetaDescription = () =>
