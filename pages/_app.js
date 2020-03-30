@@ -44,7 +44,7 @@ import {
     doesLocationIncludeString,
     getCurrencyFromUrl,
     getLanguageFromUrl,
-    removePageQuery,
+    removePageQuery, getSourceFromUrl,
 } from 'Utils/urlUtils';
 import {redirectTo} from 'Utils/redirectUtils';
 
@@ -205,6 +205,10 @@ class AppElements extends App {
     shouldShowBreadcrumbs = () =>
         doesLocationIncludeString('tour', this.props.location);
 
+    shouldShowStickyHeaderFooter = (location) =>
+        getSourceFromUrl(location) !== 'ios_app' &&
+        getSourceFromUrl(location) !== 'android_app';
+
     render() {
         const {
             host,
@@ -223,12 +227,15 @@ class AppElements extends App {
         const {lang} = query;
         const paramLang = lang;
         const isHelpPage = doesLocationIncludeString('help', location);
-        const headerClass =
-            PlatformUtils.isDesktop() &&
+        const showStickyHeaderFooter = this.shouldShowStickyHeaderFooter(location);
+        const headerClassDesktop =
             isBookingFlowPage({currentPage, location}) ||
             doesLocationIncludeString('help', location)
                 ? ''
                 : 'header-spacing';
+        const headerClassMobile =  !showStickyHeaderFooter || isHelpPage
+            ? 'no-padding'
+            : '';
         return (
             <Provider store={store}>
                 <Head>
@@ -259,7 +266,9 @@ class AppElements extends App {
                     <Conditional if={showComponent}>
                         <div
                             key='content-main'
-                            className={`content-main ${headerClass}`}
+                            className={`content-main 
+                                ${PlatformUtils.isDesktop() ? headerClassDesktop : headerClassMobile} 
+                                ${!PlatformUtils.isDesktop() && isHelpPage ? 'bg-white' : '' }`}
                             ref={this.selfRef}
                         >
                             <Component {...pageProps} deviceType={deviceType}/>

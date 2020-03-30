@@ -121,15 +121,15 @@ const ENV_NODE_VARS = () =>  {
 	const type = process.env.NODE_ENV;
 	switch (type) {
 		case 'development':
-			return NODE_VARS_PRODUCTION;
+			return NODE_VARS_TEST;
 		case 'test':
-			return NODE_VARS_PRODUCTION;
+			return NODE_VARS_TEST;
 		case 'stage':
-			return NODE_VARS_PRODUCTION;
+			return NODE_VARS_STAGE;
 		case 'production':
 			return NODE_VARS_PRODUCTION;
 		default:
-			return NODE_VARS_PRODUCTION;
+			return NODE_VARS_TEST;
 
 	}
 };
