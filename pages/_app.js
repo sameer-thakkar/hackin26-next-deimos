@@ -322,6 +322,7 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
             await store.dispatch(
                 changeLanguage({
                     code: paramLang,
+                    context: ctx
                 }),
             );
         }
@@ -334,15 +335,11 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
     if (isServer) {
         initCookies(req, res, ctx);
         await store.dispatch(
-            changeLanguage({
-                code: cookies[COOKIE.CONTENT_LANG] || 'en',
-            }),
-        );
-        await store.dispatch(
             changeCurrency({
                 currencyCode:
                     cookies[COOKIE.CURRENT_CURRENCY] ||
                     'USD',
+                context: ctx
             })
         );
 
@@ -352,6 +349,7 @@ AppElements.getInitialProps = async ({Component, ctx}) => {
                     cityCode:
                         cookies[COOKIE.CURRENT_CITY_CODE] ||
                         'ROME',
+                    context: ctx
                 })
             );
         }
