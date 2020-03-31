@@ -10,6 +10,8 @@
     "build": "next build",
     "start": "next start",
     "test": "node --version",
+    "build-test": "NODE_ENV=test next build",
+    "deploy-test": "NODE_ENV=test next start",
     "build-staging": "NODE_ENV=staging next build",
     "deploy-staging": "NODE_ENV=staging next start",
     "build-production": "NODE_ENV=production next build",
