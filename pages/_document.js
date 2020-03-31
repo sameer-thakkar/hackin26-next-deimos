@@ -107,8 +107,8 @@ class MyDocument extends Document {
                           title="headout.com"/>
                 </Head>
                 <body>
-                <Main/>
-                <NextScript/>
+                    <Main/>
+                    <NextScript/>
                 </body>
             </Html>
         )
