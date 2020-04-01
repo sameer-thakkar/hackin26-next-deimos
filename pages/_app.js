@@ -306,6 +306,9 @@ class AppElements extends App {
 }
 
 AppElements.getInitialProps = async ({Component, ctx}) => {
+    if (process.browser) {
+        history.go();
+    }
     const {query, store, req, res, pathname, asPath} = ctx;
     const userAgent = req ? req.headers['user-agent'] : navigator.userAgent;
     const deviceType = PlatformUtils.deviceType(userAgent);
