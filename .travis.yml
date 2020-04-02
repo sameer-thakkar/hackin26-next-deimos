@@ -6,6 +6,18 @@ branches:
     - ft-adding-deimos-as-submodule
     - master
 
+matrix:
+  include:
+    - env: APP_ENV=test
+#        AWS_INSTANCE_SG_ID=sg-3679cb48
+#        AWS_LB_SG_ID=sg-27883a59
+#        AWS_INSTANCE_TYPE=t2.small
+    - if: branch = master
+      env: APP_ENV=production
+#        AWS_INSTANCE_SG_ID=sg-f9c0b887
+#        AWS_LB_SG_ID=sg-a3c1b9dd
+#        AWS_INSTANCE_TYPE=m4.large
+
 before_install:
   - sudo apt-get install -y jq zip
   - sudo -H pip install awscli
@@ -17,7 +29,7 @@ before_script:
   - docker info
 
 script:
-  - DIST_URL_PATH=${TRAVIS_TAG:-$TRAVIS_BRANCH} RELEASE_VERSION=${TRAVIS_TAG:-$TRAVIS_BRANCH} npm run build-staging
+  - NODE_ENV=$APP_ENV DIST_URL_PATH=${TRAVIS_TAG:-$TRAVIS_BRANCH} RELEASE_VERSION=${TRAVIS_TAG:-$TRAVIS_BRANCH} npm run build
   - docker build -f ci/Dockerfile -t $TRAVIS_REPO_SLUG:latest .
 
 before_deploy:
@@ -51,6 +63,20 @@ deploy:
     zip_file: next-deimos-$DOCKER_IMAGE_TAG.zip
     on:
       branch: "ft-adding-deimos-as-submodule"
+  - provider: elasticbeanstalk
+    access_key_id: $AWS_ACCESS_KEY_ID
+    secret_access_key: $AWS_SECRET_ACCESS_KEY
+    region: $AWS_DEFAULT_REGION
+    app: "deimos"
+    env: "production-next-deimos"
+    bucket_name: $AWS_EB_S3_BUCKET
+    bucket_path: next-deimos
+    skip_cleanup: true
+    only_create_app_version: true
+    zip_file: next-deimos-$DOCKER_IMAGE_TAG.zip
+    on:
+      branch: "master"
+
 
 after_deploy:
   - echo "Application Deployed!"
