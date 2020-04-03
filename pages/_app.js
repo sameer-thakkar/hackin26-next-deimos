@@ -203,7 +203,7 @@ class AppElements extends App {
     };
 
     shouldShowBreadcrumbs = () =>
-        doesLocationIncludeString('tour', this.props.location);
+        !PlatformUtils.isDesktop() && doesLocationIncludeString('tour', this.props.location);
 
     shouldShowStickyHeaderFooter = (location) =>
         getSourceFromUrl(location) !== 'ios_app' &&
