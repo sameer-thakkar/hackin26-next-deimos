@@ -5,6 +5,7 @@ branches:
   only:
     - ft-adding-deimos-as-submodule
     - master
+    - ft-travis-production-changes
 
 matrix:
   include:
@@ -75,7 +76,7 @@ deploy:
     only_create_app_version: true
     zip_file: next-deimos-$DOCKER_IMAGE_TAG.zip
     on:
-      branch: "ft-adding-deimos-as-submodule"
+      branch: "ft-travis-production-changes"
 
 
 after_deploy:
