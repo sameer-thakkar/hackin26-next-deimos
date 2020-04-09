@@ -4,6 +4,7 @@ import Head from 'next/head';
 import App from 'next/app';
 import Router from 'next/router';
 import cookie from 'nookies';
+import classNames from 'classnames';
 import withRedux from 'next-redux-wrapper';
 import {Provider} from 'react-redux';
 import {fromJS} from 'immutable';
@@ -228,14 +229,13 @@ class AppElements extends App {
         const paramLang = lang;
         const isHelpPage = doesLocationIncludeString('help', location);
         const showStickyHeaderFooter = this.shouldShowStickyHeaderFooter(location);
-        const headerClassDesktop =
-            isBookingFlowPage({currentPage, location}) ||
-            doesLocationIncludeString('help', location)
-                ? ''
-                : 'header-spacing';
-        const headerClassMobile =  !showStickyHeaderFooter || isHelpPage
-            ? 'no-padding'
-            : '';
+        const headerClassDesktop = classNames({
+            ['header-spacing'] :  !(isBookingFlowPage({currentPage, location}) ||
+            doesLocationIncludeString('help', location))
+        });
+        const headerClassMobile = classNames({
+            ['no-padding']:  !showStickyHeaderFooter || isHelpPage
+        });
         return (
             <Provider store={store}>
                 <Head>
