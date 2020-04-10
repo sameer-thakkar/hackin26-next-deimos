@@ -12,6 +12,7 @@ import { fromJS } from 'immutable';
 /* Redux Store/Thunks */
 import { setServerPageStatus } from 'Actions/serverStatus';
 import { fetchCities } from 'Thunks/city';
+import { closeLoginModal } from 'Actions/user';
 import { fetchCurrencies } from 'Thunks/currency';
 import { pingSession } from 'Thunks/session';
 import { fetchLanguages } from 'Thunks/language';
@@ -56,6 +57,7 @@ import { ErrorCode } from 'Server/errors';
 /* Components/Containers */
 import { GoogleTranslate } from 'Components/common/googleTranslate';
 import Footer from 'Containers/common/footer';
+import LoginModal from 'Components/common/loginModal';
 import CommonHeader from 'Containers/common/commonHeader';
 import Notifications from 'Components/core/common/notify';
 import LiveChat from 'Containers/common/liveChat';
@@ -232,6 +234,8 @@ class AppElements extends App {
 			location,
 			cookies,
 			serverStatusCode,
+			user,
+			isLoginModalOpen,
 		} = this.props;
 		const showComponent = !serverStatusCode;
 		const { showTimerPopUp, pageLoaded } = this.state;
@@ -323,6 +327,12 @@ class AppElements extends App {
 						setShowTimerPopUp={this.setShowTimerPopUp}
 						location={location}
 						currentPage={currentPage}
+					/>
+					<LoginModal
+						isOpen={isLoginModalOpen}
+						onClose={() => store.dispatch(closeLoginModal())}
+						user={user}
+						location={location}
 					/>
 				</GoogleTranslate>
 			</Provider>
@@ -431,6 +441,8 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const APIServerStatus = StateUtils.getAPIServerError(store.getState());
 	const APIServerStatusCode = APIServerStatus.statusCode;
 	const serverStatusCode = ErrorCode(pageStatusCode, APIServerStatusCode);
+	const isLoginModalOpen = StateUtils.isLoginModalOpen(store.getState());
+	const user = StateUtils.getUser(store.getState());
 	return {
 		pageProps,
 		host,
@@ -439,6 +451,8 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		deviceType,
 		isServer,
 		location,
+		isLoginModalOpen,
+		user,
 		serverStatusCode,
 	};
 };
