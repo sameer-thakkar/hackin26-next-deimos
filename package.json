@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "repository": "git@github.com:headout/next-deimos.git",
-  "author": "",
+  "author": "tarik@headout.com",
   "license": "MIT",
   "scripts": {
     "dev": "next",
@@ -17,7 +17,14 @@
     "build-production": "NODE_ENV=production next build",
     "deploy-production": "NODE_ENV=production next start",
     "syncDeimosDeoxys": "node syncDeimosDeoxys.js copySrcFromDeimosToDeoxys",
-    "syncDeoxysDeimos": "node syncDeimosDeoxys.js copySrcFromDeoxysToDeimos"
+    "syncDeoxysDeimos": "node syncDeimosDeoxys.js copySrcFromDeoxysToDeimos",
+    "lint": "eslint deimos pages --ext js,jsx",
+    "lint:fix": "eslint --fix deimos pages"
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged"
+    }
   },
   "dependencies": {
     "@headout/aer": "git+https://79a51ca7a1dd4d382d4719fc1e4f50f24605ab7a:x-oauth-basic@github.com/headout/aer.git#f3c52535cf991093adf0da96f6fc16a33c0da4dc",
@@ -27,6 +34,7 @@
     "babel-polyfill": "^6.26.0",
     "babel-register": "^6.26.0",
     "babel-runtime": "^6.26.0",
+    "card-validator": "^6.2.0",
     "classnames": "^2.2.6",
     "cleave.js": "^1.0.6",
     "connect-timeout": "^1.8.0",
@@ -51,9 +59,9 @@
     "moment-timezone": "^0.5.16",
     "morgan": "^1.9.1",
     "next": "^9.2.1",
+    "next-images": "^1.4.0",
     "next-redux-wrapper": "^4.0.0",
     "nookies": "^2.0.8",
-    "nprogress": "^0.2.0",
     "nuka-carousel": "^4.6.6",
     "ouibounce": "0.0.12",
     "prop-types": "^15.7.2",
@@ -92,9 +100,27 @@
     "@types/next": "^8.0.6",
     "@types/node": "^12.7.8",
     "@types/react": "^16.8.0",
+    "babel-eslint": "^10.1.0",
     "babel-plugin-inline-react-svg": "^1.1.0",
     "babel-plugin-module-resolver": "^3.2.0",
-    "next-images": "^1.2.0",
+    "eslint": "4.18.1",
+    "eslint-config-airbnb": "16.1.0",
+    "eslint-config-prettier": "^6.0.0",
+    "eslint-import-resolver-alias": "^1.1.2",
+    "eslint-import-resolver-custom-alias": "^1.2.0",
+    "eslint-import-resolver-webpack": "^0.12.1",
+    "eslint-loader": "^1.9.0",
+    "eslint-plugin-import": "^2.20.2",
+    "eslint-plugin-jsx-a11y": "^6.0.3",
+    "eslint-plugin-prettier": "^3.1.0",
+    "eslint-plugin-react": "^7.7.0",
+    "eslint-plugin-react-hooks": "^2.5.0",
+    "eslint-plugin-typescript": "^0.8.1",
+    "husky": "^2.3.0",
+    "lint-staged": "^8.1.7",
+    "prettier": "^1.18.2",
+    "tslint": "^5.11.0",
+    "tslint-eslint-rules": "^5.3.1",
     "typescript": "^3.0.1"
   }
 }

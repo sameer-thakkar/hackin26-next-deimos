@@ -1,7 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
 import cookie from 'nookies';
-import Router from 'next/router';
 import {fromJS} from 'immutable';
 
 /* Components/Containers */
@@ -17,7 +16,6 @@ import {getCurrentUrl, getBaseUrl, getLocationObjectFromRouter} from 'Utils/urlU
 
 /* Redux Store/Thunks */
 import {fetchUserDetails} from 'Thunks/user';
-import {fetchOrderStatus} from 'Thunks/orderStatus';
 
 const ProfilePageElements = (props) => {
     return (

@@ -32,7 +32,6 @@ import {
     fetchCategoryAndProductsByCategoryId
 } from 'Thunks/category';
 import {fetchProductList} from 'Thunks/productList';
-import {changeCity} from 'Actions/city';
 import {fetchCategoryFeed} from 'Thunks/feed';
 
 /* Constants */

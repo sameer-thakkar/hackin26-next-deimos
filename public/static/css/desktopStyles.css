@@ -18125,6 +18125,7 @@ img[data-src] {
 }
 
 #help-page-header .help-page-header #header-logo-section {
+    display: flex;
     width: 156px;
     height: 24px
 }
@@ -18453,6 +18454,109 @@ img[data-src] {
 
 .core-tooltip-bc .core-tooltip-container {
     left: -195px
+}
+
+.attraction-page-tracker {
+    display: flex;
+    flex-direction: column
+}
+
+.attraction-page-tracker .content-container {
+    display: flex;
+    flex-direction: column;
+    min-width: 1048px;
+    max-width: 1248px;
+    padding: 0 24px;
+    margin: auto
+}
+
+.attraction-page-tracker .content-container .section-container {
+    width: 60%
+}
+
+.attraction-page-tracker .content-container .heading {
+    margin: 1.25em 0 .5em;
+    font-size: 3.55em;
+    font-family: Graphik, Arial, San Fransisco, sans-serif;
+    font-weight: 600;
+    line-height: 1em;
+    color: #444
+}
+
+.attraction-page-tracker .content-container .live-container {
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 2em
+}
+
+.attraction-page-tracker .content-container .live-container .live-text {
+    font-size: 2em;
+    font-family: Avenir, proxima-nova, arial, sans-serif;
+    font-weight: 400;
+    color: #088943
+}
+
+.attraction-page-tracker .content-container .live-container .live-circle-outer {
+    background-color: transparent;
+    border: 1px solid #15d676;
+    border-radius: 50%;
+    height: 12px;
+    width: 12px;
+    margin-right: 1em;
+    align-self: center;
+    position: relative
+}
+
+.attraction-page-tracker .content-container .live-container .live-circle-outer .live-circle-inner {
+    position: absolute;
+    background-color: #15d676;
+    border-radius: 50%;
+    height: 8px;
+    width: 8px;
+    top: 1px;
+    left: 1px;
+    align-self: center
+}
+
+.attraction-page-tracker .content-container .section {
+    font-size: 1.78em;
+    font-family: Avenir, proxima-nova, arial, sans-serif;
+    color: #444;
+    line-height: 1.5em;
+    font-weight: 400
+}
+
+.attraction-page-tracker .content-container .section:first-child, .attraction-page-tracker .content-container .section:nth-child(2) {
+    margin-bottom: 1em
+}
+
+.attraction-page-tracker .embeded-tracker .tracker-container {
+    min-width: 1048px;
+    max-width: 1248px;
+    padding: 0 2.67em;
+    margin: 4em auto
+}
+
+.help-tracker-container {
+    display: flex;
+    flex-direction: row
+}
+
+.help-tracker-container .tracker-text {
+    font-size: 16px;
+    font-family: Avenir, proxima-nova, arial, sans-serif;
+    font-weight: 400;
+    color: #24a1b2
+}
+
+.help-tracker-container .tracker-circle {
+    display: none;
+    background-color: #088943;
+    border-radius: 50%;
+    height: 8px;
+    width: 8px;
+    margin-right: 8px;
+    align-self: center
 }
 
 .cls-1 {
@@ -24433,4 +24537,8 @@ img, video {
 
 .z-auto {
     z-index: auto !important
+}
+
+html{
+    transition: font-size 0s !important;
 }

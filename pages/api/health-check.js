@@ -1,5 +1,5 @@
 export default (req, res) => {
-    res.status(200).json({
-        status: "Ok"
-    });
-}
+	res.status(200).json({
+		status: 'Ok',
+	});
+};

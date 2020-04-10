@@ -1,5 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
+import PropTypes from 'prop-types';
 import cookie from 'nookies';
 import {fromJS} from 'immutable';
 
@@ -26,6 +27,10 @@ const ProfileTypePageElements = (props) => {
         PlatformUtils.isDesktop() ? <ProfilePageDesktop {...props} /> : profileTypePage === PROFILE_PAGE_TAB.BOOKING ?
             <ProfileBookingPage {...props} /> : <ProfileCreditsPage {...props} />
     )
+};
+
+ProfileTypePageElements.propTypes = {
+    params: PropTypes.object
 };
 
 ProfileTypePageElements.getInitialProps = async (ctx) => {

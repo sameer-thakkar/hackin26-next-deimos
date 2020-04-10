@@ -12,24 +12,34 @@ import PlatformUtils from 'Utils/platformUtils';
 
 /*Redux Thunks/Actions */
 import { changePage } from 'Actions/page';
-import {fetchCities} from 'Thunks/city';
+import { fetchCities } from 'Thunks/city';
 
 /* Constants */
 import { PAGE_TYPES } from 'Constants/constants';
-import {getLocationObjectFromRouter} from '../deimos/src/utils/urlUtils';
+import { getLocationObjectFromRouter } from '../deimos/src/utils/urlUtils';
 
-const Error = (props) => {
-    const {statusCode} = props;
-    const desktopError = statusCode === 404 ? <DesktopNotFound {...props} /> : <DesktopError {...props} />;
-    const mobileError = statusCode === 404 ? <MobileNotFound {...props} /> : <MobileError {...props} />;
-    return PlatformUtils.isDesktop() ? desktopError : mobileError;
+const Error = props => {
+	const { statusCode } = props;
+	const desktopError =
+		statusCode === 404 ? (
+			<DesktopNotFound {...props} />
+		) : (
+			<DesktopError {...props} />
+		);
+	const mobileError =
+		statusCode === 404 ? (
+			<MobileNotFound {...props} />
+		) : (
+			<MobileError {...props} />
+		);
+	return PlatformUtils.isDesktop() ? desktopError : mobileError;
 };
 
 Error.getInitialProps = async ({ store, query, pathname, asPath }) => {
-    const location = getLocationObjectFromRouter(query, pathname, asPath);
-    await store.dispatch(changePage(PAGE_TYPES.ERROR));
-    await store.dispatch(fetchCities());
-    return {location}
+	const location = getLocationObjectFromRouter(query, pathname, asPath);
+	await store.dispatch(changePage(PAGE_TYPES.ERROR));
+	await store.dispatch(fetchCities());
+	return { location };
 };
 
 export default Error;
