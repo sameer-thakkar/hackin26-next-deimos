@@ -3,7 +3,7 @@ node_js:
   - "12.15.0"
 branches:
   only:
-    - ft-adding-deimos-as-submodule
+    - ft-production-ready
     - master
 
 before_install:
