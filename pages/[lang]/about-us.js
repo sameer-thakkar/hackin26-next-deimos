@@ -5,11 +5,11 @@ import React from 'react';
 import AboutUsDesktop from 'Components/desktop/aboutus/aboutUs';
 
 const AboutUsPage = () => {
-    return (
-        <>
-            <AboutUsDesktop />
-        </>
-    )
+	return (
+		<>
+			<AboutUsDesktop />
+		</>
+	);
 };
 
 export default AboutUsPage;
