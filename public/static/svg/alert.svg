@@ -184,4 +184,12 @@
 			</g>
 		</g>
 	</symbol>
+	<symbol id='email-sent' viewBox="0 0 32 32" fill="none">
+		<path d="M29.3333 2.66666L14.6666 17.3333" stroke="#545454" stroke-linecap="round" stroke-linejoin="round"/>
+		<path d="M29.3333 2.66666L20 29.3333L14.6666 17.3333L2.66663 12L29.3333 2.66666Z" stroke="#545454" stroke-linecap="round" stroke-linejoin="round"/>
+	</symbol>
+	<symbol id='close' viewBox="0 0 12 12" fill="none">
+		<path d="M11.3333 0.666656L0.666626 11.3333" stroke="#444444" stroke-linecap="round" stroke-linejoin="round"/>
+		<path d="M0.666626 0.666656L11.3333 11.3333" stroke="#444444" stroke-linecap="round" stroke-linejoin="round"/>
+	</symbol>
 </svg>

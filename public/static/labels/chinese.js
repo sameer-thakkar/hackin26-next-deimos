@@ -1,6 +1,6 @@
 export const ZH = {
+	OR: '或者',
 	/* ************* City Page *************** */
-	// mobile citiesFeedPage.jsx
 	CTP_CFP_NOT_IN_YOUR_CITY: '您所在的城市没有该体验？',
 	CTP_CFP_FRET_NOT: '别急，有更多选择等着您',
 	CTP_CFP_BESTSELLERS: {
@@ -973,5 +973,34 @@ export const ZH = {
 			'Free cancellation up to {0} hours before the start of your experience',
 		CANCELLATION_ANYTIME:
 			'Free cancellation anytime before the start of your experience',
+	},
+	LOGIN_MODAL: {
+		TITLE: 'Welcome',
+		SUBTITLE: 'Sign in to see deals, get credits & avail exclusive offers',
+		CONTINUE_BROWSING: 'Continue browsing',
+	},
+	EMAIL_LOGIN: {
+		PLACEHOLDER: 'Email Address',
+		INPUT_ERROR: 'Please enter a valid email address',
+		INVALID: 'Invalid email address',
+		FIELD_DESC:
+			'We’ll send you a link to your email that will instantly sign you in',
+		SEND_LINK: 'Send Link',
+		CHECK: 'Check your email!',
+		EMAIL_SENT: 'Email Sent',
+		INSTRUCTIONS: 'To sign in, tap the button in the email we sent to {0}',
+	},
+	ATTRACTION_TRACKER_PAGE: {
+		HEADING: 'Live Status: Major Attractions Around the World',
+		CONTENT: {
+			TOP:
+				'In the midst of the COVID-19 pandemic, we are maintaining a list of all the important cultural hot-spots of the world and their current status.',
+			MIDDLE:
+				"The majority of these landmarks are CLOSED as of now but we can't wait to see their status turn green to OPEN. And when it does, you can bet Headout will be there to help you experience the best of it.",
+			END: 'Until then, stay safe and be healthy.',
+		},
+		OPEN_IN_NEW_TAB: 'Open in a new tab',
+		LIVE: 'Live Status Updates',
+		TRACK_ATTRACTION: 'Check Attraction Status',
 	},
 };

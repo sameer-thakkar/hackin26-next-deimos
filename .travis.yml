@@ -3,7 +3,7 @@ node_js:
   - "12.15.0"
 branches:
   only:
-    - ft-adding-deimos-as-submodule
+    - ft-production-ready
     - master
     - ft-travis-production-changes
 
@@ -62,7 +62,7 @@ deploy:
     only_create_app_version: true
     zip_file: next-deimos-$DOCKER_IMAGE_TAG.zip
     on:
-      branch: "ft-adding-deimos-as-submodule"
+      branch: "ft-production-ready"
   - provider: elasticbeanstalk
     access_key_id: $AWS_ACCESS_KEY_ID
     secret_access_key: $AWS_SECRET_ACCESS_KEY
@@ -76,7 +76,6 @@ deploy:
     zip_file: next-deimos-$DOCKER_IMAGE_TAG.zip
     on:
       branch: "ft-travis-production-changes"
-
 
 after_deploy:
   - echo "Application Deployed!"
