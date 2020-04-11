@@ -50,7 +50,7 @@ deploy:
     only_create_app_version: true
     zip_file: next-deimos-$DOCKER_IMAGE_TAG.zip
     on:
-      branch: "ft-adding-deimos-as-submodule"
+      branch: "ft-production-ready"
 
 after_deploy:
   - echo "Application Deployed!"
