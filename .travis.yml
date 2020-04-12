@@ -24,6 +24,7 @@ before_install:
   - curl -o- -s -L https://yarnpkg.com/install.sh | bash
 
 before_script:
+  - yarn upgrade
   - yarn
   - aws --version
   - docker info
