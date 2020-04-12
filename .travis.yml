@@ -22,9 +22,9 @@ before_install:
   - sudo apt-get install -y jq zip
   - sudo -H pip install awscli
   - curl -o- -s -L https://yarnpkg.com/install.sh | bash
+  - yarn upgrade
 
 before_script:
-  - yarn upgrade
   - yarn
   - aws --version
   - docker info
