@@ -642,6 +642,9 @@ export const NL = {
 			},
 			EXPLORE: 'Verken Top Cities',
 			BROWSE: 'Blader door Headout Picks',
+			OPT_OUT:
+				'Thanks for supporting us in these testing times. ' +
+				'Your Headout credits have been successfully added.',
 			REFUND: {
 				INFO: {
 					TITLE:

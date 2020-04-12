@@ -602,6 +602,9 @@ export const PT = {
 			},
 			EXPLORE: 'Explore as Cidades Mais Populares',
 			BROWSE: 'Navegue pelas Seleções da Headout',
+			OPT_OUT:
+				'Thanks for supporting us in these testing times. ' +
+				'Your Headout credits have been successfully added.',
 			REFUND: {
 				INFO: {
 					TITLE:

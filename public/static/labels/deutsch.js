@@ -653,6 +653,9 @@ export const DE = {
 			},
 			EXPLORE: 'Die besten Städte entdecken',
 			BROWSE: 'Headout Tipps ansehen',
+			OPT_OUT:
+				'Thanks for supporting us in these testing times. ' +
+				'Your Headout credits have been successfully added.',
 			REFUND: {
 				INFO: {
 					TITLE:

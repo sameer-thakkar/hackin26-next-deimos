@@ -640,6 +640,9 @@ export const EN = {
 			},
 			EXPLORE: 'Explore Top Cities',
 			BROWSE: 'Browse Headout Picks',
+			OPT_OUT:
+				'Thanks for supporting us in these testing times. ' +
+				'Your Headout credits have been successfully added.',
 			REFUND: {
 				INFO: {
 					TITLE:

@@ -685,6 +685,9 @@ export const FR = {
 			},
 			EXPLORE: 'Explorez nos Meilleures Destinations',
 			BROWSE: 'Parcourez la Sélection de Headout',
+			OPT_OUT:
+				'Thanks for supporting us in these testing times. ' +
+				'Your Headout credits have been successfully added.',
 			REFUND: {
 				INFO: {
 					TITLE:

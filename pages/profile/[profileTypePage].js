@@ -22,7 +22,7 @@ import {
 
 /* Redux Store/Thunks */
 import { fetchUserDetails } from 'Thunks/user';
-import { fetchOrderStatus } from 'Thunks/orderStatus';
+import { fetchOrderStatus } from 'Thunks/order';
 import { changePage } from 'Actions/page';
 
 const ProfileTypePageElements = props => {
