@@ -21,8 +21,7 @@ matrix:
 before_install:
   - sudo apt-get install -y jq zip
   - sudo -H pip install awscli
-  - curl -o- -s -L https://yarnpkg.com/install.sh | bash
-  - yarn upgrade
+  - curl -o- -s -L https://yarnpkg.com/install.sh | bash -s -- --version 1.16.0
 
 before_script:
   - yarn
