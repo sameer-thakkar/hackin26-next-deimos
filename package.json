@@ -27,7 +27,7 @@
 		}
 	},
 	"dependencies": {
-		"@headout/aer": "git+https://79a51ca7a1dd4d382d4719fc1e4f50f24605ab7a:x-oauth-basic@github.com/headout/aer.git#f3c52535cf991093adf0da96f6fc16a33c0da4dc",
+		"@headout/aer": "git+https://79a51ca7a1dd4d382d4719fc1e4f50f24605ab7a:x-oauth-basic@github.com/headout/aer.git#57f92b1b4d012c36fdefde25e508e194472fa2a3",
 		"@zeit/next-css": "^1.0.1",
 		"algoliasearch": "^3.27.0",
 		"babel-plugin-extensible-destructuring": "^4.2.0",
