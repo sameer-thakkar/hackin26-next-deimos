@@ -583,8 +583,7 @@ export const ZH = {
 			INVITE_FRIENDS: '邀请朋友',
 		},
 		HELP_SECTION: {
-			DESC:
-				'只需点击即可获得帮助。' + '您也可以使用"帮助"来解答您的问题。',
+			DESC: '只需点击即可获得帮助。您也可以使用"帮助"来解答您的问题。',
 			LINK: '获得帮助',
 		},
 		CREDITS_SECTION: {
