@@ -137,10 +137,10 @@
     background: rgba(0, 0, 0, .5);
     opacity: 1;
     z-index: 999;
-    -webkit-transition123: all .2s ease;
-    -moz-transition123: all .2s ease;
-    -ms-transition123: all .2s ease;
-    -o-transition123: all .2s ease
+    -webkit-transition: all .2s ease;
+    -moz-transition: all .2s ease;
+    -ms-transition: all .2s ease;
+    -o-transition: all .2s ease
 }
 
 .core-modal-container, .core-modal-container .core-modal-content {
@@ -1361,10 +1361,10 @@ body {
     overflow: hidden;
     background: #d8dadf;
     opacity: 0;
-    -webkit-transition123: opacity 1s ease-in;
-    -moz-transition123: opacity 1s ease-in;
-    -ms-transition123: opacity 1s ease-in;
-    -o-transition123: opacity 1s ease-in
+    -webkit-transition: opacity 1s ease-in;
+    -moz-transition: opacity 1s ease-in;
+    -ms-transition: opacity 1s ease-in;
+    -o-transition: opacity 1s ease-in;
 }
 
 .core-carousel-wrapper .core-carousel-slide-wrapper .core-carousel-image {
@@ -1399,10 +1399,10 @@ body {
     -moz-background-clip: padding;
     -webkit-background-clip: padding-box;
     background-clip: padding-box;
-    -webkit-transition123: all .7s ease;
-    -moz-transition123: all .7s ease;
-    -ms-transition123: all .7s ease;
-    -o-transition123: all .7s ease
+    -webkit-transition: background .7s ease;
+    -moz-transition: background .7s ease;
+    -ms-transition: background .7s ease;
+    -o-transition: background .7s ease
 }
 
 .core-carousel-wrapper .core-carousel-indicator .core-carousel-is-dot-active {
@@ -2905,10 +2905,10 @@ p {
     -o-transform: scaleY(0);
     transform-origin: top;
     overflow: hidden;
-    -webkit-transition123: all .2s ease-in-out 0s;
-    -moz-transition123: all .2s ease-in-out 0s;
-    -ms-transition123: all .2s ease-in-out 0s;
-    -o-transition123: all .2s ease-in-out 0s;
+    -webkit-transition: all .2s ease-in-out 0s;
+    -moz-transition: all .2s ease-in-out 0s;
+    -ms-transition: all .2s ease-in-out 0s;
+    -o-transition: all .2s ease-in-out 0s;
     opacity: 0;
     -moz-opacity: 0;
     -khtml-opacity: 0;
@@ -6584,11 +6584,11 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
     -moz-box-shadow: 0 .5em 1.5em 0 rgba(0, 0, 0, .1);
     box-shadow: 0 .5em 1.5em 0 rgba(0, 0, 0, .1);
     margin: 1em;
-    -webkit-transition123: all .2s ease-in-out 0s;
-    -moz-transition123: all .2s ease-in-out 0s;
-    -o-transition123: all .2s ease-in-out 0s;
-    -ms-transition123: all .2s ease-in-out 0s;
-    transition123: all .2s ease-in-out 0s
+    -webkit-transition: all .2s ease-in-out 0s;
+    -moz-transition: all .2s ease-in-out 0s;
+    -o-transition: all .2s ease-in-out 0s;
+    -ms-transition: all .2s ease-in-out 0s;
+    transition: all .2s ease-in-out 0s
 }
 
 .dummy-product-card-wrapper:hover, .product-card-v2-wrapper:hover, .view-all-products-wrapper:hover {
@@ -6683,10 +6683,10 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
     right: 1.5rem;
     width: 2.5rem;
     height: 2.5rem;
-    -webkit-transition123: all .3s ease;
-    -moz-transition123: all .3s ease;
-    -ms-transition123: all .3s ease;
-    -o-transition123: all .3s ease
+    -webkit-transition: all .3s ease;
+    -moz-transition: all .3s ease;
+    -ms-transition: all .3s ease;
+    -o-transition: all .3s ease
 }
 
 .product-card-v2-wrapper .product-card .heart-svg:hover {
@@ -6750,7 +6750,7 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
 .product-card-v2-wrapper .product-card .product-image-wrapper .product-image {
     width: 100%;
     height: 100%;
-    transition123: transform .2s ease-in-out;
+    transition: transform .2s ease-in-out;
     object-fit: cover
 }
 
@@ -7182,7 +7182,7 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
     padding: .5em;
     border-radius: 50%;
     background: rgba(79, 195, 247, .3);
-    transition123: all .3s ease-in-out;
+    transition: all .3s ease-in-out;
     cursor: pointer;
     margin: 2em 0
 }
@@ -7191,12 +7191,12 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
     border-radius: 50%;
     background: rgba(79, 195, 247, .8);
     padding: 1em 1em .6em;
-    transition123: all .3s ease-in-out
+    transition: all .3s ease-in-out
 }
 
 .scroll-indicator .scroll-indicator-inner svg {
     fill: hsla(0, 0%, 100%, .8);
-    transition123: all .3s ease-in-out;
+    transition: all .3s ease-in-out;
     width: 1.8em;
     height: 1.8em
 }
