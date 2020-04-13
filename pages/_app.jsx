@@ -91,6 +91,7 @@ import {
 class AppElements extends App {
 	state = {
 		showTimerPopUp: false,
+		pageLoaded: true,
 	};
 
 	componentDidMount() {
@@ -277,7 +278,7 @@ class AppElements extends App {
 						<LiveChat />
 					</Conditional>
 					<StickyBanner location={location} />
-					<Conditional if={showComponent}>
+					<Conditional if={showComponent && pageLoaded}>
 						<div
 							key='content-main'
 							className={`content-main 
