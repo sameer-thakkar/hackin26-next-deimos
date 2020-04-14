@@ -1,5 +1,7 @@
 /* Node Dependencies */
 import React from 'react';
+import cookie from 'nookies';
+import { fromJS } from 'immutable';
 
 /* Components/Containers */
 import ProductPageDesktop from 'Containers/desktop/productPage';
@@ -72,14 +74,16 @@ ProductPageElements.getMetaScript = ({ product, lang, slots, isServer }) => {
 	});
 };
 
-ProductPageElements.getInitialProps = async ({
-	store,
-	query,
-	req,
-	pathname,
-	asPath,
-	res,
-}) => {
+ProductPageElements.getInitialProps = async (ctx) => {
+	const {
+		store,
+		query,
+		req,
+		pathname,
+		asPath,
+		res,
+	} = ctx;
+	const allCookies = req ? cookie.get(ctx) : cookie.get();
 	const { id, lang } = query;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
@@ -196,6 +200,7 @@ ProductPageElements.getInitialProps = async ({
 		id,
 		lang: lang || 'en',
 		query,
+		cookies: fromJS(allCookies),
 		helmetFunctions: {
 			title: getTitle({ store, params: query }),
 			canonicalUrl: getCanonicalUrl({ store, params: query }),

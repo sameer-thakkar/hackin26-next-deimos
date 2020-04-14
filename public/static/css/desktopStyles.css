@@ -6482,8 +6482,8 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
     -khtml-border-radius: 5px;
     border-radius: 5px;
     margin: 2em 1em;
-    -webkit-transition123: all .3s ease-in-out;
-    transition123: all .3s ease-in-out
+    -webkit-transition: all .3s ease-in-out;
+    transition: all .3s ease-in-out
 }
 
 .cities-list-v2-scroll-wrapper .city-card-v2-wrapper .city-card {
@@ -10516,7 +10516,7 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
     position: absolute;
     width: 100%;
     height: 100%;
-    transition123: all .3s ease-in-out;
+    transition: all .3s ease-in-out;
     background: #cbcbcb
 }
 
