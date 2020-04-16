@@ -373,6 +373,12 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	}
 	const isServer = !!req;
 	const host = cookies[COOKIE.ORIGINAL_HOST_URL];
+	await store.dispatch(
+		setUserAgent({
+			userAgent,
+			host,
+		}),
+	);
 	if (isServer) {
 		initCookies(req, res, ctx);
 		await store.dispatch(
@@ -395,13 +401,6 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 			changeUserProfileType({
 				userProfileType:
 					cookies[COOKIE.USER_PROFILE_TYPE] || ProfileType.ANONYMOUS,
-			}),
-		);
-
-		await store.dispatch(
-			setUserAgent({
-				userAgent,
-				host,
 			}),
 		);
 		const domainConfig = getDomainConfig(host);
