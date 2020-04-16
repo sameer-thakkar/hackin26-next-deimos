@@ -1,0 +1,62 @@
+@import './common.less';
+
+.share-link-wrapper {
+	margin: auto;
+	padding: 1em;
+	padding-top: 0;
+
+	.share-link-header {
+		display: none;
+	}
+
+	.share-link-container {
+		display: flex;
+		margin-left: auto;
+		height: 3.5rem;
+		font-size: 1.2em;
+		.link-text-wrapper {
+			flex: 1;
+			overflow-y: hidden;
+			border: 1.2px solid #bababa;
+			border-right: none;
+			border-radius: 2px 0px 0 2px;
+
+			.link-text {
+				user-select: initial !important;
+				padding: 0.3em 1em;
+				color: #6a6a6a;
+				height: 3.5rem;
+				overflow: hidden;
+				white-space: nowrap;
+				font-size: 1.4rem;
+				line-height: 2.7rem;
+			}
+		}
+		.link-button {
+			background-image: linear-gradient(114deg, #5cdbfd, #4fc3f7);
+			box-shadow: 0 2px 22px 0 rgba(0, 0, 0, 0.1);
+			padding: 0 1em;
+			height: 3.5rem;
+			line-height: 3.6rem;
+			align-self: flex-start;
+			border-top-right-radius: 2px;
+			border-bottom-right-radius: 2px;
+			cursor: pointer;
+
+			span {
+				font-size: 0.9em;
+				color: @white;
+				.-bold();
+			}
+		}
+	}
+	.share-action-container {
+		display: flex;
+		.share-action {
+			display: list-item;
+			margin: 1em 2em 0 2em;
+			font-size: 1.2em;
+			color: @gray;
+		}
+	}
+}

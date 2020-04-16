@@ -1,0 +1,34 @@
+@import '../core/common/colors';
+@import '../core/common/mixins';
+
+.view-all-link {
+	text-decoration: none;
+}
+
+.view-all-link-container {
+	display: inline-flex;
+	align-items: center;
+	cursor: pointer;
+
+	.view-all-link-text {
+		font-size: 1.8rem;
+		color: @core-charcoal;
+	}
+
+	.view-all-link-arrow {
+		width: 2rem;
+		height: 2rem;
+		margin: 0 1rem;
+		.core-transition(all 0.2s ease);
+	}
+
+	&:hover {
+		span {
+			color: @core-blue;
+		}
+		svg {
+			fill: @core-blue;
+			.core-transform(translateX(0.1em));
+		}
+	}
+}

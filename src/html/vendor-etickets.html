@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<!-- host this at /etickets/validate -->
+		<link
+			rel="icon"
+			type="image/png"
+			href="/Static/favicons/favicon-32x32.png"
+			sizes="32x32"
+		/>
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+		/>
+		<link
+			rel="stylesheet"
+			href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"
+			integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u"
+			crossorigin="anonymous"
+		/>
+		<style>
+			@font-face {
+				font-family: 'Graphik-Medium';
+				font-weight: 500;
+				src: url(https://cdn-s3.headout.com/assets/fonts/Graphik-Medium-Web.eot?#iefix);
+				src: url(https://cdn-s3.headout.com/assets/fonts/Graphik-Medium-Web.eot?#iefix)
+						format('eot'),
+					url(https://cdn-s3.headout.com/assets/fonts/Graphik-Medium-Web.woff2)
+						format('woff2'),
+					url(https://cdn-s3.headout.com/assets/fonts/Graphik-Medium-Web.woff)
+						format('woff');
+			}
+			@font-face {
+				font-family: 'Graphik-Regular';
+				font-weight: 400;
+				src: url(https://cdn-s3.headout.com/assets/fonts/Graphik-Regular-Web.eot?#iefix);
+				src: url(https://cdn-s3.headout.com/assets/fonts/Graphik-Regular-Web.eot?#iefix)
+						format('eot'),
+					url(https://cdn-s3.headout.com/assets/fonts/Graphik-Regular-Web.woff2)
+						format('woff2'),
+					url(https://cdn-s3.headout.com/assets/fonts/Graphik-Regular-Web.woff)
+						format('woff');
+			}
+
+			body {
+				text-align: center;
+				background: #f9f9f9;
+			}
+
+			.logo img {
+				width: 30%;
+				margin-top: 3em;
+				margin-bottom: 9em;
+				max-width: 400px;
+			}
+
+			.input-box-text {
+				margin: 20px;
+				font-family: Graphik-Regular, Arial, 'San Fransisco', sans-serif;
+			}
+
+			.input-box input {
+				width: 70%;
+				margin: auto;
+				margin-top: 60px;
+				max-width: 500px;
+				box-shadow: 0 5px 18px 0 rgba(0, 0, 0, 0.1);
+				background: white;
+				border-color: white;
+				border-radius: 3px 3px 3px 3px;
+			}
+
+			.check-details-btn {
+				margin-top: 1em;
+				font-family: Graphik-Medium, Arial, 'San Fransisco', sans-serif;
+				background: rgba(0, 0, 0, 0)
+					linear-gradient(-45deg, rgb(236, 25, 67), rgb(240, 72, 106))
+					repeat scroll 0% 0% / auto padding-box border-box;
+				border: 0px none rgb(84, 84, 84);
+				border-radius: 3px 3px 3px 3px;
+				box-shadow: rgba(0, 0, 0, 0.0980392) 0px 5px 18px 0px;
+				box-sizing: border-box;
+				margin-bottom: 3em;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="logo">
+			<img
+				src="//cdn-imgix.headout.com/assets/images/emails/logo/Headout-New-Logo_Vertical.png?w=400&h=400"
+			/>
+		</div>
+		<div class="input-box-text">
+			<h4>Insert the booking code to know the details</h4>
+		</div>
+		<div class="input-box input-group-lg">
+			<input
+				type="text"
+				class="form-control"
+				placeholder="Booking Code"
+			/>
+		</div>
+		<button type="button" class="check-details-btn btn-lg btn-danger">
+			Check Details
+		</button>
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+		<script
+			src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"
+			integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa"
+			crossorigin="anonymous"
+		></script>
+
+		<script>
+			$('.check-details-btn').click(function() {
+				var code = $('.input-box input').val();
+				if (code != '' && code != null) {
+					window.location.href = '/etickets/validate/' + code;
+				}
+			});
+		</script>
+	</body>
+</html>

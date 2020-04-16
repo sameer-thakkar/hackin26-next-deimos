@@ -1,0 +1,279 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import Link from 'next/link';
+import { connect } from 'react-redux';
+import { List } from 'immutable';
+import Conditional from 'Components/core/common/conditional';
+import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import { strings } from 'Constants/strings';
+import { TOP_PERFORMING_CITIES, POWERED_BY_HEADOUT } from 'Constants/constants';
+import {
+	getWhitelistedCategoryUrl,
+	isNonHeadoutWhitelabel,
+	isWhitelabel,
+} from 'Utils/hostUtils';
+import StateUtils, { getDomainLogoConfig } from 'Utils/stateUtils';
+import Logo from './logo';
+import ProfilePageSvg from 'Static/svg/profile-page.svg';
+import EmbedSVG from 'Components/core/common/embedSVG';
+import SocialMedia from 'Components/core/common/socialMedia';
+import { doesLocationIncludeString, getSourceFromUrl } from 'Utils/urlUtils';
+import PlatformUtils from 'Utils/platformUtils';
+
+class FooterElements extends React.Component {
+	static propTypes = {
+		city: PropTypes.object.isRequired,
+		host: PropTypes.string.isRequired,
+		location: PropTypes.object.isRequired,
+		currentPage: PropTypes.string.isRequired,
+		landingUrl: PropTypes.string,
+		currentCityCode: PropTypes.string,
+		cityCodes: PropTypes.instanceOf(List).isRequired,
+		languageCode: PropTypes.string,
+		logo: PropTypes.object.isRequired,
+	};
+
+	getPageHrefLink = lang => `${lang !== 'en' ? `/[lang]` : ''}/cities/[city]`;
+
+	getCitiesLink = (cityCode, lang) =>
+		`${
+			lang !== 'en' ? `/${lang}` : ''
+		}/cities/${cityCode.toLowerCase().replace('_', '-')}`;
+
+	getShowMoreText = () => {
+		const citiesCount = this.props.cityCodes.size - 7;
+		return `+${citiesCount} more`;
+	};
+
+	shouldHideFooter = () => {
+		const { host, location } = this.props;
+		const isNonHeadoutWhitelabelHost = isNonHeadoutWhitelabel({ host });
+		const isProfilePage = doesLocationIncludeString('profile', location);
+		const isMobileBookingPage =
+			!PlatformUtils.isDesktop() &&
+			doesLocationIncludeString('/book/', location);
+		const isVariantPage =
+			doesLocationIncludeString('svg-variant', location) ||
+			doesLocationIncludeString('seatmap-variant', location);
+		const isInWebviewMode =
+			getSourceFromUrl(location) === 'ios_app' ||
+			getSourceFromUrl(location) === 'android_app';
+		return (
+			isNonHeadoutWhitelabelHost ||
+			host.startsWith('book.') ||
+			isMobileBookingPage ||
+			isProfilePage ||
+			isVariantPage ||
+			isInWebviewMode
+		);
+	};
+
+	render() {
+		const {
+			landingUrl,
+			city: { citiesMap },
+			host,
+			languageCode,
+			logo: { showLogo, showPoweredLogo },
+		} = this.props;
+		if (this.shouldHideFooter()) return null;
+		return (
+			<div className='footer-wrapper' itemScope>
+				<div className='footer'>
+					<div className='branding'>
+						<Logo
+							clickUrl={
+								getWhitelistedCategoryUrl({ host }) ||
+								landingUrl ||
+								'/'
+							}
+							whitewash={false}
+						/>
+						<Conditional if={showLogo && showPoweredLogo}>
+							<div className='powered-by-logo-image-wrapper'>
+								<img
+									src={POWERED_BY_HEADOUT}
+									className='powered-by-logo-image'
+									alt='Powered By Headout'
+								/>
+							</div>
+						</Conditional>
+						<div className='headout-description'>
+							<span>{strings.FT_HEADOUT_EXPERIENCE}</span>
+						</div>
+						<div className='made-with-love'>
+							<LSpan className='text'>
+								{strings.FT_MADE_WITH_LOVE_IN_HEADOUT.firstHalf}
+							</LSpan>
+							<EmbedSVG
+								className='heart-svg'
+								path={ProfilePageSvg}
+								symbolID='heart'
+							/>
+							<LSpan className='text'>
+								{
+									strings.FT_MADE_WITH_LOVE_IN_HEADOUT
+										.secondHalf
+								}
+							</LSpan>
+						</div>
+						<div className='headout-copyright'>
+							<p>&copy; Headout Inc.</p>
+						</div>
+
+						<div className='headout-address'>
+							<div className='address-block'>
+								Headout,Inc.
+								<br />
+								1501 Broadway, 12th Floor, Suite 12036, New
+								York, NY 10036
+							</div>
+
+							<div className='address-block'>
+								Headout UK Ltd
+								<br />
+								14 Grays Inn Road, London, WC1X 8HN, UK
+							</div>
+							<div className='address-block'>
+								Headout Technologies - FZE
+								<br />
+								DSO-THUB-1D-FXD-175,Dubai Silicon Oasis, Dubai,
+								UAE
+							</div>
+						</div>
+					</div>
+					<Conditional if={!isWhitelabel({ host })}>
+						<div className='cities'>
+							<div className='footer-heading'>
+								<LSpan>
+									{strings.STICKY_FOOTER.HEADING.CITIES}
+								</LSpan>
+							</div>
+							{TOP_PERFORMING_CITIES.map(item => (
+								<div>
+									<Link
+										href={this.getPageHrefLink(
+											languageCode,
+										)}
+										as={this.getCitiesLink(
+											item,
+											languageCode,
+										)}
+									>
+										<a>
+											{citiesMap
+												.get(item)
+												.get('displayName')}
+										</a>
+									</Link>
+								</div>
+							))}
+							<div>
+								<Link
+									as={`${
+										languageCode !== 'en'
+											? `/${languageCode}`
+											: ''
+									}/cities`}
+									href={`${
+										languageCode !== 'en' ? `/[lang]` : ''
+									}/cities`}
+								>
+									<a>{this.getShowMoreText()}</a>
+								</Link>
+							</div>
+						</div>
+					</Conditional>
+					<div className='about-us'>
+						<div className='footer-heading'>
+							<LSpan>{strings.CMN_ABOUT_US}</LSpan>
+						</div>
+						<div>
+							<Link as={'/about-us'} href={'/about-us'}>
+								<a rel='noreferrer noopener' target='_blank'>
+									{strings.FT_ABOUT_HEADOUT}
+								</a>
+							</Link>
+						</div>
+						<div>
+							<Link
+								as={`${
+									languageCode ? `/${languageCode}` : ''
+								}/help`}
+								href={`${languageCode ? `/[lang]` : ''}/help`}
+							>
+								<a rel='noreferrer noopener' target='_blank'>
+									{strings.HELP_PAGE.HELP}
+								</a>
+							</Link>
+						</div>
+						<div>
+							<Link href={'/careers'} as={'/careers'}>
+								<a
+									rel='nofollow noreferrer noopener'
+									target='_blank'
+								>
+									{strings.FT_CAREERS}
+								</a>
+							</Link>
+						</div>
+						<div>
+							<Link
+								href={'https://blog.headout.com/'}
+								prefetch={false}
+							>
+								<a rel='noreferrer noopener' target='_blank'>
+									{strings.FT_BLOG}
+								</a>
+							</Link>
+						</div>
+						<div>
+							<Link
+								href={'/privacy-policy'}
+								as={'/privacy-policy'}
+							>
+								<a
+									rel='nofollow noreferrer noopener'
+									target='_blank'
+								>
+									{strings.FT_PRIVACY_POLICY}
+								</a>
+							</Link>
+						</div>
+						<div>
+							<Link href={'/terms-of-use'} as={'/terms-of-use'}>
+								<a
+									rel='nofollow noreferrer noopener'
+									target='_blank'
+								>
+									{strings.FT_TERMS_USE}
+								</a>
+							</Link>
+						</div>
+					</div>
+					<div className='contact'>
+						<div className='footer-heading'>
+							<LSpan>{strings.CMN_CONTACT.text}</LSpan>
+						</div>
+						<SocialMedia />
+					</div>
+				</div>
+			</div>
+		);
+	}
+}
+
+const mapStateToProps = (state, _ownProps) => ({
+	city: state.get('city'),
+	host: StateUtils.getHost(state),
+	landingUrl: StateUtils.getUserLandingUrl(state),
+	cityCodes: StateUtils.getDiscoverableCityCodes(state),
+	currentPage: StateUtils.getCurrentPage(state),
+	currentCityCode: StateUtils.getCurrentCityCode(state),
+	languageCode: StateUtils.getCurrentLanguageCode(state),
+	logo: getDomainLogoConfig(state),
+});
+
+const Footer = connect(mapStateToProps, null)(FooterElements);
+
+export default Footer;

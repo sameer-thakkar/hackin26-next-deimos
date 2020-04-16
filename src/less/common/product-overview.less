@@ -1,0 +1,59 @@
+@import 'common.less';
+
+.product-overview-wrapper {
+	.product-title {
+		margin-bottom: 1em;
+		text-align: left;
+
+		h1 {
+			font-size: 2.4em !important;
+			font-family: Graphik;
+			font-weight: 500;
+		}
+	}
+
+	.product-cashback {
+		background-color: @blue;
+		padding: 0.5em 1em;
+		.-border-radius(2px);
+		width: 12em;
+		text-align: center;
+		margin-bottom: 1em;
+
+		span {
+			color: white;
+		}
+	}
+
+	.product-overview-list {
+		display: flex;
+		justify-content: space-around;
+
+		.product-overview-list-item {
+			overflow: hidden;
+			margin: 1.25em 0em;
+
+			.product-overview-item-svg,
+			.product-overview-item-text {
+				display: inline-block;
+				float: left;
+			}
+
+			.product-overview-item-svg {
+				margin-right: 0.75em;
+
+				svg {
+					fill: @cyan;
+					width: 1.8em;
+					height: 1.8em;
+				}
+			}
+
+			.product-overview-item-text {
+				span {
+					color: @cyan;
+				}
+			}
+		}
+	}
+}

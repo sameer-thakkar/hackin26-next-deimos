@@ -1,0 +1,83 @@
+@import '../common/variables';
+
+.why-headout-strip-container {
+	display: flex;
+	flex-direction: column;
+	border-top: #f8f8f8 1em solid;
+	border-bottom: #f8f8f8 1em solid;
+	background: @white;
+	padding: 4.6em 7em;
+	align-items: center;
+
+	.title {
+		font-family: @font-family-bold;
+		font-weight: 300;
+		font-size: 3em;
+		text-align: center;
+	}
+
+	.title-separator {
+		border: 0.1em solid #ffbb58;
+		width: 10em;
+
+		margin: 2.4em 0 0;
+	}
+
+	.content {
+		display: flex;
+		justify-content: center;
+		margin-top: 8em;
+
+		.vertical-separator {
+			width: 0.2em;
+			height: 13em;
+			border: 0.1em solid #d8d9de;
+			margin: 0;
+			box-sizing: inherit;
+		}
+
+		.why-block {
+			display: flex;
+			flex-direction: column;
+			width: 25em;
+			margin: 0 4em;
+			align-items: center;
+
+			.block-svg {
+				max-width: 15.6em;
+				height: 5.6em;
+			}
+			.block-title {
+				font-family: @font-family-bold;
+				font-size: 1.8em;
+				font-weight: 500;
+				padding: 1em 0 0.4em 0;
+
+				svg {
+					width: 5.6em;
+					height: 1em;
+				}
+
+				.trustpilot-stars {
+					display: flex;
+					align-items: center;
+				}
+
+				.trustpilot-stars-text {
+					margin-right: 0.25em;
+					transform: translateY(1px);
+				}
+			}
+			.block-description {
+				font-family: @font-family;
+				color: #9a9a9a;
+				display: inline-block;
+				word-wrap: break-word;
+				white-space: normal;
+				text-align: center;
+				font-size: 1.4em;
+				width: 16em;
+			}
+		}
+	}
+}

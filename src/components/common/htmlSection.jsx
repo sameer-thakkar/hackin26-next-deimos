@@ -1,0 +1,44 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import { withRouter } from 'next/router';
+import DangerousHTML from '../core/common/dangerousHTML';
+import Conditional from '../core/common/conditional';
+
+const HtmlSectionFragment = props => {
+	const {
+		id,
+		disableTranslate,
+		heading,
+		htmlContent = '',
+		isCustomPage,
+		router: { query: { lang } = { lang: 'en' } },
+	} = props;
+	const className = disableTranslate ? 'notranslate' : 'translate';
+	const whiteSpaceStrippedContent = htmlContent.replace(/[\s]+/g, ' ');
+	return (
+		<div className='html-section' id={id}>
+			<Conditional if={heading}>
+				<div className='sub-header'>
+					<h2>{heading}</h2>
+				</div>
+			</Conditional>
+			<DangerousHTML
+				className={`${isCustomPage ? '' : 'html-content'} ${className}`}
+				html={whiteSpaceStrippedContent}
+			/>
+		</div>
+	);
+};
+
+HtmlSectionFragment.propTypes = {
+	id: PropTypes.string,
+	heading: PropTypes.string,
+	params: PropTypes.object.isRequired,
+	htmlContent: PropTypes.string.isRequired,
+	disableTranslate: PropTypes.bool,
+	isCustomPage: PropTypes.bool,
+};
+
+const HtmlSection = withRouter(HtmlSectionFragment);
+
+export default HtmlSection;

@@ -1,0 +1,153 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import { connect } from 'react-redux';
+import { List, Map } from 'immutable';
+import BannerCarousel from 'Components/mobile/bannerCarousel';
+import SearchBox from 'Components/common/searchBox';
+import {
+	BANNER_IMAGE_URLS_MOBILE,
+	PAGE_TYPES,
+	SEARCH_LOCATION,
+	SORT_TYPE,
+} from 'Constants/constants';
+import {
+	mapDispatchToProps,
+	mapStateToProps,
+	mergeProps,
+	sendHomePageViewEvent,
+} from 'Utils/homePage';
+import Banner from 'Models/banner';
+import CircularCityList from 'Components/mobile/circularCityList';
+import PageLoader from 'Components/core/common/pageLoader';
+import Heading from 'Components/common/heading';
+import { strings } from 'Constants/strings';
+import LH1 from 'Components/core/common/localizedTags/localizedHeading1';
+import ProductCardGrid from 'Components/mobile/productCardGrid';
+import CategoryCardList from 'Components/mobile/categoryCardList';
+import HelmetUtilities from 'Utils/helmetUtils';
+import EmergencyBanner from 'Components/common/emergencyBanner';
+
+class HomePage extends React.Component {
+	static propTypes = {
+		paramLang: PropTypes.string,
+		cityCodes: PropTypes.instanceOf(List).isRequired,
+		citiesMap: PropTypes.instanceOf(Map).isRequired,
+		categoryIds: PropTypes.instanceOf(List).isRequired,
+		categoryMap: PropTypes.instanceOf(Map).isRequired,
+		bestSellerProductIds: PropTypes.instanceOf(List).isRequired,
+		onMountDispatch: PropTypes.func.isRequired,
+		onUpdateDispatch: PropTypes.func.isRequired,
+		host: PropTypes.string.isRequired,
+	};
+
+	componentDidMount() {
+		const { onMountDispatch } = this.props;
+		sendHomePageViewEvent();
+		onMountDispatch();
+	}
+
+	getBanners = () =>
+		new List(
+			BANNER_IMAGE_URLS_MOBILE.map(
+				url =>
+					new Banner({
+						imageUrl: url,
+						redirectUrl: '',
+						imageHtml: '',
+					}),
+			),
+		);
+
+	handleSearchFocus = () => {
+		const top = this.searchContainer.offsetTop - 100;
+		if (window) {
+			window.scrollTo(0, top);
+		}
+	};
+
+	render() {
+		const {
+			paramLang,
+			cityCodes,
+			citiesMap,
+			categoryIds,
+			categoryMap,
+			bestSellerProductIds,
+			helmetFunctions,
+		} = this.props;
+		if (!citiesMap) return <PageLoader />;
+		return (
+			<div className='feed-page-wrapper'>
+				<HelmetUtilities {...helmetFunctions} />
+				<EmergencyBanner isGlobalHomePage={true} />
+				<BannerCarousel
+					banners={this.getBanners()}
+					className='main-page-banner'
+					pageType={PAGE_TYPES.NON_CITY_FEED}
+				/>
+				<div
+					className='feed-container search-feed-container'
+					ref={node => (this.searchContainer = node)}
+				>
+					<SearchBox
+						currentPage={PAGE_TYPES.NON_CITY_FEED}
+						onFocusCallback={this.handleSearchFocus}
+						searchLocation={SEARCH_LOCATION.MID}
+					/>
+				</div>
+				<div className='feed-container no-top-padding'>
+					<Heading className='feed-elements-heading no-top-margin'>
+						<LH1>{strings.CT_HEADER}</LH1>
+					</Heading>
+					<CircularCityList
+						paramLang={paramLang}
+						cityCodes={cityCodes}
+						citiesMap={citiesMap}
+						imageInView={4}
+						showViewAll={true}
+					/>
+				</div>
+				<div className='feed-container no-top-padding'>
+					<Heading
+						headingDesc={strings.CTP_CFP_HEADOUT_PICKS.description}
+						className='feed-elements-heading'
+					>
+						<LH1>{strings.CTP_CFP_HEADOUT_PICKS.title}</LH1>
+					</Heading>
+					<ProductCardGrid
+						productIds={bestSellerProductIds}
+						showCityName={false}
+						showMoreText={strings.CMN_VIEW_ALL}
+						showMoreLink={`${
+							paramLang ? `/${paramLang}` : ''
+						}/tours/new-york?sort-type=${SORT_TYPE.POPULARITY}`}
+						showMoreLinkHref={`${
+							paramLang ? '/[lang]' : ''
+						}/tours/[city]?sort-type=${SORT_TYPE.POPULARITY}`}
+						horizontal={true}
+					/>
+				</div>
+				<div className='feed-container'>
+					<Heading
+						headingDesc={strings.CTP_CFP_COLLECTIONS.description}
+						className='feed-elements-heading'
+					>
+						<LH1>{strings.CTP_CFP_COLLECTIONS.title}</LH1>
+					</Heading>
+					<CategoryCardList
+						paramLang={paramLang}
+						categoryMap={categoryMap}
+						categoryIds={categoryIds}
+						showViewMore={false}
+					/>
+				</div>
+			</div>
+		);
+	}
+}
+
+const connectPage = connect(mapStateToProps, mapDispatchToProps, mergeProps);
+
+const createHomePage = comp => connectPage(comp);
+
+export default createHomePage(HomePage);

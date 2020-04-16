@@ -1,0 +1,691 @@
+import React from 'react';
+import { connect } from 'react-redux';
+import { Cookies, withCookies } from 'react-cookie';
+import { withRouter } from 'react-router';
+import PropTypes from 'prop-types';
+import EnvUtils from 'Utils/envUtils';
+import StateUtils from 'Utils/stateUtils';
+import Rating from 'Components/common/rating';
+import Gen from 'Utils/gen';
+import BookingUtils from 'Utils/bookingUtils';
+import SeatmapUtils from 'Utils/seatmapUtils';
+import { isSeatmap } from 'Utils/bookingFlowUtils';
+import PromoUtils from 'Utils/promoUtils';
+import EmbedSvg from 'Components/core/common/embedSVG';
+import {
+	getBillableCurrency,
+	getBillablePrice,
+	getCashbackAmount,
+	getConversionString,
+	getCouponCashbackAmount,
+	getCurrency,
+	getDiscount,
+	getExtraChargesList,
+	getFinalPrice,
+	getInventoryDiscount,
+	getOriginalPrice,
+	getPriceBreakup,
+	getPricePayable,
+	getPriceSaved,
+	getProductCashbackAmount,
+	getWalletCreditsUsedForBooking,
+} from 'Utils/breakupUtils';
+import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
+import PromoCode from './promoCode';
+/* Components */
+import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
+import { PROFILE_TYPE } from 'Constants/constants';
+import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LP from 'Components/core/common/localizedTags/localizedParagraph';
+import AvailabilityText from './availabilityText';
+import LoginWrapper from 'Components/common/loginWrapper';
+import Conditional from 'Components/core/common/conditional';
+/* Constants */
+import { strings } from 'Constants/strings';
+import { setPromoCode } from 'Actions/booking';
+import { showCashbackInfoSection } from 'Utils/hostUtils';
+
+if (!EnvUtils.isServer()) {
+	require('Less/mobile/booking-summary-card.less');
+}
+
+class BookingSummaryCardElements extends React.PureComponent {
+	static propTypes = {
+		product: PropTypes.object.isRequired,
+		booking: PropTypes.object.isRequired,
+		pricing: PropTypes.object.isRequired,
+		paxSelections: PropTypes.array,
+		profileType: PropTypes.string,
+		priceProfile: PropTypes.object,
+		currency: PropTypes.object.isRequired,
+		onSetPromoCode: PropTypes.func.isRequired,
+		originalPriceProfileId: PropTypes.number,
+		breakup: PropTypes.object,
+		onFetchBreakup: PropTypes.func.isRequired,
+		onFetchSeatmapBreakup: PropTypes.func.isRequired,
+		user: PropTypes.object,
+		onPromoCodeApply: PropTypes.func,
+		onPromoCodeInputChange: PropTypes.func.isRequired,
+		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		host: PropTypes.string.isRequired,
+	};
+
+	componentDidMount() {
+		const { booking, pricing } = this.props;
+		this.isSeatmapProduct = isSeatmap(pricing);
+		this.fetchBreakup({ booking, pricing });
+	}
+
+	componentWillReceiveProps(nextProps) {
+		const { user: nextUser, booking: nextBooking } = nextProps;
+		const { user, booking } = this.props;
+		const hasCustomerCountChanged =
+			booking.get('selectionMap') !== nextBooking.get('selectionMap') ||
+			booking.get('groupSize') !== nextBooking.get('groupSize');
+		const shallApplyPromoCode = nextBooking.getIn([
+			'promoObject',
+			'shallApplyPromoCode',
+		]);
+		if (
+			user !== nextUser ||
+			hasCustomerCountChanged ||
+			shallApplyPromoCode
+		) {
+			this.fetchBreakup(nextProps);
+		}
+	}
+
+	getDateTime = () => {
+		const { booking, pricing } = this.props;
+		const constructedDateTimeData = BookingUtils.getConstructedDateTimeData(
+			booking,
+			pricing,
+		);
+		return constructedDateTimeData.timeWithoutSeconds
+			? `${constructedDateTimeData.timeWithoutSeconds}, ${constructedDateTimeData.expandedDate}`
+			: `${constructedDateTimeData.expandedDate}`;
+	};
+
+	getTicketDescription = () =>
+		this.isSeatmapProduct
+			? SeatmapUtils.getTicketDescription(
+					this.props.booking,
+					this.props.pricing,
+			  )
+			: BookingUtils.getTicketDescription(
+					this.props.booking,
+					this.props.pricing,
+			  );
+
+	getBreakupInfo = () => {
+		const { breakup, booking, user } = this.props;
+		const currency = getCurrency(breakup);
+		const walletCreditsUsed = getWalletCreditsUsedForBooking(breakup);
+		const pricePayable = getPricePayable(breakup);
+		const priceAsString = Gen.formatPrice(pricePayable, currency);
+		const billableCurrency = getBillableCurrency(breakup);
+		const billablePrice = getBillablePrice(breakup);
+		const billablePriceAsString = Gen.formatPrice(
+			billablePrice,
+			billableCurrency,
+		);
+		const conversionString = getConversionString(breakup);
+		const promoCodeDiscount = getDiscount(breakup);
+		const inventoryDiscount = getInventoryDiscount(breakup);
+		const appliedPromoCode = PromoUtils.getAppliedPromoCode(booking);
+		const couponDiscountAsString = Gen.formatPrice(
+			promoCodeDiscount,
+			currency,
+		);
+		const inventoryDiscountAsString = Gen.formatPrice(
+			inventoryDiscount,
+			currency,
+		);
+		const cashbackAmount = getCashbackAmount(breakup);
+		const cashbackAsString = Gen.formatPrice(cashbackAmount, currency);
+		const cashbackText = strings.formatString(
+			user ? strings.CP_RECEIVE_CASHBACK : strings.CNF_CASHBACK_ELIGIBLE,
+			cashbackAsString,
+		);
+		const productCashback = getProductCashbackAmount(breakup);
+		const productCashbackAsString = Gen.formatPrice(
+			productCashback,
+			currency,
+		);
+		const couponCashback = getCouponCashbackAmount(breakup);
+		const couponCashbackAsString = Gen.formatPrice(
+			couponCashback,
+			currency,
+		);
+		const walletCreditsAsString = Gen.formatPrice(
+			walletCreditsUsed,
+			currency,
+		);
+		const selectionText = BookingUtils.getPeopleDescription(booking);
+		const pricesWithSelections = this.isSeatmapProduct
+			? SeatmapUtils.getPricesWithSelections(booking)
+			: null;
+		const originalPrice = getOriginalPrice(breakup);
+		const originalPriceAsString = Gen.formatPrice(originalPrice, currency);
+		const finalPrice = getFinalPrice(breakup);
+		const finalPriceAsString = Gen.formatPrice(finalPrice, currency);
+		const priceSavedAmount = getPriceSaved(breakup);
+		const priceSavedAsString = Gen.formatPrice(priceSavedAmount, currency);
+		return {
+			currency,
+			priceAsString,
+			billableCurrency,
+			billablePriceAsString,
+			conversionString,
+			promoCodeDiscount,
+			inventoryDiscount,
+			appliedPromoCode,
+			couponDiscountAsString,
+			inventoryDiscountAsString,
+			cashbackAmount,
+			cashbackText,
+			cashbackAsString,
+			productCashback,
+			productCashbackAsString,
+			priceSavedAmount,
+			priceSavedAsString,
+			couponCashback,
+			couponCashbackAsString,
+			walletCreditsUsed,
+			walletCreditsAsString,
+			selectionText,
+			pricesWithSelections,
+			originalPriceAsString,
+			finalPriceAsString,
+		};
+	};
+
+	getExtraChargesHTML = () => {
+		const { breakup } = this.props;
+		const currency = getCurrency(breakup);
+		const extraChargesList = getExtraChargesList(breakup);
+		return extraChargesList
+			? extraChargesList.map((item, index) => {
+					const { name, value } = item;
+					let itemName = name;
+					let tooltip = null;
+					const valueAsString = Gen.formatPrice(value, currency);
+					if (name === 'Fees') {
+						itemName = strings.EXTRA_CHARGES.SERVICE_FEE.TEXT;
+						tooltip = (
+							<BreakupItemTooltip
+								className='service-fee-tooltip'
+								text={itemName}
+								tooltipHTML={
+									<LP>
+										{
+											strings.EXTRA_CHARGES.SERVICE_FEE
+												.TOOLTIP_TEXT
+										}
+									</LP>
+								}
+							/>
+						);
+					}
+					return (
+						<div className='breakup-item-wrapper' key={index}>
+							<div className='breakup-item'>
+								<span className='block item-name'>
+									{tooltip || itemName}
+								</span>
+								<span className='block value'>
+									{valueAsString}
+								</span>
+							</div>
+						</div>
+					);
+			  })
+			: null;
+	};
+
+	getPaxSelectionPrices = () => {
+		const {
+			paxSelections,
+			pricing,
+			priceProfile,
+			originalPriceProfileId,
+			currency,
+		} = this.props;
+		const finalProfilePersons = priceProfile.get('persons');
+		const originalProfilePersons = pricing.getIn([
+			'priceProfileMap',
+			String(originalPriceProfileId),
+			'persons',
+		]);
+		return paxSelections.map(({ type, number }, index) => {
+			const originalPrice = originalProfilePersons
+				.find(profile => profile.get('type') === type)
+				.get('price');
+			const finalPrice = finalProfilePersons
+				.find(profile => profile.get('type') === type)
+				.get('price');
+			return (
+				<div className='breakup-item-wrapper' key={index}>
+					<div className='breakup-item'>
+						<LSpan className='block bolder item-name'>
+							{`${number} ${
+								strings.CP_PERSON_TYPES[type][
+									`${number > 1 ? 'plural' : 'singular'}`
+								]
+							}`}
+						</LSpan>
+						<div className='block-inline-flex'>
+							{finalPrice < originalPrice && (
+								<span className='block stoked'>
+									{Gen.formatPrice(
+										originalPrice * number,
+										currency,
+									)}
+								</span>
+							)}
+							<span className='block bold value'>
+								{Gen.formatPrice(finalPrice * number, currency)}
+							</span>
+						</div>
+					</div>
+				</div>
+			);
+		});
+	};
+
+	getPaxBreakup = () => {
+		const { profileType } = this.props;
+		const { selectionText, finalPriceAsString } = this.getBreakupInfo();
+		switch (profileType) {
+			case PROFILE_TYPE.PER_PERSON: {
+				return this.getPaxSelectionPrices();
+			}
+			case PROFILE_TYPE.PER_GROUP: {
+				return selectionText && !this.isSeatmapProduct ? (
+					<div className='breakup-item-wrapper'>
+						<div className='breakup-item'>
+							<span className='block bolder item-name'>
+								{selectionText}
+							</span>
+							<span className='block bold value'>
+								{finalPriceAsString}
+							</span>
+						</div>
+					</div>
+				) : null;
+			}
+			default:
+				return null;
+		}
+	};
+
+	fetchBreakup = ({ booking, pricing }) => {
+		if (this.isSeatmapProduct) {
+			this.props.onFetchSeatmapBreakup({
+				id: booking.get('id'),
+				booking,
+				pricing,
+			});
+		} else {
+			this.props.onFetchBreakup({
+				id: booking.get('id'),
+				booking,
+				pricing,
+			});
+		}
+	};
+
+	checkoutPageSvg = require('Static/svg/checkout.svg');
+
+	boostersSvg = require('Static/svg/boosters.svg');
+
+	renderPriceSummary = () => {
+		const {
+			product,
+			breakup,
+			booking,
+			user,
+			onPromoCodeApply,
+			onPromoCodeInputChange,
+			onSetPromoCode,
+			cookies,
+			host,
+		} = this.props;
+
+		const {
+			priceAsString,
+			billableCurrency,
+			promoCodeDiscount,
+			appliedPromoCode,
+			currency,
+			couponCashback,
+			cashbackAmount,
+			cashbackAsString,
+			cashbackText,
+			couponDiscountAsString,
+			priceSavedAmount,
+			priceSavedAsString,
+			pricesWithSelections,
+			walletCreditsUsed,
+			walletCreditsAsString,
+		} = this.getBreakupInfo();
+		const extraChargesList = getExtraChargesList(breakup);
+		const isFreeCancellation = false;
+		const tooltipText = user ? (
+			<div className='product-page-tooltip'>
+				<LSpan>
+					{strings.formatString(
+						strings.BBC_CASHBACK_INFO,
+						cashbackAsString || '',
+					)}
+				</LSpan>
+			</div>
+		) : (
+			<div>
+				<LSpan>
+					{strings.formatString(
+						strings.BBC_LOGIN_INFO,
+						cashbackAsString || '',
+					)}
+				</LSpan>
+				<LoginWrapper user={user} />
+			</div>
+		);
+		return (
+			<div className='price-summary'>
+				<div className='price-summary-container'>
+					{this.getPaxBreakup()}
+					{this.isSeatmapProduct
+						? pricesWithSelections.map(
+								({ type, number, price }, i) => (
+									<div
+										key={i}
+										className='breakup-item-wrapper'
+									>
+										<div className='breakup-item'>
+											<span className='block bolder item-name'>
+												{number} {type.toLowerCase()}
+											</span>
+											<span className='block bold value'>
+												{Gen.formatPrice(
+													number * price,
+													currency,
+												)}
+											</span>
+										</div>
+									</div>
+								),
+						  )
+						: null}
+					{this.getExtraChargesHTML()}
+					<Conditional if={walletCreditsUsed}>
+						<div className='breakup-item-wrapper'>
+							<div className='breakup-item'>
+								<span className='block item-name'>
+									Headout Wallet
+								</span>
+								<span className='block lighter value'>
+									- {walletCreditsAsString}
+								</span>
+							</div>
+						</div>
+					</Conditional>
+					{promoCodeDiscount || couponCashback ? (
+						<div className='breakup-item-wrapper'>
+							<div className='breakup-item promo-code-applied'>
+								<span className='block item-name'>
+									<span className='promo-code'>
+										{appliedPromoCode}
+									</span>{' '}
+									Applied{' '}
+									<EmbedSvg
+										path={this.checkoutPageSvg}
+										symbolID='check-icon'
+									/>
+								</span>
+								<span className='block value'>
+									{promoCodeDiscount
+										? `- ${couponDiscountAsString}`
+										: `${
+												billableCurrency
+													? billableCurrency.get(
+															'localSymbol',
+													  )
+													: ''
+										  }0`}
+								</span>
+							</div>
+						</div>
+					) : null}
+					<PromoCode
+						booking={booking}
+						product={product}
+						onSetPromoCode={onSetPromoCode}
+						onPromoCodeApply={onPromoCodeApply}
+						onPromoCodeInputChange={onPromoCodeInputChange}
+						user={user}
+					/>
+					{/* Todo: below will include product & coupon cashback */}
+					{cashbackAmount &&
+					showCashbackInfoSection(cookies, host) ? (
+						<BreakupItemTooltip
+							text={cashbackText}
+							tooltipHTML={tooltipText}
+						/>
+					) : null}
+
+					<Conditional
+						if={
+							billableCurrency.get('code') !==
+							currency.get('code')
+						}
+					>
+						<BreakupItemTooltip
+							text={
+								billableCurrency
+									? strings.formatString(
+											strings.CP_BILLABLE.CURRENCY,
+											billableCurrency.get('code'),
+									  )
+									: null
+							}
+							tooltipHTML={
+								<LP>
+									{billableCurrency
+										? strings.formatString(
+												strings.CP_BILLABLE.DESCRIPTION,
+												<b>{currency.get('code')}</b>,
+												<b>
+													{billableCurrency.get(
+														'code',
+													)}
+												</b>,
+										  )
+										: null}
+								</LP>
+							}
+						/>
+					</Conditional>
+
+					{!(extraChargesList && extraChargesList.size > 0) ? (
+						<LP className='cvr-boosters no-additional-fee'>
+							<EmbedSvg
+								path={this.boostersSvg}
+								symbolID='no-additonal-fee'
+							/>{' '}
+							{strings.CVRB.NO_ADDITIONAL_FEE}
+						</LP>
+					) : null}
+
+					{isFreeCancellation ? (
+						<LP className='cvr-boosters free-cancellation'>
+							<EmbedSvg
+								path={this.boostersSvg}
+								symbolID='free-cancellation'
+							/>
+							{`${
+								strings.CVRB.FREE_CANCELLATION
+							} ${new Date().toJSON().slice(0, 10)}`}
+						</LP>
+					) : null}
+				</div>
+				<div className='price-summary-inner-wrapper'>
+					<div className='breakup-item-wrapper'>
+						<div className='breakup-item total-payable'>
+							<LSpan className='block bolder fs-19 item-name'>
+								{strings.CP_TOTAL_PAYABLE}
+							</LSpan>
+							<span className='block bolder fs-19 value'>
+								{priceAsString}
+							</span>
+						</div>
+					</div>
+					<div className='breakup-item-wrapper'>
+						<div className='breakup-item'>
+							<Conditional if={priceSavedAmount > 0}>
+								<div className='value discount-box'>
+									<EmbedSvg
+										path={this.checkoutPageSvg}
+										symbolID='saved-money'
+										className='saved-money'
+									/>
+									<LSpan>{strings.YOU_SAVED}&nbsp;</LSpan>{' '}
+									<span className='bold'>
+										{priceSavedAsString}
+									</span>
+								</div>
+							</Conditional>
+						</div>
+					</div>
+				</div>
+			</div>
+		);
+	};
+
+	render() {
+		const { product, breakup, booking, pricing } = this.props;
+		const isLimitedSeats = false;
+		const priceBreakup = getPriceBreakup(breakup);
+		const { name, averageRating, reviewCount } = product;
+		const { inventoryMapByDateTime } = pricing;
+		const { selectedDate, selectedTime, selectedTourId } = booking;
+		const getVariantsInformation = inventoryMapByDateTime.hasIn([
+			selectedDate,
+			selectedTime,
+		])
+			? inventoryMapByDateTime.getIn([selectedDate, selectedTime])
+			: undefined;
+		const tourInformation = getVariantsInformation
+			? getVariantsInformation.find(
+					item => item.get('tourId') === selectedTourId,
+			  )
+			: null;
+		const { availability, remaining } = tourInformation;
+		return (
+			<div className='booking-summary-container'>
+				<div className='product-summary'>
+					<p className='name'>{name}</p>
+					<Conditional if={reviewCount > 0}>
+						<div className='review'>
+							<Rating
+								value={averageRating}
+								fillColor='#ffbb58'
+								emptyColor='#fff'
+							/>
+							<p className='review-count'>
+								{reviewCount} reviews
+							</p>
+						</div>
+					</Conditional>
+				</div>
+				<div className='booking-summary'>
+					<p>
+						<EmbedSvg
+							path={this.checkoutPageSvg}
+							symbolID='calendar-icon'
+						/>
+						{this.getDateTime()}
+					</p>
+					{this.getTicketDescription() ? (
+						<p>
+							<EmbedSvg
+								path={this.checkoutPageSvg}
+								symbolID='variant-icon'
+							/>
+							{this.getTicketDescription()}
+						</p>
+					) : null}
+					<AvailabilityText
+						availability={availability}
+						remaining={remaining}
+						isSeatmapFlow={false}
+					/>
+					<Conditional if={isLimitedSeats}>
+						<LP className='cvr-boosters timer'>
+							<EmbedSvg
+								path={this.boostersSvg}
+								symbolID='timer'
+							/>
+							<LSpan>{strings.CVRB.SELL_OUT_SOON}</LSpan>
+						</LP>
+					</Conditional>
+					<div className='bite bite-left' />
+					<div className='bite bite-right' />
+				</div>
+				{priceBreakup ? this.renderPriceSummary() : null}
+			</div>
+		);
+	}
+}
+
+const mapStateToProps = (state, ownProps) => {
+	const { id } = ownProps.params;
+	const product = StateUtils.getProduct(state, id);
+	const pricing = StateUtils.getPricing(state, id);
+	const booking = StateUtils.getBooking(state, id);
+	const breakup = StateUtils.getBreakup(state, id);
+	const user = StateUtils.getUser(state);
+	const inventory = BookingUtils.getSelectedInventory(pricing, booking);
+	const priceProfile = BookingUtils.getPriceProfile(pricing, booking);
+	const profileType = priceProfile && priceProfile.get('type');
+	const paxSelections = BookingUtils.getPeopleSelections(booking);
+	const originalPriceProfileId = inventory.get('originalPriceProfileId');
+	const currency = product.get('currency');
+	const host = StateUtils.getHost(state);
+	return {
+		product,
+		pricing,
+		booking,
+		profileType,
+		paxSelections,
+		breakup,
+		user,
+		priceProfile,
+		originalPriceProfileId,
+		currency,
+		host,
+	};
+};
+
+export const mapDispatchToProps = (dispatch, ownProps) => ({
+	onFetchBreakup({ id, booking, pricing }) {
+		dispatch(fetchBreakup({ id, booking, pricing }));
+	},
+	onFetchSeatmapBreakup({ id, booking, pricing }) {
+		dispatch(fetchSeatmapBreakup({ id, booking, pricing }));
+	},
+	onSetPromoCode(promoCode) {
+		dispatch(setPromoCode({ id: ownProps.params.id, promoCode }));
+	},
+});
+
+const BookingSummaryCard = withCookies(
+	withRouter(
+		connect(
+			mapStateToProps,
+			mapDispatchToProps,
+		)(BookingSummaryCardElements),
+	),
+);
+
+export default BookingSummaryCard;

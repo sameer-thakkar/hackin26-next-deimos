@@ -1,0 +1,46 @@
+@import 'colors';
+@import 'mixins';
+@import 'text';
+
+.core-button {
+	.core-text;
+	display: inline-block;
+	height: 4rem;
+	width: auto;
+	padding: 0 1.5rem;
+	cursor: pointer;
+	border: none;
+	color: @core-white;
+	font-weight: 900;
+	outline: none;
+
+	.core-box-shadow(0 1px 10px 0 rgba(0, 0, 0, 0.1));
+}
+
+.core-disabled-button {
+	cursor: none;
+}
+
+.core-primary-button {
+	background-image: @core-red-gradient;
+	&.border-button {
+		border-color: @core-red;
+		color: @core-red;
+	}
+}
+
+.core-secondary-button {
+	background-image: @core-blue-gradient;
+	&.border-button {
+		border-color: @core-link-color;
+		color: @core-link-color;
+	}
+}
+
+.border-button {
+	background-image: none;
+	background-color: transparent;
+	border: 2px solid;
+	.core-border-radius(2px);
+	.core-box-shadow(none);
+}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			href="/static/favicons/favicon-32x32.png"
+			sizes="32x32"
+		/>
+		<link
+			rel="stylesheet"
+			href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"
+			integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u"
+			crossorigin="anonymous"
+		/>
+		<link rel="shortcut icon" href="/static/favicons/favicon.ico" />
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/izimodal/1.5.1/css/iziModal.min.css"
+		/>
+		<style>
+			@font-face {
+				font-family: 'Graphik-Medium';
+				font-weight: 900;
+				src: url(https://cdn-s3.headout.com/assets/fonts/Graphik-Medium-Web.eot?#iefix);
+				src: url(https://cdn-s3.headout.com/assets/fonts/Graphik-Medium-Web.eot?#iefix)
+						format('eot'),
+					url(https://cdn-s3.headout.com/assets/fonts/Graphik-Medium-Web.woff2)
+						format('woff2'),
+					url(https://cdn-s3.headout.com/assets/fonts/Graphik-Medium-Web.woff)
+						format('woff');
+			}
+
+			@font-face {
+				font-family: 'Graphik-Regular';
+				font-weight: 400;
+				src: url(https://cdn-s3.headout.com/assets/fonts/Graphik-Regular-Web.eot?#iefix);
+				src: url(https://cdn-s3.headout.com/assets/fonts/Graphik-Regular-Web.eot?#iefix)
+						format('eot'),
+					url(https://cdn-s3.headout.com/assets/fonts/Graphik-Regular-Web.woff2)
+						format('woff2'),
+					url(https://cdn-s3.headout.com/assets/fonts/Graphik-Regular-Web.woff)
+						format('woff');
+			}
+
+			body {
+				text-align: center;
+				background: #fff;
+				font-family: Graphik-Regular, Arial, 'San Fransisco', sans-serif;
+			}
+
+			.header img {
+				height: 2em;
+				margin: 1em 0;
+			}
+
+			hr {
+				margin: 0;
+				margin-bottom: 3em;
+			}
+
+			h3 {
+				margin: 0;
+				text-align: left;
+				font-weight: 900;
+				font-size: 1.55em;
+				line-height: 1.3em;
+			}
+
+			h4 {
+				font-weight: 900;
+				line-height: 1.2em;
+			}
+
+			h4,
+			p {
+				text-align: left;
+			}
+
+			.content {
+				max-width: 300px;
+				width: 100%;
+				margin: 0 auto 2em;
+				text-align: center;
+			}
+
+			.content p,
+			.content a {
+				text-align: center;
+			}
+
+			.content .input-heading {
+				width: 100%;
+				text-align: left;
+			}
+
+			.input-heading span {
+				font-size: 12px;
+			}
+
+			.email-input {
+				width: 100%;
+				margin-bottom: 2em;
+				border: 1px solid #999;
+			}
+
+			.option-wrapper {
+				display: flex;
+				justify-content: flex-start;
+				margin-top: 0.5em;
+				border: 1px solid #ebebeb;
+				padding: 1em;
+			}
+
+			.option-wrapper:hover {
+				background: #ebebeb;
+			}
+
+			.option-wrapper input {
+				margin: 0;
+				transform: translateY(2px);
+			}
+
+			.option-wrapper label {
+				margin: 0;
+				margin-left: 1em;
+				text-align: left;
+			}
+
+			.btn-danger {
+				background: #ec1943;
+				background: linear-gradient(101deg, #fd6280, #ec1943);
+				border: none;
+				width: 120px;
+				height: 35px;
+			}
+
+			.izimodal {
+				width: 100%;
+			}
+
+			.izimodal li {
+				text-align: left;
+			}
+
+			.iziModal-header-title,
+			.iziModal-header-subtitle {
+				white-space: initial !important;
+			}
+
+			#termsAndConditionsHook p {
+				color: #00acee;
+				cursor: pointer;
+			}
+
+			.option-wrapper label {
+				font-weight: 400;
+				width: 100%;
+			}
+
+			#credits-option-text {
+				font-weight: 900;
+			}
+			.go-back-link {
+				font-size: 20px;
+			}
+		</style>
+		<title>Headout - Token Auth</title>
+	</head>
+	<body>
+		<div class="container header">
+			<img
+				src="https://cdn-imgix-open.headout.com/logo/svg/headout_logo_new.svg?h=50&fit=fill"
+				alt="logo"
+			/>
+		</div>
+		<hr />
+
+		<div class="content">
+			<h1>Invalid token</h1>
+			<p>
+				The link you're using seems to have expired.
+			</p>
+			<p>
+				<a href="/" class="go-back-link">← Go Back to Homepage</a>
+			</p>
+		</div>
+
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/izimodal/1.5.1/js/iziModal.min.js"></script>
+		<script
+			src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"
+			integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa"
+			crossorigin="anonymous"
+		></script>
+	</body>
+</html>

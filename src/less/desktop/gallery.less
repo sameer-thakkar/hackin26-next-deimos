@@ -1,0 +1,74 @@
+@import './common.less';
+
+.gallery-wrapper {
+	display: none;
+	opacity: 0;
+	transition: all 300ms linear;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	position: fixed;
+	z-index: 999;
+	background: rgba(0, 0, 0, 0.9);
+
+	.gallery-container {
+		position: fixed;
+		z-index: 1000;
+		left: 0;
+		right: 0;
+		margin: 0 auto;
+		top: 50%;
+		transform: translateY(-50%);
+		width: auto;
+
+		.gallery {
+			position: relative;
+			display: inline-block;
+
+			.close-gallery {
+				position: absolute;
+				cursor: pointer;
+				right: -20px;
+				top: -20px;
+				line-height: 14px;
+				font-size: 24px;
+				color: rgba(255, 255, 255, 0.5);
+			}
+
+			img {
+				max-height: 70vh;
+				max-width: 100%;
+			}
+
+			.gallery-image-wrapper {
+				img {
+					transition: all 300ms linear;
+				}
+			}
+
+			.gallery-view {
+				width: 100%;
+				overflow-x: auto;
+				padding: 5px 10px 0;
+				white-space: nowrap;
+
+				.gallery-view-image {
+					height: 70px;
+					width: 100px;
+					display: inline-block;
+					background-position: center;
+					background-size: cover;
+					border-radius: 2px;
+					margin-right: 10px;
+					margin: 5px 10px 5px 0;
+					cursor: pointer;
+
+					&.active {
+						border: 1px solid white;
+					}
+				}
+			}
+		}
+	}
+}

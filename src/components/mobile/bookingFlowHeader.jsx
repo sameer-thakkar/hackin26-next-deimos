@@ -1,0 +1,112 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import DateUtils from 'Utils/dateUtils';
+import Gen from 'Utils/gen';
+import {
+	hasSeatingChart,
+	isFixedTypeProduct,
+	isFlexiProduct,
+	isSeatmap,
+} from 'Utils/bookingFlowUtils';
+import { BOOKING_FLOW_STAGE } from 'Constants/constants';
+import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import EmbedSVG from 'Components/core/common/embedSVG';
+import Conditional from 'Components/core/common/conditional';
+import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
+import searchIconSvg from 'Static/svg/feed-page';
+import { strings } from 'Constants/strings';
+
+class BookingFlowHeader extends React.Component {
+	getStep = () => {
+		const { stage, pricing } = this.props;
+		if (isFixedTypeProduct(pricing) || isFlexiProduct(pricing)) {
+			switch (stage) {
+				case BOOKING_FLOW_STAGE.SELECT:
+					return 1;
+				case BOOKING_FLOW_STAGE.CHECKOUT:
+					return 2;
+				default:
+					return 1;
+			}
+		} else {
+			switch (stage) {
+				case BOOKING_FLOW_STAGE.SVG_SELECT:
+				case BOOKING_FLOW_STAGE.SELECT:
+					return 1;
+				case BOOKING_FLOW_STAGE.SVG_VARIANT:
+				case BOOKING_FLOW_STAGE.SEATMAP_VARIANT:
+					return 2;
+				case BOOKING_FLOW_STAGE.SVG_CHECKOUT:
+				case BOOKING_FLOW_STAGE.SEATMAP_CHECKOUT:
+					return 3;
+				default:
+					return 1;
+			}
+		}
+	};
+
+	getTotalSteps = () =>
+		2 +
+		(isSeatmap(this.props.pricing) || hasSeatingChart(this.props.pricing));
+
+	getTourName = () =>
+		Gen.truncateWithEllipsis({ text: this.props.title, limit: 25 });
+
+	getSelectedDateTime = () =>
+		Gen.truncateWithEllipsis({
+			text: `${DateUtils.getHumanReadableDate(
+				this.props.booking.get('selectedDate'),
+			)} | ${DateUtils.getHumanReadableTime(
+				this.props.booking.get('selectedTime'),
+			)}`,
+			limit: 25,
+		});
+
+	getTitle = () => {
+		const { stage } = this.props;
+		switch (stage) {
+			case BOOKING_FLOW_STAGE.CHECKOUT:
+				return strings.CPCB_CONFIRM_N_PAY;
+			case BOOKING_FLOW_STAGE.SEATMAP_VARIANT:
+				return this.getSelectedDateTime();
+			default:
+				return this.getTourName();
+		}
+	};
+
+	render() {
+		const { host } = this.props;
+		return (
+			<div className='booking-flow-header-wrapper'>
+				<div className='booking-flow-header-container'>
+					<div className='booking-flow-header-content'>
+						<div className='booking-flow-header-stage'>
+							STEP {this.getStep()}/{this.getTotalSteps()}
+						</div>
+						<LSpan className='booking-flow-header-title'>
+							{this.getTitle()}
+						</LSpan>
+					</div>
+				</div>
+				<Conditional if={!isNonHeadoutWhitelabel({ host })}>
+					<a className='header-chat-button' href={'/help'}>
+						<EmbedSVG
+							path={searchIconSvg}
+							symbolID='help-icon-mobile'
+						/>
+					</a>
+				</Conditional>
+			</div>
+		);
+	}
+}
+
+BookingFlowHeader.propTypes = {
+	title: PropTypes.string,
+	stage: PropTypes.string,
+	pricing: PropTypes.object.isRequired,
+	booking: PropTypes.object.isRequired,
+	host: PropTypes.string.isRequired,
+};
+
+export default BookingFlowHeader;

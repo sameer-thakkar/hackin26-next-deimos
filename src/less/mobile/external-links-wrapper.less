@@ -1,0 +1,43 @@
+@import './common.less';
+
+.external-links-wrapper {
+	font-size: 1.6em;
+	padding: 0 1.25em;
+	.external-link-wrapper {
+		&:active {
+			color: @charcoal;
+		}
+		.external-link {
+			height: 4.75em;
+			border-top: 1px dashed @gray-ba;
+			padding: 0 0.625em;
+			.external-link-svg {
+				height: 4.75em;
+				float: left;
+				margin-right: 0.8em;
+				svg {
+					width: 1.125em;
+					height: 4.75em;
+					fill: @charcoal;
+				}
+			}
+			.external-link-title {
+				line-height: 4.75em;
+				float: left;
+				font-size: 1em;
+			}
+			.external-link-arrow {
+				float: right;
+				width: 0.8em;
+				transform: rotate(270deg);
+				margin-top: 1.9em;
+				fill: @charcoal;
+			}
+		}
+		&:first-child {
+			.external-link {
+				border: 0;
+			}
+		}
+	}
+}

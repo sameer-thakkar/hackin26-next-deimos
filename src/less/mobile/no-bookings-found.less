@@ -1,0 +1,41 @@
+@import './common.less';
+
+.no-bookings-wrapper {
+	margin-top: -7em;
+	.no-bookings-found {
+		display: flex;
+		justify-content: center;
+		svg {
+			width: 24em;
+			margin-top: 6em;
+			margin-bottom: 3em;
+		}
+	}
+
+	.normal-text {
+		color: @charcoal;
+		font-weight: 300;
+		text-align: center;
+		span {
+			font-size: 1.6em;
+		}
+	}
+	a {
+		text-decoration: none;
+	}
+	.explore-button {
+		width: 19.5em;
+		height: 4em;
+		line-height: 4em;
+		color: @white;
+		border-radius: 2px;
+		text-align: center;
+		margin: 2em auto;
+		cursor: pointer;
+		background-image: linear-gradient(101deg, #fc7792, #ec1943);
+		span {
+			font-weight: 900;
+			letter-spacing: 0.3;
+		}
+	}
+}

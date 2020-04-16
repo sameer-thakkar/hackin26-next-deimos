@@ -1,0 +1,77 @@
+@import '../common/mixins';
+
+@media all and (max-width: 1024px) {
+	html {
+		font-size: 8px;
+	}
+}
+
+@media all and (min-width: 1024px) {
+	.content-width {
+		width: ~'(100vw - 4rem)';
+	}
+
+	html {
+		font-size: 8px;
+	}
+}
+
+@media all and (min-width: 1280px) {
+	.content-width {
+		width: 120rem;
+	}
+
+	html {
+		font-size: 9px;
+	}
+}
+
+@media all and (min-width: 1440px) {
+	.content-width {
+		width: 120rem;
+	}
+
+	html {
+		font-size: 9px;
+	}
+}
+
+@media all and (min-width: 1680px) {
+	.content-width {
+		width: 135rem;
+	}
+
+	html {
+		font-size: 10px;
+	}
+}
+
+// header
+@header-height: 6rem;
+@booking-page-header-height: 16rem;
+
+.core-column-container {
+	width: 100%;
+	max-width: 135rem;
+	margin: auto;
+	.core-box-sizing();
+	margin-bottom: 4em;
+
+	h1 {
+		font-size: 2.4em;
+	}
+
+	h2,
+	h3 {
+		font-size: 2.4em;
+	}
+}
+
+// Keeping separate as some containers might not need padding
+.core-content-container-pad {
+	padding: 4em 0;
+}
+
+.core-content-section-separator {
+	padding: 2em 0;
+}

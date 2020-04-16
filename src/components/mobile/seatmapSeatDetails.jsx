@@ -1,0 +1,166 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import EmbedSvg from 'Components/core/common/embedSVG';
+import { strings } from 'Constants/strings';
+import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+
+class SeatmapSeatDetails extends React.Component {
+	static propTypes = {
+		id: PropTypes.string.isRequired,
+		row: PropTypes.string,
+		seat: PropTypes.string,
+		section: PropTypes.string,
+		priceWithCurrency: PropTypes.string,
+		color: PropTypes.string,
+		currency: PropTypes.string,
+		originalPrice: PropTypes.number,
+		price: PropTypes.number,
+		netPrice: PropTypes.number,
+		description: PropTypes.string,
+		discount: PropTypes.string,
+		onCloseClick: PropTypes.func,
+		onUndoClick: PropTypes.func,
+		isSelectedSeat: PropTypes.bool,
+		seatInvalidityDetails: PropTypes.object,
+	};
+
+	constructor(props) {
+		super(props);
+		this.state = {
+			isRemovedSeat: !this.props.isSelectedSeat,
+		};
+		this.svg = require('Static/svg/product.svg');
+	}
+
+	getToolTipItemHtml(item, value) {
+		return (
+			<div className={`seat-details-item item-${item}`}>
+				<div className='item-value'>
+					<span>{value}</span>
+				</div>
+			</div>
+		);
+	}
+	handleSeatRemove = () => {
+		const { id } = this.props;
+		this.setState({ isRemovedSeat: true });
+		this.props.onCloseClick(id);
+	};
+
+	handleSeatUndo = () => {
+		const { id } = this.props;
+		this.setState({ isRemovedSeat: false });
+		this.props.onCloseClick(id);
+	};
+
+	render() {
+		const {
+			row,
+			seat,
+			section,
+			priceWithCurrency,
+			color,
+			description,
+			netPrice,
+			currency,
+			price,
+			seatInvalidityDetails,
+			onCloseClick,
+		} = this.props;
+		const { isRemovedSeat } = this.state;
+		const seatColorStyle = {
+			color,
+		};
+		let originalPrice = netPrice;
+		if (!originalPrice) {
+			originalPrice = price;
+		}
+		return !isRemovedSeat ? (
+			<div
+				className={`seat-details-wrapper ${
+					seatInvalidityDetails ? 'error-border' : ''
+				}`}
+			>
+				<div className='seat-details-info'>
+					<div className='seat-details'>
+						<div className='seat-details-section start'>
+							<span className='seat section-name'>{section}</span>
+							<span
+								className='seat-heading name'
+								style={seatColorStyle}
+							>{`${row}${seat}`}</span>
+						</div>
+						<div className='seat-details-section end'>
+							<span
+								className={`seat original-price ${
+									originalPrice <= price ? 'non-visible' : ''
+								}`}
+							>
+								{`${currency}${originalPrice}`}
+							</span>
+							<span className='seat-heading price'>
+								{priceWithCurrency || 'NA'}
+							</span>
+						</div>
+					</div>
+					{description ? (
+						<div className='seat-description'>
+							<span className='seat addInfo'>
+								{description || ''}
+							</span>
+						</div>
+					) : null}
+					{seatInvalidityDetails ? (
+						<div className='seat-description'>
+							<span className='seat invalid-seat'>
+								{strings.SEATMAP_SEATS_SELECTION[
+									seatInvalidityDetails.get(
+										'unvalidityReason',
+									)
+								] || ''}
+							</span>
+						</div>
+					) : null}
+				</div>
+				{onCloseClick || false ? (
+					<div
+						className='seat-details-close'
+						onClick={this.handleSeatRemove}
+					>
+						<EmbedSvg
+							path={this.svg}
+							className='cross-svg'
+							symbolID='cross'
+						/>
+					</div>
+				) : null}
+			</div>
+		) : (
+			<div className='seat-details-wrapper-undo'>
+				<div className='seat-details-undo'>
+					<div className='seat-details-section-undo start'>
+						<span className='seat section-name non-visible'>
+							{section}
+						</span>
+						<span className='seat-heading-undo'>{`${row}${seat}`}</span>
+					</div>
+					<div className='seat-details-section-undo end'>
+						<LSpan className='seat undoInfo'>
+							{strings.VP_SEAT_REMOVED}
+						</LSpan>
+					</div>
+				</div>
+				{onCloseClick || false ? (
+					<div
+						className='seat-details-close-undo'
+						onClick={this.handleSeatUndo}
+					>
+						<LSpan>{strings.VP_UNDO}</LSpan>
+					</div>
+				) : null}
+			</div>
+		);
+	}
+}
+
+export default SeatmapSeatDetails;

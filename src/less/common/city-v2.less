@@ -1,0 +1,112 @@
+@import 'common.less';
+
+@city-card-width: 24em;
+@city-card-height: 30em;
+@city-info-height: 5.6em;
+@city-triangle-height: 3em;
+
+.-card-transition {
+	-webkit-transition: all 0.3s ease-in-out;
+	transition: all 0.3s ease-in-out;
+}
+
+.cities-list-v2-scroll-wrapper {
+	margin: auto;
+	width: (5 * (@city-card-width + 2em)) + 2em;
+	height: @city-card-height + 4em;
+
+	.city-card-list {
+		height: 100%;
+	}
+
+	.arrow-button {
+		margin-top: -3.6em;
+	}
+
+	.scroll-container {
+		width: (5 * (@city-card-width + 2em));
+		height: @city-card-height + 5em;
+	}
+
+	.city-card-v2-wrapper {
+		width: @city-card-width;
+		height: @city-card-height;
+		.-box-shadow(0 0.5em 1.5em 0 rgba(0, 0, 0, 0.1));
+		.-border-radius(5px);
+		margin: 2em 1em 2em 1em;
+		.-card-transition;
+
+		.city-card {
+			width: 100%;
+			height: 100%;
+			position: relative;
+			overflow: hidden;
+			.-border-radius(5px);
+		}
+
+		.city-image-wrapper {
+			height: @city-card-height - @city-info-height;
+			overflow: hidden;
+			.-card-transition;
+			.city-image {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				.-card-transition;
+			}
+		}
+
+		.city-bottom-wrapper {
+			position: absolute;
+			width: 100%;
+			bottom: 0;
+			height: @city-info-height + @city-triangle-height;
+			.-card-transition;
+			.bottom-triangle {
+				width: 0;
+				border-bottom: @city-triangle-height solid white;
+				border-right: @city-card-width solid transparent;
+			}
+			.city-info-wrapper {
+				width: 100%;
+				background: white;
+				height: @city-info-height;
+				margin-top: -0.1em;
+
+				.city-title {
+					text-align: left;
+					padding-top: 0.4em;
+					margin-left: 20px;
+					font-family: @font-family-bold;
+					font-size: 1.6em;
+				}
+				.city-tag-line {
+					text-align: left;
+					margin-left: 20px;
+					color: @gray;
+					opacity: 0;
+					transform: translateY(1em);
+					.-card-transition;
+
+					span {
+						font-size: 1.3em;
+					}
+				}
+			}
+		}
+
+		&:hover {
+			transform: translateY(-0.3em);
+			.-box-shadow(0 0.4em 2.4em 0 rgba(0, 0, 0, 0.2));
+
+			.city-bottom-wrapper {
+				height: @city-info-height + @city-triangle-height + 1.6em;
+
+				.city-tag-line {
+					opacity: 1;
+					transform: translateY(0);
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,230 @@
+import { ActionTypes } from 'Actions/actions';
+import { DATA_SOURCE_TYPE, QUERY_PARAM } from 'Constants/constants';
+import { changePageQuery, getSanitizedPaxQuery } from 'Utils/urlUtils';
+import { hasValidPax } from 'Utils/bookingFlowUtils';
+
+export const resetBookingStore = ({ id }) => ({
+	id: String(id),
+	type: ActionTypes.RESET_BOOKING,
+});
+
+export const setBookingLang = ({ id, lang }) => ({
+	id: String(id),
+	lang,
+	type: ActionTypes.SET_BOOKING_LANG,
+});
+
+export const setBookingDate = ({ id, date }, changeQuery = true) => {
+	if (changeQuery && date) {
+		changePageQuery({ [QUERY_PARAM.DATE]: date });
+	}
+	return {
+		id: String(id),
+		date,
+		type: ActionTypes.SET_BOOKING_DATE,
+	};
+};
+
+export const setAutoAppliedCoupon = ({ id, couponCode }) => ({
+	id: String(id),
+	couponCode,
+	type: ActionTypes.SET_AUTO_APPLIED_COUPON,
+});
+
+export const setBookingTime = ({ id, time }, changeQuery = true) => {
+	if (changeQuery && time) {
+		changePageQuery({ [QUERY_PARAM.TIME]: time });
+	}
+	return {
+		id: String(id),
+		time,
+		type: ActionTypes.SET_BOOKING_TIME,
+	};
+};
+
+export const setBookingTourId = ({ id, tourId }, changeQuery = true) => {
+	if (changeQuery && tourId) {
+		changePageQuery({ [QUERY_PARAM.VARIANT_ID]: tourId });
+	}
+	return {
+		id: String(id),
+		tourId,
+		type: ActionTypes.SET_BOOKING_TOUR_ID,
+	};
+};
+
+export const setVariantOrdering = ({ id, variantOrdering }) => ({
+	id: String(id),
+	variantOrdering,
+	type: ActionTypes.SET_VARIANT_ORDERING,
+});
+
+export const setBookingSlot = ({ id, tourId, time, pricing }) => ({
+	id: String(id),
+	tourId,
+	time,
+	pricing,
+	type: ActionTypes.SET_BOOKING_SLOT,
+});
+
+export const setBookingSeatMap = ({ id, seatMapInfo, pricing }) => ({
+	id: String(id),
+	seatMapInfo,
+	pricing,
+	type: ActionTypes.SET_BOOKING_SEATMAP,
+});
+
+export const setBookingPeople = (
+	{ id, pricing, people },
+	changeQuery = true,
+) => {
+	if (changeQuery && hasValidPax(people)) {
+		changePageQuery(getSanitizedPaxQuery(people));
+	}
+	return {
+		id: String(id),
+		pricing,
+		selectionMap: people.selectionMap,
+		groupSize: people.groupSize,
+		type: ActionTypes.SET_BOOKING_PEOPLE,
+	};
+};
+
+export const setBookingStage = ({ id, stage }) => ({
+	id: String(id),
+	stage,
+	type: ActionTypes.SET_BOOKING_STAGE,
+});
+
+export const setItineraryComment = ({ id, comment }) => ({
+	id: String(id),
+	comment,
+	type: ActionTypes.SET_BOOKING_ITINERARY_COMMENT,
+});
+
+export const requestSeatingSVG = id => ({
+	id: String(id),
+	type: ActionTypes.REQUEST_SEATING_SVG,
+});
+
+export const receiveSeatingSVG = ({
+	id,
+	svg,
+	dataSource = DATA_SOURCE_TYPE.API,
+}) => ({
+	id: String(id),
+	svg,
+	dataSource,
+	type: ActionTypes.RECEIVE_SEATING_SVG,
+});
+
+export const setPromoCode = ({ id, promoCode }) => ({
+	id: String(id),
+	promoCode,
+	type: ActionTypes.SET_PROMO_CODE,
+});
+
+export const applyPromoCode = ({ id }) => ({
+	id: String(id),
+	type: ActionTypes.APPLY_PROMO_CODE,
+});
+
+export const makingBooking = ({ id }) => ({
+	id: String(id),
+	type: ActionTypes.MAKING_BOOKING,
+});
+
+export const madeBooking = ({ id, status }) => ({
+	id: String(id),
+	status,
+	type: ActionTypes.MADE_BOOKING,
+});
+
+export const setExtraInformation = flag => ({
+	flag,
+	type: ActionTypes.SET_EXTRA_INFORMATION_FLAG,
+});
+
+export const setUserNameComplete = userName => ({
+	userName,
+	type: ActionTypes.SET_USER_NAME_COMPLETE,
+});
+
+export const setCardHolderName = cardHolderName => ({
+	cardHolderName,
+	type: ActionTypes.SET_CARD_HOLDER_NAME,
+});
+
+export const setCardNumber = cardNumber => ({
+	cardNumber,
+	type: ActionTypes.SET_CARD_NUMBER,
+});
+
+export const setCardMonthExpiry = month => ({
+	month,
+	type: ActionTypes.SET_CARD_MONTH_EXPIRY,
+});
+
+export const setCardYearExpiry = year => ({
+	year,
+	type: ActionTypes.SET_CARD_YEAR_EXPIRY,
+});
+
+export const setCardCVV = cvv => ({
+	cvv,
+	type: ActionTypes.SET_CARD_CVV,
+});
+
+export const setCardAddress = (key, val) => ({
+	key,
+	val,
+	type: ActionTypes.SET_CARD_ADDRESS,
+});
+
+export const setCardDetails = (id, paymentCardDetails) => ({
+	id: String(id),
+	paymentCardDetails,
+	type: ActionTypes.SET_CARD_DETAILS,
+});
+
+export const setUserDetails = (id, userDetails) => ({
+	id: String(id),
+	userDetails,
+	type: ActionTypes.SET_USER_DETAILS,
+});
+
+export const setCountyDialCode = (id, code) => ({
+	id: String(id),
+	code,
+	type: ActionTypes.SET_COUNTRY_DIAL_CODE,
+});
+
+export const setUserFieldValues = ({ id, userFieldValues }) => ({
+	id: String(id),
+	userFieldValues,
+	type: ActionTypes.SET_USER_FIELD_VALUES,
+});
+
+export const setBookingResponseData = ({ id, json }) => ({
+	id: String(id),
+	bookingResponse: json,
+	type: ActionTypes.SET_BOOKING_RESPONSE_DATA,
+});
+
+export const setBookingId = ({ id, json }) => ({
+	id: String(id),
+	bookingResponse: json,
+	type: ActionTypes.SET_BOOKING_ID,
+});
+
+export const setBookButtonLock = ({ id, status }) => ({
+	id: String(id),
+	status,
+	type: ActionTypes.SET_BOOK_BUTTON_LOCK,
+});
+
+export const setItineraryDetails = ({ id, itineraryDetails }) => ({
+	id: String(id),
+	itineraryDetails,
+	type: ActionTypes.SET_ITINERARY_DETAILS,
+});

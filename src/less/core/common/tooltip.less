@@ -1,0 +1,238 @@
+@import 'colors';
+@import 'mixins';
+
+.core-tooltip-wrapper {
+	position: relative;
+	height: 0;
+	.core-tooltip-container {
+		position: absolute;
+		width: 330px !important;
+		background-color: white;
+
+		.core-tooltip:before {
+			bottom: -0.6em;
+			left: 56% !important;
+		}
+		.core-tooltip {
+			position: relative;
+			padding: 1.5em 2em;
+			box-shadow: 0 2px 15px 0 rgba(0, 0, 0, 0.1);
+
+			&:before {
+				content: '';
+				display: block;
+				width: 1.2em;
+				height: 1.2em;
+				display: none;
+				position: absolute;
+				background: white;
+				transform: rotateZ(45deg);
+			}
+
+			.core-tooltip-text {
+				margin: 0;
+				line-height: 1.5em;
+				font-size: 1.2em;
+				text-align: justify;
+
+				.login-wrapper {
+					margin-top: 1em;
+
+					.login-button {
+						padding: @login-button-padding-small;
+						margin-bottom: 1em;
+
+						svg {
+							width: 1.5em;
+							height: 1.5em;
+							margin-right: 0;
+
+							&.fb-svg {
+								fill: white;
+							}
+						}
+
+						span {
+							margin-left: 0.75em;
+						}
+
+						&:last-child {
+							margin-bottom: 0;
+						}
+					}
+				}
+
+				p {
+					text-align: justify;
+					font-size: 1.4rem;
+				}
+			}
+		}
+	}
+}
+
+.core-tooltip-tl {
+	.core-tooltip-container {
+		top: 0;
+		margin-top: 0.8em;
+	}
+
+	.core-tooltip:before {
+		top: -0.6em;
+		left: 3.25em;
+	}
+}
+
+.core-tooltip-tc {
+	position: absolute;
+	height: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	margin-top: 2em;
+	z-index: 99;
+
+	.core-tooltip-container {
+		position: static;
+		width: 35em;
+
+		.core-tooltip {
+			position: static;
+
+			&:before {
+				top: -0.6em;
+				right: 2em;
+			}
+		}
+	}
+}
+
+.core-tooltip-tr {
+	.core-tooltip-container {
+		margin-top: 0.8em;
+	}
+
+	.core-tooltip:before {
+		top: -0.6em;
+		right: 3.25em;
+	}
+}
+
+.core-tooltip-bl {
+	position: absolute;
+	left: 0;
+
+	.core-tooltip-container {
+		bottom: 0;
+		margin-bottom: 0.8em;
+	}
+
+	.core-tooltip:before {
+		bottom: -0.6em;
+		left: 3.25em;
+	}
+}
+
+.core-tooltip-bc {
+	position: absolute;
+
+	.core-tooltip-container {
+		bottom: 0;
+		margin-bottom: 2.5em;
+		width: 25em;
+		left: 0;
+	}
+
+	.core-tooltip:before {
+		bottom: -0.6em;
+		left: 50%;
+	}
+}
+
+.core-tooltip-br {
+	.core-tooltip-container {
+		bottom: 0;
+		margin-bottom: 2.5em;
+	}
+
+	.core-tooltip:before {
+		bottom: -0.6em;
+		right: 3.25em;
+	}
+}
+
+.core-tooltip-l {
+	.core-tooltip-container {
+		margin-left: 0.8em;
+	}
+
+	.core-tooltip:before {
+		top: 50%;
+		left: -0.6em;
+		margin-top: -0.6em;
+	}
+}
+
+.core-tooltip-r {
+	.core-tooltip-container {
+		margin-right: 0.8em;
+	}
+
+	.core-tooltip:before {
+		top: 50%;
+		right: -0.6em;
+		margin-top: -0.6em;
+	}
+}
+
+.core-tooltip-hide {
+	display: none !important;
+}
+
+.cashback-info-section {
+	text-align: left;
+	font-size: 1.2rem;
+	font-weight: 300;
+	cursor: pointer;
+
+	.display-flex {
+		display: flex;
+		align-items: center;
+		padding-right: 1em;
+	}
+
+	svg {
+		width: 1.2em;
+		height: 1.2em;
+
+		&.tooltip-svg {
+			fill: @charcoal;
+			margin-left: 0.5em;
+		}
+	}
+
+	#info-icon {
+		margin-left: 2em;
+	}
+
+	.info-item-wrapper {
+		margin-bottom: -2em;
+		padding-bottom: 2em;
+
+		.info-item {
+			cursor: pointer;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.tooltip-container {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+		.tooltip-icon {
+			margin-left: 4px;
+			height: 1.2em;
+		}
+	}
+}

@@ -1,0 +1,129 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import Router from 'next/router';
+import Link from 'next/link';
+import withCookies from 'HOC/withCookies';
+import { connect } from 'react-redux';
+import { changeCity } from 'Actions/city';
+import StateUtils from 'Utils/stateUtils';
+import { getWebPathString } from 'Utils/urlUtils';
+import Analytics from 'Utils/analytics';
+import { PAGE_TYPES } from 'Constants/constants';
+import { changePage } from 'Actions/page';
+import { fetchCities } from 'Thunks/city';
+import LazyImage from 'Components/core/common/lazyImage';
+import { getWhitelistedCategoryUrl } from 'Utils/hostUtils';
+import HelmetUtilities from 'Utils/helmetUtils';
+
+class CitiesPageElements extends React.Component {
+	static propTypes = {
+		citiesMap: PropTypes.object.isRequired,
+		cityCodes: PropTypes.object.isRequired,
+		onMountDispatch: PropTypes.func.isRequired,
+		onCitySelected: PropTypes.func.isRequired,
+		user: PropTypes.object,
+		params: PropTypes.object,
+		host: PropTypes.string.isRequired,
+		cookies: PropTypes.object,
+	};
+
+	state = { isEmailCaptureFormOpen: false };
+
+	componentDidMount() {
+		Analytics.sendPageView({ pageType: Analytics.PageTypes.CITIES_SCREEN });
+		this.props.onMountDispatch();
+	}
+
+	onCityClick = city => {
+		const { onCitySelected, cookies } = this.props;
+		const { cityCode } = city;
+		onCitySelected({ cityCode, cookies });
+	};
+
+	getCities = () =>
+		this.props.cityCodes.map(cityCode =>
+			this.props.citiesMap.get(cityCode),
+		);
+
+	mapCityToCityComp = city => {
+		const { lang } = this.props.params;
+		const { cityCode, displayName, imageURL } = city;
+		return (
+			<Link
+				key={cityCode}
+				as={`${lang ? `/${lang}` : ''}/cities/${getWebPathString(
+					cityCode,
+				)}`}
+				href={`${lang ? `/[lang]` : ''}/cities/[city]`}
+			>
+				<a
+					className='city-wrapper block'
+					onClick={() => this.onCityClick(city)}
+				>
+					<LazyImage
+						url={imageURL}
+						width={375}
+						height={240}
+						alt={displayName}
+						render={false}
+					/>
+					<h2>{displayName}</h2>
+				</a>
+			</Link>
+		);
+	};
+
+	render() {
+		return (
+			<div className='cities-page-wrapper'>
+				<HelmetUtilities {...this.props.helmetFunctions} />
+				{this.getCities().map(this.mapCityToCityComp)}
+			</div>
+		);
+	}
+}
+
+const mapStateToProps = state => ({
+	citiesMap: StateUtils.getCitiesMap(state),
+	cityCodes: StateUtils.getDiscoverableCityCodes(state),
+	user: StateUtils.getUser(state),
+	host: StateUtils.getHost(state),
+});
+
+const mapDispatchToProps = dispatch => ({
+	onMountDispatch() {
+		dispatch(changePage(PAGE_TYPES.CITIES));
+		dispatch(fetchCities());
+	},
+	onCitySelected({ cityCode, cookies }) {
+		dispatch(changeCity({ cityCode, cookies }));
+	},
+});
+
+const mergeProps = (stateProps, dispatchProps, ownProps) => {
+	const onMountDispatch = () => {
+		const { host } = stateProps;
+		const redirectUrl = getWhitelistedCategoryUrl({ host });
+		if (redirectUrl) {
+			Router.replace(redirectUrl);
+		}
+		dispatchProps.onMountDispatch();
+	};
+
+	return {
+		...stateProps,
+		...dispatchProps,
+		onMountDispatch,
+		...ownProps,
+	};
+};
+
+const connectCitiesPage = connect(
+	mapStateToProps,
+	mapDispatchToProps,
+	mergeProps,
+);
+
+const CitiesPage = connectCitiesPage(withCookies(CitiesPageElements));
+
+export default CitiesPage;

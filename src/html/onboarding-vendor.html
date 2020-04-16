@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			href="/static/favicons/favicon-32x32.png"
+			sizes="32x32"
+		/>
+		<link rel="shortcut icon" href="/static/favicons/favicon.ico" />
+		<style>
+			body {
+				text-align: center;
+				background: #fff;
+				font-family: Graphik-Regular, Arial, 'San Fransisco', sans-serif;
+			}
+
+			.header img {
+				height: 2em;
+				margin: 1em 0;
+			}
+
+			.content {
+				display: flex;
+				width: 60vw;
+			}
+
+			.content .input-heading {
+				width: 100%;
+				text-align: left;
+			}
+
+			.input-heading span {
+				font-size: 12px;
+			}
+
+			#onboarding-form {
+				height: 2300px;
+				width: 810px;
+				border-width: 0;
+				min-height: max-content;
+			}
+			.intro-text-container {
+				display: flex;
+				flex-direction: column;
+				margin: 10px;
+			}
+			.intro-heading {
+				color: #545454;
+				font-size: 20px;
+				padding-bottom: 10px;
+			}
+			.intro-subheading {
+				color: #545454;
+				font-size: 16px;
+				font-style: italic;
+			}
+		</style>
+		<title>Onboarding Vendor: Headout</title>
+	</head>
+	<body>
+		<div class="container header">
+			<img
+				src="https://cdn-imgix-open.headout.com/logo/svg/headout_logo_new.svg?h=50&fit=fill"
+				alt="logo"
+			/>
+		</div>
+		<div class="intro-text-container">
+			<span class="intro-heading"
+				>We are looking forward to starting our cooperation with you. In
+				order for us to start listings your tours, we kindly ask you to
+				fill in the form below as accurately as possible.</span
+			>
+			<span class="intro-subheading"
+				>You can reach out to contact@headout.com if you have any
+				doubts, or to your Headout Account Manager.</span
+			>
+		</div>
+		<div class="content" id="content">
+			<iframe
+				id="onboarding-form"
+				width="100%"
+				src="https://crm.zoho.com/crm/WebFormServeServlet?rid=a3227a521f189bfbaadf85e60d6ea056e92a80676019933c14b565bc827646dbgida6bf8181fdbb91629d801ec8edd01d487cc030f6ddff72316f818efcc42cfe38"
+			></iframe>
+		</div>
+		<script>
+			const marginToAssign = (window.innerWidth - 500) / 2;
+			const element = (document.getElementById(
+				'content',
+			).style.margin = `-50px ${marginToAssign}px 30px ${marginToAssign}px`);
+		</script>
+	</body>
+</html>

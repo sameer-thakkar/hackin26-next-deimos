@@ -1,0 +1,230 @@
+@import 'common';
+
+.booking-calendar-container {
+	width: 100%;
+	height: 100%;
+	background: none;
+	position: fixed;
+	z-index: 999;
+	left: 0;
+	top: 0;
+}
+.booking-calendar-wrapper {
+	display: flex;
+	flex-direction: column;
+	width: 60em;
+	height: 52em;
+	background: @white;
+	z-index: 9999;
+	position: fixed;
+	box-shadow: 0 2em 4em 0 rgba(0, 0, 0, 0.1);
+	margin: auto;
+	left: 0;
+	right: 0;
+	top: 50%;
+	transform: translateY(-50%);
+
+	&.animate-calendar {
+		opacity: 1;
+	}
+	.day-list {
+		display: flex;
+		padding: 1.5em 2em;
+		.day-wrapper {
+			@day-margin: 0.3em;
+			width: calc(100% / 7);
+			text-align: center;
+			margin-left: @day-margin;
+			span {
+				font-size: 1.5em;
+				font-weight: 500;
+				color: @white;
+				font-family: @font-family-bold;
+			}
+		}
+	}
+
+	.date-picker-big {
+		padding: 0 2rem;
+		background: @white;
+	}
+
+	.month-list {
+		margin-bottom: 1rem;
+		.month-wrapper {
+			.date-list {
+				display: flex;
+				flex-flow: row wrap;
+				width: 100%;
+			}
+		}
+	}
+
+	.bottom-bar {
+		width: 100%;
+		background: @white;
+		height: 5em;
+		margin-top: auto;
+		align-items: center;
+		padding: 2em;
+		display: flex;
+		span {
+			font-family: @font-family;
+			font-size: 1.3em;
+			text-align: left;
+			color: @blue;
+		}
+	}
+
+	.top-bar {
+		width: 100%;
+		height: 12.5em;
+		background: linear-gradient(98deg, #fe7d97, @pink);
+
+		.month-title {
+			text-align: center;
+			padding: 2em;
+			background: none;
+			display: flex;
+			flex-direction: row;
+			justify-content: center;
+
+			.scroll-left {
+				left: 0;
+				position: absolute;
+				padding-left: 2em;
+				cursor: pointer;
+				svg {
+					width: 3em;
+					height: 3em;
+					fill: @white;
+				}
+			}
+
+			.scroll-right {
+				right: 0;
+				position: absolute;
+				padding-right: 2em;
+				cursor: pointer;
+				svg {
+					transform: rotate(180deg);
+					width: 3em;
+					height: 3em;
+					fill: @white;
+				}
+			}
+
+			span {
+				font-family: @font-family-bold;
+				font-size: 2em;
+				font-weight: 600;
+				color: @white;
+				text-transform: capitalize;
+			}
+		}
+	}
+
+	.date-big-wrapper {
+		text-align: center;
+		opacity: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		width: calc(98% / 7);
+		height: 6.5em;
+		margin: 0.5rem 0 0.5rem 0.1em;
+		box-shadow: none;
+		cursor: pointer;
+		.-transition(all, 0.6);
+
+		.date-label {
+			margin-top: 0;
+			span {
+				font-size: 1.7em;
+				font-family: @font-family-bold;
+				font-weight: 400;
+				letter-spacing: 0.05em;
+			}
+		}
+
+		.price-wrapper {
+			width: 100%;
+			margin-top: 1em;
+			.price {
+				display: inline-block;
+				span {
+					color: @charcoal;
+					font-size: 1.2em;
+					letter-spacing: 0.02em;
+					font-family: @font-family-bold;
+					font-weight: 400;
+				}
+			}
+		}
+
+		&:hover {
+			background: @white;
+			outline: 1px solid @pink;
+			&.unavailable {
+				border: 1px solid @gray-lighter;
+				outline: none;
+				.date-label {
+					color: @gray-light;
+				}
+			}
+
+			.date-label {
+				color: @pink;
+			}
+		}
+
+		&.unavailable {
+			pointer-events: none;
+			cursor: auto;
+			.date-label {
+				span {
+					color: @gray-light;
+				}
+			}
+
+			.price-wrapper {
+				span {
+					display: none;
+					color: @gray-light;
+					font-size: @font-size-s1;
+				}
+			}
+		}
+
+		&.empty {
+			pointer-events: none;
+			outline: none;
+			border: none;
+			cursor: auto;
+		}
+
+		&.dummy {
+			pointer-events: none;
+			outline: none;
+			opacity: 0.5;
+			background: @off-white;
+			border: 2px solid white;
+			cursor: auto;
+		}
+	}
+
+	.page-loader {
+		height: 100%;
+	}
+}
+
+// For adding a tooltip
+.booking-calendar-wrapper::before {
+	content: ' ';
+	position: absolute;
+	bottom: 100%; /* At the top of the tooltip */
+	left: 75%;
+	margin-left: -5px;
+	border: 1em solid transparent;
+	border-bottom-color: @pink;
+}

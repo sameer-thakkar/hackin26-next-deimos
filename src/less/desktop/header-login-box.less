@@ -1,0 +1,108 @@
+@import './common';
+
+.header-login-box-wrapper {
+	position: relative;
+	margin-left: 4em;
+
+	.login-text {
+		cursor: pointer;
+		color: @pink;
+		display: flex;
+		align-items: center;
+
+		span {
+			vertical-align: middle;
+			margin-left: 1em;
+			font-size: 16px;
+		}
+
+		svg {
+			width: 1em;
+			height: 1em;
+			margin-left: 1em;
+			fill: @pink;
+			vertical-align: middle;
+			margin-top: 0.2em;
+
+			&.default-user-icon {
+				width: 2.5em;
+				height: 2.5em;
+				margin-left: 0;
+				margin-top: 0;
+			}
+		}
+	}
+
+	.login-popup {
+		position: absolute;
+		width: 30em;
+		min-height: 10em;
+		top: 3.8em;
+		right: 0;
+		.-box-shadow (0 -1px 12px rgba(0, 0, 0, 0.1));
+		.-transition();
+		max-height: 0;
+		overflow: hidden;
+		z-index: 10;
+		background-color: white;
+		.-opacity(0);
+		pointer-events: none;
+		padding: 25px;
+
+		&.hovered {
+			z-index: 9999;
+			top: 3.8em;
+			max-height: 50em;
+			.-opacity(1);
+			pointer-events: auto;
+		}
+
+		.login-button {
+			padding: @login-button-padding-big;
+			margin-bottom: 2em;
+		}
+
+		.divider {
+			margin: 0 2em;
+			border: 0;
+			border-bottom: 1px @gray-lighter solid;
+		}
+
+		.login-pitch {
+			margin-top: 2em;
+
+			.login-pitch-header {
+				span {
+					font-weight: 900;
+					line-height: 0.71;
+					font-size: 1.4em;
+				}
+			}
+
+			.login-pitch-list {
+				.login-pitch-item-wrapper {
+					margin-top: 2em;
+					display: flex;
+					align-items: flex-start;
+					white-space: normal;
+
+					svg {
+						width: 3em;
+						height: 3em;
+						margin-top: 0.2em;
+						flex-shrink: 0;
+					}
+
+					.login-pitch-item {
+						margin-left: 2em;
+
+						span {
+							font-size: 1.2em;
+							font-weight: 300;
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,59 @@
+@import './common.less';
+
+.product-page-descriptors {
+	.-flex-display;
+	padding: 2.3em 0 1em 0;
+	overflow-x: auto;
+
+	.descriptor {
+		text-align: center;
+		margin: 0 2em;
+		min-width: 8.5em;
+		max-width: 8.5em;
+
+		.svg-image {
+			padding-bottom: 0.2em;
+			display: initial;
+			svg {
+				height: 3em;
+				width: 3em;
+			}
+		}
+
+		.label {
+			font-size: 1.2em;
+			font-weight: 400;
+		}
+	}
+
+	.descriptor:first-child {
+		margin-left: 0;
+	}
+
+	.descriptor:last-child {
+		margin-right: 0;
+	}
+
+	&.scrollable-list {
+		white-space: nowrap;
+		overflow: auto;
+		width: 100vw;
+		margin-left: -@mobile-horizontal-padding;
+		.descriptor:first-child {
+			min-width: 9.8em;
+			padding-left: @mobile-horizontal-padding;
+		}
+		.descriptor:last-child {
+			min-width: 9.8em;
+			padding-right: @mobile-horizontal-padding;
+		}
+	}
+	&.scrollable-list::-webkit-scrollbar {
+		display: none; // Safari and Chrome
+	}
+
+	.label {
+		line-height: 1.2em;
+		white-space: normal;
+	}
+}

@@ -1,0 +1,46 @@
+@import '../../common/common';
+
+.collapsible-section {
+	padding: 0.6em 0 0.6em;
+	.collapsible-section-header {
+		padding: 1em 0;
+		display: flex;
+		align-items: center;
+		cursor: pointer;
+		h3 {
+			.-bold();
+			flex: 1;
+			font-size: 1.6rem;
+			margin: 0;
+		}
+		svg {
+			width: 1.4em;
+			height: 1.4em;
+			stroke: @charcoal;
+			fill: @charcoal;
+			.-transition();
+			.-transform(rotateX(180deg));
+			transform-origin: 50% 50%;
+		}
+	}
+
+	.collapsible-section-content {
+		max-height: 30em;
+		overflow: hidden;
+		padding-bottom: 2em;
+		border-bottom: 1px solid @gray-lighter;
+		.-transition();
+	}
+
+	&.collapsed {
+		.collapsible-section-header {
+			svg {
+				.-transform(rotate(0deg));
+			}
+		}
+		.collapsible-section-content {
+			max-height: 0;
+			padding: 0;
+		}
+	}
+}

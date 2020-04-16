@@ -1,0 +1,93 @@
+@import './common.less';
+
+.person-number-picker-wrapper,
+.group-number-picker-wrapper {
+	padding: 1em 0;
+	display: flex;
+
+	.selection-wrapper {
+		display: flex;
+		width: 25em;
+
+		.selection-left {
+			flex: 1;
+			display: inline-block;
+			margin: 1em 0;
+
+			.person-type {
+				span {
+					.-bold();
+					font-size: 1.8em;
+					color: @charcoal;
+				}
+			}
+			.profile-text {
+				span {
+					color: @gray;
+					font-size: 1.2em;
+				}
+			}
+		}
+
+		.selection-right {
+			height: 3.5em;
+			position: relative;
+			text-align: right;
+			margin: 1em 0;
+
+			.custom-select {
+				height: 100%;
+				outline: none;
+				border: none;
+				border-radius: 2px;
+				box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+				position: relative;
+				background: none;
+				direction: ltr;
+				width: 5em;
+				padding: 0.6em 1em;
+				font-weight: 500;
+				-webkit-appearance: none;
+				-moz-appearance: none;
+				color: @charcoal;
+				font-size: 1.4em;
+				cursor: pointer;
+				display: inline-block;
+				font-family: @font-family;
+
+				&::-ms-expand {
+					display: none;
+				}
+			}
+
+			svg {
+				width: 1em;
+				height: 1em;
+				display: inline-block;
+				pointer-events: none;
+				position: absolute;
+				right: 0.4em;
+				top: ~'calc(50% - 0.5em)';
+				fill: @gray;
+			}
+		}
+	}
+
+	.price-wrapper {
+		padding: 1em 4em;
+		.price {
+			span {
+				font-size: 1.8em;
+				color: @charcoal;
+			}
+		}
+
+		.cut-price {
+			span {
+				color: @gray-light;
+				font-size: 1.2em;
+				text-decoration: line-through;
+			}
+		}
+	}
+}

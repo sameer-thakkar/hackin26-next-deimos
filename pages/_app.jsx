@@ -22,7 +22,7 @@ import { changeCurrency } from 'Actions/currency';
 import { changeLanguage } from 'Actions/language';
 import { changeUserProfileType } from 'Actions/user';
 import { getDomainConfig } from 'Thunks/domain';
-import configureStore from '../deimos/src/store/configureStore';
+import configureStore from '../src/store/configureStore';
 import { ProfileType } from 'Models/user';
 
 /* Utilities */

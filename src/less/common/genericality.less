@@ -1,0 +1,218 @@
+//------------------------------
+// REFERENCE: http://designshack.net/articles/css/10-less-css-examples-you-should-steal-for-your-projects/
+//------------------------------
+
+.-transition (@prop: all, @time: 0.2s, @ease: ease-in-out, @delay: 0s) {
+	-webkit-transition+: @prop @time @ease @delay;
+	-moz-transition+: @prop @time @ease @delay;
+	-o-transition+: @prop @time @ease @delay;
+	-ms-transition+: @prop @time @ease @delay;
+	transition+: @prop @time @ease @delay;
+}
+
+.-gradient (@origin: left, @start: #ffffff, @stop: #000000) {
+	background: @start;
+	background: -webkit-linear-gradient(@origin, @start, @stop);
+	background: -moz-linear-gradient(@origin, @start, @stop);
+	background: -o-linear-gradient(@origin, @start, @stop);
+	background: -ms-linear-gradient(@origin, @start, @stop);
+	background: linear-gradient(@origin, @start, @stop);
+}
+
+.-quick-gradient (@origin: left, @alpha: 0.2) {
+	background-image: -webkit-linear-gradient(
+		@origin,
+		rgba(0, 0, 0, 0),
+		rgba(0, 0, 0, @alpha)
+	);
+	background-image: -moz-linear-gradient(
+		@origin,
+		rgba(0, 0, 0, 0),
+		rgba(0, 0, 0, @alpha)
+	);
+	background-image: -o-linear-gradient(
+		@origin,
+		rgba(0, 0, 0, 0),
+		rgba(0, 0, 0, @alpha)
+	);
+	background-image: -ms-linear-gradient(
+		@origin,
+		rgba(0, 0, 0, 0),
+		rgba(0, 0, 0, @alpha)
+	);
+	background-image: linear-gradient(
+		@origin,
+		rgba(0, 0, 0, 0),
+		rgba(0, 0, 0, @alpha)
+	);
+}
+
+.-appearance (@value) {
+	appearance: none;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+}
+//------------------------------
+// CSS3 Flexbox less mixins
+// Refer: https://gist.github.com/jayj/4012969
+//------------------------------
+
+.-flex-display(@display: flex) {
+	display: ~'-webkit-@{display}';
+	display: ~'-ms-@{display}box'; // IE10 uses -ms-flexbox
+	display: ~'-ms-@{display}'; // IE11
+	display: @display;
+}
+
+//------------------------------
+// MY OWN
+//------------------------------
+
+.-background-color-a (@red: 0, @green: 0, @blue: 0, @alpha: 0.4) {
+	/* Fallback for web browsers that doesn't support RGBa */
+	/* We won't show any color because tranparency is used whenever the background has significance. Hence, it might be
+	   wrong to take it's significance away. It's better to have a transparent background instead. */
+	background: transparent;
+	/* For RGBa supporting browsers */
+	background: rgba(@red, @green, @blue, @alpha);
+	/* For IE 9 & below*/
+	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=argb(rgba(@red, @green, @blue, @alpha)),endColorstr=argb(rgba(@red, @green, @blue, @alpha)));
+}
+
+.background-cover {
+	background-repeat: no-repeat;
+	background-size: cover; /* Look for < CSS3 alternatives */
+}
+
+.-box-shadow (@val: ~'5px 5px 10px rgba(0,0,0,0.5)') {
+	-webkit-box-shadow: @val;
+	-moz-box-shadow: @val;
+	box-shadow: @val;
+}
+
+.-box-shadow-rgba
+	(@x: 5px, @y: 5px, @blur: 10px, @red: 0, @green: 0, @blue: 0, @alpha: 0.5, @type: ~'') {
+	-webkit-box-shadow: @x @y @blur rgba(@red, @green, @blue, @alpha) @type;
+	-moz-box-shadow: @x @y @blur rgba(@red, @green, @blue, @alpha) @type;
+	box-shadow: @x @y @blur rgba(@red, @green, @blue, @alpha) @type;
+}
+
+.-box-sizing (@sizing: border-box) {
+	-moz-box-sizing: @sizing;
+	-webkit-box-sizing: @sizing;
+	box-sizing: @sizing;
+}
+
+.-opacity (@opacity: 0.7) {
+	@opacityPercentage: @opacity * 100;
+	opacity: @opacity;
+	-moz-opacity: @opacity;
+	-khtml-opacity: @opacity;
+	-ms-filter: ~'progid:DXImageTransform.Microsoft.Alpha(opacity=@{opacityPercentage})';
+	filter: ~'alpha(opacity=@{opacityPercentage})';
+}
+
+.-rotate (@deg: 90deg) {
+	transform: rotate(@deg);
+	-ms-transform: rotate(@deg); /* IE 9 */
+	-webkit-transform: rotate(@deg); /* Safari and Chrome */
+}
+
+/** FIXME: C'mon. This should only be ".-grayscale". To switch it on off just switch classes
+	or pseudo classes in which you selectively use it. **/
+.-grayscale(@enable) when (@enable = true) {
+	/*filter: url(filters.svg#grayscale);*/ /* Firefox 3.5+ */
+	//filter: gray; /* IE6-9 */
+	//filter: url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\'><filter id=\'grayscale\'><feColorMatrix type=\'saturate\' values=\'0\'/></filter></svg>#grayscale");
+	//filter: gray alpha(opacity=100);
+	//-webkit-filter: grayscale(100%);
+	//-webkit-filter: grayscale(1);
+
+	filter: grayscale(100%);
+
+	-webkit-filter: grayscale(100%); /* Chrome 19+, Safari 6+, Safari 6+ iOS */
+	filter: gray; /* IE6-9 */
+	-moz-filter: grayscale(100%);
+	-ms-filter: grayscale(100%);
+	-o-filter: grayscale(100%);
+	filter: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter     id='grayscale'><feColorMatrix type='matrix' values='0.3333 0.3333 0.3333 0 0 0.3333 0.3333 0.3333 0 0 0.3333 0.3333 0.3333 0 0 0 0 0 1 0'/></filter></svg>#grayscale"); /*     Firefox 10+, Firefox on Android */
+}
+
+.-grayscale(@enable) when (@enable = false) {
+	filter: none;
+	-webkit-filter: grayscale(0);
+}
+
+.-cross-browser-property (@prop, @value) {
+	-webkit-@{prop}: @value;
+	-moz-@{prop}: @value;
+	-o-@{prop}: @value;
+	-ms-@{prop}: @value;
+	-khtml-@{prop}: @value;
+	@{prop}: @value;
+}
+
+.-cross-browser-property-plus (@prop, @value) {
+	-webkit-@{prop}+: @value;
+	-moz-@{prop}+: @value;
+	-o-@{prop}+: @value;
+	-ms-@{prop}+: @value;
+	-khtml-@{prop}+: @value;
+	@{prop}+: @value;
+}
+
+.-transform (@value) {
+	.-cross-browser-property-plus (~'transform', @value);
+}
+
+.-animation (@value) {
+	.-cross-browser-property-plus (~'animation', @value);
+}
+
+.-border-radius (@r1, @r2, @r3, @r4) {
+	.-cross-browser-property(border-radius, ~'@{r1} @{r2} @{r3} @{r4}');
+}
+
+//------------------------------
+// DONT USE THIS
+//------------------------------
+
+.-border-radius (@radius: 5px) {
+	-webkit-border-radius: @radius;
+	-moz-border-radius: @radius;
+	-khtml-border-radius: @radius;
+	border-radius: @radius;
+}
+
+//------------------------------
+// IN TEST PHASE
+//------------------------------
+
+.-drop-shadow(@x: 2px; @y: 2px; @blur: 3px; @color: #000000; @alpha: 0.1 ) {
+	/* Example:
+	-webkit-filter: drop-shadow(2px 2px 3px rgba(255,255,255, 0.1));
+	-ms-filter: "progid:DXImageTransform.Microsoft.Dropshadow(OffX=3, OffY=2,Color='#fff')";
+	filter: "progid:DXImageTransform.Microsoft.Dropshadow(OffX=2, OffY=2, Color='#fff')";
+	filter: drop-shadow(16px 16px 10px black);	/* Mozilla */
+
+	-webkit-filter: drop-shadow(
+		@x @y @blur rgba(red(@color), green(@color), blue(@color), @alpha)
+	);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Dropshadow(OffX=@x, OffY=@y,Color='@color')";
+	filter: "progid:DXImageTransform.Microsoft.Dropshadow(OffX=@x, OffY=@y, Color='@color')";
+	filter: drop-shadow(
+		@x @y @blur black
+	); /* Mozilla */ /**This still does not work. Look into it*/
+
+	/* Test in IE too */
+}
+
+.-bold() {
+	font-weight: 500;
+	font-family: @font-family-bold;
+	letter-spacing: -0.1px;
+}
+
+.mb-3 {
+	margin-bottom: 3rem;
+}

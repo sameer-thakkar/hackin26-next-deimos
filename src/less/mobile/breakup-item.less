@@ -1,0 +1,55 @@
+@import 'common';
+
+.breakup-item {
+	.-transition();
+	display: flex;
+	align-items: center;
+	padding: 0 @mobile-horizontal-padding 1em @mobile-horizontal-padding;
+
+	span:first-child {
+		flex: 1 0 auto;
+	}
+
+	svg {
+		width: 1.2em;
+		fill: @pink;
+		margin-right: 0.6em;
+		vertical-align: text-bottom;
+	}
+
+	.conversion-string {
+		width: 100%;
+	}
+
+	&.discount {
+		margin: 0;
+		padding: 1em @mobile-horizontal-padding;
+
+		.discount-svg {
+			height: 1.7em;
+			width: 1.7em;
+
+			margin-right: 0.6em;
+
+			svg {
+				height: 100%;
+				width: 100%;
+				fill: @cyan;
+			}
+		}
+
+		span:nth-child(2) {
+			flex: 1 0 auto;
+		}
+
+		span:last-child {
+			flex: 0 1 auto;
+		}
+	}
+
+	&.total {
+		font-size: 1.3em;
+		.-bold();
+		color: @pink;
+	}
+}

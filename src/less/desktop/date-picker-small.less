@@ -1,0 +1,105 @@
+@import './common.less';
+
+.date-picker-small.full {
+	@date-item-small-width: 7em;
+	@date-item-small-margin: 2em;
+
+	.date-list-small {
+		.scroll-container {
+			width: 7 * (@date-item-small-width + @date-item-small-margin);
+			overflow: hidden;
+			.scroll-wrapper {
+				transition: transform 0.6s ease-in-out;
+			}
+		}
+
+		.date-small {
+			width: @date-item-small-width;
+			margin: 0 @date-item-small-margin / 2;
+		}
+	}
+}
+
+.date-picker-small.half {
+	@date-item-small-width: 4em;
+	@date-item-small-margin: 1em;
+
+	.date-list-small {
+		.scroll-container {
+			width: 7 * (@date-item-small-width + @date-item-small-margin);
+			overflow: hidden;
+
+			.scroll-wrapper {
+				transition: transform 0.6s ease-in-out;
+			}
+		}
+
+		.date-small {
+			width: @date-item-small-width;
+			margin: 0 @date-item-small-margin / 2;
+		}
+	}
+}
+
+.date-picker-small {
+	display: inline-block;
+
+	.date-list-small {
+		.date-small {
+			border-bottom: 2px solid rgba(0, 0, 0, 0);
+			cursor: pointer;
+
+			.day-label {
+				text-transform: uppercase;
+				color: white;
+
+				span {
+					font-size: 1em;
+					.-bold();
+				}
+			}
+
+			.date-label {
+				color: white;
+				margin-top: 0.8em;
+				padding: 0.6em 0;
+				span {
+					font-size: 1.6em;
+					font-family: @font-family-bold;
+				}
+			}
+
+			&.selected {
+				border-bottom: 2px solid white;
+				.date-label {
+					font-size: 1.3em;
+					padding-top: 0;
+					color: white;
+					.-bold();
+				}
+			}
+
+			&:hover:not(.unavailable) {
+				.date-label {
+					.-bold();
+				}
+				.day-label {
+					.-bold();
+				}
+			}
+
+			&.unavailable {
+				cursor: auto;
+				.date-label {
+					color: @gray;
+					opacity: 0.5;
+				}
+
+				.day-label {
+					color: @gray;
+					opacity: 0.5;
+				}
+			}
+		}
+	}
+}

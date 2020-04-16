@@ -1,0 +1,132 @@
+@import './common.less';
+@import 'times-header';
+@import 'seating-chart.less';
+@import '../core/desktop/layout';
+
+@tour-name-height: 4em;
+@seating-chart-padding: 3em;
+
+.variant-time-selection-wrapper {
+	.variant-seat-times-wrapper {
+		display: flex;
+		justify-content: flex-end;
+
+		.seat-map-wrapper {
+			height: ~'calc(100vh - @{booking-page-header-height})';
+			padding: @seating-chart-padding;
+			width: 40vw;
+
+			.seating-chart-wrapper {
+				max-height: ~'calc(100% - 4em)';
+
+				.seating-chart-svg {
+					svg {
+						display: block;
+						margin: auto;
+						max-height: ~'calc(100vh - @{booking-page-header-height} - @{tour-name-height} - @{seating-chart-padding} * 2)';
+					}
+				}
+			}
+
+			.tour-name {
+				height: @tour-name-height;
+				margin: 1em 2em 1em 0;
+				text-align: center;
+
+				span {
+					font-size: 1.8em;
+					font-weight: 500;
+				}
+			}
+		}
+
+		.times-wrapper {
+			height: ~'calc(100vh - @{booking-page-header-height})';
+			flex: 1;
+			max-width: 120em;
+			overflow-y: auto;
+			margin: auto;
+
+			.schedule-info {
+				background: #f2f2f2;
+				display: inline-block;
+				border-radius: 3px;
+				padding: 0.8em 1.8em;
+				margin: 1em 3em 1em 0;
+			}
+
+			.scroll-indicator {
+				position: absolute;
+				left: 50%;
+				transform: translateX(-50%);
+			}
+		}
+
+		.variant-slots-outer-wrapper {
+			max-height: 1000em;
+			transition: all 0.3s ease-in-out;
+			border-bottom: 1px solid @gray-lighter;
+
+			&:last-child {
+				border-bottom: none;
+			}
+
+			&.hidden {
+				max-height: 0;
+				opacity: 0;
+			}
+		}
+	}
+
+	.scroll-indicator {
+		display: inline-block;
+		position: fixed;
+		left: ~'calc(50% - (@{booking-card-width} + 2*@{general-grid-padding})/2)';
+		bottom: 2em;
+		padding: 0.5em;
+		border-radius: 50%;
+		background: fade(@blue, 30%);
+		transition: all 0.3s ease-in-out;
+		cursor: pointer;
+
+		.scroll-indicator-inner {
+			border-radius: 50%;
+			background: fade(@blue, 80%);
+			padding: 1em 1em 0.6em 1em;
+			transition: all 0.3s ease-in-out;
+
+			svg {
+				fill: fade(white, 80%);
+				transition: all 0.3s ease-in-out;
+				width: 1.8em;
+				height: 1.8em;
+			}
+		}
+
+		&.to-top {
+			.scroll-indicator-inner {
+				padding: 0.8em 1em;
+
+				svg {
+					transform: rotate(180deg);
+				}
+			}
+		}
+
+		&.hidden {
+			opacity: 0;
+		}
+
+		&:hover {
+			background: fade(@blue, 50%);
+
+			.scroll-indicator-inner {
+				background: @blue;
+
+				svg {
+					fill: white;
+				}
+			}
+		}
+	}
+}

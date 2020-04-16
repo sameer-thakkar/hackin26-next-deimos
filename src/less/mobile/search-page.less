@@ -1,0 +1,164 @@
+@import './common.less';
+
+.search-page-wrapper {
+	background: white;
+	padding-bottom: 5em;
+
+	.search-header-container {
+		position: fixed;
+		top: 0;
+		z-index: 100;
+		width: 100%;
+		height: 5em;
+		overflow: hidden;
+		background: white;
+
+		svg {
+			margin: 1.7em 2em;
+			float: left;
+			cursor: pointer;
+		}
+
+		.search-input-wrapper {
+			top: 0;
+			box-shadow: none;
+			margin: 0 2em 0 5.6em;
+
+			input {
+				font-size: 1.6em;
+				margin: 0.88em 0;
+				padding: 0 0 0 0.5em;
+			}
+		}
+	}
+
+	.scroll-indicator {
+		left: 45%;
+	}
+
+	.search-count-display {
+		padding: 2em 2em 0.8em;
+	}
+
+	.gray-hr {
+		margin: 0 2em 1.5em;
+		border: solid 1px #dddddd;
+		border-bottom: 0;
+	}
+
+	.no-results-head {
+		padding: 0.5em 2em 1.5em;
+		font-weight: 600;
+	}
+
+	.cities-card-wrapper {
+		margin: 0 2em;
+		padding: 0 0 2em;
+	}
+
+	.search-wrapper {
+		padding: 0 2em 2em 1em;
+
+		.search-grid-wrapper {
+			display: flex;
+			flex-wrap: wrap;
+
+			&:after {
+				content: '';
+				display: block;
+				clear: both;
+				height: 0;
+			}
+
+			a {
+				width: 50%;
+				padding-left: 1em;
+				margin-bottom: 1em;
+			}
+
+			.search-product-card-wrapper {
+				height: 100%;
+
+				.product-card {
+					box-shadow: 0 10px 25px 0 rgba(0, 0, 0, 0.1);
+					overflow: hidden;
+
+					.product-image {
+						width: 100%;
+						padding-top: 100%;
+						background-position: center center;
+						background-size: cover;
+					}
+
+					.product-content-wrapper {
+						padding: 1.5em 1em 1em;
+
+						.product-content-left {
+							.category-name {
+								display: none;
+							}
+
+							.product-title {
+								font-size: 1.4em !important;
+								line-height: 1.43em;
+								height: 100%;
+								overflow: hidden;
+							}
+
+							.product-unavailable {
+								margin: 0;
+								font-size: 1.6em !important;
+								line-height: 1em;
+								color: @pink;
+								margin: 0.5em 0 0.2em;
+								padding-bottom: 0.25em;
+							}
+						}
+
+						.product-content-right {
+							margin: 0.8em 0 0.3em;
+							min-height: 2em;
+							overflow: hidden;
+
+							.product-from-text {
+								text-align: left;
+
+								span {
+									font-size: 1.2em;
+									color: @gray;
+									font-weight: 500;
+								}
+							}
+
+							.original-price {
+								font-size: 1.2em;
+								vertical-align: top;
+								line-height: 1em;
+								padding-left: 0.5em;
+								font-weight: 300;
+								padding-top: 0.2em;
+								text-decoration: line-through;
+							}
+
+							.final-price {
+								float: left;
+								font-size: 1.6em;
+								line-height: 1em;
+								font-weight: 600;
+							}
+						}
+
+						.product-detail-left {
+							height: 2em;
+							overflow: hidden;
+						}
+
+						.product-detail-right {
+							display: none;
+						}
+					}
+				}
+			}
+		}
+	}
+}

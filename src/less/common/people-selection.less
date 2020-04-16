@@ -1,0 +1,78 @@
+@import 'common.less';
+
+.ticket-section-wrapper {
+	.ticket-section {
+		.ticket-component-wrapper {
+			padding-top: 1em;
+			padding-bottom: 1em;
+			overflow: auto;
+
+			.person-type,
+			.counter {
+				display: inline-flex;
+			}
+
+			.person-type {
+				float: left;
+				text-transform: capitalize;
+				width: 15em;
+				margin-right: 2em;
+				text-align: left;
+				padding-top: 1em;
+			}
+
+			.counter {
+				.-border-radius(5px);
+				.-box-shadow(0px 2px 6px rgba(0, 0, 0, 0.3));
+				min-width: 12em;
+				overflow: auto;
+
+				.count-neg,
+				.count-pos,
+				.person-num {
+					margin: auto;
+					display: inline-flex;
+					padding: 1em;
+				}
+
+				.count-neg,
+				.count-pos {
+					cursor: pointer;
+					pointer-events: all;
+
+					span {
+						color: @gray-dark;
+						font-size: 1.5em;
+						font-weight: 500;
+						.-transition();
+					}
+
+					&.disabled {
+						pointer-events: none;
+						cursor: default;
+
+						span {
+							color: @gray-lighter;
+						}
+					}
+				}
+
+				.count-neg {
+					float: left;
+				}
+
+				.count-pos {
+					float: right;
+				}
+
+				.person-num {
+					color: @yellow;
+
+					span {
+						text-transform: capitalize;
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,80 @@
+@import './common.less';
+
+.seating-chart-wrapper {
+	.seating-chart-svg {
+		@green: #a3e5c8;
+		@green-dark: #0f9c5e;
+		@gray-light: #f3f3f3;
+		@gray: #cfcfcf;
+		@teal: #24a1b2;
+		@teal-light: rgba(36, 161, 178, 0.6);
+
+		svg {
+			max-height: 22em;
+			margin: auto;
+			padding: 1em;
+			width: 100%;
+
+			circle,
+			ellipse,
+			line,
+			path,
+			polygon,
+			polyline,
+			rect,
+			use {
+				fill: @gray-light;
+				stroke: @gray;
+				cursor: pointer;
+
+				.-transition;
+
+				&.selected {
+					fill: url(#red_gradient);
+					stroke: @teal;
+				}
+
+				&.stage {
+					@yell: #fdac00;
+					fill: lighten(@yellow, 37%);
+					stroke: lighten(@yellow, 30%);
+				}
+			}
+
+			text {
+				font-family: 'gotham', 'avenir', 'san francisco',
+					'helvetica neue', 'roboto', 'serif';
+				fill: #444;
+			}
+		}
+	}
+
+	#availableSeats {
+		background: @white;
+		max-width: 20em;
+		z-index: 2;
+		display: none;
+		position: absolute;
+		font-size: 1.2em;
+		font-weight: 500;
+		border-radius: 0.1em;
+		overflow-wrap: break-word;
+		line-height: 1.8em;
+		pointer-events: none;
+		.-box-shadow-rgba(0, 0, 30px, 0, 0, 0, 0.1);
+		.seatmapWrapper {
+			padding: 1em;
+			.bestSeats {
+				margin-bottom: 0.4em;
+				font-weight: bold;
+				font-size: 1.1em;
+			}
+			.outerDiv {
+				margin-bottom: 0.4em;
+				.timeSlot {
+					font-weight: 600;
+				}
+			}
+		}
+	}
+}

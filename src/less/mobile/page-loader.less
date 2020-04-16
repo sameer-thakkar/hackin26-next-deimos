@@ -1,0 +1,73 @@
+@import './common.less';
+@import '../core/common/mixins';
+
+.page-loader {
+	width: 100%;
+	height: 100vh;
+	text-align: center;
+	position: absolute;
+
+	.loader-container {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+	}
+
+	.spinning-loader {
+		position: absolute;
+		left: 50%;
+		transform: translateX(-50%);
+		width: 36px;
+		height: 36px;
+		margin: auto;
+	}
+
+	.spinning-loader:before,
+	.spinning-loader:after {
+		content: '';
+		position: absolute;
+		top: -4px;
+		left: -4px;
+		width: 100%;
+		height: 100%;
+		border-radius: 100%;
+		border: 4px solid transparent;
+		border-top-color: @pink;
+	}
+
+	.spinning-loader:before {
+		z-index: 100;
+		animation: spin 1s infinite;
+	}
+
+	.spinning-loader:after {
+		border: 4px solid @gray-lighter;
+	}
+
+	.core-keyframes(
+		spin,
+		{0% {-webkit-transform: rotate(0deg) ; -ms-transform: rotate(0deg) ; -o-transform:
+			rotate(0deg) ; transform: rotate(0deg) ;} 100% {-webkit-transform:
+			rotate(360deg) ; -ms-transform: rotate(360deg) ; -o-transform:
+			rotate(360deg) ; transform: rotate(360deg) ;}}
+	);
+
+	.loader-text {
+		margin-top: 56px;
+		font-size: 22px;
+	}
+}
+
+.more-date-loader {
+	width: 100%;
+	height: 100vh;
+	text-align: center;
+	position: fixed;
+	top: 0;
+	background: @white;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 100;
+}

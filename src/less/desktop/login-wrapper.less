@@ -1,0 +1,40 @@
+@import 'common';
+
+.login-wrapper {
+	width: 100%;
+
+	.or-guest {
+		padding: 2em 0 0 1em;
+	}
+
+	.login-button {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: @login-button-padding-big;
+		cursor: pointer;
+		border-radius: 2px;
+		margin-bottom: 2em;
+		.-transition();
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+
+		svg {
+			width: 2em;
+			height: 2em;
+			margin-right: 0;
+		}
+
+		span {
+			margin-left: 1em;
+			font-weight: 300;
+		}
+
+		&.email-login-button {
+			background: @white;
+			border: 1.5px solid @gray-eb;
+		}
+	}
+}

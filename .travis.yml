@@ -5,7 +5,7 @@ branches:
   only:
     - ft-production-ready
     - master
-    - ft-travis-production-changes
+    - develop
 
 matrix:
   include:
@@ -63,7 +63,7 @@ deploy:
     only_create_app_version: true
     zip_file: next-deimos-$DOCKER_IMAGE_TAG.zip
     on:
-      branch: "ft-production-ready"
+      all_branches: true
   - provider: elasticbeanstalk
     access_key_id: $AWS_ACCESS_KEY_ID
     secret_access_key: $AWS_SECRET_ACCESS_KEY
@@ -76,7 +76,7 @@ deploy:
     only_create_app_version: true
     zip_file: next-deimos-$DOCKER_IMAGE_TAG.zip
     on:
-      branch: "ft-travis-production-changes"
+      branch: "master"
 
 after_deploy:
   - echo "Application Deployed!"

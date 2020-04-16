@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<!-- host this at /etickets/validate/<any code> -->
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			href="/Static/favicons/favicon-32x32.png"
+			sizes="32x32"
+		/>
+		<link
+			rel="stylesheet"
+			href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"
+			integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u"
+			crossorigin="anonymous"
+		/>
+		<link rel="shortcut icon" href="/Static/favicons/favicon.ico" />
+		<style>
+			@font-face {
+				font-family: 'Graphik-Medium';
+				font-weight: 500;
+				src: url(https://cdn-s3.headout.com/assets/fonts/Graphik-Medium-Web.eot?#iefix);
+				src: url(https://cdn-s3.headout.com/assets/fonts/Graphik-Medium-Web.eot?#iefix)
+						format('eot'),
+					url(https://cdn-s3.headout.com/assets/fonts/Graphik-Medium-Web.woff2)
+						format('woff2'),
+					url(https://cdn-s3.headout.com/assets/fonts/Graphik-Medium-Web.woff)
+						format('woff');
+			}
+			@font-face {
+				font-family: 'Graphik-Regular';
+				font-weight: 400;
+				src: url(https://cdn-s3.headout.com/assets/fonts/Graphik-Regular-Web.eot?#iefix);
+				src: url(https://cdn-s3.headout.com/assets/fonts/Graphik-Regular-Web.eot?#iefix)
+						format('eot'),
+					url(https://cdn-s3.headout.com/assets/fonts/Graphik-Regular-Web.woff2)
+						format('woff2'),
+					url(https://cdn-s3.headout.com/assets/fonts/Graphik-Regular-Web.woff)
+						format('woff');
+			}
+			body {
+				text-align: center;
+				background: #f9f9f9;
+				font-family: Graphik-Regular, Arial, 'San Fransisco', sans-serif;
+			}
+
+			.button {
+				margin-top: 10px;
+				font-family: Graphik-Medium, Arial, 'San Fransisco', sans-serif;
+				background: rgba(0, 0, 0, 0)
+					linear-gradient(-45deg, rgb(236, 25, 67), rgb(240, 72, 106))
+					repeat scroll 0% 0% / auto padding-box border-box;
+				border: 0px none rgb(84, 84, 84);
+				border-radius: 3px 3px 3px 3px;
+				box-shadow: rgba(0, 0, 0, 0.0980392) 0px 5px 18px 0px;
+				box-sizing: border-box;
+				margin-bottom: 3em;
+			}
+
+			.home-button {
+				font-family: Graphik-Medium, Arial, 'San Fransisco', sans-serif;
+				background: rgba(0, 0, 0, 0)
+					linear-gradient(-45deg, rgb(236, 25, 67), rgb(240, 72, 106))
+					repeat scroll 0% 0% / auto padding-box border-box;
+				border: 0px none rgb(84, 84, 84);
+				border-radius: 3px 3px 3px 3px;
+				box-shadow: rgba(0, 0, 0, 0.0980392) 0px 5px 18px 0px;
+				box-sizing: border-box;
+				margin-bottom: 3em;
+			}
+
+			.title {
+				font: normal normal 300 normal 30px / 42px Graphik-Medium, Arial,
+					'San Fransisco', sans-serif;
+				align-self: center;
+				padding-bottom: 1em;
+			}
+
+			table {
+				background: #f5f5f5;
+				border-collapse: separate;
+				box-shadow: inset 0 1px 0 #fff;
+				font-size: 12px;
+				line-height: 24px;
+				margin: 30px auto;
+				text-align: left;
+				max-width: 600px;
+			}
+
+			td {
+				border-right: 1px solid #fff;
+				border-left: 1px solid #e8e8e8;
+				border-top: 1px solid #fff;
+				border-bottom: 1px solid #e8e8e8;
+				padding: 10px 15px;
+				position: relative;
+				transition: all 300ms;
+			}
+
+			td:first-child {
+				box-shadow: inset 1px 0 0 #fff;
+			}
+
+			td:last-child {
+				border-right: 1px solid #e8e8e8;
+				box-shadow: inset -1px 0 0 #fff;
+			}
+
+			tr {
+				background: url(http://jackrugile.com/images/misc/noise-diagonal.png);
+			}
+
+			tr:nth-child(odd) td {
+				background: #f1f1f1
+					url(http://jackrugile.com/images/misc/noise-diagonal.png);
+			}
+
+			tr:last-of-type td {
+				box-shadow: inset 0 -1px 0 #fff;
+			}
+
+			tr:last-of-type td:first-child {
+				box-shadow: inset 1px -1px 0 #fff;
+			}
+
+			tr:last-of-type td:last-child {
+				box-shadow: inset -1px -1px 0 #fff;
+			}
+
+			tbody:hover td {
+				color: transparent;
+				text-shadow: 0 0 3px #aaa;
+			}
+
+			tbody:hover tr:hover td {
+				color: #444;
+				text-shadow: 0 1px 0 #fff;
+			}
+
+			.error-bar {
+				background: #e8e8e8;
+				padding: 5px 0;
+				margin: 10px auto 10px auto;
+				max-width: 600px;
+			}
+
+			.error-bar p {
+				font-size: 12px;
+				color: #fff;
+				margin: 0;
+				padding: 3px 0;
+			}
+
+			.error-bar span {
+				background: #169a6c;
+				margin: 0 10px 0 10px;
+				display: block;
+				float: left;
+				position: relative;
+				top: -15px;
+				text-align: center;
+				padding: 6px 5px 2px 5px;
+			}
+
+			.error-bar span:after {
+				content: ' ';
+				display: block;
+				width: 0;
+				height: 0;
+				border-left: 13px solid transparent;
+				border-right: 13px solid transparent;
+				border-top: 5px solid #169a6c;
+				position: absolute;
+				bottom: 50%;
+				margin-left: -5px;
+				top: 100%;
+				z-index: 2;
+			}
+
+			.error-bar span:before {
+				right: 1px;
+				border: solid transparent;
+				content: ' ';
+				height: 0;
+				width: 0;
+				position: absolute;
+				pointer-events: none;
+				border-bottom-color: #169a6c;
+				border-left-color: #169a6c;
+				border-width: 3px;
+				top: 1px;
+				margin-right: -7px;
+			}
+
+			.error-bar span i {
+				background-position: -280px -165px;
+				width: 16px;
+				height: 16px;
+				display: block;
+				font-size: 17px;
+				font-style: normal;
+			}
+
+			.error-bar.error span {
+				background: rgb(236, 25, 67);
+			}
+			.error-bar.error span:after {
+				border-top: 5px solid rgb(236, 25, 67);
+			}
+			.error-bar.error span:before {
+				border-bottom-color: rgb(236, 25, 67);
+				border-left-color: rgb(236, 25, 67);
+			}
+
+			.logo {
+				padding-top: 3em;
+				padding-bottom: 2em;
+			}
+		</style>
+		<script src="https://www.gstatic.com/firebasejs/3.7.3/firebase.js"></script>
+		<script>
+			// Initialize Firebase
+			var config = {
+				apiKey: 'AIzaSyCDOUjnFEA2z4DgsoW5ZsjWDRGiN0FBqCw',
+				authDomain: 'vendor-e-tickets.firebaseapp.com',
+				databaseURL: 'https://vendor-e-tickets.firebaseio.com',
+				storageBucket: 'vendor-e-tickets.appspot.com',
+				messagingSenderId: '679089149468',
+			};
+			firebase.initializeApp(config);
+		</script>
+		<title>Headout - Voucher Validation</title>
+	</head>
+	<body>
+		<div>
+			<img
+				class="logo"
+				src="https://s3.amazonaws.com/tourlandish/assets/images/emails/logo/headout-logo-191x30.png"
+			/>
+		</div>
+
+		<!-- if redeemable -->
+		<h4 class="title">Ticket details</h4>
+
+		<!-- either redeemable or cancelled or already redeemed-->
+		<div class="main-width error-bar error">
+			<p>
+				<span
+					><i>!</i>
+					<div class="status"></div
+				></span>
+			</p>
+		</div>
+
+		<table class="ticket-table">
+			<tbody>
+				<tr>
+					<td><strong>Tickets</strong></td>
+					<td>
+						<div class="tickets"><span></span></div>
+					</td>
+				</tr>
+				<tr>
+					<td><strong>Name</strong></td>
+					<td>
+						<div class="customer-name"><span></span></div>
+					</td>
+				</tr>
+				<tr>
+					<td><strong>Product</strong></td>
+					<td>
+						<div class="product-name"><span></span></div>
+					</td>
+				</tr>
+				<tr>
+					<td><strong>Booking Date</strong></td>
+					<td>
+						<div class="booking-date"><span></span></div>
+					</td>
+				</tr>
+				<tr>
+					<td><strong>Booking Time</strong></td>
+					<td>
+						<div class="booking-time"><span></span></div>
+					</td>
+				</tr>
+				<!--<tr>-->
+				<!--<td><strong>Product Address</strong></td>-->
+				<!--<td><div class="product-address"><span></span></div></td>-->
+				<!--</tr>-->
+			</tbody>
+		</table>
+
+		<button type="button" class="redeem-button button btn-lg btn-danger">
+			Redeem
+		</button>
+
+		<button type="button" class="home-button button btn-lg btn-info">
+			Go back
+		</button>
+
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+		<script
+			src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"
+			integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa"
+			crossorigin="anonymous"
+		></script>
+
+		<script>
+			var bookingDetails = null;
+			var database = firebase.database();
+			$('.error-bar').hide();
+			$('.home-button').click(function() {
+				window.location.href = '/etickets/validate';
+			});
+
+			$(document).ready(function() {
+				$('.redeem-button').hide();
+				$('.home-button').hide();
+
+				var path = window.location.pathname;
+
+				if (path.startsWith('/etickets/validate/')) {
+					var code = path.substr('/etickets/validate/'.length);
+					$.ajax({
+						url:
+							'https://' +
+							window.location.hostname +
+							'/api/v1/voucher/eticket/validate/' +
+							code,
+						success: function(result) {
+							handleSuccess(result);
+						},
+						error: function(xhr, textStatus, errorThrown) {
+							console.log(xhr, textStatus, errorThrown);
+							handleFailure(errorThrown);
+						},
+					});
+				}
+			});
+
+			function handleSuccess(response) {
+				bookingDetails = response;
+				var itineraryId = bookingDetails.bookingNumber;
+				fillDetailsInPage(bookingDetails);
+				checkFirebase(itineraryId, function(exists) {
+					if (exists) {
+						$('.error-bar').show();
+						$('.status').text(
+							'This voucher code has already been redeemed.',
+						);
+						$('.home-button').show();
+					} else {
+						$('.error-bar').show();
+						$('.status').text(
+							'Check the details and click on redeem below',
+						);
+						$('.redeem-button').show();
+						$('.redeem-button').click(function() {
+							if (bookingDetails != null) {
+								redeemCode(itineraryId, function() {
+									$('.status').text('Successfully redeemed.');
+									$('.redeem-button').hide();
+									$('.home-button').show();
+								});
+							}
+						});
+					}
+				});
+			}
+
+			function handleFailure(error) {
+				console.log(error);
+				$('.status').text(
+					'Wrong code. Check the code, internet connection and try again',
+				);
+				$('.home-button').show();
+				$('.error-bar').show();
+				$('.ticket-table').hide();
+			}
+
+			function checkFirebase(code, onSuccess) {
+				firebase
+					.database()
+					.ref('/' + getDBKey() + '/' + code)
+					.once('value')
+					.then(function(snapshot) {
+						var val = snapshot.val();
+						if (val != null) {
+							onSuccess(val.redeemed);
+							return;
+						}
+
+						onSuccess(false);
+					});
+			}
+
+			function redeemCode(code, onSuccess) {
+				firebase
+					.database()
+					.ref('/' + getDBKey() + '/' + code)
+					.set({
+						redeemed: true,
+						timestamp: new Date().toISOString(),
+					})
+					.then(function() {
+						onSuccess();
+					});
+			}
+
+			function getDBKey() {
+				if (window.location.hostname === 'www.headout.com') {
+					return 'headout';
+				} else if (
+					window.location.hostname === 'www.test-headout.com'
+				) {
+					return 'test-headout';
+				} else {
+					return 'localhost';
+				}
+			}
+
+			function fillDetailsInPage(bookingDetails) {
+				var name = bookingDetails.leadTraveller;
+				var productName =
+					bookingDetails.productName +
+					(bookingDetails.tourName != bookingDetails.productName
+						? ' - ' + bookingDetails.tourName
+						: '');
+				var bookingDate = bookingDetails.tourDate;
+				var bookingTime = bookingDetails.tourTimeInfo;
+				var address = bookingDetails.tourAddress;
+
+				var tix = bookingDetails.participantInfo;
+				var adultTix = tix.substring(0, tix.indexOf('Adult'));
+				var pax =
+					productName.toLowerCase().indexOf('louvre') !== -1
+						? adultTix + ' Adults'
+						: tix;
+
+				$('.tickets span').text(pax);
+				$('.customer-name span').text(name);
+				$('.product-name span').text(productName);
+				$('.booking-date span').text(bookingDate);
+				$('.booking-time span').text(bookingTime);
+				// $('.product-address span').text(address);
+			}
+		</script>
+	</body>
+</html>

@@ -10,18 +10,18 @@
 		"baseUrl": "./",
 		"paths": {
 			"Static/*": ["public/static/*"],
-			"Server/*": ["deimos/src/server/*"],
-			"Client/*": ["deimos/src/client/*"],
-			"Components/*": ["deimos/src/components/*"],
-			"Containers/*": ["deimos/src/containers/*"],
-			"Constants/*": ["deimos/src/constants/*"],
-			"Utils/*": ["deimos/src/utils/*"],
-			"HOC/*": ["deimos/src/hoc/*"],
-			"Less/*": ["deimos/src/less/*"],
-			"Thunks/*": ["deimos/src/thunks/*"],
-			"Actions/*": ["deimos/src/actions/*"],
-			"Reducers/*": ["deimos/src/reducers/*"],
-			"Models/*": ["deimos/src/models/*"]
+			"Server/*": ["src/server/*"],
+			"Client/*": ["src/client/*"],
+			"Components/*": ["src/components/*"],
+			"Containers/*": ["src/containers/*"],
+			"Constants/*": ["src/constants/*"],
+			"Utils/*": ["src/utils/*"],
+			"HOC/*": ["src/hoc/*"],
+			"Less/*": ["src/less/*"],
+			"Thunks/*": ["src/thunks/*"],
+			"Actions/*": ["src/actions/*"],
+			"Reducers/*": ["src/reducers/*"],
+			"Models/*": ["src/models/*"]
 		},
 		"skipLibCheck": true,
 		"strict": false,
@@ -32,6 +32,6 @@
 		"resolveJsonModule": true,
 		"isolatedModules": true
 	},
-	"include": ["deimos/src/", "test"],
+	"include": ["src/", "test"],
 	"exclude": ["node_modules"]
 }

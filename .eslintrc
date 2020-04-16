@@ -18,22 +18,23 @@ settings:
   import/resolver:
     eslint-import-resolver-custom-alias: {
       alias: {
-        "Components" :  "./deimos/src/components",
-        "Containers" :  "./deimos/src/containers",
-        "Constants" :  "./deimos/src/constants",
-        "Utils" :  "./deimos/src/utils",
-        "Thunks" :  "./deimos/src/thunks",
-        "Actions" :  "./deimos/src/actions",
-        "Reducers" :  "./deimos/src/reducers",
-        "Models" :  "./deimos/src/models",
-        "Server" :  "./deimos/src/server",
+        "Components" :  "./src/components",
+        "Containers" :  "./src/containers",
+        "Constants" :  "./src/constants",
+        "Utils" :  "./src/utils",
+        "Thunks" :  "./src/thunks",
+        "Actions" :  "./src/actions",
+        "Reducers" :  "./src/reducers",
+        "Models" :  "./src/models",
+        "Server" :  "./src/server",
         "Static" :  "./public/static",
-        "HOC" :  "./deimos/src/hoc",
+        "HOC" :  "./src/hoc",
       },
       "extensions": [".js", ".jsx", ".ts", ".tsx"],
     }
 
 rules: {
+  import/no-unresolved: 'off',
   import/no-duplicates: off,
          /* These are lifted from https://github.com/airbnb/javascript/blob/master/packages/eslint-config-airbnb/rules/react-a11y.js */
 
@@ -194,7 +195,7 @@ rules: {
   'react/no-unknown-property': 'error',
          // Prevent missing props validation in a React component definition
          // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/prop-types.md
-  'react/prop-types': ['error', {ignore: [], customValidators: [] }],
+  'react/prop-types': ['off', {ignore: [], customValidators: [] }],
          // Prevent missing React when using JSX
          // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/react-in-jsx-scope.md
   'react/react-in-jsx-scope': 'error',
@@ -256,7 +257,7 @@ rules: {
   'react/jsx-indent-props': ['off'],
   'react/prefer-stateless-function': ['error'],
   'import/extensions': ['error', 'never', {"less": "always"}],
-  'no-unused-vars': ['error', {argsIgnorePattern: '^_'}],
+  'no-unused-vars': ['off', {argsIgnorePattern: '^_'}],
   'no-global-assign': ['error'],
   'no-unsafe-negation': ['error'],
   'no-underscore-dangle': ['error'],

@@ -1,0 +1,22 @@
+@import './common.less';
+
+.product-list-wrapper {
+	margin: auto;
+
+	.display-flex {
+		display: flex;
+		justify-content: space-around;
+	}
+
+	.product-grid-wrapper {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-start;
+
+		.product-card-wrapper {
+			margin-bottom: 1.25em;
+			display: inline-block;
+			float: left;
+		}
+	}
+}

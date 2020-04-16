@@ -1,0 +1,48 @@
+@import 'common';
+
+.time-filter {
+	display: flex;
+	flex-wrap: wrap;
+
+	.time-range {
+		cursor: pointer;
+		display: flex;
+		padding: 0.5em;
+		width: 13em;
+
+		.time-range-checkbox {
+			width: 1.3em;
+			height: 1.3em;
+			border: 1px solid @gray-dark;
+			margin-top: 0.2em;
+			.-transition();
+			svg {
+				fill: white;
+				width: 0.8em;
+				height: 0.8em;
+				margin: 0.2em;
+			}
+
+			&.checked {
+				background-color: @pink;
+				border: 1px solid @pink;
+			}
+		}
+
+		.time-range-info {
+			flex: 1;
+			margin-left: 1em;
+
+			.time-range-desc {
+				display: flex;
+				align-items: center;
+				.time-range-text {
+					span {
+						color: @gray-ba;
+						font-size: 1em;
+					}
+				}
+			}
+		}
+	}
+}

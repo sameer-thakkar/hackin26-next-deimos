@@ -1,0 +1,85 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import { connect } from 'react-redux';
+import KeyUtils from 'Utils/keyUtils';
+import { COOKIE, PAGE_TYPES } from 'Constants/constants';
+import StateUtils from 'Utils/stateUtils';
+import EnvUtils from 'Utils/envUtils';
+
+class SmartLook extends React.Component {
+	static identifyUser(userTraits) {
+		if (
+			!EnvUtils.isServer() &&
+			window.smartlook &&
+			window.smartlook.identify &&
+			userTraits.email &&
+			userTraits.userId
+		) {
+			window.smartlook.identify(userTraits.userId, {
+				displayName: userTraits.name,
+				email: userTraits.email,
+				userTraits,
+			});
+		}
+	}
+
+	static propTypes = {
+		cookies: PropTypes.object,
+		isBot: PropTypes.bool.isRequired,
+		currentPage: PropTypes.string,
+	};
+
+	state = {
+		initialized: false,
+	};
+
+	componentDidMount() {
+		this.initializeIfApplicable();
+	}
+
+	componentDidUpdate() {
+		this.initializeIfApplicable();
+	}
+
+	initializeIfApplicable() {
+		const { cookies, isBot, currentPage } = this.props;
+
+		// Only proceed if not already initialized.
+		if (this.state.initialized) {
+			return;
+		}
+
+		// Do not proceed forward for bots or display traffic.
+		if (isBot || cookies.get(COOKIE.IS_DISPLAY_TRAFFIC)) {
+			return;
+		}
+
+		// Proceed only for select views.
+		switch (currentPage) {
+			case PAGE_TYPES.BOOKING:
+				this.initialize();
+				break;
+			default:
+		}
+	}
+
+	initialize() {
+		this.setState({ initialized: true });
+		const smartLookKey = KeyUtils.getSmartLookKey();
+		const script = document.createElement('script');
+		script.innerHTML = `window.smartlook||(function(d) {var o=smartlook=function(){ o.api.push(arguments)},h=d.getElementsByTagName('head')[0];var c=d.createElement('script');o.api=new Array();c.async=true;c.type='text/javascript';c.charset='utf-8';c.src='https://rec.smartlook.com/recorder.js';h.appendChild(c);})(document);smartlook('init', '${smartLookKey}');`;
+		script.type = 'text/javascript';
+		document.head.appendChild(script);
+	}
+
+	render() {
+		return null;
+	}
+}
+
+const mapStateToProps = (state, _ownProps) => ({
+	isBot: StateUtils.isBot(state),
+	currentPage: StateUtils.getCurrentPage(state),
+});
+
+export default connect(mapStateToProps, null)(SmartLook);

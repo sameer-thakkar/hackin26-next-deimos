@@ -1,0 +1,67 @@
+@import './common.less';
+
+.user-details-wrapper {
+	.custom-fields-wrapper {
+		.-flex-display;
+		justify-content: flex-start;
+		align-items: center;
+	}
+
+	.sub-header {
+		margin-bottom: 0.4em;
+		margin-top: 2em;
+
+		span {
+			color: @charcoal;
+		}
+	}
+
+	.sub-sub-header {
+		font-weight: 500;
+		font-family: @font-family;
+		letter-spacing: -0.1px;
+		margin: 2em 0 1.2em 0;
+		padding-right: 10em;
+		flex-shrink: 0;
+	}
+
+	.user-fields-wrapper {
+		.-flex-display;
+		justify-content: flex-start;
+		flex-wrap: wrap;
+
+		.fullname-container {
+			display: flex;
+		}
+
+		.email-container {
+			display: flex;
+			width: 100%;
+		}
+
+		.outer-field-wrapper {
+			width: 30em;
+			margin-bottom: 1em;
+		}
+
+		.weight-field {
+			width: 15em;
+		}
+
+		svg {
+			width: 1.6em;
+			height: 1.7em;
+		}
+	}
+
+	.user-details-subtext {
+		margin-top: 0;
+		margin-bottom: 1.2em;
+
+		span {
+			font-family: @font-family;
+			font-size: 1.6em;
+			font-weight: 400;
+		}
+	}
+}

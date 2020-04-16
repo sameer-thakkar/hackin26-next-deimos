@@ -1,0 +1,300 @@
+import { List } from 'immutable';
+import {
+	applyPromoCode,
+	resetBookingStore,
+	setBookingDate,
+	setBookingLang,
+	setBookingPeople,
+	setBookingSeatMap,
+	setBookingSlot,
+	setBookingStage,
+	setBookingTime,
+	setBookingTourId,
+	setCardAddress,
+	setCardCVV,
+	setCardDetails,
+	setCardHolderName,
+	setCardMonthExpiry,
+	setCardNumber,
+	setCardYearExpiry,
+	setPromoCode,
+	setUserDetails,
+	setUserNameComplete,
+} from 'Actions/booking';
+import { changeCity } from 'Actions/city';
+import { changePage } from 'Actions/page';
+import { deleteInvalidSelectedSeat } from 'Actions/seatSelectionValidation';
+import StateUtils from './stateUtils';
+import ProductUtils from './productUtils';
+import CardUtils from './cardUtils';
+import {
+	HEADOUT_SUPPORT_LINE,
+	PAGE_TYPES,
+	SORT_TYPE,
+} from 'Constants/constants';
+import { fetchUserDetails } from 'Thunks/user';
+import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
+import { fetchProductList } from 'Thunks/productList';
+import { fetchSimilarProducts } from 'Thunks/similarProducts';
+import { makeBooking, makeSeatmapBooking } from 'Thunks/booking';
+import { fetchPaymentGateway } from 'Thunks/paymentGateway';
+import { fetchProduct } from 'Thunks/product';
+import { fetchPricing } from 'Thunks/pricing';
+import { fetchTickets } from 'Thunks/ticket';
+import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
+import { checkApplePayAvailability } from 'Thunks/applePay';
+import { fetchCities } from 'Thunks/city';
+import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
+import { fetchSelectedSeatsValidationDetails } from 'Thunks/seatsValidation';
+import { fetchOrderStatusConfirmation } from 'Thunks/order';
+
+export const mapDispatchToProps = (dispatch, ownProps) => ({
+	fetchUserDetails({ cookies }) {
+		dispatch(fetchUserDetails({ cookies }));
+	},
+	fetchTrendingProducts(currentCityCode) {
+		dispatch(
+			fetchProductList({
+				cityCode: currentCityCode,
+				params: `sort-type=${SORT_TYPE.TRENDING}`,
+			}),
+		);
+	},
+	preMountDispatch(id) {
+		dispatch(resetBookingStore({ id }));
+	},
+	onBookingFlowMount(product) {
+		const { id } = product;
+		dispatch(changePage(PAGE_TYPES.BOOKING));
+		dispatch(setBookingLang({ id, lang: ownProps.params.lang }));
+		dispatch(fetchPaymentGateway(ProductUtils.getTourCountryCode(product)));
+		dispatch(fetchCities());
+		dispatch(fetchUserGeoLocation());
+	},
+	onMountDispatch(id, stage, currentCity) {
+		dispatch(changePage(PAGE_TYPES.BOOKING));
+		dispatch(fetchProduct({ id }));
+		dispatch(fetchPricing({ productId: id }));
+		dispatch(
+			fetchCategoriesByCityCodeWithDepth({
+				cityCode: currentCity.get('cityCode'),
+				depth: 1,
+			}),
+		);
+		dispatch(
+			fetchProductList({
+				cityCode: currentCity.get('cityCode'),
+				params: `sort-type=${SORT_TYPE.TRENDING}`,
+			}),
+		);
+	},
+	onCityMismatch({ cityCode, cookies }) {
+		dispatch(changeCity({ cityCode, cookies }));
+	},
+	onUrlChange({ id }) {
+		dispatch(resetBookingStore({ id }));
+		dispatch(fetchProduct({ id }));
+		dispatch(fetchPricing({ productId: id }));
+		dispatch(fetchSimilarProducts({ id }));
+	},
+	onDateChange({ id, date }) {
+		dispatch(setBookingDate({ id, date }));
+	},
+	onTimeChange({ id, time }) {
+		dispatch(setBookingTime({ id, time }));
+	},
+	onSlotChange({ id, pricing, time, tourId }) {
+		dispatch(setBookingSlot({ id, pricing, time, tourId }));
+	},
+	onSeatMapChange({ id, seatMapInfo }) {
+		dispatch(setBookingSeatMap({ id, seatMapInfo }));
+	},
+	onPeopleChange({ id, pricing, people }) {
+		dispatch(setBookingPeople({ id, pricing, people }));
+	},
+	onStageChange({ id, stage }) {
+		dispatch(setBookingStage({ id, stage }));
+	},
+	onPromoCodeInputChange(e) {
+		let value = null;
+		if (typeof e === 'string') {
+			value = e.toUpperCase();
+		} else {
+			value = e.target.value.toUpperCase();
+		}
+		dispatch(
+			setPromoCode({
+				id: ownProps.params.id,
+				promoCode: value,
+			}),
+		);
+	},
+	onSetPromoCode(promoCode) {
+		dispatch(setPromoCode({ id: ownProps.params.id, promoCode }));
+	},
+	onPromoCodeApply({ id }) {
+		dispatch(applyPromoCode({ id }));
+	},
+	onUserNameComplete(userName) {
+		dispatch(setUserNameComplete(userName));
+	},
+	onCardHolderNameChange(cardHolderName) {
+		dispatch(setCardHolderName(cardHolderName));
+	},
+	onCardNumberChange(cardNumber) {
+		dispatch(setCardNumber(cardNumber));
+	},
+	onMonthChange(month) {
+		dispatch(setCardMonthExpiry(month));
+	},
+	onYearChange(year) {
+		dispatch(setCardYearExpiry(year));
+	},
+	onCVVChange(cvv) {
+		dispatch(setCardCVV(cvv));
+	},
+	onAddressChange(type, val) {
+		dispatch(setCardAddress(type, val));
+	},
+	onUserDetailsChange(userDetails) {
+		dispatch(setUserDetails(ownProps.params.id, userDetails));
+	},
+	makeBooking(bookingRequest, callback) {
+		dispatch(makeBooking(bookingRequest, callback));
+	},
+	makeSeatmapBooking(bookingRequest, callback) {
+		dispatch(makeSeatmapBooking(bookingRequest, callback));
+	},
+	getOrderStatusConfirmation(id) {
+		dispatch(fetchOrderStatusConfirmation(id));
+	},
+	fetchPaymentGateway(tourCountry, bin) {
+		dispatch(fetchPaymentGateway(tourCountry, bin));
+	},
+	fetchTickets(secureId, bookingId) {
+		dispatch(fetchTickets({ secureId, bookingId }));
+	},
+	onFetchBreakup({ id, booking, pricing }) {
+		dispatch(fetchBreakup({ id, booking, pricing }));
+	},
+	onFetchSeatmapBreakup({ id, booking, pricing }) {
+		dispatch(fetchSeatmapBreakup({ id, booking, pricing }));
+	},
+	onCheckApplePayAvailability(paymentGateway) {
+		dispatch(checkApplePayAvailability(paymentGateway));
+	},
+	onTimeListClose(id) {
+		dispatch(setBookingTourId({ id, tourId: null }));
+	},
+	onFetchPricing(id) {
+		dispatch(fetchPricing({ productId: id }));
+	},
+	onUpdateCardDetails(id, paymentCardDetails) {
+		dispatch(setCardDetails(id, paymentCardDetails));
+	},
+	onFetchSelectedSeatsValidationDetails(seatData) {
+		dispatch(fetchSelectedSeatsValidationDetails(seatData));
+	},
+	onDeleteSeatFromSelectedSeatsValidationDetails(bookableId) {
+		dispatch(deleteInvalidSelectedSeat(bookableId));
+	},
+});
+
+export const mapStateToProps = (state, ownProps) => {
+	const id = ownProps.params.id;
+	const location = ownProps.location;
+	const params = ownProps.params;
+	const currentCityCode = state.get('city').get('currentCityCode');
+	const currentCityPhoneNumber = StateUtils.getCurrentCity(state)
+		? StateUtils.getCurrentCity(state).get('phoneNumber')
+		: HEADOUT_SUPPORT_LINE;
+	const currentCity = state.getIn(['city', 'citiesMap', currentCityCode]);
+	const product = StateUtils.getProduct(state, id);
+	const citiesMap = StateUtils.getCitiesMap(state);
+	const pricing = StateUtils.getPricing(state, id);
+	const booking = state.getIn(['bookings', String(id)]);
+	const seatMap = state.hasIn(['seatMap', Number(id)])
+		? state.getIn(['seatMap', Number(id)])
+		: null;
+	const trendingProductIds =
+		state.getIn([
+			'productList',
+			currentCityCode,
+			`sort-type=${SORT_TYPE.TRENDING}`,
+			'productIdList',
+		]) || new List();
+	const isApplePayAvailable = state.get('applePayStore').get('isAvailable');
+	const paymentCard = state.get('paymentCard');
+	const isCardCheckRequired = StateUtils.getCardCheckFlag(state);
+	const hasAssociatedPaymentGateway = StateUtils.hasAssociatedPaymentGateway(
+		state,
+		CardUtils.getCardBin(CardUtils.getCardNumber({ paymentCard })),
+	);
+	const paymentGateway = StateUtils.getPaymentGateway(
+		state,
+		CardUtils.getCardBin(CardUtils.getCardNumber({ paymentCard })),
+		isCardCheckRequired,
+		hasAssociatedPaymentGateway,
+	);
+	const seatSVG = state.getIn(['seatSVGs', String(id), 'svg']);
+	const user = StateUtils.getUser(state);
+	const currencies = state.get('currencies');
+	const currencyCode =
+		StateUtils.getCurrentCurrency(state) ||
+		state.getIn([
+			'city',
+			'citiesMap',
+			currentCityCode,
+			'country',
+			'currency',
+			'code',
+		]);
+	const tickets = StateUtils.getTicket(state, id);
+	const isFetchingOrderStatusConfirmation = StateUtils.getIsFetchingOrderStatusConfirmation(
+		state,
+	);
+	const orderStatusConfirmation = StateUtils.getOrderStatusConfirmation(
+		state,
+	);
+	const host = StateUtils.getHost(state);
+	const isBot = StateUtils.isBot(state);
+	const userGeoLocation = StateUtils.getUserGeoLocation(state);
+	const selectedSeatsValidationDetails = StateUtils.getSelectedSeatsValidationDetails(
+		state,
+	);
+	return {
+		id,
+		location,
+		params,
+		paymentGateway,
+		isCardCheckRequired,
+		hasAssociatedPaymentGateway,
+		currentCity,
+		currentCityCode,
+		citiesMap,
+		product,
+		pricing,
+		booking,
+		paymentCard,
+		seatSVG,
+		seatMap,
+		user,
+		trendingProductIds,
+		currencies,
+		currencyCode,
+		tickets,
+		isFetchingOrderStatusConfirmation,
+		orderStatusConfirmation,
+		isApplePayAvailable,
+		currentCityPhoneNumber,
+		host,
+		userGeoLocation,
+		isBot,
+		selectedSeatsValidationDetails,
+	};
+};
+
+export default {
+	mapStateToProps,
+	mapDispatchToProps,
+};

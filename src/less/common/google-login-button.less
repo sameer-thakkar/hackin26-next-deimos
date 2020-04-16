@@ -1,0 +1,28 @@
+@import 'common';
+
+.google-login-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: @login-button-padding-big;
+	background: white;
+	border: 1.5px solid @gray-eb;
+	cursor: pointer;
+	border-radius: 2px;
+	.-transition();
+
+	svg {
+		width: 2em;
+		height: 2em;
+	}
+
+	span {
+		margin-left: 1em;
+		font-weight: 300;
+	}
+}
+
+.google-login-button-disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
