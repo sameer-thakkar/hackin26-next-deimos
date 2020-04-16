@@ -16,7 +16,7 @@ import { fetchCurrencies } from 'Thunks/currency';
 import { pingSession } from 'Thunks/session';
 import { fetchLanguages } from 'Thunks/language';
 import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
-import { setUserAgent } from 'Actions/device';
+import { setUserAgent, setHost } from 'Actions/device';
 import { changeCity } from 'Actions/city';
 import { changeCurrency } from 'Actions/currency';
 import { changeLanguage } from 'Actions/language';
@@ -94,7 +94,8 @@ class AppElements extends App {
 	};
 
 	componentDidMount() {
-		const { store } = this.props;
+		const { store, cookies } = this.props;
+		const host = cookies[COOKIE.ORIGINAL_HOST_URL];
 		this.setState({ pageLoaded: true });
 		store.dispatch(pingSession());
 		this.setCustomDimension();
@@ -104,6 +105,11 @@ class AppElements extends App {
 		);
 		Router.events.on('routeChangeComplete', () =>
 			this.setState({ pageLoaded: true }),
+		);
+		store.dispatch(
+			setHost({
+				host,
+			}),
 		);
 	}
 
@@ -373,12 +379,6 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	}
 	const isServer = !!req;
 	const host = cookies[COOKIE.ORIGINAL_HOST_URL];
-	await store.dispatch(
-		setUserAgent({
-			userAgent,
-			host,
-		}),
-	);
 	if (isServer) {
 		initCookies(req, res, ctx);
 		await store.dispatch(
@@ -387,7 +387,6 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 				context: ctx,
 			}),
 		);
-
 		if (cookies[COOKIE.CURRENT_CITY_CODE]) {
 			store.dispatch(
 				changeCity({
@@ -401,6 +400,12 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 			changeUserProfileType({
 				userProfileType:
 					cookies[COOKIE.USER_PROFILE_TYPE] || ProfileType.ANONYMOUS,
+			}),
+		);
+		await store.dispatch(
+			setUserAgent({
+				userAgent,
+				host,
 			}),
 		);
 		const domainConfig = getDomainConfig(host);
