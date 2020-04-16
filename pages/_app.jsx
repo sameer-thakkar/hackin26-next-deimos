@@ -94,10 +94,8 @@ class AppElements extends App {
 	};
 
 	componentDidMount() {
-		console.log('DID Mount Entry'); //eslint-disable-line
 		const { store, cookies } = this.props;
 		const host = cookies[COOKIE.ORIGINAL_HOST_URL];
-		console.log('DID Mount', cookies, host); //eslint-disable-line
 		this.setState({ pageLoaded: true });
 		store.dispatch(pingSession());
 		this.setCustomDimension();
@@ -280,7 +278,7 @@ class AppElements extends App {
 						<PageLoader />
 					</Conditional>
 					<Notifications key='notifications' />
-					<CommonHeader />
+					<CommonHeader cookies={cookies} />
 					<Conditional if={!isHelpPage}>
 						<LiveChat />
 					</Conditional>
