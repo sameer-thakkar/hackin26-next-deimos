@@ -94,6 +94,7 @@ class AppElements extends App {
 	};
 
 	componentDidMount() {
+		console.log('DID Mount Entry'); //eslint-disable-line
 		const { store, cookies } = this.props;
 		const host = cookies[COOKIE.ORIGINAL_HOST_URL];
 		console.log('DID Mount', cookies, host); //eslint-disable-line
