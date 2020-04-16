@@ -2,21 +2,26 @@ import { receiveCategories, receiveCategoryMap } from 'Actions/category';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
 import StateUtils from 'Utils/stateUtils';
-import UrlUtils from 'Utils/urlUtils';
-import { notify } from 'Utils/notify';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { notify } from 'Components/core/common/notify';
 import { receiveProducts } from 'Actions/product';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import {
+	getApiCurrencyParameter,
+	getApiLanguageParameter,
+} from 'Utils/fetchUtils';
 
 export const fetchCategoryFeed = ({ categoryId, depth = 1, lang = 'en' }) => (
 	dispatch,
 	getState,
 ) => {
-	const langParam = lang ? `&language=${lang}` : '';
 	const depthParam = depth ? `&depth=${depth}` : '';
 	const currencyCode = StateUtils.getCurrentCurrency(getState());
-	const currencyParam = currencyCode ? `&currency=${currencyCode}` : '';
-	const url = `${UrlUtils.getApiCDNBaseUrl({
+	const currencyParam = getApiCurrencyParameter(currencyCode);
+	const langParam = getApiLanguageParameter(lang);
+	const url = `${getApiCDNBaseUrl({
 		state: getState(),
-	})}/api/v1/feed/category/get/${categoryId}?${langParam}${depthParam}${currencyParam}`;
+	})}/api/v1/feed/category/get/${categoryId}?${depthParam}${langParam}${currencyParam}`;
 	if (!StateUtils.shouldFetch(getState(), url, 10)) return Promise.resolve();
 
 	return fetch(url)
@@ -34,6 +39,7 @@ export const fetchCategoryFeed = ({ categoryId, depth = 1, lang = 'en' }) => (
 			dispatch(receiveCategoryMap({ categoryMap: json.categoryMap }));
 		})
 		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			notify.showNetworkError(err);
 		});
@@ -43,11 +49,11 @@ export const fetchCityFeed = ({ cityCode, depth = 1, lang = 'en' }) => (
 	dispatch,
 	getState,
 ) => {
-	const langParam = lang ? `&language=${lang}` : '';
 	const depthParam = depth ? `&depth=${depth}` : '';
 	const currencyCode = StateUtils.getCurrentCurrency(getState());
-	const currencyParam = currencyCode ? `&currency=${currencyCode}` : '';
-	const url = `${UrlUtils.getApiCDNBaseUrl({
+	const currencyParam = getApiCurrencyParameter(currencyCode);
+	const langParam = getApiLanguageParameter(lang);
+	const url = `${getApiCDNBaseUrl({
 		state: getState(),
 	})}/api/v1/feed/city/get/${cityCode}?${langParam}${depthParam}${currencyParam}`;
 	if (!StateUtils.shouldFetch(getState(), url, 10)) return Promise.resolve();
@@ -67,6 +73,7 @@ export const fetchCityFeed = ({ cityCode, depth = 1, lang = 'en' }) => (
 			dispatch(receiveCategoryMap({ categoryMap: json.categoryMap }));
 		})
 		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			notify.showNetworkError(err);
 		});

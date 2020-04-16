@@ -7,20 +7,21 @@ import 'moment/locale/it';
 import 'moment/locale/pt';
 import 'moment/locale/nl';
 import 'moment/locale/zh-cn';
+import 'moment/locale/ja';
 import { COOKIE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 export const initGlobalLocale = ({ lang, cookies }) => {
-	const globalLang = lang || cookies.get(COOKIE.CONTENT_LANG);
+	let globalLang = lang || cookies.get(COOKIE.CONTENT_LANG);
 	if (!globalLang) {
 		return;
 	}
-	// Set language from moment JS
+	// Switch to a more specific lang code if chinese
 	if (globalLang === 'zh') {
-		moment.locale('zh-cn');
-	} else {
-		moment.locale(globalLang);
+		globalLang = 'zh-cn';
 	}
+	// Set language from moment JS
+	moment.locale(globalLang);
 	// Set lang for react localization
 	strings.setLanguage(globalLang);
 };

@@ -1,15 +1,21 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import Link from 'next/link';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
-import { browserHistory, Link } from 'react-router';
-import { Cookies, withCookies } from 'react-cookie';
-import EnvUtils from 'Utils/envUtils';
+import Router from 'next/router';
+import withCookies from 'HOC/withCookies';
 import ImageUtils from 'Utils/imageUtils';
 import StateUtils from 'Utils/stateUtils';
-import UrlUtils from 'Utils/urlUtils';
+import { getWebPathString } from 'Utils/urlUtils';
 import Analytics from 'Utils/analytics';
-import { CITY_CODES, PAGE_TYPES } from 'Constants/constants';
+import {
+	CITIES,
+	COOKIE,
+	PAGE_TYPES,
+	PROFILE_PAGE_TAB,
+	SORT_TYPE,
+} from 'Constants/constants';
 import { changePage } from 'Actions/page';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchCurrencies } from 'Thunks/currency';
@@ -19,7 +25,6 @@ import {
 	signOut,
 	updateAffiliateDetails,
 } from 'Thunks/user';
-import asDesktopServerPage from 'Server/desktop/asDesktopServerPage';
 import EmbedSVG from 'Components/core/common/embedSVG';
 import BookingsPage from './bookingsPage';
 import VerticalProductCards from 'Components/desktop/verticalProductCards';
@@ -28,80 +33,52 @@ import WishlistModal from 'Components/desktop/wishlistModal';
 import AffiliatesPreferences from 'Components/desktop/AffiliatesPreferences';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import ProfilePageSvg from 'Static/svg/profile-page.svg';
+import HelmetUtilities from 'Utils/helmetUtils';
+import CreditsSection from 'Components/common/creditsSection';
+import Conditional from 'Components/core/common/conditional';
+import Gen from 'Utils/gen';
+import PageLoader from 'Components/core/common/pageLoader';
 
-const LINK_OPTIONS = {
-	BOOKING: 'BOOKING',
-	EARN_CREDITS: 'EARN_CREDITS',
-	ABOUT_HEADOUT: 'ABOUT_HEADOUT',
-	PRICE_MARKUP: 'PRICE_MARKUP',
-	SIGN_OUT: 'SIGN_OUT',
-	RESET_PASSWORD: 'RESET_PASSWORD',
-};
-
-class ProfilePageElements extends React.PureComponent {
+class ProfilePageElements extends React.Component {
 	static propTypes = {
 		onMountDispatch: PropTypes.func,
 		user: PropTypes.object,
 		onSignOut: PropTypes.func,
-		resetAffiliatePassword: PropTypes.func,
+		onResetAffiliatePassword: PropTypes.func,
 		location: PropTypes.object.isRequired,
 		currentCityCode: PropTypes.string,
 		recommendedProductIds: PropTypes.instanceOf(List).isRequired,
-		updateAffiliateDetails: PropTypes.func.isRequired,
+		onUpdateAffiliateDetails: PropTypes.func.isRequired,
 		currenciesMap: PropTypes.object,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object,
 		resetPassword: PropTypes.object,
+		params: PropTypes.object.isRequired,
 	};
 
-	constructor(props) {
-		super(props);
-		this.state = {
-			whichPopupOpen: 'NONE',
-		};
-		this.bookingPageSvg = require('Static/svg/desktop/booking-page.svg');
-		this.profilePageSvg = require('Static/svg/desktop/profile-page.svg');
-	}
-
 	componentDidMount() {
-		if (!EnvUtils.isServer()) {
-			const {
-				onMountDispatch,
-				currentCityCode,
-				cookies,
-				user,
-			} = this.props;
-			onMountDispatch({ cityCode: currentCityCode, cookies });
-			if (user) {
-				Analytics.sendPageView({ pageType: PAGE_TYPES.PROFILE_PAGE });
-			} else {
-				browserHistory.replace('/');
-			}
+		const { onMountDispatch, currentCityCode, cookies } = this.props;
+		this.validateTab();
+		onMountDispatch({ cityCode: currentCityCode, cookies });
+		if (cookies.get(COOKIE.IS_SIGNED_IN)) {
+			Analytics.sendPageView({ pageType: PAGE_TYPES.PROFILE_PAGE });
+		} else {
+			Router.replace('/');
 		}
 	}
 
 	onSignOut = () => {
-		this.props.onSignOut({ cookies: this.props.cookies });
-		browserHistory.replace('/');
+		const { onSignOut, cookies } = this.props;
+		onSignOut({ cookies });
+		Router.replace('/');
 	};
 
-	getSvg = symbolId => (
-		<EmbedSVG path={this.profilePageSvg} symbolID={symbolId} />
-	);
-
-	getDefaultUserImage = () => {
-		const xlinkHref =
-			'/static/svg/mobile/profile-page.svg#defaultUserImage';
-		return (
-			<svg viewBox='0 0 448 448' xmlns='http://www.w3.org/2000/svg'>
-				<use xlinkHref={xlinkHref} />
-			</svg>
-		);
-	};
+	getSvg = symbolId => <EmbedSVG path={ProfilePageSvg} symbolID={symbolId} />;
 
 	getActiveTab = () =>
-		LINK_OPTIONS[this.props.location.query.nav] || LINK_OPTIONS.BOOKING;
+		this.props.params.profileTypePage || PROFILE_PAGE_TAB.BOOKING;
 
-	getUserImage() {
+	getUserImage = () => {
 		const { name, imageUrl } = this.props.user;
 		return (
 			<div className='user-image'>
@@ -115,23 +92,16 @@ class ProfilePageElements extends React.PureComponent {
 						)}
 					/>
 				) : (
-					this.getDefaultUserImage()
+					this.getSvg('defaultUserImage')
 				)}
 			</div>
 		);
-	}
-
-	getReferralToken() {
-		const { user } = this.props;
-		if (user) {
-			return user.get('referralToken');
-		}
-		return '';
-	}
+	};
 
 	getBannerSection = () => {
-		const { user } = this.props;
-		const { name, email } = user;
+		const {
+			user: { name, email, walletCredits, walletCurrency },
+		} = this.props;
 		return (
 			<div className='banner-section-wrapper'>
 				<div className='horizontal-content'>
@@ -143,19 +113,25 @@ class ProfilePageElements extends React.PureComponent {
 							<span>{email}</span>
 						</div>
 					</div>
-					<div className='horizontal-items-section'>
-						<div className='item wallet'>
-							<div className='upper-text'>
-								<span>{`${user.getIn([
-									'walletCurrency',
-									'localSymbol',
-								])} ${user.get('walletCredits')}`}</span>
-							</div>
-							<div className='bottom-text'>
-								<span>Wallet</span>
+					<Conditional
+						if={this.getActiveTab() !== PROFILE_PAGE_TAB.CREDITS}
+					>
+						<div className='horizontal-items-section'>
+							<div className='item wallet'>
+								<div className='upper-text'>
+									<span>
+										{Gen.formatPrice(
+											walletCredits,
+											walletCurrency,
+										)}
+									</span>
+								</div>
+								<div className='bottom-text'>
+									<LSpan>{strings.UPP_TABS.CREDITS}</LSpan>
+								</div>
 							</div>
 						</div>
-					</div>
+					</Conditional>
 				</div>
 			</div>
 		);
@@ -163,8 +139,13 @@ class ProfilePageElements extends React.PureComponent {
 
 	getLeftNavigationSection = () => {
 		const activeTab = this.getActiveTab();
-		const { affiliateDetails, userProfileType } = this.props.user;
-
+		const {
+			location: {
+				query: { lang },
+			},
+			user,
+		} = this.props;
+		const { affiliateDetails, userProfileType } = user;
 		return (
 			<div className='profile-left-navigation'>
 				<div className='content-wrapper'>
@@ -173,18 +154,23 @@ class ProfilePageElements extends React.PureComponent {
 						<div className='nav-links'>
 							<div
 								className={
-									activeTab === LINK_OPTIONS.BOOKING
+									activeTab === PROFILE_PAGE_TAB.BOOKING
 										? 'one-tab active'
 										: 'one-tab'
 								}
 								onClick={() =>
-									browserHistory.replace(
-										`/profile/bookings?nav=${LINK_OPTIONS.BOOKING}`,
+									Router.replace(
+										`${
+											lang ? '/[lang]' : ''
+										}/profile/[profileTypePage]`,
+										`${lang ? `/${lang}` : ''}/profile/${
+											PROFILE_PAGE_TAB.BOOKING
+										}`,
 									)
 								}
 							>
 								<div className='svg-icon need-stroke'>
-									{this.getSvg('nav-booking')}
+									{this.getSvg('reservations')}
 								</div>
 								<div className='text'>
 									<LSpan>
@@ -192,30 +178,49 @@ class ProfilePageElements extends React.PureComponent {
 									</LSpan>
 								</div>
 							</div>
-							{/*<div
-							className={activeTab === LINK_OPTIONS.EARN_CREDITS ? 'one-tab active' : 'one-tab'}
-							onClick={() => browserHistory.replace(`/profile/bookings?nav=${LINK_OPTIONS.EARN_CREDITS}`)}
-						>
-							<div className='svg-icon need-stroke'>
-								{this.getSvg('nav-credits')}
+							<div
+								className={
+									activeTab === PROFILE_PAGE_TAB.CREDITS
+										? 'one-tab active'
+										: 'one-tab'
+								}
+								onClick={() =>
+									Router.replace(
+										`${
+											lang ? '/[lang]' : ''
+										}/profile/[profileTypePage]`,
+										`${lang ? `/${lang}` : ''}/profile/${
+											PROFILE_PAGE_TAB.CREDITS
+										}`,
+									)
+								}
+							>
+								<div className='svg-icon need-stroke'>
+									{this.getSvg('wallet')}
+								</div>
+								<div className='text'>
+									<LSpan>{strings.UPP_TABS.CREDITS}</LSpan>
+								</div>
 							</div>
-							<div className='text'>
-								<LSpan>
-									{strings.UPP_TABS.CREDITS}
-								</LSpan>
-							</div>
-						</div>*/}
 							{userProfileType === 'AFFILIATE' &&
 							affiliateDetails.get('markUpEnabled') === true ? (
 								<div
 									className={
-										activeTab === LINK_OPTIONS.PRICE_MARKUP
+										activeTab ===
+										PROFILE_PAGE_TAB.PRICE_MARKUP
 											? 'one-tab active'
 											: 'one-tab'
 									}
 									onClick={() =>
-										browserHistory.replace(
-											`/profile/bookings?nav=${LINK_OPTIONS.PRICE_MARKUP}`,
+										Router.replace(
+											`${
+												lang ? '/[lang]' : ''
+											}/profile/[profileTypePage]`,
+											`${
+												lang ? `/${lang}` : ''
+											}/profile/${
+												PROFILE_PAGE_TAB.PRICE_MARKUP
+											}`,
 										)
 									}
 								>
@@ -231,13 +236,20 @@ class ProfilePageElements extends React.PureComponent {
 								<div
 									className={
 										activeTab ===
-										LINK_OPTIONS.RESET_PASSWORD
+										PROFILE_PAGE_TAB.RESET_PASSWORD
 											? 'one-tab active'
 											: 'one-tab'
 									}
 									onClick={() =>
-										browserHistory.replace(
-											`/profile/bookings?nav=${LINK_OPTIONS.RESET_PASSWORD}`,
+										Router.replace(
+											`${
+												lang ? '/[lang]' : ''
+											}/profile/[profileTypePage]`,
+											`${
+												lang ? `/${lang}` : ''
+											}/profile/${
+												PROFILE_PAGE_TAB.RESET_PASSWORD
+											}`,
 										)
 									}
 								>
@@ -251,14 +263,14 @@ class ProfilePageElements extends React.PureComponent {
 							) : null}
 							<div
 								className={
-									activeTab === LINK_OPTIONS.SIGN_OUT
+									activeTab === PROFILE_PAGE_TAB.SIGN_OUT
 										? 'one-tab active'
 										: 'one-tab'
 								}
 								onClick={this.onSignOut}
 							>
-								<div className='svg-icon'>
-									{this.getSvg('nav-sign-out')}
+								<div className='svg-icon need-stroke'>
+									{this.getSvg('sign-out')}
 								</div>
 								<div className='text'>
 									<LSpan>{strings.UPP_TABS.SIGN_OUT}</LSpan>
@@ -272,93 +284,135 @@ class ProfilePageElements extends React.PureComponent {
 	};
 
 	getMiddleContentSection = () => {
+		const {
+			location,
+			currentCityCode,
+			user,
+			onUpdateAffiliateDetails,
+			currenciesMap,
+			resetPassword,
+			onResetAffiliatePassword,
+		} = this.props;
 		const activeTab = this.getActiveTab();
 		switch (activeTab) {
-			case LINK_OPTIONS.BOOKING: {
+			case PROFILE_PAGE_TAB.BOOKING: {
 				return (
 					<BookingsPage
-						location={this.props.location}
-						currentCityCode={this.props.currentCityCode}
+						location={location}
+						currentCityCode={currentCityCode}
 					/>
 				);
 			}
-			/*case LINK_OPTIONS.EARN_CREDITS: {
+			case PROFILE_PAGE_TAB.CREDITS: {
+				return <CreditsSection />;
+			}
+			case PROFILE_PAGE_TAB.PRICE_MARKUP: {
 				return (
-					<EarnCreditsSection user={this.props.user} />
-				);
-			}*/
-			case LINK_OPTIONS.PRICE_MARKUP: {
-				return (
-					<div className='invite-popup-content'>
+					<div className='modal-content'>
 						<AffiliatesPreferences
-							user={this.props.user}
-							updateAffiliateDetails={
-								this.props.updateAffiliateDetails
-							}
-							currenciesMap={this.props.currenciesMap}
+							user={user}
+							updateAffiliateDetails={onUpdateAffiliateDetails}
+							currenciesMap={currenciesMap}
 						/>
 					</div>
 				);
 			}
-			case LINK_OPTIONS.RESET_PASSWORD: {
+			case PROFILE_PAGE_TAB.RESET_PASSWORD: {
 				return (
 					<ResetPassword
-						user={this.props.user}
-						resetPassword={this.props.resetPassword}
-						resetAffiliatePassword={
-							this.props.resetAffiliatePassword
-						}
+						user={user}
+						resetPassword={resetPassword}
+						resetAffiliatePassword={onResetAffiliatePassword}
 					/>
 				);
 			}
 			default:
-				return <BookingsPage location={this.props.location} />;
+				return <BookingsPage location={location} />;
 		}
 	};
 
-	getRightSection = () => (
-		<div className='profile-right-section'>
-			<div className='section-title'>
-				<div className='title'>{strings.PP_TRENDING}</div>
-				<div className='view-all-link'>
-					<Link
-						className='view-all-link'
-						to={`/tours/${UrlUtils.getWebPathString(
-							this.props.currentCityCode || CITY_CODES.NEW_YORK,
-						)}?sort-type=RECOMMENDED`}
-						rel='noopener noreferrer'
-					>
-						<LSpan>{strings.CMN_VIEW_ALL}</LSpan>
-					</Link>
+	getRightSection = () => {
+		const {
+			location: {
+				query: { lang },
+			},
+		} = this.props;
+		return (
+			<div className='profile-right-section'>
+				<div className='section-title'>
+					<div className='title'>{strings.PP_TRENDING}</div>
+					<div className='view-all-link'>
+						<Link
+							href={`${
+								lang ? '/[lang]' : ''
+							}/tours/[city]?sort-type=${SORT_TYPE.RECOMMENDED}`}
+							as={`${
+								lang ? `/${lang}` : ''
+							}/tours/${getWebPathString(
+								this.props.currentCityCode || CITIES.NEW_YORK,
+							)}?sort-type=${SORT_TYPE.RECOMMENDED}`}
+						>
+							<a
+								className='view-all-link'
+								rel='noopener noreferrer'
+							>
+								<LSpan>{strings.CMN_VIEW_ALL}</LSpan>
+							</a>
+						</Link>
+					</div>
 				</div>
+				<VerticalProductCards
+					productIds={this.props.recommendedProductIds.take(5)}
+					showCityName={true}
+				/>
 			</div>
-			<VerticalProductCards
-				productIds={this.props.recommendedProductIds.take(5)}
-				showCityName={true}
-			/>
-		</div>
-	);
+		);
+	};
+
+	validateTab = () => {
+		const {
+			params: { profileTypePage, lang },
+		} = this.props;
+		const { query } = this.props.location;
+		const validTab =
+			profileTypePage &&
+			Object.values(PROFILE_PAGE_TAB).includes(profileTypePage)
+				? profileTypePage
+				: PROFILE_PAGE_TAB.BOOKING;
+		const validatedLocation = {
+			pathname: `${lang ? `/${lang}` : ''}/profile/${validTab}`,
+			query,
+		};
+		const validatedLocationHref = {
+			pathname: `${lang ? '/[lang]' : ''}/profile/[profileTypePage]`,
+			query,
+		};
+
+		Router.replace(validatedLocationHref, validatedLocation);
+	};
 
 	render() {
-		const { user } = this.props;
+		const { user, helmetFunctions } = this.props;
+		if (!user) return <PageLoader />;
 		return (
 			<div className='profile-page-desktop-wrapper'>
-				{user ? (
-					<div>
-						{this.getBannerSection()}
-						<div className='profile-content-wrapper'>
-							{this.getLeftNavigationSection()}
-							<div className='profile-middle-section'>
-								{this.getMiddleContentSection()}
-							</div>
-							{this.getRightSection()}
+				<HelmetUtilities {...helmetFunctions} />
+				<div>
+					{this.getBannerSection()}
+					<div
+						className={`profile-content-wrapper ${
+							this.getActiveTab() === PROFILE_PAGE_TAB.CREDITS
+								? 'credits-section-wrapper'
+								: ''
+						}`}
+					>
+						{this.getLeftNavigationSection()}
+						<div className='profile-middle-section'>
+							{this.getMiddleContentSection()}
 						</div>
+						{this.getRightSection()}
 					</div>
-				) : (
-					<div className='logged-out-profile-page'>
-						<div className='header-background' />
-					</div>
-				)}
+				</div>
 				<WishlistModal />
 			</div>
 		);
@@ -373,7 +427,7 @@ const mapStateToProps = state => {
 			state.getIn([
 				'productList',
 				currentCityCode,
-				'sort-type=RECOMMENDED',
+				`sort-type=${SORT_TYPE.RECOMMENDED}`,
 				'productIdList',
 			]) || new List();
 	} else {
@@ -382,8 +436,7 @@ const mapStateToProps = state => {
 			'RECOMMENDED',
 		);
 	}
-	const currenciesMap =
-		state.getIn(['currencies', 'currenciesMap']) || new Map();
+	const currenciesMap = StateUtils.getCurrenciesMap(state) || new Map();
 	return {
 		user: StateUtils.getUser(state),
 		resetPassword: StateUtils.getResetPassword(state),
@@ -400,25 +453,28 @@ const mapDispatchToProps = dispatch => ({
 		dispatch(fetchCurrencies());
 		if (cityCode) {
 			dispatch(
-				fetchProductList({ cityCode, params: 'sort-type=RECOMMENDED' }),
+				fetchProductList({
+					cityCode,
+					params: `sort-type=${SORT_TYPE.RECOMMENDED}`,
+				}),
 			);
 		} else {
 			dispatch(
 				fetchProductList({
 					cityCode: 'DUBAI',
-					params: 'sort-type=RECOMMENDED',
+					params: `sort-type=${SORT_TYPE.RECOMMENDED}`,
 				}),
 			);
 			dispatch(
 				fetchProductList({
 					cityCode: 'PARIS',
-					params: 'sort-type=RECOMMENDED',
+					params: `sort-type=${SORT_TYPE.RECOMMENDED}`,
 				}),
 			);
 			dispatch(
 				fetchProductList({
 					cityCode: 'NEW_YORK',
-					params: 'sort-type=RECOMMENDED',
+					params: `sort-type=${SORT_TYPE.RECOMMENDED}`,
 				}),
 			);
 		}
@@ -426,40 +482,16 @@ const mapDispatchToProps = dispatch => ({
 	onSignOut: ({ cookies }) => {
 		dispatch(signOut({ cookies }));
 	},
-	updateAffiliateDetails: val => {
+	onUpdateAffiliateDetails: val => {
 		dispatch(updateAffiliateDetails(val));
 	},
-	resetAffiliatePassword: data => {
+	onResetAffiliatePassword: data => {
 		dispatch(resetAffiliatePassword(data));
 	},
 });
 
-const getTitle = () => 'Headout: Profile Page';
-/* eslint-disable max-len */
-const getMetaDescription = () =>
-	'Hand-picked experiences that you can browse & book on Headout in  New York, Las Vegas, San Francisco, Los Angeles, Dubai, Abu Dhabi, London, Orlando, Hawaii, Paris, Rome, Amsterdam, Barcelona, Madrid,. ✔ Best Price Guaranteed  ✔ No hidden fees/taxes ✔ Last-minute deals ✔ User reviews ✔ Hassle-free booking process ✔ 24x7 Customer Support';
-/* eslint-enable max-len */
-const getCanonicalUrl = () => `${UrlUtils.getBaseUrl()}/profile`;
+const connectProfilePage = connect(mapStateToProps, mapDispatchToProps);
 
-const isNoIndex = () => true;
-
-const fetchData = ({ store, req, cookies }) =>
-	store.dispatch(fetchUserDetails({ req, cookies }));
-
-const connectProfilePage = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-);
-const asProfileServerPage = asDesktopServerPage({
-	isNoIndex,
-	getTitle,
-	getMetaDescription,
-	getCanonicalUrl,
-	preRender: fetchData,
-});
-
-const ProfilePage = asProfileServerPage(
-	connectProfilePage(ProfilePageElements),
-);
+const ProfilePage = connectProfilePage(ProfilePageElements);
 
 export default withCookies(ProfilePage);

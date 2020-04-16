@@ -10,6 +10,8 @@ import StateUtils from 'Utils/stateUtils';
  */
 const getContentBookButton = (Comp, goToNextStage) => {
 	class ret extends React.Component {
+		displayName = `makeContentBookButton(${Comp.displayName || Comp.name}`;
+
 		static propTypes = {
 			product: PropTypes.object.isRequired,
 			pricing: PropTypes.object,
@@ -20,8 +22,6 @@ const getContentBookButton = (Comp, goToNextStage) => {
 			onSlotSelected: PropTypes.func,
 			openDateCalendar: PropTypes.func,
 		};
-
-		displayName = `makeContentBookButton(${Comp.displayName || Comp.name}`;
 
 		onClick = () => {
 			goToNextStage(this.props);

@@ -72,79 +72,6 @@
 		}
 	}
 
-	.cashback-info-section {
-		border-top: 1px dashed @gray-light;
-		padding: 2em;
-		text-align: center;
-		font-size: 1em;
-		font-weight: 500;
-
-		svg {
-			width: 1.2em;
-			height: 1.2em;
-			fill: @pink;
-			margin-right: 0.6em;
-			vertical-align: text-bottom;
-
-			&.tooltip-svg {
-				fill: @charcoal;
-				margin-left: 0.5em;
-			}
-		}
-
-		.info-item-tooltip-container {
-			.core-tooltip-container {
-				z-index: 2323232;
-				transform: translate(0, 0.4em);
-				width: 20.75em;
-				margin-top: 0;
-
-				.core-tooltip {
-					border: 1px solid #f3f3f3;
-					box-shadow: 0 2px 15px 0 rgba(103, 103, 103, 0.27);
-
-					.core-tooltip-text {
-						font-size: 1.5rem;
-					}
-				}
-
-				.core-tooltip:before {
-					box-shadow: -18px -8px 45px 0 hsla(0, 0%, 59%, 0.46);
-					right: 9em;
-				}
-
-				.product-page-tooltip {
-					font-size: 1.5rem;
-				}
-			}
-
-			.login-button {
-				svg {
-					width: 1.5em;
-					height: 1.5em;
-					fill: white;
-					margin-right: 0;
-				}
-			}
-		}
-
-		.info-item-wrapper {
-			margin-bottom: -2em;
-			padding-bottom: 2em;
-
-			.info-item {
-				cursor: pointer;
-				display: flex;
-				justify-content: center;
-				align-items: center;
-
-				span {
-					line-height: 1;
-				}
-			}
-		}
-	}
-
 	.breakup-wrapper {
 		margin: 0.5em 0;
 
@@ -227,5 +154,13 @@
 				margin-left: auto;
 			}
 		}
+	}
+}
+
+.product-main-book-now-card {
+	.cashback-info-section {
+		padding: 1em 0 1.5em 0;
+		border-bottom: 1px solid @gray-eb;
+		margin-bottom: 1.5em;
 	}
 }

@@ -3,9 +3,9 @@ import PropTypes from 'prop-types';
 import EnvUtils from 'Utils/envUtils';
 import EmbedSvg from 'Components/core/common/embedSVG';
 import { CALENDAR } from 'Constants/constants';
-import buildCalendarUrl from 'Utils/buildCalendarUrl';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import buildCalendarUrl from 'Utils/buildCalendarUrl';
 
 if (!EnvUtils.isServer()) {
 	require('Less/mobile/add-to-calendar.less');

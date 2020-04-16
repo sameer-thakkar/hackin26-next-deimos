@@ -25,16 +25,13 @@
 		height: 5em;
 		line-height: 5.3em;
 		transition: all 0.3s ease-in-out;
+		pointer-events: none;
 
 		span {
 			text-transform: uppercase;
 			color: @white;
 			font-size: 1.3em;
 			.-bold();
-		}
-
-		&.available {
-			cursor: pointer;
 		}
 
 		&.not-available {

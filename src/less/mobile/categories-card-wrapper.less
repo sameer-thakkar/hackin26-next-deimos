@@ -1,8 +1,6 @@
 @import './common.less';
-//@import "../common/category.less";
 
 .categories-card-wrapper {
-	padding: 0 0 1em;
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
@@ -21,14 +19,17 @@
 				padding: 0;
 				height: auto;
 				margin: 0;
+
 				&:hover {
 					transform: none;
 				}
+
 				.square-shape {
 					position: relative;
 					width: 100%;
 					padding-top: 97%;
 				}
+
 				.category-image {
 					width: 100%;
 					height: 100%;
@@ -38,6 +39,7 @@
 					top: 0;
 					left: 0;
 				}
+
 				> div {
 					position: absolute;
 					top: 0;
@@ -45,6 +47,7 @@
 					right: 0;
 					bottom: 0;
 				}
+
 				.category-content-wrapper {
 					margin: 0;
 					padding: 0;
@@ -72,6 +75,7 @@
 			}
 		}
 	}
+
 	&.more-card-show {
 		.category-card-link-wrapper:last-child {
 			.category-card-wrapper {
@@ -83,6 +87,7 @@
 			}
 		}
 	}
+
 	&.odd-number-cards {
 		.category-card-link-wrapper:first-child {
 			width: 100%;
@@ -92,6 +97,7 @@
 					.square-shape {
 						padding-top: 49%;
 					}
+
 					.category-content-wrapper {
 						.category-title {
 							margin-top: 25%;

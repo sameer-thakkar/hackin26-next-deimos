@@ -11,9 +11,12 @@ import {
 	BOOKING_FLOW_STAGE,
 	CUSTOM_DIMENSIONS_KEYS,
 	POST_CHECKOUT_STAGES,
+	FLAGS_IMAGE,
 } from 'Constants/constants';
 import { getBreakup, getCurrency, getOriginalPrice } from 'Utils/breakupUtils';
 import Gen from 'Utils/gen';
+import ImageUtils from 'Utils/imageUtils';
+
 import Analytics from 'Utils/analytics';
 import withRedirectChecker from 'Hocs/withRedirectChecker';
 
@@ -34,11 +37,13 @@ function propsGetterWrapper(WrappedComponent) {
 		componentDidMount() {
 			const { id, onFetchPricing } = this.props;
 			onFetchPricing(id);
+			// Note: This is to prefetch the flags png we use in checkout page
+			const flagImg = new Image();
+			flagImg.src = ImageUtils.getImgixCompressedImageUrl(FLAGS_IMAGE);
 		}
 
 		componentDidUpdate(prevProps) {
-			const { product, booking } = this.props;
-			const { id } = product;
+			const { booking } = this.props;
 			const { stage, bookingResponse } = booking;
 			const { booking: prevBooking } = prevProps;
 			const breakup = getBreakup(booking);
@@ -56,9 +61,9 @@ function propsGetterWrapper(WrappedComponent) {
 			if (this.hasStageChanged(stage)) {
 				const { secureId } = bookingResponse;
 				const nextUrl = getBookingFlowUrl({
-					productId: id,
 					stage,
 					key: secureId,
+					trackConversion: true,
 				});
 				browserHistory.push(nextUrl);
 			}

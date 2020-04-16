@@ -8,16 +8,22 @@ import PromotionalPopup from 'Components/desktop/promotionalPopup';
 import {
 	ACTIVE_LANGUAGE_CODES,
 	CUSTOM_DIMENSIONS_KEYS,
+	QUERY_PARAM,
 } from 'Constants/constants';
 import { fetchCities } from 'Thunks/city';
 import { fetchCurrencies } from 'Thunks/currency';
 import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
 import Footer from '../common/footer';
 import Header from '../common/header';
-import { redirect } from 'Server/errors';
-import WebEngage from 'Components/common/webEngage';
-import Notifications from 'Utils/notify';
-import UrlUtils from 'Utils/urlUtils';
+import { notFound, redirect } from 'Server/errors';
+import Notifications from 'Components/core/common/notify';
+import {
+	doesLocationIncludeString,
+	getApiString,
+	getCurrencyFromUrl,
+	getLanguageFromUrl,
+	removePageQuery,
+} from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
 import embedScript from 'Components/common/embedScript';
 import TimerPopup from 'Components/desktop/timerPopup';
@@ -25,7 +31,7 @@ import TimerBanner from 'Components/desktop/timerBanner';
 import schemaMetaData from 'Constants/schema';
 import { pingSession } from 'Thunks/session';
 import LiveChat from 'Components/desktop/liveChat';
-import FullStory from 'Components/common/fullstory';
+import SmartLook from 'Components/common/smartLook';
 import Vero from 'Components/common/vero';
 import HasOffers from 'Components/common/hasOffers';
 import ServiceWorker from 'Components/common/serviceWorker';
@@ -34,8 +40,17 @@ import FacebookSDK from 'Components/common/facebookSDK';
 import SiftAnalytics from 'Components/common/sift';
 import AnalyticsUtils from 'Utils/analyticsUtils';
 import EnvUtils from 'Utils/envUtils';
-import GoogleAuth from 'Components/common/googleAuth';
-import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
+import {
+	hasValidCurrencyCode,
+	hasValidLanguageCode,
+	isBookingFlowPage,
+} from 'Utils/bookingFlowUtils';
+import Security from 'Server/security';
+import Conditional from 'Components/core/common/conditional';
+import { changeCurrency } from 'Actions/currency';
+import { changeLanguage } from 'Actions/language';
+import LoginModal from 'Components/common/loginModal';
+import { closeLoginModal } from 'Actions/user';
 
 class AppElements extends React.Component {
 	static propTypes = {
@@ -44,17 +59,24 @@ class AppElements extends React.Component {
 		params: PropTypes.object,
 		paramLang: PropTypes.string,
 		children: PropTypes.object,
-		onMountDispatch: PropTypes.func.isRequired,
+		pingSession: PropTypes.func.isRequired,
+		changeCurrency: PropTypes.func.isRequired,
+		changeLanguage: PropTypes.func.isRequired,
 		backendExperimentMap: PropTypes.object,
 		currentPage: PropTypes.string,
 		location: PropTypes.object,
+		user: PropTypes.object,
+		isLoginModalOpen: PropTypes.bool,
+		closeLoginModal: PropTypes.func.isRequired,
 		host: PropTypes.string.isRequired,
 		cookies: PropTypes.instanceOf(Cookies).isRequired,
 	};
 
 	componentDidMount() {
-		this.props.onMountDispatch();
+		this.props.pingSession();
 		this.setCustomDimension();
+		this.applyAdditionalLanguageSupport();
+		this.handleUrlParameters();
 	}
 
 	componentDidUpdate() {
@@ -63,6 +85,7 @@ class AppElements extends React.Component {
 
 	setCustomDimension = () => {
 		const {
+			user,
 			cookies,
 			city: { currentCityCode },
 			currentPage,
@@ -70,6 +93,7 @@ class AppElements extends React.Component {
 			params,
 		} = this.props;
 		AnalyticsUtils.setCustomDimensions({
+			isSignedIn: !!user,
 			hsId: cookies.get(CUSTOM_DIMENSIONS_KEYS.HSID),
 			currentCity: currentCityCode,
 			currentPageType: currentPage,
@@ -80,25 +104,49 @@ class AppElements extends React.Component {
 		});
 	};
 
-	/* Hacky solution to not show footer in variant and seatmap page */
-	shouldShowFooter = () => {
-		const { location } = this.props;
-		return (
-			!UrlUtils.doesLocationIncludeString('svg-variant', location) &&
-			!UrlUtils.doesLocationIncludeString('seatmap-variant', location)
-		);
-	};
-
-	/* Hacky solution to not show header in help page */
-	shouldShowHeader = () =>
-		!UrlUtils.doesLocationIncludeString('help', this.props.location);
-
 	/* Add the chinese font, if it is not present in the users system - zh: chinese simplified */
-	applyLanguageSupport = paramLang => {
-		if (!EnvUtils.isServer() && paramLang === 'zh') {
+	applyAdditionalLanguageSupport = () => {
+		if (!EnvUtils.isServer() && this.props.paramLang === 'zh') {
 			require('Less/common/chinese.less');
 			document.body.classList.add('chinese-language-support');
 		}
+	};
+
+	switchLanguage = () => {
+		const {
+			location,
+			cookies,
+			paramLang,
+			changeLanguage: onLanguageChange,
+		} = this.props;
+		const languageFromUrl = getLanguageFromUrl(location);
+		if (languageFromUrl) {
+			if (hasValidLanguageCode(languageFromUrl, paramLang)) {
+				onLanguageChange({ code: languageFromUrl, cookies });
+			}
+			removePageQuery(QUERY_PARAM.LANGUAGE_CODE);
+		}
+	};
+
+	switchCurrency = () => {
+		const {
+			location,
+			cookies,
+			currencyCode: currentCurrencyCode,
+			changeCurrency: onCurrencyChange,
+		} = this.props;
+		const currencyFromUrl = getCurrencyFromUrl(location);
+		if (currencyFromUrl) {
+			if (hasValidCurrencyCode(currencyFromUrl, currentCurrencyCode)) {
+				onCurrencyChange({ currencyCode: currencyFromUrl, cookies });
+			}
+			removePageQuery(QUERY_PARAM.CURRENCY_CODE);
+		}
+	};
+
+	handleUrlParameters = () => {
+		this.switchLanguage();
+		this.switchCurrency();
 	};
 
 	render() {
@@ -111,58 +159,40 @@ class AppElements extends React.Component {
 			children,
 			city,
 			params,
+			user,
+			isLoginModalOpen,
+			closeLoginModal: onLoginModalClose,
 		} = this.props;
+		const isHelpPage = doesLocationIncludeString('help', location);
 		const headerClass =
-			isBookingFlowPage({ currentPage, location }) ||
-			UrlUtils.doesLocationIncludeString('help', location)
+			isBookingFlowPage({ currentPage, location }) || isHelpPage
 				? ''
 				: 'header-spacing';
 		return (
-			<GoogleTranslate
-				location={location}
-				paramLang={paramLang}
-				key='google-translate'
-			>
-				<Notifications key='notifications' />
-				{this.shouldShowHeader() ? <Header key='header' /> : null}
-				{this.applyLanguageSupport(paramLang)}
-				{!UrlUtils.doesLocationIncludeString('help', location) ? (
-					<LiveChat key='live-chat' />
-				) : null}
-				<PromotionalPopup key='promotional-popup' location={location} />
-				<div
-					key='content-main'
-					className={`content-main ${headerClass}`}
-				>
-					{children}
-				</div>
-				<TimerPopup
-					key='timer-popup'
+			<GoogleTranslate location={location} paramLang={paramLang}>
+				<Notifications />
+				<Header />
+				<Conditional if={!isHelpPage}>
+					<LiveChat />
+				</Conditional>
+				<PromotionalPopup location={location} />
+				<div className={`content-main ${headerClass}`}>{children}</div>
+				<TimerPopup location={location} city={city} params={params} />
+				<FacebookSDK />
+				<SiftAnalytics />
+				<SmartLook />
+				<Vero />
+				<HasOffers />
+				<WhyHeadoutStrip host={host} location={location} />
+				<Footer />
+				<ServiceWorker />
+				<TimerBanner location={location} city={city} params={params} />
+				<LoginModal
+					isOpen={isLoginModalOpen}
+					onClose={onLoginModalClose}
+					user={user}
 					location={location}
-					city={city}
-					params={params}
 				/>
-				<GoogleAuth key='google-auth' host={host} />
-				<FacebookSDK key='fb-sdk' />
-				<SiftAnalytics key='sift-sdk' />
-				<FullStory key='fullstory' />
-				<Vero key='vero' />
-				<WebEngage key='webengage' />
-				<HasOffers key='has-offers' />
-				{this.shouldShowFooter() &&
-				!UrlUtils.doesLocationIncludeString('help', location) ? (
-					<WhyHeadoutStrip key='whyHeadoutStrip' host={host} />
-				) : null}
-				{this.shouldShowFooter() ? <Footer key='footer' /> : null}
-				<ServiceWorker key='service-worker' />
-				{this.shouldShowFooter() ? (
-					<TimerBanner
-						key='timer-banner'
-						location={location}
-						city={city}
-						params={params}
-					/>
-				) : null}
 			</GoogleTranslate>
 		);
 	}
@@ -186,19 +216,21 @@ const mapStateToProps = (state, ownProps) => ({
 	backendExperimentMap: state.get('experimentVariantMap'),
 	currentPage: state.get('page').get('currentPage'),
 	currencyCode: StateUtils.getCurrentCurrency(state),
+	user: StateUtils.getUser(state),
+	isLoginModalOpen: StateUtils.isLoginModalOpen(state),
 	host: StateUtils.getHost(state),
 });
 
-const mapDispatchToProps = dispatch => ({
-	onMountDispatch: () => {
-		// NOTE: Right now this is the single point of update for cookies
-		dispatch(pingSession());
-	},
-});
+const mapDispatchToProps = {
+	pingSession,
+	changeCurrency,
+	changeLanguage,
+	closeLoginModal,
+};
 
 const fetchData = ({ store, params }) => {
 	const cityCode =
-		UrlUtils.getApiString(params.city || '') ||
+		getApiString(params.city || '') ||
 		StateUtils.getCurrentCityCode(store.getState()) ||
 		'';
 	return Promise.all([
@@ -217,7 +249,16 @@ const fetchData = ({ store, params }) => {
 	]);
 };
 
-const checkForRedirect = ({ params, location }) => {
+const handlePageRequest = async ({
+	params,
+	location,
+	cookies: { cookies },
+}) => {
+	const isCookiesValid = await Security.hasValidCookie(cookies);
+	if (!isCookiesValid) {
+		return Promise.reject(notFound(`Page not found`));
+	}
+
 	const { lang: paramLang } = params;
 	if (paramLang && ACTIVE_LANGUAGE_CODES.indexOf(paramLang) < 0) {
 		const sanitizedPathname = location.pathname.replace(
@@ -231,16 +272,16 @@ const checkForRedirect = ({ params, location }) => {
 	return Promise.resolve();
 };
 
-const prePush = pageInfo => checkForRedirect(pageInfo);
+const prePush = pageInfo => handlePageRequest(pageInfo);
 
-const connectApp = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-);
+const connectApp = connect(mapStateToProps, mapDispatchToProps);
+
 const App = withCookies(connectApp(AppElements));
 
 App.getMetaScript = getMetaScript;
+
 App.preRender = fetchData;
+
 App.prePush = prePush;
 
 export default App;

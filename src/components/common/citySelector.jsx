@@ -1,10 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { browserHistory} from 'react-router';
-import Link from 'next/link'
+import Router from 'next/router';
+import Link from 'next/link';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
-import UrlUtils from 'Utils/urlUtils';
+import { getQueryObject, getWebPathString } from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
 import DropDownSelector from './dropDownSelector';
 import { PAGE_TYPES } from 'Constants/constants';
@@ -35,10 +35,8 @@ class CitySelectorElements extends React.PureComponent {
 		onCitySelected(selectedCityCode);
 		if (!shallNotTransit && currentPage !== PAGE_TYPES.SEARCH_LIST) {
 			const langPrefix = paramLang ? `/${paramLang}` : '';
-			browserHistory.push(
-				`${langPrefix}/cities/${UrlUtils.getWebPathString(
-					selectedCityCode,
-				)}`,
+			Router.push(
+				`${langPrefix}/cities/${getWebPathString(selectedCityCode)}`,
 			);
 		}
 	};
@@ -59,24 +57,22 @@ class CitySelectorElements extends React.PureComponent {
 			.map(cityCode => this.props.citiesMap.get(cityCode))
 			.map(city => {
 				const { cityCode, displayName } = city;
-				const {
-					lang: paramLang,
-					location,
-				} = this.props;
-				const { q: searchQuery } = UrlUtils.getQueryObject(location);
+				const { lang: paramLang, location } = this.props;
+				const { q: searchQuery } = getQueryObject(location);
 				const langPrefix = paramLang ? `/${paramLang}` : '';
 				const url = searchQuery
-					? `${langPrefix}/search?q=${UrlUtils.getWebPathString(
+					? `${langPrefix}/search?q=${getWebPathString(
 							searchQuery,
-					  )}&c=${UrlUtils.getWebPathString(
-							displayName.toLowerCase(),
-					  )}`
-					: `${langPrefix}/cities/${UrlUtils.getWebPathString(
-							cityCode,
-					  )}`;
+					  )}&c=${getWebPathString(displayName.toLowerCase())}`
+					: `${langPrefix}/cities/${getWebPathString(cityCode)}/`;
+				const pagesHref = searchQuery
+					? `${paramLang ? '/[lang]' : ''}/search`
+					: `${paramLang ? '/[lang]' : ''}/cities/[city]`;
 				return (
-					<Link href={url} className='block city-dropdown-link'>
-						{displayName}
+					<Link href={pagesHref} as={url}>
+						<a className='block city-dropdown-link'>
+							{displayName}
+						</a>
 					</Link>
 				);
 			});
@@ -114,9 +110,8 @@ const mapStateToProps = (state, ownProps) => ({
 	cityCodes: StateUtils.getDiscoverableCityCodes(state),
 	currentCityCode: StateUtils.getCurrentCityCode(state),
 	currentPage: StateUtils.getCurrentPage(state),
-	params: ownProps.params,
 });
 
-const CitySelector = (connect(mapStateToProps)(CitySelectorElements));
+const CitySelector = connect(mapStateToProps)(CitySelectorElements);
 
 export default CitySelector;

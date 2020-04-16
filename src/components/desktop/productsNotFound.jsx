@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { Link, withRouter } from 'react-router';
+import Link from 'next/link';
 import EmbedSVG from '../core/common/embedSVG';
-import UrlUtils from 'Utils/urlUtils';
+import { getFilters, removeFilterKeys, replacePageQuery } from 'Utils/urlUtils';
 import LSpan from '../core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
@@ -14,16 +14,18 @@ class ProductsNotFoundElements extends React.PureComponent {
 	}
 
 	onFiltersResetClick = () => {
-		const newQuery = UrlUtils.removeFilterKeys(this.props.location.query);
-		UrlUtils.replacePageQuery(newQuery);
+		const { asPath, pathname } = this.props.location;
+		const newQuery = removeFilterKeys(this.props.location.query);
+		replacePageQuery(pathname, asPath, newQuery);
 	};
 
 	getMessage = () => {
-		const { filters, cityWebPath } = this.props;
+		const { filters, cityWebPath, location } = this.props;
+		const { query: lang } = location;
 		if (filters.size > 0) {
 			return (
 				<p>
-					<LSpan>{strings.DPCP_PRODUCT_NOT_FOUND.withFilter}</LSpan>
+					<LSpan>{strings.DPCP_PRODUCT_NOT_FOUND.withFilter}</LSpan>{' '}
 					<LSpan
 						className='text-link'
 						onClick={this.onFiltersResetClick}
@@ -37,10 +39,14 @@ class ProductsNotFoundElements extends React.PureComponent {
 			<p>
 				<LSpan>{strings.DPCP_PRODUCT_NOT_FOUND.withoutFilter}</LSpan>
 				<Link
-					className='text-link'
-					to={`/cities${cityWebPath ? '/' : ''}${cityWebPath || ''}`}
+					href={`${lang ? '/[lang]' : ''}/cities/[city]`}
+					as={`${lang ? `/${lang}` : ''}/cities${
+						cityWebPath ? '/' : ''
+					}${cityWebPath || ''}`}
 				>
-					<LSpan>{strings.CMN_GO_HOME}</LSpan>
+					<a className='text-link'>
+						<LSpan>{strings.CMN_GO_HOME}</LSpan>
+					</a>
 				</Link>
 				.
 			</p>
@@ -59,17 +65,15 @@ class ProductsNotFoundElements extends React.PureComponent {
 
 ProductsNotFoundElements.propTypes = {
 	cityWebPath: PropTypes.string,
-	location: PropTypes.object.isRequired,
 	filters: PropTypes.object.isRequired,
+	location: PropTypes.object.isRequired,
 };
 
 const mapStateToProps = (state, ownProps) => ({
-	filters: UrlUtils.getFilters(ownProps.location),
-	cityWebPath: ownProps.params.city,
+	filters: getFilters(ownProps.location),
+	cityWebPath: ownProps.location.query.city,
 });
 
-const ProductsNotFound = withRouter(
-	connect(mapStateToProps)(ProductsNotFoundElements),
-);
+const ProductsNotFound = connect(mapStateToProps)(ProductsNotFoundElements);
 
 export default ProductsNotFound;

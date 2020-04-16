@@ -1,13 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import { connect } from 'react-redux';
 import { changePage } from 'Actions/page';
 import { createWishlist, fetchUserWishlists } from 'Thunks/wishlist';
 import { fetchCities } from 'Thunks/city';
 import { PAGE_TYPES } from 'Constants/constants';
-import asDesktopServerPage from 'Server/desktop/asDesktopServerPage';
 import SectionHeader from 'Components/core/common/sectionHeader';
 import Button from 'Components/core/common/button';
 import TextInputBox from 'Components/core/common/textInputBox';
@@ -38,7 +37,7 @@ class UserWishlistPageElements extends React.Component {
 		const {
 			params: { userId },
 			onRequestCreateWishlist,
-		} = this.props.params;
+		} = this.props;
 		const { titleInputText } = this.state;
 		if (titleInputText.length) {
 			onRequestCreateWishlist(userId, titleInputText);
@@ -64,10 +63,12 @@ class UserWishlistPageElements extends React.Component {
 				<p className='core-text'>
 					Explore more and wishlist some items
 				</p>
-				<Link to='/'>
-					<Button styleClassName='empty-explore' primary={false}>
-						EXPLORE MORE
-					</Button>
+				<Link href='/'>
+					<a>
+						<Button styleClassName='empty-explore' primary={false}>
+							EXPLORE MORE
+						</Button>
+					</a>
 				</Link>
 			</div>
 		);
@@ -202,32 +203,8 @@ const mapDispatchToProps = dispatch => ({
 	},
 });
 
-const getTitle = () => 'Wishlists';
-const getCanonicalUrl = ({ params }) => `/wishlists/user/${params.userId}`;
-const isNoIndex = () => true;
-
-const fetchData = ({ store, params }) => {
-	const dispatch = store.dispatch;
-	const { userId } = params;
-	return Promise.all([
-		dispatch(changePage(PAGE_TYPES.USER_WISHLIST)),
-		dispatch(fetchCities()),
-		dispatch(fetchUserWishlists(userId)),
-	]);
-};
-
-const asUserWishlistServerPage = asDesktopServerPage({
-	isNoIndex,
-	getTitle,
-	getCanonicalUrl,
-	preRender: fetchData,
-});
-const connectUserWishlistPage = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-);
-const createUserWishlistPage = comp =>
-	asUserWishlistServerPage(connectUserWishlistPage(comp));
+const connectUserWishlistPage = connect(mapStateToProps, mapDispatchToProps);
+const createUserWishlistPage = comp => connectUserWishlistPage(comp);
 const UserWishlistPage = createUserWishlistPage(UserWishlistPageElements);
 
 export default UserWishlistPage;

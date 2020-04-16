@@ -1,36 +1,58 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { Cookies, withCookies } from 'react-cookie';
+import withCookies from 'HOC/withCookies';
 import { fetchUserDetails, submitGoogleAuthToken } from 'Thunks/user';
 import EmbedSvg from 'Components/core/common/embedSVG';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import LogUtils from 'Utils/logUtils';
-import { notify } from 'Utils/notify';
+import { notify } from 'Components/core/common/notify';
 import { strings } from 'Constants/strings';
 import Analytics from 'Utils/analytics';
 import { LOGIN_EVENT, LOGIN_TYPE } from 'Constants/constants';
 import StateUtils from 'Utils/stateUtils';
 import Conditional from 'Components/core/common/conditional';
-import { isWhitelabel } from 'Utils/hostUtils';
+import { showGoogleLoginButton } from 'Utils/hostUtils';
+import GoogleAuth from 'Components/common/googleAuth';
+import embedScript from 'Components/common/embedScript';
+import KeyUtils from 'Utils/keyUtils';
+import SignInSvg from 'Static/svg/sign-in.svg';
 
-class GoogleLoginButtonElements extends React.PureComponent {
+class GoogleLoginButtonElements extends React.Component {
 	static propTypes = {
 		host: PropTypes.string.isRequired,
 		sendToken: PropTypes.func.isRequired,
 		onSuccess: PropTypes.func,
 		onFetchUserDetails: PropTypes.func,
 		onClick: PropTypes.func,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object,
 	};
 
 	state = {
 		isProcessing: false,
+		loading: true,
 	};
 
 	componentDidMount() {
 		const { onFetchUserDetails, cookies } = this.props;
 		onFetchUserDetails({ cookies });
+
+		const { host } = this.props;
+		if (!showGoogleLoginButton({ host })) {
+			return;
+		}
+		if (!window || !window.gapi) {
+			embedScript({
+				id: 'googleMerchantSurveyLib',
+				type: 'text/javascript',
+				scriptAsync: true,
+				scriptSrc: 'https://apis.google.com/js/platform.js',
+				isServer: typeof window === 'undefined',
+				callback: this.googleScriptLoadObserver,
+			});
+		} else {
+			this.setState({ loading: false });
+		}
 	}
 
 	onSignIn = () => {
@@ -62,13 +84,32 @@ class GoogleLoginButtonElements extends React.PureComponent {
 		});
 	};
 
+	hasGoogleAuthLoaded = () => {
+		if (!window || !window.gapi) {
+			return;
+		}
+
+		window.gapi.load('auth2', () => {
+			window.gapi.auth2.init({
+				client_id: KeyUtils.getGoogleAppClientId(),
+			});
+
+			this.setState({ loading: false });
+			clearInterval(this.timer);
+		});
+	};
+
+	googleScriptLoadObserver = () => {
+		this.timer = setInterval(this.hasGoogleAuthLoaded, 100);
+	};
+
 	handleClick = () => {
 		const { onClick } = this.props;
 		const { isProcessing } = this.state;
 		if (onClick) {
 			onClick();
 		}
-		if (!window.gapi || !window.gapi.auth2 || isProcessing) {
+		if (!window.gapi || isProcessing) {
 			return;
 		}
 		this.setState({ isProcessing: true });
@@ -91,18 +132,20 @@ class GoogleLoginButtonElements extends React.PureComponent {
 		});
 	};
 
-	signInSvg = require('Static/svg/sign-in.svg');
-
 	render = () => {
 		const { host } = this.props;
+		const { loading } = this.state;
 		return (
-			<Conditional if={!isWhitelabel({ host })}>
+			<Conditional if={showGoogleLoginButton({ host })}>
+				<GoogleAuth key='google-auth' host={host} />
 				<div
 					onClick={() => this.handleClick()}
-					className='google-login-button login-button'
+					className={`login-button google-login-button ${
+						loading ? 'google-login-button-disabled' : ''
+					}`}
 				>
 					<EmbedSvg
-						path={this.signInSvg}
+						path={SignInSvg}
 						className='google-svg'
 						symbolID='google-icon'
 					/>
@@ -133,10 +176,7 @@ const mapDispatchToProps = dispatch => ({
 });
 
 const GoogleLoginButton = withCookies(
-	connect(
-		mapStateToProps,
-		mapDispatchToProps,
-	)(GoogleLoginButtonElements),
+	connect(mapStateToProps, mapDispatchToProps)(GoogleLoginButtonElements),
 );
 
 export default GoogleLoginButton;

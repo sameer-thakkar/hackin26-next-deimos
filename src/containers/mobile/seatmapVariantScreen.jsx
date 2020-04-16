@@ -22,6 +22,10 @@ function propsGetterWrapper(WrappedComponent) {
 			onTimeChange: PropTypes.func.isRequired,
 			onSlotChange: PropTypes.func.isRequired,
 			onSeatMapChange: PropTypes.func.isRequired,
+			onFetchSelectedSeatsValidationDetails: PropTypes.func.isRequired,
+			onDeleteSeatFromSelectedSeatsValidationDetails:
+				PropTypes.func.isRequired,
+			selectedSeatsValidationDetails: PropTypes.object,
 			currentCity: PropTypes.object,
 			seatSVG: PropTypes.string,
 		};
@@ -88,6 +92,15 @@ function propsGetterWrapper(WrappedComponent) {
 				seatSVG={this.props.seatSVG}
 				onStageChange={this.onVariantStageChange}
 				location={this.props.location}
+				onFetchSelectedSeatsValidationDetails={
+					this.props.onFetchSelectedSeatsValidationDetails
+				}
+				selectedSeatsValidationDetails={
+					this.props.selectedSeatsValidationDetails
+				}
+				onDeleteSeatFromSelectedSeatsValidationDetails={
+					this.props.onDeleteSeatFromSelectedSeatsValidationDetails
+				}
 			/>
 		);
 		render() {
@@ -95,10 +108,7 @@ function propsGetterWrapper(WrappedComponent) {
 		}
 	}
 	return withRouter(
-		connect(
-			mapStateToProps,
-			mapDispatchToProps,
-		)(PropsGetterComponent),
+		connect(mapStateToProps, mapDispatchToProps)(PropsGetterComponent),
 	);
 }
 

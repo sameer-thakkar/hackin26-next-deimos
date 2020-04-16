@@ -4,14 +4,14 @@ import { Cookies } from 'react-cookie';
 import { resolveBucket } from 'Utils/experiments/experimentUtils';
 
 class Experiment extends React.Component {
+	displayName = 'Experiment';
+
 	static propTypes = {
 		children: PropTypes.array.isRequired,
 		onChoice: PropTypes.func.isRequired,
 		experiment: PropTypes.object.isRequired,
 		cookies: PropTypes.instanceOf(Cookies).isRequired,
 	};
-
-	displayName = 'Experiment';
 
 	componentDidMount() {
 		const variant = this.variant;

@@ -22,15 +22,15 @@ function propsGetterWrapper(WrappedComponent) {
 		};
 
 		componentDidUpdate() {
-			const { product, booking } = this.props;
-			const { id } = product;
-			const { stage, bookingResponse } = booking;
+			const {
+				booking: { stage, bookingResponse },
+			} = this.props;
 			if (this.hasStageChanged(stage)) {
 				const { secureId } = bookingResponse;
 				const nextUrl = getBookingFlowUrl({
-					productId: id,
 					stage,
 					key: secureId,
+					trackConversion: true,
 				});
 				browserHistory.push(nextUrl);
 			}
@@ -66,10 +66,7 @@ function propsGetterWrapper(WrappedComponent) {
 		}
 	}
 	return withRouter(
-		connect(
-			mapStateToProps,
-			mapDispatchToProps,
-		)(PropsGetterComponent),
+		connect(mapStateToProps, mapDispatchToProps)(PropsGetterComponent),
 	);
 }
 

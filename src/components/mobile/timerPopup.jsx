@@ -122,7 +122,6 @@ class TimerPopup extends React.PureComponent {
 	static propTypes = {
 		location: PropTypes.object,
 		city: PropTypes.object,
-		params: PropTypes.object,
 		showTimerPopUp: PropTypes.bool,
 		setShowTimerPopUp: PropTypes.func,
 	};
@@ -155,10 +154,10 @@ class TimerPopup extends React.PureComponent {
 	};
 
 	componentDidUpdate(prevProps) {
-		const { location, city, params, showTimerPopUp } = this.props;
+		const { location, city, showTimerPopUp } = this.props;
 		const { isValid, d: timeRemaining } = this.bannerInfo;
 		if (prevProps.location !== location || prevProps.city !== city) {
-			this.bannerInfo = Gen.getBannerInfo(location, city, params);
+			this.bannerInfo = Gen.getBannerInfo(location, city);
 		}
 		if (prevProps.showTimerPopUp !== showTimerPopUp && showTimerPopUp) {
 			if (isValid) {

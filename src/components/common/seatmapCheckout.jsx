@@ -22,8 +22,8 @@ import Analytics from 'Utils/analytics';
 import ImageUtils from 'Utils/imageUtils';
 import BookingRequest from 'Models/bookingRequest';
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
-import UrlUtils from 'Utils/urlUtils';
-import { notify } from 'Utils/notify';
+import { getErrorMessageFromUrl } from 'Utils/urlUtils';
+import { notify } from 'Components/core/common/notify';
 
 export class SeatmapCheckout extends React.PureComponent {
 	static propTypes = {
@@ -68,9 +68,7 @@ export class SeatmapCheckout extends React.PureComponent {
 	componentDidMount() {
 		this.sendPageViewEvent();
 		this.sendAnalyticEvents();
-		const errorMessageFromURL = UrlUtils.getErrorMessageFromUrl(
-			this.props.location,
-		);
+		const errorMessageFromURL = getErrorMessageFromUrl(this.props.location);
 		if (errorMessageFromURL) {
 			notify.show(errorMessageFromURL, 'error', 8000);
 		}
@@ -207,7 +205,7 @@ export class SeatmapCheckout extends React.PureComponent {
 	getProductImage() {
 		const { product } = this.props;
 		const imageUrl = ProductUtils.getPrimaryImageUrl(product);
-		return ImageUtils.getImgixImageUrlFixed(imageUrl, 1200, 400);
+		return ImageUtils.getImgixImageUrlFixed(imageUrl, 400, 300, 30);
 	}
 
 	getBookButtonLockStatus = () =>

@@ -5,6 +5,7 @@ const EmbedScript = ({
 	scriptAsync,
 	type,
 	isServer,
+	callback,
 }) => {
 	if (!isServer) {
 		const script = document.createElement('script');
@@ -21,6 +22,7 @@ const EmbedScript = ({
 		}
 		script.async = !(scriptAsync === false);
 		document.body.appendChild(script);
+		if (typeof callback !== 'undefined') callback();
 		return script;
 	}
 	const typeText = type ? `type="${type}"` : '';
@@ -30,6 +32,8 @@ const EmbedScript = ({
 	const scriptAsyncText = scriptAsync ? 'async' : '';
 
 	const script = `<script ${idText} ${scriptAsyncText} ${scriptSrcText} ${typeText}>${scriptAsStringText}</script>`;
+	// const parser = new DOMParser();
+	// return parser.parseFromString(script, text/html);
 	return script;
 };
 

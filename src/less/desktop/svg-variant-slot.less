@@ -4,19 +4,25 @@
 	border-bottom: solid 1px #eeeff2;
 	margin-bottom: 0.3em;
 	border-radius: 2px;
+
 	&.highlighted {
 		border-radius: 2px;
+
 		.svg-variant-item-content {
 			box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+
 			.name {
 				span {
 					color: @pink;
 				}
 			}
+
 			.price {
 			}
+
 			.seats-left {
 			}
+
 			.select-cta {
 				.button-wrapper {
 					.core-button {
@@ -28,9 +34,11 @@
 			}
 		}
 	}
+
 	&.is-unavailable {
 		opacity: 0.5;
 	}
+
 	.svg-variant-item-content {
 		display: flex;
 		align-items: center;
@@ -38,15 +46,18 @@
 		height: 8.2em;
 		padding: 0 2em;
 		background: @white;
+
 		.name,
 		.price,
 		.seats-left,
 		.select-cta {
 			flex: none;
 		}
+
 		.name {
 			width: 14em;
 			margin-right: 3.2em;
+
 			span {
 				font-family: @font-family-bold;
 				font-size: 1.6em;
@@ -54,23 +65,29 @@
 				color: @charcoal;
 			}
 		}
+
 		.price {
-			width: 18em;
-			margin-right: 3.5em;
+			width: 20em;
+			margin-right: 1.5em;
+
 			.variant-card-price-wrapper {
 				padding: 0;
+
 				.final-price {
 					color: #707175;
 					font-size: 1.6rem;
 				}
+
 				.original-price {
 					position: relative;
 					color: #b2b4bc;
 				}
+
 				.discount {
-					height: 2em;
 					border-radius: 4px;
 					flex-shrink: 0; // To avoid discount text breaking
+					margin-left: 1em;
+
 					span {
 						line-height: 1.2rem;
 						font-weight: normal;
@@ -78,20 +95,26 @@
 				}
 			}
 		}
+
 		.seats-left {
-			width: 8em;
+			width: 12em;
 			margin-right: 3.2em;
+
 			span {
 				font-size: 1.2em;
 				color: @charcoal;
 				font-family: @font-family;
+				line-height: 1;
 			}
+
 			svg {
-				width: 1rem;
-				height: 1rem;
+				width: 1.5rem;
+				height: 1.5rem;
 				margin-right: 0.2rem;
+				display: inline;
 			}
 		}
+
 		.select-cta {
 			.button-wrapper {
 				.core-button {

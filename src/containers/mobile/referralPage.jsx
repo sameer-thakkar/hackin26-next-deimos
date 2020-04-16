@@ -1,11 +1,7 @@
 import React from 'react';
-import { Link } from 'react-router';
-import { withCookies } from 'react-cookie';
-import asMobileServerPage from 'Server/mobile/asMobileServerPage';
-import ReferralPageBase, {
-	connectReferralPage,
-	serverFunctions,
-} from '../common/referralPage';
+import Link from 'next/link';
+import withCookies from 'HOC/withCookies';
+import ReferralPageBase, { connectReferralPage } from '../common/referralPage';
 import Heading from 'Components/common/heading';
 import ProductCardGrid from 'Components/mobile/productCardGrid';
 import CityCardList from 'Components/mobile/cityCardList';
@@ -13,6 +9,7 @@ import ReferralBanner from './referralBanner';
 import ReasonsWhySection from 'Components/common/reasonsWhy';
 import HeadoutReviewSection from 'Components/common/headoutReviewsSection';
 import { strings } from 'Constants/strings';
+import HelmetUtilities from 'Utils/helmetUtils';
 
 class ReferralElements extends ReferralPageBase {
 	getProductList = () => (
@@ -39,6 +36,7 @@ class ReferralElements extends ReferralPageBase {
 		} = this.getRenderVariables();
 		return (
 			<div className='referral-wrapper'>
+				<HelmetUtilities {...this.props.helmetFunctions} />
 				<ReferralBanner
 					type='primary'
 					credit={credit}
@@ -84,8 +82,10 @@ class ReferralElements extends ReferralPageBase {
 						<h2>{'Get Inspired'}</h2>
 					</Heading>
 					{this.getProductList()}
-					<Link className='view-all-button' to='/cities'>
-						{strings.CPEX_VIEW_ALL}
+					<Link className='view-all-button' href={'/cities'}>
+						<a className='view-all-button'>
+							{strings.CPEX_VIEW_ALL}
+						</a>
 					</Link>
 					<hr className='core-section-divider' />
 				</div>
@@ -104,9 +104,8 @@ class ReferralElements extends ReferralPageBase {
 	}
 }
 
-const asReferralServerPage = asMobileServerPage(serverFunctions);
-const createReferralPage = comp =>
-	asReferralServerPage(connectReferralPage(comp));
+const createReferralPage = comp => connectReferralPage(comp);
 
 const ReferralPage = createReferralPage(ReferralElements);
+
 export default withCookies(ReferralPage);

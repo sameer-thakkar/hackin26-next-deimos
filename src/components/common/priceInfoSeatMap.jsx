@@ -1,17 +1,14 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-/* Comp */
 import LSpan from '../core/common/localizedTags/localizedSpan';
-/* Const */
 import { strings } from 'Constants/strings';
+import Gen from 'Utils/gen';
 
-const PriceInfoSeatMap = props => {
-	const { priceTag, showFrom } = props;
+const PriceInfoSeatMap = ({ priceTag, showFrom }) => {
 	if (!priceTag) {
 		return null;
 	}
 	const { price, originalPrice, discountInPercent, currency } = priceTag;
-	const currSymbol = currency.get('localSymbol');
 	const discountValue = discountInPercent || 0;
 	return (
 		<div className='from-price-wrapper-seatmap'>
@@ -23,12 +20,11 @@ const PriceInfoSeatMap = props => {
 			<div className='left-right-section'>
 				<LSpan className='text original-price'>
 					{originalPrice > price
-						? `${currSymbol}${originalPrice}`
+						? Gen.formatPrice(originalPrice, currency)
 						: ''}
 				</LSpan>
 				<span className='text final-price'>
-					{currSymbol}
-					{price}
+					{Gen.formatPrice(price, currency)}
 				</span>
 			</div>
 			<div>

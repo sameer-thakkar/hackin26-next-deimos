@@ -1,160 +1,112 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { browserHistory } from 'react-router';
 import DateUtils from 'Utils/dateUtils';
+import Gen from 'Utils/gen';
+import {
+	hasSeatingChart,
+	isFixedTypeProduct,
+	isFlexiProduct,
+	isSeatmap,
+} from 'Utils/bookingFlowUtils';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
-import { openChat } from 'Utils/chatUtils';
-import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import EmbedSVG from 'Components/core/common/embedSVG';
+import Conditional from 'Components/core/common/conditional';
+import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
+import searchIconSvg from 'Static/svg/feed-page';
+import { strings } from 'Constants/strings';
 
-export default class BookingFlowHeader extends React.PureComponent {
-	static propTypes = {
-		date: PropTypes.string,
-		time: PropTypes.string,
-		stage: PropTypes.string.isRequired,
-		timeZone: PropTypes.string,
-		id: PropTypes.string.isRequired,
+class BookingFlowHeader extends React.Component {
+	getStep = () => {
+		const { stage, pricing } = this.props;
+		if (isFixedTypeProduct(pricing) || isFlexiProduct(pricing)) {
+			switch (stage) {
+				case BOOKING_FLOW_STAGE.SELECT:
+					return 1;
+				case BOOKING_FLOW_STAGE.CHECKOUT:
+					return 2;
+				default:
+					return 1;
+			}
+		} else {
+			switch (stage) {
+				case BOOKING_FLOW_STAGE.SVG_SELECT:
+				case BOOKING_FLOW_STAGE.SELECT:
+					return 1;
+				case BOOKING_FLOW_STAGE.SVG_VARIANT:
+				case BOOKING_FLOW_STAGE.SEATMAP_VARIANT:
+					return 2;
+				case BOOKING_FLOW_STAGE.SVG_CHECKOUT:
+				case BOOKING_FLOW_STAGE.SEATMAP_CHECKOUT:
+					return 3;
+				default:
+					return 1;
+			}
+		}
 	};
 
-	constructor(props) {
-		super(props);
-		this.chatSvg = require('Static/svg/chat.svg');
-	}
+	getTotalSteps = () =>
+		2 +
+		(isSeatmap(this.props.pricing) || hasSeatingChart(this.props.pricing));
 
-	onDateClick = () => {
-		const stagePrefixUpperCase = this.getStagePrefixUpperCase();
-		browserHistory.replace(
-			getBookingFlowUrl({
-				productId: this.props.id,
-				stage: BOOKING_FLOW_STAGE[`${stagePrefixUpperCase}_SELECT`],
-			}),
-		);
-	};
+	getTourName = () =>
+		Gen.truncateWithEllipsis({ text: this.props.title, limit: 25 });
 
-	onTimeClick = () => {
-		const stagePrefixUpperCase = this.getStagePrefixUpperCase();
-		browserHistory.replace(
-			getBookingFlowUrl({
-				productId: this.props.id,
-				stage: BOOKING_FLOW_STAGE[`${stagePrefixUpperCase}_VARIANT`],
-			}),
-		);
-	};
+	getSelectedDateTime = () =>
+		Gen.truncateWithEllipsis({
+			text: `${DateUtils.getHumanReadableDate(
+				this.props.booking.get('selectedDate'),
+			)} | ${DateUtils.getHumanReadableTime(
+				this.props.booking.get('selectedTime'),
+			)}`,
+			limit: 25,
+		});
 
-	onDetailsClick = () => {
-		const stagePrefixUpperCase = this.getStagePrefixUpperCase();
-		browserHistory.replace(
-			getBookingFlowUrl({
-				productId: this.props.id,
-				stage: BOOKING_FLOW_STAGE[`${stagePrefixUpperCase}_CHECKOUT`],
-			}),
-		);
-	};
-
-	getStagePrefixUpperCase = () => {
+	getTitle = () => {
 		const { stage } = this.props;
-		const stagePrefix = stage.split('-')[0];
-		return stagePrefix.toUpperCase();
+		switch (stage) {
+			case BOOKING_FLOW_STAGE.CHECKOUT:
+				return strings.CPCB_CONFIRM_N_PAY;
+			case BOOKING_FLOW_STAGE.SEATMAP_VARIANT:
+				return this.getSelectedDateTime();
+			default:
+				return this.getTourName();
+		}
 	};
 
 	render() {
-		const { timeZone, stage } = this.props;
-		let { date, time } = this.props;
-		let details;
-		switch (stage) {
-			case BOOKING_FLOW_STAGE.SEATMAP_SELECT:
-			case BOOKING_FLOW_STAGE.SVG_SELECT:
-				date = 'Date';
-				time = 2;
-				details = 3;
-				break;
-			case BOOKING_FLOW_STAGE.SEATMAP_VARIANT:
-			case BOOKING_FLOW_STAGE.SVG_VARIANT:
-				date = DateUtils.format(date, 'dd mmm', timeZone);
-				time = time ? DateUtils.formatTime(time) : 'Time';
-				details = 3;
-				break;
-			case BOOKING_FLOW_STAGE.SEATMAP_CHECKOUT:
-			case BOOKING_FLOW_STAGE.SVG_CHECKOUT:
-			case BOOKING_FLOW_STAGE.SEATMAP_PAYMENT:
-			case BOOKING_FLOW_STAGE.SVG_PAYMENT:
-				date = DateUtils.format(date, 'dd mmm', timeZone);
-				time = DateUtils.formatTime(time);
-				details = 'Details';
-				break;
-			default:
-		}
-		// Can be seatmap-* svg-*
-		const stagePrefixUpperCase = this.getStagePrefixUpperCase();
+		const { host } = this.props;
 		return (
-			<div className='booking-flow-wrapper'>
-				<div className='booking-flow-container'>
-					<div
-						onClick={this.onDateClick}
-						className={`booking-flow-label ${
-							stage ===
-							BOOKING_FLOW_STAGE[`${stagePrefixUpperCase}_SELECT`]
-								? 'current'
-								: ''
-						}
-						${
-							stage !==
-							BOOKING_FLOW_STAGE[`${stagePrefixUpperCase}_SELECT`]
-								? 'done'
-								: ''
-						}`}
-					>
-						<span>{date}</span>
-					</div>
-					<div
-						onClick={this.onTimeClick}
-						className={`booking-flow-label ${
-							stage ===
-							BOOKING_FLOW_STAGE[
-								`${stagePrefixUpperCase}_VARIANT`
-							]
-								? 'current'
-								: ''
-						} ${
-							stage ===
-								BOOKING_FLOW_STAGE[
-									`${stagePrefixUpperCase}_CHECKOUT`
-								] ||
-							stage ===
-								BOOKING_FLOW_STAGE[
-									`${stagePrefixUpperCase}_PAYMENT`
-								]
-								? 'done'
-								: ''
-						}`} // eslint-disable-line max-len
-					>
-						<span>{time}</span>
-					</div>
-					<div
-						onClick={this.onDetailsClick}
-						className={`booking-flow-label ${
-							stage ===
-							BOOKING_FLOW_STAGE[
-								`${stagePrefixUpperCase}_CHECKOUT`
-							]
-								? 'current'
-								: ''
-						} ${
-							stage ===
-							BOOKING_FLOW_STAGE[
-								`${stagePrefixUpperCase}_PAYMENT`
-							]
-								? 'done'
-								: ''
-						}`} // eslint-disable-line max-len
-					>
-						<span>{details}</span>
+			<div className='booking-flow-header-wrapper'>
+				<div className='booking-flow-header-container'>
+					<div className='booking-flow-header-content'>
+						<div className='booking-flow-header-stage'>
+							STEP {this.getStep()}/{this.getTotalSteps()}
+						</div>
+						<LSpan className='booking-flow-header-title'>
+							{this.getTitle()}
+						</LSpan>
 					</div>
 				</div>
-				<a className='header-chat block float-right' onClick={openChat}>
-					<EmbedSVG path={this.chatSvg} symbolID='header-chat' />
-				</a>
+				<Conditional if={!isNonHeadoutWhitelabel({ host })}>
+					<a className='header-chat-button' href={'/help'}>
+						<EmbedSVG
+							path={searchIconSvg}
+							symbolID='help-icon-mobile'
+						/>
+					</a>
+				</Conditional>
 			</div>
 		);
 	}
 }
+
+BookingFlowHeader.propTypes = {
+	title: PropTypes.string,
+	stage: PropTypes.string,
+	pricing: PropTypes.object.isRequired,
+	booking: PropTypes.object.isRequired,
+	host: PropTypes.string.isRequired,
+};
+
+export default BookingFlowHeader;

@@ -1,13 +1,12 @@
 import React from 'react';
-import { withCookies } from 'react-cookie';
+import withCookies from 'HOC/withCookies';
 import CategoryCardGrid from 'Components/common/categoryCardGrid';
 import ShadowHeader from 'Components/desktop/shadowHeading';
 import Sidebar from 'Components/common/sidebar';
 import CollectionsPageBase, {
 	connectCollectionsPage,
-	serverFunctions,
 } from '../common/collectionsPage';
-import asDesktopServerPage from 'Server/desktop/asDesktopServerPage';
+import HelmetUtilities from 'Utils/helmetUtils';
 
 class CollectionsPageElements extends CollectionsPageBase {
 	render() {
@@ -25,6 +24,7 @@ class CollectionsPageElements extends CollectionsPageBase {
 			);
 		return (
 			<div className='category-page-wrapper'>
+				<HelmetUtilities {...this.props.helmetFunctions} />
 				<ShadowHeader
 					className='categories-heading'
 					heading={`Collections in ${this.props.cityDisplayName}`}
@@ -46,9 +46,7 @@ class CollectionsPageElements extends CollectionsPageBase {
 	}
 }
 
-const asDesktopCollectionsPage = asDesktopServerPage(serverFunctions);
-const makeDesktopCollectionsPage = comp =>
-	asDesktopCollectionsPage(connectCollectionsPage(comp));
+const makeDesktopCollectionsPage = comp => connectCollectionsPage(comp);
 
 const CollectionsPage = makeDesktopCollectionsPage(CollectionsPageElements);
 

@@ -1,10 +1,6 @@
 import React from 'react';
-import { withCookies } from 'react-cookie';
-import asDesktopServerPage from 'Server/desktop/asDesktopServerPage';
-import ReferralPageBase, {
-	connectReferralPage,
-	serverFunctions,
-} from '../common/referralPage';
+import withCookies from 'HOC/withCookies';
+import ReferralPageBase, { connectReferralPage } from '../common/referralPage';
 import FeedSectionHeader from 'Components/core/common/feedSectionHeader';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 import ReferralBanner from './referralBanner';
@@ -13,6 +9,7 @@ import HeadoutReviewSection from 'Components/common/headoutReviewsSection';
 import ReasonsWhySection from 'Components/common/reasonsWhy';
 import CityCircleListSection from 'Components/desktop/cityCircleListSection';
 import ProductCardList from 'Components/common/productCardList';
+import HelmetUtilities from 'Utils/helmetUtils';
 
 class ReferralElements extends ReferralPageBase {
 	getCitiesAsArray() {
@@ -49,6 +46,7 @@ class ReferralElements extends ReferralPageBase {
 		} = this.getRenderVariables();
 		return (
 			<div className='invite-wrapper'>
+				<HelmetUtilities {...this.props.helmetFunctions} />
 				<ReferralBanner
 					align='center'
 					user={firstName}
@@ -86,7 +84,7 @@ class ReferralElements extends ReferralPageBase {
 				</div>
 				<div className='core-column-container get-inspired-section-wrapper'>
 					<FeedSectionHeader title='Get inspired with these awesome Headout experiences'>
-						<ViewAllLink to='/' />
+						<ViewAllLink to='/' href={'/'} />
 					</FeedSectionHeader>
 					<div className='margin-adjust' />
 					<div className='products-wrapper'>
@@ -105,9 +103,7 @@ class ReferralElements extends ReferralPageBase {
 	}
 }
 
-const asReferralServerPage = asDesktopServerPage(serverFunctions);
-const createReferralPage = comp =>
-	asReferralServerPage(connectReferralPage(comp));
+const createReferralPage = comp => connectReferralPage(comp);
 
 const ReferralPage = createReferralPage(ReferralElements);
 

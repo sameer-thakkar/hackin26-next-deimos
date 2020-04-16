@@ -2,7 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import InputFieldValidated from './inputFieldValidated';
 import CustomFieldWrapper from './customFieldWrapper';
-/* Const */
 import { strings } from 'Constants/strings';
 
 class CustomEmailField extends React.Component {

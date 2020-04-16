@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import StateUtils from 'Utils/stateUtils';
 import Price from 'Components/common/price';
@@ -14,6 +14,7 @@ import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 /* Const */
 import { strings } from 'Constants/strings';
 import LazyImage from 'Components/core/common/lazyImage';
+import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 
 class ProductCardComponentElements extends React.PureComponent {
 	getStarSvg() {
@@ -58,7 +59,11 @@ class ProductCardComponentElements extends React.PureComponent {
 			primaryCategory,
 			reviewCount,
 			averageRating,
+			cancellationPolicy,
 		} = productCard;
+		const hasFreeCancellation = cancellationPolicy
+			? cancellationPolicy.get('cancellable')
+			: false;
 		const { displayName: cityDisplayName } = city;
 		const { displayName: primaryCategoryDisplayName } = primaryCategory;
 		const {
@@ -96,6 +101,9 @@ class ProductCardComponentElements extends React.PureComponent {
 					<meta itemProp='priceCurrency' content={currencyCode} />
 					<meta itemProp='url' content={clickUrl} />
 					<div className='product-card'>
+						<FreeCancellationRibbon
+							hasFreeCancellation={hasFreeCancellation}
+						/>
 						<LazyImage
 							className='product-image'
 							alt={name}
@@ -194,7 +202,8 @@ ProductCardComponentElements.propTypes = {
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const paramLang = ownProps.params.lang;
+	const { query } = ownProps.router;
+	const paramLang = query.lang;
 	const productCard = StateUtils.getProductCard(state, ownProps.id);
 	const cityCode = productCard.get('cityCode');
 	const city = StateUtils.getCity(state, cityCode);

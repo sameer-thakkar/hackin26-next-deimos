@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router';
 import { openChat } from 'Utils/chatUtils';
 import HoverLink from './hoverLink';
 import EmbedSVG from '../core/common/embedSVG';
@@ -43,13 +42,13 @@ class SupportOptionsDropdown extends React.PureComponent {
 				isLink={false}
 			>
 				<div className='content-wrapper'>
-					<Link
+					<a
 						className='support-item live-chat'
 						onClick={this.openChatOnClick}
 					>
 						<EmbedSVG path={this.supportSVG} symbolID='chat-icon' />
 						<LSpan>{strings.CMN_CONTACT.liveChat}</LSpan>
-					</Link>
+					</a>
 					<a
 						className='support-item email-us'
 						href='mailto:support@headout.com'

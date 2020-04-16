@@ -21,14 +21,12 @@ export const getFBAppSecret = () => {
 };
 
 export const getFBPageAccessToken = () => {
-	/* eslint-disable max-len */
 	if (EnvUtils.isProductionEnvironment()) {
 		return 'EAAHUAGL1R38BAMCESR3uk3b4X6jBN70cCuZBYC5tGnWHo0VeLP5WgVsW3VXzZAdnQeCYZAGZAScuxwiPZAKI7cRopOtf1gNEfg0vWZARgriKCezrrZC3EiWPiM6QKAbpxlS6604XFr8sBEVS1FY7bZASjq9rkYyFBl7DosMMDddRmmXh7eGzNd3q';
 	} else if (EnvUtils.isTestingEnvironment()) {
 		return 'EAACDEO48wEIBAEIJAE0bfiGmRVdYkZCWLARRfD4xMFJ3oDBMNUwViFWZBIv3QfFExjDLuYku27z0jWV9FUDxibCuvsUv68HQa2tHhp8OPHv4ETM8ub7UFKnvdSh6CoLMZCeo77A1GBXA9a7InC27j6ZBaXqJyo3aGnwtcc9l7UYiBqJ0LGwh';
 	}
 	return 'EAACDEO48wEIBAEIJAE0bfiGmRVdYkZCWLARRfD4xMFJ3oDBMNUwViFWZBIv3QfFExjDLuYku27z0jWV9FUDxibCuvsUv68HQa2tHhp8OPHv4ETM8ub7UFKnvdSh6CoLMZCeo77A1GBXA9a7InC27j6ZBaXqJyo3aGnwtcc9l7UYiBqJ0LGwh';
-	/* eslint-enable max-len */
 };
 
 export const getValidationToken = () => 'unable-to-verify';

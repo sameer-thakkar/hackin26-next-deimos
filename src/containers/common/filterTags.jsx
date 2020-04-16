@@ -1,10 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
 import EmbedSvg from 'Components/core/common/embedSVG';
 import DateUtils from 'Utils/dateUtils';
-import UrlUtils from 'Utils/urlUtils';
+import { getApiString, replacePageQuery } from 'Utils/urlUtils';
 import Gen from 'Utils/gen';
 
 class FilterTagsElements extends React.PureComponent {
@@ -119,6 +118,7 @@ class FilterTagsElements extends React.PureComponent {
 	);
 
 	removeFilter = (k, v) => {
+		const { asPath, pathname } = this.props.location;
 		const tags = this.tags;
 		switch (k) {
 			case 'filter-dates[]': {
@@ -152,7 +152,7 @@ class FilterTagsElements extends React.PureComponent {
 				break;
 			}
 		}
-		UrlUtils.replacePageQuery(tags);
+		replacePageQuery(pathname, asPath, tags);
 	};
 
 	tags = this.getTags(this.props.location);
@@ -168,8 +168,10 @@ class FilterTagsElements extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const params = ownProps.location.search.toString().substring(1); // first character is '?';
-	const cityCode = UrlUtils.getApiString(ownProps.params.city);
+	const { location } = ownProps;
+	const { query, search } = location;
+	const params = search.toString().substring(1); // first character is '?';
+	const cityCode = getApiString(query.city);
 	const currency = state.getIn([
 		'productList',
 		cityCode,
@@ -178,11 +180,11 @@ const mapStateToProps = (state, ownProps) => {
 		'currency',
 	]);
 	return {
-		location: ownProps.location,
+		location,
 		currency,
 	};
 };
 
-const FilterTags = withRouter(connect(mapStateToProps)(FilterTagsElements));
+const FilterTags = connect(mapStateToProps)(FilterTagsElements);
 
 export default FilterTags;

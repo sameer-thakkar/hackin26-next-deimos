@@ -3,6 +3,8 @@ import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import SvgVariantSlotComponent from './svgVariantSlotComponent';
 import DateUtils from 'Utils/dateUtils';
+import PricingUtils from 'Utils/pricingUtils';
+import Gen from 'Utils/gen';
 
 class SvgVariantSlotList extends React.PureComponent {
 	static propTypes = {
@@ -54,7 +56,7 @@ class SvgVariantSlotList extends React.PureComponent {
 
 	getVariantList = (pricing, selectedDate, selectedTime) => {
 		const { inventoryMapByDateTime, tourMap } = pricing;
-		const allKeys = this.takeOutKeys(tourMap);
+		const allKeys = Gen.takeOutKeys(tourMap);
 		const availableVariants = [];
 		const unavailableVariants = [];
 		if (selectedDate && selectedTime) {
@@ -105,9 +107,9 @@ class SvgVariantSlotList extends React.PureComponent {
 				});
 			});
 		}
-		return availableVariants
-			.concat(unavailableVariants)
-			.sort((a, b) => parseInt(a.id, 10) < parseInt(b.id, 10));
+		return this.sortVariantListByPrice(availableVariants).concat(
+			this.sortVariantListById(unavailableVariants),
+		);
 	};
 
 	getNextDatesAvailable = id => {
@@ -173,9 +175,19 @@ class SvgVariantSlotList extends React.PureComponent {
 		return null;
 	};
 
-	takeOutKeys = obj => obj.keySeq().toArray();
+	sortVariantListById = variantList =>
+		variantList.sort((a, b) => Number(a.id) - Number(b.id));
 
-	productPageSvg = require('Static/svg/product.svg');
+	sortVariantListByPrice = variantList =>
+		variantList.sort((a, b) => {
+			const priceOfA = Number(
+				PricingUtils.getListingPriceFromInventory(a.inventory),
+			);
+			const priceOfB = Number(
+				PricingUtils.getListingPriceFromInventory(b.inventory),
+			);
+			return priceOfA - priceOfB;
+		});
 
 	render() {
 		const {

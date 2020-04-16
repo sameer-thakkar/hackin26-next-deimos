@@ -15,6 +15,8 @@ import SvgVariantWrapper from './svgVariantWrapper';
 import loaderUntilDeferred from 'Components/core/common/loaderUntilDeferred';
 import PageLoader from 'Components/core/common/pageLoader';
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
+import CheckoutHeader from 'Containers/desktop/checkoutHeader';
+import { BOOKING_FLOW_STAGES_WITH_HEADER } from 'Constants/constants';
 
 class svgVariantScreen extends React.PureComponent {
 	static propTypes = {
@@ -60,7 +62,7 @@ class svgVariantScreen extends React.PureComponent {
 			// Analytics Desktop Events # Experience Selected: SVG FLOW
 			Analytics.trackEvent({
 				eventName: 'Experience Selected',
-				tourGroupId: id,
+				tourGroupID: id,
 				date: selectedDate,
 				time: selectedTime,
 				variantList: structuredVariantList,
@@ -68,34 +70,40 @@ class svgVariantScreen extends React.PureComponent {
 			});
 		}
 	};
+	shouldShowDesktopHeader = stage =>
+		BOOKING_FLOW_STAGES_WITH_HEADER.includes(stage);
 
 	render() {
 		const { id } = this.props;
+
 		return (
-			<div className='desktop-svg-select-screen-page-container'>
-				<div className='desktop-svg-select-screen-page-wrapper'>
-					<div className='date-time-wrapper'>
-						<div className='date-time-content'>
-							<div className='wrap-with-title date-wrap'>
-								<TitleSelectScreen text='Date' />
-								<DateSelector />
+			<div className={`desktop-booking-flow-entry-wrapper pad-top`}>
+				<CheckoutHeader />
+				<div className='desktop-svg-select-screen-page-container'>
+					<div className='desktop-svg-select-screen-page-wrapper'>
+						<div className='date-time-wrapper'>
+							<div className='date-time-content'>
+								<div className='wrap-with-title date-wrap'>
+									<TitleSelectScreen text='Date' />
+									<DateSelector />
+								</div>
+								<div className='wrap-with-title time-wrap'>
+									<TitleSelectScreen text='Showtime' />
+									<TimeSelectorWrapper id={id} />
+								</div>
 							</div>
-							<div className='wrap-with-title time-wrap'>
-								<TitleSelectScreen text='Showtime' />
-								<TimeSelectorWrapper id={id} />
+						</div>
+						<div className='preference-wrapper'>
+							<div className='wrap-with-title variant-wrap'>
+								<TitleSelectScreen text='Preference' />
+								<SvgVariantWrapper />
 							</div>
 						</div>
 					</div>
-					<div className='preference-wrapper'>
-						<div className='wrap-with-title variant-wrap'>
-							<TitleSelectScreen text='Preference' />
-							<SvgVariantWrapper />
-						</div>
-					</div>
+					<ImageModal
+						{...ExitIntentExpUtils.getExitIntentPopupProps(this)}
+					/>
 				</div>
-				<ImageModal
-					{...ExitIntentExpUtils.getExitIntentPopupProps(this)}
-				/>
 			</div>
 		);
 	}
@@ -110,10 +118,7 @@ const mapStateToProps = (state, ownProps) => ({
 });
 
 const svgVariantScreenPage = withRouter(
-	connect(
-		mapStateToProps,
-		null,
-	)(svgVariantScreen),
+	connect(mapStateToProps, null)(svgVariantScreen),
 );
 const DeferredPageComp = loaderUntilDeferred(svgVariantScreenPage, PageLoader);
 export default DeferredPageComp;

@@ -1,12 +1,15 @@
 import StateUtils from './stateUtils';
-import UrlUtils from './urlUtils';
-import { CUSTOM_LANDING_PAGE_CATEGORIES } from 'Constants/constants';
+import {
+	ACTIVE_LANGUAGE_CODES,
+	CUSTOM_LANDING_PAGE_CATEGORIES,
+} from 'Constants/constants';
 import {
 	burjKhalifaHtml,
 	ferrariWorldHtml,
 	nightSafariHtml,
 	skiDubaiHtml,
 } from 'Constants/customCategoryContent';
+import { getApiString, getBaseUrl } from 'Utils/urlUtils';
 
 class CategoryUtils {
 	static isSuperCategory({ store, location, params }) {
@@ -61,7 +64,7 @@ class CategoryUtils {
 	static getCityCode({ store, location, params }) {
 		const category = this.getCategory({ store, location, params });
 		if (category) return category.get('cityCode');
-		return UrlUtils.getApiString(params.city);
+		return getApiString(params.city);
 	}
 
 	static getCityAndCategoryId({ store, location, params }) {
@@ -81,9 +84,9 @@ class CategoryUtils {
 		if (!category || !categoryId) return null;
 		const langPrefix = paramLang ? `/${paramLang}` : '';
 		const ampPrefix = isAmp ? '/amp' : '';
-		const slugSuffix = urlSlug ? `/${urlSlug}` : '';
+		const slugSuffix = urlSlug ? `/${urlSlug.trim()}` : '';
 		return `${
-			withBase ? UrlUtils.getBaseUrl() : ''
+			withBase ? getBaseUrl() : ''
 		}${ampPrefix}${langPrefix}/category/${category.get('id')}${slugSuffix}`;
 	}
 
@@ -102,7 +105,7 @@ class CategoryUtils {
 		const ampPrefix = isAmp ? '/amp' : '';
 		const slugSuffix = urlSlug ? `/${urlSlug}` : '';
 		return `${
-			withBase ? UrlUtils.getBaseUrl() : ''
+			withBase ? getBaseUrl() : ''
 		}${ampPrefix}${langPrefix}/category/${category.get('id')}${slugSuffix}`;
 	}
 
@@ -122,34 +125,28 @@ class CategoryUtils {
 
 	static getCategoryMetaTags({ category, isAmp = false }) {
 		if (!category) return null;
-		const { supportedLanguages } = category;
-		let tags = [
-			`<link rel="alternate" hreflang="x-default" href="${CategoryUtils.getCategoryUrl(
-				{
+		const tags = ACTIVE_LANGUAGE_CODES.map(lang => {
+			return {
+				rel: 'alternate',
+				hreflang: lang.toLowerCase(),
+				href: `${CategoryUtils.getAlternateURL({
 					category,
+					paramLang: lang,
 					isAmp,
 					withBase: true,
-				},
-			)}" />`,
-		];
-
-		tags = tags.concat(
-			supportedLanguages
-				.map(
-					lang =>
-						`<link rel="alternate" hreflang="${lang.toLowerCase()}" href="${CategoryUtils.getAlternateURL(
-							{
-								category,
-								paramLang: lang,
-								isAmp,
-								withBase: true,
-							},
-						)}" />`,
-				)
-				.toArray(),
-		);
-
-		return tags.reduce((tag, allTags) => `${allTags} \n ${tag}`, '');
+				})}`,
+			};
+		});
+		tags.push({
+			rel: 'alternate',
+			hreflang: 'x-default',
+			href: CategoryUtils.getCategoryUrl({
+				category,
+				isAmp,
+				withBase: true,
+			}),
+		});
+		return tags;
 	}
 
 	static isCustomHtmlApplicable = (categoryId, cookies, lang) =>

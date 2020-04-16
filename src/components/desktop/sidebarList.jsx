@@ -2,31 +2,32 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router';
-import UrlUtils from 'Utils/urlUtils';
+import { getApiString, getWebPathString } from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
 import CategoryUtils from 'Utils/categoryUtils';
 import Sidebar from '../common/sidebar';
 import { strings } from 'Constants/strings';
+import { SORT_TYPE } from 'Constants/constants';
 
 class SidebarListElements extends React.PureComponent {
 	getSidebarBrowseItems = () => [
 		{
 			displayText: strings.DPCP_SIDE_BAR_ALL_EXP,
-			clickUrl: `/tours/${UrlUtils.getWebPathString(
+			clickUrl: `/tours/${getWebPathString(
 				this.props.cityCode,
 			)}?tags=featured`,
 		},
 		{
 			displayText: strings.DPCP_SIDE_BAR_BEST_SELLING,
-			clickUrl: `/tours/${UrlUtils.getWebPathString(
+			clickUrl: `/tours/${getWebPathString(
 				this.props.cityCode,
-			)}?sort-type=POPULARITY`,
+			)}?sort-type=${SORT_TYPE.POPULARITY}`,
 		},
 		{
 			displayText: strings.DPCP_SIDE_BAR_TRENDING_NOW,
-			clickUrl: `/tours/${UrlUtils.getWebPathString(
+			clickUrl: `/tours/${getWebPathString(
 				this.props.cityCode,
-			)}?sort-type=TRENDING`,
+			)}?sort-type=${SORT_TYPE.TRENDING}`,
 		},
 	];
 
@@ -64,7 +65,7 @@ SidebarListElements.propTypes = {
 
 const mapStateToProps = (state, ownProps) => {
 	const currentPageUrl = `${ownProps.location.pathname}${ownProps.location.search}`;
-	const cityCode = UrlUtils.getApiString(ownProps.params.city);
+	const cityCode = getApiString(ownProps.params.city);
 	const categoriesMap = StateUtils.getCategoriesMap(state);
 	const categoryIds = StateUtils.getCategoryIds(state, cityCode);
 	const categories = categoryIds

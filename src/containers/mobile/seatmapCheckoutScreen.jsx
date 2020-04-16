@@ -92,15 +92,14 @@ function propsGetterWrapper(WrappedComponent) {
 		);
 
 		triggerStageChange = () => {
-			const { product, booking } = this.props;
-			const { id } = product;
+			const { booking } = this.props;
 			const { stage, bookingResponse } = booking;
 			if (this.hasStageChanged(stage)) {
 				const { secureId } = bookingResponse;
 				const nextUrl = getBookingFlowUrl({
-					productId: id,
 					stage,
 					key: secureId,
+					trackConversion: true,
 				});
 				browserHistory.push(nextUrl);
 			}

@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import CityCard from '../mobile/cityCard';
-import UrlUtils from 'Utils/urlUtils';
+import { getWebPathString } from 'Utils/urlUtils';
 import HorizontalScroll from './horizontalScroll';
 
 /**
@@ -20,9 +20,7 @@ class CityCardList extends React.Component {
 			<CityCard
 				city={city}
 				key={index}
-				clickUrl={`/cities/${UrlUtils.getWebPathString(
-					String(city.cityCode),
-				)}`}
+				clickUrl={`/cities/${getWebPathString(String(city.cityCode))}`}
 			/>
 		));
 		const settings = {

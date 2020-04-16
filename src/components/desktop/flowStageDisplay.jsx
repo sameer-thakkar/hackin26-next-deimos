@@ -19,7 +19,7 @@ const STAGES = {
 	},
 };
 
-class FlowStageDisplay extends React.PureComponent {
+class FlowStageDisplay extends React.Component {
 	static propTypes = {
 		tourId: PropTypes.number.isRequired,
 		productName: PropTypes.string.isRequired,
@@ -38,7 +38,6 @@ class FlowStageDisplay extends React.PureComponent {
 			case BOOKING_FLOW_STAGE.SVG_VARIANT:
 				return STAGES.TICKETS;
 			case BOOKING_FLOW_STAGE.SVG_CHECKOUT:
-			case BOOKING_FLOW_STAGE.SVG_CHECKOUT_OLD:
 				return STAGES.PAY;
 			default:
 				return STAGES.TICKETS;
@@ -87,7 +86,7 @@ class FlowStageDisplay extends React.PureComponent {
 						.join(' ')}
 				>
 					<span className='num'>3</span>
-					<LSpan>{strings.PAY_AND_CONFIRM}</LSpan>
+					<LSpan>{strings.CPCB_CONFIRM_N_PAY}</LSpan>
 				</div>
 			</div>
 		);

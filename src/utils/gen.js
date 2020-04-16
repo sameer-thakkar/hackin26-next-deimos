@@ -7,6 +7,7 @@ import {
 	STORE_ENTITY_TYPE,
 	STORE_JS_VERSION,
 	TIMER_INFO_EXPERIMENT,
+	UNIT_ABBREVIATIONS,
 } from 'Constants/constants';
 import LocalStorage from './localStoreUtils';
 import LogUtils from './logUtils';
@@ -15,20 +16,6 @@ import { computeTimestampFromWildcard } from './timeUrgencyUtils';
 import { strings } from 'Constants/strings';
 
 class Gen {
-	/**
-	 * @deprecated use UrlUtils.getWepPathString() instead
-	 */
-	static getWebPathString(str) {
-		return str.toLowerCase().replace('_', '-');
-	}
-
-	/**
-	 * @deprecated use UrlUtils.getApiString() instead
-	 */
-	static getApiString(str) {
-		return str.toUpperCase().replace('-', '_');
-	}
-
 	static truncateWithEllipsis({ text = '', limit = 54 }) {
 		if (text.length < limit) {
 			return text;
@@ -60,35 +47,63 @@ class Gen {
 
 	/**
 	 * Formats the price with currency symbol and its precision
-	 * @param price number of string that can be parsed to number
-	 * @param currency Currency object with localSymbol and precision
+	 * @param price: Price Value as a Number
+	 * @param currency: Currency object with localSymbol and precision
+	 * @param truncate: Boolean value which governs whether the resulting price is truncated or not
+	 * @param truncateAfter: Integer that specifies the minimum digits a number should be for it to be truncated (truncate parameter should be true)
 	 */
-	static formatPrice(price, currency) {
+	static formatPrice(price, currency, truncate = false, truncateAfter = 3) {
 		const { localSymbol } = currency;
-		return `${localSymbol}${Gen.formatPriceValue(price, currency)}`;
+		return `${localSymbol}${Gen.formatPriceValue(
+			price,
+			currency,
+			truncate,
+			truncateAfter,
+		)}`;
 	}
 
 	static floorPrice(price) {
-		let priceAsFloat = 0;
-		if (typeof price === 'string') {
-			priceAsFloat = parseFloat(price);
-		} else if (typeof price === 'number') {
-			priceAsFloat = price;
-		}
-		return Math.floor(priceAsFloat);
+		return Math.floor(parseFloat(price));
 	}
 
-	static formatPriceValue(price, currency) {
+	static formatPriceValue(
+		price,
+		currency,
+		truncate = false,
+		truncateAfter = 3,
+	) {
 		const { precision } = currency;
-		let priceAsFloat = 0;
-		if (typeof price === 'string') {
-			priceAsFloat = parseFloat(price);
-		} else if (typeof price === 'number') {
-			priceAsFloat = price;
+		const priceAsString = Gen.toFixedWithoutRounding(
+			parseFloat(price),
+			precision || 2,
+		);
+		if (truncate) {
+			return Gen.truncateNumber(parseFloat(priceAsString), truncateAfter);
 		}
-		let priceAsString = `${priceAsFloat.toFixed(precision || 2)}`;
-		priceAsString = StringUtils.stripUnnecessaryDecimals(priceAsString);
-		return priceAsString;
+		return StringUtils.stripUnnecessaryDecimals(
+			parseFloat(priceAsString).toLocaleString(),
+		);
+	}
+
+	static truncateNumber(num, truncateAfter = 3) {
+		if (num < 10 ** (truncateAfter - 1)) return num;
+		let truncatedNumber = num;
+		for (let i = UNIT_ABBREVIATIONS.length - 1; i >= 0; i--) {
+			const truncationSize = 10 ** ((i + 1) * 3);
+			if (num >= truncationSize) {
+				truncatedNumber =
+					Number(
+						Gen.toFixedWithoutRounding(num / truncationSize, 1),
+					).toLocaleString() + UNIT_ABBREVIATIONS[i];
+				break;
+			}
+		}
+		return truncatedNumber;
+	}
+
+	static toFixedWithoutRounding(num, precision) {
+		const precisionExp = 10 ** precision;
+		return Math.trunc(num * precisionExp) / precisionExp;
 	}
 
 	static clone(obj) {
@@ -252,7 +267,9 @@ class Gen {
 				) {
 					storeValue.openModal = true;
 					storeValue.validCity = currentCity;
-					storeValue.validId = location.query ? location.query.id : null;
+					storeValue.validId = location.query
+						? location.query.id
+						: null;
 					LocalStorage.write(TIMER_INFO_EXPERIMENT, storeValue);
 					return storeValue;
 				}
@@ -299,6 +316,16 @@ class Gen {
 			? node.getBoundingClientRect().height
 			: 0;
 
+	static getWidthForContainerInPixels = node =>
+		node && node.getBoundingClientRect()
+			? node.getBoundingClientRect().width
+			: 0;
+
+	static getLeftForContainerInPixels = node =>
+		node && node.getBoundingClientRect()
+			? node.getBoundingClientRect().left
+			: 0;
+
 	static takeOutKeys = obj =>
 		obj
 			.keySeq()
@@ -326,6 +353,32 @@ class Gen {
 		const height = BANNER_IMAGE_SIZE.HEIGHT;
 		const width = BANNER_IMAGE_SIZE.WIDTH;
 		return { height, width };
+	};
+
+	static filterPredicateFactory = () => {
+		const searchResultsByQuery = {};
+		return ({ query, list }) => {
+			if (searchResultsByQuery[query]) {
+				return searchResultsByQuery[query];
+			}
+			const filteredList = list.filter(({ selectionText }) =>
+				selectionText.toLowerCase().includes(query.toLowerCase()),
+			);
+			searchResultsByQuery[query] = filteredList;
+			return filteredList;
+		};
+	};
+
+	static getAppMetaTags = () => {
+		const tags = [
+			'<meta name="twitter:card" content="app" />',
+			'<meta name="twitter:site" content="@headout" />',
+			'<meta name="twitter:description" content="Headout Inc. is an on-demand mobile concierge service that helps travelers and natives to discover and book tours, local experiences and various other activities on the go." />',
+			'<meta name="twitter:app:id:iphone" content="899327000" />',
+			'<meta name="twitter:app:id:ipad" content="899327000" />',
+			'<meta name="twitter:app:id:googleplay" content="com.tourlandish.chronos" />',
+		];
+		return tags.reduce((tag, allTags) => `${allTags} \n ${tag}`, '');
 	};
 }
 

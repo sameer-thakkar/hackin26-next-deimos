@@ -14,7 +14,7 @@ class ListingPrice extends Record({
 	public currencyCode: string;
 	public originalPrice: number;
 	public finalPrice: number;
-	public minimumPayablePrice: number;
+	public minimumPayablePrice?: number;
 	public cashbackValue: number;
 	public cashbackType: string;
 	public type: string;

@@ -9,7 +9,7 @@ import {
 	VARIANT_FLOW_TYPE,
 } from 'Constants/constants';
 import defer from './deferUtils';
-import FullStory from 'Components/common/fullstory';
+import SmartLook from 'Components/common/smartLook';
 import Vero from 'Components/common/vero';
 import BookingUtils from './bookingUtils';
 import {
@@ -22,13 +22,12 @@ import {
 	getCashbackAmount,
 	getDiscount,
 	getPricePayable,
-	getPriceSaved,
 	getWalletCreditsUsedForBooking,
 } from './breakupUtils';
 import PromoUtils from './promoUtils';
 import AnalyticsUtils from './analyticsUtils';
-import WebEngage from 'Components/common/webEngage';
 import ProductUtils from './productUtils';
+import StringUtils from 'Utils/stringUtils';
 
 class Analytics {
 	// Page Views to VERO
@@ -53,9 +52,9 @@ class Analytics {
 		if (EnvUtils.isServer()) return;
 		// Sending data to GTM
 		const allProps = { event: eventName, ...labelProps };
-		// window.dataLayer.push(allProps);
+		window.dataLayer.push(allProps);
 		// VERO Event
-		// Vero.trackEvent(eventName, { ...labelProps });
+		Vero.trackEvent(eventName, { ...labelProps });
 	}
 
 	/**
@@ -86,14 +85,13 @@ class Analytics {
 				email,
 				traits,
 			});
-			FullStory.identifyUser(traits);
+			SmartLook.identifyUser(traits);
 			Vero.identifyUser(traits);
-			WebEngage.identifyUser(traits);
 		});
 	}
 
 	static identifyGuestUser({ userFields }) {
-		if (EnvUtils.isServer()) return;
+		if (!userFields) return;
 		const basicUserAttributes = {
 			name: BookingUtils.getNameFromUserFields({ userFields }),
 			email: BookingUtils.getUserEmailFromUserFields({ userFields }),
@@ -106,7 +104,7 @@ class Analytics {
 				...basicUserAttributes,
 			});
 			// Setting attributes obtained from user fields
-			WebEngage.setUserAttributes(basicUserAttributes);
+			Analytics.setUserAttributes(basicUserAttributes);
 		});
 	}
 
@@ -117,8 +115,37 @@ class Analytics {
 				event: 'identifyUser',
 				traits: attributes,
 			});
-			FullStory.identifyUser(attributes);
+			SmartLook.identifyUser(attributes);
 			// UseProof.identifyUser(attributes);
+		});
+	}
+
+	static setUserAttributes(attributes) {
+		const {
+			name,
+			email,
+			phone,
+			phoneCountryName,
+			countryDialCode,
+		} = attributes;
+		const { firstName, lastName } = StringUtils.getFirstLastName(name);
+		const userAttributes = {
+			...(firstName && { we_first_name: firstName }),
+			...(lastName && { we_last_name: lastName }),
+			...(email && { we_email: email }),
+			...(phone && { we_phone: phone }),
+			...(phoneCountryName && { phoneCountryName }),
+			...(countryDialCode && { countryDialCode: `+${countryDialCode}` }),
+		};
+		Analytics.trackEvent({
+			eventName: 'setUserAttributes',
+			userAttributes,
+		});
+	}
+
+	static trackUserLogout() {
+		Analytics.trackEvent({
+			eventName: 'userLogout',
 		});
 	}
 
@@ -130,64 +157,12 @@ class Analytics {
 		Analytics.sendVariableToDataLayer({ name: 'userId', value: userId });
 	}
 
-	static trackSearch({ search_string, product_ids }) {
-		if (EnvUtils.isServer()) return;
-		if (window.fbq) {
-			window.fbq('track', 'Search', {
-				search_string,
-				content_ids: product_ids,
-				content_type: 'product',
-			});
-		}
-	}
-
-	static trackCategoryView({ category_name, product_ids }) {
-		if (EnvUtils.isServer()) return;
-		if (product_ids.length > 0) {
-			Analytics.deferSendFbEvent('trackCustom', 'ViewContent', {
-				content_name: category_name,
-				content_category: 'Arts & Entertainment > Event Tickets',
-				content_ids: product_ids,
-				content_type: 'product',
-			});
-		}
-	}
-
 	static trackProductPageView(productProps) {
 		if (EnvUtils.isServer()) return;
 		this.sendPageView({
 			pageType: PAGE_TYPES.PRODUCT,
 			properties: productProps,
 		});
-		const { id, name, currency, category } = productProps;
-		Analytics.deferSendFbEvent('track', 'ViewContent', {
-			content_name: name,
-			content_category: category,
-			content_ids: [id.toString()],
-			content_type: 'product',
-			currency,
-		});
-	}
-
-	static trackAddToCardForFBPixel(productProps) {
-		if (EnvUtils.isServer()) return;
-		const { id, name, currency, price, category } = productProps;
-		Analytics.deferSendFbEvent('track', 'AddToCart', {
-			content_name: name,
-			content_category: category,
-			content_ids: [id.toString()],
-			content_type: 'product',
-			value: price,
-			currency,
-		});
-	}
-
-	static deferSendFbEvent(category, action, payload) {
-		setTimeout(() => {
-			if (window.fbq) {
-				window.fbq(category, action, payload);
-			}
-		}, 5000);
 	}
 
 	static sendOrderPurchaseAnalyticsEvent = ({
@@ -257,7 +232,7 @@ class Analytics {
 			cashBackValue,
 			walletCreditsUsed,
 			discount,
-			tourGroupId: String(productId),
+			tourGroupID: String(productId),
 			tourGroupName: productName,
 			products: [
 				{
@@ -286,7 +261,7 @@ class Analytics {
 
 	static sendVariableToDataLayer({ name, value }) {
 		if (EnvUtils.isServer()) return;
-		if (process.browser  && window && typeof window !== 'undefined' && window.dataLayer) {
+		if (window && window.dataLayer) {
 			window.dataLayer.push({
 				[name]: value,
 			});
@@ -316,10 +291,7 @@ class Analytics {
 			Number(response.totalExtraCharges);
 		const discount =
 			getDiscount(breakup) || Number(response.priceCouponDiscount);
-		const orderValue =
-			pricePayable +
-			(getPriceSaved(breakup) ||
-				discount + Number(response.inventoryDiscount));
+		const orderValue = pricePayable + discount;
 		const cashBackValue =
 			getCashbackAmount(breakup) || Number(response.totalCashback);
 		const paxDetails = ProductUtils.getPaxDetails({ booking, pricing });
@@ -408,7 +380,7 @@ class Analytics {
 		const pricePayable = Number(getPricePayable(breakup));
 		const extraCharges = ProductUtils.getExtraCharges(breakup) || 0;
 		const discount = getDiscount(breakup);
-		const orderValue = pricePayable + getPriceSaved(breakup);
+		const orderValue = pricePayable + discount;
 		const paxDetails = ProductUtils.getPaxDetails({ booking, pricing });
 		const isSeatMap = isSeatmap(pricing);
 		const appliedPromoCode = PromoUtils.getAppliedPromoCode(booking);
@@ -487,7 +459,6 @@ class Analytics {
 		pricing,
 		pricePayable,
 	}) {
-		const { id: productId } = product;
 		const { breakup } = booking;
 		const extraCharges = breakup
 			? ProductUtils.getExtraCharges(breakup)
@@ -525,17 +496,6 @@ class Analytics {
 			gv: pricePayableUsd,
 			gc: 'USD',
 		});
-
-		// send FB purchase event
-		if (window.fbq) {
-			window.fbq('track', 'Purchase', {
-				content_ids: [productId.toString()],
-				content_type: 'product',
-				value: pricePayableUsd,
-				currency: 'USD',
-			});
-		}
-
 		// Clearing the lastVisitedCategory from localStorage
 		AnalyticsUtils.clearLastVisitedCategoryId();
 		AnalyticsUtils.clearLastVisitedCategoryValue();

@@ -2,12 +2,11 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { List, Map, Set } from 'immutable';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
 import wrapFilters from 'Components/common/wrapFilters';
 import StringUtils from 'Utils/stringUtils';
 import CategoryUtils from 'Utils/categoryUtils';
 import StateUtils from 'Utils/stateUtils';
-import UrlUtils from 'Utils/urlUtils';
+import { getFilters, removeFilterKeys, replacePageQuery } from 'Utils/urlUtils';
 import DateUtils from 'Utils/dateUtils';
 import LogUtils from 'Utils/logUtils';
 import SortOrders from './sortOrders';
@@ -136,12 +135,12 @@ class FiltersElements extends React.PureComponent {
 	};
 
 	applyFilter = () => {
-		const { location } = this.props;
+		const { asPath, pathname, query } = this.props.location;
 		const { filters } = this.state;
-		const queryWithoutFilters = UrlUtils.removeFilterKeys(location.query);
+		const queryWithoutFilters = removeFilterKeys(query);
 		const newQuery = Object.assign({}, queryWithoutFilters, filters.toJS());
 		this.sendAnalyticsEvent(filters);
-		UrlUtils.replacePageQuery(newQuery);
+		replacePageQuery(pathname, asPath, newQuery);
 		this.closeFiltersPopUp();
 	};
 
@@ -251,7 +250,10 @@ FiltersElements.propTypes = {
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const { location, pageParams, params } = ownProps;
+	const { location } = ownProps;
+	const { query } = location;
+	const params = query;
+	const { pageParams } = ownProps;
 	const cityCode = CategoryUtils.getCityCode({
 		store: StateUtils.getMockStore(state),
 		location,
@@ -264,14 +266,13 @@ const mapStateToProps = (state, ownProps) => {
 		'metaData',
 	]);
 	return {
-		filters: UrlUtils.getFilters(ownProps.location),
+		filters: getFilters(location),
 		metaData,
+		location,
 	};
 };
 
-const Filters = withRouter(
-	connect(mapStateToProps)(wrapFilters(FiltersElements)),
-);
+const Filters = connect(mapStateToProps)(wrapFilters(FiltersElements));
 
 // params/pageParams is the part of the tourList url (string) after the ?
 // including the filters. Therefore it is important have a single source of
@@ -279,6 +280,7 @@ const Filters = withRouter(
 // So, get it from the parent
 Filters.propTypes = {
 	pageParams: PropTypes.string.isRequired,
+	location: PropTypes.object.isRequired,
 };
 
 export default Filters;

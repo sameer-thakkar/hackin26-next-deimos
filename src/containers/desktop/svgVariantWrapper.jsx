@@ -3,7 +3,7 @@ import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import { Cookies, withCookies } from 'react-cookie';
 import { browserHistory, withRouter } from 'react-router';
-/* Actions/Thunks */
+import { Image } from '@headout/aer';
 import {
 	setBookingDate,
 	setBookingSeatMap,
@@ -11,28 +11,21 @@ import {
 	setBookingTime,
 	setBookingTourId,
 } from 'Actions/booking';
-/* Utils */
+import ImageUtils from 'Utils/imageUtils';
 import StateUtils from 'Utils/stateUtils';
 import PricingUtils from 'Utils/pricingUtils';
-/* Components */
 import SvgMapDisplay from 'Components/desktop/svgMapDisplay';
 import SvgVariantSlotList from 'Components/desktop/svgVariantSlotList';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
-import LoginWrapper from 'Components/common/loginWrapper';
 import EmbedSvg from 'Components/core/common/embedSVG';
 import Conditional from 'Components/core/common/conditional';
-/* Utils */
-import {
-	getBookingFlowUrl,
-	showCashbackInfoSection,
-} from 'Utils/bookingFlowUtils';
-import ProductUtils from 'Utils/productUtils';
-/* Consts */
+import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+import { CashbackBlock } from 'Components/common/cashbackBlock';
+import Gen from 'Utils/gen';
 
-class SvgVariantWrapperElement extends React.PureComponent {
+class SvgVariantWrapperElement extends React.Component {
 	static propTypes = {
 		id: PropTypes.string.isRequired,
 		paramLang: PropTypes.string,
@@ -59,6 +52,17 @@ class SvgVariantWrapperElement extends React.PureComponent {
 		highlightedTourId: 0,
 		hoveredItemData: null,
 	};
+
+	componentDidMount() {
+		const elem = this.selfRef.current;
+		elem.style.left = `${Gen.getWidthForContainerInPixels(
+			Gen.getNodeFromClassName('variant-slots-scrolling-wrapper'),
+		) +
+			Gen.getLeftForContainerInPixels(
+				Gen.getNodeFromClassName('variant-slots-scrolling-wrapper'),
+			) +
+			8}px`;
+	}
 
 	onSvgClick = tourId => {
 		this.setState({
@@ -130,7 +134,7 @@ class SvgVariantWrapperElement extends React.PureComponent {
 		const nextUrl = getBookingFlowUrl({
 			productId: id,
 			lang: paramLang,
-			stage: BOOKING_FLOW_STAGE.SVG_CHECKOUT,
+			stage: BOOKING_FLOW_STAGE.CHECKOUT,
 			date: selectedDate,
 			time: selectedTime,
 			variantId,
@@ -160,9 +164,20 @@ class SvgVariantWrapperElement extends React.PureComponent {
 
 	productPageSvg = require('Static/svg/product-page.svg');
 
-	cashWings = <EmbedSvg path={this.productPageSvg} symbolID='cash-wings' />;
+	cashWings = (
+		<Image
+			src={ImageUtils.getImgixUrl({
+				url: 'https://cdn-s3.headout.com/assets/gif/money.gif',
+			})}
+			width={3}
+			height={3}
+			tailwind='mr-.75'
+		/>
+	);
 
-	seatIcon = <EmbedSvg path={this.productPageSvg} symbolID='seat-icon' />;
+	seatIcon = (<EmbedSvg path={this.productPageSvg} symbolID='seat-icon' />);
+
+	selfRef = React.createRef();
 
 	render() {
 		const {
@@ -184,51 +199,15 @@ class SvgVariantWrapperElement extends React.PureComponent {
 		if (highlightedTourId) {
 			highlightedTour = PricingUtils.getTour(pricing, highlightedTourId);
 		}
-
-		/* Can be moved to a separate component */
-		const cashbackAmount = ProductUtils.getCashbackAmount(product);
-		const cashbackText = ProductUtils.getCashbackString(product);
-		const tooltipText = user ? (
-			<div className='product-page-tooltip'>
-				<LSpan>
-					{strings.formatString(
-						strings.BBC_CASHBACK_INFO,
-						cashbackAmount || '',
-					)}
-				</LSpan>
-			</div>
-		) : (
-			<div>
-				<LSpan>
-					{strings.formatString(
-						strings.BBC_LOGIN_INFO,
-						cashbackAmount || '',
-					)}
-				</LSpan>
-				<LoginWrapper user={user} />
-			</div>
-		);
 		return (
 			<div className='new-variant-time-selection-wrapper'>
 				<div className='general-info-section'>
-					<Conditional
-						if={
-							cashbackText &&
-							showCashbackInfoSection(cookies, host)
-						}
-					>
-						<div className='horizontal-align cashback-info-section'>
-							<div className='display-flex'>
-								{this.cashWings}
-								<BreakupItemTooltip
-									text={cashbackText}
-									tooltipHTML={tooltipText}
-									position='tr'
-									triggerCondition='HOVER'
-								/>
-							</div>
-						</div>
-					</Conditional>
+					<CashbackBlock
+						product={product}
+						cookies={cookies}
+						host={host}
+						user={user}
+					/>
 					<div className='horizontal-align seats-arrangement'>
 						<div className='display-flex'>
 							{this.seatIcon}
@@ -251,7 +230,7 @@ class SvgVariantWrapperElement extends React.PureComponent {
 						onRemoveClickedTour={() => this.onSvgClick(0)}
 					/>
 					<Conditional if={seatSVG}>
-						<div className='seat-map-wrapper'>
+						<div className='seat-map-wrapper' ref={this.selfRef}>
 							<SvgMapDisplay
 								svg={seatSVG}
 								className='seat-svg'
@@ -320,10 +299,7 @@ const mapDispatchToProps = dispatch => ({
 
 const SvgVariantWrapper = withCookies(
 	withRouter(
-		connect(
-			mapStateToProps,
-			mapDispatchToProps,
-		)(SvgVariantWrapperElement),
+		connect(mapStateToProps, mapDispatchToProps)(SvgVariantWrapperElement),
 	),
 );
 export default SvgVariantWrapper;

@@ -1,4 +1,4 @@
-import { notify } from './notify';
+import { notify } from 'Components/core/common/notify';
 import { PAYMENT_METHOD, STRIPE_API_KEYS } from 'Constants/constants';
 import EnvUtils from './envUtils';
 import ProductUtils from './productUtils';
@@ -55,7 +55,7 @@ const loadStripeLibrary = onLoadListener => {
 		const script = document.createElement('script');
 		script.id = STRIPE_LIB_ID;
 		script.src = 'https://js.stripe.com/v2/';
-		script.async = true;
+		script.defer = true;
 		script.onload = onStripeLoaded;
 		document.body.appendChild(script);
 	}

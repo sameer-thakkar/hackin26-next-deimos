@@ -1,66 +1,169 @@
-@import 'common.less';
-@import 'product-footer';
-@import '../core/mobile/layout';
+@import './common.less';
+@import '../core/common/colors';
 
-.mobile-footer {
-	position: fixed;
-	bottom: 0;
+@vertical-spacing: 4rem;
+@vertical-padding: 3rem;
+
+.footer-wrapper {
 	width: 100%;
-	background-color: @white;
-	z-index: 100;
-	box-shadow: 0 -0.1em 0.2em rgba(0, 0, 0, 0.05);
-	display: flex;
-	justify-content: space-around;
-	height: @mobile-footer-height;
 
-	.tile {
-		width: 33%;
-		height: @footer-height;
-		cursor: pointer;
-		text-align: center;
+	.footer {
+		display: grid;
+		grid-template-areas: 'logo logo' 'cities about-us' 'social-media social-media' 'love love' 'copyright copyright' 'address address';
+		border-top: 1px solid @white-da;
+		margin: auto;
+		padding: @vertical-spacing 1.75em @mobile-sticky-footer-height +
+			@vertical-padding;
+		font-family: @font-family-bold;
 
-		.icon {
-			padding-top: 0.5em;
-
-			svg {
-				width: 2.2em;
-				height: 2.2em;
-				fill: #545454;
-				stroke: #545454;
-				transition: all 0.2s ease-in-out 0s;
-			}
+		.content {
+			margin-top: 0;
+			margin-bottom: 0;
 		}
 
-		.text {
-			transition: color 0.2s ease-in-out 0s;
-
+		.footer-heading {
 			span {
-				font-size: 1.2em;
+				font-size: 1.5em;
+				font-weight: 600;
 			}
 		}
 
-		&.active-tab,
-		&:hover {
-			.icon {
-				svg {
-					fill: #ec1943;
-					stroke: #ec1943;
+		.branding {
+			display: contents;
+
+			.headout-description {
+				display: none;
+				grid-area: desc;
+				padding-top: 2em;
+			}
+
+			.logo-wrapper {
+				grid-area: logo;
+				margin-bottom: @vertical-spacing;
+				display: flex;
+				justify-content: center;
+				flex-direction: column;
+
+				.main-logo-wrapper {
+					height: 1.5em;
+
+					img {
+						height: 100%;
+					}
 				}
 			}
 
-			.text {
-				color: #ec1943;
+			.powered-by-logo-image-wrapper {
+				margin-top: 1em;
+			}
+
+			.headout-address {
+				grid-area: address;
+				margin-top: @vertical-spacing;
+
+				.address-block {
+					margin-bottom: 1em;
+					font-size: 1.1em;
+				}
+
+				:last-child {
+					margin-bottom: 0;
+				}
+			}
+
+			.made-with-love {
+				grid-area: love;
+				padding-top: @vertical-padding;
+				border-top: 1px solid @white-da;
+				display: inline-flex;
+				align-items: center;
+
+				svg {
+					width: 1.5em;
+					height: 1.5em;
+					fill: @pink;
+					margin: 0 0.25em 0.25em;
+				}
+
+				span {
+					font-size: 1.3em;
+				}
+			}
+
+			.headout-copyright {
+				grid-area: copyright;
+
+				p {
+					margin-bottom: 0;
+					font-size: 1.3em;
+				}
 			}
 		}
-	}
 
-	.tab-search-icon,
-	.tab-help-icon,
-	.tab-profile {
-		.icon {
-			svg {
-				width: 2em;
+		.cities {
+			grid-area: cities;
+			margin-bottom: @vertical-spacing;
+
+			div {
+				line-height: 3.5em;
+
+				a {
+					font-size: 1.5em;
+				}
 			}
+
+			.show-more-cities {
+				span {
+					cursor: pointer;
+				}
+			}
+		}
+
+		.about-us {
+			grid-area: about-us;
+			margin-bottom: @vertical-spacing;
+
+			div {
+				line-height: 3.5em;
+
+				a {
+					font-size: 1.5em;
+				}
+			}
+		}
+
+		.contact {
+			grid-area: social-media;
+			padding-bottom: @vertical-padding;
+
+			.footer-heading {
+				display: none;
+			}
+
+			.headout-phone {
+				padding-top: 1em;
+				line-height: 2em;
+
+				span {
+					font-weight: bold;
+				}
+			}
+
+			.headout-email {
+				a {
+					color: @blue;
+				}
+			}
+		}
+
+		ul {
+			list-style-type: none;
+		}
+
+		a {
+			text-decoration: none;
+			color: @gray-dark;
+			.-transition;
 		}
 	}
 }

@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import Image from '../core/common/image';
 
 class Banner extends React.PureComponent {
@@ -19,19 +19,22 @@ class Banner extends React.PureComponent {
 			display: 'block',
 		};
 		return redirectUrl ? (
-			<Link
-				style={style}
-				className={`slider-image-wrapper ${isActive ? 'active' : ''}`}
-				to={redirectUrl}
-				rel='noreferrer noopener'
-				target='_blank'
-			>
-				<Image
-					url={imageUrl}
-					height={334}
-					render={renderImage}
-					role='presentation'
-				/>
+			<Link href={redirectUrl} prefetch={false}>
+				<a
+					className={`slider-image-wrapper ${
+						isActive ? 'active' : ''
+					}`}
+					style={style}
+					rel='noreferrer noopener'
+					target='_blank'
+				>
+					<Image
+						url={imageUrl}
+						height={334}
+						render={renderImage}
+						role='presentation'
+					/>
+				</a>
 			</Link>
 		) : (
 			<div

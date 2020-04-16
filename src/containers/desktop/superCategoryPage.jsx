@@ -1,8 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
-import { Cookies, withCookies } from 'react-cookie';
+import withCookies from 'HOC/withCookies';
 import { List, Map } from 'immutable';
 import { changeCity } from 'Actions/city';
 import { fetchCategoryFeed } from 'Thunks/feed';
@@ -19,21 +18,12 @@ import Analytics from 'Utils/analytics';
 import StateUtils from 'Utils/stateUtils';
 import CategoryUtils from 'Utils/categoryUtils';
 import ExpandedSubCategory from 'Components/desktop/expandedSubCategory';
-import asDesktopServerPage from 'Server/desktop/asDesktopServerPage';
 import Conditional from 'Components/core/common/conditional';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import PageLoader from 'Components/core/common/pageLoader';
 import Image from 'Components/core/common/image';
-import {
-	getAmpUrl,
-	getCanonicalUrl,
-	getMetaDescription,
-	getMetaTags,
-	getTitle,
-} from '../common/categoryPage';
-import { isNoIndex } from '../common/superCategoryPage';
 import AnalyticsUtils from 'Utils/analyticsUtils';
-import noSSR from 'Components/core/common/noSSR';
+import HelmetUtilities from 'Utils/helmetUtils';
 
 class SuperCategoryPageElements extends React.PureComponent {
 	static propTypes = {
@@ -48,7 +38,7 @@ class SuperCategoryPageElements extends React.PureComponent {
 		categoryId: PropTypes.string.isRequired,
 		location: PropTypes.object.isRequired,
 		params: PropTypes.object,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object,
 	};
 
 	componentDidMount() {
@@ -58,15 +48,13 @@ class SuperCategoryPageElements extends React.PureComponent {
 			superCategory,
 			fetchSuperCategory,
 			onSuperCategoryChange,
-			bestSellersProductIds,
 		} = this.props;
 		this.sendPageView();
 		if (this.shouldFetchSuperCategory()) fetchSuperCategory(categoryId);
 		else onSuperCategoryChange({ superCategory, cookies });
 		this.setLastVisitedCategory(superCategory);
 		// Analytics Desktop Events # Category Viewed
-		this.sendAnalyticsEvent(categoryId);
-		AnalyticsUtils.setTopProductIds(bestSellersProductIds);
+		this.sendAnalyticsEvent();
 	}
 
 	componentDidUpdate(prevProps) {
@@ -76,6 +64,7 @@ class SuperCategoryPageElements extends React.PureComponent {
 			superCategory,
 			fetchSuperCategory,
 			onSuperCategoryChange,
+			bestSellersProductIds,
 		} = this.props;
 		if (categoryId !== prevProps.categoryId) {
 			fetchSuperCategory(categoryId);
@@ -84,8 +73,10 @@ class SuperCategoryPageElements extends React.PureComponent {
 			fetchSuperCategory(categoryId);
 			this.updateDocumentTitle();
 			this.setLastVisitedCategory(superCategory);
-			this.sendAnalyticsEvent(categoryId);
 			onSuperCategoryChange({ superCategory, cookies });
+		}
+		if (prevProps.bestSellersProductIds !== bestSellersProductIds) {
+			this.sendAnalyticsEvent();
 		}
 	}
 
@@ -147,13 +138,20 @@ class SuperCategoryPageElements extends React.PureComponent {
 		}
 	};
 
-	sendAnalyticsEvent = categoryId => {
+	sendAnalyticsEvent = () => {
+		const { categoryId, bestSellersProductIds } = this.props;
+		const top10Products = AnalyticsUtils.getTopProductIds(
+			bestSellersProductIds,
+		);
 		// Analytics Desktop Events # Category Viewed
-		Analytics.trackEvent({
-			eventName: 'Category Viewed',
-			pageType: 'superCategory',
-			categoryId,
-		});
+		if (Array.isArray(top10Products) && top10Products.length) {
+			Analytics.trackEvent({
+				eventName: 'Category Viewed',
+				pageType: 'superCategory',
+				categoryId,
+				top10Products,
+			});
+		}
 	};
 
 	sendPageView = () => {
@@ -189,8 +187,11 @@ class SuperCategoryPageElements extends React.PureComponent {
 			citiesMap,
 			bestSellersProductIds,
 			location,
+			helmetFunctions,
 		} = this.props;
-
+		const {
+			query: { lang },
+		} = location;
 		if (!(superCategory && citiesMap)) return <PageLoader />;
 
 		const {
@@ -203,14 +204,20 @@ class SuperCategoryPageElements extends React.PureComponent {
 		} = superCategory;
 		const bestSellerUrl = `${CategoryUtils.getCategoryUrl({
 			category: superCategory,
-			withBase: true,
+			withBase: false,
 		})}?filters=1`;
 		const viewAllBestSellers = (
-			<ViewAllProducts viewAllLink={bestSellerUrl} />
+			<ViewAllProducts
+				viewAllLink={bestSellerUrl}
+				href={`${
+					lang ? '/[lang]' : ''
+				}/category/[id]/[...slug]?filters=1`}
+			/>
 		);
 
 		return (
 			<div className='broadway-page-wrapper'>
+				<HelmetUtilities {...helmetFunctions} />
 				<div className='broadway-banner-wrapper'>
 					<Image
 						className='banner-image'
@@ -275,7 +282,9 @@ class SuperCategoryPageElements extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const { location, params } = ownProps;
+	const { location } = ownProps;
+	const { query } = location;
+	const params = query;
 	const { cityCode, categoryId } = CategoryUtils.getCityAndCategoryId({
 		store: StateUtils.getMockStore(state),
 		location,
@@ -334,42 +343,9 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 });
 
-export const fetchData = ({ store, location, params, cookies }) => {
-	const cityCode = CategoryUtils.getCityCode({ store, location, params });
-	const { dispatch } = store;
-
-	return Promise.all([
-		dispatch(changePage(PAGE_TYPES.TOUR_LIST)),
-		dispatch(changeCity({ cityCode, cookies })),
-		dispatch(fetchCities()),
-	]).then(() =>
-		dispatch(
-			fetchProductList({
-				cityCode,
-				params: CategoryUtils.getApiQuery({ store, location, params }),
-				lang: params.lang,
-			}),
-		),
-	);
-};
-
-const asSuperCategoryServerPage = asDesktopServerPage({
-	getTitle,
-	getAmpUrl,
-	isNoIndex,
-	getMetaDescription,
-	getMetaTags,
-	getCanonicalUrl,
-	preRender: fetchData,
-});
-const connectSuperCategoryPage = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-);
-const SuperCategoryPage = asSuperCategoryServerPage(
-	withRouter(
-		connectSuperCategoryPage(noSSR(withCookies(SuperCategoryPageElements))),
-	),
+const connectSuperCategoryPage = connect(mapStateToProps, mapDispatchToProps);
+const SuperCategoryPage = connectSuperCategoryPage(
+	withCookies(SuperCategoryPageElements),
 );
 
 export default SuperCategoryPage;

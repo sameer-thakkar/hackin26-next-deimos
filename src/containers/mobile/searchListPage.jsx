@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import asMobileServerPage from 'Server/mobile/asMobileServerPage';
 import SearchCardGrid from 'Components/mobile/searchCardGrid';
 import SearchHeader from 'Components/mobile/searchHeader';
 import DangerousHTML from 'Components/core/common/dangerousHTML';
@@ -9,19 +8,17 @@ import PageLoader from 'Components/core/common/pageLoader';
 import { strings } from 'Constants/strings';
 import {
 	backClick,
-	fetchData,
 	filterSearchResults,
 	getTotalUnavailableResults,
 	hasAvailableSearchResults,
 	hasSearchResults,
 	haveSearchResultsLoaded,
-	isNoIndex,
 	mapDispatchToProps,
 	mapStateToProps,
 	sendAnalyticsSearchEvents,
 	sendSearchPageViewEvent,
-	trackSearch,
 } from 'Utils/searchListPage';
+import HelmetUtilities from 'Utils/helmetUtils';
 
 class SearchListPageElements extends React.Component {
 	static propTypes = {
@@ -63,10 +60,12 @@ class SearchListPageElements extends React.Component {
 			isFetchingWorldWideResults,
 			cityBasedSearchResults,
 			worldWideSearchResults,
+			cityCode,
 		} = this.props;
 		if (
 			prevProps.isFetchingCityBasedResults &&
-			!isFetchingCityBasedResults
+			!isFetchingCityBasedResults &&
+			!hasSearchResults(worldWideSearchResults)
 		) {
 			onAddWorldWideProduct({ query });
 		}
@@ -76,9 +75,9 @@ class SearchListPageElements extends React.Component {
 				worldWideSearchResults,
 				isFetchingCityBasedResults,
 				isFetchingWorldWideResults,
+				cityCode,
 			})
 		) {
-			trackSearch(query, cityBasedSearchResults);
 			sendAnalyticsSearchEvents(
 				query,
 				cityBasedSearchResults,
@@ -173,10 +172,13 @@ class SearchListPageElements extends React.Component {
 			worldWideSearchResults,
 			isFetchingCityBasedResults,
 			isFetchingWorldWideResults,
+			cityCode,
+			helmetFunctions,
 		} = this.props;
 		if (!query) {
 			return (
 				<div className='search-page-wrapper'>
+					<HelmetUtilities {...helmetFunctions} />
 					<SearchHeader searched={query} backClick={backClick} />
 					<div className='no-results-found'>
 						<div className='products-search-results'>
@@ -194,14 +196,16 @@ class SearchListPageElements extends React.Component {
 				worldWideSearchResults,
 				isFetchingCityBasedResults,
 				isFetchingWorldWideResults,
+				cityCode,
 			})
 		) {
 			return <PageLoader />;
 		}
 		return (
 			<div className='search-page-wrapper'>
+				<HelmetUtilities {...helmetFunctions} />
 				<SearchHeader searched={query} backClick={backClick} />
-				{hasSearchResults(cityBasedSearchResults)
+				{hasSearchResults(cityBasedSearchResults) && cityCode
 					? this.getProductAndCollectionSection(
 							cityBasedSearchResults,
 							true,
@@ -219,18 +223,8 @@ class SearchListPageElements extends React.Component {
 	}
 }
 
-const asSearchServerPage = asMobileServerPage({
-	isNoIndex,
-	preRender: fetchData,
-});
+const connectSearchListPage = connect(mapStateToProps, mapDispatchToProps);
 
-const connectSearchListPage = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-);
-
-const SearchListPage = asSearchServerPage(
-	connectSearchListPage(SearchListPageElements),
-);
+const SearchListPage = connectSearchListPage(SearchListPageElements);
 
 export default SearchListPage;

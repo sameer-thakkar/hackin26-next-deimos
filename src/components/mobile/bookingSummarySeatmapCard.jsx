@@ -29,7 +29,6 @@ import {
 	getProductCashbackAmount,
 	getWalletCreditsUsedForBooking,
 } from 'Utils/breakupUtils';
-import { showCashbackInfoSection } from 'Utils/bookingFlowUtils';
 import { fetchSeatmapBreakup } from 'Thunks/breakup';
 import PromoCode from './promoCode';
 /* Components */
@@ -40,6 +39,7 @@ import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import LoginWrapper from 'Components/common/loginWrapper';
 import Conditional from 'Components/core/common/conditional';
 import { setPromoCode } from 'Actions/booking';
+import { showCashbackInfoSection } from 'Utils/hostUtils';
 
 if (!EnvUtils.isServer()) {
 	require('Less/mobile/booking-summary-card.less');
@@ -356,21 +356,38 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 						/>
 					</Conditional>
 
-					{billableCurrency.get('code') !== currency.get('code') ? (
+					<Conditional
+						if={
+							billableCurrency.get('code') !==
+							currency.get('code')
+						}
+					>
 						<BreakupItemTooltip
-							text={`${
-								strings.CP_BILLABLE_CURRENCY
-							} ${billableCurrency.get('code')}`}
+							text={
+								billableCurrency
+									? strings.formatString(
+											strings.CP_BILLABLE.CURRENCY,
+											billableCurrency.get('code'),
+									  )
+									: null
+							}
 							tooltipHTML={
 								<LP>
-									{strings.CP_BILLABLE_DESCRIPTION.line1}
-									<b>{billableCurrency.get('code')}</b>.
-									{strings.CP_BILLABLE_DESCRIPTION.line2}
-									{strings.CP_BILLABLE_DESCRIPTION.line3}
+									{billableCurrency
+										? strings.formatString(
+												strings.CP_BILLABLE.DESCRIPTION,
+												<b>{currency.get('code')}</b>,
+												<b>
+													{billableCurrency.get(
+														'code',
+													)}
+												</b>,
+										  )
+										: null}
 								</LP>
 							}
 						/>
-					) : null}
+					</Conditional>
 
 					<Conditional
 						if={!(extraChargesList && extraChargesList.size > 0)}
@@ -416,7 +433,7 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 										symbolID='saved-money'
 										className='saved-money'
 									/>
-									<span>You saved&nbsp;</span>{' '}
+									<LSpan>{strings.YOU_SAVED}&nbsp;</LSpan>{' '}
 									<span className='bold'>
 										{priceSavedAsString}
 									</span>

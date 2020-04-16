@@ -26,6 +26,7 @@ class Product extends Record({
 	allTags: List<string>(['']),
 	callToAction: null,
 	cancellation: '',
+	cancellationPolicy: null,
 	canonicalUrl: null,
 	categoriesFromRoot: List<string>([]),
 	city: null,
@@ -70,57 +71,62 @@ class Product extends Record({
 	tourType: null,
 	url: null,
 	venueId: null,
+	vendorSanitaryInfo: null,
+	vendorSanitaryImages: null,
 }) {
 	public id: number;
-	public venueId: number;
+	public venueId?: number;
 	public name: string;
-	public neighbourhood: string;
+	public neighbourhood?: string;
 	public url: string;
 	public city: ProductCity;
 	public imageUploads: List<Image>;
 	public displaySeatsLeftDisabled: boolean;
 	public displayTags: List<string>;
 	public allTags: List<string>;
-	public promotionLabel: string;
+	public promotionLabel?: string;
 	public metaTitle: string;
 	public metaDescription: string;
 	public summary: string;
 	public shortSummary: string;
 	public highlights: string;
-	public faq: string;
-	public cancellation: string;
-	public adhoc: string;
-	public ticketDeliveryInfo: string;
-	public confirmedTicketInfo: string;
-	public inclusions: string;
-	public exclusions: string;
-	public additionalInfo: string;
-	public hasFreeCancellation: boolean;
+	public faq?: string;
+	public cancellation?: string;
+	public adhoc?: string;
+	public ticketDeliveryInfo?: string;
+	public confirmedTicketInfo?: string;
+	public inclusions?: string;
+	public exclusions?: string;
+	public additionalInfo?: string;
+	public hasFreeCancellation?: boolean;
 	public hasMobileTicket: boolean;
 	public hasHotelPickup: boolean;
 	public hasInstantConfirmation: boolean;
 	public hasSkipTheLine: boolean;
 	public flexiDate: boolean;
-	public minDuration: number;
-	public maxDuration: number;
-	public startLocation: Location;
-	public endLocation: Location;
-	public tourType: string;
+	public minDuration?: number;
+	public maxDuration?: number;
+	public startLocation?: Location;
+	public cancellationPolicy: object;
+	public endLocation?: Location;
+	public tourType?: string;
 	public descriptors: List<Descriptor>;
 	public collection: Collection;
-	public categoriesFromRoot: any;
+	public categoriesFromRoot: List<Category>;
 	public reviewsDetails: ReviewsDetails;
-	public listingPrice: ListingPrice;
+	public listingPrice?: ListingPrice;
 	public currency: Currency;
 	public listingPricesInAllCurrencies: List<ListingPrice>;
-	public callToAction: string;
+	public callToAction?: string;
 	public noIndex: boolean;
-	public canonicalUrl: string;
+	public canonicalUrl?: string;
 	public language: string;
 	public supportedLanguages: List<string>;
-	public averageRating: number;
-	public reviewCount: number;
-	public topReviews: List<Review>;
+	public averageRating?: number;
+	public reviewCount?: number;
+	public topReviews?: List<Review>;
+	public vendorSanitaryInfo?: string;
+	public vendorSanitaryImages?: List<string>;
 
 	constructor(props) {
 		super(props);

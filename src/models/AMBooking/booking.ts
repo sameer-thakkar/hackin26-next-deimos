@@ -11,7 +11,7 @@ class Booking extends Record(
 		listBookingUserFields: null,
 		paymentDetails: new PaymentDetails(),
 		paymentGatewayCode: PAYMENT_GATEWAYS.STRIPE,
-		usingHeadoutWalletPay: null
+		usingHeadoutWalletPay: Boolean,
 	},
 	'Booking',
 ) {

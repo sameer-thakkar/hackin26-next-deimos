@@ -11,14 +11,16 @@
 @instagram-color: #517fa4;
 @pinterest-color: #cb2027;
 
-.footer-fullWidth {
+.footer-wrapper {
 	width: 100%;
+
 	.footer {
 		display: flex;
 		width: @desktop-general-width;
 		margin: auto;
 		padding: 1em;
 		padding-top: 5.6em;
+
 		.content {
 			margin-top: 0;
 			margin-bottom: 0;
@@ -34,7 +36,7 @@
 			}
 		}
 
-		.footer-left {
+		.branding {
 			width: 30%;
 
 			.headout-description {
@@ -60,6 +62,14 @@
 				margin-top: 1em;
 			}
 
+			.headout-address {
+				margin-top: 12px;
+
+				.address-block {
+					margin-bottom: 6px;
+				}
+			}
+
 			.made-with-love {
 				font-size: @font-size-s1;
 				color: @blue-dark;
@@ -83,9 +93,11 @@
 			div {
 				line-height: 3em;
 			}
+
 			.show-more-cities {
 				span {
 					cursor: pointer;
+
 					&:hover {
 						color: @core-red;
 					}
@@ -102,7 +114,7 @@
 			}
 		}
 
-		.footer-right {
+		.contact {
 			width: 30%;
 			padding-left: 2em;
 
@@ -118,118 +130,6 @@
 			.headout-email {
 				a {
 					color: @blue;
-				}
-			}
-
-			.footer-table {
-				display: table;
-				color: white;
-				width: 100%;
-
-				.footer-table-column {
-					display: table-cell;
-					width: 33%;
-
-					.footer-tc-content {
-						display: block;
-					}
-
-					&:first-child {
-						width: 42%;
-					}
-
-					&.get-updates {
-						.get-updates-form-container {
-							position: relative;
-							margin-top: @padding;
-
-							form#frmFooterGetUpdates {
-								position: relative;
-								top: 0;
-								left: 0;
-								z-index: 1;
-
-								input {
-									float: left;
-									width: 230px;
-									height: 40px !important;
-									font-size: 1.8em !important;
-									.-border-radius(~'5px 0 0 5px');
-								}
-
-								button {
-									float: left;
-									width: 40px;
-									background-color: @blue;
-									text-align: center;
-									padding: 0;
-									line-height: 40px;
-									height: 40px !important;
-									font-size: 1.6em !important;
-									.-border-radius(~'0 5px 5px 0');
-
-									svg {
-										fill: @gray-dark;
-										width: 22px;
-										height: 22px;
-									}
-
-									&:hover {
-										background-color: @blue-dark;
-									}
-								}
-							}
-
-							.signup-thankyou {
-								position: absolute;
-								top: 0;
-								left: 0;
-								.-opacity(0);
-								z-index: 0;
-
-								.thankyou-text {
-									float: left;
-									font-size: 1.8em;
-								}
-
-								svg {
-									float: left;
-									width: 40px;
-									height: 40px;
-									margin-top: 1px;
-									margin-left: 6px;
-								}
-							}
-						}
-					}
-
-					&.hang-out-with-us {
-						a.footer-tc-content {
-							display: inline-block;
-							margin-right: 1em;
-
-							svg {
-								width: 32px;
-								height: 32px;
-
-								&.twitter-logo {
-									fill: @twitter-color;
-								}
-
-								&.facebook-logo {
-									fill: @facebook-color;
-								}
-
-								&.pinterest-logo {
-									fill: @pinterest-color;
-								}
-
-								&.instagram-logo {
-									fill: @instagram-color;
-								}
-							}
-						}
-					}
 				}
 			}
 		}

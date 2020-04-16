@@ -1,9 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import { changePage } from 'Actions/page';
-import asDesktopServerPage from 'Server/desktop/asDesktopServerPage';
 import { PAGE_TYPES } from 'Constants/constants';
 import { createWishlist, fetchUserWishlists } from 'Thunks/wishlist';
 import { fetchCities } from 'Thunks/city';
@@ -68,18 +67,19 @@ class WishlistPageElements extends React.Component {
 		}
 
 		return (
-			<div className='wishlist-grid'>
-				{renderProductIds.map((id, i) => {
-					const props = { id: Number(id), showCityName: true };
-					return (
-						<div key={i} className='wishlist-grid-product-item'>
+			<div className='wishlist-list-wrapper'>
+				<div className='wishlist-grid-wrapper'>
+					{renderProductIds.map((id, i) => {
+						const props = { id: Number(id), showCityName: true };
+						return (
 							<ProductCard
+								key={i}
 								{...props}
-								className='product-card-v2'
+								className='product-card-v2 wishlist-card'
 							/>
-						</div>
-					);
-				})}
+						);
+					})}
+				</div>
 			</div>
 		);
 	}
@@ -94,10 +94,15 @@ class WishlistPageElements extends React.Component {
 				<SectionHeader title={wishlist.get('title')} />
 				{this.renderProductCards()}
 				<div className='cta-container'>
-					<Link to='/'>
-						<Button styleClassName='empty-explore' primary={false}>
-							EXPLORE MORE
-						</Button>
+					<Link href='/'>
+						<a>
+							<Button
+								styleClassName='empty-explore'
+								primary={false}
+							>
+								EXPLORE MORE
+							</Button>
+						</a>
 					</Link>
 				</div>
 				<WishlistModal />
@@ -134,33 +139,8 @@ const mapDispatchToProps = dispatch => ({
 	},
 });
 
-const getTitle = () => 'My Wishlists';
-const getCanonicalUrl = ({ params }) =>
-	`/wishlists/${params.userId}/${params.wishlistId}`;
-const isNoIndex = () => true;
-
-const fetchData = ({ store, params }) => {
-	const dispatch = store.dispatch;
-	const { userId } = params;
-	return Promise.all([
-		dispatch(changePage(PAGE_TYPES.WISHLIST)),
-		dispatch(fetchCities()),
-		dispatch(fetchUserWishlists(userId)),
-	]);
-};
-
-const asWishlistServerPage = asDesktopServerPage({
-	isNoIndex,
-	getTitle,
-	getCanonicalUrl,
-	preRender: fetchData,
-});
-const connectWishlistPage = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-);
-const createWishlistPage = comp =>
-	asWishlistServerPage(connectWishlistPage(comp));
+const connectWishlistPage = connect(mapStateToProps, mapDispatchToProps);
+const createWishlistPage = comp => connectWishlistPage(comp);
 const WishlistPage = createWishlistPage(WishlistPageElements);
 
 export default WishlistPage;

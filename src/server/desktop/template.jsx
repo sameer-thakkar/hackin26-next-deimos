@@ -1,17 +1,20 @@
-import { DEVICE_TYPE } from 'Constants/constants';
+import { APP_DEEP_LINKS, DEVICE_TYPE } from 'Constants/constants';
 import StringUtils from 'Utils/stringUtils';
-import UrlUtils from 'Utils/urlUtils';
+import { replaceTestingEnvURLwithProductionURL } from 'Utils/urlUtils';
 import KeyUtils from 'Utils/keyUtils';
+import { checkNoIndex } from 'Utils/hostUtils';
 import { getFaviconUrl } from 'Constants/logo';
 import {
 	initializeAmplitude,
 	initializeGTM,
 	initializeNoScriptGTM,
 } from 'Server/initializeTrackingScripts';
+import fontStyle from '../../client/fontsStyle';
 
 const assetsLoc = require('../../../build/config/assets.json');
+const commonBundleLoc = require('../../../build/config/commonChunkAssets.json');
+const { isDev } = require('../../../config/util');
 
-/* eslint-disable max-len */
 class Template {
 	static renderCriticalPage = ({ host, isBot, isWhitelabelHost, styles }) => {
 		const externalGTMKey = KeyUtils.getExternalGTMKey(host);
@@ -19,61 +22,78 @@ class Template {
 				<html>
 					<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# product: http://ogp.me/ns/product#">
 						<meta charset='UTF-8' />
-						<!-- Anti-flicker snippet (recommended)  -->
-						<style>.async-hide { opacity: 0 !important} </style>
-						<script>(function(a,s,y,n,c,h,i,d,e){s.className+=' '+y;h.start=1*new Date;
-						h.end=i=function(){s.className=s.className.replace(RegExp(' ?'+y),'')};
-						(a[n]=a[n]||[]).hide=h;setTimeout(function(){i();h.end=null},c);h.timeout=c;
-						})(window,document.documentElement,'async-hide','dataLayer',2000,
-						{'${KeyUtils.getGTMKey(DEVICE_TYPE.DESKTOP)}':true});</script>
-						${isBot ? '' : `<script async src='${assetsLoc.Runtime.js}'></script>`}
-						${isBot ? '' : `<script async src='${assetsLoc.React.js}'></script>`}
-						${isBot ? '' : `<script async src='${assetsLoc.Vendor.js}'></script>`}
-						${isBot ? '' : `<script async src='${assetsLoc.Immutable.js}'></script>`}
-						${isBot ? '' : `<script async src='${assetsLoc.Moment.js}'></script>`}
-						${isBot ? '' : `<script async src='${assetsLoc.Core.js}'></script>`}
+						
+						<!-- ViewAction Tags -->
+						<link rel="alternate" href="${APP_DEEP_LINKS.ANDROID}" />
+						<link rel="alternate" href="${APP_DEEP_LINKS.IOS}" />		
 
-						<script src='https://apis.google.com/js/platform.js' async defer></script>
+						${isBot ? '' : `<script async src='${assetsLoc.Runtime.js}'></script>`}
+						${
+							!isBot && !isDev()
+								? `<script async src='${commonBundleLoc.CommonBundle.js}'></script>`
+								: ''
+						}
+
+						${isDev() ? `<script async src='${assetsLoc.React.js}'></script>` : ''}
+						${isDev() ? `<script async src='${assetsLoc.Vendor.js}'></script>` : ''}
+						${isDev() ? `<script async src='${assetsLoc.Immutable.js}'></script>` : ''}
+						${isDev() ? `<script async src='${assetsLoc.Moment.js}'></script>` : ''}
+						${isDev() ? `<script async src='${assetsLoc.Core.js}'></script>` : ''}
+						
+						${isBot ? '' : `<script defer src='${assetsLoc.Desktop.js}'></script>`}
+
 						${initializeGTM(KeyUtils.getGTMKey(DEVICE_TYPE.DESKTOP))}
 						${externalGTMKey ? initializeGTM(externalGTMKey) : ''}
 						${initializeAmplitude(KeyUtils.getAmplitudeKey())}
-						<link rel="stylesheet" type="text/css" href='${assetsLoc.DesktopStyle.css}'>
+					
 						<link rel="preconnect dns-prefetch" href="//cdn-imgix.headout.com">
 						<link rel="preconnect dns-prefetch" href="//assets-web.headout.com">
 						<link rel="preconnect dns-prefetch" href="//cdn-s3.headout.com">
+						<link rel="preconnect dns-prefetch" href="//api.headout.com">
+
+						<link rel="preload" as="font" href="https://cdn-s3.headout.com/assets/fonts/avenir-roman.woff2" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" as="font" href="https://cdn-s3.headout.com/assets/fonts/avenir-black.woff2" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" as="font" href="https://cdn-s3.headout.com/assets/fonts/Graphik-Regular-Web.woff2" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" as="font" href="https://cdn-s3.headout.com/assets/fonts/Graphik-Medium-Web.woff2" type="font/woff2" crossorigin="anonymous">
+		<link rel="preload" as="font" href="https://cdn-s3.headout.com/assets/fonts/Graphik-Semibold-Web.woff" type="font/woff" crossorigin="anonymous">
+
+		<link rel="preload stylesheet" type="text/css" href='${
+			assetsLoc.DesktopStyle.css
+		}' as="style">
+
 						${
 							isWhitelabelHost && getFaviconUrl({ host })
 								? `<link rel="apple-touch-icon" type="image/png" href='${getFaviconUrl(
 										{ host, size: 180 },
 								  )}' sizes="180x180">`
-								: '<link rel="apple-touch-icon" sizes="180x180" href="/static/favicons/apple-touch-icon.png">'
+								: '<link rel="apple-touch-icon" sizes="180x180" href="/Static/favicons/apple-touch-icon.png">'
 						}
 						${
 							isWhitelabelHost && getFaviconUrl({ host })
 								? `<link rel="icon" type="image/png" href='${getFaviconUrl(
 										{ host, size: 32 },
 								  )}' sizes="32x32">`
-								: '<link rel="icon" type="image/png" href="/static/favicons/favicon-32x32.png" sizes="32x32">'
+								: '<link rel="icon" type="image/png" href="/Static/favicons/favicon-32x32.png" sizes="32x32">'
 						}
 						${
 							isWhitelabelHost && getFaviconUrl({ host })
 								? `<link rel="icon" type="image/png" href='${getFaviconUrl(
 										{ host, size: 16 },
 								  )}' sizes="16x16">`
-								: '<link rel="icon" type="image/png" href="/static/favicons/favicon-16x16.png" sizes="16x16">'
+								: '<link rel="icon" type="image/png" href="/Static/favicons/favicon-16x16.png" sizes="16x16">'
 						}
 						${
 							isWhitelabelHost && getFaviconUrl({ host })
 								? `<link rel="shortcut icon" href='${getFaviconUrl(
 										{ host, size: 16 },
 								  )}'>`
-								: '<link rel="shortcut icon" href="/static/favicons/favicon.ico">'
+								: '<link rel="shortcut icon" href="/Static/favicons/favicon.ico">'
 						}
 						${isWhitelabelHost ? '' : '<link rel="manifest" href="/manifest.json">'}
 						${
 							isWhitelabelHost
 								? ''
-								: '<link rel="mask-icon" href="/static/favicons/safari-pinned-tab.svg" color="#5bbad5">'
+								: '<link rel="mask-icon" href="/Static/favicons/safari-pinned-tab.svg" color="#5bbad5">'
 						}
 						${
 							isWhitelabelHost
@@ -106,10 +126,13 @@ class Template {
 								? ''
 								: `<meta property="fb:pages" content=${KeyUtils.getFBPageId()} />`
 						}
+						${fontStyle}
 						<meta name="google-signin-client_id" content=${KeyUtils.getGoogleAppClientId()}>
 						<meta name="theme-color" content="#ffffff">
 						<link rel="search" href="/opensearch.xml" type="application/opensearchdescription+xml" title="headout.com" />
 						${styles}
+
+						
 		`.replace(/[\s]+/g, ' ');
 	};
 
@@ -129,10 +152,10 @@ class Template {
 		return `<title translate="no">${title || 'Headout'}</title>
 				${
 					canonicalUrl
-						? `<link rel='canonical' href="${UrlUtils.replaceTestingEnvURLwithProductionURL(
+						? `<link rel='canonical' href="${replaceTestingEnvURLwithProductionURL(
 								canonicalUrl,
 						  )}" />`
-						: `<link rel='canonical' href="${UrlUtils.replaceTestingEnvURLwithProductionURL(
+						: `<link rel='canonical' href="${replaceTestingEnvURLwithProductionURL(
 								currentUrl,
 						  )}" />`
 				}
@@ -143,11 +166,13 @@ class Template {
 						? `<meta name='description' content="${metaDescription}" />`
 						: ''
 				}
-				${
-					isNoIndex
-						? '<meta name="robots" content="noindex" />'
-						: '<meta name="robots" content="index, follow" />'
-				}
+				
+				<meta name="robots" content="${
+					checkNoIndex({ host, isNoIndex })
+						? 'noindex'
+						: 'index, follow'
+				}" />
+
 			</head>
 			<body>
 				${initializeNoScriptGTM(KeyUtils.getGTMKey(DEVICE_TYPE.DESKTOP))}
@@ -168,8 +193,10 @@ class Template {
 				<script defer>window.__RELEASE_VERSION__ = '${
 					process.env.RELEASE_VERSION
 				}';</script>
-				${isBot ? '' : `<script async defer src='${assetsLoc.Desktop.js}'></script>`}
+
+
 			</body>
+			
 		</html>
 		`.replace(/[\s]+/g, ' ');
 }

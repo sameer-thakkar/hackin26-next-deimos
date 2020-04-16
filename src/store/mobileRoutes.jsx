@@ -2,6 +2,7 @@ import React from 'react';
 import { IndexRoute, Route, Router } from 'react-router';
 import LogUtils from 'Utils/logUtils';
 import 'Utils/nodeFillers';
+import { PROFILE_PAGE_TAB } from 'Constants/constants';
 
 // NOTE: require is specific to webpack. Since we are using the same code through node, below polyfill is needed
 if (typeof require.ensure !== 'function') {
@@ -24,9 +25,9 @@ const loadRoute = cb => module => cb(null, module.default);
 
 const paths = [
 	<IndexRoute
-		key='citiesPage'
+		key='citiesFeedPage'
 		getComponent={(location, cb) => {
-			import('Containers/mobile/citiesPage.jsx')
+			import('Containers/mobile/homePage.jsx')
 				.then(loadRoute(cb))
 				.catch(errorLoading);
 		}}
@@ -120,8 +121,17 @@ const paths = [
 		}}
 	/>,
 	<Route
+		key='privacyPolicyPage'
+		path='privacy-policy'
+		getComponent={(location, cb) => {
+			import('Containers/common/privacyPolicyPage.jsx')
+				.then(loadRoute(cb))
+				.catch(errorLoading);
+		}}
+	/>,
+	<Route
 		key='bookingsPage'
-		path='profile/bookings'
+		path={`profile/${PROFILE_PAGE_TAB.BOOKING}`}
 		getComponent={(location, cb) => {
 			import('Containers/mobile/bookingsPage.jsx')
 				.then(loadRoute(cb))
@@ -129,10 +139,10 @@ const paths = [
 		}}
 	/>,
 	<Route
-		key='privacyPolicyPage'
-		path='privacy-policy'
+		key='creditsSection'
+		path={`profile/${PROFILE_PAGE_TAB.CREDITS}`}
 		getComponent={(location, cb) => {
-			import('Containers/common/privacyPolicyPage.jsx')
+			import('Components/common/creditsSection.jsx')
 				.then(loadRoute(cb))
 				.catch(errorLoading);
 		}}
@@ -234,7 +244,17 @@ const paths = [
 					.then(loadRoute(cb))
 					.catch(errorLoading);
 			}}
-		/>
+		>
+			<Route
+				key='svgPaxScreen'
+				path='pax'
+				getComponent={(location, cb) => {
+					import('Containers/mobile/svgSelectPaxScreen.jsx')
+						.then(loadRoute(cb))
+						.catch(errorLoading);
+				}}
+			/>
+		</Route>
 		<Route
 			key='checkoutScreen-checkout'
 			path='checkout'
@@ -258,24 +278,6 @@ const paths = [
 			path='svg-checkout'
 			getComponent={(location, cb) => {
 				import('Containers/mobile/checkoutScreen.jsx')
-					.then(loadRoute(cb))
-					.catch(errorLoading);
-			}}
-		/>
-		<Route
-			key='oldCheckoutScreen'
-			path='checkout-old'
-			getComponent={(location, cb) => {
-				import('Containers/mobile/oldCheckoutScreen.jsx')
-					.then(loadRoute(cb))
-					.catch(errorLoading);
-			}}
-		/>
-		<Route
-			key='oldPaymentScreen'
-			path='payment'
-			getComponent={(location, cb) => {
-				import('Containers/mobile/oldPaymentScreen.jsx')
 					.then(loadRoute(cb))
 					.catch(errorLoading);
 			}}
@@ -349,6 +351,15 @@ const paths = [
 		path='help'
 		getComponent={(location, cb) => {
 			import('Containers/mobile/helpPage.jsx').then(loadRoute(cb));
+		}}
+	/>,
+	<Route
+		key='attractionTrackerPage'
+		path='help/attractions-tracker'
+		getComponent={(location, cb) => {
+			import('Components/common/attractionTrackerPage.jsx').then(
+				loadRoute(cb),
+			);
 		}}
 	/>,
 ];

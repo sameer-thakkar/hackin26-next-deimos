@@ -50,8 +50,12 @@ class TimeListItem extends React.PureComponent {
 								path={this.bookingPageSvg}
 								symbolID='bolt-icon'
 							/>
-							Only {remaining}{' '}
-							{remaining === 1 ? 'seat' : 'seats'} left
+							{remaining === 1
+								? strings.VPVI_TICKET_LEFT
+								: strings.formatString(
+										strings.VPVI_TICKETS_LEFT,
+										remaining,
+								  )}
 						</span>
 					</div>
 				);

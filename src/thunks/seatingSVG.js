@@ -2,10 +2,11 @@ import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import { DATA_SOURCE_TYPE, STORE_ENTITY_TYPE } from 'Constants/constants';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
-import { notify } from 'Utils/notify';
+import { notify } from 'Components/core/common/notify';
 import LocalStorage from 'Utils/localStoreUtils';
 import SvgUtils from 'Utils/svgUtils';
 import { receiveSeatingSVG, requestSeatingSVG } from 'Actions/booking';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchSeatingSVG = ({ id, svgUrl }) => dispatch => {
 	dispatch(requestSeatingSVG(id));
@@ -28,14 +29,12 @@ export const fetchSeatingSVG = ({ id, svgUrl }) => dispatch => {
 		dispatch(incrementAPICount());
 	}
 
+	const url = svgUrl.replace(
+		'//s3.amazonaws.com/tourlandish/',
+		'//cdn-s3.headout.com/',
+	);
 	// NOTE: need to send request in this mode to allow s3 cors request
-	return fetch(
-		svgUrl.replace(
-			'//s3.amazonaws.com/tourlandish/',
-			'//cdn-s3.headout.com/',
-		),
-		{ credentials: 'same-origin' },
-	)
+	return fetch(url, { credentials: 'same-origin' })
 		.then(response => response.text())
 		.then(text => {
 			LocalStorage.write(`${STORE_ENTITY_TYPE.SEAT_SVG}${id}`, text);
@@ -47,6 +46,7 @@ export const fetchSeatingSVG = ({ id, svgUrl }) => dispatch => {
 			);
 		})
 		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			if (!storeResponseAvailable) {
 				dispatch(decrementAPICount());

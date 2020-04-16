@@ -1,12 +1,12 @@
 import React from 'react';
-import { withCookies } from 'react-cookie';
+import { withRouter } from 'next/router';
+import withCookies from 'HOC/withCookies';
 import CollectionsPageBase, {
 	connectCollectionsPage,
-	serverFunctions,
 } from '../common/collectionsPage';
 import Heading from 'Components/common/heading';
 import CategoryCardList from 'Components/mobile/categoryCardList';
-import asMobileServerPage from 'Server/mobile/asMobileServerPage';
+import HelmetUtilities from 'Utils/helmetUtils';
 
 class CollectionsPageElements extends CollectionsPageBase {
 	updateDocumentTitle = () => {
@@ -15,17 +15,29 @@ class CollectionsPageElements extends CollectionsPageBase {
 			: document.title;
 	};
 	render() {
+		const {
+			router: {
+				query: { lang },
+			},
+			helmetFunctions,
+			cityDisplayName,
+			categoryMap,
+			superCategoryIds,
+		} = this.props;
 		return (
 			<div className='category-page-wrapper'>
+				<HelmetUtilities {...helmetFunctions} />
 				<div className='feed-container'>
 					<Heading
 						headingDesc='Discover experiences based on these themes'
 						className='feed-elements-heading'
 					>
-						<h2>{`Top Collections in ${this.props.cityDisplayName}`}</h2>
+						<h2>{`Top Collections in ${cityDisplayName}`}</h2>
 					</Heading>
 					<CategoryCardList
-						categoryIds={this.props.superCategoryIds}
+						paramLang={lang}
+						categoryMap={categoryMap}
+						categoryIds={superCategoryIds}
 						showAll={true}
 					/>
 				</div>
@@ -34,9 +46,8 @@ class CollectionsPageElements extends CollectionsPageBase {
 	}
 }
 
-const asMobileCollectionsPage = asMobileServerPage(serverFunctions);
 const makeMobileCollectionsPage = comp =>
-	asMobileCollectionsPage(connectCollectionsPage(comp));
+	withRouter(connectCollectionsPage(comp));
 
 const CollectionsPage = makeMobileCollectionsPage(CollectionsPageElements);
 

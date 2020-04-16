@@ -23,6 +23,7 @@ class NotFound extends React.PureComponent {
 		}
 	}
 	render() {
+		const { location, query } = this.props;
 		return (
 			<div id='not-found-page'>
 				<div id='main-fold-wrapper'>
@@ -47,19 +48,13 @@ class NotFound extends React.PureComponent {
 						currentPage={PAGE_TYPES.NOT_FOUND}
 						onFocusCallback={this.handleSearchFocus}
 						searchLocation={SEARCH_LOCATION.MID}
+						location={location}
+						query={query}
 					/>
 				</div>
 			</div>
 		);
 	}
 }
-
-const prePush = ({ location }) =>
-	Promise.reject(notFound(`Route not found: ${location.pathname}`));
-
-const preRender = ({ store }) => store.dispatch(fetchCities());
-
-NotFound.prePush = prePush;
-NotFound.preRender = preRender;
 
 export default NotFound;

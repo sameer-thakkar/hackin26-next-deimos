@@ -1,21 +1,19 @@
 import React from 'react';
+import Router from 'next/router';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { browserHistory } from 'react-router';
 import { List } from 'immutable';
-import EnvUtils from 'Utils/envUtils';
-import UrlUtils from 'Utils/urlUtils';
 import Analytics from 'Utils/analytics';
 import StateUtils from 'Utils/stateUtils';
-import { PAGE_TYPES } from 'Constants/constants';
-import asMobileServerPage from 'Server/mobile/asMobileServerPage';
+import { PAGE_TYPES, PROFILE_PAGE_TAB } from 'Constants/constants';
 import { changePage } from 'Actions/page';
-import { fetchOrderStatus } from 'Thunks/orderStatus';
 import OrderCard from 'Components/mobile/orderCard';
 import EmbedSVG from 'Components/core/common/embedSVG';
 import NoBookingsFound from 'Components/common/noBookingsFound';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
+import BookingPageSvg from 'Static/svg/mobile/booking-page.svg';
+import { fetchOrderStatus } from 'Thunks/order';
 
 const CARD_TYPES = {
 	UPCOMING: 'UPCOMING',
@@ -34,29 +32,49 @@ class BookingsPageElements extends React.Component {
 	};
 
 	componentDidMount() {
-		if (!EnvUtils.isServer()) this.props.onMountDispatch();
+		this.props.onMountDispatch();
 		Analytics.sendPageView({
 			pageType: Analytics.PageTypes.ORDER_STATUS_PAGE,
 		});
 	}
 
 	onBackClick = () => {
-		const { prevPage } = this.props;
+		const {
+			prevPage,
+			params: { lang },
+		} = this.props;
 		if (prevPage) {
-			browserHistory.goBack();
+			Router.back();
 		} else {
-			browserHistory.push('/profile');
+			Router.replace(
+				`${lang ? '/[lang]' : ''}/profile`,
+				`${lang ? `/${lang}` : ''}/profile`,
+			);
 		}
 	};
 
 	onClickOpenCard = orderId => {
-		browserHistory.replace(
-			`/profile/bookings?tab=${this.getActiveTab()}&orderId=${orderId}`,
+		const { lang } = this.props.params;
+		Router.replace(
+			`${
+				lang ? '/[lang]' : ''
+			}/profile/[profileTypePage]?tab=${this.getActiveTab()}&orderId=${orderId}`,
+			`${lang ? `/${lang}` : ''}/profile/${
+				PROFILE_PAGE_TAB.BOOKING
+			}?tab=${this.getActiveTab()}&orderId=${orderId}`,
 		);
 	};
 
 	onClickCloseCard = () => {
-		browserHistory.replace(`/profile/bookings?tab=${this.getActiveTab()}`);
+		const { lang } = this.props.params;
+		Router.replace(
+			`${
+				lang ? '/[lang]' : ''
+			}/profile/[profileTypePage]?tab=${this.getActiveTab()}`,
+			`${lang ? `/${lang}` : ''}/profile/${
+				PROFILE_PAGE_TAB.BOOKING
+			}?tab=${this.getActiveTab()}`,
+		);
 	};
 
 	getTotalOrders = () => {
@@ -95,7 +113,7 @@ class BookingsPageElements extends React.Component {
 	};
 
 	getSymbolFromBookingPageSvg = svgId => (
-		<EmbedSVG path={this.bookingPageSvg} symbolID={svgId} />
+		<EmbedSVG path={BookingPageSvg} symbolID={svgId} />
 	);
 
 	getBookingsListHTML = () => {
@@ -133,18 +151,32 @@ class BookingsPageElements extends React.Component {
 	getOpenCard = () => this.props.location.query.orderId || -1;
 
 	upcomingTabClicked = () => {
-		browserHistory.replace(`/profile/bookings?tab=${CARD_TYPES.UPCOMING}`);
+		const { lang } = this.props.params;
+		Router.replace(
+			`${lang ? '/[lang]' : ''}/profile/[profileTypePage]?tab=${
+				CARD_TYPES.UPCOMING
+			}`,
+			`${lang ? `/${lang}` : ''}/profile/${
+				PROFILE_PAGE_TAB.BOOKING
+			}?tab=${CARD_TYPES.UPCOMING}`,
+		);
 	};
 	previousTabClicked = () => {
-		browserHistory.replace(`/profile/bookings?tab=${CARD_TYPES.PREVIOUS}`);
+		const { lang } = this.props.params;
+		Router.replace(
+			`${lang ? '/[lang]' : ''}/profile/[profileTypePage]?tab=${
+				CARD_TYPES.PREVIOUS
+			}`,
+			`${lang ? `/${lang}` : ''}/profile/${
+				PROFILE_PAGE_TAB.BOOKING
+			}?tab=${CARD_TYPES.PREVIOUS}`,
+		);
 	};
 
 	hasSomeItemsInSection = () => {
 		const items = this.getBookingsList();
 		return items && items.size > 0;
 	};
-
-	bookingPageSvg = require('Static/svg/mobile/booking-page.svg');
 
 	render() {
 		const totalOrders = this.getTotalOrders();
@@ -235,29 +267,8 @@ const mapDispatchToProps = dispatch => ({
 	},
 });
 
-const getTitle = () => 'Headout: Bookings Page';
-/* eslint-disable max-len */
-const getMetaDescription = () =>
-	'Hand-picked experiences that you can browse & book on Headout in  New York, Las Vegas, San Francisco, Los Angeles, Dubai, Abu Dhabi, London, Orlando, Hawaii, Paris, Rome, Amsterdam, Barcelona, Madrid,. ✔ Best Price Guaranteed  ✔ No hidden fees/taxes ✔ Last-minute deals ✔ User reviews ✔ Hassle-free booking process ✔ 24x7 Customer Support';
-/* eslint-enable max-len */
-const getCanonicalUrl = () => `${UrlUtils.getBaseUrl()}/bookings`;
+const connectBookingsPage = connect(mapStateToProps, mapDispatchToProps);
 
-const fetchData = ({ store }) =>
-	Promise.all([store.dispatch(changePage(PAGE_TYPES.ORDER_STATUS_PAGE))]);
-
-const connectBookingsPage = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-);
-const asBookingsServerPage = asMobileServerPage({
-	getTitle,
-	getMetaDescription,
-	getCanonicalUrl,
-	preRender: fetchData,
-});
-
-const BookingsPage = asBookingsServerPage(
-	connectBookingsPage(BookingsPageElements),
-);
+const BookingsPage = connectBookingsPage(BookingsPageElements);
 
 export default BookingsPage;

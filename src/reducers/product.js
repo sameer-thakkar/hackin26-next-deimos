@@ -1,5 +1,5 @@
 import { fromJS } from 'immutable';
-import { List, Map } from 'immutable/dist/immutable';
+import { List, Map } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
 import Gen from 'Utils/gen';
 import Product from 'Models/product';

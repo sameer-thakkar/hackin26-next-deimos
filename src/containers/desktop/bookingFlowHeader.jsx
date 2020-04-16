@@ -11,6 +11,7 @@ import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import EmbedSvg from 'Components/core/common/embedSVG';
 import CityUtils from 'Utils/cityUtils';
 import { HEADOUT_SUPPORT_LINE } from 'Constants/constants';
+import { constructCityURL } from 'Utils/urlUtils';
 
 class BookingFlowHeaderElements extends React.PureComponent {
 	static propTypes = {
@@ -19,6 +20,7 @@ class BookingFlowHeaderElements extends React.PureComponent {
 		location: PropTypes.object.isRequired,
 		currentCity: PropTypes.object,
 		showBreadCrumbs: PropTypes.bool,
+		currentCityCode: PropTypes.string,
 	};
 
 	getBreadCrumbText = i => {
@@ -68,7 +70,7 @@ class BookingFlowHeaderElements extends React.PureComponent {
 	headerSVG = require('Static/svg/product-page.svg');
 
 	render() {
-		const { currentCity, showBreadCrumbs } = this.props;
+		const { currentCity, showBreadCrumbs, currentCityCode } = this.props;
 		const phoneNumber = currentCity
 			? CityUtils.getPhoneNumber(currentCity)
 			: HEADOUT_SUPPORT_LINE;
@@ -76,7 +78,7 @@ class BookingFlowHeaderElements extends React.PureComponent {
 			<div className='booking-header-wrapper'>
 				<div className='booking-header'>
 					<div className='logo-container'>
-						<Logo clickUrl='/' />
+						<Logo clickUrl={constructCityURL(currentCityCode)} />
 					</div>
 					{showBreadCrumbs ? (
 						<div className='breadcrumbs-container'>
@@ -106,6 +108,7 @@ class BookingFlowHeaderElements extends React.PureComponent {
 const mapStateToProps = (state, ownProps) => ({
 	product: StateUtils.getProduct(state, ownProps.id),
 	currentCity: StateUtils.getCurrentCity(state),
+	currentCityCode: StateUtils.getCurrentCityCode(state),
 });
 
 const BookingFlowHeader = withRouter(

@@ -7,11 +7,13 @@
 	.login-text {
 		cursor: pointer;
 		color: @pink;
+		display: flex;
+		align-items: center;
 
 		span {
-			line-height: 40px;
 			vertical-align: middle;
 			margin-left: 1em;
+			font-size: 16px;
 		}
 
 		svg {
@@ -35,7 +37,7 @@
 		position: absolute;
 		width: 30em;
 		min-height: 10em;
-		top: 40px;
+		top: 3.8em;
 		right: 0;
 		.-box-shadow (0 -1px 12px rgba(0, 0, 0, 0.1));
 		.-transition();
@@ -49,7 +51,7 @@
 
 		&.hovered {
 			z-index: 9999;
-			top: 40px;
+			top: 3.8em;
 			max-height: 50em;
 			.-opacity(1);
 			pointer-events: auto;

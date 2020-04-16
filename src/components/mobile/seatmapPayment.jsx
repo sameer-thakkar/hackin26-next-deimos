@@ -4,15 +4,15 @@ import PaymentCardComponent from './paymentCardComponent';
 import { BOOKING_STATUS } from 'Constants/constants';
 import { validateBookingData } from 'Utils/validationUtils';
 import { SeatmapCheckout as SeatmapCheckoutBase } from 'Components/common/seatmapCheckout';
-import { notify } from 'Utils/notify';
+import { notify } from 'Components/core/common/notify';
 import CashbackEligible from './cashbackEligible';
 import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
-import { showCashbackInfoSection } from 'Utils/bookingFlowUtils';
 import ProductFooterButton from './productFooterButton';
 import EmbedSvg from 'Components/core/common/embedSVG';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import Conditional from 'Components/core/common/conditional';
+import { showCashbackInfoSection } from 'Utils/hostUtils';
 
 class SeatmapPayment extends SeatmapCheckoutBase {
 	static propTypes = {

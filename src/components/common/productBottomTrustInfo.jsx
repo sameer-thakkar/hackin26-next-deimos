@@ -1,9 +1,6 @@
-/* eslint-disable max-len */
-
 import React from 'react';
 import EmbedSVG from '../core/common/embedSVG';
 import LSpan from '../core/common/localizedTags/localizedSpan';
-/* Const */
 import { strings } from 'Constants/strings';
 
 class ProductBottomTrustInfo extends React.Component {

@@ -101,8 +101,8 @@ class StringUtils {
 		return arrayAsString.split(',').filter(s => s);
 	}
 
-	static stripUnnecessaryDecimals(priceAsString) {
-		return priceAsString.replace(/\.0+$/, '');
+	static stripUnnecessaryDecimals(string) {
+		return string.replace(/\.0+$/, '');
 	}
 }
 

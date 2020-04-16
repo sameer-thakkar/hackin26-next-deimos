@@ -10,7 +10,7 @@ class PeopleProfile extends Record(
 	},
 	'PeopleProfile',
 ) {
-	public type: string;
+	public type?: string;
 	public personProfiles: List<PersonProfile>;
 	public groupProfile: GroupProfile;
 }

@@ -9,7 +9,17 @@ import { ProfileType } from 'Models/user';
  */
 class StateUtils {
 	static getHost(state) {
-		return 'www.localhost.com'; //Fix  Host
+		const host = state.getIn(['deviceStore', 'host']);
+		if (host.includes('localhost')) {
+			return 'www.localhost.com';
+		}
+		if (host.includes('next-deimos.test-headout')) {
+			return 'www.test-headout.com';
+		}
+		if (host.includes('next-deimos.headout')) {
+			return 'www.headout.com';
+		}
+		return host;
 	}
 
 	static isBot(state) {
@@ -25,6 +35,10 @@ class StateUtils {
 			state.getIn(['currencies', 'currentCurrencyCode']) ||
 			state.getIn(['currencies', 'locationCurrencyCode'])
 		);
+	}
+
+	static getCurrenciesMap(state) {
+		return state.getIn(['currencies', 'currenciesMap']);
 	}
 
 	static getCurrentLanguageCode(state) {
@@ -186,6 +200,13 @@ class StateUtils {
 		return state.getIn(['user', 'resetAffiliatePassword']);
 	}
 
+	static isLoginModalOpen(state) {
+		return (
+			state.hasIn(['user', 'isLoginModalOpen']) &&
+			state.getIn(['user', 'isLoginModalOpen'])
+		);
+	}
+
 	static getUserLandingUrl(state) {
 		return state.getIn(['user', 'user', 'landingUrl']);
 	}
@@ -243,14 +264,21 @@ class StateUtils {
 	}
 
 	static getErrorInfo(state) {
-		return state.getIn(['serverStatus', 'info']);
+		return state.getIn(['serverStatus', 'pageStatus', 'info']);
+	}
+
+	static getAPIServerError(state) {
+		return state.getIn(['serverStatus', 'APIStatus']);
 	}
 
 	static getAllCategoryIds(state) {
 		const categoriesByCity = state.getIn(['categoryStore', 'byId']);
 		return categoriesByCity
 			.valueSeq()
-			.sortBy(x => x.get('name'), (x, y) => x.localeCompare(y))
+			.sortBy(
+				x => x.get('name'),
+				(x, y) => x.localeCompare(y),
+			)
 			.reduce((acc, x) => acc.push(x.get('id')), new List());
 	}
 
@@ -447,6 +475,16 @@ class StateUtils {
 	static hasAssociatedPaymentGateway(state, cardBin) {
 		return state.hasIn(['paymentGatewayDetails', String(cardBin)]);
 	}
+
+	static getSelectedSeatsValidationDetails(state) {
+		return state.get('selectedSeatsValidationDetails');
+	}
 }
+
+export const getConfigs = state => state.get('domainConfig');
+
+export const getDomainLogoConfig = state => getConfigs(state).getIn(['logo']);
+
+export const getAllConfigs = (state, configKey) => state.getIn([configKey]);
 
 export default StateUtils;

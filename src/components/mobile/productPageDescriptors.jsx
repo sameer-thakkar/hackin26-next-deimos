@@ -1,24 +1,14 @@
 import React from 'react';
-import { withCookies } from 'react-cookie';
-import ProductPageDescriptorsBase from 'Components/common/productPageDescriptors';
+import { Cookies } from 'react-cookie';
+import PropTypes from 'prop-types';
 import TourDescriptor from 'Components/common/tourDescriptor';
 import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
+import { getDescriptorList } from 'Utils/productUtils';
 
-/**
- * Product page descriptors
- */
-
-class ProductPageDescriptors extends ProductPageDescriptorsBase {
+class ProductPageDescriptors extends React.Component {
 	state = {
 		collapsed: false,
 	};
-
-	shouldComponentUpdate(nextProps, nextState) {
-		return (
-			nextProps.url !== this.props.url ||
-			nextState.collapsed !== this.state.collapsed
-		);
-	}
 
 	componentDidUpdate() {
 		if (!this.state.collapsed) {
@@ -26,10 +16,15 @@ class ProductPageDescriptors extends ProductPageDescriptorsBase {
 		}
 	}
 
+	onMoreClick = () => {
+		this.setState({ collapsed: false });
+	};
+
 	scrollDescriptors = (scrollDuration = 300) => {
 		const descriptors = this.descriptorList;
 		const scrollFrom = 0;
-		const scrollTo = descriptors.scrollWidth - descriptors.offsetWidth;
+		const scrollTo =
+			descriptors && descriptors.scrollWidth - descriptors.offsetWidth;
 		const scrollDiff = scrollFrom - scrollTo;
 
 		const oldTimestamp = performance.now();
@@ -41,7 +36,7 @@ class ProductPageDescriptors extends ProductPageDescriptorsBase {
 			const easingFactor = easeInOutQuad(timeRatio);
 
 			if (timeRatio >= 1) return;
-			if (descriptors.scrollLeft === scrollTo) {
+			if ((descriptors && descriptors.scrollLeft) === scrollTo) {
 				return;
 			}
 			descriptors.scrollLeft = scrollFrom - scrollDiff * easingFactor;
@@ -50,27 +45,21 @@ class ProductPageDescriptors extends ProductPageDescriptorsBase {
 		requestAnimFrame(step);
 	};
 
-	onMoreClick = () => {
-		this.setState({ collapsed: false });
-	};
-
-	getDescriptorHTMLFromList() {
-		const descriptorList = this.getDescriptorList();
-
+	render() {
+		const { product, cookies } = this.props;
+		const descriptorList = getDescriptorList(product, cookies)
+			.filter(x => x)
+			.map((item, i) => (
+				<TourDescriptor
+					icon={item.icon}
+					label={item.label}
+					key={'descriptor'.concat(i)}
+				/>
+			));
 		if (descriptorList.size <= 0) {
 			return null;
 		}
 		const { collapsed } = this.state;
-
-		const MoreDescriptor = (
-			<TourDescriptor
-				icon='more'
-				label={['+', descriptorList.size - 2, ' More'].join('')}
-				onClick={this.onMoreClick}
-				key='descriptor-more'
-			/>
-		);
-
 		return (
 			<div
 				className={
@@ -84,14 +73,28 @@ class ProductPageDescriptors extends ProductPageDescriptorsBase {
 			>
 				{!collapsed || descriptorList.size <= 3
 					? descriptorList
-					: descriptorList.slice(0, 2).concat(MoreDescriptor)}
+					: descriptorList
+							.slice(0, 2)
+							.concat(
+								<TourDescriptor
+									icon='more'
+									label={[
+										'+',
+										descriptorList.size - 2,
+										' More',
+									].join('')}
+									onClick={this.onMoreClick}
+									key='descriptor-more'
+								/>,
+							)}
 			</div>
 		);
 	}
-
-	render() {
-		return this.getDescriptorHTMLFromList();
-	}
 }
 
-export default withCookies(ProductPageDescriptors);
+ProductPageDescriptors.propTypes = {
+	product: PropTypes.object.isRequired,
+	cookies: PropTypes.instanceOf(Cookies).isRequired,
+};
+
+export default ProductPageDescriptors;

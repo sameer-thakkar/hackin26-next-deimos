@@ -1,9 +1,8 @@
 import { fromJS } from 'immutable';
-import WebEngage from 'Components/common/webEngage';
 import { CUSTOM_DIMENSIONS_KEYS, UserProfileTypes } from 'Constants/constants';
-import { ActionTypes } from 'Actions/user';
 import Analytics from 'Utils/analytics';
 import Gen from 'Utils/gen';
+import { ActionTypes } from 'Actions/actions';
 
 const initialStateReducer = fromJS({
 	attributes: {},
@@ -30,7 +29,7 @@ const changeUserProfileType = (state, action) => {
 
 const onReceiveUser = (state, action) => {
 	const { user, lastUpdatedAt } = action;
-	const userProfile = user.userProfileType;
+	const userProfile = user.get('userProfileType');
 	if (userProfile !== UserProfileTypes.ANONYMOUS) {
 		Analytics.sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.SIGNED_IN,
@@ -39,8 +38,8 @@ const onReceiveUser = (state, action) => {
 	}
 	if (user) {
 		const userWalletPrice = Gen.formatPrice(
-			user.walletCredits,
-			user.walletCurrency,
+			user.get('walletCredits'),
+			user.get('walletCurrency'),
 		);
 		Analytics.sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.USER_WALLET_CREDITS,
@@ -49,7 +48,7 @@ const onReceiveUser = (state, action) => {
 	}
 	return state
 		.set('user', user)
-		.set('profileType', user.userProfileType)
+		.set('profileType', user.get('userProfileType'))
 		.set('lastUpdatedAt', lastUpdatedAt)
 		.set('isFetchingUser', false);
 };
@@ -66,16 +65,20 @@ const onDeleteUser = () => {
 		name: CUSTOM_DIMENSIONS_KEYS.SIGNED_IN,
 		value: false,
 	});
-	WebEngage.trackUserLogout();
+	Analytics.trackUserLogout();
 	return initialStateReducer;
 };
+
+const openLoginModal = state => state.set('isLoginModalOpen', true);
+
+const closeLoginModal = state => state.set('isLoginModalOpen', false);
 
 export const userStore = (state = initialStateReducer, action) => {
 	switch (action.type) {
 		case ActionTypes.REQUEST_AFFILIATE_DETAILS: {
 			return state;
 		}
-		case ActionTypes.CHANGE_USER_PROFILE_TYPE: {
+		case ActionTypes.CHANGE_PROFILE_TYPE: {
 			return changeUserProfileType(state, action);
 		}
 		case ActionTypes.UPDATE_USER_ATTRIBUTES: {
@@ -98,6 +101,12 @@ export const userStore = (state = initialStateReducer, action) => {
 		}
 		case ActionTypes.RECEIVE_AFFILIATE_RESET_PASSWORD_DETAILS: {
 			return onReceiveAffiliateResetPassword(state, action);
+		}
+		case ActionTypes.OPEN_LOGIN_MODAL: {
+			return openLoginModal(state);
+		}
+		case ActionTypes.CLOSE_LOGIN_MODAL: {
+			return closeLoginModal(state);
 		}
 		default:
 			return state;

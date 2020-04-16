@@ -147,6 +147,8 @@ class DateUtils {
 	static compareTime(a, b, date) {
 		return Date.parse(`${date} ${a}`) > Date.parse(`${date} ${b}`);
 	}
+
+	static getDurationInHours = duration => Math.round(duration / 60);
 }
 
 export default DateUtils;

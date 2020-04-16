@@ -1,0 +1,48 @@
+@import '../common/colors';
+@import '../common/mixins';
+
+.language-selector {
+	.sub-heading {
+		text-align: left;
+		margin-bottom: 1em;
+
+		span {
+			font-family: Graphik;
+			font-size: 1.8em;
+			font-weight: 600;
+			margin: 0.5em 0;
+		}
+	}
+}
+
+.core-language-list {
+	list-style: none;
+	text-align: left;
+}
+
+.core-language {
+	padding: 0.71em 0;
+	cursor: pointer;
+	&.core-language-current {
+		.core-language-link {
+			color: @core-red;
+			font-weight: 500;
+		}
+	}
+	&:hover {
+		.core-language-link {
+			color: @core-red;
+		}
+	}
+}
+
+.core-language-check {
+	margin-left: 1em;
+	width: 1.5em;
+	display: inline-block;
+	svg {
+		width: 1.3rem;
+		height: 1rem;
+		fill: @core-red;
+	}
+}

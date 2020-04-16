@@ -1,13 +1,14 @@
 import { receiveFaqs, requestFaqs } from 'Actions/faq';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
-import UrlUtils from 'Utils/urlUtils';
-import { notify } from 'Utils/notify';
+import { getApiBaseUrl } from 'Utils/urlUtils';
+import { notify } from 'Components/core/common/notify';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchFaqs = () => dispatch => {
 	dispatch(requestFaqs());
-
-	return fetch(`${UrlUtils.getApiBaseUrl()}/api/v1/faqs`)
+	const url = `${getApiBaseUrl()}/api/v1/faqs`;
+	return fetch(url)
 		.then(response => response.json())
 		.then(json => {
 			dispatch(
@@ -18,6 +19,7 @@ export const fetchFaqs = () => dispatch => {
 			);
 		})
 		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			notify.showNetworkError(err);
 		});

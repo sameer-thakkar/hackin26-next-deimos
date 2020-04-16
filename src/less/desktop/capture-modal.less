@@ -1,3 +1,4 @@
+@import 'common';
 @import '../core/common/colors';
 @import '../core/common/fonts';
 
@@ -58,7 +59,7 @@
 	}
 
 	.step-1-description {
-		font-family: Avenir;
+		font-family: @font-family;
 		font-size: 1.7em !important;
 		font-weight: 300;
 		line-height: 1.47em;
@@ -78,11 +79,11 @@
 		text-rendering: optimizeLegibility;
 		transition: border-color 0.3s ease-in-out 0s,
 			box-shadow 0.3s ease-in-out 0s, background-color 0.3s ease-in-out 0s;
-		font-family: Avenir;
+		font-family: @font-family;
 		font-size: 1.5em;
 		border-right: 0;
 		font-weight: 300;
-		margin-right: 0em;
+		margin-right: 0;
 		padding-left: 1em;
 	}
 
@@ -90,11 +91,11 @@
 		background-image: linear-gradient(106deg, #fd6280, #ec1943);
 		width: 12.5em;
 		height: 100%;
-		font-family: Avenir;
+		font-family: @font-family;
 		font-size: 1.5em;
 		font-weight: 500;
 		color: #ffffff;
-		border-width: 0em;
+		border-width: 0;
 		margin-left: auto;
 		margin-right: auto;
 		cursor: pointer;
@@ -111,7 +112,7 @@
 		padding: 5em 0 0;
 		box-sizing: border-box;
 		margin: auto 5em;
-		outline: rgb(102, 102, 102) none 0em;
+		outline: rgb(102, 102, 102) none 0;
 		transition: opacity 0.3s ease 0s;
 		display: flex;
 		flex-direction: column;
@@ -123,7 +124,7 @@
 	.capture-modal-exit {
 		border: 0;
 		background: white;
-		font-family: Avenir;
+		font-family: @font-family;
 		font-size: 3em;
 		text-align: center;
 		color: #bababa;
@@ -147,11 +148,11 @@
 		hr {
 			width: 20%;
 			height: 2px;
-			border: solid 1px #f0f0f0;
+			border: solid 1px @gray-f0;
 		}
 
 		span {
-			font-family: Avenir;
+			font-family: @font-family;
 			font-size: 1.4em;
 			text-align: center;
 			color: #707175;
@@ -165,7 +166,7 @@
 		justify-content: center;
 		padding: 0.8em 1em;
 		font-size: inherit;
-		font-family: Avenir;
+		font-family: @font-family;
 		background: linear-gradient(102deg, #6584c4, #3b5997);
 		cursor: pointer;
 		border-radius: 2px;

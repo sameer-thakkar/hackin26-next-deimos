@@ -2,68 +2,99 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
 import { connect } from 'react-redux';
-import { withRouter } from 'next/router';
-import cookie from 'js-cookie';
-import { List } from 'immutable/dist/immutable';
+import { List } from 'immutable';
 import Conditional from 'Components/core/common/conditional';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import { constructImgixSourceUrl, getPoweredByLogo } from 'Constants/logo';
 import { strings } from 'Constants/strings';
-import StateUtils from 'Utils/stateUtils';
+import { TOP_PERFORMING_CITIES, POWERED_BY_HEADOUT } from 'Constants/constants';
 import {
+	getWhitelistedCategoryUrl,
 	isNonHeadoutWhitelabel,
 	isWhitelabel,
-	showPoweredByLogo,
 } from 'Utils/hostUtils';
+import StateUtils, { getDomainLogoConfig } from 'Utils/stateUtils';
 import Logo from './logo';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import ProfilePageSvg from 'Static/svg/profile-page.svg';
+import EmbedSVG from 'Components/core/common/embedSVG';
+import SocialMedia from 'Components/core/common/socialMedia';
+import { doesLocationIncludeString, getSourceFromUrl } from 'Utils/urlUtils';
+import PlatformUtils from 'Utils/platformUtils';
 
-class FooterElements extends React.PureComponent {
+class FooterElements extends React.Component {
 	static propTypes = {
 		city: PropTypes.object.isRequired,
 		host: PropTypes.string.isRequired,
+		location: PropTypes.object.isRequired,
 		currentPage: PropTypes.string.isRequired,
 		landingUrl: PropTypes.string,
 		currentCityCode: PropTypes.string,
 		cityCodes: PropTypes.instanceOf(List).isRequired,
+		languageCode: PropTypes.string,
+		logo: PropTypes.object.isRequired,
 	};
 
-	state = { citiesModalOpen: false, CitiesExpandedModal: null };
+	getPageHrefLink = lang => `${lang !== 'en' ? `/[lang]` : ''}/cities/[city]`;
+
+	getCitiesLink = (cityCode, lang) =>
+		`${
+			lang !== 'en' ? `/${lang}` : ''
+		}/cities/${cityCode.toLowerCase().replace('_', '-')}`;
 
 	getShowMoreText = () => {
 		const citiesCount = this.props.cityCodes.size - 7;
 		return `+${citiesCount} more`;
 	};
 
-	componentName = 'footer';
-
-	socialSvg = require('Static/svg/social.svg');
+	shouldHideFooter = () => {
+		const { host, location } = this.props;
+		const isNonHeadoutWhitelabelHost = isNonHeadoutWhitelabel({ host });
+		const isProfilePage = doesLocationIncludeString('profile', location);
+		const isMobileBookingPage =
+			!PlatformUtils.isDesktop() &&
+			doesLocationIncludeString('/book/', location);
+		const isVariantPage =
+			doesLocationIncludeString('svg-variant', location) ||
+			doesLocationIncludeString('seatmap-variant', location);
+		const isInWebviewMode =
+			getSourceFromUrl(location) === 'ios_app' ||
+			getSourceFromUrl(location) === 'android_app';
+		return (
+			isNonHeadoutWhitelabelHost ||
+			host.startsWith('book.') ||
+			isMobileBookingPage ||
+			isProfilePage ||
+			isVariantPage ||
+			isInWebviewMode
+		);
+	};
 
 	render() {
-		const { landingUrl, city, host, router:location } = this.props;
-		const { citiesModalOpen, CitiesExpandedModal } = this.state;
-		const citiesMap = city.get('citiesMap');
-		const currentCityCode = city.get('currentCityCode');
-		const isNonHeadoutWhitelabelHost = isNonHeadoutWhitelabel({ host: 'www.localhost.com' });
-		if (isNonHeadoutWhitelabelHost || host.startsWith('book.')) {
-			return null;
-		}
+		const {
+			landingUrl,
+			city: { citiesMap },
+			host,
+			languageCode,
+			logo: { showLogo, showPoweredLogo },
+		} = this.props;
+		if (this.shouldHideFooter()) return null;
 		return (
-			<div
-				className='footer-fullWidth'
-				itemScope
-				itemType='https://schema.org/Organization'
-			>
+			<div className='footer-wrapper' itemScope>
 				<div className='footer'>
-					<div className='footer-left'>
-						<Logo clickUrl={landingUrl || '/'}  host={host} location={location} />
-						<Conditional if={showPoweredByLogo({ host: 'www.localhost.com' })}>
+					<div className='branding'>
+						<Logo
+							clickUrl={
+								getWhitelistedCategoryUrl({ host }) ||
+								landingUrl ||
+								'/'
+							}
+							whitewash={false}
+						/>
+						<Conditional if={showLogo && showPoweredLogo}>
 							<div className='powered-by-logo-image-wrapper'>
 								<img
-									src={constructImgixSourceUrl(
-										getPoweredByLogo(),
-									)}
+									src={POWERED_BY_HEADOUT}
 									className='powered-by-logo-image'
+									alt='Powered By Headout'
 								/>
 							</div>
 						</Conditional>
@@ -74,21 +105,11 @@ class FooterElements extends React.PureComponent {
 							<LSpan className='text'>
 								{strings.FT_MADE_WITH_LOVE_IN_HEADOUT.firstHalf}
 							</LSpan>
-							<svg
-								className='icon svg-heart'
-								xmlns='http://www.w3.org/2000/svg'
-								version='1.1'
-								width='18'
-								height='18'
-								viewBox='0 0 18 18'
-							>
-								<path
-									d='m 14.551321,1.997663 c -2.520093,-1.33006004
-									-5.1785456,0.0333 -5.5513206,1.81749 -0.372776,
-									-1.78414 -3.031269,-3.14751004 -5.551321,-1.81749 -3.35905704,1.77282
-									-4.678687,8.05106 5.551321,14.53832 10.2300066,-6.48726 8.9103766,-12.7655 5.5513206,-14.53832 z'
-								/>
-							</svg>
+							<EmbedSVG
+								className='heart-svg'
+								path={ProfilePageSvg}
+								symbolID='heart'
+							/>
 							<LSpan className='text'>
 								{
 									strings.FT_MADE_WITH_LOVE_IN_HEADOUT
@@ -99,50 +120,68 @@ class FooterElements extends React.PureComponent {
 						<div className='headout-copyright'>
 							<p>&copy; Headout Inc.</p>
 						</div>
+
+						<div className='headout-address'>
+							<div className='address-block'>
+								Headout,Inc.
+								<br />
+								1501 Broadway, 12th Floor, Suite 12036, New
+								York, NY 10036
+							</div>
+
+							<div className='address-block'>
+								Headout UK Ltd
+								<br />
+								14 Grays Inn Road, London, WC1X 8HN, UK
+							</div>
+							<div className='address-block'>
+								Headout Technologies - FZE
+								<br />
+								DSO-THUB-1D-FXD-175,Dubai Silicon Oasis, Dubai,
+								UAE
+							</div>
+						</div>
 					</div>
-					<Conditional if={!isWhitelabel({ host: 'www.localhost.com' })}>
+					<Conditional if={!isWhitelabel({ host })}>
 						<div className='cities'>
 							<div className='footer-heading'>
-								<LSpan>{strings.FOOTER.HEADING.CITIES}</LSpan>
+								<LSpan>
+									{strings.STICKY_FOOTER.HEADING.CITIES}
+								</LSpan>
 							</div>
+							{TOP_PERFORMING_CITIES.map(item => (
+								<div>
+									<Link
+										href={this.getPageHrefLink(
+											languageCode,
+										)}
+										as={this.getCitiesLink(
+											item,
+											languageCode,
+										)}
+									>
+										<a>
+											{citiesMap
+												.get(item)
+												.get('displayName')}
+										</a>
+									</Link>
+								</div>
+							))}
 							<div>
-								<Link href='/cities/new-york'>New York</Link>
-							</div>
-							<div>
-								<Link href='/cities/las-vegas'>Las Vegas</Link>
-							</div>
-							<div>
-								<Link href='/cities/rome'>Rome</Link>
-							</div>
-							<div>
-								<Link href='/cities/paris'>Paris</Link>
-							</div>
-							<div>
-								<Link href='/cities/london'>London</Link>
-							</div>
-							<div>
-								<Link href='/cities/dubai'>Dubai</Link>
-							</div>
-							<div>
-								<Link href='/cities/barcelona'>Barcelona</Link>
-							</div>
-							<div>
-								<Link href='/cities'>
-									{this.getShowMoreText()}
+								<Link
+									as={`${
+										languageCode !== 'en'
+											? `/${languageCode}`
+											: ''
+									}/cities`}
+									href={`${
+										languageCode !== 'en' ? `/[lang]` : ''
+									}/cities`}
+								>
+									<a>{this.getShowMoreText()}</a>
 								</Link>
 							</div>
-							{citiesModalOpen && CitiesExpandedModal ? (
-								<CitiesExpandedModal
-									currentCityCode={currentCityCode}
-									citiesMap={citiesMap}
-									isOpen={citiesModalOpen}
-									onCloseClick={() =>
-										this.setState({
-											citiesModalOpen: false,
-										})
-									}
-								/>
-							) : null}
 						</div>
 					</Conditional>
 					<div className='about-us'>
@@ -150,133 +189,73 @@ class FooterElements extends React.PureComponent {
 							<LSpan>{strings.CMN_ABOUT_US}</LSpan>
 						</div>
 						<div>
-							<Link
-								href='/about-us'
-								rel='noreferrer noopener'
-								target='_blank'
-							>
-								{strings.FT_ABOUT_HEADOUT}
+							<Link as={'/about-us'} href={'/about-us'}>
+								<a rel='noreferrer noopener' target='_blank'>
+									{strings.FT_ABOUT_HEADOUT}
+								</a>
 							</Link>
 						</div>
 						<div>
 							<Link
-								href='/help'
-								rel='noreferrer noopener'
-								target='_blank'
+								as={`${
+									languageCode ? `/${languageCode}` : ''
+								}/help`}
+								href={`${languageCode ? `/[lang]` : ''}/help`}
 							>
-								{strings.HELP_PAGE.HELP}
+								<a rel='noreferrer noopener' target='_blank'>
+									{strings.HELP_PAGE.HELP}
+								</a>
+							</Link>
+						</div>
+						<div>
+							<Link href={'/careers'} as={'/careers'}>
+								<a
+									rel='nofollow noreferrer noopener'
+									target='_blank'
+								>
+									{strings.FT_CAREERS}
+								</a>
 							</Link>
 						</div>
 						<div>
 							<Link
-								href='/careers'
-								rel='nofollow noreferrer noopener'
-								target='_blank'
+								href={'https://blog.headout.com/'}
+								prefetch={false}
 							>
-								{strings.FT_CAREERS}
+								<a rel='noreferrer noopener' target='_blank'>
+									{strings.FT_BLOG}
+								</a>
 							</Link>
 						</div>
 						<div>
 							<Link
-								href='https://blog.headout.com/'
-								rel='noreferrer noopener'
-								target='_blank'
+								href={'/privacy-policy'}
+								as={'/privacy-policy'}
 							>
-								{strings.FT_BLOG}
+								<a
+									rel='nofollow noreferrer noopener'
+									target='_blank'
+								>
+									{strings.FT_PRIVACY_POLICY}
+								</a>
 							</Link>
 						</div>
 						<div>
-							<Link
-								href='/privacy-policy'
-								rel='nofollow noreferrer noopener'
-								target='_blank'
-							>
-								{strings.FT_PRIVACY_POLICY}
-							</Link>
-						</div>
-						<div>
-							<Link
-								href='/terms-of-use'
-								rel='nofollow noreferrer noopener'
-								target='_blank'
-							>
-								{strings.FT_TERMS_USE}
+							<Link href={'/terms-of-use'} as={'/terms-of-use'}>
+								<a
+									rel='nofollow noreferrer noopener'
+									target='_blank'
+								>
+									{strings.FT_TERMS_USE}
+								</a>
 							</Link>
 						</div>
 					</div>
-					<div className='footer-right'>
+					<div className='contact'>
 						<div className='footer-heading'>
 							<LSpan>{strings.CMN_CONTACT.text}</LSpan>
 						</div>
-						{/*
-							<LSpan>{strings.FT_CONTACT_EMAIL}:</LSpan>
-							<div className='headout-phone'>
-								<span>+120 123-456 456</span>
-							</div>
-							<div className='headout-email'>
-								<a href='mailto:support@headout.com'>support@headout.com</a>
-							</div>
-						*/}
-						<div className='footer-table'>
-							<div className='footer-table-column hang-out-with-us col-xs-12 col-md-6'>
-								<a
-									itemProp='sameAs'
-									className='footer-tc-content icon-text'
-									href='https://twitter.com/Headout_App'
-									rel='noopener noreferrer'
-									target='_blank'
-									title='Headout - Twitter'
-								>
-									<EmbedSvg
-										className='icon twitter-logo'
-										path={this.socialSvg}
-										symbolID='twitter'
-									/>
-								</a>
-								<a
-									itemProp='sameAs'
-									className='footer-tc-content icon-text'
-									href='https://www.facebook.com/headoutapp'
-									rel='noopener noreferrer'
-									target='_blank'
-									title='Headout - Facebook'
-								>
-									<EmbedSvg
-										className='icon facebook-logo'
-										path={this.socialSvg}
-										symbolID='facebook'
-									/>
-								</a>
-								<a
-									itemProp='sameAs'
-									className='footer-tc-content icon-text'
-									href='https://www.pinterest.com/headoutapp'
-									rel='noopener noreferrer'
-									target='_blank'
-									title='Headout - Pinterest'
-								>
-									<EmbedSvg
-										className='icon pinterest-logo'
-										path={this.socialSvg}
-										symbolID='pinterest'
-									/>
-								</a>
-								<a
-									itemProp='sameAs'
-									className='footer-tc-content icon-text'
-									href='https://instagram.com/headoutApp'
-									rel='noopener noreferrer'
-									target='_blank'
-									title='Headout - Instagram'
-								>
-									<EmbedSvg
-										className='icon instagram-logo'
-										path={this.socialSvg}
-										symbolID='instagram'
-									/>
-								</a>
-							</div>
-						</div>
+						<SocialMedia />
 					</div>
 				</div>
 			</div>
@@ -289,17 +268,12 @@ const mapStateToProps = (state, _ownProps) => ({
 	host: StateUtils.getHost(state),
 	landingUrl: StateUtils.getUserLandingUrl(state),
 	cityCodes: StateUtils.getDiscoverableCityCodes(state),
-	currentPage: state.get('page').get('currentPage'),
-	currentCityCode: state.get('city').get('currentCityCode'),
+	currentPage: StateUtils.getCurrentPage(state),
+	currentCityCode: StateUtils.getCurrentCityCode(state),
+	languageCode: StateUtils.getCurrentLanguageCode(state),
+	logo: getDomainLogoConfig(state),
 });
 
-const mapDispatchToProps = _dispatch => ({});
-
-const Footer = withRouter(
-	connect(
-		mapStateToProps,
-		mapDispatchToProps,
-	)(FooterElements),
-);
+const Footer = connect(mapStateToProps, null)(FooterElements);
 
 export default Footer;

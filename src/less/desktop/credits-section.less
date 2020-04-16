@@ -1,0 +1,148 @@
+@import './common.less';
+
+@vertical-section-spacing: 5em;
+
+.credits-section {
+	.credits-subsection {
+		margin-top: @vertical-section-spacing;
+
+		h2 {
+			font-size: 2.4em;
+			line-height: 2em;
+			font-weight: bold;
+			font-family: @font-family-bold;
+		}
+
+		h3 {
+			font-size: 1.6em;
+			font-weight: bold;
+			font-family: @font-family-bold;
+		}
+
+		h4 {
+			font-size: 1.6em;
+		}
+
+		p {
+			font-size: 1.6em;
+			width: 80%;
+		}
+
+		.credits-value {
+			span {
+				font-family: @font-family-bold;
+				font-size: 4em;
+				font-weight: bold;
+			}
+		}
+
+		.total-credits-note {
+			margin-top: 1.2em;
+
+			span {
+				font-size: 1.6em;
+			}
+		}
+
+		.empty-credits-note {
+			margin-top: 1em;
+
+			span {
+				font-size: 1.2em;
+			}
+		}
+
+		.horizontal-scroll-wrapper {
+			width: 100%;
+
+			.arrow-button-list {
+				margin-top: 0;
+
+				.circular-list-inner-wrapper {
+					transform: scale(0.92) translateX(-5.5em);
+				}
+			}
+		}
+
+		.product-card-list-wrapper {
+			width: 100%;
+			margin-top: 2em;
+		}
+
+		.refund-section {
+			padding-bottom: @vertical-section-spacing;
+			border-bottom: 1px solid @gray-e2;
+
+			.refund-button-wrapper {
+				display: flex;
+				margin-top: 2em;
+
+				.refund-button {
+					padding: 1em 0;
+					width: 32em;
+					border: 1px solid @pink;
+					border-radius: 2px;
+					background: @white;
+					text-align: center;
+
+					span {
+						color: @pink;
+						font-weight: bold;
+						font-size: 1.6em;
+					}
+
+					&.confirm {
+						width: 20em;
+						margin-right: 1em;
+					}
+
+					&.cancel {
+						width: 20em;
+						border-color: @charcoal;
+
+						span {
+							color: @charcoal;
+						}
+					}
+
+					&.disabled {
+						border-color: @gray-88;
+						cursor: default;
+
+						span {
+							color: @gray-88;
+						}
+
+						&:hover,
+						&:active {
+							border-color: @gray-88;
+
+							span {
+								color: @gray-88;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		&.opt-out-section {
+			margin-top: 1.5em;
+			padding-bottom: @vertical-section-spacing;
+			border-bottom: 1px solid @gray-e2;
+
+			.opt-out-content {
+				width: -moz-fit-content;
+				width: fit-content;
+				padding: 1.5em 2em;
+				background-color: @light-green;
+				border-radius: 4px;
+
+				span {
+					font-size: 1.6em;
+					line-height: 1.6em;
+				}
+			}
+		}
+	}
+}

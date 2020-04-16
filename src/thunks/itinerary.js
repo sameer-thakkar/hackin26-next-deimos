@@ -1,11 +1,10 @@
 import { List, Map } from 'immutable';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
-// import PaperTrail from 'IsomorphicServer/paperTrail';
 import { fetchProduct } from './product';
 import { fetchPricing } from './pricing';
 import { fetchCities } from './city';
 import fetch from 'Utils/fetchWrapper';
-import UrlUtils from 'Utils/urlUtils';
+import { getApiBaseUrl } from 'Utils/urlUtils';
 import {
 	resetBookingStore,
 	setBookingDate,
@@ -20,7 +19,7 @@ import {
 	setUserFieldValues,
 } from 'Actions/booking';
 import LogUtils from 'Utils/logUtils';
-import { notify } from 'Utils/notify';
+import { notify } from 'Components/core/common/notify';
 import { FIELD_NAME, PAGE_TYPES } from 'Constants/constants';
 import { changePage } from 'Actions/page';
 import StateUtils from 'Utils/stateUtils';
@@ -145,7 +144,6 @@ const hydrateApplicationState = ({ json, lang, piid, callback }) => (
 		})
 		.then(() => Promise.resolve())
 		.catch(err => {
-			// PaperTrail.logger.info(err);
 			Promise.reject(err);
 		});
 };
@@ -167,7 +165,7 @@ const handleDataFetchError = err => dispatch => {
  */
 export const fetchItineraryDetails = (lang, piid, callback) => dispatch => {
 	dispatch(incrementAPICount());
-	return fetch(`${UrlUtils.getApiBaseUrl()}/api/v3/booking/itinerary/${piid}`)
+	return fetch(`${getApiBaseUrl()}/api/v3/booking/itinerary/${piid}`)
 		.then(response => response.json())
 		.then(json =>
 			dispatch(hydrateApplicationState({ json, lang, piid, callback })),

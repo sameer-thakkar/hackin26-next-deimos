@@ -5,7 +5,6 @@ import {
 	APPBOY_KEY_PROD,
 	DEVICE_TYPE,
 	FEEFO_KEY,
-	FULLSTORY_KEY,
 	GA_KEY_DEV,
 	GA_KEY_PROD,
 	GCLOUD_KEY,
@@ -18,7 +17,8 @@ import {
 	SEGMENT_KEY_PROD,
 	VERO_KEY_DEV,
 	VERO_KEY_PROD,
-	WEBENGAGE_LICENSE_CODE,
+	LIVE_CHAT_LICENCE_KEY,
+	SMARTLOOK_KEY,
 } from 'Constants/constants';
 
 class KeyUtils {
@@ -52,11 +52,11 @@ class KeyUtils {
 
 	static getFBAppId = () => {
 		if (EnvUtils.isProductionEnvironment()) {
-			return '514573102040959';
+			return '570705863094349'; // FIX ME PLEASE
 		} else if (EnvUtils.isTestingEnvironment()) {
 			return '570705863094349';
 		}
-		return '576675612497374';
+		return '570705863094349';
 	};
 
 	static getFBPageId = () => {
@@ -84,10 +84,9 @@ class KeyUtils {
 		return '';
 	};
 
-	static getFullStoryKey = (deviceType = DEVICE_TYPE.DESKTOP) =>
-		FULLSTORY_KEY[deviceType];
+	static getSmartLookKey = () => SMARTLOOK_KEY;
 
-	static getGTMKey = (deviceType = DEVICE_TYPE.DESKTOP) => {
+	static getGTMKey = (deviceType = DEVICE_TYPE.COMMON) => {
 		if (EnvUtils.isProductionEnvironment()) {
 			return GTM_KEY_PROD[deviceType];
 		}
@@ -107,7 +106,7 @@ class KeyUtils {
 		if (EnvUtils.isProductionEnvironment()) {
 			return AMPLITUDE_KEY.PROD;
 		}
-		return AMPLITUDE_KEY.TEST;
+		return AMPLITUDE_KEY.SANDBOX;
 	};
 
 	static getVeroKey = (deviceType = DEVICE_TYPE.DESKTOP) => {
@@ -126,12 +125,9 @@ class KeyUtils {
 		return GCLOUD_KEY.DEV;
 	};
 
-	static getWebEngageLicenseCode = () =>
-		EnvUtils.isProductionEnvironment()
-			? WEBENGAGE_LICENSE_CODE.PROD
-			: WEBENGAGE_LICENSE_CODE.STAGING;
-
 	static getPaperTrailConfig = () => PAPERTRAIL_CONFIG;
+
+	static getLiveChatLicenceKey = () => LIVE_CHAT_LICENCE_KEY;
 }
 
 export default KeyUtils;

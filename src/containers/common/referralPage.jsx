@@ -5,7 +5,7 @@ import { connect } from 'react-redux';
 import { browserHistory } from 'react-router';
 import { List } from 'immutable';
 import { notFound } from 'Server/errors';
-import { REFERRAL_LOGIN } from 'Constants/constants';
+import { REFERRAL_LOGIN, SORT_TYPE } from 'Constants/constants';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchUserDetails } from 'Thunks/user';
 import { fetchCities } from 'Thunks/city';
@@ -16,7 +16,7 @@ import {
 	resetReferralUsageInformation,
 } from 'Thunks/referral';
 import StateUtils from 'Utils/stateUtils';
-import UrlUtils from 'Utils/urlUtils';
+import { getApiBaseUrl } from 'Utils/urlUtils';
 import LocalStore from 'Utils/localStoreUtils';
 import StringUtils from 'Utils/stringUtils';
 import ImageUtils from 'Utils/imageUtils';
@@ -54,7 +54,7 @@ class ReferralPageElements extends React.PureComponent {
 		Analytics.sendPageView({ pageType: Analytics.PageTypes.REFERRAL_PAGE });
 		onMountDispatch({ cookies });
 		this.setState({
-			appDownloadLink: `${UrlUtils.getApiBaseUrl()}/invite/${token}`,
+			appDownloadLink: `${getApiBaseUrl()}/invite/${token}`,
 		});
 	}
 
@@ -146,7 +146,7 @@ const mapStateToProps = (state, ownProps) => {
 	const citiesMap = StateUtils.getCitiesMap(state);
 	const productIds = StateUtils.getProductIdListFromState(
 		state,
-		'POPULARITY',
+		SORT_TYPE.POPULARITY,
 	);
 	return {
 		cityStore: state.get('cityStore'),
@@ -167,21 +167,21 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 		dispatch(
 			fetchProductList({
 				cityCode: 'DUBAI',
-				params: 'sort-type=POPULARITY',
+				params: `sort-type=${SORT_TYPE.POPULARITY}`,
 				lang: ownProps.params.lang,
 			}),
 		);
 		dispatch(
 			fetchProductList({
 				cityCode: 'PARIS',
-				params: 'sort-type=POPULARITY',
+				params: `sort-type=${SORT_TYPE.POPULARITY}`,
 				lang: ownProps.params.lang,
 			}),
 		);
 		dispatch(
 			fetchProductList({
 				cityCode: 'NEW_YORK',
-				params: 'sort-type=POPULARITY',
+				params: `sort-type=${SORT_TYPE.POPULARITY}`,
 				lang: ownProps.params.lang,
 			}),
 		);
@@ -210,7 +210,7 @@ const fetchData = ({ store, params, cookies, req }) => {
 		store.dispatch(
 			fetchProductList({
 				cityCode: 'DUBAI',
-				params: 'sort-type=POPULARITY',
+				params: `sort-type=${SORT_TYPE.POPULARITY}`,
 				lang: params.lang,
 				req,
 			}),
@@ -218,7 +218,7 @@ const fetchData = ({ store, params, cookies, req }) => {
 		store.dispatch(
 			fetchProductList({
 				cityCode: 'PARIS',
-				params: 'sort-type=POPULARITY',
+				params: `sort-type=${SORT_TYPE.POPULARITY}`,
 				lang: params.lang,
 				req,
 			}),
@@ -226,7 +226,7 @@ const fetchData = ({ store, params, cookies, req }) => {
 		store.dispatch(
 			fetchProductList({
 				cityCode: 'NEW_YORK',
-				params: 'sort-type=POPULARITY',
+				params: `sort-type=${SORT_TYPE.POPULARITY}`,
 				lang: params.lang,
 				req,
 			}),
@@ -236,9 +236,7 @@ const fetchData = ({ store, params, cookies, req }) => {
 
 const checkForRedirect = ({ params }) => {
 	const { token } = params;
-	return fetch(
-		`${UrlUtils.getApiBaseUrl()}/api/v1/referral-info/get/${token}`,
-	)
+	return fetch(`${getApiBaseUrl()}/api/v1/referral-info/get/${token}`)
 		.then(response => response.json())
 		.then(json => {
 			if (json.error) {
@@ -270,10 +268,7 @@ const serverFunctions = {
 	preRender: fetchData,
 };
 
-const connectReferralPage = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-);
+const connectReferralPage = connect(mapStateToProps, mapDispatchToProps);
 
 export default ReferralPageElements;
 

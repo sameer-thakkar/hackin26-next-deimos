@@ -1,12 +1,14 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import styled from 'styled-components';
-import UrlUtils from 'Utils/urlUtils';
+import { getBaseUrl } from 'Utils/urlUtils';
 import Gen from 'Utils/gen';
 import EmbedSVG from '../core/common/embedSVG';
 import { strings } from 'Constants/strings';
 import Analytics from 'Utils/analytics';
+import giftWrapperSVG from 'Static/svg/giftWrapper';
+import { CITIES } from 'Constants/constants';
 
 const FreeTourInfoWrapper = styled.div`
 	margin-top: 2em;
@@ -101,11 +103,6 @@ class FreeTourSection extends React.Component {
 		orderId: PropTypes.number.isRequired,
 	};
 
-	constructor(props) {
-		super(props);
-		this.giftWrapperSVG = require('Static/svg/giftWrapper.svg');
-	}
-
 	componentDidMount() {
 		const {
 			freeTourInfo: { id, code },
@@ -121,22 +118,27 @@ class FreeTourSection extends React.Component {
 
 	render() {
 		const {
-			currentCity: { displayName },
+			currentCity: { displayName, cityCode },
 			freeTourInfo,
 		} = this.props;
 		const { id, biLink, discount, currency } = freeTourInfo;
-		const heading = strings.formatString(
-			strings.FREE_TOUR_CONTENT.CNF_HEADING,
-			Gen.formatPrice(discount, currency),
-		);
-		const information = strings.formatString(
-			strings.FREE_TOUR_CONTENT.CNF_INFORMATION,
-			displayName,
-			Gen.formatPrice(discount, currency),
-			displayName,
-		);
-		const actionText = strings.FREE_TOUR_CONTENT.CNF_CTA;
-		const freeLinkUrl = `${UrlUtils.getBaseUrl()}/tour/${id}?bi=${biLink}`;
+		const isCurrentCityDubai = cityCode === CITIES.DUBAI;
+		const heading = isCurrentCityDubai
+			? strings.FREE_SIM_CONTENT.HEADING
+			: strings.formatString(
+					strings.FREE_TOUR_CONTENT.HEADING,
+					Gen.formatPrice(discount, currency),
+			  );
+		const information = isCurrentCityDubai
+			? strings.FREE_SIM_CONTENT.INFORMATION
+			: strings.formatString(
+					strings.FREE_TOUR_CONTENT.INFORMATION,
+					displayName,
+					Gen.formatPrice(discount, currency),
+					displayName,
+			  );
+		const actionText = strings.FREE_TOUR_CONTENT.CTA;
+		const freeTourLink = `${getBaseUrl()}/tour/${id}?bi=${biLink}`;
 		return (
 			<FreeTourInfoWrapper>
 				<FreeTourContainer>
@@ -149,7 +151,7 @@ class FreeTourSection extends React.Component {
 						<ImageWrapper>
 							<EmbedSVG
 								className='gift-wrapper'
-								path={this.giftWrapperSVG}
+								path={giftWrapperSVG}
 								symbolID='gift-wrapper'
 							/>
 						</ImageWrapper>
@@ -161,13 +163,15 @@ class FreeTourSection extends React.Component {
 						<Link
 							className='biLink'
 							target='_blank'
-							to={freeLinkUrl}
+							href={freeTourLink}
 						>
-							<FreeTourButtonContainer>
-								<FreeTourButtonText className='block'>
-									{actionText}
-								</FreeTourButtonText>
-							</FreeTourButtonContainer>
+							<a className='biLink'>
+								<FreeTourButtonContainer>
+									<FreeTourButtonText className='block'>
+										{actionText}
+									</FreeTourButtonText>
+								</FreeTourButtonContainer>
+							</a>
 						</Link>
 					</FreeTourContent>
 				</FreeTourContainer>

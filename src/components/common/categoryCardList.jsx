@@ -3,18 +3,12 @@ import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import Category from './category';
 
-/**
- * Shows category cards in horizontal list using horizontal scroll
- *
- * @author sg
- */
-
 class CategoryCardList extends React.Component {
 	static propTypes = {
 		categoryIds: PropTypes.instanceOf(List).isRequired,
 		categoryClickTarget: PropTypes.oneOf(['_blank', '_self']),
 		limit: PropTypes.number,
-		nServerRenderedImages: PropTypes.number,
+		imagesInView: PropTypes.number,
 	};
 
 	getSquareCategories = () => {
@@ -28,9 +22,7 @@ class CategoryCardList extends React.Component {
 					imageWidth={320}
 					imageHeight={320}
 					openInNewTab={false}
-					renderImageInServer={
-						index < (this.props.nServerRenderedImages || 0)
-					}
+					renderImageInServer={index < (this.props.imagesInView || 0)}
 					className='square-category-wrapper'
 				/>
 			));

@@ -2,7 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
-import Analytics from 'Utils/analytics';
 import Heading from 'Components/common/heading';
 import ProductCardGrid from './productCardGrid';
 import StateUtils from 'Utils/stateUtils';
@@ -11,19 +10,6 @@ import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 class ExpandedCategoryElements extends React.PureComponent {
-	componentDidMount() {
-		this.sendAnalyticsEvents();
-	}
-
-	sendAnalyticsEvents = () => {
-		const { category, productIds } = this.props;
-
-		Analytics.trackCategoryView({
-			category_name: category.get('displayName'),
-			product_ids: productIds.take(10).toArray(),
-		});
-	};
-
 	render() {
 		const {
 			category,
@@ -50,6 +36,9 @@ class ExpandedCategoryElements extends React.PureComponent {
 						paramLang,
 						withBase: false,
 					})}
+					showMoreLinkHref={`${
+						paramLang ? '/[lang]' : ''
+					}/category/[id]/[...slug]`}
 					className={gridClassName}
 					horizontal={true}
 				/>

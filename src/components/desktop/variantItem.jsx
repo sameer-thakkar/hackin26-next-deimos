@@ -1,7 +1,5 @@
-/* Node modules */
 import React from 'react';
 import PropTypes from 'prop-types';
-/* Components */
 import VariantCardPrice from './variantCardPrice';
 import DangerousHTML from '../core/common/dangerousHTML';
 import EmbedSVG from '../core/common/embedSVG';
@@ -10,13 +8,13 @@ import Button from '../core/common/button';
 import VariantSchedule from './variantSchedule';
 import LSpan from '../core/common/localizedTags/localizedSpan';
 import Conditional from '../core/common/conditional';
-/* Utils */
 import { isFlexiStart } from 'Utils/bookingFlowUtils';
-/* Constants */
 import { strings } from 'Constants/strings';
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
+import BookingPageSvg from 'Static/svg/desktop/booking-page';
+import Analytics from 'Utils/analytics';
 
-class VariantItem extends React.PureComponent {
+class VariantItem extends React.Component {
 	static propTypes = {
 		id: PropTypes.string.isRequired,
 		tour: PropTypes.object.isRequired,
@@ -93,8 +91,8 @@ class VariantItem extends React.PureComponent {
 				<div className='exact-time'>
 					<LSpan>
 						{isFlexi
-							? `${nextAvailable.nextAvailableDate}, ${strings.VPVI_FLEX_ENTRY}`
-							: `${nextAvailable.nextAvailableDate} ${nextAvailable.nextAvailableTime}`}
+							? `${nextAvailable.nextAvailableDate}, ${strings.VPVI_FLEX_ENTRY} →`
+							: `${nextAvailable.nextAvailableDate} ${nextAvailable.nextAvailableTime} →`}
 					</LSpan>
 				</div>
 			</div>
@@ -110,6 +108,10 @@ class VariantItem extends React.PureComponent {
 			nextAvailable,
 		} = this.props;
 		const { nextAvailableJsDate, nextAvailableJsTime } = nextAvailable;
+		Analytics.trackEvent({
+			eventName: 'Next Availability Clicked',
+			tourGroupId: id,
+		});
 		if (selectedDate !== nextAvailableJsDate) {
 			setNextAvailableDate({ id, date: nextAvailableJsDate });
 			this.setState({
@@ -125,8 +127,6 @@ class VariantItem extends React.PureComponent {
 			});
 		}
 	};
-
-	bookingPageSvg = require('Static/svg/desktop/booking-page.svg');
 
 	render() {
 		const {
@@ -147,22 +147,21 @@ class VariantItem extends React.PureComponent {
 			availability = inventory.get('availability');
 		}
 		const isFlexi = isFlexiStart(tour);
+		const nextAvailableText = this.getNextAvailableText(
+			nextAvailable,
+			isFlexi,
+		);
 		return (
 			<div
-				className={
-					isAvailable
-						? 'variant-item-wrapper is-available'
-						: 'variant-item-wrapper is-unavailable'
-				}
+				className={`variant-item-wrapper ${
+					isAvailable ? 'is-available' : 'is-unavailable'
+				}`}
 				onClick={isAvailable ? this.onClick : null}
 			>
 				<div className='variant-item-content p-lr-16 p-tb-20 m-b-20'>
 					<div className='content'>
 						<div className='top-section'>
-							<div
-								className='name'
-								style={{ height: customStyle.nameHeight }}
-							>
+							<div className='name'>
 								<span>{name}</span>
 							</div>
 							<div className='top-bottom'>
@@ -175,12 +174,7 @@ class VariantItem extends React.PureComponent {
 										/>
 									) : null}
 								</div>
-								{!isAvailable
-									? this.getNextAvailableText(
-											nextAvailable,
-											isFlexi,
-									  )
-									: null}
+
 								{isAvailable &&
 								!customStyle.limitedSeats &&
 								customStyle.isSomeVariantUnavailable ? (
@@ -189,23 +183,21 @@ class VariantItem extends React.PureComponent {
 										style={{ height: '3em' }}
 									/>
 								) : null}
+
 								{customStyle.limitedSeats && isAvailable ? (
-									<div
-										className='seats-left'
-										style={{ height: '3em' }}
-									>
+									<div className='seats-left'>
 										{remaining < 10 &&
 										remaining > 0 &&
 										availability === 'LIMITED' ? (
 											<LSpan>
 												<EmbedSVG
-													path={this.bookingPageSvg}
+													path={BookingPageSvg}
 													symbolID='bolt-icon'
 												/>
 												{remaining === 1
-													? strings.VPVI_SEAT_LEFT
+													? strings.VPVI_TICKET_LEFT
 													: strings.formatString(
-															strings.VPVI_SEATS_LEFT,
+															strings.VPVI_TICKETS_LEFT,
 															remaining,
 													  )}
 											</LSpan>
@@ -223,8 +215,30 @@ class VariantItem extends React.PureComponent {
 						</div>
 						<Conditional if={isAvailable}>
 							<div className='button-wrapper'>
-								<Button styleClassName='variant-select-button'>
-									{strings.CMN_SELECT} >
+								<Button styleClassName='variant-button variant-select-button'>
+									<LSpan>{strings.CMN_SELECT}</LSpan>
+									<EmbedSVG
+										path={BookingPageSvg}
+										symbolID='chevron-red'
+										className='chevron-red'
+									/>
+									<EmbedSVG
+										path={BookingPageSvg}
+										symbolID='chevron-white'
+										className='chevron-white'
+									/>
+								</Button>
+							</div>
+						</Conditional>
+						<Conditional if={!isAvailable}>
+							{nextAvailableText}
+						</Conditional>
+						<Conditional if={!isAvailable}>
+							<div className='button-wrapper'>
+								<Button styleClassName='variant-button variant-unavailable-button'>
+									{nextAvailableText
+										? strings.CMN_UNAVAILABLE.toLocaleUpperCase()
+										: strings.CMN_SOLD_OUT}
 								</Button>
 							</div>
 						</Conditional>

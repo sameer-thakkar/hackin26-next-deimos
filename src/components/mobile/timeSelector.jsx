@@ -2,9 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { withRouter } from 'react-router';
 import { connect } from 'react-redux';
-import UrlUtils from 'Utils/urlUtils';
+import { getTimeFromUrl } from 'Utils/urlUtils';
 import DateUtils from 'Utils/dateUtils';
-import { notify } from 'Utils/notify';
+import { notify } from 'Components/core/common/notify';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 
@@ -40,7 +40,7 @@ class TimeSelector extends React.Component {
 
 	componentDidMount() {
 		const { location, filteredTime, timeSlots } = this.props;
-		const timeFromUrl = UrlUtils.getTimeFromUrl(location);
+		const timeFromUrl = getTimeFromUrl(location);
 
 		if (timeFromUrl) {
 			if (timeSlots.includes(timeFromUrl)) {

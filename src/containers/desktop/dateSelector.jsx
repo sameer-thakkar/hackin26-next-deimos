@@ -1,6 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import StateUtils from 'Utils/stateUtils';
 import Analytics from 'Utils/analytics';
@@ -50,6 +50,7 @@ class DateSelectorElement extends React.PureComponent {
 
 	getBookingCalendarHTML = () => (
 		<DualMonthCalendar
+			shouldScrollIntoView
 			id={this.props.id}
 			onClose={() => this.setState({ isCalendarOpen: false })}
 			excludedClassesForClosingCalendar={[
@@ -131,12 +132,15 @@ class DateSelectorElement extends React.PureComponent {
 	}
 }
 
-const mapStateToProps = (state, ownProps) => ({
-	id: ownProps.params.id,
-	product: StateUtils.getProduct(state, ownProps.params.id),
-	booking: StateUtils.getBooking(state, ownProps.params.id),
-	pricing: StateUtils.getPricing(state, ownProps.params.id),
-});
+const mapStateToProps = (state, ownProps) => {
+	const id = ownProps.router.query.id;
+	return {
+		id,
+		product: StateUtils.getProduct(state, id),
+		booking: StateUtils.getBooking(state, id),
+		pricing: StateUtils.getPricing(state, id),
+	};
+};
 
 const mapDispatchToProps = dispatch => ({
 	onDateChange({ id, date }) {
@@ -145,10 +149,7 @@ const mapDispatchToProps = dispatch => ({
 });
 
 const dateSelector = withRouter(
-	connect(
-		mapStateToProps,
-		mapDispatchToProps,
-	)(DateSelectorElement),
+	connect(mapStateToProps, mapDispatchToProps)(DateSelectorElement),
 );
 
 export default dateSelector;

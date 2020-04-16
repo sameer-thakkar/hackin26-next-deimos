@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router';
 import { Gmaps, Marker } from 'react-gmaps';
-import { fetchOrderDetails } from 'Thunks/orderDetails';
+import { fetchOrderDetails } from 'Thunks/order';
 import StateUtils from 'Utils/stateUtils';
 import DateUtils from 'Utils/dateUtils';
 import { openChatWithCustomMessage } from 'Utils/chatUtils';
@@ -345,10 +345,7 @@ const mapDispatchToProps = dispatch => ({
 });
 
 const OrderCardPopupContainer = withRouter(
-	connect(
-		mapStateToProps,
-		mapDispatchToProps,
-	)(OrderCardPopup),
+	connect(mapStateToProps, mapDispatchToProps)(OrderCardPopup),
 );
 
 export default OrderCardPopupContainer;

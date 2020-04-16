@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import CategoryUtils from 'Utils/categoryUtils';
 import Gen from 'Utils/gen';
 import Conditional from '../core/common/conditional';
@@ -21,7 +21,7 @@ class LinksDropdown extends React.PureComponent {
 		this.setState({ currentHoveredItemId: -1 });
 	};
 	getList = () => {
-		const { categoriesList } = this.props;
+		const { categoriesList, paramLang } = this.props;
 		const { currentHoveredItemId } = this.state;
 		const listItems = categoriesList.map((item, index) => {
 			const id = item.get('id');
@@ -29,20 +29,29 @@ class LinksDropdown extends React.PureComponent {
 			return (
 				<Link
 					key={index}
-					className={
-						isCurrentlyHovered
-							? 'one-item current-active'
-							: 'one-item'
-					}
-					onMouseEnter={() => this.onMouseEnter(id)}
-					to={CategoryUtils.getCategoryUrl({ category: item })}
+					href={`${
+						paramLang ? '/[lang]' : ''
+					}/category/[id]/[...slug]`}
+					as={CategoryUtils.getCategoryUrl({
+						category: item,
+						paramLang,
+					})}
 				>
-					<span>
-						{Gen.truncateWithEllipsis({
-							text: item.get('displayName'),
-							limit: 25,
-						})}
-					</span>
+					<a
+						className={
+							isCurrentlyHovered
+								? 'one-item current-active'
+								: 'one-item'
+						}
+						onMouseEnter={() => this.onMouseEnter(id)}
+					>
+						<span>
+							{Gen.truncateWithEllipsis({
+								text: item.get('displayName'),
+								limit: 25,
+							})}
+						</span>
+					</a>
 				</Link>
 			);
 		});
@@ -58,13 +67,14 @@ class LinksDropdown extends React.PureComponent {
 						{list}
 						<Conditional if={to}>
 							<div className='view-all'>
-								<Link
-									to={to}
-									className={'one-item'}
-									onMouseEnter={this.onViewAllMouseEnter}
-									onClick={onClick}
-								>
-									<LSpan>{strings.CMN_VIEW_ALL}</LSpan>
+								<Link href={to}>
+									<a
+										className={'one-item'}
+										onMouseEnter={this.onViewAllMouseEnter}
+										onClick={onClick}
+									>
+										<LSpan>{strings.CMN_VIEW_ALL}</LSpan>
+									</a>
 								</Link>
 							</div>
 						</Conditional>
@@ -80,6 +90,7 @@ LinksDropdown.propTypes = {
 	categoriesList: PropTypes.object,
 	currentCityCode: PropTypes.string,
 	to: PropTypes.string,
+	paramLang: PropTypes.string,
 	onClick: PropTypes.func,
 };
 

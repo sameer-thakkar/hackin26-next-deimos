@@ -6,7 +6,6 @@
 	margin-left: 40px;
 	display: flex;
 	align-items: center;
-	height: 40px;
 
 	.user-info-wrapper {
 		height: 100%;
@@ -15,8 +14,8 @@
 		align-items: center;
 
 		.user-image {
-			width: 2.4em;
-			height: 2.4em;
+			width: 24px;
+			height: 24px;
 			.-border-radius(50%);
 			overflow: hidden;
 
@@ -30,6 +29,8 @@
 
 		.user-name {
 			margin-left: 1em;
+			display: flex;
+			align-items: center;
 
 			.highlight {
 				color: @cyan;
@@ -40,6 +41,7 @@
 				height: 1em;
 				margin-left: 1em;
 				fill: @cyan;
+				display: inline-block !important;
 			}
 		}
 	}
@@ -79,7 +81,7 @@
 		width: 30em;
 		.core-transform(scaleY(0));
 		transform-origin: top;
-		top: 40px;
+		top: 3.8em;
 		right: 0;
 		.-box-shadow (0 -1px 12px rgba(0, 0, 0, 0.1));
 		.-transition();
@@ -92,7 +94,7 @@
 
 		&.hovered {
 			z-index: 9999;
-			top: 40px;
+			top: 3.8em;
 			max-height: 50em;
 			.core-transform(scaleY(1));
 			.-opacity(1);
@@ -172,6 +174,7 @@
 				.label {
 					flex: 1;
 					color: @charcoal;
+					text-align: left;
 
 					span {
 						font-size: 1.4rem;
@@ -194,6 +197,10 @@
 							font-size: 1.4em;
 							font-weight: 500;
 						}
+					}
+
+					a {
+						display: contents;
 					}
 				}
 

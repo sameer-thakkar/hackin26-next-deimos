@@ -4,7 +4,7 @@ import { browserHistory, Link } from 'react-router';
 import EnvUtils from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import EmbedSVG from '../core/common/embedSVG';
-import { REFERRAL_LOGIN } from 'Constants/constants';
+import { PROFILE_PAGE_TAB, REFERRAL_LOGIN } from 'Constants/constants';
 import LocalStoreUtils from 'Utils/localStoreUtils';
 import Button from '../core/common/button';
 
@@ -63,7 +63,7 @@ class ReferralNotificationBar extends React.Component {
 							: ''
 					}`,
 					buttonText: 'Earn More',
-					buttonLink: '/profile?nav=EARN_CREDITS',
+					buttonLink: `/profile/${PROFILE_PAGE_TAB.CREDITS}`,
 					buttonTarget: '_blank',
 					svgSymbolID: 'wallet',
 				};
@@ -78,7 +78,7 @@ class ReferralNotificationBar extends React.Component {
 					: `But wait! Offer your friends ${this.referralLogin.localSymbol}${this.referralLogin.offerMoney} to try us 
 					and get ${this.referralLogin.localSymbol}${this.referralLogin.getMoney} off any Headout experience when they do.`,
 				buttonText: this.props.mobile ? 'Earn More' : 'Invite friends',
-				buttonLink: '/profile?nav=EARN_CREDITS',
+				buttonLink: `/profile${PROFILE_PAGE_TAB.CREDITS}`,
 				buttonTarget: '_blank',
 				svgSymbolID: 'wallet-money',
 			};

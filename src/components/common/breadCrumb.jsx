@@ -9,7 +9,6 @@ class BreadCrumb extends React.PureComponent {
 		linkUrls: PropTypes.array.isRequired,
 	};
 
-	/* eslint-disable max-len */
 	getRightArrowSvg = () => (
 		<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 451.8 451.8'>
 			<path
@@ -18,7 +17,6 @@ class BreadCrumb extends React.PureComponent {
 			/>
 		</svg>
 	);
-	/* eslint-enable max-len */
 
 	componentName = 'bread-crumb';
 
@@ -29,39 +27,16 @@ class BreadCrumb extends React.PureComponent {
 		const links = linkTextsCopy.splice(0, size).map((text, index) => {
 			const link = linkUrls[index];
 			return (
-				<span
-					itemProp='itemListElement'
-					itemScope
-					itemType='https://schema.org/ListItem'
-					className='link-wrapper'
-					key={index}
-				>
-					<Link
-						className='block'
-						itemScope
-						itemType='https://schema.org/Thing'
-						itemProp='item'
-						href={link}
-					>
-						{/*<meta itemProp='name' content={text} />*/}
-						{/*<meta itemProp='url' content={link} />*/}
-						{text}
+				<span className='link-wrapper' key={index}>
+					<Link href={link}>
+						<a className='block'>{text}</a>
 					</Link>
-					<meta itemProp='position' content={index + 1} />
 					{index < size - 1 ? this.getRightArrowSvg() : null}
 				</span>
 			);
 		});
 
-		return (
-			<div
-				itemScope
-				itemType='https://schema.org/BreadcrumbList'
-				className='bread-crumb-wrapper notranslate'
-			>
-				{links}
-			</div>
-		);
+		return <div className='bread-crumb-wrapper notranslate'>{links}</div>;
 	}
 }
 

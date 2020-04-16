@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import Gen from 'Utils/gen';
 import ImageUtils from 'Utils/imageUtils';
 import Price from 'Components/common/price';
@@ -29,95 +29,99 @@ const SearchProductCard = ({
 		: listingPrice.get('otherPricesExist');
 	const currencyCode = unavailable ? '' : listingPrice.get('currencyCode');
 	return (
-		<Link className='block' to={clickUrl} onClick={clickEvent}>
-			<div className={`search-product-card-wrapper ${className || ''}`}>
-				<div className='product-card'>
-					<div className='product-image-wrapper'>
-						<div
-							className='product-image'
-							style={{
-								backgroundImage: `url(${ImageUtils.getImgixImageUrlFixed(
-									imageURL,
-									300,
-									300,
-								)})`,
-							}}
-						/>
-					</div>
-					<div className='product-content-wrapper'>
-						<div className='product-content-left'>
-							{category.get('name') ? (
-								<div className='category-name'>
-									<span>{category.get('name')}</span>
-								</div>
-							) : (
-								''
-							)}
-							<h5
-								className={`product-title ${
-									unavailable ? 'unavailable' : ''
-								}`}
-							>
-								{Gen.truncateWithEllipsis({
-									text: name,
-									limit: 54,
-								})}
-							</h5>
-							{unavailable ? (
-								<p className='product-unavailable'>
-									<LSpan>
-										`{strings.CMN_UNAVAILABLE}{' '}
-										{strings.CMN_NOW}`
-									</LSpan>
-								</p>
-							) : (
-								''
-							)}
-						</div>
-						<div className='product-content-right clearfix'>
-							{otherPricesExist ? (
-								<div className='product-from-text'>
-									<LSpan>{strings.CMN_FROM}</LSpan>
-								</div>
-							) : null}
-							<Price
-								className='original-price'
-								currencyCode={currencyCode}
-								amount={
-									originalPrice > finalPrice
-										? originalPrice
-										: null
-								}
-							/>
-							<Price
-								className='final-price'
-								currencyCode={currencyCode}
-								amount={finalPrice}
+		<Link className='block' href={clickUrl} onClick={clickEvent}>
+			<a className='block'>
+				<div
+					className={`search-product-card-wrapper ${className || ''}`}
+				>
+					<div className='product-card'>
+						<div className='product-image-wrapper'>
+							<div
+								className='product-image'
+								style={{
+									backgroundImage: `url(${ImageUtils.getImgixImageUrlFixed(
+										imageURL,
+										300,
+										300,
+									)})`,
+								}}
 							/>
 						</div>
-						<div className='product-detail'>
-							<div className='product-detail-left'>
-								{neighbourhood ? (
-									<div className='product-neighbourhood'>
-										<span>{neighbourhood}</span>
+						<div className='product-content-wrapper'>
+							<div className='product-content-left'>
+								{category.get('name') ? (
+									<div className='category-name'>
+										<span>{category.get('name')}</span>
 									</div>
+								) : (
+									''
+								)}
+								<h5
+									className={`product-title ${
+										unavailable ? 'unavailable' : ''
+									}`}
+								>
+									{Gen.truncateWithEllipsis({
+										text: name,
+										limit: 54,
+									})}
+								</h5>
+								{unavailable ? (
+									<p className='product-unavailable'>
+										<LSpan>
+											`{strings.CMN_UNAVAILABLE}{' '}
+											{strings.CMN_NOW}`
+										</LSpan>
+									</p>
 								) : (
 									''
 								)}
 							</div>
-							<div className='product-detail-right'>
-								{cityName && cityName !== neighbourhood ? (
-									<div className='product-city'>
-										<span>{cityName}</span>
+							<div className='product-content-right clearfix'>
+								{otherPricesExist ? (
+									<div className='product-from-text'>
+										<LSpan>{strings.CMN_FROM}</LSpan>
 									</div>
-								) : (
-									''
-								)}
+								) : null}
+								<Price
+									className='original-price'
+									currencyCode={currencyCode}
+									amount={
+										originalPrice > finalPrice
+											? originalPrice
+											: null
+									}
+								/>
+								<Price
+									className='final-price'
+									currencyCode={currencyCode}
+									amount={finalPrice}
+								/>
+							</div>
+							<div className='product-detail'>
+								<div className='product-detail-left'>
+									{neighbourhood ? (
+										<div className='product-neighbourhood'>
+											<span>{neighbourhood}</span>
+										</div>
+									) : (
+										''
+									)}
+								</div>
+								<div className='product-detail-right'>
+									{cityName && cityName !== neighbourhood ? (
+										<div className='product-city'>
+											<span>{cityName}</span>
+										</div>
+									) : (
+										''
+									)}
+								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-			</div>
+			</a>
 		</Link>
 	);
 };

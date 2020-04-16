@@ -4,15 +4,17 @@ import { fetchProductList } from './productList';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
 import StateUtils from 'Utils/stateUtils';
-import UrlUtils from 'Utils/urlUtils';
-import { notify } from 'Utils/notify';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { notify } from 'Components/core/common/notify';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import { getApiLanguageParameter } from 'Utils/fetchUtils';
 
 export const fetchSuperCategoriesAll = ({ lang = 'en' }) => (
 	dispatch,
 	getState,
 ) => {
-	const langParam = lang ? `&language=${lang}` : '';
-	const url = `${UrlUtils.getApiCDNBaseUrl({
+	const langParam = getApiLanguageParameter(lang);
+	const url = `${getApiCDNBaseUrl({
 		state: getState(),
 	})}/api/v1/category/top/list?fetch-long-form=false${langParam}`;
 	if (!StateUtils.shouldFetch(getState(), url, 10)) return Promise.resolve();
@@ -26,6 +28,7 @@ export const fetchSuperCategoriesAll = ({ lang = 'en' }) => (
 			);
 		})
 		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			notify.showNetworkError(err);
 		});
@@ -36,8 +39,8 @@ export const fetchCategoriesByCityCodeWithDepth = ({
 	depth = 0,
 	lang = 'en',
 }) => (dispatch, getState) => {
-	const langParam = lang ? `&language=${lang}` : '';
-	const url = `${UrlUtils.getApiCDNBaseUrl({
+	const langParam = getApiLanguageParameter(lang);
+	const url = `${getApiCDNBaseUrl({
 		state: getState(),
 	})}/api/v1/category/top/list-by/city/${cityCode}?depth=${depth}${langParam}`;
 	if (!StateUtils.shouldFetch(getState(), url, 10)) return Promise.resolve();
@@ -55,6 +58,7 @@ export const fetchCategoriesByCityCodeWithDepth = ({
 			);
 		})
 		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			notify.showNetworkError(err);
 		});
@@ -65,8 +69,8 @@ export const fetchCategoriesByIdWithDepth = ({
 	depth = 0,
 	lang = 'en',
 }) => (dispatch, getState) => {
-	const langParam = lang ? `&language=${lang}` : '';
-	const url = `${UrlUtils.getApiCDNBaseUrl({
+	const langParam = getApiLanguageParameter(lang);
+	const url = `${getApiCDNBaseUrl({
 		state: getState(),
 	})}/api/v1/category/get/${categoryId}?depth=${depth}${langParam}`;
 	if (!StateUtils.shouldFetch(getState(), url, 10)) return Promise.resolve();
@@ -85,6 +89,7 @@ export const fetchCategoriesByIdWithDepth = ({
 			return json;
 		})
 		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			notify.showNetworkError(err);
 		});
@@ -119,7 +124,7 @@ export const fetchCategoryAndProductsByCategoryId = ({
 	dispatch(fetchCategoriesByIdWithDepth({ categoryId, depth: 0, lang })).then(
 		json => {
 			const categories = fromJS(json);
-			if (categories.size > 0) {
+			if (categories && categories.size > 0) {
 				const category = categories.get(0);
 				const { cityCode } = category;
 				return dispatch(

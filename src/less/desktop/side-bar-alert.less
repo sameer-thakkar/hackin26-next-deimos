@@ -9,6 +9,7 @@
 	.side-bar-alert-container {
 		opacity: 1;
 		.-transition();
+
 		&.hide {
 			opacity: 0;
 			height: 0;
@@ -18,6 +19,7 @@
 		.alert-text-container {
 			display: flex;
 			align-items: center;
+
 			.left-container {
 				svg {
 					width: 4.5em;
@@ -47,7 +49,9 @@
 			color: @white;
 			height: 3.8em;
 			line-height: 3.8em;
+
 			input {
+				color: @charcoal;
 				width: 100%;
 				padding: 0.5em 1em;
 				border: solid 1px @gray-ba;
@@ -59,7 +63,7 @@
 		.alert-button {
 			.-border-radius(3px);
 			text-align: center;
-			margin-top: 1em;
+			margin-top: 3em;
 			color: @white;
 			text-transform: uppercase;
 			height: 3.8em;
@@ -76,30 +80,36 @@
 
 	.success-container {
 		opacity: 1;
+
 		&.hide {
 			opacity: 0;
 			height: 0;
 			display: none;
 		}
+
 		display: flex;
 		justify-content: center;
 		align-items: center;
 		flex-direction: column;
+
 		.success-svg {
 			> svg {
-				height: 4em;
-				width: 4em;
+				height: 7em;
+				width: 7em;
 				margin-bottom: 1em;
 			}
 		}
+
 		.success-heading-container {
 			.success-heading {
 				font-size: 1.3em;
 				.-bold();
 			}
 		}
+
 		.success-text-container {
 			margin-top: 1em;
+
 			.success-text {
 			}
 		}

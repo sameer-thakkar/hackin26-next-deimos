@@ -17,6 +17,7 @@ class BookingDetails extends Record(
 		peopleProfile: new PeopleProfile(),
 		pricePayable: null,
 		seatInfos: null,
+		tourGroupId: null,
 		tourHid: null,
 		tourId: null,
 	},
@@ -26,6 +27,7 @@ class BookingDetails extends Record(
 	public inventoryDate: string;
 	public inventoryTime: string;
 	public calipsoPriceProfileHid: number;
+	public tourGroupId: number;
 	public tourId: number;
 	public tourHid: number;
 	public peopleProfile: PeopleProfile;
@@ -35,8 +37,8 @@ class BookingDetails extends Record(
 	public bookables: List<Bookable>;
 	public clientCurrency: string;
 	public clientLanguage: string;
-	public billableValue: number;
-	public itineraryComment: string;
+	public billableValue?: number;
+	public itineraryComment?: string;
 }
 
 export default BookingDetails;

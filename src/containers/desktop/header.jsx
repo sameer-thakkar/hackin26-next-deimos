@@ -1,7 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { browserHistory } from 'react-router';
+import Router from 'next/router';
+
 /* Utils */
 import StateUtils from 'Utils/stateUtils';
 import ImageUtils from 'Utils/imageUtils';
@@ -10,27 +11,29 @@ import EmbedSvg from 'Components/core/common/embedSVG';
 import CancellationBadge from 'Components/mobile/cancellationBadge';
 import Logo from '../common/logo';
 import ProductUtils from 'Utils/productUtils';
+import { constructCityURL } from 'Utils/urlUtils';
 
 class BookingFlowHeaderElem extends React.PureComponent {
 	static propTypes = {
 		id: PropTypes.string.isRequired,
 		product: PropTypes.object.isRequired,
+		currentCityCode: PropTypes.string,
 	};
 
 	onGoBackClicked = () => {
-		browserHistory.goBack();
+		Router.back();
 	};
 
 	getProductImage() {
 		const { product } = this.props;
 		const imageUrl = ProductUtils.getPrimaryImageUrl(product);
-		return ImageUtils.getImgixImageUrlFixed(imageUrl, 1200, 400);
+		return ImageUtils.getImgixImageUrlFixed(imageUrl, 400, 300, 30);
 	}
 
 	bookingPageSvg = require('Static/svg/booking-page.svg');
 
 	render() {
-		const { product } = this.props;
+		const { product, currentCityCode } = this.props;
 		const { name } = product;
 		return (
 			<div className='booking-page-header'>
@@ -41,7 +44,7 @@ class BookingFlowHeaderElem extends React.PureComponent {
 				/>
 				<div className='booking-slot'>
 					<div className='booking-slot-left'>
-						<Logo clickUrl='/' />
+						<Logo clickUrl={constructCityURL(currentCityCode)} />
 						<div
 							className='product-name-wrapper'
 							onClick={this.onGoBackClicked}
@@ -63,6 +66,7 @@ class BookingFlowHeaderElem extends React.PureComponent {
 
 const mapStateToProps = (state, ownProps) => ({
 	product: StateUtils.getProduct(state, ownProps.id),
+	currentCityCode: StateUtils.getCurrentCityCode(state),
 });
 
 const BookingHeader = connect(mapStateToProps)(BookingFlowHeaderElem);

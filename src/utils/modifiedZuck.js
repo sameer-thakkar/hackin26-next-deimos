@@ -428,9 +428,10 @@ export const getZuckInstance = (timeline, options) => {
 						playVideoItem([items[0], items[1]], true);
 					}
 
-					option('callbacks', 'onView')(
-						zuck.internalData['currentStory'],
-					);
+					option(
+						'callbacks',
+						'onView',
+					)(zuck.internalData['currentStory']);
 				}
 			}, transitionTime + 50);
 		};

@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import EnvUtils from 'Utils/envUtils';
 import EmbedSVG from 'Components/core/common/embedSVG';
-import UrlUtils from 'Utils/urlUtils';
+import { getBaseUrl } from 'Utils/urlUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { DEVICE_TYPE } from 'Constants/constants';
 import LoginWrapper from './loginWrapper';
@@ -28,7 +28,7 @@ class FriendsInviteComponent extends React.Component {
 
 	getShareItems = () => {
 		const { referralToken, user } = this.props;
-		const shareUrl = `${UrlUtils.getBaseUrl()}/invite/${referralToken}`;
+		const shareUrl = `${getBaseUrl()}/invite/${referralToken}`;
 		if (!referralToken) {
 			return (
 				<div>
@@ -43,7 +43,6 @@ class FriendsInviteComponent extends React.Component {
 			);
 		}
 		return (
-			/* eslint-disable max-len */
 			<div className='share-items-list'>
 				<a
 					href={`mailto:?subject=Join Headout and go out on an exprience now.&body=Hey. Signup with Headout using my invite link and get $10 ${shareUrl}`}

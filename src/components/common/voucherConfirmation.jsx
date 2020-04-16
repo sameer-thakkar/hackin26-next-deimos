@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import BookingUtils from 'Utils/bookingUtils';
 import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
 import StringUtils from 'Utils/stringUtils';
@@ -14,6 +14,7 @@ import Conditional from '../core/common/conditional';
 import ProductUtils from 'Utils/productUtils';
 import { isSeatmap } from 'Utils/bookingFlowUtils';
 import SeatmapUtils from 'Utils/seatmapUtils';
+import { PROFILE_PAGE_TAB } from 'Constants/constants';
 
 const VoucherConfirmation = ({
 	product,
@@ -71,7 +72,7 @@ const VoucherConfirmation = ({
 				<div className='product-details'>
 					<div className='order-id'>
 						<LSpan className='light-text'>
-							{strings.CNFCM_RESERVATION}
+							{strings.CNFCM_RESERVATION}&nbsp;
 						</LSpan>
 						<span className='bold-text'>{bookingId}</span>
 					</div>
@@ -136,9 +137,14 @@ const VoucherConfirmation = ({
 					<Conditional if={showViewBooking}>
 						<div className='view-booking'>
 							<Link
-								to={`/profile/bookings?nav=BOOKING&tab=UPCOMING&orderId=${orderId}`}
+								href={`/profile/bookings?nav=BOOKING&tab=UPCOMING&orderId=${orderId}`}
+								as={`/profile/bookings?nav=BOOKING&tab=UPCOMING&orderId=${orderId}`}
 							>
-								<LSpan>{strings.BPOC_VIEW_RESERVATION}</LSpan>
+								<a>
+									<LSpan>
+										{strings.BPOC_VIEW_RESERVATION}
+									</LSpan>
+								</a>
 							</Link>
 						</div>
 					</Conditional>

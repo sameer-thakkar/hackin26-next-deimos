@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import LSpan from '../core/common/localizedTags/localizedSpan';
 
 class SidebarComponent extends React.Component {
@@ -17,14 +17,16 @@ class SidebarComponent extends React.Component {
 		return (
 			<Link
 				className='sidebar-component-link-wrapper block'
-				to={this.props.clickUrl}
+				href={this.props.clickUrl}
 			>
-				<div
-					className={`sidebar-component ${selected} ${className ||
-						''}`}
-				>
-					<LSpan>{displayText}</LSpan>
-				</div>
+				<a className='sidebar-component-link-wrapper block'>
+					<div
+						className={`sidebar-component ${selected} ${className ||
+							''}`}
+					>
+						<LSpan>{displayText}</LSpan>
+					</div>
+				</a>
 			</Link>
 		);
 	}

@@ -16,18 +16,16 @@
 
 			.display-flex {
 				display: flex;
-				align-items: flex-start;
-			}
-
-			span {
-				font-size: 1.3rem;
+				align-items: center;
+				height: 24px;
 			}
 
 			svg {
 				width: 1.8em;
 				height: 1.8em;
 				fill: @charcoal;
-				margin-right: 1.2em;
+				margin-right: 6px;
+				margin-left: 1em;
 
 				&.tooltip-svg {
 					margin-left: 0.5em;
@@ -94,15 +92,22 @@
 
 		.seat-map-wrapper {
 			width: 37.5em;
-			margin-top: -5em;
+			margin-top: -12em;
 			padding: 0;
-			height: auto;
+			height: 60vh;
+			position: fixed;
 
 			.svg-map-display-wrapper {
+				height: 100%;
+				width: 100%;
 				max-height: none;
 
 				.seating-chart-svg {
+					height: 100%;
+					width: 100%;
 					svg {
+						height: 100%;
+						width: 100%;
 						display: block;
 						margin: auto;
 					}
@@ -125,7 +130,7 @@
 		.times-wrapper {
 			height: ~'calc(100vh - @{booking-page-header-height})';
 			flex: 1;
-			max-width: 130em;
+			max-width: 120em;
 			overflow-y: auto;
 			margin: auto;
 

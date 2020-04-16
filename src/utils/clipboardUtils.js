@@ -1,5 +1,5 @@
 /* eslint-disable indent,indent */
-import { notify } from './notify';
+import { notify } from 'Components/core/common/notify';
 
 class ClipboardUtils {
 	static copyTextToClipboard = (text, successText) => {

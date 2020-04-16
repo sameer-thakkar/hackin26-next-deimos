@@ -51,8 +51,21 @@ const formatUserFields = userFields =>
 		return fieldStruct;
 	});
 
+// Sorting the timeslots by time, assuming that the startTime values are all in a standard 'HH:MM:SS' format
 const createInventoryMapByDateVariant = inventoryMapByDate =>
-	inventoryMapByDate.map(y => y.groupBy(z => String(z.get('tourId'))));
+	inventoryMapByDate.map(y =>
+		y
+			.groupBy(z => String(z.get('tourId')))
+			.map(v =>
+				v.sort(
+					(a, b) =>
+						parseFloat(
+							String(a.get('startTime')).replace(':', ''),
+						) -
+						parseFloat(String(b.get('startTime')).replace(':', '')),
+				),
+			),
+	);
 
 const createInventoryMapByDateTime = inventoryMapByDate =>
 	inventoryMapByDate.map(y => y.groupBy(z => String(z.get('startTime'))));

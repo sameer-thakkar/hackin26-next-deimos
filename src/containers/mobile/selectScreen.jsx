@@ -22,7 +22,8 @@ import DateList from './horizontalDateList';
 import BottomBar from './bottomBar';
 import { strings } from 'Constants/strings';
 import {
-	BOOKING_FLOW_SELECT_SUBSTAGE,
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_SUBSTAGE,
 	VARIANT_FLOW_TYPE,
 } from 'Constants/constants';
 
@@ -100,7 +101,7 @@ class selectScreen extends React.PureComponent {
 		});
 		Analytics.trackEvent({
 			eventName: 'Calendar Viewed',
-			tourGroupId: id,
+			tourGroupID: id,
 			calendarType: 'popup',
 			flowType: isMultiVariant
 				? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
@@ -154,7 +155,8 @@ class selectScreen extends React.PureComponent {
 		const nextUrl = getBookingFlowUrl({
 			productId: id,
 			lang: langPrefix,
-			stage: BOOKING_FLOW_SELECT_SUBSTAGE.PAX,
+			stage: BOOKING_FLOW_STAGE.SELECT,
+			subStage: BOOKING_FLOW_SUBSTAGE.PAX,
 			date: selectedDate,
 			time: selectedTime,
 			variantId: selectedVariantId,
@@ -335,10 +337,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 });
 
 const selectScreenPage = withRouter(
-	connect(
-		mapStateToProps,
-		mapDispatchToProps,
-	)(selectScreen),
+	connect(mapStateToProps, mapDispatchToProps)(selectScreen),
 );
 const DeferredPageComp = loaderUntilDeferred(selectScreenPage, PageLoader);
 export default DeferredPageComp;

@@ -1,6 +1,6 @@
 import { Map } from 'immutable';
 import { COOKIE, HEADER, TIME } from 'Constants/constants';
-import UrlUtils from 'Utils/urlUtils';
+import { getApiBaseUrl, getQueryObjectFromUrl } from 'Utils/urlUtils';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
 import ServerUtils from './serverUtils';
@@ -38,7 +38,7 @@ const setUserAgentCookie = (req, res) => {
 const initCookies = () => (req, res, next) => {
 	try {
 		if (!req.cookies[COOKIE.SANDBOX_ID]) {
-			fetch(`${UrlUtils.getApiBaseUrl()}/api/v1/session/ping`, {
+			fetch(`${getApiBaseUrl()}/api/v1/session/ping`, {
 				headers: {
 					...req.headers,
 					Accept: 'application/json',
@@ -66,7 +66,7 @@ const initCookies = () => (req, res, next) => {
 		// set User-Agent Cookie (Hacky way to check IE from Server Side)
 		setUserAgentCookie(req, res);
 
-		const query = UrlUtils.getQueryObjectFromUrl(req.url);
+		const query = getQueryObjectFromUrl(req.url);
 		if (query) {
 			if (query.currency) {
 				res.cookie(COOKIE.CURRENT_CURRENCY, query.currency, {

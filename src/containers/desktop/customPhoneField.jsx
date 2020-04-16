@@ -13,7 +13,7 @@ import {
 import StateUtils from 'Utils/stateUtils';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { checkPhoneNumberValidity } from 'Utils/validationUtils';
-import WebEngage from 'Components/common/webEngage';
+import Analytics from 'Utils/analytics';
 
 class CustomPhoneField extends React.Component {
 	static propTypes = {
@@ -106,7 +106,7 @@ class CustomPhoneField extends React.Component {
 				`+${countryDialCode}`,
 			);
 			onUserDetailsChange(id, newUserField);
-			WebEngage.setUserAttributes({
+			Analytics.setUserAttributes({
 				phoneCountryName: selectedCountry.name,
 				countryDialCode,
 			});
@@ -147,8 +147,8 @@ class CustomPhoneField extends React.Component {
 		const {
 			hasToShake,
 			shouldValidate,
-			correctnessHTML,
-			correctnessClass,
+			errorMessage,
+			inputStateClass,
 		} = data;
 		const { userCountryCode } = userGeoLocation;
 		const defaultCountry = userCountryCode
@@ -217,11 +217,9 @@ class CustomPhoneField extends React.Component {
 							</span>
 						</div>
 					</div>
-					{correctnessHTML ? (
-						<span
-							className={`correctness-feedback ${correctnessClass}`}
-						>
-							{correctnessHTML}
+					{errorMessage ? (
+						<span className={`error-feedback ${inputStateClass}`}>
+							{errorMessage}
 						</span>
 					) : null}
 				</div>
@@ -234,18 +232,18 @@ class CustomPhoneField extends React.Component {
 		const { incorrectHTML } = this.props;
 		const hasToShake = isEdited && !this.isValid() && !isFocused;
 		const shouldValidate = isEdited && !isFocused;
-		let correctnessHTML = '';
-		let correctnessClass = '';
+		let errorMessage = '';
+		let inputStateClass = '';
 		if (shouldValidate) {
 			const isValid = this.isValid();
-			correctnessHTML = isValid ? '' : incorrectHTML;
-			correctnessClass = isValid ? 'correct' : 'wrong';
+			errorMessage = isValid ? '' : incorrectHTML;
+			inputStateClass = isValid ? 'correct' : 'wrong';
 		}
 		const data = {
 			hasToShake,
 			shouldValidate,
-			correctnessHTML,
-			correctnessClass,
+			errorMessage,
+			inputStateClass,
 		};
 		return this.getPhoneFieldHTML(data);
 	};
@@ -307,8 +305,5 @@ const mapDispatchToProps = dispatch => ({
 });
 
 export default withRouter(
-	connect(
-		mapStateToProps,
-		mapDispatchToProps,
-	)(CustomPhoneField),
+	connect(mapStateToProps, mapDispatchToProps)(CustomPhoneField),
 );

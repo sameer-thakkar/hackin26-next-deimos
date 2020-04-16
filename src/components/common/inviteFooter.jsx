@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import Button from '../core/common/button';
 import EmbedSVG from '../core/common/embedSVG';
 
@@ -44,21 +44,23 @@ class InviteFooter extends React.PureComponent {
 					</div>
 					<div className='button-wrapper'>
 						<Link
-							to={appDownloadLink}
+							href={appDownloadLink}
 							target='_blank'
 							onClick={() => {
 								trackClick(componentName, barText);
 							}}
 						>
-							<Button styleClassName='download-app-button'>
-								<div className='download-svg'>
-									<EmbedSVG
-										path={this.rcInviteSvg}
-										symbolID='download'
-									/>
-								</div>
-								<div className='bar-text'>{barText}</div>
-							</Button>
+							<a>
+								<Button styleClassName='download-app-button'>
+									<div className='download-svg'>
+										<EmbedSVG
+											path={this.rcInviteSvg}
+											symbolID='download'
+										/>
+									</div>
+									<div className='bar-text'>{barText}</div>
+								</Button>
+							</a>
 						</Link>
 						}
 					</div>

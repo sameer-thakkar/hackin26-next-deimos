@@ -3,8 +3,6 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Analytics from 'Utils/analytics';
 import StateUtils from 'Utils/stateUtils';
-import { changePage } from 'Actions/page';
-import { PAGE_TYPES } from 'Constants/constants';
 import EmbedSVG from 'Components/core/common/embedSVG';
 import EnvUtils from 'Utils/envUtils';
 
@@ -59,13 +57,5 @@ ErrorElements.propTypes = {
 };
 
 const Error = connect(mapStateToProps)(ErrorElements);
-
-// fetch cities and categories for header
-const preRender = ({ store }) => {
-	const { dispatch } = store;
-	return Promise.all([dispatch(changePage(PAGE_TYPES.ERROR))]);
-};
-
-Error.preRender = preRender;
 
 export default Error;

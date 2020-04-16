@@ -24,9 +24,7 @@ const paths = [
 	<IndexRoute
 		key='nonCitiesFeedPage'
 		getComponent={(location, cb) => {
-			import('Containers/desktop/nonCitiesFeedPage.jsx').then(
-				loadRoute(cb),
-			);
+			import('Containers/desktop/homePage.jsx').then(loadRoute(cb));
 		}}
 	/>,
 	<Route
@@ -70,7 +68,8 @@ const paths = [
 				require => {
 					callback(
 						null,
-						require('Containers/desktop/tourListPage.jsx').default,
+						require('../containers/desktop/tourListPage.jsx')
+							.default,
 					);
 				},
 				'DesktopTourListPage',
@@ -88,7 +87,7 @@ const paths = [
 	/>,
 	<Route
 		key='profilePage'
-		path='profile(/bookings)'
+		path='profile(/:tab)'
 		getComponent={(location, cb) => {
 			import('Containers/desktop/profilePage.jsx').then(loadRoute(cb));
 		}}
@@ -180,32 +179,33 @@ const paths = [
 			}}
 		/>
 		<Route
-			key='oldCheckoutScreen-checkout'
-			path='checkout'
-			getComponent={(location, cb) => {
-				import('Containers/desktop/oldCheckoutScreen.jsx')
-					.then(loadRoute(cb))
-					.catch(errorLoading);
-			}}
-		/>
-		<Route
-			key='seatmapCheckoutScreen'
+			key='CheckoutWrapper'
 			path='seatmap-checkout'
 			getComponent={(location, cb) => {
-				import('Containers/desktop/seatmapCheckoutScreen.jsx')
+				import('Containers/desktop/checkoutWrapper.jsx')
 					.then(loadRoute(cb))
 					.catch(errorLoading);
 			}}
 		/>
 		<Route
-			key='oldCheckoutScreen-svg-checkout'
+			key='CheckoutWrapper'
 			path='svg-checkout'
 			getComponent={(location, cb) => {
-				import('Containers/desktop/oldSvgCheckoutScreen.jsx')
+				import('Containers/desktop/checkoutWrapper.jsx')
 					.then(loadRoute(cb))
 					.catch(errorLoading);
 			}}
 		/>
+		<Route
+			key='CheckoutWrapper'
+			path='checkout'
+			getComponent={(location, cb) => {
+				import('Containers/desktop/checkoutWrapper.jsx')
+					.then(loadRoute(cb))
+					.catch(errorLoading);
+			}}
+		/>
+
 		<Route
 			key='paymentVerification'
 			path='payment-verification/:piid'
@@ -315,6 +315,15 @@ const paths = [
 		path='help'
 		getComponent={(location, cb) => {
 			import('Containers/desktop/helpPage.jsx').then(loadRoute(cb));
+		}}
+	/>,
+	<Route
+		key='attractionTrackerPage'
+		path='help/attractions-tracker'
+		getComponent={(location, cb) => {
+			import('Components/common/attractionTrackerPage.jsx').then(
+				loadRoute(cb),
+			);
 		}}
 	/>,
 ];

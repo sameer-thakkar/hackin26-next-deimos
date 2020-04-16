@@ -49,6 +49,6 @@ export default class GroupSelection extends React.Component {
 
 	render() {
 		const groupComponent = this.getGroupComponent();
-		return <div className='group-selection-wrapper'>{groupComponent}</div>;
+		return <div className='w-full'>{groupComponent}</div>;
 	}
 }

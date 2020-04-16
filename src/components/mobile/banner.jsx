@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Link from 'next/link'
+import Link from 'next/link';
 import DangerousHTML from 'Components/core/common/dangerousHTML';
 import { PAGE_TYPES } from 'Constants/constants';
 import LazyImage from 'Components/core/common/lazyImage';
@@ -55,7 +55,9 @@ class BannerComp extends React.Component {
 		const { banner } = this.props;
 		const { redirectUrl } = banner;
 		return redirectUrl ? (
-			<Link href={redirectUrl}>{this.getBannerHtml()}</Link>
+			<Link href={redirectUrl}>
+				<a>{this.getBannerHtml()}</a>
+			</Link>
 		) : (
 			this.getBannerHtml()
 		);

@@ -1,21 +1,24 @@
 import React from 'react';
-import { withCookies } from 'react-cookie';
-import ProductPageDescriptorsBase from '../common/productPageDescriptors';
+import TourDescriptor from 'Components/common/tourDescriptor';
+import PropTypes from 'prop-types';
+import { getDescriptorList } from 'Utils/productUtils';
 
-/**
- * Product page descriptors
- */
+const ProductPageDescriptors = ({ product, cookies }) => (
+	<div className='product-page-descriptors'>
+		{getDescriptorList(product, cookies)
+			.filter(x => x)
+			.map((item, i) => (
+				<TourDescriptor
+					icon={item.icon}
+					label={item.label}
+					key={'descriptor'.concat(i)}
+				/>
+			))}
+	</div>
+);
 
-class ProductPageDescriptors extends ProductPageDescriptorsBase {
-	getDescriptorHTMLFromList = () => (
-		<div className='product-page-descriptors'>
-			{this.getDescriptorList()}
-		</div>
-	);
+ProductPageDescriptors.propTypes = {
+	product: PropTypes.object.isRequired,
+};
 
-	render() {
-		return this.getDescriptorHTMLFromList();
-	}
-}
-
-export default withCookies(ProductPageDescriptors);
+export default ProductPageDescriptors;

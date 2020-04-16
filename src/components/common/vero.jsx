@@ -65,7 +65,7 @@ class Vero extends React.Component {
 		(function() {
 			var ve = document.createElement('script');
 			ve.type = 'text/javascript';
-			ve.async = true;
+			ve.defer = true;
 			ve.src = '//d3qxef4rp70elm.cloudfront.net/m.js';
 			var s = document.getElementsByTagName('script')[0];
 			s.parentNode.insertBefore(ve, s);

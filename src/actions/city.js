@@ -1,3 +1,4 @@
+import Cookies from 'nookies';
 import { COOKIE, CUSTOM_DIMENSIONS_KEYS } from 'Constants/constants';
 import Analytics from 'Utils/analytics';
 
@@ -10,13 +11,12 @@ export const cityActions = {
 	RECEIVE_CITIES_V2: 'RECEIVE_CITIES_V2',
 };
 
-export const changeCity = ({ cityCode = 'NEW_YORK', cookies }) => {
-	if (cookies) {
-		cookies.set(COOKIE.CURRENT_CITY_CODE, cityCode, {
-			httpOnly: false,
-			path: '/',
-		});
-	}
+export const changeCity = ({ cityCode = 'NEW_YORK', context = {} }) => {
+	Cookies.set(context, COOKIE.CURRENT_CITY_CODE, cityCode, {
+		httpOnly: false,
+		path: '/',
+	});
+
 	// Updating the custom dimension: City
 	Analytics.sendVariableToDataLayer({
 		name: CUSTOM_DIMENSIONS_KEYS.CITY,

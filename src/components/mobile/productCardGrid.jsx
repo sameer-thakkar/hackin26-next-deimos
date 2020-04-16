@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import ProductCardComp from './productCardComponent';
 import DummyProductCard from 'Components/common/dummyProductCard';
 import wrapWithOnVisible from 'Components/core/common/wrapWithOnVisible';
@@ -15,6 +15,7 @@ class ProductCardGrid extends React.PureComponent {
 		className: PropTypes.string,
 		showCityName: PropTypes.bool.isRequired,
 		horizontal: PropTypes.bool,
+		showMoreLinkHref: PropTypes.string,
 	};
 
 	onContainerMount = el => {
@@ -55,6 +56,7 @@ class ProductCardGrid extends React.PureComponent {
 			showMoreLink,
 			className,
 			showMoreText,
+			showMoreLinkHref,
 		} = this.props;
 		const ProductCard = this.ProductCard;
 		let productCardComps = productIds
@@ -66,8 +68,10 @@ class ProductCardGrid extends React.PureComponent {
 			));
 		}
 		const viewAllLink = showMoreLink ? (
-			<Link className='show-more' to={showMoreLink}>
-				<LSpan>{showMoreText}</LSpan>
+			<Link as={showMoreLink} href={showMoreLinkHref}>
+				<a className='show-more'>
+					<LSpan>{showMoreText}</LSpan>
+				</a>
 			</Link>
 		) : (
 			''

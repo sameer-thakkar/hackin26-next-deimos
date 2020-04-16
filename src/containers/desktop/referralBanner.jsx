@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import Button from 'Components/core/common/button';
 import EmbedSVG from 'Components/core/common/embedSVG';
 import Conditional from 'Components/core/common/conditional';
@@ -145,7 +145,7 @@ class ReferralBannerElements extends React.Component {
 											/>
 										) : (
 											<Link
-												to={appDownloadLink}
+												href={appDownloadLink}
 												target='_blank'
 												onClick={() => {
 													trackClick(
@@ -154,17 +154,19 @@ class ReferralBannerElements extends React.Component {
 													);
 												}}
 											>
-												<Button styleClassName='download-app-button'>
-													<div className='download-svg'>
-														<EmbedSVG
-															path={this.svg}
-															symbolID='download'
-														/>
-													</div>
-													<div className='bar-text'>
-														{barText}
-													</div>
-												</Button>
+												<a>
+													<Button styleClassName='download-app-button'>
+														<div className='download-svg'>
+															<EmbedSVG
+																path={this.svg}
+																symbolID='download'
+															/>
+														</div>
+														<div className='bar-text'>
+															{barText}
+														</div>
+													</Button>
+												</a>
 											</Link>
 										)}
 									</div>
@@ -182,9 +184,6 @@ const mapStateToProps = state => ({
 	user: StateUtils.getUser(state),
 });
 
-const ReferralBanner = connect(
-	mapStateToProps,
-	null,
-)(ReferralBannerElements);
+const ReferralBanner = connect(mapStateToProps, null)(ReferralBannerElements);
 
 export default ReferralBanner;

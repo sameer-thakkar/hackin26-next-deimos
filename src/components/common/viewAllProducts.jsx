@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import { strings } from 'Constants/strings';
 
 class ViewAllProducts extends React.Component {
@@ -8,6 +8,8 @@ class ViewAllProducts extends React.Component {
 		title: PropTypes.string,
 		buttonText: PropTypes.string,
 		viewAllLink: PropTypes.string.isRequired,
+		href: PropTypes.string.isRequired,
+		filterQuery: PropTypes.bool,
 	};
 
 	constructor(props) {
@@ -16,13 +18,15 @@ class ViewAllProducts extends React.Component {
 	}
 
 	render() {
-		const { title, viewAllLink, buttonText } = this.props;
+		const { title, viewAllLink, buttonText, href } = this.props;
 		return (
-			<Link className='view-all-products-wrapper block' to={viewAllLink}>
-				{title ? <h4 className='view-all-title'>{title}</h4> : null}
-				<div className='view-all-button'>
-					{buttonText || strings.CMN_VIEW_ALL}
-				</div>
+			<Link href={href} as={viewAllLink}>
+				<a className='view-all-products-wrapper block'>
+					{title ? <h4 className='view-all-title'>{title}</h4> : null}
+					<div className='view-all-button'>
+						{buttonText || strings.CMN_VIEW_ALL}
+					</div>
+				</a>
 			</Link>
 		);
 	}

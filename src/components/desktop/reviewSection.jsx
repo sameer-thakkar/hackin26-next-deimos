@@ -5,7 +5,6 @@ import PropTypes from 'prop-types';
 import ReviewElement from './reviewElement';
 import ProductUtils from 'Utils/productUtils';
 import Conditional from '../core/common/conditional';
-
 import RatingBar from './ratingBar';
 import Rating from '../common/rating';
 import LSpan from '../core/common/localizedTags/localizedSpan';
@@ -40,7 +39,7 @@ export default class ReviewSection extends React.PureComponent {
 		this.props.userReviews.slice(0, showCount);
 
 	render() {
-		const { product, collapsed, userReviews, lang } = this.props;
+		const { product, collapsed, userReviews, params } = this.props;
 
 		if (!product || !userReviews) {
 			return null;
@@ -84,7 +83,7 @@ export default class ReviewSection extends React.PureComponent {
 			this.props.totalReviews || this.props.userReviews.size;
 		const reviewsPageUrl = ProductUtils.getReviewsPageUrl({
 			product,
-			paramLang: lang,
+			paramLang: params.lang,
 		});
 		return (
 			<div className='reviews-section'>
@@ -109,16 +108,24 @@ export default class ReviewSection extends React.PureComponent {
 				{collapsed ? (
 					<Conditional if={this.state.showCount < totalReviews}>
 						<Link
-							className='show-more-reviews-link block'
-							href={reviewsPageUrl}
-							target='_blank'
-							rel='nofollow noreferrer noopener'
+							as={reviewsPageUrl}
+							href={`${
+								params.lang ? `/[lang]` : ''
+							}/reviews/[id][...slug]`}
 						>
-							<div className='show-more-button'>
-								<span>
-									<LSpan>{strings.RP_SHOW_ALL_REVIEWS}</LSpan>
-								</span>
-							</div>
+							<a
+								className='show-more-reviews-link block'
+								target='_blank'
+								rel='nofollow noreferrer noopener'
+							>
+								<div className='show-more-button'>
+									<span>
+										<LSpan>
+											{strings.RP_SHOW_ALL_REVIEWS}
+										</LSpan>
+									</span>
+								</div>
+							</a>
 						</Link>
 					</Conditional>
 				) : (

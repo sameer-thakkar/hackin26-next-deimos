@@ -9,7 +9,7 @@ class Person extends Record({
 	public type: string;
 	public price: number;
 	public ageFrom: object;
-	public ageTo: number;
+	public ageTo?: number;
 
 	constructor(props) {
 		super(props);

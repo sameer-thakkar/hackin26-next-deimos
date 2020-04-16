@@ -32,9 +32,9 @@ class AvailabilityText extends React.PureComponent {
 						</Conditional>
 						<Conditional if={!isSeatmapFlow}>
 							{remaining === 1
-								? strings.VPVI_SEAT_LEFT
+								? strings.VPVI_TICKET_LEFT
 								: strings.formatString(
-										strings.VPVI_SEATS_LEFT,
+										strings.VPVI_TICKETS_LEFT,
 										remaining,
 								  )}
 						</Conditional>

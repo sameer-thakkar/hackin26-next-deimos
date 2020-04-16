@@ -7,10 +7,9 @@ import Analytics from 'Utils/analytics';
 import { validateBookingData } from 'Utils/validationUtils';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
 import CheckoutDetailsComponent from './checkoutDetailsComponent';
-import { notify } from 'Utils/notify';
+import { notify } from 'Components/core/common/notify';
 import CashbackEligible from './cashbackEligible';
 import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
-import { showCashbackInfoSection } from 'Utils/bookingFlowUtils';
 import ProductFooterButton from './productFooterButton';
 import EmbedSvg from 'Components/core/common/embedSVG';
 import ApplePay from 'Components/core/common/applePay';
@@ -20,6 +19,7 @@ import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { BOOKING_STATUS, PAYMENT_METHOD } from 'Constants/constants';
 import Conditional from 'Components/core/common/conditional';
+import { showCashbackInfoSection } from 'Utils/hostUtils';
 
 class ProductMainPayment extends ProductMainCheckoutBase {
 	static propTypes = {

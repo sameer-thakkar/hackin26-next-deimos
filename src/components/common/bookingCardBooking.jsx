@@ -4,6 +4,8 @@ import Rating from './rating';
 import DateUtils from 'Utils/dateUtils';
 import EmbedSVG from '../core/common/embedSVG';
 import BestPriceGuaranteed from '../desktop/bestPriceGuaranteed';
+import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import { strings } from 'Constants/strings';
 
 const BookingCardBooking = ({
 	name,
@@ -39,11 +41,13 @@ const BookingCardBooking = ({
 				</div>
 				<div className='booking-card-selection'>
 					<div className='selection-header'>
-						<span>Booking Details</span>
+						<LSpan>
+							{strings.CARD_BOOKING_TITLE.BOOKING_DETAILS}
+						</LSpan>
 					</div>
 					<div className='selection-detail'>
 						<div className='selection-detail-left'>
-							<span>Date</span>
+							<LSpan>{strings.CARD_BOOKING_TITLE.DATE}</LSpan>
 						</div>
 						<div className='selection-detail-right'>
 							<span>{date}</span>
@@ -51,7 +55,7 @@ const BookingCardBooking = ({
 					</div>
 					<div className='selection-detail'>
 						<div className='selection-detail-left'>
-							<span>Time</span>
+							<LSpan>{strings.CARD_BOOKING_TITLE.TIME}</LSpan>
 						</div>
 						<div className='selection-detail-right'>
 							<span>{emptyDetail}</span>
@@ -59,7 +63,7 @@ const BookingCardBooking = ({
 					</div>
 					<div className='selection-detail'>
 						<div className='selection-detail-left'>
-							<span>Seats</span>
+							<LSpan>{strings.CARD_BOOKING_TITLE.SEATS}</LSpan>
 						</div>
 						<div className='selection-detail-right'>
 							<span>{emptyDetail}</span>

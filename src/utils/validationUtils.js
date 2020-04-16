@@ -71,7 +71,7 @@ export const checkFullName = fullName => {
 };
 
 export const checkEmail = email => {
-	const regex = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/; // eslint-disable-line max-len
+	const regex = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 	return regex.test(email) && !email.endsWith('.con');
 };
 
@@ -224,9 +224,13 @@ export const getPaymentFieldErrorMessage = name => {
 };
 
 const isNumberExcludedFromValidation = (phoneNumber, startsWith, minDigits) => {
-	Raven.captureMessage(
-		`Invalid Phone number: ${phoneNumber} Country Code: ${startsWith}  Reason: Specific Country Issue)`,
-	);
+	Raven.captureMessage(INVALID_PHONE_NUMBER_ERROR, {
+		extra: {
+			countryCode: startsWith,
+			phoneNumber,
+			Reason: 'Specific Country Issue',
+		},
+	});
 	return !!(
 		phoneNumber.startsWith(startsWith) &&
 		phoneNumber.length >= minDigits &&
@@ -393,7 +397,7 @@ export const validateBookingDetails = booking => {
 	const numberOfTixError = () =>
 		getTotalPassengersFromBooking(booking) > 0
 			? ''
-			: 'Please select at least one ticket';
+			: 'Please select at least one ticket to continue.';
 
 	const userFieldsError = () => {
 		const userFieldsValidity = validateUserFieldsInBookingData(booking);
@@ -425,7 +429,7 @@ export const validateBookingDataOnCheckoutPage = ({
 	const numberOfTixError = () =>
 		getTotalPassengersFromBooking(booking) > 0
 			? ''
-			: 'Please select at least one ticket';
+			: 'Please select at least one ticket to continue.';
 
 	const maxNumberOfBookingError = () =>
 		getTotalPassengersFromBooking(booking) > maxNumber

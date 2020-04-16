@@ -1,8 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import cookie from 'js-cookie';
-import {withRouter} from 'next/router';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
 import CitySelectorSearchStrip from 'Components/common/citySelectorSearchStrip';
@@ -14,6 +12,7 @@ import {
 	HEADOUT_SUPPORT_LINE,
 	PAGE_TYPES,
 	SEARCH_LOCATION,
+	SORT_TYPE,
 } from 'Constants/constants';
 import {
 	getWhitelistedCategoryIds,
@@ -21,7 +20,12 @@ import {
 	showCategories,
 } from 'Utils/hostUtils';
 import LogUtils from 'Utils/logUtils';
-import UrlUtils from 'Utils/urlUtils';
+import {
+	constructCityURL,
+	doesLocationIncludeString,
+	getBaseUrl,
+	getWebPathString,
+} from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
 import Loader from 'Components/common/loader';
 import HoverLink from 'Components/desktop/hoverLink';
@@ -32,8 +36,8 @@ import {
 	fetchSuperCategoriesAll,
 } from 'Thunks/category';
 import EmbedSVG from 'Components/core/common/embedSVG';
-import CurrencySelector from 'Components/core/common/currencySelector';
-import LanguageSelector from 'Components/core/common/languageSelector';
+import CurrencySelector from 'Containers/desktop/currencySelector';
+import LanguageSelector from 'Containers/desktop/languageSelector';
 import Logo from './logo';
 import Analytics from 'Utils/analytics';
 import CategoryUtils from 'Utils/categoryUtils';
@@ -41,8 +45,11 @@ import HeaderLoginBoxWrapper from '../desktop/headerLoginBoxWrapper';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
+import Gen from 'Utils/gen';
+import EnvUtils from 'Utils/envUtils';
+import { checkIfClassNameExistsInList } from 'Utils/domUtils';
 
-class HeaderElements extends React.PureComponent {
+class HeaderElements extends React.Component {
 	state = {
 		headerClass: '',
 	};
@@ -50,9 +57,50 @@ class HeaderElements extends React.PureComponent {
 	componentDidMount() {
 		const { onMountDispatch, currentCityCode } = this.props;
 		onMountDispatch(currentCityCode);
+		const elem = this.selfRef.current;
+		if (!EnvUtils.isServer()) {
+			const observer = new MutationObserver(
+				(mutationsList, observerRef) => {
+					mutationsList.forEach(mutation => {
+						const removedNodes = mutation.removedNodes;
+						if (
+							mutation.type === 'childList' &&
+							checkIfClassNameExistsInList(
+								removedNodes,
+								'webengage-push-down',
+							)
+						) {
+							if (elem) {
+								elem.style.top = '0';
+							}
+							observerRef.disconnect();
+						}
+						const addedNodes = mutation.addedNodes;
+						if (
+							mutation.type === 'childList' &&
+							checkIfClassNameExistsInList(
+								addedNodes,
+								'webengage-push-down',
+							)
+						) {
+							this.setState({
+								additionalPopupNodeLoaded: true,
+							});
+						}
+					});
+				},
+			);
+			observer.observe(document, {
+				childList: true,
+				subtree: true,
+				attributes: true,
+				characterData: false,
+			});
+		}
 	}
 
-	componentDidUpdate(prevProps) {
+	componentDidUpdate(prevProps, prevState) {
+		const { additionalPopupNodeLoaded } = this.state;
 		const { dispatchFromNonCities, currentCityCode } = this.props;
 		if (
 			typeof prevProps.currentCityCode === 'undefined' &&
@@ -60,6 +108,37 @@ class HeaderElements extends React.PureComponent {
 		) {
 			dispatchFromNonCities(currentCityCode);
 		}
+		if (
+			prevState.additionalPopupNodeLoaded !== additionalPopupNodeLoaded &&
+			additionalPopupNodeLoaded
+		) {
+			const elem = this.selfRef && this.selfRef.current;
+			const additionalPopUpNode = Gen.getNodeFromClassName(
+				'webengage-push-down',
+			);
+			let additionalPopUpHeight = Gen.getHeightForContainerInPixels(
+				additionalPopUpNode,
+			);
+			const heightChangeInterval = setInterval(() => {
+				const newAdditionalPopUpHeight = Gen.getHeightForContainerInPixels(
+					additionalPopUpNode,
+				);
+				if (
+					newAdditionalPopUpHeight === additionalPopUpHeight &&
+					newAdditionalPopUpHeight
+				) {
+					clearInterval(heightChangeInterval);
+				}
+				if (elem) {
+					elem.style.top = `${newAdditionalPopUpHeight}px`;
+				}
+				additionalPopUpHeight = newAdditionalPopUpHeight;
+			}, 25);
+		}
+	}
+
+	componentDidCatch(err, errInfo) {
+		LogUtils.error(err, errInfo);
 	}
 
 	componentWillUnmount() {
@@ -69,28 +148,34 @@ class HeaderElements extends React.PureComponent {
 	getCollectionsClickUrl = () => {
 		const { paramLang, currentCityCode } = this.props;
 		const langPrefix = paramLang ? `/${paramLang}` : '';
-		return `${langPrefix}/categories/${UrlUtils.getWebPathString(
+		return `${langPrefix}/categories/${getWebPathString(
 			currentCityCode || 'NEW_YORK',
 		)}`;
+	};
+
+	getCollectionsClickHref = () => {
+		const { paramLang } = this.props;
+		const langPrefix = paramLang ? `/[lang]` : '';
+		return `${langPrefix}/categories/[city]`;
 	};
 
 	getProductClickUrl = () => {
 		const { paramLang, currentCityCode } = this.props;
 		const langPrefix = paramLang ? `/${paramLang}` : '';
-		return `${langPrefix}/tours/${UrlUtils.getWebPathString(
+		return `${langPrefix}/tours/${getWebPathString(
 			currentCityCode || 'NEW_YORK',
-		)}?sort-type=POPULARITY`;
+		)}?sort-type=${SORT_TYPE.POPULARITY}`;
 	};
 
 	getFeedClickUrl = () => {
 		const { currentCityCode, paramLang } = this.props;
 		if (currentCityCode) {
 			const langPrefix = paramLang ? `/${paramLang}` : '';
-			return `${UrlUtils.getBaseUrl()}${langPrefix}/cities/${UrlUtils.getWebPathString(
+			return `${getBaseUrl()}${langPrefix}/cities/${getWebPathString(
 				currentCityCode,
 			)}`;
 		}
-		return UrlUtils.getBaseUrl();
+		return getBaseUrl();
 	};
 
 	getCurrencyLanguageText = () => {
@@ -101,6 +186,7 @@ class HeaderElements extends React.PureComponent {
 			currentCityCode,
 			languageMap,
 		} = this.props;
+		if (!citiesMap || !languageMap) return null;
 		const currencyText =
 			currencyCode ||
 			citiesMap.getIn([currentCityCode, 'country', 'currency', 'code']) ||
@@ -143,16 +229,20 @@ class HeaderElements extends React.PureComponent {
 			.slice(0, numCategories)
 			.map(item => (
 				<Link
-					to={CategoryUtils.getCategoryUrl({
+					href={`${
+						paramLang ? '/[lang]' : ''
+					}/category/[id]/[...slug]`}
+					as={CategoryUtils.getCategoryUrl({
 						category: item,
 						paramLang,
 					})}
-					className={'header-element-wrapper block'}
 					key={item.get('id')}
 				>
-					<div className='header-element'>
-						<span>{item.get('displayName')}</span>
-					</div>
+					<a className={'header-element-wrapper block'}>
+						<div className='header-element'>
+							<span>{item.get('displayName')}</span>
+						</div>
+					</a>
 				</Link>
 			));
 	};
@@ -189,6 +279,7 @@ class HeaderElements extends React.PureComponent {
 
 		const headoutPicks = (
 			<HoverLink
+				href={this.getCollectionsClickHref()}
 				to={this.getCollectionsClickUrl()}
 				className={`header-element-wrapper block headout-picks-popup-div${
 					currentCityCode ? ' browse-by-categories-popup' : ''
@@ -204,22 +295,28 @@ class HeaderElements extends React.PureComponent {
 						superCategories={superCategories}
 					/>
 				) : (
-					<LinksDropdown categoriesList={superCategories} />
+					<LinksDropdown
+						categoriesList={superCategories}
+						paramLang={paramLang}
+					/>
 				)}
 			</HoverLink>
 		);
-
 		const bestSellers = (
 			<Link
-				to={this.getProductClickUrl()}
-				className={`header-element-wrapper block ${
-					currentPage === PAGE_TYPES.TOUR_LIST ? 'selected' : ''
-				}`}
+				href={`${this.props.paramLang ? '/[lang]' : ''}/tours/[city]`}
+				as={this.getProductClickUrl()}
 				key='best-sellers'
 			>
-				<div className='header-element'>
-					<LSpan>{strings.HD_BEST_SELLERS}</LSpan>
-				</div>
+				<a
+					className={`header-element-wrapper block ${
+						currentPage === PAGE_TYPES.TOUR_LIST ? 'selected' : ''
+					}`}
+				>
+					<div className='header-element'>
+						<LSpan>{strings.HD_BEST_SELLERS}</LSpan>
+					</div>
+				</a>
 			</Link>
 		);
 
@@ -233,13 +330,12 @@ class HeaderElements extends React.PureComponent {
 			currentCityCode: prevCityCode,
 			onCitySelected,
 			onCityChange,
-			cookies
 		} = this.props;
 		const isSearchPage = this.checkIfSearchPage(this.props);
 		if (isSearchPage && prevCityCode !== nextCityCode) {
-			onCitySelected({ cityCode: nextCityCode, cookies });
+			onCitySelected({ cityCode: nextCityCode });
 		} else {
-			onCityChange({ cityCode: nextCityCode, cookies });
+			onCityChange({ cityCode: nextCityCode });
 		}
 	};
 
@@ -284,6 +380,14 @@ class HeaderElements extends React.PureComponent {
 
 	checkIfSearchPage = props => props.currentPage === PAGE_TYPES.SEARCH_LIST;
 
+	shouldHideHeader = () => {
+		const { currentPage, location } = this.props;
+		return (
+			isBookingFlowPage({ currentPage, location }) ||
+			doesLocationIncludeString('help', location)
+		);
+	};
+
 	componentName = 'header';
 
 	scrollPos = 0;
@@ -294,32 +398,32 @@ class HeaderElements extends React.PureComponent {
 
 	headerSVG = require('Static/svg/header.svg');
 
-	componentDidCatch(err, errInfo) {
-		LogUtils.error(err, errInfo);
-	}
+	selfRef = React.createRef();
 
 	render() {
+		if (this.shouldHideHeader()) return null;
 		const {
 			landingUrl,
+			host,
 			fetchingStatus,
-			currentPage,
 			location,
 			query,
-			host,
-			lang,
-			cookies
+			paramLang,
+			currentCityCode,
 		} = this.props;
-		if (isBookingFlowPage({ currentPage, location })) {
-			return null;
-		}
 		const { headerClass } = this.state;
 		return (
 			<div>
-				<div className='header-wrapper'>
+				<div className='header-wrapper' ref={this.selfRef}>
 					<div className={`header ${headerClass}`.trim()}>
 						<div className='header-first-row'>
 							<div className='left'>
-								<Logo clickUrl={landingUrl || '/'}  location={location}/>
+								<Logo
+									clickUrl={
+										landingUrl ||
+										constructCityURL(currentCityCode)
+									}
+								/>
 								<div className='city-search-box-wrapper'>
 									<CitySelectorSearchStrip
 										searchLocation={SEARCH_LOCATION.TOP}
@@ -327,12 +431,12 @@ class HeaderElements extends React.PureComponent {
 										host={host}
 										location={location}
 										query={query}
-										lang={lang}
+										lang={paramLang}
 									/>
 								</div>
 							</div>
 							<div className='right'>
-								<HeaderLoginBoxWrapper showWishlist={true} cookies={cookies}/>
+								<HeaderLoginBoxWrapper showWishlist={true} />
 							</div>
 							<Loader fetchingStatus={fetchingStatus} />
 						</div>
@@ -342,7 +446,9 @@ class HeaderElements extends React.PureComponent {
 							</div>
 							<div className='right'>
 								<a
-									href={'/help'}
+									href={`${
+										paramLang ? `/${paramLang}` : ''
+									}/help`}
 									className={
 										'header-element-wrapper help-section block'
 									}
@@ -360,9 +466,17 @@ class HeaderElements extends React.PureComponent {
 									isLink={false}
 								>
 									<div className='content-wrapper display-flex'>
-										<LanguageSelector  	host={host}  location={location} query={query}/>
+										<LanguageSelector
+											location={location}
+											query={query}
+											paramLang={paramLang}
+										/>
 										<div className='spacing' />
-										<CurrencySelector />
+										<CurrencySelector
+											location={location}
+											query={query}
+											paramLang={paramLang}
+										/>
 									</div>
 								</HoverLink>
 								<Conditional if={!isWhitelabel({ host })}>
@@ -372,7 +486,12 @@ class HeaderElements extends React.PureComponent {
 										}
 										text={this.getAppText()}
 										isLink={true}
-										to='/app'
+										to={`${
+											paramLang ? `/${paramLang}` : ''
+										}/app`}
+										href={`${
+											paramLang ? `/[lang]` : ''
+										}/app`}
 									/>
 								</Conditional>
 							</div>
@@ -408,12 +527,9 @@ HeaderElements.propTypes = {
 
 const mapStateToProps = (state, ownProps) => {
 	const currentCityCode = StateUtils.getCurrentCityCode(state);
-	const {
-		router: location,
-	} = ownProps;
-	const {query} = location;
-	const {lang} = query;
-	const paramLang = lang || 'en';
+	const { location } = ownProps;
+	const { query } = location;
+	const { lang: paramLang } = query;
 	// fallback to default number on non-cities page
 	let categories;
 	let superCategories;
@@ -442,12 +558,10 @@ const mapStateToProps = (state, ownProps) => {
 	// limit categories to 16 max
 	categories = categories.slice(0, 16);
 	const user = StateUtils.getUser(state);
-	const cookies = cookie.get();
 	return {
 		currentCityCode,
 		user,
 		query,
-		cookies,
 		superCategories,
 		paramLang,
 		location,
@@ -466,6 +580,7 @@ const mapStateToProps = (state, ownProps) => {
 		isBot: StateUtils.isBot(state),
 	};
 };
+
 const mapDispatchToProps = (dispatch, ownProps) => ({
 	onMountDispatch(cityCode) {
 		if (cityCode) {
@@ -473,37 +588,37 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 				fetchCategoriesByCityCodeWithDepth({
 					cityCode,
 					depth: 3,
-					lang: ownProps.lang,
+					lang: ownProps.paramLang,
 				}),
 			);
 		} else {
-			dispatch(fetchSuperCategoriesAll({ lang: ownProps.lang }));
+			dispatch(fetchSuperCategoriesAll({ lang: ownProps.paramLang }));
 		}
 	},
-	onCitySelected: ({ cityCode, cookies }) => {
-		dispatch(changeCity({ cityCode, cookies }));
+	onCitySelected: ({ cityCode }) => {
+		dispatch(changeCity({ cityCode }));
 	},
-	onCityChange({ cityCode, cookies }) {
-		dispatch(changeCity({ cityCode, cookies }));
+	onCityChange({ cityCode }) {
+		dispatch(changeCity({ cityCode }));
 		dispatch(
 			fetchCategoriesByCityCodeWithDepth({
 				cityCode,
 				depth: 3,
-				lang: ownProps.lang,
+				lang: ownProps.paramLang,
 			}),
 		);
 		dispatch(
 			fetchProductList({
 				cityCode,
-				params: 'sort-type=TRENDING',
-				lang: ownProps.lang,
+				params: `sort-type=${SORT_TYPE.TRENDING}`,
+				lang: ownProps.paramLang,
 			}),
 		);
 		dispatch(
 			fetchProductList({
 				cityCode,
-				params: 'sort-type=POPULARITY',
-				lang: ownProps.lang,
+				params: `sort-type=${SORT_TYPE.POPULARITY}`,
+				lang: ownProps.paramLang,
 			}),
 		);
 	},
@@ -512,14 +627,12 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 			fetchCategoriesByCityCodeWithDepth({
 				cityCode,
 				depth: 3,
-				lang: ownProps.lang,
+				lang: ownProps.paramLang,
 			}),
 		);
 	},
 });
 
-const Header =
-	withRouter(connect(mapStateToProps, mapDispatchToProps)(HeaderElements)
-);
+const Header = connect(mapStateToProps, mapDispatchToProps)(HeaderElements);
 
 export default Header;

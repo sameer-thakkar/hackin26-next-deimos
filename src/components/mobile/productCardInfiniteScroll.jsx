@@ -15,7 +15,7 @@ class ProductCardInfiniteScroll extends React.PureComponent {
 		showCityName: PropTypes.bool.isRequired,
 		threshold: PropTypes.number,
 		nextPageUrl: PropTypes.string,
-		nServerRenderedImages: PropTypes.number,
+		imagesInView: PropTypes.number,
 	};
 
 	constructor(...args) {
@@ -42,8 +42,8 @@ class ProductCardInfiniteScroll extends React.PureComponent {
 	};
 
 	mapProductIdToProps = (productId, index) => {
-		const { showCityName, nServerRenderedImages } = this.props;
-		const renderImageInServer = index < (nServerRenderedImages || 0);
+		const { showCityName, imagesInView } = this.props;
+		const renderImageInServer = index < (imagesInView || 0);
 		return { id: productId, showCityName, renderImageInServer };
 	};
 

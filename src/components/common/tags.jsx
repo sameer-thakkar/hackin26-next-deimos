@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router';
+import Link from 'next/link';
 
 class Tags extends React.Component {
 	static propTypes = {
@@ -20,8 +20,8 @@ class Tags extends React.Component {
 		return this.props.tags.map((tag, index) => {
 			const url = this.props.urls[index];
 			return (
-				<Link className='display-tag' key={index} to={url}>
-					{tag}
+				<Link className='display-tag' key={index} href={url}>
+					<a className='display-tag'>{tag}</a>
 				</Link>
 			);
 		});

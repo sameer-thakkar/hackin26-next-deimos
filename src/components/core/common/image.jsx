@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { CDN_IMGIX_BASE_SERVER } from 'Constants/constants';
 import LogUtils from 'Utils/logUtils';
 import EnvUtils from 'Utils/envUtils';
+import LazyLoad from 'react-lazyload';
 
 class Image extends React.PureComponent {
 	constructor(...args) {
@@ -28,9 +29,7 @@ class Image extends React.PureComponent {
 		const otherProps = this.getOtherProps();
 		const isImgixUrl = /imgix/.test(url);
 		/* eslint-disable jsx-a11y/img-has-alt */
-		if (!isImgixUrl) {
-			return <img src={url} {...otherProps} />;
-		}
+		if (!isImgixUrl) return <img src={url} {...otherProps} />;
 		const strippedUrl = url ? url.split('?')[0] : '';
 		const cdnUrl = strippedUrl.replace(
 			'headout-s3.imgix.net',
@@ -72,6 +71,7 @@ class Image extends React.PureComponent {
 
 	render() {
 		const { render } = this.state;
+		const { height } = this.props;
 		const otherProps = this.getOtherProps();
 		/* eslint-disable jsx-a11y/img-has-alt */
 		if (render) {
@@ -79,8 +79,10 @@ class Image extends React.PureComponent {
 		}
 		return (
 			<React.Fragment>
-				<noscript>{this.getRenderedImage()}</noscript>
-				<img data-src={this.props.url} {...otherProps} />
+				<LazyLoad height={height}>
+					<noscript>{this.getRenderedImage()}</noscript>
+					<img data-src={this.props.url} {...otherProps} />
+				</LazyLoad>
 			</React.Fragment>
 		);
 		/* eslint-enable jsx-a11y/img-has-alt */

@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import CityCard from '../common/cityCardV2';
-import UrlUtils from 'Utils/urlUtils';
+import { getWebPathString } from 'Utils/urlUtils';
 import CircularList from '../common/circularList';
 import ArrowButtonList from '../common/arrowButtonList';
 
@@ -33,7 +33,10 @@ class SearchCityCardList extends React.Component {
 			<CityCard
 				city={city}
 				key={index}
-				clickUrl={`/search?q=${query}&c=${UrlUtils.getWebPathString(
+				clickUrl={`/search?q=${query}&c=${getWebPathString(
+					String(city.get('cityCode')),
+				)}`}
+				pageHref={`/search?q=${query}&c=${getWebPathString(
 					String(city.get('cityCode')),
 				)}`}
 			/>

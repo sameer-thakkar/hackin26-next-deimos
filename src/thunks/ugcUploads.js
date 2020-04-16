@@ -3,18 +3,19 @@ import UGCUpload from 'Models/UGCUpload';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
-import UrlUtils from 'Utils/urlUtils';
-import { notify } from 'Utils/notify';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { notify } from 'Components/core/common/notify';
 import {
 	setUGCUploadsByCategory,
 	setUGCUploadsByTourGroup,
 } from 'Actions/ugcUploads';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchUGCUploadsByCategory = ({ categoryId, params }) => (
 	dispatch,
 	getState,
 ) => {
-	const url = `${UrlUtils.getApiCDNBaseUrl({
+	const url = `${getApiCDNBaseUrl({
 		state: getState(),
 	})}/api/v1/ugc/category/${categoryId}?${params}`;
 
@@ -38,6 +39,7 @@ export const fetchUGCUploadsByCategory = ({ categoryId, params }) => (
 			dispatch(setUGCUploadsByCategory(categoryId, userIdToUploadsMap));
 		})
 		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			notify.showNetworkError(err);
 			dispatch(decrementAPICount());
@@ -48,7 +50,7 @@ export const fetchUGCUploadsByProduct = ({ tourGroupId }) => (
 	dispatch,
 	getState,
 ) => {
-	const url = `${UrlUtils.getApiCDNBaseUrl({
+	const url = `${getApiCDNBaseUrl({
 		state: getState(),
 	})}/api/v1/ugc/tour-group/${tourGroupId}`;
 
@@ -66,6 +68,7 @@ export const fetchUGCUploadsByProduct = ({ tourGroupId }) => (
 			dispatch(setUGCUploadsByTourGroup(tourGroupId, userIdToUploadsMap));
 		})
 		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			notify.showNetworkError(err);
 			dispatch(decrementAPICount());

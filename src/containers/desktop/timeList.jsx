@@ -21,6 +21,7 @@ import Dropdown from 'Components/core/common/dropdown';
 import VariantSchedule from 'Components/desktop/variantSchedule';
 /* Constants */
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
+import Gen from 'Utils/gen';
 
 class TimeList extends React.PureComponent {
 	static propTypes = {
@@ -40,6 +41,12 @@ class TimeList extends React.PureComponent {
 	};
 
 	componentDidMount() {
+		const {
+			booking: { selectedDate },
+		} = this.props;
+		if (!selectedDate) {
+			return;
+		}
 		this.computeTimeInventoryMap(this.props);
 		const isFlexiStartTime = this.getTimeItemsToDisplay()
 			.insertFlexiStartTime;
@@ -97,7 +104,7 @@ class TimeList extends React.PureComponent {
 		let flexiToursTimeInventoryMap;
 		if (flexiToursMap.size > 0) {
 			insertFlexiStartTime = true;
-			const flexiToursIds = this.takeOutKeys(flexiToursMap);
+			const flexiToursIds = Gen.takeOutKeys(flexiToursMap);
 			flexiToursTimeInventoryMap = this.timeInventoryMap.filter(
 				x =>
 					flexiToursIds.indexOf(String(x.getIn([0, 'tourId']))) ===
@@ -122,7 +129,7 @@ class TimeList extends React.PureComponent {
 	) => {
 		/* Find flexi variant items possible and pass that inventory list to calculate the min price possible */
 		const flexiToursMap = getFlexiTours(tourMap);
-		const flexiToursIds = this.takeOutKeys(flexiToursMap);
+		const flexiToursIds = Gen.takeOutKeys(flexiToursMap);
 		// Doing map here to support the getMinPriceTag func which expects something like
 		// {id: {invObj}}
 		// Here we have {id: {0: {invObj}}}
@@ -352,6 +359,9 @@ class TimeList extends React.PureComponent {
 			booking: { selectedDate },
 			pricing,
 		} = nextProps;
+		if (!selectedDate) {
+			return;
+		}
 		// Check how this can be done better.
 		const timeSlotsInvMap = pricing
 			.getIn(['inventoryMap', selectedDate])
@@ -380,7 +390,6 @@ class TimeList extends React.PureComponent {
 		}
 	}
 
-	takeOutKeys = obj => obj.keySeq().toArray();
 	/*
 		Important: Check for TGIDs while making changes.
 			2920 (Single variant case),
@@ -391,7 +400,11 @@ class TimeList extends React.PureComponent {
 	render() {
 		const {
 			pricing: { inventoryStructure },
+			booking: { selectedDate },
 		} = this.props;
+		if (!selectedDate) {
+			return null;
+		}
 		let timeListHtml;
 		if (
 			isSingleVariantProduct(inventoryStructure) &&
@@ -421,8 +434,5 @@ const mapDispatchToProps = dispatch => ({
 	},
 });
 
-const TimeListWrapper = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(TimeList);
+const TimeListWrapper = connect(mapStateToProps, mapDispatchToProps)(TimeList);
 export default TimeListWrapper;

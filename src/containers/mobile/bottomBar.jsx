@@ -8,6 +8,7 @@ import {
 	getBookingFlowUrl,
 	isFlexiStart,
 	isSingleVariantProduct,
+	hasSeatingChart,
 } from 'Utils/bookingFlowUtils';
 import Button from 'Components/core/common/button';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
@@ -42,7 +43,7 @@ class BottomBarElements extends React.PureComponent {
 	}
 
 	onClick = () => {
-		const { replaceUrl, id, nextUrl } = this.props;
+		const { replaceUrl, id, nextUrl, pricing } = this.props;
 		const routeChange = replaceUrl
 			? browserHistory.replace
 			: browserHistory.push;
@@ -52,7 +53,9 @@ class BottomBarElements extends React.PureComponent {
 			routeChange(
 				getBookingFlowUrl({
 					productId: id,
-					stage: BOOKING_FLOW_STAGE.CHECKOUT,
+					stage: hasSeatingChart(pricing)
+						? BOOKING_FLOW_STAGE.SVG_CHECKOUT
+						: BOOKING_FLOW_STAGE.CHECKOUT,
 				}),
 			);
 		}

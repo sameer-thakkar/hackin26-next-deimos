@@ -19,12 +19,38 @@
 			height: 6rem;
 			border-radius: 50%;
 		}
+
 		.category-title {
 			color: @charcoal;
 			margin-top: 0.7rem;
+
 			span {
 				font-size: 0.9em;
 				white-space: normal;
+			}
+		}
+	}
+}
+
+.circular-categories-container {
+	.view-all-link-wrapper {
+		display: none;
+	}
+
+	&.view-all {
+		position: relative;
+		padding-top: 4.25em;
+		transform: translateY(-4.25em);
+		margin-bottom: -4.25em;
+
+		.view-all-link-wrapper {
+			display: block;
+			position: absolute;
+			top: 0;
+			right: 2em;
+
+			a {
+				text-decoration: none;
 			}
 		}
 	}

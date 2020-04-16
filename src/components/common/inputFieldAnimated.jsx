@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import Conditional from '../core/common/conditional';
 import { PREFIX_TOGGLE_CLASS } from 'Constants/constants';
 
-class InputFieldAnimated extends React.PureComponent {
+class InputFieldAnimated extends React.Component {
 	static propTypes = {
 		className: PropTypes.string.isRequired,
 		label: PropTypes.string,
@@ -17,6 +17,7 @@ class InputFieldAnimated extends React.PureComponent {
 		onBlur: PropTypes.func,
 		onFocus: PropTypes.func,
 		prefix: PropTypes.string,
+		placeholder: PropTypes.string,
 	};
 
 	onChange = e => {
@@ -61,6 +62,7 @@ class InputFieldAnimated extends React.PureComponent {
 			autoFocus,
 			autoComplete,
 			prefix,
+			placeholder,
 		} = this.props;
 		return (
 			<div className='input-field-animated-wrapper'>
@@ -82,6 +84,7 @@ class InputFieldAnimated extends React.PureComponent {
 						onFocus={this.onFocus}
 						autoFocus={autoFocus}
 						autoComplete={autoComplete || 'off'}
+						placeholder={placeholder}
 					/>
 					<label htmlFor={className}>{label}</label>
 				</div>

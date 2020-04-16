@@ -31,8 +31,7 @@ ServerPageElements.propTypes = {
 const mapStateToProps = state => {
 	const serverStatus = state.get('serverStatus');
 	const { pageUrl, statusCode } = serverStatus;
-	const location = {};
-	return { pageUrl, statusCode , location};
+	return { pageUrl, statusCode };
 };
 
 const ServerPage = withRouter(connect(mapStateToProps)(ServerPageElements));

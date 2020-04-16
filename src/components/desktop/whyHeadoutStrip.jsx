@@ -1,44 +1,30 @@
-/* Node modules */
 import React from 'react';
 import PropTypes from 'prop-types';
-import {withRouter} from 'next/router';
-/* Comps */
+import { connect } from 'react-redux';
+import { withRouter } from 'next/router';
 import EmbedSvg from '../core/common/embedSVG';
-/* Const */
 import { strings } from 'Constants/strings';
 import LSpan from '../core/common/localizedTags/localizedSpan';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
-import UrlUtils from "Utils/urlUtils";
-import PlatformUtils from "Utils/platformUtils";
+import PlatformUtils from 'Utils/platformUtils';
+import TrustSvg from 'Static/svg/trust.svg';
+import { doesLocationIncludeString } from 'Utils/urlUtils';
+import StateUtils, { getDomainLogoConfig } from 'Utils/stateUtils';
 
-class WhyHeadoutStrip extends React.PureComponent {
+class WhyHeadoutStrip extends React.Component {
 	static propTypes = {
 		footerMode: PropTypes.bool,
 		host: PropTypes.string.isRequired,
+		location: PropTypes.object.isRequired,
 	};
 
-	constructor(props) {
-		super(props);
-		this.bookingFlowSvgs = require('Static/svg/trust.svg');
-	}
-
-	shouldShowWhyTrustElement = () => {
-		const { router : location} = this.props;
-		return (
-			PlatformUtils.isDesktop() &&
-			!UrlUtils.doesLocationIncludeString('svg-variant', location) &&
-			!UrlUtils.doesLocationIncludeString('seatmap-variant', location) &&
-			!UrlUtils.doesLocationIncludeString('help', location)
-		);
-	};
-
-	getWhyBlock(svg, title, description) {
+	getWhyBlock = (symbol, title, description) => {
 		return (
 			<div className='why-block'>
 				<EmbedSvg
 					className='block-svg'
-					path={this.bookingFlowSvgs}
-					symbolID={svg}
+					path={TrustSvg}
+					symbolID={symbol}
 				/>
 				<LSpan className='block-title'>{title}</LSpan>
 				<LSpan className='block-description'>{description}</LSpan>
@@ -46,22 +32,28 @@ class WhyHeadoutStrip extends React.PureComponent {
 		);
 	};
 
+	shouldHideStrip = () => {
+		const { router: location, host } = this.props;
+		return (
+			host.startsWith('book.') ||
+			isNonHeadoutWhitelabel({ host }) ||
+			doesLocationIncludeString('svg-variant', location) ||
+			doesLocationIncludeString('seatmap-variant', location) ||
+			doesLocationIncludeString('help', location)
+		);
+	};
+
 	render() {
-		if(!this.shouldShowWhyTrustElement()){
+		if (!PlatformUtils.isDesktop() || this.shouldHideStrip()) {
 			return null;
 		}
-		const { host } = this.props;
-		const isNonHeadoutWhitelabelHost = isNonHeadoutWhitelabel({ host });
-		if (isNonHeadoutWhitelabelHost) {
-			return null;
-		}
-		const feefoStarsSvg = (
-			<div>
-				{'4.4/5  '}
+		const trustpilotSubsection = (
+			<div className='trustpilot-stars'>
+				<span className='trustpilot-stars-text'>{'4.4/5'}</span>
 				<EmbedSvg
 					className='block-svg'
-					path={this.bookingFlowSvgs}
-					symbolID='feefo-stars'
+					path={TrustSvg}
+					symbolID='trustpilot-stars'
 				/>
 			</div>
 		);
@@ -77,8 +69,8 @@ class WhyHeadoutStrip extends React.PureComponent {
 					)}
 					<hr className='vertical-separator' />
 					{this.getWhyBlock(
-						'feefo-logo',
-						feefoStarsSvg,
+						'trustpilot-logo',
+						trustpilotSubsection,
 						strings.GWHS_ITEMS_MOBILE[1].description,
 					)}
 					<hr className='vertical-separator' />
@@ -99,4 +91,8 @@ class WhyHeadoutStrip extends React.PureComponent {
 	}
 }
 
-export default withRouter(WhyHeadoutStrip);
+const mapStateToProps = state => ({
+	host: StateUtils.getHost(state),
+});
+
+export default withRouter(connect(mapStateToProps, null)(WhyHeadoutStrip));

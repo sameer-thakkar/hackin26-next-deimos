@@ -19,7 +19,6 @@ import DangerousHTML from '../core/common/dangerousHTML';
 import { strings } from 'Constants/strings';
 import Conditional from '../core/common/conditional';
 import ImageUtils from 'Utils/imageUtils';
-import noSSR from '../core/common/noSSR';
 import EnvUtils from 'Utils/envUtils';
 import Analytics from 'Utils/analytics';
 import InputFieldValidated from '../common/inputFieldValidated';
@@ -151,7 +150,6 @@ class TimerPopup extends React.PureComponent {
 	static propTypes = {
 		location: PropTypes.object,
 		city: PropTypes.object,
-		params: PropTypes.object,
 	};
 
 	constructor(props) {
@@ -182,9 +180,9 @@ class TimerPopup extends React.PureComponent {
 	}
 
 	componentDidUpdate(prevProps) {
-		const { location, city, params } = this.props;
+		const { location, city } = this.props;
 		if (prevProps.location !== location || prevProps.city !== city) {
-			this.bannerInfo = Gen.getBannerInfo(location, city, params);
+			this.bannerInfo = Gen.getBannerInfo(location, city);
 		}
 	}
 
@@ -573,4 +571,4 @@ class TimerPopup extends React.PureComponent {
 	}
 }
 
-export default noSSR(TimerPopup);
+export default TimerPopup;

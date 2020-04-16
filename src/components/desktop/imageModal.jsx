@@ -14,11 +14,13 @@ class ImageModal extends React.Component {
 		e.preventDefault();
 		this.props.onClose();
 	};
+
 	bodyClick = e => {
 		if (e.target.className.trim() === 'image-modal-image') {
 			this.props.onBodyClick();
 		}
 	};
+
 	outsideClick = e => {
 		if (e.target.className.trim() === 'core-modal-container') {
 			this.close(e);

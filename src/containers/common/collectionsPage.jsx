@@ -1,18 +1,21 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { List } from 'immutable';
-import { Cookies } from 'react-cookie';
+import { List, Map } from 'immutable';
 import { changeCity } from 'Actions/city';
 import EnvUtils from 'Utils/envUtils';
-import UrlUtils from 'Utils/urlUtils';
+import { getApiString, getBaseUrl, getWebPathString } from 'Utils/urlUtils';
 import CategoryUtils from 'Utils/categoryUtils';
 import StateUtils from 'Utils/stateUtils';
 import Gen from 'Utils/gen';
 import { fetchCities } from 'Thunks/city';
 import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
 import { changePage } from 'Actions/page';
-import { PAGE_TYPES, SEO_META_DESC } from 'Constants/constants';
+import {
+	ACTIVE_LANGUAGE_CODES,
+	PAGE_TYPES,
+	SEO_META_DESC,
+} from 'Constants/constants';
 import Analytics from 'Utils/analytics';
 
 export class CollectionsPageElements extends React.Component {
@@ -24,7 +27,7 @@ export class CollectionsPageElements extends React.Component {
 		cityDisplayName: PropTypes.string.isRequired,
 		onMountDispatch: PropTypes.func.isRequired,
 		onCityChange: PropTypes.func.isRequired,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		categoryMap: PropTypes.instanceOf(Map).isRequired,
 	};
 
 	componentDidMount() {
@@ -34,15 +37,15 @@ export class CollectionsPageElements extends React.Component {
 		Analytics.sendPageView({
 			pageType: Analytics.PageTypes.COLLECTION_LIST_SCREEN,
 		});
-		const { cityCode, cookies } = this.props;
-		this.props.onMountDispatch({ cityCode, cookies });
+		const { cityCode } = this.props;
+		this.props.onMountDispatch({ cityCode });
 		this.updateDocumentTitle();
 	}
 
 	componentDidUpdate(prevProps) {
-		const { cityCode, cookies } = this.props;
+		const { cityCode } = this.props;
 		if (prevProps.cityCode !== cityCode) {
-			prevProps.onCityChange({ cityCode, cookies });
+			prevProps.onCityChange({ cityCode });
 		}
 		this.updateDocumentTitle();
 	}
@@ -63,7 +66,7 @@ export class CollectionsPageElements extends React.Component {
 }
 
 export const mapStateToProps = (state, ownProps) => {
-	const cityCode = UrlUtils.getApiString(ownProps.params.city);
+	const cityCode = getApiString(ownProps.params.city);
 	const cityDisplayName = state.getIn([
 		'city',
 		'citiesMap',
@@ -82,6 +85,7 @@ export const mapStateToProps = (state, ownProps) => {
 		.filter(x => x !== null);
 	return {
 		citiesMap: state.getIn(['city', 'citiesMap']),
+		categoryMap: StateUtils.getCategoryMap(state),
 		categories,
 		superCategories,
 		superCategoryIds,
@@ -91,7 +95,7 @@ export const mapStateToProps = (state, ownProps) => {
 };
 
 export const mapDispatchToProps = (dispatch, ownProps) => ({
-	onMountDispatch({ cityCode, cookies }) {
+	onMountDispatch({ cityCode }) {
 		dispatch(changePage(PAGE_TYPES.COLLECTIONS));
 		dispatch(
 			fetchCategoriesByCityCodeWithDepth({
@@ -100,9 +104,9 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 				lang: ownProps.params.lang,
 			}),
 		);
-		dispatch(changeCity({ cityCode, cookies }));
+		dispatch(changeCity({ cityCode }));
 	},
-	onCityChange({ cityCode, cookies }) {
+	onCityChange({ cityCode }) {
 		dispatch(
 			fetchCategoriesByCityCodeWithDepth({
 				cityCode,
@@ -110,7 +114,7 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 				lang: ownProps.params.lang,
 			}),
 		);
-		dispatch(changeCity({ cityCode, cookies }));
+		dispatch(changeCity({ cityCode }));
 	},
 });
 
@@ -129,24 +133,24 @@ const getCityDisplayName = ({ store }) => {
 const getTitle = ({ store }) =>
 	CollectionsPageElements.retrieveTitle(getCityDisplayName({ store }));
 
-const getCanonicalUrl = ({ params }) =>
-	`${UrlUtils.getBaseUrl()}/categories/${UrlUtils.getWebPathString(
-		params.city,
-	)}`;
+const getCanonicalUrl = ({ params: { lang, city } }) => {
+	const langPrefix = lang && lang.toUpperCase() !== 'EN' ? `/${lang}` : ``;
+	return `${getBaseUrl()}${langPrefix}/categories/${getWebPathString(city)}`;
+};
 
 const getMetaDescription = ({ store }) =>
 	`Explore the best things to do in ${getCityDisplayName({
 		store,
-	})} with Headout. ${SEO_META_DESC}`; // eslint-disable-line max-len
+	})} with Headout. ${SEO_META_DESC}`;
 
 const isNoIndex = () => true;
 
-const fetchData = ({ store, params, cookies }) => {
+const fetchData = ({ store, params }) => {
 	const currentCityCode = Gen.getSanitizedCityName(params.city);
 	return Promise.all([
 		store.dispatch(changePage(PAGE_TYPES.COLLECTIONS)),
 		store.dispatch(fetchCities()),
-		store.dispatch(changeCity({ cityCode: currentCityCode, cookies })),
+		store.dispatch(changeCity({ cityCode: currentCityCode })),
 		store.dispatch(
 			fetchCategoriesByCityCodeWithDepth({
 				cityCode: currentCityCode,
@@ -157,17 +161,33 @@ const fetchData = ({ store, params, cookies }) => {
 	]);
 };
 
+const getMetaTags = ({ params }) => {
+	const tags = ACTIVE_LANGUAGE_CODES.map(lang => {
+		return {
+			rel: 'alternate',
+			hreflang: lang.toLowerCase(),
+			href: `${getBaseUrl()}${
+				lang.toLowerCase() !== 'en' ? `/${lang}` : ``
+			}/categories/${getWebPathString(params.city)}`,
+		};
+	});
+	tags.push({
+		rel: 'alternate',
+		hreflang: 'x-default',
+		href: `${getBaseUrl()}/categories/${getWebPathString(params.city)}`,
+	});
+	return tags;
+};
+
 const serverFunctions = {
 	isNoIndex,
 	getTitle,
 	getCanonicalUrl,
+	getMetaTags,
 	getMetaDescription,
 	preRender: fetchData,
 };
-const connectCollectionsPage = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-);
+const connectCollectionsPage = connect(mapStateToProps, mapDispatchToProps);
 
 export default CollectionsPageElements;
 export { serverFunctions, connectCollectionsPage };

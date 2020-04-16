@@ -262,9 +262,6 @@ const mapDispatchToProps = dispatch => ({
 	},
 });
 
-const TimeList = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(VerticalTimeList);
+const TimeList = connect(mapStateToProps, mapDispatchToProps)(VerticalTimeList);
 
 export default TimeList;

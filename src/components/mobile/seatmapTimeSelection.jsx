@@ -7,9 +7,13 @@ import SeatmapSeatsColumn from './seatmapSeatsColumn';
 import PricingUtils from 'Utils/pricingUtils';
 import Analytics from 'Utils/analytics';
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
-import { EXPERIMENTS, VARIANTS } from 'Constants/experiments';
-import { resolveBucket } from 'Utils/experiments/experimentUtils';
 import SeatmapUtils from 'Utils/seatmapUtils';
+import { notify } from 'Components/core/common/notify';
+import { strings } from 'Constants/strings';
+import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
+import Gen from 'Utils/gen';
+import EnvUtils from 'Utils/envUtils';
+import { checkIfClassNameExistsInList } from 'Utils/domUtils';
 
 class SeatmapTimeSelection extends VariantTimeSelectionBase {
 	state = {
@@ -22,16 +26,12 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 		iframeInitCompleted: () => {
 			const iframeWindow = this.seatmapIframe.contentWindow;
 			const { currency } = this.props.product;
-			const experiment = EXPERIMENTS.MOBILE_SEATMAP_MINIMAP_EXPERIMENT;
-			const variant = resolveBucket(experiment, this.props.cookies);
-
 			if (this.props.filteredTime && iframeWindow) {
 				iframeWindow.initPlugin({
 					date: this.props.date,
 					time: this.props.filteredTime,
 					currencyCode: currency ? currency.get('code') : null,
 					deviceType: 'MOBILE',
-					minimapEnabled: variant === VARIANTS.SHOW_MINIMAP,
 				});
 			}
 		},
@@ -109,7 +109,13 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 	refreshTime = Date.now();
 
 	componentDidMount() {
-		const { onSlotChange, filteredTime, date, pricing } = this.props;
+		const {
+			onSlotChange,
+			filteredTime,
+			date,
+			pricing,
+			cookies,
+		} = this.props;
 		window.addEventListener('resize', this.onIframeResized);
 		if (date && filteredTime) {
 			onSlotChange({
@@ -120,18 +126,68 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 				),
 			});
 		}
+		const experimentName = 'SEATS_SELECTION_VALIDATION';
+		this.triggerSeatsValidation =
+			getABTestingVariant(experimentName, cookies) === 'SHOW';
+		const elem = this.selfRef.current;
+		if (!EnvUtils.isServer()) {
+			const observer = new MutationObserver(
+				(mutationsList, observerRef) => {
+					mutationsList.forEach(mutation => {
+						if (
+							mutation.type === 'childList' &&
+							checkIfClassNameExistsInList(
+								mutation.removedNodes,
+								'webengage-push-down',
+							)
+						) {
+							if (elem) elem.style.top = '5em';
+							observerRef.disconnect();
+						}
+						const addedNodes = mutation.addedNodes;
+						if (
+							mutation.type === 'childList' &&
+							checkIfClassNameExistsInList(
+								addedNodes,
+								'webengage-push-down',
+							)
+						) {
+							this.setState({
+								additionalPopupNodeLoaded: true,
+							});
+						}
+					});
+				},
+			);
+			observer.observe(document, {
+				childList: true,
+				subtree: true,
+				attributes: true,
+				characterData: false,
+			});
+		}
 	}
 
 	componentDidUpdate(prevProps, prevState) {
-		const { booking } = this.props;
 		const {
+			booking,
+			selectedSeatsValidationDetails,
+			onSeatMapChange,
+		} = this.props;
+		const {
+			additionalPopupNodeLoaded,
 			currentIventoryMap,
 			currentAppliedFilters,
 			currentSelectedSeats,
 			iframeResized,
 			seatmapLoaded,
+			toastMessageShown,
 		} = this.state;
 		const { selectedTime, selectedDate } = booking;
+		const {
+			isFetching,
+			isSelectedSeatsValid,
+		} = selectedSeatsValidationDetails;
 		if (
 			iframeResized &&
 			seatmapLoaded &&
@@ -155,6 +211,66 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 		) {
 			this.sendAnalyticsEvent();
 		}
+		if (
+			selectedSeatsValidationDetails !==
+				prevProps.selectedSeatsValidationDetails &&
+			this.triggerSeatsValidation
+		) {
+			if (!isFetching && !isSelectedSeatsValid && !toastMessageShown) {
+				this.setState(
+					{
+						toastMessageShown: true,
+						nextButtonClicked: false,
+					},
+					() => {
+						Analytics.trackEvent({
+							eventName: 'Error Viewed',
+							'Error Message':
+								strings.SEATMAP_SEATS_SELECTION.ERROR_MESSAGE,
+						});
+						notify.show(
+							strings.SEATMAP_SEATS_SELECTION.ERROR_MESSAGE,
+							'error',
+							4000,
+						);
+					},
+				);
+			}
+
+			if (!isFetching && isSelectedSeatsValid) {
+				onSeatMapChange({
+					seatMapInfo: fromJS(currentSelectedSeats),
+				});
+			}
+		}
+
+		if (
+			prevState.additionalPopupNodeLoaded !== additionalPopupNodeLoaded &&
+			additionalPopupNodeLoaded
+		) {
+			const elem = this.selfRef && this.selfRef.current;
+			const additionalPopUpNode = Gen.getNodeFromClassName(
+				'webengage-push-down',
+			);
+			let additionalPopUpHeight = Gen.getHeightForContainerInPixels(
+				additionalPopUpNode,
+			);
+			const heightChangeInterval = setInterval(() => {
+				const newAdditionalPopUpHeight = Gen.getHeightForContainerInPixels(
+					additionalPopUpNode,
+				);
+				if (
+					newAdditionalPopUpHeight === additionalPopUpHeight &&
+					newAdditionalPopUpHeight
+				) {
+					clearInterval(heightChangeInterval);
+				}
+				if (elem) {
+					elem.style.top = `calc(5em + ${newAdditionalPopUpHeight}px)`;
+				}
+				additionalPopUpHeight = newAdditionalPopUpHeight;
+			}, 25);
+		}
 	}
 
 	componentWillUnmount() {
@@ -177,12 +293,14 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 	};
 
 	removedSeatWithId = id => {
+		const { onDeleteSeatFromSelectedSeatsValidationDetails } = this.props;
 		const { currentSelectedSeats } = this.state || {};
 		if (
 			this.seatmapIframe &&
 			this.seatmapIframe.contentWindow &&
 			currentSelectedSeats
 		) {
+			onDeleteSeatFromSelectedSeatsValidationDetails(id);
 			this.seatmapIframe.contentWindow.removeSeat(id);
 		}
 	};
@@ -200,15 +318,44 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 
 	submittingSeatsUsingColumn = () => {
 		const { currentSelectedSeats } = this.state || {};
+		const {
+			onFetchSelectedSeatsValidationDetails,
+			booking,
+			product,
+			onSeatMapChange,
+		} = this.props;
+		const { id, selectedTime, selectedDate, selectedTourId } = booking;
+		const { venueId } = product;
 		if (
 			this.seatmapIframe &&
 			this.seatmapIframe.contentWindow &&
 			currentSelectedSeats &&
 			currentSelectedSeats.length > 0
 		) {
-			this.props.onSeatMapChange({
-				seatMapInfo: fromJS(currentSelectedSeats),
-			});
+			if (this.triggerSeatsValidation) {
+				this.setState(
+					{
+						nextButtonClicked: true,
+						toastMessageShown: false,
+					},
+					() => {
+						onFetchSelectedSeatsValidationDetails({
+							id,
+							venueId,
+							tourId: selectedTourId,
+							inventoryDate: selectedDate,
+							inventoryTime: selectedTime,
+							bookableIds: currentSelectedSeats.map(
+								bookable => bookable.id,
+							),
+						});
+					},
+				);
+			} else {
+				onSeatMapChange({
+					seatMapInfo: fromJS(currentSelectedSeats),
+				});
+			}
 		}
 	};
 
@@ -243,7 +390,7 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 			// Analytics Mobile Events # Experience Selected: SEATMAP FLOW
 			Analytics.trackEvent({
 				eventName: 'Experience Selected',
-				tourGroupId: id,
+				tourGroupID: id,
 				date: selectedDate,
 				time: selectedTime,
 				seatFilterList: priceSeatMapping,
@@ -254,13 +401,25 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 	};
 
 	refillSeats = seatsSelected => {
-		seatsSelected.forEach(seat => {
-			this.addSeatWithId(seat.id);
-		});
+		if (seatsSelected && seatsSelected.length > 0) {
+			seatsSelected.forEach(seat => {
+				this.addSeatWithId(seat.id);
+			});
+		}
 	};
 
+	selfRef = React.createRef();
+
 	render() {
-		const { pricing, date, filteredTime, seatSVG } = this.props;
+		const {
+			pricing,
+			date,
+			filteredTime,
+			seatSVG,
+			selectedSeatsValidationDetails: {
+				modifiedInvalidBookableFromSelectedSeats,
+			},
+		} = this.props;
 		const { seatmapEmbeddedUrl } = pricing;
 		const {
 			currentSelectedSeats: seats,
@@ -269,6 +428,9 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 			lastRemovedSeat,
 			lastAddedSeat,
 			seatmapLoaded,
+			toastMessageShown,
+			nextButtonClicked,
+			isUndoMode,
 		} = this.state;
 		const allTimeSlots = PricingUtils.getDistinctTimes(
 			pricing.get('inventoryList'),
@@ -287,7 +449,7 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 						'seatmap-time-selection-wrapper has-seats-column'
 					}
 				>
-					<div className='seatmap-times-wrapper'>
+					<div className='seatmap-times-wrapper' ref={this.selfRef}>
 						{/* have date & filtered-time as a key to force re-render on change of date or time */}
 						<div className='seatmap-wrapper'>
 							<iframe
@@ -318,11 +480,16 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 							}
 							onSeatRemoved={id => this.removedSeatWithId(id)}
 							onSeatAdd={id => this.addSeatWithId(id)}
+							invalidBookableFromSelectedSeats={
+								modifiedInvalidBookableFromSelectedSeats
+							}
 							onNextClick={this.submittingSeatsUsingColumn}
 							lastRemovedSeat={lastRemovedSeat}
 							lastAddedSeat={lastAddedSeat}
+							nextButtonClicked={nextButtonClicked}
+							toastMessageShown={toastMessageShown}
 							enableUndoMode={this.enableUndoMode}
-							isUndoMode={this.state.isUndoMode}
+							isUndoMode={isUndoMode}
 						/>
 					) : null}
 				</div>

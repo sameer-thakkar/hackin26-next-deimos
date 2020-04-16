@@ -4,9 +4,14 @@ import {
 	FIELD_NAME,
 	INVENTORY_TYPE,
 	PROFILE_TYPE,
+	BROADWAY_SHOWS_LISTS,
 } from 'Constants/constants';
 import PricingUtils from './pricingUtils';
-import { checkEmail, checkFullName, checkPhone } from './validationUtils';
+import {
+	checkEmail,
+	checkFullName,
+	checkPhoneNumberValidity,
+} from './validationUtils';
 import DateUtils from './dateUtils';
 import StringUtils from './stringUtils';
 import { isAffiliate, shouldAllowBooking } from './conciergeUtils';
@@ -21,7 +26,7 @@ import TimeSlot from 'Models/timeSlot';
 import Availability from 'Models/availability';
 import { getBreakup, getPricePayable } from './breakupUtils';
 import LogUtils from './logUtils';
-import { getFullStoryUrl } from './fullStoryUtils';
+import { getSmartLookUrl } from './smartLookUtils';
 import { strings } from 'Constants/strings';
 import Gen from './gen';
 
@@ -48,7 +53,7 @@ class BookingUtils {
 			case FIELD_NAME.EMAIL:
 				return checkEmail;
 			case FIELD_NAME.PHONE:
-				return checkPhone;
+				return checkPhoneNumberValidity;
 			case FIELD_NAME.WEIGHT:
 				return Gen.isEmptyString;
 			default:
@@ -72,6 +77,23 @@ class BookingUtils {
 				return FIELD_ERROR.WEIGHT;
 			default:
 				return 'Please fill all form fields';
+		}
+	}
+
+	/**
+	 * @param name add subtext to user field
+	 * @returns {string} the error message for that user field
+	 */
+	static getUserFieldSubText({ name }) {
+		switch (name) {
+			case FIELD_NAME.NAME:
+				return strings.CPUD_NAME_HELPER_TEXT;
+			case FIELD_NAME.EMAIL:
+				return strings.CPUD_EMAIL_HELPER_TEXT;
+			case FIELD_NAME.PHONE:
+				return strings.CPUD_PHONE_HELPER_TEXT;
+			default:
+				return null;
 		}
 	}
 
@@ -144,13 +166,8 @@ class BookingUtils {
 			selectedDate,
 			selectedTime,
 		);
-		const date = DateUtils.formatUsingMoment(dateTime, 'D MMM, dddd');
-		const time = DateUtils.formatUsingMoment(dateTime, 'h:mm a');
-
-		// Handle case of embedded seatmaps - no variant is selected.
-		if (!tourId) {
-			return time ? `${date}, ${time}` : `${date}`;
-		}
+		const date = DateUtils.formatUsingMoment(dateTime, 'ddd, MMM D');
+		const time = DateUtils.formatUsingMoment(dateTime, 'hh:mm A');
 		const tour = PricingUtils.getTour(pricing, tourId);
 		const { inventoryType } = tour;
 		const isFixedStart =
@@ -310,14 +327,18 @@ class BookingUtils {
 	}
 
 	/**
+	 * @param pricing
+	 * @param booking
 	 * @param priceProfile
-	 * @param selections
 	 * @returns {Array} [{number: 2, type: ADULT, price: 80.50},...] or [{number: 3, type: Tickets, price: 200}]
 	 */
-	static getPricesWithSelections(priceProfile, selections) {
+	static getPricesWithSelections(pricing, booking, priceProfile) {
 		let pricesWithSelections = [];
 		if (!priceProfile) return pricesWithSelections;
 		const { type, persons, groups } = priceProfile;
+		const inventory = BookingUtils.getSelectedInventory(pricing, booking);
+		const { originalPriceProfileId } = inventory;
+		const selections = BookingUtils.getPeopleSelections(booking);
 
 		const getPerson = personType =>
 			persons.filter(person => person.get('type') === personType).first();
@@ -326,26 +347,50 @@ class BookingUtils {
 			pricesWithSelections = selections.map(selection => {
 				const person = getPerson(selection.type);
 				const { price, displayName } = person;
+				const originalProfilePersons = pricing.getIn([
+					'priceProfileMap',
+					String(originalPriceProfileId),
+					'persons',
+				]);
+				const originaPricingObject = originalProfilePersons.find(
+					object => {
+						return person.get('type') === object.get('type');
+					},
+				);
+
 				return {
 					number: selection.number,
 					type: selection.type,
 					price,
+					originalPrice: originaPricingObject.get('price'),
 					displayName:
-						strings.CP_PERSON_TYPES[selection.type].singular ||
-						displayName,
+						(Number(selection.number) > 1
+							? strings.CP_PERSON_TYPES[selection.type].plural
+							: strings.CP_PERSON_TYPES[selection.type]
+									.singular) || displayName,
 				};
 			});
 		} else {
 			const numPeople = selections[0].number;
+			const originalProfileGroups = pricing.getIn([
+				'priceProfileMap',
+				String(originalPriceProfileId),
+				'groups',
+			]);
 
+			const originalPrice = originalProfileGroups
+				.filter(item => item.get('people') === numPeople)
+				.getIn([0, 'price']);
 			const groupForNumPeople = BookingUtils.getGroupForNumPeople(
 				groups,
 				numPeople,
 			);
+
 			pricesWithSelections = [
 				{
 					number: numPeople,
 					type: selections[0].type,
+					originalPrice,
 					price: groupForNumPeople.get('price'),
 				},
 			];
@@ -530,6 +575,7 @@ class BookingUtils {
 		comment,
 	}) {
 		const {
+			id,
 			selectedDate,
 			selectedTime,
 			selectedTourId,
@@ -575,10 +621,11 @@ class BookingUtils {
 
 		return new AMBookingDetails(
 			fromJS({
-				comment: `fs=${getFullStoryUrl() || ''} ${comment}`,
+				comment: `sl=${getSmartLookUrl() || ''} ${comment}`,
 				inventoryDate: selectedDate,
 				inventoryTime: selectedTime,
 				calipsoPriceProfileHid,
+				tourGroupId: id,
 				tourId: selectedTourId,
 				tourHid,
 				peopleProfile,
@@ -695,6 +742,7 @@ class BookingUtils {
 		const allCustomerFields = [];
 		userFields.forEach(field => {
 			const fieldStruct = JSON.parse(JSON.stringify(field));
+			fieldStruct.edited = false;
 			// level
 			if (field.level === 'PRIMARY_CUSTOMER') {
 				primaryCustomerFields.push(fieldStruct);
@@ -706,11 +754,15 @@ class BookingUtils {
 		});
 		let customerArrayWithFields;
 		if (customerCount > 0) {
-			customerArrayWithFields = Array(...Array(customerCount - 1)).map(
-				() => JSON.parse(JSON.stringify(allCustomerFields)),
-			);
+			customerArrayWithFields = Array(
+				...Array(customerCount - 1),
+			).map(() => JSON.parse(JSON.stringify(allCustomerFields)));
 		}
 		let userFieldsArray = [];
+		[primaryCustomerFields[1], primaryCustomerFields[2]] = [
+			primaryCustomerFields[2],
+			primaryCustomerFields[1],
+		];
 		userFieldsArray.push(primaryCustomerFields);
 		if (allCustomerFields.length > 0 && customerCount > 0) {
 			userFieldsArray = userFieldsArray.concat(customerArrayWithFields);
@@ -857,6 +909,10 @@ class BookingUtils {
 	static getBookingStage(booking) {
 		return booking.get('stage');
 	}
+
+	static isBroadwayShow = id => {
+		return BROADWAY_SHOWS_LISTS.includes(id);
+	};
 }
 
 BookingUtils.UNKNOWN_ERROR =

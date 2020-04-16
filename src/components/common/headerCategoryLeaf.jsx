@@ -1,14 +1,16 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import Conditional from '../core/common/conditional';
 
 const HeaderCategoryLeaf = props => {
-	const { to, displayName } = props;
+	const { to, displayName, href } = props;
 	return (
 		<Conditional if={to}>
-			<Link className='leaf-link' to={to} rel='nofollow'>
-				{displayName}
+			<Link href={href} as={to}>
+				<a className='leaf-link' rel='nofollow'>
+					{displayName}
+				</a>
 			</Link>
 		</Conditional>
 	);
@@ -17,6 +19,7 @@ const HeaderCategoryLeaf = props => {
 HeaderCategoryLeaf.propTypes = {
 	to: PropTypes.string,
 	displayName: PropTypes.string,
+	href: PropTypes.string,
 };
 
 export default HeaderCategoryLeaf;

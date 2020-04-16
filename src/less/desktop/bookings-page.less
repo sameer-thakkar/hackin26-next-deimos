@@ -5,24 +5,29 @@
 .desktop-bookings-page-wrapper {
 	// fix scroll back to last card in the list
 	padding-bottom: 30em;
+
 	.bookings-header-wrapper {
 		.left-tabs {
 			.-flex-display;
+
 			.one-tab {
 				font-family: @font-family-bold;
 				font-weight: 600;
 				cursor: pointer;
 				text-decoration: none;
+
 				span {
 					font-size: 1.6rem;
 					color: @gray-light;
 				}
+
 				&.active {
 					span {
 						color: @blue;
 					}
 				}
 			}
+
 			.divider {
 				width: 0.25em;
 				background-color: @gray-eb;
@@ -30,9 +35,11 @@
 			}
 		}
 	}
+
 	.bookings-content-wrapper {
 		margin-top: 3em;
 		position: relative;
+
 		.loading-results,
 		.no-results {
 			span {

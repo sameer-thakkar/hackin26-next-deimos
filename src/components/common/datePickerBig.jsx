@@ -9,7 +9,7 @@ import StateUtils from 'Utils/stateUtils';
 import ProductUtils from 'Utils/productUtils';
 import Gen from 'Utils/gen';
 
-export class DatePickerBig extends React.Component {
+export class DatePickerBig extends React.PureComponent {
 	static propTypes = {
 		id: PropTypes.string,
 		product: PropTypes.object,
@@ -93,8 +93,7 @@ export class DatePickerBig extends React.Component {
 		));
 
 	getMonthDateList = (month, allDates) => {
-		const {pricing} = this.props;
-		const { priceProfileMap, currency } = pricing;
+		const { priceProfileMap, currency } = this.props.pricing;
 		const monthDates = allDates.filter(
 			x => DateUtils.formatInMonthTitleFormat(x) === month,
 		);
@@ -170,10 +169,18 @@ export class DatePickerBig extends React.Component {
 		let isMinPriceDate = false;
 		if (priceTag) {
 			const { price, originalPrice, currency } = priceTag;
-			priceAsString = Gen.formatPrice(Gen.floorPrice(price), currency);
+			priceAsString = Gen.formatPrice(
+				Gen.floorPrice(price),
+				currency,
+				true,
+			);
 			cutPriceAsString =
 				originalPrice > price
-					? Gen.formatPrice(Gen.floorPrice(originalPrice), currency)
+					? Gen.formatPrice(
+							Gen.floorPrice(originalPrice),
+							currency,
+							true,
+					  )
 					: '';
 			isMinPriceDate =
 				price ===
@@ -226,10 +233,10 @@ export class DatePickerBig extends React.Component {
 }
 
 export const mapStateToProps = (state, ownProps) => ({
-	product: StateUtils.getProduct(state, ownProps.id),
-	pricing: StateUtils.getPricing(state, ownProps.id),
-	booking: StateUtils.getBooking(state, ownProps.id),
-	inventoryMap: StateUtils.getInventoryMap(state, ownProps.id),
+	product: StateUtils.getProduct(state, ownProps.params.id),
+	pricing: StateUtils.getPricing(state, ownProps.params.id),
+	booking: StateUtils.getBooking(state, ownProps.params.id),
+	inventoryMap: StateUtils.getInventoryMap(state, ownProps.params.id),
 	location: ownProps.location,
 });
 

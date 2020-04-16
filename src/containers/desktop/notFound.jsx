@@ -1,14 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { Cookies, withCookies } from 'react-cookie';
+import withCookies from 'HOC/withCookies';
 import { changeCity } from 'Actions/city';
 import Analytics from 'Utils/analytics';
-import { notFound } from 'Server/errors';
 import StateUtils from 'Utils/stateUtils';
-import { fetchCities } from 'Thunks/city';
-import { changePage } from 'Actions/page';
-import { PAGE_TYPES, SEARCH_LOCATION } from 'Constants/constants';
+import { SEARCH_LOCATION } from 'Constants/constants';
 import CitySelectorSearchStrip from 'Components/common/citySelectorSearchStrip';
 import EmbedSVG from 'Components/core/common/embedSVG';
 import CityCardList from 'Components/common/cityCardListV2';
@@ -26,7 +23,7 @@ class NotFoundElements extends React.PureComponent {
 		});
 	}
 	render() {
-		const { host } = this.props;
+		const { host, location, query } = this.props;
 		return (
 			<div id='not-found-page'>
 				<div id='main-fold-wrapper'>
@@ -50,6 +47,9 @@ class NotFoundElements extends React.PureComponent {
 					host={host}
 					shallNotTransit={true}
 					searchLocation={SEARCH_LOCATION.MID}
+					location={location}
+					query={query}
+					lang={query.lang}
 				/>
 				<div className='core-column-container'>
 					<FeedSectionHeader title={strings.CT_HEADER} />
@@ -74,30 +74,12 @@ const mapDispatchToProps = dispatch => ({
 NotFoundElements.propTypes = {
 	currentPage: PropTypes.string.isRequired,
 	onCityChange: PropTypes.func.isRequired,
-	cookies: PropTypes.instanceOf(Cookies).isRequired,
+	cookies: PropTypes.object,
 	host: PropTypes.string.isRequired,
 };
 
 const NotFound = withCookies(
-	connect(
-		mapStateToProps,
-		mapDispatchToProps,
-	)(NotFoundElements),
+	connect(mapStateToProps, mapDispatchToProps)(NotFoundElements),
 );
-
-const prePush = ({ location }) =>
-	Promise.reject(notFound(`Route not found: ${location.pathname}`));
-
-// fetch cities and categories for header
-const preRender = ({ store }) => {
-	const { dispatch } = store;
-	return Promise.all([
-		dispatch(changePage(PAGE_TYPES.NOT_FOUND)),
-		dispatch(fetchCities()),
-	]);
-};
-
-NotFound.preRender = preRender;
-NotFound.prePush = prePush;
 
 export default NotFound;

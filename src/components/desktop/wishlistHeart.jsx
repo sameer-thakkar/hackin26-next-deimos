@@ -35,7 +35,6 @@ class WishlistHeartElements extends React.PureComponent {
 WishlistHeartElements.propTypes = {
 	productId: PropTypes.number.isRequired,
 	productName: PropTypes.string.isRequired,
-	isLoggedIn: PropTypes.bool.isRequired,
 	isWishlisted: PropTypes.bool.isRequired,
 	strokeSymbolId: PropTypes.string.isRequired,
 	onRequestWishlist: PropTypes.func.isRequired,
@@ -66,7 +65,6 @@ const mapStateToProps = (state, ownProps) => {
 	return {
 		productId,
 		productName,
-		isLoggedIn: Boolean(user),
 		isWishlisted,
 	};
 };

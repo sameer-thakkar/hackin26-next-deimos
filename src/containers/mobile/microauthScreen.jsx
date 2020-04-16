@@ -13,7 +13,7 @@ import {
 	isValidAmount,
 	parseValidatedAmount,
 } from 'Utils/validationUtils';
-import { notify } from 'Utils/notify';
+import { notify } from 'Components/core/common/notify';
 import { getBookingFlowUrl, resetBookingFlow } from 'Utils/bookingFlowUtils';
 import LogUtils from 'Utils/logUtils';
 import {
@@ -105,16 +105,6 @@ class MicroauthPage extends React.Component {
 			booking,
 		);
 
-		if (stage === BOOKING_FLOW_STAGE.CONFIRMATION) {
-			const nextUrl = getBookingFlowUrl({
-				productId: id,
-				lang,
-				stage,
-				key: piid,
-			});
-			browserHistory.push(nextUrl);
-		}
-
 		this.checkMicroauthStatus();
 
 		if (
@@ -146,6 +136,13 @@ class MicroauthPage extends React.Component {
 					});
 				}
 				setBookingStage({ id, stage: BOOKING_FLOW_STAGE.CONFIRMATION });
+				const nextUrl = getBookingFlowUrl({
+					lang,
+					stage,
+					key: piid,
+					trackConversion: true,
+				});
+				browserHistory.push(nextUrl);
 			} else if (
 				!success &&
 				msg &&
@@ -212,7 +209,7 @@ class MicroauthPage extends React.Component {
 		const { pricing, params, booking, setBookingStage } = this.props;
 		const { storeHasData } = this.state;
 		const { id, stage } = booking;
-		const { lang } = params;
+		const { lang, piid } = params;
 		const {
 			id: microauthTransactionId,
 			status,
@@ -225,6 +222,12 @@ class MicroauthPage extends React.Component {
 		) {
 			if (status === MICROAUTH_STATUS.VERIFIED) {
 				setBookingStage({ id, stage: BOOKING_FLOW_STAGE.CONFIRMATION });
+				const nextUrl = getBookingFlowUrl({
+					lang,
+					stage,
+					key: piid,
+				});
+				browserHistory.replace(nextUrl);
 			} else if (status === MICROAUTH_STATUS.INVALID) {
 				resetBookingFlow({ id, lang, pricing });
 			} else if (status === MICROAUTH_STATUS.FAILED) {
@@ -334,7 +337,7 @@ class MicroauthPage extends React.Component {
 					<div className='microauth-wrapper'>
 						<div className='microauth-section details-section top-section'>
 							<div className='section-heading'>
-								<LSpan>{strings.CNFCM_RESERVATION}</LSpan>
+								<LSpan>{strings.CNFCM_RESERVATION}&nbsp;</LSpan>
 								<span>{bookingId}</span>
 							</div>
 						</div>
@@ -465,10 +468,7 @@ class MicroauthPage extends React.Component {
 }
 
 const MicroauthScreen = withRouter(
-	connect(
-		mapStateToProps,
-		mapDispatchToProps,
-	)(MicroauthPage),
+	connect(mapStateToProps, mapDispatchToProps)(MicroauthPage),
 );
 
 export default MicroauthScreen;

@@ -4,10 +4,10 @@ import { withRouter } from 'react-router';
 import { connect } from 'react-redux';
 import PricingUtils from 'Utils/pricingUtils';
 import DateUtils from 'Utils/dateUtils';
-import UrlUtils from 'Utils/urlUtils';
+import { getTimeFromUrl } from 'Utils/urlUtils';
 import HorizontalScroll from '../common/horizontalScroll';
 import StateUtils from 'Utils/stateUtils';
-import { notify } from 'Utils/notify';
+import { notify } from 'Components/core/common/notify';
 import { strings } from 'Constants/strings';
 
 class FilterTime extends React.Component {
@@ -32,7 +32,7 @@ class FilterTime extends React.Component {
 		} = this.props;
 		const { inventoryList } = pricing;
 		const allTimes = PricingUtils.getDistinctTimes(inventoryList, { date });
-		const timeFromUrl = UrlUtils.getTimeFromUrl(location);
+		const timeFromUrl = getTimeFromUrl(location);
 		if (!filteredTime) {
 			if (timeFromUrl) {
 				if (allTimes.includes(timeFromUrl)) {

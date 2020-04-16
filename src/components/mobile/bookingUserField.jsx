@@ -18,7 +18,6 @@ import { getBookingHeaderHeight } from 'Utils/domUtils';
 import { strings } from 'Constants/strings';
 import Analytics from 'Utils/analytics';
 import BookingUtils from 'Utils/bookingUtils';
-import WebEngage from 'Components/common/webEngage';
 
 class BookingUserField extends React.PureComponent {
 	static propTypes = {
@@ -63,7 +62,7 @@ class BookingUserField extends React.PureComponent {
 			userFields: prevUserFields,
 		});
 		if (!user && email && email !== prevEmail) {
-			WebEngage.identifyUser({ email });
+			Analytics.identifyUser({ email });
 		}
 		if (userFields !== prevUserFields) {
 			Analytics.identifyGuestUser({ userFields });

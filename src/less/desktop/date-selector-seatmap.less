@@ -231,11 +231,10 @@
 		display: flex;
 		flex-direction: column;
 		width: 14.28%;
-		height: 3.1vw;
+		min-height: 3.1vw;
 		margin: 0;
 		box-shadow: none;
 		cursor: pointer;
-		//.-transition(all, 0.6);
 		.date-label {
 			margin-top: 0;
 
@@ -262,20 +261,6 @@
 					font-weight: 300;
 				}
 			}
-		}
-
-		&:hover {
-			//&.unavailable {
-			//	border: 1px solid @gray-lighter;
-			//	outline: none;
-			//
-			//	.date-label {
-			//	}
-			//}
-			//
-			//.date-label {
-			//	color: @pink;
-			//}
 		}
 
 		&.unavailable {
@@ -321,7 +306,8 @@
 		flex-direction: column;
 		justify-content: center;
 		width: 14.28%;
-		height: 3.1vw;
+		min-height: 3.1vw;
+		margin-bottom: 5px;
 		box-shadow: none;
 		cursor: pointer;
 		.-transition(all, 0.6);
@@ -347,7 +333,6 @@
 				span {
 					color: @charcoal;
 					font-size: 1em;
-					line-height: 1.88em;
 					font-family: @font-family-bold;
 					font-weight: 300;
 				}
@@ -411,9 +396,5 @@
 
 	.page-loader {
 		height: 100%;
-
-		.spinning-loader {
-			top: 15em;
-		}
 	}
 }

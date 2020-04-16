@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
 import StateUtils from 'Utils/stateUtils';
 /* Comps */
@@ -59,11 +59,14 @@ class ContentBookButton extends React.PureComponent {
 	}
 }
 
-const mapStateToProps = (state, ownProps) => ({
-	product: StateUtils.getProduct(state, ownProps.id),
-	pricing: StateUtils.getPricing(state, ownProps.id),
-	booking: StateUtils.getBooking(state, ownProps.id),
-	location: ownProps.location,
-});
+const mapStateToProps = (state, ownProps) => {
+	const id = ownProps.router.query.id;
+	return {
+		product: StateUtils.getProduct(state, id),
+		pricing: StateUtils.getPricing(state, id),
+		booking: StateUtils.getBooking(state, id),
+		location: ownProps.router,
+	};
+};
 
 export default withRouter(connect(mapStateToProps)(ContentBookButton));

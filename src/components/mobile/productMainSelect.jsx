@@ -17,7 +17,7 @@ class ProductMainSelect extends ProductMainBookingBase {
 		const { id } = this.props;
 		Analytics.trackEvent({
 			eventName: 'Calendar Viewed',
-			tourGroupId: id,
+			tourGroupID: id,
 			calendarType: 'flow',
 			flowType: BOOKING_FLOW_TYPE.SVG,
 		});

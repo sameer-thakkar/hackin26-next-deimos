@@ -4,7 +4,7 @@ import rootReducer from '../reducers/reducers';
 import EnvUtils from 'Utils/envUtils';
 
 export default function configureStore(preloadedState) {
-	if (EnvUtils.isServer() || EnvUtils.isProductionEnvironment()) {
+	if (EnvUtils.isServer()) {
 		return createStore(
 			rootReducer,
 			preloadedState,
@@ -17,8 +17,8 @@ export default function configureStore(preloadedState) {
 	 now we’ll be using window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__
 	 */
 	/* eslint-disable no-underscore-dangle */
+	// process.env.NODE_ENV !== 'production'
 	const composeEnhancers =
-		process.env.NODE_ENV !== 'production' &&
 		typeof window === 'object' &&
 		window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__
 			? window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__

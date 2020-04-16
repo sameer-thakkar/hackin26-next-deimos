@@ -1,7 +1,9 @@
+/*eslint-disable */
 import 'babel-polyfill';
 import path from 'path';
 import express from 'express';
 import PaperTrail from 'Server/paperTrail';
+// import expressStaticGzip from 'express-static-gzip';
 import session from 'express-session';
 import addRequestId from 'express-request-id';
 import RavenUtils from 'Utils/ravenUtils';
@@ -11,32 +13,26 @@ import respond from './respond';
 import ampRespond from '../amp/router/respond';
 import errorHandler from './errorHandler';
 import ServerUtils from './serverUtils';
-import { PAYMENT_FAILURE_MESSAGE } from 'Constants/constants';
 import { PORT, SESSION_MANAGER_SETTINGS } from './constants';
-
-const stackdriverErrorReporter = require('@google-cloud/error-reporting').ErrorReporting(
-	{
-		ignoreEnvironmentCheck: true,
-		reportUnhandledRejections: true,
-		projectId: process.env.GCLOUD_PROJECT,
-		credentials: process.env.GOOGLE_APPLICATION_CREDENTIALS,
-		serviceContext: {
-			service: `deimos-${process.env.NODE_ENV}`,
-			version: process.env.RELEASE_VERSION,
-			minorVersion: null,
-		},
-	},
-);
+import fetch from 'Utils/fetchWrapper';
+import {
+	BOOKING_FLOW_STAGE,
+	PAYMENT_FAILURE_MESSAGE,
+	THREE_DS_MESSAGE,
+	COOKIE,
+} from 'Constants/constants';
+import redirectToLandingPage from '../html/redirect3DS';
+import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import { getApiBaseUrl } from 'Utils/urlUtils';
+import { getPostRequest } from 'Utils/fetchUtils';
 
 /* eslint-enable import/imports-first */
 
 process.on('unhandledRejection', e => {
-	stackdriverErrorReporter.report(e);
 	ServerUtils.logger.error('unhandledRejection', e);
 });
 
 process.on('uncaughtException', e => {
-	stackdriverErrorReporter.report(e);
 	ServerUtils.logger.error('uncaughtException', e);
 });
 const cookiesMiddleware = require('universal-cookie-express');
@@ -52,6 +48,7 @@ app.use(addRequestId());
 app.use(cookieParser());
 app.use(cookiesMiddleware());
 app.use(initCookies());
+
 app.use(PaperTrail.logRequest());
 
 app.use(session(SESSION_MANAGER_SETTINGS));
@@ -61,6 +58,18 @@ app.use(
 	'/dist/client',
 	express.static(path.join(__dirname, '../../build/client')),
 );
+
+// app.use(
+// 	'/dist/client',
+// 	expressStaticGzip(path.join(__dirname, '../../build/client'), {
+// 		enableBrotli: true,
+// 		orderPreference: ['br', 'gz'],
+// 		setHeaders: (res, _path) => {
+// 			res.setHeader('Cache-Control', 'static, max-age=31536000');
+// 		},
+// 	}),
+// );
+
 app.use(
 	'/dist/svg',
 	express.static(path.join(__dirname, '../../build/svg'), { maxage: '365d' }),
@@ -72,13 +81,14 @@ app.use(
 app.use('/static', express.static(path.join(__dirname, '/../../', 'static')));
 app.use('/amp', ampRespond());
 app.use((req, res, next) => {
-	const { url } = req;
+	const { url: requestUrl } = req;
+	const url = requestUrl && requestUrl.split('?')[0];
 	if (
 		url === '/manifest.json' ||
 		url === '/service-worker.js' ||
 		url === '/opensearch.xml'
 	) {
-		res.set('Cache-Control', 'public, max-age=3600');
+		res.set('Cache-Control', 'static, max-age=3600');
 		res.sendFile(url, { root: path.join(__dirname, '/../../') });
 		return;
 	}
@@ -95,27 +105,56 @@ app.get('/health-check', (req, res) => {
 	res.json({ status: 'ok' });
 });
 
-// Not using this route
-// app.get('/love-knows-no-wall', (req, res) => {
-// 	res.sendFile('src/html/love-knows-no-wall.html', {root: path.join(__dirname, '/../../')});
-// });
+app.get('/login/token/', (req, res, _next) => {
+	const { token, redirectUrl } = req.query;
 
-/*
-	Not using this route anymore, this is for the redemption center
-	Was using itinerary id here, so of no use here, we shifted everything to booking ID
+	const renderTokenError = () => {
+		res.sendFile('src/html/invalid-token.html', {
+			root: path.join(__dirname, '/../../'),
+		});
+	};
 
- */
+	const setUserCookieAndRedirect = response => {
+		const { accessToken } = response;
 
-// app.get('/etickets/validate', (req, res) => {
-// 	res.sendFile('src/html/vendor-etickets.html', {root: path.join(__dirname, '/../../')});
-// });
+		// By default res.cookie sets encoded value due to limited character set.
+		// Setting it to reutrn string. As ideal solution, we should have encoded cookies.
 
-// app.get('/etickets/validate/:id', (req, res) => {
-// 	res.sendFile('src/html/vendor-eticket-redeem.html', {root: path.join(__dirname, '/../../')});
-// });
+		res.cookie(COOKIE.HEADOUT_ACCESS_TOKEN, accessToken, {
+			encode: string => string,
+		});
+		res.cookie(COOKIE.IS_SIGNED_IN, 'true');
+		res.cookie(COOKIE.USER_PROFILE_TYPE, 'CUSTOMER');
 
-app.get('/jetprivilege/form', (req, res) => {
-	res.sendFile('src/html/jet-privilege-redeem.html', {
+		// If redirect url is not presenet redirect to roots
+		res.redirect(redirectUrl || '/');
+	};
+
+	// In case token or redirectUrl is not present, send an error page
+	if (!token) renderTokenError();
+
+	const request = getPostRequest({ token });
+
+	fetch(`${getApiBaseUrl()}/api/v3/account/token/login`, request)
+		.then(response => response.json())
+		.then(jsonResponse => setUserCookieAndRedirect(jsonResponse))
+		.catch(() => renderTokenError());
+});
+
+app.get('/intermiles/form', (req, res) => {
+	res.sendFile('src/html/intermiles-redeem.html', {
+		root: path.join(__dirname, '/../../'),
+	});
+});
+
+app.get('/help/coronavirus', (req, res) => {
+	res.sendFile('src/html/coronavirus-help.html', {
+		root: path.join(__dirname, '/../../'),
+	});
+});
+
+app.get('/vendor/onboarding', (req, res) => {
+	res.sendFile('src/html/onboarding-vendor.html', {
 		root: path.join(__dirname, '/../../'),
 	});
 });
@@ -123,8 +162,22 @@ app.get('/jetprivilege/form', (req, res) => {
 app.get('/3ds-verification/:piid/success', (req, res) => {
 	const { piid } = req.params;
 	const sessionId = req.query['cko-session-id'];
+	Raven.captureMessage(THREE_DS_MESSAGE.SUCCESS, {
+		extra: {
+			piid,
+			sessionId,
+		},
+	});
 	PaymentUtils.confirmPayment(piid, sessionId);
-	res.redirect(`/confirmation/${piid}`);
+	res.send(
+		redirectToLandingPage(
+			getBookingFlowUrl({
+				stage: BOOKING_FLOW_STAGE.CONFIRMATION,
+				key: piid,
+				trackConversion: true,
+			}),
+		),
+	);
 });
 
 app.get('/3ds-verification/:piid/failure', (req, res) => {
@@ -132,16 +185,25 @@ app.get('/3ds-verification/:piid/failure', (req, res) => {
 	const sessionId = req.query['cko-session-id'];
 	const tourGroupId = req.query.tgid;
 	PaymentUtils.confirmPayment(piid, sessionId);
-	res.redirect(
-		`/book/${tourGroupId}?sourcePiid=${piid}&errorMessage=${encodeURIComponent(
-			PAYMENT_FAILURE_MESSAGE,
-		)}`,
+	Raven.captureMessage(THREE_DS_MESSAGE.FAILURE, {
+		extra: {
+			piid,
+			sessionId,
+			tourGroupId,
+		},
+	});
+	res.send(
+		redirectToLandingPage(
+			`/book/${tourGroupId}?sourcePiid=${piid}&errorMessage=${encodeURIComponent(
+				PAYMENT_FAILURE_MESSAGE,
+			)}`,
+		),
 	);
 });
 
 // NB: Keeping this is here. Will activate with Cloudfront changes going in.
 // app.use((_req, res, next) => {
-// 	res.set('Cache-Control', 'public, max-age=3600');
+// 	res.set('Cache-Control', 'static, max-age=3600');
 // 	next();
 // })
 app.use(respond());
@@ -151,8 +213,6 @@ app.use(errorHandler());
 
 // external error handlers for tracking errors
 app.use(Raven.errorHandler());
-
-app.use(stackdriverErrorReporter.express);
 
 // keeping it temporarily here, will figure when many pages come up
 // TODO: Figure out better way to enlist these static html pages

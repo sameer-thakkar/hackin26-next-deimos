@@ -13,14 +13,17 @@ class ImageUtils {
 	 * @param height image tag/view height
 	 * @returns string Imgixified url with format and size params
 	 */
-	static getImgixImageUrlFixed(url, width, height) {
+	static getImgixImageUrlFixed(url, width, height, compression) {
 		const urlCopy = this.getSanitizedImgixUrl(url).replace(
 			'headout-s3.imgix.net',
 			CDN_IMGIX_BASE_SERVER,
 		);
 		const w = width ? `&w=${width * 1.5}` : '';
 		const h = height ? `&h=${height * 1.5}` : '';
-		return `${urlCopy}?auto=compress&fm=pjpg${w}${h}&fit=min&crop=faces`;
+		if (compression) {
+			return `${urlCopy}?q=${compression}&fm=pjpg${w}${h}&fit=min&crop=faces`;
+		}
+		return `${urlCopy}?auto=compres&fm=pjpg${w}${h}&fit=min&crop=faces`;
 	}
 
 	// Add the Suffix to Image Url for imgix images
@@ -31,6 +34,15 @@ class ImageUtils {
 		);
 		// original w=326&h=190
 		return `${urlCopy}?auto=compress&fit=min&fm=pjpg`;
+	}
+
+	static getImgixUrl({ url, height = null, width = null, quality = 100 }) {
+		const urlCopy = this.getSanitizedImgixUrl(url).replace(
+			'headout-s3.imgix.net',
+			CDN_IMGIX_BASE_SERVER,
+		);
+		return `${urlCopy}?}&auto=format&h=${height || ''}&w=${width ||
+			''}&crop=faces&fit=min&fm=jpeg&q=${quality || ''}`;
 	}
 
 	// Add the Suffix to Image Url for imgix images

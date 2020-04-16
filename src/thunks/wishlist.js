@@ -14,10 +14,11 @@ import {
 } from 'Actions/wishlist';
 import { fetchProductCards } from './product';
 import LogUtils from 'Utils/logUtils';
-import UrlUtils from 'Utils/urlUtils';
+import { getApiBaseUrl } from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
-import { notify } from 'Utils/notify';
+import { notify } from 'Components/core/common/notify';
 import fetch from 'Utils/fetchWrapper';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const createWishlist = (userId, title) => dispatch => {
 	dispatch(incrementAPICount());
@@ -32,8 +33,8 @@ export const createWishlist = (userId, title) => dispatch => {
 		},
 		body: JSON.stringify({ title }),
 	};
-
-	return fetch(`${UrlUtils.getApiBaseUrl()}/api/v2/wishlist/create`, opts)
+	const url = `${getApiBaseUrl()}/api/v2/wishlist/create`;
+	return fetch(url, opts)
 		.then(response => response.json())
 		.then(json => {
 			// set wishlists objects
@@ -48,6 +49,7 @@ export const createWishlist = (userId, title) => dispatch => {
 			return json;
 		})
 		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			notify.showNetworkError(err);
 		});
@@ -55,9 +57,8 @@ export const createWishlist = (userId, title) => dispatch => {
 
 export const fetchUserWishlists = userId => dispatch => {
 	dispatch(requestUserWishlists({ userId }));
-	return fetch(
-		`${UrlUtils.getApiBaseUrl()}/api/v2/wishlist/list-by/user/${userId}`,
-	)
+	const url = `${getApiBaseUrl()}/api/v2/wishlist/list-by/user/${userId}`;
+	return fetch(url)
 		.then(response => response.json())
 		.then(json => {
 			// set wishlist objects
@@ -87,6 +88,7 @@ export const fetchUserWishlists = userId => dispatch => {
 			return dispatch(fetchProductCards({ productIds }));
 		})
 		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
 			dispatch(decrementAPICount());
 			LogUtils.error(err);
 			notify.showNetworkError(err);
@@ -106,16 +108,14 @@ export const addProductsToWishlist = (wishlistId, productIds) => dispatch => {
 		},
 		body: JSON.stringify(productIds),
 	};
-
-	return fetch(
-		`${UrlUtils.getApiBaseUrl()}/api/v2/wishlist/${wishlistId}/add`,
-		opts,
-	)
+	const url = `${getApiBaseUrl()}/api/v2/wishlist/${wishlistId}/add`;
+	return fetch(url, opts)
 		.then(() => {
 			dispatch(receiveAddProductsToWishlist({ wishlistId, productIds }));
 			dispatch(decrementAPICount());
 		})
 		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			notify.showNetworkError(err);
 		});
@@ -137,11 +137,8 @@ export const removeProductsFromWishlist = (
 		},
 		body: JSON.stringify(productIds),
 	};
-
-	return fetch(
-		`${UrlUtils.getApiBaseUrl()}/api/v2/wishlist/${wishlistId}/remove`,
-		opts,
-	)
+	const url = `${getApiBaseUrl()}/api/v2/wishlist/${wishlistId}/remove`;
+	return fetch(url, opts)
 		.then(() => {
 			dispatch(
 				receiveRemoveProductsFromWishlist({ wishlistId, productIds }),
@@ -149,6 +146,7 @@ export const removeProductsFromWishlist = (
 			dispatch(decrementAPICount());
 		})
 		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			notify.showNetworkError(err);
 		});

@@ -6,18 +6,18 @@ class CollectionSearchResult extends Record(
 		displayName: '',
 		id: null,
 		imageUrl: '',
-		isHidden: null,
+		isHidden: Boolean,
 		name: null,
-		tags: null,
+		tags: Array,
 	},
 	'CollectionSearchResult',
 ) {
 	public id: number;
-	public name: string;
+	public name?: string;
 	public displayName: string;
 	public imageUrl: string;
-	public cityCode: string;
-	public tags: string[];
+	public cityCode?: string;
+	public tags?: string[];
 	public isHidden: boolean;
 }
 

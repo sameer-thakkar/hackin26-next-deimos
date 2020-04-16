@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import EnvUtils from 'Utils/envUtils';
 import EmbedSvg from '../core/common/embedSVG';
-import UrlUtils from 'Utils/urlUtils';
+import { getBaseUrl } from 'Utils/urlUtils';
 import ClipboardUtils from 'Utils/clipboardUtils';
 
 if (!EnvUtils.isServer()) {
@@ -13,11 +13,8 @@ class WantMoreCredits extends React.Component {
 	shareSvg = require('Static/svg/share-items.svg');
 
 	render() {
-		/* eslint-disable max-len */
 		const credits = '$10';
-		const shareUrl = `${UrlUtils.getBaseUrl()}/invite/${
-			this.props.referralToken
-		}`;
+		const shareUrl = `${getBaseUrl()}/invite/${this.props.referralToken}`;
 		return (
 			<div className='want-more-credits-wrapper'>
 				<div className='credits-more'>

@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { List, Map } from 'immutable';
-import { withRouter } from 'react-router';
 import { connect } from 'react-redux';
 import CityUtils from 'Utils/cityUtils';
 import CityCard from './cityCardV2';
@@ -50,6 +49,7 @@ class CityCardListElements extends React.PureComponent {
 						paramLang,
 						withBase: false,
 					})}
+					pageHref={`${paramLang ? '/[lang]' : ''}/cities/[city]`}
 					renderImageInServer={true}
 				/>
 			))
@@ -84,7 +84,7 @@ class CityCardListElements extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => ({
-	paramLang: ownProps.params.lang,
+	paramLang: ownProps.paramLang,
 	cityCodes: StateUtils.getDiscoverableCityCodes(state),
 	citiesMap: StateUtils.getCitiesMap(state),
 	currentCityCode: StateUtils.getCurrentCityCode(state),
@@ -96,12 +96,10 @@ const mapDispatchToProps = dispatch => ({
 	},
 });
 
-const CityCardList = withRouter(
-	connect(
-		mapStateToProps,
-		mapDispatchToProps,
-	)(CityCardListElements),
-);
+const CityCardList = connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(CityCardListElements);
 
 CityCardList.propTypes = {
 	renderImagesInServer: PropTypes.bool,

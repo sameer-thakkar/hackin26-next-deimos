@@ -20,7 +20,6 @@ import { DISNEY_SHOWS_PRODUCT_IDS, PROFILE_TYPE } from 'Constants/constants';
 import StateUtils from 'Utils/stateUtils';
 import BookingUtils from 'Utils/bookingUtils';
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
-import EmbedSvg from 'Components/core/common/embedSVG';
 
 export class BookingCardCheckout extends React.PureComponent {
 	static propTypes = {
@@ -38,22 +37,6 @@ export class BookingCardCheckout extends React.PureComponent {
 	};
 
 	getLtdFaceValue = price => Math.ceil((price / 1.2) * 4) / 4;
-
-	getLocationSvg = () => (
-		<EmbedSvg path={this.productPageSvg} symbolID='location' />
-	);
-
-	getTicketSvg = () => (
-		<EmbedSvg path={this.productPageSvg} symbolID='ticket' />
-	);
-
-	getCalendarSvg = () => (
-		<EmbedSvg path={this.productPageSvg} symbolID='calendar' />
-	);
-
-	getInfoSvg = () => (
-		<EmbedSvg path={this.productPageSvg} symbolID='info-letter' />
-	);
 
 	getBreakupItems = (profileType, pricesWithSelections, currency) => {
 		if (profileType === PROFILE_TYPE.PER_PERSON) {
@@ -87,20 +70,16 @@ export class BookingCardCheckout extends React.PureComponent {
 		return [];
 	};
 
-	getSvg = icon => (
-		<EmbedSvg key='icon' path={this.productPageSvg} symbolID={icon} />
-	);
-
 	getBreakupInfo = () => {
 		const { breakup, booking } = this.props;
 		const currency = getCurrency(breakup);
 		const pricePayable = getPricePayable(breakup);
 		const priceAsString = Gen.formatPrice(pricePayable, currency);
-		const billableCurency = getBillableCurrency(breakup);
+		const billableCurrency = getBillableCurrency(breakup);
 		const billablePrice = getBillablePrice(breakup);
 		const billablePriceAsString = Gen.formatPrice(
 			billablePrice,
-			billableCurency,
+			billableCurrency,
 		);
 		const conversionString = getConversionString(breakup);
 		const promoCodeDiscount = getDiscount(breakup);
@@ -112,6 +91,7 @@ export class BookingCardCheckout extends React.PureComponent {
 			inventoryDiscount,
 			currency,
 		);
+		const { localSymbol } = billableCurrency;
 		const cashbackAmount = getCashbackAmount(breakup);
 		const cashbackAsString = Gen.formatPrice(cashbackAmount, currency);
 		const walletCreditsUsed = getWalletCreditsUsedForBooking(breakup);
@@ -128,8 +108,9 @@ export class BookingCardCheckout extends React.PureComponent {
 			// Data from breakup
 			currency,
 			priceAsString,
-			billableCurency,
+			billableCurrency,
 			billablePriceAsString,
+			currencySymbol: localSymbol,
 			conversionString,
 			promoCodeDiscount,
 			discountAsString,
@@ -194,6 +175,8 @@ export const mapStateToProps = (state, ownProps) => {
 	const pricing = StateUtils.getPricing(state, id);
 	const booking = StateUtils.getBooking(state, id);
 	const user = StateUtils.getUser(state);
+	const selectedDate = StateUtils.getSelectedDate(state, id);
+	const selectedTime = StateUtils.getSelectedTime(state, id);
 	const breakup = StateUtils.getBreakup(state, id);
 	const fetchingStatus = StateUtils.getBreakupFetchingStatus(state, id);
 	const host = StateUtils.getHost(state);
@@ -204,6 +187,8 @@ export const mapStateToProps = (state, ownProps) => {
 		user,
 		breakup,
 		fetchingStatus,
+		selectedDate,
+		selectedTime,
 		host,
 	};
 };

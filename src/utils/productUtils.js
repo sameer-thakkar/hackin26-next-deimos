@@ -1,42 +1,22 @@
 import { fromJS, List, Map } from 'immutable';
 import {
+	ACTIVE_LANGUAGE_CODES,
+	DESCRIPTOR_MAP,
 	FLEXIBLE_START_TIME,
 	PROFILE_TYPE,
 	TOUR_TYPE,
 } from 'Constants/constants';
 import Gen from './gen';
-import UrlUtils from './urlUtils';
 import DateUtils from './dateUtils';
 import { strings } from 'Constants/strings';
 import { getFlexiTours, isSeatmap } from './bookingFlowUtils';
 import BookingUtils from './bookingUtils';
 import PricingUtils from './pricingUtils';
 import { getExtraChargesList } from './breakupUtils';
+import { isAffiliate } from 'Utils/conciergeUtils';
+import { getBaseUrl, getWebPathString } from 'Utils/urlUtils';
 
 class ProductUtils {
-	static getCashbackString(product) {
-		// show max cashbackValue available
-		const { listingPrice } = product;
-		if (!listingPrice) return null;
-		const { cashbackValue, cashbackType } = listingPrice;
-		if (cashbackValue && cashbackValue > 0) {
-			if (cashbackType === 'ABSOLUTE') {
-				const { currency } = product;
-				const priceAsString = Gen.formatPrice(cashbackValue, currency);
-				return strings.formatString(
-					strings.PPD_CASHBACK,
-					priceAsString,
-				);
-			} else if (cashbackType === 'PERCENTAGE') {
-				return strings.formatString(
-					strings.PPD_CASHBACK,
-					`${cashbackValue}%`,
-				);
-			}
-		}
-		return null;
-	}
-
 	static getCashbackAmount(product) {
 		const { listingPrice } = product;
 		if (!listingPrice) return null;
@@ -76,17 +56,14 @@ class ProductUtils {
 	}) {
 		if (!product) return null;
 		const productUrl = product.get('url');
-		const productLang = product.get('language');
 		const canonicalUrl = product.get('canonicalUrl');
 		const langPrefix =
-			paramLang &&
-			productLang.toUpperCase() === paramLang.toUpperCase() &&
-			paramLang.toUpperCase() !== 'EN'
+			paramLang && paramLang.toUpperCase() !== 'EN'
 				? `/${paramLang}`
 				: '';
 		const ampPrefix = isAmp ? '/amp' : '';
 		return `${
-			relative ? '' : UrlUtils.getBaseUrl()
+			relative ? '' : getBaseUrl()
 		}${ampPrefix}${langPrefix}${canonicalUrl || productUrl}`;
 	}
 
@@ -105,7 +82,7 @@ class ProductUtils {
 				: '';
 		const ampPrefix = isAmp ? '/amp' : '';
 		return `${
-			relative ? '' : UrlUtils.getBaseUrl()
+			relative ? '' : getBaseUrl()
 		}${ampPrefix}${langPrefix}${canonicalUrl || productUrl}`;
 	}
 
@@ -144,17 +121,15 @@ class ProductUtils {
 			return bookingPageUrl;
 		}
 		const langPrefix = paramLang ? `/${paramLang}` : '';
-		return `${
-			withBase ? UrlUtils.getBaseUrl() : ''
-		}${langPrefix}${tourGroupUrl}`;
+		return `${withBase ? getBaseUrl() : ''}${langPrefix}${tourGroupUrl}`;
 	}
 
 	static getReviewsPageUrl({ product, paramLang, withBase = false }) {
 		if (!product) return null;
 		const langPrefix = paramLang ? `/${paramLang}` : '';
-		return `${
-			withBase ? UrlUtils.getBaseUrl() : ''
-		}${langPrefix}${product.get('url').replace(/\/tour\//, '/reviews/')}`;
+		return `${withBase ? getBaseUrl() : ''}${langPrefix}${product
+			.get('url')
+			.replace(/\/tour\//, '/reviews/')}`;
 	}
 
 	static getSiteMapMetaData({ product, lang = 'en', slots }) {
@@ -206,25 +181,12 @@ class ProductUtils {
 						'@type': 'AggregateRating',
 						bestRating: 5,
 						worstRating: 1,
+						...(averageRating && { ratingValue: averageRating }),
+						...(ratingsCount && { ratingCount: ratingsCount }),
+						...(reviewsCount && { reviewCount: reviewsCount }),
 					};
-					Gen.assignPositiveValuedPropertyToObject(
-						metaData.aggregateRating,
-						averageRating,
-						'ratingValue',
-					);
-					Gen.assignPositiveValuedPropertyToObject(
-						metaData.aggregateRating,
-						ratingsCount,
-						'ratingCount',
-					);
-					Gen.assignPositiveValuedPropertyToObject(
-						metaData.aggregateRating,
-						reviewsCount,
-						'reviewCount',
-					);
 				}
 			}
-
 			// Adding Reviews as a part of StructuredData
 			if (topReviews) {
 				const reviewSchemaData = ProductUtils.getReviewsSchema({
@@ -234,7 +196,6 @@ class ProductUtils {
 				metaData.reviews = reviewSchemaData;
 			}
 		}
-
 		const breadcrumbData = {
 			'@context': 'https://schema.org',
 			'@type': 'BreadcrumbList',
@@ -243,7 +204,7 @@ class ProductUtils {
 					'@type': 'ListItem',
 					position: 1,
 					item: {
-						'@id': `${UrlUtils.getBaseUrl()}/cities/${UrlUtils.getWebPathString(
+						'@id': `${getBaseUrl()}/cities/${getWebPathString(
 							city.get('code'),
 						)}`,
 						name: city.get('displayName'),
@@ -256,7 +217,7 @@ class ProductUtils {
 						'@type': 'ListItem',
 						position: index + 2, // start from 2 here since cityName is at pos. 1
 						item: {
-							'@id': `${UrlUtils.getBaseUrl()}/category/${category.get(
+							'@id': `${getBaseUrl()}/category/${category.get(
 								'id',
 							)}/${category.get('urlSlug')}`,
 							name: category.get('displayName'),
@@ -293,7 +254,7 @@ class ProductUtils {
 							},
 							offers: {
 								'@type': 'Offer',
-								url: `${UrlUtils.getBaseUrl()}/tour/${sku}?date=${inv.get(
+								url: `${getBaseUrl()}/tour/${sku}?date=${inv.get(
 									'startDate',
 								)}&time=${inv.get('startTime')}`,
 								price: listingPrice
@@ -417,7 +378,7 @@ class ProductUtils {
 
 	static getProductMetaTags({ product, isAmp = false }) {
 		if (!product) return null;
-		const { listingPrice, name, displayTags, supportedLanguages } = product;
+		const { listingPrice, name, displayTags } = product;
 		let tags = [
 			'<meta property="og:site_name" content="Headout" />',
 			'<meta property="og:type" content="product" />',
@@ -438,7 +399,7 @@ class ProductUtils {
 				product,
 			)}" />`,
 			'<meta name="twitter:card" content="summary_large_image" />',
-			'<meta name="twitter:site" content="@Headout_App" />',
+			'<meta name="twitter:site" content="@headout" />',
 			`<meta property="og:availability" content="${
 				listingPrice ? 'instock' : 'out of stock'
 			}" />`,
@@ -468,21 +429,19 @@ class ProductUtils {
 				', ',
 			)} ${ProductUtils.getCityDisplayName(
 				product,
-			)}, ${name}, tickets, discount, best price, top-rated, reviews" />`, // eslint-disable-line max-len
+			)}, ${name}, tickets, discount, best price, top-rated, reviews" />`,
 			`<link rel="alternate" hreflang="x-default" href="${ProductUtils.getCanonicalURL(
 				{ product, isAmp },
 			)}" />`,
 		];
 
 		tags = tags.concat(
-			supportedLanguages
-				.map(
-					lang =>
-						`<link rel="alternate" hreflang="${lang.toLowerCase()}" href="${ProductUtils.getAlternateURL(
-							{ product, paramLang: lang, isAmp },
-						)}" />`,
-				)
-				.toArray(),
+			ACTIVE_LANGUAGE_CODES.map(
+				lang =>
+					`<link rel="alternate" hreflang="${lang.toLowerCase()}" href="${ProductUtils.getAlternateURL(
+						{ product, paramLang: lang, isAmp },
+					)}" />`,
+			),
 		);
 
 		const { imageUploads: image } = product;
@@ -527,7 +486,7 @@ class ProductUtils {
 			name,
 			productId: id, // Note: Ideally produtId and Name should be removed. Keeping them for backward compat reasons.
 			productName: name,
-			tourGroupId: id,
+			tourGroupID: id,
 			tourGroupName: name,
 			currency: product.getIn(['currency', 'code']),
 			cityCode: ProductUtils.getTourCityCode(product),
@@ -599,6 +558,9 @@ class ProductUtils {
 	static getPaxDetails = ({ booking, pricing }) => {
 		const { selectionMap, seatMapInfo, groupSize } = booking;
 		const priceProfile = BookingUtils.getPriceProfile(pricing, booking);
+		if (!priceProfile) {
+			return null;
+		}
 		const profileType = priceProfile.get('type');
 		let paxDetails;
 		if (profileType === PROFILE_TYPE.PER_PERSON && !isSeatmap(pricing)) {
@@ -665,7 +627,6 @@ class ProductUtils {
 			priceProfileMap,
 			currency,
 		} = pricing;
-		const { localSymbol } = currency;
 		const allKeys = tourMap.keySeq().toArray();
 		const variantsList = [];
 		if (selectedDate && selectedTime) {
@@ -699,8 +660,11 @@ class ProductUtils {
 						variantsList.push({
 							id: variantId,
 							availability: true,
-							netPrice: `${localSymbol}${price}`,
-							originalPrice: `${localSymbol}${originalPrice}`,
+							netPrice: Gen.formatPrice(price, currency),
+							originalPrice: Gen.formatPrice(
+								originalPrice,
+								currency,
+							),
 						});
 					});
 			} else {
@@ -729,8 +693,11 @@ class ProductUtils {
 						variantsList.push({
 							id: variantId,
 							availability: true,
-							netPrice: `${localSymbol}${price}`,
-							originalPrice: `${localSymbol}${originalPrice}`,
+							netPrice: Gen.formatPrice(price, currency),
+							originalPrice: Gen.formatPrice(
+								originalPrice,
+								currency,
+							),
 							inventoryType,
 						});
 					});
@@ -757,7 +724,6 @@ class ProductUtils {
 
 	static getStructuredVariantListMobile = (selectedDate, pricing) => {
 		const { inventoryMap, tourMap, priceProfileMap, currency } = pricing;
-		const { localSymbol } = currency;
 		const allKeys = tourMap.keySeq().toArray();
 		const variantsList = [];
 		if (selectedDate) {
@@ -785,8 +751,8 @@ class ProductUtils {
 					variantsList.push({
 						id: variantId,
 						availability: true,
-						netPrice: `${localSymbol}${price}`,
-						originalPrice: `${localSymbol}${originalPrice}`,
+						netPrice: Gen.formatPrice(price, currency),
+						originalPrice: Gen.formatPrice(originalPrice, currency),
 						inventoryType,
 					});
 				});
@@ -825,7 +791,7 @@ class ProductUtils {
 			name,
 			productId: id, // Note: Ideally productId and productName should be removed, keeping them for backward compatibility reasons
 			productName: name,
-			tourGroupId: id,
+			tourGroupID: id,
 			tourGroupName: name,
 			currency: product.getIn(['currency', 'code']),
 			cityCode: ProductUtils.getTourCityCode(product),
@@ -868,3 +834,57 @@ class ProductUtils {
 }
 
 export default ProductUtils;
+
+export const getCashbackString = product => {
+	// show max cashbackValue available
+	const { listingPrice } = product;
+	if (!listingPrice) return null;
+	const { cashbackValue, cashbackType } = listingPrice;
+	if (cashbackValue && cashbackValue > 0) {
+		if (cashbackType === 'ABSOLUTE') {
+			const { currency } = product;
+			const priceAsString = Gen.formatPrice(cashbackValue, currency);
+			return strings.formatString(strings.PPD_CASHBACK, priceAsString);
+		} else if (cashbackType === 'PERCENTAGE') {
+			return strings.formatString(
+				strings.PPD_CASHBACK,
+				`${cashbackValue}%`,
+			);
+		}
+	}
+	return null;
+};
+
+export const getDescriptorList = (product, cookies) => {
+	const { flexiDate, minDuration, maxDuration, descriptors } = product;
+	const cashbackText = !isAffiliate(cookies)
+		? getCashbackString(product)
+		: null;
+	let durationText;
+	if (!minDuration || !maxDuration) {
+		durationText = strings.PPD_FLEXI_HOURS;
+	} else {
+		const durationMin = DateUtils.formatDurationToHoursMinutes(minDuration);
+		const durationMax = DateUtils.formatDurationToHoursMinutes(maxDuration);
+		if (minDuration === maxDuration) {
+			durationText = `${durationMin}`;
+		} else {
+			durationText = `${durationMin} - ${durationMax}`;
+		}
+	}
+	const flexiDateDescriptor = flexiDate
+		? { icon: 'flexidate', label: strings.PPD_FLEXI_DATE }
+		: null;
+	const cashbackDescriptor = cashbackText
+		? { icon: 'wallet', label: cashbackText }
+		: null;
+	const descriptorList = descriptors
+		.map(descriptor => DESCRIPTOR_MAP[descriptor.get('code')])
+		.toJS()
+		.concat([flexiDateDescriptor, cashbackDescriptor]);
+	if (descriptorList.filter(x => x).length > 0) {
+		const DurationDescriptor = { icon: 'clock', label: durationText };
+		descriptorList.push(DurationDescriptor);
+	}
+	return new List(descriptorList);
+};

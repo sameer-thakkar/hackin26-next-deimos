@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import moment from 'moment';
-import { notify } from 'Utils/notify';
+import { notify } from 'Components/core/common/notify';
 /* Const */
 import { strings } from 'Constants/strings';
 /* Comp */

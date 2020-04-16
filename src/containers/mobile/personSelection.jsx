@@ -16,7 +16,8 @@ import { strings } from 'Constants/strings';
 import LP from 'Components/core/common/localizedTags/localizedParagraph';
 import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
 import Analytics from 'Utils/analytics';
-import { VARIANT_FLOW_TYPE } from 'Constants/constants';
+import { BOOKING_FLOW_TYPE, VARIANT_FLOW_TYPE } from 'Constants/constants';
+import { hasSeatingChart } from 'Utils/bookingFlowUtils';
 
 if (!EnvUtils.isServer()) {
 	require('Less/mobile/person-selection.less');
@@ -71,6 +72,10 @@ class PersonSelectionElements extends React.PureComponent {
 		const isMultiVariant = !BookingFlowUtils.isSingleVariantProduct(
 			inventoryStructure,
 		);
+		const variantFlowType = isMultiVariant
+			? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
+			: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW;
+
 		// Analytics Mobile Events # Pax Selected: VARIANT FLOW
 		Analytics.trackEvent({
 			eventName: 'Pax Selected',
@@ -79,9 +84,9 @@ class PersonSelectionElements extends React.PureComponent {
 			time: selectedTime,
 			variantId: selectedTourId,
 			paxSelected: selectionMap.toJS(),
-			flowType: isMultiVariant
-				? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
-				: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW,
+			flowType: hasSeatingChart(pricing)
+				? BOOKING_FLOW_TYPE.SVG
+				: variantFlowType,
 		});
 	};
 
@@ -93,14 +98,24 @@ class PersonSelectionElements extends React.PureComponent {
 			selectionMap,
 			inventory,
 			pricing,
+			id,
 			cookies,
 		} = this.props;
+
+		const bookingId = parseInt(id, 0);
+		const isBroadwayShow = BookingUtils.isBroadwayShow(bookingId);
+
 		const { maxPax: maxNumber } = PricingUtils.getMinMaxPax(
 			inventory,
 			pricing,
 			cookies,
 		);
-		const minNumber = finalProfilePersons.size > 1 ? 0 : 1;
+		let minNumber = finalProfilePersons.size > 1 ? 0 : 1;
+
+		if (BookingUtils.isBroadwayShow(bookingId)) {
+			minNumber = 2;
+		}
+
 		const {
 			type,
 			displayName,
@@ -110,7 +125,16 @@ class PersonSelectionElements extends React.PureComponent {
 			description,
 		} = profile;
 		const { price: originalPrice } = originalProfilePersons.get(i);
-		const selectionCount = selectionMap.get(type) || minNumber;
+		let selectionCount = selectionMap.get(type) || minNumber;
+
+		if (selectionCount === 1 && isBroadwayShow) {
+			selectionCount = 2;
+			this.onPickerChange(type, 2);
+		} else if (selectionCount % 2 === 1 && isBroadwayShow) {
+			selectionCount -= 1;
+			this.onPickerChange(type, selectionCount);
+		}
+
 		const showPrice = price * (isOverlay ? 1 : selectionCount);
 		const profileText = description || Gen.getProfileText(ageFrom, ageTo);
 
@@ -141,6 +165,7 @@ class PersonSelectionElements extends React.PureComponent {
 					onChange={value => {
 						this.onPickerChange(type, value);
 					}}
+					step={isBroadwayShow ? 2 : 1}
 				/>
 				<div className='profile-price'>
 					<p className='list-price'>
@@ -221,10 +246,7 @@ const mapDispatchToProps = dispatch => ({
 
 const PersonSelection = withCookies(
 	withRouter(
-		connect(
-			mapStateToProps,
-			mapDispatchToProps,
-		)(PersonSelectionElements),
+		connect(mapStateToProps, mapDispatchToProps)(PersonSelectionElements),
 	),
 );
 

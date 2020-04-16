@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import React from 'react';
-import cookie from 'js-cookie';
-import {withRouter} from 'next/router';
+import cookie from 'nookies';
+import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import {
 	HASOFFER_OFFER_ID_COOKIE_KEY,
@@ -48,6 +48,6 @@ class HasOffers extends React.Component {
 const mapStateToProps = (state, ownProps) => ({
 	location: ownProps.router,
 });
-const connectHasOffers = withRouter(connect(mapStateToProps, null)(HasOffers));
+const connectHasOffers = withRouter(connect(mapStateToProps)(HasOffers));
 
 export default connectHasOffers;

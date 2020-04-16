@@ -14,7 +14,7 @@ import { verifyMicroauth } from 'Thunks/microauth';
 import Analytics from './analytics';
 import BookingUtils from './bookingUtils';
 import { browserHistory } from 'react-router';
-import { notify } from './notify';
+import { notify } from 'Components/core/common/notify';
 
 const changeStageToMicroauth = (id, changeStage) => {
 	changeStage({ id, stage: BOOKING_FLOW_STAGE.MICROAUTH });

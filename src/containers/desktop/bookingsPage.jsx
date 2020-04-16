@@ -1,30 +1,22 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { browserHistory } from 'react-router';
+import Router from 'next/router';
 import { List } from 'immutable';
 import Analytics from 'Utils/analytics';
 import StateUtils from 'Utils/stateUtils';
-import { PAGE_TYPES } from 'Constants/constants';
-import asDesktopServerPage from 'Server/desktop/asDesktopServerPage';
+import { PAGE_TYPES, PROFILE_PAGE_TAB } from 'Constants/constants';
 import { changePage } from 'Actions/page';
-import { fetchOrderStatus } from 'Thunks/orderStatus';
 import OrderCard from 'Components/desktop/orderCard';
 import EmbedSVG from 'Components/core/common/embedSVG';
 import smoothScroll from 'Utils/scrollUtils';
 import NoBookingsFound from 'Components/common/noBookingsFound';
 import { strings } from 'Constants/strings';
+import { fetchOrderStatus } from 'Thunks/order';
 
 const CARD_TYPES = {
 	UPCOMING: 'UPCOMING',
 	PREVIOUS: 'PREVIOUS',
-};
-
-const LINK_OPTIONS = {
-	BOOKING: 'BOOKING',
-	EARN_CREDITS: 'EARN_CREDITS',
-	ABOUT_HEADOUT: 'ABOUT_HEADOUT',
-	SIGN_OUT: 'SIGN_OUT',
 };
 
 class BookingsPageElements extends React.Component {
@@ -46,19 +38,35 @@ class BookingsPageElements extends React.Component {
 	}
 
 	onClickOpenCard = orderId => {
-		window.setTimeout(() => this.scrollToCard(orderId), 10);
-		browserHistory.replace(
-			`/profile/bookings?nav=${
-				LINK_OPTIONS.BOOKING
-			}&tab=${this.getActiveTab()}&orderId=${orderId}`,
+		const {
+			location: {
+				query: { lang },
+			},
+		} = this.props;
+		Router.replace(
+			`${
+				lang ? '/[lang]' : ''
+			}/profile/[profileTypePage]?tab=${this.getActiveTab()}&orderId=${orderId}`,
+			`${lang ? `/${lang}` : ''}/profile/${
+				PROFILE_PAGE_TAB.BOOKING
+			}?tab=${this.getActiveTab()}&orderId=${orderId}`,
 		);
+		window.setTimeout(() => this.scrollToCard(orderId), 10);
 	};
 
 	onClickCloseCard = orderId => {
-		browserHistory.replace(
-			`/profile/bookings?nav=${
-				LINK_OPTIONS.BOOKING
-			}&tab=${this.getActiveTab()}`,
+		const {
+			location: {
+				query: { lang },
+			},
+		} = this.props;
+		Router.replace(
+			`${
+				lang ? '/[lang]' : ''
+			}/profile/[profileTypePage]?tab=${this.getActiveTab()}`,
+			`${lang ? `/${lang}` : ''}/profile/${
+				PROFILE_PAGE_TAB.BOOKING
+			}?tab=${this.getActiveTab()}`,
 		);
 		window.setTimeout(() => this.scrollToCard(orderId), 10);
 	};
@@ -146,14 +154,34 @@ class BookingsPageElements extends React.Component {
 	};
 
 	upcomingTabClicked = () => {
-		browserHistory.replace(
-			`/profile/bookings?nav=${LINK_OPTIONS.BOOKING}&tab=${CARD_TYPES.UPCOMING}`,
+		const {
+			location: {
+				query: { lang },
+			},
+		} = this.props;
+		Router.replace(
+			`${lang ? '/[lang]' : ''}/profile/[profileTypePage]?tab=${
+				CARD_TYPES.UPCOMING
+			}`,
+			`${lang ? `/${lang}` : ''}/profile/${
+				PROFILE_PAGE_TAB.BOOKING
+			}?tab=${CARD_TYPES.UPCOMING}`,
 		);
 	};
 
 	previousTabClicked = () => {
-		browserHistory.replace(
-			`/profile/bookings?nav=${LINK_OPTIONS.BOOKING}&tab=${CARD_TYPES.PREVIOUS}`,
+		const {
+			location: {
+				query: { lang },
+			},
+		} = this.props;
+		Router.replace(
+			`${lang ? '/[lang]' : ''}/profile/[profileTypePage]?tab=${
+				CARD_TYPES.PREVIOUS
+			}`,
+			`${lang ? `/${lang}` : ''}/profile/${
+				PROFILE_PAGE_TAB.BOOKING
+			}?tab=${CARD_TYPES.PREVIOUS}`,
 		);
 	};
 
@@ -242,25 +270,8 @@ const mapDispatchToProps = dispatch => ({
 	},
 });
 
-const getTitle = () => 'Headout: Bookings Page';
+const connectBookingsPage = connect(mapStateToProps, mapDispatchToProps);
 
-const fetchData = ({ store }) =>
-	Promise.all([
-		store.dispatch(changePage(PAGE_TYPES.ORDER_STATUS_PAGE)),
-		store.dispatch(fetchOrderStatus()),
-	]);
-
-const connectBookingsPage = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-);
-const asBookingsServerPage = asDesktopServerPage({
-	getTitle,
-	preRender: fetchData,
-});
-
-const BookingsPage = asBookingsServerPage(
-	connectBookingsPage(BookingsPageElements),
-);
+const BookingsPage = connectBookingsPage(BookingsPageElements);
 
 export default BookingsPage;

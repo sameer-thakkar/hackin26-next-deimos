@@ -8,15 +8,16 @@ import {
 } from 'Actions/referral';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
-import UrlUtils from 'Utils/urlUtils';
-import { notify } from 'Utils/notify';
+import { getApiBaseUrl } from 'Utils/urlUtils';
+import { notify } from 'Components/core/common/notify';
 import { getPostRequest } from 'Utils/fetchUtils';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchReferralInformation = ({ token, req }) => dispatch => {
 	dispatch(requestReferralInformation());
 
 	dispatch(incrementAPICount());
-	const url = `${UrlUtils.getApiBaseUrl()}/api/v1/referral-info/get/${token}`;
+	const url = `${getApiBaseUrl()}/api/v1/referral-info/get/${token}`;
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 
 	return fetch(url, options)
@@ -26,6 +27,7 @@ export const fetchReferralInformation = ({ token, req }) => dispatch => {
 			dispatch(receiveReferralInformation({ ...json, token }));
 		})
 		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			dispatch(decrementAPICount());
 			notify.showNetworkError(err);
@@ -38,11 +40,8 @@ export const getReferralUsageInformation = token => dispatch => {
 	dispatch(requestReferralUsageInformation());
 
 	const request = getPostRequest({ token });
-
-	return fetch(
-		`${UrlUtils.getApiBaseUrl()}/api/v1/referral-info/attribute/token`,
-		request,
-	)
+	const url = `${getApiBaseUrl()}/api/v1/referral-info/attribute/token`;
+	return fetch(url, request)
 		.then(response => response.json())
 		.then(json => {
 			dispatch(receiveReferralUsageInformation());
@@ -50,6 +49,7 @@ export const getReferralUsageInformation = token => dispatch => {
 			return json;
 		})
 		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			notify.showNetworkError(err);
 		});

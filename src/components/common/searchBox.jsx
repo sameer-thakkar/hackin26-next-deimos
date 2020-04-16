@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { browserHistory, withRouter } from 'react-router';
-import UrlUtils from 'Utils/urlUtils';
+import Router from 'next/router';
+import { getApiString, getWebPathString } from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
 import { PAGE_TYPES, SEARCH_EVENT } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -48,7 +48,7 @@ class SearchBoxElements extends React.PureComponent {
 	);
 
 	getPlaceholder = () => {
-		const { placeholder, query } = this.props;
+		const { placeholder, query } = this.props; // Fix Me
 		// if (query) return query;
 		// if (placeholder) return placeholder;
 		return strings.SEARCH_BAR.PLACEHOLDER;
@@ -83,13 +83,22 @@ class SearchBoxElements extends React.PureComponent {
 		if (!value) return;
 		const { cityCode, currentPage } = this.props;
 		this.searchField.value = '';
-		const city = cityCode
-			? `&c=${UrlUtils.getWebPathString(String(cityCode))}`
-			: '';
 		if (currentPage !== PAGE_TYPES.SEARCH_LIST) {
-			browserHistory.push(`/search?q=${value}${city}`);
+			Router.push({
+				pathname: '/search',
+				query: {
+					c: getWebPathString(String(cityCode)),
+					q: value,
+				},
+			});
 		}
-		browserHistory.replace(`/search?q=${value}${city}`);
+		Router.replace({
+			pathname: '/search',
+			query: {
+				c: getWebPathString(String(cityCode)),
+				q: value,
+			},
+		});
 	};
 
 	svg = require('Static/svg/feed-page.svg');
@@ -128,10 +137,9 @@ class SearchBoxElements extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const location = ownProps.location;
 	const query = ownProps.query;
-	const cityCode = UrlUtils.getApiString(
-		 state.getIn(['city', 'currentCityCode']) || '',
+	const cityCode = getApiString(
+		state.getIn(['city', 'currentCityCode']) || '',
 	);
 	return {
 		cityCode,
@@ -140,6 +148,6 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const SearchBox = withRouter(connect(mapStateToProps)(SearchBoxElements));
+const SearchBox = connect(mapStateToProps)(SearchBoxElements);
 
 export default SearchBox;

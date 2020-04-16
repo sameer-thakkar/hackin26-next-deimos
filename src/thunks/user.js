@@ -1,3 +1,4 @@
+import Cookies from 'nookies';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import {
 	deleteUserDetails,
@@ -8,67 +9,73 @@ import {
 	requestAffiliateResetPassword,
 	requestUserDetails,
 } from 'Actions/user';
-import clientCookies from 'js-cookie';
-import { COOKIE, LOGIN_TYPE, TIME } from 'Constants/constants';
-import UrlUtils from 'Utils/urlUtils';
+import { COOKIE, CUSTOM_HEADER, LOGIN_TYPE, TIME } from 'Constants/constants';
+import { getApiBaseUrl, getBaseUrl } from 'Utils/urlUtils';
 import LogUtils from 'Utils/logUtils';
 import StateUtils from 'Utils/stateUtils';
 import Analytics from 'Utils/analytics';
-import { notify } from 'Utils/notify';
+import { notify } from 'Components/core/common/notify';
 import fetch from 'Utils/fetchWrapper';
-import { getPostRequest, getPutRequest } from 'Utils/fetchUtils';
+import {
+	getDeleteRequest,
+	getPostRequest,
+	getPutRequest,
+} from 'Utils/fetchUtils';
 import { fetchUserWishlists } from './wishlist';
 import { ProfileType } from 'Models/user';
 import StringUtils from 'Utils/stringUtils';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
-const setUserProfileTypeCookie = ({ userProfileType, cookies }) => {
+const setUserProfileTypeCookie = ({ userProfileType, context = {} }) => {
 	if (userProfileType === ProfileType.AFFILIATE) {
-		clientCookies.set(COOKIE.USER_PROFILE_TYPE, ProfileType.AFFILIATE, {
+		Cookies.set(context, COOKIE.USER_PROFILE_TYPE, ProfileType.AFFILIATE, {
 			httpOnly: false,
-			secure: true,
 			maxAge: 1 * TIME.SECONDS_IN_YEARS,
 			path: '/',
+			secure: true,
 		});
 	} else {
-		clientCookies.set(COOKIE.USER_PROFILE_TYPE, ProfileType.CUSTOMER, {
+		Cookies.set(context, COOKIE.USER_PROFILE_TYPE, ProfileType.CUSTOMER, {
 			httpOnly: false,
-			secure: true,
 			maxAge: 1 * TIME.SECONDS_IN_YEARS,
 			path: '/',
+			secure: true,
 		});
 	}
 };
 
-const setIsLoggedInCookie = ({ isLoggedIn, cookies }) => {
-	clientCookies.set(COOKIE.IS_LOGGED_IN, isLoggedIn, {
+const setIsSignedInCookie = ({ isSignedIn, context = {} }) => {
+	Cookies.set(context, COOKIE.IS_SIGNED_IN, isSignedIn, {
 		httpOnly: false,
-		secure: true,
 		maxAge: 1 * TIME.SECONDS_IN_YEARS,
 		path: '/',
+		secure: true,
 	});
 };
 
-export const fetchUserDetails = ({ cookies, req }) => (dispatch, getState) => {
-	// const isLoggedInCookie = cookies[COOKIE.IS_LOGGED_IN];
-	// if (!isLoggedInCookie) return Promise.resolve();
+export const fetchUserDetails = ({ req, onSuccess }) => (
+	dispatch,
+	getState,
+) => {
+	const allCookies = Cookies.get();
+	const isSignedInCookie = allCookies[COOKIE.IS_SIGNED_IN];
+	if (!isSignedInCookie) return Promise.resolve();
 	const state = getState();
 	const currencyCode = StateUtils.getCurrentCurrency(state);
 	const currencyParam = currencyCode ? `?base-currency=${currencyCode}` : '';
 	dispatch(requestUserDetails(currencyCode));
-	const url = `${UrlUtils.getApiBaseUrl()}/api/v2/account/get/customer-details${currencyParam}`;
-	const options = { headers: { cookie: cookies } };
+	const url = `${getApiBaseUrl()}/api/v2/account/get/customer-details${currencyParam}`;
+	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 	return fetch(url, options)
-		.then(response => {
-			return response.json()
-		})
+		.then(response => response.json())
 		.then(json => {
 			setUserProfileTypeCookie({
 				userProfileType: json.userProfileType,
-				cookies,
 			});
 			if (json.customerId) {
 				dispatch(receiveUserDetails({ json }));
 			}
+			if (onSuccess) onSuccess();
 			Analytics.identifyUser({ email: json.email, attributes: json });
 			Analytics.sendUserVariablesToDataLayer(json);
 			return json;
@@ -79,17 +86,17 @@ export const fetchUserDetails = ({ cookies, req }) => (dispatch, getState) => {
 			}
 		})
 		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			notify.showNetworkError(err);
 		});
 };
 
-export const authenticateAffiliate = ({ creds, cookies }) => dispatch => {
+export const authenticateAffiliate = ({ creds }) => dispatch => {
 	dispatch(requestAffiliateDetails());
 	dispatch(incrementAPICount());
-
 	return fetch(
-		`${UrlUtils.getApiBaseUrl()}/api/v2/account/auth/email`,
+		`${getApiBaseUrl()}/api/v2/account/auth/email`,
 		getPostRequest(creds),
 	)
 		.then(response => response.json())
@@ -98,9 +105,8 @@ export const authenticateAffiliate = ({ creds, cookies }) => dispatch => {
 				dispatch(decrementAPICount());
 				setUserProfileTypeCookie({
 					userProfileType: json.userProfileType,
-					cookies,
 				});
-				setIsLoggedInCookie({ isLoggedIn: true, cookies });
+				setIsSignedInCookie({ isSignedIn: true });
 				dispatch(receiveUserDetails({ json }));
 				window.location = json.landingUrl || '/';
 			} else {
@@ -125,10 +131,8 @@ const loginFlow = (
 	successCallback,
 	failureCallback,
 ) => {
-	fetch(
-		`${UrlUtils.getApiBaseUrl()}/api/v2/account/auth/${loginType}-access-token`,
-		request,
-	)
+	const url = `${getApiBaseUrl()}/api/v2/account/auth/${loginType}-access-token`;
+	fetch(url, request)
 		.then(response => {
 			if (response.headers.get('X-H-AT') !== null) {
 				return response.json();
@@ -140,12 +144,11 @@ const loginFlow = (
 			throw new Error(errorMsg);
 		})
 		.then(json => {
+			dispatch(receiveUserDetails({ json }));
+			setIsSignedInCookie({ isSignedIn: true });
 			setUserProfileTypeCookie({
 				userProfileType: json.userProfileType,
-				cookies,
 			});
-			setIsLoggedInCookie({ isLoggedIn: true, cookies });
-			dispatch(receiveUserDetails({ json }));
 			Analytics.sendUserVariablesToDataLayer(json);
 			Analytics.identifyUser({ email: json.email, attributes: json });
 			const firstName = StringUtils.getFirstName(json.name);
@@ -169,6 +172,7 @@ const loginFlow = (
 				`Error while signing in the user with ${loginType}`,
 				err,
 			);
+			dispatch(setAPIServerAPIStatus(url, err.status));
 			notify.showNetworkError(err);
 			dispatch(handleLoginFailure());
 			if (failureCallback) {
@@ -223,11 +227,8 @@ export const submitGoogleAuthToken = (
 
 export const updateAffiliateDetails = body => dispatch => {
 	dispatch(incrementAPICount());
-
-	return fetch(
-		`${UrlUtils.getApiBaseUrl()}/api/v2/account/updateProfile`,
-		getPostRequest(body),
-	)
+	const url = `${getApiBaseUrl()}/api/v2/account/updateProfile`;
+	return fetch(url, getPostRequest(body))
 		.then(response => response.json())
 		.then(json => {
 			dispatch(decrementAPICount());
@@ -235,6 +236,7 @@ export const updateAffiliateDetails = body => dispatch => {
 		})
 		.catch(err => {
 			LogUtils.error(err);
+			dispatch(setAPIServerAPIStatus(url, err.status));
 			dispatch(decrementAPICount());
 			notify.showNetworkError(err);
 		});
@@ -243,10 +245,8 @@ export const updateAffiliateDetails = body => dispatch => {
 export const resetAffiliatePassword = body => dispatch => {
 	dispatch(requestAffiliateResetPassword());
 	dispatch(incrementAPICount());
-	return fetch(
-		`${UrlUtils.getApiBaseUrl()}/api/v2/account/reset`,
-		getPutRequest(body),
-	)
+	const url = `${getApiBaseUrl()}/api/v2/account/reset`;
+	return fetch(url, getPutRequest(body))
 		.then(response => response.json())
 		.then(json => {
 			dispatch(decrementAPICount());
@@ -254,35 +254,77 @@ export const resetAffiliatePassword = body => dispatch => {
 		})
 		.catch(err => {
 			LogUtils.error(err);
+			dispatch(setAPIServerAPIStatus(url, err.status));
 			dispatch(decrementAPICount());
 			notify.showNetworkError(err);
 		});
 };
 
-export const signOut = ({ cookies }) => (dispatch, getState) => {
-	const request = {
-		method: 'DELETE',
-		body: null,
-	};
-	const userProfileType = StateUtils.getUserProfileType(getState());
-	const domain = StateUtils.getHost(getState()).replace('www.', '');
-	return fetch(`${UrlUtils.getApiBaseUrl()}/api/v2/account/logout`, request)
+export const signOut = () => (dispatch, getState) => {
+	const url = `${getApiBaseUrl()}/api/v2/account/logout`;
+	return fetch(url, getDeleteRequest())
 		.then(response => response.json())
 		.then(json => {
 			if (json.success !== true) {
 				throw new Error('Logout failed');
 			}
-			clientCookies.remove(COOKIE.USER_PROFILE_TYPE, { domain });
-			clientCookies.remove(COOKIE.IS_LOGGED_IN, { domain });
+			Cookies.set({}, COOKIE.USER_PROFILE_TYPE, '', {
+				httpOnly: false,
+				maxAge: 1 * TIME.SECONDS_IN_YEARS,
+				path: '/',
+				secure: true,
+			});
+			Cookies.set({}, COOKIE.IS_SIGNED_IN, '', {
+				httpOnly: false,
+				maxAge: 1 * TIME.SECONDS_IN_YEARS,
+				path: '/',
+				secure: true,
+			});
 			dispatch(deleteUserDetails());
 		})
 		.then(() => {
-			if (userProfileType === ProfileType.AFFILIATE) {
-				window.location = UrlUtils.getBaseUrl();
+			if (
+				StateUtils.getUserProfileType(getState()) ===
+				ProfileType.AFFILIATE
+			) {
+				window.location = getBaseUrl();
 			}
 		})
 		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			notify.showNetworkError(err);
+		});
+};
+
+export const requestRefundOptOut = (onSuccess, onFailure) => () =>
+	fetch(`${getApiBaseUrl()}/api/v3/account/refund-covid19`, getPostRequest())
+		.then(() => onSuccess())
+		.catch(err => onFailure(err));
+
+export const requestEmailLoginLink = ({
+	email,
+	redirectUrl,
+	host,
+	onSuccess,
+	onFailure,
+}) => () => {
+	const postOptions = getPostRequest({ email, redirectUrl });
+	const { headers } = postOptions;
+	const customHeaders = new Headers(headers);
+	customHeaders.append(CUSTOM_HEADER.ORIGIN, `https://${host}`);
+	const requestOptions = {
+		...postOptions,
+		headers: customHeaders,
+	};
+	return fetch(
+		`${getApiBaseUrl()}/api/v3/account/email/send-login-link`,
+		requestOptions,
+	)
+		.then(() => onSuccess())
+		.catch(err => {
+			onFailure();
+			notify.showNetworkError(err);
+			LogUtils.error(err);
 		});
 };

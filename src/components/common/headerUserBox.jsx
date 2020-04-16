@@ -1,11 +1,18 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { browserHistory, Link } from 'react-router';
+import Link from 'next/link';
+import Router, { withRouter } from 'next/router';
+import { PAGE_TYPES, PROFILE_PAGE_TAB } from 'Constants/constants';
 import Gen from 'Utils/gen';
-import { PAGE_TYPES } from 'Constants/constants';
 import EmbedSVG from '../core/common/embedSVG';
 import LSpan from '../core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
+import Conditional from 'Components/core/common/conditional';
+import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
+import StateUtils from 'Utils/stateUtils';
+import { connect } from 'react-redux';
+import TourListPageSVG from 'Static/svg/tour-list-page.svg';
+import LinkWrapper from 'Components/core/common/linkWrapper';
 
 class HeaderUserBox extends React.Component {
 	static propTypes = {
@@ -14,15 +21,12 @@ class HeaderUserBox extends React.Component {
 		currentPage: PropTypes.string,
 		wishlistCount: PropTypes.number.isRequired,
 		showWishlist: PropTypes.bool,
+		host: PropTypes.string,
 	};
 
-	constructor(props) {
-		super(props);
-		this.state = {
-			showHover: false,
-		};
-		this.tourListPageSVG = require('Static/svg/tour-list-page.svg');
-	}
+	state = {
+		showHover: false,
+	};
 
 	onSignOut = () => {
 		const { currentPage, onSignOut } = this.props;
@@ -31,7 +35,7 @@ class HeaderUserBox extends React.Component {
 			currentPage === PAGE_TYPES.ORDER_STATUS_PAGE
 		) {
 			this.setState({ showHover: true });
-			browserHistory.replace('/');
+			Router.replace('/');
 		}
 		onSignOut();
 	};
@@ -52,7 +56,6 @@ class HeaderUserBox extends React.Component {
 			background: '#556080',
 		};
 		return (
-			/* eslint-disable max-len */
 			<svg viewBox='0 0 448 448' style={svgStyle}>
 				<path
 					d='M380.6 421l-10.1-81c-1.5-12.2-9.9-22.5-21.6-26.4l-43.8-14.6c-4.1-1.4-8.5 0.7-10 4.7l-12.2-4.1c-6.5-2.2-10.9-8.3-10.9-15.2v-25.8l34.5-14.4C324.3 236.9 336 219.4 336 200v-8c13.3 0 24-10.7 24-24 0-7-3-13.3-7.8-17.7l4.7-44.2C362.8 49.4 318.4 0 261.4 0H160c-17.1 0-31.7 10.7-37.4 25.8 -23 6.4-39 28.8-36.1 53.8l8.4 71.5C90.7 155.4 88 161.4 88 168c0 13.3 10.7 24 24 24v8c0 19.4 11.7 36.9 29.5 44.3L176 258.7v25.8c0 6.9-4.4 13-10.9 15.2l-12.2 4.1c-1.5-4-5.9-6-10-4.7l-43.8 14.6c-11.7 3.9-20.1 14.2-21.6 26.4l-10.1 81C65.6 435.3 76.8 448 91.2 448h0.2 265.2 0.2C371.2 448 382.4 435.3 380.6 421z'
@@ -103,7 +106,6 @@ class HeaderUserBox extends React.Component {
 					fill='#EF8C56'
 				/>
 			</svg>
-			/* eslint-enable max-len */
 		);
 	};
 
@@ -123,24 +125,50 @@ class HeaderUserBox extends React.Component {
 	};
 
 	gotToProfilePage = () => {
-		browserHistory.push('/profile');
+		const {
+			router: {
+				query: { lang },
+			},
+		} = this.props;
+		Router.push(
+			`${lang ? '/[lang]' : ''}/profile/${PROFILE_PAGE_TAB.BOOKING}`,
+			`${lang ? `/${lang}` : ''}/profile/${PROFILE_PAGE_TAB.BOOKING}`,
+		);
 	};
 
 	renderWishlistCount = () => {
-		const { user, wishlistCount } = this.props;
+		const {
+			user,
+			wishlistCount,
+			router: {
+				query: { lang },
+			},
+		} = this.props;
+		const { customerId } = user;
 		return (
 			<Link
-				className='wishlist-svg-container heart-container-black'
-				to={`/wishlists/user/${user.get('customerId')}`}
+				href={`${lang ? '/[lang]' : ''}/wishlists/user/[userId]`}
+				as={`${lang ? `/${lang}` : ''}/wishlists/user/${customerId}`}
 			>
-				Wishlists<span className='yellow-block'>{wishlistCount}</span>
+				<a className='wishlist-svg-container heart-container-black'>
+					Wishlists
+					<span className='yellow-block'>{wishlistCount}</span>
+				</a>
 			</Link>
 		);
 	};
 
 	render() {
-		const { user, wishlistCount, showWishlist } = this.props;
-		const { name, email, walletCredits, walletCurrency } = user;
+		const {
+			user,
+			wishlistCount,
+			showWishlist,
+			host,
+			router: {
+				query: { lang },
+			},
+		} = this.props;
+		const { name, email, walletCredits, walletCurrency, customerId } = user;
 		const formattedWalletAmount = Gen.formatPrice(
 			walletCredits,
 			walletCurrency,
@@ -165,7 +193,7 @@ class HeaderUserBox extends React.Component {
 								<span className='highlight'>{firstName}</span>
 							</span>
 							<EmbedSVG
-								path={this.tourListPageSVG}
+								path={TourListPageSVG}
 								symbolID='down-no-tail-arrow'
 							/>
 						</div>
@@ -194,34 +222,68 @@ class HeaderUserBox extends React.Component {
 						</div>
 						<div className='account-items'>
 							<Link
-								className='account-item'
-								href='/profile/bookings'
-								rel='noreferrer noopener'
+								href={`${lang ? '/[lang]' : ''}/profile/${
+									PROFILE_PAGE_TAB.BOOKING
+								}`}
+								as={`${lang ? `/${lang}` : ''}/profile/${
+									PROFILE_PAGE_TAB.BOOKING
+								}`}
 							>
-								<div className='label'>
-									<LSpan>
-										{strings.UPP_TABS.RESERVATIONS}
-									</LSpan>
-								</div>
+								<a
+									className='account-item'
+									rel='noreferrer noopener'
+								>
+									<div className='label'>
+										<LSpan>
+											{strings.UPP_TABS.RESERVATIONS}
+										</LSpan>
+									</div>
+								</a>
 							</Link>
 							<div className='account-item wallet-wrapper'>
-								<div className='label'>
-									<span>Wallet</span>
-								</div>
-								<div className='wallet-amount'>
-									<span>{formattedWalletAmount}</span>
-								</div>
+								<LinkWrapper
+									href={`${lang ? '/[lang]' : ''}/profile/${
+										PROFILE_PAGE_TAB.CREDITS
+									}`}
+									url={`${lang ? `/${lang}` : ''}/profile/${
+										PROFILE_PAGE_TAB.CREDITS
+									}`}
+									noLinkCondition={isNonHeadoutWhitelabel({
+										host,
+									})}
+								>
+									<div className='label'>
+										<LSpan>
+											{strings.UPP_TABS.CREDITS}
+										</LSpan>
+									</div>
+									<div className='wallet-amount'>
+										<span>{formattedWalletAmount}</span>
+									</div>
+								</LinkWrapper>
 							</div>
-							<Link
-								className='account-item'
-								to={`/wishlists/user/${user.get('customerId')}`}
-								target='_blank'
-								rel='noreferrer noopener'
-							>
-								<div className='label'>
-									<span>Wishlists ({wishlistCount})</span>
-								</div>
-							</Link>
+							<Conditional if={!isNonHeadoutWhitelabel({ host })}>
+								<Link
+									href={`${
+										lang ? '/[lang]' : ''
+									}/wishlists/user/[userId]`}
+									as={`${
+										lang ? `/${lang}` : ''
+									}/wishlists/user/${customerId}`}
+								>
+									<a
+										className='account-item'
+										target='_blank'
+										rel='noreferrer noopener'
+									>
+										<div className='label'>
+											<span>
+												Wishlists ({wishlistCount})
+											</span>
+										</div>
+									</a>
+								</Link>
+							</Conditional>
 							<div
 								className='account-item sign-out-wrapper'
 								onClick={this.onSignOut}
@@ -238,4 +300,8 @@ class HeaderUserBox extends React.Component {
 	}
 }
 
-export default HeaderUserBox;
+const mapStateToProps = state => ({
+	host: StateUtils.getHost(state),
+});
+
+export default withRouter(connect(mapStateToProps, null)(HeaderUserBox));

@@ -1,30 +1,30 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { browserHistory, Link } from 'react-router';
-import { Cookies, withCookies } from 'react-cookie';
+import Router from 'next/router';
+import Link from 'next/link';
+import withCookies from 'HOC/withCookies';
 import { connect } from 'react-redux';
 import { changeCity } from 'Actions/city';
 import StateUtils from 'Utils/stateUtils';
-import UrlUtils from 'Utils/urlUtils';
+import { getWebPathString } from 'Utils/urlUtils';
 import Analytics from 'Utils/analytics';
 import { PAGE_TYPES } from 'Constants/constants';
 import { changePage } from 'Actions/page';
 import { fetchCities } from 'Thunks/city';
-import asMobileServerPage from 'Server/mobile/asMobileServerPage';
 import LazyImage from 'Components/core/common/lazyImage';
-import { redirect } from 'Server/errors';
-import noSSR from 'Components/core/common/noSSR';
 import { getWhitelistedCategoryUrl } from 'Utils/hostUtils';
+import HelmetUtilities from 'Utils/helmetUtils';
 
-class CitiesPageElements extends React.PureComponent {
+class CitiesPageElements extends React.Component {
 	static propTypes = {
 		citiesMap: PropTypes.object.isRequired,
 		cityCodes: PropTypes.object.isRequired,
 		onMountDispatch: PropTypes.func.isRequired,
 		onCitySelected: PropTypes.func.isRequired,
 		user: PropTypes.object,
+		params: PropTypes.object,
 		host: PropTypes.string.isRequired,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object,
 	};
 
 	state = { isEmailCaptureFormOpen: false };
@@ -46,22 +46,29 @@ class CitiesPageElements extends React.PureComponent {
 		);
 
 	mapCityToCityComp = city => {
+		const { lang } = this.props.params;
 		const { cityCode, displayName, imageURL } = city;
 		return (
 			<Link
 				key={cityCode}
-				className='city-wrapper block'
-				onClick={() => this.onCityClick(city)}
-				to={`/cities/${UrlUtils.getWebPathString(cityCode)}`}
+				as={`${lang ? `/${lang}` : ''}/cities/${getWebPathString(
+					cityCode,
+				)}`}
+				href={`${lang ? `/[lang]` : ''}/cities/[city]`}
 			>
-				<LazyImage
-					url={imageURL}
-					width={375}
-					height={240}
-					alt={displayName}
-					render={false}
-				/>
-				<h2>{displayName}</h2>
+				<a
+					className='city-wrapper block'
+					onClick={() => this.onCityClick(city)}
+				>
+					<LazyImage
+						url={imageURL}
+						width={375}
+						height={240}
+						alt={displayName}
+						render={false}
+					/>
+					<h2>{displayName}</h2>
+				</a>
 			</Link>
 		);
 	};
@@ -69,6 +76,7 @@ class CitiesPageElements extends React.PureComponent {
 	render() {
 		return (
 			<div className='cities-page-wrapper'>
+				<HelmetUtilities {...this.props.helmetFunctions} />
 				{this.getCities().map(this.mapCityToCityComp)}
 			</div>
 		);
@@ -92,12 +100,12 @@ const mapDispatchToProps = dispatch => ({
 	},
 });
 
-const mergeProps = (stateProps, dispatchProps, _ownProps) => {
+const mergeProps = (stateProps, dispatchProps, ownProps) => {
 	const onMountDispatch = () => {
 		const { host } = stateProps;
 		const redirectUrl = getWhitelistedCategoryUrl({ host });
 		if (redirectUrl) {
-			browserHistory.replace(redirectUrl);
+			Router.replace(redirectUrl);
 		}
 		dispatchProps.onMountDispatch();
 	};
@@ -106,53 +114,16 @@ const mergeProps = (stateProps, dispatchProps, _ownProps) => {
 		...stateProps,
 		...dispatchProps,
 		onMountDispatch,
+		...ownProps,
 	};
 };
-
-const getTitle = () => 'Experience the world with Headout';
-/* eslint-disable max-len */
-const getMetaDescription = () =>
-	'Hand-picked experiences that you can browse & book on Headout in  New York, Las Vegas, San Francisco, Los Angeles, Dubai, Abu Dhabi, London, Orlando, Hawaii, Paris, Rome, Amsterdam, Barcelona, Madrid,. ✔ Best Price Guaranteed  ✔ No hidden fees/taxes ✔ Last-minute deals ✔ User reviews ✔ Hassle-free booking process ✔ 24x7 Customer Support';
-/* eslint-enable max-len */
-const getCanonicalUrl = () => `${UrlUtils.getBaseUrl()}`;
-
-const redirectUser = ({ store, location }) => {
-	const isBot = StateUtils.isBot(store.getState());
-	const host = StateUtils.getHost(store.getState());
-	const redirectUrl = getWhitelistedCategoryUrl({ host });
-	if (redirectUrl) {
-		return Promise.reject(redirect(redirectUrl));
-	}
-	const cityCode = StateUtils.getCurrentCityCode(store.getState());
-	if (cityCode && !isBot) {
-		return Promise.reject(
-			redirect(
-				`/cities/${UrlUtils.getWebPathString(cityCode)}${
-					location.search
-				}`,
-			),
-		);
-	}
-	return Promise.resolve(); // Do nothing if user city is not found
-};
-
-const fetchData = ({ store }) => store.dispatch(fetchCities());
 
 const connectCitiesPage = connect(
 	mapStateToProps,
 	mapDispatchToProps,
 	mergeProps,
 );
-const asCitiesServerPage = asMobileServerPage({
-	getTitle,
-	getMetaDescription,
-	getCanonicalUrl,
-	preRender: fetchData,
-	prePush: redirectUser,
-});
 
-const CitiesPage = asCitiesServerPage(
-	connectCitiesPage(noSSR(withCookies(CitiesPageElements))),
-);
+const CitiesPage = connectCitiesPage(withCookies(CitiesPageElements));
 
 export default CitiesPage;

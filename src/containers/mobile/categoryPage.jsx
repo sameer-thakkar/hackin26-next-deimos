@@ -1,15 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
 import { List } from 'immutable';
-import { Cookies, withCookies } from 'react-cookie';
+import withCookies from 'HOC/withCookies';
 import { changeCity } from 'Actions/city';
-import { fetchCities } from 'Thunks/city';
 import { fetchProductList } from 'Thunks/productList';
-import { fetchCategoryAndProductsByCategoryId } from 'Thunks/category';
 import CategoryUtils from 'Utils/categoryUtils';
-import UrlUtils from 'Utils/urlUtils';
+import { getFilters, removeFilterKeys, replacePageQuery } from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
 import { changePage } from 'Actions/page';
 import ProductCardInfiniteScrollWithTrust from 'Components/mobile/productCardInfiniteScrollWithTrust';
@@ -18,21 +15,16 @@ import DangerousHTML from 'Components/core/common/dangerousHTML';
 import EmbedSvg from 'Components/core/common/embedSVG';
 import { PAGE_TYPES, SORT_ORDER, SORT_TYPE } from 'Constants/constants';
 import Analytics from 'Utils/analytics';
-import asMobileServerPage from 'Server/mobile/asMobileServerPage';
 import Filters from 'Components/mobile/filters';
 import FAB from 'Components/core/common/fAB';
 import FilterTags from '../common/filterTags';
 import PopUpSlide from 'Components/core/mobile/popUpSlide';
 import PopUpSmall from 'Components/core/mobile/popUpSmall';
 import SortOrders from 'Components/mobile/sortOrders';
-/* Const */
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-/* Const */
 import { strings } from 'Constants/strings';
 import AnalyticsUtils from 'Utils/analyticsUtils';
-import noSSR from 'Components/core/common/noSSR';
-
-/* Comp */
+import HelmetUtilities from 'Utils/helmetUtils';
 
 const { POPULARITY, PRICE } = SORT_TYPE;
 const { ASC, DESC } = SORT_ORDER;
@@ -56,7 +48,7 @@ class CategoryPageElements extends React.PureComponent {
 		totalExperiencesWithoutFilters: PropTypes.number,
 		filters: PropTypes.object,
 		isFetching: PropTypes.bool,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object,
 	};
 
 	constructor(props) {
@@ -77,9 +69,7 @@ class CategoryPageElements extends React.PureComponent {
 			nextPageUrl,
 			cookies,
 			category,
-			categoryId,
 			onMountDispatch,
-			productIds,
 		} = this.props;
 		if (city) {
 			onMountDispatch({
@@ -93,8 +83,7 @@ class CategoryPageElements extends React.PureComponent {
 		this.setLastVisitedCategory(category);
 		this.updateDocumentTitle();
 		// Analytics Mobile Events # Category Viewed
-		this.sendAnalyticsEvent(categoryId);
-		AnalyticsUtils.setTopProductIds(productIds);
+		this.sendAnalyticsEvent();
 	}
 
 	componentWillReceiveProps(nextProps) {
@@ -112,11 +101,13 @@ class CategoryPageElements extends React.PureComponent {
 	}
 
 	componentDidUpdate(prevProps) {
-		const { category, categoryId } = this.props;
+		const { category, productIds } = this.props;
 		this.updateDocumentTitle();
-		if (prevProps.category !== this.props.category) {
+		if (prevProps.category !== category) {
 			this.setLastVisitedCategory(category);
-			this.sendAnalyticsEvent(categoryId);
+		}
+		if (prevProps.productIds !== productIds) {
+			this.sendAnalyticsEvent();
 		}
 	}
 
@@ -135,7 +126,8 @@ class CategoryPageElements extends React.PureComponent {
 	};
 
 	onSortFiltersChanged = (sortType, sortOrder) => {
-		const { filters, queryParams } = this.props;
+		const { filters, queryParams, location } = this.props;
+		const { asPath, pathname } = location;
 		let newFilters = filters;
 		if (!sortType || !sortOrder) {
 			newFilters = newFilters.delete('sort-type').delete('sort-order');
@@ -143,17 +135,17 @@ class CategoryPageElements extends React.PureComponent {
 		newFilters = newFilters
 			.set('sort-type', sortType)
 			.set('sort-order', sortOrder);
-		const queryWithoutFilters = UrlUtils.removeFilterKeys(queryParams);
+		const queryWithoutFilters = removeFilterKeys(queryParams);
 		const newQuery = { ...queryWithoutFilters, ...newFilters.toJS() };
 		this.hideSort();
-		UrlUtils.replacePageQuery(newQuery);
+		replacePageQuery(pathname, asPath, newQuery);
 	};
 
 	getTopCategoryCard() {
 		const { city, totalExperiencesWithoutFilters, category } = this.props;
 		const cityDisplayName = strings.formatString(
 			strings.CP_TOP_CARD_DESC,
-			totalExperiencesWithoutFilters || '...',
+			totalExperiencesWithoutFilters || '',
 			city.get('displayName'),
 		);
 
@@ -241,13 +233,18 @@ class CategoryPageElements extends React.PureComponent {
 		});
 	};
 
-	sendAnalyticsEvent = categoryId => {
+	sendAnalyticsEvent = () => {
+		const { categoryId, productIds } = this.props;
+		const top10Products = AnalyticsUtils.getTopProductIds(productIds);
 		// Analytics Mobile Events # Category Viewed
-		Analytics.trackEvent({
-			eventName: 'Category Viewed',
-			pageType: 'Category',
-			categoryId,
-		});
+		if (Array.isArray(top10Products) && top10Products.length) {
+			Analytics.trackEvent({
+				eventName: 'Category Viewed',
+				pageType: 'Category',
+				categoryId,
+				top10Products,
+			});
+		}
 	};
 
 	showFilter = () => {
@@ -286,15 +283,18 @@ class CategoryPageElements extends React.PureComponent {
 			isFetching,
 			productIds,
 			categoryId,
+			helmetFunctions,
+			location,
 		} = this.props;
 		if (!city) return null;
 		const metaDataContent = this.getMetaDataContent();
 		return (
 			<div className='tourlist-wrapper'>
+				<HelmetUtilities {...helmetFunctions} />
 				<div className='top-category-card-wrapper'>
 					{this.getTopCategoryCard()}
 				</div>
-				<FilterTags />
+				<FilterTags location={location} />
 				<div className='results-head'>
 					{this.getResultsText()}
 					{this.getSortType()}
@@ -327,7 +327,7 @@ class CategoryPageElements extends React.PureComponent {
 							loadMore={this.onShowMorePressed}
 							showCityName={false}
 							nextPageUrl={nextPageUrl}
-							nServerRenderedImages={2}
+							imagesInView={2}
 							category={this.props.category}
 							cityName={this.props.city.get('displayName')}
 						/>
@@ -358,6 +358,7 @@ class CategoryPageElements extends React.PureComponent {
 					onClose={this.hideFilter}
 				>
 					<Filters
+						location={location}
 						pageParams={apiQueryParams}
 						onApply={this.hideFilter}
 						productIds={productIds}
@@ -370,7 +371,9 @@ class CategoryPageElements extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const { location, params } = ownProps;
+	const { location } = ownProps;
+	const { query } = ownProps.location;
+	const params = query;
 	const { cityCode, categoryId } = CategoryUtils.getCityAndCategoryId({
 		store: StateUtils.getMockStore(state),
 		location,
@@ -384,7 +387,7 @@ const mapStateToProps = (state, ownProps) => {
 	});
 	const citiesMap = StateUtils.getCitiesMap(state);
 	const city = citiesMap.get(cityCode);
-	const filters = UrlUtils.getFilters(location);
+	const filters = getFilters(location);
 	const productIds =
 		state.getIn([
 			'productList',
@@ -426,6 +429,7 @@ const mapStateToProps = (state, ownProps) => {
 		false;
 
 	return {
+		location,
 		params,
 		queryParams,
 		apiQueryParams,
@@ -473,45 +477,8 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 });
 
-const fetchData = ({ store, location, params, cookies, req }) => {
-	const { cityCode, categoryId } = CategoryUtils.getCityAndCategoryId({
-		store,
-		location,
-		params,
-	});
-	const queryParams = CategoryUtils.getApiQuery({ store, location, params });
-	const categoryDispatch = categoryId
-		? store.dispatch(
-				fetchCategoryAndProductsByCategoryId({
-					categoryId,
-					queryParams,
-					lang: params.lang,
-				}),
-		  )
-		: store.dispatch(
-				fetchProductList({
-					cityCode,
-					params: queryParams,
-					lang: params.lang,
-					req,
-				}),
-		  );
+const connectCategoryPage = connect(mapStateToProps, mapDispatchToProps);
 
-	return Promise.all([
-		categoryDispatch,
-		store.dispatch(fetchCities()),
-		store.dispatch(changePage(PAGE_TYPES.TOUR_LIST)),
-		store.dispatch(changeCity({ cityCode, cookies })),
-	]);
-};
+const CategoryPage = connectCategoryPage(withCookies(CategoryPageElements));
 
-const asCategoryServerPage = asMobileServerPage({ preRender: fetchData });
-const connectCategoryPage = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-);
-const CategoryPage = asCategoryServerPage(
-	withRouter(connectCategoryPage(noSSR(withCookies(CategoryPageElements)))),
-);
-
-export { CategoryPage, fetchData };
+export { CategoryPage };

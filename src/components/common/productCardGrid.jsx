@@ -1,10 +1,10 @@
 import React from 'react';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import PropTypes from 'prop-types';
 import { List, Map } from 'immutable';
 import ProductCard from './productCardComponent';
 import DummyProductCard from './dummyProductCard';
-import UrlUtils from 'Utils/urlUtils';
+import { getMergedQueryParams } from 'Utils/urlUtils';
 
 class ProductCardGrid extends React.PureComponent {
 	static propTypes = {
@@ -23,6 +23,7 @@ class ProductCardGrid extends React.PureComponent {
 		isLoading: PropTypes.bool,
 		listNameInAnalytics: PropTypes.string,
 	};
+
 	getProductCards() {
 		const {
 			productIds: inputProductIds,
@@ -67,11 +68,11 @@ class ProductCardGrid extends React.PureComponent {
 		const { pathname } = this.props.location;
 		const nextPageQueryMap = new Map({ offset: this.props.nextOffset });
 		const prevPageQueryMap = new Map({ offset: this.props.prevOffset });
-		const nextPageQueryPath = UrlUtils.getMergedQueryParams(
+		const nextPageQueryPath = getMergedQueryParams(
 			this.props.location,
 			nextPageQueryMap,
 		);
-		const prevPageQueryPath = UrlUtils.getMergedQueryParams(
+		const prevPageQueryPath = getMergedQueryParams(
 			this.props.location,
 			prevPageQueryMap,
 		);
@@ -86,24 +87,22 @@ class ProductCardGrid extends React.PureComponent {
 					<div className='display-flex'>
 						{this.props.prevOffset !== null &&
 						this.props.prevOffset >= 0 ? (
-							<Link
-								to={`${pathname}?${prevPageQueryPath}`}
-								className='block'
-							>
-								<div className='show-more'>
-									<span>Previous</span>
-								</div>
+							<Link href={`${pathname}?${prevPageQueryPath}`}>
+								<a className='block'>
+									<div className='show-more'>
+										<span>Previous</span>
+									</div>
+								</a>
 							</Link>
 						) : null}
 						{this.props.nextOffset !== null &&
 						this.props.nextOffset > 0 ? (
-							<Link
-								to={`${pathname}?${nextPageQueryPath}`}
-								className='block'
-							>
-								<div className='show-more'>
-									<span>Next</span>
-								</div>
+							<Link href={`${pathname}?${nextPageQueryPath}`}>
+								<a className='block'>
+									<div className='show-more'>
+										<span>Next</span>
+									</div>
+								</a>
 							</Link>
 						) : null}
 					</div>

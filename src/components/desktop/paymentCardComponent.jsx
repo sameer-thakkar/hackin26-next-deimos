@@ -1,213 +1,299 @@
 import React from 'react';
 import { withRouter } from 'react-router';
 import { connect } from 'react-redux';
-import InputFieldAnimated from '../common/inputFieldAnimated';
-import InputFieldValidated from '../common/inputFieldValidated';
-import CardUtils from 'Utils/cardUtils';
 import PaymentCardComponentBase from '../common/paymentCardComponent';
 import { strings } from 'Constants/strings';
-import LSpan from '../core/common/localizedTags/localizedSpan';
-import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
+import { mapStateToProps, mapDispatchToProps } from 'Utils/mappedProps';
 
+import {
+	Container,
+	ContainerItem,
+	TextBlock as Text,
+	FormElement,
+	Input,
+	Image,
+} from '@headout/aer';
+
+import creditFront from 'Static/svg/desktop/credit-front';
+import creditCVV from 'Static/svg/desktop/credit-cvv';
+import mastercard from 'Static/svg/desktop/mastercard';
+import visa from 'Static/svg/desktop/visa';
+import diners from 'Static/svg/desktop/diners';
+import amex from 'Static/svg/desktop/amex';
+import discover from 'Static/svg/desktop/discover';
+import PaymentUtils from 'Utils/paymentUtils';
+import ImageUtils from 'Utils/imageUtils';
 class PaymentCardComponentElements extends PaymentCardComponentBase {
+	icon = creditFront;
+
+	setPaymentCardIcon(number) {
+		const cardProvider = PaymentUtils.identifyCardProvider(number);
+		if (cardProvider === 'visa') {
+			this.icon = visa;
+		} else if (cardProvider === 'mastercard') {
+			this.icon = mastercard;
+		} else if (cardProvider === 'diners') {
+			this.icon = diners;
+		} else if (cardProvider === 'amex') {
+			this.icon = amex;
+		} else if (cardProvider === 'discover') {
+			this.icon = discover;
+		} else {
+			this.icon = creditFront;
+		}
+	}
+
+	validateCardHolderName = () => {
+		const { cardHolderName } = this.props.paymentCard;
+
+		if (cardHolderName.length < 1 && !this.props.forceValidate) {
+			this.cardHolderError = null;
+			this.forceUpdate();
+			return;
+		}
+
+		this.cardHolderError =
+			cardHolderName.length < 1
+				? strings.CPUD_ENTER_CREDIT_CARD_EROR
+				: null;
+		if (!this.props.forceValidate) {
+			this.forceUpdate();
+		}
+	};
+
+	validateCardNo = () => {
+		const { cardNumber } = this.props.paymentCard;
+
+		if (cardNumber.length < 1 && !this.props.forceValidate) {
+			this.cardError = null;
+			this.forceUpdate();
+			return;
+		}
+
+		this.cardError = !PaymentUtils.isValidCardNo(cardNumber)
+			? strings.CPUD_ENTER_VALID_CARD
+			: null;
+		if (!this.props.forceValidate) {
+			this.forceUpdate();
+		}
+	};
+
+	validateCardCVV = () => {
+		const { cvv } = this.props.paymentCard;
+
+		if (cvv.length < 1 && !this.props.forceValidate) {
+			this.cardCVVError = null;
+			this.forceUpdate();
+			return;
+		}
+
+		this.cardCVVError = cvv.length < 3 ? strings.CPUD_MIN_CVV_ERROR : null;
+
+		this.sendCheckoutAnalyticEvents();
+
+		if (!this.props.forceValidate) {
+			this.forceUpdate();
+		}
+	};
+
+	validateCardExpiry = () => {
+		const { month, year } = this.props.paymentCard;
+		const d = new Date();
+		const currentYear = d.getFullYear();
+		const customCurrentYear = Number(currentYear.toString().substr(-2));
+		const customMonth = d.getMonth();
+
+		if (month.length < 1 && year.length < 1 && !this.props.forceValidate) {
+			this.cardExpiryError = null;
+			this.forceUpdate();
+			return;
+		}
+
+		// Valid Current Year
+		if (
+			Number(month) < 1 ||
+			Number(month) > 12 ||
+			Number(year) < customCurrentYear
+		) {
+			this.cardExpiryError = strings.CPUD_EXPIRED_CARD_ERROR;
+		} else if (
+			Number(month) < customMonth &&
+			Number(year) === customCurrentYear
+		) {
+			this.cardExpiryError = strings.CPUD_EXPIRED_CARD_ERROR;
+		} else {
+			this.cardExpiryError = null;
+		}
+
+		if (!this.props.forceValidate) {
+			this.forceUpdate();
+		}
+	};
+
 	render() {
-		const { paymentCard, forceValidate, showAddress } = this.props;
-		const {
-			cardHolderName,
-			cardNumber,
-			cvv,
-			addressLine1,
-			addressLine2,
-			addressCity,
-			addressState,
-			addressCountry,
-			addressZip,
-		} = paymentCard;
-		const isValidCardNumber = CardUtils.isValidCardNumber(cardNumber);
-		const cardType =
-			!forceValidate || isValidCardNumber
-				? CardUtils.getType(CardUtils.normalizeCardNumber(cardNumber))
-				: 'error';
-		const cardImageId = `card-${cardType.replace(/\s/g, '').toLowerCase()}`;
+		const { paymentCard, forceValidate } = this.props;
+		const { cardHolderName, cvv } = paymentCard;
+
+		if (forceValidate) {
+			this.validateCardHolderName();
+			this.validateCardNo();
+			this.validateCardCVV();
+			this.validateCardExpiry();
+		}
+
 		const expiryText = this.getExpiryText();
-		const expiryErrorText =
-			expiryText.length === 5
-				? strings.PAYMENT_CARD.ERROR.EXPIRED
-				: strings.PAYMENT_CARD.ERROR.INCOMPLETE;
 		return (
-			<div className='payment-card-wrapper'>
-				<div className='payment-card-header-wrapper'>
-					<div className='payment-card-header sub-header'>
-						<LSpan>{strings.PMPCMN_PAYMENT_DETAILS}</LSpan>
-					</div>
-				</div>
-				<div className='card-user-fields-wrapper'>
-					<form>
-						<div className='card-details-wrapper'>
-							<div
-								className={`card-number-wrapper field-wrapper ${
-									!isValidCardNumber && forceValidate
-										? 'error'
-										: ''
-								}`}
+			<Container direction='col' tailwind='mt-4'>
+				<ContainerItem>
+					<Container
+						tailwind='w-full'
+						direction='col'
+						tailwind='w-full'
+					>
+						<Text size='2' weight='bold' color='davy-grey'>
+							{strings.PMP_HOLDER_NAME.title}
+						</Text>
+
+						<ContainerItem>
+							<Container
+								align='center'
+								tailwind='w-full mt-2 mb-2'
 							>
-								<InputFieldAnimated
-									className='card-number'
-									label={strings.PMP_CARD_NUMBER.title}
-									onChange={this.handleCardNumberChange}
+								<ContainerItem
+									width='1/2'
+									tailwind='relative  pr-1.5'
+								>
+									<Input
+										size='full'
+										id='credit-card-name'
+										handleChange={
+											this.onCardHolderNameChange
+										}
+										value={cardHolderName}
+										placeholder={cardHolderName}
+										handleBlur={this.validateCardHolderName}
+										tailwind={`fs-block ${
+											this.cardHolderError
+												? 'border-rhapsody'
+												: ''
+										}`}
+										autoComplete='cc-name'
+									/>
+									{this.cardHolderError ? (
+										<Text
+											size='1.5'
+											color='rhapsody'
+											tailwind='mt-1 absolute'
+											style={{ bottom: -24 }}
+										>
+											{this.cardHolderError}
+										</Text>
+									) : null}
+								</ContainerItem>
+
+								<ContainerItem width='1/2' tailwind='pl-1.5'>
+									<Image
+										fit='contain'
+										src={ImageUtils.getImgixUrl({
+											url:
+												'https://cdn-s3.headout.com/assets/images/checkout/card-list.jpg',
+											height: 16,
+											quality: 50,
+										})}
+										height={2}
+									/>
+								</ContainerItem>
+							</Container>
+						</ContainerItem>
+					</Container>
+				</ContainerItem>
+
+				<ContainerItem tailwind='mt-4'>
+					<Container size='full' tailwind='w-full 2 mb-2 fs-block'>
+						<ContainerItem width='1/2' tailwind='pr-1.5'>
+							<FormElement
+								size='full'
+								title={strings.PMP_CARD_NUMBER.title}
+								error={this.cardError}
+							>
+								<Input
+									placeholder='XXXX XXXX XXXX XXXX'
+									size='full'
+									id='credit-card-number'
+									handleBlur={this.validateCardNo}
+									handleChange={this.handleCardNumberChange}
 									value={this.getCardNumberText()}
 									maxLength={19}
+									icon={this.icon}
+									tailwind={`fs-block ${
+										this.cardError ? 'border-rhapsody' : ''
+									}`}
 									autoComplete='cc-number'
 								/>
-								<svg xmlns='http://www.w3.org/2000/svg'>
-									<use
-										xlinkHref={`/static/svg/cards.svg#${cardImageId}`}
-									/>
-								</svg>
-							</div>
-							<div className='card-expiry-wrapper field-wrapper'>
-								<InputFieldValidated
-									className='card-expiry'
+							</FormElement>
+						</ContainerItem>
+
+						<ContainerItem
+							width='1/4'
+							tailwind='relative pl-1.5 pr-1.5'
+						>
+							<FormElement
+								size='full'
+								title={strings.DCPPD_CARD_EXPIRY}
+								error={this.cardExpiryError}
+								tailwind='relativePaymentCardComponent'
+							>
+								<Input
+									placeholder='MM/YY'
+									size='full'
 									label={strings.DCPPD_CARD_EXPIRY}
 									maxLength={5}
-									onChange={this.onExpiryChange}
-									errorText={expiryErrorText}
-									forceValidate={forceValidate}
+									id='credit-card-expiry'
 									value={expiryText}
-									validationFunc={CardUtils.isValidExpiryText}
+									tailwind={`fs-block ${
+										this.cardExpiryError
+											? 'border-rhapsody'
+											: ''
+									}`}
+									handleChange={this.onExpiryChange}
+									handleBlur={this.validateCardExpiry}
 									autoComplete='cc-exp'
 								/>
-							</div>
-							<div className='card-cvv-wrapper field-wrapper'>
-								<InputFieldValidated
-									className='card-cvv'
+							</FormElement>
+						</ContainerItem>
+
+						<ContainerItem width='1/4' tailwind='relative pl-1.5'>
+							<FormElement
+								size='full'
+								title={strings.PMP_CARD_CVV.title}
+								error={this.cardCVVError}
+							>
+								<Input
+									placeholder=''
+									size='full'
+									id='credit-card-cvv'
 									label={strings.PMP_CARD_CVV.title}
-									onChange={this.onCVVChange}
+									handleChange={this.onCVVChange}
 									value={cvv}
+									handleBlur={this.validateCardCVV}
 									maxLength={4}
-									validationFunc={val =>
-										CardUtils.isValidCvc(val, cardNumber)
-									}
-									forceValidate={forceValidate}
-									errorText={'!!'}
+									tailwind={`fs-block ${
+										this.cardCVVError
+											? 'border-rhapsody'
+											: ''
+									}`}
+									icon={creditCVV}
 									autoComplete='cc-csc'
 								/>
-							</div>
-						</div>
-						<div className='card-holder-name-wrapper field-wrapper'>
-							<InputFieldValidated
-								className='card-name'
-								label={strings.PMP_HOLDER_NAME.title}
-								onChange={this.onCardHolderNameChange}
-								onBlur={this.handleCardHolderNameBlur}
-								value={cardHolderName}
-								validationFunc={CardUtils.isValidName}
-								forceValidate={forceValidate}
-								errorText={'REQUIRED'}
-								autoComplete='cc-name'
-							/>
-						</div>
-					</form>
-					<form>
-						<div className={showAddress ? '' : 'core-hide'}>
-							<span className='address-error'>
-								Please also fill out the additional information
-								below.
-							</span>
-							<div className='address-wrapper field-wrapper'>
-								<div className='address-sub-wrapper field-wrapper'>
-									<InputFieldAnimated
-										className='card-address-1'
-										label='Address Line 1'
-										onChange={val =>
-											this.onAddressChange(
-												'addressLine1',
-												val,
-											)
-										}
-										value={addressLine1 || ''}
-										autoComplete='address-line1'
-									/>
-								</div>
-								<div className='address-sub-wrapper field-wrapper'>
-									<InputFieldAnimated
-										className='card-address-2'
-										label='Address Line 2'
-										onChange={val =>
-											this.onAddressChange(
-												'addressLine2',
-												val,
-											)
-										}
-										value={addressLine2 || ''}
-										autoComplete='address-line2'
-									/>
-								</div>
-							</div>
-							<div className='address-wrapper field-wrapper'>
-								<div className='address-sub-wrapper field-wrapper'>
-									<InputFieldAnimated
-										className='card-address-city'
-										label='City'
-										onChange={val =>
-											this.onAddressChange(
-												'addressCity',
-												val,
-											)
-										}
-										value={addressCity || ''}
-										autoComplete='address-level2'
-									/>
-								</div>
-								<div className='address-sub-wrapper field-wrapper'>
-									<InputFieldAnimated
-										className='card-address-state'
-										label='State'
-										onChange={val =>
-											this.onAddressChange(
-												'addressState',
-												val,
-											)
-										}
-										value={addressState || ''}
-										autoComplete='address-level1'
-									/>
-								</div>
-								<div className='address-sub-wrapper field-wrapper'>
-									<InputFieldAnimated
-										className='card-address-country'
-										label='Country'
-										onChange={val =>
-											this.onAddressChange(
-												'addressCountry',
-												val,
-											)
-										}
-										value={addressCountry || ''}
-										autoComplete='country'
-									/>
-								</div>
-							</div>
-							<div className='field-wrapper'>
-								<div className='address-zip-wrapper field-wrapper'>
-									<InputFieldAnimated
-										className='card-address-zip'
-										label='Zip Code'
-										onChange={val =>
-											this.onAddressChange(
-												'addressZip',
-												val,
-											)
-										}
-										value={addressZip || ''}
-										autoComplete='postal-code'
-									/>
-								</div>
-							</div>
-						</div>
-					</form>
-				</div>
-			</div>
+							</FormElement>
+						</ContainerItem>
+					</Container>
+				</ContainerItem>
+
+				<ContainerItem tailwind='mt-4'>
+					<Text size='1.5'>{strings.PMPCMN_CARD_SECURE_TEXT}</Text>
+				</ContainerItem>
+			</Container>
 		);
 	}
 }

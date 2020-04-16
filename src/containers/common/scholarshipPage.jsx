@@ -1,7 +1,7 @@
 import React from 'react';
 import Analytics from 'Utils/analytics';
 import EnvUtils from 'Utils/envUtils';
-import UrlUtils from 'Utils/urlUtils';
+import { getBaseUrl } from 'Utils/urlUtils';
 
 if (!EnvUtils.isServer()) {
 	require('Less/common/scholarship.less');
@@ -14,7 +14,6 @@ class ScholarshipPage extends React.PureComponent {
 		});
 	}
 	render() {
-		/* eslint-disable max-len */
 		return (
 			<div className='scholarship-page'>
 				<h1>Headout’s $1000 Scholarship for the next Young Shapers</h1>
@@ -78,10 +77,10 @@ class ScholarshipPage extends React.PureComponent {
 
 export const getTitle = () =>
 	"Headout's $1000 Scholarship for the next Young Shapers";
+
 export const getMetaDescription = () =>
 	"Headout offers a $1000 scholarship to one student who can showcase their talent as a Young Shaper. All students, irrespective of nationality are eligible to Headout's scholarship";
-export const getCanonicalUrl = () =>
-	`${UrlUtils.getBaseUrl()}/college-scholarship`;
-/* eslint-enable max-len */
+
+export const getCanonicalUrl = () => `${getBaseUrl()}/college-scholarship`;
 
 export default ScholarshipPage;

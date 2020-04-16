@@ -1,3 +1,4 @@
+import Cookies from 'nookies';
 import { ActionTypes } from './actions';
 import Analytics from 'Utils/analytics';
 import {
@@ -22,13 +23,12 @@ export const receiveCurrencies = ({
 	receivedAt: Date.now(),
 });
 
-export const changeCurrency = ({ currencyCode = 'USD', cookies }) => {
-	if (cookies) {
-		cookies.set(COOKIE.CURRENT_CURRENCY, currencyCode, {
-			httpOnly: false,
-			path: '/',
-		});
-	}
+export const changeCurrency = ({ currencyCode = 'USD', context = {} }) => {
+	Cookies.set(context, COOKIE.CURRENT_CURRENCY, currencyCode, {
+		httpOnly: false,
+		path: '/',
+	});
+
 	// Setting the updated Custom Dimension - Currency
 	Analytics.sendVariableToDataLayer({
 		name: CUSTOM_DIMENSIONS_KEYS.CURRENCY,

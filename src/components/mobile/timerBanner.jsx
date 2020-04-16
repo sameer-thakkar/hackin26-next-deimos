@@ -2,7 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { browserHistory } from 'react-router';
 import moment from 'moment';
-import noSSR from 'Components/core/common/noSSR';
 import Gen from 'Utils/gen';
 import ClipboardUtils from 'Utils/clipboardUtils';
 import {
@@ -15,8 +14,10 @@ import { strings } from 'Constants/strings';
 import DangerousHTML from 'Components/core/common/dangerousHTML';
 import LocalStorage from 'Utils/localStoreUtils';
 import LogUtils from 'Utils/logUtils';
+import { doesLocationIncludeString } from 'Utils/urlUtils';
+import EnvUtils from 'Utils/envUtils';
 
-class TimerBanner extends React.PureComponent {
+class TimerBanner extends React.Component {
 	static propTypes = {
 		location: PropTypes.object,
 		city: PropTypes.object,
@@ -25,17 +26,11 @@ class TimerBanner extends React.PureComponent {
 		setShowTimerPopUp: PropTypes.func,
 	};
 
-	constructor(props) {
-		super(props);
-		this.state = {
-			timeRemaining: false,
-			isNegativeTime: true,
-			showBanner: false,
-		};
-		const { location, city } = this.props;
-		this.bannerInfo = Gen.getBannerInfo(location, city);
-		this.timerSVG = require('Static/svg/feed-page.svg');
-	}
+	state = {
+		timeRemaining: false,
+		isNegativeTime: true,
+		showBanner: false,
+	};
 
 	componentDidMount() {
 		if (this.bannerInfo.isValid) {
@@ -242,7 +237,7 @@ class TimerBanner extends React.PureComponent {
 	};
 
 	handlePrimaryBannerClick = action => {
-		const { c: code, isBannerSticky = true } = this.bannerInfo;
+		const { c: code, isBannerSticky = false } = this.bannerInfo;
 		switch (action) {
 			case 'COPY': {
 				ClipboardUtils.copyTextToClipboard(code, 'Coupon code copied!');
@@ -292,6 +287,10 @@ class TimerBanner extends React.PureComponent {
 		}
 	};
 
+	shouldHideBanner = () =>
+		doesLocationIncludeString('seatmap-variant', this.props.location) ||
+		doesLocationIncludeString('help', this.props.location);
+
 	handleBannerActionClick = (code, action) => {
 		action
 			? browserHistory.push(action)
@@ -300,8 +299,18 @@ class TimerBanner extends React.PureComponent {
 
 	clearTimer = () => window.clearInterval(this.timer);
 
+	bannerInfo = Gen.getBannerInfo(
+		this.props.location,
+		this.props.city,
+		this.props.params,
+	);
+
 	render() {
-		if (!this.state.showBanner) {
+		if (
+			EnvUtils.isServer() ||
+			this.shouldHideBanner() ||
+			!this.state.showBanner
+		) {
 			return null;
 		}
 		const { c: code, type, d: expiryTime } = this.bannerInfo;
@@ -319,4 +328,4 @@ class TimerBanner extends React.PureComponent {
 	}
 }
 
-export default noSSR(TimerBanner);
+export default TimerBanner;

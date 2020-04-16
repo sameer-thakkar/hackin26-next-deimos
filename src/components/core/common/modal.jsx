@@ -6,7 +6,7 @@ import PropTypes from 'prop-types';
  * The show/hide animation styles can be overridden via a combination of
  * "containerClassName" and "containerHideClassName"
  */
-class Modal extends React.PureComponent {
+class Modal extends React.Component {
 	componentDidMount() {
 		this.toggleBodyOverflow(this.props.open);
 	}

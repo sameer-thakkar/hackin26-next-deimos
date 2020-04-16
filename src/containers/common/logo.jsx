@@ -1,58 +1,68 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
-import StateUtils from 'Utils/stateUtils';
-import { defaultLogo, getLogo, getLogoUrl } from 'Constants/logo';
+import StateUtils, { getDomainLogoConfig } from 'Utils/stateUtils';
 import {
 	getRedirectUrlForRestrictedDomain,
 	isExternalWhitelabel,
-	isNonHeadoutWhitelabel,
 } from 'Utils/hostUtils';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import LinkWrapper from 'Components/core/common/linkWrapper';
 
 const LogoSection = ({
+	logo,
 	host,
 	currentPage,
-	location,
+	router: location,
 	clickUrl,
 	linkProps,
 	isAmp = false,
 	width,
 	height,
 	layout,
+	whitewash = true,
 }) => {
-	const isNonHeadoutWhitelabelHost = isNonHeadoutWhitelabel({ host });
-	if (isNonHeadoutWhitelabelHost && getLogo({ host }) === defaultLogo) {
-		return null;
-	}
 	const whitewashLogo =
+		whitewash &&
 		isBookingFlowPage({ currentPage, location }) &&
 		PlatformUtils.isDesktop() &&
 		(!isExternalWhitelabel({ host }) || host.startsWith('book.'));
+
 	const externalRedirectUrl = getRedirectUrlForRestrictedDomain({ host });
-	const url = externalRedirectUrl || clickUrl;
+	const linkUrl = externalRedirectUrl || clickUrl;
+
+	const { logoUrl, showLogo, showPoweredLogo } = logo;
+
+	if (!showLogo || !logoUrl) return null;
+
+	const optimizedLogoURI = `${logoUrl}?w=300&h=50&fit=fill`;
+
 	return (
 		<LinkWrapper
-			className='logo-wrapper block'
-			url={url}
+			className='logo-wrapper'
+			url={linkUrl}
+			href={linkUrl}
 			isExternalLink={!!externalRedirectUrl}
 			linkProps={linkProps}
 		>
 			<div className='main-logo-wrapper'>
 				{isAmp ? (
 					<amp-img
-						src={getLogoUrl({ host })}
+						src={optimizedLogoURI}
 						width={width}
 						height={height}
 						layout={layout}
 					/>
 				) : (
 					<img
-						src={getLogoUrl({ host })}
+						src={optimizedLogoURI}
 						className={`logo-image-wrapper ${
-							whitewashLogo ? 'whitewash' : ''
+							whitewashLogo ||
+							(showPoweredLogo && PlatformUtils.isDesktop())
+								? 'whitewash'
+								: ''
 						}`}
 						alt='logo'
 					/>
@@ -72,18 +82,15 @@ LogoSection.propTypes = {
 	width: PropTypes.number,
 	height: PropTypes.number,
 	layout: PropTypes.string,
+	whitewash: PropTypes.bool,
+	logo: PropTypes.object.isRequired,
 };
 
 const mapStateToProps = state => ({
+	host: StateUtils.getHost(state),
 	currentPage: StateUtils.getCurrentPage(state),
-	host: StateUtils.getHost(state)
+	logo: getDomainLogoConfig(state),
 });
 
-const Logo = (
-	connect(
-		mapStateToProps,
-		null,
-	)(LogoSection)
-);
-
+const Logo = withRouter(connect(mapStateToProps, null)(LogoSection));
 export default Logo;

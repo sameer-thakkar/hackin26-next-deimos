@@ -1,11 +1,15 @@
-/* eslint-disable max-len */
 import StateUtils from 'Utils/stateUtils';
 import { decrementAPICount } from 'Actions/apiCount';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
-import UrlUtils from 'Utils/urlUtils';
-import { notify } from 'Utils/notify';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { notify } from 'Components/core/common/notify';
 import { receiveProductList, requestProductList } from 'Actions/product';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import {
+	getApiCurrencyParameter,
+	getApiLanguageParameter,
+} from 'Utils/fetchUtils';
 
 export const fetchProductList = ({
 	cityCode,
@@ -17,17 +21,15 @@ export const fetchProductList = ({
 	req,
 }) => (dispatch, getState) => {
 	const currencyCode = StateUtils.getCurrentCurrency(getState());
-	const currencyParam = currencyCode ? `&currency=${currencyCode}` : '';
+	const currencyParam = getApiCurrencyParameter(currencyCode);
+	const langParam = getApiLanguageParameter(lang);
 	const limitParam = params.indexOf('limit=') > -1 ? '' : `&limit=${limit}`;
-	const langParam = lang ? `&language=${lang}` : '';
 	const url = nextPageUrl
-		? `${UrlUtils.getApiCDNBaseUrl({ state: getState() })}${nextPageUrl}`
-		: `${UrlUtils.getApiCDNBaseUrl({
+		? `${getApiCDNBaseUrl({ state: getState() })}${nextPageUrl}`
+		: `${getApiCDNBaseUrl({
 				state: getState(),
 		  })}/api/v5/tour-group/list-by/city/${cityCode}?${params}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}`;
-
 	if (!StateUtils.shouldFetch(getState(), url, 10)) return Promise.resolve();
-
 	dispatch(requestProductList({ cityCode, params }));
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 	return fetch(url, options)
@@ -44,6 +46,7 @@ export const fetchProductList = ({
 			);
 		})
 		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			dispatch(decrementAPICount());
 			notify.showNetworkError(err);

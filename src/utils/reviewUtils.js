@@ -39,7 +39,12 @@ class ReviewUtils {
 	}
 
 	static getSiteMapMetaData(product, reviews) {
-		const { name, imageUploads: image } = product;
+		const {
+			name,
+			imageUploads: image,
+			averageRating,
+			reviewCount,
+		} = product;
 		const imageUrl = image.size
 			? `https:${image.getIn([
 					'0',
@@ -49,12 +54,17 @@ class ReviewUtils {
 
 		return reviews
 			.map(review => ({
-				'@context': 'http://schema.org/',
+				'@context': 'https://schema.org/',
 				'@type': 'Review',
 				itemReviewed: {
 					'@type': 'Product',
 					image: imageUrl,
 					name,
+					aggregateRating: {
+						'@type': 'AggregateRating',
+						ratingValue: averageRating,
+						reviewCount,
+					},
 				},
 				reviewRating: {
 					'@type': 'Rating',
@@ -88,7 +98,7 @@ class ReviewUtils {
 		if (!product) return null;
 		return `Find out what genuine customers are saying about booking ${product.get(
 			'name',
-		)} from Headout. Real reviews from real people to get insights before booking online.`; // eslint-disable-line max-len
+		)} from Headout. Real reviews from real people to get insights before booking online.`;
 	}
 
 	static getReviewsFromStore(store, tourGroupId, filterType) {

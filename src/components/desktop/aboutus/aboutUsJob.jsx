@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router';
+import Link from 'next/link';
 
 class AboutUsJob extends React.Component {
 	shouldComponentUpdate() {
@@ -23,14 +23,16 @@ class AboutUsJob extends React.Component {
 				<div className='jobs-link-wrapper'>
 					<Link
 						className='jobs-link'
-						to='/careers'
+						href={'/careers'}
 						onClick={this.onJobsClick()}
 						target='_blank'
 						rel='noopener noreferrer'
 					>
-						<div className='show-more'>
-							<span>See our Job Openings</span>
-						</div>
+						<a className='jobs-link'>
+							<div className='show-more'>
+								<span>See our Job Openings</span>
+							</div>
+						</a>
 					</Link>
 				</div>
 				<p className='jobs-content'>

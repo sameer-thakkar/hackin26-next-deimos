@@ -9,7 +9,7 @@ import Analytics from 'Utils/analytics';
 import TextInputBox from 'Components/core/common/textInputBox';
 import Button from 'Components/core/common/button';
 import TextArea from 'Components/core/common/textArea';
-import UrlUtils from 'Utils/urlUtils';
+import { getBaseUrl } from 'Utils/urlUtils';
 import DangerousHTML from 'Components/core/common/dangerousHTML';
 
 const embedLoc = require('../../../build/config/assets.json');
@@ -66,12 +66,10 @@ class EmbedCreatePageElements extends React.Component {
 			.reduce((acc, id) => {
 				const product = productCardStore.get(id);
 				const { name, tourGroupUrl } = product;
-				const htmlString = `<a data-pid="${id}" href="${UrlUtils.getBaseUrl()}${tourGroupUrl}">${name}</a>`;
+				const htmlString = `<a data-pid="${id}" href="${getBaseUrl()}${tourGroupUrl}">${name}</a>`;
 				return `${acc}${htmlString}`;
 			}, '');
-		/* eslint-disable max-len */
 		return `<script async src="${embedLoc.main.js}" charset="utf-8"></script>\n<div data-oid="${offerId}" data-aid="${affiliateId}" data-type="product-card" data-layout="grid" class="headout-embed">${productHtmlString}</div>`;
-		/* eslint-enable max-len */
 	};
 
 	render() {
@@ -159,7 +157,7 @@ const mapDispatchToProps = dispatch => ({
 });
 
 const getTitle = () => 'Headout: Create Embed';
-const getCanonicalUrl = () => `${UrlUtils.getBaseUrl()}/embed/create`;
+const getCanonicalUrl = () => `${getBaseUrl()}/embed/create`;
 
 const fetchData = ({ store }) => {
 	const dispatch = store.dispatch;
@@ -171,10 +169,7 @@ const asServerPage = asDesktopServerPage({
 	getCanonicalUrl,
 	preRender: fetchData,
 });
-const connectPage = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-);
+const connectPage = connect(mapStateToProps, mapDispatchToProps);
 const createPage = comp => asServerPage(connectPage(comp));
 const EmbedCreatePage = createPage(EmbedCreatePageElements);
 

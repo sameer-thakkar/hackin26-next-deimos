@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, withRouter } from 'react-router';
+import { withRouter } from 'react-router';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import { withCookies } from 'react-cookie';
@@ -38,6 +38,7 @@ import { hasSeatingChart } from 'Utils/bookingFlowUtils';
 import SeatmapUtils from 'Utils/seatmapUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import ProductUtils from 'Utils/productUtils';
+import CheckoutFootnote from 'Components/common/checkoutFootnote';
 
 if (!EnvUtils.isServer()) {
 	require('Less/mobile/booking-payment-details.less');
@@ -59,6 +60,9 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 		onPaymentMethodSelected: PropTypes.func.isRequired,
 		fetchPaymentGateway: PropTypes.func.isRequired,
 		onUpdateCardDetails: PropTypes.func.isRequired,
+		host: PropTypes.string.isRequired,
+		checkboxState: PropTypes.bool.isRequired,
+		onCheckboxToggle: PropTypes.func.isRequired,
 	};
 
 	static defaultProps = {
@@ -298,6 +302,7 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 	secureCodeSvg = require('Static/svg/product.svg');
 
 	render() {
+		const { host, onCheckboxToggle, checkboxState } = this.props;
 		const {
 			error,
 			cardHolderName,
@@ -532,25 +537,11 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 						symbolID='secure-code'
 					/>
 				</div>
-				<div className='booking-payment-terms-wrapper'>
-					{strings.CPPD_AGREEMENT.line1}&nbsp;
-					<Link
-						to='/terms-of-use'
-						target='_blank'
-						rel='noopener noreferrer'
-					>
-						{strings.CPPD_AGREEMENT.line2}
-					</Link>
-					&nbsp;and&nbsp;
-					<Link
-						to='/privacy-policy'
-						target='_blank'
-						rel='noopener noreferrer'
-					>
-						{strings.CPPD_AGREEMENT.line3}&nbsp;
-					</Link>
-					{strings.CPPD_AGREEMENT.line4}.
-				</div>
+				<CheckoutFootnote
+					onCheckboxToggle={onCheckboxToggle}
+					host={host}
+					checkboxState={checkboxState}
+				/>
 			</div>
 		);
 	}

@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import EmbedSvg from '../core/common/embedSVG';
+import { strings } from 'Constants/strings';
 
 class SeatmapSeatDetails extends React.Component {
 	static propTypes = {
@@ -10,6 +11,14 @@ class SeatmapSeatDetails extends React.Component {
 		section: PropTypes.string,
 		priceWithCurrency: PropTypes.string,
 		onCloseClick: PropTypes.func,
+		color: PropTypes.string,
+		description: PropTypes.string,
+		originalPrice: PropTypes.number,
+		price: PropTypes.number,
+		netPrice: PropTypes.number,
+		discount: PropTypes.string,
+		currency: PropTypes.object,
+		seatInvalidityDetails: PropTypes.object,
 	};
 
 	constructor(props) {
@@ -35,29 +44,68 @@ class SeatmapSeatDetails extends React.Component {
 	render() {
 		const {
 			id,
-			section,
 			row,
 			seat,
+			section,
 			priceWithCurrency,
+			color,
+			description,
+			price,
+			netPrice,
+			currency,
 			onCloseClick,
+			seatInvalidityDetails,
 		} = this.props;
+		const seatColorStyle = {
+			color,
+		};
+		const seatWrapperStyle = {
+			border: `1px solid ${color}`,
+			borderRadius: '5px',
+		};
+		let originalPrice = netPrice;
+		if (!originalPrice) {
+			originalPrice = price;
+		}
 		return (
-			<div className='seat-details-wrapper-depriciated'>
-				<div className='seat-details display-block'>
-					<div className='seat-details-section'>
-						<div className='item-value'>
-							<span>{section || ''}</span>
-						</div>
+			<div className='seat-details-wrapper' style={seatWrapperStyle}>
+				<div className='seat-details'>
+					<div className='seat-details-section start'>
+						<span className='seat section-name'>{section}</span>
+						<span
+							className='seat-heading name'
+							style={seatColorStyle}
+						>{`${row}${seat}`}</span>
 					</div>
-					<div className='seat-details-items'>
-						{this.getToolTipItemHtml('row', row || '')}
-						{this.getToolTipItemHtml('seat', seat || '')}
-						{this.getToolTipItemHtml(
-							'price',
-							priceWithCurrency || 'NA',
-						)}
+					<div className='seat-details-section end'>
+						<span
+							className={`seat original-price ${
+								originalPrice <= price ? 'non-visible' : ''
+							}`}
+						>
+							{`${currency}${originalPrice}`}
+						</span>
+						<span className='seat-heading price'>
+							{priceWithCurrency || 'NA'}
+						</span>
 					</div>
 				</div>
+				{description ? (
+					<div className='seat-description'>
+						<span className='seat addInfo'>
+							{description || ''}
+						</span>
+					</div>
+				) : null}
+				{seatInvalidityDetails ? (
+					<div className='seat-description'>
+						<span className='seat invalid-seat'>
+							{strings.SEATMAP_SEATS_SELECTION[
+								seatInvalidityDetails.get('unvalidityReason')
+							] || ''}
+						</span>
+					</div>
+				) : null}
 				{onCloseClick || false ? (
 					<div
 						className='seat-details-close'

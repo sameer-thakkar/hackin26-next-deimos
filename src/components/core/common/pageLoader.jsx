@@ -6,12 +6,13 @@ const PageLoader = ({ className, textToDisplay }) => (
 		{textToDisplay ? (
 			<div className='loader-text'>{textToDisplay}</div>
 		) : (
-			<div className='spinning-loader' />
+			<div className='loader-container'>
+				<div className='spinning-loader' />
+				<div className='loader-text'>Loading...</div>
+			</div>
 		)}
 	</div>
 );
-
-export const emptyPageLoader = () => null;
 
 PageLoader.propTypes = {
 	className: PropTypes.string,

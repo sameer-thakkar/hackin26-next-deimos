@@ -19,7 +19,7 @@
 			width: @desktop-general-width - @general-grid-padding / 2 -
 				@booking-card-width;
 			position: relative;
-			margin-left: @general-grid-padding;
+			// margin-left: @general-grid-padding;
 			margin-right: @general-grid-padding / 4;
 			float: left;
 			min-height: 85em;
@@ -41,6 +41,19 @@
 				.incl-wrapper {
 					flex: 4;
 				}
+			}
+
+			.ribbon-label-cancellation {
+				padding: 0.625em 0.5em;
+				background: @white;
+				position: absolute;
+				z-index: 90;
+				top: 1em;
+				left: 1em;
+				color: @gray-44;
+				font-weight: 500;
+				line-height: 1em;
+				font-size: 1.6em;
 			}
 
 			.map-section-wrapper {
@@ -120,7 +133,6 @@
 	.similar-product-list-wrapper {
 		.product-card-list-wrapper {
 			margin: 0 auto;
-			width: 100%;
 			height: 36em;
 		}
 	}

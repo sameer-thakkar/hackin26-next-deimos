@@ -2,13 +2,13 @@ import React from 'react';
 import { List, Record } from 'immutable';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
-import UrlUtils from 'Utils/urlUtils';
+import { getFilters, removeFilterKeys, replacePageQuery } from 'Utils/urlUtils';
+
 import { SORT_MODE } from 'Models/sort';
 import Analytics from 'Utils/analytics';
 import LSpan from '../core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import { EN } from 'Static/labels/english';
+import { EN } from 'public/static/labels/english';
 
 /**
  * The component that allows user to change the sorting order
@@ -20,25 +20,33 @@ class SortOrdersElements extends React.PureComponent {
 	};
 
 	onModeClicked = newMode => {
-		this.trackClick(newMode.label);
+		this.trackClick(newMode.get('label'));
 		this.changeMode(newMode);
 	};
 
 	changeMode = newMode => {
 		const { mode, location } = this.props;
+		const { asPath, pathname } = location;
 		if (mode !== newMode) {
-			const queryWithoutFilters = UrlUtils.removeFilterKeys(
-				location.query,
-			);
+			const queryWithoutFilters = removeFilterKeys(location.query);
 			const filters = {};
-			if (newMode.type && newMode.type.urlParamValue) {
-				filters['sort-type'] = newMode.type.urlParamValue;
+			if (
+				newMode.get('type') &&
+				newMode.getIn(['type', 'urlParamValue'])
+			) {
+				filters['sort-type'] = newMode.getIn(['type', 'urlParamValue']);
 			}
-			if (newMode.order && newMode.order.urlParamValue) {
-				filters['sort-order'] = newMode.order.urlParamValue;
+			if (
+				newMode.get('order') &&
+				newMode.getIn(['order', 'urlParamValue'])
+			) {
+				filters['sort-order'] = newMode.getIn([
+					'order',
+					'urlParamValue',
+				]);
 			}
 			const newQuery = Object.assign({}, queryWithoutFilters, filters);
-			UrlUtils.replacePageQuery(newQuery);
+			replacePageQuery(pathname, asPath, newQuery);
 		}
 	};
 
@@ -57,13 +65,13 @@ class SortOrdersElements extends React.PureComponent {
 			.toList()
 			.map(sortMode => (
 				<div
-					key={sortMode.key}
+					key={sortMode.get('key')}
 					className={`sort-orders-item ${
 						mode === sortMode ? 'highlighted' : ''
 					}`}
 					onClick={() => this.onModeClicked(sortMode)}
 				>
-					<LSpan>{strings[sortMode.label]}</LSpan>
+					<LSpan>{strings[sortMode.get('label')]}</LSpan>
 				</div>
 			))
 			.interpose(<span className='sort-orders-item-divider'>|</span>);
@@ -84,7 +92,8 @@ SortOrdersElements.propTypes = {
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const filters = UrlUtils.getFilters(ownProps.location);
+	const { location } = ownProps;
+	const filters = getFilters(location);
 	// `|| null` is required cause our models define no value urlParamValue as NULL and we do a '===' comparison.
 	const sortType = filters.get('sort-type') || null;
 	const sortOrder = filters.get('sort-order') || null;
@@ -95,17 +104,17 @@ const mapStateToProps = (state, ownProps) => {
 		.toList()
 		.filter(mode => {
 			// Does the Type urlParamValue match?
-			if (mode.type.urlParamValue === sortType) {
+			if (mode.getIn(['type', 'urlParamValue']) === sortType) {
 				// If we have a valid sort-order specified, does it match the order's urlParamValue?
 				if (sortOrder) {
-					return mode.order
-						? mode.order.urlParamValue === sortOrder
+					return mode.get('order')
+						? mode.getIn(['order', 'urlParamValue']) === sortOrder
 						: false;
 				}
 				// If not then is the mode order also not specified OR is the current mode order equal to the default order for the type?
 				return (
-					mode.order === sortOrder ||
-					mode.order === mode.type.defaultOrder
+					mode.get('order') === sortOrder ||
+					mode.get('order') === mode.getIn(['type', 'defaultOrder'])
 				);
 			}
 			return false;
@@ -113,9 +122,8 @@ const mapStateToProps = (state, ownProps) => {
 		.first();
 	return {
 		mode: sortMode,
+		location,
 	};
 };
 
-export const SortOrders = withRouter(
-	connect(mapStateToProps)(SortOrdersElements),
-);
+export const SortOrders = connect(mapStateToProps)(SortOrdersElements);

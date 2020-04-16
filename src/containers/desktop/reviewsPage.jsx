@@ -1,12 +1,7 @@
 import React from 'react';
-import { Link } from 'react-router';
-import ReviewsPageBase, {
-	connectReviewsPage,
-	serverFunctions,
-} from '../common/reviewsPage';
-import asDesktopServerPage from 'Server/desktop/asDesktopServerPage';
+import Link from 'next/link';
+import ReviewsPageBase, { connectReviewsPage } from '../common/reviewsPage';
 import ReviewSection from 'Components/desktop/reviewSection';
-import ProductBottomTrustInfo from 'Components/common/productBottomTrustInfo';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import PageLoader from 'Components/core/common/pageLoader';
 import ReviewUtils from 'Utils/reviewUtils';
@@ -16,6 +11,7 @@ import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import Sticky from 'Components/core/common/sticky';
 import HeadoutPitch from 'Components/common/headoutPitch';
 import BookButtonCard from './bookButtonCard';
+import HelmetUtilities from 'Utils/helmetUtils';
 
 class ReviewsPageElements extends ReviewsPageBase {
 	userReviews = ReviewUtils.getReviewsWithImageUrls(
@@ -29,12 +25,12 @@ class ReviewsPageElements extends ReviewsPageBase {
 		const {
 			product,
 			reviews,
-			currentCity,
 			params,
 			host,
 			booking,
+			helmetFunctions,
 		} = this.props;
-		if (!product || !reviews || !currentCity) {
+		if (!product || !reviews) {
 			return <PageLoader />;
 		}
 
@@ -46,6 +42,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 		});
 		return (
 			<div>
+				<HelmetUtilities {...helmetFunctions} />
 				<div className='reviews-page-wrapper'>
 					<div className='reviews-wrapper-top'>
 						<div className='reviews-wrapper'>
@@ -53,8 +50,13 @@ class ReviewsPageElements extends ReviewsPageBase {
 								<LSpan>
 									<h1>{`${strings.RP_REVIEWS_FOR}${name}`}</h1>
 								</LSpan>
-								<Link className='product-link' to={productLink}>
-									<span>{strings.BROWSE_PRODUCT}</span>
+								<Link
+									className='product-link'
+									href={productLink}
+								>
+									<a className='product-link'>
+										<span>{strings.BROWSE_PRODUCT}</span>
+									</a>
 								</Link>
 							</div>
 							<div className='product-wrapper'>
@@ -68,21 +70,20 @@ class ReviewsPageElements extends ReviewsPageBase {
 								) : null}
 							</div>
 						</div>
-						<Sticky>
-							<div className='product-wrapper-right'>
-								{booking ? (
-									<BookButtonCard
-										product={product}
-										host={host}
-										booking={booking}
-									/>
-								) : null}
-								<HeadoutPitch host={host} />
-							</div>
-						</Sticky>
-					</div>
-					<div className='reviews-wrapper-bottom'>
-						<ProductBottomTrustInfo />
+						<div style={{ width: '32em' }}>
+							<Sticky>
+								<div className='product-wrapper-right'>
+									{booking ? (
+										<BookButtonCard
+											product={product}
+											host={host}
+											booking={booking}
+										/>
+									) : null}
+									<HeadoutPitch host={host} />
+								</div>
+							</Sticky>
+						</div>
 					</div>
 				</div>
 				<WishlistModal />
@@ -91,9 +92,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 	}
 }
 
-const asDesktopReviewsPage = asDesktopServerPage(serverFunctions);
-const makeDesktopReviewsPage = comp =>
-	asDesktopReviewsPage(connectReviewsPage(comp));
+const makeDesktopReviewsPage = comp => connectReviewsPage(comp);
 
 const ReviewsPage = makeDesktopReviewsPage(ReviewsPageElements);
 

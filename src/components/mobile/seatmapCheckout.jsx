@@ -3,8 +3,7 @@ import { withRouter } from 'react-router';
 import PropTypes from 'prop-types';
 import { Cookies, withCookies } from 'react-cookie';
 import EnvUtils from 'Utils/envUtils';
-import { SeatmapCheckout as SeatmapCheckoutBase } from 'Components/common/seatmapCheckout';
-import { notify } from 'Utils/notify';
+import { notify } from 'Components/core/common/notify';
 import BookingSummarySeatmapCard from './bookingSummarySeatmapCard';
 import { BOOKING_STATUS, PAYMENT_METHOD } from 'Constants/constants';
 import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
@@ -14,6 +13,8 @@ import BookingUserDetails from './bookingUserDetails';
 import BookingPaymentDetails from './bookingPaymentDetails';
 import { strings } from 'Constants/strings';
 import WhyHeadoutStrip from './whyHeadoutStrip';
+import { ProductMainCheckout } from 'Components/common/productMainCheckout';
+import CancellationUptoBanner from 'Components/common/cancellationUptoBanner';
 
 if (!EnvUtils.isServer()) {
 	require('Less/mobile/product-main-checkout.less');
@@ -21,7 +22,7 @@ if (!EnvUtils.isServer()) {
 	require('Less/mobile/checkout-screen.less');
 }
 
-class SeatmapCheckout extends SeatmapCheckoutBase {
+class SeatmapCheckout extends ProductMainCheckout {
 	static propTypes = {
 		product: PropTypes.object,
 		pricing: PropTypes.object,
@@ -176,7 +177,7 @@ class SeatmapCheckout extends SeatmapCheckoutBase {
 	getButtonAction = () => ({
 		callToAction: this.state.isBookingDetailsError
 			? strings.CP_ADD_DETAILS
-			: strings.CP_CONFIRM_BOOKING,
+			: strings.CPCB_CONFIRM_N_PAY,
 		onClickCallback: this.onClickBook,
 	});
 
@@ -186,10 +187,16 @@ class SeatmapCheckout extends SeatmapCheckoutBase {
 
 	render() {
 		const { isKeyBoardOpen } = this.state;
-		const { booking, host } = this.props;
+		const { booking, host, product } = this.props;
 		const { pricePayable, profileType } = this.getProcessedData();
 		const { callToAction, onClickCallback } = this.getButtonAction();
+		const { selectedTourId } = booking;
 		const bookingStatus = this.getBookingStatus(booking);
+		const { cancellationPolicy } = product;
+		const selectedVariantCancellationPolicy =
+			cancellationPolicy && cancellationPolicy.get(`${selectedTourId}`)
+				? cancellationPolicy.get(`${selectedTourId}`)
+				: null;
 		return (
 			<div
 				className={`product-page-wrapper ${
@@ -197,6 +204,11 @@ class SeatmapCheckout extends SeatmapCheckoutBase {
 				}`}
 			>
 				<div className='seatmap-checkout-page-container'>
+					<CancellationUptoBanner
+						selectedVariantCancellationPolicy={
+							selectedVariantCancellationPolicy
+						}
+					/>
 					<BookingSummarySeatmapCard
 						onPromoCodeApply={this.handlePromoCodeApply}
 						onPromoCodeInputChange={
@@ -214,6 +226,9 @@ class SeatmapCheckout extends SeatmapCheckoutBase {
 							}
 							isSeatMap={true}
 							profileType={profileType}
+							host={host}
+							checkboxState={this.state.userSubscribed}
+							onCheckboxToggle={this.onCheckboxToggle}
 						/>
 					) : (
 						<p id='payment-details-title' />

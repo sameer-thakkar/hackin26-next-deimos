@@ -1,6 +1,4 @@
-/* Constants */
 import { STORE_ENTITY_TYPE } from 'Constants/constants';
-/* Utils */
 import SessionStorageUtils from './sessionStoreUtil';
 import {
 	getCustomFieldEmail,
@@ -9,9 +7,9 @@ import {
 } from './userFieldUtils';
 import { checkEmail, checkPhone } from './validationUtils';
 import { getPostRequest } from './fetchUtils';
-import UrlUtils from './urlUtils';
 import LogUtils from './logUtils';
-import { getFullStoryUrl } from './fullStoryUtils';
+import { getSmartLookUrl } from './smartLookUtils';
+import { getApiBaseUrl } from 'Utils/urlUtils';
 
 class CartAbandonmentUtils {
 	static markTrackerEnabled = () =>
@@ -41,11 +39,11 @@ class CartAbandonmentUtils {
 	static reportUserForTracking(booking) {
 		const details = this.extractDetailsFromBooking(booking);
 		details.startTime = new Date().toISOString();
-		details.fullStoryUrl = getFullStoryUrl();
+		details.fullStoryUrl = getSmartLookUrl();
 		const request = getPostRequest(details);
 
 		return fetch(
-			`${UrlUtils.getApiBaseUrl()}/api/v2/event/cart-abandonment/track/user`,
+			`${getApiBaseUrl()}/api/v2/event/cart-abandonment/track/user`,
 			request,
 		)
 			.then(response => response.json())

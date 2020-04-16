@@ -19,6 +19,7 @@ class LinkBarList extends React.Component {
 				title={link.displayName}
 				imageSvg={link.imageSvg}
 				key={index}
+				clickUrlHref={link.clickUrlHref}
 				clickUrl={link.clickUrl}
 				className={link.className}
 			/>

@@ -1,6 +1,6 @@
-import { ActionTypes } from './actions';
-import { DATA_SOURCE_TYPE } from 'Constants/constants';
-import UrlUtils from 'Utils/urlUtils';
+import { ActionTypes } from 'Actions/actions';
+import { DATA_SOURCE_TYPE, QUERY_PARAM } from 'Constants/constants';
+import { changePageQuery, getSanitizedPaxQuery } from 'Utils/urlUtils';
 import { hasValidPax } from 'Utils/bookingFlowUtils';
 
 export const resetBookingStore = ({ id }) => ({
@@ -16,7 +16,7 @@ export const setBookingLang = ({ id, lang }) => ({
 
 export const setBookingDate = ({ id, date }, changeQuery = true) => {
 	if (changeQuery && date) {
-		UrlUtils.changePageQuery({ date });
+		changePageQuery({ [QUERY_PARAM.DATE]: date });
 	}
 	return {
 		id: String(id),
@@ -25,9 +25,15 @@ export const setBookingDate = ({ id, date }, changeQuery = true) => {
 	};
 };
 
+export const setAutoAppliedCoupon = ({ id, couponCode }) => ({
+	id: String(id),
+	couponCode,
+	type: ActionTypes.SET_AUTO_APPLIED_COUPON,
+});
+
 export const setBookingTime = ({ id, time }, changeQuery = true) => {
 	if (changeQuery && time) {
-		UrlUtils.changePageQuery({ time });
+		changePageQuery({ [QUERY_PARAM.TIME]: time });
 	}
 	return {
 		id: String(id),
@@ -38,7 +44,7 @@ export const setBookingTime = ({ id, time }, changeQuery = true) => {
 
 export const setBookingTourId = ({ id, tourId }, changeQuery = true) => {
 	if (changeQuery && tourId) {
-		UrlUtils.changePageQuery({ variantId: tourId });
+		changePageQuery({ [QUERY_PARAM.VARIANT_ID]: tourId });
 	}
 	return {
 		id: String(id),
@@ -73,7 +79,7 @@ export const setBookingPeople = (
 	changeQuery = true,
 ) => {
 	if (changeQuery && hasValidPax(people)) {
-		UrlUtils.changePageQuery(UrlUtils.getSanitizedPaxQuery(people));
+		changePageQuery(getSanitizedPaxQuery(people));
 	}
 	return {
 		id: String(id),

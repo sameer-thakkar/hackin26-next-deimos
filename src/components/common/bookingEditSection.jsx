@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import EmbedSvg from '../core/common/embedSVG';
+import bookingSvg from 'Static/svg/booking-page';
 
 class BookingEditSection extends React.PureComponent {
 	static propTypes = {
@@ -8,11 +9,6 @@ class BookingEditSection extends React.PureComponent {
 		subTitle: PropTypes.string,
 		onEditClick: PropTypes.func,
 	};
-
-	constructor(props, context) {
-		super(props, context);
-		this.svg = require('Static/svg/booking-page.svg');
-	}
 
 	handleClick = () => {
 		if (this.props.onEditClick) {
@@ -25,7 +21,7 @@ class BookingEditSection extends React.PureComponent {
 			<div className='booking-edit-section' onClick={this.handleClick}>
 				<EmbedSvg
 					className='svg-go-back'
-					path={this.svg}
+					path={bookingSvg}
 					symbolID='long-right-arrow'
 				/>
 				<div className='booking-edit-section-info'>

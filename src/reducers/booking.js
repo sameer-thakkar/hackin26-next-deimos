@@ -137,6 +137,17 @@ export const bookings = (
 			}
 			return state.set(id, booking);
 		}
+		case ActionTypes.SET_AUTO_APPLIED_COUPON: {
+			const { id } = action;
+			const { couponCode } = action;
+			let booking = state.get(id);
+			if (booking) {
+				booking = booking.set('autoAppliedCoupon', couponCode);
+			} else {
+				throw new Error('Booking object not set');
+			}
+			return state.set(id, booking);
+		}
 		case ActionTypes.SET_BOOKING_LANG: {
 			const { id, lang = 'en' } = action;
 			let booking = state.get(id);

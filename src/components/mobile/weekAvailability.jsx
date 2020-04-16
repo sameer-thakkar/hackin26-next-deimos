@@ -7,7 +7,7 @@ import { PRODUCT_BOOKING_STAGE } from 'Constants/constants';
 import Gen from 'Utils/gen';
 import DateUtils from 'Utils/dateUtils';
 import PricingUtils from 'Utils/pricingUtils';
-import UrlUtils from 'Utils/urlUtils';
+import { getBookingStageUrl } from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
 
 /**
@@ -24,7 +24,7 @@ class WeekAvailabilityElements extends React.PureComponent {
 
 	onClick = () => {
 		browserHistory.push(
-			UrlUtils.getBookingStageUrl(
+			getBookingStageUrl(
 				this.props.location,
 				PRODUCT_BOOKING_STAGE.SELECT,
 			),

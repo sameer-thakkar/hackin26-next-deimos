@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import { MORE_LINKS_LIST } from 'Constants/constants';
 
 class MoreLinks extends React.Component {
@@ -7,12 +7,14 @@ class MoreLinks extends React.Component {
 		MORE_LINKS_LIST.map((item, index) => (
 			<div className='one-item' key={index}>
 				<Link
-					to={item.link}
+					href={item.link}
 					className='block'
 					target='_blank'
 					rel='noreferrer noopener'
 				>
-					<span>{item.displayName}</span>
+					<a className='block'>
+						<span>{item.displayName}</span>
+					</a>
 				</Link>
 			</div>
 		));

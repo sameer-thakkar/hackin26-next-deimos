@@ -24,7 +24,7 @@ import { strings } from 'Constants/strings';
 import Analytics from 'Utils/analytics';
 import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
-import UrlUtils from 'Utils/urlUtils';
+import { getSanitizedPaxQuery } from 'Utils/urlUtils';
 
 class selectPaxScreen extends React.PureComponent {
 	static propTypes = {
@@ -99,7 +99,7 @@ class selectPaxScreen extends React.PureComponent {
 		// Analytics Mobile Events # Pax Viewed: VARIANT FLOW
 		Analytics.trackEvent({
 			eventName: 'Pax Viewed',
-			tourGroupId: id,
+			tourGroupID: id,
 			date: selectedDate,
 			time: selectedTime,
 			variantId: selectedTourId,
@@ -128,7 +128,7 @@ class selectPaxScreen extends React.PureComponent {
 			date: selectedDate,
 			time: selectedTime,
 			variantId: selectedVariantId,
-			pax: UrlUtils.getSanitizedPaxQuery({ selectionMap, groupSize }),
+			pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 		});
 		if (!selectedDate || !selectedTime) {
 			return null;
@@ -206,12 +206,7 @@ const mapDispatchToProps = dispatch => ({
 });
 
 const selectPaxScreenPage = noSSR(
-	withRouter(
-		connect(
-			mapStateToProps,
-			mapDispatchToProps,
-		)(selectPaxScreen),
-	),
+	withRouter(connect(mapStateToProps, mapDispatchToProps)(selectPaxScreen)),
 );
 
 const DeferredPageComp = loaderUntilDeferred(selectPaxScreenPage, PageLoader);

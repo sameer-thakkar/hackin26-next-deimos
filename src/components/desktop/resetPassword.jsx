@@ -2,7 +2,7 @@ import React from 'react';
 import { browserHistory } from 'react-router';
 import PropTypes from 'prop-types';
 import InputFieldValidated from '../common/inputFieldValidated';
-import { notify } from 'Utils/notify';
+import { notify } from 'Components/core/common/notify';
 import { strings } from 'Constants/strings';
 import Gen from 'Utils/gen';
 

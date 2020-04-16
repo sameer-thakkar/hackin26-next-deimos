@@ -7,10 +7,6 @@ class Sticky extends React.Component {
 		this.scrollY = 0;
 	};
 
-	componentDidUpdate = () => {
-		this.mockScroll();
-	};
-
 	componentWillUnmount = () => {
 		this.deinitializeSticky();
 	};
@@ -18,30 +14,24 @@ class Sticky extends React.Component {
 	stickyWrapper = React.createRef();
 	stickyElement = React.createRef();
 
-	// debounce logic to reset scroll on change
-	mockScroll = () => {
-		if (this.timer) {
-			clearTimeout(this.timer);
-		}
-		this.timer = setTimeout(() => {
-			window.scroll(window.scrollX, window.scrollY - 2);
-			setTimeout(() => {
-				window.scroll(window.scrollX, window.scrollY + 2);
-			}, 1);
-			this.timer = null;
-		}, 200);
-	};
-
 	initializeSticky = () => {
 		const w = this.stickyWrapper.current; // wrapper
 		let p = document
 			? document.getElementsByClassName('core-sticky-parent')[0]
 			: null; // parent
+
+		const coreStickyElement = document.querySelector(
+			'.core-sticky-element',
+		);
 		if (!p) {
 			p = w.parentElement;
 			p.className = `${p.className} core-sticky-parent`;
+			w.style.width = `${p.offsetWidth}px`;
+			coreStickyElement.style.width = `${p.offsetWidth}px`;
 		}
-		w.style.width = `${w.offsetWidth}px`;
+		const parentWidth = `${p.offsetWidth}px`;
+		w.style.width = parentWidth;
+		coreStickyElement.style.width = parentWidth;
 		this.eventListener();
 	};
 

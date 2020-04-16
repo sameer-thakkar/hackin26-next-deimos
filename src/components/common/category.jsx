@@ -1,7 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { Link, withRouter } from 'react-router';
+import Link from 'next/link';
+import { withRouter } from 'next/router';
 import LazyImage from '../core/common/lazyImage';
 import StateUtils from 'Utils/stateUtils';
 import CategoryUtils from 'Utils/categoryUtils';
@@ -36,19 +37,22 @@ class CategoryElements extends React.PureComponent {
 	componentName = 'category';
 
 	render() {
-		const { clickUrl, openInNewTab } = this.props;
+		const { clickUrl, openInNewTab, paramLang } = this.props;
 		return openInNewTab ? (
 			<Link
-				className='block'
-				to={clickUrl}
-				rel='noreferrer noopener'
-				target='_blank'
+				href={`${paramLang ? '/[lang]' : ''}/category/[id]/[...slug]`}
+				as={clickUrl}
 			>
-				{this.getCategory()}
+				<a className='block' rel='noreferrer noopener' target='_blank'>
+					{this.getCategory()}
+				</a>
 			</Link>
 		) : (
-			<Link className='block' to={clickUrl}>
-				{this.getCategory()}
+			<Link
+				as={clickUrl}
+				href={`${paramLang ? '/[lang]' : ''}/category/[id]/[...slug]`}
+			>
+				<a className='block'>{this.getCategory()}</a>
 			</Link>
 		);
 	}
@@ -64,7 +68,7 @@ CategoryElements.propTypes = {
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const paramLang = ownProps.params.lang;
+	const paramLang = ownProps.router.query.lang;
 	const category = StateUtils.getCategory(state, ownProps.categoryId);
 	const clickUrl = CategoryUtils.getCategoryUrl({ category, paramLang });
 	return { category, clickUrl, paramLang };

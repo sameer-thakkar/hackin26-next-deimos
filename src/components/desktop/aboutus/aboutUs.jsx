@@ -14,10 +14,6 @@ class AboutUs extends React.Component {
 		});
 	}
 
-	shouldComponentUpdate() {
-		return false;
-	}
-
 	render() {
 		return (
 			<div className='about-us-wrapper'>

@@ -9,7 +9,7 @@ import Rating from 'Components/common/rating';
 import Gen from 'Utils/gen';
 import BookingUtils from 'Utils/bookingUtils';
 import SeatmapUtils from 'Utils/seatmapUtils';
-import { isSeatmap, showCashbackInfoSection } from 'Utils/bookingFlowUtils';
+import { isSeatmap } from 'Utils/bookingFlowUtils';
 import PromoUtils from 'Utils/promoUtils';
 import EmbedSvg from 'Components/core/common/embedSVG';
 import {
@@ -43,6 +43,7 @@ import Conditional from 'Components/core/common/conditional';
 /* Constants */
 import { strings } from 'Constants/strings';
 import { setPromoCode } from 'Actions/booking';
+import { showCashbackInfoSection } from 'Utils/hostUtils';
 
 if (!EnvUtils.isServer()) {
 	require('Less/mobile/booking-summary-card.less');
@@ -205,13 +206,32 @@ class BookingSummaryCardElements extends React.PureComponent {
 		const extraChargesList = getExtraChargesList(breakup);
 		return extraChargesList
 			? extraChargesList.map((item, index) => {
-					const { name: itemName, value } = item;
+					const { name, value } = item;
+					let itemName = name;
+					let tooltip = null;
 					const valueAsString = Gen.formatPrice(value, currency);
+					if (name === 'Fees') {
+						itemName = strings.EXTRA_CHARGES.SERVICE_FEE.TEXT;
+						tooltip = (
+							<BreakupItemTooltip
+								className='service-fee-tooltip'
+								text={itemName}
+								tooltipHTML={
+									<LP>
+										{
+											strings.EXTRA_CHARGES.SERVICE_FEE
+												.TOOLTIP_TEXT
+										}
+									</LP>
+								}
+							/>
+						);
+					}
 					return (
 						<div className='breakup-item-wrapper' key={index}>
 							<div className='breakup-item'>
 								<span className='block item-name'>
-									{itemName}
+									{tooltip || itemName}
 								</span>
 								<span className='block value'>
 									{valueAsString}
@@ -453,21 +473,40 @@ class BookingSummaryCardElements extends React.PureComponent {
 							tooltipHTML={tooltipText}
 						/>
 					) : null}
-					{billableCurrency.get('code') !== currency.get('code') ? (
+
+					<Conditional
+						if={
+							billableCurrency.get('code') !==
+							currency.get('code')
+						}
+					>
 						<BreakupItemTooltip
-							text={`${
-								strings.CP_BILLABLE_CURRENCY
-							} ${billableCurrency.get('code')}`}
+							text={
+								billableCurrency
+									? strings.formatString(
+											strings.CP_BILLABLE.CURRENCY,
+											billableCurrency.get('code'),
+									  )
+									: null
+							}
 							tooltipHTML={
 								<LP>
-									{strings.CP_BILLABLE_DESCRIPTION.line1}{' '}
-									<b>{billableCurrency.get('code')}</b>.
-									{strings.CP_BILLABLE_DESCRIPTION.line2}
-									{strings.CP_BILLABLE_DESCRIPTION.line3}
+									{billableCurrency
+										? strings.formatString(
+												strings.CP_BILLABLE.DESCRIPTION,
+												<b>{currency.get('code')}</b>,
+												<b>
+													{billableCurrency.get(
+														'code',
+													)}
+												</b>,
+										  )
+										: null}
 								</LP>
 							}
 						/>
-					) : null}
+					</Conditional>
+
 					{!(extraChargesList && extraChargesList.size > 0) ? (
 						<LP className='cvr-boosters no-additional-fee'>
 							<EmbedSvg
@@ -510,7 +549,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 										symbolID='saved-money'
 										className='saved-money'
 									/>
-									<span>You saved&nbsp;</span>{' '}
+									<LSpan>{strings.YOU_SAVED}&nbsp;</LSpan>{' '}
 									<span className='bold'>
 										{priceSavedAsString}
 									</span>

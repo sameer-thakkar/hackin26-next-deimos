@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import Button from 'Components/core/common/button';
 import EmbedSVG from 'Components/core/common/embedSVG';
 import LoginWrapper from 'Components/common/loginWrapper';
@@ -59,19 +59,24 @@ class ReferralBannerElements extends React.Component {
 		}
 		return (
 			<Link
-				to={appDownloadLink}
+				href={appDownloadLink}
 				target='_blank'
 				onClick={() => {
 					trackClick(componentName, barText);
 				}}
 				className='button-link'
 			>
-				<Button styleClassName='download-app-button'>
-					<div className='download-svg'>
-						<EmbedSVG path={this.rcInviteSvg} symbolID='download' />
-					</div>
-					<div className='bar-text'>{barText}</div>
-				</Button>
+				<a className='button-link'>
+					<Button styleClassName='download-app-button'>
+						<div className='download-svg'>
+							<EmbedSVG
+								path={this.rcInviteSvg}
+								symbolID='download'
+							/>
+						</div>
+						<div className='bar-text'>{barText}</div>
+					</Button>
+				</a>
 			</Link>
 		);
 	}
@@ -148,7 +153,7 @@ class ReferralBannerElements extends React.Component {
 							<div className='column-info-wrapper'>
 								<div className='column-info-container'>
 									<div className='column-info-h'>
-										1+ Million
+										5 Million +
 									</div>
 									<div className='column-info-c'>
 										have joined us
@@ -176,9 +181,6 @@ const mapStateToProps = state => ({
 	user: StateUtils.getUser(state),
 });
 
-const ReferralBanner = connect(
-	mapStateToProps,
-	null,
-)(ReferralBannerElements);
+const ReferralBanner = connect(mapStateToProps, null)(ReferralBannerElements);
 
 export default ReferralBanner;

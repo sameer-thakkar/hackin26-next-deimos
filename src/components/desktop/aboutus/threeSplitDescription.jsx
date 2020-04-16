@@ -10,7 +10,6 @@ class ThreeSplitDescription extends React.PureComponent {
 	}
 
 	render() {
-		/* eslint-disable max-len */
 		return (
 			<div className='three-split-description-wrapper'>
 				<h3 className='split-description-title'>

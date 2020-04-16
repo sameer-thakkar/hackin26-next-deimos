@@ -1,45 +1,61 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import {withRouter} from 'next/router';
 import TimerBannerDesktop from 'Components/desktop/timerBanner';
 import TimerBannerMobile from 'Components/mobile/timerBanner';
 import PlatformUtils from 'Utils/platformUtils';
-import UrlUtils from 'Utils/urlUtils';
+import { doesLocationIncludeString } from 'Utils/urlUtils';
+import { PAGE_TYPES } from 'Constants/constants';
 
-const shouldShowTimerBannerDesktop = (location) => {
-    return (
-        !UrlUtils.doesLocationIncludeString('svg-variant', location) &&
-        !UrlUtils.doesLocationIncludeString('seatmap-variant', location)
-    );
+const shouldShowTimerBannerDesktop = location => {
+	return (
+		!doesLocationIncludeString('svg-variant', location) &&
+		!doesLocationIncludeString('seatmap-variant', location)
+	);
 };
 
-const shouldShowTimerBannerMobile = (location) =>
-    !UrlUtils.doesLocationIncludeString(
-        'seatmap-variant',
-        location,
-    ) || !UrlUtils.doesLocationIncludeString('help', location);
+const shouldShowTimerBannerMobile = location =>
+	!doesLocationIncludeString('seatmap-variant', location) ||
+	!doesLocationIncludeString('help', location);
 
-const TimeUrgencyBanner = ({router:location , city, callback, setShowTimerPopUp})  => {
-    const desktopTimerBanner = shouldShowTimerBannerDesktop(location) ?
-        <TimerBannerDesktop
-            key='desktop-timer-banner'
-            location={location}
-            city={city} /> :
-        null;
-    const mobileTimerBanner = shouldShowTimerBannerMobile(location )?
-        <TimerBannerMobile
-            key='mobile-timer-banner'
-            location={location}
-            city={city}
-            callback={callback}
-            setShowTimerPopUp={setShowTimerPopUp} /> :
-        null;
-    return PlatformUtils.isDesktop() ? desktopTimerBanner : mobileTimerBanner;
+const shouldShowTimerBanner = ({ currentPage }) => {
+	return !(
+		currentPage === PAGE_TYPES.CITY_FEED ||
+		currentPage === PAGE_TYPES.NON_CITY_FEED
+	);
 };
 
-const mapStateToProps = (state) => ({
-    city: state.get('city'),
+const TimeUrgencyBanner = ({
+	location,
+	city,
+	callback,
+	setShowTimerPopUp,
+	currentPage,
+}) => {
+	const desktopTimerBanner = shouldShowTimerBannerDesktop(location) ? (
+		<TimerBannerDesktop
+			key='desktop-timer-banner'
+			location={location}
+			currentPage={currentPage}
+			city={city}
+		/>
+	) : null;
+	const mobileTimerBanner =
+		shouldShowTimerBannerMobile(location) &&
+		shouldShowTimerBanner({ city, currentPage }) ? (
+			<TimerBannerMobile
+				key='mobile-timer-banner'
+				location={location}
+				city={city}
+				callback={callback}
+				currentPage={currentPage}
+				setShowTimerPopUp={setShowTimerPopUp}
+			/>
+		) : null;
+	return PlatformUtils.isDesktop() ? desktopTimerBanner : mobileTimerBanner;
+};
+
+const mapStateToProps = state => ({
+	city: state.get('city'),
 });
 
-
-export default withRouter(connect(mapStateToProps, null)(TimeUrgencyBanner));
+export default connect(mapStateToProps, null)(TimeUrgencyBanner);

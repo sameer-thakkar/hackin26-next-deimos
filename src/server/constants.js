@@ -1,7 +1,7 @@
 /**
  * /**
  * Generic constants used in Server side  only.
- * Do not expose to public
+ * Do not expose to static
  * Created by Shivam on 2/2/17.
  */
 

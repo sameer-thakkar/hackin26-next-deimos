@@ -17,7 +17,8 @@ class ExitIntentExpUtils {
 	1. Client side,
 	2. User did not see time urgency,
 	3. Did not see the popup already.
-	4. User spent more than 30 sec on the window */
+	4. User spent more than 30 sec on the window
+	5. Is not an external whitelabel */
 	static canShowPopup(context) {
 		if (EnvUtils.isServer()) {
 			return false;

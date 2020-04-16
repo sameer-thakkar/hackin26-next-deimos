@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import CategoryUtils from 'Utils/categoryUtils';
@@ -82,7 +82,7 @@ class CollectionsFilter extends React.PureComponent {
 		// NOTE: there can be a diff. path to current category, highlight the one we identified
 		const selectedCategory =
 			id === currentCategoryId && level === parentBreadCrumbs.size;
-		const className = `category-link-text block ${
+		const className = `category-link-text ${
 			selectedCategory ? 'highlighted' : ''
 		} ${showChildren ? 'show-children' : ''}`;
 		const { lang } = params;
@@ -93,15 +93,24 @@ class CollectionsFilter extends React.PureComponent {
 		})}?filters=1`;
 		return (
 			<div className='category-link' key={id}>
-				<Link className={className} to={categoryUrl}>
-					<span className='category-display-name'>{displayName}</span>
-					{childrenIds.size > 0 ? (
-						<EmbedSvg
-							path={this.tourListPageSVG}
-							symbolID='down-no-tail-arrow'
-							className='category-link-svg'
-						/>
-					) : null}
+				<Link
+					as={categoryUrl}
+					href={`${
+						lang ? '/[lang]' : ''
+					}/category/[id]/[...slug]?filters=1`}
+				>
+					<a className={className}>
+						<span className='category-display-name'>
+							{displayName}
+						</span>
+						{childrenIds.size > 0 ? (
+							<EmbedSvg
+								path={this.tourListPageSVG}
+								symbolID='down-no-tail-arrow'
+								className='category-link-svg'
+							/>
+						) : null}
+					</a>
 				</Link>
 				<div
 					className={`children-categories-div ${

@@ -1,14 +1,17 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import withCookies from 'HOC/withCookies';
 import StateUtils from 'Utils/stateUtils';
 import { fetchUserDetails, signOut } from 'Thunks/user';
-import HeaderLoginBox from 'Components/common/headerLoginBox';
 import HeaderUserBox from 'Components/common/headerUserBox';
 import { COOKIE } from 'Constants/constants';
 import LoadingDots from 'Components/core/common/loadingDots';
+import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import { strings } from 'Constants/strings';
+import { openLoginModal } from 'Actions/user';
 
-class HeaderLoginBoxElement extends React.PureComponent {
+class HeaderLoginBoxElement extends React.Component {
 	componentDidMount() {
 		const { onFetchUserDetails, cookies } = this.props;
 		onFetchUserDetails({ cookies });
@@ -26,10 +29,10 @@ class HeaderLoginBoxElement extends React.PureComponent {
 			currentPage,
 			showWishlist,
 			cookies,
-			isFetchingUser,
+			isUserInfoLoading,
+			openModal,
 		} = this.props;
-		// const isLoggedInCookie = cookies[COOKIE.IS_LOGGED_IN];
-		const isLoggedInCookie = false;
+		const isSignedInCookie = cookies.get(COOKIE.IS_SIGNED_IN);
 		if (user) {
 			return (
 				<HeaderUserBox
@@ -41,12 +44,15 @@ class HeaderLoginBoxElement extends React.PureComponent {
 				/>
 			);
 		}
-		// return !isFetchingUser && !isLoggedInCookie ? (
-		// 	<HeaderLoginBox  cookies={cookies}/>
-		// ) : (
-		// 	<LoadingDots />
-		// );
-		return <HeaderLoginBox  cookies={cookies}/>
+		return !isUserInfoLoading && !isSignedInCookie ? (
+			<div className='header-login-box-wrapper'>
+				<div className='login-text' onClick={openModal}>
+					<LSpan>{strings.CMN_SIGN_IN}</LSpan>
+				</div>
+			</div>
+		) : (
+			<LoadingDots />
+		);
 	}
 }
 
@@ -58,28 +64,26 @@ HeaderLoginBoxElement.propTypes = {
 	showWishlist: PropTypes.bool,
 	onFetchUserDetails: PropTypes.func.isRequired,
 	isFetchingUser: PropTypes.bool,
+	cookies: PropTypes.object,
+	openModal: PropTypes.func.isRequired,
+	isUserInfoLoading: PropTypes.bool,
 };
 
 const mapStateToProps = state => ({
 	currentPage: StateUtils.getCurrentPage(state),
 	user: StateUtils.getUser(state),
 	wishlistCount: StateUtils.getWishlistCount(state),
-	isFetchingUser: StateUtils.getUserFetchStatus(state),
+	isUserInfoLoading: StateUtils.getUserFetchStatus(state),
 });
 
-const mapDispatchToProps = dispatch => ({
-	onSignOut: ({ cookies }) => {
-		dispatch(signOut({ cookies }));
-	},
-	onFetchUserDetails: ({ cookies }) => {
-		dispatch(fetchUserDetails({ cookies }));
-	},
-});
+const mapDispatchToProps = {
+	onSignOut: signOut,
+	onFetchUserDetails: fetchUserDetails,
+	openModal: openLoginModal,
+};
 
-const HeaderLoginBoxWrapper =
-	connect(
-		mapStateToProps,
-		mapDispatchToProps,
-	)(HeaderLoginBoxElement);
+const HeaderLoginBoxWrapper = withCookies(
+	connect(mapStateToProps, mapDispatchToProps)(HeaderLoginBoxElement),
+);
 
 export default HeaderLoginBoxWrapper;

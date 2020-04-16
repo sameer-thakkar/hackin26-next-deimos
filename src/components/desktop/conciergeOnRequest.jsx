@@ -36,7 +36,6 @@ class ConciergeOnRequestElements extends React.Component {
 	render() {
 		const { currentCity } = this.props;
 		const phoneNumber = getPhoneNumber(currentCity);
-		/* eslint-disable max-len */
 		return (
 			<div className='concierge-on-request'>
 				<h2 className='limited-availability-header'>
@@ -92,7 +91,6 @@ class ConciergeOnRequestElements extends React.Component {
 				</div>
 			</div>
 		);
-		/* eslint-enable max-len */
 	}
 }
 

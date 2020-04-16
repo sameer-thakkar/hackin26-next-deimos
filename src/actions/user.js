@@ -1,21 +1,9 @@
 import { fromJS } from 'immutable';
 import User from 'Models/user';
-
-export const ActionTypes = {
-	CHANGE_USER_PROFILE_TYPE: 'CHANGE_PROFILE_TYPE',
-	REQUEST_AFFILIATE_DETAILS: 'REQUEST_AFFILIATE_DETAILS',
-	REQUEST_USER_DETAILS: 'REQUEST_USER_DETAILS',
-	RECEIVE_USER_DETAILS: 'RECEIVE_USER_DETAILS',
-	DELETE_USER_DETAILS: 'DELETE_USER_DETAILS',
-	UPDATE_USER_ATTRIBUTES: 'UPDATE_USER_ATTRIBUTES',
-	REQUEST_AFFILIATE_RESET_PASSWORD: 'REQUEST_AFFILIATE_RESET_PASSWORD',
-	RECEIVE_AFFILIATE_RESET_PASSWORD_DETAILS:
-		'RECEIVE_AFFILIATE_RESET_PASSWORD_DETAILS',
-	HANDLE_LOGIN_FALURE: 'HANDLE_LOGIN_FALURE',
-};
+import { ActionTypes } from 'Actions/actions';
 
 export const changeUserProfileType = ({ userProfileType }) => ({
-	type: ActionTypes.CHANGE_USER_PROFILE_TYPE,
+	type: ActionTypes.CHANGE_PROFILE_TYPE,
 	userProfileType,
 });
 
@@ -48,10 +36,18 @@ export const updateUserAttributes = attributes => ({
 });
 
 export const requestAffiliateResetPassword = () => ({
-	type: ActionTypes.REQUEST_AFFILIATE_DETAILS,
+	type: ActionTypes.REQUEST_AFFILIATE_RESET_PASSWORD,
 });
 
 export const receiveAffiliateResetPasswordDetails = json => ({
 	resetAffiliatePassword: json,
 	type: ActionTypes.RECEIVE_AFFILIATE_RESET_PASSWORD_DETAILS,
+});
+
+export const openLoginModal = () => ({
+	type: ActionTypes.OPEN_LOGIN_MODAL,
+});
+
+export const closeLoginModal = () => ({
+	type: ActionTypes.CLOSE_LOGIN_MODAL,
 });

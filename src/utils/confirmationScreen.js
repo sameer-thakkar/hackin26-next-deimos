@@ -4,9 +4,9 @@ import Analytics from './analytics';
 import ImageUtils from './imageUtils';
 import { List } from 'immutable';
 import StateUtils from './stateUtils';
+import liveChatSalesTracker from 'Utils/liveChatSalesTracker';
 import { setBookingStage } from 'Actions/booking';
 import { fetchProductList } from 'Thunks/productList';
-import { fetchOrderStatusConfirmation } from 'Thunks/orderStatusConfirmation';
 import { fetchTickets } from 'Thunks/ticket';
 import { fetchItineraryDetails } from 'Thunks/itinerary';
 import { getBookingFlowUrl, getCurrentBookingStage } from './bookingFlowUtils';
@@ -15,9 +15,12 @@ import {
 	BOOKING_FLOW_STAGE,
 	INVENTORY_TYPE,
 	MICROAUTH_STATUS,
+	SORT_TYPE,
 } from 'Constants/constants';
-import UrlUtils from './urlUtils';
 import PricingUtils from './pricingUtils';
+import { getPricePayableUsd } from 'Utils/breakupUtils';
+import { getWebPathString } from 'Utils/urlUtils';
+import { fetchOrderStatusConfirmation } from 'Thunks/order';
 
 const getEventDetails = ({ product, pricing, booking, citiesMap }) => {
 	const { name: productName, startLocation } = product;
@@ -52,7 +55,7 @@ const getEventDetails = ({ product, pricing, booking, citiesMap }) => {
 
 const getProductImage = ({ product }) => {
 	const imageUrl = ProductUtils.getPrimaryImageUrl(product);
-	return ImageUtils.getImgixImageUrlFixed(imageUrl, 1200, 400);
+	return ImageUtils.getImgixImageUrlFixed(imageUrl, 400, 300, 30);
 };
 
 const getStatusText = (orderStatusConfirmation, bookingStatus = null) => {
@@ -85,9 +88,9 @@ const shouldDisableTranslate = ({ product, params }) => {
 };
 
 const onViewMoreTrendingClick = cityCode => {
-	const href = `/tours/${UrlUtils.getWebPathString(
-		cityCode,
-	)}?sort-type=TRENDING`;
+	const href = `/tours/${getWebPathString(cityCode)}?sort-type=${
+		SORT_TYPE.TRENDING
+	}`;
 	browserHistory.push(href);
 };
 
@@ -143,7 +146,7 @@ const mapStateToProps = (state, ownProps) => {
 			state.getIn([
 				'productList',
 				currentCityCode,
-				'sort-type=TRENDING',
+				`sort-type=${SORT_TYPE.TRENDING}`,
 				'productIdList',
 			]) || new List(),
 		tickets: StateUtils.getTicket(state, id),
@@ -153,6 +156,14 @@ const mapStateToProps = (state, ownProps) => {
 		orderStatusConfirmation: StateUtils.getOrderStatusConfirmation(state),
 		host: StateUtils.getHost(state),
 	};
+};
+
+const trackLiveChatSales = (booking, isMobile) => {
+	const {
+		bookingResponse: { id: orderId },
+	} = booking;
+	const pricePayableUsd = getPricePayableUsd(booking);
+	liveChatSalesTracker(orderId, pricePayableUsd, isMobile);
 };
 
 const mapDispatchToProps = {
@@ -172,6 +183,7 @@ export {
 	shouldDisableTranslate,
 	onViewMoreTrendingClick,
 	handleBookingStage,
+	trackLiveChatSales,
 	mapStateToProps,
 	mapDispatchToProps,
 };

@@ -1,9 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import DangerousHTML from '../core/common/dangerousHTML';
 import Conditional from '../core/common/conditional';
-import { ACTIVE_LANGUAGE_CODES } from 'Constants/constants';
 
 const HtmlSectionFragment = props => {
 	const {
@@ -12,13 +11,9 @@ const HtmlSectionFragment = props => {
 		heading,
 		htmlContent = '',
 		isCustomPage,
-		lang = 'en',
+		router: { query: { lang } = { lang: 'en' } },
 	} = props;
-	const className =
-		disableTranslate ||
-		(ACTIVE_LANGUAGE_CODES.includes(lang) && lang !== 'en')
-			? 'notranslate'
-			: 'translate';
+	const className = disableTranslate ? 'notranslate' : 'translate';
 	const whiteSpaceStrippedContent = htmlContent.replace(/[\s]+/g, ' ');
 	return (
 		<div className='html-section' id={id}>

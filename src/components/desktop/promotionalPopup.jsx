@@ -29,6 +29,10 @@ class PromotionalPopup extends React.PureComponent {
 		}
 	}
 
+	componentDidCatch(err, errInfo) {
+		LogUtils.error(err, errInfo);
+	}
+
 	getPopupCampaignKey = () => `${this.popupInfo.id}-popup-triggered`;
 
 	getPopupInfoFromParam = location => {
@@ -43,10 +47,6 @@ class PromotionalPopup extends React.PureComponent {
 		}
 		return info;
 	};
-
-	componentDidCatch(err, errInfo) {
-		LogUtils.error(err, errInfo);
-	}
 
 	render() {
 		if (!this.state.validBannerAvailable || !this.state.isPopupVisible) {

@@ -1,0 +1,59 @@
+@import 'common';
+@import '../core/common/colors';
+
+.email-login-box-wrapper {
+	h3 {
+		font-family: @font-family-bold;
+		font-size: 1.8em;
+		font-weight: bold;
+		color: @gray-44;
+	}
+
+	.input-field-validated-wrapper {
+		margin-top: 1.5em;
+
+		input {
+			padding: 0 0.5em;
+			border: 1px solid @gray-e2;
+
+			&::placeholder {
+				color: @gray-c4;
+			}
+		}
+	}
+
+	.error-feedback {
+		color: @pink;
+	}
+
+	p.notranslate {
+		font-size: 1.4em;
+		margin-top: 0.5em;
+	}
+
+	.send-email-button {
+		width: 100%;
+		text-align: center;
+		background: @core-red-gradient;
+		margin-top: 2em;
+		padding: 1.5em 0;
+		border-radius: 2px;
+
+		span {
+			color: @white;
+			font-weight: bold;
+			font-size: 1.8em;
+			font-family: @font-family;
+		}
+
+		&.disabled {
+			cursor: default;
+			background: @gray-f0;
+			pointer-events: none;
+
+			span {
+				color: @gray-c4;
+			}
+		}
+	}
+}

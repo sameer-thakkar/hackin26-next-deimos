@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import CityCard from './cityCard';
-import UrlUtils from 'Utils/urlUtils';
+import { getWebPathString } from 'Utils/urlUtils';
 
 /*
  * city cards shown in a list
@@ -23,7 +23,7 @@ class SearchCityCardList extends React.Component {
 			<CityCard
 				city={city}
 				key={index}
-				clickUrl={`/search?q=${query}&c=${UrlUtils.getWebPathString(
+				clickUrl={`/search?q=${query}&c=${getWebPathString(
 					String(city.get('cityCode')),
 				)}`}
 			/>

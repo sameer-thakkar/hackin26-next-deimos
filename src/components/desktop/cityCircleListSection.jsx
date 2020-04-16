@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import CircularList from '../common/circularList';
 import CityCardCircle from '../common/cityCardCircle';
-import UrlUtils from 'Utils/urlUtils';
+import { getWebPathString } from 'Utils/urlUtils';
 import EnvUtils from 'Utils/envUtils';
 
 import ArrowButtonList from '../common/arrowButtonList';
@@ -27,9 +27,7 @@ class CityCircleListSection extends React.PureComponent {
 			<CityCardCircle
 				city={city}
 				key={index}
-				clickUrl={`/cities/${UrlUtils.getWebPathString(
-					String(city.cityCode),
-				)}`}
+				clickUrl={`/cities/${getWebPathString(String(city.cityCode))}`}
 			/>
 		));
 	}

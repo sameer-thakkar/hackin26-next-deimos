@@ -24,7 +24,10 @@ export const faqStore = (state = initialState, action) => {
 				);
 			}, new Map({}));
 			return state
-				.setIn(['general'], generalFaqs.map(x => new Faq(x)))
+				.setIn(
+					['general'],
+					generalFaqs.map(x => new Faq(x)),
+				)
 				.mergeIn(['byCategoryId'], byCategoryId);
 		}
 		default:

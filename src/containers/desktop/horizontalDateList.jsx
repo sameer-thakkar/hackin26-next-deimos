@@ -24,6 +24,16 @@ import Conditional from 'Components/core/common/conditional';
 const SHOW_MAX_DATES = 7;
 
 class HorizontalDateList extends React.PureComponent {
+	static getDateStrFromMomentDate(date) {
+		return date.format('YYYY-MM-DD');
+	}
+
+	static shouldShowMonth(prevDate, currDate) {
+		if (!prevDate) return true; // First element always show month
+		if (moment(prevDate).month() !== moment(currDate).month()) return true; // Month changed, assuming sorted.
+		return false;
+	}
+
 	static propTypes = {
 		id: PropTypes.string.isRequired,
 		pricing: PropTypes.object.isRequired,
@@ -34,16 +44,6 @@ class HorizontalDateList extends React.PureComponent {
 		isCalendarOpen: PropTypes.bool,
 		cookies: PropTypes.instanceOf(Cookies).isRequired,
 	};
-
-	static getDateStrFromMomentDate(date) {
-		return date.format('YYYY-MM-DD');
-	}
-
-	static shouldShowMonth(prevDate, currDate) {
-		if (!prevDate) return true; // First element always show month
-		if (moment(prevDate).month() !== moment(currDate).month()) return true; // Month changed, assuming sorted.
-		return false;
-	}
 
 	constructor(props) {
 		super(props);
@@ -185,6 +185,7 @@ class HorizontalDateList extends React.PureComponent {
 				</div>
 				<Conditional if={isCalendarOpen}>
 					<DualMonthCalendar
+						shouldScrollIntoView
 						id={id}
 						onClose={onClose}
 						excludedClassesForClosingCalendar={[

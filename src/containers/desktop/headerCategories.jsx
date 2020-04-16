@@ -193,7 +193,9 @@ export class HeaderCategoriesElements extends React.PureComponent {
 	}
 
 	pushNodeIntoColumn = (columnElement, props) => {
-		columnElement.push(<HeaderCategoryNode {...props} />);
+		columnElement.push(
+			<HeaderCategoryNode {...props} paramLang={this.props.paramLang} />,
+		);
 	};
 
 	pushLeafIntoColumn = (columnElement, props) => {
@@ -202,8 +204,11 @@ export class HeaderCategoriesElements extends React.PureComponent {
 				displayName={props.nodeCategory.get('displayName')}
 				to={CategoryUtils.getCategoryUrl({
 					category: props.nodeCategory,
-					paramLang: props.paramLang,
+					paramLang: this.props.paramLang,
 				})}
+				href={`${
+					this.props.paramLang ? '/[lang]' : ''
+				}/category/[id]/[...slug]`}
 				key={props.key}
 			/>,
 		);

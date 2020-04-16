@@ -56,10 +56,7 @@ const mapDispatchToProps = (dispatch, ownProps) => {
 };
 
 const ConciergeComment = withRouter(
-	connect(
-		mapStateToProps,
-		mapDispatchToProps,
-	)(ConciergeCommentElements),
+	connect(mapStateToProps, mapDispatchToProps)(ConciergeCommentElements),
 );
 
 export default withCookies(ConciergeComment);

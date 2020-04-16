@@ -26,6 +26,7 @@ export class ProductCard extends Record({
 	callToAction: '',
 	cityCode: '',
 	distance: null,
+	cancellationPolicy: null,
 	id: null,
 	imageUrl: null,
 	listingPrice: null,
@@ -44,16 +45,17 @@ export class ProductCard extends Record({
 	public cityCode: string;
 	public imageUrl: string;
 	public tourGroupUrl: string;
-	public listingPrice: ListingPrice;
+	public listingPrice?: ListingPrice;
+	public cancellationPolicy: object;
 	public neighbourhood: string;
 	public primaryCategory: ProductPrimaryCategory;
 	public allTags: List<string>;
 	public reviewCount: number;
-	public averageRating: number;
+	public averageRating?: number;
 	public callToAction: string;
-	public promotionLabel: string;
+	public promotionLabel?: string;
 	public startPoint: Location;
-	public distance: number;
+	public distance?: number;
 
 	constructor(props) {
 		super(props);

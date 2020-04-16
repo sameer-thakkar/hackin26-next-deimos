@@ -1,7 +1,7 @@
 import React from 'react';
 import hoistNonReactStatics from 'hoist-non-react-statics';
-import PageLoader from 'Components/core/common/pageLoader';
-import loaderUntilDeferred from 'Components/core/common/loaderUntilDeferred';
+// import PageLoader from 'Components/core/common/pageLoader';
+// import loaderUntilDeferred from 'Components/core/common/loaderUntilDeferred';
 import ServerPage from './serverPage';
 
 const wrapWithServerPageHOC = (
@@ -24,10 +24,10 @@ const wrapWithServerPageHOC = (
 			'getErrorCompFunc was not supplied to wrapWithServerPage. Use asDesktopServerPage or asMobileServerPage',
 		);
 	}
-	const DeferredPageComp = loaderUntilDeferred(WrappedComp, PageLoader);
+	//const DeferredPageComp = loaderUntilDeferred(WrappedComp, PageLoader);
 	const comp = props => (
 		<ServerPage {...props} getErrorComp={getErrorComp}>
-			<DeferredPageComp {...props} />
+			<WrappedComp {...props} />
 		</ServerPage>
 	); // pure render component
 	hoistNonReactStatics(comp, WrappedComp);

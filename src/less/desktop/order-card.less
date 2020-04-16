@@ -3,15 +3,19 @@
 @-webkit-keyframes open-animation {
 	.open-frames;
 }
+
 @-moz-keyframes open-animation {
 	.open-frames;
 }
+
 @-ms-keyframes open-animation {
 	.open-frames;
 }
+
 @-o-keyframes open-animation {
 	.open-frames;
 }
+
 @keyframes open-animation {
 	.open-frames;
 }
@@ -32,8 +36,10 @@
 .order-card {
 	width: 100%;
 	position: relative;
+
 	.card-container {
 		margin-bottom: 3em;
+
 		&.open {
 			background: @white;
 			// -webkit-animation: ease-in-out open-animation 500ms;
@@ -41,13 +47,16 @@
 			.card-small-wrapper {
 				border-radius: 0;
 			}
+
 			.modify-view-booking {
 				display: none;
 			}
 		}
+
 		.card-content-wrapper {
 			box-shadow: 0 5px 15px 0 rgba(0, 0, 0, 0.03);
 		}
+
 		.order-card-popup-product-image {
 			background-size: cover;
 			height: 10em;
@@ -67,96 +76,117 @@
 	padding: 2em 3em 3em 3em;
 	background: #fff;
 	position: relative;
+
 	.city-name {
 		font-weight: 500;
+
 		span {
 			color: @gray-ba;
 			font-size: 1.1em;
 		}
+
 		margin-bottom: 1em;
 	}
+
 	.product-name-price-info {
 		.-flex-display;
 		justify-content: space-between;
+
 		.product-name {
-			// 2em for .open-close-arrow
-			width: ~'calc(100% - 10em)';
 			white-space: nowrap;
 			text-overflow: ellipsis;
 			overflow: hidden;
+
 			span {
 				font-size: 1.4em;
 				font-weight: 900;
 			}
 		}
+
 		.price {
 			font-size: 2em;
 			font-weight: 600;
 			color: @charcoal;
 		}
 	}
+
 	.time-variant-info {
 		margin-bottom: 1.75em;
 		width: 100%;
 		display: flex;
+
 		span {
 			font-size: 1.3em;
 			white-space: nowrap;
 			text-overflow: ellipsis;
 			overflow: hidden;
 		}
+
 		.variant-name {
 			flex: 1;
 			margin-right: 2em;
 		}
+
 		.date {
 			font-weight: 500;
 			color: @gray-42;
 		}
+
 		.splitup-info {
 			.splitup {
 				font-size: 1.3em;
 			}
 		}
 	}
+
 	.order-status {
 		font-weight: 500;
+
 		.status-section {
 			svg {
+				display: inline-block;
 				width: 1.4em;
 				height: 1.4em;
 				vertical-align: middle;
 			}
+
 			.status-text {
 				vertical-align: middle;
 				padding-left: 0.5em;
 			}
+
 			&.green {
 				svg {
 					fill: @parrot-green;
 				}
+
 				span {
 					color: @parrot-green;
 				}
 			}
+
 			&.yellow {
 				svg {
 					fill: @yellow;
 				}
+
 				span {
 					color: @yellow;
 				}
 			}
+
 			&.red {
 				svg {
 					fill: @pink;
 				}
+
 				span {
 					color: @pink;
 				}
 			}
 		}
 	}
+
 	.order-card-product-image {
 		height: 20em;
 		width: 100%;
@@ -165,8 +195,10 @@
 		border-radius: 2px;
 		background-size: cover;
 	}
+
 	.modify-view-booking {
 		display: flex;
+
 		.modify-booking,
 		.view-booking {
 			width: 100%;
@@ -180,9 +212,11 @@
 			margin: 0 1em;
 			cursor: pointer;
 		}
+
 		.modify-booking {
 			background-color: @charcoal;
 		}
+
 		.view-booking {
 			background-color: @blue;
 		}
@@ -192,6 +226,7 @@
 .card-expanded-wrapper {
 	.close-card {
 	}
+
 	.card-expanded-content {
 	}
 }
@@ -205,23 +240,28 @@
 	display: flex;
 	justify-content: space-between;
 	margin-bottom: 2em;
+
 	.hide-back {
 		opacity: 0;
 		height: 0;
 	}
+
 	.back-card {
 		cursor: pointer;
+
 		svg {
 			color: @charcoal;
 			width: 1.4em;
 			height: 1.4em;
 		}
+
 		&:hover {
 			svg {
 				color: @gray-dark;
 			}
 		}
 	}
+
 	.download-ticket {
 		color: @blue;
 		cursor: pointer;

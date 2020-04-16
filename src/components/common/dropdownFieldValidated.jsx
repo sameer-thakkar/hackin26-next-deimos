@@ -29,8 +29,8 @@ class DropdownFieldValidated extends React.PureComponent {
 		const {
 			hasToShake,
 			shouldValidate,
-			correctnessHTML,
-			correctnessClass,
+			errorMessage,
+			inputStateClass,
 			searchable,
 		} = data;
 		return (
@@ -53,11 +53,9 @@ class DropdownFieldValidated extends React.PureComponent {
 					autoComplete={this.props.autoComplete}
 					searchable={searchable}
 				/>
-				{correctnessHTML ? (
-					<span
-						className={`correctness-feedback ${correctnessClass}`}
-					>
-						{correctnessHTML}
+				{errorMessage ? (
+					<span className={`error-feedback ${inputStateClass}`}>
+						{errorMessage}
 					</span>
 				) : null}
 			</div>
@@ -68,20 +66,20 @@ class DropdownFieldValidated extends React.PureComponent {
 		const hasToShake =
 			this.state.isEdited && !this.isValid() && !this.state.isFocused;
 		const shouldValidate = this.state.isEdited || this.props.forceValidate;
-		let correctnessHTML = '';
-		let correctnessClass = '';
+		let errorMessage = '';
+		let inputStateClass = '';
 		if (shouldValidate) {
 			const isValid = this.isValid();
-			correctnessHTML = isValid ? '' : this.props.errorText;
-			correctnessClass = isValid ? 'correct' : 'wrong';
+			errorMessage = isValid ? '' : this.props.errorText;
+			inputStateClass = isValid ? 'correct' : 'wrong';
 		}
 		// searchable dropdown if Entries are more than 10
 		const searchable = this.props.options.size > 10;
 		const data = {
 			hasToShake,
 			shouldValidate,
-			correctnessHTML,
-			correctnessClass,
+			errorMessage,
+			inputStateClass,
 			searchable,
 		};
 		return this.getInputField(data);

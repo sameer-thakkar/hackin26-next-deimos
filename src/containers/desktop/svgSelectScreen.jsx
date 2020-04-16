@@ -53,10 +53,7 @@ function propsGetterWrapper(WrappedComponent) {
 	}
 
 	return withRouter(
-		connect(
-			mapStateToProps,
-			mapDispatchToProps,
-		)(PropsGetterComponent),
+		connect(mapStateToProps, mapDispatchToProps)(PropsGetterComponent),
 	);
 }
 

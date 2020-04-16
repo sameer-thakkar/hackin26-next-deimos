@@ -92,10 +92,7 @@ const mapDispatchToProps = dispatch => ({
 });
 
 const TimeSlotSelection = withRouter(
-	connect(
-		mapStateToProps,
-		mapDispatchToProps,
-	)(TimeSlotSelectionElements),
+	connect(mapStateToProps, mapDispatchToProps)(TimeSlotSelectionElements),
 );
 
 export default TimeSlotSelection;

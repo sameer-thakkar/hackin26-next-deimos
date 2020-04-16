@@ -1,12 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
-import { withCookies } from 'react-cookie';
+import withCookies from 'HOC/withCookies';
 import ProductPageBase, {
 	connectProductPage,
 	serverFunctions,
 } from '../common/productPage';
-import asMobileServerPage from 'Server/mobile/asMobileServerPage';
 import LazyGMap, { GMap } from 'Components/core/common/lazyGMap';
 import ProductOverview from 'Components/mobile/productOverview';
 import DangerousHTML from 'Components/core/common/dangerousHTML';
@@ -34,8 +33,13 @@ import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import Analytics from 'Utils/analytics';
+import HelmetUtilities from 'Utils/helmetUtils';
+import ProductSvg from 'Static/svg/product.svg';
+import Alert from 'Components/mobile/alert';
+import Conditional from 'Components/core/common/conditional';
+import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 
-class ProductPageElements extends React.Component {
+class ProductPageElements extends ProductPageBase {
 	static propTypes = {
 		product: PropTypes.object, // product might not exist on navigation from one product to another
 		reviews: PropTypes.object,
@@ -58,6 +62,7 @@ class ProductPageElements extends React.Component {
 	};
 
 	componentDidMount() {
+		super.componentDidMount();
 		this.sendAnalyticEvents();
 	}
 
@@ -70,11 +75,6 @@ class ProductPageElements extends React.Component {
 		this.setState({
 			overlayVisible: false,
 		});
-	};
-
-	shouldDisableTranslate = () => {
-		const { language } = this.props.product;
-		return language === this.props.lang.toUpperCase();
 	};
 
 	getBanners = () => {
@@ -102,8 +102,6 @@ class ProductPageElements extends React.Component {
 		});
 	};
 
-	componentName = 'product-content-page';
-
 	showMapOverlay = () => {
 		const { product } = this.props;
 		// product might not exist on navigation from one product to another
@@ -111,12 +109,9 @@ class ProductPageElements extends React.Component {
 			return;
 		}
 		const { startLocation } = product;
-
 		const { longitude, latitude } = startLocation;
-
 		const header = <SimpleHeader text='Location' />;
 		const address = ProductUtils.getAddressAsString(product);
-
 		const body = (
 			<div className='map-overlay-wrapper'>
 				<GMap
@@ -143,10 +138,7 @@ class ProductPageElements extends React.Component {
 						onClick={this.showMapOverlay}
 					>
 						<div className='details-content-marker'>
-							<EmbedSvg
-								path={this.productPageSvg}
-								symbolID='location'
-							/>
+							<EmbedSvg path={ProductSvg} symbolID='location' />
 						</div>
 						<DangerousHTML
 							className='details-content-address'
@@ -162,7 +154,7 @@ class ProductPageElements extends React.Component {
 						>
 							<div className='maps-icon-svg'>
 								<EmbedSvg
-									path={this.productPageSvg}
+									path={ProductSvg}
 									symbolID='maps-icon'
 								/>
 							</div>
@@ -253,10 +245,26 @@ class ProductPageElements extends React.Component {
 		});
 	};
 
-	productPageSvg = require('Static/svg/product.svg');
-
 	render() {
-		const { product, lang, params, host, reviews, topReviews } = this.props;
+		const {
+			product,
+			lang,
+			params,
+			host,
+			reviews,
+			topReviews,
+			helmetFunctions,
+			currentCity,
+			similarProductIds,
+			cookies,
+		} = this.props;
+		const {
+			overlayVisible,
+			overlayHeaderClass,
+			overlayHeader,
+			overlayBody,
+			overlayFooter,
+		} = this.state;
 		if (!product || !reviews || !topReviews) {
 			return <PageLoader />;
 		}
@@ -267,6 +275,7 @@ class ProductPageElements extends React.Component {
 			highlights,
 			faq,
 			cancellation,
+			hasFreeCancellation,
 			adhoc,
 			ticketDeliveryInfo: ticketInfo,
 			inclusions,
@@ -275,13 +284,10 @@ class ProductPageElements extends React.Component {
 			startLocation,
 			imageUploads = new List(),
 		} = product;
-
 		const { longitude, latitude } = startLocation;
-
 		const address = ProductUtils.getAddressAsString(product);
-		// const summaryHeader = highlights ? 'Summary' : '';
 		const topUserReviews = ReviewUtils.getReviewsWithImageUrls(
-			product.get('id'),
+			id,
 			topReviews,
 		);
 		const { reviewsDetails } = product;
@@ -292,14 +298,18 @@ class ProductPageElements extends React.Component {
 			ratingsSplit,
 		} = reviewsDetails;
 		const disableTranslate = this.shouldDisableTranslate();
-
+		const { vendorSanitaryInfo, vendorSanitaryImages } = product;
 		return (
 			<div
 				key='content-page'
 				className='product-page-wrapper product-content-wrapper'
 			>
+				<HelmetUtilities {...helmetFunctions} />
 				{imageUploads.size > 0 ? (
 					<div className='banner-container'>
+						<FreeCancellationRibbon
+							hasFreeCancellation={hasFreeCancellation}
+						/>
 						<BannerCarousel
 							banners={this.getBanners()}
 							className='main-page-banner'
@@ -314,6 +324,7 @@ class ProductPageElements extends React.Component {
 						reviewSectionRef={this.reviewSection}
 						product={product}
 						disableTranslate={true}
+						cookies={cookies}
 					/>
 					<div className='product-html-wrapper'>
 						{shortSummary ? (
@@ -323,10 +334,15 @@ class ProductPageElements extends React.Component {
 								disableTranslate={disableTranslate}
 							/>
 						) : null}
-						<UserStories
-							productId={product.get('id')}
-							mode='PRODUCT_PAGE'
-						/>
+						<Conditional
+							if={vendorSanitaryInfo && vendorSanitaryImages}
+						>
+							<Alert
+								info={vendorSanitaryInfo}
+								images={vendorSanitaryImages}
+							/>
+						</Conditional>
+						<UserStories productId={id} mode='PRODUCT_PAGE' />
 						{highlights ? (
 							<ReadMoreBox height={1000}>
 								<HtmlSection
@@ -393,9 +409,7 @@ class ProductPageElements extends React.Component {
 								/>
 							</ReadMoreBox>
 						) : null}
-						{// TODO: What happens if there are 0 reviews but we have ratings. We should still show
-						// the rating split. It won't happen in this case.
-						topUserReviews.size > 0 ? (
+						{topUserReviews.size > 0 ? (
 							<ReviewSection
 								ref={node => {
 									this.reviewSection = node;
@@ -429,7 +443,7 @@ class ProductPageElements extends React.Component {
 								>
 									<div className='details-content-marker'>
 										<EmbedSvg
-											path={this.productPageSvg}
+											path={ProductSvg}
 											symbolID='location'
 										/>
 									</div>
@@ -446,7 +460,7 @@ class ProductPageElements extends React.Component {
 									</div>
 									<div>
 										<EmbedSvg
-											path={this.productPageSvg}
+											path={ProductSvg}
 											symbolID='right-arrow-thin'
 										/>
 									</div>
@@ -492,8 +506,7 @@ class ProductPageElements extends React.Component {
 						) : null}
 						<MissingAnyInfo product={product} />
 						<div className='similar-product-wrapper'>
-							{/* Remove smilar products for localization */}
-							{this.props.similarProductIds.size > 0 ? (
+							{similarProductIds.size > 0 && lang === 'en' ? (
 								<div className='similar-product-container'>
 									<HtmlSection
 										heading='Similar Experiences '
@@ -501,13 +514,12 @@ class ProductPageElements extends React.Component {
 										disableTranslate={disableTranslate}
 									/>
 									<ProductCardGrid
-										productIds={
-											this.props.similarProductIds
-										}
+										productIds={similarProductIds}
 										showCityName={false}
 										showMoreText=''
 										showMoreLink=''
-										className={this.componentName}
+										shoeMoreLinkHref=''
+										className='product-content-page'
 										horizontal={true}
 									/>
 								</div>
@@ -517,49 +529,40 @@ class ProductPageElements extends React.Component {
 					</div>
 				</div>
 				<div className='product-footer'>
-					<ContentBookButton id={id}/>
+					<ContentBookButton />
 				</div>
-				<ContentOverlay visible={this.state.overlayVisible}>
+				<ContentOverlay visible={overlayVisible}>
 					<div className='content-overlay-wrapper'>
 						<CustomHeader
-							className={this.state.overlayHeaderClass}
+							className={overlayHeaderClass}
 							onSVGClick={this.onOverlayCloseClick}
 						>
-							<div>{this.state.overlayHeader}</div>
+							<div>{overlayHeader}</div>
 						</CustomHeader>
 						<div className='overlay-body-container'>
-							{this.state.overlayBody}
+							{overlayBody}
 						</div>
 						<div
 							className={
-								this.state.overlayFooter
+								overlayFooter
 									? 'overlay-footer-container'
 									: 'overlay-footer-container hidden'
 							}
 						>
-							{this.state.overlayFooter}
+							{overlayFooter}
 						</div>
 					</div>
 				</ContentOverlay>
-				{this.props.product && this.props.currentCity ? (
+				{product && currentCity ? (
 					<ProductAnalytics
-						product={this.props.product}
-						currentCity={this.props.currentCity}
+						product={product}
+						currentCity={currentCity}
 					/>
 				) : null}
 			</div>
 		);
 	}
 }
-//
-// const asMobileProductPage = asMobileServerPage(serverFunctions);
-// const makeMobileProductPage = comp =>
-// 	asMobileProductPage(connectProductPage(comp));
-//
-// const ProductPage = makeMobileProductPage(ProductPageElements);
-//
-// export default withCookies(ProductPage);
 
 const ProductPage = connectProductPage(ProductPageElements);
-
 export default withCookies(ProductPage);

@@ -1,28 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
-import { Cookies, withCookies } from 'react-cookie';
-import { fetchCategoryFeed } from 'Thunks/feed';
+import { withRouter } from 'next/router';
+import withCookies from 'HOC/withCookies';
 import CategoryUtils from 'Utils/categoryUtils';
-import SuperCategoryPage, {
-	fetchData as fetchSuperCategoryPageData,
-} from './superCategoryPage';
-import CategoryPage, {
-	fetchData as fetchCategoryPageData,
-} from './categoryPage';
-import {
-	getAmpUrl,
-	getCanonicalUrl,
-	getMetaDescription,
-	getMetaTags,
-	getTitle,
-	isNoIndex,
-	mapDispatchToProps,
-	mapStateToProps,
-	prePush,
-} from '../common/tourListPage';
-import asDesktopServerPage from 'Server/desktop/asDesktopServerPage';
+import SuperCategoryPage from './superCategoryPage';
+import CategoryPage from './categoryPage';
+import { mapDispatchToProps, mapStateToProps } from 'Utils/tourListPage';
 import PageLoader from 'Components/core/common/pageLoader';
 import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 import LocalStore from 'Utils/localStoreUtils';
@@ -37,26 +21,27 @@ class TourListPageElements extends React.Component {
 		fetchSuperCategories: PropTypes.func.isRequired,
 		fetchCategory: PropTypes.func.isRequired,
 		params: PropTypes.object,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object,
 		isBot: PropTypes.bool.isRequired,
 	};
 
 	constructor(props, context) {
 		super(props, context);
 		this.state = { isExitIntentPopupOpen: false };
-	}
 
-	componentDidMount() {
 		const {
 			hasSuperCategories,
 			fetchSuperCategories,
 			fetchCategory,
 			cityCode,
 			categoryId,
-			cookies,
-			params,
-			isBot,
-		} = this.props;
+		} = props;
+		if (!hasSuperCategories) fetchSuperCategories(cityCode, categoryId);
+		if (!cityCode) fetchCategory(cityCode, categoryId);
+	}
+
+	componentDidMount() {
+		const { categoryId, cookies, params, isBot } = this.props;
 		const { lang = 'en' } = params;
 		if (
 			CategoryUtils.isCustomHtmlExperimentApplicable(
@@ -73,12 +58,17 @@ class TourListPageElements extends React.Component {
 			);
 			LocalStore.write('customHtmlExperimentVariant', this.variantName);
 		}
-		if (!hasSuperCategories) fetchSuperCategories(cityCode, categoryId);
-		if (!cityCode) fetchCategory(cityCode, categoryId);
 	}
 
 	getPage() {
-		const { isSuperCategory, categoryId, cookies, params } = this.props;
+		const {
+			isSuperCategory,
+			categoryId,
+			cookies,
+			params,
+			helmetFunctions,
+			location,
+		} = this.props;
 		const { lang = 'en' } = params;
 
 		const showCustomLP =
@@ -89,7 +79,19 @@ class TourListPageElements extends React.Component {
 			return <CustomLandingPage categoryId={categoryId} />;
 		}
 
-		return isSuperCategory ? <SuperCategoryPage /> : <CategoryPage />;
+		return isSuperCategory ? (
+			<SuperCategoryPage
+				helmetFunctions={helmetFunctions}
+				location={location}
+				params={params}
+			/>
+		) : (
+			<CategoryPage
+				helmetFunctions={helmetFunctions}
+				location={location}
+				params={params}
+			/>
+		);
 	}
 
 	componentName = 'tour-list-page';
@@ -102,40 +104,11 @@ class TourListPageElements extends React.Component {
 	}
 }
 
-const fetchData = pageInfo => {
-	const { store, location, params } = pageInfo;
-	const { dispatch } = store;
-	const categoryId = CategoryUtils.getCategoryId({ store, location, params });
-	const categoryDispatch = categoryId
-		? dispatch(
-				fetchCategoryFeed({ categoryId, depth: 1, lang: params.lang }),
-		  )
-		: Promise.resolve();
-	return categoryDispatch.then(() =>
-		CategoryUtils.isSuperCategory({ store, location, params })
-			? fetchSuperCategoryPageData(pageInfo)
-			: fetchCategoryPageData(pageInfo),
-	);
-};
-
 export { TourListPageElements };
 
-const asTourListServerPage = asDesktopServerPage({
-	getTitle,
-	getAmpUrl,
-	isNoIndex,
-	getCanonicalUrl,
-	getMetaDescription,
-	getMetaTags,
-	preRender: fetchData,
-	prePush,
-});
-const connectTourListPage = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-);
-const TourListPage = asTourListServerPage(
-	withCookies(withRouter(connectTourListPage(TourListPageElements))),
+const connectTourListPage = connect(mapStateToProps, mapDispatchToProps);
+const TourListPage = withCookies(
+	withRouter(connectTourListPage(TourListPageElements)),
 );
 
 export default TourListPage;

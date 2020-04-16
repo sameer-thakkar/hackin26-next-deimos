@@ -1,13 +1,8 @@
 import React from 'react';
 import { List } from 'immutable';
-import { withCookies } from 'react-cookie';
 import exitIntentDetector from 'ouibounce';
 import { sendAlertData } from 'Utils/subscriptionUtils';
-import ProductPageBase, {
-	connectProductPage,
-	serverFunctions,
-} from '../common/productPage';
-import asDesktopServerPage from 'Server/desktop/asDesktopServerPage';
+import ProductPageBase, { connectProductPage } from '../common/productPage';
 import LazyGMap from 'Components/core/common/lazyGMap';
 import Lspan from 'Components/core/common/localizedTags/localizedSpan';
 import BookButtonCard from './bookButtonCard';
@@ -37,11 +32,16 @@ import FeedSectionHeader from 'Components/core/common/feedSectionHeader';
 import ReadMoreBox from 'Components/core/common/readMoreBox';
 import Summary from 'Components/common/summary';
 import MissingAnyInfo from 'Components/common/missingAnyInfo';
+import HelmetUtilities from 'Utils/helmetUtils';
+import Alert from 'Components/desktop/alert';
+import Conditional from 'Components/core/common/conditional';
+import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 
-class ProductPageElement extends React.Component{
+class ProductPageElements extends ProductPageBase {
 	productPageSvg = require('Static/svg/product.svg');
 
 	componentDidMount() {
+		super.componentDidMount();
 		const { product, topReviews } = this.props;
 		if (product && topReviews) {
 			this.preCalculate(this.props);
@@ -51,6 +51,7 @@ class ProductPageElement extends React.Component{
 
 	componentDidUpdate(prevProps, prevState) {
 		const { product, topReviews } = this.props;
+		super.componentDidUpdate(prevProps, prevState);
 		if (product && product !== prevProps.product) {
 			this.setupExitIntent();
 		}
@@ -58,12 +59,6 @@ class ProductPageElement extends React.Component{
 			this.preCalculate(this.props);
 		}
 	}
-
-	shouldDisableTranslate = () => {
-		const { language } = this.props.product;
-		return language === this.props.lang.toUpperCase();
-	};
-
 
 	preCalculate = props => {
 		this.address = ProductUtils.getAddressAsString(props.product);
@@ -151,8 +146,11 @@ class ProductPageElement extends React.Component{
 			topReviews,
 			currentCity,
 			similarProductIds,
-			params,
 			host,
+			query,
+			lang,
+			helmetFunctions,
+			cookies,
 		} = this.props;
 		if (!product || !topReviews || !currentCity) {
 			return <PageLoader />;
@@ -174,28 +172,30 @@ class ProductPageElement extends React.Component{
 			reviewsDetails,
 			name,
 			city,
+			hasFreeCancellation,
 		} = product;
-
 		const { longitude, latitude } = startLocation;
-
 		const { reviewsCount, averageRating } = reviewsDetails;
-
 		const { code } = city;
-
 		const isInventoryAvailable = Boolean(listingPrice);
-
 		const disableTranslate = this.shouldDisableTranslate();
+		const { vendorSanitaryInfo, vendorSanitaryImages } = product;
 
 		return (
 			<div>
+				<HelmetUtilities {...helmetFunctions} />
 				<div className='product-page-wrapper product-page-content-wrapper no-header-margin'>
 					<div className='product-wrapper-top'>
 						<div className='product-wrapper'>
+							<FreeCancellationRibbon
+								hasFreeCancellation={hasFreeCancellation}
+							/>
 							{this.getColumnWidthCarousel()}
 							<ProductOverview
-								params={params}
+								params={query}
 								product={product}
 								disableTranslate={disableTranslate}
+								cookies={cookies}
 							/>
 							{shortSummary ? (
 								<HtmlSection
@@ -204,6 +204,14 @@ class ProductPageElement extends React.Component{
 									disableTranslate={disableTranslate}
 								/>
 							) : null}
+							<Conditional
+								if={vendorSanitaryInfo && vendorSanitaryImages}
+							>
+								<Alert
+									info={vendorSanitaryInfo}
+									images={vendorSanitaryImages}
+								/>
+							</Conditional>
 							{highlights ? (
 								<ReadMoreBox height={1000}>
 									<HtmlSection
@@ -273,7 +281,7 @@ class ProductPageElement extends React.Component{
 							{topReviews.size > 0 ? (
 								<ReviewSection
 									product={product}
-									params={params}
+									params={query}
 									userReviews={this.userReviews}
 									averageRating={averageRating}
 									showCount={3}
@@ -368,36 +376,44 @@ class ProductPageElement extends React.Component{
 							) : null}
 							<MissingAnyInfo product={product} />
 						</div>
-						<Sticky>
-							<div className='product-wrapper-right'>
-								<BookButtonCard product={product} host={host} id={id} />
-								{isInventoryAvailable ? (
-									''
-								) : (
-									<SideBarAlert
-										tourId={id}
-										imageSvgSymbol='emailBox'
-										alertHeader={
-											INVENTORY_ALERT.ALERT_HEADER
-										}
-										alertContent={
-											INVENTORY_ALERT.ALERT_CONTENT
-										}
-										buttonText={INVENTORY_ALERT.BUTTON_TEXT}
-										buttonColor={
-											INVENTORY_ALERT.BUTTON_COLOR
-										}
-										sendAlertData={sendAlertData}
-										alertType={
-											ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT
-										}
-										currentCityCode={code}
+						<div style={{ width: '33em', marginLeft: '1px' }}>
+							<Sticky>
+								<div className='product-wrapper-right'>
+									<BookButtonCard
+										cookies={cookies}
+										product={product}
+										host={host}
 									/>
-								)}
-								{/* <SupportCard currentCity={this.props.currentCity} /> */}
-								<HeadoutPitch host={host} />
-							</div>
-						</Sticky>
+									{isInventoryAvailable ? (
+										''
+									) : (
+										<SideBarAlert
+											tourId={id}
+											imageSvgSymbol='emailBox'
+											alertHeader={
+												INVENTORY_ALERT.ALERT_HEADER
+											}
+											alertContent={
+												INVENTORY_ALERT.ALERT_CONTENT
+											}
+											buttonText={
+												INVENTORY_ALERT.BUTTON_TEXT
+											}
+											buttonColor={
+												INVENTORY_ALERT.BUTTON_COLOR
+											}
+											sendAlertData={sendAlertData}
+											alertType={
+												ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT
+											}
+											currentCityCode={code}
+										/>
+									)}
+									{/*<SupportCard currentCity={this.props.currentCity} />*/}
+									<HeadoutPitch host={host} />
+								</div>
+							</Sticky>
+						</div>
 					</div>
 					{similarProductIds.size ? (
 						<div className='similar-products-container'>
@@ -431,14 +447,6 @@ class ProductPageElement extends React.Component{
 	}
 }
 
-// const asDesktopProductPage = asDesktopServerPage(serverFunctions);
-// const makeDesktopProductPage = comp =>
-// 	asDesktopProductPage(connectProductPage(comp));
-//
-// const ProductPage = makeDesktopProductPage(ProductPageElements);
-//
-// export default withCookies(ProductPage);
+const ProductPage = connectProductPage(ProductPageElements);
 
-const ProductPage = connectProductPage(ProductPageElement);
-
-export default withCookies(ProductPage);
+export default ProductPage;

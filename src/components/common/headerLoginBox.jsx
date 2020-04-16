@@ -68,11 +68,6 @@ class HeaderLoginBox extends React.Component {
 				onMouseLeave={this.onMouseLeave}
 			>
 				<div className='login-text' onMouseEnter={this.onMouseEnter}>
-					<EmbedSVG
-						path={this.signInSVG}
-						className='default-user-icon'
-						symbolID='default-user-icon'
-					/>
 					<LSpan>{strings.CMN_SIGN_IN}</LSpan>
 					<EmbedSVG
 						path={this.tourListPageSVG}
@@ -83,7 +78,8 @@ class HeaderLoginBox extends React.Component {
 					className={`login-popup ${showHover ? 'hovered' : ''}`}
 					onMouseEnter={this.onMouseEnter}
 				>
-					<LoginWrapper  cookies={this.props.cookies}/>
+					{showHover ? <LoginWrapper /> : null}
+
 					<div className='login-pitch'>
 						<div className='login-pitch-header'>
 							<LSpan>

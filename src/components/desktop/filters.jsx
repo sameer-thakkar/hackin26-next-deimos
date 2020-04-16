@@ -2,13 +2,13 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { List, Set } from 'immutable';
 import { connect } from 'react-redux';
-import { browserHistory, withRouter } from 'react-router';
+import Router from 'next/router';
 import { showCategories } from 'Utils/hostUtils';
 import wrapFilters from '../common/wrapFilters';
 import CategoryUtils from 'Utils/categoryUtils';
 import StateUtils from 'Utils/stateUtils';
 import StringUtils from 'Utils/stringUtils';
-import UrlUtils from 'Utils/urlUtils';
+import { getFilters, removeFilterKeys, replacePageQuery } from 'Utils/urlUtils';
 import DateUtils from 'Utils/dateUtils';
 import CollapsibleSection from '../core/common/collapsibleSection';
 import Sticky from '../core/common/sticky';
@@ -40,7 +40,7 @@ class FiltersElements extends React.PureComponent {
 
 	onCategorySelected = category => {
 		const { tags, id } = category;
-		const { query } = this.props.location;
+		const { query, asPath, pathname } = this.props.location;
 		const { lang } = this.props.params;
 
 		if (query.categoryId) {
@@ -49,13 +49,14 @@ class FiltersElements extends React.PureComponent {
 				categoryId: id,
 				filters: 1,
 			});
-			UrlUtils.replacePageQuery(newQuery);
+			replacePageQuery(pathname, asPath, newQuery);
 		} else {
-			browserHistory.push(
+			Router.push(
+				`${lang ? '/[lang]' : ''}/category/[id]/[...slug]?filters=1`,
 				`${CategoryUtils.getCategoryUrl({
 					category,
 					paramLang: lang,
-					withBase: true,
+					withBase: false,
 				})}?filters=1`,
 			);
 		}
@@ -114,17 +115,17 @@ class FiltersElements extends React.PureComponent {
 	};
 
 	onFiltersChanged = filters => {
+		const { asPath, pathname } = this.props.location;
 		this.sendAnalyticsEvent(filters);
-		const queryWithoutFilters = UrlUtils.removeFilterKeys(
-			this.props.location.query,
-		);
+		const queryWithoutFilters = removeFilterKeys(this.props.location.query);
 		const newQuery = Object.assign({}, queryWithoutFilters, filters.toJS());
-		UrlUtils.replacePageQuery(newQuery);
+		replacePageQuery(pathname, asPath, newQuery);
 	};
 
 	onFiltersResetClick = () => {
-		const newQuery = UrlUtils.removeFilterKeys(this.props.location.query);
-		UrlUtils.replacePageQuery(newQuery);
+		const { asPath, pathname } = this.props.location;
+		const newQuery = removeFilterKeys(this.props.location.query);
+		replacePageQuery(pathname, asPath, newQuery);
 	};
 
 	getFilterTimesAsSet = () =>
@@ -174,71 +175,73 @@ class FiltersElements extends React.PureComponent {
 		const endPrice = Number(filters.get('filter-price-high'));
 		// How much the sticky element should stick from the top. So, buffer = header height 110px + additional 30px gap.
 		return (
-			<Sticky>
-				<div className='filters-wrapper'>
-					<div className='filters-header'>
-						<h2>
-							<LSpan>{strings.CPF_TITLE}</LSpan>
-						</h2>
-						<div
-							className={`filters-reset ${
-								filters.size === 0 ? 'disabled' : ''
-							}`}
-							onClick={this.onFiltersResetClick}
-						>
-							<LSpan>{strings.CPF_RESET}</LSpan>
+			<div>
+				<Sticky>
+					<div className='filters-wrapper'>
+						<div className='filters-header'>
+							<h2>
+								<LSpan>{strings.CPF_TITLE}</LSpan>
+							</h2>
+							<div
+								className={`filters-reset ${
+									filters.size === 0 ? 'disabled' : ''
+								}`}
+								onClick={this.onFiltersResetClick}
+							>
+								<LSpan>{strings.CPF_RESET}</LSpan>
+							</div>
 						</div>
+						{showCategories({ host }) ? (
+							<CollapsibleSection
+								className='collections-filter-section'
+								sectionName={strings.CTP_CFP_COLLECTIONS.title}
+							>
+								<CollectionsFilter
+									params={this.props.params}
+									categories={this.getCategories()}
+									categoryStore={this.props.categoryStore}
+									currentCategoryId={categoryId.toString()}
+									onCategorySelected={this.onCategorySelected}
+								/>
+							</CollapsibleSection>
+						) : null}
+						<Conditional if={minPrice < maxPrice}>
+							<CollapsibleSection
+								className='price-filter-section'
+								sectionName={strings.CPF_PRICE_RANGE}
+							>
+								<PriceFilter
+									min={minPrice}
+									max={maxPrice}
+									start={startPrice}
+									end={endPrice}
+									currency={currency}
+									onChange={this.onPriceFiltersChanged}
+								/>
+							</CollapsibleSection>
+						</Conditional>
+						<CollapsibleSection
+							className='time-filter-section'
+							sectionName={strings.CPF_EVENT_TIME}
+						>
+							<TimeFilter
+								filterTimes={this.getFilterTimesAsSet()}
+								onChange={this.onTimeFiltersChanged}
+							/>
+						</CollapsibleSection>
+						<CollapsibleSection
+							className='date-filter-section'
+							sectionName={strings.CPF_EVENT_DATE}
+						>
+							<DateFilter
+								filterDates={this.getFilterDatesAsSet()}
+								onChange={this.onDateFiltersChanged}
+								startDate={this.getStartDate()}
+							/>
+						</CollapsibleSection>
 					</div>
-					{showCategories({ host }) ? (
-						<CollapsibleSection
-							className='collections-filter-section'
-							sectionName={strings.CTP_CFP_COLLECTIONS.title}
-						>
-							<CollectionsFilter
-								params={this.props.params}
-								categories={this.getCategories()}
-								categoryStore={this.props.categoryStore}
-								currentCategoryId={categoryId.toString()}
-								onCategorySelected={this.onCategorySelected}
-							/>
-						</CollapsibleSection>
-					) : null}
-					<Conditional if={minPrice < maxPrice}>
-						<CollapsibleSection
-							className='price-filter-section'
-							sectionName={strings.CPF_PRICE_RANGE}
-						>
-							<PriceFilter
-								min={minPrice}
-								max={maxPrice}
-								start={startPrice}
-								end={endPrice}
-								currency={currency}
-								onChange={this.onPriceFiltersChanged}
-							/>
-						</CollapsibleSection>
-					</Conditional>
-					<CollapsibleSection
-						className='time-filter-section'
-						sectionName={strings.CPF_EVENT_TIME}
-					>
-						<TimeFilter
-							filterTimes={this.getFilterTimesAsSet()}
-							onChange={this.onTimeFiltersChanged}
-						/>
-					</CollapsibleSection>
-					<CollapsibleSection
-						className='date-filter-section'
-						sectionName={strings.CPF_EVENT_DATE}
-					>
-						<DateFilter
-							filterDates={this.getFilterDatesAsSet()}
-							onChange={this.onDateFiltersChanged}
-							startDate={this.getStartDate()}
-						/>
-					</CollapsibleSection>
-				</div>
-			</Sticky>
+				</Sticky>
+			</div>
 		);
 	}
 }
@@ -256,7 +259,10 @@ FiltersElements.propTypes = {
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const { location, params, pageParams } = ownProps;
+	const { location } = ownProps;
+	const { query } = location;
+	const params = query;
+	const { pageParams } = ownProps;
 	const { categoryId, cityCode } = CategoryUtils.getCityAndCategoryId({
 		store: StateUtils.getMockStore(state),
 		location,
@@ -275,9 +281,10 @@ const mapStateToProps = (state, ownProps) => {
 		pageParams,
 		'metaData',
 	]);
-	const filters = UrlUtils.getFilters(ownProps.location);
+	const filters = getFilters(location);
 
 	return {
+		location,
 		filters,
 		categoryStore,
 		categoryIds,
@@ -289,9 +296,7 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const Filters = withRouter(
-	connect(mapStateToProps)(wrapFilters(FiltersElements)),
-);
+const Filters = connect(mapStateToProps)(wrapFilters(FiltersElements));
 
 // params/pageParams is the part of the tourList url (string) after the ?
 // including the filters. Therefore it is important have a single source of
@@ -299,6 +304,7 @@ const Filters = withRouter(
 // So, get it from the parent
 Filters.propTypes = {
 	pageParams: PropTypes.string.isRequired,
+	location: PropTypes.object,
 };
 
 export default Filters;

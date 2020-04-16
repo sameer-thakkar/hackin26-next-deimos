@@ -1,7 +1,7 @@
 import { fromJS } from 'immutable';
 import { getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
-import UrlUtils from 'Utils/urlUtils';
+import { getApiBaseUrl } from 'Utils/urlUtils';
 import MicroauthCreation from 'Models/microauth/microauthCreation';
 import PaymentDetails from 'Models/AMBooking/paymentDetails';
 import {
@@ -48,7 +48,7 @@ export const initiateMicroauth = (
 		}),
 	);
 	const request = getPostRequest(microauthCreationData);
-	return fetch(`${UrlUtils.getApiBaseUrl()}/api/v1/microauth/`, request)
+	return fetch(`${getApiBaseUrl()}/api/v1/microauth/`, request)
 		.then(response => response.json())
 		.then(json => Promise.resolve(json))
 		.catch(err => Promise.reject(err));
@@ -84,7 +84,7 @@ export const verifyMicroauth = ({
 }) => dispatch => {
 	const request = getPostRequest(microauthRequest);
 	return fetch(
-		`${UrlUtils.getApiBaseUrl()}/api/v1/microauth/${microauthTransactionId}/verify`,
+		`${getApiBaseUrl()}/api/v1/microauth/${microauthTransactionId}/verify`,
 		request,
 	)
 		.then(response => response.json())

@@ -1,3 +1,6 @@
+import React from 'react';
+import Error from 'next/error';
+
 const redirect = (redirectUrl, permanently = false) => {
 	const error = new Error(
 		`moved ${permanently ? 'permanently ' : ''}to ${redirectUrl}`,
@@ -13,4 +16,24 @@ const notFound = msg => {
 	return error;
 };
 
-export { redirect, notFound };
+const renderError = (res, statusCode) => {
+	if (res) {
+		res.statusCode = 404;
+		const error = new Error('NOT FOUND');
+		error.statusCode = 404;
+		return error;
+	}
+	return <Error statusCode={statusCode} />;
+};
+
+const ErrorCode = (pageStatusCode, APIServerStatusCode) => {
+	const sanitizedPageStatusCode =
+		pageStatusCode && pageStatusCode < 400 ? null : pageStatusCode;
+	const sanitizedAPIStatusCode =
+		APIServerStatusCode && APIServerStatusCode < 400
+			? null
+			: APIServerStatusCode;
+	return sanitizedPageStatusCode || sanitizedAPIStatusCode;
+};
+
+export { redirect, notFound, renderError, ErrorCode };

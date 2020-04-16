@@ -49,10 +49,7 @@ export class DatePickerBigElements extends DatePickerBigBase {
 }
 
 const DatePickerBig = withRouter(
-	connect(
-		mapStateToProps,
-		mapDispatchToProps,
-	)(DatePickerBigElements),
+	connect(mapStateToProps, mapDispatchToProps)(DatePickerBigElements),
 );
 
 export default DatePickerBig;

@@ -24,7 +24,7 @@ class BookingRequest extends Record(
 	public product: Product;
 	public pricing: Pricing;
 	public paymentCard: PaymentCard;
-	public comment: string;
+	public comment?: string;
 	public customerEmail: string;
 	public paymentGateway: string;
 	public paymentMethod: string;

@@ -42,7 +42,6 @@ class ShareLink extends React.Component {
 	componentName = 'share-box';
 
 	render() {
-		/* eslint-disable max-len */
 		const { copyButtonText } = this.state;
 		return (
 			<div className='share-link-wrapper'>
@@ -77,7 +76,6 @@ class ShareLink extends React.Component {
 				</div>
 			</div>
 		);
-		/* eslint-enable max-len */
 	}
 }
 

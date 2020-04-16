@@ -1,16 +1,13 @@
 import React from 'react';
-import { Link } from 'react-router';
-import ReviewsPageBase, {
-	connectReviewsPage,
-	serverFunctions,
-} from '../common/reviewsPage';
-import asMobileServerPage from 'Server/mobile/asMobileServerPage';
+import Link from 'next/link';
+import ReviewsPageBase, { connectReviewsPage } from '../common/reviewsPage';
 import ReviewSection from 'Components/mobile/reviewSection';
 import ReviewUtils from 'Utils/reviewUtils';
 import PageLoader from 'Components/core/common/pageLoader';
 import ProductUtils from 'Utils/productUtils';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import HelmetUtilities from 'Utils/helmetUtils';
 
 class ReviewsPageElements extends ReviewsPageBase {
 	constructor(props, context) {
@@ -33,7 +30,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 	componentName = 'reviews-page';
 
 	render() {
-		const { product, reviews, params } = this.props;
+		const { product, reviews, params, helmetFunctions } = this.props;
 		if (!product || !reviews) {
 			return <PageLoader />;
 		}
@@ -54,6 +51,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 
 		return (
 			<div className='reviews-page-wrapper'>
+				<HelmetUtilities {...helmetFunctions} />
 				<div className='product-nav'>
 					<LSpan>
 						<h1>
@@ -61,8 +59,10 @@ class ReviewsPageElements extends ReviewsPageBase {
 							{name}
 						</h1>
 					</LSpan>
-					<Link className='product-link' to={productLink}>
-						<span>{strings.BROWSE_PRODUCT}</span>
+					<Link className='product-link' href={productLink}>
+						<a className='product-link'>
+							<span>{strings.BROWSE_PRODUCT}</span>
+						</a>
 					</Link>
 				</div>
 				<ReviewSection
@@ -78,9 +78,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 	}
 }
 
-const asMobileReviewsPage = asMobileServerPage(serverFunctions);
-const makeMobileReviewsPage = comp =>
-	asMobileReviewsPage(connectReviewsPage(comp));
+const makeMobileReviewsPage = comp => connectReviewsPage(comp);
 
 const ReviewsPage = makeMobileReviewsPage(ReviewsPageElements);
 

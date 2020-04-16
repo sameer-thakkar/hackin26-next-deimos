@@ -6,7 +6,7 @@ import CircularList from './circularList';
 import ArrowButtonList from './arrowButtonList';
 import DummyProductCard from './dummyProductCard';
 
-class ProductCardList extends React.PureComponent {
+class ProductCardList extends React.Component {
 	onNextClick = () => {
 		if (this.nextCallback) {
 			this.nextCallback();
@@ -19,7 +19,15 @@ class ProductCardList extends React.PureComponent {
 		}
 	};
 
-	getProductCardList() {
+	registerNextCallback = func => {
+		this.nextCallback = func;
+	};
+
+	registerPrevCallback = func => {
+		this.prevCallback = func;
+	};
+
+	render() {
 		const {
 			productIds,
 			renderImagesInServer,
@@ -27,7 +35,6 @@ class ProductCardList extends React.PureComponent {
 			elementsToShow,
 			className,
 			showCityName,
-			lang
 		} = this.props;
 		const cardClassName = productIds.size
 			? 'product-card-v2'
@@ -42,7 +49,6 @@ class ProductCardList extends React.PureComponent {
 				const renderImage = renderImagesInServer && index < 4;
 				return (
 					<ProductCard
-						lang={lang}
 						{...props}
 						key={productId}
 						renderImageInServer={renderImage}
@@ -79,18 +85,6 @@ class ProductCardList extends React.PureComponent {
 				</ArrowButtonList>
 			</div>
 		);
-	}
-
-	registerNextCallback = func => {
-		this.nextCallback = func;
-	};
-
-	registerPrevCallback = func => {
-		this.prevCallback = func;
-	};
-
-	render() {
-		return this.getProductCardList();
 	}
 }
 

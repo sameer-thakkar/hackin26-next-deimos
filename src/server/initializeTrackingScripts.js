@@ -1,22 +1,33 @@
+/* eslint-disable */
 import React from 'react';
 
-const initializeGTM = key =>
-    <script dangerouslySetInnerHTML={{
-        __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+const initializeGTM = key => (
+	<script
+		dangerouslySetInnerHTML={{
+			__html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','${key}');`
-    }}/>;
+    })(window,document,'script','dataLayer','${key}');`,
+		}}
+	/>
+);
 
-const initializeNoScriptGTM = key =>
-<noscript>
-    <iframe src={`https://www.googletagmanager.com/ns.html?id=${key}`} height="0" width="0" style="display:none;visibility:hidden"></iframe>
-</noscript>
-;
-
-const initializeAmplitude = key =>
-<script type="text/javascript"  dangerouslySetInnerHTML={{__html: ` (function(e,t){var n=e.amplitude||{_q:[],_iq:{}};var r=t.createElement("script")
+const initializeNoScriptGTM = key => (
+	<noscript>
+		<iframe
+			src={`https://www.googletagmanager.com/ns.html?id=${key}`}
+			height='0'
+			width='0'
+			style='display:none;visibility:hidden'
+		/>
+	</noscript>
+);
+const initializeAmplitude = key => (
+	<script
+		type='text/javascript'
+		dangerouslySetInnerHTML={{
+			__html: ` (function(e,t){var n=e.amplitude||{_q:[],_iq:{}};var r=t.createElement("script")
     ;r.type="text/javascript"
     ;r.integrity="sha384-a+mq7tiLwde/00Oc7avFHLn/ttGfdAq1rtZc7u97SEzIiyYoT2IsOKWCkAThwdEu"
     ;r.crossOrigin="anonymous";r.async=true
@@ -39,6 +50,9 @@ const initializeAmplitude = key =>
     e=(!e||e.length===0?"$default_instance":e).toLowerCase()
     ;if(!n._iq.hasOwnProperty(e)){n._iq[e]={_q:[]};v(n._iq[e])}return n._iq[e]}
     ;e.amplitude=n})(window,document);
-    amplitude.getInstance().init('${key}');`}} />;
+    amplitude.getInstance().init('${key}');`,
+		}}
+	/>
+);
 
 export { initializeGTM, initializeNoScriptGTM, initializeAmplitude };

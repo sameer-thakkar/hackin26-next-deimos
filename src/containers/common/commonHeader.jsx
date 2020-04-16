@@ -1,18 +1,29 @@
 import React from 'react';
-import {withRouter} from 'next/router';
+import { withRouter } from 'next/router';
 import DesktopHeader from 'Containers/common/header';
-import MobileHeader from 'Containers/mobile/header';
+import StickyHeaderFooter from 'Containers/mobile/stickyHeaderFooter';
 import PlatformUtils from 'Utils/platformUtils';
-import UrlUtils from 'Utils/urlUtils';
+import { getSourceFromUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
 
-const shouldShowHeader = (location) => {
-    return !UrlUtils.doesLocationIncludeString('help', location);
-};
+const shouldShowStickyHeaderFooter = location =>
+	getSourceFromUrl(location) !== 'ios_app' &&
+	getSourceFromUrl(location) !== 'android_app';
 
-const CommonHeader  = ({router:location})  => {
-    const desktopHeader = shouldShowHeader(location) ? <DesktopHeader key='desktop-header'  /> : null;
-    const mobileHeader = <MobileHeader key='mobile-header' />;
-    return PlatformUtils.isDesktop() ? desktopHeader : mobileHeader;
+const CommonHeader = props => {
+	const {
+		router: { query, pathname, asPath },
+	} = props;
+	const location = getLocationObjectFromRouter(query, pathname, asPath);
+	const desktopHeader = (
+		<DesktopHeader key='desktop-header' location={location} />
+	);
+	const mobileHeader = (
+		<StickyHeaderFooter
+			key='mobile-header'
+			show={shouldShowStickyHeaderFooter(location)}
+		/>
+	);
+	return PlatformUtils.isDesktop() ? desktopHeader : mobileHeader;
 };
 
 export default withRouter(CommonHeader);

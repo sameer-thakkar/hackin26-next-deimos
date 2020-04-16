@@ -10,8 +10,9 @@ import BookingUtils from './bookingUtils';
 import DateUtils from './dateUtils';
 import { getBreakup, getDiscount, getPricePayable } from './breakupUtils';
 import ArrayUtils from './arrayUtils';
-import { getFullStoryUrl } from './fullStoryUtils';
+import { getSmartLookUrl } from './smartLookUtils';
 import StringUtils from './stringUtils';
+import { strings } from 'Constants/strings';
 
 class SeatmapUtils {
 	static getAMPeopleProfile({ groupSize, seatMapInfo }) {
@@ -57,6 +58,7 @@ class SeatmapUtils {
 		comment,
 	}) {
 		const {
+			id,
 			selectedDate,
 			selectedTime,
 			selectedTourId,
@@ -101,10 +103,11 @@ class SeatmapUtils {
 		]);
 
 		return new AMBookingDetails({
-			comment: `fs=${getFullStoryUrl() || ''} ${comment}`,
+			comment: `sl=${getSmartLookUrl() || ''} ${comment}`,
 			inventoryDate: selectedDate,
 			inventoryTime: selectedTime,
 			calipsoPriceProfileHid,
+			tourGroupId: id,
 			tourId: selectedTourId,
 			tourHid,
 			peopleProfile,
@@ -136,6 +139,7 @@ class SeatmapUtils {
 			pricing,
 			booking,
 			comment,
+			applyingPromo: true,
 		});
 		return new AMBooking({
 			bookingDetails: amBookingDetails,
@@ -185,6 +189,7 @@ class SeatmapUtils {
 						seatInfos.size > 1 ? 'seats' : 'seat'
 					}`,
 					price: map.get('price'),
+					originalPrice: map.get('price'),
 				});
 			});
 		return pricesWithSelections.toArray();
@@ -323,6 +328,65 @@ class SeatmapUtils {
 			groupedSelectedSeats = groupedSelectedSeats.set(seat, 1);
 		});
 		return groupedSelectedSeats.toJS();
+	};
+
+	static getSeatSelectionInfo = seatsSelected => {
+		return seatsSelected.length > 0
+			? strings.formatString(
+					strings.VPSM_SEATS_SELECTED[
+						seatsSelected.length > 1 ? 'PLURAL' : 'SINGLE'
+					],
+					seatsSelected.length,
+			  )
+			: strings.VPSM_YOUR_SEATS;
+	};
+
+	static getSeatSelectionValidationData = validationData => {
+		const { invalidBookableList } = validationData;
+		const invalidSeatReasonMap = {};
+		invalidBookableList.forEach(invalidSeatData => {
+			const bookableIds = invalidSeatData.invalidBookableIds;
+			const unvalidityReason = invalidSeatData.bookableInvalidityReason;
+			const priority = invalidSeatData.priority;
+			bookableIds.forEach(seat => {
+				if (
+					!invalidSeatReasonMap[seat] ||
+					invalidSeatReasonMap[seat].priority > priority
+				) {
+					invalidSeatReasonMap[seat] = {
+						unvalidityReason,
+						priority,
+					};
+				}
+			});
+		});
+		return {
+			seatsSelectionValidationInfo: invalidSeatReasonMap,
+			isSelectedSeatsValid: invalidBookableList.length === 0,
+		};
+	};
+
+	static getOrderedSeatSelection = (seats, validationData) => {
+		if (!validationData || (validationData && validationData.size === 0))
+			return seats;
+		const invalidSeats = Object.keys(validationData.toJS());
+		seats.sort((x, y) => {
+			if (invalidSeats.includes(x.id) && invalidSeats.includes(y.id)) {
+				return 0;
+			} else if (
+				invalidSeats.includes(x.id) &&
+				!invalidSeats.includes(y.id)
+			) {
+				return -1;
+			} else if (
+				!invalidSeats.includes(x.id) &&
+				invalidSeats.includes(y.id)
+			) {
+				return 1;
+			}
+			return 0;
+		});
+		return seats;
 	};
 }
 

@@ -1,14 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { Link, withRouter } from 'react-router';
+import Link from 'next/link';
+import { withRouter } from 'next/router';
 import { fetchSuperCategoriesAll } from 'Thunks/category';
 import { fetchCities } from 'Thunks/city';
 import { fetchProductList } from 'Thunks/productList';
 import StateUtils from 'Utils/stateUtils';
 import CategoryUtils from 'Utils/categoryUtils';
 import CityUtils from 'Utils/cityUtils';
-import { PAGE_TYPES } from 'Constants/constants';
+import { PAGE_TYPES, SORT_TYPE } from 'Constants/constants';
 
 class AltFooterElements extends React.PureComponent {
 	static propTypes = {
@@ -72,12 +73,14 @@ class AltFooterElements extends React.PureComponent {
 									<div key={i} className='city-grid-elements'>
 										<div className='display-name-wrapper'>
 											<Link
-												to={cityUrl}
+												href={cityUrl}
 												className='display-name'
 												target='_blank'
 												rel='noopener noreferrer'
 											>
-												{displayName}
+												<a className='display-name'>
+													{displayName}
+												</a>
 											</Link>
 										</div>
 										{categories &&
@@ -101,13 +104,17 @@ class AltFooterElements extends React.PureComponent {
 															<Link
 																key={j}
 																className='category-name'
-																to={categoryUrl}
+																href={
+																	categoryUrl
+																}
 																target='_blank'
 																rel='nofollow noopener noreferrer'
 															>
-																{
-																	categoryDisplayName
-																}
+																<a className='category-name'>
+																	{
+																		categoryDisplayName
+																	}
+																</a>
 															</Link>
 														</div>
 													);
@@ -127,7 +134,7 @@ class AltFooterElements extends React.PureComponent {
 		const cityCode = this.props.currentCityCode;
 		const productIdList = productListStore.getIn([
 			cityCode,
-			'sort-type=POPULARITY',
+			`sort-type=${SORT_TYPE.POPULARITY}`,
 			'productIdList',
 		]);
 		const { displayName } = cityStore.getIn(['cityByCode', cityCode]) || {};
@@ -153,11 +160,13 @@ class AltFooterElements extends React.PureComponent {
 									<Link
 										key={i}
 										className='product-grid-elements'
-										to={tourGroupUrl}
+										href={tourGroupUrl}
 										target='_blank'
 										rel='noopener noreferrer'
 									>
-										{name}
+										<a className='product-grid-elements'>
+											{name}
+										</a>
 									</Link>
 								);
 							})}
@@ -190,7 +199,10 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	preMountDispatch() {
 		dispatch(fetchCities());
 	},
-	onRequestCityProductList(cityCode, params = 'sort-type=POPULARITY') {
+	onRequestCityProductList(
+		cityCode,
+		params = `sort-type=${SORT_TYPE.POPULARITY}`,
+	) {
 		dispatch(
 			fetchProductList({ cityCode, params, lang: ownProps.params.lang }),
 		);
@@ -201,10 +213,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 });
 
 const AltFooter = withRouter(
-	connect(
-		mapStateToProps,
-		mapDispatchToProps,
-	)(AltFooterElements),
+	connect(mapStateToProps, mapDispatchToProps)(AltFooterElements),
 );
 
 export default AltFooter;

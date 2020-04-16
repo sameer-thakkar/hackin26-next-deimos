@@ -11,7 +11,7 @@ import { changeLanguage } from 'Actions/language';
 import { changeUserProfileType } from 'Actions/user';
 import { isWhitelabel } from 'Utils/hostUtils';
 import ServerUtils from './serverUtils';
-import UrlUtils from 'Utils/urlUtils';
+import { getBaseUrl } from 'Utils/urlUtils';
 import { setServerStatus } from 'Actions/serverStatus';
 import { COOKIE, DEVICE_TYPE } from 'Constants/constants';
 import { ProfileType } from 'Models/user';
@@ -20,6 +20,13 @@ import deviceTypeFromReq from './deviceTypeFromRequest';
 import Template from './template';
 import getDesktopErrorComp from './desktop/getDesktopErrorComp';
 import getMobileErrorComp from './mobile/getMobileErrorComp';
+
+import { getDomainConfig } from 'Thunks/domain';
+
+const hydrateDomainConfig = (req, store) => {
+	const domainConfig = getDomainConfig(req.hostname);
+	return store.dispatch(domainConfig);
+};
 
 const getPageComp = (renderProps, statusCode = 200, deviceType) => {
 	const getErrorComp =
@@ -136,7 +143,7 @@ const renderCriticalPage = (req, res) => {
 								cookies: pageInfo.cookies,
 							}),
 					  )
-					: Promise.resolve(), // eslint-disable-line max-len
+					: Promise.resolve(),
 				req.cookies[COOKIE.CURRENT_CITY_CODE]
 					? store.dispatch(
 							changeCity({
@@ -146,7 +153,7 @@ const renderCriticalPage = (req, res) => {
 								cookies: pageInfo.cookies,
 							}),
 					  )
-					: Promise.resolve(), // eslint-disable-line max-len
+					: Promise.resolve(),
 				store.dispatch(
 					changeUserProfileType({
 						userProfileType:
@@ -158,7 +165,7 @@ const renderCriticalPage = (req, res) => {
 				store.dispatch(
 					setUserAgent({
 						userAgent: req.headers['user-agent'],
-						host: req.headers.host || UrlUtils.getBaseUrl(),
+						host: req.headers.host || getBaseUrl(),
 					}),
 				),
 			]),
@@ -205,10 +212,12 @@ const renderPage = (req, res) => {
 	const { host } = deviceStore;
 	const currentUrl = ServerUtils.getCurrentUrl(req);
 	store.dispatch(setServerStatus(req.url, statusCode));
+	const hydrateConfigPromise = hydrateDomainConfig(req, store);
 	return Promise.all(
 		renderProps.components
 			.filter(comp => comp && comp.preRender)
 			.map(comp => comp.preRender(pageInfo)),
+		hydrateConfigPromise,
 	)
 		.then(() => {
 			/* eslint-disable no-param-reassign */
@@ -275,10 +284,12 @@ const renderErrorPage = (req, res) => {
 	const currentUrl = ServerUtils.getCurrentUrl(req);
 	const pageComp = getPageComp(renderProps, statusCode, deviceType);
 	store.dispatch(setServerStatus(req.url, statusCode, err.stack));
+	const hydrateConfigPromise = hydrateDomainConfig(req, store);
 	return Promise.all(
 		renderProps.components
 			.filter(comp => comp && comp.preRender)
 			.map(comp => comp.preRender(pageInfo)),
+		hydrateConfigPromise,
 	)
 		.then(() => {
 			/* eslint-disable no-param-reassign */

@@ -1,7 +1,5 @@
-/* Node modules */
 import React from 'react';
 import PropTypes from 'prop-types';
-/* Components */
 import LeftRightContent from './leftRightContent';
 import FromPrice from 'Containers/mobile/fromPrice';
 import DangerousHTML from 'Components/core/common/dangerousHTML';
@@ -10,15 +8,14 @@ import DurationText from './durationText';
 import OpenCloseTime from './openCloseTime';
 import VariantDetails from './variantDetails';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-/* Utils */
 import {
 	getInventoryType,
 	getSchedule,
 	isSingleTimeMultiVariantProduct,
 } from 'Utils/bookingFlowUtils';
-/* Constants */
 import { INVENTORY_STRUCTURE, INVENTORY_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+import Analytics from 'Utils/analytics';
 
 class VariantItem extends React.PureComponent {
 	static propTypes = {
@@ -35,11 +32,6 @@ class VariantItem extends React.PureComponent {
 		getNextAvailableDate: PropTypes.func,
 		onClickNextAvailableDate: PropTypes.func,
 	};
-
-	constructor(props) {
-		super(props);
-		this.bookingPageSvg = require('Static/svg/mobile/booking-page.svg');
-	}
 
 	onClick = () => {
 		const { variantId, isAvailable, onVariantItemClick } = this.props;
@@ -166,6 +158,10 @@ class VariantItem extends React.PureComponent {
 			nextAvailableJsDate,
 			onClickNextAvailableDate,
 		} = this.props;
+		Analytics.trackEvent({
+			eventName: 'Next Availability Clicked',
+			tourGroupId: id,
+		});
 		if (selectedDate !== nextAvailableJsDate) {
 			onClickNextAvailableDate(true);
 			getNextAvailableDate({ id, date: nextAvailableJsDate });

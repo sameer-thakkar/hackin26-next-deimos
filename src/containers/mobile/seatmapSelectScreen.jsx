@@ -1,15 +1,11 @@
-/* Node modules */
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-/* Utilities */
 import StateUtils from 'Utils/stateUtils';
 import Analytics from 'Utils/analytics';
 import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
-/* Actions */
 import { setBookingTime, setBookingTourId } from 'Actions/booking';
 import { fetchPricing } from 'Thunks/pricing';
-/* Components */
 import LeftRightContent from 'Components/mobile/leftRightContent';
 import BookingFlowTitle from 'Components/common/bookingFlowTitle';
 import SingleDateBlock from '../common/singleDate';
@@ -18,12 +14,9 @@ import TimeList from './timeList';
 import PageLoader from 'Components/core/common/pageLoader';
 import loaderUntilDeferred from 'Components/core/common/loaderUntilDeferred';
 import asMobileServerPage from 'Server/mobile/asMobileServerPage';
-
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-/* Container */
 import DateList from './horizontalDateList';
 import SeatmapBottomBar from './seatmapBottomBar';
-/* Const */
 import { strings } from 'Constants/strings';
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 
@@ -301,13 +294,12 @@ const serverPage = asMobileServerPage({
 });
 
 const seatmapSelectScreenPage = serverPage(
-	connect(
-		mapStateToProps,
-		mapDispatchToProps,
-	)(seatmapSelectScreen),
+	connect(mapStateToProps, mapDispatchToProps)(seatmapSelectScreen),
 );
+
 const DeferredPageComp = loaderUntilDeferred(
 	seatmapSelectScreenPage,
 	PageLoader,
 );
+
 export default DeferredPageComp;

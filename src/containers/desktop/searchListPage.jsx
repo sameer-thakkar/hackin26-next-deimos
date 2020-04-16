@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import asDesktopServerPage from 'Server/desktop/asDesktopServerPage';
 import EmbedSVG from 'Components/core/common/embedSVG';
 import SearchCardGrid from 'Components/desktop/searchCardGrid';
 import SearchCategoryCardList from 'Components/desktop/searchCategoryCardList';
@@ -11,19 +10,17 @@ import PageLoader from 'Components/core/common/pageLoader';
 import { strings } from 'Constants/strings';
 import CityUtils from 'Utils/cityUtils';
 import {
-	fetchData,
 	filterSearchResults,
 	getTotalUnavailableResults,
 	hasAvailableSearchResults,
 	hasSearchResults,
 	haveSearchResultsLoaded,
-	isNoIndex,
 	mapDispatchToProps,
 	mapStateToProps,
 	sendAnalyticsSearchEvents,
 	sendSearchPageViewEvent,
-	trackSearch,
 } from 'Utils/searchListPage';
+import HelmetUtilities from 'Utils/helmetUtils';
 
 class SearchListPageElements extends React.PureComponent {
 	static propTypes = {
@@ -65,10 +62,12 @@ class SearchListPageElements extends React.PureComponent {
 			worldWideSearchResults,
 			isFetchingCityBasedResults,
 			isFetchingWorldWideResults,
+			cityCode,
 		} = this.props;
 		if (
 			prevProps.isFetchingCityBasedResults &&
-			!isFetchingCityBasedResults
+			!isFetchingCityBasedResults &&
+			!hasSearchResults(worldWideSearchResults)
 		) {
 			onAddWorldWideProduct({ query });
 		}
@@ -78,9 +77,9 @@ class SearchListPageElements extends React.PureComponent {
 				worldWideSearchResults,
 				isFetchingCityBasedResults,
 				isFetchingWorldWideResults,
+				cityCode,
 			})
 		) {
-			trackSearch(query, cityBasedSearchResults);
 			sendAnalyticsSearchEvents(
 				query,
 				cityBasedSearchResults,
@@ -207,6 +206,8 @@ class SearchListPageElements extends React.PureComponent {
 			worldWideSearchResults,
 			isFetchingCityBasedResults,
 			isFetchingWorldWideResults,
+			cityCode,
+			helmetFunctions,
 		} = this.props;
 		if (
 			!haveSearchResultsLoaded({
@@ -214,13 +215,15 @@ class SearchListPageElements extends React.PureComponent {
 				worldWideSearchResults,
 				isFetchingCityBasedResults,
 				isFetchingWorldWideResults,
+				cityCode,
 			})
 		) {
 			return <PageLoader />;
 		}
 		return (
 			<div className='search-page-wrapper'>
-				{hasSearchResults(cityBasedSearchResults)
+				<HelmetUtilities {...helmetFunctions} />
+				{hasSearchResults(cityBasedSearchResults) && cityCode
 					? this.getProductAndCollectionSection(
 							cityBasedSearchResults,
 							true,
@@ -239,18 +242,8 @@ class SearchListPageElements extends React.PureComponent {
 	}
 }
 
-const asSearchServerPage = asDesktopServerPage({
-	isNoIndex,
-	preRender: fetchData,
-});
+const connectSearchListPage = connect(mapStateToProps, mapDispatchToProps);
 
-const connectSearchListPage = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-);
-
-const SearchListPage = asSearchServerPage(
-	connectSearchListPage(SearchListPageElements),
-);
+const SearchListPage = connectSearchListPage(SearchListPageElements);
 
 export default SearchListPage;

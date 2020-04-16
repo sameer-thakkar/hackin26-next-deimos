@@ -48,29 +48,30 @@ class BrowseByCategories extends React.Component {
 		return (
 			<div className='left-navigation'>
 				{superCategories.map((d, i) => {
-					const category = d.toJS();
-					const { id, childrenIds, displayName } = category;
+					const { id, childrenIds, displayName } = d;
 					return (
-						<div className={`left-nav-anchor ${
-							superCategoryId === id ? 'active' : ''
-						}`} >
-							<Link
-								href={CategoryUtils.getCategoryUrl({
-									category: d,
-									paramLang,
-								})}
-								key={i}
+						<Link
+							href={`${
+								paramLang ? '/[lang]' : ''
+							}/category/[id]/[...slug]`}
+							as={CategoryUtils.getCategoryUrl({
+								category: d,
+								paramLang,
+							})}
+							key={i}
+						>
+							<a
 								className={`left-nav-anchor ${
 									superCategoryId === id ? 'active' : ''
 								}`}
 								onMouseEnter={() => this.setSuperCategoryId(id)}
 							>
-								<div>
-									<span>{displayName}</span>
-									{childrenIds.size > 0 ? this.downArrowSvg : null}
-								</div>
-							</Link>
-						</div>
+								<span>{displayName}</span>
+								{childrenIds.size > 0
+									? this.downArrowSvg
+									: null}
+							</a>
+						</Link>
 					);
 				})}
 			</div>

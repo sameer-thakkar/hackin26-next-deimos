@@ -5,8 +5,6 @@ import Image from '../core/common/image';
 class CategoryTopCard extends React.Component {
 	/**
 	 * Category top card in the product list page
-	 *
-	 * @author sg
 	 */
 
 	static propTypes = {

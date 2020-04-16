@@ -1,8 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Cookies, withCookies } from 'react-cookie';
 import { isWhitelabel } from 'Utils/hostUtils';
-import UrlUtils from 'Utils/urlUtils';
+import { getBaseHost } from 'Utils/urlUtils';
 import CitySelector from './citySelector';
 import Conditional from '../core/common/conditional';
 import SearchBox from './searchBox';
@@ -14,16 +13,16 @@ class CitySelectorSearchStrip extends React.PureComponent {
 		searchLocation: PropTypes.string.isRequired,
 		onCityChange: PropTypes.func,
 		shallNotTransit: PropTypes.bool,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
 		host: PropTypes.string.isRequired,
 	};
 
 	static defaultProps = {
-		host: UrlUtils.getBaseHost(),
+		host: getBaseHost(),
 	};
 
 	onCitySelected = nextCityCode => {
-		const { cookies, onCityChange } = this.props;
+		const { onCityChange } = this.props;
+		const cookies = this.context;
 		if (onCityChange) {
 			onCityChange({ cityCode: nextCityCode, cookies });
 		}
@@ -40,7 +39,14 @@ class CitySelectorSearchStrip extends React.PureComponent {
 	};
 
 	render() {
-		const { host, searchLocation, shallNotTransit, query,location, lang } = this.props;
+		const {
+			host,
+			searchLocation,
+			shallNotTransit,
+			lang,
+			location,
+			query,
+		} = this.props;
 		return (
 			<div className='city-selector-search-strip'>
 				<Conditional if={!isWhitelabel({ host })}>
@@ -65,4 +71,4 @@ class CitySelectorSearchStrip extends React.PureComponent {
 	}
 }
 
-export default withCookies(CitySelectorSearchStrip);
+export default CitySelectorSearchStrip;

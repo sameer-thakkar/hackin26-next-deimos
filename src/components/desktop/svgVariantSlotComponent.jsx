@@ -98,9 +98,9 @@ export default class SvgVariantSlotComponent extends React.Component {
 									symbolID='bolt-icon'
 								/>
 								{remaining === 1
-									? strings.VPVI_SEAT_LEFT
+									? strings.VPVI_TICKET_LEFT
 									: strings.formatString(
-											strings.VPVI_SEATS_LEFT,
+											strings.VPVI_TICKETS_LEFT,
 											remaining,
 									  )}
 							</LSpan>

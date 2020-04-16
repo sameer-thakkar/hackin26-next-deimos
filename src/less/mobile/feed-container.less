@@ -3,7 +3,6 @@
 .feed-container {
 	background: @white;
 	position: relative;
-	padding-bottom: 1px;
 	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 
 	.feed-elements-heading {
@@ -23,13 +22,19 @@
 				height: 1px;
 			}
 		}
+
 		.heading-desc {
 			font-size: 1.6em;
 			margin: 0;
 			font-weight: 300;
 			line-height: 1em;
 		}
+
+		&.no-top-margin {
+			margin-top: 0;
+		}
 	}
+
 	.view-all-button {
 		display: block;
 		margin: 1.5em 1.7em;
@@ -41,32 +46,39 @@
 		padding: 1em 0;
 		text-decoration: none;
 	}
+
 	.external-links-wrapper {
 		font-size: 1.6em;
 		padding: 0 1.25em;
+
 		.external-link-wrapper {
 			&:active {
 				color: @charcoal;
 			}
+
 			.external-link {
 				height: 4.75em;
 				border-top: 1px dashed @gray-ba;
 				padding: 0 0.625em;
+
 				.external-link-svg {
 					height: 4.75em;
 					float: left;
 					margin-right: 0.8em;
+
 					svg {
 						width: 1.125em;
 						height: 4.75em;
 						fill: @charcoal;
 					}
 				}
+
 				.external-link-title {
 					line-height: 4.75em;
 					float: left;
 					font-size: 1em;
 				}
+
 				.external-link-arrow {
 					float: right;
 					width: 0.8em;
@@ -75,10 +87,20 @@
 					fill: @charcoal;
 				}
 			}
+
 			&:first-child {
 				.external-link {
 					border: 0;
 				}
+			}
+		}
+	}
+
+	&.no-top-padding {
+		.product-list-wrapper {
+			.show-more {
+				top: 0.45rem;
+				right: 2rem;
 			}
 		}
 	}

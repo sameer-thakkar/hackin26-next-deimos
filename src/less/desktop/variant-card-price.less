@@ -4,36 +4,45 @@
 	> span {
 		display: block;
 	}
+
 	display: flex;
-	align-items: center;
+	flex-direction: column;
 	position: relative;
 	padding-top: 1.5em;
-	.final-price {
-		font-family: @font-family-bold;
-		font-size: 1.8em;
-		font-weight: 500;
-		text-align: right;
-		color: @charcoal;
-		margin-right: 0.4em;
+
+	.variant-card-price-details {
+		display: flex;
+		align-items: center;
+
+		.final-price {
+			font-family: @font-family-bold;
+			font-size: 1.8em;
+			font-weight: bold;
+			text-align: right;
+			color: @charcoal;
+		}
+
+		.original-price {
+			text-decoration: line-through;
+			opacity: 0.5;
+			font-family: @font-family-bold;
+			font-size: 1.5em;
+			color: @charcoal;
+			margin-left: 1em;
+		}
 	}
-	.original-price {
-		text-decoration: line-through;
-		opacity: 0.5;
-		font-family: @font-family-bold;
-		font-size: 1.3em;
-		color: @charcoal;
-		margin-right: 0.5em;
-		position: absolute;
-		top: 0;
-	}
+
 	.discount {
 		border: 1px solid @blue;
-		padding: 0.4em 0.6em;
+		padding: 0.3em 1em;
+		width: -moz-fit-content;
+		width: fit-content;
+		margin-top: 1em;
+
 		span {
 			text-transform: capitalize;
 			font-family: @font-family;
-			font-size: 1.2em;
-			font-weight: 900;
+			font-size: 1.4em;
 			text-align: center;
 			color: @blue;
 		}

@@ -14,7 +14,7 @@ import {
 } from 'Thunks/wishlist';
 import { addPendingWishlistProduct, hideWishlistModal } from 'Actions/wishlist';
 import StateUtils from 'Utils/stateUtils';
-import { notify } from 'Utils/notify';
+import { notify } from 'Components/core/common/notify';
 import ImageUtils from 'Utils/imageUtils';
 import { strings } from 'Constants/strings';
 import LoginWrapper from '../common/loginWrapper';
@@ -26,6 +26,13 @@ class WishlistModalElements extends React.PureComponent {
 
 	componentDidUpdate() {
 		this.onHandlePendingProduct();
+	}
+
+	componentDidCatch(_error) {
+		// Display fallback UI
+		this.setState({
+			hasError: true,
+		});
 	}
 
 	onHandleSubmit = e => {
@@ -78,13 +85,6 @@ class WishlistModalElements extends React.PureComponent {
 	};
 
 	componentName = 'wishlist-popup';
-
-	componentDidCatch(_error) {
-		// Display fallback UI
-		this.setState({
-			hasError: true,
-		});
-	}
 
 	heartSvg = require('Static/svg/heart-icon.svg');
 

@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import InputFieldAnimated from './inputFieldAnimated';
 
-class InputFieldValidated extends React.PureComponent {
+class InputFieldValidated extends React.Component {
 	static propTypes = {
 		className: PropTypes.string.isRequired,
 		type: PropTypes.string,
@@ -22,12 +22,41 @@ class InputFieldValidated extends React.PureComponent {
 		prefix: PropTypes.string,
 	};
 
-	constructor(props, context) {
-		super(props, context);
-		this.state = { isEdited: false, isFocused: false };
-	}
+	state = {
+		isEdited: false,
+		isFocused: false,
+	};
 
-	getInputField = data => {
+	handleChange = value => {
+		const { onChange } = this.props;
+		if (onChange) {
+			onChange(value);
+		}
+	};
+
+	handleBlur = value => {
+		const { onBlur } = this.props;
+		if (value) {
+			this.setState({ isEdited: true, isFocused: false });
+		}
+		if (onBlur) {
+			onBlur(value);
+		}
+	};
+
+	handleFocus = () => {
+		this.setState({ isFocused: true });
+	};
+
+	isValid = () => {
+		const { validationFunc, value } = this.props;
+		if (validationFunc) {
+			return validationFunc(value);
+		}
+		return true;
+	};
+
+	render() {
 		const {
 			className,
 			label,
@@ -39,13 +68,19 @@ class InputFieldValidated extends React.PureComponent {
 			autoComplete,
 			placeholder,
 			prefix,
+			errorText,
+			forceValidate,
 		} = this.props;
-		const {
-			hasToShake,
-			shouldValidate,
-			correctnessHTML,
-			correctnessClass,
-		} = data;
+		const { isEdited, isFocused } = this.state;
+		const hasToShake = isEdited && !this.isValid() && !isFocused;
+		const shouldValidate = isEdited || forceValidate;
+		let errorMessage = '';
+		let inputStateClass = '';
+		if (shouldValidate) {
+			const isValid = this.isValid();
+			errorMessage = isValid ? '' : errorText;
+			inputStateClass = isValid ? 'correct' : 'wrong';
+		}
 		return (
 			<div
 				className={`input-field-validated-wrapper ${
@@ -67,66 +102,13 @@ class InputFieldValidated extends React.PureComponent {
 					placeholder={placeholder}
 					prefix={prefix}
 				/>
-				{correctnessHTML ? (
-					<span
-						className={`correctness-feedback ${correctnessClass}`}
-					>
-						{correctnessHTML}
+				{errorMessage ? (
+					<span className={`error-feedback ${inputStateClass}`}>
+						{errorMessage}
 					</span>
 				) : null}
 			</div>
 		);
-	};
-
-	getField = () => {
-		const hasToShake =
-			this.state.isEdited && !this.isValid() && !this.state.isFocused;
-		const shouldValidate = this.state.isEdited || this.props.forceValidate;
-		let correctnessHTML = '';
-		let correctnessClass = '';
-		if (shouldValidate) {
-			const isValid = this.isValid();
-			correctnessHTML = isValid ? '' : this.props.errorText;
-			correctnessClass = isValid ? 'correct' : 'wrong';
-		}
-		const data = {
-			hasToShake,
-			shouldValidate,
-			correctnessHTML,
-			correctnessClass,
-		};
-		return this.getInputField(data);
-	};
-
-	handleChange = value => {
-		if (this.props.onChange) {
-			this.props.onChange(value);
-		}
-	};
-
-	handleBlur = value => {
-		if (value) {
-			this.setState({ isEdited: true, isFocused: false });
-		}
-		if (this.props.onBlur) {
-			this.props.onBlur(value);
-		}
-	};
-
-	handleFocus = () => {
-		this.setState({ isFocused: true });
-	};
-
-	isValid = () => {
-		const { validationFunc, value } = this.props;
-		if (validationFunc) {
-			return validationFunc(value);
-		}
-		return true;
-	};
-
-	render() {
-		return this.getField();
 	}
 }
 

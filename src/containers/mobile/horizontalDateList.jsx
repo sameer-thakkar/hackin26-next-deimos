@@ -17,12 +17,22 @@ import { strings } from 'Constants/strings';
 import { BOOKING_FLOW_TYPE, VARIANT_FLOW_TYPE } from 'Constants/constants';
 /* Utils */
 import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
-import UrlUtils from 'Utils/urlUtils';
+import { getDateFromUrl } from 'Utils/urlUtils';
 
 const SHOW_MAX_DATES = 14;
 const MIN_DATES_FOR_CALENDAR_POPUP = 2;
 
 class HorizontalDateList extends React.PureComponent {
+	static getDateStrFromMomentDate(date) {
+		return date.format('YYYY-MM-DD');
+	}
+
+	static shouldShowMonth(prevDate, currDate) {
+		if (!prevDate) return true; // First element always show month
+		if (moment(prevDate).month() !== moment(currDate).month()) return true; // Month changed, assuming sorted.
+		return false;
+	}
+
 	static propTypes = {
 		id: PropTypes.string.isRequired,
 		pricing: PropTypes.object.isRequired,
@@ -37,16 +47,6 @@ class HorizontalDateList extends React.PureComponent {
 		location: PropTypes.object.isRequired,
 		cookies: PropTypes.instanceOf(Cookies).isRequired,
 	};
-
-	static getDateStrFromMomentDate(date) {
-		return date.format('YYYY-MM-DD');
-	}
-
-	static shouldShowMonth(prevDate, currDate) {
-		if (!prevDate) return true; // First element always show month
-		if (moment(prevDate).month() !== moment(currDate).month()) return true; // Month changed, assuming sorted.
-		return false;
-	}
 
 	constructor(props) {
 		super(props);
@@ -73,7 +73,7 @@ class HorizontalDateList extends React.PureComponent {
 			const nextDatesToCheck = this.getDesiredDatesArray(
 				MIN_DATES_FOR_CALENDAR_POPUP,
 			);
-			const dateFromUrl = UrlUtils.getDateFromUrl(location);
+			const dateFromUrl = getDateFromUrl(location);
 			// open full calendar if auto-selecting future date
 			if (!this.showCalendarPopUp(nextDatesToCheck) && !dateFromUrl) {
 				onClickMoreDates();
@@ -284,7 +284,7 @@ class HorizontalDateList extends React.PureComponent {
 			location,
 		} = this.props;
 		const { sortedInventoryDates, inventoryMap } = pricing;
-		const dateFromUrl = UrlUtils.getDateFromUrl(location);
+		const dateFromUrl = getDateFromUrl(location);
 		const firstAvailDate = sortedInventoryDates.find(
 			date =>
 				inventoryMap
@@ -377,10 +377,7 @@ const mapDispatchToProps = dispatch => ({
 });
 
 const DateList = withRouter(
-	connect(
-		mapStateToProps,
-		mapDispatchToProps,
-	)(HorizontalDateList),
+	connect(mapStateToProps, mapDispatchToProps)(HorizontalDateList),
 );
 
 export default withCookies(DateList);

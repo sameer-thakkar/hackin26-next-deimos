@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import CategoryUtils from 'Utils/categoryUtils';
 import HeaderCategoryLeaf from './headerCategoryLeaf';
 import EmbedSvg from '../core/common/embedSVG';
@@ -12,6 +12,7 @@ class HeaderCategoryNode extends React.PureComponent {
 		leafCategories: PropTypes.object,
 		moreCount: PropTypes.number,
 		hideLeaves: PropTypes.bool,
+		paramLang: PropTypes.string,
 	};
 
 	static defaultProps = {
@@ -25,18 +26,19 @@ class HeaderCategoryNode extends React.PureComponent {
 	}
 
 	getSubCategories() {
-		const { leafCategories } = this.props;
+		const { leafCategories, paramLang } = this.props;
 		return leafCategories.map((d, i) => (
 			<HeaderCategoryLeaf
-				to={CategoryUtils.getCategoryUrl({ category: d })}
+				to={CategoryUtils.getCategoryUrl({ category: d, paramLang })}
 				key={i}
+				href={`${paramLang ? '/[lang]' : ''}/category/[id]/[...slug]`}
 				rel='nofollow'
 				displayName={d.get('displayName')}
 			/>
 		));
 	}
 	render() {
-		const { nodeCategory, hideLeaves, moreCount } = this.props;
+		const { nodeCategory, hideLeaves, moreCount, paramLang } = this.props;
 		const { displayName, childrenIds } = nodeCategory;
 		const categoryLink = CategoryUtils.getCategoryUrl({
 			category: nodeCategory,
@@ -47,8 +49,15 @@ class HeaderCategoryNode extends React.PureComponent {
 			viewMore = <br />;
 		} else if (hasLeaves && !hideLeaves && moreCount > 0) {
 			viewMore = (
-				<Link to={categoryLink} className='view-more' rel='nofollow'>
-					+{moreCount} more
+				<Link
+					as={categoryLink}
+					href={`${
+						paramLang ? '/[lang]' : ''
+					}/category/[id]/[...slug]`}
+				>
+					<a className='view-more' rel='nofollow'>
+						+{moreCount} more
+					</a>
 				</Link>
 			);
 		}
@@ -56,18 +65,21 @@ class HeaderCategoryNode extends React.PureComponent {
 			<Conditional if={categoryLink}>
 				<div className='node'>
 					<Link
-						to={categoryLink}
-						className='node-link'
-						rel='nofollow'
+						href={`${
+							paramLang ? '/[lang]' : ''
+						}/category/[id]/[...slug]`}
+						as={categoryLink}
 					>
-						<span>{displayName}</span>
-						<Conditional if={hasLeaves}>
-							<EmbedSvg
-								path={this.tourListPageSVG}
-								symbolID='down-no-tail-arrow'
-								className='child-link-svg'
-							/>
-						</Conditional>
+						<a className='node-link' rel='nofollow'>
+							<span>{displayName}</span>
+							<Conditional if={hasLeaves}>
+								<EmbedSvg
+									path={this.tourListPageSVG}
+									symbolID='down-no-tail-arrow'
+									className='child-link-svg'
+								/>
+							</Conditional>
+						</a>
 					</Link>
 					<Conditional if={!hideLeaves}>
 						{this.getSubCategories()}

@@ -5,7 +5,6 @@ import Analytics from 'Utils/analytics';
 import EmbedSVG from 'Components/core/common/embedSVG';
 import { PAGE_TYPES, SEARCH_LOCATION } from 'Constants/constants';
 import SearchBox from 'Components/common/searchBox';
-import { fetchCities } from 'Thunks/city';
 import EnvUtils from 'Utils/envUtils';
 import StateUtils from 'Utils/stateUtils';
 
@@ -27,6 +26,7 @@ class ErrorElements extends React.PureComponent {
 	}
 
 	render() {
+		const { query, errorInfo } = this.props;
 		return (
 			<div id='error-page'>
 				<div id='main-fold-wrapper'>
@@ -51,12 +51,13 @@ class ErrorElements extends React.PureComponent {
 						currentPage={PAGE_TYPES.NOT_FOUND}
 						onFocusCallback={this.handleSearchFocus}
 						searchLocation={SEARCH_LOCATION.MID}
+						query={query}
 					/>
 				</div>
 				{EnvUtils.isProductionEnvironment() ? null : (
 					<div className='core-column-container'>
 						<h2>Error Info</h2>
-						<p>{this.props.errorInfo}</p>
+						<p>{errorInfo}</p>
 					</div>
 				)}
 			</div>
@@ -73,9 +74,5 @@ const mapStateToProps = state => ({
 });
 
 const Error = connect(mapStateToProps)(ErrorElements);
-
-const preRender = ({ store }) => store.dispatch(fetchCities());
-
-Error.preRender = preRender;
 
 export default Error;

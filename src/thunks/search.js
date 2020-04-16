@@ -3,11 +3,16 @@ import StateUtils from 'Utils/stateUtils';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
-import UrlUtils from 'Utils/urlUtils';
+import { getApiBaseUrl } from 'Utils/urlUtils';
 import ProductSearchResult from 'Models/productSearchResult';
 import CollectionSearchResult from 'Models/collectionSearchResult';
-import { notify } from 'Utils/notify';
+import { notify } from 'Components/core/common/notify';
 import { receiveSearchResults, requestSearchResults } from 'Actions/search';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import {
+	getApiCurrencyParameter,
+	getApiLanguageParameter,
+} from 'Utils/fetchUtils';
 
 export const fetchSearchResults = ({
 	query,
@@ -26,11 +31,11 @@ export const fetchSearchResults = ({
 	const limit = 24;
 	const type = productOnly ? 'products' : 'collections';
 	const currencyCode = StateUtils.getCurrentCurrency(getState());
-	const currencyParam = currencyCode ? `&currency=${currencyCode}` : '';
-	const langParam = lang ? `&language=${lang}` : '';
+	const currencyParam = getApiCurrencyParameter(currencyCode);
+	const langParam = getApiLanguageParameter(lang);
 	const url =
 		nextPageUrl ||
-		`${UrlUtils.getApiBaseUrl()}/api/v2/search/${type}?q=${query}${getCityNameQuery(
+		`${getApiBaseUrl()}/api/v2/search/${type}?q=${query}${getCityNameQuery(
 			cityCode,
 		)}&limit=${limit}${langParam}${currencyParam}`;
 	dispatch(incrementAPICount());
@@ -86,6 +91,7 @@ export const fetchSearchResults = ({
 			);
 		})
 		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			dispatch(decrementAPICount());
 			notify.showNetworkError(err);

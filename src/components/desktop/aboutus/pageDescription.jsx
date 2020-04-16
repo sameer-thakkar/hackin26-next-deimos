@@ -1,7 +1,5 @@
 import React from 'react';
 
-/* eslint-disable max-len */
-
 const AboutUsMain = (
 	<div className='page-description-wrapper'>
 		<h2 className='page-description-title'>
@@ -15,7 +13,5 @@ const AboutUsMain = (
 		</div>
 	</div>
 );
-
-/* eslint-enable max-len */
 
 export default AboutUsMain;

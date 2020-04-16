@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { browserHistory } from 'react-router';
+import Router from 'next/router';
 import moment from 'moment';
 import Gen from 'Utils/gen';
 import EmbedSVG from '../core/common/embedSVG';
@@ -13,8 +13,8 @@ import {
 	BANNER_TYPES,
 } from 'Constants/constants';
 import DangerousHTML from '../core/common/dangerousHTML';
-import noSSR from '../core/common/noSSR';
 import EnvUtils from 'Utils/envUtils';
+import { doesLocationIncludeString } from 'Utils/urlUtils';
 
 const BannerWrapper = styled.div`
 	background-color: #000;
@@ -29,7 +29,7 @@ const BannerWrapper = styled.div`
 `;
 
 const BannerContent = styled.div`
-	width: 130em;
+	width: 120em;
 	margin: auto;
 	display: flex;
 `;
@@ -110,8 +110,8 @@ class TimerBanner extends React.PureComponent {
 			isNegativeTime: true,
 			isModelOpen: true,
 		};
-		const { location, city } = this.props;
-		this.bannerInfo = Gen.getBannerInfo(location, city);
+		const { location, city, params } = this.props;
+		this.bannerInfo = Gen.getBannerInfo(location, city, params);
 		this.closeIconSVG = require('Static/svg/feed-page.svg');
 	}
 
@@ -318,7 +318,7 @@ class TimerBanner extends React.PureComponent {
 	};
 
 	handlePrimaryBannerClick = action => {
-		const { c: code, isBannerSticky = true } = this.bannerInfo;
+		const { c: code, isBannerSticky = false } = this.bannerInfo;
 		switch (action) {
 			case 'COPY': {
 				ClipboardUtils.copyTextToClipboard(code, 'Coupon code copied!');
@@ -331,7 +331,7 @@ class TimerBanner extends React.PureComponent {
 				break;
 			}
 			default:
-				browserHistory.push(action);
+				Router.push(action);
 		}
 	};
 
@@ -343,12 +343,20 @@ class TimerBanner extends React.PureComponent {
 				break;
 			}
 			default:
-				browserHistory.push(action);
+				Router.push(action);
 		}
 	};
 
+	shouldHideBanner = () => {
+		const { location } = this.props;
+		return (
+			doesLocationIncludeString('svg-variant', location) ||
+			doesLocationIncludeString('seatmap-variant', location)
+		);
+	};
+
 	render() {
-		if (EnvUtils.isServer()) {
+		if (EnvUtils.isServer() || this.shouldHideBanner()) {
 			return null;
 		}
 		const { onClose, isValid, platform } = this.bannerInfo;
@@ -372,7 +380,7 @@ class TimerBanner extends React.PureComponent {
 			actionSecondary,
 			type,
 			c: code,
-			isBannerSticky = true,
+			isBannerSticky = false,
 		} = this.bannerInfo;
 		const description =
 			desc ||
@@ -411,4 +419,4 @@ class TimerBanner extends React.PureComponent {
 	}
 }
 
-export default noSSR(TimerBanner);
+export default TimerBanner;

@@ -17,10 +17,10 @@ import {
 } from 'Constants/constants';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
-import UrlUtils from 'Utils/urlUtils';
+import { getApiBaseUrl } from 'Utils/urlUtils';
 import BookingUtils from 'Utils/bookingUtils';
 import Analytics from 'Utils/analytics';
-import { notify } from 'Utils/notify';
+import { notify } from 'Components/core/common/notify';
 import SeatmapUtils from 'Utils/seatmapUtils';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import { setThunkErrorByCategory } from 'Actions/thunkErrors';
@@ -31,11 +31,9 @@ import PaymentDetails from 'Models/AMBooking/paymentDetails';
 
 /**
  * Returns onBookingSuccess function. See usage
- * @param dispatch
  * @param bookingRequest
- * @return function that returns a promise that resolves with the input json
  */
-const createOnBookingSuccess = (dispatch, bookingRequest) => ({
+const createOnBookingSuccess = bookingRequest => dispatch => ({
 	json,
 	paymentInfo,
 }) => {
@@ -64,13 +62,61 @@ const createOnBookingSuccess = (dispatch, bookingRequest) => ({
 };
 
 /**
+ * Returns onBookingError function. See usage
+ * @param bookingRequest
+ * @param paymentToken
+ */
+const createOnBookingError = (
+	bookingRequest,
+	paymentToken,
+) => dispatch => err => {
+	if (err && paymentToken.failure) {
+		paymentToken.failure(err);
+	}
+	const error = new Error((err && err.message) || 'Unknown error');
+	const { id } = bookingRequest;
+	Object.assign(error, err);
+	if (error.code === 'CAL-0216') {
+		error.message =
+			'Your Card was declined. Please provide additional information.';
+		dispatch(setExtraInformation(true));
+	} else if (error.code === 'CAL-0120') {
+		dispatch(
+			setThunkErrorByCategory(
+				THUNK_ERROR_TYPES.CHECKOUT_PAGE,
+				THUNK_ERROR_CODES.INVENTORY_EXPIRED,
+			),
+		);
+	} else if (!err) {
+		dispatch(
+			setThunkErrorByCategory(
+				THUNK_ERROR_TYPES.CHECKOUT_PAGE,
+				THUNK_ERROR_CODES.INVALID_CARD_DETAILS,
+			),
+		);
+	}
+	dispatch(decrementAPICount());
+	dispatch(setBookButtonLock({ id, status: false }));
+	dispatch(madeBooking({ id, status: BOOKING_STATUS.ERROR }));
+	Analytics.trackOrderFailureAnalyticsEvent(bookingRequest, err);
+	if (err) {
+		LogUtils.error(err);
+		notify.showNetworkError(err);
+	}
+	return Promise.reject(error);
+};
+
+/**
  * Creates bookWithToken function that sends a booking request with the payment token
  *
  * paymentToken = {token, success, failure}
  * @param bookingRequest
  * @param isSeatmap
  */
-const createBookWithToken = (bookingRequest, isSeatmap) => paymentToken => {
+const createBookWithToken = (
+	bookingRequest,
+	isSeatmap,
+) => dispatch => paymentToken => {
 	const {
 		pricing,
 		booking,
@@ -104,60 +150,13 @@ const createBookWithToken = (bookingRequest, isSeatmap) => paymentToken => {
 		paymentGateway,
 	});
 	const request = getPostRequest(bookingData);
-	return fetch(`${UrlUtils.getApiBaseUrl()}/api/v1/itineraries/`, request)
+	return fetch(`${getApiBaseUrl()}/api/v1/itineraries/`, request)
 		.then(response => response.json())
 		.then(json => {
 			if (paymentToken.success) paymentToken.success();
 			return Promise.resolve({ json, paymentInfo });
 		})
-		.catch(err => {
-			if (paymentToken.failure) {
-				paymentToken.failure(err);
-			}
-			LogUtils.error(err);
-			notify.showNetworkError(err);
-			return Promise.reject(err);
-		});
-};
-
-/**
- * Returns onBookingError function. See usage
- * @param dispatch
- * @param bookingRequest
- */
-const createOnBookingError = (dispatch, bookingRequest) => err => {
-	const error = new Error((err && err.message) || 'Unknown error');
-	const { id } = bookingRequest;
-	Object.assign(error, err);
-	if (error.code === 'CAL-0216') {
-		error.message =
-			'Your Card was declined. Please provide additional information.';
-		dispatch(setExtraInformation(true));
-	} else if (error.code === 'CAL-0120') {
-		dispatch(
-			setThunkErrorByCategory(
-				THUNK_ERROR_TYPES.CHECKOUT_PAGE,
-				THUNK_ERROR_CODES.INVENTORY_EXPIRED,
-			),
-		);
-	} else if (!err) {
-		dispatch(
-			setThunkErrorByCategory(
-				THUNK_ERROR_TYPES.CHECKOUT_PAGE,
-				THUNK_ERROR_CODES.INVALID_CARD_DETAILS,
-			),
-		);
-	}
-	dispatch(decrementAPICount());
-	dispatch(setBookButtonLock({ id, status: false }));
-	dispatch(madeBooking({ id, status: BOOKING_STATUS.ERROR }));
-	// Sending the Purchase event to GTM
-	Analytics.trackOrderFailureAnalyticsEvent(bookingRequest, err);
-	if (err) {
-		LogUtils.error(err);
-		notify.showNetworkError(err);
-	}
-	return Promise.reject(error);
+		.catch(dispatch(createOnBookingError(bookingRequest, paymentToken)));
 };
 
 /**
@@ -165,11 +164,13 @@ const createOnBookingError = (dispatch, bookingRequest) => err => {
  * @param bookingRequest
  * @param isSeatmap
  */
-const sendBookingRequest = (bookingRequest, isSeatmap) => {
+const sendBookingRequest = (bookingRequest, isSeatmap) => dispatch => {
 	const { booking } = bookingRequest;
 	const breakup = getBreakup(booking);
 	const finalPrice = getPricePayable(breakup);
-	const bookWithToken = createBookWithToken(bookingRequest, isSeatmap);
+	const bookWithToken = dispatch(
+		createBookWithToken(bookingRequest, isSeatmap),
+	);
 	if (finalPrice === 0) {
 		return bookWithToken({ token: '' });
 	}
@@ -192,15 +193,10 @@ const commonMakeBooking = (bookingRequest, callback, isSeatmap) => dispatch => {
 	}
 	dispatch(makingBooking({ id }));
 	dispatch(incrementAPICount());
-
-	const onSuccess = createOnBookingSuccess(dispatch, bookingRequest);
-	const onError = createOnBookingError(dispatch, bookingRequest);
-
-	return sendBookingRequest(bookingRequest, isSeatmap)
-		.then(onSuccess)
+	return dispatch(sendBookingRequest(bookingRequest, isSeatmap))
+		.then(dispatch(createOnBookingSuccess(bookingRequest)))
 		.then(callback)
-		.catch(onError)
-		.catch(_err => {});
+		.catch(() => {});
 };
 
 export const makeBooking = (bookingRequest, callback) =>

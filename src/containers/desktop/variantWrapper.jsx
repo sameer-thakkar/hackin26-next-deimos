@@ -1,10 +1,9 @@
-/* Node modules */
 import React from 'react';
 import { browserHistory, withRouter } from 'react-router';
-import PropTypes from 'prop-types';
+import { Cookies, withCookies } from 'react-cookie';
 import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
 import { List } from 'immutable';
-/* Actions */
 import {
 	setBookingDate,
 	setBookingSlot,
@@ -13,12 +12,9 @@ import {
 	setVariantOrdering,
 } from 'Actions/booking';
 import { strings } from 'Constants/strings';
-/* Components */
 import VariantItem from 'Components/desktop/variantItem';
 import Button from 'Components/core/common/button';
-/* Constant */
 import { BOOKING_FLOW_STAGE, FLEXIBLE_START_TIME } from 'Constants/constants';
-/* Utilities */
 import StateUtils from 'Utils/stateUtils';
 import DateUtils from 'Utils/dateUtils';
 import LogUtils from 'Utils/logUtils';
@@ -29,8 +25,9 @@ import {
 	getFlexiTours,
 } from 'Utils/bookingFlowUtils';
 import Gen from 'Utils/gen';
+import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 
-class variantWrapper extends React.PureComponent {
+class variantWrapper extends React.Component {
 	static propTypes = {
 		id: PropTypes.string.isRequired,
 		params: PropTypes.object.isRequired,
@@ -42,6 +39,8 @@ class variantWrapper extends React.PureComponent {
 		variantOrdering: PropTypes.instanceOf(List),
 		setNextAvailableDate: PropTypes.func,
 		setNextAvailableTime: PropTypes.func,
+		host: PropTypes.string.isRequired,
+		cookies: PropTypes.instanceOf(Cookies).isRequired,
 	};
 
 	/*
@@ -175,6 +174,7 @@ class variantWrapper extends React.PureComponent {
 				id,
 			);
 			let { nextAvailableDate, nextAvailableTime } = nextAvailableInfo;
+			const nextAvailableDateInfo = nextAvailableDate;
 			const nextAvailableJsTime = nextAvailableTime;
 			const nextAvailableJsDate = nextAvailableDate;
 			if (nextAvailableTime && nextAvailableDate) {
@@ -189,7 +189,7 @@ class variantWrapper extends React.PureComponent {
 					nextAvailableDate,
 					nextAvailableTime,
 					nextAvailableInventory: this.getNextAvailableInventory(
-						nextAvailableDate,
+						nextAvailableDateInfo,
 						id,
 					),
 					nextAvailableJsTime,
@@ -205,7 +205,7 @@ class variantWrapper extends React.PureComponent {
 		const { inventoryMap, inventoryMapByDateTime, tourMap } = pricing;
 		const allKeys = tourMap ? Gen.takeOutKeys(tourMap) : [];
 		const availableVariants = [];
-		const unavailableVariants = [];
+		let unavailableVariants = [];
 		if (selectedDate && selectedTime) {
 			const datedInventory = inventoryMap.get(selectedDate);
 			if (selectedTime === FLEXIBLE_START_TIME) {
@@ -252,46 +252,51 @@ class variantWrapper extends React.PureComponent {
 					});
 				}
 			}
-			const availableVariantsKeys = availableVariants.map(
+			const availableVariantKeys = availableVariants.map(
 				variant => variant.id,
 			);
-			const unavailableVariantsKeys = allKeys.filter(
-				x => !availableVariantsKeys.includes(x),
-			);
-			unavailableVariantsKeys.forEach(id => {
-				const variantId = String(id);
-				const tour = tourMap.getIn([variantId, 0]);
-				const nextInfo = this.getNextAvailableInfo(id);
-				unavailableVariants.push({
-					id: variantId,
-					isAvailable: false,
-					nextAvailable: {
-						nextAvailableDate: nextInfo
-							? nextInfo.nextAvailableDate
+			const unavailableVariantKeys = allKeys
+				.filter(x => !availableVariantKeys.includes(x))
+				.sort((a, b) => Number(a.id) - Number(b.id));
+
+			unavailableVariants = unavailableVariantKeys
+				.map(id => {
+					const variantId = String(id);
+					const tour = tourMap.getIn([variantId, 0]);
+					const nextInfo = this.getNextAvailableInfo(id);
+					return {
+						id: variantId,
+						isAvailable: false,
+						isNextAvailable: !!nextInfo,
+						nextAvailable: {
+							nextAvailableDate: nextInfo
+								? nextInfo.nextAvailableDate
+								: null,
+							nextAvailableTime: nextInfo
+								? nextInfo.nextAvailableTime
+								: null,
+							nextAvailableJsTime: nextInfo
+								? nextInfo.nextAvailableJsTime
+								: null,
+							nextAvailableJsDate: nextInfo
+								? nextInfo.nextAvailableJsDate
+								: null,
+						},
+						tour,
+						inventory: nextInfo
+							? nextInfo.nextAvailableInventory
 							: null,
-						nextAvailableTime: nextInfo
-							? nextInfo.nextAvailableTime
-							: null,
-						nextAvailableJsTime: nextInfo
-							? nextInfo.nextAvailableJsTime
-							: null,
-						nextAvailableJsDate: nextInfo
-							? nextInfo.nextAvailableJsDate
-							: null,
-					},
-					tour,
-					inventory: nextInfo
-						? nextInfo.nextAvailableInventory
-						: null,
-				});
-			});
+					};
+				})
+				.sort(
+					(a, b) =>
+						Number(b.isNextAvailable) - Number(a.isNextAvailable),
+				);
 		} else {
 			// No date selected case.
 			return null;
 		}
-		return availableVariants
-			.concat(unavailableVariants)
-			.sort((a, b) => Number(a.id) < Number(b.id));
+		return availableVariants.concat(unavailableVariants);
 	};
 
 	/*
@@ -389,7 +394,10 @@ class variantWrapper extends React.PureComponent {
 		} else {
 			sortedVariantList = variantList.sort(this.variantSortingLogic);
 			// save sorted order in store
-			saveVariantSortingOrder(id, sortedVariantList.map(x => x.id));
+			saveVariantSortingOrder(
+				id,
+				sortedVariantList.map(x => x.id),
+			);
 		}
 		return sortedVariantList.map(
 			({
@@ -429,11 +437,11 @@ class variantWrapper extends React.PureComponent {
 		2. If next available not present, keep at last
 	*/
 	variantSortingLogic = (a, b) => {
-		if (a.inventory && !b.inventory) {
+		if (a.isAvailable && !b.isAvailable) {
 			return -1; // a < b
-		} else if (!a.inventory && b.inventory) {
+		} else if (!a.isAvailable && b.isAvailable) {
 			return 1; // // a > b
-		} else if (a.inventory && b.inventory) {
+		} else if (a.isAvailable && b.isAvailable) {
 			// Both Available case: Sort by price
 			const { currency, priceProfileMap } = this.props.pricing;
 			const { price: priceOfA } = PricingUtils.getPriceTag(
@@ -464,7 +472,7 @@ class variantWrapper extends React.PureComponent {
 	render() {
 		const { selectedDate, pricing, selectedTime } = this.props;
 		if (!selectedDate || !selectedTime) {
-			return <span>Select date and time.</span>;
+			return <LSpan>{strings.SELECT_DATE_AND_TIME}</LSpan>;
 		}
 		if (!pricing) {
 			return <span>Pricing object not found.</span>;
@@ -484,6 +492,7 @@ const mapStateToProps = (state, ownProps) => ({
 	selectedTime: StateUtils.getSelectedTime(state, ownProps.id),
 	variantOrdering: StateUtils.getVariantOrdering(state, ownProps.id),
 	pricing: StateUtils.getPricing(state, ownProps.id),
+	host: StateUtils.getHost(state),
 });
 
 const mapDispatchToProps = dispatch => ({
@@ -510,9 +519,7 @@ const mapDispatchToProps = dispatch => ({
 });
 
 const variantWrapperSection = withRouter(
-	connect(
-		mapStateToProps,
-		mapDispatchToProps,
-	)(variantWrapper),
+	withCookies(connect(mapStateToProps, mapDispatchToProps)(variantWrapper)),
 );
+
 export default variantWrapperSection;

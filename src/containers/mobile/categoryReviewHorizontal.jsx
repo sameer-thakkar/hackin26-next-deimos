@@ -102,10 +102,7 @@ const mapDispatchToProps = (dispatch, _ownProps) => ({
 	},
 });
 
-const connectCategoryReviews = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-);
+const connectCategoryReviews = connect(mapStateToProps, mapDispatchToProps);
 const CategoryReviewSection = connectCategoryReviews(
 	CategoryReviewSectionElems,
 );

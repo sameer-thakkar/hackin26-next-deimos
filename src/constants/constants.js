@@ -82,20 +82,14 @@ export const BOOKING_FLOW_STAGE = {
 	SELECT: 'select',
 	VARIANT: 'variant',
 	CHECKOUT: 'checkout',
-	CHECKOUT_OLD: 'checkout-old',
-	PAYMENT: 'payment',
 	/* SVG FLOW */
 	SVG_SELECT: 'svg-select',
 	SVG_VARIANT: 'svg-variant',
 	SVG_CHECKOUT: 'svg-checkout',
-	SVG_CHECKOUT_OLD: 'svg-checkout-old',
-	SVG_PAYMENT: 'svg-payment',
 	/* SEATMAP FLOW */
 	SEATMAP_SELECT: 'seatmap-select',
 	SEATMAP_VARIANT: 'seatmap-variant',
 	SEATMAP_CHECKOUT: 'seatmap-checkout',
-	SEATMAP_CHECKOUT_OLD: 'seatmap-checkout-old',
-	SEATMAP_PAYMENT: 'seatmap-payment',
 	/* POST-CHECKOUT */
 	MICROAUTH: 'payment-verification',
 	CONFIRMATION: 'confirmation',
@@ -108,16 +102,15 @@ export const POST_CHECKOUT_STAGES = [
 
 export const BOOKING_FLOW_TOP_LEVEL_ROUTES = ['book', ...POST_CHECKOUT_STAGES];
 
-export const BOOKING_FLOW_SELECT_SUBSTAGE = {
-	TIME: 'select/time',
-	PAX: 'select/pax',
+export const BOOKING_FLOW_SUBSTAGE = {
+	TIME: 'time',
+	PAX: 'pax',
 };
 
 export const BOOKING_FLOW_STAGES_WITH_HEADER = [
 	BOOKING_FLOW_STAGE.SVG_SELECT,
 	BOOKING_FLOW_STAGE.SVG_VARIANT,
 	BOOKING_FLOW_STAGE.SVG_CHECKOUT,
-	BOOKING_FLOW_STAGE.CHECKOUT_OLD,
 ];
 
 export const BOOKING_STATUS = {
@@ -174,8 +167,6 @@ export const NODE_ENV = {
 
 export const CDN_IMGIX_BASE_SERVER = 'cdn-imgix.headout.com';
 
-export const SHAREASALE_MERCHANT_ID = '67527';
-
 export const INVENTORY_TYPE = {
 	FIXED_START_FIXED_DURATION: 'FIXED_START_FIXED_DURATION',
 	FIXED_START_FLEXIBLE_DURATION: 'FIXED_START_FLEXIBLE_DURATION',
@@ -200,6 +191,7 @@ export const TIME = {
 export const DEVICE_TYPE = {
 	DESKTOP: 'DESKTOP',
 	MOBILE: 'MOBILE',
+	COMMON: 'COMMON',
 };
 
 export const GA_DEVICE_DIMENSION = {
@@ -217,12 +209,10 @@ export const GA_KEY_DEV = {
 };
 
 export const GTM_KEY_PROD = {
-	DESKTOP: 'GTM-NPMNPB',
-	MOBILE: 'GTM-NPMNPB',
+	COMMON: 'GTM-NPMNPB',
 };
 export const GTM_KEY_DEV = {
-	DESKTOP: 'GTM-W7V7MT',
-	MOBILE: 'GTM-W7V7MT',
+	COMMON: 'GTM-W7V7MT',
 };
 
 export const GTM_KEY_EXT = {
@@ -247,10 +237,7 @@ export const SEGMENT_KEY_DEV = {
 	MOBILE: 't837OGeDO76XycwS731i235KwT82adWM',
 };
 
-export const FULLSTORY_KEY = {
-	DESKTOP: '243H9',
-	MOBILE: '2475E',
-};
+export const SMARTLOOK_KEY = '17ca818c8a439f21ae5591ffe88899bdd1b690e3';
 
 export const GCLOUD_KEY = {
 	PROD: 'AIzaSyASJdYx_PaF1NYURepT0FuEgqJIgy0wt30',
@@ -258,10 +245,16 @@ export const GCLOUD_KEY = {
 	DEV: 'AIzaSyBmvsC5WXgrpLMSYDt7VCF1IiIKpUQS818',
 };
 
+export const AMPLITUDE_KEY = {
+	PROD: 'b85ab528e443294e83c98f9f1915c23b',
+	SANDBOX: '9d33325a1028921e1dc2174dc0527722',
+};
+
 export const PAPERTRAIL_CONFIG = {
 	PAPER_TRAIL_HOST: 'logs5.papertrailapp.com',
 	PAPER_TRAIL_PORT: 35776,
 };
+
 export const BANNER_NON_CITY_KEY = 'NON_CITY_SPECIFIC';
 
 export const BANNER_IMAGE_URLS = [
@@ -281,7 +274,8 @@ export const COOKIE = {
 	CURRENT_CITY_CODE: 'currentCityCode',
 	CURRENT_CURRENCY: 'currentCurrency',
 	LOCATION_CURRENCY: 'locationCurrency',
-	IS_LOGGED_IN: 'is-logged-in',
+	IS_SIGNED_IN: 'is-signed-in',
+	HEADOUT_ACCESS_TOKEN: 'h-at',
 	CONCIERGE_USER_TOKEN: 'user.token',
 	USER_PROFILE_TYPE: 'user-profile-type',
 	SANDBOX_ID: 'h-sid',
@@ -290,12 +284,18 @@ export const COOKIE = {
 	CONTENT_LANG: 'content_lang',
 	JPN_SESSION_ID: 'jet-privilege-number',
 	USER_AGENT: 'user-agent',
+	ORIGINAL_HOST_URL: 'original_host_url',
+};
+
+export const CUSTOM_HEADER = {
+	ORIGIN: 'h-origin',
 };
 
 export const HEADER = {
 	SANDBOX_ID: 'X-H-SID',
 	BACKEND_EXPERIMENT: 'SERVER-EXP',
 };
+
 export const SESSION_TIME = {
 	START_TIME: 'start_time',
 	LAST_UPDATE_TIME: 'last_update_time',
@@ -307,6 +307,7 @@ export const APPBOY_KEY_PROD = {
 	DESKTOP: 'dc39fec0-c8e2-4929-94d4-1fd5c633b322',
 	MOBILE: 'c02d7c29-2301-47b4-b0d2-5aef1bc50fbd',
 };
+
 export const APPBOY_KEY_DEV = {
 	DESKTOP: '146d7e42-1164-4a2c-9334-486af8c5dfed',
 	MOBILE: 'dbc4eaa1-ac12-46f5-ab47-6471f39b78b9',
@@ -322,33 +323,73 @@ export const SEO_META_DESC =
 	'✔ Best Price Guaranteed ✔ Last-minute deals ✔ User reviews ✔ Hassle-free booking process ✔ 24x7 Customer Support';
 
 export const HASOFFER_TRANSACTION_ID_KEY = 'transaction_id';
+
 export const HASOFFER_OFFER_ID_KEY = 'offer_id';
+
 export const HASOFFER_TRANSACTION_ID_COOKIE_KEY = 'hasoffer_transaction_id';
+
 export const HASOFFER_OFFER_ID_COOKIE_KEY = 'hasoffer_offer_id';
 
-export const CITY_CODES = {
+export const CITIES = {
 	NEW_YORK: 'NEW_YORK',
-	DUBAI: 'DUBAI',
-	SINGAPORE: 'SINGAPORE',
-	ABU_DHABI: 'ABU_DHABI',
 	LAS_VEGAS: 'LAS_VEGAS',
-	PARIS: 'PARIS',
-	LONDON: 'LONDON',
-	ROME: 'ROME',
 	SAN_FRANCISCO: 'SAN_FRANCISCO',
+	DUBAI: 'DUBAI',
+	ABU_DHABI: 'ABU_DHABI',
+	SINGAPORE: 'SINGAPORE',
+	BANGKOK: 'BANGKOK',
+	LONDON: 'LONDON',
+	EDINBURGH: 'EDINBURGH',
+	SYDNEY: 'SYDNEY',
+	MELBOURNE: 'MELBOURNE',
+	HONG_KONG: 'HONG_KONG',
+	PARIS: 'PARIS',
+	ROME: 'ROME',
 	AMSTERDAM: 'AMSTERDAM',
-};
-
-export const CITY_NAMES = {
-	NEW_YORK: 'New York',
-	DUBAI: 'Dubai',
-	ABU_DHABI: 'Abu Dhabi',
-	SAN_FRANCISCO: 'San Francisco',
-	LAS_VEGAS: 'Las Vegas',
-	ROME: 'Rome',
-	LONDON: 'London',
-	PARIS: 'Paris',
-	AMSTERDAM: 'Amsterdam',
+	BARCELONA: 'BARCELONA',
+	MADRID: 'MADRID',
+	VENICE: 'VENICE',
+	NAPLES: 'NAPLES',
+	MILAN: 'MILAN',
+	BUDAPEST: 'BUDAPEST',
+	FLORENCE: 'FLORENCE',
+	SEVILLE: 'SEVILLE',
+	BERLIN: 'BERLIN',
+	GRANADA: 'GRANADA',
+	PATTAYA: 'PATTAYA',
+	SEOUL: 'SEOUL',
+	OSAKA: 'OSAKA',
+	TOKYO: 'TOKYO',
+	TENERIFE: 'TENERIFE',
+	HAMBURG: 'HAMBURG',
+	PRAGUE: 'PRAGUE',
+	REYKJAVIK: 'REYKJAVIK',
+	MACHU_PICCHU: 'MACHU_PICCHU',
+	PHUKET: 'PHUKET',
+	CHIANG_MAI: 'CHIANG_MAI',
+	MUNICH: 'MUNICH',
+	KRAKOW: 'KRAKOW',
+	CORDOBA: 'CORDOBA',
+	BILBAO: 'BILBAO',
+	BALI: 'BALI',
+	SAN_DIEGO: 'SAN_DIEGO',
+	PHILADELPHIA: 'PHILADELPHIA',
+	WASHINGTON_DC: 'WASHINGTON_DC',
+	LOS_ANGELES: 'LOS_ANGELES',
+	CHICAGO: 'CHICAGO',
+	BOSTON: 'BOSTON',
+	ORLANDO: 'ORLANDO',
+	SAN_ANTONIO: 'SAN_ANTONIO',
+	MALAGA: 'MALAGA',
+	LISBON: 'LISBON',
+	VALENCIA: 'VALENCIA',
+	VIENNA: 'VIENNA',
+	DUBLIN: 'DUBLIN',
+	ATHENS: 'ATHENS',
+	ISTANBUL: 'ISTANBUL',
+	ZURICH: 'ZURICH',
+	GOLD_COAST: 'GOLD_COAST',
+	CAIRNS: 'CAIRNS',
 };
 
 export const FIELD_NAME = {
@@ -463,13 +504,14 @@ export const TIME_RANGES = [
 	},
 ];
 
-/* @deprecated */
 export const SORT_TYPE = {
 	PRICE: 'PRICE',
 	POPULARITY: 'POPULARITY',
+	TRENDING: 'TRENDING',
+	CHRONOLOGICAL: 'CHRONOLOGICAL',
+	RECOMMENDED: 'RECOMMENDED',
 };
 
-/* @deprecated */
 export const SORT_ORDER = {
 	ASC: 'ASC',
 	DESC: 'DESC',
@@ -487,8 +529,8 @@ export const FILTER_KEYS = [
 	'sort-type',
 	'sort-order',
 ];
-
 export const SESSION_COOKIE_NAME = 'session-id';
+
 export const HSID_COOKIE_NAME = 'h-sid';
 
 export const GMAPS_PARAMS = {
@@ -524,7 +566,7 @@ export const PAYMENT_METHOD = {
 	APPLE_PAY: 'APPLE_PAY',
 };
 
-export const CURRENCY_CONVERSION_CODES = [
+export const CURRENCY_CODES = [
 	'USD',
 	'AED',
 	'EUR',
@@ -541,6 +583,7 @@ export const CURRENCY_CONVERSION_CODES = [
 	'CHF',
 	'JPY',
 	'THB',
+	'IDR',
 ];
 
 export const ACTIVE_LANGUAGE_CODES = [
@@ -552,6 +595,7 @@ export const ACTIVE_LANGUAGE_CODES = [
 	'pt',
 	'nl',
 	'zh',
+	'ja',
 ];
 
 export const DISNEY_SHOWS_PRODUCT_IDS = [2832, 3023];
@@ -570,10 +614,10 @@ export const GEOLOCATION_PROVIDERS = {
 	CALIPSO: 'calipso',
 	FREE_GEOIP: 'free_geoip',
 };
-
 export const EMAIL_CAPTURE_FORM_SHOWN = 'email_capture_form_shown_v1';
 export const EMAIL_CAPTURE_SHOW_DELAY = 3000;
 export const TIMER_INFO_EXPERIMENT = 'TIMER_INFO_EXPERIMENT';
+
 export const EXIT_INTENT_EXPERIMENT_KEY = 'exit_intent_shown_v1';
 
 export const REFERRAL_LOGIN = 'REFERRAL_LOGIN';
@@ -609,25 +653,6 @@ export const SURVEY = {
 	CHECKOUT_EXIT: 'checkoutPageHighIntent',
 };
 
-export const GIFT_CARD_CURRENCY_ARRAY = [
-	{
-		value: 'USD',
-		symbol: '$',
-	},
-	{
-		value: 'AED',
-		symbol: '',
-	},
-	{
-		value: 'EUR',
-		symbol: '€',
-	},
-	{
-		value: 'GBP',
-		symbol: '£',
-	},
-];
-
 export const READ_MORE_BOX_MAX_HEIGHT = '4000px';
 
 export const SALES_TRACKER_ID = 'xKAt5wZBBFuxqR7H2oMHEdeZksNqY2VL';
@@ -642,6 +667,9 @@ export const CUSTOM_LANDING_PAGE_CATEGORIES = {
 export const SELECT_SEATS_IMAGE =
 	'https://cdn-s3-open.headout.com/seatmap/select-illustration@3x.png';
 
+export const POWERED_BY_HEADOUT =
+	'https://cdn-imgix-open.headout.com/logo/powered-by-headout-desktop-33467732.png?w=240&h=40&fit=fill';
+
 export const UserProfileTypes = {
 	CUSTOMER: 'CUSTOMER',
 	AFFILIATE: 'AFFILIATE',
@@ -649,8 +677,8 @@ export const UserProfileTypes = {
 };
 
 export const CITIES_EXCLUDED_FROM_VIEWING_TICKETS = [
-	CITY_CODES.DUBAI,
-	CITY_CODES.SINGAPORE,
+	CITIES.DUBAI,
+	CITIES.SINGAPORE,
 ];
 
 export const PREFIX_TOGGLE_CLASS = 'prefix-hidden';
@@ -726,10 +754,7 @@ export const LOGIN_EVENT = {
 
 export const ORDER_STATUS_API_POLLING_INTERVAL = 5000;
 
-export const WEBENGAGE_LICENSE_CODE = {
-	PROD: '~c2ab2dd0',
-	STAGING: '76ab0dc',
-};
+export const LIVE_CHAT_LICENCE_KEY = '8339531';
 
 export const PREFERRED_COUNTRIES_CODES = [
 	'us',
@@ -749,8 +774,6 @@ export const FLAGS_IMAGE =
 	'https://cdn-imgix-open.headout.com/flags/flags@2x.png';
 
 export const CARD_BIN_LENGTH = 6;
-
-export const PAX_QUERY_PREFIX = 'pax.';
 
 export const USER_STATUS_WHILE_BOOKING = {
 	LOGGED_IN: 'LOGGED_IN',
@@ -813,10 +836,326 @@ export const APPLIED_PROMO_CODE = 'appliedCouponCode';
 
 export const PAYMENT_FAILURE_MESSAGE = 'Payment Verification Failed';
 
-export const AMPLITUDE_KEY = {
-	PROD: 'b85ab528e443294e83c98f9f1915c23b',
-	TEST: 'b85ab528e443294e83c98f9f1915c23b',
-	DEV: 'b85ab528e443294e83c98f9f1915c23b',
+export const INVALID_PHONE_NUMBER_ERROR = 'Invalid Phone Number Error';
+
+export const PROFILE_PAGE_MODAL = {
+	NONE: 'NONE',
+	CURRENCY: 'CURRENCY',
+	LANGUAGE: 'LANGUAGE',
+	MARKUP: 'PRICE_MARKUP',
 };
 
-export const INVALID_PHONE_NUMBER_ERROR = 'Invalid Phone Number Error';
+export const NYC_CONCIERGE_SUPPORT_PHONE_NUMBER = '+1 347-474-6777';
+
+export const THREE_DS_MESSAGE = {
+	SUCCESS: '3DS Success Flow',
+	FAILURE: '3DS Failure Flow',
+};
+
+export const BROADWAY_SHOWS_LISTS = [
+	9403,
+	9415,
+	9408,
+	9943,
+	9420,
+	9939,
+	9933,
+	9930,
+	9409,
+	9937,
+	11743,
+	9938,
+	10898,
+	11742,
+	10896,
+	11744,
+	11747,
+	11745,
+	11750,
+	11746,
+	11751,
+];
+
+export const UNIT_ABBREVIATIONS = ['K', 'M', 'B', 'T'];
+
+export const HELP_PAGE = {
+	ALERT: {
+		LINK: 'https://headout.kb.help/8-coronavirus-outbreak/',
+		KEY_TEXT: 'Coronavirus Alert:',
+		DESCRIPTION:
+			'Click here to read the updated policy for cancelation & refunds',
+	},
+	INPUT: {
+		EMAIL: 'EMAIL',
+		BOOKINGID: 'BOOKINGID',
+		CLEAR_BOTH: 'CLEAR_BOTH',
+	},
+	BOOKING_FLOW: {
+		CHECK_STATUS: 'CHECK_STATUS',
+		RESEND: 'RESEND_TICKETS',
+		CANCEL_BOOKING: 'CANCEL_BOOKING',
+		MODIFY_BOOKING: 'MODIFY_BOOKING',
+	},
+	LISTICLES: [
+		{
+			HEADING: 'Booking',
+			OPTIONS: [
+				{
+					NAME: 'Experience duration & start time',
+					SRC:
+						'https://headout.kb.help/1-booking-details/experience-duration-start-time/',
+				},
+				{
+					NAME: 'Inclusions & exclusions',
+					SRC:
+						'https://headout.kb.help/1-booking-details/inclusions-exclusions/',
+				},
+				{
+					NAME: 'Meeting point & pick-up directions',
+					SRC:
+						'https://headout.kb.help/1-booking-details/meeting-point-pick-up-directions/',
+				},
+				{
+					NAME: 'Meeting point information',
+					SRC:
+						'https://headout.kb.help/1-booking-details/meeting-point-information/',
+				},
+				{
+					NAME: 'Instant confirmation',
+					SRC:
+						'https://headout.kb.help/1-booking-details/instant-confirmation/',
+				},
+				{
+					NAME: 'Mobile & Print Tickets',
+					SRC:
+						'https://headout.kb.help/1-booking-details/mobile-print-tickets/',
+				},
+			],
+		},
+		{
+			HEADING: 'Payment',
+			OPTIONS: [
+				{
+					NAME: 'Best Price Guarantee',
+					SRC:
+						'https://headout.kb.help/2-payment/best-price-guarantee/',
+				},
+				{
+					NAME: 'Conversion Fee',
+					SRC: 'https://headout.kb.help/2-payment/conversion-fee/',
+				},
+				{
+					NAME: 'Payment Currencies',
+					SRC:
+						'https://headout.kb.help/2-payment/payment-currencies/',
+				},
+				{
+					NAME: 'Payment Methods',
+					SRC: 'https://headout.kb.help/2-payment/payment-methods/',
+				},
+				{
+					NAME: 'Refund Information',
+					SRC:
+						'https://headout.kb.help/2-payment/refund-information/',
+				},
+				{
+					NAME: 'Verifying Card Ownership',
+					SRC:
+						'https://headout.kb.help/2-payment/verifying-card-ownership/',
+				},
+				{
+					NAME: 'Payment Receipts',
+					SRC: 'https://headout.kb.help/2-payment/payment-receipts/',
+				},
+				{
+					NAME: 'Payment Failure',
+					SRC: 'https://headout.kb.help/2-payment/payment-failure/',
+				},
+			],
+		},
+		{
+			HEADING: 'Cancellation & Refunds',
+			OPTIONS: [
+				{
+					NAME: 'Coronavirus Outbreak',
+					SRC: 'https://headout.kb.help/8-coronavirus-outbreak/',
+				},
+				{
+					NAME: 'Cancel Reservation',
+					SRC:
+						'https://headout.kb.help/3-cancellation-refunds/cancel-reservation/',
+				},
+				{
+					NAME: 'Cancellation Deadline',
+					SRC:
+						'https://headout.kb.help/3-cancellation-refunds/cancellation-deadline/',
+				},
+				{
+					NAME: 'Refund Information',
+					SRC:
+						'https://headout.kb.help/3-cancellation-refunds/refund-information/',
+				},
+			],
+		},
+		{
+			HEADING: 'Booking Modification',
+			OPTIONS: [
+				{
+					NAME: 'Add/Remove Participant',
+					SRC:
+						'https://headout.kb.help/4-booking-modification/addremove-participant/',
+				},
+				{
+					NAME: 'Changing tour options',
+					SRC:
+						'https://headout.kb.help/4-booking-modification/changing-tour-options/',
+				},
+				{
+					NAME: 'Rescheduling a reservation',
+					SRC:
+						'https://headout.kb.help/4-booking-modification/rescheduling-a-reservation/',
+				},
+				{
+					NAME: 'Update Participant Information',
+					SRC:
+						'https://headout.kb.help/4-booking-modification/update-participant-information/',
+				},
+			],
+		},
+		{
+			HEADING: 'Coupons & Cashback',
+			OPTIONS: [
+				{
+					NAME: 'Using Coupon Code',
+					SRC:
+						'https://headout.kb.help/5-coupons-cashback/using-coupon-code/',
+				},
+				{
+					NAME: 'Coupon Code Not Working',
+					SRC:
+						'https://headout.kb.help/5-coupons-cashback/coupon-code-not-working/',
+				},
+				{
+					NAME: 'Getting Cashback',
+					SRC:
+						'https://headout.kb.help/5-coupons-cashback/getting-cashback/',
+				},
+				{
+					NAME: 'Using Cashback',
+					SRC:
+						'https://headout.kb.help/5-coupons-cashback/using-cashback/',
+				},
+			],
+		},
+		{
+			HEADING: 'General Queries',
+			OPTIONS: [
+				{
+					NAME: 'Group Bookings',
+					SRC:
+						'https://headout.kb.help/6-general-queries/group-bookings/',
+				},
+				{
+					NAME: 'Gift an experience',
+					SRC:
+						'https://headout.kb.help/6-general-queries/gift-an-experience/',
+				},
+				{
+					NAME: 'Headout in different languages',
+					SRC:
+						'https://headout.kb.help/6-general-queries/headout-in-different-languages/',
+				},
+			],
+		},
+	],
+};
+
+export const APP_DEEP_LINKS = {
+	ANDROID: 'android-app://com.tourlandish.chronos/https/applink.headout.com/',
+	IOS: 'ios-app://899327000/https/applink.headout.com/',
+};
+
+export const TOP_PERFORMING_CITIES = [
+	'NEW_YORK',
+	'LAS_VEGAS',
+	'ROME',
+	'PARIS',
+	'LONDON',
+	'DUBAI',
+	'BARCELONA',
+];
+
+export const HEADOUT_DOMAIN = 'www.headout.com';
+
+export const DESCRIPTOR_MAP = {
+	FREE_CANCELLATION: {
+		icon: 'circle-cancel',
+		label: strings.PPD_FREE_CANCEL,
+	},
+	HOTEL_PICKUP: { icon: 'taxi', label: strings.PPD_HOTEL_PICKUP },
+	INSTANT_CONFIRMATION: {
+		icon: 'instant',
+		label: strings.PPD_INSTANT_CONFIRMATION,
+	},
+	MOBILE_TICKET: { icon: 'mobile', label: strings.PPD_SHOW_TICKETS },
+	SKIP_THE_LINE: { icon: 'skip', label: strings.PPD_SKIP_LINE },
+};
+
+export const EMERGENCY_PAGE_LINKS = {
+	en: 'https://headout.kb.help/8-coronavirus-outbreak/',
+	es:
+		'https://medium.com/headout/epidemia-de-coronavirus-pol%C3%ADtica-de-cancelaci%C3%B3n-e577f63d5553',
+	fr:
+		'https://medium.com/headout/%C3%A9pid%C3%A9mie-de-coronavirus-politique-dannulation-595a47a8bb50',
+	it:
+		'https://medium.com/headout/epidemia-coronavirus-polizza-di-cancellazione-e7abdfb20451',
+	de:
+		'https://medium.com/headout/coronavirus-ausbruch-stornierungsbedingungen-cec74ac7641b',
+	pt:
+		' https://medium.com/headout/surto-coronav%C3%ADrus-pol%C3%ADtica-de-cancelamento-18a2fb65b25',
+	nl:
+		'https://medium.com/headout/coronavirus-outbreak-cancellation-policy-8fe8e1104b83',
+	zh:
+		'https://medium.com/headout/coronavirus-outbreak-cancellation-policy-8fe8e1104b83',
+};
+
+export const PROFILE_PAGE_TAB = {
+	BOOKING: 'booking',
+	CREDITS: 'credits',
+	ABOUT_HEADOUT: 'about',
+	PRICE_MARKUP: 'markup',
+	SIGN_OUT: 'sign-out',
+	RESET_PASSWORD: 'reset',
+};
+
+export const REFUND_STATE = {
+	INFO: 'INFO',
+	PROMPT: 'PROMPT',
+	PROCESSING: 'PROCESSING',
+	CONFIRMED: 'CONFIRMED',
+};
+
+export const RETAIN_CREDITS_QUERY_VALUE = 'covid19_hocredits';
+
+export const LOCAL_STORE_CREDIT_REFUND_KEYS = {
+	REFUND_OPT_OUT_FLAG: 'refund_opt_out_flag',
+	REFUNDED: 'refund_initiated',
+};
+
+export const ATTRACTION_TRACKER_AIRTABLE_LINK =
+	'https://airtable.com/embed/shr5RXwkYHbVmxQ4T?backgroundColor=gray&viewControls=on';
+
+export const QUERY_PARAM = {
+	CURRENCY_CODE: 'currencyCode',
+	LANGUAGE_CODE: 'languageCode',
+	DATE: 'date',
+	TIME: 'time',
+	VARIANT_ID: 'variantId',
+	PAX_PREFIX: 'pax.',
+	SOURCE: 'source',
+	SOURCE_PIID: 'sourcePiid',
+	COUPON_CODE: 'couponCode',
+	TRACK_CONVERSION: 'trackConversion',
+	SELECTOR: 'selector',
+	RETAIN: 'retain',
+};

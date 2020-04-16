@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import YouTube from 'react-youtube';
-import UrlUtils from 'Utils/urlUtils';
+import { getBaseUrl } from 'Utils/urlUtils';
 import embedScript from 'Components/common/embedScript';
 
 /**
@@ -36,7 +36,7 @@ class YouTubeVideo extends React.PureComponent {
 				loop: this.props.loop,
 				rel: 0,
 				showinfo: 0,
-				origin: UrlUtils.getBaseUrl(),
+				origin: getBaseUrl(),
 			},
 		};
 	}

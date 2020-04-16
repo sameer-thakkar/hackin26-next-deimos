@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import EmbedSVG from '../core/common/embedSVG';
-import UrlUtils from 'Utils/urlUtils';
+import { getWebPathString } from 'Utils/urlUtils';
 
 class NoBookingsFound extends React.Component {
 	static propTypes = {
@@ -17,9 +17,7 @@ class NoBookingsFound extends React.Component {
 
 	onExploreClickLink = () => {
 		if (this.props.currentCityCode) {
-			return `/cities/${UrlUtils.getWebPathString(
-				this.props.currentCityCode,
-			)}`;
+			return `/cities/${getWebPathString(this.props.currentCityCode)}`;
 		}
 		return '/';
 	};
@@ -45,13 +43,15 @@ class NoBookingsFound extends React.Component {
 					</div>
 				)}
 				{!stateInfo ? (
-					<Link to={this.onExploreClickLink()}>
-						<div
-							className='explore-button'
-							onClick={this.onExploreClick}
-						>
-							<span>Explore new activites</span>
-						</div>
+					<Link href={this.onExploreClickLink()}>
+						<a>
+							<div
+								className='explore-button'
+								onClick={this.onExploreClick}
+							>
+								<span>Explore new activites</span>
+							</div>
+						</a>
 					</Link>
 				) : null}
 			</div>

@@ -23,16 +23,20 @@ import {
 } from 'Actions/booking';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
+import { deleteInvalidSelectedSeat } from 'Actions/seatSelectionValidation';
 import StateUtils from './stateUtils';
 import ProductUtils from './productUtils';
 import CardUtils from './cardUtils';
-import { HEADOUT_SUPPORT_LINE, PAGE_TYPES } from 'Constants/constants';
+import {
+	HEADOUT_SUPPORT_LINE,
+	PAGE_TYPES,
+	SORT_TYPE,
+} from 'Constants/constants';
 import { fetchUserDetails } from 'Thunks/user';
 import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
 import { makeBooking, makeSeatmapBooking } from 'Thunks/booking';
-import { fetchOrderStatusConfirmation } from 'Thunks/orderStatusConfirmation';
 import { fetchPaymentGateway } from 'Thunks/paymentGateway';
 import { fetchProduct } from 'Thunks/product';
 import { fetchPricing } from 'Thunks/pricing';
@@ -41,6 +45,8 @@ import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import { checkApplePayAvailability } from 'Thunks/applePay';
 import { fetchCities } from 'Thunks/city';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
+import { fetchSelectedSeatsValidationDetails } from 'Thunks/seatsValidation';
+import { fetchOrderStatusConfirmation } from 'Thunks/order';
 
 export const mapDispatchToProps = (dispatch, ownProps) => ({
 	fetchUserDetails({ cookies }) {
@@ -50,7 +56,7 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 		dispatch(
 			fetchProductList({
 				cityCode: currentCityCode,
-				params: 'sort-type=TRENDING',
+				params: `sort-type=${SORT_TYPE.TRENDING}`,
 			}),
 		);
 	},
@@ -78,7 +84,7 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 		dispatch(
 			fetchProductList({
 				cityCode: currentCity.get('cityCode'),
-				params: 'sort-type=TRENDING',
+				params: `sort-type=${SORT_TYPE.TRENDING}`,
 			}),
 		);
 	},
@@ -110,8 +116,17 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 		dispatch(setBookingStage({ id, stage }));
 	},
 	onPromoCodeInputChange(e) {
+		let value = null;
+		if (typeof e === 'string') {
+			value = e.toUpperCase();
+		} else {
+			value = e.target.value.toUpperCase();
+		}
 		dispatch(
-			setPromoCode({ id: ownProps.params.id, promoCode: e.target.value }),
+			setPromoCode({
+				id: ownProps.params.id,
+				promoCode: value,
+			}),
 		);
 	},
 	onSetPromoCode(promoCode) {
@@ -177,6 +192,12 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 	onUpdateCardDetails(id, paymentCardDetails) {
 		dispatch(setCardDetails(id, paymentCardDetails));
 	},
+	onFetchSelectedSeatsValidationDetails(seatData) {
+		dispatch(fetchSelectedSeatsValidationDetails(seatData));
+	},
+	onDeleteSeatFromSelectedSeatsValidationDetails(bookableId) {
+		dispatch(deleteInvalidSelectedSeat(bookableId));
+	},
 });
 
 export const mapStateToProps = (state, ownProps) => {
@@ -199,7 +220,7 @@ export const mapStateToProps = (state, ownProps) => {
 		state.getIn([
 			'productList',
 			currentCityCode,
-			'sort-type=TRENDING',
+			`sort-type=${SORT_TYPE.TRENDING}`,
 			'productIdList',
 		]) || new List();
 	const isApplePayAvailable = state.get('applePayStore').get('isAvailable');
@@ -238,7 +259,9 @@ export const mapStateToProps = (state, ownProps) => {
 	const host = StateUtils.getHost(state);
 	const isBot = StateUtils.isBot(state);
 	const userGeoLocation = StateUtils.getUserGeoLocation(state);
-
+	const selectedSeatsValidationDetails = StateUtils.getSelectedSeatsValidationDetails(
+		state,
+	);
 	return {
 		id,
 		location,
@@ -267,6 +290,7 @@ export const mapStateToProps = (state, ownProps) => {
 		host,
 		userGeoLocation,
 		isBot,
+		selectedSeatsValidationDetails,
 	};
 };
 

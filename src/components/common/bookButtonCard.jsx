@@ -1,15 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Cookies, withCookies } from 'react-cookie';
-import ProductUtils from 'Utils/productUtils';
+import { getCashbackString } from 'Utils/productUtils';
 import Gen from 'Utils/gen';
 import ContentBookButton from '../desktop/contentBookButton';
 import EmbedSvg from '../core/common/embedSVG';
 import BestPriceGuaranteed from '../desktop/bestPriceGuaranteed';
 import { strings } from 'Constants/strings';
 import LSpan from '../core/common/localizedTags/localizedSpan';
-import { showCashbackInfoSection } from 'Utils/bookingFlowUtils';
 import Conditional from '../core/common/conditional';
+import { showCashbackInfoSection } from 'Utils/hostUtils';
 
 class BookButtonCard extends React.PureComponent {
 	static propTypes = {
@@ -71,9 +71,8 @@ class BookButtonCard extends React.PureComponent {
 		const { callToAction: cta } = product;
 		const isInventoryAvailable = this.isProductAvailable();
 
-		const cashbackText = ProductUtils.getCashbackString(product);
+		const cashbackText = getCashbackString(product);
 
-		/* eslint-disable max-len */
 		return (
 			<div className='product-main-book-now-card'>
 				<div className='best-price-guaranteed-container'>
@@ -109,7 +108,6 @@ class BookButtonCard extends React.PureComponent {
 				</Conditional>
 			</div>
 		);
-		/* eslint-enable max-len */
 	}
 }
 

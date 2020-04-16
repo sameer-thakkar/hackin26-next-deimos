@@ -3,7 +3,6 @@ import React from 'react';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 
-/* eslint-disable max-len */
 const TrustIcons = () => (
 	<div className='trust-icons-wrapper'>
 		<div className='trust-icon-wrapper'>
@@ -42,6 +41,5 @@ const TrustIcons = () => (
 		</div>
 	</div>
 );
-/* eslint-enable max-len */
 
 export default TrustIcons;

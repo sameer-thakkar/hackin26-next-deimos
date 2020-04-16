@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import EmbedSvg from 'Components/core/common/embedSVG';
 import ShareLink from 'Components/common/shareLink';
-import UrlUtils from 'Utils/urlUtils';
+import { getBaseUrl } from 'Utils/urlUtils';
 
 class CreditsMore extends React.Component {
 	constructor(props) {
@@ -11,7 +11,6 @@ class CreditsMore extends React.Component {
 	}
 
 	render() {
-		/* eslint-disable max-len */
 		const { priceString, url, productId } = this.props;
 		return (
 			<div className='credits-more-wrapper'>
@@ -68,7 +67,7 @@ class CreditsMore extends React.Component {
 							</a>
 						</div>
 						<ShareLink
-							url={`${UrlUtils.getBaseUrl()}${url}`}
+							url={`${getBaseUrl()}${url}`}
 							productId={productId}
 						/>
 					</div>

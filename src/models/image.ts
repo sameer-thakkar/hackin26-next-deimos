@@ -6,8 +6,8 @@ class Image extends Record({
 	url: null,
 }) {
 	public url: string;
-	public alt: string;
-	public title: string;
+	public alt?: string;
+	public title?: string;
 
 	constructor(props) {
 		super(props);

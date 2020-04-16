@@ -132,7 +132,7 @@ class HorizontalScroll extends React.Component {
 							this.props.itemsInView > this.props.children.length
 								? 'hidden'
 								: ''
-						} ${this.state.scrollIndex === 0 ? 'disabled' : ''} `} // eslint-disable-line max-len
+						} ${this.state.scrollIndex === 0 ? 'disabled' : ''} `}
 						onClick={this.handlePrev}
 					>
 						{noTailArrow}
@@ -166,7 +166,7 @@ class HorizontalScroll extends React.Component {
 							this.props.children.length
 								? 'disabled'
 								: ''
-						} `} // eslint-disable-line max-len
+						} `}
 						onClick={this.handleNext}
 					>
 						{noTailArrow}

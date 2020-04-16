@@ -1,6 +1,7 @@
 @import './common.less';
 @import './seatmap-seat-details.less';
 @import '../core/mobile/layout';
+@import '../core/common/mixins';
 
 .seatmap-all-elements-wrapper {
 	width: 100%;
@@ -196,6 +197,45 @@
 							}
 						}
 					}
+
+					.spinning-loader {
+						transform: translateY(-50%);
+						width: 2em;
+						height: 2em;
+						margin: auto;
+					}
+
+					.spinning-loader:before,
+					.spinning-loader:after {
+						content: '';
+						position: absolute;
+						top: 12px;
+						left: -4px;
+						width: 100%;
+						height: 100%;
+						border-radius: 100%;
+						border: 2px solid transparent;
+						border-top-color: @pink;
+					}
+
+					.spinning-loader:before {
+						z-index: 100;
+						animation: spin 1s infinite;
+					}
+
+					.spinning-loader:after {
+						border: 2px solid @gray-lighter;
+					}
+
+					.core-keyframes(
+						spin,
+						{0%{-webkit-transform: rotate(0deg) ; -ms-transform: rotate(
+								0deg
+							) ; -o-transform: rotate(0deg) ; transform:
+							rotate(0deg) ;} 100%{-webkit-transform:
+							rotate(360deg) ; -ms-transform: rotate(360deg) ; -o-transform:
+							rotate(360deg) ; transform: rotate(360deg) ;}}
+					);
 
 					.next-button {
 						flex: 1;

@@ -1,10 +1,14 @@
 {
-  "presets": ["next/babel"],
+  "presets": [
+    "next/babel"
+  ],
   "plugins": [
     [
       "module-resolver",
       {
-        "root": ["./"],
+        "root": [
+          "./"
+        ],
         "alias": {
           "Components": "./src/components",
           "Containers": "./src/containers",
@@ -15,11 +19,23 @@
           "Reducers": "./src/reducers",
           "Models": "./src/models",
           "Server": "./src/server",
-          "Static": "./static"
+          "Static": "./public/static",
+          "HOC": "./src/hoc"
         },
-        "extensions": [".js", ".jsx", ".tsx", ".ts"]
+        "extensions": [
+          ".js",
+          ".jsx",
+          ".tsx",
+          ".ts"
+        ]
       }
     ],
-    ["extensible-destructuring", {"mode": "optout", "impl": "immutable"}]
+    [
+      "extensible-destructuring",
+      {
+        "mode": "optout",
+        "impl": "immutable"
+      }
+    ]
   ]
 }

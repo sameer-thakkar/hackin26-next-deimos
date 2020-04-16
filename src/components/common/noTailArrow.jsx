@@ -1,8 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-/* eslint-disable max-len */
-
 const NoTailArrow = ({
 	width,
 	height,
@@ -25,8 +23,6 @@ const NoTailArrow = ({
 		</g>
 	</svg>
 );
-
-/* eslint-enable max-len */
 
 NoTailArrow.propTypes = {
 	translateX: PropTypes.number,

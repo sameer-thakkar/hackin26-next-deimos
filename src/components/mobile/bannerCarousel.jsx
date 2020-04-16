@@ -4,7 +4,7 @@ import BannerComp from './banner';
 
 class BannerCarousel extends React.PureComponent {
 	static propTypes = {
-		banners: PropTypes.object,
+		banners: PropTypes.array,
 		className: PropTypes.string,
 		onClick: PropTypes.func,
 		pageType: PropTypes.string,

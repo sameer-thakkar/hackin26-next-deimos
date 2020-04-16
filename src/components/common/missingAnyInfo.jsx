@@ -6,7 +6,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import LSpan from '../core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
-class MissingAnyInfo extends React.PureComponent {
+class MissingAnyInfo extends React.Component {
 	static propTypes = {
 		product: PropTypes.object.isRequired,
 	};

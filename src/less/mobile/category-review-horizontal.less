@@ -3,14 +3,15 @@
 .category-reviews-container {
 	display: flex;
 	flex-direction: column;
-	margin: 1em;
-	padding: 2.4em 0;
+	margin: 0 1em;
+	padding: 2.4em 0 0;
 	background: @white;
 
 	.category-reviews-wrapper {
 		overflow: scroll;
 		display: flex;
 		position: relative;
+
 		#review-highlight {
 			opacity: 0;
 			display: flex;
@@ -22,16 +23,19 @@
 			align-items: center;
 			background: rgba(0, 0, 0, 0.5);
 			.core-transition(opacity 0.3s ease-in-out);
+
 			&.active {
 				height: 100%;
 				display: flex;
 				z-index: 200;
 				opacity: 1;
 				margin-left: -1em;
+
 				.review-card.highlight {
 					display: flex;
 					margin: 0 auto;
 					width: 90%;
+
 					.review-content {
 						-webkit-line-clamp: initial;
 						overflow: visible;
@@ -40,19 +44,23 @@
 						white-space: normal;
 						max-height: none;
 					}
+
 					.review-title {
 						display: none;
 					}
+
 					.review-read-more {
 						display: none;
 					}
 				}
 			}
+
 			.review-card {
 				background-color: @core-white;
 				display: none;
 			}
 		}
+
 		.reviews-wrapper {
 			display: flex;
 			width: 270%;
@@ -66,21 +74,25 @@
 				&:first-child {
 					margin-left: 2rem;
 				}
+
 				&:last-child {
 					margin-right: 2rem;
 				}
+
 				.review-card-left {
 					.reviewer-name {
 						font-family: @font-family;
 						//font-weight: 500;
 					}
 				}
+
 				.review-card-right {
 					width: 50vw;
 
 					.review-content {
 						white-space: normal;
 					}
+
 					.review-title {
 						display: none;
 					}

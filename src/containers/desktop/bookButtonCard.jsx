@@ -1,26 +1,24 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
-import { Cookies, withCookies } from 'react-cookie';
-import smoothScroll from 'smoothscroll';
+import { withRouter } from 'next/router';
+import { Image } from '@headout/aer';
 import { setBookingDate } from 'Actions/booking';
 import EmbedSvg from 'Components/core/common/embedSVG';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import ContentBookButton from 'Components/desktop/contentBookButton';
-import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
-import LoginWrapper from 'Components/common/loginWrapper';
 import BestPriceGuaranteed from 'Components/desktop/bestPriceGuaranteed';
 import { DISNEY_SHOWS_PRODUCT_IDS } from 'Constants/constants';
 import DualMonthCalendar from './dualMonthBookingCalendar';
 import StateUtils from 'Utils/stateUtils';
-import ProductUtils from 'Utils/productUtils';
 import Gen from 'Utils/gen';
-import { topPosition } from 'Utils/scrollUtils';
+import ImageUtils from 'Utils/imageUtils';
 import { strings } from 'Constants/strings';
 import DateUtils from 'Utils/dateUtils';
 import Conditional from 'Components/core/common/conditional';
-import { showCashbackInfoSection } from 'Utils/bookingFlowUtils';
+import { CashbackBlock } from 'Components/common/cashbackBlock';
+import ProductPageSvg from 'Static/svg/product-page.svg';
+import EnvUtils from 'Utils/envUtils';
 
 const NUMBER_OF_TICKET_DOTS = 19;
 
@@ -30,7 +28,7 @@ class BookButtonCardClass extends React.PureComponent {
 		booking: PropTypes.object,
 		onDateChange: PropTypes.func.isRequired,
 		user: PropTypes.object,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object,
 		host: PropTypes.string.isRequired,
 	};
 
@@ -108,10 +106,10 @@ class BookButtonCardClass extends React.PureComponent {
 	};
 
 	getBookingCalendarHTML() {
-		const {booking, pricing, product} = this.props;
 		return (
 			<DualMonthCalendar
-				id={String(product.get('id'))}
+				shouldScrollIntoView
+				id={String(this.props.product.get('id'))}
 				onClose={() => this.setState({ isCalendarOpen: false })}
 				isGetTicketsClicked={this.state.isGetTicketsClicked}
 				useGetTicketsClicked={true}
@@ -121,36 +119,33 @@ class BookButtonCardClass extends React.PureComponent {
 					'dropdown-div',
 					'dropdown-svg',
 				]}
-				product={product}
-				boooking={booking}
-				pricing={pricing}
 			/>
 		);
 	}
 
 	showDateSelector = () => {
-		// Note: page should scroll to calendar top. But calendar is not in dom.
-		// Hence doing it in setState Callback
-		this.setState({ isCalendarOpen: !this.state.isCalendarOpen }, () => {
-			const domElement = document.querySelector('.basic-price-wrapper');
-			if (window.pageYOffset < 350) {
-				smoothScroll(topPosition(domElement), 800);
-			}
-		});
+		this.setState({ isCalendarOpen: !this.state.isCalendarOpen });
 	};
 
-	productPageSvg = require('Static/svg/product-page.svg');
-
-	cashWings = <EmbedSvg path={this.productPageSvg} symbolID='cash-wings' />;
+	cashWings = (
+		<Image
+			src={ImageUtils.getImgixUrl({
+				url: 'https://cdn-s3.headout.com/assets/gif/money.gif',
+			})}
+			width={3}
+			height={3}
+			tailwind='mr-.75'
+		/>
+	);
 
 	currencyTease = (
-		<EmbedSvg path={this.productPageSvg} symbolID='currency-tease' />
+		<EmbedSvg path={ProductPageSvg} symbolID='currency-tease' />
 	);
 
 	dropdownArrowSolid = (
 		<EmbedSvg
 			className='dropdown-svg'
-			path={this.productPageSvg}
+			path={ProductPageSvg}
 			symbolID='dropdown-arrow-solid'
 		/>
 	);
@@ -160,51 +155,17 @@ class BookButtonCardClass extends React.PureComponent {
 		const { isCalendarOpen } = this.state;
 		const { listingPrice, id } = product;
 		const isInventoryAvailable = !!listingPrice;
-		const cashbackText = ProductUtils.getCashbackString(product);
-		const cashbackAmount = ProductUtils.getCashbackAmount(product);
-		const tooltipText = user ? (
-			<div className='product-page-tooltip'>
-				<LSpan>
-					{strings.formatString(
-						strings.BBC_CASHBACK_INFO,
-						cashbackAmount || '',
-					)}
-				</LSpan>
-			</div>
-		) : (
-			<div>
-				<LSpan>
-					{strings.formatString(
-						strings.BBC_LOGIN_INFO,
-						cashbackAmount || '',
-					)}
-				</LSpan>
-				<LoginWrapper user={user} />
-			</div>
-		);
 		return (
 			<div>
 				<div className='product-main-book-now-card'>
 					<div className='content-wrapper'>
 						<div className='booker-bottom-wrapper'>
-							<Conditional
-								if={
-									cashbackText &&
-									showCashbackInfoSection(cookies, host)
-								}
-							>
-								<div className='cashback-info-section'>
-									<div className='display-flex'>
-										{this.cashWings}
-										<BreakupItemTooltip
-											text={cashbackText}
-											tooltipHTML={tooltipText}
-											position='tr'
-											triggerCondition='HOVER'
-										/>
-									</div>
-								</div>
-							</Conditional>
+							<CashbackBlock
+								product={product}
+								cookies={cookies}
+								host={host}
+								user={user}
+							/>
 							{isInventoryAvailable
 								? this.getBasicPriceWrapper()
 								: null}
@@ -216,7 +177,6 @@ class BookButtonCardClass extends React.PureComponent {
 								: null}
 							<ContentBookButton
 								openDateCalendar={this.onClickGetTickets}
-								id={id}
 							/>
 						</div>
 						{isInventoryAvailable &&
@@ -247,12 +207,14 @@ class BookButtonCardClass extends React.PureComponent {
 		);
 	}
 }
-const mapStateToProps = (state, ownProps) => ({
-	booking: StateUtils.getBooking(state, ownProps.id),
-	pricing: StateUtils.getPricing(state, ownProps.id),
-	user: StateUtils.getUser(state),
-	host: StateUtils.getHost(state),
-});
+const mapStateToProps = (state, ownProps) => {
+	const id = ownProps.router.query.id;
+	return {
+		booking: StateUtils.getBooking(state, id),
+		user: StateUtils.getUser(state),
+		host: StateUtils.getHost(state),
+	};
+};
 
 const mapDispatchToProps = dispatch => ({
 	onDateChange({ id, date }) {
@@ -263,4 +225,5 @@ const BookButtonCard = connect(
 	mapStateToProps,
 	mapDispatchToProps,
 )(BookButtonCardClass);
-export default withRouter(withCookies(BookButtonCard));
+
+export default withRouter(BookButtonCard);

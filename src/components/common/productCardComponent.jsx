@@ -1,11 +1,10 @@
 import React from 'react';
-import Link from 'next/link';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
-import { Cookies, withCookies } from 'react-cookie';
+import Link from 'next/link';
+import { withRouter } from 'next/router';
+import withCookies from 'HOC/withCookies';
 import Gen from 'Utils/gen';
-import { isAffiliate } from 'Utils/conciergeUtils';
 import EmbedSvg from '../core/common/embedSVG';
 import Price from './price';
 import ProductUtils from 'Utils/productUtils';
@@ -14,8 +13,9 @@ import LazyImage from '../core/common/lazyImage';
 import WishlistHeart from '../desktop/wishlistHeart';
 import { strings } from 'Constants/strings';
 import LSpan from '../core/common/localizedTags/localizedSpan';
+import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 
-class ProductCardComponentElements extends React.PureComponent {
+class ProductCardComponentElements extends React.Component {
 	constructor(props) {
 		super(props);
 		this.svg = require('Static/svg/feed-page.svg');
@@ -36,7 +36,7 @@ class ProductCardComponentElements extends React.PureComponent {
 	componentName = 'product-card';
 
 	render() {
-		const { city, productCard, paramLang, cookies, className } = this.props;
+		const { city, productCard, paramLang, className } = this.props;
 		const cityName =
 			city && this.props.showCityName ? city.get('displayName') : '';
 		const {
@@ -46,14 +46,15 @@ class ProductCardComponentElements extends React.PureComponent {
 			listingPrice,
 			averageRating,
 			reviewCount,
-			promotionLabel,
 			primaryCategory,
+			cancellationPolicy,
 		} = productCard;
+		const hasFreeCancellation = cancellationPolicy
+			? cancellationPolicy.get('cancellable')
+			: false;
 		const {
 			finalPrice,
 			originalPrice,
-			cashbackValue,
-			cashbackType,
 			bestDiscount,
 			currencyCode,
 			otherPricesExist,
@@ -64,51 +65,23 @@ class ProductCardComponentElements extends React.PureComponent {
 			productCard,
 			paramLang,
 		});
-		const cashbackRibbon =
-			cashbackValue > 0 && !isAffiliate(cookies) ? (
-				<div className='ribbon-label'>
-					{cashbackType === 'PERCENTAGE' ? (
-						`${cashbackValue}%`
-					) : (
-						<Price
-							className='core-font-size-reset'
-							currencyCode={currencyCode}
-							amount={cashbackValue}
-						/>
-					)}
-					{' CASHBACK'}
-				</div>
-			) : (
-				''
-			);
-		const promotionRibbon =
-			promotionLabel && !isAffiliate(cookies) ? (
-				<div className='ribbon-label'>{promotionLabel}</div>
-			) : (
-				''
-			);
 		return (
 			<div
 				className={`product-card-v2-wrapper ${className || ''} ${
 					cityName ? '' : 'no-city-name'
 				}`}
-				itemProp='offers'
+				itemProp='product'
 				itemScope
-				itemType='https://schema.org/Offer'
+				itemType='https://schema.org/Product'
 				onClick={this.handleClick}
 			>
 				<meta itemProp='url' content={productUrl} />
 				<meta itemProp='name' content={name} />
 				<meta itemProp='image' content={`https:${imageUrl}`} />
-				<div
-					className='product-card'
-					itemScope
-					itemType='https://schema.org/Product'
-				>
-					<meta itemProp='price' content={finalPrice} />
-					<meta itemProp='priceCurrency' content={currencyCode} />
-					<meta itemProp='url' content={productUrl} />
-					{promotionRibbon || cashbackRibbon}
+				<div className='product-card'>
+					<FreeCancellationRibbon
+						hasFreeCancellation={hasFreeCancellation}
+					/>
 					<div className='product-image-wrapper'>
 						<LazyImage
 							className='product-image'
@@ -132,15 +105,16 @@ class ProductCardComponentElements extends React.PureComponent {
 								})}
 							</div>
 						)}
-						<Link
-							className='product-title block'
-							href={productUrl}
-							onClick={this.handleClick}
-						>
-							{Gen.truncateWithEllipsis({
-								text: name,
-								limit: 68,
-							})}
+						<Link href={productUrl}>
+							<a
+								className='product-title block'
+								onClick={this.handleClick}
+							>
+								{Gen.truncateWithEllipsis({
+									text: name,
+									limit: 68,
+								})}
+							</a>
 						</Link>
 						<div className='product-detail'>
 							<div className='product-detail-left'>
@@ -158,13 +132,21 @@ class ProductCardComponentElements extends React.PureComponent {
 										</div>
 									</div>
 								) : null}
-								<div className='product-review-wrapper'>
+								<div
+									className='product-review-wrapper'
+									{...(averageRating && {
+										itemProp: 'aggregateRating',
+										itemScope: true,
+										itemType:
+											'https://schema.org/AggregateRating',
+									})}
+								>
 									<div
 										className={`product-card-rating-wrapper ${newArrivalClass}`}
 									>
 										{averageRating ? (
 											<div className='product-rating'>
-												<span>
+												<span itemProp='ratingValue'>
 													{averageRating.toFixed(1)}
 												</span>
 											</div>
@@ -177,18 +159,36 @@ class ProductCardComponentElements extends React.PureComponent {
 									</div>
 									<div className='product-review-count'>
 										<LSpan>
-											{averageRating
-												? `(${strings.formatString(
+											{averageRating ? (
+												<>
+													<meta
+														itemProp='ratingCount'
+														content={reviewCount}
+													/>
+													{strings.formatString(
 														strings.PRODUCT_CARD
 															.PREVIEW_COUNT,
 														reviewCount,
-												  )})`
-												: strings.CMN_NEWLY_ARRIVED}
+													)}
+												</>
+											) : (
+												strings.CMN_NEWLY_ARRIVED
+											)}
 										</LSpan>
 									</div>
 								</div>
 							</div>
-							<div className='product-detail-right'>
+							<div
+								className='product-detail-right'
+								itemScope
+								itemProp='offers'
+								itemType='https://schema.org/Offer'
+							>
+								<meta itemProp='price' content={finalPrice} />
+								<meta
+									itemProp='priceCurrency'
+									content={currencyCode}
+								/>
 								{otherPricesExist ? (
 									<div className='product-from-text'>
 										<LSpan>{strings.CMN_FROM}</LSpan>
@@ -227,17 +227,19 @@ ProductCardComponentElements.propTypes = {
 	className: PropTypes.string,
 	paramLang: PropTypes.string,
 	renderImageInServer: PropTypes.bool,
-	cookies: PropTypes.instanceOf(Cookies).isRequired,
+	cookies: PropTypes.object,
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const productCard = StateUtils.getProductCard(state, ownProps.id);
+	const { id, router } = ownProps;
+	const productCard = StateUtils.getProductCard(state, id);
 	const cityCode = productCard.get('cityCode');
 	const city = StateUtils.getCity(state, cityCode);
+	const paramLang = router.query.lang;
 	return {
 		productCard,
 		city,
-		paramLang: ownProps.lang,
+		paramLang,
 	};
 };
 

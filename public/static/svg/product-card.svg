@@ -1,0 +1,9 @@
+<svg xmlns='http://www.w3.org/2000/svg' version='1.1'>
+    <symbol id='close' viewBox="0 0 24 24">
+        <path d="M21.86 23.352l-9.943-9.943-9.86 9.86-1.41-1.408L10.509 12 .648 2.14 2.056.73l9.861 9.861L21.861.648l1.409 1.408L13.326 12l9.944 9.944z" fill="#BABABA" fill-rule="evenodd"/>
+    </symbol>
+    <symbol id='safety-icon' viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" stroke="#185332" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+</svg>

@@ -9,6 +9,7 @@ import {
 import PriceTag from 'Models/priceTag';
 import { EN } from 'Static/labels/english';
 import { strings } from 'Constants/strings';
+import Gen from 'Utils/gen';
 
 class PricingUtils {
 	static getAvailableDates({ inventoryList }) {
@@ -184,6 +185,13 @@ class PricingUtils {
 			.get('price');
 	}
 
+	static getListingPriceFromInventory(inventory) {
+		if (!inventory) return null;
+		return PricingUtils.getListingPriceFromPriceProfile(
+			inventory.get('finalPriceProfile'),
+		);
+	}
+
 	static getPriceTag(inventory, priceProfileMap, currency) {
 		if (!inventory) return null;
 		const priceProfile = inventory.get('finalPriceProfile');
@@ -226,7 +234,6 @@ class PricingUtils {
 
 	static getStructuredTimeList = (timeSlots, pricing, isSeatMap) => {
 		const { currency, priceProfileMap } = pricing;
-		const { localSymbol } = currency;
 		const structuredTimeSlots = [];
 		timeSlots.forEach(inventory => {
 			const { price, originalPrice } = PricingUtils.getPriceTag(
@@ -243,15 +250,15 @@ class PricingUtils {
 				boostersTextSeatmap = EN.VPVI_SELLING_FAST;
 				boostersText =
 					remaining === 1
-						? EN.VPVI_SEAT_LEFT
-						: strings.formatString(EN.VPVI_SEATS_LEFT, remaining);
+						? EN.VPVI_TICKET_LEFT
+						: strings.formatString(EN.VPVI_TICKETS_LEFT, remaining);
 			}
 			const timeSlot = inventory.get('startTime');
 			structuredTimeSlots.push({
 				timeSlot,
 				availability: true,
-				netPrice: `${localSymbol}${price}`,
-				originalPrice: `${localSymbol}${originalPrice}`,
+				netPrice: Gen.formatPrice(price, currency),
+				originalPrice: Gen.formatPrice(originalPrice, currency),
 				boosters: isSeatMap ? boostersTextSeatmap : boostersText,
 			});
 		});

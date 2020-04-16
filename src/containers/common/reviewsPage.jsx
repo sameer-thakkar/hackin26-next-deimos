@@ -11,7 +11,7 @@ import { fetchReviewsByTgid } from 'Thunks/review';
 import { changePage } from 'Actions/page';
 import embedScript from 'Components/common/embedScript';
 import { PAGE_TYPES, PRODUCT_BOOKING_STAGE } from 'Constants/constants';
-import UrlUtils from 'Utils/urlUtils';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
@@ -127,7 +127,7 @@ const getMetaScript = ({ store, params }) => {
 	);
 	const currentCityCode = state.getIn(['city', 'currentCityCode']);
 	const currentCity = state.getIn(['city', 'citiesMap', currentCityCode]);
-	if (!product || !currentCity) {
+	if (!product || !currentCity || !reviews) {
 		return null;
 	}
 	return ReviewsPageElements.getMetaScript({
@@ -169,7 +169,7 @@ const checkForRedirect = ({ store, location, params, cookies }) => {
 	const { id, lang } = params;
 	const url = `${location.pathname}${location.search}`;
 	return fetch(
-		`${UrlUtils.getApiCDNBaseUrl({
+		`${getApiCDNBaseUrl({
 			state: store.getState(),
 		})}/api/v2/tour-group/basic-info/get/id/${id}`,
 	)
@@ -216,10 +216,7 @@ const serverFunctions = {
 	prePush: checkForRedirect,
 	preRender,
 };
-const connectReviewsPage = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-);
+const connectReviewsPage = connect(mapStateToProps, mapDispatchToProps);
 
 export default ReviewsPageElements;
 export { serverFunctions, connectReviewsPage };
