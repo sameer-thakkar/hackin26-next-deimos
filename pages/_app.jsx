@@ -379,6 +379,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	}
 	const isServer = !!req;
 	const host = cookies[COOKIE.ORIGINAL_HOST_URL];
+	console.log('host cookies', cookies); //eslint-disable-line
 	if (isServer) {
 		initCookies(req, res, ctx);
 		await store.dispatch(
