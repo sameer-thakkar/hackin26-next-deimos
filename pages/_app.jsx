@@ -40,7 +40,6 @@ import EnvUtils from 'Utils/envUtils';
 import 'Utils/nodeFillers';
 import {
 	getLocationObjectFromRouter,
-	getBaseUrl,
 	getApiString,
 	doesLocationIncludeString,
 	getCurrencyFromUrl,
@@ -373,8 +372,8 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		}
 	}
 	const isServer = !!req;
-	const host = cookies[COOKIE.ORIGINAL_HOST_URL] || getBaseUrl();
-	console.log('host', cookies[COOKIE.ORIGINAL_HOST_URL]); // eslint-disable-line
+	const host = cookies[COOKIE.ORIGINAL_HOST_URL];
+	console.log('host', host, req, res); // eslint-disable-line
 	if (isServer) {
 		initCookies(req, res, ctx);
 		await store.dispatch(
