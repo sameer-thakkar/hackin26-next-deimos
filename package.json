@@ -19,7 +19,10 @@
 		"syncDeimosDeoxys": "node syncDeimosDeoxys.js copySrcFromDeimosToDeoxys",
 		"syncDeoxysDeimos": "node syncDeimosDeoxys.js copySrcFromDeoxysToDeimos",
 		"lint": "eslint deimos pages --ext js,jsx",
-		"lint:fix": "eslint --fix deimos pages"
+		"lint:fix": "eslint --fix deimos pages",
+		"analyze": "cross-env ANALYZE=true next build",
+		"analyze:server": "cross-env BUNDLE_ANALYZE=server next build",
+		"analyze:browser": "cross-env BUNDLE_ANALYZE=browser next build"
 	},
 	"husky": {
 		"hooks": {
@@ -28,6 +31,7 @@
 	},
 	"dependencies": {
 		"@headout/aer": "git+https://79a51ca7a1dd4d382d4719fc1e4f50f24605ab7a:x-oauth-basic@github.com/headout/aer.git#57f92b1b4d012c36fdefde25e508e194472fa2a3",
+		"@next/bundle-analyzer": "^9.3.5",
 		"@zeit/next-css": "^1.0.1",
 		"algoliasearch": "^3.27.0",
 		"babel-plugin-extensible-destructuring": "^4.2.0",
@@ -103,6 +107,7 @@
 		"babel-eslint": "^10.1.0",
 		"babel-plugin-inline-react-svg": "^1.1.0",
 		"babel-plugin-module-resolver": "^3.2.0",
+		"cross-env": "^7.0.2",
 		"eslint": "4.18.1",
 		"eslint-config-airbnb": "16.1.0",
 		"eslint-config-prettier": "^6.0.0",
