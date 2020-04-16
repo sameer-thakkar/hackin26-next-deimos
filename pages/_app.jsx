@@ -96,6 +96,7 @@ class AppElements extends App {
 	componentDidMount() {
 		const { store, cookies } = this.props;
 		const host = cookies[COOKIE.ORIGINAL_HOST_URL];
+		console.log('DID Mount', cookies, host); //eslint-disable-line
 		this.setState({ pageLoaded: true });
 		store.dispatch(pingSession());
 		this.setCustomDimension();
