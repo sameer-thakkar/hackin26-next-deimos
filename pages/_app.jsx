@@ -373,7 +373,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		}
 	}
 	const isServer = !!req;
-	const host = (req && req.headers.host) || getBaseUrl();
+	const host = cookies[COOKIE.ORIGINAL_HOST_URL] || getBaseUrl();
 	if (isServer) {
 		initCookies(req, res, ctx);
 		await store.dispatch(
