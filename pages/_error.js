@@ -9,6 +9,7 @@ import DesktopError from 'Containers/desktop/error';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 /*Redux Thunks/Actions */
 import { changePage } from 'Actions/page';
@@ -16,7 +17,6 @@ import { fetchCities } from 'Thunks/city';
 
 /* Constants */
 import { PAGE_TYPES } from 'Constants/constants';
-import { getLocationObjectFromRouter } from '../deimos/src/utils/urlUtils';
 
 const Error = props => {
 	const { statusCode } = props;
