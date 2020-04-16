@@ -404,7 +404,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 				host,
 			}),
 		);
-		const domainConfig = getDomainConfig(req.headers.host);
+		const domainConfig = getDomainConfig(host);
 		await store.dispatch(domainConfig);
 	}
 	const cityCode =
