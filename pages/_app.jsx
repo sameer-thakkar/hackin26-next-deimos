@@ -340,6 +340,7 @@ class AppElements extends App {
 
 AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const { query, store, req, res, pathname, asPath } = ctx;
+	console.log('Request', req); //eslint-disable-line
 	const userAgent = req ? req.headers['user-agent'] : navigator.userAgent;
 	const deviceType = PlatformUtils.deviceType(userAgent);
 	const cookies = req ? cookie.get(ctx) : cookie.get();
