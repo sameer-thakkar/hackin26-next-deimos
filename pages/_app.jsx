@@ -16,7 +16,7 @@ import { fetchCurrencies } from 'Thunks/currency';
 import { pingSession } from 'Thunks/session';
 import { fetchLanguages } from 'Thunks/language';
 import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
-import { setUserAgent, setHost } from 'Actions/device';
+import { setUserAgent } from 'Actions/device';
 import { changeCity } from 'Actions/city';
 import { changeCurrency } from 'Actions/currency';
 import { changeLanguage } from 'Actions/language';
@@ -94,8 +94,7 @@ class AppElements extends App {
 	};
 
 	componentDidMount() {
-		const { store, cookies } = this.props;
-		const host = cookies[COOKIE.ORIGINAL_HOST_URL];
+		const { store } = this.props;
 		this.setState({ pageLoaded: true });
 		store.dispatch(pingSession());
 		this.setCustomDimension();
@@ -105,11 +104,6 @@ class AppElements extends App {
 		);
 		Router.events.on('routeChangeComplete', () =>
 			this.setState({ pageLoaded: true }),
-		);
-		store.dispatch(
-			setHost({
-				host,
-			}),
 		);
 	}
 
@@ -230,7 +224,6 @@ class AppElements extends App {
 
 	render() {
 		const {
-			host,
 			currentPage,
 			Component,
 			pageProps,
@@ -319,7 +312,7 @@ class AppElements extends App {
 					<SmartLook key='smartlook' cookies={fromJS(cookies)} />
 					<Vero key='vero' />
 					<HasOffers key='has-offers' />
-					<WhyHeadoutStrip key='whyHeadoutStrip' host={host} />
+					<WhyHeadoutStrip key='whyHeadoutStrip' />
 					<Conditional if={this.shouldShowBreadcrumbs()}>
 						<BreadCrumbs params={query} currentPage={currentPage} />
 					</Conditional>
@@ -340,7 +333,6 @@ class AppElements extends App {
 
 AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const { query, store, req, res, pathname, asPath } = ctx;
-	console.log('Request', req); //eslint-disable-line
 	const userAgent = req ? req.headers['user-agent'] : navigator.userAgent;
 	const deviceType = PlatformUtils.deviceType(userAgent);
 	const cookies = req ? cookie.get(ctx) : cookie.get();
@@ -348,7 +340,6 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const cookieLang = cookies[COOKIE.CONTENT_LANG];
 	const paramLang = query.lang;
 	const queryLang = getLanguageFromUrl(location);
-	const host = cookies[COOKIE.ORIGINAL_HOST_URL];
 	if (paramLang && !ACTIVE_LANGUAGE_CODES.includes(paramLang)) {
 		redirectTo(res, `/en${location.asPath}`);
 	}
@@ -381,6 +372,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	}
 	const isServer = !!req;
 	if (isServer) {
+		const host = req.headers.host;
 		initCookies(req, res, ctx);
 		await store.dispatch(
 			changeCurrency({
@@ -406,7 +398,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		await store.dispatch(
 			setUserAgent({
 				userAgent,
-				host: cookie.get(ctx)[COOKIE.ORIGINAL_HOST_URL],
+				host,
 			}),
 		);
 		const domainConfig = getDomainConfig(host);
@@ -440,7 +432,6 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const serverStatusCode = ErrorCode(pageStatusCode, APIServerStatusCode);
 	return {
 		pageProps,
-		host,
 		cookies,
 		currentPage: StateUtils.getCurrentPage(store.getState()),
 		deviceType,
