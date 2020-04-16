@@ -278,7 +278,7 @@ class AppElements extends App {
 						<PageLoader />
 					</Conditional>
 					<Notifications key='notifications' />
-					<CommonHeader cookies={cookies} />
+					<CommonHeader />
 					<Conditional if={!isHelpPage}>
 						<LiveChat />
 					</Conditional>
