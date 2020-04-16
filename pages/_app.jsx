@@ -347,6 +347,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const cookieLang = cookies[COOKIE.CONTENT_LANG];
 	const paramLang = query.lang;
 	const queryLang = getLanguageFromUrl(location);
+	const host = cookies[COOKIE.ORIGINAL_HOST_URL];
 	if (paramLang && !ACTIVE_LANGUAGE_CODES.includes(paramLang)) {
 		redirectTo(res, `/en${location.asPath}`);
 	}
@@ -378,8 +379,6 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		}
 	}
 	const isServer = !!req;
-	const host = cookies[COOKIE.ORIGINAL_HOST_URL];
-	console.log('host cookies', cookies); //eslint-disable-line
 	if (isServer) {
 		initCookies(req, res, ctx);
 		await store.dispatch(
@@ -406,7 +405,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		await store.dispatch(
 			setUserAgent({
 				userAgent,
-				host,
+				host: cookie.get(ctx)[COOKIE.ORIGINAL_HOST_URL],
 			}),
 		);
 		const domainConfig = getDomainConfig(host);
