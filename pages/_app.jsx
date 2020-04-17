@@ -13,7 +13,6 @@ import { fromJS } from 'immutable';
 import { setServerPageStatus } from 'Actions/serverStatus';
 import { fetchCities } from 'Thunks/city';
 import { fetchCurrencies } from 'Thunks/currency';
-import { pingSession } from 'Thunks/session';
 import { fetchLanguages } from 'Thunks/language';
 import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
 import { setUserAgent } from 'Actions/device';
@@ -94,9 +93,7 @@ class AppElements extends App {
 	};
 
 	componentDidMount() {
-		const { store } = this.props;
 		this.setState({ pageLoaded: true });
-		store.dispatch(pingSession());
 		this.setCustomDimension();
 		this.handleUrlParameters();
 		Router.events.on('routeChangeStart', () =>
