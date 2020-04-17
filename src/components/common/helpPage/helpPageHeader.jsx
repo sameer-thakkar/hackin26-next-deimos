@@ -4,11 +4,11 @@ import PlatformUtils from 'Utils/platformUtils';
 import { Link } from 'react-router';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/core/common/conditional';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import { doesLocationIncludeString } from 'Utils/urlUtils';
 import PropTypes from 'prop-types';
 
-const Header = ({ location }) => (
+const Header = ({ router: location }) => (
 	<div id='help-page-header'>
 		<div className='help-page-header'>
 			<div
