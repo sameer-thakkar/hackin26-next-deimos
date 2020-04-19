@@ -61,21 +61,17 @@ import LiveChat from 'Containers/common/liveChat';
 import StickyBanner from 'Containers/common/stickyBanners';
 import TimeUrgencyBanner from 'Containers/common/timeUrgencyBanner';
 import TimeUrgencyPopup from 'Containers/common/timeUrgencyPopup';
-import SmartLook from 'Components/common/smartLook';
 import Vero from 'Components/common/vero';
 import HasOffers from 'Components/common/hasOffers';
 import ServiceWorker from 'Components/common/serviceWorker';
 import WhyHeadoutStrip from 'Components/desktop/whyHeadoutStrip';
 import FacebookSDK from 'Components/common/facebookSDK';
-import SiftAnalytics from 'Components/common/sift';
 import Conditional from 'Components/core/common/conditional';
-import embedScript from 'Components/common/embedScript';
 import PageLoader from 'Components/core/common/pageLoader';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 import Error from './_error';
 
 /* Constants */
-import schemaMetaData from 'Constants/schema';
 import {
 	CUSTOM_DIMENSIONS_KEYS,
 	COOKIE,
@@ -250,14 +246,6 @@ class AppElements extends App {
 		});
 		return (
 			<Provider store={store}>
-				<Head>
-					{embedScript({
-						id: 'appSchemaMetaData',
-						type: 'application/ld+json',
-						scriptAsString: JSON.stringify(schemaMetaData),
-						isServer: true,
-					})}
-				</Head>
 				<GoogleTranslate
 					location={location}
 					paramLang={paramLang}
@@ -305,8 +293,6 @@ class AppElements extends App {
 						location={location}
 					/>
 					<FacebookSDK key='fb-sdk' />
-					<SiftAnalytics key='sift-sdk' />
-					<SmartLook key='smartlook' cookies={fromJS(cookies)} />
 					<Vero key='vero' />
 					<HasOffers key='has-offers' />
 					<WhyHeadoutStrip key='whyHeadoutStrip' />

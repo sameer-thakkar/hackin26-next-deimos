@@ -10,6 +10,8 @@ import {
 } from 'Server/initializeTrackingScripts';
 import { isWhitelabel } from 'Utils/hostUtils';
 import StateUtils from 'Utils/stateUtils';
+import embedScript from 'Components/common/embedScript';
+import schemaMetaData from 'Constants/schema';
 
 class MyDocument extends Document {
 	static async getInitialProps(ctx) {
@@ -151,12 +153,12 @@ class MyDocument extends Document {
 							href='/static/favicons/favicon.ico'
 						/>
 					)}
-					{isWhitelabelHost ? null : (
-						<link
-							rel='manifest'
-							href='/static/json/manifest.json'
-						/>
-					)}
+					{/*{isWhitelabelHost ? null : (*/}
+					{/*	<link*/}
+					{/*		rel='manifest'*/}
+					{/*		href='/static/json/manifest.json'*/}
+					{/*	/>*/}
+					{/*)}*/}
 					{isWhitelabelHost ? null : (
 						<link
 							rel='mask-icon'
@@ -214,6 +216,12 @@ class MyDocument extends Document {
 						type='application/opensearchdescription+xml'
 						title='headout.com'
 					/>
+					{embedScript({
+						id: 'appSchemaMetaData',
+						type: 'application/ld+json',
+						scriptAsString: JSON.stringify(schemaMetaData),
+						isServer: true,
+					})}
 				</Head>
 				<body>
 					<Main />
