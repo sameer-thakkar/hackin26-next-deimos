@@ -1,4 +1,5 @@
 const withImages = require('next-images');
+const Uglify = require('terser-webpack-plugin');
 const withCSS = require('@zeit/next-css');
 const aliases = require('./alias-config');
 const NODE_VARS = require('./config/vars');
@@ -21,6 +22,10 @@ module.exports = withBundleAnalyzer(
 						fs: 'empty',
 					};
 				}
+				config.plugins = config.plugins.filter(
+					plugin => plugin.constructor.name !== 'UglifyJsPlugin',
+				);
+				config.plugins.push(new Uglify());
 				return config;
 			},
 			env: {
