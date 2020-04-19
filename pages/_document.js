@@ -216,12 +216,9 @@ class MyDocument extends Document {
 						type='application/opensearchdescription+xml'
 						title='headout.com'
 					/>
-					{embedScript({
-						id: 'appSchemaMetaData',
-						type: 'application/ld+json',
-						scriptAsString: JSON.stringify(schemaMetaData),
-						isServer: true,
-					})}
+					<script id='appSchemaMetaData' type='application/ld+json'>
+						{JSON.stringify(schemaMetaData)}
+					</script>
 				</Head>
 				<body>
 					<Main />
