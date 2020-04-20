@@ -60,52 +60,59 @@ CityPage.getInitialProps = async ({ store, query, req, res }) => {
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentCityCode = Gen.getSanitizedCityName(city);
 	await store.dispatch(changePage(PAGE_TYPES.CITY_FEED));
-	await store.dispatch(fetchCities());
 	await store.dispatch(changeCity({ cityCode: currentCityCode }));
-	await store.dispatch(
-		fetchCityFeed({
-			cityCode: currentCityCode,
-			depth: 1,
-			lang,
-		}),
-	);
+	await Promise.all([
+		store.dispatch(fetchCities()),
+		store.dispatch(
+			fetchCityFeed({
+				cityCode: currentCityCode,
+				depth: 1,
+				lang,
+			})),
+	]);
 	if (PlatformUtils.isDesktop()) {
-		await store.dispatch(fetchSuperCategoriesAll({ lang }));
-		await store.dispatch(
-			fetchProductList({
-				cityCode: currentCityCode,
-				params: `sort-type=${SORT_TYPE.RECOMMENDED}`,
-				lang,
-				req,
-			}),
-		);
-		await store.dispatch(
-			fetchBanners({
-				cityCode: currentCityCode,
-				params: `platform=${BANNERS_PLATFORM.DESKTOP}`,
-			}),
-		);
+		await Promise.all([
+			store.dispatch(fetchSuperCategoriesAll({ lang })),
+			store.dispatch(
+				fetchProductList({
+					cityCode: currentCityCode,
+					params: `sort-type=${SORT_TYPE.RECOMMENDED}`,
+					lang,
+					req,
+				}),
+			),
+			store.dispatch(
+				fetchBanners({
+					cityCode: currentCityCode,
+					params: `platform=${BANNERS_PLATFORM.DESKTOP}`,
+				}),
+			),
+		]);
+
 	} else {
-		await store.dispatch(
-			fetchProductList({
-				cityCode: currentCityCode,
-				params: `sort-type=${SORT_TYPE.TRENDING}`,
-				lang,
-			}),
-		);
-		await store.dispatch(
-			fetchProductList({
-				cityCode: currentCityCode,
-				params: `sort-type=${SORT_TYPE.POPULARITY}`,
-				lang,
-			}),
-		);
-		await store.dispatch(
-			fetchBanners({
-				cityCode: currentCityCode,
-				params: `platform=${BANNERS_PLATFORM.MOBILE}`,
-			}),
-		);
+		await Promise.all([
+			store.dispatch(
+				fetchProductList({
+					cityCode: currentCityCode,
+					params: `sort-type=${SORT_TYPE.TRENDING}`,
+					lang,
+				}),
+			),
+			store.dispatch(
+				fetchProductList({
+					cityCode: currentCityCode,
+					params: `sort-type=${SORT_TYPE.POPULARITY}`,
+					lang,
+				}),
+			),
+			store.dispatch(
+				fetchBanners({
+					cityCode: currentCityCode,
+					params: `platform=${BANNERS_PLATFORM.MOBILE}`,
+				}),
+			),
+		]);
+
 	}
 
 	return {

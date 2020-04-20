@@ -400,9 +400,11 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 			}),
 		);
 	}
-	await store.dispatch(fetchCities());
-	await store.dispatch(fetchCurrencies());
-	await store.dispatch(fetchLanguages());
+	await Promise.all([
+		store.dispatch(fetchCities()),
+		store.dispatch(fetchCurrencies()),
+		store.dispatch(fetchLanguages()),
+	]);
 	const pageProps = Component.getInitialProps
 		? await Component.getInitialProps(ctx)
 		: {};
