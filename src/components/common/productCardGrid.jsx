@@ -65,29 +65,36 @@ class ProductCardGrid extends React.PureComponent {
 	}
 
 	render() {
-		const { pathname } = this.props.location;
-		const nextPageQueryMap = new Map({ offset: this.props.nextOffset });
-		const prevPageQueryMap = new Map({ offset: this.props.prevOffset });
+		const {
+			location,
+			nextOffset,
+			prevOffset,
+			className,
+			showMoreItem,
+		} = this.props;
+		const { pathname, href } = location;
+		const nextPageQueryMap = new Map({ offset: nextOffset });
+		const prevPageQueryMap = new Map({ offset: prevOffset });
 		const nextPageQueryPath = getMergedQueryParams(
-			this.props.location,
+			location,
 			nextPageQueryMap,
 		);
 		const prevPageQueryPath = getMergedQueryParams(
-			this.props.location,
+			location,
 			prevPageQueryMap,
 		);
 		return (
-			<div
-				className={`product-list-wrapper ${this.props.className || ''}`}
-			>
+			<div className={`product-list-wrapper ${className || ''}`}>
 				<div className='product-grid-wrapper'>
 					{this.getProductCards()}
 				</div>
-				{this.props.showMoreItem ? null : (
+				{showMoreItem ? null : (
 					<div className='display-flex'>
-						{this.props.prevOffset !== null &&
-						this.props.prevOffset >= 0 ? (
-							<Link href={`${pathname}?${prevPageQueryPath}`}>
+						{prevOffset !== null && prevOffset >= 0 ? (
+							<Link
+								as={`${href}?${prevPageQueryPath}`}
+								href={`${pathname}?${prevPageQueryPath}`}
+							>
 								<a className='block'>
 									<div className='show-more'>
 										<span>Previous</span>
@@ -95,9 +102,11 @@ class ProductCardGrid extends React.PureComponent {
 								</a>
 							</Link>
 						) : null}
-						{this.props.nextOffset !== null &&
-						this.props.nextOffset > 0 ? (
-							<Link href={`${pathname}?${nextPageQueryPath}`}>
+						{nextOffset !== null && nextOffset > 0 ? (
+							<Link
+								as={`${href}?${nextPageQueryPath}`}
+								href={`${pathname}?${nextPageQueryPath}`}
+							>
 								<a className='block'>
 									<div className='show-more'>
 										<span>Next</span>
