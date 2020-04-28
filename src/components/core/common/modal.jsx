@@ -44,6 +44,7 @@ class Modal extends React.Component {
 			containerHideClassName,
 			contentClassName,
 			onRequestClose,
+			children,
 		} = this.props;
 		return open ? (
 			<div
@@ -65,7 +66,7 @@ class Modal extends React.Component {
 						e.preventDefault();
 					}}
 				>
-					{this.props.children}
+					{children}
 				</div>
 			</div>
 		) : null;

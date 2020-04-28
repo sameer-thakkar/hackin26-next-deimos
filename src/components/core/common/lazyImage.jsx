@@ -3,8 +3,15 @@ import PropTypes from 'prop-types';
 import Image from './image';
 import wrapWithOnVisible from './wrapWithOnVisible';
 
-const LazyImage = props => {
-	const { visible, render, preventLoadJerk, ...otherProps } = props;
+const LazyImageComp = props => {
+	const {
+		visible,
+		render,
+		preventLoadJerk,
+		height,
+		width,
+		...otherProps
+	} = props;
 	const shouldRender = visible || render;
 	if (
 		preventLoadJerk &&
@@ -16,30 +23,38 @@ const LazyImage = props => {
 			<div
 				style={{
 					display: 'inline-block',
-					paddingBottom: `${(otherProps.height / otherProps.width) *
-						100}%`,
+					paddingBottom: `${(height / width) * 100}%`,
 				}}
 			>
 				&nbsp;
 			</div>
 		);
 	}
-	return <Image render={shouldRender} {...otherProps} />;
+	return (
+		<Image
+			render={shouldRender}
+			width={width}
+			height={height}
+			{...otherProps}
+		/>
+	);
 };
 
-LazyImage.defaultProps = {
+LazyImageComp.defaultProps = {
 	preventLoadJerk: false,
 	visible: false,
 };
 
-LazyImage.propTypes = {
+LazyImageComp.propTypes = {
 	preventLoadJerk: PropTypes.bool,
 	visible: PropTypes.bool,
 	render: PropTypes.bool,
+	height: PropTypes.number,
+	width: PropTypes.number,
 };
 
-const LazyImageWrapper = wrapWithOnVisible(LazyImage, {
+const LazyImage = wrapWithOnVisible(LazyImageComp, {
 	percent: -20,
 });
 
-export default LazyImageWrapper;
+export default LazyImage;

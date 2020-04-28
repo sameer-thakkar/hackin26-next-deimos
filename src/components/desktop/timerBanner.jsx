@@ -15,6 +15,7 @@ import {
 import DangerousHTML from '../core/common/dangerousHTML';
 import EnvUtils from 'Utils/envUtils';
 import { doesLocationIncludeString } from 'Utils/urlUtils';
+import FeedPageSvg from 'Static/svg/feed-page.svg';
 
 const BannerWrapper = styled.div`
 	background-color: #000;
@@ -96,24 +97,18 @@ const Partition = styled.div`
 	margin: ${props => (props.show ? '0 4em' : '0')};
 `;
 
-class TimerBanner extends React.PureComponent {
+class TimerBanner extends React.Component {
 	static propTypes = {
 		location: PropTypes.object,
 		city: PropTypes.object,
 		params: PropTypes.object,
 	};
 
-	constructor(props) {
-		super(props);
-		this.state = {
-			timeRemaining: false,
-			isNegativeTime: true,
-			isModelOpen: true,
-		};
-		const { location, city, params } = this.props;
-		this.bannerInfo = Gen.getBannerInfo(location, city, params);
-		this.closeIconSVG = require('Static/svg/feed-page.svg');
-	}
+	state = {
+		timeRemaining: false,
+		isNegativeTime: true,
+		isModalOpen: true,
+	};
 
 	componentDidMount() {
 		if (this.bannerInfo.isValid && this.bannerInfo.d) {
@@ -134,13 +129,13 @@ class TimerBanner extends React.PureComponent {
 
 	onBannerClose = () => {
 		this.setState({
-			isModelOpen: false,
+			isModalOpen: false,
 		});
 	};
 
 	getCloseIconHTML = () => (
 		<div className='close-banner' onClick={this.onBannerClose}>
-			<EmbedSVG path={this.closeIconSVG} symbolID={'cancel-icon'} />
+			<EmbedSVG path={FeedPageSvg} symbolID={'cancel-icon'} />
 		</div>
 	);
 
@@ -298,7 +293,7 @@ class TimerBanner extends React.PureComponent {
 	};
 
 	clearTimer = () => {
-		window.clearInterval(this.timer);
+		clearInterval(this.timer);
 	};
 
 	timeRemaining = duration => {
@@ -316,6 +311,12 @@ class TimerBanner extends React.PureComponent {
 			});
 		}
 	};
+
+	bannerInfo = Gen.getBannerInfo(
+		this.props.location,
+		this.props.city,
+		this.props.params,
+	);
 
 	handlePrimaryBannerClick = action => {
 		const { c: code, isBannerSticky = false } = this.bannerInfo;
@@ -369,9 +370,9 @@ class TimerBanner extends React.PureComponent {
 			return null;
 		}
 		const { d: expiryTime } = this.bannerInfo;
-		const { timeRemaining: time, isNegativeTime, isModelOpen } = this.state;
+		const { timeRemaining: time, isNegativeTime, isModalOpen } = this.state;
 		// Don't want to show this as the expiry for the code is already passed.
-		if ((expiryTime && (!time || isNegativeTime)) || !isModelOpen) {
+		if ((expiryTime && (!time || isNegativeTime)) || !isModalOpen) {
 			return null;
 		}
 		const {

@@ -9,14 +9,15 @@ import { NL } from 'Static/labels/nederlands';
 import { ZH } from 'Static/labels/chinese';
 import { JA } from 'Static/labels/japanese';
 
-export const strings = new LocalizedStrings({
-	en: EN,
-	es: ES,
-	fr: FR,
-	it: IT,
-	de: DE,
-	pt: PT,
-	nl: NL,
-	zh: ZH,
-	ja: JA,
-});
+export const strings =
+	new LocalizedStrings({
+		en: EN,
+		es: ES,
+		fr: FR,
+		it: IT,
+		de: DE,
+		pt: PT,
+		nl: NL,
+		zh: ZH,
+		ja: JA,
+	}) || EN;

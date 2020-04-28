@@ -12,7 +12,7 @@ class SingleDateElem extends React.PureComponent {
 		id: PropTypes.string.isRequired,
 		product: PropTypes.object.isRequired,
 		booking: PropTypes.object.isRequired,
-		inventory: PropTypes.object.isRequired,
+		inventory: PropTypes.object,
 		inventoryStructure: PropTypes.string.isRequired,
 		onDateChange: PropTypes.func.isRequired,
 		onTimeChange: PropTypes.func.isRequired,

@@ -17,6 +17,7 @@ import {
 	PAGE_TYPES,
 	POST_CHECKOUT_STAGES,
 	PROFILE_TYPE,
+	NON_BOOKING_FLOW_REGEX,
 } from 'Constants/constants';
 import fetch from './fetchWrapper';
 import PricingUtils from './pricingUtils';
@@ -100,6 +101,9 @@ export const getCurrentBookingStage = location => {
 
 export const isBookingFlowPage = ({ currentPage, location }) =>
 	currentPage === PAGE_TYPES.BOOKING || getCurrentBookingStage(location);
+
+export const isNonBookingFlowPage = location =>
+	NON_BOOKING_FLOW_REGEX.test(location.asPath);
 
 export const hideFooterOnMobileBookingFlow = ({ location, host }) =>
 	getCurrentBookingStage(location) !== BOOKING_FLOW_STAGE.CONFIRMATION ||

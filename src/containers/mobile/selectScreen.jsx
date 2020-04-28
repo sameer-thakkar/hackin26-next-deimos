@@ -44,6 +44,7 @@ class selectScreen extends React.PureComponent {
 		inventoryStructure: PropTypes.string.isRequired,
 		inventoryList: PropTypes.object.isRequired,
 		setBookingVariant: PropTypes.func.isRequired,
+		inventory: PropTypes.object,
 	};
 
 	state = {
@@ -236,7 +237,7 @@ class selectScreen extends React.PureComponent {
 			showLoader,
 			isNextAvailableDateClick,
 		} = this.state;
-		const { inventoryStructure, id, children } = this.props;
+		const { inventoryStructure, id, children, inventory } = this.props;
 		const isSingleDateProduct = BookingFlowUtils.isSingleDateProduct(
 			inventoryStructure,
 		);
@@ -280,7 +281,7 @@ class selectScreen extends React.PureComponent {
 					<BookingCalendar id={id} onClose={this.onCalendarClose} />
 				) : null}
 				{children}
-				{showLoader && !isCalendarOpen ? (
+				{showLoader && !isCalendarOpen && inventory ? (
 					<PageLoader className={'more-date-loader'} />
 				) : null}
 			</div>
@@ -313,6 +314,7 @@ const mapStateToProps = (state, ownProps) => {
 		selectedTourId,
 		selectedTime,
 		inventoryStructure,
+		inventory: StateUtils.getInventory(state, id),
 		inventoryList,
 	};
 };

@@ -71,19 +71,17 @@ class Image extends React.PureComponent {
 
 	render() {
 		const { render } = this.state;
-		const { height } = this.props;
+		const { height, url } = this.props;
 		const otherProps = this.getOtherProps();
 		/* eslint-disable jsx-a11y/img-has-alt */
 		if (render) {
 			return this.getRenderedImage();
 		}
 		return (
-			<React.Fragment>
-				<LazyLoad height={height}>
-					<noscript>{this.getRenderedImage()}</noscript>
-					<img data-src={this.props.url} {...otherProps} />
-				</LazyLoad>
-			</React.Fragment>
+			<LazyLoad height={height}>
+				<noscript>{this.getRenderedImage()}</noscript>
+				<img data-src={url} {...otherProps} />
+			</LazyLoad>
 		);
 		/* eslint-enable jsx-a11y/img-has-alt */
 	}

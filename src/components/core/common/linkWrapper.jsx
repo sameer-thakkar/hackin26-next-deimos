@@ -8,8 +8,8 @@ const LinkWrapper = ({
 	noLinkCondition,
 	children,
 	className,
-	linkProps,
 	href,
+	...linkProps
 }) => {
 	switch (true) {
 		case noLinkCondition:
@@ -18,6 +18,7 @@ const LinkWrapper = ({
 			return (
 				<a
 					rel='noopener noreferrer'
+					target='_blank'
 					className={className}
 					href={url}
 					{...linkProps}

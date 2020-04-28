@@ -103,7 +103,7 @@ const CloseModal = styled.div`
 const TermsAndCondition = styled.span`
 	font-size: 1.2em;
 	font-family: Graphik;
-	color: '#545454';
+	color: #545454;
 	line-height: 1.3;
 	font-weight: normal;
 	margin-top: 1em;

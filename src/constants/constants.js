@@ -1159,3 +1159,12 @@ export const QUERY_PARAM = {
 	SELECTOR: 'selector',
 	RETAIN: 'retain',
 };
+
+export const HEADOUT_FROM_HOME = {
+	IMAGE: 'https://cdn-imgix-open.headout.com/headout-from-home/popup.jpg',
+	LINK: 'https://blog.headout.com/virtual-tour-world/',
+	LOCAL_STORE_KEY: 'headout_from_home_popup_closed',
+	WAIT_TIME: 25000,
+};
+
+export const NON_BOOKING_FLOW_REGEX = /^((?!book|payment-verification|confirmation).)*$/;

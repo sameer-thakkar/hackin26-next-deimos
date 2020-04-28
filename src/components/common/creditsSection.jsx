@@ -189,7 +189,7 @@ class CreditsSectionElements extends React.Component {
 								? strings.PROFILE_PAGE.CREDITS_SECTION
 										.TOTAL_CREDITS.TITLE
 								: strings.PROFILE_PAGE.CREDITS_SECTION
-										.EMPTY_CREDITS.NOTE}
+										.EMPTY_CREDITS.TITLE}
 						</LH4>
 					</div>
 					{walletCredits > 0 ? (
