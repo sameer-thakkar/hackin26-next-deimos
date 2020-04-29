@@ -1143,4 +1143,10 @@ export const IT = {
 		LIVE: 'Live Status Updates',
 		TRACK_ATTRACTION: 'Check Attraction Status',
 	},
+	HEADOUT_FROM_HOME: {
+		TITLE: 'Stare sempre a casa ti annoia?',
+		DESC:
+			'Beh, smetti pure di sbuffare: abbiamo trovato la soluzione che ti permetterà di esplorare il mondo senza doverti alzare dal divano.',
+		CTA: 'PARTIAMO!',
+	},
 };

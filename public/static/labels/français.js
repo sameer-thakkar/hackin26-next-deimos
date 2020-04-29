@@ -1168,4 +1168,10 @@ export const FR = {
 		LIVE: 'Live Status Updates',
 		TRACK_ATTRACTION: 'Check Attraction Status',
 	},
+	HEADOUT_FROM_HOME: {
+		TITLE: 'Vous vous ennuyez chez vous ?',
+		DESC:
+			'Ne vous en faites plus. Headout a trouvé un moyen de vous faire voyager et découvrir le monde depuis votre canapé.',
+		CTA: 'ALLONS-Y !',
+	},
 };

@@ -1056,4 +1056,10 @@ export const JA = {
 		CANCELLATION_BEFORE_X_HOURS: '旅行日前の{0}時間まで無料キャンセル',
 		CANCELLATION_ANYTIME: '旅行日前いつでも無料キャンセル',
 	},
+	HEADOUT_FROM_HOME: {
+		TITLE: "Bored inside? Don't be.",
+		DESC:
+			'We have found a way to head out from home and see the world from your couch.',
+		CTA: 'TAKE ME THERE',
+	},
 };

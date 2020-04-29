@@ -14,14 +14,16 @@ import schemaMetaData from 'Constants/schema';
 
 class MyDocument extends Document {
 	static async getInitialProps(ctx) {
-		const { store } = ctx;
+		const { store, req } = ctx;
+		const userAgent = req ? req.headers['user-agent'] : navigator.userAgent;
+		const deviceType = PlatformUtils.deviceType(userAgent);
 		const host = StateUtils.getHost(store.getState());
 		const initialProps = await Document.getInitialProps(ctx);
-		return { ...initialProps, host };
+		return { ...initialProps, host, deviceType };
 	}
 
 	render() {
-		const { host } = this.props;
+		const { host, deviceType } = this.props;
 		const externalGTMKey = KeyUtils.getExternalGTMKey(host);
 		const isWhitelabelHost = isWhitelabel({ host });
 		return (
@@ -84,7 +86,7 @@ class MyDocument extends Document {
 						rel='preconnect dns-prefetch'
 						href='//api.headout.com'
 					/>
-					{PlatformUtils.isDesktop() ? (
+					{deviceType === DEVICE_TYPE.DESKTOP ? (
 						<link
 							rel='stylesheet'
 							type='text/css'

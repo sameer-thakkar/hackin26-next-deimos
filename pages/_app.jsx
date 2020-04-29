@@ -1,6 +1,5 @@
 /* Node Dependencies */
 import React from 'react';
-import Head from 'next/head';
 import App from 'next/app';
 import Router from 'next/router';
 import cookie from 'nookies';
@@ -69,6 +68,7 @@ import FacebookSDK from 'Components/common/facebookSDK';
 import Conditional from 'Components/core/common/conditional';
 import PageLoader from 'Components/core/common/pageLoader';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
+import HeadoutFromHomePopup from 'Containers/common/headoutFromHomePopup';
 import Error from './_error';
 
 /* Constants */
@@ -79,6 +79,8 @@ import {
 } from 'Constants/constants';
 
 /* Styles */
+// import DesktopStyles from 'Static/less/desktop/desktopStyles.less'
+// import MobileStyles from 'Static/less/mobile/mobileStyles.less'
 
 /*Context*/
 
@@ -308,6 +310,7 @@ class AppElements extends App {
 						currentPage={currentPage}
 					/>
 					<LoginModal location={location} />
+					<HeadoutFromHomePopup />
 				</GoogleTranslate>
 			</Provider>
 		);

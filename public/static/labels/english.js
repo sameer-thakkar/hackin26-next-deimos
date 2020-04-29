@@ -1122,4 +1122,10 @@ export const EN = {
 		LIVE: 'Live Status Updates',
 		TRACK_ATTRACTION: 'Check Attraction Status',
 	},
+	HEADOUT_FROM_HOME: {
+		TITLE: "Bored inside? Don't be.",
+		DESC:
+			'We have found a way to head out from home and see the world from your couch.',
+		CTA: 'TAKE ME THERE',
+	},
 };

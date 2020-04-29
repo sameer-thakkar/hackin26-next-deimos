@@ -1055,4 +1055,10 @@ export const PT = {
 		LIVE: 'Live Status Updates',
 		TRACK_ATTRACTION: 'Check Attraction Status',
 	},
+	HEADOUT_FROM_HOME: {
+		TITLE: 'Entediado dentro de casa?',
+		DESC:
+			'Não fique mais. Nós da Headout encontramos uma maneira para você explorar o mundo do seu sofá.',
+		CTA: 'VAMOS LÁ!',
+	},
 };

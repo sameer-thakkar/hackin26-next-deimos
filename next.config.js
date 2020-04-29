@@ -1,4 +1,5 @@
 const withImages = require('next-images');
+// const withLess = require('@zeit/next-less');
 const Uglify = require('terser-webpack-plugin');
 const withCSS = require('@zeit/next-css');
 const aliases = require('./alias-config');

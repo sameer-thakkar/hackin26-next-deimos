@@ -1135,4 +1135,10 @@ export const ES = {
 		LIVE: 'Live Status Updates',
 		TRACK_ATTRACTION: 'Check Attraction Status',
 	},
+	HEADOUT_FROM_HOME: {
+		TITLE: '¿Aburrido en casa? ¡Te tenemos la solución!',
+		DESC:
+			'Hemos encontrado una manera de salir y explorar el mundo desde la comodidad de tu sofá.',
+		CTA: '¡VÁMONOS!',
+	},
 };

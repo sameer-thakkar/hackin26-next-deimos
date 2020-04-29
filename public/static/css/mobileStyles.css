@@ -3207,6 +3207,7 @@ a {
     justify-content: center;
     align-items: center;
     margin-top: .5em;
+    width: -moz-fit-content;
     width: fit-content;
     height: fit-content
 }
@@ -7501,6 +7502,24 @@ a {
 .credits-section .credits-subsection .refund-section .refund-button-wrapper .refund-button:focus {
     outline: none
 }
+
+.credits-section .credits-subsection.opt-out-section {
+    margin-top: 1.5em;
+    padding-bottom: 5em;
+    border-bottom: 1px solid #e2e2e2
+}
+.credits-section .credits-subsection.opt-out-section .opt-out-content {
+    width: -moz-fit-content;
+    width: fit-content;
+    padding: 1em;
+    background-color: #deffee;
+    border-radius: 4px
+}
+.credits-section .credits-subsection.opt-out-section .opt-out-content span {
+    font-size: 1.6em;
+    line-height: 1.6em
+}
+
 
 .no-bookings-wrapper {
     margin-top: -7em
@@ -13563,6 +13582,76 @@ a {
 
 .track-attractions-link {
     text-decoration: none
+}
+
+.headout-from-home-wrapper .core-modal-container {
+    background-image: linear-gradient(0, #000, rgba(0, 0, 0, .2));
+    display: flex;
+    align-items: flex-end
+}
+.headout-from-home-wrapper .core-modal-container .core-modal-content {
+    min-width: auto;
+    min-height: auto;
+    background: hsla(0, 0%, 100%, 0);
+    background: linear-gradient(0, #fff, #fff, hsla(0, 0%, 100%, 0), hsla(0, 0%, 100%, 0))
+}
+.headout-from-home-wrapper .core-modal-container .core-modal-content .headout-from-home-popup {
+    width: 100%
+}
+.headout-from-home-wrapper .core-modal-container .core-modal-content .headout-from-home-popup .close-button {
+    display: flex;
+    justify-content: flex-end;
+    padding: 1.5em
+}
+.headout-from-home-wrapper .core-modal-container .core-modal-content .headout-from-home-popup .close-button svg {
+    height: 2em;
+    width: 2em;
+    fill: #fff
+}
+.headout-from-home-wrapper .core-modal-container .core-modal-content .headout-from-home-popup .headout-from-home-image {
+    height: 25em
+}
+.headout-from-home-wrapper .core-modal-container .core-modal-content .headout-from-home-popup .headout-from-home-image div {
+    width: 100%;
+    height: 100%
+}
+.headout-from-home-wrapper .core-modal-container .core-modal-content .headout-from-home-popup .headout-from-home-image div img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 25%
+}
+.headout-from-home-wrapper .core-modal-container .core-modal-content .headout-from-home-popup .headout-from-home-text {
+    padding: 2.5rem;
+    width: 100%;
+    background: #fff
+}
+.headout-from-home-wrapper .core-modal-container .core-modal-content .headout-from-home-popup .headout-from-home-text h3 {
+    font-size: 2.8em;
+    line-height: 1.25;
+    font-weight: 700;
+    font-family: Graphik, Arial, San Fransisco, sans-serif;
+    color: #545454;
+    margin-bottom: 1rem
+}
+.headout-from-home-wrapper .core-modal-container .core-modal-content .headout-from-home-popup .headout-from-home-text span {
+    font-size: 2em;
+    line-height: 1.25;
+    font-family: Avenir, proxima-nova, arial, sans-serif;
+    color: #545454
+}
+.headout-from-home-wrapper .core-modal-container .core-modal-content .headout-from-home-popup .headout-from-home-button {
+    padding: 1em 0;
+    width: 100%;
+    background-image: linear-gradient(109deg, #fd6280, #ec1943);
+    border: none;
+    outline: none
+}
+.headout-from-home-wrapper .core-modal-container .core-modal-content .headout-from-home-popup .headout-from-home-button span {
+    font-size: 2rem;
+    font-family: Graphik, Arial, San Fransisco, sans-serif;
+    color: #fff;
+    text-transform: uppercase
 }
 
 body {

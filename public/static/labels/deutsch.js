@@ -1136,4 +1136,10 @@ export const DE = {
 		LIVE: 'Live Status Updates',
 		TRACK_ATTRACTION: 'Check Attraction Status',
 	},
+	HEADOUT_FROM_HOME: {
+		TITLE: 'Langeweile zu Hause?',
+		DESC:
+			'Kein Problem – mit Headout können Sie die Welt bequem von Ihrem Sofa aus entdecken.',
+		CTA: 'LOS GEHTS',
+	},
 };
