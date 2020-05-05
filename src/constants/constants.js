@@ -584,6 +584,7 @@ export const CURRENCY_CODES = [
 	'JPY',
 	'THB',
 	'IDR',
+	'MYR',
 ];
 
 export const ACTIVE_LANGUAGE_CODES = [
