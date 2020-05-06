@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Link from 'next/link';
 import Gen from 'Utils/gen';
 
 class BreadCrumb extends React.PureComponent {
@@ -28,9 +27,9 @@ class BreadCrumb extends React.PureComponent {
 			const link = linkUrls[index];
 			return (
 				<span className='link-wrapper' key={index}>
-					<Link as={link} href={link}>
-						<a className='block'>{text}</a>
-					</Link>
+					<a href={link} className='block'>
+						{text}
+					</a>
 					{index < size - 1 ? this.getRightArrowSvg() : null}
 				</span>
 			);
