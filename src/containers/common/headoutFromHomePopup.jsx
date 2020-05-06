@@ -89,6 +89,10 @@ class HeadoutFromHome extends React.Component {
 			this.setState({ popupShown: true });
 		}
 	};
+	handleCTAClick = () => {
+		this.triggerClose();
+		window.open(HEADOUT_FROM_HOME.LINK, '_blank');
+	};
 
 	triggerClose = () => {
 		LocalStore.write(HEADOUT_FROM_HOME.LOCAL_STORE_KEY, true);
@@ -128,17 +132,12 @@ class HeadoutFromHome extends React.Component {
 							<LH3>{strings.HEADOUT_FROM_HOME.TITLE}</LH3>
 							<LSpan>{strings.HEADOUT_FROM_HOME.DESC}</LSpan>
 						</div>
-						<LinkWrapper
-							url={HEADOUT_FROM_HOME.LINK}
-							isExternalLink={true}
+						<button
+							className='headout-from-home-button'
+							onClick={this.handleCTAClick}
 						>
-							<button
-								className='headout-from-home-button'
-								onClick={this.triggerClose}
-							>
-								<LSpan>{strings.HEADOUT_FROM_HOME.CTA}</LSpan>
-							</button>
-						</LinkWrapper>
+							<LSpan>{strings.HEADOUT_FROM_HOME.CTA}</LSpan>
+						</button>
 					</div>
 				</Modal>
 			</div>
