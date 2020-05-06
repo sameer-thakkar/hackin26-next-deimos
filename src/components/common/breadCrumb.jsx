@@ -28,7 +28,7 @@ class BreadCrumb extends React.PureComponent {
 			const link = linkUrls[index];
 			return (
 				<span className='link-wrapper' key={index}>
-					<Link to={link} href={link}>
+					<Link as={link} href={link}>
 						<a className='block'>{text}</a>
 					</Link>
 					{index < size - 1 ? this.getRightArrowSvg() : null}
