@@ -1,7 +1,7 @@
 const withImages = require('next-images');
-// const withLess = require('@zeit/next-less');
+const withLess = require('@zeit/next-less');
 const Uglify = require('terser-webpack-plugin');
-const withCSS = require('@zeit/next-css');
+// const withCSS = require('@zeit/next-css');
 const aliases = require('./alias-config');
 const NODE_VARS = require('./config/vars');
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
@@ -9,7 +9,7 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 });
 
 module.exports = withBundleAnalyzer(
-	withCSS(
+	withLess(
 		withImages({
 			inlineImageLimit: 0,
 			webpack(config, { isServer }) {

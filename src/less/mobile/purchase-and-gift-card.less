@@ -1,0 +1,180 @@
+@import 'common';
+
+.purchase-and-gift-credits-container{
+  margin: 4em 1.6em;
+  overflow-x: hidden;
+
+  p{
+    margin: 0;
+  }
+
+  .why-credits-heading-text{
+    font-size: 2.4em;
+    font-family: @font-family-bold;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1.1em;
+    color: @gray-44;
+    margin-bottom: 1.334em;
+  }
+
+  .pitchElements{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 8em;
+  }
+
+  .information-pitch-container{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 3.2em;
+    img{
+      width: 4.8em;
+      height: 4.8em;
+      margin-bottom: 1.2em;
+    }
+    .info-heading{
+      font-size: 1.6em;
+      font-family: @font-family-bold;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 1.2em;
+      color: @gray-44;
+      margin-bottom: 0.4em;
+    }
+    .info-subtext{
+      max-width: 20em;
+      font-size: 1.6em;
+      font-family: @font-family;
+      font-style: normal;
+      font-weight: normal;
+      line-height: 1.7em;
+      color: @gray-44;
+    }
+
+  }
+
+  .information-pitch-container:nth-last-child(1){
+    margin-bottom: 0;
+  }
+
+  .is-gift-credits-toggle-container{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 8em;
+    .is-gift-credit-toggle {
+      display: flex;
+      justify-content: space-between;
+
+      .is-gift-credits-text {
+        font-size: 2.4em;
+        font-family: @font-family-bold;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 1.1em;
+        color: @gray-44;
+      }
+
+      .toggle-button-container {
+
+      }
+    }
+    .gift-credits-text{
+      margin-top: 1em;
+      max-width: 17em;
+      font-size: 1.6em;
+      font-family: @font-family;
+      font-style: normal;
+      font-weight: normal;
+      line-height: 130%;
+      color: @gray-44;
+    }
+  }
+
+  .currency-selector-container{
+    margin-bottom: 8em;
+    .heading-text{
+      font-size: 2.4em;
+      font-family: @font-family-bold;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 1.2em;
+      color: @gray-44;
+      max-width: 15em;
+      margin-bottom: 1.334em;
+    }
+    .currency-dropdown-container{
+      width: 16.4em;
+      height: 4.8em;
+      border: 1px solid @gray-e2;
+
+      .currency-dropdown{
+        width: 100%;
+        height: 100%;
+        position: relative;
+      }
+      select{
+        padding-left: 0.8em;
+        width: 100%;
+        height: 100%;
+        font-size: 1.6em;
+        line-height: 1em;
+        color: @gray-44;
+        font-family: @font-family;
+      }
+      .down-arrow-svg{
+        width: 1.5em;
+        height: 1.5em;
+        position: absolute;
+        top: 50%;
+        right: 0.8em;
+        transform: translate(-50%, -50%);
+      }
+    }
+  }
+
+  .redemption-section{
+    margin-bottom: 8em;
+    .redemption-heading-text{
+      font-size: 2.4em;
+      font-family: @font-family-bold;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 1.1em;
+      color: @gray-44;
+      margin-bottom: 1.334em;
+    }
+    .redemption-section-elements{
+      display: flex;
+      overflow-x: scroll;
+      flex-wrap: nowrap;
+      width: max-content;
+      div{
+        flex: 1;
+        margin-bottom: 0;
+      }
+    }
+  }
+  .faq-section{
+    .faq-heading-text{
+      font-size: 2.4em;
+      font-family: @font-family-bold;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 1.1em;
+      color: @gray-44;
+      margin-bottom: 1.334em;
+    }
+    .faq-questions-section{
+      display: flex;
+      flex-direction: column;
+      .collapsed-question-container{
+        margin-bottom: 2.4em;
+      }
+    }
+  }
+  .collapsed-question-container:nth-last-child(1){
+    margin-bottom: 0 !important;
+  }
+
+}

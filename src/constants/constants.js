@@ -1170,3 +1170,18 @@ export const HEADOUT_FROM_HOME = {
 };
 
 export const NON_BOOKING_FLOW_REGEX = /^((?!book|payment-verification|confirmation).)*$/;
+
+export const PRODUCT_TAG_TYPE = {
+	SELF_CREDIT: 'SELF_CREDIT',
+	GIFT_CREDIT: 'GIFT_CREDIT',
+};
+
+export const PURCHASE_AND_GIFT_CREDITS_GIFS = {
+	SAVE_MONEY: 'https://cdn-s3.headout.com/assets/gif/money.gif',
+	VALIDITY: 'https://cdn-s3.headout.com/assets/gif/globe.gif',
+	GIFT: 'https://cdn-s3.headout.com/assets/gif/santa_claus.gif',
+	MONEY_MOUTH: 'https://cdn-s3.headout.com/assets/gif/money_mouth_face.gif',
+	EXPLODING_HEAD: 'https://cdn-s3.headout.com/assets/gif/exploding_head.gif',
+	SUNGLASSES_FACE:
+		'https://cdn-s3.headout.com/assets/gif/smiling_face_with_sunglasses.gif',
+};

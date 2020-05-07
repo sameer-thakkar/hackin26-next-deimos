@@ -124,4 +124,14 @@
             </g>
         </g>
     </svg>
+    <svg id='chevron-down' width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M1.33317 4.66699L7.99984 11.3337L14.6665 4.66699" stroke="#444444" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <svg id='plus-icon' width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 19L12 5" stroke="#444444" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M19 12L5 12" stroke="#444444" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <svg id='minus-icon' width="16" height="2" viewBox="0 0 16 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15 1L1 1" stroke="#444444" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
 </svg>
