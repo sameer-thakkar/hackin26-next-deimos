@@ -9,7 +9,7 @@ import { checkNoIndex } from 'Utils/hostUtils';
 const HelmetUtilities = props => {
 	const {
 		metaDescription,
-		isNoIndex,
+		isNoIndex = true,
 		title,
 		metaTags,
 		ampUrl,
