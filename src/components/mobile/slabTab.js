@@ -11,6 +11,10 @@ import ProductPageSVG from 'Static/svg/product-page.svg';
 
 /* Utilities */
 import ImageUtils from 'Utils/imageUtils';
+import {
+	priceWithCurrencySymbol,
+	totalCredits,
+} from 'Utils/purchaseAndGiftCreditsUtils';
 
 /* Constants */
 import { PURCHASE_AND_GIFT_CREDITS_GIFS, SLAB_TAB } from 'Constants/constants';
@@ -26,7 +30,8 @@ const SlabTab = ({
 	discountTextColor,
 	discountContainerColor,
 	slabWidth,
-	skey,
+	currencySymbol,
+	currencyPrecision,
 }) => {
 	return (
 		<div
@@ -53,7 +58,14 @@ const SlabTab = ({
 				<LSpan className='price'>
 					{strings.formatString(
 						strings.PURCHASE_AND_GIFT_CREDITS.SLAB_TABS.PRICE_GET,
-						denomination,
+						priceWithCurrencySymbol(
+							currencySymbol,
+							totalCredits(
+								discountPercent,
+								denomination,
+								currencyPrecision,
+							),
+						),
 					)}
 				</LSpan>
 			</Conditional>
@@ -61,7 +73,7 @@ const SlabTab = ({
 				<LSpan className='price'>
 					{strings.formatString(
 						strings.PURCHASE_AND_GIFT_CREDITS.SLAB_TABS.PRICE_PAY,
-						denomination,
+						priceWithCurrencySymbol(currencySymbol, denomination),
 					)}
 				</LSpan>
 			</Conditional>
@@ -111,6 +123,8 @@ SlabTab.propTypes = {
 	slabWidth: PropTypes.string,
 	discountTextColor: PropTypes.string,
 	discountContainerColor: PropTypes.string,
+	currencySymbol: PropTypes.string,
+	currencyPrecision: PropTypes.number,
 };
 
 export default SlabTab;

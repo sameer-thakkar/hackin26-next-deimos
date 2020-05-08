@@ -6,14 +6,13 @@ const initialState = new Map({
 	slabs: null,
 	denominations: null,
 	isFetching: null,
+	supportedCurrencyCodes: null,
 });
 
-export const getGroupedCreditsDiscount = json => {
-	const groupedByProductTag = fromJS(json).groupBy(x => x.get('type'));
-	return groupedByProductTag.map(item =>
-		item.groupBy(x => x.get('currencyCode')),
-	);
-};
+export const getGroupedCreditsDiscount = json =>
+	fromJS(json).groupBy(x => x.get('currencyCode'));
+
+const getSupportedCurrencyCode = json => Object.keys(json.toJS());
 
 export const creditsDiscountedSlabs = (state = initialState, action) => {
 	switch (action.type) {
@@ -29,10 +28,14 @@ export const creditsDiscountedSlabs = (state = initialState, action) => {
 			const groupedCreditsDiscountDenomination = getGroupedCreditsDiscount(
 				denominations,
 			);
+			const supportedCurrencyCodes = getSupportedCurrencyCode(
+				groupedCreditsDiscountSlabs,
+			);
 			return state
 				.set('isFetching', false)
 				.set('slabs', groupedCreditsDiscountSlabs)
-				.set('denominations', groupedCreditsDiscountDenomination);
+				.set('denominations', groupedCreditsDiscountDenomination)
+				.set('supportedCurrencyCodes', supportedCurrencyCodes);
 		}
 		default:
 			return state;

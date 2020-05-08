@@ -1,7 +1,11 @@
 /* Node Dependencies */
 import React, { Component } from 'react';
+import Router from 'next/router';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+
+/* Actions/Thunks */
+import { changeCurrency } from 'Actions/currency';
 
 /* Components/Containers */
 import LH2 from 'Components/core/common/localizedTags/localizedHeading2';
@@ -16,7 +20,13 @@ import CollapsibleQuestionAnswer from 'Components/common/collapsibleQuestionAnsw
 /* Utilities */
 import chevronDown from 'Static/svg/product-page.svg';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getSlabsAndDenominationInformation } from 'Utils/purchaseAndGiftCreditsUtils';
+import {
+	getDiscountSlabForAmount,
+	getSlabsAndDenominationInformation,
+	ifValidCurrencyCode,
+	priceWithCurrencySymbol,
+	totalCredits,
+} from 'Utils/purchaseAndGiftCreditsUtils';
 import StateUtils from 'Utils/stateUtils';
 
 /* Constants */
@@ -26,19 +36,21 @@ import { PURCHASE_AND_GIFT_CREDITS_GIFS } from 'Constants/constants';
 class PurchaseAndGiftCredits extends Component {
 	state = {
 		isGiftCreditProduct: false,
-		selectedCurrency: 'USD',
+		selectedCurrency: this.props.currencyCurrencyCode,
 		clientSideRendered: false,
 		selectedSlabKey: null,
 		selectedSlabInfo: null,
-		customAmount: null,
+		customAmount: '',
 		customInputFocused: null,
 		customInputBlurred: null,
 	};
 
 	componentDidMount() {
+		const { selectedCurrency, onCurrencyChange } = this.props;
 		this.setState({
 			clientSideRendered: true,
 		});
+		onCurrencyChange({ currencyCode: selectedCurrency });
 	}
 
 	onToggleChanged = value => {
@@ -48,7 +60,17 @@ class PurchaseAndGiftCredits extends Component {
 	};
 
 	handleCurrencyChange = e => {
-		this.setState({ selectedCurrency: e.target.value });
+		const { onCurrencyChange } = this.props;
+		const currencyCode = e.target.value;
+		const scrollTop = window.scrollY;
+		onCurrencyChange({ currencyCode });
+		this.setState({ selectedCurrency: currencyCode, scrollTop }, () => {
+			Router.push(
+				`/buy-gift-credits?currency=${currencyCode}`,
+				`/buy-gift-credits?currency=${currencyCode}`,
+				{ shallow: true },
+			).then(() => window.scrollTo(0, scrollTop));
+		});
 	};
 
 	handleSlabClick = (selectedSlabKey, selectedSlabInfo) => {
@@ -116,14 +138,23 @@ class PurchaseAndGiftCredits extends Component {
 
 	renderCurrencyDropDown = () => {
 		const { selectedCurrency } = this.state;
+		const { supportedCurrencyCodes, currenciesMap } = this.props;
 		return (
 			<div className='currency-dropdown'>
 				<select
 					value={selectedCurrency}
 					onChange={this.handleCurrencyChange}
 				>
-					<option value='USD'>$ USD</option>
-					<option value='EUR'>$ EUR</option>
+					{supportedCurrencyCodes.map(code => {
+						const { localSymbol } = currenciesMap.get(code);
+						const currencyPlaceholder =
+							localSymbol !== code
+								? `${localSymbol} ${code}`
+								: code;
+						return (
+							<option value={code}>{currencyPlaceholder}</option>
+						);
+					})}
 				</select>
 				<EmbedSVG
 					className='down-arrow-svg'
@@ -141,18 +172,22 @@ class PurchaseAndGiftCredits extends Component {
 			customInputFocused,
 			customInputBlurred,
 		} = this.state;
+		const { currenciesMap } = this.props;
+		const { localSymbol } = currenciesMap.get(selectedCurrency);
 		return (
 			<>
 				<LSpan
 					id='currency-text-custom-input'
 					className='currency-text'
 				>
-					{selectedCurrency}
+					{localSymbol}
 				</LSpan>
 				<input
 					type='number'
 					id='custom-amount-input'
-					className='custom-amount-input'
+					className={`custom-amount-input ${
+						localSymbol.length > 1 ? 'padded-input' : ''
+					}`}
 					value={customAmount}
 					onFocus={this.handleCustomInputFocus}
 					onBlur={this.handleCustomInputBlur}
@@ -177,12 +212,12 @@ class PurchaseAndGiftCredits extends Component {
 		const {
 			creditsDiscountedSlabs,
 			creditsDiscountedDenominations,
+			currenciesMap,
 		} = this.props;
 		const {
 			selectedCurrency,
 			isGiftCreditProduct,
 			selectedSlabKey,
-			selectedSlabInfo,
 		} = this.state;
 		const slabsAndDiscountRelation = getSlabsAndDenominationInformation({
 			creditsDiscountedSlabs,
@@ -199,6 +234,9 @@ class PurchaseAndGiftCredits extends Component {
 				discountTextColor,
 				discountContainerColor,
 			} = slabsObj;
+			const { localSymbol, precision } = currenciesMap.get(
+				selectedCurrency,
+			);
 			return (
 				<SlabTab
 					handleSlabClick={() => this.handleSlabClick(key, slabsObj)}
@@ -208,8 +246,10 @@ class PurchaseAndGiftCredits extends Component {
 					discountPercent={discountPercent}
 					slabType={slabType}
 					booster={booster}
+					currencySymbol={localSymbol}
 					discountTextColor={discountTextColor}
 					discountContainerColor={discountContainerColor}
+					currencyPrecision={precision}
 				/>
 			);
 		});
@@ -234,10 +274,26 @@ class PurchaseAndGiftCredits extends Component {
 			customAmount,
 			selectedCurrency,
 		} = this.state;
+		const {
+			creditsDiscountedSlabs,
+			creditsDiscountedDenominations,
+			currenciesMap,
+		} = this.props;
+		const { localSymbol, precision } = currenciesMap.get(selectedCurrency);
+		const slabsAndDiscountRelation = getSlabsAndDenominationInformation({
+			creditsDiscountedSlabs,
+			creditsDiscountedDenominations,
+			selectedCurrency,
+			isGiftCreditProduct,
+		});
 		let slabWidth = null;
 		if (clientSideRendered) {
 			slabWidth = `${(window.innerWidth - 48) / 2}px`;
 		}
+		const slabDiscountPercentForCustomAmount = getDiscountSlabForAmount(
+			customAmount,
+			slabsAndDiscountRelation,
+		);
 		return (
 			<div className='purchase-and-gift-credits-container'>
 				<HelmetUtilities {...this.props.helmetFunctions} />
@@ -303,13 +359,24 @@ class PurchaseAndGiftCredits extends Component {
 													.CUSTOM_AMOUNT_SECTION
 													.CREDITS_GAINED_TEXT
 													.SELF_CREDIT}
-										<b>{` $125 `}</b>
+										<b>
+											&nbsp;
+											{priceWithCurrencySymbol(
+												localSymbol,
+												totalCredits(
+													10,
+													Number(customAmount),
+													precision,
+												),
+											)}
+											&nbsp;
+										</b>
 										{strings.formatString(
 											strings.PURCHASE_AND_GIFT_CREDITS
 												.CUSTOM_AMOUNT_SECTION
 												.CREDITS_GAINED_TEXT
 												.DISCOUNT_PERCENT,
-											'20%',
+											slabDiscountPercentForCustomAmount,
 										)}
 									</LSpan>
 								</Conditional>
@@ -347,6 +414,10 @@ class PurchaseAndGiftCredits extends Component {
 PurchaseAndGiftCredits.propTypes = {
 	creditsDiscountedSlabs: PropTypes.object,
 	creditsDiscountedDenominations: PropTypes.object,
+	supportedCurrencyCodes: PropTypes.array,
+	currenciesMap: PropTypes.object,
+	onCurrencyChange: PropTypes.func.isRequired,
+	currencyCurrencyCode: PropTypes.string,
 };
 
 const mapStateToProps = state => ({
@@ -354,6 +425,23 @@ const mapStateToProps = state => ({
 	creditsDiscountedDenominations: StateUtils.getCreditsDiscountedDenominations(
 		state,
 	),
+	supportedCurrencyCodes: StateUtils.getSupportedCurrencyForPurchaseCredit(
+		state,
+	),
+	currenciesMap: StateUtils.getCurrenciesMap(state),
+	currencyCurrencyCode: ifValidCurrencyCode(
+		StateUtils.getCurrentCurrency(state),
+		StateUtils.getSupportedCurrencyForPurchaseCredit(state),
+	)
+		? StateUtils.getCurrentCurrency(state)
+		: 'USD',
 });
 
-export default connect(mapStateToProps)(PurchaseAndGiftCredits);
+const mapDispatchToProps = {
+	onCurrencyChange: changeCurrency,
+};
+
+export default connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(PurchaseAndGiftCredits);

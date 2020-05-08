@@ -487,6 +487,13 @@ class StateUtils {
 	static getCreditsDiscountedDenominations(state) {
 		return state.getIn(['creditsDiscountedSlabs', 'denominations']);
 	}
+
+	static getSupportedCurrencyForPurchaseCredit(state) {
+		return state.getIn([
+			'creditsDiscountedSlabs',
+			'supportedCurrencyCodes',
+		]);
+	}
 }
 
 export const getConfigs = state => state.get('domainConfig');

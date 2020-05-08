@@ -8,9 +8,11 @@ import PurchaseAndGiftCreditsMobile from 'Containers/mobile/purchaseAndGiftCredi
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getBaseUrl, getCurrentUrl } from 'Utils/urlUtils';
+import { hasValidCurrencyCode } from 'Utils/bookingFlowUtils';
 
-/*Thunks*/
+/* Actions/Thunks*/
 import { fetchCreditsDiscountedSlabs } from 'Thunks/creditsDiscountedSlabs';
+import { changeCurrency } from 'Actions/currency';
 
 const PurchaseAndGiftCredits = props => {
 	return PlatformUtils.isDesktop() ? (
@@ -22,7 +24,10 @@ const PurchaseAndGiftCredits = props => {
 
 PurchaseAndGiftCredits.getInitialProps = async ({ store, req, query }) => {
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
-
+	const { currency: currencyFromUrl } = query;
+	if (hasValidCurrencyCode(currencyFromUrl)) {
+		await store.dispatch(changeCurrency({ currencyCode: currencyFromUrl }));
+	}
 	await store.dispatch(fetchCreditsDiscountedSlabs());
 
 	const getTitle = () =>

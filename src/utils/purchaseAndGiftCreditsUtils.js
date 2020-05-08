@@ -1,30 +1,19 @@
 import {
-	PRODUCT_TAG_TYPE,
 	SLAB_TAB,
 	SLAB_DISCOUNT_CONTAINER_COLORS,
 	SLAB_TEXT_DISCOUNT_COLORS,
 } from 'Constants/constants';
+import Gen from 'Utils/gen';
 
 export const getSlabsAndDenominationInformation = ({
 	creditsDiscountedSlabs,
 	creditsDiscountedDenominations,
 	selectedCurrency,
-	isGiftCreditToggle,
 }) => {
 	const denominationsForCurrency = creditsDiscountedDenominations
-		.getIn([
-			isGiftCreditToggle
-				? PRODUCT_TAG_TYPE.GIFT_CREDIT
-				: PRODUCT_TAG_TYPE.SELF_CREDIT,
-			selectedCurrency,
-		])
+		.get(selectedCurrency)
 		.map(denomination => denomination.get('amount'));
-	const slabsObject = creditsDiscountedSlabs.getIn([
-		isGiftCreditToggle
-			? PRODUCT_TAG_TYPE.GIFT_CREDIT
-			: PRODUCT_TAG_TYPE.SELF_CREDIT,
-		selectedCurrency,
-	]);
+	const slabsObject = creditsDiscountedSlabs.get(selectedCurrency);
 	const slabsAndDiscountRelation = slabsObject.map((slabs, key) => {
 		return {
 			denomination: denominationsForCurrency.get(key),
@@ -44,5 +33,34 @@ export const getSlabsAndDenominationInformation = ({
 };
 
 export const getDiscountSlabForAmount = (amount, slabsObject) => {
-	return slabsObject.map();
+	let discountPercentForCustomAmount = 0;
+	slabsObject.map(slab => {
+		const { start, end, discountPercent } = slab;
+		if (amount > start && amount <= end) {
+			discountPercentForCustomAmount = discountPercent;
+			return null;
+		}
+	});
+	return discountPercentForCustomAmount;
 };
+
+export const priceWithCurrencySymbol = (currencySymbol, amount) =>
+	`${currencySymbol}${amount}`;
+
+export const totalCredits = (
+	discountPercent,
+	amount,
+	currencyPrecision = 2,
+) => {
+	const totalAmountWithoutFormatting =
+		amount + (discountPercent * amount) / 100;
+	return totalAmountWithoutFormatting % 1 === 0
+		? totalAmountWithoutFormatting
+		: Gen.toFixedWithoutRounding(
+				parseFloat(`${totalAmountWithoutFormatting}`),
+				currencyPrecision,
+		  );
+};
+
+export const ifValidCurrencyCode = (currencyCode, allowedCurrencyCode) =>
+	allowedCurrencyCode.includes(currencyCode);
