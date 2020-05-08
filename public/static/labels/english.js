@@ -1135,6 +1135,14 @@ export const EN = {
 		HOW_TO_REDEEM: 'How to redeem',
 		GIFT_CREDIT_SUB_TEXT: 'Can have a message that changes with the toggle',
 		FAQ: 'Frequently asked questions',
+		SLAB_TABS: {
+			PRICE_GET: 'Get {0}',
+			PRICE_PAY: 'for {0}',
+			BOOSTER_TEXT: 'Most popular',
+			DISCOUNT_FIXED: 'Save {0}%',
+			DISCOUNT_CUSTOM: 'Save upto 20%',
+			SELECT_AMOUNT: 'Choose an amount',
+		},
 		PITCH: {
 			SAVE_MONEY: {
 				HEADING: 'Save up to 25%',
@@ -1198,6 +1206,19 @@ export const EN = {
 				QUESTION: 'Where can I get more answers?',
 				ANSWER: "That's easy, just chat with us here.",
 			},
+		},
+		CUSTOM_AMOUNT_SECTION: {
+			HEADING: 'Enter the amount to pay',
+			SUB_TEXT: 'You can get upto 25% additional credits',
+			CREDITS_GAINED_TEXT: {
+				SELF_CREDIT: 'You will get',
+				GIFT_CREDIT: 'You will gift',
+				DISCOUNT_PERCENT: "credits. That's {0}% extra!",
+			},
+		},
+		CTA_TEXT: {
+			GET_CREDITS: 'Get Headout Credits',
+			BUY_NOW: 'Buy now',
 		},
 	},
 };

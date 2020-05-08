@@ -74,10 +74,6 @@
         line-height: 1.1em;
         color: @gray-44;
       }
-
-      .toggle-button-container {
-
-      }
     }
     .gift-credits-text{
       margin-top: 1em;
@@ -88,6 +84,35 @@
       font-weight: normal;
       line-height: 130%;
       color: @gray-44;
+    }
+    .toggle-button-wrapper {
+      display: flex;
+      margin-top: 2.6em;
+      .button-container{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 4.8em;
+        border: 1px solid @gray-e2;
+
+        &.selected{
+          border: 1px solid @pink;
+        }
+        .button-text{
+          font-size: 1.6em;
+          font-family: @font-family;
+          font-weight: normal;
+          line-height: 1em;
+          color: @black;
+          &.selected{
+            color: @pink;
+          }
+
+        }
+      }
+      .no-button{
+        margin-right: 1.6em;
+      }
     }
   }
 
@@ -103,10 +128,11 @@
       max-width: 15em;
       margin-bottom: 1.334em;
     }
+
     .currency-dropdown-container{
-      width: 16.4em;
       height: 4.8em;
       border: 1px solid @gray-e2;
+      margin-bottom: 3.2em;
 
       .currency-dropdown{
         width: 100%;
@@ -129,6 +155,161 @@
         top: 50%;
         right: 0.8em;
         transform: translate(-50%, -50%);
+      }
+    }
+
+    .slabs-selection-container{
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      .slab-tab-container{
+        display: flex;
+        min-height: 15em;
+        position: relative;
+        flex-direction: column;
+        border-radius: 0.4em;
+        border: 1px solid @gray-e2;
+        padding: 1.2em;
+
+        &.selected{
+          border: 1px solid @pink;
+        }
+
+        .booster-container{
+          display: flex;
+          margin-bottom: 1.8em;
+          img{
+            width: 1.6em;
+            height: 1.6em;
+            margin-right: 0.4em;
+          }
+          .booster-text{
+            font-size: 1.2em;
+            font-family: @font-family;
+            font-weight: normal;
+            line-height: 1em;
+            color: @gray-44;
+            align-self: center;
+          }
+        }
+
+        .price{
+          font-size: 1.6em;
+          font-family: @font-family-bold;
+          font-weight: 600;
+          line-height: 1.5em;
+          color: @gray-44;
+        }
+
+        .choose-amount-text{
+          max-width: 8em;
+        }
+
+        .discount-container{
+          position: absolute;
+          bottom: 1.6em;
+          left: 1.2em;
+          padding: 0.4em 0.6em;
+          .discount-text{
+            font-size: 1.2em;
+            font-family: @font-family;
+            font-weight: 500;
+            line-height: 1em;
+            letter-spacing: 0.04em;
+          }
+        }
+
+        .tick-mark-container{
+          position: absolute;
+          bottom: 1.2em;
+          right: 1.2em;
+          .icon-svg{
+            width: 2em;
+            height: 2em;
+          }
+        }
+
+      }
+
+      .slab-tab-container:nth-child(odd){
+        margin-right: 1.6em;
+      }
+      .slab-tab-container:nth-child(1){
+        margin-bottom: 1.6em;
+      }
+      .slab-tab-container:nth-child(2){
+        margin-bottom: 1.6em;
+      }
+    }
+
+    .custom-amount-section{
+      display: flex;
+      flex-direction: column;
+      margin-top: 2.4em;
+
+      .custom-amount-heading{
+        font-size: 1.6em;
+        font-family: @font-family;
+        font-weight: normal;
+        line-height: 1em;
+        color: @gray-44;
+        margin-bottom: 0.38em;
+      }
+      .custom-amount-sub-text{
+        font-size: 1.2em;
+        font-family: @font-family;
+        font-weight: normal;
+        line-height: 1em;
+        color: @gray-44;
+        margin-bottom: 1.34em;
+      }
+      .custom-input-container{
+        width: 100%;
+        height: 4.8em;
+        border: 1px solid @gray-e2;
+        border-radius: 0.2em;
+        position: relative;
+        .custom-amount-input{
+          width: 100%;
+          height: 100%;
+          padding: 1em 1em 1em 3.2em;
+          font-family: @font-family;
+          font-size: 1.6em;
+          line-height: 1em;
+          border: 0;
+          color: @black;
+        }
+        input:focus{
+          outline-color: @white;
+        }
+        .currency-text{
+          position: absolute;
+          left: 1em;
+          top: 1em;
+          font-size: 1.6em;
+          font-family: @font-family;
+          font-weight: normal;
+          line-height: 1em;
+          color: @black;
+        }
+        .editText{
+          position: absolute;
+          right: 1.4em;
+          top: 1.4em;
+          font-size: 1.2em;
+          font-family: @font-family;
+          font-weight: normal;
+          line-height: 1em;
+          color: @cyan;
+        }
+      }
+      .custom-amount-credits-info{
+        margin-top: 0.67em;
+        color: @medium-green;
+        font-size: 1.2em;
+        font-family: @font-family;
+        font-weight: normal;
+        line-height: 1em;
       }
     }
   }
@@ -173,8 +354,34 @@
       }
     }
   }
+
   .collapsed-question-container:nth-last-child(1){
     margin-bottom: 0 !important;
   }
 
+  .cta-footer-button {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100vw;
+    padding: 0.5em;
+    z-index: 10000;
+    .footer-cta-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: @pink;
+      border-radius: 0.2em;
+      text-align: center;
+      height: 5em;
+      transition: all .3s ease-in-out;
+      .cta-text {
+        font-size: 1.6em;
+        font-family: @font-family;
+        font-weight: 800;
+        line-height: 1em;
+        color: @white;
+      }
+    }
+  }
 }

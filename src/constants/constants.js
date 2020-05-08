@@ -1184,4 +1184,24 @@ export const PURCHASE_AND_GIFT_CREDITS_GIFS = {
 	EXPLODING_HEAD: 'https://cdn-s3.headout.com/assets/gif/exploding_head.gif',
 	SUNGLASSES_FACE:
 		'https://cdn-s3.headout.com/assets/gif/smiling_face_with_sunglasses.gif',
+	FIRE: 'https://cdn-s3.headout.com/assets/gif/fire.gif',
 };
+
+export const SLAB_TAB = {
+	FIXED: 'FIXED',
+	CUSTOM: 'CUSTOM',
+};
+
+export const SLAB_DISCOUNT_CONTAINER_COLORS = [
+	'#FFFDE5',
+	'#FFFBCC',
+	'#DBFDDB',
+	'#F2FDEB',
+];
+
+export const SLAB_TEXT_DISCOUNT_COLORS = [
+	'#807400',
+	'#807400',
+	'#088943',
+	'#088943',
+];

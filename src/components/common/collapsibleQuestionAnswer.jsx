@@ -4,10 +4,12 @@ import PropTypes from 'prop-types';
 
 /* Components/Containers */
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import ProductPageSVG from 'Static/svg/product-page.svg';
-import EmbedSVG from 'Components/core/common/embedSVG';
 import Conditional from 'Components/core/common/conditional';
 import LP from 'Components/core/common/localizedTags/localizedParagraph';
+
+/* Utilities */
+import ProductPageSVG from 'Static/svg/product-page.svg';
+import EmbedSVG from 'Components/core/common/embedSVG';
 
 class CollapsibleQuestionAnswer extends Component {
 	state = {
@@ -35,18 +37,18 @@ class CollapsibleQuestionAnswer extends Component {
 							<EmbedSVG
 								className='icon-svg'
 								path={ProductPageSVG}
-								symbolID='minus-icon'
+								symbolID='chevron-up'
 							/>
 						</div>
 					) : (
 						<div
-							className='plus-icon-container'
+							className='minus-icon-container'
 							onClick={() => this.handleClick(true)}
 						>
 							<EmbedSVG
 								className='icon-svg'
 								path={ProductPageSVG}
-								symbolID='plus-icon'
+								symbolID='chevron-down'
 							/>
 						</div>
 					)}

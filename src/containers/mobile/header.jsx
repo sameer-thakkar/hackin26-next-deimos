@@ -219,7 +219,8 @@ class HeaderElements extends React.Component {
 						!isNonHeadoutWhitelabel({ host }) &&
 						!isBookingFlowPage({ currentPage, location }) &&
 						!hideSearchInHeader &&
-						currentPage !== PAGE_TYPES.PRODUCT
+						currentPage !== PAGE_TYPES.PRODUCT &&
+						!doesLocationIncludeString('buy-gift-credits', location)
 					}
 				>
 					<div className='right'>

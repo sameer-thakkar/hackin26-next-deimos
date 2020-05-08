@@ -479,6 +479,14 @@ class StateUtils {
 	static getSelectedSeatsValidationDetails(state) {
 		return state.get('selectedSeatsValidationDetails');
 	}
+
+	static getCreditsDiscountedSlabs(state) {
+		return state.getIn(['creditsDiscountedSlabs', 'slabs']);
+	}
+
+	static getCreditsDiscountedDenominations(state) {
+		return state.getIn(['creditsDiscountedSlabs', 'denominations']);
+	}
 }
 
 export const getConfigs = state => state.get('domainConfig');
