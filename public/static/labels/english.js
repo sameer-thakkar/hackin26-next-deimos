@@ -1142,6 +1142,7 @@ export const EN = {
 			DISCOUNT_FIXED: 'Save {0}%',
 			DISCOUNT_CUSTOM: 'Save upto 20%',
 			SELECT_AMOUNT: 'Choose an amount',
+			SELECT_AMOUNT_MODAL: 'Choose your amount',
 		},
 		PITCH: {
 			SAVE_MONEY: {
@@ -1219,6 +1220,11 @@ export const EN = {
 		CTA_TEXT: {
 			GET_CREDITS: 'Get Headout Credits',
 			BUY_NOW: 'Buy now',
+		},
+		BANNER: {
+			HEADING: 'Buy or gift Headout credits and save big',
+			SUB_TEXT:
+				'Get up to 25% off when you buy or gift Headout credits and start saving on your next holiday today! You can use these credits anytime in the next 3 years for any experience on Headout.',
 		},
 	},
 };

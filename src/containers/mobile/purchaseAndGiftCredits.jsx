@@ -270,7 +270,6 @@ class PurchaseAndGiftCredits extends Component {
 			isGiftCreditProduct,
 			clientSideRendered,
 			selectedSlabKey,
-			selectedSlabInfo,
 			customAmount,
 			selectedCurrency,
 		} = this.state;

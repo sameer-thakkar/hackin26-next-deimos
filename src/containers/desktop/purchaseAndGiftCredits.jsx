@@ -1,12 +1,540 @@
 /* Node Dependencies */
-import React from 'react';
+import React, { Component } from 'react';
+import Router from 'next/router';
+import PropTypes from 'prop-types';
+import { connect } from 'react-redux';
+import { DropDown } from '@headout/aer';
+
+/* Actions/Thunks */
+import { changeCurrency } from 'Actions/currency';
 
 /* Components/Containers */
+import LH2 from 'Components/core/common/localizedTags/localizedHeading2';
+import HeadoutCreditsPitch from 'Components/common/headoutCreditsPitch';
+import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import ToggleButton from 'Components/common/toggleButton';
+import SlabTab from 'Components/mobile/slabTab';
+import Conditional from 'Components/core/common/conditional';
+import CollapsibleQuestionAnswer from 'Components/common/collapsibleQuestionAnswer';
+import Header from 'Containers/desktop/headerDesktop';
+import Modal from 'Components/core/common/modal';
+import EmbedSVG from 'Components/core/common/embedSVG';
+import LP from 'Components/core/common/localizedTags/localizedParagraph';
 
 /* Utilities */
+import HelmetUtilities from 'Utils/helmetUtils';
+import {
+	getDiscountSlabForAmount,
+	getSlabsAndDenominationInformation,
+	ifValidCurrencyCode,
+	priceWithCurrencySymbol,
+	totalCredits,
+	getCurrenciesOptionsForDropdown,
+	getCurrentCurrencyValue,
+} from 'Utils/purchaseAndGiftCreditsUtils';
+import StateUtils from 'Utils/stateUtils';
 
-const PurchaseAndGiftCredits = () => {
-	return <></>;
+/* Constants */
+import { strings } from 'Constants/strings';
+import { PURCHASE_AND_GIFT_CREDITS_GIFS } from 'Constants/constants';
+
+/*SVG*/
+import chevronDown from 'Static/svg/desktop/chevronDown.svg';
+import FeedPageSvg from 'Static/svg/feed-page.svg';
+
+class PurchaseAndGiftCredits extends Component {
+	state = {
+		isGiftCreditProduct: false,
+		selectedCurrency: this.props.currencyCurrencyCode,
+		clientSideRendered: false,
+		selectedSlabKey: null,
+		selectedSlabInfo: null,
+		customAmount: '',
+		customInputFocused: null,
+		customInputBlurred: null,
+		isCustomInputModalOpen: false,
+	};
+
+	componentDidMount() {
+		const { selectedCurrency, onCurrencyChange } = this.props;
+		this.setState({
+			clientSideRendered: true,
+		});
+		onCurrencyChange({ currencyCode: selectedCurrency });
+	}
+
+	onToggleChanged = value => {
+		this.setState({
+			isGiftCreditProduct: value,
+		});
+	};
+
+	handleModalClick = () => {
+		this.setState({
+			isCustomInputModalOpen: false,
+			selectedSlabKey: null,
+		});
+	};
+
+	handleOpenModal = () => {
+		this.setState({
+			isCustomInputModalOpen: true,
+		});
+	};
+
+	handleCurrencyChange = currency => {
+		const { onCurrencyChange } = this.props;
+		const currencyCode = currency.value;
+		const scrollTop = window.scrollY;
+		onCurrencyChange({ currencyCode });
+		this.setState({ selectedCurrency: currencyCode, scrollTop }, () => {
+			Router.push(
+				`/buy-gift-credits?currency=${currencyCode}`,
+				`/buy-gift-credits?currency=${currencyCode}`,
+				{ shallow: true },
+			).then(() => window.scrollTo(0, scrollTop));
+		});
+	};
+
+	handleSlabClick = (selectedSlabKey, selectedSlabInfo) => {
+		this.setState({
+			selectedSlabKey,
+			selectedSlabInfo,
+		});
+		if (selectedSlabKey === 3) {
+			this.handleOpenModal();
+		}
+	};
+
+	handleCustomInputChange = e => {
+		this.setState({
+			customAmount: e.target.value,
+		});
+	};
+
+	handleCustomInputFocus = () => {
+		this.setState({
+			customInputFocused: true,
+			customInputBlurred: false,
+		});
+	};
+
+	handleCustomInputBlur = () => {
+		this.setState({
+			customInputFocused: false,
+			customInputBlurred: true,
+		});
+	};
+
+	handleEditClick = () =>
+		document.getElementById('custom-amount-input').focus();
+
+	renderCreditsPitch = () =>
+		Object.entries(
+			strings.PURCHASE_AND_GIFT_CREDITS.PITCH,
+		).map(([key, { HEADING, SUB_TEXT }]) => (
+			<HeadoutCreditsPitch
+				gifUrl={PURCHASE_AND_GIFT_CREDITS_GIFS[key]}
+				infoHeading={HEADING}
+				infoSubText={SUB_TEXT}
+			/>
+		));
+
+	renderFAQSection = () =>
+		Object.entries(
+			strings.PURCHASE_AND_GIFT_CREDITS.FAQ_QUESTIONS,
+		).map(([key, { QUESTION, ANSWER }]) => (
+			<CollapsibleQuestionAnswer
+				isDesktop={true}
+				question={QUESTION}
+				answer={ANSWER}
+				key={key}
+			/>
+		));
+
+	renderRedemptionSection = () =>
+		Object.entries(
+			strings.PURCHASE_AND_GIFT_CREDITS.REDEEM,
+		).map(([key, { HEADING, SUB_TEXT }]) => (
+			<HeadoutCreditsPitch
+				gifUrl={PURCHASE_AND_GIFT_CREDITS_GIFS[key]}
+				infoHeading={HEADING}
+				infoSubText={SUB_TEXT}
+			/>
+		));
+
+	renderCurrencyDropDown = () => {
+		const { selectedCurrency } = this.state;
+		const { supportedCurrencyCodes, currenciesMap } = this.props;
+		const options = getCurrenciesOptionsForDropdown(
+			supportedCurrencyCodes,
+			currenciesMap,
+		);
+		const selectedValue = getCurrentCurrencyValue(
+			options,
+			selectedCurrency,
+		);
+		return (
+			<div className='currency-dropdown'>
+				<DropDown
+					value={selectedValue}
+					options={options}
+					height={48}
+					borderColor={'#444'}
+					handleChange={this.handleCurrencyChange}
+					iconSrc={chevronDown}
+				/>
+			</div>
+		);
+	};
+
+	renderCustomInput = () => {
+		const {
+			selectedCurrency,
+			customAmount,
+			customInputFocused,
+			customInputBlurred,
+		} = this.state;
+		const { currenciesMap } = this.props;
+		const { localSymbol } = currenciesMap.get(selectedCurrency);
+		return (
+			<>
+				<LSpan
+					id='currency-text-custom-input'
+					className='currency-text'
+				>
+					{localSymbol}
+				</LSpan>
+				<input
+					type='number'
+					id='custom-amount-input'
+					className={`custom-amount-input ${
+						localSymbol.length > 1 ? 'padded-input' : ''
+					}`}
+					value={customAmount}
+					onFocus={this.handleCustomInputFocus}
+					onBlur={this.handleCustomInputBlur}
+					onChange={this.handleCustomInputChange}
+				/>
+				<Conditional
+					if={
+						customAmount &&
+						customInputBlurred &&
+						!customInputFocused
+					}
+				>
+					<LSpan className='editText' onClick={this.handleEditClick}>
+						{strings.CMN_EDIT}
+					</LSpan>
+				</Conditional>
+			</>
+		);
+	};
+
+	renderSlabsSelection = slabWidth => {
+		const {
+			creditsDiscountedSlabs,
+			creditsDiscountedDenominations,
+			currenciesMap,
+		} = this.props;
+		const {
+			selectedCurrency,
+			isGiftCreditProduct,
+			selectedSlabKey,
+		} = this.state;
+		const slabsAndDiscountRelation = getSlabsAndDenominationInformation({
+			creditsDiscountedSlabs,
+			creditsDiscountedDenominations,
+			selectedCurrency,
+			isGiftCreditProduct,
+		});
+		return slabsAndDiscountRelation.map((slabsObj, key) => {
+			const {
+				denomination,
+				discountPercent,
+				slabType,
+				booster,
+				discountTextColor,
+				discountContainerColor,
+			} = slabsObj;
+			const { localSymbol, precision } = currenciesMap.get(
+				selectedCurrency,
+			);
+			return (
+				<SlabTab
+					handleSlabClick={() => this.handleSlabClick(key, slabsObj)}
+					isSelected={key === selectedSlabKey}
+					slabWidth={slabWidth}
+					denomination={denomination}
+					discountPercent={discountPercent}
+					slabType={slabType}
+					booster={booster}
+					currencySymbol={localSymbol}
+					discountTextColor={discountTextColor}
+					discountContainerColor={discountContainerColor}
+					currencyPrecision={precision}
+				/>
+			);
+		});
+	};
+
+	renderFooterCTA = slabWidth => (
+		<div className='footer-cta-container' style={{ width: slabWidth }}>
+			<LSpan className='cta-text'>
+				{this.state.selectedSlabKey !== null
+					? strings.PURCHASE_AND_GIFT_CREDITS.CTA_TEXT.BUY_NOW
+					: strings.PURCHASE_AND_GIFT_CREDITS.CTA_TEXT.GET_CREDITS}
+			</LSpan>
+		</div>
+	);
+
+	render() {
+		const {
+			isGiftCreditProduct,
+			clientSideRendered,
+			customAmount,
+			selectedCurrency,
+			isCustomInputModalOpen,
+		} = this.state;
+		const {
+			creditsDiscountedSlabs,
+			creditsDiscountedDenominations,
+			currenciesMap,
+		} = this.props;
+		const { localSymbol, precision } = currenciesMap.get(selectedCurrency);
+		const slabsAndDiscountRelation = getSlabsAndDenominationInformation({
+			creditsDiscountedSlabs,
+			creditsDiscountedDenominations,
+			selectedCurrency,
+			isGiftCreditProduct,
+		});
+		let slabWidth = null;
+		let toggleButtonWidth = null;
+		if (clientSideRendered) {
+			const widthContainer = document.getElementById(
+				'purchase-and-gift-credits-container',
+			).offsetWidth;
+			slabWidth = `${(widthContainer - 72) / 4}px`;
+			toggleButtonWidth = `${(widthContainer - 72) / 8}px`;
+		}
+		const slabDiscountPercentForCustomAmount = getDiscountSlabForAmount(
+			customAmount,
+			slabsAndDiscountRelation,
+		);
+		return (
+			<>
+				<Header />
+				<HelmetUtilities {...this.props.helmetFunctions} />
+				<div className='purchase-credits-banner-section-wrapper'>
+					<div className='banner-content'>
+						<div className='content-wrapper'>
+							<div className='heading-container'>
+								<LSpan className='heading-text'>
+									{
+										strings.PURCHASE_AND_GIFT_CREDITS.BANNER
+											.HEADING
+									}
+								</LSpan>
+							</div>
+							<div className='sub-heading-container'>
+								<LP className='heading-sub-text'>
+									{
+										strings.PURCHASE_AND_GIFT_CREDITS.BANNER
+											.SUB_TEXT
+									}
+								</LP>
+							</div>
+							<div className='cta-footer-button'>
+								{this.renderFooterCTA(slabWidth)}
+							</div>
+						</div>
+						<div className='ghost-view' />
+					</div>
+				</div>
+				<div
+					className='purchase-and-gift-credits-container'
+					id='purchase-and-gift-credits-container'
+				>
+					<LH2 className='why-credits-heading-text'>
+						{strings.PURCHASE_AND_GIFT_CREDITS.HEADING}
+					</LH2>
+
+					<div className='pitchElements'>
+						{this.renderCreditsPitch()}
+					</div>
+
+					<div className='is-gift-credits-toggle-container'>
+						<div className='is-gift-credit-toggle'>
+							<LSpan className='is-gift-credits-text'>
+								{
+									strings.PURCHASE_AND_GIFT_CREDITS
+										.IS_GIFT_CREDITS
+								}
+							</LSpan>
+						</div>
+						<ToggleButton
+							slabWidth={toggleButtonWidth}
+							id={'gift-credits-checkbox'}
+							onToggleChanged={this.onToggleChanged}
+							isYesSelected={isGiftCreditProduct}
+						/>
+					</div>
+					<Conditional if={clientSideRendered}>
+						<div className='currency-selector-container'>
+							<LH2 className='heading-text'>
+								{
+									strings.PURCHASE_AND_GIFT_CREDITS
+										.SELECT_CURRENCY
+								}
+							</LH2>
+							<div
+								className='currency-dropdown-container'
+								style={{ width: toggleButtonWidth }}
+							>
+								{this.renderCurrencyDropDown()}
+							</div>
+							<div className='slabs-selection-container'>
+								{this.renderSlabsSelection(slabWidth)}
+							</div>
+							<div className='cta-footer-button'>
+								{this.renderFooterCTA(slabWidth)}
+							</div>
+						</div>
+					</Conditional>
+
+					<div
+						className='custom-input-modal-wrapper'
+						onClick={this.handleModalClick}
+					>
+						<Modal open={isCustomInputModalOpen}>
+							<div className='custom-input-modal-container'>
+								<div
+									className='close-button'
+									onClick={this.handleModalClick}
+								>
+									<EmbedSVG
+										path={FeedPageSvg}
+										symbolID={'cancel-icon'}
+									/>
+								</div>
+								<div className='custom-amount-section'>
+									<LSpan className='heading-text'>
+										{
+											strings.PURCHASE_AND_GIFT_CREDITS
+												.SLAB_TABS.SELECT_AMOUNT_MODAL
+										}
+									</LSpan>
+									<LSpan className='custom-amount-heading'>
+										{
+											strings.PURCHASE_AND_GIFT_CREDITS
+												.CUSTOM_AMOUNT_SECTION.HEADING
+										}
+									</LSpan>
+									<LSpan className='custom-amount-sub-text'>
+										{
+											strings.PURCHASE_AND_GIFT_CREDITS
+												.CUSTOM_AMOUNT_SECTION.SUB_TEXT
+										}
+									</LSpan>
+									<div className='custom-input-container'>
+										{this.renderCustomInput()}
+									</div>
+									<Conditional if={customAmount}>
+										<LSpan className='custom-amount-credits-info'>
+											{isGiftCreditProduct
+												? strings
+														.PURCHASE_AND_GIFT_CREDITS
+														.CUSTOM_AMOUNT_SECTION
+														.CREDITS_GAINED_TEXT
+														.GIFT_CREDIT
+												: strings
+														.PURCHASE_AND_GIFT_CREDITS
+														.CUSTOM_AMOUNT_SECTION
+														.CREDITS_GAINED_TEXT
+														.SELF_CREDIT}
+											<b>
+												&nbsp;
+												{priceWithCurrencySymbol(
+													localSymbol,
+													totalCredits(
+														10,
+														Number(customAmount),
+														precision,
+													),
+												)}
+												&nbsp;
+											</b>
+											{strings.formatString(
+												strings
+													.PURCHASE_AND_GIFT_CREDITS
+													.CUSTOM_AMOUNT_SECTION
+													.CREDITS_GAINED_TEXT
+													.DISCOUNT_PERCENT,
+												slabDiscountPercentForCustomAmount,
+											)}
+										</LSpan>
+									</Conditional>
+									<div className='cta-footer-modal-button'>
+										{this.renderFooterCTA()}
+									</div>
+								</div>
+							</div>
+						</Modal>
+					</div>
+					<div className='redemption-section'>
+						<LH2 className='redemption-heading-text'>
+							{strings.PURCHASE_AND_GIFT_CREDITS.HOW_TO_REDEEM}
+						</LH2>
+						<div className='redemption-section-elements'>
+							{this.renderRedemptionSection()}
+						</div>
+					</div>
+
+					<div className='faq-section'>
+						<LH2 className='faq-heading-text'>
+							{strings.PURCHASE_AND_GIFT_CREDITS.FAQ}
+						</LH2>
+						<div className='faq-questions-section'>
+							{this.renderFAQSection()}
+						</div>
+					</div>
+				</div>
+			</>
+		);
+	}
+}
+
+PurchaseAndGiftCredits.propTypes = {
+	creditsDiscountedSlabs: PropTypes.object,
+	creditsDiscountedDenominations: PropTypes.object,
+	supportedCurrencyCodes: PropTypes.array,
+	currenciesMap: PropTypes.object,
+	onCurrencyChange: PropTypes.func.isRequired,
+	currencyCurrencyCode: PropTypes.string,
 };
 
-export default PurchaseAndGiftCredits;
+const mapStateToProps = state => ({
+	creditsDiscountedSlabs: StateUtils.getCreditsDiscountedSlabs(state),
+	creditsDiscountedDenominations: StateUtils.getCreditsDiscountedDenominations(
+		state,
+	),
+	supportedCurrencyCodes: StateUtils.getSupportedCurrencyForPurchaseCredit(
+		state,
+	),
+	currenciesMap: StateUtils.getCurrenciesMap(state),
+	currencyCurrencyCode: ifValidCurrencyCode(
+		StateUtils.getCurrentCurrency(state),
+		StateUtils.getSupportedCurrencyForPurchaseCredit(state),
+	)
+		? StateUtils.getCurrentCurrency(state)
+		: 'USD',
+});
+
+const mapDispatchToProps = {
+	onCurrencyChange: changeCurrency,
+};
+
+export default connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(PurchaseAndGiftCredits);

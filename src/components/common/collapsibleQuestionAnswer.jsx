@@ -16,24 +16,24 @@ class CollapsibleQuestionAnswer extends Component {
 		isAnswerShown: false,
 	};
 
-	handleClick = value => {
+	handleClick = () => {
 		this.setState({
-			isAnswerShown: value,
+			isAnswerShown: !this.state.isAnswerShown,
 		});
 	};
 
 	render() {
-		const { question, answer } = this.props;
+		const { question, answer, isDesktop } = this.props;
 		const { isAnswerShown } = this.state;
 		return (
-			<div className='collapsed-question-container'>
+			<div
+				className='collapsed-question-container'
+				onClick={this.handleClick}
+			>
 				<div className='question-section'>
 					<LSpan className='question-text'>{question}</LSpan>
 					{isAnswerShown ? (
-						<div
-							className='minus-icon-container'
-							onClick={() => this.handleClick(false)}
-						>
+						<div className='minus-icon-container'>
 							<EmbedSVG
 								className='icon-svg'
 								path={ProductPageSVG}
@@ -41,10 +41,7 @@ class CollapsibleQuestionAnswer extends Component {
 							/>
 						</div>
 					) : (
-						<div
-							className='minus-icon-container'
-							onClick={() => this.handleClick(true)}
-						>
+						<div className='minus-icon-container'>
 							<EmbedSVG
 								className='icon-svg'
 								path={ProductPageSVG}
@@ -56,6 +53,9 @@ class CollapsibleQuestionAnswer extends Component {
 				<Conditional if={isAnswerShown}>
 					<LP className='answer-text'>{answer}</LP>
 				</Conditional>
+				<Conditional if={isDesktop}>
+					<hr />
+				</Conditional>
 			</div>
 		);
 	}
@@ -64,6 +64,7 @@ class CollapsibleQuestionAnswer extends Component {
 CollapsibleQuestionAnswer.propTypes = {
 	answer: PropTypes.string,
 	question: PropTypes.string,
+	isDesktop: PropTypes.bool,
 };
 
 export default CollapsibleQuestionAnswer;

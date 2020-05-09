@@ -79,9 +79,8 @@ import {
 } from 'Constants/constants';
 
 /* Styles */
-// import DesktopStyles from 'Static/less/desktop/desktopStyles.less'
-import MobileStyles from 'Static/less/mobile/mobileStyles.less';
-
+import DesktopStyles from 'Static/less/desktop/desktopStyles.less';
+// import MobileStyles from 'Static/less/mobile/mobileStyles.less';
 /*Context*/
 
 class AppElements extends App {
@@ -240,7 +239,8 @@ class AppElements extends App {
 		const headerClassDesktop = classNames({
 			'header-spacing': !(
 				isBookingFlowPage({ currentPage, location }) ||
-				doesLocationIncludeString('help', location)
+				doesLocationIncludeString('help', location) ||
+				doesLocationIncludeString('buy-gift-credits', location)
 			),
 		});
 		const headerClassMobile = classNames({

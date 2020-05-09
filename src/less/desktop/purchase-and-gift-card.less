@@ -1,0 +1,517 @@
+@import 'common';
+
+.purchase-and-gift-credits-container{
+  margin: 0 auto;
+  overflow-x: hidden;
+  max-width: 124.8em;
+  padding: 0 2.4em;
+  p{
+    margin: 0;
+  }
+
+  .why-credits-heading-text{
+    font-size: 2.4em;
+    font-family: @font-family-bold;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1.1em;
+    color: @gray-44;
+    margin-bottom: 1.334em;
+  }
+
+  .pitchElements{
+    display: flex;
+    margin-bottom: 8em;
+    justify-content: space-between;
+  }
+
+  .information-pitch-container{
+    display: flex;
+    flex-direction: column;
+    img{
+      width: 4.8em;
+      height: 4.8em;
+      margin-bottom: 1.2em;
+    }
+    .info-heading{
+      font-size: 1.6em;
+      font-family: @font-family-bold;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 1.2em;
+      color: @gray-44;
+      margin-bottom: 0.4em;
+    }
+    .info-subtext{
+      max-width: 20em;
+      font-size: 1.6em;
+      font-family: @font-family;
+      font-style: normal;
+      font-weight: normal;
+      line-height: 1.7em;
+      color: @gray-44;
+    }
+
+  }
+
+  .information-pitch-container:nth-last-child(1){
+    margin-bottom: 0;
+  }
+
+  .is-gift-credits-toggle-container{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 8em;
+    .is-gift-credit-toggle {
+      display: flex;
+      justify-content: space-between;
+
+      .is-gift-credits-text {
+        font-size: 2.4em;
+        font-family: @font-family-bold;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 1.1em;
+        color: @gray-44;
+      }
+    }
+    .gift-credits-text{
+      margin-top: 1em;
+      max-width: 17em;
+      font-size: 1.6em;
+      font-family: @font-family;
+      font-style: normal;
+      font-weight: normal;
+      line-height: 130%;
+      color: @gray-44;
+    }
+    .toggle-button-wrapper {
+      display: flex;
+      margin-top: 3.2em;
+      .button-container{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 4.8em;
+        border: 1px solid @gray-e2;
+
+        &.selected{
+          border: 1px solid @pink;
+        }
+        .button-text{
+          font-size: 1.6em;
+          font-family: @font-family;
+          font-weight: normal;
+          line-height: 1em;
+          color: @black;
+          &.selected{
+            color: @pink;
+          }
+
+        }
+      }
+      .no-button{
+        margin-right: 1.6em;
+      }
+    }
+  }
+
+  .currency-selector-container{
+    margin-bottom: 8em;
+    .heading-text{
+      font-size: 2.4em;
+      font-family: @font-family-bold;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 1.2em;
+      color: @gray-44;
+      margin-bottom: 1.334em;
+    }
+
+    .currency-dropdown-container{
+      height: 4.8em;
+      margin-bottom: 3.2em;
+
+      .currency-dropdown{
+        width: 100%;
+        height: 100%;
+        position: relative;
+      }
+      select{
+        background-color: @white;
+        padding-left: 0.8em;
+        width: 100%;
+        height: 100%;
+        font-size: 1.6em;
+        line-height: 1em;
+        color: @gray-44;
+        font-family: @font-family;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+      }
+      select:focus{
+        outline-color: @white;
+      }
+      .down-arrow-svg{
+        width: 1.5em;
+        height: 1.5em;
+        position: absolute;
+        top: 50%;
+        right: 0.8em;
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    .slabs-selection-container{
+      display: flex;
+      flex-direction: row;
+      margin-bottom: 4em;
+
+      .slab-tab-container{
+        display: flex;
+        min-height: 20em;
+        position: relative;
+        flex-direction: column;
+        border-radius: 0.8em;
+        border: 1px solid @gray-e2;
+        padding: 4.2em 2em;
+        margin-right: 1.6em;
+
+        &.selected{
+          border: 1px solid @pink;
+        }
+
+        .booster-container{
+          display: flex;
+          position: absolute;
+          background-color: @white;
+          top: -1.2em;
+          left: 2em;
+
+          img{
+            width: 2em;
+            height: 2em;
+            margin-right: 0.4em;
+          }
+          .booster-text{
+            font-size: 1.6em;
+            font-family: @font-family;
+            font-weight: normal;
+            line-height: 1em;
+            color: @gray-44;
+            align-self: flex-end;
+          }
+        }
+
+        .price{
+          font-size: 2.6em;
+          font-family: @font-family-bold;
+          font-weight: 500;
+          line-height: 1.5em;
+          color: @gray-44;
+        }
+
+        .choose-amount-text{
+          max-width: 8em;
+        }
+
+        .discount-container{
+          width: max-content;
+          margin-top: 1.6em;
+          padding: 0.6em 0.8em;
+          .discount-text{
+            font-size: 1.4em;
+            font-family: @font-family;
+            font-weight: 500;
+            line-height: 1em;
+            letter-spacing: 0.04em;
+          }
+        }
+
+        .tick-mark-container{
+          position: absolute;
+          bottom: 2em;
+          right: 2em;
+          .icon-svg{
+            width: 3.2em;
+            height: 3.2em;
+          }
+        }
+
+      }
+
+      .slab-tab-container:nth-last-child(1){
+        margin-right: 0;
+      }
+    }
+  }
+
+  .custom-input-modal-wrapper {
+
+    .core-modal-container {
+      background: rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+
+      .core-modal-content {
+        min-width: auto;
+        min-height: auto;
+        cursor: initial;
+
+        .custom-input-modal-container {
+          position: relative;
+          width: 60em;
+          height: 40em;
+
+          .close-button {
+            position: absolute;
+            top: 5em;
+            right: 4.4em;
+            cursor: pointer;
+            align-self: start;
+
+            svg {
+              height: 1.6em;
+              width: 1.6em;
+              fill: @charcoal
+            }
+          }
+
+          .custom-amount-section{
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            margin: 4em auto auto 4em;
+
+            .heading-text{
+              font-size: 2.4em;
+              font-family: @font-family-bold;
+              font-style: normal;
+              font-weight: 500;
+              line-height: 1.1em;
+              color: @gray-44;
+              margin-bottom: 2.2em;
+            }
+
+            .custom-amount-heading{
+              font-size: 1.6em;
+              font-family: @font-family;
+              font-weight: normal;
+              line-height: 1em;
+              color: @gray-44;
+              margin-bottom: 0.5em;
+            }
+            .custom-amount-sub-text{
+              font-size: 1.2em;
+              font-family: @font-family;
+              font-weight: normal;
+              line-height: 1em;
+              color: @gray-44;
+              margin-bottom: 1.34em;
+            }
+            .custom-input-container{
+              width: 34.4em;
+              height: 4.8em;
+              border: 1px solid @gray-e2;
+              border-radius: 0.2em;
+              position: relative;
+              .custom-amount-input{
+                width: 100%;
+                height: 100%;
+                padding: 1em 1em 1em 2.5em;
+                font-family: @font-family;
+                font-size: 1.6em;
+                line-height: 1em;
+                border: 0;
+                color: @black;
+                &.padded-input{
+                  padding: 1em 1em 1em 3.5em;
+                }
+              }
+              input:focus{
+                outline-color: @white;
+              }
+              .currency-text{
+                position: absolute;
+                left: 1em;
+                top: 1em;
+                font-size: 1.6em;
+                font-family: @font-family;
+                font-weight: normal;
+                line-height: 1em;
+                color: @black;
+              }
+              .editText{
+                position: absolute;
+                right: 1.4em;
+                top: 1.4em;
+                font-size: 1.2em;
+                font-family: @font-family;
+                font-weight: normal;
+                line-height: 1em;
+                color: @cyan;
+              }
+            }
+            .custom-amount-credits-info{
+              position: absolute;
+              color: @medium-green;
+              font-size: 1.2em;
+              font-family: @font-family;
+              font-weight: normal;
+              line-height: 1em;
+              top: 18.7em;
+            }
+
+            .cta-footer-modal-button {
+              margin-top: 5.8em;
+              width: 34.4em;
+              .footer-cta-container {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: @pink;
+                border-radius: 0.2em;
+                text-align: center;
+                height: 5em;
+                transition: all .3s ease-in-out;
+                .cta-text {
+                  font-size: 1.6em;
+                  font-family: @font-family;
+                  font-weight: 800;
+                  line-height: 1em;
+                  color: @white;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+
+  .redemption-section{
+    margin-bottom: 8em;
+    .redemption-heading-text{
+      font-size: 2.4em;
+      font-family: @font-family-bold;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 1.1em;
+      color: @gray-44;
+      margin-bottom: 1.334em;
+    }
+    .redemption-section-elements{
+      display: flex;
+      justify-content: space-between;
+      div{
+        margin-bottom: 0;
+      }
+    }
+  }
+  .faq-section{
+    margin-bottom: 8em;
+    .faq-heading-text{
+      font-size: 2.4em;
+      font-family: @font-family-bold;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 1.1em;
+      color: @gray-44;
+      margin-bottom: 2.67em;
+    }
+    .faq-questions-section{
+      display: flex;
+      flex-direction: column;
+      .collapsed-question-container{
+        margin-bottom: 3.2em;
+        hr{
+          color: @gray-e2;
+          margin-top: 3.2em;
+        }
+      }
+      .answer-text{
+        margin-top: 1.5em;
+        max-width: 45em;
+      }
+    }
+  }
+
+  .collapsed-question-container:nth-last-child(1){
+    margin-bottom: 0 !important;
+  }
+}
+
+.purchase-credits-banner-section-wrapper {
+  height: 50em;
+  width: 100%;
+  margin-bottom: 8em;
+  background-color: black;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+
+  .banner-content {
+    max-width: 124.8em;
+    padding: 0 2.4em;
+    margin: 0 auto;
+    display: flex;
+    flex: 1;
+    .content-wrapper {
+      display: flex;
+      flex-direction: column;
+      flex: 1.5;
+      .heading-container {
+        margin-bottom: 0.8em;
+        .heading-text {
+          font-size: 3.2em;
+          font-family: @font-family-bold;
+          font-style: normal;
+          font-weight: 600;
+          line-height: 120%;
+          color: @white;
+        }
+      }
+
+      .sub-heading-container {
+        .heading-sub-text {
+          font-size: 1.6em;
+          font-family: @font-family;
+          font-style: normal;
+          font-weight: normal;
+          line-height: 130%;
+          color: @white;
+          margin-bottom: 1.5em;
+        }
+      }
+
+      .cta-footer-button {
+
+
+        .footer-cta-container {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          background: @pink;
+          border-radius: 0.2em;
+          text-align: center;
+          height: 5em;
+          transition: all .3s ease-in-out;
+
+          .cta-text {
+            font-size: 1.6em;
+            font-family: @font-family;
+            font-weight: 800;
+            line-height: 1em;
+            color: @white;
+          }
+        }
+      }
+    }
+    .ghost-view{
+      display: flex;
+      flex: 3
+    }
+  }
+}

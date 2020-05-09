@@ -11149,6 +11149,9 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
     -o-transition123: all .7s ease
 }
 
+.video-wrapper div {
+    height: 100%;
+}
 .video-carousel-wrapper .is-active {
     opacity: 1;
     z-index: 2

@@ -384,7 +384,8 @@ class HeaderElements extends React.Component {
 		const { currentPage, location } = this.props;
 		return (
 			isBookingFlowPage({ currentPage, location }) ||
-			doesLocationIncludeString('help', location)
+			doesLocationIncludeString('help', location) ||
+			doesLocationIncludeString('buy-gift-credits', location)
 		);
 	};
 

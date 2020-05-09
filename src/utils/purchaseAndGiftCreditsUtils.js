@@ -53,7 +53,7 @@ export const totalCredits = (
 	currencyPrecision = 2,
 ) => {
 	const totalAmountWithoutFormatting =
-		amount + (discountPercent * amount) / 100;
+		amount - (discountPercent * amount) / 100;
 	return totalAmountWithoutFormatting % 1 === 0
 		? totalAmountWithoutFormatting
 		: Gen.toFixedWithoutRounding(
@@ -64,3 +64,31 @@ export const totalCredits = (
 
 export const ifValidCurrencyCode = (currencyCode, allowedCurrencyCode) =>
 	allowedCurrencyCode.includes(currencyCode);
+
+export const getCurrenciesOptionsForDropdown = (
+	supportedCurrencyCodes,
+	currenciesMap,
+) => {
+	const getLocalSymbol = code => currenciesMap.getIn([code, 'localSymbol']);
+	return supportedCurrencyCodes.map(code => {
+		return {
+			value: code,
+			label:
+				getLocalSymbol(code) === code
+					? code
+					: `${getLocalSymbol(code)} ${code}`,
+		};
+	});
+};
+
+export const getCurrentCurrencyValue = (options, selectedCurrency) => {
+	let selectedIndex = -1;
+	const optionsObj = options.toJS();
+	for (let i = 0; i < optionsObj.length; i++) {
+		if (optionsObj[i].value === selectedCurrency) {
+			selectedIndex = i;
+			break;
+		}
+	}
+	return optionsObj[selectedIndex];
+};

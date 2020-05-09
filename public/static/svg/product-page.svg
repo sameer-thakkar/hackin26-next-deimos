@@ -143,5 +143,9 @@
         <path d="M24.3003 11.1665L13.9143 21.9998L9.19336 17.0756" fill="#EC1943"/>
         <path d="M24.3003 11.1665L13.9143 21.9998L9.19336 17.0756" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-
+    <svg id="red-tick-big" width="32" height="32" viewBox="0 0 33 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0.632812" width="32.2282" height="32" rx="16" fill="#EC1943"/>
+        <path d="M24.3003 11.1665L13.9143 21.9998L9.19336 17.0756" fill="#EC1943"/>
+        <path d="M24.3003 11.1665L13.9143 21.9998L9.19336 17.0756" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
 </svg>

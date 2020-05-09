@@ -19,6 +19,7 @@ import {
 /* Constants */
 import { PURCHASE_AND_GIFT_CREDITS_GIFS, SLAB_TAB } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+import PlatformUtils from 'Utils/platformUtils';
 
 const SlabTab = ({
 	denomination = 0,
@@ -105,7 +106,11 @@ const SlabTab = ({
 					<EmbedSVG
 						className='icon-svg'
 						path={ProductPageSVG}
-						symbolID='red-tick'
+						symbolID={
+							PlatformUtils.isDesktop()
+								? 'red-tick-big'
+								: 'red-tick'
+						}
 					/>
 				</div>
 			</Conditional>

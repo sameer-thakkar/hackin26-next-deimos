@@ -9,7 +9,7 @@ import {
 	DropDown,
 } from '@headout/aer';
 
-import chevronDown from 'Static/svg/desktop/chevronDown';
+import chevronDown from 'Static/svg/desktop/chevronDown.svg';
 import BookingUtils from 'Utils/bookingUtils';
 
 export default class PersonNumberPicker extends PersonNumberPickerBase {
