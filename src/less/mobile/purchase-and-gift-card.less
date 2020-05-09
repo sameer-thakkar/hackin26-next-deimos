@@ -1,9 +1,19 @@
 @import 'common';
 
-.purchase-and-gift-credits-container{
-  margin: 4em 1.6em;
-  overflow-x: hidden;
 
+.white-washed-header{
+  background-color: transparent;
+  border: 0;
+}
+
+.purchase-and-gift-credits-container{
+  margin: 9em 1.6em 4em 1.6em;
+  overflow-x: hidden;
+  display: none;
+
+  &.is-visible{
+    display: block;
+  }
   p{
     margin: 0;
   }
@@ -331,14 +341,17 @@
       color: @gray-44;
       margin-bottom: 1.334em;
     }
-    .redemption-section-elements{
-      display: flex;
-      overflow-x: scroll;
-      flex-wrap: nowrap;
+    .overflow-redemption-section {
       width: max-content;
-      div{
-        flex: 1;
-        margin-bottom: 0;
+      .redemption-section-elements {
+        display: flex;
+        overflow-x: scroll;
+        flex-wrap: nowrap;
+        width: 100%;
+        div {
+          flex: 1;
+          margin-bottom: 0;
+        }
       }
     }
   }
@@ -365,28 +378,77 @@
     margin-bottom: 0 !important;
   }
 
-  .cta-footer-button {
-    position: fixed;
-    left: 0;
-    bottom: 0;
-    width: 100vw;
-    padding: 0.5em;
-    z-index: 10000;
-    .footer-cta-container {
+}
+
+.cta-footer-button {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100vw;
+  padding: 1.6em;
+  z-index: 10000;
+  .footer-cta-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: @pink;
+    border-radius: 0.2em;
+    text-align: center;
+    height: 5em;
+    transition: all .3s ease-in-out;
+    .cta-text {
+      font-size: 1.6em;
+      font-family: @font-family;
+      font-weight: 800;
+      line-height: 1em;
+      color: @white;
+    }
+  }
+}
+
+.purchase-credits-banner-section-wrapper {
+  height: 100vh;
+  width: 100vw;
+  background-color: black;
+  align-items: flex-end;
+  transition: height 3s ease-in-out;
+  display: flex;
+
+  &.is-not-visible{
+    display: none;
+    height: 0;
+    transition: height 3s ease-in-out;
+  }
+
+  .banner-content {
+    display: flex;
+    flex: 1;
+    padding: 1.6em 1.6em 9.6em 1.6em;
+    .content-wrapper {
       display: flex;
-      justify-content: center;
-      align-items: center;
-      background: @pink;
-      border-radius: 0.2em;
-      text-align: center;
-      height: 5em;
-      transition: all .3s ease-in-out;
-      .cta-text {
-        font-size: 1.6em;
-        font-family: @font-family;
-        font-weight: 800;
-        line-height: 1em;
-        color: @white;
+      flex-direction: column;
+      .heading-container {
+        margin-bottom: 1.2em;
+        .heading-text {
+          font-size: 3.2em;
+          font-family: @font-family-bold;
+          font-style: normal;
+          font-weight: 600;
+          line-height: 120%;
+          color: @white;
+        }
+      }
+
+      .sub-heading-container {
+        .heading-sub-text {
+          margin: 0;
+          font-size: 1.6em;
+          font-family: @font-family;
+          font-style: normal;
+          font-weight: normal;
+          line-height: 1.6em;
+          color: @white;
+        }
       }
     }
   }

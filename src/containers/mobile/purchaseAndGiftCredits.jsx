@@ -9,6 +9,7 @@ import { changeCurrency } from 'Actions/currency';
 
 /* Components/Containers */
 import LH2 from 'Components/core/common/localizedTags/localizedHeading2';
+import Header from 'Containers/mobile/header';
 import HeadoutCreditsPitch from 'Components/common/headoutCreditsPitch';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import ToggleButton from 'Components/common/toggleButton';
@@ -16,6 +17,8 @@ import SlabTab from 'Components/mobile/slabTab';
 import EmbedSVG from 'Components/core/common/embedSVG';
 import Conditional from 'Components/core/common/conditional';
 import CollapsibleQuestionAnswer from 'Components/common/collapsibleQuestionAnswer';
+import LP from 'Components/core/common/localizedTags/localizedParagraph';
+import Logo from 'Containers/common/logo';
 
 /* Utilities */
 import chevronDown from 'Static/svg/product-page.svg';
@@ -28,6 +31,7 @@ import {
 	totalCredits,
 } from 'Utils/purchaseAndGiftCreditsUtils';
 import StateUtils from 'Utils/stateUtils';
+import { constructCityURL } from 'Utils/urlUtils';
 
 /* Constants */
 import { strings } from 'Constants/strings';
@@ -43,6 +47,7 @@ class PurchaseAndGiftCredits extends Component {
 		customAmount: '',
 		customInputFocused: null,
 		customInputBlurred: null,
+		isSplashScreen: true,
 	};
 
 	componentDidMount() {
@@ -56,6 +61,12 @@ class PurchaseAndGiftCredits extends Component {
 	onToggleChanged = value => {
 		this.setState({
 			isGiftCreditProduct: value,
+		});
+	};
+
+	handleSplashScreenClick = () => {
+		this.setState({
+			isSplashScreen: false,
 		});
 	};
 
@@ -102,6 +113,45 @@ class PurchaseAndGiftCredits extends Component {
 
 	handleEditClick = () =>
 		document.getElementById('custom-amount-input').focus();
+
+	renderSplashScreen = () => (
+		<div
+			className={`purchase-credits-banner-section-wrapper ${
+				this.state.isSplashScreen ? '' : 'is-not-visible'
+			}`}
+			onClick={this.handleSplashScreenClick}
+		>
+			<div className='banner-content'>
+				<div className='content-wrapper'>
+					<div className='heading-container'>
+						<LSpan className='heading-text'>
+							{strings.PURCHASE_AND_GIFT_CREDITS.BANNER.HEADING}
+						</LSpan>
+					</div>
+					<div className='sub-heading-container'>
+						<LP className='heading-sub-text'>
+							{strings.PURCHASE_AND_GIFT_CREDITS.BANNER.SUB_TEXT}
+						</LP>
+					</div>
+				</div>
+			</div>
+		</div>
+	);
+
+	renderLogo = () => (
+		<div
+			className={`mobile-header ${
+				this.state.isSplashScreen ? 'white-washed-header' : ''
+			}`}
+		>
+			<div className='left confirmation-header'>
+				<Logo
+					clickUrl={constructCityURL(this.props.currentCityCode)}
+					forceFullyWhitewash={this.state.isSplashScreen}
+				/>
+			</div>
+		</div>
+	);
 
 	renderCreditsPitch = () =>
 		Object.entries(
@@ -272,6 +322,7 @@ class PurchaseAndGiftCredits extends Component {
 			selectedSlabKey,
 			customAmount,
 			selectedCurrency,
+			isSplashScreen,
 		} = this.state;
 		const {
 			creditsDiscountedSlabs,
@@ -294,118 +345,138 @@ class PurchaseAndGiftCredits extends Component {
 			slabsAndDiscountRelation,
 		);
 		return (
-			<div className='purchase-and-gift-credits-container'>
+			<>
+				{this.renderLogo()}
 				<HelmetUtilities {...this.props.helmetFunctions} />
+				{this.renderSplashScreen()}
+				<div
+					className={`purchase-and-gift-credits-container ${
+						!isSplashScreen ? 'is-visible' : ''
+					}`}
+				>
+					<LH2 className='why-credits-heading-text'>
+						{strings.PURCHASE_AND_GIFT_CREDITS.HEADING}
+					</LH2>
 
-				<LH2 className='why-credits-heading-text'>
-					{strings.PURCHASE_AND_GIFT_CREDITS.HEADING}
-				</LH2>
-
-				<div className='pitchElements'>{this.renderCreditsPitch()}</div>
-
-				<div className='is-gift-credits-toggle-container'>
-					<div className='is-gift-credit-toggle'>
-						<LSpan className='is-gift-credits-text'>
-							{strings.PURCHASE_AND_GIFT_CREDITS.IS_GIFT_CREDITS}
-						</LSpan>
+					<div className='pitchElements'>
+						{this.renderCreditsPitch()}
 					</div>
-					<ToggleButton
-						slabWidth={slabWidth}
-						id={'gift-credits-checkbox'}
-						onToggleChanged={this.onToggleChanged}
-						isYesSelected={isGiftCreditProduct}
-					/>
-				</div>
-				<Conditional if={clientSideRendered}>
-					<div className='currency-selector-container'>
-						<LH2 className='heading-text'>
-							{strings.PURCHASE_AND_GIFT_CREDITS.SELECT_CURRENCY}
-						</LH2>
-						<div
-							className='currency-dropdown-container'
-							style={{ width: slabWidth }}
-						>
-							{this.renderCurrencyDropDown()}
+
+					<div className='is-gift-credits-toggle-container'>
+						<div className='is-gift-credit-toggle'>
+							<LSpan className='is-gift-credits-text'>
+								{
+									strings.PURCHASE_AND_GIFT_CREDITS
+										.IS_GIFT_CREDITS
+								}
+							</LSpan>
 						</div>
-						<div className='slabs-selection-container'>
-							{this.renderSlabsSelection(slabWidth)}
-						</div>
-						<Conditional if={selectedSlabKey === 3}>
-							<div className='custom-amount-section'>
-								<LSpan className='custom-amount-heading'>
-									{
-										strings.PURCHASE_AND_GIFT_CREDITS
-											.CUSTOM_AMOUNT_SECTION.HEADING
-									}
-								</LSpan>
-								<LSpan className='custom-amount-sub-text'>
-									{
-										strings.PURCHASE_AND_GIFT_CREDITS
-											.CUSTOM_AMOUNT_SECTION.SUB_TEXT
-									}
-								</LSpan>
-								<div className='custom-input-container'>
-									{this.renderCustomInput()}
-								</div>
-								<Conditional if={customAmount}>
-									<LSpan className='custom-amount-credits-info'>
-										{isGiftCreditProduct
-											? strings.PURCHASE_AND_GIFT_CREDITS
-													.CUSTOM_AMOUNT_SECTION
-													.CREDITS_GAINED_TEXT
-													.GIFT_CREDIT
-											: strings.PURCHASE_AND_GIFT_CREDITS
-													.CUSTOM_AMOUNT_SECTION
-													.CREDITS_GAINED_TEXT
-													.SELF_CREDIT}
-										<b>
-											&nbsp;
-											{priceWithCurrencySymbol(
-												localSymbol,
-												totalCredits(
-													10,
-													Number(customAmount),
-													precision,
-												),
-											)}
-											&nbsp;
-										</b>
-										{strings.formatString(
-											strings.PURCHASE_AND_GIFT_CREDITS
-												.CUSTOM_AMOUNT_SECTION
-												.CREDITS_GAINED_TEXT
-												.DISCOUNT_PERCENT,
-											slabDiscountPercentForCustomAmount,
-										)}
-									</LSpan>
-								</Conditional>
+						<ToggleButton
+							slabWidth={slabWidth}
+							id={'gift-credits-checkbox'}
+							onToggleChanged={this.onToggleChanged}
+							isYesSelected={isGiftCreditProduct}
+						/>
+					</div>
+					<Conditional if={clientSideRendered}>
+						<div className='currency-selector-container'>
+							<LH2 className='heading-text'>
+								{
+									strings.PURCHASE_AND_GIFT_CREDITS
+										.SELECT_CURRENCY
+								}
+							</LH2>
+							<div
+								className='currency-dropdown-container'
+								style={{ width: slabWidth }}
+							>
+								{this.renderCurrencyDropDown()}
 							</div>
-						</Conditional>
-					</div>
-				</Conditional>
+							<div className='slabs-selection-container'>
+								{this.renderSlabsSelection(slabWidth)}
+							</div>
+							<Conditional if={selectedSlabKey === 3}>
+								<div className='custom-amount-section'>
+									<LSpan className='custom-amount-heading'>
+										{
+											strings.PURCHASE_AND_GIFT_CREDITS
+												.CUSTOM_AMOUNT_SECTION.HEADING
+										}
+									</LSpan>
+									<LSpan className='custom-amount-sub-text'>
+										{
+											strings.PURCHASE_AND_GIFT_CREDITS
+												.CUSTOM_AMOUNT_SECTION.SUB_TEXT
+										}
+									</LSpan>
+									<div className='custom-input-container'>
+										{this.renderCustomInput()}
+									</div>
+									<Conditional if={customAmount}>
+										<LSpan className='custom-amount-credits-info'>
+											{isGiftCreditProduct
+												? strings
+														.PURCHASE_AND_GIFT_CREDITS
+														.CUSTOM_AMOUNT_SECTION
+														.CREDITS_GAINED_TEXT
+														.GIFT_CREDIT
+												: strings
+														.PURCHASE_AND_GIFT_CREDITS
+														.CUSTOM_AMOUNT_SECTION
+														.CREDITS_GAINED_TEXT
+														.SELF_CREDIT}
+											<b>
+												&nbsp;
+												{priceWithCurrencySymbol(
+													localSymbol,
+													totalCredits(
+														10,
+														Number(customAmount),
+														precision,
+													),
+												)}
+												&nbsp;
+											</b>
+											{strings.formatString(
+												strings
+													.PURCHASE_AND_GIFT_CREDITS
+													.CUSTOM_AMOUNT_SECTION
+													.CREDITS_GAINED_TEXT
+													.DISCOUNT_PERCENT,
+												slabDiscountPercentForCustomAmount,
+											)}
+										</LSpan>
+									</Conditional>
+								</div>
+							</Conditional>
+						</div>
+					</Conditional>
 
-				<div className='redemption-section'>
-					<LH2 className='redemption-heading-text'>
-						{strings.PURCHASE_AND_GIFT_CREDITS.HOW_TO_REDEEM}
-					</LH2>
-					<div className='redemption-section-elements'>
-						{this.renderRedemptionSection()}
+					<div className='redemption-section'>
+						<LH2 className='redemption-heading-text'>
+							{strings.PURCHASE_AND_GIFT_CREDITS.HOW_TO_REDEEM}
+						</LH2>
+						<div className='overflow-redemption-section'>
+							<div className='redemption-section-elements'>
+								{this.renderRedemptionSection()}
+							</div>
+						</div>
 					</div>
-				</div>
 
-				<div className='faq-section'>
-					<LH2 className='faq-heading-text'>
-						{strings.PURCHASE_AND_GIFT_CREDITS.FAQ}
-					</LH2>
-					<div className='faq-questions-section'>
-						{this.renderFAQSection()}
+					<div className='faq-section'>
+						<LH2 className='faq-heading-text'>
+							{strings.PURCHASE_AND_GIFT_CREDITS.FAQ}
+						</LH2>
+						<div className='faq-questions-section'>
+							{this.renderFAQSection()}
+						</div>
 					</div>
 				</div>
 
 				<div className='cta-footer-button'>
 					{this.renderFooterCTA()}
 				</div>
-			</div>
+			</>
 		);
 	}
 }
@@ -417,6 +488,7 @@ PurchaseAndGiftCredits.propTypes = {
 	currenciesMap: PropTypes.object,
 	onCurrencyChange: PropTypes.func.isRequired,
 	currencyCurrencyCode: PropTypes.string,
+	currentCityCode: PropTypes.string,
 };
 
 const mapStateToProps = state => ({
@@ -434,6 +506,7 @@ const mapStateToProps = state => ({
 	)
 		? StateUtils.getCurrentCurrency(state)
 		: 'USD',
+	currentCityCode: StateUtils.getCurrentCityCode(state),
 });
 
 const mapDispatchToProps = {

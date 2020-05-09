@@ -175,7 +175,8 @@ class HeaderElements extends React.Component {
 		return (
 			(currentPage === PAGE_TYPES.BOOKING &&
 				!doesLocationIncludeString('confirmation', location)) ||
-			doesLocationIncludeString('help', location)
+			doesLocationIncludeString('help', location) ||
+			doesLocationIncludeString('buy-gift-credits', location)
 		);
 	};
 
