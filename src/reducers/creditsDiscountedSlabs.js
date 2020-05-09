@@ -7,6 +7,7 @@ const initialState = new Map({
 	denominations: null,
 	isFetching: null,
 	supportedCurrencyCodes: null,
+	redirection: false,
 });
 
 export const getGroupedCreditsDiscount = json =>
@@ -36,6 +37,12 @@ export const creditsDiscountedSlabs = (state = initialState, action) => {
 				.set('slabs', groupedCreditsDiscountSlabs)
 				.set('denominations', groupedCreditsDiscountDenomination)
 				.set('supportedCurrencyCodes', supportedCurrencyCodes);
+		}
+		case ActionTypes.REQUEST_CREDITS_REDIRECTION: {
+			return state.set('redirection', true);
+		}
+		case ActionTypes.RECEIVE_CREDITS_REDIRECTION: {
+			return state.set('redirection', false);
 		}
 		default:
 			return state;

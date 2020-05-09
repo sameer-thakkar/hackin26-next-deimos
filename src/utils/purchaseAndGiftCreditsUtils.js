@@ -2,6 +2,7 @@ import {
 	SLAB_TAB,
 	SLAB_DISCOUNT_CONTAINER_COLORS,
 	SLAB_TEXT_DISCOUNT_COLORS,
+	PRODUCT_TAG_TYPE,
 } from 'Constants/constants';
 import Gen from 'Utils/gen';
 
@@ -47,13 +48,28 @@ export const getDiscountSlabForAmount = (amount, slabsObject) => {
 export const priceWithCurrencySymbol = (currencySymbol, amount) =>
 	`${currencySymbol}${amount}`;
 
-export const totalCredits = (
+export const payableCredits = (
 	discountPercent,
 	amount,
 	currencyPrecision = 2,
 ) => {
 	const totalAmountWithoutFormatting =
 		amount - (discountPercent * amount) / 100;
+	return totalAmountWithoutFormatting % 1 === 0
+		? totalAmountWithoutFormatting
+		: Gen.toFixedWithoutRounding(
+				parseFloat(`${totalAmountWithoutFormatting}`),
+				currencyPrecision,
+		  );
+};
+
+export const gainedCredits = (
+	discountPercent,
+	amount,
+	currencyPrecision = 2,
+) => {
+	const totalAmountWithoutFormatting =
+		amount + (discountPercent * amount) / 100;
 	return totalAmountWithoutFormatting % 1 === 0
 		? totalAmountWithoutFormatting
 		: Gen.toFixedWithoutRounding(
@@ -92,3 +108,22 @@ export const getCurrentCurrencyValue = (options, selectedCurrency) => {
 	}
 	return optionsObj[selectedIndex];
 };
+
+export const getAmountFromFixedSlab = (
+	{ denomination, discountPercent },
+	currencyPrecision,
+) => payableCredits(discountPercent, denomination, currencyPrecision);
+
+export const getRequestParams = (
+	selectedCurrency,
+	lang,
+	isGiftCreditProduct,
+	amountPayable,
+) => ({
+	amount: amountPayable,
+	currencyCode: selectedCurrency,
+	bookingType: isGiftCreditProduct
+		? PRODUCT_TAG_TYPE.GIFT_CREDIT
+		: PRODUCT_TAG_TYPE.SELF_CREDIT,
+	lang,
+});

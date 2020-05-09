@@ -7,6 +7,7 @@ import { DropDown } from '@headout/aer';
 
 /* Actions/Thunks */
 import { changeCurrency } from 'Actions/currency';
+import { fetchCreditsPurchaseRedirection } from 'Thunks/creditsPurchaseRedirection';
 
 /* Components/Containers */
 import LH2 from 'Components/core/common/localizedTags/localizedHeading2';
@@ -20,6 +21,7 @@ import Header from 'Containers/desktop/headerDesktop';
 import Modal from 'Components/core/common/modal';
 import EmbedSVG from 'Components/core/common/embedSVG';
 import LP from 'Components/core/common/localizedTags/localizedParagraph';
+import { notify } from 'Components/core/common/notify';
 
 /* Utilities */
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -28,11 +30,14 @@ import {
 	getSlabsAndDenominationInformation,
 	ifValidCurrencyCode,
 	priceWithCurrencySymbol,
-	totalCredits,
+	gainedCredits,
 	getCurrenciesOptionsForDropdown,
 	getCurrentCurrencyValue,
+	getAmountFromFixedSlab,
+	getRequestParams,
 } from 'Utils/purchaseAndGiftCreditsUtils';
 import StateUtils from 'Utils/stateUtils';
+import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
 
 /* Constants */
 import { strings } from 'Constants/strings';
@@ -126,8 +131,52 @@ class PurchaseAndGiftCredits extends Component {
 		});
 	};
 
+	handleBannerCTA = () => {
+		requestAnimFrame(() => {
+			const contentElem = this.selfRef.current;
+			contentElem.scrollIntoView({
+				behavior: 'smooth',
+				block: 'start',
+			});
+		});
+	};
+
 	handleEditClick = () =>
 		document.getElementById('custom-amount-input').focus();
+
+	handlePurchaseCreditsClick = isBannerCTA => {
+		const {
+			selectedCurrency,
+			customAmount,
+			isGiftCreditProduct,
+			selectedSlabKey,
+			selectedSlabInfo,
+		} = this.state;
+		const { onBuyNowClick, lang, currenciesMap } = this.props;
+		const { precision } = currenciesMap.get(selectedCurrency);
+		if (isBannerCTA) {
+			this.handleBannerCTA();
+		} else {
+			if (selectedSlabKey === null) {
+				notify.show('Select a slab', 'error', 3000);
+			} else if (selectedSlabKey === 3 && !customAmount) {
+				notify.show('Enter amount', 'error', 3000);
+			} else {
+				const amountPayable =
+					customAmount ||
+					getAmountFromFixedSlab(selectedSlabInfo, precision);
+				const requestParams = getRequestParams(
+					selectedCurrency,
+					lang,
+					isGiftCreditProduct,
+					amountPayable,
+				);
+				onBuyNowClick(requestParams);
+			}
+		}
+	};
+
+	selfRef = React.createRef();
 
 	renderCreditsPitch = () =>
 		Object.entries(
@@ -278,8 +327,12 @@ class PurchaseAndGiftCredits extends Component {
 		});
 	};
 
-	renderFooterCTA = slabWidth => (
-		<div className='footer-cta-container' style={{ width: slabWidth }}>
+	renderFooterCTA = (slabWidth, isBannerCTA = false) => (
+		<div
+			className='footer-cta-container'
+			style={{ width: slabWidth }}
+			onClick={() => this.handlePurchaseCreditsClick(isBannerCTA)}
+		>
 			<LSpan className='cta-text'>
 				{this.state.selectedSlabKey !== null
 					? strings.PURCHASE_AND_GIFT_CREDITS.CTA_TEXT.BUY_NOW
@@ -345,7 +398,7 @@ class PurchaseAndGiftCredits extends Component {
 								</LP>
 							</div>
 							<div className='cta-footer-button'>
-								{this.renderFooterCTA(slabWidth)}
+								{this.renderFooterCTA(slabWidth, true)}
 							</div>
 						</div>
 						<div className='ghost-view' />
@@ -359,7 +412,7 @@ class PurchaseAndGiftCredits extends Component {
 						{strings.PURCHASE_AND_GIFT_CREDITS.HEADING}
 					</LH2>
 
-					<div className='pitchElements'>
+					<div className='pitchElements' ref={this.selfRef}>
 						{this.renderCreditsPitch()}
 					</div>
 
@@ -456,7 +509,7 @@ class PurchaseAndGiftCredits extends Component {
 												&nbsp;
 												{priceWithCurrencySymbol(
 													localSymbol,
-													totalCredits(
+													gainedCredits(
 														10,
 														Number(customAmount),
 														precision,
@@ -511,6 +564,7 @@ PurchaseAndGiftCredits.propTypes = {
 	currenciesMap: PropTypes.object,
 	onCurrencyChange: PropTypes.func.isRequired,
 	currencyCurrencyCode: PropTypes.string,
+	lang: PropTypes.string,
 };
 
 const mapStateToProps = state => ({
@@ -532,6 +586,7 @@ const mapStateToProps = state => ({
 
 const mapDispatchToProps = {
 	onCurrencyChange: changeCurrency,
+	onBuyNowClick: fetchCreditsPurchaseRedirection,
 };
 
 export default connect(

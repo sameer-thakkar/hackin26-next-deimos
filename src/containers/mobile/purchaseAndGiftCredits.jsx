@@ -6,6 +6,7 @@ import { connect } from 'react-redux';
 
 /* Actions/Thunks */
 import { changeCurrency } from 'Actions/currency';
+import { fetchCreditsPurchaseRedirection } from 'Thunks/creditsPurchaseRedirection';
 
 /* Components/Containers */
 import LH2 from 'Components/core/common/localizedTags/localizedHeading2';
@@ -18,6 +19,7 @@ import Conditional from 'Components/core/common/conditional';
 import CollapsibleQuestionAnswer from 'Components/common/collapsibleQuestionAnswer';
 import LP from 'Components/core/common/localizedTags/localizedParagraph';
 import Logo from 'Containers/common/logo';
+import { notify } from 'Components/core/common/notify';
 
 /* Utilities */
 import chevronDown from 'Static/svg/product-page.svg';
@@ -27,7 +29,9 @@ import {
 	getSlabsAndDenominationInformation,
 	ifValidCurrencyCode,
 	priceWithCurrencySymbol,
-	totalCredits,
+	gainedCredits,
+	getAmountFromFixedSlab,
+	getRequestParams,
 } from 'Utils/purchaseAndGiftCreditsUtils';
 import StateUtils from 'Utils/stateUtils';
 import { constructCityURL } from 'Utils/urlUtils';
@@ -129,6 +133,38 @@ class PurchaseAndGiftCredits extends Component {
 
 	handleEditClick = () =>
 		document.getElementById('custom-amount-input').focus();
+
+	handlePurchaseCreditsClick = () => {
+		const {
+			selectedCurrency,
+			customAmount,
+			isGiftCreditProduct,
+			selectedSlabKey,
+			selectedSlabInfo,
+		} = this.state;
+		const { onBuyNowClick, lang, currenciesMap } = this.props;
+		const { precision } = currenciesMap.get(selectedCurrency);
+		if (selectedSlabKey === null) {
+			if (window.scrollY === 0) {
+				this.handleSplashScreenClick();
+			} else {
+				notify.show('Select a slab', 'error', 3000);
+			}
+		} else if (selectedSlabKey === 3 && !customAmount) {
+			notify.show('Enter amount', 'error', 3000);
+		} else {
+			const amountPayable =
+				customAmount ||
+				getAmountFromFixedSlab(selectedSlabInfo, precision);
+			const requestParams = getRequestParams(
+				selectedCurrency,
+				lang,
+				isGiftCreditProduct,
+				amountPayable,
+			);
+			onBuyNowClick(requestParams);
+		}
+	};
 
 	refSplashScreen = React.createRef();
 	refContentScreen = React.createRef();
@@ -327,7 +363,10 @@ class PurchaseAndGiftCredits extends Component {
 	};
 
 	renderFooterCTA = () => (
-		<div className='footer-cta-container'>
+		<div
+			className='footer-cta-container'
+			onClick={this.handlePurchaseCreditsClick}
+		>
 			<LSpan className='cta-text'>
 				{this.state.selectedSlabKey !== null
 					? strings.PURCHASE_AND_GIFT_CREDITS.CTA_TEXT.BUY_NOW
@@ -344,6 +383,7 @@ class PurchaseAndGiftCredits extends Component {
 			customAmount,
 			selectedCurrency,
 			isSplashScreen,
+			selectedSlabInfo,
 		} = this.state;
 		const {
 			creditsDiscountedSlabs,
@@ -454,7 +494,7 @@ class PurchaseAndGiftCredits extends Component {
 												&nbsp;
 												{priceWithCurrencySymbol(
 													localSymbol,
-													totalCredits(
+													gainedCredits(
 														10,
 														Number(customAmount),
 														precision,
@@ -514,6 +554,7 @@ PurchaseAndGiftCredits.propTypes = {
 	onCurrencyChange: PropTypes.func.isRequired,
 	currencyCurrencyCode: PropTypes.string,
 	currentCityCode: PropTypes.string,
+	lang: PropTypes.string,
 };
 
 const mapStateToProps = state => ({
@@ -536,6 +577,7 @@ const mapStateToProps = state => ({
 
 const mapDispatchToProps = {
 	onCurrencyChange: changeCurrency,
+	onBuyNowClick: fetchCreditsPurchaseRedirection,
 };
 
 export default connect(

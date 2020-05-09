@@ -24,7 +24,7 @@ const PurchaseAndGiftCredits = props => {
 
 PurchaseAndGiftCredits.getInitialProps = async ({ store, req, query }) => {
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
-	const { currency: currencyFromUrl } = query;
+	const { currency: currencyFromUrl, lang } = query;
 	if (hasValidCurrencyCode(currencyFromUrl)) {
 		await store.dispatch(changeCurrency({ currencyCode: currencyFromUrl }));
 	}
@@ -37,6 +37,7 @@ PurchaseAndGiftCredits.getInitialProps = async ({ store, req, query }) => {
 	const getCanonicalUrl = () => `${getBaseUrl()}/buy-gift-credits`;
 	const isNoIndex = () => true;
 	return {
+		lang,
 		helmetFunctions: {
 			title: getTitle({ store }),
 			canonicalUrl: getCanonicalUrl({ params: query }),

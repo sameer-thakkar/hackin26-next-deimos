@@ -13,7 +13,7 @@ import ProductPageSVG from 'Static/svg/product-page.svg';
 import ImageUtils from 'Utils/imageUtils';
 import {
 	priceWithCurrencySymbol,
-	totalCredits,
+	payableCredits,
 } from 'Utils/purchaseAndGiftCreditsUtils';
 
 /* Constants */
@@ -59,14 +59,7 @@ const SlabTab = ({
 				<LSpan className='price'>
 					{strings.formatString(
 						strings.PURCHASE_AND_GIFT_CREDITS.SLAB_TABS.PRICE_GET,
-						priceWithCurrencySymbol(
-							currencySymbol,
-							totalCredits(
-								discountPercent,
-								denomination,
-								currencyPrecision,
-							),
-						),
+						priceWithCurrencySymbol(currencySymbol, denomination),
 					)}
 				</LSpan>
 			</Conditional>
@@ -74,7 +67,14 @@ const SlabTab = ({
 				<LSpan className='price'>
 					{strings.formatString(
 						strings.PURCHASE_AND_GIFT_CREDITS.SLAB_TABS.PRICE_PAY,
-						priceWithCurrencySymbol(currencySymbol, denomination),
+						priceWithCurrencySymbol(
+							currencySymbol,
+							payableCredits(
+								discountPercent,
+								denomination,
+								currencyPrecision,
+							),
+						),
 					)}
 				</LSpan>
 			</Conditional>
