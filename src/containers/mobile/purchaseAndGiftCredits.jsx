@@ -9,7 +9,6 @@ import { changeCurrency } from 'Actions/currency';
 
 /* Components/Containers */
 import LH2 from 'Components/core/common/localizedTags/localizedHeading2';
-import Header from 'Containers/mobile/header';
 import HeadoutCreditsPitch from 'Components/common/headoutCreditsPitch';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import ToggleButton from 'Components/common/toggleButton';
@@ -36,6 +35,7 @@ import { constructCityURL } from 'Utils/urlUtils';
 /* Constants */
 import { strings } from 'Constants/strings';
 import { PURCHASE_AND_GIFT_CREDITS_GIFS } from 'Constants/constants';
+import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
 
 class PurchaseAndGiftCredits extends Component {
 	state = {
@@ -55,6 +55,11 @@ class PurchaseAndGiftCredits extends Component {
 		this.setState({
 			clientSideRendered: true,
 		});
+		if (window.scrollY > 0) {
+			this.setState({
+				isSplashScreen: false,
+			});
+		}
 		onCurrencyChange({ currencyCode: selectedCurrency });
 	}
 
@@ -65,9 +70,20 @@ class PurchaseAndGiftCredits extends Component {
 	};
 
 	handleSplashScreenClick = () => {
-		this.setState({
-			isSplashScreen: false,
-		});
+		this.setState(
+			{
+				isSplashScreen: false,
+			},
+			() => {
+				requestAnimFrame(() => {
+					const contentElem = this.refContentScreen.current;
+					contentElem.scrollIntoView({
+						behavior: 'smooth',
+						block: 'start',
+					});
+				});
+			},
+		);
 	};
 
 	handleCurrencyChange = e => {
@@ -114,11 +130,16 @@ class PurchaseAndGiftCredits extends Component {
 	handleEditClick = () =>
 		document.getElementById('custom-amount-input').focus();
 
+	refSplashScreen = React.createRef();
+	refContentScreen = React.createRef();
+	refMainWrapper = React.createRef();
+
 	renderSplashScreen = () => (
 		<div
 			className={`purchase-credits-banner-section-wrapper ${
-				this.state.isSplashScreen ? '' : 'is-not-visible'
+				this.state.isSplashScreen ? '' : ''
 			}`}
+			ref={this.refSplashScreen}
 			onClick={this.handleSplashScreenClick}
 		>
 			<div className='banner-content'>
@@ -345,14 +366,18 @@ class PurchaseAndGiftCredits extends Component {
 			slabsAndDiscountRelation,
 		);
 		return (
-			<>
+			<div
+				className={`purchase-and-gift-credits-main-container`}
+				ref={this.refMainWrapper}
+			>
 				{this.renderLogo()}
 				<HelmetUtilities {...this.props.helmetFunctions} />
 				{this.renderSplashScreen()}
 				<div
 					className={`purchase-and-gift-credits-container ${
-						!isSplashScreen ? 'is-visible' : ''
+						!isSplashScreen ? '' : ''
 					}`}
+					ref={this.refContentScreen}
 				>
 					<LH2 className='why-credits-heading-text'>
 						{strings.PURCHASE_AND_GIFT_CREDITS.HEADING}
@@ -476,7 +501,7 @@ class PurchaseAndGiftCredits extends Component {
 				<div className='cta-footer-button'>
 					{this.renderFooterCTA()}
 				</div>
-			</>
+			</div>
 		);
 	}
 }
