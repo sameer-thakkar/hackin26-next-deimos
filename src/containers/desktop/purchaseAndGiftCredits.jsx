@@ -115,7 +115,7 @@ class PurchaseAndGiftCredits extends Component {
 
 	handleCustomInputChange = e => {
 		const value = Number(e.target.value);
-		if (value <= 0) {
+		if (value < 0) {
 			notify.show('Enter Positive Values', 'error', 2000);
 		}
 		this.setState({
