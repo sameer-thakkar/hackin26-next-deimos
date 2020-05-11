@@ -39,9 +39,9 @@ PurchaseAndGiftCredits.getInitialProps = async ({ store, req, query }) => {
 	return {
 		lang,
 		helmetFunctions: {
-			title: getTitle({ store }),
-			canonicalUrl: getCanonicalUrl({ params: query }),
-			metaDescription: getMetaDescription({ store }),
+			title: getTitle(),
+			canonicalUrl: getCanonicalUrl(),
+			metaDescription: getMetaDescription(),
 			isNoIndex: isNoIndex(),
 			currentUrl,
 		},

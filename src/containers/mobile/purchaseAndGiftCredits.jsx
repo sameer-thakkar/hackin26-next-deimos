@@ -30,8 +30,7 @@ import {
 	getSlabsAndDenominationInformation,
 	ifValidCurrencyCode,
 	priceWithCurrencySymbol,
-	gainedCredits,
-	getAmountFromFixedSlab,
+	payableCredits,
 	getRequestParams,
 } from 'Utils/purchaseAndGiftCreditsUtils';
 import StateUtils from 'Utils/stateUtils';
@@ -148,8 +147,7 @@ class PurchaseAndGiftCredits extends Component {
 			selectedSlabKey,
 			selectedSlabInfo,
 		} = this.state;
-		const { onBuyNowClick, lang, currenciesMap } = this.props;
-		const { precision } = currenciesMap.get(selectedCurrency);
+		const { onBuyNowClick, lang } = this.props;
 		if (selectedSlabKey === null) {
 			if (window.scrollY === 0) {
 				this.handleSplashScreenClick();
@@ -159,14 +157,13 @@ class PurchaseAndGiftCredits extends Component {
 		} else if (selectedSlabKey === 3 && !customAmount) {
 			notify.show('Enter amount', 'error', 3000);
 		} else {
-			const amountPayable =
-				customAmount ||
-				getAmountFromFixedSlab(selectedSlabInfo, precision);
+			const { denomination } = selectedSlabInfo;
+			const creditsGained = denomination || customAmount;
 			const requestParams = getRequestParams(
 				selectedCurrency,
 				lang,
 				isGiftCreditProduct,
-				amountPayable,
+				creditsGained,
 			);
 			onBuyNowClick({ requestParams });
 		}
@@ -371,7 +368,7 @@ class PurchaseAndGiftCredits extends Component {
 		});
 	};
 
-	renderFooterCTA = () => (
+	renderFooterCTA = amountPayable => (
 		<div
 			className='footer-cta-container'
 			onClick={this.handlePurchaseCreditsClick}
@@ -380,6 +377,7 @@ class PurchaseAndGiftCredits extends Component {
 				{this.state.selectedSlabKey !== null
 					? strings.PURCHASE_AND_GIFT_CREDITS.CTA_TEXT.BUY_NOW
 					: strings.PURCHASE_AND_GIFT_CREDITS.CTA_TEXT.GET_CREDITS}
+				{amountPayable ? amountPayable : ''}
 			</LSpan>
 		</div>
 	);
@@ -507,7 +505,7 @@ class PurchaseAndGiftCredits extends Component {
 												&nbsp;
 												{priceWithCurrencySymbol(
 													localSymbol,
-													gainedCredits(
+													payableCredits(
 														10,
 														Number(customAmount),
 														precision,
@@ -552,7 +550,12 @@ class PurchaseAndGiftCredits extends Component {
 				</div>
 
 				<div className='cta-footer-button'>
-					{this.renderFooterCTA()}
+					{this.renderFooterCTA(
+						priceWithCurrencySymbol(
+							localSymbol,
+							payableCredits(10, Number(customAmount), precision),
+						),
+					)}
 				</div>
 			</div>
 		);

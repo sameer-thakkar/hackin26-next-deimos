@@ -31,10 +31,9 @@ import {
 	getSlabsAndDenominationInformation,
 	ifValidCurrencyCode,
 	priceWithCurrencySymbol,
-	gainedCredits,
+	payableCredits,
 	getCurrenciesOptionsForDropdown,
 	getCurrentCurrencyValue,
-	getAmountFromFixedSlab,
 	getRequestParams,
 } from 'Utils/purchaseAndGiftCreditsUtils';
 import StateUtils from 'Utils/stateUtils';
@@ -47,6 +46,7 @@ import { PURCHASE_AND_GIFT_CREDITS_GIFS } from 'Constants/constants';
 /*SVG*/
 import chevronDown from 'Static/svg/desktop/chevronDown.svg';
 import FeedPageSvg from 'Static/svg/feed-page.svg';
+import EnvUtils from 'Utils/envUtils';
 
 class PurchaseAndGiftCredits extends Component {
 	state = {
@@ -158,8 +158,7 @@ class PurchaseAndGiftCredits extends Component {
 			selectedSlabKey,
 			selectedSlabInfo,
 		} = this.state;
-		const { onBuyNowClick, lang, currenciesMap } = this.props;
-		const { precision } = currenciesMap.get(selectedCurrency);
+		const { onBuyNowClick, lang } = this.props;
 		if (isBannerCTA) {
 			this.handleBannerCTA();
 		} else {
@@ -168,14 +167,13 @@ class PurchaseAndGiftCredits extends Component {
 			} else if (selectedSlabKey === 3 && !customAmount) {
 				notify.show('Enter amount', 'error', 3000);
 			} else {
-				const amountPayable =
-					customAmount ||
-					getAmountFromFixedSlab(selectedSlabInfo, precision);
+				const { denomination } = selectedSlabInfo;
+				const creditsGained = denomination || customAmount;
 				const requestParams = getRequestParams(
 					selectedCurrency,
 					lang,
 					isGiftCreditProduct,
-					amountPayable,
+					creditsGained,
 				);
 				onBuyNowClick({ requestParams });
 			}
@@ -336,7 +334,7 @@ class PurchaseAndGiftCredits extends Component {
 		});
 	};
 
-	renderFooterCTA = (slabWidth, isBannerCTA = false) => (
+	renderFooterCTA = (slabWidth, isBannerCTA = false, amountPayable) => (
 		<div
 			className='footer-cta-container'
 			style={{ width: slabWidth }}
@@ -346,6 +344,7 @@ class PurchaseAndGiftCredits extends Component {
 				{this.state.selectedSlabKey !== null
 					? strings.PURCHASE_AND_GIFT_CREDITS.CTA_TEXT.BUY_NOW
 					: strings.PURCHASE_AND_GIFT_CREDITS.CTA_TEXT.GET_CREDITS}
+				{amountPayable ? amountPayable : ''}
 			</LSpan>
 		</div>
 	);
@@ -464,7 +463,18 @@ class PurchaseAndGiftCredits extends Component {
 								{this.renderSlabsSelection(slabWidth)}
 							</div>
 							<div className='cta-footer-button'>
-								{this.renderFooterCTA(slabWidth)}
+								{this.renderFooterCTA(
+									null,
+									false,
+									priceWithCurrencySymbol(
+										localSymbol,
+										payableCredits(
+											10,
+											Number(customAmount),
+											precision,
+										),
+									),
+								)}
 							</div>
 						</div>
 					</Conditional>
@@ -523,7 +533,7 @@ class PurchaseAndGiftCredits extends Component {
 												&nbsp;
 												{priceWithCurrencySymbol(
 													localSymbol,
-													gainedCredits(
+													payableCredits(
 														10,
 														Number(customAmount),
 														precision,
@@ -542,7 +552,16 @@ class PurchaseAndGiftCredits extends Component {
 										</LSpan>
 									</Conditional>
 									<div className='cta-footer-modal-button'>
-										{this.renderFooterCTA()}
+										{this.renderFooterCTA(
+											priceWithCurrencySymbol(
+												localSymbol,
+												payableCredits(
+													10,
+													Number(customAmount),
+													precision,
+												),
+											),
+										)}
 									</div>
 								</div>
 							</div>
