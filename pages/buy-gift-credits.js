@@ -24,6 +24,7 @@ const PurchaseAndGiftCredits = props => {
 
 PurchaseAndGiftCredits.getInitialProps = async ({ store, req, query }) => {
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
+	console.log("CurrentUrl", currentUrl);
 	const { currency: currencyFromUrl, lang } = query;
 	if (hasValidCurrencyCode(currencyFromUrl)) {
 		await store.dispatch(changeCurrency({ currencyCode: currencyFromUrl }));
