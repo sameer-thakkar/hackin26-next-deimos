@@ -158,12 +158,12 @@ class PurchaseAndGiftCredits extends Component {
 			notify.show('Enter amount', 'error', 3000);
 		} else {
 			const { denomination } = selectedSlabInfo;
-			const creditsGained = denomination || customAmount;
+			const credits = denomination || customAmount;
 			const requestParams = getRequestParams(
 				selectedCurrency,
 				lang,
 				isGiftCreditProduct,
-				creditsGained,
+				credits,
 			);
 			onBuyNowClick({ requestParams });
 		}
@@ -375,9 +375,10 @@ class PurchaseAndGiftCredits extends Component {
 		>
 			<LSpan className='cta-text'>
 				{this.state.selectedSlabKey !== null
-					? strings.PURCHASE_AND_GIFT_CREDITS.CTA_TEXT.BUY_NOW
+					? `${strings.PURCHASE_AND_GIFT_CREDITS.CTA_TEXT.BUY_NOW}  ${
+							amountPayable ? amountPayable : ''
+					  }`
 					: strings.PURCHASE_AND_GIFT_CREDITS.CTA_TEXT.GET_CREDITS}
-				{amountPayable ? amountPayable : ''}
 			</LSpan>
 		</div>
 	);
@@ -416,6 +417,12 @@ class PurchaseAndGiftCredits extends Component {
 			window.scrollTo(0, 0);
 			return <PageLoader />;
 		}
+		const amountPayable = customAmount
+			? priceWithCurrencySymbol(
+					localSymbol,
+					payableCredits(10, Number(customAmount), precision),
+			  )
+			: null;
 		return (
 			<div
 				className={`purchase-and-gift-credits-main-container`}
@@ -503,14 +510,7 @@ class PurchaseAndGiftCredits extends Component {
 														.SELF_CREDIT}
 											<span className='amount-bold'>
 												&nbsp;
-												{priceWithCurrencySymbol(
-													localSymbol,
-													payableCredits(
-														10,
-														Number(customAmount),
-														precision,
-													),
-												)}
+												{amountPayable}
 												&nbsp;
 											</span>
 											{strings.formatString(
@@ -550,12 +550,7 @@ class PurchaseAndGiftCredits extends Component {
 				</div>
 
 				<div className='cta-footer-button'>
-					{this.renderFooterCTA(
-						priceWithCurrencySymbol(
-							localSymbol,
-							payableCredits(10, Number(customAmount), precision),
-						),
-					)}
+					{this.renderFooterCTA(amountPayable)}
 				</div>
 			</div>
 		);

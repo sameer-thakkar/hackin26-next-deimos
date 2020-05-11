@@ -124,9 +124,9 @@ export const getRequestParams = (
 	selectedCurrency,
 	lang,
 	isGiftCreditProduct,
-	creditsGained,
+	credits,
 ) => ({
-	amount: creditsGained,
+	amount: credits,
 	currencyCode: selectedCurrency,
 	bookingType: isGiftCreditProduct
 		? PRODUCT_TAG_TYPE.GIFT_CREDIT
