@@ -27,6 +27,14 @@ export const fetchCreditsPurchaseRedirection = ({
 				ADULT: pax,
 			});
 			const { protocol, hostname } = window.location;
+			console.log(`${protocol}//${hostname}${getBookingFlowUrl({
+				productId: tourGroupId,
+				lang,
+				date,
+				time,
+				pax: getSanitizedPaxQuery({ selectionMap }),
+				variantId: tourId,
+			})}`);
 			window.location = `${protocol}//${hostname}${getBookingFlowUrl({
 				productId: tourGroupId,
 				lang,
