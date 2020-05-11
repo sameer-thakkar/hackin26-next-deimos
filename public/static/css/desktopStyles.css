@@ -16804,6 +16804,7 @@ input[type='number']::-webkit-outer-spin-button {
 }
 .purchase-and-gift-credits-container .cta-footer-button {
     cursor: pointer;
+    transition: none !important;
 }
 .purchase-and-gift-credits-container .cta-footer-button .footer-cta-container {
     display: flex;
@@ -16897,7 +16898,7 @@ input[type='number']::-webkit-outer-spin-button {
     border: 0;
     color: #000;
     -webkit-appearance: none;
-    -moz-appearance: none;
+    -moz-appearance: textfield;
     appearance: none;
 }
 .purchase-and-gift-credits-container .custom-input-modal-wrapper .core-modal-container .core-modal-content .custom-input-modal-container .custom-amount-section .custom-input-container .custom-amount-input.padded-input {
@@ -17051,6 +17052,7 @@ input[type='number']::-webkit-outer-spin-button {
 }
 .purchase-credits-banner-section-wrapper .banner-content .content-wrapper .cta-footer-button {
     cursor: pointer;
+    transition: none !important;
 }
 .purchase-credits-banner-section-wrapper .banner-content .content-wrapper .cta-footer-button .footer-cta-container {
     display: flex;

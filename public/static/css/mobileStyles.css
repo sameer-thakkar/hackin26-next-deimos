@@ -12326,7 +12326,7 @@ a {
     border: 0;
     color: #000;
     -webkit-appearance: none;
-    -moz-appearance: none;
+    -moz-appearance: textfield;
     appearance: none;
 }
 .purchase-and-gift-credits-main-container .purchase-and-gift-credits-container .currency-selector-container .custom-amount-section .custom-input-container .custom-amount-input.padded-input {
