@@ -20,6 +20,7 @@ import CollapsibleQuestionAnswer from 'Components/common/collapsibleQuestionAnsw
 import LP from 'Components/core/common/localizedTags/localizedParagraph';
 import Logo from 'Containers/common/logo';
 import { notify } from 'Components/core/common/notify';
+import PageLoader from 'Components/core/common/pageLoader';
 
 /* Utilities */
 import chevronDown from 'Static/svg/product-page.svg';
@@ -162,7 +163,7 @@ class PurchaseAndGiftCredits extends Component {
 				isGiftCreditProduct,
 				amountPayable,
 			);
-			onBuyNowClick(requestParams);
+			onBuyNowClick({ requestParams });
 		}
 	};
 
@@ -384,12 +385,12 @@ class PurchaseAndGiftCredits extends Component {
 			customAmount,
 			selectedCurrency,
 			isSplashScreen,
-			selectedSlabInfo,
 		} = this.state;
 		const {
 			creditsDiscountedSlabs,
 			creditsDiscountedDenominations,
 			currenciesMap,
+			creditsPurchaseRedirectionStatus,
 		} = this.props;
 		const { localSymbol, precision } = currenciesMap.get(selectedCurrency);
 		const slabsAndDiscountRelation = getSlabsAndDenominationInformation({
@@ -406,6 +407,10 @@ class PurchaseAndGiftCredits extends Component {
 			customAmount,
 			slabsAndDiscountRelation,
 		);
+		if (creditsPurchaseRedirectionStatus) {
+			window.scrollTo(0, 0);
+			return <PageLoader />;
+		}
 		return (
 			<div
 				className={`purchase-and-gift-credits-main-container`}
@@ -556,11 +561,15 @@ PurchaseAndGiftCredits.propTypes = {
 	currencyCurrencyCode: PropTypes.string,
 	currentCityCode: PropTypes.string,
 	lang: PropTypes.string,
+	creditsPurchaseRedirectionStatus: PropTypes.bool,
 };
 
 const mapStateToProps = state => ({
 	creditsDiscountedSlabs: StateUtils.getCreditsDiscountedSlabs(state),
 	creditsDiscountedDenominations: StateUtils.getCreditsDiscountedDenominations(
+		state,
+	),
+	creditsPurchaseRedirectionStatus: StateUtils.getCreditsPurchaseRedirectionStatus(
 		state,
 	),
 	supportedCurrencyCodes: StateUtils.getSupportedCurrencyForPurchaseCredit(

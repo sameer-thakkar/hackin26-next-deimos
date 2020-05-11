@@ -22,6 +22,7 @@ import Modal from 'Components/core/common/modal';
 import EmbedSVG from 'Components/core/common/embedSVG';
 import LP from 'Components/core/common/localizedTags/localizedParagraph';
 import { notify } from 'Components/core/common/notify';
+import PageLoader from 'Components/core/common/pageLoader';
 
 /* Utilities */
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -171,7 +172,7 @@ class PurchaseAndGiftCredits extends Component {
 					isGiftCreditProduct,
 					amountPayable,
 				);
-				onBuyNowClick(requestParams);
+				onBuyNowClick({ requestParams });
 			}
 		}
 	};
@@ -354,6 +355,7 @@ class PurchaseAndGiftCredits extends Component {
 			creditsDiscountedSlabs,
 			creditsDiscountedDenominations,
 			currenciesMap,
+			creditsPurchaseRedirectionStatus,
 		} = this.props;
 		const { localSymbol, precision } = currenciesMap.get(selectedCurrency);
 		const slabsAndDiscountRelation = getSlabsAndDenominationInformation({
@@ -375,6 +377,10 @@ class PurchaseAndGiftCredits extends Component {
 			customAmount,
 			slabsAndDiscountRelation,
 		);
+		if (creditsPurchaseRedirectionStatus) {
+			window.scrollTo(0, 0);
+			return <PageLoader />;
+		}
 		return (
 			<>
 				<Header />
@@ -566,11 +572,15 @@ PurchaseAndGiftCredits.propTypes = {
 	onCurrencyChange: PropTypes.func.isRequired,
 	currencyCurrencyCode: PropTypes.string,
 	lang: PropTypes.string,
+	creditsPurchaseRedirectionStatus: PropTypes.bool,
 };
 
 const mapStateToProps = state => ({
 	creditsDiscountedSlabs: StateUtils.getCreditsDiscountedSlabs(state),
 	creditsDiscountedDenominations: StateUtils.getCreditsDiscountedDenominations(
+		state,
+	),
+	creditsPurchaseRedirectionStatus: StateUtils.getCreditsPurchaseRedirectionStatus(
 		state,
 	),
 	supportedCurrencyCodes: StateUtils.getSupportedCurrencyForPurchaseCredit(

@@ -494,6 +494,10 @@ class StateUtils {
 			'supportedCurrencyCodes',
 		]);
 	}
+
+	static getCreditsPurchaseRedirectionStatus(state) {
+		return state.getIn(['creditsDiscountedSlabs', 'redirecting']);
+	}
 }
 
 export const getConfigs = state => state.get('domainConfig');
