@@ -99,7 +99,10 @@ export const getCurrenciesOptionsForDropdown = (
 
 export const getCurrentCurrencyValue = (options, selectedCurrency) => {
 	let selectedIndex = -1;
-	const optionsObj = options.toJS();
+	let optionsObj = options;
+	if (options.size) {
+		optionsObj = options.toJS();
+	}
 	for (let i = 0; i < optionsObj.length; i++) {
 		if (optionsObj[i].value === selectedCurrency) {
 			selectedIndex = i;

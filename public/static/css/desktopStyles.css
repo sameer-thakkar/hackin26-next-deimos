@@ -54,7 +54,6 @@
     font-weight: 600;
 }
 
-
 .core-text {
     font-family: Avenir, sans-serif;
     color: #545454;
@@ -16797,8 +16796,8 @@ input[type='number']::-webkit-outer-spin-button {
     right: 2em;
 }
 .purchase-and-gift-credits-container .currency-selector-container .slabs-selection-container .slab-tab-container .tick-mark-container .icon-svg {
-    width: 3.2em;
-    height: 3.2em;
+    width: 30px;
+    height: 30px;
 }
 .purchase-and-gift-credits-container .currency-selector-container .slabs-selection-container .slab-tab-container:nth-last-child(1) {
     margin-right: 0;
@@ -16897,6 +16896,9 @@ input[type='number']::-webkit-outer-spin-button {
     line-height: 1em;
     border: 0;
     color: #000;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
 }
 .purchase-and-gift-credits-container .custom-input-modal-wrapper .core-modal-container .core-modal-content .custom-input-modal-container .custom-amount-section .custom-input-container .custom-amount-input.padded-input {
     padding: 1em 1em 1em 3.5em;
@@ -16932,6 +16934,9 @@ input[type='number']::-webkit-outer-spin-button {
     font-weight: normal;
     line-height: 1em;
     top: 18.7em;
+}
+.purchase-and-gift-credits-container .custom-input-modal-wrapper .core-modal-container .core-modal-content .custom-input-modal-container .custom-amount-section .amount-bold {
+    font-weight: 600;
 }
 .purchase-and-gift-credits-container .custom-input-modal-wrapper .core-modal-container .core-modal-content .custom-input-modal-container .custom-amount-section .cta-footer-modal-button {
     margin-top: 5.8em;

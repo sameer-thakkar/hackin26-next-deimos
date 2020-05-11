@@ -62,6 +62,7 @@ class PurchaseAndGiftCredits extends Component {
 	};
 
 	componentDidMount() {
+		window.scrollTo(0, 0);
 		const { selectedCurrency, onCurrencyChange } = this.props;
 		this.setState({
 			clientSideRendered: true,
@@ -113,8 +114,12 @@ class PurchaseAndGiftCredits extends Component {
 	};
 
 	handleCustomInputChange = e => {
+		const value = Number(e.target.value);
+		if (value <= 0) {
+			notify.show('Enter Positive Values', 'error', 2000);
+		}
 		this.setState({
-			customAmount: e.target.value,
+			customAmount: Number.isInteger(value) && value > 0 ? value : '',
 		});
 	};
 
@@ -261,7 +266,9 @@ class PurchaseAndGiftCredits extends Component {
 					className={`custom-amount-input ${
 						localSymbol.length > 1 ? 'padded-input' : ''
 					}`}
-					pattern='^[0–9]$'
+					min='0'
+					step='1'
+					pattern='^[0-9]'
 					value={customAmount}
 					onFocus={this.handleCustomInputFocus}
 					onBlur={this.handleCustomInputBlur}
@@ -512,7 +519,7 @@ class PurchaseAndGiftCredits extends Component {
 														.CUSTOM_AMOUNT_SECTION
 														.CREDITS_GAINED_TEXT
 														.SELF_CREDIT}
-											<b>
+											<span className='amount-bold'>
 												&nbsp;
 												{priceWithCurrencySymbol(
 													localSymbol,
@@ -523,7 +530,7 @@ class PurchaseAndGiftCredits extends Component {
 													),
 												)}
 												&nbsp;
-											</b>
+											</span>
 											{strings.formatString(
 												strings
 													.PURCHASE_AND_GIFT_CREDITS
