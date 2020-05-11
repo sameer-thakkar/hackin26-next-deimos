@@ -46,7 +46,6 @@ ReviewsPageElements.getInitialProps = async ({
 	const { id, lang } = query;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const {
-		isNoIndex,
 		getTitle,
 		getCanonicalUrl,
 		getMetaScript,
@@ -100,7 +99,7 @@ ReviewsPageElements.getInitialProps = async ({
 			title: getTitle({ store, params: query }),
 			canonicalUrl: getCanonicalUrl({ store, params: query }),
 			metaDescription: getMetaDescription({ store, params: query }),
-			isNoIndex: isNoIndex({ store, params: query }),
+			isNoIndex: true,
 			scripts: getMetaScript({ store, params: query }),
 			currentUrl,
 		},
