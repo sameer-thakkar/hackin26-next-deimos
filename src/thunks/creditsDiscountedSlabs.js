@@ -3,7 +3,7 @@ import {
 	requestCreditsDiscountedSlabs,
 	receiveCreditsDiscountedSlabs,
 } from 'Actions/creditsDiscountedSlabs';
-import fetch from 'Utils/fetchWrapper';
+// import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 import { notify } from 'Components/core/common/notify';
