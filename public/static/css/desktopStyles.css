@@ -17062,7 +17062,6 @@ input[type='number']::-webkit-outer-spin-button {
     border-radius: 0.2em;
     text-align: center;
     height: 5em;
-    transition: all 0.3s ease-in-out;
 }
 .purchase-credits-banner-section-wrapper .banner-content .content-wrapper .cta-footer-button .footer-cta-container .cta-text {
     font-size: 1.6em;
