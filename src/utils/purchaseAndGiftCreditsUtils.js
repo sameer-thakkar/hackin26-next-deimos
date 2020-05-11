@@ -37,6 +37,9 @@ export const getDiscountSlabForAmount = (amount, slabsObject) => {
 	let discountPercentForCustomAmount = 0;
 	slabsObject.map(slab => {
 		const { start, end, discountPercent } = slab;
+		if (end === null && amount > start) {
+			discountPercentForCustomAmount = discountPercent;
+		}
 		if (amount > start && amount <= end) {
 			discountPercentForCustomAmount = discountPercent;
 			return null;
