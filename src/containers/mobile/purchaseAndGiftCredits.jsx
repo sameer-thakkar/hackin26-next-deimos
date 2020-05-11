@@ -295,6 +295,7 @@ class PurchaseAndGiftCredits extends Component {
 					className={`custom-amount-input ${
 						localSymbol.length > 1 ? 'padded-input' : ''
 					}`}
+					pattern='^[0–9]$'
 					value={customAmount}
 					onFocus={this.handleCustomInputFocus}
 					onBlur={this.handleCustomInputBlur}
