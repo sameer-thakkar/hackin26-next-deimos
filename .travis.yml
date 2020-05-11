@@ -3,9 +3,8 @@ node_js:
   - "10.20.0"
 branches:
   only:
-    - ft-production-ready
     - master
-    - develop
+    - ft-purcchase-credits-and-gifts
 
 matrix:
   include:
