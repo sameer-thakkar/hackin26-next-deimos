@@ -4,6 +4,7 @@
  * "core-" to prevent collisions with older classes
  */
 
+
 @font-face {
     font-family: 'Avenir';
     src: local('Avenir'),
@@ -53,6 +54,7 @@
     format('woff');
     font-weight: 600;
 }
+
 
 .core-text {
     font-family: Avenir, sans-serif;
@@ -16803,8 +16805,8 @@ input[type='number']::-webkit-outer-spin-button {
     margin-right: 0;
 }
 .purchase-and-gift-credits-container .cta-footer-button {
-    cursor: pointer;
     transition: none !important;
+    cursor: pointer;
 }
 .purchase-and-gift-credits-container .cta-footer-button .footer-cta-container {
     display: flex;
@@ -16898,8 +16900,8 @@ input[type='number']::-webkit-outer-spin-button {
     border: 0;
     color: #000;
     -webkit-appearance: none;
-    -moz-appearance: textfield;
     appearance: none;
+    -moz-appearance: textfield;
 }
 .purchase-and-gift-credits-container .custom-input-modal-wrapper .core-modal-container .core-modal-content .custom-input-modal-container .custom-amount-section .custom-input-container .custom-amount-input.padded-input {
     padding: 1em 1em 1em 3.5em;
@@ -16951,7 +16953,6 @@ input[type='number']::-webkit-outer-spin-button {
     border-radius: 0.2em;
     text-align: center;
     height: 5em;
-    transition: all 0.3s ease-in-out;
 }
 .purchase-and-gift-credits-container .custom-input-modal-wrapper .core-modal-container .core-modal-content .custom-input-modal-container .custom-amount-section .cta-footer-modal-button .footer-cta-container .cta-text {
     font-size: 1.6em;
@@ -17062,6 +17063,7 @@ input[type='number']::-webkit-outer-spin-button {
     border-radius: 0.2em;
     text-align: center;
     height: 5em;
+    transition: all 0.3s ease-in-out;
 }
 .purchase-credits-banner-section-wrapper .banner-content .content-wrapper .cta-footer-button .footer-cta-container .cta-text {
     font-size: 1.6em;

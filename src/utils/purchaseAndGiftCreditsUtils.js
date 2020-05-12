@@ -37,10 +37,11 @@ export const getDiscountSlabForAmount = (amount, slabsObject) => {
 	let discountPercentForCustomAmount = 0;
 	slabsObject.map(slab => {
 		const { start, end, discountPercent } = slab;
-		if (end === null && amount > start) {
+		if (end === null && amount >= start) {
 			discountPercentForCustomAmount = discountPercent;
+			return null;
 		}
-		if (amount > start && amount <= end) {
+		if (amount >= start && amount < end) {
 			discountPercentForCustomAmount = discountPercent;
 			return null;
 		}
@@ -58,6 +59,7 @@ export const payableCredits = (
 ) => {
 	const totalAmountWithoutFormatting =
 		amount - (discountPercent * amount) / 100;
+	// console.log(totalAmountWithoutFormatting, discountPercent, amount);
 	return totalAmountWithoutFormatting % 1 === 0
 		? totalAmountWithoutFormatting
 		: Gen.toFixedWithoutRounding(

@@ -65,6 +65,7 @@ class PurchaseAndGiftCredits extends Component {
 				isSplashScreen: false,
 			});
 		}
+		document.querySelector('.footer-wrapper').style.display = 'none';
 		onCurrencyChange({ currencyCode: selectedCurrency });
 	}
 
@@ -87,6 +88,11 @@ class PurchaseAndGiftCredits extends Component {
 						block: 'start',
 					});
 				});
+				document.querySelector('.footer-wrapper').style.display =
+					'block';
+				this.refMainWrapper.current.classList.remove(
+					'fixed-height-overflow',
+				);
 			},
 		);
 	};
@@ -420,12 +426,16 @@ class PurchaseAndGiftCredits extends Component {
 		const amountPayable = customAmount
 			? priceWithCurrencySymbol(
 					localSymbol,
-					payableCredits(10, Number(customAmount), precision),
+					payableCredits(
+						slabDiscountPercentForCustomAmount,
+						Number(customAmount),
+						precision,
+					),
 			  )
 			: null;
 		return (
 			<div
-				className={`purchase-and-gift-credits-main-container`}
+				className={`purchase-and-gift-credits-main-container fixed-height-overflow`}
 				ref={this.refMainWrapper}
 			>
 				{this.renderLogo()}

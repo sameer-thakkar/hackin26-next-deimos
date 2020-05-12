@@ -10,7 +10,7 @@ import { notify } from 'Components/core/common/notify';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchCreditsDiscountedSlabs = () => dispatch => {
-	const url = `${getApiBaseUrl()}/api/v1/credits/meta`;
+	const url = `https://test-headout.com/api/v1/credits/meta`;
 	dispatch(requestCreditsDiscountedSlabs());
 
 	return fetch(url)

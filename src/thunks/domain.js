@@ -8,8 +8,8 @@ import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const getDomainConfig = domain => (dispatch, getState) => {
 	// Treating domain as secure to manage consistency with backend host.
-	const hostDomain = `https://${domain}`;
-
+	// const hostDomain = `https://${domain}`;
+	const hostDomain = `https://www.headout.com`;
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
 	})}/api/domain/`;

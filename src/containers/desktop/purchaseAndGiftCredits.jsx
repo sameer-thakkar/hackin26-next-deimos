@@ -356,6 +356,7 @@ class PurchaseAndGiftCredits extends Component {
 			clientSideRendered,
 			customAmount,
 			selectedCurrency,
+			selectedSlabKey,
 			isCustomInputModalOpen,
 		} = this.state;
 		const {
@@ -388,12 +389,17 @@ class PurchaseAndGiftCredits extends Component {
 			window.scrollTo(0, 0);
 			return <PageLoader />;
 		}
-		const amountPayable = customAmount
-			? priceWithCurrencySymbol(
-					localSymbol,
-					payableCredits(10, Number(customAmount), precision),
-			  )
-			: null;
+		const amountPayable =
+			customAmount && selectedSlabKey === 3
+				? priceWithCurrencySymbol(
+						localSymbol,
+						payableCredits(
+							slabDiscountPercentForCustomAmount,
+							Number(customAmount),
+							precision,
+						),
+				  )
+				: null;
 		return (
 			<>
 				<Header />
@@ -417,10 +423,13 @@ class PurchaseAndGiftCredits extends Component {
 									}
 								</LP>
 							</div>
-							<div className='cta-footer-button'>
-								{this.renderFooterCTA(slabWidth, true)}
-							</div>
+							<Conditional if={clientSideRendered}>
+								<div className='cta-footer-button'>
+									{this.renderFooterCTA(slabWidth, true)}
+								</div>
+							</Conditional>
 						</div>
+
 						<div className='ghost-view' />
 					</div>
 				</div>
@@ -471,7 +480,7 @@ class PurchaseAndGiftCredits extends Component {
 							</div>
 							<div className='cta-footer-button'>
 								{this.renderFooterCTA(
-									null,
+									slabWidth,
 									false,
 									amountPayable,
 								)}
@@ -546,14 +555,9 @@ class PurchaseAndGiftCredits extends Component {
 									</Conditional>
 									<div className='cta-footer-modal-button'>
 										{this.renderFooterCTA(
-											priceWithCurrencySymbol(
-												localSymbol,
-												payableCredits(
-													10,
-													Number(customAmount),
-													precision,
-												),
-											),
+											null,
+											false,
+											amountPayable,
 										)}
 									</div>
 								</div>
