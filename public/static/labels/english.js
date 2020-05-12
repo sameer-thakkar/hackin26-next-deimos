@@ -1223,7 +1223,7 @@ export const EN = {
 			CREDITS_GAINED_TEXT: {
 				SELF_CREDIT: 'You will pay',
 				GIFT_CREDIT: 'You will pay',
-				TO_GET: 'to get.',
+				TO_GET: 'to get',
 				DISCOUNT_PERCENT: ". That's {0}% in savings!",
 			},
 		},

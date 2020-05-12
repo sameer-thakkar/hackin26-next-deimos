@@ -348,7 +348,11 @@ class PurchaseAndGiftCredits extends Component {
 						? `${
 								strings.PURCHASE_AND_GIFT_CREDITS.CTA_TEXT
 									.BUY_NOW
-						  }  ${amountPayable ? `| ${amountPayable}` : ''}`
+						  }  ${
+								amountPayable && !amountPayable.includes('NaN')
+									? `| ${amountPayable}`
+									: ''
+						  }`
 						: strings.PURCHASE_AND_GIFT_CREDITS.CTA_TEXT
 								.GET_CREDITS}
 				</LSpan>
@@ -591,7 +595,6 @@ class PurchaseAndGiftCredits extends Component {
 											<span className='amount-bold'>
 												&nbsp;
 												{amountGained}
-												&nbsp;
 											</span>
 											{strings.formatString(
 												strings
