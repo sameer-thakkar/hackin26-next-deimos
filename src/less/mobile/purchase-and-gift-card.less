@@ -10,6 +10,7 @@
   .white-washed-header {
     background-color: transparent;
     border: 0;
+    box-shadow: none !important;
   }
 
   .purchase-and-gift-credits-container {
@@ -430,6 +431,11 @@
 
         .collapsed-question-container {
           margin-bottom: 2.4em;
+
+          .cyan-text{
+            color: @cyan;
+            text-decoration: underline;
+          }
         }
       }
     }
@@ -476,14 +482,24 @@
     display: flex;
     z-index: 10;
 
+    img{
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      opacity: 0.4
+    }
+
     &.is-not-visible {
       display: none;
     }
 
     .banner-content {
+      position: absolute;
+      left: 1.6em;
+      bottom: 9.6em;
       display: flex;
       flex: 1;
-      padding: 1.6em 1.6em 11.6em 1.6em;
+      padding: 0!important;
 
       .content-wrapper {
         display: flex;

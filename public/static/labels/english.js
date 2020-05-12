@@ -1135,6 +1135,7 @@ export const EN = {
 		HOW_TO_REDEEM: 'How to redeem',
 		GIFT_CREDIT_SUB_TEXT: 'Can have a message that changes with the toggle',
 		FAQ: 'Frequently asked questions',
+		CHAT_WITH_US: 'chat with us here.',
 		SLAB_TABS: {
 			PRICE_GET: 'Get {0}',
 			PRICE_PAY: 'for {0}',
@@ -1142,7 +1143,7 @@ export const EN = {
 			DISCOUNT_FIXED: 'Save {0}%',
 			DISCOUNT_CUSTOM: 'Save upto 20%',
 			SELECT_AMOUNT: 'Choose an amount',
-			SELECT_AMOUNT_MODAL: 'Choose your amount',
+			SELECT_AMOUNT_MODAL: 'Enter the amount you would like to get',
 		},
 		PITCH: {
 			SAVE_MONEY: {
@@ -1205,21 +1206,30 @@ export const EN = {
 			},
 			CHAT: {
 				QUESTION: 'Where can I get more answers?',
-				ANSWER: "That's easy, just chat with us here.",
+				ANSWER: "That's easy, just",
 			},
 		},
 		CUSTOM_AMOUNT_SECTION: {
-			HEADING: 'Enter the amount to pay',
-			SUB_TEXT: 'You can get upto 25% additional credits',
+			SELF_CREDIT: {
+				HEADING: 'Enter the amount you would like to get',
+				SUB_TEXT:
+					'You will get up to 20% discount on how much you need to pay',
+			},
+			GIFT_CREDIT: {
+				HEADING: 'Enter the amount you would like to get',
+				SUB_TEXT:
+					'You will get up to 20% discount on how much you need to pay',
+			},
 			CREDITS_GAINED_TEXT: {
-				SELF_CREDIT: 'You will get',
-				GIFT_CREDIT: 'You will gift',
-				DISCOUNT_PERCENT: "credits. That's {0}% extra!",
+				SELF_CREDIT: 'You will pay',
+				GIFT_CREDIT: 'You will pay',
+				TO_GET: 'to get.',
+				DISCOUNT_PERCENT: ". That's {0}% in savings!",
 			},
 		},
 		CTA_TEXT: {
 			GET_CREDITS: 'Get Headout Credits',
-			BUY_NOW: 'Buy now',
+			BUY_NOW: 'Pay Now',
 		},
 		BANNER: {
 			HEADING: 'Buy or gift Headout credits and save big',

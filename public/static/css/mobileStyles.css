@@ -1,9 +1,3 @@
-/**
- * @NOTE Import all the core less files here
- * As a convention, prefix all CSS classes with
- * "core-" to prevent collisions with older classes
- */
-
 @font-face {
     font-family: 'Avenir';
     src: local('Avenir'),
@@ -843,6 +837,9 @@ p {
     width: 1.5em;
     height: 1.5em;
 }
+.collapsed-question-container .answer-container {
+    display: flex;
+}
 .collapsed-question-container .answer-text {
     max-width: 20em;
     font-size: 1.6em;
@@ -851,6 +848,10 @@ p {
     font-weight: normal;
     line-height: 1.7em;
     color: #444444;
+}
+.collapsed-question-container .cyan-text {
+    color: #24a1b2;
+    text-decoration: underline;
 }
 .product-list-wrapper {
     overflow: auto;
@@ -12060,6 +12061,7 @@ a {
 .purchase-and-gift-credits-main-container .white-washed-header {
     background-color: transparent;
     border: 0;
+    box-shadow: none !important;
 }
 .purchase-and-gift-credits-main-container .purchase-and-gift-credits-container {
     padding: 9em 1.6em 4em 1.6em;
@@ -12417,6 +12419,10 @@ a {
 .purchase-and-gift-credits-main-container .purchase-and-gift-credits-container .faq-section .faq-questions-section .collapsed-question-container {
     margin-bottom: 2.4em;
 }
+.purchase-and-gift-credits-main-container .purchase-and-gift-credits-container .faq-section .faq-questions-section .collapsed-question-container .cyan-text {
+    color: #24a1b2;
+    text-decoration: underline;
+}
 .purchase-and-gift-credits-main-container .purchase-and-gift-credits-container .collapsed-question-container:nth-last-child(1) {
     margin-bottom: 0 !important;
 }
@@ -12452,13 +12458,22 @@ a {
     display: flex;
     z-index: 10;
 }
+.purchase-and-gift-credits-main-container .purchase-credits-banner-section-wrapper img {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    opacity: 0.4;
+}
 .purchase-and-gift-credits-main-container .purchase-credits-banner-section-wrapper.is-not-visible {
     display: none;
 }
 .purchase-and-gift-credits-main-container .purchase-credits-banner-section-wrapper .banner-content {
+    position: absolute;
+    left: 1.6em;
+    bottom: 9.6em;
     display: flex;
     flex: 1;
-    padding: 1.6em 1.6em 11.6em 1.6em;
+    padding: 0!important;
 }
 .purchase-and-gift-credits-main-container .purchase-credits-banner-section-wrapper .banner-content .content-wrapper {
     display: flex;
@@ -13795,4 +13810,5 @@ body {
     background-size: cover;
     background-position: 50%;
 }
+
 /*# sourceMappingURL=styles.chunk.css.map*/

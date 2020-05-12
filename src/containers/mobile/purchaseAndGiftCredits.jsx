@@ -1,6 +1,6 @@
 /* Node Dependencies */
 import React, { Component } from 'react';
-import Router from 'next/router';
+import Router, { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 
@@ -38,8 +38,16 @@ import { constructCityURL } from 'Utils/urlUtils';
 
 /* Constants */
 import { strings } from 'Constants/strings';
-import { PURCHASE_AND_GIFT_CREDITS_GIFS } from 'Constants/constants';
+import {
+	HEADOUT_BUY_CREDITS,
+	PRODUCT_TAG_TYPE,
+	PURCHASE_AND_GIFT_CREDITS_GIFS,
+	PURCHASE_AND_GIFT_CREDITS_IMAGES,
+} from 'Constants/constants';
 import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
+import { Image } from '@headout/aer';
+import ImageUtils from 'Utils/imageUtils';
+import LocalStore from 'Utils/localStoreUtils';
 
 class PurchaseAndGiftCredits extends Component {
 	state = {
@@ -55,18 +63,44 @@ class PurchaseAndGiftCredits extends Component {
 	};
 
 	componentDidMount() {
-		window.scrollTo(0, 0);
 		const { selectedCurrency, onCurrencyChange } = this.props;
 		this.setState({
 			clientSideRendered: true,
 		});
-		if (window.scrollY > 0) {
-			this.setState({
-				isSplashScreen: false,
-			});
-		}
 		document.querySelector('.footer-wrapper').style.display = 'none';
 		onCurrencyChange({ currencyCode: selectedCurrency });
+		if (
+			LocalStore.read(HEADOUT_BUY_CREDITS.LOCAL_SPLASH_SCREEN_KEY) ===
+			true
+		) {
+			this.setState(
+				{
+					isSplashScreen: false,
+				},
+				() => {
+					document.querySelector('.footer-wrapper').style.display =
+						'block';
+					this.refMainWrapper.current.classList.remove(
+						'fixed-height-overflow',
+					);
+					this.refSplashScreen.current.classList.add(
+						'is-not-visible',
+					);
+					const scrollTop = LocalStore.read(
+						HEADOUT_BUY_CREDITS.LOCAL_SCROLL_DEPTH,
+					);
+					if (scrollTop) window.scrollTo(0, Number(scrollTop));
+					LocalStore.write(
+						HEADOUT_BUY_CREDITS.LOCAL_SPLASH_SCREEN_KEY,
+						false,
+					);
+					LocalStore.write(
+						HEADOUT_BUY_CREDITS.LOCAL_SCROLL_DEPTH,
+						null,
+					);
+				},
+			);
+		}
 	}
 
 	onToggleChanged = value => {
@@ -93,6 +127,13 @@ class PurchaseAndGiftCredits extends Component {
 				this.refMainWrapper.current.classList.remove(
 					'fixed-height-overflow',
 				);
+				setTimeout(
+					() =>
+						this.refSplashScreen.current.classList.add(
+							'is-not-visible',
+						),
+					700,
+				);
 			},
 		);
 	};
@@ -102,13 +143,14 @@ class PurchaseAndGiftCredits extends Component {
 		const currencyCode = e.target.value;
 		const scrollTop = window.scrollY;
 		onCurrencyChange({ currencyCode });
-		this.setState({ selectedCurrency: currencyCode, scrollTop }, () => {
-			Router.push(
-				`/buy-gift-credits?currency=${currencyCode}`,
-				`/buy-gift-credits?currency=${currencyCode}`,
-				{ shallow: true },
-			).then(() => window.scrollTo(0, scrollTop));
-		});
+		LocalStore.write(HEADOUT_BUY_CREDITS.LOCAL_SPLASH_SCREEN_KEY, true);
+		LocalStore.write(HEADOUT_BUY_CREDITS.LOCAL_SCROLL_DEPTH, scrollTop);
+		this.setState({ selectedCurrency: currencyCode, scrollTop });
+		Router.push(
+			`/buy-gift-credits?currency=${currencyCode}`,
+			`/buy-gift-credits?currency=${currencyCode}`,
+			{ shallow: true },
+		);
 	};
 
 	handleSlabClick = (selectedSlabKey, selectedSlabInfo) => {
@@ -152,16 +194,17 @@ class PurchaseAndGiftCredits extends Component {
 			isGiftCreditProduct,
 			selectedSlabKey,
 			selectedSlabInfo,
+			isSplashScreen,
 		} = this.state;
 		const { onBuyNowClick, lang } = this.props;
 		if (selectedSlabKey === null) {
-			if (window.scrollY === 0) {
+			if (isSplashScreen === true) {
 				this.handleSplashScreenClick();
 			} else {
-				notify.show('Select a slab', 'error', 3000);
+				notify.show('Please select an amount', 'error', 3000);
 			}
 		} else if (selectedSlabKey === 3 && !customAmount) {
-			notify.show('Enter amount', 'error', 3000);
+			notify.show('Please select an amount', 'error', 3000);
 		} else {
 			const { denomination } = selectedSlabInfo;
 			const credits = denomination || customAmount;
@@ -187,6 +230,11 @@ class PurchaseAndGiftCredits extends Component {
 			ref={this.refSplashScreen}
 			onClick={this.handleSplashScreenClick}
 		>
+			<Image
+				src={ImageUtils.getImgixUrl({
+					url: PURCHASE_AND_GIFT_CREDITS_IMAGES.BUY_CREDITS,
+				})}
+			/>
 			<div className='banner-content'>
 				<div className='content-wrapper'>
 					<div className='heading-container'>
@@ -237,11 +285,11 @@ class PurchaseAndGiftCredits extends Component {
 			<CollapsibleQuestionAnswer
 				question={QUESTION}
 				answer={ANSWER}
-				key={key}
+				index={key}
 			/>
 		));
 
-	renderRedemptionSection = () =>
+	renderRedemptionSection = slabWidth =>
 		Object.entries(
 			strings.PURCHASE_AND_GIFT_CREDITS.REDEEM,
 		).map(([key, { HEADING, SUB_TEXT }]) => (
@@ -249,12 +297,14 @@ class PurchaseAndGiftCredits extends Component {
 				gifUrl={PURCHASE_AND_GIFT_CREDITS_GIFS[key]}
 				infoHeading={HEADING}
 				infoSubText={SUB_TEXT}
+				slabWidth={slabWidth}
+				isMobile={true}
 			/>
 		));
 
 	renderCurrencyDropDown = () => {
 		const { selectedCurrency } = this.state;
-		const { supportedCurrencyCodes, currenciesMap } = this.props;
+		const { supportedCurrencyCodes } = this.props;
 		return (
 			<div className='currency-dropdown'>
 				<select
@@ -262,14 +312,7 @@ class PurchaseAndGiftCredits extends Component {
 					onChange={this.handleCurrencyChange}
 				>
 					{supportedCurrencyCodes.map(code => {
-						const { localSymbol } = currenciesMap.get(code);
-						const currencyPlaceholder =
-							localSymbol !== code
-								? `${localSymbol} ${code}`
-								: code;
-						return (
-							<option value={code}>{currencyPlaceholder}</option>
-						);
+						return <option value={code}>{code}</option>;
 					})}
 				</select>
 				<EmbedSVG
@@ -382,7 +425,7 @@ class PurchaseAndGiftCredits extends Component {
 			<LSpan className='cta-text'>
 				{this.state.selectedSlabKey !== null
 					? `${strings.PURCHASE_AND_GIFT_CREDITS.CTA_TEXT.BUY_NOW}  ${
-							amountPayable ? amountPayable : ''
+							amountPayable ? `| ${amountPayable}` : ''
 					  }`
 					: strings.PURCHASE_AND_GIFT_CREDITS.CTA_TEXT.GET_CREDITS}
 			</LSpan>
@@ -397,6 +440,7 @@ class PurchaseAndGiftCredits extends Component {
 			customAmount,
 			selectedCurrency,
 			isSplashScreen,
+			selectedSlabInfo,
 		} = this.state;
 		const {
 			creditsDiscountedSlabs,
@@ -412,27 +456,44 @@ class PurchaseAndGiftCredits extends Component {
 			isGiftCreditProduct,
 		});
 		let slabWidth = null;
+		let redemptionSectionWidth = null;
 		if (clientSideRendered) {
 			slabWidth = `${(window.innerWidth - 48) / 2}px`;
+			redemptionSectionWidth = `${(window.innerWidth / 2) * 3}px`;
 		}
+		const { denomination } =
+			selectedSlabInfo !== null ? selectedSlabInfo : {};
+		const amountValue =
+			customAmount && selectedSlabKey === 3
+				? Number(customAmount)
+				: selectedSlabKey !== null
+				? denomination
+				: null;
 		const slabDiscountPercentForCustomAmount = getDiscountSlabForAmount(
-			customAmount,
+			amountValue,
 			slabsAndDiscountRelation,
 		);
 		if (creditsPurchaseRedirectionStatus) {
 			window.scrollTo(0, 0);
 			return <PageLoader />;
 		}
-		const amountPayable = customAmount
-			? priceWithCurrencySymbol(
-					localSymbol,
-					payableCredits(
-						slabDiscountPercentForCustomAmount,
-						Number(customAmount),
-						precision,
-					),
-			  )
-			: null;
+		const amountPayable =
+			selectedSlabKey !== null
+				? priceWithCurrencySymbol(
+						localSymbol,
+						payableCredits(
+							slabDiscountPercentForCustomAmount,
+							amountValue,
+							precision,
+						),
+				  )
+				: null;
+
+		const amountGained =
+			customAmount && selectedSlabKey === 3
+				? priceWithCurrencySymbol(localSymbol, customAmount)
+				: null;
+
 		return (
 			<div
 				className={`purchase-and-gift-credits-main-container fixed-height-overflow`}
@@ -493,13 +554,21 @@ class PurchaseAndGiftCredits extends Component {
 									<LSpan className='custom-amount-heading'>
 										{
 											strings.PURCHASE_AND_GIFT_CREDITS
-												.CUSTOM_AMOUNT_SECTION.HEADING
+												.CUSTOM_AMOUNT_SECTION[
+												isGiftCreditProduct
+													? PRODUCT_TAG_TYPE.GIFT_CREDIT
+													: PRODUCT_TAG_TYPE.SELF_CREDIT
+											].HEADING
 										}
 									</LSpan>
 									<LSpan className='custom-amount-sub-text'>
 										{
 											strings.PURCHASE_AND_GIFT_CREDITS
-												.CUSTOM_AMOUNT_SECTION.SUB_TEXT
+												.CUSTOM_AMOUNT_SECTION[
+												isGiftCreditProduct
+													? PRODUCT_TAG_TYPE.GIFT_CREDIT
+													: PRODUCT_TAG_TYPE.SELF_CREDIT
+											].SUB_TEXT
 										}
 									</LSpan>
 									<div className='custom-input-container'>
@@ -523,6 +592,17 @@ class PurchaseAndGiftCredits extends Component {
 												{amountPayable}
 												&nbsp;
 											</span>
+											{
+												strings
+													.PURCHASE_AND_GIFT_CREDITS
+													.CUSTOM_AMOUNT_SECTION
+													.CREDITS_GAINED_TEXT.TO_GET
+											}
+											<span className='amount-bold'>
+												&nbsp;
+												{amountGained}
+												&nbsp;
+											</span>
 											{strings.formatString(
 												strings
 													.PURCHASE_AND_GIFT_CREDITS
@@ -543,7 +623,10 @@ class PurchaseAndGiftCredits extends Component {
 							{strings.PURCHASE_AND_GIFT_CREDITS.HOW_TO_REDEEM}
 						</LH2>
 						<div className='overflow-redemption-section'>
-							<div className='redemption-section-elements'>
+							<div
+								className='redemption-section-elements'
+								style={{ width: redemptionSectionWidth }}
+							>
 								{this.renderRedemptionSection()}
 							</div>
 						</div>
@@ -605,7 +688,6 @@ const mapDispatchToProps = {
 	onBuyNowClick: fetchCreditsPurchaseRedirection,
 };
 
-export default connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(PurchaseAndGiftCredits);
+export default withRouter(
+	connect(mapStateToProps, mapDispatchToProps)(PurchaseAndGiftCredits),
+);

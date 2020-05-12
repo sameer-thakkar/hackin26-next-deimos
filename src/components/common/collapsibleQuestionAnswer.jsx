@@ -10,6 +10,10 @@ import LP from 'Components/core/common/localizedTags/localizedParagraph';
 /* Utilities */
 import ProductPageSVG from 'Static/svg/product-page.svg';
 import EmbedSVG from 'Components/core/common/embedSVG';
+import { openChat } from 'Utils/chatUtils';
+
+/* Constants */
+import { strings } from 'Constants/strings';
 
 class CollapsibleQuestionAnswer extends Component {
 	state = {
@@ -22,9 +26,21 @@ class CollapsibleQuestionAnswer extends Component {
 		});
 	};
 
+	handleChatClick = () => {
+		if (this.props.index === 'CHAT') {
+			this.setState(
+				{
+					isAnswerShown: false,
+				},
+				() => openChat(),
+			);
+		}
+	};
+
 	render() {
-		const { question, answer, isDesktop } = this.props;
+		const { question, answer, isDesktop, index } = this.props;
 		const { isAnswerShown } = this.state;
+		const isChatRelatedQuestion = index === 'CHAT';
 		return (
 			<div
 				className='collapsed-question-container'
@@ -51,7 +67,20 @@ class CollapsibleQuestionAnswer extends Component {
 					)}
 				</div>
 				<Conditional if={isAnswerShown}>
-					<LP className='answer-text'>{answer}</LP>
+					<div className='answer-container'>
+						<LP className={`answer-text`}>{answer}</LP>
+						<Conditional if={isChatRelatedQuestion}>
+							<LSpan
+								className={`answer-text ${
+									isChatRelatedQuestion ? 'cyan-text' : ''
+								}`}
+								onClick={this.handleChatClick}
+							>
+								&nbsp;
+								{strings.PURCHASE_AND_GIFT_CREDITS.CHAT_WITH_US}
+							</LSpan>
+						</Conditional>
+					</div>
 				</Conditional>
 				<Conditional if={isDesktop}>
 					<hr />

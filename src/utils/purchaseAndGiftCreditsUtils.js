@@ -86,18 +86,11 @@ export const gainedCredits = (
 export const ifValidCurrencyCode = (currencyCode, allowedCurrencyCode) =>
 	allowedCurrencyCode.includes(currencyCode);
 
-export const getCurrenciesOptionsForDropdown = (
-	supportedCurrencyCodes,
-	currenciesMap,
-) => {
-	const getLocalSymbol = code => currenciesMap.getIn([code, 'localSymbol']);
+export const getCurrenciesOptionsForDropdown = supportedCurrencyCodes => {
 	return supportedCurrencyCodes.map(code => {
 		return {
 			value: code,
-			label:
-				getLocalSymbol(code) === code
-					? code
-					: `${getLocalSymbol(code)} ${code}`,
+			label: code,
 		};
 	});
 };

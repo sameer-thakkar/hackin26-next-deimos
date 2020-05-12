@@ -3,7 +3,8 @@
 .purchase-and-gift-credits-container{
   margin: 0 auto;
   overflow-x: hidden;
-  max-width: 124.8em;
+  max-width: 1248px;
+  min-width: 1048px;
   padding: 0 2.4em;
   p{
     margin: 0;
@@ -464,6 +465,10 @@
         margin-top: 1.5em;
         max-width: 45em;
       }
+      &.cyan-text{
+        color: @cyan;
+        text-decoration: underline;
+      }
     }
   }
 
@@ -481,12 +486,23 @@
   justify-content: flex-start;
   align-items: center;
 
+  img{
+    width: 100vw;
+    height: 50em;
+    object-fit: cover;
+    opacity: 0.3;
+    position: absolute;
+    object-position: 50% 45%;
+  }
+
   .banner-content {
-    max-width: 124.8em;
+    max-width: 1248px;
+    min-width: 1048px;
     padding: 0 2.4em;
     margin: 0 auto;
     display: flex;
     flex: 1;
+    z-index: 10;
     .content-wrapper {
       display: flex;
       flex-direction: column;

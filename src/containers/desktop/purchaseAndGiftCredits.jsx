@@ -3,7 +3,7 @@ import React, { Component } from 'react';
 import Router from 'next/router';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { DropDown } from '@headout/aer';
+import { DropDown, Image } from '@headout/aer';
 
 /* Actions/Thunks */
 import { changeCurrency } from 'Actions/currency';
@@ -41,12 +41,17 @@ import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
 
 /* Constants */
 import { strings } from 'Constants/strings';
-import { PURCHASE_AND_GIFT_CREDITS_GIFS } from 'Constants/constants';
+import {
+	PRODUCT_TAG_TYPE,
+	PURCHASE_AND_GIFT_CREDITS_GIFS,
+	PURCHASE_AND_GIFT_CREDITS_IMAGES,
+} from 'Constants/constants';
 
 /*SVG*/
 import chevronDown from 'Static/svg/desktop/chevronDown.svg';
 import FeedPageSvg from 'Static/svg/feed-page.svg';
 import EnvUtils from 'Utils/envUtils';
+import ImageUtils from 'Utils/imageUtils';
 
 class PurchaseAndGiftCredits extends Component {
 	state = {
@@ -163,9 +168,9 @@ class PurchaseAndGiftCredits extends Component {
 			this.handleBannerCTA();
 		} else {
 			if (selectedSlabKey === null) {
-				notify.show('Select a slab', 'error', 3000);
+				notify.show('Please select an amount', 'error', 3000);
 			} else if (selectedSlabKey === 3 && !customAmount) {
-				notify.show('Enter amount', 'error', 3000);
+				notify.show('Please select an amount', 'error', 3000);
 			} else {
 				const { denomination } = selectedSlabInfo;
 				const credits = denomination || customAmount;
@@ -201,7 +206,7 @@ class PurchaseAndGiftCredits extends Component {
 				isDesktop={true}
 				question={QUESTION}
 				answer={ANSWER}
-				key={key}
+				index={key}
 			/>
 		));
 
@@ -218,11 +223,8 @@ class PurchaseAndGiftCredits extends Component {
 
 	renderCurrencyDropDown = () => {
 		const { selectedCurrency } = this.state;
-		const { supportedCurrencyCodes, currenciesMap } = this.props;
-		const options = getCurrenciesOptionsForDropdown(
-			supportedCurrencyCodes,
-			currenciesMap,
-		);
+		const { supportedCurrencyCodes } = this.props;
+		const options = getCurrenciesOptionsForDropdown(supportedCurrencyCodes);
 		const selectedValue = getCurrentCurrencyValue(
 			options,
 			selectedCurrency,
@@ -334,21 +336,25 @@ class PurchaseAndGiftCredits extends Component {
 		});
 	};
 
-	renderFooterCTA = (slabWidth, isBannerCTA = false, amountPayable) => (
-		<div
-			className='footer-cta-container'
-			style={{ width: slabWidth }}
-			onClick={() => this.handlePurchaseCreditsClick(isBannerCTA)}
-		>
-			<LSpan className='cta-text'>
-				{this.state.selectedSlabKey !== null
-					? `${strings.PURCHASE_AND_GIFT_CREDITS.CTA_TEXT.BUY_NOW}  ${
-							amountPayable ? amountPayable : ''
-					  }`
-					: strings.PURCHASE_AND_GIFT_CREDITS.CTA_TEXT.GET_CREDITS}
-			</LSpan>
-		</div>
-	);
+	renderFooterCTA = (slabWidth, isBannerCTA = false, amountPayable) => {
+		return (
+			<div
+				className='footer-cta-container'
+				style={{ width: slabWidth }}
+				onClick={() => this.handlePurchaseCreditsClick(isBannerCTA)}
+			>
+				<LSpan className='cta-text'>
+					{this.state.selectedSlabKey !== null
+						? `${
+								strings.PURCHASE_AND_GIFT_CREDITS.CTA_TEXT
+									.BUY_NOW
+						  }  ${amountPayable ? `| ${amountPayable}` : ''}`
+						: strings.PURCHASE_AND_GIFT_CREDITS.CTA_TEXT
+								.GET_CREDITS}
+				</LSpan>
+			</div>
+		);
+	};
 
 	render() {
 		const {
@@ -358,6 +364,7 @@ class PurchaseAndGiftCredits extends Component {
 			selectedCurrency,
 			selectedSlabKey,
 			isCustomInputModalOpen,
+			selectedSlabInfo,
 		} = this.state;
 		const {
 			creditsDiscountedSlabs,
@@ -381,30 +388,50 @@ class PurchaseAndGiftCredits extends Component {
 			slabWidth = `${(widthContainer - 72) / 4}px`;
 			toggleButtonWidth = `${(widthContainer - 72) / 8}px`;
 		}
+		const { denomination } =
+			selectedSlabInfo !== null ? selectedSlabInfo : {};
+		const amountValue =
+			customAmount && selectedSlabKey === 3
+				? Number(customAmount)
+				: selectedSlabKey !== null
+				? denomination
+				: null;
 		const slabDiscountPercentForCustomAmount = getDiscountSlabForAmount(
-			customAmount,
+			amountValue,
 			slabsAndDiscountRelation,
 		);
 		if (creditsPurchaseRedirectionStatus) {
 			window.scrollTo(0, 0);
 			return <PageLoader />;
 		}
+
 		const amountPayable =
-			customAmount && selectedSlabKey === 3
+			selectedSlabKey !== null
 				? priceWithCurrencySymbol(
 						localSymbol,
 						payableCredits(
 							slabDiscountPercentForCustomAmount,
-							Number(customAmount),
+							amountValue,
 							precision,
 						),
 				  )
 				: null;
+
+		const amountGained =
+			customAmount && selectedSlabKey === 3
+				? priceWithCurrencySymbol(localSymbol, customAmount)
+				: null;
+
 		return (
 			<>
 				<Header />
 				<HelmetUtilities {...this.props.helmetFunctions} />
 				<div className='purchase-credits-banner-section-wrapper'>
+					<Image
+						src={ImageUtils.getImgixUrl({
+							url: PURCHASE_AND_GIFT_CREDITS_IMAGES.BUY_CREDITS,
+						})}
+					/>
 					<div className='banner-content'>
 						<div className='content-wrapper'>
 							<div className='heading-container'>
@@ -425,7 +452,11 @@ class PurchaseAndGiftCredits extends Component {
 							</div>
 							<Conditional if={clientSideRendered}>
 								<div className='cta-footer-button'>
-									{this.renderFooterCTA(slabWidth, true)}
+									{this.renderFooterCTA(
+										slabWidth,
+										true,
+										amountPayable,
+									)}
 								</div>
 							</Conditional>
 						</div>
@@ -513,13 +544,21 @@ class PurchaseAndGiftCredits extends Component {
 									<LSpan className='custom-amount-heading'>
 										{
 											strings.PURCHASE_AND_GIFT_CREDITS
-												.CUSTOM_AMOUNT_SECTION.HEADING
+												.CUSTOM_AMOUNT_SECTION[
+												isGiftCreditProduct
+													? PRODUCT_TAG_TYPE.GIFT_CREDIT
+													: PRODUCT_TAG_TYPE.SELF_CREDIT
+											].HEADING
 										}
 									</LSpan>
 									<LSpan className='custom-amount-sub-text'>
 										{
 											strings.PURCHASE_AND_GIFT_CREDITS
-												.CUSTOM_AMOUNT_SECTION.SUB_TEXT
+												.CUSTOM_AMOUNT_SECTION[
+												isGiftCreditProduct
+													? PRODUCT_TAG_TYPE.GIFT_CREDIT
+													: PRODUCT_TAG_TYPE.SELF_CREDIT
+											].SUB_TEXT
 										}
 									</LSpan>
 									<div className='custom-input-container'>
@@ -541,6 +580,17 @@ class PurchaseAndGiftCredits extends Component {
 											<span className='amount-bold'>
 												&nbsp;
 												{amountPayable}
+												&nbsp;
+											</span>
+											{
+												strings
+													.PURCHASE_AND_GIFT_CREDITS
+													.CUSTOM_AMOUNT_SECTION
+													.CREDITS_GAINED_TEXT.TO_GET
+											}
+											<span className='amount-bold'>
+												&nbsp;
+												{amountGained}
 												&nbsp;
 											</span>
 											{strings.formatString(

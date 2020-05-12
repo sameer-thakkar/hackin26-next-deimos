@@ -1187,6 +1187,13 @@ export const PURCHASE_AND_GIFT_CREDITS_GIFS = {
 	FIRE: 'https://cdn-s3.headout.com/assets/gif/fire.gif',
 };
 
+export const PURCHASE_AND_GIFT_CREDITS_IMAGES = {
+	BUY_CREDITS:
+		'https://cdn-s3.headout.com/assets/images/headout-credits-page/buy-credits.jpg',
+	HEADOUT_COINS:
+		'https://cdn-s3.headout.com/assets/images/headout-credits-page/coins.png',
+};
+
 export const SLAB_TAB = {
 	FIXED: 'FIXED',
 	CUSTOM: 'CUSTOM',
@@ -1205,3 +1212,8 @@ export const SLAB_TEXT_DISCOUNT_COLORS = [
 	'#088943',
 	'#088943',
 ];
+
+export const HEADOUT_BUY_CREDITS = {
+	LOCAL_SPLASH_SCREEN_KEY: 'buy_headout_credits_splash_screen',
+	LOCAL_SCROLL_DEPTH: 'buy_headout_credits_scroll_width',
+};
