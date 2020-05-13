@@ -38,6 +38,8 @@ import {
 } from 'Utils/purchaseAndGiftCreditsUtils';
 import StateUtils from 'Utils/stateUtils';
 import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
+import ImageUtils from 'Utils/imageUtils';
+import Analytics from 'Utils/analytics';
 
 /* Constants */
 import { strings } from 'Constants/strings';
@@ -50,8 +52,6 @@ import {
 /*SVG*/
 import chevronDown from 'Static/svg/desktop/chevronDown.svg';
 import FeedPageSvg from 'Static/svg/feed-page.svg';
-import EnvUtils from 'Utils/envUtils';
-import ImageUtils from 'Utils/imageUtils';
 
 class PurchaseAndGiftCredits extends Component {
 	state = {
@@ -71,6 +71,10 @@ class PurchaseAndGiftCredits extends Component {
 		const { onCurrencyChange, currencyCurrencyCode } = this.props;
 		this.setState({
 			clientSideRendered: true,
+		});
+		Analytics.trackTempEvent({
+			eventName: 'Select Page Viewed',
+			flowType: 'gift-credits',
 		});
 		onCurrencyChange({ currencyCode: currencyCurrencyCode });
 	}

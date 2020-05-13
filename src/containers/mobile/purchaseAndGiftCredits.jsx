@@ -21,6 +21,7 @@ import LP from 'Components/core/common/localizedTags/localizedParagraph';
 import Logo from 'Containers/common/logo';
 import { notify } from 'Components/core/common/notify';
 import PageLoader from 'Components/core/common/pageLoader';
+import { Image } from '@headout/aer';
 
 /* Utilities */
 import chevronDown from 'Static/svg/product-page.svg';
@@ -35,6 +36,10 @@ import {
 } from 'Utils/purchaseAndGiftCreditsUtils';
 import StateUtils from 'Utils/stateUtils';
 import { constructCityURL } from 'Utils/urlUtils';
+import ImageUtils from 'Utils/imageUtils';
+import LocalStore from 'Utils/localStoreUtils';
+import Analytics from 'Utils/analytics';
+import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
 
 /* Constants */
 import { strings } from 'Constants/strings';
@@ -44,10 +49,6 @@ import {
 	PURCHASE_AND_GIFT_CREDITS_GIFS,
 	PURCHASE_AND_GIFT_CREDITS_IMAGES,
 } from 'Constants/constants';
-import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
-import { Image } from '@headout/aer';
-import ImageUtils from 'Utils/imageUtils';
-import LocalStore from 'Utils/localStoreUtils';
 
 class PurchaseAndGiftCredits extends Component {
 	state = {
@@ -66,6 +67,10 @@ class PurchaseAndGiftCredits extends Component {
 		const { onCurrencyChange, currencyCurrencyCode } = this.props;
 		this.setState({
 			clientSideRendered: true,
+		});
+		Analytics.trackTempEvent({
+			eventName: 'Select Page Viewed',
+			flowType: 'gift-credits',
 		});
 		document.querySelector('.footer-wrapper').style.display = 'none';
 		onCurrencyChange({ currencyCode: currencyCurrencyCode });
