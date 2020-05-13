@@ -63,12 +63,12 @@ class PurchaseAndGiftCredits extends Component {
 	};
 
 	componentDidMount() {
-		const { selectedCurrency, onCurrencyChange } = this.props;
+		const { onCurrencyChange, currencyCurrencyCode } = this.props;
 		this.setState({
 			clientSideRendered: true,
 		});
 		document.querySelector('.footer-wrapper').style.display = 'none';
-		onCurrencyChange({ currencyCode: selectedCurrency });
+		onCurrencyChange({ currencyCode: currencyCurrencyCode });
 		if (
 			LocalStore.read(HEADOUT_BUY_CREDITS.LOCAL_SPLASH_SCREEN_KEY) ===
 			true

@@ -68,11 +68,11 @@ class PurchaseAndGiftCredits extends Component {
 
 	componentDidMount() {
 		window.scrollTo(0, 0);
-		const { selectedCurrency, onCurrencyChange } = this.props;
+		const { onCurrencyChange, currencyCurrencyCode } = this.props;
 		this.setState({
 			clientSideRendered: true,
 		});
-		onCurrencyChange({ currencyCode: selectedCurrency });
+		onCurrencyChange({ currencyCode: currencyCurrencyCode });
 	}
 
 	onToggleChanged = value => {
