@@ -1,10 +1,12 @@
 /* Node Dependencies */
 import React from 'react';
 import Head from 'next/head';
+import { connect } from 'react-redux';
 
 /* Utilities */
 import { replaceTestingEnvURLwithProductionURL } from 'Utils/urlUtils';
 import { checkNoIndex } from 'Utils/hostUtils';
+import StateUtils from 'Utils/stateUtils';
 
 const HelmetUtilities = props => {
 	const {
@@ -57,4 +59,8 @@ const HelmetUtilities = props => {
 	);
 };
 
-export default HelmetUtilities;
+const mapStateToProps = (state) => ({
+	host : StateUtils.getHost(state)
+});
+
+export default connect(mapStateToProps, null)(HelmetUtilities);
