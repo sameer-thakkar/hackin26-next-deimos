@@ -174,7 +174,8 @@ class CreditsSectionElements extends React.Component {
 			baseCurrency,
 			walletToBaseCurrencyConversionRate,
 		} = user;
-
+		const { code } = walletCurrency;
+		const { code: baseCurrencyCode } = baseCurrency;
 		return (
 			<div className='credits-section'>
 				<Conditional if={isMobile}>
@@ -193,7 +194,9 @@ class CreditsSectionElements extends React.Component {
 							{Gen.formatPrice(walletCredits, walletCurrency)}
 						</span>
 					</div>
-					<Conditional if={walletCredits > 0}>
+					<Conditional
+						if={walletCredits > 0 && code !== baseCurrencyCode}
+					>
 						<div className='total-credits-title'>
 							<LH4>
 								{`${
