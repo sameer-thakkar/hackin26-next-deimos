@@ -74,7 +74,7 @@ class PurchaseAndGiftCredits extends Component {
 		});
 		Analytics.trackTempEvent({
 			eventName: 'Select Page Viewed',
-			flowType: 'gift-credits',
+			['Flow Type']: 'gift-credits',
 		});
 		onCurrencyChange({ currencyCode: currencyCurrencyCode });
 	}

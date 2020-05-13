@@ -70,7 +70,7 @@ class PurchaseAndGiftCredits extends Component {
 		});
 		Analytics.trackTempEvent({
 			eventName: 'Select Page Viewed',
-			flowType: 'gift-credits',
+			['Flow Type']: 'gift-credits',
 		});
 		document.querySelector('.footer-wrapper').style.display = 'none';
 		onCurrencyChange({ currencyCode: currencyCurrencyCode });
