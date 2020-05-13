@@ -11832,7 +11832,8 @@ input[type='number']::-webkit-outer-spin-button {
     width: 12em;
     height: 4.8em;
     background: #13BD68;
-    padding: 1.6em 2.4em;
+    padding: 1.6em 0;
+    text-align: center;
 }
 .credits-section .buy-credits-section .content-section .buy-now span {
     font-size: 1.6em;
