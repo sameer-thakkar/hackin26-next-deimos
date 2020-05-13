@@ -47,6 +47,7 @@
     format('woff');
     font-weight: 600;
 }
+
 /**
  * @NOTE Import all the core less files here
  * As a convention, prefix all CSS classes with
@@ -11696,9 +11697,18 @@ input[type='number']::-webkit-outer-spin-button {
 }
 .credits-section .credits-subsection .total-credits-note {
     margin-top: 1.2em;
+    justify-content: flex-start;
+    display: flex;
+    align-items: flex-end;
+}
+.credits-section .credits-subsection .total-credits-note img {
+    width: 2.4em;
+    height: 2.4em;
 }
 .credits-section .credits-subsection .total-credits-note span {
+    margin-left: 0.4em;
     font-size: 1.6em;
+    color: #D41A73;
 }
 .credits-section .credits-subsection .empty-credits-note {
     margin-top: 1em;
@@ -11781,6 +11791,54 @@ input[type='number']::-webkit-outer-spin-button {
 .credits-section .credits-subsection.opt-out-section .opt-out-content span {
     font-size: 1.6em;
     line-height: 1.6em;
+}
+.credits-section .buy-credits-section {
+    display: flex;
+    background: #DBFDDB;
+    width: 50vw;
+    height: 20em;
+    justify-content: space-between;
+}
+.credits-section .buy-credits-section .coins-image {
+    margin-right: 1.6em;
+}
+.credits-section .buy-credits-section .coins-image img {
+    height: 18.6em;
+}
+.credits-section .buy-credits-section .content-section {
+    display: flex;
+    flex-direction: column;
+    padding: 2.4em;
+}
+.credits-section .buy-credits-section .content-section .heading {
+    font-size: 2.2em;
+    font-family: 'Graphik', 'Arial', 'San Fransisco', sans-serif;
+    font-weight: 600;
+    color: #185332;
+    margin-bottom: 0.8em;
+    line-height: 1em;
+}
+.credits-section .buy-credits-section .content-section .sub-text {
+    font-size: 1.1em;
+    font-family: 'Avenir', 'proxima-nova', 'arial', sans-serif;
+    font-weight: normal;
+    color: #185332;
+    margin-bottom: 1.6em;
+    max-width: 65%;
+    line-height: 1em;
+}
+.credits-section .buy-credits-section .content-section .buy-now {
+    cursor: pointer;
+    width: 12em;
+    height: 4.8em;
+    background: #13BD68;
+    padding: 1.6em 2.4em;
+}
+.credits-section .buy-credits-section .content-section .buy-now span {
+    font-size: 1.6em;
+    font-weight: 800;
+    color: #ffffff;
+    font-family: 'Graphik', 'Arial', 'San Fransisco', sans-serif;
 }
 .product-card-vertical-list .product-card-v2-wrapper {
     width: 30em !important;

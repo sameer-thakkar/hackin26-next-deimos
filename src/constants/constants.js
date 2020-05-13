@@ -1185,6 +1185,8 @@ export const PURCHASE_AND_GIFT_CREDITS_GIFS = {
 	SUNGLASSES_FACE:
 		'https://cdn-s3.headout.com/assets/gif/smiling_face_with_sunglasses.gif',
 	FIRE: 'https://cdn-s3.headout.com/assets/gif/fire.gif',
+	HEART:
+		'https://cdn-s3.headout.com/assets/gif/smiling_face_with_heart_eyes.gif',
 };
 
 export const PURCHASE_AND_GIFT_CREDITS_IMAGES = {

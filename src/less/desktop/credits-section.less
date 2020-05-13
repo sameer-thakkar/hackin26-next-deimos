@@ -38,9 +38,17 @@
 
 		.total-credits-note {
 			margin-top: 1.2em;
-
+			justify-content: flex-start;
+			display: flex;
+			align-items: flex-end;
+			img{
+				width: 2.4em;
+				height: 2.4em;
+			}
 			span {
+				margin-left: 0.4em;
 				font-size: 1.6em;
+				color: @pinkish-red;
 			}
 		}
 
@@ -145,4 +153,54 @@
 			}
 		}
 	}
+	.buy-credits-section{
+		display: flex;
+		background: @light-primary-green;
+		width: 50vw;
+		height: 20em;
+		justify-content: space-between;
+		.coins-image{
+			margin-right: 1.6em;
+			img{
+				height: 18.6em;
+			}
+		}
+		.content-section{
+			display: flex;
+			flex-direction: column;
+			padding: 2.4em;
+			.heading{
+				font-size: 2.2em;
+				font-family: @font-family-bold;
+				font-weight: 600;
+				color: @dark-green;
+				margin-bottom: 0.8em;
+				line-height: 1em;
+			}
+			.sub-text{
+				font-size: 1.1em;
+				font-family: @font-family;
+				font-weight: normal;
+				color: @dark-green;
+				margin-bottom: 1.6em;
+				max-width: 65%;
+				line-height: 1em;
+			}
+			.buy-now{
+				cursor: pointer;
+				width: 12em;
+				height: 4.8em;
+				background: @dark-secondary-green;
+				padding: 1.6em 2.4em;
+
+				span{
+					font-size: 1.6em;
+					font-weight: 800;
+					color: @white;
+					font-family: @font-family-bold;
+				}
+			}
+		}
+	}
 }
+

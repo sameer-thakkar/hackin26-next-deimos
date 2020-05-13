@@ -624,7 +624,7 @@ export const EN = {
 		},
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
-				TITLE: 'Total Credits',
+				TITLE: 'Headout Credits',
 				NOTE:
 					'You have zero credits. Start buying experiences on Headout and get credits. That simple.',
 			},
@@ -1236,5 +1236,13 @@ export const EN = {
 			SUB_TEXT:
 				'Get up to 25% off when you buy or gift Headout credits and start saving on your next holiday today! You can use these credits anytime in the next 3 years for any experience on Headout.',
 		},
+	},
+	WALLET_PAGE_BUY_CREDITS: {
+		HEADING: 'Get 25% bonus credits!',
+		SUB_TEXT:
+			'You can also buy Headout credits and get upto 25% bonus credits.',
+		CTA_TEXT: 'Buy Now',
+		BASE_CURRENCY: 'That’s worth',
+		VALIDITY: 'Your Credits are valid forever',
 	},
 };

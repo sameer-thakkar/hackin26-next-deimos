@@ -84,7 +84,7 @@ export const gainedCredits = (
 };
 
 export const ifValidCurrencyCode = (currencyCode, allowedCurrencyCode) =>
-	allowedCurrencyCode.includes(currencyCode);
+	allowedCurrencyCode && allowedCurrencyCode.includes(currencyCode);
 
 export const getCurrenciesOptionsForDropdown = supportedCurrencyCodes => {
 	return supportedCurrencyCodes.map(code => {

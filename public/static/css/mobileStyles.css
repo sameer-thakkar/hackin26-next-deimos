@@ -48,6 +48,7 @@
     font-weight: 600;
 }
 
+
 /** NOTE: Please don't change order. In some cases it matters, since the CSS which comes on top has preference. **/
 /** Generic functions (box-shadow, opacity etc.) **/
 .background-cover {
@@ -6668,10 +6669,11 @@ a {
     font-size: 1.2em;
 }
 .credits-section {
-    padding: 0 1.5em 5em;
+    padding: 0 0 5em;
 }
 .credits-section .credits-subsection {
     margin-top: 5em;
+    padding: 0 1.5em;
 }
 .credits-section .credits-subsection h1 {
     font-size: 3.2em;
@@ -6700,11 +6702,23 @@ a {
     font-size: 2.4em;
     font-weight: bold;
 }
+.credits-section .credits-subsection .total-credits-title {
+    margin-top: 0.8em;
+}
 .credits-section .credits-subsection .total-credits-note {
     margin-top: 1.2em;
+    justify-content: flex-start;
+    display: flex;
+    align-items: flex-end;
+}
+.credits-section .credits-subsection .total-credits-note img {
+    width: 2.4em;
+    height: 2.4em;
 }
 .credits-section .credits-subsection .total-credits-note span {
+    margin-left: 0.4em;
     font-size: 1.6em;
+    color: #D41A73;
 }
 .credits-section .credits-subsection .empty-credits-note {
     margin-top: 1em;
@@ -6797,6 +6811,58 @@ a {
 .credits-section .credits-subsection.opt-out-section .opt-out-content span {
     font-size: 1.6em;
     line-height: 1.6em;
+}
+.credits-section .no-padding {
+    padding: 0!important;
+}
+.credits-section .buy-credits-section {
+    display: flex;
+    background: #DBFDDB;
+    justify-content: space-between;
+    height: 22em;
+    padding: 2.4em 1.5em !important;
+}
+.credits-section .buy-credits-section .coins-image {
+    margin-right: 1.6em;
+}
+.credits-section .buy-credits-section .coins-image img {
+    height: 17.2em;
+}
+.credits-section .buy-credits-section .content-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.credits-section .buy-credits-section .content-section .heading {
+    font-size: 2.2em;
+    font-family: 'Graphik', 'Arial', 'San Fransisco', sans-serif;
+    font-weight: 600;
+    color: #185332;
+    margin-bottom: 0.5em;
+    line-height: 1.2em;
+}
+.credits-section .buy-credits-section .content-section .sub-text {
+    font-size: 1.1em;
+    font-family: 'Avenir', 'proxima-nova', 'arial', sans-serif;
+    font-weight: normal;
+    color: #185332;
+    margin-bottom: 1.6em;
+    line-height: 1.2em;
+    max-width: 85%;
+}
+.credits-section .buy-credits-section .content-section .buy-now {
+    text-align: center;
+    cursor: pointer;
+    width: 12em;
+    height: 4.8em;
+    background: #13BD68;
+    padding: 1.6em 0;
+}
+.credits-section .buy-credits-section .content-section .buy-now span {
+    font-size: 1.6em;
+    font-weight: 800;
+    color: #ffffff;
+    font-family: 'Graphik', 'Arial', 'San Fransisco', sans-serif;
 }
 .no-bookings-wrapper {
     margin-top: -7em;
@@ -13738,6 +13804,7 @@ body {
     transform: translate3d(0, 100%, 0);
     opacity: 0;
 }
+
 
 .user-stories-container {
     margin-left: auto;

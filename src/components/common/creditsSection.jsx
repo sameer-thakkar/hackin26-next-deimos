@@ -1,5 +1,6 @@
 import React from 'react';
 import Router, { withRouter } from 'next/router';
+import Link from 'next/link';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import PropTypes from 'prop-types';
@@ -21,6 +22,8 @@ import StateUtils from 'Utils/stateUtils';
 import {
 	COOKIE,
 	LOCAL_STORE_CREDIT_REFUND_KEYS,
+	PURCHASE_AND_GIFT_CREDITS_GIFS,
+	PURCHASE_AND_GIFT_CREDITS_IMAGES,
 	QUERY_PARAM,
 	RETAIN_CREDITS_QUERY_VALUE,
 	SORT_TYPE,
@@ -39,6 +42,8 @@ import {
 import { requestRefund } from 'Thunks/order';
 import LogUtils from 'Utils/logUtils';
 import LocalStore from 'Utils/localStoreUtils';
+import { Image } from '@headout/aer';
+import ImageUtils from 'Utils/imageUtils';
 
 const OPT_OUT_MAX_RETRY_COUNT = 1;
 
@@ -163,7 +168,12 @@ class CreditsSectionElements extends React.Component {
 		if (!user || !hasUpdatedUserInfo) return <PageLoader />;
 
 		const { lang } = params;
-		const { walletCredits, walletCurrency } = user;
+		const {
+			walletCredits,
+			walletCurrency,
+			baseCurrency,
+			walletToBaseCurrencyConversionRate,
+		} = user;
 
 		return (
 			<div className='credits-section'>
@@ -183,27 +193,29 @@ class CreditsSectionElements extends React.Component {
 							{Gen.formatPrice(walletCredits, walletCurrency)}
 						</span>
 					</div>
-					<div className='total-credits-title'>
-						<LH4>
-							{walletCredits > 0
-								? strings.PROFILE_PAGE.CREDITS_SECTION
-										.TOTAL_CREDITS.TITLE
-								: strings.PROFILE_PAGE.CREDITS_SECTION
-										.EMPTY_CREDITS.TITLE}
-						</LH4>
-					</div>
+					<Conditional if={walletCredits > 0}>
+						<div className='total-credits-title'>
+							<LH4>
+								{`${
+									strings.WALLET_PAGE_BUY_CREDITS
+										.BASE_CURRENCY
+								} ${Gen.formatPrice(
+									walletCredits *
+										walletToBaseCurrencyConversionRate,
+									baseCurrency,
+								)}`}
+							</LH4>
+						</div>
+					</Conditional>
 					{walletCredits > 0 ? (
 						<div className='total-credits-note'>
+							<Image
+								src={ImageUtils.getImgixUrl({
+									url: PURCHASE_AND_GIFT_CREDITS_GIFS.HEART,
+								})}
+							/>
 							<LSpan>
-								<b>
-									{StringUtils.capitalizeFirstLetter(
-										strings.CMN_NOTE,
-									)}
-								</b>{' '}
-								{
-									strings.PROFILE_PAGE.CREDITS_SECTION
-										.TOTAL_CREDITS.NOTE
-								}
+								{strings.WALLET_PAGE_BUY_CREDITS.VALIDITY}
 							</LSpan>
 						</div>
 					) : (
@@ -216,6 +228,57 @@ class CreditsSectionElements extends React.Component {
 							</LSpan>
 						</div>
 					)}
+				</div>
+				<Conditional if={walletCredits === 0}>
+					<div className='credits-subsection no-padding'>
+						<div className='buy-credits-section'>
+							<div className='content-section'>
+								<LH1 className='heading'>
+									{strings.WALLET_PAGE_BUY_CREDITS.HEADING}
+								</LH1>
+								<LH4 className='sub-text'>
+									{strings.WALLET_PAGE_BUY_CREDITS.SUB_TEXT}
+								</LH4>
+								<Link
+									href={`${
+										lang ? '/[lang]' : ''
+									}/buy-gift-credits`}
+									as={`${
+										lang ? `/${lang}` : ''
+									}/buy-gift-credits`}
+								>
+									<div className='buy-now'>
+										<LSpan>
+											{
+												strings.WALLET_PAGE_BUY_CREDITS
+													.CTA_TEXT
+											}
+										</LSpan>
+									</div>
+								</Link>
+							</div>
+							<div className='coins-image'>
+								<Image
+									src={ImageUtils.getImgixUrl({
+										url:
+											PURCHASE_AND_GIFT_CREDITS_IMAGES.HEADOUT_COINS,
+									})}
+								/>
+							</div>
+						</div>
+					</div>
+				</Conditional>
+				<div className='credits-subsection'>
+					<div className='credits-info-title'>
+						<LH2>
+							{strings.PROFILE_PAGE.CREDITS_SECTION.INFO.TITLE}
+						</LH2>
+					</div>
+					<div className='credits-info-desc'>
+						<LP>
+							{strings.PROFILE_PAGE.CREDITS_SECTION.INFO.DESC}
+						</LP>
+					</div>
 				</div>
 				{hasUserOptedOut ? (
 					<div className='credits-subsection opt-out-section'>
@@ -235,18 +298,7 @@ class CreditsSectionElements extends React.Component {
 						</div>
 					</Conditional>
 				)}
-				<div className='credits-subsection'>
-					<div className='credits-info-title'>
-						<LH2>
-							{strings.PROFILE_PAGE.CREDITS_SECTION.INFO.TITLE}
-						</LH2>
-					</div>
-					<div className='credits-info-desc'>
-						<LP>
-							{strings.PROFILE_PAGE.CREDITS_SECTION.INFO.DESC}
-						</LP>
-					</div>
-				</div>
+
 				<div className='credits-subsection'>
 					<LH3>{strings.PROFILE_PAGE.CREDITS_SECTION.EXPLORE}</LH3>
 					{isMobile ? (

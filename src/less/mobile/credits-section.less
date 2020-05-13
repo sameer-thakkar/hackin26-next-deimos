@@ -3,10 +3,11 @@
 @vertical-section-spacing: 5em;
 
 .credits-section {
-	padding: 0 1.5em @vertical-section-spacing;
+	padding: 0 0 @vertical-section-spacing;
 
 	.credits-subsection {
 		margin-top: @vertical-section-spacing;
+		padding: 0 1.5em;
 
 		h1 {
 			font-size: 3.2em;
@@ -42,13 +43,25 @@
 				font-weight: bold;
 			}
 		}
+		.total-credits-title{
+			margin-top: 0.8em;
+		}
 
 		.total-credits-note {
 			margin-top: 1.2em;
-
-			span {
-				font-size: 1.6em;
+			justify-content: flex-start;
+			display: flex;
+			align-items: flex-end;
+			img{
+				width: 2.4em;
+				height: 2.4em;
 			}
+			span {
+				margin-left: 0.4em;
+				font-size: 1.6em;
+				color: @pinkish-red;
+			}
+
 		}
 
 		.empty-credits-note {
@@ -162,6 +175,58 @@
 				span {
 					font-size: 1.6em;
 					line-height: 1.6em;
+				}
+			}
+		}
+	}
+	.no-padding{
+		padding: 0!important;
+	}
+	.buy-credits-section{
+		display: flex;
+		background: @light-primary-green;
+		justify-content: space-between;
+		height: 22em;
+		padding: 2.4em 1.5em !important;
+		.coins-image{
+			margin-right: 1.6em;
+			img{
+				height: 17.2em;
+			}
+		}
+		.content-section{
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			.heading{
+				font-size: 2.2em;
+				font-family: @font-family-bold;
+				font-weight: 600;
+				color: @dark-green;
+				margin-bottom: 0.5em;
+				line-height: 1.2em;
+			}
+			.sub-text{
+				font-size: 1.1em;
+				font-family: @font-family;
+				font-weight: normal;
+				color: @dark-green;
+				margin-bottom: 1.6em;
+				line-height: 1.2em;
+				max-width: 85%;
+			}
+			.buy-now{
+				text-align: center;
+				cursor: pointer;
+				width: 12em;
+				height: 4.8em;
+				background: @dark-secondary-green;
+				padding: 1.6em 0;
+				span{
+					font-size: 1.6em;
+					font-weight: 800;
+					color: @white;
+					font-family: @font-family-bold;
 				}
 			}
 		}
