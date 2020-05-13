@@ -52,7 +52,7 @@ class KeyUtils {
 
 	static getFBAppId = () => {
 		if (EnvUtils.isProductionEnvironment()) {
-			return '570705863094349'; // FIX ME PLEASE
+			return '514573102040959';
 		} else if (EnvUtils.isTestingEnvironment()) {
 			return '570705863094349';
 		}
