@@ -1,10 +1,6 @@
 language: node_js
 node_js:
   - "10.20.0"
-branches:
-  only:
-    - master
-    - ft-purcchase-credits-and-gifts
 
 matrix:
   include:
