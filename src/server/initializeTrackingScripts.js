@@ -1,25 +1,25 @@
 /* eslint-disable */
 import React from 'react';
 
-const initializeGTM = key => (
+const initializeGTM = (key, auth, preview) => (
 	<script
 		dangerouslySetInnerHTML={{
 			__html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    'https://www.googletagmanager.com/gtm.js?gtm_auth=${auth}&gtm_preview=${preview}&gtm_cookies_win=x&id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','${key}');`,
 		}}
 	/>
 );
 
-const initializeNoScriptGTM = key => (
+const initializeNoScriptGTM = (key, auth, preview) => (
 	<noscript>
 		<iframe
-			src={`https://www.googletagmanager.com/ns.html?id=${key}`}
+			src={`https://www.googletagmanager.com/ns.html?id=${key}&gtm_auth=${auth}&gtm_preview=${preview}&gtm_cookies_win=x`}
 			height='0'
 			width='0'
-			style='display:none;visibility:hidden'
+			style={{ display: 'none', visibility: 'hidden' }}
 		/>
 	</noscript>
 );

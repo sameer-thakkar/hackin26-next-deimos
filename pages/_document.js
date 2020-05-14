@@ -7,6 +7,7 @@ import { getFaviconUrl } from 'Constants/logo';
 import {
 	initializeAmplitude,
 	initializeGTM,
+	initializeNoScriptGTM,
 } from 'Server/initializeTrackingScripts';
 import { isWhitelabel } from 'Utils/hostUtils';
 import StateUtils from 'Utils/stateUtils';
@@ -32,7 +33,11 @@ class MyDocument extends Document {
 					<meta charSet='UTF-8' />
 					<link rel='alternate' href={APP_DEEP_LINKS.ANDROID} />
 					<link rel='alternate' href={APP_DEEP_LINKS.IOS} />
-					{initializeGTM(KeyUtils.getGTMKey(DEVICE_TYPE.COMMON))}
+					{initializeGTM(
+						KeyUtils.getGTMKey(DEVICE_TYPE.COMMON),
+						KeyUtils.getGTMAuth(),
+						KeyUtils.getGTMPreview(),
+					)}
 					{externalGTMKey ? initializeGTM(externalGTMKey) : null}
 					{initializeAmplitude(KeyUtils.getAmplitudeKey())}
 					<link
@@ -223,6 +228,11 @@ class MyDocument extends Document {
 						type='application/opensearchdescription+xml'
 						title='headout.com'
 					/>
+					{initializeNoScriptGTM(
+						KeyUtils.getGTMKey(DEVICE_TYPE.COMMON),
+						KeyUtils.getGTMAuth(),
+						KeyUtils.getGTMPreview(),
+					)}
 					<script id='appSchemaMetaData' type='application/ld+json'>
 						{JSON.stringify(schemaMetaData)}
 					</script>

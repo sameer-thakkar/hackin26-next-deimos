@@ -214,6 +214,10 @@ export const GTM_KEY_PROD = {
 export const GTM_KEY_DEV = {
 	COMMON: 'GTM-W7V7MT',
 };
+export const GTM_AUTH_DEV = '8pwO-VJc8ITZdfyLd4gB9g';
+export const GTM_AUTH_PROD = 'gjKqx84Vs2f3zwF3HUVSdg';
+export const GTM_PREVIEW_DEV = 'env-305';
+export const GTM_PREVIEW_PROD = 'env-1';
 
 export const GTM_KEY_EXT = {
 	LTD: 'GTM-KRXWM4G',
