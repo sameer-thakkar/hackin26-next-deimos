@@ -6,6 +6,7 @@ branches:
     - ft-production-ready
     - master
     - develop
+    - ft-category-click
 
 matrix:
   include:
