@@ -7,7 +7,6 @@ import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import LSpan from '../core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import StringUtils from 'Utils/stringUtils';
 import Gen from 'Utils/gen';
 import LH1 from 'Components/core/common/localizedTags/localizedHeading1';
 import LH2 from 'Components/core/common/localizedTags/localizedHeading2';
