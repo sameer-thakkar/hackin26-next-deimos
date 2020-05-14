@@ -123,12 +123,16 @@ class PurchaseAndGiftCredits extends Component {
 	};
 
 	handleCustomInputChange = e => {
-		const value = Number(e.target.value);
-		if (value < 0) {
-			notify.show('Enter Positive Values', 'error', 2000);
-		}
+		// const value = Number(e.target.value);
+		// if (value < 0) {
+		// 	notify.show('Enter Positive Values', 'error', 2000);
+		// }
+		// this.setState({
+		// 	customAmount: Number.isInteger(value) && value > 0 ? value : '',
+		// });
+		const value = e.target.value;
 		this.setState({
-			customAmount: Number.isInteger(value) && value > 0 ? value : '',
+			customAmount: value,
 		});
 	};
 
