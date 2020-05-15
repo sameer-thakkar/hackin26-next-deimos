@@ -2,6 +2,8 @@ FROM ubuntu:16.04
 
 MAINTAINER Tarik "tarik@headout.com"
 
+ARG APP_ENV
+
 RUN apt-get update && apt-get install -y curl
 
 RUN curl -sL https://deb.nodesource.com/setup_12.x | bash
@@ -14,5 +16,5 @@ EXPOSE 3000
 
 WORKDIR /next-deimos
 
-ENTRYPOINT ["/usr/bin/npm"]
+ENTRYPOINT ["NODE_ENV=$APP_ENV /usr/bin/npm"]
 CMD ["run", "-s", "start"]
