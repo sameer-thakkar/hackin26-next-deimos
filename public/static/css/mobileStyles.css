@@ -12253,6 +12253,7 @@ a {
 .purchase-and-gift-credits-main-container .purchase-and-gift-credits-container .currency-selector-container .currency-dropdown-container {
     height: 4.8em;
     border: 1px solid #e2e2e2;
+    border-radius: 0.2em;
     margin-bottom: 3.2em;
 }
 .purchase-and-gift-credits-main-container .purchase-and-gift-credits-container .currency-selector-container .currency-dropdown-container .currency-dropdown {
@@ -12512,6 +12513,7 @@ a {
     border-radius: 0.2em;
     text-align: center;
     height: 5em;
+    cursor: pointer;
 }
 .purchase-and-gift-credits-main-container .cta-footer-button .footer-cta-container .cta-text {
     font-size: 1.6em;

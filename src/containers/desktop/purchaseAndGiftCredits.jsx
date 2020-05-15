@@ -446,7 +446,7 @@ class PurchaseAndGiftCredits extends Component {
 				? priceWithCurrencySymbol(localSymbol, customAmount)
 				: null;
 
-		const showInputSubText = customAmount && customAmount > 10;
+		const showInputSubText = customAmount && customAmount >= 10;
 		return (
 			<>
 				<Header />

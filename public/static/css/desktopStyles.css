@@ -16890,6 +16890,7 @@ input[type='number']::-webkit-outer-spin-button {
     border-radius: 0.2em;
     text-align: center;
     height: 5em;
+    cursor: pointer;
     transition: all 0.3s ease-in-out;
 }
 .purchase-and-gift-credits-container .cta-footer-button .footer-cta-container .cta-text {
@@ -17028,6 +17029,7 @@ input[type='number']::-webkit-outer-spin-button {
     border-radius: 0.2em;
     text-align: center;
     height: 5em;
+    cursor: pointer;
 }
 .purchase-and-gift-credits-container .custom-input-modal-wrapper .core-modal-container .core-modal-content .custom-input-modal-container .custom-amount-section .cta-footer-modal-button .footer-cta-container .cta-text {
     font-size: 1.6em;
