@@ -5,30 +5,44 @@ const CreditsPolicy = () => (
 		<h1 className='compilance-page-heading-1 big-text'>
 			Headout Credits Policy
 		</h1>
-		<h2 className='compilance-page-heading-2'>Redemption</h2>
+		<h2 className='compilance-page-heading-2'>
+			General overview & Redemption
+		</h2>
 		<p>
-			Headout.com credits are issued by Headout Inc., a Delaware limited
-			liability company, and include Headout.com credits that are
-			automatically added to your Headout.com wallet when you “reload”
-			your wallet, receive “gift credits”, or earn “cashback” on
-			applicable purchases on headout.com. Your Headout.com wallet
-			displays the total remaining credits from all sources that have been
-			applied to your Headout.com account but not yet applied to a
-			purchase. We may refer to your Headout.com credits as your “Headout
-			Credits”. To view your Headout.com wallet, visit your account on
-			Headout.com and “Sign In” using mode used while buying credits, i.e.
-			through google/ Facebook or Email options. Purchases are deducted
-			from your Headout.com credits. Any unused credits will remain
-			associated with your Headout.com account. If a purchase exceeds your
-			Headout.com credits, the remaining amount must be paid with another
-			payment method. Credits may only be redeemed toward the purchase of
-			eligible products provided by Headout Inc on
-			<a href='https://www.headout.com'>&nbsp;www.headout.com.&nbsp;</a>{' '}
-			Eligible products are subject to change in our sole discretion.
-			Redemption of credits at anywhere outside scope of Headout.com is
-			prohibited. Headout.com will provide the credits purchasers with
-			information about the redemption status of credits that they
-			purchase.
+			<a href={'https://www.headout.com'}>Headout.com</a> credits are
+			issued by Headout Inc., a Delaware limited liability company, and
+			include
+			<a href={'https://www.headout.com'}>Headout.com</a> credits that are
+			automatically added to your Headout.com wallet when you “purchase”
+			credits for yourself, receive “gift credits”, or earn “cashback
+			credits” on applicable purchases on{' '}
+			<a href={'https://www.headout.com'}>Headout.com</a> . Your
+			<a href={'https://www.headout.com'}>Headout.com</a> wallet displays
+			the total remaining credits from all sources that have been applied
+			to your
+			<a href={'https://www.headout.com'}>Headout.com</a> account but not
+			yet applied to a purchase. We may refer to your{' '}
+			<a href={'https://www.headout.com'}>Headout.com</a> credits as your
+			“Headout Credits”. To view your{' '}
+			<a href={'https://www.headout.com'}>Headout.com</a> wallet, visit
+			your account on <a href={'https://www.headout.com'}>Headout.com</a>{' '}
+			and “Sign In” using mode used while buying credits, i.e. through
+			google/ Facebook or Email options. Purchases are deducted from your{' '}
+			<a href={'https://www.headout.com'}>Headout.com</a> credits. Any
+			unused credits will remain associated with your{' '}
+			<a href={'https://www.headout.com'}>Headout.com</a> account. If a
+			purchase exceeds your{' '}
+			<a href={'https://www.headout.com'}>Headout.com</a> credits, the
+			remaining amount must be paid with another payment method. Credits
+			may only be redeemed toward the purchase of eligible products
+			provided by Headout Inc. on
+			<a href={'https://www.headout.com'}>www.headout.com</a>. Eligible
+			products are subject to change in our sole discretion. Redemption of
+			credits at anywhere outside scope of{' '}
+			<a href={'https://www.headout.com'}>Headout.com</a> is prohibited.{' '}
+			<a href={'https://www.headout.com'}>Headout.com</a> will provide the
+			credits purchasers & receiver of credits as a gift with information
+			about the redemption status of credits that they purchase.
 		</p>
 		<h1 className='compilance-page-heading-1'>Limitations</h1>
 		<p>
