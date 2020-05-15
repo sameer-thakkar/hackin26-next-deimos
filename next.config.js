@@ -30,6 +30,7 @@ module.exports = withBundleAnalyzer(
 				return config;
 			},
 			env: {
+				PROCESS_ENV: process.env.NODE_ENV,
 				LOG_LEVEL: process.env.LOG_LEVEL || 'info',
 				LOG: NODE_VARS.LOG_ENV,
 				RELEASE_VERSION: NODE_VARS.RELEASE_VERSION,
