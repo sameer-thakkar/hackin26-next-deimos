@@ -1,23 +1,12 @@
 language: node_js
 node_js:
   - "10.20.0"
-branches:
-  only:
-    - ft-production-ready
-    - master
-    - develop
-    - ft-category-click
 
 matrix:
   include:
     - env: APP_ENV=test
-#        AWS_INSTANCE_SG_ID=sg-3679cb48
-#        AWS_LB_SG_ID=sg-27883a59
-#        AWS_INSTANCE_TYPE=t2.small
+    - env: APP_ENV=stage
     - env: APP_ENV=production
-#        AWS_INSTANCE_SG_ID=sg-f9c0b887
-#        AWS_LB_SG_ID=sg-a3c1b9dd
-#        AWS_INSTANCE_TYPE=m4.large
 
 before_install:
   - sudo apt-get install -y jq zip
@@ -65,6 +54,21 @@ deploy:
     zip_file: next-deimos-$DOCKER_IMAGE_TAG.zip
     on:
       all_branches: true
+      condition: $APP_ENV = "test"
+  - provider: elasticbeanstalk
+    access_key_id: $AWS_ACCESS_KEY_ID
+    secret_access_key: $AWS_SECRET_ACCESS_KEY
+    region: $AWS_DEFAULT_REGION
+    app: "deimos"
+    env: "stage-next-deimos-1"
+    bucket_name: $AWS_EB_S3_BUCKET
+    bucket_path: deimos
+    skip_cleanup: true
+    only_create_app_version: true
+    zip_file: next-deimos-$DOCKER_IMAGE_TAG.zip
+    on:
+      all_branches: true
+      condition: $APP_ENV = "stage"
   - provider: elasticbeanstalk
     access_key_id: $AWS_ACCESS_KEY_ID
     secret_access_key: $AWS_SECRET_ACCESS_KEY
