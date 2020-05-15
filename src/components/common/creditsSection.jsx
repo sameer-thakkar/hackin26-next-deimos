@@ -54,6 +54,7 @@ class CreditsSectionElements extends React.Component {
 	};
 
 	componentDidMount() {
+		window.scrollTo(0, 0);
 		this.handleUserState();
 		this.fetchBestsellingProducts();
 	}

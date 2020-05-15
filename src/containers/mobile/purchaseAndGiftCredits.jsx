@@ -146,7 +146,7 @@ class PurchaseAndGiftCredits extends Component {
 						: selectedSlabInfo,
 			},
 			() => {
-				if (selectedSlabKey === 3) {
+				if (selectedSlabKey === 3 && this.state.selectedSlabKey === 3) {
 					this.handleEditClick();
 					requestAnimFrame(() => {
 						const contentElem = this.customAmountSection.current;

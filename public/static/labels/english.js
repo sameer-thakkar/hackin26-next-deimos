@@ -1171,7 +1171,7 @@ export const EN = {
 			EXPLODING_HEAD: {
 				HEADING: '2. Pick any experience',
 				SUB_TEXT:
-					'When you are ready to head out, pick any experience you want to go on in the next 3 years',
+					'When you are ready to head out, pick any experience you want to go on.',
 			},
 			MONEY_MOUTH: {
 				HEADING: '3. Save money & enjoy',
@@ -1234,7 +1234,7 @@ export const EN = {
 		BANNER: {
 			HEADING: 'Buy or gift Headout credits and save big',
 			SUB_TEXT:
-				'Get up to 20% off when you buy or gift Headout credits and start saving on your next holiday today! You can use these credits anytime in the next 3 years for any experience on Headout.',
+				'Get up to 20% off when you buy or gift Headout credits and start saving on your next holiday today! You can use the credits any time for any experience on Headout.',
 		},
 	},
 	WALLET_PAGE_BUY_CREDITS: {
