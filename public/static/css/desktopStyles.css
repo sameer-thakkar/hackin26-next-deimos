@@ -1185,6 +1185,16 @@ body {
 .core-column-container h1 {
     font-size: 2.4em;
 }
+.core-column-container .big-text{
+    font-size: 3em;
+}
+.core-column-container ul  {
+    font-size: 1.5em;
+    list-style: circle;
+}
+.core-column-container a {
+    color: #2980b9;
+}
 .core-column-container h2,
 .core-column-container h3 {
     font-size: 2.4em;
@@ -1358,6 +1368,7 @@ a {
     margin: 1rem 0;
     font-weight: 600;
 }
+
 .compilance-page-heading-2 {
     color: #545454;
     font-weight: 600;

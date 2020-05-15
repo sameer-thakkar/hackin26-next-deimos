@@ -1105,9 +1105,9 @@
     normalize-path "^2.0.1"
     through2 "^2.0.3"
 
-"@headout/aer@git+https://79a51ca7a1dd4d382d4719fc1e4f50f24605ab7a:x-oauth-basic@github.com/headout/aer.git#e18b2963772f6f6b2c6202cca436ca6297ca4934":
+"@headout/aer@git+https://79a51ca7a1dd4d382d4719fc1e4f50f24605ab7a:x-oauth-basic@github.com/headout/aer.git#0bc293de912d1654c3598acaa64ef4e900fecc88":
   version "0.1.6"
-  resolved "git+https://79a51ca7a1dd4d382d4719fc1e4f50f24605ab7a:x-oauth-basic@github.com/headout/aer.git#e18b2963772f6f6b2c6202cca436ca6297ca4934"
+  resolved "git+https://79a51ca7a1dd4d382d4719fc1e4f50f24605ab7a:x-oauth-basic@github.com/headout/aer.git#0bc293de912d1654c3598acaa64ef4e900fecc88"
   dependencies:
     babel-preset-react "^6.24.1"
     browserify "^16.5.0"

@@ -250,7 +250,7 @@ export const GCLOUD_KEY = {
 };
 
 export const AMPLITUDE_KEY = {
-	PROD: 'b85ab528e443294e83c98f9f1915c23b',
+	PROD: '0d0bf3b04d91a9a79926398eca5cac45',
 	SANDBOX: '9d33325a1028921e1dc2174dc0527722',
 };
 

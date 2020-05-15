@@ -1,28 +1,49 @@
 /* eslint-disable */
 import React from 'react';
 
-const initializeGTM = (key, auth, preview) => (
-	<script
-		dangerouslySetInnerHTML={{
-			__html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+const initializeGTM = (key, auth, preview) =>
+	auth ? (
+		<script
+			dangerouslySetInnerHTML={{
+				__html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'https://www.googletagmanager.com/gtm.js?gtm_auth=${auth}&gtm_preview=${preview}&gtm_cookies_win=x&id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','${key}');`,
-		}}
-	/>
-);
-
-const initializeNoScriptGTM = (key, auth, preview) => (
-	<noscript>
-		<iframe
-			src={`https://www.googletagmanager.com/ns.html?id=${key}&gtm_auth=${auth}&gtm_preview=${preview}&gtm_cookies_win=x`}
-			height='0'
-			width='0'
-			style={{ display: 'none', visibility: 'hidden' }}
+			}}
 		/>
-	</noscript>
-);
+	) : (
+		<script
+			dangerouslySetInnerHTML={{
+				__html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','${key}');`,
+			}}
+		/>
+	);
+
+const initializeNoScriptGTM = (key, auth, preview) =>
+	auth ? (
+		<noscript>
+			<iframe
+				src={`https://www.googletagmanager.com/ns.html?id=${key}&gtm_auth=${auth}&gtm_preview=${preview}&gtm_cookies_win=x`}
+				height='0'
+				width='0'
+				style={{ display: 'none', visibility: 'hidden' }}
+			/>
+		</noscript>
+	) : (
+		<noscript>
+			<iframe
+				src={`https://www.googletagmanager.com/ns.html?id=${key}`}
+				height='0'
+				width='0'
+				style='display:none;visibility:hidden'
+			/>
+		</noscript>
+	);
 const initializeAmplitude = key => (
 	<script
 		type='text/javascript'
@@ -50,7 +71,17 @@ const initializeAmplitude = key => (
     e=(!e||e.length===0?"$default_instance":e).toLowerCase()
     ;if(!n._iq.hasOwnProperty(e)){n._iq[e]={_q:[]};v(n._iq[e])}return n._iq[e]}
     ;e.amplitude=n})(window,document);
-    amplitude.getInstance().init('${key}');`,
+    amplitude.getInstance().init('${key}', null, {
+   
+includeGclid : true, 
+includeReferrer: true, 
+includeUtm: true, 
+includeReferrer: true,
+saveParamsReferrerOncePerSession: false,
+unsetParamsReferrerOnNewSession: true
+}
+   
+    );`,
 		}}
 	/>
 );

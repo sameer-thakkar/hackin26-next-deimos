@@ -2205,7 +2205,10 @@ html {
     font-size: 10px;
 }
 .core-container-content-pad-mobile {
-    padding: 2em 1em 5em 1em;
+    padding: 2em 2em 5em 2em;
+}
+.core-container-content-pad-mobile ul {
+    font-size: 1.5em;
 }
 .sticky-footer {
     position: fixed;

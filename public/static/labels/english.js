@@ -1171,7 +1171,7 @@ export const EN = {
 			EXPLODING_HEAD: {
 				HEADING: '2. Pick any experience',
 				SUB_TEXT:
-					'When you are ready to head out, pick any experience you want to go on.',
+					'When you are ready to head out, pick any experience you want to go. Your credits are valid forever.',
 			},
 			MONEY_MOUTH: {
 				HEADING: '3. Save money & enjoy',
