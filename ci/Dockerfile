@@ -15,4 +15,4 @@ EXPOSE 3000
 WORKDIR /next-deimos
 
 ENTRYPOINT ["/usr/bin/npm"]
-CMD ["run", "-s", "deploy-staging"]
+CMD ["run", "-s", "start"]
