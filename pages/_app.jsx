@@ -79,9 +79,8 @@ import {
 } from 'Constants/constants';
 
 /* Styles */
-// import DesktopStyles from 'Static/less/desktop/desktopStyles.less'
-// import MobileStyles from 'Static/less/mobile/mobileStyles.less'
-
+// import DesktopStyles from 'Static/less/desktop/desktopStyles.less';
+// import MobileStyles from 'Static/less/mobile/mobileStyles.less';
 /*Context*/
 
 class AppElements extends App {
@@ -234,17 +233,23 @@ class AppElements extends App {
 		const { lang } = query;
 		const paramLang = lang;
 		const isHelpPage = doesLocationIncludeString('help', location);
+		const isCreditsPage = doesLocationIncludeString(
+			'/buy-gift-credits',
+			location,
+		);
 		const showStickyHeaderFooter = this.shouldShowStickyHeaderFooter(
 			location,
 		);
 		const headerClassDesktop = classNames({
 			'header-spacing': !(
 				isBookingFlowPage({ currentPage, location }) ||
-				doesLocationIncludeString('help', location)
+				doesLocationIncludeString('help', location) ||
+				doesLocationIncludeString('buy-gift-credits', location)
 			),
 		});
 		const headerClassMobile = classNames({
-			'no-padding': !showStickyHeaderFooter || isHelpPage,
+			'no-padding':
+				!showStickyHeaderFooter || isHelpPage || isCreditsPage,
 		});
 		return (
 			<Provider store={store}>

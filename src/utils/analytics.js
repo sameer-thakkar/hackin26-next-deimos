@@ -52,6 +52,15 @@ class Analytics {
 		if (EnvUtils.isServer()) return;
 		// Sending data to GTM
 		const allProps = { event: eventName, ...labelProps };
+		//window.dataLayer.push(allProps);
+		// VERO Event
+		Vero.trackEvent(eventName, { ...labelProps });
+	}
+
+	static trackTempEvent({ eventName, ...labelProps }) {
+		if (EnvUtils.isServer()) return;
+		// Sending data to GTM
+		const allProps = { event: eventName, ...labelProps };
 		window.dataLayer.push(allProps);
 		// VERO Event
 		Vero.trackEvent(eventName, { ...labelProps });
@@ -111,10 +120,10 @@ class Analytics {
 	static sendUserAttributes(attributes) {
 		if (EnvUtils.isServer()) return;
 		defer(() => {
-			window.dataLayer.push({
-				event: 'identifyUser',
-				traits: attributes,
-			});
+			// window.dataLayer.push({
+			// 	event: 'identifyUser',
+			// 	traits: attributes,
+			// });
 			SmartLook.identifyUser(attributes);
 			// UseProof.identifyUser(attributes);
 		});
@@ -259,13 +268,13 @@ class Analytics {
 		};
 	}
 
-	static sendVariableToDataLayer({ name, value }) {
-		if (EnvUtils.isServer()) return;
-		if (window && window.dataLayer) {
-			window.dataLayer.push({
-				[name]: value,
-			});
-		}
+	static sendVariableToDataLayer() {
+		// if (EnvUtils.isServer()) return;
+		// if (window && window.dataLayer) {
+		// 	window.dataLayer.push({
+		// 		[name]: value,
+		// 	});
+		// }
 	}
 
 	// Order Completion Event

@@ -34,6 +34,7 @@ import { paymentGatewayStore } from './paymentGateway';
 import { gtm } from './gtm';
 import { domainConfig } from './domainConfig';
 import { selectedSeatsValidationDetails } from './selectedSeatsValidation';
+import { creditsDiscountedSlabs } from './creditsDiscountedSlabs';
 
 const rootReducer = combineReducers({
 	city,
@@ -75,6 +76,7 @@ const rootReducer = combineReducers({
 	userGeoLocation,
 	gtm,
 	selectedSeatsValidationDetails,
+	creditsDiscountedSlabs,
 });
 
 export default rootReducer;

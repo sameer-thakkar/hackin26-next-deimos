@@ -24,7 +24,7 @@
 		}
 	},
 	"dependencies": {
-		"@headout/aer": "git+https://79a51ca7a1dd4d382d4719fc1e4f50f24605ab7a:x-oauth-basic@github.com/headout/aer.git#57f92b1b4d012c36fdefde25e508e194472fa2a3",
+		"@headout/aer": "git+https://79a51ca7a1dd4d382d4719fc1e4f50f24605ab7a:x-oauth-basic@github.com/headout/aer.git#0bc293de912d1654c3598acaa64ef4e900fecc88",
 		"@next/bundle-analyzer": "^9.3.5",
 		"@zeit/next-css": "^1.0.1",
 		"@zeit/next-less": "^1.0.1",

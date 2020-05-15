@@ -9,8 +9,8 @@ import {
 	Icon,
 	Link,
 } from '@headout/aer';
-import chevron from 'Static/svg/desktop/chevron';
-import chevronGallery from 'Static/svg/desktop/chevron-gallery';
+import chevron from 'Static/svg/desktop/chevron.svg';
+import chevronGallery from 'Static/svg/desktop/chevron-gallery.svg';
 import StringUtils from 'Utils/stringUtils';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 

@@ -387,7 +387,6 @@ class ProfilePageElements extends React.Component {
 			pathname: `${lang ? '/[lang]' : ''}/profile/[profileTypePage]`,
 			query,
 		};
-
 		Router.replace(validatedLocationHref, validatedLocation);
 	};
 

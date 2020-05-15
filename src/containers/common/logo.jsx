@@ -23,6 +23,7 @@ const LogoSection = ({
 	height,
 	layout,
 	whitewash = true,
+	forceFullyWhitewash = false,
 }) => {
 	const whitewashLogo =
 		whitewash &&
@@ -60,7 +61,8 @@ const LogoSection = ({
 						src={optimizedLogoURI}
 						className={`logo-image-wrapper ${
 							whitewashLogo ||
-							(showPoweredLogo && PlatformUtils.isDesktop())
+							(showPoweredLogo && PlatformUtils.isDesktop()) ||
+							forceFullyWhitewash
 								? 'whitewash'
 								: ''
 						}`}
@@ -83,6 +85,7 @@ LogoSection.propTypes = {
 	height: PropTypes.number,
 	layout: PropTypes.string,
 	whitewash: PropTypes.bool,
+	forceFullyWhitewash: PropTypes.bool,
 	logo: PropTypes.object.isRequired,
 };
 

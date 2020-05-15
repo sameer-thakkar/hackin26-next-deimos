@@ -19,6 +19,10 @@ import {
 	VERO_KEY_PROD,
 	LIVE_CHAT_LICENCE_KEY,
 	SMARTLOOK_KEY,
+	GTM_AUTH_PROD,
+	GTM_PREVIEW_PROD,
+	GTM_PREVIEW_DEV,
+	GTM_AUTH_DEV,
 } from 'Constants/constants';
 
 class KeyUtils {
@@ -86,11 +90,21 @@ class KeyUtils {
 
 	static getSmartLookKey = () => SMARTLOOK_KEY;
 
-	static getGTMKey = (deviceType = DEVICE_TYPE.COMMON) => {
+	static getGTMKey = (deviceType = DEVICE_TYPE.COMMON) =>
+		GTM_KEY_PROD[deviceType];
+
+	static getGTMPreview = () => {
 		if (EnvUtils.isProductionEnvironment()) {
-			return GTM_KEY_PROD[deviceType];
+			return GTM_PREVIEW_PROD;
 		}
-		return GTM_KEY_DEV[deviceType];
+		return GTM_PREVIEW_DEV;
+	};
+
+	static getGTMAuth = () => {
+		if (EnvUtils.isProductionEnvironment()) {
+			return GTM_AUTH_PROD;
+		}
+		return GTM_AUTH_DEV;
 	};
 
 	static getExternalGTMKey = host => {

@@ -624,7 +624,7 @@ export const EN = {
 		},
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
-				TITLE: 'Total Credits',
+				TITLE: 'Headout Credits',
 				NOTE:
 					'You have zero credits. Start buying experiences on Headout and get credits. That simple.',
 			},
@@ -1127,5 +1127,122 @@ export const EN = {
 		DESC:
 			'We have found a way to head out from home and see the world from your couch.',
 		CTA: 'TAKE ME THERE',
+	},
+	PURCHASE_AND_GIFT_CREDITS: {
+		HEADING: ' Why Headout credits ?',
+		IS_GIFT_CREDITS: 'Is this a Gift?',
+		SELECT_CURRENCY: 'Select your currency and amount',
+		HOW_TO_REDEEM: 'How to redeem',
+		GIFT_CREDIT_SUB_TEXT: 'Can have a message that changes with the toggle',
+		FAQ: 'Frequently asked questions',
+		CHAT_WITH_US: 'chat with us here.',
+		SLAB_TABS: {
+			PRICE_GET: 'Get {0}',
+			PRICE_PAY: 'for {0}',
+			BOOSTER_TEXT: 'Most popular',
+			DISCOUNT_FIXED: 'Save {0}%',
+			DISCOUNT_CUSTOM: 'Save upto 20%',
+			SELECT_AMOUNT: 'Choose an amount',
+			SELECT_AMOUNT_MODAL: 'Enter the amount you would like to get',
+		},
+		PITCH: {
+			SAVE_MONEY: {
+				HEADING: 'Save up to 20%',
+				SUB_TEXT:
+					"We know you can't wait to get out and start exploring the world again and we're here to help with our incredible offer on Headout credits. Save big on your next experience.",
+			},
+			VALIDITY: {
+				HEADING: 'Valid forever',
+				SUB_TEXT:
+					'Your credits are valid forever and you can use them for any experience on Headout, anywhere in the world.',
+			},
+			GIFT: {
+				HEADING: 'Perfect gift, for yourself or others',
+				SUB_TEXT:
+					'With Headout credits, you can gift yourself or a loved one a brighter future full of incredible experiences. After all, we all need something to look forward to.',
+			},
+		},
+		REDEEM: {
+			SUNGLASSES_FACE: {
+				HEADING: '1. Get your credits',
+				SUB_TEXT:
+					'Once your purchase is done, you will get an email to confirm the amount has been added to your Headout account',
+			},
+			EXPLODING_HEAD: {
+				HEADING: '2. Pick any experience',
+				SUB_TEXT:
+					'When you are ready to head out, pick any experience you want to go. Your credits are valid forever.',
+			},
+			MONEY_MOUTH: {
+				HEADING: '3. Save money & enjoy',
+				SUB_TEXT:
+					'During checkout, your credits will automatically get applied to your purchase and off you go on an adventure',
+			},
+		},
+		FAQ_QUESTIONS: {
+			WHAT_IS_HEADOUT: {
+				QUESTION: 'What is Headout?',
+				ANSWER:
+					'Experiencing the world we live in is fundamental to our collective happiness. Headout is an online experiences platform and our mission is to unlock this happier world by connecting high- quality experiences with people across the globe giving them the opportunity to be entertained and inspired.',
+			},
+			REDEEM_CREDITS: {
+				QUESTION: 'How do you redeem or use the credits?',
+				ANSWER:
+					'When you buy credits, you will receive an email with instructions on how to redeem it. The credits will be added to your account immediately and can be used to buy any experience anywhere at anytime. No conditions applied.',
+			},
+			SEND_AS_GIFT: {
+				QUESTION: 'If I send it as a gift, how is it delivered?',
+				ANSWER:
+					'If you select the gift option, you can add the name and the email of the person you want to gift it to. They will receive an email from Headout with the gift details and instructions on how to use them. You will receive an email confirming the purchase and the delivery of the gift.',
+			},
+			EXPIRY: {
+				QUESTION: 'Do these credits expire?',
+				ANSWER: 'They don’t! Redeem and use them at any time.',
+			},
+			TERMS_AND_CONDITION: {
+				QUESTION: 'What are the terms and conditions?',
+				ANSWER:
+					'None. The only thing you need to be mindful of is that you can only redeem your credits starting 4 weeks after their purchase.',
+			},
+			CHAT: {
+				QUESTION: 'Where can I get more answers?',
+				ANSWER: "That's easy, just",
+			},
+		},
+		CUSTOM_AMOUNT_SECTION: {
+			SELF_CREDIT: {
+				HEADING: 'Enter the amount you would like to get',
+				SUB_TEXT:
+					'You will get up to 20% discount on how much you need to pay',
+			},
+			GIFT_CREDIT: {
+				HEADING: 'Enter the amount you would like to get',
+				SUB_TEXT:
+					'You will get up to 20% discount on how much you need to pay',
+			},
+			CREDITS_GAINED_TEXT: {
+				SELF_CREDIT: 'You will pay',
+				GIFT_CREDIT: 'You will pay',
+				TO_GET: 'to get',
+				DISCOUNT_PERCENT: ". That's {0}% in savings!",
+			},
+		},
+		CTA_TEXT: {
+			GET_CREDITS: 'Get Headout Credits',
+			BUY_NOW: 'Pay Now',
+		},
+		BANNER: {
+			HEADING: 'Buy or gift Headout credits and save big',
+			SUB_TEXT:
+				'Get up to 20% off when you buy or gift Headout credits and start saving on your next holiday today! You can use the credits any time for any experience on Headout.',
+		},
+	},
+	WALLET_PAGE_BUY_CREDITS: {
+		HEADING: 'Get 25% bonus credits!',
+		SUB_TEXT:
+			'You can also buy Headout credits and get upto 25% bonus credits.',
+		CTA_TEXT: 'Buy Now',
+		BASE_CURRENCY: 'That’s worth',
+		VALIDITY: 'Your Credits are valid forever',
 	},
 };

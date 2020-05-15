@@ -214,6 +214,10 @@ export const GTM_KEY_PROD = {
 export const GTM_KEY_DEV = {
 	COMMON: 'GTM-W7V7MT',
 };
+export const GTM_AUTH_DEV = '8pwO-VJc8ITZdfyLd4gB9g';
+export const GTM_AUTH_PROD = 'gjKqx84Vs2f3zwF3HUVSdg';
+export const GTM_PREVIEW_DEV = 'env-305';
+export const GTM_PREVIEW_PROD = 'env-1';
 
 export const GTM_KEY_EXT = {
 	LTD: 'GTM-KRXWM4G',
@@ -246,7 +250,7 @@ export const GCLOUD_KEY = {
 };
 
 export const AMPLITUDE_KEY = {
-	PROD: 'b85ab528e443294e83c98f9f1915c23b',
+	PROD: '0d0bf3b04d91a9a79926398eca5cac45',
 	SANDBOX: '9d33325a1028921e1dc2174dc0527722',
 };
 
@@ -1067,6 +1071,11 @@ export const HELP_PAGE = {
 					SRC:
 						'https://headout.kb.help/6-general-queries/headout-in-different-languages/',
 				},
+				{
+					NAME: 'Headout Credits',
+					SRC:
+						'https://headout.kb.help/headout-credits/faqs-headout-credits/',
+				},
 			],
 		},
 	],
@@ -1170,3 +1179,53 @@ export const HEADOUT_FROM_HOME = {
 };
 
 export const NON_BOOKING_FLOW_REGEX = /^((?!book|payment-verification|confirmation).)*$/;
+
+export const PRODUCT_TAG_TYPE = {
+	SELF_CREDIT: 'SELF_CREDIT',
+	GIFT_CREDIT: 'GIFT_CREDIT',
+};
+
+export const PURCHASE_AND_GIFT_CREDITS_GIFS = {
+	SAVE_MONEY: 'https://cdn-s3.headout.com/assets/gif/money.gif',
+	VALIDITY: 'https://cdn-s3.headout.com/assets/gif/globe.gif',
+	GIFT: 'https://cdn-s3.headout.com/assets/gif/santa_claus.gif',
+	MONEY_MOUTH: 'https://cdn-s3.headout.com/assets/gif/money_mouth_face.gif',
+	EXPLODING_HEAD: 'https://cdn-s3.headout.com/assets/gif/exploding_head.gif',
+	SUNGLASSES_FACE:
+		'https://cdn-s3.headout.com/assets/gif/smiling_face_with_sunglasses.gif',
+	FIRE: 'https://cdn-s3.headout.com/assets/gif/fire.gif',
+	HEART:
+		'https://cdn-s3.headout.com/assets/gif/smiling_face_with_heart_eyes.gif',
+};
+
+export const PURCHASE_AND_GIFT_CREDITS_IMAGES = {
+	BUY_CREDITS:
+		'https://cdn-s3.headout.com/assets/images/headout-credits-page/buy-credits.jpg',
+	HEADOUT_COINS:
+		'https://cdn-s3.headout.com/assets/images/headout-credits-page/coins.png',
+};
+
+export const SLAB_TAB = {
+	FIXED: 'FIXED',
+	CUSTOM: 'CUSTOM',
+};
+
+export const SLAB_DISCOUNT_CONTAINER_COLORS = [
+	'#FFFDE5',
+	'#FFFBCC',
+	'#DBFDDB',
+	'#F2FDEB',
+];
+
+export const SLAB_TEXT_DISCOUNT_COLORS = [
+	'#807400',
+	'#807400',
+	'#088943',
+	'#088943',
+];
+
+export const HEADOUT_BUY_CREDITS = {
+	LOCAL_SPLASH_SCREEN_KEY: 'buy_headout_credits_splash_screen',
+	LOCAL_SCROLL_DEPTH: 'buy_headout_credits_scroll_width',
+	IS_GIFT_CREDITS: 'is-gift-credits',
+};
