@@ -21,7 +21,7 @@ before_script:
 
 script:
   - NODE_ENV=$APP_ENV DIST_URL_PATH=${TRAVIS_TAG:-$TRAVIS_BRANCH} RELEASE_VERSION=${TRAVIS_TAG:-$TRAVIS_BRANCH} npm run build
-  - docker build -f ci/Dockerfile -t $TRAVIS_REPO_SLUG:latest .
+  - docker build --build-arg APP_ENV=$APP_ENV -f ci/Dockerfile -t $TRAVIS_REPO_SLUG:latest .
 
 before_deploy:
   #  - aws s3 sync build/embed s3://$AWS_CDN_ASSETS_BUCKET/$APP_ENV/widget/latest --exclude "*" --include "*.js" --acl static-read --delete
