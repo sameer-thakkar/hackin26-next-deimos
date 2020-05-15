@@ -1071,6 +1071,11 @@ export const HELP_PAGE = {
 					SRC:
 						'https://headout.kb.help/6-general-queries/headout-in-different-languages/',
 				},
+				{
+					NAME: 'Headout Credits',
+					SRC:
+						'https://headout.kb.help/headout-credits/faqs-headout-credits/',
+				},
 			],
 		},
 	],
