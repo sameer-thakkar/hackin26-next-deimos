@@ -853,6 +853,7 @@ p {
 .collapsed-question-container .cyan-text {
     color: #24a1b2;
     text-decoration: underline;
+    margin-left: 0.3em;
 }
 .product-list-wrapper {
     overflow: auto;
@@ -12218,6 +12219,7 @@ a {
     align-items: center;
     height: 4.8em;
     border: 1px solid #e2e2e2;
+    border-radius: 0.2em;
 }
 .purchase-and-gift-credits-main-container .purchase-and-gift-credits-container .is-gift-credits-toggle-container .toggle-button-wrapper .button-container.selected {
     border: 1px solid #ec1943;

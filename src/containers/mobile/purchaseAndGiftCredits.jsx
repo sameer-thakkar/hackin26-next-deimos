@@ -72,45 +72,34 @@ class PurchaseAndGiftCredits extends Component {
 			eventName: 'Select Page Viewed',
 			['Flow Type']: 'gift-credits',
 		});
-		document.querySelector('.footer-wrapper').style.display = 'none';
-		onCurrencyChange({ currencyCode: currencyCurrencyCode });
-		if (
-			LocalStore.read(HEADOUT_BUY_CREDITS.LOCAL_SPLASH_SCREEN_KEY) ===
-			true
-		) {
-			this.setState(
-				{
-					isSplashScreen: false,
-				},
-				() => {
-					document.querySelector('.footer-wrapper').style.display =
-						'block';
-					this.refMainWrapper.current.classList.remove(
-						'fixed-height-overflow',
-					);
-					this.refSplashScreen.current.classList.add(
-						'is-not-visible',
-					);
-					const scrollTop = LocalStore.read(
-						HEADOUT_BUY_CREDITS.LOCAL_SCROLL_DEPTH,
-					);
-					if (scrollTop) window.scrollTo(0, Number(scrollTop));
-					LocalStore.write(
-						HEADOUT_BUY_CREDITS.LOCAL_SPLASH_SCREEN_KEY,
-						false,
-					);
-					LocalStore.write(
-						HEADOUT_BUY_CREDITS.LOCAL_SCROLL_DEPTH,
-						null,
-					);
-				},
-			);
+		if (window.scrollY > 0) {
+			this.setState({
+				isSplashScreen: false,
+			});
 		}
+		this.setState({
+			isGiftCreditProduct: LocalStore.read(
+				HEADOUT_BUY_CREDITS.IS_GIFT_CREDITS,
+			),
+		});
+		window.addEventListener('scroll', this.handleScroll);
+		onCurrencyChange({ currencyCode: currencyCurrencyCode });
+	}
+
+	componentWillUnmount() {
+		window.removeEventListener('scroll', this.handleScroll);
 	}
 
 	onToggleChanged = value => {
 		this.setState({
 			isGiftCreditProduct: value,
+		});
+		LocalStore.write(HEADOUT_BUY_CREDITS.IS_GIFT_CREDITS, value);
+	};
+
+	handleScroll = () => {
+		this.setState({
+			isSplashScreen: window.scrollY === 0,
 		});
 	};
 
@@ -127,18 +116,6 @@ class PurchaseAndGiftCredits extends Component {
 						block: 'start',
 					});
 				});
-				document.querySelector('.footer-wrapper').style.display =
-					'block';
-				this.refMainWrapper.current.classList.remove(
-					'fixed-height-overflow',
-				);
-				setTimeout(
-					() =>
-						this.refSplashScreen.current.classList.add(
-							'is-not-visible',
-						),
-					700,
-				);
 			},
 		);
 	};
@@ -148,8 +125,6 @@ class PurchaseAndGiftCredits extends Component {
 		const currencyCode = e.target.value;
 		const scrollTop = window.scrollY;
 		onCurrencyChange({ currencyCode });
-		LocalStore.write(HEADOUT_BUY_CREDITS.LOCAL_SPLASH_SCREEN_KEY, true);
-		LocalStore.write(HEADOUT_BUY_CREDITS.LOCAL_SCROLL_DEPTH, scrollTop);
 		this.setState({ selectedCurrency: currencyCode, scrollTop });
 		Router.push(
 			`/buy-gift-credits?currency=${currencyCode}`,
@@ -159,10 +134,30 @@ class PurchaseAndGiftCredits extends Component {
 	};
 
 	handleSlabClick = (selectedSlabKey, selectedSlabInfo) => {
-		this.setState({
-			selectedSlabKey,
-			selectedSlabInfo,
-		});
+		this.setState(
+			{
+				selectedSlabKey:
+					selectedSlabKey === this.state.selectedSlabKey
+						? null
+						: selectedSlabKey,
+				selectedSlabInfo:
+					selectedSlabKey === this.state.selectedSlabKey
+						? null
+						: selectedSlabInfo,
+			},
+			() => {
+				if (selectedSlabKey === 3) {
+					this.handleEditClick();
+					requestAnimFrame(() => {
+						const contentElem = this.customAmountSection.current;
+						contentElem.scrollIntoView({
+							behavior: 'smooth',
+							block: 'start',
+						});
+					});
+				}
+			},
+		);
 	};
 
 	handleCustomInputChange = e => {
@@ -207,6 +202,13 @@ class PurchaseAndGiftCredits extends Component {
 				this.handleSplashScreenClick();
 			} else {
 				notify.show('Please select an amount', 'error', 3000);
+				requestAnimFrame(() => {
+					const contentElem = this.refSlabSelection.current;
+					contentElem.scrollIntoView({
+						behavior: 'smooth',
+						block: 'start',
+					});
+				});
 			}
 		} else if (selectedSlabKey === 3 && !customAmount) {
 			notify.show('Please select an amount', 'error', 3000);
@@ -226,12 +228,12 @@ class PurchaseAndGiftCredits extends Component {
 	refSplashScreen = React.createRef();
 	refContentScreen = React.createRef();
 	refMainWrapper = React.createRef();
+	refSlabSelection = React.createRef();
+	customAmountSection = React.createRef();
 
 	renderSplashScreen = () => (
 		<div
-			className={`purchase-credits-banner-section-wrapper ${
-				this.state.isSplashScreen ? '' : ''
-			}`}
+			className='purchase-credits-banner-section-wrapper'
 			ref={this.refSplashScreen}
 			onClick={this.handleSplashScreenClick}
 		>
@@ -446,7 +448,6 @@ class PurchaseAndGiftCredits extends Component {
 			selectedSlabKey,
 			customAmount,
 			selectedCurrency,
-			isSplashScreen,
 			selectedSlabInfo,
 		} = this.state;
 		const {
@@ -466,7 +467,7 @@ class PurchaseAndGiftCredits extends Component {
 		let redemptionSectionWidth = null;
 		if (clientSideRendered) {
 			slabWidth = `${(window.innerWidth - 48) / 2}px`;
-			redemptionSectionWidth = `${(window.innerWidth / 2) * 3}px`;
+			redemptionSectionWidth = `${(window.innerWidth / 2) * 4}px`;
 		}
 		const { denomination } =
 			selectedSlabInfo !== null ? selectedSlabInfo : {};
@@ -501,18 +502,18 @@ class PurchaseAndGiftCredits extends Component {
 				? priceWithCurrencySymbol(localSymbol, customAmount)
 				: null;
 
+		const showInputSubText = customAmount && customAmount > 10;
+
 		return (
 			<div
-				className={`purchase-and-gift-credits-main-container fixed-height-overflow`}
+				className={`purchase-and-gift-credits-main-container`}
 				ref={this.refMainWrapper}
 			>
 				{this.renderLogo()}
 				<HelmetUtilities {...this.props.helmetFunctions} />
 				{this.renderSplashScreen()}
 				<div
-					className={`purchase-and-gift-credits-container ${
-						!isSplashScreen ? '' : ''
-					}`}
+					className='purchase-and-gift-credits-container'
 					ref={this.refContentScreen}
 				>
 					<LH2 className='why-credits-heading-text'>
@@ -550,10 +551,14 @@ class PurchaseAndGiftCredits extends Component {
 							<div
 								className='currency-dropdown-container'
 								style={{ width: slabWidth }}
+								ref={this.refSlabSelection}
 							>
 								{this.renderCurrencyDropDown()}
 							</div>
-							<div className='slabs-selection-container'>
+							<div
+								className='slabs-selection-container'
+								ref={this.customAmountSection}
+							>
 								{this.renderSlabsSelection(slabWidth)}
 							</div>
 							<Conditional if={selectedSlabKey === 3}>
@@ -581,7 +586,7 @@ class PurchaseAndGiftCredits extends Component {
 									<div className='custom-input-container'>
 										{this.renderCustomInput()}
 									</div>
-									<Conditional if={customAmount}>
+									<Conditional if={showInputSubText}>
 										<LSpan className='custom-amount-credits-info'>
 											{isGiftCreditProduct
 												? strings

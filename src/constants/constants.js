@@ -1222,4 +1222,5 @@ export const SLAB_TEXT_DISCOUNT_COLORS = [
 export const HEADOUT_BUY_CREDITS = {
 	LOCAL_SPLASH_SCREEN_KEY: 'buy_headout_credits_splash_screen',
 	LOCAL_SCROLL_DEPTH: 'buy_headout_credits_scroll_width',
+	IS_GIFT_CREDITS: 'is-gift-credits',
 };

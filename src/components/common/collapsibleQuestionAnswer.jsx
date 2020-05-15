@@ -76,7 +76,6 @@ class CollapsibleQuestionAnswer extends Component {
 								}`}
 								onClick={this.handleChatClick}
 							>
-								&nbsp;
 								{strings.PURCHASE_AND_GIFT_CREDITS.CHAT_WITH_US}
 							</LSpan>
 						</Conditional>

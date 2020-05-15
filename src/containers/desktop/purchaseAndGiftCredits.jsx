@@ -40,10 +40,12 @@ import StateUtils from 'Utils/stateUtils';
 import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
 import ImageUtils from 'Utils/imageUtils';
 import Analytics from 'Utils/analytics';
+import LocalStore from 'Utils/localStoreUtils';
 
 /* Constants */
 import { strings } from 'Constants/strings';
 import {
+	HEADOUT_BUY_CREDITS,
 	PRODUCT_TAG_TYPE,
 	PURCHASE_AND_GIFT_CREDITS_GIFS,
 	PURCHASE_AND_GIFT_CREDITS_IMAGES,
@@ -67,10 +69,12 @@ class PurchaseAndGiftCredits extends Component {
 	};
 
 	componentDidMount() {
-		window.scrollTo(0, 0);
 		const { onCurrencyChange, currencyCurrencyCode } = this.props;
 		this.setState({
 			clientSideRendered: true,
+			isGiftCreditProduct: LocalStore.read(
+				HEADOUT_BUY_CREDITS.IS_GIFT_CREDITS,
+			),
 		});
 		Analytics.trackTempEvent({
 			eventName: 'Select Page Viewed',
@@ -83,6 +87,7 @@ class PurchaseAndGiftCredits extends Component {
 		this.setState({
 			isGiftCreditProduct: value,
 		});
+		LocalStore.write(HEADOUT_BUY_CREDITS.IS_GIFT_CREDITS, value);
 	};
 
 	handleModalClick = () => {
@@ -99,23 +104,33 @@ class PurchaseAndGiftCredits extends Component {
 	};
 
 	handleCurrencyChange = currency => {
+		const { isGiftCreditProduct } = this.state;
 		const { onCurrencyChange } = this.props;
 		const currencyCode = currency.value;
 		const scrollTop = window.scrollY;
 		onCurrencyChange({ currencyCode });
-		this.setState({ selectedCurrency: currencyCode, scrollTop }, () => {
-			Router.push(
-				`/buy-gift-credits?currency=${currencyCode}`,
-				`/buy-gift-credits?currency=${currencyCode}`,
-				{ shallow: true },
-			).then(() => window.scrollTo(0, scrollTop));
-		});
+		this.setState(
+			{ selectedCurrency: currencyCode, scrollTop, isGiftCreditProduct },
+			() => {
+				Router.replace(
+					`/buy-gift-credits?currency=${currencyCode}`,
+					`/buy-gift-credits?currency=${currencyCode}`,
+					{ shallow: true },
+				);
+			},
+		);
 	};
 
 	handleSlabClick = (selectedSlabKey, selectedSlabInfo) => {
 		this.setState({
-			selectedSlabKey,
-			selectedSlabInfo,
+			selectedSlabKey:
+				selectedSlabKey === this.state.selectedSlabKey
+					? null
+					: selectedSlabKey,
+			selectedSlabInfo:
+				selectedSlabKey === this.state.selectedSlabKey
+					? null
+					: selectedSlabInfo,
 		});
 		if (selectedSlabKey === 3) {
 			this.handleOpenModal();
@@ -241,6 +256,7 @@ class PurchaseAndGiftCredits extends Component {
 					height={48}
 					borderColor={'#444'}
 					handleChange={this.handleCurrencyChange}
+					tailwind={'border-rhapsody'}
 					iconSrc={chevronDown}
 				/>
 			</div>
@@ -430,6 +446,7 @@ class PurchaseAndGiftCredits extends Component {
 				? priceWithCurrencySymbol(localSymbol, customAmount)
 				: null;
 
+		const showInputSubText = customAmount && customAmount > 10;
 		return (
 			<>
 				<Header />
@@ -458,7 +475,7 @@ class PurchaseAndGiftCredits extends Component {
 									}
 								</LP>
 							</div>
-							<Conditional if={clientSideRendered}>
+							<Conditional if={clientSideRendered && slabWidth}>
 								<div className='cta-footer-button'>
 									{this.renderFooterCTA(
 										slabWidth,
@@ -500,7 +517,7 @@ class PurchaseAndGiftCredits extends Component {
 							isYesSelected={isGiftCreditProduct}
 						/>
 					</div>
-					<Conditional if={clientSideRendered}>
+					<Conditional if={clientSideRendered && toggleButtonWidth}>
 						<div className='currency-selector-container'>
 							<LH2 className='heading-text'>
 								{
@@ -572,7 +589,7 @@ class PurchaseAndGiftCredits extends Component {
 									<div className='custom-input-container'>
 										{this.renderCustomInput()}
 									</div>
-									<Conditional if={customAmount}>
+									<Conditional if={showInputSubText}>
 										<LSpan className='custom-amount-credits-info'>
 											{isGiftCreditProduct
 												? strings

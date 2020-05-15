@@ -1147,7 +1147,7 @@ export const EN = {
 		},
 		PITCH: {
 			SAVE_MONEY: {
-				HEADING: 'Save up to 25%',
+				HEADING: 'Save up to 20%',
 				SUB_TEXT:
 					"We know you can't wait to get out and start exploring the world again and we're here to help with our incredible offer on Headout credits. Save big on your next experience.",
 			},
@@ -1234,7 +1234,7 @@ export const EN = {
 		BANNER: {
 			HEADING: 'Buy or gift Headout credits and save big',
 			SUB_TEXT:
-				'Get up to 25% off when you buy or gift Headout credits and start saving on your next holiday today! You can use these credits anytime in the next 3 years for any experience on Headout.',
+				'Get up to 20% off when you buy or gift Headout credits and start saving on your next holiday today! You can use these credits anytime in the next 3 years for any experience on Headout.',
 		},
 	},
 	WALLET_PAGE_BUY_CREDITS: {
