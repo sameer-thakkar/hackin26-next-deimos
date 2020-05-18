@@ -121,14 +121,14 @@ class PurchaseAndGiftCredits extends Component {
 	};
 
 	handleCurrencyChange = e => {
-		const { onCurrencyChange } = this.props;
+		const { onCurrencyChange, isAlternateUrl } = this.props;
 		const currencyCode = e.target.value;
 		const scrollTop = window.scrollY;
 		onCurrencyChange({ currencyCode });
 		this.setState({ selectedCurrency: currencyCode, scrollTop });
 		Router.push(
-			`/buy-gift-credits?currency=${currencyCode}`,
-			`/buy-gift-credits?currency=${currencyCode}`,
+			`/save?currency=${currencyCode}`,
+			`/save?currency=${currencyCode}`,
 			{ shallow: true },
 		);
 	};

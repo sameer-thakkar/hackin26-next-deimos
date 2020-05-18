@@ -1,8 +1,8 @@
 import Router from 'next/router';
 
-const redirectTo = (res, destination) => {
+const redirectTo = (res, destination, code = 302) => {
 	if (res) {
-		res.writeHead(302, { Location: destination });
+		res.writeHead(code, { Location: destination });
 		res.end();
 	} else {
 		Router.push(destination);
