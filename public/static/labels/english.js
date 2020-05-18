@@ -1235,6 +1235,7 @@ export const EN = {
 			HEADING: 'Buy or gift Headout credits and save big',
 			SUB_TEXT:
 				'Get up to 20% off when you buy or gift Headout credits and start saving on your next holiday today! You can use the credits any time for any experience on Headout.',
+			CTA: 'Buy Headout Credits',
 		},
 	},
 	WALLET_PAGE_BUY_CREDITS: {

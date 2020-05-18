@@ -1205,6 +1205,12 @@ export const PURCHASE_AND_GIFT_CREDITS_IMAGES = {
 		'https://cdn-s3.headout.com/assets/images/headout-credits-page/coins.png',
 };
 
+export const BUY_HEADOUT_POPUP = {
+	LINK: 'https://www.headout.com/buy-gift-credits',
+	LOCAL_STORE_KEY: 'buy_headout_credits_closed',
+	WAIT_TIME: 10000,
+};
+
 export const SLAB_TAB = {
 	FIXED: 'FIXED',
 	CUSTOM: 'CUSTOM',
