@@ -29,25 +29,25 @@ export const getApiString = str => (str || '').toUpperCase().replace('-', '_');
  */
 export const getApiBaseUrl = () => {
 	if (EnvUtils.isServer()) {
-		return process.env.API_BASE_URL_INTERNAL;
+		return process.env.NEXT_PUBLIC_API_BASE_URL_INTERNAL;
 	}
-	return process.env.API_BASE_URL;
+	return process.env.NEXT_PUBLIC_API_BASE_URL;
 };
 
 export const getApiCDNBaseUrl = ({ state = new Map() }) => {
 	if (StateUtils.getUserProfileType(state) === ProfileType.AFFILIATE) {
 		return getApiBaseUrl();
 	}
-	return process.env.API_CDN_BASE_URL;
+	return process.env.NEXT_PUBLIC_API_CDN_BASE_URL;
 };
 
 /**
  *
  * @returns string - The base URL of the server
  */
-export const getBaseUrl = () => process.env.BASE_URL;
+export const getBaseUrl = () => process.env.NEXT_PUBLIC_BASE_URL;
 
-export const getBaseHost = () => process.env.BASE_HOST;
+export const getBaseHost = () => process.env.NEXT_PUBLIC_BASE_HOST;
 
 export const getCityFeedLink = cityCode =>
 	`${getBaseUrl()}/cities/${getWebPathString(cityCode)}`;
