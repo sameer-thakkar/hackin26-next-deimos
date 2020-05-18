@@ -127,8 +127,8 @@ class PurchaseAndGiftCredits extends Component {
 		onCurrencyChange({ currencyCode });
 		this.setState({ selectedCurrency: currencyCode, scrollTop });
 		Router.push(
-			`/buy-gift-credits?currency=${currencyCode}`,
-			`/buy-gift-credits?currency=${currencyCode}`,
+			`/save?currency=${currencyCode}`,
+			`/save?currency=${currencyCode}`,
 			{ shallow: true },
 		);
 	};
