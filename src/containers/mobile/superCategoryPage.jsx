@@ -23,6 +23,8 @@ import ExpandedCategory from 'Components/mobile/expandedCategory';
 import UserStoriesList from './userStories';
 import AnalyticsUtils from 'Utils/analyticsUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { strings } from 'Constants/strings';
+import { getWebPathString } from 'Utils/urlUtils';
 
 export class SuperCategoryPageElements extends React.Component {
 	static propTypes = {
@@ -224,8 +226,13 @@ export class SuperCategoryPageElements extends React.Component {
 					<ProductCardGrid
 						productIds={productIds.slice(0, 12)}
 						showCityName={false}
-						showMoreText=''
-						showShowMore={false}
+						showMoreText={strings.CMN_VIEW_ALL}
+						showMoreLinkHref={`/category/${getWebPathString(
+							categoryId,
+						)}?filters=1`}
+						showMoreLink={`/category/${getWebPathString(
+							categoryId,
+						)}?filters=1`}
 						className='super-category-page'
 						horizontal={true}
 					/>
