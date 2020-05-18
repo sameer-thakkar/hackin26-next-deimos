@@ -6,13 +6,13 @@ exports.projectDir = function(filename) {
 };
 
 exports.isDev = function() {
-	return process.env.NODE_ENV === 'development';
+	return process.env.PROCESS_ENV === 'development';
 };
 
 exports.isTest = function() {
-	return process.env.NODE_ENV === 'test';
+	return process.env.PROCESS_ENV === 'test';
 };
 
 exports.isProd = function() {
-	return process.env.NODE_ENV === 'production';
+	return process.env.PROCESS_ENV === 'production';
 };
