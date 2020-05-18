@@ -69,6 +69,7 @@ import Conditional from 'Components/core/common/conditional';
 import PageLoader from 'Components/core/common/pageLoader';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 import HeadoutFromHomePopup from 'Containers/common/headoutFromHomePopup';
+import BuyHeadoutCreditsPopup from 'Containers/common/buyHeadoutCreditsPopup';
 import Error from './_error';
 
 /* Constants */
@@ -316,6 +317,7 @@ class AppElements extends App {
 					/>
 					<LoginModal location={location} />
 					<HeadoutFromHomePopup />
+					<BuyHeadoutCreditsPopup />
 				</GoogleTranslate>
 			</Provider>
 		);

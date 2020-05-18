@@ -7,7 +7,6 @@ import EmbedSVG from 'Components/core/common/embedSVG';
 import { strings } from 'Constants/strings';
 import { HEADOUT_FROM_HOME } from 'Constants/constants';
 import FeedPageSvg from 'Static/svg/feed-page.svg';
-import LinkWrapper from 'Components/core/common/linkWrapper';
 import LH3 from 'Components/core/common/localizedTags/localizedHeading3';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import LocalStore from 'Utils/localStoreUtils';
