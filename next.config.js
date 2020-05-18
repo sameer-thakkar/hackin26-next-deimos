@@ -3,7 +3,6 @@ const withImages = require('next-images');
 const Uglify = require('terser-webpack-plugin');
 const withCSS = require('@zeit/next-css');
 const aliases = require('./alias-config');
-const NODE_VARS = require('./config/vars');
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
 	enabled: process.env.ANALYZE === 'true',
 });
@@ -28,16 +27,6 @@ module.exports = withBundleAnalyzer(
 				);
 				config.plugins.push(new Uglify());
 				return config;
-			},
-			env: {
-				PROCESS_ENV: process.env.NODE_ENV,
-				LOG_LEVEL: process.env.LOG_LEVEL || 'info',
-				LOG: NODE_VARS.LOG_ENV,
-				RELEASE_VERSION: NODE_VARS.RELEASE_VERSION,
-				BASE_URL: NODE_VARS.BASE_URL,
-				API_BASE_URL: NODE_VARS.API_BASE_URL,
-				API_CDN_BASE_URL: NODE_VARS.API_CDN_BASE_URL,
-				API_BASE_URL_INTERNAL: NODE_VARS.API_BASE_URL_INTERNAL || '',
 			},
 		}),
 	),
