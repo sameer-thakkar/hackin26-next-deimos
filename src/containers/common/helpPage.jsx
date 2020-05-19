@@ -8,6 +8,9 @@ import { checkEmail } from 'Utils/validationUtils';
 import { openChatWithCustomVariables } from 'Utils/chatUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 import Analytics from 'Utils/analytics';
+import HelmetUtilities from 'Utils/helmetUtils';
+
+const isNoIndex = () => false;
 
 const getHelpPageComponent = ComponentToRender => {
 	return class extends React.Component {
@@ -253,6 +256,7 @@ const getHelpPageComponent = ComponentToRender => {
 
 			return (
 				<>
+					<HelmetUtilities isNoIndex={isNoIndex()} />
 					<Header />
 					<ComponentToRender
 						error={this.state.error}
