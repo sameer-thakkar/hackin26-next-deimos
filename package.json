@@ -58,7 +58,7 @@
 		"moment": "^2.22.1",
 		"moment-timezone": "^0.5.16",
 		"morgan": "^1.9.1",
-		"next": "^9.2.1",
+		"next": "^9.4.1",
 		"next-images": "^1.4.0",
 		"next-redux-wrapper": "^4.0.0",
 		"nookies": "^2.0.8",

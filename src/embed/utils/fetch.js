@@ -2,7 +2,7 @@
 import 'isomorphic-fetch';
 import PlatformUtils from 'Utils/platformUtils';
 
-const API_CDN_BASE_URL = process.env.API_CDN_BASE_URL;
+const API_CDN_BASE_URL = process.env.NEXT_PUBLIC_API_CDN_BASE_URL;
 
 const handleErrors = response => {
 	if (!response.ok) {

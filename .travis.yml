@@ -20,7 +20,7 @@ before_script:
   - docker info
 
 script:
-  - NODE_ENV=$APP_ENV DIST_URL_PATH=${TRAVIS_TAG:-$TRAVIS_BRANCH} RELEASE_VERSION=${TRAVIS_TAG:-$TRAVIS_BRANCH} npm run build
+  - NEXT_PUBLIC_NODE_ENV=$APP_ENV DIST_URL_PATH=${TRAVIS_TAG:-$TRAVIS_BRANCH} RELEASE_VERSION=${TRAVIS_TAG:-$TRAVIS_BRANCH} npm run build
   - docker build --build-arg APP_ENV=$APP_ENV -f ci/Dockerfile -t $TRAVIS_REPO_SLUG:latest .
 
 before_deploy:
