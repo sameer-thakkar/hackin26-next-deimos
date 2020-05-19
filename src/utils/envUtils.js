@@ -1,17 +1,17 @@
 class EnvUtils {
 	static isDevelopmentEnvironment() {
-		return process.env.PROCESS_ENV === 'development';
+		return process.env.NEXT_PUBLIC_NODE_ENV === 'development';
 	}
 
 	static isTestingEnvironment() {
 		return (
-			process.env.PROCESS_ENV === 'test' ||
-			process.env.PROCESS_ENV === 'stage'
+			process.env.NEXT_PUBLIC_NODE_ENV === 'test' ||
+			process.env.NEXT_PUBLIC_NODE_ENV === 'stage'
 		);
 	}
 
 	static isProductionEnvironment() {
-		return process.env.PROCESS_ENV === 'production';
+		return process.env.NEXT_PUBLIC_NODE_ENV === 'production';
 	}
 
 	static isServer() {
