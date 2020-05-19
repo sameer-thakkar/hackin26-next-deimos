@@ -24,6 +24,8 @@ const CitiesPage = props => {
 };
 
 CitiesPage.getInitialProps = async ({ store, req, res, query }) => {
+	const getCanonicalUrl = () => `${getBaseUrl()}`;
+
 	if (!PlatformUtils.isDesktop()) {
 		/* PrePush Server Functions */
 		const host = StateUtils.getHost(store.getState());
@@ -40,7 +42,6 @@ CitiesPage.getInitialProps = async ({ store, req, res, query }) => {
 		const getMetaDescription = () =>
 			'Hand-picked experiences that you can browse & book on Headout in  New York, Las Vegas, San Francisco, Los Angeles, Dubai, Abu Dhabi, London, Orlando, Hawaii, Paris, Rome, Amsterdam, Barcelona, Madrid,. ✔ Best Price Guaranteed  ✔ No hidden fees/taxes ✔ Last-minute deals ✔ User reviews ✔ Hassle-free booking process ✔ 24x7 Customer Support';
 		/* eslint-enable max-len */
-		const getCanonicalUrl = () => `${getBaseUrl()}`;
 		return {
 			params: query,
 			helmetFunctions: {
@@ -51,7 +52,11 @@ CitiesPage.getInitialProps = async ({ store, req, res, query }) => {
 			},
 		};
 	}
-	return {};
+	return {
+		helmetFunctions: {
+			canonicalUrl: getCanonicalUrl(),
+		},
+	};
 };
 
 export default CitiesPage;

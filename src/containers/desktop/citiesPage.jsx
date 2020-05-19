@@ -8,9 +8,6 @@ import Image from 'Components/core/common/lazyImage';
 
 /* Utilities */
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getBaseUrl } from 'Utils/urlUtils';
-
-const getCanonicalUrl = () => `${getBaseUrl()}`;
 
 class CitiesPage extends React.Component {
 	static propTypes = {
@@ -61,12 +58,10 @@ class CitiesPage extends React.Component {
 
 	render() {
 		return (
-			<>
-				<HelmetUtilities canonicalUrl={getCanonicalUrl()} />
-				<div className='cities-grid-wrapper'>
-					{this.getDiscoverableCitiesListHTML()}
-				</div>
-			</>
+			<div className='cities-grid-wrapper'>
+				<HelmetUtilities {...this.props.helmetFunctions} />
+				{this.getDiscoverableCitiesListHTML()}
+			</div>
 		);
 	}
 }
