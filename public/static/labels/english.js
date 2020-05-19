@@ -1152,9 +1152,9 @@ export const EN = {
 					"We know you can't wait to get out and start exploring the world again and we're here to help with our incredible offer on Headout credits. Save big on your next experience.",
 			},
 			VALIDITY: {
-				HEADING: 'Valid forever',
+				HEADING: 'Valid until Dec 31st, 2022',
 				SUB_TEXT:
-					'Your credits are valid forever and you can use them for any experience on Headout, anywhere in the world.',
+					'Your credits are valid until Dec 31st, 2022 and can be used for absolutely any experience on Headout.',
 			},
 			GIFT: {
 				HEADING: 'Perfect gift, for yourself or others',
@@ -1232,9 +1232,9 @@ export const EN = {
 			BUY_NOW: 'Pay Now',
 		},
 		BANNER: {
-			HEADING: 'Buy or gift Headout credits and save big',
+			HEADING: 'Buy Headout credits, save big and travel whenever',
 			SUB_TEXT:
-				'Get up to 20% off when you buy or gift Headout credits and start saving on your next holiday today! You can use the credits any time for any experience on Headout.',
+				'For a limited period, get up to 20% off on Headout credits. You can plan your next adventure and save money. Talk about win-win!',
 			CTA: 'Buy Headout Credits',
 		},
 	},

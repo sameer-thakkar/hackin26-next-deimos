@@ -16601,6 +16601,9 @@ input[type='number']::-webkit-outer-spin-button {
     display: grid;
     grid-template: 'popup-image popup-text close' 'popup-image cta close' / 9fr 10fr min-content;
 }
+.headout-from-home-wrapper .core-modal-container .core-modal-content .fit-content-height {
+    height: fit-content !important;
+}
 .headout-from-home-wrapper .core-modal-container .core-modal-content .headout-from-home-popup .close-button {
     grid-area: close;
     cursor: pointer;

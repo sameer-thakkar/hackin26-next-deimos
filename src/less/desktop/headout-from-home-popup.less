@@ -16,7 +16,9 @@
         height: 52em;
         display: grid;
         grid-template: 'popup-image popup-text close' 'popup-image cta close' / 9fr 10fr min-content;
-
+        &.fit-content-height{
+          height: fit-content!important;
+        }
         .close-button {
           grid-area: close;
           cursor: pointer;

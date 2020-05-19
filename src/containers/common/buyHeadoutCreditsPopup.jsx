@@ -119,7 +119,7 @@ class BuyHeadoutCredits extends React.Component {
 				onClick={this.onOutsideClick}
 			>
 				<Modal open={isOpen}>
-					<div className='headout-from-home-popup'>
+					<div className='headout-from-home-popup fit-content-height'>
 						<div
 							className='close-button'
 							onClick={this.triggerClose}
