@@ -25,6 +25,7 @@ const CitiesPage = props => {
 
 CitiesPage.getInitialProps = async ({ store, req, res, query }) => {
 	const getCanonicalUrl = () => `${getBaseUrl()}`;
+	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 
 	if (!PlatformUtils.isDesktop()) {
 		/* PrePush Server Functions */
@@ -35,7 +36,6 @@ CitiesPage.getInitialProps = async ({ store, req, res, query }) => {
 		}
 
 		/* PreRender Server Functions */
-		const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 		await store.dispatch(fetchCities());
 		const getTitle = () => 'Experience the world with Headout';
 		/* eslint-disable max-len */
@@ -55,6 +55,7 @@ CitiesPage.getInitialProps = async ({ store, req, res, query }) => {
 	return {
 		helmetFunctions: {
 			canonicalUrl: getCanonicalUrl(),
+			currentUrl,
 		},
 	};
 };
