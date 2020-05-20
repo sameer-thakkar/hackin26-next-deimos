@@ -7,6 +7,16 @@ import HeaderCategoryLeaf from 'Components/common/headerCategoryLeaf';
 import CategoryUtils from 'Utils/categoryUtils';
 import StateUtils from 'Utils/stateUtils';
 
+/**
+ * @TODO - Rewrite this component.
+ * Following things need to be done.
+ * 1.) Created doc explaining the login and intentions behind this components.
+ * 2.) computeList is written very badly, it has 6 level of deep nesting.
+ * 	   Unreadable at this point. Split into smaller functions.
+ * 3.) Don't use array to contain Reactelements,
+ * 	   This is an anti pattern and difficult to follow while reading or debugging the code.
+ * 	   Ideal way should be to create/compute data and render things based on it.
+ */
 export class HeaderCategoriesElements extends React.PureComponent {
 	static propTypes = {
 		paramLang: PropTypes.string,
@@ -217,6 +227,7 @@ export class HeaderCategoriesElements extends React.PureComponent {
 	render() {
 		const categoryList = this.getList();
 		const filledColumns = this.filledColumns ? this.filledColumns : 0;
+
 		return (
 			<div className={`center-list filled-column-${filledColumns}`}>
 				<div className='column-container'>{categoryList}</div>
