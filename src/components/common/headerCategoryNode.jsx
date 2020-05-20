@@ -26,7 +26,8 @@ class HeaderCategoryNode extends React.PureComponent {
 	}
 
 	getSubCategories() {
-		const { leafCategories, paramLang } = this.props;
+		const { leafCategories, paramLang, hideLeaves } = this.props;
+		if (hideLeaves) return null;
 		return leafCategories.map((d, i) => (
 			<HeaderCategoryLeaf
 				to={CategoryUtils.getCategoryUrl({ category: d, paramLang })}
