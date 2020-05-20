@@ -176,7 +176,7 @@ class HeaderElements extends React.Component {
 			(currentPage === PAGE_TYPES.BOOKING &&
 				!doesLocationIncludeString('confirmation', location)) ||
 			doesLocationIncludeString('help', location) ||
-			doesLocationIncludeString('save', location)
+			doesLocationIncludeString('buy-gift-credits', location)
 		);
 	};
 
@@ -221,7 +221,7 @@ class HeaderElements extends React.Component {
 						!isBookingFlowPage({ currentPage, location }) &&
 						!hideSearchInHeader &&
 						currentPage !== PAGE_TYPES.PRODUCT &&
-						!doesLocationIncludeString('save', location)
+						!doesLocationIncludeString('buy-gift-credits', location)
 					}
 				>
 					<div className='right'>

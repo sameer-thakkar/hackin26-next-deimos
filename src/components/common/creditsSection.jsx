@@ -243,8 +243,12 @@ class CreditsSectionElements extends React.Component {
 									{strings.WALLET_PAGE_BUY_CREDITS.SUB_TEXT}
 								</LH4>
 								<Link
-									href={`${lang ? '/[lang]' : ''}/save`}
-									as={`${lang ? `/${lang}` : ''}/save`}
+									href={`${
+										lang ? '/[lang]' : ''
+									}/buy-gift-credits`}
+									as={`${
+										lang ? `/${lang}` : ''
+									}/buy-gift-credits`}
 								>
 									<div className='buy-now'>
 										<LSpan>

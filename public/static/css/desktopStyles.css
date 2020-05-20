@@ -48,6 +48,7 @@
     font-weight: 600;
 }
 
+
 /**
  * @NOTE Import all the core less files here
  * As a convention, prefix all CSS classes with
@@ -1182,22 +1183,24 @@ body {
     box-sizing: border-box;
     margin-bottom: 4em;
 }
-.core-column-container h1 {
-    font-size: 2.4em;
-}
-.core-column-container .big-text{
-    font-size: 3em;
-}
-.core-column-container ul  {
-    font-size: 1.5em;
-    list-style: circle;
-}
 .core-column-container a {
     color: #2980b9;
+}
+.core-column-container h1 {
+    font-size: 2.4em;
 }
 .core-column-container h2,
 .core-column-container h3 {
     font-size: 2.4em;
+}
+.core-column-container .big-text {
+    font-size: 3em;
+}
+.core-column-container ul {
+    list-style: circle;
+}
+.core-column-container ul li {
+    font-size: 1.5em;
 }
 .core-content-container-pad {
     padding: 4em 0;
@@ -1368,7 +1371,9 @@ a {
     margin: 1rem 0;
     font-weight: 600;
 }
-
+.compilance-page-heading-1.big-text {
+    font-size: 3em;
+}
 .compilance-page-heading-2 {
     color: #545454;
     font-weight: 600;
@@ -1917,7 +1922,6 @@ p {
 .collapsed-question-container .cyan-text {
     color: #24a1b2;
     text-decoration: underline;
-    margin-left: 0.3em;
 }
 .scroll-transition {
     -webkit-transition: -webkit-transform 0.6s ease-in-out;
@@ -9382,12 +9386,9 @@ input[type='number']::-webkit-outer-spin-button {
     padding-right: 2em;
     margin-right: 2em;
 }
-
-
 .tourlist-wrapper .main-content-wrapper {
     z-index: 10;
 }
-
 .tourlist-wrapper .main-content-wrapper .top-category-card-wrapper {
     margin-bottom: 3em;
 }
@@ -11847,11 +11848,11 @@ input[type='number']::-webkit-outer-spin-button {
 }
 .credits-section .buy-credits-section .content-section .buy-now {
     cursor: pointer;
+    text-align: center;
     width: 12em;
     height: 4.8em;
     background: #13BD68;
     padding: 1.6em 0;
-    text-align: center;
 }
 .credits-section .buy-credits-section .content-section .buy-now span {
     font-size: 1.6em;
@@ -16601,7 +16602,7 @@ input[type='number']::-webkit-outer-spin-button {
     display: grid;
     grid-template: 'popup-image popup-text close' 'popup-image cta close' / 9fr 10fr min-content;
 }
-.headout-from-home-wrapper .core-modal-container .core-modal-content .fit-content-height {
+.headout-from-home-wrapper .core-modal-container .core-modal-content .headout-from-home-popup.fit-content-height {
     height: fit-content !important;
 }
 .headout-from-home-wrapper .core-modal-container .core-modal-content .headout-from-home-popup .close-button {
@@ -16825,6 +16826,7 @@ input[type='number']::-webkit-outer-spin-button {
     margin-bottom: 4em;
 }
 .purchase-and-gift-credits-container .currency-selector-container .slabs-selection-container .slab-tab-container {
+    cursor: pointer;
     display: flex;
     min-height: 20em;
     position: relative;
@@ -16833,7 +16835,6 @@ input[type='number']::-webkit-outer-spin-button {
     border: 1px solid #e2e2e2;
     padding: 4.2em 2em;
     margin-right: 1.6em;
-    cursor: pointer;
 }
 .purchase-and-gift-credits-container .currency-selector-container .slabs-selection-container .slab-tab-container.selected {
     border: 1px solid #ec1943;
@@ -16898,13 +16899,13 @@ input[type='number']::-webkit-outer-spin-button {
 }
 .purchase-and-gift-credits-container .cta-footer-button .footer-cta-container {
     display: flex;
+    cursor: pointer;
     justify-content: center;
     align-items: center;
     background: #ec1943;
     border-radius: 0.2em;
     text-align: center;
     height: 5em;
-    cursor: pointer;
     transition: all 0.3s ease-in-out;
 }
 .purchase-and-gift-credits-container .cta-footer-button .footer-cta-container .cta-text {
@@ -17071,6 +17072,20 @@ input[type='number']::-webkit-outer-spin-button {
 .purchase-and-gift-credits-container .redemption-section .redemption-section-elements div {
     margin-bottom: 0;
 }
+.purchase-and-gift-credits-container .redemption-section .horizontal-scroll-wrapper {
+    width: 1200px !important;
+}
+.purchase-and-gift-credits-container .redemption-section .horizontal-scroll-wrapper .arrow-button-list {
+    width: 100% !important;
+    margin: 0!important;
+}
+.purchase-and-gift-credits-container .redemption-section .square-categories-wrapper {
+    padding: 0!important;
+}
+.purchase-and-gift-credits-container .redemption-section .square-categories-wrapper .square-category-wrapper {
+    width: 30em !important;
+    height: 30em !important;
+}
 .purchase-and-gift-credits-container .faq-section {
     margin-bottom: 8em;
 }
@@ -17101,6 +17116,7 @@ input[type='number']::-webkit-outer-spin-button {
 .purchase-and-gift-credits-container .faq-section .faq-questions-section.cyan-text {
     color: #24a1b2;
     text-decoration: underline;
+    margin-left: 0.3em;
 }
 .purchase-and-gift-credits-container .collapsed-question-container:nth-last-child(1) {
     margin-bottom: 0 !important;
@@ -17108,7 +17124,6 @@ input[type='number']::-webkit-outer-spin-button {
 .purchase-credits-banner-section-wrapper {
     height: 50em;
     width: 100%;
-    margin-bottom: 8em;
     background-color: black;
     display: flex;
     justify-content: flex-start;
@@ -17169,6 +17184,7 @@ input[type='number']::-webkit-outer-spin-button {
     text-align: center;
     height: 5em;
     transition: all 0.3s ease-in-out;
+    cursor: pointer;
 }
 .purchase-credits-banner-section-wrapper .banner-content .content-wrapper .cta-footer-button .footer-cta-container .cta-text {
     font-size: 1.6em;
@@ -17180,6 +17196,62 @@ input[type='number']::-webkit-outer-spin-button {
 .purchase-credits-banner-section-wrapper .banner-content .ghost-view {
     display: flex;
     flex: 3;
+}
+.purchase-credits-heading-and-chat-section {
+    background: #f8f8f8;
+    margin-bottom: 8em;
+}
+.purchase-credits-heading-and-chat-section .heading-content {
+    margin: 0 auto;
+    max-width: 1248px;
+    min-width: 1048px;
+    padding: 5.6em 2.4em;
+    display: flex;
+    justify-content: space-between;
+}
+.purchase-credits-heading-and-chat-section .heading-content .header-text {
+    display: flex;
+    max-width: 70em;
+}
+.purchase-credits-heading-and-chat-section .heading-content .header-text .heading {
+    color: #444444;
+    font-size: 2.4em;
+    font-weight: normal;
+    font-family: 'Graphik', 'Arial', 'San Fransisco', sans-serif;
+    line-height: 1.3em;
+    margin: 0 !important;
+}
+.purchase-credits-heading-and-chat-section .heading-content .chat-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.purchase-credits-heading-and-chat-section .heading-content .chat-section .chat-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 4.8em;
+    border: 1px solid #ec1943;
+    border-radius: 0.2em;
+    cursor: pointer;
+}
+.purchase-credits-heading-and-chat-section .heading-content .chat-section .chat-content .button-text {
+    color: #ec1943;
+    font-size: 1.6em;
+    font-weight: 800;
+    font-family: 'Avenir', 'proxima-nova', 'arial', sans-serif;
+    line-height: 1em;
+}
+.purchase-credits-heading-and-chat-section .heading-content .chat-section .chat-sub-section {
+    margin-top: 0.8em;
+}
+.purchase-credits-heading-and-chat-section .heading-content .chat-section .chat-sub-section .sub-heading {
+    color: #444444;
+    font-size: 1.2em;
+    font-weight: normal;
+    font-family: 'Avenir', 'proxima-nova', 'arial', sans-serif;
+    line-height: 1em;
 }
 .cls-1 {
     fill: none;
@@ -18733,6 +18805,7 @@ button[disabled]:focus {
     color: #545454 !important;
     font-size: 16px !important;
     height: 53.5px !important;
+    cursor: pointer !important;
 }
 .react-select__control--is-focused {
     border-color: #cccccc !important;
@@ -22345,5 +22418,3 @@ video {
 }
 /* Hardcoded css for react select don't modify */
 
-
-/*# sourceMappingURL=styles.chunk.css.map*/

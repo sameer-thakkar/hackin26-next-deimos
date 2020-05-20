@@ -234,7 +234,10 @@ class AppElements extends App {
 		const { lang } = query;
 		const paramLang = lang;
 		const isHelpPage = doesLocationIncludeString('help', location);
-		const isCreditsPage = doesLocationIncludeString('/save', location);
+		const isCreditsPage = doesLocationIncludeString(
+			'/buy-gift-credits',
+			location,
+		);
 		const showStickyHeaderFooter = this.shouldShowStickyHeaderFooter(
 			location,
 		);
@@ -242,7 +245,7 @@ class AppElements extends App {
 			'header-spacing': !(
 				isBookingFlowPage({ currentPage, location }) ||
 				doesLocationIncludeString('help', location) ||
-				doesLocationIncludeString('save', location)
+				doesLocationIncludeString('buy-gift-credits', location)
 			),
 		});
 		const headerClassMobile = classNames({

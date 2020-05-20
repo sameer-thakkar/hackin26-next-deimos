@@ -1129,13 +1129,19 @@ export const EN = {
 		CTA: 'TAKE ME THERE',
 	},
 	PURCHASE_AND_GIFT_CREDITS: {
-		HEADING: ' Why Headout credits ?',
+		HEADING:
+			"Headout Credits is the easiest way to experience the world again with all the flexibility and the saving you'd want.",
 		IS_GIFT_CREDITS: 'Is this a Gift?',
 		SELECT_CURRENCY: 'Select your currency and amount',
 		HOW_TO_REDEEM: 'How to redeem',
 		GIFT_CREDIT_SUB_TEXT: 'Can have a message that changes with the toggle',
 		FAQ: 'Frequently asked questions',
+		CHAT_SECTION: {
+			HEADING: 'Chat with us',
+			SUB_TEXT: 'If you have any queries',
+		},
 		CHAT_WITH_US: 'chat with us here.',
+		TOP_EXPERIENCES: 'Top Experiences',
 		SLAB_TABS: {
 			PRICE_GET: 'Get {0}',
 			PRICE_PAY: 'for {0}',
@@ -1147,14 +1153,14 @@ export const EN = {
 		},
 		PITCH: {
 			SAVE_MONEY: {
-				HEADING: 'Save up to 20%',
+				HEADING: 'Save 20% because you deserve to',
 				SUB_TEXT:
-					"We know you can't wait to get out and start exploring the world again and we're here to help with our incredible offer on Headout credits. Save big on your next experience.",
+					"We know you can't wait to get out. Let us give you another reason. For the next 7 days, you can buy our credits at 20% off. Let’s go!",
 			},
 			VALIDITY: {
-				HEADING: 'Valid until Dec 31st, 2022',
+				HEADING: 'We like it flexible and easy',
 				SUB_TEXT:
-					'Your credits are valid until Dec 31st, 2022 and can be used for absolutely any experience on Headout.',
+					'Once bought, your credits can be used whenever you want for absolutely any experience anywhere in the world.',
 			},
 			GIFT: {
 				HEADING: 'Perfect gift, for yourself or others',
@@ -1232,9 +1238,10 @@ export const EN = {
 			BUY_NOW: 'Pay Now',
 		},
 		BANNER: {
-			HEADING: 'Buy Headout credits, save big and travel whenever',
+			HEADING:
+				"We'll travel again. Save today for that beautiful tomorrow.",
 			SUB_TEXT:
-				'For a limited period, get up to 20% off on Headout credits. You can plan your next adventure and save money. Talk about win-win!',
+				'Get up to 20% off on Headout Credits. Use them anytime for any experience anywhere in the world. No conditions applied.',
 			CTA: 'Buy Headout Credits',
 		},
 	},

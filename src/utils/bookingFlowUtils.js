@@ -114,7 +114,7 @@ export const hideMobileStickyFooter = ({ currentPage, location, host }) =>
 	currentPage === PAGE_TYPES.PRODUCT ||
 	(isBookingFlowPage({ currentPage, location }) &&
 		hideFooterOnMobileBookingFlow({ location, host })) ||
-	doesLocationIncludeString('save', location);
+	doesLocationIncludeString('buy-gift-credits', location);
 
 export const isConfirmationPage = ({ location }) =>
 	location.pathname.includes('confirmation');
