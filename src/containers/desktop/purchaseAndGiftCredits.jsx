@@ -673,7 +673,7 @@ class PurchaseAndGiftCredits extends Component {
 					</div>
 					<div className='redemption-section'>
 						<LH2 className='redemption-heading-text'>
-							{strings.CT_HEADER}
+							{strings.PURCHASE_AND_GIFT_CREDITS.TOP_CITIES}
 						</LH2>
 						<CityCardList renderImagesInServer={true} />
 					</div>

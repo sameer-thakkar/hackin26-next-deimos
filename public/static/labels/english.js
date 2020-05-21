@@ -1139,7 +1139,8 @@ export const EN = {
 			SUB_TEXT: 'If you have any queries',
 		},
 		CHAT_WITH_US: 'chat with us here.',
-		TOP_EXPERIENCES: 'Top Experiences',
+		TOP_EXPERIENCES: 'Experiences waiting for you when you are ready',
+		TOP_CITIES: 'Use your credits worldwide',
 		SLAB_TABS: {
 			PRICE_GET: 'Get {0}',
 			PRICE_PAY: 'for {0}',

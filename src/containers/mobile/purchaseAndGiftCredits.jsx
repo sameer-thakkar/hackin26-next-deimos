@@ -526,27 +526,6 @@ class PurchaseAndGiftCredits extends Component {
 								{strings.PURCHASE_AND_GIFT_CREDITS.HEADING}
 							</LP>
 						</div>
-						<div className='chat-section'>
-							<div
-								className='chat-content'
-								onClick={() => openChat()}
-							>
-								<LSpan className='button-text'>
-									{
-										strings.PURCHASE_AND_GIFT_CREDITS
-											.CHAT_SECTION.HEADING
-									}
-								</LSpan>
-							</div>
-							<div className='chat-sub-section'>
-								<LSpan className='sub-heading'>
-									{
-										strings.PURCHASE_AND_GIFT_CREDITS
-											.CHAT_SECTION.SUB_TEXT
-									}
-								</LSpan>
-							</div>
-						</div>
 					</div>
 				</div>
 				<div
@@ -664,7 +643,7 @@ class PurchaseAndGiftCredits extends Component {
 
 					<div className='redemption-section'>
 						<LH2 className='redemption-heading-text'>
-							{strings.CT_HEADER}
+							{strings.PURCHASE_AND_GIFT_CREDITS.TOP_CITIES}
 						</LH2>
 						<CircularCityList
 							paramLang={lang}
