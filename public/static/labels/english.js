@@ -1133,8 +1133,6 @@ export const EN = {
 			"Headout Credits is the easiest way to experience the world again with all the flexibility and the saving you'd want.",
 		IS_GIFT_CREDITS: 'Is this a Gift?',
 		SELECT_CURRENCY: 'Select your currency and amount',
-		HOW_TO_REDEEM: 'How to redeem',
-		GIFT_CREDIT_SUB_TEXT: 'Can have a message that changes with the toggle',
 		FAQ: 'Frequently asked questions',
 		CHAT_SECTION: {
 			HEADING: 'Chat with us',
