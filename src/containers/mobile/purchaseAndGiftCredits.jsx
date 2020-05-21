@@ -126,7 +126,9 @@ class PurchaseAndGiftCredits extends Component {
 
 	handleCurrencyChange = e => {
 		const { onCurrencyChange, router } = this.props;
-		const { query: source } = router;
+		const {
+			query: { source },
+		} = router;
 		const currencyCode = e.target.value;
 		const scrollTop = window.scrollY;
 		onCurrencyChange({ currencyCode });
