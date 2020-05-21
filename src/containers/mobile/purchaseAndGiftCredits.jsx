@@ -40,6 +40,7 @@ import ImageUtils from 'Utils/imageUtils';
 import LocalStore from 'Utils/localStoreUtils';
 import Analytics from 'Utils/analytics';
 import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
+import { openChat } from 'Utils/chatUtils';
 
 /* Constants */
 import { strings } from 'Constants/strings';
@@ -49,6 +50,9 @@ import {
 	PURCHASE_AND_GIFT_CREDITS_GIFS,
 	PURCHASE_AND_GIFT_CREDITS_IMAGES,
 } from 'Constants/constants';
+import CircularCityList from 'Components/mobile/circularCityList';
+import CategoryCardList from 'Components/mobile/categoryCardList';
+import { List, Map } from 'immutable';
 
 class PurchaseAndGiftCredits extends Component {
 	state = {
@@ -121,16 +125,18 @@ class PurchaseAndGiftCredits extends Component {
 	};
 
 	handleCurrencyChange = e => {
-		const { onCurrencyChange } = this.props;
+		const { onCurrencyChange, router } = this.props;
+		const {
+			query: { source },
+		} = router;
 		const currencyCode = e.target.value;
 		const scrollTop = window.scrollY;
 		onCurrencyChange({ currencyCode });
 		this.setState({ selectedCurrency: currencyCode, scrollTop });
-		Router.push(
-			`/save?currency=${currencyCode}`,
-			`/save?currency=${currencyCode}`,
-			{ shallow: true },
-		);
+		const newUrl = `/buy-gift-credits?currency=${currencyCode}${
+			source ? `&source=${source}` : ''
+		}`;
+		Router.push(newUrl, newUrl, { shallow: true });
 	};
 
 	handleSlabClick = (selectedSlabKey, selectedSlabInfo) => {
@@ -455,6 +461,11 @@ class PurchaseAndGiftCredits extends Component {
 			creditsDiscountedDenominations,
 			currenciesMap,
 			creditsPurchaseRedirectionStatus,
+			lang,
+			categoryMap,
+			citiesMap,
+			cityCodes,
+			categoryIds,
 		} = this.props;
 		const { localSymbol, precision } = currenciesMap.get(selectedCurrency);
 		const slabsAndDiscountRelation = getSlabsAndDenominationInformation({
@@ -464,10 +475,8 @@ class PurchaseAndGiftCredits extends Component {
 			isGiftCreditProduct,
 		});
 		let slabWidth = null;
-		let redemptionSectionWidth = null;
 		if (clientSideRendered) {
 			slabWidth = `${(window.innerWidth - 48) / 2}px`;
-			redemptionSectionWidth = `${(window.innerWidth / 2) * 4}px`;
 		}
 		const { denomination } =
 			selectedSlabInfo !== null ? selectedSlabInfo : {};
@@ -512,14 +521,19 @@ class PurchaseAndGiftCredits extends Component {
 				{this.renderLogo()}
 				<HelmetUtilities {...this.props.helmetFunctions} />
 				{this.renderSplashScreen()}
+				<div className='purchase-credits-heading-and-chat-section'>
+					<div className='heading-content'>
+						<div className='header-text'>
+							<LP className='heading'>
+								{strings.PURCHASE_AND_GIFT_CREDITS.HEADING}
+							</LP>
+						</div>
+					</div>
+				</div>
 				<div
 					className='purchase-and-gift-credits-container'
 					ref={this.refContentScreen}
 				>
-					<LH2 className='why-credits-heading-text'>
-						{strings.PURCHASE_AND_GIFT_CREDITS.HEADING}
-					</LH2>
-
 					<div className='pitchElements'>
 						{this.renderCreditsPitch()}
 					</div>
@@ -631,16 +645,27 @@ class PurchaseAndGiftCredits extends Component {
 
 					<div className='redemption-section'>
 						<LH2 className='redemption-heading-text'>
-							{strings.PURCHASE_AND_GIFT_CREDITS.HOW_TO_REDEEM}
+							{strings.PURCHASE_AND_GIFT_CREDITS.TOP_CITIES}
 						</LH2>
-						<div className='overflow-redemption-section'>
-							<div
-								className='redemption-section-elements'
-								style={{ width: redemptionSectionWidth }}
-							>
-								{this.renderRedemptionSection()}
-							</div>
-						</div>
+						<CircularCityList
+							paramLang={lang}
+							cityCodes={cityCodes}
+							citiesMap={citiesMap}
+							imageInView={4}
+							showViewAll={true}
+						/>
+					</div>
+
+					<div className='redemption-section'>
+						<LH2 className='redemption-heading-text'>
+							{strings.PURCHASE_AND_GIFT_CREDITS.TOP_EXPERIENCES}
+						</LH2>
+						<CategoryCardList
+							paramLang={lang}
+							categoryMap={categoryMap}
+							categoryIds={categoryIds}
+							showViewMore={false}
+						/>
 					</div>
 
 					<div className='faq-section'>
@@ -652,7 +677,6 @@ class PurchaseAndGiftCredits extends Component {
 						</div>
 					</div>
 				</div>
-
 				<div className='cta-footer-button'>
 					{this.renderFooterCTA(amountPayable)}
 				</div>
@@ -671,6 +695,10 @@ PurchaseAndGiftCredits.propTypes = {
 	currentCityCode: PropTypes.string,
 	lang: PropTypes.string,
 	creditsPurchaseRedirectionStatus: PropTypes.bool,
+	cityCodes: PropTypes.instanceOf(List).isRequired,
+	citiesMap: PropTypes.instanceOf(Map).isRequired,
+	categoryIds: PropTypes.instanceOf(List).isRequired,
+	categoryMap: PropTypes.instanceOf(Map).isRequired,
 };
 
 const mapStateToProps = state => ({
@@ -692,6 +720,10 @@ const mapStateToProps = state => ({
 		? StateUtils.getCurrentCurrency(state)
 		: 'USD',
 	currentCityCode: StateUtils.getCurrentCityCode(state),
+	cityCodes: StateUtils.getDiscoverableCityCodes(state),
+	citiesMap: StateUtils.getCitiesMap(state),
+	categoryMap: StateUtils.getCategoryMap(state),
+	categoryIds: StateUtils.getAllCategoryIds(state),
 });
 
 const mapDispatchToProps = {

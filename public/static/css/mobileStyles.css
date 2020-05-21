@@ -48,7 +48,6 @@
     font-weight: 600;
 }
 
-
 /** NOTE: Please don't change order. In some cases it matters, since the CSS which comes on top has preference. **/
 /** Generic functions (box-shadow, opacity etc.) **/
 .background-cover {
@@ -853,7 +852,6 @@ p {
 .collapsed-question-container .cyan-text {
     color: #24a1b2;
     text-decoration: underline;
-    margin-left: 0.3em;
 }
 .product-list-wrapper {
     overflow: auto;
@@ -2556,6 +2554,9 @@ a {
     font-size: 2rem;
     margin: 1rem 0;
     font-weight: 600;
+}
+.compilance-page-heading-1.big-text {
+    font-size: 3em;
 }
 .compilance-page-heading-2 {
     color: #545454;
@@ -12134,7 +12135,7 @@ a {
     box-shadow: none !important;
 }
 .purchase-and-gift-credits-main-container .purchase-and-gift-credits-container {
-    padding: 9em 1.6em 4em 1.6em;
+    padding: 4.8em 1.6em 4em 1.6em;
     overflow-x: hidden;
 }
 .purchase-and-gift-credits-main-container .purchase-and-gift-credits-container p {
@@ -12223,6 +12224,7 @@ a {
     height: 4.8em;
     border: 1px solid #e2e2e2;
     border-radius: 0.2em;
+    cursor: pointer;
 }
 .purchase-and-gift-credits-main-container .purchase-and-gift-credits-container .is-gift-credits-toggle-container .toggle-button-wrapper .button-container.selected {
     border: 1px solid #ec1943;
@@ -12296,6 +12298,7 @@ a {
     flex-wrap: wrap;
 }
 .purchase-and-gift-credits-main-container .purchase-and-gift-credits-container .currency-selector-container .slabs-selection-container .slab-tab-container {
+    cursor: pointer;
     display: flex;
     min-height: 15em;
     position: relative;
@@ -12303,7 +12306,6 @@ a {
     border-radius: 0.4em;
     border: 1px solid #e2e2e2;
     padding: 1.2em;
-    cursor: pointer;
 }
 .purchase-and-gift-credits-main-container .purchase-and-gift-credits-container .currency-selector-container .slabs-selection-container .slab-tab-container.selected {
     border: 1px solid #ec1943;
@@ -12477,6 +12479,20 @@ a {
 .purchase-and-gift-credits-main-container .purchase-and-gift-credits-container .redemption-section .overflow-redemption-section::-webkit-scrollbar {
     display: none;
 }
+.purchase-and-gift-credits-main-container .purchase-and-gift-credits-container .redemption-section .circular-categories-container {
+    margin-bottom: 0!important;
+}
+.purchase-and-gift-credits-main-container .purchase-and-gift-credits-container .redemption-section .view-all-link-wrapper {
+    display: none !important;
+}
+.purchase-and-gift-credits-main-container .purchase-and-gift-credits-container .redemption-section .circular-categories-wrapper {
+    padding: 0!important;
+}
+.purchase-and-gift-credits-main-container .purchase-and-gift-credits-container .redemption-section .circular-categories-container {
+    padding-top: 0!important;
+    position: static !important;
+    transform: none !important;
+}
 .purchase-and-gift-credits-main-container .purchase-and-gift-credits-container .faq-section .faq-heading-text {
     font-size: 2.4em;
     font-family: 'Graphik', 'Arial', 'San Fransisco', sans-serif;
@@ -12496,6 +12512,7 @@ a {
 .purchase-and-gift-credits-main-container .purchase-and-gift-credits-container .faq-section .faq-questions-section .collapsed-question-container .cyan-text {
     color: #24a1b2;
     text-decoration: underline;
+    margin-left: 0.3em;
 }
 .purchase-and-gift-credits-main-container .purchase-and-gift-credits-container .collapsed-question-container:nth-last-child(1) {
     margin-bottom: 0 !important;
@@ -12516,7 +12533,6 @@ a {
     border-radius: 0.2em;
     text-align: center;
     height: 5em;
-    cursor: pointer;
 }
 .purchase-and-gift-credits-main-container .cta-footer-button .footer-cta-container .cta-text {
     font-size: 1.6em;
@@ -12573,6 +12589,58 @@ a {
     font-weight: normal;
     line-height: 1.6em;
     color: #ffffff;
+}
+.purchase-and-gift-credits-main-container .purchase-credits-heading-and-chat-section {
+    background: #f8f8f8;
+    padding: 3.2em 1.6em;
+}
+.purchase-and-gift-credits-main-container .purchase-credits-heading-and-chat-section .heading-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+.purchase-and-gift-credits-main-container .purchase-credits-heading-and-chat-section .heading-content .header-text {
+    display: flex;
+}
+.purchase-and-gift-credits-main-container .purchase-credits-heading-and-chat-section .heading-content .header-text .heading {
+    color: #444444;
+    font-size: 1.6em;
+    font-weight: normal;
+    font-family: 'Graphik', 'Arial', 'San Fransisco', sans-serif;
+    line-height: 1.4em;
+    margin: 0 !important;
+}
+.purchase-and-gift-credits-main-container .purchase-credits-heading-and-chat-section .heading-content .chat-section {
+    display: flex;
+    flex-direction: column;
+    margin-top: 2.4em;
+}
+.purchase-and-gift-credits-main-container .purchase-credits-heading-and-chat-section .heading-content .chat-section .chat-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 4.8em;
+    border: 1px solid #ec1943;
+    border-radius: 0.2em;
+    cursor: pointer;
+}
+.purchase-and-gift-credits-main-container .purchase-credits-heading-and-chat-section .heading-content .chat-section .chat-content .button-text {
+    color: #ec1943;
+    font-size: 1.6em;
+    font-weight: 800;
+    font-family: 'Avenir', 'proxima-nova', 'arial', sans-serif;
+    line-height: 1em;
+}
+.purchase-and-gift-credits-main-container .purchase-credits-heading-and-chat-section .heading-content .chat-section .chat-sub-section {
+    margin-top: 0.8em;
+}
+.purchase-and-gift-credits-main-container .purchase-credits-heading-and-chat-section .heading-content .chat-section .chat-sub-section .sub-heading {
+    color: #444444;
+    font-size: 1.2em;
+    font-weight: normal;
+    font-family: 'Avenir', 'proxima-nova', 'arial', sans-serif;
+    line-height: 1em;
 }
 body {
     height: 100%;
@@ -13814,7 +13882,6 @@ body {
     opacity: 0;
 }
 
-
 .user-stories-container {
     margin-left: auto;
     margin-right: auto;
@@ -13886,5 +13953,3 @@ body {
     background-size: cover;
     background-position: 50%;
 }
-
-/*# sourceMappingURL=styles.chunk.css.map*/

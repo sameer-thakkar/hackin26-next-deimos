@@ -31,7 +31,7 @@ class HeadoutFromHome extends React.Component {
 		const popupWasClosed = LocalStore.read(
 			HEADOUT_FROM_HOME.LOCAL_STORE_KEY,
 		);
-		const isBuyCreditsPage = asPath.includes('save');
+		const isBuyCreditsPage = asPath.includes('buy-gift-credits');
 		if (
 			isNonBookingPage &&
 			!isNonHeadoutWhitelabelHost &&

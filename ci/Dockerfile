@@ -3,7 +3,7 @@ FROM ubuntu:16.04
 MAINTAINER Tarik "tarik@headout.com"
 
 ARG APP_ENV
-ENV NEXT_PUBLIC_NODE_ENV=$APP_ENV
+ENV NODE_ENV=$APP_ENV
 
 RUN apt-get update && apt-get install -y curl
 

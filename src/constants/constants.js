@@ -1206,7 +1206,7 @@ export const PURCHASE_AND_GIFT_CREDITS_IMAGES = {
 };
 
 export const BUY_HEADOUT_POPUP = {
-	LINK: 'https://www.headout.com/save',
+	LINK: 'https://www.headout.com/buy-gift-credits',
 	LOCAL_STORE_KEY: 'buy_headout_credits_closed',
 	WAIT_TIME: 10000,
 };

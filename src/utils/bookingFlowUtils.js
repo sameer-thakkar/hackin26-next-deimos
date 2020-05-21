@@ -58,6 +58,7 @@ export const getBookingFlowUrl = ({
 	variantId,
 	pax,
 	trackConversion,
+	source,
 }) => {
 	const langPrefix = lang ? `/${lang}` : '';
 	const routeWithId = POST_CHECKOUT_STAGES.includes(stage)
@@ -67,6 +68,7 @@ export const getBookingFlowUrl = ({
 	const flowStage = stage ? `/${stage}${flowSubStage}` : '';
 	const keySuffix = key ? `/${key}` : '';
 	const baseUrl = `${langPrefix}${routeWithId}${flowStage}${keySuffix}`;
+	const platformQuery = source ? `&source=${source}` : '';
 	const query = getStringifiedQueryFromObject(
 		{
 			...getSelectionStateQuery({ date, time, variantId, pax }),
@@ -77,7 +79,7 @@ export const getBookingFlowUrl = ({
 		},
 		{ sort: false },
 	);
-	return query ? `${baseUrl}?${query}` : baseUrl;
+	return query ? `${baseUrl}?${query}${platformQuery}` : baseUrl;
 };
 
 export const isBookingStageValid = stage =>
@@ -114,7 +116,7 @@ export const hideMobileStickyFooter = ({ currentPage, location, host }) =>
 	currentPage === PAGE_TYPES.PRODUCT ||
 	(isBookingFlowPage({ currentPage, location }) &&
 		hideFooterOnMobileBookingFlow({ location, host })) ||
-	doesLocationIncludeString('save', location);
+	doesLocationIncludeString('buy-gift-credits', location);
 
 export const isConfirmationPage = ({ location }) =>
 	location.pathname.includes('confirmation');
