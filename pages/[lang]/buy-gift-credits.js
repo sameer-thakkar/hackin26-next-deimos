@@ -13,7 +13,7 @@ import { hasValidCurrencyCode } from 'Utils/bookingFlowUtils';
 /* Actions/Thunks*/
 import { fetchCreditsDiscountedSlabs } from 'Thunks/creditsDiscountedSlabs';
 import { changeCurrency } from 'Actions/currency';
-import { fetchSuperCategoriesAll } from '../src/thunks/category';
+import { fetchSuperCategoriesAll } from 'Thunks/category';
 
 const PurchaseAndGiftCredits = props => {
 	return PlatformUtils.isDesktop() ? (
