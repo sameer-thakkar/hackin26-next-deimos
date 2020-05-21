@@ -125,16 +125,16 @@ class PurchaseAndGiftCredits extends Component {
 	};
 
 	handleCurrencyChange = e => {
-		const { onCurrencyChange } = this.props;
+		const { onCurrencyChange, router } = this.props;
+		const { query: source } = router;
 		const currencyCode = e.target.value;
 		const scrollTop = window.scrollY;
 		onCurrencyChange({ currencyCode });
 		this.setState({ selectedCurrency: currencyCode, scrollTop });
-		Router.push(
-			`/buy-gift-credits?currency=${currencyCode}`,
-			`/buy-gift-credits?currency=${currencyCode}`,
-			{ shallow: true },
-		);
+		const newUrl = `/buy-gift-credits?currency=${currencyCode}${
+			source ? `&source=${source}` : ''
+		}`;
+		Router.push(newUrl, newUrl, { shallow: true });
 	};
 
 	handleSlabClick = (selectedSlabKey, selectedSlabInfo) => {
