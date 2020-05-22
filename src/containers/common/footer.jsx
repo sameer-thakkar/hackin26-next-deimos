@@ -232,20 +232,14 @@ class FooterElements extends React.Component {
 								href={'/privacy-policy'}
 								as={'/privacy-policy'}
 							>
-								<a
-									rel='nofollow noreferrer noopener'
-									target='_blank'
-								>
+								<a rel='noreferrer noopener' target='_blank'>
 									{strings.FT_PRIVACY_POLICY}
 								</a>
 							</Link>
 						</div>
 						<div>
 							<Link href={'/terms-of-use'} as={'/terms-of-use'}>
-								<a
-									rel='nofollow noreferrer noopener'
-									target='_blank'
-								>
+								<a rel='noreferrer noopener' target='_blank'>
 									{strings.FT_TERMS_USE}
 								</a>
 							</Link>

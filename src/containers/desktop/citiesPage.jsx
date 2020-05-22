@@ -6,6 +6,9 @@ import Link from 'next/link';
 import { getWebPathString } from 'Utils/urlUtils';
 import Image from 'Components/core/common/lazyImage';
 
+/* Utilities */
+import HelmetUtilities from 'Utils/helmetUtils';
+
 class CitiesPage extends React.Component {
 	static propTypes = {
 		citiesMap: PropTypes.object,
@@ -56,6 +59,7 @@ class CitiesPage extends React.Component {
 	render() {
 		return (
 			<div className='cities-grid-wrapper'>
+				<HelmetUtilities {...this.props.helmetFunctions} />
 				{this.getDiscoverableCitiesListHTML()}
 			</div>
 		);

@@ -135,7 +135,7 @@ const getTitle = ({ store }) =>
 
 const getCanonicalUrl = ({ params: { lang, city } }) => {
 	const langPrefix = lang && lang.toUpperCase() !== 'EN' ? `/${lang}` : ``;
-	return `${getBaseUrl()}${langPrefix}/categories/${getWebPathString(city)}`;
+	return `${getBaseUrl()}${langPrefix}/cities/${getWebPathString(city)}`;
 };
 
 const getMetaDescription = ({ store }) =>
