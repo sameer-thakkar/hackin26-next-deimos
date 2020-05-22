@@ -5,12 +5,14 @@ import {
 } from 'Actions/creditsDiscountedSlabs';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
-import { getApiBaseUrl } from 'Utils/urlUtils';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import { notify } from 'Components/core/common/notify';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
-export const fetchCreditsDiscountedSlabs = () => dispatch => {
-	const url = `${getApiBaseUrl()}/api/v1/credits/meta`;
+export const fetchCreditsDiscountedSlabs = () => (dispatch, getState) => {
+	const url = `${getApiCDNBaseUrl({
+		state: getState(),
+	})}/api/v1/credits/meta`;
 	dispatch(requestCreditsDiscountedSlabs());
 
 	return fetch(url)

@@ -14,7 +14,7 @@
   }
 
   .purchase-and-gift-credits-container {
-    padding: 9em 1.6em 4em 1.6em;
+    padding: 4.8em 1.6em 4em 1.6em;
     overflow-x: hidden;
 
     p {
@@ -417,6 +417,20 @@
       .overflow-redemption-section::-webkit-scrollbar {
         display: none;
       }
+      .circular-categories-container{
+        margin-bottom: 0!important;
+      }
+      .view-all-link-wrapper{
+        display: none !important;
+      }
+      .circular-categories-wrapper{
+        padding: 0!important;
+      }
+      .circular-categories-container{
+        padding-top: 0!important;
+        position: static !important;
+        transform: none !important;
+      }
     }
 
     .faq-section {
@@ -533,6 +547,59 @@
             font-weight: normal;
             line-height: 1.6em;
             color: @white;
+          }
+        }
+      }
+    }
+  }
+
+  .purchase-credits-heading-and-chat-section{
+    background: @gray-f8;
+    padding: 3.2em 1.6em;
+    .heading-content{
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      .header-text{
+        display: flex;
+        .heading{
+          color: @gray-44;
+          font-size: 1.6em;
+          font-weight: normal;
+          font-family: @font-family-bold;
+          line-height: 1.4em;
+          margin: 0 !important;
+        }
+      }
+      .chat-section{
+        display: flex;
+        flex-direction: column;
+        margin-top: 2.4em;
+        .chat-content{
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 4.8em;
+          border: 1px solid @pink;
+          border-radius: 0.2em;
+          cursor: pointer;
+          .button-text{
+            color: @pink;
+            font-size: 1.6em;
+            font-weight: 800;
+            font-family: @font-family;
+            line-height: 1em;
+          }
+        }
+        .chat-sub-section{
+          margin-top: 0.8em;
+          .sub-heading{
+            color: @gray-44;
+            font-size: 1.2em;
+            font-weight: normal;
+            font-family: @font-family;
+            line-height: 1em;
           }
         }
       }

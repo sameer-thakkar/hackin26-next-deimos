@@ -116,6 +116,35 @@ export const fetchCategoryAndCategoriesByCityCodeWithDepth = ({
 	);
 };
 
+export const fetchCategoriesByIds = ({ categoriesId }) => (
+	dispatch,
+	getState,
+) => {
+	const url = `${getApiCDNBaseUrl({
+		state: getState(),
+	})}/api/v1/category/list?ids[]=${categoriesId.join(',')}`;
+	// if (!StateUtils.shouldFetch(getState(), url, 10)) return Promise.resolve();
+	dispatch(requestCategories());
+
+	return fetch(url)
+		.then(response => response.json())
+		.then(json => {
+			dispatch(
+				receiveCategories({
+					categories: json,
+					statusKey: 'allIds',
+					url,
+				}),
+			);
+			return json;
+		})
+		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
+			LogUtils.error(err);
+			notify.showNetworkError(err);
+		});
+};
+
 export const fetchCategoryAndProductsByCategoryId = ({
 	categoryId,
 	queryParams,

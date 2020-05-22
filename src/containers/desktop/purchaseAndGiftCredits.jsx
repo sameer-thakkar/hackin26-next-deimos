@@ -4,6 +4,7 @@ import Router from 'next/router';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { DropDown, Image } from '@headout/aer';
+import { List } from 'immutable';
 
 /* Actions/Thunks */
 import { changeCurrency } from 'Actions/currency';
@@ -23,6 +24,8 @@ import EmbedSVG from 'Components/core/common/embedSVG';
 import LP from 'Components/core/common/localizedTags/localizedParagraph';
 import { notify } from 'Components/core/common/notify';
 import PageLoader from 'Components/core/common/pageLoader';
+import CityCardList from 'Components/common/cityCardListV2';
+import CategoryCardList from 'Components/common/categoryCardList';
 
 /* Utilities */
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -41,10 +44,12 @@ import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
 import ImageUtils from 'Utils/imageUtils';
 import Analytics from 'Utils/analytics';
 import LocalStore from 'Utils/localStoreUtils';
+import { openChat } from 'Utils/chatUtils';
 
 /* Constants */
 import { strings } from 'Constants/strings';
 import {
+	BUY_CREDITS_CATEGORIES_IDS,
 	HEADOUT_BUY_CREDITS,
 	PRODUCT_TAG_TYPE,
 	PURCHASE_AND_GIFT_CREDITS_GIFS,
@@ -113,8 +118,8 @@ class PurchaseAndGiftCredits extends Component {
 			{ selectedCurrency: currencyCode, scrollTop, isGiftCreditProduct },
 			() => {
 				Router.replace(
-					`/save?currency=${currencyCode}`,
-					`/save?currency=${currencyCode}`,
+					`/buy-gift-credits?currency=${currencyCode}`,
+					`/buy-gift-credits?currency=${currencyCode}`,
 					{ shallow: true },
 				);
 			},
@@ -489,14 +494,41 @@ class PurchaseAndGiftCredits extends Component {
 						<div className='ghost-view' />
 					</div>
 				</div>
+				<div className='purchase-credits-heading-and-chat-section'>
+					<div className='heading-content'>
+						<div className='header-text'>
+							<LP className='heading'>
+								{strings.PURCHASE_AND_GIFT_CREDITS.HEADING}
+							</LP>
+						</div>
+						<div className='chat-section'>
+							<div
+								className='chat-content'
+								onClick={() => openChat()}
+								style={{ width: toggleButtonWidth }}
+							>
+								<LSpan className='button-text'>
+									{
+										strings.PURCHASE_AND_GIFT_CREDITS
+											.CHAT_SECTION.HEADING
+									}
+								</LSpan>
+							</div>
+							<div className='chat-sub-section'>
+								<LSpan className='sub-heading'>
+									{
+										strings.PURCHASE_AND_GIFT_CREDITS
+											.CHAT_SECTION.SUB_TEXT
+									}
+								</LSpan>
+							</div>
+						</div>
+					</div>
+				</div>
 				<div
 					className='purchase-and-gift-credits-container'
 					id='purchase-and-gift-credits-container'
 				>
-					<LH2 className='why-credits-heading-text'>
-						{strings.PURCHASE_AND_GIFT_CREDITS.HEADING}
-					</LH2>
-
 					<div className='pitchElements' ref={this.selfRef}>
 						{this.renderCreditsPitch()}
 					</div>
@@ -640,11 +672,21 @@ class PurchaseAndGiftCredits extends Component {
 					</div>
 					<div className='redemption-section'>
 						<LH2 className='redemption-heading-text'>
-							{strings.PURCHASE_AND_GIFT_CREDITS.HOW_TO_REDEEM}
+							{strings.PURCHASE_AND_GIFT_CREDITS.TOP_CITIES}
 						</LH2>
-						<div className='redemption-section-elements'>
-							{this.renderRedemptionSection()}
-						</div>
+						<CityCardList renderImagesInServer={true} />
+					</div>
+
+					<div className='redemption-section'>
+						<LH2 className='redemption-heading-text'>
+							{strings.PURCHASE_AND_GIFT_CREDITS.TOP_EXPERIENCES}
+						</LH2>
+						<CategoryCardList
+							categoryIds={new List(BUY_CREDITS_CATEGORIES_IDS)}
+							limit={16}
+							className='category-card-list'
+							categoryClickTarget='_blank'
+						/>
 					</div>
 
 					<div className='faq-section'>

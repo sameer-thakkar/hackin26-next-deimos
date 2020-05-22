@@ -6,10 +6,15 @@ import {
 } from 'Actions/creditsPurchaseRedirection';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
-import { getApiBaseUrl, getSanitizedPaxQuery } from 'Utils/urlUtils';
+import {
+	getApiBaseUrl,
+	getQueryObject,
+	getSanitizedPaxQuery,
+} from 'Utils/urlUtils';
 import { notify } from 'Components/core/common/notify';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import { QUERY_PARAM } from 'Constants/constants';
 
 export const fetchCreditsPurchaseRedirection = ({
 	requestParams,
@@ -27,6 +32,11 @@ export const fetchCreditsPurchaseRedirection = ({
 				ADULT: pax,
 			});
 			const { protocol, hostname } = window.location;
+			const source =
+				getQueryObject(window.location) &&
+				getQueryObject(window.location)[QUERY_PARAM.SOURCE]
+					? getQueryObject(window.location)[QUERY_PARAM.SOURCE]
+					: null;
 			window.location = `${protocol}//${hostname}${getBookingFlowUrl({
 				productId: tourGroupId,
 				lang,
@@ -34,6 +44,7 @@ export const fetchCreditsPurchaseRedirection = ({
 				time,
 				pax: getSanitizedPaxQuery({ selectionMap }),
 				variantId: tourId,
+				...(source && { source }),
 			})}`;
 		})
 		.catch(err => {
