@@ -4,6 +4,7 @@ import Router from 'next/router';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { DropDown, Image } from '@headout/aer';
+import { List } from 'immutable';
 
 /* Actions/Thunks */
 import { changeCurrency } from 'Actions/currency';
@@ -23,6 +24,8 @@ import EmbedSVG from 'Components/core/common/embedSVG';
 import LP from 'Components/core/common/localizedTags/localizedParagraph';
 import { notify } from 'Components/core/common/notify';
 import PageLoader from 'Components/core/common/pageLoader';
+import CityCardList from 'Components/common/cityCardListV2';
+import CategoryCardList from 'Components/common/categoryCardList';
 
 /* Utilities */
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -46,6 +49,7 @@ import { openChat } from 'Utils/chatUtils';
 /* Constants */
 import { strings } from 'Constants/strings';
 import {
+	BUY_CREDITS_CATEGORIES_IDS,
 	HEADOUT_BUY_CREDITS,
 	PRODUCT_TAG_TYPE,
 	PURCHASE_AND_GIFT_CREDITS_GIFS,
@@ -55,10 +59,6 @@ import {
 /*SVG*/
 import chevronDown from 'Static/svg/desktop/chevronDown.svg';
 import FeedPageSvg from 'Static/svg/feed-page.svg';
-import FeedSectionHeader from 'Components/core/common/feedSectionHeader';
-import CityCardList from 'Components/common/cityCardListV2';
-import CategoryCardList from 'Components/common/categoryCardList';
-import { List } from 'immutable';
 
 class PurchaseAndGiftCredits extends Component {
 	state = {
@@ -400,7 +400,6 @@ class PurchaseAndGiftCredits extends Component {
 			creditsDiscountedDenominations,
 			currenciesMap,
 			creditsPurchaseRedirectionStatus,
-			categoryIds,
 		} = this.props;
 		const { localSymbol, precision } = currenciesMap.get(selectedCurrency);
 		const slabsAndDiscountRelation = getSlabsAndDenominationInformation({
@@ -683,7 +682,7 @@ class PurchaseAndGiftCredits extends Component {
 							{strings.PURCHASE_AND_GIFT_CREDITS.TOP_EXPERIENCES}
 						</LH2>
 						<CategoryCardList
-							categoryIds={categoryIds}
+							categoryIds={new List(BUY_CREDITS_CATEGORIES_IDS)}
 							limit={16}
 							className='category-card-list'
 							categoryClickTarget='_blank'
@@ -713,7 +712,6 @@ PurchaseAndGiftCredits.propTypes = {
 	currencyCurrencyCode: PropTypes.string,
 	lang: PropTypes.string,
 	creditsPurchaseRedirectionStatus: PropTypes.bool,
-	categoryIds: PropTypes.instanceOf(List).isRequired,
 };
 
 const mapStateToProps = state => ({
@@ -734,7 +732,6 @@ const mapStateToProps = state => ({
 	)
 		? StateUtils.getCurrentCurrency(state)
 		: 'USD',
-	categoryIds: StateUtils.getAllCategoryIds(state),
 });
 
 const mapDispatchToProps = {
