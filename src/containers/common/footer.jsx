@@ -17,7 +17,10 @@ import Logo from './logo';
 import ProfilePageSvg from 'Static/svg/profile-page.svg';
 import EmbedSVG from 'Components/core/common/embedSVG';
 import SocialMedia from 'Components/core/common/socialMedia';
-import { doesRoutesIncludesString, getSourceFromUrl } from 'Utils/urlUtils';
+import {
+	doesCurrentRouteIncludesString,
+	getSourceFromUrl,
+} from 'Utils/urlUtils';
 import PlatformUtils from 'Utils/platformUtils';
 
 class FooterElements extends React.Component {
@@ -48,13 +51,16 @@ class FooterElements extends React.Component {
 	shouldHideFooter = () => {
 		const { host, location } = this.props;
 		const isNonHeadoutWhitelabelHost = isNonHeadoutWhitelabel({ host });
-		const isProfilePage = doesRoutesIncludesString('profile', location);
+		const isProfilePage = doesCurrentRouteIncludesString(
+			'profile',
+			location,
+		);
 		const isMobileBookingPage =
 			!PlatformUtils.isDesktop() &&
-			doesRoutesIncludesString('/book/', location);
+			doesCurrentRouteIncludesString('/book/', location);
 		const isVariantPage =
-			doesRoutesIncludesString('svg-variant', location) ||
-			doesRoutesIncludesString('seatmap-variant', location);
+			doesCurrentRouteIncludesString('svg-variant', location) ||
+			doesCurrentRouteIncludesString('seatmap-variant', location);
 		const isInWebviewMode =
 			getSourceFromUrl(location) === 'ios_app' ||
 			getSourceFromUrl(location) === 'android_app';

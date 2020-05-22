@@ -39,7 +39,7 @@ import 'Utils/nodeFillers';
 import {
 	getLocationObjectFromRouter,
 	getApiString,
-	doesRoutesIncludesString,
+	doesCurrentRouteIncludesString,
 	getCurrencyFromUrl,
 	doesURIIncludesString,
 	getLanguageFromUrl,
@@ -211,7 +211,7 @@ class AppElements extends App {
 
 	shouldShowBreadcrumbs = () =>
 		!PlatformUtils.isDesktop() &&
-		doesRoutesIncludesString('tour', this.props.location);
+		doesCurrentRouteIncludesString('tour', this.props.location);
 
 	shouldShowStickyHeaderFooter = location =>
 		getSourceFromUrl(location) !== 'ios_app' &&
@@ -233,8 +233,8 @@ class AppElements extends App {
 		const { query } = location;
 		const { lang } = query;
 		const paramLang = lang;
-		const isHelpPage = doesRoutesIncludesString('help', location);
-		const isCreditsPage = doesRoutesIncludesString(
+		const isHelpPage = doesCurrentRouteIncludesString('help', location);
+		const isCreditsPage = doesCurrentRouteIncludesString(
 			'/buy-gift-credits',
 			location,
 		);
@@ -244,8 +244,8 @@ class AppElements extends App {
 		const headerClassDesktop = classNames({
 			'header-spacing': !(
 				isBookingFlowPage({ currentPage, location }) ||
-				doesRoutesIncludesString('help', location) ||
-				doesRoutesIncludesString('buy-gift-credits', location)
+				doesCurrentRouteIncludesString('help', location) ||
+				doesCurrentRouteIncludesString('buy-gift-credits', location)
 			),
 		});
 		const headerClassMobile = classNames({

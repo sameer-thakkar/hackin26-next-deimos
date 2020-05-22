@@ -5,7 +5,7 @@ import { Link } from 'react-router';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/core/common/conditional';
 import { withRouter } from 'next/router';
-import { doesRoutesIncludesString } from 'Utils/urlUtils';
+import { doesCurrentRouteIncludesString } from 'Utils/urlUtils';
 import PropTypes from 'prop-types';
 
 const Header = ({ router: location }) => (
@@ -19,7 +19,12 @@ const Header = ({ router: location }) => (
 				<Logo clickUrl={'/'} whitewash={false} />
 			</div>
 			<Conditional
-				if={!doesRoutesIncludesString('attractions-tracker', location)}
+				if={
+					!doesCurrentRouteIncludesString(
+						'attractions-tracker',
+						location,
+					)
+				}
 			>
 				<Link
 					className={'track-attractions-link'}
