@@ -220,8 +220,6 @@ const PRODUCT_VIDEOS = {
 	10539: 'j5iP8hrGIH4',
 	10546: 'ucFP4WlqjF0',
 	10549: 'kQSRvp1RIJA',
-	12533: '0pdqf4P9MB8',
-	12535: 'P9mwtI82k6E',
 };
 
 export default PRODUCT_VIDEOS;
