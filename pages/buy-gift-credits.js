@@ -13,7 +13,10 @@ import { hasValidCurrencyCode } from 'Utils/bookingFlowUtils';
 /* Actions/Thunks*/
 import { fetchCreditsDiscountedSlabs } from 'Thunks/creditsDiscountedSlabs';
 import { changeCurrency } from 'Actions/currency';
-import { fetchSuperCategoriesAll } from 'Thunks/category';
+import { fetchCategoriesByIds } from 'Thunks/category';
+
+/* Constants */
+import { BUY_CREDITS_CATEGORIES_IDS } from 'Constants/constants';
 
 const PurchaseAndGiftCredits = props => {
 	return PlatformUtils.isDesktop() ? (
@@ -30,7 +33,9 @@ PurchaseAndGiftCredits.getInitialProps = async ({ store, req, query }) => {
 		await store.dispatch(changeCurrency({ currencyCode: currencyFromUrl }));
 	}
 	await store.dispatch(fetchCreditsDiscountedSlabs());
-	await store.dispatch(fetchSuperCategoriesAll({ lang }));
+	await store.dispatch(
+		fetchCategoriesByIds({ categoriesId: BUY_CREDITS_CATEGORIES_IDS }),
+	);
 
 	const getTitle = () =>
 		'Give the Gift of Headout Experiences | Gift Cards | Available Online | Headout';

@@ -1235,3 +1235,26 @@ export const HEADOUT_BUY_CREDITS = {
 	LOCAL_SCROLL_DEPTH: 'buy_headout_credits_scroll_width',
 	IS_GIFT_CREDITS: 'is-gift-credits',
 };
+
+export const BUY_CREDITS_CATEGORIES_IDS = [
+	'1294',
+	'262',
+	'1664',
+	'47',
+	'189',
+	'1592',
+	'167',
+	'1878',
+	'212',
+	'229',
+	'191',
+	'243',
+	'1449',
+	'327',
+	'220',
+	'1876',
+	'511',
+	'1293',
+	'1642',
+	'1819',
+];

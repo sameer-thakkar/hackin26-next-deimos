@@ -3,6 +3,7 @@ import React, { Component } from 'react';
 import Router, { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import { List, Map } from 'immutable';
 
 /* Actions/Thunks */
 import { changeCurrency } from 'Actions/currency';
@@ -22,6 +23,8 @@ import Logo from 'Containers/common/logo';
 import { notify } from 'Components/core/common/notify';
 import PageLoader from 'Components/core/common/pageLoader';
 import { Image } from '@headout/aer';
+import CircularCityList from 'Components/mobile/circularCityList';
+import CategoryCardList from 'Components/mobile/categoryCardList';
 
 /* Utilities */
 import chevronDown from 'Static/svg/product-page.svg';
@@ -40,19 +43,16 @@ import ImageUtils from 'Utils/imageUtils';
 import LocalStore from 'Utils/localStoreUtils';
 import Analytics from 'Utils/analytics';
 import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
-import { openChat } from 'Utils/chatUtils';
 
 /* Constants */
 import { strings } from 'Constants/strings';
 import {
+	BUY_CREDITS_CATEGORIES_IDS,
 	HEADOUT_BUY_CREDITS,
 	PRODUCT_TAG_TYPE,
 	PURCHASE_AND_GIFT_CREDITS_GIFS,
 	PURCHASE_AND_GIFT_CREDITS_IMAGES,
 } from 'Constants/constants';
-import CircularCityList from 'Components/mobile/circularCityList';
-import CategoryCardList from 'Components/mobile/categoryCardList';
-import { List, Map } from 'immutable';
 
 class PurchaseAndGiftCredits extends Component {
 	state = {
@@ -663,7 +663,7 @@ class PurchaseAndGiftCredits extends Component {
 						<CategoryCardList
 							paramLang={lang}
 							categoryMap={categoryMap}
-							categoryIds={categoryIds}
+							categoryIds={new List(BUY_CREDITS_CATEGORIES_IDS)}
 							showViewMore={false}
 						/>
 					</div>
@@ -697,7 +697,6 @@ PurchaseAndGiftCredits.propTypes = {
 	creditsPurchaseRedirectionStatus: PropTypes.bool,
 	cityCodes: PropTypes.instanceOf(List).isRequired,
 	citiesMap: PropTypes.instanceOf(Map).isRequired,
-	categoryIds: PropTypes.instanceOf(List).isRequired,
 	categoryMap: PropTypes.instanceOf(Map).isRequired,
 };
 
@@ -723,7 +722,6 @@ const mapStateToProps = state => ({
 	cityCodes: StateUtils.getDiscoverableCityCodes(state),
 	citiesMap: StateUtils.getCitiesMap(state),
 	categoryMap: StateUtils.getCategoryMap(state),
-	categoryIds: StateUtils.getAllCategoryIds(state),
 });
 
 const mapDispatchToProps = {
