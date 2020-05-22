@@ -271,12 +271,32 @@ export const removePageQuery = (pathname, asPath, currentQuery, queryParam) => {
 	replacePageQuery(pathname, asPath, { ...newQuery });
 };
 
-export const doesLocationIncludeString = (stringToCheck, location) => {
+/**
+ * Checks if route pathname contains a location
+ * @param stringToCheck
+ * @param location
+ * @return {boolean|*}
+ */
+export const doesRoutesIncludesString = (stringToCheck, location) => {
 	if (!location) {
 		return false;
 	}
 	const { pathname } = location;
 	return pathname.includes(stringToCheck);
+};
+
+/**
+ * Checks if location href contains a category
+ * @param stringToCheck
+ * @param location
+ * @return {boolean|*}
+ */
+export const doesURIIncludesString = (stringToCheck, location) => {
+	if (!location) {
+		return false;
+	}
+	const { href } = location;
+	return href.includes(stringToCheck);
 };
 
 export const doesStringMatchQueryParameters = (stringToCheck, location) => {

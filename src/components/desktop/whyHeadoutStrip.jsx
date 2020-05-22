@@ -8,7 +8,7 @@ import LSpan from '../core/common/localizedTags/localizedSpan';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import TrustSvg from 'Static/svg/trust.svg';
-import { doesLocationIncludeString } from 'Utils/urlUtils';
+import { doesRoutesIncludesString } from 'Utils/urlUtils';
 import StateUtils, { getDomainLogoConfig } from 'Utils/stateUtils';
 
 class WhyHeadoutStrip extends React.Component {
@@ -37,9 +37,9 @@ class WhyHeadoutStrip extends React.Component {
 		return (
 			host.startsWith('book.') ||
 			isNonHeadoutWhitelabel({ host }) ||
-			doesLocationIncludeString('svg-variant', location) ||
-			doesLocationIncludeString('seatmap-variant', location) ||
-			doesLocationIncludeString('help', location)
+			doesRoutesIncludesString('svg-variant', location) ||
+			doesRoutesIncludesString('seatmap-variant', location) ||
+			doesRoutesIncludesString('help', location)
 		);
 	};
 

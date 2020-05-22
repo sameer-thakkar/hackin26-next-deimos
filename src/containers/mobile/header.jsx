@@ -6,7 +6,7 @@ import { connect } from 'react-redux';
 import EnvUtils from 'Utils/envUtils';
 import {
 	constructCityURL,
-	doesLocationIncludeString,
+	doesRoutesIncludesString,
 	getLocationObjectFromRouter,
 	getWebPathString,
 } from 'Utils/urlUtils';
@@ -174,9 +174,9 @@ class HeaderElements extends React.Component {
 		const { currentPage, location } = this.props;
 		return (
 			(currentPage === PAGE_TYPES.BOOKING &&
-				!doesLocationIncludeString('confirmation', location)) ||
-			doesLocationIncludeString('help', location) ||
-			doesLocationIncludeString('buy-gift-credits', location)
+				!doesRoutesIncludesString('confirmation', location)) ||
+			doesRoutesIncludesString('help', location) ||
+			doesRoutesIncludesString('buy-gift-credits', location)
 		);
 	};
 
@@ -221,7 +221,7 @@ class HeaderElements extends React.Component {
 						!isBookingFlowPage({ currentPage, location }) &&
 						!hideSearchInHeader &&
 						currentPage !== PAGE_TYPES.PRODUCT &&
-						!doesLocationIncludeString('buy-gift-credits', location)
+						!doesRoutesIncludesString('buy-gift-credits', location)
 					}
 				>
 					<div className='right'>

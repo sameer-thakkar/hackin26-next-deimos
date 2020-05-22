@@ -22,7 +22,7 @@ import {
 import LogUtils from 'Utils/logUtils';
 import {
 	constructCityURL,
-	doesLocationIncludeString,
+	doesRoutesIncludesString,
 	getBaseUrl,
 	getWebPathString,
 } from 'Utils/urlUtils';
@@ -384,8 +384,8 @@ class HeaderElements extends React.Component {
 		const { currentPage, location } = this.props;
 		return (
 			isBookingFlowPage({ currentPage, location }) ||
-			doesLocationIncludeString('help', location) ||
-			doesLocationIncludeString('buy-gift-credits', location)
+			doesRoutesIncludesString('help', location) ||
+			doesRoutesIncludesString('buy-gift-credits', location)
 		);
 	};
 

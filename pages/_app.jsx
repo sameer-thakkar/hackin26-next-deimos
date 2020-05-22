@@ -39,8 +39,9 @@ import 'Utils/nodeFillers';
 import {
 	getLocationObjectFromRouter,
 	getApiString,
-	doesLocationIncludeString,
+	doesRoutesIncludesString,
 	getCurrencyFromUrl,
+	doesURIIncludesString,
 	getLanguageFromUrl,
 	removePageQuery,
 	getSourceFromUrl,
@@ -68,7 +69,6 @@ import FacebookSDK from 'Components/common/facebookSDK';
 import Conditional from 'Components/core/common/conditional';
 import PageLoader from 'Components/core/common/pageLoader';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
-import HeadoutFromHomePopup from 'Containers/common/headoutFromHomePopup';
 import BuyHeadoutCreditsPopup from 'Containers/common/buyHeadoutCreditsPopup';
 import Error from './_error';
 
@@ -211,7 +211,7 @@ class AppElements extends App {
 
 	shouldShowBreadcrumbs = () =>
 		!PlatformUtils.isDesktop() &&
-		doesLocationIncludeString('tour', this.props.location);
+		doesRoutesIncludesString('tour', this.props.location);
 
 	shouldShowStickyHeaderFooter = location =>
 		getSourceFromUrl(location) !== 'ios_app' &&
@@ -233,8 +233,8 @@ class AppElements extends App {
 		const { query } = location;
 		const { lang } = query;
 		const paramLang = lang;
-		const isHelpPage = doesLocationIncludeString('help', location);
-		const isCreditsPage = doesLocationIncludeString(
+		const isHelpPage = doesRoutesIncludesString('help', location);
+		const isCreditsPage = doesRoutesIncludesString(
 			'/buy-gift-credits',
 			location,
 		);
@@ -244,14 +244,21 @@ class AppElements extends App {
 		const headerClassDesktop = classNames({
 			'header-spacing': !(
 				isBookingFlowPage({ currentPage, location }) ||
-				doesLocationIncludeString('help', location) ||
-				doesLocationIncludeString('buy-gift-credits', location)
+				doesRoutesIncludesString('help', location) ||
+				doesRoutesIncludesString('buy-gift-credits', location)
 			),
 		});
 		const headerClassMobile = classNames({
 			'no-padding':
 				!showStickyHeaderFooter || isHelpPage || isCreditsPage,
 		});
+
+		const londonDriveinCategoryPage = doesURIIncludesString(
+			'category/2453',
+			location,
+		);
+		const disableHeadoutsCreditsPopup = londonDriveinCategoryPage;
+
 		return (
 			<Provider store={store}>
 				<GoogleTranslate
@@ -316,8 +323,9 @@ class AppElements extends App {
 						currentPage={currentPage}
 					/>
 					<LoginModal location={location} />
-					<HeadoutFromHomePopup />
-					<BuyHeadoutCreditsPopup />
+					<Conditional if={!disableHeadoutsCreditsPopup}>
+						<BuyHeadoutCreditsPopup />
+					</Conditional>
 				</GoogleTranslate>
 			</Provider>
 		);
