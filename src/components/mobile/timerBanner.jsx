@@ -14,7 +14,7 @@ import { strings } from 'Constants/strings';
 import DangerousHTML from 'Components/core/common/dangerousHTML';
 import LocalStorage from 'Utils/localStoreUtils';
 import LogUtils from 'Utils/logUtils';
-import { doesCurrentRouteIncludesString } from 'Utils/urlUtils';
+import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 import EnvUtils from 'Utils/envUtils';
 
 class TimerBanner extends React.Component {
@@ -288,10 +288,8 @@ class TimerBanner extends React.Component {
 	};
 
 	shouldHideBanner = () =>
-		doesCurrentRouteIncludesString(
-			'seatmap-variant',
-			this.props.location,
-		) || doesCurrentRouteIncludesString('help', this.props.location);
+		doesCurrentRouteIncludeString('seatmap-variant', this.props.location) ||
+		doesCurrentRouteIncludeString('help', this.props.location);
 
 	handleBannerActionClick = (code, action) => {
 		action

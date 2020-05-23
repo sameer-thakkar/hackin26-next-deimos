@@ -3,19 +3,19 @@ import { connect } from 'react-redux';
 import TimerBannerDesktop from 'Components/desktop/timerBanner';
 import TimerBannerMobile from 'Components/mobile/timerBanner';
 import PlatformUtils from 'Utils/platformUtils';
-import { doesCurrentRouteIncludesString } from 'Utils/urlUtils';
+import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 import { PAGE_TYPES } from 'Constants/constants';
 
 const shouldShowTimerBannerDesktop = location => {
 	return (
-		!doesCurrentRouteIncludesString('svg-variant', location) &&
-		!doesCurrentRouteIncludesString('seatmap-variant', location)
+		!doesCurrentRouteIncludeString('svg-variant', location) &&
+		!doesCurrentRouteIncludeString('seatmap-variant', location)
 	);
 };
 
 const shouldShowTimerBannerMobile = location =>
-	!doesCurrentRouteIncludesString('seatmap-variant', location) ||
-	!doesCurrentRouteIncludesString('help', location);
+	!doesCurrentRouteIncludeString('seatmap-variant', location) ||
+	!doesCurrentRouteIncludeString('help', location);
 
 const shouldShowTimerBanner = ({ currentPage }) => {
 	return !(

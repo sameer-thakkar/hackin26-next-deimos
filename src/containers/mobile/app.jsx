@@ -27,7 +27,7 @@ import { pingSession } from 'Thunks/session';
 import FacebookSDK from 'Components/common/facebookSDK';
 import SiftAnalytics from 'Components/common/sift';
 import {
-	doesCurrentRouteIncludesString,
+	doesCurrentRouteIncludeString,
 	getCurrencyFromUrl,
 	getLanguageFromUrl,
 	getSourceFromUrl,
@@ -172,7 +172,7 @@ class MobileAppElements extends React.Component {
 		getSourceFromUrl(this.props.location) !== 'android_app';
 
 	shouldShowBreadcrumbs = () =>
-		doesCurrentRouteIncludesString('tour', this.props.location);
+		doesCurrentRouteIncludeString('tour', this.props.location);
 
 	shouldShowTimerBanner = () => {
 		const { currentPage } = this.props;
@@ -197,7 +197,7 @@ class MobileAppElements extends React.Component {
 			closeLoginModal: onLoginModalClose,
 		} = this.props;
 		const showStickyHeaderFooter = this.shouldShowStickyHeaderFooter();
-		const isHelpPage = doesCurrentRouteIncludesString('help', location);
+		const isHelpPage = doesCurrentRouteIncludeString('help', location);
 		return (
 			<GoogleTranslate location={location} paramLang={paramLang}>
 				<Notifications />

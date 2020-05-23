@@ -277,7 +277,7 @@ export const removePageQuery = (pathname, asPath, currentQuery, queryParam) => {
  * @param location
  * @return {boolean|*}
  */
-export const doesCurrentRouteIncludesString = (stringToCheck, location) => {
+export const doesCurrentRouteIncludeString = (stringToCheck, location) => {
 	if (!location) {
 		return false;
 	}
@@ -291,7 +291,7 @@ export const doesCurrentRouteIncludesString = (stringToCheck, location) => {
  * @param location
  * @return {boolean|*}
  */
-export const doesURIIncludesString = (stringToCheck, location) => {
+export const doesURIIncludeString = (stringToCheck, location) => {
 	if (!location) {
 		return false;
 	}

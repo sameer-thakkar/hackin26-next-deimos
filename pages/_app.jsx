@@ -39,9 +39,9 @@ import 'Utils/nodeFillers';
 import {
 	getLocationObjectFromRouter,
 	getApiString,
-	doesCurrentRouteIncludesString,
+	doesCurrentRouteIncludeString,
 	getCurrencyFromUrl,
-	doesURIIncludesString,
+	doesURIIncludeString,
 	getLanguageFromUrl,
 	removePageQuery,
 	getSourceFromUrl,
@@ -211,7 +211,7 @@ class AppElements extends App {
 
 	shouldShowBreadcrumbs = () =>
 		!PlatformUtils.isDesktop() &&
-		doesCurrentRouteIncludesString('tour', this.props.location);
+		doesCurrentRouteIncludeString('tour', this.props.location);
 
 	shouldShowStickyHeaderFooter = location =>
 		getSourceFromUrl(location) !== 'ios_app' &&
@@ -233,8 +233,8 @@ class AppElements extends App {
 		const { query } = location;
 		const { lang } = query;
 		const paramLang = lang;
-		const isHelpPage = doesCurrentRouteIncludesString('help', location);
-		const isCreditsPage = doesCurrentRouteIncludesString(
+		const isHelpPage = doesCurrentRouteIncludeString('help', location);
+		const isCreditsPage = doesCurrentRouteIncludeString(
 			'/buy-gift-credits',
 			location,
 		);
@@ -244,8 +244,8 @@ class AppElements extends App {
 		const headerClassDesktop = classNames({
 			'header-spacing': !(
 				isBookingFlowPage({ currentPage, location }) ||
-				doesCurrentRouteIncludesString('help', location) ||
-				doesCurrentRouteIncludesString('buy-gift-credits', location)
+				doesCurrentRouteIncludeString('help', location) ||
+				doesCurrentRouteIncludeString('buy-gift-credits', location)
 			),
 		});
 		const headerClassMobile = classNames({
@@ -253,7 +253,7 @@ class AppElements extends App {
 				!showStickyHeaderFooter || isHelpPage || isCreditsPage,
 		});
 
-		const londonDriveinCategoryPage = doesURIIncludesString(
+		const londonDriveinCategoryPage = doesURIIncludeString(
 			'category/2453',
 			location,
 		);

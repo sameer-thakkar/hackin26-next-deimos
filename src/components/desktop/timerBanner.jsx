@@ -14,7 +14,7 @@ import {
 } from 'Constants/constants';
 import DangerousHTML from '../core/common/dangerousHTML';
 import EnvUtils from 'Utils/envUtils';
-import { doesCurrentRouteIncludesString } from 'Utils/urlUtils';
+import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 import FeedPageSvg from 'Static/svg/feed-page.svg';
 
 const BannerWrapper = styled.div`
@@ -351,8 +351,8 @@ class TimerBanner extends React.Component {
 	shouldHideBanner = () => {
 		const { location } = this.props;
 		return (
-			doesCurrentRouteIncludesString('svg-variant', location) ||
-			doesCurrentRouteIncludesString('seatmap-variant', location)
+			doesCurrentRouteIncludeString('svg-variant', location) ||
+			doesCurrentRouteIncludeString('seatmap-variant', location)
 		);
 	};
 
