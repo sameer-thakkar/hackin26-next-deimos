@@ -18,7 +18,7 @@ import Header from '../common/header';
 import { notFound, redirect } from 'Server/errors';
 import Notifications from 'Components/core/common/notify';
 import {
-	doesLocationIncludeString,
+	doesCurrentRouteIncludeString,
 	getApiString,
 	getCurrencyFromUrl,
 	getLanguageFromUrl,
@@ -163,7 +163,7 @@ class AppElements extends React.Component {
 			isLoginModalOpen,
 			closeLoginModal: onLoginModalClose,
 		} = this.props;
-		const isHelpPage = doesLocationIncludeString('help', location);
+		const isHelpPage = doesCurrentRouteIncludeString('help', location);
 		const headerClass =
 			isBookingFlowPage({ currentPage, location }) || isHelpPage
 				? ''
