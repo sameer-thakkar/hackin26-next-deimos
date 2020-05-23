@@ -26,7 +26,7 @@ import Gen from './gen';
 import PlatformUtils from './platformUtils';
 import { isWhitelabel, showCashbackInfoSection } from './hostUtils';
 import {
-	doesLocationIncludeString,
+	doesCurrentRouteIncludeString,
 	getApiBaseUrl,
 	getCouponCodeFromUrl,
 	getStringifiedQueryFromObject,
@@ -116,7 +116,7 @@ export const hideMobileStickyFooter = ({ currentPage, location, host }) =>
 	currentPage === PAGE_TYPES.PRODUCT ||
 	(isBookingFlowPage({ currentPage, location }) &&
 		hideFooterOnMobileBookingFlow({ location, host })) ||
-	doesLocationIncludeString('buy-gift-credits', location);
+	doesCurrentRouteIncludeString('buy-gift-credits', location);
 
 export const isConfirmationPage = ({ location }) =>
 	location.pathname.includes('confirmation');
