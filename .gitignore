@@ -17,5 +17,8 @@ node_modules
 # Build files
 .next
 
-# Error files
+# Vercel deployment files
+.vercel
+
+# Yarn error logs
 yarn-error.log
