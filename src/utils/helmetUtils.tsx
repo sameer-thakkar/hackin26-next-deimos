@@ -54,13 +54,14 @@ const HelmetUtilities = props => {
 					}
 				/>
 			}
-			{scripts ? scripts : null}}{metaTagString ? metaTagString : null}
+			{scripts ? scripts : null}
+			{metaTagString ? metaTagString : null}
 		</Head>
 	);
 };
 
-const mapStateToProps = (state) => ({
-	host : StateUtils.getHost(state)
+const mapStateToProps = state => ({
+	host: StateUtils.getHost(state),
 });
 
 export default connect(mapStateToProps, null)(HelmetUtilities);

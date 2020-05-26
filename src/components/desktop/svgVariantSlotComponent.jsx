@@ -112,7 +112,7 @@ export default class SvgVariantSlotComponent extends React.Component {
 						) : (
 							<div className='button-wrapper'>
 								<Button styleClassName='variant-select-button'>
-									{strings.CMN_SELECT} >
+									{strings.CMN_SELECT}
 								</Button>
 							</div>
 						)}

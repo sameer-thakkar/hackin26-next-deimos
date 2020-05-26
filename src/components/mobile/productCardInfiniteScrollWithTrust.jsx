@@ -53,7 +53,7 @@ class ProductCardInfiniteScrollWithTrustElements extends ProductCardInfiniteScro
 			this.props.nextPageUrl && !this.state.visible ? (
 				<OnVisible onChange={this.onVisibilityChange}>
 					<div className='loading-indicator'>
-						<LSpan>{strings.CMN_LOADING}</LSpan>LSpan>
+						<LSpan>{strings.CMN_LOADING}</LSpan>
 					</div>
 				</OnVisible>
 			) : null;
