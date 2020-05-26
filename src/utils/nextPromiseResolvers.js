@@ -1,5 +1,5 @@
 /**
- * This files contains promise based resolved for get initialProps.
+ * This files contains promise based resolver for get initialProps.
  * To reduce TTFB - Time to first byte
  * The promises are initiated by getInitialProps and awaited all at once.
  */
