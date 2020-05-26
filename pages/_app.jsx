@@ -7,29 +7,16 @@ import classNames from 'classnames';
 import withRedux from 'next-redux-wrapper';
 import { Provider } from 'react-redux';
 import { fromJS } from 'immutable';
-
 /* Redux Store/Thunks */
 import { setServerPageStatus } from 'Actions/serverStatus';
-import { fetchCities } from 'Thunks/city';
-import { fetchCurrencies } from 'Thunks/currency';
-import { fetchLanguages } from 'Thunks/language';
-import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
-import { setUserAgent } from 'Actions/device';
-import { changeCity } from 'Actions/city';
-import { changeCurrency } from 'Actions/currency';
-import { changeLanguage } from 'Actions/language';
-import { changeUserProfileType } from 'Actions/user';
-import { getDomainConfig } from 'Thunks/domain';
 import configureStore from '../src/store/configureStore';
-import { ProfileType } from 'Models/user';
-
 /* Utilities */
 import StateUtils from 'Utils/stateUtils';
 import initCookies from 'Utils/initialiseCookies';
 import {
-	isBookingFlowPage,
 	hasValidCurrencyCode,
 	hasValidLanguageCode,
+	isBookingFlowPage,
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import Gen from 'Utils/gen';
@@ -37,20 +24,17 @@ import AnalyticsUtils from 'Utils/analyticsUtils';
 import EnvUtils from 'Utils/envUtils';
 import 'Utils/nodeFillers';
 import {
-	getLocationObjectFromRouter,
-	getApiString,
 	doesCurrentRouteIncludeString,
-	getCurrencyFromUrl,
 	doesURIIncludeString,
+	getCurrencyFromUrl,
 	getLanguageFromUrl,
-	removePageQuery,
+	getLocationObjectFromRouter,
 	getSourceFromUrl,
+	removePageQuery,
 } from 'Utils/urlUtils';
 import { redirectTo } from 'Utils/redirectUtils';
-
 /* Server Functions */
 import { ErrorCode } from 'Server/errors';
-
 /* Components/Containers */
 import { GoogleTranslate } from 'Components/common/googleTranslate';
 import Footer from 'Containers/common/footer';
@@ -71,13 +55,24 @@ import PageLoader from 'Components/core/common/pageLoader';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 import BuyHeadoutCreditsPopup from 'Containers/common/buyHeadoutCreditsPopup';
 import Error from './_error';
-
 /* Constants */
 import {
-	CUSTOM_DIMENSIONS_KEYS,
-	COOKIE,
 	ACTIVE_LANGUAGE_CODES,
+	COOKIE,
+	CUSTOM_DIMENSIONS_KEYS,
 } from 'Constants/constants';
+import {
+	fetchCategoriesByCurrentCity,
+	fetchCitiesForStore,
+	fetchConfigForDomain,
+	fetchCurrenciesForStore,
+	fetchLanguagesForStore,
+	updateCurrency,
+	updateCurrentCity,
+	updateUserAgent,
+	updateAndHandleLanguage,
+	updateUserProfile,
+} from 'Utils/nextPromiseResolvers';
 
 /* Styles */
 // import DesktopStyles from 'Static/less/desktop/desktopStyles.less';
@@ -261,6 +256,7 @@ class AppElements extends App {
 
 		return (
 			<Provider store={store}>
+				{/* Important note :- If language is english, don't load it*/}
 				<GoogleTranslate
 					location={location}
 					paramLang={paramLang}
@@ -341,98 +337,68 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const cookieLang = cookies[COOKIE.CONTENT_LANG];
 	const paramLang = query.lang;
 	const queryLang = getLanguageFromUrl(location);
+
+	// List of promises which needs to be resolved before being served
+	const storeDispatchers = [];
+
 	if (paramLang && !ACTIVE_LANGUAGE_CODES.includes(paramLang)) {
 		redirectTo(res, `/en${location.asPath}`);
 	}
-	if (paramLang) {
-		await store.dispatch(
-			changeLanguage({
-				code: paramLang,
-				context: ctx,
-			}),
-		);
-	}
-	if (paramLang !== cookieLang) {
-		if (paramLang && !queryLang) {
-			await store.dispatch(
-				changeLanguage({
-					code: paramLang,
-					context: ctx,
-				}),
-			);
-		}
-		if (cookieLang !== 'en' && !paramLang) {
-			await store.dispatch(
-				changeLanguage({
-					code: cookieLang,
-					context: ctx,
-				}),
-			);
-			redirectTo(res, `/${cookieLang}${location.asPath}`);
-		}
-	}
+
+	storeDispatchers.push(
+		updateAndHandleLanguage(
+			paramLang,
+			store,
+			ctx,
+			cookieLang,
+			queryLang,
+			res,
+			location,
+		),
+	);
+
+	// Identified with request coming to client doesn't contain node http request.
 	const isServer = !!req;
+
 	if (isServer) {
 		const host = req.headers.host;
 		initCookies(req, res, ctx);
-		await store.dispatch(
-			changeCurrency({
-				currencyCode: cookies[COOKIE.CURRENT_CURRENCY] || 'USD',
-				context: ctx,
-			}),
-		);
-		if (cookies[COOKIE.CURRENT_CITY_CODE]) {
-			store.dispatch(
-				changeCity({
-					cityCode: cookies[COOKIE.CURRENT_CITY_CODE] || 'ROME',
-					context: ctx,
-				}),
-			);
-		}
 
-		await store.dispatch(
-			changeUserProfileType({
-				userProfileType:
-					cookies[COOKIE.USER_PROFILE_TYPE] || ProfileType.ANONYMOUS,
-			}),
-		);
-		await store.dispatch(
-			setUserAgent({
-				userAgent,
-				host,
-			}),
-		);
-		const domainConfig = getDomainConfig(host);
-		await store.dispatch(domainConfig);
-	}
-	const cityCode =
-		getApiString(query.city || '') ||
-		StateUtils.getCurrentCityCode(store.getState()) ||
-		'';
-	if (cityCode) {
-		await store.dispatch(
-			fetchCategoriesByCityCodeWithDepth({
-				cityCode,
-				depth: 3,
-				lang: query.lang,
-			}),
+		storeDispatchers.push(
+			updateCurrency(store, cookies, ctx),
+			updateCurrentCity(cookies, store, ctx),
+			updateUserProfile(store, cookies),
+			updateUserAgent(store, userAgent, host),
+			fetchConfigForDomain(host, store),
 		);
 	}
-	await Promise.all([
-		store.dispatch(fetchCities()),
-		store.dispatch(fetchCurrencies()),
-		store.dispatch(fetchLanguages()),
-	]);
-	const pageProps = Component.getInitialProps
-		? await Component.getInitialProps(ctx)
+
+	storeDispatchers.push(
+		fetchCategoriesByCurrentCity(query, store),
+		fetchCitiesForStore(store),
+		fetchCurrenciesForStore(store),
+		fetchLanguagesForStore(store),
+	);
+
+	// Wait for all the store dispatchers to resolve.
+	const getInitialPropsResolver = Component.getInitialProps
+		? Component.getInitialProps(ctx)
 		: {};
+
+	const resolvedPromiseData = await Promise.all([
+		getInitialPropsResolver,
+		...storeDispatchers,
+	]);
+
+	const pageProps = resolvedPromiseData[0];
 	const pageStatusCode = res ? res.statusCode : null;
 	const url = req ? req.url : window.location.href;
-	await store.dispatch(setServerPageStatus(url, pageStatusCode));
+	store.dispatch(setServerPageStatus(url, pageStatusCode));
 
 	const APIServerStatus = StateUtils.getAPIServerError(store.getState());
 	const APIServerStatusCode = APIServerStatus.statusCode;
 	const serverStatusCode = ErrorCode(pageStatusCode, APIServerStatusCode);
+
 	return {
 		pageProps,
 		cookies,

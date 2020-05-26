@@ -7,15 +7,12 @@ import { CUSTOM_HEADER } from 'Constants/constants';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const getDomainConfig = domain => (dispatch, getState) => {
-	// Treating domain as secure to manage consistency with backend host.
-	// const hostDomain = `https://${domain}`;
-	const hostDomain = `https://www.headout.com`;
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
 	})}/api/domain/`;
 
 	const customHeaders = new Headers();
-	customHeaders.append(CUSTOM_HEADER.ORIGIN, hostDomain);
+	customHeaders.append(CUSTOM_HEADER.ORIGIN, domain);
 
 	const requestOptions = {
 		headers: customHeaders,
