@@ -62,7 +62,6 @@ class InviteFooter extends React.PureComponent {
 								</Button>
 							</a>
 						</Link>
-						}
 					</div>
 				</div>
 			</div>
