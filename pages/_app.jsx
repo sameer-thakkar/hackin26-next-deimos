@@ -9,6 +9,16 @@ import { Provider } from 'react-redux';
 import { fromJS } from 'immutable';
 /* Redux Store/Thunks */
 import { setServerPageStatus } from 'Actions/serverStatus';
+import { changeLanguage } from 'Actions/language';
+import { fetchCities } from 'Thunks/city';
+import { fetchCurrencies } from 'Thunks/currency';
+import { fetchLanguages } from 'Thunks/language';
+import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
+import { setUserAgent } from 'Actions/device';
+import { changeCity } from 'Actions/city';
+import { changeCurrency } from 'Actions/currency';
+import { changeUserProfileType } from 'Actions/user';
+import { getDomainConfig } from 'Thunks/domain';
 import configureStore from '../src/store/configureStore';
 /* Utilities */
 import StateUtils from 'Utils/stateUtils';
@@ -31,6 +41,7 @@ import {
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
 	removePageQuery,
+	getApiString,
 } from 'Utils/urlUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 /* Server Functions */
@@ -61,23 +72,128 @@ import {
 	COOKIE,
 	CUSTOM_DIMENSIONS_KEYS,
 } from 'Constants/constants';
-import {
-	fetchCategoriesByCurrentCity,
-	fetchCitiesForStore,
-	fetchConfigForDomain,
-	fetchCurrenciesForStore,
-	fetchLanguagesForStore,
-	updateCurrency,
-	updateCurrentCity,
-	updateUserAgent,
-	updateAndHandleLanguage,
-	updateUserProfile,
-} from 'Utils/nextPromiseResolvers';
+import { ProfileType } from 'Models/user';
 
 /* Styles */
 // import DesktopStyles from 'Static/less/desktop/desktopStyles.less';
 // import MobileStyles from 'Static/less/mobile/mobileStyles.less';
 /*Context*/
+
+/**
+ * Promise based resolver for get initialProps.
+ * To reduce TTFB - Time to first byte
+ * The promises are initiated by getInitialProps and awaited all at once.
+ */
+
+const fetchCategoriesByCurrentCity = async (query, store) => {
+	const cityCode =
+		getApiString(query.city || '') ||
+		StateUtils.getCurrentCityCode(store.getState()) ||
+		'';
+	if (cityCode) {
+		await store.dispatch(
+			fetchCategoriesByCityCodeWithDepth({
+				cityCode,
+				depth: 3,
+				lang: query.lang,
+			}),
+		);
+	}
+};
+
+const fetchConfigForDomain = async (host, store) => {
+	const domainConfig = getDomainConfig(host);
+	await store.dispatch(domainConfig);
+};
+
+const updateUserAgent = async (store, userAgent, host) => {
+	await store.dispatch(
+		setUserAgent({
+			userAgent,
+			host,
+		}),
+	);
+};
+
+const updateUserProfile = async (store, cookies) => {
+	await store.dispatch(
+		changeUserProfileType({
+			userProfileType:
+				cookies[COOKIE.USER_PROFILE_TYPE] || ProfileType.ANONYMOUS,
+		}),
+	);
+};
+
+const updateCurrentCity = async (cookies, store, ctx) => {
+	if (cookies[COOKIE.CURRENT_CITY_CODE]) {
+		await store.dispatch(
+			changeCity({
+				cityCode: cookies[COOKIE.CURRENT_CITY_CODE] || 'ROME',
+				context: ctx,
+			}),
+		);
+	}
+};
+
+const updateCurrency = async (store, cookies, ctx) => {
+	await store.dispatch(
+		changeCurrency({
+			currencyCode: cookies[COOKIE.CURRENT_CURRENCY] || 'USD',
+			context: ctx,
+		}),
+	);
+};
+
+const fetchCitiesForStore = async store => {
+	await store.dispatch(fetchCities());
+};
+
+const fetchCurrenciesForStore = async store => {
+	await store.dispatch(fetchCurrencies());
+};
+
+const fetchLanguagesForStore = async store => {
+	await store.dispatch(fetchLanguages());
+};
+
+const updateAndHandleLanguage = async (
+	paramLang,
+	store,
+	ctx,
+	cookieLang,
+	queryLang,
+	res,
+	location,
+) => {
+	if (paramLang) {
+		await store.dispatch(
+			changeLanguage({
+				code: paramLang,
+				context: ctx,
+			}),
+		);
+	}
+	if (paramLang !== cookieLang) {
+		if (paramLang && !queryLang) {
+			await store.dispatch(
+				changeLanguage({
+					code: paramLang,
+					context: ctx,
+				}),
+			);
+		}
+		if (cookieLang !== 'en' && !paramLang) {
+			await store.dispatch(
+				changeLanguage({
+					code: cookieLang,
+					context: ctx,
+				}),
+			);
+
+			redirectTo(res, `/${cookieLang}${location.asPath}`);
+		}
+	}
+};
 
 class AppElements extends App {
 	state = {
