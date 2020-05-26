@@ -16,11 +16,13 @@
 		"lint:fix": "eslint --fix deimos pages",
 		"analyze": "cross-env ANALYZE=true next build",
 		"analyze:server": "cross-env BUNDLE_ANALYZE=server next build",
-		"analyze:browser": "cross-env BUNDLE_ANALYZE=browser next build"
+		"analyze:browser": "cross-env BUNDLE_ANALYZE=browser next build",
+		"commitzen": "git-cz"
 	},
 	"husky": {
 		"hooks": {
-			"pre-commit": "lint-staged"
+			"pre-commit": "lint-staged",
+			"prepare-commit-msg": "exec < /dev/tty && git cz --hook || true"
 		}
 	},
 	"dependencies": {
@@ -104,7 +106,9 @@
 		"babel-eslint": "^10.1.0",
 		"babel-plugin-inline-react-svg": "^1.1.0",
 		"babel-plugin-module-resolver": "^3.2.0",
+		"commitizen": "^4.0.4",
 		"cross-env": "^7.0.2",
+		"cz-conventional-changelog": "^3.1.0",
 		"eslint": "4.18.1",
 		"eslint-config-airbnb": "16.1.0",
 		"eslint-config-prettier": "^6.0.0",
@@ -124,5 +128,10 @@
 		"tslint": "^5.11.0",
 		"tslint-eslint-rules": "^5.3.1",
 		"typescript": "^3.9.3"
+	},
+	"config": {
+		"commitizen": {
+			"path": "./node_modules/cz-conventional-changelog"
+		}
 	}
 }
