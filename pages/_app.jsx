@@ -102,7 +102,7 @@ const fetchCategoriesByCurrentCity = async (query, store) => {
 };
 
 const fetchConfigForDomain = async (host, store) => {
-	const domainConfig = getDomainConfig(host);
+	const domainConfig = getDomainConfig(`https://${host}`);
 	await store.dispatch(domainConfig);
 };
 

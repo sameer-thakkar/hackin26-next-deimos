@@ -5,6 +5,7 @@ import { notify } from 'Components/core/common/notify';
 import { setDomainConfig } from 'Actions/domainConfig';
 import { CUSTOM_HEADER } from 'Constants/constants';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import { isDev } from '../../config/util';
 
 export const getDomainConfig = domain => (dispatch, getState) => {
 	const url = `${getApiCDNBaseUrl({
@@ -12,7 +13,10 @@ export const getDomainConfig = domain => (dispatch, getState) => {
 	})}/api/domain/`;
 
 	const customHeaders = new Headers();
-	customHeaders.append(CUSTOM_HEADER.ORIGIN, domain);
+	customHeaders.append(
+		CUSTOM_HEADER.ORIGIN,
+		isDev() ? `https://www.localhost.com` : domain,
+	);
 
 	const requestOptions = {
 		headers: customHeaders,
