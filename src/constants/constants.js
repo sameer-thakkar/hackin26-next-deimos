@@ -1258,3 +1258,36 @@ export const BUY_CREDITS_CATEGORIES_IDS = [
 	'1642',
 	'1819',
 ];
+
+export const DISCOUNTED_FUTURES_GIFS = {
+	GO_ANYTIME: 'https://cdn-s3.headout.com/assets/gif/rocket.gif',
+	SAVE_MONEY: 'https://cdn-s3.headout.com/assets/gif/money_mouth_face.gif',
+	BUCKET_LIST: 'https://cdn-s3.headout.com/assets/gif/tick-icon.gif',
+};
+
+export const DISCOUNTED_FUTURES_COLORS = {
+	GO_ANYTIME: '#FFF8EF',
+	SAVE_MONEY: '#F2FDEB',
+	BUCKET_LIST: '#F8F6FF',
+};
+
+export const DISCOUNTED_FUTURES_WORKING_STEPS = {
+	PICK: 1,
+	VOUCHER: 2,
+	REDEEM: 3,
+};
+
+export const DISCOUNTED_FUTURE_IMAGES_SECTION = {
+	MOUNTAIN:
+		'https://cdn-s3.headout.com/assets/images/discounted-futures/mountain.png',
+	BEACH:
+		'https://cdn-s3.headout.com/assets/images/discounted-futures/beach.png',
+	SMILE:
+		'https://cdn-s3.headout.com/assets/images/discounted-futures/smile.png',
+	GIRLS:
+		'https://cdn-s3.headout.com/assets/images/discounted-futures/girls.png',
+	EXPERIENCE:
+		'https://cdn-s3.headout.com/assets/images/discounted-futures/experience.png',
+	ADVENTURE:
+		'https://cdn-s3.headout.com/assets/images/discounted-futures/adventure.png',
+};

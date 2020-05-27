@@ -18,7 +18,7 @@ import DateUtils from 'Utils/dateUtils';
 import Conditional from 'Components/core/common/conditional';
 import { CashbackBlock } from 'Components/common/cashbackBlock';
 import ProductPageSvg from 'Static/svg/product-page.svg';
-import EnvUtils from 'Utils/envUtils';
+import TourBasicPriceWrapper from 'Components/desktop/tourBasicPriceWrapper';
 
 const NUMBER_OF_TICKET_DOTS = 19;
 
@@ -48,47 +48,6 @@ class BookButtonCardClass extends React.PureComponent {
 		this.setState({ isGetTicketsClicked: true });
 	};
 
-	getBasicPriceWrapper() {
-		const { product } = this.props;
-		const { currency, listingPrice } = product;
-		const {
-			finalPrice,
-			originalPrice,
-			bestDiscount,
-			otherPricesExist,
-		} = listingPrice;
-		return (
-			<div className='basic-price-wrapper'>
-				{otherPricesExist && (
-					<div className='from-text'>
-						<LSpan>{strings.BBC_FROM}</LSpan>
-					</div>
-				)}
-				<div className='listing-price'>
-					<div className='final-price-text'>
-						{Gen.formatPrice(finalPrice, currency)}
-					</div>
-					{originalPrice > finalPrice && (
-						<div className='original-price-text'>
-							{Gen.formatPrice(originalPrice, currency)}
-						</div>
-					)}
-				</div>
-				{bestDiscount >= 3 && (
-					<div className='listing-cta'>
-						<LSpan className='discount-percentage'>
-							{this.currencyTease}
-							{strings.formatString(
-								strings.BBC_BEST_DISCOUNT,
-								bestDiscount,
-							)}
-						</LSpan>
-					</div>
-				)}
-			</div>
-		);
-	}
-
 	getDateSelector = () => {
 		const { selectedDate } = this.props.booking;
 		const text = selectedDate
@@ -100,7 +59,6 @@ class BookButtonCardClass extends React.PureComponent {
 				onClick={this.onClickDateSelector}
 			>
 				<LSpan className='date-selection-button'>{text}</LSpan>
-				<div className='dropdown-div'>{this.dropdownArrowSolid}</div>
 			</div>
 		);
 	};
@@ -138,10 +96,6 @@ class BookButtonCardClass extends React.PureComponent {
 		/>
 	);
 
-	currencyTease = (
-		<EmbedSvg path={ProductPageSvg} symbolID='currency-tease' />
-	);
-
 	dropdownArrowSolid = (
 		<EmbedSvg
 			className='dropdown-svg'
@@ -158,49 +112,33 @@ class BookButtonCardClass extends React.PureComponent {
 		return (
 			<div>
 				<div className='product-main-book-now-card'>
+					<LSpan className='heading-text'>
+						{strings.DISCOUNTED_FUTURE.CHECK_AVAILABILITY}
+					</LSpan>
+					<LSpan className='sub-heading-text'>
+						{strings.DISCOUNTED_FUTURE.SELECT_DATE_TIME}
+					</LSpan>
 					<div className='content-wrapper'>
+						<CashbackBlock
+							product={product}
+							cookies={cookies}
+							host={host}
+							user={user}
+						/>
 						<div className='booker-bottom-wrapper'>
-							<CashbackBlock
-								product={product}
-								cookies={cookies}
-								host={host}
-								user={user}
-							/>
-							{isInventoryAvailable
-								? this.getBasicPriceWrapper()
-								: null}
+							{isInventoryAvailable ? (
+								<TourBasicPriceWrapper product={product} />
+							) : null}
 							<Conditional if={isInventoryAvailable}>
 								{this.getDateSelector()}
 							</Conditional>
 							{isCalendarOpen
 								? this.getBookingCalendarHTML()
 								: null}
-							<ContentBookButton
-								openDateCalendar={this.onClickGetTickets}
-							/>
+							{/*<ContentBookButton*/}
+							{/*	openDateCalendar={this.onClickGetTickets}*/}
+							{/*/>*/}
 						</div>
-						{isInventoryAvailable &&
-						!DISNEY_SHOWS_PRODUCT_IDS.includes(id) ? (
-							<div>
-								<div className='cuts-and-line'>
-									<div className='cut-left' />
-									<div className='ticket-dotted-line'>
-										{[...Array(NUMBER_OF_TICKET_DOTS)].map(
-											(_, i) => (
-												<div
-													className='ticket-dot'
-													key={i}
-												>
-													.
-												</div>
-											),
-										)}
-									</div>
-									<div className='cut-right' />
-								</div>
-								<BestPriceGuaranteed />
-							</div>
-						) : null}
 					</div>
 				</div>
 			</div>

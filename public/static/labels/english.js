@@ -1252,4 +1252,77 @@ export const EN = {
 		BASE_CURRENCY: 'That’s worth',
 		VALIDITY: 'Your Credits are valid forever',
 	},
+	DISCOUNTED_FUTURE: {
+		INFO_HEADING: 'Buy Now, Travel Whenever and Save Always',
+		INFO_SUBHEADING:
+			'Buy discounted vouchers and visit anytime in the next 3 years. Save money & support travel industry!',
+		KNOW_MORE: 'KNOW MORE',
+		CTA_TEXT: 'Book Now, Headout Later',
+		CHECK_AVAILABILITY: 'Check Availability',
+		SELECT_DATE_TIME: 'Select a specific date for your booking',
+		PITCH: {
+			GO_ANYTIME: {
+				HEADING: 'You can go when you like',
+				SUB_TEXT:
+					"We know it is hard to be definite about your plans right now and that's why you can use these vouchers anytime until Dec 31st, 2021",
+			},
+			SAVE_MONEY: {
+				HEADING: 'Save money because you deserve it',
+				SUB_TEXT:
+					'The steep discounts that you see here are designed to help you save money and give you every reason to want to travel soon',
+			},
+			BUCKET_LIST: {
+				HEADING: 'Tick off your bucket list',
+				SUB_TEXT:
+					"All of us have always wanted to travel the world and the next couple of years is the best time to make this happen - let's do this!",
+			},
+		},
+		FAQ: 'FAQ’s',
+		HOW_IT_WORKS: {
+			HEADING: 'How it works?',
+			INFORMATION: {
+				PICK: {
+					HEADING: "Pick the experience you've always wanted",
+					SUB_TEXT:
+						"We know it is hard to be definite about your plans right now and that's why you can use these vouchers anytime until Dec 31st, 2021",
+				},
+				VOUCHER: {
+					HEADING: 'Buy your voucher',
+					SUB_TEXT:
+						"All experiences under 'Buy Now, Headout Later' can be bought as a flexible voucher at a steep discount and can be redeemed anytime before Dec 31st, 2021",
+				},
+				REDEEM: {
+					HEADING: 'Redeem and reserve whenever you are ready',
+					SUB_TEXT:
+						'You are in complete control and can reserve your slot on Headout when your plans are firm.',
+				},
+			},
+		},
+		IMAGES_SECTION: {
+			HEADING: "The world is waiting - let's head back out soon",
+		},
+		HAVE_QUESTION: 'Have another question?',
+		CHAT_US: 'Chat with us',
+		FAQ_QUESTIONS: {
+			WORKING: {
+				QUESTION: 'How does this work?',
+				ANSWER:
+					'Similar to a treasury bond, guests can purchase a $100 “hotel bond” directly from the hotels listed on the Buy Now Stay Later website. After a 60 day maturation period, that $100 bond will be worth $150. Basically, spend $100 and receive a gift certificate for $150. It’s as easy as that. And use it when you want! (after the 60 days of course).',
+			},
+			DATE_TIME: {
+				QUESTION: 'When can I choose date & time?',
+				ANSWER:
+					'When you buy credits, you will receive an email with instructions on how to redeem it. The credits will be added to your account immediately and can be used to buy any experience anywhere at anytime. No conditions applied.',
+			},
+			CACNEL: {
+				QUESTION: 'When can I cancel?',
+				ANSWER:
+					'If you select the gift option, you can add the name and the email of the person you want to gift it to. They will receive an email from Headout with the gift details and instructions on how to use them. You will receive an email confirming the purchase and the delivery of the gift.',
+			},
+			CHARGES: {
+				QUESTION: 'What are the cancellation charges?',
+				ANSWER: 'They don’t! Redeem and use them at any time.',
+			},
+		},
+	},
 };

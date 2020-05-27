@@ -3899,9 +3899,7 @@ p {
     margin-left: auto;
 }
 .product-main-book-now-card .cashback-info-section {
-    padding: 1em 0 1.5em 0;
-    border-bottom: 1px solid #ebebeb;
-    margin-bottom: 1.5em;
+    padding: 1em 0 1.5em 1.70em;
 }
 .booking-edit-section {
     display: flex;
@@ -3941,18 +3939,6 @@ p {
     color: white;
 }
 .product-main-book-now-card {
-    -webkit-transition: all 0.2s ease-in-out 0s;
-    -moz-transition: all 0.2s ease-in-out 0s;
-    -o-transition: all 0.2s ease-in-out 0s;
-    -ms-transition: all 0.2s ease-in-out 0s;
-    transition: all 0.2s ease-in-out 0s;
-    -webkit-box-shadow: 0px 1px 8px rgba(0, 0, 0, 0.18);
-    -moz-box-shadow: 0px 1px 8px rgba(0, 0, 0, 0.18);
-    box-shadow: 0px 1px 8px rgba(0, 0, 0, 0.18);
-    -webkit-border-radius: 3px;
-    -moz-border-radius: 3px;
-    -khtml-border-radius: 3px;
-    border-radius: 3px;
     background-color: white;
     position: relative;
     /* Adding extra styles to facebook login button*/
@@ -3962,7 +3948,6 @@ p {
 }
 .product-main-book-now-card .booker-bottom-wrapper {
     padding: 2em;
-    padding-bottom: 1em;
 }
 .product-main-book-now-card .booker-bottom-wrapper .basic-price-wrapper .from-text {
     color: #9a9a9a;
@@ -4033,13 +4018,13 @@ p {
 .product-main-book-now-card .booker-bottom-wrapper .date-selection-wrapper {
     height: 5em;
     position: relative;
-    border: 0.5px solid #e0e0e0;
-    margin: 2.2em 0;
+    border: 2px solid #000;
+    margin-top: 2.2em;
     display: flex;
     width: 100%;
     align-items: center;
     cursor: pointer;
-    justify-content: space-between;
+    justify-content: center;
     padding-right: 1px;
     -webkit-transition: all 0.2s ease-in-out 0s;
     -moz-transition: all 0.2s ease-in-out 0s;
@@ -4514,13 +4499,7 @@ p {
     fill: #9a9a9a;
 }
 .headout-pitch-wrapper {
-    -webkit-box-shadow: 0px 1px 8px rgba(0, 0, 0, 0.18);
-    -moz-box-shadow: 0px 1px 8px rgba(0, 0, 0, 0.18);
-    box-shadow: 0px 1px 8px rgba(0, 0, 0, 0.18);
-    -webkit-border-radius: 3px;
-    -moz-border-radius: 3px;
-    -khtml-border-radius: 3px;
-    border-radius: 3px;
+    border: 1px solid #e2e2e2;
     margin-top: 2em;
 }
 .headout-pitch-wrapper .pitch-header {
@@ -4537,7 +4516,7 @@ p {
 .headout-pitch-wrapper .pitch-header .pitch-title {
     font-size: 1.8em;
     color: #ffffff;
-    padding: 0.65em 0.75em 0.85em 0.75em;
+    padding: 0.65em 0.75em 0.85em 1.15em;
     font-weight: 500;
     font-family: 'Graphik', 'Arial', 'San Fransisco', sans-serif;
     letter-spacing: -0.1px;

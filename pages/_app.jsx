@@ -70,6 +70,7 @@ import Conditional from 'Components/core/common/conditional';
 import PageLoader from 'Components/core/common/pageLoader';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 import BuyHeadoutCreditsPopup from 'Containers/common/buyHeadoutCreditsPopup';
+import DiscountedFuturesModal from 'Containers/common/discountedFuturesModal';
 import Error from './_error';
 
 /* Constants */
@@ -80,8 +81,9 @@ import {
 } from 'Constants/constants';
 
 /* Styles */
-// import DesktopStyles from 'Static/less/desktop/desktopStyles.less';
+import DesktopStyles from 'Static/less/desktop/desktopStyles.less';
 // import MobileStyles from 'Static/less/mobile/mobileStyles.less';
+
 /*Context*/
 
 class AppElements extends App {
@@ -252,13 +254,6 @@ class AppElements extends App {
 			'no-padding':
 				!showStickyHeaderFooter || isHelpPage || isCreditsPage,
 		});
-
-		const londonDriveinCategoryPage = doesURIIncludeString(
-			'category/2453',
-			location,
-		);
-		const disableHeadoutsCreditsPopup = londonDriveinCategoryPage;
-
 		return (
 			<Provider store={store}>
 				<GoogleTranslate
@@ -323,8 +318,13 @@ class AppElements extends App {
 						currentPage={currentPage}
 					/>
 					<LoginModal location={location} />
-					<Conditional if={!disableHeadoutsCreditsPopup}>
+					<Conditional
+						if={!doesURIIncludeString('category/2453', location)}
+					>
 						<BuyHeadoutCreditsPopup />
+					</Conditional>
+					<Conditional if={true}>
+						<DiscountedFuturesModal />
 					</Conditional>
 				</GoogleTranslate>
 			</Provider>

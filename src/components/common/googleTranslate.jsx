@@ -9,7 +9,7 @@ class GoogleTranslateElements extends React.Component {
 		children: PropTypes.node,
 		paramLang: PropTypes.string,
 		location: PropTypes.object.isRequired,
-		onLanguageChange: PropTypes.func.isRequired,
+		onLanguageChange: PropTypes.func,
 		cookies: PropTypes.object,
 	};
 

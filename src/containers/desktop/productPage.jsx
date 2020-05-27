@@ -36,6 +36,7 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import Alert from 'Components/desktop/alert';
 import Conditional from 'Components/core/common/conditional';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
+import FuturesBookingCard from 'Components/common/futuresBookingCard';
 
 class ProductPageElements extends ProductPageBase {
 	productPageSvg = require('Static/svg/product.svg');
@@ -376,43 +377,40 @@ class ProductPageElements extends ProductPageBase {
 							) : null}
 							<MissingAnyInfo product={product} />
 						</div>
-						<div style={{ width: '33em', marginLeft: '1px' }}>
-							<Sticky>
-								<div className='product-wrapper-right'>
-									<BookButtonCard
-										cookies={cookies}
-										product={product}
-										host={host}
+						<div style={{ width: '36em', marginLeft: '1px' }}>
+							<div className='product-wrapper-right'>
+								<FuturesBookingCard product={product} />
+								<BookButtonCard
+									cookies={cookies}
+									product={product}
+									host={host}
+								/>
+								{isInventoryAvailable ? (
+									''
+								) : (
+									<SideBarAlert
+										tourId={id}
+										imageSvgSymbol='emailBox'
+										alertHeader={
+											INVENTORY_ALERT.ALERT_HEADER
+										}
+										alertContent={
+											INVENTORY_ALERT.ALERT_CONTENT
+										}
+										buttonText={INVENTORY_ALERT.BUTTON_TEXT}
+										buttonColor={
+											INVENTORY_ALERT.BUTTON_COLOR
+										}
+										sendAlertData={sendAlertData}
+										alertType={
+											ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT
+										}
+										currentCityCode={code}
 									/>
-									{isInventoryAvailable ? (
-										''
-									) : (
-										<SideBarAlert
-											tourId={id}
-											imageSvgSymbol='emailBox'
-											alertHeader={
-												INVENTORY_ALERT.ALERT_HEADER
-											}
-											alertContent={
-												INVENTORY_ALERT.ALERT_CONTENT
-											}
-											buttonText={
-												INVENTORY_ALERT.BUTTON_TEXT
-											}
-											buttonColor={
-												INVENTORY_ALERT.BUTTON_COLOR
-											}
-											sendAlertData={sendAlertData}
-											alertType={
-												ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT
-											}
-											currentCityCode={code}
-										/>
-									)}
-									{/*<SupportCard currentCity={this.props.currentCity} />*/}
-									<HeadoutPitch host={host} />
-								</div>
-							</Sticky>
+								)}
+								{/*<SupportCard currentCity={this.props.currentCity} />*/}
+								<HeadoutPitch host={host} />
+							</div>
 						</div>
 					</div>
 					{similarProductIds.size ? (

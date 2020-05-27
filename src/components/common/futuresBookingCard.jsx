@@ -1,0 +1,77 @@
+/* Node Dependencies */
+import React from 'react';
+import PropTypes from 'prop-types';
+
+/* Components/Containers */
+import LP from 'Components/core/common/localizedTags/localizedParagraph';
+import TourBasicPriceWrapper from 'Components/desktop/tourBasicPriceWrapper';
+import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import FullWidthButton from 'Components/desktop/bookButton';
+import EmbedSvg from 'Components/core/common/embedSVG';
+import BestPriceGuaranteed from 'Components/desktop/bestPriceGuaranteed';
+import DiscountedFuturesPitch from 'Components/common/discountedFuturesPitch';
+import Conditional from 'Components/core/common/conditional';
+
+/* Constants */
+import { strings } from 'Constants/strings';
+import {
+	DISCOUNTED_FUTURES_COLORS,
+	DISCOUNTED_FUTURES_GIFS,
+} from 'Constants/constants';
+
+/* SVG */
+import ProductPageSvg from 'Static/svg/product-page.svg';
+
+const renderDiscountedFuturesPitch = () =>
+	Object.entries(
+		strings.DISCOUNTED_FUTURE.PITCH,
+	).map(([key, { HEADING, SUB_TEXT }]) => (
+		<DiscountedFuturesPitch
+			pitchColor={DISCOUNTED_FUTURES_COLORS[key]}
+			gifUrl={DISCOUNTED_FUTURES_GIFS[key]}
+			infoHeading={HEADING}
+			infoSubText={SUB_TEXT}
+		/>
+	));
+
+const FuturesBookingCard = ({ product }) => {
+	return (
+		<div className='futures-booking-card-container'>
+			<EmbedSvg
+				className='illustration-icon'
+				path={ProductPageSvg}
+				symbolID='illustration'
+			/>
+			<LP className='info-heading'>
+				{strings.DISCOUNTED_FUTURE.INFO_HEADING}
+			</LP>
+			<LP className='info-sub-heading'>
+				{strings.DISCOUNTED_FUTURE.INFO_SUBHEADING}
+			</LP>
+			<div className='info-more-container'>
+				<LSpan className='info-more'>
+					{strings.DISCOUNTED_FUTURE.KNOW_MORE}
+				</LSpan>
+				<EmbedSvg
+					className='right-icon'
+					path={ProductPageSvg}
+					symbolID='right-arrow'
+				/>
+			</div>
+			<TourBasicPriceWrapper product={product} />
+			<FullWidthButton text={strings.DISCOUNTED_FUTURE.CTA_TEXT} />
+			<BestPriceGuaranteed />
+			<Conditional if={false}>
+				<div className='discount-future-container'>
+					{renderDiscountedFuturesPitch()}
+				</div>
+			</Conditional>
+		</div>
+	);
+};
+
+FuturesBookingCard.propTypes = {
+	listingPrice: PropTypes.object,
+};
+
+export default FuturesBookingCard;
