@@ -35,6 +35,7 @@ import { gtm } from './gtm';
 import { domainConfig } from './domainConfig';
 import { selectedSeatsValidationDetails } from './selectedSeatsValidation';
 import { creditsDiscountedSlabs } from './creditsDiscountedSlabs';
+import { discountedFutures } from './discountedFutures';
 
 const rootReducer = combineReducers({
 	city,
@@ -77,6 +78,7 @@ const rootReducer = combineReducers({
 	gtm,
 	selectedSeatsValidationDetails,
 	creditsDiscountedSlabs,
+	discountedFutures,
 });
 
 export default rootReducer;

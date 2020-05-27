@@ -323,9 +323,7 @@ class AppElements extends App {
 					>
 						<BuyHeadoutCreditsPopup />
 					</Conditional>
-					<Conditional if={true}>
-						<DiscountedFuturesModal />
-					</Conditional>
+					<DiscountedFuturesModal />
 				</GoogleTranslate>
 			</Provider>
 		);
