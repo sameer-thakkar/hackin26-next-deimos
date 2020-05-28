@@ -764,6 +764,7 @@ export const EN = {
 		'Headout is building the future of how we experience our cities.',
 	FT_CONTACT_EMAIL: 'Feel free to get in touch via email',
 	FT_ABOUT_HEADOUT: 'About Headout',
+	FT_BUY_GIFT: 'Gift Cards',
 	FT_CAREERS: 'Careers',
 	FT_BLOG: 'Blog',
 	FT_PRIVACY_POLICY: 'Privacy Policy',
