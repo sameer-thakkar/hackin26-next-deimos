@@ -9,7 +9,7 @@ import ProductPageMobile from 'Containers/mobile/productPage';
 import ProductPageBase, {
 	connectProductPage,
 } from 'Containers/common/productPage';
-import embedScript from 'Components/common/embedScript';
+import embedStructuredData from 'Components/common/embedStructuredData';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
@@ -66,7 +66,7 @@ ProductPageElements.getMetaScript = ({ product, lang, slots }) => {
 		lang,
 		slots,
 	});
-	return embedScript({
+	return embedStructuredData({
 		id: 'productPageSchemaScript',
 		type: 'application/ld+json',
 		scriptAsString: JSON.stringify(schemaMetaData),
