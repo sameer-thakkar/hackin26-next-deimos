@@ -1,40 +1,31 @@
-const EmbedScript = ({
-	id,
-	scriptAsString,
-	scriptSrc,
-	scriptAsync,
-	type,
-	isServer,
-	callback,
-}) => {
-	if (!isServer) {
-		const script = document.createElement('script');
-		script.innerHTML = scriptAsString || '';
-		// Not working with ternary, may be I can't assign ''
-		if (id) {
-			script.id = id;
-		}
-		if (scriptSrc) {
-			script.src = scriptSrc;
-		}
-		if (type) {
-			script.type = type;
-		}
-		script.async = !(scriptAsync === false);
-		document.body.appendChild(script);
-		if (typeof callback !== 'undefined') callback();
-		return script;
-	}
-	const typeText = type ? `type="${type}"` : '';
-	const idText = id ? `id="${id}"` : '';
-	const scriptSrcText = scriptSrc ? `src="${scriptSrc}"` : '';
-	const scriptAsStringText = scriptAsString || '';
+const EmbedScript = ({ id, scriptAsString, scriptSrc, scriptAsync, type }) => {
 	const scriptAsyncText = scriptAsync ? 'async' : '';
 
-	const script = `<script ${idText} ${scriptAsyncText} ${scriptSrcText} ${typeText}>${scriptAsStringText}</script>`;
-	// const parser = new DOMParser();
-	// return parser.parseFromString(script, text/html);
-	return script;
+	const innerHTMLObj = scriptAsString
+		? {
+				dangerouslySetInnerHTML: { __html: scriptAsString },
+		  }
+		: { dangerouslySetInnerHTML: null };
+
+	let props = {
+		id,
+		type,
+		...innerHTMLObj,
+		scriptAsyncText,
+		src: scriptSrc,
+	};
+
+	for (let prop in props) {
+		if (
+			props[prop] === null ||
+			props[prop] === undefined ||
+			props[prop] === ''
+		) {
+			delete props[prop];
+		}
+	}
+
+	return props;
 };
 
 export default EmbedScript;

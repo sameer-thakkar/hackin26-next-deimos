@@ -60,7 +60,7 @@ class ProductPageElements extends ProductPageBase {
 	}
 }
 
-ProductPageElements.getMetaScript = ({ product, lang, slots, isServer }) => {
+ProductPageElements.getMetaScript = ({ product, lang, slots }) => {
 	const schemaMetaData = ProductUtils.getSiteMapMetaData({
 		product,
 		lang,
@@ -70,7 +70,6 @@ ProductPageElements.getMetaScript = ({ product, lang, slots, isServer }) => {
 		id: 'productPageSchemaScript',
 		type: 'application/ld+json',
 		scriptAsString: JSON.stringify(schemaMetaData),
-		isServer,
 	});
 };
 
@@ -192,7 +191,6 @@ ProductPageElements.getInitialProps = async (ctx) => {
 			product,
 			lang: params.lang,
 			slots,
-			isServer: true,
 		});
 	};
 

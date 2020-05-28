@@ -233,9 +233,13 @@ class MyDocument extends Document {
 						KeyUtils.getGTMAuth(),
 						KeyUtils.getGTMPreview(),
 					)}
-					<script id='appSchemaMetaData' type='application/ld+json'>
-						{JSON.stringify(schemaMetaData)}
-					</script>
+					<script
+						id='appSchemaMetaData'
+						type='application/ld+json'
+						dangerouslySetInnerHTML={{
+							__html: JSON.stringify(schemaMetaData),
+						}}
+					/>
 				</Head>
 				<body>
 					<Main />
