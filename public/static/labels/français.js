@@ -1174,4 +1174,122 @@ export const FR = {
 			'Ne vous en faites plus. Headout a trouvé un moyen de vous faire voyager et découvrir le monde depuis votre canapé.',
 		CTA: 'ALLONS-Y !',
 	},
+	PURCHASE_AND_GIFT_CREDITS: {
+		HEADING:
+			'Nos crédits Headout sont le meilleur moyen de partir à nouveau à la découverte du monde en toute tranquillité et en faisant toutes les économies que vous souhaitez.',
+		IS_GIFT_CREDITS: "S'agit-il d'un cadeau ?",
+		SELECT_CURRENCY: 'Sélectionnez votre devise et montant',
+		FAQ: 'Foire aux questions',
+		CHAT_SECTION: {
+			HEADING: 'Chattez avec nous',
+			SUB_TEXT: 'pour toute question.',
+		},
+		CHAT_WITH_US: 'chatter avec nous ici.',
+		TOP_EXPERIENCES: 'Meilleures expériences',
+		SLAB_TABS: {
+			PRICE_GET: 'Recevez {0}',
+			PRICE_PAY: 'pour {0}',
+			BOOSTER_TEXT: 'Offre la plus populaire',
+			DISCOUNT_FIXED: 'Économisez {0} %',
+			DISCOUNT_CUSTOM: 'Économisez jusqu’à 20 %',
+			SELECT_AMOUNT: 'Choisissez votre montant',
+			SELECT_AMOUNT_MODAL: 'Indiquez le montant souhaité',
+		},
+		PITCH: {
+			SAVE_MONEY: {
+				HEADING:
+					'Profitez de 20 % de réduction, parce que vous le valez bien.',
+				SUB_TEXT:
+					"Nous savons que vous êtes impatient de pouvoir sortir. Mais laissez-nous vous donner encore une autre raison. Au cours des 7 prochains jours, vous pouvez acheter nos crédits et profiter de 20 % de réduction. N'attendez plus !",
+			},
+			VALIDITY: {
+				HEADING: 'En toute tranquillité et simplicité',
+				SUB_TEXT:
+					"Une fois achetés, vos crédits peuvent être utilisés quand vous le voulez pour n'importe quelle expérience, partout dans le monde.",
+			},
+			GIFT: {
+				HEADING: 'Gâtez-vous et les autres avec ce cadeau de rêve',
+				SUB_TEXT:
+					"Grâce à vos crédits Headout, vous pouvez vous faire un cadeau, à vous ou à un proche, pour la promesse d’un avenir meilleur et plein d'expériences incroyables. Après tout, nous avons tous besoin de nous raccrocher à quelque chose.",
+			},
+		},
+		REDEEM: {
+			SUNGLASSES_FACE: {
+				HEADING: '1. Recevez vos crédits',
+				SUB_TEXT:
+					'Une fois que vous avez procédé à votre achat, vous recevrez un e-mail pour confirmer le montant de crédits ajouté à votre compte Headout.',
+			},
+			EXPLODING_HEAD: {
+				HEADING: '2. Choisissez votre expérience',
+				SUB_TEXT:
+					'Quand vous êtes prêt à partir en voyage, choisissez l’expérience que vous voulez vivre. Vos crédits sont valables à vie.',
+			},
+			MONEY_MOUTH: {
+				HEADING: '3. Profitez de réductions et partez à l’aventure !',
+				SUB_TEXT:
+					'Au moment de finaliser votre commande, vos crédits seront automatiquement déduits de votre achat et vous pourrez partir à l’aventure.',
+			},
+		},
+		FAQ_QUESTIONS: {
+			WHAT_IS_HEADOUT: {
+				QUESTION: "Headout, qu'est-ce que c'est ?",
+				ANSWER:
+					"Découvrir le monde dans lequel nous vivons est fondamental pour notre bonheur collectif. Headout est une plateforme en ligne qui vous permet vivre maintes expériences dans le monde. Notre mission est de créer un monde plus heureux en offrant des expériences de haute qualité à des personnes du monde entier et en leur donnant la chance de se divertir et d'être inspirées.",
+			},
+			REDEEM_CREDITS: {
+				QUESTION: 'Comment échanger ou utiliser les crédits ?',
+				ANSWER:
+					"À l'achat de crédits, vous recevrez un e-mail reprenant les instructions à suivre pour les échanger. Vos crédits seront immédiatement ajoutés à votre compte et pourront être utilisés pour commander n'importe quelle expérience, n'importe où et n'importe quand. Sans conditions.",
+			},
+			SEND_AS_GIFT: {
+				QUESTION:
+					"Si j'envoie les crédits sous forme de cadeau, comment sont-ils livrés ?",
+				ANSWER:
+					"Si vous sélectionnez l'option cadeau, vous pouvez ajouter le nom et l'adresse e-mail de la personne à qui vous souhaitez offrir les crédits. Elle recevra un e-mail de Headout avec les détails du cadeau et les instructions pour les utiliser. Vous recevrez un e-mail confirmant l'achat et la livraison de votre cadeau.",
+			},
+			EXPIRY: {
+				QUESTION: "Ces crédits ont-ils une date d'expiration ?",
+				ANSWER:
+					"Non, ils n'y a pas de date d'expiration ! Échangez-les et utilisez-les à tout moment.",
+			},
+			TERMS_AND_CONDITION: {
+				QUESTION: 'Quelles sont les conditions ?',
+				ANSWER:
+					"Il n'y en a pas. La seule chose dont vous devez tenir compte est que vous pouvez seulement échanger vos crédits à partir de 4 semaines après leur achat.",
+			},
+			CHAT: {
+				QUESTION: "Où puis-je obtenir d'autres réponses ?",
+				ANSWER: "C'est facile, il suffit de",
+			},
+		},
+		CUSTOM_AMOUNT_SECTION: {
+			SELF_CREDIT: {
+				HEADING: 'Indiquez le montant souhaité',
+				SUB_TEXT:
+					"Vous obtiendrez jusqu'à 20 % de réduction sur le montant à payer.",
+			},
+			GIFT_CREDIT: {
+				HEADING: 'Indiquez le montant souhaité',
+				SUB_TEXT:
+					"Vous obtiendrez jusqu'à 20 % de réduction sur le montant à payer.",
+			},
+			CREDITS_GAINED_TEXT: {
+				SELF_CREDIT: 'Vous paierez',
+				GIFT_CREDIT: 'Vous paierez',
+				TO_GET: 'pour recevoir',
+				DISCOUNT_PERCENT: ". C'est {0} % de réduction !",
+			},
+		},
+		CTA_TEXT: {
+			GET_CREDITS: 'Acheter des crédits Headout',
+			BUY_NOW: 'Payer',
+		},
+		BANNER: {
+			HEADING:
+				"Nous voyagerons bientôt à nouveau. Économisez dès aujourd'hui pour profiter d'un avenir plus prometteur.",
+			SUB_TEXT:
+				'Profitez de réductions allant jusqu’à 20 % grâce à nos crédits Headout. Utilisez-les à tout moment et pour toute expérience, partout dans le monde. Sans conditions.',
+			CTA: 'Acheter des crédits Headout',
+		},
+	},
 };

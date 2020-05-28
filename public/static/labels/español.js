@@ -1141,4 +1141,122 @@ export const ES = {
 			'Hemos encontrado una manera de salir y explorar el mundo desde la comodidad de tu sofá.',
 		CTA: '¡VÁMONOS!',
 	},
+	PURCHASE_AND_GIFT_CREDITS: {
+		HEADING:
+			'Adquirir Créditos Headout es la forma más fácil de experimentar el mundo de nuevo, con la flexibilidad y el ahorro que estás buscando.',
+		IS_GIFT_CREDITS: '¿Es para regalo?',
+		SELECT_CURRENCY: 'Selecciona la divisa y el monto',
+		FAQ: 'Preguntas Frecuentes',
+		CHAT_SECTION: {
+			HEADING: 'Chatea con nosotros',
+			SUB_TEXT: 'Si tienes alguna otra pregunta',
+		},
+		CHAT_WITH_US: 'chatea con nosotros aquí.',
+		TOP_EXPERIENCES: 'Las Mejores Experiencias',
+		SLAB_TABS: {
+			PRICE_GET: 'Obtén {0}',
+			PRICE_PAY: 'por {0}',
+			BOOSTER_TEXT: 'Más Popular',
+			DISCOUNT_FIXED: 'Ahorra {0}%',
+			DISCOUNT_CUSTOM: 'Ahorra hasta 20%',
+			SELECT_AMOUNT: 'Elige un monto',
+			SELECT_AMOUNT_MODAL: 'Ingresa el monto que deseas comprar',
+		},
+		PITCH: {
+			SAVE_MONEY: {
+				HEADING: 'Ahorra hasta 20%, te lo mereces',
+				SUB_TEXT:
+					'Sabemos que esperas con ansias el día en que puedas volver a viajar y explorar el mundo. En Headout te damos otra razón para hacerlo. Durante los próximos 7 días, puedes comprar Créditos Headout con un 20% de descuento. ¡Ahorra en grande!',
+			},
+			VALIDITY: {
+				HEADING: 'Utiliza los Créditos de una forma fácil y flexible',
+				SUB_TEXT:
+					'Una vez que compres tus Créditos, los podrás utilizar cuando quieras para absolutamente cualquier experiencia, en cualquier lugar del mundo.',
+			},
+			GIFT: {
+				HEADING: 'El regalo perfecto, para ti o tus seres queridos',
+				SUB_TEXT:
+					'Con los Créditos Headout, puedes regalarte a ti mismo o a un ser querido un futuro lleno de experiencias increíbles. Después de todo, en estos tiempos difíciles todos necesitamos algo que nos ilusione.',
+			},
+		},
+		REDEEM: {
+			SUNGLASSES_FACE: {
+				HEADING: '1. Obtén tus Créditos Headout',
+				SUB_TEXT:
+					'Una vez que realices tu compra, recibirás un correo electrónico de confirmación con el monto que ha sido agregado a tu cuenta Headout.',
+			},
+			EXPLODING_HEAD: {
+				HEADING: '2. Elige cualquier experiencia',
+				SUB_TEXT:
+					'Cuando te sientas listo para viajar de nuevo, sólo elige cualquier experiencia que quieras hacer. Tus créditos son válidos por tiempo ilimitado.',
+			},
+			MONEY_MOUTH: {
+				HEADING: '3. Ahorra dinero y disfruta',
+				SUB_TEXT:
+					'Durante el proceso de reserva, los créditos se aplicarán automáticamente a tu compra, y listo… ¡sal a descubrir el mundo!',
+			},
+		},
+		FAQ_QUESTIONS: {
+			WHAT_IS_HEADOUT: {
+				QUESTION: '¿Qué es Headout?',
+				ANSWER:
+					'Experimentar y conocer el mundo en el que vivimos es escencial para nuestra felicidad. Headout es una plataforma que ofrece experiencias en línea alrededor del mundo y nuestra misión es conectar experiencias de alta calidad, con personas de todo el mundo que buscan una aventura y una inspiración para ser felices.',
+			},
+			REDEEM_CREDITS: {
+				QUESTION: '¿Cómo canjear o utilizar los Créditos Headout?',
+				ANSWER:
+					'Cuando compres tus Créditos, recibirás un correo electrónico con instrucciones específicas para canjearlos. Los Créditos se añadirán a tu cuenta inmediatamente y podrán ser utilizados para comprar cualquier experiencia en cualquier lugar y en cualquier momento. No se aplican condiciones.',
+			},
+			SEND_AS_GIFT: {
+				QUESTION:
+					'Si quiero enviar Créditos a alguien como regalo, ¿cómo se envían?',
+				ANSWER:
+					'Si seleccionas la opción de regalo, puedes agregar el nombre y el correo electrónico de la persona a la que quieres regalarlo. Ellos recibirán un correo electrónico de Headout con los detalles del regalo y las instrucciones específicas para usarlo. Tú recibirás un correo electrónico confirmando la compra y la entrega del regalo.',
+			},
+			EXPIRY: {
+				QUESTION: '¿Qué vigencia tienen los Créditos?',
+				ANSWER:
+					'¡Los Créditos Headout tienen una vigencia ilimitada! Los puedes redimir y usar en cualquier momento.',
+			},
+			TERMS_AND_CONDITION: {
+				QUESTION: '¿Cuáles son los términos y condiciones?',
+				ANSWER:
+					'No hay ninguna condición. Lo único que debes tener en cuenta es que sólo puedes canjear tus créditos a partir de 4 semanas después de tu compra.',
+			},
+			CHAT: {
+				QUESTION:
+					'Tengo más preguntas ¿dónde puedo comunicarme con ustedes?',
+				ANSWER: 'No te preocupes, simplemente ',
+			},
+		},
+		CUSTOM_AMOUNT_SECTION: {
+			SELF_CREDIT: {
+				HEADING: 'Ingresa el monto que deseas comprar',
+				SUB_TEXT:
+					'Recibirás hasta un 20% de descuento en el monto total a pagar',
+			},
+			GIFT_CREDIT: {
+				HEADING: 'Ingresa el monto que deseas comprar',
+				SUB_TEXT:
+					'Recibirás hasta un 20% de descuento en el monto total a pagar',
+			},
+			CREDITS_GAINED_TEXT: {
+				SELF_CREDIT: 'Sólo tienes que pagar',
+				GIFT_CREDIT: 'Sólo tienes que pagar',
+				TO_GET: 'y obtendrás',
+				DISCOUNT_PERCENT: '. ¡Te ahorras {0}%!',
+			},
+		},
+		CTA_TEXT: {
+			GET_CREDITS: 'Consigue Créditos Headout',
+			BUY_NOW: 'Pagar ahora',
+		},
+		BANNER: {
+			HEADING:
+				'Estamos seguros que pronto podremos volver a viajar. Ahorra hoy para un futuro lleno de aventura.',
+			SUB_TEXT:
+				'Obtén hasta un 20% de descuento al comprar o regalar Créditos Headout, ¡y empieza a ahorrar en tus próximas vacaciones desde hoy! Puedes utilizar los créditos en cualquier momento, para cualquier experiencia con Headout.',
+			CTA: 'Consigue Créditos Headout',
+		},
+	},
 };
