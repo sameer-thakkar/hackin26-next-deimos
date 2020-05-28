@@ -1253,7 +1253,7 @@ export const EN = {
 		VALIDITY: 'Your Credits are valid forever',
 	},
 	DISCOUNTED_FUTURE: {
-		INFO_HEADING: 'Buy Now, Travel Whenever and Save Always',
+		INFO_HEADING: 'Reserve Now, Travel Whenever and Save Always',
 		INFO_SUBHEADING:
 			'Buy discounted vouchers and visit anytime in the next 3 years. Save money & support travel industry!',
 		KNOW_MORE: 'KNOW MORE',

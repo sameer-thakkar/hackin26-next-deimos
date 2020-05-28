@@ -35,6 +35,7 @@ import FeedPageSvg from 'Static/svg/feed-page.svg';
 
 /* Actions */
 import { closeDiscountedFuturesModal } from 'Actions/discountedFutures';
+import PlatformUtils from 'Utils/platformUtils';
 
 class DiscountedFuturesModal extends Component {
 	onOutsideClick = () => {
@@ -98,9 +99,11 @@ class DiscountedFuturesModal extends Component {
 				onClick={this.onOutsideClick}
 			>
 				<Modal
-					open={modalStatus || true}
+					open={modalStatus}
 					containerClassName={'right-end-modal'}
-					contentClassName={'fixed-width'}
+					contentClassName={
+						PlatformUtils.isDesktop() ? 'fixed-width' : 'full-width'
+					}
 				>
 					<div className='discounted-futures-container-modal'>
 						<div
