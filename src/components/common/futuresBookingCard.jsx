@@ -34,7 +34,7 @@ const renderDiscountedFuturesPitch = () =>
 		/>
 	));
 
-const FuturesBookingCard = ({ product }) => {
+const FuturesBookingCard = ({ product, onOpenDiscountedFuturesModal }) => {
 	return (
 		<div className='futures-booking-card-container'>
 			<EmbedSvg
@@ -48,7 +48,10 @@ const FuturesBookingCard = ({ product }) => {
 			<LP className='info-sub-heading'>
 				{strings.DISCOUNTED_FUTURE.INFO_SUBHEADING}
 			</LP>
-			<div className='info-more-container'>
+			<div
+				className='info-more-container'
+				onClick={onOpenDiscountedFuturesModal}
+			>
 				<LSpan className='info-more'>
 					{strings.DISCOUNTED_FUTURE.KNOW_MORE}
 				</LSpan>
@@ -71,7 +74,8 @@ const FuturesBookingCard = ({ product }) => {
 };
 
 FuturesBookingCard.propTypes = {
-	listingPrice: PropTypes.object,
+	product: PropTypes.object,
+	onOpenDiscountedFuturesModal: PropTypes.func,
 };
 
 export default FuturesBookingCard;

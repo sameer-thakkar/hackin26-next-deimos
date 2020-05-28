@@ -10,7 +10,7 @@ export const discountedFutures = (state = initialState, action) => {
 			return state.set('isDiscountedFuturesModalOpen', true);
 		}
 		case ActionTypes.CLOSE_DISCOUNTED_FUTURE_MODAL: {
-			return initialState;
+			return state.set('isDiscountedFuturesModalOpen', false);
 		}
 		default:
 			return state;

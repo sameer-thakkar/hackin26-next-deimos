@@ -18,6 +18,7 @@ import StateUtils from 'Utils/stateUtils';
 import ReviewUtils from 'Utils/reviewUtils';
 import Gen from 'Utils/gen';
 import Analytics from 'Utils/analytics';
+import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
 
 class ProductPageElements extends React.Component {
 	static propTypes = {
@@ -181,6 +182,9 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 		dispatch(fetchProduct({ id }));
 		dispatch(fetchPricing({ productId: id, lang: ownProps.lang }));
 		dispatch(fetchSimilarProducts({ id, lang: ownProps.lang }));
+	},
+	onOpenDiscountedFuturesModal() {
+		dispatch(openDiscountedFuturesModal());
 	},
 });
 

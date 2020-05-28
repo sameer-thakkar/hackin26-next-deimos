@@ -3,7 +3,6 @@ import React, { Component } from 'react';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
-import exitIntentDetector from 'ouibounce';
 import { Image } from '@headout/aer';
 
 /* Components/Containers */
@@ -13,121 +12,33 @@ import Modal from 'Components/core/common/modal';
 import LP from 'Components/core/common/localizedTags/localizedParagraph';
 import DiscountedFuturesWorking from 'Components/common/discountedFuturesWorking';
 import DiscountedFuturesPitch from 'Components/common/discountedFuturesPitch';
+import CollapsibleQuestionAnswer from 'Components/common/collapsibleQuestionAnswer';
+import LH2 from 'Components/core/common/localizedTags/localizedHeading2';
 
 /* Constants */
 import { strings } from 'Constants/strings';
 import {
-	BUY_HEADOUT_POPUP,
 	DISCOUNTED_FUTURE_IMAGES_SECTION,
 	DISCOUNTED_FUTURES_COLORS,
 	DISCOUNTED_FUTURES_GIFS,
 	DISCOUNTED_FUTURES_WORKING_STEPS,
-	PURCHASE_AND_GIFT_CREDITS_IMAGES,
 } from 'Constants/constants';
 
 /* Utilities */
-import LocalStore from 'Utils/localStoreUtils';
-import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
-import { isNonBookingFlowPage } from 'Utils/bookingFlowUtils';
-import PlatformUtils from 'Utils/platformUtils';
 import StateUtils from 'Utils/stateUtils';
 import ImageUtils from 'Utils/imageUtils';
+import { openChat } from 'Utils/chatUtils';
 
 /* SVGs */
 import ProductPageSvg from 'Static/svg/product-page.svg';
 import FeedPageSvg from 'Static/svg/feed-page.svg';
-import CollapsibleQuestionAnswer from 'Components/common/collapsibleQuestionAnswer';
-import LH2 from 'Components/core/common/localizedTags/localizedHeading2';
-import { openChat } from 'Utils/chatUtils';
+
+/* Actions */
+import { closeDiscountedFuturesModal } from 'Actions/discountedFutures';
 
 class DiscountedFuturesModal extends Component {
-	state = {
-		isOpen: false,
-		popupShown: false,
-	};
-
-	componentDidMount() {
-		const { location, host } = this.props;
-		const { pathname } = location;
-		const isNonBookingPage = isNonBookingFlowPage(location);
-		const isNonHeadoutWhitelabelHost = isNonHeadoutWhitelabel({ host });
-		const popupWasClosed = LocalStore.read(
-			BUY_HEADOUT_POPUP.LOCAL_STORE_KEY,
-		);
-		const isHomePageOrCitiesPage =
-			pathname === '/cities/[city]' ||
-			pathname === '/[lang]/cities/[city]' ||
-			pathname === '/' ||
-			pathname === '/[lang]';
-		if (
-			isNonBookingPage &&
-			!isNonHeadoutWhitelabelHost &&
-			isHomePageOrCitiesPage &&
-			!popupWasClosed
-		) {
-			this.startTimer();
-			this.initializeExitIntentDetector();
-		}
-	}
-
-	componentDidUpdate(prevProps) {
-		const { isOpen } = this.state;
-		const {
-			location: { asPath },
-		} = this.props;
-		const {
-			location: { asPath: prevAsPath },
-		} = prevProps;
-		if (isOpen && asPath !== prevAsPath) {
-			this.triggerClose();
-		}
-	}
-
-	componentWillUnmount() {
-		clearTimeout(this.timer);
-	}
-
-	onOutsideClick = e => {
-		if (String(e.target.className).trim() === 'core-modal-container') {
-			this.triggerClose();
-		}
-	};
-
-	getExitIntentConfig = () => ({
-		callback: this.showPopup,
-		timer: 5000,
-		aggressive: true,
-	});
-
-	startTimer = () =>
-		(this.timer = setTimeout(this.showPopup, BUY_HEADOUT_POPUP.WAIT_TIME));
-
-	initializeExitIntentDetector = () => {
-		if (PlatformUtils.isDesktop()) {
-			exitIntentDetector(false, this.getExitIntentConfig());
-		}
-	};
-
-	showPopup = () => {
-		const { isOpen, popupShown } = this.state;
-		const popupWasClosed = LocalStore.read(
-			BUY_HEADOUT_POPUP.LOCAL_STORE_KEY,
-		);
-		if (!isOpen && !popupShown && !popupWasClosed) {
-			this.setState({ isOpen: true });
-			this.setState({ popupShown: true });
-		}
-	};
-	handleCTAClick = () => {
-		this.triggerClose();
-		window.open(BUY_HEADOUT_POPUP.LINK, '_blank');
-	};
-
-	triggerClose = () => {
-		LocalStore.write(BUY_HEADOUT_POPUP.LOCAL_STORE_KEY, true);
-		this.setState({
-			isOpen: false,
-		});
+	onOutsideClick = () => {
+		this.props.closeDiscountedFuturesModal();
 	};
 
 	renderDiscountedFuturesWorking = () =>
@@ -180,20 +91,21 @@ class DiscountedFuturesModal extends Component {
 		));
 
 	render() {
+		const { modalStatus } = this.props;
 		return (
 			<div
 				className='discounted-future-wrapper-modal'
 				onClick={this.onOutsideClick}
 			>
 				<Modal
-					open={true}
+					open={modalStatus || true}
 					containerClassName={'right-end-modal'}
 					contentClassName={'fixed-width'}
 				>
 					<div className='discounted-futures-container-modal'>
 						<div
 							className='close-button'
-							onClick={this.triggerClose}
+							onClick={this.onOutsideClick}
 						>
 							<EmbedSVG
 								path={FeedPageSvg}
@@ -264,15 +176,22 @@ class DiscountedFuturesModal extends Component {
 DiscountedFuturesModal.propTypes = {
 	location: PropTypes.object.isRequired,
 	host: PropTypes.string.isRequired,
+	modalStatus: PropTypes.bool,
+	closeDiscountedFuturesModal: PropTypes.func,
 };
 
 const mapStateToProps = (state, ownProps) => ({
 	host: StateUtils.getHost(state),
 	location: ownProps.router,
+	modalStatus: StateUtils.getDiscountedFutureModalStatus(state),
 });
 
+const mapDispatchToProps = {
+	closeDiscountedFuturesModal,
+};
+
 const DiscountedFuturesModalElem = withRouter(
-	connect(mapStateToProps)(DiscountedFuturesModal),
+	connect(mapStateToProps, mapDispatchToProps)(DiscountedFuturesModal),
 );
 
 export default DiscountedFuturesModalElem;

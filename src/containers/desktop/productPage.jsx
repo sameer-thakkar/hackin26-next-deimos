@@ -149,9 +149,9 @@ class ProductPageElements extends ProductPageBase {
 			similarProductIds,
 			host,
 			query,
-			lang,
 			helmetFunctions,
 			cookies,
+			onOpenDiscountedFuturesModal,
 		} = this.props;
 		if (!product || !topReviews || !currentCity) {
 			return <PageLoader />;
@@ -379,7 +379,12 @@ class ProductPageElements extends ProductPageBase {
 						</div>
 						<div style={{ width: '36em', marginLeft: '1px' }}>
 							<div className='product-wrapper-right'>
-								<FuturesBookingCard product={product} />
+								<FuturesBookingCard
+									product={product}
+									onOpenDiscountedFuturesModal={
+										onOpenDiscountedFuturesModal
+									}
+								/>
 								<BookButtonCard
 									cookies={cookies}
 									product={product}

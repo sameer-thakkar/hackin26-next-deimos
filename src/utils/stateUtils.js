@@ -498,6 +498,13 @@ class StateUtils {
 	static getCreditsPurchaseRedirectionStatus(state) {
 		return state.getIn(['creditsDiscountedSlabs', 'redirecting']);
 	}
+
+	static getDiscountedFutureModalStatus(state) {
+		return state.getIn([
+			'discountedFutures',
+			'isDiscountedFuturesModalOpen',
+		]);
+	}
 }
 
 export const getConfigs = state => state.get('domainConfig');
