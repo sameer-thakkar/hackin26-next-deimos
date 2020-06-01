@@ -89,7 +89,7 @@ class HoverLink extends React.Component {
 	hidePopupBox = () => {
 		this.timer = setTimeout(() => {
 			this.setState({ showPopup: false });
-		}, 150);
+		}, 10);
 	};
 
 	render() {
