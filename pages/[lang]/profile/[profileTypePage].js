@@ -1,7 +1,7 @@
 /* Node Dependencies */
 import React from 'react';
-import cookie from 'nookies';
 import PropTypes from 'prop-types';
+import cookie from 'nookies';
 import { fromJS } from 'immutable';
 
 /* Components/Containers */

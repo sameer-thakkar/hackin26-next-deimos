@@ -39,16 +39,21 @@ CollectionsPageElements.getInitialProps = async ({ store, query, req }) => {
 	} = serverFunctions;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentCityCode = Gen.getSanitizedCityName(city);
-	await store.dispatch(changePage(PAGE_TYPES.COLLECTIONS));
-	await store.dispatch(fetchCities());
-	await store.dispatch(changeCity({ cityCode: currentCityCode }));
-	await store.dispatch(
-		fetchCategoriesByCityCodeWithDepth({
+
+	const storeDispatchers = [];
+
+	storeDispatchers.push(
+		store.dispatch(changePage(PAGE_TYPES.COLLECTIONS)),
+		store.dispatch(fetchCities()),
+		store.dispatch(changeCity({ cityCode: currentCityCode })),
+		store.dispatch(fetchCategoriesByCityCodeWithDepth({
 			cityCode: currentCityCode,
 			depth: 3,
 			lang,
-		}),
-	);
+		})),
+	)
+
+	await Promise.all(storeDispatchers);
 
 	return {
 		params: query,
