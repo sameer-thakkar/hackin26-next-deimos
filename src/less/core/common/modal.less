@@ -11,7 +11,10 @@
 	background: rgba(0, 0, 0, 0.5);
 	opacity: 1;
 	z-index: 999;
-	.core-transition(all 0.2s ease);
+	-webkit-transition: all 0.2s ease !important;
+	-moz-transition: all 0.2s ease !important;
+	-ms-transition: all 0.2s ease !important;
+	-o-transition: all 0.2s ease !important;
 
 	.core-modal-content {
 		overflow: auto;
