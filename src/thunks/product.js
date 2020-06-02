@@ -27,11 +27,12 @@ export const fetchProductCards = ({
 	const currencyCode = StateUtils.getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currencyCode);
 	const langParam = getApiLanguageParameter(lang);
+	const discountedFuturesParams = '&include-discounted-futures=true';
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
 	})}/api/v5/tour-group/list?ids[]=${productIds.join(
 		',',
-	)}${langParam}${currencyParam}&use-seatmap-prices=${useSeatmapPrices}`;
+	)}${langParam}${currencyParam}&use-seatmap-prices=${useSeatmapPrices}${discountedFuturesParams}`;
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 	return fetch(url, options)
 		.then(response => response.json())
