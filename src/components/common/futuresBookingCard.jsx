@@ -35,6 +35,7 @@ const renderDiscountedFuturesPitch = () =>
 	));
 
 const FuturesBookingCard = ({ product, onOpenDiscountedFuturesModal }) => {
+	const { listingPrice } = product;
 	return (
 		<div className='futures-booking-card-container'>
 			<EmbedSvg
@@ -61,10 +62,13 @@ const FuturesBookingCard = ({ product, onOpenDiscountedFuturesModal }) => {
 					symbolID='right-arrow'
 				/>
 			</div>
-			<TourBasicPriceWrapper product={product} />
+			<TourBasicPriceWrapper
+				product={product}
+				isDiscountedFutures={true}
+			/>
 			<FullWidthButton text={strings.DISCOUNTED_FUTURE.CTA_TEXT} />
 			<BestPriceGuaranteed />
-			<Conditional if={false}>
+			<Conditional if={!listingPrice}>
 				<div className='discount-future-container'>
 					{renderDiscountedFuturesPitch()}
 				</div>

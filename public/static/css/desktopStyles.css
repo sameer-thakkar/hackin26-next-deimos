@@ -4018,7 +4018,6 @@ p {
 .product-main-book-now-card .booker-bottom-wrapper .date-selection-wrapper {
     height: 5em;
     position: relative;
-    border: 2px solid #000;
     margin-top: 2.2em;
     display: flex;
     width: 100%;
@@ -4504,7 +4503,6 @@ p {
 }
 .headout-pitch-wrapper .pitch-header {
     display: flex;
-    background: #24a1b2;
     border-top-left-radius: 3px;
     border-top-right-radius: 3px;
 }
@@ -4516,14 +4514,11 @@ p {
 .headout-pitch-wrapper .pitch-header .pitch-title {
     font-size: 1.8em;
     color: #ffffff;
-    padding: 0.65em 0.75em 0.85em 1.15em;
     font-weight: 500;
     font-family: 'Graphik', 'Arial', 'San Fransisco', sans-serif;
     letter-spacing: -0.1px;
 }
 .headout-pitch-wrapper .pitch-content-wrapper {
-    padding: 1em 1.5em;
-    margin: 1em 0;
 }
 .headout-pitch-wrapper .pitch-content-wrapper .pitch-row-wrapper {
     display: flex;

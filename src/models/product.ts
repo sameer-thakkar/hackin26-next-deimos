@@ -33,6 +33,7 @@ class Product extends Record({
 	collection: null,
 	confirmedTicketInfo: null,
 	currency: null,
+	discountedFuturesListingPrice: null,
 	descriptors: List<Descriptor>([]),
 	displaySeatsLeftDisabled: null,
 	displayTags: List<string>(['']),
@@ -115,6 +116,7 @@ class Product extends Record({
 	public categoriesFromRoot: List<Category>;
 	public reviewsDetails: ReviewsDetails;
 	public listingPrice?: ListingPrice;
+	public discountedFuturesListingPrice?: object;
 	public currency: Currency;
 	public listingPricesInAllCurrencies: List<ListingPrice>;
 	public callToAction?: string;

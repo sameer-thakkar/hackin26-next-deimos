@@ -4,27 +4,30 @@
 	margin-top: 2em;
 	border: 1px solid @gray-e2;
 	.pitch-header {
+		padding: 1.6em 1.6em 1em 1.6em;
 		display: flex;
-		background: @cyan;
-		border-top-left-radius: 3px;
-		border-top-right-radius: 3px;
+		justify-content: flex-start;
+		align-items: center;
 		svg {
-			height: 3.8em;
-			width: 3.8em;
-			margin: 0.6em;
+			height: 1.3em;
+			width: 2.4em;
+			margin: 0;
 		}
-
 		.pitch-title {
-			font-size: 1.8em;
-			color: @white;
-			padding: 0.65em 0.75em 0.85em 1.15em;
-			.-bold();
+			span {
+				font-size: 1em;
+				color: @gray-44;
+				font-family: @font-family-bold;
+				font-weight: 600;
+				line-height: 1.3em;
+				margin-left: 0.5em;
+			}
 		}
 	}
 
 	.pitch-content-wrapper {
-		padding: 1em 1.5em;
-		margin: 1em 0;
+		border-top: 1px dashed @gray-e2 ;
+		padding: 1.6em;
 		.pitch-row-wrapper {
 			display: flex;
 			align-items: flex-start;
@@ -37,8 +40,12 @@
 				flex: 1;
 				margin: 1em 1.3em;
 				.pitch-content-heading {
-					.-bold();
-					font-size: 1.3em;
+					font-size: 1.5em;
+					color: @gray-44;
+					font-family: @font-family;
+					font-weight: normal;
+					line-height: 1.5em;
+
 				}
 
 				.pitch-content-text {

@@ -174,11 +174,15 @@ class ProductPageElements extends ProductPageBase {
 			name,
 			city,
 			hasFreeCancellation,
+			discountedFuturesListingPrice,
 		} = product;
 		const { longitude, latitude } = startLocation;
 		const { reviewsCount, averageRating } = reviewsDetails;
 		const { code } = city;
 		const isInventoryAvailable = Boolean(listingPrice);
+		const isDiscountedFuturesAvailable = Boolean(
+			discountedFuturesListingPrice,
+		);
 		const disableTranslate = this.shouldDisableTranslate();
 		const { vendorSanitaryInfo, vendorSanitaryImages } = product;
 
@@ -377,20 +381,25 @@ class ProductPageElements extends ProductPageBase {
 							) : null}
 							<MissingAnyInfo product={product} />
 						</div>
-						<div style={{ width: '36em', marginLeft: '1px' }}>
+						<div style={{ width: '33em', marginLeft: '1px' }}>
 							<div className='product-wrapper-right'>
-								<FuturesBookingCard
-									product={product}
-									onOpenDiscountedFuturesModal={
-										onOpenDiscountedFuturesModal
-									}
-								/>
-								<BookButtonCard
-									cookies={cookies}
-									product={product}
-									host={host}
-								/>
-								{isInventoryAvailable ? (
+								<Conditional if={discountedFuturesListingPrice}>
+									<FuturesBookingCard
+										product={product}
+										onOpenDiscountedFuturesModal={
+											onOpenDiscountedFuturesModal
+										}
+									/>
+								</Conditional>
+								<Conditional if={listingPrice}>
+									<BookButtonCard
+										cookies={cookies}
+										product={product}
+										host={host}
+									/>
+								</Conditional>
+								{isInventoryAvailable ||
+								isDiscountedFuturesAvailable ? (
 									''
 								) : (
 									<SideBarAlert

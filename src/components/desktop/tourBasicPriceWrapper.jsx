@@ -15,14 +15,17 @@ import Gen from 'Utils/gen';
 /* SVGs */
 import ProductPageSvg from 'Static/svg/product-page.svg';
 
-const TourBasicPriceWrapper = ({ product }) => {
-	const { currency, listingPrice } = product;
+const TourBasicPriceWrapper = ({ product, isDiscountedFutures }) => {
+	const { currency, listingPrice, discountedFuturesListingPrice } = product;
+	const pricingObject = isDiscountedFutures
+		? discountedFuturesListingPrice
+		: listingPrice;
 	const {
 		finalPrice,
 		originalPrice,
 		bestDiscount,
 		otherPricesExist,
-	} = listingPrice;
+	} = pricingObject;
 	return (
 		<div className='basic-price-wrapper'>
 			{otherPricesExist && (
@@ -43,14 +46,14 @@ const TourBasicPriceWrapper = ({ product }) => {
 			{bestDiscount >= 3 && (
 				<div className='listing-cta'>
 					<LSpan className='discount-percentage'>
-						<EmbedSvg
-							path={ProductPageSvg}
-							symbolID='currency-tease'
-						/>
 						{strings.formatString(
 							strings.BBC_BEST_DISCOUNT,
 							bestDiscount,
 						)}
+						<EmbedSvg
+							path={ProductPageSvg}
+							symbolID='currency-tease'
+						/>
 					</LSpan>
 				</div>
 			)}
@@ -60,6 +63,7 @@ const TourBasicPriceWrapper = ({ product }) => {
 
 TourBasicPriceWrapper.propTypes = {
 	product: PropTypes.object,
+	isDiscountedFutures: PropTypes.bool,
 };
 
 export default TourBasicPriceWrapper;

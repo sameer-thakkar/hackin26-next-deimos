@@ -107,7 +107,7 @@ class BookButtonCardClass extends React.PureComponent {
 	render() {
 		const { product, cookies, user, host } = this.props;
 		const { isCalendarOpen } = this.state;
-		const { listingPrice, id } = product;
+		const { listingPrice, discountedFuturesListingPrice } = product;
 		const isInventoryAvailable = !!listingPrice;
 		return (
 			<div>
@@ -125,6 +125,7 @@ class BookButtonCardClass extends React.PureComponent {
 							host={host}
 							user={user}
 						/>
+						<hr className='divider' />
 						<div className='booker-bottom-wrapper'>
 							{isInventoryAvailable ? (
 								<TourBasicPriceWrapper product={product} />
@@ -138,6 +139,9 @@ class BookButtonCardClass extends React.PureComponent {
 							{/*<ContentBookButton*/}
 							{/*	openDateCalendar={this.onClickGetTickets}*/}
 							{/*/>*/}
+							<Conditional if={!discountedFuturesListingPrice}>
+								<BestPriceGuaranteed />
+							</Conditional>
 						</div>
 					</div>
 				</div>
@@ -145,6 +149,7 @@ class BookButtonCardClass extends React.PureComponent {
 		);
 	}
 }
+
 const mapStateToProps = (state, ownProps) => {
 	const id = ownProps.router.query.id;
 	return {
@@ -159,6 +164,7 @@ const mapDispatchToProps = dispatch => ({
 		dispatch(setBookingDate({ id, date }));
 	},
 });
+
 const BookButtonCard = connect(
 	mapStateToProps,
 	mapDispatchToProps,

@@ -1253,11 +1253,11 @@ export const EN = {
 		VALIDITY: 'Your Credits are valid forever',
 	},
 	DISCOUNTED_FUTURE: {
-		INFO_HEADING: 'Reserve Now, Travel Whenever and Save Always',
+		INFO_HEADING: 'Reserve for Later, Travel Whenever and Save Always',
 		INFO_SUBHEADING:
-			'Buy discounted vouchers and visit anytime in the next 3 years. Save money & support travel industry!',
+			'Buy discounted vouchers and visit anytime until Dec 31st, 2021. Save money & support travel industry!',
 		KNOW_MORE: 'KNOW MORE',
-		CTA_TEXT: 'Book Now, Headout Later',
+		CTA_TEXT: 'Reserve for Later',
 		CHECK_AVAILABILITY: 'Check Availability',
 		SELECT_DATE_TIME: 'Select a specific date for your booking',
 		PITCH: {

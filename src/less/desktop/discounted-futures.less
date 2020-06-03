@@ -11,9 +11,10 @@
     width: 13.8em;
     height: 17.8em;
     right: 1.6em;
+    top: 10em;
   }
   .info-heading{
-    max-width: 8em;
+    width: 85%;
     font-size: 2.4em;
     font-family: @font-family-bold;
     font-style: normal;
@@ -106,7 +107,7 @@
   height: 100vh;
   .close-button{
     cursor: pointer;
-    position: absolute;
+    position: fixed;
     top: 1.6em;
     right: 1.6em;
     background: @black;
@@ -125,10 +126,18 @@
   .futures-booking-card-container{
     border: none !important;
     padding: 3.2em 1.6em;
+    .illustration-icon{
+      display: initial !important;
+      position: absolute ;
+      width: 13.8em;
+      height: 17.8em;
+      right: 1.6em;
+      top: auto;
+    }
     .info-heading{
       font-size: 2em;
       line-height: 1.2em;
-      max-width: 10em;
+      max-width: 11em;
     }
     .info-sub-heading{
       font-family: @font-family-bold;
