@@ -1,331 +1,36 @@
-parserOptions: {
-  ecmaFeatures: {
-    jsx: true,
-    experimentalObjectRestSpread: true,
-  },
-  sourceType: 'module',
-  fix: true
-}
-env: {
-  es6: true,
-  browser: true,
-  jest: true
-}
-plugins: ['react', 'react-hooks', 'typescript', 'jsx-a11y', 'prettier']
-parser: 'babel-eslint'
-extends: ['eslint-config-airbnb', 'prettier', 'eslint:recommended']
-settings:
-  import/resolver:
-    eslint-import-resolver-custom-alias: {
-      alias: {
-        "Components" :  "./src/components",
-        "Containers" :  "./src/containers",
-        "Constants" :  "./src/constants",
-        "Utils" :  "./src/utils",
-        "Thunks" :  "./src/thunks",
-        "Actions" :  "./src/actions",
-        "Reducers" :  "./src/reducers",
-        "Models" :  "./src/models",
-        "Server" :  "./src/server",
-        "Static" :  "./public/static",
-        "HOC" :  "./src/hoc",
-      },
-      "extensions": [".js", ".jsx", ".ts", ".tsx"],
-    }
-
-rules: {
-  import/no-unresolved: 'off',
-  import/no-duplicates: off,
-         /* These are lifted from https://github.com/airbnb/javascript/blob/master/packages/eslint-config-airbnb/rules/react-a11y.js */
-
-         // Enforce that anchors have content
-         // https://github.com/evcohen/eslint-plugin-jsx-a11y/blob/master/docs/rules/anchor-has-content.md
-  'jsx-a11y/anchor-has-content': ['off', ['']],
-         // Require ARIA roles to be valid and non-abstract
-         // https://github.com/evcohen/eslint-plugin-jsx-a11y/blob/master/docs/rules/aria-role.md
-  'jsx-a11y/aria-role': 'error',
-         // Enforce all aria-* props are valid.
-         // https://github.com/evcohen/eslint-plugin-jsx-a11y/blob/master/docs/rules/aria-props.md
-  'jsx-a11y/aria-props': 'error',
-         // Enforce ARIA state and property values are valid.
-         // https://github.com/evcohen/eslint-plugin-jsx-a11y/blob/master/docs/rules/aria-proptypes.md
-  'jsx-a11y/aria-proptypes': 'error',
-         // Enforce that elements that do not support ARIA roles, states, and
-         // properties do not have those attributes.
-         // https://github.com/evcohen/eslint-plugin-jsx-a11y/blob/master/docs/rules/aria-unsupported-elements.md
-  'jsx-a11y/aria-unsupported-elements': 'error',
-         // Prevent img alt text from containing redundant words like "image", "picture", or "photo"
-         // https://github.com/evcohen/eslint-plugin-jsx-a11y/blob/master/docs/rules/img-redundant-alt.md
-  'jsx-a11y/img-redundant-alt': 'error',
-         // require that mouseover/out come with focus/blur, for keyboard-only users
-         // https://github.com/evcohen/eslint-plugin-jsx-a11y/blob/master/docs/rules/mouse-events-have-key-events.md
-  'jsx-a11y/mouse-events-have-key-events': 'off',
-         // Prevent use of `accessKey`
-         // https://github.com/evcohen/eslint-plugin-jsx-a11y/blob/master/docs/rules/no-access-key.md
-  'jsx-a11y/no-access-key': 'error',
-         // require onBlur instead of onChange
-         // https://github.com/evcohen/eslint-plugin-jsx-a11y/blob/master/docs/rules/no-onchange.md
-  'jsx-a11y/no-onchange': 'off',
-         // Enforce that elements with onClick handlers must be focusable.
-         // https://github.com/evcohen/eslint-plugin-jsx-a11y/blob/master/docs/rules/onclick-has-focus.md
-  'jsx-a11y/onclick-has-focus': 'off',
-         // require things with onClick to have an aria role
-         // https://github.com/evcohen/eslint-plugin-jsx-a11y/blob/master/docs/rules/onclick-has-role.md
-  'jsx-a11y/onclick-has-role': 'off',
-         // Enforce that elements with ARIA roles must have all required attributes
-         // for that role.
-         // https://github.com/evcohen/eslint-plugin-jsx-a11y/blob/master/docs/rules/role-has-required-aria-props.md
-  'jsx-a11y/role-has-required-aria-props': 'error',
-         // Enforce that elements with explicit or implicit roles defined contain
-         // only aria-* properties supported by that role.
-         // https://github.com/evcohen/eslint-plugin-jsx-a11y/blob/master/docs/rules/role-supports-aria-props.md
-  'jsx-a11y/role-supports-aria-props': 'error',
-         // Enforce tabIndex value is not greater than zero.
-         // https://github.com/evcohen/eslint-plugin-jsx-a11y/blob/master/docs/rules/tabindex-no-positive.md
-  'jsx-a11y/tabindex-no-positive': 'off',
-         // require HTML elements to have a "lang" prop
-         // https://github.com/evcohen/eslint-plugin-jsx-a11y/blob/master/docs/rules/html-has-lang.md
-  'jsx-a11y/html-has-lang': 'error',
-         // require HTML element's lang prop to be valid
-         // https://github.com/evcohen/eslint-plugin-jsx-a11y/blob/master/docs/rules/lang.md
-  'jsx-a11y/lang': 'error',
-         // only allow <th> to have the "scope" attr
-         // https://github.com/evcohen/eslint-plugin-jsx-a11y/blob/master/docs/rules/scope.md
-  'jsx-a11y/scope': 'error',
-         /* these are lifted from  https://github.com/airbnb/javascript/blob/master/packages/eslint-config-airbnb/rules/react.js */
-
-         // Prevent missing displayName in a React component definition
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/display-name.md
-  'react/display-name': ['off', {ignoreTranspilerName: false}],
-         // Forbid certain propTypes (any, array, object)
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/forbid-prop-types.md
-  'react/forbid-prop-types': ['off', {forbid: ['any', 'array', 'object'] }],
-         // Enforce boolean attributes notation in JSX
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/jsx-boolean-value.md
-  'react/jsx-boolean-value': ['off', 'always'],
-         // Enforce event handler naming conventions in JSX
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/jsx-handler-names.md
-  'react/jsx-handler-names': [
-    'off', {
-    eventHandlerPrefix: 'handle',
-    eventHandlerPropPrefix: 'on',
-  }
-  ],
-         // Validate props indentation in JSX
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/jsx-indent-props.md
-  // 'react/jsx-indent-props': ['error', 2],
-
-         // Validate JSX has key prop when in array or iterator
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/jsx-key.md
-  'react/jsx-key': 'off',
-         // Prevent usage of .bind() in JSX props
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/jsx-no-bind.md
-  'react/jsx-no-bind': [
-    'error', {
-    ignoreRefs: true,
-    allowArrowFunctions: true,
-    allowBind: false,
-  }
-  ],
-         // Prevent duplicate props in JSX
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/jsx-no-duplicate-props.md
-  'react/jsx-no-duplicate-props': ['off', {ignoreCase: false}],
-         // Prevent usage of unwrapped JSX strings
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/jsx-no-literals.md
-  'react/jsx-no-literals': 'off',
-         // Disallow undeclared variables in JSX
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/jsx-no-undef.md
-  'react/jsx-no-undef': 'error',
-         // Enforce propTypes declarations alphabetical sorting
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/sort-prop-types.md
-  'react/sort-prop-types': [
-    'off', {
-    ignoreCase: false,
-    callbacksLast: false,
-    requiredFirst: false,
-  }
-  ],
-         // Deprecated in favor of react/jsx-sort-props
-  'react/jsx-sort-prop-types': 'off',
-         // Enforce props alphabetical sorting
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/jsx-sort-props.md
-  'react/jsx-sort-props': [
-    'off', {
-    ignoreCase: false,
-    callbacksLast: false,
-    shorthandFirst: false,
-    shorthandLast: false,
-  }
-  ],
-         // Prevent React to be incorrectly marked as unused
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/jsx-uses-react.md
-  'react/jsx-uses-react': ['error'],
-         // Prevent variables used in JSX to be incorrectly marked as unused
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/jsx-uses-vars.md
-  'react/jsx-uses-vars': 'error',
-         // Prevent usage of dangerous JSX properties
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/no-danger.md
-  'react/no-danger': 'off',
-         // Prevent usage of deprecated methods
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/no-deprecated.md
-  'react/no-deprecated': ['error'],
-         // Prevent usage of setState in componentDidMount
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/no-did-mount-set-state.md
-  'react/no-did-mount-set-state': 'off',
-         // Prevent usage of setState in componentDidUpdate
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/no-did-update-set-state.md
-  'react/no-did-update-set-state': 'off',
-         // Prevent direct mutation of this.state
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/no-direct-mutation-state.md
-  'react/no-direct-mutation-state': 'error',
-         // Prevent usage of isMounted
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/no-is-mounted.md
-  'react/no-is-mounted': 'error',
-         // Prevent multiple component definition per file
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/no-multi-comp.md
-  'react/no-multi-comp': ['error', {ignoreStateless: true}],
-         // Prevent usage of setState
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/no-set-state.md
-  'react/no-set-state': 'off',
-         // Prevent using string references
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/no-string-refs.md
-  'react/no-string-refs': 'error',
-         // Prevent usage of unknown DOM property
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/no-unknown-property.md
-  'react/no-unknown-property': 'error',
-         // Prevent missing props validation in a React component definition
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/prop-types.md
-  'react/prop-types': ['off', {ignore: [], customValidators: [] }],
-         // Prevent missing React when using JSX
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/react-in-jsx-scope.md
-  'react/react-in-jsx-scope': 'error',
-         // Require render() methods to return something
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/require-render-return.md
-  'react/require-render-return': 'error',
-         // Prevent extra closing tags for components without children
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/self-closing-comp.md
-  'react/self-closing-comp': 'error',
-         // Enforce component methods order
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/sort-comp.md
-  'react/sort-comp': [
-    'error', {
-    order: [
-      'static-methods',
-      'lifecycle',
-      '/^on.+$/',
-      '/^(get|set)(?!(InitialState$|DefaultProps$|ChildContext$)).+$/',
-      'everything-else',
-      '/^render.+$/',
-      'render'
+{
+    "extends": [
+        "eslint:recommended",
+        "plugin:react/recommended",
+        "plugin:react-hooks/recommended",
+        "plugin:jsx-a11y/recommended"
     ],
-  }
-  ],
-  'react/wrap-multilines': 'off', // deprecated version
-
-         // Require that the first prop in a JSX element be on a new line when the element is multiline
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/jsx-first-prop-new-line.md
-  'react/jsx-first-prop-new-line': ['error', 'multiline'],
-         // Enforce spacing around jsx equals signs
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/jsx-equals-spacing.md
-  'react/jsx-equals-spacing': ['error', 'never'],
-         // Disallow target="_blank" on links
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/jsx-no-target-blank.md
-  'react/jsx-no-target-blank': 'error',
-         // prevent accidental JS comments from being injected into JSX as text
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/jsx-no-comment-textnodes.md
-  'react/jsx-no-comment-textnodes': 'error',
-  'react/no-comment-textnodes': 'off', // deprecated version
-
-         // disallow using React.render/ReactDOM.render's return value
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/no-render-return-value.md
-  'react/no-render-return-value': 'error',
-         // require a shouldComponentUpdate method, or PureRenderMixin
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/require-optimization.md
-  'react/require-optimization': ['off', {allowDecorators: [] }],
-         // Forbid certain props on Components
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/forbid-component-props.md
-  'react/forbid-component-props': ['off', {forbid: [] }],
-         // Prevent problem with children and props.dangerouslySetInnerHTML
-         // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/no-danger-with-children.md
-  'react/no-danger-with-children': 'off',
-  'no-console': ['error'],
-  'indent': ['off'],
-  'object-curly-spacing': ['off'],
-  'jsx-quotes': ['off'],
-  'react/prefer-es6-class': ['off'],
-  'react/require-extension': ['off'],
-  'react/jsx-indent-props': ['off'],
-  'react/prefer-stateless-function': ['error'],
-  'import/extensions': ['error', 'never', {"less": "always"}],
-  'no-unused-vars': ['off', {argsIgnorePattern: '^_'}],
-  'no-global-assign': ['error'],
-  'no-unsafe-negation': ['error'],
-  'no-underscore-dangle': ['error'],
-  'no-nested-ternary': ['off'],
-  'max-len': ['off'],
-  'new-cap': ['off'],
-  'no-tabs': ['off'],
-  'prefer-destructuring': ['off'],
-  'object-curly-newline': ['off'],
-  'padded-blocks': ['off'],
-  'eol-last': ['error'],
-  'function-paren-newline': ['off'],
-  'comma-dangle': ['off'],
-  'class-methods-use-this': ['off'],
-  'react/jsx-closing-tag-location': ['off'],
-  'jsx-a11y/anchor-is-valid': ['off'],
-  'react/jsx-wrap-multilines': ['off'],
-  'no-plusplus': ['off'],
-  'semi-style': ['off'],
-  'no-restricted-syntax': ['off'],
-  'no-useless-escape': ['off'],
-  'react/no-find-dom-node': ['off'],
-  'react/no-unescaped-entities': ['off'],
-  'camelcase': ['off'],
-  'no-bitwise': ['off'],
-  'no-return-assign': ['off'],
-  'prefer-promise-reject-errors': ['off'],
-  'react/default-props-match-prop-types': ['off'],
-  'jsx-a11y/no-noninteractive-element-interactions': ['off'],
-  'jsx-a11y/alt-text': ['off'],
-  'jsx-a11y/click-events-have-key-events': ['off'],
-  'jsx-a11y/no-static-element-interactions': ['off'],
-  'react/jsx-indent': ['off'],
-  'jsx-a11y/no-autofocus': ['off'],
-  'jsx-a11y/label-has-for': ['off'],
-  'no-buffer-constructor': ['off'],
-  'no-mixed-spaces-and-tabs': ['off'],
-  'spaced-comment': ['off'],
-  'no-multi-spaces': ['off'],
-  'switch-colon-spacing': ['off'],
-  'import/no-named-as-default': ['off'],
-  'import/no-named-as-default-member': ['off'],
-  'no-restricted-globals': ['off'],
-  'no-multi-assign': ['off'],
-  'jsx-a11y/iframe-has-title': ['off'],
-  'getter-return': ['off'],
-  'react/no-children-prop': ['off'],
-  'no-useless-return': ['off'],
-  'react/no-array-index-key': ['off'],
-  'arrow-parens': ['off'],
-  'react/require-default-props': ['off'],
-  'react/no-unused-prop-types': ['off'],
-  'react/jsx-max-props-per-line': ['off'],
-  'react/jsx-curly-spacing': ['off'],
-  'react/jsx-closing-bracket-location': ['off'],
-  'react/jsx-space-before-closing': ['off'],
-  'react/jsx-curly-brace-presence': ['off'],
-  'react/no-unused-state': ['off'],
-  'react/jsx-filename-extension': ['off'],
-  'no-prototype-builtins': ['error'],
-  'no-confusing-arrow': ['off'],
-  'import/newline-after-import': ['off'],
-  'global-require': ['off'],
-  'import/prefer-default-export': ['off'],
-  'no-unused-expressions': ['error', {"allowShortCircuit": false, "allowTernary": true}],
-  'prettier/prettier': ['off'],
-  'import/first': ['error', 'DISABLE-absolute-first'],
-  'react/jsx-tag-spacing': ['off'],
-  'react-hooks/rules-of-hooks': 'error',
-  'react-hooks/exhaustive-deps': 'warn',
+    "plugins": ["react", "react-hooks", "jsx-a11y"],
+    "rules": {
+        "react/react-in-jsx-scope": "off",
+        "react/prop-types": "off",
+        "jsx-a11y/click-events-have-key-events": "off",
+        "jsx-a11y/no-static-element-interactions": "off",
+        "no-unused-vars": ["error", { "varsIgnorePattern": "^_" }],
+        "no-case-declarations": "off",
+        "no-console": "error"
+    },
+    "parser": "@typescript-eslint/parser",
+    "parserOptions": {
+        "sourceType": "module",
+        "ecmaFeatures": {
+            "jsx": true
+        },
+        "project": "./tsconfig.json"
+    },
+    "env": {
+        "es6": true,
+        "browser": true,
+        "node": true
+    },
+    "settings": {
+        "react": {
+            "version": "detect"
+        }
+    }
 }
