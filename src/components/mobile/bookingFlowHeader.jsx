@@ -13,12 +13,15 @@ import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import EmbedSVG from 'Components/core/common/embedSVG';
 import Conditional from 'Components/core/common/conditional';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
-import searchIconSvg from 'Static/svg/feed-page';
+import searchIconSvg from 'Static/svg/feed-page.svg';
 import { strings } from 'Constants/strings';
 
 class BookingFlowHeader extends React.Component {
 	getStep = () => {
 		const { stage, pricing } = this.props;
+		if (!stage) {
+			return 1;
+		}
 		if (isFixedTypeProduct(pricing) || isFlexiProduct(pricing)) {
 			switch (stage) {
 				case BOOKING_FLOW_STAGE.SELECT:

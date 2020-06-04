@@ -36,7 +36,7 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import Alert from 'Components/desktop/alert';
 import Conditional from 'Components/core/common/conditional';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
-import FuturesBookingCard from 'Components/common/futuresBookingCard';
+import FuturesBookingCard from 'Components/desktop/futuresBookingCard';
 
 class ProductPageElements extends ProductPageBase {
 	productPageSvg = require('Static/svg/product.svg');

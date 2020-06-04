@@ -16,6 +16,7 @@ class ContentBookButtonElements extends React.Component {
 		booking: PropTypes.object.isRequired,
 		location: PropTypes.object.isRequired,
 		params: PropTypes.object.isRequired,
+		handleNextStepModalClick: PropTypes.func,
 	};
 
 	isProductAvailable = () => {
@@ -23,6 +24,24 @@ class ContentBookButtonElements extends React.Component {
 			product: { listingPrice },
 		} = this.props;
 		return Boolean(listingPrice);
+	};
+
+	isDiscountedFuturesAvailable = () => {
+		const {
+			product: { discountedFuturesListingPrice },
+		} = this.props;
+		return Boolean(discountedFuturesListingPrice);
+	};
+
+	handleCTAClick = () => {
+		const { handleNextStepModalClick } = this.props;
+		const isProductAvailable = this.isProductAvailable();
+		const isDiscountedFuturesAvailable = this.isDiscountedFuturesAvailable();
+		if (isProductAvailable && isDiscountedFuturesAvailable) {
+			handleNextStepModalClick();
+		} else {
+			this.routeToBookingFlow();
+		}
 	};
 
 	routeToBookingFlow = () => {
@@ -39,18 +58,23 @@ class ContentBookButtonElements extends React.Component {
 
 	render() {
 		const isProductAvailable = this.isProductAvailable();
-		return isProductAvailable ? (
+		const isDiscountedFuturesAvailable = this.isDiscountedFuturesAvailable();
+		const ctaText =
+			isDiscountedFuturesAvailable && !isProductAvailable
+				? strings.DISCOUNTED_FUTURE.CTA_TEXT
+				: strings.CBB_CTA;
+		return isProductAvailable || isDiscountedFuturesAvailable ? (
 			<div
 				className='book-now-wrapper block'
-				onClick={this.routeToBookingFlow}
+				onClick={this.handleCTAClick}
 			>
 				<a
 					className='book-now-wrapper block'
 					target={'_blank'}
-					onClick={this.routeToBookingFlow}
+					onClick={this.handleCTAClick}
 				>
 					<div className='book-now available'>
-						<LSpan>{strings.CBB_CTA}</LSpan>
+						<LSpan>{ctaText}</LSpan>
 					</div>
 				</a>
 			</div>

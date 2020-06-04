@@ -1324,5 +1324,11 @@ export const EN = {
 				ANSWER: 'They don’t! Redeem and use them at any time.',
 			},
 		},
+		REGULAR_BOOKING: {
+			HEADING: 'Headout Now',
+			SUB_TEXT:
+				'Select a date to make your booking. You you won’t be able to change dates for your bookings later.',
+		},
+		LEARN_MORE: 'Learn More',
 	},
 };

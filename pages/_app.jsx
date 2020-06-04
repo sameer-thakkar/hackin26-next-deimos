@@ -81,8 +81,8 @@ import {
 } from 'Constants/constants';
 
 /* Styles */
-import DesktopStyles from 'Static/less/desktop/desktopStyles.less';
-// import MobileStyles from 'Static/less/mobile/mobileStyles.less';
+// import DesktopStyles from 'Static/less/desktop/desktopStyles.less';
+import MobileStyles from 'Static/less/mobile/mobileStyles.less';
 
 /*Context*/
 

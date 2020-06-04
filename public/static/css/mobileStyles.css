@@ -1355,12 +1355,8 @@ p:not(.block):not(sup) {
 .product-page-descriptors .descriptor {
     text-align: center;
     margin: 0 2em;
-    min-width: 8.5em;
-    max-width: 8.5em;
 }
 .product-page-descriptors .descriptor .svg-image {
-    padding-bottom: 0.2em;
-    display: initial;
 }
 .product-page-descriptors .descriptor .svg-image svg {
     height: 3em;
@@ -1377,17 +1373,14 @@ p:not(.block):not(sup) {
     margin-right: 0;
 }
 .product-page-descriptors.scrollable-list {
-    white-space: nowrap;
     overflow: auto;
     width: 100vw;
     margin-left: -1.6rem;
 }
 .product-page-descriptors.scrollable-list .descriptor:first-child {
-    min-width: 9.8em;
     padding-left: 1.6rem;
 }
 .product-page-descriptors.scrollable-list .descriptor:last-child {
-    min-width: 9.8em;
     padding-right: 1.6rem;
 }
 .product-page-descriptors.scrollable-list::-webkit-scrollbar {
@@ -1395,7 +1388,6 @@ p:not(.block):not(sup) {
 }
 .product-page-descriptors .label {
     line-height: 1.2em;
-    white-space: normal;
 }
 .arrow-button-wrapper {
     position: relative;
@@ -3073,7 +3065,6 @@ a {
 .product-overview-wrapper-v2 .product-description-wrapper .product-price-wrapper .discount-percentage {
     float: right;
     border-radius: 2px;
-    background-image: linear-gradient(to bottom right, #5cdbfd, #4fc3f7);
     margin-top: 0.7em;
     text-align: center;
 }
@@ -3344,7 +3335,6 @@ a {
 }
 .product-content-wrapper .product-wrapper {
     position: relative;
-    padding: 1.4rem 1.6rem;
 }
 .product-content-wrapper .product-wrapper .sub-header {
     margin: 0 0 1.2em 0;

@@ -1,6 +1,7 @@
 @import './common';
 
 .product-overview-wrapper-v2 {
+	padding: 1.4rem 1.6rem;
 	.product-description-wrapper {
 		display: table;
 		width: 100%;
@@ -75,16 +76,12 @@
 			.discount-percentage {
 				float: right;
 				border-radius: 2px;
-				background-image: linear-gradient(
-					to bottom right,
-					rgb(92, 219, 253),
-					rgb(79, 195, 247)
-				);
+				background: @light-primary-green;
 				margin-top: 0.7em;
 				text-align: center;
 
 				span {
-					color: #fff;
+					color: @medium-green;
 					padding: 0em 0.8em;
 					line-height: 1.85em;
 					font-weight: 500;
