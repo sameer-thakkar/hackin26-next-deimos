@@ -1056,6 +1056,19 @@ export const JA = {
 		CANCELLATION_BEFORE_X_HOURS: '旅行日前の{0}時間まで無料キャンセル',
 		CANCELLATION_ANYTIME: '旅行日前いつでも無料キャンセル',
 	},
+	ATTRACTION_TRACKER_PAGE: {
+		HEADING: 'Live Status: Major Attractions Reopening Around the World',
+		CONTENT: {
+			TOP:
+				'This is a list of all the important attractions and cultural hot-spots of the world and their current status. Theme parks, museums and attractions in countries such as Japan, Australia, Italy and more have started to open up with new ticketing and safety guidelines.',
+			MIDDLE:
+				'While some landmarks are still closed, we can’t wait to see their status turn green to open. And when it does, you can bet Headout will be there to help you experience the best of it.',
+			END: 'Until then, stay safe and be healthy.',
+		},
+		OPEN_IN_NEW_TAB: 'Open in a new tab',
+		LIVE: 'Live Status Updates',
+		TRACK_ATTRACTION: 'Check Attraction Status',
+	},
 	HEADOUT_FROM_HOME: {
 		TITLE: "Bored inside? Don't be.",
 		DESC:

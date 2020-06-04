@@ -1131,12 +1131,12 @@ export const IT = {
 		INSTRUCTIONS: 'To sign in, tap the button in the email we sent to {0}',
 	},
 	ATTRACTION_TRACKER_PAGE: {
-		HEADING: 'Live Status: Major Attractions Around the World',
+		HEADING: 'Live Status: Major Attractions Reopening Around the World',
 		CONTENT: {
 			TOP:
-				'In the midst of the COVID-19 pandemic, we are maintaining a list of all the important cultural hot-spots of the world and their current status.',
+				'This is a list of all the important attractions and cultural hot-spots of the world and their current status. Theme parks, museums and attractions in countries such as Japan, Australia, Italy and more have started to open up with new ticketing and safety guidelines.',
 			MIDDLE:
-				"The majority of these landmarks are CLOSED as of now but we can't wait to see their status turn green to OPEN. And when it does, you can bet Headout will be there to help you experience the best of it.",
+				'While some landmarks are still closed, we can’t wait to see their status turn green to open. And when it does, you can bet Headout will be there to help you experience the best of it.',
 			END: 'Until then, stay safe and be healthy.',
 		},
 		OPEN_IN_NEW_TAB: 'Open in a new tab',
