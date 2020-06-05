@@ -2,7 +2,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import withCookies from 'HOC/withCookies';
-import ProductPageBase, { connectProductPage } from '../common/productPage';
+import ProductPageBase, {
+	connectProductPage,
+	handleDiscountedFuturesCTA,
+} from '../common/productPage';
 import LazyGMap, { GMap } from 'Components/core/common/lazyGMap';
 import ProductOverview from 'Components/mobile/productOverview';
 import DangerousHTML from 'Components/core/common/dangerousHTML';
@@ -40,6 +43,8 @@ import Modal from 'Components/core/common/modal';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
 import ProductPriceSection from 'Components/mobile/productPriceSection';
 import LP from 'Components/core/common/localizedTags/localizedParagraph';
+import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import { withRouter } from 'next/router';
 
 class ProductPageElements extends ProductPageBase {
 	static propTypes = {
@@ -78,6 +83,22 @@ class ProductPageElements extends ProductPageBase {
 		this.setState({
 			overlayVisible: false,
 		});
+	};
+
+	routeToBookingFlow = () => {
+		const {
+			product: { id },
+			router: {
+				query: { lang },
+			},
+		} = this.props;
+		if (typeof window !== 'undefined') {
+			const { protocol, hostname } = window.location;
+			window.location = `${protocol}//${hostname}${getBookingFlowUrl({
+				productId: id,
+				lang,
+			})}`;
+		}
 	};
 
 	handleNextStepModalClick = val => {
@@ -273,7 +294,7 @@ class ProductPageElements extends ProductPageBase {
 			cookies,
 			onOpenDiscountedFuturesModal,
 			pricing,
-			booking,
+			router,
 		} = this.props;
 		const {
 			overlayVisible,
@@ -395,7 +416,10 @@ class ProductPageElements extends ProductPageBase {
 													.REGULAR_BOOKING.SUB_TEXT
 											}
 										</LP>
-										<div className='button-container'>
+										<div
+											className='button-container'
+											onClick={this.routeToBookingFlow}
+										>
 											<LSpan>
 												{strings.BBC_CTA_SELECT_DATE}
 											</LSpan>
@@ -417,7 +441,15 @@ class ProductPageElements extends ProductPageBase {
 										<ul className='pitch-section'>
 											{this.renderDiscountedFuturesPitch()}
 										</ul>
-										<div className='button-container futures'>
+										<div
+											className='button-container futures'
+											onClick={() =>
+												handleDiscountedFuturesCTA({
+													lang,
+													product,
+												})
+											}
+										>
 											<LSpan>
 												{
 													strings.DISCOUNTED_FUTURE
@@ -685,5 +717,5 @@ class ProductPageElements extends ProductPageBase {
 	}
 }
 
-const ProductPage = connectProductPage(ProductPageElements);
+const ProductPage = withRouter(connectProductPage(ProductPageElements));
 export default withCookies(ProductPage);

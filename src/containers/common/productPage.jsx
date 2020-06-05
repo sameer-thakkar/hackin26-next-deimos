@@ -19,6 +19,7 @@ import ReviewUtils from 'Utils/reviewUtils';
 import Gen from 'Utils/gen';
 import Analytics from 'Utils/analytics';
 import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
+import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 
 class ProductPageElements extends React.Component {
 	static propTypes = {
@@ -188,7 +189,22 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 });
 
+const handleDiscountedFuturesCTA = ({ product, lang }) => {
+	const { id } = product;
+	let filteredLang = lang;
+	if (lang === 'en') {
+		filteredLang = '';
+	}
+	if (typeof window !== 'undefined') {
+		const { protocol, hostname } = window.location;
+		window.location = `${protocol}//${hostname}${getBookingFlowUrl({
+			productId: id,
+			lang: filteredLang,
+		})}?isDiscountedFutures=1`;
+	}
+};
+
 const connectProductPage = connect(mapStateToProps, mapDispatchToProps);
 const serverFunctions = {};
 export default ProductPageElements;
-export { serverFunctions, connectProductPage };
+export { serverFunctions, connectProductPage, handleDiscountedFuturesCTA };

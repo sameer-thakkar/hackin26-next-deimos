@@ -71,6 +71,7 @@ class Product extends Record({
 	topReviews: null,
 	tourType: null,
 	url: null,
+	variants: null,
 	venueId: null,
 	vendorSanitaryInfo: null,
 	vendorSanitaryImages: null,
@@ -127,6 +128,7 @@ class Product extends Record({
 	public averageRating?: number;
 	public reviewCount?: number;
 	public topReviews?: List<Review>;
+	public variants: object;
 	public vendorSanitaryInfo?: string;
 	public vendorSanitaryImages?: List<string>;
 

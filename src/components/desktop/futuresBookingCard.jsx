@@ -1,6 +1,7 @@
 /* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
+import { withRouter } from 'next/router';
 
 /* Components/Containers */
 import LP from 'Components/core/common/localizedTags/localizedParagraph';
@@ -34,8 +35,16 @@ const renderDiscountedFuturesPitch = () =>
 		/>
 	));
 
-const FuturesBookingCard = ({ product, onOpenDiscountedFuturesModal }) => {
+const FuturesBookingCard = ({
+	product,
+	onOpenDiscountedFuturesModal,
+	handleDiscountedFuturesCTA,
+	router,
+}) => {
 	const { listingPrice } = product;
+	const {
+		query: { lang },
+	} = router;
 	return (
 		<div className='futures-booking-card-container'>
 			<EmbedSvg
@@ -66,7 +75,12 @@ const FuturesBookingCard = ({ product, onOpenDiscountedFuturesModal }) => {
 				product={product}
 				isDiscountedFutures={true}
 			/>
-			<FullWidthButton text={strings.DISCOUNTED_FUTURE.CTA_TEXT} />
+			<FullWidthButton
+				text={strings.DISCOUNTED_FUTURE.CTA_TEXT}
+				onClick={handleDiscountedFuturesCTA}
+				product={product}
+				lang={lang}
+			/>
 			<BestPriceGuaranteed />
 			<Conditional if={!listingPrice}>
 				<div className='discount-future-container'>
@@ -80,6 +94,7 @@ const FuturesBookingCard = ({ product, onOpenDiscountedFuturesModal }) => {
 FuturesBookingCard.propTypes = {
 	product: PropTypes.object,
 	onOpenDiscountedFuturesModal: PropTypes.func,
+	handleDiscountedFuturesCTA: PropTypes.func,
 };
 
-export default FuturesBookingCard;
+export default withRouter(FuturesBookingCard);

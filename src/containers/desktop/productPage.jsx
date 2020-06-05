@@ -2,7 +2,10 @@ import React from 'react';
 import { List } from 'immutable';
 import exitIntentDetector from 'ouibounce';
 import { sendAlertData } from 'Utils/subscriptionUtils';
-import ProductPageBase, { connectProductPage } from '../common/productPage';
+import ProductPageBase, {
+	connectProductPage,
+	handleDiscountedFuturesCTA,
+} from '../common/productPage';
 import LazyGMap from 'Components/core/common/lazyGMap';
 import Lspan from 'Components/core/common/localizedTags/localizedSpan';
 import BookButtonCard from './bookButtonCard';
@@ -388,6 +391,9 @@ class ProductPageElements extends ProductPageBase {
 										product={product}
 										onOpenDiscountedFuturesModal={
 											onOpenDiscountedFuturesModal
+										}
+										handleDiscountedFuturesCTA={
+											handleDiscountedFuturesCTA
 										}
 									/>
 								</Conditional>
