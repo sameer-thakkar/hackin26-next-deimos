@@ -7,6 +7,7 @@ import classNames from 'classnames';
 import withRedux from 'next-redux-wrapper';
 import { Provider } from 'react-redux';
 import { fromJS } from 'immutable';
+
 /* Redux Store/Thunks */
 import { setServerPageStatus } from 'Actions/serverStatus';
 import { changeLanguage } from 'Actions/language';
@@ -20,6 +21,7 @@ import { changeCurrency } from 'Actions/currency';
 import { changeUserProfileType } from 'Actions/user';
 import { getDomainConfig } from 'Thunks/domain';
 import configureStore from '../src/store/configureStore';
+
 /* Utilities */
 import StateUtils from 'Utils/stateUtils';
 import initCookies from 'Utils/initialiseCookies';
@@ -35,7 +37,6 @@ import EnvUtils from 'Utils/envUtils';
 import 'Utils/nodeFillers';
 import {
 	doesCurrentRouteIncludeString,
-	doesURIIncludeString,
 	getCurrencyFromUrl,
 	getLanguageFromUrl,
 	getLocationObjectFromRouter,
@@ -44,8 +45,10 @@ import {
 	getApiString,
 } from 'Utils/urlUtils';
 import { redirectTo } from 'Utils/redirectUtils';
+
 /* Server Functions */
 import { ErrorCode } from 'Server/errors';
+
 /* Components/Containers */
 import { GoogleTranslate } from 'Components/common/googleTranslate';
 import Footer from 'Containers/common/footer';
@@ -64,9 +67,9 @@ import FacebookSDK from 'Components/common/facebookSDK';
 import Conditional from 'Components/core/common/conditional';
 import PageLoader from 'Components/core/common/pageLoader';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
-import BuyHeadoutCreditsPopup from 'Containers/common/buyHeadoutCreditsPopup';
 import DiscountedFuturesModal from 'Containers/common/discountedFuturesModal';
 import Error from './_error';
+
 /* Constants */
 import {
 	ACTIVE_LANGUAGE_CODES,
@@ -74,10 +77,6 @@ import {
 	CUSTOM_DIMENSIONS_KEYS,
 } from 'Constants/constants';
 import { ProfileType } from 'Models/user';
-
-/* Styles */
-// import DesktopStyles from 'Static/less/desktop/desktopStyles.less';
-import MobileStyles from 'Static/less/mobile/mobileStyles.less';
 
 /*Context*/
 
@@ -146,15 +145,15 @@ const updateCurrency = async (store, cookies, ctx) => {
 	);
 };
 
-const fetchCitiesForStore = async store => {
+const fetchCitiesForStore = async (store) => {
 	await store.dispatch(fetchCities());
 };
 
-const fetchCurrenciesForStore = async store => {
+const fetchCurrenciesForStore = async (store) => {
 	await store.dispatch(fetchCurrencies());
 };
 
-const fetchLanguagesForStore = async store => {
+const fetchLanguagesForStore = async (store) => {
 	await store.dispatch(fetchLanguages());
 };
 
@@ -259,7 +258,7 @@ class AppElements extends App {
 
 	selfRef = React.createRef();
 
-	setShowTimerPopUp = value => {
+	setShowTimerPopUp = (value) => {
 		this.setState({
 			showTimerPopUp: value,
 		});
@@ -309,12 +308,14 @@ class AppElements extends App {
 		const mobileHeaderHeight = Gen.getHeightForContainerInPixels(
 			Gen.getNodeFromClassName('mobile-header'),
 		);
-		elem.style.paddingTop = `${mobileHeaderHeight +
+		elem.style.paddingTop = `${
+			mobileHeaderHeight +
 			(Gen.checkTimerBannerStrip()
 				? Gen.getHeightForContainerInPixels(
 						Gen.getNodeFromClassName('timer-banner'),
 				  )
-				: 0)}px`;
+				: 0)
+		}px`;
 	};
 
 	handleUrlParameters = () => {
@@ -326,7 +327,7 @@ class AppElements extends App {
 		!PlatformUtils.isDesktop() &&
 		doesCurrentRouteIncludeString('tour', this.props.location);
 
-	shouldShowStickyHeaderFooter = location =>
+	shouldShowStickyHeaderFooter = (location) =>
 		getSourceFromUrl(location) !== 'ios_app' &&
 		getSourceFromUrl(location) !== 'android_app';
 
@@ -430,11 +431,6 @@ class AppElements extends App {
 						currentPage={currentPage}
 					/>
 					<LoginModal location={location} />
-					<Conditional
-						if={!doesURIIncludeString('category/2453', location)}
-					>
-						<BuyHeadoutCreditsPopup />
-					</Conditional>
 					<DiscountedFuturesModal />
 				</GoogleTranslate>
 			</Provider>
@@ -525,8 +521,8 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 };
 
 const AppWithRedux = withRedux(configureStore, {
-	serializeState: state => state.toJS(),
-	deserializeState: state => fromJS(state),
+	serializeState: (state) => state.toJS(),
+	deserializeState: (state) => fromJS(state),
 })(AppElements);
 
 export default AppWithRedux;
