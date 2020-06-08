@@ -16,6 +16,7 @@ import StateUtils from 'Utils/stateUtils';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
 import ReviewUtils from 'Utils/reviewUtils';
+import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
 
 class ReviewsPageElements extends React.PureComponent {
 	static propTypes = {
@@ -97,6 +98,9 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	onUrlChange({ id }) {
 		dispatch(fetchProduct({ id }));
 		dispatch(fetchPricing({ productId: id, lang: ownProps.params.lang }));
+	},
+	onOpenDiscountedFuturesModal() {
+		dispatch(openDiscountedFuturesModal());
 	},
 });
 

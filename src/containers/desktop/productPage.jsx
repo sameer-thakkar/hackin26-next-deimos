@@ -27,7 +27,6 @@ import {
 import { strings } from 'Constants/strings';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import EmbedSvg from 'Components/core/common/embedSVG';
-import Sticky from 'Components/core/common/sticky';
 import PageLoader from 'Components/core/common/pageLoader';
 import ReviewUtils from 'Utils/reviewUtils';
 import ProductAnalytics from 'Components/common/productAnalytics';

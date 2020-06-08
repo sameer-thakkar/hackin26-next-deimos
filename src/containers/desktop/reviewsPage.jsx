@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import withCookies from 'HOC/withCookies';
 import ReviewsPageBase, { connectReviewsPage } from '../common/reviewsPage';
 import ReviewSection from 'Components/desktop/reviewSection';
 import WishlistModal from 'Components/desktop/wishlistModal';
@@ -8,10 +9,15 @@ import ReviewUtils from 'Utils/reviewUtils';
 import ProductUtils from 'Utils/productUtils';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import Sticky from 'Components/core/common/sticky';
 import HeadoutPitch from 'Components/common/headoutPitch';
 import BookButtonCard from './bookButtonCard';
 import HelmetUtilities from 'Utils/helmetUtils';
+import Conditional from 'Components/core/common/conditional';
+import FuturesBookingCard from 'Components/desktop/futuresBookingCard';
+import { handleDiscountedFuturesCTA } from 'Containers/common/productPage';
+import SideBarAlert from 'Components/desktop/sideBarAlert';
+import { ALERT_TYPE, INVENTORY_ALERT } from 'Constants/constants';
+import { sendAlertData } from 'Utils/subscriptionUtils';
 
 class ReviewsPageElements extends ReviewsPageBase {
 	userReviews = ReviewUtils.getReviewsWithImageUrls(
@@ -27,14 +33,20 @@ class ReviewsPageElements extends ReviewsPageBase {
 			reviews,
 			params,
 			host,
-			booking,
+			onOpenDiscountedFuturesModal,
 			helmetFunctions,
+			cookies
 		} = this.props;
 		if (!product || !reviews) {
 			return <PageLoader />;
 		}
 
-		const { name } = product;
+		const { id, name, discountedFuturesListingPrice, listingPrice, city } = product;
+		const { code } = city;
+		const isInventoryAvailable = Boolean(listingPrice);
+		const isDiscountedFuturesAvailable = Boolean(
+			discountedFuturesListingPrice,
+		);
 		const productLink = ProductUtils.getCanonicalURL({
 			product,
 			paramLang: params.lang,
@@ -54,7 +66,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 									className='product-link'
 									href={productLink}
 								>
-									<a className='product-link'>
+									<a className='product-link' >
 										<span>{strings.BROWSE_PRODUCT}</span>
 									</a>
 								</Link>
@@ -71,18 +83,52 @@ class ReviewsPageElements extends ReviewsPageBase {
 							</div>
 						</div>
 						<div style={{ width: '32em' }}>
-							<Sticky>
-								<div className='product-wrapper-right'>
-									{booking ? (
-										<BookButtonCard
-											product={product}
-											host={host}
-											booking={booking}
-										/>
-									) : null}
-									<HeadoutPitch host={host} />
-								</div>
-							</Sticky>
+							<div className='product-wrapper-right'>
+								<Conditional if={discountedFuturesListingPrice}>
+									<FuturesBookingCard
+										product={product}
+										onOpenDiscountedFuturesModal={
+											onOpenDiscountedFuturesModal
+										}
+										handleDiscountedFuturesCTA={
+											handleDiscountedFuturesCTA
+										}
+									/>
+								</Conditional>
+								<Conditional if={listingPrice}>
+									<BookButtonCard
+										cookies={cookies}
+										product={product}
+										host={host}
+									/>
+								</Conditional>
+								{isInventoryAvailable ||
+								isDiscountedFuturesAvailable ? (
+									''
+								) : (
+									<SideBarAlert
+										tourId={id}
+										imageSvgSymbol='emailBox'
+										alertHeader={
+											INVENTORY_ALERT.ALERT_HEADER
+										}
+										alertContent={
+											INVENTORY_ALERT.ALERT_CONTENT
+										}
+										buttonText={INVENTORY_ALERT.BUTTON_TEXT}
+										buttonColor={
+											INVENTORY_ALERT.BUTTON_COLOR
+										}
+										sendAlertData={sendAlertData}
+										alertType={
+											ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT
+										}
+										currentCityCode={code}
+									/>
+								)}
+								{/*<SupportCard currentCity={this.props.currentCity} />*/}
+								<HeadoutPitch host={host} />
+							</div>
 						</div>
 					</div>
 				</div>
@@ -92,7 +138,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 	}
 }
 
-const makeDesktopReviewsPage = comp => connectReviewsPage(comp);
+const makeDesktopReviewsPage = comp => withCookies(connectReviewsPage(comp));
 
 const ReviewsPage = makeDesktopReviewsPage(ReviewsPageElements);
 
