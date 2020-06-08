@@ -42,7 +42,7 @@ import { fetchCategoryFeed } from 'Thunks/feed';
 /* Constants */
 import { PAGE_TYPES } from 'Constants/constants';
 
-const CategoryPage = props => {
+const CategoryPage = (props) => {
 	return PlatformUtils.isDesktop() ? (
 		<CategoryPageDesktop {...props} />
 	) : (
@@ -51,19 +51,18 @@ const CategoryPage = props => {
 };
 
 CategoryPage.getInitialProps = async ({
-	store,
-	query,
-	pathname,
-	req,
-	asPath,
-	res,
-}) => {
+										  store,
+										  query,
+										  pathname,
+										  req,
+										  asPath,
+										  res,
+									  }) => {
 	const categoryId = query.id || query.categoryId;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { href } = location;
 	const params = query;
-	let storeDispatchers = []
 	/* PrePush Server Functions */
 	if (categoryId) {
 		await store.dispatch(
@@ -88,7 +87,7 @@ CategoryPage.getInitialProps = async ({
 		}
 		const categoryTags = category.get('tags').toJS();
 		const filteredTags = fromJS((currentQuery.get('tags') || '').split(','))
-			.filter(item => categoryTags.indexOf(item) === -1)
+			.filter((item) => categoryTags.indexOf(item) === -1)
 			.toJS()
 			.join(',');
 		const correctQuery =
@@ -113,17 +112,13 @@ CategoryPage.getInitialProps = async ({
 			redirectTo(res, correctUrl);
 		}
 	}
-
-	storeDispatchers.push(store.dispatch(
-		fetchCities()
-	),store.dispatch(
+	await store.dispatch(fetchCities());
+	await store.dispatch(
 		fetchCategoriesByCityCodeWithDepth({
 			cityCode,
 			lang: params.lang,
 		}),
-	));
-	await Promise.all(storeDispatchers);
-
+	);
 	const state = store.getState();
 	const citiesMap = StateUtils.getCitiesMap(state);
 	if (!citiesMap.get(cityCode)) renderError(res, 404);
@@ -135,17 +130,19 @@ CategoryPage.getInitialProps = async ({
 		params,
 	});
 	let indexingInfo = isNoIndex({ store, params: query, location });
-	storeDispatchers = []
 	if (categoryId) {
 		if (PlatformUtils.isDesktop()) {
-			storeDispatchers.push(store.dispatch(
+			await store.dispatch(
 				fetchCategoryFeed({ categoryId, depth: 1, lang: params.lang }),
-			))
-
+			);
 		} else {
-			storeDispatchers.push(store.dispatch(
-				fetchCategoryFeed({ categoryId, depth: 1, lang: params.lang }),
-			));
+			await store.dispatch(
+				fetchCategoriesByIdWithDepth({
+					categoryId,
+					depth: 1,
+					lang: params.lang,
+				}),
+			);
 		}
 	}
 	const isSuperCategory = CategoryUtils.isSuperCategory({
@@ -211,49 +208,47 @@ CategoryPage.getInitialProps = async ({
 			params,
 		});
 		if (PlatformUtils.isDesktop()) {
-			storeDispatchers.push(changePage(PAGE_TYPES.TOUR_LIST),
-				store.dispatch(
-					fetchCategoriesByCityCodeWithDepth({
-						cityCode: currentCityCode,
-						depth: 3,
-						lang: params.lang,
-					}),
-				),
-				store.dispatch(
-					fetchProductList({
-						cityCode: currentCityCode,
-						params: queryParams,
-						limit: 24,
-						lang: params.lang,
-						req,
-					}),
-				)
+			await store.dispatch(changePage(PAGE_TYPES.TOUR_LIST));
+			// await store.dispatch(changeCity({cityCode: currentCityCode}));
+			await store.dispatch(
+				fetchCategoriesByCityCodeWithDepth({
+					cityCode: currentCityCode,
+					depth: 3,
+					lang: params.lang,
+				}),
 			);
-
+			await store.dispatch(
+				fetchProductList({
+					cityCode: currentCityCode,
+					params: queryParams,
+					limit: 24,
+					lang: params.lang,
+					req,
+				}),
+			);
 		} else {
 			if (categoryId) {
-				storeDispatchers.push(store.dispatch(
+				await store.dispatch(
 					fetchCategoryAndProductsByCategoryId({
 						categoryId,
 						queryParams,
 						lang: params.lang,
-					}))
+					}),
 				);
 			} else {
-				storeDispatchers.push(store.dispatch(
+				await store.dispatch(
 					fetchProductList({
 						cityCode,
 						params: queryParams,
 						lang: params.lang,
 						req,
 					}),
-				));
+				);
 			}
-			storeDispatchers.push(fetchCities())
-			storeDispatchers.push(changePage(PAGE_TYPES.TOUR_LIST));
+			await store.dispatch(fetchCities());
+			await store.dispatch(changePage(PAGE_TYPES.TOUR_LIST));
 			// await store.dispatch(changeCity({cityCode}));
 		}
-		await Promise.all(storeDispatchers);
 	}
 	return {
 		location,
