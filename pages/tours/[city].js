@@ -42,7 +42,7 @@ import { fetchCategoryFeed } from 'Thunks/feed';
 /* Constants */
 import { PAGE_TYPES } from 'Constants/constants';
 
-const CategoryPage = props => {
+const CategoryPage = (props) => {
 	return PlatformUtils.isDesktop() ? (
 		<CategoryPageDesktop {...props} />
 	) : (
@@ -87,7 +87,7 @@ CategoryPage.getInitialProps = async ({
 		}
 		const categoryTags = category.get('tags').toJS();
 		const filteredTags = fromJS((currentQuery.get('tags') || '').split(','))
-			.filter(item => categoryTags.indexOf(item) === -1)
+			.filter((item) => categoryTags.indexOf(item) === -1)
 			.toJS()
 			.join(',');
 		const correctQuery =
@@ -112,16 +112,13 @@ CategoryPage.getInitialProps = async ({
 			redirectTo(res, correctUrl);
 		}
 	}
-
-	let storeDispatchers = [];
-	storeDispatchers.push(
-		fetchCities(),
+	await store.dispatch(fetchCities());
+	await store.dispatch(
 		fetchCategoriesByCityCodeWithDepth({
 			cityCode,
 			lang: params.lang,
-		})
-	)
-
+		}),
+	);
 	const state = store.getState();
 	const citiesMap = StateUtils.getCitiesMap(state);
 	if (!citiesMap.get(cityCode)) renderError(res, 404);
@@ -135,23 +132,19 @@ CategoryPage.getInitialProps = async ({
 	let indexingInfo = isNoIndex({ store, params: query, location });
 	if (categoryId) {
 		if (PlatformUtils.isDesktop()) {
-			storeDispatchers.push(store.dispatch(
+			await store.dispatch(
 				fetchCategoryFeed({ categoryId, depth: 1, lang: params.lang }),
-			));
+			);
 		} else {
-			storeDispatchers.push(
-				store.dispatch(
-					fetchCategoriesByIdWithDepth({
-						categoryId,
-						depth: 1,
-						lang: params.lang,
-					}),
-				)
+			await store.dispatch(
+				fetchCategoriesByIdWithDepth({
+					categoryId,
+					depth: 1,
+					lang: params.lang,
+				}),
 			);
 		}
 	}
-	await Promise.all(storeDispatchers);
-
 	const isSuperCategory = CategoryUtils.isSuperCategory({
 		store,
 		location,
@@ -214,19 +207,17 @@ CategoryPage.getInitialProps = async ({
 			location,
 			params,
 		});
-		storeDispatchers = []
 		if (PlatformUtils.isDesktop()) {
-			storeDispatchers.push(store.dispatch(changePage(PAGE_TYPES.TOUR_LIST)));
+			await store.dispatch(changePage(PAGE_TYPES.TOUR_LIST));
 			// await store.dispatch(changeCity({cityCode: currentCityCode}));
-			storeDispatchers.push(store.dispatch(
+			await store.dispatch(
 				fetchCategoriesByCityCodeWithDepth({
 					cityCode: currentCityCode,
 					depth: 3,
 					lang: params.lang,
 				}),
-			));
-
-			storeDispatchers.push(store.dispatch(
+			);
+			await store.dispatch(
 				fetchProductList({
 					cityCode: currentCityCode,
 					params: queryParams,
@@ -234,32 +225,29 @@ CategoryPage.getInitialProps = async ({
 					lang: params.lang,
 					req,
 				}),
-			));
-
-			await Promise.all(storeDispatchers);
+			);
 		} else {
-			storeDispatchers = [];
 			if (categoryId) {
-				storeDispatchers.push(store.dispatch(
+				await store.dispatch(
 					fetchCategoryAndProductsByCategoryId({
 						categoryId,
 						queryParams,
 						lang: params.lang,
 					}),
-				));
+				);
 			} else {
-				storeDispatchers.push(store.dispatch(
+				await store.dispatch(
 					fetchProductList({
 						cityCode,
 						params: queryParams,
 						lang: params.lang,
 						req,
 					}),
-				));
+				);
 			}
-			storeDispatchers.push(store.dispatch(fetchCities()));
-			storeDispatchers.push(changePage(PAGE_TYPES.TOUR_LIST))
-			await Promise.all(storeDispatchers);
+			await store.dispatch(fetchCities());
+			await store.dispatch(changePage(PAGE_TYPES.TOUR_LIST));
+			// await store.dispatch(changeCity({cityCode}));
 		}
 	}
 	return {
