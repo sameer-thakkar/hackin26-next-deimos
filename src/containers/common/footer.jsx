@@ -203,6 +203,16 @@ class FooterElements extends React.Component {
 						</div>
 						<div>
 							<Link
+								as={'/buy-gift-credits'}
+								href={'/buy-gift-credits'}
+							>
+								<a rel='noreferrer noopener' target='_blank'>
+									{strings.FT_BUY_GIFT}
+								</a>
+							</Link>
+						</div>
+						<div>
+							<Link
 								as={`${
 									languageCode ? `/${languageCode}` : ''
 								}/help`}

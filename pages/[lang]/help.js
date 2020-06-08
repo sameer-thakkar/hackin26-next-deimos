@@ -9,7 +9,7 @@ import HelpPageMobile from 'Containers/mobile/helpPage';
 import PlatformUtils from 'Utils/platformUtils';
 
 const HelpPage = () => {
-	return PlatformUtils.isDesktop() ? <HelpPageDesktop /> : <HelpPageMobile />
+	return PlatformUtils.isDesktop() ? <HelpPageDesktop /> : <HelpPageMobile />;
 };
 
 export default HelpPage;

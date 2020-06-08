@@ -66,6 +66,9 @@ export const getPrivacyPolicyLink = ({ host }) => {
 };
 
 export const isWhitelabel = ({ host }) => {
+	if (host.includes('goheadout.com')) {
+		return false;
+	}
 	switch (host) {
 		case 'www.localhost.com':
 		case 'www.test-headout.com':

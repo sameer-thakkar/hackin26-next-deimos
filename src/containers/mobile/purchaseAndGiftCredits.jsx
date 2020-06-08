@@ -38,7 +38,11 @@ import {
 	getRequestParams,
 } from 'Utils/purchaseAndGiftCreditsUtils';
 import StateUtils from 'Utils/stateUtils';
-import { constructCityURL } from 'Utils/urlUtils';
+import {
+	constructCityURL,
+	getLocationObjectFromRouter,
+	getSourceFromUrl,
+} from 'Utils/urlUtils';
 import ImageUtils from 'Utils/imageUtils';
 import LocalStore from 'Utils/localStoreUtils';
 import Analytics from 'Utils/analytics';
@@ -236,6 +240,10 @@ class PurchaseAndGiftCredits extends Component {
 	refMainWrapper = React.createRef();
 	refSlabSelection = React.createRef();
 	customAmountSection = React.createRef();
+
+	shouldShowLogoComponent = location =>
+		getSourceFromUrl(location) !== 'ios_app' &&
+		getSourceFromUrl(location) !== 'android_app';
 
 	renderSplashScreen = () => (
 		<div
@@ -465,7 +473,7 @@ class PurchaseAndGiftCredits extends Component {
 			categoryMap,
 			citiesMap,
 			cityCodes,
-			categoryIds,
+			location,
 		} = this.props;
 		const { localSymbol, precision } = currenciesMap.get(selectedCurrency);
 		const slabsAndDiscountRelation = getSlabsAndDenominationInformation({
@@ -518,7 +526,9 @@ class PurchaseAndGiftCredits extends Component {
 				className={`purchase-and-gift-credits-main-container`}
 				ref={this.refMainWrapper}
 			>
-				{this.renderLogo()}
+				<Conditional if={this.shouldShowLogoComponent(location)}>
+					{this.renderLogo()}
+				</Conditional>
 				<HelmetUtilities {...this.props.helmetFunctions} />
 				{this.renderSplashScreen()}
 				<div className='purchase-credits-heading-and-chat-section'>
@@ -700,29 +710,34 @@ PurchaseAndGiftCredits.propTypes = {
 	categoryMap: PropTypes.instanceOf(Map).isRequired,
 };
 
-const mapStateToProps = state => ({
-	creditsDiscountedSlabs: StateUtils.getCreditsDiscountedSlabs(state),
-	creditsDiscountedDenominations: StateUtils.getCreditsDiscountedDenominations(
-		state,
-	),
-	creditsPurchaseRedirectionStatus: StateUtils.getCreditsPurchaseRedirectionStatus(
-		state,
-	),
-	supportedCurrencyCodes: StateUtils.getSupportedCurrencyForPurchaseCredit(
-		state,
-	),
-	currenciesMap: StateUtils.getCurrenciesMap(state),
-	currencyCurrencyCode: ifValidCurrencyCode(
-		StateUtils.getCurrentCurrency(state),
-		StateUtils.getSupportedCurrencyForPurchaseCredit(state),
-	)
-		? StateUtils.getCurrentCurrency(state)
-		: 'USD',
-	currentCityCode: StateUtils.getCurrentCityCode(state),
-	cityCodes: StateUtils.getDiscoverableCityCodes(state),
-	citiesMap: StateUtils.getCitiesMap(state),
-	categoryMap: StateUtils.getCategoryMap(state),
-});
+const mapStateToProps = (state, ownProps) => {
+	const { query, pathname, asPath } = ownProps.router;
+	const location = getLocationObjectFromRouter(query, pathname, asPath);
+	return {
+		location,
+		creditsDiscountedSlabs: StateUtils.getCreditsDiscountedSlabs(state),
+		creditsDiscountedDenominations: StateUtils.getCreditsDiscountedDenominations(
+			state,
+		),
+		creditsPurchaseRedirectionStatus: StateUtils.getCreditsPurchaseRedirectionStatus(
+			state,
+		),
+		supportedCurrencyCodes: StateUtils.getSupportedCurrencyForPurchaseCredit(
+			state,
+		),
+		currenciesMap: StateUtils.getCurrenciesMap(state),
+		currencyCurrencyCode: ifValidCurrencyCode(
+			StateUtils.getCurrentCurrency(state),
+			StateUtils.getSupportedCurrencyForPurchaseCredit(state),
+		)
+			? StateUtils.getCurrentCurrency(state)
+			: 'USD',
+		currentCityCode: StateUtils.getCurrentCityCode(state),
+		cityCodes: StateUtils.getDiscoverableCityCodes(state),
+		citiesMap: StateUtils.getCitiesMap(state),
+		categoryMap: StateUtils.getCategoryMap(state),
+	};
+};
 
 const mapDispatchToProps = {
 	onCurrencyChange: changeCurrency,

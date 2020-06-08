@@ -1124,12 +1124,12 @@ export const DE = {
 		INSTRUCTIONS: 'To sign in, tap the button in the email we sent to {0}',
 	},
 	ATTRACTION_TRACKER_PAGE: {
-		HEADING: 'Live Status: Major Attractions Around the World',
+		HEADING: 'Live Status: Major Attractions Reopening Around the World',
 		CONTENT: {
 			TOP:
-				'In the midst of the COVID-19 pandemic, we are maintaining a list of all the important cultural hot-spots of the world and their current status.',
+				'This is a list of all the important attractions and cultural hot-spots of the world and their current status. Theme parks, museums and attractions in countries such as Japan, Australia, Italy and more have started to open up with new ticketing and safety guidelines.',
 			MIDDLE:
-				"The majority of these landmarks are CLOSED as of now but we can't wait to see their status turn green to OPEN. And when it does, you can bet Headout will be there to help you experience the best of it.",
+				'While some landmarks are still closed, we can’t wait to see their status turn green to open. And when it does, you can bet Headout will be there to help you experience the best of it.',
 			END: 'Until then, stay safe and be healthy.',
 		},
 		OPEN_IN_NEW_TAB: 'Open in a new tab',
@@ -1141,5 +1141,123 @@ export const DE = {
 		DESC:
 			'Kein Problem – mit Headout können Sie die Welt bequem von Ihrem Sofa aus entdecken.',
 		CTA: 'LOS GEHTS',
+	},
+	PURCHASE_AND_GIFT_CREDITS: {
+		HEADING:
+			'Mit Headout Credits können Sie bald wieder die Welt entdecken – flexibel, einfach, preisgünstig.',
+		IS_GIFT_CREDITS: 'Möchten Sie die Credits verschenken?',
+		SELECT_CURRENCY:
+			'Wählen Sie die Währung und den gewünschten Betrag aus',
+		FAQ: 'Häufig gestellte Fragen',
+		CHAT_SECTION: {
+			HEADING: 'Nutzen Sie unseren Live-Chat',
+			SUB_TEXT: 'Sollten Sie Fragen haben,',
+		},
+		CHAT_WITH_US: 'nutzen Sie unseren Live-Chat.',
+		TOP_EXPERIENCES: 'Die besten Erlebnisse',
+		SLAB_TABS: {
+			PRICE_GET: '{0} für',
+			PRICE_PAY: '{0} erhalten',
+			BOOSTER_TEXT: 'Verkaufsschlager',
+			DISCOUNT_FIXED: '{0} % Rabatt',
+			DISCOUNT_CUSTOM: 'Bis zu 20 % Rabatt',
+			SELECT_AMOUNT: 'Anderer Betrag',
+			SELECT_AMOUNT_MODAL: 'Geben Sie den gewünschten Betrag ein',
+		},
+		PITCH: {
+			SAVE_MONEY: {
+				HEADING: 'Sparen Sie 20 % – Sie haben es sich verdient',
+				SUB_TEXT:
+					'Die Zeit des Zuhausebleibens ist bald vorbei. Damit Sie die Welt wieder so richtig erleben können, bieten wir Ihnen in den nächsten 7 Tagen 20 % Rabatt auf Credits an. Los gehts!',
+			},
+			VALIDITY: {
+				HEADING: 'Flexibel und einfach die Welt entdecken',
+				SUB_TEXT:
+					'Die gekauften Credits können jederzeit und für wirklich jedes Erlebnis überall auf der Welt verwendet werden.',
+			},
+			GIFT: {
+				HEADING: 'Das perfekte Geschenk für Sie und andere',
+				SUB_TEXT:
+					'Schenken Sie sich selbst oder Ihren Liebsten mit Headout Credits eine aussichtsvolle Zukunft voller Erlebnisse – wir brauchen schließlich alle etwas, auf das wir uns freuen können.',
+			},
+		},
+		REDEEM: {
+			SUNGLASSES_FACE: {
+				HEADING: '1. Credits kaufen',
+				SUB_TEXT:
+					'Nach dem Kauf erhalten Sie eine E-Mail zur Bestätigung, dass der Betrag Ihrem Headout-Konto gutgeschrieben wurde.',
+			},
+			EXPLODING_HEAD: {
+				HEADING: '2. Erlebnis auswählen',
+				SUB_TEXT:
+					'Wann immer Sie wieder reisen möchten, wählen Sie einfach Ihr gewünschtes Erlebnis aus. Ihre Credits sind ein Leben lang gültig.',
+			},
+			MONEY_MOUTH: {
+				HEADING: '3. Geld sparen und die Welt sehen',
+				SUB_TEXT:
+					'Bei der Buchung werden Ihre Credits automatisch an der Kasse für Sie verrechnet – Ihr Abenteuer kann beginnen.',
+			},
+		},
+		FAQ_QUESTIONS: {
+			WHAT_IS_HEADOUT: {
+				QUESTION: 'Was ist Headout?',
+				ANSWER:
+					'Unsere Welt zu erleben, ist ein grundlegender Bestandteil für unser gemeinsames Glück. Headout ist eine Online-Plattform für Erlebnisse mit dem Ziel, diese glücklichere Welt zu ermöglichen. Um überall für Unterhaltung und Freude zu sorgen, bieten wir hochwertige Erlebnisse für Menschen auf der ganzen Welt an.',
+			},
+			REDEEM_CREDITS: {
+				QUESTION: 'Wie können Credits eingelöst oder genutzt werden?',
+				ANSWER:
+					'Nach dem Kauf der Credits erhalten Sie eine E-Mail mit weiteren Informationen zur Einlösung. Ihre Credits werden Ihrem Konto sofort gutgeschrieben und können jederzeit sowie überall für den Kauf von beliebigen Erlebnissen verwendet werden. Ganz einfach und ohne Bedingungen.',
+			},
+			SEND_AS_GIFT: {
+				QUESTION: 'Wie werden verschenkte Credits zugestellt?',
+				ANSWER:
+					'Wenn Sie die Geschenkoption wählen, können Sie den Namen und die E-Mail-Adresse der Person angeben, der Sie mit den Credits eine Freude machen möchten. Der Beschenkte erhält dann eine E-Mail von Headout mit weiteren Informationen zum Geschenk und zur Verwendung. Sie erhalten ebenfalls eine E-Mail als Kaufs- und Zustellungsbestätigung Ihres Geschenks.',
+			},
+			EXPIRY: {
+				QUESTION:
+					'Haben diese Credits eine begrenzte Gültigkeitsdauer?',
+				ANSWER:
+					'Nein, die Credits können zu einem beliebigen Zeitpunkt eingelöst und verwendet werden.',
+			},
+			TERMS_AND_CONDITION: {
+				QUESTION: 'Wie lauten die Nutzungsbedingungen?',
+				ANSWER:
+					'Es gibt keine. Das einzige, was Sie beachten müssen, ist, dass die Credits erst 4 Wochen nach dem Kauf eingelöst werden können.',
+			},
+			CHAT: {
+				QUESTION: 'Wo finde ich noch mehr Infos dazu?',
+				ANSWER: 'Ganz einfach:',
+			},
+		},
+		CUSTOM_AMOUNT_SECTION: {
+			SELF_CREDIT: {
+				HEADING: 'Geben Sie den gewünschten Betrag ein',
+				SUB_TEXT:
+					'Sie erhalten bis zu 20 % Rabatt auf den gewünschten Betrag',
+			},
+			GIFT_CREDIT: {
+				HEADING: 'Geben Sie den gewünschten Betrag ein',
+				SUB_TEXT:
+					'Sie erhalten bis zu 20 % Rabatt auf den gewünschten Betrag',
+			},
+			CREDITS_GAINED_TEXT: {
+				SELF_CREDIT: 'Sie zahlen',
+				GIFT_CREDIT: 'Sie zahlen',
+				TO_GET: 'und erhalten',
+				DISCOUNT_PERCENT: '. Sie sparen {0} %!',
+			},
+		},
+		CTA_TEXT: {
+			GET_CREDITS: 'Headout Credits kaufen',
+			BUY_NOW: 'Jetzt bezahlen',
+		},
+		BANNER: {
+			HEADING:
+				'Das Reisen geht wieder los: Erleben Sie mit den Ersparnissen von heute die Welt von morgen.',
+			SUB_TEXT:
+				'Erhalten Sie bis zu 20 % Rabatt auf Headout Credits und verwenden Sie Ihre Credits jederzeit, für jedes Erlebnis, überall und ohne Bedingungen.',
+			CTA: 'Headout Credits kaufen',
+		},
 	},
 };

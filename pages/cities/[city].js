@@ -41,6 +41,8 @@ const CityPage = props => {
 };
 
 CityPage.getInitialProps = async ({ store, query, req, res }) => {
+	const storeDispatchers = [];
+
 	/* PrePush Server Functions */
 	await store.dispatch(fetchCities()).then(() => {
 		const host = StateUtils.getHost(store.getState());
@@ -59,19 +61,22 @@ CityPage.getInitialProps = async ({ store, query, req, res }) => {
 	const { city, lang } = query;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentCityCode = Gen.getSanitizedCityName(city);
-	await store.dispatch(changePage(PAGE_TYPES.CITY_FEED));
-	await store.dispatch(changeCity({ cityCode: currentCityCode }));
-	await Promise.all([
-		store.dispatch(fetchCities()),
-		store.dispatch(
-			fetchCityFeed({
-				cityCode: currentCityCode,
-				depth: 1,
-				lang,
-			})),
-	]);
+
+	storeDispatchers.push(store.dispatch(
+		changePage(PAGE_TYPES.CITY_FEED)),
+		store.dispatch(changePage(PAGE_TYPES.CITY_FEED)),
+		Promise.all([
+			store.dispatch(fetchCities()),
+			store.dispatch(
+				fetchCityFeed({
+					cityCode: currentCityCode,
+					depth: 1,
+					lang,
+				})),
+		])
+	)
 	if (PlatformUtils.isDesktop()) {
-		await Promise.all([
+		storeDispatchers.push(Promise.all([
 			store.dispatch(fetchSuperCategoriesAll({ lang })),
 			store.dispatch(
 				fetchProductList({
@@ -87,10 +92,11 @@ CityPage.getInitialProps = async ({ store, query, req, res }) => {
 					params: `platform=${BANNERS_PLATFORM.DESKTOP}`,
 				}),
 			),
-		]);
+		])
+	)
 
 	} else {
-		await Promise.all([
+		storeDispatchers.push(Promise.all([
 			store.dispatch(
 				fetchProductList({
 					cityCode: currentCityCode,
@@ -111,10 +117,11 @@ CityPage.getInitialProps = async ({ store, query, req, res }) => {
 					params: `platform=${BANNERS_PLATFORM.MOBILE}`,
 				}),
 			),
-		]);
+		]))
 
 	}
 
+	await Promise.all(storeDispatchers);
 	return {
 		params: query,
 		helmetFunctions: {

@@ -20,7 +20,10 @@
 		overflow: hidden;
 		background: @core-lightest-gray;
 		opacity: 0;
-		.core-transition(opacity 1s ease-in);
+		-webkit-transition: opacity 1s ease !important;
+		-moz-transition: opacity 1s ease !important;
+		-ms-transition: opacity 1s ease !important;
+		-o-transition: opacity 1s ease !important;
 
 		.core-carousel-image {
 			width: 100%;

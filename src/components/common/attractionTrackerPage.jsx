@@ -1,5 +1,6 @@
 import React from 'react';
 import Header from 'Components/common/helpPage/helpPageHeader';
+import HelmetUtilities from 'Utils/helmetUtils';
 import { strings } from 'Constants/strings';
 import LH1 from 'Components/core/common/localizedTags/localizedHeading1';
 import LP from 'Components/core/common/localizedTags/localizedParagraph';
@@ -7,7 +8,7 @@ import Conditional from 'Components/core/common/conditional';
 import PlatformUtils from 'Utils/platformUtils';
 import { ATTRACTION_TRACKER_AIRTABLE_LINK } from 'Constants/constants';
 
-const AttractionTrackerPage = () => {
+const AttractionTrackerPage = ({ isMobile }) => {
 	const getContentSection = () =>
 		Object.entries(strings.ATTRACTION_TRACKER_PAGE.CONTENT).map(
 			([key, value]) => (
@@ -18,6 +19,12 @@ const AttractionTrackerPage = () => {
 		);
 	return (
 		<>
+			<HelmetUtilities
+				metaDescription='COVID-19 Attractions Opening exhaustive database. Find an extensive list of all major attractions reopening across the world after COVID-19. • Reopening Dates • Safety Guidelines • New Rules • Online Tickets'
+				isNoIndex={false}
+				title='Tourist Attractions Reopening Post COVID-19 [LIVE UPDATES]'
+				canonicalUrl='https://www.headout.com/help/attractions-tracker'
+			/>
 			<Header />
 			<div className='attraction-page-tracker'>
 				<div className='content-container'>
@@ -40,8 +47,13 @@ const AttractionTrackerPage = () => {
 					<div className='tracker-container'>
 						<div className='iframe-container'>
 							<iframe
+								title='airtable-embed'
 								className='airtable-embed'
-								src={ATTRACTION_TRACKER_AIRTABLE_LINK}
+								src={
+									isMobile
+										? ATTRACTION_TRACKER_AIRTABLE_LINK.MOBILE
+										: ATTRACTION_TRACKER_AIRTABLE_LINK.DESKTOP
+								}
 								frameBorder='0'
 								onmousewheel=''
 								width='100%'

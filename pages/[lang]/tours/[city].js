@@ -112,13 +112,16 @@ CategoryPage.getInitialProps = async ({
 			redirectTo(res, correctUrl);
 		}
 	}
-	await store.dispatch(fetchCities());
-	await store.dispatch(
+
+	let storeDispatchers = [];
+	storeDispatchers.push(
+		fetchCities(),
 		fetchCategoriesByCityCodeWithDepth({
 			cityCode,
 			lang: params.lang,
-		}),
-	);
+		})
+	)
+
 	const state = store.getState();
 	const citiesMap = StateUtils.getCitiesMap(state);
 	if (!citiesMap.get(cityCode)) renderError(res, 404);
@@ -132,19 +135,23 @@ CategoryPage.getInitialProps = async ({
 	let indexingInfo = isNoIndex({ store, params: query, location });
 	if (categoryId) {
 		if (PlatformUtils.isDesktop()) {
-			await store.dispatch(
+			storeDispatchers.push(store.dispatch(
 				fetchCategoryFeed({ categoryId, depth: 1, lang: params.lang }),
-			);
+			));
 		} else {
-			await store.dispatch(
-				fetchCategoriesByIdWithDepth({
-					categoryId,
-					depth: 1,
-					lang: params.lang,
-				}),
+			storeDispatchers.push(
+				store.dispatch(
+					fetchCategoriesByIdWithDepth({
+						categoryId,
+						depth: 1,
+						lang: params.lang,
+					}),
+				)
 			);
 		}
 	}
+	await Promise.all(storeDispatchers);
+
 	const isSuperCategory = CategoryUtils.isSuperCategory({
 		store,
 		location,
@@ -207,17 +214,19 @@ CategoryPage.getInitialProps = async ({
 			location,
 			params,
 		});
+		storeDispatchers = []
 		if (PlatformUtils.isDesktop()) {
-			await store.dispatch(changePage(PAGE_TYPES.TOUR_LIST));
+			storeDispatchers.push(store.dispatch(changePage(PAGE_TYPES.TOUR_LIST)));
 			// await store.dispatch(changeCity({cityCode: currentCityCode}));
-			await store.dispatch(
+			storeDispatchers.push(store.dispatch(
 				fetchCategoriesByCityCodeWithDepth({
 					cityCode: currentCityCode,
 					depth: 3,
 					lang: params.lang,
 				}),
-			);
-			await store.dispatch(
+			));
+
+			storeDispatchers.push(store.dispatch(
 				fetchProductList({
 					cityCode: currentCityCode,
 					params: queryParams,
@@ -225,29 +234,32 @@ CategoryPage.getInitialProps = async ({
 					lang: params.lang,
 					req,
 				}),
-			);
+			));
+
+			await Promise.all(storeDispatchers);
 		} else {
+			storeDispatchers = [];
 			if (categoryId) {
-				await store.dispatch(
+				storeDispatchers.push(store.dispatch(
 					fetchCategoryAndProductsByCategoryId({
 						categoryId,
 						queryParams,
 						lang: params.lang,
 					}),
-				);
+				));
 			} else {
-				await store.dispatch(
+				storeDispatchers.push(store.dispatch(
 					fetchProductList({
 						cityCode,
 						params: queryParams,
 						lang: params.lang,
 						req,
 					}),
-				);
+				));
 			}
-			await store.dispatch(fetchCities());
-			await store.dispatch(changePage(PAGE_TYPES.TOUR_LIST));
-			// await store.dispatch(changeCity({cityCode}));
+			storeDispatchers.push(store.dispatch(fetchCities()));
+			storeDispatchers.push(changePage(PAGE_TYPES.TOUR_LIST))
+			await Promise.all(storeDispatchers);
 		}
 	}
 	return {

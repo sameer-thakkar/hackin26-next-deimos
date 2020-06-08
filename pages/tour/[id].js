@@ -9,7 +9,7 @@ import ProductPageMobile from 'Containers/mobile/productPage';
 import ProductPageBase, {
 	connectProductPage,
 } from 'Containers/common/productPage';
-import embedScript from 'Components/common/embedScript';
+import embedStructuredData from 'Components/common/embedStructuredData';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
@@ -60,17 +60,16 @@ class ProductPageElements extends ProductPageBase {
 	}
 }
 
-ProductPageElements.getMetaScript = ({ product, lang, slots, isServer }) => {
+ProductPageElements.getMetaScript = ({ product, lang, slots }) => {
 	const schemaMetaData = ProductUtils.getSiteMapMetaData({
 		product,
 		lang,
 		slots,
 	});
-	return embedScript({
+	return embedStructuredData({
 		id: 'productPageSchemaScript',
 		type: 'application/ld+json',
-		scriptAsString: JSON.stringify(schemaMetaData),
-		isServer,
+		scriptAsString: JSON.stringify(schemaMetaData)
 	});
 };
 
@@ -91,6 +90,23 @@ ProductPageElements.getInitialProps = async (ctx) => {
 	if (!isNumericProductId(id)) {
 		renderError(res, 404);
 	}
+	let storeDispatchers = []
+	storeDispatchers.push(store.dispatch(fetchCities()),store.dispatch(changePage(PAGE_TYPES.PRODUCT)),store.dispatch(resetBookingStore({ id })))
+
+	storeDispatchers.push(
+		store.dispatch(fetchProduct({ id, lang, req })),
+		store.dispatch(fetchSimilarProducts({ id, lang, req })),
+		store.dispatch(fetchSlots({ id, forDays: 10 })),
+		store.dispatch(fetchReviewsByTgid({ tgId: id, limit: 10 })),
+		store.dispatch(fetchReviewsByTgid({
+			tgId: id,
+			filterType: REVIEW_FILTER_TYPE.TOP,
+		}))
+	)
+
+	await Promise.all(
+		storeDispatchers
+	);
 
 	/* PrePush Server Functions */
 	const checkForRedirect = await fetch(
@@ -129,21 +145,8 @@ ProductPageElements.getInitialProps = async (ctx) => {
 	if (checkForRedirect) {
 		return {};
 	}
-	/* PreRender Server Functions */
 
-	await store.dispatch(fetchCities());
-	await store.dispatch(changePage(PAGE_TYPES.PRODUCT));
-	await store.dispatch(resetBookingStore({ id }));
-	await store.dispatch(fetchProduct({ id, lang, req }));
-	await store.dispatch(fetchSimilarProducts({ id, lang, req }));
-	await store.dispatch(fetchSlots({ id, forDays: 10 }));
-	await store.dispatch(fetchReviewsByTgid({ tgId: id, limit: 10 }));
-	await store.dispatch(
-		fetchReviewsByTgid({
-			tgId: id,
-			filterType: REVIEW_FILTER_TYPE.TOP,
-		}),
-	);
+	await Promise.all(storeDispatchers)
 
 	const getTitle = ({ store, params }) =>
 		ProductUtils.getProductPageTitle(
@@ -191,8 +194,7 @@ ProductPageElements.getInitialProps = async (ctx) => {
 		return ProductPageElements.getMetaScript({
 			product,
 			lang: params.lang,
-			slots,
-			isServer: true,
+			slots
 		});
 	};
 

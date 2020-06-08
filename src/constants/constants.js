@@ -1153,8 +1153,12 @@ export const LOCAL_STORE_CREDIT_REFUND_KEYS = {
 	REFUNDED: 'refund_initiated',
 };
 
-export const ATTRACTION_TRACKER_AIRTABLE_LINK =
-	'https://airtable.com/embed/shr5RXwkYHbVmxQ4T?backgroundColor=gray&viewControls=on';
+export const ATTRACTION_TRACKER_AIRTABLE_LINK = {
+	DESKTOP:
+		'https://airtable.com/embed/shrxPunRNi4o7WOoD?backgroundColor=gray&viewControls=on',
+	MOBILE:
+		'https://airtable.com/embed/shraqmmKupJPPesvY?backgroundColor=gray&viewControls=on',
+};
 
 export const QUERY_PARAM = {
 	CURRENCY_CODE: 'currencyCode',

@@ -2,6 +2,7 @@
 import React from 'react';
 import Head from 'next/head';
 import { connect } from 'react-redux';
+import stringToReactElement from 'htmr';
 
 /* Utilities */
 import { replaceTestingEnvURLwithProductionURL } from 'Utils/urlUtils';
@@ -54,13 +55,14 @@ const HelmetUtilities = props => {
 					}
 				/>
 			}
-			{scripts ? scripts : null}}{metaTagString ? metaTagString : null}
+			{scripts ? <script {...scripts} /> : null}
+			{metaTagString ? stringToReactElement(metaTagString) : null}
 		</Head>
 	);
 };
 
-const mapStateToProps = (state) => ({
-	host : StateUtils.getHost(state)
+const mapStateToProps = state => ({
+	host: StateUtils.getHost(state),
 });
 
 export default connect(mapStateToProps, null)(HelmetUtilities);

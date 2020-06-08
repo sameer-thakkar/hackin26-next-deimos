@@ -35,7 +35,6 @@
 		.header-first-row {
 			display: flex;
 			height: 4em;
-			.-transition(all, 0.3s, linear);
 
 			.left {
 				display: flex;
@@ -208,7 +207,7 @@
 					.core-transform(scaleY(0));
 					transform-origin: top;
 					overflow: hidden;
-					.core-transition(all 0.2s ease-in-out 0s);
+					.core-transition(all 0.2s ease-in-out 0s) !important;
 					.-opacity(0);
 
 					&.popup-center-align {

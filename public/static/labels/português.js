@@ -1043,12 +1043,12 @@ export const PT = {
 		INSTRUCTIONS: 'To sign in, tap the button in the email we sent to {0}',
 	},
 	ATTRACTION_TRACKER_PAGE: {
-		HEADING: 'Live Status: Major Attractions Around the World',
+		HEADING: 'Live Status: Major Attractions Reopening Around the World',
 		CONTENT: {
 			TOP:
-				'In the midst of the COVID-19 pandemic, we are maintaining a list of all the important cultural hot-spots of the world and their current status.',
+				'This is a list of all the important attractions and cultural hot-spots of the world and their current status. Theme parks, museums and attractions in countries such as Japan, Australia, Italy and more have started to open up with new ticketing and safety guidelines.',
 			MIDDLE:
-				"The majority of these landmarks are CLOSED as of now but we can't wait to see their status turn green to OPEN. And when it does, you can bet Headout will be there to help you experience the best of it.",
+				'While some landmarks are still closed, we can’t wait to see their status turn green to open. And when it does, you can bet Headout will be there to help you experience the best of it.',
 			END: 'Until then, stay safe and be healthy.',
 		},
 		OPEN_IN_NEW_TAB: 'Open in a new tab',
@@ -1060,5 +1060,121 @@ export const PT = {
 		DESC:
 			'Não fique mais. Nós da Headout encontramos uma maneira para você explorar o mundo do seu sofá.',
 		CTA: 'VAMOS LÁ!',
+	},
+	PURCHASE_AND_GIFT_CREDITS: {
+		HEADING:
+			'Com os Créditos Headout você explora o mundo novamente da maneira mais fácil e flexível, além de fazer economia.',
+		IS_GIFT_CREDITS: 'É um presente?',
+		SELECT_CURRENCY: 'Selecione a moeda e o valor',
+		FAQ: 'Perguntas frequentes',
+		CHAT_SECTION: {
+			HEADING: 'Entre em nosso chat',
+			SUB_TEXT: 'Caso tenha alguma pergunta',
+		},
+		CHAT_WITH_US: 'entrar em nosso chat aqui.',
+		TOP_EXPERIENCES: 'Melhores Experiências',
+		SLAB_TABS: {
+			PRICE_GET: 'Adquira {0}',
+			PRICE_PAY: 'por {0}',
+			BOOSTER_TEXT: 'Mais popular',
+			DISCOUNT_FIXED: 'Economize {0}%',
+			DISCOUNT_CUSTOM: 'Economize até 20%',
+			SELECT_AMOUNT: 'Escolha um valor',
+			SELECT_AMOUNT_MODAL: 'Insira o total que gostaria de adquirir',
+		},
+		PITCH: {
+			SAVE_MONEY: {
+				HEADING: 'Economize 20% porque você merece',
+				SUB_TEXT:
+					'Sabemos que você mal pode esperar para sair por aí. E temos mais uma boa razão para isso. Nos próximos 7 dias, você pode adquirir nossos créditos com 20% de desconto. Vamos nessa!',
+			},
+			VALIDITY: {
+				HEADING: 'Fácil e com flexibilidade',
+				SUB_TEXT:
+					'Uma vez adquiridos, seus créditos podem ser usados quando você quiser, em qualquer experiência, em qualquer lugar do mundo.',
+			},
+			GIFT: {
+				HEADING:
+					'Um presente perfeito, para você ou para quem você ama',
+				SUB_TEXT:
+					'Com os Créditos Headout, você pode se presentear ou presentear a quem você ama com um futuro cheio de incríveis experiências. Afinal, são motivos assim que alegram nosso futuro!',
+			},
+		},
+		REDEEM: {
+			SUNGLASSES_FACE: {
+				HEADING: '1. Adquira os créditos',
+				SUB_TEXT:
+					'Ao finalizar a compra, você receberá um e-mail para confirmar o valor que foi adicionado a sua conta Headout.',
+			},
+			EXPLODING_HEAD: {
+				HEADING: '2. Escolha uma experiência',
+				SUB_TEXT:
+					'Quando estiver pronto para planejar sua viagem, escolha uma experiência que deseja realizar. Seus créditos não têm data de validade.',
+			},
+			MONEY_MOUTH: {
+				HEADING: '3. Economize e se divirta',
+				SUB_TEXT:
+					'Durante a reserva de uma experiência, seus créditos serão automaticamente adicionados na compra e você estará pronto para a aventura!',
+			},
+		},
+		FAQ_QUESTIONS: {
+			WHAT_IS_HEADOUT: {
+				QUESTION: 'O que é a Headout?',
+				ANSWER:
+					'Aventurar-se no mundo em que vivemos é fundamental para a felicidade coletiva. Headout é uma plataforma de experiências online e nossa missão é desbloquear a felicidade do mundo, conectando experiências de alta qualidade com as pessoas e dando-lhes a oportunidade de se divertirem e se inspirarem.',
+			},
+			REDEEM_CREDITS: {
+				QUESTION: 'Como posso trocar ou usar os créditos?',
+				ANSWER:
+					'Ao adquirir os créditos, você receberá um e-mail com instruções de como trocá-los. Os créditos serão adicionados a sua conta imediatamente e podem ser usados na compra de qualquer experiência em qualquer lugar e a qualquer momento. Sem condições determinadas.',
+			},
+			SEND_AS_GIFT: {
+				QUESTION: 'Se quiser presentear alguém, como funciona o envio?',
+				ANSWER:
+					'Se selecionar a opção presente, você pode adicionar o nome e o e-mail da pessoa a quem quer presentear. A pessoa receberá, então, um e-mail da Headout com os detalhes do presente e instruções sobre como usar os créditos. E você receberá um e-mail confirmando a compra e a entrega do presente.',
+			},
+			EXPIRY: {
+				QUESTION: 'Os créditos têm data de validade?',
+				ANSWER: 'Não! Você pode trocá-los quando quiser.',
+			},
+			TERMS_AND_CONDITION: {
+				QUESTION: 'Quais são os termos e condições?',
+				ANSWER:
+					'Não há termos e condições. A única coisa que deve considerar é que a troca dos créditos só pode ser feita após 4 semanas depois de adquirí-los.',
+			},
+			CHAT: {
+				QUESTION: 'Onde consigo mais informações?',
+				ANSWER: 'É fácil, basta',
+			},
+		},
+		CUSTOM_AMOUNT_SECTION: {
+			SELF_CREDIT: {
+				HEADING: 'Insira o valor que gostaria de adquirir',
+				SUB_TEXT:
+					'Você receberá até 20% de desconto no valor total a pagar',
+			},
+			GIFT_CREDIT: {
+				HEADING: 'Insira o valor que gostaria de adquirir',
+				SUB_TEXT:
+					'Você receberá até 20% de desconto no valor total a pagar',
+			},
+			CREDITS_GAINED_TEXT: {
+				SELF_CREDIT: 'Você paga',
+				GIFT_CREDIT: 'Você paga',
+				TO_GET: 'para adquirir',
+				DISCOUNT_PERCENT: '. {0}% de economia!',
+			},
+		},
+		CTA_TEXT: {
+			GET_CREDITS: 'Adquira Créditos Headout',
+			BUY_NOW: 'Pagar agora',
+		},
+		BANNER: {
+			HEADING:
+				'Vamos viajar novamente! Economize hoje para explorar o mundo amanhã.',
+			SUB_TEXT:
+				'Receba até 20% de desconto nos Créditos Headout. Você pode usá-los para reservar qualquer experiência em qualquer lugar e a qualquer momento. Sem condições determinadas.',
+			CTA: 'Adquirir Créditos Headout',
+		},
 	},
 };

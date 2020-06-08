@@ -1,3 +1,18 @@
+/* 
+    Disable animations on all elements to disable weird behaviour.
+    If we want to show transition, add !important (CSS specifity takes precedence) to enable transition
+    After succesfull migration to NextJJ remove.
+    1.) Remove all the transitions without !important
+    2.) Remove the block below.
+    3.) Remove !important.
+*/
+*{
+    -webkit-transition: none !important;
+    -moz-transition: none !important;
+    -o-transition: none !important;
+    transition: none !important;
+}
+
 @import '../core/desktop/main';
 @import 'common';
 @import 'bootstrap';

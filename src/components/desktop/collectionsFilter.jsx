@@ -58,9 +58,11 @@ class CollectionsFilter extends React.PureComponent {
 				const tempParent = this.getCategoryById(
 					parentCategoryIds.first(),
 				);
-				parentCategoryIds = tempParent.get('parentIds');
-				if (tempParent.get('super') || parentBreadCrumbs.size >= 3) {
-					break;
+				if (tempParent) {
+					parentCategoryIds = tempParent.get('parentIds');
+					if (tempParent.get('super') || parentBreadCrumbs.size >= 3) {
+						break;
+					}
 				}
 			}
 		}
