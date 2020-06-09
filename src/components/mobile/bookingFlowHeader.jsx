@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import PropTypes from 'prop-types';
 import DateUtils from 'Utils/dateUtils';
 import Gen from 'Utils/gen';
@@ -92,12 +93,14 @@ class BookingFlowHeader extends React.Component {
 					</div>
 				</div>
 				<Conditional if={!isNonHeadoutWhitelabel({ host })}>
-					<a className='header-chat-button' href={'/help'}>
-						<EmbedSVG
-							path={searchIconSvg}
-							symbolID='help-icon-mobile'
-						/>
-					</a>
+					<Link href={'/help'} to={'/help'}>
+						<a className='header-chat-button' href={'/help'}>
+							<EmbedSVG
+								path={searchIconSvg}
+								symbolID='help-icon-mobile'
+							/>
+						</a>
+					</Link>
 				</Conditional>
 			</div>
 		);

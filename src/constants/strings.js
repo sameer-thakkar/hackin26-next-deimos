@@ -8,6 +8,7 @@ import { PT } from 'Static/labels/português';
 import { NL } from 'Static/labels/nederlands';
 import { ZH } from 'Static/labels/chinese';
 import { JA } from 'Static/labels/japanese';
+import { KO } from 'Static/labels/korean';
 
 export const strings =
 	new LocalizedStrings({
@@ -20,4 +21,5 @@ export const strings =
 		nl: NL,
 		zh: ZH,
 		ja: JA,
+		ko: KO,
 	}) || EN;

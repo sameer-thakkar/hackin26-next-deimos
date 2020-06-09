@@ -6,12 +6,9 @@ import { Image } from '@headout/aer';
 import { setBookingDate } from 'Actions/booking';
 import EmbedSvg from 'Components/core/common/embedSVG';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import ContentBookButton from 'Components/desktop/contentBookButton';
 import BestPriceGuaranteed from 'Components/desktop/bestPriceGuaranteed';
-import { DISNEY_SHOWS_PRODUCT_IDS } from 'Constants/constants';
 import DualMonthCalendar from './dualMonthBookingCalendar';
 import StateUtils from 'Utils/stateUtils';
-import Gen from 'Utils/gen';
 import ImageUtils from 'Utils/imageUtils';
 import { strings } from 'Constants/strings';
 import DateUtils from 'Utils/dateUtils';
@@ -19,8 +16,6 @@ import Conditional from 'Components/core/common/conditional';
 import { CashbackBlock } from 'Components/common/cashbackBlock';
 import ProductPageSvg from 'Static/svg/product-page.svg';
 import TourBasicPriceWrapper from 'Components/desktop/tourBasicPriceWrapper';
-
-const NUMBER_OF_TICKET_DOTS = 19;
 
 class BookButtonCardClass extends React.PureComponent {
 	static propTypes = {
@@ -49,9 +44,14 @@ class BookButtonCardClass extends React.PureComponent {
 	};
 
 	getDateSelector = () => {
-		const { selectedDate } = this.props.booking;
-		const text = selectedDate
-			? DateUtils.formatUsingMoment(selectedDate, 'ddd, MMM D YYYY')
+		const { booking } = this.props;
+		let dateSelected;
+		if (booking) {
+			const { selectedDate } = booking;
+			dateSelected = selectedDate;
+		}
+		const text = dateSelected
+			? DateUtils.formatUsingMoment(dateSelected, 'ddd, MMM D YYYY')
 			: strings.BBC_CTA_SELECT_DATE;
 		return (
 			<div
@@ -159,7 +159,7 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const mapDispatchToProps = dispatch => ({
+const mapDispatchToProps = (dispatch) => ({
 	onDateChange({ id, date }) {
 		dispatch(setBookingDate({ id, date }));
 	},

@@ -602,6 +602,7 @@ export const ACTIVE_LANGUAGE_CODES = [
 	'nl',
 	'zh',
 	'ja',
+	'ko',
 ];
 
 export const DISNEY_SHOWS_PRODUCT_IDS = [2832, 3023];

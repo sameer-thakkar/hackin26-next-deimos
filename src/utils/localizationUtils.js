@@ -8,6 +8,7 @@ import 'moment/locale/pt';
 import 'moment/locale/nl';
 import 'moment/locale/zh-cn';
 import 'moment/locale/ja';
+import 'moment/locale/ko';
 import { COOKIE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 

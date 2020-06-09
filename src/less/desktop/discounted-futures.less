@@ -63,11 +63,14 @@
       margin-bottom: 3.6em;
 
       .image-container {
+        padding: 0.4em;
         background: @white;
         position: absolute;
         width: 4.8em;
         height: 4.8em;
         top: -2.2em;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.07);
+
 
         img {
           width: 4.8em;
@@ -110,7 +113,6 @@
     position: fixed;
     top: 1.6em;
     right: 1.6em;
-    background: @black;
     width: 2.8em;
     height: 2.8em;
     display: flex;
@@ -118,9 +120,9 @@
     align-items: center;
     z-index: 9999;
     svg {
-      fill: @white;
-      width: 1.2em;
-      height: 1.2em;
+      fill: @black;
+      width: 1.5em;
+      height: 1.5em;
     }
   }
   .futures-booking-card-container{
@@ -278,6 +280,7 @@
         align-items: center;
         background: @beach;
         border-radius: 0.4em;
+        cursor: pointer;
         .chat-text{
           font-size: 1.6em;
           font-family: @font-family;

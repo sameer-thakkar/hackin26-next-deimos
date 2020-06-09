@@ -42,7 +42,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 	computeMonthDateMap() {
 		this.computeMinInventoryMap();
 		this.monthDateMap = new OrderedMap(
-			this.getDateLists().map(item => [item.name, item.dates]),
+			this.getDateLists().map((item) => [item.name, item.dates]),
 		);
 		if (this.props.selectedDate) {
 			const currentVisibleMonth = DateUtils.formatInMonthTitleFormat(
@@ -50,7 +50,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 			);
 			let currMonthIndex = this.monthDateMap
 				.keySeq()
-				.findIndex(x => x === currentVisibleMonth);
+				.findIndex((x) => x === currentVisibleMonth);
 			let nextVisibleMonthIndex =
 				currMonthIndex >= this.monthDateMap.size - 1
 					? null
@@ -83,15 +83,15 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		this.base.contains(target);
 	}
 
-	getFirstAvailableTimeKey = timeInventoryMap =>
+	getFirstAvailableTimeKey = (timeInventoryMap) =>
 		timeInventoryMap
 			.valueSeq()
 			.flatten(true)
-			.groupBy(inv => inv.get('startTime'))
+			.groupBy((inv) => inv.get('startTime'))
 			.keySeq()
 			.get(0);
 
-	onDateSelected = dateString => {
+	onDateSelected = (dateString) => {
 		const {
 			pricing,
 			booking,
@@ -112,6 +112,12 @@ class BookingCalendarPopup extends DatePickerBigBase {
 			changeQuery,
 		);
 		onClose();
+		BookingFlowUtils.routeToBookingFlow(
+			id,
+			pricing,
+			booking.set('selectedDate', dateString),
+		);
+
 		// Automatically move to next page
 		if (useGetTicketsClicked && isGetTicketsClicked) {
 			// NOTE: setting selectedDate explicitly since booking object doesn't update via mapStateToProps
@@ -123,7 +129,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		}
 	};
 
-	getCalendarHTML = isSecondMonth => {
+	getCalendarHTML = (isSecondMonth) => {
 		const { currVisibleMonth, nextVisibleMonth } = this.state;
 		const monthDivs = this.getMonthDiv(currVisibleMonth);
 		const nextMonthDivs = this.getMonthDiv(nextVisibleMonth);
@@ -198,12 +204,12 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		);
 	}
 
-	onMonthChange = direction => {
+	onMonthChange = (direction) => {
 		const { nextVisibleMonth, currVisibleMonth } = this.state;
 		const availMonths = this.monthDateMap.keySeq();
-		const currIndex = availMonths.findIndex(x => x === currVisibleMonth);
+		const currIndex = availMonths.findIndex((x) => x === currVisibleMonth);
 		const nextIndex = nextVisibleMonth
-			? availMonths.findIndex(x => x === nextVisibleMonth)
+			? availMonths.findIndex((x) => x === nextVisibleMonth)
 			: null;
 		if (currIndex < 0 || currIndex >= availMonths.size) {
 			return;
@@ -216,12 +222,12 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		});
 	};
 
-	getMonthHead = isSecondMonth => {
+	getMonthHead = (isSecondMonth) => {
 		// TODO: Adjust arrows here
 		const { nextVisibleMonth, currVisibleMonth } = this.state;
 		const currMonthIndex = this.monthDateMap
 			.keySeq()
-			.findIndex(x => x === currVisibleMonth);
+			.findIndex((x) => x === currVisibleMonth);
 		const leftButton = !isSecondMonth ? (
 			<div
 				className='scroll-left'
@@ -257,7 +263,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 	getCalendarLoaderView = () => (
 		<div
 			className='booking-calendar-container-dual-month'
-			onClick={e => this.onOutsideClick(e)}
+			onClick={(e) => this.onOutsideClick(e)}
 		>
 			<div className='booking-calendar-wrapper-dual-month'>
 				<Loader />
@@ -265,14 +271,14 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		</div>
 	);
 
-	onOutsideClick = e => {
+	onOutsideClick = (e) => {
 		if (e.target.className === 'booking-calendar-container-dual-month') {
 			this.props.onClose();
 		}
 	};
 
 	// enhance with Click Outside
-	handleClickOutside = e => {
+	handleClickOutside = (e) => {
 		const { excludedClassesForClosingCalendar, onClose } = this.props;
 		if (
 			!excludedClassesForClosingCalendar.includes(
@@ -296,7 +302,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 				className={`booking-calendar-container-dual-month ${
 					this.monthDateMap.size === 1 ? 'single-month' : ''
 				}`}
-				onClick={e => this.onOutsideClick(e)}
+				onClick={(e) => this.onOutsideClick(e)}
 			>
 				<div
 					className='booking-calendar-wrapper-dual-month first-month notranslate'
@@ -335,7 +341,7 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const mapDispatchToProps = dispatch => ({
+const mapDispatchToProps = (dispatch) => ({
 	onDateSelected({ id, date }, changeQuery) {
 		dispatch(setBookingDate({ id, date }, changeQuery));
 	},
