@@ -37,7 +37,7 @@ git submodule update --init --recursive
 ### Performance Checks after deploying
 
 ```
-$ yarn performanceChecks:Prod
+$ yarn performanceChecks
 ```
 
 ## Deployment
