@@ -7,7 +7,7 @@
 	"scripts": {
 		"dev": "next",
 		"build": "next build",
-		"start": "next start && yarn performanceChecks",
+		"start": "next start & yarn performanceChecks",
 		"test": "node --version",
 		"syncDeimosDeoxys": "node syncDeimosDeoxys.js copySrcFromDeimosToDeoxys",
 		"syncDeoxysDeimos": "node syncDeimosDeoxys.js copySrcFromDeoxysToDeimos",
