@@ -42,7 +42,7 @@ import { fetchCategoryFeed } from 'Thunks/feed';
 /* Constants */
 import { PAGE_TYPES } from 'Constants/constants';
 
-const CategoryPage = (props) => {
+const CategoryPage = props => {
 	return PlatformUtils.isDesktop() ? (
 		<CategoryPageDesktop {...props} />
 	) : (
@@ -51,13 +51,13 @@ const CategoryPage = (props) => {
 };
 
 CategoryPage.getInitialProps = async ({
-										  store,
-										  query,
-										  pathname,
-										  req,
-										  asPath,
-										  res,
-									  }) => {
+	store,
+	query,
+	pathname,
+	req,
+	asPath,
+	res,
+}) => {
 	const categoryId = query.id || query.categoryId;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
@@ -87,7 +87,7 @@ CategoryPage.getInitialProps = async ({
 		}
 		const categoryTags = category.get('tags').toJS();
 		const filteredTags = fromJS((currentQuery.get('tags') || '').split(','))
-			.filter((item) => categoryTags.indexOf(item) === -1)
+			.filter(item => categoryTags.indexOf(item) === -1)
 			.toJS()
 			.join(',');
 		const correctQuery =
