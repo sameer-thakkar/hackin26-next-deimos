@@ -34,6 +34,12 @@ After Checkout initialze the submodule using
 git submodule update --init --recursive
 ```
 
+### Performance Checks after deploying
+
+```
+$ yarn performanceChecks:Prod
+```
+
 ## Deployment
 
 See [Deployment Workflow](https://github.com/headout/deployment/wiki/Deployment-Workflow).

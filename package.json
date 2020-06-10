@@ -1,10 +1,9 @@
 {
 	"name": "next-deimos",
 	"version": "1.0.0",
-	"main": "index.js",
 	"repository": "git@github.com:headout/next-deimos.git",
 	"author": "tarik@headout.com",
-	"license": "MIT",
+	"license": "UNLICENSED",
 	"scripts": {
 		"dev": "next",
 		"build": "next build",
@@ -17,7 +16,8 @@
 		"analyze": "cross-env ANALYZE=true next build",
 		"analyze:server": "cross-env BUNDLE_ANALYZE=server next build",
 		"analyze:browser": "cross-env BUNDLE_ANALYZE=browser next build",
-		"commitzen": "git-cz"
+		"commitzen": "git-cz",
+		"performanceChecks:Prod": "lhci autorun"
 	},
 	"husky": {
 		"hooks": {
@@ -118,6 +118,7 @@
 		"eslint-plugin-react-hooks": "^4.0.4",
 		"husky": "^4.2.5",
 		"lint-staged": "^10.2.7",
+		"@lhci/cli": "^0.4.1",
 		"prettier": "^2.0.5",
 		"typescript": "^3.9.3"
 	},
