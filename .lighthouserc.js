@@ -1,4 +1,4 @@
-import { PERFORMANCE_CHECKS_URLS } from './tests/constant';
+const { PERFORMANCE_CHECKS_URLS } = require('./tests/constant');
 
 module.exports = {
 	ci: {
