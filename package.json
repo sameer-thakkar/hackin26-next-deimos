@@ -7,7 +7,7 @@
 	"scripts": {
 		"dev": "next",
 		"build": "next build",
-		"start": "next start & npm run performanceChecks",
+		"start": "next start",
 		"test": "node --version",
 		"syncDeimosDeoxys": "node syncDeimosDeoxys.js copySrcFromDeimosToDeoxys",
 		"syncDeoxysDeimos": "node syncDeimosDeoxys.js copySrcFromDeoxysToDeimos",
@@ -17,7 +17,9 @@
 		"analyze:server": "cross-env BUNDLE_ANALYZE=server next build",
 		"analyze:browser": "cross-env BUNDLE_ANALYZE=browser next build",
 		"commitzen": "git-cz",
-		"performanceChecks": "lhci autorun"
+		"performanceChecks:prod": "NODE_ENV=production lhci autorun",
+		"performanceChecks:test": "NODE_ENV=test lhci autorun",
+		"performanceChecks:stage": "NODE_ENV=stage lhci autorun"
 	},
 	"husky": {
 		"hooks": {
