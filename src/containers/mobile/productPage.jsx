@@ -294,7 +294,6 @@ class ProductPageElements extends ProductPageBase {
 			cookies,
 			onOpenDiscountedFuturesModal,
 			pricing,
-			router,
 		} = this.props;
 		const {
 			overlayVisible,
@@ -678,7 +677,7 @@ class ProductPageElements extends ProductPageBase {
 					</div>
 				</div>
 				<div className='product-footer'>
-					<ContentBookButton
+				<ContentBookButton
 						handleNextStepModalClick={() =>
 							this.handleNextStepModalClick(true)
 						}

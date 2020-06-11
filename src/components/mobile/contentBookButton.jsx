@@ -49,11 +49,14 @@ class ContentBookButtonElements extends React.Component {
 			product: { id },
 			params: { lang },
 		} = this.props;
+		const isProductAvailable = this.isProductAvailable();
+		const isDiscountedFuturesAvailable = this.isDiscountedFuturesAvailable();
+		const onlyDiscountedFutures = isDiscountedFuturesAvailable && !isProductAvailable;
 		const { protocol, hostname } = window.location;
 		window.location = `${protocol}//${hostname}${getBookingFlowUrl({
 			productId: id,
 			lang,
-		})}`;
+		})}${onlyDiscountedFutures ? `?isDiscountedFutures=1` : ''}`;
 	};
 
 	render() {
