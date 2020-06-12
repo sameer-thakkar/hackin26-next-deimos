@@ -6,7 +6,7 @@ const {
 module.exports = {
 	ci: {
 		collect: {
-			numberOfRuns: 4,
+			numberOfRuns: 3,
 			url: PERFORMANCE_CHECK_URLS,
 		},
 		assert: {

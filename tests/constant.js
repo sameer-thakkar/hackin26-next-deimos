@@ -21,6 +21,12 @@ const LIGHTOUSE_BUILD_TOKEN =
 const PERFORMANCE_CHECK_URLS = [
 	`${getBaseHost()}`,
 	`${getBaseHost()}/cities/rome`,
+	`${getBaseHost()}/cities/new-york`,
+	`${getBaseHost()}/category/312/top-of-the-rock`,
+	`${getBaseHost()}/category/252/louvre-museum-tickets`,
+	`${getBaseHost()}/tour/10144/italy/rome/skip-the-line-colosseum-tickets-with-arena-access`,
+	`${getBaseHost()}/tour/3390/spain/barcelona/fc-barcelona-camp-nou-experience`,
+	`${getBaseHost()}/pt/`,
 ];
 
 module.exports = { PERFORMANCE_CHECK_URLS, LIGHTOUSE_BUILD_TOKEN };
