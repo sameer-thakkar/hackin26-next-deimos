@@ -33,9 +33,7 @@ PurchaseAndGiftCredits.getInitialProps = async ({ store, req, query }) => {
 		await store.dispatch(changeCurrency({ currencyCode: currencyFromUrl }));
 	}
 	await store.dispatch(fetchCreditsDiscountedSlabs());
-	await store.dispatch(
-		fetchCategoriesByIds({ categoriesId: BUY_CREDITS_CATEGORIES_IDS }),
-	);
+	await store.dispatch(fetchCategoriesByIds({ categoriesId: BUY_CREDITS_CATEGORIES_IDS }));
 
 	const getTitle = () =>
 		'Give the Gift of Headout Experiences | Gift Cards | Available Online | Headout';
