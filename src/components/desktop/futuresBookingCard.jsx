@@ -28,12 +28,18 @@ const renderDiscountedFuturesPitch = () =>
 		strings.DISCOUNTED_FUTURE.PITCH,
 	).map(([key, { HEADING, SUB_TEXT }]) => (
 		<DiscountedFuturesPitch
+			key={key}
 			pitchColor={DISCOUNTED_FUTURES_COLORS[key]}
 			gifUrl={DISCOUNTED_FUTURES_GIFS[key]}
 			infoHeading={HEADING}
 			infoSubText={SUB_TEXT}
 		/>
 	));
+
+const renderDiscountedFuturesPitchPoints = () =>
+	Object.entries(
+		strings.DISCOUNTED_FUTURE.PITCH,
+	).map(([key, { HEADING }]) => <li key={key}>{HEADING}</li>);
 
 const FuturesBookingCard = ({
 	product,
@@ -47,17 +53,12 @@ const FuturesBookingCard = ({
 	} = router;
 	return (
 		<div className='futures-booking-card-container'>
-			<EmbedSvg
-				className='illustration-icon'
-				path={ProductPageSvg}
-				symbolID='illustration'
-			/>
 			<LP className='info-heading'>
-				{strings.DISCOUNTED_FUTURE.INFO_HEADING}
+				{strings.DISCOUNTED_FUTURE.HEADING}
 			</LP>
-			<LP className='info-sub-heading'>
-				{strings.DISCOUNTED_FUTURE.INFO_SUBHEADING}
-			</LP>
+			<ul className='info-sub-heading'>
+				{renderDiscountedFuturesPitchPoints()}
+			</ul>
 			<div
 				className='info-more-container'
 				onClick={onOpenDiscountedFuturesModal}

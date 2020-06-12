@@ -18,17 +18,11 @@ const renderDiscountedFuturesPitch = () =>
 		strings.DISCOUNTED_FUTURE.PITCH,
 	).map(([key, { HEADING }]) => <li key={key}>{HEADING}</li>);
 
-const FuturesBookingCard = ({ product, onOpenDiscountedFuturesModal }) => {
-	const { listingPrice } = product;
+const FuturesBookingCard = ({ onOpenDiscountedFuturesModal }) => {
 	return (
 		<div className='futures-booking-card-container'>
-			<EmbedSvg
-				className='illustration-icon'
-				path={ProductPageSvg}
-				symbolID='illustration'
-			/>
 			<LP className='info-heading'>
-				{strings.DISCOUNTED_FUTURE.INFO_HEADING}
+				{strings.DISCOUNTED_FUTURE.HEADING}
 			</LP>
 			<ul className='pitch-section'>{renderDiscountedFuturesPitch()}</ul>
 			<div

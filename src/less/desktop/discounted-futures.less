@@ -5,6 +5,7 @@
   padding: 2.4em 1.6em;
   margin-bottom: 2.4em;
   position: relative;
+  margin-top: 3.2em;
   .illustration-icon{
     display: initial !important;
     position: absolute ;
@@ -14,24 +15,25 @@
     top: 10em;
   }
   .info-heading{
-    width: 85%;
-    font-size: 2.4em;
+    font-size: 2em;
     font-family: @font-family-bold;
     font-style: normal;
-    font-weight: 600;
-    line-height: 1.1em;
-    color: @gray-22;
+    font-weight: 500;
+    line-height: 1.2em;
+    color: @secondary-brown;
     margin-bottom: 0.5em;
   }
   .info-sub-heading{
-    font-size: 1.4em;
-    max-width: 15em;
-    font-family: @font-family;
-    font-style: normal;
-    font-weight: normal;
-    line-height: 1.5em;
-    color: @gray-22;
-    margin-bottom: 0.6em;
+    list-style: disc;
+    margin-left: 1.6em;
+    li{
+      color: @secondary-brown;
+      font-size: 1.6em;
+      font-family: @font-family;
+      line-height: 1.5em;
+      font-weight: normal;
+      margin-bottom: 0.5em;
+    }
   }
   .info-more-container{
     display: flex;
@@ -127,6 +129,7 @@
   .futures-booking-card-container{
     border: none !important;
     padding: 3.2em 1.6em;
+    margin-top: 0!important;
     .illustration-icon{
       display: initial !important;
       position: absolute ;
@@ -139,9 +142,20 @@
       font-size: 2em;
       line-height: 1.2em;
       max-width: 11em;
+      color: @gray-22;
+      font-weight: 600;
+      width: 85%;
     }
     .info-sub-heading{
       font-family: @font-family-bold;
+      font-size: 1.4em;
+      max-width: 15em;
+      font-style: normal;
+      font-weight: normal;
+      line-height: 1.5em;
+      color: @gray-22;
+      margin-bottom: 0.6em;
+      margin-left: 0;
     }
     .discount-future-working-wrapper {
       margin-top: 4.8em;

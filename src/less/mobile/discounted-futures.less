@@ -2,8 +2,12 @@
 
 .futures-booking-card-container{
   padding: 2.4em 1.6em;
-  background-color: @faded-pale;
+  background-color: transparent;
   position: relative;
+  margin: 0 1.6em;
+  border-radius: 0.4em;
+  border: 1px solid @gray-e2;
+
   .illustration-icon{
     display: initial !important;
     position: absolute ;
@@ -20,26 +24,18 @@
     font-style: normal;
     font-weight: 600;
     line-height: 1.3em;
-    color: @brown;
+    color: @secondary-brown;
     margin-bottom: 0.75em;
   }
   .info-more-container{
-    display: flex;
-    width: fit-content;
-    width: -moz-fit-content;
-    align-items: center;
     cursor: pointer;
-    border: 1px solid @brown;
-    border-radius: 0.4em;
-    padding: 0.8em 1.2em;
-    margin-top: 1.6em;
     .info-more{
       font-size: 1.2em;
       font-family: @font-family;
       font-style: normal;
       font-weight: 800;
       line-height: 1.3em;
-      color: @brown;
+      color: @secondary-brown;
     }
     .right-icon{
       margin-left: 0.8em;
@@ -306,6 +302,7 @@
     border: none !important;
     padding: 3.2em 1.6em;
     background-color: transparent;
+    margin: 0;
     .info-heading{
       font-size: 2.4em;
       line-height: 1.2em;

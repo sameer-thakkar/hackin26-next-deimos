@@ -63,7 +63,7 @@ class ProductPageElements extends ProductPageBase {
 		}
 	}
 
-	preCalculate = props => {
+	preCalculate = (props) => {
 		this.address = ProductUtils.getAddressAsString(props.product);
 		this.userReviews = ReviewUtils.getReviewsWithImageUrls(
 			props.product.get('id'),
@@ -385,6 +385,13 @@ class ProductPageElements extends ProductPageBase {
 						</div>
 						<div style={{ width: '33em', marginLeft: '1px' }}>
 							<div className='product-wrapper-right'>
+								<Conditional if={listingPrice}>
+									<BookButtonCard
+										cookies={cookies}
+										product={product}
+										host={host}
+									/>
+								</Conditional>
 								<Conditional if={discountedFuturesListingPrice}>
 									<FuturesBookingCard
 										product={product}
@@ -394,13 +401,6 @@ class ProductPageElements extends ProductPageBase {
 										handleDiscountedFuturesCTA={
 											handleDiscountedFuturesCTA
 										}
-									/>
-								</Conditional>
-								<Conditional if={listingPrice}>
-									<BookButtonCard
-										cookies={cookies}
-										product={product}
-										host={host}
 									/>
 								</Conditional>
 								{isInventoryAvailable ||

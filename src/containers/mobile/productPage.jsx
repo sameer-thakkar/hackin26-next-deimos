@@ -101,7 +101,7 @@ class ProductPageElements extends ProductPageBase {
 		}
 	};
 
-	handleNextStepModalClick = val => {
+	handleNextStepModalClick = (val) => {
 		this.setState({
 			openNextStepModal: val,
 		});
@@ -111,7 +111,7 @@ class ProductPageElements extends ProductPageBase {
 		const { product } = this.props;
 		const { imageUploads } = product;
 		return imageUploads.map(
-			image =>
+			(image) =>
 				new Banner({
 					imageUrl: image.get('url'),
 					redirectUrl: '',
@@ -369,7 +369,6 @@ class ProductPageElements extends ProductPageBase {
 						cookies={cookies}
 					/>
 					<Conditional if={discountedFuturesListingPrice}>
-						<hr className='divider-futures-card' />
 						<FuturesBookingCard
 							product={product}
 							onOpenDiscountedFuturesModal={
@@ -559,7 +558,7 @@ class ProductPageElements extends ProductPageBase {
 						) : null}
 						{topUserReviews.size > 0 ? (
 							<ReviewSection
-								ref={node => {
+								ref={(node) => {
 									this.reviewSection = node;
 								}}
 								onShowMoreClick={this.showReviewsOverlay}
@@ -677,7 +676,7 @@ class ProductPageElements extends ProductPageBase {
 					</div>
 				</div>
 				<div className='product-footer'>
-				<ContentBookButton
+					<ContentBookButton
 						handleNextStepModalClick={() =>
 							this.handleNextStepModalClick(true)
 						}
