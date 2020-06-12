@@ -1258,7 +1258,7 @@ export const EN = {
 		INFO_SUBHEADING:
 			'Buy discounted vouchers and visit anytime until Dec 31st, 2021. Save money & support travel industry!',
 		HEADING: 'Book Now, Experience Whenever',
-		KNOW_MORE: 'KNOW MORE',
+		KNOW_MORE: 'Know More',
 		CTA_TEXT: 'Reserve for Later',
 		CHECK_AVAILABILITY: 'Check Availability',
 		SELECT_DATE_TIME: 'Select a specific date for your booking',

@@ -36,6 +36,8 @@ import FeedPageSvg from 'Static/svg/feed-page.svg';
 /* Actions */
 import { closeDiscountedFuturesModal } from 'Actions/discountedFutures';
 import PlatformUtils from 'Utils/platformUtils';
+import Conditional from 'Components/core/common/conditional';
+import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 
 class DiscountedFuturesModal extends Component {
 	onOutsideClick = () => {
@@ -47,6 +49,7 @@ class DiscountedFuturesModal extends Component {
 			strings.DISCOUNTED_FUTURE.HOW_IT_WORKS.INFORMATION,
 		).map(([key, { HEADING, SUB_TEXT }]) => (
 			<DiscountedFuturesWorking
+				key={key}
 				infoKey={DISCOUNTED_FUTURES_WORKING_STEPS[key]}
 				infoHeading={HEADING}
 				infoSubText={SUB_TEXT}
@@ -58,6 +61,7 @@ class DiscountedFuturesModal extends Component {
 			strings.DISCOUNTED_FUTURE.PITCH,
 		).map(([key, { HEADING, SUB_TEXT }]) => (
 			<DiscountedFuturesPitch
+				key={key}
 				pitchColor={DISCOUNTED_FUTURES_COLORS[key]}
 				gifUrl={DISCOUNTED_FUTURES_GIFS[key]}
 				infoHeading={HEADING}
@@ -68,7 +72,7 @@ class DiscountedFuturesModal extends Component {
 	renderDiscountedFuturesImagesSection = () =>
 		Object.entries(DISCOUNTED_FUTURE_IMAGES_SECTION).map(
 			([key, imageUrl]) => (
-				<div className='discounted-future-images'>
+				<div className='discounted-future-images' key={key}>
 					<Image
 						src={ImageUtils.getImgixUrl({
 							url: imageUrl,
@@ -84,12 +88,25 @@ class DiscountedFuturesModal extends Component {
 			strings.DISCOUNTED_FUTURE.FAQ_QUESTIONS,
 		).map(([key, { QUESTION, ANSWER }]) => (
 			<CollapsibleQuestionAnswer
+				key={key}
 				isDesktop={true}
 				question={QUESTION}
 				answer={ANSWER}
 				index={key}
 			/>
 		));
+
+	handleCTA = () => {
+		const {
+			product: { id },
+			params: { lang },
+		} = this.props;
+		const { protocol, hostname } = window.location;
+		window.location = `${protocol}//${hostname}${getBookingFlowUrl({
+			productId: id,
+			lang,
+		})}?isDiscountedFutures=1`;
+	};
 
 	render() {
 		const { modalStatus } = this.props;
@@ -168,6 +185,16 @@ class DiscountedFuturesModal extends Component {
 									</LSpan>
 								</div>
 							</div>
+							<Conditional if={!PlatformUtils.isDesktop()}>
+								<div
+									className='reserve-later-container'
+									onClick={this.handleCTA}
+								>
+									<LSpan>
+										{strings.DISCOUNTED_FUTURE.CTA_TEXT}
+									</LSpan>
+								</div>
+							</Conditional>
 						</div>
 					</div>
 				</Modal>
@@ -181,12 +208,16 @@ DiscountedFuturesModal.propTypes = {
 	host: PropTypes.string.isRequired,
 	modalStatus: PropTypes.bool,
 	closeDiscountedFuturesModal: PropTypes.func,
+	product: PropTypes.object.isRequired,
+	params: PropTypes.object.isRequired,
 };
 
 const mapStateToProps = (state, ownProps) => ({
 	host: StateUtils.getHost(state),
 	location: ownProps.router,
 	modalStatus: StateUtils.getDiscountedFutureModalStatus(state),
+	params: ownProps.router.query,
+	product: StateUtils.getProduct(state, ownProps.router.query.id),
 });
 
 const mapDispatchToProps = {
