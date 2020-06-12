@@ -110,8 +110,8 @@ class BookingFlowHeader extends React.Component {
 BookingFlowHeader.propTypes = {
 	title: PropTypes.string,
 	stage: PropTypes.string,
-	pricing: PropTypes.object.isRequired,
-	booking: PropTypes.object.isRequired,
+	pricing: PropTypes.object,
+	booking: PropTypes.object,
 	host: PropTypes.string.isRequired,
 };
 

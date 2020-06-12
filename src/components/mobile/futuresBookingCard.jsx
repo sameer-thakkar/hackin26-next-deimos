@@ -27,7 +27,7 @@ const FuturesBookingCard = ({ onOpenDiscountedFuturesModal }) => {
 			<ul className='pitch-section'>{renderDiscountedFuturesPitch()}</ul>
 			<div
 				className='info-more-container'
-				onClick={onOpenDiscountedFuturesModal}
+				onClick={() => onOpenDiscountedFuturesModal({ showCTA: true })}
 			>
 				<LSpan className='info-more'>
 					{strings.DISCOUNTED_FUTURE.KNOW_MORE}

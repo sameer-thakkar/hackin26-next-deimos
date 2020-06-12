@@ -137,7 +137,7 @@ class StateUtils {
 			state
 				.get('bookings')
 				.find(
-					bookingStore =>
+					(bookingStore) =>
 						bookingStore.getIn(['bookingResponse', 'secureId']) ===
 						piid,
 				) || state.get('bookings').first();
@@ -276,7 +276,7 @@ class StateUtils {
 		return categoriesByCity
 			.valueSeq()
 			.sortBy(
-				x => x.get('name'),
+				(x) => x.get('name'),
 				(x, y) => x.localeCompare(y),
 			)
 			.reduce((acc, x) => acc.push(x.get('id')), new List());
@@ -316,9 +316,9 @@ class StateUtils {
 		const childrenIds = category ? category.get('childrenIds') : new List();
 		const categoryMap = state.getIn(['categoryStore', 'byId']);
 		return childrenIds
-			.filter(id => categoryMap.has(id))
-			.map(id => StateUtils.getCategory(state, id))
-			.filter(c => Boolean(c));
+			.filter((id) => categoryMap.has(id))
+			.map((id) => StateUtils.getCategory(state, id))
+			.filter((c) => Boolean(c));
 	}
 
 	static isCategoryFetching(state, categoryId, depth = 0) {
@@ -339,16 +339,16 @@ class StateUtils {
 		let trendingProductIdsFromAllCities = new List();
 		const trendingProductIdsFromAllCitiesDeFlattened = state
 			.get('productList')
-			.filter(value =>
+			.filter((value) =>
 				value.hasIn([`sort-type=${sortType}`, 'productIdList']),
 			)
 			.valueSeq()
-			.map(x =>
+			.map((x) =>
 				x.getIn([`sort-type=${sortType}`, 'productIdList']).slice(0, 2),
 			)
 			.slice(0, 3);
 
-		trendingProductIdsFromAllCitiesDeFlattened.forEach(ids => {
+		trendingProductIdsFromAllCitiesDeFlattened.forEach((ids) => {
 			trendingProductIdsFromAllCities = trendingProductIdsFromAllCities.concat(
 				ids,
 			);
@@ -505,11 +505,15 @@ class StateUtils {
 			'isDiscountedFuturesModalOpen',
 		]);
 	}
+
+	static showDiscountedFuturesCTA(state) {
+		return state.getIn(['discountedFutures', 'showCTA']);
+	}
 }
 
-export const getConfigs = state => state.get('domainConfig');
+export const getConfigs = (state) => state.get('domainConfig');
 
-export const getDomainLogoConfig = state => getConfigs(state).getIn(['logo']);
+export const getDomainLogoConfig = (state) => getConfigs(state).getIn(['logo']);
 
 export const getAllConfigs = (state, configKey) => state.getIn([configKey]);
 

@@ -184,8 +184,8 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 		dispatch(fetchPricing({ productId: id, lang: ownProps.lang }));
 		dispatch(fetchSimilarProducts({ id, lang: ownProps.lang }));
 	},
-	onOpenDiscountedFuturesModal() {
-		dispatch(openDiscountedFuturesModal());
+	onOpenDiscountedFuturesModal({ showCTA }) {
+		dispatch(openDiscountedFuturesModal({ showCTA }));
 	},
 });
 

@@ -109,7 +109,7 @@ class DiscountedFuturesModal extends Component {
 	};
 
 	render() {
-		const { modalStatus } = this.props;
+		const { modalStatus, showCTA } = this.props;
 		return (
 			<div
 				className='discounted-future-wrapper-modal'
@@ -175,7 +175,11 @@ class DiscountedFuturesModal extends Component {
 									{this.renderFAQSection()}
 								</div>
 							</div>
-							<div className='chat-section'>
+							<div
+								className={`chat-section ${
+									showCTA ? 'upwards-container' : ''
+								}`}
+							>
 								<LSpan className='heading'>
 									{strings.DISCOUNTED_FUTURE.HAVE_QUESTION}
 								</LSpan>
@@ -185,7 +189,9 @@ class DiscountedFuturesModal extends Component {
 									</LSpan>
 								</div>
 							</div>
-							<Conditional if={!PlatformUtils.isDesktop()}>
+							<Conditional
+								if={!PlatformUtils.isDesktop() && showCTA}
+							>
 								<div
 									className='reserve-later-container'
 									onClick={this.handleCTA}
@@ -210,12 +216,14 @@ DiscountedFuturesModal.propTypes = {
 	closeDiscountedFuturesModal: PropTypes.func,
 	product: PropTypes.object.isRequired,
 	params: PropTypes.object.isRequired,
+	showCTA: PropTypes.bool,
 };
 
 const mapStateToProps = (state, ownProps) => ({
 	host: StateUtils.getHost(state),
 	location: ownProps.router,
 	modalStatus: StateUtils.getDiscountedFutureModalStatus(state),
+	showCTA: StateUtils.showDiscountedFuturesCTA(state),
 	params: ownProps.router.query,
 	product: StateUtils.getProduct(state, ownProps.router.query.id),
 });
