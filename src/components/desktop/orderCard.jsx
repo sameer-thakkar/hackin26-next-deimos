@@ -3,11 +3,12 @@ import PropTypes from 'prop-types';
 import DateUtils from 'Utils/dateUtils';
 import ImageUtils from 'Utils/imageUtils';
 import OrderCardPopupContainer from 'Containers/desktop/orderCardPopup';
-import { ORDER_STATUS_TYPES } from 'Constants/constants';
+import { ORDER_STATUS_TYPES, PRODUCT_TAG_TYPE } from 'Constants/constants';
 import EmbedSVG from '../core/common/embedSVG';
 import { openChatWithCustomMessage } from 'Utils/chatUtils';
 import LSpan from '../core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
+import Conditional from 'Components/core/common/conditional';
 
 class OrderCardComponent extends React.Component {
 	static propTypes = {
@@ -105,7 +106,8 @@ class OrderCardComponent extends React.Component {
 			onClickOpen,
 			onClickClose,
 		} = this.props;
-		const { productId, id: orderId, startDate, startTime } = orderCard;
+		const { productId, id: orderId, startDate, startTime, bookingType } = orderCard;
+		const isDiscountedFuture = bookingType === PRODUCT_TAG_TYPE.FUTURES;
 		const dateTime = DateUtils.localDateTimetoJSDate(startDate, startTime);
 		const date = DateUtils.format(dateTime, "d mmm 'yy");
 		const time = DateUtils.format(dateTime, 'h:MM tt');
@@ -164,10 +166,20 @@ class OrderCardComponent extends React.Component {
 								</div>
 							</div>
 							<div className='time-variant-info'>
-								<span className='date'>{`${date}, `}</span>
-								<span className='variant-name'>{` ${time}, ${orderCard.get(
-									'variantName',
-								)}`}</span>
+								<Conditional if={!isDiscountedFuture}>
+									<>
+										<span className='date'>{`${date}, `}</span>
+										<span className='variant-name'>{` ${time}, ${orderCard.get(
+											'variantName',
+										)}`}</span>
+									</>
+								</Conditional>
+								<Conditional if={isDiscountedFuture}>
+									<span className='variant-name'>{`${orderCard.get(
+										'variantName',
+									)}`}</span>
+
+								</Conditional>
 								<div className='splitup-info'>
 									<div className='splitup'>
 										{this.getSplitUpInfo(orderCard)}
@@ -211,7 +223,7 @@ class OrderCardComponent extends React.Component {
 							</div>
 						</div>
 						{isOpen ? (
-							<OrderCardPopupContainer orderId={orderId} />
+							<OrderCardPopupContainer orderId={orderId}  isDiscountedFuture={isDiscountedFuture}/>
 						) : null}
 					</div>
 				</div>

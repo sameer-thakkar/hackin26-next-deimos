@@ -1188,6 +1188,9 @@ export const NON_BOOKING_FLOW_REGEX = /^((?!book|payment-verification|confirmati
 export const PRODUCT_TAG_TYPE = {
 	SELF_CREDIT: 'SELF_CREDIT',
 	GIFT_CREDIT: 'GIFT_CREDIT',
+	DISCOUNTED_FUTURES: 'DISCOUNTED_FUTURE',
+	FUTURES: 'FUTURE'
+
 };
 
 export const PURCHASE_AND_GIFT_CREDITS_GIFS = {
