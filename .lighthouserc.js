@@ -13,7 +13,7 @@ module.exports = {
 			preset: 'lighthouse:recommended',
 			assertions: {
 				'first-contentful-paint': [
-					'wawn',
+					'warn',
 					{ maxNumericValue: 2000, aggregationMethod: 'optimistic' },
 				],
 				interactive: [
