@@ -21,11 +21,15 @@ const LIGHTOUSE_BUILD_TOKEN =
 const PERFORMANCE_CHECK_URLS = [
 	`${getBaseHost()}`,
 	`${getBaseHost()}/cities/rome`,
-	`${getBaseHost()}/cities/new-york`,
-	`${getBaseHost()}/category/312/top-of-the-rock`,
-	`${getBaseHost()}/category/252/louvre-museum-tickets`,
-	`${getBaseHost()}/tour/10144/italy/rome/skip-the-line-colosseum-tickets-with-arena-access`,
-	`${getBaseHost()}/tour/3390/spain/barcelona/fc-barcelona-camp-nou-experience`,
+	`${getBaseHost()}/cities/london`,
+	`${getBaseHost()}/cities/dubai`,
+	`${getBaseHost()}/tour/3031/united-kingdom/london/the-phantom-of-the-opera`,
+	`${getBaseHost()}/tour/7563/spain/barcelona/park-guell-timed-entry-ticket`,
+	`${getBaseHost()}/tour/6732/italy/rome/skip-the-line-tickets-to-the-vatican-museums-and-sistine-chapel`,
+	`${getBaseHost()}/tour/2397/united-arab-emirates/dubai/burj-khalifa-at-the-top-desert-safari-combo`,
+	`${getBaseHost()}/category/327/sagrada-familia-in-barcelona`,
+	`${getBaseHost()}/category/24/broadway`,
+	`${getBaseHost()}/category/158/burj-khalifa`,
 	`${getBaseHost()}/pt/`,
 ];
 
