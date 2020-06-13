@@ -1286,7 +1286,7 @@ export const EN = {
 				PICK: {
 					HEADING: "Pick the experience you've always wanted",
 					SUB_TEXT:
-						"We know it is hard to be definite about your plans right now and that's why you can use these vouchers anytime until Dec 31st, 2021",
+						"All of us have always wanted to travel the world and the next couple of years is the best time to make this happen - let's do this!",
 				},
 				VOUCHER: {
 					HEADING: 'Buy your voucher',
