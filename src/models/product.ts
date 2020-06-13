@@ -33,8 +33,9 @@ class Product extends Record({
 	collection: null,
 	confirmedTicketInfo: null,
 	currency: null,
-	discountedFuturesListingPrice: null,
 	descriptors: List<Descriptor>([]),
+	discountedFutureExpiryDate: null,
+	discountedFuturesListingPrice: null,
 	displaySeatsLeftDisabled: null,
 	displayTags: List<string>(['']),
 	endLocation: null,
@@ -82,6 +83,7 @@ class Product extends Record({
 	public neighbourhood?: string;
 	public url: string;
 	public city: ProductCity;
+	public discountedFutureExpiryDate: string;
 	public imageUploads: List<Image>;
 	public displaySeatsLeftDisabled: boolean;
 	public displayTags: List<string>;
@@ -117,7 +119,6 @@ class Product extends Record({
 	public categoriesFromRoot: List<Category>;
 	public reviewsDetails: ReviewsDetails;
 	public listingPrice?: ListingPrice;
-	public discountedFuturesListingPrice?: object;
 	public currency: Currency;
 	public listingPricesInAllCurrencies: List<ListingPrice>;
 	public callToAction?: string;

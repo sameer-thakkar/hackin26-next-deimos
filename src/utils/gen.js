@@ -14,6 +14,7 @@ import LogUtils from './logUtils';
 import StringUtils from './stringUtils';
 import { computeTimestampFromWildcard } from './timeUrgencyUtils';
 import { strings } from 'Constants/strings';
+import DateUtils from 'Utils/dateUtils';
 
 class Gen {
 	static truncateWithEllipsis({ text = '', limit = 54 }) {
@@ -380,6 +381,21 @@ class Gen {
 		];
 		return tags.reduce((tag, allTags) => `${allTags} \n ${tag}`, '');
 	};
+
+	static getFirstOccurringDate(datesArray){
+		if(datesArray && datesArray.length === 0)return null;
+		let closestDateIndex = 0;
+		let closestDate = Infinity;
+		datesArray.forEach((date, i) => {
+			const dateObj = Date.now(date);
+			if(dateObj < closestDate){
+				closestDate = dateObj;
+				closestDateIndex = i;
+			}
+		});
+		return DateUtils.format(DateUtils.localDateToJsDate(datesArray[closestDateIndex]),
+			'mmmm d, yyyy') ;
+	}
 }
 
 export default Gen;

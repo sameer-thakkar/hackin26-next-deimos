@@ -38,6 +38,7 @@ import { closeDiscountedFuturesModal } from 'Actions/discountedFutures';
 import PlatformUtils from 'Utils/platformUtils';
 import Conditional from 'Components/core/common/conditional';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import ProductUtils from 'Utils/productUtils';
 
 class DiscountedFuturesModal extends Component {
 	onOutsideClick = () => {
@@ -47,27 +48,43 @@ class DiscountedFuturesModal extends Component {
 	renderDiscountedFuturesWorking = () =>
 		Object.entries(
 			strings.DISCOUNTED_FUTURE.HOW_IT_WORKS.INFORMATION,
-		).map(([key, { HEADING, SUB_TEXT }]) => (
-			<DiscountedFuturesWorking
-				key={key}
-				infoKey={DISCOUNTED_FUTURES_WORKING_STEPS[key]}
-				infoHeading={HEADING}
-				infoSubText={SUB_TEXT}
-			/>
-		));
+		).map(([key, { HEADING, SUB_TEXT }]) => {
+			const {product, booking} = this.props;
+			let infoSubText = SUB_TEXT;
+			const expiryDate = ProductUtils.getVariantRelatedExpiryDate({product, booking});
+			if(key === Object.keys(DISCOUNTED_FUTURES_WORKING_STEPS)[1]){
+				infoSubText = strings.formatString(infoSubText, expiryDate)
+			}
+			return(
+				<DiscountedFuturesWorking
+					key={key}
+					infoKey={DISCOUNTED_FUTURES_WORKING_STEPS[key]}
+					infoHeading={HEADING}
+					infoSubText={infoSubText}
+				/>
+			)
+		});
 
 	renderDiscountedFuturesPitch = () =>
 		Object.entries(
 			strings.DISCOUNTED_FUTURE.PITCH,
-		).map(([key, { HEADING, SUB_TEXT }]) => (
-			<DiscountedFuturesPitch
-				key={key}
-				pitchColor={DISCOUNTED_FUTURES_COLORS[key]}
-				gifUrl={DISCOUNTED_FUTURES_GIFS[key]}
-				infoHeading={HEADING}
-				infoSubText={SUB_TEXT}
-			/>
-		));
+		).map(([key, { HEADING, SUB_TEXT }]) => {
+			const {product, booking} = this.props;
+			let infoSubText = SUB_TEXT;
+			const expiryDate = ProductUtils.getVariantRelatedExpiryDate({product, booking});
+			if(key === Object.keys(strings.DISCOUNTED_FUTURE.PITCH)[0]){
+				infoSubText = strings.formatString(infoSubText, expiryDate)
+			}
+			return(
+				<DiscountedFuturesPitch
+					key={key}
+					pitchColor={DISCOUNTED_FUTURES_COLORS[key]}
+					gifUrl={DISCOUNTED_FUTURES_GIFS[key]}
+					infoHeading={HEADING}
+					infoSubText={infoSubText}
+				/>
+			)
+		});
 
 	renderDiscountedFuturesImagesSection = () =>
 		Object.entries(DISCOUNTED_FUTURE_IMAGES_SECTION).map(
@@ -83,9 +100,9 @@ class DiscountedFuturesModal extends Component {
 			),
 		);
 
-	renderFAQSection = () =>
+	renderFAQSection = (data, isBulletPoint) =>
 		Object.entries(
-			strings.DISCOUNTED_FUTURE.FAQ_QUESTIONS,
+			data,
 		).map(([key, { QUESTION, ANSWER }]) => (
 			<CollapsibleQuestionAnswer
 				key={key}
@@ -93,6 +110,7 @@ class DiscountedFuturesModal extends Component {
 				question={QUESTION}
 				answer={ANSWER}
 				index={key}
+				isBulletPoint={isBulletPoint}
 			/>
 		));
 
@@ -109,7 +127,8 @@ class DiscountedFuturesModal extends Component {
 	};
 
 	render() {
-		const { modalStatus, showCTA } = this.props;
+		const { modalStatus, showCTA, product, booking} = this.props;
+		const expiryDate = ProductUtils.getVariantRelatedExpiryDate({product, booking});
 		return (
 			<div
 				className='discounted-future-wrapper-modal'
@@ -142,7 +161,7 @@ class DiscountedFuturesModal extends Component {
 								{strings.DISCOUNTED_FUTURE.INFO_HEADING}
 							</LP>
 							<LP className='info-sub-heading'>
-								{strings.DISCOUNTED_FUTURE.INFO_SUBHEADING}
+								{strings.formatString(strings.DISCOUNTED_FUTURE.INFO_SUBHEADING, expiryDate)}
 							</LP>
 							<div className='discount-future-container'>
 								{this.renderDiscountedFuturesPitch()}
@@ -172,7 +191,8 @@ class DiscountedFuturesModal extends Component {
 									{strings.DISCOUNTED_FUTURE.FAQ}
 								</LH2>
 								<div className='faq-questions-section'>
-									{this.renderFAQSection()}
+									{this.renderFAQSection(strings.DISCOUNTED_FUTURE.FAQ_QUESTIONS.PARAGRAPH, false)}
+									{this.renderFAQSection(strings.DISCOUNTED_FUTURE.FAQ_QUESTIONS.BULLETS_POINT,true)}
 								</div>
 							</div>
 							<div
@@ -217,6 +237,7 @@ DiscountedFuturesModal.propTypes = {
 	product: PropTypes.object.isRequired,
 	params: PropTypes.object.isRequired,
 	showCTA: PropTypes.bool,
+	booking: PropTypes.object
 };
 
 const mapStateToProps = (state, ownProps) => ({
@@ -226,6 +247,7 @@ const mapStateToProps = (state, ownProps) => ({
 	showCTA: StateUtils.showDiscountedFuturesCTA(state),
 	params: ownProps.router.query,
 	product: StateUtils.getProduct(state, ownProps.router.query.id),
+	booking: StateUtils.getBooking(state, ownProps.router.query.id),
 });
 
 const mapDispatchToProps = {

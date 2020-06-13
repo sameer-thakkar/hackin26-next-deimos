@@ -2,7 +2,7 @@ import { fromJS, List, Map } from 'immutable';
 import {
 	ACTIVE_LANGUAGE_CODES,
 	DESCRIPTOR_MAP,
-	FLEXIBLE_START_TIME,
+	FLEXIBLE_START_TIME, PRODUCT_TAG_TYPE,
 	PROFILE_TYPE,
 	TOUR_TYPE,
 } from 'Constants/constants';
@@ -342,6 +342,29 @@ class ProductUtils {
 			},
 		};
 	};
+
+	static getDiscountedFuturesExpiryDate(variants){
+		let expiryVariantTime = null;
+		if(variants){
+			const futureVariants = variants.filter(variant => variant.tags.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES));
+			if(futureVariants){
+				const expiryTimeInfo = [];
+				futureVariants.forEach(variant => {
+					expiryTimeInfo.push(variant.discountedFutureExpiry)
+				});
+				expiryVariantTime  = Gen.getFirstOccurringDate(expiryTimeInfo)
+			}
+		}
+		return expiryVariantTime;
+	}
+
+	static getVariantRelatedExpiryDate({product, booking}) {
+		const { discountedFutureExpiryDate, variants } = product;
+		const { selectedTourId } = booking;
+		if (!selectedTourId) return discountedFutureExpiryDate;
+		return variants.filter(variant => Number(variant.id) === Number(selectedTourId)).get('discountedFutureExpiry');
+	}
+
 
 	static getProductPageTitle(product) {
 		if (!product) return null;

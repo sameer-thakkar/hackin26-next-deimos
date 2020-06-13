@@ -5,6 +5,7 @@ import Gen from 'Utils/gen';
 import Product from 'Models/product';
 import ProductCard from 'Models/productCard';
 import { ProductStore } from 'Models/store/product';
+import ProductUtils from 'Utils/productUtils';
 
 const initialState = new ProductStore({
 	byId: fromJS({}),
@@ -44,9 +45,13 @@ export const productStore = (state = initialState, action) => {
 		}
 		case ActionTypes.RECEIVE_PRODUCT: {
 			const { productJson } = action;
-			const { id } = productJson;
+			const {variants} = productJson;
+			const discountedFuturesExpiryDate =  ProductUtils.getDiscountedFuturesExpiryDate(variants);
+			const modifiedProductJSON = {...productJson};
+			modifiedProductJSON.discountedFutureExpiryDate = discountedFuturesExpiryDate;
+			const { id } = modifiedProductJSON;
 			const productMap = state.get('byId');
-			const productObj = new Product(fromJS(productJson));
+			const productObj = new Product(fromJS(modifiedProductJSON));
 			return state
 				.set('byId', productMap.set(String(id), productObj))
 				.mergeIn(
