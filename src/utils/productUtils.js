@@ -368,7 +368,7 @@ class ProductUtils {
 			if (!selectedTourId) return discountedFutureExpiryDate;
 			return variants
 				.filter(
-					(variant) => Number(variant.id) === Number(selectedTourId),
+					variant => Number(variant.get('id')) === Number(selectedTourId),
 				)
 				.get('discountedFutureExpiry');
 		}
