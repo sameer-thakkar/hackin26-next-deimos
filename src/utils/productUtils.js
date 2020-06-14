@@ -370,7 +370,7 @@ class ProductUtils {
 				.filter(
 					variant => Number(variant.get('id')) === Number(selectedTourId),
 				)
-				.get('discountedFutureExpiry');
+				.getIn([0,'discountedFutureExpiry']);
 		}
 		return '';
 	}
