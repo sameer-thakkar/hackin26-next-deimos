@@ -366,11 +366,15 @@ class ProductUtils {
 			const { discountedFutureExpiryDate, variants } = product;
 			const { selectedTourId } = booking;
 			if (!selectedTourId) return discountedFutureExpiryDate;
-			return variants
-				.filter(
-					variant => Number(variant.get('id')) === Number(selectedTourId),
-				)
-				.getIn([0,'discountedFutureExpiry']);
+			return DateUtils.format(
+				DateUtils.localDateToJsDate(variants
+					.filter(
+						variant =>
+							Number(variant.get('id')) === Number(selectedTourId),
+					)
+					.getIn([0, 'discountedFutureExpiry'])),
+				'mmmm d, yyyy',
+			);
 		}
 		return '';
 	}
