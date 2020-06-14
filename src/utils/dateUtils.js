@@ -87,6 +87,7 @@ class DateUtils {
 	}
 
 	static localDateToJsDate(dateString) {
+		if(!dateString) return '';
 		return moment(dateString, 'YYYY-MM-DD').toDate();
 	}
 
