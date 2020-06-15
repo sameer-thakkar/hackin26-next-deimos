@@ -41,7 +41,7 @@ class ImageUtils {
 			'headout-s3.imgix.net',
 			CDN_IMGIX_BASE_SERVER,
 		);
-		return `${urlCopy}?}&auto=format&h=${height || ''}&w=${width ||
+		return `${urlCopy}?auto=format&h=${height || ''}&w=${width ||
 			''}&crop=faces&fit=min&fm=jpeg&q=${quality || ''}`;
 	}
 

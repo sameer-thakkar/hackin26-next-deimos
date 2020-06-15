@@ -19,9 +19,10 @@ export const fetchCategoryFeed = ({ categoryId, depth = 1, lang = 'en' }) => (
 	const currencyCode = StateUtils.getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currencyCode);
 	const langParam = getApiLanguageParameter(lang);
+	const discountedFuturesParams = '&include-discounted-futures=true';
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
-	})}/api/v1/feed/category/get/${categoryId}?${depthParam}${langParam}${currencyParam}`;
+	})}/api/v1/feed/category/get/${categoryId}?${depthParam}${langParam}${currencyParam}${discountedFuturesParams}`;
 	if (!StateUtils.shouldFetch(getState(), url, 10)) return Promise.resolve();
 
 	return fetch(url)
@@ -53,9 +54,10 @@ export const fetchCityFeed = ({ cityCode, depth = 1, lang = 'en' }) => (
 	const currencyCode = StateUtils.getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currencyCode);
 	const langParam = getApiLanguageParameter(lang);
+	const discountedFuturesParams = '&include-discounted-futures=true';
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
-	})}/api/v1/feed/city/get/${cityCode}?${langParam}${depthParam}${currencyParam}`;
+	})}/api/v1/feed/city/get/${cityCode}?${langParam}${depthParam}${currencyParam}${discountedFuturesParams}`;
 	if (!StateUtils.shouldFetch(getState(), url, 10)) return Promise.resolve();
 
 	return fetch(url)

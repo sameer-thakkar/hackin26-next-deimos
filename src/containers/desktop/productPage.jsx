@@ -2,7 +2,10 @@ import React from 'react';
 import { List } from 'immutable';
 import exitIntentDetector from 'ouibounce';
 import { sendAlertData } from 'Utils/subscriptionUtils';
-import ProductPageBase, { connectProductPage } from '../common/productPage';
+import ProductPageBase, {
+	connectProductPage,
+	handleDiscountedFuturesCTA,
+} from '../common/productPage';
 import LazyGMap from 'Components/core/common/lazyGMap';
 import Lspan from 'Components/core/common/localizedTags/localizedSpan';
 import BookButtonCard from './bookButtonCard';
@@ -24,7 +27,6 @@ import {
 import { strings } from 'Constants/strings';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import EmbedSvg from 'Components/core/common/embedSVG';
-import Sticky from 'Components/core/common/sticky';
 import PageLoader from 'Components/core/common/pageLoader';
 import ReviewUtils from 'Utils/reviewUtils';
 import ProductAnalytics from 'Components/common/productAnalytics';
@@ -36,6 +38,7 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import Alert from 'Components/desktop/alert';
 import Conditional from 'Components/core/common/conditional';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
+import FuturesBookingCard from 'Components/desktop/futuresBookingCard';
 
 class ProductPageElements extends ProductPageBase {
 	productPageSvg = require('Static/svg/product.svg');
@@ -60,7 +63,7 @@ class ProductPageElements extends ProductPageBase {
 		}
 	}
 
-	preCalculate = props => {
+	preCalculate = (props) => {
 		this.address = ProductUtils.getAddressAsString(props.product);
 		this.userReviews = ReviewUtils.getReviewsWithImageUrls(
 			props.product.get('id'),
@@ -148,9 +151,9 @@ class ProductPageElements extends ProductPageBase {
 			similarProductIds,
 			host,
 			query,
-			lang,
 			helmetFunctions,
 			cookies,
+			onOpenDiscountedFuturesModal,
 		} = this.props;
 		if (!product || !topReviews || !currentCity) {
 			return <PageLoader />;
@@ -173,11 +176,15 @@ class ProductPageElements extends ProductPageBase {
 			name,
 			city,
 			hasFreeCancellation,
+			discountedFuturesListingPrice,
 		} = product;
 		const { longitude, latitude } = startLocation;
 		const { reviewsCount, averageRating } = reviewsDetails;
 		const { code } = city;
 		const isInventoryAvailable = Boolean(listingPrice);
+		const isDiscountedFuturesAvailable = Boolean(
+			discountedFuturesListingPrice,
+		);
 		const disableTranslate = this.shouldDisableTranslate();
 		const { vendorSanitaryInfo, vendorSanitaryImages } = product;
 
@@ -377,42 +384,52 @@ class ProductPageElements extends ProductPageBase {
 							<MissingAnyInfo product={product} />
 						</div>
 						<div style={{ width: '33em', marginLeft: '1px' }}>
-							<Sticky>
-								<div className='product-wrapper-right'>
+							<div className='product-wrapper-right'>
+								<Conditional if={listingPrice}>
 									<BookButtonCard
 										cookies={cookies}
 										product={product}
 										host={host}
 									/>
-									{isInventoryAvailable ? (
-										''
-									) : (
-										<SideBarAlert
-											tourId={id}
-											imageSvgSymbol='emailBox'
-											alertHeader={
-												INVENTORY_ALERT.ALERT_HEADER
-											}
-											alertContent={
-												INVENTORY_ALERT.ALERT_CONTENT
-											}
-											buttonText={
-												INVENTORY_ALERT.BUTTON_TEXT
-											}
-											buttonColor={
-												INVENTORY_ALERT.BUTTON_COLOR
-											}
-											sendAlertData={sendAlertData}
-											alertType={
-												ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT
-											}
-											currentCityCode={code}
-										/>
-									)}
-									{/*<SupportCard currentCity={this.props.currentCity} />*/}
-									<HeadoutPitch host={host} />
-								</div>
-							</Sticky>
+								</Conditional>
+								<Conditional if={discountedFuturesListingPrice}>
+									<FuturesBookingCard
+										product={product}
+										onOpenDiscountedFuturesModal={
+											onOpenDiscountedFuturesModal
+										}
+										handleDiscountedFuturesCTA={
+											handleDiscountedFuturesCTA
+										}
+									/>
+								</Conditional>
+								{isInventoryAvailable ||
+								isDiscountedFuturesAvailable ? (
+									''
+								) : (
+									<SideBarAlert
+										tourId={id}
+										imageSvgSymbol='emailBox'
+										alertHeader={
+											INVENTORY_ALERT.ALERT_HEADER
+										}
+										alertContent={
+											INVENTORY_ALERT.ALERT_CONTENT
+										}
+										buttonText={INVENTORY_ALERT.BUTTON_TEXT}
+										buttonColor={
+											INVENTORY_ALERT.BUTTON_COLOR
+										}
+										sendAlertData={sendAlertData}
+										alertType={
+											ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT
+										}
+										currentCityCode={code}
+									/>
+								)}
+								{/*<SupportCard currentCity={this.props.currentCity} />*/}
+								<HeadoutPitch host={host} />
+							</div>
 						</div>
 					</div>
 					{similarProductIds.size ? (

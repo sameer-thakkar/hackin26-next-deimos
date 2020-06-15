@@ -16,12 +16,25 @@ const ProductOverview = ({ product, cookies }) => {
 		reviewSectionRef,
 		currency,
 		listingPrice,
+		discountedFuturesListingPrice
 	} = product;
+	let filteredListingPrice = listingPrice;
+	let normalFinalPrice = Number.MAX_SAFE_INTEGER;
+	if(listingPrice) {
+		const { finalPrice } = listingPrice;
+		normalFinalPrice = finalPrice
+	}
+	if(discountedFuturesListingPrice){
+		const {finalPrice: discountedFuturePrice} = discountedFuturesListingPrice;
+		if(Number(normalFinalPrice) >  Number(discountedFuturePrice)){
+			filteredListingPrice =  discountedFuturesListingPrice
+		}
+	}
 	const { averageRating, ratingsCount } = reviewsDetails;
 	const peopleWatching = false;
 	let priceLength = 0;
-	if (listingPrice) {
-		const { finalPrice } = listingPrice;
+	if (filteredListingPrice) {
+		const { finalPrice } = filteredListingPrice;
 		if (finalPrice) {
 			priceLength = String(finalPrice).length;
 		}
@@ -47,7 +60,7 @@ const ProductOverview = ({ product, cookies }) => {
 				</div>
 				<ProductPriceSection
 					currency={currency}
-					listingPrice={listingPrice}
+					listingPrice={filteredListingPrice}
 				/>
 			</div>
 			{peopleWatching ? (

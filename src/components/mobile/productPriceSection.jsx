@@ -6,7 +6,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 const ProductPriceSection = ({ currency, listingPrice }) => {
-	if (!listingPrice) return null;
+	if (!listingPrice ) return null;
 	const { finalPrice, originalPrice, bestDiscount } = listingPrice;
 	return (
 		<div className='product-price-wrapper'>

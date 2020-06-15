@@ -4,6 +4,7 @@ import Currency from './currency';
 class Item extends Record(
 	{
 		bookingSplitUp: null,
+		bookingType: null,
 		cityCode: null,
 		elapsed: null,
 		groupBooking: null,
@@ -25,6 +26,7 @@ class Item extends Record(
 	public id: number;
 	public time: number;
 	public cityCode: string;
+	public bookingType: string;
 	public productId: number;
 	public productName: string;
 	public variantName: string;

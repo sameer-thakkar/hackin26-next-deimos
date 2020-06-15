@@ -38,7 +38,7 @@ class CollapsibleQuestionAnswer extends Component {
 	};
 
 	render() {
-		const { question, answer, isDesktop, index } = this.props;
+		const { question, answer, isDesktop, index, isBulletPoint } = this.props;
 		const { isAnswerShown } = this.state;
 		const isChatRelatedQuestion = index === 'CHAT';
 		return (
@@ -68,7 +68,14 @@ class CollapsibleQuestionAnswer extends Component {
 				</div>
 				<Conditional if={isAnswerShown}>
 					<div className='answer-container'>
-						<LP className={`answer-text`}>{answer}</LP>
+						<Conditional if={!isBulletPoint}>
+							<LP className={`answer-text`}>{answer}</LP>
+						</Conditional>
+						<Conditional if={isBulletPoint}>
+							<ul>
+								{answer && Array.isArray(answer) &&answer.map(point => <li key={point}>{point}</li>)}
+							</ul>
+						</Conditional>
 						<Conditional if={isChatRelatedQuestion}>
 							<LSpan
 								className={`answer-text ${
@@ -93,6 +100,7 @@ CollapsibleQuestionAnswer.propTypes = {
 	answer: PropTypes.string,
 	question: PropTypes.string,
 	isDesktop: PropTypes.bool,
+	isBulletPoint: PropTypes.bool
 };
 
 export default CollapsibleQuestionAnswer;

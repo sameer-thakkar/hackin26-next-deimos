@@ -57,7 +57,7 @@ export const CashbackBlock = props => {
 		</div>
 	);
 	return (
-		<React.Fragment>
+		<>
 			<Conditional
 				if={
 					getCashbackString(product) &&
@@ -76,7 +76,7 @@ export const CashbackBlock = props => {
 					</div>
 				</div>
 			</Conditional>
-		</React.Fragment>
+		</>
 	);
 };
 

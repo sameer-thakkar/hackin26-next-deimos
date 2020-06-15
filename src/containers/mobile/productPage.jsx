@@ -4,7 +4,7 @@ import { List } from 'immutable';
 import withCookies from 'HOC/withCookies';
 import ProductPageBase, {
 	connectProductPage,
-	serverFunctions,
+	handleDiscountedFuturesCTA,
 } from '../common/productPage';
 import LazyGMap, { GMap } from 'Components/core/common/lazyGMap';
 import ProductOverview from 'Components/mobile/productOverview';
@@ -38,6 +38,13 @@ import ProductSvg from 'Static/svg/product.svg';
 import Alert from 'Components/mobile/alert';
 import Conditional from 'Components/core/common/conditional';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
+import FuturesBookingCard from 'Components/mobile/futuresBookingCard';
+import Modal from 'Components/core/common/modal';
+import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
+import ProductPriceSection from 'Components/mobile/productPriceSection';
+import LP from 'Components/core/common/localizedTags/localizedParagraph';
+import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import { withRouter } from 'next/router';
 
 class ProductPageElements extends ProductPageBase {
 	static propTypes = {
@@ -59,6 +66,7 @@ class ProductPageElements extends ProductPageBase {
 		overlayFooter: null,
 		overlayHeaderClass: '',
 		showPushNotification: false,
+		openNextStepModal: false,
 	};
 
 	componentDidMount() {
@@ -77,11 +85,33 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
+	routeToBookingFlow = () => {
+		const {
+			product: { id },
+			router: {
+				query: { lang },
+			},
+		} = this.props;
+		if (typeof window !== 'undefined') {
+			const { protocol, hostname } = window.location;
+			window.location = `${protocol}//${hostname}${getBookingFlowUrl({
+				productId: id,
+				lang,
+			})}`;
+		}
+	};
+
+	handleNextStepModalClick = (val) => {
+		this.setState({
+			openNextStepModal: val,
+		});
+	};
+
 	getBanners = () => {
 		const { product } = this.props;
 		const { imageUploads } = product;
 		return imageUploads.map(
-			image =>
+			(image) =>
 				new Banner({
 					imageUrl: image.get('url'),
 					redirectUrl: '',
@@ -245,6 +275,11 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
+	renderDiscountedFuturesPitch = () =>
+		Object.entries(
+			strings.DISCOUNTED_FUTURE.PITCH,
+		).map(([key, { HEADING }]) => <li key={key}>{HEADING}</li>);
+
 	render() {
 		const {
 			product,
@@ -257,6 +292,8 @@ class ProductPageElements extends ProductPageBase {
 			currentCity,
 			similarProductIds,
 			cookies,
+			onOpenDiscountedFuturesModal,
+			pricing,
 		} = this.props;
 		const {
 			overlayVisible,
@@ -264,6 +301,7 @@ class ProductPageElements extends ProductPageBase {
 			overlayHeader,
 			overlayBody,
 			overlayFooter,
+			openNextStepModal,
 		} = this.state;
 		if (!product || !reviews || !topReviews) {
 			return <PageLoader />;
@@ -279,10 +317,14 @@ class ProductPageElements extends ProductPageBase {
 			adhoc,
 			ticketDeliveryInfo: ticketInfo,
 			inclusions,
+			name: headerTitle,
 			exclusions,
 			additionalInfo,
 			startLocation,
 			imageUploads = new List(),
+			discountedFuturesListingPrice,
+			currency,
+			listingPrice,
 		} = product;
 		const { longitude, latitude } = startLocation;
 		const address = ProductUtils.getAddressAsString(product);
@@ -326,6 +368,111 @@ class ProductPageElements extends ProductPageBase {
 						disableTranslate={true}
 						cookies={cookies}
 					/>
+					<Conditional if={discountedFuturesListingPrice}>
+						<FuturesBookingCard
+							product={product}
+							onOpenDiscountedFuturesModal={
+								onOpenDiscountedFuturesModal
+							}
+						/>
+					</Conditional>
+					<div className='futures-and-regular-booking-modal'>
+						<Modal
+							open={openNextStepModal}
+							containerClassName={'full-width-modal'}
+							contentClassName={'full-width-height'}
+						>
+							<div className='discounted-futures-and-regular-container-modal'>
+								<CustomHeader
+									className='booking-flow-header'
+									svgSymbolId='rightArrow'
+									onSVGClick={() =>
+										this.handleNextStepModalClick(false)
+									}
+								>
+									<BookingFlowHeader
+										title={headerTitle}
+										pricing={pricing}
+										host={host}
+									/>
+								</CustomHeader>
+								<div className='regular-booking-wrapper'>
+									<div className='booking-container-box'>
+										<LSpan className={'heading'}>
+											{
+												strings.DISCOUNTED_FUTURE
+													.REGULAR_BOOKING.HEADING
+											}
+										</LSpan>
+										<ProductPriceSection
+											currency={currency}
+											listingPrice={listingPrice}
+										/>
+										<LP className='sub-text'>
+											{
+												strings.DISCOUNTED_FUTURE
+													.REGULAR_BOOKING.SUB_TEXT
+											}
+										</LP>
+										<div
+											className='button-container'
+											onClick={this.routeToBookingFlow}
+										>
+											<LSpan>
+												{strings.BBC_CTA_SELECT_DATE}
+											</LSpan>
+										</div>
+									</div>
+									<div className='booking-container-box'>
+										<LSpan className={'heading'}>
+											{
+												strings.DISCOUNTED_FUTURE
+													.INFO_HEADING
+											}
+										</LSpan>
+										<ProductPriceSection
+											currency={currency}
+											listingPrice={
+												discountedFuturesListingPrice
+											}
+										/>
+										<ul className='pitch-section'>
+											{this.renderDiscountedFuturesPitch()}
+										</ul>
+										<div
+											className='button-container futures'
+											onClick={() =>
+												handleDiscountedFuturesCTA({
+													lang,
+													product,
+												})
+											}
+										>
+											<LSpan>
+												{
+													strings.DISCOUNTED_FUTURE
+														.CTA_TEXT
+												}
+											</LSpan>
+										</div>
+										<div
+											className='learn-more'
+											onClick={
+												onOpenDiscountedFuturesModal
+											}
+										>
+											<LSpan>
+												{
+													strings.DISCOUNTED_FUTURE
+														.LEARN_MORE
+												}
+											</LSpan>
+										</div>
+									</div>
+								</div>
+							</div>
+						</Modal>
+					</div>
 					<div className='product-html-wrapper'>
 						{shortSummary ? (
 							<HtmlSection
@@ -411,7 +558,7 @@ class ProductPageElements extends ProductPageBase {
 						) : null}
 						{topUserReviews.size > 0 ? (
 							<ReviewSection
-								ref={node => {
+								ref={(node) => {
 									this.reviewSection = node;
 								}}
 								onShowMoreClick={this.showReviewsOverlay}
@@ -529,7 +676,11 @@ class ProductPageElements extends ProductPageBase {
 					</div>
 				</div>
 				<div className='product-footer'>
-					<ContentBookButton />
+					<ContentBookButton
+						handleNextStepModalClick={() =>
+							this.handleNextStepModalClick(true)
+						}
+					/>
 				</div>
 				<ContentOverlay visible={overlayVisible}>
 					<div className='content-overlay-wrapper'>
@@ -564,5 +715,5 @@ class ProductPageElements extends ProductPageBase {
 	}
 }
 
-const ProductPage = connectProductPage(ProductPageElements);
+const ProductPage = withRouter(connectProductPage(ProductPageElements));
 export default withCookies(ProductPage);

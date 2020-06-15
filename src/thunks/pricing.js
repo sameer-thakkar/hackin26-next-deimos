@@ -25,9 +25,10 @@ export const fetchPricing = ({
 	const langParam = getApiLanguageParameter(lang);
 	const daysParam =
 		EnvUtils.isServer() && inventoryDateLimit ? '&for-days=7' : '';
+	const discountedFuturesParams = '&include-discounted-futures=true';
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
-	})}/api/v5/tour-group/inventory/get/${productId}?use-seatmap-prices=${useSeatmapPrices}${langParam}${daysParam}${currencyParam}`;
+	})}/api/v5/tour-group/inventory/get/${productId}?use-seatmap-prices=${useSeatmapPrices}${langParam}${daysParam}${currencyParam}${discountedFuturesParams}`;
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 	return fetch(url, options)
 		.then(response => response.json())

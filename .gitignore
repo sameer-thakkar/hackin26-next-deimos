@@ -26,5 +26,10 @@ yarn-error.log
 # Generated CSS files
 public/static/css
 
+
+#env files
+.env.development
+
 # Lighthouse report files
 .lighthouseci
+

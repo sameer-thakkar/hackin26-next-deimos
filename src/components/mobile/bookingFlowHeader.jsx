@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import PropTypes from 'prop-types';
 import DateUtils from 'Utils/dateUtils';
 import Gen from 'Utils/gen';
@@ -13,12 +14,15 @@ import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import EmbedSVG from 'Components/core/common/embedSVG';
 import Conditional from 'Components/core/common/conditional';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
-import searchIconSvg from 'Static/svg/feed-page';
+import searchIconSvg from 'Static/svg/feed-page.svg';
 import { strings } from 'Constants/strings';
 
 class BookingFlowHeader extends React.Component {
 	getStep = () => {
 		const { stage, pricing } = this.props;
+		if (!stage) {
+			return 1;
+		}
 		if (isFixedTypeProduct(pricing) || isFlexiProduct(pricing)) {
 			switch (stage) {
 				case BOOKING_FLOW_STAGE.SELECT:
@@ -89,12 +93,14 @@ class BookingFlowHeader extends React.Component {
 					</div>
 				</div>
 				<Conditional if={!isNonHeadoutWhitelabel({ host })}>
-					<a className='header-chat-button' href={'/help'}>
-						<EmbedSVG
-							path={searchIconSvg}
-							symbolID='help-icon-mobile'
-						/>
-					</a>
+					<Link href={'/help'} to={'/help'}>
+						<a className='header-chat-button' href={'/help'}>
+							<EmbedSVG
+								path={searchIconSvg}
+								symbolID='help-icon-mobile'
+							/>
+						</a>
+					</Link>
 				</Conditional>
 			</div>
 		);
@@ -104,8 +110,8 @@ class BookingFlowHeader extends React.Component {
 BookingFlowHeader.propTypes = {
 	title: PropTypes.string,
 	stage: PropTypes.string,
-	pricing: PropTypes.object.isRequired,
-	booking: PropTypes.object.isRequired,
+	pricing: PropTypes.object,
+	booking: PropTypes.object,
 	host: PropTypes.string.isRequired,
 };
 

@@ -398,11 +398,13 @@ export const getFlexiTours = tourMap =>
 	});
 
 export const isSeatmap = pricing => {
+	if (!pricing) return null;
 	const { seatmapEmbeddedUrl } = pricing;
 	return !!seatmapEmbeddedUrl;
 };
 
 export const hasSeatingChart = pricing => {
+	if (!pricing) return null;
 	const { seatingChartUpload } = pricing;
 	return !!seatingChartUpload;
 };

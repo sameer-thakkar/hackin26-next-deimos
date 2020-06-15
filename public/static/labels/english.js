@@ -1253,4 +1253,127 @@ export const EN = {
 		BASE_CURRENCY: 'That’s worth',
 		VALIDITY: 'Your Credits are valid forever',
 	},
+	DISCOUNTED_FUTURE: {
+		INFO_HEADING: 'Reserve for Later, Travel Whenever and Save Always',
+		INFO_SUBHEADING:
+			'Buy discounted vouchers and visit anytime until {0}. Save money & support travel industry!',
+		HEADING: 'Book Now, Experience Whenever',
+		KNOW_MORE: 'Know More',
+		CTA_TEXT: 'Reserve for Later',
+		CHECK_AVAILABILITY: 'Check Availability',
+		SELECT_DATE_TIME: 'Select a specific date for your booking',
+		PITCH: {
+			GO_ANYTIME: {
+				HEADING: 'You can go when you like',
+				SUB_TEXT:
+					"We know it is hard to be definite about your plans right now and that's why you can use these vouchers anytime until {0}.",
+			},
+			SAVE_MONEY: {
+				HEADING: 'Save money because you deserve it',
+				SUB_TEXT:
+					'The steep discounts that you see here are designed to help you save money and give you every reason to want to travel soon',
+			},
+			BUCKET_LIST: {
+				HEADING: 'Tick off your bucket list',
+				SUB_TEXT:
+					"All of us have always wanted to travel the world and the next couple of years is the best time to make this happen - let's do this!",
+			},
+		},
+		BANNER: {
+			TEXT: 'How “Reserve for later” works.',
+			CTA: 'Learn More',
+		},
+		FAQ: 'FAQ’s',
+		HOW_IT_WORKS: {
+			HEADING: 'How it works?',
+			INFORMATION: {
+				PICK: {
+					HEADING: "Pick the experience you've always wanted",
+					SUB_TEXT:
+						"All of us have always wanted to travel the world and the next couple of years is the best time to make this happen - let's do this!",
+				},
+				VOUCHER: {
+					HEADING: 'Buy your voucher',
+					SUB_TEXT:
+						"All experiences under 'Buy Now, Headout Later' can be bought as a flexible voucher at a steep discount and can be redeemed anytime before {0}.",
+				},
+				REDEEM: {
+					HEADING: 'Redeem and reserve whenever you are ready',
+					SUB_TEXT:
+						'You are in complete control and can reserve your slot on Headout when your plans are firm.',
+				},
+			},
+		},
+		IMAGES_SECTION: {
+			HEADING: "The world is waiting - let's head back out soon",
+		},
+		HAVE_QUESTION: 'Have another question?',
+		CHAT_US: 'Chat with us',
+		FAQ_QUESTIONS: {
+			PARAGRAPH: {
+				WORKING: {
+					QUESTION: 'What is Headout futures/ Reserve for later option?',
+					ANSWER:
+						'Headout now allows you the comfort of booking your favourite experiences, attractions, entertainment tickets without committing to the date and time. You can now buy the eligible products on Headout.com and choose to visit or consume the experience at any future date till 31st December 2021 as per your convenience. All products under this option are at special discounts. Once you are ready to travel and experience the products purchased - you can “Exercise” the booking by choosing a specific date & time slot for the same via Headout.com.',
+				},
+				DATE_TIME: {
+					QUESTION: 'How can I buy or use futures/ reserve for later option on Headout.com? Which products are eligible for the futures/ reserve for later option? ',
+					ANSWER:
+						'For eligible products on Headout.com, you can choose the option of “Reserve for later” on the website. You don’t have to select the date & time of visit right away, you can choose any time & date as per your convenience at a later date. ',
+				},
+				USAGE: {
+					QUESTION: 'When can I exercise or use the Headout futures bookings?',
+					ANSWER:
+						'You can exercise the futures booking by finalising the date, time of your visit any time after 30 days from the date of purchase or the venue open date, whichever is later.',
+				},
+				CANCEL: {
+					QUESTION: 'What is the cancellation policy for these bookings?',
+					ANSWER: 'You can not amend or cancel the bookings made under this scheme.',
+				}
+			},
+			BULLETS_POINT: {
+				LIMITS: {
+					QUESTION: 'Are there any restrictions or limits on purchase or use of the futures? ',
+					ANSWER: [
+						'Any discount coupon/ code will not be applicable for “futures” purchases.',
+						'Cashback or headout credits in your Headout wallet can not be used to book/ purchase any experience under Futures/ Reserve for later scheme. ',
+						'Once you exercise the futures booking by choosing a date & time for such booking, you can not amend or cancel the booking. Exercised futures will not be eligible for any refund as well.'
+					]
+				},
+				EXERCISE: {
+					QUESTION: 'How do I exercise the futures booking?',
+					ANSWER: [
+						'You will receive a receipt and a voucher of your futures booking for the selected product upon successful completion of the payment.',
+						'Once the venue or selected product opens for visit, you will receive an email booking link. Using this link you can select your preferred date & time for the booking i.e. exercise the Futures booking. ',
+						'Once you select the preferred date & time and thereby exercise the booking, you will receive a confirmation voucher & ticket for the same via email. ',
+						'Visit the venue on the selected date & time and enjoy the experience you have chosen.'
+
+					]
+				}
+			}
+		},
+		REGULAR_BOOKING: {
+			HEADING: 'Headout Now',
+			SUB_TEXT:
+				'Select a date to make your booking. You you won’t be able to change dates for your bookings later.',
+		},
+		LEARN_MORE: 'Learn More',
+		CONFIRMATION_PAGE: {
+			BANNER:
+				'We will email you a link to select a date and time within next 30 days or after the venue opens up for visitors.',
+			NEXT_STEPS: 'Next Steps',
+			PITCH: {
+				LINK: {
+					HEADING:
+						'You will get a booking link in email to select date and time within next 30 days or when the venue opens up',
+				},
+				TIMING: {
+					HEADING: 'Select your preferred date & time',
+				},
+				VISIT: {
+					HEADING: 'Visit the venue',
+				},
+			},
+		},
+	},
 };

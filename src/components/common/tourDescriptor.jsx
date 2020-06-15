@@ -10,9 +10,7 @@ const TourDescriptor = ({ icon, label, onClick }) => {
 			<div className='svg-image'>
 				<EmbedSvg path={productSvg} symbolID={icon} />
 			</div>
-			<div>
-				<LSpan className='label'>{label}</LSpan>
-			</div>
+			<LSpan className='label'>{label}</LSpan>
 		</div>
 	);
 };

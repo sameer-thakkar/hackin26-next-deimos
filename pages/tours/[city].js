@@ -51,13 +51,13 @@ const CategoryPage = props => {
 };
 
 CategoryPage.getInitialProps = async ({
-	store,
-	query,
-	pathname,
-	req,
-	asPath,
-	res,
-}) => {
+										  store,
+										  query,
+										  pathname,
+										  req,
+										  asPath,
+										  res,
+									  }) => {
 	const categoryId = query.id || query.categoryId;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);

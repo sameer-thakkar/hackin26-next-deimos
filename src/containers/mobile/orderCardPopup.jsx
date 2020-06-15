@@ -15,6 +15,7 @@ import ImageUtils from 'Utils/imageUtils';
 import OrderStatusSection from 'Components/mobile/orderStatusSection';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
+import Conditional from 'Components/core/common/conditional';
 
 class OrderCardPopup extends React.PureComponent {
 	constructor(props) {
@@ -65,7 +66,7 @@ class OrderCardPopup extends React.PureComponent {
 	};
 
 	getOrderDetailsSection = () => {
-		const { orderDetails } = this.props;
+		const { orderDetails, isDiscountedFuture } = this.props;
 		const loaded = this.checkIfLoaded();
 		let card;
 		let cardImageId;
@@ -105,6 +106,7 @@ class OrderCardPopup extends React.PureComponent {
 						)}
 					</div>
 				</div>
+				<Conditional if={!isDiscountedFuture}>
 				<div className='one-item'>
 					<div className='item-heading'>
 						{strings.ORDER_DETAILS_HEADERS.DATE}
@@ -124,6 +126,7 @@ class OrderCardPopup extends React.PureComponent {
 						)}
 					</div>
 				</div>
+				</Conditional>
 				<div className='one-item'>
 					<div className='item-heading'>
 						{loaded &&
@@ -371,6 +374,7 @@ OrderCardPopup.propTypes = {
 	orderDetails: PropTypes.object,
 	isFetchingOrderDetails: PropTypes.bool,
 	onMountDispatch: PropTypes.func,
+	isDiscountedFuture: PropTypes.bool,
 };
 
 const mapStateToProps = state => ({

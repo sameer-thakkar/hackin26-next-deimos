@@ -13,6 +13,7 @@ import LineLoader from 'Components/core/common/lineLoader';
 import OrderStatusSection from 'Components/desktop/orderStatusSection';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import Conditional from 'Components/core/common/conditional';
 
 class OrderCardPopup extends React.Component {
 	constructor(props) {
@@ -51,7 +52,7 @@ class OrderCardPopup extends React.Component {
 	};
 
 	getOrderDetailsSection = () => {
-		const { orderDetails } = this.props;
+		const { orderDetails, isDiscountedFuture } = this.props;
 		const loaded = this.checkIfLoaded();
 		let card;
 		let cardImageId;
@@ -91,7 +92,8 @@ class OrderCardPopup extends React.Component {
 						)}
 					</div>
 				</div>
-				<div className='one-item'>
+				<Conditional if={!isDiscountedFuture}>
+					<div className='one-item'>
 					<div className='item-heading'>
 						{strings.ORDER_DETAILS_HEADERS.DATE}
 					</div>
@@ -110,6 +112,7 @@ class OrderCardPopup extends React.Component {
 						)}
 					</div>
 				</div>
+				</Conditional>
 				<div className='one-item'>
 					<div className='item-heading'>
 						{loaded &&
@@ -331,6 +334,7 @@ OrderCardPopup.propTypes = {
 	orderDetails: PropTypes.object,
 	isFetchingOrderDetails: PropTypes.bool,
 	onMountDispatch: PropTypes.func,
+	isDiscountedFuture: PropTypes.bool
 };
 
 const mapStateToProps = state => ({

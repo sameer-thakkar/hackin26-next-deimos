@@ -24,11 +24,12 @@ export const fetchProductList = ({
 	const currencyParam = getApiCurrencyParameter(currencyCode);
 	const langParam = getApiLanguageParameter(lang);
 	const limitParam = params.indexOf('limit=') > -1 ? '' : `&limit=${limit}`;
+	const discountedFuturesParams = '&include-discounted-futures=true';
 	const url = nextPageUrl
 		? `${getApiCDNBaseUrl({ state: getState() })}${nextPageUrl}`
 		: `${getApiCDNBaseUrl({
 				state: getState(),
-		  })}/api/v5/tour-group/list-by/city/${cityCode}?${params}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}`;
+		  })}/api/v5/tour-group/list-by/city/${cityCode}?${params}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${discountedFuturesParams}`;
 	if (!StateUtils.shouldFetch(getState(), url, 10)) return Promise.resolve();
 	dispatch(requestProductList({ cityCode, params }));
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};

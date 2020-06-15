@@ -3,7 +3,7 @@ const Uglify = require('terser-webpack-plugin');
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
 	enabled: process.env.ANALYZE === 'true',
 });
-const withCss = require('@zeit/next-css');
+const withCSS = require('@zeit/next-css');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const cssLoaderConfig = require('@zeit/next-css/css-loader-config');
 const less = require('less');
@@ -55,7 +55,7 @@ const withLess = (nextConfig = {}) => {
 };
 
 module.exports = withBundleAnalyzer(
-	withCss(
+	withCSS(
 		withLess(
 			withImages({
 				inlineImageLimit: 0,
@@ -79,7 +79,7 @@ module.exports = withBundleAnalyzer(
 									),
 									to: path.join(
 										__dirname +
-											'/public/static/css/desktopStyles.css',
+										'/public/static/css/desktopStyles.css',
 									),
 									async transform(content) {
 										const result = await less.render(
@@ -100,7 +100,7 @@ module.exports = withBundleAnalyzer(
 									),
 									to: path.join(
 										__dirname +
-											'/public/static/css/mobileStyles.css',
+										'/public/static/css/mobileStyles.css',
 									),
 									async transform(content) {
 										const result = await less.render(

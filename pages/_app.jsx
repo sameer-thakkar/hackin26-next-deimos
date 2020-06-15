@@ -41,7 +41,6 @@ import {
 	getApiString,
 	doesCurrentRouteIncludeString,
 	getCurrencyFromUrl,
-	doesURIIncludeString,
 	getLanguageFromUrl,
 	removePageQuery,
 	getSourceFromUrl,
@@ -69,7 +68,7 @@ import FacebookSDK from 'Components/common/facebookSDK';
 import Conditional from 'Components/core/common/conditional';
 import PageLoader from 'Components/core/common/pageLoader';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
-import BuyHeadoutCreditsPopup from 'Containers/common/buyHeadoutCreditsPopup';
+import DiscountedFuturesModal from 'Containers/common/discountedFuturesModal';
 import Error from './_error';
 
 /* Constants */
@@ -79,9 +78,6 @@ import {
 	ACTIVE_LANGUAGE_CODES,
 } from 'Constants/constants';
 
-/* Styles */
-// import DesktopStyles from 'Static/less/desktop/desktopStyles.less';
-// import MobileStyles from 'Static/less/mobile/mobileStyles.less';
 /*Context*/
 
 class AppElements extends App {
@@ -146,7 +142,7 @@ class AppElements extends App {
 
 	selfRef = React.createRef();
 
-	setShowTimerPopUp = value => {
+	setShowTimerPopUp = (value) => {
 		this.setState({
 			showTimerPopUp: value,
 		});
@@ -196,12 +192,14 @@ class AppElements extends App {
 		const mobileHeaderHeight = Gen.getHeightForContainerInPixels(
 			Gen.getNodeFromClassName('mobile-header'),
 		);
-		elem.style.paddingTop = `${mobileHeaderHeight +
+		elem.style.paddingTop = `${
+			mobileHeaderHeight +
 			(Gen.checkTimerBannerStrip()
 				? Gen.getHeightForContainerInPixels(
 						Gen.getNodeFromClassName('timer-banner'),
 				  )
-				: 0)}px`;
+				: 0)
+		}px`;
 	};
 
 	handleUrlParameters = () => {
@@ -213,7 +211,7 @@ class AppElements extends App {
 		!PlatformUtils.isDesktop() &&
 		doesCurrentRouteIncludeString('tour', this.props.location);
 
-	shouldShowStickyHeaderFooter = location =>
+	shouldShowStickyHeaderFooter = (location) =>
 		getSourceFromUrl(location) !== 'ios_app' &&
 		getSourceFromUrl(location) !== 'android_app';
 
@@ -252,13 +250,6 @@ class AppElements extends App {
 			'no-padding':
 				!showStickyHeaderFooter || isHelpPage || isCreditsPage,
 		});
-
-		const londonDriveinCategoryPage = doesURIIncludeString(
-			'category/2453',
-			location,
-		);
-		const disableHeadoutsCreditsPopup = londonDriveinCategoryPage;
-
 		return (
 			<Provider store={store}>
 				<GoogleTranslate
@@ -323,9 +314,7 @@ class AppElements extends App {
 						currentPage={currentPage}
 					/>
 					<LoginModal location={location} />
-					<Conditional if={!disableHeadoutsCreditsPopup}>
-						<BuyHeadoutCreditsPopup />
-					</Conditional>
+					<DiscountedFuturesModal />
 				</GoogleTranslate>
 			</Provider>
 		);
@@ -445,8 +434,8 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 };
 
 const AppWithRedux = withRedux(configureStore, {
-	serializeState: state => state.toJS(),
-	deserializeState: state => fromJS(state),
+	serializeState: (state) => state.toJS(),
+	deserializeState: (state) => fromJS(state),
 })(AppElements);
 
 export default AppWithRedux;

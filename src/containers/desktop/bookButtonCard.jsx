@@ -6,21 +6,16 @@ import { Image } from '@headout/aer';
 import { setBookingDate } from 'Actions/booking';
 import EmbedSvg from 'Components/core/common/embedSVG';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import ContentBookButton from 'Components/desktop/contentBookButton';
 import BestPriceGuaranteed from 'Components/desktop/bestPriceGuaranteed';
-import { DISNEY_SHOWS_PRODUCT_IDS } from 'Constants/constants';
 import DualMonthCalendar from './dualMonthBookingCalendar';
 import StateUtils from 'Utils/stateUtils';
-import Gen from 'Utils/gen';
 import ImageUtils from 'Utils/imageUtils';
 import { strings } from 'Constants/strings';
 import DateUtils from 'Utils/dateUtils';
 import Conditional from 'Components/core/common/conditional';
 import { CashbackBlock } from 'Components/common/cashbackBlock';
 import ProductPageSvg from 'Static/svg/product-page.svg';
-import EnvUtils from 'Utils/envUtils';
-
-const NUMBER_OF_TICKET_DOTS = 19;
+import TourBasicPriceWrapper from 'Components/desktop/tourBasicPriceWrapper';
 
 class BookButtonCardClass extends React.PureComponent {
 	static propTypes = {
@@ -48,51 +43,15 @@ class BookButtonCardClass extends React.PureComponent {
 		this.setState({ isGetTicketsClicked: true });
 	};
 
-	getBasicPriceWrapper() {
-		const { product } = this.props;
-		const { currency, listingPrice } = product;
-		const {
-			finalPrice,
-			originalPrice,
-			bestDiscount,
-			otherPricesExist,
-		} = listingPrice;
-		return (
-			<div className='basic-price-wrapper'>
-				{otherPricesExist && (
-					<div className='from-text'>
-						<LSpan>{strings.BBC_FROM}</LSpan>
-					</div>
-				)}
-				<div className='listing-price'>
-					<div className='final-price-text'>
-						{Gen.formatPrice(finalPrice, currency)}
-					</div>
-					{originalPrice > finalPrice && (
-						<div className='original-price-text'>
-							{Gen.formatPrice(originalPrice, currency)}
-						</div>
-					)}
-				</div>
-				{bestDiscount >= 3 && (
-					<div className='listing-cta'>
-						<LSpan className='discount-percentage'>
-							{this.currencyTease}
-							{strings.formatString(
-								strings.BBC_BEST_DISCOUNT,
-								bestDiscount,
-							)}
-						</LSpan>
-					</div>
-				)}
-			</div>
-		);
-	}
-
 	getDateSelector = () => {
-		const { selectedDate } = this.props.booking;
-		const text = selectedDate
-			? DateUtils.formatUsingMoment(selectedDate, 'ddd, MMM D YYYY')
+		const { booking } = this.props;
+		let dateSelected;
+		if (booking) {
+			const { selectedDate } = booking;
+			dateSelected = selectedDate;
+		}
+		const text = dateSelected
+			? DateUtils.formatUsingMoment(dateSelected, 'ddd, MMM D YYYY')
 			: strings.BBC_CTA_SELECT_DATE;
 		return (
 			<div
@@ -100,7 +59,6 @@ class BookButtonCardClass extends React.PureComponent {
 				onClick={this.onClickDateSelector}
 			>
 				<LSpan className='date-selection-button'>{text}</LSpan>
-				<div className='dropdown-div'>{this.dropdownArrowSolid}</div>
 			</div>
 		);
 	};
@@ -138,10 +96,6 @@ class BookButtonCardClass extends React.PureComponent {
 		/>
 	);
 
-	currencyTease = (
-		<EmbedSvg path={ProductPageSvg} symbolID='currency-tease' />
-	);
-
 	dropdownArrowSolid = (
 		<EmbedSvg
 			className='dropdown-svg'
@@ -153,60 +107,49 @@ class BookButtonCardClass extends React.PureComponent {
 	render() {
 		const { product, cookies, user, host } = this.props;
 		const { isCalendarOpen } = this.state;
-		const { listingPrice, id } = product;
+		const { listingPrice, discountedFuturesListingPrice } = product;
 		const isInventoryAvailable = !!listingPrice;
 		return (
 			<div>
 				<div className='product-main-book-now-card'>
+					<LSpan className='heading-text'>
+						{strings.DISCOUNTED_FUTURE.CHECK_AVAILABILITY}
+					</LSpan>
+					<LSpan className='sub-heading-text'>
+						{strings.DISCOUNTED_FUTURE.SELECT_DATE_TIME}
+					</LSpan>
 					<div className='content-wrapper'>
+						<CashbackBlock
+							product={product}
+							cookies={cookies}
+							host={host}
+							user={user}
+						/>
+						<hr className='divider' />
 						<div className='booker-bottom-wrapper'>
-							<CashbackBlock
-								product={product}
-								cookies={cookies}
-								host={host}
-								user={user}
-							/>
-							{isInventoryAvailable
-								? this.getBasicPriceWrapper()
-								: null}
+							{isInventoryAvailable ? (
+								<TourBasicPriceWrapper product={product} />
+							) : null}
 							<Conditional if={isInventoryAvailable}>
 								{this.getDateSelector()}
 							</Conditional>
 							{isCalendarOpen
 								? this.getBookingCalendarHTML()
 								: null}
-							<ContentBookButton
-								openDateCalendar={this.onClickGetTickets}
-							/>
-						</div>
-						{isInventoryAvailable &&
-						!DISNEY_SHOWS_PRODUCT_IDS.includes(id) ? (
-							<div>
-								<div className='cuts-and-line'>
-									<div className='cut-left' />
-									<div className='ticket-dotted-line'>
-										{[...Array(NUMBER_OF_TICKET_DOTS)].map(
-											(_, i) => (
-												<div
-													className='ticket-dot'
-													key={i}
-												>
-													.
-												</div>
-											),
-										)}
-									</div>
-									<div className='cut-right' />
-								</div>
+							{/*<ContentBookButton*/}
+							{/*	openDateCalendar={this.onClickGetTickets}*/}
+							{/*/>*/}
+							<Conditional if={!discountedFuturesListingPrice}>
 								<BestPriceGuaranteed />
-							</div>
-						) : null}
+							</Conditional>
+						</div>
 					</div>
 				</div>
 			</div>
 		);
 	}
 }
+
 const mapStateToProps = (state, ownProps) => {
 	const id = ownProps.router.query.id;
 	return {
@@ -216,11 +159,12 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const mapDispatchToProps = dispatch => ({
+const mapDispatchToProps = (dispatch) => ({
 	onDateChange({ id, date }) {
 		dispatch(setBookingDate({ id, date }));
 	},
 });
+
 const BookButtonCard = connect(
 	mapStateToProps,
 	mapDispatchToProps,
