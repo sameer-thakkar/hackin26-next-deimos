@@ -52,7 +52,7 @@ const FuturesBookingCard = ({
 		query: { lang },
 	} = router;
 	return (
-		<div className='futures-booking-card-container'>
+		<div className={`futures-booking-card-container ${!listingPrice ? 'no-margin': ''}`}>
 			<LP className='info-heading'>
 				{strings.DISCOUNTED_FUTURE.HEADING}
 			</LP>
