@@ -30,7 +30,7 @@ const renderDiscountedFuturesPitch = () =>
 		<DiscountedFuturesPitch
 			key={key}
 			pitchColor={DISCOUNTED_FUTURES_COLORS[key]}
-			gifUrl={DISCOUNTED_FUTURES_GIFS[key]}
+			gifURL={DISCOUNTED_FUTURES_GIFS[key]}
 			infoHeading={HEADING}
 			infoSubText={SUB_TEXT}
 		/>

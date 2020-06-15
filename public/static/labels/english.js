@@ -9,7 +9,7 @@ export const EN = {
 	},
 	CTP_CFP_COLLECTIONS: {
 		title: 'Collections',
-		description: 'Discover exper iences based on these themes',
+		description: 'Discover experiences based on these themes',
 	},
 	CTP_CFP_TOP_TEN_EXP: 'Top 10 Experiences',
 	CTP_CFP_TOP_EXP_IN_CITY: {

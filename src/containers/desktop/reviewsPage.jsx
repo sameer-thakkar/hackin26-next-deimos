@@ -103,9 +103,9 @@ class ReviewsPageElements extends ReviewsPageBase {
 									/>
 								</Conditional>
 								{isInventoryAvailable ||
-								isDiscountedFuturesAvailable ? (
+								isDiscountedFuturesAvailable ?
 									''
-								) : (
+								 : (
 									<SideBarAlert
 										tourId={id}
 										imageSvgSymbol='emailBox'
@@ -126,7 +126,6 @@ class ReviewsPageElements extends ReviewsPageBase {
 										currentCityCode={code}
 									/>
 								)}
-								{/*<SupportCard currentCity={this.props.currentCity} />*/}
 								<HeadoutPitch host={host} />
 							</div>
 						</div>

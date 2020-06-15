@@ -11,7 +11,7 @@ import LP from 'Components/core/common/localizedTags/localizedParagraph';
 import ImageUtils from 'Utils/imageUtils';
 
 const DiscountedFuturesPitch = ({
-	gifUrl,
+	gifURL,
 	infoHeading,
 	infoSubText,
 	pitchColor,
@@ -23,7 +23,7 @@ const DiscountedFuturesPitch = ({
 		<div className='image-container'>
 			<Image
 				src={ImageUtils.getImgixUrl({
-					url: gifUrl,
+					url: gifURL,
 				})}
 			/>
 		</div>
