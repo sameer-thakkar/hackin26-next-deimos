@@ -66,7 +66,7 @@ export const getPrivacyPolicyLink = ({ host }) => {
 };
 
 export const isWhitelabel = ({ host }) => {
-	if (host.includes('goheadout.com')) {
+	if (host.includes('goheadout.com') || host.includes('online-tickets.co')) {
 		return false;
 	}
 	switch (host) {

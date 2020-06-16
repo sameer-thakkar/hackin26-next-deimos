@@ -11,7 +11,7 @@ import {
 	initializeNoScriptGTM,
 } from 'Server/initializeTrackingScripts';
 import { isWhitelabel } from 'Utils/hostUtils';
-import StateUtils from 'Utils/stateUtils';
+import StateUtils,{getConfigs} from 'Utils/stateUtils';
 import schemaMetaData from 'Constants/schema';
 
 class MyDocument extends Document {
@@ -30,10 +30,12 @@ class MyDocument extends Document {
 				: navigator.userAgent;
 			const deviceType = PlatformUtils.deviceType(userAgent);
 			const host = StateUtils.getHost(store.getState());
+			const favicon = getConfigs(store.getState()).getIn(['faviconUrl']);
 			const initialProps = await Document.getInitialProps(ctx);
 			return {
 				...initialProps,
 				host,
+				favicon,
 				deviceType,
 				styles: (
 					<>
@@ -48,7 +50,7 @@ class MyDocument extends Document {
 	}
 
 	render() {
-		const { host, deviceType } = this.props;
+		const { host, deviceType,favicon } = this.props;
 		const externalGTMKey = KeyUtils.getExternalGTMKey(host);
 		const isWhitelabelHost = isWhitelabel({ host });
 		return (
@@ -129,61 +131,28 @@ class MyDocument extends Document {
 							href='/static/css/mobileStyles.css'
 						/>
 					)}
-					{isWhitelabelHost && getFaviconUrl({ host }) ? (
-						<link
+					<link
 							rel='apple-touch-icon'
 							type='image/png'
-							href={getFaviconUrl({ host, size: 180 })}
+							href={favicon}
 							sizes='180x180'
 						/>
-					) : (
-						<link
-							rel='apple-touch-icon'
-							sizes='180x180'
-							href='/static/favicons/apple-touch-icon.png'
-						/>
-					)}
-					{isWhitelabelHost && getFaviconUrl({ host }) ? (
-						<link
+				<link
 							rel='icon'
 							type='image/png'
-							href={getFaviconUrl({ host, size: 32 })}
+							href={favicon}
 							sizes='32x32'
 						/>
-					) : (
-						<link
+					<link
 							rel='icon'
 							type='image/png'
-							href='/static/favicons/favicon-32x32.png'
-							sizes='32x32'
-						/>
-					)}
-					{isWhitelabelHost && getFaviconUrl({ host }) ? (
-						<link
-							rel='icon'
-							type='image/png'
-							href={getFaviconUrl({ host, size: 16 })}
+							href={favicon}
 							sizes='16x16'
 						/>
-					) : (
-						<link
-							rel='icon'
-							type='image/png'
-							href='/static/favicons/favicon-16x16.png'
-							sizes='16x16'
-						/>
-					)}
-					{isWhitelabelHost && getFaviconUrl({ host }) ? (
-						<link
+					<link
 							rel='shortcut icon'
-							href={getFaviconUrl({ host, size: 16 })}
+							href={favicon}
 						/>
-					) : (
-						<link
-							rel='shortcut icon'
-							href='/static/favicons/favicon.ico'
-						/>
-					)}
 					{/*{isWhitelabelHost ? null : (*/}
 					{/*	<link*/}
 					{/*		rel='manifest'*/}
