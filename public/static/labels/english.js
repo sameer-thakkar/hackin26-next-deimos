@@ -1111,7 +1111,6 @@ export const EN = {
 		INSTRUCTIONS: 'To sign in, tap the button in the email we sent to {0}',
 	},
 	ATTRACTION_TRACKER_PAGE: {
-		HEADING: 'Live Status: Major Attractions Reopening Around the World',
 		CONTENT: {
 			TOP:
 				'This is a list of all the important attractions and cultural hot-spots of the world and their current status. Theme parks, museums and attractions in countries such as Japan, Australia, Italy and more have started to open up with new ticketing and safety guidelines.',
@@ -1312,33 +1311,39 @@ export const EN = {
 		FAQ_QUESTIONS: {
 			PARAGRAPH: {
 				WORKING: {
-					QUESTION: 'What is Headout futures/ Reserve for later option?',
+					QUESTION:
+						'What is Headout futures/ Reserve for later option?',
 					ANSWER:
 						'Headout now allows you the comfort of booking your favourite experiences, attractions, entertainment tickets without committing to the date and time. You can now buy the eligible products on Headout.com and choose to visit or consume the experience at any future date till 31st December 2021 as per your convenience. All products under this option are at special discounts. Once you are ready to travel and experience the products purchased - you can “Exercise” the booking by choosing a specific date & time slot for the same via Headout.com.',
 				},
 				DATE_TIME: {
-					QUESTION: 'How can I buy or use futures/ reserve for later option on Headout.com? Which products are eligible for the futures/ reserve for later option? ',
+					QUESTION:
+						'How can I buy or use futures/ reserve for later option on Headout.com? Which products are eligible for the futures/ reserve for later option? ',
 					ANSWER:
 						'For eligible products on Headout.com, you can choose the option of “Reserve for later” on the website. You don’t have to select the date & time of visit right away, you can choose any time & date as per your convenience at a later date. ',
 				},
 				USAGE: {
-					QUESTION: 'When can I exercise or use the Headout futures bookings?',
+					QUESTION:
+						'When can I exercise or use the Headout futures bookings?',
 					ANSWER:
 						'You can exercise the futures booking by finalising the date, time of your visit any time after 30 days from the date of purchase or the venue open date, whichever is later.',
 				},
 				CANCEL: {
-					QUESTION: 'What is the cancellation policy for these bookings?',
-					ANSWER: 'You can not amend or cancel the bookings made under this scheme.',
-				}
+					QUESTION:
+						'What is the cancellation policy for these bookings?',
+					ANSWER:
+						'You can not amend or cancel the bookings made under this scheme.',
+				},
 			},
 			BULLETS_POINT: {
 				LIMITS: {
-					QUESTION: 'Are there any restrictions or limits on purchase or use of the futures? ',
+					QUESTION:
+						'Are there any restrictions or limits on purchase or use of the futures? ',
 					ANSWER: [
 						'Any discount coupon/ code will not be applicable for “futures” purchases.',
 						'Cashback or headout credits in your Headout wallet can not be used to book/ purchase any experience under Futures/ Reserve for later scheme. ',
-						'Once you exercise the futures booking by choosing a date & time for such booking, you can not amend or cancel the booking. Exercised futures will not be eligible for any refund as well.'
-					]
+						'Once you exercise the futures booking by choosing a date & time for such booking, you can not amend or cancel the booking. Exercised futures will not be eligible for any refund as well.',
+					],
 				},
 				EXERCISE: {
 					QUESTION: 'How do I exercise the futures booking?',
@@ -1346,11 +1351,10 @@ export const EN = {
 						'You will receive a receipt and a voucher of your futures booking for the selected product upon successful completion of the payment.',
 						'Once the venue or selected product opens for visit, you will receive an email booking link. Using this link you can select your preferred date & time for the booking i.e. exercise the Futures booking. ',
 						'Once you select the preferred date & time and thereby exercise the booking, you will receive a confirmation voucher & ticket for the same via email. ',
-						'Visit the venue on the selected date & time and enjoy the experience you have chosen.'
-
-					]
-				}
-			}
+						'Visit the venue on the selected date & time and enjoy the experience you have chosen.',
+					],
+				},
+			},
 		},
 		REGULAR_BOOKING: {
 			HEADING: 'Headout Now',

@@ -6,9 +6,15 @@ import LH1 from 'Components/core/common/localizedTags/localizedHeading1';
 import LP from 'Components/core/common/localizedTags/localizedParagraph';
 import Conditional from 'Components/core/common/conditional';
 import PlatformUtils from 'Utils/platformUtils';
+import { getBaseUrl } from 'Utils/urlUtils';
 import { ATTRACTION_TRACKER_AIRTABLE_LINK } from 'Constants/constants';
 
-const AttractionTrackerPage = ({ isMobile }) => {
+const AttractionTrackerPage = ({
+	isMobile,
+	metaDescription,
+	seoTitle,
+	mainHeading,
+}) => {
 	const getContentSection = () =>
 		Object.entries(strings.ATTRACTION_TRACKER_PAGE.CONTENT).map(
 			([key, value]) => (
@@ -20,17 +26,15 @@ const AttractionTrackerPage = ({ isMobile }) => {
 	return (
 		<>
 			<HelmetUtilities
-				metaDescription='COVID-19 Attractions Opening exhaustive database. Find an extensive list of all major attractions reopening across the world after COVID-19. • Reopening Dates • Safety Guidelines • New Rules • Online Tickets'
+				metaDescription={metaDescription}
 				isNoIndex={false}
-				title='Tourist Attractions Reopening Post COVID-19 [LIVE UPDATES]'
-				canonicalUrl='https://www.headout.com/post-covid-19-tourist-attractions-reopening'
+				title={seoTitle}
+				canonicalUrl={`${getBaseUrl()}/post-covid-19-tourist-attractions-reopening`}
 			/>
 			<Header />
 			<div className='attraction-page-tracker'>
 				<div className='content-container'>
-					<LH1 className='heading'>
-						{strings.ATTRACTION_TRACKER_PAGE.HEADING}
-					</LH1>
+					<LH1 className='heading'>{mainHeading}</LH1>
 					<div className='live-container'>
 						<div className='live-circle-outer'>
 							<div className='live-circle-inner' />

@@ -1048,7 +1048,6 @@ export const ZH = {
 		INSTRUCTIONS: 'To sign in, tap the button in the email we sent to {0}',
 	},
 	ATTRACTION_TRACKER_PAGE: {
-		HEADING: 'Live Status: Major Attractions Reopening Around the World',
 		CONTENT: {
 			TOP:
 				'This is a list of all the important attractions and cultural hot-spots of the world and their current status. Theme parks, museums and attractions in countries such as Japan, Australia, Italy and more have started to open up with new ticketing and safety guidelines.',

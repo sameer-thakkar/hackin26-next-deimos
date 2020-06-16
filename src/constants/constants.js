@@ -1161,6 +1161,9 @@ export const ATTRACTION_TRACKER_AIRTABLE_LINK = {
 		'https://airtable.com/embed/shraqmmKupJPPesvY?backgroundColor=gray&viewControls=on',
 };
 
+export const AIRTABLE_BASE_LINK =
+	'https://api.airtable.com/v0/appCiV6q7KyN8meXg';
+
 export const QUERY_PARAM = {
 	CURRENCY_CODE: 'currencyCode',
 	LANGUAGE_CODE: 'languageCode',
@@ -1189,7 +1192,7 @@ export const PRODUCT_TAG_TYPE = {
 	SELF_CREDIT: 'SELF_CREDIT',
 	GIFT_CREDIT: 'GIFT_CREDIT',
 	DISCOUNTED_FUTURES: 'DISCOUNTED_FUTURE',
-	FUTURES: 'FUTURE'
+	FUTURES: 'FUTURE',
 };
 
 export const PURCHASE_AND_GIFT_CREDITS_GIFS = {
