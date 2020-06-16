@@ -9,7 +9,7 @@ import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import TrustSvg from 'Static/svg/trust.svg';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
-import StateUtils, { getDomainLogoConfig } from 'Utils/stateUtils';
+import StateUtils from 'Utils/stateUtils';
 
 class WhyHeadoutStrip extends React.Component {
 	static propTypes = {
@@ -39,7 +39,11 @@ class WhyHeadoutStrip extends React.Component {
 			isNonHeadoutWhitelabel({ host }) ||
 			doesCurrentRouteIncludeString('svg-variant', location) ||
 			doesCurrentRouteIncludeString('seatmap-variant', location) ||
-			doesCurrentRouteIncludeString('help', location)
+			doesCurrentRouteIncludeString('help', location) ||
+			doesCurrentRouteIncludeString(
+				'post-covid-19-tourist-attractions-reopening',
+				location,
+			)
 		);
 	};
 
@@ -91,7 +95,7 @@ class WhyHeadoutStrip extends React.Component {
 	}
 }
 
-const mapStateToProps = state => ({
+const mapStateToProps = (state) => ({
 	host: StateUtils.getHost(state),
 });
 

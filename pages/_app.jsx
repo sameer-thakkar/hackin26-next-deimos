@@ -232,8 +232,12 @@ class AppElements extends App {
 		const { lang } = query;
 		const paramLang = lang;
 		const isHelpPage = doesCurrentRouteIncludeString('help', location);
+		const isAttractionTrackerPage = doesCurrentRouteIncludeString(
+			'post-covid-19-tourist-attractions-reopening',
+			location,
+		);
 		const isCreditsPage = doesCurrentRouteIncludeString(
-			'/buy-gift-credits',
+			'buy-gift-credits',
 			location,
 		);
 		const showStickyHeaderFooter = this.shouldShowStickyHeaderFooter(
@@ -242,13 +246,17 @@ class AppElements extends App {
 		const headerClassDesktop = classNames({
 			'header-spacing': !(
 				isBookingFlowPage({ currentPage, location }) ||
-				doesCurrentRouteIncludeString('help', location) ||
-				doesCurrentRouteIncludeString('buy-gift-credits', location)
+				isHelpPage ||
+				isCreditsPage ||
+				isAttractionTrackerPage
 			),
 		});
 		const headerClassMobile = classNames({
 			'no-padding':
-				!showStickyHeaderFooter || isHelpPage || isCreditsPage,
+				!showStickyHeaderFooter ||
+				isHelpPage ||
+				isCreditsPage ||
+				isAttractionTrackerPage,
 		});
 		return (
 			<Provider store={store}>
@@ -263,7 +271,7 @@ class AppElements extends App {
 					</Conditional>
 					<Notifications key='notifications' />
 					<CommonHeader />
-					<Conditional if={!isHelpPage}>
+					<Conditional if={!isHelpPage || !isAttractionTrackerPage}>
 						<LiveChat />
 					</Conditional>
 					<StickyBanner location={location} />

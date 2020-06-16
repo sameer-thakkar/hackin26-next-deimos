@@ -61,7 +61,7 @@ class HeaderElements extends React.Component {
 		if (!EnvUtils.isServer()) {
 			const observer = new MutationObserver(
 				(mutationsList, observerRef) => {
-					mutationsList.forEach(mutation => {
+					mutationsList.forEach((mutation) => {
 						const removedNodes = mutation.removedNodes;
 						if (
 							mutation.type === 'childList' &&
@@ -222,12 +222,12 @@ class HeaderElements extends React.Component {
 		const categories = superCategories || categoriesList;
 		return categories
 			.filter(
-				cat =>
+				(cat) =>
 					!filterCategoryIds ||
 					filterCategoryIds.contains(cat.get('id').toString()),
 			)
 			.slice(0, numCategories)
-			.map(item => (
+			.map((item) => (
 				<Link
 					href={`${
 						paramLang ? '/[lang]' : ''
@@ -347,7 +347,7 @@ class HeaderElements extends React.Component {
 		this.scrollAction(window.scrollY);
 	};
 
-	scrollAction = scrollPos => {
+	scrollAction = (scrollPos) => {
 		const { headerClass } = this.state;
 		const shrinkHeaderClass = 'shrink-header';
 		this.isScrollIncreasing = scrollPos > this.scrollPos;
@@ -378,14 +378,18 @@ class HeaderElements extends React.Component {
 		}
 	};
 
-	checkIfSearchPage = props => props.currentPage === PAGE_TYPES.SEARCH_LIST;
+	checkIfSearchPage = (props) => props.currentPage === PAGE_TYPES.SEARCH_LIST;
 
 	shouldHideHeader = () => {
 		const { currentPage, location } = this.props;
 		return (
 			isBookingFlowPage({ currentPage, location }) ||
 			doesCurrentRouteIncludeString('help', location) ||
-			doesCurrentRouteIncludeString('buy-gift-credits', location)
+			doesCurrentRouteIncludeString('buy-gift-credits', location) ||
+			doesCurrentRouteIncludeString(
+				'post-covid-19-tourist-attractions-reopening',
+				location,
+			)
 		);
 	};
 
@@ -544,17 +548,17 @@ const mapStateToProps = (state, ownProps) => {
 			StateUtils.getCategoryIdsByCityCode(state, currentCityCode) ||
 			new List();
 		superCategories = superCategoryIds
-			.map(x => StateUtils.getCategory(state, x) || null)
-			.filter(x => x !== null)
+			.map((x) => StateUtils.getCategory(state, x) || null)
+			.filter((x) => x !== null)
 			.slice(0, 11);
 		categories = categoryIds
-			.map(x => StateUtils.getCategory(state, x) || null)
-			.filter(x => x !== null);
+			.map((x) => StateUtils.getCategory(state, x) || null)
+			.filter((x) => x !== null);
 	} else {
 		categoryIds = StateUtils.getAllCategoryIds(state) || new List();
 		categories = categoryIds
-			.map(x => StateUtils.getCategory(state, x) || null)
-			.filter(x => x !== null);
+			.map((x) => StateUtils.getCategory(state, x) || null)
+			.filter((x) => x !== null);
 	}
 	// limit categories to 16 max
 	categories = categories.slice(0, 16);

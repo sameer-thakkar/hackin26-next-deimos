@@ -21,15 +21,15 @@ const Header = ({ router: location }) => (
 			<Conditional
 				if={
 					!doesCurrentRouteIncludeString(
-						'attractions-tracker',
+						'post-covid-19-tourist-attractions-reopening',
 						location,
 					)
 				}
 			>
 				<Link
 					className={'track-attractions-link'}
-					href={'/help/attractions-tracker'}
-					to={'/help/attractions-tracker'}
+					href={'/post-covid-19-tourist-attractions-reopening'}
+					to={'/post-covid-19-tourist-attractions-reopening'}
 				>
 					<div className='help-tracker-container'>
 						<div className='tracker-circle' />

@@ -1,14 +1,13 @@
 {
-  "presets": [
-    "next/babel"
-  ],
-  "plugins": [
-    [
-      "extensible-destructuring",
-      {
-        "mode": "optout",
-        "impl": "immutable"
-      }
-    ]
-  ]
+	"presets": ["next/babel"],
+	"plugins": [
+		"babel-plugin-styled-components",
+		[
+			"extensible-destructuring",
+			{
+				"mode": "optout",
+				"impl": "immutable"
+			}
+		]
+	]
 }

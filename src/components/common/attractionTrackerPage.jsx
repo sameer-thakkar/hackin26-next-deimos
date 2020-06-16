@@ -23,7 +23,7 @@ const AttractionTrackerPage = ({ isMobile }) => {
 				metaDescription='COVID-19 Attractions Opening exhaustive database. Find an extensive list of all major attractions reopening across the world after COVID-19. • Reopening Dates • Safety Guidelines • New Rules • Online Tickets'
 				isNoIndex={false}
 				title='Tourist Attractions Reopening Post COVID-19 [LIVE UPDATES]'
-				canonicalUrl='https://www.headout.com/help/attractions-tracker'
+				canonicalUrl='https://www.headout.com/post-covid-19-tourist-attractions-reopening'
 			/>
 			<Header />
 			<div className='attraction-page-tracker'>
@@ -64,7 +64,9 @@ const AttractionTrackerPage = ({ isMobile }) => {
 									target='_blank'
 									rel='nofollow noreferrer noopener'
 									className='new-tab'
-									href={ATTRACTION_TRACKER_AIRTABLE_LINK}
+									href={
+										ATTRACTION_TRACKER_AIRTABLE_LINK.MOBILE
+									}
 								>
 									{
 										strings.ATTRACTION_TRACKER_PAGE

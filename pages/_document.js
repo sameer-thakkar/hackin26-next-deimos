@@ -1,5 +1,6 @@
 import React from 'react';
 import Document, { Html, Head, Main, NextScript } from 'next/document';
+import { ServerStyleSheet } from 'styled-components';
 import { DEVICE_TYPE, APP_DEEP_LINKS } from 'Constants/constants';
 import PlatformUtils from 'Utils/platformUtils';
 import KeyUtils from 'Utils/keyUtils';
@@ -16,11 +17,34 @@ import schemaMetaData from 'Constants/schema';
 class MyDocument extends Document {
 	static async getInitialProps(ctx) {
 		const { store, req } = ctx;
-		const userAgent = req ? req.headers['user-agent'] : navigator.userAgent;
-		const deviceType = PlatformUtils.deviceType(userAgent);
-		const host = StateUtils.getHost(store.getState());
-		const initialProps = await Document.getInitialProps(ctx);
-		return { ...initialProps, host, deviceType };
+		const sheet = new ServerStyleSheet();
+		const originalRenderPage = ctx.renderPage;
+		try {
+			ctx.renderPage = () =>
+				originalRenderPage({
+					enhanceApp: (App) => (props) =>
+						sheet.collectStyles(<App {...props} />),
+				});
+			const userAgent = req
+				? req.headers['user-agent']
+				: navigator.userAgent;
+			const deviceType = PlatformUtils.deviceType(userAgent);
+			const host = StateUtils.getHost(store.getState());
+			const initialProps = await Document.getInitialProps(ctx);
+			return {
+				...initialProps,
+				host,
+				deviceType,
+				styles: (
+					<>
+						{initialProps.styles}
+						{sheet.getStyleElement()}
+					</>
+				),
+			};
+		} finally {
+			sheet.seal();
+		}
 	}
 
 	render() {
