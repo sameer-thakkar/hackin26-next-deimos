@@ -1259,4 +1259,126 @@ export const DE = {
 			CTA: 'Headout Credits kaufen',
 		},
 	},
+	DISCOUNTED_FUTURE: {
+		INFO_HEADING: 'Jetzt reservieren, später reisen, immer sparen',
+		INFO_SUBHEADING:
+			'Kaufen Sie ermäßigte Gutscheine, die bis zum {0} gültig sind, um Geld zu sparen und die Reiseindustrie zu unterstützen.',
+		HEADING: 'Jetzt buchen, später erleben',
+		KNOW_MORE: 'Mehr Infos',
+		CTA_TEXT: 'Für später reservieren',
+		CHECK_AVAILABILITY: 'Verfügbarkeit prüfen',
+		SELECT_DATE_TIME: 'Wählen Sie ein Datum für Ihre Buchung',
+		PITCH: {
+			GO_ANYTIME: {
+				HEADING: 'Flexibles Reisen',
+				SUB_TEXT:
+					'Weil es momentan schwierig ist, feste Reisepläne zu machen, sind diese Gutscheine jederzeit bis zum {0} einlösbar.',
+			},
+			SAVE_MONEY: {
+				HEADING: 'Sofortige Ersparnisse',
+				SUB_TEXT:
+					'Mit unseren hohen Rabatten profitieren Sie schon jetzt von den Ersparnissen Ihrer nächste Reise.',
+			},
+			BUCKET_LIST: {
+				HEADING: 'Erfüllte Reiseträume',
+				SUB_TEXT:
+					'Wir wollten alle schon immer die Welt bereisen und die nächsten Jahre bieten die perfekte Gelegenheit dafür – auf gehts!',
+			},
+		},
+		BANNER: {
+			TEXT: 'So funktioniert die Option',
+			CTA: '„Für später reservieren“.',
+		},
+		FAQ: 'Häufig gestellte Fragen',
+		HOW_IT_WORKS: {
+			HEADING: 'So funktionierts:',
+			INFORMATION: {
+				PICK: {
+					HEADING: 'Wählen Sie Ihr gewünschtes Erlebnis',
+					SUB_TEXT:
+						'Wir wollten alle schon immer die Welt bereisen und die nächsten Jahre bieten die perfekte Gelegenheit dafür – auf gehts!',
+				},
+				VOUCHER: {
+					HEADING: 'Kaufen Sie Ihren Gutschein',
+					SUB_TEXT:
+						'Alle Erlebnisse unter der Option „Für später reservieren“ sind in Form eines flexiblen Gutscheins zum ermäßigten Preis erhältlich. Die Gutscheine können jederzeit bis zum {0} eingelöst werden.',
+				},
+				REDEEM: {
+					HEADING: 'Lösen Sie Ihren Gutschein zu einem beliebigen Zeitpunkt ein',
+					SUB_TEXT:
+						'Sie können das Datum Ihres Erlebnisses frei wählen und Ihr gewünschtes Zeitfenster auf Headout reservieren, sobald Ihre Reisepläne feststehen.',
+				},
+			},
+		},
+		IMAGES_SECTION: {
+			HEADING: 'Auf zur nächsten Reise – die Welt ruft',
+		},
+		HAVE_QUESTION: 'Weitere Fragen beantworten wir gern im',
+		CHAT_US: 'Live-Chat',
+		FAQ_QUESTIONS: {
+			PARAGRAPH: {
+				WORKING: {
+					QUESTION: 'Wie funktioniert die Option „Für später reservieren“?',
+					ANSWER:
+						'Mit Headout können Sie jetzt bequem Tickets für Erlebnisse, Attraktionen und Events buchen, ohne sich auf ein Datum und eine Uhrzeit festlegen zu müssen. Sie können die entsprechenden Produkte jetzt auf Headout.com kaufen und das Erlebnis zu einem beliebigen Zeitpunkt bis zum 31. Dezember 2021 buchen. Alle Produkte dieser Option werden zu einem Sonderrabatt angeboten. Sobald Sie reisebereit sind und die gebuchten Produkte einlösen möchten, können Sie die Buchung „ausführen“, indem Sie die gewünschte Erlebniszeit auf Headout.com auswählen.',
+				},
+				DATE_TIME: {
+					QUESTION: 'Wie kann ich die Option „Für später reservieren“ auf Headout.com kaufen bzw. nutzen? Welche Produkte stehen zur Auswahl? ',
+					ANSWER:
+						'Welche Produkte auf Headout.com zur Auswahl stehen, können Sie auf der Website unter der Option „Für später reservieren“ einsehen. Sie müssen das Datum und die Uhrzeit Ihres Besuchs nicht sofort festlegen, sondern können sich später für eine Erlebniszeit entscheiden. ',
+				},
+				USAGE: {
+					QUESTION: 'Wann kann ich Buchungen der Option „Für später reservieren“ ausführen bzw. nutzen?',
+					ANSWER:
+						'Wählen Sie nach dem Öffnungsdatum des Veranstaltungsortes bzw. 30 Tage nach dem Kaufdatum (je nachdem, welches Ereignis später eintritt) das gewünschte Datum und die Uhrzeit Ihres Besuchs aus, um die Buchung auszuführen.',
+				},
+				CANCEL: {
+					QUESTION: 'Welche Stornierungsbedingungen gelten für diese Buchungen?',
+					ANSWER: 'Buchungen, die unter der Option „Für später reservieren“ vorgenommen werden, können weder geändert noch storniert werden.',
+				},
+			},
+			BULLETS_POINT: {
+				LIMITS: {
+					QUESTION: 'Gibt es irgendwelche Beschränkungen oder Begrenzungen für den Kauf oder die Nutzung der Option „Für später reservieren“? ',
+					ANSWER: [
+						'Rabattgutscheine/-codes können nicht für die Option „Für später reservieren“ verwendet werden.',
+						'Cashback oder Headout Credits aus Ihrem Headout Guthaben können nicht für die Buchung/Nutzung eines Erlebnisses der Option „Für später reservieren“ verwendet werden. ',
+						'Sobald Sie die Buchung ausführen, d. h., sobald Sie ein Datum und eine Uhrzeit für Ihr Erlebnis wählen, können Sie die Buchung nicht mehr ändern oder stornieren. Ausgeführte Buchungen der Option „Für später reservieren“ können auch nicht erstattet werden.',
+					],
+				},
+				EXERCISE: {
+					QUESTION: 'Wie führe ich Buchungen der Option „Für später reservieren“ aus?',
+					ANSWER: [
+						'Nachdem der Zahlungsvorgang erfolgreich abgeschlossen wurde, erhalten Sie einen Buchungsbeleg und einen Gutschein für das ausgewählte Produkt.',
+						'Sobald der Veranstaltungsort oder das ausgewählte Produkt für Besucher geöffnet wird, erhalten Sie per E-Mail einen Buchungslink. Mit diesem Link können Sie Ihr gewünschtes Datum und Ihre gewünschte Uhrzeit für das Erlebnis auswählen, um die Buchung auszuführen. ',
+						'Sobald Sie die gewünschte Erlebniszeit ausgewählt und damit die Buchung ausgeführt haben, erhalten Sie per E-Mail einen Bestätigungsgutschein und ein Ticket für die Buchung. ',
+						'Gehen Sie zum gewünschten Zeitpunkt zum Veranstaltungsort und genießen Sie Ihr gewähltes Erlebnis.',
+					],
+				},
+			},
+		},
+		REGULAR_BOOKING: {
+			HEADING: 'Erlebnis sofort buchen',
+			SUB_TEXT:
+				'Wählen Sie ein Datum, um Ihre Buchung abzuschließen. Das gewählte Datum Ihrer Buchung kann später nicht mehr geändert werden.',
+		},
+		LEARN_MORE: 'Weitere Infos',
+		CONFIRMATION_PAGE: {
+			BANNER:
+				'Sie erhalten in den nächsten 30 Tagen bzw., wenn der Veranstaltungsort für Besucher geöffnet wird, eine E-Mail, um die gewünschte Erlebniszeit auszuwählen.',
+			NEXT_STEPS: 'Die nächsten Schritte',
+			PITCH: {
+				LINK: {
+					HEADING:
+						'Sie erhalten innerhalb von 30 Tagen bzw., wenn der Veranstaltungsort geöffnet wird, eine E-Mail, um die gewünschte Erlebniszeit auszuwählen.',
+				},
+				TIMING: {
+					HEADING: 'Wählen Sie das gewünschte Datum und die gewünschte Uhrzeit aus.',
+				},
+				VISIT: {
+					HEADING: 'Gehen Sie zum Veranstaltungsort für Ihr Erlebnis.',
+				},
+			},
+		},
+	},
 };

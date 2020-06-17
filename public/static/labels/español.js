@@ -1258,4 +1258,126 @@ export const ES = {
 			CTA: 'Consigue Créditos Headout',
 		},
 	},
+	DISCOUNTED_FUTURE: {
+		INFO_HEADING: 'Reserva ahora, viaja en cualquier momento y ahorra siempre',
+		INFO_SUBHEADING:
+			'Compra vales de descuento y viaja en cualquier momento hasta el {0}. ¡Ahorra dinero mientras apoyas el turismo!',
+		HEADING: 'Reserva ahora, viaja en cualquier momento',
+		KNOW_MORE: 'Conoce Más',
+		CTA_TEXT: 'Reserva Flexible',
+		CHECK_AVAILABILITY: 'Ver disponibilidad',
+		SELECT_DATE_TIME: 'Selecciona una fecha específica para tu reserva',
+		PITCH: {
+			GO_ANYTIME: {
+				HEADING: 'Viaja cuando así lo decidas',
+				SUB_TEXT:
+					'Sabemos que es difícil planear unas vacaciones en este momento, por esa razón hemos creado estos vales que podrás usar en cualquier momento hasta el {0}.',
+			},
+			SAVE_MONEY: {
+				HEADING: 'Ahorra dinero, te lo mereces',
+				SUB_TEXT:
+					'Estos grandes descuentos han sido diseñados para ayudarte a ahorrar dinero y darte más razones para viajar pronto.',
+			},
+			BUCKET_LIST: {
+				HEADING: 'Descubre los lugares que siempre has soñado',
+				SUB_TEXT:
+					'Todos tenemos un lugar al que siempre hemos soñado ir. En Headout estamos seguros que los próximos años serán el mejor momento para que esto suceda, ¡así que hagámoslo realidad!',
+			},
+		},
+		BANNER: {
+			TEXT: '¿Cómo funciona nuestra "Reserva Flexible"?',
+			CTA: 'Conoce más',
+		},
+		FAQ: 'Preguntas Frecuentes',
+		HOW_IT_WORKS: {
+			HEADING: '¿Cómo funciona?',
+			INFORMATION: {
+				PICK: {
+					HEADING: 'Elige la experiencia que siempre has deseado',
+					SUB_TEXT:
+						'Todos tenemos un lugar al que siempre hemos soñado ir. En Headout estamos seguros que los próximos años serán el mejor momento para que esto suceda, ¡así que hagámoslo realidad!',
+				},
+				VOUCHER: {
+					HEADING: 'Compra tu vale',
+					SUB_TEXT:
+						'Todas las experiencias que incluyen la leyenda \'Reserva Flexible\' pueden ser compradas mediante un vale flexible, con grandes descuentos y pueden ser canjeados en cualquier momento antes del {0}.',
+				},
+				REDEEM: {
+					HEADING: 'Canjea el vale y reserva la experiencia cuando estés listo',
+					SUB_TEXT:
+						'Con estos vales, tienes el control total y puedes reservar en Headout cuando planees tu viaje.',
+				},
+			},
+		},
+		IMAGES_SECTION: {
+			HEADING: 'El mundo nos espera - salgamos a explorarlo',
+		},
+		HAVE_QUESTION: '¿Tienes alguna pregunta?',
+		CHAT_US: 'Chatea con nosotros',
+		FAQ_QUESTIONS: {
+			PARAGRAPH: {
+				WORKING: {
+					QUESTION: '¿Qué significa la opción "Reserva Flexible"?',
+					ANSWER:
+						'En Headout te brindamos la posibilidad de reservar tus experiencias, atracciones y entradas para tus espectáculos favoritos sin tener que preocuparte por fijar una fecha y una hora. Ahora puedes comprar los productos elegibles en Headout.com y decidir si quieres visitar o disfrutar de la experiencia en cualquier fecha futura hasta el 31 de diciembre de 2021, según te resulte más conveniente. Además, todos los productos incluidos en esta opción tienen descuentos especiales. Una vez que estés listo para viajar y disfrutar de los productos que hayas comprado, puedes "usar" tu reserva eligiendo una fecha y hora específica a través de Headout.com.',
+				},
+				DATE_TIME: {
+					QUESTION: '¿Cómo puedo comprar o usar la opción de "Reserva Flexible" en Headout.com? ¿Qué productos son elegibles para una "Reserva Flexible"? ',
+					ANSWER:
+						'Para aquellos productos elegibles en Headout.com, puedes seleccionar la opción de "Reserva Flexible" directamente en el sitio web. No tienes que seleccionar la fecha y hora de la visita de inmediato, puedes elegir cualquier fecha y hora según tu conveniencia.',
+				},
+				USAGE: {
+					QUESTION: '¿Cuándo puedo usar la reserva que compré mediante la opción "Reserva Flexible"?',
+					ANSWER:
+						'Puedes usar tu reserva para cualquier fecha y hora después de 30 días contados a partir de la fecha de compra o después de la fecha de apertura del lugar, lo que suceda más tarde.',
+				},
+				CANCEL: {
+					QUESTION: '¿Cuál es la política de cancelación de estas Reservas Flexibles?',
+					ANSWER: 'Las reservas realizadas mediante la opción "Reserva Flexible" no pueden ser modificadas ni canceladas.',
+				},
+			},
+			BULLETS_POINT: {
+				LIMITS: {
+					QUESTION: '¿Hay alguna restricción o límite en la compra o uso de la opción "Reserva Flexible"? ',
+					ANSWER: [
+						'Cualquier cupón/código de descuento no será aplicable para las compras mediante la opción "Reserva Flexible".',
+						'Los créditos Headout bonificados en tu cartera Headout no pueden ser usados para reservar/comprar ninguna experiencia mediante la opción "Reserva Flexible".',
+						'Una vez que "uses" esta reserva, esto es, cuando elijas la fecha y hora para dicha reserva, no podrás modificar o cancelar la reserva. Las reservas ejercidas no serán elegibles para reembolso.',
+					],
+				},
+				EXERCISE: {
+					QUESTION: '¿Cómo puedo usar estas reservas?',
+					ANSWER: [
+						'Recibirás un comprobante de pago y un vale con tu reserva para la experiencia seleccionada una vez completado el pago con éxito.',
+						'Una vez que el lugar o la experiencia seleccionada abra al público, recibirás un link por correo electrónico. Debes dar clic este link para seleccionar la fecha y hora preferida para tu experiencia, es decir, usar la reserva que compraste mediante la opción "Reserva Flexible". ',
+						'Una vez que selecciones la fecha y la hora de tu preferencia y, por lo tanto, "uses" tu reserva, recibirás un voucher de confirmación con tus entradas por correo electrónico.',
+						'Visita el lugar en la fecha y hora seleccionadas, ¡y disfruta de la experiencia que hayas elegido!',
+					],
+				},
+			},
+		},
+		REGULAR_BOOKING: {
+			HEADING: 'Reserva Ahora',
+			SUB_TEXT:
+				'Selecciona una fecha para hacer tu reserva. No podrás cambiar las fechas de tu reserva más tarde.',
+		},
+		LEARN_MORE: 'Conoce más',
+		CONFIRMATION_PAGE: {
+			BANNER:
+				'Te enviaremos por correo electrónico un link para seleccionar la fecha y hora que elijas dentro de los próximos 30 días o después de que el lugar abra al público.',
+			NEXT_STEPS: 'Los siguientes pasos',
+			PITCH: {
+				LINK: {
+					HEADING:
+						'Recibirás el link de tu reserva por correo electrónico, donde debes seleccionar la fecha y la hora que desees dentro de los próximos 30 días o cuando el lugar abra al público.',
+				},
+				TIMING: {
+					HEADING: 'Selecciona la fecha y la hora que prefieras',
+				},
+				VISIT: {
+					HEADING: 'Visita la atracción para la que hayas reservado',
+				},
+			},
+		},
+	},
 };

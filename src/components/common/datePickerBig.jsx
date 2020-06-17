@@ -8,6 +8,7 @@ import PricingUtils from 'Utils/pricingUtils';
 import StateUtils from 'Utils/stateUtils';
 import ProductUtils from 'Utils/productUtils';
 import Gen from 'Utils/gen';
+import { PRODUCT_TAG_TYPE } from 'Constants/constants';
 
 export class DatePickerBig extends React.PureComponent {
 	static propTypes = {
@@ -26,6 +27,7 @@ export class DatePickerBig extends React.PureComponent {
 		excludedClassesForClosingCalendar: PropTypes.array,
 		shouldScrollIntoView: PropTypes.bool,
 		currentPage: PropTypes.string,
+		isDiscountedFuture: PropTypes.bool
 	};
 
 	state = { minInventoryMap: null };
@@ -207,6 +209,12 @@ export class DatePickerBig extends React.PureComponent {
 		);
 	};
 
+	getDiscountedFuturesTours = tourMap =>
+		tourMap.filter(item => {
+			const tags = item.getIn([0, 'tags']);
+			return tags.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES);
+		});
+
 	computeMinInventoryMap = () => {
 		const priceOf = inventory => {
 			if (!inventory) return Number.MAX_SAFE_INTEGER;
@@ -214,15 +222,18 @@ export class DatePickerBig extends React.PureComponent {
 				inventory.get('finalPriceProfile'),
 			);
 		};
-		const inventoryMap = this.props.inventoryMap;
+		const {pricing} = this.props;
+		const {tourMap, inventoryMap} = pricing;
 		let minInventoryMap = new Map();
+		const discountedFuturesTours = this.getDiscountedFuturesTours(tourMap);
+		const discountedFuturesKeys = Gen.takeOutKeys(discountedFuturesTours);
 		inventoryMap.forEach((tourInvMap, dateKey) => {
 			const allInv = new List(tourInvMap.valueSeq().flatten(true));
-			const minPriceInv = allInv.minBy(inv => priceOf(inv));
+			const filteredTourInventory = allInv.filter(inventory => !discountedFuturesKeys.includes(String(inventory.get('tourId'))));
+			const minPriceInv = filteredTourInventory.minBy(inv => priceOf(inv));
 			minInventoryMap = minInventoryMap.set(dateKey, minPriceInv);
 		});
 		this.setState({ minInventoryMap });
-		/* Todo: Shivam: either remove in state or the class variable. One of the two is redundant */
 		this.minInventoryMap = minInventoryMap;
 	};
 

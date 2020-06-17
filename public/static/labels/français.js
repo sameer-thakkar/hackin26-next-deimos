@@ -1291,4 +1291,126 @@ export const FR = {
 			CTA: 'Acheter des crédits Headout',
 		},
 	},
+	DISCOUNTED_FUTURE: {
+		INFO_HEADING: 'Réservez pour plus tard et voyagez à tout moment tout en profitant de réductions exceptionnelles',
+		INFO_SUBHEADING:
+			'Achetez des bons à prix réduit et profitez-en jusqu\'au {0}. Économisez de l\'argent et soutenez l\'industrie du voyage !',
+		HEADING: 'Réservez aujourd\'hui et partez à l\'aventure quand bon vous semble',
+		KNOW_MORE: 'En savoir plus',
+		CTA_TEXT: 'Réserver pour plus tard',
+		CHECK_AVAILABILITY: 'Vérifier la disponibilité',
+		SELECT_DATE_TIME: 'Sélectionnez une date précise pour votre réservation.',
+		PITCH: {
+			GO_ANYTIME: {
+				HEADING: 'Partez quand vous le voulez',
+				SUB_TEXT:
+					'Nous sommes conscients qu\'il est encore difficile de prendre des décisions concernant vos projets de voyage et c\'est pourquoi vous pouvez utiliser ces bons jusqu\'au {0}.',
+			},
+			SAVE_MONEY: {
+				HEADING: 'Économisez de l\'argent, parce que vous le valez bien',
+				SUB_TEXT:
+					'Les réductions très intéressantes que vous voyez ici ont pour objectif de vous faire économiser de l\'argent et de vous donner toutes les bonnes raisons de vouloir voyager bientôt.',
+			},
+			BUCKET_LIST: {
+				HEADING: 'Rayez des expériences de votre liste des choses à faire à tout prix',
+				SUB_TEXT:
+					'Nous avons tous toujours voulu voyager aux quatre coins du monde. Partez au cours des deux prochaines années, ce sera le meilleur moment pour le faire. Allez, c\'est parti !',
+			},
+		},
+		BANNER: {
+			TEXT: 'Comment fonctionne notre offre « Réserver pour plus tard » ?',
+			CTA: 'En savoir plus',
+		},
+		FAQ: 'Foire aux questions',
+		HOW_IT_WORKS: {
+			HEADING: 'Comment ça marche ?',
+			INFORMATION: {
+				PICK: {
+					HEADING: 'Choisissez l\'expérience dont vous avez toujours rêvé',
+					SUB_TEXT:
+						'Nous avons tous toujours voulu voyager aux quatre coins du monde. Partez au cours des deux prochaines années, ce sera le meilleur moment pour le faire. Allez, c\'est parti !',
+				},
+				VOUCHER: {
+					HEADING: 'Achetez votre bon',
+					SUB_TEXT:
+						'Toutes les expériences proposées dans le cadre de notre action « Réserver pour plus tard » peuvent être achetées sous la forme d\'un bon flexible à un prix très réduit et peuvent être échangées à tout moment jusqu\'au {0}.',
+				},
+				REDEEM: {
+					HEADING: 'Échangez et réservez dès que vous êtes prêt(e)',
+					SUB_TEXT:
+						'Vous maîtrisez parfaitement la situation et pouvez réserver sur Headout lorsque vos projets de voyage se concrétisent.',
+				},
+			},
+		},
+		IMAGES_SECTION: {
+			HEADING: 'Le monde nous attend, repartons bientôt à sa découverte',
+		},
+		HAVE_QUESTION: 'Vous avez une autre question ?',
+		CHAT_US: 'Chattez avec nous',
+		FAQ_QUESTIONS: {
+			PARAGRAPH: {
+				WORKING: {
+					QUESTION: 'Qu\'est-ce que l\'option « Réserver pour plus tard » ?',
+					ANSWER:
+						'Headout vous permet désormais de réserver vos expériences, attractions et billets de spectacles préférés sans avoir à vous soucier de la date et de l\'heure de réservation. Vous pouvez à présent acheter les produits proposés sur Headout.com et choisir de visiter ou de profiter de l\'expérience à n\'importe quelle date jusqu\'au 31 décembre 2021, comme bon vous semble. Tous les produits proposés dans le cadre de cette action sont accompagnés de réductions spéciales. Dès que vous êtes prêt(e) à voyager et à profiter pleinement de vos produits, vous pouvez « confirmer » la réservation en choisissant une date et un créneau horaire spécifiques pour ces produits via notre site Headout.com.',
+				},
+				DATE_TIME: {
+					QUESTION: 'Comment puis-je acheter des produits ou utiliser l\'option « Réserver pour plus tard » sur Headout.com ? Quels sont les produits concernés par l\'action « Réserver pour plus tard » ?',
+					ANSWER:
+						'Pour des produits proposés sur Headout.com, vous pouvez choisir l\'option « Réserver pour plus tard » directement sur le site. Vous n\'êtes pas obligé(e) de sélectionner la date et l\'heure de votre visite pour le moment, vous pouvez choisir n\'importe quelle date et heure selon votre préférence à une date ultérieure.',
+				},
+				USAGE: {
+					QUESTION: 'Quand puis-je confirmer ou utiliser mes réservations effectuées dans le cadre de l\'action « Réserver pour plus tard » ?',
+					ANSWER:
+						'Vous pouvez confirmer votre réservation en précisant la date et l\'heure de votre visite à tout moment dans un délai de 30 jours à compter de la date d\'achat ou de la date d\'ouverture du lieu, si cette date est postérieure.',
+				},
+				CANCEL: {
+					QUESTION: 'Quelle est la politique d\'annulation pour ces réservations ?',
+					ANSWER: 'Vous ne pouvez pas modifier ou annuler les réservations effectuées dans le cadre de notre action « Réserver pour plus tard ».',
+				},
+			},
+			BULLETS_POINT: {
+				LIMITS: {
+					QUESTION: 'Y a-t-il des conditions ou des limites à l\'achat ou à l\'utilisation des réservations faites avec l\'option « Réserver pour plus tard » ?',
+					ANSWER: [
+						'Tout coupon ou code de réduction ne peut être utilisé pour les achats effectués avec l\'option « Réserver pour plus tard ».',
+						'Les remboursements sous forme de crédits ou les crédits Headout figurant dans votre portefeuille Headout ne peuvent pas être utilisés pour réserver ou acheter une expérience dans le cadre de l\'option « Réserver pour plus tard ».',
+						'Une fois que vous confirmez votre réservation en choisissant une date et une heure pour cette réservation, vous ne pouvez plus la modifier ou l\'annuler. Les réservations confirmées ne pourront pas non plus faire l\'objet d\'un remboursement.',
+					],
+				},
+				EXERCISE: {
+					QUESTION: 'Comment puis-je confirmer ces réservations ?',
+					ANSWER: [
+						'Vous recevrez un reçu et un bon de réservation pour le produit sélectionné lorsque le paiement aura été effectué avec succès.',
+						'Une fois que le lieu ou le produit sélectionné sera ouvert au public, vous recevrez un lien par e-mail pour effectuer votre réservation. Ce lien vous permettra de sélectionner la date et l\'heure de votre choix pour la réservation, autrement dit de confirmer l\'option « Réserver pour plus tard ».',
+						'Une fois que vous aurez sélectionné la date et l\'heure souhaitées et que vous aurez ainsi confirmé votre réservation, vous recevrez un bon de confirmation et un billet par e-mail.',
+						'Rendez-vous sur place à la date et à l\'heure choisies et profitez pleinement de l\'expérience que vous avez choisie !',
+					],
+				},
+			},
+		},
+		REGULAR_BOOKING: {
+			HEADING: 'Partez maintenant avec Headout',
+			SUB_TEXT:
+				'Sélectionnez une date pour effectuer votre réservation. Vous ne pourrez plus modifier la date de votre réservation plus tard.',
+		},
+		LEARN_MORE: 'En savoir plus',
+		CONFIRMATION_PAGE: {
+			BANNER:
+				'Nous vous enverrons par e-mail un lien pour choisir une date et une heure au cours des 30 prochains jours ou après l\'ouverture du lieu au public.',
+			NEXT_STEPS: 'Étape suivante',
+			PITCH: {
+				LINK: {
+					HEADING:
+						'Vous recevrez un lien de réservation par e-mail pour choisir une date et une heure au cours des 30 prochains jours ou à l\'ouverture du lieu au public.',
+				},
+				TIMING: {
+					HEADING: 'Sélectionnez la date et le créneau horaire de votre choix',
+				},
+				VISIT: {
+					HEADING: 'Rendez-vous sur place',
+				},
+			},
+		},
+	},
 };
