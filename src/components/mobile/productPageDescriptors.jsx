@@ -10,12 +10,6 @@ class ProductPageDescriptors extends React.Component {
 		collapsed: false,
 	};
 
-	componentDidUpdate() {
-		if (!this.state.collapsed) {
-			this.scrollDescriptors();
-		}
-	}
-
 	onMoreClick = () => {
 		this.setState({ collapsed: false });
 	};
@@ -28,8 +22,8 @@ class ProductPageDescriptors extends React.Component {
 		const scrollDiff = scrollFrom - scrollTo;
 
 		const oldTimestamp = performance.now();
-		const step = newTimestamp => {
-			const easeInOutQuad = t =>
+		const step = (newTimestamp) => {
+			const easeInOutQuad = (t) =>
 				t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
 
 			const timeRatio = (newTimestamp - oldTimestamp) / scrollDuration;
@@ -48,7 +42,7 @@ class ProductPageDescriptors extends React.Component {
 	render() {
 		const { product, cookies } = this.props;
 		const descriptorList = getDescriptorList(product, cookies)
-			.filter(x => x)
+			.filter((x) => x)
 			.map((item, i) => (
 				<TourDescriptor
 					icon={item.icon}
@@ -67,7 +61,7 @@ class ProductPageDescriptors extends React.Component {
 						? 'product-page-descriptors scrollable-list'
 						: 'product-page-descriptors'
 				}
-				ref={self => {
+				ref={(self) => {
 					this.descriptorList = self;
 				}}
 			>
