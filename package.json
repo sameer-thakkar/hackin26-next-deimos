@@ -5,9 +5,9 @@
 	"author": "tarik@headout.com",
 	"license": "UNLICENSED",
 	"scripts": {
-		"dev": "node server.js",
+		"dev": "NODE_ENV=development node server.js",
 		"build": "next build",
-		"start": "NODE_ENV=production node server.js",
+		"start": "node server.js",
 		"test": "node --version",
 		"syncDeimosDeoxys": "node syncDeimosDeoxys.js copySrcFromDeimosToDeoxys",
 		"syncDeoxysDeimos": "node syncDeimosDeoxys.js copySrcFromDeoxysToDeimos",
