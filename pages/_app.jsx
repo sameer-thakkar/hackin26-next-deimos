@@ -229,8 +229,7 @@ class AppElements extends App {
 		const showComponent = !serverStatusCode;
 		const { showTimerPopUp, pageLoaded } = this.state;
 		const { query } = location;
-		const { lang } = query;
-		const paramLang = lang;
+		const { lang = 'en' } = query;
 		const isHelpPage = doesCurrentRouteIncludeString('help', location);
 		const isAttractionTrackerPage = doesCurrentRouteIncludeString(
 			'post-covid-19-tourist-attractions-reopening',
@@ -262,7 +261,7 @@ class AppElements extends App {
 			<Provider store={store}>
 				<GoogleTranslate
 					location={location}
-					paramLang={paramLang}
+					paramLang={lang}
 					key='google-translate'
 					cookies={cookies}
 				>

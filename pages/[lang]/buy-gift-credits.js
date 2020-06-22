@@ -18,7 +18,7 @@ import { fetchCategoriesByIds } from 'Thunks/category';
 /* Constants */
 import { BUY_CREDITS_CATEGORIES_IDS } from 'Constants/constants';
 
-const PurchaseAndGiftCredits = props => {
+const PurchaseAndGiftCredits = (props) => {
 	return PlatformUtils.isDesktop() ? (
 		<PurchaseAndGiftCreditsDesktop {...props} />
 	) : (
@@ -33,7 +33,9 @@ PurchaseAndGiftCredits.getInitialProps = async ({ store, req, query }) => {
 		await store.dispatch(changeCurrency({ currencyCode: currencyFromUrl }));
 	}
 	await store.dispatch(fetchCreditsDiscountedSlabs());
-	await store.dispatch(fetchCategoriesByIds({ categoriesId: BUY_CREDITS_CATEGORIES_IDS }));
+	await store.dispatch(
+		fetchCategoriesByIds({ categoriesId: BUY_CREDITS_CATEGORIES_IDS }),
+	);
 
 	const getTitle = () =>
 		'Give the Gift of Headout Experiences | Gift Cards | Available Online | Headout';

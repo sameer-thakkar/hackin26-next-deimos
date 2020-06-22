@@ -32,7 +32,7 @@ import { changeCity } from 'Actions/city';
 import { fetchCityFeed } from 'Thunks/feed';
 import { fetchSuperCategoriesAll } from 'Thunks/category';
 
-const CityPage = props => {
+const CityPage = (props) => {
 	return PlatformUtils.isDesktop() ? (
 		<CitiesFeedPageDesktop {...props} />
 	) : (
@@ -68,7 +68,8 @@ CityPage.getInitialProps = async ({ store, query, req, res }) => {
 				cityCode: currentCityCode,
 				depth: 1,
 				lang,
-			})),
+			}),
+		),
 	]);
 	if (PlatformUtils.isDesktop()) {
 		await Promise.all([
@@ -88,7 +89,6 @@ CityPage.getInitialProps = async ({ store, query, req, res }) => {
 				}),
 			),
 		]);
-
 	} else {
 		await Promise.all([
 			store.dispatch(
@@ -112,7 +112,6 @@ CityPage.getInitialProps = async ({ store, query, req, res }) => {
 				}),
 			),
 		]);
-
 	}
 
 	return {

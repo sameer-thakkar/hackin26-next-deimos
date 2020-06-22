@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import embedScript from './embedScript';
-import { getLanguageFromUrl } from 'Utils/urlUtils';
 import { initGlobalLocale } from 'Utils/localizationUtils';
 
 class GoogleTranslateElements extends React.Component {
@@ -14,9 +13,9 @@ class GoogleTranslateElements extends React.Component {
 	};
 
 	componentDidMount() {
-		const { paramLang, location, cookies } = this.props;
+		const { paramLang, cookies } = this.props;
 		initGlobalLocale({ lang: paramLang || 'en', cookies });
-		this.queryLang = getLanguageFromUrl(location);
+		if (paramLang === 'en') return;
 
 		if (window.addEventListener) {
 			window.addEventListener('load', this.initGoogleTranslate);
@@ -25,13 +24,23 @@ class GoogleTranslateElements extends React.Component {
 		}
 	}
 
-	componentWillUpdate(nextProps) {
-		const { cookies } = this.props;
-		if (nextProps.paramLang !== this.props.paramLang) {
+	/**
+	 * @Note :-
+	 * We should not need this. Reasons:-
+	 * 1.) We're currently reloading page in case of language change.
+	 * 2.) We'll be optimizing languages, this use case doesn't fit there.
+	 */
+	componentDidUpdate(prevProps) {
+		const { cookies, paramLang } = this.props;
+		if (prevProps.paramLang !== this.props.paramLang) {
 			initGlobalLocale({
-				lang: nextProps.paramLang || 'en',
+				lang: paramLang || 'en',
 				cookies,
 			});
+
+			if (paramLang === 'en') return;
+
+			window.addEventListener('load', this.initGoogleTranslate);
 			this.forceUpdate();
 		}
 	}

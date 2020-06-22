@@ -20,7 +20,7 @@ import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
 import { changePage } from 'Actions/page';
 import { changeCity } from 'Actions/city';
 
-const CollectionsPageElements = props => {
+const CollectionsPageElements = (props) => {
 	return PlatformUtils.isDesktop() ? (
 		<CollectionsPageDesktop {...props} />
 	) : (

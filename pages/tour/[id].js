@@ -69,19 +69,12 @@ ProductPageElements.getMetaScript = ({ product, lang, slots }) => {
 	return embedStructuredData({
 		id: 'productPageSchemaScript',
 		type: 'application/ld+json',
-		scriptAsString: JSON.stringify(schemaMetaData)
+		scriptAsString: JSON.stringify(schemaMetaData),
 	});
 };
 
 ProductPageElements.getInitialProps = async (ctx) => {
-	const {
-		store,
-		query,
-		req,
-		pathname,
-		asPath,
-		res,
-	} = ctx;
+	const { store, query, req, pathname, asPath, res } = ctx;
 	const allCookies = req ? cookie.get(ctx) : cookie.get();
 	const { id, lang } = query;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
@@ -97,8 +90,8 @@ ProductPageElements.getInitialProps = async (ctx) => {
 			state: store.getState(),
 		})}/api/v2/tour-group/basic-info/get/id/${id}`,
 	)
-		.then(response => response.json())
-		.then(json => {
+		.then((response) => response.json())
+		.then((json) => {
 			const { city, allTags, url: sanitizedUrl } = json;
 			store.dispatch(changeCity({ cityCode: city.code }));
 			const isOneTimeEvent = allTags.indexOf(TOUR_TYPE.ONE_TIME) !== -1;
@@ -117,7 +110,7 @@ ProductPageElements.getInitialProps = async (ctx) => {
 				redirectTo(res, computedUrl);
 			}
 		})
-		.catch(err => {
+		.catch((err) => {
 			if (err && err.status === 404) {
 				renderError(res, 404);
 			}
@@ -190,7 +183,7 @@ ProductPageElements.getInitialProps = async (ctx) => {
 		return ProductPageElements.getMetaScript({
 			product,
 			lang: params.lang,
-			slots
+			slots,
 		});
 	};
 

@@ -25,7 +25,7 @@ import { fetchUserDetails } from 'Thunks/user';
 import { fetchOrderStatus } from 'Thunks/order';
 import { changePage } from 'Actions/page';
 
-const ProfileTypePageElements = props => {
+const ProfileTypePageElements = (props) => {
 	const { profileTypePage } = props.params;
 	return PlatformUtils.isDesktop() ? (
 		<ProfilePageDesktop {...props} />
@@ -40,7 +40,7 @@ ProfileTypePageElements.propTypes = {
 	params: PropTypes.object,
 };
 
-ProfileTypePageElements.getInitialProps = async ctx => {
+ProfileTypePageElements.getInitialProps = async (ctx) => {
 	const { store, query, req, pathname, asPath } = ctx;
 	const { profileTypePage } = query;
 	const cookies = req ? cookie.get(ctx) : cookie.get();

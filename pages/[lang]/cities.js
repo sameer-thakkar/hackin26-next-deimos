@@ -15,7 +15,7 @@ import { redirectTo } from 'Utils/redirectUtils';
 /* Redux Store/Thunks */
 import { fetchCities } from 'Thunks/city';
 
-const CitiesPage = props => {
+const CitiesPage = (props) => {
 	return PlatformUtils.isDesktop() ? (
 		<CitiesPageDesktop {...props} />
 	) : (
