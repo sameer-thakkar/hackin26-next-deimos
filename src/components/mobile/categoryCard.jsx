@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/anchor-is-valid */
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
@@ -56,6 +57,7 @@ class CategoryCard extends React.Component {
 								height={180}
 								alt={titleText}
 								render={true}
+								layout='fill'
 							/>
 							<div className='category-content-wrapper'>
 								{this.svg}

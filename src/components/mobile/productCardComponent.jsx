@@ -15,6 +15,7 @@ import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import LazyImage from 'Components/core/common/lazyImage';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
+import withAmp from 'HOC/withAmp';
 
 class ProductCardComponentElements extends React.PureComponent {
 	getStarSvg() {
@@ -31,7 +32,7 @@ class ProductCardComponentElements extends React.PureComponent {
 			</svg>
 		);
 	}
-	handleClick = e => {
+	handleClick = (e) => {
 		e.stopPropagation();
 		e.preventDefault();
 		const { productCard, paramLang } = this.props;
@@ -51,6 +52,7 @@ class ProductCardComponentElements extends React.PureComponent {
 			className,
 			showCityName,
 			paramLang,
+			amp,
 		} = this.props;
 		const {
 			name,
@@ -74,15 +76,21 @@ class ProductCardComponentElements extends React.PureComponent {
 			otherPricesExist,
 		} = listingPrice || {};
 		const numRatings = reviewCount;
-		const clickUrl = ProductUtils.getProductCardClickUrl({
+		let clickUrl = ProductUtils.getProductCardClickUrl({
 			productCard,
 			paramLang,
 			withBase: false,
 		});
+		if (amp) {
+			clickUrl = `${clickUrl}?amp=1`;
+		}
 		return (
 			<div
 				className='category-card-link-wrapper block'
-				onClick={this.handleClick}
+				onClick={amp ? null : this.handleClick}
+				on={amp ? `tap:AMP.navigateTo(url="${clickUrl}")` : null}
+				role={amp ? 'button' : null}
+				tabIndex={amp ? '0' : null}
 				itemScope
 				itemType='https://schema.org/Product'
 			>
@@ -111,6 +119,7 @@ class ProductCardComponentElements extends React.PureComponent {
 							width={MIDAS_PRODUCT_IMAGE_SIZE.WIDTH}
 							height={MIDAS_PRODUCT_IMAGE_SIZE.HEIGHT}
 							render={false}
+							layout='responsive'
 							preventLoadJerk
 						/>
 						<div className='product-content-wrapper'>
@@ -199,6 +208,7 @@ ProductCardComponentElements.propTypes = {
 	showCityName: PropTypes.bool,
 	renderImageInServer: PropTypes.bool,
 	visible: PropTypes.bool,
+	amp: PropTypes.bool,
 };
 
 const mapStateToProps = (state, ownProps) => {
@@ -214,8 +224,8 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const ProductCardComponent = withRouter(
-	connect(mapStateToProps)(ProductCardComponentElements),
+const ProductCardComponent = withAmp(
+	withRouter(connect(mapStateToProps)(ProductCardComponentElements)),
 );
 
 ProductCardComponent.propTypes = {

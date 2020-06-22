@@ -9,7 +9,6 @@ import { fetchCategoryFeed } from 'Thunks/feed';
 import CategoryCard from 'Components/mobile/categoryCard';
 import ProductCardGrid from 'Components/mobile/productCardGrid';
 import { PAGE_TYPES } from 'Constants/constants';
-import { fetchCities } from 'Thunks/city';
 import { fetchProductList } from 'Thunks/productList';
 import { changePage } from 'Actions/page';
 import Analytics from 'Utils/analytics';
@@ -25,6 +24,7 @@ import AnalyticsUtils from 'Utils/analyticsUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { strings } from 'Constants/strings';
 import { getWebPathString } from 'Utils/urlUtils';
+import withAmp from 'HOC/withAmp';
 
 export class SuperCategoryPageElements extends React.Component {
 	static propTypes = {
@@ -43,6 +43,7 @@ export class SuperCategoryPageElements extends React.Component {
 		subCategories: PropTypes.object,
 		location: PropTypes.object,
 		cookies: PropTypes.object,
+		amp: PropTypes.bool,
 	};
 
 	componentDidMount() {
@@ -98,24 +99,25 @@ export class SuperCategoryPageElements extends React.Component {
 			? superCategory.get('childrenIds') || new List()
 			: new List();
 		return subCategoryIds
-			.filter(categoryId => categoryMap.has(categoryId))
-			.map(categoryId => categoryMap.get(categoryId))
-			.sortBy(category => category.get('name'))
-			.map(category => category.get('id'));
+			.filter((categoryId) => categoryMap.has(categoryId))
+			.map((categoryId) => categoryMap.get(categoryId))
+			.sortBy((category) => category.get('name'))
+			.map((category) => category.get('id'));
 	}
 
 	getSquareCategories = () => {
-		const { paramLang } = this.props;
-		const categories = this.getSubCategories().sortBy(category =>
+		const { paramLang, amp } = this.props;
+		const categories = this.getSubCategories().sortBy((category) =>
 			category.get('name'),
 		);
 		return (
 			<div className='categories-card-wrapper clearfix'>
-				{categories.map(category => {
+				{categories.map((category) => {
 					const clickUrl = CategoryUtils.getCategoryUrl({
 						category,
 						paramLang,
 						withBase: false,
+						isAmp: amp,
 					});
 					return (
 						<CategoryCard
@@ -134,7 +136,7 @@ export class SuperCategoryPageElements extends React.Component {
 	};
 
 	getExpandedCategories = () =>
-		this.getSubCategoryIds().map(categoryId => (
+		this.getSubCategoryIds().map((categoryId) => (
 			<ExpandedCategory
 				paramLang={this.props.paramLang}
 				categoryId={categoryId}
@@ -160,7 +162,7 @@ export class SuperCategoryPageElements extends React.Component {
 		);
 	};
 
-	setLastVisitedCategory = category => {
+	setLastVisitedCategory = (category) => {
 		if (category) {
 			AnalyticsUtils.storeLastVisitedCategory(category);
 		}
@@ -354,37 +356,11 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 });
 
-const fetchData = ({ store, location, params, cookies, req }) => {
-	const { cityCode, categoryId } = CategoryUtils.getCityAndCategoryId({
-		store,
-		location,
-		params,
-	});
-	const dispatch = store.dispatch;
-
-	return Promise.all([
-		dispatch(changeCity({ cityCode, cookies })),
-		dispatch(fetchCities()),
-		dispatch(
-			fetchCategoryFeed({ categoryId, depth: 1, lang: params.lang }),
-		),
-	]).then(() =>
-		dispatch(
-			fetchProductList({
-				cityCode,
-				params: CategoryUtils.getParams(
-					StateUtils.getCategory(store.getState(), categoryId),
-				),
-				lang: params.lang,
-				req,
-			}),
-		),
-	);
-};
-
 const connectSuperCategoryPage = connect(mapStateToProps, mapDispatchToProps);
-const SuperCategoryPage = withRouter(
-	connectSuperCategoryPage(withCookies(SuperCategoryPageElements)),
+const SuperCategoryPage = withAmp(
+	withRouter(
+		connectSuperCategoryPage(withCookies(SuperCategoryPageElements)),
+	),
 );
 
-export { SuperCategoryPage, fetchData };
+export default SuperCategoryPage;

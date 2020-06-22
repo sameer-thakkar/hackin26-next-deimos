@@ -175,7 +175,7 @@ CategoryPage.getInitialProps = async ({
 				),
 			);
 		} else {
-			Promise.all([
+			await Promise.all([
 				// store.dispatch(changeCity({cityCode})),
 				store.dispatch(fetchCities()),
 				store.dispatch(
@@ -268,5 +268,7 @@ CategoryPage.getInitialProps = async ({
 		},
 	};
 };
+
+export const config = { amp: 'hybrid' };
 
 export default CategoryPage;

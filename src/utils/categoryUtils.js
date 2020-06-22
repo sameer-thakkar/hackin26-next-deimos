@@ -83,11 +83,13 @@ class CategoryUtils {
 		const { id: categoryId, urlSlug } = category; // ideally this should be there in every category model. but this is to support older models. like in search
 		if (!category || !categoryId) return null;
 		const langPrefix = paramLang ? `/${paramLang}` : '';
-		const ampPrefix = isAmp ? '/amp' : '';
+		const ampQueryParam = isAmp ? '?amp=1' : '';
 		const slugSuffix = urlSlug ? `/${urlSlug.trim()}` : '';
 		return `${
 			withBase ? getBaseUrl() : ''
-		}${ampPrefix}${langPrefix}/category/${category.get('id')}${slugSuffix}`;
+		}${langPrefix}/category/${category.get(
+			'id',
+		)}${slugSuffix}${ampQueryParam}`;
 	}
 
 	static getAlternateURL({
@@ -102,11 +104,13 @@ class CategoryUtils {
 			paramLang && paramLang.toUpperCase() !== 'EN'
 				? `/${paramLang.toLowerCase()}`
 				: '';
-		const ampPrefix = isAmp ? '/amp' : '';
+		const ampQueryParam = isAmp ? '?amp=1' : '';
 		const slugSuffix = urlSlug ? `/${urlSlug}` : '';
 		return `${
 			withBase ? getBaseUrl() : ''
-		}${ampPrefix}${langPrefix}/category/${category.get('id')}${slugSuffix}`;
+		}${langPrefix}/category/${category.get(
+			'id',
+		)}${slugSuffix}${ampQueryParam}`;
 	}
 
 	static isNoIndex({ category, paramLang }) {
@@ -125,7 +129,7 @@ class CategoryUtils {
 
 	static getCategoryMetaTags({ category, isAmp = false }) {
 		if (!category) return null;
-		const tags = ACTIVE_LANGUAGE_CODES.map(lang => {
+		const tags = ACTIVE_LANGUAGE_CODES.map((lang) => {
 			return {
 				rel: 'alternate',
 				hreflang: lang.toLowerCase(),
@@ -162,7 +166,7 @@ class CategoryUtils {
 		CategoryUtils.isCustomHtmlApplicable(categoryId, cookies, lang) &&
 		!isBot;
 
-	static fetchCustomHtml = categoryId => {
+	static fetchCustomHtml = (categoryId) => {
 		switch (categoryId) {
 			case CUSTOM_LANDING_PAGE_CATEGORIES.BURJ_KHALIFA:
 				return burjKhalifaHtml;
@@ -177,7 +181,7 @@ class CategoryUtils {
 		}
 	};
 
-	static isBroadwayBTTFProduct = productId =>
+	static isBroadwayBTTFProduct = (productId) =>
 		[
 			4534,
 			661,

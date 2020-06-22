@@ -62,10 +62,10 @@ class ProductUtils {
 			paramLang && paramLang.toUpperCase() !== 'EN'
 				? `/${paramLang}`
 				: '';
-		const ampPrefix = isAmp ? '/amp' : '';
-		return `${relative ? '' : getBaseUrl()}${ampPrefix}${langPrefix}${
+		const ampQueryParam = isAmp ? '?amp=1' : '';
+		return `${relative ? '' : getBaseUrl()}${langPrefix}${
 			canonicalUrl || productUrl
-		}`;
+		}${ampQueryParam}`;
 	}
 
 	static getAlternateURL({
@@ -81,10 +81,10 @@ class ProductUtils {
 			paramLang && paramLang.toUpperCase() !== 'EN'
 				? `/${paramLang.toLowerCase()}`
 				: '';
-		const ampPrefix = isAmp ? '/amp' : '';
-		return `${relative ? '' : getBaseUrl()}${ampPrefix}${langPrefix}${
+		const ampQueryParam = isAmp ? '?amp=1' : '';
+		return `${relative ? '' : getBaseUrl()}${langPrefix}${
 			canonicalUrl || productUrl
-		}`;
+		}${ampQueryParam}`;
 	}
 
 	static isNoIndex({ product, paramLang }) {
