@@ -105,7 +105,7 @@ class ProductCardComponentElements extends React.Component {
 								})}
 							</div>
 						)}
-						<Link href={productUrl}>
+						<Link prefetch={false} href={productUrl}>
 							<a
 								className='product-title block'
 								onClick={this.handleClick}

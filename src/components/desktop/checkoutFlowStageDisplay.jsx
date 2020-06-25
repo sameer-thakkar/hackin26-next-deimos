@@ -77,7 +77,7 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 							1. {StringUtils.truncateToWord(productName, 34)}
 						</Text>
 					) : (
-						<Link href={`${window.location.origin}/tour/${tourId}`}>
+						<Link prefetch={false} href={`${window.location.origin}/tour/${tourId}`}>
 							<Text size='1.5' color='teal' weight='bold'>
 								1. {StringUtils.truncateToWord(productName, 34)}
 							</Text>
@@ -88,7 +88,7 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 					{this.getChevronIcon()}
 				</ContainerItem>
 				<ContainerItem>
-					<Link href={`${window.location.origin}/book/${tourId}`}>
+					<Link prefetch={false} href={`${window.location.origin}/book/${tourId}`}>
 						<Text size='1.5' color='teal' weight='bold'>
 							2. {strings.TICKETS}
 						</Text>

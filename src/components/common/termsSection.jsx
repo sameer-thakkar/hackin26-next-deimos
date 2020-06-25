@@ -7,11 +7,11 @@ import { getPrivacyPolicyLink, getTermsLink } from 'Utils/hostUtils';
 const TermsSection = ({ host }) => (
 	<Text size='1.5' tailwind='mt-3'>
 		{strings.PMPCMN_TERMS_1}
-		<Link size='1.5' href={getTermsLink({ host })} target='_blank'>
+		<Link prefetch={false} size='1.5' href={getTermsLink({ host })} target='_blank'>
 			{strings.PMPCMN_TERMS_2}
 		</Link>{' '}
 		{strings.PMPCMN_TERMS_3}{' '}
-		<Link size='1.5' href={getPrivacyPolicyLink({ host })} target='_blank'>
+		<Link prefetch={false} size='1.5' href={getPrivacyPolicyLink({ host })} target='_blank'>
 			{strings.PMPCMN_TERMS_4}
 		</Link>
 	</Text>

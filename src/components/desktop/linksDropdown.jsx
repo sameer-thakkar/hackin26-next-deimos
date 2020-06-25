@@ -67,7 +67,7 @@ class LinksDropdown extends React.PureComponent {
 						{list}
 						<Conditional if={to}>
 							<div className='view-all'>
-								<Link href={to}>
+								<Link prefetch={false} href={to}>
 									<a
 										className={'one-item'}
 										onMouseEnter={this.onViewAllMouseEnter}

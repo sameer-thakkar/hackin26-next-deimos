@@ -22,7 +22,7 @@ const CircularCityList = ({
 	>
 		<Conditional if={showViewAll}>
 			<div className='view-all-link-wrapper'>
-				<Link as={'/cities'} href='/cities'>
+				<Link prefetch={false} as={'/cities'} href='/cities'>
 					<a className='view-all-link'>
 						<LSpan>{strings.CMN_VIEW_ALL}</LSpan>
 					</a>

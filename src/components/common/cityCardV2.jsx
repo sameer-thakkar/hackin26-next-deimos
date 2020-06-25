@@ -19,7 +19,7 @@ class CityCard extends React.PureComponent {
 		const { city, clickUrl, className, pageHref } = this.props;
 		const { imageURL, displayName, tagLine } = city;
 		return (
-			<Link as={clickUrl} href={pageHref}>
+			<Link prefetch={false} as={clickUrl} href={pageHref}>
 				<a className='city-card-link-wrapper block'>
 					<div className={`city-card-v2-wrapper ${className || ''}`}>
 						<div className='city-card'>

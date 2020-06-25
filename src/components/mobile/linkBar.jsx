@@ -28,7 +28,7 @@ class LinkBar extends React.Component {
 			clickUrlHref,
 		} = this.props;
 		return (
-			<Link href={clickUrlHref} as={clickUrl}>
+			<Link prefetch={false} href={clickUrlHref} as={clickUrl}>
 				<a className={`external-link-wrapper block ${className}`}>
 					<div className='external-link'>
 						<DangerousHTML

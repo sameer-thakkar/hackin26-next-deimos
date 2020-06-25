@@ -54,7 +54,7 @@ class HoverLink extends React.Component {
 			);
 		}
 		return (
-			<Link href={href} as={to}>
+			<Link prefetch={false} href={href} as={to}>
 				<a
 					className={className}
 					onClick={this.onClick}

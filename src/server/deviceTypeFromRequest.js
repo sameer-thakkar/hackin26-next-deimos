@@ -12,7 +12,7 @@ const deviceTypeFromRequest = req => {
 			'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.181 Safari/537.36';
 		return DEVICE_TYPE.DESKTOP;
 	}
-	return PlatformUtils.deviceType(req.headers['user-agent']);
+	return PlatformUtils.detectDevice(req.headers['user-agent']);
 };
 
 export default deviceTypeFromRequest;

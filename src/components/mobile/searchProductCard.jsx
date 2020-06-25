@@ -29,7 +29,7 @@ const SearchProductCard = ({
 		: listingPrice.get('otherPricesExist');
 	const currencyCode = unavailable ? '' : listingPrice.get('currencyCode');
 	return (
-		<Link className='block' href={clickUrl} onClick={clickEvent}>
+		<Link prefetch={false} className='block' href={clickUrl} onClick={clickEvent}>
 			<a className='block'>
 				<div
 					className={`search-product-card-wrapper ${className || ''}`}

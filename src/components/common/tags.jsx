@@ -20,7 +20,7 @@ class Tags extends React.Component {
 		return this.props.tags.map((tag, index) => {
 			const url = this.props.urls[index];
 			return (
-				<Link className='display-tag' key={index} href={url}>
+				<Link prefetch={false} className='display-tag' key={index} href={url}>
 					<a className='display-tag'>{tag}</a>
 				</Link>
 			);

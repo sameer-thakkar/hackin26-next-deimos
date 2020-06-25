@@ -69,7 +69,7 @@ class CitySelectorElements extends React.PureComponent {
 					? `${paramLang ? '/[lang]' : ''}/search`
 					: `${paramLang ? '/[lang]' : ''}/cities/[city]`;
 				return (
-					<Link href={pagesHref} as={url}>
+					<Link prefetch={false} href={pagesHref} as={url}>
 						<a className='block city-dropdown-link'>
 							{displayName}
 						</a>

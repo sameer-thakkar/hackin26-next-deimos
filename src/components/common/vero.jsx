@@ -59,7 +59,7 @@ class Vero extends React.Component {
 		window._veroq = window._veroq || [];
 		window._veroq.push([
 			'init',
-			{ api_key: KeyUtils.getVeroKey(PlatformUtils.deviceType()) },
+			{ api_key: KeyUtils.getVeroKey(PlatformUtils.detectDevice()) },
 		]);
 
 		(function() {

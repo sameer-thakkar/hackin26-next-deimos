@@ -97,7 +97,7 @@ class CustomFields extends React.PureComponent {
 					label={displayNameLabel}
 					onBlur={handleBlur}
 					index={index}
-					platform={PlatformUtils.deviceType()}
+					platform={PlatformUtils.detectDevice()}
 					customerIndex={customerIndex}
 					forceValidate={forceValidate}
 					validationFunc={validateFunction}

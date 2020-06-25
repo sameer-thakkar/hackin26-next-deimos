@@ -25,10 +25,8 @@ class MyDocument extends Document {
 					enhanceApp: (App) => (props) =>
 						sheet.collectStyles(<App {...props} />),
 				});
-			const userAgent = req
-				? req.headers['user-agent']
-				: navigator.userAgent;
-			const deviceType = PlatformUtils.deviceType(userAgent);
+
+			const deviceType = PlatformUtils.cdnDetectDevice(req);
 			const host = StateUtils.getHost(store.getState());
 			const favicon = getConfigs(store.getState()).getIn(['faviconUrl']);
 			const initialProps = await Document.getInitialProps(ctx);

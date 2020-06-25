@@ -55,7 +55,7 @@ class BannerComp extends React.Component {
 		const { banner } = this.props;
 		const { redirectUrl } = banner;
 		return redirectUrl ? (
-			<Link href={redirectUrl}>
+			<Link prefetch={false} href={redirectUrl}>
 				<a>{this.getBannerHtml()}</a>
 			</Link>
 		) : (

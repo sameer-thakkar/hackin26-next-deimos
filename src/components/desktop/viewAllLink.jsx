@@ -18,7 +18,7 @@ class ViewAllLink extends React.Component {
 	render() {
 		const { to, target, href } = this.props;
 		return (
-			<Link href={href} as={to}>
+			<Link prefetch={false} href={href} as={to}>
 				<a
 					className='view-all-link'
 					rel='noopener noreferrer'

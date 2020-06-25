@@ -63,7 +63,7 @@ class UserWishlistPageElements extends React.Component {
 				<p className='core-text'>
 					Explore more and wishlist some items
 				</p>
-				<Link href='/'>
+				<Link prefetch={false} href='/'>
 					<a>
 						<Button styleClassName='empty-explore' primary={false}>
 							EXPLORE MORE

@@ -41,7 +41,7 @@ class CategoryCard extends React.Component {
 		} = this.props;
 		const titleText = moreText || title;
 		return (
-			<Link href={clickUrlHref} as={clickUrl}>
+			<Link prefetch={false} href={clickUrlHref} as={clickUrl}>
 				<a className='category-card-link-wrapper block'>
 					<div
 						className={`category-card-wrapper ${className || ''} ${

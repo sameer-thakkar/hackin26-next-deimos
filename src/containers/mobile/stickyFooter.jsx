@@ -77,7 +77,7 @@ class StickyFooterElements extends React.Component {
 
 	getMiddleItem = () =>
 		this.state.showSearchInStickyFooter ? (
-			<Link href={'/search'} as={'/search'}>
+			<Link prefetch={false} href={'/search'} as={'/search'}>
 				<a
 					className={'tile block search-tab'}
 					onClick={this.handleSearchTabClick}
@@ -99,7 +99,7 @@ class StickyFooterElements extends React.Component {
 
 	getDefaultMiddleItem = () =>
 		this.props.currentCityCode ? (
-			<Link as={this.getClickUrl()} href={this.getClickUrlHref()}>
+			<Link prefetch={false} as={this.getClickUrl()} href={this.getClickUrlHref()}>
 				<a
 					className={'tile block collections-tab'}
 					onClick={this.switchActiveTab}
@@ -115,7 +115,7 @@ class StickyFooterElements extends React.Component {
 				</a>
 			</Link>
 		) : (
-			<Link as={this.getClickUrl()} href={this.getClickUrlHref()}>
+			<Link prefetch={false} as={this.getClickUrl()} href={this.getClickUrlHref()}>
 				<a
 					className={'tile block cities-tab'}
 					onClick={this.switchActiveTab}

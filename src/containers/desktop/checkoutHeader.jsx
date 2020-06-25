@@ -79,7 +79,7 @@ class HeaderElements extends React.Component {
 						>
 							<Conditional if={!isNonHeadoutWhitelabel({ host })}>
 								<ContainerItem>
-									<Link href='/help' target='_blank'>
+									<Link prefetch={false} href='/help' target='_blank'>
 										<Text size='2' color='davy-grey'>
 											{strings.HELP_PAGE.HELP}
 										</Text>

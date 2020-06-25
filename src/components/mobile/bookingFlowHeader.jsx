@@ -93,7 +93,7 @@ class BookingFlowHeader extends React.Component {
 					</div>
 				</div>
 				<Conditional if={!isNonHeadoutWhitelabel({ host })}>
-					<Link href={'/help'} to={'/help'}>
+					<Link prefetch={false} href={'/help'} to={'/help'}>
 						<a className='header-chat-button' href={'/help'}>
 							<EmbedSVG
 								path={searchIconSvg}

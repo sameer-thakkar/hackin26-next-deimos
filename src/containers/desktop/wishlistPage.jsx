@@ -94,7 +94,7 @@ class WishlistPageElements extends React.Component {
 				<SectionHeader title={wishlist.get('title')} />
 				{this.renderProductCards()}
 				<div className='cta-container'>
-					<Link href='/'>
+					<Link prefetch={false} href='/'>
 						<a>
 							<Button
 								styleClassName='empty-explore'

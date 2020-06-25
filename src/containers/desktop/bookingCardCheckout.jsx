@@ -222,7 +222,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 					<Text size='2' family='content'>
 						{slotDesc}
 					</Text>
-					<Link tailwind='ml-2' href={dateEditURL}>
+					<Link prefetch={false} tailwind='ml-2' href={dateEditURL}>
 						{strings.CMN_EDIT}
 					</Link>
 				</ContainerItem>
@@ -274,7 +274,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 					<Text size='2' family='content'>
 						{ticketDesc}
 					</Text>
-					<Link tailwind='ml-2' href={lastStageUrl}>
+					<Link prefetch={false} tailwind='ml-2' href={lastStageUrl}>
 						{strings.CMN_EDIT}
 					</Link>
 				</ContainerItem>

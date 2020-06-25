@@ -4,7 +4,7 @@ import { NODE_ENV } from 'Constants/constants';
 
 class RavenUtils {
 	static init() {
-		Raven.config(RavenUtils.getClientDSN(PlatformUtils.deviceType()), {
+		Raven.config(RavenUtils.getClientDSN(PlatformUtils.detectDevice()), {
 			logger: 'logger',
 			autoBreadcrumbs: {
 				xhr: true, // XMLHttpRequest

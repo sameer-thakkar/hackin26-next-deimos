@@ -21,7 +21,7 @@ class TopReviews extends React.Component {
 	}
 
 	onReadMoreClick = index => {
-		const deviceType = PlatformUtils.deviceType();
+		const deviceType = PlatformUtils.detectDevice();
 		let headerClass;
 		if (deviceType === DEVICE_TYPE.DESKTOP) {
 			headerClass = 'header';

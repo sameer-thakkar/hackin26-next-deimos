@@ -221,7 +221,7 @@ class ProfilePageElements extends React.PureComponent {
 	getSimpleLink(className, displayName, url, href) {
 		return (
 			<div className={`profile-page-item ${className}`}>
-				<Link href={href} as={url}>
+				<Link prefetch={false} href={href} as={url}>
 					<a className={'left-side'} key={displayName}>
 						<span>{displayName}</span>
 					</a>

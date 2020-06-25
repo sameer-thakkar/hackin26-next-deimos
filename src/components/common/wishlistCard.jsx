@@ -9,7 +9,7 @@ const WishlistCard = props => {
 	const { tourGroupIds } = wishlist;
 	const label = `listing${tourGroupIds.size !== 1 ? 's' : ''}`;
 	return (
-		<Link href={linkTo}>
+		<Link prefetch={false} href={linkTo}>
 			<a>
 				<div className='wishlist-card-container'>
 					<div className='content-container'>

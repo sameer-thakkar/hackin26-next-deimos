@@ -228,7 +228,7 @@ class HeaderElements extends React.Component {
 					}
 				>
 					<div className='right'>
-						<Link href={'/search'} as={'/search'}>
+						<Link prefetch={false} href={'/search'} as={'/search'}>
 							<a
 								className='header-search-icon'
 								rel='noopener noreferrer'

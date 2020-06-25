@@ -12,7 +12,7 @@ const CircularCategory = ({
 	renderImageInServer,
 	hrefPage,
 }) => (
-	<Link as={clickUrl} href={hrefPage}>
+	<Link prefetch={false} as={clickUrl} href={hrefPage}>
 		<a className='circular-category-link'>
 			<div className={`circular-category-wrapper ${className || ''}`}>
 				<Image

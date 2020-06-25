@@ -43,7 +43,7 @@ class NoBookingsFound extends React.Component {
 					</div>
 				)}
 				{!stateInfo ? (
-					<Link href={this.onExploreClickLink()}>
+					<Link prefetch={false} href={this.onExploreClickLink()}>
 						<a>
 							<div
 								className='explore-button'

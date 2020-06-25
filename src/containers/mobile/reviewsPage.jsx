@@ -59,7 +59,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 							{name}
 						</h1>
 					</LSpan>
-					<Link className='product-link' href={productLink}>
+					<Link prefetch={false} className='product-link' href={productLink}>
 						<a className='product-link'>
 							<span>{strings.BROWSE_PRODUCT}</span>
 						</a>

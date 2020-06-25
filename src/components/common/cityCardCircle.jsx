@@ -4,7 +4,7 @@ import Link from 'next/link';
 import ImageUtils from 'Utils/imageUtils';
 
 const CityCardCircle = props => (
-	<Link className='category-card-circle-link-wrapper' href={props.clickUrl}>
+	<Link prefetch={false} className='category-card-circle-link-wrapper' href={props.clickUrl}>
 		<a className='category-card-circle-link-wrapper'>
 			<div
 				className={`city-card-circle-wrapper ${props.className || ''}`}

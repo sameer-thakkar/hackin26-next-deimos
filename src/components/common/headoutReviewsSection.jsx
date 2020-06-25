@@ -43,7 +43,7 @@ class HeadoutReviewSection extends React.PureComponent {
 			],
 			activeOverlay: false,
 		};
-		this.deviceType = PlatformUtils.deviceType();
+		this.deviceType = PlatformUtils.detectDevice();
 	}
 
 	onReadMoreClick = index => {

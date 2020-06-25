@@ -9,16 +9,41 @@ class PlatformUtils {
 			window.document.createElement
 		);
 
-	static deviceType(userAgent) {
-		let a = userAgent || PlatformUtils.ua;
-		if (!a && this.canUseDOM()) {
-			a = navigator.userAgent || navigator.vendor || window.opera;
+	static cdnDetectDevice(req){
+		if(req && req.headers && req.headers['cloudfront-is-mobile-viewer'] === 'true'){
+			PlatformUtils.ua =
+				'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1';
+			console.log("Mobile", "Test")
+			return DEVICE_TYPE.MOBILE;
 		}
-		if (!a) {
+
+		if (req && req.headers && req.headers['cloudfront-is-desktop-viewer'] === 'true') {
+			PlatformUtils.ua =
+				'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.181 Safari/537.36';
 			return DEVICE_TYPE.DESKTOP;
 		}
-		PlatformUtils.ua = a;
-		const regex1 = new RegExp(
+
+		return PlatformUtils.detectDevice(req ? req.userAgent : navigator.userAgent)
+	}
+
+	static detectDevice(userAgent) {
+
+		// This might be redundant, as we will always have UA as it will be initialized by store.
+		let latestUserAgent = userAgent || PlatformUtils.ua;
+
+		// If no user agent, try to fetch it from window
+		if (!latestUserAgent && this.canUseDOM()) {
+			latestUserAgent= navigator.userAgent || navigator.vendor || window.opera;
+		}
+
+		// If no user agent, defaults to DESKTOP.
+		if (!latestUserAgent) {
+			return DEVICE_TYPE.DESKTOP;
+		}
+
+		// Set user agent for latest use
+		PlatformUtils.ua = latestUserAgent;
+		const mobileRegex = new RegExp(
 			[
 				'(android|bb\\d+|meego).+mobile|avantgo|bada\\/|blackberry|blazer|compal|elaine|fennec|hiptop|iemobile|ip(hone|od)|iris|kindle',
 				'|lge |maemo|midp|mmp|mobile.+firefox|netfront|opera m(ob|in)i|palm( os)?|phone|p(ixi|re)\\/|plucker|pocket|psp|series(4|6)0|symbian|treo|up\\.',
@@ -28,7 +53,7 @@ class PlatformUtils {
 			].join(''),
 			'i',
 		);
-		const regex2 = new RegExp(
+		const mobileRegex2 = new RegExp(
 			[
 				'/1207|6310|6590|3gso|4thp|50[1-6]i|770s|802s|a wa|abac',
 				'|ac(er|oo|s\\-)|ai(ko|rn)|al(av|ca|co)|amoi|an(ex|ny|yw)|aptu|ar(ch|go)|as(te|us)|attw|au(di|\\-m|r |s )|avan|be(ck|ll|nq)|bi(lb|rd)|bl(ac|az)|',
@@ -46,14 +71,16 @@ class PlatformUtils {
 			].join(''),
 			'i',
 		);
-		if (regex1.test(a) || regex2.test(a.substr(0, 4))) {
+
+		if (mobileRegex.test(latestUserAgent) || (typeof(latestUserAgent) === 'string' && mobileRegex2.test(latestUserAgent.substr(0, 4)))) {
 			return DEVICE_TYPE.MOBILE;
 		}
+
 		return DEVICE_TYPE.DESKTOP;
 	}
 
 	static isDesktop() {
-		return PlatformUtils.deviceType() === DEVICE_TYPE.DESKTOP;
+		return PlatformUtils.detectDevice() === DEVICE_TYPE.DESKTOP;
 	}
 
 	static isBot(userAgent) {

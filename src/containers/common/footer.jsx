@@ -195,7 +195,7 @@ class FooterElements extends React.Component {
 							<LSpan>{strings.CMN_ABOUT_US}</LSpan>
 						</div>
 						<div>
-							<Link as={'/about-us'} href={'/about-us'}>
+							<Link prefetch={false} as={'/about-us'} href={'/about-us'}>
 								<a rel='noreferrer noopener' target='_blank'>
 									{strings.FT_ABOUT_HEADOUT}
 								</a>
@@ -224,7 +224,7 @@ class FooterElements extends React.Component {
 							</Link>
 						</div>
 						<div>
-							<Link href={'/careers'} as={'/careers'}>
+							<Link prefetch={false} href={'/careers'} as={'/careers'}>
 								<a
 									rel='nofollow noreferrer noopener'
 									target='_blank'
@@ -254,7 +254,7 @@ class FooterElements extends React.Component {
 							</Link>
 						</div>
 						<div>
-							<Link href={'/terms-of-use'} as={'/terms-of-use'}>
+							<Link prefetch={false} href={'/terms-of-use'} as={'/terms-of-use'}>
 								<a rel='noreferrer noopener' target='_blank'>
 									{strings.FT_TERMS_USE}
 								</a>

@@ -58,7 +58,7 @@ class FriendsInviteComponent extends React.Component {
 					{this.getSvg('facebook')}
 					<span>Facebook Invite</span>
 				</a>
-				{PlatformUtils.deviceType() === DEVICE_TYPE.MOBILE ? (
+				{PlatformUtils.detectDevice() === DEVICE_TYPE.MOBILE ? (
 					<a
 						href={`whatsapp://send?text=Hey. Signup with Headout using my invite link and get $10. ${shareUrl}`}
 						className='one-item whatsapp block'

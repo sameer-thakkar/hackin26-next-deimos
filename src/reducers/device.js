@@ -12,7 +12,7 @@ export const deviceStore = (state = initialState, action) => {
 			return state
 				.set('host', host)
 				.set('userAgent', userAgent)
-				.set('deviceType', PlatformUtils.deviceType(userAgent))
+				.set('deviceType', PlatformUtils.detectDevice(userAgent))
 				.set('isBot', PlatformUtils.isBot(userAgent));
 		}
 		default:

@@ -71,7 +71,7 @@ class ProductCardGrid extends React.PureComponent {
 			));
 		}
 		const viewAllLink = showMoreLink ? (
-			<Link as={showMoreLink} href={showMoreLinkHref}>
+			<Link prefetch={false} as={showMoreLink} href={showMoreLinkHref}>
 				<a className='show-more'>
 					<LSpan>{showMoreText}</LSpan>
 				</a>
