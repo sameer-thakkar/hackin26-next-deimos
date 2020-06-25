@@ -207,6 +207,4 @@ ProductPageElements.getInitialProps = async (ctx) => {
 
 const ProductPage = connectProductPage(ProductPageElements);
 
-export const config = { amp: 'hybrid' };
-
 export default ProductPage;
