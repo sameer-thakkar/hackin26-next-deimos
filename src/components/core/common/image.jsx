@@ -4,7 +4,6 @@ import { CDN_IMGIX_BASE_SERVER } from 'Constants/constants';
 import LogUtils from 'Utils/logUtils';
 import EnvUtils from 'Utils/envUtils';
 import LazyLoad from 'react-lazyload';
-import withAmp from 'HOC/withAmp';
 
 class Image extends React.PureComponent {
 	constructor(...args) {
@@ -26,22 +25,11 @@ class Image extends React.PureComponent {
 	}
 
 	getRenderedImage = () => {
-		const { url, width, height, format, amp, alt, layout } = this.props;
+		const { url, width, height, format } = this.props;
 		const otherProps = this.getOtherProps();
 		const isImgixUrl = /imgix/.test(url);
-		if (!isImgixUrl) {
-			if (amp)
-				return (
-					<amp-img
-						src={url}
-						height={height}
-						width={width}
-						alt={alt}
-						layout={layout}
-					/>
-				);
-			else return <img src={url} alt={alt} {...otherProps} />;
-		}
+		/* eslint-disable jsx-a11y/img-has-alt */
+		if (!isImgixUrl) return <img src={url} {...otherProps} />;
 		const strippedUrl = url ? url.split('?')[0] : '';
 		const cdnUrl = strippedUrl.replace(
 			'headout-s3.imgix.net',
@@ -52,27 +40,16 @@ class Image extends React.PureComponent {
 			const h = height ? `&h=${height * density}` : '';
 			return `${cdnUrl}?auto=compress&fm=${fm}${w}${h}&crop=faces&fit=min`;
 		};
-		if (amp) {
-			return (
-				<amp-img
-					src={makeUrl(1.5, format)}
-					height={height}
-					width={width}
-					alt={alt}
-					layout={layout}
-				/>
-			);
-		} else {
-			return (
-				<picture>
-					<source type='image/webp' srcSet={makeUrl(1.5, 'webp')} />
-					<img src={makeUrl(1.5, format)} alt={alt} {...otherProps} />
-				</picture>
-			);
-		}
+		return (
+			<picture>
+				<source type='image/webp' srcSet={makeUrl(1.5, 'webp')} />
+				<img src={makeUrl(1.5, format)} {...otherProps} />
+			</picture>
+		);
+		/* eslint-enable jsx-a11y/img-has-alt */
 	};
 	getOtherProps = () => {
-		const { ...otherProps } = this.props; // eslint-disable-line no-unused-vars
+		const { url, render, ...otherProps } = this.props; // eslint-disable-line no-unused-vars
 		if (
 			!otherProps.alt &&
 			otherProps.role !== 'presentation' &&
@@ -94,18 +71,19 @@ class Image extends React.PureComponent {
 
 	render() {
 		const { render } = this.state;
-		const { height, url, alt, amp } = this.props;
+		const { height, url } = this.props;
 		const otherProps = this.getOtherProps();
-		if (render || amp) {
+		/* eslint-disable jsx-a11y/img-has-alt */
+		if (render) {
 			return this.getRenderedImage();
 		}
-
 		return (
 			<LazyLoad height={height}>
 				<noscript>{this.getRenderedImage()}</noscript>
-				<img data-src={url} alt={alt} {...otherProps} />
+				<img data-src={url} {...otherProps} />
 			</LazyLoad>
 		);
+		/* eslint-enable jsx-a11y/img-has-alt */
 	}
 }
 
@@ -115,8 +93,6 @@ Image.propTypes = {
 	height: PropTypes.number,
 	render: PropTypes.bool,
 	format: PropTypes.string,
-	amp: PropTypes.bool,
-	layout: PropTypes.string,
 };
 
-export default withAmp(Image);
+export default Image;

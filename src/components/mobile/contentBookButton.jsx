@@ -6,7 +6,6 @@ import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import StateUtils from 'Utils/stateUtils';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import withAmp from 'HOC/withAmp';
 
 class ContentBookButtonElements extends React.Component {
 	displayName = 'ContentBookButton';
@@ -18,7 +17,6 @@ class ContentBookButtonElements extends React.Component {
 		location: PropTypes.object.isRequired,
 		params: PropTypes.object.isRequired,
 		handleNextStepModalClick: PropTypes.func,
-		amp: PropTypes.bool,
 	};
 
 	isProductAvailable = () => {
@@ -62,11 +60,6 @@ class ContentBookButtonElements extends React.Component {
 	};
 
 	render() {
-		const {
-			product: { id },
-			params: { lang },
-			amp,
-		} = this.props;
 		const isProductAvailable = this.isProductAvailable();
 		const isDiscountedFuturesAvailable = this.isDiscountedFuturesAvailable();
 		const ctaText =
@@ -76,15 +69,12 @@ class ContentBookButtonElements extends React.Component {
 		return isProductAvailable || isDiscountedFuturesAvailable ? (
 			<div
 				className='book-now-wrapper block'
-				onClick={amp ? null : this.handleCTAClick}
+				onClick={this.handleCTAClick}
 			>
 				<a
 					className='book-now-wrapper block'
-					target={amp ? null : '_blank'}
-					onClick={amp ? null : this.handleCTAClick}
-					href={
-						amp ? getBookingFlowUrl({ productId: id, lang }) : null
-					}
+					target={'_blank'}
+					onClick={this.handleCTAClick}
 				>
 					<div className='book-now available'>
 						<LSpan>{ctaText}</LSpan>
@@ -112,8 +102,8 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const ContentBookButton = withAmp(
-	withRouter(connect(mapStateToProps)(ContentBookButtonElements)),
+const ContentBookButton = withRouter(
+	connect(mapStateToProps)(ContentBookButtonElements),
 );
 
 export default ContentBookButton;

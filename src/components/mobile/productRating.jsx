@@ -6,7 +6,6 @@ import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 /* Constants */
 import { strings } from 'Constants/strings';
 import Rating from 'Components/common/rating';
-import withAmp from 'HOC/withAmp';
 
 class ProductRating extends React.PureComponent {
 	onRatingClick = () => {
@@ -19,24 +18,14 @@ class ProductRating extends React.PureComponent {
 	productPageSvg = require('Static/svg/product.svg');
 
 	render() {
-		const { avgRating, numRatings, amp } = this.props;
+		const { avgRating, numRatings } = this.props;
 		return (
 			<div className='product-rating-wrapper'>
 				<div className='product-rating-value'>
 					<span>{avgRating.toFixed(1)}</span>
 				</div>
 				<Rating value={avgRating} />
-				<div
-					className='product-review'
-					onClick={!amp ? this.onRatingClick : null}
-					on={
-						amp
-							? 'tap:AMP.scrollTo(id="reviews-section", position="center")'
-							: null
-					}
-					role={amp ? 'button' : null}
-					tabIndex={amp ? '0' : null}
-				>
+				<div className='product-review' onClick={this.onRatingClick}>
 					<LSpan>
 						{numRatings}{' '}
 						{numRatings > 1
@@ -53,7 +42,6 @@ ProductRating.propTypes = {
 	avgRating: PropTypes.number.isRequired,
 	numRatings: PropTypes.number.isRequired,
 	reviewSectionRef: PropTypes.any,
-	amp: PropTypes.bool,
 };
 
-export default withAmp(ProductRating);
+export default ProductRating;

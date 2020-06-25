@@ -4,15 +4,13 @@ import { OrderedMap } from 'immutable';
 import ReviewElement from './reviewElement';
 import Rating from 'Components/common/rating';
 import RatingBar from './ratingBar';
-import ProductUtils from 'Utils/productUtils';
-/* Comps */
 import Conditional from 'Components/core/common/conditional';
+/* Comps */
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import withAmp from 'HOC/withAmp';
 /* Constants */
 import { strings } from 'Constants/strings';
 
-class ReviewSection extends React.PureComponent {
+export default class ReviewSection extends React.PureComponent {
 	static propTypes = {
 		userReviews: PropTypes.object.isRequired,
 		averageRating: PropTypes.number.isRequired,
@@ -21,8 +19,6 @@ class ReviewSection extends React.PureComponent {
 		reviewsCount: PropTypes.number.isRequired,
 		ratingsCount: PropTypes.number.isRequired,
 		ratingsSplit: PropTypes.object.isRequired,
-		product: PropTypes.object.isRequired,
-		amp: PropTypes.bool,
 	};
 
 	state = {
@@ -49,11 +45,6 @@ class ReviewSection extends React.PureComponent {
 			: this.props.userReviews.size;
 
 	render() {
-		const { amp, product } = this.props;
-
-		const reviewsPageUrl = ProductUtils.getReviewsPageUrl({
-			product,
-		});
 		const userReviews = this.getProcessedReviews(this.state.showCount);
 		const reviewSectionComps = userReviews.map((userReview, index) => (
 			<ReviewElement {...userReview.toJS()} key={index} />
@@ -84,11 +75,10 @@ class ReviewSection extends React.PureComponent {
 				);
 			});
 
+		// const totalReviews = this.props.reviewsCount || this.props.userReviews.size;
+
 		return (
-			<div
-				id={amp ? 'reviews-section' : null}
-				className='reviews-section'
-			>
+			<div className='reviews-section'>
 				<Conditional if={this.props.collapsed}>
 					<div className='sub-header'>
 						<LSpan>{strings.PPRS_RATINGS_AND_REVIEWS}</LSpan>
@@ -117,14 +107,7 @@ class ReviewSection extends React.PureComponent {
 					{this.props.collapsed ? (
 						<div
 							className='show-more-button'
-							onClick={amp ? null : this.props.onShowMoreClick}
-							on={
-								amp
-									? `tap:AMP.navigateTo(url="${reviewsPageUrl}", target="_blank")`
-									: null
-							}
-							role={amp ? 'button' : null}
-							tabIndex={amp ? '0' : null}
+							onClick={this.props.onShowMoreClick}
 						>
 							<LSpan>{strings.PPPR_SHOW_MORE_CTA}</LSpan>
 						</div>
@@ -150,5 +133,3 @@ class ReviewSection extends React.PureComponent {
 		);
 	}
 }
-
-export default withAmp(ReviewSection);

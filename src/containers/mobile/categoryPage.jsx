@@ -25,7 +25,6 @@ import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import AnalyticsUtils from 'Utils/analyticsUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
-import withAmp from 'HOC/withAmp';
 
 const { POPULARITY, PRICE } = SORT_TYPE;
 const { ASC, DESC } = SORT_ORDER;
@@ -50,7 +49,6 @@ class CategoryPageElements extends React.PureComponent {
 		filters: PropTypes.object,
 		isFetching: PropTypes.bool,
 		cookies: PropTypes.object,
-		amp: PropTypes.bool,
 	};
 
 	constructor(props) {
@@ -182,10 +180,9 @@ class CategoryPageElements extends React.PureComponent {
 		);
 	};
 
-	getSortType = (categoryUrl) => {
-		const { amp, filters } = this.props;
-		const sortType = filters.get('sort-type');
-		const sortOrder = filters.get('sort-order');
+	getSortType = () => {
+		const sortType = this.props.filters.get('sort-type');
+		const sortOrder = this.props.filters.get('sort-order');
 		let sortText = null;
 		let sortSvg = null;
 		switch (sortType) {
@@ -210,8 +207,7 @@ class CategoryPageElements extends React.PureComponent {
 				break;
 			}
 		}
-
-		const sortTypeButton = (
+		return (
 			<div className='results-sort' onClick={this.showSort}>
 				{sortText ? <LSpan>{sortText}</LSpan> : null}
 				{sortSvg ? (
@@ -219,18 +215,9 @@ class CategoryPageElements extends React.PureComponent {
 				) : null}
 			</div>
 		);
-
-		if (amp) {
-			return (
-				<a className='block' href={categoryUrl}>
-					{sortTypeButton}
-				</a>
-			);
-		}
-		return sortTypeButton;
 	};
 
-	setLastVisitedCategory = (category) => {
+	setLastVisitedCategory = category => {
 		if (category) {
 			AnalyticsUtils.storeLastVisitedCategory(category);
 		}
@@ -298,19 +285,9 @@ class CategoryPageElements extends React.PureComponent {
 			categoryId,
 			helmetFunctions,
 			location,
-			category,
-			paramLang,
 		} = this.props;
 		if (!city) return null;
 		const metaDataContent = this.getMetaDataContent();
-
-		const categoryUrl = CategoryUtils.getCategoryUrl({
-			category,
-			paramLang,
-			withBase: false,
-			isAmp: false,
-		});
-
 		return (
 			<div className='tourlist-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
@@ -320,7 +297,7 @@ class CategoryPageElements extends React.PureComponent {
 				<FilterTags location={location} />
 				<div className='results-head'>
 					{this.getResultsText()}
-					{this.getSortType(categoryUrl)}
+					{this.getSortType()}
 				</div>
 				<div className='sort-filter-popup'>
 					<PopUpSmall
@@ -366,7 +343,7 @@ class CategoryPageElements extends React.PureComponent {
 						</div>
 					) : null}
 				</div>
-				<FAB clickCallback={this.showFilter} ampClickUrl={categoryUrl}>
+				<FAB clickCallback={this.showFilter}>
 					<EmbedSvg
 						path={this.tourListPageSVG}
 						symbolID='filter-icon-2'
@@ -454,7 +431,6 @@ const mapStateToProps = (state, ownProps) => {
 	return {
 		location,
 		params,
-		paramLang: params.lang,
 		queryParams,
 		apiQueryParams,
 		citiesMap,
@@ -503,8 +479,6 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 
 const connectCategoryPage = connect(mapStateToProps, mapDispatchToProps);
 
-const CategoryPage = connectCategoryPage(
-	withCookies(withAmp(CategoryPageElements)),
-);
+const CategoryPage = connectCategoryPage(withCookies(CategoryPageElements));
 
 export { CategoryPage };

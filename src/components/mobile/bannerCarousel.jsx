@@ -1,9 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import BannerComp from './banner';
-import withAmp from 'HOC/withAmp';
-import Conditional from 'Components/core/common/conditional';
-import Image from 'Components/core/common/image';
 
 class BannerCarousel extends React.PureComponent {
 	static propTypes = {
@@ -11,7 +8,6 @@ class BannerCarousel extends React.PureComponent {
 		className: PropTypes.string,
 		onClick: PropTypes.func,
 		pageType: PropTypes.string,
-		amp: PropTypes.bool,
 	};
 
 	state = { curIndex: 0 };
@@ -116,21 +112,8 @@ class BannerCarousel extends React.PureComponent {
 		return <ul className='paginator-wrapper'>{paginator}</ul>;
 	}
 
-	getBannersAmp() {
-		return this.props.banners.map((banner, i) => (
-			<Image
-				key={i}
-				url={banner.get('imageUrl')}
-				width={400}
-				height={250}
-				role='presentation'
-				layout='fill'
-			/>
-		));
-	}
-
 	render() {
-		const { className, onClick, amp } = this.props;
+		const { className, onClick } = this.props;
 		return (
 			<div
 				className={`banner-wrapper banner-swipe ${className}`}
@@ -139,25 +122,11 @@ class BannerCarousel extends React.PureComponent {
 					this.bannerWrapper = div;
 				}}
 			>
-				<Conditional if={amp}>
-					<amp-carousel
-						width='400'
-						height='250'
-						layout='responsive'
-						type='slides'
-						autoplay=''
-						delay='1500'
-					>
-						{this.getBannersAmp()}
-					</amp-carousel>
-				</Conditional>
-				<Conditional if={!amp}>
-					{this.getBannerComponents()}
-					{this.createPagination()}
-				</Conditional>
+				{this.getBannerComponents()}
+				{this.createPagination()}
 			</div>
 		);
 	}
 }
 
-export default withAmp(BannerCarousel);
+export default BannerCarousel;

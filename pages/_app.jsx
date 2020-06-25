@@ -77,7 +77,6 @@ import {
 	COOKIE,
 	ACTIVE_LANGUAGE_CODES,
 } from 'Constants/constants';
-import Head from 'next/head';
 
 /*Context*/
 
@@ -260,14 +259,6 @@ class AppElements extends App {
 		});
 		return (
 			<Provider store={store}>
-				<Head>
-					{PlatformUtils.isDesktop() ? null : (
-						<meta
-							name='viewport'
-							content='initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,width=device-width,user-scalable=no'
-						/>
-					)}
-				</Head>
 				<GoogleTranslate
 					location={location}
 					paramLang={lang}

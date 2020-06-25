@@ -175,7 +175,7 @@ CategoryPage.getInitialProps = async ({
 				),
 			);
 		} else {
-			await Promise.all([
+			Promise.all([
 				// store.dispatch(changeCity({cityCode})),
 				store.dispatch(fetchCities()),
 				store.dispatch(
