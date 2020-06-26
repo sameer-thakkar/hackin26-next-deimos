@@ -127,7 +127,7 @@ const InternationalPage = ({
 	}, [setAttractions, filter, attractionData.attractions]);
 
 	const isMobile = !PlatformUtils.isDesktop();
-	const pageUrl = `${getBaseUrl()}/post-covid19-international-travel-reopening`;
+	const pageUrl = `${getBaseUrl()}/global-travel-reopening-tracker`;
 
 	return (
 		<>
@@ -146,7 +146,10 @@ const InternationalPage = ({
 					property='og:description'
 					content="Here's everything you need to know about Post COVID-19 traveling. Check out the live status of top 800+ tourist attractions around the world, international travel recommendations, and lockdown measures and tips for traveling in the post COVID era."
 				/>
-				<meta property='og:image' content={mobileBannerImage} />
+				<meta
+					property='og:image'
+					content='https://cdn-imgix-open.headout.com/Post+Covid+19+Travel/Global+Travel+Reopening+Tracker+Social+Media.jpg'
+				/>
 				<meta property='og:url' content={pageUrl} />
 				<meta
 					name='twitter:title'
@@ -156,7 +159,10 @@ const InternationalPage = ({
 					name='twitter:description'
 					content="Here's everything you need to know about Post COVID-19 traveling. Check out the live status of top 800+ tourist attractions around the world, international travel recommendations, and lockdown measures and tips for traveling in the post COVID era."
 				/>
-				<meta name='twitter:image' content={mobileBannerImage} />
+				<meta
+					name='twitter:image'
+					content='https://cdn-imgix-open.headout.com/Post+Covid+19+Travel/Global+Travel+Reopening+Tracker+Social+Media.jpg'
+				/>
 				<meta name='twitter:card' content='summary_large_image' />
 				<link
 					href='https://api.tiles.mapbox.com/mapbox-gl-js/v1.3.1/mapbox-gl.css'
@@ -198,7 +204,16 @@ const InternationalPage = ({
 					introduction={bannerIntroduction}
 				/>
 			</Banner>
-			<ShareButtons type='side' url={pageUrl} top={500} />
+			<ShareButtons
+				tweet={`The world is reopening and it's time to plan your first post-COVID vacation. Check out this interactive Global Reopening Tracker  🗺️ #headout #worldisreopening #travelagain`}
+				facebookQuote={`The world is reopening and it's time to plan your first post-COVID vacation.`}
+				facebookHashtags={`#headout #worldisreopening #travelagain`}
+				linkedInSummary={`The world is reopening and it's time to plan your first post-COVID vacation. 
+				#headout #worldisreopening #travelagain`}
+				type='side'
+				url={pageUrl}
+				top={500}
+			/>
 			<ContentWrapper>
 				<section>
 					<div
@@ -219,7 +234,10 @@ const InternationalPage = ({
 					<H2 id='tourist-destinations'>{topInternationalHeading}</H2>
 					<Markdown source={topInternationalContent} />
 					<ShareBar
-						shareUrl={`${getBaseUrl()}/top-tourist-destinations-table`}
+						tweet={`The world is reopening and it's time to plan your first post-COVID vacation. Check out this interactive Global Reopening Tracker  🗺️ #headout #worldisreopening #travelagain`}
+						facebookQuote={`The world is reopening and it's time to plan your first post-COVID vacation.`}
+						facebookHashtags={`#headout #worldisreopening #travelagain`}
+						shareUrl={pageUrl}
 						embedCode={`<div><iframe title='top-international-tourist-destinations-table' src='${getBaseUrl()}/top-tourist-destinations-table' frameBorder='0' width='100%' height='533' /><a href="${pageUrl}" style="display: block;margin-top: 16px;font-size: 12px;line-height: 19px;color: #666666;">Data compiled by{' '}<span style="color: #ec1943;">Headout</span></a></div>`}
 					/>
 					<iframe
@@ -230,25 +248,6 @@ const InternationalPage = ({
 						width='100%'
 						height='533'
 					/>
-					<a
-						href={pageUrl}
-						css={`
-							display: block;
-							margin-top: 16px;
-							font-size: 12px;
-							line-height: 19px;
-							color: #666666;
-						`}
-					>
-						Data compiled by{' '}
-						<span
-							css={`
-								color: #ec1943;
-							`}
-						>
-							Headout
-						</span>
-					</a>
 					<CountryCarousel
 						countries={topCountries}
 						isMobile={isMobile}
@@ -260,9 +259,10 @@ const InternationalPage = ({
 					</H2>
 					<Markdown source={liveStatusContent} />
 					<ShareBar
-						shareUrl={`${getBaseUrl()}/attractions-tracker-table${
-							isMobile ? '?mobile=1' : ''
-						}`}
+						tweet={`The world is reopening and it's time to plan your first post-COVID vacation. Check out this interactive Global Reopening Tracker  🗺️ #headout #worldisreopening #travelagain`}
+						facebookQuote={`The world is reopening and it's time to plan your first post-COVID vacation.`}
+						facebookHashtags={`#headout #worldisreopening #travelagain`}
+						shareUrl={pageUrl}
 						embedCode={`<div><iframe title='top-attractions-tracker-table' src='${getBaseUrl()}/attractions-tracker-table${
 							isMobile ? '?mobile=1' : ''
 						}' frameBorder='0' width='100%' height='533' /><a href="${pageUrl}" style="display: block;margin-top: 16px;font-size: 12px;line-height: 19px;color: #666666;">Data compiled by{' '}<span style="color: #ec1943;">Headout</span></a></div>`}
@@ -279,25 +279,6 @@ const InternationalPage = ({
 						width='100%'
 						height='533'
 					/>
-					<a
-						href={pageUrl}
-						css={`
-							display: block;
-							margin-top: 16px;
-							font-size: 12px;
-							line-height: 19px;
-							color: #666666;
-						`}
-					>
-						Data compiled by{' '}
-						<span
-							css={`
-								color: #ec1943;
-							`}
-						>
-							Headout
-						</span>
-					</a>
 				</section>
 				<section>
 					<H2 id='travel-recommendations'>
@@ -421,7 +402,15 @@ const InternationalPage = ({
 					/>
 				</section>
 				<section>
-					<ShareButtons type='regular' url={pageUrl} />
+					<ShareButtons
+						tweet={`The world is reopening and it's time to plan your first post-COVID vacation. Check out this interactive Global Reopening Tracker  🗺️ #headout #worldisreopening #travelagain`}
+						facebookQuote={`The world is reopening and it's time to plan your first post-COVID vacation.`}
+						facebookHashtags={`#headout #worldisreopening #travelagain`}
+						linkedInSummary={`The world is reopening and it's time to plan your first post-COVID vacation. 
+				#headout #worldisreopening #travelagain`}
+						type='regular'
+						url={pageUrl}
+					/>
 				</section>
 			</ContentWrapper>
 			<hr

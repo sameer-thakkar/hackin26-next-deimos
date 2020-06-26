@@ -85,10 +85,13 @@ const Share = styled.div<{ show: boolean }>`
 	grid-gap: 16px;
 `;
 
-const ShareBar: React.FC<{ shareUrl: string; embedCode: string }> = ({
-	shareUrl,
-	embedCode,
-}) => {
+const ShareBar: React.FC<{
+	shareUrl: string;
+	embedCode: string;
+	tweet: string;
+	facebookQuote: string;
+	facebookHashtags: string;
+}> = ({ shareUrl, embedCode, tweet, facebookHashtags, facebookQuote }) => {
 	const [copyStatus, setCopyStatus] = React.useState(false);
 	const [showEmbed, setShowEmbed] = React.useState(false);
 	const [showShare, setShowShare] = React.useState(false);
@@ -140,10 +143,14 @@ const ShareBar: React.FC<{ shareUrl: string; embedCode: string }> = ({
 			>
 				{SHARE} Share
 				<Share show={showShare}>
-					<TwitterShareButton url={shareUrl}>
+					<TwitterShareButton title={tweet} url={shareUrl}>
 						{TWITTER}
 					</TwitterShareButton>
-					<FacebookShareButton url={shareUrl}>
+					<FacebookShareButton
+						quote={facebookQuote}
+						hashtag={facebookHashtags}
+						url={shareUrl}
+					>
 						{FACEBOOK}
 					</FacebookShareButton>
 				</Share>

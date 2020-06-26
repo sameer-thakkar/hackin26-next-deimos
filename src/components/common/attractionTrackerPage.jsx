@@ -1,5 +1,5 @@
 import React from 'react';
-import Header from 'Components/common/helpPage/helpPageHeader';
+import Header, { HeaderDropdown, HeaderLink } from './covid19Travel/header';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { strings } from 'Constants/strings';
 import LH1 from 'Components/core/common/localizedTags/localizedHeading1';
@@ -42,7 +42,7 @@ const AttractionTrackerPage = ({
 				/>
 				<meta
 					property='og:image'
-					content='https://images.unsplash.com/photo-1449034446853-66c86144b0ad?ixlib=rb-1.2.1&auto=format&fit=crop&w=3450&q=80'
+					content='https://cdn-imgix-open.headout.com/Post+Covid+19+Travel/Attraction+Tracker+Facebook.jpg'
 				/>
 				<meta property='og:url' content={pageUrl} />
 				<meta
@@ -55,11 +55,42 @@ const AttractionTrackerPage = ({
 				/>
 				<meta
 					name='twitter:image'
-					content='https://images.unsplash.com/photo-1449034446853-66c86144b0ad?ixlib=rb-1.2.1&auto=format&fit=crop&w=3450&q=80'
+					content='https://cdn-imgix-open.headout.com/Post+Covid+19+Travel/Attraction+Tracker+Facebook.jpg'
 				/>
 				<meta name='twitter:card' content='summary_large_image' />
 			</HelmetUtilities>
-			<Header />
+			<Header isMobile={isMobile}>
+				<HeaderDropdown
+					isMobile={isMobile}
+					name='International Travel'
+					links={[
+						{
+							text: 'Tourist Destinations',
+							href:
+								'/global-travel-reopening-tracker#tourist-destinations',
+						},
+						{
+							text: 'Top Attractions',
+							href:
+								'/global-travel-reopening-tracker#top-attractions',
+						},
+						{
+							text: 'Travel Recommendations',
+							href:
+								'/global-travel-reopening-tracker#travel-recommendations',
+						},
+						{
+							text: 'Post COVID Essentials',
+							href:
+								'/global-travel-reopening-tracker#post-covid-essentials',
+						},
+					]}
+				/>
+				<HeaderLink
+					text='Travel from Home'
+					href='/global-travel-reopening-tracker#virtual-tours'
+				/>
+			</Header>{' '}
 			<div className='attraction-page-tracker'>
 				<div className='content-container'>
 					<LH1 className='heading'>{mainHeading}</LH1>
@@ -110,6 +141,11 @@ const AttractionTrackerPage = ({
 					</div>
 				</div>
 			</div>
+			<hr
+				css={`
+					border-color: #c4c4c4;
+				`}
+			/>
 		</>
 	);
 };

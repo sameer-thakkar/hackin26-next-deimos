@@ -52,12 +52,34 @@ const ShareButtons: React.FC<{
 	type: 'side' | 'regular';
 	url: string;
 	top?: number;
-}> = ({ type, url, top = 150 }) => {
+	tweet: string;
+	facebookQuote: string;
+	facebookHashtags: string;
+	linkedInSummary: string;
+}> = ({
+	type,
+	url,
+	top = 150,
+	tweet,
+	facebookHashtags,
+	facebookQuote,
+	linkedInSummary,
+}) => {
 	const Buttons = (
 		<>
-			<TwitterShareButton url={url}>{TWITTER}</TwitterShareButton>
-			<FacebookShareButton url={url}>{FACEBOOK}</FacebookShareButton>
-			<LinkedinShareButton url={url}>{LINKEDIN}</LinkedinShareButton>
+			<TwitterShareButton title={tweet} url={url}>
+				{TWITTER}
+			</TwitterShareButton>
+			<FacebookShareButton
+				quote={facebookQuote}
+				hashtag={facebookHashtags}
+				url={url}
+			>
+				{FACEBOOK}
+			</FacebookShareButton>
+			<LinkedinShareButton summary={linkedInSummary} url={url}>
+				{LINKEDIN}
+			</LinkedinShareButton>
 		</>
 	);
 

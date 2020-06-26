@@ -350,7 +350,17 @@ const CountryPage = ({
 					<SubHeaderItem to='virtual-tours'>{`Virtual Experiences`}</SubHeaderItem>
 				</SubHeaderInternal>
 			</SubHeader>
-			<ShareButtons type='side' url={pageUrl} top={600} />
+			<ShareButtons
+				tweet={`Ready to travel to France again? Check out this post-COVID guide to France
+#headout #worldisreopening #travelagain`}
+				facebookQuote={`France is welcoming tourists now and here's all about Post COVID-19 travel to France.`}
+				facebookHashtags={`#headout #worldisreopening #travelagain`}
+				linkedInSummary={`France is welcoming tourists now and here's all about Post COVID-19 travel to France. 
+				#headout #worldisreopening #travelagain`}
+				type='side'
+				url={pageUrl}
+				top={600}
+			/>
 			<ContentWrapper
 				css={`
 					margin-top: 36px;
@@ -628,7 +638,16 @@ const CountryPage = ({
 					</StyledButton>
 				</section>
 				<section>
-					<ShareButtons type='regular' url={pageUrl} />
+					<ShareButtons
+						tweet={`Ready to travel to France again? Check out this post-COVID guide to France
+#headout #worldisreopening #travelagain`}
+						facebookQuote={`France is welcoming tourists now and here's all about Post COVID-19 travel to France.`}
+						facebookHashtags={`#headout #worldisreopening #travelagain`}
+						linkedInSummary={`France is welcoming tourists now and here's all about Post COVID-19 travel to France. 
+				#headout #worldisreopening #travelagain`}
+						type='regular'
+						url={pageUrl}
+					/>
 				</section>
 			</ContentWrapper>
 			<hr
@@ -646,178 +665,161 @@ CountryPage.getInitialProps = async ({ query: { country }, res }) => {
 		res.end();
 	}
 	const AIRTABLE_API_KEY = process.env.NEXT_PUBLIC_AIRTABLE_API_KEY || '';
-	try {
-		const countries = await fetch(
-			'https://api.airtable.com/v0/appCiV6q7KyN8meXg/Country%20Table?sort%5B0%5D%5Bfield%5D=Rank&sort%5B0%5D%5Bdirection%5D=desc&maxRecords=30',
-			{ headers: { Authorization: `Bearer ${AIRTABLE_API_KEY}` } },
-		).then((r) => r.json());
+	const countries = await fetch(
+		'https://api.airtable.com/v0/appCiV6q7KyN8meXg/Country%20Table?sort%5B0%5D%5Bfield%5D=Rank&sort%5B0%5D%5Bdirection%5D=desc&maxRecords=30',
+		{ headers: { Authorization: `Bearer ${AIRTABLE_API_KEY}` } },
+	).then((r) => r.json());
 
-		let topCountries = countries.records.map((country) => ({
-			name: country.fields.Country,
-			flagImage: country.fields.Flags ? country.fields.Flags[0] : null,
-		}));
+	let topCountries = countries.records.map((country) => ({
+		name: country.fields.Country,
+		flagImage: country.fields.Flags ? country.fields.Flags[0] : null,
+	}));
 
-		const [{ fields }] = countries.records.filter((record) => {
-			if (
-				record.fields.Country &&
-				record.fields.Country.toLowerCase().split(' ').join('-') ===
-					country
-			) {
-				return true;
-			}
-		});
+	const [{ fields }] = countries.records.filter((record) => {
+		if (
+			record.fields.Country &&
+			record.fields.Country.toLowerCase().split(' ').join('-') === country
+		) {
+			return true;
+		}
+	});
 
-		if (fields) {
-			let attractions: any[] = await Promise.all(
-				fields['Top Attractions'].map((id) =>
-					fetch(
-						`https://api.airtable.com/v0/appCiV6q7KyN8meXg/POI%20Table/${id}`,
-						{
-							headers: {
-								Authorization: `Bearer ${AIRTABLE_API_KEY}`,
-							},
-						},
-					).then((r) => r.json()),
-				),
-			);
-
-			const citiesDataUrl = encodeURI(
-				`https://api.airtable.com/v0/appCiV6q7KyN8meXg/City Master Table?&filterByFormula=OR(${fields[
-					'Popular Cities'
-				].map((city) => {
-					return `Name="${city}"`;
-				})})`,
-			);
-
-			let { records: citiesData } = await fetch(citiesDataUrl, {
+	if (fields) {
+		let { records: attractions } = await fetch(
+			`https://api.airtable.com/v0/appCiV6q7KyN8meXg/POI%20Table?filterByFormula=OR(Country%3D"${fields.Country}")`,
+			{
 				headers: {
 					Authorization: `Bearer ${AIRTABLE_API_KEY}`,
 				},
-			}).then((r) => r.json());
+			},
+		).then((r) => r.json());
 
-			attractions = attractions.filter((x) => x.fields);
+		const citiesDataUrl = encodeURI(
+			`https://api.airtable.com/v0/appCiV6q7KyN8meXg/City Master Table?&filterByFormula=OR(${fields[
+				'Popular Cities'
+			].map((city) => {
+				return `Name="${city}"`;
+			})})`,
+		);
 
-			citiesData = citiesData.map((city) => {
-				if (!city.fields.Image) {
-					const temp = attractions.filter((attraction) => {
-						if (attraction.fields['City Name'] === city.fields.Name)
-							return true;
-					});
-					const Image = temp[0]?.fields.Gallery
-						? temp[0].fields.Gallery[0]
-						: '';
-					return {
-						...city,
-						fields: { ...city.fields, Image: [Image] },
-					};
-				}
-				return city;
-			});
+		let { records: citiesData } = await fetch(citiesDataUrl, {
+			headers: {
+				Authorization: `Bearer ${AIRTABLE_API_KEY}`,
+			},
+		}).then((r) => r.json());
 
-			attractions.sort(function (a, b) {
-				return (
-					b.fields['Tripadvisor Reviews'] -
-					a.fields['Tripadvisor Reviews']
-				);
-			});
-			const { cities, categories } = attractions.reduce(
-				(acc, item) => {
-					return {
-						cities: [...acc.cities, item.fields['Primary City']],
-						categories: [...acc.categories, item.fields.Category],
-					};
-				},
-				{
-					cities: [],
-					categories: [],
-				},
-			);
+		attractions = attractions.filter((x) => x.fields);
 
-			const attractionData = {
-				cities: Array.from(new Set(cities.flat()))
-					.filter((x) => x)
-					.sort(),
-				categories: Array.from(new Set(categories.flat()))
-					.filter((x) => x)
-					.sort(),
-				dayTours: attractions.filter((item) => {
-					if (item.fields['Sub-Category'].includes('Day Tour'))
+		citiesData = citiesData.map((city) => {
+			if (!city.fields.Image) {
+				const temp = attractions.filter((attraction) => {
+					if (attraction.fields['City Name'] === city.fields.Name)
 						return true;
+				});
+				const Image = temp[0]?.fields.Gallery
+					? temp[0].fields.Gallery[0]
+					: '';
+				return {
+					...city,
+					fields: { ...city.fields, Image: [Image] },
+				};
+			}
+			return city;
+		});
+
+		attractions.sort(function (a, b) {
+			return (
+				b.fields['Tripadvisor Reviews'] -
+				a.fields['Tripadvisor Reviews']
+			);
+		});
+		const { cities, categories } = attractions.reduce(
+			(acc, item) => {
+				return {
+					cities: [...acc.cities, item.fields['Primary City']],
+					categories: [...acc.categories, item.fields.Category],
+				};
+			},
+			{
+				cities: [],
+				categories: [],
+			},
+		);
+
+		const attractionData = {
+			cities: Array.from(new Set(cities.flat()))
+				.filter((x) => x)
+				.sort(),
+			categories: Array.from(new Set(categories.flat()))
+				.filter((x) => x)
+				.sort(),
+			dayTours: attractions.filter((item) => {
+				if (item.fields['Sub-Category'].includes('Day Tour'))
+					return true;
+			}),
+			attractions: {
+				open: attractions.filter((item) => {
+					if (item.fields?.Status === 'Open') return true;
 				}),
-				attractions: {
-					open: attractions.filter((item) => {
-						if (item.fields?.Status === 'Open') return true;
-					}),
-					reopening: attractions.filter((item) => {
-						if (item.fields?.Status === 'Reopening Soon')
-							return true;
-					}),
-					closed: attractions.filter((item) => {
-						if (item.fields?.Status === 'Closed') return true;
-					}),
-				},
-				virtualTours: attractions.filter((item) => {
-					if (item.fields['Virtual Tour Link']) return true;
+				reopening: attractions.filter((item) => {
+					if (item.fields?.Status === 'Reopening Soon') return true;
 				}),
-			};
+				closed: attractions.filter((item) => {
+					if (item.fields?.Status === 'Closed') return true;
+				}),
+			},
+			virtualTours: attractions.filter((item) => {
+				if (item.fields['Virtual Tour Link']) return true;
+			}),
+		};
 
-			const accordions = Object.keys(fields).reduce((acc, key) => {
-				if (key.includes('Toggle'))
-					return [...acc, { heading: key, body: fields[key] }];
-				return acc;
-			}, []);
+		const accordions = Object.keys(fields).reduce((acc, key) => {
+			if (key.includes('Toggle'))
+				return [...acc, { heading: key, body: fields[key] }];
+			return acc;
+		}, []);
 
-			const countryData: countryDataType = {
-				countryName: fields['Country'],
-				metaDescription: fields['Meta Description'],
-				seoTitle: fields['SEO Title'],
-				status: fields['Status'],
-				bannerImage: fields['Banner Image'],
-				defaultCity: fields['Default City'],
-				introParagraph: fields['Introduction Paragraph'],
-				safeTravelParagraph:
-					fields[
-						'"Is it safe travelling to <country> after COVID 19?'
-					],
-				graphData: JSON.parse(fields['Covid API Graph Data']),
-				easingRestrictionsStatus:
-					fields[
-						'Easing Restrictions and Lockdown Measures (Status)'
-					],
-				easingRestrictionsParagraph:
-					fields['Easing Restrictions (Opening Para)'],
-				easingRestrictionsLink: fields['Government link'],
-				quarantineRules: fields['Quarantine Rule'],
-				easingRestrictionsTravel:
-					fields['Easing Restrictions - Travel'],
-				easingRestrictionsCurrentMeasures:
-					fields['Easing Restrictions - Current Measures'],
-				easingRestrictionsTransportation:
-					fields['Easing Restrictions - Transportation'],
-				whereToGoParagraph: fields['Where to go in <country>'],
-				thingsToDoParagraph: fields['"Things to do in <country>'],
-				newRules:
-					fields[
-						'New Rules and Tourist Attractions Reopening in <country name>'
-					],
-				awayFromCrowd: fields['"Away from the crowd'],
-				postCovidEssentials:
-					fields['Post COVID Travel Essentials (Opening Line)'],
-				entryParagraph: fields['Entry & Exit (Intro)'],
-				entryFlights: fields['Entry & Exit (Flights)'],
-				entryTrains: fields['Entry & Exit (Train)'],
-				entryBuses: fields['Entry & Exit (Buses)'],
-				entryLocalTransport: fields['Local Transport'],
-				accordions,
-				topCountries,
-			};
+		const countryData: countryDataType = {
+			countryName: fields['Country'],
+			metaDescription: fields['Meta Description'],
+			seoTitle: fields['SEO Title'],
+			status: fields['Status'],
+			bannerImage: fields['Banner Image'],
+			defaultCity: fields['Default City'],
+			introParagraph: fields['Introduction Paragraph'],
+			safeTravelParagraph:
+				fields['"Is it safe travelling to <country> after COVID 19?'],
+			graphData: JSON.parse(fields['Covid API Graph Data']),
+			easingRestrictionsStatus:
+				fields['Easing Restrictions and Lockdown Measures (Status)'],
+			easingRestrictionsParagraph:
+				fields['Easing Restrictions (Opening Para)'],
+			easingRestrictionsLink: fields['Government link'],
+			quarantineRules: fields['Quarantine Rule'],
+			easingRestrictionsTravel: fields['Easing Restrictions - Travel'],
+			easingRestrictionsCurrentMeasures:
+				fields['Easing Restrictions - Current Measures'],
+			easingRestrictionsTransportation:
+				fields['Easing Restrictions - Transportation'],
+			whereToGoParagraph: fields['Where to go in <country>'],
+			thingsToDoParagraph: fields['"Things to do in <country>'],
+			newRules:
+				fields[
+					'New Rules and Tourist Attractions Reopening in <country name>'
+				],
+			awayFromCrowd: fields['"Away from the crowd'],
+			postCovidEssentials:
+				fields['Post COVID Travel Essentials (Opening Line)'],
+			entryParagraph: fields['Entry & Exit (Intro)'],
+			entryFlights: fields['Entry & Exit (Flights)'],
+			entryTrains: fields['Entry & Exit (Train)'],
+			entryBuses: fields['Entry & Exit (Buses)'],
+			entryLocalTransport: fields['Local Transport'],
+			accordions,
+			topCountries,
+		};
 
-			return { countryData, attractionData, citiesData };
-		}
-	} catch (err) {
-		// console.log(err);
-		res.status(404);
-		res.end();
+		return { countryData, attractionData, citiesData };
 	}
 };
 
