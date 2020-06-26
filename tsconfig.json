@@ -9,6 +9,8 @@
 		"lib": ["dom", "dom.iterable", "esnext"],
 		"baseUrl": "./",
 		"paths": {
+			"Assets/*": ["src/assets/*"],
+			"Hooks/*": ["src/hooks/*"],
 			"Static/*": ["public/static/*"],
 			"Server/*": ["src/server/*"],
 			"Client/*": ["src/client/*"],

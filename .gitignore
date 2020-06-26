@@ -1,6 +1,5 @@
 # .DS_Store files for mac
-*.DS_Store
-
+.DS_Store
 
 # IDEA(WebStorm) files for desktop app
 .idea/

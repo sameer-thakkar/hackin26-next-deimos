@@ -36,7 +36,8 @@ class FooterElements extends React.Component {
 		logo: PropTypes.object.isRequired,
 	};
 
-	getPageHrefLink = lang => `${lang !== 'en' ? `/[lang]` : ''}/cities/[city]`;
+	getPageHrefLink = (lang) =>
+		`${lang !== 'en' ? `/[lang]` : ''}/cities/[city]`;
 
 	getCitiesLink = (cityCode, lang) =>
 		`${
@@ -155,8 +156,8 @@ class FooterElements extends React.Component {
 									{strings.STICKY_FOOTER.HEADING.CITIES}
 								</LSpan>
 							</div>
-							{TOP_PERFORMING_CITIES.map(item => (
-								<div>
+							{TOP_PERFORMING_CITIES.map((item, index) => (
+								<div key={index}>
 									<Link
 										href={this.getPageHrefLink(
 											languageCode,
@@ -273,7 +274,7 @@ class FooterElements extends React.Component {
 	}
 }
 
-const mapStateToProps = (state, _ownProps) => ({
+const mapStateToProps = (state) => ({
 	city: state.get('city'),
 	host: StateUtils.getHost(state),
 	landingUrl: StateUtils.getUserLandingUrl(state),

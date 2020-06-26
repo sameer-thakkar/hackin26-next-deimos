@@ -9,7 +9,7 @@ import { replaceTestingEnvURLwithProductionURL } from 'Utils/urlUtils';
 import { checkNoIndex } from 'Utils/hostUtils';
 import StateUtils from 'Utils/stateUtils';
 
-const HelmetUtilities = props => {
+const HelmetUtilities = (props) => {
 	const {
 		metaDescription,
 		isNoIndex,
@@ -22,6 +22,7 @@ const HelmetUtilities = props => {
 		host,
 		metaDescriptionTags,
 		metaTagString,
+		children,
 	} = props;
 	return (
 		<Head>
@@ -38,9 +39,13 @@ const HelmetUtilities = props => {
 				/>
 			)}
 			{ampUrl ? <link rel='amphtml' href={ampUrl} /> : null}
-			{metaTags ? metaTags.map(item => <link {...item} />) : null}
+			{metaTags
+				? metaTags.map((item, index) => <link key={index} {...item} />)
+				: null}
 			{metaDescriptionTags
-				? metaDescriptionTags.map(item => <meta {...item} />)
+				? metaDescriptionTags.map((item, index) => (
+						<meta key={index} {...item} />
+				  ))
 				: null}
 			{metaDescription ? (
 				<meta name='description' content={metaDescription} />
@@ -57,11 +62,12 @@ const HelmetUtilities = props => {
 			}
 			{scripts ? <script {...scripts} /> : null}
 			{metaTagString ? stringToReactElement(metaTagString) : null}
+			{children}
 		</Head>
 	);
 };
 
-const mapStateToProps = state => ({
+const mapStateToProps = (state) => ({
 	host: StateUtils.getHost(state),
 });
 

@@ -9,7 +9,7 @@ const LinkWrapper = ({
 	children,
 	className,
 	href,
-	...linkProps
+	linkProps,
 }) => {
 	switch (true) {
 		case noLinkCondition:

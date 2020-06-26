@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { withRouter } from 'next/router';
+import { useRouter } from 'next/router';
 import { connect } from 'react-redux';
 import StateUtils, { getDomainLogoConfig } from 'Utils/stateUtils';
 import {
@@ -15,7 +15,6 @@ const LogoSection = ({
 	logo,
 	host,
 	currentPage,
-	router: location,
 	clickUrl,
 	linkProps,
 	isAmp = false,
@@ -25,6 +24,7 @@ const LogoSection = ({
 	whitewash = true,
 	forceFullyWhitewash = false,
 }) => {
+	const location = useRouter();
 	const whitewashLogo =
 		whitewash &&
 		isBookingFlowPage({ currentPage, location }) &&
@@ -77,7 +77,6 @@ const LogoSection = ({
 LogoSection.propTypes = {
 	host: PropTypes.string.isRequired,
 	currentPage: PropTypes.string.isRequired,
-	location: PropTypes.object.isRequired,
 	clickUrl: PropTypes.string.isRequired,
 	linkProps: PropTypes.object,
 	isAmp: PropTypes.bool,
@@ -95,5 +94,6 @@ const mapStateToProps = state => ({
 	logo: getDomainLogoConfig(state),
 });
 
-const Logo = withRouter(connect(mapStateToProps, null)(LogoSection));
+const Logo = connect(mapStateToProps, null)(LogoSection);
+
 export default Logo;

@@ -126,11 +126,7 @@ export const showGoogleLoginButton = ({ host }) => {
 	}
 };
 
-export const getBaseHostName = ({ host }) =>
-	host
-		.split('.')
-		.slice(1)
-		.join('.');
+export const getBaseHostName = ({ host }) => host.split('.').slice(1).join('.');
 
 export const checkNoIndex = ({ host, isNoIndex }) => {
 	return host !== HEADOUT_DOMAIN || isNoIndex;

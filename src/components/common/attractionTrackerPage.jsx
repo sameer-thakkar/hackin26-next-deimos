@@ -23,14 +23,42 @@ const AttractionTrackerPage = ({
 				</LP>
 			),
 		);
+	const pageUrl = `${getBaseUrl()}/post-covid-19-tourist-attractions-reopening`;
 	return (
 		<>
 			<HelmetUtilities
 				metaDescription={metaDescription}
 				isNoIndex={false}
 				title={seoTitle}
-				canonicalUrl={`${getBaseUrl()}/post-covid-19-tourist-attractions-reopening`}
-			/>
+				canonicalUrl={pageUrl}
+			>
+				<meta
+					property='og:title'
+					content="Ready to travel again? Here's what's welcoming tourists and what's not (yet). #headout #worldisreopening #travelagain"
+				/>
+				<meta
+					property='og:description'
+					content='Check out the live status of top 800 tourist attractions and how they are changing to welcome visitors again in the post-COVID world. [500+ are opening in next 30 days]'
+				/>
+				<meta
+					property='og:image'
+					content='https://images.unsplash.com/photo-1449034446853-66c86144b0ad?ixlib=rb-1.2.1&auto=format&fit=crop&w=3450&q=80'
+				/>
+				<meta property='og:url' content={pageUrl} />
+				<meta
+					name='twitter:title'
+					content="Ready to travel again? Here's what's welcoming tourists and what's not (yet) #headout #worldisreopening #travelagain"
+				/>
+				<meta
+					name='twitter:description'
+					content='Check out the live status of top 800 tourist attractions and how they are changing to welcome visitors again in the post-COVID world. [500+ are opening in next 30 days]'
+				/>
+				<meta
+					name='twitter:image'
+					content='https://images.unsplash.com/photo-1449034446853-66c86144b0ad?ixlib=rb-1.2.1&auto=format&fit=crop&w=3450&q=80'
+				/>
+				<meta name='twitter:card' content='summary_large_image' />
+			</HelmetUtilities>
 			<Header />
 			<div className='attraction-page-tracker'>
 				<div className='content-container'>

@@ -1,10 +1,9 @@
-/* eslint-disable import/prefer-default-export */
 import 'isomorphic-fetch';
 import PlatformUtils from 'Utils/platformUtils';
 
 const API_CDN_BASE_URL = process.env.NEXT_PUBLIC_API_CDN_BASE_URL;
 
-const handleErrors = response => {
+const handleErrors = (response) => {
 	if (!response.ok) {
 		const err = new Error(response.statusText);
 		err.response = response;
@@ -21,5 +20,5 @@ const commonFetchProductList = (productIds, useSeatmapPrices = false) =>
 	).then(handleErrors);
 
 export const fetchProductList = PlatformUtils.isDesktop()
-	? ids => commonFetchProductList(ids, true)
-	: ids => commonFetchProductList(ids, false);
+	? (ids) => commonFetchProductList(ids, true)
+	: (ids) => commonFetchProductList(ids, false);

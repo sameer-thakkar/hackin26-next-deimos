@@ -231,10 +231,12 @@ class AppElements extends App {
 		const { query } = location;
 		const { lang = 'en' } = query;
 		const isHelpPage = doesCurrentRouteIncludeString('help', location);
-		const isAttractionTrackerPage = doesCurrentRouteIncludeString(
-			'post-covid-19-tourist-attractions-reopening',
-			location,
-		);
+		const isPostCovid19Page =
+			doesCurrentRouteIncludeString('post-covid', location) ||
+			doesCurrentRouteIncludeString(
+				'global-travel-reopening-tracker',
+				location,
+			);
 		const isCreditsPage = doesCurrentRouteIncludeString(
 			'buy-gift-credits',
 			location,
@@ -247,7 +249,7 @@ class AppElements extends App {
 				isBookingFlowPage({ currentPage, location }) ||
 				isHelpPage ||
 				isCreditsPage ||
-				isAttractionTrackerPage
+				isPostCovid19Page
 			),
 		});
 		const headerClassMobile = classNames({
@@ -255,7 +257,7 @@ class AppElements extends App {
 				!showStickyHeaderFooter ||
 				isHelpPage ||
 				isCreditsPage ||
-				isAttractionTrackerPage,
+				isPostCovid19Page,
 		});
 		return (
 			<Provider store={store}>
@@ -270,7 +272,7 @@ class AppElements extends App {
 					</Conditional>
 					<Notifications key='notifications' />
 					<CommonHeader />
-					<Conditional if={!isHelpPage || !isAttractionTrackerPage}>
+					<Conditional if={!isHelpPage || !isPostCovid19Page}>
 						<LiveChat />
 					</Conditional>
 					<StickyBanner location={location} />

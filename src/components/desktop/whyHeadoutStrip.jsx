@@ -15,7 +15,6 @@ class WhyHeadoutStrip extends React.Component {
 	static propTypes = {
 		footerMode: PropTypes.bool,
 		host: PropTypes.string.isRequired,
-		location: PropTypes.object.isRequired,
 	};
 
 	getWhyBlock = (symbol, title, description) => {
@@ -40,8 +39,9 @@ class WhyHeadoutStrip extends React.Component {
 			doesCurrentRouteIncludeString('svg-variant', location) ||
 			doesCurrentRouteIncludeString('seatmap-variant', location) ||
 			doesCurrentRouteIncludeString('help', location) ||
+			doesCurrentRouteIncludeString('post-covid', location) ||
 			doesCurrentRouteIncludeString(
-				'post-covid-19-tourist-attractions-reopening',
+				'global-travel-reopening-tracker',
 				location,
 			)
 		);

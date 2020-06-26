@@ -4,14 +4,13 @@ import { ServerStyleSheet } from 'styled-components';
 import { DEVICE_TYPE, APP_DEEP_LINKS } from 'Constants/constants';
 import PlatformUtils from 'Utils/platformUtils';
 import KeyUtils from 'Utils/keyUtils';
-import { getFaviconUrl } from 'Constants/logo';
 import {
 	initializeAmplitude,
 	initializeGTM,
 	initializeNoScriptGTM,
 } from 'Server/initializeTrackingScripts';
 import { isWhitelabel } from 'Utils/hostUtils';
-import StateUtils,{getConfigs} from 'Utils/stateUtils';
+import StateUtils, { getConfigs } from 'Utils/stateUtils';
 import schemaMetaData from 'Constants/schema';
 
 class MyDocument extends Document {
@@ -48,7 +47,7 @@ class MyDocument extends Document {
 	}
 
 	render() {
-		const { host, deviceType,favicon } = this.props;
+		const { host, deviceType, favicon } = this.props;
 		const externalGTMKey = KeyUtils.getExternalGTMKey(host);
 		const isWhitelabelHost = isWhitelabel({ host });
 		return (
@@ -130,27 +129,24 @@ class MyDocument extends Document {
 						/>
 					)}
 					<link
-							rel='apple-touch-icon'
-							type='image/png'
-							href={favicon}
-							sizes='180x180'
-						/>
-				<link
-							rel='icon'
-							type='image/png'
-							href={favicon}
-							sizes='32x32'
-						/>
+						rel='apple-touch-icon'
+						type='image/png'
+						href={favicon}
+						sizes='180x180'
+					/>
 					<link
-							rel='icon'
-							type='image/png'
-							href={favicon}
-							sizes='16x16'
-						/>
+						rel='icon'
+						type='image/png'
+						href={favicon}
+						sizes='32x32'
+					/>
 					<link
-							rel='shortcut icon'
-							href={favicon}
-						/>
+						rel='icon'
+						type='image/png'
+						href={favicon}
+						sizes='16x16'
+					/>
+					<link rel='shortcut icon' href={favicon} />
 					{/*{isWhitelabelHost ? null : (*/}
 					{/*	<link*/}
 					{/*		rel='manifest'*/}

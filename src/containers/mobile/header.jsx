@@ -85,7 +85,7 @@ class HeaderElements extends React.Component {
 		if (!EnvUtils.isServer()) {
 			const observer = new MutationObserver(
 				(mutationsList, observerRef) => {
-					mutationsList.forEach(mutation => {
+					mutationsList.forEach((mutation) => {
 						const removedNodes = mutation.removedNodes;
 						if (
 							mutation.type === 'childList' &&
@@ -176,7 +176,12 @@ class HeaderElements extends React.Component {
 			(currentPage === PAGE_TYPES.BOOKING &&
 				!doesCurrentRouteIncludeString('confirmation', location)) ||
 			doesCurrentRouteIncludeString('help', location) ||
-			doesCurrentRouteIncludeString('buy-gift-credits', location)
+			doesCurrentRouteIncludeString('buy-gift-credits', location) ||
+			doesCurrentRouteIncludeString('post-covid', location) ||
+			doesCurrentRouteIncludeString(
+				'global-travel-reopening-tracker',
+				location,
+			)
 		);
 	};
 
@@ -265,7 +270,7 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const mapDispatchToProps = dispatch => ({
+const mapDispatchToProps = (dispatch) => ({
 	setGTMData(data) {
 		dispatch(setGTMExperimentData(data));
 	},

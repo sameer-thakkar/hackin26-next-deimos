@@ -19,7 +19,6 @@ class CitySelectorElements extends React.PureComponent {
 		currentPage: PropTypes.string,
 		onCitySelected: PropTypes.func.isRequired,
 		shallNotTransit: PropTypes.bool,
-		params: PropTypes.object.isRequired,
 		location: PropTypes.object.isRequired,
 	};
 
