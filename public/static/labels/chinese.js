@@ -21,6 +21,12 @@ export const ZH = {
 		title: 'Headout精选',
 		description: '专门为您精心挑选的活动',
 	},
+	CTP_STAY_AT_HOME_GIFT: {
+		title: 'The Perfect Stay-At-Home Gift',
+		description:
+			'Looking for a perfect gift for your loved ones that is equal part awesome, easy to buy and safe? You are welcome.',
+		CTA: "Let's Go",
+	},
 	/* ************* Tourlist Page *************** */
 
 	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
@@ -77,6 +83,7 @@ export const ZH = {
 	BBC_LOGIN_INFO:
 		'您必须登入Headout账号以积分形式获取{0}现金返还。' +
 		' 该积分可在未来任何预定中使用。',
+	ONLINE: 'Online',
 
 	//productCard.jsx
 	PC_PREVIEW_COUNT: '{0}评价',

@@ -22,6 +22,12 @@ export const ES = {
 		title: 'Seleccionados por Headout',
 		description: 'Actividades recomendadas sólo para ti',
 	},
+	CTP_STAY_AT_HOME_GIFT: {
+		title: 'The Perfect Stay-At-Home Gift',
+		description:
+			'Looking for a perfect gift for your loved ones that is equal part awesome, easy to buy and safe? You are welcome.',
+		CTA: "Let's Go",
+	},
 	/* ************* Tourlist Page *************** */
 
 	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
@@ -78,6 +84,7 @@ export const ES = {
 	BBC_LOGIN_INFO:
 		'Debes haber iniciado sesión para recibir {0} el reembolso  en tu cuenta de Headout como crédito.' +
 		'Este crédito se puede usar para cualquier reserva que realices en el futuro con Headout.',
+	ONLINE: 'Online',
 
 	//productCard.jsx
 	PRODUCT_CARD: {
@@ -1259,7 +1266,8 @@ export const ES = {
 		},
 	},
 	DISCOUNTED_FUTURE: {
-		INFO_HEADING: 'Reserva ahora, viaja en cualquier momento y ahorra siempre',
+		INFO_HEADING:
+			'Reserva ahora, viaja en cualquier momento y ahorra siempre',
 		INFO_SUBHEADING:
 			'Compra vales de descuento y viaja en cualquier momento hasta el {0}. ¡Ahorra dinero mientras apoyas el turismo!',
 		HEADING: 'Reserva ahora, viaja en cualquier momento',
@@ -1300,10 +1308,11 @@ export const ES = {
 				VOUCHER: {
 					HEADING: 'Compra tu vale',
 					SUB_TEXT:
-						'Todas las experiencias que incluyen la leyenda \'Reserva Flexible\' pueden ser compradas mediante un vale flexible, con grandes descuentos y pueden ser canjeados en cualquier momento antes del {0}.',
+						"Todas las experiencias que incluyen la leyenda 'Reserva Flexible' pueden ser compradas mediante un vale flexible, con grandes descuentos y pueden ser canjeados en cualquier momento antes del {0}.",
 				},
 				REDEEM: {
-					HEADING: 'Canjea el vale y reserva la experiencia cuando estés listo',
+					HEADING:
+						'Canjea el vale y reserva la experiencia cuando estés listo',
 					SUB_TEXT:
 						'Con estos vales, tienes el control total y puedes reservar en Headout cuando planees tu viaje.',
 				},
@@ -1322,23 +1331,28 @@ export const ES = {
 						'En Headout te brindamos la posibilidad de reservar tus experiencias, atracciones y entradas para tus espectáculos favoritos sin tener que preocuparte por fijar una fecha y una hora. Ahora puedes comprar los productos elegibles en Headout.com y decidir si quieres visitar o disfrutar de la experiencia en cualquier fecha futura hasta el 31 de diciembre de 2021, según te resulte más conveniente. Además, todos los productos incluidos en esta opción tienen descuentos especiales. Una vez que estés listo para viajar y disfrutar de los productos que hayas comprado, puedes "usar" tu reserva eligiendo una fecha y hora específica a través de Headout.com.',
 				},
 				DATE_TIME: {
-					QUESTION: '¿Cómo puedo comprar o usar la opción de "Reserva Flexible" en Headout.com? ¿Qué productos son elegibles para una "Reserva Flexible"? ',
+					QUESTION:
+						'¿Cómo puedo comprar o usar la opción de "Reserva Flexible" en Headout.com? ¿Qué productos son elegibles para una "Reserva Flexible"? ',
 					ANSWER:
 						'Para aquellos productos elegibles en Headout.com, puedes seleccionar la opción de "Reserva Flexible" directamente en el sitio web. No tienes que seleccionar la fecha y hora de la visita de inmediato, puedes elegir cualquier fecha y hora según tu conveniencia.',
 				},
 				USAGE: {
-					QUESTION: '¿Cuándo puedo usar la reserva que compré mediante la opción "Reserva Flexible"?',
+					QUESTION:
+						'¿Cuándo puedo usar la reserva que compré mediante la opción "Reserva Flexible"?',
 					ANSWER:
 						'Puedes usar tu reserva para cualquier fecha y hora después de 30 días contados a partir de la fecha de compra o después de la fecha de apertura del lugar, lo que suceda más tarde.',
 				},
 				CANCEL: {
-					QUESTION: '¿Cuál es la política de cancelación de estas Reservas Flexibles?',
-					ANSWER: 'Las reservas realizadas mediante la opción "Reserva Flexible" no pueden ser modificadas ni canceladas.',
+					QUESTION:
+						'¿Cuál es la política de cancelación de estas Reservas Flexibles?',
+					ANSWER:
+						'Las reservas realizadas mediante la opción "Reserva Flexible" no pueden ser modificadas ni canceladas.',
 				},
 			},
 			BULLETS_POINT: {
 				LIMITS: {
-					QUESTION: '¿Hay alguna restricción o límite en la compra o uso de la opción "Reserva Flexible"? ',
+					QUESTION:
+						'¿Hay alguna restricción o límite en la compra o uso de la opción "Reserva Flexible"? ',
 					ANSWER: [
 						'Cualquier cupón/código de descuento no será aplicable para las compras mediante la opción "Reserva Flexible".',
 						'Los créditos Headout bonificados en tu cartera Headout no pueden ser usados para reservar/comprar ninguna experiencia mediante la opción "Reserva Flexible".',

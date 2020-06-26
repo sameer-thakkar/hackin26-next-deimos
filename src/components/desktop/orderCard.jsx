@@ -20,12 +20,14 @@ class OrderCardComponent extends React.Component {
 		citiesMap: PropTypes.object,
 	};
 
-	getSvg = svgId => <EmbedSVG path={this.bookingPageSvg} symbolID={svgId} />;
+	getSvg = (svgId) => (
+		<EmbedSVG path={this.bookingPageSvg} symbolID={svgId} />
+	);
 
-	getBookingSplitUp = splitUpInfo =>
+	getBookingSplitUp = (splitUpInfo) =>
 		splitUpInfo
 			.entrySeq()
-			.map(e => `${e[1]} ${e[0]}`)
+			.map((e) => `${e[1]} ${e[0]}`)
 			.join(', ');
 
 	getSplitUpInfo = ({ groupBooking, groupSize, bookingSplitUp }) =>
@@ -33,7 +35,7 @@ class OrderCardComponent extends React.Component {
 			? `Group: ${groupSize}`
 			: this.getBookingSplitUp(bookingSplitUp);
 
-	getOrderStatusText = status => {
+	getOrderStatusText = (status) => {
 		switch (status) {
 			case ORDER_STATUS_TYPES.PENDING:
 				return (
@@ -76,13 +78,13 @@ class OrderCardComponent extends React.Component {
 		}
 	};
 
-	getOrderDetailsForZopim = action => {
+	getOrderDetailsForZopim = (action) => {
 		const { orderCard } = this.props;
 		const orderId = orderCard.get('id');
 		return `Hey I'd like to ${action} my reservation. (Id: ${orderId})`;
 	};
 
-	getCityName = cityCode => {
+	getCityName = (cityCode) => {
 		const { citiesMap } = this.props;
 		return citiesMap && citiesMap.hasIn([cityCode, 'displayName'])
 			? citiesMap.getIn([cityCode, 'displayName']).toUpperCase()
@@ -106,7 +108,13 @@ class OrderCardComponent extends React.Component {
 			onClickOpen,
 			onClickClose,
 		} = this.props;
-		const { productId, id: orderId, startDate, startTime, bookingType } = orderCard;
+		const {
+			productId,
+			id: orderId,
+			startDate,
+			startTime,
+			bookingType,
+		} = orderCard;
 		const isDiscountedFuture = bookingType === PRODUCT_TAG_TYPE.FUTURES;
 		const dateTime = DateUtils.localDateTimetoJSDate(startDate, startTime);
 		const date = DateUtils.format(dateTime, "d mmm 'yy");
@@ -178,7 +186,6 @@ class OrderCardComponent extends React.Component {
 									<span className='variant-name'>{`${orderCard.get(
 										'variantName',
 									)}`}</span>
-
 								</Conditional>
 								<div className='splitup-info'>
 									<div className='splitup'>
@@ -223,7 +230,10 @@ class OrderCardComponent extends React.Component {
 							</div>
 						</div>
 						{isOpen ? (
-							<OrderCardPopupContainer orderId={orderId}  isDiscountedFuture={isDiscountedFuture}/>
+							<OrderCardPopupContainer
+								orderId={orderId}
+								isDiscountedFuture={isDiscountedFuture}
+							/>
 						) : null}
 					</div>
 				</div>

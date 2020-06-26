@@ -38,6 +38,7 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import Alert from 'Components/desktop/alert';
 import Conditional from 'Components/core/common/conditional';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
+import FloatingRibbon from 'Components/common/productCardRibbon';
 import FuturesBookingCard from 'Components/desktop/futuresBookingCard';
 
 class ProductPageElements extends ProductPageBase {
@@ -178,6 +179,9 @@ class ProductPageElements extends ProductPageBase {
 			hasFreeCancellation,
 			discountedFuturesListingPrice,
 		} = product;
+		const isDigitalExperienceProduct = ProductUtils.isDigitalExperienceProduct(
+			product,
+		);
 		const { longitude, latitude } = startLocation;
 		const { reviewsCount, averageRating } = reviewsDetails;
 		const { code } = city;
@@ -194,9 +198,13 @@ class ProductPageElements extends ProductPageBase {
 				<div className='product-page-wrapper product-page-content-wrapper no-header-margin'>
 					<div className='product-wrapper-top'>
 						<div className='product-wrapper'>
-							<FreeCancellationRibbon
-								hasFreeCancellation={hasFreeCancellation}
-							/>
+							{isDigitalExperienceProduct ? (
+								<FloatingRibbon string={strings.ONLINE} />
+							) : (
+								<FreeCancellationRibbon
+									hasFreeCancellation={hasFreeCancellation}
+								/>
+							)}
 							{this.getColumnWidthCarousel()}
 							<ProductOverview
 								params={query}
@@ -305,7 +313,9 @@ class ProductPageElements extends ProductPageBase {
 									/>
 								</ReadMoreBox>
 							) : null}
-							{this.address ? (
+							<Conditional
+								if={this.address && !isDigitalExperienceProduct}
+							>
 								<ReadMoreBox height={3000}>
 									<div className='map-section-wrapper'>
 										<div className='sub-header'>
@@ -322,7 +332,7 @@ class ProductPageElements extends ProductPageBase {
 										>
 											{this.address}
 										</p>
-										{latitude ? (
+										<Conditional if={latitude}>
 											<div
 												className='view-in-maps-wrapper'
 												onClick={() => {
@@ -343,8 +353,8 @@ class ProductPageElements extends ProductPageBase {
 													{strings.PP_LABEL_VIEW_GMAP}
 												</Lspan>
 											</div>
-										) : null}
-										{latitude ? (
+										</Conditional>
+										<Conditional if={latitude}>
 											<div className='map-section'>
 												<LazyGMap
 													lat={latitude}
@@ -360,10 +370,11 @@ class ProductPageElements extends ProductPageBase {
 													}}
 												/>
 											</div>
-										) : null}
+										</Conditional>
 									</div>
 								</ReadMoreBox>
-							) : null}
+							</Conditional>
+
 							{additionalInfo ? (
 								<ReadMoreBox height={200}>
 									<HtmlSection

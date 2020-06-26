@@ -6,14 +6,21 @@ export const pricingActions = {
 	FORMAT_PRICING: 'FORMAT_PRICING',
 };
 
-export const requestPricing = productId => ({
+export const requestPricing = (productId) => ({
 	productId,
 	type: pricingActions.REQUEST_PRICING,
 });
 
-export const receivePricing = (productId, pricingJson) => ({
+export const receivePricing = (
 	productId,
-	pricingJson,
+	pricingJSON,
+	isDigitalExperience,
+	inventoryTimeZone,
+) => ({
+	productId,
+	pricingJSON,
+	isDigitalExperience,
+	inventoryTimeZone,
 	type: pricingActions.RECEIVE_PRICING,
 });
 

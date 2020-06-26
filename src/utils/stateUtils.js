@@ -1,5 +1,9 @@
 import { List, Set } from 'immutable';
-import { BANNER_NON_CITY_KEY, CARD_BIN_LENGTH } from 'Constants/constants';
+import {
+	BANNER_NON_CITY_KEY,
+	CARD_BIN_LENGTH,
+	DIGITAL_EXPERIENCE_CITY_CODE,
+} from 'Constants/constants';
 import { ProfileType } from 'Models/user';
 
 /**
@@ -497,6 +501,18 @@ class StateUtils {
 
 	static getCreditsPurchaseRedirectionStatus(state) {
 		return state.getIn(['creditsDiscountedSlabs', 'redirecting']);
+	}
+
+	static isDigitalExperienceCity(state) {
+		return (
+			StateUtils.getCurrentCityCode(state) ===
+			DIGITAL_EXPERIENCE_CITY_CODE
+		);
+	}
+
+	static getCurrentCityTimeZone(state) {
+		const currentCity = state.getIn(['city', 'currentCityCode']);
+		return state.getIn(['city', 'citiesMap', currentCity, 'timeZone']);
 	}
 
 	static getDiscountedFutureModalStatus(state) {

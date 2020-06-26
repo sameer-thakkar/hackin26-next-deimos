@@ -14,6 +14,9 @@ import WishlistHeart from '../desktop/wishlistHeart';
 import { strings } from 'Constants/strings';
 import LSpan from '../core/common/localizedTags/localizedSpan';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
+import FloatingRibbon from './productCardRibbon';
+import DateUtils from 'Utils/dateUtils';
+import Conditional from 'Components/core/common/conditional';
 
 class ProductCardComponentElements extends React.Component {
 	constructor(props) {
@@ -21,7 +24,7 @@ class ProductCardComponentElements extends React.Component {
 		this.svg = require('Static/svg/feed-page.svg');
 	}
 
-	handleClick = e => {
+	handleClick = (e) => {
 		e.stopPropagation();
 		e.preventDefault();
 		const { productCard, paramLang } = this.props;
@@ -48,6 +51,7 @@ class ProductCardComponentElements extends React.Component {
 			reviewCount,
 			primaryCategory,
 			cancellationPolicy,
+			minDuration,
 		} = productCard;
 		const hasFreeCancellation = cancellationPolicy
 			? cancellationPolicy.get('cancellable')
@@ -65,6 +69,10 @@ class ProductCardComponentElements extends React.Component {
 			productCard,
 			paramLang,
 		});
+		const isDigitalExperienceProductCard = ProductUtils.isDigitalExperienceProductCard(
+			productCard,
+		);
+		const duration = DateUtils.formatDurationToHoursMinutes(minDuration);
 		return (
 			<div
 				className={`product-card-v2-wrapper ${className || ''} ${
@@ -79,8 +87,19 @@ class ProductCardComponentElements extends React.Component {
 				<meta itemProp='name' content={name} />
 				<meta itemProp='image' content={`https:${imageUrl}`} />
 				<div className='product-card'>
+					<Conditional
+						if={isDigitalExperienceProductCard && duration}
+					>
+						<FloatingRibbon
+							string={duration}
+							iconSymbolID={'timer-clock'}
+						/>
+					</Conditional>
 					<FreeCancellationRibbon
-						hasFreeCancellation={hasFreeCancellation}
+						hasFreeCancellation={
+							hasFreeCancellation &&
+							!isDigitalExperienceProductCard
+						}
 					/>
 					<div className='product-image-wrapper'>
 						<LazyImage

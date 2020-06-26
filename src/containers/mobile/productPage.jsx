@@ -38,6 +38,7 @@ import ProductSvg from 'Static/svg/product.svg';
 import Alert from 'Components/mobile/alert';
 import Conditional from 'Components/core/common/conditional';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
+import FloatingRibbon from 'Components/common/productCardRibbon';
 import FuturesBookingCard from 'Components/mobile/futuresBookingCard';
 import Modal from 'Components/core/common/modal';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
@@ -327,6 +328,9 @@ class ProductPageElements extends ProductPageBase {
 			listingPrice,
 		} = product;
 		const { longitude, latitude } = startLocation;
+		const isDigitalExperienceProduct = ProductUtils.isDigitalExperienceProduct(
+			product,
+		);
 		const address = ProductUtils.getAddressAsString(product);
 		const topUserReviews = ReviewUtils.getReviewsWithImageUrls(
 			id,
@@ -349,9 +353,13 @@ class ProductPageElements extends ProductPageBase {
 				<HelmetUtilities {...helmetFunctions} />
 				{imageUploads.size > 0 ? (
 					<div className='banner-container'>
-						<FreeCancellationRibbon
-							hasFreeCancellation={hasFreeCancellation}
-						/>
+						{isDigitalExperienceProduct ? (
+							<FloatingRibbon string={strings.ONLINE} />
+						) : (
+							<FreeCancellationRibbon
+								hasFreeCancellation={hasFreeCancellation}
+							/>
+						)}
 						<BannerCarousel
 							banners={this.getBanners()}
 							className='main-page-banner'
@@ -579,7 +587,9 @@ class ProductPageElements extends ProductPageBase {
 								/>
 							</ReadMoreBox>
 						) : null}
-						{address ? (
+						<Conditional
+							if={address && !isDigitalExperienceProduct}
+						>
 							<div className='details-content-wrapper map-section-wrapper'>
 								<div className='sub-header'>
 									<LSpan>{strings.PP_HEADING_WHERE}</LSpan>
@@ -633,7 +643,7 @@ class ProductPageElements extends ProductPageBase {
 									</div>
 								) : null}
 							</div>
-						) : null}
+						</Conditional>
 						{additionalInfo ? (
 							<ReadMoreBox height={150}>
 								<HtmlSection

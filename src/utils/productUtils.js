@@ -6,6 +6,8 @@ import {
 	PRODUCT_TAG_TYPE,
 	PROFILE_TYPE,
 	TOUR_TYPE,
+	DIGITAL_EXPERIENCE_CITY_CODE,
+	VARIABLE_DESCRIPTORS,
 } from 'Constants/constants';
 import Gen from './gen';
 import DateUtils from './dateUtils';
@@ -367,12 +369,15 @@ class ProductUtils {
 			const { selectedTourId } = booking;
 			if (!selectedTourId) return discountedFutureExpiryDate;
 			return DateUtils.format(
-				DateUtils.localDateToJsDate(variants
-					.filter(
-						variant =>
-							Number(variant.get('id')) === Number(selectedTourId),
-					)
-					.getIn([0, 'discountedFutureExpiry'])),
+				DateUtils.localDateToJsDate(
+					variants
+						.filter(
+							(variant) =>
+								Number(variant.get('id')) ===
+								Number(selectedTourId),
+						)
+						.getIn([0, 'discountedFutureExpiry']),
+				),
 				'mmmm d, yyyy',
 			);
 		}
@@ -867,6 +872,12 @@ class ProductUtils {
 
 	static getCityDisplayName = (product) =>
 		product.getIn(['city', 'displayName']);
+
+	static isDigitalExperienceProduct = (product) =>
+		product.getIn(['city', 'code']) === DIGITAL_EXPERIENCE_CITY_CODE;
+
+	static isDigitalExperienceProductCard = (productCard) =>
+		productCard.getIn(['cityCode']) === DIGITAL_EXPERIENCE_CITY_CODE;
 }
 
 export default ProductUtils;
@@ -889,6 +900,18 @@ export const getCashbackString = (product) => {
 		}
 	}
 	return null;
+};
+
+const getDescriptorObject = (descriptor) => {
+	if (descriptor.includes(VARIABLE_DESCRIPTORS.GROUP_SIZE)) {
+		const count = /\d+/.exec(descriptor);
+		const { label, icon } = DESCRIPTOR_MAP[VARIABLE_DESCRIPTORS.GROUP_SIZE];
+		return {
+			label: strings.formatString(label, count),
+			icon,
+		};
+	}
+	return DESCRIPTOR_MAP[descriptor];
 };
 
 export const getDescriptorList = (product, cookies) => {
@@ -915,7 +938,7 @@ export const getDescriptorList = (product, cookies) => {
 		? { icon: 'wallet', label: cashbackText }
 		: null;
 	const descriptorList = descriptors
-		.map((descriptor) => DESCRIPTOR_MAP[descriptor.get('code')])
+		.map((descriptor) => getDescriptorObject(descriptor.get('code')))
 		.toJS()
 		.concat([flexiDateDescriptor, cashbackDescriptor]);
 	if (descriptorList.filter((x) => x).length > 0) {

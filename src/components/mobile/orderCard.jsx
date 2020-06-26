@@ -27,12 +27,14 @@ class OrderCardComponent extends React.Component {
 		this.props.onClickOpen(this.props.orderCard.get('id'));
 	};
 
-	onClickClose = e => {
+	onClickClose = (e) => {
 		e.stopPropagation();
 		this.props.onClickClose(this.props.orderCard.get('id'));
 	};
 
-	getSvg = svgId => <EmbedSVG path={this.bookingPageSvg} symbolID={svgId} />;
+	getSvg = (svgId) => (
+		<EmbedSVG path={this.bookingPageSvg} symbolID={svgId} />
+	);
 
 	getCloseArrow = () => (
 		<div className='close-card' onClick={this.onClickClose}>
@@ -44,12 +46,12 @@ class OrderCardComponent extends React.Component {
 		<div className='open-card'>{this.getSvg('right-arrow')}</div>
 	);
 
-	getBookingSplitUp = splitUpInfo =>
+	getBookingSplitUp = (splitUpInfo) =>
 		Object.keys(splitUpInfo)
-			.map(key => `${splitUpInfo[key]} ${key}`)
+			.map((key) => `${splitUpInfo[key]} ${key}`)
 			.join(', ');
 
-	getSplitUpInfo = orderCard => {
+	getSplitUpInfo = (orderCard) => {
 		const isGroupBooking = orderCard.get('groupBooking');
 		if (isGroupBooking) {
 			return `Group: ${orderCard.get('groupSize')}`;
@@ -57,7 +59,7 @@ class OrderCardComponent extends React.Component {
 		return this.getBookingSplitUp(orderCard.get('bookingSplitUp').toJS());
 	};
 
-	getOrderStatusText = status => {
+	getOrderStatusText = (status) => {
 		switch (status) {
 			case ORDER_STATUS_TYPES.PENDING:
 				return (
@@ -108,9 +110,7 @@ class OrderCardComponent extends React.Component {
 			orderCard.get('startDate'),
 			orderCard.get('startTime'),
 		);
-		const {
-			bookingType,
-		} = orderCard;
+		const { bookingType } = orderCard;
 		const isDiscountedFuture = bookingType === PRODUCT_TAG_TYPE.FUTURES;
 		const date = DateUtils.format(dateTime, "d mmm 'yy");
 		const time = DateUtils.format(dateTime, 'h:MM tt');

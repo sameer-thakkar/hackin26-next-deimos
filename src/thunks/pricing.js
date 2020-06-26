@@ -23,6 +23,8 @@ export const fetchPricing = ({
 	const currentCurrencyCode = StateUtils.getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currentCurrencyCode);
 	const langParam = getApiLanguageParameter(lang);
+	const isDigitalExperience = StateUtils.isDigitalExperienceCity(getState());
+	const inventoryTimeZone = StateUtils.getCurrentCityTimeZone(getState());
 	const daysParam =
 		EnvUtils.isServer() && inventoryDateLimit ? '&for-days=7' : '';
 	const discountedFuturesParams = '&include-discounted-futures=true';
@@ -31,19 +33,26 @@ export const fetchPricing = ({
 	})}/api/v5/tour-group/inventory/get/${productId}?use-seatmap-prices=${useSeatmapPrices}${langParam}${daysParam}${currencyParam}${discountedFuturesParams}`;
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 	return fetch(url, options)
-		.then(response => response.json())
-		.then(pricingJson => {
-			dispatch(receivePricing(productId, pricingJson));
-			if (pricingJson.seatingChartUpload) {
+		.then((response) => response.json())
+		.then((pricingJSON) => {
+			dispatch(
+				receivePricing(
+					productId,
+					pricingJSON,
+					isDigitalExperience,
+					inventoryTimeZone,
+				),
+			);
+			if (pricingJSON.seatingChartUpload) {
 				dispatch(
 					fetchSeatingSVG({
 						id: productId,
-						svgUrl: pricingJson.seatingChartUpload.url,
+						svgUrl: pricingJSON.seatingChartUpload.url,
 					}),
 				);
 			}
 		})
-		.catch(err => {
+		.catch((err) => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			notify.showNetworkError(err);

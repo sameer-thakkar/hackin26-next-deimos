@@ -21,6 +21,12 @@ export const PT = {
 		title: 'Escolhas da Headout',
 		description: 'Atividades escolhidas a dedo só para você',
 	},
+	CTP_STAY_AT_HOME_GIFT: {
+		title: 'The Perfect Stay-At-Home Gift',
+		description:
+			'Looking for a perfect gift for your loved ones that is equal part awesome, easy to buy and safe? You are welcome.',
+		CTA: "Let's Go",
+	},
 	/* ************* Tourlist Page *************** */
 	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
 	CP_SORT_POPULARITY: 'Mais Populares',
@@ -73,6 +79,8 @@ export const PT = {
 	BBC_LOGIN_INFO:
 		'Você deve estar logado para receber {0} em créditos na sua conta Headout.' +
 		'Este crédito pode ser utilizado nas próximas compras com a Headout.',
+	ONLINE: 'Online',
+
 	//productCard.jsx
 	PRODUCT_CARD: {
 		PREVIEW_COUNT: '{0} Avaliações',
@@ -1189,7 +1197,7 @@ export const PT = {
 			GO_ANYTIME: {
 				HEADING: 'Escolha quando ir',
 				SUB_TEXT:
-					"Sabemos que é difícil planejar no momento, por isso você pode usar os vouchers em qualquer momento até {0}",
+					'Sabemos que é difícil planejar no momento, por isso você pode usar os vouchers em qualquer momento até {0}',
 			},
 			SAVE_MONEY: {
 				HEADING: 'Economize dinheiro, afinal você merece',
@@ -1199,7 +1207,7 @@ export const PT = {
 			BUCKET_LIST: {
 				HEADING: 'Risque da sua lista de desejos',
 				SUB_TEXT:
-					"Estamos sempre planejando viajar pelo mundo e os próximos anos serão a melhor época para fazer acontecer - vamos lá!",
+					'Estamos sempre planejando viajar pelo mundo e os próximos anos serão a melhor época para fazer acontecer - vamos lá!',
 			},
 		},
 		BANNER: {
@@ -1211,9 +1219,9 @@ export const PT = {
 			HEADING: 'Como funciona?',
 			INFORMATION: {
 				PICK: {
-					HEADING: "Escolha a experiência que sempre quis viver",
+					HEADING: 'Escolha a experiência que sempre quis viver',
 					SUB_TEXT:
-						"Estamos sempre planejando viajar pelo mundo e os próximos anos serão a melhor época para fazer acontecer - vamos lá!",
+						'Estamos sempre planejando viajar pelo mundo e os próximos anos serão a melhor época para fazer acontecer - vamos lá!',
 				},
 				VOUCHER: {
 					HEADING: 'Compre seu voucher',
@@ -1228,7 +1236,8 @@ export const PT = {
 			},
 		},
 		IMAGES_SECTION: {
-			HEADING: "O mundo está esperando - vamos explorá-lo de novo em breve",
+			HEADING:
+				'O mundo está esperando - vamos explorá-lo de novo em breve',
 		},
 		HAVE_QUESTION: 'Tem alguma pergunta?',
 		CHAT_US: 'Entre no chat',
@@ -1240,7 +1249,8 @@ export const PT = {
 						'Headout agora permite a você o conforto de reservar suas experiências favoritas, atrações, ingressos de entretenimento sem se comprometer com a data e hora. Você pode adquirir os produtos elegíveis no site Headout.com e optar por fazer a visita ou realizar a experiência em qualquer data futura até 31 de dezembro de 2021, conforme sua conveniência. Todos os produtos sob esta opção estão com descontos especiais. Quando estiver pronto para viajar e experimentar os produtos adquiridos, você pode usar a reserva escolhendo uma data e horário específicos para a mesma através do site Headout.com.',
 				},
 				DATE_TIME: {
-					QUESTION: 'Como posso adquirir ou usar a opção "Reservar pra depois" no site Headout.com? Quais produtos estão elegíveis para essa opção? ',
+					QUESTION:
+						'Como posso adquirir ou usar a opção "Reservar pra depois" no site Headout.com? Quais produtos estão elegíveis para essa opção? ',
 					ANSWER:
 						'Para produtos elegíveis no Headout.com, você pode escolher a opção de "Reservar para depois". Não é necessário selecionar a data e hora da visita imediatamente, você pode escolher qualquer hora e data de acordo com sua conveniência em uma data futura.',
 				},
@@ -1250,18 +1260,21 @@ export const PT = {
 						'Você pode usar a reserva escolhendo a data e hora da sua visita a qualquer momento após 30 dias da data de compra, considerando também a data de reabertura do local.',
 				},
 				CANCEL: {
-					QUESTION: 'Qual é a política de cancelamento para essas reservas?',
-					ANSWER: 'Não é possível alterar ou cancelar as reservas feitas com essa opção.',
-				}
+					QUESTION:
+						'Qual é a política de cancelamento para essas reservas?',
+					ANSWER:
+						'Não é possível alterar ou cancelar as reservas feitas com essa opção.',
+				},
 			},
 			BULLETS_POINT: {
 				LIMITS: {
-					QUESTION: 'Há restrições ou limitações na compra e uso dessas reservas? ',
+					QUESTION:
+						'Há restrições ou limitações na compra e uso dessas reservas? ',
 					ANSWER: [
 						'Descontos e cupons não podem ser utilizados para reservas com essa opção.',
 						'Cashback ou créditos Headout em sua carteira Headout não podem ser usados para reservar/adquirir qualquer experiência com essa opção. ',
-						'Ao usar sua reserva, escolhendo a data e hora, você não poderá alterá-la ou cancelá-la. As reservas também não poderão ser reembolsadas.'
-					]
+						'Ao usar sua reserva, escolhendo a data e hora, você não poderá alterá-la ou cancelá-la. As reservas também não poderão ser reembolsadas.',
+					],
 				},
 				EXERCISE: {
 					QUESTION: 'como usar essas reservas?',
@@ -1269,10 +1282,10 @@ export const PT = {
 						'Você receberá um recibo e um comprovante de sua reserva futura para o produto selecionado após a conclusão do pagamento.',
 						'Quando o local ou o produto selecionado abrir para visitas, você receberá um link da reserva por e-mail. Usando este link, você poderá selecionar a data e hora de sua preferência para a reserva, ou seja, utilizá-la. ',
 						'Uma vez selecionada a data e hora preferidas, você receberá por e-mail um comprovante de confirmação e um ingresso da experiência. ',
-						'Visite o local na data e horário selecionados e aproveite a experiência que você escolheu.'
-					]
-				}
-			}
+						'Visite o local na data e horário selecionados e aproveite a experiência que você escolheu.',
+					],
+				},
+			},
 		},
 		REGULAR_BOOKING: {
 			HEADING: 'Comece a explorar agora',

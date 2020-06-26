@@ -53,6 +53,7 @@ class CitiesPageElements extends React.PureComponent {
 		onCityChange: PropTypes.func.isRequired,
 		cookies: PropTypes.object,
 		host: PropTypes.string.isRequired,
+		isDigitalExperienceCity: PropTypes.bool.isRequired,
 	};
 
 	componentDidMount() {
@@ -139,6 +140,7 @@ class CitiesPageElements extends React.PureComponent {
 			banners,
 			trendingProductIds,
 			helmetFunctions,
+			isDigitalExperienceCity,
 		} = this.props;
 		if (!citiesMap) return null;
 		return (
@@ -183,7 +185,9 @@ class CitiesPageElements extends React.PureComponent {
 					>
 						<LH1>
 							{strings.formatString(
-								strings.CTP_CFP_TOP_EXP_IN_CITY.title,
+								isDigitalExperienceCity
+									? strings.CTP_CFP_BESTSELLERS.title
+									: strings.CTP_CFP_TOP_EXP_IN_CITY.title,
 								cityDisplayName,
 							)}
 						</LH1>
@@ -323,6 +327,7 @@ const mapStateToProps = (state, ownProps) => {
 		bestSellerProductIds,
 		banners: getBanners(state, `platform=${BANNERS_PLATFORM.MOBILE}`),
 		host: StateUtils.getHost(state),
+		isDigitalExperienceCity: StateUtils.isDigitalExperienceCity(state),
 	};
 };
 

@@ -21,6 +21,12 @@ export const JA = {
 		title: 'Headoutおすすめ',
 		description: 'オススメ体験',
 	},
+	CTP_STAY_AT_HOME_GIFT: {
+		title: 'The Perfect Stay-At-Home Gift',
+		description:
+			'Looking for a perfect gift for your loved ones that is equal part awesome, easy to buy and safe? You are welcome.',
+		CTA: "Let's Go",
+	},
 	/* ************* Tourlist Page *************** */
 
 	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
@@ -77,6 +83,7 @@ export const JA = {
 	BBC_LOGIN_INFO:
 		'{0}キャッシュバックを獲得するため、Headoutログインする必要があります。' +
 		' このポイントは、Headoutで今後の予約に使用できます',
+	ONLINE: 'Online',
 
 	//productCard.jsx
 	PC_PREVIEW_COUNT: '{0}採点',

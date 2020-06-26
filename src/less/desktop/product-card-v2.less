@@ -155,17 +155,36 @@
 			}
 		}
 
-		.ribbon-label-cancellation {
+		.ribbon-label-cancellation,
+		.ribbon-label-generic {
 			padding: 0.8em;
 			background: @white;
+			font-family: @font-family-bold;
 			position: absolute;
-			z-index: 99;
+			z-index: 1;
 			top: 0.8em;
 			left: 0.8em;
 			color: @gray-44;
 			font-weight: 500;
-			line-height: 1em;
-			font-size: 1em;
+			line-height: 1;
+			border-radius: 2px;
+			box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.08);
+			font-size: 1.2em;
+		}
+
+		.ribbon-label-generic {
+			display: grid;
+			grid-template-columns: auto auto;
+			grid-column-gap: 5px;
+			align-items: center;
+			border-radius: 2px;
+			padding: 8px;
+			font-size: 1.35555em;
+			.generic-ribbon-icon {
+				height: 1em;
+				width: 1em;
+				margin-bottom: 1px;
+			}
 		}
 
 		.product-image-wrapper {

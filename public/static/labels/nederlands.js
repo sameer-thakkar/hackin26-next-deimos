@@ -22,6 +22,12 @@ export const NL = {
 		title: 'Headout Suggesties',
 		description: 'Speciaal voor jou uitgekozen activiteiten',
 	},
+	CTP_STAY_AT_HOME_GIFT: {
+		title: 'The Perfect Stay-At-Home Gift',
+		description:
+			'Looking for a perfect gift for your loved ones that is equal part awesome, easy to buy and safe? You are welcome.',
+		CTA: "Let's Go",
+	},
 	/* ************* Tourlist Page *************** */
 
 	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
@@ -79,6 +85,7 @@ export const NL = {
 	BBC_LOGIN_INFO:
 		'Je moet ingelogd zijn om {0} cashback op je Headout account als tegoed te ontvangen.' +
 		'Dit tegoed kan gebruikt worden voor elke toekomstige boeking bij Headout.',
+	ONLINE: 'Online',
 
 	//productCard.jsx
 	PRODUCT_CARD: {

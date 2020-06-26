@@ -1,5 +1,5 @@
 import dateFormat from 'dateformat';
-import moment from 'moment';
+import moment from 'moment-timezone';
 
 class DateUtils {
 	/**
@@ -87,7 +87,7 @@ class DateUtils {
 	}
 
 	static localDateToJsDate(dateString) {
-		if(!dateString) return '';
+		if (!dateString) return '';
 		return moment(dateString, 'YYYY-MM-DD').toDate();
 	}
 
@@ -103,10 +103,7 @@ class DateUtils {
 	}
 
 	static formatUsingMoment(date, formatString) {
-		return moment(date)
-			.format(formatString)
-			.toString()
-			.replace('.', '');
+		return moment(date).format(formatString).toString().replace('.', '');
 	}
 
 	static isUpcoming(date, time) {
@@ -116,9 +113,7 @@ class DateUtils {
 	}
 
 	static addDay(date, nDaysToAdd) {
-		return moment(date)
-			.add(nDaysToAdd, 'days')
-			.toDate();
+		return moment(date).add(nDaysToAdd, 'days').toDate();
 	}
 
 	static nextDateFormatted = (dateString, format = 'YYYY-MM-DD') => {
@@ -131,9 +126,10 @@ class DateUtils {
 		return moment(a.key, 'H:m:s').unix() - moment(b.key, 'H:m:s').unix();
 	}
 
-	static formatInMonthTitleFormat = date => moment(date).format('MMMM YYYY');
+	static formatInMonthTitleFormat = (date) =>
+		moment(date).format('MMMM YYYY');
 
-	static formatToInventoryTime = time =>
+	static formatToInventoryTime = (time) =>
 		moment(time, 'HH:mm').format('HH:mm:ss');
 
 	static getLastAndFirstDayOfMonthAndYear = (year, month, isLastDayDate) =>
@@ -149,7 +145,25 @@ class DateUtils {
 		return Date.parse(`${date} ${a}`) > Date.parse(`${date} ${b}`);
 	}
 
-	static getDurationInHours = duration => Math.round(duration / 60);
+	static getDurationInHours = (duration) => Math.round(duration / 60);
+
+	static toLocalDateTime = (dateStr, timeStr, originalTimezone) => {
+		const dateObj = moment
+			.tz(`${dateStr} ${timeStr}`, originalTimezone)
+			.local();
+		return {
+			date: dateObj.format('YYYY-MM-DD'),
+			time: dateObj.format('HH:mm:ss'),
+		};
+	};
+
+	static getLocalTimezoneSuffix() {
+		const timezoneSuffix = moment.tz(moment.tz.guess()).zoneAbbr();
+		const finalSuffix = isNaN(parseInt(timezoneSuffix, 0))
+			? timezoneSuffix
+			: `UTC${moment().format('Z')}`;
+		return ` (${finalSuffix})`;
+	}
 }
 
 export default DateUtils;

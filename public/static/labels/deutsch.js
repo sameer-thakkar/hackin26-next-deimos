@@ -21,6 +21,12 @@ export const DE = {
 		title: 'Headout Tipps',
 		description: 'Für Sie empfohlene Aktivitäten',
 	},
+	CTP_STAY_AT_HOME_GIFT: {
+		title: 'The Perfect Stay-At-Home Gift',
+		description:
+			'Looking for a perfect gift for your loved ones that is equal part awesome, easy to buy and safe? You are welcome.',
+		CTA: "Let's Go",
+	},
 	/* ************* Tourlist Page *************** */
 
 	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
@@ -76,6 +82,7 @@ export const DE = {
 		'Ihr Cashback wird automatisch auf Ihrem Headout-Konto gutgeschrieben und kann für jede zukünftige Buchung über Headout verwendet werden.',
 	BBC_LOGIN_INFO:
 		'Sie müssen angemeldet sein, um {0} Cashback auf Ihrem Headout-Konto als Guthaben zu erhalten. Dieser Guthaben kann für jede zukünftige Buchung über Headout verwendet werden.',
+	ONLINE: 'Online',
 
 	//productCard.jsx
 	//Newly Arrived
@@ -1304,7 +1311,8 @@ export const DE = {
 						'Alle Erlebnisse unter der Option „Für später reservieren“ sind in Form eines flexiblen Gutscheins zum ermäßigten Preis erhältlich. Die Gutscheine können jederzeit bis zum {0} eingelöst werden.',
 				},
 				REDEEM: {
-					HEADING: 'Lösen Sie Ihren Gutschein zu einem beliebigen Zeitpunkt ein',
+					HEADING:
+						'Lösen Sie Ihren Gutschein zu einem beliebigen Zeitpunkt ein',
 					SUB_TEXT:
 						'Sie können das Datum Ihres Erlebnisses frei wählen und Ihr gewünschtes Zeitfenster auf Headout reservieren, sobald Ihre Reisepläne feststehen.',
 				},
@@ -1318,28 +1326,34 @@ export const DE = {
 		FAQ_QUESTIONS: {
 			PARAGRAPH: {
 				WORKING: {
-					QUESTION: 'Wie funktioniert die Option „Für später reservieren“?',
+					QUESTION:
+						'Wie funktioniert die Option „Für später reservieren“?',
 					ANSWER:
 						'Mit Headout können Sie jetzt bequem Tickets für Erlebnisse, Attraktionen und Events buchen, ohne sich auf ein Datum und eine Uhrzeit festlegen zu müssen. Sie können die entsprechenden Produkte jetzt auf Headout.com kaufen und das Erlebnis zu einem beliebigen Zeitpunkt bis zum 31. Dezember 2021 buchen. Alle Produkte dieser Option werden zu einem Sonderrabatt angeboten. Sobald Sie reisebereit sind und die gebuchten Produkte einlösen möchten, können Sie die Buchung „ausführen“, indem Sie die gewünschte Erlebniszeit auf Headout.com auswählen.',
 				},
 				DATE_TIME: {
-					QUESTION: 'Wie kann ich die Option „Für später reservieren“ auf Headout.com kaufen bzw. nutzen? Welche Produkte stehen zur Auswahl? ',
+					QUESTION:
+						'Wie kann ich die Option „Für später reservieren“ auf Headout.com kaufen bzw. nutzen? Welche Produkte stehen zur Auswahl? ',
 					ANSWER:
 						'Welche Produkte auf Headout.com zur Auswahl stehen, können Sie auf der Website unter der Option „Für später reservieren“ einsehen. Sie müssen das Datum und die Uhrzeit Ihres Besuchs nicht sofort festlegen, sondern können sich später für eine Erlebniszeit entscheiden. ',
 				},
 				USAGE: {
-					QUESTION: 'Wann kann ich Buchungen der Option „Für später reservieren“ ausführen bzw. nutzen?',
+					QUESTION:
+						'Wann kann ich Buchungen der Option „Für später reservieren“ ausführen bzw. nutzen?',
 					ANSWER:
 						'Wählen Sie nach dem Öffnungsdatum des Veranstaltungsortes bzw. 30 Tage nach dem Kaufdatum (je nachdem, welches Ereignis später eintritt) das gewünschte Datum und die Uhrzeit Ihres Besuchs aus, um die Buchung auszuführen.',
 				},
 				CANCEL: {
-					QUESTION: 'Welche Stornierungsbedingungen gelten für diese Buchungen?',
-					ANSWER: 'Buchungen, die unter der Option „Für später reservieren“ vorgenommen werden, können weder geändert noch storniert werden.',
+					QUESTION:
+						'Welche Stornierungsbedingungen gelten für diese Buchungen?',
+					ANSWER:
+						'Buchungen, die unter der Option „Für später reservieren“ vorgenommen werden, können weder geändert noch storniert werden.',
 				},
 			},
 			BULLETS_POINT: {
 				LIMITS: {
-					QUESTION: 'Gibt es irgendwelche Beschränkungen oder Begrenzungen für den Kauf oder die Nutzung der Option „Für später reservieren“? ',
+					QUESTION:
+						'Gibt es irgendwelche Beschränkungen oder Begrenzungen für den Kauf oder die Nutzung der Option „Für später reservieren“? ',
 					ANSWER: [
 						'Rabattgutscheine/-codes können nicht für die Option „Für später reservieren“ verwendet werden.',
 						'Cashback oder Headout Credits aus Ihrem Headout Guthaben können nicht für die Buchung/Nutzung eines Erlebnisses der Option „Für später reservieren“ verwendet werden. ',
@@ -1347,7 +1361,8 @@ export const DE = {
 					],
 				},
 				EXERCISE: {
-					QUESTION: 'Wie führe ich Buchungen der Option „Für später reservieren“ aus?',
+					QUESTION:
+						'Wie führe ich Buchungen der Option „Für später reservieren“ aus?',
 					ANSWER: [
 						'Nachdem der Zahlungsvorgang erfolgreich abgeschlossen wurde, erhalten Sie einen Buchungsbeleg und einen Gutschein für das ausgewählte Produkt.',
 						'Sobald der Veranstaltungsort oder das ausgewählte Produkt für Besucher geöffnet wird, erhalten Sie per E-Mail einen Buchungslink. Mit diesem Link können Sie Ihr gewünschtes Datum und Ihre gewünschte Uhrzeit für das Erlebnis auswählen, um die Buchung auszuführen. ',
@@ -1373,10 +1388,12 @@ export const DE = {
 						'Sie erhalten innerhalb von 30 Tagen bzw., wenn der Veranstaltungsort geöffnet wird, eine E-Mail, um die gewünschte Erlebniszeit auszuwählen.',
 				},
 				TIMING: {
-					HEADING: 'Wählen Sie das gewünschte Datum und die gewünschte Uhrzeit aus.',
+					HEADING:
+						'Wählen Sie das gewünschte Datum und die gewünschte Uhrzeit aus.',
 				},
 				VISIT: {
-					HEADING: 'Gehen Sie zum Veranstaltungsort für Ihr Erlebnis.',
+					HEADING:
+						'Gehen Sie zum Veranstaltungsort für Ihr Erlebnis.',
 				},
 			},
 		},

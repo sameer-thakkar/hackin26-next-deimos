@@ -21,6 +21,12 @@ export const EN = {
 		title: 'Headout Picks',
 		description: 'Handpicked curated activities just for you',
 	},
+	CTP_STAY_AT_HOME_GIFT: {
+		title: 'The Perfect Stay-At-Home Gift',
+		description:
+			'Looking for a perfect gift for your loved ones that is equal part awesome, easy to buy and safe? You are welcome.',
+		CTA: "Let's Go",
+	},
 
 	/* ************* Tourlist Page *************** */
 	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
@@ -77,6 +83,7 @@ export const EN = {
 	BBC_LOGIN_INFO:
 		'You must be logged in to receive {0} cashback into your Headout account as credit.' +
 		' This credit can be used towards any future booking with Headout.',
+	ONLINE: 'Online',
 
 	//productCard.jsx
 	//Newly Arrived
@@ -111,6 +118,11 @@ export const EN = {
 	PPD_FLEXI_HOURS: 'Flexible Hours',
 	PPD_FREE_CANCEL: 'Free Cancellation',
 	PPD_CASHBACK: 'Upto {0} Cashback',
+	PPD_SUITABLE_FOR_FAMILY: 'Suitable for Family',
+	PPD_SUITABLE_FOR_KIDS: 'Suitable for Kids',
+	PPD_SUITABLE_FOR_COUPLE: 'Suitable for Couples',
+	PPD_SUITABLE_FOR_ANYONE: 'Suitable for Anyone',
+	PPD_GROUP_SIZE: 'Group Size {0}',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Highlights',
@@ -1311,15 +1323,15 @@ export const EN = {
 		FAQ_QUESTIONS: {
 			PARAGRAPH: {
 				WORKING: {
-					QUESTION:
-						'What is Reserve for later option?',
+					QUESTION: 'What is Reserve for later option?',
 					ANSWER:
-						'Headout now allows you the comfort of booking your favourite experiences, attractions, entertainment tickets without committing to the date and time. You can now buy the eligible products on Headout.com and choose to visit or consume the experience at any future date till 31st December 2021 as per your convenience. All products under this option are at special discounts. Once you are ready to travel and experience the products purchased - you can "Exercise" the booking by choosing a specific date & time slot for the same via Headout.com.'	},
+						'Headout now allows you the comfort of booking your favourite experiences, attractions, entertainment tickets without committing to the date and time. You can now buy the eligible products on Headout.com and choose to visit or consume the experience at any future date till 31st December 2021 as per your convenience. All products under this option are at special discounts. Once you are ready to travel and experience the products purchased - you can "Exercise" the booking by choosing a specific date & time slot for the same via Headout.com.',
+				},
 				DATE_TIME: {
 					QUESTION:
 						'How can I buy or use Reserve for later option on Headout.com? Which products are eligible for the reserve for later option? ',
 					ANSWER:
-						"For eligible products on Headout.com, you can choose the option of 'Reserve for later' on the website. You don\'t have to select the date & time of visit right away, you can choose any time & date as per your convenience at a later date.",
+						"For eligible products on Headout.com, you can choose the option of 'Reserve for later' on the website. You don't have to select the date & time of visit right away, you can choose any time & date as per your convenience at a later date.",
 				},
 				USAGE: {
 					QUESTION:

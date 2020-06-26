@@ -15,6 +15,9 @@ import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import LazyImage from 'Components/core/common/lazyImage';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
+import FloatingRibbon from 'Components/common/productCardRibbon';
+import DateUtils from 'Utils/dateUtils';
+import Conditional from 'Components/core/common/conditional';
 
 class ProductCardComponentElements extends React.PureComponent {
 	getStarSvg() {
@@ -31,7 +34,7 @@ class ProductCardComponentElements extends React.PureComponent {
 			</svg>
 		);
 	}
-	handleClick = e => {
+	handleClick = (e) => {
 		e.stopPropagation();
 		e.preventDefault();
 		const { productCard, paramLang } = this.props;
@@ -60,6 +63,7 @@ class ProductCardComponentElements extends React.PureComponent {
 			reviewCount,
 			averageRating,
 			cancellationPolicy,
+			minDuration,
 		} = productCard;
 		const hasFreeCancellation = cancellationPolicy
 			? cancellationPolicy.get('cancellable')
@@ -79,6 +83,10 @@ class ProductCardComponentElements extends React.PureComponent {
 			paramLang,
 			withBase: false,
 		});
+		const isDigitalExperienceProductCard = ProductUtils.isDigitalExperienceProductCard(
+			productCard,
+		);
+		const duration = DateUtils.formatDurationToHoursMinutes(minDuration);
 		return (
 			<div
 				className='category-card-link-wrapper block'
@@ -101,8 +109,19 @@ class ProductCardComponentElements extends React.PureComponent {
 					<meta itemProp='priceCurrency' content={currencyCode} />
 					<meta itemProp='url' content={clickUrl} />
 					<div className='product-card'>
+						<Conditional
+							if={isDigitalExperienceProductCard && duration}
+						>
+							<FloatingRibbon
+								string={duration}
+								iconSymbolID={'timer-clock'}
+							/>
+						</Conditional>
 						<FreeCancellationRibbon
-							hasFreeCancellation={hasFreeCancellation}
+							hasFreeCancellation={
+								hasFreeCancellation &&
+								!isDigitalExperienceProductCard
+							}
 						/>
 						<LazyImage
 							className='product-image'

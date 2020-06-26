@@ -1111,6 +1111,27 @@ export const DESCRIPTOR_MAP = {
 	},
 	MOBILE_TICKET: { icon: 'mobile', label: strings.PPD_SHOW_TICKETS },
 	SKIP_THE_LINE: { icon: 'skip', label: strings.PPD_SKIP_LINE },
+	GROUP_SIZE: { icon: 'group', label: strings.PPD_GROUP_SIZE },
+	SUITABLE_FOR_FAMILY: {
+		icon: 'suitable',
+		label: strings.PPD_SUITABLE_FOR_FAMILY,
+	},
+	SUITABLE_FOR_KIDS: {
+		icon: 'suitable',
+		label: strings.PPD_SUITABLE_FOR_KIDS,
+	},
+	SUITABLE_FOR_COUPLE: {
+		icon: 'suitable',
+		label: strings.PPD_SUITABLE_FOR_COUPLE,
+	},
+	SUITABLE_FOR_ANYONE: {
+		icon: 'suitable',
+		label: strings.PPD_SUITABLE_FOR_ANYONE,
+	},
+};
+
+export const VARIABLE_DESCRIPTORS = {
+	GROUP_SIZE: 'GROUP_SIZE',
 };
 
 export const EMERGENCY_PAGE_LINKS = {
@@ -1268,6 +1289,8 @@ export const BUY_CREDITS_CATEGORIES_IDS = [
 	'1642',
 	'1819',
 ];
+
+export const DIGITAL_EXPERIENCE_CITY_CODE = 'DIGITAL_EXPERIENCES';
 
 export const DISCOUNTED_FUTURES_GIFS = {
 	GO_ANYTIME: 'https://cdn-s3.headout.com/assets/gif/rocket.gif',

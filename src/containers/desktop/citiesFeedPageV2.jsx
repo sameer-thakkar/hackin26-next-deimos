@@ -42,6 +42,8 @@ import AnalyticsUtils from 'Utils/analyticsUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/hostUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import EmergencyBanner from 'Components/common/emergencyBanner';
+import StayHomeGiftBanner from './stayHomeGiftBanner';
+import Conditional from 'Components/core/common/conditional';
 
 class CitiesPageElements extends React.Component {
 	static propTypes = {
@@ -144,6 +146,7 @@ class CitiesPageElements extends React.Component {
 			query,
 			lang,
 			helmetFunctions,
+			isDigitalExperienceCity,
 		} = this.props;
 		return (
 			<div className='feed-wrapper'>
@@ -170,8 +173,12 @@ class CitiesPageElements extends React.Component {
 							<FeedSectionHeader
 								headingType={'h1'}
 								title={strings.formatString(
-									strings.CTP_CFP_TOP_EXP_IN_CITY.title,
-									cityDisplayName,
+									isDigitalExperienceCity
+										? strings.CTP_CFP_BESTSELLERS.title
+										: strings.CTP_CFP_TOP_EXP_IN_CITY.title,
+									isDigitalExperienceCity
+										? ''
+										: cityDisplayName,
 								)}
 							>
 								<ViewAllLink
@@ -192,6 +199,11 @@ class CitiesPageElements extends React.Component {
 							/>
 						</div>
 					) : null}
+					<Conditional if={isDigitalExperienceCity}>
+						<div className='core-column-container'>
+							<StayHomeGiftBanner lang={lang} />
+						</div>
+					</Conditional>
 					<div className='core-column-container'>
 						<FeedSectionHeader title={strings.CFP_OUR_COLLECTIONS}>
 							<ViewAllLink
@@ -246,6 +258,7 @@ const mapStateToProps = (state, ownProps) => {
 		citiesMap: state.getIn(['city', 'citiesMap']),
 		categoryIds,
 		categoryMap: StateUtils.getCategoryMap(state) || new Map({}),
+		isDigitalExperienceCity: StateUtils.isDigitalExperienceCity(state),
 		cityCode,
 		cityDisplayName,
 		recommendedProductIds,

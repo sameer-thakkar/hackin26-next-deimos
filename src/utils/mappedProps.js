@@ -262,6 +262,7 @@ export const mapStateToProps = (state, ownProps) => {
 	const selectedSeatsValidationDetails = StateUtils.getSelectedSeatsValidationDetails(
 		state,
 	);
+	const isDigitalExperienceProduct = ProductUtils.isDigitalExperienceProduct(product);
 	return {
 		id,
 		location,
@@ -291,6 +292,7 @@ export const mapStateToProps = (state, ownProps) => {
 		userGeoLocation,
 		isBot,
 		selectedSeatsValidationDetails,
+		isDigitalExperienceProduct,
 	};
 };
 
