@@ -16,7 +16,7 @@
 		"analyze": "cross-env ANALYZE=true next build",
 		"analyze:server": "cross-env BUNDLE_ANALYZE=server next build",
 		"analyze:browser": "cross-env BUNDLE_ANALYZE=browser next build",
-		"commitzen": "git-cz",
+		"commit": "git-cz",
 		"performanceChecks:prod": "NODE_ENV=production lhci autorun",
 		"performanceChecks:test": "NODE_ENV=test lhci autorun",
 		"performanceChecks:stage": "NODE_ENV=stage lhci autorun"
@@ -24,7 +24,7 @@
 	"husky": {
 		"hooks": {
 			"pre-commit": "lint-staged",
-			"prepare-commit-msg": "exec < /dev/tty && git cz --hook || true"
+			"commit-msg": "commitlint -E HUSKY_GIT_PARAMS"
 		}
 	},
 	"dependencies": {
@@ -111,6 +111,8 @@
 		"winston-papertrail": "^1.0.5"
 	},
 	"devDependencies": {
+		"@commitlint/cli": "^9.0.1",
+		"@commitlint/config-conventional": "^9.0.1",
 		"@lhci/cli": "^0.4.1",
 		"@types/node": "^12.7.8",
 		"@types/react": "^16.8.0",
