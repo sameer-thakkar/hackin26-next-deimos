@@ -87,6 +87,10 @@ const AttractionTrackerPage = ({
 					]}
 				/>
 				<HeaderLink
+					text='Domestic Travel'
+					href='/global-travel-reopening-tracker#domestic-travel'
+				/>
+				<HeaderLink
 					text='Travel from Home'
 					href='/global-travel-reopening-tracker#virtual-tours'
 				/>

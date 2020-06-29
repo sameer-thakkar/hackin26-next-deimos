@@ -144,27 +144,27 @@ const filterAttractionData = ({ attractions, filter }) => {
 		open: attractions.open.filter((item) => {
 			if (
 				(filter.city.value === 'All' ||
-					item.fields['Primary City'] === filter.city.value) &&
+					item.fields['City Name'] === filter.city.value) &&
 				(filter.category.value === 'All' ||
-					item.fields.Category === filter.category.value)
+					item.fields.Category.includes(filter.category.value))
 			)
 				return true;
 		}),
 		reopening: attractions.reopening.filter((item) => {
 			if (
 				(filter.city.value === 'All' ||
-					item.fields['Primary City'] === filter.city.value) &&
+					item.fields['City Name'] === filter.city.value) &&
 				(filter.category.value === 'All' ||
-					item.fields.Category === filter.category.value)
+					item.fields.Category.includes(filter.category.value))
 			)
 				return true;
 		}),
 		closed: attractions.closed.filter((item) => {
 			if (
 				(filter.city.value === 'All' ||
-					item.fields['Primary City'] === filter.city.value) &&
+					item.fields['City Name'] === filter.city.value) &&
 				(filter.category.value === 'All' ||
-					item.fields.Category === filter.category.value)
+					item.fields.Category.includes(filter.category.value))
 			)
 				return true;
 		}),
@@ -247,6 +247,21 @@ const CountryPage = ({
 	const [attractions, setAttractions] = React.useState({
 		...attractionData.attractions,
 	});
+
+	let categories = [];
+	attractionData.attractions.open.forEach((item) => {
+		if (item.fields['City Name'] === filter.city.value)
+			categories.push(item.fields.Category);
+	});
+	attractionData.attractions.closed.forEach((item) => {
+		if (item.fields['City Name'] === filter.city.value)
+			categories.push(item.fields.Category);
+	});
+	attractionData.attractions.reopening.forEach((item) => {
+		if (item.fields['City Name'] === filter.city.value)
+			categories.push(item.fields.Category);
+	});
+	categories = Array.from(new Set(categories.flat())).sort();
 
 	React.useEffect(() => {
 		setAttractions(
@@ -459,7 +474,7 @@ const CountryPage = ({
 							handleChange={(selected) => {
 								setFilter({
 									city: selected,
-									category: filter.category,
+									category: { label: 'All', value: 'All' },
 								});
 							}}
 							value={filter.city}
@@ -469,12 +484,10 @@ const CountryPage = ({
 							color='teal'
 							isSearchable={false}
 							options={[
-								...attractionData.categories.map(
-									(category) => ({
-										label: category,
-										value: category,
-									}),
-								),
+								...categories.map((category) => ({
+									label: category,
+									value: category,
+								})),
 								{ label: 'All', value: 'All' },
 							]}
 							size={2}
@@ -731,26 +744,13 @@ CountryPage.getInitialProps = async ({ query: { country }, res }) => {
 				a.fields['Tripadvisor Reviews']
 			);
 		});
-		const { cities, categories } = attractions.reduce(
-			(acc, item) => {
-				return {
-					cities: [...acc.cities, item.fields['Primary City']],
-					categories: [...acc.categories, item.fields.Category],
-				};
-			},
-			{
-				cities: [],
-				categories: [],
-			},
-		);
+
+		const cities = attractions.map((item) => {
+			return item.fields['City Name'];
+		});
 
 		const attractionData = {
-			cities: Array.from(new Set(cities.flat()))
-				.filter((x) => x)
-				.sort(),
-			categories: Array.from(new Set(categories.flat()))
-				.filter((x) => x)
-				.sort(),
+			cities: Array.from(new Set(cities)).sort(),
 			dayTours: attractions.filter((item) => {
 				if (item.fields['Sub-Category'].includes('Day Tour'))
 					return true;

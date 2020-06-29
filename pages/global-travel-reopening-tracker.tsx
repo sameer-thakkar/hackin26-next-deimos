@@ -115,9 +115,25 @@ const InternationalPage = ({
 		country: { label: 'Italy', value: 'Italy' },
 		category: { label: 'All', value: 'All' },
 	});
+
 	const [attractions, setAttractions] = React.useState({
 		...attractionData.attractions,
 	});
+
+	let categories = [];
+	attractionData.attractions.open.forEach((item) => {
+		if (item.fields['Country Name'] === filter.country.value)
+			categories.push(item.fields.Category);
+	});
+	attractionData.attractions.closed.forEach((item) => {
+		if (item.fields['Country Name'] === filter.country.value)
+			categories.push(item.fields.Category);
+	});
+	attractionData.attractions.reopening.forEach((item) => {
+		if (item.fields['Country Name'] === filter.country.value)
+			categories.push(item.fields.Category);
+	});
+	categories = Array.from(new Set(categories.flat())).sort();
 
 	React.useEffect(() => {
 		setAttractions(
@@ -205,7 +221,7 @@ const InternationalPage = ({
 					introduction={bannerIntroduction}
 				/>
 			</Banner>
-			{scrollY > 4200 ? null : (
+			{scrollY > 4400 ? null : (
 				<ShareButtons
 					tweet={`The world is reopening and it's time to plan your first post-COVID vacation. Check out this interactive Global Reopening Tracker  🗺️ #headout #worldisreopening #travelagain`}
 					facebookQuote={`The world is reopening and it's time to plan your first post-COVID vacation.`}
@@ -324,7 +340,7 @@ const InternationalPage = ({
 							handleChange={(selected) => {
 								setFilter({
 									country: selected,
-									category: filter.category,
+									category: { label: 'All', value: 'All' },
 								});
 							}}
 							value={filter.country}
@@ -334,12 +350,10 @@ const InternationalPage = ({
 							color='teal'
 							isSearchable={false}
 							options={[
-								...attractionData.categories.map(
-									(category) => ({
-										label: category,
-										value: category,
-									}),
-								),
+								...categories.map((category) => ({
+									label: category,
+									value: category,
+								})),
 								{ label: 'All', value: 'All' },
 							]}
 							size={2}
@@ -491,26 +505,12 @@ InternationalPage.getInitialProps = async () => {
 
 	attractions = attractions.filter((x) => x.fields);
 
-	const { countries, categories } = attractions.reduce(
-		(acc, item) => {
-			return {
-				countries: [...acc.countries, item.fields['Country Name']],
-				categories: [...acc.categories, item.fields.Category],
-			};
-		},
-		{
-			countries: [],
-			categories: [],
-		},
-	);
+	const countries = attractions.map((item) => {
+		return item.fields['Country Name'];
+	});
 
 	const attractionData = {
-		countries: Array.from(new Set(countries.flat()))
-			.filter((x) => x)
-			.sort(),
-		categories: Array.from(new Set(categories.flat()))
-			.filter((x) => x)
-			.sort(),
+		countries: Array.from(new Set(countries)).sort(),
 		attractions: {
 			open: attractions.filter((item) => {
 				if (item.fields?.Status === 'Open') return true;
