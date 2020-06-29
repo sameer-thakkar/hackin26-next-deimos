@@ -65,10 +65,7 @@ module.exports = withBundleAnalyzer(
 							fs: 'empty',
 						};
 					}
-					config.plugins = config.plugins.filter(
-						plugin => plugin.constructor.name !== 'UglifyJsPlugin',
-					);
-					config.plugins.push(new Uglify());
+
 					config.plugins.push(
 						new CopyWebpackPlugin({
 							patterns: [
