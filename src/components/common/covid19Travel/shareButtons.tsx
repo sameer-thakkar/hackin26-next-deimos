@@ -7,10 +7,10 @@ import {
 } from 'react-share';
 import { TWITTER, FACEBOOK, LINKEDIN } from 'Assets/commonSvgs';
 
-const SideWrapper = styled.div<{ top: number }>`
+const SideWrapper = styled.div`
 	position: fixed;
 	width: 100%;
-	top: ${({ top }) => top}px;
+	bottom: 20vh;
 	@media (max-width: 1350px) {
 		display: none;
 	}
@@ -51,20 +51,10 @@ const RegularButtons = styled.div`
 const ShareButtons: React.FC<{
 	type: 'side' | 'regular';
 	url: string;
-	top?: number;
 	tweet: string;
 	facebookQuote: string;
-	facebookHashtags: string;
-	linkedInSummary: string;
-}> = ({
-	type,
-	url,
-	top = 150,
-	tweet,
-	facebookHashtags,
-	facebookQuote,
-	linkedInSummary,
-}) => {
+	facebookHashtag: string;
+}> = ({ type, url, tweet, facebookHashtag, facebookQuote }) => {
 	const Buttons = (
 		<>
 			<TwitterShareButton title={tweet} url={url}>
@@ -72,20 +62,18 @@ const ShareButtons: React.FC<{
 			</TwitterShareButton>
 			<FacebookShareButton
 				quote={facebookQuote}
-				hashtag={facebookHashtags}
+				hashtag={facebookHashtag}
 				url={url}
 			>
 				{FACEBOOK}
 			</FacebookShareButton>
-			<LinkedinShareButton summary={linkedInSummary} url={url}>
-				{LINKEDIN}
-			</LinkedinShareButton>
+			<LinkedinShareButton url={url}>{LINKEDIN}</LinkedinShareButton>
 		</>
 	);
 
 	if (type === 'side') {
 		return (
-			<SideWrapper top={top}>
+			<SideWrapper>
 				<SideButtons>{Buttons}</SideButtons>
 			</SideWrapper>
 		);

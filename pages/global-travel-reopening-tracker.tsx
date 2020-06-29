@@ -29,6 +29,7 @@ import CountryCarousel from 'Components/common/covid19Travel/countryCarousel';
 import Banner from 'Components/common/covid19Travel/banner';
 import InternationalBannerContent from 'Components/common/covid19Travel/internationalBannerContent';
 import LinkCTA from 'Components/common/covid19Travel/linkCta';
+import useScrollPosition from '@react-hook/window-scroll';
 
 type pageDataType = {
 	topCountries: { name: string; flagImage: any }[];
@@ -109,6 +110,7 @@ const InternationalPage = ({
 	attractionData,
 	countryData,
 }) => {
+	const scrollY = useScrollPosition(60);
 	const [filter, setFilter] = React.useState({
 		country: { label: 'Italy', value: 'Italy' },
 		category: { label: 'All', value: 'All' },
@@ -133,14 +135,13 @@ const InternationalPage = ({
 		<>
 			<HelmetUtilities
 				metaDescription={metaDescription}
-				isNoIndex={true}
+				isNoIndex={false}
 				title={seoTitle}
 				canonicalUrl={pageUrl}
 			>
 				<meta
 					property='og:title'
-					content="The world is reopening and it's time to plan your first post-COVID vacation. 
-					#headout #worldisreopening #travelagain"
+					content='Global Travel Reopening Tracker'
 				/>
 				<meta
 					property='og:description'
@@ -153,7 +154,7 @@ const InternationalPage = ({
 				<meta property='og:url' content={pageUrl} />
 				<meta
 					name='twitter:title'
-					content="The world is reopening and it's time to plan your first post-COVID vacation. Check out this interactive Global Reopening Tracker  🗺️ #headout #worldisreopening #travelagain"
+					content='Global Travel Reopening Tracker'
 				/>
 				<meta
 					name='twitter:description'
@@ -204,16 +205,15 @@ const InternationalPage = ({
 					introduction={bannerIntroduction}
 				/>
 			</Banner>
-			<ShareButtons
-				tweet={`The world is reopening and it's time to plan your first post-COVID vacation. Check out this interactive Global Reopening Tracker  🗺️ #headout #worldisreopening #travelagain`}
-				facebookQuote={`The world is reopening and it's time to plan your first post-COVID vacation.`}
-				facebookHashtags={`#headout #worldisreopening #travelagain`}
-				linkedInSummary={`The world is reopening and it's time to plan your first post-COVID vacation. 
-				#headout #worldisreopening #travelagain`}
-				type='side'
-				url={pageUrl}
-				top={500}
-			/>
+			{scrollY > 4200 ? null : (
+				<ShareButtons
+					tweet={`The world is reopening and it's time to plan your first post-COVID vacation. Check out this interactive Global Reopening Tracker  🗺️ #headout #worldisreopening #travelagain`}
+					facebookQuote={`The world is reopening and it's time to plan your first post-COVID vacation.`}
+					facebookHashtag={`#headout`}
+					type='side'
+					url={pageUrl}
+				/>
+			)}
 			<ContentWrapper>
 				<section>
 					<div
@@ -405,9 +405,7 @@ const InternationalPage = ({
 					<ShareButtons
 						tweet={`The world is reopening and it's time to plan your first post-COVID vacation. Check out this interactive Global Reopening Tracker  🗺️ #headout #worldisreopening #travelagain`}
 						facebookQuote={`The world is reopening and it's time to plan your first post-COVID vacation.`}
-						facebookHashtags={`#headout #worldisreopening #travelagain`}
-						linkedInSummary={`The world is reopening and it's time to plan your first post-COVID vacation. 
-				#headout #worldisreopening #travelagain`}
+						facebookHashtag={`#headout`}
 						type='regular'
 						url={pageUrl}
 					/>

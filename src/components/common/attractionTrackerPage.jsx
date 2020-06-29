@@ -34,7 +34,7 @@ const AttractionTrackerPage = ({
 			>
 				<meta
 					property='og:title'
-					content="Ready to travel again? Here's what's welcoming tourists and what's not (yet). #headout #worldisreopening #travelagain"
+					content='Post COVID 19 Status: 800+ Tourist Attractions in the World'
 				/>
 				<meta
 					property='og:description'
@@ -47,7 +47,7 @@ const AttractionTrackerPage = ({
 				<meta property='og:url' content={pageUrl} />
 				<meta
 					name='twitter:title'
-					content="Ready to travel again? Here's what's welcoming tourists and what's not (yet) #headout #worldisreopening #travelagain"
+					content='Post COVID 19 Status: 800+ Tourist Attractions in the World'
 				/>
 				<meta
 					name='twitter:description'

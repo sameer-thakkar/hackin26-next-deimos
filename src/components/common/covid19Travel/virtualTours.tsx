@@ -109,7 +109,7 @@ const SimpleCarousel = ({ tours = [], isMobile }) => {
 							label: category,
 							value: category,
 						})),
-						{ label: 'All', value: 'all' },
+						{ label: 'All', value: 'All' },
 					]}
 					size={2}
 					handleChange={(selected) => {

@@ -31,6 +31,7 @@ import CountryCarousel from 'Components/common/covid19Travel/countryCarousel';
 import Banner from 'Components/common/covid19Travel/banner';
 import CountryHeading from 'Components/common/covid19Travel/countryHeading';
 import LinkCTA from 'Components/common/covid19Travel/linkCta';
+import useScrollPosition from '@react-hook/window-scroll';
 
 const SubHeader = styled.div`
 	height: 68px;
@@ -269,18 +270,19 @@ const CountryPage = ({
 		displayCountryName = 'USA';
 	}
 
+	const scrollY = useScrollPosition(60);
+
 	return (
 		<>
 			<HelmetUtilities
 				metaDescription={metaDescription}
-				isNoIndex={true}
+				isNoIndex={false}
 				title={seoTitle}
 				canonicalUrl={pageUrl}
 			>
 				<meta
 					property='og:title'
-					content={`${countryName} is welcoming tourists now and here's all about Post COVID-19 travel to ${countryName}. 
-					#headout #worldisreopening #travelagain`}
+					content={`Post COVID-19 Travel Guide to ${countryName}`}
 				/>
 				<meta
 					property='og:description'
@@ -290,8 +292,7 @@ const CountryPage = ({
 				<meta property='og:url' content={pageUrl} />
 				<meta
 					name='twitter:title'
-					content={`Ready to travel to ${countryName} again? Check out this post-COVID guide to ${countryName}
-					#headout #worldisreopening #travelagain`}
+					content={`Post COVID-19 Travel Guide to ${countryName}`}
 				/>
 				<meta
 					name='twitter:description'
@@ -350,17 +351,16 @@ const CountryPage = ({
 					<SubHeaderItem to='virtual-tours'>{`Virtual Experiences`}</SubHeaderItem>
 				</SubHeaderInternal>
 			</SubHeader>
-			<ShareButtons
-				tweet={`Ready to travel to France again? Check out this post-COVID guide to France
+			{scrollY > 4800 ? null : (
+				<ShareButtons
+					tweet={`Ready to travel to France again? Check out this post-COVID guide to France
 #headout #worldisreopening #travelagain`}
-				facebookQuote={`France is welcoming tourists now and here's all about Post COVID-19 travel to France.`}
-				facebookHashtags={`#headout #worldisreopening #travelagain`}
-				linkedInSummary={`France is welcoming tourists now and here's all about Post COVID-19 travel to France. 
-				#headout #worldisreopening #travelagain`}
-				type='side'
-				url={pageUrl}
-				top={600}
-			/>
+					facebookQuote={`France is welcoming tourists now and here's all about Post COVID-19 travel to France.`}
+					facebookHashtag={`#headout`}
+					type='side'
+					url={pageUrl}
+				/>
+			)}
 			<ContentWrapper
 				css={`
 					margin-top: 36px;
@@ -642,9 +642,7 @@ const CountryPage = ({
 						tweet={`Ready to travel to France again? Check out this post-COVID guide to France
 #headout #worldisreopening #travelagain`}
 						facebookQuote={`France is welcoming tourists now and here's all about Post COVID-19 travel to France.`}
-						facebookHashtags={`#headout #worldisreopening #travelagain`}
-						linkedInSummary={`France is welcoming tourists now and here's all about Post COVID-19 travel to France. 
-				#headout #worldisreopening #travelagain`}
+						facebookHashtag={`#headout`}
 						type='regular'
 						url={pageUrl}
 					/>
