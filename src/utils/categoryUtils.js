@@ -34,7 +34,7 @@ class CategoryUtils {
 	}
 
 	static getParams(category) {
-		const { tags, id } = category;
+		const { tags = [], id } = category;
 		return `tags=${tags.join(',')}&categoryId=${id}`;
 	}
 
