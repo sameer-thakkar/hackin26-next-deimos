@@ -51,13 +51,13 @@ const CategoryPage = (props) => {
 };
 
 CategoryPage.getInitialProps = async ({
-										  store,
-										  query,
-										  pathname,
-										  req,
-										  asPath,
-										  res,
-									  }) => {
+	store,
+	query,
+	pathname,
+	req,
+	asPath,
+	res,
+}) => {
 	const categoryId = query.id || query.categoryId;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
@@ -157,7 +157,7 @@ CategoryPage.getInitialProps = async ({
 			location,
 		});
 		if (PlatformUtils.isDesktop()) {
-			Promise.all([
+			await Promise.all([
 				store.dispatch(changePage(PAGE_TYPES.TOUR_LIST)),
 				// store.dispatch(changeCity({cityCode})),
 				store.dispatch(fetchCities()),
@@ -175,7 +175,7 @@ CategoryPage.getInitialProps = async ({
 				),
 			);
 		} else {
-			Promise.all([
+			await Promise.all([
 				// store.dispatch(changeCity({cityCode})),
 				store.dispatch(fetchCities()),
 				store.dispatch(
