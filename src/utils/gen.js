@@ -74,7 +74,7 @@ class Gen {
 		truncateAfter = 3,
 	) {
 		const { precision } = currency;
-		const priceAsString = Gen.toFixedWithoutRounding(
+		const priceAsString = Gen.toFixedWithPrecision(
 			parseFloat(price),
 			precision || 2,
 		);
@@ -94,7 +94,7 @@ class Gen {
 			if (num >= truncationSize) {
 				truncatedNumber =
 					Number(
-						Gen.toFixedWithoutRounding(num / truncationSize, 1),
+						Gen.toFixedWithPrecision(num / truncationSize, 1),
 					).toLocaleString() + UNIT_ABBREVIATIONS[i];
 				break;
 			}
@@ -102,9 +102,9 @@ class Gen {
 		return truncatedNumber;
 	}
 
-	static toFixedWithoutRounding(num, precision) {
+	static toFixedWithPrecision(num, precision) {
 		const precisionExp = 10 ** precision;
-		return Math.trunc(num * precisionExp) / precisionExp;
+		return Math.trunc(Math.round(num * precisionExp)) / precisionExp;
 	}
 
 	static clone(obj) {

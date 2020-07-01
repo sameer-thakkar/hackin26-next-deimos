@@ -61,7 +61,7 @@ export const payableCredits = (
 		amount - (discountPercent * amount) / 100;
 	return totalAmountWithoutFormatting % 1 === 0
 		? totalAmountWithoutFormatting
-		: Gen.toFixedWithoutRounding(
+		: Gen.toFixedWithPrecision(
 				parseFloat(`${totalAmountWithoutFormatting}`),
 				currencyPrecision,
 		  );
@@ -76,7 +76,7 @@ export const gainedCredits = (
 		amount + (discountPercent * amount) / 100;
 	return totalAmountWithoutFormatting % 1 === 0
 		? totalAmountWithoutFormatting
-		: Gen.toFixedWithoutRounding(
+		: Gen.toFixedWithPrecision(
 				parseFloat(`${totalAmountWithoutFormatting}`),
 				currencyPrecision,
 		  );
