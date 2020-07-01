@@ -8,6 +8,8 @@ import Conditional from 'Components/core/common/conditional';
 import PlatformUtils from 'Utils/platformUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
 import { ATTRACTION_TRACKER_AIRTABLE_LINK } from 'Constants/constants';
+import ShareBar from 'Components/common/covid19Travel/shareBar';
+import ShareButtons from 'Components/common/covid19Travel/shareButtons';
 
 const AttractionTrackerPage = ({
 	isMobile,
@@ -94,7 +96,15 @@ const AttractionTrackerPage = ({
 					text='Travel from Home'
 					href='/global-travel-reopening-tracker#virtual-tours'
 				/>
-			</Header>{' '}
+			</Header>
+			<ShareButtons
+				tweet={`Ready to travel again? Here's what's welcoming tourists and what's not (yet) #headout #worldisreopening #travelagain`}
+				facebookQuote={`Ready to travel again? Here's what's welcoming tourists and what's not (yet).`}
+				facebookHashtag={`#headout`}
+				type='side'
+				url={pageUrl}
+				bottom={60}
+			/>
 			<div className='attraction-page-tracker'>
 				<div className='content-container'>
 					<LH1 className='heading'>{mainHeading}</LH1>
@@ -113,6 +123,15 @@ const AttractionTrackerPage = ({
 				<div className='embeded-tracker'>
 					<div className='tracker-container'>
 						<div className='iframe-container'>
+							<ShareBar
+								tweet={`Ready to travel again? Here's what's welcoming tourists and what's not (yet) #headout #worldisreopening #travelagain`}
+								facebookQuote={`Ready to travel again? Here's what's welcoming tourists and what's not (yet).`}
+								facebookHashtag={`#headout`}
+								shareUrl={pageUrl}
+								embedCode={`<div><iframe title='top-attractions-tracker-table' src='${getBaseUrl()}/attractions-tracker-table${
+									isMobile ? '?mobile=1' : ''
+								}' frameBorder='0' width='100%' height='533' /><a href="${pageUrl}" style="display: block;margin-top: 16px;font-size: 12px;line-height: 19px;color: #666666;">Data compiled by <span style="color: #ec1943;">Headout</span></a></div>`}
+							/>
 							<iframe
 								title='airtable-embed'
 								className='airtable-embed'
@@ -143,6 +162,13 @@ const AttractionTrackerPage = ({
 							</Conditional>
 						</div>
 					</div>
+					<ShareButtons
+						tweet={`Ready to travel again? Here's what's welcoming tourists and what's not (yet) #headout #worldisreopening #travelagain`}
+						facebookQuote={`Ready to travel again? Here's what's welcoming tourists and what's not (yet).`}
+						facebookHashtag={`#headout`}
+						type='regular'
+						url={pageUrl}
+					/>
 				</div>
 			</div>
 			<hr

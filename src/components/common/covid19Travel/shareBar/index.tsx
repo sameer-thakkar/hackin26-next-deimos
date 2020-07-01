@@ -20,8 +20,8 @@ const ShareBar: React.FC<{
 	embedCode: string;
 	tweet: string;
 	facebookQuote: string;
-	facebookHashtags: string;
-}> = ({ shareUrl, embedCode, tweet, facebookHashtags, facebookQuote }) => {
+	facebookHashtag: string;
+}> = ({ shareUrl, embedCode, tweet, facebookHashtag, facebookQuote }) => {
 	const [copyStatus, setCopyStatus] = React.useState(false);
 	const [showEmbed, setShowEmbed] = React.useState(false);
 	const [showShare, setShowShare] = React.useState(false);
@@ -103,7 +103,7 @@ const ShareBar: React.FC<{
 					</TwitterShareButton>
 					<FacebookShareButton
 						quote={facebookQuote}
-						hashtag={facebookHashtags}
+						hashtag={facebookHashtag}
 						url={shareUrl}
 					>
 						{FACEBOOK}

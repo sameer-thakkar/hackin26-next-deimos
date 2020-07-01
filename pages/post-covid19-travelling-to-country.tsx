@@ -146,7 +146,7 @@ const filterAttractionData = ({ attractions, filter }) => {
 				(filter.city.value === 'All' ||
 					item.fields['City Name'] === filter.city.value) &&
 				(filter.category.value === 'All' ||
-					item.fields.Category.includes(filter.category.value))
+					item.fields.Category?.includes(filter.category.value))
 			)
 				return true;
 		}),
@@ -155,7 +155,7 @@ const filterAttractionData = ({ attractions, filter }) => {
 				(filter.city.value === 'All' ||
 					item.fields['City Name'] === filter.city.value) &&
 				(filter.category.value === 'All' ||
-					item.fields.Category.includes(filter.category.value))
+					item.fields.Category?.includes(filter.category.value))
 			)
 				return true;
 		}),
@@ -164,7 +164,7 @@ const filterAttractionData = ({ attractions, filter }) => {
 				(filter.city.value === 'All' ||
 					item.fields['City Name'] === filter.city.value) &&
 				(filter.category.value === 'All' ||
-					item.fields.Category.includes(filter.category.value))
+					item.fields.Category?.includes(filter.category.value))
 			)
 				return true;
 		}),
@@ -677,7 +677,7 @@ CountryPage.getInitialProps = async ({ query: { country }, res }) => {
 	}
 	const AIRTABLE_API_KEY = process.env.NEXT_PUBLIC_AIRTABLE_API_KEY || '';
 	const countries = await fetch(
-		'https://api.airtable.com/v0/appCiV6q7KyN8meXg/Country%20Table?sort%5B0%5D%5Bfield%5D=Rank&sort%5B0%5D%5Bdirection%5D=desc&maxRecords=30',
+		'https://api.airtable.com/v0/appCiV6q7KyN8meXg/Country%20Table?sort%5B0%5D%5Bfield%5D=Rank&sort%5B0%5D%5Bdirection%5D=desc',
 		{ headers: { Authorization: `Bearer ${AIRTABLE_API_KEY}` } },
 	).then((r) => r.json());
 
@@ -685,6 +685,7 @@ CountryPage.getInitialProps = async ({ query: { country }, res }) => {
 		name: country.fields.Country,
 		flagImage: country.fields.Flags ? country.fields.Flags[0] : null,
 	}));
+	topCountries = topCountries.splice(0, 30);
 
 	const [{ fields }] = countries.records.filter((record) => {
 		if (
@@ -697,7 +698,7 @@ CountryPage.getInitialProps = async ({ query: { country }, res }) => {
 
 	if (fields) {
 		let { records: attractions } = await fetch(
-			`https://api.airtable.com/v0/appCiV6q7KyN8meXg/POI%20Table?filterByFormula=OR(Country%3D"${fields.Country}")`,
+			`https://api.airtable.com/v0/appCiV6q7KyN8meXg/POI%20Table?filterByFormula=OR(Country%3D"${fields.Country}")&sort%5B0%5D%5Bfield%5D=Tripadvisor+Reviews&sort%5B0%5D%5Bdirection%5D=desc`,
 			{
 				headers: {
 					Authorization: `Bearer ${AIRTABLE_API_KEY}`,
@@ -738,13 +739,6 @@ CountryPage.getInitialProps = async ({ query: { country }, res }) => {
 			return city;
 		});
 
-		attractions.sort(function (a, b) {
-			return (
-				b.fields['Tripadvisor Reviews'] -
-				a.fields['Tripadvisor Reviews']
-			);
-		});
-
 		const cities = attractions.map((item) => {
 			return item.fields['City Name'];
 		});
@@ -752,7 +746,7 @@ CountryPage.getInitialProps = async ({ query: { country }, res }) => {
 		const attractionData = {
 			cities: Array.from(new Set(cities)).sort(),
 			dayTours: attractions.filter((item) => {
-				if (item.fields['Sub-Category'].includes('Day Tour'))
+				if (item.fields['Sub-Category']?.includes('Day Tour'))
 					return true;
 			}),
 			attractions: {

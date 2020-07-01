@@ -463,45 +463,41 @@ class GlobalMap extends Component<any, any> {
 									</span>
 								</a>
 							</div>
-							<div>
-								For Visa and Passport information,{' '}
-								<a
-									target='_blank'
-									rel='noopener noreferrer'
-									href={
-										currentCountry.visa.match(
-											/\bhttps?:\/\/\S+/gi,
-										)
-											? currentCountry.visa.match(
-													/\bhttps?:\/\/\S+/gi,
-											  )[0]
-											: ''
-									}
-									id='country-visa'
-								>
-									click here.
-								</a>
-							</div>
-							<div>
-								Refer to{' '}
-								<a
-									target='_blank'
-									rel='noopener noreferrer'
-									href={
-										currentCountry.govt.match(
-											/\bhttps?:\/\/\S+/gi,
-										)
-											? currentCountry.govt.match(
-													/\bhttps?:\/\/\S+/gi,
-											  )[0]
-											: ''
-									}
-									id='country-govt'
-								>
-									Government Website
-								</a>{' '}
-								for more information
-							</div>
+							{currentCountry.visa && (
+								<div>
+									For Visa and Passport information,{' '}
+									<a
+										target='_blank'
+										rel='noopener noreferrer'
+										href={
+											currentCountry.visa.match(
+												/\bhttps?:\/\/\S+/gi,
+											)[0]
+										}
+										id='country-visa'
+									>
+										click here.
+									</a>
+								</div>
+							)}
+							{currentCountry.govt && (
+								<div>
+									Refer to{' '}
+									<a
+										target='_blank'
+										rel='noopener noreferrer'
+										href={
+											currentCountry.govt.match(
+												/\bhttps?:\/\/\S+/gi,
+											)[0]
+										}
+										id='country-govt'
+									>
+										Government Website
+									</a>{' '}
+									for more information
+								</div>
+							)}
 						</div>
 					)}
 					<div

@@ -1,6 +1,7 @@
 import React from 'react';
 import SafetyMeasureTag from './safetyMeasureTag';
 import LinkCTA from '../linkCta';
+import { Markdown } from '../elements';
 import { getBaseUrl } from 'Utils/urlUtils';
 import { Content, ContentHeading, SafetyMeasureTagWrapper } from './elements';
 
@@ -30,13 +31,13 @@ const AttractionContent = ({
 				{newRules && (
 					<>
 						<ContentHeading>New Rules for Tourists</ContentHeading>
-						<p>{newRules}</p>
+						<Markdown source={newRules} />
 					</>
 				)}
 				{whyVisit && (
 					<>
 						<ContentHeading>Why Visit</ContentHeading>
-						<p>{whyVisit}</p>
+						<Markdown source={whyVisit} />
 					</>
 				)}
 			</Content>

@@ -60,7 +60,7 @@ const filterAttractionData = ({ attractions, filter }) => {
 				(filter.country.value === 'All' ||
 					item.fields['Country Name'] === filter.country.value) &&
 				(filter.category.value === 'All' ||
-					item.fields.Category.includes(filter.category.value))
+					item.fields.Category?.includes(filter.category.value))
 			)
 				return true;
 		}),
@@ -69,7 +69,7 @@ const filterAttractionData = ({ attractions, filter }) => {
 				(filter.country.value === 'All' ||
 					item.fields['Country Name'] === filter.country.value) &&
 				(filter.category.value === 'All' ||
-					item.fields.Category.includes(filter.category.value))
+					item.fields.Category?.includes(filter.category.value))
 			)
 				return true;
 		}),
@@ -78,7 +78,7 @@ const filterAttractionData = ({ attractions, filter }) => {
 				(filter.country.value === 'All' ||
 					item.fields['Country Name'] === filter.country.value) &&
 				(filter.category.value === 'All' ||
-					item.fields.Category.includes(filter.category.value))
+					item.fields.Category?.includes(filter.category.value))
 			)
 				return true;
 		}),
@@ -252,9 +252,9 @@ const InternationalPage = ({
 					<ShareBar
 						tweet={`The world is reopening and it's time to plan your first post-COVID vacation. Check out this interactive Global Reopening Tracker  🗺️ #headout #worldisreopening #travelagain`}
 						facebookQuote={`The world is reopening and it's time to plan your first post-COVID vacation.`}
-						facebookHashtags={`#headout #worldisreopening #travelagain`}
+						facebookHashtag={`#headout`}
 						shareUrl={pageUrl}
-						embedCode={`<div><iframe title='top-international-tourist-destinations-table' src='${getBaseUrl()}/top-tourist-destinations-table' frameBorder='0' width='100%' height='533' /><a href="${pageUrl}" style="display: block;margin-top: 16px;font-size: 12px;line-height: 19px;color: #666666;">Data compiled by{' '}<span style="color: #ec1943;">Headout</span></a></div>`}
+						embedCode={`<div><iframe title='top-international-tourist-destinations-table' src='${getBaseUrl()}/top-tourist-destinations-table' frameBorder='0' width='100%' height='533' /><a href="${pageUrl}" style="display: block;margin-top: 16px;font-size: 12px;line-height: 19px;color: #666666;">Data compiled by <span style="color: #ec1943;">Headout</span></a></div>`}
 					/>
 					<iframe
 						title='top-international-tourist-destinations-table'
@@ -277,11 +277,11 @@ const InternationalPage = ({
 					<ShareBar
 						tweet={`The world is reopening and it's time to plan your first post-COVID vacation. Check out this interactive Global Reopening Tracker  🗺️ #headout #worldisreopening #travelagain`}
 						facebookQuote={`The world is reopening and it's time to plan your first post-COVID vacation.`}
-						facebookHashtags={`#headout #worldisreopening #travelagain`}
+						facebookHashtag={`#headout`}
 						shareUrl={pageUrl}
 						embedCode={`<div><iframe title='top-attractions-tracker-table' src='${getBaseUrl()}/attractions-tracker-table${
 							isMobile ? '?mobile=1' : ''
-						}' frameBorder='0' width='100%' height='533' /><a href="${pageUrl}" style="display: block;margin-top: 16px;font-size: 12px;line-height: 19px;color: #666666;">Data compiled by{' '}<span style="color: #ec1943;">Headout</span></a></div>`}
+						}' frameBorder='0' width='100%' height='533' /><a href="${pageUrl}" style="display: block;margin-top: 16px;font-size: 12px;line-height: 19px;color: #666666;">Data compiled by <span style="color: #ec1943;">Headout</span></a></div>`}
 					/>
 					<iframe
 						title='airtable-embed'

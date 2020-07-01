@@ -37,7 +37,7 @@ const CountryCarousel = ({ countries, isMobile }) => {
 					.toLowerCase()}`}
 				target='_blank'
 			>
-				<img src={country.flagImage.url} alt={country.name} />
+				<img src={country.flagImage?.url} alt={country.name} />
 				<span>{displayCountryName}</span>
 			</CountryCard>
 		);

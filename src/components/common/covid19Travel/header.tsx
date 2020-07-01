@@ -101,7 +101,7 @@ export const HeaderLink: React.FC<{
 	href: string;
 	text: string;
 	target?: string;
-}> = ({ href, text, target = '' }) => {
+}> = ({ href, text, target = '_blank' }) => {
 	if (href[0] === '#') {
 		return <JumpLink to={href.slice(1, href.length)}>{text}</JumpLink>;
 	} else {
@@ -154,7 +154,7 @@ export const HeaderDropdown: React.FC<{
 				show={headerDropdown}
 			>
 				{links.map((link, index) => {
-					const target = link.target ? link.target : '';
+					const target = link.target ? link.target : '_blank';
 					if (link.href[0] === '#') {
 						return (
 							<JumpLink
