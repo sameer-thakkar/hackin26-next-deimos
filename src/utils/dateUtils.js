@@ -147,6 +147,10 @@ class DateUtils {
 
 	static getDurationInHours = (duration) => Math.round(duration / 60);
 
+	static getDateAfterXDays = (days) => {
+		return DateUtils.format(moment().add(days, 'days'), 'mmmm d, yyyy');
+	};
+
 	static toLocalDateTime = (dateStr, timeStr, originalTimezone) => {
 		const dateObj = moment
 			.tz(`${dateStr} ${timeStr}`, originalTimezone)

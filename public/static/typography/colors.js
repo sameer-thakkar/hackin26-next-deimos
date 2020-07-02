@@ -1,0 +1,27 @@
+/******************************
+ ** Colors
+ *******************************/
+
+const colors = {
+	PINK: '#ec1943',
+	LIGHT_PINK: '#ed5b78',
+	YELLOW: '#ffbb58',
+	GREEN: '#08841f',
+	LIGHT_GREEN: '#33b459',
+	CYAN: '#24a1b2',
+	CHARCOAL: '#545454',
+	PURPLE: '#7b68db',
+	WHITE: '#ffffff',
+	BLACK: '#000',
+	GREY: {
+		['9A']: '#9a9a9a',
+		E2: '#e2e2e2',
+		['44']: '#444',
+		F3: '#f3f3f3',
+		FE: '#fefefe'
+	},
+	DARK_BLUE: '#1A4D57',
+	GREEN_3: '#088943'
+};
+
+export default colors;

@@ -8,69 +8,62 @@ import LP from 'Components/core/common/localizedTags/localizedParagraph';
 import TourBasicPriceWrapper from 'Components/desktop/tourBasicPriceWrapper';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import FullWidthButton from 'Components/desktop/bookButton';
-import EmbedSvg from 'Components/core/common/embedSVG';
-import BestPriceGuaranteed from 'Components/desktop/bestPriceGuaranteed';
-import DiscountedFuturesPitch from 'Components/common/discountedFuturesPitch';
-import Conditional from 'Components/core/common/conditional';
 
 /* Constants */
 import { strings } from 'Constants/strings';
-import {
-	DISCOUNTED_FUTURES_COLORS,
-	DISCOUNTED_FUTURES_GIFS,
-} from 'Constants/constants';
 
-/* SVG */
-import ProductPageSvg from 'Static/svg/product-page.svg';
-
-const renderDiscountedFuturesPitch = () =>
-	Object.entries(
-		strings.DISCOUNTED_FUTURE.PITCH,
-	).map(([key, { HEADING, SUB_TEXT }]) => (
-		<DiscountedFuturesPitch
-			key={key}
-			pitchColor={DISCOUNTED_FUTURES_COLORS[key]}
-			gifURL={DISCOUNTED_FUTURES_GIFS[key]}
-			infoHeading={HEADING}
-			infoSubText={SUB_TEXT}
-		/>
-	));
-
-const renderDiscountedFuturesPitchPoints = () =>
-	Object.entries(
-		strings.DISCOUNTED_FUTURE.PITCH,
-	).map(([key, { HEADING }]) => <li key={key}>{HEADING}</li>);
+/* Utils */
+import DateUtils from 'Utils/dateUtils';
+import ProductUtils from 'Utils/productUtils';
 
 const FuturesBookingCard = ({
 	product,
 	onOpenDiscountedFuturesModal,
 	handleDiscountedFuturesCTA,
 	router,
+	booking,
 }) => {
-	const { listingPrice } = product;
+	const { listingPrice, discountedFuturesListingPrice } = product;
 	const {
 		query: { lang },
 	} = router;
+	const { bestDiscount } = discountedFuturesListingPrice;
+	const expiryDate = ProductUtils.getVariantRelatedExpiryDate({
+		product,
+		booking,
+	});
+	const nextDateForBooking = DateUtils.getDateAfterXDays(30);
 	return (
-		<div className={`futures-booking-card-container ${!listingPrice ? 'no-margin': ''}`}>
+		<div
+			className={`futures-card-container ${
+				!listingPrice ? 'no-margin' : ''
+			}`}
+		>
 			<LP className='info-heading'>
-				{strings.DISCOUNTED_FUTURE.HEADING}
+				{strings.DISCOUNTED_FUTURE.BANNER_HEADING}
 			</LP>
-			<ul className='info-sub-heading'>
-				{renderDiscountedFuturesPitchPoints()}
-			</ul>
+			<LP className='info-heading'>
+				{strings.formatString(
+					strings.DISCOUNTED_FUTURE.BANNER_SUBHEADING,
+					bestDiscount,
+				)}
+			</LP>
+			<div className='description-text-container'>
+				<LSpan className='description-text'>
+					{strings.formatString(
+						strings.DISCOUNTED_FUTURE.BANNER_DESCRIPTION,
+						nextDateForBooking,
+						expiryDate,
+					)}
+				</LSpan>
+			</div>
 			<div
 				className='info-more-container'
 				onClick={onOpenDiscountedFuturesModal}
 			>
 				<LSpan className='info-more'>
-					{strings.DISCOUNTED_FUTURE.KNOW_MORE}
+					{strings.DISCOUNTED_FUTURE.LEARN_MORE}
 				</LSpan>
-				<EmbedSvg
-					className='right-icon'
-					path={ProductPageSvg}
-					symbolID='right-arrow'
-				/>
 			</div>
 			<TourBasicPriceWrapper
 				product={product}
@@ -82,12 +75,6 @@ const FuturesBookingCard = ({
 				product={product}
 				lang={lang}
 			/>
-			<BestPriceGuaranteed />
-			<Conditional if={!listingPrice}>
-				<div className='discount-future-container'>
-					{renderDiscountedFuturesPitch()}
-				</div>
-			</Conditional>
 		</div>
 	);
 };
@@ -96,6 +83,7 @@ FuturesBookingCard.propTypes = {
 	product: PropTypes.object,
 	onOpenDiscountedFuturesModal: PropTypes.func,
 	handleDiscountedFuturesCTA: PropTypes.func,
+	booking: PropTypes.object,
 };
 
 export default withRouter(FuturesBookingCard);

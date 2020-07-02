@@ -15,7 +15,11 @@ import Gen from 'Utils/gen';
 /* SVGs */
 import ProductPageSvg from 'Static/svg/product-page.svg';
 
-const TourBasicPriceWrapper = ({ product, isDiscountedFutures }) => {
+const TourBasicPriceWrapper = ({
+	product,
+	isDiscountedFutures,
+	isDiscountedFuturesBanner,
+}) => {
 	const { currency, listingPrice, discountedFuturesListingPrice } = product;
 	const pricingObject = isDiscountedFutures
 		? discountedFuturesListingPrice
@@ -28,35 +32,55 @@ const TourBasicPriceWrapper = ({ product, isDiscountedFutures }) => {
 	} = pricingObject;
 	return (
 		<div className='basic-price-wrapper'>
-			{otherPricesExist && (
+			{(otherPricesExist) && (
 				<div className='from-text'>
-					<LSpan>{strings.BBC_FROM}</LSpan>
-				</div>
-			)}
-			<div className='listing-price'>
-				<div className='final-price-text'>
-					{Gen.formatPrice(finalPrice, currency)}
-				</div>
-				{originalPrice > finalPrice && (
-					<div className='original-price-text'>
-						{Gen.formatPrice(originalPrice, currency)}
-					</div>
-				)}
-			</div>
-			{bestDiscount >= 3 && (
-				<div className='listing-cta'>
-					<LSpan className='discount-percentage'>
-						{strings.formatString(
-							strings.BBC_BEST_DISCOUNT,
-							bestDiscount,
-						)}
-						<EmbedSvg
-							path={ProductPageSvg}
-							symbolID='currency-tease'
-						/>
+					<LSpan
+						className={`${
+							isDiscountedFuturesBanner ? 'banner-from-text' : ''
+						}`}
+					>
+						{strings.BBC_FROM}
 					</LSpan>
 				</div>
 			)}
+			<div className='price-discount-wrapper'>
+				<div className='listing-price'>
+					<div
+						className={`${
+							isDiscountedFuturesBanner
+								? ' final-price-text banner-final-price-text'
+								: 'final-price-text'
+						}`}
+					>
+						{Gen.formatPrice(finalPrice, currency)}
+					</div>
+					{originalPrice > finalPrice && (
+						<div
+							className={`${
+								isDiscountedFuturesBanner
+									? 'original-price-text banner-original-price-text'
+									: 'original-price-text'
+							}`}
+						>
+							{Gen.formatPrice(originalPrice, currency)}
+						</div>
+					)}
+				</div>
+				{bestDiscount >= 3 && !isDiscountedFuturesBanner && (
+					<div className='listing-cta'>
+						<LSpan className='discount-percentage'>
+							{strings.formatString(
+								strings.BBC_SAVE_DISCOUNT,
+								bestDiscount,
+							)}
+							<EmbedSvg
+								path={ProductPageSvg}
+								symbolID='currency-tease'
+							/>
+						</LSpan>
+					</div>
+				)}
+			</div>
 		</div>
 	);
 };
@@ -64,6 +88,7 @@ const TourBasicPriceWrapper = ({ product, isDiscountedFutures }) => {
 TourBasicPriceWrapper.propTypes = {
 	product: PropTypes.object,
 	isDiscountedFutures: PropTypes.bool,
+	isDiscountedFuturesBanner: PropTypes.bool,
 };
 
 export default TourBasicPriceWrapper;

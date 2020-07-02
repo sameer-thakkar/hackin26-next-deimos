@@ -13,7 +13,11 @@ import HtmlSection from 'Components/common/htmlSection';
 import ReviewSection from 'Components/mobile/reviewSection';
 import ProductUtils from 'Utils/productUtils';
 import { removeBodyScroll } from 'Utils/scrollUtils';
-import { CUSTOM_DIMENSIONS_KEYS, PAGE_TYPES } from 'Constants/constants';
+import {
+	CUSTOM_DIMENSIONS_KEYS,
+	PAGE_TYPES,
+	SAFETY_BANNERS_TYPE,
+} from 'Constants/constants';
 import Banner from 'Models/banner';
 import BannerCarousel from 'Components/mobile/bannerCarousel';
 import ContentOverlay from 'Components/mobile/contentOverlay';
@@ -46,6 +50,9 @@ import ProductPriceSection from 'Components/mobile/productPriceSection';
 import LP from 'Components/core/common/localizedTags/localizedParagraph';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import { withRouter } from 'next/router';
+import SafeBanner from 'Components/common/safeBanner';
+import SafeFlag from 'Components/common/safeFlag';
+import DateUtils from 'Utils/dateUtils';
 
 class ProductPageElements extends ProductPageBase {
 	static propTypes = {
@@ -73,6 +80,13 @@ class ProductPageElements extends ProductPageBase {
 	componentDidMount() {
 		super.componentDidMount();
 		this.sendAnalyticEvents();
+		const { router, onOpenSafetyDetailsModal } = this.props;
+		const {
+			query: { safeModalActive },
+		} = router;
+		if (safeModalActive) {
+			onOpenSafetyDetailsModal();
+		}
 	}
 
 	componentWillUnmount() {
@@ -276,11 +290,6 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
-	renderDiscountedFuturesPitch = () =>
-		Object.entries(
-			strings.DISCOUNTED_FUTURE.PITCH,
-		).map(([key, { HEADING }]) => <li key={key}>{HEADING}</li>);
-
 	render() {
 		const {
 			product,
@@ -295,6 +304,7 @@ class ProductPageElements extends ProductPageBase {
 			cookies,
 			onOpenDiscountedFuturesModal,
 			pricing,
+			booking,
 		} = this.props;
 		const {
 			overlayVisible,
@@ -314,7 +324,6 @@ class ProductPageElements extends ProductPageBase {
 			highlights,
 			faq,
 			cancellation,
-			hasFreeCancellation,
 			adhoc,
 			ticketDeliveryInfo: ticketInfo,
 			inclusions,
@@ -326,6 +335,8 @@ class ProductPageElements extends ProductPageBase {
 			discountedFuturesListingPrice,
 			currency,
 			listingPrice,
+			hasFreeCancellation,
+			allTags,
 		} = product;
 		const { longitude, latitude } = startLocation;
 		const isDigitalExperienceProduct = ProductUtils.isDigitalExperienceProduct(
@@ -345,6 +356,11 @@ class ProductPageElements extends ProductPageBase {
 		} = reviewsDetails;
 		const disableTranslate = this.shouldDisableTranslate();
 		const { vendorSanitaryInfo, vendorSanitaryImages } = product;
+		const expiryDate = ProductUtils.getVariantRelatedExpiryDate({
+			product,
+			booking,
+		});
+		const nextDateForBooking = DateUtils.getDateAfterXDays(30);
 		return (
 			<div
 				key='content-page'
@@ -353,13 +369,22 @@ class ProductPageElements extends ProductPageBase {
 				<HelmetUtilities {...helmetFunctions} />
 				{imageUploads.size > 0 ? (
 					<div className='banner-container'>
-						{isDigitalExperienceProduct ? (
-							<FloatingRibbon string={strings.ONLINE} />
-						) : (
+						<Conditional
+							if={!ProductUtils.isSafetyDetailsExists(allTags)}
+						>
 							<FreeCancellationRibbon
 								hasFreeCancellation={hasFreeCancellation}
 							/>
-						)}
+						</Conditional>
+						<Conditional
+							if={ProductUtils.isSafetyDetailsExists(allTags)}
+						>
+							<SafeFlag shadow isProductPage isMobile />
+						</Conditional>
+						{isDigitalExperienceProduct ? (
+							<FloatingRibbon string={strings.ONLINE} />
+						) : null}
+
 						<BannerCarousel
 							banners={this.getBanners()}
 							className='main-page-banner'
@@ -376,8 +401,24 @@ class ProductPageElements extends ProductPageBase {
 						disableTranslate={true}
 						cookies={cookies}
 					/>
+					<Conditional
+						if={ProductUtils.isSafetyDetailsExists(allTags)}
+					>
+						<div className='safe-banner-wrapper'>
+							<SafeBanner
+								isMobile
+								type={SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE}
+								heading={strings.SAFE_EXPERIENCE.HEADING}
+								description={
+									strings.SAFE_EXPERIENCE
+										.EXPERIENCE_DESCRIPTION
+								}
+							/>
+						</div>
+					</Conditional>
 					<Conditional if={discountedFuturesListingPrice}>
 						<FuturesBookingCard
+							booking={booking}
 							product={product}
 							onOpenDiscountedFuturesModal={
 								onOpenDiscountedFuturesModal
@@ -435,7 +476,7 @@ class ProductPageElements extends ProductPageBase {
 										<LSpan className={'heading'}>
 											{
 												strings.DISCOUNTED_FUTURE
-													.INFO_HEADING
+													.GO_WHENEVER
 											}
 										</LSpan>
 										<ProductPriceSection
@@ -444,9 +485,16 @@ class ProductPageElements extends ProductPageBase {
 												discountedFuturesListingPrice
 											}
 										/>
-										<ul className='pitch-section'>
-											{this.renderDiscountedFuturesPitch()}
-										</ul>
+										<div className='description-text-container'>
+											<LSpan className='description-text'>
+												{strings.formatString(
+													strings.DISCOUNTED_FUTURE
+														.BANNER_DESCRIPTION,
+													nextDateForBooking,
+													expiryDate,
+												)}
+											</LSpan>
+										</div>
 										<div
 											className='button-container futures'
 											onClick={() =>
@@ -459,7 +507,7 @@ class ProductPageElements extends ProductPageBase {
 											<LSpan>
 												{
 													strings.DISCOUNTED_FUTURE
-														.CTA_TEXT
+														.CTA_GET_THIS
 												}
 											</LSpan>
 										</div>
@@ -725,5 +773,5 @@ class ProductPageElements extends ProductPageBase {
 	}
 }
 
-const ProductPage = withRouter(connectProductPage(ProductPageElements));
-export default withCookies(ProductPage);
+const ProductPage = connectProductPage(ProductPageElements);
+export default withRouter(withCookies(ProductPage));

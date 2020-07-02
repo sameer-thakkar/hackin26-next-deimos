@@ -6,7 +6,7 @@ import BannerCarousel from 'Components/mobile/bannerCarousel';
 import SearchBox from 'Components/common/searchBox';
 import {
 	BANNER_IMAGE_URLS_MOBILE,
-	PAGE_TYPES,
+	PAGE_TYPES, SAFETY_BANNERS_TYPE,
 	SEARCH_LOCATION,
 	SORT_TYPE,
 } from 'Constants/constants';
@@ -26,6 +26,7 @@ import ProductCardGrid from 'Components/mobile/productCardGrid';
 import CategoryCardList from 'Components/mobile/categoryCardList';
 import HelmetUtilities from 'Utils/helmetUtils';
 import EmergencyBanner from 'Components/common/emergencyBanner';
+import SafeBanner from 'Components/common/safeBanner';
 
 class HomePage extends React.Component {
 	static propTypes = {
@@ -105,6 +106,14 @@ class HomePage extends React.Component {
 						citiesMap={citiesMap}
 						imageInView={4}
 						showViewAll={true}
+					/>
+				</div>
+				<div className='feed-container'>
+					<SafeBanner
+						isMobile
+						type={SAFETY_BANNERS_TYPE.CITY_PAGE}
+						heading={strings.SAFE_EXPERIENCE.HEADING}
+						description={strings.SAFE_EXPERIENCE.GENERAL_DESCRIPTION}
 					/>
 				</div>
 				<div className='feed-container no-top-padding'>

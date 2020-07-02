@@ -23,7 +23,7 @@ import Heading from 'Components/common/heading';
 import {
 	BANNER_IMAGE_URLS_MOBILE,
 	BANNERS_PLATFORM,
-	PAGE_TYPES,
+	PAGE_TYPES, SAFETY_BANNERS_TYPE,
 	SEARCH_LOCATION,
 	SORT_TYPE,
 } from 'Constants/constants';
@@ -37,6 +37,8 @@ import AnalyticsUtils from 'Utils/analyticsUtils';
 import LH1 from 'Components/core/common/localizedTags/localizedHeading1';
 import LH2 from 'Components/core/common/localizedTags/localizedHeading2';
 import EmergencyBanner from 'Components/common/emergencyBanner';
+import SafeBanner from 'Components/common/safeBanner';
+import Conditional from 'Components/core/common/conditional';
 
 class CitiesPageElements extends React.PureComponent {
 	static propTypes = {
@@ -173,9 +175,16 @@ class CitiesPageElements extends React.PureComponent {
 						imagesInView={4}
 					/>
 				</div>
-				<div className='feed-seperator'>
-					<hr />
-				</div>
+				<Conditional if={!isDigitalExperienceCity}>
+					<div className='feed-container'>
+						<SafeBanner
+							isMobile
+							type={SAFETY_BANNERS_TYPE.CITY_PAGE}
+							heading={strings.SAFE_EXPERIENCE.HEADING}
+							description={strings.SAFE_EXPERIENCE.GENERAL_DESCRIPTION}
+						/>
+					</div>
+				</Conditional>
 				<div className='feed-container'>
 					<Heading
 						headingDesc={

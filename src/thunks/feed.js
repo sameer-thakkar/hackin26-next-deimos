@@ -1,4 +1,4 @@
-import { receiveCategories, receiveCategoryMap } from 'Actions/category';
+import { receiveCategories, receiveCategoryMap, receiveSafetyCategory } from 'Actions/category';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
 import StateUtils from 'Utils/stateUtils';
@@ -10,6 +10,7 @@ import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
 } from 'Utils/fetchUtils';
+import ProductUtils from 'Utils/productUtils';
 
 export const fetchCategoryFeed = ({ categoryId, depth = 1, lang = 'en' }) => (
 	dispatch,
@@ -29,6 +30,13 @@ export const fetchCategoryFeed = ({ categoryId, depth = 1, lang = 'en' }) => (
 		.then(response => response.json())
 		.then(json => {
 			// NOTE: its important that category-map goes after products & categories
+			const productMap = json.products;
+			const ifSafetyProductsExists = ProductUtils.ifProductIncludesSafetyDetails(productMap);
+			if(ifSafetyProductsExists){
+				dispatch(receiveSafetyCategory({
+					categoryId
+				}))
+			}
 			dispatch(receiveProducts({ productCards: json.products }));
 			dispatch(
 				receiveCategories({

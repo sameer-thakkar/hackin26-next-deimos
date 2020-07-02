@@ -29,7 +29,7 @@ import BannerCarousel from 'Components/desktop/bannerCarousel';
 import CitySelectorSearchStrip from 'Components/common/citySelectorSearchStrip';
 import {
 	BANNERS_PLATFORM,
-	PAGE_TYPES,
+	PAGE_TYPES, SAFETY_BANNERS_TYPE,
 	SEARCH_LOCATION,
 	SORT_TYPE,
 } from 'Constants/constants';
@@ -42,6 +42,7 @@ import AnalyticsUtils from 'Utils/analyticsUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/hostUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import EmergencyBanner from 'Components/common/emergencyBanner';
+import SafeBanner from 'Components/common/safeBanner';
 import StayHomeGiftBanner from './stayHomeGiftBanner';
 import Conditional from 'Components/core/common/conditional';
 
@@ -168,6 +169,15 @@ class CitiesPageElements extends React.Component {
 						query={query}
 						lang={lang}
 					/>
+					<Conditional if={!isDigitalExperienceCity}>
+						<div className='core-column-container'>
+							<SafeBanner
+								type={SAFETY_BANNERS_TYPE.CITY_PAGE}
+								heading={strings.SAFE_EXPERIENCE.HEADING}
+								description={strings.SAFE_EXPERIENCE.GENERAL_DESCRIPTION}
+							/>
+						</div>
+					</Conditional>
 					{recommendedProductIds && recommendedProductIds.size > 0 ? (
 						<div className='core-column-container'>
 							<FeedSectionHeader

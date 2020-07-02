@@ -74,6 +74,7 @@ export const EN = {
 	// bookButtonCard.jsx
 	BBC_FROM: 'from',
 	BBC_BEST_DISCOUNT: 'Up to {0}% off',
+	BBC_SAVE_DISCOUNT: 'You save {0}%',
 	BBC_CTA_SELECT_DATE: 'Select a date',
 	BBC_CTA_PICK_DATE: 'Pick a date',
 	BBC_BEST_PRICE: 'Best price guaranteed',
@@ -93,6 +94,7 @@ export const EN = {
 
 	// contentBookButton.jsx
 	CBB_CHECK_AVAIL: 'CHECK AVAILABILITY',
+	CBB_BOOK_NOW: 'Book Now',
 	CBB_CTA: "Let's Go",
 
 	// supportcard.jsx, PPSC , pp-> Product page
@@ -1265,12 +1267,18 @@ export const EN = {
 		VALIDITY: 'Your Credits are valid forever',
 	},
 	DISCOUNTED_FUTURE: {
-		INFO_HEADING: 'Reserve for Later, Travel Whenever and Save Always',
+		INFO_HEADING: 'Book now, save money & go whenever',
 		INFO_SUBHEADING:
 			'Buy discounted vouchers and visit anytime until {0}. Save money & support travel industry!',
 		HEADING: 'Book Now, Experience Whenever',
 		KNOW_MORE: 'Know More',
-		CTA_TEXT: 'Reserve for Later',
+		CTA_TEXT: 'Book Now, Go Whenever',
+		BOOK_NOW_GO: 'Book Now, Go Whenever',
+		CTA_GET_THIS: 'Get This',
+		BANNER_HEADING: 'Not sure about your dates?',
+		BANNER_SUBHEADING: 'Book now, save {0}% & go whenever.',
+		BANNER_DESCRIPTION:
+			'Book this experience at a discount & get the freedom to pick your exact slot later. Applies for any slot after {0}. Voucher is valid until {1}',
 		CHECK_AVAILABILITY: 'Check Availability',
 		SELECT_DATE_TIME: 'Select a specific date for your booking',
 		PITCH: {
@@ -1290,8 +1298,9 @@ export const EN = {
 					"All of us have always wanted to travel the world and the next couple of years is the best time to make this happen - let's do this!",
 			},
 		},
+		GO_WHENEVER: 'Buy Now, Save Money & Go Whenever',
 		BANNER: {
-			TEXT: 'How “Reserve for later” works.',
+			TEXT: 'Book now, go whenever.',
 			CTA: 'Learn More',
 		},
 		FAQ: 'FAQ’s',
@@ -1306,7 +1315,7 @@ export const EN = {
 				VOUCHER: {
 					HEADING: 'Buy your voucher',
 					SUB_TEXT:
-						"All experiences under 'Buy Now, Headout Later' can be bought as a flexible voucher at a steep discount and can be redeemed anytime before {0}.",
+						"All experiences under 'Book Now, Go Whenever' can be bought as a flexible voucher at a steep discount and can be redeemed anytime before {0}.",
 				},
 				REDEEM: {
 					HEADING: 'Redeem and reserve whenever you are ready',
@@ -1323,19 +1332,19 @@ export const EN = {
 		FAQ_QUESTIONS: {
 			PARAGRAPH: {
 				WORKING: {
-					QUESTION: 'What is Reserve for later option?',
+					QUESTION: 'What is the “Book Now, Go whenever” option?',
 					ANSWER:
 						'Headout now allows you the comfort of booking your favourite experiences, attractions, entertainment tickets without committing to the date and time. You can now buy the eligible products on Headout.com and choose to visit or consume the experience at any future date till 31st December 2021 as per your convenience. All products under this option are at special discounts. Once you are ready to travel and experience the products purchased - you can "Exercise" the booking by choosing a specific date & time slot for the same via Headout.com.',
 				},
 				DATE_TIME: {
 					QUESTION:
-						'How can I buy or use Reserve for later option on Headout.com? Which products are eligible for the reserve for later option? ',
+						'How can I buy or use the “Book Now, Go whenever” option on Headout.com? Which products are eligible under this option? ',
 					ANSWER:
-						"For eligible products on Headout.com, you can choose the option of 'Reserve for later' on the website. You don't have to select the date & time of visit right away, you can choose any time & date as per your convenience at a later date.",
+						"For eligible products on Headout.com, you can choose the option of “Book Now, Go whenever” on the website. You don't have to select the date & time of visit right away, you can choose any time & date as per your convenience at a later date.",
 				},
 				USAGE: {
 					QUESTION:
-						'When can I exercise or use the Reserve for later  bookings?',
+						'When can I exercise or use the “Book Now, Go whenever”  bookings?',
 					ANSWER:
 						'You can exercise these bookings by finalising the date, time of your visit any time after 30 days from the date of purchase or the venue open date, whichever is later.',
 				},
@@ -1343,16 +1352,16 @@ export const EN = {
 					QUESTION:
 						'What is the cancellation policy for these bookings?',
 					ANSWER:
-						'You can not amend or cancel the bookings made under Reserve for later option.',
+						'You can not amend or cancel the bookings made under “Book Now, Go whenever” option.',
 				},
 			},
 			BULLETS_POINT: {
 				LIMITS: {
 					QUESTION:
-						'Are there any restrictions or limits on purchase or use of the Reserve for later bookings?',
+						'Are there any restrictions or limits on purchase or use of the “Book Now, Go whenever” bookings? ',
 					ANSWER: [
-						'Any discount coupon/ code will not be applicable for "Reserve for later" purchases.',
-						'Cashback or headout credits in your Headout wallet can not be used to book/ purchase any experience under Reserve for later option.',
+						'Any discount coupon/ code will not be applicable for "Book Now, Go whenever" purchases.',
+						'Cashback or headout credits in your Headout wallet can not be used to book/ purchase any experience under Book Now, Go whenever option.',
 						'Once you exercise this booking by choosing a date & time for such booking, you can not amend or cancel the booking. Exercised bookings will not be eligible for any refund as well.',
 					],
 				},
@@ -1360,7 +1369,7 @@ export const EN = {
 					QUESTION: 'How do I exercise these bookings?',
 					ANSWER: [
 						'You will receive a receipt and a voucher of your booking for the selected product upon successful completion of the payment.',
-						'Once the venue or selected product opens for visit, you will receive an email booking link. Using this link you can select your preferred date & time for the booking i.e. exercise the booking under Reserve for later option. ',
+						'Once the venue or selected product opens for visit, you will receive an email booking link. Using this link you can select your preferred date & time for the booking i.e. exercise the booking under Book Now, Go whenever option. ',
 						'Once you select the preferred date & time and thereby exercise the booking, you will receive a confirmation voucher & ticket for the same via email.  ',
 						'Visit the venue on the selected date & time and enjoy the experience you have chosen.',
 					],
@@ -1368,9 +1377,8 @@ export const EN = {
 			},
 		},
 		REGULAR_BOOKING: {
-			HEADING: 'Headout Now',
-			SUB_TEXT:
-				'Select a date to make your booking. You you won’t be able to change dates for your bookings later.',
+			HEADING: 'Book Now',
+			SUB_TEXT: 'Select a date or time slot to book your experience.',
 		},
 		LEARN_MORE: 'Learn More',
 		CONFIRMATION_PAGE: {
@@ -1389,6 +1397,121 @@ export const EN = {
 					HEADING: 'Visit the venue',
 				},
 			},
+		},
+	},
+	SAFE_EXPERIENCE: {
+		HEADING: 'Best Safety Standards',
+		SHORT_HEADING: 'Best safety standards in place',
+		MOBILE_HEADING: 'Safe Experiences by Headout',
+		GENERAL_DESCRIPTION: {
+			START: 'Headout has launched ',
+			MID: 'Safe Experiences',
+			END:
+				'. Any experience with this badge has been verified to follow the best safety standards as per WHO guidelines.',
+		},
+		CTA_TEXT: 'Safety Details',
+		EXPERIENCE_DESCRIPTION:
+			'This experience has been verified to follow best safety standards in compliance with local regulations and WHO',
+		FLAG_TEXT: 'Best Safety',
+		MODAL: {
+			HEADING: 'Safe Experiences by Headout',
+			SUB_HEADING:
+				"Headout is working with our partners all over the globe to implement the best safety standards as per WHO guidelines. All the measures taken on ground have been verified and displayed here. It's time to enjoy the world around us again.",
+			DETAILS: {
+				SAFETY_MASK_DEFAULT: {
+					HEADING: 'Everyone wears masks for your safety',
+					DESCRIPTION:
+						'Our partners who have been verified as a Safe Experience follow local regulations in place around face masks. If mandatory, all guests and staff members will wear masks. They take every step possible to ensure your comfort and safety.',
+				},
+				SAFETY_MASK_STAFF: {
+					HEADING: 'Everyone wears masks for your safety',
+					DESCRIPTION:
+						'All staff members at this experience wear face masks to ensure you can have all the fun minus all the worry.',
+				},
+				SAFETY_MASK_GUEST: {
+					HEADING: 'Everyone wears masks for your safety',
+					DESCRIPTION:
+						'Masks are mandatory for all guests in this experience. This helps everyone have a great time with utmost safety.',
+				},
+				SAFETY_MASK_BOTH: {
+					HEADING: 'Everyone wears masks for your safety',
+					DESCRIPTION:
+						'Masks are mandatory for all guests and staff members in this experience. This helps everyone have a great time with utmost safety.',
+				},
+				SAFETY_TEMPERATURE_STAFF: {
+					HEADING: 'Temperature checks in place',
+					DESCRIPTION:
+						'All staff members are checked for high temperature multiple times. Entry for any member above the prescribed limit is restricted and they are asked to stay at home to recover.',
+				},
+				SAFETY_TEMPERATURE_GUEST: {
+					HEADING: 'Temperature checks in place',
+					DESCRIPTION:
+						'All guests will have their temperature checked at the start of the experience to ensure safety for all. ',
+				},
+				SAFETY_TEMPERATURE_DEFAULT: {
+					HEADING: 'Temperature checks in place',
+					DESCRIPTION:
+						'All guests will have their temperature checked at the start of the experience to ensure safety for all. All staff members are checked for high temperature multiple times a day.',
+				},
+				SAFETY_HANDWASH: {
+					HEADING:
+						'Handwash and sanitation facilities available throughout',
+					DESCRIPTION:
+						"As a safe experience, you will have access to handwash and sanitation stations throughout your time here. We've got you covered. ",
+				},
+				SAFETY_CLEANED_EQUIPMENTS: {
+					HEADING: 'All equipments and surfaces are sanitized',
+					DESCRIPTION:
+						'All the equipments available during your experience are thoroughly sanitized after every single use. Always.',
+				},
+				SAFETY_CLEANED_VEHICLES: {
+					HEADING: 'All vehicles are sanitized',
+					DESCRIPTION:
+						'All the vehicles available during your experience are thoroughly sanitized after every single use. Always',
+				},
+				SAFETY_CLEANED_DEFAULT: {
+					HEADING: 'All equipments and surfaces are sanitized',
+					DESCRIPTION:
+						'All equipments, vehicles and high-touch areas are sanitized after every single use. Just sit back and enjoy.',
+				},
+				SAFETY_TRAINED_STAFF: {
+					HEADING: 'Staff is trained on WHO guidelines',
+					DESCRIPTION:
+						'The staff available throughout the experience are trained as per WHO guidelines and equipped to handle any emergency that comes their way.',
+				},
+				SAFETY_SOCIAL_DISTANCING_DEFAULT: {
+					HEADING: 'Social distancing guidelines are being followed',
+					DESCRIPTION:
+						'Social distancing guidelines are being adhered to at all times through this experience. To enforce this, there might be capacity restrictions and group limits in place. Breathe easy.',
+				},
+				SAFETY_SOCIAL_DISTANCING: {
+					HEADING: 'Social distancing guidelines are being followed',
+					DESCRIPTION:
+						'Social distancing guidelines are being adhered to at all times through this experience.',
+				},
+				SAFETY_RESTRICTED_CAPACITY: {
+					HEADING: 'Social distancing guidelines are being followed',
+					DESCRIPTION:
+						'Social distancing guidelines are applicable throughout this experience. Capacity restrictions are in place to ensure social distancing.',
+				},
+				SAFETY_SOCIAL_DISTANCING_NO_GROUPS: {
+					HEADING: 'Social distancing guidelines are being followed',
+					DESCRIPTION:
+						"Social distancing guidelines are being adhered to at all times through this experience. In the same light, large groups aren't allowed here.",
+				},
+				SAFETY_RESTRICTED_CAPACITY_NO_GROUPS: {
+					HEADING: 'Social distancing guidelines are being followed',
+					DESCRIPTION:
+						"Social distancing guidelines are applicable throughout this experience. Capacity restrictions are in place to ensure social distancing. In the same light, large groups aren't allowed here.",
+				},
+				SAFETY_CONTACTLESS: {
+					HEADING: 'Contactless entry with zero hassles ',
+					DESCRIPTION:
+						"It's 2020 and you should be able to enjoy your experience without having to touch anything or anyone. And you can.",
+				},
+			},
+			BATCH_DESCRIPTION:
+				'This badge on an experience confirms that safety standards have been verified by Headout',
 		},
 	},
 };

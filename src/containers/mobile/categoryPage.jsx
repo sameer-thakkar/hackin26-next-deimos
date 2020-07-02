@@ -13,7 +13,7 @@ import ProductCardInfiniteScrollWithTrust from 'Components/mobile/productCardInf
 import CategoryTopCard from 'Components/common/categoryTopCard';
 import DangerousHTML from 'Components/core/common/dangerousHTML';
 import EmbedSvg from 'Components/core/common/embedSVG';
-import { PAGE_TYPES, SORT_ORDER, SORT_TYPE } from 'Constants/constants';
+import { PAGE_TYPES, SAFETY_BANNERS_TYPE, SORT_ORDER, SORT_TYPE } from 'Constants/constants';
 import Analytics from 'Utils/analytics';
 import Filters from 'Components/mobile/filters';
 import FAB from 'Components/core/common/fAB';
@@ -25,6 +25,8 @@ import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import AnalyticsUtils from 'Utils/analyticsUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
+import SafeBanner from 'Components/common/safeBanner';
+import Conditional from 'Components/core/common/conditional';
 
 const { POPULARITY, PRICE } = SORT_TYPE;
 const { ASC, DESC } = SORT_ORDER;
@@ -285,14 +287,25 @@ class CategoryPageElements extends React.PureComponent {
 			categoryId,
 			helmetFunctions,
 			location,
+			safeCategoryIds
 		} = this.props;
 		if (!city) return null;
 		const metaDataContent = this.getMetaDataContent();
+
 		return (
 			<div className='tourlist-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
 				<div className='top-category-card-wrapper'>
 					{this.getTopCategoryCard()}
+					<Conditional if={safeCategoryIds.includes(categoryId)}>
+						<div className='safe-banner-wrapper'>
+							<SafeBanner
+								isMobile
+								type={SAFETY_BANNERS_TYPE.CATEGORY_PAGE}
+								heading={strings.SAFE_EXPERIENCE.MOBILE_HEADING}
+							/>
+						</div>
+					</Conditional>
 				</div>
 				<FilterTags location={location} />
 				<div className='results-head'>
@@ -427,7 +440,7 @@ const mapStateToProps = (state, ownProps) => {
 	const isFetching =
 		state.getIn(['productList', cityCode, apiQueryParams, 'isFetching']) ||
 		false;
-
+	const safeCategoryIds = StateUtils.getSafeCategoryIds(state);
 	return {
 		location,
 		params,
@@ -444,6 +457,7 @@ const mapStateToProps = (state, ownProps) => {
 		filters,
 		isFetching,
 		categoryId,
+		safeCategoryIds
 	};
 };
 

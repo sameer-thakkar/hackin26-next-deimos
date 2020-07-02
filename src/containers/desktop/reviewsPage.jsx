@@ -18,6 +18,7 @@ import { handleDiscountedFuturesCTA } from 'Containers/common/productPage';
 import SideBarAlert from 'Components/desktop/sideBarAlert';
 import { ALERT_TYPE, INVENTORY_ALERT } from 'Constants/constants';
 import { sendAlertData } from 'Utils/subscriptionUtils';
+import Sticky from 'Components/core/common/sticky';
 
 class ReviewsPageElements extends ReviewsPageBase {
 	userReviews = ReviewUtils.getReviewsWithImageUrls(
@@ -35,7 +36,8 @@ class ReviewsPageElements extends ReviewsPageBase {
 			host,
 			onOpenDiscountedFuturesModal,
 			helmetFunctions,
-			cookies
+			cookies,
+			booking
 		} = this.props;
 		if (!product || !reviews) {
 			return <PageLoader />;
@@ -82,52 +84,63 @@ class ReviewsPageElements extends ReviewsPageBase {
 								) : null}
 							</div>
 						</div>
-						<div style={{ width: '32em' }}>
-							<div className='product-wrapper-right'>
-								<Conditional if={discountedFuturesListingPrice}>
-									<FuturesBookingCard
-										product={product}
-										onOpenDiscountedFuturesModal={
-											onOpenDiscountedFuturesModal
+						<div style={{ width: '33em', marginLeft: '1px' }}>
+							<Sticky>
+								<div className='product-wrapper-right'>
+									<Conditional if={listingPrice}>
+										<BookButtonCard
+											cookies={cookies}
+											product={product}
+											host={host}
+										/>
+									</Conditional>
+									<Conditional
+										if={
+											discountedFuturesListingPrice &&
+											!listingPrice
 										}
-										handleDiscountedFuturesCTA={
-											handleDiscountedFuturesCTA
-										}
-									/>
-								</Conditional>
-								<Conditional if={listingPrice}>
-									<BookButtonCard
-										cookies={cookies}
-										product={product}
-										host={host}
-									/>
-								</Conditional>
-								{isInventoryAvailable ||
-								isDiscountedFuturesAvailable ?
-									''
-								 : (
-									<SideBarAlert
-										tourId={id}
-										imageSvgSymbol='emailBox'
-										alertHeader={
-											INVENTORY_ALERT.ALERT_HEADER
-										}
-										alertContent={
-											INVENTORY_ALERT.ALERT_CONTENT
-										}
-										buttonText={INVENTORY_ALERT.BUTTON_TEXT}
-										buttonColor={
-											INVENTORY_ALERT.BUTTON_COLOR
-										}
-										sendAlertData={sendAlertData}
-										alertType={
-											ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT
-										}
-										currentCityCode={code}
-									/>
-								)}
-								<HeadoutPitch host={host} />
-							</div>
+									>
+										<FuturesBookingCard
+											product={product}
+											onOpenDiscountedFuturesModal={
+												onOpenDiscountedFuturesModal
+											}
+											handleDiscountedFuturesCTA={
+												handleDiscountedFuturesCTA
+											}
+											booking={booking}
+										/>
+									</Conditional>
+									{isInventoryAvailable ||
+									isDiscountedFuturesAvailable ? (
+										''
+									) : (
+										<SideBarAlert
+											tourId={id}
+											imageSvgSymbol='emailBox'
+											alertHeader={
+												INVENTORY_ALERT.ALERT_HEADER
+											}
+											alertContent={
+												INVENTORY_ALERT.ALERT_CONTENT
+											}
+											buttonText={
+												INVENTORY_ALERT.BUTTON_TEXT
+											}
+											buttonColor={
+												INVENTORY_ALERT.BUTTON_COLOR
+											}
+											sendAlertData={sendAlertData}
+											alertType={
+												ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT
+											}
+											currentCityCode={code}
+										/>
+									)}
+									{/*<SupportCard currentCity={this.props.currentCity} />*/}
+									<HeadoutPitch host={host} />
+								</div>
+							</Sticky>
 						</div>
 					</div>
 				</div>

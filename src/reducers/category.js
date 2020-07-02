@@ -8,6 +8,7 @@ const initialState = new CategoryStore({
 	byId: fromJS({}),
 	byCityCode: fromJS({}),
 	categoryMap: fromJS({}),
+	safetyCategories: new List([]),
 	status: fromJS({}),
 });
 
@@ -18,6 +19,13 @@ export const categoryStore = (state = initialState, action) => {
 			return state.mergeIn(
 				['status', 'isFetching'],
 				new Map().set(statusKey, true),
+			);
+		}
+		case categoryActions.SET_SAFE_CATEGORIES: {
+			const { categoryId } = action;
+			return state.mergeIn(
+				['safetyCategories'],
+				new List([categoryId]),
 			);
 		}
 		case categoryActions.RECEIVE_CATEGORY_MAP: {

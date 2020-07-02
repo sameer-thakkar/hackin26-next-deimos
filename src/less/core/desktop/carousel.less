@@ -42,6 +42,9 @@
 		bottom: 1em;
 		z-index: 2;
 		text-align: center;
+		&.modal-carousel-indicator{
+			bottom: 6em;
+		}
 
 		.core-carousel-dot {
 			display: inline-block;
@@ -82,12 +85,28 @@
 	}
 	.core-carousel-arrow-right {
 		right: 2em;
+		&.modal-carousel-arrow-right{
+			right: -2em;
+			width: 3em;
+			height: 3em;
+			background-color: @white;
+			top: 20em;
+			box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+		}
 		svg {
 			transform: translateX(1.5px);
 		}
 	}
 	.core-carousel-arrow-left {
 		left: 2em;
+		&.modal-carousel-arrow-left{
+			left: -2em;
+			width: 3em;
+			height: 3em;
+			background-color: @white;
+			top: 20em;
+			box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+		}
 		svg {
 			transform: translateX(-1.5px);
 		}

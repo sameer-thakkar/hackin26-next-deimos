@@ -10,7 +10,7 @@ import Category from 'Components/common/category';
 import HtmlSection from 'Components/common/htmlSection';
 import ProductCardGrid from 'Components/common/productCardGrid';
 import ViewAllProducts from 'Components/common/viewAllProducts';
-import { PAGE_TYPES } from 'Constants/constants';
+import { PAGE_TYPES, SAFETY_BANNERS_TYPE } from 'Constants/constants';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchCities } from 'Thunks/city';
 import { changePage } from 'Actions/page';
@@ -24,6 +24,8 @@ import PageLoader from 'Components/core/common/pageLoader';
 import Image from 'Components/core/common/image';
 import AnalyticsUtils from 'Utils/analyticsUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
+import SafeBanner from 'Components/common/safeBanner';
+import { strings } from 'Constants/strings';
 
 class SuperCategoryPageElements extends React.PureComponent {
 	static propTypes = {
@@ -188,6 +190,8 @@ class SuperCategoryPageElements extends React.PureComponent {
 			bestSellersProductIds,
 			location,
 			helmetFunctions,
+			safeCategoryIds,
+			categoryId
 		} = this.props;
 		const {
 			query: { lang },
@@ -200,7 +204,7 @@ class SuperCategoryPageElements extends React.PureComponent {
 			cityCode,
 			heading,
 			subtext,
-			longFormDescription,
+			longFormDescription
 		} = superCategory;
 		const bestSellerUrl = `${CategoryUtils.getCategoryUrl({
 			category: superCategory,
@@ -241,6 +245,14 @@ class SuperCategoryPageElements extends React.PureComponent {
 							{this.getCircularCategories()}
 						</div>
 					</div>
+					<Conditional if={safeCategoryIds.includes(categoryId)}>
+						<div className='core-column-container safe-banner-container'>
+							<SafeBanner
+								type={SAFETY_BANNERS_TYPE.CATEGORY_PAGE}
+								heading={strings.SAFE_EXPERIENCE.SHORT_HEADING}
+							/>
+						</div>
+					</Conditional>
 					<div className='core-column-container'>
 						<div className='core-content-section-separator' />
 						<FeedSectionHeader title='Bestsellers' />
@@ -297,7 +309,7 @@ const mapStateToProps = (state, ownProps) => {
 	const bestSellersParams = CategoryUtils.getParams(superCategory);
 	const bestSellersProductIds = getProductIds(bestSellersParams);
 	const categoryMap = StateUtils.getCategoryMap(state);
-
+	const safeCategoryIds = StateUtils.getSafeCategoryIds(state);
 	return {
 		bestSellersProductIds,
 		citiesMap: StateUtils.getCitiesMap(state),
@@ -307,6 +319,7 @@ const mapStateToProps = (state, ownProps) => {
 		categoryId,
 		location,
 		params,
+		safeCategoryIds
 	};
 };
 

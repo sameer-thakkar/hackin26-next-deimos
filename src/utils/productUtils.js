@@ -1,6 +1,6 @@
 import { fromJS, List, Map } from 'immutable';
 import {
-	ACTIVE_LANGUAGE_CODES,
+	ACTIVE_LANGUAGE_CODES, CLUBBED_SAFETY_TAGS, DEFAULT_SAFETY_TYPES,
 	DESCRIPTOR_MAP,
 	FLEXIBLE_START_TIME,
 	PRODUCT_TAG_TYPE,
@@ -112,6 +112,29 @@ class ProductUtils {
 		const { allTags } = productCard;
 		return allTags.filter((x) => x.includes('BROAD')).size > 0;
 	}
+
+	static isSafetyDetailsExists(tags, isImmutable = true) {
+		return isImmutable ? tags.filter((x) => x.includes('SAFETY')).size > 0 : tags.filter((x) => x.includes('SAFETY')).length > 0 ;
+	}
+
+	static ifProductIncludesSafetyDetails(products){
+		return products.some(product => ProductUtils.isSafetyDetailsExists(product.allTags, false));
+	}
+
+	static getFilteredSafetyTags(allTags) {
+		const tags = [...allTags.toJS()];
+		if(!ProductUtils.isSafetyDetailsExists(tags, false)){
+			return DEFAULT_SAFETY_TYPES;
+		}
+		for (let [key, value] of Object.entries(CLUBBED_SAFETY_TAGS)) {
+			if(tags.includes(value[0]) && tags.includes(value[1])){
+				tags.splice(tags.indexOf(value[0]), 1);
+				tags.splice(tags.indexOf(value[1]), 1);
+				tags.push(value[2]);
+			}
+		}
+		return tags;
+	};
 
 	static getProductCardClickUrl({
 		productCard,

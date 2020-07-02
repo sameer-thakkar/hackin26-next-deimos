@@ -303,6 +303,10 @@ class StateUtils {
 		return state.getIn(['categoryStore', 'byId', String(categoryId)]);
 	}
 
+	static getSafeCategoryIds(state){
+		return state.getIn(['categoryStore', 'safetyCategories']);
+	}
+
 	static getCategoryName(category) {
 		return category.get('displayName');
 	}
@@ -524,6 +528,20 @@ class StateUtils {
 
 	static showDiscountedFuturesCTA(state) {
 		return state.getIn(['discountedFutures', 'showCTA']);
+	}
+
+	static getSafetyDetailsModalStatus(state) {
+		return state.getIn([
+			'safetyDetails',
+			'isSafetyDetailsModalOpen',
+		]);
+	}
+
+	static getSafetyDetailsModalType(state) {
+		return state.getIn([
+			'safetyDetails',
+			'bannerType',
+		]);
 	}
 }
 

@@ -13,7 +13,7 @@ import DownloadSection from 'Components/desktop/downloadSection';
 import CitySelectorSearchStrip from 'Components/common/citySelectorSearchStrip';
 import BannerCarousel from 'Components/desktop/bannerCarousel';
 import {
-	BANNERS_PLATFORM,
+	BANNERS_PLATFORM, SAFETY_BANNERS_TYPE,
 	SEARCH_LOCATION,
 	SORT_TYPE,
 } from 'Constants/constants';
@@ -28,6 +28,7 @@ import {
 } from 'Utils/homePage';
 import HelmetUtilities from 'Utils/helmetUtils';
 import EmergencyBanner from 'Components/common/emergencyBanner';
+import SafeBanner from 'Components/common/safeBanner';
 
 class HomePage extends React.Component {
 	static propTypes = {
@@ -85,6 +86,13 @@ class HomePage extends React.Component {
 					query={query}
 					lang={lang}
 				/>
+				<div className='core-column-container'>
+					<SafeBanner
+						type={SAFETY_BANNERS_TYPE.CITY_PAGE}
+						heading={strings.SAFE_EXPERIENCE.HEADING}
+						description={strings.SAFE_EXPERIENCE.GENERAL_DESCRIPTION}
+					/>
+				</div>
 				<div className='core-column-container'>
 					<FeedSectionHeader title={strings.CT_HEADER} />
 					<CityCardList renderImagesInServer={true} />

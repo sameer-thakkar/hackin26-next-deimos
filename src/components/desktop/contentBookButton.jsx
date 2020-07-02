@@ -51,7 +51,7 @@ class ContentBookButton extends React.PureComponent {
 			>
 				<LSpan>
 					{isProductAvailable
-						? strings.CBB_CHECK_AVAIL
+						? strings.CBB_BOOK_NOW
 						: strings.CMN_UNAVAILABLE}
 				</LSpan>
 			</div>

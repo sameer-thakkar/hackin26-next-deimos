@@ -15,6 +15,7 @@ import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import LazyImage from 'Components/core/common/lazyImage';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
+import SafeFlag from 'Components/common/safeFlag';
 import FloatingRibbon from 'Components/common/productCardRibbon';
 import DateUtils from 'Utils/dateUtils';
 import Conditional from 'Components/core/common/conditional';
@@ -63,6 +64,7 @@ class ProductCardComponentElements extends React.PureComponent {
 			reviewCount,
 			averageRating,
 			cancellationPolicy,
+			allTags,
 			minDuration,
 		} = productCard;
 		const hasFreeCancellation = cancellationPolicy
@@ -109,6 +111,13 @@ class ProductCardComponentElements extends React.PureComponent {
 					<meta itemProp='priceCurrency' content={currencyCode} />
 					<meta itemProp='url' content={clickUrl} />
 					<div className='product-card'>
+						{ProductUtils.isSafetyDetailsExists(allTags) ? (
+							<SafeFlag isMobile isProductCard />
+						) : (
+							<FreeCancellationRibbon
+								hasFreeCancellation={hasFreeCancellation}
+							/>
+						)}
 						<Conditional
 							if={isDigitalExperienceProductCard && duration}
 						>
@@ -117,12 +126,6 @@ class ProductCardComponentElements extends React.PureComponent {
 								iconSymbolID={'timer-clock'}
 							/>
 						</Conditional>
-						<FreeCancellationRibbon
-							hasFreeCancellation={
-								hasFreeCancellation &&
-								!isDigitalExperienceProductCard
-							}
-						/>
 						<LazyImage
 							className='product-image'
 							alt={name}

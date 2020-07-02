@@ -6,6 +6,7 @@ export class Category extends Record({
 	childrenIds: List(),
 	cityCode: null,
 	displayName: null,
+	hasSafetyDetails: false,
 	heading: null,
 	heroImageUrl: null,
 	id: null,
@@ -32,6 +33,7 @@ export class Category extends Record({
 	public cardImageUrl: string;
 	public title: string;
 	public subtext?: string;
+	public hasSafetyDetails: boolean;
 	public longFormDescription?: string;
 	public metaDescription?: string;
 	public primaryParentId: string;

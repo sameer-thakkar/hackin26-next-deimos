@@ -20,6 +20,7 @@ import Gen from 'Utils/gen';
 import Analytics from 'Utils/analytics';
 import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import { openSafetyDetailsModal } from 'Actions/safetyDetails';
 
 class ProductPageElements extends React.Component {
 	static propTypes = {
@@ -46,6 +47,7 @@ class ProductPageElements extends React.Component {
 		onUrlChange: PropTypes.func.isRequired,
 		onStageChange: PropTypes.func.isRequired,
 		host: PropTypes.string.isRequired,
+		onOpenSafetyDetailsModal: PropTypes.func,
 	};
 
 	componentDidMount() {
@@ -122,7 +124,7 @@ class ProductPageElements extends React.Component {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const { id, query, lang } = ownProps;
+	const { id, lang, query } = ownProps;
 	const currentCityCode = state.getIn(['city', 'currentCityCode']);
 	const similarProductIds =
 		state.getIn(['similarProductStore', String(id), 'productIdList']) ||
@@ -150,6 +152,7 @@ const mapStateToProps = (state, ownProps) => {
 		host: StateUtils.getHost(state),
 		similarProductIds,
 		cookies: fromJS(ownProps.cookies),
+		booking: StateUtils.getBooking(state, String(id)),
 	};
 };
 
@@ -186,6 +189,9 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 	onOpenDiscountedFuturesModal({ showCTA }) {
 		dispatch(openDiscountedFuturesModal({ showCTA }));
+	},
+	onOpenSafetyDetailsModal() {
+		dispatch(openSafetyDetailsModal());
 	},
 });
 

@@ -45,7 +45,7 @@ class Carousel extends React.PureComponent {
 	};
 
 	render() {
-		const children = this.props.children;
+		const {safetyDetailsCarousel, children ,isMobile} = this.props;
 		return (
 			<div className='core-carousel-wrapper'>
 				{children.map((c, i) => {
@@ -62,7 +62,9 @@ class Carousel extends React.PureComponent {
 					);
 				})}
 				{children.size > 1 ? (
-					<div className='core-carousel-indicator'>
+					<div
+						 className={`core-carousel-indicator ${safetyDetailsCarousel ? 'modal-carousel-indicator' : ''}`}
+					>
 						{children.map((c, i) => {
 							const relIndex = i - this.state.activeIndex;
 							return (
@@ -83,9 +85,9 @@ class Carousel extends React.PureComponent {
 						})}
 					</div>
 				) : null}
-				{children.size > 1 ? (
+				{children.size > 1 && !isMobile ? (
 					<div
-						className='core-carousel-arrow-left'
+						className={`core-carousel-arrow-left ${safetyDetailsCarousel ? 'modal-carousel-arrow-left' : ''}`}
 						onClick={this.onPreviousClick}
 					>
 						<EmbedSvg
@@ -94,9 +96,9 @@ class Carousel extends React.PureComponent {
 						/>
 					</div>
 				) : null}
-				{children.size > 1 ? (
+				{children.size > 1 && !isMobile ? (
 					<div
-						className='core-carousel-arrow-right'
+						className={`core-carousel-arrow-right ${safetyDetailsCarousel ? 'modal-carousel-arrow-right' : ''}`}
 						onClick={this.onNextClick}
 					>
 						<EmbedSvg
@@ -115,6 +117,8 @@ Carousel.propTypes = {
 	defaultTransitionDuration: PropTypes.number,
 	children: PropTypes.node.isRequired,
 	onChange: PropTypes.func,
+	isMobile: PropTypes.bool,
+	safetyDetailsCarousel: PropTypes.bool,
 };
 
 Carousel.defaultProps = {

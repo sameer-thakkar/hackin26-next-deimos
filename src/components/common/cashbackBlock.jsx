@@ -12,19 +12,21 @@ import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import ImageUtils from 'Utils/imageUtils';
 import EmbedSVG from 'Components/core/common/embedSVG';
 
-const cashWings = (
+const cashWings = (isProductPage) => (
 	<Image
 		src={ImageUtils.getImgixUrl({
-			url: 'https://cdn-s3.headout.com/assets/gif/money.gif',
+			url: !isProductPage
+				? 'https://cdn-s3.headout.com/assets/gif/money.gif'
+				: 'https://cdn-s3.headout.com/assets/images/discounted-futures/cashImage.png',
 		})}
-		width={3}
-		height={3}
+		width={isProductPage ? 2 : 3}
+		height={isProductPage ? 2 : 3}
 		tailwind='mr-.75'
 	/>
 );
 
-export const CashbackBlock = props => {
-	const { product, cookies, host, user } = props;
+export const CashbackBlock = (props) => {
+	const { product, cookies, host, user, isProductPage } = props;
 	const cashbackText = (
 		<div className='tooltip-container'>
 			{getCashbackString(product)}
@@ -57,26 +59,24 @@ export const CashbackBlock = props => {
 		</div>
 	);
 	return (
-		<>
-			<Conditional
-				if={
-					getCashbackString(product) &&
-					showCashbackInfoSection(cookies, host)
-				}
-			>
-				<div className='cashback-info-section'>
-					<div className='display-flex'>
-						{cashWings}
-						<BreakupItemTooltip
-							text={cashbackText}
-							tooltipHTML={tooltipText}
-							position='tr'
-							riggerCondition='click'
-						/>
-					</div>
+		<Conditional
+			if={
+				getCashbackString(product) &&
+				showCashbackInfoSection(cookies, host)
+			}
+		>
+			<div className='cashback-info-section'>
+				<div className='display-flex'>
+					{cashWings(isProductPage)}
+					<BreakupItemTooltip
+						text={cashbackText}
+						tooltipHTML={tooltipText}
+						position='tr'
+						riggerCondition='click'
+					/>
 				</div>
-			</Conditional>
-		</>
+			</div>
+		</Conditional>
 	);
 };
 
@@ -85,4 +85,5 @@ CashbackBlock.propTypes = {
 	cookies: PropTypes.any.isRequired,
 	host: PropTypes.any.isRequired,
 	user: PropTypes.any.isRequired,
+	isProductPage: PropTypes.bool,
 };

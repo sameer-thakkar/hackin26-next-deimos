@@ -1,5 +1,6 @@
 import React from 'react';
 import { List } from 'immutable';
+import { withRouter } from 'next/router';
 import exitIntentDetector from 'ouibounce';
 import { sendAlertData } from 'Utils/subscriptionUtils';
 import ProductPageBase, {
@@ -14,6 +15,7 @@ import HeadoutPitch from 'Components/common/headoutPitch';
 import SideBarAlert from 'Components/desktop/sideBarAlert';
 import HtmlSection from 'Components/common/htmlSection';
 import ReviewSection from 'Components/desktop/reviewSection';
+import Sticky from 'Components/core/common/sticky';
 import ProductUtils from 'Utils/productUtils';
 import ProductCardList from 'Components/common/productCardList';
 import Analytics from 'Utils/analytics';
@@ -23,6 +25,7 @@ import {
 	ALERT_TYPE,
 	CUSTOM_DIMENSIONS_KEYS,
 	INVENTORY_ALERT,
+	SAFETY_BANNERS_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import WishlistModal from 'Components/desktop/wishlistModal';
@@ -37,20 +40,34 @@ import MissingAnyInfo from 'Components/common/missingAnyInfo';
 import HelmetUtilities from 'Utils/helmetUtils';
 import Alert from 'Components/desktop/alert';
 import Conditional from 'Components/core/common/conditional';
-import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import FloatingRibbon from 'Components/common/productCardRibbon';
 import FuturesBookingCard from 'Components/desktop/futuresBookingCard';
+import FuturesBookingBanner from 'Components/desktop/futuresBookingBanner';
+import SafeBanner from 'Components/common/safeBanner';
+import SafeFlag from 'Components/common/safeFlag';
+import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 
 class ProductPageElements extends ProductPageBase {
 	productPageSvg = require('Static/svg/product.svg');
 
 	componentDidMount() {
 		super.componentDidMount();
-		const { product, topReviews } = this.props;
+		const {
+			product,
+			topReviews,
+			router,
+			onOpenSafetyDetailsModal,
+		} = this.props;
 		if (product && topReviews) {
 			this.preCalculate(this.props);
 		}
 		this.sendAnalyticEvents();
+		const {
+			query: { safeModalActive },
+		} = router;
+		if (safeModalActive) {
+			onOpenSafetyDetailsModal();
+		}
 	}
 
 	componentDidUpdate(prevProps, prevState) {
@@ -155,6 +172,7 @@ class ProductPageElements extends ProductPageBase {
 			helmetFunctions,
 			cookies,
 			onOpenDiscountedFuturesModal,
+			booking,
 		} = this.props;
 		if (!product || !topReviews || !currentCity) {
 			return <PageLoader />;
@@ -176,8 +194,9 @@ class ProductPageElements extends ProductPageBase {
 			reviewsDetails,
 			name,
 			city,
-			hasFreeCancellation,
 			discountedFuturesListingPrice,
+			hasFreeCancellation,
+			allTags,
 		} = product;
 		const isDigitalExperienceProduct = ProductUtils.isDigitalExperienceProduct(
 			product,
@@ -198,13 +217,24 @@ class ProductPageElements extends ProductPageBase {
 				<div className='product-page-wrapper product-page-content-wrapper no-header-margin'>
 					<div className='product-wrapper-top'>
 						<div className='product-wrapper'>
-							{isDigitalExperienceProduct ? (
-								<FloatingRibbon string={strings.ONLINE} />
-							) : (
+							<Conditional
+								if={
+									!ProductUtils.isSafetyDetailsExists(allTags)
+								}
+							>
 								<FreeCancellationRibbon
 									hasFreeCancellation={hasFreeCancellation}
 								/>
-							)}
+							</Conditional>
+							<Conditional
+								if={ProductUtils.isSafetyDetailsExists(allTags)}
+							>
+								<SafeFlag shadow isProductPage />
+							</Conditional>
+							{isDigitalExperienceProduct ? (
+								<FloatingRibbon string={strings.ONLINE} />
+							) : null}
+
 							{this.getColumnWidthCarousel()}
 							<ProductOverview
 								params={query}
@@ -212,6 +242,43 @@ class ProductPageElements extends ProductPageBase {
 								disableTranslate={disableTranslate}
 								cookies={cookies}
 							/>
+							<Conditional
+								if={ProductUtils.isSafetyDetailsExists(allTags)}
+							>
+								<div className='safe-banner-wrapper'>
+									<SafeBanner
+										type={
+											SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
+										}
+										heading={
+											strings.SAFE_EXPERIENCE.HEADING
+										}
+										description={
+											strings.SAFE_EXPERIENCE
+												.EXPERIENCE_DESCRIPTION
+										}
+									/>
+								</div>
+							</Conditional>
+							<Conditional
+								if={
+									discountedFuturesListingPrice &&
+									listingPrice
+								}
+							>
+								<div className='safe-banner-wrapper'>
+									<FuturesBookingBanner
+										product={product}
+										onOpenDiscountedFuturesModal={
+											onOpenDiscountedFuturesModal
+										}
+										handleDiscountedFuturesCTA={
+											handleDiscountedFuturesCTA
+										}
+										booking={booking}
+									/>
+								</div>
+							</Conditional>
 							{shortSummary ? (
 								<HtmlSection
 									id='short-summary-section'
@@ -395,52 +462,62 @@ class ProductPageElements extends ProductPageBase {
 							<MissingAnyInfo product={product} />
 						</div>
 						<div style={{ width: '33em', marginLeft: '1px' }}>
-							<div className='product-wrapper-right'>
-								<Conditional if={listingPrice}>
-									<BookButtonCard
-										cookies={cookies}
-										product={product}
-										host={host}
-									/>
-								</Conditional>
-								<Conditional if={discountedFuturesListingPrice}>
-									<FuturesBookingCard
-										product={product}
-										onOpenDiscountedFuturesModal={
-											onOpenDiscountedFuturesModal
+							<Sticky>
+								<div className='product-wrapper-right'>
+									<Conditional if={listingPrice}>
+										<BookButtonCard
+											cookies={cookies}
+											product={product}
+											host={host}
+										/>
+									</Conditional>
+									<Conditional
+										if={
+											discountedFuturesListingPrice &&
+											!listingPrice
 										}
-										handleDiscountedFuturesCTA={
-											handleDiscountedFuturesCTA
-										}
-									/>
-								</Conditional>
-								{isInventoryAvailable ||
-								isDiscountedFuturesAvailable ? (
-									''
-								) : (
-									<SideBarAlert
-										tourId={id}
-										imageSvgSymbol='emailBox'
-										alertHeader={
-											INVENTORY_ALERT.ALERT_HEADER
-										}
-										alertContent={
-											INVENTORY_ALERT.ALERT_CONTENT
-										}
-										buttonText={INVENTORY_ALERT.BUTTON_TEXT}
-										buttonColor={
-											INVENTORY_ALERT.BUTTON_COLOR
-										}
-										sendAlertData={sendAlertData}
-										alertType={
-											ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT
-										}
-										currentCityCode={code}
-									/>
-								)}
-								{/*<SupportCard currentCity={this.props.currentCity} />*/}
-								<HeadoutPitch host={host} />
-							</div>
+									>
+										<FuturesBookingCard
+											product={product}
+											onOpenDiscountedFuturesModal={
+												onOpenDiscountedFuturesModal
+											}
+											handleDiscountedFuturesCTA={
+												handleDiscountedFuturesCTA
+											}
+											booking={booking}
+										/>
+									</Conditional>
+									{isInventoryAvailable ||
+									isDiscountedFuturesAvailable ? (
+										''
+									) : (
+										<SideBarAlert
+											tourId={id}
+											imageSvgSymbol='emailBox'
+											alertHeader={
+												INVENTORY_ALERT.ALERT_HEADER
+											}
+											alertContent={
+												INVENTORY_ALERT.ALERT_CONTENT
+											}
+											buttonText={
+												INVENTORY_ALERT.BUTTON_TEXT
+											}
+											buttonColor={
+												INVENTORY_ALERT.BUTTON_COLOR
+											}
+											sendAlertData={sendAlertData}
+											alertType={
+												ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT
+											}
+											currentCityCode={code}
+										/>
+									)}
+									{/*<SupportCard currentCity={this.props.currentCity} />*/}
+									<HeadoutPitch host={host} />
+								</div>
+							</Sticky>
 						</div>
 					</div>
 					{similarProductIds.size ? (
@@ -477,4 +554,4 @@ class ProductPageElements extends ProductPageBase {
 
 const ProductPage = connectProductPage(ProductPageElements);
 
-export default ProductPage;
+export default withRouter(ProductPage);

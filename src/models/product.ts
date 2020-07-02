@@ -55,6 +55,7 @@ class Product extends Record({
 	listingPrice: null,
 	listingPricesInAllCurrencies: null,
 	maxDuration: null,
+	media: null,
 	metaDescription: null,
 	metaTitle: null,
 	minDuration: null,
@@ -89,6 +90,7 @@ class Product extends Record({
 	public displayTags: List<string>;
 	public allTags: List<string>;
 	public promotionLabel?: string;
+	public media: object;
 	public metaTitle: string;
 	public metaDescription: string;
 	public summary: string;

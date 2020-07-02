@@ -112,11 +112,6 @@ class BookingCalendarPopup extends DatePickerBigBase {
 			changeQuery,
 		);
 		onClose();
-		BookingFlowUtils.routeToBookingFlow(
-			id,
-			pricing,
-			booking.set('selectedDate', dateString),
-		);
 
 		// Automatically move to next page
 		if (useGetTicketsClicked && isGetTicketsClicked) {

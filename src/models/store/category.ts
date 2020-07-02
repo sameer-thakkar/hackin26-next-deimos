@@ -16,11 +16,13 @@ export class CategoryStore extends Record({
 	byId: null,
 	categoryMap: null,
 	status: null,
+	safetyCategories: null
 }) {
 	public byId: Map<string, Category>;
 	public byCityCode: Map<string, CategoryByCityCode>;
 	public categoryMap: Map<string, CategoryMap>;
 	public status: Map<any, any>;
+	public safetyCategories: List<any>;
 
 	constructor(props) {
 		super(props);

@@ -35,21 +35,22 @@
 	}
 
 	.booker-bottom-wrapper {
-		padding: 2em;
+		padding: 2.4em;
 
 		.book-now {
 			text-align: center;
-			margin-top: 1em;
-			color: white;
-			text-transform: uppercase;
+			margin-top: 1.6em;
+			color: @white;
 			height: 5em;
 			line-height: 5.5em;
 			pointer-events: all;
-			background: linear-gradient(101deg, #fd6280, @pink);
+			background:  @pink;
 
 			span {
 				font-size: 1.6em;
-				.-bold();
+				font-weight: 500;
+				font-family: @font-family;
+				line-height: 1em;
 			}
 
 			&.available {
@@ -69,31 +70,30 @@
 		.date-selection-wrapper {
 			height: 5em;
 			position: relative;
-			background-color: @pink;
+			border: 1px solid @gray-e2;
 			border-radius: 0.2em;
 			margin-top: 2.2em;
 			display: flex;
 			width: 100%;
 			align-items: center;
 			cursor: pointer;
-			justify-content: center;
-			padding-right: 1px;
+			justify-content: space-between;
 
 			.date-selection-button {
 				font-family: @font-family-bold;
 				align-items: center;
-				color: @white;
-				font-size: 1.6em;
-				line-height: 1em;
+				color: @gray-44;
+				font-size: 1.5em;
+				line-height: 1.5em;
 				cursor: pointer;
-				font-weight: 500;
+				font-weight: normal;
 				padding: 0 1em;
 			}
 
 			.dropdown-div {
-				width: 3em;
-				height: ~'calc(100% - 1px)'; // 1px for bottom border
-				background: @gray-f2;
+				width: 3.4em;
+				height: 100%;
+				background: @gray-f0;
 				display: flex;
 				align-items: center;
 				justify-content: center;
@@ -124,9 +124,8 @@
 
 	.content-wrapper {
 		.divider{
-			width: 90%;
+			width: 100%;
 			border-color: @gray-e2;
-			margin: 0 1.6em;
 		}
 	}
 
@@ -244,16 +243,31 @@
 		color: @gray;
 	}
 
+	.banner-from-text{
+		color: @gray-66;
+		font-size: 1.2em;
+		line-height: 1.5em;
+	}
+
+	.price-discount-wrapper{
+		display: flex;
+		flex-wrap: wrap;
+	}
+
 	.listing-price {
 		overflow: hidden;
 		display: flex;
 		flex-direction: row;
 		align-items: center;
+		margin-right: 1.2em;
 
 		.final-price-text {
 			.-bold();
 			font-size: 2.5em;
 			color: @charcoal;
+			&.banner-final-price-text{
+				font-size: 2em;
+			}
 		}
 
 		.original-price-text {
@@ -261,6 +275,9 @@
 			color: @gray;
 			font-size: 1.6em;
 			text-decoration: line-through;
+			&.banner-original-price-text{
+				font-size: 1.2em;
+			}
 		}
 	}
 
@@ -270,7 +287,6 @@
 		color: @gray;
 		align-self: center;
 		text-align: left;
-		margin-top: 0.5em;
 		border-radius: 0.2em;
 		padding: 0.6em 0.8em;
 		width: fit-content;
@@ -279,8 +295,10 @@
 		.discount-percentage {
 			padding-left: 0.5em;
 			color: @medium-green !important;
-			font-size: 1.4em !important;
+			font-size: 1.1em !important;
+			line-height: 1.1em !important;
 			font-family: @font-family-bold;
+			font-weight: 500;
 
 			svg {
 				float: left;

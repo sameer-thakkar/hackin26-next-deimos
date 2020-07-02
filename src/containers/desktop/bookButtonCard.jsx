@@ -5,6 +5,7 @@ import { withRouter } from 'next/router';
 import { Image } from '@headout/aer';
 import { setBookingDate } from 'Actions/booking';
 import EmbedSvg from 'Components/core/common/embedSVG';
+import ContentBookButton from 'Components/desktop/contentBookButton';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import BestPriceGuaranteed from 'Components/desktop/bestPriceGuaranteed';
 import DualMonthCalendar from './dualMonthBookingCalendar';
@@ -59,6 +60,7 @@ class BookButtonCardClass extends React.PureComponent {
 				onClick={this.onClickDateSelector}
 			>
 				<LSpan className='date-selection-button'>{text}</LSpan>
+				<div className='dropdown-div'>{this.dropdownArrowSolid}</div>
 			</div>
 		);
 	};
@@ -109,23 +111,22 @@ class BookButtonCardClass extends React.PureComponent {
 		const { isCalendarOpen } = this.state;
 		const { listingPrice, discountedFuturesListingPrice } = product;
 		const isInventoryAvailable = !!listingPrice;
+
+		const { cashbackValue } = listingPrice || {};
 		return (
 			<div>
 				<div className='product-main-book-now-card'>
-					<LSpan className='heading-text'>
-						{strings.DISCOUNTED_FUTURE.CHECK_AVAILABILITY}
-					</LSpan>
-					<LSpan className='sub-heading-text'>
-						{strings.DISCOUNTED_FUTURE.SELECT_DATE_TIME}
-					</LSpan>
 					<div className='content-wrapper'>
 						<CashbackBlock
 							product={product}
 							cookies={cookies}
 							host={host}
 							user={user}
+							isProductPage
 						/>
-						<hr className='divider' />
+						<Conditional if={cashbackValue && cashbackValue > 0}>
+							<hr className='divider' />
+						</Conditional>
 						<div className='booker-bottom-wrapper'>
 							{isInventoryAvailable ? (
 								<TourBasicPriceWrapper product={product} />
@@ -136,9 +137,9 @@ class BookButtonCardClass extends React.PureComponent {
 							{isCalendarOpen
 								? this.getBookingCalendarHTML()
 								: null}
-							{/*<ContentBookButton*/}
-							{/*	openDateCalendar={this.onClickGetTickets}*/}
-							{/*/>*/}
+							<ContentBookButton
+								openDateCalendar={this.onClickGetTickets}
+							/>
 							<Conditional if={!discountedFuturesListingPrice}>
 								<BestPriceGuaranteed />
 							</Conditional>

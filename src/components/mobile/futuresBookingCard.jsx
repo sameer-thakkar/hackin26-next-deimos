@@ -10,33 +10,57 @@ import EmbedSvg from 'Components/core/common/embedSVG';
 /* Constants */
 import { strings } from 'Constants/strings';
 
+/* Utils */
+import DateUtils from 'Utils/dateUtils';
+import ProductUtils from 'Utils/productUtils';
+
 /* SVG */
 import ProductPageSvg from 'Static/svg/product-page.svg';
 
-const renderDiscountedFuturesPitch = () =>
-	Object.entries(
-		strings.DISCOUNTED_FUTURE.PITCH,
-	).map(([key, { HEADING }]) => <li key={key}>{HEADING}</li>);
-
-const FuturesBookingCard = ({ onOpenDiscountedFuturesModal }) => {
+const FuturesBookingCard = ({
+	onOpenDiscountedFuturesModal,
+	product,
+	booking,
+}) => {
+	const { discountedFuturesListingPrice } = product;
+	const { bestDiscount } = discountedFuturesListingPrice;
+	const expiryDate = ProductUtils.getVariantRelatedExpiryDate({
+		product,
+		booking,
+	});
+	const nextDateForBooking = DateUtils.getDateAfterXDays(30);
 	return (
-		<div className='futures-booking-card-container'>
+		<div className='futures-card-container'>
 			<LP className='info-heading'>
-				{strings.DISCOUNTED_FUTURE.HEADING}
+				{strings.DISCOUNTED_FUTURE.BANNER_HEADING}
 			</LP>
-			<ul className='pitch-section'>{renderDiscountedFuturesPitch()}</ul>
+			<LP className='info-heading'>
+				{strings.formatString(
+					strings.DISCOUNTED_FUTURE.BANNER_SUBHEADING,
+					bestDiscount,
+				)}
+			</LP>
+			<div className='description-text-container'>
+				<LSpan className='description-text'>
+					{strings.formatString(
+						strings.DISCOUNTED_FUTURE.BANNER_DESCRIPTION,
+						nextDateForBooking,
+						expiryDate,
+					)}
+				</LSpan>
+			</div>
+			<EmbedSvg
+				className='confetti-icon'
+				path={ProductPageSvg}
+				symbolID='confetti-mobile'
+			/>
 			<div
 				className='info-more-container'
 				onClick={() => onOpenDiscountedFuturesModal({ showCTA: true })}
 			>
 				<LSpan className='info-more'>
-					{strings.DISCOUNTED_FUTURE.KNOW_MORE}
+					{strings.DISCOUNTED_FUTURE.LEARN_MORE}
 				</LSpan>
-				<EmbedSvg
-					className='right-icon'
-					path={ProductPageSvg}
-					symbolID='right-arrow'
-				/>
 			</div>
 		</div>
 	);

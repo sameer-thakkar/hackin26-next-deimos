@@ -8,7 +8,7 @@ import { changeCity } from 'Actions/city';
 import { fetchCategoryFeed } from 'Thunks/feed';
 import CategoryCard from 'Components/mobile/categoryCard';
 import ProductCardGrid from 'Components/mobile/productCardGrid';
-import { PAGE_TYPES } from 'Constants/constants';
+import { PAGE_TYPES, SAFETY_BANNERS_TYPE } from 'Constants/constants';
 import { fetchCities } from 'Thunks/city';
 import { fetchProductList } from 'Thunks/productList';
 import { changePage } from 'Actions/page';
@@ -25,6 +25,9 @@ import AnalyticsUtils from 'Utils/analyticsUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { strings } from 'Constants/strings';
 import { getWebPathString } from 'Utils/urlUtils';
+import SafeBanner from 'Components/common/safeBanner';
+import Conditional from 'Components/core/common/conditional';
+
 
 export class SuperCategoryPageElements extends React.Component {
 	static propTypes = {
@@ -207,13 +210,20 @@ export class SuperCategoryPageElements extends React.Component {
 			productIds,
 			categoryId,
 			helmetFunctions,
+			safeCategoryIds
 		} = this.props;
 		if (!(citiesMap && superCategory)) return <PageLoader />;
-
 		return (
 			<div className='tourlist-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
 				{this.getTopCategoryCard()}
+				<Conditional if={safeCategoryIds.includes(categoryId)}>
+					<SafeBanner
+						isMobile
+						type={SAFETY_BANNERS_TYPE.CATEGORY_PAGE}
+						heading={strings.SAFE_EXPERIENCE.MOBILE_HEADING}
+					/>
+				</Conditional>
 				<div className='feed-container'>
 					<Heading
 						headingDesc='Browse our most popular experiences now'
@@ -295,7 +305,7 @@ const mapStateToProps = (state, ownProps) => {
 				'nextUrl',
 		  ]) || null
 		: null;
-
+	const safeCategoryIds = StateUtils.getSafeCategoryIds(state);
 	return {
 		params,
 		paramLang: params.lang,
@@ -308,6 +318,7 @@ const mapStateToProps = (state, ownProps) => {
 		superCategory,
 		subCategories,
 		location,
+		safeCategoryIds
 	};
 };
 

@@ -1,5 +1,4 @@
 const withImages = require('next-images');
-const Uglify = require('terser-webpack-plugin');
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
 	enabled: process.env.ANALYZE === 'true',
 });
@@ -76,7 +75,7 @@ module.exports = withBundleAnalyzer(
 									),
 									to: path.join(
 										__dirname +
-										'/public/static/css/desktopStyles.css',
+											'/public/static/css/desktopStyles.css',
 									),
 									async transform(content) {
 										const result = await less.render(
@@ -97,7 +96,7 @@ module.exports = withBundleAnalyzer(
 									),
 									to: path.join(
 										__dirname +
-										'/public/static/css/mobileStyles.css',
+											'/public/static/css/mobileStyles.css',
 									),
 									async transform(content) {
 										const result = await less.render(

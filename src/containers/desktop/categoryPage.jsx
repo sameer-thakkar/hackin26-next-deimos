@@ -19,12 +19,15 @@ import { SortOrders } from 'Components/desktop/sortOrders';
 import ProductCardGrid from 'Components/common/productCardGrid';
 import CategoryTopCard from 'Components/common/categoryTopCard';
 import DangerousHTML from 'Components/core/common/dangerousHTML';
-import { PAGE_TYPES } from 'Constants/constants';
+import { PAGE_TYPES, SAFETY_BANNERS_TYPE } from 'Constants/constants';
 import Analytics from 'Utils/analytics';
 import ProductsNotFound from 'Components/desktop/productsNotFound';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import AnalyticsUtils from 'Utils/analyticsUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
+import SafeBanner from 'Components/common/safeBanner';
+import { strings } from 'Constants/strings';
+import Conditional from 'Components/core/common/conditional';
 
 class CategoryPageElements extends Component {
 	static propTypes = {
@@ -199,6 +202,8 @@ class CategoryPageElements extends Component {
 			isLoading,
 			showMorePressed,
 			helmetFunctions,
+			categoryId,
+			safeCategoryIds
 		} = this.props;
 		const { cityCode } = city;
 		const metaDataContent = this.getMetaDataContent();
@@ -206,10 +211,20 @@ class CategoryPageElements extends Component {
 		return (
 			<div className='tourlist-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
+
 				<div className='pane-wrapper'>
 					<Filters pageParams={queryParams} location={location} />
+
 					<div className='main-content-wrapper'>
 						{this.getTopCategoryCard()}
+						<Conditional if={safeCategoryIds.includes(categoryId)}>
+							<div className='safe-banner-wrapper'>
+								<SafeBanner
+									type={SAFETY_BANNERS_TYPE.CATEGORY_PAGE}
+									heading={strings.SAFE_EXPERIENCE.SHORT_HEADING}
+								/>
+							</div>
+						</Conditional>
 						<SortOrders
 							productIds={productIds}
 							location={location}
@@ -317,7 +332,7 @@ export const mapStateToProps = (state, ownProps) => {
 		'isFetching',
 	]);
 	const isLoading = isFetching === undefined ? true : isFetching;
-
+	const safeCategoryIds = StateUtils.getSafeCategoryIds(state);
 	return {
 		params,
 		queryParams,
@@ -335,6 +350,7 @@ export const mapStateToProps = (state, ownProps) => {
 		category,
 		categoryId,
 		location,
+		safeCategoryIds
 	};
 };
 
