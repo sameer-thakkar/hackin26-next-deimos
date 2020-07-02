@@ -511,7 +511,7 @@ export const getRoutingUrl = (
 	booking,
 	validSelectionInfo = {},
 ) => {
-	const { selectedDate, selectedTime, selectedTourId } = booking;
+	const { selectedDate } = booking;
 	const flowType = getFlowType(pricing);
 	let flowStage;
 	if (PlatformUtils.isDesktop()) {
@@ -519,14 +519,12 @@ export const getRoutingUrl = (
 	} else {
 		flowStage = getMobileFlowStage(flowType, validSelectionInfo, booking);
 	}
-	const { lang, date, time, variantId } = validSelectionInfo;
+	const { lang, date } = validSelectionInfo;
 	const langPrefix = lang ? `/${lang}` : '';
 	return {
 		pathname: `${langPrefix}/book/${id}/${flowStage}`,
 		query: {
 			date: date || selectedDate,
-			time: time || selectedTime,
-			variantId: variantId || selectedTourId,
 		},
 	};
 };
