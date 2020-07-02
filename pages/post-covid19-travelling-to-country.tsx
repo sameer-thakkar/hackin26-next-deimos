@@ -31,7 +31,6 @@ import CountryCarousel from 'Components/common/covid19Travel/countryCarousel';
 import Banner from 'Components/common/covid19Travel/banner';
 import CountryHeading from 'Components/common/covid19Travel/countryHeading';
 import LinkCTA from 'Components/common/covid19Travel/linkCta';
-import useScrollPosition from '@react-hook/window-scroll';
 
 const SubHeader = styled.div`
 	height: 68px;
@@ -285,8 +284,6 @@ const CountryPage = ({
 		displayCountryName = 'USA';
 	}
 
-	const scrollY = useScrollPosition(60);
-
 	return (
 		<>
 			<HelmetUtilities
@@ -366,16 +363,14 @@ const CountryPage = ({
 					<SubHeaderItem to='virtual-tours'>{`Virtual Experiences`}</SubHeaderItem>
 				</SubHeaderInternal>
 			</SubHeader>
-			{scrollY > 4800 ? null : (
-				<ShareButtons
-					tweet={`Ready to travel to France again? Check out this post-COVID guide to France
+			<ShareButtons
+				tweet={`Ready to travel to France again? Check out this post-COVID guide to France
 #headout #worldisreopening #travelagain`}
-					facebookQuote={`France is welcoming tourists now and here's all about Post COVID-19 travel to France.`}
-					facebookHashtag={`#headout`}
-					type='side'
-					url={pageUrl}
-				/>
-			)}
+				facebookQuote={`France is welcoming tourists now and here's all about Post COVID-19 travel to France.`}
+				facebookHashtag={`#headout`}
+				type='side'
+				url={pageUrl}
+			/>
 			<ContentWrapper
 				css={`
 					margin-top: 36px;

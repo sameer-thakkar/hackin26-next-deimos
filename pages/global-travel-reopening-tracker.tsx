@@ -29,7 +29,6 @@ import CountryCarousel from 'Components/common/covid19Travel/countryCarousel';
 import Banner from 'Components/common/covid19Travel/banner';
 import InternationalBannerContent from 'Components/common/covid19Travel/internationalBannerContent';
 import LinkCTA from 'Components/common/covid19Travel/linkCta';
-import useScrollPosition from '@react-hook/window-scroll';
 
 type pageDataType = {
 	topCountries: { name: string; flagImage: any }[];
@@ -44,6 +43,7 @@ type pageDataType = {
 	topInternationalContent: string;
 	topInternationalHeading: string;
 	mainHeading: string;
+	liveStatusHeading: string;
 	liveStatusContent: string;
 	internationalTravelRecommendationsContent: string;
 	internationalTravelRecommendationsHeading: string;
@@ -51,6 +51,8 @@ type pageDataType = {
 	postCovidHeading: string;
 	domesticTravelContent: string;
 	domesticTravelHeading: string;
+	virtualExperiencesContent: string;
+	virtualExperiencesHeading: string;
 };
 
 const filterAttractionData = ({ attractions, filter }) => {
@@ -99,6 +101,7 @@ const InternationalPage = ({
 		topInternationalContent,
 		topInternationalHeading,
 		mainHeading,
+		liveStatusHeading,
 		liveStatusContent,
 		internationalTravelRecommendationsContent,
 		internationalTravelRecommendationsHeading,
@@ -106,11 +109,12 @@ const InternationalPage = ({
 		postCovidHeading,
 		domesticTravelContent,
 		domesticTravelHeading,
+		virtualExperiencesContent,
+		virtualExperiencesHeading,
 	},
 	attractionData,
 	countryData,
 }) => {
-	const scrollY = useScrollPosition(60);
 	const [filter, setFilter] = React.useState({
 		country: { label: 'Italy', value: 'Italy' },
 		category: { label: 'All', value: 'All' },
@@ -221,15 +225,13 @@ const InternationalPage = ({
 					introduction={bannerIntroduction}
 				/>
 			</Banner>
-			{scrollY > 4400 ? null : (
-				<ShareButtons
-					tweet={`The world is reopening and it's time to plan your first post-COVID vacation. Check out this interactive Global Reopening Tracker  🗺️ #headout #worldisreopening #travelagain`}
-					facebookQuote={`The world is reopening and it's time to plan your first post-COVID vacation.`}
-					facebookHashtag={`#headout`}
-					type='side'
-					url={pageUrl}
-				/>
-			)}
+			<ShareButtons
+				tweet={`The world is reopening and it's time to plan your first post-COVID vacation. Check out this interactive Global Reopening Tracker  🗺️ #headout #worldisreopening #travelagain`}
+				facebookQuote={`The world is reopening and it's time to plan your first post-COVID vacation.`}
+				facebookHashtag={`#headout`}
+				type='side'
+				url={pageUrl}
+			/>
 			<ContentWrapper>
 				<section>
 					<div
@@ -270,9 +272,7 @@ const InternationalPage = ({
 					/>
 				</section>
 				<section>
-					<H2 as='h1' id='top-attractions'>
-						{mainHeading}
-					</H2>
+					<H2 id='top-attractions'>{liveStatusHeading}</H2>
 					<Markdown source={liveStatusContent} />
 					<ShareBar
 						tweet={`The world is reopening and it's time to plan your first post-COVID vacation. Check out this interactive Global Reopening Tracker  🗺️ #headout #worldisreopening #travelagain`}
@@ -403,13 +403,8 @@ const InternationalPage = ({
 					</Tabs>
 				</section>
 				<section>
-					<H2 id='virtual-tours'>Virtual Travel Experiences</H2>
-					<p>
-						Just because we’re staying home doesn’t mean we’ve lost
-						our wanderlust. Join online experiences, from
-						interactive cooking classes to live stream walking
-						tours, no matter where you are in the world.
-					</p>
+					<H2 id='virtual-tours'>{virtualExperiencesHeading}</H2>
+					<Markdown source={virtualExperiencesContent} />
 					<VirtualTours
 						isMobile={isMobile}
 						tours={attractionData.virtualTours}
@@ -549,6 +544,10 @@ InternationalPage.getInitialProps = async () => {
 		topInternationalHeading:
 			internationalPageHeadings['Top International Tourist Destinations'],
 		mainHeading: internationalData['H1'],
+		liveStatusHeading:
+			internationalPageHeadings[
+				'Live Status: Major Attractions Reopening Around the World'
+			],
 		liveStatusContent:
 			internationalData[
 				'Live Status: Major Attractions Reopening Around the World'
@@ -562,6 +561,10 @@ InternationalPage.getInitialProps = async () => {
 			internationalPageHeadings['Post COVID Travel Essentials'],
 		domesticTravelContent: internationalData['Domestic Travel'],
 		domesticTravelHeading: internationalPageHeadings['Domestic Travel'],
+		virtualExperiencesContent:
+			internationalData['Virtual Travel Experiences'],
+		virtualExperiencesHeading:
+			internationalPageHeadings['Virtual Travel Experiences'],
 	};
 	return { pageData, attractionData, countryData: finalCountryData };
 };

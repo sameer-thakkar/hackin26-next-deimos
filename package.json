@@ -30,7 +30,6 @@
 	"dependencies": {
 		"@headout/aer": "git+https://79a51ca7a1dd4d382d4719fc1e4f50f24605ab7a:x-oauth-basic@github.com/headout/aer.git#0bc293de912d1654c3598acaa64ef4e900fecc88",
 		"@next/bundle-analyzer": "^9.4.1",
-		"@react-hook/window-scroll": "^1.3.0",
 		"@zeit/next-css": "^1.0.1",
 		"algoliasearch": "^3.27.0",
 		"babel-plugin-extensible-destructuring": "^4.2.0",
