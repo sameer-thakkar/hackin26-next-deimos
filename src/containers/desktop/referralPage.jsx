@@ -94,7 +94,7 @@ class ReferralElements extends ReferralPageBase {
 				</div>
 				<div className='core-column-container'>
 					<FeedSectionHeader title='Find Headout in 14 cities'>
-						<ViewAllLink to='/' />
+						<ViewAllLink to='/'  href={'/'} />
 					</FeedSectionHeader>
 					<CityCircleListSection cities={this.getCitiesAsArray()} />
 				</div>

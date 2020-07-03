@@ -149,7 +149,6 @@ const PRODUCT_VIDEOS = {
 	7563: 'Cf_hITyr6Ys',
 	7148: 'ywrulaQh-R8',
 	6402: '8EiSXVC84Vk',
-	1887: '5IcUHsu67U8',
 	7509: 'wwM64NoTl54',
 	5730: 'U90ur9bLcPs',
 	3075: 'ywrulaQh-R8',

@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import Link from 'next/link';
 import Button from 'Components/core/common/button';
 import EmbedSVG from 'Components/core/common/embedSVG';
 import Conditional from 'Components/core/common/conditional';
@@ -144,7 +143,8 @@ class ReferralBannerElements extends React.Component {
 												user={user}
 											/>
 										) : (
-											<Link
+
+											<a
 												href={appDownloadLink}
 												target='_blank'
 												onClick={() => {
@@ -152,22 +152,19 @@ class ReferralBannerElements extends React.Component {
 														componentName,
 														barText,
 													);
-												}}
-											>
-												<a>
-													<Button styleClassName='download-app-button'>
-														<div className='download-svg'>
-															<EmbedSVG
-																path={this.svg}
-																symbolID='download'
-															/>
-														</div>
-														<div className='bar-text'>
-															{barText}
-														</div>
-													</Button>
-												</a>
-											</Link>
+												}}>
+												<Button styleClassName='download-app-button'>
+													<div className='download-svg'>
+														<EmbedSVG
+															path={this.svg}
+															symbolID='download'
+														/>
+													</div>
+													<div className='bar-text'>
+														{barText}
+													</div>
+												</Button>
+											</a>
 										)}
 									</div>
 								) : null}

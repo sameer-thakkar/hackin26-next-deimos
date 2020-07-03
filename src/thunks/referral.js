@@ -8,7 +8,7 @@ import {
 } from 'Actions/referral';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
-import { getApiBaseUrl } from 'Utils/urlUtils';
+import { getBaseUrl } from 'Utils/urlUtils';
 import { notify } from 'Components/core/common/notify';
 import { getPostRequest } from 'Utils/fetchUtils';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
@@ -17,7 +17,7 @@ export const fetchReferralInformation = ({ token, req }) => dispatch => {
 	dispatch(requestReferralInformation());
 
 	dispatch(incrementAPICount());
-	const url = `${getApiBaseUrl()}/api/v1/referral-info/get/${token}`;
+	const url = `${getBaseUrl()}/api/v1/referral-info/get/${token}`;
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 
 	return fetch(url, options)
