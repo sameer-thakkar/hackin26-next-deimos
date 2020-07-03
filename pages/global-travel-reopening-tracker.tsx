@@ -256,7 +256,7 @@ const InternationalPage = ({
 						facebookQuote={`The world is reopening and it's time to plan your first post-COVID vacation.`}
 						facebookHashtag={`#headout`}
 						shareUrl={pageUrl}
-						embedCode={`<div><iframe title='top-international-tourist-destinations-table' src='${getBaseUrl()}/top-tourist-destinations-table' frameBorder='0' width='100%' height='533' /><a href="${pageUrl}" style="display: block;margin-top: 16px;font-size: 12px;line-height: 19px;color: #666666;">Data compiled by <span style="color: #ec1943;">Headout</span></a></div>`}
+						embedCode={`<div><iframe title='top-international-tourist-destinations-table' src='${getBaseUrl()}/top-tourist-destinations-table' frameBorder='0' width='100%' height='533'></iframe><a href="${pageUrl}" style="display: block;margin-top: 16px;font-size: 12px;line-height: 19px;color: #666666;">Data compiled by <span style="color: #ec1943;">Headout</span></a></div>`}
 					/>
 					<iframe
 						title='top-international-tourist-destinations-table'
@@ -281,7 +281,7 @@ const InternationalPage = ({
 						shareUrl={pageUrl}
 						embedCode={`<div><iframe title='top-attractions-tracker-table' src='${getBaseUrl()}/attractions-tracker-table${
 							isMobile ? '?mobile=1' : ''
-						}' frameBorder='0' width='100%' height='533' /><a href="${pageUrl}" style="display: block;margin-top: 16px;font-size: 12px;line-height: 19px;color: #666666;">Data compiled by <span style="color: #ec1943;">Headout</span></a></div>`}
+						}' frameBorder='0' width='100%' height='533'></iframe><a href="${pageUrl}" style="display: block;margin-top: 16px;font-size: 12px;line-height: 19px;color: #666666;">Data compiled by <span style="color: #ec1943;">Headout</span></a></div>`}
 					/>
 					<iframe
 						title='airtable-embed'
