@@ -442,7 +442,9 @@ class GlobalMap extends Component<any, any> {
 							<div>
 								<a
 									id='country-page-link'
-									href={`/post-covid19-travelling-to-${currentCountry.name.toLowerCase()}`}
+									href={`/post-covid19-travelling-to-${currentCountry.name
+										.replace(/\s+/g, '-')
+										.toLowerCase()}`}
 									target='_blank'
 									rel='noopener noreferrer'
 								>
@@ -463,41 +465,48 @@ class GlobalMap extends Component<any, any> {
 									</span>
 								</a>
 							</div>
-							{currentCountry.visa && (
-								<div>
-									For Visa and Passport information,{' '}
-									<a
-										target='_blank'
-										rel='noopener noreferrer'
-										href={
-											currentCountry.visa.match(
-												/\bhttps?:\/\/\S+/gi,
-											)[0]
-										}
-										id='country-visa'
-									>
-										click here.
-									</a>
-								</div>
-							)}
-							{currentCountry.govt && (
-								<div>
-									Refer to{' '}
-									<a
-										target='_blank'
-										rel='noopener noreferrer'
-										href={
-											currentCountry.govt.match(
-												/\bhttps?:\/\/\S+/gi,
-											)[0]
-										}
-										id='country-govt'
-									>
-										Government Website
-									</a>{' '}
-									for more information
-								</div>
-							)}
+
+							{currentCountry.visa &&
+								currentCountry.visa.match(
+									/\bhttps?:\/\/\S+/gi,
+								) && (
+									<div>
+										For Visa and Passport information,{' '}
+										<a
+											target='_blank'
+											rel='noopener noreferrer'
+											href={
+												currentCountry.visa.match(
+													/\bhttps?:\/\/\S+/gi,
+												)[0]
+											}
+											id='country-visa'
+										>
+											click here.
+										</a>
+									</div>
+								)}
+							{currentCountry.govt &&
+								currentCountry.govt.match(
+									/\bhttps?:\/\/\S+/gi,
+								) && (
+									<div>
+										Refer to{' '}
+										<a
+											target='_blank'
+											rel='noopener noreferrer'
+											href={
+												currentCountry.govt.match(
+													/\bhttps?:\/\/\S+/gi,
+												)[0]
+											}
+											id='country-govt'
+										>
+											Government Website
+										</a>{' '}
+										for more information
+									</div>
+								)}
 						</div>
 					)}
 					<div
