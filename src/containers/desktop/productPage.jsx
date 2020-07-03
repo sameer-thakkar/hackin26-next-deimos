@@ -46,6 +46,7 @@ import FuturesBookingBanner from 'Components/desktop/futuresBookingBanner';
 import SafeBanner from 'Components/common/safeBanner';
 import SafeFlag from 'Components/common/safeFlag';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
+import RenderOneOf from 'Components/core/common/renderOneOf';
 
 class ProductPageElements extends ProductPageBase {
 	productPageSvg = require('Static/svg/product.svg');
@@ -217,23 +218,18 @@ class ProductPageElements extends ProductPageBase {
 				<div className='product-page-wrapper product-page-content-wrapper no-header-margin'>
 					<div className='product-wrapper-top'>
 						<div className='product-wrapper'>
-							<Conditional
-								if={
-									!ProductUtils.isSafetyDetailsExists(allTags)
-								}
+							<RenderOneOf
+								positionalConditions={[
+									ProductUtils.isSafetyDetailsExists(allTags),
+									isDigitalExperienceProduct,
+								]}
 							>
+								<SafeFlag shadow isProductPage />
+								<FloatingRibbon string={strings.ONLINE} />
 								<FreeCancellationRibbon
 									hasFreeCancellation={hasFreeCancellation}
 								/>
-							</Conditional>
-							<Conditional
-								if={ProductUtils.isSafetyDetailsExists(allTags)}
-							>
-								<SafeFlag shadow isProductPage />
-							</Conditional>
-							{isDigitalExperienceProduct ? (
-								<FloatingRibbon string={strings.ONLINE} />
-							) : null}
+							</RenderOneOf>
 
 							{this.getColumnWidthCarousel()}
 							<ProductOverview

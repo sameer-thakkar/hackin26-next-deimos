@@ -17,7 +17,7 @@ import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import SafeFlag from 'Components/common/safeFlag';
 import FloatingRibbon from './productCardRibbon';
 import DateUtils from 'Utils/dateUtils';
-import Conditional from 'Components/core/common/conditional';
+import RenderOneOf from 'Components/core/common/renderOneOf';
 
 class ProductCardComponentElements extends React.Component {
 	constructor(props) {
@@ -89,21 +89,22 @@ class ProductCardComponentElements extends React.Component {
 				<meta itemProp='name' content={name} />
 				<meta itemProp='image' content={`https:${imageUrl}`} />
 				<div className='product-card'>
-					{ProductUtils.isSafetyDetailsExists(allTags) ? (
-						<SafeFlag isProductCard />
-					) : (
-						<FreeCancellationRibbon
-							hasFreeCancellation={hasFreeCancellation}
-						/>
-					)}
-					<Conditional
-						if={isDigitalExperienceProductCard && duration}
+					<RenderOneOf
+						positionalConditions={[
+							ProductUtils.isSafetyDetailsExists(allTags),
+							isDigitalExperienceProductCard && duration,
+						]}
 					>
+						<SafeFlag isProductCard />
 						<FloatingRibbon
 							string={duration}
 							iconSymbolID={'timer-clock'}
 						/>
-					</Conditional>
+						<FreeCancellationRibbon
+							hasFreeCancellation={hasFreeCancellation}
+						/>
+					</RenderOneOf>
+
 					<div className='product-image-wrapper'>
 						<LazyImage
 							className='product-image'

@@ -53,6 +53,7 @@ import { withRouter } from 'next/router';
 import SafeBanner from 'Components/common/safeBanner';
 import SafeFlag from 'Components/common/safeFlag';
 import DateUtils from 'Utils/dateUtils';
+import RenderOneOf from 'Components/core/common/renderOneOf';
 
 class ProductPageElements extends ProductPageBase {
 	static propTypes = {
@@ -369,21 +370,18 @@ class ProductPageElements extends ProductPageBase {
 				<HelmetUtilities {...helmetFunctions} />
 				{imageUploads.size > 0 ? (
 					<div className='banner-container'>
-						<Conditional
-							if={!ProductUtils.isSafetyDetailsExists(allTags)}
+						<RenderOneOf
+							positionalConditions={[
+								ProductUtils.isSafetyDetailsExists(allTags),
+								isDigitalExperienceProduct,
+							]}
 						>
+							<SafeFlag shadow isProductPage isMobile />
+							<FloatingRibbon string={strings.ONLINE} />
 							<FreeCancellationRibbon
 								hasFreeCancellation={hasFreeCancellation}
 							/>
-						</Conditional>
-						<Conditional
-							if={ProductUtils.isSafetyDetailsExists(allTags)}
-						>
-							<SafeFlag shadow isProductPage isMobile />
-						</Conditional>
-						{isDigitalExperienceProduct ? (
-							<FloatingRibbon string={strings.ONLINE} />
-						) : null}
+						</RenderOneOf>
 
 						<BannerCarousel
 							banners={this.getBanners()}
