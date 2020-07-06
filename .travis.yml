@@ -63,7 +63,7 @@ deploy:
     app: "deimos"
     env: "stage-next-deimos-1"
     bucket_name: $AWS_EB_S3_BUCKET
-    bucket_path: deimos
+    bucket_path: next-deimos
     skip_cleanup: true
     only_create_app_version: true
     zip_file: next-deimos-$DOCKER_IMAGE_TAG.zip
