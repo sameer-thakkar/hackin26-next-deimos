@@ -194,6 +194,9 @@ const SafetyImage = styled.img`
 	}
 `;
 
+/*
+	@Note - Change image to lazyimage. 
+*/
 class SafetyDetailsModal extends Component {
 	onOutsideClick = () => {
 		this.props.closeSafetyDetailsModal();
@@ -213,6 +216,7 @@ class SafetyDetailsModal extends Component {
 						<SafetyImage
 							src={ImageUtils.getImgixUrl({
 								url: SAFETY_DETAILS_IMAGES[key],
+								width: 200,
 							})}
 							isMobile={isMobile}
 						/>
