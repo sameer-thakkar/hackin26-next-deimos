@@ -1311,4 +1311,123 @@ export const PT = {
 			},
 		},
 	},
+	SAFE_EXPERIENCE: {
+		HEADING: 'Melhores medidas de segurança',
+		SHORT_HEADING: 'As melhores medidas de segurança em vigor',
+		MOBILE_HEADING: 'Experiências seguras da Headout',
+		GENERAL_DESCRIPTION: {
+			START: 'Headout apresenta ',
+			MID: 'Experiências Seguras',
+			END:
+				'. Qualquer experiência com este selo foi verificada e segue as melhores medidas de segurança de acordo com as diretrizes da OMS.',
+		},
+		CTA_TEXT: 'Detalhes das medidas',
+		EXPERIENCE_DESCRIPTION:
+			'Esta experiência foi verificada para seguir as melhores medidas de segurança de acordo com os regulamentos locais e a OMS',
+		FLAG_TEXT: 'Experiência segura',
+		MODAL: {
+			HEADING: 'Experiências seguras da Headout',
+			SUB_HEADING:
+				'A Headout está trabalhando com nossos parceiros em todo o mundo para implementar as melhores medidas de segurança de acordo com as diretrizes da OMS. Todas as medidas tomadas foram verificadas e aqui apresentadas. Está na hora de explorar novamente o mundo à nossa volta.',
+			DETAILS: {
+				SAFETY_MASK_DEFAULT: {
+					HEADING: 'Todos devem usar máscara para sua segurança',
+					DESCRIPTION:
+						'Nossos parceiros, que foram verificados como Experiência Segura, seguem os regulamentos locais em vigor sobre as máscaras faciais. Se obrigatório, todos os visitantes e pessoal usarão máscaras. Todas as medidas possíveis são tomadas para garantir o seu conforto e segurança.',
+				},
+				SAFETY_MASK_STAFF: {
+					HEADING: 'Todos devem usar máscara para sua segurança',
+					DESCRIPTION:
+						'Todos os membros do pessoal desta experiência usam máscaras faciais para garantir que você possa se divertir sem se preocupar.',
+				},
+				SAFETY_MASK_GUEST: {
+					HEADING: 'Todos devem usar máscara para sua segurança',
+					DESCRIPTION:
+						'As máscaras são obrigatórias para todos os visitantes desta experiência, oferecendo a todos diversão com a máxima segurança.',
+				},
+				SAFETY_MASK_BOTH: {
+					HEADING: 'Todos devem usar máscara para sua segurança',
+					DESCRIPTION:
+						'As máscaras são obrigatórias para todos os visitantes e membros do pessoal desta experiência, oferecendo a todos diversão com a máxima segurança.',
+				},
+				SAFETY_TEMPERATURE_STAFF: {
+					HEADING: 'Verificações de temperatura no local',
+					DESCRIPTION:
+						'A temperatura dos membros do pessoal é verificada várias vezes ao dia. A entrada de pessoas com temperatura além do limite não é permitida e é solicitado que fiquem em casa para se recuperarem.',
+				},
+				SAFETY_TEMPERATURE_GUEST: {
+					HEADING: 'Verificações de temperatura no local',
+					DESCRIPTION:
+						'Os visitantes terão sua temperatura verificada no início da experiência para garantir a segurança de todos. ',
+				},
+				SAFETY_TEMPERATURE_DEFAULT: {
+					HEADING: 'Verificações de temperatura no local',
+					DESCRIPTION:
+						'Os visitantes terão sua temperatura verificada no início da experiência para garantir a segurança de todos. Também é verificada várias vezes ao dia a temperatura dos membros do pessoal.',
+				},
+				SAFETY_HANDWASH: {
+					HEADING:
+						'Instalações disponíveis para lavagem das mãos e saneamento',
+					DESCRIPTION:
+						'Como uma experiência segura, você terá acesso a estações para lavar as mãos e de saneamento durante todo o seu tempo de visita. Oferecemos todo o necessário. ',
+				},
+				SAFETY_CLEANED_EQUIPMENTS: {
+					HEADING:
+						'Todos os equipamentos e superfícies são higienizados',
+					DESCRIPTION:
+						'Todos os equipamentos disponíveis durante a sua experiência são completamente higienizados após cada utilização. Sempre.',
+				},
+				SAFETY_CLEANED_VEHICLES: {
+					HEADING: 'Todos os veículos são higienizados',
+					DESCRIPTION:
+						'Todos os veículos disponíveis durante a sua experiência são completamente higienizados após cada utilização. Sempre.',
+				},
+				SAFETY_CLEANED_DEFAULT: {
+					HEADING:
+						'Todos os equipamentos e superfícies são higienizados',
+					DESCRIPTION:
+						'Todos os equipamentos, veículos e superfícies são higienizados após cada utilização. Basta relaxar e desfrutar.',
+				},
+				SAFETY_TRAINED_STAFF: {
+					HEADING:
+						'A equipe é treinada de acordo com diretrizes da OMS',
+					DESCRIPTION:
+						'O pessoal disponível durante a experiência é treinado de acordo com as diretrizes da OMS e equipado para lidar com qualquer emergência.',
+				},
+				SAFETY_SOCIAL_DISTANCING_DEFAULT: {
+					HEADING: 'Regras de distanciamento social são seguidas',
+					DESCRIPTION:
+						'Regras de distanciamento social estão sendo seguidas a todo momento durante a experiência. Para cumprí-las, pode haver restrições de capacidade e limites no tamanho dos grupos. Fique tranquilo(a).',
+				},
+				SAFETY_SOCIAL_DISTANCING: {
+					HEADING: 'Regras de distanciamento social são seguidas',
+					DESCRIPTION:
+						'Regras de distanciamento social estão sendo seguidas a todo momento durante a experiência.',
+				},
+				SAFETY_RESTRICTED_CAPACITY: {
+					HEADING: 'Regras de distanciamento social são seguidas',
+					DESCRIPTION:
+						'Regras de distanciamento social são seguidas durante a experiência. Existem restrições de capacidade do local para garantir o distanciamento.',
+				},
+				SAFETY_SOCIAL_DISTANCING_NO_GROUPS: {
+					HEADING: 'Regras de distanciamento social são seguidas',
+					DESCRIPTION:
+						'Regras de distanciamento social estão sendo seguidas a todo momento durante a experiência. Portanto, grandes grupos de visitantes não são permitidos.',
+				},
+				SAFETY_RESTRICTED_CAPACITY_NO_GROUPS: {
+					HEADING: 'Regras de distanciamento social são seguidas',
+					DESCRIPTION:
+						'Regras de distanciamento social são seguidas durante a experiência. Existem restrições de capacidade no local para garantir o distanciamento e grandes grupos de visitantes não são permitidos.',
+				},
+				SAFETY_CONTACTLESS: {
+					HEADING: 'Entrada sem contato e sem contratempos ',
+					DESCRIPTION:
+						'Estamos em 2020 e você deve poder desfrutar de sua experiência sem ter que tocar em nada ou em ninguém. Com esta experiência, é possível.',
+				},
+			},
+			BATCH_DESCRIPTION:
+				'O selo em uma experiência confirma que as medidas de segurança foram verificadas pela Headout.',
+		},
+	},
+	CBB_BOOK_NOW: 'Reserve agora',
 };

@@ -1398,4 +1398,120 @@ export const DE = {
 			},
 		},
 	},
+	SAFE_EXPERIENCE: {
+		HEADING: 'Beste Sicherheitsstandards',
+		SHORT_HEADING: 'Beste Sicherheitsstandards vor Ort',
+		MOBILE_HEADING: 'Sichere Erlebnisse von Headout',
+		GENERAL_DESCRIPTION: {
+			START: 'Headout hat ',
+			MID: 'Sichere Erlebnisse',
+			END:
+				' eingeführt. Erlebnisse mit diesem Abzeichen entsprechen nachweislich den besten Sicherheitsstandards gemäß den WHO-Richtlinien.',
+		},
+		CTA_TEXT: 'Weitere Sicherheitsangaben',
+		EXPERIENCE_DESCRIPTION:
+			'Dieses Erlebnis entspricht nachweislich den besten Sicherheitsstandards in Übereinstimmung mit den örtlichen Vorschriften und der WHO.',
+		FLAG_TEXT: 'Sicheres Erlebnis',
+		MODAL: {
+			HEADING: 'Sichere Erlebnisse von Headout',
+			SUB_HEADING:
+				'Headout arbeitet mit Partnern auf der ganzen Welt an der Umsetzung der besten Sicherheitsstandards gemäß den WHO-Richtlinien. Alle vor Ort getroffenen Maßnahmen wurden überprüft und werden hier angezeigt. Es ist an der Zeit, dass wir unsere Welt wieder genießen.',
+			DETAILS: {
+				SAFETY_MASK_DEFAULT: {
+					HEADING: 'Maskenpflicht zu Ihrer Sicherheit',
+					DESCRIPTION:
+						'Unsere Partner, die nachweislich sichere Erlebnisse anbieten, halten sich an die örtlichen Vorschriften bezüglich der Maskenpflicht. Wenn es vorgeschrieben ist, werden alle Gäste und Mitarbeiter Masken tragen. Es werden jegliche Schritte unternommen, um Ihre Sicherheit und Zufriedenheit zu gewährleisten.',
+				},
+				SAFETY_MASK_STAFF: {
+					HEADING: 'Maskenpflicht zu Ihrer Sicherheit',
+					DESCRIPTION:
+						'Bei diesem Erlebnis tragen alle Mitarbeiter eine Maske, damit Sie den ganzen Spaß sorglos genießen können.',
+				},
+				SAFETY_MASK_GUEST: {
+					HEADING: 'Maskenpflicht zu Ihrer Sicherheit',
+					DESCRIPTION:
+						'Alle Gäste müssen bei diesem Erlebnis eine Maske tragen. So wird versichert, dass jeder das Erlebnis mit höchster Sicherheit genießen kann.',
+				},
+				SAFETY_MASK_BOTH: {
+					HEADING: 'Maskenpflicht zu Ihrer Sicherheit',
+					DESCRIPTION:
+						'Alle Gäste und Mitarbeiter müssen bei diesem Erlebnis eine Maske tragen. So wird versichert, dass jeder das Erlebnis mit höchster Sicherheit genießen kann.',
+				},
+				SAFETY_TEMPERATURE_STAFF: {
+					HEADING: 'Fiebermessungen vor Ort',
+					DESCRIPTION:
+						'Fiebermessungen werden mehrfach bei allen Mitarbeitern durchgeführt. Mitarbeiter mit einer Temperatur über dem vorgeschriebenen Grenzwert haben keinen Zutritt und werden gebeten, sich zu Hause auszukurieren.',
+				},
+				SAFETY_TEMPERATURE_GUEST: {
+					HEADING: 'Fiebermessungen vor Ort',
+					DESCRIPTION:
+						'Um die Sicherheit für alle zu gewährleisten, werden bei allen Gästen zu Beginn des Erlebnisses Fiebermessungen durchgeführt. ',
+				},
+				SAFETY_TEMPERATURE_DEFAULT: {
+					HEADING: 'Fiebermessungen vor Ort',
+					DESCRIPTION:
+						'Um die Sicherheit für alle zu gewährleisten, werden bei allen Gästen zu Beginn des Erlebnissen Fiebermessungen durchgeführt. Darüber hinaus wird bei allen Mitarbeitern mehrmals täglich Fieber gemessen.',
+				},
+				SAFETY_HANDWASH: {
+					HEADING:
+						'Sanitäreinrichtungen und Handwaschbecken überall verfügbar',
+					DESCRIPTION:
+						'Als sicheres Erlebnis haben Sie die ganze Zeit über Zugang zu Handwasch- und Sanitärstationen. Für Ihre Sicherheit ist gesorgt. ',
+				},
+				SAFETY_CLEANED_EQUIPMENTS: {
+					HEADING: 'Zubehör und Oberflächen werden desinfiziert',
+					DESCRIPTION:
+						'Jegliches Ausrüstungszubehör, das Ihnen bei Ihrem Erlebnis zur Verfügung steht, wird nach jeder Nutzung gründlich desinfiziert. Immer und jedes Mal.',
+				},
+				SAFETY_CLEANED_VEHICLES: {
+					HEADING: 'Alle Fahrzeuge werden desinfiziert',
+					DESCRIPTION:
+						'Alle Fahrzeuge, die Ihnen bei Ihrem Erlebnis zur Verfügung stehen, werden nach jedem Einsatz gründlich desinfiziert. Immer und jedes Mal.',
+				},
+				SAFETY_CLEANED_DEFAULT: {
+					HEADING: 'Zubehör und Oberflächen werden desinfiziert',
+					DESCRIPTION:
+						'Alle Geräte, Fahrzeuge und häufige Einsatzbereiche werden nach jeder einzelnen Nutzung desinfiziert. Genießen Sie ein sicheres Erlebnis.',
+				},
+				SAFETY_TRAINED_STAFF: {
+					HEADING: 'Auf WHO-Richtlinien geschultes Personal',
+					DESCRIPTION:
+						'Die Mitarbeiter, die während des gesamten Erlebnisses zur Verfügung stehen, sind gemäß den WHO-Richtlinien geschult und auf alle möglichen Notfälle vorbereitet.',
+				},
+				SAFETY_SOCIAL_DISTANCING_DEFAULT: {
+					HEADING: 'Abstandsregelungen werden befolgt',
+					DESCRIPTION:
+						'Die Abstandsregelungen werden bei diesem Erlebnis jederzeit eingehalten. Zur Umsetzung der Abstandsregelungen können Kapazitäts- und Gruppenbeschränkungen in Kraft treten. Hier können Sie aufatmen.',
+				},
+				SAFETY_SOCIAL_DISTANCING: {
+					HEADING: 'Abstandsregelungen werden befolgt',
+					DESCRIPTION:
+						'Die Abstandsregelungen werden bei diesem Erlebnis jederzeit eingehalten.',
+				},
+				SAFETY_RESTRICTED_CAPACITY: {
+					HEADING: 'Abstandsregelungen werden befolgt',
+					DESCRIPTION:
+						'Die Abstandsregelungen werden während des gesamten Erlebnisses eingehalten. Zur Einhaltung der Abstandsregelungen ist die Besucherkapazität beschränkt.',
+				},
+				SAFETY_SOCIAL_DISTANCING_NO_GROUPS: {
+					HEADING: 'Abstandsregelungen werden befolgt',
+					DESCRIPTION:
+						'Die Abstandsregelungen werden während des gesamten Erlebnisses eingehalten. Angesichts dessen ist der Eintritt für größere Gruppen untersagt.',
+				},
+				SAFETY_RESTRICTED_CAPACITY_NO_GROUPS: {
+					HEADING: 'Abstandsregelungen werden befolgt',
+					DESCRIPTION:
+						'Die Abstandsregelungen werden während des gesamten Erlebnisses eingehalten. Zur Einhaltung der Abstandsregelungen ist die Besucherkapazität beschränkt und der Eintritt ist für größere Gruppen untersagt.',
+				},
+				SAFETY_CONTACTLESS: {
+					HEADING: 'Kontaktloser, unproblematischer Einlass',
+					DESCRIPTION:
+						'Es ist das Jahr 2020: Sie können Ihr Erlebnis genießen, ohne etwas oder jemanden berühren zu müssen.',
+				},
+			},
+			BATCH_DESCRIPTION:
+				'Erlebnisse mit diesem Abzeichen entsprechen nachweislich den von Headout geprüften Sicherheitsstandards.',
+		},
+	},
+	CBB_BOOK_NOW: 'Jetzt buchen',
 };
