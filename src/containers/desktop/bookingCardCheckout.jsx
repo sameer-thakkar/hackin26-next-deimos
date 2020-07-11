@@ -35,7 +35,7 @@ import {
 import CheckoutSvg from 'Static/svg/desktop/checkoutPage';
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import ImageUtils from 'Utils/imageUtils';
-import { showCashbackInfoSection } from 'Utils/hostUtils';
+import { isNonHeadoutWhitelabel, showCashbackInfoSection } from 'Utils/hostUtils';
 import CheckoutFootnote from 'Components/common/checkoutFootnote';
 import LP from 'Components/core/common/localizedTags/localizedParagraph';
 import EmbedSVG from 'Components/core/common/embedSVG';
@@ -537,6 +537,9 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 			breakup.get('usingCoupon') ||
 			walletCreditsUsed > 0 ||
 			inventoryDiscount >= 0;
+		const discountString = isNonHeadoutWhitelabel({ host })
+			? strings.CP_BREAKUP_SECTION_TYPES.DISCOUNT
+			: strings.CMN_HEADOUT_DISCOUNT;
 
 		return (
 			<div>
@@ -546,7 +549,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 
 				<Conditional if={inventoryDiscount > 0}>
 					{this.renderPricingInfo({
-						label: strings.CMN_HEADOUT_DISCOUNT,
+						label: discountString,
 						price: `- ${inventoryDiscountAsString}`,
 						textColor: 'tea-green',
 						textMargin: 2,

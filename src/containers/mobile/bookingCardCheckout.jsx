@@ -10,6 +10,7 @@ import {
 import { getPriceBreakup } from 'Utils/breakupUtils';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 
 class BookingCardCheckout extends BookingCardCheckoutBase {
 	static propTypes = {
@@ -20,6 +21,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 		breakup: PropTypes.object,
 		fetchingStatus: PropTypes.bool,
 		onFetchBreakup: PropTypes.func.isRequired,
+		host: PropTypes.string.isRequired,
 	};
 
 	componentDidMount() {
@@ -52,7 +54,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 	}
 
 	render() {
-		const { breakup } = this.props;
+		const { breakup, host } = this.props;
 		const priceBreakup = getPriceBreakup(breakup);
 
 		// waiting for breakup API response
@@ -77,7 +79,9 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 				{promoCodeDiscount ? (
 					<div className='breakup-item'>
 						<LSpan className='breakup-item-left'>
-							{strings.CMN_HEADOUT_DISCOUNT}
+							{isNonHeadoutWhitelabel({ host })
+								? strings.CP_BREAKUP_SECTION_TYPES.DISCOUNT
+								: strings.CMN_HEADOUT_DISCOUNT}
 						</LSpan>
 						<span className='breakup-item-right'>
 							– &nbsp;{discountAsString}
