@@ -224,59 +224,60 @@ class GlobalMap extends Component<any, any> {
 			],
 		});
 		this.setState({ map });
-
 		map.on('load', async () => {
 			const {
 				lowRiskCountries,
 				mediumRiskCountries,
 				highRiskCountries,
 				extremeRiskCountries,
-			} = allCountries.reduce(
-				(acc, country) => {
-					switch (country.status) {
-						case 'Reopened for tourists from all countries':
-							return {
-								...acc,
-								lowRiskCountries: [
-									...acc.lowRiskCountries,
-									country.name,
-								],
-							};
-						case 'International travellers allowed from a few countries':
-							return {
-								...acc,
-								mediumRiskCountries: [
-									...acc.mediumRiskCountries,
-									country.name,
-								],
-							};
-						case 'Selected leisure and tourism activities are open for domestic travellers':
-							return {
-								...acc,
-								highRiskCountries: [
-									...acc.highRiskCountries,
-									country.name,
-								],
-							};
-						case 'All leisure and tourism activities are closed':
-							return {
-								...acc,
-								extremeRiskCountries: [
-									...acc.extremeRiskCountries,
-									country.name,
-								],
-							};
-						default:
-							return acc;
-					}
-				},
-				{
-					lowRiskCountries: [],
-					mediumRiskCountries: [],
-					highRiskCountries: [],
-					extremeRiskCountries: [],
-				},
-			);
+			} = allCountries
+				.filter((country) => country.name)
+				.reduce(
+					(acc, country) => {
+						switch (country.status) {
+							case 'Travel is Open for Everyone':
+								return {
+									...acc,
+									lowRiskCountries: [
+										...acc.lowRiskCountries,
+										country.name,
+									],
+								};
+							case 'Limited International Travel':
+								return {
+									...acc,
+									mediumRiskCountries: [
+										...acc.mediumRiskCountries,
+										country.name,
+									],
+								};
+							case 'Only Domestic Travel is Open':
+								return {
+									...acc,
+									highRiskCountries: [
+										...acc.highRiskCountries,
+										country.name,
+									],
+								};
+							case 'Tourism Activities are Closed':
+								return {
+									...acc,
+									extremeRiskCountries: [
+										...acc.extremeRiskCountries,
+										country.name,
+									],
+								};
+							default:
+								return acc;
+						}
+					},
+					{
+						lowRiskCountries: [],
+						mediumRiskCountries: [],
+						highRiskCountries: [],
+						extremeRiskCountries: [],
+					},
+				);
 
 			map.addSource('countries', {
 				type: 'geojson',
@@ -518,7 +519,7 @@ class GlobalMap extends Component<any, any> {
 							border: 1px solid #bdbcbc;
 							border-radius: 8px;
 							background: white;
-							width: 512px;
+							width: max-content;
 							z-index: 2;
 
 							@media (max-width: 768px) {
@@ -531,10 +532,10 @@ class GlobalMap extends Component<any, any> {
 						`}
 					>
 						<div id='status-text'>
-							<StatusText text='All leisure and tourism activities are closed' />
-							<StatusText text='Selected leisure and tourism activities are open for domestic travellers' />
-							<StatusText text='International travellers allowed from a few countries' />
-							<StatusText text='Reopened for tourists from all countries' />
+							<StatusText text='Tourism Activities are Closed' />
+							<StatusText text='Only Domestic Travel is Open' />
+							<StatusText text='Limited International Travel' />
+							<StatusText text='Travel is Open for Everyone' />
 						</div>
 					</div>
 				</div>
