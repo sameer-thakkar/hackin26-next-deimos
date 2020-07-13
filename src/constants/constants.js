@@ -1182,6 +1182,30 @@ export const ATTRACTION_TRACKER_AIRTABLE_LINK = {
 		'https://airtable.com/embed/shraqmmKupJPPesvY?backgroundColor=gray&viewControls=on',
 };
 
+export const COVID_PAGES_MORE_READS = [
+	{
+		heading: 'Post COVID 19 Packing Essentials',
+		link: 'https://blog.headout.com/post-covid-travel-packing-checklist/',
+		imageUrl:
+			'https://cdn-imgix-open.headout.com/Post+Covid+19+Travel/Packing+Essentials.jpg',
+		description: 'The ultimate post COVID-19 packing checklist',
+	},
+	{
+		heading: 'Travel Reopening Trends',
+		link: 'https://blog.headout.com/post-covid-travel-reopening-trends',
+		imageUrl:
+			'https://cdn-imgix-open.headout.com/Post+Covid+19+Travel/Global+Travel+Reopening+Tracker+Social+Media.jpg',
+		description: 'Future of travel - travel trends and what lies ahead',
+	},
+	{
+		heading: 'When Can We Travel Again',
+		link: 'https://blog.headout.com/emerging-travel-trends-post-covid/',
+		imageUrl:
+			'https://cdn-imgix-open.headout.com/Post+Covid+19+Travel/Travel+Trends.jpg',
+		description: 'Attraction opening dates, new rules and more',
+	},
+];
+
 export const AIRTABLE_BASE_LINK =
 	'https://api.airtable.com/v0/appCiV6q7KyN8meXg';
 

@@ -32,7 +32,7 @@ const BannerIntroduction = styled.div`
 	max-width: 750px;
 `;
 
-const LiveUpdates = styled.div`
+export const LiveUpdates = styled.div`
 	font-family: Graphik;
 	font-weight: 500;
 	font-size: 12px;

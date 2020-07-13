@@ -40,6 +40,8 @@ export const Markdown = ({ source }) => {
 export const ContentWrapper = styled.div`
 	max-width: 1200px;
 	margin: 72px auto 0 auto;
+	z-index: 10;
+	position: relative;
 	p {
 		font-family: Avenir;
 		font-size: 16px !important;
@@ -52,6 +54,11 @@ export const ContentWrapper = styled.div`
 	.react-select__dropdown-indicator {
 		img {
 			height: 17px;
+		}
+	}
+	@media (max-height: 550px){
+		iframe {
+			max-height: 400px;
 		}
 	}
 	@media (max-width: 768px) {

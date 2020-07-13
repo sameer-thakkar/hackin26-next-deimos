@@ -67,7 +67,6 @@ export const CardTitle = styled.div`
 	bottom: 24px;
 	left: 24px;
 	@media (max-width: 768px) {
-		text-align: right;
 		font-size: 16px;
 		bottom: 10px;
 		right: 10px;

@@ -31,6 +31,8 @@ import CountryCarousel from 'Components/common/covid19Travel/countryCarousel';
 import Banner from 'Components/common/covid19Travel/banner';
 import CountryHeading from 'Components/common/covid19Travel/countryHeading';
 import LinkCTA from 'Components/common/covid19Travel/linkCta';
+import MoreReadsCarousel from 'Components/common/covid19Travel/moreReadsCarousel';
+import { COVID_PAGES_MORE_READS } from 'Constants/constants';
 
 const SubHeader = styled.div`
 	height: 68px;
@@ -40,7 +42,7 @@ const SubHeader = styled.div`
 	background: white;
 	margin-bottom: 32px;
 	top: 0;
-	z-index: 1;
+	z-index: 11;
 	@media (max-width: 768px) {
 		height: 46px;
 		margin-bottom: 24px;
@@ -357,7 +359,7 @@ const CountryPage = ({
 					<SubHeaderItem to='getting-around'>
 						Getting Around
 					</SubHeaderItem>
-					<SubHeaderItem to='post-covid-travel-essentials'>
+					<SubHeaderItem to='post-covid-essentials'>
 						Post COVID Travel Essentials
 					</SubHeaderItem>
 					<SubHeaderItem to='virtual-tours'>{`Virtual Experiences`}</SubHeaderItem>
@@ -653,6 +655,13 @@ const CountryPage = ({
 						facebookHashtag={`#headout`}
 						type='regular'
 						url={pageUrl}
+					/>
+				</section>
+				<section>
+					<H2 id='more-reads'>More Reads</H2>
+					<MoreReadsCarousel
+						cards={COVID_PAGES_MORE_READS}
+						isMobile={isMobile}
 					/>
 				</section>
 			</ContentWrapper>

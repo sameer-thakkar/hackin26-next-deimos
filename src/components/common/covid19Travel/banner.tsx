@@ -9,6 +9,7 @@ const StyledBanner = styled.div<{ imageUrl: string; international: boolean }>`
 		),
 		url(${({ imageUrl }) => imageUrl});
 	background-size: cover;
+	background-position: 0% 60%;
 	width: 100%;
 	height: 400px;
 	position: relative;

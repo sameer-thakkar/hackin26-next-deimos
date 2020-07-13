@@ -7,34 +7,34 @@ import { strings } from 'Constants/strings';
 
 const StayHomeGiftBanner = ({ lang }) => {
 	return (
-		<div className='stay-home-gift-banner'>
-			<div className='content'>
-				<LSpan className='heading'>
-					{strings.CTP_STAY_AT_HOME_GIFT.title}
-				</LSpan>
-				<LSpan className='intro-text'>
-					{strings.CTP_STAY_AT_HOME_GIFT.description}
-				</LSpan>
-				<Link
-					href={`${
-						lang ? '/[lang]' : ''
-					}/category/2503/digital-experiences-gifts`}
-					as={`${
-						lang ? `/${lang}` : ''
-					}/category/2503/digital-experiences-gifts`}
-				>
+		<Link
+			href={`${
+				lang ? '/[lang]' : ''
+			}/category/2503/digital-experiences-gifts`}
+			as={`${
+				lang ? `/${lang}` : ''
+			}/category/2503/digital-experiences-gifts`}
+		>
+			<div className='stay-home-gift-banner'>
+				<div className='content'>
+					<LSpan className='heading'>
+						{strings.CTP_STAY_AT_HOME_GIFT.title}
+					</LSpan>
+					<LSpan className='intro-text'>
+						{strings.CTP_STAY_AT_HOME_GIFT.description}
+					</LSpan>
 					<div className='lets-gift'>
 						<LSpan className='lets-gift-text'>
 							{strings.CTP_STAY_AT_HOME_GIFT.CTA}
 						</LSpan>
 						<EmbedSVG path={FeedPageSvg} symbolID='chevron-right' />
 					</div>
-				</Link>
+				</div>
+				<div className='icon'>
+					<EmbedSVG path={FeedPageSvg} symbolID='online-gift-box' />
+				</div>
 			</div>
-			<div className='icon'>
-				<EmbedSVG path={FeedPageSvg} symbolID='online-gift-box' />
-			</div>
-		</div>
+		</Link>
 	);
 };
 

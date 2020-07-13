@@ -18,7 +18,7 @@ import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import SafeFlag from 'Components/common/safeFlag';
 import FloatingRibbon from 'Components/common/productCardRibbon';
 import DateUtils from 'Utils/dateUtils';
-import Conditional from 'Components/core/common/conditional';
+import RenderOneOf from 'Components/core/common/renderOneOf';
 
 class ProductCardComponentElements extends React.PureComponent {
 	getStarSvg() {
@@ -111,21 +111,21 @@ class ProductCardComponentElements extends React.PureComponent {
 					<meta itemProp='priceCurrency' content={currencyCode} />
 					<meta itemProp='url' content={clickUrl} />
 					<div className='product-card'>
-						{ProductUtils.isSafetyDetailsExists(allTags) ? (
-							<SafeFlag isMobile isProductCard />
-						) : (
-							<FreeCancellationRibbon
-								hasFreeCancellation={hasFreeCancellation}
-							/>
-						)}
-						<Conditional
-							if={isDigitalExperienceProductCard && duration}
+						<RenderOneOf
+							positionalConditions={[
+								ProductUtils.isSafetyDetailsExists(allTags),
+								isDigitalExperienceProductCard && duration,
+							]}
 						>
+							<SafeFlag isMobile isProductCard />
 							<FloatingRibbon
 								string={duration}
 								iconSymbolID={'timer-clock'}
 							/>
-						</Conditional>
+							<FreeCancellationRibbon
+								hasFreeCancellation={hasFreeCancellation}
+							/>
+						</RenderOneOf>
 						<LazyImage
 							className='product-image'
 							alt={name}

@@ -7,7 +7,7 @@ import { CHEVRON } from 'Assets/commonSvgs';
  */
 
 const StyledAccordion = styled.div<{ isOpen: boolean }>`
-	padding: 16px 0 24px 0;
+	padding: 16px 0;
 	margin-right: 24px;
 	border-bottom: 1px solid #e2e2e2;
 	display: grid;
@@ -17,7 +17,6 @@ const StyledAccordion = styled.div<{ isOpen: boolean }>`
 		outline: none;
 	}
 	@media (max-width: 768px) {
-		grid-row-gap: 16px;
 		margin-right: 0;
 		padding: 16px;
 	}

@@ -1,8 +1,7 @@
-import React from 'react';
-import Header, {
-	HeaderDropdown,
-	HeaderLink,
-} from 'Components/common/covid19Travel/header';
+import React, { useRef, useEffect } from 'react';
+import styled from 'styled-components';
+import Header, { HeaderLink } from 'Components/common/covid19Travel/header';
+import JumpLink from 'Components/common/covid19Travel/jumpLink';
 import Tabs, { TabPane } from 'Components/common/covid19Travel/tabs';
 import AttractionCards from 'Components/common/covid19Travel/attractionCards';
 import Accordion from 'Components/common/covid19Travel/accordion';
@@ -18,17 +17,104 @@ import { DropDown as Select } from '@headout/aer';
 import {
 	ATTRACTION_TRACKER_AIRTABLE_LINK,
 	AIRTABLE_BASE_LINK,
+	COVID_PAGES_MORE_READS,
 } from 'Constants/constants';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
-import VirtualTours from 'Components/common/covid19Travel/virtualTours';
 import GlobalMap from 'Components/common/covid19Travel/globalMap';
 import ShareBar from 'Components/common/covid19Travel/shareBar';
 import ShareButtons from 'Components/common/covid19Travel/shareButtons';
 import CountryCarousel from 'Components/common/covid19Travel/countryCarousel';
 import Banner from 'Components/common/covid19Travel/banner';
-import InternationalBannerContent from 'Components/common/covid19Travel/internationalBannerContent';
+import InternationalBannerContent, {
+	LiveUpdates,
+} from 'Components/common/covid19Travel/internationalBannerContent';
 import LinkCTA from 'Components/common/covid19Travel/linkCta';
+import MoreReadsCarousel from 'Components/common/covid19Travel/moreReadsCarousel';
+import { CLOSE } from 'Assets/commonSvgs';
+
+const SubHeader = styled.div`
+	height: 68px;
+	width: 100%;
+	border: 1px solid #dadada;
+	position: sticky;
+	background: white;
+	margin-bottom: 32px;
+	top: 0;
+	z-index: 11;
+	${LiveUpdates} {
+		color: #fff;
+		transition: margin-left 0.4s ease-in-out, opacity 0.3s ease-in-out !important;
+	}
+	@media (max-width: 768px) {
+		${LiveUpdates} {
+			display: none;
+		}
+		height: 46px;
+		margin-bottom: 24px;
+	}
+`;
+
+const SubHeaderInternal = styled.div`
+	max-width: 1200px;
+	padding: 0 16px;
+	margin: 0 auto;
+	height: 100%;
+	align-items: center;
+	justify-content: center;
+	display: grid;
+	grid-template-columns: repeat(5, max-content);
+	grid-column-gap: 64px;
+	@media (max-width: 768px) {
+		grid-column-gap: 24px;
+		overflow-x: auto;
+		justify-content: unset;
+	}
+`;
+const SubHeaderItem = ({ to, children }) => {
+	return (
+		<div
+			css={`
+				font-family: Graphik;
+				font-size: 18px !important;
+				line-height: 20px !important;
+				cursor: pointer;
+				@media (max-width: 768px) {
+					font-size: 14px !important;
+					line-height: 160% !important;
+				}
+			`}
+		>
+			<JumpLink to={to}>{children}</JumpLink>
+		</div>
+	);
+};
+
+const MobileDisclaimerPopup = styled.div`
+	background: #444444;
+	color: #fff;
+	font-family: Avenir;
+	font-style: normal;
+	font-weight: normal;
+	font-size: 12px;
+	line-height: 19px;
+	border-radius: 4px;
+	padding: 10px 14px;
+	display: grid;
+	align-items: center;
+	grid-template-columns: auto auto;
+	justify-content: space-between;
+	grid-gap: 8px;
+	position: fixed;
+	bottom: 55px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: calc(100% - 28px - 16px);
+	z-index: 11;
+	path {
+		stroke: #fff;
+	}
+`;
 
 type pageDataType = {
 	topCountries: { name: string; flagImage: any }[];
@@ -51,8 +137,6 @@ type pageDataType = {
 	postCovidHeading: string;
 	domesticTravelContent: string;
 	domesticTravelHeading: string;
-	virtualExperiencesContent: string;
-	virtualExperiencesHeading: string;
 };
 
 const filterAttractionData = ({ attractions, filter }) => {
@@ -109,8 +193,6 @@ const InternationalPage = ({
 		postCovidHeading,
 		domesticTravelContent,
 		domesticTravelHeading,
-		virtualExperiencesContent,
-		virtualExperiencesHeading,
 	},
 	attractionData,
 	countryData,
@@ -119,6 +201,21 @@ const InternationalPage = ({
 		country: { label: 'Italy', value: 'Italy' },
 		category: { label: 'All', value: 'All' },
 	});
+	const [isHeaderSticky, setSticky] = React.useState(false);
+	const headerRef = useRef(null);
+	const handleScroll = () => {
+		if (headerRef && headerRef.current) {
+			setSticky(headerRef.current.getBoundingClientRect().top <= 0);
+		}
+	};
+
+	useEffect(() => {
+		window.addEventListener('scroll', handleScroll, { passive: true });
+
+		return () => {
+			window.removeEventListener('scroll', () => handleScroll);
+		};
+	}, []);
 
 	const [attractions, setAttractions] = React.useState({
 		...attractionData.attractions,
@@ -150,6 +247,10 @@ const InternationalPage = ({
 
 	const isMobile = !PlatformUtils.isDesktop();
 	const pageUrl = `${getBaseUrl()}/global-travel-reopening-tracker`;
+
+	const [showMobileWarning, setShowWarning] = React.useState(
+		isMobile ? true : false,
+	);
 
 	return (
 		<>
@@ -190,31 +291,8 @@ const InternationalPage = ({
 					rel='stylesheet'
 				/>
 			</HelmetUtilities>
-			<Header isMobile={isMobile} isSticky={true}>
-				<HeaderDropdown
-					isMobile={isMobile}
-					name='International Travel'
-					links={[
-						{
-							text: 'Tourist Destinations',
-							href: '#tourist-destinations',
-						},
-						{
-							text: 'Top Attractions',
-							href: '#top-attractions',
-						},
-						{
-							text: 'Travel Recommendations',
-							href: '#travel-recommendations',
-						},
-						{
-							text: 'Post COVID Essentials',
-							href: '#post-covid-essentials',
-						},
-					]}
-				/>
+			<Header isMobile={isMobile} isSticky={false}>
 				<HeaderLink text='Domestic Travel' href='#domestic-travel' />
-				<HeaderLink text='Travel from Home' href='#virtual-tours' />
 			</Header>
 			<Banner
 				imageUrl={isMobile ? mobileBannerImage : bannerImage}
@@ -232,6 +310,32 @@ const InternationalPage = ({
 				type='side'
 				url={pageUrl}
 			/>
+			<SubHeader ref={headerRef}>
+				<SubHeaderInternal>
+					<LiveUpdates
+						css={
+							isHeaderSticky
+								? { marginLeft: '0%', opacity: '1' }
+								: {
+										marginLeft: 'calc(-100% - 64px - 24px)',
+										opacity: '0',
+								  }
+						}
+					/>
+					<SubHeaderItem to='tourist-destinations'>
+						Country Tracker
+					</SubHeaderItem>
+					<SubHeaderItem to='top-attractions'>
+						Attractions Tracker
+					</SubHeaderItem>
+					<SubHeaderItem to='travel-recommendations'>
+						Where should you travel
+					</SubHeaderItem>
+					<SubHeaderItem to='post-covid-essentials'>
+						Future of Travel
+					</SubHeaderItem>
+				</SubHeaderInternal>
+			</SubHeader>
 			<ContentWrapper>
 				<section>
 					<div
@@ -403,14 +507,6 @@ const InternationalPage = ({
 					</Tabs>
 				</section>
 				<section>
-					<H2 id='virtual-tours'>{virtualExperiencesHeading}</H2>
-					<Markdown source={virtualExperiencesContent} />
-					<VirtualTours
-						isMobile={isMobile}
-						tours={attractionData.virtualTours}
-					/>
-				</section>
-				<section>
 					<ShareButtons
 						tweet={`The world is reopening and it's time to plan your first post-COVID vacation. Check out this interactive Global Reopening Tracker  🗺️ #headout #worldisreopening #travelagain`}
 						facebookQuote={`The world is reopening and it's time to plan your first post-COVID vacation.`}
@@ -419,6 +515,25 @@ const InternationalPage = ({
 						url={pageUrl}
 					/>
 				</section>
+				<section>
+					<H2 id='more-reads'>More Reads</H2>
+					<MoreReadsCarousel
+						cards={COVID_PAGES_MORE_READS}
+						isMobile={isMobile}
+					/>
+				</section>
+				{showMobileWarning ? (
+					<MobileDisclaimerPopup>
+						View on desktop for a better experience
+						<span
+							onClick={() => {
+								setShowWarning(false);
+							}}
+						>
+							{CLOSE}
+						</span>
+					</MobileDisclaimerPopup>
+				) : null}
 			</ContentWrapper>
 			<hr
 				css={`
@@ -520,6 +635,14 @@ InternationalPage.getInitialProps = async () => {
 		virtualTours: attractions.filter((item) => {
 			if (item.fields['Virtual Tour Link']) return true;
 		}),
+		moreReads: attractions.filter((item) => {
+			if (
+				(item.fields['More Read Heading'] ||
+					item.fields['More Read Description']) &&
+				item.fields['More Read Link']
+			)
+				return true;
+		}),
 	};
 
 	const accordions = Object.keys(internationalData).reduce((acc, key) => {
@@ -561,12 +684,12 @@ InternationalPage.getInitialProps = async () => {
 			internationalPageHeadings['Post COVID Travel Essentials'],
 		domesticTravelContent: internationalData['Domestic Travel'],
 		domesticTravelHeading: internationalPageHeadings['Domestic Travel'],
-		virtualExperiencesContent:
-			internationalData['Virtual Travel Experiences'],
-		virtualExperiencesHeading:
-			internationalPageHeadings['Virtual Travel Experiences'],
 	};
-	return { pageData, attractionData, countryData: finalCountryData };
+	return {
+		pageData,
+		attractionData,
+		countryData: finalCountryData,
+	};
 };
 
 export default InternationalPage;
