@@ -40,11 +40,11 @@ const initCookies = () => (req, res, next) => {
 		if (!req.cookies[COOKIE.SANDBOX_ID]) {
 			fetch(`${getApiBaseUrl()}/api/v1/session/ping`, {
 				headers: {
-					...req.headers,
+					...req.header,
 					Accept: 'application/json',
 				},
 			})
-				.then(response => {
+				.then((response) => {
 					const sandboxId = response.headers.get(HEADER.SANDBOX_ID);
 					if (sandboxId) {
 						req.universalCookies.set(COOKIE.SANDBOX_ID, sandboxId, {
@@ -55,7 +55,7 @@ const initCookies = () => (req, res, next) => {
 					}
 					return response;
 				})
-				.catch(err => {
+				.catch((err) => {
 					LogUtils.error(err);
 				});
 		}
@@ -85,7 +85,7 @@ const initCookies = () => (req, res, next) => {
 
 		// sanitize cookies
 		new Map(req.cookies).forEach((value, key) => {
-			if ([...value].some(char => char.charCodeAt(0) > 127)) {
+			if ([...value].some((char) => char.charCodeAt(0) > 127)) {
 				ServerUtils.logger.debug('deleting cookie', key);
 				res.clearCookie(key);
 			}

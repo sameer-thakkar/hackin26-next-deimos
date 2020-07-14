@@ -83,7 +83,7 @@ CategoryPage.getInitialProps = async ({
 			params,
 		});
 		if (!category) {
-			renderError(res, 404);
+			return renderError(res, 404);
 		}
 		const categoryTags = category.get('tags').toJS();
 		const filteredTags = fromJS((currentQuery.get('tags') || '').split(','))

@@ -10,7 +10,8 @@ const redirect = (redirectUrl, permanently = false) => {
 	return error;
 };
 
-const notFound = msg => {
+// Redundant method, can we merged with renderError
+const notFound = (msg) => {
 	const error = new Error(msg);
 	error.statusCode = 404;
 	return error;

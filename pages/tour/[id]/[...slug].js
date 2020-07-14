@@ -81,7 +81,7 @@ ProductPageElements.getInitialProps = async (ctx) => {
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const url = `${location.href}${location.search}`;
 	if (!isNumericProductId(id)) {
-		renderError(res, 404);
+		return renderError(res, 404);
 	}
 
 	/* PrePush Server Functions */
@@ -112,10 +112,9 @@ ProductPageElements.getInitialProps = async (ctx) => {
 		})
 		.catch((err) => {
 			if (err && err.status === 404) {
-				renderError(res, 404);
+				return renderError(res, 404);
 			}
-			renderError(res, 500);
-			return err;
+			return renderError(res, 500);
 		});
 
 	if (checkForRedirect) {

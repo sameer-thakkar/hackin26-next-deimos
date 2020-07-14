@@ -51,7 +51,7 @@ CityPage.getInitialProps = async ({ store, query, req, res }) => {
 		const citiesMap = StateUtils.getCitiesMap(store.getState());
 		const cityCode = getApiString(query.city);
 		if (!citiesMap.get(cityCode)) {
-			renderError(res, 404);
+			return renderError(res, 404);
 		}
 	});
 

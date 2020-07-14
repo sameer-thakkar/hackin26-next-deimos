@@ -83,7 +83,7 @@ CategoryPage.getInitialProps = async ({
 			params,
 		});
 		if (!category) {
-			renderError(res, 404);
+			return renderError(res, 404);
 		}
 		const categoryTags = category.get('tags').toJS();
 		const filteredTags = fromJS((currentQuery.get('tags') || '').split(','))
@@ -121,7 +121,7 @@ CategoryPage.getInitialProps = async ({
 	);
 	const state = store.getState();
 	const citiesMap = StateUtils.getCitiesMap(state);
-	if (!citiesMap.get(cityCode)) renderError(res, 404);
+	if (!citiesMap.get(cityCode)) return renderError(res, 404);
 
 	/* PreRender Server Functions */
 	const currentCityCode = CategoryUtils.getCityCode({

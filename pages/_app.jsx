@@ -427,6 +427,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		? await Component.getInitialProps(ctx)
 		: {};
 	const pageStatusCode = res ? res.statusCode : null;
+
 	const url = req ? req.url : window.location.href;
 	await store.dispatch(setServerPageStatus(url, pageStatusCode));
 

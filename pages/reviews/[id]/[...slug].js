@@ -27,7 +27,7 @@ import { changePage } from 'Actions/page';
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
 
-const ReviewsPageElements = props => {
+const ReviewsPageElements = (props) => {
 	return PlatformUtils.isDesktop() ? (
 		<ReviewsPageDesktop {...props} />
 	) : (
@@ -62,8 +62,8 @@ ReviewsPageElements.getInitialProps = async ({
 			state: store.getState(),
 		})}/api/v2/tour-group/basic-info/get/id/${id}`,
 	)
-		.then(response => response.json())
-		.then(json => {
+		.then((response) => response.json())
+		.then((json) => {
 			const { city, url: sanitizedUrl } = json;
 			store.dispatch(changeCity({ cityCode: city.code }));
 			const langPrefix = lang ? `/${lang.toLowerCase()}` : '';
@@ -76,12 +76,11 @@ ReviewsPageElements.getInitialProps = async ({
 			}
 			LogUtils.log(computedUrl, url);
 		})
-		.catch(err => {
+		.catch((err) => {
 			if (err && err.status === 404) {
-				renderError(res, 404);
+				return renderError(res, 404);
 			}
-			renderError(res, 500);
-			return err;
+			return renderError(res, 500);
 		});
 
 	if (checkForRedirect) {
