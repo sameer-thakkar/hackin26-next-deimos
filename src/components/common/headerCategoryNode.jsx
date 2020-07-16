@@ -43,6 +43,7 @@ class HeaderCategoryNode extends React.PureComponent {
 		const { displayName, childrenIds } = nodeCategory;
 		const categoryLink = CategoryUtils.getCategoryUrl({
 			category: nodeCategory,
+			paramLang,
 		});
 		const hasLeaves = childrenIds && childrenIds.size > 0;
 		let viewMore = null;
