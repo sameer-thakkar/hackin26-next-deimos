@@ -1411,7 +1411,7 @@ export const DE = {
 		CTA_TEXT: 'Weitere Sicherheitsangaben',
 		EXPERIENCE_DESCRIPTION:
 			'Dieses Erlebnis entspricht nachweislich den besten Sicherheitsstandards in Übereinstimmung mit den örtlichen Vorschriften und der WHO.',
-		FLAG_TEXT: 'Sicheres Erlebnis',
+		FLAG_TEXT: 'Nachweislich sicher',
 		MODAL: {
 			HEADING: 'Sichere Erlebnisse von Headout',
 			SUB_HEADING:

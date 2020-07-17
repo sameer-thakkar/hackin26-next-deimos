@@ -1321,7 +1321,7 @@ export const PT = {
 			END:
 				'. Qualquer experiência com este selo foi verificada e segue as melhores medidas de segurança de acordo com as diretrizes da OMS.',
 		},
-		CTA_TEXT: 'Detalhes das medidas',
+		CTA_TEXT: 'Segurança verificada',
 		EXPERIENCE_DESCRIPTION:
 			'Esta experiência foi verificada para seguir as melhores medidas de segurança de acordo com os regulamentos locais e a OMS',
 		FLAG_TEXT: 'Experiência segura',

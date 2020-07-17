@@ -1407,7 +1407,7 @@ export const ES = {
 		CTA_TEXT: 'Estándares de Seguridad',
 		EXPERIENCE_DESCRIPTION:
 			'Se ha verificado que esta experiencia cumple con los estándares de seguridad más estrictos, conforme a las regulaciones locales y de la OMS.',
-		FLAG_TEXT: 'Experiencia Segura',
+		FLAG_TEXT: 'Seguridad Verificada',
 		MODAL: {
 			HEADING: 'Experiencias Seguras en Headout',
 			SUB_HEADING:

@@ -1299,83 +1299,82 @@ export const IT = {
 				SUB_TEXT:
 					'Chi non sogna da mesi di lanciarsi alla scoperta dei quattro angoli del globo? I prossimi due anni sono il momento migliore per farlo - partiamo subito!',
 			},
-			BANNER: {
-				TEXT: 'Come Funziona la tua "Prenotazione Per il Futuro"',
-				CTA: 'Leggi tutto',
-			},
-			FAQ: 'Domande Frequenti',
-			HOW_IT_WORKS: {
-				HEADING: 'Come funziona?',
-				INFORMATION: {
-					PICK: {
-						HEADING:
-							"Scegli l'esperienza che hai sempre desiderato",
-						SUB_TEXT:
-							'Chi non sogna da mesi di lanciarsi alla scoperta dei quattro angoli del globo? I prossimi due anni sono il momento migliore per farlo - partiamo subito!',
-					},
-					VOUCHER: {
-						HEADING: 'Acquista il tuo voucher',
-						SUB_TEXT:
-							"Tutte le esperienze dell'offerta 'Prenota per il Futuro' possono essere acquistate con un forte sconto come voucher flessibili da riscattare in qualsiasi momento prima del seguente termine: {0}.",
-					},
-					REDEEM: {
-						HEADING: 'Riscatta e prenota quando vuoi',
-						SUB_TEXT:
-							'Hai il controllo completo sulla tua esperienza e puoi prenotare il momento della tua visita tramite Headout dopo aver finalizzato i tuoi programmi.',
-					},
+		},
+		BANNER: {
+			TEXT: 'Come Funziona la tua "Prenotazione Per il Futuro"',
+			CTA: 'Leggi tutto',
+		},
+		FAQ: 'Domande Frequenti',
+		HOW_IT_WORKS: {
+			HEADING: 'Come funziona?',
+			INFORMATION: {
+				PICK: {
+					HEADING: "Scegli l'esperienza che hai sempre desiderato",
+					SUB_TEXT:
+						'Chi non sogna da mesi di lanciarsi alla scoperta dei quattro angoli del globo? I prossimi due anni sono il momento migliore per farlo - partiamo subito!',
+				},
+				VOUCHER: {
+					HEADING: 'Acquista il tuo voucher',
+					SUB_TEXT:
+						"Tutte le esperienze dell'offerta 'Prenota per il Futuro' possono essere acquistate con un forte sconto come voucher flessibili da riscattare in qualsiasi momento prima del seguente termine: {0}.",
+				},
+				REDEEM: {
+					HEADING: 'Riscatta e prenota quando vuoi',
+					SUB_TEXT:
+						'Hai il controllo completo sulla tua esperienza e puoi prenotare il momento della tua visita tramite Headout dopo aver finalizzato i tuoi programmi.',
 				},
 			},
-			IMAGES_SECTION: {
-				HEADING:
-					'Il mondo ci sta aspettando - ricominciamo a viaggiare al più presto',
+		},
+		IMAGES_SECTION: {
+			HEADING:
+				'Il mondo ci sta aspettando - ricominciamo a viaggiare al più presto',
+		},
+		HAVE_QUESTION: 'Hai altre domande?',
+		CHAT_US: 'Chatta con noi',
+		FAQ_QUESTIONS: {
+			WORKING: {
+				QUESTION: 'Cosa è l\'opzione "Prenota per il Futuro?"',
+				ANSWER:
+					"Headout ti offre ora la comodità di prenotare le tue esperienze preferite, le visite alle attrazioni e i biglietti per gli spettacoli senza doverti preoccupare di fissare una data e un'ora definitiva. Da oggi è possibile acquistare una serie di prodotti selezionati su Headout.com e scegliere di usufruire dell'esperienza in qualsiasi data entro il 31 dicembre 2021, a seconda delle tue esigenze. Tutti i prodotti che includono questa opzione offrono sconti speciali. Una volta che hai deciso di partire per usufruire dell'attività prescelta, potrai \"attivare\" la tua prenotazione scegliendo una data specifica e una fascia oraria usando il sito Headout.com.",
 			},
-			HAVE_QUESTION: 'Hai altre domande?',
-			CHAT_US: 'Chatta con noi',
-			FAQ_QUESTIONS: {
-				WORKING: {
-					QUESTION: 'Cosa è l\'opzione "Prenota per il Futuro?"',
-					ANSWER:
-						"Headout ti offre ora la comodità di prenotare le tue esperienze preferite, le visite alle attrazioni e i biglietti per gli spettacoli senza doverti preoccupare di fissare una data e un'ora definitiva. Da oggi è possibile acquistare una serie di prodotti selezionati su Headout.com e scegliere di usufruire dell'esperienza in qualsiasi data entro il 31 dicembre 2021, a seconda delle tue esigenze. Tutti i prodotti che includono questa opzione offrono sconti speciali. Una volta che hai deciso di partire per usufruire dell'attività prescelta, potrai \"attivare\" la tua prenotazione scegliendo una data specifica e una fascia oraria usando il sito Headout.com.",
-				},
-				DATE_TIME: {
-					QUESTION:
-						'Come faccio a comprare o utilizzare l\'opzione "Prenota per il Futuro" sul sito web Headout.com? Quali prodotti permettono l\'utilizzo dell\'opzione "Prenota per il Futuro"?',
-					ANSWER:
-						'I prodotti selezionati inclusi nel servizio "Prenota per il Futuro" sul sito web Headout.com sono quelli che mostrano l\'opzione selezionabile “Prenota per il Futuro”. Non è necessario selezionare subito la data e l\'ora della visita, è possibile scegliere qualsiasi ora e data in un secondo momento.',
-				},
-				USAGE: {
-					QUESTION:
-						'In quale momento posso rendere operativa la mia "Prenotazione per il Futuro"?',
-					ANSWER:
-						"Puoi esercitare queste prenotazioni finalizzando la data e l'ora della tua visita in qualsiasi momento dopo 30 giorni dalla data di acquisto o dalla data di riapertura della sede dell'esperienza.",
-				},
-				CANCEL: {
-					QUESTION:
-						'Qual è la polizza di cancellazione per queste prenotazioni?',
-					ANSWER:
-						'Non è possibile modificare o cancellare le prenotazioni effettuate nell\'ambito dell\'offerta "Prenota per il Futuro".',
-				},
+			DATE_TIME: {
+				QUESTION:
+					'Come faccio a comprare o utilizzare l\'opzione "Prenota per il Futuro" sul sito web Headout.com? Quali prodotti permettono l\'utilizzo dell\'opzione "Prenota per il Futuro"?',
+				ANSWER:
+					'I prodotti selezionati inclusi nel servizio "Prenota per il Futuro" sul sito web Headout.com sono quelli che mostrano l\'opzione selezionabile “Prenota per il Futuro”. Non è necessario selezionare subito la data e l\'ora della visita, è possibile scegliere qualsiasi ora e data in un secondo momento.',
 			},
-			BULLETS_POINT: {
-				LIMITS: {
-					QUESTION:
-						'Ci sono restrizioni relative all\'acquisto o all\'utilizzo delle "Prenotazioni per il Futuro"?',
-					ANSWER: [
-						'I codici sconto e i buoni sconto non sono utilizzabili per gli acquisti delle “Prenotazioni per il Futuro”.',
-						'I Crediti Headout e i Cashback accumulati nel tuo Headout Wallet non possono essere utilizzati per prenotare/acquistare qualsiasi esperienza inclusa nell\'offerta "Prenotazioni per il Futuro".',
-						'Una volta che avrai esercitato il tuo diritto a una "Prenotazione per il Futuro" scegliendo una data e un\'ora, non sarà più possibile modificare o cancellare tale prenotazione. Inoltre, si prega di notare che le "Prenotazioni per il Futuro" già esercitate con selezione ultimata di data e ora non potranno beneficiare di alcun rimborso.',
-					],
-				},
-				EXERCISE: {
-					QUESTION:
-						'Come posso attivare la mia "Prenotazione per il Futuro"?',
-					ANSWER: [
-						'Riceverai una ricevuta e un voucher della tua "Prenotazione per il Futuro" per il prodotto selezionato dopo aver completato con successo il processo di pagamento.',
-						"Una volta che la sede dell'esperienza selezionata avrà riaperto l'accesso ai visitatori, riceverai un link di prenotazione via e-mail. Utilizzando questo link è possibile selezionare la data e l'ora preferita per la prenotazione: così facendo eserciterai il tuo diritto a eseguire una \"Prenotazione per il Futuro\".",
-						'Dopo aver selezionato la data e l\'ora preferita esercitando il tuo diritto a una "Prenotazione per il Futuro", riceverai via e-mail un voucher di conferma e il biglietto per l\'esperienza. ',
-						"Visita la sede dell'attività alla data e all'ora prenotate e goditi l'esperienza prescelta.",
-					],
-				},
+			USAGE: {
+				QUESTION:
+					'In quale momento posso rendere operativa la mia "Prenotazione per il Futuro"?',
+				ANSWER:
+					"Puoi esercitare queste prenotazioni finalizzando la data e l'ora della tua visita in qualsiasi momento dopo 30 giorni dalla data di acquisto o dalla data di riapertura della sede dell'esperienza.",
+			},
+			CANCEL: {
+				QUESTION:
+					'Qual è la polizza di cancellazione per queste prenotazioni?',
+				ANSWER:
+					'Non è possibile modificare o cancellare le prenotazioni effettuate nell\'ambito dell\'offerta "Prenota per il Futuro".',
+			},
+		},
+		BULLETS_POINT: {
+			LIMITS: {
+				QUESTION:
+					'Ci sono restrizioni relative all\'acquisto o all\'utilizzo delle "Prenotazioni per il Futuro"?',
+				ANSWER: [
+					'I codici sconto e i buoni sconto non sono utilizzabili per gli acquisti delle “Prenotazioni per il Futuro”.',
+					'I Crediti Headout e i Cashback accumulati nel tuo Headout Wallet non possono essere utilizzati per prenotare/acquistare qualsiasi esperienza inclusa nell\'offerta "Prenotazioni per il Futuro".',
+					'Una volta che avrai esercitato il tuo diritto a una "Prenotazione per il Futuro" scegliendo una data e un\'ora, non sarà più possibile modificare o cancellare tale prenotazione. Inoltre, si prega di notare che le "Prenotazioni per il Futuro" già esercitate con selezione ultimata di data e ora non potranno beneficiare di alcun rimborso.',
+				],
+			},
+			EXERCISE: {
+				QUESTION:
+					'Come posso attivare la mia "Prenotazione per il Futuro"?',
+				ANSWER: [
+					'Riceverai una ricevuta e un voucher della tua "Prenotazione per il Futuro" per il prodotto selezionato dopo aver completato con successo il processo di pagamento.',
+					"Una volta che la sede dell'esperienza selezionata avrà riaperto l'accesso ai visitatori, riceverai un link di prenotazione via e-mail. Utilizzando questo link è possibile selezionare la data e l'ora preferita per la prenotazione: così facendo eserciterai il tuo diritto a eseguire una \"Prenotazione per il Futuro\".",
+					'Dopo aver selezionato la data e l\'ora preferita esercitando il tuo diritto a una "Prenotazione per il Futuro", riceverai via e-mail un voucher di conferma e il biglietto per l\'esperienza. ',
+					"Visita la sede dell'attività alla data e all'ora prenotate e goditi l'esperienza prescelta.",
+				],
 			},
 		},
 		REGULAR_BOOKING: {
@@ -1412,7 +1411,7 @@ export const IT = {
 			END:
 				". Ogni esperienza contrassegnata da questo stemma è stata certificata per seguire i migliori standard di sicurezza in accordo con le linee guida dell'OMS.",
 		},
-		CTA_TEXT: 'Dettagli sulle misure di sicurezza',
+		CTA_TEXT: 'Sicurezza Verificata',
 		EXPERIENCE_DESCRIPTION:
 			"Questa esperienza è stata certificata per seguire i migliori standard di sicurezza in accordo con le linee guida dell'OMS",
 		FLAG_TEXT: 'Massima Sicurezza',
