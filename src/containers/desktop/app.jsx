@@ -106,7 +106,11 @@ class AppElements extends React.Component {
 
 	/* Add the chinese font, if it is not present in the users system - zh: chinese simplified */
 	applyAdditionalLanguageSupport = () => {
-		if (!EnvUtils.isServer() && this.props.paramLang === 'zh') {
+		const { paramLang } = this.props;
+		if (
+			!EnvUtils.isServer() &&
+			(paramLang === 'zh-cn' || paramLang === 'zh-tw')
+		) {
 			require('Less/common/chinese.less');
 			document.body.classList.add('chinese-language-support');
 		}
@@ -272,7 +276,7 @@ const handlePageRequest = async ({
 	return Promise.resolve();
 };
 
-const prePush = pageInfo => handlePageRequest(pageInfo);
+const prePush = (pageInfo) => handlePageRequest(pageInfo);
 
 const connectApp = connect(mapStateToProps, mapDispatchToProps);
 

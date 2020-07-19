@@ -6,9 +6,10 @@ import { DE } from 'Static/labels/deutsch';
 import { IT } from 'Static/labels/italiano';
 import { PT } from 'Static/labels/português';
 import { NL } from 'Static/labels/nederlands';
-import { ZH } from 'Static/labels/chinese';
 import { JA } from 'Static/labels/japanese';
 import { KO } from 'Static/labels/korean';
+import { ZH_CN } from 'Static/labels/simplifiedChinese';
+import { ZH_TW } from 'Static/labels/traditionalChinese';
 
 export const strings =
 	new LocalizedStrings({
@@ -19,7 +20,8 @@ export const strings =
 		de: DE,
 		pt: PT,
 		nl: NL,
-		zh: ZH,
 		ja: JA,
 		ko: KO,
+		'zh-cn': ZH_CN,
+		'zh-tw': ZH_TW,
 	}) || EN;

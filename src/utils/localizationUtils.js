@@ -13,13 +13,9 @@ import { COOKIE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 export const initGlobalLocale = ({ lang, cookies }) => {
-	let globalLang = lang || cookies.get(COOKIE.CONTENT_LANG);
+	const globalLang = lang || cookies.get(COOKIE.CONTENT_LANG);
 	if (!globalLang) {
 		return;
-	}
-	// Switch to a more specific lang code if chinese
-	if (globalLang === 'zh') {
-		globalLang = 'zh-cn';
 	}
 	// Set language from moment JS
 	moment.locale(globalLang);

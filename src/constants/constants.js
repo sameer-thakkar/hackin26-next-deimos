@@ -600,9 +600,10 @@ export const ACTIVE_LANGUAGE_CODES = [
 	'es',
 	'pt',
 	'nl',
-	'zh',
 	'ja',
 	'ko',
+	'zh-cn',
+	'zh-tw',
 ];
 
 export const DISNEY_SHOWS_PRODUCT_IDS = [2832, 3023];
@@ -1148,7 +1149,7 @@ export const EMERGENCY_PAGE_LINKS = {
 		' https://medium.com/headout/surto-coronav%C3%ADrus-pol%C3%ADtica-de-cancelamento-18a2fb65b25',
 	nl:
 		'https://medium.com/headout/coronavirus-outbreak-cancellation-policy-8fe8e1104b83',
-	zh:
+	'zh-cn':
 		'https://medium.com/headout/coronavirus-outbreak-cancellation-policy-8fe8e1104b83',
 };
 
