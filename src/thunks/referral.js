@@ -8,12 +8,12 @@ import {
 } from 'Actions/referral';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
-import { getBaseUrl } from 'Utils/urlUtils';
+import { getApiBaseUrl, getBaseUrl } from 'Utils/urlUtils';
 import { notify } from 'Components/core/common/notify';
 import { getPostRequest } from 'Utils/fetchUtils';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
-export const fetchReferralInformation = ({ token, req }) => dispatch => {
+export const fetchReferralInformation = ({ token, req }) => (dispatch) => {
 	dispatch(requestReferralInformation());
 
 	dispatch(incrementAPICount());
@@ -21,12 +21,12 @@ export const fetchReferralInformation = ({ token, req }) => dispatch => {
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 
 	return fetch(url, options)
-		.then(response => response.json())
-		.then(json => {
+		.then((response) => response.json())
+		.then((json) => {
 			dispatch(decrementAPICount());
 			dispatch(receiveReferralInformation({ ...json, token }));
 		})
-		.catch(err => {
+		.catch((err) => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			dispatch(decrementAPICount());
@@ -34,7 +34,7 @@ export const fetchReferralInformation = ({ token, req }) => dispatch => {
 		});
 };
 
-export const getReferralUsageInformation = token => dispatch => {
+export const getReferralUsageInformation = (token) => (dispatch) => {
 	dispatch(incrementAPICount());
 
 	dispatch(requestReferralUsageInformation());
@@ -42,19 +42,19 @@ export const getReferralUsageInformation = token => dispatch => {
 	const request = getPostRequest({ token });
 	const url = `${getApiBaseUrl()}/api/v1/referral-info/attribute/token`;
 	return fetch(url, request)
-		.then(response => response.json())
-		.then(json => {
+		.then((response) => response.json())
+		.then((json) => {
 			dispatch(receiveReferralUsageInformation());
 			dispatch(decrementAPICount());
 			return json;
 		})
-		.catch(err => {
+		.catch((err) => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			notify.showNetworkError(err);
 		});
 };
 
-export const resetReferralUsageInformation = () => dispatch => {
+export const resetReferralUsageInformation = () => (dispatch) => {
 	dispatch(removeReferralUsageInformation());
 };
