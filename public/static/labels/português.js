@@ -1023,9 +1023,9 @@ export const PT = {
 		READ_MORE: 'Saiba mais',
 	},
 	EMERGENCY_BANNER: {
-		MAIN_HEADING: 'Atualização sobre o COVID-19',
+		MAIN_HEADING: 'Atualização sobre a COVID-19',
 		SUB_HEADING:
-			'Você é nossa prioridade. Consulte nossa página de ajuda para encontrar informações atualizadas sobre nossa política de cancelamento flexível.',
+			'Mais de 600 atrações pelo mundo estão abertas agora e seguras para visitar. Verifique nosso Rastreador de Reabertura Global de Viagens para atualizações.',
 		READ_MORE: 'Saiba mais',
 	},
 	FREE_CANCELLATION_BANNER: {

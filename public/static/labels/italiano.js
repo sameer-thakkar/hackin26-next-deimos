@@ -1110,9 +1110,9 @@ export const IT = {
 	},
 
 	EMERGENCY_BANNER: {
-		MAIN_HEADING: 'Aggiornamento riguardo COVID-19',
+		MAIN_HEADING: 'Aggiornamento COVID-19',
 		SUB_HEADING:
-			'La nostra priorità sei tu. Consulta la nostra pagina di aiuto per trovare gli ultimi aggiornamenti sulle nostre politiche di cancellazione flessibili.',
+			'Più di 600 attrazioni in tutto il mondo sono ora aperte al pubblico e posso essere visitate in tutta sicurezza. Puoi controllare il nostro Tracciatore Globale di Riaperture Turistiche per altri aggiornamenti.',
 		READ_MORE: 'Leggi Tutto',
 	},
 	FREE_CANCELLATION_BANNER: {

@@ -1099,7 +1099,7 @@ export const EN = {
 	EMERGENCY_BANNER: {
 		MAIN_HEADING: 'Update on COVID-19',
 		SUB_HEADING:
-			'You are our priority. Please check our help page to find the latest updates on our flexible cancellation policies.',
+			'600+ attractions worldwide are now open and safe to visit. Check our Global Travel Reopening Tracker for more updates.',
 		READ_MORE: 'Read More',
 	},
 	FREE_CANCELLATION_BANNER: {

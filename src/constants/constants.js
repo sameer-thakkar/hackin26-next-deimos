@@ -1136,17 +1136,14 @@ export const VARIABLE_DESCRIPTORS = {
 };
 
 export const EMERGENCY_PAGE_LINKS = {
-	en: 'https://headout.kb.help/8-coronavirus-outbreak/',
-	es:
-		'https://medium.com/headout/epidemia-de-coronavirus-pol%C3%ADtica-de-cancelaci%C3%B3n-e577f63d5553',
+	en: 'https://www.headout.com/global-travel-reopening-tracker',
+	es: 'https://www.headout.com/global-travel-reopening-tracker',
 	fr:
 		'https://medium.com/headout/%C3%A9pid%C3%A9mie-de-coronavirus-politique-dannulation-595a47a8bb50',
-	it:
-		'https://medium.com/headout/epidemia-coronavirus-polizza-di-cancellazione-e7abdfb20451',
+	it: 'https://www.headout.com/global-travel-reopening-tracker',
 	de:
 		'https://medium.com/headout/coronavirus-ausbruch-stornierungsbedingungen-cec74ac7641b',
-	pt:
-		' https://medium.com/headout/surto-coronav%C3%ADrus-pol%C3%ADtica-de-cancelamento-18a2fb65b25',
+	pt: 'https://www.headout.com/global-travel-reopening-tracker',
 	nl:
 		'https://medium.com/headout/coronavirus-outbreak-cancellation-policy-8fe8e1104b83',
 	'zh-cn':
@@ -1192,14 +1189,21 @@ export const COVID_PAGES_MORE_READS = [
 		description: 'The ultimate post COVID-19 packing checklist',
 	},
 	{
-		heading: 'Travel Reopening Trends',
+		heading: 'Travel Reopening Trends - Future of Travel',
 		link: 'https://blog.headout.com/post-covid-travel-reopening-trends',
 		imageUrl:
 			'https://cdn-imgix-open.headout.com/Post+Covid+19+Travel/Global+Travel+Reopening+Tracker+Social+Media.jpg',
-		description: 'Future of travel - travel trends and what lies ahead',
+		description: 'Travel trends and what lies ahead',
 	},
 	{
 		heading: 'When Can We Travel Again',
+		link: 'https://blog.headout.com/when-can-we-travel-again/',
+		imageUrl:
+			'https://cdn-imgix-open.headout.com/blog/Travel+Reopens/Travel+Bubble.jpg',
+		description: 'Travel bubbles and the reopening of countries',
+	},
+	{
+		heading: 'Headout Attraction and Country Tracker Trends',
 		link: 'https://blog.headout.com/emerging-travel-trends-post-covid/',
 		imageUrl:
 			'https://cdn-imgix-open.headout.com/Post+Covid+19+Travel/Travel+Trends.jpg',

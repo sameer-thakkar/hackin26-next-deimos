@@ -513,13 +513,13 @@ class GlobalMap extends Component<any, any> {
 					<div
 						css={`
 							position: absolute;
-							bottom: 0;
+							bottom: 30px;
 							right: 0;
 							padding: 16px;
 							border: 1px solid #bdbcbc;
 							border-radius: 8px;
 							background: white;
-							width: max-content;
+							width: 250px;
 							z-index: 2;
 
 							@media (max-width: 768px) {
