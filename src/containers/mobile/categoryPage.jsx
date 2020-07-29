@@ -13,7 +13,12 @@ import ProductCardInfiniteScrollWithTrust from 'Components/mobile/productCardInf
 import CategoryTopCard from 'Components/common/categoryTopCard';
 import DangerousHTML from 'Components/core/common/dangerousHTML';
 import EmbedSvg from 'Components/core/common/embedSVG';
-import { PAGE_TYPES, SAFETY_BANNERS_TYPE, SORT_ORDER, SORT_TYPE } from 'Constants/constants';
+import {
+	PAGE_TYPES,
+	SAFETY_BANNERS_TYPE,
+	SORT_ORDER,
+	SORT_TYPE,
+} from 'Constants/constants';
 import Analytics from 'Utils/analytics';
 import Filters from 'Components/mobile/filters';
 import FAB from 'Components/core/common/fAB';
@@ -27,6 +32,7 @@ import AnalyticsUtils from 'Utils/analyticsUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import SafeBanner from 'Components/common/safeBanner';
 import Conditional from 'Components/core/common/conditional';
+import CategoryLongForm from 'Components/common/categoryLongForm';
 
 const { POPULARITY, PRICE } = SORT_TYPE;
 const { ASC, DESC } = SORT_ORDER;
@@ -51,6 +57,7 @@ class CategoryPageElements extends React.PureComponent {
 		filters: PropTypes.object,
 		isFetching: PropTypes.bool,
 		cookies: PropTypes.object,
+		prismicCategoryContent: PropTypes.object,
 	};
 
 	constructor(props) {
@@ -219,7 +226,7 @@ class CategoryPageElements extends React.PureComponent {
 		);
 	};
 
-	setLastVisitedCategory = category => {
+	setLastVisitedCategory = (category) => {
 		if (category) {
 			AnalyticsUtils.storeLastVisitedCategory(category);
 		}
@@ -287,98 +294,106 @@ class CategoryPageElements extends React.PureComponent {
 			categoryId,
 			helmetFunctions,
 			location,
-			safeCategoryIds
+			safeCategoryIds,
+			prismicCategoryContent,
+			category,
 		} = this.props;
 		if (!city) return null;
 		const metaDataContent = this.getMetaDataContent();
+		const { slices } = prismicCategoryContent;
 
 		return (
-			<div className='tourlist-wrapper'>
-				<HelmetUtilities {...helmetFunctions} />
-				<div className='top-category-card-wrapper'>
-					{this.getTopCategoryCard()}
-				</div>
-				<Conditional if={safeCategoryIds.includes(categoryId)}>
-					<div className='safe-banner-wrapper'>
-						<SafeBanner
-							isMobile
-							type={SAFETY_BANNERS_TYPE.CATEGORY_PAGE}
-							heading={strings.SAFE_EXPERIENCE.MOBILE_HEADING}
-						/>
+			<>
+				<div className='tourlist-wrapper'>
+					<HelmetUtilities {...helmetFunctions} />
+					<div className='top-category-card-wrapper'>
+						{this.getTopCategoryCard()}
 					</div>
-				</Conditional>
-				<FilterTags location={location} />
-				<div className='results-head'>
-					{this.getResultsText()}
-					{this.getSortType()}
-				</div>
-				<div className='sort-filter-popup'>
-					<PopUpSmall
-						visible={this.state.sortShow}
-						onClose={this.hideSort}
-					>
-						<h3 className='sort-filter-head'>Sort By</h3>
-						<SortOrders
-							onChange={this.onSortFiltersChanged}
-							filters={filters}
-							productIds={productIds}
-						/>
-					</PopUpSmall>
-				</div>
-				<div className='feed-container'>
-					{productIds.size === 0 && !isFetching ? (
-						<center>
-							<EmbedSvg
-								path={this.notFoundSVG}
-								symbolID='notfound'
-							/>
-							;<p>No results found</p>
-						</center>
-					) : (
-						<ProductCardInfiniteScrollWithTrust
-							productIds={productIds}
-							loadMore={this.onShowMorePressed}
-							showCityName={false}
-							nextPageUrl={nextPageUrl}
-							imagesInView={2}
-							category={this.props.category}
-							cityName={this.props.city.get('displayName')}
-						/>
-					)}
-				</div>
-				<div className='bottom-wrapper hidden-div'>
-					{metaDataContent ? (
-						<div className='collection-content-wrapper'>
-							<DangerousHTML
-								html={metaDataContent}
-								className='collection-content'
+					<Conditional if={safeCategoryIds.includes(categoryId)}>
+						<div className='safe-banner-wrapper'>
+							<SafeBanner
+								isMobile
+								type={SAFETY_BANNERS_TYPE.CATEGORY_PAGE}
+								heading={strings.SAFE_EXPERIENCE.MOBILE_HEADING}
 							/>
 						</div>
-					) : null}
+					</Conditional>
+					<FilterTags location={location} />
+					<div className='results-head'>
+						{this.getResultsText()}
+						{this.getSortType()}
+					</div>
+					<div className='sort-filter-popup'>
+						<PopUpSmall
+							visible={this.state.sortShow}
+							onClose={this.hideSort}
+						>
+							<h3 className='sort-filter-head'>Sort By</h3>
+							<SortOrders
+								onChange={this.onSortFiltersChanged}
+								filters={filters}
+								productIds={productIds}
+							/>
+						</PopUpSmall>
+					</div>
+					<div className='feed-container'>
+						{productIds.size === 0 && !isFetching ? (
+							<center>
+								<EmbedSvg
+									path={this.notFoundSVG}
+									symbolID='notfound'
+								/>
+								;<p>No results found</p>
+							</center>
+						) : (
+							<ProductCardInfiniteScrollWithTrust
+								productIds={productIds}
+								loadMore={this.onShowMorePressed}
+								showCityName={false}
+								nextPageUrl={nextPageUrl}
+								imagesInView={2}
+								category={category}
+								cityName={city.get('displayName')}
+							/>
+						)}
+					</div>
+					<div className='bottom-wrapper hidden-div'>
+						{metaDataContent ? (
+							<div className='collection-content-wrapper'>
+								<DangerousHTML
+									html={metaDataContent}
+									className='collection-content'
+								/>
+							</div>
+						) : null}
+					</div>
+					<FAB clickCallback={this.showFilter}>
+						<EmbedSvg
+							path={this.tourListPageSVG}
+							symbolID='filter-icon-2'
+						/>
+						<LSpan>
+							<strong>{strings.CPF_TITLE}</strong>
+						</LSpan>
+					</FAB>
+					<PopUpSlide
+						visible={this.state.filterShow}
+						heading={strings.CPF_TITLE}
+						onClose={this.hideFilter}
+					>
+						<Filters
+							location={location}
+							pageParams={apiQueryParams}
+							onApply={this.hideFilter}
+							productIds={productIds}
+							categoryId={categoryId}
+						/>
+					</PopUpSlide>
 				</div>
-				<FAB clickCallback={this.showFilter}>
-					<EmbedSvg
-						path={this.tourListPageSVG}
-						symbolID='filter-icon-2'
-					/>
-					<LSpan>
-						<strong>{strings.CPF_TITLE}</strong>
-					</LSpan>
-				</FAB>
-				<PopUpSlide
-					visible={this.state.filterShow}
-					heading={strings.CPF_TITLE}
-					onClose={this.hideFilter}
-				>
-					<Filters
-						location={location}
-						pageParams={apiQueryParams}
-						onApply={this.hideFilter}
-						productIds={productIds}
-						categoryId={categoryId}
-					/>
-				</PopUpSlide>
-			</div>
+				<Conditional if={slices}>
+					<CategoryLongForm slices={slices} />
+				</Conditional>
+			</>
 		);
 	}
 }
@@ -457,7 +472,7 @@ const mapStateToProps = (state, ownProps) => {
 		filters,
 		isFetching,
 		categoryId,
-		safeCategoryIds
+		safeCategoryIds,
 	};
 };
 

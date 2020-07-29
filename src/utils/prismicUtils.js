@@ -1,0 +1,116 @@
+class Stack extends Array {
+	peek() {
+		return this[this.length - 1];
+	}
+}
+const slicesSorter = (a, b) => {
+	if (a.slices && b.slices) return 0;
+	else if (a.slices) {
+		return 1;
+	} else if (b.slices) {
+		return -1;
+	}
+};
+const genClosingSlice = (sliceType) => ({
+	slice_type: sliceType.replace(/___start$/, '___end'),
+});
+const getOpeningSlice = (sliceType) => ({
+	slice_type: sliceType.replace(/___end$/, '___start'),
+});
+const isClosingSlice = (sliceType) => /___end/.exec(sliceType);
+
+const isOpeningSlice = (sliceType) => /___start/.exec(sliceType);
+
+const isStackEmpty = (stack) => stack.length === 0;
+
+const isMatchingParentSlice = (currentSlice, sliceTracker) =>
+	sliceTracker.indexOf(getOpeningSlice(currentSlice).slice_type) > -1;
+
+/** Auto Closes Slices, we allow some "wrapper" (read more in groupSlice) slices to be left unclosed on prismic for convenience,
+ *  these would need to be closed, for making grouping of slices easier.
+ */
+const autoClose = (slices, allowImmediateNesting) => {
+	const allSlices = [];
+	const sliceTracker = new Stack();
+	slices.forEach((slice) => {
+		const thisSliceType = slice.slice_type;
+		if (!isStackEmpty(sliceTracker) && !allowImmediateNesting) {
+			const isSameSliceAsParent = thisSliceType === sliceTracker.peek();
+			if (isSameSliceAsParent) {
+				allSlices.push(genClosingSlice(sliceTracker.peek()));
+				sliceTracker.pop();
+			}
+		}
+		if (isClosingSlice(thisSliceType)) {
+			if (
+				thisSliceType ===
+				genClosingSlice(sliceTracker.peek()).slice_type
+			)
+				/* if a immediate parent wrapper slice is closed (manually/self-closed), pop from tracker. */
+				sliceTracker.pop();
+			else {
+				/* if a grand-parent wrapper slice is closed (manually/self-closed), 
+				loop through all open wrapper slices and close them before adding the self-closed slice. */
+				while (
+					!isStackEmpty(sliceTracker) &&
+					isMatchingParentSlice(thisSliceType, sliceTracker) &&
+					thisSliceType !==
+						genClosingSlice(sliceTracker.peek()).slice_type
+				) {
+					allSlices.push(genClosingSlice(sliceTracker.peek()));
+					sliceTracker.pop();
+				}
+				sliceTracker.pop();
+			}
+		}
+
+		/* All Slices coming from Prismic are pushed in the exact same order after, 
+		after closing (if any) subsequent (grand)parents. */
+		allSlices.push(slice);
+		/* when a wrapper slice is encountered, add it to the tracker stack.
+			so that it may be properly closed later on. */
+		if (isOpeningSlice(thisSliceType)) {
+			sliceTracker.push(thisSliceType);
+		}
+	});
+	return allSlices;
+};
+
+/* Group Slice logic was introduced to circumvent limitation of Prismic for 
+	 not being able to have nested slices, we introduced named slices that act as a wrapper.
+	 [ex:] tab_wrapper___start & tab_wrapper___end, any slice between these would be treated as 
+			 nested slices of tab_wrapper.
+	 instead of having to deal with this wrapper logic at component level, this groupSlice method
+	 transforms the prismic slice array into ideal slice object that a developer would expect
+	 if prismic were to introduce nested slices.
+		[continued ex:] tab_wrapper would be a new slice object with @slices property which includes
+		an array of slices that were placed between tab_wrapper___start & tab_wrapper___end */
+export const groupSlices = (slices, allowImmediateNesting = false) => {
+	const groups = { slices: [] };
+	let ref = groups;
+	const autoClosedSlices = autoClose(slices, allowImmediateNesting);
+	autoClosedSlices.forEach((slice) => {
+		if (isOpeningSlice(slice.slice_type)) {
+			ref.slices.push({
+				slices: [],
+				slice_type: slice.slice_type.replace(/___start$/, ''),
+				primary: slice.primary,
+				items: slice.items,
+				parent: ref,
+			});
+			ref = ref.slices[ref.slices.length - 1];
+		} else if (isClosingSlice(slice.slice_type)) {
+			const temp = ref.parent;
+			delete ref.parent;
+			ref = temp;
+			if (ref.parent) ref.slices = ref.slices.sort(slicesSorter);
+		} else {
+			ref.slices.push(slice);
+		}
+	});
+	return groups.slices;
+};
+
+export const stringIdfy = (string) => {
+	return string.trim().replace(/\s/g, '-').toLowerCase();
+};

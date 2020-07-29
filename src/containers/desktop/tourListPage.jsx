@@ -68,6 +68,7 @@ class TourListPageElements extends React.Component {
 			params,
 			helmetFunctions,
 			location,
+			prismicCategoryContent,
 		} = this.props;
 		const { lang = 'en' } = params;
 
@@ -84,12 +85,14 @@ class TourListPageElements extends React.Component {
 				helmetFunctions={helmetFunctions}
 				location={location}
 				params={params}
+				prismicCategoryContent={prismicCategoryContent}
 			/>
 		) : (
 			<CategoryPage
 				helmetFunctions={helmetFunctions}
 				location={location}
 				params={params}
+				prismicCategoryContent={prismicCategoryContent}
 			/>
 		);
 	}

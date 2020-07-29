@@ -26,6 +26,7 @@ import AnalyticsUtils from 'Utils/analyticsUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import SafeBanner from 'Components/common/safeBanner';
 import { strings } from 'Constants/strings';
+import CategoryLongForm from 'Components/common/categoryLongForm';
 
 class SuperCategoryPageElements extends React.PureComponent {
 	static propTypes = {
@@ -86,7 +87,7 @@ class SuperCategoryPageElements extends React.PureComponent {
 		const subCategoryIds = this.getSubCategoryIds();
 		return subCategoryIds
 			.slice(0, 7)
-			.map(categoryId => (
+			.map((categoryId) => (
 				<Category
 					categoryId={categoryId}
 					key={categoryId}
@@ -105,15 +106,15 @@ class SuperCategoryPageElements extends React.PureComponent {
 			? superCategory.get('childrenIds') || new List()
 			: new List();
 		return subCategoryIds
-			.filter(categoryId => categoryMap.has(categoryId))
-			.map(categoryId => categoryMap.get(categoryId))
-			.sortBy(category => category.get('name'))
-			.map(category => category.get('id'));
+			.filter((categoryId) => categoryMap.has(categoryId))
+			.map((categoryId) => categoryMap.get(categoryId))
+			.sortBy((category) => category.get('name'))
+			.map((category) => category.get('id'));
 	}
 
 	getSquareCategories = () => {
 		const subCategoryIds = this.getSubCategoryIds();
-		return subCategoryIds.map(categoryId => (
+		return subCategoryIds.map((categoryId) => (
 			<Category
 				categoryId={categoryId}
 				key={categoryId}
@@ -126,7 +127,7 @@ class SuperCategoryPageElements extends React.PureComponent {
 	};
 
 	getExpandedCategories = () =>
-		this.getSubCategoryIds().map(categoryId => (
+		this.getSubCategoryIds().map((categoryId) => (
 			<ExpandedSubCategory
 				location={this.props.location}
 				subCategoryId={categoryId}
@@ -134,7 +135,7 @@ class SuperCategoryPageElements extends React.PureComponent {
 			/>
 		));
 
-	setLastVisitedCategory = category => {
+	setLastVisitedCategory = (category) => {
 		if (category) {
 			AnalyticsUtils.storeLastVisitedCategory(category);
 		}
@@ -165,7 +166,7 @@ class SuperCategoryPageElements extends React.PureComponent {
 	shouldFetchSuperCategory = () => {
 		const { superCategory, categoryMap } = this.props;
 		const subCategoryIds = superCategory.get('childrenIds') || new List();
-		const fetchedSubCategoryIds = subCategoryIds.filter(id =>
+		const fetchedSubCategoryIds = subCategoryIds.filter((id) =>
 			categoryMap.get(id),
 		);
 		return !superCategory || fetchedSubCategoryIds.size === 0;
@@ -191,7 +192,8 @@ class SuperCategoryPageElements extends React.PureComponent {
 			location,
 			helmetFunctions,
 			safeCategoryIds,
-			categoryId
+			categoryId,
+			prismicCategoryContent,
 		} = this.props;
 		const {
 			query: { lang },
@@ -202,10 +204,17 @@ class SuperCategoryPageElements extends React.PureComponent {
 			name,
 			heroImageUrl,
 			cityCode,
-			heading,
-			subtext,
-			longFormDescription
+			heading: scorpioHeading,
+			subtext: scorpioSubtext,
+			longFormDescription,
 		} = superCategory;
+		const {
+			slices,
+			categoryHeadingOverride,
+			categorySubtextOverride,
+		} = prismicCategoryContent;
+		const heading = categoryHeadingOverride || scorpioHeading;
+		const subtext = categorySubtextOverride || scorpioSubtext;
 		const bestSellerUrl = `${CategoryUtils.getCategoryUrl({
 			category: superCategory,
 			withBase: false,
@@ -278,7 +287,9 @@ class SuperCategoryPageElements extends React.PureComponent {
 					<div className='core-column-container'>
 						{this.getExpandedCategories()}
 					</div>
-					<Conditional if={longFormDescription && heading}>
+					<Conditional
+						if={longFormDescription && heading && !slices}
+					>
 						<div className='core-column-container'>
 							<div className='core-content-section-separator' />
 							<FeedSectionHeader title={heading} />
@@ -286,6 +297,9 @@ class SuperCategoryPageElements extends React.PureComponent {
 						</div>
 					</Conditional>
 					{/* <DownloadSection /> */}
+					<Conditional if={slices}>
+						<CategoryLongForm slices={slices} />
+					</Conditional>
 				</div>
 				<WishlistModal />
 			</div>
@@ -303,7 +317,7 @@ const mapStateToProps = (state, ownProps) => {
 		params,
 	});
 	const superCategory = StateUtils.getCategory(state, categoryId);
-	const getProductIds = queryParams =>
+	const getProductIds = (queryParams) =>
 		state.getIn(['productList', cityCode, queryParams, 'productIdList']) ||
 		new List();
 	const bestSellersParams = CategoryUtils.getParams(superCategory);
@@ -319,7 +333,7 @@ const mapStateToProps = (state, ownProps) => {
 		categoryId,
 		location,
 		params,
-		safeCategoryIds
+		safeCategoryIds,
 	};
 };
 

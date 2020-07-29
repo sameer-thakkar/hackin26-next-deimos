@@ -28,6 +28,7 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import SafeBanner from 'Components/common/safeBanner';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/core/common/conditional';
+import CategoryLongForm from 'Components/common/categoryLongForm';
 
 class CategoryPageElements extends Component {
 	static propTypes = {
@@ -152,7 +153,7 @@ class CategoryPageElements extends Component {
 		return (category && category.get('longFormDescription')) || '';
 	};
 
-	setLastVisitedCategory = category => {
+	setLastVisitedCategory = (category) => {
 		if (category) {
 			AnalyticsUtils.storeLastVisitedCategory(category);
 		}
@@ -203,72 +204,86 @@ class CategoryPageElements extends Component {
 			showMorePressed,
 			helmetFunctions,
 			categoryId,
-			safeCategoryIds
+			safeCategoryIds,
+			prismicCategoryContent,
 		} = this.props;
 		const { cityCode } = city;
+		const { slices } = prismicCategoryContent;
 		const metaDataContent = this.getMetaDataContent();
 		const productsNotFound = !isLoading && productIds.size === 0;
 		return (
-			<div className='tourlist-wrapper'>
-				<HelmetUtilities {...helmetFunctions} />
+			<>
+				<div className='tourlist-wrapper'>
+					<HelmetUtilities {...helmetFunctions} />
 
-				<div className='pane-wrapper'>
-					<Filters pageParams={queryParams} location={location} />
+					<div className='pane-wrapper'>
+						<Filters pageParams={queryParams} location={location} />
 
-					<div className='main-content-wrapper'>
-						{this.getTopCategoryCard()}
-						<Conditional if={safeCategoryIds.includes(categoryId)}>
-							<div className='safe-banner-wrapper'>
-								<SafeBanner
-									type={SAFETY_BANNERS_TYPE.CATEGORY_PAGE}
-									heading={strings.SAFE_EXPERIENCE.SHORT_HEADING}
-								/>
+						<div className='main-content-wrapper'>
+							{this.getTopCategoryCard()}
+							<Conditional
+								if={safeCategoryIds.includes(categoryId)}
+							>
+								<div className='safe-banner-wrapper'>
+									<SafeBanner
+										type={SAFETY_BANNERS_TYPE.CATEGORY_PAGE}
+										heading={
+											strings.SAFE_EXPERIENCE
+												.SHORT_HEADING
+										}
+									/>
+								</div>
+							</Conditional>
+							<SortOrders
+								productIds={productIds}
+								location={location}
+							/>
+							<div className='products-wrapper'>
+								{productsNotFound ? (
+									<ProductsNotFound location={location} />
+								) : (
+									<ProductCardGrid
+										location={location}
+										productIds={productIds}
+										limit={limit}
+										offset={offset}
+										nextOffset={nextOffset}
+										prevOffset={prevOffset}
+										isLoading={isLoading}
+										showCityName={false}
+										showMoreText='Show More'
+										showShowMore={!!nextOffset} // dont simply return nextPageUrl
+										showMoreClickCallback={() => {
+											showMorePressed({
+												cityCode,
+												queryParams,
+												nextPageUrl,
+											});
+										}}
+										className='category-page'
+									/>
+								)}
 							</div>
-						</Conditional>
-						<SortOrders
-							productIds={productIds}
-							location={location}
-						/>
-						<div className='products-wrapper'>
-							{productsNotFound ? (
-								<ProductsNotFound location={location} />
-							) : (
-								<ProductCardGrid
-									location={location}
-									productIds={productIds}
-									limit={limit}
-									offset={offset}
-									nextOffset={nextOffset}
-									prevOffset={prevOffset}
-									isLoading={isLoading}
-									showCityName={false}
-									showMoreText='Show More'
-									showShowMore={!!nextOffset} // dont simply return nextPageUrl
-									showMoreClickCallback={() => {
-										showMorePressed({
-											cityCode,
-											queryParams,
-											nextPageUrl,
-										});
-									}}
-									className='category-page'
-								/>
-							)}
 						</div>
 					</div>
-				</div>
-				<div className='bottom-wrapper'>
-					{metaDataContent ? (
-						<div className='collection-content-wrapper'>
-							<DangerousHTML
-								html={metaDataContent}
-								className='collection-content'
-							/>
+					<Conditional if={!slices}>
+						<div className='bottom-wrapper'>
+							<Conditional if={metaDataContent}>
+								<div className='collection-content-wrapper'>
+									<DangerousHTML
+										html={metaDataContent}
+										className='collection-content'
+									/>
+								</div>
+							</Conditional>
 						</div>
-					) : null}
+					</Conditional>
+					<WishlistModal />
 				</div>
-				<WishlistModal />
-			</div>
+				<Conditional if={slices}>
+					<CategoryLongForm slices={slices} />
+				</Conditional>
+			</>
 		);
 	}
 }
@@ -350,7 +365,7 @@ export const mapStateToProps = (state, ownProps) => {
 		category,
 		categoryId,
 		location,
-		safeCategoryIds
+		safeCategoryIds,
 	};
 };
 

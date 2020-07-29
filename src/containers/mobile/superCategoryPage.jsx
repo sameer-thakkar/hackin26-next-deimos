@@ -27,6 +27,7 @@ import { strings } from 'Constants/strings';
 import { getWebPathString } from 'Utils/urlUtils';
 import SafeBanner from 'Components/common/safeBanner';
 import Conditional from 'Components/core/common/conditional';
+import CategoryLongForm from 'Components/common/categoryLongForm';
 
 
 export class SuperCategoryPageElements extends React.Component {
@@ -46,6 +47,7 @@ export class SuperCategoryPageElements extends React.Component {
 		subCategories: PropTypes.object,
 		location: PropTypes.object,
 		cookies: PropTypes.object,
+		prismicCategoryContent: PropTypes.object,
 	};
 
 	componentDidMount() {
@@ -210,57 +212,64 @@ export class SuperCategoryPageElements extends React.Component {
 			productIds,
 			categoryId,
 			helmetFunctions,
-			safeCategoryIds
+			safeCategoryIds,
+			prismicCategoryContent,
 		} = this.props;
+		const { slices } = prismicCategoryContent;
 		if (!(citiesMap && superCategory)) return <PageLoader />;
 		return (
-			<div className='tourlist-wrapper'>
-				<HelmetUtilities {...helmetFunctions} />
-				{this.getTopCategoryCard()}
-				<Conditional if={safeCategoryIds.includes(categoryId)}>
-					<SafeBanner
-						isMobile
-						type={SAFETY_BANNERS_TYPE.CATEGORY_PAGE}
-						heading={strings.SAFE_EXPERIENCE.MOBILE_HEADING}
-					/>
+			<>
+				<div className='tourlist-wrapper'>
+					<HelmetUtilities {...helmetFunctions} />
+					{this.getTopCategoryCard()}
+					<Conditional if={safeCategoryIds.includes(categoryId)}>
+						<SafeBanner
+							isMobile
+							type={SAFETY_BANNERS_TYPE.CATEGORY_PAGE}
+							heading={strings.SAFE_EXPERIENCE.MOBILE_HEADING}
+						/>
+					</Conditional>
+					<div className='feed-container'>
+						<Heading
+							headingDesc='Browse our most popular experiences now'
+							className='feed-elements-heading'
+						>
+							<span className='section-heading-text'>
+								{'Bestsellers'}
+							</span>
+						</Heading>
+						<ProductCardGrid
+							productIds={productIds.slice(0, 12)}
+							showCityName={false}
+							showMoreText={strings.CMN_VIEW_ALL}
+							showMoreLinkHref={`/category/${getWebPathString(
+								categoryId,
+							)}?filters=1`}
+							showMoreLink={`/category/${getWebPathString(
+								categoryId,
+							)}?filters=1`}
+							className='super-category-page'
+							horizontal={true}
+						/>
+					</div>
+					<UserStoriesList categoryId={categoryId} mode='CATEGORY_PAGE' />
+					<div className='feed-container'>
+						<Heading
+							headingDesc='Browse by Categories'
+							className='feed-elements-heading'
+						>
+							<span className='section-heading-text'>
+								{'Collections'}
+							</span>
+						</Heading>
+						{this.getSquareCategories()}
+					</div>
+					{this.getExpandedCategories()}
+				</div>
+				<Conditional if={slices}>
+					<CategoryLongForm slices={slices} />
 				</Conditional>
-				<div className='feed-container'>
-					<Heading
-						headingDesc='Browse our most popular experiences now'
-						className='feed-elements-heading'
-					>
-						<span className='section-heading-text'>
-							{'Bestsellers'}
-						</span>
-					</Heading>
-					<ProductCardGrid
-						productIds={productIds.slice(0, 12)}
-						showCityName={false}
-						showMoreText={strings.CMN_VIEW_ALL}
-						showMoreLinkHref={`/category/${getWebPathString(
-							categoryId,
-						)}?filters=1`}
-						showMoreLink={`/category/${getWebPathString(
-							categoryId,
-						)}?filters=1`}
-						className='super-category-page'
-						horizontal={true}
-					/>
-				</div>
-				<UserStoriesList categoryId={categoryId} mode='CATEGORY_PAGE' />
-				<div className='feed-container'>
-					<Heading
-						headingDesc='Browse by Categories'
-						className='feed-elements-heading'
-					>
-						<span className='section-heading-text'>
-							{'Collections'}
-						</span>
-					</Heading>
-					{this.getSquareCategories()}
-				</div>
-				{this.getExpandedCategories()}
-			</div>
+			</>
 		);
 	}
 }
@@ -318,7 +327,7 @@ const mapStateToProps = (state, ownProps) => {
 		superCategory,
 		subCategories,
 		location,
-		safeCategoryIds
+		safeCategoryIds,
 	};
 };
 

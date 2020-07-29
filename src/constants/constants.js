@@ -1459,3 +1459,20 @@ export const CLUBBED_SAFETY_TAGS = {
 		SAFETY_DETAILS_TYPE.SAFETY_RESTRICTED_CAPACITY_NO_GROUPS,
 	],
 };
+
+export const PRISMIC_CUSTOM_TYPES = {
+	HO_CATEGORY_CONTENT: 'ho_category_content',
+};
+
+export const PRISMIC_LANG_MAP = {
+	en: 'en-us',
+	es: 'es-es',
+	it: 'it-it',
+	fr: 'fr-fr',
+	pt: 'pt-pt',
+	nl: 'nl-nl',
+	de: 'de-de',
+	ja: 'ja-jp',
+	'zh-cn': 'zh-cn',
+	'zh-tw': 'zh-tw',
+};

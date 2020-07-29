@@ -1,0 +1,128 @@
+import React from 'react';
+import styled from 'styled-components';
+import sliceHandler from './sliceHandler';
+import { RichText } from 'prismic-reactjs';
+import RichContent, { TitleTextCombo } from './richContent';
+import PropTypes from 'prop-types';
+import fonts from 'Static/typography/fonts';
+import { H2 } from './richContent';
+
+const StyledTabWrapper = styled.div`
+	display: grid;
+	grid-row-gap: 2em;
+	line-height: 1.5;
+	font-family: ${fonts.GRAPHIK};
+	.tabs {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: auto;
+		font-size: 2.25em;
+		line-height: 1.5;
+		grid-column-gap: 3em;
+		border-bottom: 1px solid #ebebeb;
+		justify-content: left;
+	}
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		margin: 0;
+		margin-bottom: 0.666666em;
+	}
+	@media (max-width: 768px) {
+		.tabs {
+			overflow-x: scroll;
+			grid-auto-columns: max-content;
+		}
+		h1,
+		h2,
+		h3,
+		h4,
+		h5,
+		h6 {
+			margin-bottom: 0.5em;
+		}
+		.tabs {
+			font-size: 1.5em;
+			grid-column-gap: 2em;
+		}
+	}
+`;
+
+const StyledTab = styled.div`
+	cursor: pointer;
+	padding-bottom: 1em;
+	display: block;
+	width: 100%;
+	${({ isActive }) => {
+		return isActive
+			? `
+					color: #ec1943;
+					border-bottom: 2px solid;
+					font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+				`
+			: ``;
+	}}
+`;
+
+const TabWrapper = (props) => {
+	const {
+		heading,
+		slices,
+		sliceProps: parentSliceProps,
+		description,
+	} = props;
+	const defaultTab = slices.findIndex(
+		(slice) => slice.primary.is_default == 'Yes',
+	);
+	const [activeTabId, setActiveTab] = React.useState(
+		defaultTab > -1 ? defaultTab : 0,
+	);
+	let sliceProps = {
+		activeTabId,
+		...parentSliceProps,
+	};
+
+	return (
+		<StyledTabWrapper>
+			<TitleTextCombo noMargin={true}>
+				<H2>{heading}</H2>
+				{RichText.asText(description).length > 1 ? (
+					<RichContent render={description} />
+				) : null}
+			</TitleTextCombo>
+			<div className='tabs'>
+				{slices.map((slice, index) => {
+					return (
+						<StyledTab
+							key={index}
+							isActive={activeTabId == index}
+							onClick={() => setActiveTab(index)}
+						>
+							{slice.primary.title}
+						</StyledTab>
+					);
+				})}
+			</div>
+			<div className='tab-content-wrap'>
+				{slices.map((slice, tabIndex) => {
+					return sliceHandler(slice, {
+						...sliceProps,
+						isActive: tabIndex === activeTabId,
+					});
+				})}
+			</div>
+		</StyledTabWrapper>
+	);
+};
+
+TabWrapper.propTypes = {
+	heading: PropTypes.string,
+	slices: PropTypes.array,
+	sliceProps: PropTypes.any,
+	description: PropTypes.any,
+};
+
+export default TabWrapper;

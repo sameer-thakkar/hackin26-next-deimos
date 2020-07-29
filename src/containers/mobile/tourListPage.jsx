@@ -67,6 +67,7 @@ class TourListPageElements extends React.Component {
 			params,
 			helmetFunctions,
 			location,
+			prismicCategoryContent,
 		} = this.props;
 		const { lang = 'en' } = params;
 
@@ -79,12 +80,16 @@ class TourListPageElements extends React.Component {
 		}
 
 		return isSuperCategory ? (
-			<SuperCategoryPage helmetFunctions={helmetFunctions} />
+			<SuperCategoryPage
+				helmetFunctions={helmetFunctions}
+				prismicCategoryContent={prismicCategoryContent}
+			/>
 		) : (
 			<CategoryPage
 				helmetFunctions={helmetFunctions}
 				location={location}
 				params={params}
+				prismicCategoryContent={prismicCategoryContent}
 			/>
 		);
 	}

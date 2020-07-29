@@ -18,10 +18,11 @@ const colors = {
 		E2: '#e2e2e2',
 		['44']: '#444',
 		F3: '#f3f3f3',
-		FE: '#fefefe'
+		FE: '#fefefe',
+		F7: '#f7f7f7',
 	},
 	DARK_BLUE: '#1A4D57',
-	GREEN_3: '#088943'
+	GREEN_3: '#088943',
 };
 
 export default colors;
