@@ -175,5 +175,9 @@
 	<symbol id="chevron-right" fill="none" viewBox="0 0 8 16">
 		<path d="M0.666656 14.6666L7.33332 7.99998L0.666656 1.33331" stroke="#B22167" stroke-linecap="round" stroke-linejoin="round"/>
 	</symbol>
+	<symbol id="light-cancel-icon" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<path d="M17 1L1 17" stroke="#444444" stroke-linecap="round" stroke-linejoin="round"/>
+		<path d="M1 1L17 17" stroke="#444444" stroke-linecap="round" stroke-linejoin="round"/>
+	</symbol>
 </svg>
 

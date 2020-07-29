@@ -13,7 +13,7 @@ import { openSafetyDetailsModal } from 'Actions/safetyDetails';
 
 /* Constants */
 import { strings } from 'Constants/strings';
-import {SAFETY_BANNERS_TYPE} from 'Constants/constants';
+import { SAFETY_BANNERS_TYPE } from 'Constants/constants';
 
 /* Fonts/Colors */
 import colors from 'Static/typography/colors';
@@ -24,9 +24,14 @@ import ProductPageSvg from 'Static/svg/product-page.svg';
 import tourListPageSVG from 'Static/svg/feed-page.svg';
 
 const StyledSafeBanner = styled.div`
+	font-size: 10px;
 	display: grid;
-	grid-template-columns: ${({bannerType}) => bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ? 'min-content auto auto auto' : 'auto 1fr auto' };
-	grid-gap: ${({bannerType}) => bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ? '1em' : '2em' };
+	grid-template-columns: ${({ bannerType }) =>
+		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
+			? 'min-content auto auto auto'
+			: 'auto 1fr auto'};
+	grid-gap: ${({ bannerType }) =>
+		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ? '1em' : '1em'};
 	justify-content: left;
 	padding: 1.6em 2.4em;
 	align-items: center;
@@ -34,20 +39,28 @@ const StyledSafeBanner = styled.div`
 	border-radius: 0.4em;
 	grid-row-gap: 0.8em;
 	cursor: pointer;
+	margin-bottom: 4.8em;
 	.shield-icon {
+		border-radius: 30em;
+		box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.08);
 		height: 2.4em;
 		width: 2.4em;
-		grid-row: ${({bannerType}) => bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ? '1' : '1 / 3'};
+		grid-row: ${({ bannerType }) =>
+			bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ? '1' : '1 / 3'};
 		grid-column: 1;
-		${({ bannerType, isMobile }) => bannerType === SAFETY_BANNERS_TYPE.CITY_PAGE && !isMobile
+		${({ bannerType, isMobile }) =>
+			bannerType === SAFETY_BANNERS_TYPE.CITY_PAGE && !isMobile
 				? `
 					height: 4em;
 					width: 4em;
 				`
 				: ''}
 	}
-	@media (max-width: 768px) ${({ isMobile }) => isMobile ? ', all' : ''}{
-		grid-template-columns: ${({bannerType, isMobile}) => bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE && isMobile ? 'auto 1fr auto' : 'auto 1fr'};
+	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
+		grid-template-columns: ${({ bannerType, isMobile }) =>
+			bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE && isMobile
+				? 'auto 1fr auto'
+				: 'auto 1fr'};
 		justify-content: left;
 		grid-gap: 0.8em;
 		.shield-icon {
@@ -62,8 +75,14 @@ const StyledSafeBanner = styled.div`
 `;
 
 const Heading = styled.div`
-	font-family: ${({ bannerType }) => (bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE ? fonts.AVENIR : fonts.GRAPHIK)};
-	font-weight: ${({ bannerType }) => (bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE ? fonts.FONT_WEIGHT.NORMAL : fonts.FONT_WEIGHT.SEMI_BOLD)};
+	font-family: ${({ bannerType }) =>
+		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE
+			? fonts.AVENIR
+			: fonts.GRAPHIK};
+	font-weight: ${({ bannerType }) =>
+		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE
+			? fonts.FONT_WEIGHT.NORMAL
+			: fonts.FONT_WEIGHT.SEMI_BOLD};
 	font-size: 1.6em;
 	color: ${colors.DARK_BLUE};
 	line-height: 1.5em;
@@ -72,23 +91,24 @@ const Heading = styled.div`
 			? `
 			grid-row: 1 / 3;
 		`
-	: ''};
-	@media (max-width: 768px) ${({ isMobile }) => isMobile ? ', all' : ''}{
+			: ''};
+	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		grid-row: 1;
 		grid-column: 2 / 3;
 	}
 `;
 
 const Description = styled.div`
-	max-width: ${({bannerType}) => bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ? 'none' : '55%'};
-		${({ bannerType }) =>
-	bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
-		? `
+	max-width: ${({ bannerType }) =>
+		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ? 'none' : '55%'};
+	${({ bannerType }) =>
+		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
+			? `
 			grid-row: 2;
     		grid-column: 1 / 3;
 		`
-		: ''};
-	@media (max-width: 768px) ${({ isMobile }) => isMobile ? ', all' : ''}{
+			: ''};
+	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		grid-row: 2;
 		max-width: unset;
 		grid-column: 1 / 3;
@@ -100,23 +120,32 @@ const DescriptionText = styled.span`
 	font-size: 1.6em !important;
 	line-height: 1.5em !important;
 	color: ${colors.DARK_BLUE};
-	font-weight: ${({bold}) => bold ? fonts.FONT_WEIGHT.SEMI_BOLD: fonts.FONT_WEIGHT.NORMAL};
-	@media (max-width: 768px) ${({ isMobile }) => isMobile ? ', all' : ''}{
+	font-weight: ${({ bold }) =>
+		bold ? fonts.FONT_WEIGHT.SEMI_BOLD : fonts.FONT_WEIGHT.NORMAL};
+	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		font-size: 1.2em !important;
 	}
 `;
 
 const KnowMore = styled.div`
-	grid-row: ${({bannerType}) => bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ? '3' : '1 / 3'};
-	grid-column: ${({bannerType}) => bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ? '1 / 3' : '3'};
+	grid-row: ${({ bannerType }) =>
+		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ? '3' : '1 / 3'};
+	grid-column: ${({ bannerType }) =>
+		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ? '1 / 3' : '3'};
 	display: grid;
 	color: ${colors.GREEN_3};
 	font-family: ${fonts.AVENIR};
 	font-style: ${fonts.FONT_WEIGHT.NORMAL};
-	font-weight: ${({ bannerType }) => (bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE ? 300 : 800)};
-	font-size: ${({ bannerType }) => (bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE ? '1.2em' : '1.6em')};
-	line-height: ${({ bannerType }) => (bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE ? 1 : 1.6)};
-	grid-template-columns:  ${({bannerType}) => bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ? 'auto 1fr' : 'auto auto'};
+	font-weight: ${({ bannerType }) =>
+		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE ? 300 : 800};
+	font-size: ${({ bannerType }) =>
+		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE ? '1.2em' : '1.6em'};
+	line-height: ${({ bannerType }) =>
+		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE ? 1 : 1.6};
+	grid-template-columns: ${({ bannerType }) =>
+		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
+			? 'auto 1fr'
+			: 'auto auto'};
 	align-items: center;
 	grid-column-gap: 0.5em;
 	height: max-content;
@@ -125,37 +154,55 @@ const KnowMore = styled.div`
 		width: 0.41em;
 		fill: ${colors.GREEN_3};
 	}
-	@media (max-width: 768px) ${({ isMobile }) => isMobile ? ', all' : ''}{
+	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		justify-content: left;
 		margin-top: 0.4em;
 		font-size: 1.2em;
 		grid-column-gap: 0.8em;
-		grid-row:  ${({bannerType, isMobile}) => bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE && isMobile ? '1' : '3'};
-		grid-column: ${({bannerType, isMobile}) => bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE && isMobile ? '3 / 3' : '1 / 3'};
-		svg{
-			height: ${({bannerType, isMobile}) => bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE && isMobile ? '1.11em' : '0.69em'};
-			width: ${({bannerType, isMobile}) => bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE && isMobile ? '0.55em' : '0.34em'};
+		grid-row: ${({ bannerType, isMobile }) =>
+			bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE && isMobile
+				? '1'
+				: '3'};
+		grid-column: ${({ bannerType, isMobile }) =>
+			bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE && isMobile
+				? '3 / 3'
+				: '1 / 3'};
+		svg {
+			height: ${({ bannerType, isMobile }) =>
+				bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE && isMobile
+					? '1.11em'
+					: '0.69em'};
+			width: ${({ bannerType, isMobile }) =>
+				bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE && isMobile
+					? '0.55em'
+					: '0.34em'};
 		}
 	}
 `;
 
 const getDescriptionText = (description) =>
-	Object.entries(description).map(
-		([key, text]) => {
-			const isBoldSection = key === Object.keys(description)[1];
-			return <DescriptionText key={key} bold={isBoldSection}>{text}</DescriptionText>
-		}
-	);
+	Object.entries(description).map(([key, text]) => {
+		const isBoldSection = key === Object.keys(description)[1];
+		return (
+			<DescriptionText key={key} bold={isBoldSection}>
+				{text}
+			</DescriptionText>
+		);
+	});
 
 const SafeBanner = ({
 	heading,
 	description,
 	type,
 	isMobile = false,
-	openSafetyDetailsModal
+	openSafetyDetailsModal,
 }) => {
 	return (
-		<StyledSafeBanner bannerType={type} isMobile={isMobile} onClick={() => openSafetyDetailsModal(type)}>
+		<StyledSafeBanner
+			bannerType={type}
+			isMobile={isMobile}
+			onClick={() => openSafetyDetailsModal(type)}
+		>
 			<EmbedSvg
 				className='shield-icon'
 				path={tourListPageSVG}
@@ -166,14 +213,19 @@ const SafeBanner = ({
 			</Heading>
 			<Conditional if={description}>
 				<Description bannerType={type} isMobile={isMobile}>
-					{type === SAFETY_BANNERS_TYPE.CITY_PAGE ?
-						getDescriptionText(description) :
-						<DescriptionText isMobile={isMobile} >{description}</DescriptionText>
-					}
+					{type === SAFETY_BANNERS_TYPE.CITY_PAGE ? (
+						getDescriptionText(description)
+					) : (
+						<DescriptionText isMobile={isMobile}>
+							{description}
+						</DescriptionText>
+					)}
 				</Description>
 			</Conditional>
 			<KnowMore bannerType={type} isMobile={isMobile}>
-				{type === SAFETY_BANNERS_TYPE.CATEGORY_PAGE && isMobile ? '' : strings.SAFE_EXPERIENCE.CTA_TEXT}
+				{type === SAFETY_BANNERS_TYPE.CATEGORY_PAGE && isMobile
+					? ''
+					: strings.SAFE_EXPERIENCE.CTA_TEXT}
 				<EmbedSvg
 					className='chevron'
 					path={ProductPageSvg}
@@ -189,11 +241,11 @@ SafeBanner.propTypes = {
 	description: PropTypes.string,
 	type: PropTypes.string,
 	isMobile: PropTypes.bool,
-	openSafetyDetailsModal: PropTypes.func
+	openSafetyDetailsModal: PropTypes.func,
 };
 
-const mapDispatchToProps =  {
-	openSafetyDetailsModal
+const mapDispatchToProps = {
+	openSafetyDetailsModal,
 };
 
 export default connect(null, mapDispatchToProps)(SafeBanner);

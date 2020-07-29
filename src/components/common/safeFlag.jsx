@@ -16,8 +16,8 @@ import fonts from 'Static/typography/fonts';
 
 const StyledSafeFlag = styled.div`
 	position: absolute;
-	top: 1.8em;
-	left: 2.4em;
+	top: ${({ isProductPage }) => (isProductPage ? '2.2em' : '1.5em')};
+	left: ${({ isProductPage }) => (isProductPage ? '3em' : '2em')};
 	display: grid;
 	grid-template-columns: auto 1fr;
 	padding: 0.4em 0.8em 0.4em 0;
@@ -34,7 +34,7 @@ const StyledSafeFlag = styled.div`
 					? '1.1em'
 					: '1.1em'
 				: isProductPage
-				? '1.33em'
+				? '1.34em'
 				: '1.1em'};
 		width: ${({ isProductPage, isMobile }) =>
 			isMobile
@@ -42,7 +42,7 @@ const StyledSafeFlag = styled.div`
 					? '1.1em'
 					: '1.1em'
 				: isProductPage
-				? '1.33em'
+				? '1.34em'
 				: '1.1em'};
 		transform: translateX(-50%) scale(2.545);
 	}

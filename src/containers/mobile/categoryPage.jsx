@@ -297,16 +297,16 @@ class CategoryPageElements extends React.PureComponent {
 				<HelmetUtilities {...helmetFunctions} />
 				<div className='top-category-card-wrapper'>
 					{this.getTopCategoryCard()}
-					<Conditional if={safeCategoryIds.includes(categoryId)}>
-						<div className='safe-banner-wrapper'>
-							<SafeBanner
-								isMobile
-								type={SAFETY_BANNERS_TYPE.CATEGORY_PAGE}
-								heading={strings.SAFE_EXPERIENCE.MOBILE_HEADING}
-							/>
-						</div>
-					</Conditional>
 				</div>
+				<Conditional if={safeCategoryIds.includes(categoryId)}>
+					<div className='safe-banner-wrapper'>
+						<SafeBanner
+							isMobile
+							type={SAFETY_BANNERS_TYPE.CATEGORY_PAGE}
+							heading={strings.SAFE_EXPERIENCE.MOBILE_HEADING}
+						/>
+					</div>
+				</Conditional>
 				<FilterTags location={location} />
 				<div className='results-head'>
 					{this.getResultsText()}

@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Image from '../core/common/image';
 
 class CategoryTopCard extends React.Component {
 	/**
@@ -22,17 +21,6 @@ class CategoryTopCard extends React.Component {
 				''}`}
 		>
 			<div className='category-top-card'>
-				<div className='category-image-wrapper'>
-					<Image
-						className='category-top-image'
-						url={this.props.imageURL}
-						width={this.props.imageWidth}
-						height={this.props.imageHeight}
-						alt={this.props.heading}
-						render={true}
-					/>
-					<div className='image-overlay' />
-				</div>
 				<div className='category-top-content-wrapper'>
 					<div className='vertical-center'>
 						<div className='vertical-content'>

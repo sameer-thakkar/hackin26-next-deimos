@@ -42,7 +42,10 @@ const FuturesBookingCard = ({
 				!listingPrice ? 'no-margin' : ''
 			}`}
 		>
-			<div className='content-description'>
+			<div
+				className='content-description'
+				onClick={onOpenDiscountedFuturesModal}
+			>
 				<LP className='info-heading'>
 					{strings.DISCOUNTED_FUTURE.BANNER_HEADING}
 				</LP>
@@ -59,10 +62,7 @@ const FuturesBookingCard = ({
 						expiryDate,
 					)}
 				</LSpan>
-				<div
-					className='info-more-container'
-					onClick={onOpenDiscountedFuturesModal}
-				>
+				<div className='info-more-container'>
 					<LSpan className='info-more'>
 						{strings.DISCOUNTED_FUTURE.LEARN_MORE}
 					</LSpan>

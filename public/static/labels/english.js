@@ -1414,6 +1414,8 @@ export const EN = {
 			'This experience has been verified to follow best safety standards in compliance with local regulations and WHO',
 		FLAG_TEXT: 'Best Safety',
 		MODAL: {
+			HEADING_PRODUCT: 'This is a Safe Experience verified by Headout',
+			SUB_HEADING_PRODUCT:'Headout has ensured and verified that this experience has the best safety standards in place as per WHO guidelines. All the measures taken on ground have been verified and displayed here. Let\'s do this!',
 			HEADING: 'Safe Experiences by Headout',
 			SUB_HEADING:
 				"Headout is working with our partners all over the globe to implement the best safety standards as per WHO guidelines. All the measures taken on ground have been verified and displayed here. It's time to enjoy the world around us again.",

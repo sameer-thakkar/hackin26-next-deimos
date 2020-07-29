@@ -2,19 +2,11 @@
 
 .top-category-card-wrapper {
 	margin-left: 1em;
+	margin-bottom: 2.4em !important;
 
 	.category-top-card {
-		position: relative;
-		width: 94em;
-		height: 12em;
 
 		.category-image-wrapper {
-			position: absolute;
-			top: 0;
-			left: 0;
-			width: 100%;
-			height: 100%;
-			z-index: 1;
 
 			.category-top-image {
 				width: 100%;
@@ -34,12 +26,6 @@
 		}
 
 		.category-top-content-wrapper {
-			position: absolute;
-			top: 0;
-			left: 0;
-			width: 100%;
-			height: 100%;
-			z-index: 2;
 
 			.vertical-center {
 				display: table;
@@ -48,31 +34,34 @@
 				.vertical-content {
 					display: table-cell;
 					vertical-align: middle;
-					padding-left: 3em;
 
 					h1,
 					h2,
 					h3,
 					h4,
 					h5 {
-						color: white !important;
+						color: @gray-44 !important;
 					}
 
 					h1 {
-						font-family: Graphik;
-						font-size: 3.1rem !important;
-						font-weight: 600;
+						font-family: @font-family-bold;
+						font-size: 3.2rem !important;
+						font-weight: 500;
+						line-height: 1.1em;
 					}
 				}
 			}
 
 			.category-top-cityName {
 				text-align: left;
+				margin-top: 0.8em;
 
 				.city-name {
-					color: @white;
-					font-size: 1.7em;
-					font-weight: 500;
+					color: @gray-44;
+					font-family: @font-family;
+					line-height: 1em;
+					font-size: 1.6em;
+					font-weight: normal;
 				}
 			}
 		}

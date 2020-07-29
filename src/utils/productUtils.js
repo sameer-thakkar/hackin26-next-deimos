@@ -127,7 +127,7 @@ class ProductUtils {
 			return DEFAULT_SAFETY_TYPES;
 		}
 		if(tags.includes(SAFETY_DETAILS_TYPE.SAFETY_RESTRICTED_CAPACITY) && tags.includes(SAFETY_DETAILS_TYPE.SAFETY_SOCIAL_DISTANCING)){
-			tags.splice(tags.indexOf(SAFETY_DETAILS_TYPE.SAFETY_RESTRICTED_CAPACITY), 1);
+			tags.splice(tags.indexOf(SAFETY_DETAILS_TYPE.SAFETY_SOCIAL_DISTANCING), 1);
 		}
 		for (let [key, value] of Object.entries(CLUBBED_SAFETY_TAGS)) {
 			if(tags.includes(value[0]) && tags.includes(value[1])){
