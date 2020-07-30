@@ -300,7 +300,7 @@ class CategoryPageElements extends React.PureComponent {
 		} = this.props;
 		if (!city) return null;
 		const metaDataContent = this.getMetaDataContent();
-		const { slices } = prismicCategoryContent;
+		const { slices } = prismicCategoryContent || {};
 
 		return (
 			<>

@@ -208,7 +208,7 @@ class CategoryPageElements extends Component {
 			prismicCategoryContent,
 		} = this.props;
 		const { cityCode } = city;
-		const { slices } = prismicCategoryContent;
+		const { slices } = prismicCategoryContent || {};
 		const metaDataContent = this.getMetaDataContent();
 		const productsNotFound = !isLoading && productIds.size === 0;
 		return (
