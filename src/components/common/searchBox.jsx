@@ -81,13 +81,40 @@ class SearchBoxElements extends React.PureComponent {
 		if (!value) return;
 		const { cityCode, currentPage } = this.props;
 		this.searchField.value = '';
-		const url = `/search?${getQueryStringFromObject({
-			[getWebPathString(String(cityCode))]: value,
-		})}`;
 		if (currentPage !== PAGE_TYPE.SEARCH_LIST) {
-			Router.push('/search', url);
+			Router.push(
+				{
+					pathname: '/search',
+					query: {
+						c: getWebPathString(String(cityCode)),
+						q: value,
+					},
+				},
+				{
+					pathname: '/search',
+					query: {
+						c: getWebPathString(String(cityCode)),
+						q: value,
+					},
+				},
+			);
 		}
-		Router.replace('/search', url);
+		Router.replace(
+			{
+				pathname: '/search',
+				query: {
+					c: getWebPathString(String(cityCode)),
+					q: value,
+				},
+			},
+			{
+				pathname: '/search',
+				query: {
+					c: getWebPathString(String(cityCode)),
+					q: value,
+				},
+			},
+		);
 	};
 
 	svg = require('Static/svg/feed-page.svg');
