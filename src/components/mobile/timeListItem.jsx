@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 /* Components */
-import PriceInfo from 'Components/common/priceInfo';
+import PriceInfo from '../common/priceInfo';
 import VariantDetails from './variantDetails';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 /* Const */
 import { strings } from 'Constants/strings';
 /* Utils */
@@ -20,6 +20,7 @@ class TimeListItem extends React.PureComponent {
 		isSeatmapFlow: PropTypes.bool,
 		tour: PropTypes.object.isRequired,
 		inventoryStructure: PropTypes.string.isRequired,
+		showTimezone: PropTypes.bool.isRequired,
 	};
 
 	onClick = () => {
@@ -44,6 +45,7 @@ class TimeListItem extends React.PureComponent {
 			inventoryStructure,
 			isSeatmapFlow,
 			priceTag,
+			showTimezone,
 		} = this.props;
 		const { startTime } = inventory;
 		return (
@@ -62,6 +64,7 @@ class TimeListItem extends React.PureComponent {
 						inventory={inventory}
 						inventoryStructure={inventoryStructure}
 						isSeatmapFlow={isSeatmapFlow}
+						showTimezone={showTimezone}
 					/>
 				</div>
 				<PriceInfo priceTag={priceTag} showFrom={false} />

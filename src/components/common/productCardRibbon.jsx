@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import product from 'Static/svg/product.svg';
-import EmbedSVG from 'Components/core/common/embedSVG';
-import Conditional from 'Components/core/common/conditional';
+import EmbedSVG from 'Components/common/embedSVG';
+import Conditional from 'Components/common/conditional';
 
 const FloatingRibbon = ({ string, iconSymbolID = false }) => (
 	<div className='ribbon-label-generic'>

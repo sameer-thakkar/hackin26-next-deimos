@@ -2,9 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Rating from './rating';
 import DateUtils from 'Utils/dateUtils';
-import EmbedSVG from '../core/common/embedSVG';
+import EmbedSVG from './embedSVG';
 import BestPriceGuaranteed from '../desktop/bestPriceGuaranteed';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 const BookingCardBooking = ({

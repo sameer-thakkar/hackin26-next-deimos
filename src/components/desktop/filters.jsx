@@ -3,22 +3,21 @@ import PropTypes from 'prop-types';
 import { List, Set } from 'immutable';
 import { connect } from 'react-redux';
 import Router from 'next/router';
-import { showCategories } from 'Utils/hostUtils';
 import wrapFilters from '../common/wrapFilters';
-import CategoryUtils from 'Utils/categoryUtils';
+import CategoryUtils, { showCategories } from 'Utils/categoryUtils';
 import StateUtils from 'Utils/stateUtils';
 import StringUtils from 'Utils/stringUtils';
 import { getFilters, removeFilterKeys, replacePageQuery } from 'Utils/urlUtils';
 import DateUtils from 'Utils/dateUtils';
-import CollapsibleSection from '../core/common/collapsibleSection';
-import Sticky from '../core/common/sticky';
+import CollapsibleSection from '../common/collapsibleSection';
+import Sticky from '../common/sticky';
 import CollectionsFilter from './collectionsFilter';
 import TimeFilter from '../common/timeFilter';
 import DateFilter from '../common/dateFilter';
 import PriceFilter from '../common/priceFilter';
-import Analytics from 'Utils/analytics';
-import Conditional from '../core/common/conditional';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import { trackEvent } from 'Utils/analytics';
+import Conditional from '../common/conditional';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import ProductUtils from 'Utils/productUtils';
 
@@ -40,7 +39,7 @@ class FiltersElements extends React.PureComponent {
 
 	onCategorySelected = category => {
 		const { tags, id } = category;
-		const { query, asPath, pathname } = this.props.location;
+		const { query } = this.props.location;
 		const { lang } = this.props.params;
 
 		if (query.categoryId) {
@@ -49,7 +48,7 @@ class FiltersElements extends React.PureComponent {
 				categoryId: id,
 				filters: 1,
 			});
-			replacePageQuery(pathname, asPath, newQuery);
+			replacePageQuery(newQuery);
 		} else {
 			Router.push(
 				`${lang ? '/[lang]' : ''}/category/[id]/[...slug]?filters=1`,
@@ -72,6 +71,7 @@ class FiltersElements extends React.PureComponent {
 		const filterTimes = `${filterTimesSet.toArray().join(',')}`;
 		const newFilters = filters.set('filter-times[]', filterTimes);
 		this.onFiltersChanged(newFilters);
+		this.sendFilterUsedEvent();
 	};
 
 	onDateFiltersChanged = filterDatesSet => {
@@ -84,6 +84,7 @@ class FiltersElements extends React.PureComponent {
 		const filterDates = `${filterDatesSet.toArray().join(',')}`;
 		const newFilters = filters.set('filter-dates[]', filterDates);
 		this.onFiltersChanged(newFilters);
+		this.sendFilterUsedEvent();
 	};
 
 	onPriceFiltersChanged = filterRange => {
@@ -115,17 +116,15 @@ class FiltersElements extends React.PureComponent {
 	};
 
 	onFiltersChanged = filters => {
-		const { asPath, pathname } = this.props.location;
 		this.sendAnalyticsEvent(filters);
 		const queryWithoutFilters = removeFilterKeys(this.props.location.query);
 		const newQuery = Object.assign({}, queryWithoutFilters, filters.toJS());
-		replacePageQuery(pathname, asPath, newQuery);
+		replacePageQuery(newQuery);
 	};
 
 	onFiltersResetClick = () => {
-		const { asPath, pathname } = this.props.location;
 		const newQuery = removeFilterKeys(this.props.location.query);
-		replacePageQuery(pathname, asPath, newQuery);
+		replacePageQuery(newQuery);
 	};
 
 	getFilterTimesAsSet = () =>
@@ -149,6 +148,7 @@ class FiltersElements extends React.PureComponent {
 					this.props.categoryStore.getIn(['byId', String(x)]) || null,
 			)
 			.filter(x => x !== null);
+
 	getStartDate = () => {
 		if (!this.props.metaData) return new Date();
 		const { fromDate } = this.props.metaData.get('unFilteredMetaData');
@@ -159,7 +159,7 @@ class FiltersElements extends React.PureComponent {
 		const { categoryId } = this.props;
 		const structuredFilters = ProductUtils.getStructuredFilters(filters);
 		// Analytics Desktop Events # Category Filtered
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: 'Category Filtered',
 			categoryId,
 			...structuredFilters.toJS(),

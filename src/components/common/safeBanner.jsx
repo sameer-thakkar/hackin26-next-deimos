@@ -3,14 +3,11 @@ import React from 'react';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
-
 /* Components/Containers */
-import EmbedSvg from 'Components/core/common/embedSVG';
-import Conditional from 'Components/core/common/conditional';
-
+import EmbedSvg from 'Components/common/embedSVG';
+import Conditional from 'Components/common/conditional';
 /* Actions */
 import { openSafetyDetailsModal } from 'Actions/safetyDetails';
-
 /* Constants */
 import { strings } from 'Constants/strings';
 import { SAFETY_BANNERS_TYPE } from 'Constants/constants';
@@ -18,10 +15,9 @@ import { SAFETY_BANNERS_TYPE } from 'Constants/constants';
 /* Fonts/Colors */
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-
 /* SVG */
 import ProductPageSvg from 'Static/svg/product-page.svg';
-import tourListPageSVG from 'Static/svg/feed-page.svg';
+import TourListPageSVG from 'Static/svg/feed-page.svg';
 
 const StyledSafeBanner = styled.div`
 	font-size: 10px;
@@ -180,7 +176,7 @@ const KnowMore = styled.div`
 	}
 `;
 
-const getDescriptionText = (description) =>
+const getDescriptionText = description =>
 	Object.entries(description).map(([key, text]) => {
 		const isBoldSection = key === Object.keys(description)[1];
 		return (
@@ -195,17 +191,17 @@ const SafeBanner = ({
 	description,
 	type,
 	isMobile = false,
-	openSafetyDetailsModal,
+	onOpenSafetyDetailsModal,
 }) => {
 	return (
 		<StyledSafeBanner
 			bannerType={type}
 			isMobile={isMobile}
-			onClick={() => openSafetyDetailsModal(type)}
+			onClick={() => onOpenSafetyDetailsModal(type)}
 		>
 			<EmbedSvg
 				className='shield-icon'
-				path={tourListPageSVG}
+				path={TourListPageSVG}
 				symbolID='green-shield'
 			/>
 			<Heading bannerType={type} isMobile={isMobile}>
@@ -245,7 +241,7 @@ SafeBanner.propTypes = {
 };
 
 const mapDispatchToProps = {
-	openSafetyDetailsModal,
+	onOpenSafetyDetailsModal: openSafetyDetailsModal,
 };
 
 export default connect(null, mapDispatchToProps)(SafeBanner);

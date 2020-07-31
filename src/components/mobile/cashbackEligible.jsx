@@ -1,11 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import StringUtils from 'Utils/stringUtils';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import EmbedSvg from '../common/embedSVG';
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
-import LoginWrapper from 'Components/common/loginWrapper';
+import LSpan from '../common/localizedTags/localizedSpan';
+import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
+import LoginWrapper from '../common/loginWrapper';
 
 const CashbackEligible = ({ user, cashbackAsString }) => {
 	const productSvg = require('Static/svg/product.svg');

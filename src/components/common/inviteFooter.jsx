@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import Button from '../core/common/button';
-import EmbedSVG from '../core/common/embedSVG';
+import Button from './button';
+import EmbedSVG from './embedSVG';
 
 class InviteFooter extends React.PureComponent {
 	static propTypes = {

@@ -1,7 +1,7 @@
 import React from 'react';
 import withCookies from 'HOC/withCookies';
 import ReferralPageBase, { connectReferralPage } from '../common/referralPage';
-import FeedSectionHeader from 'Components/core/common/feedSectionHeader';
+import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 import ReferralBanner from './referralBanner';
 import HeadoutDescription from 'Components/common/headoutDescription';
@@ -94,7 +94,7 @@ class ReferralElements extends ReferralPageBase {
 				</div>
 				<div className='core-column-container'>
 					<FeedSectionHeader title='Find Headout in 14 cities'>
-						<ViewAllLink to='/'  href={'/'} />
+						<ViewAllLink to='/' href={'/'} />
 					</FeedSectionHeader>
 					<CityCircleListSection cities={this.getCitiesAsArray()} />
 				</div>

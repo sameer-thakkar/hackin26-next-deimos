@@ -1,6 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import moment from 'moment';
 /* Utils */
 import StateUtils from 'Utils/stateUtils';
@@ -12,7 +12,7 @@ import { setBookingDate } from 'Actions/booking';
 import SelectScreenPopupHeader from 'Components/mobile/popupHeader';
 import DateBig from 'Components/common/dateBig';
 import DatePickerBigBase from 'Components/common/datePickerBig';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 /* Constants */
 import { strings } from 'Constants/strings';
 

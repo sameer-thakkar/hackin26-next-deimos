@@ -2,7 +2,7 @@ import { COOKIE } from 'Constants/constants';
 import LogUtils from '../logUtils';
 import UniqueId from '../uniqueId';
 import { EXPERIMENTS } from 'Constants/experiments';
-import Analytics from 'Utils/analytics';
+import { trackEvent } from '../analytics';
 
 export const resolveBucket = (experiment, cookies) => {
 	const sandboxId = cookies.get(COOKIE.SANDBOX_ID);
@@ -16,7 +16,7 @@ export const resolveBucket = (experiment, cookies) => {
 export const getABTestingVariant = (EXPERIMENT_TYPE, cookies) => {
 	const experiment = EXPERIMENTS[EXPERIMENT_TYPE];
 	const variant = resolveBucket(experiment, cookies);
-	Analytics.trackEvent({
+	trackEvent({
 		eventName: 'Experiment Viewed',
 		'Experiment Name': experiment.experimentName,
 		'Experiment Variant': variant,

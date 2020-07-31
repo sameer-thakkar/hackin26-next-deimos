@@ -3,23 +3,23 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
 import moment from 'moment';
-import { Cookies, withCookies } from 'react-cookie';
+import withCookies from 'HOC/withCookies';
 /* Utils */
 import PlatformUtils from 'Utils/platformUtils';
 import StateUtils from 'Utils/stateUtils';
-import Analytics from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
 /* Actions */
 import { setBookingDate } from 'Actions/booking';
 /* Comp */
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import EmbedSvg from 'Components/common/embedSVG';
 import DateButton from 'Components/mobile/dateButton';
 /* Const */
 import { strings } from 'Constants/strings';
 import { VARIANT_FLOW_TYPE } from 'Constants/constants';
 import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
 import DualMonthCalendar from './dualMonthBookingCalendar';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from 'Components/common/conditional';
 
 const SHOW_MAX_DATES = 7;
 
@@ -42,7 +42,7 @@ class HorizontalDateList extends React.PureComponent {
 		onClickMoreDates: PropTypes.func,
 		onClose: PropTypes.func,
 		isCalendarOpen: PropTypes.bool,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
 	};
 
 	constructor(props) {
@@ -286,11 +286,11 @@ class HorizontalDateList extends React.PureComponent {
 			inventoryStructure,
 		);
 		// Analytics Desktop Events # Calendar Viewed
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: 'Calendar Viewed',
-			tourGroupId: id,
-			calendarType: 'popup',
-			flowType: isMultiVariant
+			'Tour Group ID': id,
+			'Calendar Type': 'popup',
+			'Flow Type': isMultiVariant
 				? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
 				: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW,
 		});

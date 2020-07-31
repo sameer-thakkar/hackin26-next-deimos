@@ -5,7 +5,7 @@ import withCookies from 'HOC/withCookies';
 import { withRouter } from 'next/router';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/tourListPage';
 import CategoryUtils from 'Utils/categoryUtils';
-import PageLoader from 'Components/core/common/pageLoader';
+import PageLoader from 'Components/common/pageLoader';
 import { SuperCategoryPage } from './superCategoryPage';
 import { CategoryPage } from './categoryPage';
 import CustomLandingPage from '../desktop/tourListPage';

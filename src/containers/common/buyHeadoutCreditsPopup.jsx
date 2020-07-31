@@ -3,18 +3,18 @@ import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import exitIntentDetector from 'ouibounce';
-import EmbedSVG from 'Components/core/common/embedSVG';
+import EmbedSVG from 'Components/common/embedSVG';
 import { strings } from 'Constants/strings';
 import {
-	PURCHASE_AND_GIFT_CREDITS_IMAGES,
 	BUY_HEADOUT_POPUP,
+	PURCHASE_AND_GIFT_CREDITS_IMAGES,
 } from 'Constants/constants';
 import FeedPageSvg from 'Static/svg/feed-page.svg';
-import LH3 from 'Components/core/common/localizedTags/localizedHeading3';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LH3 from 'Components/common/localizedTags/localizedHeading3';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LocalStore from 'Utils/localStoreUtils';
-import Modal from 'Components/core/common/modal';
-import LazyImage from 'Components/core/common/lazyImage';
+import Modal from 'Components/common/modal';
+import LazyImage from 'Components/common/lazyImage';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import { isNonBookingFlowPage } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';

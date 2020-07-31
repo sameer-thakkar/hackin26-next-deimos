@@ -35,7 +35,7 @@ class ProductCardGrid extends React.PureComponent {
 		const className = productIds.size
 			? 'product-card-v2'
 			: 'dummy-product-card';
-		let productCardComponents = productIds.map((productId, _i) => {
+		let productCardComponents = productIds.map((productId, i) => {
 			const props = {
 				id: productId,
 				className,
@@ -44,6 +44,7 @@ class ProductCardGrid extends React.PureComponent {
 			return (
 				<ProductCard
 					key={productId}
+					cardIndex={i}
 					{...props}
 					renderImageInServer={true}
 				/>

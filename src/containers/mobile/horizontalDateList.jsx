@@ -3,21 +3,21 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
 import moment from 'moment';
-import { withRouter } from 'react-router';
-import { Cookies, withCookies } from 'react-cookie';
+import { withRouter } from 'next/router';
+import withCookies from 'HOC/withCookies';
 import StateUtils from 'Utils/stateUtils';
-import Analytics from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
 import DateButton from 'Components/mobile/dateButton';
 import { setBookingDate } from 'Actions/booking';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import EmbedSvg from 'Components/common/embedSVG';
 /* Comp */
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 /* Const */
 import { strings } from 'Constants/strings';
 import { BOOKING_FLOW_TYPE, VARIANT_FLOW_TYPE } from 'Constants/constants';
 /* Utils */
 import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
-import { getDateFromUrl } from 'Utils/urlUtils';
+import { getDateFromUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 const SHOW_MAX_DATES = 14;
 const MIN_DATES_FOR_CALENDAR_POPUP = 2;
@@ -45,7 +45,7 @@ class HorizontalDateList extends React.PureComponent {
 		inventoryStructure: PropTypes.string.isRequired,
 		isSeatMap: PropTypes.bool,
 		location: PropTypes.object.isRequired,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
 	};
 
 	constructor(props) {
@@ -55,6 +55,7 @@ class HorizontalDateList extends React.PureComponent {
 			selectedDate,
 			onClickMoreDates,
 			location,
+			isSeatMap
 		} = this.props;
 		const toStartDate = this.computeToStartDateFromSelectedDate(
 			this.props.selectedDate,
@@ -68,7 +69,7 @@ class HorizontalDateList extends React.PureComponent {
 		const firstDateToDisplay = this.computeInitialDateToDisplay(
 			this.datesToDisplay,
 		);
-		if (inventoryMap.get(firstDateToDisplay) && !selectedDate) {
+		if (inventoryMap.get(firstDateToDisplay) && (!selectedDate || isSeatMap) ) {
 			this.onDateBlockClick(firstDateToDisplay);
 			const nextDatesToCheck = this.getDesiredDatesArray(
 				MIN_DATES_FOR_CALENDAR_POPUP,
@@ -192,10 +193,7 @@ class HorizontalDateList extends React.PureComponent {
 	getDesiredDatesArray = (numberOfDates, startDate = moment()) => {
 		const desiredDatesArray = [];
 		[...Array(numberOfDates)].forEach((_, i) => {
-			const key = startDate
-				.clone()
-				.add(i, 'days')
-				.format('YYYY-MM-DD');
+			const key = startDate.clone().add(i, 'days').format('YYYY-MM-DD');
 			desiredDatesArray.push(key);
 		});
 		return desiredDatesArray;
@@ -333,11 +331,13 @@ class HorizontalDateList extends React.PureComponent {
 			? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
 			: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW;
 		// Analytics Mobile Events # Calendar Viewed: VARIANT FLOW
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: 'Calendar Viewed',
-			tourGroupId: id,
-			calendarType: 'popup',
-			flowType: isSeatMap ? BOOKING_FLOW_TYPE.SEATMAP : variantFLowType,
+			'Tour Group ID': id,
+			'Calendar Type': 'popup',
+			'Flow Type': isSeatMap
+				? BOOKING_FLOW_TYPE.SEATMAP
+				: variantFLowType,
 		});
 	};
 
@@ -364,11 +364,17 @@ class HorizontalDateList extends React.PureComponent {
 	}
 }
 
-const mapStateToProps = (state, ownProps) => ({
-	id: ownProps.id,
-	pricing: StateUtils.getPricing(state, ownProps.id),
-	selectedDate: StateUtils.getBooking(state, ownProps.id).get('selectedDate'),
-});
+const mapStateToProps = (state, ownProps) => {
+	const {id, router} = ownProps;
+	const {query, pathname, asPath} = router;
+	const location = getLocationObjectFromRouter(query, pathname, asPath);
+	return ({
+		id,
+		pricing: StateUtils.getPricing(state, id),
+		selectedDate: StateUtils.getBooking(state, id).get('selectedDate'),
+		location
+	});
+};
 
 const mapDispatchToProps = dispatch => ({
 	onDateChange({ id, date }) {

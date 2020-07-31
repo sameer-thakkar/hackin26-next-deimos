@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
-import DangerousHTML from '../core/common/dangerousHTML';
-import Conditional from '../core/common/conditional';
+import DangerousHTML from './dangerousHTML';
+import Conditional from './conditional';
 
 const HtmlSectionFragment = props => {
 	const {

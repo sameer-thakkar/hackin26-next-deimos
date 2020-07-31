@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import SearchBox from 'Components/common/searchBox';
-import { PAGE_TYPES } from 'Constants/constants';
+import SearchBox from '../common/searchBox';
+import { PAGE_TYPE } from 'Constants/constants';
 
 const SearchHeader = ({ backClick, searched }) => (
 	<div className='search-header-container'>
@@ -21,7 +21,7 @@ const SearchHeader = ({ backClick, searched }) => (
 			/>
 		</svg>
 		<SearchBox
-			currentPage={PAGE_TYPES.SEARCH_LIST}
+			currentPage={PAGE_TYPE.SEARCH}
 			placeholder={searched}
 			hideSearchSvg={true}
 		/>

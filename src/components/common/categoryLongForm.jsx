@@ -20,8 +20,8 @@ const LongformWrapper = styled.div`
 const CategoryLongForm = ({ slices, parentProps }) => (
 	<LongformWrapper>
 		{slices
-			.map((slice) => sliceHandler(slice, parentProps))
-			.filter((slice) => !!slice)}
+			.map(slice => sliceHandler(slice, parentProps))
+			.filter(slice => !!slice)}
 	</LongformWrapper>
 );
 

@@ -3,13 +3,14 @@ import PropTypes from 'prop-types';
 import { BOOKING_STATUS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import {
+	Button,
 	Container,
 	ContainerItem,
-	TextBlock as Text,
 	Icon,
-	Button,
+	TextBlock as Text,
 } from '@headout/aer';
-import lock from 'Static/svg/desktop/lock';
+import lock from 'Static/svg/desktop/lock.svg';
+
 class CheckoutBookButton extends React.Component {
 	static propTypes = {
 		bookButtonLockStatus: PropTypes.bool.isRequired,

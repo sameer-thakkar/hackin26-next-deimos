@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import KeyUtils from 'Utils/keyUtils';
-import { COOKIE, PAGE_TYPES } from 'Constants/constants';
+import { COOKIE, PAGE_TYPE } from 'Constants/constants';
 import StateUtils from 'Utils/stateUtils';
 import EnvUtils from 'Utils/envUtils';
 
@@ -50,13 +50,13 @@ class SmartLook extends React.Component {
 		}
 
 		// Do not proceed forward for bots or display traffic.
-		if (isBot || cookies.get(COOKIE.IS_DISPLAY_TRAFFIC)) {
+		if (isBot || cookies[COOKIE.IS_DISPLAY_TRAFFIC]) {
 			return;
 		}
 
 		// Proceed only for select views.
 		switch (currentPage) {
-			case PAGE_TYPES.BOOKING:
+			case PAGE_TYPE.BOOKING:
 				this.initialize();
 				break;
 			default:

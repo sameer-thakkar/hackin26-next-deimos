@@ -1,18 +1,16 @@
 /* Node Dependencies */
 import React from 'react';
 import { fromJS } from 'immutable';
-
 /* Components/Containers */
 import CategoryPageDesktop from 'Containers/desktop/tourListPage';
 import CategoryPageMobile from 'Containers/mobile/tourListPage';
-
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import CategoryUtils from 'Utils/categoryUtils';
 import StateUtils from 'Utils/stateUtils';
 import {
-	getLocationObjectFromRouter,
 	getCurrentUrl,
+	getLocationObjectFromRouter,
 	getQueryObject,
 	getStringifiedQueryFromObject,
 } from 'Utils/urlUtils';
@@ -27,8 +25,8 @@ import {
 } from 'Utils/tourListPage';
 import { redirectTo } from 'Utils/redirectUtils';
 import { renderError } from 'Server/errors';
-import { groupSlices } from 'Utils/prismicUtils';
 import { PrismicClient } from 'config/prismic-config';
+import { groupSlices } from 'Utils/prismicUtils';
 
 /* Redux Store */
 import { fetchCities } from 'Thunks/city';
@@ -40,15 +38,10 @@ import {
 } from 'Thunks/category';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchCategoryFeed } from 'Thunks/feed';
-
 /* Constants */
-import {
-	PAGE_TYPES,
-	PRISMIC_CUSTOM_TYPES,
-	PRISMIC_LANG_MAP,
-} from 'Constants/constants';
+import { PAGE_TYPE, PRISMIC_CUSTOM_TYPES } from 'Constants/constants';
 
-const CategoryPage = (props) => {
+const CategoryPage = props => {
 	return PlatformUtils.isDesktop() ? (
 		<CategoryPageDesktop {...props} />
 	) : (
@@ -93,7 +86,7 @@ CategoryPage.getInitialProps = async ({
 		}
 		const categoryTags = category.get('tags').toJS();
 		const filteredTags = fromJS((currentQuery.get('tags') || '').split(','))
-			.filter((item) => categoryTags.indexOf(item) === -1)
+			.filter(item => categoryTags.indexOf(item) === -1)
 			.toJS()
 			.join(',');
 		const correctQuery =
@@ -164,7 +157,7 @@ CategoryPage.getInitialProps = async ({
 		});
 		if (PlatformUtils.isDesktop()) {
 			await Promise.all([
-				store.dispatch(changePage(PAGE_TYPES.TOUR_LIST)),
+				store.dispatch(changePage(PAGE_TYPE.TOUR_LIST)),
 				// store.dispatch(changeCity({cityCode})),
 				store.dispatch(fetchCities()),
 			]).then(() =>
@@ -214,7 +207,7 @@ CategoryPage.getInitialProps = async ({
 			params,
 		});
 		if (PlatformUtils.isDesktop()) {
-			await store.dispatch(changePage(PAGE_TYPES.TOUR_LIST));
+			await store.dispatch(changePage(PAGE_TYPE.TOUR_LIST));
 			// await store.dispatch(changeCity({cityCode: currentCityCode}));
 			await store.dispatch(
 				fetchCategoriesByCityCodeWithDepth({
@@ -252,7 +245,7 @@ CategoryPage.getInitialProps = async ({
 				);
 			}
 			await store.dispatch(fetchCities());
-			await store.dispatch(changePage(PAGE_TYPES.TOUR_LIST));
+			await store.dispatch(changePage(PAGE_TYPE.TOUR_LIST));
 			// await store.dispatch(changeCity({cityCode}));
 		}
 	}
@@ -264,12 +257,8 @@ CategoryPage.getInitialProps = async ({
 		categorySubtextOverride,
 	} =
 		(await PrismicClient(req)
-			.getByUID(PRISMIC_CUSTOM_TYPES.HO_CATEGORY_CONTENT, categoryId, {
-				lang:
-					PRISMIC_LANG_MAP[params.lang || 'en'] ||
-					PRISMIC_LANG_MAP.en,
-			})
-			.then(async (prismicDoc) => {
+			.getByUID(PRISMIC_CUSTOM_TYPES.HO_CATEGORY_CONTENT, categoryId)
+			.then(async prismicDoc => {
 				if (!prismicDoc) return;
 				const { data: categoryBody } = prismicDoc;
 				if (categoryBody && categoryBody.content_framework.id) {

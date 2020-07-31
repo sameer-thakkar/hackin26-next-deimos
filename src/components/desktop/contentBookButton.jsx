@@ -5,11 +5,11 @@ import { withRouter } from 'next/router';
 import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
 import StateUtils from 'Utils/stateUtils';
 /* Comps */
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 /* Constants */
 import { strings } from 'Constants/strings';
 
-class ContentBookButton extends React.PureComponent {
+class ContentBookButton extends React.Component {
 	static propTypes = {
 		product: PropTypes.object.isRequired,
 		pricing: PropTypes.object,
@@ -23,17 +23,21 @@ class ContentBookButton extends React.PureComponent {
 	};
 
 	isProductAvailable = () => {
-		const listingPrice = this.props.product.get('listingPrice');
+		const {
+			product: { listingPrice },
+		} = this.props;
 		return Boolean(listingPrice);
 	};
 
 	goToNextStage = () => {
-		const { product, pricing, booking, openDateCalendar } = this.props;
+		const { product, pricing, booking, openDateCalendar, lang } = this.props;
 		const id = product.get('id');
 		const { selectedDate } = booking;
 		if (pricing) {
 			if (selectedDate) {
-				BookingFlowUtils.routeToBookingFlow(id, pricing, booking);
+				BookingFlowUtils.routeToBookingFlow(id, pricing, booking, {
+					lang
+				}, true);
 			} else {
 				openDateCalendar();
 			}
@@ -60,12 +64,13 @@ class ContentBookButton extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const id = ownProps.router.query.id;
+	const { id, lang } = ownProps.router.query;
 	return {
 		product: StateUtils.getProduct(state, id),
 		pricing: StateUtils.getPricing(state, id),
 		booking: StateUtils.getBooking(state, id),
 		location: ownProps.router,
+		lang,
 	};
 };
 

@@ -1,11 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import Button from 'Components/core/common/button';
-import EmbedSVG from 'Components/core/common/embedSVG';
-import Conditional from 'Components/core/common/conditional';
+import Button from 'Components/common/button';
+import EmbedSVG from 'Components/common/embedSVG';
+import Conditional from 'Components/common/conditional';
 import LoginWrapper from 'Components/common/loginWrapper';
 import StateUtils from 'Utils/stateUtils';
+import Svg from 'Static/svg/rc-invite.svg';
 
 class ReferralBannerElements extends React.Component {
 	static propTypes = {
@@ -26,11 +27,6 @@ class ReferralBannerElements extends React.Component {
 		align: 'left',
 		showLoginButtons: true,
 	};
-
-	constructor(props) {
-		super(props);
-		this.svg = require('Static/svg/rc-invite.svg');
-	}
 
 	bannerText(align) {
 		const { credit, isCashback } = this.props;
@@ -143,20 +139,21 @@ class ReferralBannerElements extends React.Component {
 												user={user}
 											/>
 										) : (
-
 											<a
 												href={appDownloadLink}
+												rel='noreferrer noopener'
 												target='_blank'
 												onClick={() => {
 													trackClick(
 														componentName,
 														barText,
 													);
-												}}>
+												}}
+											>
 												<Button styleClassName='download-app-button'>
 													<div className='download-svg'>
 														<EmbedSVG
-															path={this.svg}
+															path={Svg}
 															symbolID='download'
 														/>
 													</div>

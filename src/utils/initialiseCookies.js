@@ -2,9 +2,9 @@ import 'isomorphic-fetch';
 import cookies from 'nookies';
 import { Map } from 'immutable';
 import { COOKIE, HEADER, TIME } from 'Constants/constants';
-import { getApiBaseUrl, getQueryObjectFromUrl } from 'Utils/urlUtils';
-import fetch from 'Utils/fetchWrapper';
-import LogUtils from 'Utils/logUtils';
+import { getApiBaseUrl, getQueryObjectFromUrl } from './urlUtils';
+import fetch from './fetchWrapper';
+import LogUtils from './logUtils';
 
 /**
  * initiates the cookies in response from request

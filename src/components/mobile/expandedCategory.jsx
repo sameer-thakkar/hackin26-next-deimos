@@ -2,11 +2,11 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
-import Heading from 'Components/common/heading';
+import Heading from '../common/heading';
 import ProductCardGrid from './productCardGrid';
 import StateUtils from 'Utils/stateUtils';
 import CategoryUtils from 'Utils/categoryUtils';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 class ExpandedCategoryElements extends React.PureComponent {

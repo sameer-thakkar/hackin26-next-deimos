@@ -2,7 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { changePage } from 'Actions/page';
-import { PAGE_TYPES } from 'Constants/constants';
+import { PAGE_TYPE } from 'Constants/constants';
+import { getBaseUrl } from 'Utils/urlUtils';
 
 class PrivacyPolicyElements extends React.Component {
 	componentDidMount() {
@@ -427,14 +428,26 @@ PrivacyPolicyElements.propTypes = {
 
 const mapDispatchToProps = dispatch => ({
 	onMountDispatch() {
-		dispatch(changePage(PAGE_TYPES.PRIVACY_POLICY));
+		dispatch(changePage(PAGE_TYPE.PRIVACY_POLICY));
 	},
 });
+
+const getTitle = () => 'Privacy Policy';
+
+const getCanonicalUrl = () => `${getBaseUrl()}/privacy-policy`;
+
+const isNoIndex = () => false;
 
 const connectPrivacyPolicyPage = connect(null, mapDispatchToProps);
 
 const createPrivacyPolicyPage = comp => connectPrivacyPolicyPage(comp);
 
 const PrivacyPolicyPage = createPrivacyPolicyPage(PrivacyPolicyElements);
+
+PrivacyPolicyPage.getTitle = getTitle;
+
+PrivacyPolicyPage.getCanonicalUrl = getCanonicalUrl;
+
+PrivacyPolicyPage.isNoIndex = isNoIndex;
 
 export default PrivacyPolicyPage;

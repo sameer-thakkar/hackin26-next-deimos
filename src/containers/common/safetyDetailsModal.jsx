@@ -4,14 +4,12 @@ import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-
 /* Components/Containers */
-import EmbedSVG from 'Components/core/common/embedSVG';
-import Modal from 'Components/core/common/modal';
-import Conditional from 'Components/core/common/conditional';
+import EmbedSVG from 'Components/common/embedSVG';
+import Modal from 'Components/common/modal';
+import Conditional from 'Components/common/conditional';
 import SafeFlag from 'Components/common/safeFlag';
 import SafetyMediaCarousel from 'Containers/common/safetyMediaCarousel';
-
 /* Constants */
 import { strings } from 'Constants/strings';
 import {
@@ -19,19 +17,15 @@ import {
 	SAFETY_BANNERS_TYPE,
 	SAFETY_DETAILS_IMAGES,
 } from 'Constants/constants';
-
 /* Utilities */
 import StateUtils from 'Utils/stateUtils';
 import ImageUtils from 'Utils/imageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import ProductUtils from 'Utils/productUtils';
-
 /* SVGs */
 import FeedPageSvg from 'Static/svg/feed-page.svg';
-
 /* Actions */
 import { closeSafetyDetailsModal } from 'Actions/safetyDetails';
-
 /* Fonts/Colors */
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -58,7 +52,7 @@ const CloseButton = styled.div`
 		width: 2.1em;
 		height: 2.1em;
 	}
-	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')}{
+	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		svg {
 			fill: ${colors.BLACK};
 			width: 1.6em;
@@ -69,7 +63,7 @@ const CloseButton = styled.div`
 
 const SafetyDetailsWrapper = styled.div`
 	padding: 1.6em 4em;
-	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')}{
+	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		padding: 1.6em 0;
 		margin-top: 0;
 	}
@@ -82,7 +76,7 @@ const Heading = styled.h1`
 	line-height: 1.5em;
 	color: ${colors.GREY['44']};
 	margin: 1em 0;
-	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')}{
+	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		max-width: 85%;
 		padding: 0 0.67em;
 	}
@@ -94,7 +88,7 @@ const SubHeading = styled.p`
 	font-weight: ${fonts.FONT_WEIGHT.NORMAL};
 	color: ${colors.GREY['44']};
 	line-height: 1.5em !important;
-	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')}{
+	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		font-size: 1.4em !important;
 		line-height: 1.3em;
 		padding: 0 1em;
@@ -114,7 +108,7 @@ const SafetyBadge = styled.div`
 	.safe-flag {
 		position: static;
 	}
-	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')}{
+	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		grid-template-rows: auto 1fr;
 		grid-template-columns: auto auto;
 		padding: 1.6em;
@@ -138,7 +132,7 @@ const SafetyBadgeText = styled.span`
 	font-weight: ${fonts.FONT_WEIGHT.NORMAL};
 	color: ${colors.GREY['44']};
 	line-height: 1.5em !important;
-	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')}{
+	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	}
 `;
@@ -152,7 +146,7 @@ const SafetyDetailsSection = styled.div`
 	grid-template-areas:
 		'heading image'
 		'sub-heading image';
-	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')}{
+	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		padding: 0 1.6em;
 	}
 `;
@@ -173,7 +167,7 @@ const SafetyDescription = styled.span`
 	font-weight: ${fonts.FONT_WEIGHT.NORMAL};
 	line-height: 1.5em !important;
 	color: ${colors.GREY['44']};
-	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')}{
+	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		font-size: 1.4em !important;
 		font-family: ${fonts.AVENIR};
 		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
@@ -187,16 +181,13 @@ const SafetyImage = styled.img`
 	grid-area: image;
 	object-fit: cover;
 	border-radius: 0.4em;
-	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')}{
+	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		width: 10.4em;
 		height: 12em;
 		object-fit: cover;
 	}
 `;
 
-/*
-	@Note - Change image to lazyimage. 
-*/
 class SafetyDetailsModal extends Component {
 	onOutsideClick = () => {
 		this.props.closeSafetyDetailsModal();
@@ -237,7 +228,6 @@ class SafetyDetailsModal extends Component {
 			const { allTags, media } = product;
 			if (media) ifMediaImages = media.get('safetyImages').size > 0;
 			tags = ProductUtils.getFilteredSafetyTags(allTags);
-			console.log("tags", tags, allTags.toJS());
 		}
 		return (
 			<div onClick={this.onOutsideClick}>
@@ -263,13 +253,19 @@ class SafetyDetailsModal extends Component {
 						</CloseButton>
 						<SafetyDetailsWrapper>
 							<Heading isMobile={isMobile}>
-								{isExperiencePageBanner ? strings.SAFE_EXPERIENCE.MODAL.HEADING_PRODUCT :strings.SAFE_EXPERIENCE.MODAL.HEADING}
+								{isExperiencePageBanner
+									? strings.SAFE_EXPERIENCE.MODAL
+											.HEADING_PRODUCT
+									: strings.SAFE_EXPERIENCE.MODAL.HEADING}
 							</Heading>
 							<SubHeading
 								className='info-sub-heading'
 								isMobile={isMobile}
 							>
-								{isExperiencePageBanner ? strings.SAFE_EXPERIENCE.MODAL.SUB_HEADING_PRODUCT: strings.SAFE_EXPERIENCE.MODAL.SUB_HEADING}
+								{isExperiencePageBanner
+									? strings.SAFE_EXPERIENCE.MODAL
+											.SUB_HEADING_PRODUCT
+									: strings.SAFE_EXPERIENCE.MODAL.SUB_HEADING}
 							</SubHeading>
 							<Conditional
 								if={
@@ -324,7 +320,11 @@ const mapStateToProps = (state, ownProps) => ({
 	location: ownProps.router,
 	modalStatus: StateUtils.getSafetyDetailsModalStatus(state),
 	params: ownProps.router.query,
-	product: StateUtils.getProduct(state, ownProps.router.query.id),
+	product: StateUtils.getProduct(
+		state,
+		ownProps.router.query.id ||
+			StateUtils.getItineraryProductId(state, ownProps.router.query.piid),
+	),
 	bannerType: StateUtils.getSafetyDetailsModalType(state),
 });
 

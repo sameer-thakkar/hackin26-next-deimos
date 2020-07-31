@@ -2,12 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Router from 'next/router';
-
-/* Utils */
 import StateUtils from 'Utils/stateUtils';
 import ImageUtils from 'Utils/imageUtils';
-/* Component */
-import EmbedSvg from 'Components/core/common/embedSVG';
+import EmbedSvg from 'Components/common/embedSVG';
 import CancellationBadge from 'Components/mobile/cancellationBadge';
 import Logo from '../common/logo';
 import ProductUtils from 'Utils/productUtils';
@@ -24,23 +21,24 @@ class BookingFlowHeaderElem extends React.PureComponent {
 		Router.back();
 	};
 
-	getProductImage() {
-		const { product } = this.props;
-		const imageUrl = ProductUtils.getPrimaryImageUrl(product);
-		return ImageUtils.getImgixImageUrlFixed(imageUrl, 400, 300, 30);
-	}
-
 	bookingPageSvg = require('Static/svg/booking-page.svg');
 
 	render() {
 		const { product, currentCityCode } = this.props;
 		const { name } = product;
+		const imageUrl = ProductUtils.getPrimaryImageUrl(product);
 		return (
 			<div className='booking-page-header'>
 				<img
 					className='product-image-top-banner'
 					role='presentation'
-					src={this.getProductImage()}
+					alt={name}
+					src={ImageUtils.getImgixImageUrlFixed(
+						imageUrl,
+						400,
+						300,
+						30,
+					)}
 				/>
 				<div className='booking-slot'>
 					<div className='booking-slot-left'>

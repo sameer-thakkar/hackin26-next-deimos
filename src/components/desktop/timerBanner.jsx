@@ -4,7 +4,7 @@ import styled from 'styled-components';
 import Router from 'next/router';
 import moment from 'moment';
 import Gen from 'Utils/gen';
-import EmbedSVG from '../core/common/embedSVG';
+import EmbedSVG from '../common/embedSVG';
 import ClipboardUtils from 'Utils/clipboardUtils';
 import { strings } from 'Constants/strings';
 import {
@@ -12,7 +12,7 @@ import {
 	BANNER_POSITION,
 	BANNER_TYPES,
 } from 'Constants/constants';
-import DangerousHTML from '../core/common/dangerousHTML';
+import DangerousHTML from '../common/dangerousHTML';
 import EnvUtils from 'Utils/envUtils';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 import FeedPageSvg from 'Static/svg/feed-page.svg';
@@ -332,7 +332,6 @@ class TimerBanner extends React.Component {
 				break;
 			}
 			default:
-				Router.push(action);
 		}
 	};
 

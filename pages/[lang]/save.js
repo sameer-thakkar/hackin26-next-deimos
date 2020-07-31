@@ -1,7 +1,3 @@
-/* Node Dependencies */
-import React from 'react';
-
-/* Utilities */
 import { redirectTo } from 'Utils/redirectUtils';
 
 const PurchaseAndGiftCredits = () => {

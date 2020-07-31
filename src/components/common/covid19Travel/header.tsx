@@ -141,14 +141,14 @@ export const HeaderDropdown: React.FC<{
 			<StyledHeaderDropdown
 				ref={headerDropdownRef}
 				onClick={() => {
-					setHeaderDropdown((c) => !c);
+					setHeaderDropdown(c => !c);
 				}}
 			>
 				{name} <CHEVRON />
 			</StyledHeaderDropdown>
 			<HeaderDropdownLinks
 				onClick={() => {
-					setHeaderDropdown((c) => !c);
+					setHeaderDropdown(c => !c);
 				}}
 				ref={headerDropdownLinksRef}
 				show={headerDropdown}
@@ -219,7 +219,7 @@ const Header: React.FC<{ isMobile: boolean; isSticky?: boolean }> = ({
 					>
 						<div
 							onClick={() => {
-								setShowMobileMenu((c) => !c);
+								setShowMobileMenu(c => !c);
 							}}
 						>
 							{HAMBURGER}

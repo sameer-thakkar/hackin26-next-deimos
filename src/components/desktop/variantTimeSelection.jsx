@@ -1,5 +1,5 @@
 import React from 'react';
-import { withCookies } from 'react-cookie';
+import withCookies from 'HOC/withCookies';
 import PricingUtils from 'Utils/pricingUtils';
 import VariantTimeSelectionBase from '../common/variantTimeSelection';
 import SeatingChart from '../common/seatingChart';

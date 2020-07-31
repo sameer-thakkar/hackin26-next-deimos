@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import DangerousHTML from 'Components/core/common/dangerousHTML';
+import DangerousHTML from '../common/dangerousHTML';
 
 /**
  * This is the category card which will be used through out the app

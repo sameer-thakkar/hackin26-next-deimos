@@ -1,5 +1,5 @@
 import cookie from 'nookies';
-import { ActionTypes } from './actions';
+import { ActionTypes } from 'Actions/actions';
 import { ACTIVE_LANGUAGE_CODES, COOKIE } from 'Constants/constants';
 import { getBaseUrl } from 'Utils/urlUtils';
 

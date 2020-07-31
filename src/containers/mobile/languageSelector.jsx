@@ -6,9 +6,9 @@ import withCookies from 'HOC/withCookies';
 import { fromJS, Map } from 'immutable';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import SelectionListItem from 'Models/selectionListItem';
-import SelectorModal from 'Components/core/mobile/selectorModal';
+import SelectorModal from 'Components/mobile/selectorModal';
 import Gen from 'Utils/gen';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 import { strings } from 'Constants/strings';
 
 class LanguageSelectorElements extends React.PureComponent {
@@ -27,11 +27,11 @@ class LanguageSelectorElements extends React.PureComponent {
 			.toJS()
 			.map(language => {
 				const { code, displayName } = language;
-				return new SelectionListItem(
+				return (
 					fromJS({
 						selectionText: displayName,
 						selectionCode: code,
-					}),
+					})
 				);
 			});
 	};
@@ -55,11 +55,7 @@ class LanguageSelectorElements extends React.PureComponent {
 	};
 
 	changeLanguage = languageCode => {
-		const {
-			paramLang,
-			languageMap,
-			location: { pathname, query, asPath },
-		} = this.props;
+		const { paramLang, languageMap } = this.props;
 		if (paramLang !== languageCode) {
 			const { displayName: languageName } = languageMap.get(languageCode);
 			Router.replace(

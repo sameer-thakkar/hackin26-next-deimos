@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const TrustIcons = () => (
 	<div className='trust-icons-wrapper'>

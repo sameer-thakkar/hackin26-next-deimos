@@ -1,22 +1,19 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSVG from '../core/common/embedSVG';
+import EmbedSVG from './embedSVG';
 import ClipboardUtils from 'Utils/clipboardUtils';
+import FeedPageSVG from 'Static/svg/feed-page.svg';
 
-class CouponCodeBanner extends React.PureComponent {
+class CouponCodeBanner extends React.Component {
 	static propTypes = {
 		location: PropTypes.object,
 	};
 
-	constructor(props) {
-		super(props);
-		this.state = {
-			show: false,
-			code: null,
-			value: null,
-		};
-		this.feedPageSVG = require('Static/svg/feed-page.svg');
-	}
+	state = {
+		show: false,
+		code: null,
+		value: null,
+	};
 
 	componentDidMount() {
 		this.showBanner();
@@ -47,10 +44,7 @@ class CouponCodeBanner extends React.PureComponent {
 				</div>
 				<div className='right'>
 					<div className='svg-icon' onClick={this.onClose}>
-						<EmbedSVG
-							path={this.feedPageSVG}
-							symbolID={'cancel-icon'}
-						/>
+						<EmbedSVG path={FeedPageSVG} symbolID={'cancel-icon'} />
 					</div>
 				</div>
 			</div>

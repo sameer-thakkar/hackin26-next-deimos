@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Modal from '../core/common/modal';
+import Modal from './modal';
 import { checkEmail } from 'Utils/validationUtils';
-import EmbedSvg from '../core/common/embedSVG';
-import Conditional from '../core/common/conditional';
+import EmbedSvg from './embedSVG';
+import Conditional from './conditional';
 import LoginWrapper from './loginWrapper';
 
 const STAGE = {

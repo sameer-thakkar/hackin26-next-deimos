@@ -1,16 +1,14 @@
 /* Node Dependencies */
 import React from 'react';
-
 /* Components/Containers */
 import HomePageDesktop from 'Containers/desktop/homePage';
 import HomePageMobile from 'Containers/mobile/homePage';
-
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCurrentUrl,
-	getWebPathString,
 	getLocationObjectFromRouter,
+	getWebPathString,
 } from 'Utils/urlUtils';
 import {
 	getCanonicalUrl,
@@ -18,16 +16,14 @@ import {
 	getMetaTags,
 	getTitle,
 } from 'Utils/homePage';
-import { getWhitelistedCategoryUrl } from 'Utils/hostUtils';
+import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import StateUtils from 'Utils/stateUtils';
 import { redirectTo } from 'Utils/redirectUtils';
-
 /* Redux Store/Thunks */
 import { fetchCities } from 'Thunks/city';
 import { fetchSuperCategoriesAll } from 'Thunks/category';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchBanners } from 'Thunks/banner';
-
 /* Constants */
 import {
 	BANNER_NON_CITY_KEY,

@@ -2,8 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { PROFILE_TYPE } from 'Constants/constants';
 import Gen from 'Utils/gen';
-import EmbedSvg from 'Components/core/common/embedSVG';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import EmbedSvg from '../common/embedSVG';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 class CheckoutDetailsComponent extends React.PureComponent {

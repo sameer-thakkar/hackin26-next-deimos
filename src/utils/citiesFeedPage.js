@@ -1,14 +1,15 @@
-import { getApiString, getBaseUrl, getWebPathString } from 'Utils/urlUtils';
-import StateUtils from 'Utils/stateUtils';
+import { getApiString, getBaseUrl, getWebPathString } from './urlUtils';
+import StateUtils from './stateUtils';
 import { fetchCities } from 'Thunks/city';
 import { renderError } from 'Server/errors';
-import { redirectTo } from 'Utils/redirectUtils';
-import { getWhitelistedCategoryUrl } from 'Utils/hostUtils';
+import { redirectTo } from './redirectUtils';
 import { ACTIVE_LANGUAGE_CODES } from 'Constants/constants';
+import { getWhitelistedCategoryUrl } from './categoryUtils';
 
 const getTitleForCity = cityName => {
-	let title = `10 Best ${cityName} Tours, Attractions & Activities in ${new Date().getYear() +
-		1900} | Headout`;
+	let title = `10 Best ${cityName} Tours, Attractions & Activities in ${
+		new Date().getYear() + 1900
+	} | Headout`;
 	if (title.length > 69)
 		title = `10 Best ${cityName} Tours, Attractions & Activities | Headout`;
 	return title;

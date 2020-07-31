@@ -1,5 +1,5 @@
 import React from 'react';
-import EmbedSvg from '../core/common/embedSVG';
+import EmbedSvg from './embedSVG';
 import ImageUtils from 'Utils/imageUtils';
 
 class HeadoutDescription extends React.PureComponent {

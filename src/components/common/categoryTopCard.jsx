@@ -17,8 +17,9 @@ class CategoryTopCard extends React.Component {
 
 	getCategoryTopCard = () => (
 		<div
-			className={`category-top-card-wrapper ${this.props.className ||
-				''}`}
+			className={`category-top-card-wrapper ${
+				this.props.className || ''
+			}`}
 		>
 			<div className='category-top-card'>
 				<div className='category-top-content-wrapper'>

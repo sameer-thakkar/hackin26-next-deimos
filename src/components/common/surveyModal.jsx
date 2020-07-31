@@ -3,12 +3,12 @@ import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import EnvUtils from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import Modal from '../core/common/modal';
+import Modal from './modal';
 /* Utils */
 import { markSurveyShown } from 'Utils/surveyUtils';
 import ArrayUtils from 'Utils/arrayUtils';
 /* Components */
-import TextArea from '../core/common/textArea';
+import TextArea from './textArea';
 
 if (!EnvUtils.isServer()) {
 	if (PlatformUtils.isDesktop()) {
@@ -49,7 +49,6 @@ class SurveyModal extends React.PureComponent {
 	}
 
 	onSubmit = () => {
-		// TODO: Sent to analytics
 		if (this.state.selectedIndex < 0) {
 			return;
 		} // No selection, do nothing.

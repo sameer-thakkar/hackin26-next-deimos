@@ -210,8 +210,8 @@ export const PT = {
 	VPVD_FIXED: 'Duração: {0}',
 	VPVD_FIX_FLEXI: 'Duração: flexível',
 	VPVD_FLEXI_FLEXI: 'Duração: O quanto quiser',
-	VPVS_STARTS: 'Início: {0}',
-	VPVS_CLOSES: 'Término: {0}',
+	VPVS_STARTS: 'Horário de abertura: {0}',
+	VPVS_CLOSES: 'Horário de fechamento: {0}',
 	VPVS_CLOSES_AT: 'Fecha às: {0}',
 	VPVS_OPERATING_HOURS: 'Horário de Funcionamento:\n{0} - {1}',
 	// fromPrice.jsx
@@ -286,7 +286,7 @@ export const PT = {
 	CP_X_TO_Y_YEAR: 'de {0} a {1} anos',
 	CP_UNDER_X_YEAR: 'Menos de {0} anos',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: 'Créditos',
+		CASHBACK: 'Get {0} Cashback',
 		COUPON_DISCOUNT: 'Cupom de Desconto',
 		DISCOUNT: 'Desconto',
 		WALLET: 'Créditos na Carteira Digital',
@@ -295,7 +295,10 @@ export const PT = {
 	CP_SELECT_NUMBER_OF_TIX: 'Selecione a quantidade de ingressos',
 	CP_ANY_AGE: 'Qualquer idade',
 	CP_GUEST_DETAILS: 'Participantes',
-	CP_VALIDATION_TEXT: 'Escolha no mínimo {0} {1}',
+	CP_VALIDATION_TEXT: {
+		SINGULAR: 'Selecione pelo menos um ingresso para continuar',
+		PLURAL: 'Please select at least {0} tickets to continue',
+	},
 	CP_USER_DETAILS_FORM: 'Preencha os dados do participante',
 	CP_SUBTEXT_DETAILS_FORM:
 		'Se estiver comprando para outra pessoa, preencha com os dados dela',
@@ -641,7 +644,7 @@ export const PT = {
 	},
 	//wishListModal.jsx
 	DPWL_DESCRIPTION:
-		'{0} Esta experiência foi {1} adicionada à sua lista de desejos.',
+		'Esta experiência foi adicionada à sua lista de desejos.',
 	DPWL_LOVE_THIS:
 		'Gostou? Você só precisa entrar com o Facebook e vamos preparar sua lista de desejos.',
 	DPWL_PERSONALISE:
@@ -834,7 +837,7 @@ export const PT = {
 		SEATS_LEFT: 'assentos restantes!',
 		SELL_OUT_SOON: 'Deve esgotar em breve',
 		NO_ADDITIONAL_FEE: 'Sem taxas adicionais',
-		FREE_CANCELLATION: 'Cancelamento Grátis até',
+		FREE_CANCELLATION: 'Cancelamento Grátis até {0}',
 		PAPER_LESS: 'Vá sem papel! Receba seu ingresso no celular',
 		PEOPLE_WATCHING: 'outras pessoas vendo isso agora',
 		GET_TICKETS: 'COMPRAR INGRESSOS',

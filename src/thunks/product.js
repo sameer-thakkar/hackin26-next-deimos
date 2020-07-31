@@ -9,7 +9,7 @@ import LogUtils from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
 import fetch from 'Utils/fetchWrapper';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import {
 	getApiCurrencyParameter,
@@ -35,11 +35,11 @@ export const fetchProductCards = ({
 	)}${langParam}${currencyParam}&use-seatmap-prices=${useSeatmapPrices}${discountedFuturesParams}`;
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 	return fetch(url, options)
-		.then((response) => response.json())
-		.then((json) => {
+		.then(response => response.json())
+		.then(json => {
 			dispatch(receiveProducts({ productCards: json.tourGroups }));
 		})
-		.catch((err) => {
+		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			notify.showNetworkError(err);
@@ -66,11 +66,11 @@ export const fetchProduct = ({
 	dispatch(requestProduct({ id }));
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 	return fetch(url, options)
-		.then((response) => response.json())
-		.then((productJson) => {
+		.then(response => response.json())
+		.then(productJson => {
 			dispatch(receiveProduct({ productJson, url }));
 		})
-		.catch((err) => {
+		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
 			LogUtils.error(err);
 			notify.showNetworkError(err);

@@ -11,17 +11,17 @@ const slicesSorter = (a, b) => {
 		return -1;
 	}
 };
-const genClosingSlice = (sliceType) => ({
+const genClosingSlice = sliceType => ({
 	slice_type: sliceType.replace(/___start$/, '___end'),
 });
-const getOpeningSlice = (sliceType) => ({
+const getOpeningSlice = sliceType => ({
 	slice_type: sliceType.replace(/___end$/, '___start'),
 });
-const isClosingSlice = (sliceType) => /___end/.exec(sliceType);
+const isClosingSlice = sliceType => /___end/.exec(sliceType);
 
-const isOpeningSlice = (sliceType) => /___start/.exec(sliceType);
+const isOpeningSlice = sliceType => /___start/.exec(sliceType);
 
-const isStackEmpty = (stack) => stack.length === 0;
+const isStackEmpty = stack => stack.length === 0;
 
 const isMatchingParentSlice = (currentSlice, sliceTracker) =>
 	sliceTracker.indexOf(getOpeningSlice(currentSlice).slice_type) > -1;
@@ -32,7 +32,7 @@ const isMatchingParentSlice = (currentSlice, sliceTracker) =>
 const autoClose = (slices, allowImmediateNesting) => {
 	const allSlices = [];
 	const sliceTracker = new Stack();
-	slices.forEach((slice) => {
+	slices.forEach(slice => {
 		const thisSliceType = slice.slice_type;
 		if (!isStackEmpty(sliceTracker) && !allowImmediateNesting) {
 			const isSameSliceAsParent = thisSliceType === sliceTracker.peek();
@@ -89,7 +89,7 @@ export const groupSlices = (slices, allowImmediateNesting = false) => {
 	const groups = { slices: [] };
 	let ref = groups;
 	const autoClosedSlices = autoClose(slices, allowImmediateNesting);
-	autoClosedSlices.forEach((slice) => {
+	autoClosedSlices.forEach(slice => {
 		if (isOpeningSlice(slice.slice_type)) {
 			ref.slices.push({
 				slices: [],
@@ -111,6 +111,6 @@ export const groupSlices = (slices, allowImmediateNesting = false) => {
 	return groups.slices;
 };
 
-export const stringIdfy = (string) => {
+export const stringIdfy = string => {
 	return string.trim().replace(/\s/g, '-').toLowerCase();
 };

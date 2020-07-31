@@ -2,7 +2,6 @@
 import React from 'react';
 import cookie from 'nookies';
 import { fromJS } from 'immutable';
-
 /* Components/Containers */
 import ProductPageDesktop from 'Containers/desktop/productPage';
 import ProductPageMobile from 'Containers/mobile/productPage';
@@ -10,22 +9,20 @@ import ProductPageBase, {
 	connectProductPage,
 } from 'Containers/common/productPage';
 import embedStructuredData from 'Components/common/embedStructuredData';
-
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import ProductUtils from 'Utils/productUtils';
 import {
-	getLocationObjectFromRouter,
-	getCurrentUrl,
-	getBookingLandingStageUrl,
-	isNumericProductId,
 	getApiCDNBaseUrl,
+	getBookingLandingStageUrl,
+	getCurrentUrl,
+	getLocationObjectFromRouter,
+	isNumericProductId,
 } from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
 import fetch from 'Utils/fetchWrapper';
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
-
 /* Redux Store/Thunks */
 import { changePage } from 'Actions/page';
 import { resetBookingStore } from 'Actions/booking';
@@ -38,9 +35,8 @@ import {
 } from 'Thunks/review';
 import { fetchCities } from 'Thunks/city';
 import { changeCity } from 'Actions/city';
-
 /* Constants */
-import { PAGE_TYPES, TOUR_TYPE } from 'Constants/constants';
+import { PAGE_TYPE, TOUR_TYPE } from 'Constants/constants';
 
 class ProductPageElements extends ProductPageBase {
 	componentDidMount() {
@@ -73,7 +69,7 @@ ProductPageElements.getMetaScript = ({ product, lang, slots }) => {
 	});
 };
 
-ProductPageElements.getInitialProps = async (ctx) => {
+ProductPageElements.getInitialProps = async ctx => {
 	const { store, query, req, pathname, asPath, res } = ctx;
 	const allCookies = req ? cookie.get(ctx) : cookie.get();
 	const { id, lang } = query;
@@ -90,8 +86,8 @@ ProductPageElements.getInitialProps = async (ctx) => {
 			state: store.getState(),
 		})}/api/v2/tour-group/basic-info/get/id/${id}`,
 	)
-		.then((response) => response.json())
-		.then((json) => {
+		.then(response => response.json())
+		.then(json => {
 			const { city, allTags, url: sanitizedUrl } = json;
 			store.dispatch(changeCity({ cityCode: city.code }));
 			const isOneTimeEvent = allTags.indexOf(TOUR_TYPE.ONE_TIME) !== -1;
@@ -110,7 +106,7 @@ ProductPageElements.getInitialProps = async (ctx) => {
 				redirectTo(res, computedUrl);
 			}
 		})
-		.catch((err) => {
+		.catch(err => {
 			if (err && err.status === 404) {
 				return renderError(res, 404);
 			}
@@ -123,7 +119,7 @@ ProductPageElements.getInitialProps = async (ctx) => {
 	/* PreRender Server Functions */
 
 	await store.dispatch(fetchCities());
-	await store.dispatch(changePage(PAGE_TYPES.PRODUCT));
+	await store.dispatch(changePage(PAGE_TYPE.PRODUCT));
 	await store.dispatch(resetBookingStore({ id }));
 	await store.dispatch(fetchProduct({ id, lang, req }));
 	await store.dispatch(fetchSimilarProducts({ id, lang, req }));

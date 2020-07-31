@@ -42,7 +42,7 @@ class UserProof extends React.Component {
 		/* eslint-disable */
 
 		// Proof | useproof.com
-		(function() {
+		(function () {
 			function b() {
 				var a = new Date().getTime(),
 					b = document.createElement('script');

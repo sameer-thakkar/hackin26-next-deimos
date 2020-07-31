@@ -4,7 +4,7 @@ import Link from 'next/link';
 import CategoryUtils from 'Utils/categoryUtils';
 import HeaderCategories from 'Containers/desktop/headerCategories';
 import CategoryImage from './categoryImage';
-import EmbedSvg from '../core/common/embedSVG';
+import EmbedSvg from '../common/embedSVG';
 
 class BrowseByCategories extends React.Component {
 	constructor(props) {

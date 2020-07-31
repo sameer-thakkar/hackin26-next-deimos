@@ -1,13 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { withCookies } from 'react-cookie';
+import withCookies from 'HOC/withCookies';
 import PricingUtils from 'Utils/pricingUtils';
-import SeatingChart from 'Components/common/seatingChart';
+import SeatingChart from '../common/seatingChart';
 import VariantSlotsList from './variantSlotsList';
-import VariantTimeSelectionBase from 'Components/common/variantTimeSelection';
+import VariantTimeSelectionBase from '../common/variantTimeSelection';
 import TimeSelector from './timeSelector';
 import BookingUtils from 'Utils/bookingUtils';
-import Analytics from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 
 class VariantTimeSelection extends VariantTimeSelectionBase {
@@ -50,13 +50,13 @@ class VariantTimeSelection extends VariantTimeSelectionBase {
 				.keySeq()
 				.toArray();
 			// Analytics Mobile Events # TimeSlots Viewed : SVG Flow
-			Analytics.trackEvent({
+			trackEvent({
 				eventName: 'TimeSlots Viewed',
-				tourGroupID: id,
+				'Tour Group ID': id,
 				date: selectedDate,
 				variantID: selectedTourId,
 				timeSlots: allTimeSlots,
-				flowType: BOOKING_FLOW_TYPE.SVG,
+				'Flow Type': BOOKING_FLOW_TYPE.SVG,
 			});
 		}
 	};

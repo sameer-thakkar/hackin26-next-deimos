@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import LSpan from '../core/common/localizedTags/localizedSpan';
-import Conditional from '../core/common/conditional';
+import LSpan from './localizedTags/localizedSpan';
+import Conditional from './conditional';
 
 const Heading = ({ className, children, headingDesc }) => (
 	<div className={`heading-wrapper ${className}`}>

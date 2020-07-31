@@ -1,4 +1,4 @@
-import { Map, fromJS } from 'immutable';
+import { fromJS, Map } from 'immutable';
 import EnvUtils from 'Utils/envUtils';
 import { ActionTypes } from 'Actions/actions';
 

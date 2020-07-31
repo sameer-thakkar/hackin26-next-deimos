@@ -1,14 +1,15 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import { strings } from 'Constants/strings';
 import {
 	Container,
 	ContainerItem,
-	TextBlock as Text,
 	DropDown,
+	TextBlock as Text,
 } from '@headout/aer';
-import Conditional from 'Components/core/common/conditional';
-import chevronDown from 'Static/svg/desktop/chevronDown';
-import PropTypes from 'prop-types';
+import Conditional from 'Components/common/conditional';
+import ChevronDown from 'Static/svg/desktop/chevronDown.svg';
+
 export default class GroupNumberPicker extends React.Component {
 	static propTypes = {
 		finalProfileGroups: PropTypes.object.isRequired,
@@ -19,6 +20,7 @@ export default class GroupNumberPicker extends React.Component {
 		minNumber: PropTypes.object.isRequired,
 		onGroupSizeChange: PropTypes.func.isRequired,
 	};
+
 	getSelectionOptions = () => {
 		const { groupSizeAndPrices, minNumber, maxNumber } = this.props;
 		const options = groupSizeAndPrices
@@ -98,7 +100,7 @@ export default class GroupNumberPicker extends React.Component {
 							value={this.getSelectedValue()}
 							options={this.getSelectionOptions()}
 							handleChange={this.handleSelectionChange}
-							iconSrc={chevronDown}
+							iconSrc={ChevronDown}
 						/>
 					</Container>
 				</ContainerItem>

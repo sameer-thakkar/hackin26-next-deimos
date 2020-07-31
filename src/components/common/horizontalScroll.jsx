@@ -35,8 +35,9 @@ class HorizontalScroll extends React.Component {
 			this.handleScroll,
 			{ passive: false, capture: true },
 		);
-		this.horizontalScrollWrapper.style.transform = `translateX(-${this.state
-			.scrollIndex * this.getChildWidth()}px)`;
+		this.horizontalScrollWrapper.style.transform = `translateX(-${
+			this.state.scrollIndex * this.getChildWidth()
+		}px)`;
 	}
 
 	componentWillUnmount() {
@@ -98,8 +99,9 @@ class HorizontalScroll extends React.Component {
 		if (!this.state.isAnimating && this.state.scrollIndex > 0) {
 			this.toggleAnimate();
 			this.updateScrollIndex(0 - this.props.elementsToSlide);
-			this.horizontalScrollWrapper.style.transform = `translateX(-${this
-				.state.scrollIndex * this.getChildWidth()}px)`;
+			this.horizontalScrollWrapper.style.transform = `translateX(-${
+				this.state.scrollIndex * this.getChildWidth()
+			}px)`;
 			setTimeout(() => {
 				this.toggleAnimate();
 			}, 600); // same as in less file
@@ -114,8 +116,9 @@ class HorizontalScroll extends React.Component {
 		) {
 			this.toggleAnimate();
 			this.updateScrollIndex(this.props.elementsToSlide);
-			this.horizontalScrollWrapper.style.transform = `translateX(-${this
-				.state.scrollIndex * this.getChildWidth()}px)`;
+			this.horizontalScrollWrapper.style.transform = `translateX(-${
+				this.state.scrollIndex * this.getChildWidth()
+			}px)`;
 			setTimeout(() => {
 				this.toggleAnimate();
 			}, 600); // same as in less file

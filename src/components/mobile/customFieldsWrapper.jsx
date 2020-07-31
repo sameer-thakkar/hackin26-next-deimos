@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import CustomFields from './customFields';
-import CustomFieldsWrapperBase from 'Components/common/customFieldsWrapper';
-import LoginWrapper from 'Components/common/loginWrapper';
+import CustomFieldsWrapperBase from '../common/customFieldsWrapper';
+import LoginWrapper from '../common/loginWrapper';
 
 export default class CustomFieldsWrapper extends CustomFieldsWrapperBase {
 	static propTypes = {

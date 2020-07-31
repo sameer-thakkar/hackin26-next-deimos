@@ -3,13 +3,12 @@ import React from 'react';
 import Head from 'next/head';
 import { connect } from 'react-redux';
 import stringToReactElement from 'htmr';
-
 /* Utilities */
-import { replaceTestingEnvURLwithProductionURL } from 'Utils/urlUtils';
-import { checkNoIndex } from 'Utils/hostUtils';
-import StateUtils from 'Utils/stateUtils';
+import { replaceTestingEnvURLwithProductionURL } from './urlUtils';
+import { checkNoIndex } from './hostUtils';
+import StateUtils from './stateUtils';
 
-const HelmetUtilities = (props) => {
+const HelmetUtilities = props => {
 	const {
 		metaDescription,
 		isNoIndex,
@@ -67,7 +66,7 @@ const HelmetUtilities = (props) => {
 	);
 };
 
-const mapStateToProps = (state) => ({
+const mapStateToProps = state => ({
 	host: StateUtils.getHost(state),
 });
 

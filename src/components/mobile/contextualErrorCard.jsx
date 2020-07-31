@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from 'Components/core/common/embedSVG';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import EmbedSvg from '../common/embedSVG';
+import LSpan from '../common/localizedTags/localizedSpan';
 
 class ContextualErrorCard extends React.Component {
 	static propTypes = {

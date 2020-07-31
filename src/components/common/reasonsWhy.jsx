@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSVG from '../core/common/embedSVG';
+import EmbedSVG from './embedSVG';
 
 class ReasonsWhySection extends React.PureComponent {
 	static propTypes = {

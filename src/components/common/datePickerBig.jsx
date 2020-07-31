@@ -8,9 +8,10 @@ import PricingUtils from 'Utils/pricingUtils';
 import StateUtils from 'Utils/stateUtils';
 import ProductUtils from 'Utils/productUtils';
 import Gen from 'Utils/gen';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { PRODUCT_TAG_TYPE } from 'Constants/constants';
 
-export class DatePickerBig extends React.PureComponent {
+export class DatePickerBig extends React.Component {
 	static propTypes = {
 		id: PropTypes.string,
 		product: PropTypes.object,
@@ -27,7 +28,7 @@ export class DatePickerBig extends React.PureComponent {
 		excludedClassesForClosingCalendar: PropTypes.array,
 		shouldScrollIntoView: PropTypes.bool,
 		currentPage: PropTypes.string,
-		isDiscountedFuture: PropTypes.bool
+		isDiscountedFutures: PropTypes.bool,
 	};
 
 	state = { minInventoryMap: null };
@@ -222,15 +223,22 @@ export class DatePickerBig extends React.PureComponent {
 				inventory.get('finalPriceProfile'),
 			);
 		};
-		const {pricing} = this.props;
-		const {tourMap, inventoryMap} = pricing;
+		const { pricing } = this.props;
+		const { tourMap, inventoryMap } = pricing;
 		let minInventoryMap = new Map();
 		const discountedFuturesTours = this.getDiscountedFuturesTours(tourMap);
 		const discountedFuturesKeys = Gen.takeOutKeys(discountedFuturesTours);
 		inventoryMap.forEach((tourInvMap, dateKey) => {
 			const allInv = new List(tourInvMap.valueSeq().flatten(true));
-			const filteredTourInventory = allInv.filter(inventory => !discountedFuturesKeys.includes(String(inventory.get('tourId'))));
-			const minPriceInv = filteredTourInventory.minBy(inv => priceOf(inv));
+			const filteredTourInventory = allInv.filter(
+				inventory =>
+					!discountedFuturesKeys.includes(
+						String(inventory.get('tourId')),
+					),
+			);
+			const minPriceInv = filteredTourInventory.minBy(inv =>
+				priceOf(inv),
+			);
 			minInventoryMap = minInventoryMap.set(dateKey, minPriceInv);
 		});
 		this.setState({ minInventoryMap });
@@ -244,11 +252,15 @@ export class DatePickerBig extends React.PureComponent {
 }
 
 export const mapStateToProps = (state, ownProps) => ({
-	product: StateUtils.getProduct(state, ownProps.params.id),
-	pricing: StateUtils.getPricing(state, ownProps.params.id),
-	booking: StateUtils.getBooking(state, ownProps.params.id),
-	inventoryMap: StateUtils.getInventoryMap(state, ownProps.params.id),
-	location: ownProps.location,
+	product: StateUtils.getProduct(state, ownProps.router.query.id),
+	pricing: StateUtils.getPricing(state, ownProps.router.query.id),
+	booking: StateUtils.getBooking(state, ownProps.router.query.id),
+	inventoryMap: StateUtils.getInventoryMap(state, ownProps.router.query.id),
+	location: getLocationObjectFromRouter(
+		ownProps.router.query,
+		ownProps.router.pathname,
+		ownProps.router.asPath,
+	),
 });
 
 export const mapDispatchToProps = dispatch => ({

@@ -1,48 +1,32 @@
 import React from 'react';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
-import { withCookies } from 'react-cookie';
+import withCookies from 'HOC/withCookies';
 import { strings } from 'Constants/strings';
-import EnvUtils from 'Utils/envUtils';
-import TextInput from 'Components/core/common/textInput';
-import EmbedSVG from 'Components/core/common/embedSVG';
-import EmbedSvg from 'Components/core/common/embedSVG';
-import ApplePay from 'Components/core/common/applePay';
-/* Constants */
+import TextInput from '../common/textInput';
+import EmbedSVG from '../common/embedSVG';
+import EmbedSvg from '../common/embedSVG';
+import ApplePay from '../common/applePay';
 import {
-	BOOKING_FLOW_TYPE,
 	PAYMENT_METHOD,
-	PROFILE_TYPE,
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
-	VARIANT_FLOW_TYPE,
 } from 'Constants/constants';
-/* HOCs */
-import enhanceWithThunkErrors from 'Containers/common/thunkErrorEnhancer';
-/* Components */
+import enhanceWithThunkErrors from 'HOC/thunkErrorEnhancer';
 import ContextualErrorCard from './contextualErrorCard';
-import LP from 'Components/core/common/localizedTags/localizedParagraph';
-/* Utils */
+import LP from '../common/localizedTags/localizedParagraph';
 import {
 	getPaymentFieldErrorMessage,
 	validatePaymentField,
 } from 'Utils/validationUtils';
 import smoothScroll from 'Utils/scrollUtils';
-import { getBookingHeaderHeight } from 'Utils/domUtils';
 import CardUtils from 'Utils/cardUtils';
 import { openChat } from 'Utils/chatUtils';
-import Analytics from 'Utils/analytics';
-import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
-import { hasSeatingChart } from 'Utils/bookingFlowUtils';
-import SeatmapUtils from 'Utils/seatmapUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import ProductUtils from 'Utils/productUtils';
-import CheckoutFootnote from 'Components/common/checkoutFootnote';
-
-if (!EnvUtils.isServer()) {
-	require('Less/mobile/booking-payment-details.less');
-}
+import CheckoutFootnote from '../common/checkoutFootnote';
+import { getBookingHeaderHeight } from 'Utils/gen';
 
 class BookingPaymentDetailsElements extends React.PureComponent {
 	static propTypes = {
@@ -63,6 +47,9 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 		host: PropTypes.string.isRequired,
 		checkboxState: PropTypes.bool.isRequired,
 		onCheckboxToggle: PropTypes.func.isRequired,
+		productTags: PropTypes.array,
+		isSelfCreditProduct: PropTypes.bool,
+		isGiftCreditProduct: PropTypes.bool,
 	};
 
 	static defaultProps = {
@@ -159,7 +146,6 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 
 	handleCVVChangeBlur = e => {
 		this.onTextFieldBlur(e);
-		this.sendCheckoutAnalyticEvents();
 	};
 
 	/* Error handling HOC calls this function */
@@ -237,64 +223,6 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 		}
 	};
 
-	sendCheckoutAnalyticEvents = () => {
-		const { profileType, isSeatMap, booking, pricing } = this.props;
-		const {
-			id,
-			selectedDate,
-			selectedTime,
-			selectedTourId,
-			selectionMap,
-			groupSize,
-			seatMapInfo,
-		} = booking;
-		const { inventoryStructure } = pricing;
-		const isMultiVariant = !BookingFlowUtils.isSingleVariantProduct(
-			inventoryStructure,
-		);
-		const variantFlowType = isMultiVariant
-			? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
-			: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW;
-		if (isSeatMap) {
-			const structuredSeatsSelected = SeatmapUtils.getStructuredSelectedSeats(
-				seatMapInfo,
-			);
-			const groupedSeatsSelected = SeatmapUtils.getGroupedSelectedSeats(
-				structuredSeatsSelected,
-			);
-			// Analytics Desktop/Mobile Events # Checkout Step Card Details Completed: SeatMap Flow
-			Analytics.trackEvent({
-				eventName: 'Checkout Step Completed',
-				step: 'Card Details',
-				tourGroupID: id,
-				date: selectedDate,
-				time: selectedTime,
-				variantId: null,
-				paxSelected: groupedSeatsSelected,
-				flowType: BOOKING_FLOW_TYPE.SEATMAP,
-			});
-		} else {
-			// Analytics Desktop/Mobile Events # Checkout Step Card Details Completed: SVG and Variant Flow
-			Analytics.trackEvent({
-				eventName: 'Checkout Step Completed',
-				step: 'Card Details',
-				tourGroupID: id,
-				date: selectedDate,
-				time: selectedTime,
-				variantId: selectedTourId,
-				paxSelected:
-					profileType === PROFILE_TYPE.PER_PERSON
-						? selectionMap.toJS()
-						: {
-								groupSize,
-						  },
-				flowType: hasSeatingChart(pricing)
-					? BOOKING_FLOW_TYPE.SVG
-					: variantFlowType,
-			});
-		}
-	};
-
 	checkoutSvg = require('Static/svg/checkout.svg');
 
 	boostersSvg = require('Static/svg/boosters.svg');
@@ -302,7 +230,14 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 	secureCodeSvg = require('Static/svg/product.svg');
 
 	render() {
-		const { host, onCheckboxToggle, checkboxState } = this.props;
+		const {
+			host,
+			onCheckboxToggle,
+			checkboxState,
+			productTags,
+			isGiftCreditProduct,
+			isSelfCreditProduct,
+		} = this.props;
 		const {
 			error,
 			cardHolderName,
@@ -541,6 +476,9 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 					onCheckboxToggle={onCheckboxToggle}
 					host={host}
 					checkboxState={checkboxState}
+					productTags={productTags}
+					isGiftCreditProduct={isGiftCreditProduct}
+					isSelfCreditProduct={isSelfCreditProduct}
 				/>
 			</div>
 		);

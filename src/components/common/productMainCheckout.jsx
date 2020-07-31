@@ -1,12 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Cookies } from 'react-cookie';
 import { fromJS, List, Map } from 'immutable';
-import { browserHistory } from 'react-router';
+import Router from 'next/router';
 import Gen from 'Utils/gen';
-import { notify } from 'Components/core/common/notify';
 import SurveyModal from './surveyModal';
-import PromoUtils from 'Utils/promoUtils';
 import ProductUtils from 'Utils/productUtils';
 import SeatmapUtils from 'Utils/seatmapUtils';
 import PricingUtils from 'Utils/pricingUtils';
@@ -20,26 +17,26 @@ import {
 	getExtraChargesList,
 	getOriginalPrice,
 	getPricePayable,
+	getRetailPriceInUSD,
 	getWalletCreditsUsedForBooking,
 } from 'Utils/breakupUtils';
-import Analytics from 'Utils/analytics';
-import EnvUtils from 'Utils/envUtils';
-import { getBookingStageUrl, getErrorMessageFromUrl } from 'Utils/urlUtils';
+import {
+	sendVariableToDataLayer,
+	trackEvent,
+	trackPageView,
+} from 'Utils/analytics';
 import ImageUtils from 'Utils/imageUtils';
 import { getCustomFieldEmail } from 'Utils/userFieldUtils';
 import { checkEmail } from 'Utils/validationUtils';
 import { isSurveyDone, markSurveyShown } from 'Utils/surveyUtils';
-import CartAbandonmentUtils from 'Utils/cartAbandonmentUtils';
 import BookingRequest from 'Models/bookingRequest';
-import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
-import { getFlowType, hasSeatingChart } from 'Utils/bookingFlowUtils';
+import { getAnalyticsFlowType, getFlowType } from 'Utils/bookingFlowUtils';
 import {
 	BOOKING_FLOW_TYPE,
+	PAGE_TYPE,
 	PAYMENT_METHOD,
-	PRODUCT_BOOKING_STAGE,
 	PROFILE_TYPE,
 	SURVEY,
-	VARIANT_FLOW_TYPE,
 } from 'Constants/constants';
 
 export class ProductMainCheckout extends React.Component {
@@ -71,48 +68,40 @@ export class ProductMainCheckout extends React.Component {
 		onStageChange: PropTypes.func.isRequired,
 		bookingFlowStage: PropTypes.number,
 		paymentGateway: PropTypes.string,
+		paymentGatewayType: PropTypes.string,
+		paymentGatewayKey: PropTypes.string,
 		fetchUserDetails: PropTypes.func.isRequired,
 		onFetchBreakup: PropTypes.func,
 		onFetchSeatmapBreakup: PropTypes.func,
 		isApplePayAvailable: PropTypes.bool, // only required on mobile web
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
 		params: PropTypes.object,
 		host: PropTypes.string.isRequired,
 		isBot: PropTypes.bool.isRequired,
+		productTags: PropTypes.array,
+		isSelfCreditProduct: PropTypes.bool,
+		isGiftCreditProduct: PropTypes.bool,
 	};
 
 	state = {
 		forceValidate: false,
 		exitSurveyVisible: false,
 		userSubscribed: true,
+		checkoutStarted: false,
 	};
 
 	componentDidMount() {
 		const { pricing } = this.props;
 		this.flowType = getFlowType(pricing);
-		this.sendAnalyticEvents();
+		const analyticsFlowType = getAnalyticsFlowType(pricing);
+		trackPageView({
+			pageType: PAGE_TYPE.CHECKOUT,
+			'Flow Type': analyticsFlowType,
+		});
 		if (this.flowType === BOOKING_FLOW_TYPE.SEATMAP) {
-			this.sendPageViewEvent();
 			return;
 		}
 		this.setUserSubscriptionStatusInDataLayer();
-		const { booking, location } = this.props;
-		const { selectedDate, selectedTourId } = booking;
-		if (!EnvUtils.isServer()) {
-			if (!selectedDate) {
-				browserHistory.replace(
-					getBookingStageUrl(location, PRODUCT_BOOKING_STAGE.SELECT),
-				);
-			} else if (!selectedTourId) {
-				browserHistory.replace(
-					getBookingStageUrl(location, PRODUCT_BOOKING_STAGE.VARIANT),
-				);
-			}
-		}
-		const errorMessageFromURL = getErrorMessageFromUrl(location);
-		if (errorMessageFromURL) {
-			notify.show(errorMessageFromURL, 'error', 8000);
-		}
 		window.addEventListener('popstate', e => {
 			// If dropoff, show survey
 			if (
@@ -127,12 +116,15 @@ export class ProductMainCheckout extends React.Component {
 	}
 
 	onEditClick = () => {
-		browserHistory.goBack();
+		Router.back();
 	};
 
 	onPersonSelectionChange = selectionMap => {
-		const { onPeopleChange, booking } = this.props;
-		onPeopleChange({ selectionMap, groupSize: booking.get('groupSize') });
+		const {
+			onPeopleChange,
+			booking: { groupSize },
+		} = this.props;
+		onPeopleChange({ selectionMap, groupSize });
 	};
 
 	onGroupSizeChange = groupSize => {
@@ -145,7 +137,7 @@ export class ProductMainCheckout extends React.Component {
 
 	onSubmitCheckoutSurvey = () => {
 		this.setState({ exitSurveyVisible: false });
-		browserHistory.goBack();
+		Router.back();
 	};
 
 	onSkipCheckoutSurvey = () => {
@@ -162,7 +154,7 @@ export class ProductMainCheckout extends React.Component {
 	};
 
 	setUserSubscriptionStatusInDataLayer = () => {
-		Analytics.sendVariableToDataLayer({
+		sendVariableToDataLayer({
 			name: 'userSubscribed',
 			value: this.state.userSubscribed,
 		});
@@ -173,6 +165,9 @@ export class ProductMainCheckout extends React.Component {
 			product,
 			pricing,
 			booking,
+			productTags,
+			isSelfCreditProduct,
+			isGiftCreditProduct,
 			availableSeatsMap,
 			cookies,
 		} = this.props;
@@ -208,7 +203,11 @@ export class ProductMainCheckout extends React.Component {
 
 		const promoCodeDiscount = getDiscount(breakup) || 0;
 		const address = ProductUtils.getAddressAsString(product);
-		const slotDesc = BookingUtils.getSlotDescription(booking, pricing);
+		const slotDesc = BookingUtils.getSlotDescription(
+			booking,
+			pricing,
+			product,
+		);
 		const ticketDesc = BookingUtils.getTicketDescription(booking, pricing);
 		const scheduleInfo = BookingUtils.getScheduleInfo(booking, pricing);
 		const walletCreditsUsed = getWalletCreditsUsedForBooking(breakup) || 0;
@@ -244,7 +243,13 @@ export class ProductMainCheckout extends React.Component {
 		const {
 			maxPax: maxNumber,
 			minPax: minNumber,
-		} = PricingUtils.getMinMaxPax(inventory, pricing, cookies);
+		} = PricingUtils.getMinMaxPax(
+			inventory,
+			pricing,
+			cookies,
+			product,
+			selectedTourId,
+		);
 		const cashbackAmount = getCashbackAmount(breakup) || totalCashback;
 		const cashbackAmountAsString = Gen.formatPrice(
 			cashbackAmount,
@@ -295,6 +300,9 @@ export class ProductMainCheckout extends React.Component {
 			billableCurrency,
 			billablePrice,
 			billablePriceAsString,
+			productTags,
+			isSelfCreditProduct,
+			isGiftCreditProduct,
 		};
 	};
 
@@ -328,18 +336,6 @@ export class ProductMainCheckout extends React.Component {
 	getBookButtonLockStatus = () =>
 		this.props.booking.get('isBookButtonLocked');
 
-	// Existed only in send page view.
-	sendPageViewEvent() {
-		const { id, name } = this.props.product;
-		Analytics.sendPageView({
-			pageType: Analytics.PageTypes.CHECKOUT_SCREEN,
-			properties: {
-				productId: id,
-				productName: name,
-			},
-		});
-	}
-
 	makeSettingsForSurvey(nextProps) {
 		const { booking: nextBooking } = nextProps;
 		const emailField = getCustomFieldEmail(nextBooking);
@@ -355,66 +351,19 @@ export class ProductMainCheckout extends React.Component {
 		}
 	}
 
-	sendAnalyticEvents() {
+	sendCheckoutStartedEvent = () => {
 		const { booking, pricing } = this.props;
-		const { id, selectedDate, selectedTime, selectedTourId } = booking;
-		const { inventoryStructure } = pricing;
-		const isMultiVariant = !BookingFlowUtils.isSingleVariantProduct(
-			inventoryStructure,
-		);
-		const variantFlowType = isMultiVariant
-			? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
-			: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW;
-		// Analytics Desktop/Mobile Events # Checkout Started: SVG and Variant Flow
-		Analytics.trackEvent({
+		const { profileType } = this.getProcessedData();
+		const { id } = booking;
+		const cartValue = getRetailPriceInUSD(getBreakup(booking));
+		trackEvent({
 			eventName: 'Checkout Started',
-			tourGroupID: id,
-			date: selectedDate,
-			time: selectedTime,
-			variantId: selectedTourId,
-			seatSelected: null,
-			flowType: hasSeatingChart(pricing)
-				? BOOKING_FLOW_TYPE.SVG
-				: variantFlowType,
+			'Tour Group ID': id,
+			'Is Group': profileType === PROFILE_TYPE.PER_GROUP,
+			'Flow Type': getAnalyticsFlowType(pricing),
+			'Cart Value': cartValue,
 		});
-	}
-
-	sendCheckoutAnalyticEvents(profileType) {
-		const { booking, pricing } = this.props;
-		const {
-			id,
-			selectedDate,
-			selectedTime,
-			selectedTourId,
-			selectionMap,
-			groupSize,
-		} = booking;
-		const { inventoryStructure } = pricing;
-		const isMultiVariant = !BookingFlowUtils.isSingleVariantProduct(
-			inventoryStructure,
-		);
-		const variantFlowType = isMultiVariant
-			? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
-			: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW;
-		// Analytics Desktop/Mobile Events # Checkout Step Completed: SVG and Variant Flow
-		Analytics.trackEvent({
-			eventName: 'Checkout Step Completed',
-			step: 'pax',
-			tourGroupID: id,
-			date: selectedDate,
-			time: selectedTime,
-			variantId: selectedTourId,
-			paxSelected:
-				profileType === PROFILE_TYPE.PER_PERSON
-					? selectionMap.toJS()
-					: {
-							groupSize,
-					  },
-			flowType: hasSeatingChart(pricing)
-				? BOOKING_FLOW_TYPE.SVG
-				: variantFlowType,
-		});
-	}
+	};
 
 	makeSeatmapBooking = callback => {
 		const {
@@ -424,6 +373,8 @@ export class ProductMainCheckout extends React.Component {
 			paymentCard,
 			user,
 			paymentGateway,
+			paymentGatewayType,
+			paymentGatewayKey,
 			makeSeatmapBooking,
 		} = this.props;
 		const { id } = product;
@@ -437,36 +388,16 @@ export class ProductMainCheckout extends React.Component {
 				customerEmail: BookingUtils.getCustomerEmail(user, booking),
 				comment: this.comment,
 				paymentGateway,
+				paymentGatewayType,
+				paymentGatewayKey,
 			}),
 		);
 		return makeSeatmapBooking(bookingRequest, callback);
 	};
 
 	handlePromoCodeApply = promoObject => {
-		const { booking } = this.props;
-		const { id, selectedDate, selectedTime, selectedTourId } = booking;
-		const promoCode = PromoUtils.getPromoCode(booking);
-		// Analytics Desktop/Mobile Events # Coupon Applied : Variant/SVG Flow
-		Analytics.trackEvent({
-			eventName: 'Coupon Applied',
-			tourGroupID: id,
-			date: selectedDate,
-			time: selectedTime,
-			variantId: selectedTourId,
-			couponCode: promoCode,
-		});
-		this.props.onPromoCodeApply(promoObject);
-	};
-
-	checkAndEnableAbandonmentTracker = ({ booking }) => {
-		// Enable tracker, if not already enabled, valid phone number and email.
-		if (
-			!CartAbandonmentUtils.isTrackerAlreadyEnabled() &&
-			CartAbandonmentUtils.isSufficientDetailsPresent(booking)
-		) {
-			CartAbandonmentUtils.reportUserForTracking(booking);
-			CartAbandonmentUtils.markTrackerEnabled();
-		}
+		const { onPromoCodeApply } = this.props;
+		onPromoCodeApply(promoObject);
 	};
 
 	makeBooking = (callback, paymentMethod = PAYMENT_METHOD.CARD) => {
@@ -477,6 +408,8 @@ export class ProductMainCheckout extends React.Component {
 			paymentCard,
 			user,
 			paymentGateway,
+			paymentGatewayType,
+			paymentGatewayKey,
 			makeBooking,
 		} = this.props;
 		const { id } = product;
@@ -490,11 +423,11 @@ export class ProductMainCheckout extends React.Component {
 				customerEmail: BookingUtils.getCustomerEmail(user, booking),
 				comment: this.comment,
 				paymentGateway,
+				paymentGatewayType,
+				paymentGatewayKey,
 				paymentMethod,
 			}),
 		);
 		return makeBooking(bookingRequest, callback);
 	};
-
-	componentName = 'product-checkout-page';
 }

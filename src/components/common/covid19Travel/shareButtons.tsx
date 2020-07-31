@@ -1,11 +1,11 @@
 import React from 'react';
 import styled from 'styled-components';
 import {
-	TwitterShareButton,
 	FacebookShareButton,
 	LinkedinShareButton,
+	TwitterShareButton,
 } from 'react-share';
-import { TWITTER, FACEBOOK, LINKEDIN } from 'Assets/commonSvgs';
+import { FACEBOOK, LINKEDIN, TWITTER } from 'Assets/commonSvgs';
 
 const SideWrapper = styled.div<{ bottom: number }>`
 	position: fixed;

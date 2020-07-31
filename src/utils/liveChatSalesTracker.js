@@ -1,6 +1,6 @@
-import LogUtils from 'Utils/logUtils';
+import LogUtils from './logUtils';
 import { SALES_TRACKER_ID } from 'Constants/constants';
-import { loadChat } from 'Utils/chatUtils';
+import { loadChat } from './chatUtils';
 
 export default (id, amount, isMobile) => {
 	/* eslint-disable */

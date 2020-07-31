@@ -60,7 +60,10 @@ class VariantSlotsList extends React.PureComponent {
 						availableSeatsMap,
 					),
 				)
-				.filter(({ priceTag }) => priceTag);
+				.filter((timeSlot) => {
+					const {priceTag} = timeSlot;
+					return priceTag
+				});
 			let scheduleInfo = '';
 			if (times.size > 0) {
 				const selectedTourId = tourId;

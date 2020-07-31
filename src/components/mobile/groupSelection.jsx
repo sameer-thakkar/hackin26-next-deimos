@@ -1,7 +1,7 @@
 import React from 'react';
 import GroupNumberPicker from './groupNumberPicker';
 import Gen from 'Utils/gen';
-import GroupSelectionBase from 'Components/common/groupSelection';
+import GroupSelectionBase from '../common/groupSelection';
 
 export default class GroupSelection extends GroupSelectionBase {
 	getGroupComponent() {

@@ -279,7 +279,11 @@ export const IT = {
 
 	/* ************** Checkout Page ******************* */
 	CP_GUEST_DETAILS: 'Dati del Visitatore',
-	CP_VALIDATION_TEXT: 'Per favore scegli minimo {0} {1}',
+	CP_VALIDATION_TEXT: {
+		SINGULAR:
+			'Ti preghiamo di selezionare almeno un biglietto prima di procedere',
+		PLURAL: 'Please select at least {0} tickets to continue',
+	},
 	CP_USER_DETAILS_FORM: 'Inserisci qui i tuoi dati',
 	CP_SUBTEXT_DETAILS_FORM:
 		"Se stai prenotando per qualcun'altro, inserisci i suoi dati'",
@@ -654,7 +658,7 @@ export const IT = {
 
 	//wishListModal.jsx
 	DPWL_DESCRIPTION:
-		'{0} Questa esperienza è stata {1} aggiunta alla tua lista dei desideri.',
+		'Questa esperienza è stata  aggiunta alla tua lista dei desideri.',
 	DPWL_LOVE_THIS:
 		"Ti piace? Tutto ciò che devi fare ora è accedere con Facebook, e la tua lista dei desideri sarà pronta all'istante!",
 	DPWL_PERSONALISE:
@@ -754,7 +758,7 @@ export const IT = {
 	CP_SELECT_NUMBER_OF_TIX: 'Seleziona il numero di biglietti',
 
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: 'di rimborso',
+		CASHBACK: 'Get {0} Cashback',
 		COUPON_DISCOUNT: 'Buono sconto',
 		DISCOUNT: 'Sconto',
 		WALLET: 'Crediti Portafoglio',
@@ -787,7 +791,7 @@ export const IT = {
 	},
 	// groupNumberPicker.jsx
 	/* ************** Review Page ******************* */
-	RP_REVIEWD_IN: 'Recensito su {0}',
+	RP_REVIEWED_IN: 'Recensito su {0}',
 	RP_REVIEWS_FOR: 'Domenica ',
 	RP_SHOW_ALL_REVIEWS: 'Mostra tutte le recensioni',
 	BROWSE_PRODUCT: 'Sfoglia i prodotti',
@@ -909,7 +913,7 @@ export const IT = {
 		SEAT_LEFT: 'posto rimasto!',
 		SELL_OUT_SOON: 'A breve sarà esaurito',
 		NO_ADDITIONAL_FEE: 'Nessun costo aggiuntivo',
-		FREE_CANCELLATION: 'Cancellazione gratuita fino a',
+		FREE_CANCELLATION: 'Cancellazione gratuita fino a {0}',
 		PAPER_LESS:
 			'Risparmia carta! Ricevi il biglietto elettronico sul tuo cellulare',
 		PEOPLE_WATCHING:

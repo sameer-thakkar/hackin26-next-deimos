@@ -1,26 +1,28 @@
 import React from 'react';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
-import { Cookies, withCookies } from 'react-cookie';
-import EnvUtils from 'Utils/envUtils';
-import { notify } from 'Components/core/common/notify';
+import withCookies from 'HOC/withCookies';
+import { notify } from '../common/notify';
 import BookingSummarySeatmapCard from './bookingSummarySeatmapCard';
-import { BOOKING_STATUS, PAYMENT_METHOD } from 'Constants/constants';
-import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
+import {
+	BOOKING_STATUS,
+	CUSTOM_DIMENSIONS_KEYS,
+	PAYMENT_METHOD,
+} from 'Constants/constants';
+import {
+	getBreakup,
+	getPricePayable,
+	getRetailPriceInUSD,
+} from 'Utils/breakupUtils';
 import { validateBookingData } from 'Utils/validationUtils';
-import Button from 'Components/core/common/button';
+import Button from '../common/button';
 import BookingUserDetails from './bookingUserDetails';
 import BookingPaymentDetails from './bookingPaymentDetails';
 import { strings } from 'Constants/strings';
 import WhyHeadoutStrip from './whyHeadoutStrip';
-import { ProductMainCheckout } from 'Components/common/productMainCheckout';
-import CancellationUptoBanner from 'Components/common/cancellationUptoBanner';
-
-if (!EnvUtils.isServer()) {
-	require('Less/mobile/product-main-checkout.less');
-	require('Less/mobile/product-checkout-page.less');
-	require('Less/mobile/checkout-screen.less');
-}
+import { ProductMainCheckout } from '../common/productMainCheckout';
+import { sendVariableToDataLayer } from 'Utils/analytics';
+import CheckoutInformationalBanner from '../common/informationalBanner';
 
 class SeatmapCheckout extends ProductMainCheckout {
 	static propTypes = {
@@ -40,9 +42,10 @@ class SeatmapCheckout extends ProductMainCheckout {
 		makeSeatmapBooking: PropTypes.func.isRequired,
 		availableSeatsMap: PropTypes.object,
 		onContinueToPay: PropTypes.func,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
 		host: PropTypes.string.isRequired,
 	};
+
 	state = {
 		isBookingDetailsError: true,
 		isKeyBoardOpen: false,
@@ -50,6 +53,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		initialHeight: window.innerHeight,
 		windowWidth: window.innerWidth,
 		windowHeight: window.innerHeight,
+		checkoutStarted: false,
 	};
 
 	componentDidMount() {
@@ -57,13 +61,18 @@ class SeatmapCheckout extends ProductMainCheckout {
 		const { booking, pricing, onFetchSeatmapBreakup } = this.props;
 		const { id } = booking;
 		onFetchSeatmapBreakup({ id, booking, pricing });
-		this.sendAnalyticEvents();
 		window.addEventListener('resize', this.handleResize);
 	}
 
 	componentDidUpdate(prevProps, prevState) {
 		const { booking, paymentCard } = this.props;
-		const { windowWidth, windowHeight } = this.state;
+		const {
+			windowWidth,
+			windowHeight,
+			checkoutStarted,
+			isBookingDetailsError,
+		} = this.state;
+		const { booking: prevBooking } = prevProps;
 		const breakup = getBreakup(booking);
 		const finalPrice = getPricePayable(breakup);
 		const bookingDataValidity = validateBookingData({
@@ -72,7 +81,21 @@ class SeatmapCheckout extends ProductMainCheckout {
 			finalPrice,
 			paymentMethod: PAYMENT_METHOD.CARD,
 		});
-		if (this.state.isBookingDetailsError === bookingDataValidity.isValid) {
+		if (breakup) {
+			if (breakup !== getBreakup(prevBooking)) {
+				sendVariableToDataLayer({
+					name: CUSTOM_DIMENSIONS_KEYS.CART_VALUE,
+					value: getRetailPriceInUSD(breakup),
+				});
+			}
+			if (!checkoutStarted) {
+				this.setState(
+					{ checkoutStarted: true },
+					this.sendCheckoutStartedEvent,
+				);
+			}
+		}
+		if (isBookingDetailsError === bookingDataValidity.isValid) {
 			this.setState({
 				isBookingDetailsError: !bookingDataValidity.isValid,
 			});
@@ -131,7 +154,6 @@ class SeatmapCheckout extends ProductMainCheckout {
 			paymentMethod,
 		});
 		if (bookingDataValidity.isValid) {
-			this.sendAnalyticEvents();
 			this.makeSeatmapBooking(onStageChange, paymentMethod);
 		} else {
 			// scroll to first error input field
@@ -204,7 +226,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 				}`}
 			>
 				<div className='seatmap-checkout-page-container'>
-					<CancellationUptoBanner
+					<CheckoutInformationalBanner
 						selectedVariantCancellationPolicy={
 							selectedVariantCancellationPolicy
 						}
@@ -236,7 +258,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 					<WhyHeadoutStrip placement='bookingFlow' host={host} />
 					<div
 						className={`checkout-confirm-container ${
-							isKeyBoardOpen ? '' : 'sticky'
+							isKeyBoardOpen ? '' : 'fixed'
 						}`}
 					>
 						<Button

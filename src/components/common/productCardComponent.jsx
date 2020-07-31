@@ -5,36 +5,48 @@ import Link from 'next/link';
 import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import Gen from 'Utils/gen';
-import EmbedSvg from '../core/common/embedSVG';
+import EmbedSvg from './embedSVG';
 import Price from './price';
 import ProductUtils from 'Utils/productUtils';
 import StateUtils from 'Utils/stateUtils';
-import LazyImage from '../core/common/lazyImage';
+import LazyImage from './lazyImage';
 import WishlistHeart from '../desktop/wishlistHeart';
 import { strings } from 'Constants/strings';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from './localizedTags/localizedSpan';
+import FeedPageSvg from 'Static/svg/feed-page.svg';
+import { trackEvent } from 'Utils/analytics';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import SafeFlag from 'Components/common/safeFlag';
-import FloatingRibbon from './productCardRibbon';
+import FloatingRibbon from 'Components/common/productCardRibbon';
 import DateUtils from 'Utils/dateUtils';
-import RenderOneOf from 'Components/core/common/renderOneOf';
+import RenderOneOf from 'Components/common/renderOneOf';
 
 class ProductCardComponentElements extends React.Component {
-	constructor(props) {
-		super(props);
-		this.svg = require('Static/svg/feed-page.svg');
-	}
-
-	handleClick = (e) => {
+	handleClick = e => {
 		e.stopPropagation();
 		e.preventDefault();
 		const { productCard, paramLang } = this.props;
+		this.sendAnalyticsEvent();
 		const clickUrl = ProductUtils.getProductCardClickUrl({
 			productCard,
 			paramLang,
 		});
 		window.open(clickUrl, '_blank');
 		return false;
+	};
+
+	sendAnalyticsEvent = () => {
+		const {
+			productCard: { id },
+			cardIndex,
+			listType,
+		} = this.props;
+		trackEvent({
+			eventName: 'Experience Card Clicked',
+			'Tour Group ID': id,
+			Position: cardIndex,
+			'Div Type': listType,
+		});
 	};
 
 	componentName = 'product-card';
@@ -144,7 +156,7 @@ class ProductCardComponentElements extends React.Component {
 								{bestDiscount >= 3 ? (
 									<div className='product-discount-wrapper'>
 										<EmbedSvg
-											path={this.svg}
+											path={FeedPageSvg}
 											className='discount-svg'
 											symbolID='discount'
 										/>
@@ -175,7 +187,7 @@ class ProductCardComponentElements extends React.Component {
 											</div>
 										) : null}
 										<EmbedSvg
-											path={this.svg}
+											path={FeedPageSvg}
 											className='star-svg'
 											symbolID='star'
 										/>
@@ -269,12 +281,5 @@ const mapStateToProps = (state, ownProps) => {
 const ProductCardComponent = withCookies(
 	withRouter(connect(mapStateToProps)(ProductCardComponentElements)),
 );
-
-ProductCardComponent.propTypes = {
-	id: PropTypes.number.isRequired,
-	showCityName: PropTypes.bool.isRequired,
-	className: PropTypes.string,
-	renderImageInServer: PropTypes.bool,
-};
 
 export default ProductCardComponent;

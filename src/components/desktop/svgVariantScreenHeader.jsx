@@ -1,10 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { browserHistory, withRouter } from 'react-router';
+import Router, { withRouter } from 'next/router';
 import { connect } from 'react-redux';
-import { getWebPathString } from 'Utils/urlUtils';
+import { getLocationObjectFromRouter, getWebPathString } from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
-import EmbedSVG from '../core/common/embedSVG';
+import EmbedSVG from '../common/embedSVG';
 import FlowStageDisplay from './flowStageDisplay';
 import HeaderLoginBoxWrapper from 'Containers/desktop/headerLoginBoxWrapper';
 import Logo from 'Containers/common/logo';
@@ -42,7 +42,7 @@ class SVGVariantHeader extends React.PureComponent {
 						<div className='left'>
 							<EmbedSVG
 								onClick={() => {
-									browserHistory.goBack();
+									Router.back();
 								}}
 								className='back-header'
 								path={this.tourListPageSVG}
@@ -83,10 +83,14 @@ SVGVariantHeader.propTypes = {
 };
 
 const mapStateToProps = (state, ownProps) => ({
-	location: ownProps.location,
+	location: getLocationObjectFromRouter(
+		ownProps.router.query,
+		ownProps.router.pathname,
+		ownProps.router.asPath,
+	),
 	host: StateUtils.getHost(state),
 	landingUrl: StateUtils.getUserLandingUrl(state),
-	product: StateUtils.getProduct(state, ownProps.params.id),
+	product: StateUtils.getProduct(state, ownProps.router.query.id),
 	currentPage: StateUtils.getCurrentPage(state),
 	currentCityCode: StateUtils.getCurrentCityCode(state),
 	currentCityPhoneNumber: StateUtils.getCurrentCity(state)

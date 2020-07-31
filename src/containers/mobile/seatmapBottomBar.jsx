@@ -2,17 +2,17 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import moment from 'moment';
-import { browserHistory, withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 /* Utils */
 import StateUtils from 'Utils/stateUtils';
 import {
-	getBookingFlowUrl,
+	bookingFlowPush,
 	isFlexiStart,
 	isSingleVariantProduct,
 } from 'Utils/bookingFlowUtils';
 /* Components */
-import Button from 'Components/core/common/button';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import Button from 'Components/common/button';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 /* Constant */
 import { strings } from 'Constants/strings';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
@@ -37,15 +37,13 @@ class SeatmapBottomBarElements extends React.PureComponent {
 			params: { lang },
 			booking: { selectedDate, selectedTime },
 		} = this.props;
-		browserHistory.push(
-			getBookingFlowUrl({
-				productId: id,
-				lang,
-				stage: BOOKING_FLOW_STAGE.SEATMAP_VARIANT,
-				date: selectedDate,
-				time: selectedTime,
-			}),
-		);
+		bookingFlowPush({
+			id,
+			lang,
+			stage: BOOKING_FLOW_STAGE.SEATMAP_VARIANT,
+			date: selectedDate,
+			time: selectedTime,
+		});
 	};
 
 	/* Subtitle displays: 1. Date time in Fixed start case & MV. Only time in Fixed start & SV case.
@@ -106,7 +104,7 @@ class SeatmapBottomBarElements extends React.PureComponent {
 					styleClassName='call-to-action call-to-action-button'
 					onClick={this.onClick}
 				>
-					<LSpan>{strings.NEXT}</LSpan>
+					<LSpan>{strings.CMN_NEXT}</LSpan>
 				</Button>
 			</div>
 		);
@@ -115,6 +113,7 @@ class SeatmapBottomBarElements extends React.PureComponent {
 
 const mapStateToProps = (state, ownProps) => ({
 	id: ownProps.id,
+	params: ownProps.router.query,
 	booking: StateUtils.getBooking(state, ownProps.id),
 	pricing: StateUtils.getPricing(state, ownProps.id),
 });

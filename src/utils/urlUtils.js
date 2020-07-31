@@ -1,6 +1,6 @@
 import Router from 'next/router';
 import queryParser from 'query-string';
-import EnvUtils from 'Utils/envUtils';
+import EnvUtils from './envUtils';
 import { ProfileType } from 'Models/user';
 import { Map } from 'immutable';
 import StringUtils from './stringUtils';
@@ -14,7 +14,8 @@ import {
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { hasValidPax } from './bookingFlowUtils';
-import StateUtils from 'Utils/stateUtils';
+import StateUtils from './stateUtils';
+import LocalStore from 'Utils/localStoreUtils';
 
 export const getWebPathString = str =>
 	StringUtils.replaceNotAlphaNumbericWithHyphen(str.toLowerCase());
@@ -169,7 +170,14 @@ export const getSourceFromUrl = location => {
 	const query = getQueryObject(location);
 	return isQueryValid(query, QUERY_PARAM.SOURCE)
 		? query[QUERY_PARAM.SOURCE]
-		: null;
+		: '';
+};
+
+export const getDiscountedFuturesBoolFromUrl = location => {
+	const query = getQueryObject(location);
+	return isQueryValid(query, QUERY_PARAM.DISCOUNTED_FUTURES)
+		? query[QUERY_PARAM.DISCOUNTED_FUTURES]
+		: '';
 };
 
 export const getSourcePiidFromUrl = location => {
@@ -248,27 +256,50 @@ export const removeFilterKeys = query => {
 	return newQuery;
 };
 
-export const replacePageQuery = (pathname, asPath, query) => {
-	const locationPathName =
-		asPath.indexOf('?') === -1 ? asPath : `${asPath.split('?')[0]}`;
-	Router.replace(
+export const replacePageQuery = (query, refreshPage = true) => {
+	const locationPathName = Router.asPath.split('?')[0];
+	const locationHref = Router.pathname;
+	if (refreshPage) {
+		Router.replace(
+			{
+				pathname: locationHref,
+				query,
+			},
+			{ pathname: locationPathName, query },
+		);
+	} else {
+		history.replaceState(
+			null,
+			'',
+			`${locationPathName}?${getStringifiedQueryFromObject(query)}`,
+		);
+	}
+};
+
+export const changePageQuery = (
+	query,
+	refreshPage = true,
+	isNonBookingFlow = true,
+) => {
+	const currentQuery = getQueryObjectFromUrl(Router.asPath);
+	const date = LocalStore.read('dateQuery');
+	const time = LocalStore.read('timeQuery');
+	replacePageQuery(
 		{
-			pathname,
-			query,
+			...currentQuery,
+			...query,
+			...(isNonBookingFlow && { date }),
+			...(isNonBookingFlow && { time }),
 		},
-		{ pathname: locationPathName, query },
+		refreshPage,
 	);
 };
 
-export const changePageQuery = (pathname, asPath, currentQuery, query) => {
-	replacePageQuery(pathname, asPath, { ...currentQuery, ...query });
-};
-
-export const removePageQuery = (pathname, asPath, currentQuery, queryParam) => {
+export const removePageQuery = (queryParam, refreshPage = false) => {
 	const newQuery = Gen.fromEntries(
-		Object.entries(currentQuery).filter(([param]) => param !== queryParam),
+		Object.entries(Router.query).filter(([param]) => param !== queryParam),
 	);
-	replacePageQuery(pathname, asPath, { ...newQuery });
+	replacePageQuery({ ...newQuery }, refreshPage);
 };
 
 /**
@@ -281,8 +312,8 @@ export const doesCurrentRouteIncludeString = (stringToCheck, location) => {
 	if (!location) {
 		return false;
 	}
-	const { pathname } = location;
-	return pathname.includes(stringToCheck);
+	const { asPath } = location;
+	return asPath.includes(stringToCheck);
 };
 
 /**
@@ -330,6 +361,24 @@ export const replaceTestingEnvURLwithProductionURL = url => {
 
 export const isNumericProductId = id => !isNaN(id);
 
+export const constructCityURL = currentCityCode => {
+	if (currentCityCode) {
+		return `/cities/${getWebPathString(currentCityCode)}`;
+	}
+	return '/';
+};
+
+export const getLocationObjectFromRouter = (query, pathname, asPath) => ({
+	query,
+	pathname,
+	search: asPath.indexOf('?') !== -1 ? `?${asPath.split('?')[1]}` : '',
+	asPath,
+	href: asPath.indexOf('?') === -1 ? asPath : `${asPath.split('?')[0]}`,
+});
+
+export const getCurrentUrl = req =>
+	req && `${req.protocol}://${req.headers.host}${req.originalUrl}`;
+
 export const getErrorMessageFromUrl = location => {
 	const queryObject = getQueryObjectFromUrl(
 		decodeURIComponent(location.search),
@@ -338,23 +387,3 @@ export const getErrorMessageFromUrl = location => {
 		? queryObject.errorMessage
 		: null;
 };
-
-export const constructCityURL = currentCityCode => {
-	if (currentCityCode) {
-		return `/cities/${getWebPathString(currentCityCode)}`;
-	}
-	return '/';
-};
-
-export const getLocationObjectFromRouter = (query, pathname, asPath) => {
-	return {
-		query,
-		pathname,
-		search: asPath.indexOf('?') !== -1 ? `?${asPath.split('?')[1]}` : '',
-		asPath,
-		href: asPath.indexOf('?') === -1 ? asPath : `${asPath.split('?')[0]}`,
-	};
-};
-
-export const getCurrentUrl = req =>
-	req && `${req.protocol}://${req.headers.host}${req.originalUrl}`;

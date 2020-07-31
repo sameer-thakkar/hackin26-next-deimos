@@ -1,12 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { browserHistory, Link } from 'react-router';
+import Link from 'next/link';
 import EnvUtils from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import EmbedSVG from '../core/common/embedSVG';
+import EmbedSVG from './embedSVG';
 import { PROFILE_PAGE_TAB, REFERRAL_LOGIN } from 'Constants/constants';
 import LocalStoreUtils from 'Utils/localStoreUtils';
-import Button from '../core/common/button';
+import Button from './button';
 
 if (!EnvUtils.isServer()) {
 	require('Less/common/referral-notification-bar.less');
@@ -44,7 +44,6 @@ class ReferralNotificationBar extends React.Component {
 
 	onClick = () => {
 		this.cancel();
-		browserHistory.push(this.showObj.buttonLink);
 	};
 
 	referralCheck = () => {
@@ -127,13 +126,15 @@ class ReferralNotificationBar extends React.Component {
 									to={this.showObj.buttonLink}
 									target={this.showObj.buttonTarget}
 								>
-									<Button
-										styleClassName='referral-notification-button'
-										onClick={this.onClick}
-										primary={false}
-									>
-										{this.showObj.buttonText}
-									</Button>
+									<a>
+										<Button
+											styleClassName='referral-notification-button'
+											onClick={this.onClick}
+											primary={false}
+										>
+											{this.showObj.buttonText}
+										</Button>
+									</a>
 								</Link>
 							</div>
 						</div>

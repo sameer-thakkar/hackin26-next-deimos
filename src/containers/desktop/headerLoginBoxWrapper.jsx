@@ -6,8 +6,8 @@ import StateUtils from 'Utils/stateUtils';
 import { fetchUserDetails, signOut } from 'Thunks/user';
 import HeaderUserBox from 'Components/common/headerUserBox';
 import { COOKIE } from 'Constants/constants';
-import LoadingDots from 'Components/core/common/loadingDots';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LoadingDots from 'Components/common/loadingDots';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { openLoginModal } from 'Actions/user';
 
@@ -27,10 +27,12 @@ class HeaderLoginBoxElement extends React.Component {
 			user,
 			wishlistCount,
 			currentPage,
-			showWishlist,
 			cookies,
 			isUserInfoLoading,
 			openModal,
+			checkoutFlow,
+			isSelfCreditProduct,
+			ignoreWishList,
 		} = this.props;
 		const isSignedInCookie = cookies.get(COOKIE.IS_SIGNED_IN);
 		if (user) {
@@ -40,14 +42,20 @@ class HeaderLoginBoxElement extends React.Component {
 					onSignOut={this.onSignOut}
 					wishlistCount={wishlistCount}
 					currentPage={currentPage}
-					showWishlist={showWishlist}
+					checkoutFlow={checkoutFlow}
+					ignoreWishList={ignoreWishList}
 				/>
 			);
 		}
 		return !isUserInfoLoading && !isSignedInCookie ? (
 			<div className='header-login-box-wrapper'>
 				<div className='login-text' onClick={openModal}>
-					<LSpan>{strings.CMN_SIGN_IN}</LSpan>
+					<LSpan>
+						{isSelfCreditProduct
+							? strings.SELF_CREDIT_SECTION.CONFIRMATION_PAGE
+									.CTA_TEXT
+							: strings.CMN_SIGN_IN}
+					</LSpan>
 				</div>
 			</div>
 		) : (
@@ -61,12 +69,15 @@ HeaderLoginBoxElement.propTypes = {
 	user: PropTypes.object,
 	wishlistCount: PropTypes.number.isRequired,
 	onSignOut: PropTypes.func.isRequired,
+	checkoutFlow: PropTypes.bool,
 	showWishlist: PropTypes.bool,
 	onFetchUserDetails: PropTypes.func.isRequired,
 	isFetchingUser: PropTypes.bool,
-	cookies: PropTypes.object,
+	cookies: PropTypes.object.isRequired,
 	openModal: PropTypes.func.isRequired,
 	isUserInfoLoading: PropTypes.bool,
+	isSelfCreditProduct: PropTypes.bool,
+	ignoreWishList: PropTypes.bool,
 };
 
 const mapStateToProps = state => ({

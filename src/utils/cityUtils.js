@@ -1,6 +1,8 @@
-import { getApiCDNBaseUrl, getBaseUrl, getWebPathString } from 'Utils/urlUtils';
+import { getApiCDNBaseUrl, getBaseUrl, getWebPathString } from './urlUtils';
 
 class CityUtils {
+	static getCity = (citiesMap, cityCode) => citiesMap.get(cityCode);
+
 	static getCityUrl = ({ city, paramLang, withBase = false }) => {
 		const cityCode = city.get('cityCode').toLowerCase(); // ideally this should be there in every category model. but this is to support older models. like in search
 		const langPrefix = paramLang ? `/${paramLang}` : '';
@@ -9,7 +11,8 @@ class CityUtils {
 		}${langPrefix}/cities/${getWebPathString(cityCode)}`;
 	};
 
-	static getDefaultCurrency = city =>
+	static getDefaultCurrencyCode = city =>
+		city &&
 		city.hasIn(['country', 'currency', 'code']) &&
 		city.getIn(['country', 'currency', 'code']);
 

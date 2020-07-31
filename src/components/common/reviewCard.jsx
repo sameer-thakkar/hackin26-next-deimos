@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Rating from './rating';
 import StringUtils from 'Utils/stringUtils';
-import LazyImage from '../core/common/lazyImage';
+import LazyImage from './lazyImage';
 
 class ReviewCard extends React.PureComponent {
 	static propTypes = {

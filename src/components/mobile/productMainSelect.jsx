@@ -1,11 +1,10 @@
 import React from 'react';
 import DatePickerBig from './datePickerBig';
-import ProductMainBookingBase from 'Components/common/productMainSelect';
+import ProductMainBookingBase from '../common/productMainSelect';
 import { scrollTo } from 'Utils/scrollUtils';
-import Analytics from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
 import { BOOKING_FLOW_STAGE, BOOKING_FLOW_TYPE } from 'Constants/constants';
-import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
-import { browserHistory } from 'react-router';
+import { bookingFlowPush } from 'Utils/bookingFlowUtils';
 
 class ProductMainSelect extends ProductMainBookingBase {
 	componentDidMount() {
@@ -15,27 +14,26 @@ class ProductMainSelect extends ProductMainBookingBase {
 
 	sendAnalyticsEvent = () => {
 		const { id } = this.props;
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: 'Calendar Viewed',
-			tourGroupID: id,
-			calendarType: 'flow',
-			flowType: BOOKING_FLOW_TYPE.SVG,
+			'Tour Group ID': id,
+			'Calendar Type': 'flow',
+			'Flow Type': BOOKING_FLOW_TYPE.SVG,
 		});
 	};
 
 	goToNextStage = date => {
 		const {
 			product: { id },
-			params,
+			params: { lang },
 		} = this.props;
-		const langPrefix = params.lang ? `/${params.lang}` : '';
-		const nextUrl = getBookingFlowUrl({
-			productId: id,
-			lang: langPrefix,
-			stage: BOOKING_FLOW_STAGE.SVG_VARIANT,
+		const stage = BOOKING_FLOW_STAGE.SVG_VARIANT;
+		bookingFlowPush({
+			id,
+			lang,
+			stage,
 			date,
 		});
-		browserHistory.push(nextUrl);
 	};
 
 	render() {

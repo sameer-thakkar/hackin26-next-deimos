@@ -2,7 +2,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 /* Comps */
-import EmbedSvg from 'Components/core/common/embedSVG';
+import EmbedSvg from '../common/embedSVG';
 import { strings } from 'Constants/strings';
 
 class CancellationBadge extends React.PureComponent {

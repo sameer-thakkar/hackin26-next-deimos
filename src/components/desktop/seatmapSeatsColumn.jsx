@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import SeatmapSeatDetails from './seatmapSeatDetails';
 import { strings } from 'Constants/strings';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { getTotalPriceOfSeats } from 'Utils/breakupUtils';
 import SeatmapUtils from 'Utils/seatmapUtils';
 

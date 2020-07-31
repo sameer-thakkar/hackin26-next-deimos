@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { strings } from 'Constants/strings';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from './conditional';
 
 const FreeCancellationRibbon = ({ hasFreeCancellation }) => (
 	<Conditional if={hasFreeCancellation}>

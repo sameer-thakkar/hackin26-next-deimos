@@ -2,10 +2,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import smoothScroll from 'Utils/scrollUtils';
 /* Comps */
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 /* Constants */
 import { strings } from 'Constants/strings';
-import Rating from 'Components/common/rating';
+import Rating from '../common/rating';
 
 class ProductRating extends React.PureComponent {
 	onRatingClick = () => {

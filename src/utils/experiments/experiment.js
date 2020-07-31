@@ -1,5 +1,5 @@
-import IntegerUtils from 'Utils/integerUtils';
-import Gen from 'Utils/gen';
+import IntegerUtils from '../integerUtils';
+import Gen from '../gen';
 
 class Experiment {
 	checkAssertion(condition, error) {

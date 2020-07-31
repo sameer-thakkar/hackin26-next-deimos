@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import smoothScroll from 'smoothscroll';
 import VariantSlotsComponent from './variantSlotsComponent';
-import VariantSlotsListBase from 'Components/common/variantSlotsList';
+import VariantSlotsListBase from '../common/variantSlotsList';
 
 const PAGE_TRANSITION = 400;
 
@@ -113,13 +113,14 @@ export default class VariantSlotsList extends VariantSlotsListBase {
 			const boundingRect = slotRef.wrapper.getBoundingClientRect();
 			return (
 				boundingRect.top -
-				(seatingSection.offsetHeight + headerNode.offsetHeight)
+				( seatingSection && headerNode ? (seatingSection.offsetHeight + headerNode.offsetHeight): 0)
 			);
 		}
 		return 0;
 	};
 
-	isVariantAvailableAtFilteredTime({ filteredTime, timeSlots }) {
+	isVariantAvailableAtFilteredTime(tourDetails) {
+		const { filteredTime, timeSlots } = tourDetails;
 		if (filteredTime) {
 			// return timeSlots.filter(timeSlot => !this.isFixedStart() || timeSlot.get('time') === filteredTime).size;
 			// Not showing flexi if start time not selected

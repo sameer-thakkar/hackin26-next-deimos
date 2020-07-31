@@ -1,19 +1,17 @@
 import React from 'react';
 import { fromJS } from 'immutable';
-import { withCookies } from 'react-cookie';
-import VariantTimeSelectionBase from 'Components/common/variantTimeSelection';
-import PageLoader from 'Components/core/common/pageLoader';
+import withCookies from 'HOC/withCookies';
+import VariantTimeSelectionBase from '../common/variantTimeSelection';
+import PageLoader from '../common/pageLoader';
 import SeatmapSeatsColumn from './seatmapSeatsColumn';
 import PricingUtils from 'Utils/pricingUtils';
-import Analytics from 'Utils/analytics';
-import { BOOKING_FLOW_TYPE } from 'Constants/constants';
+import { trackEvent } from 'Utils/analytics';
 import SeatmapUtils from 'Utils/seatmapUtils';
-import { notify } from 'Components/core/common/notify';
+import { notify } from '../common/notify';
 import { strings } from 'Constants/strings';
 import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
-import Gen from 'Utils/gen';
+import Gen, { checkIfClassNameExistsInList } from 'Utils/gen';
 import EnvUtils from 'Utils/envUtils';
-import { checkIfClassNameExistsInList } from 'Utils/domUtils';
 
 class SeatmapTimeSelection extends VariantTimeSelectionBase {
 	state = {
@@ -25,11 +23,15 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 	seatmapListener = {
 		iframeInitCompleted: () => {
 			const iframeWindow = this.seatmapIframe.contentWindow;
-			const { currency } = this.props.product;
-			if (this.props.filteredTime && iframeWindow) {
+			const {
+				product: { currency },
+				date,
+				filteredTime: time,
+			} = this.props;
+			if (time && iframeWindow) {
 				iframeWindow.initPlugin({
-					date: this.props.date,
-					time: this.props.filteredTime,
+					date,
+					time,
 					currencyCode: currency ? currency.get('code') : null,
 					deviceType: 'MOBILE',
 				});
@@ -37,6 +39,13 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 		},
 
 		onSeatAdded: seat => {
+			const {
+				product: { id },
+			} = this.props;
+			trackEvent({
+				eventName: 'Experience Seat Selected',
+				'Tour Group ID': id,
+			});
 			this.setState({
 				lastAddedSeat: seat,
 				allSelectedSeats: new Set(
@@ -169,21 +178,14 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 	}
 
 	componentDidUpdate(prevProps, prevState) {
-		const {
-			booking,
-			selectedSeatsValidationDetails,
-			onSeatMapChange,
-		} = this.props;
+		const { selectedSeatsValidationDetails, onSeatMapChange } = this.props;
 		const {
 			additionalPopupNodeLoaded,
-			currentIventoryMap,
-			currentAppliedFilters,
 			currentSelectedSeats,
 			iframeResized,
 			seatmapLoaded,
 			toastMessageShown,
 		} = this.state;
-		const { selectedTime, selectedDate } = booking;
 		const {
 			isFetching,
 			isSelectedSeatsValid,
@@ -204,14 +206,6 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 			);
 		}
 		if (
-			selectedTime !== prevProps.booking.get('selectedTime') ||
-			selectedDate !== prevProps.booking.get('selectedDate') ||
-			currentIventoryMap !== prevState.currentInventoryMap ||
-			currentAppliedFilters !== prevState.currentAppliedFilters
-		) {
-			this.sendAnalyticsEvent();
-		}
-		if (
 			selectedSeatsValidationDetails !==
 				prevProps.selectedSeatsValidationDetails &&
 			this.triggerSeatsValidation
@@ -223,7 +217,7 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 						nextButtonClicked: false,
 					},
 					() => {
-						Analytics.trackEvent({
+						trackEvent({
 							eventName: 'Error Viewed',
 							'Error Message':
 								strings.SEATMAP_SEATS_SELECTION.ERROR_MESSAGE,
@@ -365,41 +359,6 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 		});
 	};
 
-	sendAnalyticsEvent = () => {
-		const { booking } = this.props;
-		const {
-			currentInventoryMap,
-			currentCurrency,
-			currentAppliedFilters,
-		} = this.state;
-		const { id, selectedTime, selectedDate } = booking;
-		const currencyCode = currentCurrency ? currentCurrency.localSymbol : '';
-		const priceSeatMapping = [];
-		const appliedFilters = currentAppliedFilters;
-		if (currentInventoryMap) {
-			const structuredSeatMap = fromJS(
-				Object.values(currentInventoryMap),
-			).groupBy(x => x.price);
-			structuredSeatMap.forEach((seat, index) => {
-				priceSeatMapping.push({
-					[`${currencyCode}${index}`]: seat.size,
-				});
-			});
-		}
-		if (selectedTime && selectedTime && currentInventoryMap) {
-			// Analytics Mobile Events # Experience Selected: SEATMAP FLOW
-			Analytics.trackEvent({
-				eventName: 'Experience Selected',
-				tourGroupID: id,
-				date: selectedDate,
-				time: selectedTime,
-				seatFilterList: priceSeatMapping,
-				filters: appliedFilters,
-				flowType: BOOKING_FLOW_TYPE.SEATMAP,
-			});
-		}
-	};
-
 	refillSeats = seatsSelected => {
 		if (seatsSelected && seatsSelected.length > 0) {
 			seatsSelected.forEach(seat => {
@@ -453,6 +412,7 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 						{/* have date & filtered-time as a key to force re-render on change of date or time */}
 						<div className='seatmap-wrapper'>
 							<iframe
+								title='Seat Selection'
 								style={{
 									visibility: seatmapLoaded
 										? 'visible'

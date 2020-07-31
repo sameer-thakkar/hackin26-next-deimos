@@ -3,27 +3,22 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import moment from 'moment';
 import { OrderedMap } from 'immutable';
-import EnvUtils from 'Utils/envUtils';
-import { getZuckInstance } from 'Utils/modifiedZuck'; /* eslint-disable import/imports-first */
-/* Components */
-import Loader from 'Components/core/common/pageLoader';
-import HeaderCategoryPageDesktop from 'Components/core/common/feedSectionHeader';
+import { getZuckInstance } from 'Utils/modifiedZuck';
+import Loader from 'Components/common/pageLoader';
+import HeaderCategoryPageDesktop from 'Components/common/feedSectionHeader';
 import HeaderCategoryPageMobile from 'Components/common/heading';
 import HeaderProductPage from 'Components/common/htmlSection';
 import ArrowButtonList from 'Components/common/arrowButtonList';
-/* Thunks */
 import {
 	fetchUGCUploadsByCategory,
 	fetchUGCUploadsByProduct,
 } from 'Thunks/ugcUploads';
-/* Utils */
 import IntegerUtils from 'Utils/integerUtils';
-import PlatformUtils from 'Utils/platformUtils';
 
 const MODE = { CATEGORY_PAGE: 'CATEGORY_PAGE', PRODUCT_PAGE: 'PRODUCT_PAGE' };
 const MIN_STORIES_ALLOWED = 3;
 
-// FIXME: The library uses DOm node manipulation. Not good. Entire component needs refactor.
+// FIXME: The library uses DOM node manipulation. Not good. Entire component needs refactor.
 
 // if (!EnvUtils.isServer()) {
 // 	if (PlatformUtils.isDesktop()) {
@@ -142,9 +137,7 @@ class UserStoriesListElements extends React.PureComponent {
 
 	getFakeDatTimestampFromUrl({ url }) {
 		const hrsAgoInt = IntegerUtils.intInRangeFromString(url, 3, 48);
-		return moment()
-			.subtract('hours', hrsAgoInt)
-			.unix();
+		return moment().subtract('hours', hrsAgoInt).unix();
 	}
 
 	isProductPageMode = () => this.props.mode === MODE.PRODUCT_PAGE;
@@ -270,8 +263,9 @@ class UserStoriesListElements extends React.PureComponent {
 	};
 
 	constructStoryListId = () =>
-		`user-stories-wrapper-${this.props.mode}-${this.props.categoryId ||
-			this.props.productId}`;
+		`user-stories-wrapper-${this.props.mode}-${
+			this.props.categoryId || this.props.productId
+		}`;
 
 	render() {
 		if (!this.state.shouldShowStories || !this.props.userIdToUploadsMap) {

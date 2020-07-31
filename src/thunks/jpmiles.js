@@ -4,7 +4,7 @@ import { isValidJP } from 'Utils/validationUtils';
 import fetch from 'Utils/fetchWrapper';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 import LogUtils from 'Utils/logUtils';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 
 const submitJpmId = (bookingId, emailId) => {
 	const jpn = CookieUtils.getCookie(COOKIE.JPN_SESSION_ID);

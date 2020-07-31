@@ -1,15 +1,14 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import LineLoader from '../core/common/lineLoader';
+import LineLoader from './lineLoader';
 import ImageUtils from 'Utils/imageUtils';
 
-const WishlistCard = props => {
-	const { linkTo, wishlist, imageUrl } = props;
+const WishlistCard = ({ linkTo, linkHref, wishlist, imageUrl }) => {
 	const { tourGroupIds } = wishlist;
 	const label = `listing${tourGroupIds.size !== 1 ? 's' : ''}`;
 	return (
-		<Link prefetch={false} href={linkTo}>
+		<Link prefetch={false} as={linkTo} href={linkHref}>
 			<a>
 				<div className='wishlist-card-container'>
 					<div className='content-container'>
@@ -53,7 +52,7 @@ const WishlistCard = props => {
 
 WishlistCard.propTypes = {
 	linkTo: PropTypes.string,
-	// this is the immutable object
+	linkHref: PropTypes.string,
 	wishlist: PropTypes.object,
 	imageUrl: PropTypes.string,
 };

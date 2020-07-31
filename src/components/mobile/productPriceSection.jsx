@@ -1,12 +1,12 @@
-import Conditional from 'Components/core/common/conditional';
+import Conditional from '../common/conditional';
 import Gen from 'Utils/gen';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import React from 'react';
 import PropTypes from 'prop-types';
 
 const ProductPriceSection = ({ currency, listingPrice }) => {
-	if (!listingPrice ) return null;
+	if (!listingPrice) return null;
 	const { finalPrice, originalPrice, bestDiscount } = listingPrice;
 	return (
 		<div className='product-price-wrapper'>

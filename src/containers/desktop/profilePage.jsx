@@ -7,15 +7,15 @@ import Router from 'next/router';
 import withCookies from 'HOC/withCookies';
 import ImageUtils from 'Utils/imageUtils';
 import StateUtils from 'Utils/stateUtils';
-import { getWebPathString } from 'Utils/urlUtils';
-import Analytics from 'Utils/analytics';
+import { trackPageView } from 'Utils/analytics';
 import {
 	CITIES,
 	COOKIE,
-	PAGE_TYPES,
+	PAGE_TYPE,
 	PROFILE_PAGE_TAB,
 	SORT_TYPE,
 } from 'Constants/constants';
+import { getWebPathString } from 'Utils/urlUtils';
 import { changePage } from 'Actions/page';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchCurrencies } from 'Thunks/currency';
@@ -25,20 +25,21 @@ import {
 	signOut,
 	updateAffiliateDetails,
 } from 'Thunks/user';
-import EmbedSVG from 'Components/core/common/embedSVG';
+import EmbedSVG from 'Components/common/embedSVG';
 import BookingsPage from './bookingsPage';
 import VerticalProductCards from 'Components/desktop/verticalProductCards';
 import ResetPassword from 'Components/desktop/resetPassword';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import AffiliatesPreferences from 'Components/desktop/AffiliatesPreferences';
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import ProfilePageSvg from 'Static/svg/profile-page.svg';
 import HelmetUtilities from 'Utils/helmetUtils';
 import CreditsSection from 'Components/common/creditsSection';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from 'Components/common/conditional';
 import Gen from 'Utils/gen';
-import PageLoader from 'Components/core/common/pageLoader';
+import PageLoader from 'Components/common/pageLoader';
+import { fetchOrderStatus } from 'Thunks/order';
 
 class ProfilePageElements extends React.Component {
 	static propTypes = {
@@ -58,10 +59,11 @@ class ProfilePageElements extends React.Component {
 
 	componentDidMount() {
 		const { onMountDispatch, currentCityCode, cookies } = this.props;
-		this.validateTab();
 		onMountDispatch({ cityCode: currentCityCode, cookies });
 		if (cookies.get(COOKIE.IS_SIGNED_IN)) {
-			Analytics.sendPageView({ pageType: PAGE_TYPES.PROFILE_PAGE });
+			trackPageView({
+				pageType: PAGE_TYPE.ACCOUNT,
+			});
 		} else {
 			Router.replace('/');
 		}
@@ -140,11 +142,11 @@ class ProfilePageElements extends React.Component {
 	getLeftNavigationSection = () => {
 		const activeTab = this.getActiveTab();
 		const {
-			location: {
-				query: { lang },
-			},
+			location,
 			user,
 		} = this.props;
+		const {query} = location;
+		const {lang} = query;
 		const { affiliateDetails, userProfileType } = user;
 		return (
 			<div className='profile-left-navigation'>
@@ -152,56 +154,46 @@ class ProfilePageElements extends React.Component {
 					{this.getUserImage()}
 					<div className='navigation-links-wrapper'>
 						<div className='nav-links'>
-							<div
-								className={
-									activeTab === PROFILE_PAGE_TAB.BOOKING
-										? 'one-tab active'
-										: 'one-tab'
-								}
-								onClick={() =>
-									Router.replace(
-										`${
-											lang ? '/[lang]' : ''
-										}/profile/[profileTypePage]`,
-										`${lang ? `/${lang}` : ''}/profile/${
-											PROFILE_PAGE_TAB.BOOKING
-										}`,
-									)
-								}
+							<Link
+								href={{ pathname: `${lang ? '/[lang]' : ''}/profile/[profileTypePage]`, query }}
+								as={{ pathname: `${lang ? `/${lang}` : ''}/profile/${PROFILE_PAGE_TAB.BOOKING}`, query }}
 							>
-								<div className='svg-icon need-stroke'>
-									{this.getSvg('reservations')}
+								<div
+									className={
+										activeTab === PROFILE_PAGE_TAB.BOOKING
+											? 'one-tab active'
+											: 'one-tab'
+									}
+								>
+									<div className='svg-icon need-stroke'>
+										{this.getSvg('reservations')}
+									</div>
+									<div className='text'>
+										<LSpan>
+											{strings.UPP_TABS.RESERVATIONS}
+										</LSpan>
+									</div>
 								</div>
-								<div className='text'>
-									<LSpan>
-										{strings.UPP_TABS.RESERVATIONS}
-									</LSpan>
-								</div>
-							</div>
-							<div
-								className={
-									activeTab === PROFILE_PAGE_TAB.CREDITS
-										? 'one-tab active'
-										: 'one-tab'
-								}
-								onClick={() =>
-									Router.replace(
-										`${
-											lang ? '/[lang]' : ''
-										}/profile/[profileTypePage]`,
-										`${lang ? `/${lang}` : ''}/profile/${
-											PROFILE_PAGE_TAB.CREDITS
-										}`,
-									)
-								}
+							</Link>
+							<Link
+								href={{ pathname: `${lang ? '/[lang]' : ''}/profile/[profileTypePage]`, query }}
+								as={{ pathname: `${lang ? `/${lang}` : ''}/profile/${PROFILE_PAGE_TAB.CREDITS}`, query }}
 							>
-								<div className='svg-icon need-stroke'>
-									{this.getSvg('wallet')}
+								<div
+									className={
+										activeTab === PROFILE_PAGE_TAB.CREDITS
+											? 'one-tab active'
+											: 'one-tab'
+									}
+								>
+									<div className='svg-icon need-stroke'>
+										{this.getSvg('wallet')}
+									</div>
+									<div className='text'>
+										<LSpan>{strings.UPP_TABS.CREDITS}</LSpan>
+									</div>
 								</div>
-								<div className='text'>
-									<LSpan>{strings.UPP_TABS.CREDITS}</LSpan>
-								</div>
-							</div>
+							</Link>
 							{userProfileType === 'AFFILIATE' &&
 							affiliateDetails.get('markUpEnabled') === true ? (
 								<div
@@ -372,8 +364,9 @@ class ProfilePageElements extends React.Component {
 	validateTab = () => {
 		const {
 			params: { profileTypePage, lang },
+			location
 		} = this.props;
-		const { query } = this.props.location;
+		const { query, asPath } = location;
 		const validTab =
 			profileTypePage &&
 			Object.values(PROFILE_PAGE_TAB).includes(profileTypePage)
@@ -447,8 +440,9 @@ const mapStateToProps = state => {
 
 const mapDispatchToProps = dispatch => ({
 	onMountDispatch({ cityCode, cookies }) {
-		dispatch(changePage(PAGE_TYPES.PROFILE_PAGE));
+		dispatch(changePage(PAGE_TYPE.ACCOUNT));
 		dispatch(fetchUserDetails({ cookies }));
+		dispatch(fetchOrderStatus());
 		dispatch(fetchCurrencies());
 		if (cityCode) {
 			dispatch(

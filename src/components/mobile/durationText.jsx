@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import EmbedSVG from 'Components/core/common/embedSVG';
+import EmbedSVG from '../common/embedSVG';
 import { getDuration } from 'Utils/variantUtils';
 
 class DurationText extends React.PureComponent {

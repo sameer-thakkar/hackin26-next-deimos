@@ -1,8 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Cookies } from 'react-cookie';
 import { connect } from 'react-redux';
-import { browserHistory } from 'react-router';
+import Router from 'next/router';
 import { List } from 'immutable';
 import { notFound } from 'Server/errors';
 import { REFERRAL_LOGIN, SORT_TYPE } from 'Constants/constants';
@@ -20,7 +19,6 @@ import { getApiBaseUrl } from 'Utils/urlUtils';
 import LocalStore from 'Utils/localStoreUtils';
 import StringUtils from 'Utils/stringUtils';
 import ImageUtils from 'Utils/imageUtils';
-import Analytics from 'Utils/analytics';
 
 class ReferralPageElements extends React.PureComponent {
 	static propTypes = {
@@ -36,7 +34,7 @@ class ReferralPageElements extends React.PureComponent {
 		productIds: PropTypes.instanceOf(List).isRequired,
 		topCategories: PropTypes.instanceOf(List).isRequired,
 		userStore: PropTypes.object,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
 	};
 
 	state = {
@@ -51,7 +49,6 @@ class ReferralPageElements extends React.PureComponent {
 			cookies,
 		} = this.props;
 		getReferralInformation(token);
-		Analytics.sendPageView({ pageType: Analytics.PageTypes.REFERRAL_PAGE });
 		onMountDispatch({ cookies });
 		this.setState({
 			appDownloadLink: `${getApiBaseUrl()}/invite/${token}`,
@@ -91,7 +88,7 @@ class ReferralPageElements extends React.PureComponent {
 					});
 				}
 				updateUserDetails({ cookies });
-				browserHistory.push('/');
+				Router.push('/');
 				onResetReferralUsageInformation();
 			})
 			.catch(err => {
@@ -155,7 +152,7 @@ const mapStateToProps = (state, ownProps) => {
 		topCategoryIds,
 		productIds,
 		referralStore: state.get('referralStore'),
-		token: ownProps.params.token,
+		token: ownProps.router.query.token,
 	};
 };
 
@@ -163,26 +160,26 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	onMountDispatch({ cookies }) {
 		dispatch(fetchCities());
 		dispatch(fetchUserDetails({ cookies }));
-		dispatch(fetchSuperCategoriesAll({ lang: ownProps.params.lang }));
+		dispatch(fetchSuperCategoriesAll({ lang: ownProps.router.query.lang }));
 		dispatch(
 			fetchProductList({
 				cityCode: 'DUBAI',
 				params: `sort-type=${SORT_TYPE.POPULARITY}`,
-				lang: ownProps.params.lang,
+				lang: ownProps.router.query.lang,
 			}),
 		);
 		dispatch(
 			fetchProductList({
 				cityCode: 'PARIS',
 				params: `sort-type=${SORT_TYPE.POPULARITY}`,
-				lang: ownProps.params.lang,
+				lang: ownProps.router.query.lang,
 			}),
 		);
 		dispatch(
 			fetchProductList({
 				cityCode: 'NEW_YORK',
 				params: `sort-type=${SORT_TYPE.POPULARITY}`,
-				lang: ownProps.params.lang,
+				lang: ownProps.router.query.lang,
 			}),
 		);
 	},

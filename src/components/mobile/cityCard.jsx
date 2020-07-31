@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import LazyImage from 'Components/core/common/lazyImage';
+import LazyImage from '../common/lazyImage';
 
 /**
  * City card component throughout the app
@@ -23,8 +23,9 @@ class CityCard extends React.Component {
 		>
 			<a className='category-card-link-wrapper block'>
 				<div
-					className={`city-card-wrapper ${this.props.className ||
-						''}`}
+					className={`city-card-wrapper ${
+						this.props.className || ''
+					}`}
 				>
 					<div className='city-card'>
 						<LazyImage

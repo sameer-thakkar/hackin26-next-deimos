@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import NoTailArrow from '../common/noTailArrow';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 class TimesHeader extends React.Component {

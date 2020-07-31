@@ -19,9 +19,9 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
 import {
 	ContentWrapper,
+	FilterWrapper,
 	H2,
 	H3,
-	FilterWrapper,
 	Markdown,
 } from 'Components/common/covid19Travel/elements';
 import DayToursCarousel from 'Components/common/covid19Travel/dayToursCarousel';
@@ -142,7 +142,7 @@ const GraphWrapper = styled.div`
 
 const filterAttractionData = ({ attractions, filter }) => {
 	return {
-		open: attractions.open.filter((item) => {
+		open: attractions.open.filter(item => {
 			if (
 				(filter.city.value === 'All' ||
 					item.fields['City Name'] === filter.city.value) &&
@@ -151,7 +151,7 @@ const filterAttractionData = ({ attractions, filter }) => {
 			)
 				return true;
 		}),
-		reopening: attractions.reopening.filter((item) => {
+		reopening: attractions.reopening.filter(item => {
 			if (
 				(filter.city.value === 'All' ||
 					item.fields['City Name'] === filter.city.value) &&
@@ -160,7 +160,7 @@ const filterAttractionData = ({ attractions, filter }) => {
 			)
 				return true;
 		}),
-		closed: attractions.closed.filter((item) => {
+		closed: attractions.closed.filter(item => {
 			if (
 				(filter.city.value === 'All' ||
 					item.fields['City Name'] === filter.city.value) &&
@@ -250,15 +250,15 @@ const CountryPage = ({
 	});
 
 	let categories = [];
-	attractionData.attractions.open.forEach((item) => {
+	attractionData.attractions.open.forEach(item => {
 		if (item.fields['City Name'] === filter.city.value)
 			categories.push(item.fields.Category);
 	});
-	attractionData.attractions.closed.forEach((item) => {
+	attractionData.attractions.closed.forEach(item => {
 		if (item.fields['City Name'] === filter.city.value)
 			categories.push(item.fields.Category);
 	});
-	attractionData.attractions.reopening.forEach((item) => {
+	attractionData.attractions.reopening.forEach(item => {
 		if (item.fields['City Name'] === filter.city.value)
 			categories.push(item.fields.Category);
 	});
@@ -461,14 +461,14 @@ const CountryPage = ({
 							color='teal'
 							isSearchable={false}
 							options={[
-								...attractionData.cities.map((city) => ({
+								...attractionData.cities.map(city => ({
 									label: city,
 									value: city,
 								})),
 								{ label: 'All', value: 'All' },
 							]}
 							size={2}
-							handleChange={(selected) => {
+							handleChange={selected => {
 								setFilter({
 									city: selected,
 									category: { label: 'All', value: 'All' },
@@ -481,14 +481,14 @@ const CountryPage = ({
 							color='teal'
 							isSearchable={false}
 							options={[
-								...categories.map((category) => ({
+								...categories.map(category => ({
 									label: category,
 									value: category,
 								})),
 								{ label: 'All', value: 'All' },
 							]}
 							size={2}
-							handleChange={(selected) => {
+							handleChange={selected => {
 								setFilter({
 									city: filter.city,
 									category: selected,
@@ -683,15 +683,15 @@ CountryPage.getInitialProps = async ({ query: { country }, res }) => {
 	const countries = await fetch(
 		'https://api.airtable.com/v0/appCiV6q7KyN8meXg/Country%20Table?sort%5B0%5D%5Bfield%5D=Rank&sort%5B0%5D%5Bdirection%5D=desc',
 		{ headers: { Authorization: `Bearer ${AIRTABLE_API_KEY}` } },
-	).then((r) => r.json());
+	).then(r => r.json());
 
-	let topCountries = countries.records.map((country) => ({
+	let topCountries = countries.records.map(country => ({
 		name: country.fields.Country,
 		flagImage: country.fields.Flags ? country.fields.Flags[0] : null,
 	}));
 	topCountries = topCountries.splice(0, 30);
 
-	const [{ fields }] = countries.records.filter((record) => {
+	const [{ fields }] = countries.records.filter(record => {
 		if (
 			record.fields.Country &&
 			record.fields.Country.toLowerCase().split(' ').join('-') === country
@@ -708,12 +708,12 @@ CountryPage.getInitialProps = async ({ query: { country }, res }) => {
 					Authorization: `Bearer ${AIRTABLE_API_KEY}`,
 				},
 			},
-		).then((r) => r.json());
+		).then(r => r.json());
 
 		const citiesDataUrl = encodeURI(
 			`https://api.airtable.com/v0/appCiV6q7KyN8meXg/City Master Table?&filterByFormula=OR(${fields[
 				'Popular Cities'
-			].map((city) => {
+			].map(city => {
 				return `Name="${city}"`;
 			})})`,
 		);
@@ -722,13 +722,13 @@ CountryPage.getInitialProps = async ({ query: { country }, res }) => {
 			headers: {
 				Authorization: `Bearer ${AIRTABLE_API_KEY}`,
 			},
-		}).then((r) => r.json());
+		}).then(r => r.json());
 
-		attractions = attractions.filter((x) => x.fields);
+		attractions = attractions.filter(x => x.fields);
 
-		citiesData = citiesData.map((city) => {
+		citiesData = citiesData.map(city => {
 			if (!city.fields.Image) {
-				const temp = attractions.filter((attraction) => {
+				const temp = attractions.filter(attraction => {
 					if (attraction.fields['City Name'] === city.fields.Name)
 						return true;
 				});
@@ -743,28 +743,28 @@ CountryPage.getInitialProps = async ({ query: { country }, res }) => {
 			return city;
 		});
 
-		const cities = attractions.map((item) => {
+		const cities = attractions.map(item => {
 			return item.fields['City Name'];
 		});
 
 		const attractionData = {
 			cities: Array.from(new Set(cities)).sort(),
-			dayTours: attractions.filter((item) => {
+			dayTours: attractions.filter(item => {
 				if (item.fields['Sub-Category']?.includes('Day Tour'))
 					return true;
 			}),
 			attractions: {
-				open: attractions.filter((item) => {
+				open: attractions.filter(item => {
 					if (item.fields?.Status === 'Open') return true;
 				}),
-				reopening: attractions.filter((item) => {
+				reopening: attractions.filter(item => {
 					if (item.fields?.Status === 'Reopening Soon') return true;
 				}),
-				closed: attractions.filter((item) => {
+				closed: attractions.filter(item => {
 					if (item.fields?.Status === 'Closed') return true;
 				}),
 			},
-			virtualTours: attractions.filter((item) => {
+			virtualTours: attractions.filter(item => {
 				if (item.fields['Virtual Tour Link']) return true;
 			}),
 		};

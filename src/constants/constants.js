@@ -110,7 +110,6 @@ export const BOOKING_FLOW_SUBSTAGE = {
 export const BOOKING_FLOW_STAGES_WITH_HEADER = [
 	BOOKING_FLOW_STAGE.SVG_SELECT,
 	BOOKING_FLOW_STAGE.SVG_VARIANT,
-	BOOKING_FLOW_STAGE.SVG_CHECKOUT,
 ];
 
 export const BOOKING_STATUS = {
@@ -128,30 +127,40 @@ export const ORDER_STATUS_TYPES = {
 	UNCAPTURED: 'UNCAPTURED',
 };
 
-// Add more page types as and when required
-export const PAGE_TYPES = {
-	NON_CITY_FEED: 'NON_CITY_FEED',
-	CITY_FEED: 'CITY_FEED',
-	CITIES: 'CITIES',
-	REVIEWS: 'REVIEWS',
-	COLLECTIONS: 'COLLECTIONS',
+export const PAGE_TYPE = {
+	HOME: 'Home Page',
+	CITY: 'City Page',
 	TOUR_LIST: 'TOUR_LIST',
-	PRODUCT: 'PRODUCT',
-	PRODUCT_CARD: 'PRODUCT_CARD',
-	PRODUCT_CARD_LIST: 'PRODUCT_CARD_LIST',
-	BOOKING: 'BOOKING',
-	SEARCH_LIST: 'SEARCH_LIST',
-	ORDER_STATUS_PAGE: 'ORDER_STATUS_PAGE',
-	PROFILE_PAGE: 'PROFILE_PAGE',
-	USER_WISHLIST: 'USER_WISHLIST',
-	WISHLIST: 'WISHLIST',
-	PRIVACY_POLICY: 'PRIVACY_POLICY',
-	TERMS_OF_USE: 'TERMS_OF_USE',
-	NOT_FOUND: 'NOT_FOUND',
-	ERROR: 'ERROR',
-	APP_SHOWCASE: 'APP_SHOWCASE',
-	EMBED_CREATE: 'EMBED_CREATE',
-	HELP_PAGE: 'HELP_PAGE',
+	COLLECTION: 'Collection Page',
+	EXPERIENCE: 'Experience Page',
+	SEARCH: 'Search Page',
+	REVIEW: 'Review Page',
+	CITIES: 'Cities page',
+	PRODUCT_CARD: 'Product Card Page',
+	PRODUCT_CARD_LIST: 'Product Card List Page',
+	ORDER_STATUS: 'Order Status Page',
+	ABOUT_US: 'About Us Page',
+	ACCOUNT: 'Account Page',
+	WISHLIST: 'Wishlist Page',
+	PRIVACY_POLICY: 'Privacy Policy Page',
+	TERMS_OF_USE: 'Terms Of Use Page',
+	APP_SHOWCASE: 'App Showcase Page',
+	EMBED_CREATE: 'Embed Create Page',
+	HELP: 'Help Page',
+	BOOKING: 'Booking Page',
+	SELECT: 'Select Page',
+	VARIANT: 'Variant Page',
+	CHECKOUT: 'Checkout Page',
+	ORDER_CONFIRMATION: 'Order Confirmation Page',
+	REFERRAL: 'Referral Page',
+	SCHOLARSHIP: 'Scholarship Page',
+	ERROR: 'Error Page',
+	NOT_FOUND: 'Page Not Found',
+};
+
+export const COLLECTION_TYPE = {
+	CATEGORY: 'collection-v1',
+	SUPER_CATEGORY: 'collection-v2',
 };
 
 export const PROFILE_TYPE = {
@@ -211,25 +220,26 @@ export const GA_KEY_DEV = {
 export const GTM_KEY_PROD = {
 	COMMON: 'GTM-NPMNPB',
 };
-export const GTM_KEY_DEV = {
-	COMMON: 'GTM-W7V7MT',
-};
+
 export const GTM_AUTH_DEV = '8pwO-VJc8ITZdfyLd4gB9g';
 export const GTM_AUTH_PROD = 'gjKqx84Vs2f3zwF3HUVSdg';
 export const GTM_PREVIEW_DEV = 'env-305';
 export const GTM_PREVIEW_PROD = 'env-1';
 
-export const GTM_KEY_EXT = {
-	LTD: 'GTM-KRXWM4G',
+export const GTM_KEY_ONLINE_TICKETS_PROD = {
+	DESKTOP: 'GTM-WLT9C6T',
+	MOBILE: 'GTM-WLT9C6T',
 };
 
-export const VERO_KEY_PROD = {
-	DESKTOP: '300450182e697b785a4bcd13ba5f5484a4a01e3e',
-	MOBILE: '300450182e697b785a4bcd13ba5f5484a4a01e3e',
+export const GTM_ONLINE_TICKETS_AUTH_PROD = '';
+export const GTM_ONLINE_TICKETS_PREVIEW_PROD = '';
+
+export const GTM_KEY_DEV = {
+	COMMON: 'GTM-W7V7MT',
 };
-export const VERO_KEY_DEV = {
-	DESKTOP: 'd700cba5c72d4d343d13eab0b4df2731a1ac0237',
-	MOBILE: 'd700cba5c72d4d343d13eab0b4df2731a1ac0237',
+
+export const GTM_KEY_EXT = {
+	LTD: 'GTM-KRXWM4G',
 };
 
 export const SEGMENT_KEY_PROD = {
@@ -288,7 +298,10 @@ export const COOKIE = {
 	CONTENT_LANG: 'content_lang',
 	JPN_SESSION_ID: 'jet-privilege-number',
 	USER_AGENT: 'user-agent',
+	REDIRECTION_TO_NEXT_JS: 'redirection_to_nextjs',
+	DEBUG_MODE: 'debug_mode',
 	ORIGINAL_HOST_URL: 'original_host_url',
+	BOOKING_FLOW_SERVER_REDIRECTION: 'booking-flow-server-redirection',
 };
 
 export const CUSTOM_HEADER = {
@@ -307,21 +320,7 @@ export const SESSION_TIME = {
 
 export const MOBILE_SITE = 'mobile-site';
 
-export const APPBOY_KEY_PROD = {
-	DESKTOP: 'dc39fec0-c8e2-4929-94d4-1fd5c633b322',
-	MOBILE: 'c02d7c29-2301-47b4-b0d2-5aef1bc50fbd',
-};
-
-export const APPBOY_KEY_DEV = {
-	DESKTOP: '146d7e42-1164-4a2c-9334-486af8c5dfed',
-	MOBILE: 'dbc4eaa1-ac12-46f5-ab47-6471f39b78b9',
-};
-
 export const FEEFO_KEY = '07c36e8a-dad3-40ab-886f-78ead35cd87e';
-
-export const APPBOY_PERMISSION_PRIMER_KEY = 'push-primer';
-
-export const CHAT_POPUP_SHOWN = 'chat-popup-shown';
 
 export const SEO_META_DESC =
 	'✔ Best Price Guaranteed ✔ Last-minute deals ✔ User reviews ✔ Hassle-free booking process ✔ 24x7 Customer Support';
@@ -537,32 +536,19 @@ export const SESSION_COOKIE_NAME = 'session-id';
 
 export const HSID_COOKIE_NAME = 'h-sid';
 
-export const GMAPS_PARAMS = {
+export const GMAPS_PARAM = {
 	v: '3.exp',
 	key: 'AIzaSyASJdYx_PaF1NYURepT0FuEgqJIgy0wt30',
 };
 
-export const CHECKOUT_API_KEYS = {
-	TEST: 'pk_test_ca85d9e8-fcca-49bf-bc0c-9022130ecb7f',
-	PROD: {
-		DEFAULT: 'pk_c122c5c8-8f6a-4dbb-b4a1-9af09214e4e9',
-		UAE: 'pk_69b49477-a158-4c63-b7ad-e3c99327bb2b',
-	},
-};
-
-export const STRIPE_API_KEYS = {
-	TEST: 'pk_test_WjJ4W6hJSqRykL7ab9X03siy',
-	PROD: 'pk_live_1487WfnvYbjiOVa0wyuWxhpb',
-};
-
-export const SIFT_JS_KEYS = {
+export const SIFT_JS_KEY = {
 	TEST: '263038aa45',
 	PROD: 'e6f5f84411',
 };
 
-export const PAYMENT_GATEWAYS = {
+export const PAYMENT_GATEWAY_TYPE = {
+	CHECKOUT: 'CHECKOUT',
 	STRIPE: 'STRIPE',
-	CHECKOUT: { DEFAULT: 'CHECKOUT_DEFAULT', UAE: 'CHECKOUT_UAE' },
 };
 
 export const PAYMENT_METHOD = {
@@ -719,6 +705,11 @@ export const VARIANT_FLOW_TYPE = {
 	SINGLE_VARIANT_FLOW: 'single variant flow',
 };
 
+export const ANALYTICS_PLATFORM = {
+	DESKTOP: 'desktop',
+	MOBILE: 'mobile',
+};
+
 export const BANNER_POSITION = {
 	TOP: 'TOP',
 	BOTTOM: 'BOTTOM',
@@ -793,25 +784,27 @@ export const MAX_LENGTH_FOR_PHONE_NUMBER = 18;
 export const HEADOUT_SUPPORT_LINE = '+1 347-897-0100';
 
 export const CUSTOM_DIMENSIONS_KEYS = {
-	SIGNED_IN: 'signedIn',
-	HSID: 'h-sid',
-	CITY: 'city',
-	CURRENT_CITY_CODE: 'currentCityCode',
-	LANGUAGE: 'language',
-	LAST_VISITED_CATEGORY_ID: 'lastVisitedCategoryID',
-	LAST_VISITED_CATEGORY_NAME: 'lastVisitedCategoryName',
-	PRIMARY_CATEGORY_ID: 'primaryCategoryID',
-	PRIMARY_CATEGORY_NAME: 'primaryCategoryName',
-	PAGE_TYPE: 'pageType',
-	PAGE_ID: 'pageID',
-	CURRENCY: 'currency',
-	PRODUCT_NAME: 'productName',
-	USER_WALLET_CREDITS: 'userWalletCredits',
-	CART_VALUE: 'cartValue',
-	EXPERIENCE_PRICE: 'experiencePrice',
-	TOP_PRODUCT_IDS: 'top10Products',
-	TRAFFIC_ORIGIN_COUNTRY: 'trafficOriginCountry',
-	CARD_ORIGIN_COUNTRY: 'cardOriginCountry',
+	PLATFORM_NAME: 'Platform Name',
+	SIGNED_IN: 'Signed In',
+	HSID: 'HSID',
+	CITY: 'City',
+	LANGUAGE: 'Language',
+	DOMAIN: 'Domain',
+	PAGE_URL: 'Page Url',
+	CATEGORY_ID: 'Category ID',
+	CATEGORY_NAME: 'Category Name',
+	PRIMARY_CATEGORY_ID: 'Primary Category ID',
+	PRIMARY_CATEGORY_NAME: 'Primary Category Name',
+	PAGE_TYPE: 'Page Type',
+	PAGE_ID: 'Page ID',
+	CURRENCY: 'Currency',
+	PRODUCT_NAME: 'Product Name',
+	USER_WALLET_CREDITS: 'User Wallet Credits',
+	CART_VALUE: 'Cart Value',
+	EXPERIENCE_PRICE: 'Experience Price',
+	TRAFFIC_ORIGIN_COUNTRY: 'Traffic Origin Country',
+	CARD_ORIGIN_COUNTRY: 'Card Origin Country',
+	FLOW_TYPE: 'Flow Type',
 };
 
 export const LOCAL_STORAGE_VALID_RESPONSE_KEY = 'aq-valid-status';
@@ -1227,6 +1220,7 @@ export const QUERY_PARAM = {
 	TRACK_CONVERSION: 'trackConversion',
 	SELECTOR: 'selector',
 	RETAIN: 'retain',
+	DISCOUNTED_FUTURES: 'isDiscountedFutures',
 };
 
 export const HEADOUT_FROM_HOME = {
@@ -1243,6 +1237,47 @@ export const PRODUCT_TAG_TYPE = {
 	GIFT_CREDIT: 'GIFT_CREDIT',
 	DISCOUNTED_FUTURES: 'DISCOUNTED_FUTURE',
 	FUTURES: 'FUTURE',
+};
+
+export const CHECKOUT_SECTIONS = {
+	PAX_SELECTION: 'PAX_SELECTION',
+	BOOKING_SUMMARY_CARD: {
+		DATE_TIME_SECTION: 'BOOKING_SUMMARY_CARD_DATE_TIME_SECTION',
+		BOOSTER_SECTION: 'BOOSTER_SECTION',
+		PAX_INFORMATION: 'PAX_INFORMATION',
+		SUBSCRIPTION_SECTION: 'SUBSCRIPTION_SECTION',
+		VARIANT_INFO: 'VARIANT_INFO',
+		CASHBACK_SECTION: 'BOOKING_SUMMARY_CARD_CASHBACK',
+	},
+	USER_DETAILS_SECTION: {
+		SUB_TEXT: 'USER_DETAILS_SECTION_SUB_TEXT',
+		USER_FIELDS_PLACEHOLDER: 'USER_FIELDS_PLACEHOLDER',
+	},
+	PROMO_CODE_SECTION: 'PROMO_CODE_SECTION',
+	FOOTER_SUBSCRIPTION_SECTION: 'FOOTER_SUBSCRIPTION_SECTION',
+	CREDITS_TERM_AND_CONDITION: 'CREDITS_TERM_AND_CONDITION',
+};
+
+export const INFORMATION_BANNER_TYPE = {
+	CANCELLATION_INFO: 'CANCELLATION_INFO',
+	SELF_CREDITS: 'SELF_CREDITS',
+	GIFT_CREDITS: 'GIFT_CREDITS',
+	DISCOUNTED_FUTURES: 'DISCOUNTED_FUTURES',
+	DISCOUNTED_FUTURES_CONFIRMATION: 'DISCOUNTED_FUTURES_CONFIRMATION',
+};
+export const BLOG_LINK = 'https://blog.headout.com/';
+
+export const ANALYTICS_FLOW_TYPE = {
+	SINGLE_VARIANT: 'single-variant',
+	MULTI_VARIANT: 'multi-variant',
+	HIFI_SEATMAP: 'hifi-seatmap',
+	LOFI_SEATMAP: 'lofi-seatmap',
+	GIFT_CREDITS: 'gift-credits',
+};
+
+export const GIFT_CARD_USER_FIELDS = {
+	EMAIL: 'Gift Recipient Email',
+	NAME: 'Gift Recipient Name',
 };
 
 export const PURCHASE_AND_GIFT_CREDITS_GIFS = {
@@ -1265,61 +1300,21 @@ export const PURCHASE_AND_GIFT_CREDITS_IMAGES = {
 		'https://cdn-s3.headout.com/assets/images/headout-credits-page/coins.png',
 };
 
-export const BUY_HEADOUT_POPUP = {
-	LINK: 'https://www.headout.com/buy-gift-credits',
-	LOCAL_STORE_KEY: 'buy_headout_credits_closed',
-	WAIT_TIME: 10000,
+export const CREDITS_TERMS_AND_CONDITIONS_LINK = '/credits-policy';
+
+export const PLATFORM = {
+	QUERY: 'platform-source',
+	APPS: 'apps',
+	WEB: 'web',
 };
-
-export const SLAB_TAB = {
-	FIXED: 'FIXED',
-	CUSTOM: 'CUSTOM',
-};
-
-export const SLAB_DISCOUNT_CONTAINER_COLORS = [
-	'#FFFDE5',
-	'#FFFBCC',
-	'#DBFDDB',
-	'#F2FDEB',
-];
-
-export const SLAB_TEXT_DISCOUNT_COLORS = [
-	'#807400',
-	'#807400',
-	'#088943',
-	'#088943',
-];
-
-export const HEADOUT_BUY_CREDITS = {
-	LOCAL_SPLASH_SCREEN_KEY: 'buy_headout_credits_splash_screen',
-	LOCAL_SCROLL_DEPTH: 'buy_headout_credits_scroll_width',
-	IS_GIFT_CREDITS: 'is-gift-credits',
-};
-
-export const BUY_CREDITS_CATEGORIES_IDS = [
-	'1294',
-	'262',
-	'1664',
-	'47',
-	'189',
-	'1592',
-	'167',
-	'1878',
-	'212',
-	'229',
-	'191',
-	'243',
-	'1449',
-	'327',
-	'220',
-	'1876',
-	'511',
-	'1293',
-	'1642',
-	'1819',
-];
 
 export const DIGITAL_EXPERIENCE_CITY_CODE = 'DIGITAL_EXPERIENCES';
+
+export const BOOKING_TYPE = {
+	QUERY: 'booking-type',
+	NORMAL: 'normal-booking-type',
+	DISCOUNTED_FUTURES: 'df-booking-type',
+};
 
 export const DISCOUNTED_FUTURES_GIFS = {
 	GO_ANYTIME: 'https://cdn-s3.headout.com/assets/gif/rocket.gif',
@@ -1339,6 +1334,12 @@ export const DISCOUNTED_FUTURES_WORKING_STEPS = {
 	REDEEM: 3,
 };
 
+export const DISCOUNTED_FUTURES_CONFIRMATION_WORKING_STEPS = {
+	LINK: 1,
+	TIMING: 2,
+	VISIT: 3,
+};
+
 export const DISCOUNTED_FUTURE_IMAGES_SECTION = {
 	MOUNTAIN:
 		'https://cdn-s3.headout.com/assets/images/discounted-futures/mountain.png',
@@ -1352,6 +1353,11 @@ export const DISCOUNTED_FUTURE_IMAGES_SECTION = {
 		'https://cdn-s3.headout.com/assets/images/discounted-futures/experience.png',
 	ADVENTURE:
 		'https://cdn-s3.headout.com/assets/images/discounted-futures/adventure.png',
+};
+
+export const SELECT_SCREEN_SECTIONS = {
+	DATE: 'SELECT_SCREEN_SECTION_DATE',
+	TIME: 'SELECT_SCREEN_SECTION_TIME',
 };
 
 export const SAFETY_BANNERS_TYPE = {
@@ -1459,6 +1465,60 @@ export const CLUBBED_SAFETY_TAGS = {
 		SAFETY_DETAILS_TYPE.SAFETY_RESTRICTED_CAPACITY_NO_GROUPS,
 	],
 };
+
+export const BUY_HEADOUT_POPUP = {
+	LINK: 'https://www.headout.com/buy-gift-credits',
+	LOCAL_STORE_KEY: 'buy_headout_credits_closed',
+	WAIT_TIME: 10000,
+};
+
+export const SLAB_TAB = {
+	FIXED: 'FIXED',
+	CUSTOM: 'CUSTOM',
+};
+
+export const SLAB_DISCOUNT_CONTAINER_COLORS = [
+	'#FFFDE5',
+	'#FFFBCC',
+	'#DBFDDB',
+	'#F2FDEB',
+];
+
+export const SLAB_TEXT_DISCOUNT_COLORS = [
+	'#807400',
+	'#807400',
+	'#088943',
+	'#088943',
+];
+
+export const HEADOUT_BUY_CREDITS = {
+	LOCAL_SPLASH_SCREEN_KEY: 'buy_headout_credits_splash_screen',
+	LOCAL_SCROLL_DEPTH: 'buy_headout_credits_scroll_width',
+	IS_GIFT_CREDITS: 'is-gift-credits',
+};
+
+export const BUY_CREDITS_CATEGORIES_IDS = [
+	'1294',
+	'262',
+	'1664',
+	'47',
+	'189',
+	'1592',
+	'167',
+	'1878',
+	'212',
+	'229',
+	'191',
+	'243',
+	'1449',
+	'327',
+	'220',
+	'1876',
+	'511',
+	'1293',
+	'1642',
+	'1819',
+];
 
 export const PRISMIC_CUSTOM_TYPES = {
 	HO_CATEGORY_CONTENT: 'ho_category_content',

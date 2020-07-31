@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from '../core/common/embedSVG';
+import EmbedSvg from '../common/embedSVG';
 import { strings } from 'Constants/strings';
 
 class SeatmapSeatDetails extends React.Component {

@@ -1,25 +1,26 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { connect } from 'react-redux';
 import PaymentCardComponent from './paymentCardComponent';
 import BookingUtils from 'Utils/bookingUtils';
-import ProductUtils from 'Utils/productUtils';
-import Analytics from 'Utils/analytics';
 import { validateBookingData } from 'Utils/validationUtils';
-import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
+import { ProductMainCheckout as ProductMainCheckoutBase } from '../common/productMainCheckout';
 import CheckoutDetailsComponent from './checkoutDetailsComponent';
-import { notify } from 'Components/core/common/notify';
+import { notify } from '../common/notify';
 import CashbackEligible from './cashbackEligible';
 import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
 import ProductFooterButton from './productFooterButton';
-import EmbedSvg from 'Components/core/common/embedSVG';
-import ApplePay from 'Components/core/common/applePay';
+import EmbedSvg from '../common/embedSVG';
+import ApplePay from '../common/applePay';
 import CancellationBadge from './cancellationBadge';
 import WhyHeadoutStrip from './whyHeadoutStrip';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { BOOKING_STATUS, PAYMENT_METHOD } from 'Constants/constants';
-import Conditional from 'Components/core/common/conditional';
-import { showCashbackInfoSection } from 'Utils/hostUtils';
+import Conditional from '../common/conditional';
+import ProductPageSvg from 'Static/svg/product.svg';
+import { getDomainConfig } from 'Utils/stateUtils';
+import { isNormalUser } from 'Utils/userUtils';
 
 class ProductMainPayment extends ProductMainCheckoutBase {
 	static propTypes = {
@@ -40,6 +41,7 @@ class ProductMainPayment extends ProductMainCheckoutBase {
 		availableSeatsMap: PropTypes.object,
 		onContinueToPay: PropTypes.func,
 		bookingFlowStage: PropTypes.string,
+		showCashbackInfo: PropTypes.bool.isRequired,
 	};
 
 	state = {
@@ -47,11 +49,8 @@ class ProductMainPayment extends ProductMainCheckoutBase {
 		showPaymentCard: true,
 	};
 
-	productPageSvg = require('Static/svg/product.svg');
-
 	componentDidMount() {
 		super.componentDidMount();
-		this.sendAnalyticEvents();
 		this.makeSettingsForSurvey(this.props);
 	}
 
@@ -152,6 +151,7 @@ class ProductMainPayment extends ProductMainCheckoutBase {
 			onYearChange,
 			onAddressChange,
 			paymentCard,
+			showCashbackInfo,
 		} = this.props;
 		const { showPaymentCard, forceValidate } = this.state;
 		const bookingStatus = booking.getIn(['bookingResponse', 'status']);
@@ -194,7 +194,8 @@ class ProductMainPayment extends ProductMainCheckoutBase {
 					if={
 						cashbackAmountAsString &&
 						cashbackAmount > 0 &&
-						showCashbackInfoSection(cookies, host)
+						isNormalUser(cookies) &&
+						showCashbackInfo
 					}
 				>
 					<CashbackEligible
@@ -223,12 +224,12 @@ class ProductMainPayment extends ProductMainCheckoutBase {
 						</div>
 					</Conditional>
 					<div className='secure-ssl-text'>
-						<EmbedSvg path={this.productPageSvg} symbolID='lock' />
+						<EmbedSvg path={ProductPageSvg} symbolID='lock' />
 						<LSpan>{strings.PMP_TRUST_ENCRYPTION}</LSpan>
 					</div>
 					<div className='secure-code-svg'>
 						<EmbedSvg
-							path={this.productPageSvg}
+							path={ProductPageSvg}
 							symbolID='secure-code'
 						/>
 					</div>
@@ -247,24 +248,10 @@ class ProductMainPayment extends ProductMainCheckoutBase {
 			</div>
 		);
 	}
-
-	sendAnalyticEvents() {
-		// do not call super here
-		const { product, booking } = this.props;
-		const productProperties = ProductUtils.getProductPropertiesForAnalytics(
-			product,
-		);
-		const { selectedDate, selectedTime, selectedTourId } = booking;
-		const checkoutProperties = {
-			tourId: selectedTourId,
-			itineraryDateTime: `${selectedDate} ${selectedTime}`,
-		};
-
-		Analytics.sendPageView({
-			pageType: Analytics.PageTypes.PAYMENT_SCREEN,
-			properties: Object.assign(productProperties, checkoutProperties),
-		});
-	}
 }
 
-export default ProductMainPayment;
+const mapStateToProps = state => ({
+	showCashbackInfo: getDomainConfig(state, ['showCashbackInfo']),
+});
+
+export default connect(mapStateToProps, null)(ProductMainPayment);

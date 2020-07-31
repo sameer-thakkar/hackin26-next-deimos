@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import DateUtils from 'Utils/dateUtils';
 import Gen from 'Utils/gen';
@@ -10,12 +11,12 @@ import {
 	isSeatmap,
 } from 'Utils/bookingFlowUtils';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import EmbedSVG from 'Components/core/common/embedSVG';
-import Conditional from 'Components/core/common/conditional';
-import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
-import searchIconSvg from 'Static/svg/feed-page.svg';
+import LSpan from '../common/localizedTags/localizedSpan';
+import EmbedSVG from '../common/embedSVG';
+import SearchIconSvg from 'Static/svg/feed-page.svg';
 import { strings } from 'Constants/strings';
+import { getDomainConfig } from 'Utils/stateUtils';
+import Conditional from 'Components/common/conditional';
 
 class BookingFlowHeader extends React.Component {
 	getStep = () => {
@@ -40,7 +41,6 @@ class BookingFlowHeader extends React.Component {
 				case BOOKING_FLOW_STAGE.SVG_VARIANT:
 				case BOOKING_FLOW_STAGE.SEATMAP_VARIANT:
 					return 2;
-				case BOOKING_FLOW_STAGE.SVG_CHECKOUT:
 				case BOOKING_FLOW_STAGE.SEATMAP_CHECKOUT:
 					return 3;
 				default:
@@ -79,7 +79,7 @@ class BookingFlowHeader extends React.Component {
 	};
 
 	render() {
-		const { host } = this.props;
+		const { showHelpLink } = this.props;
 		return (
 			<div className='booking-flow-header-wrapper'>
 				<div className='booking-flow-header-container'>
@@ -92,11 +92,11 @@ class BookingFlowHeader extends React.Component {
 						</LSpan>
 					</div>
 				</div>
-				<Conditional if={!isNonHeadoutWhitelabel({ host })}>
+				<Conditional if={showHelpLink}>
 					<Link prefetch={false} href={'/help'} to={'/help'}>
 						<a className='header-chat-button' href={'/help'}>
 							<EmbedSVG
-								path={searchIconSvg}
+								path={SearchIconSvg}
 								symbolID='help-icon-mobile'
 							/>
 						</a>
@@ -113,6 +113,11 @@ BookingFlowHeader.propTypes = {
 	pricing: PropTypes.object,
 	booking: PropTypes.object,
 	host: PropTypes.string.isRequired,
+	showHelpLink: PropTypes.bool.isRequired,
 };
 
-export default BookingFlowHeader;
+const mapStateToProps = state => ({
+	showHelpLink: getDomainConfig(state, ['showHelpLink']),
+});
+
+export default connect(mapStateToProps, null)(BookingFlowHeader);

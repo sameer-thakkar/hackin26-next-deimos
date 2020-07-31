@@ -1,20 +1,16 @@
 /* Node Dependencies */
 import React from 'react';
-
 /* Components/Containers */
 import PurchaseAndGiftCreditsDesktop from 'Containers/desktop/purchaseAndGiftCredits';
 import PurchaseAndGiftCreditsMobile from 'Containers/mobile/purchaseAndGiftCredits';
-
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getBaseUrl, getCurrentUrl } from 'Utils/urlUtils';
 import { hasValidCurrencyCode } from 'Utils/bookingFlowUtils';
-
 /* Actions/Thunks*/
 import { fetchCreditsDiscountedSlabs } from 'Thunks/creditsDiscountedSlabs';
 import { changeCurrency } from 'Actions/currency';
 import { fetchCategoriesByIds } from 'Thunks/category';
-
 /* Constants */
 import { BUY_CREDITS_CATEGORIES_IDS } from 'Constants/constants';
 

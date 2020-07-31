@@ -6,6 +6,7 @@ class DateUtils {
 	 * Converts the given date to format provided
 	 * @param date jsDate or any date string that can be parsed by Date.parse() in javascript
 	 * @param formatAsString reference: https://github.com/felixge/node-dateformat
+	 * @param timeZone City Timezone
 	 */
 	static format(date, formatAsString, timeZone) {
 		return dateFormat(date, formatAsString, timeZone);
@@ -126,10 +127,9 @@ class DateUtils {
 		return moment(a.key, 'H:m:s').unix() - moment(b.key, 'H:m:s').unix();
 	}
 
-	static formatInMonthTitleFormat = (date) =>
-		moment(date).format('MMMM YYYY');
+	static formatInMonthTitleFormat = date => moment(date).format('MMMM YYYY');
 
-	static formatToInventoryTime = (time) =>
+	static formatToInventoryTime = time =>
 		moment(time, 'HH:mm').format('HH:mm:ss');
 
 	static getLastAndFirstDayOfMonthAndYear = (year, month, isLastDayDate) =>
@@ -141,15 +141,25 @@ class DateUtils {
 			),
 		).format('YYYY-MM-DD');
 
-	static compareTime(a, b, date) {
-		return Date.parse(`${date} ${a}`) > Date.parse(`${date} ${b}`);
+	static compareTime = (a, b, date) =>
+		Date.parse(`${date} ${a}`) > Date.parse(`${date} ${b}`);
+
+	static computeDaysTillExperience = (experienceDate, timeZone) =>
+		moment(experienceDate).diff(moment().tz(timeZone), 'days');
+
+	static getDurationInHours = duration => Math.round(duration / 60);
+
+	static getLocalTimezoneSuffix() {
+		const timezoneSuffix = moment.tz(moment.tz.guess()).zoneAbbr();
+		const finalSuffix = isNaN(parseInt(timezoneSuffix, 0))
+			? timezoneSuffix
+			: `UTC${moment().format('Z')}`;
+		return ` (${finalSuffix})`;
 	}
 
-	static getDurationInHours = (duration) => Math.round(duration / 60);
-
-	static getDateAfterXDays = (days) => {
-		return DateUtils.format(moment().add(days, 'days'), 'mmmm d, yyyy');
-	};
+	static getLocalTimezone() {
+		return moment.tz.guess();
+	}
 
 	static toLocalDateTime = (dateStr, timeStr, originalTimezone) => {
 		const dateObj = moment
@@ -161,13 +171,24 @@ class DateUtils {
 		};
 	};
 
-	static getLocalTimezoneSuffix() {
-		const timezoneSuffix = moment.tz(moment.tz.guess()).zoneAbbr();
-		const finalSuffix = isNaN(parseInt(timezoneSuffix, 0))
-			? timezoneSuffix
-			: `UTC${moment().format('Z')}`;
-		return ` (${finalSuffix})`;
-	}
+	static datetimeStrToTimezone = ({
+		dateStr,
+		timeStr,
+		targetTimezone,
+		originalTimezone,
+	}) => {
+		const dateObj = moment
+			.tz(`${dateStr} ${timeStr}`, originalTimezone)
+			.tz(targetTimezone);
+		return {
+			date: dateObj.format('YYYY-MM-DD'),
+			time: dateObj.format('HH:mm:ss'),
+		};
+	};
+
+	static getDateAfterXDays = days => {
+		return DateUtils.format(moment().add(days, 'days'), 'mmmm d, yyyy');
+	};
 }
 
 export default DateUtils;

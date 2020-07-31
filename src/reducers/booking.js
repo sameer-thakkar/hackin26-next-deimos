@@ -214,7 +214,7 @@ export const bookings = (
 		}
 		case ActionTypes.SET_USER_FIELD_VALUES: {
 			const { id, userFieldValues } = action;
-			const { name, email, phone } = userFieldValues;
+			const { name, email, phone, gifteeEmailAddress } = userFieldValues;
 			let booking = state.get(id);
 			if (booking) {
 				const { userFields } = booking;
@@ -230,10 +230,16 @@ export const bookings = (
 					userFields,
 					FIELD_NAME.PHONE,
 				);
-				const updatedUserFields = userFields
+				let updatedUserFields = userFields
 					.setIn([0, nameIndex, 'value'], name)
 					.setIn([0, emailIndex, 'value'], email)
 					.setIn([0, phoneIndex, 'value'], phone);
+				if (gifteeEmailAddress) {
+					updatedUserFields = updatedUserFields.setIn(
+						[0, 3, 'value'],
+						gifteeEmailAddress,
+					);
+				}
 				booking = booking.set('userFields', updatedUserFields);
 			} else {
 				throw new Error('Booking object not set');

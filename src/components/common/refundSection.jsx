@@ -1,13 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import LH2 from 'Components/core/common/localizedTags/localizedHeading2';
-import LP from 'Components/core/common/localizedTags/localizedParagraph';
+import LH2 from './localizedTags/localizedHeading2';
+import LP from './localizedTags/localizedParagraph';
 import { strings } from 'Constants/strings';
 import {
 	LOCAL_STORE_CREDIT_REFUND_KEYS,
 	REFUND_STATE,
 } from 'Constants/constants';
-import RefundButton from 'Components/common/refundButton';
+import RefundButton from './refundButton';
 import LocalStore from 'Utils/localStoreUtils';
 
 class RefundSection extends React.Component {

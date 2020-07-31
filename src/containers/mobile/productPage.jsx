@@ -1,4 +1,5 @@
 import React from 'react';
+import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import withCookies from 'HOC/withCookies';
@@ -6,16 +7,16 @@ import ProductPageBase, {
 	connectProductPage,
 	handleDiscountedFuturesCTA,
 } from '../common/productPage';
-import LazyGMap, { GMap } from 'Components/core/common/lazyGMap';
+import LazyGMap, { GMap } from 'Components/common/lazyGMap';
 import ProductOverview from 'Components/mobile/productOverview';
-import DangerousHTML from 'Components/core/common/dangerousHTML';
+import DangerousHTML from 'Components/common/dangerousHTML';
 import HtmlSection from 'Components/common/htmlSection';
 import ReviewSection from 'Components/mobile/reviewSection';
 import ProductUtils from 'Utils/productUtils';
 import { removeBodyScroll } from 'Utils/scrollUtils';
 import {
 	CUSTOM_DIMENSIONS_KEYS,
-	PAGE_TYPES,
+	PAGE_TYPE,
 	SAFETY_BANNERS_TYPE,
 } from 'Constants/constants';
 import Banner from 'Models/banner';
@@ -24,36 +25,39 @@ import ContentOverlay from 'Components/mobile/contentOverlay';
 import CustomHeader from 'Components/mobile/customHeader';
 import SimpleHeader from 'Components/mobile/simpleHeader';
 import ContentBookButton from 'Components/mobile/contentBookButton';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import EmbedSvg from 'Components/common/embedSVG';
 import ProductCardGrid from 'Components/mobile/productCardGrid';
 import ReviewUtils from 'Utils/reviewUtils';
-import PageLoader from 'Components/core/common/pageLoader';
-import ProductAnalytics from 'Components/common/productAnalytics';
-import ReadMoreBox from 'Components/core/common/readMoreBox';
+import PageLoader from 'Components/common/pageLoader';
+import ReadMoreBox from 'Components/common/readMoreBox';
 import Summary from 'Components/common/summary';
 import MissingAnyInfo from 'Components/common/missingAnyInfo';
 import UserStories from './userStories';
 import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import Analytics from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
 import ProductSvg from 'Static/svg/product.svg';
+import {
+	sendVariableToDataLayer,
+	trackEvent,
+	trackPageView,
+} from 'Utils/analytics';
+import { updateUserAttributes } from 'Actions/user';
 import Alert from 'Components/mobile/alert';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from 'Components/common/conditional';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import FloatingRibbon from 'Components/common/productCardRibbon';
 import FuturesBookingCard from 'Components/mobile/futuresBookingCard';
-import Modal from 'Components/core/common/modal';
+import Modal from 'Components/common/modal';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
 import ProductPriceSection from 'Components/mobile/productPriceSection';
-import LP from 'Components/core/common/localizedTags/localizedParagraph';
+import LP from 'Components/common/localizedTags/localizedParagraph';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
-import { withRouter } from 'next/router';
 import SafeBanner from 'Components/common/safeBanner';
 import SafeFlag from 'Components/common/safeFlag';
 import DateUtils from 'Utils/dateUtils';
-import RenderOneOf from 'Components/core/common/renderOneOf';
+import RenderOneOf from 'Components/common/renderOneOf';
 
 class ProductPageElements extends ProductPageBase {
 	static propTypes = {
@@ -80,7 +84,6 @@ class ProductPageElements extends ProductPageBase {
 
 	componentDidMount() {
 		super.componentDidMount();
-		this.sendAnalyticEvents();
 		const { router, onOpenSafetyDetailsModal } = this.props;
 		const {
 			query: { safeModalActive },
@@ -88,6 +91,7 @@ class ProductPageElements extends ProductPageBase {
 		if (safeModalActive) {
 			onOpenSafetyDetailsModal();
 		}
+		this.sendAnalyticsEvents();
 	}
 
 	componentWillUnmount() {
@@ -111,13 +115,13 @@ class ProductPageElements extends ProductPageBase {
 		if (typeof window !== 'undefined') {
 			const { protocol, hostname } = window.location;
 			window.location = `${protocol}//${hostname}${getBookingFlowUrl({
-				productId: id,
+				id,
 				lang,
 			})}`;
 		}
 	};
 
-	handleNextStepModalClick = (val) => {
+	handleNextStepModalClick = val => {
 		this.setState({
 			openNextStepModal: val,
 		});
@@ -127,7 +131,7 @@ class ProductPageElements extends ProductPageBase {
 		const { product } = this.props;
 		const { imageUploads } = product;
 		return imageUploads.map(
-			(image) =>
+			image =>
 				new Banner({
 					imageUrl: image.get('url'),
 					redirectUrl: '',
@@ -254,7 +258,7 @@ class ProductPageElements extends ProductPageBase {
 					<BannerCarousel
 						banners={this.getBanners()}
 						className='photos-overlay-banner'
-						pageType={PAGE_TYPES.PRODUCT}
+						pageType={PAGE_TYPE.EXPERIENCE}
 					/>
 				</div>
 			</div>
@@ -265,29 +269,36 @@ class ProductPageElements extends ProductPageBase {
 		this.setOverlay(header, body, null, 'black-header');
 	};
 
-	sendAnalyticEvents = () => {
-		const { product } = this.props;
+	sendAnalyticsEvents = () => {
+		const { product, currentCity } = this.props;
 		// product might not exist on navigation from one product to another
-		if (!product) {
+		if (!product || !currentCity) {
 			return;
 		}
 		const { id } = product;
+		const { displayName: cityName } = currentCity;
 		const primaryCategoryName = ProductUtils.getPrimaryCategoryName(
 			product,
 		);
 		const primaryCategoryId = ProductUtils.getPrimaryCategoryId(product);
-		Analytics.sendVariableToDataLayer({
+		sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_CATEGORY_NAME,
 			value: primaryCategoryName,
 		});
-		Analytics.sendVariableToDataLayer({
+		sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_CATEGORY_ID,
 			value: primaryCategoryId,
 		});
-		// Analytics Mobile Events # Experience Viewed
-		Analytics.trackEvent({
-			eventName: 'Experience Viewed',
-			tourGroupID: id,
+		trackPageView({
+			pageType: PAGE_TYPE.EXPERIENCE,
+		});
+		trackEvent({
+			eventName: 'Experience Details Viewed',
+			'Tour Group ID': id,
+		});
+		updateUserAttributes({
+			lastCityViewed: cityName,
+			lastProductViewed: id,
 		});
 	};
 
@@ -300,7 +311,6 @@ class ProductPageElements extends ProductPageBase {
 			reviews,
 			topReviews,
 			helmetFunctions,
-			currentCity,
 			similarProductIds,
 			cookies,
 			onOpenDiscountedFuturesModal,
@@ -387,7 +397,7 @@ class ProductPageElements extends ProductPageBase {
 							banners={this.getBanners()}
 							className='main-page-banner'
 							onClick={this.showPhotosOverlay}
-							pageType={PAGE_TYPES.PRODUCT}
+							pageType={PAGE_TYPE.EXPERIENCE}
 						/>
 					</div>
 				) : null}
@@ -612,7 +622,7 @@ class ProductPageElements extends ProductPageBase {
 						) : null}
 						{topUserReviews.size > 0 ? (
 							<ReviewSection
-								ref={(node) => {
+								ref={node => {
 									this.reviewSection = node;
 								}}
 								onShowMoreClick={this.showReviewsOverlay}
@@ -760,12 +770,6 @@ class ProductPageElements extends ProductPageBase {
 						</div>
 					</div>
 				</ContentOverlay>
-				{product && currentCity ? (
-					<ProductAnalytics
-						product={product}
-						currentCity={currentCity}
-					/>
-				) : null}
 			</div>
 		);
 	}

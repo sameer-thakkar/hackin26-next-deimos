@@ -1,11 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import moment from 'moment';
-import { notify } from 'Components/core/common/notify';
+import { notify } from '../common/notify';
 /* Const */
 import { strings } from 'Constants/strings';
 /* Comp */
-import Lspan from 'Components/core/common/localizedTags/localizedSpan';
+import Lspan from '../common/localizedTags/localizedSpan';
 
 // const displayMode = {AVAILABLE, UNAVAILABLE, SOLD_OUT};
 
@@ -32,10 +32,7 @@ class DateButton extends React.PureComponent {
 	 * */
 	getDayName = momentDate => {
 		const today = moment().startOf('day');
-		const tomorrow = today
-			.clone()
-			.add(1, 'days')
-			.startOf('day');
+		const tomorrow = today.clone().add(1, 'days').startOf('day');
 		if (momentDate.isSame(today, 'd')) {
 			return strings.VPDB_TODAY;
 		}

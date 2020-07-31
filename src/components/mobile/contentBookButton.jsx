@@ -4,7 +4,7 @@ import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import StateUtils from 'Utils/stateUtils';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 class ContentBookButtonElements extends React.Component {
@@ -54,7 +54,7 @@ class ContentBookButtonElements extends React.Component {
 		const onlyDiscountedFutures = isDiscountedFuturesAvailable && !isProductAvailable;
 		const { protocol, hostname } = window.location;
 		window.location = `${protocol}//${hostname}${getBookingFlowUrl({
-			productId: id,
+			id,
 			lang,
 		})}${onlyDiscountedFutures ? `?isDiscountedFutures=1` : ''}`;
 	};

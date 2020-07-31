@@ -2,8 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { strings } from 'Constants/strings';
 import { REFUND_STATE } from 'Constants/constants';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import { notify } from 'Components/core/common/notify';
+import LSpan from './localizedTags/localizedSpan';
+import { notify } from './notify';
 import LogUtils from 'Utils/logUtils';
 
 const RefundButton = ({ refundState, setRefundState, requestRefund }) => {

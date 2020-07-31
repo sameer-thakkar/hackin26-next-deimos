@@ -25,11 +25,11 @@ import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 import { deleteInvalidSelectedSeat } from 'Actions/seatSelectionValidation';
 import StateUtils from './stateUtils';
-import ProductUtils from './productUtils';
 import CardUtils from './cardUtils';
+import ProductUtils from './productUtils';
 import {
 	HEADOUT_SUPPORT_LINE,
-	PAGE_TYPES,
+	PAGE_TYPE,
 	SORT_TYPE,
 } from 'Constants/constants';
 import { fetchUserDetails } from 'Thunks/user';
@@ -47,6 +47,7 @@ import { fetchCities } from 'Thunks/city';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { fetchSelectedSeatsValidationDetails } from 'Thunks/seatsValidation';
 import { fetchOrderStatusConfirmation } from 'Thunks/order';
+import { getLocationObjectFromRouter } from './urlUtils';
 
 export const mapDispatchToProps = (dispatch, ownProps) => ({
 	fetchUserDetails({ cookies }) {
@@ -63,16 +64,17 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 	preMountDispatch(id) {
 		dispatch(resetBookingStore({ id }));
 	},
-	onBookingFlowMount(product) {
-		const { id } = product;
-		dispatch(changePage(PAGE_TYPES.BOOKING));
-		dispatch(setBookingLang({ id, lang: ownProps.params.lang }));
-		dispatch(fetchPaymentGateway(ProductUtils.getTourCountryCode(product)));
+	onBookingFlowMount(id) {
 		dispatch(fetchCities());
+		dispatch(resetBookingStore({ id }));
+		dispatch(changePage(PAGE_TYPE.BOOKING));
+		dispatch(setBookingLang({ id, lang: ownProps.router.query.lang }));
+		dispatch(fetchProduct({ id, lang: ownProps.router.query.lang }));
 		dispatch(fetchUserGeoLocation());
+		dispatch(fetchPricing({ productId: id }));
 	},
 	onMountDispatch(id, stage, currentCity) {
-		dispatch(changePage(PAGE_TYPES.BOOKING));
+		dispatch(changePage(PAGE_TYPE.BOOKING));
 		dispatch(fetchProduct({ id }));
 		dispatch(fetchPricing({ productId: id }));
 		dispatch(
@@ -124,13 +126,13 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 		}
 		dispatch(
 			setPromoCode({
-				id: ownProps.params.id,
+				id: ownProps.router.query.id,
 				promoCode: value,
 			}),
 		);
 	},
 	onSetPromoCode(promoCode) {
-		dispatch(setPromoCode({ id: ownProps.params.id, promoCode }));
+		dispatch(setPromoCode({ id: ownProps.router.query.id, promoCode }));
 	},
 	onPromoCodeApply({ id }) {
 		dispatch(applyPromoCode({ id }));
@@ -157,7 +159,7 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 		dispatch(setCardAddress(type, val));
 	},
 	onUserDetailsChange(userDetails) {
-		dispatch(setUserDetails(ownProps.params.id, userDetails));
+		dispatch(setUserDetails(ownProps.router.query.id, userDetails));
 	},
 	makeBooking(bookingRequest, callback) {
 		dispatch(makeBooking(bookingRequest, callback));
@@ -180,8 +182,8 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 	onFetchSeatmapBreakup({ id, booking, pricing }) {
 		dispatch(fetchSeatmapBreakup({ id, booking, pricing }));
 	},
-	onCheckApplePayAvailability(paymentGateway) {
-		dispatch(checkApplePayAvailability(paymentGateway));
+	onCheckApplePayAvailability() {
+		dispatch(checkApplePayAvailability());
 	},
 	onTimeListClose(id) {
 		dispatch(setBookingTourId({ id, tourId: null }));
@@ -201,9 +203,14 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 });
 
 export const mapStateToProps = (state, ownProps) => {
-	const id = ownProps.params.id;
-	const location = ownProps.location;
-	const params = ownProps.params;
+	const { id } = ownProps.router.query;
+	const location = getLocationObjectFromRouter(
+		ownProps.router.query,
+		ownProps.router.pathname,
+		ownProps.router.asPath,
+	);
+	const params = ownProps.router.query;
+	const booking = StateUtils.getBooking(state, id);
 	const currentCityCode = state.get('city').get('currentCityCode');
 	const currentCityPhoneNumber = StateUtils.getCurrentCity(state)
 		? StateUtils.getCurrentCity(state).get('phoneNumber')
@@ -212,7 +219,6 @@ export const mapStateToProps = (state, ownProps) => {
 	const product = StateUtils.getProduct(state, id);
 	const citiesMap = StateUtils.getCitiesMap(state);
 	const pricing = StateUtils.getPricing(state, id);
-	const booking = state.getIn(['bookings', String(id)]);
 	const seatMap = state.hasIn(['seatMap', Number(id)])
 		? state.getIn(['seatMap', Number(id)])
 		: null;
@@ -223,7 +229,7 @@ export const mapStateToProps = (state, ownProps) => {
 			`sort-type=${SORT_TYPE.TRENDING}`,
 			'productIdList',
 		]) || new List();
-	const isApplePayAvailable = state.get('applePayStore').get('isAvailable');
+	const isApplePayAvailable = state.getIn(['applePayStore', 'isAvailable']);
 	const paymentCard = state.get('paymentCard');
 	const isCardCheckRequired = StateUtils.getCardCheckFlag(state);
 	const hasAssociatedPaymentGateway = StateUtils.hasAssociatedPaymentGateway(
@@ -236,6 +242,8 @@ export const mapStateToProps = (state, ownProps) => {
 		isCardCheckRequired,
 		hasAssociatedPaymentGateway,
 	);
+	const paymentGatewayType = StateUtils.getPaymentGatewayType(state);
+	const paymentGatewayKey = StateUtils.getPaymentGatewayKey(state);
 	const seatSVG = state.getIn(['seatSVGs', String(id), 'svg']);
 	const user = StateUtils.getUser(state);
 	const currencies = state.get('currencies');
@@ -262,13 +270,25 @@ export const mapStateToProps = (state, ownProps) => {
 	const selectedSeatsValidationDetails = StateUtils.getSelectedSeatsValidationDetails(
 		state,
 	);
-	const isDigitalExperienceProduct = ProductUtils.isDigitalExperienceProduct(product);
+	const productTags = StateUtils.getProductTags(state, id, booking).toJS();
+	const isSelfCreditProduct = ProductUtils.isSelfCreditProduct(productTags);
+	const isGiftCreditProduct = ProductUtils.isGiftCreditProduct(productTags);
+	const isSingleVariantDiscountedFuture = StateUtils.isSingleVariantDiscountedFuture(
+		state,
+	);
+	const isDigitalExperienceProduct = ProductUtils.isDigitalExperienceProduct(
+		product,
+	);
 	return {
 		id,
 		location,
 		params,
 		paymentGateway,
+		paymentGatewayType,
+		paymentGatewayKey,
 		isCardCheckRequired,
+		isSelfCreditProduct,
+		isGiftCreditProduct,
 		hasAssociatedPaymentGateway,
 		currentCity,
 		currentCityCode,
@@ -292,7 +312,9 @@ export const mapStateToProps = (state, ownProps) => {
 		userGeoLocation,
 		isBot,
 		selectedSeatsValidationDetails,
+		productTags,
 		isDigitalExperienceProduct,
+		isSingleVariantDiscountedFuture,
 	};
 };
 

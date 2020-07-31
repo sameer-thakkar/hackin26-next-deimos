@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from './localizedTags/localizedSpan';
 
 const BookingFlowTitle = ({ title }) => (
 	<div className='booking-flow-title'>

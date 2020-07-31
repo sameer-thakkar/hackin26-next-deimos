@@ -2,9 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import ProductCardComp from './productCardComponent';
-import wrapWithOnVisible from 'Components/core/common/wrapWithOnVisible';
-import OnVisible from 'Components/core/common/onVisible';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import wrapWithOnVisible from '../common/wrapWithOnVisible';
+import OnVisible from '../common/onVisible';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 class ProductCardInfiniteScroll extends React.PureComponent {

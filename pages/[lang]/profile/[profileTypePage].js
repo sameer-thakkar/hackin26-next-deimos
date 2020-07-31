@@ -1,31 +1,27 @@
 /* Node Dependencies */
 import React from 'react';
-import cookie from 'nookies';
 import PropTypes from 'prop-types';
+import cookie from 'nookies';
 import { fromJS } from 'immutable';
-
 /* Components/Containers */
 import ProfilePageDesktop from 'Containers/desktop/profilePage';
 import ProfileBookingPage from 'Containers/mobile/bookingsPage';
 import ProfileCreditsPage from 'Components/common/creditsSection';
-
 /* Constants */
-import { PAGE_TYPES, PROFILE_PAGE_TAB } from 'Constants/constants';
-
+import { PAGE_TYPE, PROFILE_PAGE_TAB } from 'Constants/constants';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
-	getCurrentUrl,
 	getBaseUrl,
+	getCurrentUrl,
 	getLocationObjectFromRouter,
 } from 'Utils/urlUtils';
-
 /* Redux Store/Thunks */
 import { fetchUserDetails } from 'Thunks/user';
 import { fetchOrderStatus } from 'Thunks/order';
 import { changePage } from 'Actions/page';
 
-const ProfileTypePageElements = (props) => {
+const ProfileTypePageElements = props => {
 	const { profileTypePage } = props.params;
 	return PlatformUtils.isDesktop() ? (
 		<ProfilePageDesktop {...props} />
@@ -40,7 +36,7 @@ ProfileTypePageElements.propTypes = {
 	params: PropTypes.object,
 };
 
-ProfileTypePageElements.getInitialProps = async (ctx) => {
+ProfileTypePageElements.getInitialProps = async ctx => {
 	const { store, query, req, pathname, asPath } = ctx;
 	const { profileTypePage } = query;
 	const cookies = req ? cookie.get(ctx) : cookie.get();
@@ -61,7 +57,6 @@ ProfileTypePageElements.getInitialProps = async (ctx) => {
 	} else {
 		if (profileTypePage === PROFILE_PAGE_TAB.BOOKING) {
 			await store.dispatch(fetchOrderStatus());
-			await store.dispatch(changePage(PAGE_TYPES.ORDER_STATUS_PAGE));
 		}
 	}
 

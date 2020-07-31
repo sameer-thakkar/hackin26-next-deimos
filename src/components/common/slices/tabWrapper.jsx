@@ -67,7 +67,7 @@ const StyledTab = styled.div`
 	}}
 `;
 
-const TabWrapper = (props) => {
+const TabWrapper = props => {
 	const {
 		heading,
 		slices,
@@ -75,7 +75,7 @@ const TabWrapper = (props) => {
 		description,
 	} = props;
 	const defaultTab = slices.findIndex(
-		(slice) => slice.primary.is_default == 'Yes',
+		slice => slice.primary.is_default == 'Yes',
 	);
 	const [activeTabId, setActiveTab] = React.useState(
 		defaultTab > -1 ? defaultTab : 0,

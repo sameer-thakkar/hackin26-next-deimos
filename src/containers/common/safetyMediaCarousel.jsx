@@ -2,19 +2,13 @@
 import React from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
-
 /* Components/Containers */
-import Carousel from 'Components/core/desktop/carousel';
-import Image from 'Components/core/common/image';
-import Youtube from 'Components/core/common/youtubeVideo';
-import PageLoader from 'Components/core/common/pageLoader';
-
+import Carousel from 'Components/desktop/carousel';
+import Image from 'Components/common/image';
 /* Constants */
 import YT from 'Constants/youtube';
-
 /* Utils */
 import PlatformUtils from 'Utils/platformUtils';
-
 /* Fonts/Colors */
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -23,7 +17,7 @@ const SafetyMediaCarouselContainer = styled.div`
 	width: 100%;
 	height: 45em;
 	margin-top: 4.8em;
-	@media (max-width : 768px) ${({ isMobile }) => isMobile ? ', all' : ''}{
+	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 	}
 `;
 
@@ -31,9 +25,9 @@ const MediaContainer = styled.div`
 	width: 100%;
 	height: 100%;
 	line-height: 0;
-	
-	img{
-		height: 39.4em!important;
+
+	img {
+		height: 39.4em !important;
 	}
 `;
 
@@ -43,16 +37,15 @@ const MediaDescription = styled.div`
 	justify-content: flex-start;
 	align-items: center;
 	padding: 0 1.6em;
-	font-size: 1.2em!important;
+	font-size: 1.2em !important;
 	font-family: ${fonts.AVENIR};
 	font-weight: ${fonts.FONT_WEIGHT.NORMAL};
-	line-height: 1.5em!important;
+	line-height: 1.5em !important;
 	color: ${colors.WHITE};
 	height: 4.67em;
 `;
 
 class SafetyMediaCarousel extends React.Component {
-
 	state = {
 		videoReady: false,
 		showVideo: false,
@@ -109,14 +102,15 @@ class SafetyMediaCarousel extends React.Component {
 	};
 
 	mediaComps = () => {
-		const { media : {safetyImages : images} } = this.props.product;
+		const {
+			media: { safetyImages: images },
+		} = this.props.product;
 		const { loadedIndexes, activeIndex } = this.state;
 		return images.map((media, i) => {
-			const {url, altText, description} = media;
-			return(
-				<MediaContainer>
+			const { url, altText, description } = media;
+			return (
+				<MediaContainer key={i}>
 					<Image
-						key={i}
 						className='core-carousel-image'
 						url={url}
 						alt={altText}
@@ -124,7 +118,7 @@ class SafetyMediaCarousel extends React.Component {
 					/>
 					<MediaDescription>{description}</MediaDescription>
 				</MediaContainer>
-			)
+			);
 		});
 	};
 
@@ -144,7 +138,7 @@ class SafetyMediaCarousel extends React.Component {
 }
 
 SafetyMediaCarousel.propTypes = {
-	product: PropTypes.object
+	product: PropTypes.object,
 };
 
 export default SafetyMediaCarousel;

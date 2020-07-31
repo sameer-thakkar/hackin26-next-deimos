@@ -186,6 +186,13 @@ export const getCouponError = breakup => {
 	return breakup.has('couponError') ? breakup.get('couponError') : undefined;
 };
 
+export const getRetailPriceInUSD = breakup => {
+	if (!breakup) return undefined;
+	return breakup.hasIn(['breakupMetaData', 'totalRetailPriceInUSD'])
+		? breakup.getIn(['breakupMetaData', 'totalRetailPriceInUSD'])
+		: undefined;
+};
+
 /* Saved price =  inventory discount + coupon discount */
 export const getPriceSaved = breakup =>
 	getInventoryDiscount(breakup) + getDiscount(breakup);

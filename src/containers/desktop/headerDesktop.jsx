@@ -9,11 +9,11 @@ import {
 	Link,
 	TextBlock as Text,
 } from '@headout/aer';
-import HeaderLoginBoxWrapper from 'Containers/desktop/headerLoginBoxWrapper';
-import Logo from 'Containers/common/logo';
+import HeaderLoginBoxWrapper from './headerLoginBoxWrapper';
+import Logo from '../common/logo';
 import { strings } from 'Constants/strings';
 import { isExternalWhitelabel, isNonHeadoutWhitelabel } from 'Utils/hostUtils';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from 'Components/common/conditional';
 
 class HeaderElements extends React.Component {
 	getFeedClickUrl = () => {
@@ -66,7 +66,11 @@ class HeaderElements extends React.Component {
 						>
 							<Conditional if={!isNonHeadoutWhitelabel({ host })}>
 								<ContainerItem>
-									<Link prefetch={false} href='/help' target='_blank'>
+									<Link
+										prefetch={false}
+										href='/help'
+										target='_blank'
+									>
 										<Text size='2' color='davy-grey'>
 											{strings.HELP_PAGE.HELP}
 										</Text>
@@ -77,6 +81,7 @@ class HeaderElements extends React.Component {
 								<ContainerItem>
 									<HeaderLoginBoxWrapper
 										showWishlist={false}
+										ignoreWishList
 									/>
 								</ContainerItem>
 							</Conditional>
@@ -93,6 +98,7 @@ HeaderElements.propTypes = {
 	landingUrl: PropTypes.string,
 	currentCityCode: PropTypes.string,
 	currentCityPhoneNumber: PropTypes.string,
+	ignoreWishList: PropTypes.bool,
 };
 
 const mapStateToProps = state => {

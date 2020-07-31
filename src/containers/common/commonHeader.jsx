@@ -1,9 +1,9 @@
 import React from 'react';
 import { withRouter } from 'next/router';
-import DesktopHeader from 'Containers/common/header';
-import StickyHeaderFooter from 'Containers/mobile/stickyHeaderFooter';
+import DesktopHeader from './header';
+import StickyHeaderFooter from '../mobile/stickyHeaderFooter';
 import PlatformUtils from 'Utils/platformUtils';
-import { getSourceFromUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
+import { getLocationObjectFromRouter, getSourceFromUrl } from 'Utils/urlUtils';
 
 const shouldShowStickyHeaderFooter = location =>
 	getSourceFromUrl(location) !== 'ios_app' &&

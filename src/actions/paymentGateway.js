@@ -1,14 +1,9 @@
-import { ActionTypes } from './actions';
+import { ActionTypes } from 'Actions/actions';
 
-export const setPaymentGatewayDetails = (
-	cardCheckRequired,
-	paymentGateway,
-	cardBin,
-) => ({
+export const setPaymentGatewayDetails = (paymentGatewayInfo, cardBin) => ({
 	type: ActionTypes.SET_PAYMENT_GATEWAY_DETAILS,
 	payload: {
-		cardCheckRequired,
-		paymentGateway,
 		cardBin,
+		paymentGatewayInfo,
 	},
 });

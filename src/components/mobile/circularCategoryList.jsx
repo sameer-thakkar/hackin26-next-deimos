@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { getWebPathString } from 'Utils/urlUtils';
-import CircularCategory from 'Components/mobile/circularCategory';
+import CircularCategory from './circularCategory';
 import CategoryUtils from 'Utils/categoryUtils';
 import { Map } from 'immutable';
 

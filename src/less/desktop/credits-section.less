@@ -1,4 +1,4 @@
-@import './common.less';
+@import 'common.less';
 
 @vertical-section-spacing: 5em;
 
@@ -41,10 +41,12 @@
 			justify-content: flex-start;
 			display: flex;
 			align-items: flex-end;
-			img{
+
+			img {
 				width: 2.4em;
 				height: 2.4em;
 			}
+
 			span {
 				margin-left: 0.4em;
 				font-size: 1.6em;
@@ -153,23 +155,28 @@
 			}
 		}
 	}
-	.buy-credits-section{
+
+	.buy-credits-section {
 		display: flex;
 		background: @light-primary-green;
 		width: 50vw;
 		height: 20em;
 		justify-content: space-between;
-		.coins-image{
+
+		.coins-image {
 			margin-right: 1.6em;
-			img{
+
+			img {
 				height: 18.6em;
 			}
 		}
-		.content-section{
+
+		.content-section {
 			display: flex;
 			flex-direction: column;
 			padding: 2.4em;
-			.heading{
+
+			.heading {
 				font-size: 2.2em;
 				font-family: @font-family-bold;
 				font-weight: 600;
@@ -177,7 +184,8 @@
 				margin-bottom: 0.8em;
 				line-height: 1em;
 			}
-			.sub-text{
+
+			.sub-text {
 				font-size: 1.1em;
 				font-family: @font-family;
 				font-weight: normal;
@@ -186,7 +194,8 @@
 				max-width: 65%;
 				line-height: 1em;
 			}
-			.buy-now{
+
+			.buy-now {
 				cursor: pointer;
 				text-align: center;
 				width: 12em;
@@ -194,7 +203,7 @@
 				background: @dark-secondary-green;
 				padding: 1.6em 0;
 
-				span{
+				span {
 					font-size: 1.6em;
 					font-weight: 800;
 					color: @white;
@@ -204,4 +213,3 @@
 		}
 	}
 }
-

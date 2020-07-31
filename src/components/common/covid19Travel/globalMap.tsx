@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import styled from 'styled-components';
 import mapboxgl from 'mapbox-gl';
 import StatusText from './statusText';
-import { CLOSE, CHEVRON } from 'Assets/commonSvgs';
+import { CHEVRON, CLOSE } from 'Assets/commonSvgs';
 import { Markdown } from './elements';
 
 const StyledContainer = styled.div`
@@ -207,7 +207,7 @@ class GlobalMap extends Component<any, any> {
 
 	componentDidMount() {
 		const { allCountries } = this.props;
-		const allCountryNames = allCountries.map((country) => country.name);
+		const allCountryNames = allCountries.map(country => country.name);
 		const map = new mapboxgl.Map({
 			container: this.mapContainer,
 			style: 'mapbox://styles/headout-maps/ckb7o10fw4lvy1jqofc05l6xk',
@@ -231,7 +231,7 @@ class GlobalMap extends Component<any, any> {
 				highRiskCountries,
 				extremeRiskCountries,
 			} = allCountries
-				.filter((country) => country.name)
+				.filter(country => country.name)
 				.reduce(
 					(acc, country) => {
 						switch (country.status) {
@@ -376,7 +376,7 @@ class GlobalMap extends Component<any, any> {
 				hoveredStateId = null;
 			});
 
-			map.on('click', 'all-countries', (e) => {
+			map.on('click', 'all-countries', e => {
 				if (allCountryNames.includes(e.features[0].properties.admin)) {
 					let currentCountry = allCountries.find(
 						({ name }) => name === e.features[0].properties.admin,
@@ -405,7 +405,7 @@ class GlobalMap extends Component<any, any> {
 			<StyledContainer>
 				<div className='map-container'>
 					<div
-						ref={(el) => (this.mapContainer = el)}
+						ref={el => (this.mapContainer = el)}
 						className='mapContainer'
 					/>
 					{currentCountry && (

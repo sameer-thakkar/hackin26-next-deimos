@@ -1,6 +1,6 @@
 import React from 'react';
 import SplitDescription from './splitDescription';
-import LSpan from '../../core/common/localizedTags/localizedSpan';
+import LSpan from '../../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 class ThreeSplitDescription extends React.PureComponent {

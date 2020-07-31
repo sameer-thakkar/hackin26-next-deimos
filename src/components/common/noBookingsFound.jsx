@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import EmbedSVG from '../core/common/embedSVG';
+import EmbedSVG from './embedSVG';
 import { getWebPathString } from 'Utils/urlUtils';
 
 class NoBookingsFound extends React.Component {

@@ -3,14 +3,13 @@ import Router from 'next/router';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
-import Analytics from 'Utils/analytics';
 import StateUtils from 'Utils/stateUtils';
-import { PAGE_TYPES, PROFILE_PAGE_TAB } from 'Constants/constants';
+import { PAGE_TYPE, PROFILE_PAGE_TAB } from 'Constants/constants';
 import { changePage } from 'Actions/page';
 import OrderCard from 'Components/mobile/orderCard';
-import EmbedSVG from 'Components/core/common/embedSVG';
+import EmbedSVG from 'Components/common/embedSVG';
 import NoBookingsFound from 'Components/common/noBookingsFound';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import BookingPageSvg from 'Static/svg/mobile/booking-page.svg';
 import { fetchOrderStatus } from 'Thunks/order';
@@ -33,9 +32,6 @@ class BookingsPageElements extends React.Component {
 
 	componentDidMount() {
 		this.props.onMountDispatch();
-		Analytics.sendPageView({
-			pageType: Analytics.PageTypes.ORDER_STATUS_PAGE,
-		});
 	}
 
 	onBackClick = () => {
@@ -262,7 +258,7 @@ const mapStateToProps = state => ({
 
 const mapDispatchToProps = dispatch => ({
 	onMountDispatch() {
-		dispatch(changePage(PAGE_TYPES.ORDER_STATUS_PAGE));
+		dispatch(changePage(PAGE_TYPE.ORDER_STATUS));
 		dispatch(fetchOrderStatus());
 	},
 });

@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Modal from 'Utils/modalUtils';
-import DangerousHTML from '../core/common/dangerousHTML';
+import DangerousHTML from './dangerousHTML';
 
 class PopupModal extends React.Component {
 	static propTypes = {

@@ -1,7 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { withRouter } from 'react-router';
-import { Cookies, withCookies } from 'react-cookie';
+import Link from 'next/link';
+import { withRouter } from 'next/router';
+import withCookies from 'HOC/withCookies';
 import { connect } from 'react-redux';
 import { strings } from 'Constants/strings';
 import {
@@ -10,7 +11,7 @@ import {
 	mapStateToProps,
 } from '../common/bookingCardCheckout';
 import BookingUtils from 'Utils/bookingUtils';
-import Sticky from 'Components/core/common/sticky';
+import Sticky from 'Components/common/sticky';
 import {
 	getCurrency,
 	getExtraChargesList,
@@ -18,9 +19,13 @@ import {
 } from 'Utils/breakupUtils';
 import ProductUtils from 'Utils/productUtils';
 import LoginWrapper from 'Components/common/loginWrapper';
-import Conditional from 'Components/core/common/conditional';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import { getBookingFlowUrl, getFlowType } from 'Utils/bookingFlowUtils';
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import {
+	getBookingFlowRoute,
+	getBookingFlowUrl,
+	getFlowType,
+} from 'Utils/bookingFlowUtils';
 import { BOOKING_FLOW_STAGE, BOOKING_FLOW_TYPE } from 'Constants/constants';
 import SeatmapUtils from 'Utils/seatmapUtils';
 import Gen from 'Utils/gen';
@@ -29,16 +34,23 @@ import {
 	Container,
 	ContainerItem,
 	Image,
-	Link,
 	TextBlock as Text,
 } from '@headout/aer';
-import CheckoutSvg from 'Static/svg/desktop/checkoutPage';
+import CheckoutSvg from 'Static/svg/desktop/checkoutPage.svg';
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import ImageUtils from 'Utils/imageUtils';
-import { isNonHeadoutWhitelabel, showCashbackInfoSection } from 'Utils/hostUtils';
+import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import CheckoutFootnote from 'Components/common/checkoutFootnote';
-import LP from 'Components/core/common/localizedTags/localizedParagraph';
-import EmbedSVG from 'Components/core/common/embedSVG';
+import LP from 'Components/common/localizedTags/localizedParagraph';
+import EmbedSVG from 'Components/common/embedSVG';
+import {
+	showBoosterOnBookingSummary,
+	showCashbackOnBookingSummary,
+	showDateTimeOnBookingSummary,
+	showPaxInfoOnBookingSummary,
+	showVariantInfoOnBookingSummary,
+} from 'Utils/checkoutScreenUtils';
+import { isNormalUser } from 'Utils/userUtils';
 
 class BookingCardCheckout extends BookingCardCheckoutBase {
 	static propTypes = {
@@ -54,10 +66,11 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 		onFetchBreakup: PropTypes.func.isRequired,
 		bookButtonLockStatus: PropTypes.bool.isRequired,
 		getProcessedData: PropTypes.func,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
 		host: PropTypes.string.isRequired,
 		checkboxState: PropTypes.bool.isRequired,
 		onCheckboxToggle: PropTypes.func.isRequired,
+		isSingleVariantDiscountedFuture: PropTypes.bool,
 	};
 
 	componentDidMount() {
@@ -121,7 +134,11 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 
 		const { name, averageRating: avgRating } = product;
 		const address = ProductUtils.getAddressAsString(product);
-		const slotDesc = BookingUtils.getSlotDescription(booking, pricing);
+		const slotDesc = BookingUtils.getSlotDescription(
+			booking,
+			pricing,
+			product,
+		);
 		const ticketDesc =
 			this.flowType === BOOKING_FLOW_TYPE.SEATMAP
 				? SeatmapUtils.getTicketDescription(booking, pricing)
@@ -144,10 +161,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 			product &&
 			product.get('imageUploads') &&
 			product.get('imageUploads').get(0)
-				? product
-						.get('imageUploads')
-						.get(0)
-						.get('url')
+				? product.get('imageUploads').get(0).get('url')
 				: null;
 		return {
 			name,
@@ -164,7 +178,31 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 	};
 
 	renderTopSection = () => {
+		const { isSelfCreditProduct, isGiftCreditProduct } = this.props;
 		const { name, imageUrl } = this.getBookingCardInfo();
+		if (isGiftCreditProduct || isSelfCreditProduct) {
+			return (
+				<Container justify='between'>
+					<ContainerItem width='3/4' tailwind={'flex-col'}>
+						<Text size='2' family='heading' weight='bold'>
+							{name}
+						</Text>
+					</ContainerItem>
+					<ContainerItem width='1/4' tailwind='ml-2'>
+						<Image
+							src={ImageUtils.getImgixUrl({
+								url: imageUrl,
+								width: 100,
+								quality: 25,
+							})}
+							style={{ maxHeight: 44, width: '100%' }}
+							fit='cover'
+							tailwind='rounded '
+						/>
+					</ContainerItem>
+				</Container>
+			);
+		}
 		// If no image, text occupies full width
 		if (!imageUrl) {
 			return (
@@ -192,7 +230,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 						})}
 						style={{ maxHeight: 54, width: '100%' }}
 						fit='cover'
-						tailwind='rounded'
+						tailwind='rounded border border-daddy-grey'
 					/>
 				</ContainerItem>
 			</Container>
@@ -203,46 +241,12 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 		const { slotDesc } = this.getBookingCardInfo();
 		const {
 			product: { id },
+			router: {
+				query: { lang },
+			},
+			productTags,
 		} = this.props;
-
-		const dateEditURL = getBookingFlowUrl({
-			productId: id,
-		});
-
-		return (
-			<Container tailwind='mt-2'>
-				<ContainerItem style={{ minWidth: 24 }}>
-					<EmbedSVG
-						path={CheckoutSvg}
-						symbolID='calendar'
-						className='w-2 h-2 mt-.25'
-					/>
-				</ContainerItem>
-				<ContainerItem>
-					<Text size='2' family='content'>
-						{slotDesc}
-					</Text>
-					<Link prefetch={false} tailwind='ml-2' href={dateEditURL}>
-						{strings.CMN_EDIT}
-					</Link>
-				</ContainerItem>
-			</Container>
-		);
-	};
-
-	renderVariantInfo = () => {
-		const { ticketDesc } = this.getBookingCardInfo();
-
-		if (!ticketDesc || ticketDesc.length < 1) return null;
-
-		const {
-			product: { id },
-			selectedDate,
-			selectedTime,
-		} = this.props;
-
-		let stage = null;
-
+		let stage;
 		switch (this.flowType) {
 			case BOOKING_FLOW_TYPE.SEATMAP:
 				stage = BOOKING_FLOW_STAGE.SEATMAP_SELECT;
@@ -254,31 +258,107 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 				stage = BOOKING_FLOW_STAGE.SELECT;
 		}
 
-		const lastStageUrl = getBookingFlowUrl({
-			productId: id,
-			date: selectedDate,
-			time: selectedTime,
-			stage,
-		});
+		const dateEditRoute = getBookingFlowRoute({ stage });
+		const dateEditURL = getBookingFlowUrl({ id, stage });
 
 		return (
-			<Container tailwind='mt-2'>
-				<ContainerItem style={{ minWidth: 24 }}>
-					<EmbedSVG
-						path={CheckoutSvg}
-						symbolID='ticket'
-						className='w-2 h-2'
-					/>
-				</ContainerItem>
-				<ContainerItem>
-					<Text size='2' family='content'>
-						{ticketDesc}
-					</Text>
-					<Link prefetch={false} tailwind='ml-2' href={lastStageUrl}>
-						{strings.CMN_EDIT}
-					</Link>
-				</ContainerItem>
-			</Container>
+			<Conditional if={showDateTimeOnBookingSummary(productTags)}>
+				<Container tailwind='mt-2'>
+					<ContainerItem style={{ minWidth: 24 }}>
+						<EmbedSVG
+							path={CheckoutSvg}
+							symbolID='calendar'
+							className='w-2 h-2 mt-.25'
+						/>
+					</ContainerItem>
+					<ContainerItem>
+						<Text size='2' family='content'>
+							{slotDesc}
+						</Text>
+						<Link
+							prefetch={false}
+							as={dateEditURL}
+							href={dateEditRoute}
+						>
+							<a className={'ml-2 text-teal'}>
+								{strings.CMN_EDIT}
+							</a>
+						</Link>
+					</ContainerItem>
+				</Container>
+			</Conditional>
+		);
+	};
+
+	renderVariantInfo = () => {
+		const { ticketDesc } = this.getBookingCardInfo();
+
+		if (!ticketDesc || ticketDesc.length < 1) return null;
+
+		const {
+			product: { id },
+			router: {
+				query: { lang },
+			},
+			selectedDate,
+			selectedTime,
+			productTags,
+			isSingleVariantDiscountedFuture,
+		} = this.props;
+
+		let stage;
+		switch (this.flowType) {
+			case BOOKING_FLOW_TYPE.SEATMAP:
+				stage = BOOKING_FLOW_STAGE.SEATMAP_VARIANT;
+				break;
+			case BOOKING_FLOW_TYPE.SVG:
+				stage = BOOKING_FLOW_STAGE.SVG_VARIANT;
+				break;
+			default:
+				stage = BOOKING_FLOW_STAGE.SELECT;
+		}
+
+		const lastStageRoute = getBookingFlowRoute({
+			lang,
+			stage,
+			date: selectedDate,
+			time: selectedTime,
+		});
+		const lastStageUrl = getBookingFlowUrl({
+			id,
+			lang,
+			stage,
+			date: selectedDate,
+			time: selectedTime,
+		});
+		return (
+			<Conditional if={showVariantInfoOnBookingSummary(productTags)}>
+				<Container tailwind='mt-2'>
+					<ContainerItem style={{ minWidth: 24 }}>
+						<EmbedSVG
+							path={CheckoutSvg}
+							symbolID='ticket'
+							className='w-2 h-2'
+						/>
+					</ContainerItem>
+					<ContainerItem>
+						<Text size='2' family='content'>
+							{ticketDesc}
+						</Text>
+						<Conditional if={!isSingleVariantDiscountedFuture}>
+							<Link
+								prefetch={false}
+								as={lastStageUrl}
+								href={lastStageRoute}
+							>
+								<a className={'ml-2 text-teal'}>
+									{strings.CMN_EDIT}
+								</a>
+							</Link>
+						</Conditional>
+					</ContainerItem>
+				</Container>
+			</Conditional>
 		);
 	};
 
@@ -428,7 +508,12 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 	renderSidebarBoosterInfo = () => {
 		const { reviewCount } = this.getBookingCardInfo();
 		return (
-			<Conditional if={reviewCount}>
+			<Conditional
+				if={
+					reviewCount &&
+					showBoosterOnBookingSummary(this.props.productTags)
+				}
+			>
 				<hr className='border-chalk mt-3' />
 				{this.renderRatingInfo()}
 			</Conditional>
@@ -470,9 +555,10 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 				</ContainerItem>
 				<ContainerItem tailwind='ml-1'>
 					<Text size='1' family='ui'>
-						{strings.CP_BREAKUP_SECTION_TYPES.GET}{' '}
-						{cashbackAsString}{' '}
-						{strings.CP_BREAKUP_SECTION_TYPES.CASHBACK}
+						{strings.formatString(
+							strings.CP_BREAKUP_SECTION_TYPES.CASHBACK,
+							cashbackAsString,
+						)}
 					</Text>
 				</ContainerItem>
 				<ContainerItem>
@@ -508,8 +594,9 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 				priceToShow * (profileType === 'PER_GROUP' ? 1 : number);
 
 			return this.renderPricingInfo({
-				label: `${priceObject.number} ${priceObject.displayName ||
-					priceObject.type}`,
+				label: `${priceObject.number} ${
+					priceObject.displayName || priceObject.type
+				}`,
 				price: `${Gen.formatPrice(totalPriceForSelection, currency)}`,
 				index,
 			});
@@ -517,7 +604,15 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 	};
 
 	renderPricingBlock = () => {
-		const { breakup, host, cookies } = this.props;
+		const {
+			host,
+			breakup,
+			showCashbackInfo,
+			cookies,
+			productTags,
+			isSelfCreditProduct,
+			isGiftCreditProduct,
+		} = this.props;
 		const {
 			currency,
 			discountAsString,
@@ -528,6 +623,8 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 			cashbackAmount,
 			walletCreditsUsed,
 			walletCreditsAsString,
+			cashbackAsString,
+			creditAndPurchaseDiscount,
 		} = this.getBreakupInfo();
 
 		const { pricesWithSelections } = this.getBookingCardInfo();
@@ -537,7 +634,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 			breakup.get('usingCoupon') ||
 			walletCreditsUsed > 0 ||
 			inventoryDiscount >= 0;
-		const discountString = isNonHeadoutWhitelabel({ host })
+		const discountLabel = isNonHeadoutWhitelabel({ host })
 			? strings.CP_BREAKUP_SECTION_TYPES.DISCOUNT
 			: strings.CMN_HEADOUT_DISCOUNT;
 
@@ -545,11 +642,32 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 			<div>
 				<hr className='border-chalk mt-3' />
 
-				{this.renderPricePerUserSelection()}
+				{showPaxInfoOnBookingSummary(productTags) &&
+					this.renderPricePerUserSelection()}
+
+				<Conditional if={isSelfCreditProduct || isGiftCreditProduct}>
+					{this.renderPricingInfo({
+						label: isSelfCreditProduct
+							? strings.CMN_HEADOUT_CREDITS
+							: strings.CMN_HEADOUT_GIFT_CREDITS,
+						price: `${cashbackAsString}`,
+						textColor: 'davy-grey',
+						textMargin: 2,
+					})}
+				</Conditional>
+
+				<Conditional if={isSelfCreditProduct || isGiftCreditProduct}>
+					{this.renderPricingInfo({
+						label: strings.CMN_HEADOUT_DISCOUNT,
+						price: `- ${creditAndPurchaseDiscount}`,
+						textColor: 'tea-green',
+						textMargin: 2,
+					})}
+				</Conditional>
 
 				<Conditional if={inventoryDiscount > 0}>
 					{this.renderPricingInfo({
-						label: discountString,
+						label: discountLabel,
 						price: `- ${inventoryDiscountAsString}`,
 						textColor: 'tea-green',
 						textMargin: 2,
@@ -631,13 +749,15 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 
 				<Conditional if={pricesWithSelections.length === 0}>
 					<Text size='2' color='rhapsody' tailwind='mt-3'>
-						<LSpan>{strings.PMPCMN_NO_TICKETS_ERROR}</LSpan>
+						<LSpan>{strings.CP_VALIDATION_TEXT.SINGULAR}</LSpan>
 					</Text>
 				</Conditional>
 
 				<Conditional
 					if={
-						showCashbackInfoSection(cookies, host) &&
+						showCashbackOnBookingSummary(productTags) &&
+						isNormalUser(cookies) &&
+						showCashbackInfo &&
 						cashbackAmount > 0 &&
 						pricesWithSelections.length !== 0
 					}
@@ -649,13 +769,25 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 	};
 
 	renderFootnote = () => {
-		const { host, checkboxState, onCheckboxToggle } = this.props;
+		const {
+			host,
+			checkboxState,
+			onCheckboxToggle,
+			productTags,
+			isGiftCreditProduct,
+			isSelfCreditProduct,
+		} = this.props;
 		return (
-			<CheckoutFootnote
-				onCheckboxToggle={onCheckboxToggle}
-				host={host}
-				checkboxState={checkboxState}
-			/>
+			<>
+				<CheckoutFootnote
+					onCheckboxToggle={onCheckboxToggle}
+					host={host}
+					checkboxState={checkboxState}
+					productTags={productTags}
+					isGiftCreditProduct={isGiftCreditProduct}
+					isSelfCreditProduct={isSelfCreditProduct}
+				/>
+			</>
 		);
 	};
 
@@ -669,12 +801,11 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 	);
 
 	render() {
-		//e
 		const { breakup } = this.props;
 		const priceBreakup = getPriceBreakup(breakup);
 		if (!priceBreakup) return null;
 		return (
-			<React.Fragment>
+			<>
 				<Sticky buffer={-32}>
 					<div className='w-full p-2 border border-chalk rounded-lg'>
 						{this.renderTopSection()}
@@ -686,7 +817,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 						{this.renderCheckoutBookButton()}
 					</div>
 				</Sticky>
-			</React.Fragment>
+			</>
 		);
 	}
 }

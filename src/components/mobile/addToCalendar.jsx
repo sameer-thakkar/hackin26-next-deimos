@@ -1,15 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EnvUtils from 'Utils/envUtils';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import EmbedSvg from '../common/embedSVG';
 import { CALENDAR } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 import buildCalendarUrl from 'Utils/buildCalendarUrl';
-
-if (!EnvUtils.isServer()) {
-	require('Less/mobile/add-to-calendar.less');
-}
 
 class AddToCalendar extends React.Component {
 	constructor(props, context) {

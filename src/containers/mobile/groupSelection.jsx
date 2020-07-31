@@ -1,23 +1,21 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import { Map } from 'immutable';
-import { Cookies, withCookies } from 'react-cookie';
+import withCookies from 'HOC/withCookies';
 import { BOOKING_FLOW_TYPE, VARIANT_FLOW_TYPE } from 'Constants/constants';
 import { setBookingPeople } from 'Actions/booking';
 import BookingUtils from 'Utils/bookingUtils';
-import EnvUtils from 'Utils/envUtils';
 import StateUtils from 'Utils/stateUtils';
 import Gen from 'Utils/gen';
-import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
-import Analytics from 'Utils/analytics';
+import {
+	hasSeatingChart,
+	isSingleVariantProduct,
+} from 'Utils/bookingFlowUtils';
 import PricingUtils from 'Utils/pricingUtils';
-import { hasSeatingChart } from 'Utils/bookingFlowUtils';
-
-if (!EnvUtils.isServer()) {
-	require('Less/mobile/group-selection.less');
-}
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import { trackEvent } from 'Utils/analytics';
 
 class GroupSelectionElements extends React.PureComponent {
 	static propTypes = {
@@ -30,7 +28,7 @@ class GroupSelectionElements extends React.PureComponent {
 		groupSize: PropTypes.number.isRequired,
 		currency: PropTypes.object.isRequired,
 		onPeopleChange: PropTypes.func.isRequired,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
 	};
 
 	componentDidMount() {
@@ -72,21 +70,19 @@ class GroupSelectionElements extends React.PureComponent {
 		const { booking, pricing } = this.props;
 		const { inventoryStructure } = pricing;
 		const { id, selectedDate, selectedTime, selectedTourId } = booking;
-		const isMultiVariant = !BookingFlowUtils.isSingleVariantProduct(
-			inventoryStructure,
-		);
+		const isMultiVariant = !isSingleVariantProduct(inventoryStructure);
 		const variantFlowType = isMultiVariant
 			? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
 			: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW;
 		// Analytics Mobile Events # Pax Selected: VARIANT FLOW
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: 'Pax Selected',
-			tourGroupId: id,
+			'Tour Group ID': id,
 			date: selectedDate,
 			time: selectedTime,
 			variantId: selectedTourId,
 			paxSelected: { groupSize },
-			flowType: hasSeatingChart(pricing)
+			'Flow Type': hasSeatingChart(pricing)
 				? BOOKING_FLOW_TYPE.SVG
 				: variantFlowType,
 		});
@@ -150,8 +146,12 @@ class GroupSelectionElements extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const id = ownProps.params.id;
-	const location = ownProps.location;
+	const { id } = ownProps.router.query;
+	const location = getLocationObjectFromRouter(
+		ownProps.router.query,
+		ownProps.router.pathname,
+		ownProps.router.asPath,
+	);
 	const currentCityCode = state.get('city').get('currentCityCode');
 	const product = StateUtils.getProduct(state, String(id));
 	const booking = StateUtils.getBooking(state, String(id));

@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import CategoryCard from './categoryCard';
 import CategoryUtils from 'Utils/categoryUtils';
-import Analytics from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
 import { SEARCH_ENTITY_TYPE, SEARCH_EVENT } from 'Constants/constants';
 
 const CategoryCardGrid = ({ categories, appendParams }) => (
@@ -17,7 +17,7 @@ const CategoryCardGrid = ({ categories, appendParams }) => (
 						category,
 					})}?${appendParams || ''}`}
 					clickEvent={() => {
-						Analytics.trackEvent({
+						trackEvent({
 							eventName: SEARCH_EVENT.SEARCH_RESULTS_CLICKED,
 							entityType: SEARCH_ENTITY_TYPE.CATEGORY,
 							entityId: category.get('id'),

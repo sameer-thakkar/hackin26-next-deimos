@@ -13,8 +13,7 @@ import { COOKIE, CUSTOM_HEADER, LOGIN_TYPE, TIME } from 'Constants/constants';
 import { getApiBaseUrl, getBaseUrl } from 'Utils/urlUtils';
 import LogUtils from 'Utils/logUtils';
 import StateUtils from 'Utils/stateUtils';
-import Analytics from 'Utils/analytics';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 import fetch from 'Utils/fetchWrapper';
 import {
 	getDeleteRequest,
@@ -24,6 +23,7 @@ import {
 import { fetchUserWishlists } from './wishlist';
 import { ProfileType } from 'Models/user';
 import StringUtils from 'Utils/stringUtils';
+import { identifyUser, sendUserVariablesToDataLayer } from 'Utils/analytics';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 const setUserProfileTypeCookie = ({ userProfileType, context = {} }) => {
@@ -75,9 +75,9 @@ export const fetchUserDetails = ({ req, onSuccess }) => (
 			if (json.customerId) {
 				dispatch(receiveUserDetails({ json }));
 			}
+			identifyUser({ email: json.email, attributes: json });
+			sendUserVariablesToDataLayer(json);
 			if (onSuccess) onSuccess();
-			Analytics.identifyUser({ email: json.email, attributes: json });
-			Analytics.sendUserVariablesToDataLayer(json);
 			return json;
 		})
 		.then(json => {
@@ -149,8 +149,10 @@ const loginFlow = (
 			setUserProfileTypeCookie({
 				userProfileType: json.userProfileType,
 			});
-			Analytics.sendUserVariablesToDataLayer(json);
-			Analytics.identifyUser({ email: json.email, attributes: json });
+			setIsSignedInCookie({ isSignedIn: true, cookies });
+			dispatch(receiveUserDetails({ json }));
+			sendUserVariablesToDataLayer(json);
+			identifyUser({ email: json.email, attributes: json });
 			const firstName = StringUtils.getFirstName(json.name);
 			notify.show(
 				firstName ? `Welcome, ${firstName}!` : 'Sign In Successful',

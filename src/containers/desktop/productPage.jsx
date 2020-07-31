@@ -1,56 +1,59 @@
 import React from 'react';
 import { List } from 'immutable';
 import { withRouter } from 'next/router';
-import exitIntentDetector from 'ouibounce';
 import { sendAlertData } from 'Utils/subscriptionUtils';
 import ProductPageBase, {
 	connectProductPage,
 	handleDiscountedFuturesCTA,
 } from '../common/productPage';
-import LazyGMap from 'Components/core/common/lazyGMap';
-import Lspan from 'Components/core/common/localizedTags/localizedSpan';
+import LazyGMap from 'Components/common/lazyGMap';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import BookButtonCard from './bookButtonCard';
 import ProductOverview from 'Components/desktop/productOverview';
 import HeadoutPitch from 'Components/common/headoutPitch';
 import SideBarAlert from 'Components/desktop/sideBarAlert';
 import HtmlSection from 'Components/common/htmlSection';
 import ReviewSection from 'Components/desktop/reviewSection';
-import Sticky from 'Components/core/common/sticky';
 import ProductUtils from 'Utils/productUtils';
 import ProductCardList from 'Components/common/productCardList';
-import Analytics from 'Utils/analytics';
+import {
+	sendVariableToDataLayer,
+	trackEvent,
+	trackPageView,
+} from 'Utils/analytics';
 import VideoCarousel from 'Components/desktop/videoCarousel';
 import PRODUCT_VIDEOS from 'Constants/productVideos';
 import {
 	ALERT_TYPE,
 	CUSTOM_DIMENSIONS_KEYS,
 	INVENTORY_ALERT,
+	PAGE_TYPE,
 	SAFETY_BANNERS_TYPE,
 } from 'Constants/constants';
+import Sticky from 'Components/common/sticky';
+import ProductPageSvg from 'Static/svg/product.svg';
+import { updateUserAttributes } from 'Actions/user';
 import { strings } from 'Constants/strings';
 import WishlistModal from 'Components/desktop/wishlistModal';
-import EmbedSvg from 'Components/core/common/embedSVG';
-import PageLoader from 'Components/core/common/pageLoader';
+import EmbedSvg from 'Components/common/embedSVG';
+import PageLoader from 'Components/common/pageLoader';
 import ReviewUtils from 'Utils/reviewUtils';
-import ProductAnalytics from 'Components/common/productAnalytics';
-import FeedSectionHeader from 'Components/core/common/feedSectionHeader';
-import ReadMoreBox from 'Components/core/common/readMoreBox';
+import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import ReadMoreBox from 'Components/common/readMoreBox';
 import Summary from 'Components/common/summary';
 import MissingAnyInfo from 'Components/common/missingAnyInfo';
 import HelmetUtilities from 'Utils/helmetUtils';
 import Alert from 'Components/desktop/alert';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from 'Components/common/conditional';
 import FloatingRibbon from 'Components/common/productCardRibbon';
 import FuturesBookingCard from 'Components/desktop/futuresBookingCard';
 import FuturesBookingBanner from 'Components/desktop/futuresBookingBanner';
 import SafeBanner from 'Components/common/safeBanner';
 import SafeFlag from 'Components/common/safeFlag';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
-import RenderOneOf from 'Components/core/common/renderOneOf';
+import RenderOneOf from 'Components/common/renderOneOf';
 
 class ProductPageElements extends ProductPageBase {
-	productPageSvg = require('Static/svg/product.svg');
-
 	componentDidMount() {
 		super.componentDidMount();
 		const {
@@ -62,27 +65,24 @@ class ProductPageElements extends ProductPageBase {
 		if (product && topReviews) {
 			this.preCalculate(this.props);
 		}
-		this.sendAnalyticEvents();
 		const {
 			query: { safeModalActive },
 		} = router;
 		if (safeModalActive) {
 			onOpenSafetyDetailsModal();
 		}
+		this.sendAnalyticsEvents();
 	}
 
 	componentDidUpdate(prevProps, prevState) {
 		const { product, topReviews } = this.props;
 		super.componentDidUpdate(prevProps, prevState);
-		if (product && product !== prevProps.product) {
-			this.setupExitIntent();
-		}
 		if (product && topReviews) {
 			this.preCalculate(this.props);
 		}
 	}
 
-	preCalculate = (props) => {
+	preCalculate = props => {
 		this.address = ProductUtils.getAddressAsString(props.product);
 		this.userReviews = ReviewUtils.getReviewsWithImageUrls(
 			props.product.get('id'),
@@ -122,44 +122,37 @@ class ProductPageElements extends ProductPageBase {
 		return null;
 	};
 
-	componentName = 'product-content-page';
-
-	sendAnalyticEvents = () => {
-		const { product } = this.props;
+	sendAnalyticsEvents = () => {
+		const { product, currentCity } = this.props;
 		// product might not exist on navigation from one product to another
-		if (!product) {
+		if (!product || !currentCity) {
 			return;
 		}
 		const { id } = product;
+		const { displayName: cityName } = currentCity;
 		const primaryCategoryName = ProductUtils.getPrimaryCategoryName(
 			product,
 		);
 		const primaryCategoryId = ProductUtils.getPrimaryCategoryId(product);
-		Analytics.sendVariableToDataLayer({
+		sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_CATEGORY_NAME,
 			value: primaryCategoryName,
 		});
-		Analytics.sendVariableToDataLayer({
+		sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_CATEGORY_ID,
 			value: primaryCategoryId,
 		});
-		// Analytics Desktop Events # Experience Viewed
-		Analytics.trackEvent({
-			eventName: 'Experience Viewed',
-			tourGroupID: id,
+		trackPageView({
+			pageType: PAGE_TYPE.EXPERIENCE,
 		});
-	};
-
-	setupExitIntent = () => {
-		const productPropertiesAnalytics = ProductUtils.getProductPropertiesForAnalytics(
-			this.props.product,
-		);
-		exitIntentDetector(
-			false,
-			Analytics.getExitIntentConfiguration({
-				properties: productPropertiesAnalytics,
-			}),
-		);
+		trackEvent({
+			eventName: 'Experience Details Viewed',
+			'Tour Group ID': id,
+		});
+		updateUserAttributes({
+			lastCityViewed: cityName,
+			lastProductViewed: id,
+		});
 	};
 
 	render() {
@@ -382,9 +375,9 @@ class ProductPageElements extends ProductPageBase {
 								<ReadMoreBox height={3000}>
 									<div className='map-section-wrapper'>
 										<div className='sub-header'>
-											<Lspan>
+											<LSpan>
 												{strings.PP_HEADING_WHERE}
-											</Lspan>
+											</LSpan>
 										</div>
 										<p
 											className={`product-address ${
@@ -406,15 +399,13 @@ class ProductPageElements extends ProductPageBase {
 											>
 												<div className='maps-icon-svg'>
 													<EmbedSvg
-														path={
-															this.productPageSvg
-														}
+														path={ProductPageSvg}
 														symbolID='maps-icon'
 													/>
 												</div>
-												<Lspan>
+												<LSpan>
 													{strings.PP_LABEL_VIEW_GMAP}
-												</Lspan>
+												</LSpan>
 											</div>
 										</Conditional>
 										<Conditional if={latitude}>
@@ -457,7 +448,7 @@ class ProductPageElements extends ProductPageBase {
 							) : null}
 							<MissingAnyInfo product={product} />
 						</div>
-						<div style={{ width: '33em', marginLeft: '1px' }}>
+						<div style={{ width: '330px', marginLeft: '1px' }}>
 							<Sticky>
 								<div className='product-wrapper-right'>
 									<Conditional if={listingPrice}>
@@ -537,12 +528,6 @@ class ProductPageElements extends ProductPageBase {
 					) : null}
 				</div>
 				<WishlistModal />
-				{product && currentCity ? (
-					<ProductAnalytics
-						product={product}
-						currentCity={currentCity}
-					/>
-				) : null}
 			</div>
 		);
 	}

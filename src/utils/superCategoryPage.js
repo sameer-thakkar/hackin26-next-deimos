@@ -1,4 +1,4 @@
-import CategoryUtils from 'Utils/categoryUtils';
+import CategoryUtils from './categoryUtils';
 
 export const isNoIndex = pageInfo => {
 	const category = CategoryUtils.getCategory(pageInfo);

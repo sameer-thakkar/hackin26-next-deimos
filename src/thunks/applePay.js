@@ -1,13 +1,13 @@
-import PaymentUtils from 'Utils/paymentUtils';
 import {
 	errorApplePayAvailability,
 	receiveApplePayAvailability,
 	requestApplePayAvailability,
 } from 'Actions/applePay';
+import { fetchStripeApplePayAvailability } from 'Utils/stripeUtils';
 
-export const checkApplePayAvailability = paymentGateway => dispatch => {
+export const checkApplePayAvailability = () => dispatch => {
 	dispatch(requestApplePayAvailability());
-	return PaymentUtils.fetchApplePayAvailability(paymentGateway)
+	return fetchStripeApplePayAvailability()
 		.then(isAvailable => dispatch(receiveApplePayAvailability(isAvailable)))
 		.catch(() => dispatch(errorApplePayAvailability()));
 };

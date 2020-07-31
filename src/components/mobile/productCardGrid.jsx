@@ -3,9 +3,9 @@ import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import Link from 'next/link';
 import ProductCardComp from './productCardComponent';
-import DummyProductCard from 'Components/common/dummyProductCard';
-import wrapWithOnVisible from 'Components/core/common/wrapWithOnVisible';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import DummyProductCard from '../common/dummyProductCard';
+import wrapWithOnVisible from '../common/wrapWithOnVisible';
+import LSpan from '../common/localizedTags/localizedSpan';
 
 class ProductCardGrid extends React.PureComponent {
 	static propTypes = {

@@ -3,7 +3,7 @@ import { decrementAPICount } from 'Actions/apiCount';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 import StateUtils from 'Utils/stateUtils';
 import { receiveCurrencies, requestCurrencies } from 'Actions/currency';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';

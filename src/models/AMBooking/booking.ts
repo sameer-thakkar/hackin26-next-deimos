@@ -1,25 +1,22 @@
 import { Record } from 'immutable';
 import BookingDetails from './bookingDetails';
 import PaymentDetails from './paymentDetails';
-import { PAYMENT_GATEWAYS } from 'Constants/constants';
-
-// import CustomerUser from './customerUser';
 
 class Booking extends Record(
 	{
 		bookingDetails: new BookingDetails(),
 		listBookingUserFields: null,
 		paymentDetails: new PaymentDetails(),
-		paymentGatewayCode: PAYMENT_GATEWAYS.STRIPE,
+		paymentGatewayCode: null,
 		usingHeadoutWalletPay: Boolean,
 	},
 	'Booking',
 ) {
-	public paymentDetails: PaymentDetails;
 	public bookingDetails: BookingDetails;
 	public listBookingUserFields: any;
-	public usingHeadoutWalletPay: boolean;
+	public paymentDetails: PaymentDetails;
 	public paymentGatewayCode: string;
+	public usingHeadoutWalletPay: boolean;
 }
 
 export default Booking;

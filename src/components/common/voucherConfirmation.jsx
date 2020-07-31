@@ -7,14 +7,13 @@ import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
 import StringUtils from 'Utils/stringUtils';
 import Gen from 'Utils/gen';
 import ImageUtils from 'Utils/imageUtils';
-import EmbedSvg from '../core/common/embedSVG';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import EmbedSvg from './embedSVG';
+import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import Conditional from '../core/common/conditional';
+import Conditional from './conditional';
 import ProductUtils from 'Utils/productUtils';
 import { isSeatmap } from 'Utils/bookingFlowUtils';
 import SeatmapUtils from 'Utils/seatmapUtils';
-import { PROFILE_PAGE_TAB } from 'Constants/constants';
 
 const VoucherConfirmation = ({
 	product,
@@ -43,7 +42,7 @@ const VoucherConfirmation = ({
 	const userName = StringUtils.getFirstName(name);
 	const slotDesc = isSeatmapProduct
 		? SeatmapUtils.getSlotDescription(booking, pricing)
-		: BookingUtils.getSlotDescription(booking, pricing);
+		: BookingUtils.getSlotDescription(booking, pricing, product);
 	const ticketDesc = isSeatmapProduct
 		? SeatmapUtils.getTicketDescription(booking, pricing)
 		: BookingUtils.getTicketDescription(booking, pricing);
@@ -137,8 +136,9 @@ const VoucherConfirmation = ({
 					<Conditional if={showViewBooking}>
 						<div className='view-booking'>
 							<Link
-								href={`/profile/bookings?nav=BOOKING&tab=UPCOMING&orderId=${orderId}`}
-								as={`/profile/bookings?nav=BOOKING&tab=UPCOMING&orderId=${orderId}`}
+								href={`/profile/[profileTypePage]?nav=BOOKING&tab=UPCOMING&orderId=${orderId}`}
+								as={`/profile/booking?nav=BOOKING&tab=UPCOMING&orderId=${orderId}`}
+								prefetch={false}
 							>
 								<a>
 									<LSpan>

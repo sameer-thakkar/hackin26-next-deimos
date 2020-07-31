@@ -1,9 +1,8 @@
 /* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
-
 /* Components/Containers */
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 const FullWidthButton = ({ onClick, text, product, lang }) => {
 	return (

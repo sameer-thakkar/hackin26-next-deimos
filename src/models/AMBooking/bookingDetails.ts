@@ -9,6 +9,7 @@ class BookingDetails extends Record(
 		calipsoPriceProfileHid: null,
 		clientCurrency: null,
 		clientLanguage: null,
+		clientTimezone: null,
 		comment: '',
 		couponCode: null,
 		inventoryDate: null,
@@ -39,6 +40,7 @@ class BookingDetails extends Record(
 	public clientLanguage: string;
 	public billableValue?: number;
 	public itineraryComment?: string;
+	public clientTimezone?: string;
 }
 
 export default BookingDetails;

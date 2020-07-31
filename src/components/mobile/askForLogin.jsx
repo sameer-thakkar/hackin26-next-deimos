@@ -1,8 +1,8 @@
 import React from 'react';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import EmbedSvg from '../common/embedSVG';
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import LoginWrapper from 'Components/common/loginWrapper';
+import LSpan from '../common/localizedTags/localizedSpan';
+import LoginWrapper from '../common/loginWrapper';
 
 const AskForLogin = () => {
 	const productSvg = require('Static/svg/product.svg');

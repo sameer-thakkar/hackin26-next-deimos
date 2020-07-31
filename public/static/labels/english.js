@@ -215,7 +215,7 @@ export const EN = {
 		FOOTNOTE: '* All prices are in {0}',
 		WHICH_DAY: 'Which day?',
 	},
-
+	TIMELIST_TIMEZONE_DISCLAIMER: '*The start time is in your time zone {0}',
 	// timeListItem.jsx
 	VPTLI_ENTER_INFO: 'Enter anytime within operating hours',
 	VPTLI_ONLY_AVAIL_GIVEN_TIME: 'The event is available only for this time',
@@ -303,12 +303,32 @@ export const EN = {
 		NON_EUR_CHILD: { singular: 'Non-EU Child', plural: 'Non-EU Children' },
 		NON_EUR_ADULT: { singular: 'Non-EU Adult', plural: 'Non-EU Adults' },
 		FAMILY: { singular: 'Family', plural: 'Families' },
+		RESIDENT_IN_CATALONIA: {
+			singular: 'Resident in Catalonia',
+			plural: 'Residents in Catalonia',
+		},
+		ADULT_REFUNDABLE: {
+			singular: 'Adult Refundable',
+			plural: 'Adults Refundable',
+		},
+		CHILD_REFUNDABLE: {
+			singular: 'Child Refundable',
+			plural: 'Children Refundable',
+		},
+		GENERAL_REFUNDABLE: {
+			singular: 'General Refundable',
+			plural: 'Persons Refundable',
+		},
+		SENIOR_REFUNDABLE: {
+			singular: 'Senior Refundable',
+			plural: 'Seniors Refundable',
+		},
 	},
 	CP_ABOVE_X_YEAR: 'Above {0} yrs',
 	CP_X_TO_Y_YEAR: '{0} to {1} yrs',
 	CP_UNDER_X_YEAR: 'Under {0} yrs',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: 'Cashback',
+		CASHBACK: 'Get {0} Cashback',
 		COUPON_DISCOUNT: 'Coupon Discount',
 		DISCOUNT: 'Discount',
 		WALLET: 'Wallet Credits',
@@ -319,7 +339,10 @@ export const EN = {
 	CP_SELECT_NUMBER_OF_TIX: 'Select number of tickets',
 	CP_ANY_AGE: 'Any age',
 	CP_GUEST_DETAILS: 'Guests',
-	CP_VALIDATION_TEXT: 'Please select at least {0} {1} to continue',
+	CP_VALIDATION_TEXT: {
+		SINGULAR: 'Please select at least one ticket to continue',
+		PLURAL: 'Please select at least {0} tickets to continue',
+	},
 	CP_USER_DETAILS_FORM: 'Enter guest details',
 	CP_SUBTEXT_DETAILS_FORM:
 		'If you are booking for someone else, please mention their details',
@@ -490,6 +513,7 @@ export const EN = {
 	PMPCMN_TERMS_2: 'general terms',
 	PMPCMN_TERMS_3: 'and ',
 	PMPCMN_TERMS_4: 'privacy policy',
+	PMPCMN_TERMS_5: 'Headout credits policy',
 	PMPCMN_PAY_PRICE: 'PAY {0}',
 	// productMainPayment.jsx
 	PMP_TRUST_ENCRYPTION:
@@ -685,8 +709,7 @@ export const EN = {
 		},
 	},
 	//wishListModal.jsx
-	DPWL_DESCRIPTION:
-		'{0} This experience has {1} been added to your wishlist.',
+	DPWL_DESCRIPTION: 'This experience has been added to your wishlist.',
 	DPWL_LOVE_THIS:
 		'Love this? All you need to do now is to login using Facebook, and we will have your wishlist ready in no time.',
 	DPWL_PERSONALISE:
@@ -732,6 +755,7 @@ export const EN = {
 	CPCB_ON_REQUEST: 'ON REQUEST',
 	CPCB_PENDING: 'PENDING',
 	CPCB_CONFIRM_N_PAY: 'Confirm & Pay',
+	PMPCMN_BUY_CREDITS_SAME_EMAIL: `The email for the recipient and the sender cannot be the same.`,
 	CPCB_COMPLETE_MY_BOOKING: 'COMPLETE MY BOOKING',
 	// conceirgeOnRequest.jsx
 	CPCOR_LIMITED_AVAILABILITY: {
@@ -758,7 +782,7 @@ export const EN = {
 	DCPPD_CARD_EXPIRY: 'Expiry',
 	// groupNumberPicker.jsx
 	/* ************** Review Page ******************* */
-	RP_REVIEWD_IN: 'Reviewed in {0}',
+	RP_REVIEWED_IN: 'Reviewed in {0}',
 	RP_SHOW_ALL_REVIEWS: 'Show all reviews',
 	RP_REVIEWS_FOR: 'User Reviews for ',
 	BROWSE_PRODUCT: 'Browse Product',
@@ -797,6 +821,8 @@ export const EN = {
 	CMN_NOTIFY_YOU: 'We will notify you.',
 	CMN_VIEW_ALL: 'View All',
 	CMN_EDIT: 'EDIT',
+	CMN_HEADOUT_CREDITS: 'Headout Credits',
+	CMN_HEADOUT_GIFT_CREDITS: 'Headout Gift Card',
 	CMN_MODIFY: 'Modify',
 	CMN_PROMO_CODE: 'Promo Code',
 	CMN_HEADOUT_DISCOUNT: 'Headout Discount',
@@ -827,7 +853,7 @@ export const EN = {
 		callUs: 'Call us at {0}',
 		email: 'Email',
 		emailUs: 'Email us',
-		facebookMessanger: 'Facebook Messenger',
+		facebookMessenger: 'Facebook Messenger',
 	},
 	CMN_HELP: 'HELP',
 	CMN_CLOSE: 'Close',
@@ -891,7 +917,7 @@ export const EN = {
 		SEATS_LEFT: 'seats left!',
 		SELL_OUT_SOON: 'Likely to sell out',
 		NO_ADDITIONAL_FEE: 'No additional fees',
-		FREE_CANCELLATION: 'Free Cancellation until',
+		FREE_CANCELLATION: 'Free Cancellation until {0}',
 		PAPER_LESS: 'Go paperless! Receive M-Ticket on your phone',
 		PEOPLE_WATCHING: 'other people are looking at this right now',
 		GET_TICKETS: 'GET TICKETS',
@@ -1050,8 +1076,8 @@ export const EN = {
 	//bookingCardBooking.jsx
 	CARD_BOOKING_TITLE: {
 		BOOKING_DETAILS: 'Booking Details',
-		DATE: 'date',
-		TIME: 'time',
+		DATE: 'Date',
+		TIME: 'Time',
 		SEATS: 'Seats',
 	},
 	// Selector Modal
@@ -1125,6 +1151,7 @@ export const EN = {
 		INSTRUCTIONS: 'To sign in, tap the button in the email we sent to {0}',
 	},
 	ATTRACTION_TRACKER_PAGE: {
+		HEADING: 'Live Status: Major Attractions Around the World',
 		CONTENT: {
 			TOP:
 				'This is a list of all the important attractions and cultural hot-spots of the world and their current status. Theme parks, museums and attractions in countries such as Japan, Australia, Italy and more have started to open up with new ticketing and safety guidelines.',
@@ -1142,6 +1169,47 @@ export const EN = {
 			'We have found a way to head out from home and see the world from your couch.',
 		CTA: 'TAKE ME THERE',
 	},
+	GIFT_CREDIT_SECTION: {
+		USER_DETAILS: {
+			HEADING: 'Who are you gifting this to?',
+			SUB_TEXT: 'Gift to me',
+			EMAIL_PLACEHOLDER: 'We’ll send the receipt on this email',
+			GIFT_EMAIL_PLACEHOLDER: 'We’ll send credits to this email',
+			GIFT_MESSAGE: 'Send a message along with your gift',
+		},
+		BANNER_CONTENT: 'Some copy gift credits',
+		HEADER_CONTENT: 'Headout Gift Card',
+		CONFIRMATION_PAGE: {
+			HEADING: 'Thank you for gifting Headout credits',
+			SUB_HEADING:
+				'We’ve sent your gift to {0}. Ask your friend to check their email.',
+			BONUS_AMOUNT: 'Bonus Received.',
+		},
+		BOOSTER: {
+			FREE_CANCELLATION: 'Free Cancellation',
+			VALIDITY: 'Valid Forever',
+		},
+		GIFT_CREDIT_TERMS: 'Headout credits policy,',
+	},
+	SELF_CREDIT_SECTION: {
+		BANNER_CONTENT: 'Some copy self credits',
+		HEADER_CONTENT: 'Headout Credits',
+		CONFIRMATION_PAGE: {
+			HEADING: 'Thank you for purchasing Headout credits',
+			SUB_HEADING:
+				'We’ve added the credits to your wallet. To use these credits for your next booking on Headout or to check your balance, use the same email to sign in.',
+			CTA_TEXT: 'Sign in to view Credits',
+		},
+		SELF_CREDIT_TERMS: 'Headout credits policy,',
+	},
+	FUTURE_DISCOUNTS: {
+		CONFIRMATION_PAGE: {
+			HEADING: 'Payment Confirmed',
+			SUB_HEADING: 'You purchased Reservation',
+		},
+	},
+	TOTAL_PAID: 'Total Paid',
+	ORDER_ID: 'ORDER ID',
 	PURCHASE_AND_GIFT_CREDITS: {
 		HEADING:
 			"Headout Credits is the easiest way to experience the world again with all the flexibility and the saving you'd want.",
@@ -1382,6 +1450,7 @@ export const EN = {
 		},
 		LEARN_MORE: 'Learn More',
 		CONFIRMATION_PAGE: {
+			VISIT: 'Visit anytime until {0}.',
 			BANNER:
 				'We will email you a link to select a date and time within next 30 days or after the venue opens up for visitors.',
 			NEXT_STEPS: 'Next Steps',
@@ -1415,7 +1484,8 @@ export const EN = {
 		FLAG_TEXT: 'Best Safety',
 		MODAL: {
 			HEADING_PRODUCT: 'This is a Safe Experience verified by Headout',
-			SUB_HEADING_PRODUCT:'Headout has ensured and verified that this experience has the best safety standards in place as per WHO guidelines. All the measures taken on ground have been verified and displayed here. Let\'s do this!',
+			SUB_HEADING_PRODUCT:
+				"Headout has ensured and verified that this experience has the best safety standards in place as per WHO guidelines. All the measures taken on ground have been verified and displayed here. Let's do this!",
 			HEADING: 'Safe Experiences by Headout',
 			SUB_HEADING:
 				"Headout is working with our partners all over the globe to implement the best safety standards as per WHO guidelines. All the measures taken on ground have been verified and displayed here. It's time to enjoy the world around us again.",

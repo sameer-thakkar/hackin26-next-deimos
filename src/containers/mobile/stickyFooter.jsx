@@ -5,15 +5,15 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { getWebPathString } from 'Utils/urlUtils';
 import { SEARCH_EVENT, SEARCH_LOCATION } from 'Constants/constants';
-import EmbedSvg from 'Components/core/common/embedSVG';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import EmbedSvg from 'Components/common/embedSVG';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { getExperimentVariables } from 'Utils/experiments/experimentUtils';
 import { EXPERIMENTS } from 'Constants/experiments';
 import StateUtils from 'Utils/stateUtils';
-import Analytics from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
 import { hideMobileStickyFooter } from 'Utils/bookingFlowUtils';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from 'Components/common/conditional';
 import CityUtils from 'Utils/cityUtils';
 import { setGTMExperimentData } from 'Thunks/gtm';
 import FooterSvg from 'Static/svg/footer.svg';
@@ -99,7 +99,11 @@ class StickyFooterElements extends React.Component {
 
 	getDefaultMiddleItem = () =>
 		this.props.currentCityCode ? (
-			<Link prefetch={false} as={this.getClickUrl()} href={this.getClickUrlHref()}>
+			<Link
+				prefetch={false}
+				as={this.getClickUrl()}
+				href={this.getClickUrlHref()}
+			>
 				<a
 					className={'tile block collections-tab'}
 					onClick={this.switchActiveTab}
@@ -115,7 +119,11 @@ class StickyFooterElements extends React.Component {
 				</a>
 			</Link>
 		) : (
-			<Link prefetch={false} as={this.getClickUrl()} href={this.getClickUrlHref()}>
+			<Link
+				prefetch={false}
+				as={this.getClickUrl()}
+				href={this.getClickUrlHref()}
+			>
 				<a
 					className={'tile block cities-tab'}
 					onClick={this.switchActiveTab}
@@ -136,7 +144,7 @@ class StickyFooterElements extends React.Component {
 	};
 
 	sendAnalyticsEvent = () => {
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: SEARCH_EVENT.SEARCH_INITIATED,
 			searchLocation: SEARCH_LOCATION.TAB,
 		});

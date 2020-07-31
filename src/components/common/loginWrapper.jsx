@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import FacebookLoginButton from 'Containers/common/facebookLoginButton';
 import GoogleLoginButton from 'Containers/common/googleLoginButton';
 import EmailLoginButton from 'Containers/common/emailLoginButton';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from './conditional';
 
 const LoginWrapper = ({ user, hideEmailButton, ...otherProps }) => (
 	<Conditional if={!user}>

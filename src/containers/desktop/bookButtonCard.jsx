@@ -1,28 +1,34 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import withCookies from 'HOC/withCookies';
 import { withRouter } from 'next/router';
 import { Image } from '@headout/aer';
 import { setBookingDate } from 'Actions/booking';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import EmbedSvg from 'Components/common/embedSVG';
 import ContentBookButton from 'Components/desktop/contentBookButton';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import BestPriceGuaranteed from 'Components/desktop/bestPriceGuaranteed';
 import DualMonthCalendar from './dualMonthBookingCalendar';
 import StateUtils from 'Utils/stateUtils';
 import ImageUtils from 'Utils/imageUtils';
 import { strings } from 'Constants/strings';
 import DateUtils from 'Utils/dateUtils';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from 'Components/common/conditional';
 import { CashbackBlock } from 'Components/common/cashbackBlock';
 import ProductPageSvg from 'Static/svg/product-page.svg';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import ProductUtils from 'Utils/productUtils';
+import { trackEvent } from 'Utils/analytics';
 import TourBasicPriceWrapper from 'Components/desktop/tourBasicPriceWrapper';
 
-class BookButtonCardClass extends React.PureComponent {
+class BookButtonCardElements extends React.Component {
 	static propTypes = {
 		product: PropTypes.object.isRequired,
+		pricing: PropTypes.object,
 		booking: PropTypes.object,
 		onDateChange: PropTypes.func.isRequired,
+		citiesMap: PropTypes.object.isRequired,
 		user: PropTypes.object,
 		cookies: PropTypes.object,
 		host: PropTypes.string.isRequired,
@@ -33,6 +39,32 @@ class BookButtonCardClass extends React.PureComponent {
 		isGetTicketsClicked: false,
 		isTooltipOpen: false,
 	};
+
+	componentDidUpdate(prevProps) {
+		const { product, pricing, booking, citiesMap } = this.props;
+		const { booking: prevBooking } = prevProps;
+		if (booking && prevBooking) {
+			const { id, selectedDate: date } = booking;
+			const { selectedDate: prevDate } = prevBooking;
+			if (pricing && date && date !== prevDate) {
+				const flowType = getAnalyticsFlowType(pricing);
+				const timeZone = citiesMap.getIn([
+					ProductUtils.getTourCityCode(product),
+					'timeZone',
+				]);
+				trackEvent({
+					eventName: 'Experience Date Selected',
+					'Tour Group ID': Number(id),
+					'Flow Type': flowType,
+					'Experience Date': date,
+					'Lead Time Days': DateUtils.computeDaysTillExperience(
+						date,
+						timeZone,
+					),
+				});
+			}
+		}
+	}
 
 	onClickDateSelector = () => {
 		this.setState({ isGetTicketsClicked: false });
@@ -65,23 +97,22 @@ class BookButtonCardClass extends React.PureComponent {
 		);
 	};
 
-	getBookingCalendarHTML() {
-		return (
-			<DualMonthCalendar
-				shouldScrollIntoView
-				id={String(this.props.product.get('id'))}
-				onClose={() => this.setState({ isCalendarOpen: false })}
-				isGetTicketsClicked={this.state.isGetTicketsClicked}
-				useGetTicketsClicked={true}
-				excludedClassesForClosingCalendar={[
-					'date-selection-wrapper',
-					'date-selection-button',
-					'dropdown-div',
-					'dropdown-svg',
-				]}
-			/>
-		);
-	}
+	getBookingCalendarHTML = () => (
+		<DualMonthCalendar
+			shouldScrollIntoView
+			id={String(this.props.product.get('id'))}
+			onClose={() => this.setState({ isCalendarOpen: false })}
+			isGetTicketsClicked={this.state.isGetTicketsClicked}
+			useGetTicketsClicked={true}
+			changeQueryOnSelection={false}
+			excludedClassesForClosingCalendar={[
+				'date-selection-wrapper',
+				'date-selection-button',
+				'dropdown-div',
+				'dropdown-svg',
+			]}
+		/>
+	);
 
 	showDateSelector = () => {
 		this.setState({ isCalendarOpen: !this.state.isCalendarOpen });
@@ -111,7 +142,6 @@ class BookButtonCardClass extends React.PureComponent {
 		const { isCalendarOpen } = this.state;
 		const { listingPrice, discountedFuturesListingPrice } = product;
 		const isInventoryAvailable = !!listingPrice;
-
 		const { cashbackValue } = listingPrice || {};
 		return (
 			<div>
@@ -155,20 +185,23 @@ const mapStateToProps = (state, ownProps) => {
 	const id = ownProps.router.query.id;
 	return {
 		booking: StateUtils.getBooking(state, id),
+		pricing: StateUtils.getPricing(state, id),
+		citiesMap: StateUtils.getCitiesMap(state),
 		user: StateUtils.getUser(state),
 		host: StateUtils.getHost(state),
 	};
 };
 
-const mapDispatchToProps = (dispatch) => ({
+const mapDispatchToProps = dispatch => ({
 	onDateChange({ id, date }) {
 		dispatch(setBookingDate({ id, date }));
 	},
 });
 
-const BookButtonCard = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(BookButtonCardClass);
+const BookButtonCard = withRouter(
+	withCookies(
+		connect(mapStateToProps, mapDispatchToProps)(BookButtonCardElements),
+	),
+);
 
-export default withRouter(BookButtonCard);
+export default BookButtonCard;

@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Carousel from '../core/desktop/carousel';
+import Carousel from './carousel';
 import YT from 'Constants/youtube';
-import Image from '../core/common/image';
-import PageLoader from '../core/common/pageLoader';
+import Image from '../common/image';
+import PageLoader from '../common/pageLoader';
 
 /**
  * this carousel handles the full banner
@@ -67,11 +67,11 @@ class VideoCarousel extends React.Component {
 	};
 
 	fetchYoutubeChunk = () => {
-		import(
-			/* webpackChunkName: 'Youtube' */ '../core/common/youtubeVideo'
-		).then(component => {
-			this.setState({ youtube: component.default });
-		});
+		import(/* webpackChunkName: 'Youtube' */ '../common/youtubeVideo').then(
+			component => {
+				this.setState({ youtube: component.default });
+			},
+		);
 	};
 
 	playVideo = () => {
@@ -81,8 +81,9 @@ class VideoCarousel extends React.Component {
 	render() {
 		const { images, width, height, videoId } = this.props;
 		const { youtube: Youtube, loadedIndexes, activeIndex } = this.state;
-		const className = `video-carousel-wrapper ${this.props.className ||
-			''}`;
+		const className = `video-carousel-wrapper ${
+			this.props.className || ''
+		}`;
 		const imageComps = images.map((image, i) => (
 			<Image
 				key={i}

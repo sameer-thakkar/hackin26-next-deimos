@@ -2,12 +2,17 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { browserHistory, withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 /* Utilities */
 import StateUtils from 'Utils/stateUtils';
-import { getBookingFlowUrl, getVariantList } from 'Utils/bookingFlowUtils';
+import { bookingFlowPush, getVariantList } from 'Utils/bookingFlowUtils';
 /* Actions */
-import { setBookingDate, setBookingTourId } from 'Actions/booking';
+import {
+	setBookingDate,
+	setBookingSlot,
+	setBookingTime,
+	setBookingTourId,
+} from 'Actions/booking';
 /* Components */
 import VariantItem from './variantItem';
 /* Constants */
@@ -22,26 +27,54 @@ class VariantSelectionList extends React.PureComponent {
 		getNextAvailableDate: PropTypes.func,
 		onClickNextAvailableDate: PropTypes.func,
 		params: PropTypes.object.isRequired,
+		isDiscountedFutureProduct: PropTypes.bool,
+		onDateChange: PropTypes.func,
+		onTimeChange: PropTypes.func,
+		product: PropTypes.object,
+		onSlotSelected: PropTypes.func.isRequired,
 	};
 
-	onVariantItemClick = variantId => {
+	onVariantItemClick = (
+		variantId,
+		selectedDateFromCard,
+		selectedTimeFromCard,
+	) => {
 		const {
 			onVariantClick,
 			id,
 			params: { lang },
 			selectedDate,
+			isDiscountedFutureProduct,
+			onDateChange,
+			onTimeChange,
+			product,
+			pricing,
+			onSlotSelected,
 		} = this.props;
 		onVariantClick(id, variantId);
-		browserHistory.push(
-			getBookingFlowUrl({
-				productId: id,
-				lang,
-				stage: BOOKING_FLOW_STAGE.SELECT,
-				subStage: BOOKING_FLOW_SUBSTAGE.TIME,
-				date: selectedDate,
-				variantId,
-			}),
-		);
+		if (isDiscountedFutureProduct) {
+			onDateChange({ id, date: selectedDateFromCard });
+			onTimeChange({ id, time: selectedTimeFromCard });
+			onSlotSelected(
+				product,
+				pricing,
+				Number(variantId),
+				selectedTimeFromCard,
+			);
+		}
+		const stage = BOOKING_FLOW_STAGE.SELECT;
+		const subStage = isDiscountedFutureProduct
+			? BOOKING_FLOW_SUBSTAGE.PAX
+			: BOOKING_FLOW_SUBSTAGE.TIME;
+		bookingFlowPush({
+			id,
+			lang,
+			stage,
+			subStage,
+			date: selectedDate,
+			time: selectedTimeFromCard,
+			variantId,
+		});
 	};
 
 	getVariantsHTML = () => {
@@ -51,14 +84,22 @@ class VariantSelectionList extends React.PureComponent {
 			pricing,
 			getNextAvailableDate,
 			onClickNextAvailableDate,
+			isDiscountedFutureProduct,
 		} = this.props;
-		if (!pricing || !selectedDate) {
+		if (
+			(!pricing || !selectedDate) &&
+			(!pricing || !isDiscountedFutureProduct)
+		) {
 			return (
 				<span>The product doesn't have any available inventory.</span>
 			);
 		}
 		const { inventoryStructure, tourMap, inventoryMap } = pricing;
-		const variantList = getVariantList(pricing, selectedDate);
+		const variantList = getVariantList(
+			pricing,
+			selectedDate,
+			isDiscountedFutureProduct,
+		);
 		return variantList.map(
 			({
 				id: variantId,
@@ -67,9 +108,19 @@ class VariantSelectionList extends React.PureComponent {
 				nextAvailableJsDate,
 			}) => {
 				const tour = tourMap.getIn([variantId, 0]);
-				const inventory = isAvailable
-					? inventoryMap.getIn([selectedDate, variantId, 0])
-					: {};
+				let inventory =
+					isAvailable && !isDiscountedFutureProduct
+						? inventoryMap.getIn([selectedDate, variantId, 0])
+						: {};
+				if (isDiscountedFutureProduct) {
+					inventoryMap.forEach(inv => {
+						if (inv.has(variantId)) {
+							inventory = inv.getIn([variantId, 0]);
+							return false;
+						}
+						return true;
+					});
+				}
 				return (
 					<VariantItem
 						id={id}
@@ -99,12 +150,15 @@ class VariantSelectionList extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const { id } = ownProps;
+	const { id, router } = ownProps;
 	const { selectedDate } = StateUtils.getBooking(state, id);
 	const pricing = StateUtils.getPricing(state, id);
+	const product = StateUtils.getProduct(state, id);
 	return {
 		selectedDate,
 		pricing,
+		product,
+		params: router.query,
 	};
 };
 
@@ -114,6 +168,16 @@ const mapDispatchToProps = dispatch => ({
 	},
 	getNextAvailableDate({ id, date }) {
 		dispatch(setBookingDate({ id, date }));
+	},
+	onDateChange({ id, date }) {
+		dispatch(setBookingDate({ id, date }));
+	},
+	onTimeChange({ id, time }) {
+		dispatch(setBookingTime({ id, time }));
+	},
+	onSlotSelected(product, pricing, tourId, time) {
+		const { id } = product;
+		dispatch(setBookingSlot({ id, pricing, tourId, time }));
 	},
 });
 

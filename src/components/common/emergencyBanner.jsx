@@ -2,10 +2,10 @@ import React from 'react';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import CrossSvg from 'Static/svg/product-card.svg';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import EmbedSvg from './embedSVG';
 import { strings } from 'Constants/strings';
 import { EMERGENCY_PAGE_LINKS } from 'Constants/constants';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from './conditional';
 
 class EmergencyBanner extends React.Component {
 	state = {

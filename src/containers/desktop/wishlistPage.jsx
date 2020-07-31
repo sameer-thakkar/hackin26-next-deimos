@@ -3,15 +3,14 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Link from 'next/link';
 import { changePage } from 'Actions/page';
-import { PAGE_TYPES } from 'Constants/constants';
+import { PAGE_TYPE } from 'Constants/constants';
 import { createWishlist, fetchUserWishlists } from 'Thunks/wishlist';
 import { fetchCities } from 'Thunks/city';
-import SectionHeader from 'Components/core/common/sectionHeader';
-import Button from 'Components/core/common/button';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import SectionHeader from 'Components/common/sectionHeader';
+import Button from 'Components/common/button';
+import EmbedSvg from 'Components/common/embedSVG';
 import ProductCard from 'Components/common/productCardComponent';
 import WishlistModal from 'Components/desktop/wishlistModal';
-import Analytics from 'Utils/analytics';
 import StateUtils from 'Utils/stateUtils';
 
 class WishlistPageElements extends React.Component {
@@ -21,7 +20,6 @@ class WishlistPageElements extends React.Component {
 
 	componentDidMount() {
 		const { onMountDispatch, params } = this.props;
-		Analytics.sendPageView({ pageType: Analytics.PageTypes.WISHLIST_PAGE });
 		onMountDispatch(params.userId);
 	}
 
@@ -75,6 +73,7 @@ class WishlistPageElements extends React.Component {
 							<ProductCard
 								key={i}
 								{...props}
+								cardIndex={i}
 								className='product-card-v2 wishlist-card'
 							/>
 						);
@@ -130,7 +129,7 @@ const mapStateToProps = state => ({
 
 const mapDispatchToProps = dispatch => ({
 	onMountDispatch(userId) {
-		dispatch(changePage(PAGE_TYPES.WISHLIST));
+		dispatch(changePage(PAGE_TYPE.WISHLIST));
 		dispatch(fetchCities());
 		dispatch(fetchUserWishlists(userId));
 	},
@@ -140,7 +139,9 @@ const mapDispatchToProps = dispatch => ({
 });
 
 const connectWishlistPage = connect(mapStateToProps, mapDispatchToProps);
+
 const createWishlistPage = comp => connectWishlistPage(comp);
+
 const WishlistPage = createWishlistPage(WishlistPageElements);
 
 export default WishlistPage;

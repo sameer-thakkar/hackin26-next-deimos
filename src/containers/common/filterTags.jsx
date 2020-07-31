@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import EmbedSvg from 'Components/common/embedSVG';
 import DateUtils from 'Utils/dateUtils';
 import { getApiString, replacePageQuery } from 'Utils/urlUtils';
 import Gen from 'Utils/gen';
@@ -118,7 +118,6 @@ class FilterTagsElements extends React.PureComponent {
 	);
 
 	removeFilter = (k, v) => {
-		const { asPath, pathname } = this.props.location;
 		const tags = this.tags;
 		switch (k) {
 			case 'filter-dates[]': {
@@ -152,7 +151,7 @@ class FilterTagsElements extends React.PureComponent {
 				break;
 			}
 		}
-		replacePageQuery(pathname, asPath, tags);
+		replacePageQuery(tags);
 	};
 
 	tags = this.getTags(this.props.location);

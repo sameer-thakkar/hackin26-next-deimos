@@ -2,9 +2,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { changePage } from 'Actions/page';
-import { PAGE_TYPES } from 'Constants/constants';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import { PAGE_TYPE } from 'Constants/constants';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
+import { getBaseUrl } from 'Utils/urlUtils';
 
 class TermsOfUseElements extends React.Component {
 	componentDidMount() {
@@ -796,14 +797,26 @@ TermsOfUseElements.propTypes = {
 
 const mapDispatchToProps = dispatch => ({
 	onMountDispatch() {
-		dispatch(changePage(PAGE_TYPES.TERMS_OF_USE));
+		dispatch(changePage(PAGE_TYPE.TERMS_OF_USE));
 	},
 });
+
+const getTitle = () => 'Terms of Use';
+
+const getCanonicalUrl = () => `${getBaseUrl()}/terms-of-use`;
+
+const isNoIndex = () => false;
 
 const connectTermsOfUsePage = connect(null, mapDispatchToProps);
 
 const createTermsOfUsePage = comp => connectTermsOfUsePage(comp);
 
 const TermsOfUsePage = createTermsOfUsePage(TermsOfUseElements);
+
+TermsOfUsePage.getTitle = getTitle;
+
+TermsOfUsePage.getCanonicalUrl = getCanonicalUrl;
+
+TermsOfUsePage.isNoIndex = isNoIndex;
 
 export default TermsOfUsePage;

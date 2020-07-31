@@ -5,18 +5,18 @@ import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import Gen from 'Utils/gen';
-import LH1 from 'Components/core/common/localizedTags/localizedHeading1';
-import LH2 from 'Components/core/common/localizedTags/localizedHeading2';
-import LH3 from 'Components/core/common/localizedTags/localizedHeading3';
-import LH4 from 'Components/core/common/localizedTags/localizedHeading4';
-import LP from 'Components/core/common/localizedTags/localizedParagraph';
-import CityCardList from 'Components/common/cityCardListV2';
-import ProductCardList from 'Components/common/productCardList';
-import RefundSection from 'Components/common/refundSection';
-import Conditional from 'Components/core/common/conditional';
+import LH1 from './localizedTags/localizedHeading1';
+import LH2 from './localizedTags/localizedHeading2';
+import LH3 from './localizedTags/localizedHeading3';
+import LH4 from './localizedTags/localizedHeading4';
+import LP from './localizedTags/localizedParagraph';
+import CityCardList from './cityCardListV2';
+import ProductCardList from './productCardList';
+import RefundSection from './refundSection';
+import Conditional from './conditional';
 import StateUtils from 'Utils/stateUtils';
 import {
 	COOKIE,
@@ -29,10 +29,10 @@ import {
 } from 'Constants/constants';
 import { fetchUserDetails, requestRefundOptOut } from 'Thunks/user';
 import { fetchProductList } from 'Thunks/productList';
-import CircularCityList from 'Components/mobile/circularCityList';
-import PageLoader from 'Components/core/common/pageLoader';
+import CircularCityList from '../mobile/circularCityList';
+import PageLoader from './pageLoader';
 import PlatformUtils from 'Utils/platformUtils';
-import ProductCardGrid from 'Components/mobile/productCardGrid';
+import ProductCardGrid from '../mobile/productCardGrid';
 import {
 	getLocationObjectFromRouter,
 	getRetainParameterFromUrl,
@@ -124,8 +124,7 @@ class CreditsSectionElements extends React.Component {
 		);
 		const retainParameter = getRetainParameterFromUrl(locationObj);
 
-		if (retainParameter)
-			removePageQuery(pathname, asPath, query, QUERY_PARAM.RETAIN);
+		if (retainParameter) removePageQuery(QUERY_PARAM.RETAIN);
 
 		return retainParameter === RETAIN_CREDITS_QUERY_VALUE;
 	};
@@ -250,14 +249,20 @@ class CreditsSectionElements extends React.Component {
 										lang ? `/${lang}` : ''
 									}/buy-gift-credits`}
 								>
-									<div className='buy-now'>
-										<LSpan>
-											{
-												strings.WALLET_PAGE_BUY_CREDITS
-													.CTA_TEXT
-											}
-										</LSpan>
-									</div>
+									<a
+										className='buy-now-link-wrapper'
+										rel='nofollow'
+									>
+										<div className='buy-now'>
+											<LSpan>
+												{
+													strings
+														.WALLET_PAGE_BUY_CREDITS
+														.CTA_TEXT
+												}
+											</LSpan>
+										</div>
+									</a>
 								</Link>
 							</div>
 							<div className='coins-image'>

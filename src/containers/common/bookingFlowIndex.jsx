@@ -1,11 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
-import { Cookies, withCookies } from 'react-cookie';
-import PageLoader from 'Components/core/common/pageLoader';
+import { withRouter } from 'next/router';
+import withCookies from 'HOC/withCookies';
+import PageLoader from 'Components/common/pageLoader';
 import NotSupportedPopUp from 'Components/common/notSupportedBrowser';
-import { fetchPricing } from 'Thunks/pricing';
 import {
 	setAutoAppliedCoupon,
 	setBookingDate,
@@ -16,6 +15,8 @@ import {
 	setBookingTourId,
 } from 'Actions/booking';
 import {
+	bookingFlowPush,
+	getDiscountedFuturesTours,
 	getFirstAvailableTimeAcrossVariants,
 	getFirstAvailableTimeInVariant,
 	getFlowType,
@@ -34,9 +35,11 @@ import {
 import {
 	getCouponCodeFromUrl,
 	getDateFromUrl,
-	getErrorMessageFromUrl,
+	getDiscountedFuturesBoolFromUrl,
+	getLocationObjectFromRouter,
 	getPaxFromUrl,
 	getSanitizedPaxQuery,
+	getSourceFromUrl,
 	getSourcePiidFromUrl,
 	getTimeFromUrl,
 	getVariantFromUrl,
@@ -44,10 +47,21 @@ import {
 import { checkIfIE } from 'Utils/browserDetectionUtils';
 import StateUtils from 'Utils/stateUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { BOOKING_FLOW_TYPE } from 'Constants/constants';
+import {
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_SUBSTAGE,
+	BOOKING_FLOW_TYPE,
+	PLATFORM,
+} from 'Constants/constants';
 import { fetchItineraryDetails } from 'Thunks/itinerary';
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
-import { notify } from 'Components/core/common/notify';
+import LocalStore from 'Utils/localStoreUtils';
+import {
+	setProductTypeAsDiscountedFuture,
+	setProductTypeAsSingleVariantDiscountedFuture,
+} from 'Actions/discountedFutures';
+import Gen from 'Utils/gen';
+import Booking from 'Models/booking';
 
 class BookingIndexScreen extends React.Component {
 	static propTypes = {
@@ -55,37 +69,45 @@ class BookingIndexScreen extends React.Component {
 		pricing: PropTypes.object,
 		booking: PropTypes.object.isRequired,
 		params: PropTypes.object.isRequired,
+		product: PropTypes.object.isRequired,
 		location: PropTypes.object.isRequired,
-		preMountDispatch: PropTypes.func.isRequired,
+		onMountDispatch: PropTypes.func.isRequired,
 		onDateChange: PropTypes.func.isRequired,
 		onTimeChange: PropTypes.func.isRequired,
 		onVariantChange: PropTypes.func.isRequired,
 		onVariantTimePresentInUrl: PropTypes.func.isRequired,
+		onVariantClick: PropTypes.func.isRequired,
 		onPeopleChange: PropTypes.func.isRequired,
 		onFetchBreakup: PropTypes.func.isRequired,
 		onFetchSeatmapBreakup: PropTypes.func.isRequired,
 		onSetAutoAppliedCoupon: PropTypes.func.isRequired,
 		onFetchItineraryDetails: PropTypes.func.isRequired,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		onSetProductTypeAsDiscountedFuture: PropTypes.func,
+		onSetSingleVariantDiscountedFutures: PropTypes.func,
+		cookies: PropTypes.object.isRequired,
+		selectedDate: PropTypes.string,
+		selectedTime: PropTypes.string,
+		selectedTourId: PropTypes.string,
+		selectionMap: PropTypes.object,
+		groupSize: PropTypes.number,
 	};
-
-	constructor(props) {
-		super(props);
-		const { id, onTimeChange, preMountDispatch } = this.props;
-		preMountDispatch(id);
-		onTimeChange({ id, time: null });
-	}
 
 	state = {
 		triedAutoSelect: false,
+		handleSingleDiscountedVariant: false,
 	};
 
 	componentDidMount() {
+		const { id, onTimeChange } = this.props;
+		onTimeChange({ id, time: null });
 		this.replaceRoute();
 	}
 
 	componentDidUpdate() {
-		this.replaceRoute();
+		const { handleSingleDiscountedVariant } = this.state;
+		if (!handleSingleDiscountedVariant) {
+			this.replaceRoute();
+		}
 	}
 
 	onBookingStoreDataFetch = () => {
@@ -113,10 +135,6 @@ class BookingIndexScreen extends React.Component {
 		if (!isSeatMap) {
 			onFetchBreakup({ id, booking, pricing });
 		}
-		const errorMessageFromURL = getErrorMessageFromUrl(location);
-		if (errorMessageFromURL) {
-			notify.show(errorMessageFromURL, 'error', 8000);
-		}
 		replaceRouteToBookingFlow(id, pricing, booking, {
 			location,
 			lang: paramLang,
@@ -134,6 +152,7 @@ class BookingIndexScreen extends React.Component {
 		paxFromUrl: getPaxFromUrl(location),
 		couponCodeFromUrl: getCouponCodeFromUrl(location),
 		sourcePiidFromUrl: getSourcePiidFromUrl(location),
+		isDiscountedFutures: getDiscountedFuturesBoolFromUrl(location),
 	});
 
 	tryAutoSelectAndRoute = () => {
@@ -182,6 +201,7 @@ class BookingIndexScreen extends React.Component {
 			onVariantTimePresentInUrl,
 			onPeopleChange,
 			cookies,
+			product,
 		} = this.props;
 		const { lang: paramLang } = params;
 		const {
@@ -221,6 +241,7 @@ class BookingIndexScreen extends React.Component {
 						time,
 						variantFromUrl,
 						paxFromUrl,
+						product,
 					);
 					if (hasValidPax(people)) {
 						onPeopleChange({ id, pricing, people });
@@ -269,6 +290,7 @@ class BookingIndexScreen extends React.Component {
 	variantFirstSelectionRouting = () => {
 		const {
 			pricing,
+			product,
 			location,
 			id,
 			booking,
@@ -319,6 +341,7 @@ class BookingIndexScreen extends React.Component {
 						time,
 						variantFromUrl,
 						paxFromUrl,
+						product,
 					);
 					if (hasValidPax(people)) {
 						onPeopleChange({ id, pricing, people });
@@ -365,14 +388,83 @@ class BookingIndexScreen extends React.Component {
 	};
 
 	replaceRoute = () => {
-		const { pricing, location, id, booking, params } = this.props;
+		const {
+			pricing,
+			location,
+			id,
+			booking,
+			params: { lang },
+			onSetProductTypeAsDiscountedFuture,
+			onSetSingleVariantDiscountedFutures,
+			onVariantClick,
+			onDateChange,
+			onTimeChange,
+		} = this.props;
+		let isSingleVariantDiscountedFutures = false;
+		let discountedFuturesTours;
+		const isDiscountedFutures = getDiscountedFuturesBoolFromUrl(location);
+		const source = getSourceFromUrl(location);
+		LocalStore.write(
+			PLATFORM.QUERY,
+			PlatformUtils.isApps(source) ? PLATFORM.APPS : PLATFORM.WEB,
+		);
+		if (pricing && isDiscountedFutures) {
+			const { tourMap } = pricing;
+			discountedFuturesTours = getDiscountedFuturesTours(tourMap);
+			isSingleVariantDiscountedFutures =
+				discountedFuturesTours && discountedFuturesTours.size === 1;
+		}
 		const { triedAutoSelect } = this.state;
-		if (pricing && !triedAutoSelect) {
+
+		if (isDiscountedFutures) {
+			onSetProductTypeAsDiscountedFuture();
+		}
+		if (pricing && isSingleVariantDiscountedFutures) {
+			onSetSingleVariantDiscountedFutures();
+			let inventory = null;
+			const { inventoryMap } = pricing;
+			const discountedFuturesKey = Gen.takeOutKeys(
+				discountedFuturesTours,
+			)[0];
+			inventoryMap.forEach(inv => {
+				if (inv.has(discountedFuturesKey)) {
+					inventory = inv.getIn([discountedFuturesKey, 0]);
+					return false;
+				}
+				return true;
+			});
+			const { startDate, startTime } = inventory;
+			onDateChange({ id, date: startDate });
+			onTimeChange({ id, time: startTime });
+			onVariantClick(id, startTime, pricing, discountedFuturesKey);
+			const isMobile = !PlatformUtils.isDesktop();
+			const stage = isMobile
+				? BOOKING_FLOW_STAGE.SELECT
+				: BOOKING_FLOW_STAGE.CHECKOUT;
+			const subStage = isMobile ? BOOKING_FLOW_SUBSTAGE.PAX : '';
+			this.setState(
+				{
+					handleSingleDiscountedVariant: true,
+				},
+				() => {
+					bookingFlowPush({
+						id,
+						lang,
+						stage,
+						subStage,
+						date: startDate,
+						time: startTime,
+						variantId: discountedFuturesKey,
+					});
+				},
+			);
+		}
+		if (pricing && !triedAutoSelect && !isSingleVariantDiscountedFutures) {
 			this.setState({ triedAutoSelect: true });
 			if (!this.tryAutoSelectAndRoute()) {
 				replaceRouteToBookingFlow(id, pricing, booking, {
 					location,
-					lang: params.lang,
+					lang,
 				});
 			}
 		}
@@ -382,18 +474,37 @@ class BookingIndexScreen extends React.Component {
 		checkIfIE(this.props.cookies) ? <NotSupportedPopUp /> : <PageLoader />;
 }
 
-const mapStateToProps = (state, ownProps) => ({
-	id: ownProps.params.id,
-	pricing: StateUtils.getPricing(state, ownProps.params.id),
-	booking: StateUtils.getBooking(state, ownProps.params.id),
-	location: ownProps.location,
-	params: ownProps.params,
-});
+const mapStateToProps = (state, ownProps) => {
+	const { query: params } = ownProps.router;
+	const { id } = params;
+	const booking = StateUtils.getBooking(state, ownProps.router.query.id);
+	const {
+		selectedDate,
+		selectedTime,
+		selectedTourId,
+		selectionMap,
+		groupSize,
+	} = booking || new Booking();
+	return {
+		id,
+		pricing: StateUtils.getPricing(state, id),
+		product: StateUtils.getProduct(state, id),
+		booking,
+		selectedDate,
+		selectedTime,
+		selectedTourId,
+		selectionMap,
+		groupSize,
+		location: getLocationObjectFromRouter(
+			params,
+			ownProps.router.pathname,
+			ownProps.router.asPath,
+		),
+		params,
+	};
+};
 
-const mapDispatchToProps = (dispatch, ownProps) => ({
-	preMountDispatch(id) {
-		dispatch(fetchPricing({ productId: id, lang: ownProps.params.lang }));
-	},
+const mapDispatchToProps = dispatch => ({
 	onDateChange({ id, date }) {
 		dispatch(setBookingDate({ id, date }));
 	},
@@ -402,6 +513,12 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 	onVariantChange({ id, variantId }) {
 		dispatch(setBookingTourId({ id, tourId: Number(variantId) }));
+	},
+	onSetProductTypeAsDiscountedFuture() {
+		dispatch(setProductTypeAsDiscountedFuture());
+	},
+	onSetSingleVariantDiscountedFutures() {
+		dispatch(setProductTypeAsSingleVariantDiscountedFuture());
 	},
 	onVariantTimePresentInUrl({ id, pricing, time, variantId }) {
 		dispatch(
@@ -426,10 +543,21 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	onSetAutoAppliedCoupon({ id, couponCode }) {
 		dispatch(setAutoAppliedCoupon({ id, couponCode }));
 	},
+	onVariantClick(id, time, pricing, variantId) {
+		dispatch(setBookingTourId({ id, tourId: parseInt(variantId, 10) }));
+		dispatch(
+			setBookingSlot({
+				id,
+				time,
+				pricing,
+				tourId: parseInt(variantId, 10),
+			}),
+		);
+	},
 });
 
-const BookingFlowIndexPage = withCookies(
-	withRouter(
+const BookingFlowIndexPage = withRouter(
+	withCookies(
 		connect(mapStateToProps, mapDispatchToProps)(BookingIndexScreen),
 	),
 );

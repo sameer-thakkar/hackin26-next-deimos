@@ -1,36 +1,36 @@
-/* Node modules */
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { Map } from 'immutable';
-import { browserHistory, withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import { fetchBreakup } from 'Thunks/breakup';
-
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	PROFILE_TYPE,
 } from 'Constants/constants';
 import BookingUtils from 'Utils/bookingUtils';
-/* Utilities */
 import StateUtils from 'Utils/stateUtils';
 import EnvUtils from 'Utils/envUtils';
-/* Actions */
 import { setBookingTourId } from 'Actions/booking';
-/* Components */
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
-import PageLoader from 'Components/core/common/pageLoader';
-import loaderUntilDeferred from 'Components/core/common/loaderUntilDeferred';
-import noSSR from 'Components/core/common/noSSR';
 import GroupSelection from './groupSelection';
 import PersonSelection from './personSelection';
 import BottomBar from './bottomBar';
 import { strings } from 'Constants/strings';
-import Analytics from 'Utils/analytics';
-import { getBookingFlowUrl, resetBookingFlow } from 'Utils/bookingFlowUtils';
-import { getSanitizedPaxQuery } from 'Utils/urlUtils';
+import { trackEvent } from 'Utils/analytics';
+import {
+	bookingFlowReplace,
+	getBookingFlowRoute,
+	getBookingFlowUrl,
+	resetBookingFlow,
+} from 'Utils/bookingFlowUtils';
+import {
+	getLocationObjectFromRouter,
+	getSanitizedPaxQuery,
+} from 'Utils/urlUtils';
 
-class svgSelectPaxScreen extends React.PureComponent {
+class SvgSelectPaxScreen extends React.Component {
 	static propTypes = {
 		id: PropTypes.string.isRequired,
 		params: PropTypes.object.isRequired,
@@ -68,34 +68,32 @@ class svgSelectPaxScreen extends React.PureComponent {
 	onPaxSelectionClose = () => {
 		const {
 			id,
-			params,
+			params: { lang },
 			selectedDate,
 			onPaxSelectionClose,
 			selectedTime,
 		} = this.props;
 		onPaxSelectionClose(id);
-		const langPrefix = params.lang ? `/${params.lang}` : '';
-		const prevUrl = getBookingFlowUrl({
-			productId: id,
-			lang: langPrefix,
-			stage: BOOKING_FLOW_STAGE.SVG_VARIANT,
+		const stage = BOOKING_FLOW_STAGE.SVG_VARIANT;
+		bookingFlowReplace({
+			id,
+			lang,
+			stage,
 			date: selectedDate,
 			time: selectedTime,
 		});
-		browserHistory.replace(prevUrl);
 	};
 
 	sendAnalyticsEvent = () => {
 		const { id, booking } = this.props;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
-		// Analytics Mobile Events # Pax Viewed: VARIANT FLOW
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: 'Pax Viewed',
-			tourGroupId: id,
+			'Tour Group ID': id,
 			date: selectedDate,
 			time: selectedTime,
 			variantId: selectedTourId,
-			flowType: BOOKING_FLOW_TYPE.SVG,
+			'Flow Type': BOOKING_FLOW_TYPE.SVG,
 		});
 	};
 
@@ -104,17 +102,25 @@ class svgSelectPaxScreen extends React.PureComponent {
 			id,
 			selectedTourId: selectedVariantId,
 			profileType,
-			params,
+			params: { lang },
 			selectedTime,
 			selectedDate,
 			selectionMap,
 			groupSize,
 		} = this.props;
-		const langPrefix = params.lang ? `/${params.lang}` : '';
+		const stage = BOOKING_FLOW_STAGE.CHECKOUT;
+		const nextRoute = getBookingFlowRoute({
+			lang,
+			stage,
+			date: selectedDate,
+			time: selectedTime,
+			variantId: selectedVariantId,
+			pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
+		});
 		const nextUrl = getBookingFlowUrl({
-			productId: id,
-			lang: langPrefix,
-			stage: BOOKING_FLOW_STAGE.SVG_CHECKOUT,
+			id,
+			lang,
+			stage,
 			date: selectedDate,
 			time: selectedTime,
 			variantId: selectedVariantId,
@@ -136,6 +142,7 @@ class svgSelectPaxScreen extends React.PureComponent {
 				<BottomBar
 					id={id}
 					show={!!selectedVariantId}
+					nextRoute={nextRoute}
 					nextUrl={nextUrl}
 					replaceUrl={true}
 				/>
@@ -145,8 +152,12 @@ class svgSelectPaxScreen extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const params = ownProps.params;
-	const location = ownProps.location;
+	const params = ownProps.router.query;
+	const location = getLocationObjectFromRouter(
+		ownProps.router.query,
+		ownProps.router.pathname,
+		ownProps.router.asPath,
+	);
 	const id = params.id;
 	const product = StateUtils.getProduct(state, id);
 	const pricing = StateUtils.getPricing(state, id);
@@ -195,10 +206,8 @@ const mapDispatchToProps = dispatch => ({
 	},
 });
 
-const selectPaxScreenPage = noSSR(
-	withRouter(
-		connect(mapStateToProps, mapDispatchToProps)(svgSelectPaxScreen),
-	),
+const SelectPaxScreenPage = withRouter(
+	connect(mapStateToProps, mapDispatchToProps)(SvgSelectPaxScreen),
 );
-const DeferredPageComp = loaderUntilDeferred(selectPaxScreenPage, PageLoader);
-export default DeferredPageComp;
+
+export default SelectPaxScreenPage;

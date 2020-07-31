@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Container } from '@headout/aer';
 import Form from 'Components/desktop/helpPage/helpPageForm';
-import getHelpPageComponent from 'Containers/common/helpPage';
+import getHelpPageComponent from '../common/helpPage';
 import LiveChat from 'Components/desktop/liveChat';
 import { HELP_PAGE } from 'Constants/constants';
 import closeSvg from 'Static/svg/desktop/close.svg';

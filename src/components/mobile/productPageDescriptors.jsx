@@ -1,7 +1,6 @@
 import React from 'react';
-import { Cookies } from 'react-cookie';
 import PropTypes from 'prop-types';
-import TourDescriptor from 'Components/common/tourDescriptor';
+import TourDescriptor from '../common/tourDescriptor';
 import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
 import { getDescriptorList } from 'Utils/productUtils';
 
@@ -22,8 +21,8 @@ class ProductPageDescriptors extends React.Component {
 		const scrollDiff = scrollFrom - scrollTo;
 
 		const oldTimestamp = performance.now();
-		const step = (newTimestamp) => {
-			const easeInOutQuad = (t) =>
+		const step = newTimestamp => {
+			const easeInOutQuad = t =>
 				t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
 
 			const timeRatio = (newTimestamp - oldTimestamp) / scrollDuration;
@@ -42,7 +41,7 @@ class ProductPageDescriptors extends React.Component {
 	render() {
 		const { product, cookies } = this.props;
 		const descriptorList = getDescriptorList(product, cookies)
-			.filter((x) => x)
+			.filter(x => x)
 			.map((item, i) => (
 				<TourDescriptor
 					icon={item.icon}
@@ -61,7 +60,7 @@ class ProductPageDescriptors extends React.Component {
 						? 'product-page-descriptors scrollable-list'
 						: 'product-page-descriptors'
 				}
-				ref={(self) => {
+				ref={self => {
 					this.descriptorList = self;
 				}}
 			>
@@ -88,7 +87,7 @@ class ProductPageDescriptors extends React.Component {
 
 ProductPageDescriptors.propTypes = {
 	product: PropTypes.object.isRequired,
-	cookies: PropTypes.instanceOf(Cookies).isRequired,
+	cookies: PropTypes.object.isRequired,
 };
 
 export default ProductPageDescriptors;

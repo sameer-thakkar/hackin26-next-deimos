@@ -1,10 +1,9 @@
-@import "./common.less";
-@import "dropdown-field-animated";
-@import "input-field-validated";
-@import "./trust-icons.less";
+@import 'common.less';
+@import 'dropdown-field-animated';
+@import 'input-field-validated';
+@import 'trust-icons.less';
 
 .product-checkout-wrapper {
-
 	.breakup-divider {
 		border-bottom: 0.4em solid @off-white;
 		margin-bottom: 1em;
@@ -38,9 +37,15 @@
 	.hero-button.disabled {
 		animation: pulse 1.2s infinite;
 		@keyframes pulse {
-			0% {background: @gray}
-			50% {background: @gray-dark}
-			100% {background: @gray}
+			0% {
+				background: @gray;
+			}
+			50% {
+				background: @gray-dark;
+			}
+			100% {
+				background: @gray;
+			}
 		}
 	}
 

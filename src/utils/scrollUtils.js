@@ -1,19 +1,19 @@
 import requestAnimationFrame from './requestAnimFrameShimLayer';
 /* eslint-disable */
 // Get the top position of an element in the document
-var getTop = function(element, start) {
+var getTop = function (element, start) {
 	// return value of html.getBoundingClientRect().top ... IE : 0, other browsers : -pageYOffset
 	if (element.nodeName === 'HTML') return -start;
 	return element.getBoundingClientRect().top + start;
 };
 
-var getLeft = function(element, start) {
+var getLeft = function (element, start) {
 	if (element.nodeName === 'HTML') return -start;
 	return element.getBoundingClientRect().left + start;
 };
 // ease in out function thanks to:
 // http://blog.greweb.fr/2012/02/bezier-curve-based-easing-functions-from-concept-to-implementation/
-var easeInOutCubic = function(t) {
+var easeInOutCubic = function (t) {
 	return t < 0.5 ? 4 * t * t * t : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1;
 };
 
@@ -21,7 +21,7 @@ var easeInOutCubic = function(t) {
 // given the start and end point of the scroll
 // the time elapsed from the beginning of the scroll
 // and the total duration of the scroll (default 500ms)
-var position = function(start, end, elapsed, duration) {
+var position = function (start, end, elapsed, duration) {
 	if (elapsed > duration) return end;
 	return start + (end - start) * easeInOutCubic(elapsed / duration); // <-- you can change the easing funtion there
 	// return start + (end - start) * (elapsed / duration); // <-- this would give a linear scroll
@@ -32,7 +32,7 @@ var position = function(start, end, elapsed, duration) {
 // if the first argument is numeric then scroll to this location
 // if the callback exist, it is called when the scrolling is finished
 // if context is set then scroll that element, else scroll window
-const smoothScroll = function(
+const smoothScroll = function (
 	el,
 	duration,
 	callback,
@@ -54,7 +54,7 @@ const smoothScroll = function(
 	end -= offset;
 
 	var clock = Date.now();
-	var step = function() {
+	var step = function () {
 		var elapsed = Date.now() - clock;
 		if (context !== window) {
 			if (horizontal) {

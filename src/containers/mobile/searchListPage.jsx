@@ -3,8 +3,8 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import SearchCardGrid from 'Components/mobile/searchCardGrid';
 import SearchHeader from 'Components/mobile/searchHeader';
-import DangerousHTML from 'Components/core/common/dangerousHTML';
-import PageLoader from 'Components/core/common/pageLoader';
+import DangerousHTML from 'Components/common/dangerousHTML';
+import PageLoader from 'Components/common/pageLoader';
 import { strings } from 'Constants/strings';
 import {
 	backClick,
@@ -16,7 +16,6 @@ import {
 	mapDispatchToProps,
 	mapStateToProps,
 	sendAnalyticsSearchEvents,
-	sendSearchPageViewEvent,
 } from 'Utils/searchListPage';
 import HelmetUtilities from 'Utils/helmetUtils';
 
@@ -38,7 +37,6 @@ class SearchListPageElements extends React.Component {
 	componentDidMount = () => {
 		const { query, cityCode, onMountDispatch } = this.props;
 		onMountDispatch({ query, cityCode });
-		sendSearchPageViewEvent();
 	};
 
 	componentWillUpdate(nextProps) {
@@ -48,7 +46,6 @@ class SearchListPageElements extends React.Component {
 				nextCityCode: nextProps.cityCode,
 				nextQuery: nextProps.query,
 			});
-			sendSearchPageViewEvent();
 		}
 	}
 

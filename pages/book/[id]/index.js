@@ -1,0 +1,506 @@
+/* Node Dependencies */
+import React from 'react';
+import { fromJS } from 'immutable';
+import cookie from 'nookies';
+
+/* Components/Containers */
+import BookingFlowData from 'Containers/common/bookingFlowData';
+import BookingFlowRoute from 'Containers/common/bookingFlowRoute';
+
+/* Constants */
+import { BOOKING_FLOW_TYPE, PAGE_TYPE } from 'Constants/constants';
+
+/* Redux Store/Thunks/Actions */
+import { fetchCities } from 'Thunks/city';
+import { fetchProduct } from 'Thunks/product';
+import {
+	resetBookingStore,
+	setBookingDate,
+	setBookingPeople,
+	setBookingSlot,
+	setBookingTime,
+	setBookingTourId,
+} from 'Actions/booking';
+import { changePage } from 'Actions/page';
+import { changeCity } from 'Actions/city';
+import { fetchPricing } from 'Thunks/pricing';
+import { renderError } from 'Server/errors';
+import {
+	setProductTypeAsDiscountedFuture,
+	setProductTypeAsSingleVariantDiscountedFuture,
+} from 'Actions/discountedFutures';
+
+/* Utilities */
+import StateUtils from 'Utils/stateUtils';
+import {
+	getCouponCodeFromUrl,
+	getCurrentUrl,
+	getDateFromUrl,
+	getDiscountedFuturesBoolFromUrl,
+	getLocationObjectFromRouter,
+	getPaxFromUrl,
+	getSanitizedPaxQuery,
+	getSourcePiidFromUrl,
+	getTimeFromUrl,
+	getVariantFromUrl,
+	isNumericProductId,
+	getErrorMessageFromUrl,
+} from 'Utils/urlUtils';
+import ProductUtils from 'Utils/productUtils';
+import {
+	getFirstAvailableTimeAcrossVariants,
+	getFlowType,
+	getValidPax,
+	hasValidDate,
+	hasValidPax,
+	hasValidTime,
+	hasValidVariantUnderTime,
+	getCorrectRouteToBookingFlow,
+	hasValidSourcePiid,
+	hasValidVariant,
+	hasValidTimeUnderVariant,
+	getFirstAvailableTimeInVariant, getDiscountedFuturesTours,
+} from 'Utils/bookingFlowUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import Gen from 'Utils/gen';
+import BookingUtils from 'Utils/bookingUtils';
+
+
+const getSelectionInfoFromUrl = location => ({
+	dateFromUrl: getDateFromUrl(location),
+	timeFromUrl: getTimeFromUrl(location),
+	variantFromUrl: getVariantFromUrl(location),
+	paxFromUrl: getPaxFromUrl(location),
+	couponCodeFromUrl: getCouponCodeFromUrl(location),
+	sourcePiidFromUrl: getSourcePiidFromUrl(location),
+	isDiscountedFutures: getDiscountedFuturesBoolFromUrl(location),
+});
+
+const BookingFlow = props => {
+	const { calculatedLocationFromQuery, isServer , errorMessageToShow} = props;
+	return (
+		<BookingFlowData {...props}>
+			<BookingFlowRoute
+				calculatedLocationFromQuery={calculatedLocationFromQuery}
+				isServer={isServer}
+				errorMessageToShow={errorMessageToShow}
+			/>
+		</BookingFlowData>
+	);
+};
+
+BookingFlow.getInitialProps = async ctx => {
+	const { store, query, pathname, req, asPath, res } = ctx;
+	const { id, lang } = query;
+	const cookies = req ? fromJS(cookie.get(ctx)) : fromJS(cookie.get());
+	const isServer = !!req;
+	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
+	if (!isNumericProductId(id)) {
+		renderError(res, 404);
+	}
+	/*
+	 *
+	 * Data required by all the components in booking flow
+	 *
+	 */
+	if(isServer) {
+		await Promise.all([
+			store.dispatch(fetchProduct({ id, lang, req })),
+			store.dispatch(resetBookingStore({ id })),
+			store.dispatch(changePage(PAGE_TYPE.BOOKING)),
+			store.dispatch(fetchCities()),
+		]).then(() => {
+			store.dispatch(
+				changeCity({
+					cityCode: StateUtils.getProduct(store.getState(), id).getIn([
+						'city',
+						'code',
+					]),
+				}),
+			);
+		});
+		await Promise.all([
+			store.dispatch(fetchPricing({ productId: id, lang }))
+		])
+	}
+
+	const helmetFunctions = {
+		title: ProductUtils.getProductPageTitle(
+			StateUtils.getProduct(store.getState(), id),
+		),
+		canonicalUrl: ProductUtils.getCanonicalURL({
+			product: StateUtils.getProduct(store.getState(), id),
+			paramLang: lang,
+		}),
+		metaDescription: ProductUtils.getProductMetaDescription(
+			StateUtils.getProduct(store.getState(), id),
+		),
+		isNoIndex: true,
+		currentUrl,
+	};
+
+	/*
+	 *
+	 * Checking the correct stage of the booking flow by
+	 * manipulating the query params.
+	 *
+	 */
+
+	// All data variable required for routing
+	let calculatedLocationFromQuery = null;
+	let errorMessageToShow = null;
+	const pricing = StateUtils.getPricing(store.getState(), id);
+	const booking = StateUtils.getBooking(store.getState(), id);
+	const product = StateUtils.getProduct(store.getState(), id);
+	const location = getLocationObjectFromRouter(query, pathname, asPath);
+	const onDateChange = ({ id, date }) =>
+		store.dispatch(setBookingDate({ id, date }, false));
+	const onTimeChange = ({ id, time }) =>
+		store.dispatch(setBookingTime({ id, time }, false));
+	const onVariantChange = ({ id, variantId }) =>
+		store.dispatch(
+			setBookingTourId({ id, tourId: Number(variantId) }, false),
+		);
+	const onPeopleChange = ({ id, pricing, people }) =>
+		store.dispatch(setBookingPeople({ id, pricing, people }, false));
+	const onVariantTimePresentInUrl = ({ id, pricing, time, variantId }) =>
+		store.dispatch(
+			setBookingSlot({ id, time, pricing, tourId: Number(variantId) }),
+		);
+	const onVariantClick = (id, time, pricing, variantId) => {
+		store.dispatch(setBookingTourId({ id, tourId: parseInt(variantId, 10) }, false));
+		store.dispatch(
+			setBookingSlot({
+				id,
+				time,
+				pricing,
+				tourId: parseInt(variantId, 10),
+			}),
+		);
+	};
+	const onSetProductTypeAsDiscountedFuture = () => store.dispatch(setProductTypeAsDiscountedFuture());
+	const onSetSingleVariantDiscountedFutures = () => store.dispatch(setProductTypeAsSingleVariantDiscountedFuture());
+	const {
+		dateFromUrl,
+		timeFromUrl,
+		variantFromUrl,
+		paxFromUrl,
+		sourcePiidFromUrl,
+		isDiscountedFutures
+	} = getSelectionInfoFromUrl(location);
+	// Discounted Futures
+	let isSingleVariantDiscountedFutures = false;
+	let discountedFuturesTours;
+	if (pricing && isDiscountedFutures) {
+		const { tourMap } = pricing;
+		discountedFuturesTours = getDiscountedFuturesTours(tourMap);
+		isSingleVariantDiscountedFutures =
+			discountedFuturesTours && discountedFuturesTours.size === 1;
+	}
+	if (isDiscountedFutures) {
+		onSetProductTypeAsDiscountedFuture();
+	}
+
+	if (pricing && isSingleVariantDiscountedFutures && !asPath.includes('checkout')) {
+		onSetSingleVariantDiscountedFutures();
+		let inventory = null;
+		const { inventoryMap } = pricing;
+		const discountedFuturesKey = Gen.takeOutKeys(
+			discountedFuturesTours,
+		)[0];
+		inventoryMap.forEach(inv => {
+			if (inv.has(discountedFuturesKey)) {
+				inventory = inv.getIn([discountedFuturesKey, 0]);
+				return false;
+			}
+			return true;
+		});
+		const { startDate, startTime } = inventory;
+		onDateChange({ id, date: startDate });
+		onTimeChange({ id, time: startTime });
+		onVariantClick(id, startTime, pricing, discountedFuturesKey);
+		calculatedLocationFromQuery = getCorrectRouteToBookingFlow(id, pricing, booking, {
+			location,
+			lang,
+			date: startDate,
+			time: startTime,
+			variantId: discountedFuturesKey,
+			isDiscountedFutures: '1'
+		}, isServer, res);
+		return {
+			helmetFunctions,
+			calculatedLocationFromQuery,
+			isServer,
+			errorMessageToShow
+		};
+	}
+
+
+	// 3DS  Failure
+	if(isServer){
+		if (hasValidSourcePiid(sourcePiidFromUrl)) {
+			const errorMessageFromURL = getErrorMessageFromUrl(location);
+			if (errorMessageFromURL) {
+				errorMessageToShow = errorMessageFromURL;
+			}
+		}
+	}
+
+	// Mobile Routing
+	if (
+		!PlatformUtils.isDesktop() &&
+		getFlowType(pricing) === BOOKING_FLOW_TYPE.NORMAL &&
+		isServer
+	) {
+		//  Mobile Routing
+		if (hasValidDate(pricing, dateFromUrl)) {
+			onDateChange({ id, date: dateFromUrl });
+			if (hasValidVariant(pricing, dateFromUrl, variantFromUrl)) {
+				onVariantChange({ id, variantId: variantFromUrl });
+				if (
+					hasValidTimeUnderVariant(
+						pricing,
+						dateFromUrl,
+						variantFromUrl,
+						timeFromUrl,
+					)
+				) {
+					const time = getFirstAvailableTimeInVariant(
+						pricing,
+						dateFromUrl,
+						variantFromUrl,
+						timeFromUrl,
+					);
+					onTimeChange({ id, time });
+					onVariantTimePresentInUrl({
+						id,
+						pricing,
+						variantId: variantFromUrl,
+						time,
+					});
+					const people = getValidPax(
+						pricing,
+						cookies,
+						dateFromUrl,
+						time,
+						variantFromUrl,
+						paxFromUrl,
+						product,
+					);
+					if (hasValidPax(people)) {
+						onPeopleChange({ id, pricing, people });
+						// Valid: date, variantId, time, pax
+						calculatedLocationFromQuery = getCorrectRouteToBookingFlow(id, pricing, booking, {
+							location,
+							lang,
+							date: dateFromUrl,
+							variantId: variantFromUrl,
+							time,
+							pax: getSanitizedPaxQuery(people),
+						}, isServer, res);
+						return {
+							helmetFunctions,
+							calculatedLocationFromQuery,
+							isServer,
+							errorMessageToShow
+						};
+					}
+					// Valid: date, variantId, time && Invalid: pax
+					calculatedLocationFromQuery = getCorrectRouteToBookingFlow(id, pricing, booking, {
+						location,
+						lang,
+						date: dateFromUrl,
+						variantId: variantFromUrl,
+						time,
+					}, isServer, res);
+					return {
+						helmetFunctions,
+						calculatedLocationFromQuery,
+						isServer,
+						errorMessageToShow
+					};
+				}
+				// Valid: date, variantId && Invalid: time, pax
+				calculatedLocationFromQuery = getCorrectRouteToBookingFlow(id, pricing, booking, {
+					location,
+					lang,
+					date: dateFromUrl,
+					variantId: variantFromUrl,
+				});
+				return {
+					helmetFunctions,
+					calculatedLocationFromQuery,
+					isServer,
+					errorMessageToShow
+				};
+			}
+			// Valid: date && Invalid: variantId, time, pax
+			calculatedLocationFromQuery = getCorrectRouteToBookingFlow(id, pricing, booking, {
+				location,
+				lang,
+				date: dateFromUrl,
+			});
+			return {
+				helmetFunctions,
+				calculatedLocationFromQuery,
+				isServer,
+				errorMessageToShow
+			};
+		}
+	}
+
+
+	if (isServer) {
+		if (hasValidDate(pricing, dateFromUrl)) {
+			onDateChange({ id, date: dateFromUrl });
+			if (hasValidTime(pricing, dateFromUrl, timeFromUrl)) {
+				const time = getFirstAvailableTimeAcrossVariants(
+					pricing,
+					dateFromUrl,
+					timeFromUrl,
+				);
+				onTimeChange({ id, time });
+				if (
+					hasValidVariantUnderTime(
+						pricing,
+						dateFromUrl,
+						time,
+						variantFromUrl,
+					)
+				) {
+					onVariantChange({ id, variantId: variantFromUrl });
+					onVariantTimePresentInUrl({
+						id,
+						pricing,
+						variantId: variantFromUrl,
+						time,
+					});
+					const people = getValidPax(
+						pricing,
+						cookies,
+						dateFromUrl,
+						time,
+						variantFromUrl,
+						paxFromUrl,
+						product,
+					);
+					if (hasValidPax(people)) {
+						onPeopleChange({ id, pricing, people });
+						// Valid: date, time, variantId, pax
+						console.log("Valid: date, time, variantId, pax");
+						calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
+							id,
+							pricing,
+							booking,
+							{
+								location,
+								lang,
+								date: dateFromUrl,
+								time,
+								variantId: variantFromUrl,
+								pax: getSanitizedPaxQuery(people),
+							},
+							isServer,
+							res,
+						);
+						return {
+							helmetFunctions,
+							calculatedLocationFromQuery,
+							isServer,
+							errorMessageToShow
+						};
+					}
+					// Valid: date, time, variantId && Invalid: pax
+					calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
+						id,
+						pricing,
+						booking,
+						{
+							location,
+							lang,
+							date: dateFromUrl,
+							time,
+							variantId: variantFromUrl,
+						},
+						isServer,
+						res,
+					);
+					return {
+						helmetFunctions,
+						calculatedLocationFromQuery,
+						isServer,
+						errorMessageToShow
+					};
+				}
+				// Valid: date, time && Invalid: variantId, pax
+				calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
+					id,
+					pricing,
+					booking,
+					{
+						location,
+						lang,
+						date: dateFromUrl,
+						time,
+					},
+					isServer,
+					res,
+				);
+				return {
+					helmetFunctions,
+					calculatedLocationFromQuery,
+					isServer,
+					errorMessageToShow
+				};
+			}
+			// Valid: date && Invalid: time, variantId, pax
+			calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
+				id,
+				pricing,
+				booking,
+				{
+					location,
+					lang: lang,
+					date: dateFromUrl,
+				},
+				isServer,
+				res,
+			);
+			return {
+				helmetFunctions,
+				calculatedLocationFromQuery,
+				isServer,
+				errorMessageToShow
+			};
+		}
+	}
+
+	// No query params -> Send the user to first stage of flow
+	if(isServer) {
+		calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
+			id,
+			pricing,
+			booking,
+			{
+				location,
+				lang,
+			},
+			isServer,
+			res,
+		);
+		return {
+			helmetFunctions,
+			calculatedLocationFromQuery,
+			isServer,
+			errorMessageToShow
+		};
+	}
+	return {
+		helmetFunctions,
+		calculatedLocationFromQuery,
+		isServer,
+		errorMessageToShow
+	}
+};
+
+export default BookingFlow;

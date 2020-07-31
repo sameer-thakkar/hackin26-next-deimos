@@ -15,33 +15,6 @@ export default class PersonSelection extends React.Component {
 		onPersonSelectionChange: PropTypes.func.isRequired,
 	};
 
-	shouldComponentUpdate(nextProps) {
-		const {
-			finalProfilePersons,
-			originalProfilePersons,
-			selectionMap,
-			minNumber,
-			maxNumber,
-			currency,
-			onPersonSelectionChange,
-		} = this.props;
-		return (
-			Gen.jsonEquals(
-				nextProps.finalProfilePersons,
-				finalProfilePersons,
-			) ||
-			Gen.jsonEquals(
-				nextProps.originalProfilePersons,
-				originalProfilePersons,
-			) ||
-			nextProps.selectionMap !== selectionMap ||
-			nextProps.minNumber !== minNumber ||
-			nextProps.maxNumber !== maxNumber ||
-			nextProps.currency !== currency ||
-			nextProps.onPersonSelectionChange !== onPersonSelectionChange
-		);
-	}
-
 	getTotalSelections() {
 		return this.props.selectionMap
 			.valueSeq()
@@ -62,8 +35,10 @@ export default class PersonSelection extends React.Component {
 	getOriginalPriceMap() {
 		let priceMap = new Map();
 		this.props.originalProfilePersons.map(
-			({ type, price }) =>
-				(priceMap = priceMap.set(type.toUpperCase(), price)),
+			(profileType) => {
+				const { type, price } = profileType;
+				return priceMap = priceMap.set(type.toUpperCase(), price)
+			}
 		);
 		return priceMap;
 	}

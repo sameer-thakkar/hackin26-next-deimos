@@ -9,30 +9,40 @@ class PlatformUtils {
 			window.document.createElement
 		);
 
-	static cdnDetectDevice(req){
-		if(req && req.headers && req.headers['cloudfront-is-mobile-viewer'] === 'true'){
+	static cdnDetectDevice(req) {
+		if (
+			req &&
+			req.headers &&
+			req.headers['cloudfront-is-mobile-viewer'] === 'true'
+		) {
 			PlatformUtils.ua =
 				'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1';
 			return DEVICE_TYPE.MOBILE;
 		}
 
-		if (req && req.headers && req.headers['cloudfront-is-desktop-viewer'] === 'true') {
+		if (
+			req &&
+			req.headers &&
+			req.headers['cloudfront-is-desktop-viewer'] === 'true'
+		) {
 			PlatformUtils.ua =
 				'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.181 Safari/537.36';
 			return DEVICE_TYPE.DESKTOP;
 		}
 
-		return PlatformUtils.detectDevice(req ? req.userAgent : navigator.userAgent)
+		return PlatformUtils.detectDevice(
+			req ? req.userAgent : navigator.userAgent,
+		);
 	}
 
 	static detectDevice(userAgent) {
-
 		// This might be redundant, as we will always have UA as it will be initialized by store.
 		let latestUserAgent = userAgent || PlatformUtils.ua;
 
 		// If no user agent, try to fetch it from window
 		if (!latestUserAgent && this.canUseDOM()) {
-			latestUserAgent= navigator.userAgent || navigator.vendor || window.opera;
+			latestUserAgent =
+				navigator.userAgent || navigator.vendor || window.opera;
 		}
 
 		// If no user agent, defaults to DESKTOP.
@@ -71,7 +81,11 @@ class PlatformUtils {
 			'i',
 		);
 
-		if (mobileRegex.test(latestUserAgent) || (typeof(latestUserAgent) === 'string' && mobileRegex2.test(latestUserAgent.substr(0, 4)))) {
+		if (
+			mobileRegex.test(latestUserAgent) ||
+			(typeof latestUserAgent === 'string' &&
+				mobileRegex2.test(latestUserAgent.substr(0, 4)))
+		) {
 			return DEVICE_TYPE.MOBILE;
 		}
 
@@ -94,6 +108,10 @@ class PlatformUtils {
 			'(googlebot/|Googlebot-Mobile|Googlebot-Image|Google favicon|Slackbot|Slackbot-LinkExpanding|Slack-ImgProxy|Mediapartners-Google|bingbot|slurp|java|wget|curl|Commons-HttpClient|Python-urllib|libwww|httpunit|nutch|phpcrawl|msnbot|jyxobot|FAST-WebCrawler|FAST Enterprise Crawler|biglotron|teoma|convera|seekbot|gigablast|exabot|ngbot|ia_archiver|GingerCrawler|webmon |httrack|webcrawler|grub.org|UsineNouvelleCrawler|antibot|netresearchserver|speedy|fluffy|bibnum.bnf|findlink|msrbot|panscient|yacybot|AISearchBot|IOI|ips-agent|tagoobot|MJ12bot|dotbot|woriobot|yanga|buzzbot|mlbot|yandexbot|purebot|Linguee Bot|Voyager|CyberPatrol|voilabot|baiduspider|citeseerxbot|spbot|twengabot|postrank|turnitinbot|scribdbot|page2rss|sitebot|linkdex|Adidxbot|blekkobot|ezooms|dotbot|Mail.RU_Bot|discobot|heritrix|findthatfile|europarchive.org|NerdByNature.Bot|sistrix crawler|ahrefsbot|Aboundex|domaincrawler|wbsearchbot|summify|ccbot|edisterbot|seznambot|ec2linkfinder|gslfbot|aihitbot|intelium_bot|facebookexternalhit|yeti|RetrevoPageAnalyzer|lb-spider|sogou|lssbot|careerbot|wotbox|wocbot|ichiro|DuckDuckBot|lssrocketcrawler|drupact|webcompanycrawler|acoonbot|openindexspider|gnam gnam spider|web-archive-net.com.bot|backlinkcrawler|coccoc|integromedb|content crawler spider|toplistbot|seokicks-robot|it2media-domain-crawler|ip-web-crawler.com|siteexplorer.info|elisabot|proximic|changedetection|blexbot|arabot|WeSEE:Search|niki-bot|CrystalSemanticsBot|rogerbot|360Spider|psbot|InterfaxScanBot|Lipperhey SEO Service|CC Metadata Scaper|g00g1e.net|GrapeshotCrawler|urlappendbot|brainobot|fr-crawler|binlar|SimpleCrawler|Livelapbot|Twitterbot|cXensebot|smtbot|bnf.fr_bot|A6-Indexer|ADmantX|Facebot|Twitterbot|OrangeBot|memorybot|AdvBot|MegaIndex|SemanticScholarBot|ltx71|nerdybot|xovibot|BUbiNG|Qwantify|archive.org_bot|Applebot|TweetmemeBot|crawler4j|findxbot|SemrushBot|yoozBot|lipperhey|y!j-asr|Domain Re-Animator Bot|AddThis)';
 		const regularExpression = new RegExp(botPattern, 'i');
 		return regularExpression.test(UA);
+	}
+
+	static isApps(source) {
+		return source === 'ios_app' || source === 'android_app';
 	}
 }
 

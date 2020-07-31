@@ -6,14 +6,14 @@ import withCookies from 'HOC/withCookies';
 import { connect } from 'react-redux';
 import { changeCity } from 'Actions/city';
 import StateUtils from 'Utils/stateUtils';
+import { trackPageView } from 'Utils/analytics';
+import { PAGE_TYPE } from 'Constants/constants';
 import { getWebPathString } from 'Utils/urlUtils';
-import Analytics from 'Utils/analytics';
-import { PAGE_TYPES } from 'Constants/constants';
 import { changePage } from 'Actions/page';
 import { fetchCities } from 'Thunks/city';
-import LazyImage from 'Components/core/common/lazyImage';
-import { getWhitelistedCategoryUrl } from 'Utils/hostUtils';
+import LazyImage from 'Components/common/lazyImage';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 
 class CitiesPageElements extends React.Component {
 	static propTypes = {
@@ -30,7 +30,9 @@ class CitiesPageElements extends React.Component {
 	state = { isEmailCaptureFormOpen: false };
 
 	componentDidMount() {
-		Analytics.sendPageView({ pageType: Analytics.PageTypes.CITIES_SCREEN });
+		trackPageView({
+			pageType: PAGE_TYPE.HOME,
+		});
 		this.props.onMountDispatch();
 	}
 
@@ -92,7 +94,7 @@ const mapStateToProps = state => ({
 
 const mapDispatchToProps = dispatch => ({
 	onMountDispatch() {
-		dispatch(changePage(PAGE_TYPES.CITIES));
+		dispatch(changePage(PAGE_TYPE.CITIES));
 		dispatch(fetchCities());
 	},
 	onCitySelected({ cityCode, cookies }) {
@@ -105,7 +107,7 @@ const mergeProps = (stateProps, dispatchProps, ownProps) => {
 		const { host } = stateProps;
 		const redirectUrl = getWhitelistedCategoryUrl({ host });
 		if (redirectUrl) {
-			Router.replace(redirectUrl);
+			Router.replace('/category/[id]', redirectUrl);
 		}
 		dispatchProps.onMountDispatch();
 	};

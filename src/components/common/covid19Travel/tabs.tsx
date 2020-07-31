@@ -61,7 +61,7 @@ class Tabs extends React.Component<{}, { activeTab: number }> {
 
 	render() {
 		const { activeTab } = this.state;
-		const children = [this.props.children].flat().filter((x) => x);
+		const children = [this.props.children].flat().filter(x => x);
 		return (
 			<div
 				css={`

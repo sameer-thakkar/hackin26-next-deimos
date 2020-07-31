@@ -1,5 +1,5 @@
 import { fromJS } from 'immutable';
-import { ActionTypes } from './actions';
+import { ActionTypes } from 'Actions/actions';
 
 export const fetchingBreakup = ({ id, promoCode }) => ({
 	id: String(id),

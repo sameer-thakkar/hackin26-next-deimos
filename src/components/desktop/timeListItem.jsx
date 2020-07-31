@@ -3,13 +3,14 @@ import PropTypes from 'prop-types';
 import DateUtils from 'Utils/dateUtils';
 import PriceInfo from '../common/priceInfo';
 import PriceInfoSeatMap from '../common/priceInfoSeatMap';
-import EmbedSVG from '../core/common/embedSVG';
+import EmbedSVG from '../common/embedSVG';
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
 import VariantSchedule from './variantSchedule';
 /* Comp */
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 /* Const */
 import { strings } from 'Constants/strings';
+import Conditional from '../common/conditional';
 
 class TimeListItem extends React.PureComponent {
 	static propTypes = {
@@ -23,6 +24,7 @@ class TimeListItem extends React.PureComponent {
 		isFlexi: PropTypes.bool.isRequired,
 		isSeatMap: PropTypes.bool,
 		tourObject: PropTypes.object,
+		showTimezone: PropTypes.bool.isRequired,
 	};
 
 	constructor(props) {
@@ -101,7 +103,12 @@ class TimeListItem extends React.PureComponent {
 			inventory,
 			tourObject,
 			isSeatMap,
+			showTimezone,
 		} = this.props;
+		const localTimezoneSuffix = showTimezone
+			? DateUtils.getLocalTimezoneSuffix()
+			: '';
+
 		return (
 			<div
 				className={`time-list-item-container ${
@@ -116,12 +123,23 @@ class TimeListItem extends React.PureComponent {
 							: DateUtils.getHumanReadableTime(
 									timeSlot,
 							  ).toUpperCase()}
+
+						<Conditional
+							if={
+								timeSlot !== FLEXIBLE_START_TIME && showTimezone
+							}
+						>
+							<LSpan className={`time-zone`}>
+								{localTimezoneSuffix}
+							</LSpan>
+						</Conditional>
 					</LSpan>
 					{/* Required for this case, 1675, for flexi case Variant Schedule comes from timeList render -> getSingleTimeSingleVariantTime */}
 					{inventory && isSingleVariant && !isFlexi && !isSeatMap ? (
 						<VariantSchedule
 							tour={tourObject}
 							inventory={inventory}
+							timezoneSuffix={localTimezoneSuffix}
 						/>
 					) : null}
 					{!isSeatMap ? this.getRemainingSeatsText() : null}

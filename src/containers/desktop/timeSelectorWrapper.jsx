@@ -11,7 +11,7 @@ import { setBookingTime } from 'Actions/booking';
 /* Components */
 import TimeListItem from 'Components/desktop/timeListItem';
 import RadioTimeButton from 'Components/desktop/radioTimeButton';
-import Dropdown from 'Components/core/common/dropdown';
+import Dropdown from 'Components/common/dropdown';
 
 class TimeSelectorElement extends React.PureComponent {
 	static propTypes = {

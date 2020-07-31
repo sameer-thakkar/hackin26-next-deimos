@@ -63,9 +63,10 @@ class ExitIntentExpUtils {
 	static getOnMouseExitBehaviourConfig(context) {
 		return {
 			callback: () => {
-				const shouldShowPopup = ExitIntentExpUtils.canShowPopup(
-					context,
-				);
+				// const shouldShowPopup = ExitIntentExpUtils.canShowPopup(
+				// 	context,
+				// );
+				const shouldShowPopup = false;
 				if (shouldShowPopup) {
 					context.setState({ isExitIntentPopupOpen: true });
 					LocalStoreUtils.write(EXIT_INTENT_EXPERIMENT_KEY, true);

@@ -1,7 +1,7 @@
 import React from 'react';
-import Document, { Html, Head, Main, NextScript } from 'next/document';
+import Document, { Head, Html, Main, NextScript } from 'next/document';
 import { ServerStyleSheet } from 'styled-components';
-import { DEVICE_TYPE, APP_DEEP_LINKS } from 'Constants/constants';
+import { APP_DEEP_LINKS, DEVICE_TYPE } from 'Constants/constants';
 import PlatformUtils from 'Utils/platformUtils';
 import KeyUtils from 'Utils/keyUtils';
 import {
@@ -21,7 +21,7 @@ class MyDocument extends Document {
 		try {
 			ctx.renderPage = () =>
 				originalRenderPage({
-					enhanceApp: (App) => (props) =>
+					enhanceApp: App => props =>
 						sheet.collectStyles(<App {...props} />),
 				});
 
@@ -57,9 +57,9 @@ class MyDocument extends Document {
 					<link rel='alternate' href={APP_DEEP_LINKS.ANDROID} />
 					<link rel='alternate' href={APP_DEEP_LINKS.IOS} />
 					{initializeGTM(
-						KeyUtils.getGTMKey(DEVICE_TYPE.COMMON),
-						KeyUtils.getGTMAuth(),
-						KeyUtils.getGTMPreview(),
+						KeyUtils.getGTMKey(DEVICE_TYPE.COMMON, host),
+						KeyUtils.getGTMAuth(host),
+						KeyUtils.getGTMPreview(host),
 					)}
 					{externalGTMKey ? initializeGTM(externalGTMKey) : null}
 					{initializeAmplitude(KeyUtils.getAmplitudeKey())}

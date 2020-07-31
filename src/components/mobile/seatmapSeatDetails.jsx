@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import EmbedSvg from '../common/embedSVG';
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 
 class SeatmapSeatDetails extends React.Component {
 	static propTypes = {

@@ -1,40 +1,40 @@
 import React from 'react';
-import { withRouter } from 'react-router';
+import Router, { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
-import { Cookies, withCookies } from 'react-cookie';
-import EnvUtils from 'Utils/envUtils';
+import withCookies from 'HOC/withCookies';
 import BookingSummaryCard from './bookingSummaryCard';
-import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
+import {
+	getBreakup,
+	getCurrency,
+	getOriginalPrice,
+	getPricePayable,
+	getRetailPriceInUSD,
+} from 'Utils/breakupUtils';
 import { validateBookingData } from 'Utils/validationUtils';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
-import PageLoader from 'Components/core/common/pageLoader';
-import { notify } from 'Components/core/common/notify';
+import PageLoader from '../common/pageLoader';
+import { notify } from '../common/notify';
 import { strings } from 'Constants/strings';
-/* Constants */
 import {
+	ANALYTICS_FLOW_TYPE,
 	BOOKING_STATUS,
+	CUSTOM_DIMENSIONS_KEYS,
 	PAYMENT_METHOD,
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
-/* HOCs */
-import enhanceWithThunkErrors from 'Containers/common/thunkErrorEnhancer';
-/* Components */
+import enhanceWithThunkErrors from 'HOC/thunkErrorEnhancer';
 import ContextualErrorCard from './contextualErrorCard';
 import BookingUserDetails from './bookingUserDetails';
 import BookingPaymentDetails from './bookingPaymentDetails';
-import Button from 'Components/core/common/button';
-/* Utils */
+import Button from '../common/button';
 import WhyHeadoutStrip from './whyHeadoutStrip';
 import BookingUtils from 'Utils/bookingUtils';
-import { browserHistory } from 'react-router';
-import CancellationUptoBanner from 'Components/common/cancellationUptoBanner';
-
-if (!EnvUtils.isServer()) {
-	require('Less/mobile/product-main-checkout.less');
-	require('Less/mobile/product-checkout-page.less');
-	require('Less/mobile/checkout-screen.less');
-}
+import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
+import CheckoutInformationalBanner from '../common/informationalBanner';
+import { getCheckoutInfoBannerType } from 'Utils/checkoutScreenUtils';
+import Gen from 'Utils/gen';
+import { bookingFlowReplace } from 'Utils/bookingFlowUtils';
 
 class ProductMainCheckout extends ProductMainCheckoutBase {
 	static propTypes = {
@@ -56,8 +56,11 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		onContinueToPay: PropTypes.func,
 		fetchUserDetails: PropTypes.func.isRequired,
 		clearThunkError: PropTypes.func,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
 		host: PropTypes.string.isRequired,
+		productTags: PropTypes.array,
+		isSelfCreditProduct: PropTypes.bool,
+		isGiftCreditProduct: PropTypes.bool,
 	};
 
 	state = {
@@ -69,6 +72,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		windowWidth: window.innerWidth,
 		windowHeight: window.innerHeight,
 		isBookNowClicked: false,
+		checkoutStarted: false,
 	};
 
 	componentDidMount() {
@@ -94,14 +98,24 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			BookingUtils.isBroadwayShow(id) &&
 			paxSelections[0].number % 2 === 1
 		) {
-			browserHistory.replace(`/book/${id}`);
+			bookingFlowReplace({ id });
 		}
 	}
 
 	componentDidUpdate(prevProps, prevState) {
 		const { booking, paymentCard } = this.props;
-		const { isBookingDetailsError, windowWidth, windowHeight } = this.state;
+		const {
+			isBookingDetailsError,
+			windowWidth,
+			windowHeight,
+			checkoutStarted,
+		} = this.state;
+		const { booking: prevBooking } = prevProps;
 		const breakup = getBreakup(booking);
+		const prevBreakup = getBreakup(prevProps.booking);
+		if (breakup !== prevBreakup) {
+			this.sendCheckoutStartedEvent();
+		}
 		const finalPrice = getPricePayable(breakup);
 		const bookingDataValidity = validateBookingData({
 			booking,
@@ -109,6 +123,20 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			finalPrice,
 			paymentMethod: PAYMENT_METHOD.CARD,
 		});
+		if (breakup) {
+			if (breakup !== getBreakup(prevBooking)) {
+				sendVariableToDataLayer({
+					name: CUSTOM_DIMENSIONS_KEYS.CART_VALUE,
+					value: getRetailPriceInUSD(breakup),
+				});
+			}
+			if (!checkoutStarted) {
+				this.setState({ checkoutStarted: true }, () => {
+					this.sendCheckoutStartedEvent();
+					this.sendCheckoutStartedEventForCredits();
+				});
+			}
+		}
 		if (isBookingDetailsError === bookingDataValidity.isValid) {
 			this.setState({
 				isBookingDetailsError: !bookingDataValidity.isValid,
@@ -118,7 +146,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		//Re-enable the Book Button if Error Comes
 		if (
 			bookingStatus === BOOKING_STATUS.ERROR &&
-			bookingStatus !== this.getBookingStatus(prevProps.booking)
+			bookingStatus !== this.getBookingStatus(prevBooking)
 		) {
 			this.setState({
 				isBookNowClicked: false,
@@ -128,7 +156,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			{ newWidth: windowWidth, newHeight: windowHeight },
 			prevState.isKeyBoardOpen,
 		);
-		this.checkAndEnableAbandonmentTracker(this.props);
 	}
 
 	handleResize = () => {
@@ -136,6 +163,30 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			windowWidth: window.innerWidth,
 			windowHeight: window.innerHeight,
 		});
+	};
+
+	sendCheckoutStartedEventForCredits = () => {
+		const {
+			booking,
+			isGiftCreditProduct,
+			isSelfCreditProduct,
+		} = this.props;
+		const { id } = booking;
+		const breakup = getBreakup(booking);
+		let cartValue;
+		if (breakup) {
+			const currency = getCurrency(breakup);
+			cartValue = Gen.formatPrice(getOriginalPrice(breakup), currency);
+		}
+		if (isGiftCreditProduct || isSelfCreditProduct) {
+			trackEvent({
+				eventName: 'Checkout Started',
+				'Tour Group ID': id,
+				'Is Group': false,
+				'Flow Type': ANALYTICS_FLOW_TYPE.GIFT_CREDITS,
+				'Cart Value': cartValue,
+			});
+		}
 	};
 
 	checkIfKeyboardOpen = (newDimension, prevStateKeyboardOpen) => {
@@ -173,7 +224,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			maxNumber,
 		});
 		if (bookingDataValidity.isValid) {
-			this.sendAnalyticEvents();
 			this.makeBooking(onStageChange, paymentMethod);
 		} else {
 			// scroll to first error input field
@@ -240,7 +290,15 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 	}
 
 	render() {
-		const { booking, host, onPromoCodeInputChange, product } = this.props;
+		const {
+			booking,
+			host,
+			onPromoCodeInputChange,
+			product,
+			isGiftCreditProduct,
+			isSelfCreditProduct,
+			productTags,
+		} = this.props;
 		const { isKeyBoardOpen, isErrorCardShown } = this.state;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
 		if (!selectedDate || !selectedTime || !selectedTourId) {
@@ -261,10 +319,11 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				}`}
 			>
 				<div className='checkout-page-container'>
-					<CancellationUptoBanner
+					<CheckoutInformationalBanner
 						selectedVariantCancellationPolicy={
 							selectedVariantCancellationPolicy
 						}
+						type={getCheckoutInfoBannerType({ productTags })}
 					/>
 					<BookingSummaryCard
 						onPromoCodeApply={this.handlePromoCodeApply}
@@ -278,8 +337,11 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 							}
 							profileType={profileType}
 							host={host}
+							productTags={productTags}
 							checkboxState={this.state.userSubscribed}
 							onCheckboxToggle={this.onCheckboxToggle}
+							isGiftCreditProduct={isGiftCreditProduct}
+							isSelfCreditProduct={isSelfCreditProduct}
 						/>
 					) : (
 						<p id='payment-details-title' />
@@ -287,7 +349,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					<WhyHeadoutStrip placement='bookingFlow' host={host} />
 					<div
 						className={`checkout-confirm-container ${
-							isKeyBoardOpen ? '' : 'sticky'
+							isKeyBoardOpen ? '' : 'fixed'
 						}`}
 					>
 						<Button
@@ -309,13 +371,12 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 								ctaText={
 									strings.CPPM_CONTEXT_ERROR_BOARD.ctxtext
 								}
-								onClickCta={() => window.location.reload()}
+								onClickCta={Router.reload}
 								showCta={true}
 							/>
 						</div>
 					) : null}
 				</div>
-				{/* this.getCheckoutSurveyModal() */}
 			</div>
 		);
 	}

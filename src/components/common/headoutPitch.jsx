@@ -1,14 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import LSpan from '../core/common/localizedTags/localizedSpan';
-import Conditional from '../core/common/conditional';
+import { connect } from 'react-redux';
+import LSpan from './localizedTags/localizedSpan';
+import Conditional from './conditional';
 import { strings } from 'Constants/strings';
-import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import EmbedSvg from 'Components/common/embedSVG';
 import ProductPageSvg from 'Static/svg/product-page.svg';
+import { getDomainConfig } from 'Utils/stateUtils';
 
-const HeadoutPitch = ({ host }) => (
-	<Conditional if={!isNonHeadoutWhitelabel({ host })}>
+const HeadoutPitch = ({ showHeadoutPitch }) => (
+	<Conditional if={showHeadoutPitch}>
 		<div className='headout-pitch-wrapper'>
 			<div className='pitch-header'>
 				<EmbedSvg
@@ -98,6 +99,11 @@ const HeadoutPitch = ({ host }) => (
 
 HeadoutPitch.propTypes = {
 	host: PropTypes.string.isRequired,
+	showHeadoutPitch: PropTypes.bool.isRequired,
 };
 
-export default HeadoutPitch;
+const mapStateToProps = state => ({
+	showHeadoutPitch: getDomainConfig(state, ['showHeadoutPitch']),
+});
+
+export default connect(mapStateToProps, null)(HeadoutPitch);

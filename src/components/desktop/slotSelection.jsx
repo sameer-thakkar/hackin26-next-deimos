@@ -5,7 +5,7 @@ import BookingUtils from 'Utils/bookingUtils';
 import TimesHeader from './timesHeader';
 import smoothScroll from 'Utils/scrollUtils';
 import LogUtils from 'Utils/logUtils';
-import EmbedSvg from '../core/common/embedSVG';
+import EmbedSvg from '../common/embedSVG';
 
 class SlotSelection extends React.PureComponent {
 	static propTypes = {

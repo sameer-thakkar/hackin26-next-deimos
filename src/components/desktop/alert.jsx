@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import EmbedSvg from '../common/embedSVG';
 import ProductPageSvgs from 'Static/svg/product-page.svg';
-import Modal from '../core/common/modal';
+import Modal from '../common/modal';
 import Carousel from 'nuka-carousel';
 import { strings } from 'Constants/strings';
 

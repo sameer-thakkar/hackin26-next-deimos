@@ -10,8 +10,8 @@ const fonts = {
 		NORMAL: 400,
 		MEDIUM: 500,
 		SEMI_BOLD: 600,
-		BOLD: 800
-	}
+		BOLD: 800,
+	},
 };
 
 export default fonts;

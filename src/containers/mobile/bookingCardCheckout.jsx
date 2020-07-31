@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import {
 	BookingCardCheckout as BookingCardCheckoutBase,
@@ -9,8 +9,8 @@ import {
 } from '../common/bookingCardCheckout';
 import { getPriceBreakup } from 'Utils/breakupUtils';
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 class BookingCardCheckout extends BookingCardCheckoutBase {
 	static propTypes = {

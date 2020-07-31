@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
-import LazyImage from '../core/common/lazyImage';
+import LazyImage from './lazyImage';
 import StateUtils from 'Utils/stateUtils';
 import CategoryUtils from 'Utils/categoryUtils';
 

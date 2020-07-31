@@ -1,10 +1,10 @@
 import {
-	SLAB_TAB,
-	SLAB_DISCOUNT_CONTAINER_COLORS,
-	SLAB_TEXT_DISCOUNT_COLORS,
 	PRODUCT_TAG_TYPE,
+	SLAB_DISCOUNT_CONTAINER_COLORS,
+	SLAB_TAB,
+	SLAB_TEXT_DISCOUNT_COLORS,
 } from 'Constants/constants';
-import Gen from 'Utils/gen';
+import Gen from './gen';
 
 export const getSlabsAndDenominationInformation = ({
 	creditsDiscountedSlabs,
@@ -13,7 +13,7 @@ export const getSlabsAndDenominationInformation = ({
 }) => {
 	const denominationsForCurrency = creditsDiscountedDenominations
 		.get(selectedCurrency)
-		.map((denomination) => denomination.get('amount'));
+		.map(denomination => denomination.get('amount'));
 	const slabsObject = creditsDiscountedSlabs.get(selectedCurrency);
 	const slabsAndDiscountRelation = slabsObject.map((slabs, key) => {
 		return {
@@ -35,7 +35,7 @@ export const getSlabsAndDenominationInformation = ({
 
 export const getDiscountSlabForAmount = (amount, slabsObject) => {
 	let discountPercentForCustomAmount = 0;
-	slabsObject.map((slab) => {
+	slabsObject.map(slab => {
 		const { start, end, discountPercent } = slab;
 		if (end === null && amount >= start) {
 			discountPercentForCustomAmount = discountPercent;
@@ -85,8 +85,8 @@ export const gainedCredits = (
 export const ifValidCurrencyCode = (currencyCode, allowedCurrencyCode) =>
 	allowedCurrencyCode && allowedCurrencyCode.includes(currencyCode);
 
-export const getCurrenciesOptionsForDropdown = (supportedCurrencyCodes) => {
-	return supportedCurrencyCodes.map((code) => {
+export const getCurrenciesOptionsForDropdown = supportedCurrencyCodes => {
+	return supportedCurrencyCodes.map(code => {
 		return {
 			value: code,
 			label: code,

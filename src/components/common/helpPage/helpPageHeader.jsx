@@ -1,9 +1,9 @@
 import React from 'react';
 import Logo from 'Containers/common/logo';
 import PlatformUtils from 'Utils/platformUtils';
-import { Link } from 'react-router';
+import Link from 'next/link';
 import { strings } from 'Constants/strings';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from '../conditional';
 import { withRouter } from 'next/router';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 import PropTypes from 'prop-types';
@@ -31,12 +31,17 @@ const Header = ({ router: location }) => (
 					href={'/post-covid-19-tourist-attractions-reopening'}
 					to={'/post-covid-19-tourist-attractions-reopening'}
 				>
-					<div className='help-tracker-container'>
-						<div className='tracker-circle' />
-						<span className='tracker-text'>
-							{strings.ATTRACTION_TRACKER_PAGE.TRACK_ATTRACTION}
-						</span>
-					</div>
+					<a className='item-link' rel='nofollow'>
+						<div className='help-tracker-container'>
+							<div className='tracker-circle' />
+							<span className='tracker-text'>
+								{
+									strings.ATTRACTION_TRACKER_PAGE
+										.TRACK_ATTRACTION
+								}
+							</span>
+						</div>
+					</a>
 				</Link>
 			</Conditional>
 		</div>

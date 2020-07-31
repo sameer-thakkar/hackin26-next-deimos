@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import Image from '../core/common/image';
+import Image from '../common/image';
 
 class Banner extends React.PureComponent {
 	static propTypes = {
@@ -19,7 +19,7 @@ class Banner extends React.PureComponent {
 			display: 'block',
 		};
 		return redirectUrl ? (
-			<Link prefetch={false} href={redirectUrl} prefetch={false}>
+			<Link prefetch={false} href={redirectUrl}>
 				<a
 					className={`slider-image-wrapper ${
 						isActive ? 'active' : ''

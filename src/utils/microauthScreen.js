@@ -1,7 +1,7 @@
 import { fromJS } from 'immutable';
 import { BOOKING_FLOW_STAGE, MICROAUTH_SOURCE } from 'Constants/constants';
 import {
-	getBookingFlowUrl,
+	bookingFlowReplace,
 	isFirstVisitToSecureLink,
 	resetBookingFlow,
 } from './bookingFlowUtils';
@@ -11,12 +11,11 @@ import { resetBookingStore, setBookingStage } from 'Actions/booking';
 import { fetchItineraryDetails } from 'Thunks/itinerary';
 import { changeMicroauthStatus } from 'Actions/microauth';
 import { verifyMicroauth } from 'Thunks/microauth';
-import Analytics from './analytics';
 import BookingUtils from './bookingUtils';
-import { browserHistory } from 'react-router';
-import { notify } from 'Components/core/common/notify';
+import { trackEvent } from './analytics';
+import { notify } from 'Components/common/notify';
 
-const changeStageToMicroauth = (id, changeStage) => {
+export const changeStageToMicroauth = (id, changeStage) => {
 	changeStage({ id, stage: BOOKING_FLOW_STAGE.MICROAUTH });
 };
 
@@ -27,24 +26,24 @@ const changeStageToMicroauth = (id, changeStage) => {
 	amountEntered (Not sent with Microauth Initiated event)
 }
  */
-const sendMicroauthEvent = ({ booking, ...eventProps }) => {
+export const sendMicroauthEvent = ({ booking, ...eventProps }) => {
 	const { bookingId: orderId, itineraryDetails, stage } = booking;
 	const source = isFirstVisitToSecureLink({ itineraryDetails, stage })
 		? MICROAUTH_SOURCE.BOOKING
 		: MICROAUTH_SOURCE.EMAIL;
-	Analytics.trackEvent({
+	trackEvent({
 		orderId,
 		source,
 		...eventProps,
 	});
 };
 
-const scrollToInfoSection = () => {
+export const scrollToInfoSection = () => {
 	const infoSectionNode = document.querySelector('.info-section');
 	infoSectionNode.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 
-const shakeInputFieldWrapper = () => {
+export const shakeInputFieldWrapper = () => {
 	const inputFieldValidatedWrapper = document.querySelector(
 		'.input-field-validated-wrapper',
 	);
@@ -55,7 +54,7 @@ const shakeInputFieldWrapper = () => {
 	);
 };
 
-const initiateVerification = (
+export const initiateVerification = (
 	id,
 	amount,
 	verifyAmount,
@@ -71,7 +70,7 @@ const initiateVerification = (
 	verifyAmount({ id, microauthTransactionId, microauthRequest, callback });
 };
 
-const handleBookingStage = ({
+export const handleBookingStage = ({
 	booking,
 	pricing,
 	params,
@@ -87,13 +86,12 @@ const handleBookingStage = ({
 	if (microauthTransactionId) {
 		changeStageToMicroauth(id, setStage);
 		if (location.pathname.includes('/book/')) {
-			browserHistory.replace(
-				getBookingFlowUrl({
-					lang,
-					stage: BOOKING_FLOW_STAGE.MICROAUTH,
-					key: piid,
-				}),
-			);
+			const stage = BOOKING_FLOW_STAGE.MICROAUTH;
+			bookingFlowReplace({
+				lang,
+				stage,
+				key: piid,
+			});
 		}
 	} else {
 		notify.show('Invalid Link', 'error', 3000);
@@ -102,30 +100,21 @@ const handleBookingStage = ({
 	}
 };
 
-const mapStateToProps = (state, ownProps) => {
-	const id = StateUtils.getItineraryProductId(state, ownProps.params.piid);
+export const mapStateToProps = (state, ownProps) => {
+	const { query } = ownProps.router;
+	const id = StateUtils.getItineraryProductId(state, query.piid);
 	return {
+		params: query,
 		product: StateUtils.getProduct(state, id),
 		pricing: StateUtils.getPricing(state, id),
 		booking: StateUtils.getBooking(state, id),
 	};
 };
 
-const mapDispatchToProps = {
+export const mapDispatchToProps = {
 	resetBookingStore,
 	fetchItineraryDetails,
 	setBookingStage,
 	verifyMicroauth,
 	changeMicroauthStatus,
-};
-
-export {
-	changeStageToMicroauth,
-	sendMicroauthEvent,
-	scrollToInfoSection,
-	shakeInputFieldWrapper,
-	initiateVerification,
-	handleBookingStage,
-	mapStateToProps,
-	mapDispatchToProps,
 };

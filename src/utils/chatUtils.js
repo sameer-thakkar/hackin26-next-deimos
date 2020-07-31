@@ -1,5 +1,5 @@
 import { SALES_TRACKER_ID } from 'Constants/constants';
-import KeyUtils from 'Utils/keyUtils';
+import KeyUtils from './keyUtils';
 
 const openChatPopUp = () => {
 	window.LC_API.open_chat_window();
@@ -99,13 +99,13 @@ export const loadChat = ({
 	if (hideChatBubble) {
 		window.LC_API = window.LC_API || {};
 		window.livechat_chat_started = false;
-		window.LC_API.on_before_load = function() {
+		window.LC_API.on_before_load = function () {
 			window.LC_API.hide_chat_window();
 		};
-		window.LC_API.on_chat_started = function() {
+		window.LC_API.on_chat_started = function () {
 			window.livechat_chat_started = true;
 		};
-		window.LC_API.on_chat_window_minimized = function() {
+		window.LC_API.on_chat_window_minimized = function () {
 			window.LC_API.hide_chat_window();
 		};
 		loadLiveChatScript(

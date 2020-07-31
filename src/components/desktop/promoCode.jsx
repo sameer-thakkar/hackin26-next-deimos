@@ -1,40 +1,42 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { withCookies, Cookies } from 'react-cookie';
+import withCookies from 'HOC/withCookies';
 import Gen from 'Utils/gen';
 import {
 	getBreakup,
 	getCouponCashbackAmount,
-	getDiscount,
 	getCouponError,
+	getDiscount,
 } from 'Utils/breakupUtils';
 import PromoUtils from 'Utils/promoUtils';
 import { isAffiliate } from 'Utils/conciergeUtils';
-import Analytics from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
 import { strings } from 'Constants/strings';
 import {
+	Button,
 	Container,
 	ContainerItem,
-	TextBlock as Text,
-	Button,
-	Input,
 	Image,
+	Input,
+	TextBlock as Text,
 } from '@headout/aer';
-import close from 'Static/svg/desktop/close.svg';
+import Close from 'Static/svg/desktop/close.svg';
 import CheckoutSvg from 'Static/svg/desktop/checkoutPage.svg';
-import LoginWrapper from 'Components/common/loginWrapper';
-import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
-import EmbedSVG from '../core/common/embedSVG';
+import LoginWrapper from '../common/loginWrapper';
+import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import EmbedSVG from '../common/embedSVG';
 
 class PromoCode extends React.Component {
 	static propTypes = {
 		product: PropTypes.object,
+		pricing: PropTypes.object,
 		booking: PropTypes.object,
 		onPromoCodeApply: PropTypes.func.isRequired,
 		onPromoCodeInputChange: PropTypes.func.isRequired,
 		onSetPromoCode: PropTypes.func.isRequired,
 		user: PropTypes.object,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
 	};
 
 	state = { showPromoInput: false, autoApplyAttempted: false };
@@ -153,51 +155,32 @@ class PromoCode extends React.Component {
 	};
 
 	sendAnalyticsEvent = () => {
-		const { booking, product } = this.props;
-		const { id, selectedDate, selectedTime, selectedTourId } = booking;
+		const { booking, pricing } = this.props;
+		const { id } = booking;
 		const breakup = getBreakup(booking);
 		const isApplied = PromoUtils.getIsApplied(booking);
 		const couponError = getCouponError(breakup);
 		const promoCode = PromoUtils.getPromoCode(booking);
-		const discount = getDiscount(breakup);
-		const currency = product.get('currency');
-		const couponCashback = getCouponCashbackAmount(breakup);
-		const discountAsString = Gen.formatPrice(discount, currency);
-		const couponCashbackAsString = Gen.formatPrice(
-			couponCashback,
-			currency,
-		);
+		const flowType = getAnalyticsFlowType(pricing);
 		const errorMessage =
 			couponError && couponError.getIn(['error', 'message']);
 		const errorCode = couponError && couponError.getIn(['error', 'code']);
 		if (isApplied) {
-			// Analytics Desktop/Mobile Events # Coupon Successful
-			// Mobile: SVG FLow
-			Analytics.trackEvent({
-				eventName: 'Coupon Successful',
-				tourGroupID: id,
-				date: selectedDate,
-				time: selectedTime,
-				variantId: selectedTourId,
-				couponCode: promoCode,
-				couponType: couponCashback ? 'CASHBACK' : 'DISCOUNT',
-				couponValue: couponCashback
-					? couponCashbackAsString
-					: discountAsString,
+			trackEvent({
+				eventName: 'Coupon Applied',
+				'Tour Group ID': id,
+				'Coupon Code': promoCode,
+				'Flow Type': flowType,
+				'Discount Value': getDiscount(breakup),
 			});
 		} else if (couponError) {
-			// Analytics Desktop/Mobile Events # Coupon Failed
-			// Mobile: SVG FLow
-			Analytics.trackEvent({
+			trackEvent({
 				eventName: 'Coupon Failed',
-				tourGroupID: id,
-				date: selectedDate,
-				time: selectedTime,
-				variantId: selectedTourId,
-				couponCode: promoCode,
-				couponType: couponCashback ? 'CASHBACK' : 'DISCOUNT',
-				errorCode,
-				errorMessage,
+				'Tour Group ID': id,
+				'Coupon Code': promoCode,
+				'Flow Type': flowType,
+				'Error Code': errorCode,
+				'Error Reason': errorMessage,
 			});
 		}
 	};
@@ -237,7 +220,7 @@ class PromoCode extends React.Component {
 								maxLength='15'
 								handleReturnFun={this.onPromoCodeApply}
 								id='promo-code-input'
-								icon={isApplied ? close : null}
+								icon={isApplied ? Close : null}
 								onIconClick={this.clearPromoCode}
 								tailwind={
 									couponError ? 'border-rhapsody h-full ' : ''

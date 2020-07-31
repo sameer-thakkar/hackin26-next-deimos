@@ -1,7 +1,7 @@
 /* eslint no-underscore-dangle: 0 */
 import React from 'react';
 import PropTypes from 'prop-types';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import ReactTelInput from 'react-telephone-input';
 import { checkPhoneNumberValidity } from 'Utils/validationUtils';
@@ -13,10 +13,10 @@ import {
 import StateUtils from 'Utils/stateUtils';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import smoothScroll from 'Utils/scrollUtils';
-import { getBookingHeaderHeight } from 'Utils/domUtils';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from 'Components/common/conditional';
 import { setUserDetails } from 'Actions/booking';
-import Analytics from 'Utils/analytics';
+import { setUserAttributes } from 'Utils/analytics';
+import { getBookingHeaderHeight } from 'Utils/gen';
 
 class CustomPhoneField extends React.Component {
 	static propTypes = {
@@ -76,15 +76,12 @@ class CustomPhoneField extends React.Component {
 		const {
 			userGeoLocation: { userCountryCode: prevUserCountryCode },
 		} = prevProps;
+		console.log("check");
 		if (userCountryCode !== prevUserCountryCode && !isFetching) {
-			if (!userCountryCode) {
-				this.getInitialDialCode();
-				this.setState({
-					showTelephoneInputComponent: true,
-				});
-			}
 			this.setState({
 				showTelephoneInputComponent: true,
+			}, () => {
+				this.getInitialDialCode();
 			});
 		}
 	}
@@ -112,7 +109,8 @@ class CustomPhoneField extends React.Component {
 
 	setValueAccordingToDialCode = () => {
 		const { value, initialDialCode } = this.state;
-		if (value === '+' && initialDialCode && this.firstTimeRender) {
+		console.log("val", value, initialDialCode, this.firstTimeRender);
+		if ( initialDialCode && this.firstTimeRender) {
 			this.setState({
 				value: `+${initialDialCode}`,
 			});
@@ -142,7 +140,7 @@ class CustomPhoneField extends React.Component {
 				`+${countryDialCode}`,
 			);
 			onUserDetailsChange(id, newUserField);
-			Analytics.setUserAttributes({
+			setUserAttributes({
 				phoneCountryName: selectedCountry.name,
 				countryDialCode,
 			});
@@ -243,10 +241,10 @@ class CustomPhoneField extends React.Component {
 }
 
 const mapStateToProps = (state, ownProps) => ({
-	id: ownProps.params.id,
+	id: ownProps.router.query.id,
 	userGeoLocation: StateUtils.getUserGeoLocation(state),
 	currentCountryCode: StateUtils.getCurrentCountryCode(state),
-	booking: StateUtils.getBooking(state, ownProps.params.id),
+	booking: StateUtils.getBooking(state, ownProps.router.query.id),
 });
 
 const mapDispatchToProps = dispatch => ({

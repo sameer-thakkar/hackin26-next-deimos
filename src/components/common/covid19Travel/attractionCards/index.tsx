@@ -2,16 +2,16 @@ import React from 'react';
 import AttractionContent from './attractionContent';
 import Image from '../image';
 import {
-	StyledCardRow,
 	Card,
 	CardBG,
 	CardTitle,
-	IndicatorTriangle,
 	ContentWrapper,
-	ViewMoreButton,
+	IndicatorTriangle,
 	newRulesCss,
+	StyledCardRow,
+	ViewMoreButton,
 } from './elements';
-import { CLOSE, CHEVRON } from 'Assets/commonSvgs';
+import { CHEVRON, CLOSE } from 'Assets/commonSvgs';
 
 const ActiveCardContext = React.createContext(null);
 
@@ -53,7 +53,7 @@ const CardRow: React.FC<{ data: any[] }> = ({ data }) => {
 					);
 				})}
 			</StyledCardRow>
-			{data.map((card) => {
+			{data.map(card => {
 				const whyVisit = card.fields['Why Visit'];
 				const newRules = card.fields['Restrictions'];
 				const tgid = card.fields['TGID'];
@@ -118,12 +118,10 @@ const AttractionCards = ({ isMobile, attractions }) => {
 	const data = attractions.map((item, index) => ({ ...item, index }));
 	for (let i = 0; i < data.length; i = i + noOfCardColumns) {
 		if (noOfCardColumns === 2) {
-			attractionRows.push([data[i], data[i + 1]].filter((x) => x));
+			attractionRows.push([data[i], data[i + 1]].filter(x => x));
 		} else
 			attractionRows.push(
-				[data[i], data[i + 1], data[i + 2], data[i + 3]].filter(
-					(x) => x,
-				),
+				[data[i], data[i + 1], data[i + 2], data[i + 3]].filter(x => x),
 			);
 	}
 	const cardRows = attractionRows.map((rowData, index) => {
@@ -142,7 +140,7 @@ const AttractionCards = ({ isMobile, attractions }) => {
 				{data.length > noOfCardsVisible && (
 					<ViewMoreButton
 						onClick={() => {
-							setNoOfCardsVisible((c) => c + noOfCardColumns * 2);
+							setNoOfCardsVisible(c => c + noOfCardColumns * 2);
 						}}
 					>
 						View More ({data.length - noOfCardsVisible})

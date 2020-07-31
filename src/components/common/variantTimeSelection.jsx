@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Cookies } from 'react-cookie';
 import { List } from 'immutable';
 import SeatmapUtils from 'Utils/seatmapUtils';
 
@@ -14,7 +13,7 @@ class VariantTimeSelection extends React.Component {
 		onTimeChange: PropTypes.func.isRequired,
 		onSlotChange: PropTypes.func.isRequired,
 		availableSeatsMap: PropTypes.object,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
 	};
 
 	state = {

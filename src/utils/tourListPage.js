@@ -5,14 +5,14 @@ import {
 	getMetaTags,
 	getTitle,
 	isNoIndex,
-} from 'Utils/categoryPage';
-import CategoryUtils from 'Utils/categoryUtils';
+} from './categoryPage';
+import CategoryUtils from './categoryUtils';
 import {
 	fetchCategoriesByCityCodeWithDepth,
 	fetchCategoriesByIdWithDepth,
 	fetchCategoryAndCategoriesByCityCodeWithDepth,
 } from 'Thunks/category';
-import StateUtils from 'Utils/stateUtils';
+import StateUtils from './stateUtils';
 
 const mapStateToProps = (state, ownProps) => {
 	const { location, params } = ownProps;
@@ -49,7 +49,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 			dispatch(
 				fetchCategoriesByCityCodeWithDepth({
 					cityCode,
-					lang: ownProps.params.lang,
+					lang: ownProps.router.query.lang,
 				}),
 			);
 		else if (categoryId && cityCode)
@@ -57,7 +57,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 				fetchCategoriesByIdWithDepth({
 					categoryId,
 					depth: 1,
-					lang: ownProps.params.lang,
+					lang: ownProps.router.query.lang,
 				}),
 			);
 		else if (categoryId && !cityCode)
@@ -65,7 +65,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 				fetchCategoryAndCategoriesByCityCodeWithDepth({
 					categoryId,
 					depth: 1,
-					lang: ownProps.params.lang,
+					lang: ownProps.router.query.lang,
 				}),
 			);
 	},
@@ -75,7 +75,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 				fetchCategoryAndCategoriesByCityCodeWithDepth({
 					categoryId,
 					depth: 0,
-					lang: ownProps.params.lang,
+					lang: ownProps.router.query.lang,
 				}),
 			);
 	},

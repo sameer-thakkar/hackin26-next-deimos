@@ -1,5 +1,4 @@
-import { fromJS } from 'immutable';
-import { List, Map } from 'immutable';
+import { fromJS, List, Map } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
 import Gen from 'Utils/gen';
 import Product from 'Models/product';
@@ -45,13 +44,15 @@ export const productStore = (state = initialState, action) => {
 		}
 		case ActionTypes.RECEIVE_PRODUCT: {
 			const { productJson } = action;
-			const {variants} = productJson;
-			const discountedFuturesExpiryDate =  ProductUtils.getDiscountedFuturesExpiryDate(variants);
-			const modifiedProductJSON = {...productJson};
+			const { variants } = productJson;
+			const discountedFuturesExpiryDate = ProductUtils.getDiscountedFuturesExpiryDate(
+				variants,
+			);
+			const modifiedProductJSON = { ...productJson };
 			modifiedProductJSON.discountedFutureExpiryDate = discountedFuturesExpiryDate;
 			const { id } = modifiedProductJSON;
 			const productMap = state.get('byId');
-			const productObj = new Product(fromJS(modifiedProductJSON));
+			const productObj = fromJS(modifiedProductJSON);
 			return state
 				.set('byId', productMap.set(String(id), productObj))
 				.mergeIn(

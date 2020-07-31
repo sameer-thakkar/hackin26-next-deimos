@@ -1,6 +1,6 @@
 import React from 'react';
-import { browserHistory } from 'react-router';
-import { Cookies, withCookies } from 'react-cookie';
+import Router from 'next/router';
+import withCookies from 'HOC/withCookies';
 import PropTypes from 'prop-types';
 import ProductMainSelectBase from '../common/productMainSelect';
 import DatePickerBig from './datePickerBig';
@@ -10,19 +10,20 @@ import HeadoutPitch from '../common/headoutPitch';
 import ProductUtils from 'Utils/productUtils';
 import ImageUtils from 'Utils/imageUtils';
 import {
-	getBookingFlowUrl,
+	bookingFlowPush,
 	getCurrentBookingStage,
 	skipDateSelection,
 } from 'Utils/bookingFlowUtils';
-import Analytics from 'Utils/analytics';
-import CheckoutHeader from 'Containers/desktop/checkoutHeader';
+import { trackEvent } from 'Utils/analytics';
+import CheckoutHeader from 'Containers/desktop/headerBookingFlow';
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 class ProductMainSelect extends ProductMainSelectBase {
 	static propTypes = {
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
 	};
 
 	svg = require('Static/svg/booking-page.svg');
@@ -33,21 +34,23 @@ class ProductMainSelect extends ProductMainSelectBase {
 	}
 
 	onGoBackClicked = () => {
-		browserHistory.goBack();
+		Router.back();
 	};
 
 	goToNextStage = date => {
 		const {
 			product: { id },
-			location,
+			router,
 		} = this.props;
+		const { query, pathname, asPath } = router;
+		const location =  getLocationObjectFromRouter(query, pathname, asPath);
 		const currentStage = getCurrentBookingStage(location);
-		const nextUrl = getBookingFlowUrl({
-			productId: id,
-			stage: skipDateSelection(currentStage),
+		const stage = skipDateSelection(currentStage);
+		bookingFlowPush({
+			id,
+			stage,
 			date,
 		});
-		browserHistory.push(nextUrl);
 	};
 
 	getProductImage() {
@@ -57,54 +60,61 @@ class ProductMainSelect extends ProductMainSelectBase {
 	}
 
 	sendAnalyticsEvent = () => {
-		const {
-			booking: { id },
-		} = this.props;
-		// Analytics Mobile Events # Calendar Viewed: SVG FLOW
-		Analytics.trackEvent({
-			eventName: 'Calendar Viewed',
-			tourGroupId: id,
-			calendarType: 'flow',
-			flowType: BOOKING_FLOW_TYPE.SVG,
-		});
+		if (this.props.booking) {
+			const {
+				booking: { id },
+			} = this.props;
+			// Analytics Mobile Events # Calendar Viewed: SVG FLOW
+			trackEvent({
+				eventName: 'Calendar Viewed',
+				'Tour Group ID': id,
+				'Calendar Type': 'flow',
+				'Flow Type': BOOKING_FLOW_TYPE.SVG,
+			});
+		}
 	};
 
 	render() {
-		const { booking, product, currentCity, host } = this.props;
-		const { selectedDate, selectedTime } = booking;
-		const { name, averageRating } = product;
-		const address = ProductUtils.getAddressAsString(product);
-		return (
-			<div className='product-booking-wrapper'>
-				<CheckoutHeader />
-				<div className='product-page-wrapper product-select-wrapper'>
-					<div className='product-page-pane-wrapper'>
-						<div className='product-page-center'>
-							<div className='before-date-wrapper'>
-								<div className='product-booking-header'>
-									<LSpan>{strings.BBC_CTA_PICK_DATE}</LSpan>
+		const { booking, product, currentCity, host, pricing } = this.props;
+		if (booking && product && pricing) {
+			const { selectedDate, selectedTime } = booking;
+			const { name, averageRating } = product;
+			const address = ProductUtils.getAddressAsString(product);
+			return (
+				<div className='product-booking-wrapper'>
+					<CheckoutHeader />
+					<div className='product-page-wrapper product-select-wrapper'>
+						<div className='product-page-pane-wrapper'>
+							<div className='product-page-center'>
+								<div className='before-date-wrapper'>
+									<div className='product-booking-header'>
+										<LSpan>
+											{strings.BBC_CTA_PICK_DATE}
+										</LSpan>
+									</div>
+									<DatePickerBig
+										onDateChange={this.onDateChange}
+										goToNextStage={this.goToNextStage}
+									/>
 								</div>
-								<DatePickerBig
-									onDateChange={this.onDateChange}
-									goToNextStage={this.goToNextStage}
-								/>
 							</div>
-						</div>
-						<div className='product-page-right'>
-							<BookingCardBooking
-								name={name}
-								address={address}
-								avgRating={averageRating}
-								selectedDate={selectedDate}
-								selectedTime={selectedTime}
-							/>
-							<SupportCard currentCity={currentCity} />
-							<HeadoutPitch host={host} />
+							<div className='product-page-right'>
+								<BookingCardBooking
+									name={name}
+									address={address}
+									avgRating={averageRating}
+									selectedDate={selectedDate}
+									selectedTime={selectedTime}
+								/>
+								<SupportCard currentCity={currentCity} />
+								<HeadoutPitch host={host} />
+							</div>
 						</div>
 					</div>
 				</div>
-			</div>
-		);
+			);
+		}
+		return null;
 	}
 }
 

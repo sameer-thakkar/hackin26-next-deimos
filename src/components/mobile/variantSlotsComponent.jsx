@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import DangerousHTML from 'Components/core/common/dangerousHTML';
+import DangerousHTML from '../common/dangerousHTML';
 import TimeSlotUtils from 'Utils/timeSlotUtils';
 import { INVENTORY_TYPE } from 'Constants/constants';
 import ReadMore from './readMore';

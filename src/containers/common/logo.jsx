@@ -3,13 +3,9 @@ import PropTypes from 'prop-types';
 import { useRouter } from 'next/router';
 import { connect } from 'react-redux';
 import StateUtils, { getDomainLogoConfig } from 'Utils/stateUtils';
-import {
-	getRedirectUrlForRestrictedDomain,
-	isExternalWhitelabel,
-} from 'Utils/hostUtils';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import LinkWrapper from 'Components/core/common/linkWrapper';
+import LinkWrapper from 'Components/common/linkWrapper';
 
 const LogoSection = ({
 	logo,
@@ -23,18 +19,18 @@ const LogoSection = ({
 	layout,
 	whitewash = true,
 	forceFullyWhitewash = false,
+	confirmationPageLogo = false,
 }) => {
 	const location = useRouter();
 	const whitewashLogo =
 		whitewash &&
 		isBookingFlowPage({ currentPage, location }) &&
 		PlatformUtils.isDesktop() &&
-		(!isExternalWhitelabel({ host }) || host.startsWith('book.'));
+		host.startsWith('book.');
 
-	const externalRedirectUrl = getRedirectUrlForRestrictedDomain({ host });
-	const linkUrl = externalRedirectUrl || clickUrl;
+	const { logoUrl, showLogo, showPoweredLogo, redirectUrl } = logo;
 
-	const { logoUrl, showLogo, showPoweredLogo } = logo;
+	const linkUrl = redirectUrl || clickUrl;
 
 	if (!showLogo || !logoUrl) return null;
 
@@ -45,7 +41,6 @@ const LogoSection = ({
 			className='logo-wrapper'
 			url={linkUrl}
 			href={linkUrl}
-			isExternalLink={!!externalRedirectUrl}
 			linkProps={linkProps}
 		>
 			<div className='main-logo-wrapper'>
@@ -65,7 +60,9 @@ const LogoSection = ({
 							forceFullyWhitewash
 								? 'whitewash'
 								: ''
-						}`}
+						}
+						${confirmationPageLogo ? 'whitewash' : ''}
+						`}
 						alt='logo'
 					/>
 				)}
@@ -86,6 +83,7 @@ LogoSection.propTypes = {
 	whitewash: PropTypes.bool,
 	forceFullyWhitewash: PropTypes.bool,
 	logo: PropTypes.object.isRequired,
+	confirmationPageLogo: PropTypes.bool,
 };
 
 const mapStateToProps = state => ({

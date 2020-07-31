@@ -1,21 +1,18 @@
 /* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
-
 /* Components/Containers */
-import Conditional from 'Components/core/common/conditional';
+import Conditional from '../common/conditional';
 import { Image } from '@headout/aer';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import EmbedSVG from 'Components/core/common/embedSVG';
+import LSpan from '../common/localizedTags/localizedSpan';
+import EmbedSVG from '../common/embedSVG';
 import ProductPageSVG from 'Static/svg/product-page.svg';
-
 /* Utilities */
 import ImageUtils from 'Utils/imageUtils';
 import {
-	priceWithCurrencySymbol,
 	payableCredits,
+	priceWithCurrencySymbol,
 } from 'Utils/purchaseAndGiftCreditsUtils';
-
 /* Constants */
 import { PURCHASE_AND_GIFT_CREDITS_GIFS, SLAB_TAB } from 'Constants/constants';
 import { strings } from 'Constants/strings';

@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import StickyFooter from 'Containers/mobile/stickyFooter';
-import Header from 'Containers/mobile/header';
-import Conditional from 'Components/core/common/conditional';
+import StickyFooter from './stickyFooter';
+import Header from './header';
+import Conditional from 'Components/common/conditional';
 
 const StickyHeaderFooter = ({ show, cookies }) => (
 	<Conditional if={show}>

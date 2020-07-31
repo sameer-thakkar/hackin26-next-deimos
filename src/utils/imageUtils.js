@@ -37,10 +37,13 @@ class ImageUtils {
 
 	static getImgixUrl({ url, height = null, width = null, quality = 100 }) {
 		// @Note - Weird why do we even have reference on headout-s3.imgix.net.
-		const urlCopy = this.getSanitizedImgixUrl(url).replace(
-			/cdn-s3.headout.com|headout-s3.imgix.net/,
-			CDN_IMGIX_BASE_SERVER,
-		);
+		const urlCopy =
+			url && url.indexOf('.gif') === -1
+				? this.getSanitizedImgixUrl(url).replace(
+						/cdn-s3.headout.com|headout-s3.imgix.net/,
+						CDN_IMGIX_BASE_SERVER,
+				  )
+				: url;
 		return `${urlCopy}?auto=format&h=${height || ''}&w=${
 			width || ''
 		}&crop=faces&fit=min&fm=jpeg&q=${quality || ''}`;

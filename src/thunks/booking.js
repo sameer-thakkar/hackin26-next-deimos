@@ -19,8 +19,8 @@ import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 import BookingUtils from 'Utils/bookingUtils';
-import Analytics from 'Utils/analytics';
-import { notify } from 'Components/core/common/notify';
+import { sendVariableToDataLayer, trackOrderFailure } from 'Utils/analytics';
+import { notify } from 'Components/common/notify';
 import SeatmapUtils from 'Utils/seatmapUtils';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import { setThunkErrorByCategory } from 'Actions/thunkErrors';
@@ -28,6 +28,7 @@ import PaymentUtils from 'Utils/paymentUtils';
 import { submitJpn } from './jpmiles';
 import { enterMicroauthFlow } from './microauth';
 import PaymentDetails from 'Models/AMBooking/paymentDetails';
+import StateUtils from 'Utils/stateUtils';
 
 /**
  * Returns onBookingSuccess function. See usage
@@ -43,7 +44,7 @@ const createOnBookingSuccess = bookingRequest => dispatch => ({
 	dispatch(setBookingResponseData({ id, json }));
 	dispatch(setBookingId({ id, json }));
 	if (paymentInfo)
-		Analytics.sendVariableToDataLayer({
+		sendVariableToDataLayer({
 			name: 'cardCountry',
 			value: paymentInfo.get('country'),
 		});
@@ -53,7 +54,7 @@ const createOnBookingSuccess = bookingRequest => dispatch => ({
 		return Promise.reject('3DS Verification');
 	}
 	if (json.risky) {
-		enterMicroauthFlow({ dispatch, json, bookingRequest, paymentInfo, id });
+		enterMicroauthFlow({ dispatch, json, bookingRequest, id });
 		return Promise.reject(LogUtils.warn('Risky Payment'));
 	}
 	dispatch(madeBooking({ id, status: BOOKING_STATUS.SUCCESSFUL }));
@@ -98,7 +99,7 @@ const createOnBookingError = (
 	dispatch(decrementAPICount());
 	dispatch(setBookButtonLock({ id, status: false }));
 	dispatch(madeBooking({ id, status: BOOKING_STATUS.ERROR }));
-	Analytics.trackOrderFailureAnalyticsEvent(bookingRequest, err);
+	trackOrderFailure(bookingRequest, err);
 	if (err) {
 		LogUtils.error(err);
 		notify.showNetworkError(err);
@@ -113,10 +114,10 @@ const createOnBookingError = (
  * @param bookingRequest
  * @param isSeatmap
  */
-const createBookWithToken = (
-	bookingRequest,
-	isSeatmap,
-) => dispatch => paymentToken => {
+const createBookWithToken = (bookingRequest, isSeatmap) => (
+	dispatch,
+	getState,
+) => paymentToken => {
 	const {
 		pricing,
 		booking,
@@ -125,7 +126,7 @@ const createBookWithToken = (
 		paymentCard,
 	} = bookingRequest;
 	const { cardNumber } = paymentCard;
-	Analytics.sendVariableToDataLayer({
+	sendVariableToDataLayer({
 		name: CUSTOM_DIMENSIONS_KEYS.CARD_ORIGIN_COUNTRY,
 		value: paymentToken.country,
 	});
@@ -142,9 +143,23 @@ const createBookWithToken = (
 	const getAMBooking = isSeatmap
 		? SeatmapUtils.getAMBooking
 		: BookingUtils.getAMBooking;
+	const isDigitalExperienceCity = StateUtils.isDigitalExperienceCity(
+		getState(),
+	);
+	const targetTimezone = StateUtils.getCurrentCityTimeZone(getState());
+	const { id } = booking;
+	const finalPricing = isDigitalExperienceCity
+		? StateUtils.getOriginalPricingObject(getState(), id)
+		: pricing;
+	const finalBooking = isDigitalExperienceCity
+		? BookingUtils.updateBookingDateTimezone({
+				booking,
+				targetTimezone,
+		  })
+		: booking;
 	const bookingData = getAMBooking({
-		pricing,
-		booking,
+		pricing: finalPricing,
+		booking: finalBooking,
 		paymentInfo,
 		comment,
 		paymentGateway,

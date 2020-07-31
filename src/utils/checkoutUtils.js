@@ -1,28 +1,12 @@
 import EnvUtils from './envUtils';
-import {
-	CHECKOUT_API_KEYS,
-	PAYMENT_GATEWAYS,
-	PAYMENT_METHOD,
-} from 'Constants/constants';
-import { notify } from 'Components/core/common/notify';
+import { PAYMENT_METHOD } from 'Constants/constants';
+import { notify } from 'Components/common/notify';
 
 const CHECKOUT_LIBRARY_ID = 'cko_script_tag';
 let checkoutLoaded = false;
 let checkoutOnLoadListeners = [];
 
 const isCheckoutLoaded = () => checkoutLoaded;
-
-const getCheckoutPublicKey = paymentGateway => {
-	if (EnvUtils.isProductionEnvironment()) {
-		switch (paymentGateway) {
-			case PAYMENT_GATEWAYS.CHECKOUT.UAE:
-				return CHECKOUT_API_KEYS.PROD.UAE;
-			default:
-				return CHECKOUT_API_KEYS.PROD.DEFAULT;
-		}
-	}
-	return CHECKOUT_API_KEYS.TEST;
-};
 
 const onCheckoutLoaded = () => {
 	checkoutLoaded = true;
@@ -74,16 +58,17 @@ const removeCheckoutLoadListener = listener => {
 };
 
 const getCheckoutToken = (
-	{ cardHolderName, cardNumber, cvv, month, year },
-	paymentGateway,
+	cardDetails,
+	paymentGatewayKey,
 	email,
 	afterCheckoutSuccessFunction,
 	afterCheckoutFailureFunction,
 ) => {
+	const { cardHolderName, cardNumber, cvv, month, year } = cardDetails;
 	// eslint-disable-next-line no-undef
 	CheckoutKit.configure({
 		customerEmail: email,
-		publicKey: getCheckoutPublicKey(paymentGateway),
+		publicKey: paymentGatewayKey,
 	});
 	function checkoutResponseHandler(data) {
 		if (data.type === 'error') {
@@ -126,7 +111,7 @@ const fetchCheckoutToken = bookingRequest => {
 		paymentMethod,
 		paymentCard,
 		customerEmail: email,
-		paymentGateway,
+		paymentGatewayKey,
 	} = bookingRequest;
 	if (paymentMethod !== PAYMENT_METHOD.CARD)
 		return Promise.reject(
@@ -139,7 +124,7 @@ const fetchCheckoutToken = bookingRequest => {
 		const errorCB = err => reject(err);
 		getCheckoutToken(
 			paymentCard,
-			paymentGateway,
+			paymentGatewayKey,
 			email,
 			successCB,
 			errorCB,

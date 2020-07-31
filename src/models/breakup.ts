@@ -94,19 +94,32 @@ class BillablePrice extends Record(
 	public value: number;
 }
 
+class BreakupMetaData extends Record(
+	{
+		totalRetailPriceInUSD: null,
+		couponDiscountInUSD: 0,
+	},
+	'BreakupMetaData',
+) {
+	public totalRetailPriceInUSD: number;
+	public couponDiscountInUSD: number;
+}
+
 class Breakup extends Record(
 	{
 		billablePrice: new BillablePrice(),
+		breakupMetaData: new BreakupMetaData(),
 		couponError: new CouponError(),
 		priceBreakup: new PriceBreakup(),
 		usingCoupon: false,
 	},
 	'Breakup',
 ) {
-	public priceBreakup?: PriceBreakup;
-	public couponError?: CouponError;
-	public usingCoupon: boolean;
 	public billablePrice?: BillablePrice;
+	public breakupMetaData?: BreakupMetaData;
+	public couponError?: CouponError;
+	public priceBreakup?: PriceBreakup;
+	public usingCoupon: boolean;
 }
 
 export default Breakup;

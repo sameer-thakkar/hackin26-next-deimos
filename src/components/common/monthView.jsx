@@ -4,7 +4,7 @@ import moment from 'moment';
 import Gen from 'Utils/gen';
 import DateUtils from 'Utils/dateUtils';
 /* Const */
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from './localizedTags/localizedSpan';
 
 const getWeekDays = () =>
 	moment.weekdaysMin().map((wd, index) => (

@@ -1,17 +1,19 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import KeyUtils from 'Utils/keyUtils';
-import { showGoogleLoginButton } from 'Utils/hostUtils';
-import embedScript from 'Components/common/embedScript';
+
+import embedScript from './embedScript';
+import StateUtils, { showGoogleLoginButton } from 'Utils/stateUtils';
+import { connect } from 'react-redux';
 
 class GoogleAuth extends React.Component {
 	static propTypes = {
-		host: PropTypes.string.isRequired,
+		showGoogleLogin: PropTypes.bool.isRequired,
 	};
 
 	componentDidMount() {
-		const { host } = this.props;
-		if (!showGoogleLoginButton({ host })) {
+		const { showGoogleLogin } = this.props;
+		if (!showGoogleLogin) {
 			return;
 		}
 		embedScript({
@@ -40,4 +42,9 @@ class GoogleAuth extends React.Component {
 	}
 }
 
-export default GoogleAuth;
+const mapStateToProps = state => ({
+	host: StateUtils.getHost(state),
+	showGoogleLogin: showGoogleLoginButton(state),
+});
+
+export default connect(mapStateToProps, null)(GoogleAuth);

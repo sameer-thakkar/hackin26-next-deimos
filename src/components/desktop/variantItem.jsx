@@ -1,18 +1,18 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import VariantCardPrice from './variantCardPrice';
-import DangerousHTML from '../core/common/dangerousHTML';
-import EmbedSVG from '../core/common/embedSVG';
+import DangerousHTML from '../common/dangerousHTML';
+import EmbedSVG from '../common/embedSVG';
 import ReadMore from '../mobile/readMore';
-import Button from '../core/common/button';
+import Button from '../common/button';
 import VariantSchedule from './variantSchedule';
-import LSpan from '../core/common/localizedTags/localizedSpan';
-import Conditional from '../core/common/conditional';
+import LSpan from '../common/localizedTags/localizedSpan';
+import Conditional from '../common/conditional';
 import { isFlexiStart } from 'Utils/bookingFlowUtils';
 import { strings } from 'Constants/strings';
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
-import BookingPageSvg from 'Static/svg/desktop/booking-page';
-import Analytics from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
+import BookingPageSvg from 'Static/svg/desktop/booking-page.svg';
 
 class VariantItem extends React.Component {
 	static propTypes = {
@@ -56,10 +56,10 @@ class VariantItem extends React.Component {
 		const {
 			variantId,
 			isAvailable,
-			inventory: { startTime },
+			inventory: { startTime, startDate },
 			onVariantItemClick,
 		} = this.props;
-		if (isAvailable) onVariantItemClick(variantId, startTime);
+		if (isAvailable) onVariantItemClick(variantId, startTime, startDate);
 	};
 
 	/* Returning null inside div to align the duration in case no variant info is present, 1866 */
@@ -108,7 +108,7 @@ class VariantItem extends React.Component {
 			nextAvailable,
 		} = this.props;
 		const { nextAvailableJsDate, nextAvailableJsTime } = nextAvailable;
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: 'Next Availability Clicked',
 			tourGroupId: id,
 		});

@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 /* Comps */
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 /* Constants */
 import { strings } from 'Constants/strings';
 // import {RATING_LEVEL} from 'Constants/constants';

@@ -10,15 +10,15 @@ import { fetchProduct } from 'Thunks/product';
 import { fetchReviewsByTgid } from 'Thunks/review';
 import { changePage } from 'Actions/page';
 import embedScript from 'Components/common/embedScript';
-import { PAGE_TYPES, PRODUCT_BOOKING_STAGE } from 'Constants/constants';
-import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { PAGE_TYPE, PRODUCT_BOOKING_STAGE } from 'Constants/constants';
+import { getApiCDNBaseUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
 import ReviewUtils from 'Utils/reviewUtils';
 import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
 
-class ReviewsPageElements extends React.PureComponent {
+class ReviewsPageElements extends React.Component {
 	static propTypes = {
 		citiesMap: PropTypes.object.isRequired,
 		currentCity: PropTypes.object,
@@ -90,14 +90,18 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 		dispatch(resetBookingStore({ id }));
 	},
 	onMountDispatch(id) {
-		dispatch(changePage(PAGE_TYPES.REVIEWS));
+		dispatch(changePage(PAGE_TYPE.REVIEW));
 		dispatch(fetchProduct({ id }));
-		dispatch(fetchPricing({ productId: id, lang: ownProps.params.lang }));
+		dispatch(
+			fetchPricing({ productId: id, lang: ownProps.params.lang }),
+		);
 		dispatch(fetchReviewsByTgid({ tgId: id, limit: 1000 })); // TODO: Implement pagination in mobile and get rid of limit.
 	},
 	onUrlChange({ id }) {
 		dispatch(fetchProduct({ id }));
-		dispatch(fetchPricing({ productId: id, lang: ownProps.params.lang }));
+		dispatch(
+			fetchPricing({ productId: id, lang: ownProps.params.lang  }),
+		);
 	},
 	onOpenDiscountedFuturesModal() {
 		dispatch(openDiscountedFuturesModal());
@@ -203,7 +207,7 @@ const checkForRedirect = ({ store, location, params, cookies }) => {
 // Random Funda: Always be careful of Number id vs string id.
 const fetchData = ({ store, params }) =>
 	Promise.all([
-		store.dispatch(changePage(PAGE_TYPES.REVIEWS)),
+		store.dispatch(changePage(PAGE_TYPE.REVIEW)),
 		store.dispatch(fetchProduct({ id: params.id, lang: params.lang })),
 		store.dispatch(fetchReviewsByTgid({ tgId: params.id, limit: 1000 })), // TODO: Implement pagination in mobile and get rid of limit.
 		store.dispatch(fetchCities()),

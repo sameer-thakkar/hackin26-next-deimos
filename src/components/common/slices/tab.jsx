@@ -23,7 +23,7 @@ const StyledTabContent = styled.div`
 	display: ${({ isActive }) => (isActive ? 'block' : 'none')};
 `;
 
-const Tab = (props) => {
+const Tab = props => {
 	const { slices, sliceProps } = props;
 	const { isActive } = sliceProps;
 	return (

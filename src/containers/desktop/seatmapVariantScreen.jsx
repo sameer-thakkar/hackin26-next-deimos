@@ -1,13 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { browserHistory, withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import SeatmapVariant from 'Components/desktop/seatmapVariant';
-import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
-import PageLoader from 'Components/core/common/pageLoader';
-import loaderUntilDeferred from 'Components/core/common/loaderUntilDeferred';
+import { bookingFlowPush } from 'Utils/bookingFlowUtils';
 
 function propsGetterWrapper(WrappedComponent) {
 	class PropsGetterComponent extends React.Component {
@@ -63,14 +61,14 @@ function propsGetterWrapper(WrappedComponent) {
 				booking: { selectedDate, selectedTime },
 				params: { lang },
 			} = this.props;
-			const nextUrl = getBookingFlowUrl({
-				productId: id,
+			const stage = BOOKING_FLOW_STAGE.CHECKOUT;
+			bookingFlowPush({
+				id,
 				lang,
-				stage: BOOKING_FLOW_STAGE.CHECKOUT,
+				stage,
 				date: selectedDate,
 				time: selectedTime,
 			});
-			browserHistory.push(nextUrl);
 		};
 
 		getWrappedComponent = () => (
@@ -108,6 +106,6 @@ function propsGetterWrapper(WrappedComponent) {
 	);
 }
 
-const seatmapVariantScreen = propsGetterWrapper(SeatmapVariant);
-const DeferredPageComp = loaderUntilDeferred(seatmapVariantScreen, PageLoader);
-export default DeferredPageComp;
+const SeatmapVariantScreen = propsGetterWrapper(SeatmapVariant);
+
+export default SeatmapVariantScreen;

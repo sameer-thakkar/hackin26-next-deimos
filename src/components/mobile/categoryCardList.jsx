@@ -64,9 +64,9 @@ const CategoryCardList = ({
 					}/categories/${getWebPathString(cityCode)}`
 				}
 				clickUrlHref={`${paramLang ? '/[lang]' : ''}/categories/[city]`}
-				moreText={`+${filteredCategoryIds.size -
-					categoryLimit +
-					1} more`}
+				moreText={`+${
+					filteredCategoryIds.size - categoryLimit + 1
+				} more`}
 			/>
 		);
 	}

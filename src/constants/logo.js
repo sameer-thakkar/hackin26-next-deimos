@@ -123,7 +123,12 @@ export const getIcon = ({ host }) => {
 export const constructImgixSourceUrl = imageFile =>
 	`https://cdn-imgix-open.headout.com/logo/${imageFile}`;
 
-export const getFaviconUrl = ({ host, size = 16 }) =>
-	getIcon({ host })
+export const getFaviconUrl = ({ host, size = 16 }) => {
+	if (host.includes('online-tickets.co')) {
+		return 'https://cdn-imgix-open.headout.com/Microsite/Online+Tickets/favicon.png';
+	}
+
+	return getIcon({ host })
 		? `${constructImgixSourceUrl(getIcon({ host }))}?w=${size}&h=${size}`
 		: null;
+};

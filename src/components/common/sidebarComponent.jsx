@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from './localizedTags/localizedSpan';
 
 class SidebarComponent extends React.Component {
 	static propTypes = {
@@ -21,8 +21,9 @@ class SidebarComponent extends React.Component {
 			>
 				<a className='sidebar-component-link-wrapper block'>
 					<div
-						className={`sidebar-component ${selected} ${className ||
-							''}`}
+						className={`sidebar-component ${selected} ${
+							className || ''
+						}`}
 					>
 						<LSpan>{displayText}</LSpan>
 					</div>

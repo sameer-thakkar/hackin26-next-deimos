@@ -1,41 +1,34 @@
-/* Node Dependencies */
 import React, { Component } from 'react';
 import Router, { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { List, Map } from 'immutable';
-
-/* Actions/Thunks */
 import { changeCurrency } from 'Actions/currency';
 import { fetchCreditsPurchaseRedirection } from 'Thunks/creditsPurchaseRedirection';
-
-/* Components/Containers */
-import LH2 from 'Components/core/common/localizedTags/localizedHeading2';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import HeadoutCreditsPitch from 'Components/common/headoutCreditsPitch';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import ToggleButton from 'Components/common/toggleButton';
 import SlabTab from 'Components/mobile/slabTab';
-import EmbedSVG from 'Components/core/common/embedSVG';
-import Conditional from 'Components/core/common/conditional';
+import EmbedSVG from 'Components/common/embedSVG';
+import Conditional from 'Components/common/conditional';
 import CollapsibleQuestionAnswer from 'Components/common/collapsibleQuestionAnswer';
-import LP from 'Components/core/common/localizedTags/localizedParagraph';
-import Logo from 'Containers/common/logo';
-import { notify } from 'Components/core/common/notify';
-import PageLoader from 'Components/core/common/pageLoader';
+import LP from 'Components/common/localizedTags/localizedParagraph';
+import Logo from '../common/logo';
+import { notify } from 'Components/common/notify';
+import PageLoader from 'Components/common/pageLoader';
 import { Image } from '@headout/aer';
 import CircularCityList from 'Components/mobile/circularCityList';
 import CategoryCardList from 'Components/mobile/categoryCardList';
-
-/* Utilities */
-import chevronDown from 'Static/svg/product-page.svg';
+import ChevronDown from 'Static/svg/product-page.svg';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getDiscountSlabForAmount,
+	getRequestParams,
 	getSlabsAndDenominationInformation,
 	ifValidCurrencyCode,
-	priceWithCurrencySymbol,
 	payableCredits,
-	getRequestParams,
+	priceWithCurrencySymbol,
 } from 'Utils/purchaseAndGiftCreditsUtils';
 import StateUtils from 'Utils/stateUtils';
 import {
@@ -45,10 +38,8 @@ import {
 } from 'Utils/urlUtils';
 import ImageUtils from 'Utils/imageUtils';
 import LocalStore from 'Utils/localStoreUtils';
-import Analytics from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
 import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
-
-/* Constants */
 import { strings } from 'Constants/strings';
 import {
 	BUY_CREDITS_CATEGORIES_IDS,
@@ -76,9 +67,9 @@ class PurchaseAndGiftCredits extends Component {
 		this.setState({
 			clientSideRendered: true,
 		});
-		Analytics.trackTempEvent({
+		trackEvent({
 			eventName: 'Select Page Viewed',
-			['Flow Type']: 'gift-credits',
+			'Flow Type': 'gift-credits',
 		});
 		if (window.scrollY > 0) {
 			this.setState({
@@ -338,7 +329,7 @@ class PurchaseAndGiftCredits extends Component {
 				</select>
 				<EmbedSVG
 					className='down-arrow-svg'
-					path={chevronDown}
+					path={ChevronDown}
 					symbolID='chevron-down'
 				/>
 			</div>

@@ -3,7 +3,7 @@
 	function price(tgid) {
 		var elementSelector = 'span.price' + '_' + tgid;
 		var getURL = 'https://api.headout.com/api/v5/tour-group/get/' + tgid;
-		jQuery.get(getURL, function(data) {
+		jQuery.get(getURL, function (data) {
 			var curPrice =
 				data.currency.localSymbol +
 				Math.floor(data.listingPrice.finalPrice);
@@ -17,7 +17,7 @@
 		var elementSelector = '.price' + '_' + tgid + '_' + tid;
 		var getURL =
 			'https://api.headout.com/api/v5/tour-group/inventory/get/' + tgid;
-		jQuery.get(getURL, function(data) {
+		jQuery.get(getURL, function (data) {
 			var inventoryList = data.inventoryList;
 			var tourDetails = inventoryList.find(
 				inventoryList => inventoryList.tourId === tid,
@@ -37,7 +37,7 @@
 			'.price' + '_' + tgid + '_' + tid + '_' + personType;
 		var getURL =
 			'https://api.headout.com/api/v5/tour-group/inventory/get/' + tgid;
-		jQuery.get(getURL, function(data) {
+		jQuery.get(getURL, function (data) {
 			var inventoryList = data.inventoryList;
 			var tourDetails = inventoryList.find(
 				inventoryList => inventoryList.tourId === tid,
@@ -70,7 +70,7 @@
 		}
 	}
 
-	document.addEventListener('DOMContentLoaded', function() {
+	document.addEventListener('DOMContentLoaded', function () {
 		if (typeof tgids != 'undefined' && tgids.length >= 1) {
 			iterateTGID(tgids);
 		}
@@ -377,11 +377,24 @@
 		id="prevnav"
 		onclick="prevBanner()"
 		class="prev-nav"
-		style="position: absolute; height: 100%;  width: 8%; font-size: 40px; color: #ffffff; padding-left: 50px; z-index: 2;"
+		style="
+			position: absolute;
+			height: 100%;
+			width: 8%;
+			font-size: 40px;
+			color: #ffffff;
+			padding-left: 50px;
+			z-index: 2;
+		"
 	>
 		<div
 			class="prev-arrow"
-			style="top: 50%; transform: translateY(-50%); position: absolute; opacity: 1;"
+			style="
+				top: 50%;
+				transform: translateY(-50%);
+				position: absolute;
+				opacity: 1;
+			"
 		>
 			&#10094;
 		</div>
@@ -391,11 +404,25 @@
 		id="nextnav"
 		onclick="nextBanner()"
 		class="next-nav"
-		style="position: absolute; height: 100%;  width: 8%; right: 0; font-size: 40px; color: #ffffff; z-index: 2;"
+		style="
+			position: absolute;
+			height: 100%;
+			width: 8%;
+			right: 0;
+			font-size: 40px;
+			color: #ffffff;
+			z-index: 2;
+		"
 	>
 		<div
 			class="next-arrow"
-			style="top: 50%; transform: translateY(-50%); right: 10%; position: absolute; opacity: 1;"
+			style="
+				top: 50%;
+				transform: translateY(-50%);
+				right: 10%;
+				position: absolute;
+				opacity: 1;
+			"
 		>
 			&#10095;
 		</div>
@@ -569,7 +596,7 @@
 	}
 
 	function autoSlide() {
-		setInterval(function() {
+		setInterval(function () {
 			if (shiftcount === 0) {
 				slideTo(2);
 			} else if (shiftcount === 1) {

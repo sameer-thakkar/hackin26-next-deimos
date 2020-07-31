@@ -1,27 +1,36 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import { withRouter } from 'next/router';
 import Link from 'next/link';
-import EmbedSVG from '../core/common/embedSVG';
-import { getFilters, removeFilterKeys, replacePageQuery } from 'Utils/urlUtils';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import EmbedSVG from '../common/embedSVG';
+import AlertSvg from 'Static/svg/alert.svg';
+import {
+	getFilters,
+	getLocationObjectFromRouter,
+	removeFilterKeys,
+	replacePageQuery,
+} from 'Utils/urlUtils';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
-class ProductsNotFoundElements extends React.PureComponent {
-	constructor(...args) {
-		super(...args);
-		this.notFoundSvgPath = require('Static/svg/alert.svg');
-	}
-
+class ProductsNotFoundElements extends React.Component {
 	onFiltersResetClick = () => {
-		const { asPath, pathname } = this.props.location;
-		const newQuery = removeFilterKeys(this.props.location.query);
-		replacePageQuery(pathname, asPath, newQuery);
+		const {
+			router: { query },
+		} = this.props;
+		const newQuery = removeFilterKeys(query);
+		replacePageQuery(newQuery);
 	};
 
 	getMessage = () => {
-		const { filters, cityWebPath, location } = this.props;
-		const { query: lang } = location;
+		const {
+			filters,
+			city,
+			router: {
+				query: { lang },
+			},
+		} = this.props;
 		if (filters.size > 0) {
 			return (
 				<p>
@@ -39,10 +48,12 @@ class ProductsNotFoundElements extends React.PureComponent {
 			<p>
 				<LSpan>{strings.DPCP_PRODUCT_NOT_FOUND.withoutFilter}</LSpan>
 				<Link
-					href={`${lang ? '/[lang]' : ''}/cities/[city]`}
-					as={`${lang ? `/${lang}` : ''}/cities${
-						cityWebPath ? '/' : ''
-					}${cityWebPath || ''}`}
+					href={`${lang ? '/[lang]' : ''}/${
+						city ? 'cities/[city]' : ''
+					}`}
+					as={`${lang ? `/${lang}` : ''}${
+						city ? `/cities/${city}` : ''
+					}`}
 				>
 					<a className='text-link'>
 						<LSpan>{strings.CMN_GO_HOME}</LSpan>
@@ -56,7 +67,7 @@ class ProductsNotFoundElements extends React.PureComponent {
 	render() {
 		return (
 			<div className='products-not-found'>
-				<EmbedSVG path={this.notFoundSvgPath} symbolID='notfound' />
+				<EmbedSVG path={AlertSvg} symbolID='notfound' />
 				{this.getMessage()}
 			</div>
 		);
@@ -64,16 +75,23 @@ class ProductsNotFoundElements extends React.PureComponent {
 }
 
 ProductsNotFoundElements.propTypes = {
-	cityWebPath: PropTypes.string,
+	city: PropTypes.string,
 	filters: PropTypes.object.isRequired,
-	location: PropTypes.object.isRequired,
 };
 
 const mapStateToProps = (state, ownProps) => ({
-	filters: getFilters(ownProps.location),
-	cityWebPath: ownProps.location.query.city,
+	filters: getFilters(
+		getLocationObjectFromRouter(
+			ownProps.router.query,
+			ownProps.router.pathname,
+			ownProps.router.asPath,
+		),
+	),
+	city: ownProps.router.query.city,
 });
 
-const ProductsNotFound = connect(mapStateToProps)(ProductsNotFoundElements);
+const ProductsNotFound = withRouter(
+	connect(mapStateToProps)(ProductsNotFoundElements),
+);
 
 export default ProductsNotFound;

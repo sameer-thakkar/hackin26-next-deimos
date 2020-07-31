@@ -7,17 +7,17 @@ import withCookies from 'HOC/withCookies';
 import CityCardList from 'Components/common/cityCardListV2';
 import CategoryCardList from 'Components/common/categoryCardList';
 import ProductCardList from 'Components/common/productCardList';
-import FeedSectionHeader from 'Components/core/common/feedSectionHeader';
+import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 import DownloadSection from 'Components/desktop/downloadSection';
 import CitySelectorSearchStrip from 'Components/common/citySelectorSearchStrip';
 import BannerCarousel from 'Components/desktop/bannerCarousel';
 import {
-	BANNERS_PLATFORM, SAFETY_BANNERS_TYPE,
+	BANNERS_PLATFORM,
+	SAFETY_BANNERS_TYPE,
 	SEARCH_LOCATION,
 	SORT_TYPE,
 } from 'Constants/constants';
-import Analytics from 'Utils/analytics';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import { strings } from 'Constants/strings';
 import {
@@ -29,6 +29,7 @@ import {
 import HelmetUtilities from 'Utils/helmetUtils';
 import EmergencyBanner from 'Components/common/emergencyBanner';
 import SafeBanner from 'Components/common/safeBanner';
+import { getExitIntentConfiguration } from 'Utils/analytics';
 
 class HomePage extends React.Component {
 	static propTypes = {
@@ -49,7 +50,7 @@ class HomePage extends React.Component {
 	componentDidMount() {
 		this.props.onMountDispatch();
 		sendHomePageViewEvent();
-		exitIntentDetector(false, Analytics.getExitIntentConfiguration({}));
+		exitIntentDetector(false, getExitIntentConfiguration({}));
 	}
 
 	componentDidUpdate() {
@@ -90,7 +91,9 @@ class HomePage extends React.Component {
 					<SafeBanner
 						type={SAFETY_BANNERS_TYPE.CITY_PAGE}
 						heading={strings.SAFE_EXPERIENCE.HEADING}
-						description={strings.SAFE_EXPERIENCE.GENERAL_DESCRIPTION}
+						description={
+							strings.SAFE_EXPERIENCE.GENERAL_DESCRIPTION
+						}
 					/>
 				</div>
 				<div className='core-column-container'>

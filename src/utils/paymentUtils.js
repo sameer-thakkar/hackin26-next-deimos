@@ -1,6 +1,8 @@
+import cardValidator from 'card-validator';
 import fetch from './fetchWrapper';
+import LogUtils from './logUtils';
 import { getPatchRequest } from './fetchUtils';
-import { PAYMENT_GATEWAYS } from 'Constants/constants';
+import { getApiBaseUrl } from './urlUtils';
 import {
 	fetchStripeApplePayAvailability,
 	fetchStripeToken,
@@ -12,21 +14,16 @@ import {
 	loadCheckoutLibrary,
 	removeCheckoutLoadListener,
 } from './checkoutUtils';
-import LogUtils from './logUtils';
-import ProductUtils from './productUtils';
-
-import cardValidator from 'card-validator';
-import { getApiBaseUrl } from 'Utils/urlUtils';
+import { PAYMENT_GATEWAY_TYPE } from 'Constants/constants';
 
 class PaymentUtils {
 	static fetchPaymentToken(bookingRequest) {
-		const { paymentGateway } = bookingRequest;
-		switch (paymentGateway) {
-			case PAYMENT_GATEWAYS.CHECKOUT.UAE:
-			case PAYMENT_GATEWAYS.CHECKOUT.DEFAULT: {
+		const { paymentGatewayType } = bookingRequest;
+		switch (paymentGatewayType) {
+			case PAYMENT_GATEWAY_TYPE.CHECKOUT: {
 				return fetchCheckoutToken(bookingRequest);
 			}
-			case PAYMENT_GATEWAYS.STRIPE:
+			case PAYMENT_GATEWAY_TYPE.STRIPE:
 				return fetchStripeToken(bookingRequest);
 			default:
 				return Promise.reject(
@@ -35,14 +32,6 @@ class PaymentUtils {
 					),
 				);
 		}
-	}
-
-	static fetchMicroauthPaymentToken(bookingRequest, paymentInfo) {
-		const modifiedBookingRequest = PaymentUtils.getModifiedBookingRequest(
-			bookingRequest,
-			paymentInfo,
-		);
-		return PaymentUtils.fetchPaymentToken(modifiedBookingRequest);
 	}
 
 	static identifyCardProvider(number) {
@@ -88,46 +77,47 @@ class PaymentUtils {
 		return '';
 	}
 
-	static fetchApplePayAvailability(paymentGateway) {
-		switch (paymentGateway) {
-			case PAYMENT_GATEWAYS.CHECKOUT.UAE:
-			case PAYMENT_GATEWAYS.CHECKOUT.DEFAULT:
+	static fetchApplePayAvailability(paymentGatewayType) {
+		switch (paymentGatewayType) {
+			case PAYMENT_GATEWAY_TYPE.CHECKOUT:
 				return Promise.resolve(false);
-			case PAYMENT_GATEWAYS.STRIPE:
+			case PAYMENT_GATEWAY_TYPE.STRIPE:
 				return fetchStripeApplePayAvailability();
 			default:
 				return Promise.resolve(false);
 		}
 	}
 
-	static loadPaymentGateway(paymentGateway, onLoadListener) {
-		switch (paymentGateway) {
-			case PAYMENT_GATEWAYS.CHECKOUT.UAE:
-			case PAYMENT_GATEWAYS.CHECKOUT.DEFAULT:
+	static loadPaymentGateway(
+		paymentGatewayType,
+		paymentGatewayKey,
+		onLoadListener,
+	) {
+		switch (paymentGatewayType) {
+			case PAYMENT_GATEWAY_TYPE.CHECKOUT:
 				loadCheckoutLibrary(onLoadListener);
 				break;
-			case PAYMENT_GATEWAYS.STRIPE:
-				loadStripeLibrary(onLoadListener);
+			case PAYMENT_GATEWAY_TYPE.STRIPE:
+				loadStripeLibrary(onLoadListener, paymentGatewayKey);
 				break;
 			default:
 				LogUtils.error(
-					new Error(`Unknown Payment Gateway ${paymentGateway}`),
+					new Error(`Unknown Payment Gateway ${paymentGatewayType}`),
 				);
 		}
 	}
 
-	static removeLoadListener(paymentGateway, listener) {
-		switch (paymentGateway) {
-			case PAYMENT_GATEWAYS.CHECKOUT.UAE:
-			case PAYMENT_GATEWAYS.CHECKOUT.DEFAULT:
+	static removeLoadListener(paymentGatewayType, listener) {
+		switch (paymentGatewayType) {
+			case PAYMENT_GATEWAY_TYPE.CHECKOUT:
 				removeCheckoutLoadListener(listener);
 				break;
-			case PAYMENT_GATEWAYS.STRIPE:
+			case PAYMENT_GATEWAY_TYPE.STRIPE:
 				removeStripeLoadListener(listener);
 				break;
 			default:
 				LogUtils.error(
-					new Error(`Unknown Payment Gateway ${paymentGateway}`),
+					new Error(`Unknown Payment Gateway ${paymentGatewayType}`),
 				);
 		}
 	}
@@ -135,24 +125,6 @@ class PaymentUtils {
 	// Luhn's algo to check credit card validity
 	static isValidCardNo(cardNo) {
 		return cardValidator.number(cardNo).isValid;
-	}
-
-	/*
-	 * The user is charged in their card currency for microauth, which can be any currency.
-	 * However, CHECKOUT_UAE account only accepts AED.
-	 * This is why we use CHECKOUT_DEFAULT as gateway to fetch the microauth token if the tour currency is AED but the user's card currency is not.
-	 */
-	static getModifiedBookingRequest(bookingRequest, paymentInfo) {
-		const { product } = bookingRequest;
-		const { country: cardCountryCode } = paymentInfo;
-		const countryCode = ProductUtils.getTourCountryCode(product);
-		if (countryCode === 'AE' && cardCountryCode !== 'AE') {
-			return bookingRequest.set(
-				'paymentGateway',
-				PAYMENT_GATEWAYS.CHECKOUT.DEFAULT,
-			);
-		}
-		return bookingRequest;
 	}
 
 	static confirmPayment(secureId, sessionId) {

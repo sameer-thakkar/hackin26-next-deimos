@@ -3,8 +3,8 @@ import PropTypes from 'prop-types';
 import Link from 'next/link';
 import CategoryUtils from 'Utils/categoryUtils';
 import HeaderCategoryLeaf from './headerCategoryLeaf';
-import EmbedSvg from '../core/common/embedSVG';
-import Conditional from '../core/common/conditional';
+import EmbedSvg from './embedSVG';
+import Conditional from './conditional';
 
 class HeaderCategoryNode extends React.PureComponent {
 	static propTypes = {

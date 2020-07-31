@@ -2,7 +2,7 @@ import { List } from 'immutable';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 import StateUtils from 'Utils/stateUtils';
 import { receiveLanguages, requestLanguages } from 'Actions/language';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';

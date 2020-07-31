@@ -1,5 +1,5 @@
 import React from 'react';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 /* Constant */
 import { strings } from 'Constants/strings';
 

@@ -1,17 +1,17 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import { Cookies, withCookies } from 'react-cookie';
-import { withRouter } from 'react-router';
+import withCookies from 'HOC/withCookies';
+import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import EnvUtils from 'Utils/envUtils';
-import StateUtils from 'Utils/stateUtils';
-import Rating from 'Components/common/rating';
+import StateUtils, { getDomainConfig } from 'Utils/stateUtils';
+import Rating from '../common/rating';
 import Gen from 'Utils/gen';
 import BookingUtils from 'Utils/bookingUtils';
 import SeatmapUtils from 'Utils/seatmapUtils';
 import { isSeatmap } from 'Utils/bookingFlowUtils';
 import PromoUtils from 'Utils/promoUtils';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import EmbedSvg from '../common/embedSVG';
 import {
 	getBillableCurrency,
 	getBillablePrice,
@@ -33,21 +33,26 @@ import {
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import PromoCode from './promoCode';
 /* Components */
-import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
+import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
 import { PROFILE_TYPE } from 'Constants/constants';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import LP from 'Components/core/common/localizedTags/localizedParagraph';
+import LSpan from '../common/localizedTags/localizedSpan';
+import LP from '../common/localizedTags/localizedParagraph';
 import AvailabilityText from './availabilityText';
-import LoginWrapper from 'Components/common/loginWrapper';
-import Conditional from 'Components/core/common/conditional';
+import LoginWrapper from '../common/loginWrapper';
+import Conditional from '../common/conditional';
 /* Constants */
 import { strings } from 'Constants/strings';
 import { setPromoCode } from 'Actions/booking';
-import { showCashbackInfoSection } from 'Utils/hostUtils';
-
-if (!EnvUtils.isServer()) {
-	require('Less/mobile/booking-summary-card.less');
-}
+import {
+	showCashbackOnBookingSummary,
+	showDateTimeOnBookingSummary,
+	showPaxInfoOnBookingSummary,
+	showPromoCodeSection,
+	showVariantInfoOnBookingSummary,
+} from 'Utils/checkoutScreenUtils';
+import ProductUtils from 'Utils/productUtils';
+import { isNormalUser } from 'Utils/userUtils';
+import DateUtils from 'Utils/dateUtils';
 
 class BookingSummaryCardElements extends React.PureComponent {
 	static propTypes = {
@@ -66,8 +71,11 @@ class BookingSummaryCardElements extends React.PureComponent {
 		user: PropTypes.object,
 		onPromoCodeApply: PropTypes.func,
 		onPromoCodeInputChange: PropTypes.func.isRequired,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
+		productTags: PropTypes.array,
 		host: PropTypes.string.isRequired,
+		showCashbackInfo: PropTypes.bool.isRequired,
+		isDigitalExperienceProduct: PropTypes.bool.isRequired,
 	};
 
 	componentDidMount() {
@@ -96,13 +104,17 @@ class BookingSummaryCardElements extends React.PureComponent {
 	}
 
 	getDateTime = () => {
-		const { booking, pricing } = this.props;
+		const { booking, pricing, isDigitalExperienceProduct } = this.props;
 		const constructedDateTimeData = BookingUtils.getConstructedDateTimeData(
 			booking,
 			pricing,
 		);
+		const timezone = isDigitalExperienceProduct
+			? DateUtils.getLocalTimezoneSuffix()
+			: '';
+
 		return constructedDateTimeData.timeWithoutSeconds
-			? `${constructedDateTimeData.timeWithoutSeconds}, ${constructedDateTimeData.expandedDate}`
+			? `${constructedDateTimeData.timeWithoutSeconds}${timezone}, ${constructedDateTimeData.expandedDate}`
 			: `${constructedDateTimeData.expandedDate}`;
 	};
 
@@ -171,6 +183,10 @@ class BookingSummaryCardElements extends React.PureComponent {
 		const finalPriceAsString = Gen.formatPrice(finalPrice, currency);
 		const priceSavedAmount = getPriceSaved(breakup);
 		const priceSavedAsString = Gen.formatPrice(priceSavedAmount, currency);
+		const creditAndPurchaseDiscount = Gen.formatPrice(
+			cashbackAmount - pricePayable,
+			currency,
+		);
 		return {
 			currency,
 			priceAsString,
@@ -197,6 +213,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 			pricesWithSelections,
 			originalPriceAsString,
 			finalPriceAsString,
+			creditAndPurchaseDiscount,
 		};
 	};
 
@@ -342,6 +359,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 	renderPriceSummary = () => {
 		const {
 			product,
+			pricing,
 			breakup,
 			booking,
 			user,
@@ -349,9 +367,9 @@ class BookingSummaryCardElements extends React.PureComponent {
 			onPromoCodeInputChange,
 			onSetPromoCode,
 			cookies,
-			host,
+			productTags,
+			showCashbackInfo,
 		} = this.props;
-
 		const {
 			priceAsString,
 			billableCurrency,
@@ -368,9 +386,16 @@ class BookingSummaryCardElements extends React.PureComponent {
 			pricesWithSelections,
 			walletCreditsUsed,
 			walletCreditsAsString,
+			creditAndPurchaseDiscount,
 		} = this.getBreakupInfo();
 		const extraChargesList = getExtraChargesList(breakup);
 		const isFreeCancellation = false;
+		const isSelfCreditProduct = ProductUtils.isSelfCreditProduct(
+			productTags,
+		);
+		const isGiftCreditProduct = ProductUtils.isGiftCreditProduct(
+			productTags,
+		);
 		const tooltipText = user ? (
 			<div className='product-page-tooltip'>
 				<LSpan>
@@ -394,7 +419,8 @@ class BookingSummaryCardElements extends React.PureComponent {
 		return (
 			<div className='price-summary'>
 				<div className='price-summary-container'>
-					{this.getPaxBreakup()}
+					{showPaxInfoOnBookingSummary(productTags) &&
+						this.getPaxBreakup()}
 					{this.isSeatmapProduct
 						? pricesWithSelections.map(
 								({ type, number, price }, i) => (
@@ -418,6 +444,37 @@ class BookingSummaryCardElements extends React.PureComponent {
 						  )
 						: null}
 					{this.getExtraChargesHTML()}
+					<Conditional
+						if={isGiftCreditProduct || isSelfCreditProduct}
+					>
+						<div className='breakup-item-wrapper'>
+							<div className='breakup-item'>
+								<span className='block item-name'>
+									{isSelfCreditProduct
+										? strings.CMN_HEADOUT_CREDITS
+										: strings.CMN_HEADOUT_GIFT_CREDITS}
+								</span>
+								<span className='block lighter value'>
+									{cashbackAsString}
+								</span>
+							</div>
+						</div>
+					</Conditional>
+					<Conditional
+						if={isGiftCreditProduct || isSelfCreditProduct}
+					>
+						<div className='breakup-item-wrapper'>
+							<div className='breakup-item'>
+								<span className='block item-name tea-green'>
+									{strings.CMN_HEADOUT_DISCOUNT}
+								</span>
+								<span className='block lighter value tea-green'>
+									{'- '}
+									{creditAndPurchaseDiscount}
+								</span>
+							</div>
+						</div>
+					</Conditional>
 					<Conditional if={walletCreditsUsed}>
 						<div className='breakup-item-wrapper'>
 							<div className='breakup-item'>
@@ -457,17 +514,22 @@ class BookingSummaryCardElements extends React.PureComponent {
 							</div>
 						</div>
 					) : null}
-					<PromoCode
-						booking={booking}
-						product={product}
-						onSetPromoCode={onSetPromoCode}
-						onPromoCodeApply={onPromoCodeApply}
-						onPromoCodeInputChange={onPromoCodeInputChange}
-						user={user}
-					/>
+					<Conditional if={showPromoCodeSection(productTags)}>
+						<PromoCode
+							booking={booking}
+							product={product}
+							pricing={pricing}
+							onSetPromoCode={onSetPromoCode}
+							onPromoCodeApply={onPromoCodeApply}
+							onPromoCodeInputChange={onPromoCodeInputChange}
+							user={user}
+						/>
+					</Conditional>
 					{/* Todo: below will include product & coupon cashback */}
 					{cashbackAmount &&
-					showCashbackInfoSection(cookies, host) ? (
+					showCashbackOnBookingSummary(productTags) &&
+					isNormalUser(cookies) &&
+					showCashbackInfo ? (
 						<BreakupItemTooltip
 							text={cashbackText}
 							tooltipHTML={tooltipText}
@@ -516,16 +578,16 @@ class BookingSummaryCardElements extends React.PureComponent {
 							{strings.CVRB.NO_ADDITIONAL_FEE}
 						</LP>
 					) : null}
-
 					{isFreeCancellation ? (
 						<LP className='cvr-boosters free-cancellation'>
 							<EmbedSvg
 								path={this.boostersSvg}
 								symbolID='free-cancellation'
 							/>
-							{`${
-								strings.CVRB.FREE_CANCELLATION
-							} ${new Date().toJSON().slice(0, 10)}`}
+							{strings.formatString(
+								strings.CVRB.FREE_CANCELLATION,
+								new Date().toJSON().slice(0, 10),
+							)}
 						</LP>
 					) : null}
 				</div>
@@ -563,7 +625,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 	};
 
 	render() {
-		const { product, breakup, booking, pricing } = this.props;
+		const { product, breakup, booking, pricing, productTags } = this.props;
 		const isLimitedSeats = false;
 		const priceBreakup = getPriceBreakup(breakup);
 		const { name, averageRating, reviewCount } = product;
@@ -599,14 +661,17 @@ class BookingSummaryCardElements extends React.PureComponent {
 					</Conditional>
 				</div>
 				<div className='booking-summary'>
-					<p>
-						<EmbedSvg
-							path={this.checkoutPageSvg}
-							symbolID='calendar-icon'
-						/>
-						{this.getDateTime()}
-					</p>
-					{this.getTicketDescription() ? (
+					<Conditional if={showDateTimeOnBookingSummary(productTags)}>
+						<p>
+							<EmbedSvg
+								path={this.checkoutPageSvg}
+								symbolID='calendar-icon'
+							/>
+							{this.getDateTime()}
+						</p>
+					</Conditional>
+					{this.getTicketDescription() &&
+					showVariantInfoOnBookingSummary(productTags) ? (
 						<p>
 							<EmbedSvg
 								path={this.checkoutPageSvg}
@@ -639,10 +704,13 @@ class BookingSummaryCardElements extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const { id } = ownProps.params;
+	const { id } = ownProps.router.query;
 	const product = StateUtils.getProduct(state, id);
 	const pricing = StateUtils.getPricing(state, id);
 	const booking = StateUtils.getBooking(state, id);
+	const isDigitalExperienceProduct = ProductUtils.isDigitalExperienceProduct(
+		product,
+	);
 	const breakup = StateUtils.getBreakup(state, id);
 	const user = StateUtils.getUser(state);
 	const inventory = BookingUtils.getSelectedInventory(pricing, booking);
@@ -652,6 +720,8 @@ const mapStateToProps = (state, ownProps) => {
 	const originalPriceProfileId = inventory.get('originalPriceProfileId');
 	const currency = product.get('currency');
 	const host = StateUtils.getHost(state);
+	const productTags = StateUtils.getProductTags(state, id, booking).toJS();
+	const showCashbackInfo = getDomainConfig(state, ['showCashbackInfo']);
 	return {
 		product,
 		pricing,
@@ -664,6 +734,9 @@ const mapStateToProps = (state, ownProps) => {
 		originalPriceProfileId,
 		currency,
 		host,
+		productTags,
+		showCashbackInfo,
+		isDigitalExperienceProduct,
 	};
 };
 
@@ -675,7 +748,7 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 		dispatch(fetchSeatmapBreakup({ id, booking, pricing }));
 	},
 	onSetPromoCode(promoCode) {
-		dispatch(setPromoCode({ id: ownProps.params.id, promoCode }));
+		dispatch(setPromoCode({ id: ownProps.router.query.id, promoCode }));
 	},
 });
 

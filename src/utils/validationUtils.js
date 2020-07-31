@@ -5,14 +5,15 @@ import {
 	FIELD_DESCRIPTION,
 	FIELD_ERROR,
 	FIELD_NAME,
+	INVALID_PHONE_NUMBER_ERROR,
 	MAX_LENGTH_FOR_PHONE_NUMBER,
 	PAYMENT_FIELD_NAME,
 	PAYMENT_METHOD,
-	INVALID_PHONE_NUMBER_ERROR,
 } from 'Constants/constants';
 import { INPUT_FIELD_IDS } from 'Constants/inputFields';
 import { strings } from 'Constants/strings';
 import Gen from './gen';
+import BookingUtils from './bookingUtils';
 
 export const UNKNOWN_ERROR =
 	'Oops. Some error occurred. Try reloading the page';
@@ -57,8 +58,8 @@ export const getTotalPassengersFromBooking = booking => {
 };
 
 export const checkFullName = fullName => {
-	const parts = fullName.trim().split(' ');
-	const hasAtLeastTwoParts = parts.length >= 2;
+	const parts = fullName && fullName.trim().split(' ');
+	const hasAtLeastTwoParts = parts && parts.length >= 2;
 	let hasAtLeastOneNonInitial = false;
 	for (const part of parts) {
 		if (part.length > 1) {
@@ -72,12 +73,12 @@ export const checkFullName = fullName => {
 
 export const checkEmail = email => {
 	const regex = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-	return regex.test(email) && !email.endsWith('.con');
+	return email && regex.test(email) && !email.endsWith('.con');
 };
 
 export const checkPhone = phone => {
 	const regex = /^[-+ \d]+$/;
-	return regex.test(phone);
+	return phone && regex.test(phone);
 };
 
 export const checkAmount = amount => {
@@ -294,6 +295,10 @@ export const checkPhoneNumberValidity = field => {
 export const validateUserFieldsInBookingData = booking => {
 	const { userFields } = booking;
 	const errorsArray = [];
+	const email = BookingUtils.getUserEmailFromUserFields({ userFields });
+	const giftRecipientEmail = BookingUtils.getGifteeEmailFromUserFields({
+		userFields,
+	});
 	userFields.forEach(user => {
 		user.forEach(field => {
 			const {
@@ -301,20 +306,30 @@ export const validateUserFieldsInBookingData = booking => {
 				name: fieldName,
 				countryDialCode,
 				unFormattedValue,
+				required,
 			} = field;
 			const fieldId = getFieldId(field);
 			const validationFunc = getUserFieldValidationFunc(field);
 			const errorMsg = getUserFieldErrorMessage(field);
-			const error = (fieldValue && fieldName === 'PHONE'
-			? checkPhoneNumberValidity({
-					value: unFormattedValue,
-					countryDialCode,
-					phoneNumber: fieldValue,
-			  })
-			: validationFunc(fieldValue))
+			const error = (
+				fieldValue && fieldName === 'PHONE'
+					? checkPhoneNumberValidity({
+							value: unFormattedValue,
+							countryDialCode,
+							phoneNumber: fieldValue,
+					  })
+					: validationFunc(fieldValue)
+			)
 				? ''
 				: errorMsg;
-			if (error) {
+			if (email === giftRecipientEmail) {
+				errorsArray.push({
+					isValid: false,
+					error: strings.PMPCMN_BUY_CREDITS_SAME_EMAIL,
+					fieldId: getFieldId({ name: FIELD_NAME.EMAIL }),
+				});
+			}
+			if (error && required) {
 				const isValid = !error;
 				errorsArray.push({ isValid, error, fieldId });
 			}
@@ -336,13 +351,14 @@ export const validatePromoCodeInBookingData = _booking => ({
 	error: '',
 });
 
-export const validateCardDetailsInBookingData = ({
-	cardHolderName,
-	cardNumber,
-	month,
-	year,
-	cvv,
-}) => {
+export const validateCardDetailsInBookingData = (cardDetails) => {
+	const {
+		cardHolderName,
+		cardNumber,
+		month,
+		year,
+		cvv,
+	} = cardDetails;
 	const numberError = () =>
 		checkCardDetail(cardNumber, 1, 19, null, null)
 			? ''
@@ -490,9 +506,7 @@ export const validateBookingData = ({
 
 export const validateDate = dateString => {
 	const dateMoment = moment(dateString, 'YYYY-MM-DD');
-	const yesterdayMoment = moment()
-		.subtract(1, 'days')
-		.startOf('day');
+	const yesterdayMoment = moment().subtract(1, 'days').startOf('day');
 	return (
 		dateMoment.isValid() && dateMoment.isSameOrAfter(yesterdayMoment, 'd')
 	);

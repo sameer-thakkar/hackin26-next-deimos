@@ -1,9 +1,10 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import { Cookies, withCookies } from 'react-cookie';
-import { browserHistory, withRouter } from 'react-router';
+import withCookies from 'HOC/withCookies';
+import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
 import Heading from 'Components/common/heading';
+import NonExperienceConfirmationPage from '../common/nonExperienceConfirmationPage';
 import ProductCardList from 'Components/common/productCardList';
 import VoucherConfirmation from 'Components/common/voucherConfirmation';
 import FreeTourSection from 'Components/desktop/freeTourSection';
@@ -11,29 +12,32 @@ import BookingUtils from 'Utils/bookingUtils';
 import StringUtils from 'Utils/stringUtils';
 import OrderStatusSection from 'Components/desktop/orderStatusSection';
 import WishlistModal from 'Components/desktop/wishlistModal';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import EmbedSvg from 'Components/common/embedSVG';
 import ConfirmationPageCTA from 'Components/desktop/confirmationPageCTA';
 import InterMiles from 'Components/desktop/interMiles';
-import ReadMoreBox from 'Components/core/common/readMoreBox';
+import ReadMoreBox from 'Components/common/readMoreBox';
 import HtmlSection from 'Components/common/htmlSection';
 import { strings } from 'Constants/strings';
-import Conditional from 'Components/core/common/conditional';
-import PageLoader from 'Components/core/common/pageLoader';
+import Conditional from 'Components/common/conditional';
+import PageLoader from 'Components/common/pageLoader';
+import SafeBanner from 'Components/common/safeBanner';
 import {
-	getBookingFlowUrl,
+	getAnalyticsFlowType,
+	getQueryStringFromObject,
 	isCityExcludedFromViewingTickets,
 } from 'Utils/bookingFlowUtils';
 import Logo from '../common/logo';
 import CashbackSection from 'Components/common/cashbackSection';
 import CategoryUtils from 'Utils/categoryUtils';
-import loaderUntilDeferred from 'Components/core/common/loaderUntilDeferred';
-import noSSR from 'Components/core/common/noSSR';
 import { List } from 'immutable';
 import PropTypes from 'prop-types';
 import {
 	BOOKING_FLOW_STAGE,
 	ORDER_STATUS_API_POLLING_INTERVAL,
 	ORDER_STATUS_TYPES,
+	PAGE_TYPE,
+	QUERY_PARAM,
+	SAFETY_BANNERS_TYPE,
 	SORT_TYPE,
 } from 'Constants/constants';
 import ProductUtils from 'Utils/productUtils';
@@ -43,17 +47,25 @@ import {
 	handleBookingStage,
 	mapDispatchToProps,
 	mapStateToProps,
-	sendPageViewEvent,
 	shouldDisableTranslate,
+	showNonExperiencesConfirmationPage,
 	trackLiveChatSales,
 } from 'Utils/confirmationScreen';
-import Analytics from 'Utils/analytics';
-import { notify } from 'Components/core/common/notify';
+import {
+	sendVariableToDataLayer,
+	setBookingFlowVariablesInDataLayer,
+	trackConversion,
+	trackOrderCompletion,
+	trackPageView,
+} from 'Utils/analytics';
+import ProductSvg from 'Static/svg/product.svg';
+import { notify } from 'Components/common/notify';
 import {
 	constructCityURL,
 	getConversionTrackingParameterFromUrl,
+	removePageQuery,
 } from 'Utils/urlUtils';
-import { isWhitelabel } from 'Utils/hostUtils';
+import DateUtils from 'Utils/dateUtils';
 
 const VoucherAndFreeTourWrapper = styled.div`
 	position: relative;
@@ -70,7 +82,7 @@ class ConfirmationPage extends React.Component {
 		params: PropTypes.object.isRequired,
 		user: PropTypes.object,
 		host: PropTypes.string.isRequired,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
 		currentCity: PropTypes.object,
 		currentCityCode: PropTypes.string,
 		isFetchingOrderStatusConfirmation: PropTypes.bool,
@@ -84,11 +96,18 @@ class ConfirmationPage extends React.Component {
 		trendingProductIds: PropTypes.instanceOf(List).isRequired,
 		citiesMap: PropTypes.object,
 		city: PropTypes.object,
+		productTags: PropTypes.array,
+		isSelfCreditProduct: PropTypes.bool,
+		isGiftCreditProduct: PropTypes.bool,
+		isDiscountedFutureProduct: PropTypes.bool,
+		logoConfig: PropTypes.object,
+		originalTimezone: PropTypes.string,
 	};
 
 	state = {
 		storeHasData: false,
 		fetchedOrderStatus: false,
+		bookingLoadedFromApi: false,
 	};
 
 	componentDidMount() {
@@ -97,11 +116,13 @@ class ConfirmationPage extends React.Component {
 			params: { lang, piid },
 			fetchItineraryDetails,
 		} = this.props;
+		window.scrollTo(0, 0);
 		if (booking) {
 			this.onPageLoad();
 			this.setState({ storeHasData: true });
 		} else {
 			fetchItineraryDetails(lang, piid, this.onBookingStoreHydration);
+			this.setState({ bookingLoadedFromApi: true });
 		}
 	}
 
@@ -113,6 +134,7 @@ class ConfirmationPage extends React.Component {
 			fetchTickets,
 			currentCityCode,
 		} = this.props;
+		const { storeHasData } = this.state;
 		if (!booking) {
 			return;
 		}
@@ -120,7 +142,6 @@ class ConfirmationPage extends React.Component {
 			bookingResponse: { secureId, id: bookingId, status: bookingStatus },
 			stage,
 		} = booking;
-		const { storeHasData } = this.state;
 		if (
 			getStatusText(orderStatusConfirmation, bookingStatus) ===
 				ORDER_STATUS_TYPES.COMPLETED &&
@@ -151,15 +172,16 @@ class ConfirmationPage extends React.Component {
 		} = this.props;
 		const { bookingResponse } = booking;
 		const { pricePayableClientCurrencyCode } = bookingResponse;
-		Analytics.setBookingFlowVariablesInDataLayer(
+		setBookingFlowVariablesInDataLayer(
 			product,
+			pricing,
 			pricePayableClientCurrencyCode,
 		);
 		handleBookingStage(booking, pricing, params, location, setBookingStage);
 	};
 
 	onPageLoad = () => {
-		const { product, booking, fetchProductList } = this.props;
+		const { product, booking, fetchProductList, pricing } = this.props;
 		const {
 			bookingResponse: { id: orderId },
 		} = booking;
@@ -169,8 +191,12 @@ class ConfirmationPage extends React.Component {
 			params: `sort-type=${SORT_TYPE.TRENDING}`,
 		});
 		this.startApiCallTimer(orderId);
-		sendPageViewEvent({ product });
-		Analytics.sendVariableToDataLayer({
+		const flowType = getAnalyticsFlowType(pricing);
+		trackPageView({
+			pageType: PAGE_TYPE.ORDER_CONFIRMATION,
+			'Flow Type': flowType,
+		});
+		sendVariableToDataLayer({
 			name: 'customerEmail',
 			value: email,
 		});
@@ -190,8 +216,9 @@ class ConfirmationPage extends React.Component {
 			product,
 			pricing,
 			orderStatusConfirmation,
-			params: { lang, piid },
 			location,
+			isSelfCreditProduct,
+			isGiftCreditProduct,
 		} = this.props;
 		const { fetchedOrderStatus } = this.state;
 		const {
@@ -221,7 +248,7 @@ class ConfirmationPage extends React.Component {
 					fetchedOrderStatus: true,
 				},
 				() => {
-					Analytics.trackConversion({
+					trackConversion({
 						product,
 						pricePayableUsd,
 						bookingId,
@@ -229,22 +256,17 @@ class ConfirmationPage extends React.Component {
 						pricing,
 						pricePayable,
 					});
-					Analytics.sendOrderPurchaseAnalyticsEvent({
+					trackOrderCompletion({
 						booking,
 						pricing,
-						product,
+						isSelfCreditProduct,
+						isGiftCreditProduct,
 					});
 					trackLiveChatSales(booking, false);
 				},
 			);
 			notify.show('Booking Successful', 'success', 3000);
-			browserHistory.replace(
-				getBookingFlowUrl({
-					lang,
-					stage: BOOKING_FLOW_STAGE.CONFIRMATION,
-					key: piid,
-				}),
-			);
+			removePageQuery(QUERY_PARAM.TRACK_CONVERSION, false);
 		}
 	};
 
@@ -255,8 +277,6 @@ class ConfirmationPage extends React.Component {
 	};
 
 	showViewBooking = !!this.props.user;
-
-	productDesktopPageSvg = require('Static/svg/product.svg');
 
 	render() {
 		const { storeHasData } = this.state;
@@ -276,6 +296,12 @@ class ConfirmationPage extends React.Component {
 			user,
 			cookies,
 			host,
+			productTags,
+			isSelfCreditProduct,
+			isGiftCreditProduct,
+			isDiscountedFutureProduct,
+			logoConfig,
+			originalTimezone,
 		} = this.props;
 		const {
 			faq,
@@ -285,9 +311,15 @@ class ConfirmationPage extends React.Component {
 			exclusions,
 			additionalInfo,
 			confirmedTicketInfo,
+			allTags,
 		} = product;
+		const { bookingLoadedFromApi } = this.state;
+		const isDigitalExperienceProduct = ProductUtils.isDigitalExperienceProduct(
+			product,
+		);
+		const targetTimezone = DateUtils.getLocalTimezone();
 		const ticketInfo = confirmedTicketInfo || ticketDeliveryInfo;
-		const { id, userFields, bookingResponse } = booking;
+		const { id, userFields, bookingResponse, stage } = booking;
 		const name = BookingUtils.getNameFromUserFields({ userFields });
 		const userName = StringUtils.getFirstName(name);
 		const email = BookingUtils.getUserEmailFromUserFields({ userFields });
@@ -300,6 +332,34 @@ class ConfirmationPage extends React.Component {
 		} = bookingResponse;
 		const disableTranslate = shouldDisableTranslate({ product, params });
 		const isBroadwayProduct = CategoryUtils.isBroadwayBTTFProduct(id);
+		if (showNonExperiencesConfirmationPage(productTags)) {
+			if (user && isSelfCreditProduct) {
+				Router.replace(
+					`/profile/[profileTypePage]?${getQueryStringFromObject({
+						profileTypePage: 'credits',
+					})}`,
+					`/profile/credits?${getQueryStringFromObject({
+						profileTypePage: 'credits',
+					})}`,
+				);
+				return null;
+			}
+			return (
+				<NonExperienceConfirmationPage
+					booking={booking}
+					isConfirmationStage={
+						stage === BOOKING_FLOW_STAGE.CONFIRMATION
+					}
+					productTags={productTags}
+					isGiftCreditProduct={isGiftCreditProduct}
+					isSelfCreditProduct={isSelfCreditProduct}
+					isDiscountedFutureProduct={isDiscountedFutureProduct}
+					user={user}
+					product={product}
+				/>
+			);
+		}
+		const { showPoweredLogo } = logoConfig;
 		return (
 			<div className='product-booking-wrapper'>
 				<div className='booking-page-header'>
@@ -312,9 +372,10 @@ class ConfirmationPage extends React.Component {
 					<div className='booking-slot'>
 						<div className='booking-slot-left logo-container-confirmation'>
 							<Logo
+								confirmationPageLogo={true}
 								clickUrl={constructCityURL(currentCityCode)}
 							/>
-							<Conditional if={isWhitelabel({ host })}>
+							<Conditional if={showPoweredLogo}>
 								<div className='seprator-logo' />
 								<Logo clickUrl='/' showPoweredLogo={true} />
 							</Conditional>
@@ -325,7 +386,18 @@ class ConfirmationPage extends React.Component {
 					<div className='product-page-right'>
 						<VoucherAndFreeTourWrapper>
 							<VoucherConfirmation
-								booking={booking}
+								booking={
+									isDigitalExperienceProduct &&
+									bookingLoadedFromApi
+										? BookingUtils.updateBookingDateTimezone(
+												{
+													booking,
+													originalTimezone,
+													targetTimezone,
+												},
+										  )
+										: booking
+								}
 								product={product}
 								pricing={pricing}
 								imageNumber={imageNumber}
@@ -366,6 +438,20 @@ class ConfirmationPage extends React.Component {
 								</div>
 							</Conditional>
 						</div>
+						<Conditional
+							if={ProductUtils.isSafetyDetailsExists(allTags)}
+						>
+							<div className='safe-banner-wrapper'>
+								<SafeBanner
+									type={SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE}
+									heading={strings.SAFE_EXPERIENCE.HEADING}
+									description={
+										strings.SAFE_EXPERIENCE
+											.EXPERIENCE_DESCRIPTION
+									}
+								/>
+							</div>
+						</Conditional>
 						<Heading className='confirm-ticket-heading'>
 							<h2>{strings.DPCP_HOW_IT_WORKS}</h2>
 						</Heading>
@@ -454,7 +540,7 @@ class ConfirmationPage extends React.Component {
 					<div className='feed-container'>
 						<div className='heading-container'>
 							<EmbedSvg
-								path={this.productDesktopPageSvg}
+								path={ProductSvg}
 								symbolID='handpicked-tag'
 							/>
 							<Heading
@@ -475,11 +561,7 @@ class ConfirmationPage extends React.Component {
 }
 
 const ConfirmationScreen = withCookies(
-	withRouter(
-		noSSR(connect(mapStateToProps, mapDispatchToProps)(ConfirmationPage)),
-	),
+	withRouter(connect(mapStateToProps, mapDispatchToProps)(ConfirmationPage)),
 );
 
-const DeferredPageComp = loaderUntilDeferred(ConfirmationScreen, PageLoader);
-
-export default DeferredPageComp;
+export default ConfirmationScreen;

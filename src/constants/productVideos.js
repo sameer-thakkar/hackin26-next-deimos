@@ -173,7 +173,6 @@ const PRODUCT_VIDEOS = {
 	4239: 'VFIVpnuBp7Q',
 	3367: '-q4EoW-HvzA',
 	3366: 'HIprdTqXzeo',
-	722: 'que8quzxMzI',
 	549: 'o99B3NYo3Sg',
 	7658: 'qDZ5TL0BlmE',
 	7434: 'v29xzipXkmA',

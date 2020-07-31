@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from 'Components/core/common/embedSVG';
-import ShareLink from 'Components/common/shareLink';
+import EmbedSvg from '../common/embedSVG';
+import ShareLink from '../common/shareLink';
 import { getBaseUrl } from 'Utils/urlUtils';
 
 class CreditsMore extends React.Component {

@@ -2,24 +2,21 @@
 import React from 'react';
 import cookie from 'nookies';
 import { fromJS } from 'immutable';
-
 /* Components/Containers */
 import ReferralPageDesktop from 'Containers/desktop/referralPage';
 import ReferralPageMobile from 'Containers/mobile/referralPage';
 import { serverFunctions } from 'Containers/common/referralPage';
-
-/* Constants */
-
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentUrl } from 'Utils/urlUtils';
-
 /* Redux Store/Thunks */
 import { fetchProductList } from 'Thunks/productList';
 import { fetchUserDetails } from 'Thunks/user';
 import { fetchCities } from 'Thunks/city';
 import { fetchSuperCategoriesAll } from 'Thunks/category';
 import { fetchReferralInformation } from 'Thunks/referral';
+
+/* Constants */
 
 const ReferralElements = props => {
 	return PlatformUtils.isDesktop() ? (

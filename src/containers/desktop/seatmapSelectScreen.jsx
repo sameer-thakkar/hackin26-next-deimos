@@ -1,11 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import ProductMainSelect from 'Components/desktop/productMainSelect';
-import PageLoader from 'Components/core/common/pageLoader';
-import loaderUntilDeferred from 'Components/core/common/loaderUntilDeferred';
 
 function propsGetterWrapper(WrappedComponent) {
 	class PropsGetterComponent extends React.Component {
@@ -64,6 +62,6 @@ function propsGetterWrapper(WrappedComponent) {
 	);
 }
 
-const oldSelectScreen = propsGetterWrapper(ProductMainSelect);
-const DeferredPageComp = loaderUntilDeferred(oldSelectScreen, PageLoader);
-export default DeferredPageComp;
+const OldSelectScreen = propsGetterWrapper(ProductMainSelect);
+
+export default OldSelectScreen;

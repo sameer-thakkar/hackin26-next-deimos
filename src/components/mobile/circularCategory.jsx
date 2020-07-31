@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import Image from 'Components/core/common/lazyImage';
+import Image from '../common/lazyImage';
 
 const CircularCategory = ({
 	moreText,

@@ -1,18 +1,29 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import StateUtils from 'Utils/stateUtils';
 import PricingUtils from 'Utils/pricingUtils';
 import LeftRightContent from 'Components/mobile/leftRightContent';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import Gen from 'Utils/gen';
 
-const FromPriceItem = ({ booking, pricing, variantId }) => {
+const FromPriceItem = ({
+	booking,
+	pricing,
+	variantId,
+	isDiscountedFutureProductType,
+	inventory,
+}) => {
 	const { selectedDate } = booking;
-	if (!selectedDate) return <span>Select a date.</span>;
-	const timeSlots = pricing.getIn(['inventoryMap', selectedDate, variantId]);
+	let bookingDate = selectedDate;
+	if (!selectedDate && !isDiscountedFutureProductType)
+		return <span>Select a date.</span>;
+	if (isDiscountedFutureProductType) {
+		bookingDate = inventory.get('startDate');
+	}
+	const timeSlots = pricing.getIn(['inventoryMap', bookingDate, variantId]);
 	const { priceProfileMap, currency } = pricing;
 	let showFrom = false;
 	if (timeSlots.size > 1) {
@@ -63,16 +74,22 @@ FromPriceItem.propTypes = {
 	pricing: PropTypes.object.isRequired,
 	booking: PropTypes.object.isRequired,
 	variantId: PropTypes.string.isRequired,
+	isDiscountedFutureProductType: PropTypes.bool,
+	inventory: PropTypes.object,
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const { id } = ownProps.params;
+	const { id } = ownProps.router.query;
 	const pricing = StateUtils.getPricing(state, id);
 	const booking = StateUtils.getBooking(state, id);
+	const isDiscountedFutureProductType = StateUtils.isDiscountedFutureProductType(
+		state,
+	);
 	return {
 		id,
 		booking,
 		pricing,
+		isDiscountedFutureProductType,
 	};
 };
 

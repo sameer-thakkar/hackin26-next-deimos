@@ -1,8 +1,8 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
-import { Cookies, withCookies } from 'react-cookie';
-import { browserHistory, withRouter } from 'react-router';
+import withCookies from 'HOC/withCookies';
+import { withRouter } from 'next/router';
 import { Image } from '@headout/aer';
 import {
 	setBookingDate,
@@ -16,14 +16,15 @@ import StateUtils from 'Utils/stateUtils';
 import PricingUtils from 'Utils/pricingUtils';
 import SvgMapDisplay from 'Components/desktop/svgMapDisplay';
 import SvgVariantSlotList from 'Components/desktop/svgVariantSlotList';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import EmbedSvg from 'Components/core/common/embedSVG';
-import Conditional from 'Components/core/common/conditional';
-import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import EmbedSvg from 'Components/common/embedSVG';
+import Conditional from 'Components/common/conditional';
+import { bookingFlowPush, bookingFlowReplace } from 'Utils/bookingFlowUtils';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { CashbackBlock } from 'Components/common/cashbackBlock';
 import Gen from 'Utils/gen';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 class SvgVariantWrapperElement extends React.Component {
 	static propTypes = {
@@ -44,7 +45,7 @@ class SvgVariantWrapperElement extends React.Component {
 		onSlotChange: PropTypes.func.isRequired,
 		onSeatMapChange: PropTypes.func.isRequired,
 		onVariantClick: PropTypes.func.isRequired,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
 		host: PropTypes.string.isRequired,
 	};
 
@@ -55,13 +56,32 @@ class SvgVariantWrapperElement extends React.Component {
 
 	componentDidMount() {
 		const elem = this.selfRef.current;
-		elem.style.left = `${Gen.getWidthForContainerInPixels(
-			Gen.getNodeFromClassName('variant-slots-scrolling-wrapper'),
-		) +
-			Gen.getLeftForContainerInPixels(
-				Gen.getNodeFromClassName('variant-slots-scrolling-wrapper'),
-			) +
-			8}px`;
+		if(elem) {
+			elem.style.left = `${
+				Gen.getWidthForContainerInPixels(
+					Gen.getNodeFromClassName('variant-slots-scrolling-wrapper'),
+				) +
+				Gen.getLeftForContainerInPixels(
+					Gen.getNodeFromClassName('variant-slots-scrolling-wrapper'),
+				) +
+				8
+			}px`;
+		}
+	}
+
+	componentDidUpdate() {
+		const elem = this.selfRef.current;
+		if(elem) {
+			elem.style.left = `${
+				Gen.getWidthForContainerInPixels(
+					Gen.getNodeFromClassName('variant-slots-scrolling-wrapper'),
+				) +
+				Gen.getLeftForContainerInPixels(
+					Gen.getNodeFromClassName('variant-slots-scrolling-wrapper'),
+				) +
+				8
+			}px`;
+		}
 	}
 
 	onSvgClick = tourId => {
@@ -130,20 +150,21 @@ class SvgVariantWrapperElement extends React.Component {
 	};
 
 	onVariantStageChange = (variantId, auto) => {
-		const { id, paramLang, selectedDate, selectedTime } = this.props;
-		const nextUrl = getBookingFlowUrl({
-			productId: id,
-			lang: paramLang,
-			stage: BOOKING_FLOW_STAGE.CHECKOUT,
+		const { id, paramLang: lang, selectedDate, selectedTime } = this.props;
+		const stage = BOOKING_FLOW_STAGE.CHECKOUT;
+		const flowParams = {
+			id,
+			lang,
+			stage,
 			date: selectedDate,
 			time: selectedTime,
 			variantId,
-		});
+		};
 		// If only one variant auto selecting, at that time we will replace
 		if (auto) {
-			browserHistory.replace(nextUrl);
+			bookingFlowReplace(flowParams);
 		} else {
-			browserHistory.push(nextUrl);
+			bookingFlowPush(flowParams);
 		}
 	};
 
@@ -254,19 +275,23 @@ class SvgVariantWrapperElement extends React.Component {
 }
 
 const mapStateToProps = (state, ownProps) => ({
-	id: ownProps.params.id,
-	paramLang: ownProps.params.lang,
-	location: ownProps.location,
+	id: ownProps.router.query.id,
+	paramLang: ownProps.router.query.lang,
+	location: getLocationObjectFromRouter(
+		ownProps.router.query,
+		ownProps.router.pathname,
+		ownProps.router.asPath,
+	),
 	user: StateUtils.getUser(state),
-	pricing: StateUtils.getPricing(state, ownProps.params.id),
-	product: StateUtils.getProduct(state, ownProps.params.id),
-	booking: StateUtils.getBooking(state, ownProps.params.id),
+	pricing: StateUtils.getPricing(state, ownProps.router.query.id),
+	product: StateUtils.getProduct(state, ownProps.router.query.id),
+	booking: StateUtils.getBooking(state, ownProps.router.query.id),
 	currentCity: StateUtils.getCurrentCity(state),
-	selectedDate: StateUtils.getSelectedDate(state, ownProps.params.id),
-	selectedTime: StateUtils.getSelectedTime(state, ownProps.params.id),
-	seatSVG: state.getIn(['seatSVGs', String(ownProps.params.id), 'svg']),
-	seatMap: state.hasIn(['seatMap', ownProps.params.id])
-		? state.getIn(['seatMap', ownProps.params.id])
+	selectedDate: StateUtils.getSelectedDate(state, ownProps.router.query.id),
+	selectedTime: StateUtils.getSelectedTime(state, ownProps.router.query.id),
+	seatSVG: state.getIn(['seatSVGs', String(ownProps.router.query.id), 'svg']),
+	seatMap: state.hasIn(['seatMap', ownProps.router.query.id])
+		? state.getIn(['seatMap', ownProps.router.query.id])
 		: null,
 	host: StateUtils.getHost(state),
 });

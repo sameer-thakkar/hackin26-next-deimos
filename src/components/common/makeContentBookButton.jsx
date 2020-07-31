@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import StateUtils from 'Utils/stateUtils';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 /**
  * HOC which takes in the component and goToNextStage function and
@@ -46,10 +47,14 @@ const makeContentBookButton = goToNextStage => Comp =>
  * @param ownProps
  */
 const mapStateToProps = (state, ownProps) => ({
-	product: StateUtils.getProduct(state, ownProps.params.id),
-	pricing: StateUtils.getPricing(state, ownProps.params.id),
-	booking: StateUtils.getBooking(state, ownProps.params.id),
-	location: ownProps.location,
+	product: StateUtils.getProduct(state, ownProps.router.query.id),
+	pricing: StateUtils.getPricing(state, ownProps.router.query.id),
+	booking: StateUtils.getBooking(state, ownProps.router.query.id),
+	location: getLocationObjectFromRouter(
+		ownProps.router.query,
+		ownProps.router.pathname,
+		ownProps.router.asPath,
+	),
 });
 
 export { mapStateToProps };

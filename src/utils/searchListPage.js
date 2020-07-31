@@ -1,6 +1,5 @@
-import { browserHistory } from 'react-router';
-import Analytics from './analytics';
-import { PAGE_TYPES, SEARCH_EVENT } from 'Constants/constants';
+import Router from 'next/router';
+import { PAGE_TYPE, SEARCH_EVENT } from 'Constants/constants';
 import StateUtils from './stateUtils';
 import { fetchSearchResults } from 'Thunks/search';
 import {
@@ -10,10 +9,11 @@ import {
 import { changePage } from 'Actions/page';
 import { changeCity } from 'Actions/city';
 import { fetchCities } from 'Thunks/city';
-import { getApiString } from 'Utils/urlUtils';
+import { getApiString } from './urlUtils';
+import { trackEvent } from './analytics';
 
 const backClick = () => {
-	browserHistory.goBack();
+	Router.back();
 };
 
 const isNoIndex = () => true;
@@ -56,7 +56,7 @@ const getCategoryIds = searchResults => {
 	return getListOfIds(collections);
 };
 
-const getSearchResultCount = searchResults => {
+const getTotalSearchResults = searchResults => {
 	if (!searchResults) {
 		return 0;
 	}
@@ -84,25 +84,28 @@ const sendAnalyticsSearchEvents = (
 	cityBasedSearchResults,
 	worldWideSearchResults,
 ) => {
+	const cityBasedExperiences = getProductIds(cityBasedSearchResults);
+	const cityBasedCollections = getCategoryIds(cityBasedSearchResults);
+	const worldWideExperiences = getProductIds(worldWideSearchResults);
+	const worldWideCollections = getCategoryIds(worldWideSearchResults);
 	const searchResults = {
-		cityBasedExperiences: getProductIds(cityBasedSearchResults),
-		cityBasedCollections: getCategoryIds(cityBasedSearchResults),
-		worldWideExperiences: getProductIds(worldWideSearchResults),
-		worldWideCollections: getCategoryIds(worldWideSearchResults),
+		cityBasedExperiences,
+		cityBasedCollections,
+		worldWideExperiences,
+		worldWideCollections,
 	};
-	const searchResultCount = getSearchResultCount(searchResults);
+	const totalSearchResults = getTotalSearchResults(searchResults);
 	const top10Products = getTop10Products(searchResults);
-	Analytics.trackEvent({
+	trackEvent({
 		eventName: SEARCH_EVENT.SEARCH_RESULTS_VIEWED,
-		searchTerm: query,
-		searchResults,
-		searchResultCount,
+		'Search Query': query,
+		'Total Results': totalSearchResults,
+		'Num City Experiences': cityBasedExperiences.length,
+		'Num City Collections': cityBasedCollections.length,
+		'Num Non City Experiences': worldWideExperiences.length,
+		'Num Non City Collections': worldWideCollections.length,
 		top10Products,
 	});
-};
-
-const sendSearchPageViewEvent = () => {
-	Analytics.sendPageView({ pageType: Analytics.PageTypes.SEARCH_SCREEN });
 };
 
 const filterSearchResults = result => result.filter(x => !x.isHidden);
@@ -140,7 +143,7 @@ const haveSearchResultsLoaded = ({
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const queryParams = ownProps.location.query;
+	const queryParams = ownProps.router.query;
 	const query = queryParams.q || '';
 	const cityCode = getApiString(
 		queryParams.c || state.getIn(['city', 'currentCityCode']) || '',
@@ -173,7 +176,7 @@ const mapStateToProps = (state, ownProps) => {
 		query,
 		cityCode,
 		cityBasedSearchResults,
-		citiesMap: state.getIn(['city', 'citiesMap']),
+		citiesMap: StateUtils.getCitiesMap(state),
 		isFetchingCityBasedResults,
 		worldWideSearchResults,
 		isFetchingWorldWideResults,
@@ -187,7 +190,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 				fetchSearchResults({
 					query,
 					cityCode,
-					lang: ownProps.params.lang,
+					lang: ownProps.router.query.lang,
 				}),
 			);
 			dispatch(
@@ -195,7 +198,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 					query,
 					cityCode,
 					productOnly: false,
-					lang: ownProps.params.lang,
+					lang: ownProps.router.query.lang,
 				}),
 			);
 		}
@@ -204,13 +207,15 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 				fetchCategoriesByCityCodeWithDepth({
 					cityCode,
 					depth: 0,
-					lang: ownProps.params.lang,
+					lang: ownProps.router.query.lang,
 				}),
 			);
 		} else {
-			dispatch(fetchSuperCategoriesAll({ lang: ownProps.params.lang }));
+			dispatch(
+				fetchSuperCategoriesAll({ lang: ownProps.router.query.lang }),
+			);
 		}
-		dispatch(changePage(PAGE_TYPES.SEARCH_LIST));
+		dispatch(changePage(PAGE_TYPE.SEARCH));
 	},
 	showMorePressed({ query, cityCode, nextPageUrl, isWorldWideSearch }) {
 		if (query) {
@@ -219,7 +224,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 					query,
 					cityCode,
 					nextPageUrl,
-					lang: ownProps.params.lang,
+					lang: ownProps.router.query.lang,
 					isWorldWideSearch,
 				}),
 			);
@@ -231,7 +236,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 				fetchSearchResults({
 					query,
 					cityCode,
-					lang: ownProps.params.lang,
+					lang: ownProps.router.query.lang,
 				}),
 			);
 			dispatch(
@@ -239,7 +244,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 					query,
 					cityCode,
 					productOnly: false,
-					lang: ownProps.params.lang,
+					lang: ownProps.router.query.lang,
 				}),
 			);
 		}
@@ -248,11 +253,13 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 				fetchCategoriesByCityCodeWithDepth({
 					cityCode,
 					depth: 0,
-					lang: ownProps.params.lang,
+					lang: ownProps.router.query.lang,
 				}),
 			);
 		} else {
-			dispatch(fetchSuperCategoriesAll({ lang: ownProps.params.lang }));
+			dispatch(
+				fetchSuperCategoriesAll({ lang: ownProps.router.query.lang }),
+			);
 		}
 	},
 	onAddWorldWideProduct({ query }) {
@@ -260,7 +267,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 			dispatch(
 				fetchSearchResults({
 					query,
-					lang: ownProps.params.lang,
+					lang: ownProps.router.query.lang,
 					isWorldWideSearch: true,
 				}),
 			);
@@ -268,7 +275,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 				fetchSearchResults({
 					query,
 					productOnly: false,
-					lang: ownProps.params.lang,
+					lang: ownProps.router.query.lang,
 					isWorldWideSearch: true,
 				}),
 			);
@@ -307,7 +314,7 @@ const fetchData = ({ store, location, params, cookies, req }) => {
 				req,
 			}),
 		),
-		store.dispatch(changePage(PAGE_TYPES.SEARCH_LIST)),
+		store.dispatch(changePage(PAGE_TYPE.SEARCH)),
 	]);
 };
 
@@ -316,7 +323,6 @@ export {
 	backClick,
 	getTotalUnavailableResults,
 	sendAnalyticsSearchEvents,
-	sendSearchPageViewEvent,
 	hasAvailableSearchResults,
 	filterSearchResults,
 	hasSearchResults,

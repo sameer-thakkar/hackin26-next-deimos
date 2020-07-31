@@ -1,6 +1,6 @@
 import React from 'react';
-import EmbedSvg from '../core/common/embedSVG';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import EmbedSvg from '../common/embedSVG';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 const BestPriceGuaranteed = () => {

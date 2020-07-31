@@ -5,10 +5,10 @@ import { connect } from 'react-redux';
 import { getFilters, removeFilterKeys, replacePageQuery } from 'Utils/urlUtils';
 
 import { SORT_MODE } from 'Models/sort';
-import Analytics from 'Utils/analytics';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import { trackEvent } from 'Utils/analytics';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import { EN } from 'public/static/labels/english';
+import { EN } from 'Static/labels/english';
 
 /**
  * The component that allows user to change the sorting order
@@ -26,7 +26,6 @@ class SortOrdersElements extends React.PureComponent {
 
 	changeMode = newMode => {
 		const { mode, location } = this.props;
-		const { asPath, pathname } = location;
 		if (mode !== newMode) {
 			const queryWithoutFilters = removeFilterKeys(location.query);
 			const filters = {};
@@ -46,13 +45,13 @@ class SortOrdersElements extends React.PureComponent {
 				]);
 			}
 			const newQuery = Object.assign({}, queryWithoutFilters, filters);
-			replacePageQuery(pathname, asPath, newQuery);
+			replacePageQuery(newQuery);
 		}
 	};
 
 	trackClick = sortLabel => {
 		// Analytics Desktop Events # Category Sorted
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: 'Category Sorted',
 			sortType: EN[sortLabel],
 			productList: this.props.productIds.toJS(),

@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { Cookies, withCookies } from 'react-cookie';
-import { withRouter } from 'react-router';
+import withCookies from 'HOC/withCookies';
+import { withRouter } from 'next/router';
 import EnvUtils from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import InputFieldAnimated from './inputFieldAnimated';
@@ -36,24 +36,23 @@ class ConciergeCommentElements extends React.PureComponent {
 ConciergeCommentElements.propTypes = {
 	comment: PropTypes.string,
 	onCommentChange: PropTypes.func.isRequired,
-	cookies: PropTypes.instanceOf(Cookies).isRequired,
+	cookies: PropTypes.object.isRequired,
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const id = ownProps.params.id;
+	const { id } = ownProps.router.query;
 	const booking = StateUtils.getBooking(state, id);
 	const itineraryComment = booking.get('itineraryComment');
 	return { comment: itineraryComment };
 };
 
-const mapDispatchToProps = (dispatch, ownProps) => {
-	const id = ownProps.params.id;
-	return {
-		onCommentChange(comment) {
-			dispatch(setItineraryComment({ id, comment }));
-		},
-	};
-};
+const mapDispatchToProps = (dispatch, ownProps) => ({
+	onCommentChange(comment) {
+		dispatch(
+			setItineraryComment({ id: ownProps.router.query.id, comment }),
+		);
+	},
+});
 
 const ConciergeComment = withRouter(
 	connect(mapStateToProps, mapDispatchToProps)(ConciergeCommentElements),

@@ -1,12 +1,13 @@
 import React from 'react';
+import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import EmbedSvg from '../common/embedSVG';
 import { strings } from 'Constants/strings';
-import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import TrustSvg from 'Static/svg/trust.svg';
+import { getDomainConfig } from 'Utils/stateUtils';
 
-const WhyHeadoutStrip = ({ host }) => {
-	if (isNonHeadoutWhitelabel({ host })) {
+const WhyHeadoutStrip = ({ showWhyHeadoutBlock }) => {
+	if (!showWhyHeadoutBlock) {
 		return null;
 	}
 	const getWhyBlock = (svg, title, description) => (
@@ -51,7 +52,11 @@ const WhyHeadoutStrip = ({ host }) => {
 };
 
 WhyHeadoutStrip.propTypes = {
-	host: PropTypes.string.isRequired,
+	showWhyHeadoutBlock: PropTypes.bool.isRequired,
 };
 
-export default WhyHeadoutStrip;
+const mapStateToProps = state => ({
+	showWhyHeadoutBlock: getDomainConfig(state, ['showWhyHeadoutBlock']),
+});
+
+export default connect(mapStateToProps, null)(WhyHeadoutStrip);

@@ -5,7 +5,7 @@ import Gen from 'Utils/gen';
 import ImageUtils from 'Utils/imageUtils';
 import Price from '../common/price';
 import { strings } from 'Constants/strings';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const SearchProductCard = ({
 	cityName,

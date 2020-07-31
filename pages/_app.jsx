@@ -27,27 +27,29 @@ import { ProfileType } from 'Models/user';
 import StateUtils from 'Utils/stateUtils';
 import initCookies from 'Utils/initialiseCookies';
 import {
-	isBookingFlowPage,
 	hasValidCurrencyCode,
 	hasValidLanguageCode,
+	isBookingFlowPage,
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import Gen from 'Utils/gen';
-import AnalyticsUtils from 'Utils/analyticsUtils';
 import EnvUtils from 'Utils/envUtils';
 import 'Utils/nodeFillers';
 import {
-	getLocationObjectFromRouter,
-	getApiString,
 	doesCurrentRouteIncludeString,
+	getApiString,
 	getCurrencyFromUrl,
 	getLanguageFromUrl,
-	removePageQuery,
+	getLocationObjectFromRouter,
 	getSourceFromUrl,
+	removePageQuery,
 } from 'Utils/urlUtils';
 import { redirectTo } from 'Utils/redirectUtils';
-
-/* Server Functions */
+import {
+	getLastVisitedCategoryId,
+	getLastVisitedCategoryName,
+	setCustomDimensions,
+} from 'Utils/analytics';
 import { ErrorCode } from 'Server/errors';
 
 /* Components/Containers */
@@ -55,31 +57,30 @@ import { GoogleTranslate } from 'Components/common/googleTranslate';
 import Footer from 'Containers/common/footer';
 import LoginModal from 'Containers/common/loginModal';
 import CommonHeader from 'Containers/common/commonHeader';
-import Notifications from 'Components/core/common/notify';
+import Notifications from 'Components/common/notify';
 import LiveChat from 'Containers/common/liveChat';
 import StickyBanner from 'Containers/common/stickyBanners';
 import TimeUrgencyBanner from 'Containers/common/timeUrgencyBanner';
 import TimeUrgencyPopup from 'Containers/common/timeUrgencyPopup';
-import Vero from 'Components/common/vero';
 import HasOffers from 'Components/common/hasOffers';
 import ServiceWorker from 'Components/common/serviceWorker';
 import WhyHeadoutStrip from 'Components/desktop/whyHeadoutStrip';
 import FacebookSDK from 'Components/common/facebookSDK';
-import Conditional from 'Components/core/common/conditional';
-import PageLoader from 'Components/core/common/pageLoader';
+import Conditional from 'Components/common/conditional';
+import PageLoader from 'Components/common/pageLoader';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 import DiscountedFuturesModal from 'Containers/common/discountedFuturesModal';
 import SafetyDetailsModal from 'Containers/common/safetyDetailsModal';
-import Error from './_error';
+import SmartLook from 'Components/common/smartLook';
 
 /* Constants */
+import Error from './_error';
 import {
-	CUSTOM_DIMENSIONS_KEYS,
-	COOKIE,
 	ACTIVE_LANGUAGE_CODES,
+	ANALYTICS_PLATFORM,
+	COOKIE,
+	CUSTOM_DIMENSIONS_KEYS,
 } from 'Constants/constants';
-
-/*Context*/
 
 class AppElements extends App {
 	state = {
@@ -126,24 +127,35 @@ class AppElements extends App {
 			user,
 			city: { currentCityCode },
 			currentPage,
-			paramLang,
-			params,
+			currencyCode,
 		} = this.getCustomProperties();
-		AnalyticsUtils.setCustomDimensions({
+		const {
+			location: { query, asPath },
+			host,
+			cookies,
+		} = this.props;
+		const { lang, id } = query;
+		setCustomDimensions({
+			platform: PlatformUtils.isDesktop()
+				? ANALYTICS_PLATFORM.DESKTOP
+				: ANALYTICS_PLATFORM.MOBILE,
 			isSignedIn: !!user,
-			hsId: cookie.get(CUSTOM_DIMENSIONS_KEYS.HSID),
+			hsId: cookies[COOKIE.SANDBOX_ID],
+			host,
+			path: asPath,
 			currentCity: currentCityCode,
 			currentPageType: currentPage,
-			currentLanguage: paramLang ? paramLang.toUpperCase() : 'EN',
-			pageId: (params && params.id) || null,
-			lastVisitedCategoryId: AnalyticsUtils.getLastVisitedCategoryId(),
-			lastVisitedCategoryName: AnalyticsUtils.getLastVisitedCategoryName(),
+			currentLanguage: lang ? lang.toUpperCase() : 'EN',
+			pageId: (query && id) || null,
+			lastVisitedCategoryId: getLastVisitedCategoryId(),
+			lastVisitedCategoryName: getLastVisitedCategoryName(),
+			currencyCode: currencyCode,
 		});
 	};
 
 	selfRef = React.createRef();
 
-	setShowTimerPopUp = (value) => {
+	setShowTimerPopUp = value => {
 		this.setState({
 			showTimerPopUp: value,
 		});
@@ -158,11 +170,10 @@ class AppElements extends App {
 		} = this.props;
 		const languageFromUrl = getLanguageFromUrl(location);
 		if (languageFromUrl) {
-			const { asPath, query, pathname } = location;
 			if (hasValidLanguageCode(languageFromUrl, paramLang)) {
 				store.dispatch(onLanguageChange({ code: languageFromUrl }));
 			}
-			removePageQuery(pathname, asPath, query, 'languageCode');
+			removePageQuery('languageCode');
 		}
 	};
 
@@ -175,13 +186,12 @@ class AppElements extends App {
 		} = this.props;
 		const currencyFromUrl = getCurrencyFromUrl(location);
 		if (currencyFromUrl) {
-			const { asPath, query, pathname } = location;
 			if (hasValidCurrencyCode(currencyFromUrl, currentCurrencyCode)) {
 				store.dispatch(
 					onCurrencyChange({ currencyCode: currencyFromUrl }),
 				);
 			}
-			removePageQuery(pathname, asPath, query, 'currencyCode');
+			removePageQuery('currencyCode');
 		}
 	};
 
@@ -210,9 +220,9 @@ class AppElements extends App {
 
 	shouldShowBreadcrumbs = () =>
 		!PlatformUtils.isDesktop() &&
-		doesCurrentRouteIncludeString('tour', this.props.location);
+		doesCurrentRouteIncludeString('/tour/', this.props.location);
 
-	shouldShowStickyHeaderFooter = (location) =>
+	shouldShowStickyHeaderFooter = location =>
 		getSourceFromUrl(location) !== 'ios_app' &&
 		getSourceFromUrl(location) !== 'android_app';
 
@@ -231,7 +241,8 @@ class AppElements extends App {
 		const { showTimerPopUp, pageLoaded } = this.state;
 		const { query } = location;
 		const { lang = 'en' } = query;
-		const isHelpPage = doesCurrentRouteIncludeString('help', location);
+		const isHelpPage = doesCurrentRouteIncludeString('/help', location);
+		const isBookingPage = doesCurrentRouteIncludeString('/book/', location);
 		const isPostCovid19Page =
 			doesCurrentRouteIncludeString('post-covid', location) ||
 			doesCurrentRouteIncludeString(
@@ -248,6 +259,7 @@ class AppElements extends App {
 		const headerClassDesktop = classNames({
 			'header-spacing': !(
 				isBookingFlowPage({ currentPage, location }) ||
+				isBookingPage ||
 				isHelpPage ||
 				isCreditsPage ||
 				isPostCovid19Page
@@ -272,7 +284,9 @@ class AppElements extends App {
 						<PageLoader />
 					</Conditional>
 					<Notifications key='notifications' />
-					<CommonHeader />
+					<Conditional if={pageLoaded}>
+						<CommonHeader />
+					</Conditional>
 					<Conditional if={!isHelpPage || !isPostCovid19Page}>
 						<LiveChat />
 					</Conditional>
@@ -309,12 +323,18 @@ class AppElements extends App {
 						location={location}
 					/>
 					<FacebookSDK key='fb-sdk' />
-					<Vero key='vero' />
 					<HasOffers key='has-offers' />
 					<WhyHeadoutStrip key='whyHeadoutStrip' />
-					<Conditional if={this.shouldShowBreadcrumbs()}>
-						<BreadCrumbs params={query} currentPage={currentPage} />
+					<Conditional
+						if={this.shouldShowBreadcrumbs() && pageLoaded}
+					>
+						<BreadCrumbs
+							params={query}
+							location={location}
+							currentPage={currentPage}
+						/>
 					</Conditional>
+					<SmartLook cookies={cookies} />
 					<Footer location={location} />
 					<ServiceWorker key='service-worker' />
 					<TimeUrgencyBanner
@@ -359,6 +379,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		redirectTo(res, `/${cookieLang}${location.asPath}`);
 	}
 	const isServer = !!req;
+
 	if (isServer) {
 		const host = req.headers.host;
 		initCookies(req, res, ctx);
@@ -389,6 +410,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 				host,
 			}),
 		);
+
 		const domainConfig = getDomainConfig(`https://${host}`);
 		await store.dispatch(domainConfig);
 	}
@@ -428,12 +450,13 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		isServer,
 		location,
 		serverStatusCode,
+		host: StateUtils.getHost(store.getState()),
 	};
 };
 
 const AppWithRedux = withRedux(configureStore, {
-	serializeState: (state) => state.toJS(),
-	deserializeState: (state) => fromJS(state),
+	serializeState: state => state.toJS(),
+	deserializeState: state => fromJS(state),
 })(AppElements);
 
 export default AppWithRedux;

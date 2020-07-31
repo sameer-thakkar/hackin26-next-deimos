@@ -3,16 +3,15 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import { fetchUserDetails, submitGoogleAuthToken } from 'Thunks/user';
-import EmbedSvg from 'Components/core/common/embedSVG';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import EmbedSvg from 'Components/common/embedSVG';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LogUtils from 'Utils/logUtils';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 import { strings } from 'Constants/strings';
-import Analytics from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
 import { LOGIN_EVENT, LOGIN_TYPE } from 'Constants/constants';
-import StateUtils from 'Utils/stateUtils';
-import Conditional from 'Components/core/common/conditional';
-import { showGoogleLoginButton } from 'Utils/hostUtils';
+import StateUtils, { showGoogleLoginButton } from 'Utils/stateUtils';
+import Conditional from 'Components/common/conditional';
 import GoogleAuth from 'Components/common/googleAuth';
 import embedScript from 'Components/common/embedScript';
 import KeyUtils from 'Utils/keyUtils';
@@ -26,6 +25,7 @@ class GoogleLoginButtonElements extends React.Component {
 		onFetchUserDetails: PropTypes.func,
 		onClick: PropTypes.func,
 		cookies: PropTypes.object,
+		showGoogleLogin: PropTypes.bool.isRequired,
 	};
 
 	state = {
@@ -34,11 +34,9 @@ class GoogleLoginButtonElements extends React.Component {
 	};
 
 	componentDidMount() {
-		const { onFetchUserDetails, cookies } = this.props;
+		const { onFetchUserDetails, cookies, showGoogleLogin } = this.props;
 		onFetchUserDetails({ cookies });
-
-		const { host } = this.props;
-		if (!showGoogleLoginButton({ host })) {
+		if (!showGoogleLogin) {
 			return;
 		}
 		if (!window || !window.gapi) {
@@ -78,7 +76,7 @@ class GoogleLoginButtonElements extends React.Component {
 		if (onSuccess) {
 			onSuccess();
 		}
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: LOGIN_EVENT.SUCCESSFUL,
 			source: LOGIN_TYPE.GOOGLE,
 		});
@@ -114,7 +112,7 @@ class GoogleLoginButtonElements extends React.Component {
 		}
 		this.setState({ isProcessing: true });
 		this.onSignIn();
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: LOGIN_EVENT.ATTEMPTED,
 			source: LOGIN_TYPE.GOOGLE,
 		});
@@ -126,17 +124,17 @@ class GoogleLoginButtonElements extends React.Component {
 			LogUtils.error(error);
 			notify.showNetworkError(error);
 		}
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: LOGIN_EVENT.FAILED,
 			source: LOGIN_TYPE.GOOGLE,
 		});
 	};
 
 	render = () => {
-		const { host } = this.props;
 		const { loading } = this.state;
+		const { host, showGoogleLogin } = this.props;
 		return (
-			<Conditional if={showGoogleLoginButton({ host })}>
+			<Conditional if={showGoogleLogin}>
 				<GoogleAuth key='google-auth' host={host} />
 				<div
 					onClick={() => this.handleClick()}
@@ -158,6 +156,7 @@ class GoogleLoginButtonElements extends React.Component {
 
 const mapStateToProps = state => ({
 	host: StateUtils.getHost(state),
+	showGoogleLogin: showGoogleLoginButton(state),
 });
 
 const mapDispatchToProps = dispatch => ({

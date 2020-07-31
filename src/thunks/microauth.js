@@ -15,18 +15,9 @@ import { setBookingStage } from 'Actions/booking';
 import { BOOKING_FLOW_STAGE, MICROAUTH_STATUS } from 'Constants/constants';
 import BookingUtils from 'Utils/bookingUtils';
 
-export const initiateMicroauth = (
-	data,
-	bookingRequest,
-	paymentToken,
-	paymentInfo,
-) => {
+export const initiateMicroauth = (data, bookingRequest, paymentToken) => {
 	const { paymentTransactionId } = data;
-	const modifiedBookingRequest = PaymentUtils.getModifiedBookingRequest(
-		bookingRequest,
-		paymentInfo,
-	);
-	const { paymentGateway, paymentCard, booking } = modifiedBookingRequest;
+	const { paymentGateway, paymentCard, booking } = bookingRequest;
 	const { cardNumber } = paymentCard;
 	const email = BookingUtils.getUserEmailFromUserFields(booking);
 	const paymentDetails = new PaymentDetails(
@@ -54,17 +45,11 @@ export const initiateMicroauth = (
 		.catch(err => Promise.reject(err));
 };
 
-export const enterMicroauthFlow = ({
-	dispatch,
-	json,
-	bookingRequest,
-	paymentInfo,
-	id,
-}) => {
+export const enterMicroauthFlow = ({ dispatch, json, bookingRequest, id }) => {
 	dispatch(setBookingStage({ id, stage: BOOKING_FLOW_STAGE.MICROAUTH }));
-	PaymentUtils.fetchMicroauthPaymentToken(bookingRequest, paymentInfo)
+	PaymentUtils.fetchPaymentToken(bookingRequest)
 		.then(paymentToken =>
-			initiateMicroauth(json, bookingRequest, paymentToken, paymentInfo),
+			initiateMicroauth(json, bookingRequest, paymentToken),
 		)
 		.then(res =>
 			dispatch(setMicroauthDetails({ id, microauthDetails: res })),

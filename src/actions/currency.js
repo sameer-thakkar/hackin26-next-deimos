@@ -1,6 +1,6 @@
 import Cookies from 'nookies';
-import { ActionTypes } from './actions';
-import Analytics from 'Utils/analytics';
+import { ActionTypes } from 'Actions/actions';
+import { sendVariableToDataLayer } from 'Utils/analytics';
 import {
 	COOKIE,
 	CUSTOM_DIMENSIONS_KEYS,
@@ -30,7 +30,7 @@ export const changeCurrency = ({ currencyCode = 'USD', context = {} }) => {
 	});
 
 	// Setting the updated Custom Dimension - Currency
-	Analytics.sendVariableToDataLayer({
+	sendVariableToDataLayer({
 		name: CUSTOM_DIMENSIONS_KEYS.CURRENCY,
 		value: currencyCode,
 	});

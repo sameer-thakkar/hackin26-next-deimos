@@ -1,7 +1,6 @@
-/* eslint-disable import/prefer-default-export*/
-import LogUtils from './logUtils';
-import { notify } from 'Components/core/common/notify';
-import { getPostRequest } from './fetchUtils';
+import LogUtils from 'Utils/logUtils';
+import { notify } from 'Components/common/notify';
+import { getPostRequest } from 'Utils/fetchUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
 /**

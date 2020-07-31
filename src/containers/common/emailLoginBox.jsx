@@ -3,13 +3,13 @@ import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import { strings } from 'Constants/strings';
-import LH3 from 'Components/core/common/localizedTags/localizedHeading3';
+import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import InputFieldValidated from 'Components/common/inputFieldValidated';
-import LP from 'Components/core/common/localizedTags/localizedParagraph';
+import LP from 'Components/common/localizedTags/localizedParagraph';
 import { checkEmail } from 'Utils/validationUtils';
 import { requestEmailLoginLink } from 'Thunks/user';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import { notify } from 'Components/core/common/notify';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { notify } from 'Components/common/notify';
 import StateUtils from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 

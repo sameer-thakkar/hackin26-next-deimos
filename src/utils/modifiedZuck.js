@@ -14,17 +14,17 @@ export const getZuckInstance = (timeline, options) => {
 	}
 
 	/* core functions */
-	var q = function(query) {
+	var q = function (query) {
 			return d.querySelectorAll(query)[0];
 		},
-		g = function(array, what) {
+		g = function (array, what) {
 			if (array) {
 				return array[what] || '';
 			} else {
 				return '';
 			}
 		},
-		each = function(arr, func) {
+		each = function (arr, func) {
 			if (arr) {
 				var total = arr.length;
 
@@ -33,7 +33,7 @@ export const getZuckInstance = (timeline, options) => {
 				}
 			}
 		},
-		setVendorVariable = function(ref, variable, value) {
+		setVendorVariable = function (ref, variable, value) {
 			var variables = [
 				variable.toLowerCase(),
 				'webkit' + variable,
@@ -41,11 +41,11 @@ export const getZuckInstance = (timeline, options) => {
 				'o' + variable,
 			];
 
-			each(variables, function(i, val) {
+			each(variables, function (i, val) {
 				ref[val] = value;
 			});
 		},
-		addVendorEvents = function(el, func, event) {
+		addVendorEvents = function (el, func, event) {
 			var events = [
 				event.toLowerCase(),
 				'webkit' + event,
@@ -54,35 +54,35 @@ export const getZuckInstance = (timeline, options) => {
 			];
 			var element = el;
 
-			each(events, function(i, val) {
+			each(events, function (i, val) {
 				el.addEventListener(val, func, false);
 			});
 		},
-		onAnimationEnd = function(el, func) {
+		onAnimationEnd = function (el, func) {
 			addVendorEvents(el, func, 'AnimationEnd');
 		},
-		onTransitionEnd = function(el, func) {
+		onTransitionEnd = function (el, func) {
 			if (!el.transitionEndEvent) {
 				el.transitionEndEvent = true;
 
 				addVendorEvents(el, func, 'TransitionEnd');
 			}
 		},
-		prepend = function(parent, child) {
+		prepend = function (parent, child) {
 			if (parent.firstChild) {
 				parent.insertBefore(child, parent.firstChild);
 			} else {
 				parent.appendChild(child);
 			}
 		},
-		getElIndex = function(el) {
+		getElIndex = function (el) {
 			for (var i = 1; (el = el.previousElementSibling); i++) {
 				return i;
 			}
 
 			return 0;
 		},
-		fullScreen = function(elem, cancel) {
+		fullScreen = function (elem, cancel) {
 			var func = 'RequestFullScreen';
 			var elFunc = 'requestFullScreen'; //crappy vendor prefixes.
 
@@ -108,7 +108,7 @@ export const getZuckInstance = (timeline, options) => {
 				} catch (e) {}
 			}
 		},
-		translate = function(element, to, duration, ease) {
+		translate = function (element, to, duration, ease) {
 			var direction = to > 0 ? 1 : -1;
 			var to3d =
 				(Math.abs(to) / q('#zuck-modal').offsetWidth) * 90 * direction;
@@ -145,7 +145,7 @@ export const getZuckInstance = (timeline, options) => {
 				setVendorVariable(element.style, 'Transform', transform);
 			}
 		},
-		findPos = function(obj, offsetY, offsetX, stop) {
+		findPos = function (obj, offsetY, offsetX, stop) {
 			var curleft = 0,
 				curtop = 0;
 
@@ -172,7 +172,7 @@ export const getZuckInstance = (timeline, options) => {
 
 			return [curleft, curtop];
 		},
-		timeAgo = function(time) {
+		timeAgo = function (time) {
 			time = Number(time) * 1000;
 
 			var dateObj = new Date(time);
@@ -231,21 +231,21 @@ export const getZuckInstance = (timeline, options) => {
 			list: false,
 			localStorage: true,
 			callbacks: {
-				onOpen: function(storyId, callback) {
+				onOpen: function (storyId, callback) {
 					callback();
 				},
 
-				onView: function(storyId) {},
+				onView: function (storyId) {},
 
-				onEnd: function(storyId, callback) {
+				onEnd: function (storyId, callback) {
 					callback();
 				},
 
-				onClose: function(storyId, callback) {
+				onClose: function (storyId, callback) {
 					callback();
 				},
 
-				onNextItem: function(storyId, nextStoryId, callback) {
+				onNextItem: function (storyId, nextStoryId, callback) {
 					callback();
 				},
 			},
@@ -267,8 +267,8 @@ export const getZuckInstance = (timeline, options) => {
 				},
 			},
 		},
-		option = function(name, prop) {
-			var type = function(what) {
+		option = function (name, prop) {
+			var type = function (what) {
 				return typeof what !== 'undefined';
 			};
 
@@ -288,7 +288,7 @@ export const getZuckInstance = (timeline, options) => {
 		};
 
 	/* modal */
-	var zuckModal = function() {
+	var zuckModal = function () {
 		var opened = false;
 		var modalContainer = g('#zuck-modal');
 
@@ -304,7 +304,7 @@ export const getZuckInstance = (timeline, options) => {
 			modalContainer.style.display = 'none';
 
 			modalContainer.setAttribute('tabIndex', '1');
-			modalContainer.onkeyup = function(e) {
+			modalContainer.onkeyup = function (e) {
 				var code = e.keyCode;
 
 				if (code == 27) {
@@ -318,7 +318,7 @@ export const getZuckInstance = (timeline, options) => {
 				modalContainer.classList.add('with-effects');
 			}
 
-			onTransitionEnd(modalContainer, function() {
+			onTransitionEnd(modalContainer, function () {
 				if (modalContainer.classList.contains('closed')) {
 					modalContent.innerHTML = '';
 					modalContainer.style.display = 'none';
@@ -331,7 +331,7 @@ export const getZuckInstance = (timeline, options) => {
 		}
 
 		var modalContent = q('#zuck-modal-content');
-		var moveStoryItem = function(direction) {
+		var moveStoryItem = function (direction) {
 			var target = '';
 			var useless = '';
 			var transform = '0';
@@ -372,7 +372,7 @@ export const getZuckInstance = (timeline, options) => {
 
 			translate(modalSlider, transform, transitionTime, null);
 
-			setTimeout(function() {
+			setTimeout(function () {
 				if (target != '' && slideItems[target] && useless != '') {
 					var currentStory = slideItems[target].getAttribute(
 						'data-story-id',
@@ -417,7 +417,7 @@ export const getZuckInstance = (timeline, options) => {
 
 						items[0].innerHTML =
 							'<b style="' + duration.style.cssText + '"></b>';
-						onAnimationEnd(items[0].firstElementChild, function() {
+						onAnimationEnd(items[0].firstElementChild, function () {
 							zuck.nextItem(false);
 						});
 					}
@@ -436,7 +436,7 @@ export const getZuckInstance = (timeline, options) => {
 			}, transitionTime + 50);
 		};
 
-		var createStoryViewer = function(storyData, className, forcePlay) {
+		var createStoryViewer = function (storyData, className, forcePlay) {
 				var modalSlider = q('#zuck-modal-slider-' + id);
 
 				var htmlItems = '',
@@ -456,7 +456,7 @@ export const getZuckInstance = (timeline, options) => {
 				}
 
 				slides.className = 'slides';
-				each(g(storyData, 'items'), function(i, item) {
+				each(g(storyData, 'items'), function (i, item) {
 					if (currentItem > i) {
 						storyData['items'][i]['seen'] = true;
 						item['seen'] = true;
@@ -525,7 +525,7 @@ export const getZuckInstance = (timeline, options) => {
 				slides.innerHTML = htmlItems;
 
 				var video = slides.querySelector('video');
-				var addMuted = function(video) {
+				var addMuted = function (video) {
 					if (video.muted) {
 						storyViewer.classList.add('muted');
 					} else {
@@ -534,14 +534,14 @@ export const getZuckInstance = (timeline, options) => {
 				};
 
 				if (video) {
-					video.onwaiting = function(e) {
+					video.onwaiting = function (e) {
 						if (video.paused) {
 							storyViewer.classList.add('paused');
 							storyViewer.classList.add('loading');
 						}
 					};
 
-					video.onplay = function() {
+					video.onplay = function () {
 						addMuted(video);
 
 						storyViewer.classList.remove('stopped');
@@ -549,13 +549,13 @@ export const getZuckInstance = (timeline, options) => {
 						storyViewer.classList.remove('loading');
 					};
 
-					video.onready = video.onload = video.onplaying = video.oncanplay = function() {
+					video.onready = video.onload = video.onplaying = video.oncanplay = function () {
 						addMuted(video);
 
 						storyViewer.classList.remove('loading');
 					};
 
-					video.onvolumechange = function() {
+					video.onvolumechange = function () {
 						addMuted(video);
 					};
 				}
@@ -601,11 +601,11 @@ export const getZuckInstance = (timeline, options) => {
 					'</div></div>';
 				storyViewer.innerHTML = html;
 
-				each(storyViewer.querySelectorAll('.close, .back'), function(
+				each(storyViewer.querySelectorAll('.close, .back'), function (
 					i,
 					el,
 				) {
-					el.onclick = function(e) {
+					el.onclick = function (e) {
 						e.preventDefault();
 						modal.close();
 					};
@@ -626,8 +626,8 @@ export const getZuckInstance = (timeline, options) => {
 					storyViewer.querySelectorAll(
 						'.slides-pointers [data-index] > b',
 					),
-					function(i, el) {
-						onAnimationEnd(el, function() {
+					function (i, el) {
+						onAnimationEnd(el, function () {
 							zuck.nextItem(false);
 						});
 					},
@@ -639,14 +639,14 @@ export const getZuckInstance = (timeline, options) => {
 					modalSlider.appendChild(storyViewer);
 				}
 			},
-			createStoryTouchEvents = function(modalSliderElement) {
+			createStoryTouchEvents = function (modalSliderElement) {
 				var enableMouseEvents = true;
 
 				var modalSlider = modalSliderElement;
 				var position = {};
 				var touchOffset, isScrolling, delta, timer, nextTimer;
 
-				var touchStart = function(event) {
+				var touchStart = function (event) {
 					var storyViewer = q('#zuck-modal .viewing');
 
 					if (event.target.nodeName == 'A') {
@@ -691,17 +691,17 @@ export const getZuckInstance = (timeline, options) => {
 					}
 					pauseVideoItem();
 
-					timer = setTimeout(function() {
+					timer = setTimeout(function () {
 						storyViewer.classList.add('longPress');
 					}, 600);
 
-					nextTimer = setTimeout(function() {
+					nextTimer = setTimeout(function () {
 						clearInterval(nextTimer);
 						nextTimer = false;
 					}, 250);
 				};
 
-				var touchMove = function(event) {
+				var touchMove = function (event) {
 					var touches = event.touches ? event.touches[0] : event;
 					var pageX = touches.pageX;
 					var pageY = touches.pageY;
@@ -731,7 +731,7 @@ export const getZuckInstance = (timeline, options) => {
 					}
 				};
 
-				var touchEnd = function(event) {
+				var touchEnd = function (event) {
 					var storyViewer = q('#zuck-modal .viewing');
 
 					if (delta) {
@@ -818,8 +818,8 @@ export const getZuckInstance = (timeline, options) => {
 			};
 
 		return {
-			show: function(storyId, page) {
-				var callback = function() {
+			show: function (storyId, page) {
+				var callback = function () {
 					modalContent.innerHTML =
 						'<div id="zuck-modal-slider-' +
 						id +
@@ -854,7 +854,7 @@ export const getZuckInstance = (timeline, options) => {
 						modalContainer.classList.add('fullscreen');
 					}
 
-					var tryFullScreen = function() {
+					var tryFullScreen = function () {
 						if (
 							modalContainer.classList.contains('fullscreen') &&
 							option('autoFullScreen') &&
@@ -883,11 +883,11 @@ export const getZuckInstance = (timeline, options) => {
 							'#zuck-modal .story-viewer',
 						).offsetWidth;
 
-						setTimeout(function() {
+						setTimeout(function () {
 							modalContainer.classList.add('animated');
 						}, 10);
 
-						setTimeout(function() {
+						setTimeout(function () {
 							tryFullScreen();
 						}, 300); //because effects
 					} else {
@@ -905,8 +905,8 @@ export const getZuckInstance = (timeline, options) => {
 				option('callbacks', 'onOpen')(storyId, callback);
 			},
 
-			next: function(unmute) {
-				var callback = function() {
+			next: function (unmute) {
+				var callback = function () {
 					var lastStory = zuck.internalData['currentStory'];
 					var lastStoryTimelineElement = q(
 						'#' + id + ' [data-id="' + lastStory + '"]',
@@ -939,8 +939,8 @@ export const getZuckInstance = (timeline, options) => {
 				);
 			},
 
-			close: function() {
-				var callback = function() {
+			close: function () {
+				var callback = function () {
 					if (option('backNative')) {
 						location.hash = '';
 					}
@@ -965,14 +965,14 @@ export const getZuckInstance = (timeline, options) => {
 	var modal = new zuckModal();
 
 	/* parse functions */
-	var parseItems = function(story) {
+	var parseItems = function (story) {
 			var storyId = story.getAttribute('data-id');
 			var storyItems = d.querySelectorAll(
 				'#' + id + ' [data-id="' + storyId + '"] .items > li',
 			);
 			var items = [];
 
-			each(storyItems, function(i, el) {
+			each(storyItems, function (i, el) {
 				var a = el.firstElementChild;
 				var img = a.firstElementChild;
 
@@ -989,7 +989,7 @@ export const getZuckInstance = (timeline, options) => {
 
 			zuck.data[storyId].items = items;
 		},
-		parseStory = function(story) {
+		parseStory = function (story) {
 			var storyId = story.getAttribute('data-id');
 			var seen = false;
 
@@ -1021,13 +1021,13 @@ export const getZuckInstance = (timeline, options) => {
 				};
 			}
 
-			story.onclick = function(e) {
+			story.onclick = function (e) {
 				e.preventDefault();
 
 				modal.show(storyId);
 			};
 		},
-		getStoryMorningGlory = function(what) {
+		getStoryMorningGlory = function (what) {
 			//my wife told me to stop singing Wonderwall. I SAID MAYBE.
 			var currentStory = zuck.internalData['currentStory'];
 			var whatEl = what + 'ElementSibling';
@@ -1047,8 +1047,8 @@ export const getZuckInstance = (timeline, options) => {
 
 			return false;
 		},
-		updateStoryseenPosition = function() {
-			each(d.querySelectorAll('#' + id + ' .story.seen'), function(
+		updateStoryseenPosition = function () {
+			each(d.querySelectorAll('#' + id + ' .story.seen'), function (
 				i,
 				el,
 			) {
@@ -1059,7 +1059,7 @@ export const getZuckInstance = (timeline, options) => {
 				zuck.add(newData, true);
 			});
 		},
-		playVideoItem = function(elements, unmute) {
+		playVideoItem = function (elements, unmute) {
 			var itemElement = elements[1],
 				itemPointer = elements[0];
 			var storyViewer = itemPointer.parentNode.parentNode.parentNode;
@@ -1081,7 +1081,7 @@ export const getZuckInstance = (timeline, options) => {
 					return false;
 				}
 
-				var setDuration = function() {
+				var setDuration = function () {
 					if (video.duration) {
 						setVendorVariable(
 							itemPointer.getElementsByTagName('b')[0].style,
@@ -1105,7 +1105,7 @@ export const getZuckInstance = (timeline, options) => {
 				zuck.internalData['currentVideoElement'] = false;
 			}
 		},
-		pauseVideoItem = function() {
+		pauseVideoItem = function () {
 			var video = zuck.internalData['currentVideoElement'];
 			if (video) {
 				try {
@@ -1113,7 +1113,7 @@ export const getZuckInstance = (timeline, options) => {
 				} catch (e) {}
 			}
 		},
-		unmuteVideoItem = function(video, storyViewer) {
+		unmuteVideoItem = function (video, storyViewer) {
 			video.muted = false;
 			video.volume = 1.0;
 			video.removeAttribute('muted');
@@ -1130,7 +1130,7 @@ export const getZuckInstance = (timeline, options) => {
 		};
 
 	/* data functions */
-	var saveLocalData = function(key, data) {
+	var saveLocalData = function (key, data) {
 			try {
 				if (option('localStorage')) {
 					var keyName = 'zuck-' + id + '-' + key;
@@ -1139,7 +1139,7 @@ export const getZuckInstance = (timeline, options) => {
 				}
 			} catch (e) {}
 		},
-		getLocalData = function(key) {
+		getLocalData = function (key) {
 			if (option('localStorage')) {
 				var keyName = 'zuck-' + id + '-' + key;
 
@@ -1156,7 +1156,7 @@ export const getZuckInstance = (timeline, options) => {
 	zuck.internalData = {};
 	zuck.internalData['seenItems'] = getLocalData('seenItems') || {};
 
-	zuck.add = zuck.update = function(data, append) {
+	zuck.add = zuck.update = function (data, append) {
 		var storyId = g(data, 'id');
 		var storyEl = q('#' + id + ' [data-id="' + storyId + '"]');
 		var html = '';
@@ -1213,7 +1213,7 @@ export const getZuckInstance = (timeline, options) => {
 			}
 		}
 
-		each(items, function(i, item) {
+		each(items, function (i, item) {
 			zuck.addItem(storyId, item, append);
 		});
 
@@ -1221,10 +1221,10 @@ export const getZuckInstance = (timeline, options) => {
 			updateStoryseenPosition();
 		}
 	};
-	zuck.next = function() {
+	zuck.next = function () {
 		modal.next();
 	};
-	zuck.addItem = function(storyId, data, append) {
+	zuck.addItem = function (storyId, data, append) {
 		var story = q('#' + id + ' > [data-id="' + storyId + '"]');
 		var li = d.createElement('li');
 
@@ -1259,7 +1259,7 @@ export const getZuckInstance = (timeline, options) => {
 
 		parseItems(story);
 	};
-	zuck.removeItem = function(storyId, itemId) {
+	zuck.removeItem = function (storyId, itemId) {
 		var item = q(
 			'#' +
 				id +
@@ -1272,7 +1272,7 @@ export const getZuckInstance = (timeline, options) => {
 
 		timeline.parentNode.removeChild(item);
 	};
-	zuck.nextItem = function(event) {
+	zuck.nextItem = function (event) {
 		var currentStory = zuck.internalData['currentStory'];
 		var currentItem = zuck.data[currentStory]['currentItem'];
 		var storyViewer = q(
@@ -1297,7 +1297,7 @@ export const getZuckInstance = (timeline, options) => {
 		var nextItemElement = nextItemElements[1];
 
 		if (storyViewer && nextPointer && nextItemElement) {
-			var nextItemCallback = function() {
+			var nextItemCallback = function () {
 				currentPointer.classList.remove('active');
 				currentPointer.classList.add('seen');
 				currentItemElement.classList.remove('active');
@@ -1311,7 +1311,7 @@ export const getZuckInstance = (timeline, options) => {
 				nextItemElement.classList.remove('seen');
 				nextItemElement.classList.add('active');
 
-				each(storyViewer.querySelectorAll('.time'), function(i, el) {
+				each(storyViewer.querySelectorAll('.time'), function (i, el) {
 					el.innerText = timeAgo(
 						nextItemElement.getAttribute('data-time'),
 					);
@@ -1332,13 +1332,13 @@ export const getZuckInstance = (timeline, options) => {
 		}
 	};
 
-	var init = function() {
+	var init = function () {
 		if (location.hash == '#!' + id) {
 			location.hash = '';
 		}
 
 		if (q('#' + id + ' .story')) {
-			each(timeline.querySelectorAll('.story'), function(i, story) {
+			each(timeline.querySelectorAll('.story'), function (i, story) {
 				parseStory(story, true);
 			});
 		}
@@ -1346,7 +1346,7 @@ export const getZuckInstance = (timeline, options) => {
 		if (option('backNative')) {
 			window.addEventListener(
 				'popstate',
-				function(e) {
+				function (e) {
 					if (location.hash != '#!' + id) {
 						location.hash = '';
 					}
@@ -1355,7 +1355,7 @@ export const getZuckInstance = (timeline, options) => {
 			);
 		}
 
-		each(option('stories'), function(i, item) {
+		each(option('stories'), function (i, item) {
 			zuck.add(item, true);
 		});
 

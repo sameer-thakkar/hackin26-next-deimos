@@ -3,24 +3,22 @@ import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import StateUtils from 'Utils/stateUtils';
-import Price from 'Components/common/price';
+import Price from '../common/price';
 import ProductUtils from 'Utils/productUtils';
 import { MIDAS_PRODUCT_IMAGE_SIZE } from 'Constants/constants';
 import Gen from 'Utils/gen';
-import Star from 'Components/common/star';
-import Rating from 'Components/common/rating';
-/* Const */
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-/* Const */
+import Star from '../common/star';
+import Rating from '../common/rating';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import LazyImage from 'Components/core/common/lazyImage';
+import LazyImage from 'Components/common/lazyImage';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import SafeFlag from 'Components/common/safeFlag';
 import FloatingRibbon from 'Components/common/productCardRibbon';
 import DateUtils from 'Utils/dateUtils';
-import RenderOneOf from 'Components/core/common/renderOneOf';
+import RenderOneOf from 'Components/common/renderOneOf';
 
-class ProductCardComponentElements extends React.PureComponent {
+class ProductCardComponentElements extends React.Component {
 	getStarSvg() {
 		return (
 			<svg version='1.1' viewBox='0 0 475.075 475.075'>
@@ -35,7 +33,8 @@ class ProductCardComponentElements extends React.PureComponent {
 			</svg>
 		);
 	}
-	handleClick = (e) => {
+
+	handleClick = e => {
 		e.stopPropagation();
 		e.preventDefault();
 		const { productCard, paramLang } = this.props;

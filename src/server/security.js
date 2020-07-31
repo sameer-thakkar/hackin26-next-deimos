@@ -1,5 +1,7 @@
+// TODO: Implement this elsewhere
 import { CURRENCY_CODES } from 'Constants/constants';
 import CityUtils from 'Utils/cityUtils';
+
 class Security {
 	//Check if cookie is valid, matches again enum values
 	static hasValidCityCode = async cityCode => {

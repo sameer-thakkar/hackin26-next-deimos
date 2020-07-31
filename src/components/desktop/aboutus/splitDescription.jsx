@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from '../../core/common/embedSVG';
+import EmbedSvg from '../../common/embedSVG';
 
 class SplitDescription extends React.PureComponent {
 	static propTypes = {

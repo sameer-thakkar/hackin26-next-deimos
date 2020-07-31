@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { List, Map, Set } from 'immutable';
 import { connect } from 'react-redux';
-import wrapFilters from 'Components/common/wrapFilters';
+import wrapFilters from '../common/wrapFilters';
 import StringUtils from 'Utils/stringUtils';
 import CategoryUtils from 'Utils/categoryUtils';
 import StateUtils from 'Utils/stateUtils';
@@ -10,16 +10,16 @@ import { getFilters, removeFilterKeys, replacePageQuery } from 'Utils/urlUtils';
 import DateUtils from 'Utils/dateUtils';
 import LogUtils from 'Utils/logUtils';
 import SortOrders from './sortOrders';
-import TimeFilter from 'Components/common/timeFilter';
-import DateFilter from 'Components/common/dateFilter';
-import PriceFilter from 'Components/common/priceFilter';
-import Analytics from 'Utils/analytics';
-import Conditional from 'Components/core/common/conditional';
+import TimeFilter from '../common/timeFilter';
+import DateFilter from '../common/dateFilter';
+import PriceFilter from '../common/priceFilter';
+import { trackEvent } from 'Utils/analytics';
+import Conditional from '../common/conditional';
 /* Const */
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 /* Const */
 import { strings } from 'Constants/strings';
-import LH3 from 'Components/core/common/localizedTags/localizedHeading3';
+import LH3 from '../common/localizedTags/localizedHeading3';
 import ProductUtils from 'Utils/productUtils';
 
 class FiltersElements extends React.PureComponent {
@@ -135,12 +135,12 @@ class FiltersElements extends React.PureComponent {
 	};
 
 	applyFilter = () => {
-		const { asPath, pathname, query } = this.props.location;
+		const { query } = this.props.location;
 		const { filters } = this.state;
 		const queryWithoutFilters = removeFilterKeys(query);
 		const newQuery = Object.assign({}, queryWithoutFilters, filters.toJS());
 		this.sendAnalyticsEvent(filters);
-		replacePageQuery(pathname, asPath, newQuery);
+		replacePageQuery(newQuery);
 		this.closeFiltersPopUp();
 	};
 
@@ -148,7 +148,7 @@ class FiltersElements extends React.PureComponent {
 		const { categoryId } = this.props;
 		const structuredFilters = ProductUtils.getStructuredFilters(filters);
 		// Analytics Mobile Events # Category Filtered
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: 'Category Filtered',
 			categoryId,
 			...structuredFilters.toJS(),

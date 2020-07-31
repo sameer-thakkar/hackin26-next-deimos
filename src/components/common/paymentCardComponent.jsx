@@ -2,18 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { checkCardDetail } from 'Utils/validationUtils';
 import CardUtils from 'Utils/cardUtils';
-import Analytics from 'Utils/analytics';
-import {
-	BOOKING_FLOW_TYPE,
-	PROFILE_TYPE,
-	VARIANT_FLOW_TYPE,
-} from 'Constants/constants';
-import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
-import { hasSeatingChart } from 'Utils/bookingFlowUtils';
-import SeatmapUtils from 'Utils/seatmapUtils';
 import ProductUtils from 'Utils/productUtils';
 
-export default class PaymentCardComponent extends React.PureComponent {
+export default class PaymentCardComponent extends React.Component {
 	static propTypes = {
 		booking: PropTypes.object,
 		pricing: PropTypes.object,
@@ -133,68 +124,5 @@ export default class PaymentCardComponent extends React.PureComponent {
 			}
 			this.setPaymentCardIcon(normalizedNewValue);
 		}
-	};
-
-	sendCheckoutAnalyticEvents = () => {
-		const { profileType, isSeatMap, booking, pricing } = this.props;
-		const {
-			id,
-			selectedDate,
-			selectedTime,
-			selectedTourId,
-			selectionMap,
-			groupSize,
-			seatMapInfo,
-		} = booking;
-		const { inventoryStructure } = pricing;
-		const isMultiVariant = !BookingFlowUtils.isSingleVariantProduct(
-			inventoryStructure,
-		);
-		const variantFlowType = isMultiVariant
-			? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
-			: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW;
-
-		if (isSeatMap) {
-			const structuredSeatsSelected = SeatmapUtils.getStructuredSelectedSeats(
-				seatMapInfo,
-			);
-			const groupedSeatsSelected = SeatmapUtils.getGroupedSelectedSeats(
-				structuredSeatsSelected,
-			);
-			// Analytics Desktop Events # Checkout Step Card Details Completed: SeatMap Flow
-			Analytics.trackEvent({
-				eventName: 'Checkout Step Completed',
-				step: 'Card Details',
-				tourGroupID: id,
-				date: selectedDate,
-				time: selectedTime,
-				variantId: null,
-				paxSelected: groupedSeatsSelected,
-				flowType: BOOKING_FLOW_TYPE.SEATMAP,
-			});
-		} else {
-			// Analytics Desktop/Mobile Events # Checkout Step Card Details Completed: SVG and Variant Flow
-			Analytics.trackEvent({
-				eventName: 'Checkout Step Completed',
-				step: 'Card Details',
-				tourGroupID: id,
-				date: selectedDate,
-				time: selectedTime,
-				variantId: selectedTourId,
-				paxSelected:
-					profileType === PROFILE_TYPE.PER_PERSON
-						? selectionMap.toJS()
-						: {
-								groupSize,
-						  },
-				flowType: hasSeatingChart(pricing)
-					? BOOKING_FLOW_TYPE.SVG
-					: variantFlowType,
-			});
-		}
-	};
-
-	handleCardHolderNameBlur = () => {
-		this.sendCheckoutAnalyticEvents();
 	};
 }

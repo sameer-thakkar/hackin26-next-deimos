@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import enhanceWithClickOutside from './outsideClickHoc';
 import DropDownItem from './dropDownItem';
-import EmbedSvg from '../core/common/embedSVG';
+import EmbedSvg from './embedSVG';
 
 class DropDownSelector extends React.Component {
 	static propTypes = {

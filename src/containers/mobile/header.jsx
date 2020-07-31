@@ -4,35 +4,26 @@ import { withRouter } from 'next/router';
 import Link from 'next/link';
 import { connect } from 'react-redux';
 import EnvUtils from 'Utils/envUtils';
+import StateUtils, { getDomainConfig } from 'Utils/stateUtils';
 import {
 	constructCityURL,
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
 	getWebPathString,
 } from 'Utils/urlUtils';
-import StateUtils from 'Utils/stateUtils';
 import Logo from '../common/logo';
-import {
-	CUSTOM_DIMENSIONS_KEYS,
-	PAGE_TYPES,
-	SEARCH_EVENT,
-	SEARCH_LOCATION,
-} from 'Constants/constants';
-import EmbedSVG from 'Components/core/common/embedSVG';
-import Analytics from 'Utils/analytics';
-import Conditional from 'Components/core/common/conditional';
-import { isNonHeadoutWhitelabel, isWhitelabel } from 'Utils/hostUtils';
+import { PAGE_TYPE, SEARCH_EVENT, SEARCH_LOCATION } from 'Constants/constants';
+import EmbedSVG from 'Components/common/embedSVG';
+import { trackEvent } from 'Utils/analytics';
+import Conditional from 'Components/common/conditional';
+
 import { getExperimentVariables } from 'Utils/experiments/experimentUtils';
 import { EXPERIMENTS } from 'Constants/experiments';
 import { isBookingFlowPage, isConfirmationPage } from 'Utils/bookingFlowUtils';
 import { setGTMExperimentData } from 'Thunks/gtm';
-import Gen from 'Utils/gen';
-import { checkIfClassNameExistsInList } from 'Utils/domUtils';
+import Gen, { checkIfClassNameExistsInList } from 'Utils/gen';
 import SearchIconSvg from 'Static/svg/feed-page.svg';
-
-// if (!EnvUtils.isServer()) { // Fix Me
-// 	require('Less/mobile/currency-language-popup.less');
-// }
+import { isWhitelabel } from 'Utils/hostUtils';
 
 class HeaderElements extends React.Component {
 	static propTypes = {
@@ -45,6 +36,7 @@ class HeaderElements extends React.Component {
 		host: PropTypes.string.isRequired,
 		setGTMData: PropTypes.func,
 		gtm: PropTypes.object,
+		showSearch: PropTypes.bool.isRequired,
 	};
 
 	state = {
@@ -52,14 +44,7 @@ class HeaderElements extends React.Component {
 	};
 
 	componentDidMount() {
-		const { currencyCode, citiesMap, currentCityCode } = this.props;
-		const currencyText =
-			currencyCode ||
-			citiesMap.getIn([currentCityCode, 'country', 'currency', 'code']) ||
-			'USD';
-
 		const { gtm } = this.props;
-
 		// If hideSearchInHeader already in store, pick it.
 		const { hideSearchInHeader } =
 			typeof data !== 'undefined' && gtm.hideSearchInHeader
@@ -67,7 +52,6 @@ class HeaderElements extends React.Component {
 				: getExperimentVariables(
 						EXPERIMENTS.MOBILE_NAVIGATION_EXPERIMENT,
 				  );
-
 		// Save optimize in state.
 		if (typeof window !== 'undefined' && window.google_optimize) {
 			this.props.setGTMData({
@@ -75,17 +59,12 @@ class HeaderElements extends React.Component {
 				hideSearchInHeader,
 			});
 		}
-
 		this.setState({ hideSearchInHeader });
-		Analytics.sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.CURRENCY,
-			value: currencyText,
-		});
 		const elem = this.selfRef.current;
 		if (!EnvUtils.isServer()) {
 			const observer = new MutationObserver(
 				(mutationsList, observerRef) => {
-					mutationsList.forEach((mutation) => {
+					mutationsList.forEach(mutation => {
 						const removedNodes = mutation.removedNodes;
 						if (
 							mutation.type === 'childList' &&
@@ -173,11 +152,12 @@ class HeaderElements extends React.Component {
 	shouldHideHeader = () => {
 		const { currentPage, location } = this.props;
 		return (
-			(currentPage === PAGE_TYPES.BOOKING &&
+			(currentPage === PAGE_TYPE.BOOKING &&
 				!doesCurrentRouteIncludeString('confirmation', location)) ||
 			doesCurrentRouteIncludeString('help', location) ||
 			doesCurrentRouteIncludeString('buy-gift-credits', location) ||
 			doesCurrentRouteIncludeString('post-covid', location) ||
+			doesCurrentRouteIncludeString('save', location) ||
 			doesCurrentRouteIncludeString(
 				'global-travel-reopening-tracker',
 				location,
@@ -186,7 +166,7 @@ class HeaderElements extends React.Component {
 	};
 
 	sendSearchInitiatedEvent = () => {
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: SEARCH_EVENT.SEARCH_INITIATED,
 			searchLocation: SEARCH_LOCATION.TOP,
 		});
@@ -198,14 +178,15 @@ class HeaderElements extends React.Component {
 		if (this.shouldHideHeader()) return null;
 		const {
 			currentPage,
-			host,
+			showSearch,
 			location,
-			lang,
 			currentCityCode,
+			host,
+			lang,
 		} = this.props;
 		const { hideSearchInHeader } = this.state;
 		const showDefaultLogo =
-			isWhitelabel({ host }) && isConfirmationPage({ location });
+			isConfirmationPage({ location }) && isWhitelabel({ host });
 
 		return (
 			<div className='mobile-header' ref={this.selfRef}>
@@ -222,10 +203,10 @@ class HeaderElements extends React.Component {
 				</div>
 				<Conditional
 					if={
-						!isNonHeadoutWhitelabel({ host }) &&
+						showSearch &&
 						!isBookingFlowPage({ currentPage, location }) &&
 						!hideSearchInHeader &&
-						currentPage !== PAGE_TYPES.PRODUCT &&
+						currentPage !== PAGE_TYPE.EXPERIENCE &&
 						!doesCurrentRouteIncludeString(
 							'buy-gift-credits',
 							location,
@@ -267,10 +248,11 @@ const mapStateToProps = (state, ownProps) => {
 		currencyCode: StateUtils.getCurrentCurrency(state),
 		host: StateUtils.getHost(state),
 		location,
+		showSearch: getDomainConfig(state, ['showSearch']),
 	};
 };
 
-const mapDispatchToProps = (dispatch) => ({
+const mapDispatchToProps = dispatch => ({
 	setGTMData(data) {
 		dispatch(setGTMExperimentData(data));
 	},

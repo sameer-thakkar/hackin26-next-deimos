@@ -9,7 +9,8 @@ import {
 	nightSafariHtml,
 	skiDubaiHtml,
 } from 'Constants/customCategoryContent';
-import { getApiString, getBaseUrl } from 'Utils/urlUtils';
+import { getApiString, getBaseUrl } from './urlUtils';
+import { getWhitelistedCategoryIds } from './hostUtils';
 
 class CategoryUtils {
 	static isSuperCategory({ store, location, params }) {
@@ -217,3 +218,14 @@ class CategoryUtils {
 }
 
 export default CategoryUtils;
+
+export const getWhitelistedCategoryUrl = ({ host }) => {
+	const whitelistedCategoryIds = getWhitelistedCategoryIds({ host });
+	if (whitelistedCategoryIds) {
+		return `/category/${whitelistedCategoryIds[0]}`;
+	}
+	return null;
+};
+
+export const showCategories = ({ host }) =>
+	!getWhitelistedCategoryIds({ host });

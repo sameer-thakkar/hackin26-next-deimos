@@ -2,10 +2,10 @@ import { List } from 'immutable';
 import React from 'react';
 import PropTypes from 'prop-types';
 import { SORT_ORDER, SORT_TYPE } from 'Constants/constants';
-import Analytics from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
 
-import EmbedSvg from 'Components/core/common/embedSVG';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import EmbedSvg from '../common/embedSVG';
+import LSpan from '../common/localizedTags/localizedSpan';
 /* Const */
 import { strings } from 'Constants/strings';
 /* Comp */
@@ -66,7 +66,7 @@ class SortOrders extends React.PureComponent {
 		const { filterPage } = this.props;
 		// Analytics Mobile Events # Category Sorted
 		if (!filterPage) {
-			Analytics.trackEvent({
+			trackEvent({
 				eventName: 'Category Sorted',
 				sortType: order,
 				productList: this.props.productIds.toJS(),

@@ -12,15 +12,15 @@ import {
 	FILTER_TYPE as REVIEW_FILTER_TYPE,
 } from 'Thunks/review';
 import { changePage } from 'Actions/page';
-import { CUSTOM_DIMENSIONS_KEYS, PAGE_TYPES } from 'Constants/constants';
+import { CUSTOM_DIMENSIONS_KEYS, PAGE_TYPE } from 'Constants/constants';
 import ProductUtils from 'Utils/productUtils';
 import StateUtils from 'Utils/stateUtils';
 import ReviewUtils from 'Utils/reviewUtils';
 import Gen from 'Utils/gen';
-import Analytics from 'Utils/analytics';
 import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
-import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import { bookingFlowPush, getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import { openSafetyDetailsModal } from 'Actions/safetyDetails';
+import { sendVariableToDataLayer } from 'Utils/analytics';
 
 class ProductPageElements extends React.Component {
 	static propTypes = {
@@ -60,14 +60,10 @@ class ProductPageElements extends React.Component {
 			onMountDispatch,
 		} = this.props;
 		const { currency, listingPrice } = product || {};
-		Analytics.sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.EXPERIENCE_PRICE,
-			value: null,
-		});
 		if (listingPrice) {
 			const { finalPrice } = listingPrice;
 			const experiencePrice = Gen.formatPrice(finalPrice, currency);
-			Analytics.sendVariableToDataLayer({
+			sendVariableToDataLayer({
 				name: CUSTOM_DIMENSIONS_KEYS.EXPERIENCE_PRICE,
 				value: experiencePrice,
 			});
@@ -161,7 +157,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 		dispatch(resetBookingStore({ id }));
 	},
 	onMountDispatch(id, lang) {
-		dispatch(changePage(PAGE_TYPES.PRODUCT));
+		dispatch(changePage(PAGE_TYPE.EXPERIENCE));
 		dispatch(fetchProduct({ id, lang }));
 		// TODO: Implement pagination in mobile and get rid of limit.
 		// TODO: Implement async fetch of reviews in mobile and get rid of this call itself.
@@ -204,7 +200,7 @@ const handleDiscountedFuturesCTA = ({ product, lang }) => {
 	if (typeof window !== 'undefined') {
 		const { protocol, hostname } = window.location;
 		window.location = `${protocol}//${hostname}${getBookingFlowUrl({
-			productId: id,
+			id,
 			lang: filteredLang,
 		})}?isDiscountedFutures=1`;
 	}

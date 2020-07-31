@@ -3,7 +3,7 @@ import Link from 'next/link';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import CategoryUtils from 'Utils/categoryUtils';
-import EmbedSvg from '../core/common/embedSVG';
+import EmbedSvg from '../common/embedSVG';
 
 class CollectionsFilter extends React.PureComponent {
 	constructor(props) {
@@ -26,10 +26,10 @@ class CollectionsFilter extends React.PureComponent {
 
 	getCategoriesFromIds(ids) {
 		return ids
-			.filter((x) => this.props.categoryStore.get('byId').has(String(x)))
-			.map((x) => this.props.categoryStore.getIn(['byId', String(x)]))
-			.filter((x) => x !== null)
-			.sortBy((x) => x.get('name'));
+			.filter(x => this.props.categoryStore.get('byId').has(String(x)))
+			.map(x => this.props.categoryStore.getIn(['byId', String(x)]))
+			.filter(x => x !== null)
+			.sortBy(x => x.get('name'));
 	}
 
 	getCategoryById(id) {
@@ -39,7 +39,7 @@ class CollectionsFilter extends React.PureComponent {
 			: null;
 	}
 
-	setActiveNode = (categoryId) => {
+	setActiveNode = categoryId => {
 		const currentCategoryId = !categoryId
 			? this.props.currentCategoryId
 			: categoryId;
@@ -123,7 +123,7 @@ class CollectionsFilter extends React.PureComponent {
 					}`}
 				>
 					{showChildren
-						? this.getCategoriesFromIds(childrenIds).map((cat) =>
+						? this.getCategoriesFromIds(childrenIds).map(cat =>
 								this.mapCategoryToLink(cat, level + 1),
 						  )
 						: null}
@@ -137,7 +137,7 @@ class CollectionsFilter extends React.PureComponent {
 		return (
 			<div className='collections-filter'>
 				<div className='category-links-container'>
-					{categories.map((x) => this.mapCategoryToLink(x, 1))}
+					{categories.map(x => this.mapCategoryToLink(x, 1))}
 				</div>
 			</div>
 		);

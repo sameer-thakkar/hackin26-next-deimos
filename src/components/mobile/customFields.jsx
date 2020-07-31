@@ -1,7 +1,7 @@
 import React from 'react';
-import { withCookies } from 'react-cookie';
-import CustomFieldsBase from 'Components/common/customFields';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import withCookies from 'HOC/withCookies';
+import CustomFieldsBase from '../common/customFields';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 class CustomFields extends CustomFieldsBase {
@@ -14,7 +14,7 @@ class CustomFields extends CustomFieldsBase {
 					{primaryCustomerFieldsForm}
 					{remainingCustomerFieldsForm ? (
 						<div className='user-details-header sub-header'>
-							<LSpan>{strings.CP_GUEST_DETAILS}</LSpan>
+							<LSpan>{strings.PMPCMN_GUESTS}</LSpan>
 						</div>
 					) : null}
 					{remainingCustomerFieldsForm}

@@ -3,10 +3,10 @@ import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import CircularCategory from './circularCategory';
 import CityUtils from 'Utils/cityUtils';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from '../common/conditional';
 import { strings } from 'Constants/strings';
 import Link from 'next/link';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const CircularCityList = ({
 	cityCodes,

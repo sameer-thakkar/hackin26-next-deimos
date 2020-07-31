@@ -3,11 +3,15 @@ import PropTypes from 'prop-types';
 import DateUtils from 'Utils/dateUtils';
 import StringUtils from 'Utils/stringUtils';
 import OrderCardPopupContainer from 'Containers/mobile/orderCardPopup';
-import { ORDER_STATUS_TYPES, PRODUCT_TAG_TYPE } from 'Constants/constants';
-import EmbedSVG from 'Components/core/common/embedSVG';
+import {
+	DIGITAL_EXPERIENCE_CITY_CODE,
+	ORDER_STATUS_TYPES,
+	PRODUCT_TAG_TYPE,
+} from 'Constants/constants';
+import EmbedSVG from '../common/embedSVG';
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import Conditional from 'Components/core/common/conditional';
+import LSpan from '../common/localizedTags/localizedSpan';
+import Conditional from '../common/conditional';
 
 class OrderCardComponent extends React.Component {
 	static propTypes = {
@@ -27,14 +31,12 @@ class OrderCardComponent extends React.Component {
 		this.props.onClickOpen(this.props.orderCard.get('id'));
 	};
 
-	onClickClose = (e) => {
+	onClickClose = e => {
 		e.stopPropagation();
 		this.props.onClickClose(this.props.orderCard.get('id'));
 	};
 
-	getSvg = (svgId) => (
-		<EmbedSVG path={this.bookingPageSvg} symbolID={svgId} />
-	);
+	getSvg = svgId => <EmbedSVG path={this.bookingPageSvg} symbolID={svgId} />;
 
 	getCloseArrow = () => (
 		<div className='close-card' onClick={this.onClickClose}>
@@ -46,12 +48,12 @@ class OrderCardComponent extends React.Component {
 		<div className='open-card'>{this.getSvg('right-arrow')}</div>
 	);
 
-	getBookingSplitUp = (splitUpInfo) =>
+	getBookingSplitUp = splitUpInfo =>
 		Object.keys(splitUpInfo)
-			.map((key) => `${splitUpInfo[key]} ${key}`)
+			.map(key => `${splitUpInfo[key]} ${key}`)
 			.join(', ');
 
-	getSplitUpInfo = (orderCard) => {
+	getSplitUpInfo = orderCard => {
 		const isGroupBooking = orderCard.get('groupBooking');
 		if (isGroupBooking) {
 			return `Group: ${orderCard.get('groupSize')}`;
@@ -59,7 +61,7 @@ class OrderCardComponent extends React.Component {
 		return this.getBookingSplitUp(orderCard.get('bookingSplitUp').toJS());
 	};
 
-	getOrderStatusText = (status) => {
+	getOrderStatusText = status => {
 		switch (status) {
 			case ORDER_STATUS_TYPES.PENDING:
 				return (
@@ -106,12 +108,22 @@ class OrderCardComponent extends React.Component {
 
 	render() {
 		const { orderCard, isOpen } = this.props;
+		const tempStartDate = orderCard.get('startDate');
+		const tempStartTime = orderCard.get('startTime');
+		const isDigitalExperience =
+			orderCard.get('cityCode') === DIGITAL_EXPERIENCE_CITY_CODE;
+		const { date: startDate, time: startTime } = isDigitalExperience
+			? DateUtils.toLocalDateTime(tempStartDate, tempStartTime, 'UTC')
+			: { date: tempStartDate, time: tempStartTime };
+		const timezoneSuffix = isDigitalExperience
+			? DateUtils.getLocalTimezoneSuffix()
+			: '';
+		const { bookingType } = orderCard;
+		const isDiscountedFutures = bookingType === PRODUCT_TAG_TYPE.FUTURES;
 		const dateTime = DateUtils.localDateTimetoJSDate(
 			orderCard.get('startDate'),
 			orderCard.get('startTime'),
 		);
-		const { bookingType } = orderCard;
-		const isDiscountedFuture = bookingType === PRODUCT_TAG_TYPE.FUTURES;
 		const date = DateUtils.format(dateTime, "d mmm 'yy");
 		const time = DateUtils.format(dateTime, 'h:MM tt');
 		return (
@@ -136,16 +148,16 @@ class OrderCardComponent extends React.Component {
 										: this.getOpenArrow()}
 								</div>
 							</div>
-							<Conditional if={!isDiscountedFuture}>
+							<Conditional if={!isDiscountedFutures}>
 								<div className='time-variant-info'>
 									<span className='date'>{`${date}, `}</span>
-									<span>{`${time}, ${StringUtils.truncateToWord(
+									<span>{`${time}${timezoneSuffix}, ${StringUtils.truncateToWord(
 										orderCard.get('variantName'),
 										20,
 									)}`}</span>
 								</div>
 							</Conditional>
-							<Conditional if={isDiscountedFuture}>
+							<Conditional if={isDiscountedFutures}>
 								<div className='time-variant-info'>
 									<span>{`${StringUtils.truncateToWord(
 										orderCard.get('variantName'),
@@ -179,7 +191,8 @@ class OrderCardComponent extends React.Component {
 						{isOpen ? (
 							<OrderCardPopupContainer
 								orderId={orderCard.get('id')}
-								isDiscountedFuture={isDiscountedFuture}
+								isDiscountedFutures={isDiscountedFutures}
+								isDigitalExperience={isDigitalExperience}
 							/>
 						) : null}
 					</div>

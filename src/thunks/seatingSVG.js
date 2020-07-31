@@ -2,7 +2,7 @@ import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import { DATA_SOURCE_TYPE, STORE_ENTITY_TYPE } from 'Constants/constants';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 import LocalStorage from 'Utils/localStoreUtils';
 import SvgUtils from 'Utils/svgUtils';
 import { receiveSeatingSVG, requestSeatingSVG } from 'Actions/booking';

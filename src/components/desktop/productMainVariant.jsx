@@ -1,10 +1,10 @@
 import React from 'react';
-import { browserHistory } from 'react-router';
+import Router from 'next/router';
 import ProductMainVariantBase from '../common/productMainVariant';
 import VariantTimeSelection from './variantTimeSelection';
 import DatePickerSmall from '../common/datePickerSmall';
 import DateUtils from 'Utils/dateUtils';
-import EmbedSvg from '../core/common/embedSVG';
+import EmbedSvg from '../common/embedSVG';
 import FilterTime from './filterTime';
 import Logo from 'Containers/common/logo';
 
@@ -19,7 +19,7 @@ class ProductMainVariant extends ProductMainVariantBase {
 	}
 
 	onGoBackClicked = () => {
-		browserHistory.goBack();
+		Router.back();
 	};
 
 	render() {

@@ -1,12 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
-import { getTimeFromUrl } from 'Utils/urlUtils';
+import { getLocationObjectFromRouter, getTimeFromUrl } from 'Utils/urlUtils';
 import DateUtils from 'Utils/dateUtils';
-import { notify } from 'Components/core/common/notify';
+import { notify } from '../common/notify';
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const TimeBubble = ({ selected, time, onClick }) => (
 	<div
@@ -128,7 +128,11 @@ class TimeSelector extends React.Component {
 }
 
 const mapStateToProps = (state, ownProps) => ({
-	location: ownProps.location,
+	location: getLocationObjectFromRouter(
+		ownProps.router.query,
+		ownProps.router.pathname,
+		ownProps.router.asPath,
+	),
 });
 
 export default withRouter(connect(mapStateToProps)(TimeSelector));

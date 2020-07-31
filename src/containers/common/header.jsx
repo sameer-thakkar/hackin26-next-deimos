@@ -6,27 +6,21 @@ import { List } from 'immutable';
 import CitySelectorSearchStrip from 'Components/common/citySelectorSearchStrip';
 import { fetchProductList } from 'Thunks/productList';
 import { changeCity } from 'Actions/city';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from 'Components/common/conditional';
 import {
-	CUSTOM_DIMENSIONS_KEYS,
 	HEADOUT_SUPPORT_LINE,
-	PAGE_TYPES,
+	PAGE_TYPE,
 	SEARCH_LOCATION,
 	SORT_TYPE,
 } from 'Constants/constants';
-import {
-	getWhitelistedCategoryIds,
-	isWhitelabel,
-	showCategories,
-} from 'Utils/hostUtils';
+import { getWhitelistedCategoryIds } from 'Utils/hostUtils';
 import LogUtils from 'Utils/logUtils';
 import {
 	constructCityURL,
 	doesCurrentRouteIncludeString,
-	getBaseUrl,
 	getWebPathString,
 } from 'Utils/urlUtils';
-import StateUtils from 'Utils/stateUtils';
+import StateUtils, { getDomainConfig } from 'Utils/stateUtils';
 import Loader from 'Components/common/loader';
 import HoverLink from 'Components/desktop/hoverLink';
 import LinksDropdown from 'Components/desktop/linksDropdown';
@@ -35,19 +29,17 @@ import {
 	fetchCategoriesByCityCodeWithDepth,
 	fetchSuperCategoriesAll,
 } from 'Thunks/category';
-import EmbedSVG from 'Components/core/common/embedSVG';
-import CurrencySelector from 'Containers/desktop/currencySelector';
-import LanguageSelector from 'Containers/desktop/languageSelector';
+import EmbedSVG from 'Components/common/embedSVG';
+import CurrencySelector from '../desktop/currencySelector';
+import LanguageSelector from '../desktop/languageSelector';
 import Logo from './logo';
-import Analytics from 'Utils/analytics';
-import CategoryUtils from 'Utils/categoryUtils';
+import CategoryUtils, { showCategories } from 'Utils/categoryUtils';
 import HeaderLoginBoxWrapper from '../desktop/headerLoginBoxWrapper';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
-import Gen from 'Utils/gen';
+import Gen, { checkIfClassNameExistsInList } from 'Utils/gen';
 import EnvUtils from 'Utils/envUtils';
-import { checkIfClassNameExistsInList } from 'Utils/domUtils';
 
 class HeaderElements extends React.Component {
 	state = {
@@ -61,7 +53,7 @@ class HeaderElements extends React.Component {
 		if (!EnvUtils.isServer()) {
 			const observer = new MutationObserver(
 				(mutationsList, observerRef) => {
-					mutationsList.forEach((mutation) => {
+					mutationsList.forEach(mutation => {
 						const removedNodes = mutation.removedNodes;
 						if (
 							mutation.type === 'childList' &&
@@ -167,17 +159,6 @@ class HeaderElements extends React.Component {
 		)}?sort-type=${SORT_TYPE.POPULARITY}`;
 	};
 
-	getFeedClickUrl = () => {
-		const { currentCityCode, paramLang } = this.props;
-		if (currentCityCode) {
-			const langPrefix = paramLang ? `/${paramLang}` : '';
-			return `${getBaseUrl()}${langPrefix}/cities/${getWebPathString(
-				currentCityCode,
-			)}`;
-		}
-		return getBaseUrl();
-	};
-
 	getCurrencyLanguageText = () => {
 		const {
 			currencyCode,
@@ -193,10 +174,6 @@ class HeaderElements extends React.Component {
 			'USD';
 		const languageText =
 			languageMap.getIn([languageCode, 'displayName']) || 'Language';
-		Analytics.sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.CURRENCY,
-			value: currencyText,
-		});
 		return (
 			<div className='currency-dropdown'>
 				<span>
@@ -222,12 +199,12 @@ class HeaderElements extends React.Component {
 		const categories = superCategories || categoriesList;
 		return categories
 			.filter(
-				(cat) =>
+				cat =>
 					!filterCategoryIds ||
 					filterCategoryIds.contains(cat.get('id').toString()),
 			)
 			.slice(0, numCategories)
-			.map((item) => (
+			.map(item => (
 				<Link
 					href={`${
 						paramLang ? '/[lang]' : ''
@@ -283,7 +260,7 @@ class HeaderElements extends React.Component {
 				to={this.getCollectionsClickUrl()}
 				className={`header-element-wrapper block headout-picks-popup-div${
 					currentCityCode ? ' browse-by-categories-popup' : ''
-				} ${currentPage === PAGE_TYPES.COLLECTIONS ? 'selected' : ''}`}
+				} ${currentPage === PAGE_TYPE.COLLECTION ? 'selected' : ''}`}
 				text={text}
 				isLink={false}
 				key='headout-picks'
@@ -310,7 +287,7 @@ class HeaderElements extends React.Component {
 			>
 				<a
 					className={`header-element-wrapper block ${
-						currentPage === PAGE_TYPES.TOUR_LIST ? 'selected' : ''
+						currentPage === PAGE_TYPE.COLLECTION ? 'selected' : ''
 					}`}
 				>
 					<div className='header-element'>
@@ -347,7 +324,7 @@ class HeaderElements extends React.Component {
 		this.scrollAction(window.scrollY);
 	};
 
-	scrollAction = (scrollPos) => {
+	scrollAction = scrollPos => {
 		const { headerClass } = this.state;
 		const shrinkHeaderClass = 'shrink-header';
 		this.isScrollIncreasing = scrollPos > this.scrollPos;
@@ -378,13 +355,14 @@ class HeaderElements extends React.Component {
 		}
 	};
 
-	checkIfSearchPage = (props) => props.currentPage === PAGE_TYPES.SEARCH_LIST;
+	checkIfSearchPage = props => props.currentPage === PAGE_TYPE.SEARCH;
 
 	shouldHideHeader = () => {
 		const { currentPage, location } = this.props;
 		return (
 			isBookingFlowPage({ currentPage, location }) ||
-			doesCurrentRouteIncludeString('help', location) ||
+			doesCurrentRouteIncludeString('/help', location) ||
+			doesCurrentRouteIncludeString('/book/', location) ||
 			doesCurrentRouteIncludeString('buy-gift-credits', location) ||
 			doesCurrentRouteIncludeString('post-covid', location) ||
 			doesCurrentRouteIncludeString(
@@ -416,6 +394,8 @@ class HeaderElements extends React.Component {
 			query,
 			paramLang,
 			currentCityCode,
+			showDownloadHeadoutApp,
+			showSearch,
 		} = this.props;
 		const { headerClass } = this.state;
 		return (
@@ -430,16 +410,18 @@ class HeaderElements extends React.Component {
 										constructCityURL(currentCityCode)
 									}
 								/>
-								<div className='city-search-box-wrapper'>
-									<CitySelectorSearchStrip
-										searchLocation={SEARCH_LOCATION.TOP}
-										onCityChange={this.cityChange}
-										host={host}
-										location={location}
-										query={query}
-										lang={paramLang}
-									/>
-								</div>
+								<Conditional if={showSearch}>
+									<div className='city-search-box-wrapper'>
+										<CitySelectorSearchStrip
+											searchLocation={SEARCH_LOCATION.TOP}
+											onCityChange={this.cityChange}
+											host={host}
+											location={location}
+											query={query}
+											lang={paramLang}
+										/>
+									</div>
+								</Conditional>
 							</div>
 							<div className='right'>
 								<HeaderLoginBoxWrapper showWishlist={true} />
@@ -485,7 +467,7 @@ class HeaderElements extends React.Component {
 										/>
 									</div>
 								</HoverLink>
-								<Conditional if={!isWhitelabel({ host })}>
+								<Conditional if={showDownloadHeadoutApp}>
 									<HoverLink
 										className={
 											'header-element-wrapper block app-div extra-settings-popup-div app-popup-div'
@@ -529,6 +511,8 @@ HeaderElements.propTypes = {
 	languageMap: PropTypes.object,
 	citiesMap: PropTypes.object,
 	host: PropTypes.string.isRequired,
+	showDownloadHeadoutApp: PropTypes.bool.isRequired,
+	showSearch: PropTypes.bool.isRequired,
 };
 
 const mapStateToProps = (state, ownProps) => {
@@ -549,17 +533,17 @@ const mapStateToProps = (state, ownProps) => {
 			StateUtils.getCategoryIdsByCityCode(state, currentCityCode) ||
 			new List();
 		superCategories = superCategoryIds
-			.map((x) => StateUtils.getCategory(state, x) || null)
-			.filter((x) => x !== null)
+			.map(x => StateUtils.getCategory(state, x) || null)
+			.filter(x => x !== null)
 			.slice(0, 11);
 		categories = categoryIds
-			.map((x) => StateUtils.getCategory(state, x) || null)
-			.filter((x) => x !== null);
+			.map(x => StateUtils.getCategory(state, x) || null)
+			.filter(x => x !== null);
 	} else {
 		categoryIds = StateUtils.getAllCategoryIds(state) || new List();
 		categories = categoryIds
-			.map((x) => StateUtils.getCategory(state, x) || null)
-			.filter((x) => x !== null);
+			.map(x => StateUtils.getCategory(state, x) || null)
+			.filter(x => x !== null);
 	}
 	// limit categories to 16 max
 	categories = categories.slice(0, 16);
@@ -584,6 +568,10 @@ const mapStateToProps = (state, ownProps) => {
 		host: StateUtils.getHost(state),
 		landingUrl: StateUtils.getUserLandingUrl(state),
 		isBot: StateUtils.isBot(state),
+		showDownloadHeadoutApp: getDomainConfig(state, [
+			'showDownloadHeadoutApp',
+		]),
+		showSearch: getDomainConfig(state, ['showSearch']),
 	};
 };
 

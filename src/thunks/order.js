@@ -9,7 +9,7 @@ import {
 import fetch from 'Utils/fetchWrapper';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 import LogUtils from 'Utils/logUtils';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 import { getPutRequest } from 'Utils/fetchUtils';
 
 export const fetchOrderDetails = id => dispatch => {

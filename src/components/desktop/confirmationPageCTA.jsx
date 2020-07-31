@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSVG from '../core/common/embedSVG';
+import EmbedSVG from '../common/embedSVG';
 import { openChat } from 'Utils/chatUtils';
 import { strings } from 'Constants/strings';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const ConfirmationPageCTA = ({ phoneNumber, email }) => {
 	const ctaSvg = require('Static/svg/confirmation-page-cta.svg');

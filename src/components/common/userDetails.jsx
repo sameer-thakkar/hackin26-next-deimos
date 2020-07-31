@@ -4,7 +4,7 @@ import InputFieldAnimated from './inputFieldAnimated';
 import InputFieldValidated from './inputFieldValidated';
 import ValidationUtils from 'Utils/validationUtils';
 
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from './localizedTags/localizedSpan';
 /* Const */
 import { strings } from 'Constants/strings';
 

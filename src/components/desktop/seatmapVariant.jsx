@@ -1,38 +1,27 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { browserHistory } from 'react-router';
-import { Cookies, withCookies } from 'react-cookie';
+import Router from 'next/router';
+import withCookies from 'HOC/withCookies';
 import { fromJS } from 'immutable';
-import EnvUtils from 'Utils/envUtils';
 import SeatmapVariantBase from '../common/seatmapVariant';
 import SeatmapTimeSelection from './seatmapTimeSelection';
-import { notify } from 'Components/core/common/notify';
+import { notify } from '../common/notify';
 import DatePickerSmall from '../common/datePickerSmall';
 import DateUtils from 'Utils/dateUtils';
-import EmbedSvg from '../core/common/embedSVG';
+import EmbedSvg from '../common/embedSVG';
 import FilterTime from './filterTime';
 import Logo from 'Containers/common/logo';
-import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import { bookingFlowPush } from 'Utils/bookingFlowUtils';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
-
-if (!EnvUtils.isServer()) {
-	require('Less/desktop/seatmap-time-selection.less');
-	require('Less/desktop/seatmap-time-selection-depriciated.less');
-}
+import BookingSvg from 'Static/svg/booking-page.svg';
 
 class SeatmapVariant extends SeatmapVariantBase {
 	static propTypes = {
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
 	};
 
-	svg = require('Static/svg/booking-page.svg');
-
-	componentDidMount() {
-		super.componentDidMount();
-	}
-
 	onGoBackClicked = () => {
-		browserHistory.goBack();
+		Router.back();
 	};
 
 	removedSeatWithId = id => {
@@ -65,12 +54,8 @@ class SeatmapVariant extends SeatmapVariantBase {
 		const {
 			product: { id },
 		} = this.props;
-		browserHistory.push(
-			getBookingFlowUrl({
-				productId: id,
-				stage: BOOKING_FLOW_STAGE.SEATMAP_SELECT,
-			}),
-		);
+		const stage = BOOKING_FLOW_STAGE.SEATMAP_SELECT;
+		bookingFlowPush({ id, stage });
 	};
 
 	render() {
@@ -91,6 +76,7 @@ class SeatmapVariant extends SeatmapVariantBase {
 			<div className='product-booking-wrapper'>
 				<div className='booking-page-header'>
 					<img
+						alt='banner'
 						className='product-image-top-banner'
 						role='presentation'
 						src={this.getProductImage()}
@@ -104,7 +90,7 @@ class SeatmapVariant extends SeatmapVariantBase {
 							>
 								<EmbedSvg
 									className='go-back'
-									path={this.svg}
+									path={BookingSvg}
 									symbolID='long-right-arrow'
 								/>
 								<h1 className='product-name'>{name}</h1>
@@ -123,7 +109,7 @@ class SeatmapVariant extends SeatmapVariantBase {
 								</span>
 								<EmbedSvg
 									className='booking-slot-date-edit'
-									path={this.svg}
+									path={BookingSvg}
 									symbolID='pencil-edit'
 								/>
 							</div>

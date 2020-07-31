@@ -1,24 +1,20 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import exitIntentDetector from 'ouibounce';
 import StateUtils from 'Utils/stateUtils';
-import Analytics from 'Utils/analytics';
-import ProductUtils from 'Utils/productUtils';
 import ExitIntentExpUtils from 'Utils/exitIntentExperimentUtils';
 import ImageModal from 'Components/desktop/imageModal';
 import TitleSelectScreen from 'Components/desktop/titleSelectScreen';
 import TimeSelectorWrapper from './timeSelectorWrapper';
 import DateSelector from './dateSelector';
 import SvgVariantWrapper from './svgVariantWrapper';
-import loaderUntilDeferred from 'Components/core/common/loaderUntilDeferred';
-import PageLoader from 'Components/core/common/pageLoader';
-import { BOOKING_FLOW_TYPE } from 'Constants/constants';
-import CheckoutHeader from 'Containers/desktop/checkoutHeader';
-import { BOOKING_FLOW_STAGES_WITH_HEADER } from 'Constants/constants';
+import { PAGE_TYPE } from 'Constants/constants';
+import CheckoutHeader from './headerBookingFlow';
+import { trackPageView } from 'Utils/analytics';
 
-class svgVariantScreen extends React.PureComponent {
+class SvgVariantScreen extends React.Component {
 	static propTypes = {
 		id: PropTypes.string.isRequired,
 		product: PropTypes.object.isRequired,
@@ -32,50 +28,16 @@ class svgVariantScreen extends React.PureComponent {
 	};
 
 	componentDidMount = () => {
-		Analytics.sendPageView({ pageType: Analytics.PageTypes.SELECT_SCREEN });
+		trackPageView({
+			pageType: PAGE_TYPE.VARIANT,
+		});
 		exitIntentDetector(
 			false,
 			ExitIntentExpUtils.getOnMouseExitBehaviourConfig(this),
 		);
 	};
 
-	componentDidUpdate(prevProps) {
-		const { booking } = this.props;
-		const { selectedTime, selectedDate } = booking;
-		if (
-			selectedTime !== prevProps.booking.get('selectedTime') ||
-			selectedDate !== prevProps.booking.get('selectedDate')
-		) {
-			this.sendAnalyticsEvent();
-		}
-	}
-
-	sendAnalyticsEvent = () => {
-		const { id, booking, pricing } = this.props;
-		const { selectedTime, selectedDate } = booking;
-		if (selectedTime && selectedTime) {
-			const structuredVariantList = ProductUtils.getStructuredVariantList(
-				selectedDate,
-				selectedTime,
-				pricing,
-			);
-			// Analytics Desktop Events # Experience Selected: SVG FLOW
-			Analytics.trackEvent({
-				eventName: 'Experience Selected',
-				tourGroupID: id,
-				date: selectedDate,
-				time: selectedTime,
-				variantList: structuredVariantList,
-				flowType: BOOKING_FLOW_TYPE.SVG,
-			});
-		}
-	};
-	shouldShowDesktopHeader = stage =>
-		BOOKING_FLOW_STAGES_WITH_HEADER.includes(stage);
-
 	render() {
-		const { id } = this.props;
-
 		return (
 			<div className={`desktop-booking-flow-entry-wrapper pad-top`}>
 				<CheckoutHeader />
@@ -89,7 +51,7 @@ class svgVariantScreen extends React.PureComponent {
 								</div>
 								<div className='wrap-with-title time-wrap'>
 									<TitleSelectScreen text='Showtime' />
-									<TimeSelectorWrapper id={id} />
+									<TimeSelectorWrapper id={this.props.id} />
 								</div>
 							</div>
 						</div>
@@ -110,15 +72,15 @@ class svgVariantScreen extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => ({
-	id: ownProps.params.id,
-	pricing: StateUtils.getPricing(state, ownProps.params.id),
-	product: StateUtils.getProduct(state, ownProps.params.id),
-	booking: StateUtils.getBooking(state, ownProps.params.id),
+	id: ownProps.router.query.id,
+	pricing: StateUtils.getPricing(state, ownProps.router.query.id),
+	product: StateUtils.getProduct(state, ownProps.router.query.id),
+	booking: StateUtils.getBooking(state, ownProps.router.query.id),
 	host: StateUtils.getHost(state),
 });
 
-const svgVariantScreenPage = withRouter(
-	connect(mapStateToProps, null)(svgVariantScreen),
+const SvgVariantScreenPage = withRouter(
+	connect(mapStateToProps, null)(SvgVariantScreen),
 );
-const DeferredPageComp = loaderUntilDeferred(svgVariantScreenPage, PageLoader);
-export default DeferredPageComp;
+
+export default SvgVariantScreenPage;

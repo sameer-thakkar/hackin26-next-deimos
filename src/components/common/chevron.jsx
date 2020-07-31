@@ -48,7 +48,7 @@ const StyledChevron = styled.div`
 	}
 `;
 
-const Chevron = (props) => <StyledChevron {...props}></StyledChevron>;
+const Chevron = props => <StyledChevron {...props}></StyledChevron>;
 
 Chevron.prototype = {
 	isActive: PropTypes.bool.isRequired,

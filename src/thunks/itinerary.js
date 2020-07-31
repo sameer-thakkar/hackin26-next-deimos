@@ -19,8 +19,12 @@ import {
 	setUserFieldValues,
 } from 'Actions/booking';
 import LogUtils from 'Utils/logUtils';
-import { notify } from 'Components/core/common/notify';
-import { FIELD_NAME, PAGE_TYPES } from 'Constants/constants';
+import { notify } from 'Components/common/notify';
+import {
+	FIELD_NAME,
+	GIFT_CARD_USER_FIELDS,
+	PAGE_TYPE,
+} from 'Constants/constants';
 import { changePage } from 'Actions/page';
 import StateUtils from 'Utils/stateUtils';
 import { setMicroauthDetails } from 'Actions/microauth';
@@ -47,9 +51,13 @@ const hydrateApplicationState = ({ json, lang, piid, callback }) => (
 		guestNumbers,
 		bookingUserFields: userDetails,
 		seatmap: isSeatmap,
+		cashbackProduct,
 	} = bookings[0];
-	const itineraryDetails = { ...json, secureId: piid };
-
+	const itineraryDetails = {
+		...json,
+		secureId: piid,
+		totalCashback: cashbackProduct,
+	};
 	let selectionMap = new Map({});
 	let groupSize = 0;
 	const groupData = guestNumbers.find(item => item.type === 'GROUP');
@@ -92,10 +100,16 @@ const hydrateApplicationState = ({ json, lang, piid, callback }) => (
 	const phone = userDetails[0].find(
 		item => item.tourUserFieldType.name === FIELD_NAME.PHONE,
 	).value;
+	const gifteeEmailAddress =
+		userDetails[0].find(
+			item => item.name === GIFT_CARD_USER_FIELDS.EMAIL,
+		) &&
+		userDetails[0].find(item => item.name === GIFT_CARD_USER_FIELDS.EMAIL)
+			.value;
 	const couponCode = coupon ? coupon.code : null;
 	LocalStore.write('appliedCouponCode', couponCode);
 
-	const userFieldValues = { name, email, phone };
+	const userFieldValues = { name, email, phone, gifteeEmailAddress };
 	dispatch(decrementAPICount());
 	dispatch(resetBookingStore({ id }));
 	dispatch(setItineraryDetails({ id, itineraryDetails }));
@@ -118,22 +132,17 @@ const hydrateApplicationState = ({ json, lang, piid, callback }) => (
 					]),
 				}),
 			);
-			dispatch(changePage(PAGE_TYPES.BOOKING));
+			dispatch(changePage(PAGE_TYPE.BOOKING));
 			dispatch(setBookingLang({ id, lang }));
-			dispatch(setBookingDate({ id, date }, false));
-			dispatch(setBookingTime({ id, time }, false));
+			dispatch(setBookingDate({ id, date }));
+			dispatch(setBookingTime({ id, time }));
+			dispatch(setBookingTourId({ id, tourId: Number(variantId) }));
 			dispatch(
-				setBookingTourId({ id, tourId: Number(variantId) }, false),
-			);
-			dispatch(
-				setBookingPeople(
-					{
-						id,
-						pricing: StateUtils.getPricing(getState(), id),
-						people,
-					},
-					false,
-				),
+				setBookingPeople({
+					id,
+					pricing: StateUtils.getPricing(getState(), id),
+					people,
+				}),
 			);
 			dispatch(setUserFieldValues({ id, userFieldValues }));
 			dispatch(setBookingSeatMap({ id, seatMapInfo }));

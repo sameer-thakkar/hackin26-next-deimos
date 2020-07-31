@@ -1,10 +1,8 @@
 /* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
-
 /* Components/Containers */
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-
+import LSpan from './localizedTags/localizedSpan';
 /* Constants */
 import { strings } from 'Constants/strings';
 

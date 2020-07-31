@@ -4,7 +4,7 @@ import TimerBannerDesktop from 'Components/desktop/timerBanner';
 import TimerBannerMobile from 'Components/mobile/timerBanner';
 import PlatformUtils from 'Utils/platformUtils';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
-import { PAGE_TYPES } from 'Constants/constants';
+import { PAGE_TYPE } from 'Constants/constants';
 
 const shouldShowTimerBannerDesktop = location => {
 	return (
@@ -19,8 +19,8 @@ const shouldShowTimerBannerMobile = location =>
 
 const shouldShowTimerBanner = ({ currentPage }) => {
 	return !(
-		currentPage === PAGE_TYPES.CITY_FEED ||
-		currentPage === PAGE_TYPES.NON_CITY_FEED
+		currentPage === PAGE_TYPE.CITY_FEED ||
+		currentPage === PAGE_TYPE.NON_CITY_FEED
 	);
 };
 

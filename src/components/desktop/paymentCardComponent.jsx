@@ -1,28 +1,29 @@
 import React from 'react';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import PaymentCardComponentBase from '../common/paymentCardComponent';
 import { strings } from 'Constants/strings';
-import { mapStateToProps, mapDispatchToProps } from 'Utils/mappedProps';
+import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 
 import {
 	Container,
 	ContainerItem,
-	TextBlock as Text,
 	FormElement,
-	Input,
 	Image,
+	Input,
+	TextBlock as Text,
 } from '@headout/aer';
 
-import creditFront from 'Static/svg/desktop/credit-front';
-import creditCVV from 'Static/svg/desktop/credit-cvv';
-import mastercard from 'Static/svg/desktop/mastercard';
-import visa from 'Static/svg/desktop/visa';
-import diners from 'Static/svg/desktop/diners';
-import amex from 'Static/svg/desktop/amex';
-import discover from 'Static/svg/desktop/discover';
+import creditFront from 'Static/svg/desktop/credit-front.svg';
+import creditCVV from 'Static/svg/desktop/credit-cvv.svg';
+import mastercard from 'Static/svg/desktop/mastercard.svg';
+import visa from 'Static/svg/desktop/visa.svg';
+import diners from 'Static/svg/desktop/diners.svg';
+import amex from 'Static/svg/desktop/amex.svg';
+import discover from 'Static/svg/desktop/discover.svg';
 import PaymentUtils from 'Utils/paymentUtils';
 import ImageUtils from 'Utils/imageUtils';
+
 class PaymentCardComponentElements extends PaymentCardComponentBase {
 	icon = creditFront;
 
@@ -80,17 +81,12 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 
 	validateCardCVV = () => {
 		const { cvv } = this.props.paymentCard;
-
 		if (cvv.length < 1 && !this.props.forceValidate) {
 			this.cardCVVError = null;
 			this.forceUpdate();
 			return;
 		}
-
 		this.cardCVVError = cvv.length < 3 ? strings.CPUD_MIN_CVV_ERROR : null;
-
-		this.sendCheckoutAnalyticEvents();
-
 		if (!this.props.forceValidate) {
 			this.forceUpdate();
 		}
@@ -145,11 +141,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 		return (
 			<Container direction='col' tailwind='mt-4'>
 				<ContainerItem>
-					<Container
-						tailwind='w-full'
-						direction='col'
-						tailwind='w-full'
-					>
+					<Container tailwind='w-full' direction='col'>
 						<Text size='2' weight='bold' color='davy-grey'>
 							{strings.PMP_HOLDER_NAME.title}
 						</Text>
@@ -302,7 +294,9 @@ const connectPaymentCardComponent = connect(
 	mapStateToProps,
 	mapDispatchToProps,
 );
+
 const createTermsOfUsePage = comp => connectPaymentCardComponent(comp);
+
 const PaymentCardComponent = withRouter(
 	createTermsOfUsePage(PaymentCardComponentElements),
 );

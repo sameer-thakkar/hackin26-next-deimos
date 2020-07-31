@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import { OrderedMap } from 'immutable';
 import moment from 'moment';
@@ -15,11 +15,11 @@ import { setBookingDate } from 'Actions/booking';
 /* Components */
 import DateBig from 'Components/common/dateBig';
 import DatePickerBigBase from 'Components/common/datePickerBig';
-import EmbedSvg from 'Components/core/common/embedSVG';
-import Loader from 'Components/core/common/pageLoader';
+import EmbedSvg from 'Components/common/embedSVG';
+import Loader from 'Components/common/pageLoader';
 import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import Conditional from 'Components/core/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import Conditional from 'Components/common/conditional';
 /* Constants */
 import { strings } from 'Constants/strings';
 
@@ -93,6 +93,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 			isGetTicketsClicked,
 			onDateSelected,
 			onClose,
+			router
 		} = this.props;
 		const { id } = booking;
 		onDateSelected({ id, date: dateString });
@@ -104,6 +105,9 @@ class BookingCalendarPopup extends DatePickerBigBase {
 				id,
 				pricing,
 				booking.set('selectedDate', dateString),
+				{
+					lang: router.query.lang
+				}
 			);
 		}
 	};
@@ -297,4 +301,5 @@ const BookingCalendar = withRouter(
 		mapDispatchToProps,
 	)(enhanceWithClickOutside(BookingCalendarPopup)),
 );
+
 export default BookingCalendar;

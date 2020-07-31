@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Container, FormElement, Input, ContainerItem } from '@headout/aer';
+import { Container, ContainerItem, FormElement, Input } from '@headout/aer';
 import { HELP_PAGE } from 'Constants/constants';
 
 const FormInputs = props => {

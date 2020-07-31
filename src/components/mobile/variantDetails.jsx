@@ -11,13 +11,10 @@ import EnvUtils from 'Utils/envUtils';
 import AvailabilityText from './availabilityText';
 import DurationText from './durationText';
 import OpenCloseTime from './openCloseTime';
-import EmbedSVG from 'Components/core/common/embedSVG';
+import EmbedSVG from '../common/embedSVG';
 // Constants
 import { INVENTORY_STRUCTURE, INVENTORY_TYPE } from 'Constants/constants';
-
-if (!EnvUtils.isServer()) {
-	require('Less/mobile/variant-details.less');
-}
+import DateUtils from 'Utils/dateUtils';
 
 class VariantDetails extends React.PureComponent {
 	static propTypes = {
@@ -27,6 +24,7 @@ class VariantDetails extends React.PureComponent {
 		inventoryStructure: PropTypes.string,
 		showStartTimeInfo: PropTypes.bool,
 		isSeatmapFlow: PropTypes.bool,
+		showTimezone: PropTypes.bool,
 	};
 
 	constructor(props) {
@@ -74,23 +72,28 @@ class VariantDetails extends React.PureComponent {
 			*/
 			return null;
 		}
+		const { showTimezone } = this.props;
+		const timeZone = showTimezone ? DateUtils.getLocalTimezoneSuffix() : '';
+
 		return (
 			<OpenCloseTime
 				startTime={startTime}
 				endTime={endTime}
 				inventoryType={inventoryType}
+				timezoneSuffix={timeZone}
 			/>
 		);
 	};
 
 	getShowStartTimeInfo = startTime => {
-		const { showStartTimeInfo } = this.props;
+		const { showStartTimeInfo, showTimezone } = this.props;
+		const timeZone = showTimezone ? DateUtils.getLocalTimezoneSuffix() : '';
 		if (showStartTimeInfo) {
 			return (
 				<div className='tour-info-text'>
 					<EmbedSVG path={this.bookingPageSvg} symbolID='time-icon' />
 					<span className='info-text'>
-						{`Your starting time: ${startTime}`}
+						{`Your starting time: ${startTime}${timeZone}`}
 					</span>
 				</div>
 			);

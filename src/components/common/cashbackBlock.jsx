@@ -1,18 +1,18 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Image } from '@headout/aer';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from 'Components/common/conditional';
 import ProductUtils, { getCashbackString } from 'Utils/productUtils';
 import { showCashbackInfoSection } from 'Utils/hostUtils';
 import CheckoutSvg from 'Static/svg/desktop/checkoutPage.svg';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import LoginWrapper from 'Components/common/loginWrapper';
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import ImageUtils from 'Utils/imageUtils';
-import EmbedSVG from 'Components/core/common/embedSVG';
+import EmbedSVG from 'Components/common/embedSVG';
 
-const cashWings = (isProductPage) => (
+const cashWings = isProductPage => (
 	<Image
 		src={ImageUtils.getImgixUrl({
 			url: !isProductPage
@@ -25,7 +25,7 @@ const cashWings = (isProductPage) => (
 	/>
 );
 
-export const CashbackBlock = (props) => {
+export const CashbackBlock = props => {
 	const { product, cookies, host, user, isProductPage } = props;
 	const cashbackText = (
 		<div className='tooltip-container'>

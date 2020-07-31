@@ -1,5 +1,5 @@
 import React from 'react';
-import EmbedSvg from '../core/common/embedSVG';
+import EmbedSvg from '../common/embedSVG';
 import smoothScroll from 'Utils/scrollUtils';
 
 const ScrollToMarker = () => {

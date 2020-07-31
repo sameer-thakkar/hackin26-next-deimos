@@ -1,18 +1,18 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import Modal from 'Components/core/common/modal';
+import Modal from 'Components/common/modal';
 import LoginWrapper from 'Components/common/loginWrapper';
 import { strings } from 'Constants/strings';
-import LH2 from 'Components/core/common/localizedTags/localizedHeading2';
-import EmailLoginBox from 'Containers/common/emailLoginBox';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import EmailLoginBox from './emailLoginBox';
 import LoginEmailSent from 'Components/common/loginEmailSent';
-import EmbedSVG from 'Components/core/common/embedSVG';
+import EmbedSVG from 'Components/common/embedSVG';
 import AlertSvg from 'Static/svg/alert.svg';
-import LP from 'Components/core/common/localizedTags/localizedParagraph';
+import LP from 'Components/common/localizedTags/localizedParagraph';
 import PlatformUtils from 'Utils/platformUtils';
-import Conditional from 'Components/core/common/conditional';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { closeLoginModal } from 'Actions/user';
 import StateUtils from 'Utils/stateUtils';
 

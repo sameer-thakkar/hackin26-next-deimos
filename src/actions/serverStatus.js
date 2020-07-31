@@ -1,4 +1,4 @@
-import { ActionTypes } from './actions';
+import { ActionTypes } from 'Actions/actions';
 
 export const setServerPageStatus = (pageUrl, statusCode, info = '') => ({
 	type: ActionTypes.SET_SERVER_PAGE_STATUS,

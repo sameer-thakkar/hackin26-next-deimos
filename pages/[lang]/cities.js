@@ -1,21 +1,18 @@
 /* Node Dependencies */
 import React from 'react';
-
 /* Components/Containers */
 import CitiesPageDesktop from 'Containers/desktop/citiesPage';
 import CitiesPageMobile from 'Containers/mobile/citiesPage';
-
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentUrl, getBaseUrl } from 'Utils/urlUtils';
+import { getBaseUrl, getCurrentUrl } from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
-import { getWhitelistedCategoryUrl } from 'Utils/hostUtils';
+import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { redirectTo } from 'Utils/redirectUtils';
-
 /* Redux Store/Thunks */
 import { fetchCities } from 'Thunks/city';
 
-const CitiesPage = (props) => {
+const CitiesPage = props => {
 	return PlatformUtils.isDesktop() ? (
 		<CitiesPageDesktop {...props} />
 	) : (
@@ -24,6 +21,9 @@ const CitiesPage = (props) => {
 };
 
 CitiesPage.getInitialProps = async ({ store, req, res, query }) => {
+	const getCanonicalUrl = () => `${getBaseUrl()}`;
+	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
+
 	if (!PlatformUtils.isDesktop()) {
 		/* PrePush Server Functions */
 		const host = StateUtils.getHost(store.getState());
@@ -33,14 +33,12 @@ CitiesPage.getInitialProps = async ({ store, req, res, query }) => {
 		}
 
 		/* PreRender Server Functions */
-		const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 		await store.dispatch(fetchCities());
 		const getTitle = () => 'Experience the world with Headout';
 		/* eslint-disable max-len */
 		const getMetaDescription = () =>
 			'Hand-picked experiences that you can browse & book on Headout in  New York, Las Vegas, San Francisco, Los Angeles, Dubai, Abu Dhabi, London, Orlando, Hawaii, Paris, Rome, Amsterdam, Barcelona, Madrid,. ✔ Best Price Guaranteed  ✔ No hidden fees/taxes ✔ Last-minute deals ✔ User reviews ✔ Hassle-free booking process ✔ 24x7 Customer Support';
 		/* eslint-enable max-len */
-		const getCanonicalUrl = () => `${getBaseUrl()}`;
 		return {
 			params: query,
 			helmetFunctions: {
@@ -51,7 +49,12 @@ CitiesPage.getInitialProps = async ({ store, req, res, query }) => {
 			},
 		};
 	}
-	return {};
+	return {
+		helmetFunctions: {
+			canonicalUrl: getCanonicalUrl(),
+			currentUrl,
+		},
+	};
 };
 
 export default CitiesPage;

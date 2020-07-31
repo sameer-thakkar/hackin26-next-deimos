@@ -1,9 +1,7 @@
 /* Node Dependencies */
 import React from 'react';
-
 /* Components/Containers */
 import PrivacyPolicy from 'Containers/common/privacyPolicyPage';
-
 /* Utilities */
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getBaseUrl } from 'Utils/urlUtils';

@@ -1,23 +1,22 @@
 import Router from 'next/router';
-import { getWhitelistedCategoryUrl } from 'Utils/hostUtils';
-import StateUtils from 'Utils/stateUtils';
-import { getBaseUrl } from 'Utils/urlUtils';
-
+import StateUtils from './stateUtils';
+import { getBaseUrl } from './urlUtils';
 import {
 	ACTIVE_LANGUAGE_CODES,
 	BANNER_NON_CITY_KEY,
 	BANNERS_PLATFORM,
-	PAGE_TYPES,
+	PAGE_TYPE,
 	SORT_TYPE,
 } from 'Constants/constants';
 import { changePage } from 'Actions/page';
 import { fetchSuperCategoriesAll } from 'Thunks/category';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchBanners } from 'Thunks/banner';
-import PlatformUtils from 'Utils/platformUtils';
-import Analytics from 'Utils/analytics';
+import PlatformUtils from './platformUtils';
+import { trackPageView } from './analytics';
+import { getWhitelistedCategoryUrl } from './categoryUtils';
 
-const getMetaTags = () => {
+export const getMetaTags = () => {
 	const tags = ACTIVE_LANGUAGE_CODES.map(lang => {
 		return {
 			rel: 'alternate',
@@ -35,29 +34,26 @@ const getMetaTags = () => {
 	return tags;
 };
 
-const getTitle = () =>
+export const getTitle = () =>
 	'Headout: Discover Attractions, Activities & Events In Your City';
 
-const getCanonicalUrl = ({ params: { lang } }) => {
+export const getCanonicalUrl = ({ params: { lang } }) => {
 	const langPrefix = lang && lang.toUpperCase() !== 'EN' ? `/${lang}` : ``;
 	return `${getBaseUrl()}${langPrefix}`;
 };
 
-const getMetaDescription = () =>
+export const getMetaDescription = () =>
 	'Explore and book the top attractions, sightseeing tours, events ' +
 	'and things to do in your city. Get exclusive discounts and ' +
 	'priority access with Headout.';
 
-const sendHomePageViewEvent = () => {
-	Analytics.trackEvent({
-		eventName: 'Home Page Viewed',
-	});
-	Analytics.sendPageView({
-		pageType: PAGE_TYPES.NON_CITY_FEED_SCREEN,
+export const sendHomePageViewEvent = () => {
+	trackPageView({
+		pageType: PAGE_TYPE.HOME,
 	});
 };
 
-const mapStateToProps = (state, ownProps) => ({
+export const mapStateToProps = (state, ownProps) => ({
 	cityCodes: StateUtils.getDiscoverableCityCodes(state),
 	citiesMap: StateUtils.getCitiesMap(state),
 	categoryMap: StateUtils.getCategoryMap(state),
@@ -76,9 +72,9 @@ const mapStateToProps = (state, ownProps) => ({
 	paramLang: ownProps.params && ownProps.params.lang,
 });
 
-const mapDispatchToProps = (dispatch, ownProps) => ({
+export const mapDispatchToProps = (dispatch, ownProps) => ({
 	onMountDispatch() {
-		dispatch(changePage(PAGE_TYPES.NON_CITY_FEED));
+		dispatch(changePage(PAGE_TYPE.HOME));
 		dispatch(fetchSuperCategoriesAll({ lang: ownProps.params.lang }));
 		// TODO: Shouldn't he hardcoded. Moreover the api call should be combined.
 		dispatch(
@@ -136,12 +132,12 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 });
 
-const mergeProps = (stateProps, dispatchProps, ownProps) => {
+export const mergeProps = (stateProps, dispatchProps, ownProps) => {
 	const onMountDispatch = () => {
 		const { host } = stateProps;
 		const redirectUrl = getWhitelistedCategoryUrl({ host });
 		if (redirectUrl) {
-			Router.replace(redirectUrl);
+			Router.replace('/category/[id]', redirectUrl);
 		}
 		dispatchProps.onMountDispatch();
 	};
@@ -150,7 +146,7 @@ const mergeProps = (stateProps, dispatchProps, ownProps) => {
 		const { host } = stateProps;
 		const redirectUrl = getWhitelistedCategoryUrl({ host });
 		if (redirectUrl) {
-			Router.replace(redirectUrl);
+			Router.replace('/category/[id]', redirectUrl);
 		}
 	};
 
@@ -161,15 +157,4 @@ const mergeProps = (stateProps, dispatchProps, ownProps) => {
 		onMountDispatch,
 		onUpdateDispatch,
 	};
-};
-
-export {
-	getMetaTags,
-	getTitle,
-	getCanonicalUrl,
-	getMetaDescription,
-	sendHomePageViewEvent,
-	mapStateToProps,
-	mapDispatchToProps,
-	mergeProps,
 };

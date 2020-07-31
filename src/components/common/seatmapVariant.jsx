@@ -1,8 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import ProductUtils from 'Utils/productUtils';
-import Analytics from 'Utils/analytics';
 import ImageUtils from 'Utils/imageUtils';
+import { trackPageView } from 'Utils/analytics';
+import { PAGE_TYPE } from 'Constants/constants';
 
 export default class SeatmapVariant extends React.Component {
 	static propTypes = {
@@ -20,7 +21,9 @@ export default class SeatmapVariant extends React.Component {
 	};
 
 	componentDidMount() {
-		this.sendPageView();
+		trackPageView({
+			pageType: PAGE_TYPE.VARIANT,
+		});
 	}
 
 	onDateChange = date => {
@@ -46,26 +49,9 @@ export default class SeatmapVariant extends React.Component {
 		this.props.onStageChange();
 	};
 
-	getCurrentSelectedVariantId() {
-		return this.props.booking.get('selectedTourId');
-	}
-
 	getProductImage() {
 		const { product } = this.props;
 		const imageUrl = ProductUtils.getPrimaryImageUrl(product);
 		return ImageUtils.getImgixImageUrlFixed(imageUrl, 400, 300, 30);
-	}
-
-	componentName = 'product-select-page';
-
-	sendPageView() {
-		const { id, name } = this.props.product;
-		Analytics.sendPageView({
-			pageType: Analytics.PageTypes.VARIANT_SCREEN,
-			properties: {
-				productId: id,
-				productName: name,
-			},
-		});
 	}
 }

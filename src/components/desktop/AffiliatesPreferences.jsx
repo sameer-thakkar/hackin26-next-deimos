@@ -1,12 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Input, DropDown } from '@headout/aer';
+import { DropDown, Input } from '@headout/aer';
 
-import { notify } from 'Components/core/common/notify';
-import Button from '../core/common/button';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import { notify } from '../common/notify';
+import Button from '../common/button';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { CURRENCY_CODES } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
 class AffiliatesPreferences extends React.Component {
 	static propTypes = {
 		user: PropTypes.object,
@@ -234,9 +235,10 @@ class AffiliatesPreferences extends React.Component {
 				<Button
 					className='apply-button'
 					onClick={this.updateMarkupDetails}
-					children={this.getButtonText()}
 					disabled={this.state.isApplying}
-				/>
+				>
+					{this.getButtonText()}
+				</Button>
 			</div>
 		) : null;
 	}

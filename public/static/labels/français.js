@@ -318,7 +318,7 @@ export const FR = {
 	CP_X_TO_Y_YEAR: '{0} à {1} ans',
 	CP_UNDER_X_YEAR: 'Moins de {0} ans',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: 'Remboursement',
+		CASHBACK: 'Get {0} Cashback',
 		COUPON_DISCOUNT: 'Coupon Réduction',
 		DISCOUNT: 'Réduction',
 		WALLET: 'Portefeuille de Credits',
@@ -337,7 +337,10 @@ export const FR = {
 	CP_SELECT_NUMBER_OF_TIX: 'Choississez le nombre de billets',
 	CP_ANY_AGE: 'Tous Ages',
 	CP_GUEST_DETAILS: 'Invités',
-	CP_VALIDATION_TEXT: 'Veuillez sélectionner au moins {0} {1}',
+	CP_VALIDATION_TEXT: {
+		SINGULAR: 'Veuillez sélectionner au moins un billet pour continuer',
+		PLURAL: 'Please select at least {0} tickets to continue',
+	},
 	CP_USER_DETAILS_FORM: 'Entrez coordonnées des invités',
 	CP_SUBTEXT_DETAILS_FORM:
 		"Si vous réservez pour quelqu'un d'autre, veuillez mentionner ses coordonnées",
@@ -725,7 +728,7 @@ export const FR = {
 	},
 	//wishListModal.jsx
 	DPWL_DESCRIPTION:
-		'{0} Cette expérience a {1} été ajoutée à votre liste de souhaits.',
+		'Cette expérience a  été ajoutée à votre liste de souhaits.',
 	DPWL_LOVE_THIS:
 		"Vous aimez ça ? Tout ce que vous avez à faire maintenant est de vous connecter à l'aide de Facebook, et nous aurons votre liste de souhaits prête en un rien de temps..",
 	DPWL_PERSONALISE:
@@ -795,7 +798,7 @@ export const FR = {
 	DCPPD_CARD_EXPIRY: 'Expire (MM/AA)',
 	// groupNumberPicker.jsx
 	/* ************** Review Page ******************* */
-	RP_REVIEWD_IN: 'Commenté dans {0}',
+	RP_REVIEWED_IN: 'Commenté dans {0}',
 	RP_SHOW_ALL_REVIEWS: 'Voir tous les avis',
 	RP_REVIEWS_FOR: 'Avis des utilisateurs pour ',
 	BROWSE_PRODUCT: 'Parcourir les Produits',
@@ -926,7 +929,7 @@ export const FR = {
 		SEATS_LEFT: 'places disponibles!',
 		SELL_OUT_SOON: 'Possiblement en rupture de stock bientôt',
 		NO_ADDITIONAL_FEE: 'Pas de frais additionnels ',
-		FREE_CANCELLATION: "Annulation Gratuite jusqu'à",
+		FREE_CANCELLATION: "Annulation Gratuite jusqu'à {0}",
 		PAPER_LESS:
 			"Pas besoin d'imprimer ! Recevez votre billet mobile sur votre téléphone ",
 		PEOPLE_WATCHING:

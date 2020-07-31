@@ -1,17 +1,20 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { browserHistory, withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import StateUtils from 'Utils/stateUtils';
-import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import {
+	bookingFlowReplace,
+	getBookingFlowRoute,
+	getBookingFlowUrl,
+} from 'Utils/bookingFlowUtils';
 import { setBookingTime, setBookingTourId } from 'Actions/booking';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 import TimeList from './timeList';
-import PageLoader from 'Components/core/common/pageLoader';
-import loaderUntilDeferred from 'Components/core/common/loaderUntilDeferred';
 import BottomBar from './bottomBar';
 import { strings } from 'Constants/strings';
 import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 class selectTimeScreen extends React.PureComponent {
 	static propTypes = {
@@ -31,30 +34,33 @@ class selectTimeScreen extends React.PureComponent {
 		const {
 			id,
 			booking: { selectedDate, selectedTourId },
-			params,
+			params: { lang },
 		} = this.props;
 		if (!selectedDate || !selectedTourId) {
-			const langPrefix = params.lang ? `/${params.lang}` : '';
-			const initUrl = getBookingFlowUrl({
-				productId: id,
-				lang: langPrefix,
-				stage: BOOKING_FLOW_STAGE.SELECT,
+			const stage = BOOKING_FLOW_STAGE.SELECT;
+			bookingFlowReplace({
+				id,
+				lang,
+				stage,
 			});
-			browserHistory.replace(initUrl);
 		}
 	}
 
 	onTimeListClose = () => {
-		const { id, params, onTimeListClose, selectedDate } = this.props;
+		const {
+			id,
+			params: { lang },
+			onTimeListClose,
+			selectedDate,
+		} = this.props;
 		onTimeListClose(id);
-		const langPrefix = params.lang ? `/${params.lang}` : '';
-		const prevUrl = getBookingFlowUrl({
-			productId: id,
-			lang: langPrefix,
-			stage: BOOKING_FLOW_STAGE.SELECT,
+		const stage = BOOKING_FLOW_STAGE.SELECT;
+		bookingFlowReplace({
+			id,
+			lang,
+			stage,
 			date: selectedDate,
 		});
-		browserHistory.replace(prevUrl);
 	};
 
 	render() {
@@ -63,14 +69,23 @@ class selectTimeScreen extends React.PureComponent {
 			selectedDate,
 			selectedTourId: selectedVariantId,
 			selectedTime,
-			params,
+			params: { lang },
 		} = this.props;
-		const langPrefix = params.lang ? `/${params.lang}` : '';
+		const stage = BOOKING_FLOW_STAGE.SELECT;
+		const subStage = BOOKING_FLOW_SUBSTAGE.PAX;
+		const nextRoute = getBookingFlowRoute({
+			lang,
+			stage,
+			subStage,
+			date: selectedDate,
+			time: selectedTime,
+			variantId: selectedVariantId,
+		});
 		const nextUrl = getBookingFlowUrl({
-			productId: id,
-			lang: langPrefix,
-			stage: BOOKING_FLOW_STAGE.SELECT,
-			subStage: BOOKING_FLOW_SUBSTAGE.PAX,
+			id,
+			lang,
+			stage,
+			subStage,
 			date: selectedDate,
 			time: selectedTime,
 			variantId: selectedVariantId,
@@ -87,6 +102,7 @@ class selectTimeScreen extends React.PureComponent {
 				<BottomBar
 					id={id}
 					show={!!selectedVariantId}
+					nextRoute={nextRoute}
 					nextUrl={nextUrl}
 					replaceUrl={true}
 				/>
@@ -96,7 +112,9 @@ class selectTimeScreen extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const id = ownProps.params.id;
+	const { query, pathname, asPath } = ownProps.router;
+	const { id } = query;
+	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const product = StateUtils.getProduct(state, id);
 	const pricing = StateUtils.getPricing(state, id);
 	const booking = StateUtils.getBooking(state, id);
@@ -107,8 +125,8 @@ const mapStateToProps = (state, ownProps) => {
 	} = StateUtils.getBooking(state, id);
 	return {
 		id,
-		params: ownProps.params,
-		location: ownProps.location,
+		params: query,
+		location,
 		product,
 		pricing,
 		booking,
@@ -125,8 +143,8 @@ const mapDispatchToProps = dispatch => ({
 	},
 });
 
-const selectTimeScreenPage = withRouter(
+const SelectTimeScreenPage = withRouter(
 	connect(mapStateToProps, mapDispatchToProps)(selectTimeScreen),
 );
-const DeferredPageComp = loaderUntilDeferred(selectTimeScreenPage, PageLoader);
-export default DeferredPageComp;
+
+export default SelectTimeScreenPage;

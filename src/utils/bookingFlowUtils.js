@@ -1,11 +1,13 @@
-import { browserHistory } from 'react-router';
-import StateUtils from './stateUtils';
-import ProductUtils from './productUtils';
-import DateUtils from './dateUtils';
+import Router from 'next/router';
+import { List, Map } from 'immutable';
 import { renderError } from 'Server/errors';
+import StateUtils from 'Utils/stateUtils';
+import ProductUtils from 'Utils/productUtils';
+import DateUtils from 'Utils/dateUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
 	ACTIVE_LANGUAGE_CODES,
+	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
@@ -14,17 +16,16 @@ import {
 	FLEXIBLE_START_TIME,
 	INVENTORY_STRUCTURE,
 	INVENTORY_TYPE,
-	PAGE_TYPES,
-	POST_CHECKOUT_STAGES,
-	PROFILE_TYPE,
 	NON_BOOKING_FLOW_REGEX,
+	PAGE_TYPE,
+	POST_CHECKOUT_STAGES,
+	PRODUCT_TAG_TYPE,
+	PROFILE_TYPE,
 } from 'Constants/constants';
-import fetch from './fetchWrapper';
-import PricingUtils from './pricingUtils';
-import { List, Map } from 'immutable';
-import Gen from './gen';
-import PlatformUtils from './platformUtils';
-import { isWhitelabel, showCashbackInfoSection } from './hostUtils';
+import fetch from 'Utils/fetchWrapper';
+import PricingUtils from 'Utils/pricingUtils';
+import Gen from 'Utils/gen';
+import PlatformUtils from 'Utils/platformUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getApiBaseUrl,
@@ -34,21 +35,147 @@ import {
 } from 'Utils/urlUtils';
 
 export const getSelectionStateQuery = ({
-	date,
-	time,
-	variantId,
-	pax,
-	couponCode,
-}) => ({
+										   date,
+										   time,
+										   variantId,
+										   pax,
+										   couponCode,
+										   isDiscountedFutures
+									   }) => ({
 	...(date && { date }),
 	...(time && { time }),
 	...(variantId && { variantId }),
 	...pax,
 	...(couponCode && { couponCode }),
+	...(isDiscountedFutures && {
+		isDiscountedFutures: isDiscountedFutures ? '1' : ''}),
 });
 
+export const getBookingFlowRoute = ({
+									lang,
+									stage,
+									date,
+									time,
+									variantId,
+									pax,
+									trackConversion,
+									source,
+									isDiscountedFutures,
+									}) => {
+	const langPrefix = lang ? '/[lang]' : '';
+	const isPostCheckoutStage = POST_CHECKOUT_STAGES.includes(stage);
+	const routeWithId = !isPostCheckoutStage ? `/book/[id]` : '';
+	const flowStage = isPostCheckoutStage ? '/confirmation' : isDiscountedFutures && !(stage && stage === BOOKING_FLOW_STAGE.CHECKOUT)  ? '' : '/[...slug]';
+	const keySuffix = isPostCheckoutStage ? '/[piid]' : '';
+	const queryString = getStringifiedQueryFromObject(
+		{
+			...getSelectionStateQuery({
+				date,
+				time,
+				variantId,
+				pax,
+				isDiscountedFutures
+			}),
+			...(trackConversion &&
+				stage === BOOKING_FLOW_STAGE.CONFIRMATION && {
+					trackConversion,
+				}),
+			...(source && { source }),
+		},
+		{ sort: false },
+	);
+	const query = queryString ? `?${queryString}` : '';
+	return `${langPrefix}${routeWithId}${flowStage}${keySuffix}${query}`;
+};
+
 export const getBookingFlowUrl = ({
-	productId,
+									  id,
+									  lang,
+									  stage,
+									  subStage,
+									  key,
+									  date,
+									  time,
+									  variantId,
+									  pax,
+									  trackConversion,
+									  source,
+									  isDiscountedFutures
+								  }) => {
+	const langPrefix = lang ? `/${lang}` : '';
+	const routeWithId = !POST_CHECKOUT_STAGES.includes(stage)
+		? `/book/${id}`
+		: '';
+	const flowSubStage = subStage ? `/${subStage}` : '';
+	const flowStage = stage ? `/${stage}${flowSubStage}` : '';
+	const keySuffix = key ? `/${key}` : '';
+	const queryString = getStringifiedQueryFromObject(
+		{
+			...getSelectionStateQuery({
+				date,
+				time,
+				variantId,
+				pax,
+				isDiscountedFutures
+			}),
+			...(trackConversion &&
+				stage === BOOKING_FLOW_STAGE.CONFIRMATION && {
+					trackConversion,
+				}),
+			...(source && { source }),
+		},
+		{ sort: false },
+	);
+	const query = queryString ? `?${queryString}` : '';
+	return `${langPrefix}${routeWithId}${flowStage}${keySuffix}${query}`;
+};
+
+export const bookingFlowPush = ({
+	id,
+	lang,
+	stage,
+	subStage,
+	key,
+	date,
+	time,
+	variantId,
+	pax,
+	trackConversion,
+	source,
+	isDiscountedFutures
+}) => {
+	const nextRoute = getBookingFlowRoute({
+		lang,
+		stage,
+		subStage,
+		date,
+		time,
+		variantId,
+		pax,
+		trackConversion,
+		source,
+		isDiscountedFutures
+	});
+	const nextUrl = getBookingFlowUrl({
+		id,
+		lang,
+		stage,
+		subStage,
+		key,
+		date,
+		time,
+		variantId,
+		pax,
+		trackConversion,
+		source,
+		isDiscountedFutures
+	});
+	console.log('push', nextRoute, nextUrl);
+	Router.push(nextRoute, nextUrl);
+};
+
+export const bookingFlowReplace = ({
+	id,
 	lang,
 	stage,
 	subStage,
@@ -60,26 +187,32 @@ export const getBookingFlowUrl = ({
 	trackConversion,
 	source,
 }) => {
-	const langPrefix = lang ? `/${lang}` : '';
-	const routeWithId = POST_CHECKOUT_STAGES.includes(stage)
-		? ''
-		: `/book/${productId}`;
-	const flowSubStage = subStage ? `/${subStage}` : '';
-	const flowStage = stage ? `/${stage}${flowSubStage}` : '';
-	const keySuffix = key ? `/${key}` : '';
-	const baseUrl = `${langPrefix}${routeWithId}${flowStage}${keySuffix}`;
-	const platformQuery = source ? `&source=${source}` : '';
-	const query = getStringifiedQueryFromObject(
-		{
-			...getSelectionStateQuery({ date, time, variantId, pax }),
-			...(trackConversion &&
-				stage === BOOKING_FLOW_STAGE.CONFIRMATION && {
-					trackConversion,
-				}),
-		},
-		{ sort: false },
-	);
-	return query ? `${baseUrl}?${query}${platformQuery}` : baseUrl;
+	const newRoute = getBookingFlowRoute({
+		lang,
+		stage,
+		subStage,
+		date,
+		time,
+		variantId,
+		pax,
+		trackConversion,
+		source,
+	});
+	const newUrl = getBookingFlowUrl({
+		id,
+		lang,
+		stage,
+		subStage,
+		key,
+		date,
+		time,
+		variantId,
+		pax,
+		trackConversion,
+		source,
+	});
+	console.log('replace', newRoute, newUrl);
+	Router.replace(newRoute, newUrl);
 };
 
 export const isBookingStageValid = stage =>
@@ -95,28 +228,32 @@ export const isFirstVisitToSecureLink = ({ itineraryDetails, stage }) =>
 	doesStageHaveASecureLink(stage) && !itineraryDetails;
 
 export const getCurrentBookingStage = location => {
-	const pathArray = location.pathname.split('/');
-	const stage = doesStageHaveASecureLink(pathArray[pathArray.length - 2])
+	let pathname = location.asPath;
+	if(pathname.indexOf('?')){
+		pathname = pathname.split('?')[0];
+	}
+	const pathArray = pathname.split('/');
+	let stage = doesStageHaveASecureLink(pathArray[pathArray.length - 2]) || pathArray.includes(BOOKING_FLOW_SUBSTAGE.PAX) || pathArray.includes(BOOKING_FLOW_SUBSTAGE.TIME)
 		? pathArray[pathArray.length - 2]
 		: pathArray[pathArray.length - 1];
 	return isBookingStageValid(stage) ? stage : '';
 };
 
-export const isBookingFlowPage = ({ currentPage, location }) =>
-	currentPage === PAGE_TYPES.BOOKING || getCurrentBookingStage(location);
+export const isBookingFlowPage = ({ currentPage, location }) => {
+	return currentPage === PAGE_TYPE.BOOKING || Boolean(getCurrentBookingStage(location));
+};
 
 export const isNonBookingFlowPage = location =>
 	NON_BOOKING_FLOW_REGEX.test(location.asPath);
 
-export const hideFooterOnMobileBookingFlow = ({ location, host }) =>
-	getCurrentBookingStage(location) !== BOOKING_FLOW_STAGE.CONFIRMATION ||
-	isWhitelabel({ host });
+export const hideFooterOnMobileBookingFlow = ({ location }) =>
+	getCurrentBookingStage(location) !== BOOKING_FLOW_STAGE.CONFIRMATION;
 
-export const hideMobileStickyFooter = ({ currentPage, location, host }) =>
-	currentPage === PAGE_TYPES.PRODUCT ||
+export const hideMobileStickyFooter = ({ currentPage, location }) =>
+	currentPage === PAGE_TYPE.EXPERIENCE ||
+	doesCurrentRouteIncludeString('buy-gift-credits', location) ||
 	(isBookingFlowPage({ currentPage, location }) &&
-		hideFooterOnMobileBookingFlow({ location, host })) ||
-	doesCurrentRouteIncludeString('buy-gift-credits', location);
+		hideFooterOnMobileBookingFlow({ location }));
 
 export const isConfirmationPage = ({ location }) =>
 	location.pathname.includes('confirmation');
@@ -179,7 +316,7 @@ export const getMetaDescription = ({ store, params }) => {
 };
 
 export const getMinPriceOfTourId = (tourId, pricing, selectedDate) => {
-	if (!tourId) return Number.MAX_SAFE_INTEGER;
+	if (!tourId || !selectedDate) return Number.MAX_SAFE_INTEGER;
 	const { inventoryMap } = pricing;
 	const inventoryList = inventoryMap.get(selectedDate).get(tourId);
 	const inventory = PricingUtils.getInventoryWithMinPrice(inventoryList);
@@ -246,17 +383,39 @@ export const getFirstAvailableTimeInVariant = (
 	return selectedTime;
 };
 
-export const getVariantList = (pricing, selectedDate) => {
+export const getDiscountedFuturesTours = tourMap =>
+	tourMap.filter(item => {
+		const tags = item.getIn([0, 'tags']);
+		return tags.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES);
+	});
+
+export const getVariantList = (
+	pricing,
+	selectedDate,
+	isDiscountedFutureProduct,
+) => {
 	const { inventoryMap, tourMap } = pricing;
-	const allKeys = tourMap ? Gen.takeOutKeys(tourMap) : [];
+	const allTourKeys = tourMap ? Gen.takeOutKeys(tourMap) : [];
+	const discountedFuturesTours = getDiscountedFuturesTours(tourMap);
+	const discountedFuturesKeys = Gen.takeOutKeys(discountedFuturesTours);
 	let availableKeys;
 	let unavailableKeys;
-	if (selectedDate) {
+	const allKeys = Gen.removeSubArrayFromArray(
+		allTourKeys,
+		discountedFuturesKeys,
+	);
+	if (selectedDate && !isDiscountedFutureProduct) {
 		const datedInventory = inventoryMap.get(selectedDate);
 		availableKeys = datedInventory
-			? Gen.takeOutKeys(datedInventory)
+			? Gen.removeSubArrayFromArray(
+				Gen.takeOutKeys(datedInventory),
+				discountedFuturesKeys,
+			)
 			: allKeys;
 		unavailableKeys = allKeys.filter(x => availableKeys.indexOf(x) === -1);
+	} else if (isDiscountedFutureProduct) {
+		availableKeys = discountedFuturesKeys;
+		unavailableKeys = [];
 	} else {
 		availableKeys = allKeys;
 		unavailableKeys = [];
@@ -306,21 +465,32 @@ export const getVariantList = (pricing, selectedDate) => {
  * @returns formatted startTime, endTime, duration
  */
 export const getSchedule = (tour, inventory) => {
-	const { startTime, endTime } = inventory;
-	const { duration } = tour;
+	console.log("ye aaya", tour, inventory);
+	if(inventory && tour) {
+		const { startTime, endTime } = inventory;
+		console.log("aaya", startTime, endTime);
+		const { duration } = tour;
+		return {
+			startTime: DateUtils.formatTime(startTime, 'h:MM TT'),
+			endTime: DateUtils.formatTime(endTime, 'h:MM TT'),
+			duration: DateUtils.formatDurationToHoursMinutes(duration),
+		};
+	}
 	return {
-		startTime: DateUtils.formatTime(startTime, 'h:MM TT'),
-		endTime: DateUtils.formatTime(endTime, 'h:MM TT'),
-		duration: DateUtils.formatDurationToHoursMinutes(duration),
+		startTime: null,
+		endTime: null,
+		duration:null
 	};
 };
 
-export const isFlexiProduct = ({ tours }) =>
-	!!tours.find(
+export const isFlexiProduct = pricing => {
+	const tours = pricing.get('tours');
+	return !!tours.find(
 		({ inventoryType }) =>
 			inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FIXED_DURATION ||
 			inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FLEXIBLE_DURATION,
 	);
+};
 
 /* Mixed type: has both Flexi and Non Flexi */
 export const isMixedInventoryType = ({ tours }) => {
@@ -339,8 +509,10 @@ export const isFlexiProductByInventoryType = inventoryType =>
 
 export const getInventoryType = tour => tour.get('inventoryType');
 
-export const isFlexiStart = ({ inventoryType }) =>
-	inventoryType.startsWith('FLEXIBLE_START');
+export const isFlexiStart = (tour) => {
+	const inventoryType = tour.get('inventoryType');
+	return inventoryType.startsWith('FLEXIBLE_START');
+};
 
 export const isSingleDateProduct = inventoryStructure =>
 	inventoryStructure.startsWith('SD');
@@ -367,10 +539,17 @@ export const isFlexiTourInfo = tourMap => {
 	let numberOfFlexiItems = 0;
 	let numberOfNonFlexiItems = 0;
 	tourMap.forEach(tour => {
+		const tags = tour.getIn([0, 'tags']);
+		const isDiscountedFutureProduct = tags.includes(
+			PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES,
+		);
 		const inventoryType = tour.getIn([0, 'inventoryType']);
 		if (
-			inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FIXED_DURATION ||
-			inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FLEXIBLE_DURATION
+			(inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FIXED_DURATION &&
+				!isDiscountedFutureProduct) ||
+			(inventoryType ===
+				INVENTORY_TYPE.FLEXIBLE_START_FLEXIBLE_DURATION &&
+				!isDiscountedFutureProduct)
 		) {
 			numberOfFlexiItems++;
 		} else {
@@ -391,9 +570,16 @@ export const isFlexiTourInfo = tourMap => {
 export const getFlexiTours = tourMap =>
 	tourMap.filter(item => {
 		const inventoryType = item.getIn([0, 'inventoryType']);
+		const tags = item.getIn([0, 'tags']);
+		const isDiscountedFutureProduct = tags.includes(
+			PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES,
+		);
 		return (
-			inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FIXED_DURATION ||
-			inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FLEXIBLE_DURATION
+			(inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FIXED_DURATION &&
+				!isDiscountedFutureProduct) ||
+			(inventoryType ===
+				INVENTORY_TYPE.FLEXIBLE_START_FLEXIBLE_DURATION &&
+				!isDiscountedFutureProduct)
 		);
 	});
 
@@ -432,6 +618,21 @@ export const getFlowType = pricing => {
 	return BOOKING_FLOW_TYPE.NORMAL;
 };
 
+export const getAnalyticsFlowType = pricing => {
+	const { inventoryStructure } = pricing;
+	const flowType = getFlowType(pricing);
+	switch (flowType) {
+		case BOOKING_FLOW_TYPE.SEATMAP:
+			return ANALYTICS_FLOW_TYPE.HIFI_SEATMAP;
+		case BOOKING_FLOW_TYPE.SVG:
+			return ANALYTICS_FLOW_TYPE.LOFI_SEATMAP;
+		default:
+			return !isSingleVariantProduct(inventoryStructure)
+				? ANALYTICS_FLOW_TYPE.MULTI_VARIANT
+				: ANALYTICS_FLOW_TYPE.SINGLE_VARIANT;
+	}
+};
+
 export const getInitialBookingStage = pricing => {
 	if (isSeatmap(pricing)) {
 		return BOOKING_FLOW_STAGE.SEATMAP_SELECT;
@@ -442,12 +643,11 @@ export const getInitialBookingStage = pricing => {
 };
 
 export const resetBookingFlow = ({ id, lang, pricing }) => {
-	const initUrl = getBookingFlowUrl({
+	bookingFlowReplace({
 		productId: id,
 		lang: lang === 'en' ? '' : lang,
 		stage: pricing ? getInitialBookingStage(pricing) : null,
 	});
-	browserHistory.replace(initUrl);
 };
 
 export const skipDateSelection = flowStage => {
@@ -505,13 +705,13 @@ export const getMobileFlowStage = (flowType, validSelectionInfo, booking) => {
 	return flowStage;
 };
 
-export const getRoutingUrl = (
+export const getRoutingInfo = (
 	id,
 	pricing,
 	booking,
 	validSelectionInfo = {},
 ) => {
-	const { selectedDate } = booking;
+	const { selectedDate, selectedTime, selectedTourId } = booking;
 	const flowType = getFlowType(pricing);
 	let flowStage;
 	if (PlatformUtils.isDesktop()) {
@@ -519,30 +719,39 @@ export const getRoutingUrl = (
 	} else {
 		flowStage = getMobileFlowStage(flowType, validSelectionInfo, booking);
 	}
-	const { lang, date } = validSelectionInfo;
+	const { lang, date, time, variantId } = validSelectionInfo;
 	const langPrefix = lang ? `/${lang}` : '';
 	return {
+		route: getBookingFlowRoute({ lang, stage: flowStage }),
 		pathname: `${langPrefix}/book/${id}/${flowStage}`,
 		query: {
 			date: date || selectedDate,
+			time: time || selectedTime,
+			variantId: variantId || selectedTourId,
 		},
 	};
 };
 
-const getQueryStringFromObject = (queryObj = {}) => {
-	return Object.keys(queryObj)
+export const getQueryStringFromObject = (queryObj = {}) =>
+	Object.keys(queryObj)
 		.map(key => key + '=' + queryObj[key])
 		.join('&');
-};
 
-export const routeToBookingFlow = (id, pricing, booking) => {
-	const { pathname, query } = getRoutingUrl(id, pricing, booking, {});
-	const newQuery = Gen.fromEntries(
+export const routeToBookingFlow = (id, pricing, booking, selectionInfo, reload) => {
+	const {lang} = selectionInfo;
+	const { route, pathname, query } = getRoutingInfo(id, pricing, booking, {lang});
+	const sanitizedQuery = Gen.fromEntries(
 		Object.entries(query).filter(([_key, value]) => !!value),
 	);
-	const queryString = getQueryStringFromObject(newQuery);
-	const { protocol, hostname } = window.location;
-	window.location = `${protocol}//${hostname}${pathname}?${queryString}`;
+	const queryString = getQueryStringFromObject(sanitizedQuery);
+	const suffix = queryString ? `?${queryString}` : '';
+	const nextRoute = `${route}${suffix}`;
+	const nextUrl = `${pathname}${suffix}`;
+	if(reload){
+		const { protocol, hostname } = window.location;
+		window.location = `${protocol}//${hostname}${pathname}?${queryString}`;
+	}
+	Router.push(nextRoute, nextUrl);
 };
 
 export const replaceRouteToBookingFlow = (
@@ -550,29 +759,64 @@ export const replaceRouteToBookingFlow = (
 	pricing,
 	booking,
 	selectionInfoFromUrl,
+	isServer,
+	res,
 ) => {
-	const { date, time, variantId, pax } = selectionInfoFromUrl;
-	const couponCode = getCouponCodeFromUrl(
-		browserHistory.getCurrentLocation(),
-	);
-	const finalLocation = getRoutingUrl(
+	const { date, time, variantId, pax, location } = selectionInfoFromUrl;
+	const couponCode = getCouponCodeFromUrl(location);
+	const { route, pathname } = getRoutingInfo(
 		id,
 		pricing,
 		booking,
 		selectionInfoFromUrl,
 	);
-	const newQuery = getSelectionStateQuery({
+	const selectionState = getSelectionStateQuery({
 		date,
 		time,
 		variantId,
 		pax,
 		couponCode,
 	});
-	const newLocation = browserHistory.createLocation({
-		pathname: finalLocation.pathname,
-		query: { ...newQuery },
+	const queryString = getQueryStringFromObject(selectionState);
+	const query = queryString ? `?${queryString}` : '';
+	const newRoute = `${route}${query}`;
+	const newLocation = `${pathname}${query}`;
+	if (isServer) {
+		redirectTo(res, newLocation);
+	}
+	console.log('Router push', newRoute, newLocation);
+	Router.push(newRoute, newLocation);
+};
+
+export const getCorrectRouteToBookingFlow = (
+	id,
+	pricing,
+	booking,
+	selectionInfoFromUrl,
+) => {
+	const { date, time, variantId, pax, location, isDiscountedFutures } = selectionInfoFromUrl;
+	const couponCode = getCouponCodeFromUrl(location);
+	const { route, pathname } = getRoutingInfo(
+		id,
+		pricing,
+		booking,
+		selectionInfoFromUrl,
+	);
+	const selectionState = getSelectionStateQuery({
+		date,
+		time,
+		variantId,
+		pax,
+		couponCode,
+		isDiscountedFutures
 	});
-	browserHistory.replace(newLocation);
+	const queryString = getQueryStringFromObject(selectionState);
+	const query = queryString ? `?${queryString}` : '';
+	return {
+		calculatedRoute: `${pathname}${query}`,
+		calculatedHref: pathname,
+		calculatedPagesRoute: `${route}${query}`,
+	};
 };
 
 export const hasValidCurrencyCode = (currencyFromUrl, currentCurrencyCode) =>
@@ -595,7 +839,7 @@ export const hasValidDate = (pricing, dateFromUrl) => {
 };
 
 export const hasValidTime = (pricing, dateFromUrl, timeFromUrl) => {
-	const { inventoryMapByDateTime } = pricing;
+	const inventoryMapByDateTime = pricing.get('inventoryMapByDateTime');
 	return (
 		inventoryMapByDateTime.hasIn([dateFromUrl, timeFromUrl]) ||
 		(isFlexiProduct(pricing) && timeFromUrl === FLEXIBLE_START_TIME)
@@ -609,14 +853,17 @@ export const hasValidVariantUnderTime = (
 	variantFromUrl,
 ) => {
 	const variantId = Number(variantFromUrl);
-	const { inventoryMapByDateTime } = pricing;
+	const inventoryMapByDateTime = pricing.get('inventoryMapByDateTime');
 	if (
 		hasValidTime(pricing, dateFromUrl, timeFromUrl) &&
 		inventoryMapByDateTime.hasIn([dateFromUrl, timeFromUrl])
 	) {
 		return inventoryMapByDateTime
 			.getIn([dateFromUrl, timeFromUrl])
-			.some(({ tourId }) => tourId === variantId);
+			.some(tours => {
+				const tourId = tours.get('tourId');
+				return tourId === variantId;
+			});
 	}
 	return false;
 };
@@ -637,14 +884,14 @@ export const hasValidTimeUnderVariant = (
 	timeFromUrl,
 ) => {
 	if (hasValidVariant(pricing, dateFromUrl, variantFromUrl)) {
-		const { inventoryMap, tours } = pricing;
+		const inventoryMap = pricing.get('inventoryMap');
 		if (inventoryMap.hasIn([dateFromUrl, variantFromUrl])) {
 			return (
-				inventoryMap
-					.getIn([dateFromUrl, variantFromUrl])
-					.some(({ startTime }) => startTime === timeFromUrl) ||
-				(isFlexiProduct({ tours }) &&
-					timeFromUrl === FLEXIBLE_START_TIME)
+				inventoryMap.getIn([dateFromUrl, variantFromUrl]).some(tour => {
+					const startTime = tour.get('startTime');
+					return startTime === timeFromUrl;
+				}) ||
+				(isFlexiProduct(pricing) && timeFromUrl === FLEXIBLE_START_TIME)
 			);
 		}
 	}
@@ -662,6 +909,7 @@ export const getValidPax = (
 	timeFromUrl,
 	variantFromUrl,
 	paxFromUrl,
+	product,
 ) => {
 	if (!paxFromUrl || !Object.entries(paxFromUrl).length) {
 		return null;
@@ -680,11 +928,14 @@ export const getValidPax = (
 			timeFromUrl,
 		)
 	) {
-		const { inventoryMapByDateTime } = pricing;
+		const inventoryMapByDateTime = pricing.get('inventoryMapByDateTime');
 		const variantId = Number(variantFromUrl);
 		const inventorySlot = inventoryMapByDateTime
 			.getIn([dateFromUrl, timeFromUrl])
-			.find(({ tourId }) => tourId === variantId);
+			.find(tours => {
+				const tourId = tours.get('tourId');
+				return tourId === variantId;
+			});
 		if (inventorySlot) {
 			const {
 				finalPriceProfile: { type: profileType, groups, persons },
@@ -693,6 +944,8 @@ export const getValidPax = (
 				inventorySlot,
 				pricing,
 				cookies,
+				product,
+				variantId,
 			);
 			if (profileType === PROFILE_TYPE.PER_PERSON) {
 				const personTypes = persons.map(person => person.get('type'));
@@ -736,40 +989,4 @@ export const getValidPax = (
 		}
 	}
 	return null;
-};
-
-export default {
-	getTitle,
-	getCanonicalUrl,
-	getMetaDescription,
-	getBookingFlowUrl,
-	getSchedule,
-	getFlexiTours,
-	getVariantList,
-	showCashbackInfoSection,
-	hideFooterOnMobileBookingFlow,
-	hideMobileStickyFooter,
-	getMinPriceOfTourId,
-	getNextDatesAvailable,
-	getFirstAvailableTimeAcrossVariants,
-	getFirstAvailableTimeInVariant,
-	isSingleDateProduct,
-	isSingleVariantProduct,
-	isSingleTimeProduct,
-	isUnavailableProduct,
-	isSeatmap,
-	hasSeatingChart,
-	routeToBookingFlow,
-	replaceRouteToBookingFlow,
-	isFixedTypeProduct,
-	hasValidCurrencyCode,
-	hasValidLanguageCode,
-	hasValidSourcePiid,
-	hasValidDate,
-	hasValidTime,
-	hasValidVariantUnderTime,
-	hasValidVariant,
-	hasValidTimeUnderVariant,
-	hasValidPax,
-	getValidPax,
 };

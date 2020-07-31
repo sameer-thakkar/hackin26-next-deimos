@@ -1,8 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
-import { getApiString, getWebPathString } from 'Utils/urlUtils';
+import { withRouter } from 'next/router';
+import {
+	getApiString,
+	getLocationObjectFromRouter,
+	getWebPathString,
+} from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
 import CategoryUtils from 'Utils/categoryUtils';
 import Sidebar from '../common/sidebar';
@@ -64,8 +68,13 @@ SidebarListElements.propTypes = {
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const currentPageUrl = `${ownProps.location.pathname}${ownProps.location.search}`;
-	const cityCode = getApiString(ownProps.params.city);
+	const location = getLocationObjectFromRouter(
+		ownProps.router.query,
+		ownProps.router.pathname,
+		ownProps.router.asPath,
+	);
+	const currentPageUrl = `${location.pathname}${location.search}`;
+	const cityCode = getApiString(ownProps.router.query.city);
 	const categoriesMap = StateUtils.getCategoriesMap(state);
 	const categoryIds = StateUtils.getCategoryIds(state, cityCode);
 	const categories = categoryIds

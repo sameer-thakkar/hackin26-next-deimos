@@ -2,11 +2,11 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { strings } from 'Constants/strings';
 import { isValidAmount } from 'Utils/validationUtils';
-import LSpan from '../core/common/localizedTags/localizedSpan';
-import LH3 from '../core/common/localizedTags/localizedHeading3';
-import LP from '../core/common/localizedTags/localizedParagraph';
+import LSpan from './localizedTags/localizedSpan';
+import LH3 from './localizedTags/localizedHeading3';
+import LP from './localizedTags/localizedParagraph';
 import InputFieldValidated from './inputFieldValidated';
-import Conditional from '../core/common/conditional';
+import Conditional from './conditional';
 import StringUtils from 'Utils/stringUtils';
 
 const MicroauthVerification = props => {

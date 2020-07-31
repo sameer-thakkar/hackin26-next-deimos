@@ -16,7 +16,7 @@ export class CategoryStore extends Record({
 	byId: null,
 	categoryMap: null,
 	status: null,
-	safetyCategories: null
+	safetyCategories: null,
 }) {
 	public byId: Map<string, Category>;
 	public byCityCode: Map<string, CategoryByCityCode>;

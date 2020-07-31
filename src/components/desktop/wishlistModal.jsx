@@ -2,10 +2,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { List, Map } from 'immutable';
 import { connect } from 'react-redux';
-import Modal from '../core/common/modal';
-import TextInputBox from '../core/common/textInputBox';
-import Button from '../core/common/button';
-import EmbedSvg from '../core/common/embedSVG';
+import Modal from '../common/modal';
+import TextInputBox from '../common/textInputBox';
+import Button from '../common/button';
+import EmbedSvg from '../common/embedSVG';
 import {
 	addProductsToWishlist,
 	createAndAddToWishlist,
@@ -14,7 +14,7 @@ import {
 } from 'Thunks/wishlist';
 import { addPendingWishlistProduct, hideWishlistModal } from 'Actions/wishlist';
 import StateUtils from 'Utils/stateUtils';
-import { notify } from 'Components/core/common/notify';
+import { notify } from '../common/notify';
 import ImageUtils from 'Utils/imageUtils';
 import { strings } from 'Constants/strings';
 import LoginWrapper from '../common/loginWrapper';
@@ -84,7 +84,17 @@ class WishlistModalElements extends React.PureComponent {
 		}
 	};
 
-	componentName = 'wishlist-popup';
+	getDescriptionCopy = () => {
+		const { isAnyWishlisted, userId } = this.props;
+		switch (true) {
+			case !userId:
+				return strings.DPWL_LOVE_THIS;
+			case isAnyWishlisted:
+				return strings.DPWL_DESCRIPTION;
+			default:
+				return strings.DPWL_PERSONALISE;
+		}
+	};
 
 	heartSvg = require('Static/svg/heart-icon.svg');
 
@@ -97,7 +107,6 @@ class WishlistModalElements extends React.PureComponent {
 			productCard,
 			wishlistIds,
 			wishlists,
-			isAnyWishlisted,
 			onClose,
 			onAddPendingWishlistProduct,
 		} = this.props;
@@ -115,14 +124,6 @@ class WishlistModalElements extends React.PureComponent {
 			290,
 			440,
 		);
-		const descriptionCopy = userId
-			? `${strings.formatString(
-					strings.DPWL_DESCRIPTION,
-					isAnyWishlisted ? 'Voila! ' : '',
-					isAnyWishlisted ? '' : 'not',
-			  )}
-            ${strings.DPWL_PERSONALISE}`
-			: strings.DPWL_LOVE_THIS;
 		return (
 			<Modal
 				open={open}
@@ -142,7 +143,7 @@ class WishlistModalElements extends React.PureComponent {
 					</p>
 					<hr className='core-section-divider section-divider' />
 					<p className='block core-text wishlist-text'>
-						{descriptionCopy}
+						{this.getDescriptionCopy()}
 					</p>
 					{userId ? (
 						<div className='wishlist-action-container'>

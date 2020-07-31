@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from '../core/common/embedSVG';
+import EmbedSvg from './embedSVG';
 import { strings } from 'Constants/strings';
-import LSpan from '../core/common/localizedTags/localizedSpan';
-import productSvg from 'Static/svg/product';
+import LSpan from './localizedTags/localizedSpan';
+import productSvg from 'Static/svg/product.svg';
 
 const getBannerContent = (cashback, localSymbol, creditValue, slug) => (
 	<div className='cashback-missed-wrapper'>

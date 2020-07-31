@@ -2,9 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 /* Components */
 import VariantCardPrice from './variantCardPrice';
-import LSpan from '../core/common/localizedTags/localizedSpan';
-import Button from '../core/common/button';
-import EmbedSVG from '../core/common/embedSVG';
+import LSpan from '../common/localizedTags/localizedSpan';
+import Button from '../common/button';
+import EmbedSVG from '../common/embedSVG';
 /* Const */
 import { strings } from 'Constants/strings';
 

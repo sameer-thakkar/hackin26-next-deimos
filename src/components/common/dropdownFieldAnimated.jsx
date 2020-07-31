@@ -1,7 +1,7 @@
 import React from 'react';
 import Select from 'react-select';
 import PropTypes from 'prop-types';
-import EmbedSvg from '../core/common/embedSVG';
+import EmbedSvg from './embedSVG';
 
 class DropdownFieldAnimated extends React.PureComponent {
 	static propTypes = {

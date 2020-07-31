@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from 'Components/core/common/embedSVG';
-import LoginWrapper from 'Components/common/loginWrapper';
+import EmbedSvg from '../common/embedSVG';
+import LoginWrapper from '../common/loginWrapper';
 
 const CreditsShare = ({ priceString, user }) => {
 	const productSvg = require('Static/svg/product.svg');

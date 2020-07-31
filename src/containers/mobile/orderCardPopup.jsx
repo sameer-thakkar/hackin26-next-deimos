@@ -8,14 +8,14 @@ import { fetchOrderDetails } from 'Thunks/order';
 import StateUtils from 'Utils/stateUtils';
 import DateUtils from 'Utils/dateUtils';
 import { openChatWithCustomMessage } from 'Utils/chatUtils';
-import { GMAPS_PARAMS, ORDER_STATUS_TYPES } from 'Constants/constants';
-import EmbedSVG from 'Components/core/common/embedSVG';
-import LineLoader from 'Components/core/common/lineLoader';
+import { GMAPS_PARAM, ORDER_STATUS_TYPES } from 'Constants/constants';
+import EmbedSVG from 'Components/common/embedSVG';
+import LineLoader from 'Components/common/lineLoader';
 import ImageUtils from 'Utils/imageUtils';
 import OrderStatusSection from 'Components/mobile/orderStatusSection';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from 'Components/common/conditional';
 
 class OrderCardPopup extends React.PureComponent {
 	constructor(props) {
@@ -66,7 +66,11 @@ class OrderCardPopup extends React.PureComponent {
 	};
 
 	getOrderDetailsSection = () => {
-		const { orderDetails, isDiscountedFuture } = this.props;
+		const {
+			orderDetails,
+			isDiscountedFutures,
+			isDigitalExperience,
+		} = this.props;
 		const loaded = this.checkIfLoaded();
 		let card;
 		let cardImageId;
@@ -78,10 +82,7 @@ class OrderCardPopup extends React.PureComponent {
 			if (card) {
 				funding = card.get('funding').toLowerCase();
 				funding = funding[0].toUpperCase().concat(funding.slice(1));
-				last4 = card
-					.get('last4')
-					.split('')
-					.join(' ');
+				last4 = card.get('last4').split('').join(' ');
 				last4 = last4 ? last4.replace(/^.{4}/g, '* * ') : null;
 				cardImageId = `card-${card
 					.get('brand')
@@ -106,26 +107,26 @@ class OrderCardPopup extends React.PureComponent {
 						)}
 					</div>
 				</div>
-				<Conditional if={!isDiscountedFuture}>
-				<div className='one-item'>
-					<div className='item-heading'>
-						{strings.ORDER_DETAILS_HEADERS.DATE}
+				<Conditional if={!isDiscountedFutures}>
+					<div className='one-item'>
+						<div className='item-heading'>
+							{strings.ORDER_DETAILS_HEADERS.DATE}
+						</div>
+						<div className='item-info'>
+							{loaded ? (
+								<span>
+									{DateUtils.format(
+										new Date(orderDetails.get('time')),
+										'yyyy-mm-dd',
+									)}
+								</span>
+							) : (
+								<LineLoader
+									style={{ width: '30%', height: '1.4em' }}
+								/>
+							)}
+						</div>
 					</div>
-					<div className='item-info'>
-						{loaded ? (
-							<span>
-								{DateUtils.format(
-									new Date(orderDetails.get('time')),
-									'yyyy-mm-dd',
-								)}
-							</span>
-						) : (
-							<LineLoader
-								style={{ width: '30%', height: '1.4em' }}
-							/>
-						)}
-					</div>
-				</div>
 				</Conditional>
 				<div className='one-item'>
 					<div className='item-heading'>
@@ -200,9 +201,14 @@ class OrderCardPopup extends React.PureComponent {
 					<div className='item-info'>
 						{loaded ? (
 							<span>
-								{this.getAddressText(
-									orderDetails.get('startPoint'),
-								)}
+								{isDigitalExperience
+									? orderDetails.getIn(
+											['startPoint', 'addressLine1'],
+											'',
+									  )
+									: this.getAddressText(
+											orderDetails.get('startPoint'),
+									  )}
 							</span>
 						) : (
 							<LineLoader
@@ -231,7 +237,7 @@ class OrderCardPopup extends React.PureComponent {
 					height={'15em'}
 					zoom={12}
 					loadingMessage={''}
-					params={GMAPS_PARAMS}
+					params={GMAPS_PARAM}
 					options={{
 						scrollwheel: false,
 						mapTypeControl: false,
@@ -346,7 +352,7 @@ class OrderCardPopup extends React.PureComponent {
 	componentName = 'orderCardPopup';
 
 	render() {
-		const { orderDetails } = this.props;
+		const { orderDetails, isDigitalExperience } = this.props;
 		const loaded = this.checkIfLoaded();
 		let orderStatusText;
 		if (loaded) {
@@ -361,7 +367,9 @@ class OrderCardPopup extends React.PureComponent {
 					className='from-order-card-popup'
 				/>
 				{this.getOrderDetailsSection()}
-				{this.getMapsSection()}
+				<Conditional if={!isDigitalExperience}>
+					{this.getMapsSection()}
+				</Conditional>
 				{this.getModifyBookingSection()}
 				{this.getCancellationSection()}
 			</div>
@@ -374,7 +382,8 @@ OrderCardPopup.propTypes = {
 	orderDetails: PropTypes.object,
 	isFetchingOrderDetails: PropTypes.bool,
 	onMountDispatch: PropTypes.func,
-	isDiscountedFuture: PropTypes.bool,
+	isDiscountedFutures: PropTypes.bool,
+	isDigitalExperience: PropTypes.bool,
 };
 
 const mapStateToProps = state => ({

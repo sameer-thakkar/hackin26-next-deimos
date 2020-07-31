@@ -2,7 +2,7 @@ import { decrementAPICount } from 'Actions/apiCount';
 import LogUtils from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 import fetch from 'Utils/fetchWrapper';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 import { receiveTickets } from 'Actions/ticket';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 

@@ -1,10 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from '../common/conditional';
 
-import EmbedSVG from 'Components/core/common/embedSVG';
+import EmbedSVG from '../common/embedSVG';
 /* Comp */
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 /* Const */
 import { strings } from 'Constants/strings';
 

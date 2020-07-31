@@ -186,10 +186,10 @@
 					url: `https://www.${
 						window.location.hostname.split('.')[1]
 					}.com/api/v2/order/${orderId}/verify?email=${emailId}&jpmilesid=${intermilesId}`,
-					success: function(result) {
+					success: function (result) {
 						onSuccess(result);
 					},
-					error: function(xhr, textStatus, errorThrown) {
+					error: function (xhr, textStatus, errorThrown) {
 						console.log(xhr, textStatus, errorThrown);
 						onFailure(errorThrown);
 					},
@@ -235,7 +235,7 @@
 				return false;
 			}
 
-			$(document).ready(function() {
+			$(document).ready(function () {
 				var urlBookingId = getParameterByName('bookingId');
 				if (urlBookingId) {
 					$('#headoutBookingId').val(urlBookingId);
@@ -306,7 +306,7 @@
 </div>',
 				);
 
-				$('#response').click(function() {
+				$('#response').click(function () {
 					var bookingId = $('#headoutBookingId').val();
 					if (!bookingId) {
 						showFailure('Please enter valid Headout Booking Id');
@@ -332,18 +332,18 @@
 						email,
 						intermilesId,
 						bookingId,
-						function() {
+						function () {
 							stopWait();
 							showSuccess();
 						},
-						function(err) {
+						function (err) {
 							stopWait();
 							showFailure(err);
 						},
 					);
 				});
 
-				$('#termsAndConditionsHook').click(function() {
+				$('#termsAndConditionsHook').click(function () {
 					$('#termsAndConditions').iziModal('open');
 				});
 			});

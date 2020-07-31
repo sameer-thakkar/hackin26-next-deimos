@@ -3,7 +3,7 @@ import { decrementAPICount } from 'Actions/apiCount';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 import { receiveProductList, requestProductList } from 'Actions/product';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import {
@@ -23,8 +23,8 @@ export const fetchProductList = ({
 	const currencyCode = StateUtils.getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currencyCode);
 	const langParam = getApiLanguageParameter(lang);
-	const limitParam = params.indexOf('limit=') > -1 ? '' : `&limit=${limit}`;
 	const discountedFuturesParams = '&include-discounted-futures=true';
+	const limitParam = params.indexOf('limit=') > -1 ? '' : `&limit=${limit}`;
 	const url = nextPageUrl
 		? `${getApiCDNBaseUrl({ state: getState() })}${nextPageUrl}`
 		: `${getApiCDNBaseUrl({

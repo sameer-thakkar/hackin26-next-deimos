@@ -3,8 +3,8 @@ import PropTypes from 'prop-types';
 import Link from 'next/link';
 import Gen from 'Utils/gen';
 import ImageUtils from 'Utils/imageUtils';
-import Price from 'Components/common/price';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import Price from '../common/price';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 const SearchProductCard = ({
@@ -29,7 +29,12 @@ const SearchProductCard = ({
 		: listingPrice.get('otherPricesExist');
 	const currencyCode = unavailable ? '' : listingPrice.get('currencyCode');
 	return (
-		<Link prefetch={false} className='block' href={clickUrl} onClick={clickEvent}>
+		<Link
+			prefetch={false}
+			className='block'
+			href={clickUrl}
+			onClick={clickEvent}
+		>
 			<a className='block'>
 				<div
 					className={`search-product-card-wrapper ${className || ''}`}

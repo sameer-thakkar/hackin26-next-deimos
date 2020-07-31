@@ -1,7 +1,7 @@
 import React from 'react';
-import Rating from 'Components/common/rating';
-import ReviewElementBase from 'Components/common/reviewElement';
-import LazyImage from 'Components/core/common/lazyImage';
+import Rating from '../common/rating';
+import ReviewElementBase from '../common/reviewElement';
+import LazyImage from '../common/lazyImage';
 import DateUtils from 'Utils/dateUtils';
 
 export default class ReviewElement extends ReviewElementBase {

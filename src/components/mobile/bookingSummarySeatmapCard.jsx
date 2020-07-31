@@ -1,18 +1,17 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import { Cookies, withCookies } from 'react-cookie';
-import { withRouter } from 'react-router';
+import withCookies from 'HOC/withCookies';
+import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { DISNEY_SHOWS_PRODUCT_IDS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import EnvUtils from 'Utils/envUtils';
-import StateUtils from 'Utils/stateUtils';
-import Rating from 'Components/common/rating';
+import StateUtils, { getDomainConfig } from 'Utils/stateUtils';
+import Rating from '../common/rating';
 import Gen from 'Utils/gen';
 import BookingUtils from 'Utils/bookingUtils';
 import SeatmapUtils from 'Utils/seatmapUtils';
 import PromoUtils from 'Utils/promoUtils';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import EmbedSvg from '../common/embedSVG';
 import {
 	getBillableCurrency,
 	getBillablePrice,
@@ -32,18 +31,14 @@ import {
 import { fetchSeatmapBreakup } from 'Thunks/breakup';
 import PromoCode from './promoCode';
 /* Components */
-import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
-import LP from 'Components/core/common/localizedTags/localizedParagraph';
+import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
+import LP from '../common/localizedTags/localizedParagraph';
 import AvailabilityText from './availabilityText';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import LoginWrapper from 'Components/common/loginWrapper';
-import Conditional from 'Components/core/common/conditional';
+import LSpan from '../common/localizedTags/localizedSpan';
+import LoginWrapper from '../common/loginWrapper';
+import Conditional from '../common/conditional';
 import { setPromoCode } from 'Actions/booking';
-import { showCashbackInfoSection } from 'Utils/hostUtils';
-
-if (!EnvUtils.isServer()) {
-	require('Less/mobile/booking-summary-card.less');
-}
+import { isNormalUser } from 'Utils/userUtils';
 
 class BookingSummarySeatmapCardElements extends React.PureComponent {
 	static propTypes = {
@@ -56,8 +51,9 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 		onSetPromoCode: PropTypes.func,
 		onPromoCodeApply: PropTypes.func,
 		onPromoCodeInputChange: PropTypes.func.isRequired,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
 		host: PropTypes.string.isRequired,
+		showCashbackInfo: PropTypes.bool.isRequired,
 	};
 
 	componentDidMount() {
@@ -216,15 +212,15 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 		const {
 			product,
 			booking,
+			pricing,
 			breakup,
 			onPromoCodeApply,
 			onPromoCodeInputChange,
 			onSetPromoCode,
 			cookies,
-			host,
+			showCashbackInfo,
 			user,
 		} = this.props;
-
 		const {
 			currency,
 			priceAsString,
@@ -338,6 +334,7 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 					<PromoCode
 						booking={booking}
 						product={product}
+						pricing={pricing}
 						onSetPromoCode={onSetPromoCode}
 						onPromoCodeApply={onPromoCodeApply}
 						onPromoCodeInputChange={onPromoCodeInputChange}
@@ -347,7 +344,8 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 					<Conditional
 						if={
 							cashbackAmount &&
-							showCashbackInfoSection(cookies, host)
+							isNormalUser(cookies) &&
+							showCashbackInfo
 						}
 					>
 						<BreakupItemTooltip
@@ -527,7 +525,7 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const { id } = ownProps.params;
+	const { id } = ownProps.router.query;
 	return {
 		product: StateUtils.getProduct(state, id),
 		pricing: StateUtils.getPricing(state, id),
@@ -535,6 +533,7 @@ const mapStateToProps = (state, ownProps) => {
 		breakup: StateUtils.getBreakup(state, id),
 		user: StateUtils.getUser(state),
 		host: StateUtils.getHost(state),
+		showCashbackInfo: getDomainConfig(state, ['showCashbackInfo']),
 	};
 };
 
@@ -543,7 +542,7 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 		dispatch(fetchSeatmapBreakup({ id, booking, pricing }));
 	},
 	onSetPromoCode(promoCode) {
-		dispatch(setPromoCode({ id: ownProps.params.id, promoCode }));
+		dispatch(setPromoCode({ id: ownProps.router.query.id, promoCode }));
 	},
 });
 

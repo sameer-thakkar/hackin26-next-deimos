@@ -4,12 +4,13 @@ import { ActionTypes } from 'Actions/actions';
 export const paymentGatewayStore = (state = new Map({}), action) => {
 	switch (action.type) {
 		case ActionTypes.SET_PAYMENT_GATEWAY_DETAILS: {
+			const { paymentGatewayInfo, cardBin = 'default' } = action.payload;
 			const {
 				cardCheckRequired,
 				paymentGateway,
-				cardBin = 'default',
-			} = action.payload;
-			let paymentGatewayDetails = new Map({});
+				...otherInfo
+			} = paymentGatewayInfo;
+			let paymentGatewayDetails = new Map(otherInfo);
 			if (cardBin === 'default') {
 				paymentGatewayDetails = paymentGatewayDetails.set(
 					'cardCheckRequired',
@@ -18,7 +19,7 @@ export const paymentGatewayStore = (state = new Map({}), action) => {
 			}
 			return state.merge(
 				paymentGatewayDetails.setIn(
-					[String(cardBin), 'paymentGateway'],
+					['paymentGateway', String(cardBin)],
 					paymentGateway,
 				),
 			);

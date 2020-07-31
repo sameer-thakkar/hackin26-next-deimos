@@ -4,10 +4,11 @@ import { connect } from 'react-redux';
 import Router from 'next/router';
 import { getApiString, getWebPathString } from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
-import { PAGE_TYPES, SEARCH_EVENT } from 'Constants/constants';
+import { PAGE_TYPE, SEARCH_EVENT } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import EmbedSvg from '../core/common/embedSVG';
-import Analytics from 'Utils/analytics';
+import EmbedSvg from './embedSVG';
+import { trackEvent } from 'Utils/analytics';
+import { getQueryStringFromObject } from 'Utils/bookingFlowUtils';
 
 class SearchBoxElements extends React.PureComponent {
 	static propTypes = {
@@ -18,23 +19,20 @@ class SearchBoxElements extends React.PureComponent {
 		hideSearchSvg: PropTypes.bool,
 		cityCode: PropTypes.string,
 		onFocusCallback: PropTypes.func,
-		query: PropTypes.string,
+		query: PropTypes.object,
 		searchLocation: PropTypes.string,
 	};
 
-	constructor(props, context) {
-		super(props, context);
-		this.state = {
-			isFocused: false,
-		};
-	}
+	state = {
+		isFocused: false,
+	};
 
 	componentDidMount() {
 		const { registerOnSubmit, currentPage, query } = this.props;
 		if (registerOnSubmit) {
 			registerOnSubmit(this.handleSearch);
 		}
-		if (currentPage === PAGE_TYPES.SEARCH_LIST && !query) {
+		if (currentPage === PAGE_TYPE.SEARCH && !query) {
 			this.searchField.focus();
 		}
 	}
@@ -68,7 +66,7 @@ class SearchBoxElements extends React.PureComponent {
 		const { onFocusCallback, searchLocation } = this.props;
 		this.setState({ isFocused: true });
 		if (searchLocation) {
-			Analytics.trackEvent({
+			trackEvent({
 				eventName: SEARCH_EVENT.SEARCH_INITIATED,
 				searchLocation,
 			});
@@ -83,22 +81,13 @@ class SearchBoxElements extends React.PureComponent {
 		if (!value) return;
 		const { cityCode, currentPage } = this.props;
 		this.searchField.value = '';
-		if (currentPage !== PAGE_TYPES.SEARCH_LIST) {
-			Router.push({
-				pathname: '/search',
-				query: {
-					c: getWebPathString(String(cityCode)),
-					q: value,
-				},
-			});
+		const url = `/search?${getQueryStringFromObject({
+			[getWebPathString(String(cityCode))]: value,
+		})}`;
+		if (currentPage !== PAGE_TYPE.SEARCH_LIST) {
+			Router.push('/search', url);
 		}
-		Router.replace({
-			pathname: '/search',
-			query: {
-				c: getWebPathString(String(cityCode)),
-				q: value,
-			},
-		});
+		Router.replace('/search', url);
 	};
 
 	svg = require('Static/svg/feed-page.svg');

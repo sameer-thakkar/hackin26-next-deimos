@@ -1,13 +1,10 @@
 /* Node Dependencies */
 import React from 'react';
-
 /* Components/Containers */
 import CitiesFeedPageDesktop from 'Containers/desktop/citiesFeedPageV2';
 import CitiesFeedPageMobile from 'Containers/mobile/citiesFeedPage';
-
 /* Constants */
-import { BANNERS_PLATFORM, PAGE_TYPES, SORT_TYPE } from 'Constants/constants';
-
+import { BANNERS_PLATFORM, PAGE_TYPE, SORT_TYPE } from 'Constants/constants';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getApiString, getCurrentUrl } from 'Utils/urlUtils';
@@ -16,13 +13,12 @@ import Gen from 'Utils/gen';
 import {
 	getCanonicalUrl,
 	getMetaDescription,
-	getTitle,
 	getMetaTags,
+	getTitle,
 } from 'Utils/citiesFeedPage';
-import { getWhitelistedCategoryUrl } from 'Utils/hostUtils';
+import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
-
 /* Redux Store/Thunks */
 import { fetchCities } from 'Thunks/city';
 import { fetchProductList } from 'Thunks/productList';
@@ -32,7 +28,7 @@ import { changeCity } from 'Actions/city';
 import { fetchCityFeed } from 'Thunks/feed';
 import { fetchSuperCategoriesAll } from 'Thunks/category';
 
-const CityPage = (props) => {
+const CityPage = props => {
 	return PlatformUtils.isDesktop() ? (
 		<CitiesFeedPageDesktop {...props} />
 	) : (
@@ -59,7 +55,7 @@ CityPage.getInitialProps = async ({ store, query, req, res }) => {
 	const { city, lang } = query;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentCityCode = Gen.getSanitizedCityName(city);
-	await store.dispatch(changePage(PAGE_TYPES.CITY_FEED));
+	await store.dispatch(changePage(PAGE_TYPE.CITY_FEED));
 	await store.dispatch(changeCity({ cityCode: currentCityCode }));
 	await Promise.all([
 		store.dispatch(fetchCities()),

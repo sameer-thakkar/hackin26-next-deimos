@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
-import EmbedSVG from 'Components/core/common/embedSVG';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import EmbedSVG from 'Components/common/embedSVG';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import FeedPageSvg from 'Static/svg/feed-page.svg';
 import { strings } from 'Constants/strings';
 

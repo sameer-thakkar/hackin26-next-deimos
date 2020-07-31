@@ -3,25 +3,28 @@ import PropTypes from 'prop-types';
 import Link from 'next/link';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
-import Conditional from 'Components/core/common/conditional';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import { TOP_PERFORMING_CITIES, POWERED_BY_HEADOUT } from 'Constants/constants';
 import {
-	getWhitelistedCategoryUrl,
-	isNonHeadoutWhitelabel,
-	isWhitelabel,
-} from 'Utils/hostUtils';
-import StateUtils, { getDomainLogoConfig } from 'Utils/stateUtils';
+	BLOG_LINK,
+	POWERED_BY_HEADOUT,
+	TOP_PERFORMING_CITIES,
+} from 'Constants/constants';
+import StateUtils, {
+	getDomainConfig,
+	getDomainLogoConfig,
+} from 'Utils/stateUtils';
 import Logo from './logo';
 import ProfilePageSvg from 'Static/svg/profile-page.svg';
-import EmbedSVG from 'Components/core/common/embedSVG';
-import SocialMedia from 'Components/core/common/socialMedia';
+import EmbedSVG from 'Components/common/embedSVG';
+import SocialMedia from 'Components/common/socialMedia';
 import {
 	doesCurrentRouteIncludeString,
 	getSourceFromUrl,
 } from 'Utils/urlUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 
 class FooterElements extends React.Component {
 	static propTypes = {
@@ -34,10 +37,11 @@ class FooterElements extends React.Component {
 		cityCodes: PropTypes.instanceOf(List).isRequired,
 		languageCode: PropTypes.string,
 		logo: PropTypes.object.isRequired,
+		showFooter: PropTypes.bool.isRequired,
+		showCitiesList: PropTypes.bool.isRequired,
 	};
 
-	getPageHrefLink = (lang) =>
-		`${lang !== 'en' ? `/[lang]` : ''}/cities/[city]`;
+	getPageHrefLink = lang => `${lang !== 'en' ? `/[lang]` : ''}/cities/[city]`;
 
 	getCitiesLink = (cityCode, lang) =>
 		`${
@@ -50,8 +54,7 @@ class FooterElements extends React.Component {
 	};
 
 	shouldHideFooter = () => {
-		const { host, location } = this.props;
-		const isNonHeadoutWhitelabelHost = isNonHeadoutWhitelabel({ host });
+		const { host, location, showFooter } = this.props;
 		const isProfilePage = doesCurrentRouteIncludeString(
 			'profile',
 			location,
@@ -66,7 +69,7 @@ class FooterElements extends React.Component {
 			getSourceFromUrl(location) === 'ios_app' ||
 			getSourceFromUrl(location) === 'android_app';
 		return (
-			isNonHeadoutWhitelabelHost ||
+			!showFooter ||
 			host.startsWith('book.') ||
 			isMobileBookingPage ||
 			isProfilePage ||
@@ -82,6 +85,7 @@ class FooterElements extends React.Component {
 			host,
 			languageCode,
 			logo: { showLogo, showPoweredLogo },
+			showCitiesList,
 		} = this.props;
 		if (this.shouldHideFooter()) return null;
 		return (
@@ -149,7 +153,7 @@ class FooterElements extends React.Component {
 							</div>
 						</div>
 					</div>
-					<Conditional if={!isWhitelabel({ host })}>
+					<Conditional if={showCitiesList}>
 						<div className='cities'>
 							<div className='footer-heading'>
 								<LSpan>
@@ -196,7 +200,11 @@ class FooterElements extends React.Component {
 							<LSpan>{strings.CMN_ABOUT_US}</LSpan>
 						</div>
 						<div>
-							<Link prefetch={false} as={'/about-us'} href={'/about-us'}>
+							<Link
+								prefetch={false}
+								as={'/about-us'}
+								href={'/about-us'}
+							>
 								<a rel='noreferrer noopener' target='_blank'>
 									{strings.FT_ABOUT_HEADOUT}
 								</a>
@@ -225,7 +233,11 @@ class FooterElements extends React.Component {
 							</Link>
 						</div>
 						<div>
-							<Link prefetch={false} href={'/careers'} as={'/careers'}>
+							<Link
+								prefetch={false}
+								href={'/careers'}
+								as={'/careers'}
+							>
 								<a
 									rel='nofollow noreferrer noopener'
 									target='_blank'
@@ -235,10 +247,7 @@ class FooterElements extends React.Component {
 							</Link>
 						</div>
 						<div>
-							<Link
-								href={'https://blog.headout.com/'}
-								prefetch={false}
-							>
+							<Link href={BLOG_LINK} prefetch={false}>
 								<a rel='noreferrer noopener' target='_blank'>
 									{strings.FT_BLOG}
 								</a>
@@ -255,7 +264,11 @@ class FooterElements extends React.Component {
 							</Link>
 						</div>
 						<div>
-							<Link prefetch={false} href={'/terms-of-use'} as={'/terms-of-use'}>
+							<Link
+								prefetch={false}
+								href={'/terms-of-use'}
+								as={'/terms-of-use'}
+							>
 								<a rel='noreferrer noopener' target='_blank'>
 									{strings.FT_TERMS_USE}
 								</a>
@@ -274,7 +287,7 @@ class FooterElements extends React.Component {
 	}
 }
 
-const mapStateToProps = (state) => ({
+const mapStateToProps = state => ({
 	city: state.get('city'),
 	host: StateUtils.getHost(state),
 	landingUrl: StateUtils.getUserLandingUrl(state),
@@ -283,6 +296,8 @@ const mapStateToProps = (state) => ({
 	currentCityCode: StateUtils.getCurrentCityCode(state),
 	languageCode: StateUtils.getCurrentLanguageCode(state),
 	logo: getDomainLogoConfig(state),
+	showCitiesList: getDomainConfig(state, ['showCitiesList']),
+	showFooter: getDomainConfig(state, ['showFooter']),
 });
 
 const Footer = connect(mapStateToProps, null)(FooterElements);

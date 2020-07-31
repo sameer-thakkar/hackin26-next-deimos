@@ -1,4 +1,4 @@
-import { List, Set } from 'immutable';
+import { fromJS, List, Set } from 'immutable';
 import {
 	BANNER_NON_CITY_KEY,
 	CARD_BIN_LENGTH,
@@ -104,6 +104,28 @@ class StateUtils {
 		return state.getIn(['productStore', 'byCardId', String(id)]);
 	}
 
+	static getProductTags(state, id, booking) {
+		if (!booking) return fromJS([]);
+		const variantsInfo = state.getIn([
+			'productStore',
+			'byId',
+			String(id),
+			'variants',
+		]);
+		if (!variantsInfo || variantsInfo.size === 0) return fromJS([]);
+		const { selectedTourId: tourId } = booking;
+		const filteredVariantInfo = variantsInfo
+			.filter((variant) => {
+				const {id} = variant;
+				return id === tourId;
+			})
+			.getIn([0, 'tags']);
+		if (filteredVariantInfo && filteredVariantInfo.size !== 0) {
+			return filteredVariantInfo;
+		}
+		return fromJS([]);
+	}
+
 	static getSlots(state, productId) {
 		return (
 			state.getIn(['slotsStore', 'byProductId', String(productId)]) ||
@@ -141,7 +163,7 @@ class StateUtils {
 			state
 				.get('bookings')
 				.find(
-					(bookingStore) =>
+					bookingStore =>
 						bookingStore.getIn(['bookingResponse', 'secureId']) ===
 						piid,
 				) || state.get('bookings').first();
@@ -280,7 +302,7 @@ class StateUtils {
 		return categoriesByCity
 			.valueSeq()
 			.sortBy(
-				(x) => x.get('name'),
+				x => x.get('name'),
 				(x, y) => x.localeCompare(y),
 			)
 			.reduce((acc, x) => acc.push(x.get('id')), new List());
@@ -303,7 +325,7 @@ class StateUtils {
 		return state.getIn(['categoryStore', 'byId', String(categoryId)]);
 	}
 
-	static getSafeCategoryIds(state){
+	static getSafeCategoryIds(state) {
 		return state.getIn(['categoryStore', 'safetyCategories']);
 	}
 
@@ -324,9 +346,9 @@ class StateUtils {
 		const childrenIds = category ? category.get('childrenIds') : new List();
 		const categoryMap = state.getIn(['categoryStore', 'byId']);
 		return childrenIds
-			.filter((id) => categoryMap.has(id))
-			.map((id) => StateUtils.getCategory(state, id))
-			.filter((c) => Boolean(c));
+			.filter(id => categoryMap.has(id))
+			.map(id => StateUtils.getCategory(state, id))
+			.filter(c => Boolean(c));
 	}
 
 	static isCategoryFetching(state, categoryId, depth = 0) {
@@ -347,16 +369,16 @@ class StateUtils {
 		let trendingProductIdsFromAllCities = new List();
 		const trendingProductIdsFromAllCitiesDeFlattened = state
 			.get('productList')
-			.filter((value) =>
+			.filter(value =>
 				value.hasIn([`sort-type=${sortType}`, 'productIdList']),
 			)
 			.valueSeq()
-			.map((x) =>
+			.map(x =>
 				x.getIn([`sort-type=${sortType}`, 'productIdList']).slice(0, 2),
 			)
 			.slice(0, 3);
 
-		trendingProductIdsFromAllCitiesDeFlattened.forEach((ids) => {
+		trendingProductIdsFromAllCitiesDeFlattened.forEach(ids => {
 			trendingProductIdsFromAllCities = trendingProductIdsFromAllCities.concat(
 				ids,
 			);
@@ -410,19 +432,27 @@ class StateUtils {
 		) {
 			return state.getIn([
 				'paymentGatewayDetails',
-				String(cardBin),
 				'paymentGateway',
+				String(cardBin),
 			]);
 		}
 		return state.getIn([
 			'paymentGatewayDetails',
-			'default',
 			'paymentGateway',
+			'default',
 		]);
 	}
 
 	static getCardCheckFlag(state) {
 		return state.getIn(['paymentGatewayDetails', 'cardCheckRequired']);
+	}
+
+	static getPaymentGatewayKey(state) {
+		return state.getIn(['paymentGatewayDetails', 'publicKey']);
+	}
+
+	static getPaymentGatewayType(state) {
+		return state.getIn(['paymentGatewayDetails', 'paymentGatewayType']);
 	}
 
 	static getWishlistStore(state) {
@@ -481,30 +511,23 @@ class StateUtils {
 	}
 
 	static hasAssociatedPaymentGateway(state, cardBin) {
-		return state.hasIn(['paymentGatewayDetails', String(cardBin)]);
+		return state.hasIn([
+			'paymentGatewayDetails',
+			'paymentGateway',
+			String(cardBin),
+		]);
 	}
 
 	static getSelectedSeatsValidationDetails(state) {
 		return state.get('selectedSeatsValidationDetails');
 	}
 
-	static getCreditsDiscountedSlabs(state) {
-		return state.getIn(['creditsDiscountedSlabs', 'slabs']);
-	}
-
-	static getCreditsDiscountedDenominations(state) {
-		return state.getIn(['creditsDiscountedSlabs', 'denominations']);
-	}
-
-	static getSupportedCurrencyForPurchaseCredit(state) {
+	static getOriginalPricingObject(state, productId) {
 		return state.getIn([
-			'creditsDiscountedSlabs',
-			'supportedCurrencyCodes',
+			'pricingStore',
+			'byProductIdCopy',
+			String(productId),
 		]);
-	}
-
-	static getCreditsPurchaseRedirectionStatus(state) {
-		return state.getIn(['creditsDiscountedSlabs', 'redirecting']);
 	}
 
 	static isDigitalExperienceCity(state) {
@@ -526,29 +549,59 @@ class StateUtils {
 		]);
 	}
 
+	static isDiscountedFutureProductType(state) {
+		return state.getIn([
+			'discountedFutures',
+			'isProductTypeAsDiscountedFuture',
+		]);
+	}
+
+	static isSingleVariantDiscountedFuture(state) {
+		return state.getIn([
+			'discountedFutures',
+			'isDiscountedFuturesSingleVariant',
+		]);
+	}
+
+	static getCreditsDiscountedSlabs(state) {
+		return state.getIn(['creditsDiscountedSlabs', 'slabs']);
+	}
+
+	static getCreditsDiscountedDenominations(state) {
+		return state.getIn(['creditsDiscountedSlabs', 'denominations']);
+	}
+
+	static getSupportedCurrencyForPurchaseCredit(state) {
+		return state.getIn([
+			'creditsDiscountedSlabs',
+			'supportedCurrencyCodes',
+		]);
+	}
+
+	static getCreditsPurchaseRedirectionStatus(state) {
+		return state.getIn(['creditsDiscountedSlabs', 'redirecting']);
+	}
+
 	static showDiscountedFuturesCTA(state) {
 		return state.getIn(['discountedFutures', 'showCTA']);
 	}
 
 	static getSafetyDetailsModalStatus(state) {
-		return state.getIn([
-			'safetyDetails',
-			'isSafetyDetailsModalOpen',
-		]);
+		return state.getIn(['safetyDetails', 'isSafetyDetailsModalOpen']);
 	}
 
 	static getSafetyDetailsModalType(state) {
-		return state.getIn([
-			'safetyDetails',
-			'bannerType',
-		]);
+		return state.getIn(['safetyDetails', 'bannerType']);
 	}
 }
 
-export const getConfigs = (state) => state.get('domainConfig');
+export const getConfigs = state => state.get('domainConfig');
 
-export const getDomainLogoConfig = (state) => getConfigs(state).getIn(['logo']);
+export const getDomainLogoConfig = state => getConfigs(state).getIn(['logo']);
 
-export const getAllConfigs = (state, configKey) => state.getIn([configKey]);
+export const showGoogleLoginButton = state =>
+	getConfigs(state).getIn(['login', 'showGoogleLoginButton']);
+
+export const getDomainConfig = (state, key) => getConfigs(state).getIn(key);
 
 export default StateUtils;

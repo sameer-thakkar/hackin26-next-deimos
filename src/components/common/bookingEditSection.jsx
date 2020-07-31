@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from '../core/common/embedSVG';
-import bookingSvg from 'Static/svg/booking-page';
+import EmbedSvg from './embedSVG';
+import bookingSvg from 'Static/svg/booking-page.svg';
 
 class BookingEditSection extends React.PureComponent {
 	static propTypes = {

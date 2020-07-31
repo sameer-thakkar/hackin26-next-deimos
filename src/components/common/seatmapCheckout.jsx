@@ -1,13 +1,13 @@
 import React from 'react';
+import Router from 'next/router';
 import PropTypes from 'prop-types';
 import { fromJS, List, Map } from 'immutable';
-import { browserHistory } from 'react-router';
-import { Cookies } from 'react-cookie';
 import Gen from 'Utils/gen';
 import BookingUtils from 'Utils/bookingUtils';
 import {
 	getBreakup,
 	getCashbackAmount,
+	getCurrency,
 	getDiscount,
 	getExtraChargesList,
 	getOriginalPrice,
@@ -17,15 +17,12 @@ import {
 import ProductUtils from 'Utils/productUtils';
 import PricingUtils from 'Utils/pricingUtils';
 import SeatmapUtils from 'Utils/seatmapUtils';
-import PromoUtils from 'Utils/promoUtils';
-import Analytics from 'Utils/analytics';
-import ImageUtils from 'Utils/imageUtils';
+import { trackEvent, trackPageView } from 'Utils/analytics';
 import BookingRequest from 'Models/bookingRequest';
-import { BOOKING_FLOW_TYPE } from 'Constants/constants';
-import { getErrorMessageFromUrl } from 'Utils/urlUtils';
-import { notify } from 'Components/core/common/notify';
+import { PAGE_TYPE } from 'Constants/constants';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 
-export class SeatmapCheckout extends React.PureComponent {
+export class SeatmapCheckout extends React.Component {
 	static propTypes = {
 		product: PropTypes.object,
 		pricing: PropTypes.object,
@@ -52,30 +49,25 @@ export class SeatmapCheckout extends React.PureComponent {
 		onStageChange: PropTypes.func.isRequired,
 		bookingFlowStage: PropTypes.number,
 		paymentGateway: PropTypes.string,
+		paymentGatewayType: PropTypes.string,
+		paymentGatewayKey: PropTypes.string,
 		fetchUserDetails: PropTypes.func.isRequired,
 		onFetchSeatmapBreakup: PropTypes.func.isRequired,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
 		host: PropTypes.string.isRequired,
+		showCashbackInfo: PropTypes.bool.isRequired,
 	};
 
-	constructor(props) {
-		super(props);
-		this.state = {
-			forceValidate: false,
-		};
-	}
+	state = {
+		forceValidate: false,
+	};
 
 	componentDidMount() {
-		this.sendPageViewEvent();
-		this.sendAnalyticEvents();
-		const errorMessageFromURL = getErrorMessageFromUrl(this.props.location);
-		if (errorMessageFromURL) {
-			notify.show(errorMessageFromURL, 'error', 8000);
-		}
+		this.sendAnalyticsEvents();
 	}
 
 	onEditClick = () => {
-		browserHistory.goBack();
+		Router.back();
 	};
 
 	onPersonSelectionChange = selectionMap => {
@@ -116,7 +108,11 @@ export class SeatmapCheckout extends React.PureComponent {
 
 		const promoCodeDiscount = getDiscount(breakup) || 0;
 		const address = ProductUtils.getAddressAsString(product);
-		const slotDesc = BookingUtils.getSlotDescription(booking, pricing);
+		const slotDesc = BookingUtils.getSlotDescription(
+			booking,
+			pricing,
+			product,
+		);
 		const ticketDesc = BookingUtils.getTicketDescription(booking, pricing);
 		const scheduleInfo = BookingUtils.getScheduleInfo(booking, pricing);
 		const walletCreditsUsed = getWalletCreditsUsedForBooking(breakup) || 0;
@@ -202,64 +198,28 @@ export class SeatmapCheckout extends React.PureComponent {
 		};
 	};
 
-	getProductImage() {
-		const { product } = this.props;
-		const imageUrl = ProductUtils.getPrimaryImageUrl(product);
-		return ImageUtils.getImgixImageUrlFixed(imageUrl, 400, 300, 30);
-	}
-
-	getBookButtonLockStatus = () =>
-		this.props.booking.get('isBookButtonLocked');
-
-	sendPageViewEvent() {
-		const { id, name } = this.props.product;
-		Analytics.sendPageView({
-			pageType: Analytics.PageTypes.CHECKOUT_SCREEN,
-			properties: {
-				productId: id,
-				productName: name,
-			},
+	sendAnalyticsEvents() {
+		const { booking, pricing } = this.props;
+		const { id } = booking;
+		const breakup = getBreakup(booking);
+		let cartValue;
+		if (breakup) {
+			const currency = getCurrency(breakup);
+			cartValue = Gen.formatPrice(getOriginalPrice(breakup), currency);
+		}
+		const analyticsFlowType = getAnalyticsFlowType(pricing);
+		trackPageView({
+			pageType: PAGE_TYPE.CHECKOUT,
+			'Flow Type': analyticsFlowType,
 		});
-	}
-
-	sendAnalyticEvents() {
-		const {
-			id,
-			selectedDate,
-			selectedTime,
-			seatMapInfo,
-		} = this.props.booking;
-		const structuredSeatsSelected = SeatmapUtils.getStructuredSelectedSeats(
-			seatMapInfo,
-		);
-		// const groupedSeatsSelected = AnalyticsUtils.getGroupedSelectedSeats(structuredSeatsSelected);
-		// Analytics Desktop/Mobile Events # Checkout Started: SeatMap Flow
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: 'Checkout Started',
-			tourGroupID: id,
-			date: selectedDate,
-			time: selectedTime,
-			variantId: null,
-			seatSelected: structuredSeatsSelected,
-			flowType: BOOKING_FLOW_TYPE.SEATMAP,
+			'Tour Group ID': id,
+			'Is Group': false,
+			'Flow Type': getAnalyticsFlowType(pricing),
+			'Cart Value': cartValue,
 		});
 	}
-
-	handlePromoCodeApply = promoObject => {
-		const { booking, onPromoCodeApply } = this.props;
-		const { id, selectedDate, selectedTime, selectedTourId } = booking;
-		const promoCode = PromoUtils.getPromoCode(booking);
-		// Analytics Desktop/Mobile Events # Coupon Applied : SeatMap
-		Analytics.trackEvent({
-			eventName: 'Coupon Applied',
-			tourGroupID: id,
-			date: selectedDate,
-			time: selectedTime,
-			variantId: selectedTourId,
-			couponCode: promoCode,
-		});
-		onPromoCodeApply(promoObject);
-	};
 
 	makeSeatmapBooking(callback) {
 		const {
@@ -269,6 +229,8 @@ export class SeatmapCheckout extends React.PureComponent {
 			paymentCard,
 			user,
 			paymentGateway,
+			paymentGatewayType,
+			paymentGatewayKey,
 			makeSeatmapBooking,
 		} = this.props;
 		const { id } = product;
@@ -282,6 +244,8 @@ export class SeatmapCheckout extends React.PureComponent {
 				customerEmail: BookingUtils.getCustomerEmail(user, booking),
 				comment: this.comment,
 				paymentGateway,
+				paymentGatewayType,
+				paymentGatewayKey,
 			}),
 		);
 		return makeSeatmapBooking(bookingRequest, callback);

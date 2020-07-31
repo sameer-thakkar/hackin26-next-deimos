@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import Conditional from '../core/common/conditional';
+import Conditional from './conditional';
 
 const HeaderCategoryLeaf = props => {
 	const { to, displayName, href } = props;

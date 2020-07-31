@@ -1,6 +1,6 @@
 import React from 'react';
-import Image from '../core/common/lazyImage';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import Image from '../common/lazyImage';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 class DownloadSection extends React.Component {

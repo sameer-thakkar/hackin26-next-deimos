@@ -1,26 +1,23 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import { Gmaps, Marker } from 'react-gmaps';
 import { fetchOrderDetails } from 'Thunks/order';
 import StateUtils from 'Utils/stateUtils';
 import DateUtils from 'Utils/dateUtils';
 import { openChatWithCustomMessage } from 'Utils/chatUtils';
-import { GMAPS_PARAMS, ORDER_STATUS_TYPES } from 'Constants/constants';
-import EmbedSVG from 'Components/core/common/embedSVG';
-import LineLoader from 'Components/core/common/lineLoader';
+import { GMAPS_PARAM, ORDER_STATUS_TYPES } from 'Constants/constants';
+import EmbedSVG from 'Components/common/embedSVG';
+import LineLoader from 'Components/common/lineLoader';
 import OrderStatusSection from 'Components/desktop/orderStatusSection';
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import Conditional from 'Components/core/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import Conditional from 'Components/common/conditional';
+import BookingPageSvg from 'Static/svg/desktop/booking-page.svg';
 
 class OrderCardPopup extends React.Component {
-	constructor(props) {
-		super(props);
-		this.componentName = 'orderCardPopup';
-		this.bookingPageSvg = require('Static/svg/desktop/booking-page.svg');
-	}
+	componentName = 'orderCardPopup';
 
 	componentDidMount() {
 		const { onMountDispatch, orderId } = this.props;
@@ -28,8 +25,9 @@ class OrderCardPopup extends React.Component {
 	}
 
 	getSymbolFromBookingPageSvg = svgId => (
-		<EmbedSVG path={this.bookingPageSvg} symbolID={svgId} />
+		<EmbedSVG path={BookingPageSvg} symbolID={svgId} />
 	);
+
 	getAddressText = startPoint => {
 		const addressLine1 = startPoint.get('addressLine1');
 		const addressLine2 = startPoint.get('addressLine2');
@@ -52,7 +50,11 @@ class OrderCardPopup extends React.Component {
 	};
 
 	getOrderDetailsSection = () => {
-		const { orderDetails, isDiscountedFuture } = this.props;
+		const {
+			orderDetails,
+			isDiscountedFutures,
+			isDigitalExperience,
+		} = this.props;
 		const loaded = this.checkIfLoaded();
 		let card;
 		let cardImageId;
@@ -64,10 +66,7 @@ class OrderCardPopup extends React.Component {
 			if (card) {
 				funding = card.get('funding').toLowerCase();
 				funding = funding[0].toUpperCase().concat(funding.slice(1));
-				last4 = card
-					.get('last4')
-					.split('')
-					.join(' ');
+				last4 = card.get('last4').split('').join(' ');
 				last4 = last4 ? last4.replace(/^.{4}/g, '* * ') : null;
 				cardImageId = `card-${card
 					.get('brand')
@@ -92,26 +91,26 @@ class OrderCardPopup extends React.Component {
 						)}
 					</div>
 				</div>
-				<Conditional if={!isDiscountedFuture}>
+				<Conditional if={!isDiscountedFutures}>
 					<div className='one-item'>
-					<div className='item-heading'>
-						{strings.ORDER_DETAILS_HEADERS.DATE}
+						<div className='item-heading'>
+							{strings.ORDER_DETAILS_HEADERS.DATE}
+						</div>
+						<div className='item-info'>
+							{loaded ? (
+								<span>
+									{DateUtils.format(
+										new Date(orderDetails.get('time')),
+										'yyyy-mm-dd',
+									)}
+								</span>
+							) : (
+								<LineLoader
+									style={{ width: '30%', height: '1.4em' }}
+								/>
+							)}
+						</div>
 					</div>
-					<div className='item-info'>
-						{loaded ? (
-							<span>
-								{DateUtils.format(
-									new Date(orderDetails.get('time')),
-									'yyyy-mm-dd',
-								)}
-							</span>
-						) : (
-							<LineLoader
-								style={{ width: '30%', height: '1.4em' }}
-							/>
-						)}
-					</div>
-				</div>
 				</Conditional>
 				<div className='one-item'>
 					<div className='item-heading'>
@@ -186,9 +185,14 @@ class OrderCardPopup extends React.Component {
 					<div className='item-info'>
 						{loaded ? (
 							<span>
-								{this.getAddressText(
-									orderDetails.get('startPoint'),
-								)}
+								{isDigitalExperience
+									? orderDetails.getIn(
+											['startPoint', 'addressLine1'],
+											'',
+									  )
+									: this.getAddressText(
+											orderDetails.get('startPoint'),
+									  )}
 							</span>
 						) : (
 							<LineLoader
@@ -217,7 +221,7 @@ class OrderCardPopup extends React.Component {
 					height={'15em'}
 					zoom={12}
 					loadingMessage={''}
-					params={GMAPS_PARAMS}
+					params={GMAPS_PARAM}
 					options={{
 						scrollwheel: false,
 						mapTypeControl: false,
@@ -279,6 +283,7 @@ class OrderCardPopup extends React.Component {
 			</div>
 		);
 	}
+
 	getOrderDetailsForZopim(action) {
 		const { orderDetails } = this.props;
 		const loaded = this.checkIfLoaded();
@@ -305,7 +310,11 @@ class OrderCardPopup extends React.Component {
 	}
 
 	render() {
-		const { isFetchingOrderDetails, orderDetails } = this.props;
+		const {
+			isFetchingOrderDetails,
+			orderDetails,
+			isDigitalExperience,
+		} = this.props;
 		const loaded = this.checkIfLoaded();
 		let orderStatusText;
 		if (loaded) {
@@ -322,7 +331,9 @@ class OrderCardPopup extends React.Component {
 				}
 				{/* this.getDownloadMailTicketSection() */}``
 				{this.getOrderDetailsSection()}
-				{this.getMapsSection()}
+				<Conditional if={!isDigitalExperience}>
+					{this.getMapsSection()}
+				</Conditional>
 				{this.getModifyCancelBookingSection()}
 			</div>
 		);
@@ -334,7 +345,8 @@ OrderCardPopup.propTypes = {
 	orderDetails: PropTypes.object,
 	isFetchingOrderDetails: PropTypes.bool,
 	onMountDispatch: PropTypes.func,
-	isDiscountedFuture: PropTypes.bool
+	isDiscountedFutures: PropTypes.bool,
+	isDigitalExperience: PropTypes.bool,
 };
 
 const mapStateToProps = state => ({

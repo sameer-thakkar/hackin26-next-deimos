@@ -4,7 +4,7 @@ import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import Logo from './logo';
 import { constructCityURL } from 'Utils/urlUtils';
-import Button from 'Components/core/common/button';
+import Button from 'Components/common/button';
 import { authenticateAffiliate } from 'Thunks/user';
 
 class AffiliatesLogin extends React.PureComponent {

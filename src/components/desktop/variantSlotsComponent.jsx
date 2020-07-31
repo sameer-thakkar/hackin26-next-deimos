@@ -2,10 +2,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { INVENTORY_TYPE } from 'Constants/constants';
 import DateUtils from 'Utils/dateUtils';
-import DangerousHTML from '../core/common/dangerousHTML';
+import DangerousHTML from '../common/dangerousHTML';
 import TimeSlotUtils from 'Utils/timeSlotUtils';
 import { strings } from 'Constants/strings';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 
 export default class VariantSlotsComponent extends React.Component {
 	static propTypes = {

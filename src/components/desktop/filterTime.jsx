@@ -1,13 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import PricingUtils from 'Utils/pricingUtils';
 import DateUtils from 'Utils/dateUtils';
-import { getTimeFromUrl } from 'Utils/urlUtils';
+import { getLocationObjectFromRouter, getTimeFromUrl } from 'Utils/urlUtils';
 import HorizontalScroll from '../common/horizontalScroll';
 import StateUtils from 'Utils/stateUtils';
-import { notify } from 'Components/core/common/notify';
+import { notify } from '../common/notify';
 import { strings } from 'Constants/strings';
 
 class FilterTime extends React.Component {
@@ -142,9 +142,13 @@ class FilterTime extends React.Component {
 }
 
 const mapStateToProps = (state, ownProps) => ({
-	product: StateUtils.getProduct(state, ownProps.params.id),
-	pricing: StateUtils.getPricing(state, ownProps.params.id),
-	location: ownProps.location,
+	product: StateUtils.getProduct(state, ownProps.router.query.id),
+	pricing: StateUtils.getPricing(state, ownProps.router.query.id),
+	location: getLocationObjectFromRouter(
+		ownProps.router.query,
+		ownProps.router.pathname,
+		ownProps.router.asPath,
+	),
 });
 
 export default withRouter(connect(mapStateToProps)(FilterTime));

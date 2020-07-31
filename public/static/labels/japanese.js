@@ -54,6 +54,10 @@ export const JA = {
 	CPTF_EVE: '夜',
 	CPTF_NIGHT: '深夜',
 
+	PRODUCT_CARD: {
+		PREVIEW_COUNT: '{0}採点',
+	},
+
 	// Mobile Sticky Footer, image - https://imgur.com/jgvZWiO.jpg
 	STICKY_FOOTER: {
 		HEADING: {
@@ -297,7 +301,7 @@ export const JA = {
 	CP_X_TO_Y_YEAR: '{0}歳から{1}歳まで',
 	CP_UNDER_X_YEAR: '{0}歳以下',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: 'Cashback',
+		CASHBACK: 'Get {0} Cashback',
 		COUPON_DISCOUNT: 'クーポン割引',
 		DISCOUNT: '割引',
 		WALLET: 'ポイント',
@@ -308,7 +312,11 @@ export const JA = {
 	CP_SELECT_NUMBER_OF_TIX: 'チケット数',
 	CP_ANY_AGE: 'すべての年齢',
 	CP_GUEST_DETAILS: '旅行者',
-	CP_VALIDATION_TEXT: '少なくとも{0} {1}を選択してください',
+	CP_VALIDATION_TEXT: {
+		SINGULAR:
+			'ご予約を継続するため、少なくとも1つのチケットを選択してください.',
+		PLURAL: 'Please select at least {0} tickets to continue',
+	},
 	CP_USER_DETAILS_FORM: '旅行者の詳細',
 	CP_SUBTEXT_DETAILS_FORM: '他の参加者の詳細',
 	CP_ADD_DETAILS: '情報追加',
@@ -659,7 +667,7 @@ export const JA = {
 		},
 	},
 	//wishListModal.jsx
-	DPWL_DESCRIPTION: '{0}この体験は{1}ウィッシュリストに追加しました。',
+	DPWL_DESCRIPTION: 'この体験は{ウィッシュリストに追加しました。',
 	DPWL_LOVE_THIS:
 		'これが大好き？Facebookを登録するだけで、すぐにご希望リストを用意します。',
 	DPWL_PERSONALISE:
@@ -729,7 +737,7 @@ export const JA = {
 	DCPPD_CARD_EXPIRY: '期限切れ',
 	// groupNumberPicker.jsx
 	/* ************** Review Page ******************* */
-	RP_REVIEWD_IN: '{0}件のレビュー',
+	RP_REVIEWED_IN: '{0}件のレビュー',
 	RP_SHOW_ALL_REVIEWS: 'すべてのレビューを表示',
 	RP_REVIEWS_FOR: 'のユーザーレビュー',
 	BROWSE_PRODUCT: '体験を閲覧する',
@@ -856,7 +864,7 @@ export const JA = {
 		SEATS_LEFT: '空き席!',
 		SELL_OUT_SOON: '売り切れ必至',
 		NO_ADDITIONAL_FEE: '追加料金なし',
-		FREE_CANCELLATION: 'までのキャンセル無料',
+		FREE_CANCELLATION: 'までのキャンセル無料{0}',
 		PAPER_LESS: '電子チケットを入手する！',
 		PEOPLE_WATCHING: 'ほかの人もこの体験を閲覧している',
 		GET_TICKETS: 'チケットを取得',

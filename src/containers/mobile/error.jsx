@@ -1,69 +1,39 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import Analytics from 'Utils/analytics';
-import EmbedSVG from 'Components/core/common/embedSVG';
-import { PAGE_TYPES, SEARCH_LOCATION } from 'Constants/constants';
+import EmbedSVG from 'Components/common/embedSVG';
+import { PAGE_TYPE, SEARCH_LOCATION } from 'Constants/constants';
 import SearchBox from 'Components/common/searchBox';
 import EnvUtils from 'Utils/envUtils';
 import StateUtils from 'Utils/stateUtils';
+import AlertSvg from 'Static/svg/alert.svg';
+import Conditional from 'Components/common/conditional';
 
-class ErrorElements extends React.PureComponent {
-	constructor(...args) {
-		super(...args);
-		this.errorSvgPath = require('Static/svg/alert.svg');
-	}
-
-	componentDidMount() {
-		Analytics.sendPageView({ pageType: Analytics.PageTypes.ERROR_SCREEN });
-	}
-
-	handleSearchFocus() {
-		const top = this.searchContainer.offsetTop - 100;
-		if (window) {
-			window.scrollTo(0, top);
-		}
-	}
-
-	render() {
-		const { query, errorInfo } = this.props;
-		return (
-			<div id='error-page'>
-				<div id='main-fold-wrapper'>
-					<div id='main-fold-content'>
-						<div id='page-header'>
-							<EmbedSVG
-								path={this.errorSvgPath}
-								symbolID='error'
-							/>
-							<h1>500</h1>
-							<h2>
-								Check back in a minute, we are working on it
-							</h2>
-						</div>
-					</div>
+const ErrorElements = ({ errorInfo }) => (
+	<div id='error-page'>
+		<div id='main-fold-wrapper'>
+			<div id='main-fold-content'>
+				<div id='page-header'>
+					<EmbedSVG path={AlertSvg} symbolID='error' />
+					<h1>500</h1>
+					<h2>Please check back in a minute, we are working on it</h2>
 				</div>
-				<div
-					className='search-container'
-					ref={node => (this.searchContainer = node)}
-				>
-					<SearchBox
-						currentPage={PAGE_TYPES.NOT_FOUND}
-						onFocusCallback={this.handleSearchFocus}
-						searchLocation={SEARCH_LOCATION.MID}
-						query={query}
-					/>
-				</div>
-				{EnvUtils.isProductionEnvironment() ? null : (
-					<div className='core-column-container'>
-						<h2>Error Info</h2>
-						<p>{errorInfo}</p>
-					</div>
-				)}
 			</div>
-		);
-	}
-}
+		</div>
+		<div className='search-container'>
+			<SearchBox
+				currentPage={PAGE_TYPE.ERROR}
+				searchLocation={SEARCH_LOCATION.MID}
+			/>
+		</div>
+		<Conditional if={!EnvUtils.isProductionEnvironment()}>
+			<div className='core-column-container'>
+				<h2>Error Info</h2>
+				<p>{errorInfo}</p>
+			</div>
+		</Conditional>
+	</div>
+);
 
 ErrorElements.propTypes = {
 	errorInfo: PropTypes.string.isRequired,

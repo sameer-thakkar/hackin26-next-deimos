@@ -1,10 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Carousel from 'nuka-carousel';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import EmbedSvg from '../common/embedSVG';
 import ProductPageSvgs from 'Static/svg/product-page.svg';
-import Modal from '../core/common/modal';
-import HtmlSection from 'Components/common/htmlSection';
+import Modal from '../common/modal';
+import HtmlSection from '../common/htmlSection';
 import { strings } from 'Constants/strings';
 
 class Alert extends React.Component {

@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 //@ts-ignore
-import { Chart, Line, defaults } from 'react-chartjs-2';
+import { Chart, defaults, Line } from 'react-chartjs-2';
 
 const Wrapper = styled.div`
 	position: relative;
@@ -53,7 +53,7 @@ const Wrapper = styled.div`
 `;
 
 // Format MM/DD/YYYY to ex: 24 Apr
-const formatDates = (date) => {
+const formatDates = date => {
 	const oldFormat = new Date(date);
 	const dateTimeFormat = new Intl.DateTimeFormat('en', {
 		month: 'short',
@@ -94,7 +94,7 @@ class LineGraph extends React.Component<any, any> {
 			country,
 		} = this.props;
 
-		let formattedDates = dates.map((el) => {
+		let formattedDates = dates.map(el => {
 			return formatDates(el);
 		});
 
@@ -163,7 +163,6 @@ class LineGraph extends React.Component<any, any> {
 
 				tooltip.labelColors.reverse();
 				bodyLines.reverse().forEach(function (body, i) {
-					// console.log();
 					const colors = tooltip.labelColors[i];
 					let style = `background: ${colors.backgroundColor};`;
 					style += `border: 1.5px solid ${colors.borderColor};"`;
@@ -233,7 +232,7 @@ class LineGraph extends React.Component<any, any> {
 								[
 									ci.getDatasetMeta(0),
 									ci.getDatasetMeta(1),
-								].forEach((el) => {
+								].forEach(el => {
 									el.hidden = false;
 								});
 							},
@@ -250,7 +249,7 @@ class LineGraph extends React.Component<any, any> {
 									[
 										ci.getDatasetMeta(0),
 										ci.getDatasetMeta(1),
-									].forEach((el) => {
+									].forEach(el => {
 										el.hidden = true;
 									});
 									ci.getDatasetMeta(index).hidden = false;

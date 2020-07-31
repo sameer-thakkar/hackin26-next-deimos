@@ -1,8 +1,9 @@
 import { Map } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
+import { PAGE_TYPE } from 'Constants/constants';
 
 export const page = (
-	state = new Map({ currentPage: 'NON_CITY_FEED' }),
+	state = new Map({ currentPage: PAGE_TYPE.HOME }),
 	action,
 ) => {
 	switch (action.type) {

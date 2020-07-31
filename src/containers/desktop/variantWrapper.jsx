@@ -1,6 +1,6 @@
 import React from 'react';
-import { browserHistory, withRouter } from 'react-router';
-import { Cookies, withCookies } from 'react-cookie';
+import { withRouter } from 'next/router';
+import withCookies from 'HOC/withCookies';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
@@ -13,21 +13,26 @@ import {
 } from 'Actions/booking';
 import { strings } from 'Constants/strings';
 import VariantItem from 'Components/desktop/variantItem';
-import Button from 'Components/core/common/button';
-import { BOOKING_FLOW_STAGE, FLEXIBLE_START_TIME } from 'Constants/constants';
+import Button from 'Components/common/button';
+import {
+	BOOKING_FLOW_STAGE,
+	FLEXIBLE_START_TIME,
+	PRODUCT_TAG_TYPE,
+} from 'Constants/constants';
 import StateUtils from 'Utils/stateUtils';
 import DateUtils from 'Utils/dateUtils';
 import LogUtils from 'Utils/logUtils';
 import PricingUtils from 'Utils/pricingUtils';
 import {
-	getBookingFlowUrl,
+	bookingFlowPush,
+	getDiscountedFuturesTours,
 	getFirstAvailableTimeAcrossVariants,
 	getFlexiTours,
 } from 'Utils/bookingFlowUtils';
 import Gen from 'Utils/gen';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 
-class variantWrapper extends React.Component {
+class VariantWrapper extends React.Component {
 	static propTypes = {
 		id: PropTypes.string.isRequired,
 		params: PropTypes.object.isRequired,
@@ -40,7 +45,10 @@ class variantWrapper extends React.Component {
 		setNextAvailableDate: PropTypes.func,
 		setNextAvailableTime: PropTypes.func,
 		host: PropTypes.string.isRequired,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		isDiscountedFutureProduct: PropTypes.func,
+		onDateChange: PropTypes.func,
+		onTimeChange: PropTypes.func,
+		cookies: PropTypes.object.isRequired,
 	};
 
 	/*
@@ -67,7 +75,11 @@ class variantWrapper extends React.Component {
 		}
 	};
 
-	onVariantItemClick = (variantId, selectedTimeFromCard) => {
+	onVariantItemClick = (
+		variantId,
+		selectedTimeFromCard,
+		selectedDateFromCard,
+	) => {
 		const {
 			id,
 			pricing,
@@ -75,19 +87,25 @@ class variantWrapper extends React.Component {
 			onVariantClick,
 			selectedDate,
 			selectedTime,
+			isDiscountedFutureProduct,
+			onDateChange,
+			onTimeChange,
 		} = this.props;
+		if (isDiscountedFutureProduct) {
+			onDateChange({ id, date: selectedDateFromCard });
+			onTimeChange({ id, time: selectedTimeFromCard });
+		}
 		if (selectedTimeFromCard) {
 			onVariantClick(id, selectedTimeFromCard, pricing, variantId);
-			browserHistory.push(
-				getBookingFlowUrl({
-					productId: id,
-					lang,
-					stage: BOOKING_FLOW_STAGE.CHECKOUT,
-					date: selectedDate,
-					time: selectedTime,
-					variantId,
-				}),
-			);
+			const stage = BOOKING_FLOW_STAGE.CHECKOUT;
+			bookingFlowPush({
+				id,
+				lang,
+				stage,
+				date: selectedDate,
+				time: selectedTime,
+				variantId,
+			});
 		} else {
 			LogUtils.log('Time not selected!');
 		}
@@ -200,13 +218,24 @@ class variantWrapper extends React.Component {
 		return null;
 	};
 
-	getVariantList = (pricing, selectedDate, selectedTime) => {
+	getVariantList = (
+		pricing,
+		selectedDate,
+		selectedTime,
+		isDiscountedFutureProduct,
+	) => {
 		// Todo: Fix this. This function can be simplified now since we no longer need to sort these.
 		const { inventoryMap, inventoryMapByDateTime, tourMap } = pricing;
-		const allKeys = tourMap ? Gen.takeOutKeys(tourMap) : [];
+		const allTourKeys = tourMap ? Gen.takeOutKeys(tourMap) : [];
 		const availableVariants = [];
 		let unavailableVariants = [];
-		if (selectedDate && selectedTime) {
+		const discountedFuturesTours = getDiscountedFuturesTours(tourMap);
+		const discountedFuturesKeys = Gen.takeOutKeys(discountedFuturesTours);
+		const allKeys = Gen.removeSubArrayFromArray(
+			allTourKeys,
+			discountedFuturesKeys,
+		);
+		if (selectedDate && selectedTime && !isDiscountedFutureProduct) {
 			const datedInventory = inventoryMap.get(selectedDate);
 			if (selectedTime === FLEXIBLE_START_TIME) {
 				const flexiTours = getFlexiTours(tourMap);
@@ -223,13 +252,18 @@ class variantWrapper extends React.Component {
 					.forEach(inv => {
 						const variantId = String(inv.getIn([0, 'tourId']));
 						const tour = tourMap.getIn([variantId, 0]);
-						availableVariants.push({
-							id: variantId,
-							isAvailable: true,
-							nextAvailable: null,
-							tour,
-							inventory: inv.get(0),
-						});
+						const { tags } = tour;
+						if (
+							!tags.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES)
+						) {
+							availableVariants.push({
+								id: variantId,
+								isAvailable: true,
+								nextAvailable: null,
+								tour,
+								inventory: inv.get(0),
+							});
+						}
 					});
 			} else {
 				const filteredInventoryByTime = inventoryMapByDateTime.hasIn([
@@ -242,13 +276,18 @@ class variantWrapper extends React.Component {
 					filteredInventoryByTime.forEach(inv => {
 						const variantId = String(inv.get('tourId'));
 						const tour = tourMap.getIn([variantId, 0]);
-						availableVariants.push({
-							id: variantId,
-							isAvailable: true,
-							nextAvailable: null,
-							tour,
-							inventory: inv,
-						});
+						const { tags } = tour;
+						if (
+							!tags.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES)
+						) {
+							availableVariants.push({
+								id: variantId,
+								isAvailable: true,
+								nextAvailable: null,
+								tour,
+								inventory: inv,
+							});
+						}
 					});
 				}
 			}
@@ -292,8 +331,26 @@ class variantWrapper extends React.Component {
 					(a, b) =>
 						Number(b.isNextAvailable) - Number(a.isNextAvailable),
 				);
+		} else if (isDiscountedFutureProduct) {
+			discountedFuturesKeys.forEach(id => {
+				const tour = tourMap.getIn([id, 0]);
+				let inventory = null;
+				inventoryMap.forEach(inv => {
+					if (inv.has(id)) {
+						inventory = inv.getIn([id, 0]);
+						return false;
+					}
+					return true;
+				});
+				availableVariants.push({
+					id,
+					isAvailable: true,
+					nextAvailable: null,
+					tour,
+					inventory,
+				});
+			});
 		} else {
-			// No date selected case.
 			return null;
 		}
 		return availableVariants.concat(unavailableVariants);
@@ -350,11 +407,17 @@ class variantWrapper extends React.Component {
 		};
 	};
 
-	getVariantsHTML = (selectedDate, pricing, selectedTime) => {
+	getVariantsHTML = (
+		selectedDate,
+		pricing,
+		selectedTime,
+		isDiscountedFutureProduct,
+	) => {
 		const variantList = this.getVariantList(
 			pricing,
 			selectedDate,
 			selectedTime,
+			isDiscountedFutureProduct,
 		);
 		// For single variant
 		if (variantList.length === 1) {
@@ -470,8 +533,13 @@ class variantWrapper extends React.Component {
 	};
 
 	render() {
-		const { selectedDate, pricing, selectedTime } = this.props;
-		if (!selectedDate || !selectedTime) {
+		const {
+			selectedDate,
+			pricing,
+			selectedTime,
+			isDiscountedFutureProduct,
+		} = this.props;
+		if ((!selectedDate || !selectedTime) && !isDiscountedFutureProduct) {
 			return <LSpan>{strings.SELECT_DATE_AND_TIME}</LSpan>;
 		}
 		if (!pricing) {
@@ -479,7 +547,12 @@ class variantWrapper extends React.Component {
 		}
 		return (
 			<div className='variant-selection-page-wrapper'>
-				{this.getVariantsHTML(selectedDate, pricing, selectedTime)}
+				{this.getVariantsHTML(
+					selectedDate,
+					pricing,
+					selectedTime,
+					isDiscountedFutureProduct,
+				)}
 			</div>
 		);
 	}
@@ -487,7 +560,7 @@ class variantWrapper extends React.Component {
 
 const mapStateToProps = (state, ownProps) => ({
 	id: ownProps.id,
-	params: ownProps.params,
+	params: ownProps.router.query,
 	selectedDate: StateUtils.getSelectedDate(state, ownProps.id),
 	selectedTime: StateUtils.getSelectedTime(state, ownProps.id),
 	variantOrdering: StateUtils.getVariantOrdering(state, ownProps.id),
@@ -497,7 +570,6 @@ const mapStateToProps = (state, ownProps) => ({
 
 const mapDispatchToProps = dispatch => ({
 	onVariantClick(id, time, pricing, variantId) {
-		dispatch(setBookingTourId({ id, tourId: parseInt(variantId, 10) }));
 		dispatch(
 			setBookingSlot({
 				id,
@@ -506,6 +578,7 @@ const mapDispatchToProps = dispatch => ({
 				tourId: parseInt(variantId, 10),
 			}),
 		);
+		dispatch(setBookingTourId({ id, tourId: parseInt(variantId, 10) }));
 	},
 	saveVariantSortingOrder(id, variantOrdering) {
 		dispatch(setVariantOrdering({ id, variantOrdering }));
@@ -516,10 +589,16 @@ const mapDispatchToProps = dispatch => ({
 	setNextAvailableTime({ id, time }) {
 		dispatch(setBookingTime({ id, time }));
 	},
+	onDateChange({ id, date }) {
+		dispatch(setBookingDate({ id, date }));
+	},
+	onTimeChange({ id, time }) {
+		dispatch(setBookingTime({ id, time }));
+	},
 });
 
-const variantWrapperSection = withRouter(
-	withCookies(connect(mapStateToProps, mapDispatchToProps)(variantWrapper)),
+const VariantWrapperSection = withRouter(
+	withCookies(connect(mapStateToProps, mapDispatchToProps)(VariantWrapper)),
 );
 
-export default variantWrapperSection;
+export default VariantWrapperSection;

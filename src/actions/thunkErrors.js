@@ -1,4 +1,4 @@
-import { ActionTypes } from './actions';
+import { ActionTypes } from 'Actions/actions';
 
 export const setThunkErrorByCategory = (errorCategory, error) => ({
 	errorCategory,

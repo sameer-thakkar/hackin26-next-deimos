@@ -1,13 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { browserHistory, withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import ProductMainVariant from 'Components/mobile/productMainVariant';
-import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
-import PageLoader from 'Components/core/common/pageLoader';
-import loaderUntilDeferred from 'Components/core/common/loaderUntilDeferred';
+import { bookingFlowPush, bookingFlowReplace } from 'Utils/bookingFlowUtils';
 
 function propsGetterWrapper(WrappedComponent) {
 	class PropsGetterComponent extends React.Component {
@@ -71,19 +69,21 @@ function propsGetterWrapper(WrappedComponent) {
 				params: { lang },
 				booking: { selectedDate, selectedTime },
 			} = this.props;
-			const nextUrl = getBookingFlowUrl({
-				productId: id,
+			const stage = BOOKING_FLOW_STAGE.SVG_VARIANT;
+			const subStage = BOOKING_FLOW_SUBSTAGE.PAX;
+			const flowParams = {
+				id,
 				lang,
-				stage: BOOKING_FLOW_STAGE.SVG_VARIANT,
-				subStage: BOOKING_FLOW_SUBSTAGE.PAX,
+				stage,
+				subStage,
 				date: selectedDate,
 				time: selectedTime,
 				variantId,
-			});
+			};
 			if (auto) {
-				browserHistory.replace(nextUrl);
+				bookingFlowReplace(flowParams);
 			} else {
-				browserHistory.push(nextUrl);
+				bookingFlowPush(flowParams);
 			}
 		};
 
@@ -106,6 +106,6 @@ function propsGetterWrapper(WrappedComponent) {
 	);
 }
 
-const svgVariantScreen = propsGetterWrapper(ProductMainVariant);
-const DeferredPageComp = loaderUntilDeferred(svgVariantScreen, PageLoader);
-export default DeferredPageComp;
+const SvgVariantScreen = propsGetterWrapper(ProductMainVariant);
+
+export default SvgVariantScreen;

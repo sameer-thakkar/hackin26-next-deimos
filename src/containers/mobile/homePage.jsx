@@ -6,7 +6,8 @@ import BannerCarousel from 'Components/mobile/bannerCarousel';
 import SearchBox from 'Components/common/searchBox';
 import {
 	BANNER_IMAGE_URLS_MOBILE,
-	PAGE_TYPES, SAFETY_BANNERS_TYPE,
+	PAGE_TYPE,
+	SAFETY_BANNERS_TYPE,
 	SEARCH_LOCATION,
 	SORT_TYPE,
 } from 'Constants/constants';
@@ -18,10 +19,10 @@ import {
 } from 'Utils/homePage';
 import Banner from 'Models/banner';
 import CircularCityList from 'Components/mobile/circularCityList';
-import PageLoader from 'Components/core/common/pageLoader';
+import PageLoader from 'Components/common/pageLoader';
 import Heading from 'Components/common/heading';
 import { strings } from 'Constants/strings';
-import LH1 from 'Components/core/common/localizedTags/localizedHeading1';
+import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import ProductCardGrid from 'Components/mobile/productCardGrid';
 import CategoryCardList from 'Components/mobile/categoryCardList';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -84,14 +85,14 @@ class HomePage extends React.Component {
 				<BannerCarousel
 					banners={this.getBanners()}
 					className='main-page-banner'
-					pageType={PAGE_TYPES.NON_CITY_FEED}
+					pageType={PAGE_TYPE.HOME}
 				/>
 				<div
 					className='feed-container search-feed-container'
 					ref={node => (this.searchContainer = node)}
 				>
 					<SearchBox
-						currentPage={PAGE_TYPES.NON_CITY_FEED}
+						currentPage={PAGE_TYPE.HOME}
 						onFocusCallback={this.handleSearchFocus}
 						searchLocation={SEARCH_LOCATION.MID}
 					/>
@@ -113,7 +114,9 @@ class HomePage extends React.Component {
 						isMobile
 						type={SAFETY_BANNERS_TYPE.CITY_PAGE}
 						heading={strings.SAFE_EXPERIENCE.HEADING}
-						description={strings.SAFE_EXPERIENCE.GENERAL_DESCRIPTION}
+						description={
+							strings.SAFE_EXPERIENCE.GENERAL_DESCRIPTION
+						}
 					/>
 				</div>
 				<div className='feed-container no-top-padding'>

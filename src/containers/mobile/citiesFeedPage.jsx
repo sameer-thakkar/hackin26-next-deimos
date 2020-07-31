@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { List, Map } from 'immutable';
-import Router from 'next/router';
+import Router, {withRouter} from 'next/router';
 import withCookies from 'HOC/withCookies';
 import { changeCity } from 'Actions/city';
 import { fetchBanners } from 'Thunks/banner';
@@ -23,24 +23,24 @@ import Heading from 'Components/common/heading';
 import {
 	BANNER_IMAGE_URLS_MOBILE,
 	BANNERS_PLATFORM,
-	PAGE_TYPES, SAFETY_BANNERS_TYPE,
+	PAGE_TYPE,
+	SAFETY_BANNERS_TYPE,
 	SEARCH_LOCATION,
 	SORT_TYPE,
 } from 'Constants/constants';
-import Analytics from 'Utils/analytics';
+import { getTopProductIds, trackPageView } from 'Utils/analytics';
 import StateUtils from 'Utils/stateUtils';
-import { getWhitelistedCategoryUrl } from 'Utils/hostUtils';
 import ExpandedCategory from 'Components/mobile/expandedCategory';
 import { strings } from 'Constants/strings';
 import HelmetUtilities from 'Utils/helmetUtils';
-import AnalyticsUtils from 'Utils/analyticsUtils';
-import LH1 from 'Components/core/common/localizedTags/localizedHeading1';
-import LH2 from 'Components/core/common/localizedTags/localizedHeading2';
+import LH1 from 'Components/common/localizedTags/localizedHeading1';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import EmergencyBanner from 'Components/common/emergencyBanner';
+import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
+import Conditional from 'Components/common/conditional';
 import SafeBanner from 'Components/common/safeBanner';
-import Conditional from 'Components/core/common/conditional';
 
-class CitiesPageElements extends React.PureComponent {
+class CitiesPageElements extends React.Component {
 	static propTypes = {
 		citiesMap: PropTypes.object,
 		paramLang: PropTypes.string,
@@ -60,10 +60,9 @@ class CitiesPageElements extends React.PureComponent {
 
 	componentDidMount() {
 		const { cityCode, onMountDispatch } = this.props;
-		this.sendPageView();
 		onMountDispatch({ cityCode });
 		this.updateDocumentTitle();
-		this.sendAnalyticEvents();
+		this.sendAnalyticsEvents();
 	}
 
 	componentDidUpdate(prevProps) {
@@ -73,11 +72,11 @@ class CitiesPageElements extends React.PureComponent {
 			onCityChange({ cityCode });
 		}
 		if (prevProps.trendingProductIds !== trendingProductIds) {
-			this.sendAnalyticEvents();
+			this.sendAnalyticsEvents();
 		}
 	}
 
-	showCategories() {
+	showCategories = () => {
 		const { categoryIds, categoryMap, paramLang } = this.props;
 		return categoryIds
 			.slice(0, 6)
@@ -92,34 +91,25 @@ class CitiesPageElements extends React.PureComponent {
 				/>
 			))
 			.toArray();
-	}
+	};
 
-	sendPageView() {
-		Analytics.sendPageView({
-			pageType: Analytics.PageTypes.CITY_FEED_SCREEN,
-		});
-	}
-
-	sendAnalyticEvents() {
+	sendAnalyticsEvents = () => {
 		const { cityDisplayName, trendingProductIds } = this.props;
-		const top10Products = AnalyticsUtils.getTopProductIds(
-			trendingProductIds,
-		);
+		const top10Products = getTopProductIds(trendingProductIds);
 		updateUserAttributes({ lastCityViewed: cityDisplayName });
-		if (Array.isArray(top10Products) && top10Products.length) {
-			Analytics.trackEvent({
-				eventName: 'City Viewed',
-				top10Products,
-			});
-		}
-	}
+		trackPageView({
+			pageType: PAGE_TYPE.CITY,
+			...(Array.isArray(top10Products) &&
+				top10Products.length && { 'Top 10 Products': top10Products }),
+		});
+	};
 
-	updateDocumentTitle() {
+	updateDocumentTitle = () => {
 		const { cityDisplayName } = this.props;
 		document.title = cityDisplayName
 			? getTitleForCity(cityDisplayName) || document.title
 			: document.title;
-	}
+	};
 
 	handleSearchFocus = () => {
 		const top = this.searchContainer.offsetTop - 100;
@@ -155,14 +145,14 @@ class CitiesPageElements extends React.PureComponent {
 				<BannerCarousel
 					banners={banners}
 					className='main-page-banner'
-					pageType={PAGE_TYPES.CITY_FEED}
+					pageType={PAGE_TYPE.CITY}
 				/>
 				<div
 					className='feed-container search-feed-container'
 					ref={node => (this.searchContainer = node)}
 				>
 					<SearchBox
-						currentPage={PAGE_TYPES.CITY_FEED}
+						currentPage={PAGE_TYPE.CITY}
 						onFocusCallback={this.handleSearchFocus}
 						searchLocation={SEARCH_LOCATION.MID}
 					/>
@@ -181,7 +171,9 @@ class CitiesPageElements extends React.PureComponent {
 							isMobile
 							type={SAFETY_BANNERS_TYPE.CITY_PAGE}
 							heading={strings.SAFE_EXPERIENCE.HEADING}
-							description={strings.SAFE_EXPERIENCE.GENERAL_DESCRIPTION}
+							description={
+								strings.SAFE_EXPERIENCE.GENERAL_DESCRIPTION
+							}
 						/>
 					</div>
 				</Conditional>
@@ -300,8 +292,8 @@ const getBanners = (state, params) => {
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const paramLang = ownProps.params.lang;
-	const cityCode = getApiString(ownProps.params.city);
+	const paramLang = ownProps.router.query.lang;
+	const cityCode = getApiString(ownProps.router.query.city);
 	const categoryIds =
 		StateUtils.getSuperCategoryIdsByCityCode(state, cityCode) || new List();
 	const cityDisplayName = state.getIn([
@@ -343,23 +335,27 @@ const mapStateToProps = (state, ownProps) => {
 const mapDispatchToProps = (dispatch, ownProps) => ({
 	onMountDispatch({ cityCode }) {
 		dispatch(changeCity({ cityCode }));
-		dispatch(changePage(PAGE_TYPES.CITY_FEED));
+		dispatch(changePage(PAGE_TYPE.CITY));
 		// TODO: We should look forward to combine all these api calls
 		dispatch(
-			fetchCityFeed({ cityCode, depth: 1, lang: ownProps.params.lang }),
+			fetchCityFeed({
+				cityCode,
+				depth: 1,
+				lang: ownProps.router.query.lang,
+			}),
 		);
 		dispatch(
 			fetchProductList({
 				cityCode,
 				params: `sort-type=${SORT_TYPE.TRENDING}`,
-				lang: ownProps.params.lang,
+				lang: ownProps.router.query.lang,
 			}),
 		);
 		dispatch(
 			fetchProductList({
 				cityCode,
 				params: `sort-type=${SORT_TYPE.POPULARITY}`,
-				lang: ownProps.params.lang,
+				lang: ownProps.router.query.lang,
 			}),
 		);
 		dispatch(
@@ -371,21 +367,25 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 	onCityChange({ cityCode }) {
 		dispatch(
-			fetchCityFeed({ cityCode, depth: 1, lang: ownProps.params.lang }),
+			fetchCityFeed({
+				cityCode,
+				depth: 1,
+				lang: ownProps.router.query.lang,
+			}),
 		);
 		dispatch(changeCity({ cityCode }));
 		dispatch(
 			fetchProductList({
 				cityCode,
 				params: `sort-type=${SORT_TYPE.TRENDING}`,
-				lang: ownProps.params.lang,
+				lang: ownProps.router.query.lang,
 			}),
 		);
 		dispatch(
 			fetchProductList({
 				cityCode,
 				params: `sort-type=${SORT_TYPE.POPULARITY}`,
-				lang: ownProps.params.lang,
+				lang: ownProps.router.query.lang,
 			}),
 		);
 		dispatch(
@@ -402,7 +402,7 @@ const mergeProps = (stateProps, dispatchProps, ownProps) => {
 		const { host } = stateProps;
 		const redirectUrl = getWhitelistedCategoryUrl({ host });
 		if (redirectUrl) {
-			Router.replace(redirectUrl);
+			Router.replace('/category/[id]', redirectUrl);
 		}
 		dispatchProps.onMountDispatch({ cityCode, cookies });
 	};
@@ -425,4 +425,4 @@ const createCitiesPage = comp => connectCitiesPage(comp);
 
 const CitiesPage = createCitiesPage(withCookies(CitiesPageElements));
 
-export default CitiesPage;
+export default withRouter(CitiesPage);

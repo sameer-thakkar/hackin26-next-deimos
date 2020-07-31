@@ -1,9 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Analytics from 'Utils/analytics';
 import ProductUtils from 'Utils/productUtils';
 import PricingUtils from 'Utils/pricingUtils';
 import ImageUtils from 'Utils/imageUtils';
+import { trackPageView } from 'Utils/analytics';
+import { PAGE_TYPE } from 'Constants/constants';
 
 export default class ProductMainVariant extends React.Component {
 	static propTypes = {
@@ -21,8 +22,10 @@ export default class ProductMainVariant extends React.Component {
 	};
 
 	componentDidMount() {
+		trackPageView({
+			pageType: PAGE_TYPE.VARIANT,
+		});
 		this.tryAutoSelect();
-		this.sendAnalyticEvents();
 	}
 
 	onDateChange = date => {
@@ -70,16 +73,4 @@ export default class ProductMainVariant extends React.Component {
 		const { tourId, startTime: time } = inventoriesForDate.first();
 		this.onSlotChange({ time, tourId }, true);
 	};
-
-	componentName = 'product-select-page';
-
-	sendAnalyticEvents() {
-		const productProperties = ProductUtils.getProductPropertiesForAnalytics(
-			this.props.product,
-		);
-		Analytics.sendPageView({
-			pageType: Analytics.PageTypes.VARIANT_SCREEN,
-			properties: productProperties,
-		});
-	}
 }

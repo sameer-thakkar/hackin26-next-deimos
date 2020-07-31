@@ -17,8 +17,12 @@ class VerticalProductCards extends React.PureComponent {
 			<div className='product-card-vertical-list'>
 				{this.props.productIds
 					.map(productId => this.mapProductCardToProps(productId))
-					.map(props => (
-						<ProductCardComp key={props.id} {...props} />
+					.map((props, index) => (
+						<ProductCardComp
+							key={props.id}
+							cardIndex={index}
+							{...props}
+						/>
 					))}
 			</div>
 		);

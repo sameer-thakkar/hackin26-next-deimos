@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from '../core/common/embedSVG';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import EmbedSvg from '../common/embedSVG';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 const SeatsInfo = ({ seats }) => {

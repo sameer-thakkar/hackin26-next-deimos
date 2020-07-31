@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from '../core/common/embedSVG';
+import EmbedSvg from './embedSVG';
 
 const ArrowButton = ({ className, flatArrows }) => {
 	const arrowSvg = flatArrows

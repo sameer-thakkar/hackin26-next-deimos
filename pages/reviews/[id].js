@@ -1,23 +1,19 @@
 /* Node Dependencies */
 import React from 'react';
-
 /* Components/Containers */
 import ReviewsPageDesktop from 'Containers/desktop/reviewsPage';
 import ReviewsPageMobile from 'Containers/mobile/reviewsPage';
 import { serverFunctions } from 'Containers/common/reviewsPage';
-
 /* Constants */
-import { PAGE_TYPES } from 'Constants/constants';
-
+import { PAGE_TYPE } from 'Constants/constants';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
-	getCurrentUrl,
 	getApiCDNBaseUrl,
+	getCurrentUrl,
 	getLocationObjectFromRouter,
 } from 'Utils/urlUtils';
 import LogUtils from 'Utils/logUtils';
-
 /* Redux Store/Thunks */
 import { changeCity } from 'Actions/city';
 import { fetchCities } from 'Thunks/city';
@@ -27,7 +23,7 @@ import { changePage } from 'Actions/page';
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
 
-const ReviewsPageElements = (props) => {
+const ReviewsPageElements = props => {
 	return PlatformUtils.isDesktop() ? (
 		<ReviewsPageDesktop {...props} />
 	) : (
@@ -62,8 +58,8 @@ ReviewsPageElements.getInitialProps = async ({
 			state: store.getState(),
 		})}/api/v2/tour-group/basic-info/get/id/${id}`,
 	)
-		.then((response) => response.json())
-		.then((json) => {
+		.then(response => response.json())
+		.then(json => {
 			const { city, url: sanitizedUrl } = json;
 			store.dispatch(changeCity({ cityCode: city.code }));
 			const langPrefix = lang ? `/${lang.toLowerCase()}` : '';
@@ -76,7 +72,7 @@ ReviewsPageElements.getInitialProps = async ({
 			}
 			LogUtils.log(computedUrl, url);
 		})
-		.catch((err) => {
+		.catch(err => {
 			if (err && err.status === 404) {
 				return renderError(res, 404);
 			}
@@ -89,7 +85,7 @@ ReviewsPageElements.getInitialProps = async ({
 
 	/* PreRender Server Functions */
 
-	await store.dispatch(changePage(PAGE_TYPES.REVIEWS));
+	await store.dispatch(changePage(PAGE_TYPE.REVIEWS));
 	await store.dispatch(fetchProduct({ id, lang }));
 	await store.dispatch(fetchReviewsByTgid({ tgId: id, limit: 1000 }));
 	await store.dispatch(fetchCities());

@@ -1,4 +1,4 @@
-import { ActionTypes } from './actions';
+import { ActionTypes } from 'Actions/actions';
 
 export const requestCreditsDiscountedSlabs = () => ({
 	type: ActionTypes.REQUEST_CREDITS_SLAB,

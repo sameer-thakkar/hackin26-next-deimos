@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import EmbedSVG from 'Components/core/common/embedSVG';
-import ProductSvg from 'Static/svg/product';
-import Conditional from 'Components/core/common/conditional';
+import LSpan from './localizedTags/localizedSpan';
+import EmbedSVG from './embedSVG';
+import ProductSvg from 'Static/svg/product.svg';
+import Conditional from './conditional';
 
 const Checkbox = ({ text, checked, onToggle }) => (
 	<div className='checkbox-wrapper'>

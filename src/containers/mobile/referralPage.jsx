@@ -82,7 +82,11 @@ class ReferralElements extends ReferralPageBase {
 						<h2>{'Get Inspired'}</h2>
 					</Heading>
 					{this.getProductList()}
-					<Link prefetch={false} className='view-all-button' href={'/cities'}>
+					<Link
+						prefetch={false}
+						className='view-all-button'
+						href={'/cities'}
+					>
 						<a className='view-all-button'>
 							{strings.CPEX_VIEW_ALL}
 						</a>

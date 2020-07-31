@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { Map } from 'immutable';
-import { browserHistory, withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import { setBookingTime, setBookingTourId } from 'Actions/booking';
 import { fetchBreakup } from 'Thunks/breakup';
 import {
@@ -14,17 +14,24 @@ import BookingUtils from 'Utils/bookingUtils';
 import StateUtils from 'Utils/stateUtils';
 import EnvUtils from 'Utils/envUtils';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
-import PageLoader from 'Components/core/common/pageLoader';
-import loaderUntilDeferred from 'Components/core/common/loaderUntilDeferred';
-import noSSR from 'Components/core/common/noSSR';
 import GroupSelection from './groupSelection';
 import PersonSelection from './personSelection';
 import BottomBar from './bottomBar';
 import { strings } from 'Constants/strings';
-import Analytics from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
 import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
-import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
-import { getSanitizedPaxQuery } from 'Utils/urlUtils';
+import {
+	bookingFlowReplace,
+	getBookingFlowRoute,
+	getBookingFlowUrl,
+} from 'Utils/bookingFlowUtils';
+import Conditional from 'Components/common/conditional';
+import CustomHeader from 'Components/mobile/customHeader';
+import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
+import {
+	getLocationObjectFromRouter,
+	getSanitizedPaxQuery,
+} from 'Utils/urlUtils';
 
 class selectPaxScreen extends React.PureComponent {
 	static propTypes = {
@@ -45,6 +52,10 @@ class selectPaxScreen extends React.PureComponent {
 		selectedTime: PropTypes.string,
 		selectionMap: PropTypes.instanceOf(Map),
 		groupSize: PropTypes.number,
+		isDiscountedFutureProduct: PropTypes.bool,
+		isSingleVariantDiscountedFuture: PropTypes.bool,
+		host: PropTypes.string,
+		discountedFutureModalStatus: PropTypes.bool,
 	};
 
 	componentDidMount() {
@@ -56,7 +67,7 @@ class selectPaxScreen extends React.PureComponent {
 			booking,
 			pricing,
 			onFetchBreakup,
-			params: { lang: paramLang },
+			params: { lang },
 		} = this.props;
 		const {
 			selectedDate,
@@ -65,29 +76,32 @@ class selectPaxScreen extends React.PureComponent {
 			id: bookingId,
 		} = booking;
 		if (!selectedDate || !selectedTime || !selectedTourId) {
-			const langPrefix = paramLang ? `/${paramLang}` : '';
-			const initUrl = getBookingFlowUrl({
-				productId: id,
-				lang: langPrefix,
-				stage: BOOKING_FLOW_STAGE.SELECT,
+			const stage = BOOKING_FLOW_STAGE.SELECT;
+			bookingFlowReplace({
+				id,
+				lang,
+				stage,
 			});
-			browserHistory.replace(initUrl);
 		}
 		this.sendAnalyticsEvent();
 		onFetchBreakup({ id: bookingId, booking, pricing });
 	}
 
 	onPaxSelectionClose = () => {
-		const { id, params, onPaxSelectionClose, selectedDate } = this.props;
+		const {
+			id,
+			params: { lang },
+			onPaxSelectionClose,
+			selectedDate,
+		} = this.props;
 		onPaxSelectionClose(id);
-		const langPrefix = params.lang ? `/${params.lang}` : '';
-		const prevUrl = getBookingFlowUrl({
-			productId: id,
-			lang: langPrefix,
-			stage: BOOKING_FLOW_STAGE.SELECT,
+		const stage = BOOKING_FLOW_STAGE.SELECT;
+		bookingFlowReplace({
+			id,
+			lang,
+			stage,
 			date: selectedDate,
 		});
-		browserHistory.replace(prevUrl);
 	};
 
 	sendAnalyticsEvent = () => {
@@ -96,14 +110,13 @@ class selectPaxScreen extends React.PureComponent {
 		const isMultiVariant = !BookingFlowUtils.isSingleVariantProduct(
 			inventoryStructure,
 		);
-		// Analytics Mobile Events # Pax Viewed: VARIANT FLOW
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: 'Pax Viewed',
-			tourGroupID: id,
+			'Tour Group ID': id,
 			date: selectedDate,
 			time: selectedTime,
 			variantId: selectedTourId,
-			flowType: isMultiVariant
+			'Flow Type': isMultiVariant
 				? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
 				: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW,
 		});
@@ -113,22 +126,40 @@ class selectPaxScreen extends React.PureComponent {
 		const {
 			id,
 			profileType,
-			params,
+			params: { lang },
 			selectedDate,
 			selectedTourId: selectedVariantId,
 			selectedTime,
 			selectionMap,
 			groupSize,
+			isDiscountedFutureProduct,
+			isSingleVariantDiscountedFuture,
+			product,
+			pricing,
+			booking,
+			host,
+			location,
+			discountedFutureModalStatus,
 		} = this.props;
-		const langPrefix = params.lang ? `/${params.lang}` : '';
-		const nextUrl = getBookingFlowUrl({
-			productId: id,
-			lang: langPrefix,
-			stage: BOOKING_FLOW_STAGE.CHECKOUT,
+		const { name: headerTitle } = product;
+		const stage = BookingFlowUtils.getCurrentBookingStage(location);
+		const nextStage = BOOKING_FLOW_STAGE.CHECKOUT;
+		const nextRoute = getBookingFlowRoute({ lang, stage: nextStage ,
 			date: selectedDate,
 			time: selectedTime,
 			variantId: selectedVariantId,
 			pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
+			isDiscountedFutures: isDiscountedFutureProduct,
+		});
+		const nextUrl = getBookingFlowUrl({
+			id,
+			lang,
+			stage: nextStage,
+			date: selectedDate,
+			time: selectedTime,
+			variantId: selectedVariantId,
+			pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
+			isDiscountedFutures: isDiscountedFutureProduct,
 		});
 		if (!selectedDate || !selectedTime) {
 			return null;
@@ -139,7 +170,25 @@ class selectPaxScreen extends React.PureComponent {
 					visible={true}
 					heading={strings.CP_SELECT_NUMBER_OF_TIX}
 					onClose={this.onPaxSelectionClose}
+					isFullWidthSlider={isSingleVariantDiscountedFuture}
 				>
+					<Conditional if={isSingleVariantDiscountedFuture}>
+						<>
+							<CustomHeader
+								onSVGClick={this.onPaxSelectionClose}
+								className='booking-flow-header'
+								svgSymbolId='rightArrow'
+							>
+								<BookingFlowHeader
+									title={headerTitle}
+									stage={stage}
+									pricing={pricing}
+									booking={booking}
+									host={host}
+								/>
+							</CustomHeader>
+						</>
+					</Conditional>
 					{profileType === PROFILE_TYPE.PER_PERSON ? (
 						<PersonSelection />
 					) : (
@@ -148,9 +197,11 @@ class selectPaxScreen extends React.PureComponent {
 				</SlideUpPopup>
 				<BottomBar
 					id={id}
-					show={!!selectedVariantId}
+					show={!!selectedVariantId && !discountedFutureModalStatus}
+					nextRoute={nextRoute}
 					nextUrl={nextUrl}
 					replaceUrl={true}
+					isDiscountedFutureProduct={isDiscountedFutureProduct}
 				/>
 			</div>
 		);
@@ -158,7 +209,7 @@ class selectPaxScreen extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const id = ownProps.params.id;
+	const { id } = ownProps.router.query;
 	const product = StateUtils.getProduct(state, id);
 	const pricing = StateUtils.getPricing(state, id);
 	const booking = StateUtils.getBooking(state, id);
@@ -173,14 +224,28 @@ const mapStateToProps = (state, ownProps) => {
 	const groupSize = StateUtils.getGroupSize(state, id);
 	const priceProfile = BookingUtils.getPriceProfile(pricing, booking);
 	const profileType = priceProfile.get('type');
-
+	const isDiscountedFutureProduct = StateUtils.isDiscountedFutureProductType(
+		state,
+	);
+	const isSingleVariantDiscountedFuture = StateUtils.isSingleVariantDiscountedFuture(
+		state,
+	);
+	const host = StateUtils.getHost(state);
+	const discountedFutureModalStatus = StateUtils.getDiscountedFutureModalStatus(
+		state,
+	);
 	return {
 		id,
-		params: ownProps.params,
-		location: ownProps.location,
+		params: ownProps.router.query,
+		location: getLocationObjectFromRouter(
+			ownProps.router.query,
+			ownProps.router.pathname,
+			ownProps.router.asPath,
+		),
 		product,
 		pricing,
 		booking,
+		host,
 		selectedDate,
 		selectedTourId,
 		selectedTime,
@@ -189,6 +254,9 @@ const mapStateToProps = (state, ownProps) => {
 		inventoryStructure,
 		inventoryList,
 		profileType,
+		isDiscountedFutureProduct,
+		isSingleVariantDiscountedFuture,
+		discountedFutureModalStatus,
 	};
 };
 
@@ -205,10 +273,8 @@ const mapDispatchToProps = dispatch => ({
 	},
 });
 
-const selectPaxScreenPage = noSSR(
-	withRouter(connect(mapStateToProps, mapDispatchToProps)(selectPaxScreen)),
+const SelectPaxScreenPage = withRouter(
+	connect(mapStateToProps, mapDispatchToProps)(selectPaxScreen),
 );
 
-const DeferredPageComp = loaderUntilDeferred(selectPaxScreenPage, PageLoader);
-
-export default DeferredPageComp;
+export default SelectPaxScreenPage;

@@ -1,12 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EnvUtils from 'Utils/envUtils';
 import SeatmapTimeSelection from './seatmapTimeSelection';
-import SeatmapVariantBase from 'Components/common/seatmapVariant';
-
-if (!EnvUtils.isServer()) {
-	require('Less/mobile/seatmap-time-selection.less');
-}
+import SeatmapVariantBase from '../common/seatmapVariant';
 
 class SeatmapVariant extends SeatmapVariantBase {
 	static propTypes = {
@@ -22,8 +17,6 @@ class SeatmapVariant extends SeatmapVariantBase {
 		availableSeatsMap: PropTypes.object,
 		bookingFlowStage: PropTypes.string,
 	};
-
-	isSingleVariant = () => this.props.pricing.get('tours').size === 1;
 
 	render() {
 		const {

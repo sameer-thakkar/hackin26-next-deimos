@@ -1,8 +1,8 @@
-import { ActionTypes } from './actions';
+import { ActionTypes } from 'Actions/actions';
 
-export const openSafetyDetailsModal = (bannerType) => ({
+export const openSafetyDetailsModal = bannerType => ({
 	type: ActionTypes.OPEN_SAFETY_DETAILS_MODAL,
-	bannerType
+	bannerType,
 });
 
 export const closeSafetyDetailsModal = () => ({

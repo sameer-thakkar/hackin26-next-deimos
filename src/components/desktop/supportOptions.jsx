@@ -2,9 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { openChat } from 'Utils/chatUtils';
 import HoverLink from './hoverLink';
-import EmbedSVG from '../core/common/embedSVG';
+import EmbedSVG from '../common/embedSVG';
 import { strings } from 'Constants/strings';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 
 class SupportOptionsDropdown extends React.PureComponent {
 	static propTypes = {
@@ -64,7 +64,7 @@ class SupportOptionsDropdown extends React.PureComponent {
 						href={'https://www.facebook.com/messages/t/headoutapp'}
 					>
 						<EmbedSVG path={this.supportSVG} symbolID='chat-icon' />
-						<LSpan>{strings.CMN_CONTACT.facebookMessanger}</LSpan>
+						<LSpan>{strings.CMN_CONTACT.facebookMessenger}</LSpan>
 					</a>
 				</div>
 			</HoverLink>

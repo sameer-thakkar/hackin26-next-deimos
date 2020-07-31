@@ -1,5 +1,5 @@
 import React from 'react';
-import Image from 'Components/core/common/lazyImage';
+import Image from '../common/lazyImage';
 import { strings } from 'Constants/strings';
 
 class DownloadSection extends React.Component {

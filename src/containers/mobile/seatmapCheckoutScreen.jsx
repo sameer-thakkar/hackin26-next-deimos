@@ -1,21 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { browserHistory, withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import SeatmapCheckout from 'Components/mobile/seatmapCheckout';
-import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
-import PageLoader from 'Components/core/common/pageLoader';
-import loaderUntilDeferred from 'Components/core/common/loaderUntilDeferred';
-import {
-	BOOKING_FLOW_STAGE,
-	CUSTOM_DIMENSIONS_KEYS,
-	POST_CHECKOUT_STAGES,
-} from 'Constants/constants';
-import { getBreakup, getCurrency, getOriginalPrice } from 'Utils/breakupUtils';
-import Gen from 'Utils/gen';
-import Analytics from 'Utils/analytics';
-import withRedirectChecker from 'Hocs/withRedirectChecker';
+import { bookingFlowPush } from 'Utils/bookingFlowUtils';
+import PageLoader from 'Components/common/pageLoader';
+import { BOOKING_FLOW_STAGE, POST_CHECKOUT_STAGES } from 'Constants/constants';
 
 function propsGetterWrapper(WrappedComponent) {
 	class PropsGetterComponent extends React.Component {
@@ -44,21 +35,7 @@ function propsGetterWrapper(WrappedComponent) {
 			this.triggerStageChange();
 		}
 
-		componentDidUpdate(prevProps) {
-			const { booking } = this.props;
-			const { booking: prevBooking } = prevProps;
-			const breakup = getBreakup(booking);
-			if (breakup && breakup !== getBreakup(prevBooking)) {
-				const currency = getCurrency(breakup);
-				const cartValue = Gen.formatPrice(
-					getOriginalPrice(breakup),
-					currency,
-				);
-				Analytics.sendVariableToDataLayer({
-					name: CUSTOM_DIMENSIONS_KEYS.CART_VALUE,
-					value: cartValue,
-				});
-			}
+		componentDidUpdate() {
 			this.triggerStageChange();
 		}
 
@@ -96,12 +73,11 @@ function propsGetterWrapper(WrappedComponent) {
 			const { stage, bookingResponse } = booking;
 			if (this.hasStageChanged(stage)) {
 				const { secureId } = bookingResponse;
-				const nextUrl = getBookingFlowUrl({
+				bookingFlowPush({
 					stage,
 					key: secureId,
 					trackConversion: true,
 				});
-				browserHistory.push(nextUrl);
 			}
 		};
 
@@ -117,13 +93,10 @@ function propsGetterWrapper(WrappedComponent) {
 		}
 	}
 	return withRouter(
-		connect(
-			mapStateToProps,
-			mapDispatchToProps,
-		)(withRedirectChecker(PropsGetterComponent)),
+		connect(mapStateToProps, mapDispatchToProps)(PropsGetterComponent),
 	);
 }
 
-const seatmapCheckoutScreen = propsGetterWrapper(SeatmapCheckout);
-const DeferredPageComp = loaderUntilDeferred(seatmapCheckoutScreen, PageLoader);
-export default DeferredPageComp;
+const SeatmapCheckoutScreen = propsGetterWrapper(SeatmapCheckout);
+
+export default SeatmapCheckoutScreen;

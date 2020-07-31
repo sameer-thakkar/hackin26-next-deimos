@@ -1,10 +1,6 @@
-import { getCurrencyFromUrl, getLanguageFromUrl } from 'Utils/urlUtils';
-import { browserHistory } from 'react-router';
-import {
-	hasValidCurrencyCode,
-	hasValidLanguageCode,
-} from 'Utils/bookingFlowUtils';
-import EnvUtils from 'Utils/envUtils';
+import { getCurrencyFromUrl, getLanguageFromUrl } from './urlUtils';
+import { hasValidCurrencyCode, hasValidLanguageCode } from './bookingFlowUtils';
+import EnvUtils from './envUtils';
 import { ACTIVE_LANGUAGE_CODES } from 'Constants/constants';
 
 export const getPostRequest = (postData = {}) => ({
@@ -41,8 +37,7 @@ export const getDeleteRequest = () => ({
 
 export const getApiLanguageParameter = currentLanguageCode => {
 	const languageFromUrl =
-		!EnvUtils.isServer() &&
-		getLanguageFromUrl(browserHistory.getCurrentLocation());
+		!EnvUtils.isServer() && getLanguageFromUrl(window.location);
 	const languageCode = hasValidLanguageCode(
 		languageFromUrl,
 		currentLanguageCode,
@@ -57,8 +52,7 @@ export const getApiLanguageParameter = currentLanguageCode => {
 
 export const getApiCurrencyParameter = currentCurrencyCode => {
 	const currencyFromUrl =
-		!EnvUtils.isServer() &&
-		getCurrencyFromUrl(browserHistory.getCurrentLocation());
+		!EnvUtils.isServer() && getCurrencyFromUrl(window.location);
 	const currencyCode = hasValidCurrencyCode(
 		currencyFromUrl,
 		currentCurrencyCode,

@@ -1,26 +1,27 @@
 import React from 'react';
+import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import StateUtils from 'Utils/stateUtils';
-import Analytics from 'Utils/analytics';
+import { trackEvent, trackPageView } from 'Utils/analytics';
 import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
 import { setBookingTime, setBookingTourId } from 'Actions/booking';
 import { fetchPricing } from 'Thunks/pricing';
 import LeftRightContent from 'Components/mobile/leftRightContent';
 import BookingFlowTitle from 'Components/common/bookingFlowTitle';
-import SingleDateBlock from '../common/singleDate';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import SingleDateBlock from 'Containers/common/singleDate';
+import EmbedSvg from 'Components/common/embedSVG';
 import TimeList from './timeList';
-import PageLoader from 'Components/core/common/pageLoader';
-import loaderUntilDeferred from 'Components/core/common/loaderUntilDeferred';
-import asMobileServerPage from 'Server/mobile/asMobileServerPage';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import PageLoader from 'Components/common/pageLoader';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import DateList from './horizontalDateList';
 import SeatmapBottomBar from './seatmapBottomBar';
 import { strings } from 'Constants/strings';
-import { BOOKING_FLOW_TYPE } from 'Constants/constants';
+import { BOOKING_FLOW_TYPE, PAGE_TYPE } from 'Constants/constants';
+import BookingFlowSvg from 'Static/svg/mobile/booking-page.svg';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 
-class seatmapSelectScreen extends React.PureComponent {
+class SeatmapSelectScreen extends React.Component {
 	static propTypes = {
 		id: PropTypes.string.isRequired,
 		product: PropTypes.object.isRequired,
@@ -50,36 +51,14 @@ class seatmapSelectScreen extends React.PureComponent {
 	};
 
 	componentDidMount() {
-		const { id, onMountDispatch } = this.props;
-		Analytics.sendPageView({ pageType: Analytics.PageTypes.SELECT_SCREEN });
+		const { id, onMountDispatch, pricing } = this.props;
 		onMountDispatch(id);
+		const flowType = getAnalyticsFlowType(pricing);
+		trackPageView({
+			pageType: PAGE_TYPE.SELECT,
+			'Flow Type': flowType,
+		});
 	}
-
-	componentDidUpdate(prevProps) {
-		const {
-			booking: {
-				selectedDate: prevSelectedDate,
-				selectedTime: prevSelectedTime,
-				selectedTourId: prevSelectedTourId,
-			},
-		} = prevProps;
-		const {
-			booking: { selectedDate, selectedTime, selectedTourId },
-		} = this.props;
-		if (
-			selectedDate !== prevSelectedDate ||
-			selectedTime !== prevSelectedTime
-		) {
-			this.setDefaultVariant();
-			if (selectedTourId !== prevSelectedTourId) {
-				this.sendAnalyticsEvent();
-			}
-		}
-	}
-
-	onTimeListClose = () => {
-		this.props.onTimeListClose(this.props.id);
-	};
 
 	onMoreDatesClick = () => {
 		const { id } = this.props;
@@ -93,11 +72,11 @@ class seatmapSelectScreen extends React.PureComponent {
 				showLoader: false,
 			});
 		});
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: 'Calendar Viewed',
-			tourGroupId: id,
-			calendarType: 'popup',
-			flowType: BOOKING_FLOW_TYPE.SEATMAP,
+			'Tour Group ID': id,
+			'Calendar Type': 'popup',
+			'Flow Type': BOOKING_FLOW_TYPE.SEATMAP,
 		});
 	};
 
@@ -117,9 +96,7 @@ class seatmapSelectScreen extends React.PureComponent {
 	}
 
 	getMoreDatesHTML = () => {
-		const svg = (
-			<EmbedSvg path={this.bookingFlowSvgs} symbolID='calendar-icon' />
-		);
+		const svg = <EmbedSvg path={BookingFlowSvg} symbolID='calendar-icon' />;
 		return (
 			<div className='more-dates-wrapper' onClick={this.onMoreDatesClick}>
 				{svg}
@@ -153,24 +130,6 @@ class seatmapSelectScreen extends React.PureComponent {
 		}
 		return strings.VP_TITLE_SHOWTIME;
 	};
-
-	sendAnalyticsEvent = () => {
-		const { booking } = this.props;
-		const { id, selectedTime, selectedDate } = booking;
-		if (selectedTime && selectedTime) {
-			Analytics.trackEvent({
-				eventName: 'Experience Selected',
-				tourGroupId: id,
-				date: selectedDate,
-				time: selectedTime,
-				seatFilterList: null,
-				filters: null,
-				flowType: BOOKING_FLOW_TYPE.SEATMAP,
-			});
-		}
-	};
-
-	bookingFlowSvgs = require('Static/svg/mobile/booking-page.svg');
 
 	render() {
 		const {
@@ -229,7 +188,7 @@ class seatmapSelectScreen extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const id = ownProps.params.id;
+	const { id } = ownProps.router.query;
 	const product = StateUtils.getProduct(state, id);
 	const pricing = StateUtils.getPricing(state, id);
 	const booking = StateUtils.getBooking(state, id);
@@ -253,7 +212,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 			fetchPricing({
 				productId: id,
 				useSeatmapPrices: true,
-				lang: ownProps.params.lang,
+				lang: ownProps.router.query.lang,
 			}),
 		);
 	},
@@ -262,7 +221,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 			fetchPricing({
 				productId: id,
 				useSeatmapPrices: true,
-				lang: ownProps.params.lang,
+				lang: ownProps.router.query.lang,
 			}),
 		);
 	},
@@ -275,31 +234,9 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 });
 
-const fetchData = ({ store, params, req }) =>
-	Promise.all([
-		store.dispatch(
-			fetchPricing({
-				productId: params.id,
-				useSeatmapPrices: true,
-				lang: params.lang,
-				req,
-			}),
-		),
-	]);
+const SeatmapSelectScreenPage = connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(SeatmapSelectScreen);
 
-const preRender = pageInfo => fetchData(pageInfo);
-
-const serverPage = asMobileServerPage({
-	preRender,
-});
-
-const seatmapSelectScreenPage = serverPage(
-	connect(mapStateToProps, mapDispatchToProps)(seatmapSelectScreen),
-);
-
-const DeferredPageComp = loaderUntilDeferred(
-	seatmapSelectScreenPage,
-	PageLoader,
-);
-
-export default DeferredPageComp;
+export default withRouter(SeatmapSelectScreenPage);

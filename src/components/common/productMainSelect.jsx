@@ -1,5 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { trackPageView } from 'Utils/analytics';
+import { PAGE_TYPE } from 'Constants/constants';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 
 export default class ProductMainSelect extends React.Component {
 	static propTypes = {
@@ -18,13 +21,19 @@ export default class ProductMainSelect extends React.Component {
 	};
 
 	componentDidMount() {
-		this.props.onTimeChange(null);
+		const { product, onTimeChange, pricing } = this.props;
+		const flowType = getAnalyticsFlowType(pricing);
+		trackPageView({
+			pageType: PAGE_TYPE.SELECT,
+			'Flow Type': flowType,
+		});
+		if (product) {
+			onTimeChange(null);
+		}
 	}
 
 	onDateChange = date => {
 		const { onDateChange } = this.props;
 		onDateChange(date);
 	};
-
-	componentName = 'product-select-page';
 }

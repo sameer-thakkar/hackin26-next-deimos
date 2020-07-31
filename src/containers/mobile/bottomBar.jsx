@@ -1,29 +1,32 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import Router from 'next/router';
 import { connect } from 'react-redux';
 import moment from 'moment';
-import { browserHistory } from 'react-router';
 import StateUtils from 'Utils/stateUtils';
 import {
-	getBookingFlowUrl,
 	isFlexiStart,
 	isSingleVariantProduct,
-	hasSeatingChart,
 } from 'Utils/bookingFlowUtils';
-import Button from 'Components/core/common/button';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import Button from 'Components/common/button';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
+import DateUtils from 'Utils/dateUtils';
+import Conditional from 'Components/common/conditional';
 
-class BottomBarElements extends React.PureComponent {
+class BottomBarElements extends React.Component {
 	static propTypes = {
 		id: PropTypes.string.isRequired,
 		booking: PropTypes.object.isRequired,
 		pricing: PropTypes.object.isRequired,
 		nextUrl: PropTypes.string,
+		nextRoute: PropTypes.string,
 		replaceUrl: PropTypes.bool,
 		show: PropTypes.bool,
 		onClick: PropTypes.func,
+		isDigitalExperienceCity: PropTypes.bool,
+		isDiscountedFutureProduct: PropTypes.bool,
 	};
 
 	static defaultProps = {
@@ -43,21 +46,12 @@ class BottomBarElements extends React.PureComponent {
 	}
 
 	onClick = () => {
-		const { replaceUrl, id, nextUrl, pricing } = this.props;
-		const routeChange = replaceUrl
-			? browserHistory.replace
-			: browserHistory.push;
+		const { id, nextUrl, nextRoute } = this.props;
 		if (nextUrl) {
-			routeChange(nextUrl);
+			Router.push(nextRoute, nextUrl);
 		} else {
-			routeChange(
-				getBookingFlowUrl({
-					productId: id,
-					stage: hasSeatingChart(pricing)
-						? BOOKING_FLOW_STAGE.SVG_CHECKOUT
-						: BOOKING_FLOW_STAGE.CHECKOUT,
-				}),
-			);
+			const stage = BOOKING_FLOW_STAGE.CHECKOUT;
+			Router.push({ id, stage });
 		}
 	};
 
@@ -65,7 +59,7 @@ class BottomBarElements extends React.PureComponent {
 	 * Don't display anything if flexi start and SV.
 	 * */
 	getSubtitleText = () => {
-		const { booking, pricing } = this.props;
+		const { booking, pricing, isDigitalExperienceCity } = this.props;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
 		if (!selectedDate || !selectedTime || !selectedTourId) {
 			return '--:-- --';
@@ -79,10 +73,13 @@ class BottomBarElements extends React.PureComponent {
 		if (isFlexStart) {
 			return null;
 		}
+		const timeZone = isDigitalExperienceCity
+			? DateUtils.getLocalTimezoneSuffix()
+			: '';
 		const localDateTime = moment(`${selectedDate} ${selectedTime || ''}`);
 		return isSingleVariant
-			? localDateTime.format('hh:mm A')
-			: localDateTime.format('MMM D, hh:mm A');
+			? localDateTime.format(`hh:mm A [${timeZone}]`)
+			: localDateTime.format(`MMM D, hh:mm A [${timeZone}]`);
 	};
 
 	getTourFromTourId = tourId =>
@@ -94,12 +91,15 @@ class BottomBarElements extends React.PureComponent {
 	 * 2. Date in SV case
 	 */
 	getTitleText = () => {
-		const { pricing, booking } = this.props;
+		const { pricing, booking, isDiscountedFutureProduct } = this.props;
 		const { selectedDate, selectedTourId } = booking;
 		if (!selectedTourId) {
 			return null;
 		}
-		if (isSingleVariantProduct(pricing.get('inventoryStructure'))) {
+		if (
+			isSingleVariantProduct(pricing.get('inventoryStructure')) &&
+			!isDiscountedFutureProduct
+		) {
 			return selectedDate
 				? moment(selectedDate).format('ddd, MMM D, YYYY')
 				: null;
@@ -108,7 +108,7 @@ class BottomBarElements extends React.PureComponent {
 	};
 
 	render() {
-		const { show } = this.props;
+		const { show, isDiscountedFutureProduct } = this.props;
 		return (
 			/* Note: Fix: Always append wrapper in class-name for top level div class */
 			<div
@@ -118,15 +118,17 @@ class BottomBarElements extends React.PureComponent {
 			>
 				<div className='info'>
 					<LSpan className='tour'>{this.getTitleText()}</LSpan>
-					<LSpan className='date-time'>
-						{this.getSubtitleText()}
-					</LSpan>
+					<Conditional if={!isDiscountedFutureProduct}>
+						<LSpan className='date-time'>
+							{this.getSubtitleText()}
+						</LSpan>
+					</Conditional>
 				</div>
 				<Button
 					styleClassName='call-to-action call-to-action-button'
 					onClick={this.onClick}
 				>
-					<LSpan>{strings.NEXT}</LSpan>
+					<LSpan>{strings.CMN_NEXT}</LSpan>
 				</Button>
 			</div>
 		);
@@ -137,6 +139,7 @@ const mapStateToProps = (state, ownProps) => ({
 	id: ownProps.id,
 	booking: StateUtils.getBooking(state, ownProps.id),
 	pricing: StateUtils.getPricing(state, ownProps.id),
+	isDigitalExperienceCity: StateUtils.isDigitalExperienceCity(state),
 });
 
 const BottomBar = connect(mapStateToProps)(BottomBarElements);

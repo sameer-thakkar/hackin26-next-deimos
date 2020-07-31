@@ -9,17 +9,20 @@ import {
 import PriceTag from 'Models/priceTag';
 import { EN } from 'Static/labels/english';
 import { strings } from 'Constants/strings';
-import Gen from 'Utils/gen';
+import Gen from './gen';
+import ProductUtils from './productUtils';
 
 class PricingUtils {
-	static getAvailableDates({ inventoryList }) {
+	static getAvailableDates(pricing) {
+		const inventoryList = pricing.get('inventoryList');
 		return inventoryList
 			.map(inventory => inventory.get('startDate'))
 			.toOrderedSet();
 	}
 
-	static getDistinctTimes(inventories, { date, tourId }) {
-		const pushIfDistinct = (distinctTimes, time) => {
+	static getDistinctTimes(inventories, timingDetails) {
+		const { date, tourId} = timingDetails;
+			const pushIfDistinct = (distinctTimes, time) => {
 			if (distinctTimes.indexOf(time) === -1) {
 				distinctTimes.push(time);
 			}
@@ -82,10 +85,10 @@ class PricingUtils {
 		inventories =
 			time !== null
 				? PricingUtils.filterInventoriesByTime(
-						pricing,
-						inventories,
-						time,
-				  )
+				pricing,
+				inventories,
+				time,
+				)
 				: inventories;
 		if (inventories.size === 0) {
 			return null;
@@ -101,19 +104,21 @@ class PricingUtils {
 		);
 	}
 
-	static getAvailableInventory({ date, time, tourId }, pricing) {
+	static getAvailableInventory(tourDetails, pricing) {
+		const { date, time, tourId } = tourDetails;
 		const filteredInventories = pricing
 			.get('inventoryList')
-			.filter(inv => tourId === null || inv.get('tourId') === tourId)
-			.filter(inv => date === null || inv.get('startDate') === date)
+			.filter(inv => !tourId || inv.get('tourId') === tourId)
+			.filter(inv => !date || inv.get('startDate') === date)
 			.filter(
-				inv =>
-					time === null ||
-					!PricingUtils.isTourFixedStart(
-						pricing,
-						inv.get('tourId'),
-					) ||
-					inv.get('startTime') === time,
+				inv => {
+					return (!time ||
+						!PricingUtils.isTourFixedStart(
+							pricing,
+							inv.get('tourId'),
+						) ||
+						inv.get('startTime') === time);
+				},
 			);
 		if (filteredInventories.size > 0) {
 			return filteredInventories.first();
@@ -121,10 +126,10 @@ class PricingUtils {
 		return null;
 	}
 
-	static getMinMaxPax(inventory, pricing, cookies) {
+	static getMinMaxPax(inventory, pricing, cookies, product, variantId) {
 		const { tourId, availability, remaining } = inventory;
 		const tour = PricingUtils.getTour(pricing, tourId);
-		const { minPax } = tour;
+		let { minPax } = tour;
 
 		const isAffiliate = ConciergeUtils.isAffiliate(cookies);
 		let maxPax = isAffiliate
@@ -137,6 +142,28 @@ class PricingUtils {
 		// NOTE: 10 is the default max-pax in suppliers
 		if (tour.get('maxPax') && tour.get('maxPax') < 20) {
 			maxPax = Math.min(maxPax, tour.get('maxPax'));
+		}
+		if (product && variantId) {
+			const { variants } = product;
+			if (variants.size > 0) {
+				let productTags = [];
+				const filteredProductTags = variants
+					.filter(variant => variant.get('id') === variantId)
+					.getIn([0, 'tags']);
+				if (filteredProductTags) {
+					productTags = filteredProductTags.toJS();
+				}
+				const isSelfCreditProduct = ProductUtils.isSelfCreditProduct(
+					productTags,
+				);
+				const isGiftCreditProduct = ProductUtils.isGiftCreditProduct(
+					productTags,
+				);
+				if (isSelfCreditProduct || isGiftCreditProduct) {
+					maxPax = Number.MAX_SAFE_INTEGER;
+					minPax = 0;
+				}
+			}
 		}
 		return { minPax, maxPax };
 	}
@@ -174,15 +201,9 @@ class PricingUtils {
 
 	static getListingPriceFromPriceProfile(priceProfile) {
 		if (priceProfile.get('type') === PROFILE_TYPE.PER_PERSON) {
-			return priceProfile
-				.get('persons')
-				.first()
-				.get('price');
+			return priceProfile.get('persons').first().get('price');
 		}
-		return priceProfile
-			.get('groups')
-			.first()
-			.get('price');
+		return priceProfile.get('groups').first().get('price');
 	}
 
 	static getListingPriceFromInventory(inventory) {

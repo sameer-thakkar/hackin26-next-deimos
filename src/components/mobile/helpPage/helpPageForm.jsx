@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import FormInputs from './helpPageFormInputs';
-import FormRadios from './../../common/helpPage/helpPageFormRadios';
-import EmbedSvg from '../../core/common/embedSVG';
+import FormRadios from '../../common/helpPage/helpPageFormRadios';
+import EmbedSvg from '../../common/embedSVG';
 
 const UserForm = props => {
 	const {

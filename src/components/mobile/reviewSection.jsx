@@ -2,11 +2,11 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { OrderedMap } from 'immutable';
 import ReviewElement from './reviewElement';
-import Rating from 'Components/common/rating';
+import Rating from '../common/rating';
 import RatingBar from './ratingBar';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from '../common/conditional';
 /* Comps */
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 /* Constants */
 import { strings } from 'Constants/strings';
 

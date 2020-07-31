@@ -2,8 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import SearchProductCard from './searchProductCard';
-import EmbedSvg from 'Components/core/common/embedSVG';
-import Analytics from 'Utils/analytics';
+import EmbedSvg from '../common/embedSVG';
+import { trackEvent } from 'Utils/analytics';
 import { SEARCH_ENTITY_TYPE, SEARCH_EVENT } from 'Constants/constants';
 
 class SearchCardGridElements extends React.Component {
@@ -51,7 +51,7 @@ class SearchCardGridElements extends React.Component {
 					clickUrl={`/tour/${id}`}
 					key={index}
 					clickEvent={() => {
-						Analytics.trackEvent({
+						trackEvent({
 							eventName: SEARCH_EVENT.SEARCH_RESULTS_CLICKED,
 							entityType: SEARCH_ENTITY_TYPE.EXPERIENCE,
 							entityId: id,

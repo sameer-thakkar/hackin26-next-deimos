@@ -3,38 +3,42 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import moment from 'moment';
 import StateUtils from 'Utils/stateUtils';
-import { setBookingDate, setBookingTime } from 'Actions/booking';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import { setBookingDate } from 'Actions/booking';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
+import DateUtils from 'Utils/dateUtils';
 
-class SingleDateElem extends React.PureComponent {
+class SingleDateElem extends React.Component {
 	static propTypes = {
 		id: PropTypes.string.isRequired,
 		product: PropTypes.object.isRequired,
 		booking: PropTypes.object.isRequired,
-		inventory: PropTypes.object,
 		inventoryStructure: PropTypes.string.isRequired,
 		onDateChange: PropTypes.func.isRequired,
-		onTimeChange: PropTypes.func.isRequired,
+		inventory: PropTypes.object,
+		isDigitalExperienceCity: PropTypes.bool.isRequired,
 	};
 
 	componentDidMount() {
-		const { inventory, booking, onDateChange, onTimeChange } = this.props;
+		const { inventory, booking, onDateChange } = this.props;
 		if (inventory) {
-			const { startDate, startTime } = inventory;
+			const { startDate } = inventory;
 			const { id } = booking;
 			onDateChange({ id, date: startDate });
-			onTimeChange({ id, time: startTime });
 		}
 	}
 
 	getDateTimeText() {
 		const {
 			inventory: { startDate, startTime },
+			isDigitalExperienceCity,
 		} = this.props;
 		const dateTime = moment(`${startDate} ${startTime}`);
+		const timezone = isDigitalExperienceCity
+			? DateUtils.getLocalTimezoneSuffix()
+			: '';
 		return this.isSingleTimeProduct()
-			? dateTime.format('ddd, MMM D YYYY, h:mm A')
+			? dateTime.format(`ddd, MMM D YYYY, h:mm A [${timezone}]`)
 			: dateTime.format('ddd, MMM D YYYY');
 	}
 
@@ -64,14 +68,12 @@ const mapStateToProps = (state, ownProps) => ({
 	inventory: StateUtils.getInventory(state, ownProps.id),
 	booking: StateUtils.getBooking(state, ownProps.id),
 	inventoryStructure: StateUtils.getInventoryStructure(state, ownProps.id),
+	isDigitalExperienceCity: StateUtils.isDigitalExperienceCity(state),
 });
 
 const mapDispatchToProps = dispatch => ({
 	onDateChange({ id, date }) {
 		dispatch(setBookingDate({ id, date }));
-	},
-	onTimeChange({ id, time }) {
-		dispatch(setBookingTime({ id, time }));
 	},
 });
 

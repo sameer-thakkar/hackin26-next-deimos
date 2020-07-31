@@ -1,29 +1,25 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import { Map } from 'immutable';
-import { Cookies, withCookies } from 'react-cookie';
+import withCookies from 'HOC/withCookies';
 import { setBookingPeople } from 'Actions/booking';
 import BookingUtils from 'Utils/bookingUtils';
-import EnvUtils from 'Utils/envUtils';
 import PricingUtils from 'Utils/pricingUtils';
 import StateUtils from 'Utils/stateUtils';
 import Gen from 'Utils/gen';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import NumberPicker from 'Components/core/common/numberPicker';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import NumberPicker from 'Components/common/numberPicker';
 import { strings } from 'Constants/strings';
-import LP from 'Components/core/common/localizedTags/localizedParagraph';
+import LP from 'Components/common/localizedTags/localizedParagraph';
 import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
-import Analytics from 'Utils/analytics';
-import { BOOKING_FLOW_TYPE, VARIANT_FLOW_TYPE } from 'Constants/constants';
 import { hasSeatingChart } from 'Utils/bookingFlowUtils';
+import { trackEvent } from 'Utils/analytics';
+import { BOOKING_FLOW_TYPE, VARIANT_FLOW_TYPE } from 'Constants/constants';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
-if (!EnvUtils.isServer()) {
-	require('Less/mobile/person-selection.less');
-}
-
-class PersonSelectionElements extends React.PureComponent {
+class PersonSelectionElements extends React.Component {
 	static propTypes = {
 		id: PropTypes.string.isRequired,
 		product: PropTypes.object.isRequired,
@@ -37,7 +33,7 @@ class PersonSelectionElements extends React.PureComponent {
 		originalProfilePersons: PropTypes.object.isRequired,
 		currency: PropTypes.object.isRequired,
 		groupSize: PropTypes.number.isRequired,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
 	};
 
 	onPickerChange = (type, value) => {
@@ -77,14 +73,14 @@ class PersonSelectionElements extends React.PureComponent {
 			: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW;
 
 		// Analytics Mobile Events # Pax Selected: VARIANT FLOW
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: 'Pax Selected',
-			tourGroupId: id,
+			'Tour Group ID': id,
 			date: selectedDate,
 			time: selectedTime,
 			variantId: selectedTourId,
 			paxSelected: selectionMap.toJS(),
-			flowType: hasSeatingChart(pricing)
+			'Flow Type': hasSeatingChart(pricing)
 				? BOOKING_FLOW_TYPE.SVG
 				: variantFlowType,
 		});
@@ -201,8 +197,12 @@ class PersonSelectionElements extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const id = ownProps.params.id;
-	const location = ownProps.location;
+	const { id } = ownProps.router.query;
+	const location = getLocationObjectFromRouter(
+		ownProps.router.query,
+		ownProps.router.pathname,
+		ownProps.router.asPath,
+	);
 	const currentCityCode = state.get('city').get('currentCityCode');
 	const product = StateUtils.getProduct(state, String(id));
 	const booking = StateUtils.getBooking(state, String(id));

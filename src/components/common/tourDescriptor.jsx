@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from '../core/common/embedSVG';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import EmbedSvg from './embedSVG';
+import LSpan from './localizedTags/localizedSpan';
 
 const TourDescriptor = ({ icon, label, onClick }) => {
 	const productSvg = require('Static/svg/product.svg');

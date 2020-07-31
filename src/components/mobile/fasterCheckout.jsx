@@ -1,6 +1,6 @@
 import React from 'react';
 import EnvUtils from 'Utils/envUtils';
-import LoginWrapper from 'Components/common/loginWrapper';
+import LoginWrapper from '../common/loginWrapper';
 
 if (!EnvUtils.isServer()) {
 	require('Less/mobile/faster-checkout.less');

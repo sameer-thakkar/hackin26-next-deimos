@@ -2,7 +2,7 @@ import { receiveFaqs, requestFaqs } from 'Actions/faq';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchFaqs = () => dispatch => {

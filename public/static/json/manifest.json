@@ -1,40 +1,39 @@
 {
-  "short_name": "Headout",
-  "name": "Headout - Your City On Demand",
-  "icons": [
-    {
-      "src": "/static/favicons/android-chrome-144x144.png",
-      "sizes": "144x144",
-      "type": "image/png"
-    },
-    {
-      "src": "/static/favicons/android-chrome-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/static/favicons/android-chrome-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ],
-  "prefer_related_applications": true,
-  "related_applications": [
-    {
-      "platform": "play",
-      "url": "https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=en",
-      "id": "com.tourlandish.chronos"
-    }, {
-      "platform": "itunes",
-      "url": "https://itunes.apple.com/us/app/tourlandish/id899327000"
-    }
-  ],
-  "start_url": "/",
-  "theme_color": "#ffffff",
-  "background_color": "#ec1943",
-  "display": "standalone",
-  "gcm_sender_id": "393639346798",
-  "permissions": [
-    "gcm"
-  ]
+	"short_name": "Headout",
+	"name": "Headout - Your City On Demand",
+	"icons": [
+		{
+			"src": "/static/favicons/android-chrome-144x144.png",
+			"sizes": "144x144",
+			"type": "image/png"
+		},
+		{
+			"src": "/static/favicons/android-chrome-192x192.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "/static/favicons/android-chrome-512x512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		}
+	],
+	"prefer_related_applications": true,
+	"related_applications": [
+		{
+			"platform": "play",
+			"url": "https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=en",
+			"id": "com.tourlandish.chronos"
+		},
+		{
+			"platform": "itunes",
+			"url": "https://itunes.apple.com/us/app/tourlandish/id899327000"
+		}
+	],
+	"start_url": "/",
+	"theme_color": "#ffffff",
+	"background_color": "#ec1943",
+	"display": "standalone",
+	"gcm_sender_id": "393639346798",
+	"permissions": ["gcm"]
 }

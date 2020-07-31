@@ -9,7 +9,7 @@ import { fetchProductList } from 'Thunks/productList';
 import StateUtils from 'Utils/stateUtils';
 import CategoryUtils from 'Utils/categoryUtils';
 import CityUtils from 'Utils/cityUtils';
-import { PAGE_TYPES, SORT_TYPE } from 'Constants/constants';
+import { PAGE_TYPE, SORT_TYPE } from 'Constants/constants';
 
 class AltFooterElements extends React.PureComponent {
 	static propTypes = {
@@ -34,9 +34,9 @@ class AltFooterElements extends React.PureComponent {
 			onRequestAllCategories,
 		} = this.props;
 		preMountDispatch();
-		if (currentPage === PAGE_TYPES.PRODUCT) {
+		if (currentPage === PAGE_TYPE.EXPERIENCE) {
 			onRequestCityProductList(currentCityCode);
-		} else if (currentPage !== PAGE_TYPES.BOOKING) {
+		} else if (currentPage !== PAGE_TYPE.BOOKING) {
 			onRequestAllCategories();
 		}
 	}
@@ -177,9 +177,9 @@ class AltFooterElements extends React.PureComponent {
 
 	render() {
 		const { currentPage } = this.props;
-		if (currentPage === PAGE_TYPES.PRODUCT) {
+		if (currentPage === PAGE_TYPE.EXPERIENCE) {
 			return this.renderCityProducts();
-		} else if (currentPage !== PAGE_TYPES.BOOKING) {
+		} else if (currentPage !== PAGE_TYPE.BOOKING) {
 			return this.renderCityCategories();
 		}
 		return null;
@@ -204,11 +204,15 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 		params = `sort-type=${SORT_TYPE.POPULARITY}`,
 	) {
 		dispatch(
-			fetchProductList({ cityCode, params, lang: ownProps.params.lang }),
+			fetchProductList({
+				cityCode,
+				params,
+				lang: ownProps.router.query.lang,
+			}),
 		);
 	},
 	onRequestAllCategories() {
-		dispatch(fetchSuperCategoriesAll({ lang: ownProps.params.lang }));
+		dispatch(fetchSuperCategoriesAll({ lang: ownProps.router.query.lang }));
 	},
 });
 

@@ -3,12 +3,16 @@ import PropTypes from 'prop-types';
 import DateUtils from 'Utils/dateUtils';
 import ImageUtils from 'Utils/imageUtils';
 import OrderCardPopupContainer from 'Containers/desktop/orderCardPopup';
-import { ORDER_STATUS_TYPES, PRODUCT_TAG_TYPE } from 'Constants/constants';
-import EmbedSVG from '../core/common/embedSVG';
+import {
+	DIGITAL_EXPERIENCE_CITY_CODE,
+	ORDER_STATUS_TYPES,
+	PRODUCT_TAG_TYPE,
+} from 'Constants/constants';
+import EmbedSVG from '../common/embedSVG';
 import { openChatWithCustomMessage } from 'Utils/chatUtils';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from 'Components/common/conditional';
 
 class OrderCardComponent extends React.Component {
 	static propTypes = {
@@ -20,14 +24,12 @@ class OrderCardComponent extends React.Component {
 		citiesMap: PropTypes.object,
 	};
 
-	getSvg = (svgId) => (
-		<EmbedSVG path={this.bookingPageSvg} symbolID={svgId} />
-	);
+	getSvg = svgId => <EmbedSVG path={this.bookingPageSvg} symbolID={svgId} />;
 
-	getBookingSplitUp = (splitUpInfo) =>
-		splitUpInfo
+	getBookingSplitUp = splitUpInfo =>
+		splitUpInfo && splitUpInfo
 			.entrySeq()
-			.map((e) => `${e[1]} ${e[0]}`)
+			.map(e => `${e[1]} ${e[0]}`)
 			.join(', ');
 
 	getSplitUpInfo = ({ groupBooking, groupSize, bookingSplitUp }) =>
@@ -35,7 +37,7 @@ class OrderCardComponent extends React.Component {
 			? `Group: ${groupSize}`
 			: this.getBookingSplitUp(bookingSplitUp);
 
-	getOrderStatusText = (status) => {
+	getOrderStatusText = status => {
 		switch (status) {
 			case ORDER_STATUS_TYPES.PENDING:
 				return (
@@ -78,13 +80,13 @@ class OrderCardComponent extends React.Component {
 		}
 	};
 
-	getOrderDetailsForZopim = (action) => {
+	getOrderDetailsForZopim = action => {
 		const { orderCard } = this.props;
 		const orderId = orderCard.get('id');
 		return `Hey I'd like to ${action} my reservation. (Id: ${orderId})`;
 	};
 
-	getCityName = (cityCode) => {
+	getCityName = cityCode => {
 		const { citiesMap } = this.props;
 		return citiesMap && citiesMap.hasIn([cityCode, 'displayName'])
 			? citiesMap.getIn([cityCode, 'displayName']).toUpperCase()
@@ -111,11 +113,19 @@ class OrderCardComponent extends React.Component {
 		const {
 			productId,
 			id: orderId,
-			startDate,
-			startTime,
+			startDate: tempStartDate,
+			startTime: tempStartTime,
 			bookingType,
 		} = orderCard;
-		const isDiscountedFuture = bookingType === PRODUCT_TAG_TYPE.FUTURES;
+		const isDigitalExperience =
+			orderCard.get('cityCode') === DIGITAL_EXPERIENCE_CITY_CODE;
+		const { date: startDate, time: startTime } = isDigitalExperience
+			? DateUtils.toLocalDateTime(tempStartDate, tempStartTime, 'UTC')
+			: { date: tempStartDate, time: tempStartTime };
+		const timezoneSuffix = isDigitalExperience
+			? DateUtils.getLocalTimezoneSuffix()
+			: '';
+		const isDiscountedFutures = bookingType === PRODUCT_TAG_TYPE.FUTURES;
 		const dateTime = DateUtils.localDateTimetoJSDate(startDate, startTime);
 		const date = DateUtils.format(dateTime, "d mmm 'yy");
 		const time = DateUtils.format(dateTime, 'h:MM tt');
@@ -174,15 +184,15 @@ class OrderCardComponent extends React.Component {
 								</div>
 							</div>
 							<div className='time-variant-info'>
-								<Conditional if={!isDiscountedFuture}>
+								<Conditional if={!isDiscountedFutures}>
 									<>
 										<span className='date'>{`${date}, `}</span>
-										<span className='variant-name'>{` ${time}, ${orderCard.get(
+										<span className='variant-name'>{` ${time}${timezoneSuffix}, ${orderCard.get(
 											'variantName',
 										)}`}</span>
 									</>
 								</Conditional>
-								<Conditional if={isDiscountedFuture}>
+								<Conditional if={isDiscountedFutures}>
 									<span className='variant-name'>{`${orderCard.get(
 										'variantName',
 									)}`}</span>
@@ -232,7 +242,8 @@ class OrderCardComponent extends React.Component {
 						{isOpen ? (
 							<OrderCardPopupContainer
 								orderId={orderId}
-								isDiscountedFuture={isDiscountedFuture}
+								isDiscountedFutures={isDiscountedFutures}
+								isDigitalExperience={isDigitalExperience}
 							/>
 						) : null}
 					</div>

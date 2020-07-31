@@ -4,9 +4,9 @@ import LiveChatMobile from 'Components/mobile/liveChat';
 import PlatformUtils from 'Utils/platformUtils';
 
 const LiveChat = () => {
-	const desktopHeader = <LiveChatDesktop key='desktop-live-chat' />;
-	const mobileHeader = <LiveChatMobile key='mobile-live-chat' />;
-	return PlatformUtils.isDesktop() ? desktopHeader : mobileHeader;
+	const liveChatDesktop = <LiveChatDesktop key='desktop-live-chat' />;
+	const liveChatMobile = <LiveChatMobile key='mobile-live-chat' />;
+	return PlatformUtils.isDesktop() ? liveChatDesktop : liveChatMobile;
 };
 
 export default LiveChat;

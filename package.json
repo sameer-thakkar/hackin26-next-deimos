@@ -5,8 +5,8 @@
 	"author": "tarik@headout.com",
 	"license": "UNLICENSED",
 	"scripts": {
-		"dev": "NODE_ENV=development node server.js",
-		"build": "next build",
+		"dev": "NODE_ENV=development node --max-old-space-size=4096 server.js",
+		"build": "NODE_OPTIONS=--max-old-space-size=4096 next build",
 		"start": "node server.js",
 		"test": "node --version",
 		"syncDeimosDeoxys": "node syncDeimosDeoxys.js copySrcFromDeimosToDeoxys",
@@ -23,8 +23,7 @@
 	},
 	"husky": {
 		"hooks": {
-			"pre-commit": "lint-staged",
-			"commit-msg": "commitlint -E HUSKY_GIT_PARAMS"
+			"pre-commit": "lint-staged"
 		}
 	},
 	"dependencies": {
@@ -83,7 +82,6 @@
 		"react-addons-perf": "^15.4.2",
 		"react-chartjs-2": "^2.9.0",
 		"react-click-outside": "^2.3.1",
-		"react-cookie": "2.1.4",
 		"react-dom": "^16.8.0",
 		"react-gmaps": "^1.6.0",
 		"react-input-range": "^1.0.2",
@@ -91,7 +89,6 @@
 		"react-localization": "^1.0.8",
 		"react-markdown": "^4.3.1",
 		"react-redux": "^7.1.1",
-		"react-router": "^3.0.1",
 		"react-scroll": "^1.7.16",
 		"react-select": "^2.3.0",
 		"react-share": "^4.2.0",

@@ -8,7 +8,7 @@
 		<link
 			rel="icon"
 			type="image/png"
-			href="/static/favicons/favicon-32x32.png"
+			href="/favicons/favicon-32x32.png"
 			sizes="32x32"
 		/>
 		<link
@@ -17,7 +17,7 @@
 			integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u"
 			crossorigin="anonymous"
 		/>
-		<link rel="shortcut icon" href="/static/favicons/favicon.ico" />
+		<link rel="shortcut icon" href="/favicons/favicon.ico" />
 		<link
 			rel="stylesheet"
 			href="https://cdnjs.cloudflare.com/ajax/libs/izimodal/1.5.1/css/iziModal.min.css"
@@ -258,10 +258,10 @@
 					}),
 					contentType: 'application/json; charset=utf-8',
 					dataType: 'json',
-					success: function(result) {
+					success: function (result) {
 						onSuccess(result);
 					},
-					error: function(xhr, textStatus, errorThrown) {
+					error: function (xhr, textStatus, errorThrown) {
 						console.log(xhr, textStatus, errorThrown);
 						onFailure(errorThrown);
 					},
@@ -295,7 +295,7 @@
 				return decodeURIComponent(results[2].replace(/\+/g, ' '));
 			}
 
-			$(document).ready(function() {
+			$(document).ready(function () {
 				var urlEmailId = getParameterByName('email');
 				if (urlEmailId) {
 					$('#headoutEmailId').val(urlEmailId);
@@ -307,10 +307,9 @@
 					bookingAmount > 0
 				) {
 					$('#credits-option-text').text(
-						`Get Headout credits worth $${Math.round(
-							bookingAmount * 125,
-						) /
-							100} that can be used on your next reservation with us.`,
+						`Get Headout credits worth $${
+							Math.round(bookingAmount * 125) / 100
+						} that can be used on your next reservation with us.`,
 					);
 				}
 				$('#responseAlertSuccess').iziModal({
@@ -350,7 +349,7 @@
 					pauseOnHover: true,
 				});
 
-				$('#response').click(function() {
+				$('#response').click(function () {
 					var email = $('#headoutEmailId').val();
 					if (!email) {
 						showFailure('Please enter an Email ID');
@@ -377,7 +376,7 @@
 					sendData(
 						email,
 						selectedOption,
-						function(result) {
+						function (result) {
 							stopWait();
 							if (result.errorCode === 'DUPLICATE') {
 								showFailure(
@@ -391,7 +390,7 @@
 								showSuccess();
 							}
 						},
-						function() {
+						function () {
 							stopWait();
 							showFailure('An unknown error occurred');
 						},

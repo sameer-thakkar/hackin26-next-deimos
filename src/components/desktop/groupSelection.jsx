@@ -4,12 +4,13 @@ import { strings } from 'Constants/strings';
 import {
 	Container,
 	ContainerItem,
-	TextBlock as Text,
 	DropDown,
+	TextBlock as Text,
 } from '@headout/aer';
-import Conditional from 'Components/core/common/conditional';
-import chevronDown from 'Static/svg/desktop/chevronDown';
+import Conditional from '../common/conditional';
+import chevronDown from 'Static/svg/desktop/chevronDown.svg';
 import PropTypes from 'prop-types';
+
 export default class GroupSelection extends React.Component {
 	static propTypes = {
 		finalProfileGroups: PropTypes.object.isRequired,

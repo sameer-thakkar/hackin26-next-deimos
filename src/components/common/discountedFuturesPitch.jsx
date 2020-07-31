@@ -1,17 +1,12 @@
-/* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Image } from '@headout/aer';
-
-/* Components/Containers */
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import LP from 'Components/core/common/localizedTags/localizedParagraph';
-
-/* Utilities */
+import LSpan from './localizedTags/localizedSpan';
+import LP from './localizedTags/localizedParagraph';
 import ImageUtils from 'Utils/imageUtils';
 
 const DiscountedFuturesPitch = ({
-	gifURL,
+	gifUrl,
 	infoHeading,
 	infoSubText,
 	pitchColor,
@@ -23,7 +18,7 @@ const DiscountedFuturesPitch = ({
 		<div className='image-container'>
 			<Image
 				src={ImageUtils.getImgixUrl({
-					url: gifURL,
+					url: gifUrl,
 				})}
 			/>
 		</div>

@@ -2,11 +2,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Image } from '@headout/aer';
-
 /* Components/Containers */
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import LP from 'Components/core/common/localizedTags/localizedParagraph';
-
+import LSpan from './localizedTags/localizedSpan';
+import LP from './localizedTags/localizedParagraph';
 /* Utilities */
 import ImageUtils from 'Utils/imageUtils';
 

@@ -1,12 +1,12 @@
 import { decrementAPICount } from 'Actions/apiCount';
 import {
-	requestCreditsDiscountedSlabs,
 	receiveCreditsDiscountedSlabs,
+	requestCreditsDiscountedSlabs,
 } from 'Actions/creditsDiscountedSlabs';
 import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchCreditsDiscountedSlabs = () => (dispatch, getState) => {

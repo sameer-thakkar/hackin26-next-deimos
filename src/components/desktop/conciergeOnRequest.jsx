@@ -1,15 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import {
 	getPhoneNumber,
 	triggerBookingRequestMail,
 } from 'Utils/conciergeUtils';
 import { openChat } from 'Utils/chatUtils';
 import StateUtils from 'Utils/stateUtils';
-import EmbedSvg from '../core/common/embedSVG';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import EmbedSvg from '../common/embedSVG';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 class ConciergeOnRequestElements extends React.Component {
@@ -96,8 +96,8 @@ class ConciergeOnRequestElements extends React.Component {
 
 const mapStateToProps = (state, ownProps) => ({
 	currentCity: StateUtils.getCurrentCity(state),
-	product: StateUtils.getProduct(state, ownProps.params.id),
-	booking: StateUtils.getBooking(state, ownProps.params.id),
+	product: StateUtils.getProduct(state, ownProps.router.query.id),
+	booking: StateUtils.getBooking(state, ownProps.router.query.id),
 });
 
 const ConciergeOnRequest = withRouter(

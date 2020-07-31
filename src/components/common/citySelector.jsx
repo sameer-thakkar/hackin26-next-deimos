@@ -7,11 +7,11 @@ import { List } from 'immutable';
 import { getQueryObject, getWebPathString } from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
 import DropDownSelector from './dropDownSelector';
-import { PAGE_TYPES } from 'Constants/constants';
-import EmbedSvg from '../core/common/embedSVG';
+import { PAGE_TYPE } from 'Constants/constants';
+import EmbedSvg from './embedSVG';
 import { strings } from 'Constants/strings';
 
-class CitySelectorElements extends React.PureComponent {
+class CitySelectorElements extends React.Component {
 	static propTypes = {
 		citiesMap: PropTypes.object.isRequired,
 		cityCodes: PropTypes.instanceOf(List).isRequired,
@@ -32,9 +32,10 @@ class CitySelectorElements extends React.PureComponent {
 		} = this.props;
 		const selectedCityCode = cityCodes.get(index);
 		onCitySelected(selectedCityCode);
-		if (!shallNotTransit && currentPage !== PAGE_TYPES.SEARCH_LIST) {
+		if (!shallNotTransit && currentPage !== PAGE_TYPE.SEARCH) {
 			const langPrefix = paramLang ? `/${paramLang}` : '';
 			Router.push(
+				`${paramLang ? '/[lang]' : ''}/cities/[city]`,
 				`${langPrefix}/cities/${getWebPathString(selectedCityCode)}`,
 			);
 		}
@@ -56,19 +57,24 @@ class CitySelectorElements extends React.PureComponent {
 			.map(cityCode => this.props.citiesMap.get(cityCode))
 			.map(city => {
 				const { cityCode, displayName } = city;
-				const { lang: paramLang, location } = this.props;
+				const { lang, location } = this.props;
 				const { q: searchQuery } = getQueryObject(location);
-				const langPrefix = paramLang ? `/${paramLang}` : '';
+				const langPrefix = lang ? `/${lang}` : '';
 				const url = searchQuery
 					? `${langPrefix}/search?q=${getWebPathString(
 							searchQuery,
 					  )}&c=${getWebPathString(displayName.toLowerCase())}`
 					: `${langPrefix}/cities/${getWebPathString(cityCode)}/`;
 				const pagesHref = searchQuery
-					? `${paramLang ? '/[lang]' : ''}/search`
-					: `${paramLang ? '/[lang]' : ''}/cities/[city]`;
+					? `${lang ? '/[lang]' : ''}/search`
+					: `${lang ? '/[lang]' : ''}/cities/[city]`;
 				return (
-					<Link prefetch={false} href={pagesHref} as={url}>
+					<Link
+						key={cityCode}
+						prefetch={false}
+						href={pagesHref}
+						as={url}
+					>
 						<a className='block city-dropdown-link'>
 							{displayName}
 						</a>
@@ -104,7 +110,7 @@ class CitySelectorElements extends React.PureComponent {
 	}
 }
 
-const mapStateToProps = (state, ownProps) => ({
+const mapStateToProps = state => ({
 	citiesMap: StateUtils.getCitiesMap(state),
 	cityCodes: StateUtils.getDiscoverableCityCodes(state),
 	currentCityCode: StateUtils.getCurrentCityCode(state),

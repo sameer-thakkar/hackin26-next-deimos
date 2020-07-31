@@ -95,6 +95,7 @@ class SeatmapUtils {
 		const pricePayable = Number(getPricePayable(getBreakup(booking)));
 		const bookables = this.getBookables(seatMapInfo);
 		const clientLanguage = booking.get('language');
+		const clientTimezone = DateUtils.getLocalTimezone();
 		const clientCurrency = pricing.getIn(['currency', 'code']);
 		const billableValue = booking.getIn([
 			'breakup',
@@ -117,6 +118,7 @@ class SeatmapUtils {
 			bookables,
 			clientCurrency,
 			clientLanguage,
+			clientTimezone,
 			billableValue,
 			itineraryComment,
 		});

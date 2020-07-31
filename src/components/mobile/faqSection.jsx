@@ -2,9 +2,9 @@ import React from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import { fetchFaqs } from 'Thunks/faq';
-import DangerousHTML from 'Components/core/common/dangerousHTML';
-import CollapsibleSection from 'Components/core/common/collapsibleSection';
-import Button from 'Components/core/common/button';
+import DangerousHTML from '../common/dangerousHTML';
+import CollapsibleSection from '../common/collapsibleSection';
+import Button from '../common/button';
 
 class FaqSectionElements extends React.Component {
 	static propTypes = {

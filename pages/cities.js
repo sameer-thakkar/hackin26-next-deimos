@@ -1,17 +1,14 @@
 /* Node Dependencies */
 import React from 'react';
-
 /* Components/Containers */
 import CitiesPageDesktop from 'Containers/desktop/citiesPage';
 import CitiesPageMobile from 'Containers/mobile/citiesPage';
-
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentUrl, getBaseUrl } from 'Utils/urlUtils';
+import { getBaseUrl, getCurrentUrl } from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
-import { getWhitelistedCategoryUrl } from 'Utils/hostUtils';
+import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { redirectTo } from 'Utils/redirectUtils';
-
 /* Redux Store/Thunks */
 import { fetchCities } from 'Thunks/city';
 
@@ -53,6 +50,7 @@ CitiesPage.getInitialProps = async ({ store, req, res, query }) => {
 		};
 	}
 	return {
+		params: query,
 		helmetFunctions: {
 			canonicalUrl: getCanonicalUrl(),
 			currentUrl,

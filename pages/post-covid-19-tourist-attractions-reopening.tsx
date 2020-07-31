@@ -6,7 +6,7 @@ import AttractionTracker from 'Components/common/attractionTrackerPage';
 /* Constants */
 import { AIRTABLE_BASE_LINK } from 'Constants/constants';
 
-const AttractionTrackerPage = (props) => {
+const AttractionTrackerPage = props => {
 	const isMobile = !PlatformUtils.isDesktop();
 	return (
 		<>
@@ -31,7 +31,7 @@ AttractionTrackerPage.getInitialProps = async () => {
 		{
 			headers: { Authorization: `Bearer ${AIRTABLE_API_KEY}` },
 		},
-	).then((r) => r.json());
+	).then(r => r.json());
 
 	return {
 		metaDescription: fields['Meta Description'],

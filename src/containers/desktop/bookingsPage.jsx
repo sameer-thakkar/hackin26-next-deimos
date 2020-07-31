@@ -1,18 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import Router from 'next/router';
+import Router, {withRouter} from 'next/router';
 import { List } from 'immutable';
-import Analytics from 'Utils/analytics';
 import StateUtils from 'Utils/stateUtils';
-import { PAGE_TYPES, PROFILE_PAGE_TAB } from 'Constants/constants';
+import { PAGE_TYPE, PROFILE_PAGE_TAB } from 'Constants/constants';
 import { changePage } from 'Actions/page';
 import OrderCard from 'Components/desktop/orderCard';
-import EmbedSVG from 'Components/core/common/embedSVG';
-import smoothScroll from 'Utils/scrollUtils';
+import EmbedSVG from 'Components/common/embedSVG';
 import NoBookingsFound from 'Components/common/noBookingsFound';
 import { strings } from 'Constants/strings';
-import { fetchOrderStatus } from 'Thunks/order';
 
 const CARD_TYPES = {
 	UPCOMING: 'UPCOMING',
@@ -31,15 +28,12 @@ class BookingsPageElements extends React.Component {
 	};
 
 	componentDidMount() {
-		Analytics.sendPageView({
-			pageType: Analytics.PageTypes.ORDER_STATUS_PAGE,
-		});
 		this.props.onMountDispatch();
 	}
 
 	onClickOpenCard = orderId => {
 		const {
-			location: {
+			router: {
 				query: { lang },
 			},
 		} = this.props;
@@ -50,13 +44,16 @@ class BookingsPageElements extends React.Component {
 			`${lang ? `/${lang}` : ''}/profile/${
 				PROFILE_PAGE_TAB.BOOKING
 			}?tab=${this.getActiveTab()}&orderId=${orderId}`,
+			{
+				shallow: true
+			}
 		);
 		window.setTimeout(() => this.scrollToCard(orderId), 10);
 	};
 
 	onClickCloseCard = orderId => {
 		const {
-			location: {
+			router: {
 				query: { lang },
 			},
 		} = this.props;
@@ -67,6 +64,9 @@ class BookingsPageElements extends React.Component {
 			`${lang ? `/${lang}` : ''}/profile/${
 				PROFILE_PAGE_TAB.BOOKING
 			}?tab=${this.getActiveTab()}`,
+			{
+				shallow: true
+			}
 		);
 		window.setTimeout(() => this.scrollToCard(orderId), 10);
 	};
@@ -109,7 +109,7 @@ class BookingsPageElements extends React.Component {
 	);
 
 	getBookingsListHTML = () => {
-		const { orderStatus, isFetchingOrderStatus, citiesMap } = this.props;
+		const { orderStatus, isFetchingOrderStatus, citiesMap, location, router } = this.props;
 		const loaded = !isFetchingOrderStatus && orderStatus;
 		const activeTab = this.getActiveTab().toLowerCase() || null;
 		if (!loaded) {
@@ -140,9 +140,9 @@ class BookingsPageElements extends React.Component {
 	};
 
 	getActiveTab = () =>
-		CARD_TYPES[this.props.location.query.tab] || CARD_TYPES.UPCOMING;
+		CARD_TYPES[this.props.router.query.tab] || CARD_TYPES.UPCOMING;
 
-	getOpenCard = () => this.props.location.query.orderId || -1;
+	getOpenCard = () => this.props.router.query.orderId || -1;
 
 	getTotalOrders = () => {
 		const { orderStatus, isFetchingOrderStatus } = this.props;
@@ -155,7 +155,7 @@ class BookingsPageElements extends React.Component {
 
 	upcomingTabClicked = () => {
 		const {
-			location: {
+			router: {
 				query: { lang },
 			},
 		} = this.props;
@@ -166,12 +166,15 @@ class BookingsPageElements extends React.Component {
 			`${lang ? `/${lang}` : ''}/profile/${
 				PROFILE_PAGE_TAB.BOOKING
 			}?tab=${CARD_TYPES.UPCOMING}`,
+			{
+				shallow: true
+			}
 		);
 	};
 
 	previousTabClicked = () => {
 		const {
-			location: {
+			router: {
 				query: { lang },
 			},
 		} = this.props;
@@ -181,13 +184,15 @@ class BookingsPageElements extends React.Component {
 			}`,
 			`${lang ? `/${lang}` : ''}/profile/${
 				PROFILE_PAGE_TAB.BOOKING
-			}?tab=${CARD_TYPES.PREVIOUS}`,
+			}?tab=${CARD_TYPES.PREVIOUS}`,{
+				shallow: true
+			}
 		);
 	};
 
 	scrollToCard = orderId => {
 		const domElement = document.querySelector(`#order-id-${orderId}`);
-		smoothScroll(domElement, 500, null, window, false, 120);
+		domElement && domElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
 	};
 
 	bookingPageSvg = require('Static/svg/desktop/booking-page.svg');
@@ -265,8 +270,7 @@ const mapStateToProps = state => ({
 
 const mapDispatchToProps = dispatch => ({
 	onMountDispatch() {
-		dispatch(changePage(PAGE_TYPES.ORDER_STATUS_PAGE));
-		dispatch(fetchOrderStatus());
+		dispatch(changePage(PAGE_TYPE.ORDER_STATUS));
 	},
 });
 
@@ -274,4 +278,4 @@ const connectBookingsPage = connect(mapStateToProps, mapDispatchToProps);
 
 const BookingsPage = connectBookingsPage(BookingsPageElements);
 
-export default BookingsPage;
+export default withRouter(BookingsPage);

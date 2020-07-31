@@ -2,6 +2,7 @@ import { ActionTypes } from 'Actions/actions';
 import { DATA_SOURCE_TYPE, QUERY_PARAM } from 'Constants/constants';
 import { changePageQuery, getSanitizedPaxQuery } from 'Utils/urlUtils';
 import { hasValidPax } from 'Utils/bookingFlowUtils';
+import LocalStore from 'Utils/localStoreUtils';
 
 export const resetBookingStore = ({ id }) => ({
 	id: String(id),
@@ -15,8 +16,9 @@ export const setBookingLang = ({ id, lang }) => ({
 });
 
 export const setBookingDate = ({ id, date }, changeQuery = true) => {
+	LocalStore.write('dateQuery', date);
 	if (changeQuery && date) {
-		changePageQuery({ [QUERY_PARAM.DATE]: date });
+		changePageQuery({ [QUERY_PARAM.DATE]: date }, false);
 	}
 	return {
 		id: String(id),
@@ -25,15 +27,10 @@ export const setBookingDate = ({ id, date }, changeQuery = true) => {
 	};
 };
 
-export const setAutoAppliedCoupon = ({ id, couponCode }) => ({
-	id: String(id),
-	couponCode,
-	type: ActionTypes.SET_AUTO_APPLIED_COUPON,
-});
-
 export const setBookingTime = ({ id, time }, changeQuery = true) => {
+	LocalStore.write('timeQuery', time);
 	if (changeQuery && time) {
-		changePageQuery({ [QUERY_PARAM.TIME]: time });
+		changePageQuery({ [QUERY_PARAM.TIME]: time }, false);
 	}
 	return {
 		id: String(id),
@@ -44,7 +41,7 @@ export const setBookingTime = ({ id, time }, changeQuery = true) => {
 
 export const setBookingTourId = ({ id, tourId }, changeQuery = true) => {
 	if (changeQuery && tourId) {
-		changePageQuery({ [QUERY_PARAM.VARIANT_ID]: tourId });
+		changePageQuery({ [QUERY_PARAM.VARIANT_ID]: tourId }, false);
 	}
 	return {
 		id: String(id),
@@ -53,11 +50,21 @@ export const setBookingTourId = ({ id, tourId }, changeQuery = true) => {
 	};
 };
 
-export const setVariantOrdering = ({ id, variantOrdering }) => ({
-	id: String(id),
-	variantOrdering,
-	type: ActionTypes.SET_VARIANT_ORDERING,
-});
+export const setBookingPeople = (
+	{ id, pricing, people },
+	changeQuery = true,
+) => {
+	if (changeQuery && hasValidPax(people)) {
+		changePageQuery(getSanitizedPaxQuery(people), false);
+	}
+	return {
+		id: String(id),
+		pricing,
+		selectionMap: people.selectionMap,
+		groupSize: people.groupSize,
+		type: ActionTypes.SET_BOOKING_PEOPLE,
+	};
+};
 
 export const setBookingSlot = ({ id, tourId, time, pricing }) => ({
 	id: String(id),
@@ -74,26 +81,16 @@ export const setBookingSeatMap = ({ id, seatMapInfo, pricing }) => ({
 	type: ActionTypes.SET_BOOKING_SEATMAP,
 });
 
-export const setBookingPeople = (
-	{ id, pricing, people },
-	changeQuery = true,
-) => {
-	if (changeQuery && hasValidPax(people)) {
-		changePageQuery(getSanitizedPaxQuery(people));
-	}
-	return {
-		id: String(id),
-		pricing,
-		selectionMap: people.selectionMap,
-		groupSize: people.groupSize,
-		type: ActionTypes.SET_BOOKING_PEOPLE,
-	};
-};
-
 export const setBookingStage = ({ id, stage }) => ({
 	id: String(id),
 	stage,
 	type: ActionTypes.SET_BOOKING_STAGE,
+});
+
+export const setVariantOrdering = ({ id, variantOrdering }) => ({
+	id: String(id),
+	variantOrdering,
+	type: ActionTypes.SET_VARIANT_ORDERING,
 });
 
 export const setItineraryComment = ({ id, comment }) => ({
@@ -127,6 +124,12 @@ export const setPromoCode = ({ id, promoCode }) => ({
 export const applyPromoCode = ({ id }) => ({
 	id: String(id),
 	type: ActionTypes.APPLY_PROMO_CODE,
+});
+
+export const setAutoAppliedCoupon = ({ id, couponCode }) => ({
+	id: String(id),
+	couponCode,
+	type: ActionTypes.SET_AUTO_APPLIED_COUPON,
 });
 
 export const makingBooking = ({ id }) => ({

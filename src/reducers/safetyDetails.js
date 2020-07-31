@@ -2,16 +2,16 @@ import { ActionTypes } from 'Actions/actions';
 
 const initialState = {
 	isSafetyDetailsModalOpen: false,
-	bannerType: null
+	bannerType: null,
 };
 
 export const safetyDetails = (state = initialState, action) => {
 	switch (action.type) {
 		case ActionTypes.OPEN_SAFETY_DETAILS_MODAL: {
-			const {bannerType} = action;
+			const { bannerType } = action;
 			return state
 				.set('isSafetyDetailsModalOpen', true)
-				.set('bannerType', bannerType)
+				.set('bannerType', bannerType);
 		}
 		case ActionTypes.CLOSE_SAFETY_DETAILS_MODAL: {
 			return state.set('isSafetyDetailsModalOpen', false);

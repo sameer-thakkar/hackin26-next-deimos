@@ -17,7 +17,7 @@ import {
 } from 'Utils/breakupUtils';
 import StringUtils from 'Utils/stringUtils';
 import { DISNEY_SHOWS_PRODUCT_IDS, PROFILE_TYPE } from 'Constants/constants';
-import StateUtils from 'Utils/stateUtils';
+import StateUtils, { getDomainConfig } from 'Utils/stateUtils';
 import BookingUtils from 'Utils/bookingUtils';
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 
@@ -104,6 +104,10 @@ export class BookingCardCheckout extends React.PureComponent {
 		);
 		const originalPrice = getOriginalPrice(breakup);
 		const originalPriceAsString = Gen.formatPrice(originalPrice, currency);
+		const creditAndPurchaseDiscount = Gen.formatPrice(
+			cashbackAmount - pricePayable,
+			currency,
+		);
 		return {
 			// Data from breakup
 			currency,
@@ -124,6 +128,7 @@ export class BookingCardCheckout extends React.PureComponent {
 			originalPriceAsString,
 			priceSaved,
 			priceSavedAsString,
+			creditAndPurchaseDiscount,
 		};
 	};
 
@@ -170,7 +175,7 @@ export class BookingCardCheckout extends React.PureComponent {
 }
 
 export const mapStateToProps = (state, ownProps) => {
-	const id = ownProps.params.id;
+	const { id } = ownProps.router.query;
 	const product = StateUtils.getProduct(state, id);
 	const pricing = StateUtils.getPricing(state, id);
 	const booking = StateUtils.getBooking(state, id);
@@ -180,6 +185,10 @@ export const mapStateToProps = (state, ownProps) => {
 	const breakup = StateUtils.getBreakup(state, id);
 	const fetchingStatus = StateUtils.getBreakupFetchingStatus(state, id);
 	const host = StateUtils.getHost(state);
+	const showCashbackInfo = getDomainConfig(state, ['showCashbackInfo']);
+	const isDiscountedFutureProductType = StateUtils.isDiscountedFutureProductType(
+		state,
+	);
 	return {
 		product,
 		pricing,
@@ -190,6 +199,8 @@ export const mapStateToProps = (state, ownProps) => {
 		selectedDate,
 		selectedTime,
 		host,
+		showCashbackInfo,
+		isDiscountedFutureProductType,
 	};
 };
 

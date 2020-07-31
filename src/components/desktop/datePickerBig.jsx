@@ -1,11 +1,11 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import DatePickerBigBase, {
 	mapDispatchToProps,
 	mapStateToProps,
 } from '../common/datePickerBig';
-import PageLoader from '../core/common/pageLoader';
+import PageLoader from '../common/pageLoader';
 
 export class DatePickerBigElements extends DatePickerBigBase {
 	componentDidMount() {

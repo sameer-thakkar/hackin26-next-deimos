@@ -4,10 +4,10 @@ import Link from 'next/link';
 import styled from 'styled-components';
 import { getBaseUrl } from 'Utils/urlUtils';
 import Gen from 'Utils/gen';
-import EmbedSVG from '../core/common/embedSVG';
+import EmbedSVG from '../common/embedSVG';
 import { strings } from 'Constants/strings';
-import Analytics from 'Utils/analytics';
-import giftWrapperSVG from 'Static/svg/giftWrapper';
+import GiftWrapperSVG from 'Static/svg/giftWrapper.svg';
+import { trackEvent } from 'Utils/analytics';
 import { CITIES } from 'Constants/constants';
 
 const FreeTourInfoWrapper = styled.div`
@@ -108,7 +108,7 @@ class FreeTourSection extends React.Component {
 			freeTourInfo: { id, code },
 			orderId,
 		} = this.props;
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: 'FreeTour Section Viewed',
 			FTCouponCode: code,
 			FTTourGroupId: id,
@@ -151,7 +151,7 @@ class FreeTourSection extends React.Component {
 						<ImageWrapper>
 							<EmbedSVG
 								className='gift-wrapper'
-								path={giftWrapperSVG}
+								path={GiftWrapperSVG}
 								symbolID='gift-wrapper'
 							/>
 						</ImageWrapper>

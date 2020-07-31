@@ -3,6 +3,10 @@
 	width: 200px;
 }
 
+.core-text-input-wrapper .react-tel-input:focus-within{
+	border: none !important;
+}
+
 .react-tel-input .flag {
 	width: 80px;
 	flex-shrink: 0;
@@ -1378,8 +1382,9 @@
 }
 
 .react-tel-input .flag-dropdown {
-	position: absolute;
-	top: 0;
+	margin-top: 0 !important;
+	position: absolute !important;
+	top: 0 !important;
 	bottom: 0;
 	padding: 0;
 	background-color: #eaeaea;
@@ -1388,7 +1393,7 @@
 }
 
 .react-tel-input .flag-dropdown {
-	outline: 0px solid transparent;
+	outline: 0 solid transparent;
 }
 
 .react-tel-input .flag-dropdown.open-dropdown {
@@ -1593,7 +1598,7 @@
 			border: none !important;
 			background-color: @white !important;
 			outline: none !important;
-			top: 0.5em !important;
+			top: 0 !important;
 			height: ~'calc(100% - 1em)' !important;
 
 			.selected-flag {

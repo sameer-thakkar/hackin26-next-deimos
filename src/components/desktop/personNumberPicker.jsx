@@ -1,12 +1,12 @@
 import React from 'react';
 import PersonNumberPickerBase from '../common/personNumberPicker';
-import Conditional from '../core/common/conditional';
+import Conditional from '../common/conditional';
 
 import {
 	Container,
 	ContainerItem,
-	TextBlock as Text,
 	DropDown,
+	TextBlock as Text,
 } from '@headout/aer';
 
 import chevronDown from 'Static/svg/desktop/chevronDown.svg';

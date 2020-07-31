@@ -1,6 +1,6 @@
 import React from 'react';
-import EmbedSVG from '../core/common/embedSVG';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import EmbedSVG from './embedSVG';
+import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 class ProductBottomTrustInfo extends React.Component {

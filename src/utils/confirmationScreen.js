@@ -1,28 +1,38 @@
-import { browserHistory } from 'react-router';
+import Router from 'next/router';
 import ProductUtils from './productUtils';
-import Analytics from './analytics';
 import ImageUtils from './imageUtils';
 import { List } from 'immutable';
-import StateUtils from './stateUtils';
-import liveChatSalesTracker from 'Utils/liveChatSalesTracker';
+import StateUtils, { getDomainLogoConfig } from './stateUtils';
+import liveChatSalesTracker from './liveChatSalesTracker';
 import { setBookingStage } from 'Actions/booking';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchTickets } from 'Thunks/ticket';
 import { fetchItineraryDetails } from 'Thunks/itinerary';
-import { getBookingFlowUrl, getCurrentBookingStage } from './bookingFlowUtils';
+import { bookingFlowReplace, getCurrentBookingStage } from './bookingFlowUtils';
 import BookingUtils from './bookingUtils';
 import {
 	BOOKING_FLOW_STAGE,
 	INVENTORY_TYPE,
 	MICROAUTH_STATUS,
+	PRODUCT_BOOKING_STAGE,
+	PRODUCT_TAG_TYPE,
 	SORT_TYPE,
 } from 'Constants/constants';
 import PricingUtils from './pricingUtils';
-import { getPricePayableUsd } from 'Utils/breakupUtils';
-import { getWebPathString } from 'Utils/urlUtils';
+import { getPricePayableUsd } from './breakupUtils';
+import { getLocationObjectFromRouter, getWebPathString } from './urlUtils';
 import { fetchOrderStatusConfirmation } from 'Thunks/order';
+import Gen from './gen';
 
-const getEventDetails = ({ product, pricing, booking, citiesMap }) => {
+const EXCLUDED_PRODUCT_TAGS = {
+	[PRODUCT_BOOKING_STAGE.CONFIRMATION]: [
+		PRODUCT_TAG_TYPE.SELF_CREDIT,
+		PRODUCT_TAG_TYPE.GIFT_CREDIT,
+		PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES,
+	],
+};
+
+export const getEventDetails = ({ product, pricing, booking, citiesMap }) => {
 	const { name: productName, startLocation } = product;
 	const ticketDesc = BookingUtils.getTicketDescription(booking, pricing);
 	const peopleDesc = BookingUtils.getPeopleDescription(booking);
@@ -53,48 +63,49 @@ const getEventDetails = ({ product, pricing, booking, citiesMap }) => {
 	};
 };
 
-const getProductImage = ({ product }) => {
+export const getProductImage = ({ product }) => {
 	const imageUrl = ProductUtils.getPrimaryImageUrl(product);
 	return ImageUtils.getImgixImageUrlFixed(imageUrl, 400, 300, 30);
 };
 
-const getStatusText = (orderStatusConfirmation, bookingStatus = null) => {
+export const getStatusText = (
+	orderStatusConfirmation,
+	bookingStatus = null,
+) => {
 	if (orderStatusConfirmation) {
 		return orderStatusConfirmation.get('orderStatus');
 	}
 	return bookingStatus;
 };
 
-const handleViewTickets = url => {
+export const handleViewTickets = url => {
 	const ticketTab = window.open(url, '_blank');
 	ticketTab.focus();
 };
 
-const sendPageViewEvent = ({ product }) => {
-	const { id: productId, name: productName } = product;
-	Analytics.sendPageView({
-		pageType: Analytics.PageTypes.CONFIRMATION_SCREEN,
-		properties: {
-			productId,
-			productName,
-		},
-	});
-};
-
-const shouldDisableTranslate = ({ product, params }) => {
+export const shouldDisableTranslate = ({ product, params }) => {
 	const { language } = product;
 	const { lang = 'en' } = params;
 	return language === lang.toUpperCase();
 };
 
-const onViewMoreTrendingClick = cityCode => {
-	const href = `/tours/${getWebPathString(cityCode)}?sort-type=${
+export const onViewMoreTrendingClick = cityCode => {
+	const url = `/tours/${getWebPathString(cityCode)}?sort-type=${
 		SORT_TYPE.TRENDING
 	}`;
-	browserHistory.push(href);
+	const href = `/tours/[city]?sort-type=${
+		SORT_TYPE.TRENDING
+	}`;
+	Router.push(href, url);
 };
 
-const handleBookingStage = (booking, pricing, params, location, setStage) => {
+export const handleBookingStage = (
+	booking,
+	pricing,
+	params,
+	location,
+	setStage,
+) => {
 	const { id } = booking;
 	const { lang, piid } = params;
 	const {
@@ -106,41 +117,55 @@ const handleBookingStage = (booking, pricing, params, location, setStage) => {
 		microauthTransactionId &&
 		microauthStatus !== MICROAUTH_STATUS.VERIFIED
 	) {
-		setStage({ id, stage: BOOKING_FLOW_STAGE.MICROAUTH });
-		browserHistory.replace(
-			getBookingFlowUrl({
-				productId: id,
-				lang,
-				stage: BOOKING_FLOW_STAGE.MICROAUTH,
-				key: piid,
-			}),
-		);
+		const stage = BOOKING_FLOW_STAGE.MICROAUTH;
+		setStage({ id, stage });
+		bookingFlowReplace({
+			id,
+			lang,
+			stage,
+			key: piid,
+		});
 	} else {
 		const stage = BOOKING_FLOW_STAGE.CONFIRMATION;
 		setStage({ id, stage });
 		if (stage !== getCurrentBookingStage(location)) {
-			browserHistory.replace(
-				getBookingFlowUrl({
-					productId: id,
-					lang,
-					stage,
-					key: piid,
-				}),
-			);
+			bookingFlowReplace({
+				id,
+				lang,
+				stage,
+				key: piid,
+			});
 		}
 	}
 };
 
-const mapStateToProps = (state, ownProps) => {
-	const id = StateUtils.getItineraryProductId(state, ownProps.params.piid);
+export const mapStateToProps = (state, ownProps) => {
+	const { query, pathname, asPath } = ownProps.router;
+	const id = StateUtils.getItineraryProductId(state, query.piid);
+	const location = getLocationObjectFromRouter(query, pathname, asPath);
+	const booking = StateUtils.getBooking(state, id);
 	const currentCityCode = state.get('city').get('currentCityCode');
+	const productTags = StateUtils.getProductTags(state, id, booking).toJS();
+	const isSelfCreditProduct = ProductUtils.isSelfCreditProduct(productTags);
+	const isGiftCreditProduct = ProductUtils.isGiftCreditProduct(productTags);
+	const originalTimezone = StateUtils.getCurrentCityTimeZone(state);
+	const isDiscountedFutureProduct = ProductUtils.isDiscountedFuturesProduct(
+		productTags,
+	);
+
 	return {
+		params: query,
+		location,
 		currentCityCode,
+		productTags,
+		isSelfCreditProduct,
+		isGiftCreditProduct,
+		isDiscountedFutureProduct,
+		booking,
 		currentCity: state.getIn(['city', 'citiesMap', currentCityCode]),
 		citiesMap: StateUtils.getCitiesMap(state),
 		product: StateUtils.getProduct(state, id),
 		pricing: StateUtils.getPricing(state, id),
-		booking: StateUtils.getBooking(state, id),
 		user: StateUtils.getUser(state),
 		trendingProductIds:
 			state.getIn([
@@ -155,10 +180,12 @@ const mapStateToProps = (state, ownProps) => {
 		),
 		orderStatusConfirmation: StateUtils.getOrderStatusConfirmation(state),
 		host: StateUtils.getHost(state),
+		logoConfig: getDomainLogoConfig(state),
+		originalTimezone,
 	};
 };
 
-const trackLiveChatSales = (booking, isMobile) => {
+export const trackLiveChatSales = (booking, isMobile) => {
 	const {
 		bookingResponse: { id: orderId },
 	} = booking;
@@ -166,24 +193,22 @@ const trackLiveChatSales = (booking, isMobile) => {
 	liveChatSalesTracker(orderId, pricePayableUsd, isMobile);
 };
 
-const mapDispatchToProps = {
+export const ifProductHaveValidTags = (productTags, excludedProductTags) =>
+	!Gen.ifIntersectionBetweenArraysExists(productTags, excludedProductTags);
+
+export const getExcludedProductTagsForType = type =>
+	EXCLUDED_PRODUCT_TAGS[type];
+
+export const showNonExperiencesConfirmationPage = productTags =>
+	!ifProductHaveValidTags(
+		productTags,
+		getExcludedProductTagsForType(PRODUCT_BOOKING_STAGE.CONFIRMATION),
+	);
+
+export const mapDispatchToProps = {
 	setBookingStage,
 	fetchProductList,
 	fetchOrderStatusConfirmation,
 	fetchTickets,
 	fetchItineraryDetails,
-};
-
-export {
-	getEventDetails,
-	getProductImage,
-	getStatusText,
-	handleViewTickets,
-	sendPageViewEvent,
-	shouldDisableTranslate,
-	onViewMoreTrendingClick,
-	handleBookingStage,
-	trackLiveChatSales,
-	mapStateToProps,
-	mapDispatchToProps,
 };

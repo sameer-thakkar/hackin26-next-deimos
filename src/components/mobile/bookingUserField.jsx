@@ -1,9 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Cookies } from 'react-cookie';
-import TextInput from 'Components/core/common/textInput';
-import Dropdown from 'Components/core/common/dropdown';
-import CustomEmailField from 'Components/core/mobile/customEmailField';
+import TextInput from '../common/textInput';
+import Dropdown from '../common/dropdown';
+import CustomEmailField from './customEmailField';
 import CustomPhoneField from 'Containers/mobile/customPhoneField';
 import {
 	checkEmail,
@@ -14,19 +13,26 @@ import {
 	getUserFieldValidationFunc,
 } from 'Utils/validationUtils';
 import smoothScroll from 'Utils/scrollUtils';
-import { getBookingHeaderHeight } from 'Utils/domUtils';
 import { strings } from 'Constants/strings';
-import Analytics from 'Utils/analytics';
 import BookingUtils from 'Utils/bookingUtils';
+import { identifyGuestUser, identifyUser } from 'Utils/analytics';
+import LSpan from '../common/localizedTags/localizedSpan';
+import { GIFT_CARD_USER_FIELDS } from 'Constants/constants';
+import StringUtils from 'Utils/stringUtils';
+import { getBookingHeaderHeight } from 'Utils/gen';
 
 class BookingUserField extends React.PureComponent {
 	static propTypes = {
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
 		booking: PropTypes.object.isRequired,
 		userFields: PropTypes.object.isRequired,
 		onChange: PropTypes.func.isRequired,
 		autoScroll: PropTypes.bool,
 		user: PropTypes.object,
+		productTags: PropTypes.array,
+		fieldIndex: PropTypes.number,
+		isSelfCreditProduct: PropTypes.bool,
+		isGiftCreditProduct: PropTypes.bool,
 	};
 
 	static defaultProps = {
@@ -38,6 +44,7 @@ class BookingUserField extends React.PureComponent {
 		textValue: '',
 		isTextFieldFocused: false,
 		dropdownOpen: false,
+		showSameEmailValueError: false,
 	};
 
 	componentDidMount() {
@@ -61,11 +68,25 @@ class BookingUserField extends React.PureComponent {
 		const prevEmail = BookingUtils.getUserEmailFromUserFields({
 			userFields: prevUserFields,
 		});
+		const emailUserFieldValue = userFields.getIn([0, 2, 'value']);
+		const gifteeEmailUserFieldValue = userFields.getIn([0, 3, 'value']);
+		if (
+			emailUserFieldValue &&
+			emailUserFieldValue === gifteeEmailUserFieldValue
+		) {
+			this.setState({
+				showSameEmailValueError: true,
+			});
+		} else {
+			this.setState({
+				showSameEmailValueError: false,
+			});
+		}
 		if (!user && email && email !== prevEmail) {
-			Analytics.identifyUser({ email });
+			identifyUser({ email });
 		}
 		if (userFields !== prevUserFields) {
-			Analytics.identifyGuestUser({ userFields });
+			identifyGuestUser({ userFields });
 		}
 	}
 
@@ -143,6 +164,20 @@ class BookingUserField extends React.PureComponent {
 	onEmailFieldBlur = value => {
 		const { onChange } = this.props;
 		onChange(value);
+	};
+
+	getDisplayName = displayName => {
+		const result = StringUtils.capitalizeFirstLetter(displayName);
+		if (displayName === 'WEIGHT') {
+			return `${result} in kgs`;
+		}
+		if (displayName === GIFT_CARD_USER_FIELDS.EMAIL) {
+			return strings.CPCF_EMAIL.displayname;
+		}
+		if (displayName === GIFT_CARD_USER_FIELDS.NAME) {
+			return strings.PMPCMN_FULL_NAME;
+		}
+		return result;
 	};
 
 	/**
@@ -226,26 +261,55 @@ class BookingUserField extends React.PureComponent {
 	 * only onBlur the onChange callback is called.
 	 */
 	renderTextField = () => {
-		const { userFields } = this.props;
+		const { userFields, isGiftCreditProduct, fieldIndex } = this.props;
 		const { isTextFieldFocused, textValue, isError } = this.state;
 		const { displayName, value, required } = userFields;
 		const fieldType = getUserFieldType(userFields);
+		const displayNameLabel = this.getDisplayName(displayName);
 		const autoCompleteText = getUserFieldAutocompleteText(userFields);
 		const displayValue = isTextFieldFocused ? textValue : value;
 		const errorMessage = getUserFieldErrorMessage(userFields);
-		const description = getUserFieldDescription(userFields);
-		return (
+		let description = getUserFieldDescription(userFields);
+		if (displayName === GIFT_CARD_USER_FIELDS.EMAIL) {
+			description =
+				strings.GIFT_CREDIT_SECTION.USER_DETAILS.GIFT_EMAIL_PLACEHOLDER;
+		}
+		const giftCardSameEmailError = strings.PMPCMN_BUY_CREDITS_SAME_EMAIL;
+		return isGiftCreditProduct && fieldIndex === 5 ? (
+			<>
+				<TextInput
+					type={fieldType}
+					description={description}
+					value={displayValue}
+					label={displayNameLabel}
+					required={required}
+					autoComplete={autoCompleteText}
+					onChange={this.onTextFieldChange}
+					onFocus={this.onTextFieldFocus}
+					onBlur={this.onTextFieldBlur}
+					errorMessage={null}
+				/>
+				<LSpan id='user-details-title' className='sub-title'>
+					{strings.PMPCMN_ENTER_DETAILS}
+				</LSpan>
+			</>
+		) : (
 			<TextInput
 				type={fieldType}
 				description={description}
 				value={displayValue}
-				label={displayName}
+				label={displayNameLabel}
 				required={required}
 				autoComplete={autoCompleteText}
 				onChange={this.onTextFieldChange}
 				onFocus={this.onTextFieldFocus}
 				onBlur={this.onTextFieldBlur}
-				errorMessage={isError ? errorMessage : null}
+				errorMessage={
+					(isError ? errorMessage : null) ||
+					(this.state.showSameEmailValueError &&
+						displayName === GIFT_CARD_USER_FIELDS.EMAIL &&
+						giftCardSameEmailError)
+				}
 			/>
 		);
 	};
@@ -280,12 +344,19 @@ class BookingUserField extends React.PureComponent {
 	 * only onBlur the onChange callback is called.
 	 */
 	renderEmailField = () => {
-		const { userFields } = this.props;
-		const { isTextFieldFocused, textValue } = this.state;
+		const { userFields, isGiftCreditProduct } = this.props;
+		const {
+			isTextFieldFocused,
+			textValue,
+			showSameEmailValueError,
+		} = this.state;
 		const { displayName, value, required } = userFields;
 		const displayValue = isTextFieldFocused ? textValue : value;
 		const errorMessage = getUserFieldErrorMessage(userFields);
-		const description = strings.CPUD_EMAIL.description;
+		const description = isGiftCreditProduct
+			? strings.GIFT_CREDIT_SECTION.USER_DETAILS.EMAIL_PLACEHOLDER
+			: strings.CPUD_YOUR_TICKETS_SENT_HERE;
+		const giftCardSameEmailError = strings.PMPCMN_BUY_CREDITS_SAME_EMAIL;
 		return (
 			<CustomEmailField
 				description={description}
@@ -295,6 +366,9 @@ class BookingUserField extends React.PureComponent {
 				onFocus={this.onTextFieldFocus}
 				onBlur={this.onEmailFieldBlur}
 				validationFunc={checkEmail}
+				showSameEmailError={
+					showSameEmailValueError && giftCardSameEmailError
+				}
 				errorMessage={errorMessage}
 			/>
 		);

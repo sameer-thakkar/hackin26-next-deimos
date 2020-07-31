@@ -14,6 +14,7 @@ class DateListWrapperElem extends React.PureComponent {
 	static propTypes = {
 		id: PropTypes.string.isRequired,
 		inventoryStructure: PropTypes.string.isRequired,
+		isDiscountedFutureProduct: PropTypes.bool,
 	};
 
 	constructor(props) {

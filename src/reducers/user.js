@@ -1,6 +1,10 @@
 import { fromJS } from 'immutable';
 import { CUSTOM_DIMENSIONS_KEYS, UserProfileTypes } from 'Constants/constants';
-import Analytics from 'Utils/analytics';
+import {
+	identifyUser,
+	sendVariableToDataLayer,
+	trackUserLogout,
+} from 'Utils/analytics';
 import Gen from 'Utils/gen';
 import { ActionTypes } from 'Actions/actions';
 
@@ -18,7 +22,7 @@ const updateUserAttributes = (state, action) => {
 	const mergedAttributes = state
 		.get('attributes')
 		.merge(fromJS(action.attributes));
-	Analytics.sendUserAttributes(mergedAttributes.toJS());
+	identifyUser({ attributes: mergedAttributes.toJS() });
 	return state.set('attributes', mergedAttributes);
 };
 
@@ -31,7 +35,7 @@ const onReceiveUser = (state, action) => {
 	const { user, lastUpdatedAt } = action;
 	const userProfile = user.get('userProfileType');
 	if (userProfile !== UserProfileTypes.ANONYMOUS) {
-		Analytics.sendVariableToDataLayer({
+		sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.SIGNED_IN,
 			value: true,
 		});
@@ -41,7 +45,7 @@ const onReceiveUser = (state, action) => {
 			user.get('walletCredits'),
 			user.get('walletCurrency'),
 		);
-		Analytics.sendVariableToDataLayer({
+		sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.USER_WALLET_CREDITS,
 			value: userWalletPrice,
 		});
@@ -61,11 +65,11 @@ const onReceiveAffiliateResetPassword = (state, action) => {
 };
 
 const onDeleteUser = () => {
-	Analytics.sendVariableToDataLayer({
+	sendVariableToDataLayer({
 		name: CUSTOM_DIMENSIONS_KEYS.SIGNED_IN,
 		value: false,
 	});
-	Analytics.trackUserLogout();
+	trackUserLogout();
 	return initialStateReducer;
 };
 

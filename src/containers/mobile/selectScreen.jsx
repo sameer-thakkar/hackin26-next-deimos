@@ -1,33 +1,38 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import StateUtils from 'Utils/stateUtils';
-import Analytics from 'Utils/analytics';
-import ProductUtils from 'Utils/productUtils';
+import { trackEvent, trackPageView } from 'Utils/analytics';
 import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
-import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import { getBookingFlowRoute, getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import { setBookingTime, setBookingTourId } from 'Actions/booking';
 import { fetchPricing } from 'Thunks/pricing';
 import LeftRightContent from 'Components/mobile/leftRightContent';
 import BookingFlowTitle from 'Components/common/bookingFlowTitle';
 import SingleDateBlock from '../common/singleDate';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import EmbedSvg from 'Components/common/embedSVG';
 import TimeList from './timeList';
 import VariantSelectionList from 'Components/mobile/variantSelectionList';
-import PageLoader from 'Components/core/common/pageLoader';
-import loaderUntilDeferred from 'Components/core/common/loaderUntilDeferred';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import PageLoader from 'Components/common/pageLoader';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import DateList from './horizontalDateList';
 import BottomBar from './bottomBar';
 import { strings } from 'Constants/strings';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
+	INFORMATION_BANNER_TYPE,
+	PAGE_TYPE,
 	VARIANT_FLOW_TYPE,
 } from 'Constants/constants';
+import InformationalBanner from 'Components/common/informationalBanner';
+import Conditional from 'Components/common/conditional';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import BookingFlowSvg from 'Static/svg/mobile/booking-page.svg';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 
-class selectScreen extends React.PureComponent {
+class SelectScreen extends React.Component {
 	static propTypes = {
 		id: PropTypes.string.isRequired,
 		children: PropTypes.node,
@@ -36,15 +41,14 @@ class selectScreen extends React.PureComponent {
 		product: PropTypes.object.isRequired,
 		pricing: PropTypes.object.isRequired,
 		booking: PropTypes.object.isRequired,
-		preMountDispatch: PropTypes.func.isRequired,
+		onMountDispatch: PropTypes.func.isRequired,
 		onTimeListClose: PropTypes.func.isRequired,
 		selectedDate: PropTypes.string,
 		selectedTourId: PropTypes.number,
 		selectedTime: PropTypes.string,
-		inventoryStructure: PropTypes.string.isRequired,
-		inventoryList: PropTypes.object.isRequired,
 		setBookingVariant: PropTypes.func.isRequired,
-		inventory: PropTypes.object,
+		isDiscountedFutureProduct: PropTypes.bool,
+		isSingleVariantDiscountedFuture: PropTypes.bool,
 	};
 
 	state = {
@@ -55,23 +59,19 @@ class selectScreen extends React.PureComponent {
 	};
 
 	componentDidMount() {
-		const { id, preMountDispatch, inventoryStructure } = this.props;
-		preMountDispatch(id);
-		if (BookingFlowUtils.isSingleVariantProduct(inventoryStructure)) {
-			this.setDefaultVariant();
-		}
-		Analytics.sendPageView({ pageType: Analytics.PageTypes.SELECT_SCREEN });
+		const { id, onMountDispatch, pricing } = this.props;
+		onMountDispatch(id);
+		const flowType = getAnalyticsFlowType(pricing);
+		trackPageView({
+			pageType: PAGE_TYPE.SELECT,
+			'Flow Type': flowType,
+		});
 	}
 
 	componentDidUpdate(prevProps) {
-		const { booking, selectedTourId, inventoryStructure } = this.props;
-		const { selectedTime, selectedDate } = booking;
-		if (
-			selectedTime !== prevProps.booking.get('selectedTime') ||
-			selectedDate !== prevProps.booking.get('selectedDate')
-		) {
-			this.sendAnalyticsEvent();
-		}
+		const { selectedTourId, pricing } = this.props;
+		if (!pricing) return;
+		const { inventoryStructure } = pricing;
 		if (
 			!selectedTourId &&
 			BookingFlowUtils.isSingleVariantProduct(inventoryStructure)
@@ -80,13 +80,11 @@ class selectScreen extends React.PureComponent {
 		}
 	}
 
-	onTimeListClose = () => {
-		const { onTimeListClose, id } = this.props;
-		onTimeListClose(id);
-	};
-
 	onMoreDatesClick = () => {
-		const { id, inventoryStructure } = this.props;
+		const {
+			id,
+			pricing: { inventoryStructure },
+		} = this.props;
 		const isMultiVariant = !BookingFlowUtils.isSingleVariantProduct(
 			inventoryStructure,
 		);
@@ -100,11 +98,11 @@ class selectScreen extends React.PureComponent {
 				showLoader: false,
 			});
 		});
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: 'Calendar Viewed',
-			tourGroupID: id,
-			calendarType: 'popup',
-			flowType: isMultiVariant
+			'Tour Group ID': id,
+			'Calendar Type': 'popup',
+			'Flow Type': isMultiVariant
 				? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
 				: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW,
 		});
@@ -120,19 +118,18 @@ class selectScreen extends React.PureComponent {
 		});
 	};
 
-	setDefaultVariant() {
-		const { inventoryList, setBookingVariant, id } = this.props;
+	setDefaultVariant = () => {
+		const { pricing, setBookingVariant, id } = this.props;
+		const { inventoryList } = pricing;
 		// For page to function, need to set tourId if single variant products
 		if (inventoryList.size > 0) {
 			const { tourId } = inventoryList.first();
 			setBookingVariant(id, tourId);
 		}
-	}
+	};
 
 	getMoreDatesHTML = () => {
-		const svg = (
-			<EmbedSvg path={this.bookingFlowSvg} symbolID='calendar-icon' />
-		);
+		const svg = <EmbedSvg path={BookingFlowSvg} symbolID='calendar-icon' />;
 		return (
 			<div className='more-dates-wrapper' onClick={this.onMoreDatesClick}>
 				{svg}
@@ -146,18 +143,23 @@ class selectScreen extends React.PureComponent {
 	getVariantTimeSectionHTML = () => {
 		const {
 			id,
-			inventoryStructure,
+			pricing: { inventoryStructure },
 			selectedDate,
 			selectedTime,
 			selectedTourId: selectedVariantId,
-			params,
+			params: { lang },
+			isDiscountedFutureProduct,
 		} = this.props;
-		const langPrefix = params.lang ? `/${params.lang}` : '';
+		const stage = BOOKING_FLOW_STAGE.SELECT;
+		const subStage = BOOKING_FLOW_SUBSTAGE.PAX;
+		const nextRoute = getBookingFlowRoute({ lang, stage, subStage, date: selectedDate,
+			time: selectedTime,
+			variantId: selectedVariantId, });
 		const nextUrl = getBookingFlowUrl({
-			productId: id,
-			lang: langPrefix,
-			stage: BOOKING_FLOW_STAGE.SELECT,
-			subStage: BOOKING_FLOW_SUBSTAGE.PAX,
+			id,
+			lang,
+			stage,
+			subStage,
 			date: selectedDate,
 			time: selectedTime,
 			variantId: selectedVariantId,
@@ -167,24 +169,28 @@ class selectScreen extends React.PureComponent {
 				<VariantSelectionList
 					id={id}
 					onClickNextAvailableDate={this.onClickNextAvailableDate}
+					isDiscountedFutureProduct={isDiscountedFutureProduct}
 				/>
 			</div>
 		) : (
-			<div>
+			<Conditional if={!!selectedVariantId}>
 				<div className='p-b-20'>
 					<TimeList id={id} variantId={selectedVariantId} />
 					<BottomBar
 						id={id}
 						show={!!selectedVariantId}
+						nextRoute={nextRoute}
 						nextUrl={nextUrl}
 					/>
 				</div>
-			</div>
+			</Conditional>
 		);
 	};
 
 	getVariantTimeSectionTitle = () => {
-		const { inventoryStructure } = this.props;
+		const {
+			pricing: { inventoryStructure },
+		} = this.props;
 		if (BookingFlowUtils.isUnavailableProduct(inventoryStructure)) {
 			return null;
 		}
@@ -194,42 +200,6 @@ class selectScreen extends React.PureComponent {
 		return strings.VP_TITLE_SELECT_VARIANT; // Multi Variant
 	};
 
-	sendAnalyticsEvent = () => {
-		const {
-			id,
-			pricing,
-			inventoryStructure,
-			selectedDate,
-			selectedTime,
-			selectedTourId,
-		} = this.props;
-		const isMultiVariant = !BookingFlowUtils.isSingleVariantProduct(
-			inventoryStructure,
-		);
-		if (selectedDate) {
-			let structuredVariantList = ProductUtils.getStructuredVariantListMobile(
-				selectedDate,
-				pricing,
-			);
-			if (selectedTime) {
-				structuredVariantList = structuredVariantList[selectedTourId];
-			}
-			// Analytics Mobile Events # Experience Selected: VARIANT FLOW
-			Analytics.trackEvent({
-				eventName: 'Experience Selected',
-				tourGroupId: id,
-				date: selectedDate,
-				time: selectedTime,
-				variantList: structuredVariantList,
-				flowType: isMultiVariant
-					? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
-					: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW,
-			});
-		}
-	};
-
-	bookingFlowSvg = require('Static/svg/mobile/booking-page.svg');
-
 	render() {
 		const {
 			calendarComp: BookingCalendar,
@@ -237,37 +207,56 @@ class selectScreen extends React.PureComponent {
 			showLoader,
 			isNextAvailableDateClick,
 		} = this.state;
-		const { inventoryStructure, id, children, inventory } = this.props;
+		const {
+			id,
+			children,
+			pricing,
+			isDiscountedFutureProduct,
+			isSingleVariantDiscountedFuture,
+		} = this.props;
+		if (!pricing) return <PageLoader />;
+		const { inventory, inventoryStructure } = pricing;
 		const isSingleDateProduct = BookingFlowUtils.isSingleDateProduct(
 			inventoryStructure,
 		);
 		return (
 			<div className='select-screen-page-wrapper m-b-50'>
-				<LeftRightContent
-					left={
-						<BookingFlowTitle
-							title={
-								isSingleDateProduct
-									? strings.VP_TITLE_DATE
-									: strings.VP_TITLE_SELECT_DATE
-							}
-						/>
-					}
-					right={isSingleDateProduct ? null : this.getMoreDatesHTML()}
-					className={'p-t-30 p-b-20 p-lr-20'}
-				/>
-				{!isSingleDateProduct ? (
-					<DateList
-						id={id}
-						onClickMoreDates={this.onMoreDatesClick}
-						onClickNextAvailableDate={this.onClickNextAvailableDate}
-						isNextAvailableDateClick={isNextAvailableDateClick}
-						isCalendarOpen={isCalendarOpen}
-						inventoryStructure={inventoryStructure}
+				<Conditional if={isDiscountedFutureProduct}>
+					<InformationalBanner
+						type={INFORMATION_BANNER_TYPE.DISCOUNTED_FUTURES}
 					/>
-				) : (
-					<SingleDateBlock id={id} />
-				)}
+				</Conditional>
+				<Conditional if={!isDiscountedFutureProduct}>
+					<LeftRightContent
+						left={
+							<BookingFlowTitle
+								title={
+									isSingleDateProduct
+										? strings.VP_TITLE_DATE
+										: strings.VP_TITLE_SELECT_DATE
+								}
+							/>
+						}
+						right={
+							isSingleDateProduct ? null : this.getMoreDatesHTML()
+						}
+						className={'p-t-30 p-b-20 p-lr-20'}
+					/>
+					{!isSingleDateProduct ? (
+						<DateList
+							id={id}
+							onClickMoreDates={this.onMoreDatesClick}
+							onClickNextAvailableDate={
+								this.onClickNextAvailableDate
+							}
+							isNextAvailableDateClick={isNextAvailableDateClick}
+							isCalendarOpen={isCalendarOpen}
+							inventoryStructure={inventoryStructure}
+						/>
+					) : (
+						<SingleDateBlock id={id} />
+					)}
+				</Conditional>
 				<LeftRightContent
 					left={
 						<BookingFlowTitle
@@ -276,7 +265,8 @@ class selectScreen extends React.PureComponent {
 					}
 					className={'p-t-30 p-b-20 p-lr-20'}
 				/>
-				{this.getVariantTimeSectionHTML()}
+				{!isSingleVariantDiscountedFuture &&
+					this.getVariantTimeSectionHTML()}
 				{isCalendarOpen && BookingCalendar ? (
 					<BookingCalendar id={id} onClose={this.onCalendarClose} />
 				) : null}
@@ -290,14 +280,10 @@ class selectScreen extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const id = ownProps.params.id;
+	const { id } = ownProps.router.query;
 	const pricing = StateUtils.getPricing(state, id);
 	const product = StateUtils.getProduct(state, id);
 	const booking = StateUtils.getBooking(state, id);
-	const { inventoryStructure, inventoryList } = StateUtils.getPricing(
-		state,
-		id,
-	);
 	const {
 		selectedDate,
 		selectedTourId,
@@ -305,27 +291,34 @@ const mapStateToProps = (state, ownProps) => {
 	} = StateUtils.getBooking(state, id);
 	return {
 		id,
-		params: ownProps.params,
-		location: ownProps.location,
+		params: ownProps.router.query,
+		location: getLocationObjectFromRouter(
+			ownProps.router.query,
+			ownProps.router.pathname,
+			ownProps.router.asPath,
+		),
 		product,
 		pricing,
 		booking,
 		selectedDate,
 		selectedTourId,
 		selectedTime,
-		inventoryStructure,
-		inventory: StateUtils.getInventory(state, id),
-		inventoryList,
+		isDiscountedFutureProduct: StateUtils.isDiscountedFutureProductType(
+			state,
+		),
+		isSingleVariantDiscountedFuture: StateUtils.isSingleVariantDiscountedFuture(
+			state,
+		),
 	};
 };
 
 const mapDispatchToProps = (dispatch, ownProps) => ({
-	preMountDispatch(id) {
+	onMountDispatch(id) {
 		dispatch(
 			fetchPricing({
 				productId: id,
 				useSeatmapPrices: false,
-				lang: ownProps.params.lang,
+				lang: ownProps.router.query.lang,
 			}),
 		);
 	},
@@ -338,8 +331,8 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 });
 
-const selectScreenPage = withRouter(
-	connect(mapStateToProps, mapDispatchToProps)(selectScreen),
+const SelectScreenPage = withRouter(
+	connect(mapStateToProps, mapDispatchToProps)(SelectScreen),
 );
-const DeferredPageComp = loaderUntilDeferred(selectScreenPage, PageLoader);
-export default DeferredPageComp;
+
+export default SelectScreenPage;

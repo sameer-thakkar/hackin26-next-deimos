@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { strings } from 'Constants/strings';
-import EmbedSvg from 'Components/core/common/embedSVG';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import productSvg from 'Static/svg/product';
+import EmbedSvg from '../common/embedSVG';
+import LSpan from '../common/localizedTags/localizedSpan';
+import productSvg from 'Static/svg/product.svg';
 
 class GroupNumberPicker extends React.Component {
 	static propTypes = {

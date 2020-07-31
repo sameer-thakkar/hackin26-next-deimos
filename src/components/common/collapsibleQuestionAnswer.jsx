@@ -1,18 +1,11 @@
-/* Node Dependencies */
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-
-/* Components/Containers */
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import Conditional from 'Components/core/common/conditional';
-import LP from 'Components/core/common/localizedTags/localizedParagraph';
-
-/* Utilities */
+import LSpan from './localizedTags/localizedSpan';
+import Conditional from './conditional';
+import LP from './localizedTags/localizedParagraph';
 import ProductPageSVG from 'Static/svg/product-page.svg';
-import EmbedSVG from 'Components/core/common/embedSVG';
+import EmbedSVG from './embedSVG';
 import { openChat } from 'Utils/chatUtils';
-
-/* Constants */
 import { strings } from 'Constants/strings';
 
 class CollapsibleQuestionAnswer extends Component {
@@ -38,7 +31,13 @@ class CollapsibleQuestionAnswer extends Component {
 	};
 
 	render() {
-		const { question, answer, isDesktop, index, isBulletPoint } = this.props;
+		const {
+			question,
+			answer,
+			isDesktop,
+			index,
+			isBulletPoint,
+		} = this.props;
 		const { isAnswerShown } = this.state;
 		const isChatRelatedQuestion = index === 'CHAT';
 		return (
@@ -73,7 +72,11 @@ class CollapsibleQuestionAnswer extends Component {
 						</Conditional>
 						<Conditional if={isBulletPoint}>
 							<ul>
-								{answer && Array.isArray(answer) &&answer.map(point => <li key={point}>{point}</li>)}
+								{answer &&
+									Array.isArray(answer) &&
+									answer.map(point => (
+										<li key={point}>{point}</li>
+									))}
 							</ul>
 						</Conditional>
 						<Conditional if={isChatRelatedQuestion}>
@@ -100,7 +103,8 @@ CollapsibleQuestionAnswer.propTypes = {
 	answer: PropTypes.string,
 	question: PropTypes.string,
 	isDesktop: PropTypes.bool,
-	isBulletPoint: PropTypes.bool
+	index: PropTypes.any,
+	isBulletPoint: PropTypes.bool,
 };
 
 export default CollapsibleQuestionAnswer;

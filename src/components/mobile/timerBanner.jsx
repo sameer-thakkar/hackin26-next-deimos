@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { browserHistory } from 'react-router';
+import Router from 'next/router';
 import moment from 'moment';
 import Gen from 'Utils/gen';
 import ClipboardUtils from 'Utils/clipboardUtils';
@@ -11,7 +11,7 @@ import {
 	TIMER_INFO_EXPERIMENT,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import DangerousHTML from 'Components/core/common/dangerousHTML';
+import DangerousHTML from 'Components/common/dangerousHTML';
 import LocalStorage from 'Utils/localStoreUtils';
 import LogUtils from 'Utils/logUtils';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
@@ -250,7 +250,7 @@ class TimerBanner extends React.Component {
 				break;
 			}
 			default:
-				browserHistory.push(action);
+				Router.push(action);
 		}
 	};
 
@@ -293,7 +293,7 @@ class TimerBanner extends React.Component {
 
 	handleBannerActionClick = (code, action) => {
 		action
-			? browserHistory.push(action)
+			? Router.push(action)
 			: ClipboardUtils.copyTextToClipboard(code, 'Coupon code copied!');
 	};
 

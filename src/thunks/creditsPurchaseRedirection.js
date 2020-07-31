@@ -11,14 +11,12 @@ import {
 	getQueryObject,
 	getSanitizedPaxQuery,
 } from 'Utils/urlUtils';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import { QUERY_PARAM } from 'Constants/constants';
 
-export const fetchCreditsPurchaseRedirection = ({
-	requestParams,
-}) => dispatch => {
+export const fetchCreditsPurchaseRedirection = ({ requestParams }) => dispatch => {
 	const { amount, currencyCode, bookingType, lang } = requestParams;
 	const url = `${getApiBaseUrl()}/api/v1/credits/calculate-pax-tour?amount=${amount}&currency=${currencyCode}&bookingType=${bookingType}`;
 	dispatch(requestCreditsPurchaseRedirection());
@@ -38,10 +36,10 @@ export const fetchCreditsPurchaseRedirection = ({
 					? getQueryObject(window.location)[QUERY_PARAM.SOURCE]
 					: null;
 			window.location = `${protocol}//${hostname}${getBookingFlowUrl({
-				productId: tourGroupId,
+				id: tourGroupId,
 				lang,
 				date,
-				time,
+				time: time,
 				pax: getSanitizedPaxQuery({ selectionMap }),
 				variantId: tourId,
 				...(source && { source }),
@@ -55,3 +53,4 @@ export const fetchCreditsPurchaseRedirection = ({
 			notify.showNetworkError(err);
 		});
 };
+

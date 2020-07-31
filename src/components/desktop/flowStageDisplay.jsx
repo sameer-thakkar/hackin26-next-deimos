@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 const STAGES = {
@@ -37,8 +37,6 @@ class FlowStageDisplay extends React.Component {
 			case BOOKING_FLOW_STAGE.SVG_SELECT:
 			case BOOKING_FLOW_STAGE.SVG_VARIANT:
 				return STAGES.TICKETS;
-			case BOOKING_FLOW_STAGE.SVG_CHECKOUT:
-				return STAGES.PAY;
 			default:
 				return STAGES.TICKETS;
 		}
@@ -50,9 +48,6 @@ class FlowStageDisplay extends React.Component {
 		return (
 			<div className='flow-stage-display-wrapper'>
 				<div
-					// onClick={() => {
-					// 	browserHistory.replace(`/tour/${this.props.tourId}`);
-					// }}
 					className={[
 						'product step',
 						currentStage.name === 'PRODUCT' ? 'active' : '',

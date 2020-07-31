@@ -1,13 +1,13 @@
 import React from 'react';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import Cleave from 'cleave.js/react';
-import InputFieldAnimated from 'Components/common/inputFieldAnimated';
-import InputFieldValidated from 'Components/common/inputFieldValidated';
+import InputFieldAnimated from '../common/inputFieldAnimated';
+import InputFieldValidated from '../common/inputFieldValidated';
 import CardUtils from 'Utils/cardUtils';
-import PaymentCardComponentBase from 'Components/common/paymentCardComponent';
+import PaymentCardComponentBase from '../common/paymentCardComponent';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 class PaymentCardComponentElements extends PaymentCardComponentBase {
@@ -108,7 +108,6 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 						className='card-name'
 						label={strings.PMP_HOLDER_NAME.hint}
 						onChange={this.onCardHolderNameChange}
-						onBlur={this.handleCardHolderNameBlur}
 						value={cardHolderName}
 						validationFunc={() =>
 							CardUtils.isValidName(cardHolderName)

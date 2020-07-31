@@ -2,14 +2,11 @@
 import React from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
-
 /* Constants */
 import { strings } from 'Constants/strings';
-
 /* SVG */
-import EmbedSvg from 'Components/core/common/embedSVG';
-import tourListPageSVG from 'Static/svg/feed-page.svg';
-
+import EmbedSvg from 'Components/common/embedSVG';
+import TourListPageSVG from 'Static/svg/feed-page.svg';
 /* Fonts/Colors */
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -78,7 +75,7 @@ const SafeFlag = ({
 		>
 			<EmbedSvg
 				className='shield-icon'
-				path={tourListPageSVG}
+				path={TourListPageSVG}
 				symbolID='green-shield'
 			/>
 			<Label isProductPage={isProductPage} isMobile={isMobile}>

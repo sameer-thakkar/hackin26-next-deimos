@@ -23,10 +23,7 @@ export const categoryStore = (state = initialState, action) => {
 		}
 		case categoryActions.SET_SAFE_CATEGORIES: {
 			const { categoryId } = action;
-			return state.mergeIn(
-				['safetyCategories'],
-				new List([categoryId]),
-			);
+			return state.mergeIn(['safetyCategories'], new List([categoryId]));
 		}
 		case categoryActions.RECEIVE_CATEGORY_MAP: {
 			const { categoryMap } = action;

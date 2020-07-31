@@ -1,20 +1,24 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { browserHistory, withRouter } from 'react-router';
-import PageLoader from 'Components/core/common/pageLoader';
+import { withRouter } from 'next/router';
+import PageLoader from 'Components/common/pageLoader';
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import LH2 from 'Components/core/common/localizedTags/localizedHeading2';
-import LH3 from 'Components/core/common/localizedTags/localizedHeading3';
-import EmbedSVG from 'Components/core/common/embedSVG';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import LH3 from 'Components/common/localizedTags/localizedHeading3';
+import EmbedSVG from 'Components/common/embedSVG';
 import {
 	isParsedAmountValid,
 	isValidAmount,
 	parseValidatedAmount,
 } from 'Utils/validationUtils';
-import { notify } from 'Components/core/common/notify';
-import { getBookingFlowUrl, resetBookingFlow } from 'Utils/bookingFlowUtils';
+import { notify } from 'Components/common/notify';
+import {
+	bookingFlowPush,
+	bookingFlowReplace,
+	resetBookingFlow,
+} from 'Utils/bookingFlowUtils';
 import LogUtils from 'Utils/logUtils';
 import {
 	changeStageToMicroauth,
@@ -32,12 +36,12 @@ import {
 	MICROAUTH_STATUS,
 } from 'Constants/constants';
 import MicroauthVerification from 'Components/common/microauthVerification';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from 'Components/common/conditional';
 import smoothScroll from 'Utils/scrollUtils';
-import { getMobileHeaderHeight } from 'Utils/domUtils';
 import BookingUtils from 'Utils/bookingUtils';
 import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
-import Analytics from 'Utils/analytics';
+import { setBookingFlowVariablesInDataLayer } from 'Utils/analytics';
+import { getMobileHeaderHeight } from 'Utils/gen';
 
 class MicroauthPage extends React.Component {
 	static propTypes = {
@@ -136,13 +140,12 @@ class MicroauthPage extends React.Component {
 					});
 				}
 				setBookingStage({ id, stage: BOOKING_FLOW_STAGE.CONFIRMATION });
-				const nextUrl = getBookingFlowUrl({
+				bookingFlowPush({
 					lang,
 					stage,
 					key: piid,
 					trackConversion: true,
 				});
-				browserHistory.push(nextUrl);
 			} else if (
 				!success &&
 				msg &&
@@ -177,8 +180,9 @@ class MicroauthPage extends React.Component {
 		} = this.props;
 		const { bookingResponse } = booking;
 		const { pricePayableClientCurrencyCode } = bookingResponse;
-		Analytics.setBookingFlowVariablesInDataLayer(
+		setBookingFlowVariablesInDataLayer(
 			product,
+			pricing,
 			pricePayableClientCurrencyCode,
 		);
 		handleBookingStage({
@@ -222,12 +226,11 @@ class MicroauthPage extends React.Component {
 		) {
 			if (status === MICROAUTH_STATUS.VERIFIED) {
 				setBookingStage({ id, stage: BOOKING_FLOW_STAGE.CONFIRMATION });
-				const nextUrl = getBookingFlowUrl({
+				bookingFlowReplace({
 					lang,
 					stage,
 					key: piid,
 				});
-				browserHistory.replace(nextUrl);
 			} else if (status === MICROAUTH_STATUS.INVALID) {
 				resetBookingFlow({ id, lang, pricing });
 			} else if (status === MICROAUTH_STATUS.FAILED) {

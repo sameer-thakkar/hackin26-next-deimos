@@ -1,4 +1,4 @@
-import { fromJS, List } from 'immutable';
+import { fromJS, List, Map } from 'immutable';
 import { pricingActions } from 'Actions/pricing';
 import Pricing from 'Models/pricing';
 import { PricingStore } from 'Models/store/pricing';
@@ -16,8 +16,8 @@ const initialState = new PricingStore({
  *  @param userFields
  *  @returns userFields
  */
-const formatUserFields = (userFields) =>
-	userFields.map((field) => {
+const formatUserFields = userFields =>
+	userFields.map(field => {
 		const fieldStruct = {
 			id: field.id,
 			// regex, errorMessage
@@ -53,11 +53,11 @@ const formatUserFields = (userFields) =>
 	});
 
 // Sorting the timeslots by time, assuming that the startTime values are all in a standard 'HH:MM:SS' format
-const createInventoryMapByDateVariant = (inventoryMapByDate) =>
-	inventoryMapByDate.map((y) =>
+const createInventoryMapByDateVariant = inventoryMapByDate =>
+	inventoryMapByDate.map(y =>
 		y
-			.groupBy((z) => String(z.get('tourId')))
-			.map((v) =>
+			.groupBy(z => String(z.get('tourId')))
+			.map(v =>
 				v.sort(
 					(a, b) =>
 						parseFloat(
@@ -68,11 +68,10 @@ const createInventoryMapByDateVariant = (inventoryMapByDate) =>
 			),
 	);
 
-const createInventoryMapByDateTime = (inventoryMapByDate) =>
-	inventoryMapByDate.map((y) => y.groupBy((z) => String(z.get('startTime'))));
+const createInventoryMapByDateTime = inventoryMapByDate =>
+	inventoryMapByDate.map(y => y.groupBy(z => String(z.get('startTime'))));
 
-const formatTourData = (tours) =>
-	fromJS(tours).groupBy((x) => String(x.get('id')));
+const formatTourData = tours => fromJS(tours).groupBy(x => String(x.get('id')));
 
 const computeInventoryStructure = ({
 	inventoryMap,
@@ -94,44 +93,6 @@ const computeInventoryStructure = ({
 	return isDisabledProduct
 		? 'Unavailable'
 		: `${dateMultiplicity}_${tourMultiplicity}_${timeMultiplicity}`;
-};
-
-const createPricingFromJson = (pricingJSON) => {
-	const { tours: dirtyTours, ...otherPricingProps } = pricingJSON;
-	const tours = dirtyTours.map((dirtyTour) => {
-		const { userFields: dirtyUserFields, ...otherTourProps } = dirtyTour;
-		return {
-			userFields: formatUserFields(dirtyUserFields),
-			...otherTourProps,
-		};
-	});
-	const inventoryMapByDate = fromJS(pricingJSON.inventoryList).groupBy((x) =>
-		x.get('startDate'),
-	);
-	const inventoryMap = createInventoryMapByDateVariant(inventoryMapByDate);
-	const inventoryMapByDateTime = createInventoryMapByDateTime(
-		inventoryMapByDate,
-	);
-	const sortedInventoryDates = new List(
-		inventoryMap.keySeq().toArray().sort(),
-	);
-	const tourMap = formatTourData(tours);
-	const inventoryStructure = computeInventoryStructure({
-		inventoryMap,
-		sortedInventoryDates,
-		tourMap,
-	});
-	return new Pricing(
-		fromJS({
-			tours,
-			tourMap,
-			inventoryMap,
-			inventoryMapByDateTime,
-			sortedInventoryDates,
-			inventoryStructure,
-			...otherPricingProps,
-		}),
-	);
 };
 
 const convertInventoryToLocalTime = (apiJSON, inventoryTimeZone) => {
@@ -177,7 +138,45 @@ const convertInventoryToLocalTime = (apiJSON, inventoryTimeZone) => {
 	};
 };
 
-export const pricingStore = (state = initialState, action) => {
+const createPricingFromJson = pricingJson => {
+	const { tours: dirtyTours, ...otherPricingProps } = pricingJson;
+	const tours = dirtyTours.map(dirtyTour => {
+		const { userFields: dirtyUserFields, ...otherTourProps } = dirtyTour;
+		return {
+			userFields: formatUserFields(dirtyUserFields),
+			...otherTourProps,
+		};
+	});
+	const inventoryMapByDate = fromJS(pricingJson.inventoryList).groupBy(x =>
+		x.get('startDate'),
+	);
+	const inventoryMap = createInventoryMapByDateVariant(inventoryMapByDate);
+	const inventoryMapByDateTime = createInventoryMapByDateTime(
+		inventoryMapByDate,
+	);
+	const sortedInventoryDates = new List(
+		inventoryMap.keySeq().toArray().sort(),
+	);
+	const tourMap = formatTourData(tours);
+	const inventoryStructure = computeInventoryStructure({
+		inventoryMap,
+		sortedInventoryDates,
+		tourMap,
+	});
+	return (
+		fromJS({
+			tours,
+			tourMap,
+			inventoryMap,
+			inventoryMapByDateTime,
+			sortedInventoryDates,
+			inventoryStructure,
+			...otherPricingProps,
+		})
+	);
+};
+
+export const pricingStore = (state = new Map({}), action) => {
 	switch (action.type) {
 		case pricingActions.REQUEST_PRICING: {
 			const { productId } = action;
@@ -188,15 +187,17 @@ export const pricingStore = (state = initialState, action) => {
 		}
 		case pricingActions.RECEIVE_PRICING: {
 			const {
-				productId,
-				pricingJSON,
-				isDigitalExperience,
-				inventoryTimeZone,
+				payload: {
+					productId,
+					pricingJSON,
+					isDigitalExperience,
+					inventoryTimeZone,
+				},
 			} = action;
-			const finalPricingJSON = isDigitalExperience
+			const finalPricingJson = isDigitalExperience
 				? convertInventoryToLocalTime(pricingJSON, inventoryTimeZone)
 				: pricingJSON;
-			const pricing = createPricingFromJson(finalPricingJSON);
+			const pricing = createPricingFromJson(finalPricingJson);
 			return state
 				.setIn(['byProductId', String(productId)], pricing)
 				.setIn(

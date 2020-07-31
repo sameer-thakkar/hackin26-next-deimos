@@ -1,18 +1,18 @@
 import React from 'react';
-import { TwitterShareButton, FacebookShareButton } from 'react-share';
+import { FacebookShareButton, TwitterShareButton } from 'react-share';
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
-import { CODE, SHARE, TWITTER, FACEBOOK, CLOSE } from 'Assets/commonSvgs';
+import { CLOSE, CODE, FACEBOOK, SHARE, TWITTER } from 'Assets/commonSvgs';
 import {
-	Wrapper,
 	Button,
-	Embed,
-	EmbedTitle,
-	EmbedDescription,
-	TextAreaWrapper,
-	TextArea,
 	CopiedText,
 	CopyText,
+	Embed,
+	EmbedDescription,
+	EmbedTitle,
 	Share,
+	TextArea,
+	TextAreaWrapper,
+	Wrapper,
 } from './elements';
 
 const ShareBar: React.FC<{
@@ -42,7 +42,7 @@ const ShareBar: React.FC<{
 		setShowShare(false);
 	});
 
-	const copyToClipboard = (e) => {
+	const copyToClipboard = e => {
 		e.stopPropagation();
 		textareaRef.current.select();
 		document.execCommand('copy');
@@ -57,7 +57,7 @@ const ShareBar: React.FC<{
 			<Button
 				ref={embedButtonRef}
 				onClick={() => {
-					setShowEmbed((c) => !c);
+					setShowEmbed(c => !c);
 				}}
 			>
 				{CODE} Embed
@@ -93,7 +93,7 @@ const ShareBar: React.FC<{
 			<Button
 				ref={shareRef}
 				onClick={() => {
-					setShowShare((c) => !c);
+					setShowShare(c => !c);
 				}}
 			>
 				{SHARE} Share

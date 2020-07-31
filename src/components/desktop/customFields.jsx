@@ -1,38 +1,38 @@
 import React from 'react';
-import { withCookies } from 'react-cookie';
+import withCookies from 'HOC/withCookies';
+import { connect } from 'react-redux';
+import { withRouter } from 'next/router';
 import CustomFieldsBase from '../common/customFields';
 import { strings } from 'Constants/strings';
 import {
 	Container,
 	ContainerItem,
+	DropDown,
 	FormElement,
 	Input,
 	PhoneInput,
 	TextBlock,
-	DropDown,
+	TextBlock as Text,
 } from '@headout/aer';
-import chevronDown from 'Static/svg/desktop/chevronDown';
+import ChevronDown from 'Static/svg/desktop/chevronDown.svg';
 import BookingUtils from 'Utils/bookingUtils';
 import {
-	BOOKING_FLOW_TYPE,
+	FIELD_NAME,
+	GIFT_CARD_USER_FIELDS,
 	PREFERRED_COUNTRIES_CODES,
-	PROFILE_TYPE,
-	VARIANT_FLOW_TYPE,
 } from 'Constants/constants';
-import Analytics from 'Utils/analytics';
 import { checkEmail } from 'Utils/validationUtils';
-import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
-import SeatmapUtils from 'Utils/seatmapUtils';
-import { hasSeatingChart } from 'Utils/bookingFlowUtils';
 import StateUtils from 'Utils/stateUtils';
 import { setUserDetails } from 'Actions/booking';
-import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
+import { identifyGuestUser, identifyUser } from 'Utils/analytics';
+import { showUserFieldsPlaceholder } from 'Utils/checkoutScreenUtils';
+import LSpan from '../common/localizedTags/localizedSpan';
 
 class CustomFields extends CustomFieldsBase {
 	state = {
 		email: { value: null },
 		verifyEmail: { value: null },
+		showSameEmailValueError: false,
 	};
 
 	componentDidMount() {
@@ -42,7 +42,7 @@ class CustomFields extends CustomFieldsBase {
 		}
 	}
 
-	componentDidUpdate(prevProps) {
+	componentDidUpdate(prevProps, prevState) {
 		const {
 			user,
 			booking: { userFields },
@@ -57,10 +57,10 @@ class CustomFields extends CustomFieldsBase {
 		if (user) {
 			this.autofillFields(this.props);
 		} else if (email && email !== prevEmail) {
-			Analytics.identifyGuestUser({ email });
+			identifyGuestUser({ email });
 		}
 		if (userFields !== prevUserFields) {
-			Analytics.identifyGuestUser({ userFields });
+			identifyGuestUser({ userFields });
 		}
 	}
 
@@ -78,28 +78,29 @@ class CustomFields extends CustomFieldsBase {
 				.first()
 				.findIndex(item => item.get('name') === 'EMAIL');
 			const emailInStore = userFields.getIn([0, emailIndex, 'value']);
-			if (nameInStore === '') {
+			if (nameInStore === '' || nameInStore === undefined) {
 				userFieldsName = userFields.setIn(
 					[0, nameIndex, 'value'],
-					nextProps.user.name,
+					nextProps.user.get('name'),
 				);
 				onUserDetailsChange(userFieldsName);
 			}
-			if (emailInStore === '') {
+			if (emailInStore === '' || emailInStore === undefined) {
 				userFieldsEmail = userFields.setIn(
 					[0, emailIndex, 'value'],
-					nextProps.user.email,
+					nextProps.user.get('email'),
 				);
 				onUserDetailsChange(userFieldsEmail);
 			}
 		}
 	};
 
-	identifyUser = email => Analytics.identifyUser({ email });
+	identifyUser = emailId => identifyUser({ emailId });
 
 	handleBlur = ({ index, customerIndex, value, countryCode }) => {
 		const { booking, onUserDetailsChange, user } = this.props;
 		const { userFields } = booking;
+		const {showSameEmailValueError} = this.state;
 		const newUserFields = this.isPhoneField(customerIndex, index)
 			? userFields
 					.setIn(
@@ -115,10 +116,25 @@ class CustomFields extends CustomFieldsBase {
 					.setIn([customerIndex, index, 'value'], value)
 					.setIn([customerIndex, index, 'edited'], true);
 		// Sending the Analytics Checkout Step "Customer Details" Events when user filled the last field
-		if (userFields.get(0).size === index + 1) {
-			this.sendCheckoutAnalyticEvents();
+		const emailUserFieldValue = userFields.getIn([0, 2, 'value']);
+		const gifteeEmailUserFieldValue = userFields.getIn([0, 3, 'value']);
+		if (
+			emailUserFieldValue &&
+			emailUserFieldValue === gifteeEmailUserFieldValue &&
+			!showSameEmailValueError
+		) {
+			this.setState({
+				showSameEmailValueError: true,
+			}, () => {
+				onUserDetailsChange(newUserFields);
+			});
+		} else {
+			this.setState({
+				showSameEmailValueError: false,
+			}, () => {
+				onUserDetailsChange(newUserFields);
+			});
 		}
-		onUserDetailsChange(newUserFields);
 
 		// Identify user
 		if (!user && this.isEmailField(customerIndex, index)) {
@@ -152,66 +168,14 @@ class CustomFields extends CustomFieldsBase {
 		return fieldName === 'PHONE';
 	};
 
-	sendCheckoutAnalyticEvents = () => {
-		const { profileType, isSeatMap, booking, pricing } = this.props;
-		const {
-			id,
-			selectedDate,
-			selectedTime,
-			selectedTourId,
-			selectionMap,
-			groupSize,
-			seatMapInfo,
-		} = booking;
-		const { inventoryStructure } = pricing;
-		const isMultiVariant = !BookingFlowUtils.isSingleVariantProduct(
-			inventoryStructure,
-		);
-		const variantFlowType = isMultiVariant
-			? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
-			: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW;
-		if (isSeatMap) {
-			const structuredSeatsSelected = SeatmapUtils.getStructuredSelectedSeats(
-				seatMapInfo,
-			);
-			const groupedSeatsSelected = SeatmapUtils.getGroupedSelectedSeats(
-				structuredSeatsSelected,
-			);
-			// Analytics Desktop Events # Checkout Step Customer Details Completed: SeatMap Flow
-			Analytics.trackEvent({
-				eventName: 'Checkout Step Completed',
-				step: 'Customer Details',
-				tourGroupID: id,
-				date: selectedDate,
-				time: selectedTime,
-				variantId: null,
-				paxSelected: groupedSeatsSelected,
-				flowType: BOOKING_FLOW_TYPE.SEATMAP,
-			});
-		} else {
-			// Analytics Desktop Events # Checkout Step 2 Completed: SVG and Variant Flow / Mobile - SVG
-			Analytics.trackEvent({
-				eventName: 'Checkout Step Completed',
-				step: 'Customer Details',
-				tourGroupID: id,
-				date: selectedDate,
-				time: selectedTime,
-				variantId: selectedTourId,
-				paxSelected:
-					profileType === PROFILE_TYPE.PER_PERSON
-						? selectionMap.toJS()
-						: {
-								groupSize,
-						  },
-				flowType: hasSeatingChart(pricing)
-					? BOOKING_FLOW_TYPE.SVG
-					: variantFlowType,
-			});
-		}
-	};
-
 	getFieldHTML = (field, index, customerIndex) => {
-		const { forceValidate } = this.props;
+		const {
+			forceValidate,
+			productTags,
+			isGiftCreditProduct,
+			isSelfCreditProduct,
+			booking: { userFields },
+		} = this.props;
 		const {
 			displayName,
 			dataType,
@@ -224,17 +188,30 @@ class CustomFields extends CustomFieldsBase {
 		} = field;
 
 		let displayNameLabel = this.getDisplayName(displayName);
-
-		const customID = `${displayNameLabel
-			.replace(/ /g, '-')
-			.toLowerCase()}-${customerIndex}`;
-
-		const subText =
-			customerIndex === 0
-				? BookingUtils.getUserFieldSubText({ name })
+		let customID;
+		let subText =
+			customerIndex === 0 &&
+			(showUserFieldsPlaceholder(productTags) ||
+				name === FIELD_NAME.EMAIL)
+				? BookingUtils.getUserFieldSubText({
+						name,
+						isGiftCreditProduct,
+						isSelfCreditProduct,
+				  })
 				: '';
+
+		if (displayNameLabel) {
+			customID = `${displayNameLabel
+				.replace(' ', '-')
+				.toLowerCase()}-${customerIndex}`;
+		}
+
+		if (displayName === GIFT_CARD_USER_FIELDS.EMAIL) {
+			subText =
+				strings.GIFT_CREDIT_SECTION.USER_DETAILS.GIFT_EMAIL_PLACEHOLDER;
+		}
 		const validateFunction = this.getValidateFunction({ name });
-		const uniquieIdForLabel = `${fieldID}_${customerIndex}`;
+		const uniqueIdForLabel = `${fieldID}_${customerIndex}`;
 
 		if (name === 'EMAIL') {
 			displayNameLabel = strings.CPCF_EMAIL.displayname;
@@ -244,39 +221,60 @@ class CustomFields extends CustomFieldsBase {
 
 		const checkErrorMessage = inputValue => {
 			if (name !== 'PHONE' && name !== 'CUSTOM') {
-				return ((edited && inputValue.length > 0) || forceValidate) &&
+				return ((edited && inputValue && inputValue.length > 0) ||
+					forceValidate) &&
 					required &&
 					!validateFunction(inputValue)
 					? errorMessage
 					: null;
 			} else if (name === 'PHONE') {
 				const {
-					booking: { userFields },
-				} = this.props;
-				const { value, countryDialCode, unFormattedValue } = userFields //eslint-disable-line
-					.get('0')
-					.get('1'); //eslint-disable-line
+					value,
+					countryDialCode,
+					unFormattedValue,
+				} = userFields.get('0').get('1');
 				const isValid = validateFunction({
 					value: unFormattedValue,
 					countryDialCode,
 					phoneNumber: value,
 				});
-				const error =
-					((value && value.length > 3) || forceValidate) && !isValid
-						? strings.PMPCMN_PHONE_NO_ERROR
-						: null;
-				return error;
+				return ((value && value.length > 3) || forceValidate) &&
+					!isValid
+					? strings.PMPCMN_PHONE_NO_ERROR
+					: null;
 			}
-			return inputValue.length < 1 && required && forceValidate
+			const emailUserFieldValue = userFields.getIn([
+				customerIndex,
+				2,
+				'value',
+			]);
+			const gifteeEmailUserFieldValue = userFields.getIn([
+				customerIndex,
+				3,
+				'value',
+			]);
+			const {showSameEmailValueError} = this.state;
+			if (
+				emailUserFieldValue &&
+				emailUserFieldValue === gifteeEmailUserFieldValue
+				&& !showSameEmailValueError
+
+			) {
+				this.setState({
+					showSameEmailValueError: true,
+				});
+			}
+			return inputValue &&
+				inputValue.length < 1 &&
+				required &&
+				forceValidate &&
+				!(displayName === 'Gift Message')
 				? `${displayName} is missing`
 				: null;
 		};
 
 		const blurHandler = inputValue => {
-			const {
-				booking: { userFields },
-				onUserDetailsChange,
-			} = this.props;
+			const { onUserDetailsChange } = this.props;
 			if (name !== 'PHONE') {
 				this.handleBlur({
 					index,
@@ -332,7 +330,7 @@ class CustomFields extends CustomFieldsBase {
 				</ContainerItem>
 			);
 		} else if (name === 'PHONE') {
-			const { userGeoLocation, currentCountryCode } = this.props;
+			const { userGeoLocation, currentCountryCode = '' } = this.props;
 			const { userCountryCode } = userGeoLocation;
 			const defaultCountry = userCountryCode
 				? userCountryCode.toLowerCase()
@@ -421,7 +419,7 @@ class CustomFields extends CustomFieldsBase {
 							key={index}
 							size='full'
 							handleChange={dropDownChangeHandler}
-							iconSrc={chevronDown}
+							iconSrc={ChevronDown}
 							value={
 								selectedIndex >= 0
 									? formattedValues[selectedIndex]
@@ -441,25 +439,84 @@ class CustomFields extends CustomFieldsBase {
 				displayNameLabel,
 				subText,
 				errorMessage,
-				uniquieIdForLabel,
+				uniqueIdForLabel,
 				blurHandler,
 				validateFunction,
 				value,
 			});
 		}
+		const isGiftMessageField =
+			name === 'CUSTOM' && displayName === 'Gift Message';
+		const giftCardSameEmailError = strings.PMPCMN_BUY_CREDITS_SAME_EMAIL;
+		if (isGiftCreditProduct && index === 5) {
+			return (
+				<ContainerItem
+					style={{ width: `calc(50% - 12px)` }}
+					tailwind={`pb-2.5 flex-col ${
+						isGiftMessageField ? 'mr-4' : ''
+					}`}
+					key={index}
+				>
+					<ContainerItem
+						tailwind={`mt-4 pb-2.5 w-full ${
+							isGiftMessageField ? 'mr-4' : ''
+						}`}
+						key={index}
+					>
+						<FormElement
+							size='full'
+							title={displayNameLabel}
+							subtitle={subText}
+							error={showErrorMessage}
+						>
+							<Input
+								placeholder={
+									strings.GIFT_CREDIT_SECTION.USER_DETAILS
+										.GIFT_MESSAGE
+								}
+								height={isGiftMessageField ? 10 : null}
+								size='full'
+								tailwind={
+									showErrorMessage ? 'border-rhapsody' : ''
+								}
+								handleBlur={blurHandler}
+								id={customID}
+							/>
+						</FormElement>
+					</ContainerItem>
+					<Text
+						size='3'
+						family='heading'
+						weight='bold'
+						tailwind={'mt-6 leading-none'}
+					>
+						<LSpan style={{ lineHeight: 1 }}>
+							{strings.PMPCMN_ENTER_DETAILS}
+						</LSpan>
+					</Text>
+				</ContainerItem>
+			);
+		}
+
 		return (
 			<ContainerItem
 				style={{ width: `calc(50% - 12px)` }}
-				tailwind={`mt-4 pb-2.5`}
+				tailwind={`mt-4 pb-2.5 ${isGiftMessageField ? 'mr-4' : ''}`}
 				key={index}
 			>
 				<FormElement
 					size='full'
 					title={displayNameLabel}
 					subtitle={subText}
-					error={showErrorMessage}
+					error={
+						showErrorMessage ||
+						(this.state.showSameEmailValueError &&
+							displayName === GIFT_CARD_USER_FIELDS.EMAIL &&
+							giftCardSameEmailError)
+					}
 				>
 					<Input
+						height={isGiftMessageField ? 100 : null}
 						size='full'
 						tailwind={showErrorMessage ? 'border-rhapsody' : ''}
 						handleBlur={blurHandler}
@@ -475,7 +532,7 @@ class CustomFields extends CustomFieldsBase {
 			index,
 			displayNameLabel,
 			subText,
-			uniquieIdForLabel,
+			uniqueIdForLabel,
 			blurHandler,
 			validateFunction,
 			value,
@@ -554,6 +611,7 @@ class CustomFields extends CustomFieldsBase {
 				this.verifyEmailError = strings.PMPCMN_VERIFY_EMAIL_ERROR;
 			}
 		}
+		const giftCardSameEmailError = strings.PMPCMN_BUY_CREDITS_SAME_EMAIL;
 		return (
 			<React.Fragment key='email'>
 				<ContainerItem
@@ -565,7 +623,11 @@ class CustomFields extends CustomFieldsBase {
 						size='full'
 						title={displayNameLabel}
 						subtitle={subText}
-						error={this.emailErrorMessage}
+						error={
+							this.emailErrorMessage ||
+							(this.state.showSameEmailValueError &&
+								giftCardSameEmailError)
+						}
 					>
 						<Input
 							key={index}
@@ -600,7 +662,7 @@ class CustomFields extends CustomFieldsBase {
 							tailwind={
 								this.verifyEmailError ? 'border-rhapsody' : ''
 							}
-							id={`verify-${uniquieIdForLabel}`}
+							id={`verify-${uniqueIdForLabel}`}
 							handleBlur={verifyEmail}
 						/>
 					</FormElement>
@@ -612,13 +674,28 @@ class CustomFields extends CustomFieldsBase {
 	getPrimaryCustomerFieldsForm = () => {
 		const {
 			booking: { userFields },
+			isGiftCreditProduct,
 		} = this.props;
 		const onlyCustomer = userFields.size > 1;
-		const primaryCustomerFormData = userFields
+		const giftCardUserDetails = isGiftCreditProduct
+			? BookingUtils.getGiftCreditsUserField(userFields)
+			: userFields;
+		const giftCardUserDetailsIndex = isGiftCreditProduct
+			? BookingUtils.getGiftCreditsUserFieldIndexes(userFields)
+			: null;
+		const primaryCustomerFormData = giftCardUserDetails
 			.get(0)
-			.map((field, index) => this.getFieldHTML(field, index, 0));
+			.map((field, index) =>
+				this.getFieldHTML(
+					field,
+					isGiftCreditProduct
+						? giftCardUserDetailsIndex[index]
+						: index,
+					0,
+				),
+			);
 		return (
-			<React.Fragment>
+			<>
 				{onlyCustomer ? (
 					<ContainerItem tailwind='w-full h-2 mt-4'>
 						<TextBlock
@@ -633,7 +710,7 @@ class CustomFields extends CustomFieldsBase {
 						{primaryCustomerFormData}
 					</Container>
 				</ContainerItem>
-			</React.Fragment>
+			</>
 		);
 	};
 
@@ -644,7 +721,11 @@ class CustomFields extends CustomFieldsBase {
 		const allCustomerForm = userFields
 			.slice(1)
 			.map((customer, customerIndex) => (
-				<Container direction='col' tailwind='w-full pt-4'>
+				<Container
+					key={customerIndex}
+					direction='col'
+					tailwind='w-full pt-4'
+				>
 					<ContainerItem tailwind='w-full h-2'>
 						<TextBlock
 							size='2'
@@ -676,12 +757,11 @@ class CustomFields extends CustomFieldsBase {
 	};
 
 	render() {
-		const primaryCustomerFieldsForm = this.getPrimaryCustomerFieldsForm();
-		const remainingCustomerFieldsForm = this.getRemainingCustomerFieldsForm();
-
 		const {
 			booking: { userFields },
 		} = this.props;
+		const primaryCustomerFieldsForm = this.getPrimaryCustomerFieldsForm();
+		const remainingCustomerFieldsForm = this.getRemainingCustomerFieldsForm();
 		if (!userFields) {
 			return <div>No user fields present!</div>;
 		}
@@ -702,7 +782,7 @@ class CustomFields extends CustomFieldsBase {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const id = ownProps.params.id;
+	const { id } = ownProps.router.query;
 	const product = StateUtils.getProduct(state, id);
 	const pricing = StateUtils.getPricing(state, id);
 	const booking = state.getIn(['bookings', String(id)]);
@@ -722,7 +802,7 @@ const mapStateToProps = (state, ownProps) => {
 
 const mapDispatchToProps = (dispatch, ownProps) => ({
 	onUserDetailsChange(userDetails) {
-		dispatch(setUserDetails(ownProps.params.id, userDetails));
+		dispatch(setUserDetails(ownProps.router.query.id, userDetails));
 	},
 });
 

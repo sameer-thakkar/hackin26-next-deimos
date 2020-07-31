@@ -141,7 +141,7 @@ type pageDataType = {
 
 const filterAttractionData = ({ attractions, filter }) => {
 	return {
-		open: attractions.open.filter((item) => {
+		open: attractions.open.filter(item => {
 			if (
 				(filter.country.value === 'All' ||
 					item.fields['Country Name'] === filter.country.value) &&
@@ -150,7 +150,7 @@ const filterAttractionData = ({ attractions, filter }) => {
 			)
 				return true;
 		}),
-		reopening: attractions.reopening.filter((item) => {
+		reopening: attractions.reopening.filter(item => {
 			if (
 				(filter.country.value === 'All' ||
 					item.fields['Country Name'] === filter.country.value) &&
@@ -159,7 +159,7 @@ const filterAttractionData = ({ attractions, filter }) => {
 			)
 				return true;
 		}),
-		closed: attractions.closed.filter((item) => {
+		closed: attractions.closed.filter(item => {
 			if (
 				(filter.country.value === 'All' ||
 					item.fields['Country Name'] === filter.country.value) &&
@@ -222,15 +222,15 @@ const InternationalPage = ({
 	});
 
 	let categories = [];
-	attractionData.attractions.open.forEach((item) => {
+	attractionData.attractions.open.forEach(item => {
 		if (item.fields['Country Name'] === filter.country.value)
 			categories.push(item.fields.Category);
 	});
-	attractionData.attractions.closed.forEach((item) => {
+	attractionData.attractions.closed.forEach(item => {
 		if (item.fields['Country Name'] === filter.country.value)
 			categories.push(item.fields.Category);
 	});
-	attractionData.attractions.reopening.forEach((item) => {
+	attractionData.attractions.reopening.forEach(item => {
 		if (item.fields['Country Name'] === filter.country.value)
 			categories.push(item.fields.Category);
 	});
@@ -434,14 +434,14 @@ const InternationalPage = ({
 							color='teal'
 							isSearchable={false}
 							options={[
-								...attractionData.countries.map((country) => ({
+								...attractionData.countries.map(country => ({
 									label: country,
 									value: country,
 								})),
 								{ label: 'All', value: 'All' },
 							]}
 							size={2}
-							handleChange={(selected) => {
+							handleChange={selected => {
 								setFilter({
 									country: selected,
 									category: { label: 'All', value: 'All' },
@@ -454,14 +454,14 @@ const InternationalPage = ({
 							color='teal'
 							isSearchable={false}
 							options={[
-								...categories.map((category) => ({
+								...categories.map(category => ({
 									label: category,
 									value: category,
 								})),
 								{ label: 'All', value: 'All' },
 							]}
 							size={2}
-							handleChange={(selected) => {
+							handleChange={selected => {
 								setFilter({
 									country: filter.country,
 									category: selected,
@@ -550,21 +550,21 @@ InternationalPage.getInitialProps = async () => {
 		'/International/rechdVPIPK1ziatIt',
 		'/International/recpkF7X0oZgE9HFq',
 		'/Country%20Table?sort%5B0%5D%5Bfield%5D=Rank&sort%5B0%5D%5Bdirection%5D=desc',
-	].map((url) => `${AIRTABLE_BASE_LINK}${url}`);
+	].map(url => `${AIRTABLE_BASE_LINK}${url}`);
 
 	const [
 		{ fields: internationalData },
 		{ fields: internationalPageHeadings },
 		{ records: countryData },
 	] = await Promise.all(
-		dataUrls.map((url) =>
+		dataUrls.map(url =>
 			fetch(url, {
 				headers: { Authorization: `Bearer ${AIRTABLE_API_KEY}` },
-			}).then((r) => r.json()),
+			}).then(r => r.json()),
 		),
 	);
 
-	let topCountries = countryData.map((country) => ({
+	let topCountries = countryData.map(country => ({
 		name: country.fields.Country,
 		flagImage: country.fields.Flags ? country.fields.Flags[0] : null,
 	}));
@@ -588,7 +588,7 @@ InternationalPage.getInitialProps = async () => {
 
 	const attractionDataUrl = encodeURI(
 		`https://api.airtable.com/v0/appCiV6q7KyN8meXg/POI Table?filterByFormula=OR(${topCountries.map(
-			(country) => {
+			country => {
 				return `Country="${country.name}"`;
 			},
 		)})`,
@@ -605,7 +605,7 @@ InternationalPage.getInitialProps = async () => {
 					Authorization: `Bearer ${AIRTABLE_API_KEY}`,
 				},
 			},
-		).then((r) => r.json());
+		).then(r => r.json());
 		attractions = [...attractions, ...response.records];
 		if (response.offset) {
 			return fetchRecords(response.offset);
@@ -613,29 +613,29 @@ InternationalPage.getInitialProps = async () => {
 	};
 	await fetchRecords();
 
-	attractions = attractions.filter((x) => x.fields);
+	attractions = attractions.filter(x => x.fields);
 
-	const countries = attractions.map((item) => {
+	const countries = attractions.map(item => {
 		return item.fields['Country Name'];
 	});
 
 	const attractionData = {
 		countries: Array.from(new Set(countries)).sort(),
 		attractions: {
-			open: attractions.filter((item) => {
+			open: attractions.filter(item => {
 				if (item.fields?.Status === 'Open') return true;
 			}),
-			reopening: attractions.filter((item) => {
+			reopening: attractions.filter(item => {
 				if (item.fields?.Status === 'Reopening Soon') return true;
 			}),
-			closed: attractions.filter((item) => {
+			closed: attractions.filter(item => {
 				if (item.fields?.Status === 'Closed') return true;
 			}),
 		},
-		virtualTours: attractions.filter((item) => {
+		virtualTours: attractions.filter(item => {
 			if (item.fields['Virtual Tour Link']) return true;
 		}),
-		moreReads: attractions.filter((item) => {
+		moreReads: attractions.filter(item => {
 			if (
 				(item.fields['More Read Heading'] ||
 					item.fields['More Read Description']) &&

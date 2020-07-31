@@ -1,10 +1,11 @@
 import { fromJS, List } from 'immutable';
 import {
+	BROADWAY_SHOWS_LISTS,
 	FIELD_ERROR,
 	FIELD_NAME,
+	GIFT_CARD_USER_FIELDS,
 	INVENTORY_TYPE,
 	PROFILE_TYPE,
-	BROADWAY_SHOWS_LISTS,
 } from 'Constants/constants';
 import PricingUtils from './pricingUtils';
 import {
@@ -29,6 +30,7 @@ import LogUtils from './logUtils';
 import { getSmartLookUrl } from './smartLookUtils';
 import { strings } from 'Constants/strings';
 import Gen from './gen';
+import ProductUtils from './productUtils';
 
 class BookingUtils {
 	static getTotalPassengersFromBooking(booking) {
@@ -82,14 +84,22 @@ class BookingUtils {
 
 	/**
 	 * @param name add subtext to user field
+	 * @param isGiftCreditProduct
+	 * @param isSelfCreditProduct
 	 * @returns {string} the error message for that user field
 	 */
-	static getUserFieldSubText({ name }) {
+	static getUserFieldSubText({
+		name,
+		isGiftCreditProduct,
+		isSelfCreditProduct,
+	}) {
 		switch (name) {
 			case FIELD_NAME.NAME:
 				return strings.CPUD_NAME_HELPER_TEXT;
 			case FIELD_NAME.EMAIL:
-				return strings.CPUD_EMAIL_HELPER_TEXT;
+				return isGiftCreditProduct || isSelfCreditProduct
+					? strings.GIFT_CREDIT_SECTION.USER_DETAILS.EMAIL_PLACEHOLDER
+					: strings.CPUD_EMAIL_HELPER_TEXT;
 			case FIELD_NAME.PHONE:
 				return strings.CPUD_PHONE_HELPER_TEXT;
 			default:
@@ -160,7 +170,9 @@ class BookingUtils {
 			.map(booking => BookingUtils.getScheduleInfo(booking, pricing));
 	}
 
-	static getSlotDescription(booking, pricing) {
+	static getSlotDescription(booking, pricing, product) {
+		const isDigitalExperienceProduct =
+			product && ProductUtils.isDigitalExperienceProduct(product);
 		const { selectedDate, selectedTime, selectedTourId: tourId } = booking;
 		const dateTime = DateUtils.localDateTimetoMomentDate(
 			selectedDate,
@@ -168,13 +180,16 @@ class BookingUtils {
 		);
 		const date = DateUtils.formatUsingMoment(dateTime, 'ddd, MMM D');
 		const time = DateUtils.formatUsingMoment(dateTime, 'hh:mm A');
+		const timezoneSuffix = isDigitalExperienceProduct
+			? DateUtils.getLocalTimezoneSuffix()
+			: '';
 		const tour = PricingUtils.getTour(pricing, tourId);
 		const { inventoryType } = tour;
 		const isFixedStart =
 			inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION ||
 			inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION;
 
-		return isFixedStart ? `${date}, ${time}` : `${date}`;
+		return isFixedStart ? `${date}, ${time}${timezoneSuffix}` : `${date}`;
 	}
 
 	/*
@@ -503,7 +518,10 @@ class BookingUtils {
 	 * @returns Number corresponding to the personType in the map.
 	 */
 	static getSelectedNumberFromMap(personType, selectionMap) {
-		return selectionMap.get(personType.toUpperCase());
+		if (personType && selectionMap) {
+			return selectionMap.get(personType.toUpperCase());
+		}
+		return null;
 	}
 
 	static getAMPersonProfile(selection) {
@@ -568,6 +586,29 @@ class BookingUtils {
 		return new AMPaymentDetails(fromJS(paymentInfo));
 	}
 
+	static updateBookingDateTimezone(bookingDetails) {
+		const { booking, originalTimezone, targetTimezone } = bookingDetails;
+		const {
+			selectedDate: viewSelectedDate,
+			selectedTime: viewSelectedTime,
+		} = booking;
+		const {
+			date: selectedDate,
+			time: selectedTime,
+		} = DateUtils.datetimeStrToTimezone({
+			dateStr: viewSelectedDate,
+			timeStr: viewSelectedTime,
+			originalTimezone: originalTimezone || DateUtils.getLocalTimezone(),
+			targetTimezone,
+		});
+		const updatedBooking = booking.update(oldBooking =>
+			oldBooking
+				.set('selectedTime', selectedTime)
+				.set('selectedDate', selectedDate),
+		);
+		return updatedBooking;
+	}
+
 	static getAMBookingDetails({
 		pricing,
 		booking,
@@ -602,16 +643,15 @@ class BookingUtils {
 			{ date: selectedDate, time: selectedTime, tourId: selectedTourId },
 			pricing,
 		);
-		const calipsoPriceProfileHid = inventory.getIn([
-			'finalPriceProfile',
-			'hid',
-		]);
+		const calipsoPriceProfileHid =
+			inventory && inventory.getIn(['finalPriceProfile', 'hid']);
 		const filteredTour = pricing
 			.get('tours')
 			.filter(tour => tour.get('id') === selectedTourId);
 		const tourHid = filteredTour.getIn([0, 'hid']);
 		const pricePayable = Number(getPricePayable(getBreakup(booking)));
 		const clientLanguage = booking.get('language');
+		const clientTimezone = DateUtils.getLocalTimezone();
 		const clientCurrency = pricing.getIn(['currency', 'code']);
 		const billableValue = booking.getIn([
 			'breakup',
@@ -636,6 +676,7 @@ class BookingUtils {
 				clientLanguage,
 				billableValue,
 				itineraryComment,
+				clientTimezone,
 			}),
 		);
 	}
@@ -670,7 +711,8 @@ class BookingUtils {
 		);
 	}
 
-	static getTimeSlot(pricing, { date, time, tourId }, availableSeatsMap) {
+	static getTimeSlot(pricing, tourDetails, availableSeatsMap) {
+		const { date, time, tourId } = tourDetails;
 		const { priceProfileMap, currency } = pricing;
 		const inventories = PricingUtils.getInventoriesForTuple(
 			{ date, time, tourId },
@@ -753,7 +795,7 @@ class BookingUtils {
 			}
 		});
 		let customerArrayWithFields;
-		if (customerCount > 0) {
+		if (customerCount > 0 && allCustomerFields.length > 0) {
 			customerArrayWithFields = Array(
 				...Array(customerCount - 1),
 			).map(() => JSON.parse(JSON.stringify(allCustomerFields)));
@@ -842,7 +884,8 @@ class BookingUtils {
 	/* Returns value in email field from custom fields.
 	 * WARNING: Algo is O(N)
 	 */
-	static getUserEmailFromUserFields({ userFields }) {
+	static getUserEmailFromUserFields(booking) {
+		const { userFields } = booking;
 		const emailIndex = userFields
 			.get(0)
 			.findIndex(field => field.get('name') === 'EMAIL');
@@ -873,6 +916,18 @@ class BookingUtils {
 			.findIndex(field => field.get('name') === 'PHONE');
 		return phoneIndex !== -1
 			? userFields.getIn([0, phoneIndex, 'value'])
+			: null;
+	}
+
+	static getGifteeEmailFromUserFields({ userFields }) {
+		const emailIndex = userFields
+			.get(0)
+			.findIndex(
+				field =>
+					field.get('displayName') === GIFT_CARD_USER_FIELDS.EMAIL,
+			);
+		return emailIndex !== -1
+			? userFields.getIn([0, emailIndex, 'value'])
 			: null;
 	}
 
@@ -913,6 +968,28 @@ class BookingUtils {
 	static isBroadwayShow = id => {
 		return BROADWAY_SHOWS_LISTS.includes(id);
 	};
+
+	static getGiftCreditsUserField(userFields) {
+		const userFieldsArray = userFields.get(0).toJS();
+		const primaryUserDetails = userFieldsArray.splice(0, 3);
+		[userFieldsArray[0], userFieldsArray[1]] = [
+			userFieldsArray[1],
+			userFieldsArray[0],
+		];
+		const rearrangedUserFieldsArray = userFieldsArray.concat(
+			primaryUserDetails,
+		);
+		const emptyArray = [];
+		emptyArray.push(rearrangedUserFieldsArray);
+		return fromJS(emptyArray);
+	}
+
+	static getGiftCreditsUserFieldIndexes() {
+		const indexArray = [...Array(6).keys()];
+		const primaryUserDetailsIndex = indexArray.splice(0, 3);
+		[indexArray[0], indexArray[1]] = [indexArray[1], indexArray[0]];
+		return indexArray.concat(primaryUserDetailsIndex);
+	}
 }
 
 BookingUtils.UNKNOWN_ERROR =

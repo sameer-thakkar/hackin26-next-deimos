@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { openChat } from 'Utils/chatUtils';
-import EmbedSvg from '../core/common/embedSVG';
+import EmbedSvg from './embedSVG';
 import PlatformUtils from 'Utils/platformUtils';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 class MissingAnyInfo extends React.Component {

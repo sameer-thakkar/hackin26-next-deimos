@@ -8,7 +8,7 @@ import LogUtils from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
 import fetch from 'Utils/fetchWrapper';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 import { SORT_TYPE } from 'Constants/constants';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 

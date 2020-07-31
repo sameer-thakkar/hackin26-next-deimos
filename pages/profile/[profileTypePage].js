@@ -3,23 +3,19 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import cookie from 'nookies';
 import { fromJS } from 'immutable';
-
 /* Components/Containers */
 import ProfilePageDesktop from 'Containers/desktop/profilePage';
 import ProfileBookingPage from 'Containers/mobile/bookingsPage';
 import ProfileCreditsPage from 'Components/common/creditsSection';
-
 /* Constants */
-import { PAGE_TYPES, PROFILE_PAGE_TAB } from 'Constants/constants';
-
+import { PAGE_TYPE, PROFILE_PAGE_TAB } from 'Constants/constants';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
-	getCurrentUrl,
 	getBaseUrl,
+	getCurrentUrl,
 	getLocationObjectFromRouter,
 } from 'Utils/urlUtils';
-
 /* Redux Store/Thunks */
 import { fetchUserDetails } from 'Thunks/user';
 import { fetchOrderStatus } from 'Thunks/order';
@@ -53,15 +49,15 @@ ProfileTypePageElements.getInitialProps = async ctx => {
 	/* eslint-enable max-len */
 	const getCanonicalUrl = () => `${getBaseUrl()}/booking`;
 	const isNoIndex = () => true;
+	await store.dispatch(fetchOrderStatus());
 	if (PlatformUtils.isDesktop()) {
 		await store.dispatch(
 			fetchUserDetails({ req, cookies: fromJS(cookies) }),
 		);
-		await store.dispatch(fetchOrderStatus());
+
 	} else {
 		if (profileTypePage === PROFILE_PAGE_TAB.BOOKING) {
-			await store.dispatch(fetchOrderStatus());
-			await store.dispatch(changePage(PAGE_TYPES.ORDER_STATUS_PAGE));
+			await store.dispatch(changePage(PAGE_TYPE.ORDER_STATUS));
 		}
 	}
 

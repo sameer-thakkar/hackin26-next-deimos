@@ -175,6 +175,13 @@
 	<symbol id="chevron-right" fill="none" viewBox="0 0 8 16">
 		<path d="M0.666656 14.6666L7.33332 7.99998L0.666656 1.33331" stroke="#B22167" stroke-linecap="round" stroke-linejoin="round"/>
 	</symbol>
+	<symbol id="green-shield" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<path d="M3.33511 6L20.0018 0V40C20.0018 40 3.33511 32 3.33511 20V6Z" fill="#61DE56"/>
+		<path d="M36.6674 6L20.0008 0V40C20.0008 40 36.6674 32 36.6674 20V6Z" fill="#13C37B"/>
+	</symbol>
+
+	<symbol id="chevron-right" viewBox="0 0 6 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<path d="M0.5 11L5.5 6L0.5 1" stroke="#545454" stroke-linecap="round" stroke-linejoin="round"/>
 	<symbol id="light-cancel-icon" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
 		<path d="M17 1L1 17" stroke="#444444" stroke-linecap="round" stroke-linejoin="round"/>
 		<path d="M1 1L17 17" stroke="#444444" stroke-linecap="round" stroke-linejoin="round"/>

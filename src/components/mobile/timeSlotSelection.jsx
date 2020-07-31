@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import TimeSlot from './timeSlot';
 import StateUtils from 'Utils/stateUtils';
 import PricingUtils from 'Utils/pricingUtils';
@@ -38,11 +38,7 @@ class TimeSlotSelectionElements extends React.Component {
 		onStageChange(tourId, true);
 	};
 
-	getTourId = () =>
-		this.props.pricing
-			.get('tours')
-			.first()
-			.get('id');
+	getTourId = () => this.props.pricing.get('tours').first().get('id');
 
 	getTimeSlots() {
 		const { pricing, booking } = this.props;
@@ -79,9 +75,9 @@ class TimeSlotSelectionElements extends React.Component {
 }
 
 const mapStateToProps = (state, ownProps) => ({
-	product: StateUtils.getProduct(state, ownProps.params.id),
-	pricing: StateUtils.getPricing(state, ownProps.params.id),
-	booking: StateUtils.getBooking(state, ownProps.params.id),
+	product: StateUtils.getProduct(state, ownProps.router.query.id),
+	pricing: StateUtils.getPricing(state, ownProps.router.query.id),
+	booking: StateUtils.getBooking(state, ownProps.router.query.id),
 });
 
 const mapDispatchToProps = dispatch => ({

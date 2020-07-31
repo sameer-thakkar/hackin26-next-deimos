@@ -87,6 +87,19 @@
 		&:hover {
 			.-box-shadow(0px 3px 4px @gray-light);
 		}
+
+		.inner-label {
+			position: sticky;
+			top: 0;
+			z-index: 100;
+			background: #f8f8f8;
+			width: 100%;
+			font-size: 11px;
+			line-height: 14px;
+			padding: 12px;
+			border-radius: 4px 4px 0 0;
+		}
+
 		.list {
 			position: absolute;
 			top: 9em;
@@ -110,6 +123,9 @@
 				align-items: center;
 				border-bottom: 0.1em solid #d8dadf;
 				border-left: 0.4em solid @white;
+				.time-zone {
+					display: none;
+				}
 				.-transition();
 				&:hover {
 					border-left: 0.4em solid @pink;
@@ -126,6 +142,12 @@
 						}
 					}
 				}
+			}
+		}
+
+		.list {
+			.timzone-suffix {
+				display: none;
 			}
 		}
 		.selected-list-item {

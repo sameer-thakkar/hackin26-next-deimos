@@ -2,9 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import enhanceWithClickOutside from 'react-click-outside';
 import PlatformUtils from 'Utils/platformUtils';
-import Tooltip from '../core/common/toolTip';
-import EmbedSvg from '../core/common/embedSVG';
-import Conditional from '../core/common/conditional';
+import Tooltip from './toolTip';
+import EmbedSvg from './embedSVG';
+import Conditional from './conditional';
 
 const TRIGGER_CONDITION = { CLICK: 'CLICK', HOVER: 'HOVER' };
 

@@ -98,7 +98,7 @@ class DoughnutGraph extends React.Component<any, any> {
 			},
 		} = this.props;
 
-		const data = (canvas) => {
+		const data = canvas => {
 			const doughnutChartCtx = canvas.getContext('2d');
 			const recoveryPercentage =
 				(currentWeekRecovered / currentWeekCases) * 100;

@@ -2,10 +2,21 @@
 
 .cancellation-upto-banner-container {
 	display: flex;
-	padding: 20px;
+	padding: 16px;
 	justify-content: flex-start;
 	background-color: @light-green;
 	margin-bottom: 40px;
+	.expiry-date {
+		margin-top: 1.2em;
+	}
+	&.discounted-futures {
+		background-color: @faded-pale;
+		border-radius: 0.4em;
+		height: 4.8em;
+	}
+	&.discounted-futures-confirmation {
+		background-color: @light-primary-green;
+	}
 
 	.safety-icon-container {
 		.safety-icon {
@@ -22,5 +33,17 @@
 		font-size: 16px;
 		line-height: 16px;
 		font-weight: normal;
+		&.discounted-futures {
+			margin-left: 0;
+			color: @peach-orange;
+		}
+		&.discounted-futures-confirmation {
+			color: @dark-green;
+		}
+		&.text-decoration {
+			text-decoration: underline;
+			cursor: pointer;
+			margin-left: 0.4em;
+		}
 	}
 }

@@ -1,28 +1,26 @@
 import EnvUtils from './envUtils';
 import {
 	AMPLITUDE_KEY,
-	APPBOY_KEY_DEV,
-	APPBOY_KEY_PROD,
 	DEVICE_TYPE,
 	FEEFO_KEY,
 	GA_KEY_DEV,
 	GA_KEY_PROD,
 	GCLOUD_KEY,
 	GOOGLE_AUTH_CLIENT_ID,
-	GTM_KEY_DEV,
+	GTM_AUTH_DEV,
+	GTM_AUTH_PROD,
 	GTM_KEY_EXT,
 	GTM_KEY_PROD,
+	GTM_PREVIEW_DEV,
+	GTM_PREVIEW_PROD,
+	LIVE_CHAT_LICENCE_KEY,
 	PAPERTRAIL_CONFIG,
 	SEGMENT_KEY_DEV,
 	SEGMENT_KEY_PROD,
-	VERO_KEY_DEV,
-	VERO_KEY_PROD,
-	LIVE_CHAT_LICENCE_KEY,
 	SMARTLOOK_KEY,
-	GTM_AUTH_PROD,
-	GTM_PREVIEW_PROD,
-	GTM_PREVIEW_DEV,
-	GTM_AUTH_DEV,
+	GTM_KEY_ONLINE_TICKETS_PROD,
+	GTM_ONLINE_TICKETS_PREVIEW_PROD,
+	GTM_ONLINE_TICKETS_AUTH_PROD,
 } from 'Constants/constants';
 
 class KeyUtils {
@@ -74,13 +72,6 @@ class KeyUtils {
 
 	static getGoogleAppClientId = () => GOOGLE_AUTH_CLIENT_ID;
 
-	static getAppboyApiKey = (deviceType = DEVICE_TYPE.DESKTOP) => {
-		if (EnvUtils.isProductionEnvironment()) {
-			return APPBOY_KEY_PROD[deviceType];
-		}
-		return APPBOY_KEY_DEV[deviceType];
-	};
-
 	static getFeefoKey = () => {
 		if (EnvUtils.isProductionEnvironment()) {
 			return FEEFO_KEY;
@@ -90,21 +81,34 @@ class KeyUtils {
 
 	static getSmartLookKey = () => SMARTLOOK_KEY;
 
-	static getGTMKey = (deviceType = DEVICE_TYPE.COMMON) =>
-		GTM_KEY_PROD[deviceType];
-
-	static getGTMPreview = () => {
-		if (EnvUtils.isProductionEnvironment()) {
-			return GTM_PREVIEW_PROD;
+	static getGTMKey = (deviceType = DEVICE_TYPE.DESKTOP, host) => {
+		if (host === 'book.online-tickets.co') {
+			return GTM_KEY_ONLINE_TICKETS_PROD[deviceType];
 		}
-		return GTM_PREVIEW_DEV;
+
+		return GTM_KEY_PROD[deviceType];
 	};
 
-	static getGTMAuth = () => {
+	static getGTMAuth = host => {
+		if (host === 'book.online-tickets.co') {
+			return GTM_ONLINE_TICKETS_AUTH_PROD;
+		}
+
 		if (EnvUtils.isProductionEnvironment()) {
 			return GTM_AUTH_PROD;
 		}
 		return GTM_AUTH_DEV;
+	};
+
+	static getGTMPreview = host => {
+		if (host === 'book.online-tickets.co') {
+			return GTM_ONLINE_TICKETS_PREVIEW_PROD;
+		}
+
+		if (EnvUtils.isProductionEnvironment()) {
+			return GTM_PREVIEW_PROD;
+		}
+		return GTM_PREVIEW_DEV;
 	};
 
 	static getExternalGTMKey = host => {
@@ -121,13 +125,6 @@ class KeyUtils {
 			return AMPLITUDE_KEY.PROD;
 		}
 		return AMPLITUDE_KEY.SANDBOX;
-	};
-
-	static getVeroKey = (deviceType = DEVICE_TYPE.DESKTOP) => {
-		if (EnvUtils.isProductionEnvironment()) {
-			return VERO_KEY_PROD[deviceType];
-		}
-		return VERO_KEY_DEV[deviceType];
 	};
 
 	static getGCloudApiKey = () => {

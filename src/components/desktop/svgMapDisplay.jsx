@@ -103,10 +103,12 @@ export default class SvgMapDisplay extends React.Component {
 						const svgWidth = svgStyle.width / 2;
 						const svgHeight = svgStyle.height / 2;
 						// availableSeatsDiv.style.display = 'block';
-						availableSeatsDiv.style.left = `${svgStyle.left +
-							svgWidth}px`;
-						availableSeatsDiv.style.top = `${svgStyle.top +
-							svgHeight}px`;
+						availableSeatsDiv.style.left = `${
+							svgStyle.left + svgWidth
+						}px`;
+						availableSeatsDiv.style.top = `${
+							svgStyle.top + svgHeight
+						}px`;
 					}
 				}
 			}
@@ -136,8 +138,9 @@ export default class SvgMapDisplay extends React.Component {
 				}}
 			>
 				<div
-					className={`seating-chart-svg ${this.props.className ||
-						''}`}
+					className={`seating-chart-svg ${
+						this.props.className || ''
+					}`}
 					onMouseLeave={() => this.handleHover(0)}
 					ref={node => {
 						this.svgSeatingChartContainer = node;

@@ -1,18 +1,14 @@
 /* Node Dependencies */
 import React from 'react';
-
 /* Components/Containers */
 import SearchListPageDesktop from 'Containers/desktop/searchListPage';
 import SearchListPageMobile from 'Containers/mobile/searchListPage';
-
 /* Constants */
-import { PAGE_TYPES } from 'Constants/constants';
-
+import { PAGE_TYPE } from 'Constants/constants';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getApiString, getCurrentUrl } from 'Utils/urlUtils';
 import StateUtils from 'Utils//stateUtils';
-
 /* Redux Store/Thunks */
 import { fetchSearchResults } from 'Thunks/search';
 import {
@@ -73,7 +69,7 @@ SearchListPageElements.getInitialProps = async ({
 			req,
 		}),
 	);
-	await store.dispatch(changePage(PAGE_TYPES.SEARCH_LIST));
+	await store.dispatch(changePage(PAGE_TYPE.SEARCH_LIST));
 	const isNoIndex = () => true;
 	return {
 		location,

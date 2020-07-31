@@ -1,19 +1,19 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Cookies } from 'react-cookie';
 import CustomTextField from './customTextField';
 import CustomDropdownField from './customDropdownField';
 import CustomFullnameField from './customFullnameField';
 import BookingUtils from 'Utils/bookingUtils';
 import StringUtils from 'Utils/stringUtils';
-import EmbedSvg from '../core/common/embedSVG';
+import EmbedSvg from './embedSVG';
 import { strings } from 'Constants/strings';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from './localizedTags/localizedSpan';
 import CustomEmailField from './customEmailField';
 import CustomPhoneField from 'Containers/desktop/customPhoneField';
 import PlatformUtils from 'Utils/platformUtils';
+import { GIFT_CARD_USER_FIELDS } from 'Constants/constants';
 
-class CustomFields extends React.PureComponent {
+class CustomFields extends React.Component {
 	static propTypes = {
 		userFields: PropTypes.object,
 		forceValidate: PropTypes.bool.isRequired,
@@ -21,7 +21,7 @@ class CustomFields extends React.PureComponent {
 		onUserDetailsChange: PropTypes.func,
 		userGeoLocation: PropTypes.object,
 		currentCountryCode: PropTypes.string,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
 	};
 
 	getValidateFunction = ({ name }) => {
@@ -47,7 +47,7 @@ class CustomFields extends React.PureComponent {
 		const name = field.get('name');
 		let displayNameLabel = this.getDisplayName(displayName);
 		const validateFunction = this.getValidateFunction(field);
-		const uniquieIdForLabel = `${fieldID}_${customerIndex}`;
+		const uniqueIdForLabel = `${fieldID}_${customerIndex}`;
 
 		// prompt
 		let prompt = null;
@@ -67,7 +67,7 @@ class CustomFields extends React.PureComponent {
 			classNameCustom = 'weight-field';
 		}
 
-		classNameCustom = `${classNameCustom} ${uniquieIdForLabel}`;
+		classNameCustom = `${classNameCustom} ${uniqueIdForLabel}`;
 		// IncorrectHTML
 		const incorrectHTML = this.getIncorrectHTML(name);
 		// Showing nothing on correct HTML
@@ -210,6 +210,12 @@ class CustomFields extends React.PureComponent {
 		const result = StringUtils.capitalizeFirstLetter(displayName);
 		if (displayName === 'WEIGHT') {
 			return `${result} in kgs`;
+		}
+		if (displayName === GIFT_CARD_USER_FIELDS.EMAIL) {
+			return strings.CPCF_EMAIL.displayname;
+		}
+		if (displayName === GIFT_CARD_USER_FIELDS.NAME) {
+			return strings.PMPCMN_FULL_NAME;
 		}
 		return result;
 	};

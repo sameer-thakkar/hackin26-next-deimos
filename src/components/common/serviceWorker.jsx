@@ -20,10 +20,10 @@ class ServiceWorker extends React.Component {
 				.register('/service-worker.js')
 				.then(
 					registration => {
-						registration.onupdatefound = function() {
+						registration.onupdatefound = function () {
 							const installingWorker = registration.installing;
 
-							installingWorker.onstatechange = function() {
+							installingWorker.onstatechange = function () {
 								switch (installingWorker.state) {
 									case 'installed':
 										if (

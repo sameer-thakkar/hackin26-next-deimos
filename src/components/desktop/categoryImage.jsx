@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Image from '../core/common/image';
+import Image from '../common/image';
 
 const CategoryImage = props => {
 	const { categories, currentHoveredItemId } = props;

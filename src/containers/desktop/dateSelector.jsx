@@ -3,11 +3,11 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import StateUtils from 'Utils/stateUtils';
-import Analytics from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
 import { setBookingDate } from 'Actions/booking';
 import DualMonthCalendar from './dualMonthBookingCalendar';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import EmbedSvg from 'Components/common/embedSVG';
 import { strings } from 'Constants/strings';
 import DateUtils from 'Utils/dateUtils';
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
@@ -99,11 +99,11 @@ class DateSelectorElement extends React.PureComponent {
 		const { booking } = this.props;
 		const { id } = booking;
 		// Analytics Mobile Events # Calendar Viewed: SeatMap FLOW
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: 'Calendar Viewed',
-			tourGroupId: id,
-			calendarType: 'popup',
-			flowType: BOOKING_FLOW_TYPE.SEATMAP,
+			'Tour Group ID': id,
+			'Calendar Type': 'popup',
+			'Flow Type': BOOKING_FLOW_TYPE.SEATMAP,
 		});
 	};
 

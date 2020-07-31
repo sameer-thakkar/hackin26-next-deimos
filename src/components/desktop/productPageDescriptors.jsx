@@ -1,5 +1,5 @@
 import React from 'react';
-import TourDescriptor from 'Components/common/tourDescriptor';
+import TourDescriptor from '../common/tourDescriptor';
 import PropTypes from 'prop-types';
 import { getDescriptorList } from 'Utils/productUtils';
 

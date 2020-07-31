@@ -1,12 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import EnvUtils from 'Utils/envUtils';
-import EmbedSVG from 'Components/core/common/embedSVG';
+import EmbedSVG from './embedSVG';
 import { getBaseUrl } from 'Utils/urlUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { DEVICE_TYPE } from 'Constants/constants';
 import LoginWrapper from './loginWrapper';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 if (!EnvUtils.isServer()) {

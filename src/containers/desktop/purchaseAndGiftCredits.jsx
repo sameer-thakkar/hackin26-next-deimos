@@ -1,52 +1,42 @@
-/* Node Dependencies */
 import React, { Component } from 'react';
 import Router from 'next/router';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { DropDown, Image } from '@headout/aer';
 import { List } from 'immutable';
-
-/* Actions/Thunks */
 import { changeCurrency } from 'Actions/currency';
 import { fetchCreditsPurchaseRedirection } from 'Thunks/creditsPurchaseRedirection';
-
-/* Components/Containers */
-import LH2 from 'Components/core/common/localizedTags/localizedHeading2';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import HeadoutCreditsPitch from 'Components/common/headoutCreditsPitch';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import ToggleButton from 'Components/common/toggleButton';
 import SlabTab from 'Components/mobile/slabTab';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from 'Components/common/conditional';
 import CollapsibleQuestionAnswer from 'Components/common/collapsibleQuestionAnswer';
 import Header from 'Containers/desktop/headerDesktop';
-import Modal from 'Components/core/common/modal';
-import EmbedSVG from 'Components/core/common/embedSVG';
-import LP from 'Components/core/common/localizedTags/localizedParagraph';
-import { notify } from 'Components/core/common/notify';
-import PageLoader from 'Components/core/common/pageLoader';
+import Modal from 'Components/common/modal';
+import EmbedSVG from 'Components/common/embedSVG';
+import LP from 'Components/common/localizedTags/localizedParagraph';
+import { notify } from 'Components/common/notify';
+import PageLoader from 'Components/common/pageLoader';
 import CityCardList from 'Components/common/cityCardListV2';
 import CategoryCardList from 'Components/common/categoryCardList';
-
-/* Utilities */
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
-	getDiscountSlabForAmount,
-	getSlabsAndDenominationInformation,
-	ifValidCurrencyCode,
-	priceWithCurrencySymbol,
-	payableCredits,
 	getCurrenciesOptionsForDropdown,
 	getCurrentCurrencyValue,
+	getDiscountSlabForAmount,
 	getRequestParams,
+	getSlabsAndDenominationInformation,
+	ifValidCurrencyCode,
+	payableCredits,
+	priceWithCurrencySymbol,
 } from 'Utils/purchaseAndGiftCreditsUtils';
 import StateUtils from 'Utils/stateUtils';
 import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
 import ImageUtils from 'Utils/imageUtils';
-import Analytics from 'Utils/analytics';
 import LocalStore from 'Utils/localStoreUtils';
 import { openChat } from 'Utils/chatUtils';
-
-/* Constants */
 import { strings } from 'Constants/strings';
 import {
 	BUY_CREDITS_CATEGORIES_IDS,
@@ -55,10 +45,9 @@ import {
 	PURCHASE_AND_GIFT_CREDITS_GIFS,
 	PURCHASE_AND_GIFT_CREDITS_IMAGES,
 } from 'Constants/constants';
-
-/*SVG*/
-import chevronDown from 'Static/svg/desktop/chevronDown.svg';
+import ChevronDown from 'Static/svg/desktop/chevronDown.svg';
 import FeedPageSvg from 'Static/svg/feed-page.svg';
+import { trackEvent } from 'Utils/analytics';
 
 class PurchaseAndGiftCredits extends Component {
 	state = {
@@ -81,9 +70,9 @@ class PurchaseAndGiftCredits extends Component {
 				HEADOUT_BUY_CREDITS.IS_GIFT_CREDITS,
 			),
 		});
-		Analytics.trackTempEvent({
+		trackEvent({
 			eventName: 'Select Page Viewed',
-			['Flow Type']: 'gift-credits',
+			'Flow Type': 'gift-credits',
 		});
 		onCurrencyChange({ currencyCode: currencyCurrencyCode });
 	}
@@ -262,7 +251,7 @@ class PurchaseAndGiftCredits extends Component {
 					borderColor={'#444'}
 					handleChange={this.handleCurrencyChange}
 					tailwind={'border-rhapsody'}
-					iconSrc={chevronDown}
+					iconSrc={ChevronDown}
 				/>
 			</div>
 		);
@@ -454,7 +443,7 @@ class PurchaseAndGiftCredits extends Component {
 		const showInputSubText = customAmount && customAmount >= 10;
 		return (
 			<>
-				<Header />
+				<Header ignoreWishList />
 				<HelmetUtilities {...this.props.helmetFunctions} />
 				<div className='purchase-credits-banner-section-wrapper'>
 					<Image

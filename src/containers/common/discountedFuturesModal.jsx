@@ -1,21 +1,16 @@
-/* Node Dependencies */
 import React, { Component } from 'react';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import { Image } from '@headout/aer';
-
-/* Components/Containers */
-import EmbedSVG from 'Components/core/common/embedSVG';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import Modal from 'Components/core/common/modal';
-import LP from 'Components/core/common/localizedTags/localizedParagraph';
+import EmbedSVG from 'Components/common/embedSVG';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import Modal from 'Components/common/modal';
+import LP from 'Components/common/localizedTags/localizedParagraph';
 import DiscountedFuturesWorking from 'Components/common/discountedFuturesWorking';
 import DiscountedFuturesPitch from 'Components/common/discountedFuturesPitch';
 import CollapsibleQuestionAnswer from 'Components/common/collapsibleQuestionAnswer';
-import LH2 from 'Components/core/common/localizedTags/localizedHeading2';
-
-/* Constants */
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import { strings } from 'Constants/strings';
 import {
 	DISCOUNTED_FUTURE_IMAGES_SECTION,
@@ -23,22 +18,16 @@ import {
 	DISCOUNTED_FUTURES_GIFS,
 	DISCOUNTED_FUTURES_WORKING_STEPS,
 } from 'Constants/constants';
-
-/* Utilities */
 import StateUtils from 'Utils/stateUtils';
 import ImageUtils from 'Utils/imageUtils';
 import { openChat } from 'Utils/chatUtils';
-
-/* SVGs */
 import ProductPageSvg from 'Static/svg/product-page.svg';
 import FeedPageSvg from 'Static/svg/feed-page.svg';
-
-/* Actions */
 import { closeDiscountedFuturesModal } from 'Actions/discountedFutures';
 import PlatformUtils from 'Utils/platformUtils';
-import Conditional from 'Components/core/common/conditional';
-import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import ProductUtils from 'Utils/productUtils';
+import { bookingFlowPush } from 'Utils/bookingFlowUtils';
+import Conditional from 'Components/common/conditional';
 
 class DiscountedFuturesModal extends Component {
 	onOutsideClick = () => {
@@ -46,45 +35,51 @@ class DiscountedFuturesModal extends Component {
 	};
 
 	renderDiscountedFuturesWorking = () =>
-		Object.entries(
-			strings.DISCOUNTED_FUTURE.HOW_IT_WORKS.INFORMATION,
-		).map(([key, { HEADING, SUB_TEXT }]) => {
-			const {product, booking} = this.props;
-			let infoSubText = SUB_TEXT;
-			const expiryDate = ProductUtils.getVariantRelatedExpiryDate({product, booking});
-			if(key === Object.keys(DISCOUNTED_FUTURES_WORKING_STEPS)[1]){
-				infoSubText = strings.formatString(infoSubText, expiryDate)
-			}
-			return(
-				<DiscountedFuturesWorking
-					key={key}
-					infoKey={DISCOUNTED_FUTURES_WORKING_STEPS[key]}
-					infoHeading={HEADING}
-					infoSubText={infoSubText}
-				/>
-			)
-		});
+		Object.entries(strings.DISCOUNTED_FUTURE.HOW_IT_WORKS.INFORMATION).map(
+			([key, { HEADING, SUB_TEXT }]) => {
+				const { product, booking } = this.props;
+				let infoSubText = SUB_TEXT;
+				const expiryDate = ProductUtils.getVariantRelatedExpiryDate({
+					product,
+					booking,
+				});
+				if (key === Object.keys(DISCOUNTED_FUTURES_WORKING_STEPS)[1]) {
+					infoSubText = strings.formatString(infoSubText, expiryDate);
+				}
+				return (
+					<DiscountedFuturesWorking
+						key={key}
+						infoKey={DISCOUNTED_FUTURES_WORKING_STEPS[key]}
+						infoHeading={HEADING}
+						infoSubText={infoSubText}
+					/>
+				);
+			},
+		);
 
 	renderDiscountedFuturesPitch = () =>
-		Object.entries(
-			strings.DISCOUNTED_FUTURE.PITCH,
-		).map(([key, { HEADING, SUB_TEXT }]) => {
-			const {product, booking} = this.props;
-			let infoSubText = SUB_TEXT;
-			const expiryDate = ProductUtils.getVariantRelatedExpiryDate({product, booking});
-			if(key === Object.keys(strings.DISCOUNTED_FUTURE.PITCH)[0]){
-				infoSubText = strings.formatString(infoSubText, expiryDate)
-			}
-			return(
-				<DiscountedFuturesPitch
-					key={key}
-					pitchColor={DISCOUNTED_FUTURES_COLORS[key]}
-					gifURL={DISCOUNTED_FUTURES_GIFS[key]}
-					infoHeading={HEADING}
-					infoSubText={infoSubText}
-				/>
-			)
-		});
+		Object.entries(strings.DISCOUNTED_FUTURE.PITCH).map(
+			([key, { HEADING, SUB_TEXT }]) => {
+				const { product, booking } = this.props;
+				let infoSubText = SUB_TEXT;
+				const expiryDate = ProductUtils.getVariantRelatedExpiryDate({
+					product,
+					booking,
+				});
+				if (key === Object.keys(strings.DISCOUNTED_FUTURE.PITCH)[0]) {
+					infoSubText = strings.formatString(infoSubText, expiryDate);
+				}
+				return (
+					<DiscountedFuturesPitch
+						key={key}
+						pitchColor={DISCOUNTED_FUTURES_COLORS[key]}
+						gifUrl={DISCOUNTED_FUTURES_GIFS[key]}
+						infoHeading={HEADING}
+						infoSubText={infoSubText}
+					/>
+				);
+			},
+		);
 
 	renderDiscountedFuturesImagesSection = () =>
 		Object.entries(DISCOUNTED_FUTURE_IMAGES_SECTION).map(
@@ -101,9 +96,7 @@ class DiscountedFuturesModal extends Component {
 		);
 
 	renderFAQSection = (data, isBulletPoint) =>
-		Object.entries(
-			data,
-		).map(([key, { QUESTION, ANSWER }]) => (
+		Object.entries(data).map(([key, { QUESTION, ANSWER }]) => (
 			<CollapsibleQuestionAnswer
 				key={key}
 				isDesktop={true}
@@ -119,16 +112,15 @@ class DiscountedFuturesModal extends Component {
 			product: { id },
 			params: { lang },
 		} = this.props;
-		const { protocol, hostname } = window.location;
-		window.location = `${protocol}//${hostname}${getBookingFlowUrl({
-			productId: id,
-			lang,
-		})}?isDiscountedFutures=1`;
+		bookingFlowPush({ id, lang });
 	};
 
 	render() {
-		const { modalStatus, showCTA, product, booking} = this.props;
-		const expiryDate = ProductUtils.getVariantRelatedExpiryDate({product, booking});
+		const { modalStatus, showCTA, product, booking } = this.props;
+		const expiryDate = ProductUtils.getVariantRelatedExpiryDate({
+			product,
+			booking,
+		});
 		return (
 			<div
 				className='discounted-future-wrapper-modal'
@@ -161,7 +153,10 @@ class DiscountedFuturesModal extends Component {
 								{strings.DISCOUNTED_FUTURE.INFO_HEADING}
 							</LP>
 							<LP className='info-sub-heading'>
-								{strings.formatString(strings.DISCOUNTED_FUTURE.INFO_SUBHEADING, expiryDate)}
+								{strings.formatString(
+									strings.DISCOUNTED_FUTURE.INFO_SUBHEADING,
+									expiryDate,
+								)}
 							</LP>
 							<div className='discount-future-container'>
 								{this.renderDiscountedFuturesPitch()}
@@ -191,8 +186,16 @@ class DiscountedFuturesModal extends Component {
 									{strings.DISCOUNTED_FUTURE.FAQ}
 								</LH2>
 								<div className='faq-questions-section'>
-									{this.renderFAQSection(strings.DISCOUNTED_FUTURE.FAQ_QUESTIONS.PARAGRAPH, false)}
-									{this.renderFAQSection(strings.DISCOUNTED_FUTURE.FAQ_QUESTIONS.BULLETS_POINT,true)}
+									{this.renderFAQSection(
+										strings.DISCOUNTED_FUTURE.FAQ_QUESTIONS
+											.PARAGRAPH,
+										false,
+									)}
+									{this.renderFAQSection(
+										strings.DISCOUNTED_FUTURE.FAQ_QUESTIONS
+											.BULLETS_POINT,
+										true,
+									)}
 								</div>
 							</div>
 							<div
@@ -237,7 +240,7 @@ DiscountedFuturesModal.propTypes = {
 	product: PropTypes.object.isRequired,
 	params: PropTypes.object.isRequired,
 	showCTA: PropTypes.bool,
-	booking: PropTypes.object
+	booking: PropTypes.object,
 };
 
 const mapStateToProps = (state, ownProps) => ({

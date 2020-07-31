@@ -2,12 +2,12 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import LeftRightContent from './leftRightContent';
 import FromPrice from 'Containers/mobile/fromPrice';
-import DangerousHTML from 'Components/core/common/dangerousHTML';
+import DangerousHTML from '../common/dangerousHTML';
 import ReadMore from './readMore';
 import DurationText from './durationText';
 import OpenCloseTime from './openCloseTime';
 import VariantDetails from './variantDetails';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 import {
 	getInventoryType,
 	getSchedule,
@@ -15,7 +15,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { INVENTORY_STRUCTURE, INVENTORY_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import Analytics from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
 
 class VariantItem extends React.PureComponent {
 	static propTypes = {
@@ -34,8 +34,13 @@ class VariantItem extends React.PureComponent {
 	};
 
 	onClick = () => {
-		const { variantId, isAvailable, onVariantItemClick } = this.props;
-		if (isAvailable) onVariantItemClick(variantId);
+		const {
+			variantId,
+			isAvailable,
+			onVariantItemClick,
+			inventory: { startTime, startDate },
+		} = this.props;
+		if (isAvailable) onVariantItemClick(variantId, startDate, startTime);
 	};
 
 	getSchedule() {
@@ -125,7 +130,10 @@ class VariantItem extends React.PureComponent {
 					</div>
 				</div>
 				<div className='price-wrapper'>
-					<FromPrice variantId={this.props.variantId} />
+					<FromPrice
+						variantId={this.props.variantId}
+						inventory={this.props.inventory}
+					/>
 				</div>
 			</div>
 		);
@@ -158,7 +166,7 @@ class VariantItem extends React.PureComponent {
 			nextAvailableJsDate,
 			onClickNextAvailableDate,
 		} = this.props;
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: 'Next Availability Clicked',
 			tourGroupId: id,
 		});

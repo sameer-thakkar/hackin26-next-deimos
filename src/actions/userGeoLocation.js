@@ -1,4 +1,4 @@
-import { ActionTypes } from './actions';
+import { ActionTypes } from 'Actions/actions';
 
 export const requestUserCountry = () => ({
 	type: ActionTypes.REQUEST_USER_GEO_LOCATION,

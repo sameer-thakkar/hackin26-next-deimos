@@ -3,14 +3,12 @@ import Header from 'Components/common/helpPage/helpPageHeader';
 import Search from 'Components/common/helpPage/helpPageSearch';
 import Listicles from 'Components/common/helpPage/helpPageListicles';
 import HelpStrip from 'Components/common/helpPage/helpPageHelpStrip';
-import { HELP_PAGE } from 'Constants/constants';
+import { HELP_PAGE, PAGE_TYPE } from 'Constants/constants';
 import { checkEmail } from 'Utils/validationUtils';
 import { openChatWithCustomVariables } from 'Utils/chatUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
-import Analytics from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
-
-const isNoIndex = () => false;
+import { trackEvent, trackPageView } from 'Utils/analytics';
 
 const getHelpPageComponent = ComponentToRender => {
 	return class extends React.Component {
@@ -31,8 +29,8 @@ const getHelpPageComponent = ComponentToRender => {
 		}
 
 		componentDidMount() {
-			Analytics.trackEvent({
-				event: 'Help Page Viewed',
+			trackPageView({
+				pageType: PAGE_TYPE.HELP,
 			});
 		}
 
@@ -94,12 +92,12 @@ const getHelpPageComponent = ComponentToRender => {
 
 		sendStartChatEvents = () => {
 			const { selectedFlow } = this.state;
-			Analytics.trackEvent({
+			trackEvent({
 				eventName: 'Help Reason Selected',
 				'Help Reason Selected':
 					selectedFlow || HELP_PAGE.BOOKING_FLOW.RESEND,
 			});
-			Analytics.trackEvent({
+			trackEvent({
 				eventName: 'Chat Started',
 			});
 		};
@@ -111,7 +109,7 @@ const getHelpPageComponent = ComponentToRender => {
 		};
 
 		sendErrorViewedEvent = errorMessage => {
-			Analytics.trackEvent({
+			trackEvent({
 				eventName: 'Error Viewed',
 				pageUrl: window && window.location.href,
 				'Error Code': '',
@@ -129,7 +127,7 @@ const getHelpPageComponent = ComponentToRender => {
 		};
 
 		sendHelpButtonClickedEvent = () => {
-			Analytics.trackEvent({
+			trackEvent({
 				eventName: 'Help Button Clicked',
 			});
 		};
@@ -286,5 +284,9 @@ const getHelpPageComponent = ComponentToRender => {
 		}
 	};
 };
+
+const isNoIndex = () => false;
+
+getHelpPageComponent.isNoIndex = isNoIndex;
 
 export default getHelpPageComponent;

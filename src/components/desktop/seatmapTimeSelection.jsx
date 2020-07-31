@@ -1,14 +1,13 @@
 import React from 'react';
 import { fromJS } from 'immutable';
-import { withCookies } from 'react-cookie';
+import withCookies from 'HOC/withCookies';
 import VariantTimeSelectionBase from '../common/variantTimeSelection';
 import LogUtils from 'Utils/logUtils';
 import SeatmapUtils from 'Utils/seatmapUtils';
-import PageLoader from '../core/common/pageLoader';
+import PageLoader from '../common/pageLoader';
 import SeatmapSeatsColumn from './seatmapSeatsColumn';
-import { notify } from 'Components/core/common/notify';
-import Analytics from 'Utils/analytics';
-import { BOOKING_FLOW_TYPE } from 'Constants/constants';
+import { trackEvent } from 'Utils/analytics';
+import { notify } from '../common/notify';
 import { strings } from 'Constants/strings';
 import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 
@@ -38,6 +37,13 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 		},
 
 		onSeatAdded: seat => {
+			const {
+				product: { id },
+			} = this.props;
+			trackEvent({
+				eventName: 'Experience Seat Selected',
+				'Tour Group ID': id,
+			});
 			this.setState({
 				lastAddedSeat: seat,
 			});
@@ -154,31 +160,13 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 		}
 	}
 
-	componentDidUpdate(prevProps, prevState) {
-		const {
-			booking,
-			selectedSeatsValidationDetails,
-			onSeatMapChange,
-		} = this.props;
-		const {
-			currentInventoryMap,
-			currentAppliedFilters,
-			currentSelectedSeats,
-			toastMessageShown,
-		} = this.state || {};
-		const { selectedTime, selectedDate } = booking;
+	componentDidUpdate(prevProps) {
+		const { selectedSeatsValidationDetails, onSeatMapChange } = this.props;
+		const { currentSelectedSeats, toastMessageShown } = this.state || {};
 		const {
 			isFetching,
 			isSelectedSeatsValid,
 		} = selectedSeatsValidationDetails;
-		if (
-			selectedTime !== prevProps.booking.get('selectedTime') ||
-			selectedDate !== prevProps.booking.get('selectedDate') ||
-			currentInventoryMap !== prevState.currentInventoryMap ||
-			currentAppliedFilters !== prevState.currentAppliedFilters
-		) {
-			this.sendAnalyticsEvent();
-		}
 		if (
 			selectedSeatsValidationDetails !==
 				prevProps.selectedSeatsValidationDetails &&
@@ -193,7 +181,7 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 					() => {
 						const errorMessage =
 							strings.SEATMAP_SEATS_SELECTION.ERROR_MESSAGE;
-						Analytics.trackEvent({
+						trackEvent({
 							eventName: 'Error Viewed',
 							'Error Message': errorMessage,
 						});
@@ -284,41 +272,6 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 		}
 	};
 
-	sendAnalyticsEvent = () => {
-		const { booking } = this.props;
-		const {
-			currentInventoryMap,
-			currentCurrency,
-			currentAppliedFilters,
-		} = this.state;
-		const { id, selectedTime, selectedDate } = booking;
-		const currencyCode = currentCurrency ? currentCurrency.localSymbol : '';
-		const priceSeatMapping = [];
-		const appliedFilters = currentAppliedFilters;
-		if (currentInventoryMap) {
-			const structuredSeatmap = fromJS(
-				Object.values(currentInventoryMap),
-			).groupBy(x => x.price);
-			structuredSeatmap.forEach((seat, index) => {
-				priceSeatMapping.push({
-					[`${currencyCode}${index}`]: seat.size,
-				});
-			});
-		}
-		if (selectedTime && selectedDate && currentInventoryMap) {
-			// Analytics Desktop Events # Experience Selected: SEATMAP FLOW
-			Analytics.trackEvent({
-				eventName: 'Experience Selected',
-				tourGroupID: id,
-				date: selectedDate,
-				time: selectedTime,
-				seatFilterList: priceSeatMapping,
-				filters: appliedFilters,
-				flowType: BOOKING_FLOW_TYPE.SEATMAP,
-			});
-		}
-	};
-
 	render() {
 		const {
 			pricing,
@@ -344,6 +297,7 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 						/* have date & filtered-time as a key to force re-render on change of date or time */
 						<div className='seatmap-wrapper'>
 							<iframe
+								title='Seat Selection'
 								marginWidth='0'
 								marginHeight='0'
 								frameBorder='0'

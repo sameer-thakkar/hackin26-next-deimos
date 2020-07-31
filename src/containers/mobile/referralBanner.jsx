@@ -2,10 +2,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Link from 'next/link';
-import Button from 'Components/core/common/button';
-import EmbedSVG from 'Components/core/common/embedSVG';
+import Button from 'Components/common/button';
+import EmbedSVG from 'Components/common/embedSVG';
 import LoginWrapper from 'Components/common/loginWrapper';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from 'Components/common/conditional';
 import StateUtils from 'Utils/stateUtils';
 
 class ReferralBannerElements extends React.Component {

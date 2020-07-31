@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import ReactTelInput from 'react-telephone-input';
 import CustomFieldWrapper from 'Components/common/customFieldWrapper';
 import { setUserDetails } from 'Actions/booking';
@@ -13,7 +13,7 @@ import {
 import StateUtils from 'Utils/stateUtils';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { checkPhoneNumberValidity } from 'Utils/validationUtils';
-import Analytics from 'Utils/analytics';
+import { setUserAttributes } from 'Utils/analytics';
 
 class CustomPhoneField extends React.Component {
 	static propTypes = {
@@ -106,7 +106,7 @@ class CustomPhoneField extends React.Component {
 				`+${countryDialCode}`,
 			);
 			onUserDetailsChange(id, newUserField);
-			Analytics.setUserAttributes({
+			setUserAttributes({
 				phoneCountryName: selectedCountry.name,
 				countryDialCode,
 			});
@@ -289,10 +289,10 @@ class CustomPhoneField extends React.Component {
 }
 
 const mapStateToProps = (state, ownProps) => ({
-	id: ownProps.params.id,
+	id: ownProps.router.query.id,
 	userGeoLocation: StateUtils.getUserGeoLocation(state),
 	currentCountryCode: StateUtils.getCurrentCountryCode(state),
-	booking: StateUtils.getBooking(state, ownProps.params.id),
+	booking: StateUtils.getBooking(state, ownProps.router.query.id),
 });
 
 const mapDispatchToProps = dispatch => ({

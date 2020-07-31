@@ -5,23 +5,37 @@ import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 import BookingUtils from 'Utils/bookingUtils';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 import SeatmapUtils from 'Utils/seatmapUtils';
 import { fetchedBreakup, fetchingBreakup } from 'Actions/breakup';
 import { setThunkErrorByCategory } from 'Actions/thunkErrors';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import StateUtils from 'Utils/stateUtils';
 
 export const fetchBreakup = ({
 	id,
 	booking,
 	pricing,
 	applyingPromo = true,
-}) => dispatch => {
+}) => (dispatch, getState) => {
 	const promoCode = booking.getIn(['promoObject', 'promoCode']);
 	dispatch(fetchingBreakup({ id, promoCode }));
+	const isDigitalExperienceCity = StateUtils.isDigitalExperienceCity(
+		getState(),
+	);
+	const originalTimezone = StateUtils.getCurrentCityTimeZone(getState());
+	const finalBooking = isDigitalExperienceCity
+		? BookingUtils.updateBookingDateTimezone({
+				booking,
+				targetTimezone: originalTimezone,
+		  })
+		: booking;
+	const finalPricing = isDigitalExperienceCity
+		? StateUtils.getOriginalPricingObject(getState(), id)
+		: pricing;
 	const bookingDetails = BookingUtils.getAMBookingDetails({
-		booking,
-		pricing,
+		booking: finalBooking,
+		pricing: finalPricing,
 		applyingPromo,
 	});
 	const request = getPostRequest(bookingDetails);

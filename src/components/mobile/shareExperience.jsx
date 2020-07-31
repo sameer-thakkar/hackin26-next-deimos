@@ -1,14 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EnvUtils from 'Utils/envUtils';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import EmbedSvg from '../common/embedSVG';
 import ClipboardUtils from 'Utils/clipboardUtils';
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-
-if (!EnvUtils.isServer()) {
-	require('Less/mobile/share-experience.less');
-}
+import LSpan from '../common/localizedTags/localizedSpan';
 
 class ShareExperience extends React.Component {
 	constructor(props, context) {

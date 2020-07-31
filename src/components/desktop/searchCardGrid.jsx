@@ -2,10 +2,11 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import SearchProductCard from './searchProductCard';
-import EmbedSvg from '../core/common/embedSVG';
+import EmbedSvg from '../common/embedSVG';
 import CityUtils from 'Utils/cityUtils';
-import Analytics from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
 import { SEARCH_ENTITY_TYPE, SEARCH_EVENT } from 'Constants/constants';
+import StateUtils from 'Utils/stateUtils';
 
 class SearchCardGridElements extends React.PureComponent {
 	static propTypes = {
@@ -50,7 +51,7 @@ class SearchCardGridElements extends React.PureComponent {
 						clickUrl={`/tour/${id}`}
 						key={index}
 						clickEvent={() => {
-							Analytics.trackEvent({
+							trackEvent({
 								eventName: SEARCH_EVENT.SEARCH_RESULTS_CLICKED,
 								entityType: SEARCH_ENTITY_TYPE.EXPERIENCE,
 								entityId: id,
@@ -91,7 +92,7 @@ class SearchCardGridElements extends React.PureComponent {
 }
 
 const mapStateToProps = state => ({
-	citiesMap: state.getIn(['city', 'citiesMap']),
+	citiesMap: StateUtils.getCitiesMap(state),
 });
 
 const SearchCardGrid = connect(mapStateToProps)(SearchCardGridElements);

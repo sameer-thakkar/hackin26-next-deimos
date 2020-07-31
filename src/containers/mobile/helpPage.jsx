@@ -1,11 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Form from 'Components/mobile/helpPage/helpPageForm';
-import getHelpPageComponent from 'Containers/common/helpPage';
+import getHelpPageComponent from '../common/helpPage';
 import LiveChat from 'Components/mobile/liveChat';
 import { HELP_PAGE } from 'Constants/constants';
 import CloseSvg from 'Static/svg/desktop/close.svg';
-import Link from 'next/link';
 
 class HelpPageMobile extends React.Component {
 	static propTypes = {

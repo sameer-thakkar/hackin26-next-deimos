@@ -4,21 +4,21 @@ import withCookies from 'HOC/withCookies';
 import ReviewsPageBase, { connectReviewsPage } from '../common/reviewsPage';
 import ReviewSection from 'Components/desktop/reviewSection';
 import WishlistModal from 'Components/desktop/wishlistModal';
-import PageLoader from 'Components/core/common/pageLoader';
+import PageLoader from 'Components/common/pageLoader';
 import ReviewUtils from 'Utils/reviewUtils';
 import ProductUtils from 'Utils/productUtils';
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import HeadoutPitch from 'Components/common/headoutPitch';
 import BookButtonCard from './bookButtonCard';
 import HelmetUtilities from 'Utils/helmetUtils';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from 'Components/common/conditional';
 import FuturesBookingCard from 'Components/desktop/futuresBookingCard';
 import { handleDiscountedFuturesCTA } from 'Containers/common/productPage';
 import SideBarAlert from 'Components/desktop/sideBarAlert';
 import { ALERT_TYPE, INVENTORY_ALERT } from 'Constants/constants';
 import { sendAlertData } from 'Utils/subscriptionUtils';
-import Sticky from 'Components/core/common/sticky';
+import Sticky from 'Components/common/sticky';
 
 class ReviewsPageElements extends ReviewsPageBase {
 	userReviews = ReviewUtils.getReviewsWithImageUrls(
@@ -37,13 +37,19 @@ class ReviewsPageElements extends ReviewsPageBase {
 			onOpenDiscountedFuturesModal,
 			helmetFunctions,
 			cookies,
-			booking
+			booking,
 		} = this.props;
 		if (!product || !reviews) {
 			return <PageLoader />;
 		}
 
-		const { id, name, discountedFuturesListingPrice, listingPrice, city } = product;
+		const {
+			id,
+			name,
+			discountedFuturesListingPrice,
+			listingPrice,
+			city,
+		} = product;
 		const { code } = city;
 		const isInventoryAvailable = Boolean(listingPrice);
 		const isDiscountedFuturesAvailable = Boolean(
@@ -68,7 +74,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 									className='product-link'
 									href={productLink}
 								>
-									<a className='product-link' >
+									<a className='product-link'>
 										<span>{strings.BROWSE_PRODUCT}</span>
 									</a>
 								</Link>

@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Gen from 'Utils/gen';
-import PersonNumberPickerBase from 'Components/common/personNumberPicker';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import PersonNumberPickerBase from '../common/personNumberPicker';
+import EmbedSvg from '../common/embedSVG';
 
 class PersonNumberPicker extends PersonNumberPickerBase {
 	static propTypes = {

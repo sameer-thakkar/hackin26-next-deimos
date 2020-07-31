@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import SeatmapSeatDetails from './seatmapSeatDetails';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from '../common/conditional';
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 import SeatmapUtils from 'Utils/seatmapUtils';
 
 class SeatmapSeatsColumn extends React.Component {

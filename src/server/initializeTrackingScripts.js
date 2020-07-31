@@ -72,16 +72,12 @@ const initializeAmplitude = key => (
     ;if(!n._iq.hasOwnProperty(e)){n._iq[e]={_q:[]};v(n._iq[e])}return n._iq[e]}
     ;e.amplitude=n})(window,document);
     amplitude.getInstance().init('${key}', null, {
-   
-includeGclid : true, 
-includeReferrer: true, 
-includeUtm: true, 
-includeReferrer: true,
-saveParamsReferrerOncePerSession: false,
-unsetParamsReferrerOnNewSession: true
-}
-   
-    );`,
+    	includeGclid : true,
+		includeReferrer: true,
+		includeUtm : true,
+		saveParamsReferrerOncePerSession: false,
+		unsetParamsReferrerOnNewSession: true,
+    })`,
 		}}
 	/>
 );

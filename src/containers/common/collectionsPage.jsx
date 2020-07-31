@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { List, Map } from 'immutable';
 import { changeCity } from 'Actions/city';
-import EnvUtils from 'Utils/envUtils';
 import { getApiString, getBaseUrl, getWebPathString } from 'Utils/urlUtils';
 import CategoryUtils from 'Utils/categoryUtils';
 import StateUtils from 'Utils/stateUtils';
@@ -13,10 +12,9 @@ import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
 import { changePage } from 'Actions/page';
 import {
 	ACTIVE_LANGUAGE_CODES,
-	PAGE_TYPES,
+	PAGE_TYPE,
 	SEO_META_DESC,
 } from 'Constants/constants';
-import Analytics from 'Utils/analytics';
 
 export class CollectionsPageElements extends React.Component {
 	static propTypes = {
@@ -31,12 +29,6 @@ export class CollectionsPageElements extends React.Component {
 	};
 
 	componentDidMount() {
-		if (!EnvUtils.isServer()) {
-			return;
-		}
-		Analytics.sendPageView({
-			pageType: Analytics.PageTypes.COLLECTION_LIST_SCREEN,
-		});
 		const { cityCode } = this.props;
 		this.props.onMountDispatch({ cityCode });
 		this.updateDocumentTitle();
@@ -84,7 +76,7 @@ export const mapStateToProps = (state, ownProps) => {
 		.map(x => StateUtils.getCategory(state, x) || null)
 		.filter(x => x !== null);
 	return {
-		citiesMap: state.getIn(['city', 'citiesMap']),
+		citiesMap: StateUtils.getCitiesMap(state),
 		categoryMap: StateUtils.getCategoryMap(state),
 		categories,
 		superCategories,
@@ -96,7 +88,7 @@ export const mapStateToProps = (state, ownProps) => {
 
 export const mapDispatchToProps = (dispatch, ownProps) => ({
 	onMountDispatch({ cityCode }) {
-		dispatch(changePage(PAGE_TYPES.COLLECTIONS));
+		dispatch(changePage(PAGE_TYPE.COLLECTION));
 		dispatch(
 			fetchCategoriesByCityCodeWithDepth({
 				cityCode,
@@ -148,7 +140,7 @@ const isNoIndex = () => true;
 const fetchData = ({ store, params }) => {
 	const currentCityCode = Gen.getSanitizedCityName(params.city);
 	return Promise.all([
-		store.dispatch(changePage(PAGE_TYPES.COLLECTIONS)),
+		store.dispatch(changePage(PAGE_TYPE.COLLECTION)),
 		store.dispatch(fetchCities()),
 		store.dispatch(changeCity({ cityCode: currentCityCode })),
 		store.dispatch(
@@ -187,7 +179,9 @@ const serverFunctions = {
 	getMetaDescription,
 	preRender: fetchData,
 };
+
 const connectCollectionsPage = connect(mapStateToProps, mapDispatchToProps);
 
 export default CollectionsPageElements;
+
 export { serverFunctions, connectCollectionsPage };

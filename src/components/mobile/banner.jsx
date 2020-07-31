@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import DangerousHTML from 'Components/core/common/dangerousHTML';
-import { PAGE_TYPES } from 'Constants/constants';
-import LazyImage from 'Components/core/common/lazyImage';
+import DangerousHTML from '../common/dangerousHTML';
+import { PAGE_TYPE } from 'Constants/constants';
+import LazyImage from '../common/lazyImage';
 import Gen from 'Utils/gen';
 
 class BannerComp extends React.Component {
@@ -25,7 +25,7 @@ class BannerComp extends React.Component {
 		const height = Gen.getBannerDimensions(pageType).height;
 		const width = Gen.getBannerDimensions(pageType).width;
 		const heightOverrideClass =
-			pageType === PAGE_TYPES.PRODUCT ? 'product-banner' : '';
+			pageType === PAGE_TYPE.EXPERIENCE ? 'product-banner' : '';
 		return (
 			<div
 				className={`banner-image ${heightOverrideClass}${

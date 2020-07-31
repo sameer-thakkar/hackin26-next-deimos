@@ -2,19 +2,20 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import EmbedSvg from '../core/common/embedSVG';
+import EmbedSvg from '../common/embedSVG';
 import { strings } from 'Constants/strings';
-import LSpan from '../core/common/localizedTags/localizedSpan';
-import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
+import LSpan from '../common/localizedTags/localizedSpan';
 import PlatformUtils from 'Utils/platformUtils';
 import TrustSvg from 'Static/svg/trust.svg';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
-import StateUtils from 'Utils/stateUtils';
+import StateUtils, { getDomainConfig } from 'Utils/stateUtils';
 
 class WhyHeadoutStrip extends React.Component {
 	static propTypes = {
 		footerMode: PropTypes.bool,
 		host: PropTypes.string.isRequired,
+		location: PropTypes.object.isRequired,
+		showWhyHeadoutBlock: PropTypes.bool.isRequired,
 	};
 
 	getWhyBlock = (symbol, title, description) => {
@@ -32,10 +33,10 @@ class WhyHeadoutStrip extends React.Component {
 	};
 
 	shouldHideStrip = () => {
-		const { router: location, host } = this.props;
+		const { router: location, host, showWhyHeadoutBlock } = this.props;
 		return (
 			host.startsWith('book.') ||
-			isNonHeadoutWhitelabel({ host }) ||
+			!showWhyHeadoutBlock ||
 			doesCurrentRouteIncludeString('svg-variant', location) ||
 			doesCurrentRouteIncludeString('seatmap-variant', location) ||
 			doesCurrentRouteIncludeString('help', location) ||
@@ -95,8 +96,9 @@ class WhyHeadoutStrip extends React.Component {
 	}
 }
 
-const mapStateToProps = (state) => ({
+const mapStateToProps = state => ({
 	host: StateUtils.getHost(state),
+	showWhyHeadoutBlock: getDomainConfig(state, ['showWhyHeadoutBlock']),
 });
 
 export default withRouter(connect(mapStateToProps, null)(WhyHeadoutStrip));

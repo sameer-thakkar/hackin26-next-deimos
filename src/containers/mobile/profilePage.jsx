@@ -10,10 +10,10 @@ import {
 	getSelectorModalFromUrl,
 	removePageQuery,
 } from 'Utils/urlUtils';
-import Analytics from 'Utils/analytics';
+import { trackPageView } from 'Utils/analytics';
 import {
 	COOKIE,
-	PAGE_TYPES,
+	PAGE_TYPE,
 	PROFILE_PAGE_MODAL,
 	PROFILE_PAGE_TAB,
 	QUERY_PARAM,
@@ -21,24 +21,24 @@ import {
 import { changePage } from 'Actions/page';
 import { fetchCurrencies } from 'Thunks/currency';
 import { fetchUserDetails, signOut, updateAffiliateDetails } from 'Thunks/user';
-import Modal from 'Components/core/common/modal';
-import EmbedSVG from 'Components/core/common/embedSVG';
-import CurrencySelector from 'Containers/mobile/currencySelector';
-import LanguageSelector from 'Containers/mobile/languageSelector';
+import Modal from 'Components/common/modal';
+import EmbedSVG from 'Components/common/embedSVG';
+import CurrencySelector from './currencySelector';
+import LanguageSelector from './languageSelector';
 import AffiliatesPreferences from 'Components/desktop/AffiliatesPreferences';
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LoginWrapper from 'Components/common/loginWrapper';
-import Conditional from 'Components/core/common/conditional';
-import LoadingDots from 'Components/core/common/loadingDots';
+import Conditional from 'Components/common/conditional';
+import LoadingDots from 'Components/common/loadingDots';
 import HelmetUtilities from 'Utils/helmetUtils';
 import LocationSVG from 'Static/svg/tour-list-page.svg';
 import BookingPageSvg from 'Static/svg/mobile/booking-page.svg';
 import ProfilePageSvg from 'Static/svg/profile-page.svg';
-import SocialMedia from 'Components/core/common/socialMedia';
+import SocialMedia from 'Components/common/socialMedia';
 import Gen from 'Utils/gen';
 
-class ProfilePageElements extends React.PureComponent {
+class ProfilePageElements extends React.Component {
 	static propTypes = {
 		citiesMap: PropTypes.object,
 		currentCity: PropTypes.object,
@@ -68,9 +68,10 @@ class ProfilePageElements extends React.PureComponent {
 		} = this.props;
 		onMountDispatch({ cookies });
 		onFetchUserDetails({ cookies });
-		Analytics.sendPageView({ pageType: PAGE_TYPES.PROFILE_PAGE });
+		trackPageView({
+			pageType: PAGE_TYPE.ACCOUNT,
+		});
 		const modalToActivate = getSelectorModalFromUrl(location);
-		const { pathname, query, asPath } = location;
 		if (modalToActivate) {
 			const modal = String(modalToActivate).toUpperCase();
 			if (Object.values(PROFILE_PAGE_MODAL).includes(modal)) {
@@ -78,7 +79,7 @@ class ProfilePageElements extends React.PureComponent {
 					activeModal: modal,
 				});
 			} else {
-				removePageQuery(pathname, asPath, query, QUERY_PARAM.SELECTOR);
+				removePageQuery(QUERY_PARAM.SELECTOR);
 			}
 		}
 	}
@@ -367,7 +368,7 @@ class ProfilePageElements extends React.PureComponent {
 		}
 		let defaultCurrencyCode;
 		if (!currencyCode) {
-			defaultCurrencyCode = CityUtils.getDefaultCurrency(currentCity);
+			defaultCurrencyCode = CityUtils.getDefaultCurrencyCode(currentCity);
 		}
 		const currentCurrencyCode = currencyCode || defaultCurrencyCode;
 		return (
@@ -419,34 +420,38 @@ class ProfilePageElements extends React.PureComponent {
 	};
 
 	changeCurrencyOnClick = () => {
-		const { query, asPath, pathname } = this.props.location;
-		changePageQuery(pathname, asPath, query, {
-			[QUERY_PARAM.SELECTOR]: PROFILE_PAGE_MODAL.CURRENCY.toLowerCase(),
-		});
+		changePageQuery(
+			{
+				[QUERY_PARAM.SELECTOR]: PROFILE_PAGE_MODAL.CURRENCY.toLowerCase(),
+			},
+			false,
+			false,
+		);
 		this.setState({ activeModal: PROFILE_PAGE_MODAL.CURRENCY });
 	};
 
 	changeLanguageOnClick = () => {
-		const { query, asPath, pathname } = this.props.location;
-		changePageQuery(pathname, asPath, query, {
-			[QUERY_PARAM.SELECTOR]: PROFILE_PAGE_MODAL.LANGUAGE.toLowerCase(),
-		});
+		changePageQuery(
+			{
+				[QUERY_PARAM.SELECTOR]: PROFILE_PAGE_MODAL.LANGUAGE.toLowerCase(),
+			},
+			false,
+			false,
+		);
 		this.setState({ activeModal: PROFILE_PAGE_MODAL.LANGUAGE });
 	};
 
 	deactivateModal = () => {
-		const { query, asPath, pathname } = this.props.location;
-		removePageQuery(pathname, asPath, query, QUERY_PARAM.SELECTOR);
+		removePageQuery(QUERY_PARAM.SELECTOR);
 		this.setState({ activeModal: PROFILE_PAGE_MODAL.NONE });
 	};
 
 	priceMarkupOnClick = () => {
-		const { user, location } = this.props;
-		const { query, asPath, pathname } = location;
+		const { user } = this.props;
 		if (user) {
 			const { affiliateDetails } = user;
 			if (affiliateDetails && affiliateDetails.markUpEnabled) {
-				changePageQuery(pathname, asPath, query, {
+				changePageQuery({
 					[QUERY_PARAM.SELECTOR]: PROFILE_PAGE_MODAL.MARKUP.toLowerCase(),
 				});
 				this.setState({
@@ -498,7 +503,7 @@ class ProfilePageElements extends React.PureComponent {
 						'bottom-item',
 						'Terms of Use',
 						`${lang ? `/${lang}` : ''}/terms-of-use`,
-						`${lang ? '/[lang]' : ''}/profile/terms-of-use`,
+						`${lang ? '/[lang]' : ''}/terms-of-use`,
 					)}
 					{this.getBottomSection()}
 				</div>
@@ -522,7 +527,7 @@ const mapStateToProps = state => ({
 
 const mapDispatchToProps = dispatch => ({
 	onMountDispatch({ cookies }) {
-		dispatch(changePage(PAGE_TYPES.PROFILE_PAGE));
+		dispatch(changePage(PAGE_TYPE.ACCOUNT));
 		dispatch(fetchUserDetails({ cookies }));
 		dispatch(fetchCurrencies());
 	},

@@ -1,4 +1,4 @@
-import { ActionTypes } from './actions';
+import { ActionTypes } from 'Actions/actions';
 
 export const pricingActions = {
 	REQUEST_PRICING: 'REQUEST_PRICING',
@@ -6,7 +6,7 @@ export const pricingActions = {
 	FORMAT_PRICING: 'FORMAT_PRICING',
 };
 
-export const requestPricing = (productId) => ({
+export const requestPricing = productId => ({
 	productId,
 	type: pricingActions.REQUEST_PRICING,
 });
@@ -14,14 +14,16 @@ export const requestPricing = (productId) => ({
 export const receivePricing = (
 	productId,
 	pricingJSON,
-	isDigitalExperience,
 	inventoryTimeZone,
+	isDigitalExperience,
 ) => ({
-	productId,
-	pricingJSON,
-	isDigitalExperience,
-	inventoryTimeZone,
 	type: pricingActions.RECEIVE_PRICING,
+	payload: {
+		productId,
+		pricingJSON,
+		inventoryTimeZone,
+		isDigitalExperience,
+	},
 });
 
 export const resetPricingStore = ({ id }) => ({

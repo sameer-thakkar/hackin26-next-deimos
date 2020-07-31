@@ -3,9 +3,9 @@ import PropTypes from 'prop-types';
 import Link from 'next/link';
 import CategoryUtils from 'Utils/categoryUtils';
 import Gen from 'Utils/gen';
-import Conditional from '../core/common/conditional';
+import Conditional from '../common/conditional';
 import { strings } from 'Constants/strings';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 
 class LinksDropdown extends React.PureComponent {
 	constructor(props) {

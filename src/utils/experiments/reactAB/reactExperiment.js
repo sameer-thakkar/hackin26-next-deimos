@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Cookies } from 'react-cookie';
-import { resolveBucket } from 'Utils/experiments/experimentUtils';
+import { resolveBucket } from '../experimentUtils';
 
 class Experiment extends React.Component {
 	displayName = 'Experiment';
@@ -10,7 +9,7 @@ class Experiment extends React.Component {
 		children: PropTypes.array.isRequired,
 		onChoice: PropTypes.func.isRequired,
 		experiment: PropTypes.object.isRequired,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
 	};
 
 	componentDidMount() {

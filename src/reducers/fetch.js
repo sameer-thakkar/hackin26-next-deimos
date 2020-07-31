@@ -9,11 +9,15 @@ export const fetchStore = (state = new Map({}), action) => {
 	switch (action.type) {
 		case ActionTypes.RECEIVE_PRODUCT:
 		case reviewActions.RECEIVE_REVIEWS_BY_TGID:
+		case reviewActions.RECEIVE_REVIEWS_BY_CATEGORY_ID:
 		case categoryActions.RECEIVE_CATEGORIES:
 		case ActionTypes.RECEIVE_PRODUCT_LIST:
 		case ActionTypes.RECEIVE_CURRENCIES:
+		case ActionTypes.RECEIVE_PRODUCTS:
 		case ActionTypes.RECEIVE_CITIES:
+		case wishlistActions.RECEIVE_USER_WISHLISTS:
 		case ActionTypes.RECEIVE_BANNERS:
+		case ActionTypes.RECEIVE_LANGUAGES:
 			return fetched(action.url);
 		default:
 			return state;
@@ -31,7 +35,8 @@ export const fetchingStatus = (state = new Map({ isFetching: 0 }), action) => {
 		case ActionTypes.REQUEST_CURRENCIES:
 		case ActionTypes.REQUEST_PRODUCTS:
 		case wishlistActions.REQUEST_USER_WISHLISTS:
-		case ActionTypes.INCREMENT_API_COUNT: {
+		case ActionTypes.INCREMENT_API_COUNT:
+		case ActionTypes.REQUEST_LANGUAGES: {
 			return state.set('isFetching', state.get('isFetching') + 1);
 		}
 		case ActionTypes.RECEIVE_PRODUCT:
@@ -42,6 +47,7 @@ export const fetchingStatus = (state = new Map({ isFetching: 0 }), action) => {
 		case ActionTypes.RECEIVE_CURRENCIES:
 		case ActionTypes.RECEIVE_PRODUCTS:
 		case wishlistActions.RECEIVE_USER_WISHLISTS:
+		case ActionTypes.RECEIVE_LANGUAGES:
 		case ActionTypes.DECREMENT_API_COUNT: {
 			return state.set(
 				'isFetching',

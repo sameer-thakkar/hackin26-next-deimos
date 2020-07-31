@@ -4,10 +4,10 @@ import Link from 'next/link';
 import PropTypes from 'prop-types';
 import ReviewElement from './reviewElement';
 import ProductUtils from 'Utils/productUtils';
-import Conditional from '../core/common/conditional';
+import Conditional from '../common/conditional';
 import RatingBar from './ratingBar';
 import Rating from '../common/rating';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 export default class ReviewSection extends React.PureComponent {

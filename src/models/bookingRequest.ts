@@ -1,7 +1,7 @@
 import { Record } from 'immutable';
 import Pricing from './pricing';
 import Product from './product';
-import { PAYMENT_METHOD } from 'Constants/constants';
+import { PAYMENT_GATEWAY_TYPE, PAYMENT_METHOD } from 'Constants/constants';
 import Booking from './booking';
 import PaymentCard from './paymentCard';
 
@@ -13,6 +13,8 @@ class BookingRequest extends Record(
 		id: 0,
 		paymentCard: null,
 		paymentGateway: 'UNKNOWN',
+		paymentGatewayKey: null,
+		paymentGatewayType: PAYMENT_GATEWAY_TYPE.CHECKOUT,
 		paymentMethod: PAYMENT_METHOD.CARD,
 		pricing: null,
 		product: null,
@@ -27,6 +29,8 @@ class BookingRequest extends Record(
 	public comment?: string;
 	public customerEmail: string;
 	public paymentGateway: string;
+	public paymentGatewayKey: string;
+	public paymentGatewayType: string;
 	public paymentMethod: string;
 
 	constructor(props) {

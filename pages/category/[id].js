@@ -1,18 +1,16 @@
 /* Node Dependencies */
 import React from 'react';
 import { fromJS } from 'immutable';
-
 /* Components/Containers */
 import CategoryPageDesktop from 'Containers/desktop/tourListPage';
 import CategoryPageMobile from 'Containers/mobile/tourListPage';
-
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import CategoryUtils from 'Utils/categoryUtils';
 import StateUtils from 'Utils/stateUtils';
 import {
-	getLocationObjectFromRouter,
 	getCurrentUrl,
+	getLocationObjectFromRouter,
 	getQueryObject,
 	getStringifiedQueryFromObject,
 } from 'Utils/urlUtils';
@@ -27,6 +25,8 @@ import {
 } from 'Utils/tourListPage';
 import { redirectTo } from 'Utils/redirectUtils';
 import { renderError } from 'Server/errors';
+import { PrismicClient } from 'config/prismic-config';
+import { groupSlices } from 'Utils/prismicUtils';
 
 /* Redux Store */
 import { fetchCities } from 'Thunks/city';
@@ -38,11 +38,10 @@ import {
 } from 'Thunks/category';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchCategoryFeed } from 'Thunks/feed';
-
 /* Constants */
-import { PAGE_TYPES } from 'Constants/constants';
+import { PAGE_TYPE, PRISMIC_CUSTOM_TYPES } from 'Constants/constants';
 
-const CategoryPage = (props) => {
+const CategoryPage = props => {
 	return PlatformUtils.isDesktop() ? (
 		<CategoryPageDesktop {...props} />
 	) : (
@@ -87,7 +86,7 @@ CategoryPage.getInitialProps = async ({
 		}
 		const categoryTags = category.get('tags').toJS();
 		const filteredTags = fromJS((currentQuery.get('tags') || '').split(','))
-			.filter((item) => categoryTags.indexOf(item) === -1)
+			.filter(item => categoryTags.indexOf(item) === -1)
 			.toJS()
 			.join(',');
 		const correctQuery =
@@ -158,7 +157,7 @@ CategoryPage.getInitialProps = async ({
 		});
 		if (PlatformUtils.isDesktop()) {
 			await Promise.all([
-				store.dispatch(changePage(PAGE_TYPES.TOUR_LIST)),
+				store.dispatch(changePage(PAGE_TYPE.TOUR_LIST)),
 				// store.dispatch(changeCity({cityCode})),
 				store.dispatch(fetchCities()),
 			]).then(() =>
@@ -208,7 +207,7 @@ CategoryPage.getInitialProps = async ({
 			params,
 		});
 		if (PlatformUtils.isDesktop()) {
-			await store.dispatch(changePage(PAGE_TYPES.TOUR_LIST));
+			await store.dispatch(changePage(PAGE_TYPE.TOUR_LIST));
 			// await store.dispatch(changeCity({cityCode: currentCityCode}));
 			await store.dispatch(
 				fetchCategoriesByCityCodeWithDepth({
@@ -246,25 +245,74 @@ CategoryPage.getInitialProps = async ({
 				);
 			}
 			await store.dispatch(fetchCities());
-			await store.dispatch(changePage(PAGE_TYPES.TOUR_LIST));
+			await store.dispatch(changePage(PAGE_TYPE.TOUR_LIST));
 			// await store.dispatch(changeCity({cityCode}));
 		}
 	}
+	const {
+		slices,
+		metaDescriptionOverride,
+		metaTitleOverride,
+		categoryHeadingOverride,
+		categorySubtextOverride,
+	} =
+		(await PrismicClient(req)
+			.getByUID(PRISMIC_CUSTOM_TYPES.HO_CATEGORY_CONTENT, categoryId)
+			.then(async prismicDoc => {
+				if (!prismicDoc) return;
+				const { data: categoryBody } = prismicDoc;
+				if (categoryBody && categoryBody.content_framework.id) {
+					const {
+						meta_description_override: metaDescriptionOverride,
+						meta_title_override: metaTitleOverride,
+						category_heading_override: categoryHeadingOverride,
+						category_subtext_override: categorySubtextOverride,
+					} = categoryBody;
+					const contentFramework = await PrismicClient(req).getByID(
+						categoryBody.content_framework.id,
+					);
+					let slices;
+					if (contentFramework) {
+						const {
+							data: { body: cfBody },
+						} = contentFramework;
+						slices = groupSlices(cfBody);
+					}
+					return {
+						slices,
+						metaDescriptionOverride,
+						metaTitleOverride,
+						categoryHeadingOverride,
+						categorySubtextOverride,
+					};
+				}
+			})) || {};
+	const metaDescription = metaDescriptionOverride
+		? metaDescriptionOverride
+		: getMetaDescription({
+				store,
+				params: query,
+				location,
+		  });
+	const title = metaTitleOverride
+		? metaTitleOverride
+		: getTitle({ store, params: query, location });
 	return {
 		location,
 		params,
 		helmetFunctions: {
-			title: getTitle({ store, params: query, location }),
+			title,
 			canonicalUrl: getCanonicalUrl({ store, params: query, location }),
-			metaDescription: getMetaDescription({
-				store,
-				params: query,
-				location,
-			}),
+			metaDescription,
 			metaTags: getMetaTags({ store, params: query, location }),
 			isNoIndex: indexingInfo,
 			ampUrl: getAmpUrl({ store, params: query, location }),
 			currentUrl,
+		},
+		prismicCategoryContent: {
+			slices,
+			categoryHeadingOverride,
+			categorySubtextOverride,
 		},
 	};
 };

@@ -6,6 +6,7 @@ import moment from 'moment';
 import StateUtils from 'Utils/stateUtils';
 import PricingUtils from 'Utils/pricingUtils';
 import {
+	getDiscountedFuturesTours,
 	getFlexiTours,
 	isFlexiTourInfo,
 	isSingleTimeProduct,
@@ -17,11 +18,12 @@ import { setBookingTime } from 'Actions/booking';
 /* Components */
 import TimeListItem from 'Components/desktop/timeListItem';
 import TimeButton from 'Components/desktop/timeButton';
-import Dropdown from 'Components/core/common/dropdown';
+import Dropdown from 'Components/common/dropdown';
 import VariantSchedule from 'Components/desktop/variantSchedule';
 /* Constants */
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
 import Gen from 'Utils/gen';
+import { strings } from 'Constants/strings';
 
 class TimeList extends React.PureComponent {
 	static propTypes = {
@@ -29,6 +31,8 @@ class TimeList extends React.PureComponent {
 		pricing: PropTypes.object.isRequired,
 		booking: PropTypes.object.isRequired,
 		onTimeChange: PropTypes.func.isRequired,
+		product: PropTypes.object.isRequired,
+		isDigitalExperienceCity: PropTypes.bool,
 	};
 
 	constructor(props) {
@@ -215,9 +219,13 @@ class TimeList extends React.PureComponent {
 	getTimeListDropDown() {
 		const {
 			booking: { selectedTime },
+			isDigitalExperienceCity,
 		} = this.props;
 		const { isDropdownOpen } = this.state;
 		const timeSlotsList = this.getTimeSlotHTMLVerticalMode();
+		const timezoneSuffix = isDigitalExperienceCity
+			? DateUtils.getLocalTimezoneSuffix()
+			: '';
 		if (timeSlotsList.length > 1) {
 			const selectedIndex = timeSlotsList.findIndex(
 				x => x.key === selectedTime,
@@ -230,6 +238,14 @@ class TimeList extends React.PureComponent {
 						onOpen={this.onDropdownOpen}
 						onClose={this.onDropdownClose}
 						onSelect={this.onDropdownSelect}
+						dropdownLabel={
+							isDigitalExperienceCity
+								? strings.formatString(
+										strings.TIMELIST_TIMEZONE_DISCLAIMER,
+										timezoneSuffix,
+								  )
+								: null
+						}
 					>
 						{timeSlotsList}
 					</Dropdown>
@@ -244,7 +260,7 @@ class TimeList extends React.PureComponent {
 		}
 		return 'Time Slots List size is 0';
 	}
-	/* Todo: Himanshu, Refactor this function */
+
 	getTimeHorizontalList() {
 		const {
 			booking: { selectedTime },
@@ -307,6 +323,7 @@ class TimeList extends React.PureComponent {
 	) => (
 		<TimeListItem
 			key={timeSlot}
+			showTimezone={this.props.isDigitalExperienceCity}
 			inventory={inventory}
 			timeSlot={timeSlot}
 			isActive={isActive}
@@ -323,11 +340,16 @@ class TimeList extends React.PureComponent {
 		const {
 			booking: { selectedDate },
 			pricing: { tours, tourMap, inventoryList },
+			isDigitalExperienceCity,
 		} = this.props;
 		const { isFlexiHomo } = isFlexiTourInfo(tourMap);
 		const inventory = inventoryList.find(
 			x => x.get('startDate') === selectedDate,
 		);
+		const timezoneSuffix = isDigitalExperienceCity
+			? DateUtils.getLocalTimezoneSuffix()
+			: '';
+
 		return (
 			<div className='single-time-single-variant-wrapper'>
 				{this.getTimeSlotHTMLVerticalMode()}
@@ -337,6 +359,7 @@ class TimeList extends React.PureComponent {
 						className='single-time-single-variant-flexi'
 						tour={tours.get(0)}
 						inventory={inventory}
+						timezoneSuffix={timezoneSuffix}
 					/>
 				) : null}
 			</div>
@@ -362,13 +385,25 @@ class TimeList extends React.PureComponent {
 		if (!selectedDate) {
 			return;
 		}
+		const { tourMap } = pricing;
 		// Check how this can be done better.
 		const timeSlotsInvMap = pricing
 			.getIn(['inventoryMap', selectedDate])
 			.valueSeq()
 			.flatten(true)
 			.groupBy(inv => inv.get('startTime'));
-		this.timeInventoryMap = pricing.getIn(['inventoryMap', selectedDate]);
+		const allTourKeys = tourMap ? Gen.takeOutKeys(tourMap) : [];
+		const discountedFuturesTours = getDiscountedFuturesTours(tourMap);
+		const discountedFuturesKeys = Gen.takeOutKeys(discountedFuturesTours);
+		const allKeys = Gen.removeSubArrayFromArray(
+			allTourKeys,
+			discountedFuturesKeys,
+		);
+		this.timeInventoryMap = pricing
+			.getIn(['inventoryMap', selectedDate])
+			.filter(
+				x => allKeys.indexOf(String(x.getIn([0, 'tourId']))) !== -1,
+			);
 		// Try this without setting length initially
 		this.timeSlotsItemsLength = timeSlotsInvMap ? timeSlotsInvMap.size : 0;
 	}
@@ -426,6 +461,9 @@ class TimeList extends React.PureComponent {
 const mapStateToProps = (state, ownProps) => ({
 	pricing: StateUtils.getPricing(state, ownProps.id),
 	booking: StateUtils.getBooking(state, ownProps.id),
+	product: StateUtils.getProduct(state, ownProps.id),
+	isDigitalExperienceCity: StateUtils.isDigitalExperienceCity(state),
+	isDiscountedFlow: StateUtils.isDiscountedFutureProductType(state),
 });
 
 const mapDispatchToProps = dispatch => ({

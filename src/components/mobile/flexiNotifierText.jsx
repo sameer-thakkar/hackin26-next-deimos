@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import EmbedSVG from 'Components/core/common/embedSVG';
+import EmbedSVG from '../common/embedSVG';
 import { isFlexiProductByInventoryType } from 'Utils/bookingFlowUtils';
 
 class FlexiNotifierText extends React.PureComponent {

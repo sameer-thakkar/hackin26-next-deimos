@@ -2,22 +2,18 @@
 import React from 'react';
 import cookie from 'nookies';
 import { fromJS } from 'immutable';
-
 /* Components/Containers */
 import ProfilePageMobile from 'Containers/mobile/profilePage';
-
 /* Constants */
 import { PROFILE_PAGE_TAB } from 'Constants/constants';
-
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
-	getCurrentUrl,
 	getBaseUrl,
+	getCurrentUrl,
 	getLocationObjectFromRouter,
 } from 'Utils/urlUtils';
-
 /* Redux Store/Thunks */
 import { fetchUserDetails } from 'Thunks/user';
 

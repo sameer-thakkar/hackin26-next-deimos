@@ -6,7 +6,7 @@ import LogUtils from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 import ProductSearchResult from 'Models/productSearchResult';
 import CollectionSearchResult from 'Models/collectionSearchResult';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 import { receiveSearchResults, requestSearchResults } from 'Actions/search';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import {

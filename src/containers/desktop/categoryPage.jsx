@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
+import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import exitIntentDetector from 'ouibounce';
 import { changeCity } from 'Actions/city';
@@ -18,16 +19,24 @@ import Filters from 'Components/desktop/filters';
 import { SortOrders } from 'Components/desktop/sortOrders';
 import ProductCardGrid from 'Components/common/productCardGrid';
 import CategoryTopCard from 'Components/common/categoryTopCard';
-import DangerousHTML from 'Components/core/common/dangerousHTML';
-import { PAGE_TYPES, SAFETY_BANNERS_TYPE } from 'Constants/constants';
-import Analytics from 'Utils/analytics';
+import DangerousHTML from 'Components/common/dangerousHTML';
+import {
+	COLLECTION_TYPE,
+	PAGE_TYPE,
+	SAFETY_BANNERS_TYPE,
+} from 'Constants/constants';
+import {
+	getExitIntentConfiguration,
+	getTopProductIds,
+	storeLastVisitedCategory,
+	trackPageView,
+} from 'Utils/analytics';
 import ProductsNotFound from 'Components/desktop/productsNotFound';
 import WishlistModal from 'Components/desktop/wishlistModal';
-import AnalyticsUtils from 'Utils/analyticsUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
+import Conditional from 'Components/common/conditional';
 import SafeBanner from 'Components/common/safeBanner';
 import { strings } from 'Constants/strings';
-import Conditional from 'Components/core/common/conditional';
 import CategoryLongForm from 'Components/common/categoryLongForm';
 
 class CategoryPageElements extends Component {
@@ -54,6 +63,10 @@ class CategoryPageElements extends Component {
 		cookies: PropTypes.object,
 	};
 
+	state = {
+		sentPageViewEvent: false,
+	};
+
 	componentDidMount() {
 		const {
 			city,
@@ -74,11 +87,7 @@ class CategoryPageElements extends Component {
 			cookies,
 		});
 		this.updateDocumentTitle();
-		// Analytics Desktop Events # Category Viewed
-		Analytics.sendPageView({
-			pageType: Analytics.PageTypes.TOUR_LIST_SCREEN,
-		});
-		this.sendAnalyticsEvent();
+		this.sendPageViewEvent();
 	}
 
 	componentDidUpdate(prevProps) {
@@ -89,7 +98,6 @@ class CategoryPageElements extends Component {
 			offset,
 			filters,
 			queryParams,
-			productIds,
 		} = this.props;
 		this.updateDocumentTitle();
 		if (
@@ -122,9 +130,6 @@ class CategoryPageElements extends Component {
 				nextCategory,
 			});
 		}
-		if (prevProps.productIds !== productIds) {
-			this.sendAnalyticsEvent();
-		}
 	}
 
 	getTopCategoryCard = () => {
@@ -153,25 +158,23 @@ class CategoryPageElements extends Component {
 		return (category && category.get('longFormDescription')) || '';
 	};
 
-	setLastVisitedCategory = (category) => {
+	setLastVisitedCategory = category => {
 		if (category) {
-			AnalyticsUtils.storeLastVisitedCategory(category);
+			storeLastVisitedCategory(category);
 		}
 	};
 
-	sendAnalyticsEvent = () => {
+	sendPageViewEvent = () => {
 		const { categoryId, productIds } = this.props;
-		const top10Products = AnalyticsUtils.getTopProductIds(productIds);
-		exitIntentDetector(false, Analytics.getExitIntentConfiguration({}));
-		// Analytics Desktop Events # Category Viewed
-		if (Array.isArray(top10Products) && top10Products.length) {
-			Analytics.trackEvent({
-				eventName: 'Category Viewed',
-				pageType: 'Category',
-				categoryId,
-				top10Products,
-			});
-		}
+		const top10Products = getTopProductIds(productIds);
+		trackPageView({
+			pageType: PAGE_TYPE.COLLECTION,
+			'Collection Type': COLLECTION_TYPE.CATEGORY,
+			'Category Id': categoryId,
+			...(Array.isArray(top10Products) &&
+				top10Products.length && { 'Top 10 Products': top10Products }),
+		});
+		exitIntentDetector(false, getExitIntentConfiguration({}));
 	};
 
 	updateDocumentTitle = () => {
@@ -378,7 +381,7 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 				lang: ownProps.params.lang,
 			}),
 		);
-		dispatch(changePage(PAGE_TYPES.TOUR_LIST));
+		dispatch(changePage(PAGE_TYPE.COLLECTION));
 		if (!nextPageUrl) {
 			dispatch(
 				fetchProductList({
@@ -445,6 +448,9 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 });
 
 const connectCategoryPage = connect(mapStateToProps, mapDispatchToProps);
-const CategoryPage = connectCategoryPage(withCookies(CategoryPageElements));
+
+const CategoryPage = withRouter(
+	connectCategoryPage(withCookies(CategoryPageElements)),
+);
 
 export default CategoryPage;

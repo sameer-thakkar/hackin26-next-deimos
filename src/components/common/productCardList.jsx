@@ -51,6 +51,7 @@ class ProductCardList extends React.Component {
 					<ProductCard
 						{...props}
 						key={productId}
+						cardIndex={index}
 						renderImageInServer={renderImage}
 					/>
 				);

@@ -2,16 +2,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
-
 /* Components/Containers */
-import LP from 'Components/core/common/localizedTags/localizedParagraph';
+import LP from 'Components/common/localizedTags/localizedParagraph';
 import TourBasicPriceWrapper from 'Components/desktop/tourBasicPriceWrapper';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import FullWidthButton from 'Components/desktop/bookButton';
-
 /* Constants */
 import { strings } from 'Constants/strings';
-
 /* Utils */
 import DateUtils from 'Utils/dateUtils';
 import ProductUtils from 'Utils/productUtils';

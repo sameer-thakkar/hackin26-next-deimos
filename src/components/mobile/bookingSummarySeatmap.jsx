@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import SeatmapUtils from 'Utils/seatmapUtils';
 import StateUtils from 'Utils/stateUtils';
@@ -13,7 +13,11 @@ class BookingSummarySeatmapElements extends React.Component {
 	};
 	getProductName = () => this.props.product.get('name');
 	getSlotDesc = () =>
-		SeatmapUtils.getSlotDescription(this.props.booking, this.props.pricing);
+		SeatmapUtils.getSlotDescription(
+			this.props.booking,
+			this.props.pricing,
+			this.props.product,
+		);
 	getTicketDesc = () =>
 		SeatmapUtils.getTicketDescription(
 			this.props.booking,
@@ -37,9 +41,9 @@ class BookingSummarySeatmapElements extends React.Component {
 }
 
 const mapStateToProps = (state, ownProps) => ({
-	product: StateUtils.getProduct(state, ownProps.params.id),
-	pricing: StateUtils.getPricing(state, ownProps.params.id),
-	booking: StateUtils.getBooking(state, ownProps.params.id),
+	product: StateUtils.getProduct(state, ownProps.router.query.id),
+	pricing: StateUtils.getPricing(state, ownProps.router.query.id),
+	booking: StateUtils.getBooking(state, ownProps.router.query.id),
 });
 
 const BookingSummarySeatmap = withRouter(

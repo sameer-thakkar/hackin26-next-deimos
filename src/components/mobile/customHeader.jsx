@@ -1,9 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from 'Components/core/common/embedSVG';
-import Gen from 'Utils/gen';
+import EmbedSvg from '../common/embedSVG';
+import Gen, { checkIfClassNameExistsInList } from 'Utils/gen';
 import EnvUtils from 'Utils/envUtils';
-import { checkIfClassNameExistsInList } from 'Utils/domUtils';
 
 class CustomHeader extends React.Component {
 	state = {

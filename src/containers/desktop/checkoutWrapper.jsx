@@ -1,21 +1,13 @@
 import React from 'react';
 import { POST_CHECKOUT_STAGES } from 'Constants/constants';
-import { getBreakup, getCurrency, getOriginalPrice } from 'Utils/breakupUtils';
-import Gen from 'Utils/gen';
-import Analytics from 'Utils/analytics';
-import { CUSTOM_DIMENSIONS_KEYS } from 'Constants/constants';
-import withRedirectChecker from 'Hocs/withRedirectChecker';
 import { connect } from 'react-redux';
-import { withRouter, browserHistory } from 'react-router';
-import { mapStateToProps, mapDispatchToProps } from 'Utils/mappedProps';
-import {
-	getBookingFlowUrl,
-	getConfirmationStage,
-} from 'Utils/bookingFlowUtils';
+import { withRouter } from 'next/router';
+import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
+import { bookingFlowPush, getConfirmationStage } from 'Utils/bookingFlowUtils';
 import PropTypes from 'prop-types';
-import loaderUntilDeferred from 'Components/core/common/loaderUntilDeferred';
-import PageLoader from 'Components/core/common/pageLoader';
-import CheckoutScreen from 'Containers/desktop/checkoutScreen';
+import PageLoader from 'Components/common/pageLoader';
+import CheckoutScreen from './checkoutScreen';
+
 class CheckoutWrapper extends React.Component {
 	static propTypes = {
 		citiesMap: PropTypes.object.isRequired,
@@ -56,23 +48,10 @@ class CheckoutWrapper extends React.Component {
 		this.triggerStageChange();
 	}
 
-	componentDidUpdate(prevProps) {
-		const { booking } = this.props;
-		const { booking: prevBooking } = prevProps;
-		const breakup = getBreakup(booking);
-		if (breakup && breakup !== getBreakup(prevBooking)) {
-			const currency = getCurrency(breakup);
-			const cartValue = Gen.formatPrice(
-				getOriginalPrice(breakup),
-				currency,
-			);
-			Analytics.sendVariableToDataLayer({
-				name: CUSTOM_DIMENSIONS_KEYS.CART_VALUE,
-				value: cartValue,
-			});
-		}
+	componentDidUpdate() {
 		this.triggerStageChange();
 	}
+
 	onStageChange = () => {
 		const { onStageChange, product, pricing } = this.props;
 		const { id } = product;
@@ -91,51 +70,53 @@ class CheckoutWrapper extends React.Component {
 		onPeopleChange({ id, pricing, people });
 	};
 
-	hasStageChanged = stage => POST_CHECKOUT_STAGES.includes(stage);
+	hasStageChanged = booking => {
+		const { stage } = booking;
+		return POST_CHECKOUT_STAGES.includes(stage);
+	};
 
 	triggerStageChange = () => {
-		const { product, booking } = this.props;
+		const {
+			product,
+			booking,
+			router: {
+				query: { lang },
+			},
+		} = this.props;
 		const { id } = product;
 		const { stage, bookingResponse } = booking;
-		if (this.hasStageChanged(stage)) {
+		if (this.hasStageChanged(booking)) {
 			const { secureId } = bookingResponse;
-			const nextUrl = getBookingFlowUrl({
-				productId: id,
+			bookingFlowPush({
+				id,
 				stage,
+				lang,
 				key: secureId,
 				trackConversion: true,
 			});
-			browserHistory.push(nextUrl);
 		}
 	};
 
 	render() {
-		const {
-			booking: { stage },
-		} = this.props;
+		const { booking } = this.props;
 
-		if (this.hasStageChanged(stage)) {
+		if (!booking || this.hasStageChanged(booking)) {
 			return <PageLoader />;
 		}
+
 		return (
-			<React.Fragment>
+			<>
 				<CheckoutScreen
 					{...this.props}
 					onDateChange={this.onDateChange}
 					onPeopleChange={this.onPeopleChange}
 					onStageChange={this.onStageChange}
 				/>
-			</React.Fragment>
+			</>
 		);
 	}
 }
 
-export default loaderUntilDeferred(
-	withRouter(
-		connect(
-			mapStateToProps,
-			mapDispatchToProps,
-		)(withRedirectChecker(CheckoutWrapper)),
-	),
-	PageLoader,
+export default withRouter(
+	connect(mapStateToProps, mapDispatchToProps)(CheckoutWrapper),
 );

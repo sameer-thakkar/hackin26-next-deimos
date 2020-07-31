@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Cookies, withCookies } from 'react-cookie';
+import withCookies from 'HOC/withCookies';
 import { getPhoneNumber, isAffiliate } from 'Utils/conciergeUtils';
-import EmbedSvg from '../core/common/embedSVG';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import EmbedSvg from '../common/embedSVG';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 const SupportCard = ({ currentCity, cookies }) => {
@@ -32,7 +32,7 @@ const SupportCard = ({ currentCity, cookies }) => {
 
 SupportCard.propTypes = {
 	currentCity: PropTypes.object.isRequired,
-	cookies: PropTypes.instanceOf(Cookies).isRequired,
+	cookies: PropTypes.object.isRequired,
 };
 
 export default withCookies(SupportCard);

@@ -5,7 +5,7 @@ import {
 	getStringifiedQueryFromObject,
 } from 'Utils/urlUtils';
 import LogUtils from 'Utils/logUtils';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchPaymentGateway = (tourCountry, cardBin) => (
@@ -14,21 +14,15 @@ export const fetchPaymentGateway = (tourCountry, cardBin) => (
 ) => {
 	const baseUrl = `${getApiCDNBaseUrl({
 		state: getState(),
-	})}/api/v1/payment-gateway/`;
+	})}/api/v2/payment-gateway/`;
 	const query = { tourCountry, ...(cardBin && { cardBin }) };
 	const url = `${baseUrl}?${getStringifiedQueryFromObject(query, {
 		sort: false,
 	})}`;
 	return fetch(url)
 		.then(response => response.json())
-		.then(({ cardCheckRequired, paymentGateway }) => {
-			dispatch(
-				setPaymentGatewayDetails(
-					cardCheckRequired,
-					paymentGateway,
-					cardBin,
-				),
-			);
+		.then(json => {
+			dispatch(setPaymentGatewayDetails(json, cardBin));
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));

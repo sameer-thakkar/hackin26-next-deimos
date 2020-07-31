@@ -7,7 +7,7 @@ import CategoryUtils from 'Utils/categoryUtils';
 import SuperCategoryPage from './superCategoryPage';
 import CategoryPage from './categoryPage';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/tourListPage';
-import PageLoader from 'Components/core/common/pageLoader';
+import PageLoader from 'Components/common/pageLoader';
 import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 import LocalStore from 'Utils/localStoreUtils';
 import CustomLandingPage from '../common/customLP';

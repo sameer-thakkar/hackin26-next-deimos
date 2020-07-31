@@ -1,13 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import EnvUtils from 'Utils/envUtils';
-import EmbedSvg from 'Components/core/common/embedSVG';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import EmbedSvg from '../common/embedSVG';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-
-if (!EnvUtils.isServer()) {
-	require('Less/mobile/horizontal-actions.less');
-}
 
 const HorizontalAction = ({ addToCalendar, shareExperience }) => {
 	const productSvg = require('Static/svg/product.svg');

@@ -5,7 +5,7 @@ import fetch from 'Utils/fetchWrapper';
 import LogUtils from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import StateUtils from 'Utils/stateUtils';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 import { receiveBanners, requestBanners } from 'Actions/banner';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 

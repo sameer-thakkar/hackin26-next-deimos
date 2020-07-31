@@ -1,6 +1,5 @@
-import { notify } from 'Components/core/common/notify';
-import { PAYMENT_METHOD, STRIPE_API_KEYS } from 'Constants/constants';
-import EnvUtils from './envUtils';
+import { notify } from 'Components/common/notify';
+import { PAYMENT_METHOD } from 'Constants/constants';
 import ProductUtils from './productUtils';
 
 const STRIPE_LIB_ID = 'stripeLib';
@@ -9,16 +8,9 @@ let stripeOnLoadListeners = [];
 
 const isStripeLoaded = () => stripeLoaded;
 
-const getStripePublicKey = () => {
-	if (EnvUtils.isProductionEnvironment()) {
-		return STRIPE_API_KEYS.PROD;
-	}
-	return STRIPE_API_KEYS.TEST;
-};
-
-const onStripeLoaded = () => {
+const onStripeLoaded = key => {
 	stripeLoaded = true;
-	Stripe.setPublishableKey(getStripePublicKey()); // eslint-disable-line no-undef
+	Stripe.setPublishableKey(key); // eslint-disable-line no-undef
 	stripeOnLoadListeners.forEach(listener => listener());
 	stripeOnLoadListeners = [];
 };
@@ -49,14 +41,15 @@ const removeStripeLoadListener = listener => {
  * If the library is already loaded, then the listener is called right away
  *
  * @param onLoadListener the listener that needs to be notified when stripe loads
+ * @param key Stripe Payment Gateway Key
  */
-const loadStripeLibrary = onLoadListener => {
+const loadStripeLibrary = (onLoadListener, key) => {
 	if (!document.getElementById(STRIPE_LIB_ID)) {
 		const script = document.createElement('script');
 		script.id = STRIPE_LIB_ID;
 		script.src = 'https://js.stripe.com/v2/';
 		script.defer = true;
-		script.onload = onStripeLoaded;
+		script.onload = () => onStripeLoaded(key);
 		document.body.appendChild(script);
 	}
 	addStripeLoadListener(onLoadListener);

@@ -238,8 +238,8 @@ export const ES = {
 	VPVD_FIXED: 'Duración: {0}',
 	VPVD_FIX_FLEXI: 'Duración: horarios flexibles',
 	VPVD_FLEXI_FLEXI: 'Duración: Por todo el tiempo que quieras',
-	VPVS_STARTS: 'Empieza: {0}',
-	VPVS_CLOSES: 'Cierra: {0}',
+	VPVS_STARTS: 'Horario de Apertura: {0}',
+	VPVS_CLOSES: 'Horario de Cierre: {0}',
 	VPVS_CLOSES_AT: 'Cierra en: {0}',
 	VPVS_OPERATING_HOURS: 'Horarios de funcionamiento:\n{0} - {1}',
 
@@ -314,7 +314,7 @@ export const ES = {
 	CP_X_TO_Y_YEAR: 'De {0} a {1} años',
 	CP_UNDER_X_YEAR: 'Menores de {0} años',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: 'Reembolso',
+		CASHBACK: 'Get {0} Cashback',
 		COUPON_DISCOUNT: 'Cupón de descuento',
 		DISCOUNT: 'Descuento',
 		WALLET: 'Créditos en tu Billetera Digital',
@@ -337,7 +337,10 @@ export const ES = {
 	},
 	CP_ANY_AGE: 'Todas las edades',
 	CP_GUEST_DETAILS: 'Detalles del Viajero',
-	CP_VALIDATION_TEXT: 'Por favor, elige un mínimo {0} {1}',
+	CP_VALIDATION_TEXT: {
+		SINGULAR: 'Por favor, selecciona al menos una entrada para continuar',
+		PLURAL: 'Please select at least {0} tickets to continue',
+	},
 	CP_USER_DETAILS_FORM: 'Ingresa los datos del participante',
 	CP_SUBTEXT_DETAILS_FORM:
 		'Si estás reservando para otra persona, por favor escribe sus datos.',
@@ -716,7 +719,7 @@ export const ES = {
 	},
 	//wishListModal.jsx
 	DPWL_DESCRIPTION:
-		'{0} Esta experiencia ha {1} sido añadida a tu lista de deseos.',
+		'Esta experiencia ha  sido añadida a tu lista de deseos.',
 	DPWL_LOVE_THIS:
 		'¿Te interesa esta experiencia?  Todo lo que tienes que hacer ahora es iniciar sesión usando Facebook, y tendremos tu lista de deseos preparada en unos momentos.',
 	DPWL_PERSONALISE: 'Puedes crear una lista de deseos personalizada debajo.',
@@ -781,7 +784,7 @@ export const ES = {
 	},
 	// groupNumberPicker.jsx
 	/* ************** Review Page ******************* */
-	RP_REVIEWD_IN: 'Revisado en {0}',
+	RP_REVIEWED_IN: 'Revisado en {0}',
 	RP_REVIEWS_FOR: 'Opiniones',
 	BROWSE_PRODUCT: 'Buscar Producto',
 	RP_SHOW_ALL_REVIEWS: 'Mostrar todos los comentarios',
@@ -905,7 +908,7 @@ export const ES = {
 		SEAT_LEFT: 'Asiento disponible!',
 		SELL_OUT_SOON: 'Es probable que las entradas se agoten rápidamente',
 		NO_ADDITIONAL_FEE: 'Sin cargos adicionales ',
-		FREE_CANCELLATION: 'Cancelación Gratuita hasta',
+		FREE_CANCELLATION: 'Cancelación Gratuita hasta {0}',
 		PAPER_LESS: '¡Sin papeles! Recibe la entrada electrónica en tu móvil',
 		PEOPLE_WATCHING:
 			'En este momento, otras personas están mirando este producto',

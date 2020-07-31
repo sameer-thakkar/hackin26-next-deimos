@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import { List, Map } from 'immutable';
 import CityUtils from 'Utils/cityUtils';
 import CityCard from './cityCard';
@@ -44,7 +44,7 @@ class CityCardListElements extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => ({
-	paramLang: ownProps.params.lang,
+	paramLang: ownProps.router.query.lang,
 	citiesMap: StateUtils.getCitiesMap(state),
 	cityCodes: StateUtils.getDiscoverableCityCodes(state),
 });

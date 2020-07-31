@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import EmbedSvg from '../common/embedSVG';
 
 const PushNotificationPermission = ({ onClick }) => {
 	const productSvg = require('Static/svg/product.svg');

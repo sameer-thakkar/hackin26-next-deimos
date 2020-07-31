@@ -1,17 +1,13 @@
 /* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
-
 /* Components/Containers */
-import EmbedSvg from 'Components/core/common/embedSVG';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-
+import EmbedSvg from 'Components/common/embedSVG';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 /* Constants */
 import { strings } from 'Constants/strings';
-
 /* Utilities */
 import Gen from 'Utils/gen';
-
 /* SVGs */
 import ProductPageSvg from 'Static/svg/product-page.svg';
 
@@ -32,7 +28,7 @@ const TourBasicPriceWrapper = ({
 	} = pricingObject;
 	return (
 		<div className='basic-price-wrapper'>
-			{(otherPricesExist) && (
+			{otherPricesExist && (
 				<div className='from-text'>
 					<LSpan
 						className={`${

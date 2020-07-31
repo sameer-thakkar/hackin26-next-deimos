@@ -312,7 +312,7 @@ export const DE = {
 	CP_X_TO_Y_YEAR: '{0} bis {1} Jahre',
 	CP_UNDER_X_YEAR: 'Unter {0} Jahre',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: 'Rückerstattung',
+		CASHBACK: 'Get {0} Cashback',
 		COUPON_DISCOUNT: 'Coupon Rabatt',
 		HEADOUT_DISCOUNT: 'Headout Rabatt',
 		DISCOUNT: 'Rabatt',
@@ -332,7 +332,11 @@ export const DE = {
 	CP_SELECT_NUMBER_OF_TIX: 'Wählen Sie die Anzahl der Tickets',
 	CP_ANY_AGE: 'Jedes Alter',
 	CP_GUEST_DETAILS: 'Gäste',
-	CP_VALIDATION_TEXT: 'Bitte wählen Sie ein Minimum {0} {1}',
+	CP_VALIDATION_TEXT: {
+		SINGULAR:
+			'Bitte wählen Sie mindestens ein Ticket aus, um fortzufahren.',
+		PLURAL: 'Please select at least {0} tickets to continue',
+	},
 	CP_USER_DETAILS_FORM: 'Geben Sie hier Ihre Daten ein',
 	CP_SUBTEXT_DETAILS_FORM:
 		'Falls Sie für eine andere Person buchen, geben Sie bitte ihre Daten ein',
@@ -693,7 +697,7 @@ export const DE = {
 	},
 	//wishListModal.jsx
 	DPWL_DESCRIPTION:
-		'{0} Diese Angebot wurde {1} zu Ihrer Wunschliste hinzugefügt.',
+		'Diese Angebot wurde zu Ihrer Wunschliste hinzugefügt.',
 	DPWL_LOVE_THIS:
 		'Interessiert? Loggen Sie sich einfach über Facebook ein, und Ihre Wunschliste ist in kürzester Zeit verfügbar.',
 	DPWL_PERSONALISE:
@@ -760,7 +764,7 @@ export const DE = {
 	DCPPD_CARD_EXPIRY: 'Ablaufdatum (MM/YY)',
 	// groupNumberPicker.jsx
 	/* ************** Review Page ******************* */
-	RP_REVIEWD_IN: 'Bewertet in {0}',
+	RP_REVIEWED_IN: 'Bewertet in {0}',
 	RP_REVIEWS_FOR: 'Bewertungen für ',
 	RP_SHOW_ALL_REVIEWS: 'Alle Bewertungen anzeigen',
 	BROWSE_PRODUCT: 'Produkt anzeigen',
@@ -897,7 +901,7 @@ export const DE = {
 		SEAT_LEFT: 'Platz übrig!',
 		SELL_OUT_SOON: 'Bald ausverkauft',
 		NO_ADDITIONAL_FEE: 'Keine zusätzlichen Gebühren',
-		FREE_CANCELLATION: 'Kostenlose Stornierung bis',
+		FREE_CANCELLATION: 'Kostenlose Stornierung bis {0}',
 		PAPER_LESS: 'Papierlos! Erhalten Sie das M-Ticket auf Ihrem Handy.',
 		PEOPLE_WATCHING: 'weitere Besucher sehen diese Angebot gerade an',
 		GET_TICKETS: 'TICKETS KAUFEN',
@@ -1042,7 +1046,7 @@ export const DE = {
 	SVG_FLOW_VIEW_DESC:
 		'Ihre zusammenhängenden Sitzplätze haben eine uneingeschränkte Sicht. ',
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
-	YOU_SAVED: 'Sie haben ...  gespart',
+	YOU_SAVED: 'Sie haben gespart',
 	//variantWrapper.jsx
 	SELECT_DATE_AND_TIME: 'Wählen Sie Datum und Zeit',
 	//singleDate.jsx

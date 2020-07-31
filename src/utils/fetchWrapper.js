@@ -15,8 +15,8 @@ const fetchWrapper = (source, options = {}) => {
 				typeof process !== 'undefined' &&
 				!process.browser
 			) {
-				const strigifiedOptions = JSON.stringify(options);
-				//const errorLog = `[API REQUEST FAILED] [${response.status}] - ${source} - ${strigifiedOptions}`;
+				// const stringifiedOptions = JSON.stringify(options);
+				//const errorLog = `[API REQUEST FAILED] [${response.status}] - ${source} - ${stringifiedOptions}`;
 				//PaperTrail.logAPIRequest(errorLog);
 			}
 

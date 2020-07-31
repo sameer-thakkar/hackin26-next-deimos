@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import EnvUtils from 'Utils/envUtils';
-import EmbedSvg from '../core/common/embedSVG';
+import EmbedSvg from './embedSVG';
 import { getBaseUrl } from 'Utils/urlUtils';
 import ClipboardUtils from 'Utils/clipboardUtils';
 

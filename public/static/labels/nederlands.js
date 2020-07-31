@@ -308,7 +308,7 @@ export const NL = {
 	CP_X_TO_Y_YEAR: '{0} tot {1} jaar',
 	CP_UNDER_X_YEAR: 'Onder de {0} jaar',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: 'Cashback',
+		CASHBACK: 'Get {0} Cashback',
 		COUPON_DISCOUNT: 'Coupon Korting',
 		DISCOUNT: 'Korting',
 		WALLET: 'Portemonnee Tegoed',
@@ -317,7 +317,10 @@ export const NL = {
 	CP_SELECT_NUMBER_OF_TIX: 'Selecteer aantal tickets',
 	CP_ANY_AGE: 'Elke leeftijd',
 	CP_GUEST_DETAILS: 'Gasten',
-	CP_VALIDATION_TEXT: 'Kies minimaal {0} {1}',
+	CP_VALIDATION_TEXT: {
+		SINGULAR: 'Selecteer a.u.b. minstens een ticket om verder te gaan.',
+		PLURAL: 'Please select at least {0} tickets to continue',
+	},
 	CP_USER_DETAILS_FORM: 'Voer de contactgegevens van de deelnemers in',
 	CP_SUBTEXT_DETAILS_FORM:
 		'Als je voor iemand anders boekt, geef dan ook hun gegevens door',
@@ -681,7 +684,7 @@ export const NL = {
 	},
 	//wishListModal.jsx
 	DPWL_DESCRIPTION:
-		'{0} Deze ervaring is {1} toegevoegd aan je verlanglijstje.',
+		'Deze ervaring is toegevoegd aan je verlanglijstje.',
 	DPWL_LOVE_THIS:
 		'Vind je dit fantastisch? Het enige wat je nu nog hoeft te doen is inloggen via Facebook, dan hebben we je verlanglijstje in een handomdraai klaar.',
 	DPWL_PERSONALISE:
@@ -751,7 +754,7 @@ export const NL = {
 	DCPPD_CARD_EXPIRY: 'VERVALDATUM (MM/YY)',
 	// groupNumberPicker.jsx
 	/* ************** Review Page ******************* */
-	RP_REVIEWD_IN: 'Beoordeeld in {0}',
+	RP_REVIEWED_IN: 'Beoordeeld in {0}',
 	RP_SHOW_ALL_REVIEWS: 'Toon alle beoordelingen',
 	RP_REVIEWS_FOR: 'Gebruikersbeoordelingen voor',
 	BROWSE_PRODUCT: 'Bekijk het product',
@@ -883,7 +886,7 @@ export const NL = {
 		SEATS_LEFT: 'zitplaatsen over!',
 		SELL_OUT_SOON: 'Binnenkort waarschijnlijk uitverkocht',
 		NO_ADDITIONAL_FEE: 'Geen extra kosten',
-		FREE_CANCELLATION: 'Gratis annuleren tot',
+		FREE_CANCELLATION: 'Gratis annuleren tot {0}',
 		PAPER_LESS: 'Geen papier nodig! Ontvang je M-Ticket op je telefoon',
 		PEOPLE_WATCHING: 'andere mensen kijken op dit moment hiernaar',
 		GET_TICKETS: 'TICKETS KOPEN',

@@ -56,9 +56,9 @@ class CircularList extends React.PureComponent {
 	onNext = () => {
 		if (!this.isAnimating) {
 			this.isAnimating = true;
-			this.innerWrapper.style.left = `${-2 *
-				this.props.elementsToSlide *
-				this.getChildWidth()}px`;
+			this.innerWrapper.style.left = `${
+				-2 * this.props.elementsToSlide * this.getChildWidth()
+			}px`;
 			this.innerWrapper.style.transition = 'left 500ms ease-in-out';
 			this.animateTimeout = setTimeout(() => {
 				this.setState({
@@ -117,8 +117,9 @@ class CircularList extends React.PureComponent {
 
 	setInnerWrapperLeft() {
 		if (this.hasOverflowingChildren()) {
-			this.innerWrapper.style.left = `${-this.props.elementsToSlide *
-				this.getChildWidth()}px`;
+			this.innerWrapper.style.left = `${
+				-this.props.elementsToSlide * this.getChildWidth()
+			}px`;
 		} else {
 			this.innerWrapper.style.left = '0px';
 		}

@@ -1,23 +1,32 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Cookies } from 'react-cookie';
+import withCookies from 'HOC/withCookies';
 import { getBreakup, getCashbackAmount } from 'Utils/breakupUtils';
 import { isFirstVisitToSecureLink } from 'Utils/bookingFlowUtils';
 import Gen from 'Utils/gen';
 import { USER_STATUS_WHILE_BOOKING } from 'Constants/constants';
 import CashbackMissed from './cashbackMissed';
-import EmbedSvg from '../core/common/embedSVG';
+import EmbedSvg from './embedSVG';
 import { strings } from 'Constants/strings';
 import Heading from './heading';
-import LH2 from '../core/common/localizedTags/localizedHeading2';
-import { showCashbackInfoSection } from 'Utils/hostUtils';
-import ProductSvg from 'Static/svg/product';
+import LH2 from './localizedTags/localizedHeading2';
+import ProductSvg from 'Static/svg/product.svg';
 import CityUtils from 'Utils/cityUtils';
+import { getDomainConfig } from 'Utils/stateUtils';
+import { connect } from 'react-redux';
+import { isNormalUser } from 'Utils/userUtils';
 
-const CashbackSection = ({ product, booking, user, city, host, cookies }) => {
+const CashbackSection = ({
+	product,
+	booking,
+	user,
+	city,
+	cookies,
+	showCashbackInfo,
+}) => {
 	const { bookingResponse } = booking;
 	const { currency } = product;
-	const defaultCurrency = CityUtils.getDefaultCurrency(city);
+	const defaultCurrency = CityUtils.getDefaultCurrencyCode(city);
 	const {
 		pricePayableClientCurrencySymbol,
 		totalCashback,
@@ -31,7 +40,7 @@ const CashbackSection = ({ product, booking, user, city, host, cookies }) => {
 		cashbackAmount,
 		currency,
 	)}`;
-	if (cashbackAmount > 0 && showCashbackInfoSection(cookies, host)) {
+	if (cashbackAmount > 0 && isNormalUser(cookies) && showCashbackInfo) {
 		if (
 			(isFirstVisitToSecureLink(booking) && user) ||
 			bookedStatus === USER_STATUS_WHILE_BOOKING.LOGGED_IN
@@ -66,13 +75,18 @@ const CashbackSection = ({ product, booking, user, city, host, cookies }) => {
 	return null;
 };
 
+const mapStateToProps = state => ({
+	showCashbackInfo: getDomainConfig(state, ['showCashbackInfo']),
+});
+
 CashbackSection.propTypes = {
 	product: PropTypes.object.isRequired,
 	booking: PropTypes.object.isRequired,
 	user: PropTypes.object,
 	host: PropTypes.string.isRequired,
-	cookies: PropTypes.instanceOf(Cookies).isRequired,
+	cookies: PropTypes.object.isRequired,
 	city: PropTypes.object.isRequired,
+	showCashbackInfo: PropTypes.bool.isRequired,
 };
 
-export default CashbackSection;
+export default withCookies(connect(mapStateToProps, null)(CashbackSection));

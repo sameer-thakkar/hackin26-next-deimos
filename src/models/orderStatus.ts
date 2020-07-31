@@ -25,8 +25,8 @@ class Item extends Record(
 ) {
 	public id: number;
 	public time: number;
-	public cityCode: string;
 	public bookingType: string;
+	public cityCode: string;
 	public productId: number;
 	public productName: string;
 	public variantName: string;

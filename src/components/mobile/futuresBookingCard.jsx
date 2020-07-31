@@ -1,19 +1,15 @@
 /* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
-
 /* Components/Containers */
-import LP from 'Components/core/common/localizedTags/localizedParagraph';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import EmbedSvg from 'Components/core/common/embedSVG';
-
+import LP from 'Components/common/localizedTags/localizedParagraph';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import EmbedSvg from 'Components/common/embedSVG';
 /* Constants */
 import { strings } from 'Constants/strings';
-
 /* Utils */
 import DateUtils from 'Utils/dateUtils';
 import ProductUtils from 'Utils/productUtils';
-
 /* SVG */
 import ProductPageSvg from 'Static/svg/product-page.svg';
 

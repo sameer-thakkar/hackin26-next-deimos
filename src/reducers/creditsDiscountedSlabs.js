@@ -1,5 +1,4 @@
-import { Map } from 'immutable';
-import { fromJS } from 'immutable';
+import { fromJS, Map } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
 
 const initialState = new Map({

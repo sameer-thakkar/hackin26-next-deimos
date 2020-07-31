@@ -4,12 +4,12 @@ import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import { fetchUserDetails, submitFbLoginToken } from 'Thunks/user';
 import KeyUtils from 'Utils/keyUtils';
-import EmbedSvg from 'Components/core/common/embedSVG';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import EmbedSvg from 'Components/common/embedSVG';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LogUtils from 'Utils/logUtils';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 import { strings } from 'Constants/strings';
-import Analytics from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
 import { LOGIN_EVENT, LOGIN_TYPE } from 'Constants/constants';
 import embedScript from 'Components/common/embedScript';
 
@@ -68,7 +68,7 @@ class FacebookLoginButtonElements extends React.Component {
 		if (onSuccess) {
 			onSuccess();
 		}
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: LOGIN_EVENT.SUCCESSFUL,
 			source: LOGIN_TYPE.FACEBOOK,
 		});
@@ -143,7 +143,7 @@ class FacebookLoginButtonElements extends React.Component {
 			scope,
 			auth_type: 'rerequest',
 		});
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: LOGIN_EVENT.ATTEMPTED,
 			source: LOGIN_TYPE.FACEBOOK,
 		});
@@ -155,7 +155,7 @@ class FacebookLoginButtonElements extends React.Component {
 			LogUtils.error(error);
 			notify.showNetworkError(error);
 		}
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: LOGIN_EVENT.FAILED,
 			source: LOGIN_TYPE.FACEBOOK,
 		});

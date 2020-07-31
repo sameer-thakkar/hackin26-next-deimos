@@ -1,10 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { ORDER_STATUS_TYPES } from 'Constants/constants';
-import EmbedSVG from 'Components/core/common/embedSVG';
+import EmbedSVG from '../common/embedSVG';
 import { openChat } from 'Utils/chatUtils';
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 
 const OrderStatusSection = ({ orderStatusText, className }) => {
 	const confirmationPageSvg = require('Static/svg/order-status-section.svg');

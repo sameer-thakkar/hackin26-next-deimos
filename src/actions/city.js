@@ -1,6 +1,6 @@
 import Cookies from 'nookies';
 import { COOKIE, CUSTOM_DIMENSIONS_KEYS } from 'Constants/constants';
-import Analytics from 'Utils/analytics';
+import { sendVariableToDataLayer } from 'Utils/analytics';
 
 export const cityActions = {
 	// using v2 actions to prevent collisions with previous reducer
@@ -18,12 +18,8 @@ export const changeCity = ({ cityCode = 'NEW_YORK', context = {} }) => {
 	});
 
 	// Updating the custom dimension: City
-	Analytics.sendVariableToDataLayer({
+	sendVariableToDataLayer({
 		name: CUSTOM_DIMENSIONS_KEYS.CITY,
-		value: cityCode,
-	});
-	Analytics.sendVariableToDataLayer({
-		name: CUSTOM_DIMENSIONS_KEYS.CURRENT_CITY_CODE,
 		value: cityCode,
 	});
 	return {

@@ -3,42 +3,37 @@
 	Add things which we need throughout the booking flow here.
 	This will not unmount while we are at the route /book/:id
 */
-
-/* Node modules */
 import React from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { browserHistory } from 'react-router';
+import PropTypes from 'prop-types';
+import Router, { withRouter } from 'next/router';
+import {
+	getAnalyticsFlowType,
+	getCurrentBookingStage,
+	hasValidPax,
+} from 'Utils/bookingFlowUtils';
 /* Util functions */
-import StateUtils from 'Utils/stateUtils';
-import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
 import ProductUtils from 'Utils/productUtils';
 import PaymentUtils from 'Utils/paymentUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import PlatformUtils from 'Utils/platformUtils';
-import Analytics from 'Utils/analytics';
-/* HOC */
-import asDesktopServerPage from 'Server/desktop/asDesktopServerPage';
-import asMobileServerPage from 'Server/mobile/asMobileServerPage';
+import {
+	sendVariableToDataLayer,
+	setBookingFlowVariablesInDataLayer,
+	trackEvent,
+} from 'Utils/analytics';
+import DateUtils from 'Utils/dateUtils';
 /* Thunks */
-import { fetchProduct } from 'Thunks/product';
-import { fetchCities } from 'Thunks/city';
 /* Actions */
-import { changePage } from 'Actions/page';
-import { resetBookingStore } from 'Actions/booking';
-import { changeCity } from 'Actions/city';
 /* Constants */
 import {
-	BOOKING_FLOW_STAGES_WITH_HEADER,
 	CUSTOM_DIMENSIONS_KEYS,
-	PAGE_TYPES,
+	FLEXIBLE_START_TIME,
+	PAYMENT_GATEWAY_TYPE,
 	POST_CHECKOUT_STAGES,
 } from 'Constants/constants';
-/* Components */
 import CustomHeader from 'Components/mobile/customHeader';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
-import loaderUntilDeferred from 'Components/core/common/loaderUntilDeferred';
-import PageLoader from 'Components/core/common/pageLoader';
 
 class BookingFlowEntry extends React.Component {
 	static propTypes = {
@@ -53,73 +48,89 @@ class BookingFlowEntry extends React.Component {
 		location: PropTypes.object,
 		params: PropTypes.object,
 		userGeoLocation: PropTypes.object,
-		paymentGateway: PropTypes.string,
+		paymentGatewayType: PropTypes.string,
+		paymentGatewayKey: PropTypes.string,
 		onBookingFlowMount: PropTypes.func.isRequired,
 		onTimeListClose: PropTypes.func.isRequired,
 		onCheckApplePayAvailability: PropTypes.func.isRequired,
+		fetchPaymentGateway: PropTypes.func.isRequired,
 	};
 
 	componentDidMount() {
 		const {
-			product,
 			onBookingFlowMount,
-			paymentGateway,
-			currencyCode,
+			paymentGatewayType,
+			paymentGatewayKey,
+			params: { id },
 		} = this.props;
-		onBookingFlowMount(product);
+		onBookingFlowMount(id);
 		this.updateDocumentTitle();
-		if (paymentGateway) {
+		if (paymentGatewayType) {
 			PaymentUtils.loadPaymentGateway(
-				paymentGateway,
+				paymentGatewayType,
+				paymentGatewayKey,
 				this.onPaymentGatewayLoaded,
 			);
 		}
-		Analytics.setBookingFlowVariablesInDataLayer(product, currencyCode);
 	}
 
 	componentDidUpdate(prevProps) {
-		const { paymentGateway, userGeoLocation } = this.props;
+		const {
+			product,
+			pricing,
+			currencyCode,
+			paymentGatewayType,
+			paymentGatewayKey,
+			userGeoLocation,
+		} = this.props;
 		if (prevProps.userGeoLocation !== userGeoLocation) {
 			const { userCountryCode } = userGeoLocation;
 			if (userCountryCode) {
-				Analytics.sendVariableToDataLayer({
+				sendVariableToDataLayer({
 					name: CUSTOM_DIMENSIONS_KEYS.TRAFFIC_ORIGIN_COUNTRY,
 					value: userCountryCode,
 				});
 			}
 		}
-		if (!prevProps.paymentGateway && paymentGateway) {
+		if (product && prevProps.product !== product && !paymentGatewayType) {
+			this.postProductFetch();
+		}
+		this.sendAnalyticsEvents(prevProps.booking);
+		if (!prevProps.paymentGatewayType && paymentGatewayType) {
 			PaymentUtils.loadPaymentGateway(
-				paymentGateway,
+				paymentGatewayType,
+				paymentGatewayKey,
 				this.onPaymentGatewayLoaded,
 			);
 		}
 	}
 
 	componentWillUnmount() {
-		const { paymentGateway } = this.props;
-		if (paymentGateway) {
+		const { paymentGatewayType } = this.props;
+		if (paymentGatewayType) {
 			PaymentUtils.removeLoadListener(
-				paymentGateway,
+				paymentGatewayType,
 				this.onPaymentGatewayLoaded,
 			);
 		}
 	}
 
 	onPaymentGatewayLoaded = () => {
-		const { paymentGateway, onCheckApplePayAvailability } = this.props;
-		onCheckApplePayAvailability(paymentGateway);
+		const { paymentGatewayType, onCheckApplePayAvailability } = this.props;
+		if (paymentGatewayType === PAYMENT_GATEWAY_TYPE.STRIPE) {
+			onCheckApplePayAvailability();
+		}
 	};
 
-	getMobileBookingFlowHeader = stage => {
-		const { product, pricing, booking, host } = this.props;
+	getMobileBookingFlowHeader = () => {
+		const { product, pricing, booking, host, location } = this.props;
 		const { name: headerTitle } = product;
-		// Don't show the header on the microauth page and on the confirmation page.
-		if (!stage || !pricing) return null;
-		if (POST_CHECKOUT_STAGES.includes(stage)) return null;
+		const stage = getCurrentBookingStage(location);
+		if (!pricing || !stage || POST_CHECKOUT_STAGES.includes(stage))
+			return null;
 		return (
 			<CustomHeader
-				onSVGClick={() => browserHistory.goBack()}
+				onSVGClick={() => Router.back()}
 				className='booking-flow-header'
 				svgSymbolId='rightArrow'
 			>
@@ -134,8 +145,16 @@ class BookingFlowEntry extends React.Component {
 		);
 	};
 
-	shouldShowDesktopHeader = stage =>
-		BOOKING_FLOW_STAGES_WITH_HEADER.includes(stage);
+	postProductFetch = () => {
+		const {
+			product,
+			pricing,
+			fetchPaymentGateway,
+			currencyCode,
+		} = this.props;
+		fetchPaymentGateway(ProductUtils.getTourCountryCode(product));
+		setBookingFlowVariablesInDataLayer(product, pricing, currencyCode);
+	};
 
 	updateDocumentTitle = () => {
 		const { product } = this.props;
@@ -143,65 +162,89 @@ class BookingFlowEntry extends React.Component {
 			ProductUtils.getProductPageTitle(product) || document.title;
 	};
 
+	sendAnalyticsEvents = prevBooking => {
+		const {
+			citiesMap,
+			product,
+			pricing,
+			booking: {
+				id,
+				selectedDate: date,
+				selectedTime: time,
+				selectedTourId: tourId,
+				selectionMap,
+				groupSize,
+			},
+		} = this.props;
+		if (!pricing) return;
+		const {
+			selectedDate: prevDate,
+			selectedTime: prevTime,
+			selectedTourId: prevTourId,
+			selectionMap: prevSelectionMap,
+			groupSize: prevGroupSize,
+		} = prevBooking;
+		const flowType = getAnalyticsFlowType(pricing);
+		if (date && date !== prevDate) {
+			const timeZone = citiesMap.getIn([
+				ProductUtils.getTourCityCode(product),
+				'timeZone',
+			]);
+			trackEvent({
+				eventName: 'Experience Date Selected',
+				'Tour Group ID': Number(id),
+				'Flow Type': flowType,
+				'Experience Date': date,
+				'Lead Time Days': DateUtils.computeDaysTillExperience(
+					date,
+					timeZone,
+				),
+			});
+		}
+		if (time && time !== FLEXIBLE_START_TIME && time !== prevTime) {
+			trackEvent({
+				eventName: 'Experience Time Selected',
+				'Tour Group ID': Number(id),
+				'Flow Type': flowType,
+				'Experience Time': time,
+			});
+		}
+		if (tourId && tourId !== prevTourId) {
+			trackEvent({
+				eventName: 'Experience Variant Selected',
+				'Tour Group ID': Number(id),
+				'Flow Type': flowType,
+				'Experience Variant ID': Number(tourId),
+			});
+		}
+		if (
+			hasValidPax({ selectionMap, groupSize }) &&
+			(selectionMap !== prevSelectionMap || groupSize !== prevGroupSize)
+		) {
+			trackEvent({
+				eventName: 'Experience Pax Updated',
+				'Tour Group ID': Number(id),
+				'Flow Type': flowType,
+				'Is Group': !!groupSize,
+			});
+		}
+	};
+
 	render() {
-		const { location, children } = this.props;
-		const stage = BookingFlowUtils.getCurrentBookingStage(location);
+		const { children } = this.props;
 		return PlatformUtils.isDesktop() ? (
 			<div>{children}</div>
 		) : (
 			<div className='booking-flow-entry-wrapper'>
-				{this.getMobileBookingFlowHeader(stage)}
+				{this.getMobileBookingFlowHeader()}
 				{children}
 			</div>
 		);
 	}
 }
 
-const fetchData = ({ store, params, cookies }) =>
-	Promise.all([
-		store.dispatch(resetBookingStore({ id: params.id })),
-		store.dispatch(changePage(PAGE_TYPES.BOOKING)),
-		store.dispatch(fetchProduct({ id: params.id, lang: params.lang })),
-		store.dispatch(fetchCities()),
-	]).then(() => {
-		store.dispatch(
-			changeCity({
-				cityCode: StateUtils.getProduct(
-					store.getState(),
-					params.id,
-				).getIn(['city', 'code']),
-				cookies,
-			}),
-		);
-	});
+const BookingFlowEntryPage = withRouter(
+	connect(mapStateToProps, mapDispatchToProps)(BookingFlowEntry),
+);
 
-const prePush = pageInfo => BookingFlowUtils.checkForRedirect(pageInfo);
-
-// TODO: Check for 404 first and then try fetching data
-const preRender = pageInfo => fetchData(pageInfo);
-
-const isNoIndex = () => true;
-
-const connectWithStore = connect(mapStateToProps, mapDispatchToProps);
-
-const serverFunctions = {
-	getTitle: BookingFlowUtils.getTitle,
-	getMetaDescription: BookingFlowUtils.getMetaDescription,
-	getCanonicalUrl: BookingFlowUtils.getCanonicalUrl,
-	prePush,
-	preRender,
-	isNoIndex,
-};
-
-const desktopServerPage = asDesktopServerPage(serverFunctions);
-
-const mobileServerPage = asMobileServerPage(serverFunctions);
-
-const makeBookingFlowPage = comp =>
-	PlatformUtils.isDesktop()
-		? desktopServerPage(connectWithStore(comp))
-		: mobileServerPage(connectWithStore(comp));
-
-const BookingFlowEntryPage = makeBookingFlowPage(BookingFlowEntry);
-
-export default loaderUntilDeferred(BookingFlowEntryPage, PageLoader, true);
+export default BookingFlowEntryPage;

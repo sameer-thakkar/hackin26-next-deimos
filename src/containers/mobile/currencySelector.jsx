@@ -2,14 +2,14 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { fromJS, Map } from 'immutable';
-import { Cookies, withCookies } from 'react-cookie';
+import withCookies from 'HOC/withCookies';
 import { changeCurrency } from 'Actions/currency';
 import { CURRENCY_CODES } from 'Constants/constants';
 import StateUtils from 'Utils/stateUtils';
-import SelectorModal from 'Components/core/mobile/selectorModal';
+import SelectorModal from 'Components/mobile/selectorModal';
 import SelectionListItem from 'Models/selectionListItem';
 import Gen from 'Utils/gen';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 import { strings } from 'Constants/strings';
 
 class CurrencySelectorElements extends React.Component {
@@ -18,7 +18,7 @@ class CurrencySelectorElements extends React.Component {
 		onCurrencySelected: PropTypes.func.isRequired,
 		deactivateModal: PropTypes.func,
 		currencyCode: PropTypes.string,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
 	};
 
 	getSelectionList = () => {
@@ -35,11 +35,11 @@ class CurrencySelectorElements extends React.Component {
 				code.trim() === localSymbol.trim()
 					? code.trim()
 					: `${code.trim()} ${localSymbol.trim()}`;
-			return new SelectionListItem(
+			return (
 				fromJS({
 					selectionText: `${currencyName} (${symbolString})`,
 					selectionCode: code,
-				}),
+				})
 			);
 		});
 	};

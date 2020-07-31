@@ -8,27 +8,33 @@ import { changeCity } from 'Actions/city';
 import { fetchCategoryFeed } from 'Thunks/feed';
 import CategoryCard from 'Components/mobile/categoryCard';
 import ProductCardGrid from 'Components/mobile/productCardGrid';
-import { PAGE_TYPES, SAFETY_BANNERS_TYPE } from 'Constants/constants';
+import {
+	COLLECTION_TYPE,
+	PAGE_TYPE,
+	SAFETY_BANNERS_TYPE,
+} from 'Constants/constants';
 import { fetchCities } from 'Thunks/city';
 import { fetchProductList } from 'Thunks/productList';
 import { changePage } from 'Actions/page';
-import Analytics from 'Utils/analytics';
 import StateUtils from 'Utils/stateUtils';
 import CategoryUtils from 'Utils/categoryUtils';
 import { scrollTo } from 'Utils/scrollUtils';
 import Heading from 'Components/common/heading';
 import CategoryTopCard from 'Components/common/categoryTopCard';
-import PageLoader from 'Components/core/common/pageLoader';
+import PageLoader from 'Components/common/pageLoader';
 import ExpandedCategory from 'Components/mobile/expandedCategory';
 import UserStoriesList from './userStories';
-import AnalyticsUtils from 'Utils/analyticsUtils';
+import {
+	getTopProductIds,
+	storeLastVisitedCategory,
+	trackPageView,
+} from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { strings } from 'Constants/strings';
 import { getWebPathString } from 'Utils/urlUtils';
 import SafeBanner from 'Components/common/safeBanner';
-import Conditional from 'Components/core/common/conditional';
+import Conditional from 'Components/common/conditional';
 import CategoryLongForm from 'Components/common/categoryLongForm';
-
 
 export class SuperCategoryPageElements extends React.Component {
 	static propTypes = {
@@ -50,6 +56,10 @@ export class SuperCategoryPageElements extends React.Component {
 		prismicCategoryContent: PropTypes.object,
 	};
 
+	state = {
+		sentPageViewEvent: false,
+	};
+
 	componentDidMount() {
 		const {
 			cookies,
@@ -58,12 +68,10 @@ export class SuperCategoryPageElements extends React.Component {
 			fetchSuperCategory,
 			onSuperCategoryChange,
 		} = this.props;
-		this.sendPageView();
 		if (categoryId) fetchSuperCategory(categoryId);
 		if (superCategory) onSuperCategoryChange({ superCategory, cookies });
 		this.setLastVisitedCategory(superCategory);
-		// Analytics Mobile Events # Category Viewed
-		this.sendAnalyticsEvent();
+		this.sendPageViewEvent();
 	}
 
 	componentDidUpdate(prevProps) {
@@ -73,7 +81,6 @@ export class SuperCategoryPageElements extends React.Component {
 			superCategory,
 			fetchSuperCategory,
 			onSuperCategoryChange,
-			productIds,
 		} = this.props;
 		if (prevProps.categoryId !== categoryId && categoryId)
 			fetchSuperCategory(categoryId);
@@ -82,9 +89,6 @@ export class SuperCategoryPageElements extends React.Component {
 			this.setLastVisitedCategory(superCategory);
 			onSuperCategoryChange({ superCategory, cookies });
 			scrollTo();
-		}
-		if (prevProps.productIds !== productIds) {
-			this.sendAnalyticsEvent();
 		}
 	}
 
@@ -167,7 +171,7 @@ export class SuperCategoryPageElements extends React.Component {
 
 	setLastVisitedCategory = category => {
 		if (category) {
-			AnalyticsUtils.storeLastVisitedCategory(category);
+			storeLastVisitedCategory(category);
 		}
 	};
 
@@ -183,24 +187,16 @@ export class SuperCategoryPageElements extends React.Component {
 		}
 	};
 
-	sendPageView = () => {
-		Analytics.sendPageView({
-			pageType: Analytics.PageTypes.SUPER_CATEGORY_SCREEN,
-		});
-	};
-
-	sendAnalyticsEvent = () => {
+	sendPageViewEvent = () => {
 		const { productIds, categoryId } = this.props;
-		const top10Products = AnalyticsUtils.getTopProductIds(productIds);
-		// Analytics Mobile Events # Category Viewed
-		if (Array.isArray(top10Products) && top10Products.length) {
-			Analytics.trackEvent({
-				eventName: 'Category Viewed',
-				pageType: 'superCategory',
-				categoryId,
-				top10Products,
-			});
-		}
+		const top10Products = getTopProductIds(productIds);
+		trackPageView({
+			pageType: PAGE_TYPE.COLLECTION,
+			'Collection Type': COLLECTION_TYPE.SUPER_CATEGORY,
+			'Category Id': categoryId,
+			...(Array.isArray(top10Products) &&
+				top10Products.length && { 'Top 10 Products': top10Products }),
+		});
 	};
 
 	componentName = 'super-category-page';
@@ -252,7 +248,10 @@ export class SuperCategoryPageElements extends React.Component {
 							horizontal={true}
 						/>
 					</div>
-					<UserStoriesList categoryId={categoryId} mode='CATEGORY_PAGE' />
+					<UserStoriesList
+						categoryId={categoryId}
+						mode='CATEGORY_PAGE'
+					/>
 					<div className='feed-container'>
 						<Heading
 							headingDesc='Browse by Categories'
@@ -344,7 +343,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	onSuperCategoryChange({ superCategory, cookies }) {
 		const { cityCode } = superCategory;
 		dispatch(changeCity({ cityCode, cookies }));
-		dispatch(changePage(PAGE_TYPES.TOUR_LIST));
+		dispatch(changePage(PAGE_TYPE.COLLECTION));
 		dispatch(
 			fetchCategoryFeed({
 				categoryId: superCategory.get('id'),
@@ -403,6 +402,7 @@ const fetchData = ({ store, location, params, cookies, req }) => {
 };
 
 const connectSuperCategoryPage = connect(mapStateToProps, mapDispatchToProps);
+
 const SuperCategoryPage = withRouter(
 	connectSuperCategoryPage(withCookies(SuperCategoryPageElements)),
 );

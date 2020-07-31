@@ -2,7 +2,7 @@ import { fromJS, List } from 'immutable';
 import {
 	BANNER_IMAGE_SIZE,
 	BANNER_TYPES,
-	PAGE_TYPES,
+	PAGE_TYPE,
 	PRODUCT_BANNER_SIZE,
 	STORE_ENTITY_TYPE,
 	STORE_JS_VERSION,
@@ -107,6 +107,7 @@ class Gen {
 		return Math.trunc(Math.round(num * precisionExp)) / precisionExp;
 	}
 
+	/* @deprecated */
 	static clone(obj) {
 		return fromJS(obj).toJS();
 	}
@@ -327,11 +328,7 @@ class Gen {
 			? node.getBoundingClientRect().left
 			: 0;
 
-	static takeOutKeys = obj =>
-		obj
-			.keySeq()
-			.sort()
-			.toArray();
+	static takeOutKeys = obj => obj.keySeq().sort().toArray();
 
 	static fromEntries = iterable =>
 		[...iterable].reduce(
@@ -346,7 +343,7 @@ class Gen {
 	}
 
 	static getBannerDimensions = pageType => {
-		if (pageType === PAGE_TYPES.PRODUCT) {
+		if (pageType === PAGE_TYPE.EXPERIENCE) {
 			const height = PRODUCT_BANNER_SIZE.HEIGHT;
 			const width = PRODUCT_BANNER_SIZE.WIDTH;
 			return { height, width };
@@ -358,13 +355,17 @@ class Gen {
 
 	static filterPredicateFactory = () => {
 		const searchResultsByQuery = {};
-		return ({ query, list }) => {
+		return results => {
+			const { query, list } = results;
 			if (searchResultsByQuery[query]) {
 				return searchResultsByQuery[query];
 			}
-			const filteredList = list.filter(({ selectionText }) =>
-				selectionText.toLowerCase().includes(query.toLowerCase()),
-			);
+			const filteredList = list.filter(listElement => {
+				const { selectionText } = listElement;
+				return selectionText
+					.toLowerCase()
+					.includes(query.toLowerCase());
+			});
 			searchResultsByQuery[query] = filteredList;
 			return filteredList;
 		};
@@ -382,20 +383,56 @@ class Gen {
 		return tags.reduce((tag, allTags) => `${allTags} \n ${tag}`, '');
 	};
 
-	static getFirstOccurringDate(datesArray){
-		if(datesArray && datesArray.length === 0)return null;
+	static getFirstOccurringDate(datesArray) {
+		if (datesArray && datesArray.length === 0) return null;
 		let closestDateIndex = 0;
 		let closestDate = Infinity;
 		datesArray.forEach((date, i) => {
 			const dateObj = Date.now(date);
-			if(dateObj < closestDate){
+			if (dateObj < closestDate) {
 				closestDate = dateObj;
 				closestDateIndex = i;
 			}
 		});
-		return DateUtils.format(DateUtils.localDateToJsDate(datesArray[closestDateIndex]),
-			'mmmm d, yyyy') ;
+		return DateUtils.format(
+			DateUtils.localDateToJsDate(datesArray[closestDateIndex]),
+			'mmmm d, yyyy',
+		);
+	}
+
+	static ifIntersectionBetweenArraysExists(a, b) {
+		return [...new Set(a)].filter(x => new Set(b).has(x)).length > 0;
+	}
+
+	static removeSubArrayFromArray(a, b) {
+		return Array.from(
+			new Set([...new Set(a)].filter(x => !new Set(b).has(x))),
+		);
 	}
 }
 
 export default Gen;
+
+export const getBookingHeaderHeight = () => {
+	const headerNode = document.getElementsByClassName(
+		'header-component-wrapper',
+	)[0];
+	return headerNode.offsetHeight;
+};
+
+export const getMobileHeaderHeight = () => {
+	const headerNode = document.querySelector('.mobile-header');
+	return headerNode.offsetHeight;
+};
+
+export const checkIfClassNameExistsInList = (list = [], className) => {
+	let result = false;
+	list.forEach(node => {
+		result = !!(
+			node &&
+			node.className &&
+			String(node.className).trim() === className
+		);
+	});
+	return result;
+};

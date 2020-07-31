@@ -1,13 +1,13 @@
 import React from 'react';
 import Link from 'next/link';
 import PropTypes from 'prop-types';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { getBaseUrl } from 'Utils/urlUtils';
-import EmbedSVG from 'Components/core/common/embedSVG';
+import EmbedSVG from '../common/embedSVG';
 import { strings } from 'Constants/strings';
 import Gen from 'Utils/gen';
-import Analytics from 'Utils/analytics';
-import giftWrapperSVG from 'Static/svg/giftWrapper';
+import GiftWrapperSVG from 'Static/svg/giftWrapper.svg';
+import { trackEvent } from 'Utils/analytics';
 import { CITIES } from 'Constants/constants';
 
 class FreeTourSection extends React.Component {
@@ -22,7 +22,7 @@ class FreeTourSection extends React.Component {
 			freeTourInfo: { id, code },
 			orderId,
 		} = this.props;
-		Analytics.trackEvent({
+		trackEvent({
 			eventName: 'FreeTour Section Viewed',
 			FTCouponCode: code,
 			FTTourGroupId: id,
@@ -61,7 +61,7 @@ class FreeTourSection extends React.Component {
 					</div>
 					<div className='right'>
 						<EmbedSVG
-							path={giftWrapperSVG}
+							path={GiftWrapperSVG}
 							symbolID='gift-wrapper-mobile'
 						/>
 					</div>

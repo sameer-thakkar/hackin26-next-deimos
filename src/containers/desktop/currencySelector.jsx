@@ -5,10 +5,10 @@ import { Map } from 'immutable';
 import { changeCurrency } from 'Actions/currency';
 import { CURRENCY_CODES } from 'Constants/constants';
 import StateUtils from 'Utils/stateUtils';
-import EmbedSVG from 'Components/core/common/embedSVG';
+import EmbedSVG from 'Components/common/embedSVG';
 import { strings } from 'Constants/strings';
 import alertSVG from 'Static/svg/alert.svg';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 class CurrencySelectorElements extends React.PureComponent {
 	static propTypes = {

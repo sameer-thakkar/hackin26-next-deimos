@@ -33,7 +33,7 @@ const CardText = styled.div`
 `;
 
 const filterTours = ({ tours, filter }) => {
-	return tours.filter((item) => {
+	return tours.filter(item => {
 		if (
 			filter.category.value === 'All' ||
 			item.fields.Category.includes(filter.category.value)
@@ -53,13 +53,13 @@ const SimpleCarousel = ({ tours = [], isMobile }) => {
 		setCurrentTours(filterTours({ tours, filter }));
 	}, [setCurrentTours, filter, tours]);
 
-	let categories = tours.map((item) => {
+	let categories = tours.map(item => {
 		return item.fields.Category;
 	});
 
 	// Removing duplicates and sorting categories
 	categories = Array.from(new Set(categories.flat()))
-		.filter((x) => x)
+		.filter(x => x)
 		.sort();
 
 	const cards = currentTours.map((tour, index) => {
@@ -105,14 +105,14 @@ const SimpleCarousel = ({ tours = [], isMobile }) => {
 				<Select
 					isSearchable={false}
 					options={[
-						...categories.map((category) => ({
+						...categories.map(category => ({
 							label: category,
 							value: category,
 						})),
 						{ label: 'All', value: 'All' },
 					]}
 					size={2}
-					handleChange={(selected) => {
+					handleChange={selected => {
 						setFilter({
 							category: selected,
 						});

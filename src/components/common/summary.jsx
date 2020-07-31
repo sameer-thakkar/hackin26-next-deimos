@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import ReadMoreBox from '../core/common/readMoreBox';
+import ReadMoreBox from './readMoreBox';
 import HtmlSection from './htmlSection';
 import PlatformUtils from 'Utils/platformUtils';
 

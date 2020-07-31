@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
-import Modal from '../core/common/modal';
-import Button from '../core/common/button';
+import Modal from './modal';
+import Button from './button';
 import LocalStore from 'Utils/localStoreUtils';
 import DropDownSelector from './dropDownSelector';
 import { updateUserAttributes } from 'Actions/user';

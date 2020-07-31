@@ -6,13 +6,12 @@ import { connect } from 'react-redux';
 import { changePage } from 'Actions/page';
 import { createWishlist, fetchUserWishlists } from 'Thunks/wishlist';
 import { fetchCities } from 'Thunks/city';
-import { PAGE_TYPES } from 'Constants/constants';
-import SectionHeader from 'Components/core/common/sectionHeader';
-import Button from 'Components/core/common/button';
-import TextInputBox from 'Components/core/common/textInputBox';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import { PAGE_TYPE } from 'Constants/constants';
+import SectionHeader from 'Components/common/sectionHeader';
+import Button from 'Components/common/button';
+import TextInputBox from 'Components/common/textInputBox';
+import EmbedSvg from 'Components/common/embedSVG';
 import WishlistCard from 'Components/common/wishlistCard';
-import Analytics from 'Utils/analytics';
 import StateUtils from 'Utils/stateUtils';
 
 class UserWishlistPageElements extends React.Component {
@@ -22,9 +21,6 @@ class UserWishlistPageElements extends React.Component {
 	};
 
 	componentDidMount() {
-		Analytics.sendPageView({
-			pageType: Analytics.PageTypes.USER_WISHLISTS_PAGE,
-		});
 		const {
 			params: { userId },
 			onMountDispatch,
@@ -123,6 +119,7 @@ class UserWishlistPageElements extends React.Component {
 								linkTo={`/wishlists/${userId}/${userWishlistIds.get(
 									i,
 								)}`}
+								linkHref={'/wishlists/[userId]/[wishlistId]'}
 								wishlist={w}
 								imageUrl={imageUrl}
 							/>
@@ -194,7 +191,7 @@ const mapStateToProps = state => ({
 
 const mapDispatchToProps = dispatch => ({
 	onMountDispatch(userId) {
-		dispatch(changePage(PAGE_TYPES.USER_WISHLIST));
+		dispatch(changePage(PAGE_TYPE.WISHLIST));
 		dispatch(fetchCities());
 		dispatch(fetchUserWishlists(userId));
 	},
@@ -204,7 +201,9 @@ const mapDispatchToProps = dispatch => ({
 });
 
 const connectUserWishlistPage = connect(mapStateToProps, mapDispatchToProps);
+
 const createUserWishlistPage = comp => connectUserWishlistPage(comp);
+
 const UserWishlistPage = createUserWishlistPage(UserWishlistPageElements);
 
 export default UserWishlistPage;

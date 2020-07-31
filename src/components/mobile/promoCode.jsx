@@ -1,37 +1,28 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Cookies, withCookies } from 'react-cookie';
-import LoginModal from 'Components/common/infoCaptureModal';
+import withCookies from 'HOC/withCookies';
+import LoginModal from '../common/infoCaptureModal';
 import { strings } from 'Constants/strings';
-import EnvUtils from 'Utils/envUtils';
-import Button from 'Components/core/common/button';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import TextInput from 'Components/core/common/textInput';
+import Button from '../common/button';
+import LSpan from '../common/localizedTags/localizedSpan';
+import TextInput from '../common/textInput';
 import { isAffiliate } from 'Utils/conciergeUtils';
-import {
-	getBreakup,
-	getCouponCashbackAmount,
-	getCouponError,
-	getDiscount,
-} from 'Utils/breakupUtils';
+import { getBreakup, getCouponError, getDiscount } from 'Utils/breakupUtils';
 import PromoUtils from 'Utils/promoUtils';
-import Gen from 'Utils/gen';
-import Analytics from 'Utils/analytics';
-import Conditional from 'Components/core/common/conditional';
-
-if (!EnvUtils.isServer()) {
-	require('Less/mobile/booking-summary-promo-code.less');
-}
+import { trackEvent } from 'Utils/analytics';
+import Conditional from '../common/conditional';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 
 class PromoCode extends React.Component {
 	static propTypes = {
 		product: PropTypes.object,
 		booking: PropTypes.object,
+		pricing: PropTypes.object,
 		user: PropTypes.object,
 		onSetPromoCode: PropTypes.func.isRequired,
 		onPromoCodeApply: PropTypes.func.isRequired,
 		onPromoCodeInputChange: PropTypes.func.isRequired,
-		cookies: PropTypes.instanceOf(Cookies).isRequired,
+		cookies: PropTypes.object.isRequired,
 	};
 
 	state = {
@@ -197,49 +188,32 @@ class PromoCode extends React.Component {
 	};
 
 	sendAnalyticsEvent = () => {
-		const { booking, product } = this.props;
-		const { id, selectedDate, selectedTime, selectedTourId } = booking;
+		const { booking, pricing } = this.props;
+		const { id } = booking;
 		const breakup = getBreakup(booking);
 		const isApplied = PromoUtils.getIsApplied(booking);
 		const couponError = getCouponError(breakup);
 		const promoCode = PromoUtils.getPromoCode(booking);
-		const discount = getDiscount(breakup);
-		const currency = product.get('currency');
-		const couponCashback = getCouponCashbackAmount(breakup);
-		const discountAsString = Gen.formatPrice(discount, currency);
-		const couponCashbackAsString = Gen.formatPrice(
-			couponCashback,
-			currency,
-		);
+		const flowType = getAnalyticsFlowType(pricing);
 		const errorMessage =
 			couponError && couponError.getIn(['error', 'message']);
 		const errorCode = couponError && couponError.getIn(['error', 'code']);
 		if (isApplied) {
-			// Analytics Mobile Events # Coupon Successful : Variant/ SeatMap Flow
-			Analytics.trackEvent({
-				eventName: 'Coupon Successful',
-				tourGroupID: id,
-				date: selectedDate,
-				time: selectedTime,
-				variantId: selectedTourId,
-				couponCode: promoCode,
-				couponType: couponCashback ? 'CASHBACK' : 'DISCOUNT',
-				couponValue: couponCashback
-					? couponCashbackAsString
-					: discountAsString,
+			trackEvent({
+				eventName: 'Coupon Applied',
+				'Tour Group ID': id,
+				'Coupon Code': promoCode,
+				'Flow Type': flowType,
+				'Discount Value': getDiscount(breakup),
 			});
 		} else if (couponError) {
-			// Analytics Mobile Events # Coupon Failed : Variant/SeatMap Flow
-			Analytics.trackEvent({
+			trackEvent({
 				eventName: 'Coupon Failed',
-				tourGroupID: id,
-				date: selectedDate,
-				time: selectedTime,
-				variantId: selectedTourId,
-				couponCode: promoCode,
-				couponType: couponCashback ? 'CASHBACK' : 'DISCOUNT',
-				errorCode,
-				errorMessage,
+				'Tour Group ID': id,
+				'Coupon Code': promoCode,
+				'Flow Type': flowType,
+				'Error Code': errorCode,
+				'Error Reason': errorMessage,
 			});
 		}
 	};

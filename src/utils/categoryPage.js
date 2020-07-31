@@ -1,8 +1,8 @@
 import List from 'immutable';
 import { strings } from 'Constants/strings';
-import CategoryUtils from 'Utils/categoryUtils';
-import { getBaseUrl, getWebPathString } from 'Utils/urlUtils';
-import StateUtils from 'Utils/stateUtils';
+import CategoryUtils from './categoryUtils';
+import { getBaseUrl, getWebPathString } from './urlUtils';
+import StateUtils from './stateUtils';
 
 // To be called from server end
 const getTitle = ({ store, params, location }) => {

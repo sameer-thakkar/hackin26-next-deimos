@@ -1,9 +1,9 @@
 import React from 'react';
 import Link from 'next/link';
 import PropTypes from 'prop-types';
-import Image from 'Components/core/common/image';
+import Image from '../common/image';
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 
 // if (!EnvUtils.isServer()) {
 // 	require('Less/mobile/intermiles.less');

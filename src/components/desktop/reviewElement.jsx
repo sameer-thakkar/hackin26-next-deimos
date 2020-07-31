@@ -1,10 +1,10 @@
 import React from 'react';
 import Rating from '../common/rating';
 import ReviewElementBase from '../common/reviewElement';
-import Image from '../core/common/lazyImage';
+import Image from '../common/lazyImage';
 import DateUtils from 'Utils/dateUtils';
 import { strings } from 'Constants/strings';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 
 export default class ReviewElement extends ReviewElementBase {
 	getReviewTime = () => DateUtils.format(this.props.reviewTime, 'mmmm, yyyy');
@@ -26,7 +26,7 @@ export default class ReviewElement extends ReviewElementBase {
 					<Rating value={this.props.rating} />
 					<LSpan className='review-time'>
 						{strings.formatString(
-							strings.RP_REVIEWD_IN,
+							strings.RP_REVIEWED_IN,
 							this.getReviewTime(),
 						)}
 					</LSpan>

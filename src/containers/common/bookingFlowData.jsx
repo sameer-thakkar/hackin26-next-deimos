@@ -1,0 +1,360 @@
+/* Node Dependencies */
+import React from 'react';
+import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
+import Router, { withRouter } from 'next/router';
+
+/* Components */
+import PageLoader from 'Components/common/pageLoader';
+
+/* Redux Store/Thunks/Actions */
+import { fetchPricing } from 'Thunks/pricing';
+import { fetchProduct } from 'Thunks/product';
+import { checkApplePayAvailability } from 'Thunks/applePay';
+import { fetchPaymentGateway } from 'Thunks/paymentGateway';
+import {
+	setBookingDate,
+	setBookingTime,
+	setBookingTourId,
+} from 'Actions/booking';
+import {
+	setProductTypeAsDiscountedFuture,
+	setProductTypeAsSingleVariantDiscountedFuture,
+} from 'Actions/discountedFutures';
+
+/* Utilities */
+import StateUtils from 'Utils/stateUtils';
+import PaymentUtils from 'Utils/paymentUtils';
+import ProductUtils from 'Utils/productUtils';
+import {
+	getDiscountedFuturesBoolFromUrl,
+	getLocationObjectFromRouter,
+	getSourceFromUrl,
+} from 'Utils/urlUtils';
+import LocalStore from 'Utils/localStoreUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import {
+	bookingFlowPush,
+	getAnalyticsFlowType,
+	getCurrentBookingStage,
+	getDiscountedFuturesTours,
+	hasValidPax,
+} from 'Utils/bookingFlowUtils';
+import Gen from 'Utils/gen';
+import { trackEvent } from 'Utils/analytics';
+import DateUtils from 'Utils/dateUtils';
+
+/* Constants */
+import {
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_SUBSTAGE, DIGITAL_EXPERIENCE_CITY_CODE,
+	FLEXIBLE_START_TIME,
+	PAYMENT_GATEWAY_TYPE,
+	PLATFORM,
+	POST_CHECKOUT_STAGES,
+} from 'Constants/constants';
+import HelmetUtilities from 'Utils/helmetUtils';
+import CustomHeader from 'Components/mobile/customHeader';
+import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
+
+class BookingFlowData extends React.Component {
+	state = {
+		isDataLoaded: false,
+		sentVariantSelectedEvent: false,
+	};
+
+	componentDidMount() {
+		const {
+			id,
+			pricing,
+			product,
+			paymentGatewayType,
+			paymentGatewayKey,
+			onFetchPricing,
+			currentCityCode
+		} = this.props;
+		window.scrollTo(0, 0);
+		this.updateDocumentTitle();
+		if(currentCityCode !== DIGITAL_EXPERIENCE_CITY_CODE) {
+			onFetchPricing(id);
+		}
+		if (paymentGatewayType) {
+			PaymentUtils.loadPaymentGateway(
+				paymentGatewayType,
+				paymentGatewayKey,
+				this.onPaymentGatewayLoaded,
+			);
+		}
+		if (pricing && product) {
+			this.setState(
+				{
+					isDataLoaded: true,
+				},
+				() => {
+					this.postProductFetch();
+					this.hydrateBookingStore();
+				},
+			);
+		}
+	}
+
+	componentDidUpdate(prevProps) {
+		const {
+			paymentGatewayType,
+			paymentGatewayKey,
+			product,
+			pricing,
+			citiesMap,
+		} = this.props;
+		if (product && pricing && citiesMap) {
+			this.sendAnalyticsEvents(prevProps.booking);
+		}
+		if (!prevProps.paymentGatewayType && paymentGatewayType) {
+			PaymentUtils.loadPaymentGateway(
+				paymentGatewayType,
+				paymentGatewayKey,
+				this.onPaymentGatewayLoaded,
+			);
+		}
+	}
+
+	sendAnalyticsEvents = prevBooking => {
+		const {
+			citiesMap,
+			product,
+			pricing,
+			booking: {
+				id,
+				selectedDate: date,
+				selectedTime: time,
+				selectedTourId: tourId,
+				selectionMap,
+				groupSize,
+			},
+		} = this.props;
+		if (!pricing) return;
+		const {
+			selectedDate: prevDate,
+			selectedTime: prevTime,
+			selectionMap: prevSelectionMap,
+			groupSize: prevGroupSize,
+		} = prevBooking;
+		const { sentVariantSelectedEvent } = this.state;
+		const flowType = getAnalyticsFlowType(pricing);
+		if (date && date !== prevDate) {
+			const timeZone = citiesMap.getIn([
+				ProductUtils.getTourCityCode(product),
+				'timeZone',
+			]);
+			trackEvent({
+				eventName: 'Experience Date Selected',
+				'Tour Group ID': Number(id),
+				'Flow Type': flowType,
+				'Experience Date': date,
+				'Lead Time Days': DateUtils.computeDaysTillExperience(
+					date,
+					timeZone,
+				),
+			});
+		}
+		if (time && time !== FLEXIBLE_START_TIME && time !== prevTime) {
+			trackEvent({
+				eventName: 'Experience Time Selected',
+				'Tour Group ID': Number(id),
+				'Flow Type': flowType,
+				'Experience Time': time,
+			});
+		}
+		if (tourId && !sentVariantSelectedEvent) {
+			this.setState(
+				{
+					sentVariantSelectedEvent: true,
+				},
+				() => {
+					trackEvent({
+						eventName: 'Experience Variant Selected',
+						'Tour Group ID': Number(id),
+						'Flow Type': flowType,
+						'Experience Variant ID': Number(tourId),
+					});
+				},
+			);
+		}
+		if (
+			hasValidPax({ selectionMap, groupSize }) &&
+			(selectionMap !== prevSelectionMap || groupSize !== prevGroupSize)
+		) {
+			trackEvent({
+				eventName: 'Experience Pax Updated',
+				'Tour Group ID': Number(id),
+				'Flow Type': flowType,
+				'Is Group': !!groupSize,
+			});
+		}
+	};
+
+	updateDocumentTitle = () => {
+		const { product } = this.props;
+		document.title =
+			ProductUtils.getProductPageTitle(product) || document.title;
+	};
+
+	onPaymentGatewayLoaded = () => {
+		const { paymentGatewayType, onCheckApplePayAvailability } = this.props;
+		if (paymentGatewayType === PAYMENT_GATEWAY_TYPE.STRIPE) {
+			onCheckApplePayAvailability();
+		}
+	};
+
+	getMobileBookingFlowHeader = () => {
+		const { product, pricing, booking, host, location } = this.props;
+		const { name: headerTitle } = product;
+		const stage = getCurrentBookingStage(location);
+		if (!pricing || !stage || POST_CHECKOUT_STAGES.includes(stage))
+			return null;
+		return (
+			<CustomHeader
+				onSVGClick={() => Router.back()}
+				className='booking-flow-header'
+				svgSymbolId='rightArrow'
+			>
+				<BookingFlowHeader
+					title={headerTitle}
+					stage={stage}
+					pricing={pricing}
+					booking={booking}
+					host={host}
+				/>
+			</CustomHeader>
+		);
+	};
+
+	postProductFetch = () => {
+		const { product, onFetchPaymentGateway } = this.props;
+		onFetchPaymentGateway(ProductUtils.getTourCountryCode(product));
+	};
+
+	hydrateBookingStore = () => {
+		const { location } = this.props;
+		const source = getSourceFromUrl(location);
+		LocalStore.write(
+			PLATFORM.QUERY,
+			PlatformUtils.isApps(source) ? PLATFORM.APPS : PLATFORM.WEB,
+		);
+	};
+
+	render() {
+		const { isDataLoaded } = this.state;
+		const { children, helmetFunctions } = this.props;
+		if (!isDataLoaded) return <PageLoader />;
+		return PlatformUtils.isDesktop() ? (
+			<>
+				<HelmetUtilities {...helmetFunctions} />
+				<div>{children}</div>
+			</>
+		) : (
+			<div className='booking-flow-entry-wrapper'>
+				<HelmetUtilities {...helmetFunctions} />
+				{this.getMobileBookingFlowHeader()}
+				{children}
+			</div>
+		);
+	}
+}
+
+BookingFlowData.propTypes = {
+	id: PropTypes.string,
+	children: PropTypes.node,
+	pricing: PropTypes.object,
+	location: PropTypes.object,
+	booking: PropTypes.object.isRequired,
+	params: PropTypes.object.isRequired,
+	product: PropTypes.object.isRequired,
+	citiesMap: PropTypes.object,
+	onMountBookingFlow: PropTypes.func,
+	onFetchPricing: PropTypes.func,
+	onFetchProduct: PropTypes.func,
+	onFetchPaymentGateway: PropTypes.func,
+	onFetchCities: PropTypes.func,
+	paymentGatewayType: PropTypes.string,
+	paymentGatewayKey: PropTypes.string,
+	onCheckApplePayAvailability: PropTypes.func,
+	onSetProductTypeAsDiscountedFuture: PropTypes.func,
+	onSetSingleVariantDiscountedFutures: PropTypes.func,
+	onDateChange: PropTypes.func,
+	onTimeChange: PropTypes.func,
+	onVariantChange: PropTypes.func,
+	helmetFunctions: PropTypes.object,
+};
+
+const mapStateToProps = (state, ownProps) => {
+	const { query: params, pathname, asPath } = ownProps.router;
+	const { id } = params;
+	const location = getLocationObjectFromRouter(params, pathname, asPath);
+	const pricing = StateUtils.getPricing(state, id);
+	const product = StateUtils.getProduct(state, id);
+	const booking = StateUtils.getBooking(state, id);
+	const paymentGatewayType = StateUtils.getPaymentGatewayType(state);
+	const paymentGatewayKey = StateUtils.getPaymentGatewayKey(state);
+	const currentCityCode = state.get('city').get('currentCityCode');
+	const citiesMap = StateUtils.getCitiesMap(state);
+	const currencyCode =
+		StateUtils.getCurrentCurrency(state) ||
+		state.getIn([
+			'city',
+			'citiesMap',
+			currentCityCode,
+			'country',
+			'currency',
+			'code',
+		]);
+	return {
+		id,
+		params,
+		location,
+		pricing,
+		product,
+		paymentGatewayType,
+		paymentGatewayKey,
+		currencyCode,
+		booking,
+		citiesMap,
+		currentCityCode
+	};
+};
+
+const mapDispatchToProps = (dispatch, ownProps) => ({
+	onFetchPricing(id) {
+		dispatch(
+			fetchPricing({ productId: id, lang: ownProps.router.query.lang }),
+		);
+	},
+	onFetchProduct(id) {
+		dispatch(fetchProduct({ id, lang: ownProps.router.query.lang }));
+	},
+	onFetchPaymentGateway(country) {
+		dispatch(fetchPaymentGateway(country));
+	},
+	onCheckApplePayAvailability() {
+		dispatch(checkApplePayAvailability());
+	},
+	onDateChange({ id, date }) {
+		dispatch(setBookingDate({ id, date }));
+	},
+	onTimeChange({ id, time }) {
+		dispatch(setBookingTime({ id, time }));
+	},
+	onVariantChange({ id, variantId }) {
+		dispatch(setBookingTourId({ id, tourId: Number(variantId) }));
+	},
+	onSetProductTypeAsDiscountedFuture() {
+		dispatch(setProductTypeAsDiscountedFuture());
+	},
+	onSetSingleVariantDiscountedFutures() {
+		dispatch(setProductTypeAsSingleVariantDiscountedFuture());
+	},
+});
+
+export default withRouter(
+	connect(mapStateToProps, mapDispatchToProps)(BookingFlowData),
+);

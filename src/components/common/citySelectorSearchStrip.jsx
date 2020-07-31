@@ -1,19 +1,23 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { isWhitelabel } from 'Utils/hostUtils';
+import { connect } from 'react-redux';
+import withCookies from 'HOC/withCookies';
 import { getBaseHost } from 'Utils/urlUtils';
 import CitySelector from './citySelector';
-import Conditional from '../core/common/conditional';
+import Conditional from './conditional';
 import SearchBox from './searchBox';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
+import { getDomainConfig } from 'Utils/stateUtils';
 
-class CitySelectorSearchStrip extends React.PureComponent {
+class CitySelectorSearchStrip extends React.Component {
 	static propTypes = {
 		searchLocation: PropTypes.string.isRequired,
 		onCityChange: PropTypes.func,
 		shallNotTransit: PropTypes.bool,
 		host: PropTypes.string.isRequired,
+		showCitiesList: PropTypes.bool.isRequired,
+		showSearch: PropTypes.bool.isRequired,
 	};
 
 	static defaultProps = {
@@ -40,16 +44,16 @@ class CitySelectorSearchStrip extends React.PureComponent {
 
 	render() {
 		const {
-			host,
-			searchLocation,
-			shallNotTransit,
 			lang,
 			location,
 			query,
+			searchLocation,
+			shallNotTransit,
+			showCitiesList,
 		} = this.props;
 		return (
 			<div className='city-selector-search-strip'>
-				<Conditional if={!isWhitelabel({ host })}>
+				<Conditional if={showCitiesList}>
 					<CitySelector
 						onCitySelected={this.onCitySelected}
 						shallNotTransit={shallNotTransit}
@@ -71,4 +75,11 @@ class CitySelectorSearchStrip extends React.PureComponent {
 	}
 }
 
-export default CitySelectorSearchStrip;
+const mapStateToProps = state => ({
+	showCitiesList: getDomainConfig(state, ['showCitiesList']),
+	showSearch: getDomainConfig(state, ['showSearch']),
+});
+
+export default withCookies(
+	connect(mapStateToProps, null)(CitySelectorSearchStrip),
+);

@@ -3,10 +3,11 @@ import PersonNumberPicker from './personNumberPicker';
 import Gen from 'Utils/gen';
 import BookingUtils from 'Utils/bookingUtils';
 import PersonSelectionBase from '../common/personSelection';
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import Conditional from '../core/common/conditional';
+import Conditional from '../common/conditional';
 import { Container, TextBlock as Text } from '@headout/aer';
+
 export default class PersonSelection extends PersonSelectionBase {
 	getNonGroupComponents() {
 		const {
@@ -18,9 +19,10 @@ export default class PersonSelection extends PersonSelectionBase {
 		const originalPriceMap = this.getOriginalPriceMap();
 		return finalProfilePersons.map(
 			(
-				{ type, price, ageFrom, ageTo, displayName, description },
+				finalPricePerson,
 				index,
 			) => {
+				const { type, price, ageFrom, ageTo, displayName, description } = finalPricePerson;
 				const originalPrice = BookingUtils.getSelectedNumberFromMap(
 					type,
 					originalPriceMap,
@@ -74,11 +76,12 @@ export default class PersonSelection extends PersonSelectionBase {
 						style={{ marginTop: -24 }}
 					>
 						<LSpan>
-							{strings.formatString(
-								strings.CP_VALIDATION_TEXT,
-								minNumber,
-								minNumber > 1 ? 'tickets' : 'ticket',
-							)}
+							{minNumber > 1
+								? strings.formatString(
+										strings.CP_VALIDATION_TEXT.PLURAL,
+										minNumber,
+								  )
+								: strings.CP_VALIDATION_TEXT.SINGULAR}
 						</LSpan>
 					</Text>
 				</Conditional>

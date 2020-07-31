@@ -3,10 +3,10 @@ import Link from 'next/link';
 import ReviewsPageBase, { connectReviewsPage } from '../common/reviewsPage';
 import ReviewSection from 'Components/mobile/reviewSection';
 import ReviewUtils from 'Utils/reviewUtils';
-import PageLoader from 'Components/core/common/pageLoader';
+import PageLoader from 'Components/common/pageLoader';
 import ProductUtils from 'Utils/productUtils';
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import HelmetUtilities from 'Utils/helmetUtils';
 
 class ReviewsPageElements extends ReviewsPageBase {
@@ -59,7 +59,11 @@ class ReviewsPageElements extends ReviewsPageBase {
 							{name}
 						</h1>
 					</LSpan>
-					<Link prefetch={false} className='product-link' href={productLink}>
+					<Link
+						prefetch={false}
+						className='product-link'
+						href={productLink}
+					>
 						<a className='product-link'>
 							<span>{strings.BROWSE_PRODUCT}</span>
 						</a>

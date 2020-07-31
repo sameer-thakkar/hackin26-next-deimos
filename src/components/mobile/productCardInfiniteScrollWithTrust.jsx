@@ -3,10 +3,10 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 /* Comps */
 import ProductCardInfiniteScroll from './productCardInfiniteScroll';
-import OnVisible from 'Components/core/common/onVisible';
+import OnVisible from '../common/onVisible';
 import WhyHeadoutStrip from './whyHeadoutStrip';
 import CategoryReviews from 'Containers/mobile/categoryReviewHorizontal';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import StateUtils from 'Utils/stateUtils';
 
@@ -59,8 +59,9 @@ class ProductCardInfiniteScrollWithTrustElements extends ProductCardInfiniteScro
 			) : null;
 		return (
 			<div
-				className={`product-list-infinite-wrapper ${this.props
-					.className || ''}`}
+				className={`product-list-infinite-wrapper ${
+					this.props.className || ''
+				}`}
 			>
 				<div className='infinite-vertical-list'>
 					{productCardCompsWithTrust}

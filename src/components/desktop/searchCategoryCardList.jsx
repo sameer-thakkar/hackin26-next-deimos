@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import CategoryCard from '../common/categoryCard';
 import HorizontalScroll from '../common/horizontalScroll';
 import CategoryUtils from 'Utils/categoryUtils';
-import Analytics from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
 import { SEARCH_ENTITY_TYPE, SEARCH_EVENT } from 'Constants/constants';
 
 const SearchCategoryCardList = ({ categories, categoryClickTarget }) => {
@@ -20,7 +20,7 @@ const SearchCategoryCardList = ({ categories, categoryClickTarget }) => {
 				clickUrl={CategoryUtils.getCategoryUrl({ category })}
 				clickTarget={categoryClickTarget}
 				clickEvent={() => {
-					Analytics.trackEvent({
+					trackEvent({
 						eventName: SEARCH_EVENT.SEARCH_RESULTS_CLICKED,
 						entityType: SEARCH_ENTITY_TYPE.CATEGORY,
 						entityId: category.get('id'),

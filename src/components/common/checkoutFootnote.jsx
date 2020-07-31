@@ -1,50 +1,85 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { strings } from 'Constants/strings';
-import {
-	getBaseHostName,
+import Conditional from './conditional';
+import Checkbox from './checkbox';
+import StringUtils from 'Utils/stringUtils';
+import TermsSection from './termsSection';
+import PlatformUtils from 'Utils/platformUtils';
+import { getDomainConfig } from 'Utils/stateUtils';
+import { connect } from 'react-redux';
+import { showSubscriptionSectionOnBookingSummary } from 'Utils/checkoutScreenUtils';
+import { CREDITS_TERMS_AND_CONDITIONS_LINK } from 'Constants/constants';
+
+const CheckoutFootnote = ({
+	host,
+	checkboxState,
+	onCheckboxToggle,
 	showTermsSection,
 	showUserSubscriptionCheckbox,
-} from 'Utils/hostUtils';
-import Conditional from 'Components/core/common/conditional';
-import Checkbox from 'Components/common/checkbox';
-import StringUtils from 'Utils/stringUtils';
-import TermsSection from 'Components/common/termsSection';
-import PlatformUtils from 'Utils/platformUtils';
-
-const CheckoutFootnote = ({ host, checkboxState, onCheckboxToggle }) => (
-	<React.Fragment>
-		<Conditional
-			if={
-				PlatformUtils.isDesktop() &&
-				(showUserSubscriptionCheckbox({ host }) ||
-					showTermsSection({ host }))
-			}
-		>
-			<hr className='border-chalk mt-4' />
-		</Conditional>
-		<Conditional if={showUserSubscriptionCheckbox({ host })}>
-			<Checkbox
-				text={strings.formatString(
-					strings.CHECKOUT_PAGE.SUBSCRIBE_CHECKBOX,
-					StringUtils.capitalizeFirstLetter(
-						getBaseHostName({ host }),
-					),
-				)}
-				checked={checkboxState}
-				onToggle={onCheckboxToggle}
-			/>
-		</Conditional>
-		<Conditional if={showTermsSection({ host })}>
-			<TermsSection host={host} />
-		</Conditional>
-	</React.Fragment>
-);
+	domainLabel,
+	productTags,
+	isGiftCreditProduct,
+	isSelfCreditProduct,
+}) => {
+	const headoutCreditsTermsLink = CREDITS_TERMS_AND_CONDITIONS_LINK;
+	return (
+		<>
+			<Conditional
+				if={
+					PlatformUtils.isDesktop() &&
+					(showUserSubscriptionCheckbox || showTermsSection)
+				}
+			>
+				<hr className='border-chalk mt-4' />
+			</Conditional>
+			<Conditional
+				if={
+					showUserSubscriptionCheckbox &&
+					showSubscriptionSectionOnBookingSummary(productTags)
+				}
+			>
+				<Checkbox
+					text={strings.formatString(
+						strings.CHECKOUT_PAGE.SUBSCRIBE_CHECKBOX,
+						StringUtils.capitalizeFirstLetter(domainLabel),
+					)}
+					checked={checkboxState}
+					onToggle={onCheckboxToggle}
+				/>
+			</Conditional>
+			<Conditional if={showTermsSection}>
+				<TermsSection
+					host={host}
+					productTags={productTags}
+					isGiftCreditProduct={isGiftCreditProduct}
+					isSelfCreditProduct={isSelfCreditProduct}
+					headoutCreditsTermsLink={headoutCreditsTermsLink}
+				/>
+			</Conditional>
+		</>
+	);
+};
 
 CheckoutFootnote.propTypes = {
 	host: PropTypes.string.isRequired,
 	checkboxState: PropTypes.bool.isRequired,
 	onCheckboxToggle: PropTypes.func.isRequired,
+	showTermsSection: PropTypes.bool.isRequired,
+	showUserSubscriptionCheckbox: PropTypes.bool.isRequired,
+	domainLabel: PropTypes.string,
+	productTags: PropTypes.array,
+	isGiftCreditProduct: PropTypes.bool,
+	isSelfCreditProduct: PropTypes.bool,
 };
 
-export default CheckoutFootnote;
+const mapStateToProps = state => ({
+	showUserSubscriptionCheckbox: getDomainConfig(state, [
+		'userSubscriptionBox',
+		'show',
+	]),
+	showTermsSection: getDomainConfig(state, ['termsOfUsage', 'show']),
+	domainLabel: getDomainConfig(state, ['domainLabel']),
+});
+
+export default connect(mapStateToProps, null)(CheckoutFootnote);

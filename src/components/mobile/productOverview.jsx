@@ -3,11 +3,11 @@ import withCookies from 'HOC/withCookies';
 import PropTypes from 'prop-types';
 import ProductRating from './productRating';
 import ProductPageDescriptors from './productPageDescriptors';
-import EmbedSvg from 'Components/core/common/embedSVG';
-import Conditional from 'Components/core/common/conditional';
+import EmbedSvg from '../common/embedSVG';
+import Conditional from '../common/conditional';
 import { strings } from 'Constants/strings';
 import BoostersSvg from 'Static/svg/boosters.svg';
-import ProductPriceSection from 'Components/mobile/productPriceSection';
+import ProductPriceSection from './productPriceSection';
 
 const ProductOverview = ({ product, cookies }) => {
 	const {
@@ -16,18 +16,20 @@ const ProductOverview = ({ product, cookies }) => {
 		reviewSectionRef,
 		currency,
 		listingPrice,
-		discountedFuturesListingPrice
+		discountedFuturesListingPrice,
 	} = product;
 	let filteredListingPrice = listingPrice;
 	let normalFinalPrice = Number.MAX_SAFE_INTEGER;
-	if(listingPrice) {
+	if (listingPrice) {
 		const { finalPrice } = listingPrice;
-		normalFinalPrice = finalPrice
+		normalFinalPrice = finalPrice;
 	}
-	if(discountedFuturesListingPrice){
-		const {finalPrice: discountedFuturePrice} = discountedFuturesListingPrice;
-		if(Number(normalFinalPrice) >  Number(discountedFuturePrice)){
-			filteredListingPrice =  discountedFuturesListingPrice
+	if (discountedFuturesListingPrice) {
+		const {
+			finalPrice: discountedFuturePrice,
+		} = discountedFuturesListingPrice;
+		if (Number(normalFinalPrice) > Number(discountedFuturePrice)) {
+			filteredListingPrice = discountedFuturesListingPrice;
 		}
 	}
 	const { averageRating, ratingsCount } = reviewsDetails;

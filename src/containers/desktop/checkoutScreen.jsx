@@ -1,20 +1,32 @@
 import React from 'react';
-import { withRouter } from 'react-router';
-import { withCookies } from 'react-cookie';
+import { withRouter } from 'next/router';
+import withCookies from 'HOC/withCookies';
 import exitIntentDetector from 'ouibounce';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
-import CheckoutHeader from 'Containers/desktop/checkoutHeader';
+import CheckoutHeader from './headerBookingFlow';
 import {
+	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_TYPE,
 	BOOKING_STATUS,
+	CUSTOM_DIMENSIONS_KEYS,
 	PROFILE_TYPE,
 } from 'Constants/constants';
-import Analytics from 'Utils/analytics';
+import {
+	identifyGuestUser,
+	sendVariableToDataLayer,
+	trackEvent,
+} from 'Utils/analytics';
 import BookingUtils from 'Utils/bookingUtils';
 import { validateBookingData } from 'Utils/validationUtils';
-import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
+import {
+	getBreakup,
+	getCurrency,
+	getOriginalPrice,
+	getPricePayable,
+	getRetailPriceInUSD,
+} from 'Utils/breakupUtils';
 import ConciergeOnRequest from 'Components/desktop/conciergeOnRequest';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 import ExitIntentExpUtils from 'Utils/exitIntentExperimentUtils';
 import PaymentCardComponent from 'Components/desktop/paymentCardComponent';
 import GroupSelection from 'Components/desktop/groupSelection';
@@ -23,9 +35,9 @@ import PromoCode from 'Components/desktop/promoCode';
 import BookingEditSection from 'Components/common/bookingEditSection';
 import ImageModal from 'Components/desktop/imageModal';
 import CustomFieldsContainer from 'Components/desktop/customFields';
-import PageLoader from 'Components/core/common/pageLoader';
+import PageLoader from 'Components/common/pageLoader';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import {
 	Container,
 	ContainerItem,
@@ -33,21 +45,26 @@ import {
 	Image,
 	TextBlock as Text,
 } from '@headout/aer';
-import lightning from 'Static/svg/desktop/lightning';
-import BookingCardCheckout from 'Containers/desktop/bookingCardCheckout';
+import Lightning from 'Static/svg/desktop/lightning.svg';
+import BookingCardCheckout from './bookingCardCheckout';
 import { strings } from 'Constants/strings';
-import Conditional from 'Components/core/common/conditional';
-import { CHECKOUT_VERSION } from '../../../config/vars';
+import Conditional from 'Components/common/conditional';
 import ImageUtils from 'Utils/imageUtils';
 import CheckoutFootnote from 'Components/common/checkoutFootnote';
-import CancellationUptoBanner from 'Components/common/cancellationUptoBanner';
+import CheckoutInformationalBanner from 'Components/common/informationalBanner';
+import {
+	getCheckoutInfoBannerType,
+	showPaxSelectionElement,
+	showPromoCodeSection,
+	showUserDetailsSubtextElement,
+} from 'Utils/checkoutScreenUtils';
+import Gen from 'Utils/gen';
 
 class CheckoutScreen extends ProductMainCheckoutBase {
 	onBookNowClick = () => {
 		if (this.state.forceValidate !== true) {
 			this.setState({ forceValidate: true });
 		}
-
 		const { booking, paymentCard, onStageChange, user } = this.props;
 		const breakup = getBreakup(booking);
 		const finalPrice = getPricePayable(breakup);
@@ -58,12 +75,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			finalPrice,
 			maxNumber,
 		});
-
 		const isSeatmap = this.flowType === BOOKING_FLOW_TYPE.SEATMAP;
-
 		if (bookingDataValidity.isValid) {
 			if (!user) {
-				Analytics.identifyGuestUser(booking);
+				identifyGuestUser(booking);
 			}
 			isSeatmap
 				? this.makeSeatmapBooking(onStageChange)
@@ -74,12 +89,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	};
 
 	componentDidMount() {
-		Analytics.trackEvent({
-			eventName: 'Experiment Viewed',
-			experiment_name: 'checkout-ab',
-			experiment_variant: CHECKOUT_VERSION,
-		});
-
 		super.componentDidMount();
 		const {
 			booking,
@@ -91,9 +100,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			onFetchBreakup,
 		} = this.props;
 		const { id } = booking;
-
 		this.setState({ isExitIntentPopupOpen: false });
-
 		const isSeatmap = this.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 		isSeatmap
 			? onFetchSeatmapBreakup({ id, booking, pricing })
@@ -102,7 +109,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		if (!user) {
 			fetchUserDetails({ cookies });
 		}
-
 		exitIntentDetector(
 			false,
 			ExitIntentExpUtils.getOnMouseExitBehaviourConfig(this),
@@ -111,21 +117,57 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 	componentDidUpdate(prevProps) {
 		const { booking, onFetchBreakup, pricing } = this.props;
+		const { checkoutStarted } = this.state;
 		const { selectionMap, groupSize, id } = booking;
-		const { profileType } = this.getProcessedData();
+		const { booking: prevBooking } = prevProps;
+		const breakup = getBreakup(booking);
+		if (breakup) {
+			if (breakup !== getBreakup(prevBooking)) {
+				sendVariableToDataLayer({
+					name: CUSTOM_DIMENSIONS_KEYS.CART_VALUE,
+					value: getRetailPriceInUSD(breakup),
+				});
+			}
+			if (!checkoutStarted) {
+				this.setState(
+					{ checkoutStarted: true }, () => {
+						this.sendCheckoutStartedEvent();
+						this.sendCheckoutStartedEventForCredits();
+					}
+				);
+			}
+		}
 		if (
-			selectionMap !== prevProps.booking.get('selectionMap') ||
-			groupSize !== prevProps.booking.get('groupSize')
+			selectionMap !== prevBooking.get('selectionMap') ||
+			groupSize !== prevBooking.get('groupSize')
 		) {
-			this.sendCheckoutAnalyticEvents(profileType);
 			onFetchBreakup({ id, booking, pricing });
 		}
-		this.checkAndEnableAbandonmentTracker(this.props);
 	}
 
-	sendAnalyticEvents() {
-		super.sendAnalyticEvents();
-	}
+	sendCheckoutStartedEventForCredits = () => {
+		const {
+			booking,
+			isGiftCreditProduct,
+			isSelfCreditProduct,
+		} = this.props;
+		const { id } = booking;
+		const breakup = getBreakup(booking);
+		let cartValue;
+		if (breakup) {
+			const currency = getCurrency(breakup);
+			cartValue = Gen.formatPrice(getOriginalPrice(breakup), currency);
+		}
+		if (isGiftCreditProduct || isSelfCreditProduct) {
+			trackEvent({
+				eventName: 'Checkout Started',
+				'Tour Group ID': id,
+				'Is Group': false,
+				'Flow Type': ANALYTICS_FLOW_TYPE.GIFT_CREDITS,
+				'Cart Value': cartValue,
+			});
+		}
+	};
 
 	getChildrenProps() {
 		const {
@@ -145,6 +187,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			originalProfileGroups,
 			cashbackAmount,
 			cashbackAmountAsString,
+			productTags,
+			isSelfCreditProduct,
+			isGiftCreditProduct,
 		} = this.getProcessedData();
 
 		const isSeatmap = this.flowType === BOOKING_FLOW_TYPE.SEATMAP;
@@ -186,6 +231,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		};
 
 		return {
+			productTags,
+			isSelfCreditProduct,
+			isGiftCreditProduct,
 			pricePayable,
 			cashbackAmount,
 			cashbackAmountAsString,
@@ -261,7 +309,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		return (
 			<Container align='center'>
 				<ContainerItem>
-					<Icon src={lightning} height={2} />
+					<Icon src={Lightning} height={2} />
 				</ContainerItem>
 				<ContainerItem tailwind='ml-1'>
 					<Text size='2'>{remainingText}</Text>
@@ -271,7 +319,12 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	};
 
 	renderUserCountSelection = childrenProps => (
-		<Conditional if={this.flowType !== BOOKING_FLOW_TYPE.SEATMAP}>
+		<Conditional
+			if={showPaxSelectionElement({
+				flowType: this.flowType,
+				productTags: this.props.productTags,
+			})}
+		>
 			<Text
 				size='3'
 				family='heading'
@@ -321,34 +374,56 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		);
 	}
 
-	renderUserInfoSection = () => {
+	renderUserInfoSection = childrenProps => {
 		const { forceValidate } = this.state;
+		const {
+			isGiftCreditProduct,
+			productTags,
+			isSelfCreditProduct,
+		} = childrenProps;
 		const { profileType } = this.getProcessedData();
 		const isNotSeatmap = this.flowType !== BOOKING_FLOW_TYPE.SEATMAP;
+		const showPaxSelectionElem = showPaxSelectionElement({
+			flowType: this.flowType,
+			productTags,
+		});
 		return (
-			<React.Fragment>
+			<>
 				<Text
 					size='3'
 					family='heading'
 					weight='bold'
 					tailwind={
-						isNotSeatmap ? 'mt-6 leading-none' : 'leading-none'
+						isNotSeatmap && showPaxSelectionElem
+							? 'mt-6 leading-none'
+							: 'leading-none'
 					}
 				>
 					<LSpan style={{ lineHeight: 1 }}>
-						{' '}
-						{strings.PMPCMN_ENTER_DETAILS}
+						{isGiftCreditProduct
+							? strings.GIFT_CREDIT_SECTION.USER_DETAILS.HEADING
+							: strings.PMPCMN_ENTER_DETAILS}
 					</LSpan>
 				</Text>
-				<Text size='2' tailwind='mt-1' color='grey'>
-					<LSpan> {strings.PMPCMN_BOOK_TEXT}</LSpan>
-				</Text>
+				<Conditional if={showUserDetailsSubtextElement(productTags)}>
+					<Text size='2' tailwind='mt-1' color='grey'>
+						<LSpan>
+							{isGiftCreditProduct
+								? strings.GIFT_CREDIT_SECTION.USER_DETAILS
+										.SUB_TEXT
+								: strings.PMPCMN_BOOK_TEXT}
+						</LSpan>
+					</Text>
+				</Conditional>
 
 				<CustomFieldsContainer
+					productTags={productTags}
+					isSelfCreditProduct={isSelfCreditProduct}
+					isGiftCreditProduct={isGiftCreditProduct}
 					forceValidate={forceValidate}
 					profileType={profileType}
 				/>
-			</React.Fragment>
+			</>
 		);
 	};
 
@@ -362,7 +437,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const showcaseOnlyCurrency =
 			billablePriceAsString === pricePayableAsString;
 		return (
-			<React.Fragment>
+			<>
 				<Conditional if={pricePayable > 0}>
 					<Text
 						size='3'
@@ -389,14 +464,15 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				</Conditional>
 
 				<hr className='border-chalk mt-5' />
+				<Container>
+					<Text size='2' weight={'bold'} tailwind='mt-4'>
+						{strings.CP_TOTAL_PAYABLE}:
+					</Text>
 
-				<Text
-					size='2'
-					weight={showcaseOnlyCurrency ? 'bold' : null}
-					tailwind='mt-4'
-				>
-					{strings.CP_TOTAL_PAYABLE}: {pricePayableAsString}
-				</Text>
+					<Text size='2' tailwind='mt-4'>
+						&nbsp;{pricePayableAsString}
+					</Text>
+				</Container>
 
 				{!showcaseOnlyCurrency ? (
 					<Text size='2' weight='bold' tailwind='mt-2'>
@@ -405,37 +481,53 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						{billablePriceAsString}
 					</Text>
 				) : null}
-			</React.Fragment>
+			</>
 		);
 	};
 
-	renderPromoCodeSection = () => {
+	renderPromoCodeSection = childrenProps => {
 		const {
 			booking,
 			product,
+			pricing,
 			onPromoCodeInputChange,
 			user,
 			onSetPromoCode,
 		} = this.props;
+		const { productTags } = childrenProps;
 		return (
-			<PromoCode
-				booking={booking}
-				product={product}
-				onPromoCodeApply={this.handlePromoCodeApply}
-				onSetPromoCode={onSetPromoCode}
-				onPromoCodeInputChange={onPromoCodeInputChange}
-				user={user}
-			/>
+			<Conditional if={showPromoCodeSection(productTags)}>
+				<PromoCode
+					booking={booking}
+					product={product}
+					pricing={pricing}
+					onPromoCodeApply={this.handlePromoCodeApply}
+					onSetPromoCode={onSetPromoCode}
+					onPromoCodeInputChange={onPromoCodeInputChange}
+					user={user}
+				/>
+			</Conditional>
 		);
 	};
 
-	renderFootnote = () => (
-		<CheckoutFootnote
-			onCheckboxToggle={this.onCheckboxToggle}
-			host={this.props.host}
-			checkboxState={this.state.userSubscribed}
-		/>
-	);
+	renderFootnote = () => {
+		const {
+			host,
+			isGiftCreditProduct,
+			isSelfCreditProduct,
+			productTags,
+		} = this.props;
+		return (
+			<CheckoutFootnote
+				onCheckboxToggle={this.onCheckboxToggle}
+				host={host}
+				productTags={productTags}
+				checkboxState={this.state.userSubscribed}
+				isGiftCreditProduct={isGiftCreditProduct}
+				isSelfCreditProduct={isSelfCreditProduct}
+			/>
+		);
+	};
 
 	renderBookButton = () => (
 		<Container tailwind='w-full mb-10'>
@@ -451,14 +543,14 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	);
 
 	getNormalCheckoutSection = childrenProps => (
-		<React.Fragment>
+		<>
 			{this.renderUserCountSelection(childrenProps)}
-			{this.renderUserInfoSection()}
-			{this.renderPromoCodeSection()}
+			{this.renderUserInfoSection(childrenProps)}
+			{this.renderPromoCodeSection(childrenProps)}
 			{this.renderPaymentSection()}
-			{this.renderFootnote()}
+			{this.renderFootnote(childrenProps)}
 			{this.renderBookButton()}
-		</React.Fragment>
+		</>
 	);
 
 	getConciergeOnRequestSection = childrenProps => (
@@ -484,7 +576,14 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	};
 
 	render() {
-		const { product, booking } = this.props;
+		const {
+			product,
+			booking,
+			isGiftCreditProduct,
+			isSelfCreditProduct,
+			productTags,
+			isSingleVariantDiscountedFuture,
+		} = this.props;
 		const breakup = getBreakup(booking);
 		if (!breakup) {
 			return <PageLoader />;
@@ -497,8 +596,15 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				: null;
 		const childrenProps = this.getChildrenProps();
 		return (
-			<React.Fragment>
-				<CheckoutHeader />
+			<>
+				<CheckoutHeader
+					productTags={productTags}
+					isSelfCreditProduct={isSelfCreditProduct}
+					isGiftCreditProduct={isGiftCreditProduct}
+					isSingleVariantDiscountedFuture={
+						isSingleVariantDiscountedFuture
+					}
+				/>
 
 				<div className='product-booking-wrapper'>
 					<Container
@@ -510,10 +616,13 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					>
 						<ContainerItem width='2/3'>
 							<Container direction='col' tailwind='w-full'>
-								<CancellationUptoBanner
+								<CheckoutInformationalBanner
 									selectedVariantCancellationPolicy={
 										selectedVariantCancellationPolicy
 									}
+									type={getCheckoutInfoBannerType({
+										productTags,
+									})}
 								/>
 								{this.getCheckoutSection(childrenProps)}
 							</Container>
@@ -525,11 +634,17 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							style={{ maxWidth: 360 }}
 						>
 							<BookingCardCheckout
+								productTags={productTags}
+								isSelfCreditProduct={isSelfCreditProduct}
+								isGiftCreditProduct={isGiftCreditProduct}
 								onBookNowClick={this.onBookNowClick}
 								bookingStatus={this.getBookingStatus()}
 								bookButtonLockStatus={this.getBookButtonLockStatus()}
 								checkboxState={this.state.userSubscribed}
 								onCheckboxToggle={this.onCheckboxToggle}
+								isSingleVariantDiscountedFuture={
+									isSingleVariantDiscountedFuture
+								}
 							/>
 						</ContainerItem>
 					</Container>
@@ -538,7 +653,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						{...ExitIntentExpUtils.getExitIntentPopupProps(this)}
 					/>
 				</div>
-			</React.Fragment>
+			</>
 		);
 	}
 }

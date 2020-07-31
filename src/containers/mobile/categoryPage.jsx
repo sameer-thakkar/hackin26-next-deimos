@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { List } from 'immutable';
 import withCookies from 'HOC/withCookies';
+import { List } from 'immutable';
 import { changeCity } from 'Actions/city';
 import { fetchProductList } from 'Thunks/productList';
 import CategoryUtils from 'Utils/categoryUtils';
@@ -11,33 +11,35 @@ import StateUtils from 'Utils/stateUtils';
 import { changePage } from 'Actions/page';
 import ProductCardInfiniteScrollWithTrust from 'Components/mobile/productCardInfiniteScrollWithTrust';
 import CategoryTopCard from 'Components/common/categoryTopCard';
-import DangerousHTML from 'Components/core/common/dangerousHTML';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import DangerousHTML from 'Components/common/dangerousHTML';
+import EmbedSvg from 'Components/common/embedSVG';
 import {
-	PAGE_TYPES,
+	COLLECTION_TYPE,
+	PAGE_TYPE,
 	SAFETY_BANNERS_TYPE,
 	SORT_ORDER,
 	SORT_TYPE,
 } from 'Constants/constants';
-import Analytics from 'Utils/analytics';
+import {
+	getTopProductIds,
+	storeLastVisitedCategory,
+	trackPageView,
+} from 'Utils/analytics';
 import Filters from 'Components/mobile/filters';
-import FAB from 'Components/core/common/fAB';
+import FAB from 'Components/common/fAB';
 import FilterTags from '../common/filterTags';
-import PopUpSlide from 'Components/core/mobile/popUpSlide';
-import PopUpSmall from 'Components/core/mobile/popUpSmall';
+import PopUpSlide from 'Components/mobile/popUpSlide';
+import PopUpSmall from 'Components/mobile/popUpSmall';
 import SortOrders from 'Components/mobile/sortOrders';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import AnalyticsUtils from 'Utils/analyticsUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
+import TourListPageSVG from 'Static/svg/tour-list-page.svg';
+import Conditional from 'Components/common/conditional';
 import SafeBanner from 'Components/common/safeBanner';
-import Conditional from 'Components/core/common/conditional';
 import CategoryLongForm from 'Components/common/categoryLongForm';
 
-const { POPULARITY, PRICE } = SORT_TYPE;
-const { ASC, DESC } = SORT_ORDER;
-
-class CategoryPageElements extends React.PureComponent {
+class CategoryPageElements extends React.Component {
 	static propTypes = {
 		params: PropTypes.object,
 		queryParams: PropTypes.object,
@@ -60,16 +62,11 @@ class CategoryPageElements extends React.PureComponent {
 		prismicCategoryContent: PropTypes.object,
 	};
 
-	constructor(props) {
-		super(props);
-		this.state = {
-			filterShow: false,
-			sortShow: false,
-		};
-
-		this.tourListPageSVG = require('Static/svg/tour-list-page.svg');
-		this.notFoundSVG = require('Static/svg/alert.svg');
-	}
+	state = {
+		filterShow: false,
+		sortShow: false,
+		sentPageViewEvent: false,
+	};
 
 	componentDidMount() {
 		const {
@@ -88,11 +85,9 @@ class CategoryPageElements extends React.PureComponent {
 				cookies,
 			});
 		}
-		this.sendPageView();
 		this.setLastVisitedCategory(category);
 		this.updateDocumentTitle();
-		// Analytics Mobile Events # Category Viewed
-		this.sendAnalyticsEvent();
+		this.sendPageViewEvent();
 	}
 
 	componentWillReceiveProps(nextProps) {
@@ -110,13 +105,10 @@ class CategoryPageElements extends React.PureComponent {
 	}
 
 	componentDidUpdate(prevProps) {
-		const { category, productIds } = this.props;
+		const { category } = this.props;
 		this.updateDocumentTitle();
 		if (prevProps.category !== category) {
 			this.setLastVisitedCategory(category);
-		}
-		if (prevProps.productIds !== productIds) {
-			this.sendAnalyticsEvent();
 		}
 	}
 
@@ -135,8 +127,7 @@ class CategoryPageElements extends React.PureComponent {
 	};
 
 	onSortFiltersChanged = (sortType, sortOrder) => {
-		const { filters, queryParams, location } = this.props;
-		const { asPath, pathname } = location;
+		const { filters, queryParams } = this.props;
 		let newFilters = filters;
 		if (!sortType || !sortOrder) {
 			newFilters = newFilters.delete('sort-type').delete('sort-order');
@@ -147,7 +138,7 @@ class CategoryPageElements extends React.PureComponent {
 		const queryWithoutFilters = removeFilterKeys(queryParams);
 		const newQuery = { ...queryWithoutFilters, ...newFilters.toJS() };
 		this.hideSort();
-		replacePageQuery(pathname, asPath, newQuery);
+		replacePageQuery(newQuery);
 	};
 
 	getTopCategoryCard() {
@@ -195,16 +186,16 @@ class CategoryPageElements extends React.PureComponent {
 		let sortText = null;
 		let sortSvg = null;
 		switch (sortType) {
-			case POPULARITY: {
+			case SORT_TYPE.POPULARITY: {
 				sortText = strings.CP_SORT_POPULARITY;
 				sortSvg = 'down-no-tail-arrow';
 				break;
 			}
-			case PRICE: {
-				if (sortOrder === ASC) {
+			case SORT_TYPE.PRICE: {
+				if (sortOrder === SORT_ORDER.ASC) {
 					sortText = strings.CP_PRICE_LOW_HIGH;
 					sortSvg = 'up-no-tail-arrow';
-				} else if (sortOrder === DESC) {
+				} else if (sortOrder === SORT_ORDER.DESC) {
 					sortText = strings.CP_PRICE_HIGH_LOW;
 					sortSvg = 'down-no-tail-arrow';
 				}
@@ -220,15 +211,15 @@ class CategoryPageElements extends React.PureComponent {
 			<div className='results-sort' onClick={this.showSort}>
 				{sortText ? <LSpan>{sortText}</LSpan> : null}
 				{sortSvg ? (
-					<EmbedSvg path={this.tourListPageSVG} symbolID={sortSvg} />
+					<EmbedSvg path={TourListPageSVG} symbolID={sortSvg} />
 				) : null}
 			</div>
 		);
 	};
 
-	setLastVisitedCategory = (category) => {
+	setLastVisitedCategory = category => {
 		if (category) {
-			AnalyticsUtils.storeLastVisitedCategory(category);
+			storeLastVisitedCategory(category);
 		}
 	};
 
@@ -236,24 +227,16 @@ class CategoryPageElements extends React.PureComponent {
 		this.setState({ sortShow: false });
 	};
 
-	sendPageView = () => {
-		Analytics.sendPageView({
-			pageType: Analytics.PageTypes.TOUR_LIST_SCREEN,
-		});
-	};
-
-	sendAnalyticsEvent = () => {
+	sendPageViewEvent = () => {
 		const { categoryId, productIds } = this.props;
-		const top10Products = AnalyticsUtils.getTopProductIds(productIds);
-		// Analytics Mobile Events # Category Viewed
-		if (Array.isArray(top10Products) && top10Products.length) {
-			Analytics.trackEvent({
-				eventName: 'Category Viewed',
-				pageType: 'Category',
-				categoryId,
-				top10Products,
-			});
-		}
+		const top10Products = getTopProductIds(productIds);
+		trackPageView({
+			pageType: PAGE_TYPE.COLLECTION,
+			'Collection Type': COLLECTION_TYPE.CATEGORY,
+			'Category Id': categoryId,
+			...(Array.isArray(top10Products) &&
+				top10Products.length && { 'Top 10 Products': top10Products }),
+		});
 	};
 
 	showFilter = () => {
@@ -479,7 +462,7 @@ const mapStateToProps = (state, ownProps) => {
 const mapDispatchToProps = (dispatch, ownProps) => ({
 	onMountDispatch({ cityCode, params, nextPageUrl, cookies }) {
 		dispatch(changeCity({ cityCode, cookies }));
-		dispatch(changePage(PAGE_TYPES.TOUR_LIST));
+		dispatch(changePage(PAGE_TYPE.COLLECTION));
 		dispatch(
 			fetchProductList({
 				cityCode,

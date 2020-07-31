@@ -1,26 +1,22 @@
 /* Node Dependencies */
 import React from 'react';
-
 /* Components/Containers */
 import CollectionsPageDesktop from 'Containers/desktop/collectionsPage';
 import CollectionsPageMobile from 'Containers/mobile/collectionsPage';
 import { serverFunctions } from 'Containers/common/collectionsPage';
-
 /* Constants */
-import { PAGE_TYPES } from 'Constants/constants';
-
+import { PAGE_TYPE } from 'Constants/constants';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentUrl } from 'Utils/urlUtils';
 import Gen from 'Utils/gen';
-
 /* Redux Store/Thunks */
 import { fetchCities } from 'Thunks/city';
 import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
 import { changePage } from 'Actions/page';
 import { changeCity } from 'Actions/city';
 
-const CollectionsPageElements = (props) => {
+const CollectionsPageElements = props => {
 	return PlatformUtils.isDesktop() ? (
 		<CollectionsPageDesktop {...props} />
 	) : (
@@ -39,7 +35,7 @@ CollectionsPageElements.getInitialProps = async ({ store, query, req }) => {
 	} = serverFunctions;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentCityCode = Gen.getSanitizedCityName(city);
-	await store.dispatch(changePage(PAGE_TYPES.COLLECTIONS));
+	await store.dispatch(changePage(PAGE_TYPE.COLLECTIONS));
 	await store.dispatch(fetchCities());
 	await store.dispatch(changeCity({ cityCode: currentCityCode }));
 	await store.dispatch(

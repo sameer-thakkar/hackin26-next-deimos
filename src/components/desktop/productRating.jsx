@@ -2,9 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Rating from '../common/rating';
 import smoothScroll from 'Utils/scrollUtils';
-import Conditional from '../core/common/conditional';
+import Conditional from '../common/conditional';
 /* Comps */
-import LSpan from '../core/common/localizedTags/localizedSpan';
+import LSpan from '../common/localizedTags/localizedSpan';
 /* Constants */
 import { strings } from 'Constants/strings';
 

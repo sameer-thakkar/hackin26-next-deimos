@@ -1,14 +1,14 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import StateUtils from 'Utils/stateUtils';
 import Logo from '../common/logo';
 import SupportOptionsDropdown from 'Components/desktop/supportOptions';
 import HeaderLoginBoxWrapper from './headerLoginBoxWrapper';
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/core/common/localizedTags/localizedSpan';
-import EmbedSvg from 'Components/core/common/embedSVG';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import EmbedSvg from 'Components/common/embedSVG';
 import CityUtils from 'Utils/cityUtils';
 import { HEADOUT_SUPPORT_LINE } from 'Constants/constants';
 import { constructCityURL } from 'Utils/urlUtils';

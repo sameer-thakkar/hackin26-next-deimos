@@ -62,7 +62,7 @@ const Accordion: React.FC<{
 				tabIndex={0}
 				className='question'
 				onClick={() => {
-					setOpen((c) => !c);
+					setOpen(c => !c);
 				}}
 			>
 				<div>{heading}</div>

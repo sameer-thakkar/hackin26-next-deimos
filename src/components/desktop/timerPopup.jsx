@@ -2,25 +2,25 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import moment from 'moment';
-import { browserHistory } from 'react-router';
+import Router from 'next/router';
 import Gen from 'Utils/gen';
-import EmbedSVG from '../core/common/embedSVG';
+import EmbedSVG from '../common/embedSVG';
 import {
 	BANNER_DISPLAY_SIZE,
 	BANNER_PLATFORM,
 	BANNER_TYPES,
 	TIMER_INFO_EXPERIMENT,
 } from 'Constants/constants';
-import Modal from '../core/common/modal';
+import Modal from '../common/modal';
 import LocalStorage from 'Utils/localStoreUtils';
 import LogUtils from 'Utils/logUtils';
 import ClipboardUtils from 'Utils/clipboardUtils';
-import DangerousHTML from '../core/common/dangerousHTML';
+import DangerousHTML from '../common/dangerousHTML';
 import { strings } from 'Constants/strings';
-import Conditional from '../core/common/conditional';
+import Conditional from '../common/conditional';
 import ImageUtils from 'Utils/imageUtils';
 import EnvUtils from 'Utils/envUtils';
-import Analytics from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
 import InputFieldValidated from '../common/inputFieldValidated';
 
 const BannerWrapper = styled.div`
@@ -490,7 +490,7 @@ class TimerPopup extends React.PureComponent {
 				break;
 			}
 			default:
-				browserHistory.push(action);
+				Router.push(action);
 		}
 	};
 
@@ -508,7 +508,7 @@ class TimerPopup extends React.PureComponent {
 				break;
 			}
 			default:
-				browserHistory.push(action);
+				Router.push(action);
 		}
 	};
 
@@ -539,7 +539,7 @@ class TimerPopup extends React.PureComponent {
 
 	sendAnalyticsEvent = eventName => {
 		const { c: couponCode } = this.bannerInfo;
-		Analytics.trackEvent({
+		trackEvent({
 			eventName,
 			couponCode,
 		});

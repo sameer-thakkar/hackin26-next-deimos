@@ -1,13 +1,16 @@
 import { fromJS, List, Map } from 'immutable';
 import {
-	ACTIVE_LANGUAGE_CODES, CLUBBED_SAFETY_TAGS, DEFAULT_SAFETY_TYPES,
+	ACTIVE_LANGUAGE_CODES,
+	CLUBBED_SAFETY_TAGS,
+	DEFAULT_SAFETY_TYPES,
 	DESCRIPTOR_MAP,
+	DIGITAL_EXPERIENCE_CITY_CODE,
 	FLEXIBLE_START_TIME,
 	PRODUCT_TAG_TYPE,
 	PROFILE_TYPE,
+	SAFETY_DETAILS_TYPE,
 	TOUR_TYPE,
-	DIGITAL_EXPERIENCE_CITY_CODE,
-	VARIABLE_DESCRIPTORS, SAFETY_DETAILS_TYPE,
+	VARIABLE_DESCRIPTORS,
 } from 'Constants/constants';
 import Gen from './gen';
 import DateUtils from './dateUtils';
@@ -16,8 +19,8 @@ import { getFlexiTours, isSeatmap } from './bookingFlowUtils';
 import BookingUtils from './bookingUtils';
 import PricingUtils from './pricingUtils';
 import { getExtraChargesList } from './breakupUtils';
-import { isAffiliate } from 'Utils/conciergeUtils';
-import { getBaseUrl, getWebPathString } from 'Utils/urlUtils';
+import { isAffiliate } from './conciergeUtils';
+import { getBaseUrl, getWebPathString } from './urlUtils';
 
 class ProductUtils {
 	static getCashbackAmount(product) {
@@ -43,7 +46,10 @@ class ProductUtils {
 		const { startLocation } = product;
 		const { addressLine1, addressLine2, cityName } = startLocation;
 		const addressLines = [];
-
+		const isDigitalExperienceProduct = ProductUtils.isDigitalExperienceProduct(
+			product,
+		);
+		if (isDigitalExperienceProduct) return addressLine1;
 		if (addressLine1) addressLines.push(addressLine1);
 		if (addressLine2) addressLines.push(addressLine2);
 		if (cityName) addressLines.push(cityName);
@@ -110,34 +116,107 @@ class ProductUtils {
 
 	static isBroadwayProduct(productCard) {
 		const { allTags } = productCard;
-		return allTags.filter((x) => x.includes('BROAD')).size > 0;
+		return allTags.filter(x => x.includes('BROAD')).size > 0;
 	}
 
 	static isSafetyDetailsExists(tags, isImmutable = true) {
-		return isImmutable ? tags.filter((x) => x.includes('SAFETY')).size > 0 : tags.filter((x) => x.includes('SAFETY')).length > 0 ;
+		return isImmutable
+			? tags.filter(x => x.includes('SAFETY')).size > 0
+			: tags.filter(x => x.includes('SAFETY')).length > 0;
 	}
 
-	static ifProductIncludesSafetyDetails(products){
-		return products.some(product => ProductUtils.isSafetyDetailsExists(product.allTags, false));
+	static ifProductIncludesSafetyDetails(products) {
+		return products.some(product =>
+			ProductUtils.isSafetyDetailsExists(product.allTags, false),
+		);
 	}
 
 	static getFilteredSafetyTags(allTags) {
 		const tags = [...allTags.toJS()];
-		if(!ProductUtils.isSafetyDetailsExists(tags, false)){
+		if (!ProductUtils.isSafetyDetailsExists(tags, false)) {
 			return DEFAULT_SAFETY_TYPES;
 		}
-		if(tags.includes(SAFETY_DETAILS_TYPE.SAFETY_RESTRICTED_CAPACITY) && tags.includes(SAFETY_DETAILS_TYPE.SAFETY_SOCIAL_DISTANCING)){
-			tags.splice(tags.indexOf(SAFETY_DETAILS_TYPE.SAFETY_SOCIAL_DISTANCING), 1);
+
+		if (
+			tags.includes(SAFETY_DETAILS_TYPE.SAFETY_RESTRICTED_CAPACITY) &&
+			tags.includes(SAFETY_DETAILS_TYPE.SAFETY_SOCIAL_DISTANCING)
+		) {
+			tags.splice(
+				tags.indexOf(SAFETY_DETAILS_TYPE.SAFETY_SOCIAL_DISTANCING),
+				1,
+			);
 		}
-		for (let [key, value] of Object.entries(CLUBBED_SAFETY_TAGS)) {
-			if(tags.includes(value[0]) && tags.includes(value[1])){
+		for (let [_key, value] of Object.entries(CLUBBED_SAFETY_TAGS)) {
+			if (tags.includes(value[0]) && tags.includes(value[1])) {
 				tags.splice(tags.indexOf(value[0]), 1);
 				tags.splice(tags.indexOf(value[1]), 1);
 				tags.push(value[2]);
 			}
 		}
 		return tags;
-	};
+	}
+
+	static isSelfCreditProduct(tags) {
+		if (Object.keys(tags).length === 0) return null;
+		return (
+			tags.filter(x => x.includes(PRODUCT_TAG_TYPE.SELF_CREDIT)).length >
+			0
+		);
+	}
+
+	static isGiftCreditProduct(tags) {
+		if (Object.keys(tags).length === 0) return null;
+		return (
+			tags.filter(x => x.includes(PRODUCT_TAG_TYPE.GIFT_CREDIT)).length >
+			0
+		);
+	}
+
+	static isDiscountedFuturesProduct(tags) {
+		if (Object.keys(tags).length === 0) return null;
+		return (
+			tags.filter(x => x.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES))
+				.length > 0
+		);
+	}
+
+	static getDiscountedFuturesExpiryDate(variants) {
+		let expiryVariantTime = '';
+		if (variants) {
+			const futureVariants = variants.filter(variant =>
+				variant.tags.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES),
+			);
+			if (futureVariants && futureVariants.length > 0) {
+				const expiryTimeInfo = [];
+				futureVariants.forEach(variant => {
+					expiryTimeInfo.push(variant.discountedFutureExpiry);
+				});
+				expiryVariantTime = Gen.getFirstOccurringDate(expiryTimeInfo);
+			}
+		}
+		return expiryVariantTime;
+	}
+
+	static getVariantRelatedExpiryDate({ product, booking }) {
+		if (product && booking) {
+			const { discountedFutureExpiryDate, variants } = product;
+			const { selectedTourId } = booking;
+			if (!selectedTourId) return discountedFutureExpiryDate;
+			return DateUtils.format(
+				DateUtils.localDateToJsDate(
+					variants
+						.filter(
+							variant =>
+								Number(variant.get('id')) ===
+								Number(selectedTourId),
+						)
+						.getIn([0, 'discountedFutureExpiry']),
+				),
+				'mmmm d, yyyy',
+			);
+		}
+		return '';
+	}
 
 	static getProductCardClickUrl({
 		productCard,
@@ -218,11 +297,10 @@ class ProductUtils {
 			}
 			// Adding Reviews as a part of StructuredData
 			if (topReviews) {
-				const reviewSchemaData = ProductUtils.getReviewsSchema({
+				metaData.reviews = ProductUtils.getReviewsSchema({
 					topReviews,
 					name,
 				});
-				metaData.reviews = reviewSchemaData;
 			}
 		}
 		const breadcrumbData = {
@@ -262,7 +340,7 @@ class ProductUtils {
 				? slots
 						.get('slots')
 						.take(10)
-						.map((inv) => ({
+						.map(inv => ({
 							'@context': 'https://schema.org',
 							'@type': 'Event',
 							name,
@@ -302,7 +380,7 @@ class ProductUtils {
 						.toJS()
 				: [];
 
-		return [metaData, breadcrumbData, ...eventData].filter((data) => data);
+		return [metaData, breadcrumbData, ...eventData].filter(data => data);
 	}
 
 	static getLocationSchema(product) {
@@ -347,15 +425,15 @@ class ProductUtils {
 	static getReviewsSchema = ({ topReviews, name }) => {
 		if (!topReviews) return null;
 		const reviewsSchema = [];
-		topReviews.forEach((reviewDetails) => {
+		topReviews.forEach(reviewDetails => {
 			reviewsSchema.push(
-				ProductUtils.getIndiviualReviewSchema(reviewDetails, name),
+				ProductUtils.getIndividualReviewSchema(reviewDetails, name),
 			);
 		});
 		return reviewsSchema;
 	};
 
-	static getIndiviualReviewSchema = (reviewDetails, name) => {
+	static getIndividualReviewSchema = (reviewDetails, name) => {
 		const { nonCustomerName, rating, reviewTime, content } = reviewDetails;
 		return {
 			'@type': 'Review',
@@ -371,44 +449,6 @@ class ProductUtils {
 			},
 		};
 	};
-
-	static getDiscountedFuturesExpiryDate(variants) {
-		let expiryVariantTime = '';
-		if (variants) {
-			const futureVariants = variants.filter((variant) =>
-				variant.tags.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES),
-			);
-			if (futureVariants && futureVariants.length > 0) {
-				const expiryTimeInfo = [];
-				futureVariants.forEach((variant) => {
-					expiryTimeInfo.push(variant.discountedFutureExpiry);
-				});
-				expiryVariantTime = Gen.getFirstOccurringDate(expiryTimeInfo);
-			}
-		}
-		return expiryVariantTime;
-	}
-
-	static getVariantRelatedExpiryDate({ product, booking }) {
-		if (product && booking) {
-			const { discountedFutureExpiryDate, variants } = product;
-			const { selectedTourId } = booking;
-			if (!selectedTourId) return discountedFutureExpiryDate;
-			return DateUtils.format(
-				DateUtils.localDateToJsDate(
-					variants
-						.filter(
-							(variant) =>
-								Number(variant.get('id')) ===
-								Number(selectedTourId),
-						)
-						.getIn([0, 'discountedFutureExpiry']),
-				),
-				'mmmm d, yyyy',
-			);
-		}
-		return '';
-	}
 
 	static getProductPageTitle(product) {
 		if (!product) return null;
@@ -427,7 +467,7 @@ class ProductUtils {
 			`${name} ${city.get('displayName')} | Headout`,
 			`${name} | Headout`,
 		);
-		return titles.find((x) => x.length < 70) || titles.last();
+		return titles.find(x => x.length < 70) || titles.last();
 	}
 
 	static getProductMetaDescription(product) {
@@ -504,7 +544,7 @@ class ProductUtils {
 
 		tags = tags.concat(
 			ACTIVE_LANGUAGE_CODES.map(
-				(lang) =>
+				lang =>
 					`<link rel="alternate" hreflang="${lang.toLowerCase()}" href="${ProductUtils.getAlternateURL(
 						{ product, paramLang: lang, isAmp },
 					)}" />`,
@@ -546,72 +586,14 @@ class ProductUtils {
 			: false;
 	}
 
-	static getProductPropertiesForAnalytics(product) {
-		const { id, name, listingPrice } = product;
-		const properties = {
-			id,
-			name,
-			productId: id, // Note: Ideally produtId and Name should be removed. Keeping them for backward compat reasons.
-			productName: name,
-			tourGroupID: id,
-			tourGroupName: name,
-			currency: product.getIn(['currency', 'code']),
-			cityCode: ProductUtils.getTourCityCode(product),
-			categoryId: product.getIn(['collection', 'id']),
-			category: product.getIn(['collection', 'displayName']),
-			list: product.getIn(['collection', 'displayName']),
-			list_name: product.getIn(['collection', 'displayName']),
-			brand: ProductUtils.getCityDisplayName(product),
-		};
-		// NOte: Why disable currency above?
-		// hen we send an event to vero, mofo Vero sets a cookie contains same faileds as event.
-		// some cyrrency symbols are not cookie safe. Hence, removing field till we get a better solution from vero's side.
-		if (listingPrice) {
-			const {
-				finalPrice,
-				originalPrice,
-				bestDiscount,
-				cashbackValue,
-				cashbackType,
-			} = listingPrice;
-			Object.assign(properties, {
-				price: finalPrice,
-				finalPrice,
-				originalPrice,
-				savedPrice: originalPrice - finalPrice,
-				discountPercentage: bestDiscount,
-				cashbackValue,
-				cashbackType,
-			});
-		}
-		return properties;
-	}
-
-	static getProductCardPropsForAnalytics(productCard) {
-		const { id, name, primaryCategory, listingPrice } = productCard;
-		const properties = {
-			id,
-			name,
-			category: primaryCategory.get('displayName'),
-		};
-		if (listingPrice) {
-			const { finalPrice, currencyCode } = listingPrice;
-			Object.assign(properties, {
-				price: finalPrice,
-				currency: currencyCode,
-			});
-		}
-		return properties;
-	}
-
 	static getProductListingPriceValue(product) {
 		const { listingPrice } = product;
 		return listingPrice.get('finalPrice');
 	}
 
-	static getGroupedSelectedSeats = (seatsInfo) => {
+	static getGroupedSelectedSeats = seatsInfo => {
 		let groupedSelectedSeats = new Map({});
-		seatsInfo.forEach((seat) => {
+		seatsInfo.forEach(seat => {
 			let seatDetails = new Map({});
 			seatDetails = seatDetails.set('count', 1).set('price', seat.price);
 			groupedSelectedSeats = groupedSelectedSeats.set(
@@ -645,7 +627,7 @@ class ProductUtils {
 		return paxDetails;
 	};
 
-	static getStructuredFilters = (filters) => {
+	static getStructuredFilters = filters => {
 		let structuredFilter = new Map({});
 		let priceFilter = new Map({});
 		let timeFilter = new Map({});
@@ -703,12 +685,12 @@ class ProductUtils {
 				const tourIdsWithFlexibleTime = flexiTours.keySeq().toArray();
 				datedInventory
 					.filter(
-						(x) =>
+						x =>
 							tourIdsWithFlexibleTime.indexOf(
 								String(x.getIn([0, 'tourId'])),
 							) !== -1,
 					)
-					.forEach((inv) => {
+					.forEach(inv => {
 						const variantId = String(inv.getIn([0, 'tourId']));
 						const inventoryType = tourMap.getIn([
 							variantId,
@@ -742,7 +724,7 @@ class ProductUtils {
 					? inventoryMapByDateTime.getIn([selectedDate, selectedTime])
 					: new List();
 				if (filteredInventoryByTime) {
-					filteredInventoryByTime.forEach((inv) => {
+					filteredInventoryByTime.forEach(inv => {
 						const variantId = String(inv.get('tourId'));
 						const inventoryType = tourMap.getIn([
 							variantId,
@@ -771,12 +753,12 @@ class ProductUtils {
 				}
 			}
 			const availableVariantsKeys = variantsList.map(
-				(variant) => variant.id,
+				variant => variant.id,
 			);
 			const unavailableVariantsKeys = allKeys.filter(
-				(x) => !availableVariantsKeys.includes(x),
+				x => !availableVariantsKeys.includes(x),
 			);
-			unavailableVariantsKeys.forEach((id) => {
+			unavailableVariantsKeys.forEach(id => {
 				const variantId = String(id);
 				variantsList.push({
 					id: variantId,
@@ -785,7 +767,7 @@ class ProductUtils {
 			});
 		}
 		return fromJS(variantsList)
-			.groupBy((x) => x.get('id'))
+			.groupBy(x => x.get('id'))
 			.toJS();
 	};
 
@@ -798,12 +780,12 @@ class ProductUtils {
 			const availableKeys = datedInventory.keySeq().toArray();
 			datedInventory
 				.filter(
-					(x) =>
+					x =>
 						availableKeys.indexOf(
 							String(x.getIn([0, 'tourId'])),
 						) !== -1,
 				)
-				.forEach((inv) => {
+				.forEach(inv => {
 					const variantId = String(inv.getIn([0, 'tourId']));
 					const inventoryType = tourMap.getIn([
 						variantId,
@@ -824,12 +806,12 @@ class ProductUtils {
 					});
 				});
 			const availableVariantsKeys = variantsList.map(
-				(variant) => variant.id,
+				variant => variant.id,
 			);
 			const unavailableVariantsKeys = allKeys.filter(
-				(x) => !availableVariantsKeys.includes(x),
+				x => !availableVariantsKeys.includes(x),
 			);
-			unavailableVariantsKeys.forEach((id) => {
+			unavailableVariantsKeys.forEach(id => {
 				const variantId = String(id);
 				variantsList.push({
 					id: variantId,
@@ -838,20 +820,20 @@ class ProductUtils {
 			});
 		}
 		return fromJS(variantsList)
-			.groupBy((x) => x.get('id'))
+			.groupBy(x => x.get('id'))
 			.toJS();
 	};
 
-	static getExtraCharges = (breakup) => {
+	static getExtraCharges = breakup => {
 		if (!breakup) return null;
 		let extraCharges = 0;
-		getExtraChargesList(breakup).forEach((item) => {
+		getExtraChargesList(breakup).forEach(item => {
 			extraCharges += item.get('value');
 		});
 		return extraCharges;
 	};
 
-	static getProductPropertiesForConversionEvent = (product) => {
+	static getProductPropertiesForConversionEvent = product => {
 		const { id, name, listingPrice } = product;
 		const properties = {
 			id,
@@ -888,27 +870,28 @@ class ProductUtils {
 		return product.getIn(['collection', 'displayName']);
 	}
 
-	static getPrimaryImageUrl = (product) =>
+	static getPrimaryImageUrl = product =>
 		product.getIn(['imageUploads', 0, 'url']);
 
-	static getTourCountryCode = (product) =>
+	static getTourCountryCode = product =>
 		product.getIn(['city', 'country', 'code']);
 
-	static getTourCityCode = (product) => product.getIn(['city', 'code']);
+	static getTourCityCode = product => product.getIn(['city', 'code']);
 
-	static getCityDisplayName = (product) =>
+	static getCityDisplayName = product =>
 		product.getIn(['city', 'displayName']);
 
-	static isDigitalExperienceProduct = (product) =>
+	static isDigitalExperienceProduct = product =>
+		product &&
 		product.getIn(['city', 'code']) === DIGITAL_EXPERIENCE_CITY_CODE;
 
-	static isDigitalExperienceProductCard = (productCard) =>
+	static isDigitalExperienceProductCard = productCard =>
 		productCard.getIn(['cityCode']) === DIGITAL_EXPERIENCE_CITY_CODE;
 }
 
 export default ProductUtils;
 
-export const getCashbackString = (product) => {
+export const getCashbackString = product => {
 	// show max cashbackValue available
 	const { listingPrice } = product;
 	if (!listingPrice) return null;
@@ -928,7 +911,7 @@ export const getCashbackString = (product) => {
 	return null;
 };
 
-const getDescriptorObject = (descriptor) => {
+const getDescriptorObject = descriptor => {
 	if (descriptor.includes(VARIABLE_DESCRIPTORS.GROUP_SIZE)) {
 		const count = /\d+/.exec(descriptor);
 		const { label, icon } = DESCRIPTOR_MAP[VARIABLE_DESCRIPTORS.GROUP_SIZE];
@@ -964,12 +947,28 @@ export const getDescriptorList = (product, cookies) => {
 		? { icon: 'wallet', label: cashbackText }
 		: null;
 	const descriptorList = descriptors
-		.map((descriptor) => getDescriptorObject(descriptor.get('code')))
+		.map(descriptor => getDescriptorObject(descriptor.get('code')))
 		.toJS()
 		.concat([flexiDateDescriptor, cashbackDescriptor]);
-	if (descriptorList.filter((x) => x).length > 0) {
+	if (descriptorList.filter(x => x).length > 0) {
 		const DurationDescriptor = { icon: 'clock', label: durationText };
 		descriptorList.push(DurationDescriptor);
 	}
 	return new List(descriptorList);
+};
+
+export const getProductCashback = product => {
+	const { listingPrice } = product;
+	if (!listingPrice) return null;
+	const { cashbackValue, cashbackType } = listingPrice;
+	if (cashbackValue && cashbackValue > 0) {
+		if (cashbackType === 'ABSOLUTE') {
+			const { currency } = product;
+			const priceAsString = Gen.formatPrice(cashbackValue, currency);
+			return `${priceAsString}`;
+		} else if (cashbackType === 'PERCENTAGE') {
+			return `${cashbackValue}%`;
+		}
+	}
+	return null;
 };

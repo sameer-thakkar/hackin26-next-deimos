@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import LazyImage from '../core/common/lazyImage';
+import LazyImage from './lazyImage';
 
 /*
  * City card component throughout the app

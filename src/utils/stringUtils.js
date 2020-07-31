@@ -11,14 +11,8 @@ class StringUtils {
 	static getFirstLastName(fullName) {
 		if (fullName) {
 			return {
-				firstName: fullName
-					.split(' ')
-					.slice(0, 1)
-					.join(' '),
-				lastName: fullName
-					.split(' ')
-					.slice(1)
-					.join(' '),
+				firstName: fullName.split(' ').slice(0, 1).join(' '),
+				lastName: fullName.split(' ').slice(1).join(' '),
 			};
 		}
 		return {

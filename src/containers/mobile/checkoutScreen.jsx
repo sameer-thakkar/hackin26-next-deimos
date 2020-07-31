@@ -1,24 +1,17 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { browserHistory, withRouter } from 'react-router';
+import { withRouter } from 'next/router';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import ProductMainCheckout from 'Components/mobile/productMainCheckout';
-import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
-import PageLoader from 'Components/core/common/pageLoader';
-import loaderUntilDeferred from 'Components/core/common/loaderUntilDeferred';
+import { bookingFlowPush } from 'Utils/bookingFlowUtils';
+import PageLoader from 'Components/common/pageLoader';
 import {
 	BOOKING_FLOW_STAGE,
-	CUSTOM_DIMENSIONS_KEYS,
-	POST_CHECKOUT_STAGES,
 	FLAGS_IMAGE,
+	POST_CHECKOUT_STAGES,
 } from 'Constants/constants';
-import { getBreakup, getCurrency, getOriginalPrice } from 'Utils/breakupUtils';
-import Gen from 'Utils/gen';
 import ImageUtils from 'Utils/imageUtils';
-
-import Analytics from 'Utils/analytics';
-import withRedirectChecker from 'Hocs/withRedirectChecker';
 
 function propsGetterWrapper(WrappedComponent) {
 	class PropsGetterComponent extends React.Component {
@@ -42,30 +35,16 @@ function propsGetterWrapper(WrappedComponent) {
 			flagImg.src = ImageUtils.getImgixCompressedImageUrl(FLAGS_IMAGE);
 		}
 
-		componentDidUpdate(prevProps) {
+		componentDidUpdate() {
 			const { booking } = this.props;
 			const { stage, bookingResponse } = booking;
-			const { booking: prevBooking } = prevProps;
-			const breakup = getBreakup(booking);
-			if (breakup && breakup !== getBreakup(prevBooking)) {
-				const currency = getCurrency(breakup);
-				const cartValue = Gen.formatPrice(
-					getOriginalPrice(breakup),
-					currency,
-				);
-				Analytics.sendVariableToDataLayer({
-					name: CUSTOM_DIMENSIONS_KEYS.CART_VALUE,
-					value: cartValue,
-				});
-			}
 			if (this.hasStageChanged(stage)) {
 				const { secureId } = bookingResponse;
-				const nextUrl = getBookingFlowUrl({
+				bookingFlowPush({
 					stage,
 					key: secureId,
 					trackConversion: true,
 				});
-				browserHistory.push(nextUrl);
 			}
 		}
 
@@ -99,13 +78,10 @@ function propsGetterWrapper(WrappedComponent) {
 		}
 	}
 	return withRouter(
-		connect(
-			mapStateToProps,
-			mapDispatchToProps,
-		)(withRedirectChecker(PropsGetterComponent)),
+		connect(mapStateToProps, mapDispatchToProps)(PropsGetterComponent),
 	);
 }
 
-const oldCheckoutScreen = propsGetterWrapper(ProductMainCheckout);
-const DeferredPageComp = loaderUntilDeferred(oldCheckoutScreen, PageLoader);
-export default DeferredPageComp;
+const OldCheckoutScreen = propsGetterWrapper(ProductMainCheckout);
+
+export default OldCheckoutScreen;

@@ -1,5 +1,5 @@
 import LogUtils from 'Utils/logUtils';
-import { notify } from 'Components/core/common/notify';
+import { notify } from 'Components/common/notify';
 import { IP_INFO_TOKEN } from 'Constants/constants';
 import {
 	receivedUserCountry,
