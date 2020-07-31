@@ -59,12 +59,11 @@ import {
 	hasValidSourcePiid,
 	hasValidVariant,
 	hasValidTimeUnderVariant,
-	getFirstAvailableTimeInVariant, getDiscountedFuturesTours,
+	getFirstAvailableTimeInVariant,
+	getDiscountedFuturesTours,
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import Gen from 'Utils/gen';
-import BookingUtils from 'Utils/bookingUtils';
-
 
 const getSelectionInfoFromUrl = location => ({
 	dateFromUrl: getDateFromUrl(location),
@@ -77,7 +76,7 @@ const getSelectionInfoFromUrl = location => ({
 });
 
 const BookingFlow = props => {
-	const { calculatedLocationFromQuery, isServer , errorMessageToShow} = props;
+	const { calculatedLocationFromQuery, isServer, errorMessageToShow } = props;
 	return (
 		<BookingFlowData {...props}>
 			<BookingFlowRoute
@@ -103,7 +102,7 @@ BookingFlow.getInitialProps = async ctx => {
 	 * Data required by all the components in booking flow
 	 *
 	 */
-	if(isServer) {
+	if (isServer) {
 		await Promise.all([
 			store.dispatch(fetchProduct({ id, lang, req })),
 			store.dispatch(resetBookingStore({ id })),
@@ -112,16 +111,16 @@ BookingFlow.getInitialProps = async ctx => {
 		]).then(() => {
 			store.dispatch(
 				changeCity({
-					cityCode: StateUtils.getProduct(store.getState(), id).getIn([
-						'city',
-						'code',
-					]),
+					cityCode: StateUtils.getProduct(
+						store.getState(),
+						id,
+					).getIn(['city', 'code']),
 				}),
 			);
 		});
 		await Promise.all([
-			store.dispatch(fetchPricing({ productId: id, lang }))
-		])
+			store.dispatch(fetchPricing({ productId: id, lang })),
+		]);
 	}
 
 	const helmetFunctions = {
@@ -168,7 +167,9 @@ BookingFlow.getInitialProps = async ctx => {
 			setBookingSlot({ id, time, pricing, tourId: Number(variantId) }),
 		);
 	const onVariantClick = (id, time, pricing, variantId) => {
-		store.dispatch(setBookingTourId({ id, tourId: parseInt(variantId, 10) }, false));
+		store.dispatch(
+			setBookingTourId({ id, tourId: parseInt(variantId, 10) }, false),
+		);
 		store.dispatch(
 			setBookingSlot({
 				id,
@@ -178,15 +179,17 @@ BookingFlow.getInitialProps = async ctx => {
 			}),
 		);
 	};
-	const onSetProductTypeAsDiscountedFuture = () => store.dispatch(setProductTypeAsDiscountedFuture());
-	const onSetSingleVariantDiscountedFutures = () => store.dispatch(setProductTypeAsSingleVariantDiscountedFuture());
+	const onSetProductTypeAsDiscountedFuture = () =>
+		store.dispatch(setProductTypeAsDiscountedFuture());
+	const onSetSingleVariantDiscountedFutures = () =>
+		store.dispatch(setProductTypeAsSingleVariantDiscountedFuture());
 	const {
 		dateFromUrl,
 		timeFromUrl,
 		variantFromUrl,
 		paxFromUrl,
 		sourcePiidFromUrl,
-		isDiscountedFutures
+		isDiscountedFutures,
 	} = getSelectionInfoFromUrl(location);
 	// Discounted Futures
 	let isSingleVariantDiscountedFutures = false;
@@ -201,13 +204,15 @@ BookingFlow.getInitialProps = async ctx => {
 		onSetProductTypeAsDiscountedFuture();
 	}
 
-	if (pricing && isSingleVariantDiscountedFutures && !asPath.includes('checkout')) {
+	if (
+		pricing &&
+		isSingleVariantDiscountedFutures &&
+		!asPath.includes('checkout')
+	) {
 		onSetSingleVariantDiscountedFutures();
 		let inventory = null;
 		const { inventoryMap } = pricing;
-		const discountedFuturesKey = Gen.takeOutKeys(
-			discountedFuturesTours,
-		)[0];
+		const discountedFuturesKey = Gen.takeOutKeys(discountedFuturesTours)[0];
 		inventoryMap.forEach(inv => {
 			if (inv.has(discountedFuturesKey)) {
 				inventory = inv.getIn([discountedFuturesKey, 0]);
@@ -219,25 +224,31 @@ BookingFlow.getInitialProps = async ctx => {
 		onDateChange({ id, date: startDate });
 		onTimeChange({ id, time: startTime });
 		onVariantClick(id, startTime, pricing, discountedFuturesKey);
-		calculatedLocationFromQuery = getCorrectRouteToBookingFlow(id, pricing, booking, {
-			location,
-			lang,
-			date: startDate,
-			time: startTime,
-			variantId: discountedFuturesKey,
-			isDiscountedFutures: '1'
-		}, isServer, res);
+		calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
+			id,
+			pricing,
+			booking,
+			{
+				location,
+				lang,
+				date: startDate,
+				time: startTime,
+				variantId: discountedFuturesKey,
+				isDiscountedFutures: '1',
+			},
+			isServer,
+			res,
+		);
 		return {
 			helmetFunctions,
 			calculatedLocationFromQuery,
 			isServer,
-			errorMessageToShow
+			errorMessageToShow,
 		};
 	}
 
-
 	// 3DS  Failure
-	if(isServer){
+	if (isServer) {
 		if (hasValidSourcePiid(sourcePiidFromUrl)) {
 			const errorMessageFromURL = getErrorMessageFromUrl(location);
 			if (errorMessageFromURL) {
@@ -290,65 +301,88 @@ BookingFlow.getInitialProps = async ctx => {
 					if (hasValidPax(people)) {
 						onPeopleChange({ id, pricing, people });
 						// Valid: date, variantId, time, pax
-						calculatedLocationFromQuery = getCorrectRouteToBookingFlow(id, pricing, booking, {
+						calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
+							id,
+							pricing,
+							booking,
+							{
+								location,
+								lang,
+								date: dateFromUrl,
+								variantId: variantFromUrl,
+								time,
+								pax: getSanitizedPaxQuery(people),
+							},
+							isServer,
+							res,
+						);
+						return {
+							helmetFunctions,
+							calculatedLocationFromQuery,
+							isServer,
+							errorMessageToShow,
+						};
+					}
+					// Valid: date, variantId, time && Invalid: pax
+					calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
+						id,
+						pricing,
+						booking,
+						{
 							location,
 							lang,
 							date: dateFromUrl,
 							variantId: variantFromUrl,
 							time,
-							pax: getSanitizedPaxQuery(people),
-						}, isServer, res);
-						return {
-							helmetFunctions,
-							calculatedLocationFromQuery,
-							isServer,
-							errorMessageToShow
-						};
-					}
-					// Valid: date, variantId, time && Invalid: pax
-					calculatedLocationFromQuery = getCorrectRouteToBookingFlow(id, pricing, booking, {
-						location,
-						lang,
-						date: dateFromUrl,
-						variantId: variantFromUrl,
-						time,
-					}, isServer, res);
+						},
+						isServer,
+						res,
+					);
 					return {
 						helmetFunctions,
 						calculatedLocationFromQuery,
 						isServer,
-						errorMessageToShow
+						errorMessageToShow,
 					};
 				}
 				// Valid: date, variantId && Invalid: time, pax
-				calculatedLocationFromQuery = getCorrectRouteToBookingFlow(id, pricing, booking, {
-					location,
-					lang,
-					date: dateFromUrl,
-					variantId: variantFromUrl,
-				});
+				calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
+					id,
+					pricing,
+					booking,
+					{
+						location,
+						lang,
+						date: dateFromUrl,
+						variantId: variantFromUrl,
+					},
+				);
 				return {
 					helmetFunctions,
 					calculatedLocationFromQuery,
 					isServer,
-					errorMessageToShow
+					errorMessageToShow,
 				};
 			}
 			// Valid: date && Invalid: variantId, time, pax
-			calculatedLocationFromQuery = getCorrectRouteToBookingFlow(id, pricing, booking, {
-				location,
-				lang,
-				date: dateFromUrl,
-			});
+			calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
+				id,
+				pricing,
+				booking,
+				{
+					location,
+					lang,
+					date: dateFromUrl,
+				},
+			);
 			return {
 				helmetFunctions,
 				calculatedLocationFromQuery,
 				isServer,
-				errorMessageToShow
+				errorMessageToShow,
 			};
 		}
 	}
-
 
 	if (isServer) {
 		if (hasValidDate(pricing, dateFromUrl)) {
@@ -387,7 +421,6 @@ BookingFlow.getInitialProps = async ctx => {
 					if (hasValidPax(people)) {
 						onPeopleChange({ id, pricing, people });
 						// Valid: date, time, variantId, pax
-						console.log("Valid: date, time, variantId, pax");
 						calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 							id,
 							pricing,
@@ -407,7 +440,7 @@ BookingFlow.getInitialProps = async ctx => {
 							helmetFunctions,
 							calculatedLocationFromQuery,
 							isServer,
-							errorMessageToShow
+							errorMessageToShow,
 						};
 					}
 					// Valid: date, time, variantId && Invalid: pax
@@ -429,7 +462,7 @@ BookingFlow.getInitialProps = async ctx => {
 						helmetFunctions,
 						calculatedLocationFromQuery,
 						isServer,
-						errorMessageToShow
+						errorMessageToShow,
 					};
 				}
 				// Valid: date, time && Invalid: variantId, pax
@@ -450,7 +483,7 @@ BookingFlow.getInitialProps = async ctx => {
 					helmetFunctions,
 					calculatedLocationFromQuery,
 					isServer,
-					errorMessageToShow
+					errorMessageToShow,
 				};
 			}
 			// Valid: date && Invalid: time, variantId, pax
@@ -470,13 +503,13 @@ BookingFlow.getInitialProps = async ctx => {
 				helmetFunctions,
 				calculatedLocationFromQuery,
 				isServer,
-				errorMessageToShow
+				errorMessageToShow,
 			};
 		}
 	}
 
 	// No query params -> Send the user to first stage of flow
-	if(isServer) {
+	if (isServer) {
 		calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 			id,
 			pricing,
@@ -492,15 +525,15 @@ BookingFlow.getInitialProps = async ctx => {
 			helmetFunctions,
 			calculatedLocationFromQuery,
 			isServer,
-			errorMessageToShow
+			errorMessageToShow,
 		};
 	}
 	return {
 		helmetFunctions,
 		calculatedLocationFromQuery,
 		isServer,
-		errorMessageToShow
-	}
+		errorMessageToShow,
+	};
 };
 
 export default BookingFlow;

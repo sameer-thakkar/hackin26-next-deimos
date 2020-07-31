@@ -160,7 +160,6 @@ class VerticalTimeList extends React.Component {
 				tour,
 				inventory,
 			);
-			console.log("ye aaya", startTime, endTime, duration);
 			if (inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION) {
 				return (
 					<div className='extra-info-time-list-top'>

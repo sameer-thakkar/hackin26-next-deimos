@@ -76,13 +76,15 @@ class CustomPhoneField extends React.Component {
 		const {
 			userGeoLocation: { userCountryCode: prevUserCountryCode },
 		} = prevProps;
-		console.log("check");
 		if (userCountryCode !== prevUserCountryCode && !isFetching) {
-			this.setState({
-				showTelephoneInputComponent: true,
-			}, () => {
-				this.getInitialDialCode();
-			});
+			this.setState(
+				{
+					showTelephoneInputComponent: true,
+				},
+				() => {
+					this.getInitialDialCode();
+				},
+			);
 		}
 	}
 
@@ -108,9 +110,8 @@ class CustomPhoneField extends React.Component {
 	};
 
 	setValueAccordingToDialCode = () => {
-		const { value, initialDialCode } = this.state;
-		console.log("val", value, initialDialCode, this.firstTimeRender);
-		if ( initialDialCode && this.firstTimeRender) {
+		const { initialDialCode } = this.state;
+		if (initialDialCode && this.firstTimeRender) {
 			this.setState({
 				value: `+${initialDialCode}`,
 			});

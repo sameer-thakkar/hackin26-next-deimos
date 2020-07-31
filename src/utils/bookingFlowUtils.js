@@ -35,37 +35,43 @@ import {
 } from 'Utils/urlUtils';
 
 export const getSelectionStateQuery = ({
-										   date,
-										   time,
-										   variantId,
-										   pax,
-										   couponCode,
-										   isDiscountedFutures
-									   }) => ({
+	date,
+	time,
+	variantId,
+	pax,
+	couponCode,
+	isDiscountedFutures,
+}) => ({
 	...(date && { date }),
 	...(time && { time }),
 	...(variantId && { variantId }),
 	...pax,
 	...(couponCode && { couponCode }),
 	...(isDiscountedFutures && {
-		isDiscountedFutures: isDiscountedFutures ? '1' : ''}),
+		isDiscountedFutures: isDiscountedFutures ? '1' : '',
+	}),
 });
 
 export const getBookingFlowRoute = ({
-									lang,
-									stage,
-									date,
-									time,
-									variantId,
-									pax,
-									trackConversion,
-									source,
-									isDiscountedFutures,
-									}) => {
+	lang,
+	stage,
+	date,
+	time,
+	variantId,
+	pax,
+	trackConversion,
+	source,
+	isDiscountedFutures,
+}) => {
 	const langPrefix = lang ? '/[lang]' : '';
 	const isPostCheckoutStage = POST_CHECKOUT_STAGES.includes(stage);
 	const routeWithId = !isPostCheckoutStage ? `/book/[id]` : '';
-	const flowStage = isPostCheckoutStage ? '/confirmation' : isDiscountedFutures && !(stage && stage === BOOKING_FLOW_STAGE.CHECKOUT)  ? '' : '/[...slug]';
+	const flowStage = isPostCheckoutStage
+		? '/confirmation'
+		: isDiscountedFutures &&
+		  !(stage && stage === BOOKING_FLOW_STAGE.CHECKOUT)
+		? ''
+		: '/[...slug]';
 	const keySuffix = isPostCheckoutStage ? '/[piid]' : '';
 	const queryString = getStringifiedQueryFromObject(
 		{
@@ -74,7 +80,7 @@ export const getBookingFlowRoute = ({
 				time,
 				variantId,
 				pax,
-				isDiscountedFutures
+				isDiscountedFutures,
 			}),
 			...(trackConversion &&
 				stage === BOOKING_FLOW_STAGE.CONFIRMATION && {
@@ -89,19 +95,19 @@ export const getBookingFlowRoute = ({
 };
 
 export const getBookingFlowUrl = ({
-									  id,
-									  lang,
-									  stage,
-									  subStage,
-									  key,
-									  date,
-									  time,
-									  variantId,
-									  pax,
-									  trackConversion,
-									  source,
-									  isDiscountedFutures
-								  }) => {
+	id,
+	lang,
+	stage,
+	subStage,
+	key,
+	date,
+	time,
+	variantId,
+	pax,
+	trackConversion,
+	source,
+	isDiscountedFutures,
+}) => {
 	const langPrefix = lang ? `/${lang}` : '';
 	const routeWithId = !POST_CHECKOUT_STAGES.includes(stage)
 		? `/book/${id}`
@@ -116,7 +122,7 @@ export const getBookingFlowUrl = ({
 				time,
 				variantId,
 				pax,
-				isDiscountedFutures
+				isDiscountedFutures,
 			}),
 			...(trackConversion &&
 				stage === BOOKING_FLOW_STAGE.CONFIRMATION && {
@@ -142,7 +148,7 @@ export const bookingFlowPush = ({
 	pax,
 	trackConversion,
 	source,
-	isDiscountedFutures
+	isDiscountedFutures,
 }) => {
 	const nextRoute = getBookingFlowRoute({
 		lang,
@@ -154,7 +160,7 @@ export const bookingFlowPush = ({
 		pax,
 		trackConversion,
 		source,
-		isDiscountedFutures
+		isDiscountedFutures,
 	});
 	const nextUrl = getBookingFlowUrl({
 		id,
@@ -168,9 +174,8 @@ export const bookingFlowPush = ({
 		pax,
 		trackConversion,
 		source,
-		isDiscountedFutures
+		isDiscountedFutures,
 	});
-	console.log('push', nextRoute, nextUrl);
 	Router.push(nextRoute, nextUrl);
 };
 
@@ -211,7 +216,6 @@ export const bookingFlowReplace = ({
 		trackConversion,
 		source,
 	});
-	console.log('replace', newRoute, newUrl);
 	Router.replace(newRoute, newUrl);
 };
 
@@ -229,18 +233,24 @@ export const isFirstVisitToSecureLink = ({ itineraryDetails, stage }) =>
 
 export const getCurrentBookingStage = location => {
 	let pathname = location.asPath;
-	if(pathname.indexOf('?')){
+	if (pathname.indexOf('?')) {
 		pathname = pathname.split('?')[0];
 	}
 	const pathArray = pathname.split('/');
-	let stage = doesStageHaveASecureLink(pathArray[pathArray.length - 2]) || pathArray.includes(BOOKING_FLOW_SUBSTAGE.PAX) || pathArray.includes(BOOKING_FLOW_SUBSTAGE.TIME)
-		? pathArray[pathArray.length - 2]
-		: pathArray[pathArray.length - 1];
+	let stage =
+		doesStageHaveASecureLink(pathArray[pathArray.length - 2]) ||
+		pathArray.includes(BOOKING_FLOW_SUBSTAGE.PAX) ||
+		pathArray.includes(BOOKING_FLOW_SUBSTAGE.TIME)
+			? pathArray[pathArray.length - 2]
+			: pathArray[pathArray.length - 1];
 	return isBookingStageValid(stage) ? stage : '';
 };
 
 export const isBookingFlowPage = ({ currentPage, location }) => {
-	return currentPage === PAGE_TYPE.BOOKING || Boolean(getCurrentBookingStage(location));
+	return (
+		currentPage === PAGE_TYPE.BOOKING ||
+		Boolean(getCurrentBookingStage(location))
+	);
 };
 
 export const isNonBookingFlowPage = location =>
@@ -408,9 +418,9 @@ export const getVariantList = (
 		const datedInventory = inventoryMap.get(selectedDate);
 		availableKeys = datedInventory
 			? Gen.removeSubArrayFromArray(
-				Gen.takeOutKeys(datedInventory),
-				discountedFuturesKeys,
-			)
+					Gen.takeOutKeys(datedInventory),
+					discountedFuturesKeys,
+			  )
 			: allKeys;
 		unavailableKeys = allKeys.filter(x => availableKeys.indexOf(x) === -1);
 	} else if (isDiscountedFutureProduct) {
@@ -465,10 +475,8 @@ export const getVariantList = (
  * @returns formatted startTime, endTime, duration
  */
 export const getSchedule = (tour, inventory) => {
-	console.log("ye aaya", tour, inventory);
-	if(inventory && tour) {
+	if (inventory && tour) {
 		const { startTime, endTime } = inventory;
-		console.log("aaya", startTime, endTime);
 		const { duration } = tour;
 		return {
 			startTime: DateUtils.formatTime(startTime, 'h:MM TT'),
@@ -479,7 +487,7 @@ export const getSchedule = (tour, inventory) => {
 	return {
 		startTime: null,
 		endTime: null,
-		duration:null
+		duration: null,
 	};
 };
 
@@ -509,7 +517,7 @@ export const isFlexiProductByInventoryType = inventoryType =>
 
 export const getInventoryType = tour => tour.get('inventoryType');
 
-export const isFlexiStart = (tour) => {
+export const isFlexiStart = tour => {
 	const inventoryType = tour.get('inventoryType');
 	return inventoryType.startsWith('FLEXIBLE_START');
 };
@@ -737,9 +745,17 @@ export const getQueryStringFromObject = (queryObj = {}) =>
 		.map(key => key + '=' + queryObj[key])
 		.join('&');
 
-export const routeToBookingFlow = (id, pricing, booking, selectionInfo, reload) => {
-	const {lang} = selectionInfo;
-	const { route, pathname, query } = getRoutingInfo(id, pricing, booking, {lang});
+export const routeToBookingFlow = (
+	id,
+	pricing,
+	booking,
+	selectionInfo,
+	reload,
+) => {
+	const { lang } = selectionInfo;
+	const { route, pathname, query } = getRoutingInfo(id, pricing, booking, {
+		lang,
+	});
 	const sanitizedQuery = Gen.fromEntries(
 		Object.entries(query).filter(([_key, value]) => !!value),
 	);
@@ -747,7 +763,7 @@ export const routeToBookingFlow = (id, pricing, booking, selectionInfo, reload) 
 	const suffix = queryString ? `?${queryString}` : '';
 	const nextRoute = `${route}${suffix}`;
 	const nextUrl = `${pathname}${suffix}`;
-	if(reload){
+	if (reload) {
 		const { protocol, hostname } = window.location;
 		window.location = `${protocol}//${hostname}${pathname}?${queryString}`;
 	}
@@ -784,7 +800,6 @@ export const replaceRouteToBookingFlow = (
 	if (isServer) {
 		redirectTo(res, newLocation);
 	}
-	console.log('Router push', newRoute, newLocation);
 	Router.push(newRoute, newLocation);
 };
 
@@ -794,7 +809,14 @@ export const getCorrectRouteToBookingFlow = (
 	booking,
 	selectionInfoFromUrl,
 ) => {
-	const { date, time, variantId, pax, location, isDiscountedFutures } = selectionInfoFromUrl;
+	const {
+		date,
+		time,
+		variantId,
+		pax,
+		location,
+		isDiscountedFutures,
+	} = selectionInfoFromUrl;
 	const couponCode = getCouponCodeFromUrl(location);
 	const { route, pathname } = getRoutingInfo(
 		id,
@@ -808,7 +830,7 @@ export const getCorrectRouteToBookingFlow = (
 		variantId,
 		pax,
 		couponCode,
-		isDiscountedFutures
+		isDiscountedFutures,
 	});
 	const queryString = getQueryStringFromObject(selectionState);
 	const query = queryString ? `?${queryString}` : '';

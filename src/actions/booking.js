@@ -16,8 +16,8 @@ export const setBookingLang = ({ id, lang }) => ({
 });
 
 export const setBookingDate = ({ id, date }, changeQuery = true) => {
-	LocalStore.write('dateQuery', date);
 	if (changeQuery && date) {
+		LocalStore.write('dateQuery', date);
 		changePageQuery({ [QUERY_PARAM.DATE]: date }, false);
 	}
 	return {
