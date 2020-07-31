@@ -143,7 +143,7 @@ const haveSearchResultsLoaded = ({
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const queryParams = ownProps.router.query;
+	const queryParams = ownProps.params;
 	const query = queryParams.q || '';
 	const cityCode = getApiString(
 		queryParams.c || state.getIn(['city', 'currentCityCode']) || '',
@@ -190,7 +190,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 				fetchSearchResults({
 					query,
 					cityCode,
-					lang: ownProps.router.query.lang,
+					lang: ownProps.params.lang,
 				}),
 			);
 			dispatch(
@@ -198,7 +198,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 					query,
 					cityCode,
 					productOnly: false,
-					lang: ownProps.router.query.lang,
+					lang: ownProps.params.lang,
 				}),
 			);
 		}
@@ -207,13 +207,11 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 				fetchCategoriesByCityCodeWithDepth({
 					cityCode,
 					depth: 0,
-					lang: ownProps.router.query.lang,
+					lang: ownProps.params.lang,
 				}),
 			);
 		} else {
-			dispatch(
-				fetchSuperCategoriesAll({ lang: ownProps.router.query.lang }),
-			);
+			dispatch(fetchSuperCategoriesAll({ lang: ownProps.params.lang }));
 		}
 		dispatch(changePage(PAGE_TYPE.SEARCH));
 	},
@@ -224,7 +222,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 					query,
 					cityCode,
 					nextPageUrl,
-					lang: ownProps.router.query.lang,
+					lang: ownProps.params.lang,
 					isWorldWideSearch,
 				}),
 			);
@@ -236,7 +234,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 				fetchSearchResults({
 					query,
 					cityCode,
-					lang: ownProps.router.query.lang,
+					lang: ownProps.params.lang,
 				}),
 			);
 			dispatch(
@@ -244,7 +242,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 					query,
 					cityCode,
 					productOnly: false,
-					lang: ownProps.router.query.lang,
+					lang: ownProps.params.lang,
 				}),
 			);
 		}
@@ -253,13 +251,11 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 				fetchCategoriesByCityCodeWithDepth({
 					cityCode,
 					depth: 0,
-					lang: ownProps.router.query.lang,
+					lang: ownProps.params.lang,
 				}),
 			);
 		} else {
-			dispatch(
-				fetchSuperCategoriesAll({ lang: ownProps.router.query.lang }),
-			);
+			dispatch(fetchSuperCategoriesAll({ lang: ownProps.params.lang }));
 		}
 	},
 	onAddWorldWideProduct({ query }) {
@@ -267,7 +263,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 			dispatch(
 				fetchSearchResults({
 					query,
-					lang: ownProps.router.query.lang,
+					lang: ownProps.params.lang,
 					isWorldWideSearch: true,
 				}),
 			);
@@ -275,7 +271,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 				fetchSearchResults({
 					query,
 					productOnly: false,
-					lang: ownProps.router.query.lang,
+					lang: ownProps.params.lang,
 					isWorldWideSearch: true,
 				}),
 			);

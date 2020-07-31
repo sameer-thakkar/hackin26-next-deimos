@@ -130,6 +130,7 @@ export const ORDER_STATUS_TYPES = {
 export const PAGE_TYPE = {
 	HOME: 'Home Page',
 	CITY: 'City Page',
+	SEARCH_LIST: 'SEARCH_LIST',
 	TOUR_LIST: 'TOUR_LIST',
 	COLLECTION: 'Collection Page',
 	EXPERIENCE: 'Experience Page',
