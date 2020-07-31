@@ -766,8 +766,9 @@ export const routeToBookingFlow = (
 	if (reload) {
 		const { protocol, hostname } = window.location;
 		window.location = `${protocol}//${hostname}${pathname}?${queryString}`;
+	} else {
+		Router.push(nextRoute, nextUrl);
 	}
-	Router.push(nextRoute, nextUrl);
 };
 
 export const replaceRouteToBookingFlow = (
