@@ -152,7 +152,7 @@ const mapStateToProps = (state, ownProps) => {
 		topCategoryIds,
 		productIds,
 		referralStore: state.get('referralStore'),
-		token: ownProps.router.query.token,
+		token: ownProps.params.token,
 	};
 };
 
@@ -160,26 +160,26 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	onMountDispatch({ cookies }) {
 		dispatch(fetchCities());
 		dispatch(fetchUserDetails({ cookies }));
-		dispatch(fetchSuperCategoriesAll({ lang: ownProps.router.query.lang }));
+		dispatch(fetchSuperCategoriesAll({ lang: ownProps.params.lang }));
 		dispatch(
 			fetchProductList({
 				cityCode: 'DUBAI',
 				params: `sort-type=${SORT_TYPE.POPULARITY}`,
-				lang: ownProps.router.query.lang,
+				lang: ownProps.params.lang,
 			}),
 		);
 		dispatch(
 			fetchProductList({
 				cityCode: 'PARIS',
 				params: `sort-type=${SORT_TYPE.POPULARITY}`,
-				lang: ownProps.router.query.lang,
+				lang: ownProps.params.lang,
 			}),
 		);
 		dispatch(
 			fetchProductList({
 				cityCode: 'NEW_YORK',
 				params: `sort-type=${SORT_TYPE.POPULARITY}`,
-				lang: ownProps.router.query.lang,
+				lang: ownProps.params.lang,
 			}),
 		);
 	},
