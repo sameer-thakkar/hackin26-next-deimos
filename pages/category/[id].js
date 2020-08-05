@@ -39,7 +39,11 @@ import {
 import { fetchProductList } from 'Thunks/productList';
 import { fetchCategoryFeed } from 'Thunks/feed';
 /* Constants */
-import { PAGE_TYPE, PRISMIC_CUSTOM_TYPES } from 'Constants/constants';
+import {
+	PAGE_TYPE,
+	PRISMIC_CUSTOM_TYPES,
+	PRISMIC_LANG_MAP,
+} from 'Constants/constants';
 
 const CategoryPage = props => {
 	return PlatformUtils.isDesktop() ? (
@@ -257,7 +261,11 @@ CategoryPage.getInitialProps = async ({
 		categorySubtextOverride,
 	} =
 		(await PrismicClient(req)
-			.getByUID(PRISMIC_CUSTOM_TYPES.HO_CATEGORY_CONTENT, categoryId)
+			.getByUID(PRISMIC_CUSTOM_TYPES.HO_CATEGORY_CONTENT, categoryId, {
+				lang:
+					PRISMIC_LANG_MAP[params.lang || 'en'] ||
+					PRISMIC_LANG_MAP.en,
+			})
 			.then(async prismicDoc => {
 				if (!prismicDoc) return;
 				const { data: categoryBody } = prismicDoc;
