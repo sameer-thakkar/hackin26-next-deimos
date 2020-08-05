@@ -19,7 +19,11 @@ import { getAnalyticsFlowType } from './bookingFlowUtils';
 // This function is the single source of truth to send events to DataLayer
 export const trackEvent = ({ eventName, ...labelProps }) => {
 	if (EnvUtils.isServer()) return;
-	const allProps = { event: eventName, ...labelProps };
+	const allProps = {
+		event: eventName,
+		'Is NextJS': true,
+		...labelProps,
+	};
 	window.dataLayer.push(allProps);
 };
 
@@ -70,9 +74,9 @@ export const identifyUser = ({ emailId = '', attributes }) => {
 				walletCurrency,
 				walletCredits,
 			} = attributes;
-			if(walletCurrency){
-				const  { code } = walletCurrency;
-				walletCurrencyCode = code
+			if (walletCurrency) {
+				const { code } = walletCurrency;
+				walletCurrencyCode = code;
 			}
 			traits = {
 				...traits,
@@ -81,7 +85,8 @@ export const identifyUser = ({ emailId = '', attributes }) => {
 				...(phoneNumber && { phoneNumber }),
 				...(userId && { userId }),
 				...(imageUrl && { imageUrl }),
-				...(walletCurrency && walletCurrencyCode && { walletCurrencyCode }),
+				...(walletCurrency &&
+					walletCurrencyCode && { walletCurrencyCode }),
 				...(walletCurrency && { walletCredits }),
 			};
 		}
