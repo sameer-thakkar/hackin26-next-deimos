@@ -618,10 +618,12 @@ export const getConfirmationStage = () => {
 };
 
 export const getFlowType = pricing => {
-	if (hasSeatmapEmbeddedUrl(pricing)) {
-		return BOOKING_FLOW_TYPE.SEATMAP;
-	} else if (hasSeatingChart(pricing)) {
-		return BOOKING_FLOW_TYPE.SVG;
+	if (pricing) {
+		if (hasSeatmapEmbeddedUrl(pricing)) {
+			return BOOKING_FLOW_TYPE.SEATMAP;
+		} else if (hasSeatingChart(pricing)) {
+			return BOOKING_FLOW_TYPE.SVG;
+		}
 	}
 	return BOOKING_FLOW_TYPE.NORMAL;
 };

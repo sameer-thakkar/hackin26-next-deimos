@@ -97,6 +97,7 @@ BookingFlow.getInitialProps = async ctx => {
 	if (!isNumericProductId(id)) {
 		renderError(res, 404);
 	}
+	let isDigitalExperienceCity;
 	/*
 	 *
 	 * Data required by all the components in booking flow
@@ -118,9 +119,14 @@ BookingFlow.getInitialProps = async ctx => {
 				}),
 			);
 		});
-		await Promise.all([
-			store.dispatch(fetchPricing({ productId: id, lang })),
-		]);
+		isDigitalExperienceCity = StateUtils.isDigitalExperienceCity(
+			store.getState(),
+		);
+		if (!isDigitalExperienceCity) {
+			await Promise.all([
+				store.dispatch(fetchPricing({ productId: id, lang })),
+			]);
+		}
 	}
 
 	const helmetFunctions = {
@@ -261,7 +267,8 @@ BookingFlow.getInitialProps = async ctx => {
 	if (
 		!PlatformUtils.isDesktop() &&
 		getFlowType(pricing) === BOOKING_FLOW_TYPE.NORMAL &&
-		isServer
+		isServer &&
+		!isDigitalExperienceCity
 	) {
 		//  Mobile Routing
 		if (hasValidDate(pricing, dateFromUrl)) {
@@ -384,7 +391,7 @@ BookingFlow.getInitialProps = async ctx => {
 		}
 	}
 
-	if (isServer) {
+	if (isServer && !isDigitalExperienceCity) {
 		if (hasValidDate(pricing, dateFromUrl)) {
 			onDateChange({ id, date: dateFromUrl });
 			if (hasValidTime(pricing, dateFromUrl, timeFromUrl)) {

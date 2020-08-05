@@ -47,7 +47,8 @@ import DateUtils from 'Utils/dateUtils';
 /* Constants */
 import {
 	BOOKING_FLOW_STAGE,
-	BOOKING_FLOW_SUBSTAGE, DIGITAL_EXPERIENCE_CITY_CODE,
+	BOOKING_FLOW_SUBSTAGE,
+	DIGITAL_EXPERIENCE_CITY_CODE,
 	FLEXIBLE_START_TIME,
 	PAYMENT_GATEWAY_TYPE,
 	PLATFORM,
@@ -71,13 +72,11 @@ class BookingFlowData extends React.Component {
 			paymentGatewayType,
 			paymentGatewayKey,
 			onFetchPricing,
-			currentCityCode
+			currentCityCode,
 		} = this.props;
 		window.scrollTo(0, 0);
 		this.updateDocumentTitle();
-		if(currentCityCode !== DIGITAL_EXPERIENCE_CITY_CODE) {
-			onFetchPricing(id);
-		}
+		onFetchPricing(id);
 		if (paymentGatewayType) {
 			PaymentUtils.loadPaymentGateway(
 				paymentGatewayType,
@@ -106,6 +105,14 @@ class BookingFlowData extends React.Component {
 			pricing,
 			citiesMap,
 		} = this.props;
+		const { isDataLoaded } = this.state;
+		if (prevProps.pricing !== pricing) {
+			if (pricing && product && !isDataLoaded) {
+				this.setState({
+					isDataLoaded: true,
+				});
+			}
+		}
 		if (product && pricing && citiesMap) {
 			this.sendAnalyticsEvents(prevProps.booking);
 		}
@@ -319,7 +326,7 @@ const mapStateToProps = (state, ownProps) => {
 		currencyCode,
 		booking,
 		citiesMap,
-		currentCityCode
+		currentCityCode,
 	};
 };
 
