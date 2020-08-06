@@ -84,7 +84,7 @@ class BookButtonCardElements extends React.Component {
 			dateSelected = selectedDate;
 		}
 		const text = dateSelected
-			? DateUtils.formatUsingMoment(dateSelected, 'ddd, MMM D YYYY')
+			? DateUtils.formatUsingMoment(dateSelected, 'ddd, D MMM YYYY')
 			: strings.BBC_CTA_SELECT_DATE;
 		return (
 			<div

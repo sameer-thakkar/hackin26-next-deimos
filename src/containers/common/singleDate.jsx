@@ -38,8 +38,8 @@ class SingleDateElem extends React.Component {
 			? DateUtils.getLocalTimezoneSuffix()
 			: '';
 		return this.isSingleTimeProduct()
-			? dateTime.format(`ddd, MMM D YYYY, h:mm A [${timezone}]`)
-			: dateTime.format('ddd, MMM D YYYY');
+			? dateTime.format('ddd, D MMM YYYY, h:mm A [${timezone}]')
+			: dateTime.format('ddd, D MMM YYYY');
 	}
 
 	isSingleTimeProduct = () => this.props.inventoryStructure.includes('ST');
@@ -71,7 +71,7 @@ const mapStateToProps = (state, ownProps) => ({
 	isDigitalExperienceCity: StateUtils.isDigitalExperienceCity(state),
 });
 
-const mapDispatchToProps = dispatch => ({
+const mapDispatchToProps = (dispatch) => ({
 	onDateChange({ id, date }) {
 		dispatch(setBookingDate({ id, date }));
 	},

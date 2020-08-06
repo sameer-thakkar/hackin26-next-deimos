@@ -1,11 +1,12 @@
 export const IT = {
 	OR: 'o',
 	/* ************* City Page *************** */
-	CTP_CFP_NOT_IN_YOUR_CITY: "Non c'è nella tua città?",
-	CTP_CFP_FRET_NOT: "Non preoccuparti, c'è altro da cui puoi scegliere",
+	CTP_CFP_NOT_IN_YOUR_CITY: 'Non è disponibile nella tua città?',
+	CTP_CFP_FRET_NOT:
+		'Non preoccuparti, ci sono altre esperienze tra cui puoi scegliere',
 	CTP_CFP_BESTSELLERS: {
-		title: 'I più venduti',
-		description: 'Sfoglia le nostre offerte più richieste',
+		title: 'Le più vendute',
+		description: 'Sfoglia le nostre offerte più popolari',
 	},
 	CTP_CFP_COLLECTIONS: {
 		title: 'Collezioni',
@@ -13,7 +14,7 @@ export const IT = {
 	},
 	CTP_CFP_TOP_TEN_EXP: 'Le 10 migliori esperienze',
 	CTP_CFP_TOP_EXP_IN_CITY: {
-		title: 'Le migliori attività in {0}',
+		title: 'Le migliori esperienze in {0}',
 		description: 'Attività scelte apposta per te',
 	},
 	CTP_CFP_THIS_WEEK_ONLY: 'Solo per questa settimana',
@@ -21,24 +22,18 @@ export const IT = {
 		title: 'I Consigli di Headout',
 		description: 'Attività scelte e curate apposta per te',
 	},
-	CTP_STAY_AT_HOME_GIFT: {
-		title: 'The Perfect Stay-At-Home Gift',
-		description:
-			'Looking for a perfect gift for your loved ones that is equal part awesome, easy to buy and safe? You are welcome.',
-		CTA: "Let's Go",
-	},
 	/* ************* Tourlist Page *************** */
 
 	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
 	CP_SORT_POPULARITY: 'Popolarità',
-	CP_OUR_RECOMMENDATION: 'I nostri consigli',
+	CP_OUR_RECOMMENDATION: 'I Nostri Consigli',
 	CP_PRICE_LOW_HIGH: 'Prezzo (dal più basso al più alto)',
 	CP_PRICE_HIGH_LOW: 'Prezzo (dal più alto al più basso)',
 	CP_TOP_CARD_DESC: '{0} Esperienze in {1}',
 
 	// mobile expandedCategoryPage.jsx
 	CPEX_TITLE: 'Non riesci a decidere? Scegli tra le offerte in lista',
-	CPEX_VIEW_ALL: 'Vedi tutte le Esperienze',
+	CPEX_VIEW_ALL: 'Mostra tutte le Esperienze',
 	// filters.jsx , image - https://imgur.com/YOtHkS2.jpg
 	CPF_TITLE: 'Filtri',
 	CPF_SORT_BY: 'Ordina per',
@@ -53,8 +48,6 @@ export const IT = {
 	CPTF_NOON: 'Pomeriggio',
 	CPTF_EVE: 'Sera',
 	CPTF_NIGHT: 'Notte',
-	CFP_OUR_COLLECTIONS: 'Le Nostre Collezioni',
-	CT_HEADER: 'Le migliori città',
 
 	// Mobile Sticky Footer, image - https://imgur.com/jgvZWiO.jpg
 	STICKY_FOOTER: {
@@ -63,12 +56,14 @@ export const IT = {
 			CITIES: 'Città',
 			EXPLORE: 'Esplora',
 			COLLECTIONS: 'Collezioni',
-			SEARCH: 'Cerca',
+			SEARCH: 'Ricerca',
 			HELP: 'Aiuto',
 			MORE: 'Scopri di più',
 			ACCOUNT: 'Account',
 		},
 	},
+	CFP_OUR_COLLECTIONS: 'Le Nostre Collezioni',
+	CT_HEADER: 'Le Migliori Città',
 
 	/* ************* Product Page *************** */
 	// bookButtonCard.jsx
@@ -78,58 +73,59 @@ export const IT = {
 	BBC_CTA_SELECT_DATE: 'Seleziona una data',
 	BBC_BEST_PRICE: 'Miglior prezzo garantito',
 	BBC_CASHBACK_INFO:
-		"Quando prenoti quest'esperienza riceverai uno sconto di {0}" +
-		'Lo sconto ti sarà automaticamente accreditato sul tuo conto Headout e potrai utilizzarlo per qualsiasi futura prenotazione con noi.',
+		'Quando prenoti questa esperienza riceverai un Cashback di {0}' +
+		'il tuo Cashback verrà automaticamente accreditato sul tuo account Headout e potrai utilizzarlo per qualsiasi futura prenotazione con noi.',
 	BBC_LOGIN_INFO:
-		"Dovrai aver effettuato l'accesso per ricevere il tuo sconto di {0} come credito sul tuo conto Headout." +
+		"Dovrai effettuare l'accesso al tuo account per ricevere il tuo Cashback di {0} come credito sul tuo conto Headout." +
 		'Questo credito potrà essere utilizzato per qualsiasi futura prenotazione con Headout.',
-	ONLINE: 'Online',
 
 	//productCard.jsx
+	//Newly Arrived
 	PRODUCT_CARD: {
 		PREVIEW_COUNT: '{0} Valutazioni',
 	},
 
 	// contentBookButton.jsx
-	CBB_CHECK_AVAIL: 'VERIFICA DISPONIBILITÀ',
-	CBB_CTA: 'Vai',
+	CBB_CHECK_AVAIL: 'VERIFICA LA DISPONIBILITÀ',
+	CBB_CTA: 'Verifica',
 
 	// suppoertcard.jsx, PPSC , pp-> Product page
-	PPSC_CONTACT_TITLE: 'Hai domande?',
+	PPSC_CONTACT_TITLE: 'Hai dei dubbi?',
 	PPSC_CONTACT_DESC:
-		'Non esitare a contattare il nostro servizio clienti 24 su 24',
+		'Non esitare a contattare il nostro servizio clienti operativo 24 su 24, 7 giorni su 7',
 
 	// headoutPitch.jsx, PPHP
 	PPHP_PICTH_1:
-		'Piattaforma affidabile, utilizzata ogni mese da più di 100mila persone',
-	PPHP_PICTH_2: 'Ottieni i prezzi più bassi e le offerte last minute',
-	PPHP_PICTH_3: 'Scopri più di 10mila esperienze!',
-	PPHP_PICTH_4: 'Sfoglia le recensioni e fotografie migliori',
+		'Piattaforma affidabile, utilizzata ogni mese da più di 100.000 persone',
+	PPHP_PICTH_2:
+		'Approfitta dei prezzi più bassi sulla piazza e delle offerte last minute',
+	PPHP_PICTH_3: 'Vai alla scoperta di più di 10.000 esperienze!',
+	PPHP_PICTH_4: 'Leggi recensioni verificate e guarda le fotografie migliori',
 
 	// productRating.jsx, PPPR,
-	PPPR_SEE_TOP: 'Leggi le migliori recensioni',
+	PPPR_SEE_TOP: 'Leggi le recensioni più utili',
 	PPPR_RATINGS: { singular: 'Valutazione', plural: 'Valutazioni' },
 
 	// productPageDescriptors.jsx, PPD
-	PPD_SHOW_TICKETS: 'Mostra i biglietti sul telefono',
-	PPD_HOTEL_PICKUP: 'Ritiro in Hotel',
-	PPD_INSTANT_CONFIRMATION: 'Conferma immediata',
+	PPD_SHOW_TICKETS: 'Biglietti elettronici per dispositivo mobile',
+	PPD_HOTEL_PICKUP: 'Servizio di Prelievo in Hotel',
+	PPD_INSTANT_CONFIRMATION: 'Conferma Immediata',
 	PPD_SKIP_LINE: 'Salta la coda e risparmia tempo',
 	PPD_FLEXI_DATE: 'Date flessibili',
 	PPD_FLEXI_HOURS: 'Orari flessibili',
 	PPD_FREE_CANCEL: 'Cancellazione gratuita',
-	PPD_CASHBACK: 'Sconto fino a {0} ',
+	PPD_CASHBACK: 'Fino a {0} di Cashback ',
 
 	// productPage.jsx, PP
-	PP_HEADING_HIGHLIGHTS: 'Punti salienti',
+	PP_HEADING_HIGHLIGHTS: 'Punti Salienti',
 	PP_HEADING_INCLUSIONS: "Incluso nell'offerta",
 	PP_HEADING_EXCLUSIONS: "Escluso dall'offerta",
 	PP_HEADING_ADD_INFO: 'Informazioni aggiuntive',
 	PP_HEADING_SIMILAR_PROD: 'Altre esperienze simili a {0}',
-	PP_HEADING_MY_TICKETS: 'I miei biglietti',
+	PP_HEADING_MY_TICKETS: 'I Miei Biglietti',
 	PP_HEADING_WHERE: 'Dove?',
-	PP_LABEL_VIEW_GMAP: 'Cerca su Google Maps',
-	PP_TRENDING: 'Le Tendenze',
+	PP_LABEL_VIEW_GMAP: 'Visualizza su Google Maps',
+	PP_TRENDING: 'Ultime Tendenze',
 
 	// readMoreBox.jsx, PPRM
 	PPRM_READ_MORE: '+ Scopri di più',
@@ -138,79 +134,80 @@ export const IT = {
 	PPRS_RATINGS_AND_REVIEWS: 'Valutazioni e Recensioni',
 	PPRS_REVIEWS_WITH_COUNT: 'Valutazioni e Recensioni ({0})',
 	PPPR_REVIEWS: 'Recensioni',
-	PPPR_SHOW_MORE_CTA: 'Mostra più recensioni',
+	PPPR_SHOW_MORE_CTA: 'Mostra altre recensioni',
 	PPPR_OUT_OF_5: 'su 5',
 	RATING_LEVEL: {
 		5: 'Eccellente',
 		4: 'Molto buono',
 		3: 'Nella media',
-		2: 'Scarso',
+		2: 'Insoddisfacente',
 		1: 'Pessimo',
 	},
-	PPPR_LOAD_MORE: 'Carica {0} più recensioni',
+	PPPR_LOAD_MORE: 'Mostra altre {0} recensioni',
 
 	// productBottomTrsutInfo.jsx PBTI
 	PBTI_TITLE_1: 'PAGAMENTO SICURO al 100%',
 	PBTI_TITLE_2: 'TRUSTPAY',
 	PBTI_TITLE_3: 'HAI DOMANDE?',
-	PBTI_TITLE_4: 'PRENOTA ON-THE-GO',
+	PBTI_TITLE_4: 'PRENOTA DOVE VUOI, QUANDO VUOI',
 	PBTI_DESC_1:
 		'Si accettano tutte le principali carte di credito e di debito',
 	PBTI_DESC_2: 'Pagamento Sicuro al 100% e Miglior Prezzo Garantito',
 	PBTI_DESC_3:
-		'Chatta con i nostri esperti 24 su 24 oppure consulta le Domande Frequenti',
-	PBTI_DESC_4: "Scarica l'app e ottieni offerte esclusive in tempo reale!",
+		'Chatta con i nostri esperti 24 su 24, 7 giorni su 7, oppure consulta le Domande Frequenti',
+	PBTI_DESC_4:
+		"Scarica l'applicazione e scopri le nostre offerte esclusive in tempo reale!",
 
 	// missingAnyInfo.jsx
 	YES: 'Sì',
 	NO: 'No',
 	PPMI_MISSING_ANY_INFO: 'Ci sono informazioni mancanti?',
-	PPMO_LET_US_KNOW: 'Facci sapere cosa manca',
+	PPMO_LET_US_KNOW: 'Per cortesia, facci sapere cosa manca',
 
 	/* ********************** variant page **************** */
 	// common
 	VP_SEAT: { singular: 'Posto', plural: 'Posti' },
 	VP_UNDO: 'ANNULLA',
-	VP_SEAT_REMOVED: 'Posto rimosso',
+	VP_SEAT_REMOVED: 'è stato rimosso',
 	// image - https://imgur.com/AFMdJpF.jpg
 	// selectScreen.jsx
 	VP_TITLE_DATE: "Data dell'evento",
 	VP_TITLE_SELECT_DATE: 'Seleziona una data',
-	VP_TITLE_TIME: 'Orario di partenza',
-	VP_TITLE_SHOWTIME: 'Mostra un orario',
-	VP_TITLE_SELECT_TIME: "Seleziona l'orario di partenza",
+	VP_TITLE_TIME: 'Orario di inizio',
+	VP_TITLE_SHOWTIME: 'Seleziona un orario',
+	VP_TITLE_SELECT_TIME: "Seleziona l'orario di inizio",
 	VP_TITLE_SELECT_VARIANT: 'Seleziona la tua preferenza',
-	VP_YOUR_STARTING_TIME: "L'orario di partenza",
+	VP_YOUR_STARTING_TIME: 'Il tuo orario di inizio',
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
-		normal: 'Biglietti non disponibili ',
+		normal: 'I biglietti non sono disponibili ',
 		withDate: 'Biglietti non disponibili per {0}',
 	},
 	// dateButton.jsx
 	VPDB_TODAY: 'Oggi',
 	VPDB_TOM: 'Domani',
 	// timeSelector.jsx
-	VPTS_SHOW_TIME: "Mostra l'orario:",
+	VPTS_SHOW_TIME: 'Orario di inizio:',
 	// seatmapSeatsColumn.jsx
-	VPSM_YOUR_SEATS: 'I tuoi posti',
-	VPSM_SEATS: 'Posti',
+	VPSM_SEATS: 'Posti a sedere',
+	VPSM_YOUR_SEATS: 'Seleziona un posto a sedere',
 	VPSM_SEATS_SELECTED: {
-		SINGLE: '{0} Seat Selected',
-		PLURAL: '{0} Seats Selected',
+		SINGLE: '{0} Posto Selezionato',
+		PLURAL: '{0} Posti Selezionati',
 	},
 	VPSM_LOADING_SEATS: 'Caricamento posti ...',
 	VPSM_SELECT_SEATS: 'Seleziona i posti sulla mappa per continuare',
 	VPSM_SEAT_ADDED: 'Posto aggiunto',
 	VPSM_SEAT_REMOVED: 'Posto rimosso',
 	VPSM_SEAT_SOLD_OUT:
-		"I posti sono esauriti. Si prega di provare un'altra data/orario",
+		"I posti sono esauriti. Si prega di provare con un'altra data/orario",
 	VPSM_ISI:
 		'Il nostro sistema sceglierà automaticamente i migliori posti disponibili per la sezione che hai scelto.',
 	// horizontalDateList.jsx
 	HORIZONTAL_DATE_LIST: {
-		MORE_DATES: 'Più date',
+		MORE_DATES: 'Altre date',
 		FOOTNOTE: '* Tutti i prezzi sono in {0}',
-		WHICH_DAY: 'Che giorno?',
+		WHICH_DAY: 'Seleziona una data',
 	},
 
 	// timeListItem.jsx
@@ -222,43 +219,43 @@ export const IT = {
 
 	// variantItem.jsx
 	VPVI_TICKETS_LEFT: 'Solo {0} biglietti rimasti',
-	VPVI_TICKET_LEFT: 'Solo 1 biglietto rimasto',
-	VPVI_SELLING_FAST: 'Affrettati, i posti si esauriscono velocemente!',
-	VPVI_NEXT_AVAIL: 'prossima disponibilità il',
+	VPVI_TICKET_LEFT: 'È rimasto solo 1 biglietto',
+	VPVI_SELLING_FAST: 'Affrettati, i posti si stanno esaurendo velocemente!',
+	VPVI_NEXT_AVAIL: 'prossima disponibilità:',
 	VPVI_FLEX_ENTRY: 'Ingresso flessibile',
 
 	// variantUtils.js
 	VPVD_FIXED: 'Durata: {0}',
 	VPVD_FIX_FLEXI: 'Durata: orario flessibile',
 	VPVD_FLEXI_FLEXI: 'Durata: per tutto il tempo che vuoi',
-	VPVS_STARTS: 'Inizia: {0}',
-	VPVS_CLOSES: 'Finisce: {0}',
-	VPVS_CLOSES_AT: 'Finisce alle: {0}',
+	VPVS_STARTS: 'Orario di apertura: {0}',
+	VPVS_CLOSES: 'Orario di chiusura: {0}',
+	VPVS_CLOSES_AT: 'Chiude alle: {0}',
 	VPVS_OPERATING_HOURS: 'Orari di servizio:\n{0} - {1}',
 
 	// fromPrice.jsx
-	SAVE_PERCENT: 'Risparmia {0}%',
-	SAVE_UPTO_PERCENT: 'Risparmia fino a {0}%',
+	SAVE_PERCENT: 'Risparmia il {0}%',
+	SAVE_UPTO_PERCENT: 'Risparmia fino al {0}%',
 
 	// bottomBar.jsx
-	NEXT: 'Successivo',
+	NEXT: 'Continua',
 	/* ************** Booking Page ******************* */
 	// orderCard.jsx
 	BPOC_STATUS: {
 		PENDING: {
 			bookingProcessStatus: 'Prenotazione in corso...',
-			statusText: 'Biglietti inviati via email!',
+			statusText: 'I biglietti sono stati inviati via e-mail!',
 		},
 		COMPLETED: {
 			bookingProcessStatus: 'Prenotazione elaborata',
-			statusText: 'Biglietti inviati via email',
+			statusText: 'Biglietti inviati via e-mail',
 		},
 		CANCELLED: {
-			bookingProcessStatus: 'Rimborsato',
-			statusText: 'Prenotazione cancellata',
+			bookingProcessStatus: 'Rimborso eseguito',
+			statusText: 'Prenotazione cancellata!',
 		},
 	},
-	BPOC_VIEW_RESERVATION: 'Vedi la prenotazione',
+	BPOC_VIEW_RESERVATION: 'Visualizza la prenotazione',
 	// orderStatusSection.jsx
 	BPOS_PAYMENT_CONFIRMED: 'Pagamento Confermato',
 	BPOS_PAYMENT_UNCAPTURED: {
@@ -278,459 +275,11 @@ export const IT = {
 	},
 
 	/* ************** Checkout Page ******************* */
-	CP_GUEST_DETAILS: 'Dati del Visitatore',
-	CP_VALIDATION_TEXT: {
-		SINGULAR:
-			'Ti preghiamo di selezionare almeno un biglietto prima di procedere',
-		PLURAL: 'Please select at least {0} tickets to continue',
-	},
-	CP_USER_DETAILS_FORM: 'Inserisci qui i tuoi dati',
-	CP_SUBTEXT_DETAILS_FORM:
-		"Se stai prenotando per qualcun'altro, inserisci i suoi dati'",
-	CP_CTA: "PASSA ALL'ULTIMA FASE",
-	CP_TOTAL: 'Totale',
-	CP_TOTAL_IN_CURRENCY: 'Totale (in {0})',
-	// trustIcons.jsx, image- https://imgur.com/K0tyAht.jpg
-	// bookingSummaryCard.jsx
-	CP_RECEIVE_CASHBACK: 'Riceverai uno sconto di {0}',
-	CP_CASHBACK_DESCRIPTION: {
-		line1: 'Con questa esperienza avrai anche diritto a uno sconto',
-		line2:
-			'Lo sconto ti sarà automaticamente accreditato sul conto Headout e potrà essere usato per qualunque prenotazione futura con noi.',
-		line3: "Per riscattare questa offerta dovrai effettuare l'accesso.",
-	},
-	CP_BILLABLE: {
-		CURRENCY: 'La tua carta sarà addebitata in {0}',
-		DESCRIPTION: `ll prezzo seguente viene mostrato in {0} secondo il tasso di conversione corrente. L'addebito sulla tua carta avverrà in {1}.`,
-	},
-	CP_TOTAL_PAYABLE: 'Totale da pagare',
-
-	// trustIcons.jsx, image- https://imgur.com/K0tyAht.jpg
-	CPTI_ENCRYPTION: 'Crittografia 256-bit',
-	CPTI_BEST_PRICE: 'Miglior Prezzo Garantito',
-	CPTI_SUPPORT: 'Servizio Assistenza 24 su 24',
-	CPTI_GENUINE: 'Esperienze Autentiche',
-	//checkoutDetailsComponent.jx
-	CPCD_PROMO_CODE_APPLIED: 'Codice Promozionale Applicato',
-	// press.jsx , image- https://imgur.com/K0tyAht.jpg
-	CPPT_ENTRIES: [
-		{
-			title: 'Apple',
-			description:
-				'"Considerata fra le migliori App di Viaggio nel 2016"',
-		},
-		{
-			title: 'CNN Money',
-			description: '"L\'app per le attività last minute."',
-		},
-		{
-			title: 'TechCrunch',
-			description:
-				'"L\'app di Viaggio che mette un Concierge nelle tue Tasche."',
-		},
-	],
-	//interMiles.jsx
-	INTERMILES: {
-		title: 'Viaggi in Aereo? Guadagna InterMiles con Headout',
-		bonusDesc:
-			'Guadagna un bonus di 200 InterMiles sulla prima transazione con Headout, e molto altro ancora.',
-		earnNow: 'Guadagna adesso',
-	},
-	// promoCode.jsx
-	CPPC_HAVE_COUPON: 'Hai un codice promozionale?',
-	CPPC_ENTER_PROMO: 'INSERISCI IL CODICE',
-	CPPC_COUPON_CODE_COPIES: 'Codice promozionale copiato!',
-	CPPC_COPY_CODE: 'COPIA CODICE',
-	CPPC_TAP_TO_CODE: 'CLICCA PER COPIARE',
-	CPPC_USE_CODE_CHECKOUT: {
-		WITH_TITLE: '{0} Usa il codice {1} al momento del pagamento',
-		WITHOUT_TITLE:
-			'Usa il codice <strong>{0}</strong> al momento del pagamento',
-	},
-	CPPC_USE_CODE_DISCOUNT: {
-		WITH_TITLE: '{0} Usa il codice {1} per ottenere lo sconto.',
-		WITHOUT_TITLE:
-			'Usa il codice <strong>{0}</strong> per ottenere lo sconto',
-	},
-	CPPC_APPLY: 'Attiva',
-	CPPC_HURRY_OFFER_ENDS_IN: "Affrettati, l'offerta finisce tra...",
-	CPPC_HURRY_LIMITED_TIME: 'Affrettati, offerta a tempo limitato',
-	CPPC_LOGIN_BUTTON:
-		"Esegui l'accesso con Facebook, per riscattare il coupon",
-	CPPC_DISCOUNT_CASHBACK_APPLIED:
-		'Applicato {0}. Hai risparmiato {1} e riceverai uno sconto aggiuntivo di {2} ',
-	CPPC_DISCOUNT_APPLIED: 'Applicato {0}. Hai risparmiato {1}',
-	CPPC_CASHBACK_APPLIED:
-		'Applicato {0}. Riceverai uno sconto aggiuntivo di {1}',
-
-	CPUD_DROPDOWN_HELP: 'Search or pick your option..',
-	// userDetails.jsx
-	CPUD_ENTER_DETAILS: 'Inserisci qui i tuoi dati',
-	CPUD_ENTER_VALID_CARD: 'Inserisci un numero di carta di credito valido',
-	CPUD_EMAIL: {
-		description: 'I dati del tuo ordine saranno inviati qui',
-		confirmationDescription: 'Per favore conferma la tua email',
-		confirmationLabel: 'Conferma email',
-		confirmationError: 'Gli indirizzi email non corrispondono',
-	},
-	CPUD_YOUR_TICKETS_SENT_HERE: 'I dati del tuo ordine saranno inviati qui',
-	CPUD_MENTION_COUNTRY: 'Inserisci il prefisso',
-	CPUD_YOUR_DETAILS: 'I tuo dati',
-	CPUD_ENTER_FULL_NAME: 'Inserisci il tuo nome completo',
-	CPUD_ERROR_NAME: 'Inserisci nome e cognome validi',
-	CPUD_ERROR_EMAIL: 'Inserisci un indirizzo email valido',
-	CPUD_ERROR_PHONE: 'Inserisci un numero di telefono valido',
-	CPUD_ERROR_WEIGHT: 'Inserisci un peso valido',
-	CPUD_ERROR_MAX_PAX: 'Solo {0} persone sono ammesse a questo tour',
-
-	// bookingPaymentDetails.jsx
-	CPPD_PAY_SECURE: 'Paga in sicurezza con',
-	CPPD_CARD_DETAILS: 'Inserisci i dati della carta',
-	CPPD_CARD_HOLDER_NAME: 'Nome sulla carta',
-	CPPD_CARD_EXPIRY_MONTH: 'Mese di scadenza',
-	CPPD_CARD_EXPIRY_YEAR: 'Anno di scadenza',
-	CPPD_PAYMENT_FAILURE:
-		'Siamo spiacenti, il tuo pagamento non è stato effettuato!',
-	CPPD_PAYMENT_FAILURE_DESCRIPTION:
-		"Per favore controlla di nuovo il tuo numero di carta, la data di scadenza, il CVV e il nome sulla carta, e prova di nuovo. Puoi provare anche con un'altra carta. ",
-	CPPD_CHAT_NOW: 'CHATTA ADESSO',
-
-	CPPD_CARD_ENCRYPTION:
-		'I dati della tua carta sono criptati utilizzando la crittografia 2048-bit SSL prima che siano trasmessi al nostro fornitore di servizi di pagamento.',
-	CPPD_AGREEMENT: {
-		line1: 'Accetto',
-		line2: 'Condizioni Generali',
-		line3: 'Informativa sulla Privacy',
-		line4: 'prenotando',
-	},
-
-	CPCF_PHONE: {
-		displayname: 'Telefono',
-		prompt: 'Si prega di indicare il prefisso',
-	},
-	CPCF_FIRST_NAME: { displayname: 'Nome', prompt: '' },
-	CPCF_LAST_NAME: { displayname: 'Cognome', prompt: '' },
-
-	//checkoutScreen.jsx
-	CPPM_CONTEXT_ERROR_BOARD: {
-		title: 'Accidenti, questo orario/prezzo non è più disponibile!',
-		description:
-			'Sembra che questa esperienza vada a ruba. Puoi provare a prenotare di nuovo?',
-		ctxtext: 'PRENOTA DI NUOVO',
-	},
-
-	/* ***************** Payment Page ************** */
-	// common
-	PMPCMN_RATING: 'Votato da {1} clienti con {0} stelle',
-	PMPCMN_FREE_CANCELLATION: `Cancellazione gratuita fino a 24 ore dall'orario d'inizio dell'esperienza`,
-	PMPCMN_ENTER_PAYMENT_DETAILS: 'Inserisci i dati di pagamento',
-	PMPCMN_BOOK_TEXT: 'Stai prenotando per un amico? Inserisci i suoi dati',
-	PMPCMN_GUESTS: 'Seleziona il numero di partecipanti',
-	PMPCMN_WALLET_USED: 'Wallet Amount Used',
-	PMPCMN_ENTER_DETAILS: 'Inserisci i tuoi dati',
-	PMPCMN_NO_TICKETS_ERROR:
-		'Ti preghiamo di selezionare almeno un biglietto prima di procedere',
-	PMPCMN_NO_TICKETS_MESSAGE: 'Nessun biglietto selezionato',
-	PMPCMN_CONFIRM_EMAIL: `Conferma l'indirizzo e-mail`,
-	PMPCMN_VERIFY_EMAIL_ERROR: `Ops! Gli indirizzi e-mail non corrispondono`,
-	PMPCMN_PHONE_NO_ERROR: 'Inserisci un numero di cellulare valido',
-	PMPCMN_FULL_NAME: 'Nome completo',
-	PMPCMN_CARD_SECURE_TEXT:
-		'I dati della tua carta sono protetti grazie alla codifica 2048-bit SSL',
-	CPUD_NAME_HELPER_TEXT: `Com'è riportato sul tuo documento d'identità`,
-	CPUD_EMAIL_HELPER_TEXT: `La useremo per inviarti i biglietti`,
-	CPUD_PHONE_HELPER_TEXT: `Potremmo usarlo per inviarti degli aggiornamenti`,
-	CPCB_CONFIRM_N_PAY: 'Conferma e Paga',
-	PMPCMN_TERMS_1: "By clicking 'Confirm & Pay' you agree to our ",
-	PMPCMN_TERMS_2: 'general terms',
-	PMPCMN_TERMS_3: 'and ',
-	PMPCMN_TERMS_4: 'privacy policy',
-	PMPCMN_PAYMENT_DETAILS: 'Dati di pagamento',
-	PMPCMN_LIKELY_TO_SELL_OUT: 'Likely to sell out.',
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Inserisci il nome completo',
-	PMPCMN_PAY_PRICE: 'PAGA {0}',
-	// productMainPayment.jsx
-	PMP_TRUST_ENCRYPTION:
-		'I dati sensibili della tua carta sono criptati utilizzando SSL prima di essere trasmessi al nostro fornitore dei servizi di pagamento.',
-	PMP_HEADOUT_PROMISE: {
-		title: 'Garanzia Headout',
-		description:
-			'Noi di Headout ti garantiamo esperienze di alta qualità, i prezzi migliori e un ottimo servizio clienti. Ogni singola volta.',
-	},
-	PMP_CTA_CONFIRM: '{0} | CONFERMA',
-
-	// paymentCardComponent.jsx
-	PMP_CARD_NUMBER: {
-		title: 'Card Number',
-		hint: 'Inserisci il numero della tua carta',
-	},
-	PMP_CARD_EXPIRY: { title: 'Scadenza', hint: 'MM/AA' },
-	PMP_CARD_CVV: { title: 'CVV', hint: '' },
-	PMP_HOLDER_NAME: {
-		title: 'Nome del titolare',
-		hint: 'Inserisci il nome del titolare',
-	},
-	PAYMENT_CARD: {
-		ERROR: {
-			INCOMPLETE: 'Incompleto',
-			EXPIRED: 'Scaduto',
-		},
-	},
-
-	/* ********** Confirmation Page ******************* */
-	// common
-	CNFCM_RESERVATION: 'NUMERO DI PRENOTAZIONE',
-	CNFCM_THIS_IS_NOT_FINAL_TICKET:
-		"Questo non è il tuo biglietto definitivo. Riceverai un'email finale di conferma all'indirizzo",
-	CNFCM_SHARE_EXPERIENCE: 'Condividi questa esperienza',
-	CNFCM_SHARE: {
-		FB: 'Condividi su Facebook',
-
-		TWITTER: 'Condividi su Twitter',
-		EMAIL: 'Condividi via Email',
-	},
-	// addTocalender.jsx
-	CNF_ADD_TO_CALENDER: 'Aggiungi al Calendario',
-	CNF_ADD_TO_GOOGLE_CALENDER: 'Aggiungi a Google Calendar',
-	CNF_ADD_TO_I_CALENDER: 'Aggiungi a iCalendar',
-	// askForLogin.jsx
-	CNF_CONTINUE: {
-		TITLE: {
-			FACEBOOK: 'Continua con Facebook',
-			GOOGLE: 'Continua con Google',
-			EMAIL: "Accedi con l'Email",
-		},
-		DESCRIPTION:
-			'Consulta lo status del tuo ordine, la lista dei desideri e a molti altri sconti',
-	},
-	// headerLoginBox.jsx
-	HEADER_LOGIN_BOX: {
-		WHY_JOIN_HEADOUT: 'Perché unirti a Headout?',
-		LOGIN_PITCH_1:
-			'Ottieni sconti ed offerte esclusive disponibili solo per i nostri membri',
-		LOGIN_PITCH_2:
-			'Imposta le tue notifiche e lista dei desideri personalizzate, per non perderti nulla!',
-		LOGIN_PITCH_3:
-			'Usufrusci di consigli personalizzati ed un checkout più rapido',
-	},
-	CNFSM_YOU_GOT_CASHBACK: 'Complimenti! Hai ottenuto un sconto di {0}.',
-
-	CNF_MISSED_CASHBACK: 'Hai perso uno sconto di {0} !',
-	CNF_CLAIM_NOW: 'Richiedi ora',
-	CNF_CASHBACK_SIGN_IN:
-		'Accedi con Facebook per richiedere il tuo sconto di {0}',
-	CNF_CASHBACK_SIGN_IN_AND_BOOK_FASTER:
-		'Accedi per prenotare più velocemente e ottenere {0}',
-	// cashbackEligible.jsx
-	CNF_CASHBACK_CONGRATS: 'Complimenti {0}!',
-	CNF_CASHBACK_ELIGIBLE: 'Hai i requisiti per ottenere un sconto di {0}',
-	/* ********** Generic ******************* */
-	// whyHeadoutStrip.jsx
-	GMHS_WHY_HEADOUT: 'perché scegliere Headout?',
-	GWHS_TITLE_DESKTOP:
-		'Abbiamo servito più di 5 milione di Clienti, adesso siamo qui per te',
-	GWHS_TITLE_MOBILE: 'Perché affidarsi a Headout?',
-	GWHS_ITEMS_DESKTOP: [
-		{
-			title: 'Più di 5 milione di Clienti',
-			description:
-				'Oltre 1 milione di Clienti soddisfatti nel provare più di 15mila esperienze',
-		},
-		{
-			title: '',
-			description:
-				'Più di 5mila recensioni verificate ricevute dai nostri clienti: 90% di queste valuta il nostro servizio come eccellente',
-		},
-		{
-			title: 'Nei media',
-			description: 'Raccomandato da Apple, CNN, Techcrunch e altri.',
-		},
-		{
-			title: 'Servizio Assistenza 24 su 24',
-			description:
-				'Hai domande? Chatta in diretta con degli esperti, ovunque ed in qualsiasi momento',
-		},
-	],
-	GWHS_ITEMS_MOBILE: [
-		{
-			title: 'Oltre 5 milione',
-			description:
-				'Clienti soddisfatti che hanno provato oltre 10mila esperienze',
-		},
-		{
-			title: '',
-			description:
-				'Più di 5mila recensioni verificate, il 90% delle quali è eccellente',
-		},
-		{
-			title: 'Nei media',
-			description: 'Presentato e raccomandato dai migliori brand',
-		},
-	],
-
-	//* ---------Desktop--------- *//
-	/* ********** Category Page ******************* */
-	// ProductNotFound.jsx
-	DPCP_PRODUCT_NOT_FOUND: {
-		withFilter: 'Nessun prodotto con questi filtri.',
-		withoutFilter: 'Nessun prodotto qui.',
-	},
-	DPCP_SIDE_BAR_ALL_EXP: 'Tutte le Esperienze',
-	DPCP_SIDE_BAR_BEST_SELLING: 'Le Esperienze più Vendute',
-	DPCP_SIDE_BAR_TRENDING_NOW: 'Le più alla Moda',
-	/* ********** Profile Page ******************* */
-
-	PROFILE_PAGE: {
-		MARKUP_SECTION: {
-			TITLE: 'Tipo di Markup',
-			UPDATE_DESC: 'Aggiorna Valore/Tipo di Markup',
-
-			PERCENTAGE: 'Percentuale di Markup',
-			AMOUNT: 'Importo di Markup',
-		},
-
-		TYPES: {
-			ABSOLUT: 'Assoluto',
-			PERCENTAGE: 'Percentuale',
-		},
-		INVITE_SECTION: {
-			TITLE: 'Condividi e invita i tuoi amici!',
-			TEXT:
-				'Offri a un amico $10 su Headout, e ottieni $10 quando prenoterà con noi.',
-			INVITE_FRIENDS: 'Invita i tuoi Amici',
-		},
-		HELP_SECTION: {
-			DESC:
-				"L'aiuto è a portata di click." +
-				'Puoi anche ottenere una risposta alle tue domande utilizzando la nostra sezione di Assistenza.',
-			LINK: 'Chiedi aiuto',
-		},
-		CREDITS_SECTION: {
-			EMPTY_CREDITS: {
-				TITLE: 'Crediti Totali',
-				NOTE:
-					'Hai zero crediti. Comincia ad acquistare esperienze con Headout e otterrai crediti. È molto semplice.',
-			},
-			TOTAL_CREDITS: {
-				TITLE: 'Crediti Totali validi fino alla data 31st Dec, 2021',
-				NOTE:
-					'Potrebbero includere un bonus del 25% per le cancellazioni dovute a COVID-19',
-			},
-			INFO: {
-				TITLE: 'Come Funzionano i Crediti di Headout?',
-				DESC:
-					'Puoi utilizzare questi crediti per risparmiare sulle esperienze in tutto il mondo che puoi acquistare con Headout. ' +
-					'I crediti verranno applicati automaticamente al momento della prenotazione. Cosa aspetti? Prova anche tu.',
-			},
-			EXPLORE: 'Esplora Le Città Più Importanti',
-			BROWSE: 'Sfoglia Le Offerte Preferite da Headout',
-			OPT_OUT:
-				'Thanks for supporting us in these testing times. ' +
-				'Your Headout credits have been successfully added.',
-			REFUND: {
-				INFO: {
-					TITLE:
-						'Preferisci un rimborso sulla tua carta di credito senza il bonus del 25%?',
-					DESC:
-						'I tuoi crediti Headout includono un bonus del 25% in aggiunta al tuo rimborso. ' +
-						'Puoi usare questi crediti per acquistare qualsiasi esperienza in ogni parte del mondo in qualsiasi momento. ' +
-						'Se scegli di ricevere il rimborso sulla tua carta, perderai questo bonus. ' +
-						'Inoltre, il rimborso verrà processato in 7 o più giorni lavorativi a seconda della tua carta di credito o banca.',
-					BUTTON: 'Rimborso Su Carta',
-				},
-				PROMPT: {
-					TITLE: 'Confermi?',
-					CONFIRM_BUTTON: 'Sì',
-					CANCEL_BUTTON: 'Cancella',
-					DUPLICATE_ERROR:
-						'Abbiamo iniziato il processo di rimborso sulla tua carta',
-				},
-				CONFIRMED: {
-					TITLE: 'Rimborso su Carta Confermato',
-					DESC:
-						'Abbiamo iniziato il processo di rimborso sulla tua carta. ' +
-						'Il trasferimento richiederà tra i 4 e i 7 giorni lavorativi a seconda della tua carta di credito e della tua banca.',
-					BUTTON: 'Rimborso Confermato',
-				},
-			},
-		},
-	},
-
-	//wishListModal.jsx
-	DPWL_DESCRIPTION:
-		'Questa esperienza è stata  aggiunta alla tua lista dei desideri.',
-	DPWL_LOVE_THIS:
-		"Ti piace? Tutto ciò che devi fare ora è accedere con Facebook, e la tua lista dei desideri sarà pronta all'istante!",
-	DPWL_PERSONALISE:
-		'Potrai personalizzare le tue liste creando di seguito una lista dei desideri personalizzata.',
-	/* ************** Booking Page ******************* */
-	DPBPOC_STATUS: {
-		PENDING: {
-			subStatusText: "Ti abbiamo inviato una conferma all'indirizzo {0}",
-			statusText: 'Prenotazione confermata!',
-		},
-		COMPLETED: {
-			subStatusText: "Ti abbiamo inviato una conferma all'indirizzo {0}",
-			statusText: 'Prenotazione confermata',
-		},
-		CANCELLED: {
-			subStatusText: 'Prenotazione cancellata!',
-			statusText: 'Prenotazione cancellata',
-		},
-	},
-	DPBPOC_TEXT: {
-		PENDING:
-			"I dati della tua prenotazione ti saranno inviati via email poco dopo l'acquisto.",
-		CANCELLED:
-			"Riceverai l'importo tra 2 e 7 giorni, a seconda dei tempi operativi della tua banca.",
-	},
-	DBPOC_OPEN_UNTIL: 'Aperto fino alle ore {0}',
-
-	/* ************** Confirmation Page ******************* */
-	//confirmationScreen.jsx
-
-	DPCP_ALL_SET: '{0}, sei pronto!',
-	DPCP_HOW_IT_WORKS: 'Ecco come funziona',
-	DPCP_HANDPICK_ACTIVIY: {
-		title: 'Altre esperienze scelte per te',
-		description: "Perché un'esperienza sola non è mai abbastanza.",
-	},
-	// customFields.jsx
-	CPCF_EMAIL: {
-		displayname: 'E-mail',
-		prompt: 'I dati del tuo ordine saranno inviati qui',
-		confirmationPrompt: 'Per favore conferma la tua email',
-		confirmationLabel: 'Conferma email',
-		confirmationError: 'NON CORRISPONDE',
-	},
-
-	/* ************** Header ******************* */
-	HD_CHANGE_PLANS: "Cambio di programma? Non c'è problema!",
-	HD_FREE_CANCELLATION:
-		"Cancellazione GRATUITA fino a {0} prima dell'inizio dell'esperienza",
-	HD_BROWSE_BY: 'Sfoglia per',
-	HD_HEADOUT_PICKS: 'Selezionati da Headout',
-	HD_BEST_SELLERS: 'I più venduti',
-
-	// paymentCardComponent.jsx
-	DCPPD_CARD_EXPIRY: 'Scadenza (MM/AA)',
-	//* ---------Common--------- *//
-	CMN_EDIT: 'MODIFICA',
-	CMN_PROMO_CODE: 'Codice promozionale',
-	CMN_HEADOUT_DISCOUNT: 'Sconto Headout',
-	CMN_CLOSE: 'Chiudi',
-
-	/* ************** Variant Page ******************* */
-	// timesHeader.jsx
-	VPTP_CHOOSE_ONE_OF_THE_BELOW: 'Scegli una delle opzioni qui sotto',
-	/* ************** Checkout Page ******************* */
-	//TODO: Adding Adult and child only, will add other later
-	CP_ANY_AGE: 'Tutte le età',
 	CP_PERSON_TYPES: {
 		ADULT: { singular: 'Adulto', plural: 'Adulti' },
 		CHILD: { singular: 'Bambino', plural: 'Bambini' },
 		YOUTH: { singular: 'Giovane', plural: 'Giovani' },
-		INFANT: { singular: 'Bambino', plural: 'Bambini' },
+		INFANT: { singular: 'Infante', plural: 'Infanti' },
 		SENIOR: { singular: 'Anziano', plural: 'Anziani' },
 		STUDENT: { singular: 'Studente', plural: 'Studenti' },
 		MILITARY: { singular: 'Militare', plural: 'Militari' },
@@ -738,25 +287,465 @@ export const IT = {
 		FEMALE: { singular: 'Donna', plural: 'Donne' },
 		COUPLE: { singular: 'Coppia', plural: 'Coppie' },
 		GENERAL: { singular: 'Generale', plural: 'Generali' },
-		EUR_STUDENT: { singular: 'Studente UE', plural: 'Studenti UE' },
+		EUR_STUDENT: { singular: 'Studente EU', plural: 'Studenti EU' },
 		NON_EUR_STUDENT: {
-			singular: 'Studente non europeo',
-			plural: 'Studenti non europei',
+			singular: 'Studente Non-EU',
+			plural: 'Studenti Non-EU',
 		},
-		EUR_CHILD: { singular: 'Bambino UE', plural: 'Bambini UE' },
-		EUR_ADULT: { singular: 'Adulto UE', plural: 'Adulti UE' },
-		NON_EUR_CHILD: { singular: 'Bambino non-UE', plural: 'Bambini non-UE' },
-		NON_EUR_ADULT: { singular: 'Adulto non-UE', plural: 'Adulti non-UE' },
+		EUR_CHILD: { singular: 'Bambino EU', plural: 'Bambini EU' },
+		EUR_ADULT: { singular: 'Adulto EU', plural: 'Adulti EU' },
+		NON_EUR_CHILD: { singular: 'Bambino Non-EU', plural: 'Bambini Non-EU' },
+		NON_EUR_ADULT: { singular: 'Adulto Non-EU', plural: 'Adulti Non-EU' },
 		FAMILY: { singular: 'Famiglia', plural: 'Famiglie' },
 	},
-	CP_ABOVE_X_YEAR: 'Sopra i {0} anni',
-	CP_X_TO_Y_YEAR: 'Da {0} a {1} anni',
-	CP_UNDER_X_YEAR: 'Sotto i {0} anni',
-	CP_ADD_DETAILS: 'INSERISCI I DATI',
-	CP_CONFIRM_BOOKING: 'CONFERMA LA MIA PRENOTAZIONE',
-	//MOBILE
+	CP_ABOVE_X_YEAR: 'Più di {0} anni di età',
+	CP_X_TO_Y_YEAR: 'Tra {0} e {1} anni di età',
+	CP_UNDER_X_YEAR: 'Meno di {0} anni di età',
+	CP_FEES_DESC: 'Some Dummy Text Here',
 	CP_SELECT_NUMBER_OF_TIX: 'Seleziona il numero di biglietti',
+	CP_ANY_AGE: 'Qualsiasi età',
+	CP_GUEST_DETAILS: 'Partecipanti',
+	CP_VALIDATION_TEXT: {
+		SINGULAR:
+			'Ti preghiamo di selezionare almeno un biglietto prima di procedere',
+		PLURAL: 'Si prega di selezionare almeno {0} per continuare',
+	},
+	CP_USER_DETAILS_FORM: 'Inserisci i dettagli del partecipante',
+	CP_SUBTEXT_DETAILS_FORM:
+		'Se stai prenotando per qualcun altro, ti preghiamo di inserire i suoi dati',
+	CP_ADD_DETAILS: 'AGGIUNGI I DATI',
+	CP_CONFIRM_BOOKING: 'CONFERMA LA MIA PRENOTAZIONE',
+	CP_CTA: 'VAI ALLA FASE FINALE',
+	CP_TOTAL: 'Totale da pagare',
+	CP_TOTAL_IN_CURRENCY: 'Totale (in {0})',
 
+	// bookingSummaryCard.jsx
+	CP_RECEIVE_CASHBACK: 'Riceverai un Cashback di {0}',
+	CP_CASHBACK_DESCRIPTION: {
+		line1: 'Questa esperienza include una ricompensa in Cashback',
+		line2:
+			'Il tuo Cashback verrà automaticamente accreditato sul tuo conto Headout e potrà essere utilizzato per qualsiasi prenotazione futura con Headout.',
+		line3:
+			'Ricorda che dovrai effettuare un accesso sul tuo account per riscattare il tuo Cashback.',
+	},
+	CP_BILLABLE: {
+		CURRENCY:
+			'Ogni addebito sulla tua carta di credito verrà effettuato in {0}',
+		DESCRIPTION:
+			'Il prezzo viene qui indicato in {0} in rispetto del tasso di conversione corrente. Ogni addebito sulla tua carta verrà effettuato in {1}.',
+	},
+	CP_TOTAL_PAYABLE: 'Totale da pagare',
+
+	// trustIcons.jsx, image- https://imgur.com/K0tyAht.jpg
+	CPTI_ENCRYPTION: 'Crittografia a 256 bit',
+	CPTI_BEST_PRICE: 'Garanzia del Miglior Prezzo',
+	CPTI_SUPPORT: 'Supporto clienti 24 ore su 24, 7 giorni su 7',
+	CPTI_GENUINE: 'Esperienze Autentiche',
+
+	// checkoutDetailsComponent.jx
+	CPCD_PROMO_CODE_APPLIED: 'Codice Promozionale Applicato',
+
+	// press.jsx , image- https://imgur.com/K0tyAht.jpg
+	CPPT_ENTRIES: [
+		{
+			title: 'Apple',
+			description:
+				'"Inclusa nella lista per le migliori Applicazioni per Turismo nel 2016"',
+		},
+		{
+			title: 'CNN Money',
+			description: '"L\'app definitiva per le attività last minute."',
+		},
+		{
+			title: 'TechCrunch',
+			description:
+				'"L\'Applicazione per turisti che mette un Concierge nelle tue Tasche."',
+		},
+	],
+
+	// interMiles.jsx
+	INTERMILES: {
+		title:
+			'I membri di InterMiles ora possono guadagnare InterMiles usando Headout',
+		bonusDesc:
+			'Grazie alla tua prima transazione con Headout otterrai 200 InterMiles di bonus e molto altro ancora.',
+		earnNow: 'Guadagna ora',
+	},
+
+	// promoCode.jsx
+	CPPC_HAVE_COUPON: 'Sei in possesso di un Codice Promozionale?',
+	CPPC_ENTER_PROMO: 'Inserisci il codice promozionale',
+	CPPC_COUPON_CODE_COPIES: 'Codice promozionale copiato!',
+	CPPC_COPY_CODE: 'COPIA IL CODICE',
+	CPPC_COPY_DISCOUNT_CODE: 'COPIA IL CODICE SCONTO',
+	CPPC_TAP_TO_CODE: 'TOCCA PER COPIARE',
+	CPPC_USE_CODE: {
+		withTitle: '{0} Utilizza il codice {1} al momento del pagamento',
+		withoutTitle:
+			'Utilizza il codice <strong>{0}</strong> al momento del pagamento',
+	},
+	CPPC_USE_CODE_CHECKOUT: {
+		WITH_TITLE: '{0} Utilizza il codice {1} al momento del pagamento',
+		WITHOUT_TITLE:
+			'Utilizza il codice <strong>{0}</strong> al momento del pagamento',
+	},
+	CPPC_USE_CODE_DISCOUNT: {
+		WITH_TITLE: '{0} Utilizza il codice {1} per uno sconto.',
+		WITHOUT_TITLE: 'Usa il codice <strong>{0}</strong> per uno sconto',
+	},
+	CPPC_APPLY: 'APPLICA',
+	CPPC_HURRY_OFFER_ENDS_IN: "Sbrigati, l'offerta termina tra",
+	CPPC_HURRY_LIMITED_TIME: 'Affrettati, questa è una offerta a tempo',
+	CPPC_LOGIN_BUTTON:
+		"Esegui l'accesso con Facebook e potrai applicare il coupon",
+	CPPC_DISCOUNT_CASHBACK_APPLIED:
+		'{0} è stato applicato. Hai Risparmiato {1} e riceverai {2} di Cashback aggiuntivo',
+	CPPC_DISCOUNT_APPLIED: '{0} applicato. Hai risparmiato {1}',
+	CPPC_CASHBACK_APPLIED:
+		'{0} è stato applicato. Riceverai un Cashback aggiuntivo di {1}',
+
+	// userDetails.jsx
+	CPUD_YOUR_DETAILS: 'Inserisci i dettagli del partecipante',
+	CPUD_ENTER_DETAILS: 'Inserisci i dettagli del partecipante',
+	CPUD_EMAIL: {
+		description: 'I dettagli del tuo ordine verranno inviati qui',
+		confirmationLabel: "Conferma l'E-mail",
+		confirmationError: 'Gli indirizzi e-mail non corrispondono',
+	},
+	CPUD_YOUR_TICKETS_SENT_HERE:
+		'I dettagli del tuo ordine verranno inviati qui',
+	CPUD_MENTION_COUNTRY: 'Si prega di indicare il codice nazionale',
+	CPUD_ERROR_NAME: 'Inserisci un nome completo valido',
+	CPUD_ERROR_EMAIL: 'Inserisci un indirizzo e-mail valido',
+	CPUD_DROPDOWN_HELP: 'Cerca o scegli la tua opzione.',
+	CPUD_NAME_HELPER_TEXT:
+		"Usa gli stessi dati presenti sul tuo documento d'identità",
+	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Inserisci nome e cognome',
+	CPUD_ERROR_WEIGHT: 'Per favore, inserisci un peso valido',
+	CPUD_ERROR_MAX_PAX:
+		"Questo tour permette l'ammissione di un massimo di {0} persone",
+	CPUD_ENTER_CREDIT_CARD_EROR:
+		'Inserisci il nome come viene riportato sulla carta',
+	CPUD_ENTER_VALID_CARD: 'Inserisci i dati di una carta valida',
+	CPUD_MIN_CVV_ERROR: 'Sono richiesti un minimo di 3 caratteri',
+	CPUD_EXPIRED_CARD_ERROR:
+		"Questa carta non è più valida, si prega di provare un'altra carta",
+
+	CPCF_PHONE: {
+		displayname: 'Numero di cellulare',
+		prompt: 'Si prega di indicare il codice nazionale',
+	},
+	CPCF_FIRST_NAME: { displayname: 'Nome', prompt: '' },
+	CPCF_LAST_NAME: { displayname: 'Cognome', prompt: '' },
+
+	//checkoutScreen.jsx
+	CPPM_CONTEXT_ERROR_BOARD: {
+		title: 'Peccato, questo orario/prezzo non è più disponibile!',
+		description:
+			'Sembra che ci sia grande richiesta per questa esperienza. Puoi provare a prenotare di nuovo?',
+		ctxtext: 'PRENOTA DI NUOVO',
+	},
+
+	// bookingPaymentDetails.jsx
+	CPPD_PAY_SECURE: 'Paga in tutta sicurezza con',
+	CPPD_CARD_DETAILS: 'Inserisci i Dati della Carta di Pagamento',
+	CPPD_CARD_HOLDER_NAME: 'Nome sulla carta',
+	CPPD_CARD_EXPIRY_MONTH: 'Mese di scadenza',
+	CPPD_CARD_EXPIRY_YEAR: 'Anno di scadenza',
+	CPPD_PAYMENT_FAILURE:
+		'Siamo spiacenti, il tuo pagamento non è stato completato!',
+	CPPD_PAYMENT_FAILURE_DESCRIPTION:
+		"Per favore, controlla di nuovo il tuo numero di carta, la data di scadenza, il CVV e il nome sulla carta, poi prova di nuovo. Puoi provare anche un'altra carta. ",
+	CPPD_CHAT_NOW: 'CHATTA CON NOI',
+
+	CPPD_CARD_ENCRYPTION:
+		'I dati della tua carta verranno criptati utilizzando la crittografia 2048-bit SSL prima che siano trasmessi al nostro fidato provider di servizi di pagamento',
+	CPPD_AGREEMENT: {
+		line1: 'Accetto',
+		line2: 'le condizioni generali ',
+		line3: "e l'informativa sulla privacy",
+		line4: 'effettuando questa prenotazione',
+	},
+
+	/* ***************** Checkout Page ************** */
+	PMPCMN_RATING: 'Valutato con {0} stelle da {1} utenti',
+	PMPCMN_FREE_CANCELLATION:
+		"Cancellazione gratuita fino a 24 ore prima dell'evento",
+	PMPCMN_ENTER_PAYMENT_DETAILS: 'Inserisci i dettagli di pagamento',
+	PMPCMN_BOOK_TEXT: 'Stai prenotando per un amico? Inserisci i suoi dati',
+	PMPCMN_GUESTS: 'Partecipanti',
+	PMPCMN_WALLET_USED: 'Importo utilizzato dal tuo Wallet',
+	PMPCMN_ENTER_DETAILS: 'Inserisci i tuoi dati',
+	PMPCMN_NO_TICKETS_ERROR:
+		'Si prega di selezionare almeno un biglietto per continuare.',
+	PMPCMN_NO_TICKETS_MESSAGE: 'Nessun biglietto selezionato',
+	PMPCMN_CONFIRM_EMAIL: "Conferma l'e-mail",
+	PMPCMN_VERIFY_EMAIL_ERROR: 'Ops! gli indirizzi e-mail non corrispondono',
+	PMPCMN_PHONE_NO_ERROR: 'Aggiungi un numero di cellulare valido',
+	PMPCMN_FULL_NAME: 'Nome e cognome',
+	PMPCMN_CARD_SECURE_TEXT:
+		'I dati della tua carta verranno protetti con la crittografia SSL a 2048 bit.',
+	CPUD_EMAIL_HELPER_TEXT:
+		'Invieremo i tuoi biglietti a questo indirizzo e-mail',
+	CPUD_PHONE_HELPER_TEXT:
+		"Potremmo utilizzare l'indirizzo anche per informarti su eventuali aggiornamenti",
+	CPUD_ERROR_PHONE: 'Inserisci un numero di telefono valido',
+
+	PMPCMN_PAYMENT_DETAILS: 'Aggiungi i dati di pagamento',
+	PMPCMN_LIKELY_TO_SELL_OUT: "Prossimo all'esaurimento",
+	PMPCMN_TERMS_1: "Cliccando su 'Conferma & Paga' si accettano le nostre ",
+	PMPCMN_TERMS_2: 'condizioni generali',
+	PMPCMN_TERMS_3: 'e la nostra',
+	PMPCMN_TERMS_4: 'informativa sulla privacy',
+	PMPCMN_PAY_PRICE: 'SOMMA DA PAGARE {0}',
+	// productMainPayment.jsx
+	PMP_TRUST_ENCRYPTION:
+		'I dati sensibili della tua carta verranno criptati tramite SSL prima di essere trasmessi al nostro fidato fornitore di servizi di pagamento.',
+	PMP_HEADOUT_PROMISE: {
+		title: 'Garanzia Headout',
+		description:
+			'Noi di Headout garantiamo esperienze di alta qualità, i prezzi migliori e una grande esperienza nella gestione del cliente. Ogni singola volta che prenoti con noi',
+	},
+	PMP_CTA_CONFIRM: '{0} | CONFERMA',
+
+	// paymentCardComponent.jsx
+	PMP_CARD_NUMBER: {
+		title: 'Numero di carta',
+		hint: 'Inserisci il tuo numero di carta',
+	},
+	PMP_CARD_EXPIRY: { title: 'Scadenza', hint: 'MM/AA' },
+	PMP_CARD_CVV: { title: 'CVV', hint: '' },
+	PMP_HOLDER_NAME: {
+		title: 'Nome sulla carta',
+		hint: 'Inserisci il nome del titolare',
+	},
+	PAYMENT_CARD: {
+		ERROR: {
+			INCOMPLETE: 'Incompleto',
+			EXPIRED: 'Non più valida',
+		},
+	},
+
+	/* ********** Confirmation Page ******************* */
+	// common
+	CNFCM_RESERVATION: 'NUMERO DI PRENOTAZIONE',
+	CNFCM_THIS_IS_NOT_FINAL_TICKET:
+		"Questo non è il tuo biglietto definitivo. Riceverai un'e-mail finale di conferma a",
+	CNFCM_SHARE_EXPERIENCE: 'Condividi questa esperienza',
+	CNFCM_SHARE: {
+		FB: 'Condividi su Facebook',
+		TWITTER: 'Condividi su Twitter',
+		EMAIL: 'Condividi via e-mail',
+	},
+	// addTocalender.jsx
+	CNF_ADD_TO_CALENDER: 'Aggiungi al Calendario',
+	CNF_ADD_TO_GOOGLE_CALENDER: 'Aggiungi a Google Calendar',
+	CNF_ADD_TO_I_CALENDER: 'Aggiungi a iCalendar',
+	CNF_CONTINUE: {
+		TITLE: {
+			FACEBOOK: 'Continua con Facebook',
+			GOOGLE: 'Continua con Google',
+			EMAIL: 'Continua con E-mail',
+		},
+		DESCRIPTION:
+			'Accedi allo status del tuo ordine, alla lista dei desideri & ottieni altri Cashback aggiuntivi',
+	},
+	// headerLoginBox.jsx
+	HEADER_LOGIN_BOX: {
+		WHY_JOIN_HEADOUT: 'Perché vale la pena creare un account Headout?',
+		LOGIN_PITCH_1:
+			'Iscrivendoti puoi approfittare di offerte esclusive e sconti disponibili solo ai nostri membri',
+		LOGIN_PITCH_2:
+			'Puoi creare avvisi e liste dei desideri personalizzate per non perdere nessuna delle migliori offerte che vengono aggiunte su base settimanale.',
+		LOGIN_PITCH_3:
+			'Ti verranno proposte raccomandazioni che corrispondono ai tuoi gusti e le tue prenotazioni verranno effettuate in un lampo',
+	},
+	// seatmapConfirmation.jsx
+	CNFSM_YOU_GOT_CASHBACK: 'Complimenti! Hai ottenuto un Cashback di {0}.',
+	// cashbackMissed.jsx
+	CNF_MISSED_CASHBACK: 'Hai dimenticato di riscattare un Cashback di {0}!',
+	CNF_CLAIM_NOW: 'Riscatta Adesso',
+	CNF_CASHBACK_SIGN_IN: 'Accedi adesso e puoi ottenere crediti per {0}',
+	CNF_CASHBACK_SIGN_IN_AND_BOOK_FASTER:
+		'Accedi per prenotare più velocemente e riscattare i tuoi {0}',
+	// cashbackEligible.jsx
+	CNF_CASHBACK_CONGRATS: 'Congratulazioni {0}!',
+	CNF_CASHBACK_ELIGIBLE: 'Hai diritto a un Cashback di {0}',
+	/* ********** Generic ******************* */
+	// whyHeadoutStrip.jsx
+	GMHS_WHY_HEADOUT: 'Perché scegliere Headout?',
+	GWHS_TITLE_DESKTOP:
+		'Abbiamo servito oltre 5 milioni di ospiti e lavoriamo per far sì che le tue esperienze siano sempre eccezionali',
+	GWHS_TITLE_MOBILE: 'Perché affidarsi a Headout?',
+	GWHS_ITEMS_DESKTOP: [
+		{
+			title: 'Oltre 5 milioni di',
+			description:
+				'utenti soddifatti che hanno usufruito di 10.000 esperienze',
+		},
+		{
+			title: '',
+			description:
+				'Più di 5.000 recensioni verificate e il 90% di queste valuta il nostro servizio come eccellente',
+		},
+		{
+			title: 'Nei media',
+			description:
+				'Raccomandata dai migliori brand e onnipresente nelle liste delle applicazioni più gettonate in ambito turistico',
+		},
+		{
+			title: 'Supporto Clienti 24 giorni su 24, 7 giorni su 7',
+			description:
+				'Hai dei dubbi? Chatta dal vivo con esperti locali in qualsiasi momento della giornata',
+		},
+	],
+	GWHS_ITEMS_MOBILE: [
+		{
+			title: 'Oltre 5 milioni di',
+			description:
+				'utenti soddifatti che hanno usufruito di 10.000 esperienze',
+		},
+		{
+			title: '',
+			description:
+				'Più di 5.000 recensioni verificate e il 90% di queste valuta il nostro servizio come eccellente',
+		},
+		{
+			title: 'Nei media',
+			description:
+				'Raccomandata dai migliori brand e onnipresente nelle liste delle applicazioni più gettonate in ambito turistico',
+		},
+	],
+
+	//* ---------Desktop--------- *//
+	/* ********** Category Page ******************* */
+	// ProductNotFound.jsx
+	DPCP_PRODUCT_NOT_FOUND: {
+		withFilter:
+			'Nessun prodotto disponibile con questi criteri di ricerca.',
+		withoutFilter: 'Non ci sono prodotti disponibili.',
+	},
+	DPCP_SIDE_BAR_ALL_EXP: 'Tutte le Esperienze',
+	DPCP_SIDE_BAR_BEST_SELLING: 'Le Esperienze più Vendute',
+	DPCP_SIDE_BAR_TRENDING_NOW: 'Ultime Tendenze',
+	/* ********** Profile Page ******************* */
+	PROFILE_PAGE: {
+		MARKUP_SECTION: {
+			TITLE: 'Tipo di Markup',
+			UPDATE_DESC: 'Aggiorna Valore/Tipo di Markup',
+			PERCENTAGE: 'Percentuale di Markup',
+			AMOUNT: 'Importo di Markup',
+			TYPES: {
+				ABSOLUT: 'Assoluto',
+				PERCENTAGE: 'Percentuale',
+			},
+		},
+		INVITE_SECTION: {
+			TITLE: 'Condividi Headout invitando i tuoi amici!',
+			TEXT:
+				'Dai Crediti Headout per il valore di 10 dollari a un conoscente e ti verranno accreditati 10 dollari nel tuo Wallet quando il tuo amico prenoterà con noi.',
+			INVITE_FRIENDS: 'Invita i tuoi amici',
+		},
+		HELP_SECTION: {
+			DESC:
+				'il nostro supporto clinti è sempre a portata di click. ' +
+				'Puoi anche trovare una risposta alle tue domande utilizzando la nostra sezione Aiuto.',
+			LINK: 'Cerca Aiuto',
+		},
+		CREDITS_SECTION: {
+			EMPTY_CREDITS: {
+				TITLE: 'Crediti Totali',
+				NOTE:
+					'Hai zero crediti nel tuo Wallet. Acquistando esperienze con Headout otterrai crediti che verranno aggiunti direttamente al tuo Wallet.',
+			},
+			TOTAL_CREDITS: {
+				TITLE: 'Totale Crediti valido fino al 31 dicembre 2021',
+				NOTE:
+					"Può includere bonus del 25% per cancellazioni dovute all'emergenza COVID-19",
+			},
+			INFO: {
+				TITLE: 'Come funzionano i Crediti Headout?',
+				DESC:
+					'Puoi usare questi crediti accumulati nel tuo Wallet per acquistare esperienze Headout in ogni angolo del mondo e risparmiare denaro. ' +
+					'I crediti verranno aggiunti automaticamente al tuo Wallet dopo aver effettuato una prenotazione per esperienze che garantiscono un Cashback. Cosa aspetti? Prova subito!?',
+			},
+			EXPLORE: 'Esplora le Città Più Importanti',
+			BROWSE: 'Sfoglia Le Scelte dello Staff di Headout',
+			OPT_OUT:
+				'Grazie per il tuo sostegno in questi tempi difficili. ' +
+				'I crediti Headout sono stati aggiunti con successo al tuo Wallet.',
+			REFUND: {
+				INFO: {
+					TITLE:
+						'Preferisci un rimborso sulla tua carta senza approfittare di un bonus del 25%?',
+					DESC:
+						'I tuoi crediti Headout includeranno un bonus del 25% in aggiunta al tuo rimborso. ' +
+						'Puoi utilizzare questi crediti per prenotare esperienze in ogni parte del mondo in qualsiasi momento. ' +
+						"Se scegli di richiedere un rimborso su carta di credito, perderai l'occasione di approfittare di questo bonus. " +
+						'Inoltre, il rimborso su carta potrebbe richiedere più di 7 giorni lavorativi, a seconda della carta o della banca che elaborerà la transazione.',
+					BUTTON: 'Effettua il Rimborso su Carta',
+				},
+				PROMPT: {
+					TITLE: 'Confermi la tua scelta?',
+					CONFIRM_BUTTON: 'Sì',
+					CANCEL_BUTTON: 'Annulla',
+					DUPLICATE_ERROR:
+						'Abbiamo già avviato un processo di rimborso sulla tua carta',
+				},
+				CONFIRMED: {
+					TITLE: 'Rimborso su Carta Confermato',
+					DESC:
+						'Abbiamo avviato un processo di rimborso sulla tua carta. Questa transazione richiederà dai 4 ai 7 giorni lavorativi a seconda delle misure legali previste dalla tua carta e dalla tua banca.',
+					BUTTON: 'Rimborso Confermato',
+				},
+			},
+		},
+	},
+	//wishListModal.jsx
+	DPWL_DESCRIPTION:
+		'Questa esperienza è stata  aggiunta alla tua lista dei desideri.',
+	DPWL_LOVE_THIS:
+		"Ti piace questa esperienza? Tutto quello che devi fare ora è effettuare l'accesso utilizzando Facebook e aggiorneremo la tua lista dei desideri in un batter d'occhio.",
+	DPWL_PERSONALISE:
+		'Puoi personalizzare le tue liste creando una lista dei desideri personalizzata qui sotto.',
+	/* ************** Booking Page ******************* */
+	DPBPOC_STATUS: {
+		PENDING: {
+			subStatusText: "Abbiamo inviato una conferma all'indirizzo {0}",
+			statusText: 'Prenotazione confermata!',
+		},
+		COMPLETED: {
+			subStatusText: "Ti abbiamo inviato una conferma all'indirizzo {0}",
+			statusText: 'Prenotazione confermata',
+		},
+		CANCELLED: {
+			subStatusText: 'Prenotazione Cancellata!',
+			statusText: 'Prenotazione Cancellata!',
+		},
+	},
+	DPBPOC_TEXT: {
+		PENDING:
+			"I dettagli della tua prenotazione ti saranno inviati per e-mail subito dopo l'acquisto.",
+		CANCELLED:
+			"L'importo verrà ricevuto entro 2-7 giorni, a seconda dei processi di transazione della tua banca.",
+	},
+	DBPOC_OPEN_UNTIL: 'Aperto fino al seguente orario: {0}',
+	/* ************** Confirmation Page ******************* */
+	//productMainConfirmation.jsx
+
+	DPCP_ALL_SET: '{0}, ora è tutto pronto!',
+	DPCP_HOW_IT_WORKS: 'Ecco come funziona.',
+	DPCP_HANDPICK_ACTIVIY: {
+		title: 'Altre esperienze scelte per te',
+		description:
+			'Perché un solo esempio per ogni categoria non è mai abbastanza.',
+	},
+
+	/* ************** Variant Page ******************* */
+	// timesHeader.jsx
+	VPTP_CHOOSE_ONE_OF_THE_BELOW: 'Scegli una delle opzioni qui sotto',
+
+	/* ************** Checkout Page ******************* */
 	CP_BREAKUP_SECTION_TYPES: {
 		CASHBACK: 'Get {0} Cashback',
 		COUPON_DISCOUNT: 'Buono sconto',
@@ -777,32 +766,55 @@ export const IT = {
 	},
 	// checkoutBookButton.jsx
 	CPCB_ON_REQUEST: 'SU RICHIESTA',
+	CPCB_PENDING: 'IN ATTESA DI CONFERMA',
+	CPCB_CONFIRM_N_PAY: 'Conferma & Paga',
 	CPCB_COMPLETE_MY_BOOKING: 'COMPLETA LA MIA PRENOTAZIONE',
 	// conceirgeOnRequest.jsx
 	CPCOR_LIMITED_AVAILABILITY: {
 		header: 'I biglietti per questa data sono quasi esauriti',
 		content: {
 			line1:
-				"A causa dell'elevata richiesta per questo evento, si prega di contattare l'apposito centralino utilizzando una delle opzioni elencate di seguito",
+				"A causa dell'elevata richiesta per questo evento, si prega di contattare il nostro contact center dedicato utilizzando le opzioni riportate di seguito",
 			line2:
-				'Il nostro team potrà confermare quali biglietti sono ancora disponibili e prenotarli per te',
-			line3: 'Se chiami non incorrerai in tempi di attesa',
+				'Il nostro team sarà in grado di confermare quali biglietti sono ancora disponibili e di prenotarli per te',
+			line3: "Non c'è tempo di attesa se chiami direttamente",
 		},
 	},
+
+	// customFields.jsx
+	CPCF_EMAIL: {
+		displayname: 'E-mail',
+		prompt: 'I dettagli del tuo ordine verranno inviati qui',
+		confirmationPrompt: "Si prega di confermare l'e-mail",
+		confirmationLabel: "Conferma l'E-mail",
+		confirmationError: 'NON CORRISPONDONO',
+	},
+
+	// paymentCardComponent.jsx
+	DCPPD_CARD_EXPIRY: 'Data di Scadenza',
 	// groupNumberPicker.jsx
 	/* ************** Review Page ******************* */
-	RP_REVIEWED_IN: 'Recensito su {0}',
-	RP_REVIEWS_FOR: 'Domenica ',
+	RP_REVIEWED_IN: 'Recensito durante {0}',
+	RP_REVIEWS_FOR: 'Recensioni degli utenti per ',
 	RP_SHOW_ALL_REVIEWS: 'Mostra tutte le recensioni',
-	BROWSE_PRODUCT: 'Sfoglia i prodotti',
-	RP_OUT_OF_FIVE: 'Su 5',
+	BROWSE_PRODUCT: 'Visualizza il prodotto',
+	RP_OUT_OF_FIVE: 'su 5',
 	CPGNP_TICKETS: 'Biglietti',
+
+	/* ************** Header ******************* */
+	HD_CHANGE_PLANS: 'Cambio di programma? Nessun problema!',
+	HD_FREE_CANCELLATION:
+		"Cancellazione GRATUITA fino a {0} prima dell'inizio della tua esperienza",
+	HD_BEST_SELLERS: 'I Più Venduti',
+	HD_BROWSE_BY: 'Visualizza per',
+	HD_HEADOUT_PICKS: 'Selezionati da Headout',
+
 	/* ************** Footer ******************* */
 	FT_HEADOUT_EXPERIENCE:
-		'Headout sta creando un nuovo modo di vivere le nostre città.',
-	FT_CONTACT_EMAIL: 'Contattaci via email:',
+		'Headout sta creando il futuro di come vivremo le nostre città.',
+	FT_CONTACT_EMAIL: 'Non esitare a contattarci via e-mail',
 	FT_ABOUT_HEADOUT: 'Su Headout',
-	FT_CAREERS: 'Lavora con Headout',
+	FT_CAREERS: 'Carriera con Headout',
 	FT_BLOG: 'Blog',
 	FT_PRIVACY_POLICY: 'Informazioni sulla privacy',
 	FT_TERMS_USE: "Termini d'uso",
@@ -810,69 +822,74 @@ export const IT = {
 		firstHalf: 'Fatto con ',
 		secondHalf: 'a SF, BLR & BER',
 	},
-	//* ---------Common--------- *//
+	//* ---------Common (Header/footer/extras)--------- *//
+	CMN_GO_HOME: 'Vai alla Home Page',
 	CMN_ABOUT_US: 'Chi siamo',
-	CMN_DOWNLOAD_APP: "Scarica l'app",
-	CMN_SIGN_IN: 'Registrati',
-	CMN_GO_HOME: 'Torna alla Homepage',
+	CMN_SIGN_IN: 'Accedi',
+	CMN_DOWNLOAD_APP: "Scarica l'applicazione",
 	CMN_BACK: 'INDIETRO',
 	CMN_AWESOME: 'Fantastico!',
-	CMN_NOTIFY_YOU: 'Sarai notificato.',
-	CMN_VIEW_ALL: 'Vedi Tutto',
+	CMN_NOTIFY_YOU: 'Ti invieremo una notifica.',
+	CMN_VIEW_ALL: 'Visualizza tutto',
+	CMN_EDIT: 'MODIFICA',
 	CMN_MODIFY: 'Modifica',
-	CMN_HEADOUT_WALLET: 'Portafoglio Headout',
-	CMN_FB_SIGN_IN: 'Accedi per prenotare più velocemente',
-	CMN_CONTIUE_AS_GUEST: 'Oppure continua come Cliente',
+	CMN_PROMO_CODE: 'Codice promozionale',
+	CMN_HEADOUT_DISCOUNT: 'Sconto Headout',
+	CMN_HEADOUT_WALLET: 'Headout Wallet',
+	CMN_FB_SIGN_IN: 'Accedi al tuo account per prenotare più velocemente',
+	CMN_CONTIUE_AS_GUEST: 'Oppure continua come Ospite',
 	CMN_LIVE_CHAT:
-		'Hai una domanda? Chatta in diretta con i nostri esperti 24 su 24',
-	CMN_NEED_HELP: 'HAI BISOGNO DI AIUTO?',
-	CMN_NEWLY_ARRIVED: 'Novità',
-	CMN_LOADING: 'Caricamento ... ',
+		'Hai dei dubbi? Chatta in diretta con i nostri esperti 24 ore su 24, 7 giorni su 7',
+	CMN_NEED_HELP: 'HAI BISOGNO DIAIUTO?',
+	CMN_NEWLY_ARRIVED: 'Ultimi Arrivi',
+	CMN_LOADING: 'Caricamento... ',
 	CMN_UNAVAILABLE: 'Non disponibile',
 	CMN_FROM: 'da',
 	CMN_NOW: 'Adesso',
 	CMN_NOTE: 'NOTA:',
-	CMN_PROCESSING: 'In elaborazione',
-	CMN_NEXT: 'SUCCESSIVO',
+	CMN_PROCESSING: 'In Elaborazione...',
+	CMN_NEXT: 'CONTINUA',
+	CMN_SELECT: 'SELEZIONA',
+	CMN_SOLD_OUT: 'ESAURITO',
 	CMN_BOOK: 'PRENOTA',
-	CMN_SELECT: 'Seleziona',
-	CMN_DETAILS: { view: 'Mostra Dettagli', hide: 'Nascondi Dettagli' },
+	CMN_DETAILS: { view: 'Visualizza i Dettagli', hide: 'Nascondi i Dettagli' },
 	CMN_COPY_LINK: 'Copia questo link',
 	CMN_CONTACT: {
 		help: 'Aiuto',
 		text: 'Contatti',
 		chat: 'Chat',
-		liveChat: 'Chat live',
+		liveChat: 'Chat in diretta',
 		call: 'Chiama {0}',
-		callUs: 'Chiamaci al {0}',
-		email: 'Email',
-		emailUs: "Inviaci un'email",
+		callUs: 'Chiamaci al numero {0}',
+		email: 'E-mail',
+		emailUs: 'Contattaci via E-mail',
 		facebookMessanger: 'Facebook Messenger',
 	},
-	CMN_SOLD_OUT: 'ESAURITO',
 	CMN_HELP: 'AIUTO',
+	CMN_CLOSE: 'Chiudi',
 	PRODUCT_META_DESCRIPTION:
-		'Prenota i tuoi {0} {1} biglietti adesso! I migliori prezzi ed offerte per {0}. Trovi qui maggiori informazioni su orari, recensioni e immagini.',
+		'Prenota adesso i tuoi biglietti per {0} {1}! I migliori prezzi e le migliori offerte per {0}. Troverai qui informazioni, orari, recensioni e foto.',
 	TICKETS: 'Biglietti',
 	TOURS: 'Visite',
 	CATEGORIES: 'Categorie',
 	DEALS: 'Offerte',
 	REVIEWS: 'Recensioni',
-	SIGHTSEEING: 'Sightseeing',
-	BEST_PRICE: 'Miglior Prezzo',
-	CPGNP_GROUP_SIZE: 'Dimensione del gruppo',
+	SIGHTSEEING: 'Giro turistico',
+	BEST_PRICE: 'Prezzo Migliore',
+	CPGNP_GROUP_SIZE: 'Dimensione del Gruppo',
 	INVENTORY_ALERT: {
-		ALERT_HEADER: 'Avvisami quando è disponibile',
+		ALERT_HEADER:
+			'Avvisami quando questi biglietti sono disponibili online',
 		ALERT_CONTENT:
-			'Scusaci! Sarai il primo a sapere quando i biglietti saranno disponibili. \nInserisci la tua email per ricevere la notifica ',
-		BUTTON_TEXT: 'CREA UNA NOTIFICA',
+			'Ci dispiace! Ti informeremo non appena i biglietti verrano resi disponibili online.',
+		BUTTON_TEXT: 'CREA UN AVVISO',
 	},
 
 	// Download Section
 	DOWNLOAD_SECTION: {
-		TITLE: 'Headout in movimento',
+		TITLE: 'Porta Headout sempre con te',
 		SUBTITLE:
-			"Scarica la nostra app nel cellulare per un checkout più facile e veloce. Possiamo inviarti il link per scaricarla all'istante!",
+			'Scarica la nostra applicazione mobile per effettuare prenotazioni in modo semplice e veloce.\nTi possiamo inviare il link per il download subito, così potrai cominciare a navigare le offerte in pochi minuti!',
 	},
 
 	// Language/Currency Navigation Bar Dropdown
@@ -887,52 +904,52 @@ export const IT = {
 
 	// Search Bar
 	SEARCH_BAR: {
-		CTA: 'Iniziamo',
-		PLACEHOLDER: 'Cerca le esperienze',
+		CTA: 'Continua',
+		PLACEHOLDER: 'Cerca esperienze',
 		SELECT: 'Seleziona la Città',
 	},
 
 	// User Profile Page
 	UPP_TABS: {
 		RESERVATIONS: 'Le Mie Prenotazioni',
-		CREDITS: 'Ottieni Crediti',
+		CREDITS: 'Crediti',
 		SIGN_OUT: 'Esci',
-		UPCOMING_RESERVATIONS: 'Prenotazioni Aperte',
-		PREV_RESERVATIONS: 'Prenotazioni Effettuate',
-		UPCOMING: 'Aperte',
-		PREV: 'Effettuate',
-		MANAGE: 'Gestisci le tue prenotazioni aperte e quelle già effettuate',
+		UPCOMING_RESERVATIONS: 'Prenotazioni Imminenti',
+		PREV_RESERVATIONS: 'Prenotazioni Precedenti',
+		UPCOMING: 'Imminenti',
+		PREV: 'Precedenti',
+		MANAGE: 'Gestisci le tue prenotazioni passate e future',
 	},
-
-	//CVR Boosters
+	// CVR Boosters
 	CVRB: {
 		TRUST_ELEMENT:
-			'Fai il checkout in tutta sicurezza e prenota ora al miglior prezzo! ',
+			'Prenota ora la tua esperienza in tutta sicurezza e al miglior prezzo!',
 		ONLY: 'Solo',
-		SEATS_LEFT: 'posti rimasti!',
-		SEAT_LEFT: 'posto rimasto!',
-		SELL_OUT_SOON: 'A breve sarà esaurito',
+		SEAT_LEFT: 'posto rimamente!',
+		SEATS_LEFT: 'posti rimanenti!',
+		SELL_OUT_SOON: 'Siamo prossimi al tutto esaurito',
 		NO_ADDITIONAL_FEE: 'Nessun costo aggiuntivo',
-		FREE_CANCELLATION: 'Cancellazione gratuita fino a {0}',
+		FREE_CANCELLATION: 'Cancellazione Gratuita fino al giorno',
 		PAPER_LESS:
-			'Risparmia carta! Ricevi il biglietto elettronico sul tuo cellulare',
+			'Nessuno spreco di carta! Ricevi il biglietto elettronico sul tuo cellulare',
 		PEOPLE_WATCHING:
-			'altri visitatori stanno consultando questa offerta ora',
-		GET_TICKETS: 'ACQUISTA I TUOI BIGLIETTI',
+			"altre persone sono interessate all'attività in questo momento",
+		GET_TICKETS: 'ACQUISTA I BIGLIETTI',
 	},
 	RESET_PASSWORD: {
 		OLD_PASSWORD: 'VECCHIA PASSWORD',
 		NEW_PASSWORD: 'NUOVA PASSWORD',
 		CONFIRM_NEW_PASSWORD: 'CONFERMA LA NUOVA PASSWORD',
-		ERROR_TEXT: 'NON CORRISPONDE',
+		ERROR_TEXT: 'NON CORRISPONDONO',
 	},
+	// CONFIRMATION PAGE
 	CNF_PAGE: {
 		VIEW_TICKETS: 'VISUALIZZA I BIGLIETTI',
 	},
 
 	// SEATMAP_SELECT_PAGE
 	SEATMAP_SELECT_PAGE: {
-		CONFIRM_PAY: 'CONFERMA & PAGA',
+		CONFIRM_PAY: 'CONFERMA E PAGA',
 		SEATS: 'POSTI',
 		SELECT_DATE: 'SELEZIONA LA DATA',
 		SELECT_SEATS: 'SELEZIONA I POSTI',
@@ -943,215 +960,230 @@ export const IT = {
 	//MICROAUTH_PAGE
 	MICROAUTH_PAGE: {
 		VERIFY_OWNERSHIP: {
-			HEADING: 'Verifica la proprietà della carta',
+			HEADING: 'Verifica il proprietario della carta',
 			TEXT:
 				"Il nostro processore di pagamento necessita di un'ulteriore verifica per questa transazione. " +
-				'La verifica viene fatta per proteggere il titolare della carta utilizzata per il pagamento,' +
-				' e garantire che tale carta sia stata legittimamente utilizzata per questa prenotazione.\n',
+				'La verifica viene fatta per proteggere il titolare della carta utilizzata per il pagamento e per garantire che la carta sia stata legittimamente utilizzata per questa prenotazione.\n',
 			CHARGE_TEXT:
-				'\nAl fine della verifica, abbiamo addebitato una piccola somma sulla tua carta che verrà automaticamente rimborsata. ' +
-				'Potresti aver ricevuto una notifica di addebito via SMS/Email e dovresti essere in grado di visualizzarlo online sul tuo estratto conto. ' +
-				"Per confermare di essere il titolare della carta, inserisci l'importo esatto dell'addebito nel campo \"Inserire L'importo\" qui sotto.",
+				'\nPer effettuare questa verifica aggiuntiva, abbiamo addebitato una piccola somma sulla tua carta che verrà automaticamente rimborsata. ' +
+				"Potresti aver ricevuto una notifica di addebito via SMS/E-mail. Dovresti essere in grado di visualizzarla online sull'estratto conto della carta. " +
+				"Per confermare di essere il titolare della carta, inserisci l'importo esatto dell'addebito nel campo \"Inserisci l'importo\" che vedrai qui sotto",
 		},
 		VERIFY_MICROAUTH: {
-			HEADING: "Verifica dell'importo",
+			HEADING: "Verifica l'addebito supplementare",
 			FAIL_HEADING:
-				"Siamo spiacenti, l'importo di verifica che hai inserito non è corretto!",
+				"Ci spiace, il dato dell'importo addebitato che è stato immesso non è corretto!",
 			TEXT:
-				"Inserisci l'importo esatto che è stato addebitato sulla tua carta di credito.",
+				"Inserisci l'importo esatto che è stato addebitato sulla tua carta.",
 			NOTE_TEXT:
-				"Devi inserire l'importo dell'addebito che è stato fatto sulla tua carta al fine della verifica," +
-				" e non l'importo del pagamento che hai effettuato per prenotare quest'esperienza",
+				"Per procedere con la verifica, ti preghiamo di indicare il costo addizionale che è stato addebitato sulla tua carta e non l'ammontare originale che hai pagato per l'esperienza.",
 			FAIL_TEXT:
-				'Verifica via e-mail' +
 				"Poiché l'importo inserito non è corretto, non siamo stati in grado di verificare la legittimità di questa transazione." +
-				"La prenotazione è stata cancellata e l'intero importo è stato rimborsato." +
-				"L'importo apparirà nel tuo conto nelle prossime 24 ore.",
-			INVALID: 'Per favore inserisci un importo valido',
-			SUCCESS: 'Verifica eseguita con successo',
+				" La tua prenotazione è stata cancellata e l'intero importo è stato rimborsato." +
+				" L'importo verrà registrato sul tuo conto entro le prossime 24 ore.",
+			INVALID: 'Inserisci un importo valido',
+			SUCCESS: 'La verifica ha avuto successo',
 			FAIL: 'Verifica non riuscita',
 		},
 		VERIFY_EMAIL: {
 			HEADING: {
-				OR: 'Oppure verifica via e-mail',
+				OR: 'Puoi anche verificare via e-mail',
 				FAIL: 'Verifica via e-mail',
 			},
 			TEXT:
-				"Se non ti è possibile accedere all'estratto conto o se l'addebito non dovesse ancora esser visualizzato nello stesso," +
-				" avrai comunque la possibilità di verificare l'addebito in qualsiasi momento entro le prossime 24 ore. " +
+				"Se non ti è possibile accedere all'estratto conto o se l'addebito non dovesse ancora esser visualizzato nello stesso, " +
+				"hai comunque la possibilità di verificare l'addebito in qualsiasi momento entro le prossime 24 ore. " +
 				'In alternativa puoi fornirci alcuni documenti aggiuntivi che ci permetteranno di confermare la tua identità di titolare della carta. ' +
-				"Ti abbiamo inviato un'e-mail con un link per verificare l'importo addebitato e la lista dei documenti necessari per verificare manualmente la titolarità della carta," +
-				' se preferisci questa seconda opzione. ' +
-				'Non esitare a metterti in contatto con il nostro servizio clienti dovessi necessitare di aiuto. ',
+				"Ti abbiamo inviato un'e-mail con un link per verificare l'importo addebitato " +
+				'e la lista dei documenti necessari per verificare manualmente la titolarità della carta, se preferisci questa seconda opzione. ' +
+				'Non esitare a metterti in contatto con il nostro servizio clienti qualora avessi bisogno di aiuto.',
 			FAIL_TEXT:
-				"Ti abbiamo inviato un'e'mail con le indicazioni sui documenti necessari per verificare manualmente la titolarità della carta." +
-				'Segui le istruzioni fornite per completare il processo di verifica della carta.',
+				"Ti abbiamo inviato un'e-mail con le informazioni sui documenti necessari per verificare manualmente la proprietà della carta. " +
+				"Ti preghiamo di seguire i passi indicati nell'e-mail per completare il processo di verifica della carta.",
 		},
 		WHATS_THIS: {
-			HEADING: 'Cosa significa?',
+			HEADING: 'Perché queste misure sono necessarie?',
 			TEXT:
 				"Ci impegniamo a garantire l'integrità di ogni pagamento che avviene nella nostra piattaforma. " +
 				'Questa particolare transazione è stata segnalata dal nostro processore di pagamento in quanto necessita di ulteriori verifiche. ' +
-				'Le ulteriori verifiche di sicurezza ci aiutano a proteggere il titolare della carta di pagamento' +
-				' e a garantire che questa sia stata legittimamente utilizzata ai fini della prenotazione.',
+				'Le ulteriori verifiche di sicurezza applicate ci aiutano a proteggere il titolare della carta di pagamento e a garantire che questa sia stata legittimamente utilizzata ai fini della prenotazione.',
 		},
 		MONEY: {
 			HEADING: 'Cosa è successo ai miei soldi?',
 			TEXT:
-				'Ti preghiamo di notare che i tuoi biglietti non sono ancora stati confermati. ' +
-				'Una volta completata la verifica, il pagamento e i biglietti saranno confermati ed elaborati.',
+				"Si prega di notare che sulla tua carta NON è stato addebitato l'importo della prenotazione e non abbiamo confermato i tuoi biglietti. " +
+				'Una volta completata la verifica, il pagamento e i biglietti saranno confermati ed elaborati. ' +
+				"Tuttavia, se la verifica non ha successo o se non sei in grado di completarla nelle prossime 48 ore, ti rimborseremo l'intero importo.",
 		},
 		FIND_CHARGE: {
 			HEADING:
 				"Dove trovo l'addebito effettuato sulla mia carta di pagamento?",
 			TEXT:
 				"Per trovare l'addebito:\n" +
-				"Accedi al sito web dell'emittente della tua carta di pagamento/all'estratto conto online e cerca un'autorizzazione temporanea effettuata sulla tua carta.\n" +
-				'O\t' +
+				"Accedi al sito web dell'emittente della tua carta di pagamento/all'estratto conto online e cerca un'autorizzazione temporanea effettuata sulla tua carta..\n" +
+				'OPPURE\t' +
 				"Potresti aver ricevuto una notifica via SMS/e-mail con l'importo dell'addebito.",
 		},
 		INPUT_SECTION: {
-			FIELD_TEXT: "Inserire l'importo",
+			FIELD_TEXT: "Inserisci l'importo",
 			BUTTON_TEXT: 'Verifica',
-			BUTTON_PROCESSING: 'Verifica in corso',
-			INVALID: 'INVALIDO',
+			BUTTON_PROCESSING: 'Sto verificando',
+			INVALID: 'NON VALIDO',
 		},
 		RETRY: {
-			ATTEMPTS_REMAINING_TEXT: 'Ti sono rimasti {0} su {1} tentativi ',
+			ATTEMPTS_REMAINING_TEXT: '{0} di {1} tentativi rimasti',
 		},
 	},
 
 	// HELP PAGE
 	HELP_PAGE: {
-		HELP: 'Aiuto & Domande Frequenti',
+		HELP: 'Aiuto e Domande Frequenti',
 	},
 
 	// Free Tours
 	FREE_TOUR_CONTENT: {
-		HEADING: 'OTTIENI UN {0} TOUR A PIEDI GRATIS',
-		CTA: 'OTTIENILO ORA',
+		HEADING: 'RISCATTA UN TOUR A PIEDI GRATIS DEL VALORE DI {0}',
 		INFORMATION:
-			'Esplora gratuitamente {0} con un tour guidato a piedi del valore di {1}.' +
-			' Scegli una data e preparati a scoprire i segreti che si celano dietro ad alcune delle principali attrazioni di {2}.',
-		POPUP_COPY: 'COPIA',
-		MOBILE_BANNER_TITLE: 'Ottieni il Tuo Tour Gratis',
+			'Esplora {0} con un tour gratuito a piedi guidato del valore di {1} .' +
+			'Scegli la data e preparati a scoprire i segreti di alcune delle attrazioni più popolari di {2}.',
+		CTA: 'RISCATTA ADESSO',
+		POPUP_COPY: 'COPIA IL CODICE',
+		MOBILE_BANNER_TITLE: 'Riscatta il Tuo Tour Gratuito',
 	},
 	// Dubai Free Sim
 	FREE_SIM_CONTENT: {
-		HEADING: 'GET A SIM CARD WORTH 5 AED FOR FREE',
+		HEADING: 'RICEVI GRATUITAMENTE UNA SIM CARD DEL VALORE DI 5 AED',
 		INFORMATION:
-			'Claim your free SIM card with a talk time of 5 AED as you land in the city of Dubai at Terminal 1 & 3!',
-		CTA: 'GET IT NOW',
+			'Richiedi la tua SIM card gratuita con un tempo di conversazione di 5 AED. Potrai ritirare la SIM card quando atterri nella città di Dubai recandoti ai Terminal 1 e 3!',
+		CTA: 'RICHIEDILA ORA',
 	},
 	//friendsInvite.jsx
-	FI_WAIT: 'Ti preghiamo di attendere mentre ti registriamo..',
-	FI_TRY: 'Problemi? Contattaci!',
-
+	FI_WAIT:
+		'Ti preghiamo di aspettare un attimo, stiamo processando il tuo accesso.',
+	FI_TRY: 'Hai problemi ad accedere? Non esitare a contattarci.',
+	// World Wide Search
+	SEARCH_LIST_PAGE: {
+		SHOW_MORE: 'Mostra di più',
+		WORLD_COLLECTION: 'Collezioni per tutto il mondo',
+		WORLD_EXPERIENCES: 'Esperienze in tutto il mondo',
+	},
+	// Browser not supported popup
+	NOT_SUPPORTED_POPUP: {
+		TITLE: 'Ops, questo browser non è supportato.',
+		DESC:
+			'Purtroppo non supportiamo questo browser.\n' +
+			"Per usufruire dell'esperienza di navigazione migliore, si prega di scaricare l'ultima versione di Google Chrome, Safari, Firefox o Microsoft Edge.",
+	},
 	//svgVariantWrapper.jsx
-	SVG_FLOW_VIEW_DESC: 'I tuoi posti hanno una vista illimitata',
+	SVG_FLOW_VIEW_DESC:
+		'I tuoi posti a sedere saranno vicini e con vista non ostruita da ostacoli',
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
-	YOU_SAVED: 'Hai risparmiato',
+	YOU_SAVED: 'Salvataggio effettuato',
 	//variantWrapper.jsx
-	SELECT_DATE_AND_TIME: 'Select date and time',
+	SELECT_DATE_AND_TIME: 'Seleziona data e ora',
 	//singleDate.jsx
-	NOT_AVAILABLE: 'Non disponibile',
+	NOT_AVAILABLE: 'Non è disponibile',
 
 	//svgVariantScreen.jsx
 	SCREEN_TITLE: {
 		DATE: 'DATA',
-		SHOWTIME: 'ORARIO DELLO SPETTACOLO',
+		SHOWTIME: 'ORARIO DELLO SHOW',
 		PREFERENCE: 'PREFERENZA',
 	},
 	//bookingCardBooking.jsx
 	CARD_BOOKING_TITLE: {
 		BOOKING_DETAILS: 'Dettagli della prenotazione',
 		DATE: 'Data',
-		TIME: 'Ora ',
+		TIME: 'Orario',
 		SEATS: 'Posti a sedere',
 	},
 	// Selector Modal
 	SELECTOR_MODAL: {
-		CURRENCY_CHANGE: 'Valuta cambiata in {0}',
-		LANGUAGE_CHANGE: 'Lingua cambiata in {0}',
+		CURRENCY_CHANGE: 'La valuta è stata cambiata: ora è {0}',
+		LANGUAGE_CHANGE: 'La lingua è stata cambiata: ora è {0}',
 	},
 	// Checkout Page
 	CHECKOUT_PAGE: {
 		SUBSCRIBE_CHECKBOX:
-			'Voglio ricevere aggiornamenti su tutte le ultime offerte esclusive di {0}',
+			'Aggiornami su tutte le ultime offerte esclusive per {0}',
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
 		UNAVAILABLE: 'Questo posto non è più disponibile.',
 		SIDE_SEAT_LEFT_NOT_SELECTED:
-			'La tua selezione lascia un posto singolo vuoto accanto a esso. Ti preghiamo di sceglierne un altro.',
+			'La tua selezione corrente lascia un posto singolo vuoto accanto ad essa. Si prega di sceglierne un altra.',
 		SIDE_SEAT_RIGHT_NOT_SELECTED:
-			'La tua selezione lascia un posto singolo vuoto accanto a esso. Ti preghiamo di sceglierne un altro.',
+			'La tua selezione corrente lascia un posto singolo vuoto accanto ad essa. Si prega di sceglierne un altra.',
 		ERROR_MESSAGE:
-			"Questa selezione non è disponibile. Si prega di sceglierne un'altra.",
+			"Questa selezione non è disponibile. Si prega di sceglierne un'altra",
 	},
 	PRICE_MARKUP: {
 		BUTTON_STATE: {
-			APPLYING: 'Applying',
-			APPLY: 'Apply',
+			APPLYING: 'Applicazione in corso',
+			APPLY: 'Applica',
 		},
-		SUCCESS_MESSAGE: 'Price Markup successfully applied',
-		ERROR_MESSAGE: 'Price Markup cannot be lower than 0',
+		SUCCESS_MESSAGE:
+			"L'applicazione della tariffa di gestione ha avuto successo ",
+		ERROR_MESSAGE: 'La tariffa di gestione non può essere inferiore a 0',
 	},
 	EXTRA_CHARGES: {
 		SERVICE_FEE: {
-			TEXT: 'ariffa di servizio',
+			TEXT: 'Tariffa di gestione',
 			TOOLTIP_TEXT:
-				"Le tariffe comprendono le spese per l'elaborazione dei pagamenti e i costi relativi alle forniture. Le tariffe ci aiutano a offrire un servizio di concierge 24 ore su 24, 7 giorni su 7 e a gestire una piattaforma globale e sicura.",
+				'Le tariffe di gestione includono i costi di elaborazione dei pagamenti e i costi relativi alle forniture. Le tariffe ci aiutano a offrire un supporto clienti attivo 24 ore su 24, 7 giorni su 7 e a gestire una piattaforma online globale e sicura.',
 		},
 	},
-
 	// COVID-19 SANITARY ALERT
 	SANITARY_ALERT: {
-		TITLE: 'La tua sicurezza è la nostra priorità',
+		TITLE: 'La nostra priorità sei tu',
 		DESCRIPTION:
-			'Abbiamo adottato misure significative per migliorare il livello di igiene utilizzando disinfettanti ed effettuando pulizie delle superfici complete e frequenti. Le folle vengono ora monitorate e controllate per prevenire congestioni turistiche.',
+			"Abbiamo adottato misure significative per migliorare la pulizia delle sedi delle esperienze utilizzando disinfettanti ed effettuando pulizie complete e frequenti delle superfici con cui gli utenti possono entrare in contatto. Una nuova politica di gestione delle folle è stata adottata a fronte dell'emergenza per assicurarsi che non ci siano gruppi di persone troppo vicine nello stesso luogo.",
 		READ_MORE: 'Leggi Tutto',
 	},
-
 	EMERGENCY_BANNER: {
-		MAIN_HEADING: 'Aggiornamento COVID-19',
+		MAIN_HEADING: 'Aggiornamento riguardo COVID-19',
 		SUB_HEADING:
-			'Più di 600 attrazioni in tutto il mondo sono ora aperte al pubblico e posso essere visitate in tutta sicurezza. Puoi controllare il nostro Tracciatore Globale di Riaperture Turistiche per altri aggiornamenti.',
+			'La nostra priorità sei tu. Consulta la nostra pagina di aiuto per trovare gli ultimi aggiornamenti sulle nostre politiche di cancellazione flessibili.',
 		READ_MORE: 'Leggi Tutto',
 	},
 	FREE_CANCELLATION_BANNER: {
 		CANCELLATION_BEFORE_X_HOURS:
-			'Free cancellation up to {0} hours before the start of your experience',
+			"Cancellazione gratuita fino a {0} ore prima dell'inizio della tua esperienza",
 		CANCELLATION_ANYTIME:
-			'Free cancellation anytime before the start of your experience',
+			"Cancellazione gratuita in qualsiasi momento prima dell'inizio dell'esperienza",
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Welcome',
-		SUBTITLE: 'Sign in to see deals, get credits & avail exclusive offers',
-		CONTINUE_BROWSING: 'Continue browsing',
+		TITLE: 'Ciao',
+		SUBTITLE:
+			'Accedi al tuo account per vedere le offerte, ottenere crediti e prenotare esperienze esclusive',
+		CONTINUE_BROWSING: 'Continua la navigazione',
 	},
 	EMAIL_LOGIN: {
-		PLACEHOLDER: 'Email Address',
-		INPUT_ERROR: 'Please enter a valid email address',
-		INVALID: 'Invalid email address',
+		PLACEHOLDER: 'Indirizzo e-mail',
+		INPUT_ERROR: 'Inserisci un indirizzo e-mail valido',
+		INVALID: 'Indirizzo e-mail non valido',
 		FIELD_DESC:
-			'We’ll send you a link to your email that will instantly sign you in',
-		SEND_LINK: 'Send Link',
-		CHECK: 'Check your email!',
-		EMAIL_SENT: 'Email Sent',
-		INSTRUCTIONS: 'To sign in, tap the button in the email we sent to {0}',
+			'Invieremo alla tua e-mail un link che ti permetterà di accedere immediatamente al tuo account',
+		SEND_LINK: 'Invia il link',
+		CHECK: 'Controlla la tua e-mail!',
+		EMAIL_SENT: 'E-mail inviata',
+		INSTRUCTIONS:
+			"Per accedere, basta cliccare il pulsante nell'e-mail che abbiamo spedito all'indirizzo {0}",
 	},
 	ATTRACTION_TRACKER_PAGE: {
+		HEADING:
+			'Aggiornamenti sulle Chiusure delle Attrazioni Principali in Tutto il Mondo',
 		CONTENT: {
 			TOP:
-				'This is a list of all the important attractions and cultural hot-spots of the world and their current status. Theme parks, museums and attractions in countries such as Japan, Australia, Italy and more have started to open up with new ticketing and safety guidelines.',
+				'La pandemia di COVID-19 ha portato alla chiusura temporanea di molte attrazioni. Per questo motivo, Headout propone ai visitatori una lista aggiornata che riporta lo stato di chiusura e apertura al pubblico dei punti di interesse culturale più importanti del mondo.',
 			MIDDLE:
-				'While some landmarks are still closed, we can’t wait to see their status turn green to open. And when it does, you can bet Headout will be there to help you experience the best of it.',
-			END: 'Until then, stay safe and be healthy.',
+				'La maggior parte di questi punti di interesse è CHIUSA al momento, ma Headout e i viaggiatori di tutto il mondo sono in trepidante attesa per il via libera alla loro nuova apertura al pubblico. Quando i governi decideranno di riaprire le attrazioni, Headout sarà a tua disposizione per prenotare le migliori esperienze in ogni località del globo.',
+			END:
+				'In attesa di buone notizie, ti invitiamo a prenderti cura della tua salute e della tua sicurezza.',
 		},
-		OPEN_IN_NEW_TAB: 'Open in a new tab',
-		LIVE: 'Live Status Updates',
-		TRACK_ATTRACTION: 'Check Attraction Status',
+		OPEN_IN_NEW_TAB: 'Apri in una nuova scheda',
+		LIVE: 'Aggiornamenti di Stato in Tempo Reale',
+		TRACK_ATTRACTION: "Controlla Lo Stato Dell'Attrazione",
 	},
 	HEADOUT_FROM_HOME: {
 		TITLE: 'Stare sempre a casa ti annoia?',

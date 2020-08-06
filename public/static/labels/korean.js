@@ -294,7 +294,7 @@ export const KO = {
 	CP_X_TO_Y_YEAR: '{0} to {1} yrs',
 	CP_UNDER_X_YEAR: 'Under {0} yrs',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: 'Cashback',
+		CASHBACK: 'Get {0} Cashback',
 		COUPON_DISCOUNT: 'Coupon Discount',
 		DISCOUNT: 'Discount',
 		WALLET: 'Wallet Credits',
