@@ -77,14 +77,17 @@ const Accordion = ({
 			onClick={() => {
 				clickHandler ? clickHandler() : setOpen(!isOpen);
 			}}
+			{...(useSchema && {
+				itemProp: 'mainEntity',
+				itemType: 'https://schema.org/Question',
+				itemScope: true,
+			})}
 		>
 			<Title role='button' tabIndex={0} className='question'>
 				<div
 					className='question-text'
 					{...(useSchema && {
-						itemProp: 'mainEntity',
-						itemType: 'https://schema.org/Question',
-						itemScope: '',
+						itemProp: 'name',
 					})}
 				>
 					{heading}
@@ -98,11 +101,17 @@ const Accordion = ({
 				{...(useSchema && {
 					itemProp: 'acceptedAnswer',
 					itemType: 'https://schema.org/Answer',
-					itemScope: '',
+					itemScope: true,
 				})}
 				isOpen={isOpen}
 			>
-				{content}
+				<span
+					{...(useSchema && {
+						itemProp: 'text',
+					})}
+				>
+					{content}
+				</span>
 			</ContentBlock>
 		</StyledAccordion>
 	);

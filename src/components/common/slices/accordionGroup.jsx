@@ -12,7 +12,7 @@ const AccordionGroup = ({ accordions, heading, useSchema }) => {
 		<Wrapper
 			{...(useSchema && {
 				itemType: 'https://schema.org/FAQPage',
-				itemScope: '',
+				itemScope: true,
 			})}
 		>
 			<TitleTextCombo>

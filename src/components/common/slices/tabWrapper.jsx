@@ -31,6 +31,9 @@ const StyledTabWrapper = styled.div`
 		margin: 0;
 		margin-bottom: 0.666666em;
 	}
+	${TitleTextCombo} {
+		grid-row-gap: 2em;
+	}
 	@media (max-width: 768px) {
 		.tabs {
 			overflow-x: scroll;
@@ -84,14 +87,13 @@ const TabWrapper = props => {
 		activeTabId,
 		...parentSliceProps,
 	};
+	const hasDescription = RichText.asText(description).length > 1;
 
 	return (
 		<StyledTabWrapper>
 			<TitleTextCombo noMargin={true}>
-				<H2>{heading}</H2>
-				{RichText.asText(description).length > 1 ? (
-					<RichContent render={description} />
-				) : null}
+				<H2 noMargin={true}>{heading}</H2>
+				{hasDescription ? <RichContent render={description} /> : null}
 			</TitleTextCombo>
 			<div className='tabs'>
 				{slices.map((slice, index) => {

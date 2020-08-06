@@ -15,7 +15,7 @@ export const Paragraph = styled.div`
 	font-size: 2em;
 	line-height: 1.62;
 	:empty {
-		height: 3.24em;
+		height: 1em;
 		display: block;
 	}
 	@media (max-width: 768px) {
@@ -24,6 +24,14 @@ export const Paragraph = styled.div`
 			height: 2.34em;
 		}
 	}
+`;
+
+export const hyperlink = styled.a`
+	font-family: ${fonts.AVENIR};
+	font-style: normal;
+	font-weight: ${fonts.FONT_WEIGHT.NORMAL};
+	line-height: 1.62;
+	color: ${colors.PURPLE};
 `;
 
 export const TitleTextCombo = styled.div`
@@ -54,13 +62,15 @@ export const H2 = styled.h2`
 	font-size: 3em;
 	line-height: 1.08;
 	& + * {
-		margin-top: 2em;
+		${({ noMargin }) =>
+			!noMargin
+				? `
+			margin-top: 2em;
+		`
+				: ``}
 	}
 	@media (max-width: 768px) {
 		font-size: 2em;
-		& + * {
-			margin-top: 2em;
-		}
 	}
 `;
 
@@ -97,6 +107,10 @@ const StyledRichContent = styled.div`
 		}
 		list-style: initial;
 	}
+	& div a,
+	& p a {
+		font-size: inherit;
+	}
 
 	@media (max-width: 768px) {
 		ul,
@@ -108,9 +122,9 @@ const StyledRichContent = styled.div`
 	}
 `;
 
-const RichContent = ({ render }) => {
+const RichContent = ({ render, noMargin = false }) => {
 	return (
-		<StyledRichContent>
+		<StyledRichContent noMargin={noMargin}>
 			<RichText
 				render={render}
 				className={'block'}
@@ -119,6 +133,7 @@ const RichContent = ({ render }) => {
 					heading2: H2,
 					heading3: H3,
 					strong: Strong,
+					hyperlink: hyperlink,
 				}}
 			/>
 		</StyledRichContent>
