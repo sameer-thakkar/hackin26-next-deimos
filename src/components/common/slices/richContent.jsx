@@ -26,14 +26,6 @@ export const Paragraph = styled.div`
 	}
 `;
 
-export const hyperlink = styled.a`
-	font-family: ${fonts.AVENIR};
-	font-style: normal;
-	font-weight: ${fonts.FONT_WEIGHT.NORMAL};
-	line-height: 1.62;
-	color: ${colors.PURPLE};
-`;
-
 export const TitleTextCombo = styled.div`
 	display: grid;
 	grid-row-gap: 3em;
@@ -110,6 +102,11 @@ const StyledRichContent = styled.div`
 	& div a,
 	& p a {
 		font-size: inherit;
+		font-family: ${fonts.AVENIR};
+		font-style: normal;
+		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
+		line-height: 1.62;
+		color: ${colors.PURPLE};
 	}
 
 	@media (max-width: 768px) {
@@ -133,7 +130,6 @@ const RichContent = ({ render, noMargin = false }) => {
 					heading2: H2,
 					heading3: H3,
 					strong: Strong,
-					hyperlink: hyperlink,
 				}}
 			/>
 		</StyledRichContent>
