@@ -326,7 +326,8 @@ export const FR = {
 	CP_GUEST_DETAILS: 'Invités',
 	CP_VALIDATION_TEXT: {
 		SINGULAR: 'Veuillez sélectionner au moins un billet pour continuer',
-		PLURAL: 'Veuillez sélectionner au moins {0} {1} billets pour poursuivre.',
+		PLURAL:
+			'Veuillez sélectionner au moins {0} {1} billets pour poursuivre.',
 	},
 	CP_USER_DETAILS_FORM: 'Entrez les coordonnées des invités.',
 	CP_SUBTEXT_DETAILS_FORM:
@@ -1445,7 +1446,7 @@ export const FR = {
 		CTA_TEXT: 'Détails des mesures de sécurité et sanitaires',
 		EXPERIENCE_DESCRIPTION:
 			"Cette expérience a été vérifiée et respecte les normes de sécurité et sanitaires, conformément aux réglementations locales et à l'OMS",
-		FLAG_TEXT: 'Expérience sans risque',
+		FLAG_TEXT: 'sécurité renforcée',
 		MODAL: {
 			HEADING: 'Expériences classées sans risque par Headout',
 			SUB_HEADING:

@@ -13,8 +13,9 @@ import fonts from 'Static/typography/fonts';
 
 const StyledSafeFlag = styled.div`
 	position: absolute;
-	top: ${({ isProductPage }) => (isProductPage ? '2.2em' : '1.5em')};
-	left: ${({ isProductPage }) => (isProductPage ? '3em' : '2em')};
+	top: ${({ isProductPage }) => (isProductPage ? '2.3em' : '1.2em')};
+	left: ${({ isProductPage, isModal }) =>
+		isProductPage ? '3.2em' : isModal ? '2.4em' : '2.2em'};
 	display: grid;
 	grid-template-columns: auto 1fr;
 	padding: 0.4em 0.8em 0.4em 0;
@@ -53,7 +54,7 @@ const Label = styled.div`
 	font-weight: 500;
 	font-size: ${({ isProductPage, isMobile }) =>
 		isMobile ? '1.2em' : isProductPage ? '1.4em' : '1.2em'};
-	line-height: 1.1em;
+	line-height: 1em;
 	color: ${colors.DARK_BLUE};
 `;
 

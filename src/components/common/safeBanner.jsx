@@ -20,25 +20,29 @@ import ProductPageSvg from 'Static/svg/product-page.svg';
 import TourListPageSVG from 'Static/svg/feed-page.svg';
 
 const StyledSafeBanner = styled.div`
-	font-size: 10px;
 	display: grid;
 	grid-template-columns: ${({ bannerType }) =>
 		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
-			? 'min-content auto auto auto'
+			? 'min-content auto auto'
 			: 'auto 1fr auto'};
 	grid-gap: ${({ bannerType }) =>
-		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ? '1em' : '1em'};
+		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ||
+		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE
+			? '1em'
+			: '2.8em'};
 	justify-content: left;
-	padding: 1.6em 2.4em;
+	padding: ${({ bannerType }) =>
+		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
+			? '1.6em 2.4em'
+			: '1.6em 2.8em'};
 	align-items: center;
 	border: 1px solid ${colors.GREY.E2};
 	border-radius: 0.4em;
 	grid-row-gap: 0.8em;
 	cursor: pointer;
-	margin-bottom: 4.8em;
+	margin-bottom: ${({ bannerType }) =>
+		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE ? '0' : '4.8em'};
 	.shield-icon {
-		border-radius: 30em;
-		box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.08);
 		height: 2.4em;
 		width: 2.4em;
 		grid-row: ${({ bannerType }) =>
@@ -81,11 +85,20 @@ const Heading = styled.div`
 			: fonts.FONT_WEIGHT.SEMI_BOLD};
 	font-size: 1.6em;
 	color: ${colors.DARK_BLUE};
-	line-height: 1.5em;
+	line-height: ${({ bannerType }) =>
+		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE ? '1em' : '1.5em'};
 	${({ bannerType }) =>
 		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE
 			? `
 			grid-row: 1 / 3;
+		`
+			: ''};
+	${({ bannerType }) =>
+		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
+			? `
+			max-width: 85%;
+			grid-row: 1;
+			grid-column: 2;
 		`
 			: ''};
 	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
@@ -102,6 +115,7 @@ const Description = styled.div`
 			? `
 			grid-row: 2;
     		grid-column: 1 / 3;
+    		max-width: 90%;
 		`
 			: ''};
 	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
@@ -114,7 +128,7 @@ const Description = styled.div`
 const DescriptionText = styled.span`
 	font-family: ${fonts.AVENIR};
 	font-size: 1.6em !important;
-	line-height: 1.5em !important;
+	line-height: 1.629em !important;
 	color: ${colors.DARK_BLUE};
 	font-weight: ${({ bold }) =>
 		bold ? fonts.FONT_WEIGHT.SEMI_BOLD : fonts.FONT_WEIGHT.NORMAL};
@@ -125,9 +139,9 @@ const DescriptionText = styled.span`
 
 const KnowMore = styled.div`
 	grid-row: ${({ bannerType }) =>
-		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ? '3' : '1 / 3'};
+		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ? '1/ 3' : '1 / 3'};
 	grid-column: ${({ bannerType }) =>
-		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ? '1 / 3' : '3'};
+		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ? '3' : '3'};
 	display: grid;
 	color: ${colors.GREEN_3};
 	font-family: ${fonts.AVENIR};
@@ -137,7 +151,7 @@ const KnowMore = styled.div`
 	font-size: ${({ bannerType }) =>
 		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE ? '1.2em' : '1.6em'};
 	line-height: ${({ bannerType }) =>
-		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE ? 1 : 1.6};
+		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE ? 1 : 1};
 	grid-template-columns: ${({ bannerType }) =>
 		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
 			? 'auto 1fr'
@@ -225,7 +239,7 @@ const SafeBanner = ({
 				<EmbedSvg
 					className='chevron'
 					path={ProductPageSvg}
-					symbolID='right-arrow'
+					symbolID='green-chevron'
 				/>
 			</KnowMore>
 		</StyledSafeBanner>

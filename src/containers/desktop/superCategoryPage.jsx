@@ -258,7 +258,6 @@ class SuperCategoryPageElements extends React.Component {
 						</div>
 					</Conditional>
 					<div className='core-column-container'>
-						<div className='core-content-section-separator' />
 						<FeedSectionHeader title='Bestsellers' />
 					</div>
 					<div className='products-wrapper' key='best-sellers'>

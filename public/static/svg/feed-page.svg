@@ -22,7 +22,7 @@
 	<symbol id='long-right-arrow' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 31.5 31.5'>
 	  <path d='M21.2 5c-0.4-0.4-1.1-0.4-1.6 0 -0.4 0.4-0.4 1.1 0 1.6l8 8H1.1C0.5 14.6 0 15.1 0 15.7c0 0.6 0.5 1.1 1.1 1.1h26.6l-8 8c-0.4 0.4-0.4 1.2 0 1.6 0.4 0.4 1.2 0.4 1.6 0l10-10c0.4-0.4 0.4-1.1 0-1.6L21.2 5z' />
 	</symbol>
-	<symbol id='more-icon' width='5px' height='25px' viewBox='0 0 5 25' version='1.1' xmlns='http://www.w3.org/2000/svg'>
+	<symbol id='more-icon' viewBox='0 0 5 25' xmlns='http://www.w3.org/2000/svg'>
 	    <g stroke='none' stroke-width='1' fill-rule='evenodd'>
 	        <g transform='translate(-14.000000, -4.000000)'>
 	            <g transform='translate(16.500000, 16.500000) rotate(-270.000000) translate(-16.500000, -16.500000) translate(4.000000, 14.000000)'>
@@ -179,7 +179,6 @@
 		<path d="M3.33511 6L20.0018 0V40C20.0018 40 3.33511 32 3.33511 20V6Z" fill="#61DE56"/>
 		<path d="M36.6674 6L20.0008 0V40C20.0008 40 36.6674 32 36.6674 20V6Z" fill="#13C37B"/>
 	</symbol>
-
 	<symbol id="chevron-right" viewBox="0 0 6 12" fill="none" xmlns="http://www.w3.org/2000/svg">
 		<path d="M0.5 11L5.5 6L0.5 1" stroke="#545454" stroke-linecap="round" stroke-linejoin="round"/>
 	<symbol id="light-cancel-icon" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">

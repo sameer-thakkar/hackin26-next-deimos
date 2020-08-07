@@ -39,8 +39,8 @@ const SafetyDetailsModalContainer = styled.div`
 const CloseButton = styled.div`
 	cursor: pointer;
 	position: fixed;
-	top: 1.6em;
-	right: 1.6em;
+	top: 4.5em;
+	right: 4.5em;
 	width: 2.8em;
 	height: 2.8em;
 	display: flex;
@@ -62,7 +62,7 @@ const CloseButton = styled.div`
 `;
 
 const SafetyDetailsWrapper = styled.div`
-	padding: 1.6em 4em;
+	padding: 3.2em 4em;
 	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		padding: 1.6em 0;
 		margin-top: 0;
@@ -73,9 +73,10 @@ const Heading = styled.h1`
 	font-size: 2.4em;
 	font-family: ${fonts.GRAPHIK};
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-	line-height: 1.5em;
+	line-height: 1.334em;
 	color: ${colors.GREY['44']};
 	margin: 1em 0;
+	max-width: 85%;
 	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		max-width: 85%;
 		padding: 0 0.67em;
@@ -87,7 +88,7 @@ const SubHeading = styled.p`
 	font-family: ${fonts.AVENIR};
 	font-weight: ${fonts.FONT_WEIGHT.NORMAL};
 	color: ${colors.GREY['44']};
-	line-height: 1.5em !important;
+	line-height: 1.625em !important;
 	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		font-size: 1.4em !important;
 		line-height: 1.3em;
@@ -101,7 +102,7 @@ const SafetyBadge = styled.div`
 	grid-gap: 2.4em;
 	align-items: center;
 	border: 1px solid ${colors.GREY.E2};
-	padding: 1.6em 2.4em;
+	padding: 1.6em 2.4em 1.6em 3.6em;
 	margin-top: 2.4em;
 	border-radius: 0.4em;
 	background: ${colors.GREY.FE};
@@ -131,7 +132,7 @@ const SafetyBadgeText = styled.span`
 	font-family: ${fonts.AVENIR};
 	font-weight: ${fonts.FONT_WEIGHT.NORMAL};
 	color: ${colors.GREY['44']};
-	line-height: 1.5em !important;
+	line-height: 1.5834em !important;
 	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	}
@@ -165,7 +166,7 @@ const SafetyDescription = styled.span`
 	font-size: 1.6em !important;
 	font-family: ${fonts.AVENIR};
 	font-weight: ${fonts.FONT_WEIGHT.NORMAL};
-	line-height: 1.5em !important;
+	line-height: 1.625em !important;
 	color: ${colors.GREY['44']};
 	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		font-size: 1.4em !important;
