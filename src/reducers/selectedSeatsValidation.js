@@ -1,6 +1,6 @@
 import { ActionTypes } from 'Actions/actions';
 import { fromJS, Map } from 'immutable';
-import SeatmapUtils from 'Utils/seatmapUtils';
+import { getSeatSelectionValidationData } from 'Utils/seatmapUtils';
 
 const initialState = new Map({
 	isFetching: null,
@@ -24,7 +24,7 @@ export const selectedSeatsValidationDetails = (
 			const {
 				seatsSelectionValidationInfo,
 				isSelectedSeatsValid,
-			} = SeatmapUtils.getSeatSelectionValidationData(validationData);
+			} = getSeatSelectionValidationData(validationData);
 			return state
 				.set('isFetching', false)
 				.set(

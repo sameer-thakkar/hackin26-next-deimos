@@ -10,8 +10,8 @@ import EmbedSvg from 'Components/common/embedSVG';
 /* Constants */
 import { strings } from 'Constants/strings';
 /* Utils */
-import DateUtils from 'Utils/dateUtils';
-import ProductUtils from 'Utils/productUtils';
+import { getDateAfterXDays } from 'Utils/dateUtils';
+import { getVariantRelatedExpiryDate } from 'Utils/productUtils';
 /* SVG */
 import ProductPageSvg from 'Static/svg/product-page.svg';
 
@@ -27,11 +27,11 @@ const FuturesBookingCard = ({
 		query: { lang },
 	} = router;
 	const { bestDiscount } = discountedFuturesListingPrice;
-	const expiryDate = ProductUtils.getVariantRelatedExpiryDate({
+	const expiryDate = getVariantRelatedExpiryDate({
 		product,
 		booking,
 	});
-	const nextDateForBooking = DateUtils.getDateAfterXDays(30);
+	const nextDateForBooking = getDateAfterXDays(30);
 	return (
 		<div
 			className={`futures-booking-banner-container ${

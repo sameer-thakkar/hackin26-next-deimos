@@ -18,7 +18,7 @@ import {
 	setItineraryDetails,
 	setUserFieldValues,
 } from 'Actions/booking';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { notify } from 'Components/common/notify';
 import {
 	FIELD_NAME,
@@ -26,9 +26,9 @@ import {
 	PAGE_TYPE,
 } from 'Constants/constants';
 import { changePage } from 'Actions/page';
-import StateUtils from 'Utils/stateUtils';
+import { getProduct, getPricing } from 'Utils/stateUtils';
 import { setMicroauthDetails } from 'Actions/microauth';
-import LocalStore from 'Utils/localStoreUtils';
+import { write } from 'Utils/localStoreUtils';
 import { changeCity } from 'Actions/city';
 
 const hydrateApplicationState = ({ json, lang, piid, callback }) => (
@@ -107,7 +107,7 @@ const hydrateApplicationState = ({ json, lang, piid, callback }) => (
 		userDetails[0].find(item => item.name === GIFT_CARD_USER_FIELDS.EMAIL)
 			.value;
 	const couponCode = coupon ? coupon.code : null;
-	LocalStore.write('appliedCouponCode', couponCode);
+	write('appliedCouponCode', couponCode);
 
 	const userFieldValues = { name, email, phone, gifteeEmailAddress };
 	dispatch(decrementAPICount());
@@ -126,7 +126,7 @@ const hydrateApplicationState = ({ json, lang, piid, callback }) => (
 		.then(() => {
 			dispatch(
 				changeCity({
-					cityCode: StateUtils.getProduct(getState(), id).getIn([
+					cityCode: getProduct(getState(), id).getIn([
 						'city',
 						'code',
 					]),
@@ -140,7 +140,7 @@ const hydrateApplicationState = ({ json, lang, piid, callback }) => (
 			dispatch(
 				setBookingPeople({
 					id,
-					pricing: StateUtils.getPricing(getState(), id),
+					pricing: getPricing(getState(), id),
 					people,
 				}),
 			);
@@ -160,7 +160,7 @@ const hydrateApplicationState = ({ json, lang, piid, callback }) => (
 const handleDataFetchError = err => dispatch => {
 	dispatch(decrementAPICount());
 	if (err) {
-		LogUtils.error(err);
+		error(err);
 		notify.showNetworkError('Unable to fetch Itinerary Details');
 	}
 	return Promise.reject();

@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import InputFieldValidated from './inputFieldValidated';
 import CustomFieldWrapper from './customFieldWrapper';
-import StringUtils from 'Utils/stringUtils';
+import { getFirstLastName } from 'Utils/stringUtils';
 /* Const */
 import { strings } from 'Constants/strings';
 
@@ -24,7 +24,7 @@ class CustomFullnameField extends React.Component {
 	constructor(props, context) {
 		super(props, context);
 		const { value } = this.props.field;
-		const nameParts = StringUtils.getFirstLastName(value);
+		const nameParts = getFirstLastName(value);
 		this.state = {
 			firstNameValue: nameParts.firstName,
 			lastNameValue: nameParts.lastName,
@@ -35,9 +35,7 @@ class CustomFullnameField extends React.Component {
 		const { field: oldField } = this.props;
 		const { field: newField } = nextProps;
 		if (oldField.get('value') !== newField.get('value')) {
-			const nameParts = StringUtils.getFirstLastName(
-				newField.get('value'),
-			);
+			const nameParts = getFirstLastName(newField.get('value'));
 			this.setState({
 				firstNameValue: nameParts.firstName,
 				lastNameValue: nameParts.lastName,

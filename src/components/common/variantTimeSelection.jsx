@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
-import SeatmapUtils from 'Utils/seatmapUtils';
+import { filterSeatMapBySlot } from 'Utils/seatmapUtils';
 
 class VariantTimeSelection extends React.Component {
 	static propTypes = {
@@ -56,7 +56,7 @@ class VariantTimeSelection extends React.Component {
 
 	getCorrespondingSeatMapData(tourId, time) {
 		const { availableSeatsMap, date } = this.props;
-		return SeatmapUtils.filterSeatMapBySlot({
+		return filterSeatMapBySlot({
 			availableSeatsMap,
 			date,
 			time,

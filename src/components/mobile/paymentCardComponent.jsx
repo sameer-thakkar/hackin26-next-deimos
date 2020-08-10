@@ -4,7 +4,14 @@ import { connect } from 'react-redux';
 import Cleave from 'cleave.js/react';
 import InputFieldAnimated from '../common/inputFieldAnimated';
 import InputFieldValidated from '../common/inputFieldValidated';
-import CardUtils from 'Utils/cardUtils';
+import {
+	isValidCardNumber as isValidCardNumberfromCardUtils,
+	getType,
+	normalizeCardNumber,
+	isValidExpiryText,
+	isValidCvc,
+	isValidName,
+} from 'Utils/cardUtils';
 import PaymentCardComponentBase from '../common/paymentCardComponent';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import LSpan from '../common/localizedTags/localizedSpan';
@@ -29,10 +36,8 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 			addressCountry,
 			addressZip,
 		} = paymentCard;
-		const isValidCardNumber = CardUtils.isValidCardNumber(cardNumber);
-		const cardType = CardUtils.getType(
-			CardUtils.normalizeCardNumber(cardNumber),
-		);
+		const isValidCardNumber = isValidCardNumberfromCardUtils(cardNumber);
+		const cardType = getType(normalizeCardNumber(cardNumber));
 		const cardImageId = `card-${cardType.replace(/\s/g, '').toLowerCase()}`;
 		const expiryText = this.getExpiryText();
 		const expiryErrorText = expiryText.length === 5 ? 'EXPIRED' : 'INVALID';
@@ -79,7 +84,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 							errorText={expiryErrorText}
 							forceValidate={forceValidate}
 							value={expiryText}
-							validationFunc={CardUtils.isValidExpiryText}
+							validationFunc={isValidExpiryText}
 							autoComplete='cc-exp'
 							type='tel'
 						/>
@@ -92,9 +97,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 							onChange={this.onCVVChange}
 							value={cvv}
 							maxLength={4}
-							validationFunc={val =>
-								CardUtils.isValidCvc(val, cardNumber)
-							}
+							validationFunc={val => isValidCvc(val, cardNumber)}
 							forceValidate={forceValidate}
 							errorText={'!!'}
 							autoComplete='cc-csc'
@@ -109,9 +112,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 						label={strings.PMP_HOLDER_NAME.hint}
 						onChange={this.onCardHolderNameChange}
 						value={cardHolderName}
-						validationFunc={() =>
-							CardUtils.isValidName(cardHolderName)
-						}
+						validationFunc={() => isValidName(cardHolderName)}
 						forceValidate={forceValidate}
 						autoComplete='cc-name'
 					/>

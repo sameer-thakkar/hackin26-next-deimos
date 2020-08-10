@@ -8,7 +8,7 @@ import WishlistModal from 'Components/desktop/wishlistModal';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import PageLoader from 'Components/common/pageLoader';
 import { strings } from 'Constants/strings';
-import CityUtils from 'Utils/cityUtils';
+import { getCityDisplayName } from 'Utils/cityUtils';
 import {
 	filterSearchResults,
 	getTotalUnavailableResults,
@@ -101,10 +101,7 @@ class SearchListPageElements extends React.PureComponent {
 		const filteredProductHits = filterSearchResults(productHits);
 		const filteredCollectionHits = filterSearchResults(collectionHits);
 		const totalUnavailableResults = getTotalUnavailableResults(productHits);
-		const cityDisplayName = CityUtils.getCityDisplayName(
-			citiesMap,
-			cityCode,
-		);
+		const cityDisplayName = getCityDisplayName(citiesMap, cityCode);
 		const collectionsSearchResultHeading = `<span>${
 			isCityBasedSearch
 				? `Collections in <b>${cityDisplayName}</b>`

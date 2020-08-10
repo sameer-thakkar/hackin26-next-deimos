@@ -3,10 +3,10 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import TimeSlot from './timeSlot';
-import StateUtils from 'Utils/stateUtils';
-import PricingUtils from 'Utils/pricingUtils';
-import BookingUtils from 'Utils/bookingUtils';
-import LogUtils from 'Utils/logUtils';
+import { getProduct, getPricing, getBooking } from 'Utils/stateUtils';
+import { getDistinctTimes } from 'Utils/pricingUtils';
+import { getTimeSlot } from 'Utils/bookingUtils';
+import { log } from 'Utils/logUtils';
 import { setBookingSlot } from 'Actions/booking';
 import { scrollTo } from 'Utils/scrollUtils';
 
@@ -45,15 +45,13 @@ class TimeSlotSelectionElements extends React.Component {
 		const { inventoryList } = pricing;
 		const { selectedDate: date } = booking;
 		const tourId = this.getTourId();
-		const times = PricingUtils.getDistinctTimes(inventoryList, {
+		const times = getDistinctTimes(inventoryList, {
 			date,
 			tourId,
 		});
-		LogUtils.log('distinct times for', date, tourId, times);
+		log('distinct times for', date, tourId, times);
 		return times
-			.map(time =>
-				BookingUtils.getTimeSlot(pricing, { date, time, tourId }),
-			)
+			.map(time => getTimeSlot(pricing, { date, time, tourId }))
 			.filter(({ priceTag }) => priceTag);
 	}
 
@@ -75,9 +73,9 @@ class TimeSlotSelectionElements extends React.Component {
 }
 
 const mapStateToProps = (state, ownProps) => ({
-	product: StateUtils.getProduct(state, ownProps.router.query.id),
-	pricing: StateUtils.getPricing(state, ownProps.router.query.id),
-	booking: StateUtils.getBooking(state, ownProps.router.query.id),
+	product: getProduct(state, ownProps.router.query.id),
+	pricing: getPricing(state, ownProps.router.query.id),
+	booking: getBooking(state, ownProps.router.query.id),
 });
 
 const mapDispatchToProps = dispatch => ({

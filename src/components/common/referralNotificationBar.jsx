@@ -1,14 +1,14 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import EnvUtils from 'Utils/envUtils';
+import { isServer } from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import EmbedSVG from './embedSVG';
 import { PROFILE_PAGE_TAB, REFERRAL_LOGIN } from 'Constants/constants';
-import LocalStoreUtils from 'Utils/localStoreUtils';
+import { read, remove } from 'Utils/localStoreUtils';
 import Button from './button';
 
-if (!EnvUtils.isServer()) {
+if (!isServer()) {
 	require('Less/common/referral-notification-bar.less');
 	if (!PlatformUtils.isDesktop()) {
 		// overrides for mobile
@@ -47,7 +47,7 @@ class ReferralNotificationBar extends React.Component {
 	};
 
 	referralCheck = () => {
-		this.referralLogin = LocalStoreUtils.read(REFERRAL_LOGIN, null);
+		this.referralLogin = read(REFERRAL_LOGIN, null);
 		if (this.referralLogin) {
 			if (this.referralLogin.success) {
 				this.showObj = {
@@ -86,7 +86,7 @@ class ReferralNotificationBar extends React.Component {
 
 	cancel() {
 		this.referralNotificationBar.className += ' hide';
-		LocalStoreUtils.remove(REFERRAL_LOGIN);
+		remove(REFERRAL_LOGIN);
 	}
 
 	render() {

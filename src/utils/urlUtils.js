@@ -1,12 +1,12 @@
 import Router from 'next/router';
 import queryParser from 'query-string';
-import EnvUtils from './envUtils';
+import { isServer } from './envUtils';
 import { ProfileType } from 'Models/user';
 import { Map } from 'immutable';
-import StringUtils from './stringUtils';
+import { replaceNotAlphaNumbericWithHyphen } from './stringUtils';
 import { validateDate, validateTime } from './validationUtils';
-import Gen from './gen';
-import DateUtils from './dateUtils';
+import { clone, fromEntries } from './gen';
+import { formatToInventoryTime } from './dateUtils';
 import {
 	FILTER_KEYS,
 	FLEXIBLE_START_TIME,
@@ -14,11 +14,11 @@ import {
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { hasValidPax } from './bookingFlowUtils';
-import StateUtils from './stateUtils';
-import LocalStore from 'Utils/localStoreUtils';
+import { getUserProfileType } from './stateUtils';
+import { read } from 'Utils/localStoreUtils';
 
 export const getWebPathString = str =>
-	StringUtils.replaceNotAlphaNumbericWithHyphen(str.toLowerCase());
+	replaceNotAlphaNumbericWithHyphen(str.toLowerCase());
 
 export const getApiString = str => (str || '').toUpperCase().replace('-', '_');
 
@@ -29,14 +29,14 @@ export const getApiString = str => (str || '').toUpperCase().replace('-', '_');
  * @returns string - The api server location
  */
 export const getApiBaseUrl = () => {
-	if (EnvUtils.isServer()) {
+	if (isServer()) {
 		return process.env.NEXT_PUBLIC_API_BASE_URL_INTERNAL;
 	}
 	return process.env.NEXT_PUBLIC_API_BASE_URL;
 };
 
 export const getApiCDNBaseUrl = ({ state = new Map() }) => {
-	if (StateUtils.getUserProfileType(state) === ProfileType.AFFILIATE) {
+	if (getUserProfileType(state) === ProfileType.AFFILIATE) {
 		return getApiBaseUrl();
 	}
 	return process.env.NEXT_PUBLIC_API_CDN_BASE_URL;
@@ -93,7 +93,7 @@ export const getBookingLandingStageUrl = url => {
 };
 
 export const getBookingStageUrl = (location, stage) => {
-	const newLocation = Gen.clone(location);
+	const newLocation = clone(location);
 	const url = newLocation.pathname.replace('/tour/', '/book/');
 	const queryJson = getQueryObject(newLocation);
 	queryJson.stage = stage;
@@ -132,7 +132,7 @@ export const getTimeFromUrl = location => {
 		if (time === FLEXIBLE_START_TIME) {
 			return time;
 		} else if (validateTime(time)) {
-			return DateUtils.formatToInventoryTime(time);
+			return formatToInventoryTime(time);
 		}
 	}
 	return null;
@@ -148,7 +148,7 @@ export const getVariantFromUrl = location => {
 export const getPaxFromUrl = location => {
 	const query = getQueryObject(location);
 	if (query) {
-		return Gen.fromEntries(
+		return fromEntries(
 			Object.entries(query)
 				.filter(
 					([paramKey, paramValue]) =>
@@ -223,7 +223,7 @@ export const getSanitizedPaxQuery = people => {
 				[`${QUERY_PARAM.PAX_PREFIX}groupSize`]: groupSize,
 			};
 		}
-		return Gen.fromEntries(
+		return fromEntries(
 			Object.entries(
 				selectionMap.toJS(),
 			).map(([paxType, paxSelection]) => [
@@ -282,8 +282,8 @@ export const changePageQuery = (
 	isNonBookingFlow = true,
 ) => {
 	const currentQuery = getQueryObjectFromUrl(Router.asPath);
-	const date = LocalStore.read('dateQuery');
-	const time = LocalStore.read('timeQuery');
+	const date = read('dateQuery');
+	const time = read('timeQuery');
 	replacePageQuery(
 		{
 			...currentQuery,
@@ -296,7 +296,7 @@ export const changePageQuery = (
 };
 
 export const removePageQuery = (queryParam, refreshPage = false) => {
-	const newQuery = Gen.fromEntries(
+	const newQuery = fromEntries(
 		Object.entries(Router.query).filter(([param]) => param !== queryParam),
 	);
 	replacePageQuery({ ...newQuery }, refreshPage);

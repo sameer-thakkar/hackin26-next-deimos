@@ -2,12 +2,22 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { fromJS, List, Map } from 'immutable';
 import Router from 'next/router';
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import SurveyModal from './surveyModal';
-import ProductUtils from 'Utils/productUtils';
-import SeatmapUtils from 'Utils/seatmapUtils';
-import PricingUtils from 'Utils/pricingUtils';
-import BookingUtils from 'Utils/bookingUtils';
+import { getAddressAsString, getPrimaryImageUrl } from 'Utils/productUtils';
+import { getSeatDetails } from 'Utils/seatmapUtils';
+import { getMinMaxPax } from 'Utils/pricingUtils';
+import {
+	getSlotDescription,
+	getTicketDescription,
+	getScheduleInfo,
+	getPeopleSelections,
+	getPriceProfile,
+	getPricesWithSelections,
+	getSelectedInventory,
+	getTotalPassengersFromBooking,
+	getCustomerEmail,
+} from 'Utils/bookingUtils';
 import {
 	getBillableCurrency,
 	getBillablePrice,
@@ -25,7 +35,7 @@ import {
 	trackEvent,
 	trackPageView,
 } from 'Utils/analytics';
-import ImageUtils from 'Utils/imageUtils';
+import { getImgixImageUrlFixed } from 'Utils/imageUtils';
 import { getCustomFieldEmail } from 'Utils/userFieldUtils';
 import { checkEmail } from 'Utils/validationUtils';
 import { isSurveyDone, markSurveyShown } from 'Utils/surveyUtils';
@@ -195,40 +205,36 @@ export class ProductMainCheckout extends React.Component {
 		const billablePrice = getBillablePrice(breakup);
 		let billablePriceAsString = null;
 		if (billableCurrency) {
-			billablePriceAsString = Gen.formatPrice(
+			billablePriceAsString = formatPrice(
 				billablePrice,
 				billableCurrency,
 			);
 		}
 
 		const promoCodeDiscount = getDiscount(breakup) || 0;
-		const address = ProductUtils.getAddressAsString(product);
-		const slotDesc = BookingUtils.getSlotDescription(
-			booking,
-			pricing,
-			product,
-		);
-		const ticketDesc = BookingUtils.getTicketDescription(booking, pricing);
-		const scheduleInfo = BookingUtils.getScheduleInfo(booking, pricing);
+		const address = getAddressAsString(product);
+		const slotDesc = getSlotDescription(booking, pricing, product);
+		const ticketDesc = getTicketDescription(booking, pricing);
+		const scheduleInfo = getScheduleInfo(booking, pricing);
 		const walletCreditsUsed = getWalletCreditsUsedForBooking(breakup) || 0;
 		const totalPrice =
 			getOriginalPrice(breakup) || pricePayableClientCurrencyAmount;
 		const pricePayable =
 			getPricePayable(breakup) || pricePayableClientCurrencyAmount;
-		const peopleSelections = BookingUtils.getPeopleSelections(booking);
-		const priceProfile = BookingUtils.getPriceProfile(pricing, booking);
-		const pricesWithSelections = BookingUtils.getPricesWithSelections(
+		const peopleSelections = getPeopleSelections(booking);
+		const priceProfile = getPriceProfile(pricing, booking);
+		const pricesWithSelections = getPricesWithSelections(
 			priceProfile,
 			peopleSelections,
 		);
-		const priceAsString = Gen.formatPrice(totalPrice, currency);
-		const pricePayableAsString = Gen.formatPrice(pricePayable, currency);
+		const priceAsString = formatPrice(totalPrice, currency);
+		const pricePayableAsString = formatPrice(pricePayable, currency);
 		const {
 			type: profileType,
 			persons: finalProfilePersons,
 			groups: finalProfileGroups,
 		} = priceProfile;
-		const inventory = BookingUtils.getSelectedInventory(pricing, booking);
+		const inventory = getSelectedInventory(pricing, booking);
 		const { originalPriceProfileId } = inventory;
 		const originalProfilePersons = pricing.getIn([
 			'priceProfileMap',
@@ -240,10 +246,7 @@ export class ProductMainCheckout extends React.Component {
 			String(originalPriceProfileId),
 			'groups',
 		]);
-		const {
-			maxPax: maxNumber,
-			minPax: minNumber,
-		} = PricingUtils.getMinMaxPax(
+		const { maxPax: maxNumber, minPax: minNumber } = getMinMaxPax(
 			inventory,
 			pricing,
 			cookies,
@@ -251,15 +254,12 @@ export class ProductMainCheckout extends React.Component {
 			selectedTourId,
 		);
 		const cashbackAmount = getCashbackAmount(breakup) || totalCashback;
-		const cashbackAmountAsString = Gen.formatPrice(
-			cashbackAmount,
-			currency,
-		);
+		const cashbackAmountAsString = formatPrice(cashbackAmount, currency);
 		const extraChargesList = getExtraChargesList(breakup) || new List();
 		if (availableSeatsMap && availableSeatsMap.has(selectedDate)) {
-			this.comment = SeatmapUtils.getSeatDetails({
+			this.comment = getSeatDetails({
 				availableSeatsMap,
-				nPeople: BookingUtils.getTotalPassengersFromBooking(booking),
+				nPeople: getTotalPassengersFromBooking(booking),
 				date: selectedDate,
 				time: selectedTime,
 				tourId: selectedTourId,
@@ -308,8 +308,8 @@ export class ProductMainCheckout extends React.Component {
 
 	getProductImage() {
 		const { product } = this.props;
-		const imageUrl = ProductUtils.getPrimaryImageUrl(product);
-		return ImageUtils.getImgixImageUrlFixed(imageUrl, 400, 300, 30);
+		const imageUrl = getPrimaryImageUrl(product);
+		return getImgixImageUrlFixed(imageUrl, 400, 300, 30);
 	}
 
 	getCheckoutSurveyModal() {
@@ -385,7 +385,7 @@ export class ProductMainCheckout extends React.Component {
 				pricing,
 				booking,
 				paymentCard,
-				customerEmail: BookingUtils.getCustomerEmail(user, booking),
+				customerEmail: getCustomerEmail(user, booking),
 				comment: this.comment,
 				paymentGateway,
 				paymentGatewayType,
@@ -420,7 +420,7 @@ export class ProductMainCheckout extends React.Component {
 				pricing,
 				booking,
 				paymentCard,
-				customerEmail: BookingUtils.getCustomerEmail(user, booking),
+				customerEmail: getCustomerEmail(user, booking),
 				comment: this.comment,
 				paymentGateway,
 				paymentGatewayType,

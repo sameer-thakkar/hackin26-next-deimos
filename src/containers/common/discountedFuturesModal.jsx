@@ -18,14 +18,20 @@ import {
 	DISCOUNTED_FUTURES_GIFS,
 	DISCOUNTED_FUTURES_WORKING_STEPS,
 } from 'Constants/constants';
-import StateUtils from 'Utils/stateUtils';
-import ImageUtils from 'Utils/imageUtils';
+import {
+	getHost,
+	getDiscountedFutureModalStatus,
+	showDiscountedFuturesCTA,
+	getProduct,
+	getBooking,
+} from 'Utils/stateUtils';
+import { getImgixUrl } from 'Utils/imageUtils';
 import { openChat } from 'Utils/chatUtils';
 import ProductPageSvg from 'Static/svg/product-page.svg';
 import FeedPageSvg from 'Static/svg/feed-page.svg';
 import { closeDiscountedFuturesModal } from 'Actions/discountedFutures';
 import PlatformUtils from 'Utils/platformUtils';
-import ProductUtils from 'Utils/productUtils';
+import { getVariantRelatedExpiryDate } from 'Utils/productUtils';
 import { bookingFlowPush } from 'Utils/bookingFlowUtils';
 import Conditional from 'Components/common/conditional';
 
@@ -39,7 +45,7 @@ class DiscountedFuturesModal extends Component {
 			([key, { HEADING, SUB_TEXT }]) => {
 				const { product, booking } = this.props;
 				let infoSubText = SUB_TEXT;
-				const expiryDate = ProductUtils.getVariantRelatedExpiryDate({
+				const expiryDate = getVariantRelatedExpiryDate({
 					product,
 					booking,
 				});
@@ -62,7 +68,7 @@ class DiscountedFuturesModal extends Component {
 			([key, { HEADING, SUB_TEXT }]) => {
 				const { product, booking } = this.props;
 				let infoSubText = SUB_TEXT;
-				const expiryDate = ProductUtils.getVariantRelatedExpiryDate({
+				const expiryDate = getVariantRelatedExpiryDate({
 					product,
 					booking,
 				});
@@ -86,7 +92,7 @@ class DiscountedFuturesModal extends Component {
 			([key, imageUrl]) => (
 				<div className='discounted-future-images' key={key}>
 					<Image
-						src={ImageUtils.getImgixUrl({
+						src={getImgixUrl({
 							url: imageUrl,
 						})}
 						key={key}
@@ -117,7 +123,7 @@ class DiscountedFuturesModal extends Component {
 
 	render() {
 		const { modalStatus, showCTA, product, booking } = this.props;
-		const expiryDate = ProductUtils.getVariantRelatedExpiryDate({
+		const expiryDate = getVariantRelatedExpiryDate({
 			product,
 			booking,
 		});
@@ -244,13 +250,13 @@ DiscountedFuturesModal.propTypes = {
 };
 
 const mapStateToProps = (state, ownProps) => ({
-	host: StateUtils.getHost(state),
+	host: getHost(state),
 	location: ownProps.router,
-	modalStatus: StateUtils.getDiscountedFutureModalStatus(state),
-	showCTA: StateUtils.showDiscountedFuturesCTA(state),
+	modalStatus: getDiscountedFutureModalStatus(state),
+	showCTA: showDiscountedFuturesCTA(state),
 	params: ownProps.router.query,
-	product: StateUtils.getProduct(state, ownProps.router.query.id),
-	booking: StateUtils.getBooking(state, ownProps.router.query.id),
+	product: getProduct(state, ownProps.router.query.id),
+	booking: getBooking(state, ownProps.router.query.id),
 });
 
 const mapDispatchToProps = {

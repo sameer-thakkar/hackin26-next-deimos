@@ -8,7 +8,7 @@ import LSpan from '../common/localizedTags/localizedSpan';
 import EmbedSVG from '../common/embedSVG';
 import ProductPageSVG from 'Static/svg/product-page.svg';
 /* Utilities */
-import ImageUtils from 'Utils/imageUtils';
+import { getImgixUrl } from 'Utils/imageUtils';
 import {
 	payableCredits,
 	priceWithCurrencySymbol,
@@ -40,7 +40,7 @@ const SlabTab = ({
 			<Conditional if={booster}>
 				<div className='booster-container'>
 					<Image
-						src={ImageUtils.getImgixUrl({
+						src={getImgixUrl({
 							url: PURCHASE_AND_GIFT_CREDITS_GIFS.FIRE,
 						})}
 					/>

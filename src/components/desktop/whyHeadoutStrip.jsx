@@ -8,7 +8,7 @@ import LSpan from '../common/localizedTags/localizedSpan';
 import PlatformUtils from 'Utils/platformUtils';
 import TrustSvg from 'Static/svg/trust.svg';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
-import StateUtils, { getDomainConfig } from 'Utils/stateUtils';
+import { getHost, getDomainConfig } from 'Utils/stateUtils';
 
 class WhyHeadoutStrip extends React.Component {
 	static propTypes = {
@@ -97,7 +97,7 @@ class WhyHeadoutStrip extends React.Component {
 }
 
 const mapStateToProps = state => ({
-	host: StateUtils.getHost(state),
+	host: getHost(state),
 	showWhyHeadoutBlock: getDomainConfig(state, ['showWhyHeadoutBlock']),
 });
 

@@ -11,7 +11,14 @@ import ProductPageBase, {
 import embedStructuredData from 'Components/common/embedStructuredData';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
-import ProductUtils from 'Utils/productUtils';
+import {
+	getSiteMapMetaData,
+	getProductPageTitle,
+	getCanonicalURL,
+	getProductMetaDescription,
+	isNoIndex as isNoIndexfromProductUtils,
+	getProductMetaTags,
+} from 'Utils/productUtils';
 import {
 	getApiCDNBaseUrl,
 	getBookingLandingStageUrl,
@@ -19,7 +26,7 @@ import {
 	getLocationObjectFromRouter,
 	isNumericProductId,
 } from 'Utils/urlUtils';
-import StateUtils from 'Utils/stateUtils';
+import { getProduct, getSlots } from 'Utils/stateUtils';
 import fetch from 'Utils/fetchWrapper';
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
@@ -57,7 +64,7 @@ class ProductPageElements extends ProductPageBase {
 }
 
 ProductPageElements.getMetaScript = ({ product, lang, slots }) => {
-	const schemaMetaData = ProductUtils.getSiteMapMetaData({
+	const schemaMetaData = getSiteMapMetaData({
 		product,
 		lang,
 		slots,
@@ -133,43 +140,39 @@ ProductPageElements.getInitialProps = async ctx => {
 	);
 
 	const getTitle = ({ store, params }) =>
-		ProductUtils.getProductPageTitle(
-			StateUtils.getProduct(store.getState(), params.id),
-		);
+		getProductPageTitle(getProduct(store.getState(), params.id));
 	const getAmpUrl = ({ store, params }) =>
-		ProductUtils.getCanonicalURL({
-			product: StateUtils.getProduct(store.getState(), params.id),
+		getCanonicalURL({
+			product: getProduct(store.getState(), params.id),
 			paramLang: params.lang,
 			isAmp: true,
 		});
 
 	const getCanonicalUrl = ({ store, params }) =>
-		ProductUtils.getCanonicalURL({
-			product: StateUtils.getProduct(store.getState(), params.id),
+		getCanonicalURL({
+			product: getProduct(store.getState(), params.id),
 			paramLang: params.lang,
 		});
 
 	const getMetaDescription = ({ store, params }) =>
-		ProductUtils.getProductMetaDescription(
-			StateUtils.getProduct(store.getState(), params.id),
-		);
+		getProductMetaDescription(getProduct(store.getState(), params.id));
 
 	const isNoIndex = ({ store, params }) =>
-		ProductUtils.isNoIndex({
-			product: StateUtils.getProduct(store.getState(), params.id),
+		isNoIndexfromProductUtils({
+			product: getProduct(store.getState(), params.id),
 			paramLang: params.lang,
 		});
 
 	const getMetaTags = ({ store, params }) =>
-		ProductUtils.getProductMetaTags({
-			product: StateUtils.getProduct(store.getState(), params.id),
+		getProductMetaTags({
+			product: getProduct(store.getState(), params.id),
 			isAmp: false,
 		});
 
 	const getMetaScript = ({ store, params }) => {
 		const state = store.getState();
-		const product = StateUtils.getProduct(state, params.id);
-		const slots = StateUtils.getSlots(state, params.id);
+		const product = getProduct(state, params.id);
+		const slots = getSlots(state, params.id);
 		const currentCityCode = state.getIn(['city', 'currentCityCode']);
 		const currentCity = state.getIn(['city', 'citiesMap', currentCityCode]);
 		if (!product || !currentCity) {

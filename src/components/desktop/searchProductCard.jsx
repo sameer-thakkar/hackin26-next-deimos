@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import Gen from 'Utils/gen';
-import ImageUtils from 'Utils/imageUtils';
+import { truncateWithEllipsis } from 'Utils/gen';
+import { getImgixImageUrl } from 'Utils/imageUtils';
 import Price from '../common/price';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
@@ -45,7 +45,7 @@ const SearchProductCard = ({
 							<img
 								className='product-image'
 								alt={name}
-								src={ImageUtils.getImgixImageUrl(imageURL)}
+								src={getImgixImageUrl(imageURL)}
 							/>
 						</div>
 						<div className='product-content-wrapper'>
@@ -62,7 +62,7 @@ const SearchProductCard = ({
 										unavailable ? 'unavailable' : ''
 									}`}
 								>
-									{Gen.truncateWithEllipsis({
+									{truncateWithEllipsis({
 										text: name,
 										limit: 54,
 									})}

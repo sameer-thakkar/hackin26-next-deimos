@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import LSpan from './localizedTags/localizedSpan';
 import LeftRightContent from '../mobile/leftRightContent';
 import { strings } from 'Constants/strings';
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 
 const PriceInfo = ({ isSingleVariant, priceTag, showFrom }) => {
 	if (!priceTag) {
@@ -22,13 +22,13 @@ const PriceInfo = ({ isSingleVariant, priceTag, showFrom }) => {
 				left={
 					<span className='original-price'>
 						{originalPrice > price
-							? Gen.formatPrice(originalPrice, currency)
+							? formatPrice(originalPrice, currency)
 							: null}
 					</span>
 				}
 				right={
 					<span className='final-price'>
-						{Gen.formatPrice(price, currency)}
+						{formatPrice(price, currency)}
 					</span>
 				}
 			/>

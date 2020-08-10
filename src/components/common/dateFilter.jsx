@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import EmbedSvg from './embedSVG';
-import DateUtils from 'Utils/dateUtils';
+import { format } from 'Utils/dateUtils';
 import MonthView from './monthView';
 
 class DateFilter extends React.PureComponent {
@@ -14,7 +14,7 @@ class DateFilter extends React.PureComponent {
 	}
 
 	onDateClick = date => {
-		const dateString = DateUtils.format(date, 'yyyy-mm-dd');
+		const dateString = format(date, 'yyyy-mm-dd');
 		const { filterDates, onChange } = this.props;
 		const newFilterDates = filterDates.has(dateString)
 			? filterDates.delete(dateString)
@@ -47,8 +47,7 @@ class DateFilter extends React.PureComponent {
 		this.setState({ currentDate: nextMonthStart });
 	};
 
-	getCurrentMonthText = () =>
-		DateUtils.format(this.state.currentDate, 'mmmm yyyy');
+	getCurrentMonthText = () => format(this.state.currentDate, 'mmmm yyyy');
 
 	isPrevMonthEnabled = () => {
 		const firstDate = this.props.startDate;

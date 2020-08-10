@@ -7,7 +7,7 @@ import LSpan from '../common/localizedTags/localizedSpan';
 /* Const */
 import { strings } from 'Constants/strings';
 /* Utils */
-import DateUtils from 'Utils/dateUtils';
+import { getHumanReadableTime } from 'Utils/dateUtils';
 
 class TimeListItem extends React.PureComponent {
 	static propTypes = {
@@ -55,9 +55,7 @@ class TimeListItem extends React.PureComponent {
 					<LSpan className='time'>
 						{isFlexibleStart
 							? strings.VPTLI_ENTER_INFO
-							: DateUtils.getHumanReadableTime(
-									startTime,
-							  ).toUpperCase()}
+							: getHumanReadableTime(startTime).toUpperCase()}
 					</LSpan>
 					<VariantDetails
 						tour={tour}

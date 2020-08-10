@@ -3,14 +3,14 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import { withRouter } from 'next/router';
-import EnvUtils from 'Utils/envUtils';
+import { isServer } from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import InputFieldAnimated from './inputFieldAnimated';
 import { isAffiliate } from 'Utils/conciergeUtils';
-import StateUtils from 'Utils/stateUtils';
+import { getBooking } from 'Utils/stateUtils';
 import { setItineraryComment } from 'Actions/booking';
 
-if (!EnvUtils.isServer()) {
+if (!isServer()) {
 	if (PlatformUtils.isDesktop()) {
 		require('Less/desktop/concierge-comment.less');
 	} else {
@@ -41,7 +41,7 @@ ConciergeCommentElements.propTypes = {
 
 const mapStateToProps = (state, ownProps) => {
 	const { id } = ownProps.router.query;
-	const booking = StateUtils.getBooking(state, id);
+	const booking = getBooking(state, id);
 	const itineraryComment = booking.get('itineraryComment');
 	return { comment: itineraryComment };
 };

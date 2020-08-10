@@ -1,7 +1,7 @@
 import React from 'react';
-import EnvUtils from 'Utils/envUtils';
+import { isProductionEnvironment } from 'Utils/envUtils';
 import { HSID_COOKIE_NAME, SIFT_JS_KEY } from 'Constants/constants';
-import CookieUtils from 'Utils/cookieUtils';
+import { getCookie } from 'Utils/cookieUtils';
 
 class SiftAnalytics extends React.Component {
 	componentDidMount() {
@@ -13,7 +13,7 @@ class SiftAnalytics extends React.Component {
 		let _sift = (window._sift = window._sift || []);
 		_sift.push(['_setAccount', this.getJsKey()]);
 		_sift.push(['_setUserId', '']);
-		_sift.push(['_setSessionId', CookieUtils.getCookie(HSID_COOKIE_NAME)]);
+		_sift.push(['_setSessionId', getCookie(HSID_COOKIE_NAME)]);
 		_sift.push(['_trackPageview']);
 		(function () {
 			function ls() {
@@ -35,7 +35,7 @@ class SiftAnalytics extends React.Component {
 	}
 
 	getJsKey = () => {
-		if (EnvUtils.isProductionEnvironment()) {
+		if (isProductionEnvironment()) {
 			return SIFT_JS_KEY.PROD;
 		}
 		return SIFT_JS_KEY.TEST;

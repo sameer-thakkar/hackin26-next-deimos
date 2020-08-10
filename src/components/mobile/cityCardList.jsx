@@ -3,9 +3,9 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import { List, Map } from 'immutable';
-import CityUtils from 'Utils/cityUtils';
+import { getCityUrl } from 'Utils/cityUtils';
 import CityCard from './cityCard';
-import StateUtils from 'Utils/stateUtils';
+import { getCitiesMap, getDiscoverableCityCodes } from 'Utils/stateUtils';
 
 class CityCardListElements extends React.PureComponent {
 	static propTypes = {
@@ -24,7 +24,7 @@ class CityCardListElements extends React.PureComponent {
 				<CityCard
 					city={city}
 					key={index}
-					clickUrl={CityUtils.getCityUrl({
+					clickUrl={getCityUrl({
 						city,
 						paramLang,
 						withBase: false,
@@ -45,8 +45,8 @@ class CityCardListElements extends React.PureComponent {
 
 const mapStateToProps = (state, ownProps) => ({
 	paramLang: ownProps.router.query.lang,
-	citiesMap: StateUtils.getCitiesMap(state),
-	cityCodes: StateUtils.getDiscoverableCityCodes(state),
+	citiesMap: getCitiesMap(state),
+	cityCodes: getDiscoverableCityCodes(state),
 });
 
 const CityCardList = withRouter(connect(mapStateToProps)(CityCardListElements));

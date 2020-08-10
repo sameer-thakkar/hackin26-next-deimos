@@ -17,7 +17,12 @@ import {
 	getTitle,
 } from 'Utils/homePage';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
-import StateUtils from 'Utils/stateUtils';
+import {
+	isBot as isBotfromStateUtils,
+	getHost,
+	getUserLandingUrl,
+	getCurrentCityCode,
+} from 'Utils/stateUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 /* Redux Store/Thunks */
 import { fetchCities } from 'Thunks/city';
@@ -50,18 +55,18 @@ HomePage.getInitialProps = async ({
 	const { lang } = query;
 	const state = store.getState();
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
-	const isBot = StateUtils.isBot(state);
-	const host = StateUtils.getHost(state);
+	const isBot = isBotfromStateUtils(state);
+	const host = getHost(state);
 	const redirectUrl = getWhitelistedCategoryUrl({ host });
 	/* PrePush Server Functions */
 	if (redirectUrl) {
 		redirectTo(res, redirectUrl);
 	}
-	const userLandingUrl = StateUtils.getUserLandingUrl(state);
+	const userLandingUrl = getUserLandingUrl(state);
 	if (userLandingUrl) {
 		redirectTo(res, userLandingUrl);
 	}
-	const cityCode = StateUtils.getCurrentCityCode(state);
+	const cityCode = getCurrentCityCode(state);
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	if (cityCode && !isBot) {
 		return redirectTo(

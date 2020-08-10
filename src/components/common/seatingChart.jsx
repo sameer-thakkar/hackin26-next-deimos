@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import DateUtils from 'Utils/dateUtils';
-import ArrayUtils from 'Utils/arrayUtils';
+import { formatTime } from 'Utils/dateUtils';
+import { getMaxSubarrayIncreasingByN } from 'Utils/arrayUtils';
 
 export default class SeatingChart extends React.Component {
 	static propTypes = {
@@ -31,7 +31,7 @@ export default class SeatingChart extends React.Component {
 				maxContSeats: 0,
 			};
 		}
-		const { beginIndex, maxCount } = ArrayUtils.getMaxSubarrayIncreasingByN(
+		const { beginIndex, maxCount } = getMaxSubarrayIncreasingByN(
 			1,
 			items.map(item => item.get('rowNumber')),
 		);
@@ -90,7 +90,7 @@ export default class SeatingChart extends React.Component {
 		const { seatmapData } = this.props;
 		const timingText = seatmapData
 			.take(1)
-			.map(item => DateUtils.formatTime(item.get('startTime')))
+			.map(item => formatTime(item.get('startTime')))
 			.join(', ');
 		return `Timing: ${timingText}`;
 	}

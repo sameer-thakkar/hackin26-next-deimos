@@ -3,11 +3,25 @@ import PropTypes from 'prop-types';
 import { List, Map } from 'immutable';
 import DateBig from './dateBig';
 import { setBookingDate } from 'Actions/booking';
-import DateUtils from 'Utils/dateUtils';
-import PricingUtils from 'Utils/pricingUtils';
-import StateUtils from 'Utils/stateUtils';
-import ProductUtils from 'Utils/productUtils';
-import Gen from 'Utils/gen';
+import {
+	localDateToJsDate,
+	addDay,
+	getLastAndFirstDayOfMonthAndYear,
+	formatInMonthTitleFormat,
+	format,
+} from 'Utils/dateUtils';
+import {
+	getPriceTag,
+	getListingPriceFromPriceProfile,
+} from 'Utils/pricingUtils';
+import {
+	getProduct,
+	getPricing,
+	getBooking,
+	getInventoryMap,
+} from 'Utils/stateUtils';
+import { getProductListingPriceValue } from 'Utils/productUtils';
+import { formatPrice, floorPrice, takeOutKeys } from 'Utils/gen';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { PRODUCT_TAG_TYPE } from 'Constants/constants';
 
@@ -48,12 +62,12 @@ export class DatePickerBig extends React.Component {
 			toDateAsString,
 			true,
 		);
-		const fromDate = DateUtils.localDateToJsDate(firstDayOfMonthInventory);
-		const toDate = DateUtils.localDateToJsDate(lastDayOfMonthInventory);
-		let curDate = DateUtils.addDay(fromDate, 0);
+		const fromDate = localDateToJsDate(firstDayOfMonthInventory);
+		const toDate = localDateToJsDate(lastDayOfMonthInventory);
+		let curDate = addDay(fromDate, 0);
 		while (curDate.getTime() <= toDate.getTime()) {
 			allDates = allDates.push(curDate);
-			curDate = DateUtils.addDay(curDate, 1);
+			curDate = addDay(curDate, 1);
 		}
 		return allDates;
 	};
@@ -62,11 +76,7 @@ export class DatePickerBig extends React.Component {
 		const dateAsArray = monthDate.split('-');
 		const month = dateAsArray[1];
 		const year = dateAsArray[0];
-		return DateUtils.getLastAndFirstDayOfMonthAndYear(
-			year,
-			month,
-			isLastDayDate,
-		);
+		return getLastAndFirstDayOfMonthAndYear(year, month, isLastDayDate);
 	};
 
 	getDaysDiv = () => {
@@ -81,7 +91,7 @@ export class DatePickerBig extends React.Component {
 
 	getDistinctMonths = dates =>
 		dates
-			.map(x => DateUtils.formatInMonthTitleFormat(x))
+			.map(x => formatInMonthTitleFormat(x))
 			.toOrderedSet()
 			.toList();
 
@@ -98,7 +108,7 @@ export class DatePickerBig extends React.Component {
 	getMonthDateList = (month, allDates) => {
 		const { priceProfileMap, currency } = this.props.pricing;
 		const monthDates = allDates.filter(
-			x => DateUtils.formatInMonthTitleFormat(x) === month,
+			x => formatInMonthTitleFormat(x) === month,
 		);
 		const dummyEmptyObjects = new List(
 			this.getEmptyDates(monthDates.first()),
@@ -113,7 +123,7 @@ export class DatePickerBig extends React.Component {
 			);
 		let sliceCount = 0;
 		monthDates.forEach(date => {
-			const dateString = DateUtils.format(date, 'yyyy-mm-dd');
+			const dateString = format(date, 'yyyy-mm-dd');
 			const minInventory = minInventoryMap.get(dateString);
 			if (minInventory) {
 				sliceCount -= date.getDay();
@@ -135,9 +145,9 @@ export class DatePickerBig extends React.Component {
 			? new List()
 			: dateObjects.concat(
 					monthDatesToShow.map((date, index) => {
-						const dateString = DateUtils.format(date, 'yyyy-mm-dd');
+						const dateString = format(date, 'yyyy-mm-dd');
 						const minInventory = minInventoryMap.get(dateString);
-						const priceTag = PricingUtils.getPriceTag(
+						const priceTag = getPriceTag(
 							minInventory,
 							priceProfileMap,
 							currency,
@@ -172,22 +182,13 @@ export class DatePickerBig extends React.Component {
 		let isMinPriceDate = false;
 		if (priceTag) {
 			const { price, originalPrice, currency } = priceTag;
-			priceAsString = Gen.formatPrice(
-				Gen.floorPrice(price),
-				currency,
-				true,
-			);
+			priceAsString = formatPrice(floorPrice(price), currency, true);
 			cutPriceAsString =
 				originalPrice > price
-					? Gen.formatPrice(
-							Gen.floorPrice(originalPrice),
-							currency,
-							true,
-					  )
+					? formatPrice(floorPrice(originalPrice), currency, true)
 					: '';
 			isMinPriceDate =
-				price ===
-				ProductUtils.getProductListingPriceValue(this.props.product);
+				price === getProductListingPriceValue(this.props.product);
 		}
 		return (
 			<DateBig
@@ -197,10 +198,7 @@ export class DatePickerBig extends React.Component {
 				cutPriceAsString={cutPriceAsString}
 				onClick={
 					priceTag
-						? () =>
-								this.onDateSelected(
-									DateUtils.format(date, 'yyyy-mm-dd'),
-								)
+						? () => this.onDateSelected(format(date, 'yyyy-mm-dd'))
 						: null
 				}
 				isEmpty={false}
@@ -219,7 +217,7 @@ export class DatePickerBig extends React.Component {
 	computeMinInventoryMap = () => {
 		const priceOf = inventory => {
 			if (!inventory) return Number.MAX_SAFE_INTEGER;
-			return PricingUtils.getListingPriceFromPriceProfile(
+			return getListingPriceFromPriceProfile(
 				inventory.get('finalPriceProfile'),
 			);
 		};
@@ -227,7 +225,7 @@ export class DatePickerBig extends React.Component {
 		const { tourMap, inventoryMap } = pricing;
 		let minInventoryMap = new Map();
 		const discountedFuturesTours = this.getDiscountedFuturesTours(tourMap);
-		const discountedFuturesKeys = Gen.takeOutKeys(discountedFuturesTours);
+		const discountedFuturesKeys = takeOutKeys(discountedFuturesTours);
 		inventoryMap.forEach((tourInvMap, dateKey) => {
 			const allInv = new List(tourInvMap.valueSeq().flatten(true));
 			const filteredTourInventory = allInv.filter(
@@ -252,10 +250,10 @@ export class DatePickerBig extends React.Component {
 }
 
 export const mapStateToProps = (state, ownProps) => ({
-	product: StateUtils.getProduct(state, ownProps.router.query.id),
-	pricing: StateUtils.getPricing(state, ownProps.router.query.id),
-	booking: StateUtils.getBooking(state, ownProps.router.query.id),
-	inventoryMap: StateUtils.getInventoryMap(state, ownProps.router.query.id),
+	product: getProduct(state, ownProps.router.query.id),
+	pricing: getPricing(state, ownProps.router.query.id),
+	booking: getBooking(state, ownProps.router.query.id),
+	inventoryMap: getInventoryMap(state, ownProps.router.query.id),
 	location: getLocationObjectFromRouter(
 		ownProps.router.query,
 		ownProps.router.pathname,

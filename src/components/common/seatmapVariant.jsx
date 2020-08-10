@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import ProductUtils from 'Utils/productUtils';
-import ImageUtils from 'Utils/imageUtils';
+import { getPrimaryImageUrl } from 'Utils/productUtils';
+import { getImgixImageUrlFixed } from 'Utils/imageUtils';
 import { trackPageView } from 'Utils/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
 
@@ -51,7 +51,7 @@ export default class SeatmapVariant extends React.Component {
 
 	getProductImage() {
 		const { product } = this.props;
-		const imageUrl = ProductUtils.getPrimaryImageUrl(product);
-		return ImageUtils.getImgixImageUrlFixed(imageUrl, 400, 300, 30);
+		const imageUrl = getPrimaryImageUrl(product);
+		return getImgixImageUrlFixed(imageUrl, 400, 300, 30);
 	}
 }

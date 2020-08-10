@@ -7,7 +7,7 @@ import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import LH1 from './localizedTags/localizedHeading1';
 import LH2 from './localizedTags/localizedHeading2';
 import LH3 from './localizedTags/localizedHeading3';
@@ -17,7 +17,13 @@ import CityCardList from './cityCardListV2';
 import ProductCardList from './productCardList';
 import RefundSection from './refundSection';
 import Conditional from './conditional';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getUser,
+	getUserFetchStatus,
+	getCitiesMap,
+	getDiscoverableCityCodes,
+	getProductIdListFromState,
+} from 'Utils/stateUtils';
 import {
 	COOKIE,
 	LOCAL_STORE_CREDIT_REFUND_KEYS,
@@ -39,10 +45,10 @@ import {
 	removePageQuery,
 } from 'Utils/urlUtils';
 import { requestRefund } from 'Thunks/order';
-import LogUtils from 'Utils/logUtils';
-import LocalStore from 'Utils/localStoreUtils';
+import { error } from 'Utils/logUtils';
+import { write, read } from 'Utils/localStoreUtils';
 import { Image } from '@headout/aer';
-import ImageUtils from 'Utils/imageUtils';
+import { getImgixUrl } from 'Utils/imageUtils';
 
 const OPT_OUT_MAX_RETRY_COUNT = 1;
 
@@ -61,10 +67,7 @@ class CreditsSectionElements extends React.Component {
 
 	onOptOutSuccess = () => {
 		this.setState({ hasUserOptedOut: true }, this.fetchUser);
-		LocalStore.write(
-			LOCAL_STORE_CREDIT_REFUND_KEYS.REFUND_OPT_OUT_FLAG,
-			true,
-		);
+		write(LOCAL_STORE_CREDIT_REFUND_KEYS.REFUND_OPT_OUT_FLAG, true);
 	};
 
 	fetchUser = () => {
@@ -83,7 +86,7 @@ class CreditsSectionElements extends React.Component {
 		} else {
 			this.fetchUser();
 		}
-		LogUtils.error(err);
+		error(err);
 	};
 
 	handleUserFlow = () => {
@@ -106,9 +109,8 @@ class CreditsSectionElements extends React.Component {
 		this.setState(
 			{
 				hasUserOptedOut:
-					LocalStore.read(
-						LOCAL_STORE_CREDIT_REFUND_KEYS.REFUND_OPT_OUT_FLAG,
-					) || false,
+					read(LOCAL_STORE_CREDIT_REFUND_KEYS.REFUND_OPT_OUT_FLAG) ||
+					false,
 			},
 			this.handleUserFlow,
 		);
@@ -190,7 +192,7 @@ class CreditsSectionElements extends React.Component {
 				<div className='credits-subsection'>
 					<div className='credits-value'>
 						<span>
-							{Gen.formatPrice(walletCredits, walletCurrency)}
+							{formatPrice(walletCredits, walletCurrency)}
 						</span>
 					</div>
 					<Conditional
@@ -201,7 +203,7 @@ class CreditsSectionElements extends React.Component {
 								{`${
 									strings.WALLET_PAGE_BUY_CREDITS
 										.BASE_CURRENCY
-								} ${Gen.formatPrice(
+								} ${formatPrice(
 									walletCredits *
 										walletToBaseCurrencyConversionRate,
 									baseCurrency,
@@ -212,7 +214,7 @@ class CreditsSectionElements extends React.Component {
 					{walletCredits > 0 ? (
 						<div className='total-credits-note'>
 							<Image
-								src={ImageUtils.getImgixUrl({
+								src={getImgixUrl({
 									url: PURCHASE_AND_GIFT_CREDITS_GIFS.HEART,
 								})}
 							/>
@@ -267,7 +269,7 @@ class CreditsSectionElements extends React.Component {
 							</div>
 							<div className='coins-image'>
 								<Image
-									src={ImageUtils.getImgixUrl({
+									src={getImgixUrl({
 										url:
 											PURCHASE_AND_GIFT_CREDITS_IMAGES.HEADOUT_COINS,
 									})}
@@ -360,11 +362,11 @@ CreditsSectionElements.propTypes = {
 const mapStateToProps = (state, ownProps) => ({
 	params: ownProps.router.query,
 	location: ownProps.router,
-	user: StateUtils.getUser(state),
-	isFetchingUserInfo: StateUtils.getUserFetchStatus(state),
-	citiesMap: StateUtils.getCitiesMap(state),
-	cityCodes: StateUtils.getDiscoverableCityCodes(state),
-	bestSellerProductIds: StateUtils.getProductIdListFromState(
+	user: getUser(state),
+	isFetchingUserInfo: getUserFetchStatus(state),
+	citiesMap: getCitiesMap(state),
+	cityCodes: getDiscoverableCityCodes(state),
+	bestSellerProductIds: getProductIdListFromState(
 		state,
 		SORT_TYPE.POPULARITY,
 	),

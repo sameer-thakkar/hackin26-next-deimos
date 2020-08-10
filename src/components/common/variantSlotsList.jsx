@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import PricingUtils from 'Utils/pricingUtils';
-import BookingUtils from 'Utils/bookingUtils';
+import { getDistinctTimes } from 'Utils/pricingUtils';
+import { getTimeSlot, getScheduleInfo } from 'Utils/bookingUtils';
 
 class VariantSlotsList extends React.PureComponent {
 	static propTypes = {
@@ -48,28 +48,28 @@ class VariantSlotsList extends React.PureComponent {
 		const { inventoryList, tours } = pricing;
 		const variantsWithSlotsProps = tours.map(tour => {
 			const tourId = tour.get('id');
-			const times = PricingUtils.getDistinctTimes(inventoryList, {
+			const times = getDistinctTimes(inventoryList, {
 				date,
 				tourId,
 			});
 			const timeSlots = times
 				.map(time =>
-					BookingUtils.getTimeSlot(
+					getTimeSlot(
 						pricing,
 						{ date, time, tourId },
 						availableSeatsMap,
 					),
 				)
-				.filter((timeSlot) => {
-					const {priceTag} = timeSlot;
-					return priceTag
+				.filter(timeSlot => {
+					const { priceTag } = timeSlot;
+					return priceTag;
 				});
 			let scheduleInfo = '';
 			if (times.size > 0) {
 				const selectedTourId = tourId;
 				const selectedDate = date;
 				const selectedTime = times.get(0); // for schedule info to get the end time
-				scheduleInfo = BookingUtils.getScheduleInfo(
+				scheduleInfo = getScheduleInfo(
 					{ selectedDate, selectedTime, selectedTourId },
 					pricing,
 				);

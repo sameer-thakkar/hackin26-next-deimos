@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
 import LineLoader from './lineLoader';
-import ImageUtils from 'Utils/imageUtils';
+import { getImgixImageUrlFixed } from 'Utils/imageUtils';
 
 const WishlistCard = ({ linkTo, linkHref, wishlist, imageUrl }) => {
 	const { tourGroupIds } = wishlist;
@@ -15,7 +15,7 @@ const WishlistCard = ({ linkTo, linkHref, wishlist, imageUrl }) => {
 						<div
 							className='image-container'
 							style={{
-								backgroundImage: `url(${ImageUtils.getImgixImageUrlFixed(
+								backgroundImage: `url(${getImgixImageUrlFixed(
 									imageUrl,
 									340,
 									180,

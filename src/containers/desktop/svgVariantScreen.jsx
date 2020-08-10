@@ -3,8 +3,11 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import exitIntentDetector from 'ouibounce';
-import StateUtils from 'Utils/stateUtils';
-import ExitIntentExpUtils from 'Utils/exitIntentExperimentUtils';
+import { getPricing, getProduct, getBooking, getHost } from 'Utils/stateUtils';
+import {
+	getOnMouseExitBehaviourConfig,
+	getExitIntentPopupProps,
+} from 'Utils/exitIntentExperimentUtils';
 import ImageModal from 'Components/desktop/imageModal';
 import TitleSelectScreen from 'Components/desktop/titleSelectScreen';
 import TimeSelectorWrapper from './timeSelectorWrapper';
@@ -31,10 +34,7 @@ class SvgVariantScreen extends React.Component {
 		trackPageView({
 			pageType: PAGE_TYPE.VARIANT,
 		});
-		exitIntentDetector(
-			false,
-			ExitIntentExpUtils.getOnMouseExitBehaviourConfig(this),
-		);
+		exitIntentDetector(false, getOnMouseExitBehaviourConfig(this));
 	};
 
 	render() {
@@ -62,9 +62,7 @@ class SvgVariantScreen extends React.Component {
 							</div>
 						</div>
 					</div>
-					<ImageModal
-						{...ExitIntentExpUtils.getExitIntentPopupProps(this)}
-					/>
+					<ImageModal {...getExitIntentPopupProps(this)} />
 				</div>
 			</div>
 		);
@@ -73,10 +71,10 @@ class SvgVariantScreen extends React.Component {
 
 const mapStateToProps = (state, ownProps) => ({
 	id: ownProps.router.query.id,
-	pricing: StateUtils.getPricing(state, ownProps.router.query.id),
-	product: StateUtils.getProduct(state, ownProps.router.query.id),
-	booking: StateUtils.getBooking(state, ownProps.router.query.id),
-	host: StateUtils.getHost(state),
+	pricing: getPricing(state, ownProps.router.query.id),
+	product: getProduct(state, ownProps.router.query.id),
+	booking: getBooking(state, ownProps.router.query.id),
+	host: getHost(state),
 });
 
 const SvgVariantScreenPage = withRouter(

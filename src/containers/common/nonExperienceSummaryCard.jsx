@@ -6,12 +6,15 @@ import classNames from 'classnames';
 import withCookies from 'HOC/withCookies';
 import { connect } from 'react-redux';
 import { strings } from 'Constants/strings';
-import Gen from 'Utils/gen';
+import { formatPrice, formatPriceValue } from 'Utils/gen';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { getFlowType } from 'Utils/bookingFlowUtils';
 import LoginWrapper from 'Components/common/loginWrapper';
-import SeatmapUtils from 'Utils/seatmapUtils';
+import {
+	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
+	getPricesWithSelections as getPricesWithSelectionsfromSeatmapUtils,
+} from 'Utils/seatmapUtils';
 import {
 	Button,
 	Container,
@@ -21,16 +24,28 @@ import {
 	TextBlock as Text,
 } from '@headout/aer';
 import CheckoutSvg from 'Static/svg/desktop/checkoutPage.svg';
-import ImageUtils from 'Utils/imageUtils';
+import { getImgixUrl } from 'Utils/imageUtils';
 import EmbedSVG from 'Components/common/embedSVG';
-import StateUtils, { getDomainConfig } from 'Utils/stateUtils';
+import {
+	getItineraryProductId,
+	getProduct,
+	getPricing,
+	getBooking,
+	getUser,
+	getSelectedDate,
+	getSelectedTime,
+	getBreakup,
+	getBreakupFetchingStatus,
+	getHost,
+	getDomainConfig,
+} from 'Utils/stateUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import lock from 'Static/svg/desktop/lock.svg';
 import HeaderLoginBoxWrapper from '../desktop/headerLoginBoxWrapper';
 import Tooltip from 'Components/common/toolTip';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LP from 'Components/common/localizedTags/localizedParagraph';
-import LocalStore from 'Utils/localStoreUtils';
+import { read } from 'Utils/localStoreUtils';
 import {
 	BOOKING_FLOW_TYPE,
 	PLATFORM,
@@ -41,8 +56,14 @@ import {
 	showDateTimeOnBookingSummary,
 	showVariantInfoOnBookingSummary,
 } from 'Utils/checkoutScreenUtils';
-import ProductUtils from 'Utils/productUtils';
-import BookingUtils from 'Utils/bookingUtils';
+import { getAddressAsString } from 'Utils/productUtils';
+import {
+	getSlotDescription,
+	getTicketDescription as getTicketDescriptionfromBookingUtils,
+	getScheduleInfo,
+	getPriceProfile,
+	getPricesWithSelections as getPricesWithSelectionsfromBookingUtils,
+} from 'Utils/bookingUtils';
 
 class NonExperienceSummaryCard extends React.Component {
 	static propTypes = {
@@ -80,7 +101,7 @@ class NonExperienceSummaryCard extends React.Component {
 	}
 
 	getTicketDescription = () =>
-		SeatmapUtils.getTicketDescription(
+		getTicketDescriptionfromSeatmapUtils(
 			this.props.booking,
 			this.props.pricing,
 		);
@@ -89,19 +110,19 @@ class NonExperienceSummaryCard extends React.Component {
 		const { product, booking, pricing } = this.props;
 
 		const { name, averageRating: avgRating } = product;
-		const address = ProductUtils.getAddressAsString(product);
-		const slotDesc = BookingUtils.getSlotDescription(booking, pricing);
+		const address = getAddressAsString(product);
+		const slotDesc = getSlotDescription(booking, pricing);
 		const ticketDesc =
 			this.flowType === BOOKING_FLOW_TYPE.SEATMAP
-				? SeatmapUtils.getTicketDescription(booking, pricing)
-				: BookingUtils.getTicketDescription(booking, pricing);
-		const scheduleInfo = BookingUtils.getScheduleInfo(booking, pricing);
-		const priceProfile = BookingUtils.getPriceProfile(pricing, booking);
+				? getTicketDescriptionfromSeatmapUtils(booking, pricing)
+				: getTicketDescriptionfromBookingUtils(booking, pricing);
+		const scheduleInfo = getScheduleInfo(booking, pricing);
+		const priceProfile = getPriceProfile(pricing, booking);
 
 		const pricesWithSelections =
 			this.flowType === BOOKING_FLOW_TYPE.SEATMAP
-				? SeatmapUtils.getPricesWithSelections(booking)
-				: BookingUtils.getPricesWithSelections(
+				? getPricesWithSelectionsfromSeatmapUtils(booking)
+				: getPricesWithSelectionsfromBookingUtils(
 						pricing,
 						booking,
 						priceProfile,
@@ -142,8 +163,8 @@ class NonExperienceSummaryCard extends React.Component {
 	);
 
 	handleLoginUserClick = () => {
-		const platform = LocalStore.read(PLATFORM.QUERY)
-			? LocalStore.read(PLATFORM.QUERY).toString()
+		const platform = read(PLATFORM.QUERY)
+			? read(PLATFORM.QUERY).toString()
 			: '';
 		if (platform === PLATFORM.APPS) {
 			Router.push('/app/login');
@@ -161,7 +182,7 @@ class NonExperienceSummaryCard extends React.Component {
 		if (pricesWithSelections.length === 0) {
 			return this.renderPricingInfo({
 				label: ` ${strings.PMPCMN_NO_TICKETS_MESSAGE}`,
-				price: ` ${Gen.formatPrice(0, currency)}`,
+				price: ` ${formatPrice(0, currency)}`,
 			});
 		}
 
@@ -176,7 +197,7 @@ class NonExperienceSummaryCard extends React.Component {
 				label: `${priceObject.number} ${
 					priceObject.displayName || priceObject.type
 				}`,
-				price: `${Gen.formatPrice(totalPriceForSelection, currency)}`,
+				price: `${formatPrice(totalPriceForSelection, currency)}`,
 				index,
 			});
 		});
@@ -193,7 +214,7 @@ class NonExperienceSummaryCard extends React.Component {
 				</ContainerItem>
 				<ContainerItem width='1/4' tailwind='ml-2'>
 					<Image
-						src={ImageUtils.getImgixUrl({
+						src={getImgixUrl({
 							url: imageUrl,
 							width: 100,
 							quality: 25,
@@ -252,7 +273,7 @@ class NonExperienceSummaryCard extends React.Component {
 			<Container tailwind='mt-2' align='center'>
 				<ContainerItem>
 					<Image
-						src={ImageUtils.getImgixUrl({
+						src={getImgixUrl({
 							url:
 								'https://cdn-s3.headout.com/assets/gif/money.gif',
 						})}
@@ -273,7 +294,7 @@ class NonExperienceSummaryCard extends React.Component {
 		) : (
 			<div className='non-experience-cashback-main-container'>
 				<Image
-					src={ImageUtils.getImgixUrl({
+					src={getImgixUrl({
 						url: 'https://cdn-s3.headout.com/assets/gif/money.gif',
 					})}
 					width={3}
@@ -314,10 +335,7 @@ class NonExperienceSummaryCard extends React.Component {
 				</Conditional>
 				{this.renderPricingInfo({
 					label: strings.TOTAL_PAID,
-					price: `$${Gen.formatPriceValue(
-						pricePayableUsd,
-						currency,
-					)}`,
+					price: `$${formatPriceValue(pricePayableUsd, currency)}`,
 					textWeight: 'bold',
 				})}
 				<Conditional if={isSelfCreditProduct || isGiftCreditProduct}>
@@ -525,16 +543,16 @@ class NonExperienceSummaryCard extends React.Component {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const id = StateUtils.getItineraryProductId(state, ownProps.router.query.piid);
-	const product = StateUtils.getProduct(state, id);
-	const pricing = StateUtils.getPricing(state, id);
-	const booking = StateUtils.getBooking(state, id);
-	const user = StateUtils.getUser(state);
-	const selectedDate = StateUtils.getSelectedDate(state, id);
-	const selectedTime = StateUtils.getSelectedTime(state, id);
-	const breakup = StateUtils.getBreakup(state, id);
-	const fetchingStatus = StateUtils.getBreakupFetchingStatus(state, id);
-	const host = StateUtils.getHost(state);
+	const id = getItineraryProductId(state, ownProps.router.query.piid);
+	const product = getProduct(state, id);
+	const pricing = getPricing(state, id);
+	const booking = getBooking(state, id);
+	const user = getUser(state);
+	const selectedDate = getSelectedDate(state, id);
+	const selectedTime = getSelectedTime(state, id);
+	const breakup = getBreakup(state, id);
+	const fetchingStatus = getBreakupFetchingStatus(state, id);
+	const host = getHost(state);
 	return {
 		product,
 		pricing,

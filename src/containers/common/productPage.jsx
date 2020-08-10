@@ -13,10 +13,10 @@ import {
 } from 'Thunks/review';
 import { changePage } from 'Actions/page';
 import { CUSTOM_DIMENSIONS_KEYS, PAGE_TYPE } from 'Constants/constants';
-import ProductUtils from 'Utils/productUtils';
-import StateUtils from 'Utils/stateUtils';
-import ReviewUtils from 'Utils/reviewUtils';
-import Gen from 'Utils/gen';
+import { getProductPageTitle, getTourCityCode } from 'Utils/productUtils';
+import { getCitiesMap, getUser, getHost, getBooking } from 'Utils/stateUtils';
+import { getReviewsFromStore } from 'Utils/reviewUtils';
+import { formatPrice } from 'Utils/gen';
 import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
 import { bookingFlowPush, getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import { openSafetyDetailsModal } from 'Actions/safetyDetails';
@@ -62,7 +62,7 @@ class ProductPageElements extends React.Component {
 		const { currency, listingPrice } = product || {};
 		if (listingPrice) {
 			const { finalPrice } = listingPrice;
-			const experiencePrice = Gen.formatPrice(finalPrice, currency);
+			const experiencePrice = formatPrice(finalPrice, currency);
 			sendVariableToDataLayer({
 				name: CUSTOM_DIMENSIONS_KEYS.EXPERIENCE_PRICE,
 				value: experiencePrice,
@@ -98,21 +98,20 @@ class ProductPageElements extends React.Component {
 
 	updateDocumentTitle = () => {
 		const { product } = this.props;
-		document.title =
-			ProductUtils.getProductPageTitle(product) || document.title;
+		document.title = getProductPageTitle(product) || document.title;
 	};
 
 	alignStateToProduct = (product, city) => {
 		const { onCityMismatch } = this.props;
 		if (product) {
 			if (city) {
-				const productCityCode = ProductUtils.getTourCityCode(product);
+				const productCityCode = getTourCityCode(product);
 				const currentCityCode = city.get('cityCode');
 				if (currentCityCode !== productCityCode) {
 					onCityMismatch({ cityCode: productCityCode });
 				}
 			} else {
-				const productCityCode = ProductUtils.getTourCityCode(product);
+				const productCityCode = getTourCityCode(product);
 				onCityMismatch({ cityCode: productCityCode });
 			}
 		}
@@ -131,24 +130,20 @@ const mapStateToProps = (state, ownProps) => {
 		lang,
 		currentCity: state.getIn(['city', 'citiesMap', currentCityCode]),
 		currentCityCode,
-		citiesMap: StateUtils.getCitiesMap(state),
+		citiesMap: getCitiesMap(state),
 		product: state.getIn(['productStore', 'byId', String(id)]),
 		pricing: state.getIn(['pricingStore', 'byProductId', String(id)]),
-		reviews: ReviewUtils.getReviewsFromStore(
-			state.getIn(['reviewStore']),
-			id,
-			'',
-		),
-		topReviews: ReviewUtils.getReviewsFromStore(
+		reviews: getReviewsFromStore(state.getIn(['reviewStore']), id, ''),
+		topReviews: getReviewsFromStore(
 			state.getIn(['reviewStore']),
 			id,
 			REVIEW_FILTER_TYPE.TOP,
 		),
-		user: StateUtils.getUser(state),
-		host: StateUtils.getHost(state),
+		user: getUser(state),
+		host: getHost(state),
 		similarProductIds,
 		cookies: fromJS(ownProps.cookies),
-		booking: StateUtils.getBooking(state, String(id)),
+		booking: getBooking(state, String(id)),
 	};
 };
 

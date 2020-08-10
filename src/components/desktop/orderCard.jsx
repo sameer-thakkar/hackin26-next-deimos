@@ -1,7 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import DateUtils from 'Utils/dateUtils';
-import ImageUtils from 'Utils/imageUtils';
+import {
+	toLocalDateTime,
+	getLocalTimezoneSuffix,
+	localDateTimetoJSDate,
+	format,
+} from 'Utils/dateUtils';
+import { getImgixCarouselImageUrl } from 'Utils/imageUtils';
 import OrderCardPopupContainer from 'Containers/desktop/orderCardPopup';
 import {
 	DIGITAL_EXPERIENCE_CITY_CODE,
@@ -27,7 +32,8 @@ class OrderCardComponent extends React.Component {
 	getSvg = svgId => <EmbedSVG path={this.bookingPageSvg} symbolID={svgId} />;
 
 	getBookingSplitUp = splitUpInfo =>
-		splitUpInfo && splitUpInfo
+		splitUpInfo &&
+		splitUpInfo
 			.entrySeq()
 			.map(e => `${e[1]} ${e[0]}`)
 			.join(', ');
@@ -120,16 +126,16 @@ class OrderCardComponent extends React.Component {
 		const isDigitalExperience =
 			orderCard.get('cityCode') === DIGITAL_EXPERIENCE_CITY_CODE;
 		const { date: startDate, time: startTime } = isDigitalExperience
-			? DateUtils.toLocalDateTime(tempStartDate, tempStartTime, 'UTC')
+			? toLocalDateTime(tempStartDate, tempStartTime, 'UTC')
 			: { date: tempStartDate, time: tempStartTime };
 		const timezoneSuffix = isDigitalExperience
-			? DateUtils.getLocalTimezoneSuffix()
+			? getLocalTimezoneSuffix()
 			: '';
 		const isDiscountedFutures = bookingType === PRODUCT_TAG_TYPE.FUTURES;
-		const dateTime = DateUtils.localDateTimetoJSDate(startDate, startTime);
-		const date = DateUtils.format(dateTime, "d mmm 'yy");
-		const time = DateUtils.format(dateTime, 'h:MM tt');
-		const backgroundImage = `url(${ImageUtils.getImgixCarouselImageUrl(
+		const dateTime = localDateTimetoJSDate(startDate, startTime);
+		const date = format(dateTime, "d mmm 'yy");
+		const time = format(dateTime, 'h:MM tt');
+		const backgroundImage = `url(${getImgixCarouselImageUrl(
 			`/api/v3/tour-group/get/id/${productId}/image`,
 		)})`;
 		return (

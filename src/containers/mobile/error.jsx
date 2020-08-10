@@ -4,8 +4,8 @@ import { connect } from 'react-redux';
 import EmbedSVG from 'Components/common/embedSVG';
 import { PAGE_TYPE, SEARCH_LOCATION } from 'Constants/constants';
 import SearchBox from 'Components/common/searchBox';
-import EnvUtils from 'Utils/envUtils';
-import StateUtils from 'Utils/stateUtils';
+import { isProductionEnvironment } from 'Utils/envUtils';
+import { getErrorInfo } from 'Utils/stateUtils';
 import AlertSvg from 'Static/svg/alert.svg';
 import Conditional from 'Components/common/conditional';
 
@@ -26,7 +26,7 @@ const ErrorElements = ({ errorInfo }) => (
 				searchLocation={SEARCH_LOCATION.MID}
 			/>
 		</div>
-		<Conditional if={!EnvUtils.isProductionEnvironment()}>
+		<Conditional if={!isProductionEnvironment()}>
 			<div className='core-column-container'>
 				<h2>Error Info</h2>
 				<p>{errorInfo}</p>
@@ -40,7 +40,7 @@ ErrorElements.propTypes = {
 };
 
 const mapStateToProps = state => ({
-	errorInfo: StateUtils.getErrorInfo(state),
+	errorInfo: getErrorInfo(state),
 });
 
 const Error = connect(mapStateToProps)(ErrorElements);

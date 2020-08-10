@@ -1,8 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import EmbedSvg from '../common/embedSVG';
-import Gen, { checkIfClassNameExistsInList } from 'Utils/gen';
-import EnvUtils from 'Utils/envUtils';
+import {
+	getNodeFromClassName,
+	getHeightForContainerInPixels,
+	checkIfClassNameExistsInList,
+} from 'Utils/gen';
+import { isServer } from 'Utils/envUtils';
 
 class CustomHeader extends React.Component {
 	state = {
@@ -11,10 +15,8 @@ class CustomHeader extends React.Component {
 
 	componentDidMount() {
 		const elem = this.selfRef.current;
-		const additionalPopUpNode = Gen.getNodeFromClassName(
-			'webengage-push-down',
-		);
-		const additionalPopUpHeight = Gen.getHeightForContainerInPixels(
+		const additionalPopUpNode = getNodeFromClassName('webengage-push-down');
+		const additionalPopUpHeight = getHeightForContainerInPixels(
 			additionalPopUpNode,
 		);
 		if (elem) {
@@ -25,7 +27,7 @@ class CustomHeader extends React.Component {
 				additionalPopupNodeLoaded: true,
 			});
 		}
-		if (!EnvUtils.isServer()) {
+		if (!isServer()) {
 			const observer = new MutationObserver(
 				(mutationsList, observerRef) => {
 					mutationsList.forEach(mutation => {
@@ -73,14 +75,14 @@ class CustomHeader extends React.Component {
 			additionalPopupNodeLoaded
 		) {
 			const elem = this.selfRef && this.selfRef.current;
-			const additionalPopUpNode = Gen.getNodeFromClassName(
+			const additionalPopUpNode = getNodeFromClassName(
 				'webengage-push-down',
 			);
-			let additionalPopUpHeight = Gen.getHeightForContainerInPixels(
+			let additionalPopUpHeight = getHeightForContainerInPixels(
 				additionalPopUpNode,
 			);
 			const heightChangeInterval = setInterval(() => {
-				const newAdditionalPopUpHeight = Gen.getHeightForContainerInPixels(
+				const newAdditionalPopUpHeight = getHeightForContainerInPixels(
 					additionalPopUpNode,
 				);
 				if (

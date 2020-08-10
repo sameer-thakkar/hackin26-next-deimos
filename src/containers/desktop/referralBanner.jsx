@@ -5,7 +5,7 @@ import Button from 'Components/common/button';
 import EmbedSVG from 'Components/common/embedSVG';
 import Conditional from 'Components/common/conditional';
 import LoginWrapper from 'Components/common/loginWrapper';
-import StateUtils from 'Utils/stateUtils';
+import { getUser } from 'Utils/stateUtils';
 import Svg from 'Static/svg/rc-invite.svg';
 
 class ReferralBannerElements extends React.Component {
@@ -175,7 +175,7 @@ class ReferralBannerElements extends React.Component {
 }
 
 const mapStateToProps = state => ({
-	user: StateUtils.getUser(state),
+	user: getUser(state),
 });
 
 const ReferralBanner = connect(mapStateToProps, null)(ReferralBannerElements);

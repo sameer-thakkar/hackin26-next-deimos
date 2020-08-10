@@ -2,8 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
-import StateUtils from 'Utils/stateUtils';
+import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
+import { getProduct, getPricing, getBooking } from 'Utils/stateUtils';
 /* Comps */
 import LSpan from '../common/localizedTags/localizedSpan';
 /* Constants */
@@ -30,14 +30,26 @@ class ContentBookButton extends React.Component {
 	};
 
 	goToNextStage = () => {
-		const { product, pricing, booking, openDateCalendar, lang } = this.props;
+		const {
+			product,
+			pricing,
+			booking,
+			openDateCalendar,
+			lang,
+		} = this.props;
 		const id = product.get('id');
 		const { selectedDate } = booking;
 		if (pricing) {
 			if (selectedDate) {
-				BookingFlowUtils.routeToBookingFlow(id, pricing, booking, {
-					lang
-				}, true);
+				routeToBookingFlow(
+					id,
+					pricing,
+					booking,
+					{
+						lang,
+					},
+					true,
+				);
 			} else {
 				openDateCalendar();
 			}
@@ -66,9 +78,9 @@ class ContentBookButton extends React.Component {
 const mapStateToProps = (state, ownProps) => {
 	const { id, lang } = ownProps.router.query;
 	return {
-		product: StateUtils.getProduct(state, id),
-		pricing: StateUtils.getPricing(state, id),
-		booking: StateUtils.getBooking(state, id),
+		product: getProduct(state, id),
+		pricing: getPricing(state, id),
+		booking: getBooking(state, id),
 		location: ownProps.router,
 		lang,
 	};

@@ -10,14 +10,20 @@ import {
 	mapDispatchToProps,
 	mapStateToProps,
 } from '../common/bookingCardCheckout';
-import BookingUtils from 'Utils/bookingUtils';
+import {
+	getSlotDescription,
+	getTicketDescription as getTicketDescriptionfromBookingUtils,
+	getScheduleInfo,
+	getPriceProfile,
+	getPricesWithSelections as getPricesWithSelectionsfromBookingUtils,
+} from 'Utils/bookingUtils';
 import Sticky from 'Components/common/sticky';
 import {
 	getCurrency,
 	getExtraChargesList,
 	getPriceBreakup,
 } from 'Utils/breakupUtils';
-import ProductUtils from 'Utils/productUtils';
+import { getAddressAsString } from 'Utils/productUtils';
 import LoginWrapper from 'Components/common/loginWrapper';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -27,8 +33,11 @@ import {
 	getFlowType,
 } from 'Utils/bookingFlowUtils';
 import { BOOKING_FLOW_STAGE, BOOKING_FLOW_TYPE } from 'Constants/constants';
-import SeatmapUtils from 'Utils/seatmapUtils';
-import Gen from 'Utils/gen';
+import {
+	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
+	getPricesWithSelections as getPricesWithSelectionsfromSeatmapUtils,
+} from 'Utils/seatmapUtils';
+import { formatPrice } from 'Utils/gen';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 import {
 	Container,
@@ -38,7 +47,7 @@ import {
 } from '@headout/aer';
 import CheckoutSvg from 'Static/svg/desktop/checkoutPage.svg';
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
-import ImageUtils from 'Utils/imageUtils';
+import { getImgixUrl } from 'Utils/imageUtils';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import CheckoutFootnote from 'Components/common/checkoutFootnote';
 import LP from 'Components/common/localizedTags/localizedParagraph';
@@ -124,7 +133,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 	);
 
 	getTicketDescription = () =>
-		SeatmapUtils.getTicketDescription(
+		getTicketDescriptionfromSeatmapUtils(
 			this.props.booking,
 			this.props.pricing,
 		);
@@ -133,23 +142,19 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 		const { product, booking, pricing } = this.props;
 
 		const { name, averageRating: avgRating } = product;
-		const address = ProductUtils.getAddressAsString(product);
-		const slotDesc = BookingUtils.getSlotDescription(
-			booking,
-			pricing,
-			product,
-		);
+		const address = getAddressAsString(product);
+		const slotDesc = getSlotDescription(booking, pricing, product);
 		const ticketDesc =
 			this.flowType === BOOKING_FLOW_TYPE.SEATMAP
-				? SeatmapUtils.getTicketDescription(booking, pricing)
-				: BookingUtils.getTicketDescription(booking, pricing);
-		const scheduleInfo = BookingUtils.getScheduleInfo(booking, pricing);
-		const priceProfile = BookingUtils.getPriceProfile(pricing, booking);
+				? getTicketDescriptionfromSeatmapUtils(booking, pricing)
+				: getTicketDescriptionfromBookingUtils(booking, pricing);
+		const scheduleInfo = getScheduleInfo(booking, pricing);
+		const priceProfile = getPriceProfile(pricing, booking);
 
 		const pricesWithSelections =
 			this.flowType === BOOKING_FLOW_TYPE.SEATMAP
-				? SeatmapUtils.getPricesWithSelections(booking)
-				: BookingUtils.getPricesWithSelections(
+				? getPricesWithSelectionsfromSeatmapUtils(booking)
+				: getPricesWithSelectionsfromBookingUtils(
 						pricing,
 						booking,
 						priceProfile,
@@ -190,7 +195,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 					</ContainerItem>
 					<ContainerItem width='1/4' tailwind='ml-2'>
 						<Image
-							src={ImageUtils.getImgixUrl({
+							src={getImgixUrl({
 								url: imageUrl,
 								width: 100,
 								quality: 25,
@@ -223,7 +228,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 				</ContainerItem>
 				<ContainerItem width='1/4' tailwind='ml-2'>
 					<Image
-						src={ImageUtils.getImgixUrl({
+						src={getImgixUrl({
 							url: imageUrl,
 							width: 100,
 							quality: 25,
@@ -464,7 +469,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 			const { name, value } = item;
 			let itemName = name;
 			let tooltip = null;
-			const valueAsString = Gen.formatPrice(value, currency);
+			const valueAsString = formatPrice(value, currency);
 			if (name === 'Fees') {
 				itemName = strings.EXTRA_CHARGES.SERVICE_FEE.TEXT;
 				tooltip = (
@@ -545,7 +550,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 			<Container tailwind='mt-2' align='center'>
 				<ContainerItem>
 					<Image
-						src={ImageUtils.getImgixUrl({
+						src={getImgixUrl({
 							url:
 								'https://cdn-s3.headout.com/assets/gif/money.gif',
 						})}
@@ -582,7 +587,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 		if (pricesWithSelections.length === 0) {
 			return this.renderPricingInfo({
 				label: ` ${strings.PMPCMN_NO_TICKETS_MESSAGE}`,
-				price: ` ${Gen.formatPrice(0, currency)}`,
+				price: ` ${formatPrice(0, currency)}`,
 			});
 		}
 
@@ -597,7 +602,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 				label: `${priceObject.number} ${
 					priceObject.displayName || priceObject.type
 				}`,
-				price: `${Gen.formatPrice(totalPriceForSelection, currency)}`,
+				price: `${formatPrice(totalPriceForSelection, currency)}`,
 				index,
 			});
 		});

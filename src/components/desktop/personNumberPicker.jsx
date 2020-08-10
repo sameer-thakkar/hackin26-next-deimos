@@ -10,7 +10,7 @@ import {
 } from '@headout/aer';
 
 import chevronDown from 'Static/svg/desktop/chevronDown.svg';
-import BookingUtils from 'Utils/bookingUtils';
+import { isBroadwayShow } from 'Utils/bookingUtils';
 
 export default class PersonNumberPicker extends PersonNumberPickerBase {
 	onChange = selectedItem => {
@@ -40,13 +40,13 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 
 		for (let i = min; i <= max; i++) {
 			// eslint-disable-next-line no-continue
-			if (BookingUtils.isBroadwayShow(id) && i % 2 === 1) continue;
+			if (isBroadwayShow(id) && i % 2 === 1) continue;
 			options.push({ value: i, label: i });
 		}
 		if (max < 10) {
 			for (let i = max + 1; i <= 10; i++) {
 				// eslint-disable-next-line no-continue
-				if (BookingUtils.isBroadwayShow(id) && i % 2 === 1) continue;
+				if (isBroadwayShow(id) && i % 2 === 1) continue;
 				options.push({ value: i, label: i, isDisabled: true });
 			}
 		}
@@ -55,12 +55,9 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 
 	checkBroadwayDefaultSelection() {
 		const { id, selectedNumber } = this.props;
-		if (BookingUtils.isBroadwayShow(id) && selectedNumber < 2) {
+		if (isBroadwayShow(id) && selectedNumber < 2) {
 			this.onChange({ value: 2, label: 2 });
-		} else if (
-			BookingUtils.isBroadwayShow(id) &&
-			selectedNumber % 2 === 1
-		) {
+		} else if (isBroadwayShow(id) && selectedNumber % 2 === 1) {
 			this.onChange({
 				value: selectedNumber - 1,
 				label: selectedNumber - 1,

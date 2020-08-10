@@ -1,20 +1,20 @@
-import CookieUtils from 'Utils/cookieUtils';
+import { getCookie } from 'Utils/cookieUtils';
 import { COOKIE } from 'Constants/constants';
 import { isValidJP } from 'Utils/validationUtils';
 import fetch from 'Utils/fetchWrapper';
 import { getApiBaseUrl } from 'Utils/urlUtils';
-import LogUtils from 'Utils/logUtils';
+import { log, error } from 'Utils/logUtils';
 import { notify } from 'Components/common/notify';
 
 const submitJpmId = (bookingId, emailId) => {
-	const jpn = CookieUtils.getCookie(COOKIE.JPN_SESSION_ID);
+	const jpn = getCookie(COOKIE.JPN_SESSION_ID);
 	if (jpn && isValidJP(jpn)) {
 		fetch(`${getApiBaseUrl()}/api/v2/order/${bookingId}/verify?
 		email=${emailId}&
 		jpmilesId=${jpn}`)
-			.then(LogUtils.log('jpmilesId submitted'))
+			.then(log('jpmilesId submitted'))
 			.catch(error => {
-				LogUtils.error(`Error in submitting jpmilesId ${error}`);
+				error(`Error in submitting jpmilesId ${error}`);
 				notify.showNetworkError(error);
 			});
 	}

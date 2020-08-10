@@ -14,7 +14,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { closeLoginModal } from 'Actions/user';
-import StateUtils from 'Utils/stateUtils';
+import { isLoginModalOpen, getUser } from 'Utils/stateUtils';
 
 class LoginModal extends React.Component {
 	state = {
@@ -114,8 +114,8 @@ LoginModal.propTypes = {
 };
 
 const mapStateToProps = state => ({
-	isOpen: StateUtils.isLoginModalOpen(state),
-	user: StateUtils.getUser(state),
+	isOpen: isLoginModalOpen(state),
+	user: getUser(state),
 });
 
 const mapDispatchToProps = {

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import { connect } from 'react-redux';
 import EmbedSvg from '../common/embedSVG';
-import StateUtils from 'Utils/stateUtils';
+import { getProduct, getProductCard, getUser } from 'Utils/stateUtils';
 import { requestWishlist } from 'Thunks/wishlist';
 
 class WishlistHeartElements extends React.PureComponent {
@@ -42,10 +42,10 @@ WishlistHeartElements.propTypes = {
 
 const mapStateToProps = (state, ownProps) => {
 	const { productId } = ownProps;
-	const product = StateUtils.getProduct(state, productId);
-	const productCard = StateUtils.getProductCard(state, productId);
+	const product = getProduct(state, productId);
+	const productCard = getProductCard(state, productId);
 	const productName = product ? product.get('name') : productCard.get('name');
-	const user = StateUtils.getUser(state);
+	const user = getUser(state);
 	const { wishlistStore } = state;
 	let isWishlisted = false;
 	if (user) {

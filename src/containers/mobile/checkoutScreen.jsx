@@ -11,7 +11,7 @@ import {
 	FLAGS_IMAGE,
 	POST_CHECKOUT_STAGES,
 } from 'Constants/constants';
-import ImageUtils from 'Utils/imageUtils';
+import { getImgixCompressedImageUrl } from 'Utils/imageUtils';
 
 function propsGetterWrapper(WrappedComponent) {
 	class PropsGetterComponent extends React.Component {
@@ -32,7 +32,7 @@ function propsGetterWrapper(WrappedComponent) {
 			onFetchPricing(id);
 			// Note: This is to prefetch the flags png we use in checkout page
 			const flagImg = new Image();
-			flagImg.src = ImageUtils.getImgixCompressedImageUrl(FLAGS_IMAGE);
+			flagImg.src = getImgixCompressedImageUrl(FLAGS_IMAGE);
 		}
 
 		componentDidUpdate() {

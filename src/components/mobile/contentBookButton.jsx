@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
-import StateUtils from 'Utils/stateUtils';
+import { getProduct, getPricing, getBooking } from 'Utils/stateUtils';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
@@ -51,7 +51,8 @@ class ContentBookButtonElements extends React.Component {
 		} = this.props;
 		const isProductAvailable = this.isProductAvailable();
 		const isDiscountedFuturesAvailable = this.isDiscountedFuturesAvailable();
-		const onlyDiscountedFutures = isDiscountedFuturesAvailable && !isProductAvailable;
+		const onlyDiscountedFutures =
+			isDiscountedFuturesAvailable && !isProductAvailable;
 		const { protocol, hostname } = window.location;
 		window.location = `${protocol}//${hostname}${getBookingFlowUrl({
 			id,
@@ -94,9 +95,9 @@ class ContentBookButtonElements extends React.Component {
 const mapStateToProps = (state, ownProps) => {
 	const id = ownProps.router.query.id;
 	return {
-		product: StateUtils.getProduct(state, id),
-		pricing: StateUtils.getPricing(state, id),
-		booking: StateUtils.getBooking(state, id),
+		product: getProduct(state, id),
+		pricing: getPricing(state, id),
+		booking: getBooking(state, id),
 		location: ownProps.router,
 		params: ownProps.router.query,
 	};

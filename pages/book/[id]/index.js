@@ -31,7 +31,12 @@ import {
 } from 'Actions/discountedFutures';
 
 /* Utilities */
-import StateUtils from 'Utils/stateUtils';
+import {
+	getProduct,
+	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
+	getPricing,
+	getBooking,
+} from 'Utils/stateUtils';
 import {
 	getCouponCodeFromUrl,
 	getCurrentUrl,
@@ -46,7 +51,11 @@ import {
 	isNumericProductId,
 	getErrorMessageFromUrl,
 } from 'Utils/urlUtils';
-import ProductUtils from 'Utils/productUtils';
+import {
+	getProductPageTitle,
+	getCanonicalURL,
+	getProductMetaDescription,
+} from 'Utils/productUtils';
 import {
 	getFirstAvailableTimeAcrossVariants,
 	getFlowType,
@@ -63,7 +72,7 @@ import {
 	getDiscountedFuturesTours,
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import Gen from 'Utils/gen';
+import { takeOutKeys } from 'Utils/gen';
 
 const getSelectionInfoFromUrl = location => ({
 	dateFromUrl: getDateFromUrl(location),
@@ -112,14 +121,14 @@ BookingFlow.getInitialProps = async ctx => {
 		]).then(() => {
 			store.dispatch(
 				changeCity({
-					cityCode: StateUtils.getProduct(
-						store.getState(),
-						id,
-					).getIn(['city', 'code']),
+					cityCode: getProduct(store.getState(), id).getIn([
+						'city',
+						'code',
+					]),
 				}),
 			);
 		});
-		isDigitalExperienceCity = StateUtils.isDigitalExperienceCity(
+		isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
 			store.getState(),
 		);
 		if (!isDigitalExperienceCity) {
@@ -130,15 +139,13 @@ BookingFlow.getInitialProps = async ctx => {
 	}
 
 	const helmetFunctions = {
-		title: ProductUtils.getProductPageTitle(
-			StateUtils.getProduct(store.getState(), id),
-		),
-		canonicalUrl: ProductUtils.getCanonicalURL({
-			product: StateUtils.getProduct(store.getState(), id),
+		title: getProductPageTitle(getProduct(store.getState(), id)),
+		canonicalUrl: getCanonicalURL({
+			product: getProduct(store.getState(), id),
 			paramLang: lang,
 		}),
-		metaDescription: ProductUtils.getProductMetaDescription(
-			StateUtils.getProduct(store.getState(), id),
+		metaDescription: getProductMetaDescription(
+			getProduct(store.getState(), id),
 		),
 		isNoIndex: true,
 		currentUrl,
@@ -154,9 +161,9 @@ BookingFlow.getInitialProps = async ctx => {
 	// All data variable required for routing
 	let calculatedLocationFromQuery = null;
 	let errorMessageToShow = null;
-	const pricing = StateUtils.getPricing(store.getState(), id);
-	const booking = StateUtils.getBooking(store.getState(), id);
-	const product = StateUtils.getProduct(store.getState(), id);
+	const pricing = getPricing(store.getState(), id);
+	const booking = getBooking(store.getState(), id);
+	const product = getProduct(store.getState(), id);
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const onDateChange = ({ id, date }) =>
 		store.dispatch(setBookingDate({ id, date }, false));
@@ -218,7 +225,7 @@ BookingFlow.getInitialProps = async ctx => {
 		onSetSingleVariantDiscountedFutures();
 		let inventory = null;
 		const { inventoryMap } = pricing;
-		const discountedFuturesKey = Gen.takeOutKeys(discountedFuturesTours)[0];
+		const discountedFuturesKey = takeOutKeys(discountedFuturesTours)[0];
 		inventoryMap.forEach(inv => {
 			if (inv.has(discountedFuturesKey)) {
 				inventory = inv.getIn([discountedFuturesKey, 0]);

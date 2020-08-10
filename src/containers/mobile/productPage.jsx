@@ -12,7 +12,14 @@ import ProductOverview from 'Components/mobile/productOverview';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import HtmlSection from 'Components/common/htmlSection';
 import ReviewSection from 'Components/mobile/reviewSection';
-import ProductUtils from 'Utils/productUtils';
+import {
+	getAddressAsString,
+	getPrimaryCategoryName,
+	getPrimaryCategoryId,
+	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
+	getVariantRelatedExpiryDate,
+	isSafetyDetailsExists,
+} from 'Utils/productUtils';
 import { removeBodyScroll } from 'Utils/scrollUtils';
 import {
 	CUSTOM_DIMENSIONS_KEYS,
@@ -27,7 +34,7 @@ import SimpleHeader from 'Components/mobile/simpleHeader';
 import ContentBookButton from 'Components/mobile/contentBookButton';
 import EmbedSvg from 'Components/common/embedSVG';
 import ProductCardGrid from 'Components/mobile/productCardGrid';
-import ReviewUtils from 'Utils/reviewUtils';
+import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import PageLoader from 'Components/common/pageLoader';
 import ReadMoreBox from 'Components/common/readMoreBox';
 import Summary from 'Components/common/summary';
@@ -56,7 +63,7 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import SafeBanner from 'Components/common/safeBanner';
 import SafeFlag from 'Components/common/safeFlag';
-import DateUtils from 'Utils/dateUtils';
+import { getDateAfterXDays } from 'Utils/dateUtils';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 class ProductPageElements extends ProductPageBase {
@@ -161,7 +168,7 @@ class ProductPageElements extends ProductPageBase {
 		const { startLocation } = product;
 		const { longitude, latitude } = startLocation;
 		const header = <SimpleHeader text='Location' />;
-		const address = ProductUtils.getAddressAsString(product);
+		const address = getAddressAsString(product);
 		const body = (
 			<div className='map-overlay-wrapper'>
 				<GMap
@@ -232,7 +239,7 @@ class ProductPageElements extends ProductPageBase {
 			averageRating,
 			ratingsSplit,
 		} = reviewsDetails;
-		const userReviews = ReviewUtils.getReviewsWithImageUrls(id, reviews);
+		const userReviews = getReviewsWithImageUrls(id, reviews);
 		const header = (
 			<SimpleHeader text={`${reviewsCount} customer reviews`} />
 		);
@@ -277,10 +284,8 @@ class ProductPageElements extends ProductPageBase {
 		}
 		const { id } = product;
 		const { displayName: cityName } = currentCity;
-		const primaryCategoryName = ProductUtils.getPrimaryCategoryName(
-			product,
-		);
-		const primaryCategoryId = ProductUtils.getPrimaryCategoryId(product);
+		const primaryCategoryName = getPrimaryCategoryName(product);
+		const primaryCategoryId = getPrimaryCategoryId(product);
 		sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_CATEGORY_NAME,
 			value: primaryCategoryName,
@@ -350,14 +355,11 @@ class ProductPageElements extends ProductPageBase {
 			allTags,
 		} = product;
 		const { longitude, latitude } = startLocation;
-		const isDigitalExperienceProduct = ProductUtils.isDigitalExperienceProduct(
+		const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
 			product,
 		);
-		const address = ProductUtils.getAddressAsString(product);
-		const topUserReviews = ReviewUtils.getReviewsWithImageUrls(
-			id,
-			topReviews,
-		);
+		const address = getAddressAsString(product);
+		const topUserReviews = getReviewsWithImageUrls(id, topReviews);
 		const { reviewsDetails } = product;
 		const {
 			reviewsCount,
@@ -367,11 +369,11 @@ class ProductPageElements extends ProductPageBase {
 		} = reviewsDetails;
 		const disableTranslate = this.shouldDisableTranslate();
 		const { vendorSanitaryInfo, vendorSanitaryImages } = product;
-		const expiryDate = ProductUtils.getVariantRelatedExpiryDate({
+		const expiryDate = getVariantRelatedExpiryDate({
 			product,
 			booking,
 		});
-		const nextDateForBooking = DateUtils.getDateAfterXDays(30);
+		const nextDateForBooking = getDateAfterXDays(30);
 		return (
 			<div
 				key='content-page'
@@ -382,7 +384,7 @@ class ProductPageElements extends ProductPageBase {
 					<div className='banner-container'>
 						<RenderOneOf
 							positionalConditions={[
-								ProductUtils.isSafetyDetailsExists(allTags),
+								isSafetyDetailsExists(allTags),
 								isDigitalExperienceProduct,
 							]}
 						>
@@ -409,9 +411,7 @@ class ProductPageElements extends ProductPageBase {
 						disableTranslate={true}
 						cookies={cookies}
 					/>
-					<Conditional
-						if={ProductUtils.isSafetyDetailsExists(allTags)}
-					>
+					<Conditional if={isSafetyDetailsExists(allTags)}>
 						<div className='safe-banner-wrapper'>
 							<SafeBanner
 								isMobile

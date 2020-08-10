@@ -2,12 +2,16 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import StateUtils from 'Utils/stateUtils';
-import PricingUtils from 'Utils/pricingUtils';
+import {
+	getPricing,
+	getBooking,
+	isDiscountedFutureProductType as isDiscountedFutureProductTypefromStateUtils,
+} from 'Utils/stateUtils';
+import { getMinPriceTag } from 'Utils/pricingUtils';
 import LeftRightContent from 'Components/mobile/leftRightContent';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 
 const FromPriceItem = ({
 	booking,
@@ -33,7 +37,7 @@ const FromPriceItem = ({
 		price,
 		originalPrice,
 		discountInPercent: discount,
-	} = PricingUtils.getMinPriceTag(timeSlots, priceProfileMap, currency);
+	} = getMinPriceTag(timeSlots, priceProfileMap, currency);
 	return (
 		<div className='from-price-wrapper'>
 			{showFrom ? (
@@ -45,13 +49,13 @@ const FromPriceItem = ({
 				left={
 					<LSpan className='original-price'>
 						{originalPrice > price
-							? Gen.formatPrice(originalPrice, currency)
+							? formatPrice(originalPrice, currency)
 							: null}
 					</LSpan>
 				}
 				right={
 					<LSpan className='final-price'>
-						{Gen.formatPrice(price, currency)}
+						{formatPrice(price, currency)}
 					</LSpan>
 				}
 			/>
@@ -80,9 +84,9 @@ FromPriceItem.propTypes = {
 
 const mapStateToProps = (state, ownProps) => {
 	const { id } = ownProps.router.query;
-	const pricing = StateUtils.getPricing(state, id);
-	const booking = StateUtils.getBooking(state, id);
-	const isDiscountedFutureProductType = StateUtils.isDiscountedFutureProductType(
+	const pricing = getPricing(state, id);
+	const booking = getBooking(state, id);
+	const isDiscountedFutureProductType = isDiscountedFutureProductTypefromStateUtils(
 		state,
 	);
 	return {

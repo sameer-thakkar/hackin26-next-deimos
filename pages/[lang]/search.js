@@ -8,7 +8,7 @@ import { PAGE_TYPE } from 'Constants/constants';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getApiString, getCurrentUrl } from 'Utils/urlUtils';
-import StateUtils from 'Utils//stateUtils';
+import { getCurrentCityCode } from 'Utils//stateUtils';
 /* Redux Store/Thunks */
 import { fetchSearchResults } from 'Thunks/search';
 import {
@@ -42,9 +42,7 @@ SearchListPageElements.getInitialProps = async ({
 		asPath,
 	};
 	const cityCode =
-		getApiString(c || '') ||
-		StateUtils.getCurrentCityCode(store.getState()) ||
-		'';
+		getApiString(c || '') || getCurrentCityCode(store.getState()) || '';
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	await store.dispatch(changeCity({ cityCode }));
 	if (cityCode) {

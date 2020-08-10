@@ -3,9 +3,9 @@ import {
 	COOKIE,
 	NYC_CONCIERGE_SUPPORT_PHONE_NUMBER,
 } from 'Constants/constants';
-import BookingUtils from './bookingUtils';
-import DateUtils from './dateUtils';
-import PricingUtils from './pricingUtils';
+import { getTimeSlot, getPeopleDescription } from './bookingUtils';
+import { format, formatTime } from './dateUtils';
+import { getTour } from './pricingUtils';
 import { ProfileType } from 'Models/user';
 
 export const isAffiliate = cookies =>
@@ -22,7 +22,7 @@ export const shouldAllowBooking = (pricing, booking) => {
 		selectedTime: time,
 		selectedTourId: tourId,
 	} = booking;
-	const timeSlot = BookingUtils.getTimeSlot(pricing, { date, time, tourId });
+	const timeSlot = getTimeSlot(pricing, { date, time, tourId });
 	if (!timeSlot) return true;
 
 	const { isLimited, seatsLeft } = timeSlot.get('availability');
@@ -54,18 +54,18 @@ export const triggerBookingRequestMail = (product, pricing, booking, city) => {
 		selectedTime: time,
 		selectedTourId: tourId,
 	} = booking;
-	const tour = PricingUtils.getTour(pricing, tourId);
+	const tour = getTour(pricing, tourId);
 	const { name: variantName } = tour;
 	const email = 'concierge@headout.com';
 	const subject = `Booking required for ${name}, ${cityName}`;
-	const tickets = BookingUtils.getPeopleDescription(booking);
+	const tickets = getPeopleDescription(booking);
 	const body = encodeURIComponent(
 		[
 			`Product ID: ${id}\n`,
 			`Product Name: ${name}\n`,
 			`City: ${cityName}\n`,
-			`Date: ${DateUtils.format(date, 'd mmm, yyyy')}\n`,
-			`Time: ${DateUtils.formatTime(time)}\n`,
+			`Date: ${format(date, 'd mmm, yyyy')}\n`,
+			`Time: ${formatTime(time)}\n`,
 			`Variant: ${variantName}\n`,
 			`Tickets: ${tickets}`,
 		].join(''),

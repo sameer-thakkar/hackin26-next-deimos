@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Map } from 'immutable';
-import Gen from 'Utils/gen';
+import { jsonEquals } from 'Utils/gen';
 
 export default class GroupSelection extends React.Component {
 	static propTypes = {
@@ -23,8 +23,8 @@ export default class GroupSelection extends React.Component {
 			onGroupSizeChange,
 		} = this.props;
 		return (
-			Gen.jsonEquals(nextProps.finalProfileGroups, finalProfileGroups) ||
-			Gen.jsonEquals(
+			jsonEquals(nextProps.finalProfileGroups, finalProfileGroups) ||
+			jsonEquals(
 				nextProps.originalProfileGroups,
 				originalProfileGroups,
 			) ||

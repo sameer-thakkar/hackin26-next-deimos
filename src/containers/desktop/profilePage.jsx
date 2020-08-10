@@ -5,8 +5,14 @@ import { connect } from 'react-redux';
 import { List } from 'immutable';
 import Router from 'next/router';
 import withCookies from 'HOC/withCookies';
-import ImageUtils from 'Utils/imageUtils';
-import StateUtils from 'Utils/stateUtils';
+import { getLargerFacebookImage } from 'Utils/imageUtils';
+import {
+	getCurrentCityCode,
+	getProductIdListFromState,
+	getCurrenciesMap,
+	getUser,
+	getResetPassword,
+} from 'Utils/stateUtils';
 import { trackPageView } from 'Utils/analytics';
 import {
 	CITIES,
@@ -37,7 +43,7 @@ import ProfilePageSvg from 'Static/svg/profile-page.svg';
 import HelmetUtilities from 'Utils/helmetUtils';
 import CreditsSection from 'Components/common/creditsSection';
 import Conditional from 'Components/common/conditional';
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import PageLoader from 'Components/common/pageLoader';
 import { fetchOrderStatus } from 'Thunks/order';
 
@@ -87,11 +93,7 @@ class ProfilePageElements extends React.Component {
 				{imageUrl ? (
 					<img
 						alt={name}
-						src={ImageUtils.getLargerFacebookImage(
-							'320',
-							'320',
-							imageUrl,
-						)}
+						src={getLargerFacebookImage('320', '320', imageUrl)}
 					/>
 				) : (
 					this.getSvg('defaultUserImage')
@@ -122,7 +124,7 @@ class ProfilePageElements extends React.Component {
 							<div className='item wallet'>
 								<div className='upper-text'>
 									<span>
-										{Gen.formatPrice(
+										{formatPrice(
 											walletCredits,
 											walletCurrency,
 										)}
@@ -141,12 +143,9 @@ class ProfilePageElements extends React.Component {
 
 	getLeftNavigationSection = () => {
 		const activeTab = this.getActiveTab();
-		const {
-			location,
-			user,
-		} = this.props;
-		const {query} = location;
-		const {lang} = query;
+		const { location, user } = this.props;
+		const { query } = location;
+		const { lang } = query;
 		const { affiliateDetails, userProfileType } = user;
 		return (
 			<div className='profile-left-navigation'>
@@ -155,8 +154,18 @@ class ProfilePageElements extends React.Component {
 					<div className='navigation-links-wrapper'>
 						<div className='nav-links'>
 							<Link
-								href={{ pathname: `${lang ? '/[lang]' : ''}/profile/[profileTypePage]`, query }}
-								as={{ pathname: `${lang ? `/${lang}` : ''}/profile/${PROFILE_PAGE_TAB.BOOKING}`, query }}
+								href={{
+									pathname: `${
+										lang ? '/[lang]' : ''
+									}/profile/[profileTypePage]`,
+									query,
+								}}
+								as={{
+									pathname: `${
+										lang ? `/${lang}` : ''
+									}/profile/${PROFILE_PAGE_TAB.BOOKING}`,
+									query,
+								}}
 							>
 								<div
 									className={
@@ -176,8 +185,18 @@ class ProfilePageElements extends React.Component {
 								</div>
 							</Link>
 							<Link
-								href={{ pathname: `${lang ? '/[lang]' : ''}/profile/[profileTypePage]`, query }}
-								as={{ pathname: `${lang ? `/${lang}` : ''}/profile/${PROFILE_PAGE_TAB.CREDITS}`, query }}
+								href={{
+									pathname: `${
+										lang ? '/[lang]' : ''
+									}/profile/[profileTypePage]`,
+									query,
+								}}
+								as={{
+									pathname: `${
+										lang ? `/${lang}` : ''
+									}/profile/${PROFILE_PAGE_TAB.CREDITS}`,
+									query,
+								}}
 							>
 								<div
 									className={
@@ -190,7 +209,9 @@ class ProfilePageElements extends React.Component {
 										{this.getSvg('wallet')}
 									</div>
 									<div className='text'>
-										<LSpan>{strings.UPP_TABS.CREDITS}</LSpan>
+										<LSpan>
+											{strings.UPP_TABS.CREDITS}
+										</LSpan>
 									</div>
 								</div>
 							</Link>
@@ -364,7 +385,7 @@ class ProfilePageElements extends React.Component {
 	validateTab = () => {
 		const {
 			params: { profileTypePage, lang },
-			location
+			location,
 		} = this.props;
 		const { query, asPath } = location;
 		const validTab =
@@ -412,7 +433,7 @@ class ProfilePageElements extends React.Component {
 }
 
 const mapStateToProps = state => {
-	const currentCityCode = StateUtils.getCurrentCityCode(state);
+	const currentCityCode = getCurrentCityCode(state);
 	let recommendedProductIds = new List();
 	if (currentCityCode) {
 		recommendedProductIds =
@@ -423,15 +444,12 @@ const mapStateToProps = state => {
 				'productIdList',
 			]) || new List();
 	} else {
-		recommendedProductIds = StateUtils.getProductIdListFromState(
-			state,
-			'RECOMMENDED',
-		);
+		recommendedProductIds = getProductIdListFromState(state, 'RECOMMENDED');
 	}
-	const currenciesMap = StateUtils.getCurrenciesMap(state) || new Map();
+	const currenciesMap = getCurrenciesMap(state) || new Map();
 	return {
-		user: StateUtils.getUser(state),
-		resetPassword: StateUtils.getResetPassword(state),
+		user: getUser(state),
+		resetPassword: getResetPassword(state),
 		currentCityCode,
 		currenciesMap,
 		recommendedProductIds,

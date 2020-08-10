@@ -14,11 +14,11 @@ import {
 } from 'Utils/validationUtils';
 import smoothScroll from 'Utils/scrollUtils';
 import { strings } from 'Constants/strings';
-import BookingUtils from 'Utils/bookingUtils';
+import { getUserEmailFromUserFields } from 'Utils/bookingUtils';
 import { identifyGuestUser, identifyUser } from 'Utils/analytics';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { GIFT_CARD_USER_FIELDS } from 'Constants/constants';
-import StringUtils from 'Utils/stringUtils';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { getBookingHeaderHeight } from 'Utils/gen';
 
 class BookingUserField extends React.PureComponent {
@@ -64,8 +64,8 @@ class BookingUserField extends React.PureComponent {
 		const {
 			booking: { userFields: prevUserFields },
 		} = prevProps;
-		const email = BookingUtils.getUserEmailFromUserFields({ userFields });
-		const prevEmail = BookingUtils.getUserEmailFromUserFields({
+		const email = getUserEmailFromUserFields({ userFields });
+		const prevEmail = getUserEmailFromUserFields({
 			userFields: prevUserFields,
 		});
 		const emailUserFieldValue = userFields.getIn([0, 2, 'value']);
@@ -167,7 +167,7 @@ class BookingUserField extends React.PureComponent {
 	};
 
 	getDisplayName = displayName => {
-		const result = StringUtils.capitalizeFirstLetter(displayName);
+		const result = capitalizeFirstLetter(displayName);
 		if (displayName === 'WEIGHT') {
 			return `${result} in kgs`;
 		}

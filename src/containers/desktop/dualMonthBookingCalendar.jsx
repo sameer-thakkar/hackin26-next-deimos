@@ -3,10 +3,16 @@ import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import { OrderedMap } from 'immutable';
 import moment from 'moment';
-import StateUtils from 'Utils/stateUtils';
-import DateUtils from 'Utils/dateUtils';
-import Gen from 'Utils/gen';
-import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
+import {
+	getPricing,
+	getBooking,
+	getInventoryMap,
+	getSelectedDate,
+	getCurrentPage,
+} from 'Utils/stateUtils';
+import { formatInMonthTitleFormat, format } from 'Utils/dateUtils';
+import { formatPrice } from 'Utils/gen';
+import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
 import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
 import { setBookingDate, setBookingTime } from 'Actions/booking';
 import DateBig from 'Components/common/dateBig';
@@ -47,7 +53,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 			this.getDateLists().map(item => [item.name, item.dates]),
 		);
 		if (this.props.selectedDate) {
-			const currentVisibleMonth = DateUtils.formatInMonthTitleFormat(
+			const currentVisibleMonth = formatInMonthTitleFormat(
 				this.props.selectedDate,
 			);
 			let currMonthIndex = this.monthDateMap
@@ -103,7 +109,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 			onTimeSelected,
 			onClose,
 			currentPage,
-			router
+			router,
 		} = this.props;
 		const { id } = booking;
 		const timeInventoryMap = pricing.getIn(['inventoryMap', dateString]);
@@ -119,13 +125,13 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		// Automatically move to next page
 		if (useGetTicketsClicked && isGetTicketsClicked) {
 			// NOTE: setting selectedDate explicitly since booking object doesn't update via mapStateToProps
-			BookingFlowUtils.routeToBookingFlow(
+			routeToBookingFlow(
 				id,
 				pricing,
 				booking.set('selectedDate', dateString),
 				{
-					lang: router.query.lang
-				}
+					lang: router.query.lang,
+				},
 			);
 		}
 	};
@@ -160,7 +166,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 	onClickDateBig = (priceTag, date) => {
 		const { selectedDate, onClose } = this.props;
 		const selectedDateAsString = String(selectedDate);
-		const fullDateAsString = DateUtils.format(date, 'yyyy-mm-dd');
+		const fullDateAsString = format(date, 'yyyy-mm-dd');
 		if (selectedDateAsString === fullDateAsString) {
 			onClose();
 		} else if (priceTag) {
@@ -173,10 +179,10 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		let priceAsString = '';
 		if (priceTag) {
 			const { price, currency } = priceTag;
-			priceAsString = Gen.formatPrice(price, currency, true);
+			priceAsString = formatPrice(price, currency, true);
 		}
 		const selectedDateAsString = String(selectedDate);
-		const fullDateAsString = DateUtils.format(date, 'yyyy-mm-dd');
+		const fullDateAsString = format(date, 'yyyy-mm-dd');
 		return (
 			<DateBig
 				isAvailable={Boolean(priceTag)}
@@ -332,13 +338,13 @@ class BookingCalendarPopup extends DatePickerBigBase {
 
 const mapStateToProps = (state, ownProps) => {
 	return {
-		pricing: StateUtils.getPricing(state, ownProps.id),
-		booking: StateUtils.getBooking(state, ownProps.id),
-		inventoryMap: StateUtils.getPricing(state, ownProps.id)
-			? StateUtils.getInventoryMap(state, ownProps.id)
+		pricing: getPricing(state, ownProps.id),
+		booking: getBooking(state, ownProps.id),
+		inventoryMap: getPricing(state, ownProps.id)
+			? getInventoryMap(state, ownProps.id)
 			: null,
-		selectedDate: StateUtils.getSelectedDate(state, ownProps.id),
-		currentPage: StateUtils.getCurrentPage(state),
+		selectedDate: getSelectedDate(state, ownProps.id),
+		currentPage: getCurrentPage(state),
 	};
 };
 

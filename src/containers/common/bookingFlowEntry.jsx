@@ -13,8 +13,12 @@ import {
 	hasValidPax,
 } from 'Utils/bookingFlowUtils';
 /* Util functions */
-import ProductUtils from 'Utils/productUtils';
-import PaymentUtils from 'Utils/paymentUtils';
+import {
+	getTourCountryCode,
+	getProductPageTitle,
+	getTourCityCode,
+} from 'Utils/productUtils';
+import { loadPaymentGateway, removeLoadListener } from 'Utils/paymentUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -22,7 +26,7 @@ import {
 	setBookingFlowVariablesInDataLayer,
 	trackEvent,
 } from 'Utils/analytics';
-import DateUtils from 'Utils/dateUtils';
+import { computeDaysTillExperience } from 'Utils/dateUtils';
 /* Thunks */
 /* Actions */
 /* Constants */
@@ -66,7 +70,7 @@ class BookingFlowEntry extends React.Component {
 		onBookingFlowMount(id);
 		this.updateDocumentTitle();
 		if (paymentGatewayType) {
-			PaymentUtils.loadPaymentGateway(
+			loadPaymentGateway(
 				paymentGatewayType,
 				paymentGatewayKey,
 				this.onPaymentGatewayLoaded,
@@ -97,7 +101,7 @@ class BookingFlowEntry extends React.Component {
 		}
 		this.sendAnalyticsEvents(prevProps.booking);
 		if (!prevProps.paymentGatewayType && paymentGatewayType) {
-			PaymentUtils.loadPaymentGateway(
+			loadPaymentGateway(
 				paymentGatewayType,
 				paymentGatewayKey,
 				this.onPaymentGatewayLoaded,
@@ -108,10 +112,7 @@ class BookingFlowEntry extends React.Component {
 	componentWillUnmount() {
 		const { paymentGatewayType } = this.props;
 		if (paymentGatewayType) {
-			PaymentUtils.removeLoadListener(
-				paymentGatewayType,
-				this.onPaymentGatewayLoaded,
-			);
+			removeLoadListener(paymentGatewayType, this.onPaymentGatewayLoaded);
 		}
 	}
 
@@ -152,14 +153,13 @@ class BookingFlowEntry extends React.Component {
 			fetchPaymentGateway,
 			currencyCode,
 		} = this.props;
-		fetchPaymentGateway(ProductUtils.getTourCountryCode(product));
+		fetchPaymentGateway(getTourCountryCode(product));
 		setBookingFlowVariablesInDataLayer(product, pricing, currencyCode);
 	};
 
 	updateDocumentTitle = () => {
 		const { product } = this.props;
-		document.title =
-			ProductUtils.getProductPageTitle(product) || document.title;
+		document.title = getProductPageTitle(product) || document.title;
 	};
 
 	sendAnalyticsEvents = prevBooking => {
@@ -187,7 +187,7 @@ class BookingFlowEntry extends React.Component {
 		const flowType = getAnalyticsFlowType(pricing);
 		if (date && date !== prevDate) {
 			const timeZone = citiesMap.getIn([
-				ProductUtils.getTourCityCode(product),
+				getTourCityCode(product),
 				'timeZone',
 			]);
 			trackEvent({
@@ -195,10 +195,7 @@ class BookingFlowEntry extends React.Component {
 				'Tour Group ID': Number(id),
 				'Flow Type': flowType,
 				'Experience Date': date,
-				'Lead Time Days': DateUtils.computeDaysTillExperience(
-					date,
-					timeZone,
-				),
+				'Lead Time Days': computeDaysTillExperience(date, timeZone),
 			});
 		}
 		if (time && time !== FLEXIBLE_START_TIME && time !== prevTime) {

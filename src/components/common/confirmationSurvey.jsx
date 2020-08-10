@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import Modal from './modal';
 import Button from './button';
-import LocalStore from 'Utils/localStoreUtils';
+import { read, write } from 'Utils/localStoreUtils';
 import DropDownSelector from './dropDownSelector';
 import { updateUserAttributes } from 'Actions/user';
 import {
@@ -65,14 +65,14 @@ class ConfirmationSurvey extends React.Component {
 		);
 
 	checkResponseStatus = () => {
-		const isCompleted = LocalStore.read(LOCAL_STORAGE_VALID_RESPONSE_KEY);
+		const isCompleted = read(LOCAL_STORAGE_VALID_RESPONSE_KEY);
 		if (isCompleted === 0) {
 			this.setState({ open: true });
 		}
 	};
 
 	handleClick = response => {
-		LocalStore.write(LOCAL_STORAGE_VALID_RESPONSE_KEY, 1);
+		write(LOCAL_STORAGE_VALID_RESPONSE_KEY, 1);
 		this.setState({ open: false });
 		if (response === PERSONA.LOCAL) {
 			updateUserAttributes({ homeCity: this.props.cityName });

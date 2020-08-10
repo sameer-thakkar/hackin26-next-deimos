@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Modal from 'Utils/modalUtils';
+import { hideModal } from 'Utils/modalUtils';
 import DangerousHTML from './dangerousHTML';
 
 class PopupModal extends React.Component {
@@ -19,10 +19,10 @@ class PopupModal extends React.Component {
 
 	render() {
 		return (
-			<div className='modal-wrapper' onClick={Modal.hideModal}>
+			<div className='modal-wrapper' onClick={hideModal}>
 				<div className='modal-container'>
 					<div className='popup-modal' onClick={this.stopPropagation}>
-						<span className='close-modal' onClick={Modal.hideModal}>
+						<span className='close-modal' onClick={hideModal}>
 							&times;
 						</span>
 						<DangerousHTML

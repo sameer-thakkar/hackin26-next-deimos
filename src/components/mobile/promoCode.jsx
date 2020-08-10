@@ -8,7 +8,7 @@ import LSpan from '../common/localizedTags/localizedSpan';
 import TextInput from '../common/textInput';
 import { isAffiliate } from 'Utils/conciergeUtils';
 import { getBreakup, getCouponError, getDiscount } from 'Utils/breakupUtils';
-import PromoUtils from 'Utils/promoUtils';
+import { getIsApplied, getPromoCode } from 'Utils/promoUtils';
 import { trackEvent } from 'Utils/analytics';
 import Conditional from '../common/conditional';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
@@ -38,7 +38,7 @@ class PromoCode extends React.Component {
 		const { showPromoInput, isAppliedClicked } = this.state;
 		const { fetchingBreakup: oldFetchingBreakup } = booking;
 		const { fetchingBreakup: newFetchingBreakup } = nextProps.booking;
-		const isApplied = PromoUtils.getIsApplied(nextProps.booking);
+		const isApplied = getIsApplied(nextProps.booking);
 		if (
 			oldFetchingBreakup &&
 			!newFetchingBreakup &&
@@ -112,7 +112,7 @@ class PromoCode extends React.Component {
 	getErrorMessage() {
 		const { booking } = this.props;
 		const breakup = getBreakup(booking);
-		const isApplied = PromoUtils.getIsApplied(booking);
+		const isApplied = getIsApplied(booking);
 		const couponError = getCouponError(breakup);
 		return !isApplied && couponError
 			? couponError.getIn(['error', 'message'])
@@ -191,9 +191,9 @@ class PromoCode extends React.Component {
 		const { booking, pricing } = this.props;
 		const { id } = booking;
 		const breakup = getBreakup(booking);
-		const isApplied = PromoUtils.getIsApplied(booking);
+		const isApplied = getIsApplied(booking);
 		const couponError = getCouponError(breakup);
-		const promoCode = PromoUtils.getPromoCode(booking);
+		const promoCode = getPromoCode(booking);
 		const flowType = getAnalyticsFlowType(pricing);
 		const errorMessage =
 			couponError && couponError.getIn(['error', 'message']);
@@ -221,7 +221,7 @@ class PromoCode extends React.Component {
 	render() {
 		const { booking, user } = this.props;
 		const { showPromoInput, promoCode, showLoginModal } = this.state;
-		const isApplied = PromoUtils.getIsApplied(booking);
+		const isApplied = getIsApplied(booking);
 		const promoCodeApplied =
 			!showPromoInput && isApplied ? this.promoCodeApplied() : null;
 		return (

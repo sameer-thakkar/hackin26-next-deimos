@@ -21,14 +21,14 @@ import visa from 'Static/svg/desktop/visa.svg';
 import diners from 'Static/svg/desktop/diners.svg';
 import amex from 'Static/svg/desktop/amex.svg';
 import discover from 'Static/svg/desktop/discover.svg';
-import PaymentUtils from 'Utils/paymentUtils';
-import ImageUtils from 'Utils/imageUtils';
+import { identifyCardProvider, isValidCardNo } from 'Utils/paymentUtils';
+import { getImgixUrl } from 'Utils/imageUtils';
 
 class PaymentCardComponentElements extends PaymentCardComponentBase {
 	icon = creditFront;
 
 	setPaymentCardIcon(number) {
-		const cardProvider = PaymentUtils.identifyCardProvider(number);
+		const cardProvider = identifyCardProvider(number);
 		if (cardProvider === 'visa') {
 			this.icon = visa;
 		} else if (cardProvider === 'mastercard') {
@@ -71,7 +71,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 			return;
 		}
 
-		this.cardError = !PaymentUtils.isValidCardNo(cardNumber)
+		this.cardError = !isValidCardNo(cardNumber)
 			? strings.CPUD_ENTER_VALID_CARD
 			: null;
 		if (!this.props.forceValidate) {
@@ -186,7 +186,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 								<ContainerItem width='1/2' tailwind='pl-1.5'>
 									<Image
 										fit='contain'
-										src={ImageUtils.getImgixUrl({
+										src={getImgixUrl({
 											url:
 												'https://cdn-s3.headout.com/assets/images/checkout/card-list.jpg',
 											height: 16,

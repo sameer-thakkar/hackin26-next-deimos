@@ -1,14 +1,25 @@
 import List from 'immutable';
 import { strings } from 'Constants/strings';
-import CategoryUtils from './categoryUtils';
+import {
+	getCityCode,
+	getCategoryId,
+	getCategory as getCategoryfromCategoryUtils,
+	getCategoryUrl,
+	isNoIndex as isNoIndexfromCategoryUtils,
+	getCategoryMetaTags,
+} from './categoryUtils';
 import { getBaseUrl, getWebPathString } from './urlUtils';
-import StateUtils from './stateUtils';
+import {
+	getCity,
+	getSuperCategoryIdsByCityCode,
+	getCategory as getCategoryfromStateUtils,
+} from './stateUtils';
 
 // To be called from server end
 const getTitle = ({ store, params, location }) => {
 	const { lang = 'en' } = params;
-	const cityCode = CategoryUtils.getCityCode({ store, location, params });
-	const cityDisplayName = StateUtils.getCity(store.getState(), cityCode).get(
+	const cityCode = getCityCode({ store, location, params });
+	const cityDisplayName = getCity(store.getState(), cityCode).get(
 		'displayName',
 	);
 
@@ -16,9 +27,13 @@ const getTitle = ({ store, params, location }) => {
 	if (title.length > 69)
 		title = `Things to do in ${cityDisplayName} | ${strings.TOURS} & ${strings.TICKETS} on Headout`;
 
-	const categoryId = CategoryUtils.getCategoryId({ location, params });
+	const categoryId = getCategoryId({ location, params });
 	if (categoryId) {
-		const category = CategoryUtils.getCategory({ store, location, params });
+		const category = getCategoryfromCategoryUtils({
+			store,
+			location,
+			params,
+		});
 		if (category) {
 			const {
 				displayName,
@@ -46,10 +61,10 @@ const getTitle = ({ store, params, location }) => {
 };
 
 const getAmpUrl = pageInfo => {
-	const category = CategoryUtils.getCategory(pageInfo);
+	const category = getCategoryfromCategoryUtils(pageInfo);
 	if (!category) return null;
 	const { params } = pageInfo;
-	return CategoryUtils.getCategoryUrl({
+	return getCategoryUrl({
 		category,
 		paramLang: params.lang,
 		withBase: true,
@@ -58,17 +73,17 @@ const getAmpUrl = pageInfo => {
 };
 
 const isNoIndex = pageInfo => {
-	const category = CategoryUtils.getCategory(pageInfo);
+	const category = getCategoryfromCategoryUtils(pageInfo);
 	const { params } = pageInfo;
-	return CategoryUtils.isNoIndex({ category, paramLang: params.lang });
+	return isNoIndexfromCategoryUtils({ category, paramLang: params.lang });
 };
 
 const getCanonicalUrl = ({ store, params, location }) => {
 	const { lang: paramLang } = params;
-	const categoryId = CategoryUtils.getCategoryId({ location, params });
+	const categoryId = getCategoryId({ location, params });
 	if (!categoryId)
 		return `${getBaseUrl()}/cities/${getWebPathString(params.city)}`;
-	const category = CategoryUtils.getCategory({ store, location, params });
+	const category = getCategoryfromCategoryUtils({ store, location, params });
 	const canonicalUrl = category.get('canonicalUrl');
 	if (canonicalUrl) {
 		return `${getBaseUrl()}${canonicalUrl}`;
@@ -82,15 +97,14 @@ const getCanonicalUrl = ({ store, params, location }) => {
 };
 
 const getMetaDescription = ({ store, params, location }) => {
-	const cityCode = CategoryUtils.getCityCode({ store, location, params });
-	const cityDisplayName = StateUtils.getCity(store.getState(), cityCode).get(
+	const cityCode = getCityCode({ store, location, params });
+	const cityDisplayName = getCity(store.getState(), cityCode).get(
 		'displayName',
 	);
 	const superCategoryIds =
-		StateUtils.getSuperCategoryIdsByCityCode(store.getState(), cityCode) ||
-		new List();
+		getSuperCategoryIdsByCityCode(store.getState(), cityCode) || new List();
 	const superCategoryNames = superCategoryIds
-		.map(x => StateUtils.getCategory(store.getState(), x) || null)
+		.map(x => getCategoryfromStateUtils(store.getState(), x) || null)
 		.filter(x => x)
 		.map(x => x.get('displayName'))
 		.toJS();
@@ -103,9 +117,13 @@ const getMetaDescription = ({ store, params, location }) => {
 	if (desc.length > 160)
 		desc = `Discover the best things to do in ${cityDisplayName}. Book tickets & tours to ${categoriesString}. Best price guaranteed.`;
 
-	const categoryId = CategoryUtils.getCategoryId({ location, params });
+	const categoryId = getCategoryId({ location, params });
 	if (categoryId) {
-		const category = CategoryUtils.getCategory({ store, location, params });
+		const category = getCategoryfromCategoryUtils({
+			store,
+			location,
+			params,
+		});
 		if (category) {
 			desc = `Book your ${category.get(
 				'displayName',
@@ -123,8 +141,8 @@ const getMetaDescription = ({ store, params, location }) => {
 };
 
 const getMetaTags = pageInfo =>
-	CategoryUtils.getCategoryMetaTags({
-		category: CategoryUtils.getCategory(pageInfo),
+	getCategoryMetaTags({
+		category: getCategoryfromCategoryUtils(pageInfo),
 		isAmp: false,
 	});
 

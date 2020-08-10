@@ -6,12 +6,17 @@ import {
 	resetBookingFlow,
 } from './bookingFlowUtils';
 import MicroauthRequest from 'Models/microauth/microauthRequest';
-import StateUtils from './stateUtils';
+import {
+	getItineraryProductId,
+	getProduct,
+	getPricing,
+	getBooking,
+} from './stateUtils';
 import { resetBookingStore, setBookingStage } from 'Actions/booking';
 import { fetchItineraryDetails } from 'Thunks/itinerary';
 import { changeMicroauthStatus } from 'Actions/microauth';
 import { verifyMicroauth } from 'Thunks/microauth';
-import BookingUtils from './bookingUtils';
+import { getMicroauthDetails } from './bookingUtils';
 import { trackEvent } from './analytics';
 import { notify } from 'Components/common/notify';
 
@@ -80,9 +85,7 @@ export const handleBookingStage = ({
 }) => {
 	const { lang, piid } = params;
 	const { id } = booking;
-	const { id: microauthTransactionId } = BookingUtils.getMicroauthDetails(
-		booking,
-	);
+	const { id: microauthTransactionId } = getMicroauthDetails(booking);
 	if (microauthTransactionId) {
 		changeStageToMicroauth(id, setStage);
 		if (location.pathname.includes('/book/')) {
@@ -102,12 +105,12 @@ export const handleBookingStage = ({
 
 export const mapStateToProps = (state, ownProps) => {
 	const { query } = ownProps.router;
-	const id = StateUtils.getItineraryProductId(state, query.piid);
+	const id = getItineraryProductId(state, query.piid);
 	return {
 		params: query,
-		product: StateUtils.getProduct(state, id),
-		pricing: StateUtils.getPricing(state, id),
-		booking: StateUtils.getBooking(state, id),
+		product: getProduct(state, id),
+		pricing: getPricing(state, id),
+		booking: getBooking(state, id),
 	};
 };
 

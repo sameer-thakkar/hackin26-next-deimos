@@ -6,7 +6,7 @@ import CitiesPageMobile from 'Containers/mobile/citiesPage';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getBaseUrl, getCurrentUrl } from 'Utils/urlUtils';
-import StateUtils from 'Utils/stateUtils';
+import { getHost } from 'Utils/stateUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 /* Redux Store/Thunks */
@@ -26,7 +26,7 @@ CitiesPage.getInitialProps = async ({ store, req, res, query }) => {
 
 	if (!PlatformUtils.isDesktop()) {
 		/* PrePush Server Functions */
-		const host = StateUtils.getHost(store.getState());
+		const host = getHost(store.getState());
 		const redirectUrl = getWhitelistedCategoryUrl({ host });
 		if (redirectUrl) {
 			redirectTo(res, redirectUrl);

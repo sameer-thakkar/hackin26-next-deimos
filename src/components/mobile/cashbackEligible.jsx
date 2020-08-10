@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import StringUtils from 'Utils/stringUtils';
+import { getFirstName } from 'Utils/stringUtils';
 import EmbedSvg from '../common/embedSVG';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
@@ -35,7 +35,7 @@ const CashbackEligible = ({ user, cashbackAsString }) => {
 						<LSpan>
 							{strings.formatString(
 								strings.CNF_CASHBACK_CONGRATS,
-								StringUtils.getFirstName(user.get('name')),
+								getFirstName(user.get('name')),
 							)}
 						</LSpan>
 					</div>

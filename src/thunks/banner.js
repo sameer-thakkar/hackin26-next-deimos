@@ -2,9 +2,9 @@ import { fromJS, List } from 'immutable';
 import Banner from 'Models/banner';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import fetch from 'Utils/fetchWrapper';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
-import StateUtils from 'Utils/stateUtils';
+import { shouldFetch } from 'Utils/stateUtils';
 import { notify } from 'Components/common/notify';
 import { receiveBanners, requestBanners } from 'Actions/banner';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
@@ -15,8 +15,7 @@ export const fetchBanners = ({ cityCode, params }) =>
 		const url = `${getApiCDNBaseUrl({
 			state: getState(),
 		})}/api/v1/banner/list?cityName=${cityCode}&${params}`;
-		if (!StateUtils.shouldFetch(getState(), url, 120))
-			return Promise.resolve();
+		if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 		dispatch(incrementAPICount());
 		dispatch(requestBanners({ cityCode, params }));
 		return fetch(url)
@@ -33,7 +32,7 @@ export const fetchBanners = ({ cityCode, params }) =>
 				);
 			})
 			.catch(err => {
-				LogUtils.error(err);
+				error(err);
 				dispatch(setAPIServerAPIStatus(url, err.status));
 				notify.showNetworkError(err);
 				dispatch(decrementAPICount());

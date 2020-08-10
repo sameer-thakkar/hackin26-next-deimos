@@ -7,7 +7,7 @@ import {
 	requestReferralUsageInformation,
 } from 'Actions/referral';
 import fetch from 'Utils/fetchWrapper';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { getApiBaseUrl, getBaseUrl } from 'Utils/urlUtils';
 import { notify } from 'Components/common/notify';
 import { getPostRequest } from 'Utils/fetchUtils';
@@ -28,7 +28,7 @@ export const fetchReferralInformation = ({ token, req }) => dispatch => {
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			dispatch(decrementAPICount());
 			notify.showNetworkError(err);
 		});
@@ -50,7 +50,7 @@ export const getReferralUsageInformation = token => dispatch => {
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 		});
 };

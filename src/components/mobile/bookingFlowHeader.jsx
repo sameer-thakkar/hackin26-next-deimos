@@ -2,8 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
-import DateUtils from 'Utils/dateUtils';
-import Gen from 'Utils/gen';
+import { getHumanReadableDate, getHumanReadableTime } from 'Utils/dateUtils';
+import { truncateWithEllipsis } from 'Utils/gen';
 import {
 	hasSeatingChart,
 	isFixedTypeProduct,
@@ -54,13 +54,13 @@ class BookingFlowHeader extends React.Component {
 		(isSeatmap(this.props.pricing) || hasSeatingChart(this.props.pricing));
 
 	getTourName = () =>
-		Gen.truncateWithEllipsis({ text: this.props.title, limit: 25 });
+		truncateWithEllipsis({ text: this.props.title, limit: 25 });
 
 	getSelectedDateTime = () =>
-		Gen.truncateWithEllipsis({
-			text: `${DateUtils.getHumanReadableDate(
+		truncateWithEllipsis({
+			text: `${getHumanReadableDate(
 				this.props.booking.get('selectedDate'),
-			)} | ${DateUtils.getHumanReadableTime(
+			)} | ${getHumanReadableTime(
 				this.props.booking.get('selectedTime'),
 			)}`,
 			limit: 25,

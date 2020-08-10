@@ -1,7 +1,7 @@
 import { fromJS, Map } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
 import { DATA_SOURCE_TYPE } from 'Constants/constants';
-import Gen from 'Utils/gen';
+import { combineUnique } from 'Utils/gen';
 
 export const productList = (state = new Map({}), action) => {
 	switch (action.type) {
@@ -24,7 +24,7 @@ export const productList = (state = new Map({}), action) => {
 				receivedAt,
 			} = action;
 			const finalProductIdList = nextPage
-				? Gen.combineUnique(
+				? combineUnique(
 						state.getIn([cityCode, params, 'productIdList']) || [],
 						productIdList,
 				  )

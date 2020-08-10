@@ -4,7 +4,7 @@ import {
 	requestCreditsDiscountedSlabs,
 } from 'Actions/creditsDiscountedSlabs';
 import fetch from 'Utils/fetchWrapper';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import { notify } from 'Components/common/notify';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
@@ -22,7 +22,7 @@ export const fetchCreditsDiscountedSlabs = () => (dispatch, getState) => {
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			dispatch(decrementAPICount());
 			notify.showNetworkError(err);
 		});

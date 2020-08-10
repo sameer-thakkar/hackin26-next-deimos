@@ -1,7 +1,7 @@
 import { fromJS, List, Map } from 'immutable';
 import { reviewActions } from 'Actions/review';
 import { ReviewStore } from 'Models/store/review';
-import ReviewUtils from 'Utils/reviewUtils';
+import { evaluateReviewStoreKey, setReviewsToStore } from 'Utils/reviewUtils';
 import Review from 'Models/review';
 
 const initialState = new ReviewStore({
@@ -16,10 +16,7 @@ export const reviewStore = (state = initialState, action) => {
 			const { tgId, filterType } = action;
 			return state.mergeIn(
 				['status', 'isFetching', 'byTgIdAndFilter'],
-				new Map().set(
-					ReviewUtils.evaluateReviewStoreKey(tgId, filterType),
-					true,
-				),
+				new Map().set(evaluateReviewStoreKey(tgId, filterType), true),
 			);
 		}
 
@@ -27,17 +24,14 @@ export const reviewStore = (state = initialState, action) => {
 			const { reviews, tgId, filterType } = action;
 			const { items } = reviews;
 			const reviewObj = List(items.map(item => new Review(fromJS(item))));
-			return ReviewUtils.setReviewsToStore(
+			return setReviewsToStore(
 				state,
 				tgId,
 				filterType,
 				reviewObj,
 			).mergeIn(
 				['status', 'isFetching', 'byTgId'],
-				new Map().set(
-					ReviewUtils.evaluateReviewStoreKey(tgId, filterType),
-					false,
-				),
+				new Map().set(evaluateReviewStoreKey(tgId, filterType), false),
 			);
 		}
 		case reviewActions.RECEIVE_REVIEWS_BY_CATEGORY_ID: {

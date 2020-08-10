@@ -6,7 +6,7 @@ import stringToReactElement from 'htmr';
 /* Utilities */
 import { replaceTestingEnvURLwithProductionURL } from './urlUtils';
 import { checkNoIndex } from './hostUtils';
-import StateUtils from './stateUtils';
+import { getHost } from './stateUtils';
 
 const HelmetUtilities = props => {
 	const {
@@ -67,7 +67,7 @@ const HelmetUtilities = props => {
 };
 
 const mapStateToProps = state => ({
-	host: StateUtils.getHost(state),
+	host: getHost(state),
 });
 
 export default connect(mapStateToProps, null)(HelmetUtilities);

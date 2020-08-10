@@ -3,7 +3,12 @@ import Router from 'next/router';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getOrdersList,
+	getIsFetchingOrdersList,
+	getPrevPage,
+	getCurrentCityCode,
+} from 'Utils/stateUtils';
 import { PAGE_TYPE, PROFILE_PAGE_TAB } from 'Constants/constants';
 import { changePage } from 'Actions/page';
 import OrderCard from 'Components/mobile/orderCard';
@@ -250,10 +255,10 @@ class BookingsPageElements extends React.Component {
 }
 
 const mapStateToProps = state => ({
-	orderStatus: StateUtils.getOrdersList(state),
-	isFetchingOrderStatus: StateUtils.getIsFetchingOrdersList(state),
-	prevPage: StateUtils.getPrevPage(state),
-	currentCityCode: StateUtils.getCurrentCityCode(state),
+	orderStatus: getOrdersList(state),
+	isFetchingOrderStatus: getIsFetchingOrdersList(state),
+	prevPage: getPrevPage(state),
+	currentCityCode: getCurrentCityCode(state),
 });
 
 const mapDispatchToProps = dispatch => ({

@@ -3,9 +3,12 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
 import { setBookingSlot, setBookingTime } from 'Actions/booking';
-import StateUtils from 'Utils/stateUtils';
-import PricingUtils from 'Utils/pricingUtils';
-import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
+import {
+	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
+	getBooking,
+	getPricing,
+} from 'Utils/stateUtils';
+import { getPriceTag, getStructuredTimeList } from 'Utils/pricingUtils';
 import {
 	getSchedule,
 	isFlexiStart,
@@ -24,7 +27,7 @@ import {
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
-import DateUtils from 'Utils/dateUtils';
+import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
 
 class VerticalTimeList extends React.Component {
 	static propTypes = {
@@ -118,11 +121,7 @@ class VerticalTimeList extends React.Component {
 		return timeSlots.map((inventory, index) => {
 			const { startTime: slotTimeKey } = inventory;
 			const isActive = slotTimeKey === selectedTime;
-			const priceTag = PricingUtils.getPriceTag(
-				inventory,
-				priceProfileMap,
-				currency,
-			);
+			const priceTag = getPriceTag(inventory, priceProfileMap, currency);
 			return (
 				<TimeListItem
 					key={index}
@@ -205,11 +204,9 @@ class VerticalTimeList extends React.Component {
 		const { id, booking, pricing, isSeatmapFlow } = this.props;
 		const { selectedDate, selectedTourId } = booking;
 		const { inventoryStructure } = pricing;
-		const isMultiVariant = !BookingFlowUtils.isSingleVariantProduct(
-			inventoryStructure,
-		);
+		const isMultiVariant = !isSingleVariantProduct(inventoryStructure);
 		if (selectedDate) {
-			const structuredTimeList = PricingUtils.getStructuredTimeList(
+			const structuredTimeList = getStructuredTimeList(
 				this.getTimeSlots(),
 				pricing,
 				isSeatmapFlow,
@@ -241,7 +238,7 @@ class VerticalTimeList extends React.Component {
 			return <PageLoader />;
 		}
 		const timezoneSuffix = isDigitalExperienceCity
-			? DateUtils.getLocalTimezoneSuffix()
+			? getLocalTimezoneSuffix()
 			: '';
 
 		return (
@@ -266,9 +263,11 @@ class VerticalTimeList extends React.Component {
 
 const mapStateToProps = (state, ownProps) => {
 	const id = ownProps.id;
-	const isDigitalExperienceCity = StateUtils.isDigitalExperienceCity(state);
-	const booking = StateUtils.getBooking(state, id);
-	const pricing = StateUtils.getPricing(state, id);
+	const isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
+		state,
+	);
+	const booking = getBooking(state, id);
+	const pricing = getPricing(state, id);
 	const { selectedTourId } = booking;
 	const tour = pricing.getIn(['tourMap', `${selectedTourId}`, 0]);
 	return {

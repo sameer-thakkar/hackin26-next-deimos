@@ -1,10 +1,10 @@
 import { fromJS, List, Map } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
-import Gen from 'Utils/gen';
+import { combineUnique } from 'Utils/gen';
 import Product from 'Models/product';
 import ProductCard from 'Models/productCard';
 import { ProductStore } from 'Models/store/product';
-import ProductUtils from 'Utils/productUtils';
+import { getDiscountedFuturesExpiryDate } from 'Utils/productUtils';
 
 const initialState = new ProductStore({
 	byId: fromJS({}),
@@ -45,7 +45,7 @@ export const productStore = (state = initialState, action) => {
 		case ActionTypes.RECEIVE_PRODUCT: {
 			const { productJson } = action;
 			const { variants } = productJson;
-			const discountedFuturesExpiryDate = ProductUtils.getDiscountedFuturesExpiryDate(
+			const discountedFuturesExpiryDate = getDiscountedFuturesExpiryDate(
 				variants,
 			);
 			const modifiedProductJSON = { ...productJson };
@@ -90,7 +90,7 @@ export const similarProductStore = (state = new Map({}), action) => {
 		}
 		case ActionTypes.RECEIVE_SIMILAR_PRODUCTS: {
 			const { id, productIdList } = action;
-			const finalProductIdList = Gen.combineUnique(
+			const finalProductIdList = combineUnique(
 				state.getIn([id, 'productIdList']),
 				productIdList,
 			);

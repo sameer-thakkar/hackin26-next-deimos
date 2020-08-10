@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import withCookies from 'HOC/withCookies';
 import { getBreakup, getCashbackAmount } from 'Utils/breakupUtils';
 import { isFirstVisitToSecureLink } from 'Utils/bookingFlowUtils';
-import Gen from 'Utils/gen';
+import { formatPriceValue } from 'Utils/gen';
 import { USER_STATUS_WHILE_BOOKING } from 'Constants/constants';
 import CashbackMissed from './cashbackMissed';
 import EmbedSvg from './embedSVG';
@@ -11,7 +11,7 @@ import { strings } from 'Constants/strings';
 import Heading from './heading';
 import LH2 from './localizedTags/localizedHeading2';
 import ProductSvg from 'Static/svg/product.svg';
-import CityUtils from 'Utils/cityUtils';
+import { getDefaultCurrencyCode } from 'Utils/cityUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
 import { connect } from 'react-redux';
 import { isNormalUser } from 'Utils/userUtils';
@@ -26,7 +26,7 @@ const CashbackSection = ({
 }) => {
 	const { bookingResponse } = booking;
 	const { currency } = product;
-	const defaultCurrency = CityUtils.getDefaultCurrencyCode(city);
+	const defaultCurrency = getDefaultCurrencyCode(city);
 	const {
 		pricePayableClientCurrencySymbol,
 		totalCashback,
@@ -36,7 +36,7 @@ const CashbackSection = ({
 	const { localSymbol } = currency;
 	const currencyPrefix = pricePayableClientCurrencySymbol || localSymbol;
 	const cashbackAmount = totalCashback || getCashbackAmount(breakup);
-	const cashback = `${currencyPrefix}${Gen.formatPriceValue(
+	const cashback = `${currencyPrefix}${formatPriceValue(
 		cashbackAmount,
 		currency,
 	)}`;

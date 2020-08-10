@@ -2,9 +2,8 @@ import React from 'react';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import StateUtils from 'Utils/stateUtils';
+import { getProduct, getPricing, getBooking } from 'Utils/stateUtils';
 import { trackEvent, trackPageView } from 'Utils/analytics';
-import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
 import { setBookingTime, setBookingTourId } from 'Actions/booking';
 import { fetchPricing } from 'Thunks/pricing';
 import LeftRightContent from 'Components/mobile/leftRightContent';
@@ -19,7 +18,11 @@ import SeatmapBottomBar from './seatmapBottomBar';
 import { strings } from 'Constants/strings';
 import { BOOKING_FLOW_TYPE, PAGE_TYPE } from 'Constants/constants';
 import BookingFlowSvg from 'Static/svg/mobile/booking-page.svg';
-import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import {
+	getAnalyticsFlowType,
+	isUnavailableProduct,
+	isSingleDateProduct as isSingleDateProductFromBookingUtils,
+} from 'Utils/bookingFlowUtils';
 
 class SeatmapSelectScreen extends React.Component {
 	static propTypes = {
@@ -125,7 +128,7 @@ class SeatmapSelectScreen extends React.Component {
 
 	getVariantTimeSectionTitle = () => {
 		const { inventoryStructure } = this.props;
-		if (BookingFlowUtils.isUnavailableProduct(inventoryStructure)) {
+		if (isUnavailableProduct(inventoryStructure)) {
 			return null;
 		}
 		return strings.VP_TITLE_SHOWTIME;
@@ -138,7 +141,7 @@ class SeatmapSelectScreen extends React.Component {
 			showLoader,
 		} = this.state;
 		const { inventoryStructure, id } = this.props;
-		const isSingleDateProduct = BookingFlowUtils.isSingleDateProduct(
+		const isSingleDateProduct = isSingleDateProductFromBookingUtils(
 			inventoryStructure,
 		);
 		return (
@@ -189,11 +192,11 @@ class SeatmapSelectScreen extends React.Component {
 
 const mapStateToProps = (state, ownProps) => {
 	const { id } = ownProps.router.query;
-	const product = StateUtils.getProduct(state, id);
-	const pricing = StateUtils.getPricing(state, id);
-	const booking = StateUtils.getBooking(state, id);
+	const product = getProduct(state, id);
+	const pricing = getPricing(state, id);
+	const booking = getBooking(state, id);
 	const { inventoryStructure, inventoryList, sortedInventoryDates } = pricing;
-	const { selectedTourId } = StateUtils.getBooking(state, id);
+	const { selectedTourId } = getBooking(state, id);
 	return {
 		id,
 		product,

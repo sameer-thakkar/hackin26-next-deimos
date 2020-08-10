@@ -16,19 +16,26 @@ import {
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
 import fetch from 'Utils/fetchWrapper';
-import LogUtils from 'Utils/logUtils';
+import { warn, error as errorfromLogUtils } from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
-import BookingUtils from 'Utils/bookingUtils';
+import {
+	getAMBooking as getAMBookingfromBookingUtils,
+	updateBookingDateTimezone,
+} from 'Utils/bookingUtils';
 import { sendVariableToDataLayer, trackOrderFailure } from 'Utils/analytics';
 import { notify } from 'Components/common/notify';
-import SeatmapUtils from 'Utils/seatmapUtils';
+import { getAMBooking as getAMBookingfromSeatmapUtils } from 'Utils/seatmapUtils';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import { setThunkErrorByCategory } from 'Actions/thunkErrors';
-import PaymentUtils from 'Utils/paymentUtils';
+import { fetchPaymentToken } from 'Utils/paymentUtils';
 import { submitJpn } from './jpmiles';
 import { enterMicroauthFlow } from './microauth';
 import PaymentDetails from 'Models/AMBooking/paymentDetails';
-import StateUtils from 'Utils/stateUtils';
+import {
+	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
+	getCurrentCityTimeZone,
+	getOriginalPricingObject,
+} from 'Utils/stateUtils';
 
 /**
  * Returns onBookingSuccess function. See usage
@@ -55,7 +62,7 @@ const createOnBookingSuccess = bookingRequest => dispatch => ({
 	}
 	if (json.risky) {
 		enterMicroauthFlow({ dispatch, json, bookingRequest, id });
-		return Promise.reject(LogUtils.warn('Risky Payment'));
+		return Promise.reject(warn('Risky Payment'));
 	}
 	dispatch(madeBooking({ id, status: BOOKING_STATUS.SUCCESSFUL }));
 	submitJpn(json.id, emailId);
@@ -101,7 +108,7 @@ const createOnBookingError = (
 	dispatch(madeBooking({ id, status: BOOKING_STATUS.ERROR }));
 	trackOrderFailure(bookingRequest, err);
 	if (err) {
-		LogUtils.error(err);
+		errorfromLogUtils(err);
 		notify.showNetworkError(err);
 	}
 	return Promise.reject(error);
@@ -141,18 +148,18 @@ const createBookWithToken = (bookingRequest, isSeatmap) => (
 		}),
 	);
 	const getAMBooking = isSeatmap
-		? SeatmapUtils.getAMBooking
-		: BookingUtils.getAMBooking;
-	const isDigitalExperienceCity = StateUtils.isDigitalExperienceCity(
+		? getAMBookingfromSeatmapUtils
+		: getAMBookingfromBookingUtils;
+	const isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
 		getState(),
 	);
-	const targetTimezone = StateUtils.getCurrentCityTimeZone(getState());
+	const targetTimezone = getCurrentCityTimeZone(getState());
 	const { id } = booking;
 	const finalPricing = isDigitalExperienceCity
-		? StateUtils.getOriginalPricingObject(getState(), id)
+		? getOriginalPricingObject(getState(), id)
 		: pricing;
 	const finalBooking = isDigitalExperienceCity
-		? BookingUtils.updateBookingDateTimezone({
+		? updateBookingDateTimezone({
 				booking,
 				targetTimezone,
 		  })
@@ -189,7 +196,7 @@ const sendBookingRequest = (bookingRequest, isSeatmap) => dispatch => {
 	if (finalPrice === 0) {
 		return bookWithToken({ token: '' });
 	}
-	return PaymentUtils.fetchPaymentToken(bookingRequest).then(bookWithToken);
+	return fetchPaymentToken(bookingRequest).then(bookWithToken);
 };
 
 /**

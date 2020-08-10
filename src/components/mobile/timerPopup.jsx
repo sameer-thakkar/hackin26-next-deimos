@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import moment from 'moment';
 import Router from 'next/router';
-import Gen from 'Utils/gen';
+import { getBannerInfo, makeTwoDigit } from 'Utils/gen';
 import EmbedSVG from '../common/embedSVG';
 import {
 	BANNER_DISPLAY_SIZE,
@@ -12,9 +12,9 @@ import {
 	TIMER_INFO_EXPERIMENT,
 } from 'Constants/constants';
 import Modal from '../common/modal';
-import LocalStorage from 'Utils/localStoreUtils';
-import LogUtils from 'Utils/logUtils';
-import ClipboardUtils from 'Utils/clipboardUtils';
+import { read, write } from 'Utils/localStoreUtils';
+import { log } from 'Utils/logUtils';
+import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import DangerousHTML from '../common/dangerousHTML';
 import { strings } from 'Constants/strings';
 import Conditional from '../common/conditional';
@@ -133,7 +133,7 @@ class TimerPopup extends React.PureComponent {
 			openModal: false,
 		};
 		const { location, city } = this.props;
-		this.bannerInfo = Gen.getBannerInfo(location, city);
+		this.bannerInfo = getBannerInfo(location, city);
 		this.feedPageSVG = require('Static/svg/feed-page.svg');
 	}
 
@@ -156,7 +156,7 @@ class TimerPopup extends React.PureComponent {
 		const { location, city, showTimerPopUp } = this.props;
 		const { isValid, d: timeRemaining } = this.bannerInfo;
 		if (prevProps.location !== location || prevProps.city !== city) {
-			this.bannerInfo = Gen.getBannerInfo(location, city);
+			this.bannerInfo = getBannerInfo(location, city);
 		}
 		if (prevProps.showTimerPopUp !== showTimerPopUp && showTimerPopUp) {
 			if (isValid) {
@@ -176,11 +176,11 @@ class TimerPopup extends React.PureComponent {
 			openModal: false,
 		});
 		try {
-			const storeValue = LocalStorage.read(TIMER_INFO_EXPERIMENT);
+			const storeValue = read(TIMER_INFO_EXPERIMENT);
 			storeValue.openModal = false;
-			LocalStorage.write(TIMER_INFO_EXPERIMENT, storeValue);
+			write(TIMER_INFO_EXPERIMENT, storeValue);
 		} catch (e) {
-			LogUtils.log(e);
+			log(e);
 		}
 		this.props.setShowTimerPopUp(false);
 		this.sendAnalyticsEvent('Popup Closed');
@@ -278,10 +278,10 @@ class TimerPopup extends React.PureComponent {
 	getTimerHTML = time => {
 		const { displayType } = this.bannerInfo;
 		// Create some utility function for this.
-		const days = Gen.makeTwoDigit(time.days());
-		const hours = Gen.makeTwoDigit(time.hours());
-		const minutes = Gen.makeTwoDigit(time.minutes());
-		const seconds = Gen.makeTwoDigit(time.seconds());
+		const days = makeTwoDigit(time.days());
+		const hours = makeTwoDigit(time.hours());
+		const minutes = makeTwoDigit(time.minutes());
+		const seconds = makeTwoDigit(time.seconds());
 		const fullWidth = displayType === BANNER_DISPLAY_SIZE.FULL;
 		return (
 			<TimerContainer fullWidth={fullWidth}>
@@ -397,14 +397,14 @@ class TimerPopup extends React.PureComponent {
 		switch (action) {
 			case 'COPY': {
 				const { c: code } = this.bannerInfo;
-				ClipboardUtils.copyTextToClipboard(code, 'Coupon code copied!');
+				copyTextToClipboard(code, 'Coupon code copied!');
 				this.sendAnalyticsEvent('Popup Coupon Copied');
 				this.onModalClose();
 				break;
 			}
 			case undefined: {
 				const { c: code } = this.bannerInfo;
-				ClipboardUtils.copyTextToClipboard(code, 'Coupon code copied!');
+				copyTextToClipboard(code, 'Coupon code copied!');
 				this.onModalClose();
 				break;
 			}
@@ -417,7 +417,7 @@ class TimerPopup extends React.PureComponent {
 		switch (action) {
 			case 'COPY': {
 				const { c: code } = this.bannerInfo;
-				ClipboardUtils.copyTextToClipboard(code, 'Coupon code copied!');
+				copyTextToClipboard(code, 'Coupon code copied!');
 				break;
 			}
 			default:

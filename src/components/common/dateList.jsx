@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import DateUtils from 'Utils/dateUtils';
+import { formatDateToYYYYMMDD } from 'Utils/dateUtils';
 
 /**
  * Date list component used in stickybooker
@@ -18,7 +18,7 @@ class DateList extends React.Component {
 	getSearchedDatesComponent() {
 		const dateToDay = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 		return this.props.dateList.map((date, index) => {
-			const dateKey = DateUtils.formatDateToYYYYMMDD(date);
+			const dateKey = formatDateToYYYYMMDD(date);
 			const clickableDiv = this.props.clickable.has(date);
 			return (
 				<div

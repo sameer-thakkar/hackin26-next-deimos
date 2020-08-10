@@ -12,8 +12,11 @@ import {
 } from 'Constants/constants';
 import { INPUT_FIELD_IDS } from 'Constants/inputFields';
 import { strings } from 'Constants/strings';
-import Gen from './gen';
-import BookingUtils from './bookingUtils';
+import { isEmptyString } from './gen';
+import {
+	getUserEmailFromUserFields,
+	getGifteeEmailFromUserFields,
+} from './bookingUtils';
 
 export const UNKNOWN_ERROR =
 	'Oops. Some error occurred. Try reloading the page';
@@ -109,16 +112,16 @@ export const getUserFieldValidationFunc = ({ name }) => {
 		case FIELD_NAME.PHONE:
 			return checkPhone;
 		case FIELD_NAME.WEIGHT:
-			return Gen.isEmptyString;
+			return isEmptyString;
 		default:
-			return Gen.isEmptyString;
+			return isEmptyString;
 	}
 };
 
 export const validatePaymentField = (name, value) => {
 	switch (name) {
 		case PAYMENT_FIELD_NAME.CARD_HOLDER_NAME:
-			return Gen.isEmptyString(value);
+			return isEmptyString(value);
 		case PAYMENT_FIELD_NAME.CARD_NUMBER:
 			return checkCardDetail(value, 1, 19, null, null);
 		case PAYMENT_FIELD_NAME.MONTH:
@@ -128,7 +131,7 @@ export const validatePaymentField = (name, value) => {
 		case PAYMENT_FIELD_NAME.CVV:
 			return checkCardDetail(value, 3, 4, null, null);
 		default:
-			return Gen.isEmptyString(value);
+			return isEmptyString(value);
 	}
 };
 
@@ -295,8 +298,8 @@ export const checkPhoneNumberValidity = field => {
 export const validateUserFieldsInBookingData = booking => {
 	const { userFields } = booking;
 	const errorsArray = [];
-	const email = BookingUtils.getUserEmailFromUserFields({ userFields });
-	const giftRecipientEmail = BookingUtils.getGifteeEmailFromUserFields({
+	const email = getUserEmailFromUserFields({ userFields });
+	const giftRecipientEmail = getGifteeEmailFromUserFields({
 		userFields,
 	});
 	userFields.forEach(user => {
@@ -351,14 +354,8 @@ export const validatePromoCodeInBookingData = _booking => ({
 	error: '',
 });
 
-export const validateCardDetailsInBookingData = (cardDetails) => {
-	const {
-		cardHolderName,
-		cardNumber,
-		month,
-		year,
-		cvv,
-	} = cardDetails;
+export const validateCardDetailsInBookingData = cardDetails => {
+	const { cardHolderName, cardNumber, month, year, cvv } = cardDetails;
 	const numberError = () =>
 		checkCardDetail(cardNumber, 1, 19, null, null)
 			? ''

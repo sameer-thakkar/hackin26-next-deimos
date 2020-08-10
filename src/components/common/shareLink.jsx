@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Gen from 'Utils/gen';
-import LogUtils from 'Utils/logUtils';
+import { selectTextInNode } from 'Utils/gen';
+import { error } from 'Utils/logUtils';
 
 class ShareLink extends React.Component {
 	static propTypes = {
@@ -22,15 +22,15 @@ class ShareLink extends React.Component {
 	}
 
 	onShareTextClick = () => {
-		Gen.selectTextInNode(this.linkBox);
+		selectTextInNode(this.linkBox);
 	};
 
 	onCopyURL = () => {
-		Gen.selectTextInNode(this.linkBox);
+		selectTextInNode(this.linkBox);
 		try {
 			document.execCommand('copy');
 		} catch (err) {
-			LogUtils.error(err);
+			error(err);
 		}
 		this.setState({ copyButtonText: 'Copied!' });
 	};

@@ -1,5 +1,5 @@
 import fetch from 'Utils/fetchWrapper';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import { notify } from 'Components/common/notify';
 import { setDomainConfig } from 'Actions/domainConfig';
@@ -28,7 +28,7 @@ export const getDomainConfig = domain => (dispatch, getState) => {
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 		});
 };

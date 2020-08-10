@@ -2,9 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import EmbedSvg from 'Components/common/embedSVG';
-import DateUtils from 'Utils/dateUtils';
+import { format } from 'Utils/dateUtils';
 import { getApiString, replacePageQuery } from 'Utils/urlUtils';
-import Gen from 'Utils/gen';
+import { clone } from 'Utils/gen';
 
 class FilterTagsElements extends React.PureComponent {
 	static propTypes = {
@@ -25,7 +25,7 @@ class FilterTagsElements extends React.PureComponent {
 		required and ignore extra information.
 	*/
 	getTags = location => {
-		const queryObject = Gen.clone(location.query);
+		const queryObject = clone(location.query);
 		delete queryObject.bi; // Delete bi (banner info) used for time urgency experiment
 		delete queryObject.couponValue; // Used for coupon code & value from url params
 		delete queryObject.couponCode;
@@ -54,7 +54,7 @@ class FilterTagsElements extends React.PureComponent {
 						tagsList.push(
 							this.generateLi(
 								j * 10 + i,
-								DateUtils.format(new Date(value), 'mmm-dd'),
+								format(new Date(value), 'mmm-dd'),
 								'filter-dates[]',
 								value,
 							),

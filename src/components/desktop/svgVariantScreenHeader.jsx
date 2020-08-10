@@ -3,7 +3,14 @@ import PropTypes from 'prop-types';
 import Router, { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import { getLocationObjectFromRouter, getWebPathString } from 'Utils/urlUtils';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getHost,
+	getUserLandingUrl,
+	getProduct,
+	getCurrentPage,
+	getCurrentCityCode,
+	getCurrentCity,
+} from 'Utils/stateUtils';
 import EmbedSVG from '../common/embedSVG';
 import FlowStageDisplay from './flowStageDisplay';
 import HeaderLoginBoxWrapper from 'Containers/desktop/headerLoginBoxWrapper';
@@ -88,13 +95,13 @@ const mapStateToProps = (state, ownProps) => ({
 		ownProps.router.pathname,
 		ownProps.router.asPath,
 	),
-	host: StateUtils.getHost(state),
-	landingUrl: StateUtils.getUserLandingUrl(state),
-	product: StateUtils.getProduct(state, ownProps.router.query.id),
-	currentPage: StateUtils.getCurrentPage(state),
-	currentCityCode: StateUtils.getCurrentCityCode(state),
-	currentCityPhoneNumber: StateUtils.getCurrentCity(state)
-		? StateUtils.getCurrentCity(state).get('phoneNumber')
+	host: getHost(state),
+	landingUrl: getUserLandingUrl(state),
+	product: getProduct(state, ownProps.router.query.id),
+	currentPage: getCurrentPage(state),
+	currentCityCode: getCurrentCityCode(state),
+	currentCityPhoneNumber: getCurrentCity(state)
+		? getCurrentCity(state).get('phoneNumber')
 		: HEADOUT_SUPPORT_LINE,
 });
 

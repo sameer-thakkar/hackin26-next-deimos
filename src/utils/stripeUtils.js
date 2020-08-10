@@ -1,6 +1,6 @@
 import { notify } from 'Components/common/notify';
 import { PAYMENT_METHOD } from 'Constants/constants';
-import ProductUtils from './productUtils';
+import { getTourCountryCode } from './productUtils';
 
 const STRIPE_LIB_ID = 'stripeLib';
 let stripeLoaded = false;
@@ -126,7 +126,7 @@ const getStripeToken = (
 };
 
 const fetchApplePayToken = ({ product, booking }) => {
-	const countryCode = ProductUtils.getTourCountryCode(product);
+	const countryCode = getTourCountryCode(product);
 	const currencyCode = booking.getIn([
 		'breakup',
 		'billablePrice',

@@ -8,7 +8,7 @@ import {
 } from 'Actions/orderStatus';
 import fetch from 'Utils/fetchWrapper';
 import { getApiBaseUrl } from 'Utils/urlUtils';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { notify } from 'Components/common/notify';
 import { getPutRequest } from 'Utils/fetchUtils';
 
@@ -20,7 +20,7 @@ export const fetchOrderDetails = id => dispatch => {
 			dispatch(fetchedOrderDetails({ orderDetails: json }));
 		})
 		.catch(err => {
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 		});
 };
@@ -34,7 +34,7 @@ export const fetchOrderStatus = () => dispatch => {
 			dispatch(fetchedOrderStatus({ orderStatus: json }));
 		})
 		.catch(err => {
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 		});
 };
@@ -47,7 +47,7 @@ export const fetchOrderStatusConfirmation = id => dispatch => {
 			dispatch(fetchedOrderStatusConfirmation({ orderStatus: json }));
 		})
 		.catch(err => {
-			LogUtils.error(err);
+			error(err);
 		});
 };
 

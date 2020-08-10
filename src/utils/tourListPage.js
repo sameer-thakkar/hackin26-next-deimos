@@ -6,29 +6,36 @@ import {
 	getTitle,
 	isNoIndex,
 } from './categoryPage';
-import CategoryUtils from './categoryUtils';
+import {
+	getCityAndCategoryId,
+	isSuperCategory as isSuperCategoryfromCategoryUtils,
+} from './categoryUtils';
 import {
 	fetchCategoriesByCityCodeWithDepth,
 	fetchCategoriesByIdWithDepth,
 	fetchCategoryAndCategoriesByCityCodeWithDepth,
 } from 'Thunks/category';
-import StateUtils from './stateUtils';
+import {
+	getMockStore,
+	getCategory,
+	isBot as isBotfromStateUtils,
+} from './stateUtils';
 
 const mapStateToProps = (state, ownProps) => {
 	const { location, params } = ownProps;
-	const { cityCode, categoryId } = CategoryUtils.getCityAndCategoryId({
-		store: StateUtils.getMockStore(state),
+	const { cityCode, categoryId } = getCityAndCategoryId({
+		store: getMockStore(state),
 		location,
 		params,
 	});
 	const hasSuperCategories =
-		!categoryId || Boolean(StateUtils.getCategory(state, categoryId));
-	const isBot = StateUtils.isBot(state);
+		!categoryId || Boolean(getCategory(state, categoryId));
+	const isBot = isBotfromStateUtils(state);
 
 	const isSuperCategory =
 		hasSuperCategories &&
-		CategoryUtils.isSuperCategory({
-			store: StateUtils.getMockStore(state),
+		isSuperCategoryfromCategoryUtils({
+			store: getMockStore(state),
 			location,
 			params,
 		});

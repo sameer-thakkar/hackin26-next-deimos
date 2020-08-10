@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import CategoryCard from '../common/categoryCard';
 import HorizontalScroll from '../common/horizontalScroll';
-import CategoryUtils from 'Utils/categoryUtils';
+import { getCategoryUrl } from 'Utils/categoryUtils';
 import { trackEvent } from 'Utils/analytics';
 import { SEARCH_ENTITY_TYPE, SEARCH_EVENT } from 'Constants/constants';
 
@@ -17,7 +17,7 @@ const SearchCategoryCardList = ({ categories, categoryClickTarget }) => {
 				imageURL={category.get('imageUrl')}
 				key={index}
 				cityName={category.get('cityName')}
-				clickUrl={CategoryUtils.getCategoryUrl({ category })}
+				clickUrl={getCategoryUrl({ category })}
 				clickTarget={categoryClickTarget}
 				clickEvent={() => {
 					trackEvent({

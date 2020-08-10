@@ -4,7 +4,7 @@ import { strings } from 'Constants/strings';
 import { REFUND_STATE } from 'Constants/constants';
 import LSpan from './localizedTags/localizedSpan';
 import { notify } from './notify';
-import LogUtils from 'Utils/logUtils';
+import { log } from 'Utils/logUtils';
 
 const RefundButton = ({ refundState, setRefundState, requestRefund }) => {
 	const onConfirmation = () => {
@@ -27,11 +27,11 @@ const RefundButton = ({ refundState, setRefundState, requestRefund }) => {
 						'error',
 						8000,
 					);
-					LogUtils.log(err.message);
+					log(err.message);
 				} else {
 					setRefundState(REFUND_STATE.PROMPT);
 					notify.showNetworkError(err);
-					LogUtils.log(err);
+					log(err);
 				}
 			},
 		});

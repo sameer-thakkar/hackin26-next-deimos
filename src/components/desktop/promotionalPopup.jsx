@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import LocalStoreUtils from 'Utils/localStoreUtils';
-import LogUtils from 'Utils/logUtils';
+import { read, write } from 'Utils/localStoreUtils';
+import { error } from 'Utils/logUtils';
 import ImageModal from './imageModal';
 
 class PromotionalPopup extends React.PureComponent {
@@ -22,15 +22,15 @@ class PromotionalPopup extends React.PureComponent {
 		this.popupInfo = this.getPopupInfoFromParam(this.props.location);
 		if (this.popupInfo) {
 			this.setState({ validBannerAvailable: true });
-			if (!LocalStoreUtils.read(this.getPopupCampaignKey())) {
+			if (!read(this.getPopupCampaignKey())) {
 				this.setState({ isPopupVisible: true });
-				LocalStoreUtils.write(this.getPopupCampaignKey(), true);
+				write(this.getPopupCampaignKey(), true);
 			}
 		}
 	}
 
 	componentDidCatch(err, errInfo) {
-		LogUtils.error(err, errInfo);
+		error(err, errInfo);
 	}
 
 	getPopupCampaignKey = () => `${this.popupInfo.id}-popup-triggered`;

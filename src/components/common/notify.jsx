@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EnvUtils from 'Utils/envUtils';
+import { isServer } from 'Utils/envUtils';
 import LSpan from './localizedTags/localizedSpan';
 import { trackEvent } from 'Utils/analytics';
 
@@ -58,7 +58,7 @@ const sendAnalyticsEvent = err => {
 
 /* Show Animated Toast Message */
 const show = (text, type, timeout = defaultTimeout) => {
-	if (EnvUtils.isServer()) return;
+	if (isServer()) return;
 	// Render Component with Props.
 	if (toast) {
 		toast.displayToast(text, type, timeout);
@@ -66,14 +66,14 @@ const show = (text, type, timeout = defaultTimeout) => {
 };
 
 const showNetworkError = err => {
-	if (EnvUtils.isServer() || !err) return;
+	if (isServer() || !err) return;
 	// Send Analytics Events in case of API Failure
 	sendAnalyticsEvent(err);
 	if (err.status) show(err.message, 'error');
 };
 
 const showConfirmation = (msg, timeout) => {
-	if (EnvUtils.isServer() || !msg) return;
+	if (isServer() || !msg) return;
 	show(msg, 'confirmation', timeout);
 };
 

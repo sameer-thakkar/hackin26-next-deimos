@@ -5,7 +5,7 @@ import {
 	sendVariableToDataLayer,
 	trackUserLogout,
 } from 'Utils/analytics';
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import { ActionTypes } from 'Actions/actions';
 
 const initialStateReducer = fromJS({
@@ -41,7 +41,7 @@ const onReceiveUser = (state, action) => {
 		});
 	}
 	if (user) {
-		const userWalletPrice = Gen.formatPrice(
+		const userWalletPrice = formatPrice(
 			user.get('walletCredits'),
 			user.get('walletCurrency'),
 		);

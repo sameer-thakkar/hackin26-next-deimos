@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Rating from './rating';
-import StringUtils from 'Utils/stringUtils';
+import { getFirstName } from 'Utils/stringUtils';
 import LazyImage from './lazyImage';
 
 class ReviewCard extends React.PureComponent {
@@ -25,7 +25,7 @@ class ReviewCard extends React.PureComponent {
 	};
 
 	getFirstName() {
-		return StringUtils.getFirstName(this.props.nonCustomerName);
+		return getFirstName(this.props.nonCustomerName);
 	}
 
 	isContentOverflowing() {

@@ -4,7 +4,7 @@ import {
 	getApiCDNBaseUrl,
 	getStringifiedQueryFromObject,
 } from 'Utils/urlUtils';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { notify } from 'Components/common/notify';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
@@ -26,7 +26,7 @@ export const fetchPaymentGateway = (tourCountry, cardBin) => (
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(
+			error(
 				'An error occured while fetching payment gateway details',
 				err,
 			);

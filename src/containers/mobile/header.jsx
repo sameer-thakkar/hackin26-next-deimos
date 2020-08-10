@@ -3,8 +3,15 @@ import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
 import Link from 'next/link';
 import { connect } from 'react-redux';
-import EnvUtils from 'Utils/envUtils';
-import StateUtils, { getDomainConfig } from 'Utils/stateUtils';
+import { isServer } from 'Utils/envUtils';
+import {
+	getCitiesMap,
+	getCurrentCityCode,
+	getCurrentPage,
+	getCurrentCurrency,
+	getHost,
+	getDomainConfig,
+} from 'Utils/stateUtils';
 import {
 	constructCityURL,
 	doesCurrentRouteIncludeString,
@@ -21,7 +28,11 @@ import { getExperimentVariables } from 'Utils/experiments/experimentUtils';
 import { EXPERIMENTS } from 'Constants/experiments';
 import { isBookingFlowPage, isConfirmationPage } from 'Utils/bookingFlowUtils';
 import { setGTMExperimentData } from 'Thunks/gtm';
-import Gen, { checkIfClassNameExistsInList } from 'Utils/gen';
+import {
+	getNodeFromClassName,
+	getHeightForContainerInPixels,
+	checkIfClassNameExistsInList,
+} from 'Utils/gen';
 import SearchIconSvg from 'Static/svg/feed-page.svg';
 import { isWhitelabel } from 'Utils/hostUtils';
 
@@ -61,7 +72,7 @@ class HeaderElements extends React.Component {
 		}
 		this.setState({ hideSearchInHeader });
 		const elem = this.selfRef.current;
-		if (!EnvUtils.isServer()) {
+		if (!isServer()) {
 			const observer = new MutationObserver(
 				(mutationsList, observerRef) => {
 					mutationsList.forEach(mutation => {
@@ -107,14 +118,14 @@ class HeaderElements extends React.Component {
 			additionalPopupNodeLoaded
 		) {
 			const elem = this.selfRef && this.selfRef.current;
-			const additionalPopUpNode = Gen.getNodeFromClassName(
+			const additionalPopUpNode = getNodeFromClassName(
 				'webengage-push-down',
 			);
-			let additionalPopUpHeight = Gen.getHeightForContainerInPixels(
+			let additionalPopUpHeight = getHeightForContainerInPixels(
 				additionalPopUpNode,
 			);
 			const heightChangeInterval = setInterval(() => {
-				const newAdditionalPopUpHeight = Gen.getHeightForContainerInPixels(
+				const newAdditionalPopUpHeight = getHeightForContainerInPixels(
 					additionalPopUpNode,
 				);
 				if (
@@ -240,13 +251,13 @@ const mapStateToProps = (state, ownProps) => {
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang } = query;
 	return {
-		citiesMap: StateUtils.getCitiesMap(state),
-		currentCityCode: StateUtils.getCurrentCityCode(state),
-		currentPage: StateUtils.getCurrentPage(state),
+		citiesMap: getCitiesMap(state),
+		currentCityCode: getCurrentCityCode(state),
+		currentPage: getCurrentPage(state),
 		lang,
 		gtm: state.get('gtm'),
-		currencyCode: StateUtils.getCurrentCurrency(state),
-		host: StateUtils.getHost(state),
+		currencyCode: getCurrentCurrency(state),
+		host: getHost(state),
 		location,
 		showSearch: getDomainConfig(state, ['showSearch']),
 	};

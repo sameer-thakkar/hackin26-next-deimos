@@ -1,6 +1,6 @@
 import React from 'react';
 import withCookies from 'HOC/withCookies';
-import PricingUtils from 'Utils/pricingUtils';
+import { getTour } from 'Utils/pricingUtils';
 import VariantTimeSelectionBase from '../common/variantTimeSelection';
 import SeatingChart from '../common/seatingChart';
 import SlotSelection from './slotSelection';
@@ -41,7 +41,7 @@ class VariantTimeSelection extends VariantTimeSelectionBase {
 		const tourIds = tours.map(tour => tour.get('id')).toArray();
 		let highlightedTour = null;
 		if (highlightedTourId) {
-			highlightedTour = PricingUtils.getTour(pricing, highlightedTourId);
+			highlightedTour = getTour(pricing, highlightedTourId);
 		}
 		return (
 			<div className='variant-time-selection-wrapper'>

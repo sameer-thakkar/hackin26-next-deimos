@@ -1,6 +1,6 @@
 import { getCurrencyFromUrl, getLanguageFromUrl } from './urlUtils';
 import { hasValidCurrencyCode, hasValidLanguageCode } from './bookingFlowUtils';
-import EnvUtils from './envUtils';
+import { isServer } from './envUtils';
 import { ACTIVE_LANGUAGE_CODES } from 'Constants/constants';
 
 export const getPostRequest = (postData = {}) => ({
@@ -36,8 +36,7 @@ export const getDeleteRequest = () => ({
 });
 
 export const getApiLanguageParameter = currentLanguageCode => {
-	const languageFromUrl =
-		!EnvUtils.isServer() && getLanguageFromUrl(window.location);
+	const languageFromUrl = !isServer() && getLanguageFromUrl(window.location);
 	const languageCode = hasValidLanguageCode(
 		languageFromUrl,
 		currentLanguageCode,
@@ -51,8 +50,7 @@ export const getApiLanguageParameter = currentLanguageCode => {
 };
 
 export const getApiCurrencyParameter = currentCurrencyCode => {
-	const currencyFromUrl =
-		!EnvUtils.isServer() && getCurrencyFromUrl(window.location);
+	const currencyFromUrl = !isServer() && getCurrencyFromUrl(window.location);
 	const currencyCode = hasValidCurrencyCode(
 		currencyFromUrl,
 		currentCurrencyCode,

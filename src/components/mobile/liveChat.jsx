@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import React from 'react';
 import { connect } from 'react-redux';
-import StateUtils from 'Utils/stateUtils';
+import { isBot } from 'Utils/stateUtils';
 import { loadChat } from 'Utils/chatUtils';
 import { LIVE_CHAT_DELAY } from 'Constants/constants';
 
@@ -39,7 +39,7 @@ class LiveChat extends React.Component {
 }
 
 const mapStateToProps = (state, _ownProps) => ({
-	isBot: StateUtils.isBot(state),
+	isBot: isBot(state),
 });
 
 export default connect(mapStateToProps, null)(LiveChat);

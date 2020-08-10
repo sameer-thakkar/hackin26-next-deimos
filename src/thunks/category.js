@@ -2,8 +2,8 @@ import { fromJS } from 'immutable';
 import { receiveCategories, requestCategories } from 'Actions/category';
 import { fetchProductList } from './productList';
 import fetch from 'Utils/fetchWrapper';
-import LogUtils from 'Utils/logUtils';
-import StateUtils from 'Utils/stateUtils';
+import { error } from 'Utils/logUtils';
+import { shouldFetch } from 'Utils/stateUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import { notify } from 'Components/common/notify';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
@@ -17,7 +17,7 @@ export const fetchSuperCategoriesAll = ({ lang = 'en' }) => (
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
 	})}/api/v1/category/top/list?fetch-long-form=false${langParam}`;
-	if (!StateUtils.shouldFetch(getState(), url, 10)) return Promise.resolve();
+	if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 	dispatch(requestCategories());
 
 	return fetch(url)
@@ -29,7 +29,7 @@ export const fetchSuperCategoriesAll = ({ lang = 'en' }) => (
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 		});
 };
@@ -43,7 +43,7 @@ export const fetchCategoriesByCityCodeWithDepth = ({
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
 	})}/api/v1/category/top/list-by/city/${cityCode}?depth=${depth}${langParam}`;
-	if (!StateUtils.shouldFetch(getState(), url, 10)) return Promise.resolve();
+	if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 	dispatch(requestCategories({ cityCodes: [cityCode] }));
 
 	return fetch(url)
@@ -59,7 +59,7 @@ export const fetchCategoriesByCityCodeWithDepth = ({
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 		});
 };
@@ -73,7 +73,7 @@ export const fetchCategoriesByIdWithDepth = ({
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
 	})}/api/v1/category/get/${categoryId}?depth=${depth}${langParam}`;
-	if (!StateUtils.shouldFetch(getState(), url, 10)) return Promise.resolve();
+	if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 	dispatch(requestCategories());
 
 	return fetch(url)
@@ -90,7 +90,7 @@ export const fetchCategoriesByIdWithDepth = ({
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 		});
 };
@@ -140,7 +140,7 @@ export const fetchCategoriesByIds = ({ categoriesId }) => (
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 		});
 };

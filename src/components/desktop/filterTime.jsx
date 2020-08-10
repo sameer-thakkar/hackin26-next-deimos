@@ -2,11 +2,11 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
-import PricingUtils from 'Utils/pricingUtils';
-import DateUtils from 'Utils/dateUtils';
+import { getDistinctTimes } from 'Utils/pricingUtils';
+import { getHumanReadableTime, formatTime } from 'Utils/dateUtils';
 import { getLocationObjectFromRouter, getTimeFromUrl } from 'Utils/urlUtils';
 import HorizontalScroll from '../common/horizontalScroll';
-import StateUtils from 'Utils/stateUtils';
+import { getProduct, getPricing } from 'Utils/stateUtils';
 import { notify } from '../common/notify';
 import { strings } from 'Constants/strings';
 
@@ -31,16 +31,14 @@ class FilterTime extends React.Component {
 			onTimeChange,
 		} = this.props;
 		const { inventoryList } = pricing;
-		const allTimes = PricingUtils.getDistinctTimes(inventoryList, { date });
+		const allTimes = getDistinctTimes(inventoryList, { date });
 		const timeFromUrl = getTimeFromUrl(location);
 		if (!filteredTime) {
 			if (timeFromUrl) {
 				if (allTimes.includes(timeFromUrl)) {
 					onTimeChange(timeFromUrl);
 				} else {
-					const humanReadableTime = DateUtils.getHumanReadableTime(
-						timeFromUrl,
-					);
+					const humanReadableTime = getHumanReadableTime(timeFromUrl);
 					notify.show(
 						strings.formatString(
 							strings.VP_TICKET_UNAVAILABLE.withDate,
@@ -90,14 +88,14 @@ class FilterTime extends React.Component {
 				key={index}
 				onClick={() => this.onFilterTimeClick(time)}
 			>
-				<span>{DateUtils.formatTime(time)}</span>
+				<span>{formatTime(time)}</span>
 			</div>
 		));
 
 	autoSelectFirstTime = nextProps => {
 		const { pricing, date } = nextProps;
 		const { inventoryList } = pricing;
-		const allTimes = PricingUtils.getDistinctTimes(inventoryList, { date });
+		const allTimes = getDistinctTimes(inventoryList, { date });
 		if (allTimes.size >= 1) {
 			this.onFilterTimeClick(allTimes.first());
 		}
@@ -106,7 +104,7 @@ class FilterTime extends React.Component {
 	tryAutoSelect = nextProps => {
 		const { pricing, date } = nextProps;
 		const { inventoryList } = pricing;
-		const allTimes = PricingUtils.getDistinctTimes(inventoryList, { date });
+		const allTimes = getDistinctTimes(inventoryList, { date });
 		if (allTimes.size === 1) {
 			this.onFilterTimeClick(allTimes.first());
 		}
@@ -115,7 +113,7 @@ class FilterTime extends React.Component {
 	render() {
 		const { pricing, date } = this.props;
 		const { inventoryList } = pricing;
-		const allTimes = PricingUtils.getDistinctTimes(inventoryList, { date });
+		const allTimes = getDistinctTimes(inventoryList, { date });
 		const settings = {
 			className: 'time-listing',
 			elementsToSlide: 5,
@@ -142,8 +140,8 @@ class FilterTime extends React.Component {
 }
 
 const mapStateToProps = (state, ownProps) => ({
-	product: StateUtils.getProduct(state, ownProps.router.query.id),
-	pricing: StateUtils.getPricing(state, ownProps.router.query.id),
+	product: getProduct(state, ownProps.router.query.id),
+	pricing: getPricing(state, ownProps.router.query.id),
 	location: getLocationObjectFromRouter(
 		ownProps.router.query,
 		ownProps.router.pathname,

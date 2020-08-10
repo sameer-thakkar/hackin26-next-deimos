@@ -1,5 +1,5 @@
 import { SALES_TRACKER_ID } from 'Constants/constants';
-import KeyUtils from './keyUtils';
+import { getLiveChatLicenceKey } from './keyUtils';
 
 const openChatPopUp = () => {
 	window.LC_API.open_chat_window();
@@ -95,7 +95,7 @@ export const loadChat = ({
 }) => {
 	/* eslint-disable */
 	window.__lc = window.__lc || {};
-	window.__lc.license = KeyUtils.getLiveChatLicenceKey();
+	window.__lc.license = getLiveChatLicenceKey();
 	if (hideChatBubble) {
 		window.LC_API = window.LC_API || {};
 		window.livechat_chat_started = false;

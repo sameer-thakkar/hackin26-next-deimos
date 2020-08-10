@@ -1,4 +1,4 @@
-import StringUtils from './stringUtils';
+import { startsWith } from './stringUtils';
 import { CARD_BIN_LENGTH } from 'Constants/constants';
 
 const AMERICAN_EXPRESS = 'American Express';
@@ -32,226 +32,212 @@ const CARD_LENGTH_STANDARD = 16;
 const CARD_LENGTH_AMERICAN_EXPRESS = 15;
 const CARD_LENGTH_DINERS_CLUB = 14;
 
-class CardUtils {
-	static formatCardNumber(cardNumber, autoFillSeparator = true) {
-		const cardNumberText = cardNumber.toString();
-		const strippedNumber = this.normalizeCardNumber(cardNumberText);
+export const formatCardNumber = (cardNumber, autoFillSeparator = true) => {
+	const cardNumberText = cardNumber.toString();
+	const strippedNumber = normalizeCardNumber(cardNumberText);
 
-		const type = this.getType(strippedNumber);
-		const blockSizes = this.getNumberBlockSizes(type);
+	const type = getType(strippedNumber);
+	const blockSizes = getNumberBlockSizes(type);
 
-		const numberBlocks = [];
-		let cur = 0;
+	const numberBlocks = [];
+	let cur = 0;
 
-		for (let i = 0; i < blockSizes.length; i++) {
-			const end = blockSizes[i] + cur;
-			if (end < strippedNumber.length) {
-				numberBlocks.push(strippedNumber.substring(cur, end));
-			} else if (end === strippedNumber.length) {
-				numberBlocks.push(strippedNumber.substring(cur));
-				if (autoFillSeparator) numberBlocks.push('');
-			} else {
-				numberBlocks.push(strippedNumber.substring(cur));
-			}
-			cur = end;
-
-			if (cur >= strippedNumber.length) break;
-		}
-
-		if (cur < strippedNumber.length) {
+	for (let i = 0; i < blockSizes.length; i++) {
+		const end = blockSizes[i] + cur;
+		if (end < strippedNumber.length) {
+			numberBlocks.push(strippedNumber.substring(cur, end));
+		} else if (end === strippedNumber.length) {
+			numberBlocks.push(strippedNumber.substring(cur));
+			if (autoFillSeparator) numberBlocks.push('');
+		} else {
 			numberBlocks.push(strippedNumber.substring(cur));
 		}
+		cur = end;
 
-		return numberBlocks.filter(x => x !== '').join(' ');
+		if (cur >= strippedNumber.length) break;
 	}
 
-	static normalizeCardNumber(cardNumberText) {
-		return cardNumberText.replace(/[-\s]/g, '');
+	if (cur < strippedNumber.length) {
+		numberBlocks.push(strippedNumber.substring(cur));
 	}
 
-	static getType(number) {
-		if (number) {
-			if (StringUtils.startsWith(number, PREFIXES_AMERICAN_EXPRESS)) {
-				return AMERICAN_EXPRESS;
-			} else if (StringUtils.startsWith(number, PREFIXES_DISCOVER)) {
-				return DISCOVER;
-			} else if (StringUtils.startsWith(number, PREFIXES_JCB)) {
-				return JCB;
-			} else if (StringUtils.startsWith(number, PREFIXES_DINERS_CLUB)) {
-				return DINERS_CLUB;
-			} else if (StringUtils.startsWith(number, PREFIXES_VISA)) {
-				return VISA;
-			} else if (StringUtils.startsWith(number, PREFIXES_MASTERCARD)) {
-				return MASTERCARD;
-			}
-		}
+	return numberBlocks.filter(x => x !== '').join(' ');
+};
 
-		return UNKNOWN;
-	}
+export const normalizeCardNumber = cardNumberText => {
+	return cardNumberText.replace(/[-\s]/g, '');
+};
 
-	static getNumberBlockSizes(type) {
-		switch (type) {
-			case DINERS_CLUB:
-			case AMERICAN_EXPRESS:
-				return [4, 6];
-			case DISCOVER:
-			case MASTERCARD:
-			case VISA:
-			case JCB:
-			default:
-				return [4, 4, 4];
+export const getType = number => {
+	if (number) {
+		if (startsWith(number, PREFIXES_AMERICAN_EXPRESS)) {
+			return AMERICAN_EXPRESS;
+		} else if (startsWith(number, PREFIXES_DISCOVER)) {
+			return DISCOVER;
+		} else if (startsWith(number, PREFIXES_JCB)) {
+			return JCB;
+		} else if (startsWith(number, PREFIXES_DINERS_CLUB)) {
+			return DINERS_CLUB;
+		} else if (startsWith(number, PREFIXES_VISA)) {
+			return VISA;
+		} else if (startsWith(number, PREFIXES_MASTERCARD)) {
+			return MASTERCARD;
 		}
 	}
 
-	static formatExpiryText(expiryText, autoFillSeparator = true) {
-		const strippedExpiryText = expiryText.replace(/[^0-9]/g, '');
-		if (!strippedExpiryText) {
+	return UNKNOWN;
+};
+
+export const getNumberBlockSizes = type => {
+	switch (type) {
+		case DINERS_CLUB:
+		case AMERICAN_EXPRESS:
+			return [4, 6];
+		case DISCOVER:
+		case MASTERCARD:
+		case VISA:
+		case JCB:
+		default:
+			return [4, 4, 4];
+	}
+};
+
+export const formatExpiryText = (expiryText, autoFillSeparator = true) => {
+	const strippedExpiryText = expiryText.replace(/[^0-9]/g, '');
+	if (!strippedExpiryText) {
+		return strippedExpiryText;
+	}
+
+	if (strippedExpiryText[0] === '0') {
+		if (strippedExpiryText.length === 1) {
 			return strippedExpiryText;
+		} else if (strippedExpiryText.length === 2) {
+			return autoFillSeparator
+				? `${strippedExpiryText}/`
+				: strippedExpiryText;
 		}
-
-		if (strippedExpiryText[0] === '0') {
-			if (strippedExpiryText.length === 1) {
-				return strippedExpiryText;
-			} else if (strippedExpiryText.length === 2) {
+		return `${strippedExpiryText.slice(0, 2)}/${strippedExpiryText.slice(
+			2,
+		)}`;
+	} else if (strippedExpiryText[0] === '1') {
+		if (strippedExpiryText.length === 1) {
+			return strippedExpiryText;
+		} else if (strippedExpiryText.length === 2) {
+			const secondDigit = Number(strippedExpiryText[1]);
+			if (secondDigit >= 0 && secondDigit <= 2) {
 				return autoFillSeparator
 					? `${strippedExpiryText}/`
 					: strippedExpiryText;
 			}
-			return `${strippedExpiryText.slice(
-				0,
-				2,
-			)}/${strippedExpiryText.slice(2)}`;
-		} else if (strippedExpiryText[0] === '1') {
-			if (strippedExpiryText.length === 1) {
-				return strippedExpiryText;
-			} else if (strippedExpiryText.length === 2) {
-				const secondDigit = Number(strippedExpiryText[1]);
-				if (secondDigit >= 0 && secondDigit <= 2) {
-					return autoFillSeparator
-						? `${strippedExpiryText}/`
-						: strippedExpiryText;
-				}
-				return `01/${secondDigit}`;
-			}
-			const firstTwoDigitsFormatted = this.formatExpiryText(
-				strippedExpiryText.slice(0, 2),
-			);
-			const containsSlash = firstTwoDigitsFormatted.indexOf('/') > -1;
-			return `${firstTwoDigitsFormatted}${
-				containsSlash ? '' : '/'
-			}${strippedExpiryText.slice(2)}`;
+			return `01/${secondDigit}`;
 		}
-
-		return this.formatExpiryText(
-			`0${strippedExpiryText}`,
-			autoFillSeparator,
+		const firstTwoDigitsFormatted = formatExpiryText(
+			strippedExpiryText.slice(0, 2),
 		);
+		const containsSlash = firstTwoDigitsFormatted.indexOf('/') > -1;
+		return `${firstTwoDigitsFormatted}${
+			containsSlash ? '' : '/'
+		}${strippedExpiryText.slice(2)}`;
 	}
 
-	static getMonthAndYear(expiryText) {
-		let month = '';
-		let year = '';
-		if (!expiryText) {
-			return { month, year };
-		}
+	return formatExpiryText(`0${strippedExpiryText}`, autoFillSeparator);
+};
 
-		const slashIndex = expiryText.indexOf('/');
-		if (slashIndex > 0) {
-			month = expiryText.slice(0, slashIndex);
-			if (expiryText.length > slashIndex + 1) {
-				year = expiryText.slice(slashIndex + 1);
-			}
-		} else {
-			month = expiryText;
-		}
-
+export const getMonthAndYear = expiryText => {
+	let month = '';
+	let year = '';
+	if (!expiryText) {
 		return { month, year };
 	}
 
-	static isValidCardNumber(cardNumberText) {
-		const normalizedCardNumber = CardUtils.normalizeCardNumber(
-			cardNumberText,
-		);
-		const type = CardUtils.getType(normalizedCardNumber);
-		if (!normalizedCardNumber) {
-			return false;
+	const slashIndex = expiryText.indexOf('/');
+	if (slashIndex > 0) {
+		month = expiryText.slice(0, slashIndex);
+		if (expiryText.length > slashIndex + 1) {
+			year = expiryText.slice(slashIndex + 1);
 		}
-
-		switch (type) {
-			case AMERICAN_EXPRESS:
-				return (
-					normalizedCardNumber.length === CARD_LENGTH_AMERICAN_EXPRESS
-				);
-			case DINERS_CLUB:
-				return normalizedCardNumber.length === CARD_LENGTH_DINERS_CLUB;
-			default:
-				return normalizedCardNumber.length === CARD_LENGTH_STANDARD;
-		}
+	} else {
+		month = expiryText;
 	}
 
-	static isValidExpiryText(expiryText) {
-		return CardUtils.isValidExpiry(CardUtils.getMonthAndYear(expiryText));
+	return { month, year };
+};
+
+export const isValidCardNumber = cardNumberText => {
+	const normalizedCardNumber = normalizeCardNumber(cardNumberText);
+	const type = getType(normalizedCardNumber);
+	if (!normalizedCardNumber) {
+		return false;
 	}
 
-	static isValidExpiry({ month, year }) {
-		if (!month || !year) {
-			return false;
-		}
+	switch (type) {
+		case AMERICAN_EXPRESS:
+			return normalizedCardNumber.length === CARD_LENGTH_AMERICAN_EXPRESS;
+		case DINERS_CLUB:
+			return normalizedCardNumber.length === CARD_LENGTH_DINERS_CLUB;
+		default:
+			return normalizedCardNumber.length === CARD_LENGTH_STANDARD;
+	}
+};
 
-		const today = new Date();
-		const currentMonth = today.getMonth() + 1;
-		const currentYear = today.getFullYear();
-		if (currentYear < Number(`20${year}`)) {
-			return Number(month) <= 12;
-		}
+export const isValidExpiryText = expiryText => {
+	return isValidExpiry(getMonthAndYear(expiryText));
+};
 
-		return (
-			currentMonth <= Number(month) && currentYear === Number(`20${year}`)
-		);
+export const isValidExpiry = ({ month, year }) => {
+	if (!month || !year) {
+		return false;
 	}
 
-	static isValidCvc(cvc, cardNumber) {
-		if (!cvc) {
-			return false;
-		}
-
-		const strippedCvc = cvc.replace(/\s/, '');
-		const type = CardUtils.getType(cardNumber);
-		const validLength =
-			(type === UNKNOWN &&
-				strippedCvc.length >= 3 &&
-				strippedCvc.length <= 4) ||
-			(type === AMERICAN_EXPRESS && strippedCvc.length === 4) ||
-			(type !== AMERICAN_EXPRESS && strippedCvc.length === 3);
-
-		return /\d*/.test(strippedCvc) && validLength;
+	const today = new Date();
+	const currentMonth = today.getMonth() + 1;
+	const currentYear = today.getFullYear();
+	if (currentYear < Number(`20${year}`)) {
+		return Number(month) <= 12;
 	}
 
-	static isValidName(cardHolderName) {
-		return !!(cardHolderName && cardHolderName.length > 0);
+	return currentMonth <= Number(month) && currentYear === Number(`20${year}`);
+};
+
+export const isValidCvc = (cvc, cardNumber) => {
+	if (!cvc) {
+		return false;
 	}
 
-	static getCardNumber({ paymentCard }) {
-		return paymentCard ? paymentCard.get('cardNumber') : '';
-	}
+	const strippedCvc = cvc.replace(/\s/, '');
+	const type = getType(cardNumber);
+	const validLength =
+		(type === UNKNOWN &&
+			strippedCvc.length >= 3 &&
+			strippedCvc.length <= 4) ||
+		(type === AMERICAN_EXPRESS && strippedCvc.length === 4) ||
+		(type !== AMERICAN_EXPRESS && strippedCvc.length === 3);
 
-	static getCardBin(cardNumber = '') {
-		return String(cardNumber).slice(0, CARD_BIN_LENGTH);
-	}
+	return /\d*/.test(strippedCvc) && validLength;
+};
 
-	static shouldFetchPaymentGatewayForCard(
-		isCardCheckRequired,
-		hasAssociatedPaymentGateway,
-		cardBin,
-		prevCardBin,
-	) {
-		return (
-			isCardCheckRequired &&
-			!hasAssociatedPaymentGateway &&
-			cardBin.length === CARD_BIN_LENGTH &&
-			cardBin !== prevCardBin
-		);
-	}
-}
+export const isValidName = cardHolderName => {
+	return !!(cardHolderName && cardHolderName.length > 0);
+};
 
-export default CardUtils;
+export const getCardNumber = ({ paymentCard }) => {
+	return paymentCard ? paymentCard.get('cardNumber') : '';
+};
+
+export const getCardBin = (cardNumber = '') => {
+	return String(cardNumber).slice(0, CARD_BIN_LENGTH);
+};
+
+export const shouldFetchPaymentGatewayForCard = (
+	isCardCheckRequired,
+	hasAssociatedPaymentGateway,
+	cardBin,
+	prevCardBin,
+) => {
+	return (
+		isCardCheckRequired &&
+		!hasAssociatedPaymentGateway &&
+		cardBin.length === CARD_BIN_LENGTH &&
+		cardBin !== prevCardBin
+	);
+};

@@ -13,9 +13,9 @@ import {
 	showWishlistModal,
 } from 'Actions/wishlist';
 import { fetchProductCards } from './product';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
-import StateUtils from 'Utils/stateUtils';
+import { getUser } from 'Utils/stateUtils';
 import { notify } from 'Components/common/notify';
 import fetch from 'Utils/fetchWrapper';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
@@ -50,7 +50,7 @@ export const createWishlist = (userId, title) => dispatch => {
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 		});
 };
@@ -90,7 +90,7 @@ export const fetchUserWishlists = userId => dispatch => {
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
 			dispatch(decrementAPICount());
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 		});
 };
@@ -116,7 +116,7 @@ export const addProductsToWishlist = (wishlistId, productIds) => dispatch => {
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 		});
 };
@@ -147,7 +147,7 @@ export const removeProductsFromWishlist = (
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 		});
 };
@@ -164,7 +164,7 @@ export const requestWishlist = (productId, isWishlisted) => (
 ) => {
 	const state = getState();
 	const { wishlistStore } = state;
-	const user = StateUtils.getUser(state);
+	const user = getUser(state);
 	if (user) {
 		const userId = user.get('customerId').toString();
 		const userWishlistIds =

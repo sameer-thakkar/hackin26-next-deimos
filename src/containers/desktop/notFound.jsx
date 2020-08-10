@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import { changeCity } from 'Actions/city';
-import StateUtils from 'Utils/stateUtils';
+import { getCurrentPage, getHost } from 'Utils/stateUtils';
 import { SEARCH_LOCATION } from 'Constants/constants';
 import CitySelectorSearchStrip from 'Components/common/citySelectorSearchStrip';
 import EmbedSVG from 'Components/common/embedSVG';
@@ -44,8 +44,8 @@ const NotFoundElements = props => {
 };
 
 const mapStateToProps = state => ({
-	currentPage: StateUtils.getCurrentPage(state),
-	host: StateUtils.getHost(state),
+	currentPage: getCurrentPage(state),
+	host: getHost(state),
 });
 
 const mapDispatchToProps = dispatch => ({

@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 
 const PriceInfoSeatMap = ({ priceTag, showFrom }) => {
 	if (!priceTag) {
@@ -20,11 +20,11 @@ const PriceInfoSeatMap = ({ priceTag, showFrom }) => {
 			<div className='left-right-section'>
 				<LSpan className='text original-price'>
 					{originalPrice > price
-						? Gen.formatPrice(originalPrice, currency)
+						? formatPrice(originalPrice, currency)
 						: ''}
 				</LSpan>
 				<span className='text final-price'>
-					{Gen.formatPrice(price, currency)}
+					{formatPrice(price, currency)}
 				</span>
 			</div>
 			<div>

@@ -11,9 +11,18 @@ import {
 	setBookingTime,
 	setBookingTourId,
 } from 'Actions/booking';
-import ImageUtils from 'Utils/imageUtils';
-import StateUtils from 'Utils/stateUtils';
-import PricingUtils from 'Utils/pricingUtils';
+import { getImgixUrl } from 'Utils/imageUtils';
+import {
+	getUser,
+	getPricing,
+	getProduct,
+	getBooking,
+	getCurrentCity,
+	getSelectedDate,
+	getSelectedTime,
+	getHost,
+} from 'Utils/stateUtils';
+import { getTour } from 'Utils/pricingUtils';
 import SvgMapDisplay from 'Components/desktop/svgMapDisplay';
 import SvgVariantSlotList from 'Components/desktop/svgVariantSlotList';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -23,7 +32,11 @@ import { bookingFlowPush, bookingFlowReplace } from 'Utils/bookingFlowUtils';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { CashbackBlock } from 'Components/common/cashbackBlock';
-import Gen from 'Utils/gen';
+import {
+	getWidthForContainerInPixels,
+	getNodeFromClassName,
+	getLeftForContainerInPixels,
+} from 'Utils/gen';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 class SvgVariantWrapperElement extends React.Component {
@@ -56,13 +69,13 @@ class SvgVariantWrapperElement extends React.Component {
 
 	componentDidMount() {
 		const elem = this.selfRef.current;
-		if(elem) {
+		if (elem) {
 			elem.style.left = `${
-				Gen.getWidthForContainerInPixels(
-					Gen.getNodeFromClassName('variant-slots-scrolling-wrapper'),
+				getWidthForContainerInPixels(
+					getNodeFromClassName('variant-slots-scrolling-wrapper'),
 				) +
-				Gen.getLeftForContainerInPixels(
-					Gen.getNodeFromClassName('variant-slots-scrolling-wrapper'),
+				getLeftForContainerInPixels(
+					getNodeFromClassName('variant-slots-scrolling-wrapper'),
 				) +
 				8
 			}px`;
@@ -71,13 +84,13 @@ class SvgVariantWrapperElement extends React.Component {
 
 	componentDidUpdate() {
 		const elem = this.selfRef.current;
-		if(elem) {
+		if (elem) {
 			elem.style.left = `${
-				Gen.getWidthForContainerInPixels(
-					Gen.getNodeFromClassName('variant-slots-scrolling-wrapper'),
+				getWidthForContainerInPixels(
+					getNodeFromClassName('variant-slots-scrolling-wrapper'),
 				) +
-				Gen.getLeftForContainerInPixels(
-					Gen.getNodeFromClassName('variant-slots-scrolling-wrapper'),
+				getLeftForContainerInPixels(
+					getNodeFromClassName('variant-slots-scrolling-wrapper'),
 				) +
 				8
 			}px`;
@@ -187,7 +200,7 @@ class SvgVariantWrapperElement extends React.Component {
 
 	cashWings = (
 		<Image
-			src={ImageUtils.getImgixUrl({
+			src={getImgixUrl({
 				url: 'https://cdn-s3.headout.com/assets/gif/money.gif',
 			})}
 			width={3}
@@ -218,7 +231,7 @@ class SvgVariantWrapperElement extends React.Component {
 		const tourIds = tours.map(tour => tour.get('id')).toArray();
 		let highlightedTour = null;
 		if (highlightedTourId) {
-			highlightedTour = PricingUtils.getTour(pricing, highlightedTourId);
+			highlightedTour = getTour(pricing, highlightedTourId);
 		}
 		return (
 			<div className='new-variant-time-selection-wrapper'>
@@ -282,18 +295,18 @@ const mapStateToProps = (state, ownProps) => ({
 		ownProps.router.pathname,
 		ownProps.router.asPath,
 	),
-	user: StateUtils.getUser(state),
-	pricing: StateUtils.getPricing(state, ownProps.router.query.id),
-	product: StateUtils.getProduct(state, ownProps.router.query.id),
-	booking: StateUtils.getBooking(state, ownProps.router.query.id),
-	currentCity: StateUtils.getCurrentCity(state),
-	selectedDate: StateUtils.getSelectedDate(state, ownProps.router.query.id),
-	selectedTime: StateUtils.getSelectedTime(state, ownProps.router.query.id),
+	user: getUser(state),
+	pricing: getPricing(state, ownProps.router.query.id),
+	product: getProduct(state, ownProps.router.query.id),
+	booking: getBooking(state, ownProps.router.query.id),
+	currentCity: getCurrentCity(state),
+	selectedDate: getSelectedDate(state, ownProps.router.query.id),
+	selectedTime: getSelectedTime(state, ownProps.router.query.id),
 	seatSVG: state.getIn(['seatSVGs', String(ownProps.router.query.id), 'svg']),
 	seatMap: state.hasIn(['seatMap', ownProps.router.query.id])
 		? state.getIn(['seatMap', ownProps.router.query.id])
 		: null,
-	host: StateUtils.getHost(state),
+	host: getHost(state),
 });
 
 const mapDispatchToProps = dispatch => ({

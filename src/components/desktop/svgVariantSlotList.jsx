@@ -2,9 +2,13 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import SvgVariantSlotComponent from './svgVariantSlotComponent';
-import DateUtils from 'Utils/dateUtils';
-import PricingUtils from 'Utils/pricingUtils';
-import Gen from 'Utils/gen';
+import {
+	localDateToJsDate,
+	format,
+	getHumanReadableTime,
+} from 'Utils/dateUtils';
+import { getListingPriceFromInventory } from 'Utils/pricingUtils';
+import { takeOutKeys } from 'Utils/gen';
 
 class SvgVariantSlotList extends React.PureComponent {
 	static propTypes = {
@@ -56,7 +60,7 @@ class SvgVariantSlotList extends React.PureComponent {
 
 	getVariantList = (pricing, selectedDate, selectedTime) => {
 		const { inventoryMapByDateTime, tourMap } = pricing;
-		const allKeys = Gen.takeOutKeys(tourMap);
+		const allKeys = takeOutKeys(tourMap);
 		const availableVariants = [];
 		const unavailableVariants = [];
 		if (selectedDate && selectedTime) {
@@ -147,20 +151,15 @@ class SvgVariantSlotList extends React.PureComponent {
 		const nextDatesAvailable = this.getNextDatesAvailable(id);
 		if (nextDatesAvailable.size > 0) {
 			nextAvailableDate = nextDatesAvailable.first();
-			const dateTime = DateUtils.localDateToJsDate(nextAvailableDate);
-			const formattedNextAvailableDate = DateUtils.format(
-				dateTime,
-				'ddd, mmm dd',
-			);
+			const dateTime = localDateToJsDate(nextAvailableDate);
+			const formattedNextAvailableDate = format(dateTime, 'ddd, mmm dd');
 			if (nextAvailableDate) {
 				nextAvailableTime = this.getNextAvailableTime(
 					nextAvailableDate,
 					id,
 				);
 				if (nextAvailableTime) {
-					nextAvailableTime = DateUtils.getHumanReadableTime(
-						nextAvailableTime,
-					);
+					nextAvailableTime = getHumanReadableTime(nextAvailableTime);
 					return {
 						nextAvailableDate: formattedNextAvailableDate,
 						nextAvailableTime,
@@ -180,12 +179,8 @@ class SvgVariantSlotList extends React.PureComponent {
 
 	sortVariantListByPrice = variantList =>
 		variantList.sort((a, b) => {
-			const priceOfA = Number(
-				PricingUtils.getListingPriceFromInventory(a.inventory),
-			);
-			const priceOfB = Number(
-				PricingUtils.getListingPriceFromInventory(b.inventory),
-			);
+			const priceOfA = Number(getListingPriceFromInventory(a.inventory));
+			const priceOfB = Number(getListingPriceFromInventory(b.inventory));
 			return priceOfA - priceOfB;
 		});
 

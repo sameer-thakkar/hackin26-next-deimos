@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Gen from 'Utils/gen';
+import { clone } from 'Utils/gen';
 
 class BreadCrumb extends React.PureComponent {
 	static propTypes = {
@@ -22,7 +22,7 @@ class BreadCrumb extends React.PureComponent {
 	render() {
 		const { linkTexts, linkUrls } = this.props;
 		const size = Math.min(linkTexts.length, linkUrls.length);
-		const linkTextsCopy = Gen.clone(linkTexts);
+		const linkTextsCopy = clone(linkTexts);
 		const links = linkTextsCopy.splice(0, size).map((text, index) => {
 			const link = linkUrls[index];
 			return (

@@ -2,18 +2,26 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import Link from 'next/link';
-import BookingUtils from 'Utils/bookingUtils';
+import {
+	getSlotDescription as getSlotDescriptionfromBookingUtils,
+	getTicketDescription as getTicketDescriptionfromBookingUtils,
+	getPeopleDisplayDescription,
+} from 'Utils/bookingUtils';
 import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
-import StringUtils from 'Utils/stringUtils';
-import Gen from 'Utils/gen';
-import ImageUtils from 'Utils/imageUtils';
+import { getFirstName } from 'Utils/stringUtils';
+import { formatPriceValue } from 'Utils/gen';
+import { getImgixImageUrl } from 'Utils/imageUtils';
 import EmbedSvg from './embedSVG';
 import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import Conditional from './conditional';
-import ProductUtils from 'Utils/productUtils';
+import { getAddressAsString } from 'Utils/productUtils';
 import { isSeatmap } from 'Utils/bookingFlowUtils';
-import SeatmapUtils from 'Utils/seatmapUtils';
+import {
+	getSlotDescription as getSlotDescriptionfromSeatmapUtils,
+	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
+	getPeopleDescription,
+} from 'Utils/seatmapUtils';
 
 const VoucherConfirmation = ({
 	product,
@@ -33,23 +41,23 @@ const VoucherConfirmation = ({
 	const isSeatmapProduct = isSeatmap(pricing);
 	const imageIndex = imageUploads.size > 1 ? imageNumber : 0;
 	const imageUrl = imageUploads.size
-		? ImageUtils.getImgixImageUrl(imageUploads.getIn([imageIndex, 'url']))
+		? getImgixImageUrl(imageUploads.getIn([imageIndex, 'url']))
 		: '';
 	const nameIndex = userFields
 		.get(0)
 		.findIndex(field => field.get('name') === 'NAME');
 	const name = userFields.getIn([0, nameIndex, 'value']);
-	const userName = StringUtils.getFirstName(name);
+	const userName = getFirstName(name);
 	const slotDesc = isSeatmapProduct
-		? SeatmapUtils.getSlotDescription(booking, pricing)
-		: BookingUtils.getSlotDescription(booking, pricing, product);
+		? getSlotDescriptionfromSeatmapUtils(booking, pricing)
+		: getSlotDescriptionfromBookingUtils(booking, pricing, product);
 	const ticketDesc = isSeatmapProduct
-		? SeatmapUtils.getTicketDescription(booking, pricing)
-		: BookingUtils.getTicketDescription(booking, pricing);
+		? getTicketDescriptionfromSeatmapUtils(booking, pricing)
+		: getTicketDescriptionfromBookingUtils(booking, pricing);
 	const peopleDisplayDesc = isSeatmapProduct
-		? SeatmapUtils.getPeopleDescription(booking)
-		: BookingUtils.getPeopleDisplayDescription(booking);
-	const address = ProductUtils.getAddressAsString(product);
+		? getPeopleDescription(booking)
+		: getPeopleDisplayDescription(booking);
+	const address = getAddressAsString(product);
 	const breakup = getBreakup(booking);
 	const pricePayable =
 		getPricePayable(breakup) || pricePayableClientCurrencyAmount;
@@ -80,7 +88,7 @@ const VoucherConfirmation = ({
 						<div className='product-price'>
 							<div className='price-currency'>{code}</div>
 							<div className='price-value'>
-								{Gen.formatPriceValue(pricePayable, currency)}
+								{formatPriceValue(pricePayable, currency)}
 							</div>
 						</div>
 					</div>

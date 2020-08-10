@@ -5,15 +5,24 @@ import { withRouter } from 'next/router';
 import { Map } from 'immutable';
 import withCookies from 'HOC/withCookies';
 import { setBookingPeople } from 'Actions/booking';
-import BookingUtils from 'Utils/bookingUtils';
-import PricingUtils from 'Utils/pricingUtils';
-import StateUtils from 'Utils/stateUtils';
-import Gen from 'Utils/gen';
+import {
+	isBroadwayShow as isBroadwayShowfromBookingUtils,
+	getSelectedInventory,
+	getPriceProfile,
+} from 'Utils/bookingUtils';
+import { getMinMaxPax } from 'Utils/pricingUtils';
+import {
+	getProduct,
+	getBooking,
+	getPricing,
+	getBreakup,
+} from 'Utils/stateUtils';
+import { getProfileText, formatPrice } from 'Utils/gen';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import NumberPicker from 'Components/common/numberPicker';
 import { strings } from 'Constants/strings';
 import LP from 'Components/common/localizedTags/localizedParagraph';
-import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
+import { isSingleVariantProduct } from 'Utils/bookingFlowUtils';
 import { hasSeatingChart } from 'Utils/bookingFlowUtils';
 import { trackEvent } from 'Utils/analytics';
 import { BOOKING_FLOW_TYPE, VARIANT_FLOW_TYPE } from 'Constants/constants';
@@ -65,9 +74,7 @@ class PersonSelectionElements extends React.Component {
 		const { id, booking, pricing } = this.props;
 		const { inventoryStructure } = pricing;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
-		const isMultiVariant = !BookingFlowUtils.isSingleVariantProduct(
-			inventoryStructure,
-		);
+		const isMultiVariant = !isSingleVariantProduct(inventoryStructure);
 		const variantFlowType = isMultiVariant
 			? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
 			: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW;
@@ -99,16 +106,12 @@ class PersonSelectionElements extends React.Component {
 		} = this.props;
 
 		const bookingId = parseInt(id, 0);
-		const isBroadwayShow = BookingUtils.isBroadwayShow(bookingId);
+		const isBroadwayShow = isBroadwayShowfromBookingUtils(bookingId);
 
-		const { maxPax: maxNumber } = PricingUtils.getMinMaxPax(
-			inventory,
-			pricing,
-			cookies,
-		);
+		const { maxPax: maxNumber } = getMinMaxPax(inventory, pricing, cookies);
 		let minNumber = finalProfilePersons.size > 1 ? 0 : 1;
 
-		if (BookingUtils.isBroadwayShow(bookingId)) {
+		if (isBroadwayShowfromBookingUtils(bookingId)) {
 			minNumber = 2;
 		}
 
@@ -132,7 +135,7 @@ class PersonSelectionElements extends React.Component {
 		}
 
 		const showPrice = price * (isOverlay ? 1 : selectionCount);
-		const profileText = description || Gen.getProfileText(ageFrom, ageTo);
+		const profileText = description || getProfileText(ageFrom, ageTo);
 
 		return (
 			<div key={type} className='person-profile'>
@@ -144,12 +147,12 @@ class PersonSelectionElements extends React.Component {
 					<div className='price-tag'>
 						<p className='final-price'>
 							{' '}
-							{Gen.formatPrice(price, currency)}{' '}
+							{formatPrice(price, currency)}{' '}
 							{isOverlay ? 'each' : ''}
 						</p>
 						<p className='original-price'>
 							{originalPrice > price
-								? Gen.formatPrice(originalPrice, currency)
+								? formatPrice(originalPrice, currency)
 								: null}
 						</p>
 					</div>
@@ -166,7 +169,7 @@ class PersonSelectionElements extends React.Component {
 				<div className='profile-price'>
 					<p className='list-price'>
 						{' '}
-						{Gen.formatPrice(showPrice, currency)}{' '}
+						{formatPrice(showPrice, currency)}{' '}
 						{isOverlay ? 'each' : ''}
 					</p>
 				</div>
@@ -186,7 +189,7 @@ class PersonSelectionElements extends React.Component {
 						</div>
 						<div className='split-right'>
 							<span>
-								{Gen.formatPrice(this.calcTotal(), currency)}
+								{formatPrice(this.calcTotal(), currency)}
 							</span>
 						</div>
 					</div>
@@ -204,15 +207,15 @@ const mapStateToProps = (state, ownProps) => {
 		ownProps.router.asPath,
 	);
 	const currentCityCode = state.get('city').get('currentCityCode');
-	const product = StateUtils.getProduct(state, String(id));
-	const booking = StateUtils.getBooking(state, String(id));
-	const pricing = StateUtils.getPricing(state, String(id));
-	const breakup = StateUtils.getBreakup(state, String(id));
-	const inventory = BookingUtils.getSelectedInventory(pricing, booking);
+	const product = getProduct(state, String(id));
+	const booking = getBooking(state, String(id));
+	const pricing = getPricing(state, String(id));
+	const breakup = getBreakup(state, String(id));
+	const inventory = getSelectedInventory(pricing, booking);
 	const selectionMap = booking.get('selectionMap') || new Map();
 	const groupSize = booking.get('groupSize') || 0;
 	const originalPriceProfileId = inventory.get('originalPriceProfileId');
-	const priceProfile = BookingUtils.getPriceProfile(pricing, booking);
+	const priceProfile = getPriceProfile(pricing, booking);
 	const finalProfilePersons = priceProfile.get('persons');
 	const originalProfilePersons = pricing.getIn([
 		'priceProfileMap',
@@ -229,7 +232,7 @@ const mapStateToProps = (state, ownProps) => {
 		inventory,
 		breakup,
 		pricing: state.getIn(['pricingStore', 'byProductId', String(id)]),
-		booking: StateUtils.getBooking(state, String(id)),
+		booking: getBooking(state, String(id)),
 		selectionMap,
 		finalProfilePersons,
 		originalProfilePersons,

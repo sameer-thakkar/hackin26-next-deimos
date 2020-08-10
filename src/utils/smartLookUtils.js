@@ -1,7 +1,7 @@
-import EnvUtils from './envUtils';
+import { isServer } from './envUtils';
 
 export const getSmartLookUrl = () => {
-	if (EnvUtils.isServer()) {
+	if (isServer()) {
 		return null;
 	}
 	return window && window.smartlook && window.smartlook.playUrl;

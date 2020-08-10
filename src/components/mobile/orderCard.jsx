@@ -1,7 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import DateUtils from 'Utils/dateUtils';
-import StringUtils from 'Utils/stringUtils';
+import {
+	toLocalDateTime,
+	getLocalTimezoneSuffix,
+	localDateTimetoJSDate,
+	format,
+} from 'Utils/dateUtils';
+import { truncateToWord } from 'Utils/stringUtils';
 import OrderCardPopupContainer from 'Containers/mobile/orderCardPopup';
 import {
 	DIGITAL_EXPERIENCE_CITY_CODE,
@@ -113,19 +118,19 @@ class OrderCardComponent extends React.Component {
 		const isDigitalExperience =
 			orderCard.get('cityCode') === DIGITAL_EXPERIENCE_CITY_CODE;
 		const { date: startDate, time: startTime } = isDigitalExperience
-			? DateUtils.toLocalDateTime(tempStartDate, tempStartTime, 'UTC')
+			? toLocalDateTime(tempStartDate, tempStartTime, 'UTC')
 			: { date: tempStartDate, time: tempStartTime };
 		const timezoneSuffix = isDigitalExperience
-			? DateUtils.getLocalTimezoneSuffix()
+			? getLocalTimezoneSuffix()
 			: '';
 		const { bookingType } = orderCard;
 		const isDiscountedFutures = bookingType === PRODUCT_TAG_TYPE.FUTURES;
-		const dateTime = DateUtils.localDateTimetoJSDate(
+		const dateTime = localDateTimetoJSDate(
 			orderCard.get('startDate'),
 			orderCard.get('startTime'),
 		);
-		const date = DateUtils.format(dateTime, "d mmm 'yy");
-		const time = DateUtils.format(dateTime, 'h:MM tt');
+		const date = format(dateTime, "d mmm 'yy");
+		const time = format(dateTime, 'h:MM tt');
 		return (
 			<div className='order-card'>
 				<div
@@ -151,7 +156,7 @@ class OrderCardComponent extends React.Component {
 							<Conditional if={!isDiscountedFutures}>
 								<div className='time-variant-info'>
 									<span className='date'>{`${date}, `}</span>
-									<span>{`${time}${timezoneSuffix}, ${StringUtils.truncateToWord(
+									<span>{`${time}${timezoneSuffix}, ${truncateToWord(
 										orderCard.get('variantName'),
 										20,
 									)}`}</span>
@@ -159,7 +164,7 @@ class OrderCardComponent extends React.Component {
 							</Conditional>
 							<Conditional if={isDiscountedFutures}>
 								<div className='time-variant-info'>
-									<span>{`${StringUtils.truncateToWord(
+									<span>{`${truncateToWord(
 										orderCard.get('variantName'),
 										20,
 									)}`}</span>

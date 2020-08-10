@@ -9,13 +9,13 @@ import { HEADOUT_FROM_HOME } from 'Constants/constants';
 import FeedPageSvg from 'Static/svg/feed-page.svg';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import LocalStore from 'Utils/localStoreUtils';
+import { read, write } from 'Utils/localStoreUtils';
 import Modal from 'Components/common/modal';
 import LazyImage from 'Components/common/lazyImage';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import { isNonBookingFlowPage } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import StateUtils from 'Utils/stateUtils';
+import { getHost } from 'Utils/stateUtils';
 
 class HeadoutFromHome extends React.Component {
 	state = {
@@ -28,9 +28,7 @@ class HeadoutFromHome extends React.Component {
 		const { asPath } = location;
 		const isNonBookingPage = isNonBookingFlowPage(location);
 		const isNonHeadoutWhitelabelHost = isNonHeadoutWhitelabel({ host });
-		const popupWasClosed = LocalStore.read(
-			HEADOUT_FROM_HOME.LOCAL_STORE_KEY,
-		);
+		const popupWasClosed = read(HEADOUT_FROM_HOME.LOCAL_STORE_KEY);
 		const isBuyCreditsPage = asPath.includes('buy-gift-credits');
 		if (
 			isNonBookingPage &&
@@ -83,9 +81,7 @@ class HeadoutFromHome extends React.Component {
 
 	showPopup = () => {
 		const { isOpen, popupShown } = this.state;
-		const popupWasClosed = LocalStore.read(
-			HEADOUT_FROM_HOME.LOCAL_STORE_KEY,
-		);
+		const popupWasClosed = read(HEADOUT_FROM_HOME.LOCAL_STORE_KEY);
 		if (!isOpen && !popupShown && !popupWasClosed) {
 			this.setState({ isOpen: true });
 			this.setState({ popupShown: true });
@@ -97,7 +93,7 @@ class HeadoutFromHome extends React.Component {
 	};
 
 	triggerClose = () => {
-		LocalStore.write(HEADOUT_FROM_HOME.LOCAL_STORE_KEY, true);
+		write(HEADOUT_FROM_HOME.LOCAL_STORE_KEY, true);
 		this.setState({
 			isOpen: false,
 		});
@@ -153,7 +149,7 @@ HeadoutFromHome.propTypes = {
 };
 
 const mapStateToProps = (state, ownProps) => ({
-	host: StateUtils.getHost(state),
+	host: getHost(state),
 	location: ownProps.router,
 });
 

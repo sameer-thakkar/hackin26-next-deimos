@@ -5,7 +5,7 @@ import {
 	receivedCreditsPurchaseRedirection,
 } from 'Actions/creditsPurchaseRedirection';
 import fetch from 'Utils/fetchWrapper';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import {
 	getApiBaseUrl,
 	getQueryObject,
@@ -16,7 +16,9 @@ import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import { QUERY_PARAM } from 'Constants/constants';
 
-export const fetchCreditsPurchaseRedirection = ({ requestParams }) => dispatch => {
+export const fetchCreditsPurchaseRedirection = ({
+	requestParams,
+}) => dispatch => {
 	const { amount, currencyCode, bookingType, lang } = requestParams;
 	const url = `${getApiBaseUrl()}/api/v1/credits/calculate-pax-tour?amount=${amount}&currency=${currencyCode}&bookingType=${bookingType}`;
 	dispatch(requestCreditsPurchaseRedirection());
@@ -48,9 +50,8 @@ export const fetchCreditsPurchaseRedirection = ({ requestParams }) => dispatch =
 		.catch(err => {
 			dispatch(receivedCreditsPurchaseRedirection());
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			dispatch(decrementAPICount());
 			notify.showNetworkError(err);
 		});
 };
-

@@ -5,16 +5,28 @@ import PropTypes from 'prop-types';
 import withCookies from 'HOC/withCookies';
 import { strings } from 'Constants/strings';
 import BookingUserField from './bookingUserField';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getBooking,
+	getProductTags,
+	getProduct,
+	getPricing,
+	getUser,
+} from 'Utils/stateUtils';
 import { setUserDetails } from 'Actions/booking';
 import { FIELD_NAME } from 'Constants/constants';
 import EmbedSvg from '../common/embedSVG';
 import LP from '../common/localizedTags/localizedParagraph';
 import LSpan from '../common/localizedTags/localizedSpan';
-import ProductUtils from 'Utils/productUtils';
+import {
+	isSelfCreditProduct as isSelfCreditProductfromProductUtils,
+	isGiftCreditProduct as isGiftCreditProductfromProductUtils,
+} from 'Utils/productUtils';
 import { showUserDetailsSubtextElement } from 'Utils/checkoutScreenUtils';
 import Conditional from '../common/conditional';
-import BookingUtils from 'Utils/bookingUtils';
+import {
+	getGiftCreditsUserField,
+	getGiftCreditsUserFieldIndexes,
+} from 'Utils/bookingUtils';
 import BoostersSvg from 'Static/svg/boosters.svg';
 
 class BookingUserDetailsElements extends React.PureComponent {
@@ -98,10 +110,10 @@ class BookingUserDetailsElements extends React.PureComponent {
 		} = this.props;
 		const { userFields } = booking;
 		const giftCardUserDetails = isGiftCreditProduct
-			? BookingUtils.getGiftCreditsUserField(userFields)
+			? getGiftCreditsUserField(userFields)
 			: userFields;
 		const giftCardUserDetailsIndex = isGiftCreditProduct
-			? BookingUtils.getGiftCreditsUserFieldIndexes(userFields)
+			? getGiftCreditsUserFieldIndexes(userFields)
 			: null;
 		return (
 			<form>
@@ -192,15 +204,19 @@ class BookingUserDetailsElements extends React.PureComponent {
 
 const mapStateToProps = (state, ownProps) => {
 	const { id } = ownProps.router.query;
-	const booking = StateUtils.getBooking(state, id);
-	const productTags = StateUtils.getProductTags(state, id, booking).toJS();
-	const isSelfCreditProduct = ProductUtils.isSelfCreditProduct(productTags);
-	const isGiftCreditProduct = ProductUtils.isGiftCreditProduct(productTags);
+	const booking = getBooking(state, id);
+	const productTags = getProductTags(state, id, booking).toJS();
+	const isSelfCreditProduct = isSelfCreditProductfromProductUtils(
+		productTags,
+	);
+	const isGiftCreditProduct = isGiftCreditProductfromProductUtils(
+		productTags,
+	);
 	return {
-		product: StateUtils.getProduct(state, id),
-		booking: StateUtils.getBooking(state, id),
-		pricing: StateUtils.getPricing(state, id),
-		user: StateUtils.getUser(state),
+		product: getProduct(state, id),
+		booking: getBooking(state, id),
+		pricing: getPricing(state, id),
+		user: getUser(state),
 		productTags,
 		isSelfCreditProduct,
 		isGiftCreditProduct,

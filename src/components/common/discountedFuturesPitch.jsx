@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { Image } from '@headout/aer';
 import LSpan from './localizedTags/localizedSpan';
 import LP from './localizedTags/localizedParagraph';
-import ImageUtils from 'Utils/imageUtils';
+import { getImgixUrl } from 'Utils/imageUtils';
 
 const DiscountedFuturesPitch = ({
 	gifUrl,
@@ -17,7 +17,7 @@ const DiscountedFuturesPitch = ({
 	>
 		<div className='image-container'>
 			<Image
-				src={ImageUtils.getImgixUrl({
+				src={getImgixUrl({
 					url: gifUrl,
 				})}
 			/>

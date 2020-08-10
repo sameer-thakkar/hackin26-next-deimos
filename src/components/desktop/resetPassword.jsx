@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import InputFieldValidated from '../common/inputFieldValidated';
 import { notify } from '../common/notify';
 import { strings } from 'Constants/strings';
-import Gen from 'Utils/gen';
+import { isEmptyString } from 'Utils/gen';
 
 class ResetPassword extends React.PureComponent {
 	static propTypes = {
@@ -42,7 +42,7 @@ class ResetPassword extends React.PureComponent {
 				value={this.state.oldPasswordValue}
 				onChange={value => this.onChange(value, 'oldPasswordValue')}
 				autoFocus={false}
-				validationFunc={Gen.isEmptyString}
+				validationFunc={isEmptyString}
 				type={'password'}
 			/>
 			<div className='prompt'>Enter your old password</div>
@@ -57,7 +57,7 @@ class ResetPassword extends React.PureComponent {
 				value={this.state.newPasswordValue}
 				onChange={value => this.onChange(value, 'newPasswordValue')}
 				autoFocus={false}
-				validationFunc={Gen.isEmptyString}
+				validationFunc={isEmptyString}
 				type={'password'}
 			/>
 			<div className='prompt'>Enter your new password</div>
@@ -85,8 +85,7 @@ class ResetPassword extends React.PureComponent {
 	checkForEmptyFields = () => {
 		const { oldPasswordValue, newPasswordValue } = this.state;
 		return (
-			Gen.isEmptyString(oldPasswordValue) &&
-			Gen.isEmptyString(newPasswordValue)
+			isEmptyString(oldPasswordValue) && isEmptyString(newPasswordValue)
 		);
 	};
 
@@ -121,7 +120,7 @@ class ResetPassword extends React.PureComponent {
 	};
 
 	validateNewPassword = value =>
-		value === this.state.newPasswordValue && Gen.isEmptyString(value);
+		value === this.state.newPasswordValue && isEmptyString(value);
 
 	render() {
 		return (

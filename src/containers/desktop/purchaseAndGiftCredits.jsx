@@ -32,10 +32,17 @@ import {
 	payableCredits,
 	priceWithCurrencySymbol,
 } from 'Utils/purchaseAndGiftCreditsUtils';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getCreditsDiscountedSlabs,
+	getCreditsDiscountedDenominations,
+	getCreditsPurchaseRedirectionStatus,
+	getSupportedCurrencyForPurchaseCredit,
+	getCurrenciesMap,
+	getCurrentCurrency,
+} from 'Utils/stateUtils';
 import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
-import ImageUtils from 'Utils/imageUtils';
-import LocalStore from 'Utils/localStoreUtils';
+import { getImgixUrl } from 'Utils/imageUtils';
+import { read, write } from 'Utils/localStoreUtils';
 import { openChat } from 'Utils/chatUtils';
 import { strings } from 'Constants/strings';
 import {
@@ -66,9 +73,7 @@ class PurchaseAndGiftCredits extends Component {
 		const { onCurrencyChange, currencyCurrencyCode } = this.props;
 		this.setState({
 			clientSideRendered: true,
-			isGiftCreditProduct: LocalStore.read(
-				HEADOUT_BUY_CREDITS.IS_GIFT_CREDITS,
-			),
+			isGiftCreditProduct: read(HEADOUT_BUY_CREDITS.IS_GIFT_CREDITS),
 		});
 		trackEvent({
 			eventName: 'Select Page Viewed',
@@ -81,7 +86,7 @@ class PurchaseAndGiftCredits extends Component {
 		this.setState({
 			isGiftCreditProduct: value,
 		});
-		LocalStore.write(HEADOUT_BUY_CREDITS.IS_GIFT_CREDITS, value);
+		write(HEADOUT_BUY_CREDITS.IS_GIFT_CREDITS, value);
 	};
 
 	handleModalClick = () => {
@@ -447,7 +452,7 @@ class PurchaseAndGiftCredits extends Component {
 				<HelmetUtilities {...this.props.helmetFunctions} />
 				<div className='purchase-credits-banner-section-wrapper'>
 					<Image
-						src={ImageUtils.getImgixUrl({
+						src={getImgixUrl({
 							url: PURCHASE_AND_GIFT_CREDITS_IMAGES.BUY_CREDITS,
 						})}
 					/>
@@ -704,22 +709,18 @@ PurchaseAndGiftCredits.propTypes = {
 };
 
 const mapStateToProps = state => ({
-	creditsDiscountedSlabs: StateUtils.getCreditsDiscountedSlabs(state),
-	creditsDiscountedDenominations: StateUtils.getCreditsDiscountedDenominations(
+	creditsDiscountedSlabs: getCreditsDiscountedSlabs(state),
+	creditsDiscountedDenominations: getCreditsDiscountedDenominations(state),
+	creditsPurchaseRedirectionStatus: getCreditsPurchaseRedirectionStatus(
 		state,
 	),
-	creditsPurchaseRedirectionStatus: StateUtils.getCreditsPurchaseRedirectionStatus(
-		state,
-	),
-	supportedCurrencyCodes: StateUtils.getSupportedCurrencyForPurchaseCredit(
-		state,
-	),
-	currenciesMap: StateUtils.getCurrenciesMap(state),
+	supportedCurrencyCodes: getSupportedCurrencyForPurchaseCredit(state),
+	currenciesMap: getCurrenciesMap(state),
 	currencyCurrencyCode: ifValidCurrencyCode(
-		StateUtils.getCurrentCurrency(state),
-		StateUtils.getSupportedCurrencyForPurchaseCredit(state),
+		getCurrentCurrency(state),
+		getSupportedCurrencyForPurchaseCredit(state),
 	)
-		? StateUtils.getCurrentCurrency(state)
+		? getCurrentCurrency(state)
 		: 'USD',
 });
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import StateUtils from 'Utils/stateUtils';
+import { getProduct, getPricing, getBooking } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 /**
@@ -47,9 +47,9 @@ const makeContentBookButton = goToNextStage => Comp =>
  * @param ownProps
  */
 const mapStateToProps = (state, ownProps) => ({
-	product: StateUtils.getProduct(state, ownProps.router.query.id),
-	pricing: StateUtils.getPricing(state, ownProps.router.query.id),
-	booking: StateUtils.getBooking(state, ownProps.router.query.id),
+	product: getProduct(state, ownProps.router.query.id),
+	pricing: getPricing(state, ownProps.router.query.id),
+	booking: getBooking(state, ownProps.router.query.id),
 	location: getLocationObjectFromRouter(
 		ownProps.router.query,
 		ownProps.router.pathname,

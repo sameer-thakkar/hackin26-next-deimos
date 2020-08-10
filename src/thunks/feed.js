@@ -4,8 +4,8 @@ import {
 	receiveSafetyCategory,
 } from 'Actions/category';
 import fetch from 'Utils/fetchWrapper';
-import LogUtils from 'Utils/logUtils';
-import StateUtils from 'Utils/stateUtils';
+import { error } from 'Utils/logUtils';
+import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import { notify } from 'Components/common/notify';
 import { receiveProducts } from 'Actions/product';
@@ -14,28 +14,28 @@ import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
 } from 'Utils/fetchUtils';
-import ProductUtils from 'Utils/productUtils';
+import { ifProductIncludesSafetyDetails } from 'Utils/productUtils';
 
 export const fetchCategoryFeed = ({ categoryId, depth = 1, lang = 'en' }) => (
 	dispatch,
 	getState,
 ) => {
 	const depthParam = depth ? `&depth=${depth}` : '';
-	const currencyCode = StateUtils.getCurrentCurrency(getState());
+	const currencyCode = getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currencyCode);
 	const langParam = getApiLanguageParameter(lang);
 	const discountedFuturesParams = '&include-discounted-futures=true';
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
 	})}/api/v1/feed/category/get/${categoryId}?${depthParam}${langParam}${currencyParam}${discountedFuturesParams}`;
-	if (!StateUtils.shouldFetch(getState(), url, 10)) return Promise.resolve();
+	if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 
 	return fetch(url)
 		.then(response => response.json())
 		.then(json => {
 			// NOTE: its important that category-map goes after products & categories
 			const productMap = json.products;
-			const ifSafetyProductsExists = ProductUtils.ifProductIncludesSafetyDetails(
+			const ifSafetyProductsExists = ifProductIncludesSafetyDetails(
 				productMap,
 			);
 			if (ifSafetyProductsExists) {
@@ -57,7 +57,7 @@ export const fetchCategoryFeed = ({ categoryId, depth = 1, lang = 'en' }) => (
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 		});
 };
@@ -67,14 +67,14 @@ export const fetchCityFeed = ({ cityCode, depth = 1, lang = 'en' }) => (
 	getState,
 ) => {
 	const depthParam = depth ? `&depth=${depth}` : '';
-	const currencyCode = StateUtils.getCurrentCurrency(getState());
+	const currencyCode = getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currencyCode);
 	const langParam = getApiLanguageParameter(lang);
 	const discountedFuturesParams = '&include-discounted-futures=true';
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
 	})}/api/v1/feed/city/get/${cityCode}?${langParam}${depthParam}${currencyParam}${discountedFuturesParams}`;
-	if (!StateUtils.shouldFetch(getState(), url, 10)) return Promise.resolve();
+	if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 
 	return fetch(url)
 		.then(response => response.json())
@@ -92,7 +92,7 @@ export const fetchCityFeed = ({ cityCode, depth = 1, lang = 'en' }) => (
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 		});
 };

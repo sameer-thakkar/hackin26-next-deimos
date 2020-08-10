@@ -4,9 +4,15 @@ import { connect } from 'react-redux';
 import { List, Map } from 'immutable';
 import { changeCity } from 'Actions/city';
 import { getApiString, getBaseUrl, getWebPathString } from 'Utils/urlUtils';
-import CategoryUtils from 'Utils/categoryUtils';
-import StateUtils from 'Utils/stateUtils';
-import Gen from 'Utils/gen';
+import { getCategoryUrl } from 'Utils/categoryUtils';
+import {
+	getCategoryIdsByCityCode,
+	getSuperCategoryIdsByCityCode,
+	getCategory,
+	getCitiesMap,
+	getCategoryMap,
+} from 'Utils/stateUtils';
+import { getSanitizedCityName } from 'Utils/gen';
 import { fetchCities } from 'Thunks/city';
 import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
 import { changePage } from 'Actions/page';
@@ -46,7 +52,7 @@ export class CollectionsPageElements extends React.Component {
 		this.props.superCategories
 			.map(category => ({
 				displayText: category.get('displayName'),
-				clickUrl: `${CategoryUtils.getCategoryUrl({ category })}`,
+				clickUrl: `${getCategoryUrl({ category })}`,
 			}))
 			.toArray();
 
@@ -65,19 +71,18 @@ export const mapStateToProps = (state, ownProps) => {
 		cityCode,
 		'displayName',
 	]);
-	const categoryIds =
-		StateUtils.getCategoryIdsByCityCode(state, cityCode) || new List();
+	const categoryIds = getCategoryIdsByCityCode(state, cityCode) || new List();
 	const superCategoryIds =
-		StateUtils.getSuperCategoryIdsByCityCode(state, cityCode) || new List();
+		getSuperCategoryIdsByCityCode(state, cityCode) || new List();
 	const categories = categoryIds
-		.map(x => StateUtils.getCategory(state, x) || null)
+		.map(x => getCategory(state, x) || null)
 		.filter(x => x !== null);
 	const superCategories = superCategoryIds
-		.map(x => StateUtils.getCategory(state, x) || null)
+		.map(x => getCategory(state, x) || null)
 		.filter(x => x !== null);
 	return {
-		citiesMap: StateUtils.getCitiesMap(state),
-		categoryMap: StateUtils.getCategoryMap(state),
+		citiesMap: getCitiesMap(state),
+		categoryMap: getCategoryMap(state),
 		categories,
 		superCategories,
 		superCategoryIds,
@@ -138,7 +143,7 @@ const getMetaDescription = ({ store }) =>
 const isNoIndex = () => true;
 
 const fetchData = ({ store, params }) => {
-	const currentCityCode = Gen.getSanitizedCityName(params.city);
+	const currentCityCode = getSanitizedCityName(params.city);
 	return Promise.all([
 		store.dispatch(changePage(PAGE_TYPE.COLLECTION)),
 		store.dispatch(fetchCities()),

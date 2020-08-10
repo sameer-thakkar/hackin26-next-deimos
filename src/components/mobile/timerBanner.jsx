@@ -2,8 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Router from 'next/router';
 import moment from 'moment';
-import Gen from 'Utils/gen';
-import ClipboardUtils from 'Utils/clipboardUtils';
+import { getBannerInfo, makeTwoDigit } from 'Utils/gen';
+import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import {
 	BANNER_PLATFORM,
 	BANNER_POSITION,
@@ -12,10 +12,10 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import DangerousHTML from 'Components/common/dangerousHTML';
-import LocalStorage from 'Utils/localStoreUtils';
-import LogUtils from 'Utils/logUtils';
+import { read, write } from 'Utils/localStoreUtils';
+import { log } from 'Utils/logUtils';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
-import EnvUtils from 'Utils/envUtils';
+import { isServer } from 'Utils/envUtils';
 
 class TimerBanner extends React.Component {
 	static propTypes = {
@@ -41,7 +41,7 @@ class TimerBanner extends React.Component {
 	componentDidUpdate(prevProps) {
 		const { location, city, params, callback } = this.props;
 		if (prevProps.location !== location || prevProps.city !== city) {
-			this.bannerInfo = Gen.getBannerInfo(location, city, params);
+			this.bannerInfo = getBannerInfo(location, city, params);
 		}
 		const { onClose, isValid, platform } = this.bannerInfo;
 		// Don't want the banner if position is set to NONE or bannerInfo is invalid.
@@ -78,10 +78,10 @@ class TimerBanner extends React.Component {
 		if (!time) {
 			return null;
 		}
-		const days = Gen.makeTwoDigit(time.days());
-		const hours = Gen.makeTwoDigit(time.hours());
-		const minutes = Gen.makeTwoDigit(time.minutes());
-		const seconds = Gen.makeTwoDigit(time.seconds());
+		const days = makeTwoDigit(time.days());
+		const hours = makeTwoDigit(time.hours());
+		const minutes = makeTwoDigit(time.minutes());
+		const seconds = makeTwoDigit(time.seconds());
 		return (
 			<div className='timer-section'>
 				<div
@@ -240,12 +240,12 @@ class TimerBanner extends React.Component {
 		const { c: code, isBannerSticky = false } = this.bannerInfo;
 		switch (action) {
 			case 'COPY': {
-				ClipboardUtils.copyTextToClipboard(code, 'Coupon code copied!');
+				copyTextToClipboard(code, 'Coupon code copied!');
 				if (!isBannerSticky) this.onBannerClose();
 				break;
 			}
 			case undefined: {
-				ClipboardUtils.copyTextToClipboard(code, 'Coupon code copied!');
+				copyTextToClipboard(code, 'Coupon code copied!');
 				if (!isBannerSticky) this.onBannerClose();
 				break;
 			}
@@ -256,11 +256,11 @@ class TimerBanner extends React.Component {
 
 	handleTimeUrgencyBannerClose = () => {
 		try {
-			const storeValue = LocalStorage.read(TIMER_INFO_EXPERIMENT);
+			const storeValue = read(TIMER_INFO_EXPERIMENT);
 			storeValue.openModal = true;
-			LocalStorage.write(TIMER_INFO_EXPERIMENT, storeValue);
+			write(TIMER_INFO_EXPERIMENT, storeValue);
 		} catch (e) {
-			LogUtils.log(e);
+			log(e);
 		}
 		this.props.setShowTimerPopUp(true);
 	};
@@ -294,23 +294,19 @@ class TimerBanner extends React.Component {
 	handleBannerActionClick = (code, action) => {
 		action
 			? Router.push(action)
-			: ClipboardUtils.copyTextToClipboard(code, 'Coupon code copied!');
+			: copyTextToClipboard(code, 'Coupon code copied!');
 	};
 
 	clearTimer = () => window.clearInterval(this.timer);
 
-	bannerInfo = Gen.getBannerInfo(
+	bannerInfo = getBannerInfo(
 		this.props.location,
 		this.props.city,
 		this.props.params,
 	);
 
 	render() {
-		if (
-			EnvUtils.isServer() ||
-			this.shouldHideBanner() ||
-			!this.state.showBanner
-		) {
+		if (isServer() || this.shouldHideBanner() || !this.state.showBanner) {
 			return null;
 		}
 		const { c: code, type, d: expiryTime } = this.bannerInfo;

@@ -7,7 +7,7 @@ import Link from 'next/link';
 import withCookies from 'HOC/withCookies';
 import Heading from 'Components/common/heading';
 import ProductCardGrid from 'Components/mobile/productCardGrid';
-import Gen from 'Utils/gen';
+import { formatPriceValue } from 'Utils/gen';
 import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
 import OrderStatusSection from 'Components/mobile/orderStatusSection';
 import EmbedSvg from 'Components/common/embedSVG';
@@ -20,8 +20,14 @@ import {
 import SafeBanner from 'Components/common/safeBanner';
 import FreeTourSection from 'Components/mobile/freeTourSection';
 import NeedToKnow from 'Components/mobile/needToKnow';
-import StringUtils from 'Utils/stringUtils';
-import BookingUtils from 'Utils/bookingUtils';
+import { truncateToWord } from 'Utils/stringUtils';
+import {
+	getUserEmailFromUserFields,
+	updateBookingDateTimezone,
+	getConstructedDateTimeData,
+	getTicketDescription as getTicketDescriptionfromBookingUtils,
+	getPeopleDisplayDescription,
+} from 'Utils/bookingUtils';
 import PopUpFooter from 'Components/mobile/popUpFooter';
 import ShareExperience from 'Components/mobile/shareExperience';
 import AddToCalendar from 'Components/mobile/addToCalendar';
@@ -47,9 +53,13 @@ import {
 	isSeatmap,
 } from 'Utils/bookingFlowUtils';
 import Conditional from 'Components/common/conditional';
-import ProductUtils from 'Utils/productUtils';
+import {
+	getTourCityCode,
+	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
+	isSafetyDetailsExists,
+} from 'Utils/productUtils';
 import CashbackSection from 'Components/common/cashbackSection';
-import CategoryUtils from 'Utils/categoryUtils';
+import { isBroadwayBTTFProduct } from 'Utils/categoryUtils';
 import {
 	getEventDetails,
 	getStatusText,
@@ -69,10 +79,13 @@ import {
 	trackOrderCompletion,
 	trackPageView,
 } from 'Utils/analytics';
-import SeatmapUtils from 'Utils/seatmapUtils';
+import {
+	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
+	getPeopleDescription,
+} from 'Utils/seatmapUtils';
 import { notify } from 'Components/common/notify';
 import NonExperienceConfirmationPage from '../common/nonExperienceConfirmationPage';
-import DateUtils from 'Utils/dateUtils';
+import { getLocalTimezoneSuffix, getLocalTimezone } from 'Utils/dateUtils';
 
 class ConfirmationPage extends React.Component {
 	static propTypes = {
@@ -189,9 +202,9 @@ class ConfirmationPage extends React.Component {
 		const {
 			bookingResponse: { id: orderId },
 		} = booking;
-		const email = BookingUtils.getUserEmailFromUserFields(booking);
+		const email = getUserEmailFromUserFields(booking);
 		fetchProductList({
-			cityCode: ProductUtils.getTourCityCode(product),
+			cityCode: getTourCityCode(product),
 			params: `sort-type=${SORT_TYPE.TRENDING}`,
 		});
 		this.startApiCallTimer(orderId);
@@ -235,21 +248,21 @@ class ConfirmationPage extends React.Component {
 		const { booking, pricing, product } = this.props;
 		const { bookingLoadedFromApi } = this.state;
 		const { bookingId } = booking;
-		const isDigitalExperienceProduct = ProductUtils.isDigitalExperienceProduct(
+		const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
 			product,
 		);
 		const timezoneSuffix = isDigitalExperienceProduct
-			? DateUtils.getLocalTimezoneSuffix()
+			? getLocalTimezoneSuffix()
 			: '';
-		const targetTimezone = DateUtils.getLocalTimezone();
+		const targetTimezone = getLocalTimezone();
 		const finalBooking =
 			isDigitalExperienceProduct && bookingLoadedFromApi
-				? BookingUtils.updateBookingDateTimezone({
+				? updateBookingDateTimezone({
 						booking,
 						targetTimezone,
 				  })
 				: booking;
-		const constructedDateTimeData = BookingUtils.getConstructedDateTimeData(
+		const constructedDateTimeData = getConstructedDateTimeData(
 			finalBooking,
 			pricing,
 		);
@@ -332,17 +345,17 @@ class ConfirmationPage extends React.Component {
 		} = bookingResponse;
 		const isSeatmapProduct = isSeatmap(pricing);
 		const ticketDesc = isSeatmapProduct
-			? SeatmapUtils.getTicketDescription(booking, pricing)
-			: BookingUtils.getTicketDescription(booking, pricing);
+			? getTicketDescriptionfromSeatmapUtils(booking, pricing)
+			: getTicketDescriptionfromBookingUtils(booking, pricing);
 		const peopleDisplayDesc = isSeatmapProduct
-			? SeatmapUtils.getPeopleDescription(booking)
-			: BookingUtils.getPeopleDisplayDescription(booking);
+			? getPeopleDescription(booking)
+			: getPeopleDisplayDescription(booking);
 		const breakup = getBreakup(booking);
 		const pricePayable =
 			getPricePayable(breakup) || pricePayableClientCurrencyAmount;
 		const { localSymbol } = currency;
 		const currencyPrefix = pricePayableClientCurrencySymbol || localSymbol;
-		const price = `${currencyPrefix}${Gen.formatPriceValue(
+		const price = `${currencyPrefix}${formatPriceValue(
 			pricePayable,
 			currency,
 		)}`;
@@ -350,10 +363,7 @@ class ConfirmationPage extends React.Component {
 			<div className='ticket-details'>
 				<div className='line-one'>
 					<div className='product-name'>
-						<span>{`${StringUtils.truncateToWord(
-							productName,
-							28,
-						)}`}</span>
+						<span>{`${truncateToWord(productName, 28)}`}</span>
 					</div>
 					<div className='price-right'>
 						{price}
@@ -502,7 +512,7 @@ class ConfirmationPage extends React.Component {
 		const event = getEventDetails({ product, pricing, booking, citiesMap });
 		const shareUrl = `${getBaseUrl()}/tour/${id}/`;
 		const disableTranslate = shouldDisableTranslate({ product, params });
-		const isBroadwayProduct = CategoryUtils.isBroadwayBTTFProduct(id);
+		const isBroadwayProduct = isBroadwayBTTFProduct(id);
 		if (showNonExperiencesConfirmationPage(productTags)) {
 			if (user && isSelfCreditProduct) {
 				Router.replace(
@@ -582,7 +592,7 @@ class ConfirmationPage extends React.Component {
 						)}
 					</div>
 				</Conditional>
-				<Conditional if={ProductUtils.isSafetyDetailsExists(allTags)}>
+				<Conditional if={isSafetyDetailsExists(allTags)}>
 					<div className='safe-banner-wrapper'>
 						<SafeBanner
 							isMobile

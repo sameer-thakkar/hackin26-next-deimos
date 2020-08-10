@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 
 class PriceRangePicker extends React.PureComponent {
 	onPriceRangeClick = range => {
@@ -44,11 +44,8 @@ class PriceRangePicker extends React.PureComponent {
 		const { currency } = this.props;
 		const { min, max } = range;
 		if (!min && !max) return 'All';
-		if (!max) return `>${Gen.formatPrice(min, currency)}`;
-		return `${Gen.formatPrice(min, currency)} - ${Gen.formatPrice(
-			max,
-			currency,
-		)}`;
+		if (!max) return `>${formatPrice(min, currency)}`;
+		return `${formatPrice(min, currency)} - ${formatPrice(max, currency)}`;
 	};
 	mapPriceRangeToComp = range => {
 		const { start, end } = this.props;

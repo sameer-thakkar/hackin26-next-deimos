@@ -3,8 +3,8 @@ import moment from 'moment';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import HorizontalScroll from './horizontalScroll';
-import DateUtils from 'Utils/dateUtils';
-import PricingUtils from 'Utils/pricingUtils';
+import { localDateToJsDate, addDay, format } from 'Utils/dateUtils';
+import { getInventoriesForTuple } from 'Utils/pricingUtils';
 
 class DatePickerSmall extends React.PureComponent {
 	static propTypes = {
@@ -26,12 +26,12 @@ class DatePickerSmall extends React.PureComponent {
 			fromDate: fromDateAsString,
 			toDate: toDateAsString,
 		} = this.props.pricing;
-		const fromDate = DateUtils.localDateToJsDate(fromDateAsString);
-		const toDate = DateUtils.localDateToJsDate(toDateAsString);
-		let curDate = DateUtils.addDay(fromDate, 0);
+		const fromDate = localDateToJsDate(fromDateAsString);
+		const toDate = localDateToJsDate(toDateAsString);
+		let curDate = addDay(fromDate, 0);
 		while (curDate.getTime() < toDate.getTime()) {
 			allDates = allDates.push(curDate);
-			curDate = DateUtils.addDay(curDate, 1);
+			curDate = addDay(curDate, 1);
 		}
 		return allDates;
 	}
@@ -40,9 +40,9 @@ class DatePickerSmall extends React.PureComponent {
 		const dates = this.getAllDates();
 		return dates.map(date => {
 			const day = moment(date).format('ddd');
-			const formattedDate = DateUtils.format(date, 'yyyy-mm-dd');
+			const formattedDate = format(date, 'yyyy-mm-dd');
 			const isSelected = formattedDate === this.props.selectedDate;
-			const inventoriesForDate = PricingUtils.getInventoriesForTuple(
+			const inventoriesForDate = getInventoriesForTuple(
 				{ date: formattedDate, time: null, tourId: null },
 				this.props.pricing,
 			);

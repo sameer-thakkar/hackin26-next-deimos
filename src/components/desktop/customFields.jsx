@@ -15,14 +15,25 @@ import {
 	TextBlock as Text,
 } from '@headout/aer';
 import ChevronDown from 'Static/svg/desktop/chevronDown.svg';
-import BookingUtils from 'Utils/bookingUtils';
+import {
+	getUserEmailFromUserFields,
+	getUserFieldSubText,
+	getGiftCreditsUserField,
+	getGiftCreditsUserFieldIndexes,
+} from 'Utils/bookingUtils';
 import {
 	FIELD_NAME,
 	GIFT_CARD_USER_FIELDS,
 	PREFERRED_COUNTRIES_CODES,
 } from 'Constants/constants';
 import { checkEmail } from 'Utils/validationUtils';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getProduct,
+	getPricing,
+	getUser,
+	getUserGeoLocation,
+	getCurrentCountryCode,
+} from 'Utils/stateUtils';
 import { setUserDetails } from 'Actions/booking';
 import { identifyGuestUser, identifyUser } from 'Utils/analytics';
 import { showUserFieldsPlaceholder } from 'Utils/checkoutScreenUtils';
@@ -50,8 +61,8 @@ class CustomFields extends CustomFieldsBase {
 		const {
 			booking: { userFields: prevUserFields },
 		} = prevProps;
-		const email = BookingUtils.getUserEmailFromUserFields({ userFields });
-		const prevEmail = BookingUtils.getUserEmailFromUserFields({
+		const email = getUserEmailFromUserFields({ userFields });
+		const prevEmail = getUserEmailFromUserFields({
 			userFields: prevUserFields,
 		});
 		if (user) {
@@ -100,7 +111,7 @@ class CustomFields extends CustomFieldsBase {
 	handleBlur = ({ index, customerIndex, value, countryCode }) => {
 		const { booking, onUserDetailsChange, user } = this.props;
 		const { userFields } = booking;
-		const {showSameEmailValueError} = this.state;
+		const { showSameEmailValueError } = this.state;
 		const newUserFields = this.isPhoneField(customerIndex, index)
 			? userFields
 					.setIn(
@@ -123,17 +134,23 @@ class CustomFields extends CustomFieldsBase {
 			emailUserFieldValue === gifteeEmailUserFieldValue &&
 			!showSameEmailValueError
 		) {
-			this.setState({
-				showSameEmailValueError: true,
-			}, () => {
-				onUserDetailsChange(newUserFields);
-			});
+			this.setState(
+				{
+					showSameEmailValueError: true,
+				},
+				() => {
+					onUserDetailsChange(newUserFields);
+				},
+			);
 		} else {
-			this.setState({
-				showSameEmailValueError: false,
-			}, () => {
-				onUserDetailsChange(newUserFields);
-			});
+			this.setState(
+				{
+					showSameEmailValueError: false,
+				},
+				() => {
+					onUserDetailsChange(newUserFields);
+				},
+			);
 		}
 
 		// Identify user
@@ -193,7 +210,7 @@ class CustomFields extends CustomFieldsBase {
 			customerIndex === 0 &&
 			(showUserFieldsPlaceholder(productTags) ||
 				name === FIELD_NAME.EMAIL)
-				? BookingUtils.getUserFieldSubText({
+				? getUserFieldSubText({
 						name,
 						isGiftCreditProduct,
 						isSelfCreditProduct,
@@ -253,12 +270,11 @@ class CustomFields extends CustomFieldsBase {
 				3,
 				'value',
 			]);
-			const {showSameEmailValueError} = this.state;
+			const { showSameEmailValueError } = this.state;
 			if (
 				emailUserFieldValue &&
-				emailUserFieldValue === gifteeEmailUserFieldValue
-				&& !showSameEmailValueError
-
+				emailUserFieldValue === gifteeEmailUserFieldValue &&
+				!showSameEmailValueError
 			) {
 				this.setState({
 					showSameEmailValueError: true,
@@ -678,10 +694,10 @@ class CustomFields extends CustomFieldsBase {
 		} = this.props;
 		const onlyCustomer = userFields.size > 1;
 		const giftCardUserDetails = isGiftCreditProduct
-			? BookingUtils.getGiftCreditsUserField(userFields)
+			? getGiftCreditsUserField(userFields)
 			: userFields;
 		const giftCardUserDetailsIndex = isGiftCreditProduct
-			? BookingUtils.getGiftCreditsUserFieldIndexes(userFields)
+			? getGiftCreditsUserFieldIndexes(userFields)
 			: null;
 		const primaryCustomerFormData = giftCardUserDetails
 			.get(0)
@@ -783,12 +799,12 @@ class CustomFields extends CustomFieldsBase {
 
 const mapStateToProps = (state, ownProps) => {
 	const { id } = ownProps.router.query;
-	const product = StateUtils.getProduct(state, id);
-	const pricing = StateUtils.getPricing(state, id);
+	const product = getProduct(state, id);
+	const pricing = getPricing(state, id);
 	const booking = state.getIn(['bookings', String(id)]);
-	const user = StateUtils.getUser(state);
-	const userGeoLocation = StateUtils.getUserGeoLocation(state);
-	const currentCountryCode = StateUtils.getCurrentCountryCode(state);
+	const user = getUser(state);
+	const userGeoLocation = getUserGeoLocation(state);
+	const currentCountryCode = getCurrentCountryCode(state);
 
 	return {
 		product,

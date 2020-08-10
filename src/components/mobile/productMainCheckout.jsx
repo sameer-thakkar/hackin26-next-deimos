@@ -29,11 +29,11 @@ import BookingUserDetails from './bookingUserDetails';
 import BookingPaymentDetails from './bookingPaymentDetails';
 import Button from '../common/button';
 import WhyHeadoutStrip from './whyHeadoutStrip';
-import BookingUtils from 'Utils/bookingUtils';
+import { getPeopleSelections, isBroadwayShow } from 'Utils/bookingUtils';
 import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 import CheckoutInformationalBanner from '../common/informationalBanner';
 import { getCheckoutInfoBannerType } from 'Utils/checkoutScreenUtils';
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import { bookingFlowReplace } from 'Utils/bookingFlowUtils';
 
 class ProductMainCheckout extends ProductMainCheckoutBase {
@@ -92,12 +92,9 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		}
 		window.addEventListener('resize', this.handleResize);
 
-		const paxSelections = BookingUtils.getPeopleSelections(booking);
+		const paxSelections = getPeopleSelections(booking);
 
-		if (
-			BookingUtils.isBroadwayShow(id) &&
-			paxSelections[0].number % 2 === 1
-		) {
+		if (isBroadwayShow(id) && paxSelections[0].number % 2 === 1) {
 			bookingFlowReplace({ id });
 		}
 	}
@@ -176,7 +173,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		let cartValue;
 		if (breakup) {
 			const currency = getCurrency(breakup);
-			cartValue = Gen.formatPrice(getOriginalPrice(breakup), currency);
+			cartValue = formatPrice(getOriginalPrice(breakup), currency);
 		}
 		if (isGiftCreditProduct || isSelfCreditProduct) {
 			trackEvent({

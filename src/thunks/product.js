@@ -5,9 +5,9 @@ import {
 	requestProducts,
 } from 'Actions/product';
 import { decrementAPICount } from 'Actions/apiCount';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
-import StateUtils from 'Utils/stateUtils';
+import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
 import fetch from 'Utils/fetchWrapper';
 import { notify } from 'Components/common/notify';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
@@ -24,7 +24,7 @@ export const fetchProductCards = ({
 }) => (dispatch, getState) => {
 	if (!productIds || !productIds.length) return Promise.resolve();
 	dispatch(requestProducts({ productIds }));
-	const currencyCode = StateUtils.getCurrentCurrency(getState());
+	const currencyCode = getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currencyCode);
 	const langParam = getApiLanguageParameter(lang);
 	const discountedFuturesParams = '&include-discounted-futures=true';
@@ -41,7 +41,7 @@ export const fetchProductCards = ({
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 			dispatch(decrementAPICount());
 		});
@@ -54,15 +54,14 @@ export const fetchProduct = ({
 	req,
 	clientCurrencyCode,
 }) => (dispatch, getState) => {
-	const currencyCode =
-		StateUtils.getCurrentCurrency(getState()) || clientCurrencyCode;
+	const currencyCode = getCurrentCurrency(getState()) || clientCurrencyCode;
 	const currencyParam = getApiCurrencyParameter(currencyCode);
 	const langParam = getApiLanguageParameter(lang);
 	const discountedFuturesParams = '&include-discounted-futures=true';
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
 	})}/api/v5/tour-group/get/${id}?fetch-collection-svg=false&fetch-all-listing-prices=1${langParam}${currencyParam}&use-seatmap-prices=${useSeatmapPrices}${discountedFuturesParams}`;
-	if (!StateUtils.shouldFetch(getState(), url, 10)) return Promise.resolve();
+	if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 	dispatch(requestProduct({ id }));
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 	return fetch(url, options)
@@ -72,7 +71,7 @@ export const fetchProduct = ({
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 			dispatch(decrementAPICount());
 		});

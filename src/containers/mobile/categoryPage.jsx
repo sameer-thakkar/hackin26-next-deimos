@@ -5,9 +5,14 @@ import withCookies from 'HOC/withCookies';
 import { List } from 'immutable';
 import { changeCity } from 'Actions/city';
 import { fetchProductList } from 'Thunks/productList';
-import CategoryUtils from 'Utils/categoryUtils';
+import { getCityAndCategoryId, getApiQuery } from 'Utils/categoryUtils';
 import { getFilters, removeFilterKeys, replacePageQuery } from 'Utils/urlUtils';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getMockStore,
+	getCitiesMap,
+	getCategory,
+	getSafeCategoryIds,
+} from 'Utils/stateUtils';
 import { changePage } from 'Actions/page';
 import ProductCardInfiniteScrollWithTrust from 'Components/mobile/productCardInfiniteScrollWithTrust';
 import CategoryTopCard from 'Components/common/categoryTopCard';
@@ -385,18 +390,18 @@ const mapStateToProps = (state, ownProps) => {
 	const { location } = ownProps;
 	const { query } = ownProps.location;
 	const params = query;
-	const { cityCode, categoryId } = CategoryUtils.getCityAndCategoryId({
-		store: StateUtils.getMockStore(state),
+	const { cityCode, categoryId } = getCityAndCategoryId({
+		store: getMockStore(state),
 		location,
 		params,
 	});
 	const queryParams = location.query;
-	const apiQueryParams = CategoryUtils.getApiQuery({
-		store: StateUtils.getMockStore(state),
+	const apiQueryParams = getApiQuery({
+		store: getMockStore(state),
 		location,
 		params,
 	});
-	const citiesMap = StateUtils.getCitiesMap(state);
+	const citiesMap = getCitiesMap(state);
 	const city = citiesMap.get(cityCode);
 	const filters = getFilters(location);
 	const productIds =
@@ -424,9 +429,7 @@ const mapStateToProps = (state, ownProps) => {
 		]) || null;
 	const categoryIds =
 		state.getIn(['categories', cityCode, 'categoryIdList']) || null;
-	const category = categoryId
-		? StateUtils.getCategory(state, categoryId)
-		: null;
+	const category = categoryId ? getCategory(state, categoryId) : null;
 	const totalExperiencesWithoutFilters = state.getIn([
 		'productList',
 		cityCode,
@@ -438,7 +441,7 @@ const mapStateToProps = (state, ownProps) => {
 	const isFetching =
 		state.getIn(['productList', cityCode, apiQueryParams, 'isFetching']) ||
 		false;
-	const safeCategoryIds = StateUtils.getSafeCategoryIds(state);
+	const safeCategoryIds = getSafeCategoryIds(state);
 	return {
 		location,
 		params,

@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import EmbedSVG from './embedSVG';
-import ClipboardUtils from 'Utils/clipboardUtils';
+import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import FeedPageSVG from 'Static/svg/feed-page.svg';
 
 class CouponCodeBanner extends React.Component {
@@ -52,7 +52,7 @@ class CouponCodeBanner extends React.Component {
 	};
 
 	copyText = (code, value, text) => {
-		ClipboardUtils.copyTextToClipboard(code, text);
+		copyTextToClipboard(code, text);
 	};
 
 	showBanner = () => {

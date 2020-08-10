@@ -45,7 +45,7 @@ import {
 	getVariantFromUrl,
 } from 'Utils/urlUtils';
 import { checkIfIE } from 'Utils/browserDetectionUtils';
-import StateUtils from 'Utils/stateUtils';
+import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	BOOKING_FLOW_STAGE,
@@ -55,12 +55,12 @@ import {
 } from 'Constants/constants';
 import { fetchItineraryDetails } from 'Thunks/itinerary';
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
-import LocalStore from 'Utils/localStoreUtils';
+import { write } from 'Utils/localStoreUtils';
 import {
 	setProductTypeAsDiscountedFuture,
 	setProductTypeAsSingleVariantDiscountedFuture,
 } from 'Actions/discountedFutures';
-import Gen from 'Utils/gen';
+import { takeOutKeys } from 'Utils/gen';
 import Booking from 'Models/booking';
 
 class BookingIndexScreen extends React.Component {
@@ -404,7 +404,7 @@ class BookingIndexScreen extends React.Component {
 		let discountedFuturesTours;
 		const isDiscountedFutures = getDiscountedFuturesBoolFromUrl(location);
 		const source = getSourceFromUrl(location);
-		LocalStore.write(
+		write(
 			PLATFORM.QUERY,
 			PlatformUtils.isApps(source) ? PLATFORM.APPS : PLATFORM.WEB,
 		);
@@ -423,9 +423,7 @@ class BookingIndexScreen extends React.Component {
 			onSetSingleVariantDiscountedFutures();
 			let inventory = null;
 			const { inventoryMap } = pricing;
-			const discountedFuturesKey = Gen.takeOutKeys(
-				discountedFuturesTours,
-			)[0];
+			const discountedFuturesKey = takeOutKeys(discountedFuturesTours)[0];
 			inventoryMap.forEach(inv => {
 				if (inv.has(discountedFuturesKey)) {
 					inventory = inv.getIn([discountedFuturesKey, 0]);
@@ -477,7 +475,7 @@ class BookingIndexScreen extends React.Component {
 const mapStateToProps = (state, ownProps) => {
 	const { query: params } = ownProps.router;
 	const { id } = params;
-	const booking = StateUtils.getBooking(state, ownProps.router.query.id);
+	const booking = getBooking(state, ownProps.router.query.id);
 	const {
 		selectedDate,
 		selectedTime,
@@ -487,8 +485,8 @@ const mapStateToProps = (state, ownProps) => {
 	} = booking || new Booking();
 	return {
 		id,
-		pricing: StateUtils.getPricing(state, id),
-		product: StateUtils.getProduct(state, id),
+		pricing: getPricing(state, id),
+		product: getProduct(state, id),
 		booking,
 		selectedDate,
 		selectedTime,

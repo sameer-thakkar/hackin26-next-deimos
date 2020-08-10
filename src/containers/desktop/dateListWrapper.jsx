@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 /* Utils */
-import StateUtils from 'Utils/stateUtils';
+import { getPricing, getProduct } from 'Utils/stateUtils';
 import { isSingleDateProduct } from 'Utils/bookingFlowUtils';
 
 import HorizontalDateList from './horizontalDateList';
@@ -59,10 +59,10 @@ class DateListWrapperElem extends React.PureComponent {
 
 const mapStateToProps = (state, ownProps) => {
 	const id = ownProps.id;
-	const pricing = StateUtils.getPricing(state, id);
+	const pricing = getPricing(state, id);
 	const { inventoryStructure } = pricing;
 	return {
-		product: StateUtils.getProduct(state, id),
+		product: getProduct(state, id),
 		inventoryStructure,
 	};
 };

@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import {
 	getBillableCurrency,
 	getBillablePrice,
@@ -15,10 +15,22 @@ import {
 	getPriceSaved,
 	getWalletCreditsUsedForBooking,
 } from 'Utils/breakupUtils';
-import StringUtils from 'Utils/stringUtils';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { DISNEY_SHOWS_PRODUCT_IDS, PROFILE_TYPE } from 'Constants/constants';
-import StateUtils, { getDomainConfig } from 'Utils/stateUtils';
-import BookingUtils from 'Utils/bookingUtils';
+import {
+	getProduct,
+	getPricing,
+	getBooking,
+	getUser,
+	getSelectedDate,
+	getSelectedTime,
+	getBreakup,
+	getBreakupFetchingStatus,
+	getHost,
+	isDiscountedFutureProductType as isDiscountedFutureProductTypefromStateUtils,
+	getDomainConfig,
+} from 'Utils/stateUtils';
+import { getPeopleDisplayDescription } from 'Utils/bookingUtils';
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 
 export class BookingCardCheckout extends React.PureComponent {
@@ -43,13 +55,11 @@ export class BookingCardCheckout extends React.PureComponent {
 			return pricesWithSelections.map(priceWithSelection => {
 				const { number, type, price } = priceWithSelection;
 				return {
-					left: `${number} ${StringUtils.capitalizeFirstLetter(
-						type,
-					)}`,
-					center: `x ${Gen.formatPrice(price, currency)}`,
-					right: `${Gen.formatPrice(price * number, currency)}`,
+					left: `${number} ${capitalizeFirstLetter(type)}`,
+					center: `x ${formatPrice(price, currency)}`,
+					right: `${formatPrice(price * number, currency)}`,
 					bottom: this.showFaceValue()
-						? `Face Value ${Gen.formatPrice(
+						? `Face Value ${formatPrice(
 								this.getLtdFaceValue(price),
 								currency,
 						  )} (Per Ticket)`
@@ -62,7 +72,7 @@ export class BookingCardCheckout extends React.PureComponent {
 			return [
 				{
 					left: `${number} Nos`,
-					right: `${Gen.formatPrice(price, currency)}`,
+					right: `${formatPrice(price, currency)}`,
 				},
 			];
 		}
@@ -74,10 +84,10 @@ export class BookingCardCheckout extends React.PureComponent {
 		const { breakup, booking } = this.props;
 		const currency = getCurrency(breakup);
 		const pricePayable = getPricePayable(breakup);
-		const priceAsString = Gen.formatPrice(pricePayable, currency);
+		const priceAsString = formatPrice(pricePayable, currency);
 		const billableCurrency = getBillableCurrency(breakup);
 		const billablePrice = getBillablePrice(breakup);
-		const billablePriceAsString = Gen.formatPrice(
+		const billablePriceAsString = formatPrice(
 			billablePrice,
 			billableCurrency,
 		);
@@ -85,26 +95,21 @@ export class BookingCardCheckout extends React.PureComponent {
 		const promoCodeDiscount = getDiscount(breakup);
 		const inventoryDiscount = getInventoryDiscount(breakup);
 		const priceSaved = getPriceSaved(breakup);
-		const discountAsString = Gen.formatPrice(promoCodeDiscount, currency);
-		const priceSavedAsString = Gen.formatPrice(priceSaved, currency);
-		const inventoryDiscountAsString = Gen.formatPrice(
+		const discountAsString = formatPrice(promoCodeDiscount, currency);
+		const priceSavedAsString = formatPrice(priceSaved, currency);
+		const inventoryDiscountAsString = formatPrice(
 			inventoryDiscount,
 			currency,
 		);
 		const { localSymbol } = billableCurrency;
 		const cashbackAmount = getCashbackAmount(breakup);
-		const cashbackAsString = Gen.formatPrice(cashbackAmount, currency);
+		const cashbackAsString = formatPrice(cashbackAmount, currency);
 		const walletCreditsUsed = getWalletCreditsUsedForBooking(breakup);
-		const walletCreditsAsString = Gen.formatPrice(
-			walletCreditsUsed,
-			currency,
-		);
-		const peopleDisplayDesc = BookingUtils.getPeopleDisplayDescription(
-			booking,
-		);
+		const walletCreditsAsString = formatPrice(walletCreditsUsed, currency);
+		const peopleDisplayDesc = getPeopleDisplayDescription(booking);
 		const originalPrice = getOriginalPrice(breakup);
-		const originalPriceAsString = Gen.formatPrice(originalPrice, currency);
-		const creditAndPurchaseDiscount = Gen.formatPrice(
+		const originalPriceAsString = formatPrice(originalPrice, currency);
+		const creditAndPurchaseDiscount = formatPrice(
 			cashbackAmount - pricePayable,
 			currency,
 		);
@@ -139,7 +144,7 @@ export class BookingCardCheckout extends React.PureComponent {
 		return extraChargesList
 			? extraChargesList.map((item, index) => {
 					const { name: itemName, value } = item;
-					const valueAsString = Gen.formatPrice(value, currency);
+					const valueAsString = formatPrice(value, currency);
 					return (
 						<div className='breakup-item' key={`extra-${index}`}>
 							<span className='breakup-item-left'>
@@ -176,17 +181,17 @@ export class BookingCardCheckout extends React.PureComponent {
 
 export const mapStateToProps = (state, ownProps) => {
 	const { id } = ownProps.router.query;
-	const product = StateUtils.getProduct(state, id);
-	const pricing = StateUtils.getPricing(state, id);
-	const booking = StateUtils.getBooking(state, id);
-	const user = StateUtils.getUser(state);
-	const selectedDate = StateUtils.getSelectedDate(state, id);
-	const selectedTime = StateUtils.getSelectedTime(state, id);
-	const breakup = StateUtils.getBreakup(state, id);
-	const fetchingStatus = StateUtils.getBreakupFetchingStatus(state, id);
-	const host = StateUtils.getHost(state);
+	const product = getProduct(state, id);
+	const pricing = getPricing(state, id);
+	const booking = getBooking(state, id);
+	const user = getUser(state);
+	const selectedDate = getSelectedDate(state, id);
+	const selectedTime = getSelectedTime(state, id);
+	const breakup = getBreakup(state, id);
+	const fetchingStatus = getBreakupFetchingStatus(state, id);
+	const host = getHost(state);
 	const showCashbackInfo = getDomainConfig(state, ['showCashbackInfo']);
-	const isDiscountedFutureProductType = StateUtils.isDiscountedFutureProductType(
+	const isDiscountedFutureProductType = isDiscountedFutureProductTypefromStateUtils(
 		state,
 	);
 	return {

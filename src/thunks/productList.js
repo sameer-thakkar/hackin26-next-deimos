@@ -1,7 +1,7 @@
-import StateUtils from 'Utils/stateUtils';
+import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
 import { decrementAPICount } from 'Actions/apiCount';
 import fetch from 'Utils/fetchWrapper';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import { notify } from 'Components/common/notify';
 import { receiveProductList, requestProductList } from 'Actions/product';
@@ -20,7 +20,7 @@ export const fetchProductList = ({
 	lang = 'en',
 	req,
 }) => (dispatch, getState) => {
-	const currencyCode = StateUtils.getCurrentCurrency(getState());
+	const currencyCode = getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currencyCode);
 	const langParam = getApiLanguageParameter(lang);
 	const discountedFuturesParams = '&include-discounted-futures=true';
@@ -30,7 +30,7 @@ export const fetchProductList = ({
 		: `${getApiCDNBaseUrl({
 				state: getState(),
 		  })}/api/v5/tour-group/list-by/city/${cityCode}?${params}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${discountedFuturesParams}`;
-	if (!StateUtils.shouldFetch(getState(), url, 10)) return Promise.resolve();
+	if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 	dispatch(requestProductList({ cityCode, params }));
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 	return fetch(url, options)
@@ -48,7 +48,7 @@ export const fetchProductList = ({
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			dispatch(decrementAPICount());
 			notify.showNetworkError(err);
 		});

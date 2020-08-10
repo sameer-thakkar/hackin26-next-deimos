@@ -3,9 +3,9 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import Router from 'next/router';
 import moment from 'moment';
-import Gen from 'Utils/gen';
+import { getBannerInfo, makeTwoDigit } from 'Utils/gen';
 import EmbedSVG from '../common/embedSVG';
-import ClipboardUtils from 'Utils/clipboardUtils';
+import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import { strings } from 'Constants/strings';
 import {
 	BANNER_PLATFORM,
@@ -13,7 +13,7 @@ import {
 	BANNER_TYPES,
 } from 'Constants/constants';
 import DangerousHTML from '../common/dangerousHTML';
-import EnvUtils from 'Utils/envUtils';
+import { isServer } from 'Utils/envUtils';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 import FeedPageSvg from 'Static/svg/feed-page.svg';
 
@@ -119,7 +119,7 @@ class TimerBanner extends React.Component {
 	componentDidUpdate(prevProps) {
 		const { location, city, params } = this.props;
 		if (prevProps.location !== location || prevProps.city !== city) {
-			this.bannerInfo = Gen.getBannerInfo(location, city, params);
+			this.bannerInfo = getBannerInfo(location, city, params);
 		}
 	}
 
@@ -221,10 +221,10 @@ class TimerBanner extends React.Component {
 	};
 
 	getTimerHTML = time => {
-		const days = time && Gen.makeTwoDigit(time.days());
-		const hours = time && Gen.makeTwoDigit(time.hours());
-		const minutes = time && Gen.makeTwoDigit(time.minutes());
-		const seconds = time && Gen.makeTwoDigit(time.seconds());
+		const days = time && makeTwoDigit(time.days());
+		const hours = time && makeTwoDigit(time.hours());
+		const minutes = time && makeTwoDigit(time.minutes());
+		const seconds = time && makeTwoDigit(time.seconds());
 		return (
 			<TimerSection className='time-remaining'>
 				<div
@@ -312,7 +312,7 @@ class TimerBanner extends React.Component {
 		}
 	};
 
-	bannerInfo = Gen.getBannerInfo(
+	bannerInfo = getBannerInfo(
 		this.props.location,
 		this.props.city,
 		this.props.params,
@@ -322,12 +322,12 @@ class TimerBanner extends React.Component {
 		const { c: code, isBannerSticky = false } = this.bannerInfo;
 		switch (action) {
 			case 'COPY': {
-				ClipboardUtils.copyTextToClipboard(code, 'Coupon code copied!');
+				copyTextToClipboard(code, 'Coupon code copied!');
 				if (!isBannerSticky) this.onBannerClose();
 				break;
 			}
 			case undefined: {
-				ClipboardUtils.copyTextToClipboard(code, 'Coupon code copied!');
+				copyTextToClipboard(code, 'Coupon code copied!');
 				if (!isBannerSticky) this.onBannerClose();
 				break;
 			}
@@ -339,7 +339,7 @@ class TimerBanner extends React.Component {
 		switch (action) {
 			case 'COPY': {
 				const { c: code } = this.bannerInfo;
-				ClipboardUtils.copyTextToClipboard(code, 'Coupon code copied!');
+				copyTextToClipboard(code, 'Coupon code copied!');
 				break;
 			}
 			default:
@@ -356,7 +356,7 @@ class TimerBanner extends React.Component {
 	};
 
 	render() {
-		if (EnvUtils.isServer() || this.shouldHideBanner()) {
+		if (isServer() || this.shouldHideBanner()) {
 			return null;
 		}
 		const { onClose, isValid, platform } = this.bannerInfo;

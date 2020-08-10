@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import KeyUtils from 'Utils/keyUtils';
+import { getGoogleAppClientId } from 'Utils/keyUtils';
 
 import embedScript from './embedScript';
-import StateUtils, { showGoogleLoginButton } from 'Utils/stateUtils';
+import { getHost, showGoogleLoginButton } from 'Utils/stateUtils';
 import { connect } from 'react-redux';
 
 class GoogleAuth extends React.Component {
@@ -32,7 +32,7 @@ class GoogleAuth extends React.Component {
 		}
 		window.gapi.load('auth2', () => {
 			window.gapi.auth2.init({
-				client_id: KeyUtils.getGoogleAppClientId(),
+				client_id: getGoogleAppClientId(),
 			});
 		});
 	};
@@ -43,7 +43,7 @@ class GoogleAuth extends React.Component {
 }
 
 const mapStateToProps = state => ({
-	host: StateUtils.getHost(state),
+	host: getHost(state),
 	showGoogleLogin: showGoogleLoginButton(state),
 });
 

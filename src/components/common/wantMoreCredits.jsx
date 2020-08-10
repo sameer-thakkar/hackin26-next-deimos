@@ -1,11 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EnvUtils from 'Utils/envUtils';
+import { isServer } from 'Utils/envUtils';
 import EmbedSvg from './embedSVG';
 import { getBaseUrl } from 'Utils/urlUtils';
-import ClipboardUtils from 'Utils/clipboardUtils';
+import { copyTextToClipboard } from 'Utils/clipboardUtils';
 
-if (!EnvUtils.isServer()) {
+if (!isServer()) {
 	require('Less/common/want-more-credits.less');
 }
 
@@ -56,9 +56,7 @@ class WantMoreCredits extends React.Component {
 							</a>
 							<div
 								className='block credits-more-text'
-								onClick={() =>
-									ClipboardUtils.copyTextToClipboard(shareUrl)
-								}
+								onClick={() => copyTextToClipboard(shareUrl)}
 							>
 								<div className='svg'>
 									<EmbedSvg

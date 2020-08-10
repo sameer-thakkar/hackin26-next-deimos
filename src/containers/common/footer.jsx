@@ -11,7 +11,13 @@ import {
 	POWERED_BY_HEADOUT,
 	TOP_PERFORMING_CITIES,
 } from 'Constants/constants';
-import StateUtils, {
+import {
+	getHost,
+	getUserLandingUrl,
+	getDiscoverableCityCodes,
+	getCurrentPage,
+	getCurrentCityCode,
+	getCurrentLanguageCode,
 	getDomainConfig,
 	getDomainLogoConfig,
 } from 'Utils/stateUtils';
@@ -289,12 +295,12 @@ class FooterElements extends React.Component {
 
 const mapStateToProps = state => ({
 	city: state.get('city'),
-	host: StateUtils.getHost(state),
-	landingUrl: StateUtils.getUserLandingUrl(state),
-	cityCodes: StateUtils.getDiscoverableCityCodes(state),
-	currentPage: StateUtils.getCurrentPage(state),
-	currentCityCode: StateUtils.getCurrentCityCode(state),
-	languageCode: StateUtils.getCurrentLanguageCode(state),
+	host: getHost(state),
+	landingUrl: getUserLandingUrl(state),
+	cityCodes: getDiscoverableCityCodes(state),
+	currentPage: getCurrentPage(state),
+	currentCityCode: getCurrentCityCode(state),
+	languageCode: getCurrentLanguageCode(state),
 	logo: getDomainLogoConfig(state),
 	showCitiesList: getDomainConfig(state, ['showCitiesList']),
 	showFooter: getDomainConfig(state, ['showFooter']),

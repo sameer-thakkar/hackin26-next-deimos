@@ -1,9 +1,9 @@
 import { List } from 'immutable';
 import fetch from 'Utils/fetchWrapper';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import { notify } from 'Components/common/notify';
-import StateUtils from 'Utils/stateUtils';
+import { shouldFetch } from 'Utils/stateUtils';
 import { receiveLanguages, requestLanguages } from 'Actions/language';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
@@ -11,7 +11,7 @@ export const fetchLanguages = () => (dispatch, getState) => {
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
 	})}/api/v1/language/list`;
-	if (!StateUtils.shouldFetch(getState(), url, 120)) return Promise.resolve();
+	if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 	dispatch(requestLanguages());
 
@@ -22,7 +22,7 @@ export const fetchLanguages = () => (dispatch, getState) => {
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 		});
 };

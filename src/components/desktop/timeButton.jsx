@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import DateUtils from 'Utils/dateUtils';
+import { getHumanReadableTime } from 'Utils/dateUtils';
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
 
 class TimeButton extends React.PureComponent {
@@ -27,9 +27,7 @@ class TimeButton extends React.PureComponent {
 				<span className={`time ${isActive ? 'active' : ''}`}>
 					{timeSlot === FLEXIBLE_START_TIME
 						? 'Flexible entry'
-						: DateUtils.getHumanReadableTime(
-								timeSlot,
-						  ).toUpperCase()}
+						: getHumanReadableTime(timeSlot).toUpperCase()}
 				</span>
 			</div>
 		);

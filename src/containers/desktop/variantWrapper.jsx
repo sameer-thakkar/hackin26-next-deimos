@@ -19,17 +19,28 @@ import {
 	FLEXIBLE_START_TIME,
 	PRODUCT_TAG_TYPE,
 } from 'Constants/constants';
-import StateUtils from 'Utils/stateUtils';
-import DateUtils from 'Utils/dateUtils';
-import LogUtils from 'Utils/logUtils';
-import PricingUtils from 'Utils/pricingUtils';
+import {
+	getSelectedDate,
+	getSelectedTime,
+	getVariantOrdering,
+	getPricing,
+	getHost,
+} from 'Utils/stateUtils';
+import {
+	compareTime,
+	format,
+	localDateToJsDate,
+	getHumanReadableTime,
+} from 'Utils/dateUtils';
+import { log } from 'Utils/logUtils';
+import { getPriceTag } from 'Utils/pricingUtils';
 import {
 	bookingFlowPush,
 	getDiscountedFuturesTours,
 	getFirstAvailableTimeAcrossVariants,
 	getFlexiTours,
 } from 'Utils/bookingFlowUtils';
-import Gen from 'Utils/gen';
+import { takeOutKeys, removeSubArrayFromArray } from 'Utils/gen';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 class VariantWrapper extends React.Component {
@@ -107,7 +118,7 @@ class VariantWrapper extends React.Component {
 				variantId,
 			});
 		} else {
-			LogUtils.log('Time not selected!');
+			log('Time not selected!');
 		}
 	};
 
@@ -146,11 +157,7 @@ class VariantWrapper extends React.Component {
 				]);
 				nextAvailableTime = availableTime;
 				if (
-					DateUtils.compareTime(
-						availableTime,
-						selectedTime,
-						selectedDate,
-					) ||
+					compareTime(availableTime, selectedTime, selectedDate) ||
 					date !== selectedDate ||
 					selectedTime === FLEXIBLE_START_TIME
 				) {
@@ -164,11 +171,7 @@ class VariantWrapper extends React.Component {
 		});
 		if (
 			nextAvailableDate === selectedDate &&
-			!DateUtils.compareTime(
-				nextAvailableTime,
-				selectedTime,
-				selectedDate,
-			) &&
+			!compareTime(nextAvailableTime, selectedTime, selectedDate) &&
 			selectedTime !== FLEXIBLE_START_TIME
 		) {
 			nextAvailableTime = '';
@@ -196,13 +199,11 @@ class VariantWrapper extends React.Component {
 			const nextAvailableJsTime = nextAvailableTime;
 			const nextAvailableJsDate = nextAvailableDate;
 			if (nextAvailableTime && nextAvailableDate) {
-				nextAvailableDate = DateUtils.format(
-					DateUtils.localDateToJsDate(nextAvailableDate),
+				nextAvailableDate = format(
+					localDateToJsDate(nextAvailableDate),
 					'ddd, mmm dd',
 				);
-				nextAvailableTime = DateUtils.getHumanReadableTime(
-					nextAvailableTime,
-				);
+				nextAvailableTime = getHumanReadableTime(nextAvailableTime);
 				return {
 					nextAvailableDate,
 					nextAvailableTime,
@@ -226,12 +227,12 @@ class VariantWrapper extends React.Component {
 	) => {
 		// Todo: Fix this. This function can be simplified now since we no longer need to sort these.
 		const { inventoryMap, inventoryMapByDateTime, tourMap } = pricing;
-		const allTourKeys = tourMap ? Gen.takeOutKeys(tourMap) : [];
+		const allTourKeys = tourMap ? takeOutKeys(tourMap) : [];
 		const availableVariants = [];
 		let unavailableVariants = [];
 		const discountedFuturesTours = getDiscountedFuturesTours(tourMap);
-		const discountedFuturesKeys = Gen.takeOutKeys(discountedFuturesTours);
-		const allKeys = Gen.removeSubArrayFromArray(
+		const discountedFuturesKeys = takeOutKeys(discountedFuturesTours);
+		const allKeys = removeSubArrayFromArray(
 			allTourKeys,
 			discountedFuturesKeys,
 		);
@@ -240,7 +241,7 @@ class VariantWrapper extends React.Component {
 			if (selectedTime === FLEXIBLE_START_TIME) {
 				const flexiTours = getFlexiTours(tourMap);
 				const tourIdsWithFlexibleTime = flexiTours
-					? Gen.takeOutKeys(flexiTours)
+					? takeOutKeys(flexiTours)
 					: [];
 				datedInventory
 					.filter(
@@ -507,12 +508,12 @@ class VariantWrapper extends React.Component {
 		} else if (a.isAvailable && b.isAvailable) {
 			// Both Available case: Sort by price
 			const { currency, priceProfileMap } = this.props.pricing;
-			const { price: priceOfA } = PricingUtils.getPriceTag(
+			const { price: priceOfA } = getPriceTag(
 				a.inventory,
 				priceProfileMap,
 				currency,
 			);
-			const { price: priceOfB } = PricingUtils.getPriceTag(
+			const { price: priceOfB } = getPriceTag(
 				b.inventory,
 				priceProfileMap,
 				currency,
@@ -561,11 +562,11 @@ class VariantWrapper extends React.Component {
 const mapStateToProps = (state, ownProps) => ({
 	id: ownProps.id,
 	params: ownProps.router.query,
-	selectedDate: StateUtils.getSelectedDate(state, ownProps.id),
-	selectedTime: StateUtils.getSelectedTime(state, ownProps.id),
-	variantOrdering: StateUtils.getVariantOrdering(state, ownProps.id),
-	pricing: StateUtils.getPricing(state, ownProps.id),
-	host: StateUtils.getHost(state),
+	selectedDate: getSelectedDate(state, ownProps.id),
+	selectedTime: getSelectedTime(state, ownProps.id),
+	variantOrdering: getVariantOrdering(state, ownProps.id),
+	pricing: getPricing(state, ownProps.id),
+	host: getHost(state),
 });
 
 const mapDispatchToProps = dispatch => ({

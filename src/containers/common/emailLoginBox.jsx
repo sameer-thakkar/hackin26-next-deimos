@@ -10,7 +10,7 @@ import { checkEmail } from 'Utils/validationUtils';
 import { requestEmailLoginLink } from 'Thunks/user';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
-import StateUtils from 'Utils/stateUtils';
+import { getHost } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 class EmailLoginBoxSection extends React.Component {
@@ -92,7 +92,7 @@ EmailLoginBoxSection.propTypes = {
 };
 
 const mapStateToProps = state => ({
-	host: StateUtils.getHost(state),
+	host: getHost(state),
 });
 
 const mapDispatchToProps = {

@@ -26,7 +26,7 @@ import {
 	bookingFlowReplace,
 	resetBookingFlow,
 } from 'Utils/bookingFlowUtils';
-import LogUtils from 'Utils/logUtils';
+import { warn, error } from 'Utils/logUtils';
 import {
 	BOOKING_FLOW_STAGE,
 	MICROAUTH_EVENT,
@@ -39,7 +39,11 @@ import {
 	parseValidatedAmount,
 } from 'Utils/validationUtils';
 import Conditional from 'Components/common/conditional';
-import BookingUtils from 'Utils/bookingUtils';
+import {
+	getMicroauthDetails,
+	getBookingStage,
+	getMicroauthVerificationStatus,
+} from 'Utils/bookingUtils';
 import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
 import { setBookingFlowVariablesInDataLayer } from 'Utils/analytics';
 
@@ -60,9 +64,7 @@ class MicroauthPage extends React.Component {
 	static getDerivedStateFromProps(props, state) {
 		const { booking } = props;
 		if (!state.microauthFailed && booking) {
-			const { remainingAttempts } = BookingUtils.getMicroauthDetails(
-				booking,
-			);
+			const { remainingAttempts } = getMicroauthDetails(booking);
 			return {
 				microauthFailed: !remainingAttempts,
 			};
@@ -84,7 +86,7 @@ class MicroauthPage extends React.Component {
 			fetchItineraryDetails,
 			setBookingStage,
 		} = this.props;
-		if (booking && BookingUtils.getBookingStage(booking)) {
+		if (booking && getBookingStage(booking)) {
 			const { id } = booking;
 			changeStageToMicroauth(id, setBookingStage);
 			this.checkMicroauthStatus();
@@ -105,7 +107,7 @@ class MicroauthPage extends React.Component {
 		}
 		const { microauthFailed, microauthAmount } = this.state;
 		const { id } = booking;
-		const microauthVerificationStatus = BookingUtils.getMicroauthVerificationStatus(
+		const microauthVerificationStatus = getMicroauthVerificationStatus(
 			booking,
 		);
 
@@ -120,10 +122,10 @@ class MicroauthPage extends React.Component {
 				id: microauthTransactionId,
 				status,
 				remainingAttempts,
-			} = BookingUtils.getMicroauthDetails(booking);
+			} = getMicroauthDetails(booking);
 			const {
 				remainingAttempts: prevRemainingAttempts,
-			} = BookingUtils.getMicroauthDetails(prevProps.booking);
+			} = getMicroauthDetails(prevProps.booking);
 			const { success, msg } = microauthVerificationStatus;
 			if (success && msg) {
 				if (status !== MICROAUTH_STATUS.VERIFIED) {
@@ -157,7 +159,7 @@ class MicroauthPage extends React.Component {
 					'error',
 					8000,
 				);
-				LogUtils.warn(msg);
+				warn(msg);
 				sendMicroauthEvent({
 					booking,
 					eventName: MICROAUTH_EVENT.FAILED,
@@ -202,7 +204,7 @@ class MicroauthPage extends React.Component {
 
 	onVerificationError = err => {
 		notify.show('Please try again in some time', 'error', 3000);
-		LogUtils.error(err);
+		error(err);
 		this.setState({ isVerifying: false });
 	};
 
@@ -215,10 +217,9 @@ class MicroauthPage extends React.Component {
 		} = this.props;
 		const { storeHasData } = this.state;
 		const { id, stage } = booking;
-		const {
-			id: microauthTransactionId,
-			status,
-		} = BookingUtils.getMicroauthDetails(booking);
+		const { id: microauthTransactionId, status } = getMicroauthDetails(
+			booking,
+		);
 
 		if (
 			!storeHasData &&
@@ -255,7 +256,7 @@ class MicroauthPage extends React.Component {
 
 	handleBlur = amount => {
 		const { booking } = this.props;
-		const { scale } = BookingUtils.getMicroauthDetails(booking);
+		const { scale } = getMicroauthDetails(booking);
 		if (amount && isValidAmount(amount)) {
 			this.setState({
 				microauthAmount: parseValidatedAmount(amount, scale),
@@ -273,7 +274,7 @@ class MicroauthPage extends React.Component {
 		const pricePayable =
 			getPricePayable(getBreakup(booking)) ||
 			pricePayableClientCurrencyAmount;
-		const microauthDetails = BookingUtils.getMicroauthDetails(booking);
+		const microauthDetails = getMicroauthDetails(booking);
 		const { id: microauthTransactionId, scale } = microauthDetails;
 		if (!isVerifying) {
 			if (
@@ -319,7 +320,7 @@ class MicroauthPage extends React.Component {
 		}
 		const { booking, product, pricing } = this.props;
 		const { id } = booking;
-		const microauthDetails = BookingUtils.getMicroauthDetails(booking);
+		const microauthDetails = getMicroauthDetails(booking);
 		const {
 			id: microauthTransactionId,
 			maxAttempts,

@@ -2,8 +2,11 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
-import BookingUtils from 'Utils/bookingUtils';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getTicketDescription,
+	getConstructedDateTimeData,
+} from 'Utils/bookingUtils';
+import { getProduct, getPricing, getBooking } from 'Utils/stateUtils';
 /* Const */
 import LSpan from '../common/localizedTags/localizedSpan';
 
@@ -15,13 +18,10 @@ class BookingSummaryElements extends React.Component {
 	};
 	getProductName = () => this.props.product.get('name');
 	getTicketDesc = () =>
-		BookingUtils.getTicketDescription(
-			this.props.booking,
-			this.props.pricing,
-		);
+		getTicketDescription(this.props.booking, this.props.pricing);
 	getDateTime = () => {
 		const { booking, pricing } = this.props;
-		const constructedDateTimeData = BookingUtils.getConstructedDateTimeData(
+		const constructedDateTimeData = getConstructedDateTimeData(
 			booking,
 			pricing,
 		);
@@ -47,9 +47,9 @@ class BookingSummaryElements extends React.Component {
 }
 
 const mapStateToProps = (state, ownProps) => ({
-	product: StateUtils.getProduct(state, ownProps.router.query.id),
-	pricing: StateUtils.getPricing(state, ownProps.router.query.id),
-	booking: StateUtils.getBooking(state, ownProps.router.query.id),
+	product: getProduct(state, ownProps.router.query.id),
+	pricing: getPricing(state, ownProps.router.query.id),
+	booking: getBooking(state, ownProps.router.query.id),
 });
 
 const BookingSummary = withRouter(

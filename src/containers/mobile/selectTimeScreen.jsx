@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import StateUtils from 'Utils/stateUtils';
+import { getProduct, getPricing, getBooking } from 'Utils/stateUtils';
 import {
 	bookingFlowReplace,
 	getBookingFlowRoute,
@@ -115,14 +115,13 @@ const mapStateToProps = (state, ownProps) => {
 	const { query, pathname, asPath } = ownProps.router;
 	const { id } = query;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const product = StateUtils.getProduct(state, id);
-	const pricing = StateUtils.getPricing(state, id);
-	const booking = StateUtils.getBooking(state, id);
-	const {
-		selectedDate,
-		selectedTourId,
-		selectedTime,
-	} = StateUtils.getBooking(state, id);
+	const product = getProduct(state, id);
+	const pricing = getPricing(state, id);
+	const booking = getBooking(state, id);
+	const { selectedDate, selectedTourId, selectedTime } = getBooking(
+		state,
+		id,
+	);
 	return {
 		id,
 		params: query,

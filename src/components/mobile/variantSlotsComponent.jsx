@@ -1,7 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import DangerousHTML from '../common/dangerousHTML';
-import TimeSlotUtils from 'Utils/timeSlotUtils';
+import {
+	hasDiscount,
+	formatOriginalPrice,
+	formatPrice,
+	getDiscountText,
+} from 'Utils/timeSlotUtils';
 import { INVENTORY_TYPE } from 'Constants/constants';
 import ReadMore from './readMore';
 
@@ -73,17 +78,15 @@ export default class VariantSlotsComponent extends React.Component {
 	getTimeSlotPriceTag = timeSlot => (
 		<div className='time-slot-price-tag-wrapper'>
 			<div className='time-slot-prices'>
-				{TimeSlotUtils.hasDiscount(timeSlot) ? (
+				{hasDiscount(timeSlot) ? (
 					<span className='time-slot-original-price'>
-						{TimeSlotUtils.formatOriginalPrice(timeSlot)}
+						{formatOriginalPrice(timeSlot)}
 					</span>
 				) : null}
-				<span className='time-slot-price'>
-					{TimeSlotUtils.formatPrice(timeSlot)}
-				</span>
+				<span className='time-slot-price'>{formatPrice(timeSlot)}</span>
 			</div>
 			<div className='time-slot-discount'>
-				<span>{TimeSlotUtils.getDiscountText(timeSlot)}</span>
+				<span>{getDiscountText(timeSlot)}</span>
 			</div>
 		</div>
 	);

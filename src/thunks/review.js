@@ -4,9 +4,9 @@ import {
 	requestReviews,
 } from 'Actions/review';
 import { decrementAPICount } from 'Actions/apiCount';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
-import StateUtils from 'Utils/stateUtils';
+import { shouldFetch } from 'Utils/stateUtils';
 import fetch from 'Utils/fetchWrapper';
 import { notify } from 'Components/common/notify';
 import { SORT_TYPE } from 'Constants/constants';
@@ -28,7 +28,7 @@ export const fetchReviewsByTgid = ({ tgId, limit = 20, filterType = '' }) => (
 	})}/api/v2/review/tour-group/id/${tgId}?sort-type=${
 		SORT_TYPE.CHRONOLOGICAL
 	}&sort-order=DESC&limit=${limit}&filter-type=${filterType}`;
-	if (!StateUtils.shouldFetch(getState(), url, 10)) return Promise.resolve();
+	if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 
 	dispatch(requestReviews({ tgId, filterType }));
 
@@ -41,7 +41,7 @@ export const fetchReviewsByTgid = ({ tgId, limit = 20, filterType = '' }) => (
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 			dispatch(decrementAPICount());
 		});
@@ -56,7 +56,7 @@ export const fetchReviewsByCategoryId = ({
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
 	})}/api/v2/review/category/id/${categoryId}${params}`;
-	if (!StateUtils.shouldFetch(getState(), url, 10)) return Promise.resolve();
+	if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 
 	dispatch(requestReviews({ categoryId, filterType }));
 
@@ -74,7 +74,7 @@ export const fetchReviewsByCategoryId = ({
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 			dispatch(decrementAPICount());
 		});

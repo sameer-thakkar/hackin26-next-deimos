@@ -1,10 +1,10 @@
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import { DATA_SOURCE_TYPE, STORE_ENTITY_TYPE } from 'Constants/constants';
 import fetch from 'Utils/fetchWrapper';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { notify } from 'Components/common/notify';
-import LocalStorage from 'Utils/localStoreUtils';
-import SvgUtils from 'Utils/svgUtils';
+import { read, write } from 'Utils/localStoreUtils';
+import { cleanSeatMapSvg } from 'Utils/svgUtils';
 import { receiveSeatingSVG, requestSeatingSVG } from 'Actions/booking';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
@@ -13,7 +13,7 @@ export const fetchSeatingSVG = ({ id, svgUrl }) => dispatch => {
 
 	let storeResponseAvailable = false;
 
-	const svgData = LocalStorage.read(`${STORE_ENTITY_TYPE.SEAT_SVG}${id}`);
+	const svgData = read(`${STORE_ENTITY_TYPE.SEAT_SVG}${id}`);
 	if (svgData) {
 		dispatch(
 			receiveSeatingSVG({
@@ -37,17 +37,15 @@ export const fetchSeatingSVG = ({ id, svgUrl }) => dispatch => {
 	return fetch(url, { credentials: 'same-origin' })
 		.then(response => response.text())
 		.then(text => {
-			LocalStorage.write(`${STORE_ENTITY_TYPE.SEAT_SVG}${id}`, text);
+			write(`${STORE_ENTITY_TYPE.SEAT_SVG}${id}`, text);
 			if (!storeResponseAvailable) {
 				dispatch(decrementAPICount());
 			}
-			dispatch(
-				receiveSeatingSVG({ id, svg: SvgUtils.cleanSeatMapSvg(text) }),
-			);
+			dispatch(receiveSeatingSVG({ id, svg: cleanSeatMapSvg(text) }));
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			if (!storeResponseAvailable) {
 				dispatch(decrementAPICount());
 			}

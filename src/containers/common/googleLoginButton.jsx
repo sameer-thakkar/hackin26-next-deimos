@@ -5,16 +5,16 @@ import withCookies from 'HOC/withCookies';
 import { fetchUserDetails, submitGoogleAuthToken } from 'Thunks/user';
 import EmbedSvg from 'Components/common/embedSVG';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { notify } from 'Components/common/notify';
 import { strings } from 'Constants/strings';
 import { trackEvent } from 'Utils/analytics';
 import { LOGIN_EVENT, LOGIN_TYPE } from 'Constants/constants';
-import StateUtils, { showGoogleLoginButton } from 'Utils/stateUtils';
+import { getHost, showGoogleLoginButton } from 'Utils/stateUtils';
 import Conditional from 'Components/common/conditional';
 import GoogleAuth from 'Components/common/googleAuth';
 import embedScript from 'Components/common/embedScript';
-import KeyUtils from 'Utils/keyUtils';
+import { getGoogleAppClientId } from 'Utils/keyUtils';
 import SignInSvg from 'Static/svg/sign-in.svg';
 
 class GoogleLoginButtonElements extends React.Component {
@@ -89,7 +89,7 @@ class GoogleLoginButtonElements extends React.Component {
 
 		window.gapi.load('auth2', () => {
 			window.gapi.auth2.init({
-				client_id: KeyUtils.getGoogleAppClientId(),
+				client_id: getGoogleAppClientId(),
 			});
 
 			this.setState({ loading: false });
@@ -121,7 +121,7 @@ class GoogleLoginButtonElements extends React.Component {
 	handleFailure = error => {
 		this.setState({ isProcessing: false });
 		if (error) {
-			LogUtils.error(error);
+			error(error);
 			notify.showNetworkError(error);
 		}
 		trackEvent({
@@ -155,7 +155,7 @@ class GoogleLoginButtonElements extends React.Component {
 }
 
 const mapStateToProps = state => ({
-	host: StateUtils.getHost(state),
+	host: getHost(state),
 	showGoogleLogin: showGoogleLoginButton(state),
 });
 

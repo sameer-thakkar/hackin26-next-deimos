@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import Link from 'next/link';
 import styled from 'styled-components';
 import { getBaseUrl } from 'Utils/urlUtils';
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import EmbedSVG from '../common/embedSVG';
 import { strings } from 'Constants/strings';
 import GiftWrapperSVG from 'Static/svg/giftWrapper.svg';
@@ -127,14 +127,14 @@ class FreeTourSection extends React.Component {
 			? strings.FREE_SIM_CONTENT.HEADING
 			: strings.formatString(
 					strings.FREE_TOUR_CONTENT.HEADING,
-					Gen.formatPrice(discount, currency),
+					formatPrice(discount, currency),
 			  );
 		const information = isCurrentCityDubai
 			? strings.FREE_SIM_CONTENT.INFORMATION
 			: strings.formatString(
 					strings.FREE_TOUR_CONTENT.INFORMATION,
 					displayName,
-					Gen.formatPrice(discount, currency),
+					formatPrice(discount, currency),
 					displayName,
 			  );
 		const actionText = strings.FREE_TOUR_CONTENT.CTA;

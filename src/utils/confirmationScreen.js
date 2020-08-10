@@ -1,15 +1,40 @@
 import Router from 'next/router';
-import ProductUtils from './productUtils';
-import ImageUtils from './imageUtils';
+import {
+	getTourCityCode,
+	getPrimaryImageUrl,
+	isSelfCreditProduct as isSelfCreditProductfromProductUtils,
+	isGiftCreditProduct as isGiftCreditProductfromProductUtils,
+	isDiscountedFuturesProduct,
+} from './productUtils';
+import { getImgixImageUrlFixed } from './imageUtils';
 import { List } from 'immutable';
-import StateUtils, { getDomainLogoConfig } from './stateUtils';
+import {
+	getItineraryProductId,
+	getBooking,
+	getProductTags,
+	getCurrentCityTimeZone,
+	getCitiesMap,
+	getProduct,
+	getPricing,
+	getUser,
+	getTicket,
+	getIsFetchingOrderStatusConfirmation,
+	getOrderStatusConfirmation,
+	getHost,
+	getDomainLogoConfig,
+} from './stateUtils';
 import liveChatSalesTracker from './liveChatSalesTracker';
 import { setBookingStage } from 'Actions/booking';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchTickets } from 'Thunks/ticket';
 import { fetchItineraryDetails } from 'Thunks/itinerary';
 import { bookingFlowReplace, getCurrentBookingStage } from './bookingFlowUtils';
-import BookingUtils from './bookingUtils';
+import {
+	getTicketDescription,
+	getPeopleDescription,
+	getAddressLine,
+	getMicroauthDetails,
+} from './bookingUtils';
 import {
 	BOOKING_FLOW_STAGE,
 	INVENTORY_TYPE,
@@ -18,11 +43,11 @@ import {
 	PRODUCT_TAG_TYPE,
 	SORT_TYPE,
 } from 'Constants/constants';
-import PricingUtils from './pricingUtils';
+import { getTour } from './pricingUtils';
 import { getPricePayableUsd } from './breakupUtils';
 import { getLocationObjectFromRouter, getWebPathString } from './urlUtils';
 import { fetchOrderStatusConfirmation } from 'Thunks/order';
-import Gen from './gen';
+import { ifIntersectionBetweenArraysExists } from './gen';
 
 const EXCLUDED_PRODUCT_TAGS = {
 	[PRODUCT_BOOKING_STAGE.CONFIRMATION]: [
@@ -34,12 +59,9 @@ const EXCLUDED_PRODUCT_TAGS = {
 
 export const getEventDetails = ({ product, pricing, booking, citiesMap }) => {
 	const { name: productName, startLocation } = product;
-	const ticketDesc = BookingUtils.getTicketDescription(booking, pricing);
-	const peopleDesc = BookingUtils.getPeopleDescription(booking);
-	const timeZone = citiesMap.getIn([
-		ProductUtils.getTourCityCode(product),
-		'timeZone',
-	]);
+	const ticketDesc = getTicketDescription(booking, pricing);
+	const peopleDesc = getPeopleDescription(booking);
+	const timeZone = citiesMap.getIn([getTourCityCode(product), 'timeZone']);
 	const duration = booking.getIn(['bookingResponse', 'duration']);
 	const startDate = booking.getIn(['bookingResponse', 'inventoryLocalDate']);
 	const startTime = booking.getIn(['bookingResponse', 'inventoryLocalTime']);
@@ -48,13 +70,13 @@ export const getEventDetails = ({ product, pricing, booking, citiesMap }) => {
 	let inventoryType = INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION;
 	// Handle case of embedded seat maps - if no variant selected then simple return the time.
 	if (tourId) {
-		const tour = PricingUtils.getTour(pricing, tourId);
+		const tour = getTour(pricing, tourId);
 		inventoryType = tour.get('inventoryType');
 	}
 	return {
 		title: productName,
 		description: `${ticketDesc || productName}, ${peopleDesc}`,
-		location: BookingUtils.getAddressLine(startLocation),
+		location: getAddressLine(startLocation),
 		startDate,
 		startTime,
 		timeZone,
@@ -64,8 +86,8 @@ export const getEventDetails = ({ product, pricing, booking, citiesMap }) => {
 };
 
 export const getProductImage = ({ product }) => {
-	const imageUrl = ProductUtils.getPrimaryImageUrl(product);
-	return ImageUtils.getImgixImageUrlFixed(imageUrl, 400, 300, 30);
+	const imageUrl = getPrimaryImageUrl(product);
+	return getImgixImageUrlFixed(imageUrl, 400, 300, 30);
 };
 
 export const getStatusText = (
@@ -93,9 +115,7 @@ export const onViewMoreTrendingClick = cityCode => {
 	const url = `/tours/${getWebPathString(cityCode)}?sort-type=${
 		SORT_TYPE.TRENDING
 	}`;
-	const href = `/tours/[city]?sort-type=${
-		SORT_TYPE.TRENDING
-	}`;
+	const href = `/tours/[city]?sort-type=${SORT_TYPE.TRENDING}`;
 	Router.push(href, url);
 };
 
@@ -111,7 +131,7 @@ export const handleBookingStage = (
 	const {
 		id: microauthTransactionId,
 		status: microauthStatus,
-	} = BookingUtils.getMicroauthDetails(booking);
+	} = getMicroauthDetails(booking);
 
 	if (
 		microauthTransactionId &&
@@ -141,17 +161,19 @@ export const handleBookingStage = (
 
 export const mapStateToProps = (state, ownProps) => {
 	const { query, pathname, asPath } = ownProps.router;
-	const id = StateUtils.getItineraryProductId(state, query.piid);
+	const id = getItineraryProductId(state, query.piid);
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const booking = StateUtils.getBooking(state, id);
+	const booking = getBooking(state, id);
 	const currentCityCode = state.get('city').get('currentCityCode');
-	const productTags = StateUtils.getProductTags(state, id, booking).toJS();
-	const isSelfCreditProduct = ProductUtils.isSelfCreditProduct(productTags);
-	const isGiftCreditProduct = ProductUtils.isGiftCreditProduct(productTags);
-	const originalTimezone = StateUtils.getCurrentCityTimeZone(state);
-	const isDiscountedFutureProduct = ProductUtils.isDiscountedFuturesProduct(
+	const productTags = getProductTags(state, id, booking).toJS();
+	const isSelfCreditProduct = isSelfCreditProductfromProductUtils(
 		productTags,
 	);
+	const isGiftCreditProduct = isGiftCreditProductfromProductUtils(
+		productTags,
+	);
+	const originalTimezone = getCurrentCityTimeZone(state);
+	const isDiscountedFutureProduct = isDiscountedFuturesProduct(productTags);
 
 	return {
 		params: query,
@@ -163,10 +185,10 @@ export const mapStateToProps = (state, ownProps) => {
 		isDiscountedFutureProduct,
 		booking,
 		currentCity: state.getIn(['city', 'citiesMap', currentCityCode]),
-		citiesMap: StateUtils.getCitiesMap(state),
-		product: StateUtils.getProduct(state, id),
-		pricing: StateUtils.getPricing(state, id),
-		user: StateUtils.getUser(state),
+		citiesMap: getCitiesMap(state),
+		product: getProduct(state, id),
+		pricing: getPricing(state, id),
+		user: getUser(state),
 		trendingProductIds:
 			state.getIn([
 				'productList',
@@ -174,12 +196,12 @@ export const mapStateToProps = (state, ownProps) => {
 				`sort-type=${SORT_TYPE.TRENDING}`,
 				'productIdList',
 			]) || new List(),
-		tickets: StateUtils.getTicket(state, id),
-		isFetchingOrderStatusConfirmation: StateUtils.getIsFetchingOrderStatusConfirmation(
+		tickets: getTicket(state, id),
+		isFetchingOrderStatusConfirmation: getIsFetchingOrderStatusConfirmation(
 			state,
 		),
-		orderStatusConfirmation: StateUtils.getOrderStatusConfirmation(state),
-		host: StateUtils.getHost(state),
+		orderStatusConfirmation: getOrderStatusConfirmation(state),
+		host: getHost(state),
 		logoConfig: getDomainLogoConfig(state),
 		originalTimezone,
 	};
@@ -194,7 +216,7 @@ export const trackLiveChatSales = (booking, isMobile) => {
 };
 
 export const ifProductHaveValidTags = (productTags, excludedProductTags) =>
-	!Gen.ifIntersectionBetweenArraysExists(productTags, excludedProductTags);
+	!ifIntersectionBetweenArraysExists(productTags, excludedProductTags);
 
 export const getExcludedProductTagsForType = type =>
 	EXCLUDED_PRODUCT_TAGS[type];

@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EnvUtils from 'Utils/envUtils';
+import { isServer } from 'Utils/envUtils';
 import EmbedSVG from './embedSVG';
 import { getBaseUrl } from 'Utils/urlUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -9,7 +9,7 @@ import LoginWrapper from './loginWrapper';
 import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
-if (!EnvUtils.isServer()) {
+if (!isServer()) {
 	require('Less/common/friends-invite.less');
 }
 

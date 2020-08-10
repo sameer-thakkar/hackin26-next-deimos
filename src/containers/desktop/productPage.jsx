@@ -14,7 +14,13 @@ import HeadoutPitch from 'Components/common/headoutPitch';
 import SideBarAlert from 'Components/desktop/sideBarAlert';
 import HtmlSection from 'Components/common/htmlSection';
 import ReviewSection from 'Components/desktop/reviewSection';
-import ProductUtils from 'Utils/productUtils';
+import {
+	getAddressAsString,
+	getPrimaryCategoryName,
+	getPrimaryCategoryId,
+	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
+	isSafetyDetailsExists,
+} from 'Utils/productUtils';
 import ProductCardList from 'Components/common/productCardList';
 import {
 	sendVariableToDataLayer,
@@ -37,7 +43,7 @@ import { strings } from 'Constants/strings';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import EmbedSvg from 'Components/common/embedSVG';
 import PageLoader from 'Components/common/pageLoader';
-import ReviewUtils from 'Utils/reviewUtils';
+import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ReadMoreBox from 'Components/common/readMoreBox';
 import Summary from 'Components/common/summary';
@@ -83,8 +89,8 @@ class ProductPageElements extends ProductPageBase {
 	}
 
 	preCalculate = props => {
-		this.address = ProductUtils.getAddressAsString(props.product);
-		this.userReviews = ReviewUtils.getReviewsWithImageUrls(
+		this.address = getAddressAsString(props.product);
+		this.userReviews = getReviewsWithImageUrls(
 			props.product.get('id'),
 			props.topReviews,
 		);
@@ -130,10 +136,8 @@ class ProductPageElements extends ProductPageBase {
 		}
 		const { id } = product;
 		const { displayName: cityName } = currentCity;
-		const primaryCategoryName = ProductUtils.getPrimaryCategoryName(
-			product,
-		);
-		const primaryCategoryId = ProductUtils.getPrimaryCategoryId(product);
+		const primaryCategoryName = getPrimaryCategoryName(product);
+		const primaryCategoryId = getPrimaryCategoryId(product);
 		sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_CATEGORY_NAME,
 			value: primaryCategoryName,
@@ -192,7 +196,7 @@ class ProductPageElements extends ProductPageBase {
 			hasFreeCancellation,
 			allTags,
 		} = product;
-		const isDigitalExperienceProduct = ProductUtils.isDigitalExperienceProduct(
+		const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
 			product,
 		);
 		const { longitude, latitude } = startLocation;
@@ -213,7 +217,7 @@ class ProductPageElements extends ProductPageBase {
 						<div className='product-wrapper'>
 							<RenderOneOf
 								positionalConditions={[
-									ProductUtils.isSafetyDetailsExists(allTags),
+									isSafetyDetailsExists(allTags),
 									isDigitalExperienceProduct,
 								]}
 							>
@@ -231,9 +235,7 @@ class ProductPageElements extends ProductPageBase {
 								disableTranslate={disableTranslate}
 								cookies={cookies}
 							/>
-							<Conditional
-								if={ProductUtils.isSafetyDetailsExists(allTags)}
-							>
+							<Conditional if={isSafetyDetailsExists(allTags)}>
 								<div className='safe-banner-wrapper'>
 									<SafeBanner
 										type={

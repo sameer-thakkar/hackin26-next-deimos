@@ -1,6 +1,6 @@
-import StateUtils from 'Utils/stateUtils';
+import { getCurrentCurrency } from 'Utils/stateUtils';
 import { receiveSlots, requestSlots } from 'Actions/slots';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import fetch from 'Utils/fetchWrapper';
 import { notify } from 'Components/common/notify';
@@ -12,7 +12,7 @@ export const fetchSlots = ({ id: productId, forDays = 10 }) => (
 	getState,
 ) => {
 	dispatch(requestSlots(productId));
-	const currencyCode = StateUtils.getCurrentCurrency(getState());
+	const currencyCode = getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currencyCode);
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
@@ -26,6 +26,6 @@ export const fetchSlots = ({ id: productId, forDays = 10 }) => (
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
 			notify.showNetworkError(err);
-			LogUtils.error(err);
+			error(err);
 		});
 };

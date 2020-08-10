@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import ProductUtils from 'Utils/productUtils';
-import PricingUtils from 'Utils/pricingUtils';
-import ImageUtils from 'Utils/imageUtils';
+import { getPrimaryImageUrl } from 'Utils/productUtils';
+import { filterInventoriesByDate } from 'Utils/pricingUtils';
+import { getImgixImageUrlFixed } from 'Utils/imageUtils';
 import { trackPageView } from 'Utils/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
 
@@ -54,8 +54,8 @@ export default class ProductMainVariant extends React.Component {
 
 	getProductImage() {
 		const { product } = this.props;
-		const imageUrl = ProductUtils.getPrimaryImageUrl(product);
-		return ImageUtils.getImgixImageUrlFixed(imageUrl, 400, 300, 30);
+		const imageUrl = getPrimaryImageUrl(product);
+		return getImgixImageUrlFixed(imageUrl, 400, 300, 30);
 	}
 
 	tryAutoSelect = () => {
@@ -63,7 +63,7 @@ export default class ProductMainVariant extends React.Component {
 		const { selectedDate } = booking;
 
 		const { tours, inventoryList } = pricing;
-		const inventoriesForDate = PricingUtils.filterInventoriesByDate(
+		const inventoriesForDate = filterInventoriesByDate(
 			inventoryList,
 			selectedDate,
 		);

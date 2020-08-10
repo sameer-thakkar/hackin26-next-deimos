@@ -1,15 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import KeyUtils from 'Utils/keyUtils';
+import { getSmartLookKey } from 'Utils/keyUtils';
 import { COOKIE, PAGE_TYPE } from 'Constants/constants';
-import StateUtils from 'Utils/stateUtils';
-import EnvUtils from 'Utils/envUtils';
+import { isBot, getCurrentPage } from 'Utils/stateUtils';
+import { isServer } from 'Utils/envUtils';
 
 class SmartLook extends React.Component {
 	static identifyUser(userTraits) {
 		if (
-			!EnvUtils.isServer() &&
+			!isServer() &&
 			window.smartlook &&
 			window.smartlook.identify &&
 			userTraits.email &&
@@ -65,7 +65,7 @@ class SmartLook extends React.Component {
 
 	initialize() {
 		this.setState({ initialized: true });
-		const smartLookKey = KeyUtils.getSmartLookKey();
+		const smartLookKey = getSmartLookKey();
 		const script = document.createElement('script');
 		script.innerHTML = `window.smartlook||(function(d) {var o=smartlook=function(){ o.api.push(arguments)},h=d.getElementsByTagName('head')[0];var c=d.createElement('script');o.api=new Array();c.async=true;c.type='text/javascript';c.charset='utf-8';c.src='https://rec.smartlook.com/recorder.js';h.appendChild(c);})(document);smartlook('init', '${smartLookKey}');`;
 		script.type = 'text/javascript';
@@ -78,8 +78,8 @@ class SmartLook extends React.Component {
 }
 
 const mapStateToProps = (state, _ownProps) => ({
-	isBot: StateUtils.isBot(state),
-	currentPage: StateUtils.getCurrentPage(state),
+	isBot: isBot(state),
+	currentPage: getCurrentPage(state),
 });
 
 export default connect(mapStateToProps, null)(SmartLook);

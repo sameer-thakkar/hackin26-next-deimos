@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import PaymentCardComponent from './paymentCardComponent';
-import BookingUtils from 'Utils/bookingUtils';
+import { getTotalPassengersFromBooking } from 'Utils/bookingUtils';
 import { validateBookingData } from 'Utils/validationUtils';
 import { ProductMainCheckout as ProductMainCheckoutBase } from '../common/productMainCheckout';
 import CheckoutDetailsComponent from './checkoutDetailsComponent';
@@ -185,9 +185,7 @@ class ProductMainPayment extends ProductMainCheckoutBase {
 						{...checkoutDetailsProps}
 						condensed={showPaymentCard}
 						onShowPayment={this.onShowPayment}
-						totalGuests={BookingUtils.getTotalPassengersFromBooking(
-							booking,
-						)}
+						totalGuests={getTotalPassengersFromBooking(booking)}
 					/>
 				</div>
 				<Conditional

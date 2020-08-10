@@ -9,9 +9,9 @@ import {
 	BOOKING_FLOW_TYPE,
 	PROFILE_TYPE,
 } from 'Constants/constants';
-import BookingUtils from 'Utils/bookingUtils';
-import StateUtils from 'Utils/stateUtils';
-import EnvUtils from 'Utils/envUtils';
+import { getPriceProfile } from 'Utils/bookingUtils';
+import { getProduct, getPricing, getBooking } from 'Utils/stateUtils';
+import { isServer } from 'Utils/envUtils';
 import { setBookingTourId } from 'Actions/booking';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 import GroupSelection from './groupSelection';
@@ -52,7 +52,7 @@ class SvgSelectPaxScreen extends React.Component {
 	};
 
 	componentDidMount() {
-		if (EnvUtils.isServer()) {
+		if (isServer()) {
 			return;
 		}
 		const { id, booking, pricing, params } = this.props;
@@ -159,13 +159,10 @@ const mapStateToProps = (state, ownProps) => {
 		ownProps.router.asPath,
 	);
 	const id = params.id;
-	const product = StateUtils.getProduct(state, id);
-	const pricing = StateUtils.getPricing(state, id);
-	const booking = StateUtils.getBooking(state, id);
-	const { inventoryStructure, inventoryList } = StateUtils.getPricing(
-		state,
-		id,
-	);
+	const product = getProduct(state, id);
+	const pricing = getPricing(state, id);
+	const booking = getBooking(state, id);
+	const { inventoryStructure, inventoryList } = getPricing(state, id);
 	const {
 		selectedTourId,
 		selectedTime,
@@ -173,7 +170,7 @@ const mapStateToProps = (state, ownProps) => {
 		selectionMap,
 		groupSize,
 	} = booking;
-	const priceProfile = BookingUtils.getPriceProfile(pricing, booking);
+	const priceProfile = getPriceProfile(pricing, booking);
 	const profileType = priceProfile.get('type');
 
 	return {

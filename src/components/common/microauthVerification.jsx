@@ -7,7 +7,7 @@ import LH3 from './localizedTags/localizedHeading3';
 import LP from './localizedTags/localizedParagraph';
 import InputFieldValidated from './inputFieldValidated';
 import Conditional from './conditional';
-import StringUtils from 'Utils/stringUtils';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 const MicroauthVerification = props => {
 	const {
@@ -55,9 +55,7 @@ const MicroauthVerification = props => {
 							{strings.MICROAUTH_PAGE.VERIFY_MICROAUTH.TEXT}
 						</LSpan>
 						<LP>
-							{StringUtils.capitalizeFirstLetter(
-								strings.CMN_NOTE,
-							)}
+							{capitalizeFirstLetter(strings.CMN_NOTE)}
 							&nbsp;
 							{strings.MICROAUTH_PAGE.VERIFY_MICROAUTH.NOTE_TEXT}
 						</LP>

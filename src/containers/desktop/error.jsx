@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import StateUtils from 'Utils/stateUtils';
+import { getErrorInfo } from 'Utils/stateUtils';
 import EmbedSVG from 'Components/common/embedSVG';
-import EnvUtils from 'Utils/envUtils';
+import { isProductionEnvironment } from 'Utils/envUtils';
 import AlertSvg from 'Static/svg/alert.svg';
 import Conditional from 'Components/common/conditional';
 
@@ -22,7 +22,7 @@ const ErrorElements = ({ errorInfo }) => (
 				</div>
 			</div>
 		</div>
-		<Conditional if={!EnvUtils.isProductionEnvironment()}>
+		<Conditional if={!isProductionEnvironment()}>
 			<div className='core-column-container'>
 				<h2>Error Info</h2>
 				<p>{errorInfo}</p>
@@ -32,7 +32,7 @@ const ErrorElements = ({ errorInfo }) => (
 );
 
 const mapStateToProps = state => ({
-	errorInfo: StateUtils.getErrorInfo(state),
+	errorInfo: getErrorInfo(state),
 });
 
 ErrorElements.propTypes = {

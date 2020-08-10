@@ -2,10 +2,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 /* Utils */
-import StateUtils from 'Utils/stateUtils';
-import PricingUtils from 'Utils/pricingUtils';
+import { getPricing, getBooking } from 'Utils/stateUtils';
+import { getMinPriceTag } from 'Utils/pricingUtils';
 import { isSingleVariantProduct } from 'Utils/bookingFlowUtils';
-import DateUtils from 'Utils/dateUtils';
+import { timeComparator } from 'Utils/dateUtils';
 /* Actions */
 import { setBookingTime } from 'Actions/booking';
 /* Components */
@@ -84,7 +84,7 @@ class TimeSelectorElement extends React.PureComponent {
 		const list = timeListItems
 			.map((invList, timeSlot) => {
 				const isActive = timeSlot === selectedTime;
-				const priceTag = PricingUtils.getMinPriceTag(
+				const priceTag = getMinPriceTag(
 					invList,
 					priceProfileMap,
 					currency,
@@ -103,7 +103,7 @@ class TimeSelectorElement extends React.PureComponent {
 				);
 			})
 			.toArray()
-			.sort((a, b) => DateUtils.timeComparator(a, b)); // keep this .toArray in react also
+			.sort((a, b) => timeComparator(a, b)); // keep this .toArray in react also
 		return list;
 	}
 
@@ -143,7 +143,7 @@ class TimeSelectorElement extends React.PureComponent {
 				);
 			})
 			.toArray()
-			.sort((a, b) => DateUtils.timeComparator(a, b));
+			.sort((a, b) => timeComparator(a, b));
 		return <div className='horizontal-time-list'>{list}</div>;
 	}
 
@@ -221,8 +221,8 @@ class TimeSelectorElement extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => ({
-	pricing: StateUtils.getPricing(state, ownProps.id),
-	booking: StateUtils.getBooking(state, ownProps.id),
+	pricing: getPricing(state, ownProps.id),
+	booking: getBooking(state, ownProps.id),
 });
 
 const mapDispatchToProps = dispatch => ({

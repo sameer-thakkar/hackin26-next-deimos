@@ -1,10 +1,10 @@
 import thunkMiddleware from 'redux-thunk';
 import { applyMiddleware, compose, createStore } from 'redux';
 import rootReducer from 'Reducers/reducers';
-import EnvUtils from 'Utils/envUtils';
+import { isServer } from 'Utils/envUtils';
 
 export default function configureStore(preloadedState) {
-	if (EnvUtils.isServer()) {
+	if (isServer()) {
 		return createStore(
 			rootReducer,
 			preloadedState,

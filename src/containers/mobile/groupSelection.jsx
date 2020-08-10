@@ -6,14 +6,14 @@ import { Map } from 'immutable';
 import withCookies from 'HOC/withCookies';
 import { BOOKING_FLOW_TYPE, VARIANT_FLOW_TYPE } from 'Constants/constants';
 import { setBookingPeople } from 'Actions/booking';
-import BookingUtils from 'Utils/bookingUtils';
-import StateUtils from 'Utils/stateUtils';
-import Gen from 'Utils/gen';
+import { getSelectedInventory, getPriceProfile } from 'Utils/bookingUtils';
+import { getProduct, getBooking, getPricing } from 'Utils/stateUtils';
+import { formatPrice } from 'Utils/gen';
 import {
 	hasSeatingChart,
 	isSingleVariantProduct,
 } from 'Utils/bookingFlowUtils';
-import PricingUtils from 'Utils/pricingUtils';
+import { getMinMaxPax } from 'Utils/pricingUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { trackEvent } from 'Utils/analytics';
 
@@ -56,11 +56,7 @@ class GroupSelectionElements extends React.PureComponent {
 
 	getValidProfileGroups = () => {
 		const { inventory, pricing, cookies, finalProfileGroups } = this.props;
-		const { minPax, maxPax } = PricingUtils.getMinMaxPax(
-			inventory,
-			pricing,
-			cookies,
-		);
+		const { minPax, maxPax } = getMinMaxPax(inventory, pricing, cookies);
 		return finalProfileGroups.filter(
 			({ people }) => people >= minPax && people <= maxPax,
 		);
@@ -106,7 +102,7 @@ class GroupSelectionElements extends React.PureComponent {
 					const { price: originalPrice } = originalProfileGroups.get(
 						i,
 					);
-					const formattedPrice = Gen.formatPrice(price, currency);
+					const formattedPrice = formatPrice(price, currency);
 					return (
 						<div
 							className='group-selection-item'
@@ -124,10 +120,7 @@ class GroupSelectionElements extends React.PureComponent {
 							<div className='price-tag'>
 								<p className='original-price'>
 									{originalPrice > price
-										? Gen.formatPrice(
-												originalPrice,
-												currency,
-										  )
+										? formatPrice(originalPrice, currency)
 										: null}
 								</p>
 								<p className='listing-price'>
@@ -153,14 +146,14 @@ const mapStateToProps = (state, ownProps) => {
 		ownProps.router.asPath,
 	);
 	const currentCityCode = state.get('city').get('currentCityCode');
-	const product = StateUtils.getProduct(state, String(id));
-	const booking = StateUtils.getBooking(state, String(id));
-	const pricing = StateUtils.getPricing(state, String(id));
-	const inventory = BookingUtils.getSelectedInventory(pricing, booking);
+	const product = getProduct(state, String(id));
+	const booking = getBooking(state, String(id));
+	const pricing = getPricing(state, String(id));
+	const inventory = getSelectedInventory(pricing, booking);
 	const selectionMap = booking.get('selectionMap') || new Map();
 	const groupSize = booking.get('groupSize') || 0;
 	const originalPriceProfileId = inventory.get('originalPriceProfileId');
-	const priceProfile = BookingUtils.getPriceProfile(pricing, booking);
+	const priceProfile = getPriceProfile(pricing, booking);
 	const finalProfileGroups = priceProfile.get('groups');
 	const originalProfileGroups = pricing.getIn([
 		'priceProfileMap',

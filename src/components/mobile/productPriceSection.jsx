@@ -1,5 +1,5 @@
 import Conditional from '../common/conditional';
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import React from 'react';
@@ -14,9 +14,7 @@ const ProductPriceSection = ({ currency, listingPrice }) => {
 				<div className='original-price-text'>
 					<span>
 						from{' '}
-						<strike>
-							{Gen.formatPrice(originalPrice, currency)}
-						</strike>
+						<strike>{formatPrice(originalPrice, currency)}</strike>
 					</span>
 				</div>
 			</Conditional>
@@ -24,7 +22,7 @@ const ProductPriceSection = ({ currency, listingPrice }) => {
 			<div className='final-price-text'>
 				<Conditional if={finalPrice}>
 					<span className='final-price-value'>
-						{Gen.formatPrice(finalPrice, currency)}
+						{formatPrice(finalPrice, currency)}
 					</span>
 				</Conditional>
 			</div>

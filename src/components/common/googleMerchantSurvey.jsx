@@ -1,7 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import BookingUtils from 'Utils/bookingUtils';
-import DateUtils from 'Utils/dateUtils';
+import {
+	getUserEmailFromUserFields,
+	getNameFromUserFields,
+} from 'Utils/bookingUtils';
+import { nextDateFormatted } from 'Utils/dateUtils';
 import embedScript from './embedScript';
 
 class GoogleMerchantSurvey extends React.PureComponent {
@@ -17,11 +20,11 @@ class GoogleMerchantSurvey extends React.PureComponent {
 		const { city, id } = product;
 		const { userFields, bookingResponse } = booking;
 		this.countryCode = city.get('country').get('code');
-		this.email = BookingUtils.getUserEmailFromUserFields({ userFields });
-		this.name = BookingUtils.getNameFromUserFields({ userFields });
+		this.email = getUserEmailFromUserFields({ userFields });
+		this.name = getNameFromUserFields({ userFields });
 		this.orderRef = bookingResponse.get('id');
 		this.productId = id.toString();
-		this.feedbackDate = DateUtils.nextDateFormatted(
+		this.feedbackDate = nextDateFormatted(
 			bookingResponse.get('inventoryLocalDate'),
 			'YYYY-MM-DD',
 		);

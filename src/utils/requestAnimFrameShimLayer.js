@@ -1,4 +1,4 @@
-import EnvUtils from './envUtils';
+import { isServer } from './envUtils';
 
 const requestAnimFrame = () => {
 	const shimFunc = (callback, _element) => {
@@ -14,4 +14,4 @@ const requestAnimFrame = () => {
 	);
 };
 
-export default EnvUtils.isServer() ? () => {} : requestAnimFrame.bind(window)();
+export default isServer() ? () => {} : requestAnimFrame.bind(window)();

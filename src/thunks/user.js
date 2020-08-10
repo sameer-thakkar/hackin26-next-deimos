@@ -11,8 +11,8 @@ import {
 } from 'Actions/user';
 import { COOKIE, CUSTOM_HEADER, LOGIN_TYPE, TIME } from 'Constants/constants';
 import { getApiBaseUrl, getBaseUrl } from 'Utils/urlUtils';
-import LogUtils from 'Utils/logUtils';
-import StateUtils from 'Utils/stateUtils';
+import { error } from 'Utils/logUtils';
+import { getCurrentCurrency, getUserProfileType } from 'Utils/stateUtils';
 import { notify } from 'Components/common/notify';
 import fetch from 'Utils/fetchWrapper';
 import {
@@ -22,7 +22,7 @@ import {
 } from 'Utils/fetchUtils';
 import { fetchUserWishlists } from './wishlist';
 import { ProfileType } from 'Models/user';
-import StringUtils from 'Utils/stringUtils';
+import { getFirstName } from 'Utils/stringUtils';
 import { identifyUser, sendUserVariablesToDataLayer } from 'Utils/analytics';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
@@ -61,7 +61,7 @@ export const fetchUserDetails = ({ req, onSuccess }) => (
 	const isSignedInCookie = allCookies[COOKIE.IS_SIGNED_IN];
 	if (!isSignedInCookie) return Promise.resolve();
 	const state = getState();
-	const currencyCode = StateUtils.getCurrentCurrency(state);
+	const currencyCode = getCurrentCurrency(state);
 	const currencyParam = currencyCode ? `?base-currency=${currencyCode}` : '';
 	dispatch(requestUserDetails(currencyCode));
 	const url = `${getApiBaseUrl()}/api/v2/account/get/customer-details${currencyParam}`;
@@ -87,7 +87,7 @@ export const fetchUserDetails = ({ req, onSuccess }) => (
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 		});
 };
@@ -117,7 +117,7 @@ export const authenticateAffiliate = ({ creds }) => dispatch => {
 			}
 		})
 		.catch(err => {
-			LogUtils.error(err);
+			error(err);
 			dispatch(decrementAPICount());
 			notify.showNetworkError(err);
 		});
@@ -153,7 +153,7 @@ const loginFlow = (
 			dispatch(receiveUserDetails({ json }));
 			sendUserVariablesToDataLayer(json);
 			identifyUser({ email: json.email, attributes: json });
-			const firstName = StringUtils.getFirstName(json.name);
+			const firstName = getFirstName(json.name);
 			notify.show(
 				firstName ? `Welcome, ${firstName}!` : 'Sign In Successful',
 				'success',
@@ -170,10 +170,7 @@ const loginFlow = (
 			}
 		})
 		.catch(err => {
-			LogUtils.error(
-				`Error while signing in the user with ${loginType}`,
-				err,
-			);
+			error(`Error while signing in the user with ${loginType}`, err);
 			dispatch(setAPIServerAPIStatus(url, err.status));
 			notify.showNetworkError(err);
 			dispatch(handleLoginFailure());
@@ -194,7 +191,7 @@ export const submitFbLoginToken = (
 		nuc: true,
 	});
 	const state = getState();
-	const currencyCode = StateUtils.getCurrentCurrency(state);
+	const currencyCode = getCurrentCurrency(state);
 	dispatch(requestUserDetails(currencyCode));
 	return loginFlow(
 		LOGIN_TYPE.FACEBOOK,
@@ -215,7 +212,7 @@ export const submitGoogleAuthToken = (
 		token,
 	});
 	const state = getState();
-	const currencyCode = StateUtils.getCurrentCurrency(state);
+	const currencyCode = getCurrentCurrency(state);
 	dispatch(requestUserDetails(currencyCode));
 	return loginFlow(
 		LOGIN_TYPE.GOOGLE,
@@ -237,7 +234,7 @@ export const updateAffiliateDetails = body => dispatch => {
 			dispatch(receiveUserDetails({ json }));
 		})
 		.catch(err => {
-			LogUtils.error(err);
+			error(err);
 			dispatch(setAPIServerAPIStatus(url, err.status));
 			dispatch(decrementAPICount());
 			notify.showNetworkError(err);
@@ -255,7 +252,7 @@ export const resetAffiliatePassword = body => dispatch => {
 			dispatch(receiveAffiliateResetPasswordDetails(json));
 		})
 		.catch(err => {
-			LogUtils.error(err);
+			error(err);
 			dispatch(setAPIServerAPIStatus(url, err.status));
 			dispatch(decrementAPICount());
 			notify.showNetworkError(err);
@@ -285,16 +282,13 @@ export const signOut = () => (dispatch, getState) => {
 			dispatch(deleteUserDetails());
 		})
 		.then(() => {
-			if (
-				StateUtils.getUserProfileType(getState()) ===
-				ProfileType.AFFILIATE
-			) {
+			if (getUserProfileType(getState()) === ProfileType.AFFILIATE) {
 				window.location = getBaseUrl();
 			}
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 		});
 };
@@ -327,6 +321,6 @@ export const requestEmailLoginLink = ({
 		.catch(err => {
 			onFailure();
 			notify.showNetworkError(err);
-			LogUtils.error(err);
+			error(err);
 		});
 };

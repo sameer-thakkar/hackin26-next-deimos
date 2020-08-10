@@ -11,18 +11,23 @@ import Booking from 'Models/booking';
 import BookingResponse from 'Models/bookingResponse';
 import BreakupObject from 'Models/breakup';
 import PromoObject from 'Models/promoObject';
-import BookingUtils from 'Utils/bookingUtils';
-import Gen from 'Utils/gen';
-import LocalStoreUtils from 'Utils/localStoreUtils';
-import PricingUtils from 'Utils/pricingUtils';
+import {
+	getCustomerCount,
+	getUserFieldsArray,
+	getUserFieldIndex,
+	getBookingId,
+} from 'Utils/bookingUtils';
+import { customMergeDeep } from 'Utils/gen';
+import { getAllBookingsFromStore } from 'Utils/localStoreUtils';
+import {
+	getInventoriesForTuple,
+	getPeopleSelectionsFromProduct,
+} from 'Utils/pricingUtils';
 import MicroauthResponse from 'Models/microauth/microauthResponse';
 import MicroauthDetails from 'Models/microauth/microauthDetails';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 
-export const bookings = (
-	state = LocalStoreUtils.getAllBookingsFromStore(),
-	action,
-) => {
+export const bookings = (state = getAllBookingsFromStore(), action) => {
 	switch (action.type) {
 		case ActionTypes.SET_BOOKING_SLOT: {
 			const { id, pricing } = action;
@@ -37,7 +42,7 @@ export const bookings = (
 				} = booking;
 				tourId = tourId || bookingTourId;
 				time = time || bookingTime;
-				const inventories = PricingUtils.getInventoriesForTuple(
+				const inventories = getInventoriesForTuple(
 					{ date: selectedDate, time, tourId },
 					pricing,
 				);
@@ -45,15 +50,15 @@ export const bookings = (
 					const {
 						selectionMap,
 						groupSize,
-					} = PricingUtils.getPeopleSelectionsFromProduct(
+					} = getPeopleSelectionsFromProduct(
 						inventories.first(),
 						pricing,
 					);
-					const customerCount = BookingUtils.getCustomerCount({
+					const customerCount = getCustomerCount({
 						selectionMap,
 						groupSize,
 					});
-					const userFields = BookingUtils.getUserFieldsArray({
+					const userFields = getUserFieldsArray({
 						pricing,
 						customerCount,
 						tourId,
@@ -70,7 +75,7 @@ export const bookings = (
 						}),
 					);
 				} else {
-					LogUtils.error(THUNK_ERROR_CODES.INVENTORY_EXPIRED);
+					error(THUNK_ERROR_CODES.INVENTORY_EXPIRED);
 				}
 			} else {
 				throw new Error('Booking object not set');
@@ -218,15 +223,15 @@ export const bookings = (
 			let booking = state.get(id);
 			if (booking) {
 				const { userFields } = booking;
-				const nameIndex = BookingUtils.getUserFieldIndex(
+				const nameIndex = getUserFieldIndex(
 					userFields,
 					FIELD_NAME.NAME,
 				);
-				const emailIndex = BookingUtils.getUserFieldIndex(
+				const emailIndex = getUserFieldIndex(
 					userFields,
 					FIELD_NAME.EMAIL,
 				);
-				const phoneIndex = BookingUtils.getUserFieldIndex(
+				const phoneIndex = getUserFieldIndex(
 					userFields,
 					FIELD_NAME.PHONE,
 				);
@@ -343,11 +348,11 @@ export const bookings = (
 				} = booking;
 				selectionMap = selectionMap || new Map({});
 				groupSize = groupSize || 0;
-				const customerCount = BookingUtils.getCustomerCount({
+				const customerCount = getCustomerCount({
 					selectionMap,
 					groupSize,
 				});
-				const userFields = BookingUtils.getUserFieldsArray({
+				const userFields = getUserFieldsArray({
 					pricing,
 					customerCount,
 					tourId,
@@ -389,7 +394,7 @@ export const bookings = (
 			const { id, bookingResponse } = action;
 			let booking = state.get(id);
 			if (booking) {
-				const bookingId = BookingUtils.getBookingId(bookingResponse);
+				const bookingId = getBookingId(bookingResponse);
 				booking = booking.set('bookingId', bookingId);
 			} else {
 				throw new Error('Booking object not set');
@@ -536,7 +541,7 @@ export const seatSVGs = (state = new Map({}), action) => {
 	switch (action.type) {
 		case ActionTypes.REQUEST_SEATING_SVG: {
 			const { id } = action;
-			return Gen.customMergeDeep(
+			return customMergeDeep(
 				state,
 				state.merge(new Map({}).set(id, new Map({ isFetching: true }))),
 			);

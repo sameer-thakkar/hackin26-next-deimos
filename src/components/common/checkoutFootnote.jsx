@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { strings } from 'Constants/strings';
 import Conditional from './conditional';
 import Checkbox from './checkbox';
-import StringUtils from 'Utils/stringUtils';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import TermsSection from './termsSection';
 import PlatformUtils from 'Utils/platformUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
@@ -42,7 +42,7 @@ const CheckoutFootnote = ({
 				<Checkbox
 					text={strings.formatString(
 						strings.CHECKOUT_PAGE.SUBSCRIBE_CHECKBOX,
-						StringUtils.capitalizeFirstLetter(domainLabel),
+						capitalizeFirstLetter(domainLabel),
 					)}
 					checked={checkboxState}
 					onToggle={onCheckboxToggle}

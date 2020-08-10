@@ -5,7 +5,12 @@ import Link from 'next/link';
 import withCookies from 'HOC/withCookies';
 import { connect } from 'react-redux';
 import { changeCity } from 'Actions/city';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getCitiesMap,
+	getDiscoverableCityCodes,
+	getUser,
+	getHost,
+} from 'Utils/stateUtils';
 import { trackPageView } from 'Utils/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
 import { getWebPathString } from 'Utils/urlUtils';
@@ -86,10 +91,10 @@ class CitiesPageElements extends React.Component {
 }
 
 const mapStateToProps = state => ({
-	citiesMap: StateUtils.getCitiesMap(state),
-	cityCodes: StateUtils.getDiscoverableCityCodes(state),
-	user: StateUtils.getUser(state),
-	host: StateUtils.getHost(state),
+	citiesMap: getCitiesMap(state),
+	cityCodes: getDiscoverableCityCodes(state),
+	user: getUser(state),
+	host: getHost(state),
 });
 
 const mapDispatchToProps = dispatch => ({

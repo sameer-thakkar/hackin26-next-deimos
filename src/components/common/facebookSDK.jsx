@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import KeyUtils from 'Utils/keyUtils';
-import LogUtils from 'Utils/logUtils';
+import { getFBAppId } from 'Utils/keyUtils';
+import { log } from 'Utils/logUtils';
 import { strings } from 'Constants/strings';
 
 class FacebookSDK extends React.Component {
@@ -22,7 +22,7 @@ class FacebookSDK extends React.Component {
 		scope: 'public_profile,email',
 		xfbml: true,
 		version: '2.11',
-		appId: KeyUtils.getFBAppId(),
+		appId: getFBAppId(),
 	};
 
 	state = {
@@ -77,7 +77,7 @@ class FacebookSDK extends React.Component {
 				}
 			});
 			if (!permissionsGranted) {
-				LogUtils.log('No email permission from FB');
+				log('No email permission from FB');
 			}
 		});
 	};

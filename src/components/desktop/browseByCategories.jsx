@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import CategoryUtils from 'Utils/categoryUtils';
+import { getCategoryUrl } from 'Utils/categoryUtils';
 import HeaderCategories from 'Containers/desktop/headerCategories';
 import CategoryImage from './categoryImage';
 import EmbedSvg from '../common/embedSVG';
@@ -54,7 +54,7 @@ class BrowseByCategories extends React.Component {
 							href={`${
 								paramLang ? '/[lang]' : ''
 							}/category/[id]/[...slug]`}
-							as={CategoryUtils.getCategoryUrl({
+							as={getCategoryUrl({
 								category: d,
 								paramLang,
 							})}

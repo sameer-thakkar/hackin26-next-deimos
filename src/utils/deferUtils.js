@@ -1,4 +1,4 @@
-import EnvUtils from './envUtils';
+import { isServer } from './envUtils';
 
 const defer =
 	(typeof window !== 'undefined' &&
@@ -6,4 +6,4 @@ const defer =
 		window.requestIdleCallback) ||
 	(cb => window.setTimeout(cb, 1));
 
-export default EnvUtils.isServer() ? () => {} : defer.bind(window);
+export default isServer() ? () => {} : defer.bind(window);

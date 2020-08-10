@@ -2,7 +2,12 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import CircularCategory from './circularCategory';
-import CityUtils from 'Utils/cityUtils';
+import {
+	getCityDisplayName,
+	getCityImage,
+	getCityUrl,
+	getCity,
+} from 'Utils/cityUtils';
 import Conditional from '../common/conditional';
 import { strings } from 'Constants/strings';
 import Link from 'next/link';
@@ -32,11 +37,11 @@ const CircularCityList = ({
 		<div className='circular-categories-wrapper clearfix'>
 			{cityCodes.map((cityCode, index) => (
 				<CircularCategory
-					title={CityUtils.getCityDisplayName(citiesMap, cityCode)}
-					imageURL={CityUtils.getCityImage(citiesMap, cityCode)}
+					title={getCityDisplayName(citiesMap, cityCode)}
+					imageURL={getCityImage(citiesMap, cityCode)}
 					key={index}
-					clickUrl={CityUtils.getCityUrl({
-						city: CityUtils.getCity(citiesMap, cityCode),
+					clickUrl={getCityUrl({
+						city: getCity(citiesMap, cityCode),
 						paramLang,
 					})}
 					hrefPage={`${paramLang ? '/[lang]' : ''}/cities/[city]`}

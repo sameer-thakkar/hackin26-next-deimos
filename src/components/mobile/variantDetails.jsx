@@ -6,7 +6,7 @@ import {
 	getSchedule,
 	isSingleVariantProduct,
 } from 'Utils/bookingFlowUtils';
-import EnvUtils from 'Utils/envUtils';
+import 'Utils/envUtils';
 // Components
 import AvailabilityText from './availabilityText';
 import DurationText from './durationText';
@@ -14,7 +14,7 @@ import OpenCloseTime from './openCloseTime';
 import EmbedSVG from '../common/embedSVG';
 // Constants
 import { INVENTORY_STRUCTURE, INVENTORY_TYPE } from 'Constants/constants';
-import DateUtils from 'Utils/dateUtils';
+import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
 
 class VariantDetails extends React.PureComponent {
 	static propTypes = {
@@ -73,7 +73,7 @@ class VariantDetails extends React.PureComponent {
 			return null;
 		}
 		const { showTimezone } = this.props;
-		const timeZone = showTimezone ? DateUtils.getLocalTimezoneSuffix() : '';
+		const timeZone = showTimezone ? getLocalTimezoneSuffix() : '';
 
 		return (
 			<OpenCloseTime
@@ -87,7 +87,7 @@ class VariantDetails extends React.PureComponent {
 
 	getShowStartTimeInfo = startTime => {
 		const { showStartTimeInfo, showTimezone } = this.props;
-		const timeZone = showTimezone ? DateUtils.getLocalTimezoneSuffix() : '';
+		const timeZone = showTimezone ? getLocalTimezoneSuffix() : '';
 		if (showStartTimeInfo) {
 			return (
 				<div className='tour-info-text'>

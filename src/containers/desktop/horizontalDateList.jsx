@@ -6,7 +6,7 @@ import moment from 'moment';
 import withCookies from 'HOC/withCookies';
 /* Utils */
 import PlatformUtils from 'Utils/platformUtils';
-import StateUtils from 'Utils/stateUtils';
+import { getPricing, getBooking } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 /* Actions */
 import { setBookingDate } from 'Actions/booking';
@@ -17,7 +17,7 @@ import DateButton from 'Components/mobile/dateButton';
 /* Const */
 import { strings } from 'Constants/strings';
 import { VARIANT_FLOW_TYPE } from 'Constants/constants';
-import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
+import { isSingleVariantProduct } from 'Utils/bookingFlowUtils';
 import DualMonthCalendar from './dualMonthBookingCalendar';
 import Conditional from 'Components/common/conditional';
 
@@ -282,9 +282,7 @@ class HorizontalDateList extends React.PureComponent {
 			id,
 			pricing: { inventoryStructure },
 		} = this.props;
-		const isMultiVariant = !BookingFlowUtils.isSingleVariantProduct(
-			inventoryStructure,
-		);
+		const isMultiVariant = !isSingleVariantProduct(inventoryStructure);
 		// Analytics Desktop Events # Calendar Viewed
 		trackEvent({
 			eventName: 'Calendar Viewed',
@@ -321,8 +319,8 @@ class HorizontalDateList extends React.PureComponent {
 
 const mapStateToProps = (state, ownProps) => ({
 	id: ownProps.id,
-	pricing: StateUtils.getPricing(state, ownProps.id),
-	selectedDate: StateUtils.getBooking(state, ownProps.id).get('selectedDate'),
+	pricing: getPricing(state, ownProps.id),
+	selectedDate: getBooking(state, ownProps.id).get('selectedDate'),
 });
 
 const mapDispatchToProps = dispatch => ({

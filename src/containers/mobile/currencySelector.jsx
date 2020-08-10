@@ -5,10 +5,10 @@ import { fromJS, Map } from 'immutable';
 import withCookies from 'HOC/withCookies';
 import { changeCurrency } from 'Actions/currency';
 import { CURRENCY_CODES } from 'Constants/constants';
-import StateUtils from 'Utils/stateUtils';
+import { getCurrenciesMap, getCurrentCurrency } from 'Utils/stateUtils';
 import SelectorModal from 'Components/mobile/selectorModal';
 import SelectionListItem from 'Models/selectionListItem';
-import Gen from 'Utils/gen';
+import { filterPredicateFactory } from 'Utils/gen';
 import { notify } from 'Components/common/notify';
 import { strings } from 'Constants/strings';
 
@@ -35,12 +35,10 @@ class CurrencySelectorElements extends React.Component {
 				code.trim() === localSymbol.trim()
 					? code.trim()
 					: `${code.trim()} ${localSymbol.trim()}`;
-			return (
-				fromJS({
-					selectionText: `${currencyName} (${symbolString})`,
-					selectionCode: code,
-				})
-			);
+			return fromJS({
+				selectionText: `${currencyName} (${symbolString})`,
+				selectionCode: code,
+			});
 		});
 	};
 
@@ -73,7 +71,7 @@ class CurrencySelectorElements extends React.Component {
 				selection={currentCurrencyCode || 'USD'}
 				selectionList={this.getSelectionList()}
 				onSelectionChange={this.changeCurrency}
-				filterPredicate={Gen.filterPredicateFactory()}
+				filterPredicate={filterPredicateFactory()}
 				deactivateModal={deactivateModal}
 			/>
 		);
@@ -81,8 +79,8 @@ class CurrencySelectorElements extends React.Component {
 }
 
 const mapStateToProps = (state, _ownProps) => ({
-	currenciesMap: StateUtils.getCurrenciesMap(state) || new Map(),
-	currencyCode: StateUtils.getCurrentCurrency(state),
+	currenciesMap: getCurrenciesMap(state) || new Map(),
+	currencyCode: getCurrentCurrency(state),
 });
 
 const mapDispatchToProps = dispatch => ({

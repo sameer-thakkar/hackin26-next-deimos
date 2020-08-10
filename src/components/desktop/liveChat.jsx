@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
 import React from 'react';
 import { connect } from 'react-redux';
-import StateUtils from 'Utils/stateUtils';
-import EnvUtils from 'Utils/envUtils';
+import { isBot } from 'Utils/stateUtils';
+import { isServer } from 'Utils/envUtils';
 import { loadChat } from 'Utils/chatUtils';
 import { LIVE_CHAT_DELAY } from 'Constants/constants';
 
@@ -15,7 +15,7 @@ class LiveChat extends React.Component {
 
 	componentDidMount() {
 		const { isBot, isHelpPage, hideForm } = this.props;
-		if (!EnvUtils.isServer() && !window.LC_API && !isBot) {
+		if (!isServer() && !window.LC_API && !isBot) {
 			isHelpPage
 				? loadChat({
 						isDelayed: false,
@@ -40,7 +40,7 @@ class LiveChat extends React.Component {
 }
 
 const mapStateToProps = (state, _ownProps) => ({
-	isBot: StateUtils.isBot(state),
+	isBot: isBot(state),
 });
 
 export default connect(mapStateToProps, null)(LiveChat);

@@ -23,8 +23,18 @@ import {
 	storeLastVisitedCategory,
 	trackPageView,
 } from 'Utils/analytics';
-import StateUtils from 'Utils/stateUtils';
-import CategoryUtils from 'Utils/categoryUtils';
+import {
+	getMockStore,
+	getCategory,
+	getCategoryMap,
+	getSafeCategoryIds,
+	getCitiesMap,
+} from 'Utils/stateUtils';
+import {
+	getCategoryUrl,
+	getCityAndCategoryId,
+	getParams,
+} from 'Utils/categoryUtils';
 import ExpandedSubCategory from 'Components/desktop/expandedSubCategory';
 import Conditional from 'Components/common/conditional';
 import WishlistModal from 'Components/desktop/wishlistModal';
@@ -210,7 +220,7 @@ class SuperCategoryPageElements extends React.Component {
 		} = prismicCategoryContent;
 		const heading = categoryHeadingOverride || scorpioHeading;
 		const subtext = categorySubtextOverride || scorpioSubtext;
-		const bestSellerUrl = `${CategoryUtils.getCategoryUrl({
+		const bestSellerUrl = `${getCategoryUrl({
 			category: superCategory,
 			withBase: false,
 		})}?filters=1`;
@@ -303,22 +313,22 @@ const mapStateToProps = (state, ownProps) => {
 	const { location } = ownProps;
 	const { query } = location;
 	const params = query;
-	const { cityCode, categoryId } = CategoryUtils.getCityAndCategoryId({
-		store: StateUtils.getMockStore(state),
+	const { cityCode, categoryId } = getCityAndCategoryId({
+		store: getMockStore(state),
 		location,
 		params,
 	});
-	const superCategory = StateUtils.getCategory(state, categoryId);
+	const superCategory = getCategory(state, categoryId);
 	const getProductIds = queryParams =>
 		state.getIn(['productList', cityCode, queryParams, 'productIdList']) ||
 		new List();
-	const bestSellersParams = CategoryUtils.getParams(superCategory);
+	const bestSellersParams = getParams(superCategory);
 	const bestSellersProductIds = getProductIds(bestSellersParams);
-	const categoryMap = StateUtils.getCategoryMap(state);
-	const safeCategoryIds = StateUtils.getSafeCategoryIds(state);
+	const categoryMap = getCategoryMap(state);
+	const safeCategoryIds = getSafeCategoryIds(state);
 	return {
 		bestSellersProductIds,
-		citiesMap: StateUtils.getCitiesMap(state),
+		citiesMap: getCitiesMap(state),
 		superCategory,
 		categoryMap,
 		cityCode,
@@ -351,7 +361,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 				lang: ownProps.params.lang,
 			}),
 		);
-		const categoryParams = CategoryUtils.getParams(superCategory);
+		const categoryParams = getParams(superCategory);
 		dispatch(
 			fetchProductList({
 				cityCode,

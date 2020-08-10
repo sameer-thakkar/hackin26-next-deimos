@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import moment from 'moment';
-import Gen from 'Utils/gen';
-import DateUtils from 'Utils/dateUtils';
+import { range } from 'Utils/gen';
+import { format, addDay } from 'Utils/dateUtils';
 /* Const */
 import LSpan from './localizedTags/localizedSpan';
 
@@ -19,17 +19,17 @@ const getDate = (date, className = '', onDateClick) => (
 		className={`month-view-day ${className}`}
 		onClick={() => onDateClick(date)}
 	>
-		<span>{DateUtils.format(date, 'd')}</span>
+		<span>{format(date, 'd')}</span>
 	</div>
 );
 
 const getDates = ({ startDate, highlightedDates, onDateClick }) => {
 	const isHighlighted = date =>
-		highlightedDates.includes(DateUtils.format(date, 'yyyy-mm-dd'));
-	const prevDates = Gen.range(0, startDate.getDay())
+		highlightedDates.includes(format(date, 'yyyy-mm-dd'));
+	const prevDates = range(0, startDate.getDay())
 		.filter(n => n >= 0)
 		.map(n => n - startDate.getDay())
-		.map(n => DateUtils.addDay(startDate, n))
+		.map(n => addDay(startDate, n))
 		.map(date =>
 			getDate(
 				date,
@@ -43,8 +43,8 @@ const getDates = ({ startDate, highlightedDates, onDateClick }) => {
 		(month + 1) % 12,
 		1,
 	);
-	const monthEnd = DateUtils.addDay(nextMonthStart, -1);
-	const monthDates = Gen.range(startDate.getDate(), monthEnd.getDate() + 1) // end is exclusive
+	const monthEnd = addDay(nextMonthStart, -1);
+	const monthDates = range(startDate.getDate(), monthEnd.getDate() + 1) // end is exclusive
 		.map(
 			dateOfMonth =>
 				new Date(startDate.getFullYear(), month, dateOfMonth),
@@ -56,9 +56,9 @@ const getDates = ({ startDate, highlightedDates, onDateClick }) => {
 				onDateClick,
 			),
 		);
-	const nextDates = Gen.range(nextMonthStart.getDay(), 7)
+	const nextDates = range(nextMonthStart.getDay(), 7)
 		.map(n => n - nextMonthStart.getDay())
-		.map(n => DateUtils.addDay(nextMonthStart, n))
+		.map(n => addDay(nextMonthStart, n))
 		.map(date =>
 			getDate(
 				date,

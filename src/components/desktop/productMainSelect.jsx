@@ -7,8 +7,8 @@ import DatePickerBig from './datePickerBig';
 import BookingCardBooking from '../common/bookingCardBooking';
 import SupportCard from './supportCard';
 import HeadoutPitch from '../common/headoutPitch';
-import ProductUtils from 'Utils/productUtils';
-import ImageUtils from 'Utils/imageUtils';
+import { getPrimaryImageUrl, getAddressAsString } from 'Utils/productUtils';
+import { getImgixImageUrlFixed } from 'Utils/imageUtils';
 import {
 	bookingFlowPush,
 	getCurrentBookingStage,
@@ -43,7 +43,7 @@ class ProductMainSelect extends ProductMainSelectBase {
 			router,
 		} = this.props;
 		const { query, pathname, asPath } = router;
-		const location =  getLocationObjectFromRouter(query, pathname, asPath);
+		const location = getLocationObjectFromRouter(query, pathname, asPath);
 		const currentStage = getCurrentBookingStage(location);
 		const stage = skipDateSelection(currentStage);
 		bookingFlowPush({
@@ -55,8 +55,8 @@ class ProductMainSelect extends ProductMainSelectBase {
 
 	getProductImage() {
 		const { product } = this.props;
-		const imageUrl = ProductUtils.getPrimaryImageUrl(product);
-		return ImageUtils.getImgixImageUrlFixed(imageUrl, 400, 300, 30);
+		const imageUrl = getPrimaryImageUrl(product);
+		return getImgixImageUrlFixed(imageUrl, 400, 300, 30);
 	}
 
 	sendAnalyticsEvent = () => {
@@ -79,7 +79,7 @@ class ProductMainSelect extends ProductMainSelectBase {
 		if (booking && product && pricing) {
 			const { selectedDate, selectedTime } = booking;
 			const { name, averageRating } = product;
-			const address = ProductUtils.getAddressAsString(product);
+			const address = getAddressAsString(product);
 			return (
 				<div className='product-booking-wrapper'>
 					<CheckoutHeader />

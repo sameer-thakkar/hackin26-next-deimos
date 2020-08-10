@@ -720,8 +720,7 @@ export const ES = {
 		},
 	},
 	//wishListModal.jsx
-	DPWL_DESCRIPTION:
-		'Esta experiencia ha  sido añadida a tu lista de deseos.',
+	DPWL_DESCRIPTION: 'Esta experiencia ha  sido añadida a tu lista de deseos.',
 	DPWL_LOVE_THIS:
 		'¿Te gusta esta experiencia?  Todo lo que tienes que hacer ahora es iniciar sesión con Facebook, y tendremos tu lista de favoritos preparada en unos momentos.',
 	DPWL_PERSONALISE:

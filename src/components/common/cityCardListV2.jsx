@@ -2,9 +2,13 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { List, Map } from 'immutable';
 import { connect } from 'react-redux';
-import CityUtils from 'Utils/cityUtils';
+import { getCityUrl } from 'Utils/cityUtils';
 import CityCard from './cityCardV2';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getDiscoverableCityCodes,
+	getCitiesMap,
+	getCurrentCityCode,
+} from 'Utils/stateUtils';
 import CircularList from './circularList';
 import ArrowButtonList from './arrowButtonList';
 import { fetchCities } from 'Thunks/city';
@@ -44,7 +48,7 @@ class CityCardListElements extends React.PureComponent {
 				<CityCard
 					city={city}
 					key={index}
-					clickUrl={CityUtils.getCityUrl({
+					clickUrl={getCityUrl({
 						city,
 						paramLang,
 						withBase: false,
@@ -85,9 +89,9 @@ class CityCardListElements extends React.PureComponent {
 
 const mapStateToProps = (state, ownProps) => ({
 	paramLang: ownProps.paramLang,
-	cityCodes: StateUtils.getDiscoverableCityCodes(state),
-	citiesMap: StateUtils.getCitiesMap(state),
-	currentCityCode: StateUtils.getCurrentCityCode(state),
+	cityCodes: getDiscoverableCityCodes(state),
+	citiesMap: getCitiesMap(state),
+	currentCityCode: getCurrentCityCode(state),
 });
 
 const mapDispatchToProps = dispatch => ({

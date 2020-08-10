@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
-import CategoryUtils from 'Utils/categoryUtils';
+import { getCategoryUrl } from 'Utils/categoryUtils';
 import EmbedSvg from '../common/embedSVG';
 
 class CollectionsFilter extends React.PureComponent {
@@ -91,7 +91,7 @@ class CollectionsFilter extends React.PureComponent {
 			selectedCategory ? 'highlighted' : ''
 		} ${showChildren ? 'show-children' : ''}`;
 		const { lang } = params;
-		const categoryUrl = `${CategoryUtils.getCategoryUrl({
+		const categoryUrl = `${getCategoryUrl({
 			category,
 			paramLang: lang,
 			withBase: false,

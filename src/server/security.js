@@ -1,6 +1,6 @@
 // TODO: Implement this elsewhere
 import { CURRENCY_CODES } from 'Constants/constants';
-import CityUtils from 'Utils/cityUtils';
+import { getCitiesList } from 'Utils/cityUtils';
 
 class Security {
 	//Check if cookie is valid, matches again enum values
@@ -9,7 +9,7 @@ class Security {
 
 		const fetchCityCode = city => city.cityCode;
 
-		return CityUtils.getCitiesList()
+		return getCitiesList()
 			.then(cities => cities.map(fetchCityCode))
 			.then(citiesCodeList => citiesCodeList.includes(cityCode))
 			.catch(false);

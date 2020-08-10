@@ -11,8 +11,8 @@ import { BANNERS_PLATFORM, PAGE_TYPE, SORT_TYPE } from 'Constants/constants';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getApiString, getCurrentUrl } from 'Utils/urlUtils';
-import StateUtils from 'Utils/stateUtils';
-import Gen from 'Utils/gen';
+import { getHost, getCitiesMap } from 'Utils/stateUtils';
+import { getSanitizedCityName } from 'Utils/gen';
 import {
 	getCanonicalUrl,
 	getMetaDescription,
@@ -43,12 +43,12 @@ const CityPage = props => {
 CityPage.getInitialProps = async ({ store, query, req, res }) => {
 	/* PrePush Server Functions */
 	await store.dispatch(fetchCities()).then(() => {
-		const host = StateUtils.getHost(store.getState());
+		const host = getHost(store.getState());
 		const redirectUrl = getWhitelistedCategoryUrl({ host });
 		if (redirectUrl) {
 			redirectTo(res, redirectUrl);
 		}
-		const citiesMap = StateUtils.getCitiesMap(store.getState());
+		const citiesMap = getCitiesMap(store.getState());
 		const cityCode = getApiString(query.city);
 		if (!citiesMap.get(cityCode)) {
 			return renderError(res, 404);
@@ -58,7 +58,7 @@ CityPage.getInitialProps = async ({ store, query, req, res }) => {
 	/* PreRender Server Functions */
 	const { city, lang } = query;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
-	const currentCityCode = Gen.getSanitizedCityName(city);
+	const currentCityCode = getSanitizedCityName(city);
 	await store.dispatch(changePage(PAGE_TYPE.CITY_FEED));
 	await store.dispatch(changeCity({ cityCode: currentCityCode }));
 	await Promise.all([

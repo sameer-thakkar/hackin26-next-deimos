@@ -5,7 +5,12 @@ import Link from 'next/link';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
 import { getQueryObject, getWebPathString } from 'Utils/urlUtils';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getCitiesMap,
+	getDiscoverableCityCodes,
+	getCurrentCityCode,
+	getCurrentPage,
+} from 'Utils/stateUtils';
 import DropDownSelector from './dropDownSelector';
 import { PAGE_TYPE } from 'Constants/constants';
 import EmbedSvg from './embedSVG';
@@ -111,10 +116,10 @@ class CitySelectorElements extends React.Component {
 }
 
 const mapStateToProps = state => ({
-	citiesMap: StateUtils.getCitiesMap(state),
-	cityCodes: StateUtils.getDiscoverableCityCodes(state),
-	currentCityCode: StateUtils.getCurrentCityCode(state),
-	currentPage: StateUtils.getCurrentPage(state),
+	citiesMap: getCitiesMap(state),
+	cityCodes: getDiscoverableCityCodes(state),
+	currentCityCode: getCurrentCityCode(state),
+	currentPage: getCurrentPage(state),
 });
 
 const CitySelector = connect(mapStateToProps)(CitySelectorElements);

@@ -1,11 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EnvUtils from 'Utils/envUtils';
+import { isServer } from 'Utils/envUtils';
 import addPassiveEventListener from 'Utils/addPassiveEventListener';
 import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
 
 const isIntersectionSupported =
-	!EnvUtils.isServer() &&
+	!isServer() &&
 	'IntersectionObserver' in window &&
 	'IntersectionObserverEntry' in window &&
 	'intersectionRatio' in IntersectionObserverEntry.prototype;

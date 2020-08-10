@@ -1,5 +1,14 @@
 import Router from 'next/router';
-import StateUtils from './stateUtils';
+import {
+	getDiscoverableCityCodes,
+	getCitiesMap,
+	getCategoryMap,
+	getAllCategoryIds,
+	getCurrentCityCode,
+	getUser,
+	getHost,
+	getProductIdListFromState,
+} from './stateUtils';
 import { getBaseUrl } from './urlUtils';
 import {
 	ACTIVE_LANGUAGE_CODES,
@@ -54,18 +63,15 @@ export const sendHomePageViewEvent = () => {
 };
 
 export const mapStateToProps = (state, ownProps) => ({
-	cityCodes: StateUtils.getDiscoverableCityCodes(state),
-	citiesMap: StateUtils.getCitiesMap(state),
-	categoryMap: StateUtils.getCategoryMap(state),
-	categoryIds: StateUtils.getAllCategoryIds(state),
-	currentCityCode: StateUtils.getCurrentCityCode(state),
-	user: StateUtils.getUser(state),
-	host: StateUtils.getHost(state),
-	trendingProductIds: StateUtils.getProductIdListFromState(
-		state,
-		SORT_TYPE.TRENDING,
-	),
-	bestSellerProductIds: StateUtils.getProductIdListFromState(
+	cityCodes: getDiscoverableCityCodes(state),
+	citiesMap: getCitiesMap(state),
+	categoryMap: getCategoryMap(state),
+	categoryIds: getAllCategoryIds(state),
+	currentCityCode: getCurrentCityCode(state),
+	user: getUser(state),
+	host: getHost(state),
+	trendingProductIds: getProductIdListFromState(state, SORT_TYPE.TRENDING),
+	bestSellerProductIds: getProductIdListFromState(
 		state,
 		SORT_TYPE.POPULARITY,
 	),

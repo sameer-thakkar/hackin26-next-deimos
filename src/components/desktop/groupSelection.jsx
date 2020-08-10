@@ -1,5 +1,5 @@
 import React from 'react';
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import { strings } from 'Constants/strings';
 import {
 	Container,
@@ -41,9 +41,9 @@ export default class GroupSelection extends React.Component {
 				const hasDiscount = cutPrice > price;
 				return {
 					size: people,
-					price: Gen.formatPrice(price, currency),
+					price: formatPrice(price, currency),
 					cutPrice: hasDiscount
-						? Gen.formatPrice(cutPrice, currency)
+						? formatPrice(cutPrice, currency)
 						: '',
 				};
 			})

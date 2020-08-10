@@ -16,7 +16,7 @@ import {
 	sendVariableToDataLayer,
 	trackEvent,
 } from 'Utils/analytics';
-import BookingUtils from 'Utils/bookingUtils';
+import { getSelectedInventory, isOnRequest } from 'Utils/bookingUtils';
 import { validateBookingData } from 'Utils/validationUtils';
 import {
 	getBreakup,
@@ -27,7 +27,10 @@ import {
 } from 'Utils/breakupUtils';
 import ConciergeOnRequest from 'Components/desktop/conciergeOnRequest';
 import { notify } from 'Components/common/notify';
-import ExitIntentExpUtils from 'Utils/exitIntentExperimentUtils';
+import {
+	getOnMouseExitBehaviourConfig,
+	getExitIntentPopupProps,
+} from 'Utils/exitIntentExperimentUtils';
 import PaymentCardComponent from 'Components/desktop/paymentCardComponent';
 import GroupSelection from 'Components/desktop/groupSelection';
 import PersonSelection from 'Components/desktop/personSelection';
@@ -49,7 +52,7 @@ import Lightning from 'Static/svg/desktop/lightning.svg';
 import BookingCardCheckout from './bookingCardCheckout';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
-import ImageUtils from 'Utils/imageUtils';
+import { getImgixUrl } from 'Utils/imageUtils';
 import CheckoutFootnote from 'Components/common/checkoutFootnote';
 import CheckoutInformationalBanner from 'Components/common/informationalBanner';
 import {
@@ -58,7 +61,7 @@ import {
 	showPromoCodeSection,
 	showUserDetailsSubtextElement,
 } from 'Utils/checkoutScreenUtils';
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 
 class CheckoutScreen extends ProductMainCheckoutBase {
 	onBookNowClick = () => {
@@ -109,10 +112,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		if (!user) {
 			fetchUserDetails({ cookies });
 		}
-		exitIntentDetector(
-			false,
-			ExitIntentExpUtils.getOnMouseExitBehaviourConfig(this),
-		);
+		exitIntentDetector(false, getOnMouseExitBehaviourConfig(this));
 	}
 
 	componentDidUpdate(prevProps) {
@@ -129,12 +129,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				});
 			}
 			if (!checkoutStarted) {
-				this.setState(
-					{ checkoutStarted: true }, () => {
-						this.sendCheckoutStartedEvent();
-						this.sendCheckoutStartedEventForCredits();
-					}
-				);
+				this.setState({ checkoutStarted: true }, () => {
+					this.sendCheckoutStartedEvent();
+					this.sendCheckoutStartedEventForCredits();
+				});
 			}
 		}
 		if (
@@ -156,7 +154,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		let cartValue;
 		if (breakup) {
 			const currency = getCurrency(breakup);
-			cartValue = Gen.formatPrice(getOriginalPrice(breakup), currency);
+			cartValue = formatPrice(getOriginalPrice(breakup), currency);
 		}
 		if (isGiftCreditProduct || isSelfCreditProduct) {
 			trackEvent({
@@ -287,7 +285,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 	renderSeatsInfo = () => {
 		const { booking, pricing } = this.props;
-		const { remaining, availability } = BookingUtils.getSelectedInventory(
+		const { remaining, availability } = getSelectedInventory(
 			pricing,
 			booking,
 		);
@@ -453,7 +451,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							fit='contain'
 							style={{ width: 250 }}
 							tailwind='mt-2'
-							src={ImageUtils.getImgixUrl({
+							src={getImgixUrl({
 								url:
 									'https://cdn-s3.headout.com/assets/images/checkout/security-compilance.jpg',
 								height: 16,
@@ -572,7 +570,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 	isBookingOnRequest = () => {
 		const { pricing, booking, cookies } = this.props;
-		return BookingUtils.isOnRequest(pricing, booking, cookies);
+		return isOnRequest(pricing, booking, cookies);
 	};
 
 	render() {
@@ -649,9 +647,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						</ContainerItem>
 					</Container>
 
-					<ImageModal
-						{...ExitIntentExpUtils.getExitIntentPopupProps(this)}
-					/>
+					<ImageModal {...getExitIntentPopupProps(this)} />
 				</div>
 			</>
 		);

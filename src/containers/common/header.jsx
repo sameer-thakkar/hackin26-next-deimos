@@ -14,13 +14,31 @@ import {
 	SORT_TYPE,
 } from 'Constants/constants';
 import { getWhitelistedCategoryIds } from 'Utils/hostUtils';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import {
 	constructCityURL,
 	doesCurrentRouteIncludeString,
 	getWebPathString,
 } from 'Utils/urlUtils';
-import StateUtils, { getDomainConfig } from 'Utils/stateUtils';
+import {
+	getCurrentCityCode,
+	getSuperCategoryIdsByCityCode,
+	getCategoryIdsByCityCode,
+	getCategory,
+	getAllCategoryIds,
+	getUser,
+	getCurrentPage,
+	getCurrentLanguageCode,
+	getCurrentCurrency,
+	getCurrentCity,
+	getFetchingStatus,
+	getLanguageMap,
+	getCitiesMap,
+	getHost,
+	getUserLandingUrl,
+	isBot,
+	getDomainConfig,
+} from 'Utils/stateUtils';
 import Loader from 'Components/common/loader';
 import HoverLink from 'Components/desktop/hoverLink';
 import LinksDropdown from 'Components/desktop/linksDropdown';
@@ -33,13 +51,17 @@ import EmbedSVG from 'Components/common/embedSVG';
 import CurrencySelector from '../desktop/currencySelector';
 import LanguageSelector from '../desktop/languageSelector';
 import Logo from './logo';
-import CategoryUtils, { showCategories } from 'Utils/categoryUtils';
+import { getCategoryUrl, showCategories } from 'Utils/categoryUtils';
 import HeaderLoginBoxWrapper from '../desktop/headerLoginBoxWrapper';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
-import Gen, { checkIfClassNameExistsInList } from 'Utils/gen';
-import EnvUtils from 'Utils/envUtils';
+import {
+	getNodeFromClassName,
+	getHeightForContainerInPixels,
+	checkIfClassNameExistsInList,
+} from 'Utils/gen';
+import { isServer } from 'Utils/envUtils';
 
 class HeaderElements extends React.Component {
 	state = {
@@ -50,7 +72,7 @@ class HeaderElements extends React.Component {
 		const { onMountDispatch, currentCityCode } = this.props;
 		onMountDispatch(currentCityCode);
 		const elem = this.selfRef.current;
-		if (!EnvUtils.isServer()) {
+		if (!isServer()) {
 			const observer = new MutationObserver(
 				(mutationsList, observerRef) => {
 					mutationsList.forEach(mutation => {
@@ -105,14 +127,14 @@ class HeaderElements extends React.Component {
 			additionalPopupNodeLoaded
 		) {
 			const elem = this.selfRef && this.selfRef.current;
-			const additionalPopUpNode = Gen.getNodeFromClassName(
+			const additionalPopUpNode = getNodeFromClassName(
 				'webengage-push-down',
 			);
-			let additionalPopUpHeight = Gen.getHeightForContainerInPixels(
+			let additionalPopUpHeight = getHeightForContainerInPixels(
 				additionalPopUpNode,
 			);
 			const heightChangeInterval = setInterval(() => {
-				const newAdditionalPopUpHeight = Gen.getHeightForContainerInPixels(
+				const newAdditionalPopUpHeight = getHeightForContainerInPixels(
 					additionalPopUpNode,
 				);
 				if (
@@ -130,7 +152,7 @@ class HeaderElements extends React.Component {
 	}
 
 	componentDidCatch(err, errInfo) {
-		LogUtils.error(err, errInfo);
+		error(err, errInfo);
 	}
 
 	componentWillUnmount() {
@@ -209,7 +231,7 @@ class HeaderElements extends React.Component {
 					href={`${
 						paramLang ? '/[lang]' : ''
 					}/category/[id]/[...slug]`}
-					as={CategoryUtils.getCategoryUrl({
+					as={getCategoryUrl({
 						category: item,
 						paramLang,
 					})}
@@ -516,7 +538,7 @@ HeaderElements.propTypes = {
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const currentCityCode = StateUtils.getCurrentCityCode(state);
+	const currentCityCode = getCurrentCityCode(state);
 	const { location } = ownProps;
 	const { query } = location;
 	const { lang: paramLang } = query;
@@ -527,27 +549,25 @@ const mapStateToProps = (state, ownProps) => {
 	let superCategoryIds;
 	if (currentCityCode) {
 		superCategoryIds =
-			StateUtils.getSuperCategoryIdsByCityCode(state, currentCityCode) ||
-			new List();
+			getSuperCategoryIdsByCityCode(state, currentCityCode) || new List();
 		categoryIds =
-			StateUtils.getCategoryIdsByCityCode(state, currentCityCode) ||
-			new List();
+			getCategoryIdsByCityCode(state, currentCityCode) || new List();
 		superCategories = superCategoryIds
-			.map(x => StateUtils.getCategory(state, x) || null)
+			.map(x => getCategory(state, x) || null)
 			.filter(x => x !== null)
 			.slice(0, 11);
 		categories = categoryIds
-			.map(x => StateUtils.getCategory(state, x) || null)
+			.map(x => getCategory(state, x) || null)
 			.filter(x => x !== null);
 	} else {
-		categoryIds = StateUtils.getAllCategoryIds(state) || new List();
+		categoryIds = getAllCategoryIds(state) || new List();
 		categories = categoryIds
-			.map(x => StateUtils.getCategory(state, x) || null)
+			.map(x => getCategory(state, x) || null)
 			.filter(x => x !== null);
 	}
 	// limit categories to 16 max
 	categories = categories.slice(0, 16);
-	const user = StateUtils.getUser(state);
+	const user = getUser(state);
 	return {
 		currentCityCode,
 		user,
@@ -555,19 +575,19 @@ const mapStateToProps = (state, ownProps) => {
 		superCategories,
 		paramLang,
 		location,
-		currentPage: StateUtils.getCurrentPage(state),
-		languageCode: StateUtils.getCurrentLanguageCode(state),
-		currencyCode: StateUtils.getCurrentCurrency(state),
-		currentCityPhoneNumber: StateUtils.getCurrentCity(state)
-			? StateUtils.getCurrentCity(state).get('phoneNumber')
+		currentPage: getCurrentPage(state),
+		languageCode: getCurrentLanguageCode(state),
+		currencyCode: getCurrentCurrency(state),
+		currentCityPhoneNumber: getCurrentCity(state)
+			? getCurrentCity(state).get('phoneNumber')
 			: HEADOUT_SUPPORT_LINE,
-		fetchingStatus: StateUtils.getFetchingStatus(state),
+		fetchingStatus: getFetchingStatus(state),
 		categoriesList: categories,
-		languageMap: StateUtils.getLanguageMap(state),
-		citiesMap: StateUtils.getCitiesMap(state),
-		host: StateUtils.getHost(state),
-		landingUrl: StateUtils.getUserLandingUrl(state),
-		isBot: StateUtils.isBot(state),
+		languageMap: getLanguageMap(state),
+		citiesMap: getCitiesMap(state),
+		host: getHost(state),
+		landingUrl: getUserLandingUrl(state),
+		isBot: isBot(state),
 		showDownloadHeadoutApp: getDomainConfig(state, [
 			'showDownloadHeadoutApp',
 		]),

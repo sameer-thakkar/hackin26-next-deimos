@@ -1,9 +1,18 @@
 import Router from 'next/router';
 import { List, Map } from 'immutable';
 import { renderError } from 'Server/errors';
-import StateUtils from 'Utils/stateUtils';
-import ProductUtils from 'Utils/productUtils';
-import DateUtils from 'Utils/dateUtils';
+import { getProduct } from 'Utils/stateUtils';
+import {
+	getProductPageTitle,
+	getCanonicalURL,
+	getProductMetaDescription,
+} from 'Utils/productUtils';
+import {
+	localDateToJsDate,
+	format,
+	formatTime,
+	formatDurationToHoursMinutes,
+} from 'Utils/dateUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
 	ACTIVE_LANGUAGE_CODES,
@@ -23,8 +32,13 @@ import {
 	PROFILE_TYPE,
 } from 'Constants/constants';
 import fetch from 'Utils/fetchWrapper';
-import PricingUtils from 'Utils/pricingUtils';
-import Gen from 'Utils/gen';
+import {
+	getInventoryWithMinPrice,
+	getListingPriceFromPriceProfile,
+	getAvailableDates,
+	getMinMaxPax,
+} from 'Utils/pricingUtils';
+import { takeOutKeys, removeSubArrayFromArray, fromEntries } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	doesCurrentRouteIncludeString,
@@ -307,32 +321,26 @@ export const checkForRedirect = ({ params, location }) => {
 };
 
 export const getTitle = ({ store, params }) => {
-	ProductUtils.getProductPageTitle(
-		StateUtils.getProduct(store.getState(), params.id),
-	);
+	getProductPageTitle(getProduct(store.getState(), params.id));
 };
 
 export const getCanonicalUrl = ({ store, params }) => {
-	ProductUtils.getCanonicalURL({
-		product: StateUtils.getProduct(store.getState(), params.id),
+	getCanonicalURL({
+		product: getProduct(store.getState(), params.id),
 		paramLang: params.lang,
 	});
 };
 
 export const getMetaDescription = ({ store, params }) => {
-	ProductUtils.getProductMetaDescription(
-		StateUtils.getProduct(store.getState(), params.id),
-	);
+	getProductMetaDescription(getProduct(store.getState(), params.id));
 };
 
 export const getMinPriceOfTourId = (tourId, pricing, selectedDate) => {
 	if (!tourId || !selectedDate) return Number.MAX_SAFE_INTEGER;
 	const { inventoryMap } = pricing;
 	const inventoryList = inventoryMap.get(selectedDate).get(tourId);
-	const inventory = PricingUtils.getInventoryWithMinPrice(inventoryList);
-	return PricingUtils.getListingPriceFromPriceProfile(
-		inventory.get('finalPriceProfile'),
-	);
+	const inventory = getInventoryWithMinPrice(inventoryList);
+	return getListingPriceFromPriceProfile(inventory.get('finalPriceProfile'));
 };
 
 export const getNextDatesAvailable = (id, pricing, selectedDate) => {
@@ -405,20 +413,17 @@ export const getVariantList = (
 	isDiscountedFutureProduct,
 ) => {
 	const { inventoryMap, tourMap } = pricing;
-	const allTourKeys = tourMap ? Gen.takeOutKeys(tourMap) : [];
+	const allTourKeys = tourMap ? takeOutKeys(tourMap) : [];
 	const discountedFuturesTours = getDiscountedFuturesTours(tourMap);
-	const discountedFuturesKeys = Gen.takeOutKeys(discountedFuturesTours);
+	const discountedFuturesKeys = takeOutKeys(discountedFuturesTours);
 	let availableKeys;
 	let unavailableKeys;
-	const allKeys = Gen.removeSubArrayFromArray(
-		allTourKeys,
-		discountedFuturesKeys,
-	);
+	const allKeys = removeSubArrayFromArray(allTourKeys, discountedFuturesKeys);
 	if (selectedDate && !isDiscountedFutureProduct) {
 		const datedInventory = inventoryMap.get(selectedDate);
 		availableKeys = datedInventory
-			? Gen.removeSubArrayFromArray(
-					Gen.takeOutKeys(datedInventory),
+			? removeSubArrayFromArray(
+					takeOutKeys(datedInventory),
 					discountedFuturesKeys,
 			  )
 			: allKeys;
@@ -456,8 +461,8 @@ export const getVariantList = (
 		if (nextDatesAvailable.size > 0) {
 			nextAvailable = nextDatesAvailable.first();
 			nextAvailableJsDate = nextAvailable;
-			const dateTime = DateUtils.localDateToJsDate(nextAvailable);
-			nextAvailable = DateUtils.format(dateTime, 'ddd, mmm dd');
+			const dateTime = localDateToJsDate(nextAvailable);
+			nextAvailable = format(dateTime, 'ddd, mmm dd');
 		}
 		variantObjectList.push({
 			id: item,
@@ -479,9 +484,9 @@ export const getSchedule = (tour, inventory) => {
 		const { startTime, endTime } = inventory;
 		const { duration } = tour;
 		return {
-			startTime: DateUtils.formatTime(startTime, 'h:MM TT'),
-			endTime: DateUtils.formatTime(endTime, 'h:MM TT'),
-			duration: DateUtils.formatDurationToHoursMinutes(duration),
+			startTime: formatTime(startTime, 'h:MM TT'),
+			endTime: formatTime(endTime, 'h:MM TT'),
+			duration: formatDurationToHoursMinutes(duration),
 		};
 	}
 	return {
@@ -758,7 +763,7 @@ export const routeToBookingFlow = (
 	const { route, pathname, query } = getRoutingInfo(id, pricing, booking, {
 		lang,
 	});
-	const sanitizedQuery = Gen.fromEntries(
+	const sanitizedQuery = fromEntries(
 		Object.entries(query).filter(([_key, value]) => !!value),
 	);
 	const queryString = getQueryStringFromObject(sanitizedQuery);
@@ -766,8 +771,8 @@ export const routeToBookingFlow = (
 	const nextRoute = `${route}${suffix}`;
 	const nextUrl = `${pathname}${suffix}`;
 	if (reload) {
-		const { protocol, hostname } = window.location;
-		window.location = `${protocol}//${hostname}${pathname}?${queryString}`;
+		const { origin } = window.location;
+		window.location = `${origin}${pathname}?${queryString}`;
 	} else {
 		Router.push(nextRoute, nextUrl);
 	}
@@ -859,7 +864,7 @@ export const hasValidSourcePiid = piid => !!piid;
 export const hasValidCouponCode = couponCode => !!couponCode;
 
 export const hasValidDate = (pricing, dateFromUrl) => {
-	const availableDates = PricingUtils.getAvailableDates(pricing);
+	const availableDates = getAvailableDates(pricing);
 	return availableDates.has(dateFromUrl);
 };
 
@@ -965,7 +970,7 @@ export const getValidPax = (
 			const {
 				finalPriceProfile: { type: profileType, groups, persons },
 			} = inventorySlot;
-			const { maxPax, minPax } = PricingUtils.getMinMaxPax(
+			const { maxPax, minPax } = getMinMaxPax(
 				inventorySlot,
 				pricing,
 				cookies,
@@ -974,7 +979,7 @@ export const getValidPax = (
 			);
 			if (profileType === PROFILE_TYPE.PER_PERSON) {
 				const personTypes = persons.map(person => person.get('type'));
-				const selections = Gen.fromEntries(
+				const selections = fromEntries(
 					Object.entries(paxFromUrl)
 						.map(([paxType, paxSelections]) => [
 							paxType.toUpperCase(),

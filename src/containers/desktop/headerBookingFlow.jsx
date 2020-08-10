@@ -3,7 +3,17 @@ import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import { getLocationObjectFromRouter, getWebPathString } from 'Utils/urlUtils';
-import StateUtils, { getDomainConfig } from 'Utils/stateUtils';
+import {
+	getHost,
+	getUserLandingUrl,
+	getProduct,
+	getItineraryProductId,
+	getCurrentPage,
+	getCurrentCityCode,
+	getCurrentCity,
+	isDiscountedFutureProductType,
+	getDomainConfig,
+} from 'Utils/stateUtils';
 import {
 	Container,
 	ContainerItem,
@@ -143,17 +153,20 @@ const mapStateToProps = (state, ownProps) => {
 	const { id } = query;
 	return {
 		location: getLocationObjectFromRouter(query, pathname, asPath),
-		host: StateUtils.getHost(state),
-		landingUrl: StateUtils.getUserLandingUrl(state),
-		product: StateUtils.getProduct(state, id ||  StateUtils.getItineraryProductId(state, query.piid)),
-		currentPage: StateUtils.getCurrentPage(state),
-		currentCityCode: StateUtils.getCurrentCityCode(state),
-		currentCityPhoneNumber: StateUtils.getCurrentCity(state)
-			? StateUtils.getCurrentCity(state).get('phoneNumber')
+		host: getHost(state),
+		landingUrl: getUserLandingUrl(state),
+		product: getProduct(
+			state,
+			id || getItineraryProductId(state, query.piid),
+		),
+		currentPage: getCurrentPage(state),
+		currentCityCode: getCurrentCityCode(state),
+		currentCityPhoneNumber: getCurrentCity(state)
+			? getCurrentCity(state).get('phoneNumber')
 			: '+1 347-897-0100',
 		loginConfig: getDomainConfig(state, ['login']),
 		showHelpLink: getDomainConfig(state, ['showHelpLink']),
-		isDiscountedFutures: StateUtils.isDiscountedFutureProductType(state),
+		isDiscountedFutures: isDiscountedFutureProductType(state),
 	};
 };
 

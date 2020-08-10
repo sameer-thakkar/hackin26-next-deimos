@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import DateUtils from 'Utils/dateUtils';
+import { getHumanReadableTime } from 'Utils/dateUtils';
 
 class RadioTimeButton extends React.PureComponent {
 	static propTypes = {
@@ -30,7 +30,7 @@ class RadioTimeButton extends React.PureComponent {
 					<div className='inner-circle' />
 				</div>
 				<span className={`time-value ${isActive ? 'active' : ''}`}>
-					{DateUtils.getHumanReadableTime(timeSlot).toUpperCase()}
+					{getHumanReadableTime(timeSlot).toUpperCase()}
 				</span>
 			</div>
 		);

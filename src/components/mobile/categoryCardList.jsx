@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import CategoryCard from './categoryCard';
 import { getWebPathString } from 'Utils/urlUtils';
-import CategoryUtils from 'Utils/categoryUtils';
+import { getCategoryUrl } from 'Utils/categoryUtils';
 
 const CategoryCardList = ({
 	categoryIds,
@@ -38,7 +38,7 @@ const CategoryCardList = ({
 			cityName={category.get('cityName')}
 			showCityName={showCityName}
 			svg={category.get('svg')}
-			clickUrl={CategoryUtils.getCategoryUrl({ category, paramLang })}
+			clickUrl={getCategoryUrl({ category, paramLang })}
 			clickUrlHref={`${
 				paramLang ? '/[lang]' : ''
 			}/category/[id]/[...slug]`}

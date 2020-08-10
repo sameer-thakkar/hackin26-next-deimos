@@ -1,4 +1,4 @@
-import Gen from './gen';
+import { ifIntersectionBetweenArraysExists } from './gen';
 import { PRODUCT_TAG_TYPE, SELECT_SCREEN_SECTIONS } from 'Constants/constants';
 
 const EXCLUDED_PRODUCT_TAGS = {
@@ -16,7 +16,7 @@ export const getExcludedProductTagsForType = type =>
 	EXCLUDED_PRODUCT_TAGS[type];
 
 export const ifProductHaveValidTags = (productTags, excludedProductTags) =>
-	!Gen.ifIntersectionBetweenArraysExists(productTags, excludedProductTags);
+	!ifIntersectionBetweenArraysExists(productTags, excludedProductTags);
 
 export const showDateSectionOnSelectScreen = productTags =>
 	ifProductHaveValidTags(

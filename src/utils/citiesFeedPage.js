@@ -1,5 +1,5 @@
 import { getApiString, getBaseUrl, getWebPathString } from './urlUtils';
-import StateUtils from './stateUtils';
+import { getHost, getCitiesMap } from './stateUtils';
 import { fetchCities } from 'Thunks/city';
 import { renderError } from 'Server/errors';
 import { redirectTo } from './redirectUtils';
@@ -39,12 +39,12 @@ const getCanonicalUrl = ({ params: { lang, city } }) => {
 
 const prePush = ({ store, params }) =>
 	store.dispatch(fetchCities()).then(() => {
-		const host = StateUtils.getHost(store.getState());
+		const host = getHost(store.getState());
 		const redirectUrl = getWhitelistedCategoryUrl({ host });
 		if (redirectUrl) {
 			return Promise.reject(redirectTo(null, redirectUrl));
 		}
-		const citiesMap = StateUtils.getCitiesMap(store.getState());
+		const citiesMap = getCitiesMap(store.getState());
 		const cityCode = getApiString(params.city);
 		if (!citiesMap.get(cityCode))
 			return Promise.reject(

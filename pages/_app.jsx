@@ -24,7 +24,14 @@ import configureStore from '../src/store/configureStore';
 import { ProfileType } from 'Models/user';
 
 /* Utilities */
-import StateUtils from 'Utils/stateUtils';
+import {
+	getCurrentCurrency,
+	getUser,
+	getCurrentCityCode,
+	getAPIServerError,
+	getCurrentPage,
+	getHost,
+} from 'Utils/stateUtils';
 import initCookies from 'Utils/initialiseCookies';
 import {
 	hasValidCurrencyCode,
@@ -32,8 +39,12 @@ import {
 	isBookingFlowPage,
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import Gen from 'Utils/gen';
-import EnvUtils from 'Utils/envUtils';
+import {
+	getHeightForContainerInPixels,
+	getNodeFromClassName,
+	checkTimerBannerStrip,
+} from 'Utils/gen';
+import { isServer as isServerfromEnvUtils } from 'Utils/envUtils';
 import 'Utils/nodeFillers';
 import {
 	doesCurrentRouteIncludeString,
@@ -117,8 +128,8 @@ class AppElements extends App {
 			city: state.get('city'),
 			backendExperimentMap: state.get('experimentVariantMap'),
 			currentPage: state.get('page').get('currentPage'),
-			currencyCode: StateUtils.getCurrentCurrency(state),
-			user: StateUtils.getUser(state),
+			currencyCode: getCurrentCurrency(state),
+			user: getUser(state),
 		};
 	};
 
@@ -196,18 +207,18 @@ class AppElements extends App {
 	};
 
 	setPaddingForMainContainer = () => {
-		if (EnvUtils.isServer()) {
+		if (isServerfromEnvUtils()) {
 			return;
 		}
 		const elem = this.selfRef.current;
-		const mobileHeaderHeight = Gen.getHeightForContainerInPixels(
-			Gen.getNodeFromClassName('mobile-header'),
+		const mobileHeaderHeight = getHeightForContainerInPixels(
+			getNodeFromClassName('mobile-header'),
 		);
 		elem.style.paddingTop = `${
 			mobileHeaderHeight +
-			(Gen.checkTimerBannerStrip()
-				? Gen.getHeightForContainerInPixels(
-						Gen.getNodeFromClassName('timer-banner'),
+			(checkTimerBannerStrip()
+				? getHeightForContainerInPixels(
+						getNodeFromClassName('timer-banner'),
 				  )
 				: 0)
 		}px`;
@@ -416,7 +427,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	}
 	const cityCode =
 		getApiString(query.city || '') ||
-		StateUtils.getCurrentCityCode(store.getState()) ||
+		getCurrentCityCode(store.getState()) ||
 		'';
 	if (cityCode) {
 		await store.dispatch(
@@ -440,17 +451,17 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const url = req ? req.url : window.location.href;
 	await store.dispatch(setServerPageStatus(url, pageStatusCode));
 
-	const APIServerStatus = StateUtils.getAPIServerError(store.getState());
+	const APIServerStatus = getAPIServerError(store.getState());
 	const APIServerStatusCode = APIServerStatus.statusCode;
 	const serverStatusCode = ErrorCode(pageStatusCode, APIServerStatusCode);
 	return {
 		pageProps,
 		cookies,
-		currentPage: StateUtils.getCurrentPage(store.getState()),
+		currentPage: getCurrentPage(store.getState()),
 		isServer,
 		location,
 		serverStatusCode,
-		host: StateUtils.getHost(store.getState()),
+		host: getHost(store.getState()),
 	};
 };
 

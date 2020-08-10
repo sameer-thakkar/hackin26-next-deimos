@@ -5,11 +5,11 @@ import { withRouter } from 'next/router';
 import { strings } from 'Constants/strings';
 import EmbedSvg from './embedSVG';
 import SafetyIcon from 'Static/svg/product-card.svg';
-import DateUtils from 'Utils/dateUtils';
+import { getDurationInHours } from 'Utils/dateUtils';
 import { INFORMATION_BANNER_TYPE } from 'Constants/constants';
 import Conditional from './conditional';
 import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
-import ProductUtils from 'Utils/productUtils';
+import { getVariantRelatedExpiryDate } from 'Utils/productUtils';
 
 const InformationalBanner = ({
 	selectedVariantCancellationPolicy,
@@ -39,7 +39,7 @@ const InformationalBanner = ({
 		}
 		durationInHours =
 			cancellableUpTo !== null
-				? DateUtils.getDurationInHours(cancellableUpTo)
+				? getDurationInHours(cancellableUpTo)
 				: undefined;
 	}
 	let cancellationTypeContent = null;
@@ -123,7 +123,7 @@ const InformationalBanner = ({
 							{strings.formatString(
 								strings.DISCOUNTED_FUTURE.CONFIRMATION_PAGE
 									.VISIT,
-								ProductUtils.getVariantRelatedExpiryDate({
+								getVariantRelatedExpiryDate({
 									product,
 									booking,
 								}),

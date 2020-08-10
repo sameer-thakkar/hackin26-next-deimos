@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { CDN_IMGIX_BASE_SERVER } from 'Constants/constants';
-import LogUtils from 'Utils/logUtils';
-import EnvUtils from 'Utils/envUtils';
+import { warn } from 'Utils/logUtils';
+import { isServer, isDevelopmentEnvironment } from 'Utils/envUtils';
 import LazyLoad from 'react-lazyload';
 
 class Image extends React.PureComponent {
@@ -51,13 +51,13 @@ class Image extends React.PureComponent {
 		if (
 			!otherProps.alt &&
 			otherProps.role !== 'presentation' &&
-			!EnvUtils.isServer() &&
-			EnvUtils.isDevelopmentEnvironment()
+			!isServer() &&
+			isDevelopmentEnvironment()
 		) {
 			// Removing the _owner line since it's not stable and has broken in recent version.
 			// const parentCompName = this._reactInternalInstance._currentElement._owner._instance.__proto__.constructor.name; // eslint-disable-line
 			// LogUtils.warn('Image needs to have an alt text(`alt` prop) or role="presentation".', parentCompName);
-			LogUtils.warn(
+			warn(
 				'Image needs to have an alt text(`alt` prop) or role="presentation".',
 			);
 		}

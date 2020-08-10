@@ -1,5 +1,8 @@
-import IntegerUtils from '../integerUtils';
-import Gen from '../gen';
+import {
+	isBitSet,
+	numberOfSetBits as numberOfSetBitsfromIntegerUtils,
+} from '../integerUtils';
+import { hashCode } from '../gen';
 
 class Experiment {
 	checkAssertion(condition, error) {
@@ -20,11 +23,11 @@ class Experiment {
 
 	getCookieHashValueForExperiment(cookieHash, experimentName) {
 		let cookieHashForExperiment = 0;
-		const experimentHash = Gen.hashCode(experimentName);
+		const experimentHash = hashCode(experimentName);
 
 		for (let i = 0, j = 0; i < 32; ++i) {
-			if (IntegerUtils.isBitSet(experimentHash, i)) {
-				if (IntegerUtils.isBitSet(cookieHash, i)) {
+			if (isBitSet(experimentHash, i)) {
+				if (isBitSet(cookieHash, i)) {
 					cookieHashForExperiment |= 1 << j;
 				}
 				j += 1;
@@ -70,9 +73,9 @@ class Experiment {
 		let bucket = this.bucketName[0];
 		if (uniqueId !== null) {
 			const cookieString = uniqueId.getBase64EncodedValue();
-			const cookieHash = Gen.hashCode(cookieString);
-			const numberOfSetBits = IntegerUtils.numberOfSetBits(
-				Gen.hashCode(this.experimentName),
+			const cookieHash = hashCode(cookieString);
+			const numberOfSetBits = numberOfSetBitsfromIntegerUtils(
+				hashCode(this.experimentName),
 			);
 			const cookieValueRange = this.range(numberOfSetBits);
 

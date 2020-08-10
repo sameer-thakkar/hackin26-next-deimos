@@ -1,4 +1,4 @@
-import EnvUtils from './envUtils';
+import { isProductionEnvironment, isTestingEnvironment } from './envUtils';
 import {
 	AMPLITUDE_KEY,
 	DEVICE_TYPE,
@@ -23,122 +23,117 @@ import {
 	GTM_ONLINE_TICKETS_AUTH_PROD,
 } from 'Constants/constants';
 
-class KeyUtils {
-	static getSegmentKey = (deviceType = DEVICE_TYPE.DESKTOP) => {
-		if (EnvUtils.isProductionEnvironment()) {
-			return SEGMENT_KEY_PROD[deviceType];
-		}
-		return SEGMENT_KEY_DEV[deviceType];
-	};
+export const getSegmentKey = (deviceType = DEVICE_TYPE.DESKTOP) => {
+	if (isProductionEnvironment()) {
+		return SEGMENT_KEY_PROD[deviceType];
+	}
+	return SEGMENT_KEY_DEV[deviceType];
+};
 
-	static getGAKey = (deviceType = DEVICE_TYPE.DESKTOP) => {
-		if (EnvUtils.isProductionEnvironment()) {
-			return GA_KEY_PROD[deviceType];
-		}
-		return GA_KEY_DEV[deviceType];
-	};
+export const getGAKey = (deviceType = DEVICE_TYPE.DESKTOP) => {
+	if (isProductionEnvironment()) {
+		return GA_KEY_PROD[deviceType];
+	}
+	return GA_KEY_DEV[deviceType];
+};
 
-	static getAdWordsIdMCC = () => {
-		if (EnvUtils.isProductionEnvironment()) {
-			return 'AW-947283925';
-		}
-		return 'AW-839086444';
-	};
+export const getAdWordsIdMCC = () => {
+	if (isProductionEnvironment()) {
+		return 'AW-947283925';
+	}
+	return 'AW-839086444';
+};
 
-	static getAdWordsIdNY = () => {
-		if (EnvUtils.isProductionEnvironment()) {
-			return 'AW-948752315';
-		}
-		return 'AW-839086444';
-	};
+export const getAdWordsIdNY = () => {
+	if (isProductionEnvironment()) {
+		return 'AW-948752315';
+	}
+	return 'AW-839086444';
+};
 
-	static getFBAppId = () => {
-		if (EnvUtils.isProductionEnvironment()) {
-			return '514573102040959';
-		} else if (EnvUtils.isTestingEnvironment()) {
-			return '570705863094349';
-		}
+export const getFBAppId = () => {
+	if (isProductionEnvironment()) {
+		return '514573102040959';
+	} else if (isTestingEnvironment()) {
 		return '570705863094349';
-	};
+	}
+	return '570705863094349';
+};
 
-	static getFBPageId = () => {
-		if (EnvUtils.isProductionEnvironment()) {
-			return '533524753417048';
-		} else if (EnvUtils.isTestingEnvironment()) {
-			return '212512279281275';
-		}
+export const getFBPageId = () => {
+	if (isProductionEnvironment()) {
+		return '533524753417048';
+	} else if (isTestingEnvironment()) {
 		return '212512279281275';
-	};
+	}
+	return '212512279281275';
+};
 
-	static getGoogleAppClientId = () => GOOGLE_AUTH_CLIENT_ID;
+export const getGoogleAppClientId = () => GOOGLE_AUTH_CLIENT_ID;
 
-	static getFeefoKey = () => {
-		if (EnvUtils.isProductionEnvironment()) {
-			return FEEFO_KEY;
-		}
-		return '';
-	};
+export const getFeefoKey = () => {
+	if (isProductionEnvironment()) {
+		return FEEFO_KEY;
+	}
+	return '';
+};
 
-	static getSmartLookKey = () => SMARTLOOK_KEY;
+export const getSmartLookKey = () => SMARTLOOK_KEY;
 
-	static getGTMKey = (deviceType = DEVICE_TYPE.DESKTOP, host) => {
-		if (host === 'book.online-tickets.co') {
-			return GTM_KEY_ONLINE_TICKETS_PROD[deviceType];
-		}
+export const getGTMKey = (deviceType = DEVICE_TYPE.DESKTOP, host) => {
+	if (host === 'book.online-tickets.co') {
+		return GTM_KEY_ONLINE_TICKETS_PROD[deviceType];
+	}
 
-		return GTM_KEY_PROD[deviceType];
-	};
+	return GTM_KEY_PROD[deviceType];
+};
 
-	static getGTMAuth = host => {
-		if (host === 'book.online-tickets.co') {
-			return GTM_ONLINE_TICKETS_AUTH_PROD;
-		}
+export const getGTMAuth = host => {
+	if (host === 'book.online-tickets.co') {
+		return GTM_ONLINE_TICKETS_AUTH_PROD;
+	}
 
-		if (EnvUtils.isProductionEnvironment()) {
-			return GTM_AUTH_PROD;
-		}
-		return GTM_AUTH_DEV;
-	};
+	if (isProductionEnvironment()) {
+		return GTM_AUTH_PROD;
+	}
+	return GTM_AUTH_DEV;
+};
 
-	static getGTMPreview = host => {
-		if (host === 'book.online-tickets.co') {
-			return GTM_ONLINE_TICKETS_PREVIEW_PROD;
-		}
+export const getGTMPreview = host => {
+	if (host === 'book.online-tickets.co') {
+		return GTM_ONLINE_TICKETS_PREVIEW_PROD;
+	}
 
-		if (EnvUtils.isProductionEnvironment()) {
-			return GTM_PREVIEW_PROD;
-		}
-		return GTM_PREVIEW_DEV;
-	};
+	if (isProductionEnvironment()) {
+		return GTM_PREVIEW_PROD;
+	}
+	return GTM_PREVIEW_DEV;
+};
 
-	static getExternalGTMKey = host => {
-		switch (host) {
-			case 'book.tickets.co.uk':
-				return GTM_KEY_EXT.LTD;
-			default:
-				return null;
-		}
-	};
+export const getExternalGTMKey = host => {
+	switch (host) {
+		case 'book.tickets.co.uk':
+			return GTM_KEY_EXT.LTD;
+		default:
+			return null;
+	}
+};
 
-	static getAmplitudeKey = () => {
-		if (EnvUtils.isProductionEnvironment()) {
-			return AMPLITUDE_KEY.PROD;
-		}
-		return AMPLITUDE_KEY.SANDBOX;
-	};
+export const getAmplitudeKey = () => {
+	if (isProductionEnvironment()) {
+		return AMPLITUDE_KEY.PROD;
+	}
+	return AMPLITUDE_KEY.SANDBOX;
+};
 
-	static getGCloudApiKey = () => {
-		if (EnvUtils.isProductionEnvironment()) {
-			return GCLOUD_KEY.PROD;
-		} else if (EnvUtils.isTestingEnvironment()) {
-			return GCLOUD_KEY.TEST;
-		}
-		return GCLOUD_KEY.DEV;
-	};
+export const getGCloudApiKey = () => {
+	if (isProductionEnvironment()) {
+		return GCLOUD_KEY.PROD;
+	} else if (isTestingEnvironment()) {
+		return GCLOUD_KEY.TEST;
+	}
+	return GCLOUD_KEY.DEV;
+};
 
-	static getPaperTrailConfig = () => PAPERTRAIL_CONFIG;
-
-	static getLiveChatLicenceKey = () => LIVE_CHAT_LICENCE_KEY;
-}
-
-export default KeyUtils;
+export const getPaperTrailConfig = () => PAPERTRAIL_CONFIG;
+export const getLiveChatLicenceKey = () => LIVE_CHAT_LICENCE_KEY;

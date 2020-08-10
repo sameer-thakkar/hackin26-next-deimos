@@ -10,15 +10,21 @@ import ContentBookButton from 'Components/desktop/contentBookButton';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import BestPriceGuaranteed from 'Components/desktop/bestPriceGuaranteed';
 import DualMonthCalendar from './dualMonthBookingCalendar';
-import StateUtils from 'Utils/stateUtils';
-import ImageUtils from 'Utils/imageUtils';
+import {
+	getBooking,
+	getPricing,
+	getCitiesMap,
+	getUser,
+	getHost,
+} from 'Utils/stateUtils';
+import { getImgixUrl } from 'Utils/imageUtils';
 import { strings } from 'Constants/strings';
-import DateUtils from 'Utils/dateUtils';
+import { computeDaysTillExperience, formatUsingMoment } from 'Utils/dateUtils';
 import Conditional from 'Components/common/conditional';
 import { CashbackBlock } from 'Components/common/cashbackBlock';
 import ProductPageSvg from 'Static/svg/product-page.svg';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
-import ProductUtils from 'Utils/productUtils';
+import { getTourCityCode } from 'Utils/productUtils';
 import { trackEvent } from 'Utils/analytics';
 import TourBasicPriceWrapper from 'Components/desktop/tourBasicPriceWrapper';
 
@@ -49,7 +55,7 @@ class BookButtonCardElements extends React.Component {
 			if (pricing && date && date !== prevDate) {
 				const flowType = getAnalyticsFlowType(pricing);
 				const timeZone = citiesMap.getIn([
-					ProductUtils.getTourCityCode(product),
+					getTourCityCode(product),
 					'timeZone',
 				]);
 				trackEvent({
@@ -57,10 +63,7 @@ class BookButtonCardElements extends React.Component {
 					'Tour Group ID': Number(id),
 					'Flow Type': flowType,
 					'Experience Date': date,
-					'Lead Time Days': DateUtils.computeDaysTillExperience(
-						date,
-						timeZone,
-					),
+					'Lead Time Days': computeDaysTillExperience(date, timeZone),
 				});
 			}
 		}
@@ -84,7 +87,7 @@ class BookButtonCardElements extends React.Component {
 			dateSelected = selectedDate;
 		}
 		const text = dateSelected
-			? DateUtils.formatUsingMoment(dateSelected, 'ddd, D MMM YYYY')
+			? formatUsingMoment(dateSelected, 'ddd, D MMM YYYY')
 			: strings.BBC_CTA_SELECT_DATE;
 		return (
 			<div
@@ -120,7 +123,7 @@ class BookButtonCardElements extends React.Component {
 
 	cashWings = (
 		<Image
-			src={ImageUtils.getImgixUrl({
+			src={getImgixUrl({
 				url: 'https://cdn-s3.headout.com/assets/gif/money.gif',
 			})}
 			width={3}
@@ -184,11 +187,11 @@ class BookButtonCardElements extends React.Component {
 const mapStateToProps = (state, ownProps) => {
 	const id = ownProps.router.query.id;
 	return {
-		booking: StateUtils.getBooking(state, id),
-		pricing: StateUtils.getPricing(state, id),
-		citiesMap: StateUtils.getCitiesMap(state),
-		user: StateUtils.getUser(state),
-		host: StateUtils.getHost(state),
+		booking: getBooking(state, id),
+		pricing: getPricing(state, id),
+		citiesMap: getCitiesMap(state),
+		user: getUser(state),
+		host: getHost(state),
 	};
 };
 

@@ -3,16 +3,17 @@ import PropTypes from 'prop-types';
 import Router from 'next/router';
 import { connect } from 'react-redux';
 import moment from 'moment';
-import StateUtils from 'Utils/stateUtils';
 import {
-	isFlexiStart,
-	isSingleVariantProduct,
-} from 'Utils/bookingFlowUtils';
+	getBooking,
+	getPricing,
+	isDigitalExperienceCity,
+} from 'Utils/stateUtils';
+import { isFlexiStart, isSingleVariantProduct } from 'Utils/bookingFlowUtils';
 import Button from 'Components/common/button';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
-import DateUtils from 'Utils/dateUtils';
+import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
 import Conditional from 'Components/common/conditional';
 
 class BottomBarElements extends React.Component {
@@ -74,7 +75,7 @@ class BottomBarElements extends React.Component {
 			return null;
 		}
 		const timeZone = isDigitalExperienceCity
-			? DateUtils.getLocalTimezoneSuffix()
+			? getLocalTimezoneSuffix()
 			: '';
 		const localDateTime = moment(`${selectedDate} ${selectedTime || ''}`);
 		return isSingleVariant
@@ -137,9 +138,9 @@ class BottomBarElements extends React.Component {
 
 const mapStateToProps = (state, ownProps) => ({
 	id: ownProps.id,
-	booking: StateUtils.getBooking(state, ownProps.id),
-	pricing: StateUtils.getPricing(state, ownProps.id),
-	isDigitalExperienceCity: StateUtils.isDigitalExperienceCity(state),
+	booking: getBooking(state, ownProps.id),
+	pricing: getPricing(state, ownProps.id),
+	isDigitalExperienceCity: isDigitalExperienceCity(state),
 });
 
 const BottomBar = connect(mapStateToProps)(BottomBarElements);

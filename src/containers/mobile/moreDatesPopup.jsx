@@ -3,9 +3,9 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import moment from 'moment';
 /* Utils */
-import StateUtils from 'Utils/stateUtils';
-import DateUtils from 'Utils/dateUtils';
-import Gen from 'Utils/gen';
+import { getBooking, getPricing } from 'Utils/stateUtils';
+import { format } from 'Utils/dateUtils';
+import { formatPriceValue } from 'Utils/gen';
 /* Actions */
 import { setBookingDate } from 'Actions/booking';
 /* Components */
@@ -68,7 +68,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		let priceAsString = '';
 		if (priceTag) {
 			const { price, currency } = priceTag;
-			priceAsString = Gen.formatPriceValue(price, currency, true);
+			priceAsString = formatPriceValue(price, currency, true);
 		}
 		return (
 			<DateBig
@@ -78,10 +78,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 				cutPriceAsString={''}
 				onClick={
 					priceTag
-						? () =>
-								this.onDateSelected(
-									DateUtils.format(date, 'yyyy-mm-dd'),
-								)
+						? () => this.onDateSelected(format(date, 'yyyy-mm-dd'))
 						: null
 				}
 				isEmpty={false}
@@ -141,8 +138,8 @@ class BookingCalendarPopup extends DatePickerBigBase {
 }
 const mapStateToProps = (state, ownProps) => {
 	const id = ownProps.id;
-	const booking = StateUtils.getBooking(state, id);
-	const pricing = StateUtils.getPricing(state, id);
+	const booking = getBooking(state, id);
+	const pricing = getPricing(state, id);
 	const { inventoryMap } = pricing;
 	return {
 		pricing,

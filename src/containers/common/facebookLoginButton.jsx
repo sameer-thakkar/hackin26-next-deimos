@@ -3,10 +3,10 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import { fetchUserDetails, submitFbLoginToken } from 'Thunks/user';
-import KeyUtils from 'Utils/keyUtils';
+import { getFBAppId } from 'Utils/keyUtils';
 import EmbedSvg from 'Components/common/embedSVG';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { notify } from 'Components/common/notify';
 import { strings } from 'Constants/strings';
 import { trackEvent } from 'Utils/analytics';
@@ -33,7 +33,7 @@ class FacebookLoginButtonElements extends React.Component {
 		scope: 'public_profile,email',
 		xfbml: false,
 		version: '2.11',
-		appId: KeyUtils.getFBAppId(),
+		appId: getFBAppId(),
 	};
 
 	constructor(props) {
@@ -152,7 +152,7 @@ class FacebookLoginButtonElements extends React.Component {
 	handleFailure = error => {
 		this.setState({ isProcessing: false });
 		if (error) {
-			LogUtils.error(error);
+			error(error);
 			notify.showNetworkError(error);
 		}
 		trackEvent({

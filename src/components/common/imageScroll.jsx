@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import NoTailArrow from './noTailArrow';
-import Gen from 'Utils/gen';
+import { clone } from 'Utils/gen';
 
 class ImageScroll extends React.Component {
 	static propTypes = {
@@ -63,7 +63,7 @@ class ImageScroll extends React.Component {
 
 	getState(props) {
 		const numChilds = props.children.length;
-		const childrenClone = Gen.clone(props.children);
+		const childrenClone = clone(props.children);
 		let children = childrenClone;
 		if (numChilds > 1) {
 			const copyChildren = childrenClone.map((child, index) =>

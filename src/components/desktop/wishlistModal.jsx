@@ -13,9 +13,9 @@ import {
 	removeProductsFromWishlist,
 } from 'Thunks/wishlist';
 import { addPendingWishlistProduct, hideWishlistModal } from 'Actions/wishlist';
-import StateUtils from 'Utils/stateUtils';
+import { getUser } from 'Utils/stateUtils';
 import { notify } from '../common/notify';
-import ImageUtils from 'Utils/imageUtils';
+import { getImgixImageUrlFixed } from 'Utils/imageUtils';
 import { strings } from 'Constants/strings';
 import LoginWrapper from '../common/loginWrapper';
 
@@ -119,11 +119,7 @@ class WishlistModalElements extends React.PureComponent {
 		if (!imageUrl) {
 			srcImageUrl = productCard.getIn(['imageUploads', 0, 'url']);
 		}
-		const computedImageSrc = ImageUtils.getImgixImageUrlFixed(
-			srcImageUrl,
-			290,
-			440,
-		);
+		const computedImageSrc = getImgixImageUrlFixed(srcImageUrl, 290, 440);
 		return (
 			<Modal
 				open={open}
@@ -259,7 +255,7 @@ const mapStateToProps = state => {
 	let wishlists = new Map({});
 	let wishlistIds = new List([]);
 	let isAnyWishlisted = false;
-	const user = StateUtils.getUser(state);
+	const user = getUser(state);
 	if (user) {
 		userId = user.get('customerId').toString();
 		wishlistIds =

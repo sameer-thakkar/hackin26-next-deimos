@@ -1,5 +1,5 @@
 import { COOKIE } from 'Constants/constants';
-import LogUtils from '../logUtils';
+import { error } from '../logUtils';
 import UniqueId from '../uniqueId';
 import { EXPERIMENTS } from 'Constants/experiments';
 import { trackEvent } from '../analytics';
@@ -7,7 +7,7 @@ import { trackEvent } from '../analytics';
 export const resolveBucket = (experiment, cookies) => {
 	const sandboxId = cookies.get(COOKIE.SANDBOX_ID);
 	if (!sandboxId) {
-		LogUtils.error('null sandbox id', cookies);
+		error('null sandbox id', cookies);
 	}
 	const uniqueId = sandboxId ? new UniqueId(sandboxId) : null;
 	return experiment.getBucket(uniqueId);

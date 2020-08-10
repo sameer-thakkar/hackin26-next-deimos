@@ -13,7 +13,7 @@ import {
 } from '@headout/aer';
 import chevron from 'Static/svg/desktop/chevron.svg';
 import chevronGallery from 'Static/svg/desktop/chevron-gallery.svg';
-import StringUtils from 'Utils/stringUtils';
+import { truncateToWord } from 'Utils/stringUtils';
 import Conditional from 'Components/common/conditional';
 import { getDomainConfig } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
@@ -88,7 +88,7 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 		const giftCreditProductLink = `/buy-gift-credits`;
 		let productLink = `/tour/${id}`;
 		let productHref = `/tour/[id]`;
-		let experienceName = StringUtils.truncateToWord(productName, 34);
+		let experienceName = truncateToWord(productName, 34);
 		if (isSelfCreditProduct) {
 			productHref = giftCreditProductLink;
 			productLink = giftCreditProductLink;
@@ -111,7 +111,7 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 							weight='bold'
 							tailwind={'cursor-pointer'}
 						>
-							1. {StringUtils.truncateToWord(productName, 34)}
+							1. {truncateToWord(productName, 34)}
 						</Text>
 					) : (
 						<Link href={productHref} as={productLink}>

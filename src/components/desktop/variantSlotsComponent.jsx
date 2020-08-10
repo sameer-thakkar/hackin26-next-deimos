@@ -1,9 +1,16 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { INVENTORY_TYPE } from 'Constants/constants';
-import DateUtils from 'Utils/dateUtils';
+import { formatTime } from 'Utils/dateUtils';
 import DangerousHTML from '../common/dangerousHTML';
-import TimeSlotUtils from 'Utils/timeSlotUtils';
+import {
+	isSoldOut as isSoldOutfromTimeSlotUtils,
+	getSeatsLeftText,
+	hasDiscount,
+	formatOriginalPrice,
+	formatPrice,
+	getDiscountText,
+} from 'Utils/timeSlotUtils';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
 
@@ -49,7 +56,7 @@ export default class VariantSlotsComponent extends React.Component {
 	getTimeSlot = (timeSlot, index, filteredTime, showVariant) => {
 		const { onSlotChange, tour } = this.props;
 		const { time } = timeSlot;
-		const isSoldOut = TimeSlotUtils.isSoldOut(timeSlot);
+		const isSoldOut = isSoldOutfromTimeSlotUtils(timeSlot);
 		const isFixedStart = this.isFixedStart();
 		if (filteredTime && filteredTime !== time) {
 			return null;
@@ -67,29 +74,27 @@ export default class VariantSlotsComponent extends React.Component {
 				{isFixedStart ? (
 					<div className='time-slot-time-seats-wrapper'>
 						<div className='time-slot-time'>
-							<span>{DateUtils.formatTime(time)}</span>
+							<span>{formatTime(time)}</span>
 						</div>
 						<div className='time-slot-seats'>
-							<span>
-								{TimeSlotUtils.getSeatsLeftText(timeSlot)}
-							</span>
+							<span>{getSeatsLeftText(timeSlot)}</span>
 						</div>
 					</div>
 				) : null}
 				<div className='time-slot-price-tag-wrapper'>
 					<div className='time-slot-price'>
-						{TimeSlotUtils.hasDiscount(timeSlot) ? (
+						{hasDiscount(timeSlot) ? (
 							<span className='time-slot-original-price'>
-								{TimeSlotUtils.formatOriginalPrice(timeSlot)}
+								{formatOriginalPrice(timeSlot)}
 							</span>
 						) : null}
 						<span className='time-slot-price-text'>
-							{TimeSlotUtils.formatPrice(timeSlot)}
+							{formatPrice(timeSlot)}
 						</span>
 					</div>
 					<div className='time-slot-discount'>
 						<span className='time-slot-discount'>
-							{TimeSlotUtils.getDiscountText(timeSlot)}
+							{getDiscountText(timeSlot)}
 						</span>
 					</div>
 				</div>

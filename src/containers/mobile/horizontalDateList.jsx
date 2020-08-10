@@ -5,7 +5,7 @@ import { List } from 'immutable';
 import moment from 'moment';
 import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
-import StateUtils from 'Utils/stateUtils';
+import { getPricing, getBooking } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import DateButton from 'Components/mobile/dateButton';
 import { setBookingDate } from 'Actions/booking';
@@ -16,7 +16,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { BOOKING_FLOW_TYPE, VARIANT_FLOW_TYPE } from 'Constants/constants';
 /* Utils */
-import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
+import { isSingleVariantProduct } from 'Utils/bookingFlowUtils';
 import { getDateFromUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 const SHOW_MAX_DATES = 14;
@@ -55,7 +55,7 @@ class HorizontalDateList extends React.PureComponent {
 			selectedDate,
 			onClickMoreDates,
 			location,
-			isSeatMap
+			isSeatMap,
 		} = this.props;
 		const toStartDate = this.computeToStartDateFromSelectedDate(
 			this.props.selectedDate,
@@ -69,7 +69,10 @@ class HorizontalDateList extends React.PureComponent {
 		const firstDateToDisplay = this.computeInitialDateToDisplay(
 			this.datesToDisplay,
 		);
-		if (inventoryMap.get(firstDateToDisplay) && (!selectedDate || isSeatMap) ) {
+		if (
+			inventoryMap.get(firstDateToDisplay) &&
+			(!selectedDate || isSeatMap)
+		) {
 			this.onDateBlockClick(firstDateToDisplay);
 			const nextDatesToCheck = this.getDesiredDatesArray(
 				MIN_DATES_FOR_CALENDAR_POPUP,
@@ -324,9 +327,7 @@ class HorizontalDateList extends React.PureComponent {
 
 	sendAnalyticsEvent = () => {
 		const { inventoryStructure, id, isSeatMap } = this.props;
-		const isMultiVariant = !BookingFlowUtils.isSingleVariantProduct(
-			inventoryStructure,
-		);
+		const isMultiVariant = !isSingleVariantProduct(inventoryStructure);
 		const variantFLowType = isMultiVariant
 			? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
 			: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW;
@@ -365,15 +366,15 @@ class HorizontalDateList extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const {id, router} = ownProps;
-	const {query, pathname, asPath} = router;
+	const { id, router } = ownProps;
+	const { query, pathname, asPath } = router;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	return ({
+	return {
 		id,
-		pricing: StateUtils.getPricing(state, id),
-		selectedDate: StateUtils.getBooking(state, id).get('selectedDate'),
-		location
-	});
+		pricing: getPricing(state, id),
+		selectedDate: getBooking(state, id).get('selectedDate'),
+		location,
+	};
 };
 
 const mapDispatchToProps = dispatch => ({

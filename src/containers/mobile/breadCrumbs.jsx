@@ -1,7 +1,7 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import { getBaseUrl, getCityFeedLink } from 'Utils/urlUtils';
-import StateUtils from 'Utils/stateUtils';
+import { getProduct } from 'Utils/stateUtils';
 import BreadCrumb from 'Components/common/breadCrumb';
 import PropTypes from 'prop-types';
 
@@ -38,7 +38,7 @@ BreadCrumbs.propTypes = {
 };
 
 const mapStateToProps = (state, ownProps) => ({
-	product: StateUtils.getProduct(state, ownProps.params.id),
+	product: getProduct(state, ownProps.params.id),
 });
 
 const createBreadCrumbsPage = comp => connect(mapStateToProps)(comp);

@@ -3,10 +3,10 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import SearchProductCard from './searchProductCard';
 import EmbedSvg from '../common/embedSVG';
-import CityUtils from 'Utils/cityUtils';
+import { getCityDisplayName } from 'Utils/cityUtils';
 import { trackEvent } from 'Utils/analytics';
 import { SEARCH_ENTITY_TYPE, SEARCH_EVENT } from 'Constants/constants';
-import StateUtils from 'Utils/stateUtils';
+import { getCitiesMap } from 'Utils/stateUtils';
 
 class SearchCardGridElements extends React.PureComponent {
 	static propTypes = {
@@ -35,7 +35,7 @@ class SearchCardGridElements extends React.PureComponent {
 				} = productSearchResult;
 				const cityName =
 					cityCode !== ''
-						? CityUtils.getCityDisplayName(citiesMap, cityCode)
+						? getCityDisplayName(citiesMap, cityCode)
 						: '';
 				if (isHidden || !listingPrice) {
 					return null;
@@ -92,7 +92,7 @@ class SearchCardGridElements extends React.PureComponent {
 }
 
 const mapStateToProps = state => ({
-	citiesMap: StateUtils.getCitiesMap(state),
+	citiesMap: getCitiesMap(state),
 });
 
 const SearchCardGrid = connect(mapStateToProps)(SearchCardGridElements);

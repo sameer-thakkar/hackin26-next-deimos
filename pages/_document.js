@@ -3,14 +3,23 @@ import Document, { Head, Html, Main, NextScript } from 'next/document';
 import { ServerStyleSheet } from 'styled-components';
 import { APP_DEEP_LINKS, DEVICE_TYPE } from 'Constants/constants';
 import PlatformUtils from 'Utils/platformUtils';
-import KeyUtils from 'Utils/keyUtils';
+import {
+	getExternalGTMKey,
+	getGTMKey,
+	getGTMAuth,
+	getGTMPreview,
+	getAmplitudeKey,
+	getFBAppId,
+	getFBPageId,
+	getGoogleAppClientId,
+} from 'Utils/keyUtils';
 import {
 	initializeAmplitude,
 	initializeGTM,
 	initializeNoScriptGTM,
 } from 'Server/initializeTrackingScripts';
 import { isWhitelabel } from 'Utils/hostUtils';
-import StateUtils, { getConfigs } from 'Utils/stateUtils';
+import { getHost, getConfigs } from 'Utils/stateUtils';
 import schemaMetaData from 'Constants/schema';
 
 class MyDocument extends Document {
@@ -26,7 +35,7 @@ class MyDocument extends Document {
 				});
 
 			const deviceType = PlatformUtils.cdnDetectDevice(req);
-			const host = StateUtils.getHost(store.getState());
+			const host = getHost(store.getState());
 			const favicon = getConfigs(store.getState()).getIn(['faviconUrl']);
 			const initialProps = await Document.getInitialProps(ctx);
 			return {
@@ -48,7 +57,7 @@ class MyDocument extends Document {
 
 	render() {
 		const { host, deviceType, favicon } = this.props;
-		const externalGTMKey = KeyUtils.getExternalGTMKey(host);
+		const externalGTMKey = getExternalGTMKey(host);
 		const isWhitelabelHost = isWhitelabel({ host });
 		return (
 			<Html>
@@ -57,12 +66,12 @@ class MyDocument extends Document {
 					<link rel='alternate' href={APP_DEEP_LINKS.ANDROID} />
 					<link rel='alternate' href={APP_DEEP_LINKS.IOS} />
 					{initializeGTM(
-						KeyUtils.getGTMKey(DEVICE_TYPE.COMMON, host),
-						KeyUtils.getGTMAuth(host),
-						KeyUtils.getGTMPreview(host),
+						getGTMKey(DEVICE_TYPE.COMMON, host),
+						getGTMAuth(host),
+						getGTMPreview(host),
 					)}
 					{externalGTMKey ? initializeGTM(externalGTMKey) : null}
-					{initializeAmplitude(KeyUtils.getAmplitudeKey())}
+					{initializeAmplitude(getAmplitudeKey())}
 					<link
 						rel='preload'
 						as='font'
@@ -196,18 +205,18 @@ class MyDocument extends Document {
 					{isWhitelabelHost ? null : (
 						<meta
 							property='fb:app_id'
-							content={`${KeyUtils.getFBAppId()}`}
+							content={`${getFBAppId()}`}
 						/>
 					)}
 					{isWhitelabelHost ? null : (
 						<meta
 							property='fb:pages'
-							content={`${KeyUtils.getFBPageId()}`}
+							content={`${getFBPageId()}`}
 						/>
 					)}
 					<meta
 						name='google-signin-client_id'
-						content={`${KeyUtils.getGoogleAppClientId()}`}
+						content={`${getGoogleAppClientId()}`}
 					/>
 					<meta name='theme-color' content='#ffffff' />
 					<link
@@ -217,9 +226,9 @@ class MyDocument extends Document {
 						title='headout.com'
 					/>
 					{initializeNoScriptGTM(
-						KeyUtils.getGTMKey(DEVICE_TYPE.COMMON),
-						KeyUtils.getGTMAuth(),
-						KeyUtils.getGTMPreview(),
+						getGTMKey(DEVICE_TYPE.COMMON),
+						getGTMAuth(),
+						getGTMPreview(),
 					)}
 					<script
 						id='appSchemaMetaData'

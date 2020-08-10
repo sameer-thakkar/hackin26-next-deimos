@@ -3,12 +3,12 @@ import PropTypes from 'prop-types';
 import { List, Map, Set } from 'immutable';
 import { connect } from 'react-redux';
 import wrapFilters from '../common/wrapFilters';
-import StringUtils from 'Utils/stringUtils';
-import CategoryUtils from 'Utils/categoryUtils';
-import StateUtils from 'Utils/stateUtils';
+import { getArrayFromString } from 'Utils/stringUtils';
+import { getCityCode } from 'Utils/categoryUtils';
+import { getMockStore } from 'Utils/stateUtils';
 import { getFilters, removeFilterKeys, replacePageQuery } from 'Utils/urlUtils';
-import DateUtils from 'Utils/dateUtils';
-import LogUtils from 'Utils/logUtils';
+import { localDateToJsDate } from 'Utils/dateUtils';
+import { log } from 'Utils/logUtils';
 import SortOrders from './sortOrders';
 import TimeFilter from '../common/timeFilter';
 import DateFilter from '../common/dateFilter';
@@ -20,7 +20,7 @@ import LSpan from '../common/localizedTags/localizedSpan';
 /* Const */
 import { strings } from 'Constants/strings';
 import LH3 from '../common/localizedTags/localizedHeading3';
-import ProductUtils from 'Utils/productUtils';
+import { getStructuredFilters } from 'Utils/productUtils';
 
 class FiltersElements extends React.PureComponent {
 	static propTypes = {
@@ -77,7 +77,7 @@ class FiltersElements extends React.PureComponent {
 	};
 
 	onPriceFiltersChanged = filterRange => {
-		LogUtils.log('filter-range', filterRange);
+		log('filter-range', filterRange);
 		const { minPrice, maxPrice } = this.props.metaData;
 		const filters = this.state.filters;
 		if (filterRange.min === minPrice && filterRange.max === maxPrice) {
@@ -115,23 +115,15 @@ class FiltersElements extends React.PureComponent {
 	};
 
 	getFilterTimesAsSet = () =>
-		new Set(
-			StringUtils.getArrayFromString(
-				this.state.filters.get('filter-times[]'),
-			),
-		);
+		new Set(getArrayFromString(this.state.filters.get('filter-times[]')));
 
 	getFilterDatesAsSet = () =>
-		new Set(
-			StringUtils.getArrayFromString(
-				this.state.filters.get('filter-dates[]'),
-			),
-		);
+		new Set(getArrayFromString(this.state.filters.get('filter-dates[]')));
 
 	getStartDate = () => {
 		if (!this.props.metaData) return new Date();
 		const { fromDate } = this.props.metaData.get('unFilteredMetaData');
-		return DateUtils.localDateToJsDate(fromDate);
+		return localDateToJsDate(fromDate);
 	};
 
 	applyFilter = () => {
@@ -146,7 +138,7 @@ class FiltersElements extends React.PureComponent {
 
 	sendAnalyticsEvent = filters => {
 		const { categoryId } = this.props;
-		const structuredFilters = ProductUtils.getStructuredFilters(filters);
+		const structuredFilters = getStructuredFilters(filters);
 		// Analytics Mobile Events # Category Filtered
 		trackEvent({
 			eventName: 'Category Filtered',
@@ -254,8 +246,8 @@ const mapStateToProps = (state, ownProps) => {
 	const { query } = location;
 	const params = query;
 	const { pageParams } = ownProps;
-	const cityCode = CategoryUtils.getCityCode({
-		store: StateUtils.getMockStore(state),
+	const cityCode = getCityCode({
+		store: getMockStore(state),
 		location,
 		params,
 	});

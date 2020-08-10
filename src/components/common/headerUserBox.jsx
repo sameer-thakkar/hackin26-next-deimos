@@ -4,12 +4,12 @@ import PropTypes from 'prop-types';
 import Link from 'next/link';
 import Router, { withRouter } from 'next/router';
 import { PAGE_TYPE, PROFILE_PAGE_TAB } from 'Constants/constants';
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import EmbedSVG from './embedSVG';
 import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import Conditional from './conditional';
-import StateUtils, { getDomainConfig } from 'Utils/stateUtils';
+import { getHost, getDomainConfig } from 'Utils/stateUtils';
 import TourListPageSVG from 'Static/svg/tour-list-page.svg';
 import LinkWrapper from './linkWrapper';
 
@@ -172,7 +172,7 @@ class HeaderUserBox extends React.Component {
 			ignoreWishList,
 		} = this.props;
 		const { name, email, walletCredits, walletCurrency } = user;
-		const formattedWalletAmount = Gen.formatPrice(
+		const formattedWalletAmount = formatPrice(
 			walletCredits,
 			walletCurrency,
 		);
@@ -317,7 +317,7 @@ class HeaderUserBox extends React.Component {
 }
 
 const mapStateToProps = state => ({
-	host: StateUtils.getHost(state),
+	host: getHost(state),
 	loginConfig: getDomainConfig(state, ['login']),
 	showWishlist: getDomainConfig(state, ['showWishlist']),
 });

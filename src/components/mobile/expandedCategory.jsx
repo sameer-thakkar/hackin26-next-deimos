@@ -4,8 +4,8 @@ import { connect } from 'react-redux';
 import { List } from 'immutable';
 import Heading from '../common/heading';
 import ProductCardGrid from './productCardGrid';
-import StateUtils from 'Utils/stateUtils';
-import CategoryUtils from 'Utils/categoryUtils';
+import { getCategory } from 'Utils/stateUtils';
+import { getCategoryUrl } from 'Utils/categoryUtils';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
@@ -31,7 +31,7 @@ class ExpandedCategoryElements extends React.PureComponent {
 					productIds={productIds.take(12)}
 					showCityName={false}
 					showMoreText={<LSpan>{strings.CMN_VIEW_ALL}</LSpan>}
-					showMoreLink={CategoryUtils.getCategoryUrl({
+					showMoreLink={getCategoryUrl({
 						category,
 						paramLang,
 						withBase: false,
@@ -56,7 +56,7 @@ ExpandedCategoryElements.propTypes = {
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const category = StateUtils.getCategory(state, ownProps.categoryId);
+	const category = getCategory(state, ownProps.categoryId);
 	let productIds = new List();
 	if (category) {
 		productIds =

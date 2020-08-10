@@ -8,7 +8,7 @@ import {
 	REFUND_STATE,
 } from 'Constants/constants';
 import RefundButton from './refundButton';
-import LocalStore from 'Utils/localStoreUtils';
+import { write, read } from 'Utils/localStoreUtils';
 
 class RefundSection extends React.Component {
 	state = {
@@ -22,12 +22,12 @@ class RefundSection extends React.Component {
 	setRefundState = refundState => {
 		this.setState({ refundState });
 		if (refundState === REFUND_STATE.CONFIRMED) {
-			LocalStore.write(LOCAL_STORE_CREDIT_REFUND_KEYS.REFUNDED, true);
+			write(LOCAL_STORE_CREDIT_REFUND_KEYS.REFUNDED, true);
 		}
 	};
 
 	checkIfRefunded = () => {
-		if (LocalStore.read(LOCAL_STORE_CREDIT_REFUND_KEYS.REFUNDED)) {
+		if (read(LOCAL_STORE_CREDIT_REFUND_KEYS.REFUNDED)) {
 			this.setState({ refundState: REFUND_STATE.CONFIRMED });
 		}
 	};

@@ -5,13 +5,13 @@ import Link from 'next/link';
 import { withRouter } from 'next/router';
 import { Gmaps, Marker } from 'react-gmaps';
 import { fetchOrderDetails } from 'Thunks/order';
-import StateUtils from 'Utils/stateUtils';
-import DateUtils from 'Utils/dateUtils';
+import { getOrderDetails, getIsFetchingOrderDetails } from 'Utils/stateUtils';
+import { format } from 'Utils/dateUtils';
 import { openChatWithCustomMessage } from 'Utils/chatUtils';
 import { GMAPS_PARAM, ORDER_STATUS_TYPES } from 'Constants/constants';
 import EmbedSVG from 'Components/common/embedSVG';
 import LineLoader from 'Components/common/lineLoader';
-import ImageUtils from 'Utils/imageUtils';
+import { getImgixCarouselImageUrl } from 'Utils/imageUtils';
 import OrderStatusSection from 'Components/mobile/orderStatusSection';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
@@ -115,7 +115,7 @@ class OrderCardPopup extends React.PureComponent {
 						<div className='item-info'>
 							{loaded ? (
 								<span>
-									{DateUtils.format(
+									{format(
 										new Date(orderDetails.get('time')),
 										'yyyy-mm-dd',
 									)}
@@ -298,7 +298,7 @@ class OrderCardPopup extends React.PureComponent {
 			);
 		}
 		const productId = orderDetails.get('productId');
-		const backgroundImage = `url(${ImageUtils.getImgixCarouselImageUrl(
+		const backgroundImage = `url(${getImgixCarouselImageUrl(
 			`/api/v3/tour-group/get/id/${productId}/image`,
 		)})`;
 		return (
@@ -387,8 +387,8 @@ OrderCardPopup.propTypes = {
 };
 
 const mapStateToProps = state => ({
-	orderDetails: StateUtils.getOrderDetails(state),
-	isFetchingOrderDetails: StateUtils.getIsFetchingOrderDetails(state),
+	orderDetails: getOrderDetails(state),
+	isFetchingOrderDetails: getIsFetchingOrderDetails(state),
 });
 
 const mapDispatchToProps = dispatch => ({

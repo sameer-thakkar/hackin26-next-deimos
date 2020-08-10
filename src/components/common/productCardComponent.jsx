@@ -4,11 +4,15 @@ import { connect } from 'react-redux';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
-import Gen from 'Utils/gen';
+import { truncateWithEllipsis } from 'Utils/gen';
 import EmbedSvg from './embedSVG';
 import Price from './price';
-import ProductUtils from 'Utils/productUtils';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getProductCardClickUrl,
+	isDigitalExperienceProductCard as isDigitalExperienceProductCardfromProductUtils,
+	isSafetyDetailsExists,
+} from 'Utils/productUtils';
+import { getProductCard, getCity } from 'Utils/stateUtils';
 import LazyImage from './lazyImage';
 import WishlistHeart from '../desktop/wishlistHeart';
 import { strings } from 'Constants/strings';
@@ -18,7 +22,7 @@ import { trackEvent } from 'Utils/analytics';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import SafeFlag from 'Components/common/safeFlag';
 import FloatingRibbon from 'Components/common/productCardRibbon';
-import DateUtils from 'Utils/dateUtils';
+import { formatDurationToHoursMinutes } from 'Utils/dateUtils';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 class ProductCardComponentElements extends React.Component {
@@ -27,7 +31,7 @@ class ProductCardComponentElements extends React.Component {
 		e.preventDefault();
 		const { productCard, paramLang } = this.props;
 		this.sendAnalyticsEvent();
-		const clickUrl = ProductUtils.getProductCardClickUrl({
+		const clickUrl = getProductCardClickUrl({
 			productCard,
 			paramLang,
 		});
@@ -79,14 +83,14 @@ class ProductCardComponentElements extends React.Component {
 		} = listingPrice || {};
 		const { displayName: primaryCategoryDisplayName } = primaryCategory;
 		const newArrivalClass = !averageRating ? 'new-arrival' : '';
-		const productUrl = ProductUtils.getProductCardClickUrl({
+		const productUrl = getProductCardClickUrl({
 			productCard,
 			paramLang,
 		});
-		const isDigitalExperienceProductCard = ProductUtils.isDigitalExperienceProductCard(
+		const isDigitalExperienceProductCard = isDigitalExperienceProductCardfromProductUtils(
 			productCard,
 		);
-		const duration = DateUtils.formatDurationToHoursMinutes(minDuration);
+		const duration = formatDurationToHoursMinutes(minDuration);
 		return (
 			<div
 				className={`product-card-v2-wrapper ${className || ''} ${
@@ -103,7 +107,7 @@ class ProductCardComponentElements extends React.Component {
 				<div className='product-card'>
 					<RenderOneOf
 						positionalConditions={[
-							ProductUtils.isSafetyDetailsExists(allTags),
+							isSafetyDetailsExists(allTags),
 							isDigitalExperienceProductCard && duration,
 						]}
 					>
@@ -134,7 +138,7 @@ class ProductCardComponentElements extends React.Component {
 							</div>
 						) : (
 							<div className='category-name'>
-								{Gen.truncateWithEllipsis({
+								{truncateWithEllipsis({
 									text: primaryCategoryDisplayName,
 									limit: 40,
 								})}
@@ -145,7 +149,7 @@ class ProductCardComponentElements extends React.Component {
 								className='product-title block'
 								onClick={this.handleClick}
 							>
-								{Gen.truncateWithEllipsis({
+								{truncateWithEllipsis({
 									text: name,
 									limit: 68,
 								})}
@@ -267,9 +271,9 @@ ProductCardComponentElements.propTypes = {
 
 const mapStateToProps = (state, ownProps) => {
 	const { id, router } = ownProps;
-	const productCard = StateUtils.getProductCard(state, id);
+	const productCard = getProductCard(state, id);
 	const cityCode = productCard.get('cityCode');
-	const city = StateUtils.getCity(state, cityCode);
+	const city = getCity(state, cityCode);
 	const paramLang = router.query.lang;
 	return {
 		productCard,

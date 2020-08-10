@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import DateUtils from 'Utils/dateUtils';
+import { getLocalTimezoneSuffix, getHumanReadableTime } from 'Utils/dateUtils';
 import PriceInfo from '../common/priceInfo';
 import PriceInfoSeatMap from '../common/priceInfoSeatMap';
 import EmbedSVG from '../common/embedSVG';
@@ -106,7 +106,7 @@ class TimeListItem extends React.PureComponent {
 			showTimezone,
 		} = this.props;
 		const localTimezoneSuffix = showTimezone
-			? DateUtils.getLocalTimezoneSuffix()
+			? getLocalTimezoneSuffix()
 			: '';
 
 		return (
@@ -120,9 +120,7 @@ class TimeListItem extends React.PureComponent {
 					<LSpan className={`time ${isActive ? 'active' : ''}`}>
 						{timeSlot === FLEXIBLE_START_TIME
 							? strings.VPTLI_ENTER_INFO
-							: DateUtils.getHumanReadableTime(
-									timeSlot,
-							  ).toUpperCase()}
+							: getHumanReadableTime(timeSlot).toUpperCase()}
 
 						<Conditional
 							if={

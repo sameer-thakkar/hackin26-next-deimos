@@ -11,9 +11,14 @@ import {
 	fetchCategoriesByCityCodeWithDepth,
 	fetchCategoriesByIdWithDepth,
 } from 'Thunks/category';
-import CategoryUtils from 'Utils/categoryUtils';
+import { getCityAndCategoryId, getApiQuery } from 'Utils/categoryUtils';
 import { getFilters } from 'Utils/urlUtils';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getMockStore,
+	getCategory,
+	getCity,
+	getSafeCategoryIds,
+} from 'Utils/stateUtils';
 import { changePage } from 'Actions/page';
 import Filters from 'Components/desktop/filters';
 import { SortOrders } from 'Components/desktop/sortOrders';
@@ -296,21 +301,19 @@ export const mapStateToProps = (state, ownProps) => {
 	const { query } = location;
 	const params = query;
 	const { offset, limit } = query;
-	const { cityCode, categoryId } = CategoryUtils.getCityAndCategoryId({
-		store: StateUtils.getMockStore(state),
+	const { cityCode, categoryId } = getCityAndCategoryId({
+		store: getMockStore(state),
 		location,
 		params,
 	});
-	const category = categoryId
-		? StateUtils.getCategory(state, categoryId)
-		: null;
+	const category = categoryId ? getCategory(state, categoryId) : null;
 	const filters = getFilters(location);
-	const queryParams = CategoryUtils.getApiQuery({
-		store: StateUtils.getMockStore(state),
+	const queryParams = getApiQuery({
+		store: getMockStore(state),
 		location,
 		params,
 	});
-	const city = StateUtils.getCity(state, cityCode);
+	const city = getCity(state, cityCode);
 	const productIds =
 		state.getIn(['productList', cityCode, queryParams, 'productIdList']) ||
 		new List();
@@ -350,7 +353,7 @@ export const mapStateToProps = (state, ownProps) => {
 		'isFetching',
 	]);
 	const isLoading = isFetching === undefined ? true : isFetching;
-	const safeCategoryIds = StateUtils.getSafeCategoryIds(state);
+	const safeCategoryIds = getSafeCategoryIds(state);
 	return {
 		params,
 		queryParams,

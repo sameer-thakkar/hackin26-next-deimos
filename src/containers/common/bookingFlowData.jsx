@@ -23,15 +23,27 @@ import {
 } from 'Actions/discountedFutures';
 
 /* Utilities */
-import StateUtils from 'Utils/stateUtils';
-import PaymentUtils from 'Utils/paymentUtils';
-import ProductUtils from 'Utils/productUtils';
+import {
+	getPricing,
+	getProduct,
+	getBooking,
+	getPaymentGatewayType,
+	getPaymentGatewayKey,
+	getCitiesMap,
+	getCurrentCurrency,
+} from 'Utils/stateUtils';
+import { loadPaymentGateway } from 'Utils/paymentUtils';
+import {
+	getTourCityCode,
+	getProductPageTitle,
+	getTourCountryCode,
+} from 'Utils/productUtils';
 import {
 	getDiscountedFuturesBoolFromUrl,
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
 } from 'Utils/urlUtils';
-import LocalStore from 'Utils/localStoreUtils';
+import { write } from 'Utils/localStoreUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	bookingFlowPush,
@@ -40,9 +52,9 @@ import {
 	getDiscountedFuturesTours,
 	hasValidPax,
 } from 'Utils/bookingFlowUtils';
-import Gen from 'Utils/gen';
+import 'Utils/gen';
 import { trackEvent } from 'Utils/analytics';
-import DateUtils from 'Utils/dateUtils';
+import { computeDaysTillExperience } from 'Utils/dateUtils';
 
 /* Constants */
 import {
@@ -78,7 +90,7 @@ class BookingFlowData extends React.Component {
 		this.updateDocumentTitle();
 		onFetchPricing(id);
 		if (paymentGatewayType) {
-			PaymentUtils.loadPaymentGateway(
+			loadPaymentGateway(
 				paymentGatewayType,
 				paymentGatewayKey,
 				this.onPaymentGatewayLoaded,
@@ -117,7 +129,7 @@ class BookingFlowData extends React.Component {
 			this.sendAnalyticsEvents(prevProps.booking);
 		}
 		if (!prevProps.paymentGatewayType && paymentGatewayType) {
-			PaymentUtils.loadPaymentGateway(
+			loadPaymentGateway(
 				paymentGatewayType,
 				paymentGatewayKey,
 				this.onPaymentGatewayLoaded,
@@ -150,7 +162,7 @@ class BookingFlowData extends React.Component {
 		const flowType = getAnalyticsFlowType(pricing);
 		if (date && date !== prevDate) {
 			const timeZone = citiesMap.getIn([
-				ProductUtils.getTourCityCode(product),
+				getTourCityCode(product),
 				'timeZone',
 			]);
 			trackEvent({
@@ -158,10 +170,7 @@ class BookingFlowData extends React.Component {
 				'Tour Group ID': Number(id),
 				'Flow Type': flowType,
 				'Experience Date': date,
-				'Lead Time Days': DateUtils.computeDaysTillExperience(
-					date,
-					timeZone,
-				),
+				'Lead Time Days': computeDaysTillExperience(date, timeZone),
 			});
 		}
 		if (time && time !== FLEXIBLE_START_TIME && time !== prevTime) {
@@ -202,8 +211,7 @@ class BookingFlowData extends React.Component {
 
 	updateDocumentTitle = () => {
 		const { product } = this.props;
-		document.title =
-			ProductUtils.getProductPageTitle(product) || document.title;
+		document.title = getProductPageTitle(product) || document.title;
 	};
 
 	onPaymentGatewayLoaded = () => {
@@ -238,13 +246,13 @@ class BookingFlowData extends React.Component {
 
 	postProductFetch = () => {
 		const { product, onFetchPaymentGateway } = this.props;
-		onFetchPaymentGateway(ProductUtils.getTourCountryCode(product));
+		onFetchPaymentGateway(getTourCountryCode(product));
 	};
 
 	hydrateBookingStore = () => {
 		const { location } = this.props;
 		const source = getSourceFromUrl(location);
-		LocalStore.write(
+		write(
 			PLATFORM.QUERY,
 			PlatformUtils.isApps(source) ? PLATFORM.APPS : PLATFORM.WEB,
 		);
@@ -298,15 +306,15 @@ const mapStateToProps = (state, ownProps) => {
 	const { query: params, pathname, asPath } = ownProps.router;
 	const { id } = params;
 	const location = getLocationObjectFromRouter(params, pathname, asPath);
-	const pricing = StateUtils.getPricing(state, id);
-	const product = StateUtils.getProduct(state, id);
-	const booking = StateUtils.getBooking(state, id);
-	const paymentGatewayType = StateUtils.getPaymentGatewayType(state);
-	const paymentGatewayKey = StateUtils.getPaymentGatewayKey(state);
+	const pricing = getPricing(state, id);
+	const product = getProduct(state, id);
+	const booking = getBooking(state, id);
+	const paymentGatewayType = getPaymentGatewayType(state);
+	const paymentGatewayKey = getPaymentGatewayKey(state);
 	const currentCityCode = state.get('city').get('currentCityCode');
-	const citiesMap = StateUtils.getCitiesMap(state);
+	const citiesMap = getCitiesMap(state);
 	const currencyCode =
-		StateUtils.getCurrentCurrency(state) ||
+		getCurrentCurrency(state) ||
 		state.getIn([
 			'city',
 			'citiesMap',

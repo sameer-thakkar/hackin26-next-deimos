@@ -2,7 +2,13 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { getWebPathString } from 'Utils/urlUtils';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getHost,
+	getUserLandingUrl,
+	getCurrentPage,
+	getCurrentCityCode,
+	getCurrentCity,
+} from 'Utils/stateUtils';
 import {
 	Container,
 	ContainerItem,
@@ -103,12 +109,12 @@ HeaderElements.propTypes = {
 
 const mapStateToProps = state => {
 	return {
-		host: StateUtils.getHost(state),
-		landingUrl: StateUtils.getUserLandingUrl(state),
-		currentPage: StateUtils.getCurrentPage(state),
-		currentCityCode: StateUtils.getCurrentCityCode(state),
-		currentCityPhoneNumber: StateUtils.getCurrentCity(state)
-			? StateUtils.getCurrentCity(state).get('phoneNumber')
+		host: getHost(state),
+		landingUrl: getUserLandingUrl(state),
+		currentPage: getCurrentPage(state),
+		currentCityCode: getCurrentCityCode(state),
+		currentCityPhoneNumber: getCurrentCity(state)
+			? getCurrentCity(state).get('phoneNumber')
 			: '+1 347-897-0100',
 	};
 };

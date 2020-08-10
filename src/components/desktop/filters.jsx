@@ -4,11 +4,15 @@ import { List, Set } from 'immutable';
 import { connect } from 'react-redux';
 import Router from 'next/router';
 import wrapFilters from '../common/wrapFilters';
-import CategoryUtils, { showCategories } from 'Utils/categoryUtils';
-import StateUtils from 'Utils/stateUtils';
-import StringUtils from 'Utils/stringUtils';
+import {
+	getCategoryUrl,
+	getCityAndCategoryId,
+	showCategories,
+} from 'Utils/categoryUtils';
+import { getMockStore, getHost } from 'Utils/stateUtils';
+import { getArrayFromString } from 'Utils/stringUtils';
 import { getFilters, removeFilterKeys, replacePageQuery } from 'Utils/urlUtils';
-import DateUtils from 'Utils/dateUtils';
+import { localDateToJsDate } from 'Utils/dateUtils';
 import CollapsibleSection from '../common/collapsibleSection';
 import Sticky from '../common/sticky';
 import CollectionsFilter from './collectionsFilter';
@@ -19,7 +23,7 @@ import { trackEvent } from 'Utils/analytics';
 import Conditional from '../common/conditional';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import ProductUtils from 'Utils/productUtils';
+import { getStructuredFilters } from 'Utils/productUtils';
 
 class FiltersElements extends React.PureComponent {
 	componentWillReceiveProps(nextProps) {
@@ -52,7 +56,7 @@ class FiltersElements extends React.PureComponent {
 		} else {
 			Router.push(
 				`${lang ? '/[lang]' : ''}/category/[id]/[...slug]?filters=1`,
-				`${CategoryUtils.getCategoryUrl({
+				`${getCategoryUrl({
 					category,
 					paramLang: lang,
 					withBase: false,
@@ -128,18 +132,10 @@ class FiltersElements extends React.PureComponent {
 	};
 
 	getFilterTimesAsSet = () =>
-		new Set(
-			StringUtils.getArrayFromString(
-				this.props.filters.get('filter-times[]'),
-			),
-		);
+		new Set(getArrayFromString(this.props.filters.get('filter-times[]')));
 
 	getFilterDatesAsSet = () =>
-		new Set(
-			StringUtils.getArrayFromString(
-				this.props.filters.get('filter-dates[]'),
-			),
-		);
+		new Set(getArrayFromString(this.props.filters.get('filter-dates[]')));
 
 	getCategories = () =>
 		this.props.superCategoryIds
@@ -152,12 +148,12 @@ class FiltersElements extends React.PureComponent {
 	getStartDate = () => {
 		if (!this.props.metaData) return new Date();
 		const { fromDate } = this.props.metaData.get('unFilteredMetaData');
-		return DateUtils.localDateToJsDate(fromDate);
+		return localDateToJsDate(fromDate);
 	};
 
 	sendAnalyticsEvent = filters => {
 		const { categoryId } = this.props;
-		const structuredFilters = ProductUtils.getStructuredFilters(filters);
+		const structuredFilters = getStructuredFilters(filters);
 		// Analytics Desktop Events # Category Filtered
 		trackEvent({
 			eventName: 'Category Filtered',
@@ -263,8 +259,8 @@ const mapStateToProps = (state, ownProps) => {
 	const { query } = location;
 	const params = query;
 	const { pageParams } = ownProps;
-	const { categoryId, cityCode } = CategoryUtils.getCityAndCategoryId({
-		store: StateUtils.getMockStore(state),
+	const { categoryId, cityCode } = getCityAndCategoryId({
+		store: getMockStore(state),
 		location,
 		params,
 	});
@@ -292,7 +288,7 @@ const mapStateToProps = (state, ownProps) => {
 		metaData,
 		params,
 		categoryId: Number(categoryId || ''),
-		host: StateUtils.getHost(state),
+		host: getHost(state),
 	};
 };
 

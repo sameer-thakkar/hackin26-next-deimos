@@ -1,4 +1,4 @@
-import EnvUtils from './envUtils';
+import { isProductionEnvironment } from './envUtils';
 import { PAYMENT_METHOD } from 'Constants/constants';
 import { notify } from 'Components/common/notify';
 
@@ -37,7 +37,7 @@ const loadCheckoutLibrary = onLoadListener => {
 	if (!document.getElementById(CHECKOUT_LIBRARY_ID)) {
 		const script = document.createElement('script');
 		script.id = CHECKOUT_LIBRARY_ID;
-		script.src = EnvUtils.isProductionEnvironment()
+		script.src = isProductionEnvironment()
 			? 'https://cdn.checkout.com/js/checkoutkit.js'
 			: 'https://cdn.checkout.com/sandbox/js/checkoutkit.js';
 		script.defer = true;

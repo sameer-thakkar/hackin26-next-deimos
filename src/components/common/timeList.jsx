@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import DateUtils from 'Utils/dateUtils';
+import { getHHMM } from 'Utils/dateUtils';
 
 class TimeList extends React.Component {
 	static propTypes = {
@@ -19,7 +19,7 @@ class TimeList extends React.Component {
 				onClick={() => this.props.onTimeChange(time)}
 			>
 				<div className='time-list-item-inner-wrapper'>
-					<span>{DateUtils.getHHMM(time)}</span>
+					<span>{getHHMM(time)}</span>
 				</div>
 			</div>
 		));

@@ -12,10 +12,23 @@ import { changePage } from 'Actions/page';
 import embedScript from 'Components/common/embedScript';
 import { PAGE_TYPE, PRODUCT_BOOKING_STAGE } from 'Constants/constants';
 import { getApiCDNBaseUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getCitiesMap,
+	getUser,
+	getHost,
+	getBooking,
+	getProduct,
+} from 'Utils/stateUtils';
 import fetch from 'Utils/fetchWrapper';
-import LogUtils from 'Utils/logUtils';
-import ReviewUtils from 'Utils/reviewUtils';
+import { log } from 'Utils/logUtils';
+import {
+	getReviewsPageTitle,
+	getReviewsFromStore,
+	getSiteMapMetaData,
+	getCanonicalURL,
+	getReviewsMetaDescription,
+	isNoIndex as isNoIndexfromReviewUtils,
+} from 'Utils/reviewUtils';
 import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
 
 class ReviewsPageElements extends React.Component {
@@ -58,8 +71,7 @@ class ReviewsPageElements extends React.Component {
 
 	updateDocumentTitle = () => {
 		const { product } = this.props;
-		document.title =
-			ReviewUtils.getReviewsPageTitle(product) || document.title;
+		document.title = getReviewsPageTitle(product) || document.title;
 	};
 }
 
@@ -72,16 +84,12 @@ const mapStateToProps = (state, ownProps) => {
 		location: ownProps.location,
 		currentCity: state.getIn(['city', 'citiesMap', currentCityCode]),
 		currentCityCode,
-		citiesMap: StateUtils.getCitiesMap(state),
+		citiesMap: getCitiesMap(state),
 		product: state.getIn(['productStore', 'byId', String(id)]),
-		reviews: ReviewUtils.getReviewsFromStore(
-			state.getIn(['reviewStore']),
-			id,
-			'',
-		),
-		user: StateUtils.getUser(state),
-		host: StateUtils.getHost(state),
-		booking: StateUtils.getBooking(state, id),
+		reviews: getReviewsFromStore(state.getIn(['reviewStore']), id, ''),
+		user: getUser(state),
+		host: getHost(state),
+		booking: getBooking(state, id),
 	};
 };
 
@@ -92,16 +100,12 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	onMountDispatch(id) {
 		dispatch(changePage(PAGE_TYPE.REVIEW));
 		dispatch(fetchProduct({ id }));
-		dispatch(
-			fetchPricing({ productId: id, lang: ownProps.params.lang }),
-		);
+		dispatch(fetchPricing({ productId: id, lang: ownProps.params.lang }));
 		dispatch(fetchReviewsByTgid({ tgId: id, limit: 1000 })); // TODO: Implement pagination in mobile and get rid of limit.
 	},
 	onUrlChange({ id }) {
 		dispatch(fetchProduct({ id }));
-		dispatch(
-			fetchPricing({ productId: id, lang: ownProps.params.lang  }),
-		);
+		dispatch(fetchPricing({ productId: id, lang: ownProps.params.lang }));
 	},
 	onOpenDiscountedFuturesModal() {
 		dispatch(openDiscountedFuturesModal());
@@ -115,7 +119,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 
 // To be called from client end
 ReviewsPageElements.getMetaScript = ({ product, reviews, isServer }) => {
-	const schemaMetaData = ReviewUtils.getSiteMapMetaData(product, reviews);
+	const schemaMetaData = getSiteMapMetaData(product, reviews);
 	return embedScript({
 		id: 'reviewsPageSchemaScript',
 		type: 'application/ld+json',
@@ -127,8 +131,8 @@ ReviewsPageElements.getMetaScript = ({ product, reviews, isServer }) => {
 // To be called from server end
 const getMetaScript = ({ store, params }) => {
 	const state = store.getState();
-	const product = StateUtils.getProduct(state, params.id);
-	const reviews = ReviewUtils.getReviewsFromStore(
+	const product = getProduct(state, params.id);
+	const reviews = getReviewsFromStore(
 		state.getIn(['reviewStore']),
 		params.id,
 		'',
@@ -147,25 +151,21 @@ const getMetaScript = ({ store, params }) => {
 
 // To be called from server end
 const getTitle = ({ store, params }) =>
-	ReviewUtils.getReviewsPageTitle(
-		StateUtils.getProduct(store.getState(), params.id),
-	);
+	getReviewsPageTitle(getProduct(store.getState(), params.id));
 
 const getCanonicalUrl = ({ store, params }) =>
-	ReviewUtils.getCanonicalURL({
-		product: StateUtils.getProduct(store.getState(), params.id),
+	getCanonicalURL({
+		product: getProduct(store.getState(), params.id),
 		paramLang: params.lang,
 	});
 
 const getMetaDescription = ({ store, params }) =>
-	ReviewUtils.getReviewsMetaDescription(
-		StateUtils.getProduct(store.getState(), params.id),
-	);
+	getReviewsMetaDescription(getProduct(store.getState(), params.id));
 
 const isNoIndex = ({ store, params }) =>
-	ReviewUtils.isNoIndex({
-		product: StateUtils.getProduct(store.getState(), params.id),
-		reviews: ReviewUtils.getReviewsFromStore(
+	isNoIndexfromReviewUtils({
+		product: getProduct(store.getState(), params.id),
+		reviews: getReviewsFromStore(
 			store.getState().get('reviewStore'),
 			params.id,
 			'',
@@ -193,7 +193,7 @@ const checkForRedirect = ({ store, location, params, cookies }) => {
 			if (computedUrl === url) {
 				return Promise.resolve();
 			}
-			LogUtils.log(computedUrl, url);
+			log(computedUrl, url);
 			return Promise.reject(redirect(computedUrl, true));
 		})
 		.catch(err => {

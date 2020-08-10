@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EnvUtils from 'Utils/envUtils';
-import ImageUtils from 'Utils/imageUtils';
+import { isServer } from 'Utils/envUtils';
+import { getImgixCarouselImageUrl } from 'Utils/imageUtils';
 
 class CarouselImage extends React.Component {
 	static propTypes = {
@@ -24,7 +24,7 @@ class CarouselImage extends React.Component {
 	render() {
 		// TODO: we are anyways going to change the carousel component, so to avoid changing carousel isloaded logic I am not rendering it on the server itself.
 		// You will see the warning in react for re-render of that component.
-		if (EnvUtils.isServer()) {
+		if (isServer()) {
 			return <div />;
 		}
 
@@ -36,7 +36,7 @@ class CarouselImage extends React.Component {
 						this.state.isLoaded ? 'is-loaded' : ''
 					}`}
 					role='presentation'
-					src={`${ImageUtils.getImgixCarouselImageUrl(url)}`}
+					src={`${getImgixCarouselImageUrl(url)}`}
 					alt={alt}
 					title={title}
 					onLoad={() => {

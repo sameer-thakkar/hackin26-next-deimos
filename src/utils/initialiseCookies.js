@@ -4,7 +4,7 @@ import { Map } from 'immutable';
 import { COOKIE, HEADER, TIME } from 'Constants/constants';
 import { getApiBaseUrl, getQueryObjectFromUrl } from './urlUtils';
 import fetch from './fetchWrapper';
-import LogUtils from './logUtils';
+import { error, log } from './logUtils';
 
 /**
  * initiates the cookies in response from request
@@ -35,7 +35,7 @@ const initCookies = (req, res, context) => {
 					return response;
 				})
 				.catch(err => {
-					LogUtils.error(err);
+					error(err);
 				});
 		}
 
@@ -83,7 +83,7 @@ const initCookies = (req, res, context) => {
 			}
 		});
 	} catch (err) {
-		LogUtils.log(err);
+		log(err);
 	}
 };
 

@@ -3,7 +3,7 @@ import { pricingActions } from 'Actions/pricing';
 import Pricing from 'Models/pricing';
 import { PricingStore } from 'Models/store/pricing';
 import { ActionTypes } from 'Actions/actions';
-import DateUtils from 'Utils/dateUtils';
+import { toLocalDateTime } from 'Utils/dateUtils';
 
 const initialState = new PricingStore({
 	byProductId: fromJS({}),
@@ -107,17 +107,13 @@ const convertInventoryToLocalTime = (apiJSON, inventoryTimeZone) => {
 			const {
 				date: localStartDate,
 				time: localStartTime,
-			} = DateUtils.toLocalDateTime(
-				startDate,
-				startTime,
-				inventoryTimeZone,
-			);
-			const { time: localOriginalStartTime } = DateUtils.toLocalDateTime(
+			} = toLocalDateTime(startDate, startTime, inventoryTimeZone);
+			const { time: localOriginalStartTime } = toLocalDateTime(
 				startDate,
 				originalStartTime,
 				inventoryTimeZone,
 			);
-			const { time: localEndTime } = DateUtils.toLocalDateTime(
+			const { time: localEndTime } = toLocalDateTime(
 				startDate,
 				endTime,
 				inventoryTimeZone,
@@ -163,17 +159,15 @@ const createPricingFromJson = pricingJson => {
 		sortedInventoryDates,
 		tourMap,
 	});
-	return (
-		fromJS({
-			tours,
-			tourMap,
-			inventoryMap,
-			inventoryMapByDateTime,
-			sortedInventoryDates,
-			inventoryStructure,
-			...otherPricingProps,
-		})
-	);
+	return fromJS({
+		tours,
+		tourMap,
+		inventoryMap,
+		inventoryMapByDateTime,
+		sortedInventoryDates,
+		inventoryStructure,
+		...otherPricingProps,
+	});
 };
 
 export const pricingStore = (state = new Map({}), action) => {

@@ -2,9 +2,14 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getPricing,
+	getProduct,
+	getBooking,
+	isDiscountedFutureProductType,
+	isSingleVariantDiscountedFuture,
+} from 'Utils/stateUtils';
 import { trackEvent, trackPageView } from 'Utils/analytics';
-import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
 import { getBookingFlowRoute, getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import { setBookingTime, setBookingTourId } from 'Actions/booking';
 import { fetchPricing } from 'Thunks/pricing';
@@ -30,7 +35,12 @@ import InformationalBanner from 'Components/common/informationalBanner';
 import Conditional from 'Components/common/conditional';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import BookingFlowSvg from 'Static/svg/mobile/booking-page.svg';
-import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import {
+	getAnalyticsFlowType,
+	isSingleDateProduct as isSingleDateProductFromBookingFlowUtils,
+	isSingleVariantProduct,
+	isUnavailableProduct,
+} from 'Utils/bookingFlowUtils';
 
 class SelectScreen extends React.Component {
 	static propTypes = {
@@ -72,10 +82,7 @@ class SelectScreen extends React.Component {
 		const { selectedTourId, pricing } = this.props;
 		if (!pricing) return;
 		const { inventoryStructure } = pricing;
-		if (
-			!selectedTourId &&
-			BookingFlowUtils.isSingleVariantProduct(inventoryStructure)
-		) {
+		if (!selectedTourId && isSingleVariantProduct(inventoryStructure)) {
 			this.setDefaultVariant();
 		}
 	}
@@ -85,9 +92,7 @@ class SelectScreen extends React.Component {
 			id,
 			pricing: { inventoryStructure },
 		} = this.props;
-		const isMultiVariant = !BookingFlowUtils.isSingleVariantProduct(
-			inventoryStructure,
-		);
+		const isMultiVariant = !isSingleVariantProduct(inventoryStructure);
 		this.setState({ showLoader: true });
 		import(
 			/* webpackChunkName: 'MobileBookingCalendar' */ './moreDatesPopup'
@@ -152,9 +157,14 @@ class SelectScreen extends React.Component {
 		} = this.props;
 		const stage = BOOKING_FLOW_STAGE.SELECT;
 		const subStage = BOOKING_FLOW_SUBSTAGE.PAX;
-		const nextRoute = getBookingFlowRoute({ lang, stage, subStage, date: selectedDate,
+		const nextRoute = getBookingFlowRoute({
+			lang,
+			stage,
+			subStage,
+			date: selectedDate,
 			time: selectedTime,
-			variantId: selectedVariantId, });
+			variantId: selectedVariantId,
+		});
 		const nextUrl = getBookingFlowUrl({
 			id,
 			lang,
@@ -164,7 +174,7 @@ class SelectScreen extends React.Component {
 			time: selectedTime,
 			variantId: selectedVariantId,
 		});
-		return !BookingFlowUtils.isSingleVariantProduct(inventoryStructure) ? (
+		return !isSingleVariantProduct(inventoryStructure) ? (
 			<div className='p-lr-20 p-b-20'>
 				<VariantSelectionList
 					id={id}
@@ -191,10 +201,10 @@ class SelectScreen extends React.Component {
 		const {
 			pricing: { inventoryStructure },
 		} = this.props;
-		if (BookingFlowUtils.isUnavailableProduct(inventoryStructure)) {
+		if (isUnavailableProduct(inventoryStructure)) {
 			return null;
 		}
-		if (BookingFlowUtils.isSingleVariantProduct(inventoryStructure)) {
+		if (isSingleVariantProduct(inventoryStructure)) {
 			return strings.VP_TITLE_TIME;
 		}
 		return strings.VP_TITLE_SELECT_VARIANT; // Multi Variant
@@ -216,7 +226,7 @@ class SelectScreen extends React.Component {
 		} = this.props;
 		if (!pricing) return <PageLoader />;
 		const { inventory, inventoryStructure } = pricing;
-		const isSingleDateProduct = BookingFlowUtils.isSingleDateProduct(
+		const isSingleDateProduct = isSingleDateProductFromBookingFlowUtils(
 			inventoryStructure,
 		);
 		return (
@@ -281,14 +291,13 @@ class SelectScreen extends React.Component {
 
 const mapStateToProps = (state, ownProps) => {
 	const { id } = ownProps.router.query;
-	const pricing = StateUtils.getPricing(state, id);
-	const product = StateUtils.getProduct(state, id);
-	const booking = StateUtils.getBooking(state, id);
-	const {
-		selectedDate,
-		selectedTourId,
-		selectedTime,
-	} = StateUtils.getBooking(state, id);
+	const pricing = getPricing(state, id);
+	const product = getProduct(state, id);
+	const booking = getBooking(state, id);
+	const { selectedDate, selectedTourId, selectedTime } = getBooking(
+		state,
+		id,
+	);
 	return {
 		id,
 		params: ownProps.router.query,
@@ -303,12 +312,8 @@ const mapStateToProps = (state, ownProps) => {
 		selectedDate,
 		selectedTourId,
 		selectedTime,
-		isDiscountedFutureProduct: StateUtils.isDiscountedFutureProductType(
-			state,
-		),
-		isSingleVariantDiscountedFuture: StateUtils.isSingleVariantDiscountedFuture(
-			state,
-		),
+		isDiscountedFutureProduct: isDiscountedFutureProductType(state),
+		isSingleVariantDiscountedFuture: isSingleVariantDiscountedFuture(state),
 	};
 };
 

@@ -1,8 +1,12 @@
-import EnvUtils from 'Utils/envUtils';
-import StateUtils from 'Utils/stateUtils';
+import { isServer } from 'Utils/envUtils';
+import {
+	getCurrentCurrency,
+	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
+	getCurrentCityTimeZone,
+} from 'Utils/stateUtils';
 import { fetchSeatingSVG } from './seatingSVG';
 import { receivePricing, requestPricing } from 'Actions/pricing';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import fetch from 'Utils/fetchWrapper';
 import { notify } from 'Components/common/notify';
@@ -20,15 +24,14 @@ export const fetchPricing = ({
 	inventoryDateLimit = false,
 }) => (dispatch, getState) => {
 	dispatch(requestPricing(productId));
-	const currentCurrencyCode = StateUtils.getCurrentCurrency(getState());
+	const currentCurrencyCode = getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currentCurrencyCode);
 	const langParam = getApiLanguageParameter(lang);
-	const isDigitalExperienceCity = StateUtils.isDigitalExperienceCity(
+	const isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
 		getState(),
 	);
-	const inventoryTimeZone = StateUtils.getCurrentCityTimeZone(getState());
-	const daysParam =
-		EnvUtils.isServer() && inventoryDateLimit ? '&for-days=7' : '';
+	const inventoryTimeZone = getCurrentCityTimeZone(getState());
+	const daysParam = isServer() && inventoryDateLimit ? '&for-days=7' : '';
 	const discountedFuturesParams = '&include-discounted-futures=true';
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
@@ -56,7 +59,7 @@ export const fetchPricing = ({
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 		});
 };

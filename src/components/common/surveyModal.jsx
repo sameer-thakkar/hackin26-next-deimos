@@ -1,16 +1,16 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
-import EnvUtils from 'Utils/envUtils';
+import { isServer } from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import Modal from './modal';
 /* Utils */
 import { markSurveyShown } from 'Utils/surveyUtils';
-import ArrayUtils from 'Utils/arrayUtils';
+import { shuffleArray } from 'Utils/arrayUtils';
 /* Components */
 import TextArea from './textArea';
 
-if (!EnvUtils.isServer()) {
+if (!isServer()) {
 	if (PlatformUtils.isDesktop()) {
 		require('Less/desktop/survey-modal.less');
 	} else {
@@ -89,7 +89,7 @@ class SurveyModal extends React.PureComponent {
 
 	randomizeOptions = options => {
 		const definiteOptions = options.slice(0, -1);
-		const suffledDefiniteOptions = ArrayUtils.shuffleArray(definiteOptions);
+		const suffledDefiniteOptions = shuffleArray(definiteOptions);
 		suffledDefiniteOptions.push(options[options.length - 1]); // Push descriptive option as last one
 		return new List(suffledDefiniteOptions);
 	};

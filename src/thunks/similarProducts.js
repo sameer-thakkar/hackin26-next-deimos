@@ -1,10 +1,10 @@
-import StateUtils from 'Utils/stateUtils';
+import { getCurrentCurrency } from 'Utils/stateUtils';
 import {
 	receiveSimilarProducts,
 	requestSimilarProducts,
 } from 'Actions/product';
 import fetch from 'Utils/fetchWrapper';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import { notify } from 'Components/common/notify';
 import PlatformUtils from 'Utils/platformUtils';
@@ -22,7 +22,7 @@ const commonFetchSimilarProducts = ({
 	req,
 }) => (dispatch, getState) => {
 	dispatch(requestSimilarProducts({ id }));
-	const currencyCode = StateUtils.getCurrentCurrency(getState());
+	const currencyCode = getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currencyCode);
 	const langParam = getApiLanguageParameter(lang);
 	const url = `${getApiCDNBaseUrl({
@@ -38,7 +38,7 @@ const commonFetchSimilarProducts = ({
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 		});
 };

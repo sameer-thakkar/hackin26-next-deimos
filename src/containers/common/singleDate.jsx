@@ -2,11 +2,17 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import moment from 'moment';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getProduct,
+	getInventory,
+	getBooking,
+	getInventoryStructure,
+	isDigitalExperienceCity,
+} from 'Utils/stateUtils';
 import { setBookingDate } from 'Actions/booking';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import DateUtils from 'Utils/dateUtils';
+import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
 
 class SingleDateElem extends React.Component {
 	static propTypes = {
@@ -35,7 +41,7 @@ class SingleDateElem extends React.Component {
 		} = this.props;
 		const dateTime = moment(`${startDate} ${startTime}`);
 		const timezone = isDigitalExperienceCity
-			? DateUtils.getLocalTimezoneSuffix()
+			? getLocalTimezoneSuffix()
 			: '';
 		return this.isSingleTimeProduct()
 			? dateTime.format('ddd, D MMM YYYY, h:mm A [${timezone}]')
@@ -64,14 +70,14 @@ class SingleDateElem extends React.Component {
 	}
 }
 const mapStateToProps = (state, ownProps) => ({
-	product: StateUtils.getProduct(state, ownProps.id),
-	inventory: StateUtils.getInventory(state, ownProps.id),
-	booking: StateUtils.getBooking(state, ownProps.id),
-	inventoryStructure: StateUtils.getInventoryStructure(state, ownProps.id),
-	isDigitalExperienceCity: StateUtils.isDigitalExperienceCity(state),
+	product: getProduct(state, ownProps.id),
+	inventory: getInventory(state, ownProps.id),
+	booking: getBooking(state, ownProps.id),
+	inventoryStructure: getInventoryStructure(state, ownProps.id),
+	isDigitalExperienceCity: isDigitalExperienceCity(state),
 });
 
-const mapDispatchToProps = (dispatch) => ({
+const mapDispatchToProps = dispatch => ({
 	onDateChange({ id, date }) {
 		dispatch(setBookingDate({ id, date }));
 	},

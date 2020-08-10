@@ -1,7 +1,10 @@
-import CategoryUtils from './categoryUtils';
+import {
+	getCategory,
+	isNoIndex as isNoIndexfromCategoryUtils,
+} from './categoryUtils';
 
 export const isNoIndex = pageInfo => {
-	const category = CategoryUtils.getCategory(pageInfo);
+	const category = getCategory(pageInfo);
 	const { params } = pageInfo;
-	return CategoryUtils.isNoIndex({ category, paramLang: params.lang });
+	return isNoIndexfromCategoryUtils({ category, paramLang: params.lang });
 };

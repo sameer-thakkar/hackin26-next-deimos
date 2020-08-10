@@ -1,7 +1,7 @@
 import React from 'react';
 import PersonNumberPicker from './personNumberPicker';
-import Gen from 'Utils/gen';
-import BookingUtils from 'Utils/bookingUtils';
+import { getProfileText, formatPrice } from 'Utils/gen';
+import { getSelectedNumberFromMap } from 'Utils/bookingUtils';
 import PersonSelectionBase from '../common/personSelection';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
@@ -17,49 +17,44 @@ export default class PersonSelection extends PersonSelectionBase {
 			tourGroupId,
 		} = this.props;
 		const originalPriceMap = this.getOriginalPriceMap();
-		return finalProfilePersons.map(
-			(
-				finalPricePerson,
-				index,
-			) => {
-				const { type, price, ageFrom, ageTo, displayName, description } = finalPricePerson;
-				const originalPrice = BookingUtils.getSelectedNumberFromMap(
-					type,
-					originalPriceMap,
-				);
-				const hasDiscount = originalPrice > price;
-				const profileText =
-					description || Gen.getProfileText(ageFrom, ageTo);
+		return finalProfilePersons.map((finalPricePerson, index) => {
+			const {
+				type,
+				price,
+				ageFrom,
+				ageTo,
+				displayName,
+				description,
+			} = finalPricePerson;
+			const originalPrice = getSelectedNumberFromMap(
+				type,
+				originalPriceMap,
+			);
+			const hasDiscount = originalPrice > price;
+			const profileText = description || getProfileText(ageFrom, ageTo);
 
-				return (
-					<PersonNumberPicker
-						personType={type}
-						displayName={
-							strings.CP_PERSON_TYPES[type].singular ||
-							displayName
-						}
-						profileText={profileText}
-						selectedNumber={
-							BookingUtils.getSelectedNumberFromMap(
-								type,
-								selectionMap,
-							) || 0
-						}
-						minNumber={this.getMinNumber()}
-						maxNumber={this.getMaxNumber()}
-						price={Gen.formatPrice(price, currency)}
-						cutPrice={
-							hasDiscount
-								? Gen.formatPrice(originalPrice, currency)
-								: ''
-						}
-						onSelectionChange={this.handleSelectionChange}
-						key={index}
-						id={tourGroupId}
-					/>
-				);
-			},
-		);
+			return (
+				<PersonNumberPicker
+					personType={type}
+					displayName={
+						strings.CP_PERSON_TYPES[type].singular || displayName
+					}
+					profileText={profileText}
+					selectedNumber={
+						getSelectedNumberFromMap(type, selectionMap) || 0
+					}
+					minNumber={this.getMinNumber()}
+					maxNumber={this.getMaxNumber()}
+					price={formatPrice(price, currency)}
+					cutPrice={
+						hasDiscount ? formatPrice(originalPrice, currency) : ''
+					}
+					onSelectionChange={this.handleSelectionChange}
+					key={index}
+					id={tourGroupId}
+				/>
+			);
+		});
 	}
 
 	render() {

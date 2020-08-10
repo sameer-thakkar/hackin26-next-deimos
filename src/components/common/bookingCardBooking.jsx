@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Rating from './rating';
-import DateUtils from 'Utils/dateUtils';
+import { format, localDateToJsDate } from 'Utils/dateUtils';
 import EmbedSVG from './embedSVG';
 import BestPriceGuaranteed from '../desktop/bestPriceGuaranteed';
 import LSpan from './localizedTags/localizedSpan';
@@ -17,10 +17,7 @@ const BookingCardBooking = ({
 	const productSvg = require('Static/svg/product.svg');
 	const emptyDetail = '---';
 	const date = selectedDate
-		? DateUtils.format(
-				DateUtils.localDateToJsDate(selectedDate),
-				'dd mmm yyyy',
-		  )
+		? format(localDateToJsDate(selectedDate), 'dd mmm yyyy')
 		: emptyDetail;
 	return (
 		<div className='booking-card booking-card-booking'>

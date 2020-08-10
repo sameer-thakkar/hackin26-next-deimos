@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 /* Utilities */
-import StateUtils from 'Utils/stateUtils';
+import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { bookingFlowPush, getVariantList } from 'Utils/bookingFlowUtils';
 /* Actions */
 import {
@@ -151,9 +151,9 @@ class VariantSelectionList extends React.PureComponent {
 
 const mapStateToProps = (state, ownProps) => {
 	const { id, router } = ownProps;
-	const { selectedDate } = StateUtils.getBooking(state, id);
-	const pricing = StateUtils.getPricing(state, id);
-	const product = StateUtils.getProduct(state, id);
+	const { selectedDate } = getBooking(state, id);
+	const pricing = getPricing(state, id);
+	const product = getProduct(state, id);
 	return {
 		selectedDate,
 		pricing,

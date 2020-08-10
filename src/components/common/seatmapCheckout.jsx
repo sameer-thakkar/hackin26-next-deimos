@@ -2,8 +2,16 @@ import React from 'react';
 import Router from 'next/router';
 import PropTypes from 'prop-types';
 import { fromJS, List, Map } from 'immutable';
-import Gen from 'Utils/gen';
-import BookingUtils from 'Utils/bookingUtils';
+import { formatPrice } from 'Utils/gen';
+import {
+	getSlotDescription,
+	getTicketDescription,
+	getScheduleInfo,
+	getPriceProfile,
+	getSelectedInventory,
+	getTotalPassengersFromBooking,
+	getCustomerEmail,
+} from 'Utils/bookingUtils';
 import {
 	getBreakup,
 	getCashbackAmount,
@@ -14,9 +22,9 @@ import {
 	getPricePayable,
 	getWalletCreditsUsedForBooking,
 } from 'Utils/breakupUtils';
-import ProductUtils from 'Utils/productUtils';
-import PricingUtils from 'Utils/pricingUtils';
-import SeatmapUtils from 'Utils/seatmapUtils';
+import { getAddressAsString } from 'Utils/productUtils';
+import { getMinMaxPax } from 'Utils/pricingUtils';
+import { getPricesWithSelections, getSeatDetails } from 'Utils/seatmapUtils';
 import { trackEvent, trackPageView } from 'Utils/analytics';
 import BookingRequest from 'Models/bookingRequest';
 import { PAGE_TYPE } from 'Constants/constants';
@@ -107,31 +115,25 @@ export class SeatmapCheckout extends React.Component {
 		} = bookingResponse;
 
 		const promoCodeDiscount = getDiscount(breakup) || 0;
-		const address = ProductUtils.getAddressAsString(product);
-		const slotDesc = BookingUtils.getSlotDescription(
-			booking,
-			pricing,
-			product,
-		);
-		const ticketDesc = BookingUtils.getTicketDescription(booking, pricing);
-		const scheduleInfo = BookingUtils.getScheduleInfo(booking, pricing);
+		const address = getAddressAsString(product);
+		const slotDesc = getSlotDescription(booking, pricing, product);
+		const ticketDesc = getTicketDescription(booking, pricing);
+		const scheduleInfo = getScheduleInfo(booking, pricing);
 		const walletCreditsUsed = getWalletCreditsUsedForBooking(breakup) || 0;
 		const totalPrice =
 			getOriginalPrice(breakup) || pricePayableClientCurrencyAmount;
 		const pricePayable =
 			getPricePayable(breakup) || pricePayableClientCurrencyAmount;
-		const priceProfile = BookingUtils.getPriceProfile(pricing, booking);
-		const pricesWithSelections = SeatmapUtils.getPricesWithSelections(
-			booking,
-		);
-		const priceAsString = Gen.formatPrice(totalPrice, currency);
-		const pricePayableAsString = Gen.formatPrice(pricePayable, currency);
+		const priceProfile = getPriceProfile(pricing, booking);
+		const pricesWithSelections = getPricesWithSelections(booking);
+		const priceAsString = formatPrice(totalPrice, currency);
+		const pricePayableAsString = formatPrice(pricePayable, currency);
 		const {
 			type: profileType,
 			persons: finalProfilePersons,
 			groups: finalProfileGroups,
 		} = priceProfile;
-		const inventory = BookingUtils.getSelectedInventory(pricing, booking);
+		const inventory = getSelectedInventory(pricing, booking);
 		const { originalPriceProfileId } = inventory;
 		const originalProfilePersons = pricing.getIn([
 			'priceProfileMap',
@@ -143,20 +145,18 @@ export class SeatmapCheckout extends React.Component {
 			String(originalPriceProfileId),
 			'groups',
 		]);
-		const {
-			maxPax: maxNumber,
-			minPax: minNumber,
-		} = PricingUtils.getMinMaxPax(inventory, pricing, cookies);
-		const cashbackAmount = getCashbackAmount(breakup) || totalCashback;
-		const cashbackAmountAsString = Gen.formatPrice(
-			cashbackAmount,
-			currency,
+		const { maxPax: maxNumber, minPax: minNumber } = getMinMaxPax(
+			inventory,
+			pricing,
+			cookies,
 		);
+		const cashbackAmount = getCashbackAmount(breakup) || totalCashback;
+		const cashbackAmountAsString = formatPrice(cashbackAmount, currency);
 		const extraChargesList = getExtraChargesList(breakup) || new List();
 		if (availableSeatsMap && availableSeatsMap.has(selectedDate)) {
-			this.comment = SeatmapUtils.getSeatDetails({
+			this.comment = getSeatDetails({
 				availableSeatsMap,
-				nPeople: BookingUtils.getTotalPassengersFromBooking(booking),
+				nPeople: getTotalPassengersFromBooking(booking),
 				date: selectedDate,
 				time: selectedTime,
 				tourId: selectedTourId,
@@ -205,7 +205,7 @@ export class SeatmapCheckout extends React.Component {
 		let cartValue;
 		if (breakup) {
 			const currency = getCurrency(breakup);
-			cartValue = Gen.formatPrice(getOriginalPrice(breakup), currency);
+			cartValue = formatPrice(getOriginalPrice(breakup), currency);
 		}
 		const analyticsFlowType = getAnalyticsFlowType(pricing);
 		trackPageView({
@@ -241,7 +241,7 @@ export class SeatmapCheckout extends React.Component {
 				pricing,
 				booking,
 				paymentCard,
-				customerEmail: BookingUtils.getCustomerEmail(user, booking),
+				customerEmail: getCustomerEmail(user, booking),
 				comment: this.comment,
 				paymentGateway,
 				paymentGatewayType,

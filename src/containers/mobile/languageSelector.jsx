@@ -7,7 +7,7 @@ import { fromJS, Map } from 'immutable';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import SelectionListItem from 'Models/selectionListItem';
 import SelectorModal from 'Components/mobile/selectorModal';
-import Gen from 'Utils/gen';
+import { filterPredicateFactory } from 'Utils/gen';
 import { notify } from 'Components/common/notify';
 import { strings } from 'Constants/strings';
 
@@ -27,12 +27,10 @@ class LanguageSelectorElements extends React.PureComponent {
 			.toJS()
 			.map(language => {
 				const { code, displayName } = language;
-				return (
-					fromJS({
-						selectionText: displayName,
-						selectionCode: code,
-					})
-				);
+				return fromJS({
+					selectionText: displayName,
+					selectionCode: code,
+				});
 			});
 	};
 
@@ -80,7 +78,7 @@ class LanguageSelectorElements extends React.PureComponent {
 				selection={paramLang || 'en'}
 				selectionList={this.getSelectionList()}
 				onSelectionChange={this.changeLanguage}
-				filterPredicate={Gen.filterPredicateFactory()}
+				filterPredicate={filterPredicateFactory()}
 				deactivateModal={deactivateModal}
 			/>
 		);

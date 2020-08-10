@@ -5,7 +5,7 @@ import LSpan from '../common/localizedTags/localizedSpan';
 import { getBaseUrl } from 'Utils/urlUtils';
 import EmbedSVG from '../common/embedSVG';
 import { strings } from 'Constants/strings';
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import GiftWrapperSVG from 'Static/svg/giftWrapper.svg';
 import { trackEvent } from 'Utils/analytics';
 import { CITIES } from 'Constants/constants';
@@ -41,14 +41,14 @@ class FreeTourSection extends React.Component {
 			? strings.FREE_SIM_CONTENT.HEADING
 			: strings.formatString(
 					strings.FREE_TOUR_CONTENT.HEADING,
-					Gen.formatPrice(discount, currency),
+					formatPrice(discount, currency),
 			  );
 		const information = isCurrentCityDubai
 			? strings.FREE_SIM_CONTENT.INFORMATION
 			: strings.formatString(
 					strings.FREE_TOUR_CONTENT.INFORMATION,
 					displayName,
-					Gen.formatPrice(discount, currency),
+					formatPrice(discount, currency),
 					displayName,
 			  );
 		const actionText = strings.FREE_TOUR_CONTENT.CTA;

@@ -5,12 +5,23 @@ import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { DISNEY_SHOWS_PRODUCT_IDS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import StateUtils, { getDomainConfig } from 'Utils/stateUtils';
+import {
+	getProduct,
+	getPricing,
+	getBooking,
+	getBreakup,
+	getUser,
+	getHost,
+	getDomainConfig,
+} from 'Utils/stateUtils';
 import Rating from '../common/rating';
-import Gen from 'Utils/gen';
-import BookingUtils from 'Utils/bookingUtils';
-import SeatmapUtils from 'Utils/seatmapUtils';
-import PromoUtils from 'Utils/promoUtils';
+import { formatPrice } from 'Utils/gen';
+import { getConstructedDateTimeData } from 'Utils/bookingUtils';
+import {
+	getTicketDescription,
+	getPricesWithSelections,
+} from 'Utils/seatmapUtils';
+import { getAppliedPromoCode } from 'Utils/promoUtils';
 import EmbedSvg from '../common/embedSVG';
 import {
 	getBillableCurrency,
@@ -92,7 +103,7 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 
 	getDateTime = () => {
 		const { booking, pricing } = this.props;
-		const constructedDateTimeData = BookingUtils.getConstructedDateTimeData(
+		const constructedDateTimeData = getConstructedDateTimeData(
 			booking,
 			pricing,
 		);
@@ -102,54 +113,40 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 	};
 
 	getTicketDescription = () =>
-		SeatmapUtils.getTicketDescription(
-			this.props.booking,
-			this.props.pricing,
-		);
+		getTicketDescription(this.props.booking, this.props.pricing);
 
 	getBreakupInfo = () => {
 		const { breakup, booking, user } = this.props;
 		const currency = getCurrency(breakup);
 		const walletCreditsUsed = getWalletCreditsUsedForBooking(breakup);
 		const pricePayable = getPricePayable(breakup);
-		const priceAsString = Gen.formatPrice(pricePayable, currency);
+		const priceAsString = formatPrice(pricePayable, currency);
 		const billableCurrency = getBillableCurrency(breakup);
 		const billablePrice = getBillablePrice(breakup);
-		const billablePriceAsString = Gen.formatPrice(
+		const billablePriceAsString = formatPrice(
 			billablePrice,
 			billableCurrency,
 		);
 		const conversionString = getConversionString(breakup);
 		const promoCodeDiscount = getDiscount(breakup);
-		const appliedPromoCode = PromoUtils.getAppliedPromoCode(booking);
-		const discountAsString = Gen.formatPrice(promoCodeDiscount, currency);
+		const appliedPromoCode = getAppliedPromoCode(booking);
+		const discountAsString = formatPrice(promoCodeDiscount, currency);
 		const cashbackAmount = getCashbackAmount(breakup);
-		const cashbackAsString = Gen.formatPrice(cashbackAmount, currency);
+		const cashbackAsString = formatPrice(cashbackAmount, currency);
 		const cashbackText = strings.formatString(
 			user ? strings.CP_RECEIVE_CASHBACK : strings.CNF_CASHBACK_ELIGIBLE,
 			cashbackAsString,
 		);
 		const productCashback = getProductCashbackAmount(breakup);
-		const productCashbackAsString = Gen.formatPrice(
-			productCashback,
-			currency,
-		);
+		const productCashbackAsString = formatPrice(productCashback, currency);
 		const couponCashback = getCouponCashbackAmount(breakup);
-		const couponCashbackAsString = Gen.formatPrice(
-			couponCashback,
-			currency,
-		);
-		const walletCreditsAsString = Gen.formatPrice(
-			walletCreditsUsed,
-			currency,
-		);
-		const pricesWithSelections = SeatmapUtils.getPricesWithSelections(
-			booking,
-		);
+		const couponCashbackAsString = formatPrice(couponCashback, currency);
+		const walletCreditsAsString = formatPrice(walletCreditsUsed, currency);
+		const pricesWithSelections = getPricesWithSelections(booking);
 		const originalPrice = getOriginalPrice(breakup);
-		const originalPriceAsString = Gen.formatPrice(originalPrice, currency);
+		const originalPriceAsString = formatPrice(originalPrice, currency);
 		const priceSavedAmount = getPriceSaved(breakup);
-		const priceSavedAsString = Gen.formatPrice(priceSavedAmount, currency);
+		const priceSavedAsString = formatPrice(priceSavedAmount, currency);
 		return {
 			currency,
 			priceAsString,
@@ -182,7 +179,7 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 		return extraChargesList
 			? extraChargesList.map((item, index) => {
 					const { name: itemName, value } = item;
-					const valueAsString = Gen.formatPrice(value, currency);
+					const valueAsString = formatPrice(value, currency);
 					return (
 						<div className='breakup-item-wrapper'>
 							<div className='breakup-item' key={index}>
@@ -270,14 +267,14 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 									{number} {type.toLowerCase()}
 								</span>
 								<span className='block value'>
-									{Gen.formatPrice(number * price, currency)}
+									{formatPrice(number * price, currency)}
 								</span>
 							</div>
 							{this.showFaceValue() ? (
 								<div className='breakup-item-description'>
 									<span className='block face-value'>
 										Face Value{' '}
-										{Gen.formatPrice(
+										{formatPrice(
 											this.getLtdFaceValue(price),
 											currency,
 										)}{' '}
@@ -527,12 +524,12 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 const mapStateToProps = (state, ownProps) => {
 	const { id } = ownProps.router.query;
 	return {
-		product: StateUtils.getProduct(state, id),
-		pricing: StateUtils.getPricing(state, id),
-		booking: StateUtils.getBooking(state, id),
-		breakup: StateUtils.getBreakup(state, id),
-		user: StateUtils.getUser(state),
-		host: StateUtils.getHost(state),
+		product: getProduct(state, id),
+		pricing: getPricing(state, id),
+		booking: getBooking(state, id),
+		breakup: getBreakup(state, id),
+		user: getUser(state),
+		host: getHost(state),
 		showCashbackInfo: getDomainConfig(state, ['showCashbackInfo']),
 	};
 };

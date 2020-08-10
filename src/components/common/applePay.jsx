@@ -1,10 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import EnvUtils from 'Utils/envUtils';
+import { isServer } from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
 
-if (!EnvUtils.isServer()) {
+if (!isServer()) {
 	if (PlatformUtils.isDesktop()) {
 		require('Less/desktop/apple-pay.less');
 	} else {

@@ -4,8 +4,8 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import { List, Map } from 'immutable';
 import FeedSectionHeader from '../common/feedSectionHeader';
-import CategoryUtils from 'Utils/categoryUtils';
-import StateUtils from 'Utils/stateUtils';
+import { getCategoryUrl } from 'Utils/categoryUtils';
+import { getCategory, getCategoryMap } from 'Utils/stateUtils';
 import ViewAllProducts from '../common/viewAllProducts';
 import ProductCardGrid from '../common/productCardGrid';
 
@@ -24,7 +24,7 @@ class ExpandedSubCategoryElements extends React.PureComponent {
 		if (!subCategory) return null;
 		const { subtext, displayName } = subCategory;
 		const productIds = inputProductIds || new List();
-		const clickUrl = `${CategoryUtils.getCategoryUrl({
+		const clickUrl = `${getCategoryUrl({
 			category: subCategory,
 			paramLang,
 			withBase: false,
@@ -68,7 +68,7 @@ ExpandedSubCategoryElements.propTypes = {
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const subCategory = StateUtils.getCategory(state, ownProps.subCategoryId);
+	const subCategory = getCategory(state, ownProps.subCategoryId);
 	const location = ownProps.router;
 	const paramLang = location.query.lang;
 	let productIds = List();
@@ -80,7 +80,7 @@ const mapStateToProps = (state, ownProps) => {
 			'productIds',
 		]);
 	}
-	const categoryMap = StateUtils.getCategoryMap(state);
+	const categoryMap = getCategoryMap(state);
 	return {
 		subCategory,
 		productIds,

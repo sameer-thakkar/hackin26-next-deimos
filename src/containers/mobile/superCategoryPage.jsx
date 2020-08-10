@@ -16,8 +16,21 @@ import {
 import { fetchCities } from 'Thunks/city';
 import { fetchProductList } from 'Thunks/productList';
 import { changePage } from 'Actions/page';
-import StateUtils from 'Utils/stateUtils';
-import CategoryUtils from 'Utils/categoryUtils';
+import {
+	getMockStore,
+	getCategory as getCategoryfromStateUtils,
+	getCategoryChildren,
+	getSafeCategoryIds,
+	getCategoryMap,
+	getCitiesMap,
+} from 'Utils/stateUtils';
+import {
+	getCategoryUrl,
+	getCityAndCategoryId,
+	getApiQuery,
+	getParams,
+	getCategory as getCategoryfromCategoryUtils,
+} from 'Utils/categoryUtils';
 import { scrollTo } from 'Utils/scrollUtils';
 import Heading from 'Components/common/heading';
 import CategoryTopCard from 'Components/common/categoryTopCard';
@@ -121,7 +134,7 @@ export class SuperCategoryPageElements extends React.Component {
 		return (
 			<div className='categories-card-wrapper clearfix'>
 				{categories.map(category => {
-					const clickUrl = CategoryUtils.getCategoryUrl({
+					const clickUrl = getCategoryUrl({
 						category,
 						paramLang,
 						withBase: false,
@@ -282,23 +295,23 @@ const mapStateToProps = (state, ownProps) => {
 		asPath,
 	};
 	const params = query;
-	const mockStore = StateUtils.getMockStore(state);
-	const { cityCode, categoryId } = CategoryUtils.getCityAndCategoryId({
+	const mockStore = getMockStore(state);
+	const { cityCode, categoryId } = getCityAndCategoryId({
 		store: mockStore,
 		params,
 		location,
 	});
-	const superCategory = StateUtils.getCategory(state, categoryId);
+	const superCategory = getCategoryfromStateUtils(state, categoryId);
 	const subCategories = superCategory
-		? StateUtils.getCategoryChildren(state, categoryId)
+		? getCategoryChildren(state, categoryId)
 		: new List();
-	const queryParams = CategoryUtils.getApiQuery({
+	const queryParams = getApiQuery({
 		store: mockStore,
 		location,
 		params,
 	});
-	const apiParams = CategoryUtils.getParams(
-		CategoryUtils.getCategory({ store: mockStore, location, params }),
+	const apiParams = getParams(
+		getCategoryfromCategoryUtils({ store: mockStore, location, params }),
 	);
 	const productIds = superCategory
 		? state.getIn(['productList', cityCode, apiParams, 'productIdList']) ||
@@ -313,14 +326,14 @@ const mapStateToProps = (state, ownProps) => {
 				'nextUrl',
 		  ]) || null
 		: null;
-	const safeCategoryIds = StateUtils.getSafeCategoryIds(state);
+	const safeCategoryIds = getSafeCategoryIds(state);
 	return {
 		params,
 		paramLang: params.lang,
 		cityCode,
 		categoryId,
-		categoryMap: StateUtils.getCategoryMap(state) || new Map({}),
-		citiesMap: StateUtils.getCitiesMap(state),
+		categoryMap: getCategoryMap(state) || new Map({}),
+		citiesMap: getCitiesMap(state),
 		productIds,
 		nextPageUrl,
 		superCategory,
@@ -354,14 +367,14 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 		dispatch(
 			fetchProductList({
 				cityCode,
-				params: CategoryUtils.getParams(superCategory),
+				params: getParams(superCategory),
 				lang: ownProps.router.query.lang,
 			}),
 		);
 	},
 	showMorePressed(superCategory, nextPageUrl) {
 		const { cityCode } = superCategory;
-		const categoryParams = CategoryUtils.getParams(superCategory);
+		const categoryParams = getParams(superCategory);
 		dispatch(
 			fetchProductList({
 				cityCode,
@@ -374,7 +387,7 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 });
 
 const fetchData = ({ store, location, params, cookies, req }) => {
-	const { cityCode, categoryId } = CategoryUtils.getCityAndCategoryId({
+	const { cityCode, categoryId } = getCityAndCategoryId({
 		store,
 		location,
 		params,
@@ -391,8 +404,8 @@ const fetchData = ({ store, location, params, cookies, req }) => {
 		dispatch(
 			fetchProductList({
 				cityCode,
-				params: CategoryUtils.getParams(
-					StateUtils.getCategory(store.getState(), categoryId),
+				params: getParams(
+					getCategoryfromStateUtils(store.getState(), categoryId),
 				),
 				lang: params.lang,
 				req,

@@ -1,13 +1,13 @@
-import EnvUtils from './envUtils';
-import LogUtils from './logUtils';
+import { isServer } from './envUtils';
+import { error } from './logUtils';
 
 export const handleFullScreenError = () =>
-	LogUtils.error(
+	error(
 		'Fullscreen mode can only be initiated by a user gesture, not upon directly landing on a page.',
 	);
 
 export const requestFullScreen = () => {
-	if (EnvUtils.isServer()) {
+	if (isServer()) {
 		return;
 	}
 	const body = document.documentElement;
@@ -24,7 +24,7 @@ export const requestFullScreen = () => {
 			body.msRequestFullscreen().catch(handleFullScreenError);
 		}
 	} catch (error) {
-		LogUtils.error('Fullscreen mode is not supported');
+		error('Fullscreen mode is not supported');
 	}
 };
 

@@ -2,14 +2,14 @@ import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
-import StateUtils from 'Utils/stateUtils';
+import { getProduct, getBooking, getPricing } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import { setBookingDate } from 'Actions/booking';
 import DualMonthCalendar from './dualMonthBookingCalendar';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import EmbedSvg from 'Components/common/embedSVG';
 import { strings } from 'Constants/strings';
-import DateUtils from 'Utils/dateUtils';
+import { formatUsingMoment } from 'Utils/dateUtils';
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 
 class DateSelectorElement extends React.PureComponent {
@@ -70,7 +70,7 @@ class DateSelectorElement extends React.PureComponent {
 			? strings.BBC_CTA_PICK_DATE
 			: strings.BBC_CTA_SELECT_DATE;
 		const text = selectedDate
-			? DateUtils.formatUsingMoment(selectedDate, 'ddd, MMM D YYYY')
+			? formatUsingMoment(selectedDate, 'ddd, MMM D YYYY')
 			: selectDateText;
 		return (
 			<div
@@ -136,9 +136,9 @@ const mapStateToProps = (state, ownProps) => {
 	const id = ownProps.router.query.id;
 	return {
 		id,
-		product: StateUtils.getProduct(state, id),
-		booking: StateUtils.getBooking(state, id),
-		pricing: StateUtils.getPricing(state, id),
+		product: getProduct(state, id),
+		booking: getBooking(state, id),
+		pricing: getPricing(state, id),
 	};
 };
 

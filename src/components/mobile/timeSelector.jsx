@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import { getLocationObjectFromRouter, getTimeFromUrl } from 'Utils/urlUtils';
-import DateUtils from 'Utils/dateUtils';
+import { formatTime, getHumanReadableTime } from 'Utils/dateUtils';
 import { notify } from '../common/notify';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
@@ -13,7 +13,7 @@ const TimeBubble = ({ selected, time, onClick }) => (
 		className={`time-bubble ${selected ? 'selected' : ''}`}
 		onClick={() => onClick(time)}
 	>
-		{DateUtils.formatTime(time)}
+		{formatTime(time)}
 	</div>
 );
 
@@ -46,9 +46,7 @@ class TimeSelector extends React.Component {
 			if (timeSlots.includes(timeFromUrl)) {
 				this.onTimeSlotChange(timeFromUrl);
 			} else {
-				const humanReadableTime = DateUtils.getHumanReadableTime(
-					timeFromUrl,
-				);
+				const humanReadableTime = getHumanReadableTime(timeFromUrl);
 				notify.show(
 					strings.formatString(
 						strings.VP_TICKET_UNAVAILABLE.withDate,

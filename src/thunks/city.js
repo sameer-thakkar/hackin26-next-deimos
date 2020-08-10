@@ -1,17 +1,17 @@
 import { decrementAPICount } from 'Actions/apiCount';
 import { receiveCities, receiveCitiesV2, requestCities } from 'Actions/city';
 import fetch from 'Utils/fetchWrapper';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import { notify } from 'Components/common/notify';
-import StateUtils from 'Utils/stateUtils';
+import { shouldFetch } from 'Utils/stateUtils';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchCities = () => (dispatch, getState) => {
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
 	})}/api/v2/city/list`;
-	if (!StateUtils.shouldFetch(getState(), url, 120)) return Promise.resolve();
+	if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 	dispatch(requestCities());
 
 	return fetch(url)
@@ -22,7 +22,7 @@ export const fetchCities = () => (dispatch, getState) => {
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			dispatch(decrementAPICount());
 			notify.showNetworkError(err);
 		});

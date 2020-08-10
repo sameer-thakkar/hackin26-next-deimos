@@ -7,7 +7,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 /* Constants */
 import { strings } from 'Constants/strings';
 /* Utilities */
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 /* SVGs */
 import ProductPageSvg from 'Static/svg/product-page.svg';
 
@@ -48,7 +48,7 @@ const TourBasicPriceWrapper = ({
 								: 'final-price-text'
 						}`}
 					>
-						{Gen.formatPrice(finalPrice, currency)}
+						{formatPrice(finalPrice, currency)}
 					</div>
 					{originalPrice > finalPrice && (
 						<div
@@ -58,7 +58,7 @@ const TourBasicPriceWrapper = ({
 									: 'original-price-text'
 							}`}
 						>
-							{Gen.formatPrice(originalPrice, currency)}
+							{formatPrice(originalPrice, currency)}
 						</div>
 					)}
 				</div>

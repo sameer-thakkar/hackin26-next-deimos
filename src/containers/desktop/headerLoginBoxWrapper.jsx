@@ -2,7 +2,12 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getCurrentPage,
+	getUser,
+	getWishlistCount,
+	getUserFetchStatus,
+} from 'Utils/stateUtils';
 import { fetchUserDetails, signOut } from 'Thunks/user';
 import HeaderUserBox from 'Components/common/headerUserBox';
 import { COOKIE } from 'Constants/constants';
@@ -81,10 +86,10 @@ HeaderLoginBoxElement.propTypes = {
 };
 
 const mapStateToProps = state => ({
-	currentPage: StateUtils.getCurrentPage(state),
-	user: StateUtils.getUser(state),
-	wishlistCount: StateUtils.getWishlistCount(state),
-	isUserInfoLoading: StateUtils.getUserFetchStatus(state),
+	currentPage: getCurrentPage(state),
+	user: getUser(state),
+	wishlistCount: getWishlistCount(state),
+	isUserInfoLoading: getUserFetchStatus(state),
 });
 
 const mapDispatchToProps = {

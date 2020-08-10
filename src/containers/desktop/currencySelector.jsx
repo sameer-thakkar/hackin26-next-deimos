@@ -4,7 +4,7 @@ import { connect } from 'react-redux';
 import { Map } from 'immutable';
 import { changeCurrency } from 'Actions/currency';
 import { CURRENCY_CODES } from 'Constants/constants';
-import StateUtils from 'Utils/stateUtils';
+import { getCurrenciesMap, getCurrentCurrency } from 'Utils/stateUtils';
 import EmbedSVG from 'Components/common/embedSVG';
 import { strings } from 'Constants/strings';
 import alertSVG from 'Static/svg/alert.svg';
@@ -81,11 +81,11 @@ class CurrencySelectorElements extends React.PureComponent {
 }
 
 const mapStateToProps = (state, _ownProps) => {
-	const currenciesMap = StateUtils.getCurrenciesMap(state) || new Map();
+	const currenciesMap = getCurrenciesMap(state) || new Map();
 
 	return {
 		currenciesMap,
-		currencyCode: StateUtils.getCurrentCurrency(state),
+		currencyCode: getCurrentCurrency(state),
 	};
 };
 

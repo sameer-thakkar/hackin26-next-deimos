@@ -1,6 +1,11 @@
 import Router from 'next/router';
 import { PAGE_TYPE, SEARCH_EVENT } from 'Constants/constants';
-import StateUtils from './stateUtils';
+import {
+	getSearchResults,
+	getFetchingStatusFromSearchResults,
+	getCitiesMap,
+	getCurrentCityCode,
+} from './stateUtils';
 import { fetchSearchResults } from 'Thunks/search';
 import {
 	fetchCategoriesByCityCodeWithDepth,
@@ -148,35 +153,21 @@ const mapStateToProps = (state, ownProps) => {
 	const cityCode = getApiString(
 		queryParams.c || state.getIn(['city', 'currentCityCode']) || '',
 	);
-	const cityBasedSearchResults = StateUtils.getSearchResults(
-		state,
-		query,
-		cityCode,
-	);
-	const worldWideSearchResults = StateUtils.getSearchResults(state, query);
+	const cityBasedSearchResults = getSearchResults(state, query, cityCode);
+	const worldWideSearchResults = getSearchResults(state, query);
 	const isFetchingCityBasedResults =
-		StateUtils.getFetchingStatusFromSearchResults(
-			state,
-			query,
-			true,
-			cityCode,
-		) ||
-		StateUtils.getFetchingStatusFromSearchResults(
-			state,
-			query,
-			false,
-			cityCode,
-		) ||
+		getFetchingStatusFromSearchResults(state, query, true, cityCode) ||
+		getFetchingStatusFromSearchResults(state, query, false, cityCode) ||
 		false;
 	const isFetchingWorldWideResults =
-		StateUtils.getFetchingStatusFromSearchResults(state, query, true) ||
-		StateUtils.getFetchingStatusFromSearchResults(state, query, false) ||
+		getFetchingStatusFromSearchResults(state, query, true) ||
+		getFetchingStatusFromSearchResults(state, query, false) ||
 		false;
 	return {
 		query,
 		cityCode,
 		cityBasedSearchResults,
-		citiesMap: StateUtils.getCitiesMap(state),
+		citiesMap: getCitiesMap(state),
 		isFetchingCityBasedResults,
 		worldWideSearchResults,
 		isFetchingWorldWideResults,
@@ -283,7 +274,7 @@ const fetchData = ({ store, location, params, cookies, req }) => {
 	const query = location.query.q;
 	const cityCode =
 		getApiString(location.query.c || '') ||
-		StateUtils.getCurrentCityCode(store.getState()) ||
+		getCurrentCityCode(store.getState()) ||
 		'';
 	const categoriesDispatch = cityCode
 		? store.dispatch(

@@ -1,8 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { checkCardDetail } from 'Utils/validationUtils';
-import CardUtils from 'Utils/cardUtils';
-import ProductUtils from 'Utils/productUtils';
+import {
+	getCardBin,
+	shouldFetchPaymentGatewayForCard,
+	formatExpiryText,
+	getMonthAndYear,
+	formatCardNumber,
+	normalizeCardNumber,
+} from 'Utils/cardUtils';
+import { getTourCountryCode } from 'Utils/productUtils';
 
 export default class PaymentCardComponent extends React.Component {
 	static propTypes = {
@@ -35,10 +42,10 @@ export default class PaymentCardComponent extends React.Component {
 		const {
 			paymentCard: { cardNumber: prevCardNumber },
 		} = prevProps;
-		const cardBin = CardUtils.getCardBin(cardNumber);
-		const prevCardBin = CardUtils.getCardBin(prevCardNumber);
+		const cardBin = getCardBin(cardNumber);
+		const prevCardBin = getCardBin(prevCardNumber);
 		if (
-			CardUtils.shouldFetchPaymentGatewayForCard(
+			shouldFetchPaymentGatewayForCard(
 				isCardCheckRequired,
 				hasAssociatedPaymentGateway,
 				cardBin,
@@ -60,8 +67,8 @@ export default class PaymentCardComponent extends React.Component {
 			// if user pressed backspace when text is xx/
 			newValue = value.slice(0, 1);
 		}
-		const formattedExpiryText = CardUtils.formatExpiryText(newValue);
-		const { month, year } = CardUtils.getMonthAndYear(formattedExpiryText);
+		const formattedExpiryText = formatExpiryText(newValue);
+		const { month, year } = getMonthAndYear(formattedExpiryText);
 		if (month !== this.props.paymentCard.get('month')) {
 			this.props.onMonthChange(month);
 		}
@@ -82,18 +89,18 @@ export default class PaymentCardComponent extends React.Component {
 	};
 
 	getCardNumberText = () =>
-		CardUtils.formatCardNumber(this.props.paymentCard.get('cardNumber'));
+		formatCardNumber(this.props.paymentCard.get('cardNumber'));
 
 	getExpiryText = () => {
 		const {
 			paymentCard: { month, year },
 		} = this.props;
-		return CardUtils.formatExpiryText(`${month}/${year}`);
+		return formatExpiryText(`${month}/${year}`);
 	};
 
 	fetchPaymentGatewayForCard = cardBin => {
 		const { product, fetchPaymentGateway } = this.props;
-		const countryCode = ProductUtils.getTourCountryCode(product);
+		const countryCode = getTourCountryCode(product);
 		fetchPaymentGateway(countryCode, cardBin);
 	};
 
@@ -101,13 +108,7 @@ export default class PaymentCardComponent extends React.Component {
 		const { onCardNumberChange } = this.props;
 		if (
 			value === '' ||
-			checkCardDetail(
-				CardUtils.normalizeCardNumber(value),
-				1,
-				16,
-				null,
-				null,
-			)
+			checkCardDetail(normalizeCardNumber(value), 1, 16, null, null)
 		) {
 			const currentCardNumberText = this.getCardNumberText();
 			let newValue = value;
@@ -115,9 +116,9 @@ export default class PaymentCardComponent extends React.Component {
 				// if user pressed backspace when text is xxxx-
 				newValue = value.slice(0, value.length - 1);
 			}
-			const normalizedNewValue = CardUtils.normalizeCardNumber(newValue);
+			const normalizedNewValue = normalizeCardNumber(newValue);
 			if (
-				CardUtils.normalizeCardNumber(currentCardNumberText) !==
+				normalizeCardNumber(currentCardNumberText) !==
 				normalizedNewValue
 			) {
 				onCardNumberChange(normalizedNewValue);

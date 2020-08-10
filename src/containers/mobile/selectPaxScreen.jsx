@@ -10,20 +10,34 @@ import {
 	PROFILE_TYPE,
 	VARIANT_FLOW_TYPE,
 } from 'Constants/constants';
-import BookingUtils from 'Utils/bookingUtils';
-import StateUtils from 'Utils/stateUtils';
-import EnvUtils from 'Utils/envUtils';
+import { getPriceProfile } from 'Utils/bookingUtils';
+import {
+	getProduct,
+	getPricing,
+	getBooking,
+	getSelectedDate,
+	getSelectedTourId,
+	getSelectedTime,
+	getSelectionMap,
+	getGroupSize,
+	isDiscountedFutureProductType,
+	isSingleVariantDiscountedFuture as isSingleVariantDiscountedFuturefromStateUtils,
+	getHost,
+	getDiscountedFutureModalStatus,
+} from 'Utils/stateUtils';
+import { isServer } from 'Utils/envUtils';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 import GroupSelection from './groupSelection';
 import PersonSelection from './personSelection';
 import BottomBar from './bottomBar';
 import { strings } from 'Constants/strings';
 import { trackEvent } from 'Utils/analytics';
-import * as BookingFlowUtils from 'Utils/bookingFlowUtils';
 import {
 	bookingFlowReplace,
 	getBookingFlowRoute,
 	getBookingFlowUrl,
+	isSingleVariantProduct,
+	getCurrentBookingStage,
 } from 'Utils/bookingFlowUtils';
 import Conditional from 'Components/common/conditional';
 import CustomHeader from 'Components/mobile/customHeader';
@@ -59,7 +73,7 @@ class selectPaxScreen extends React.PureComponent {
 	};
 
 	componentDidMount() {
-		if (EnvUtils.isServer()) {
+		if (isServer()) {
 			return;
 		}
 		const {
@@ -107,9 +121,7 @@ class selectPaxScreen extends React.PureComponent {
 	sendAnalyticsEvent = () => {
 		const { id, booking, inventoryStructure } = this.props;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
-		const isMultiVariant = !BookingFlowUtils.isSingleVariantProduct(
-			inventoryStructure,
-		);
+		const isMultiVariant = !isSingleVariantProduct(inventoryStructure);
 		trackEvent({
 			eventName: 'Pax Viewed',
 			'Tour Group ID': id,
@@ -142,9 +154,11 @@ class selectPaxScreen extends React.PureComponent {
 			discountedFutureModalStatus,
 		} = this.props;
 		const { name: headerTitle } = product;
-		const stage = BookingFlowUtils.getCurrentBookingStage(location);
+		const stage = getCurrentBookingStage(location);
 		const nextStage = BOOKING_FLOW_STAGE.CHECKOUT;
-		const nextRoute = getBookingFlowRoute({ lang, stage: nextStage ,
+		const nextRoute = getBookingFlowRoute({
+			lang,
+			stage: nextStage,
 			date: selectedDate,
 			time: selectedTime,
 			variantId: selectedVariantId,
@@ -210,30 +224,23 @@ class selectPaxScreen extends React.PureComponent {
 
 const mapStateToProps = (state, ownProps) => {
 	const { id } = ownProps.router.query;
-	const product = StateUtils.getProduct(state, id);
-	const pricing = StateUtils.getPricing(state, id);
-	const booking = StateUtils.getBooking(state, id);
-	const { inventoryStructure, inventoryList } = StateUtils.getPricing(
-		state,
-		id,
-	);
-	const selectedDate = StateUtils.getSelectedDate(state, id);
-	const selectedTourId = StateUtils.getSelectedTourId(state, id);
-	const selectedTime = StateUtils.getSelectedTime(state, id);
-	const selectionMap = StateUtils.getSelectionMap(state, id);
-	const groupSize = StateUtils.getGroupSize(state, id);
-	const priceProfile = BookingUtils.getPriceProfile(pricing, booking);
+	const product = getProduct(state, id);
+	const pricing = getPricing(state, id);
+	const booking = getBooking(state, id);
+	const { inventoryStructure, inventoryList } = getPricing(state, id);
+	const selectedDate = getSelectedDate(state, id);
+	const selectedTourId = getSelectedTourId(state, id);
+	const selectedTime = getSelectedTime(state, id);
+	const selectionMap = getSelectionMap(state, id);
+	const groupSize = getGroupSize(state, id);
+	const priceProfile = getPriceProfile(pricing, booking);
 	const profileType = priceProfile.get('type');
-	const isDiscountedFutureProduct = StateUtils.isDiscountedFutureProductType(
+	const isDiscountedFutureProduct = isDiscountedFutureProductType(state);
+	const isSingleVariantDiscountedFuture = isSingleVariantDiscountedFuturefromStateUtils(
 		state,
 	);
-	const isSingleVariantDiscountedFuture = StateUtils.isSingleVariantDiscountedFuture(
-		state,
-	);
-	const host = StateUtils.getHost(state);
-	const discountedFutureModalStatus = StateUtils.getDiscountedFutureModalStatus(
-		state,
-	);
+	const host = getHost(state);
+	const discountedFutureModalStatus = getDiscountedFutureModalStatus(state);
 	return {
 		id,
 		params: ownProps.router.query,

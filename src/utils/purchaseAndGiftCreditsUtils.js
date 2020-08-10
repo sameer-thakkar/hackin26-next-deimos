@@ -4,7 +4,7 @@ import {
 	SLAB_TAB,
 	SLAB_TEXT_DISCOUNT_COLORS,
 } from 'Constants/constants';
-import Gen from './gen';
+import { toFixedWithPrecision } from './gen';
 
 export const getSlabsAndDenominationInformation = ({
 	creditsDiscountedSlabs,
@@ -61,7 +61,7 @@ export const payableCredits = (
 		amount - (discountPercent * amount) / 100;
 	return totalAmountWithoutFormatting % 1 === 0
 		? totalAmountWithoutFormatting
-		: Gen.toFixedWithPrecision(
+		: toFixedWithPrecision(
 				parseFloat(`${totalAmountWithoutFormatting}`),
 				currencyPrecision,
 		  );
@@ -76,7 +76,7 @@ export const gainedCredits = (
 		amount + (discountPercent * amount) / 100;
 	return totalAmountWithoutFormatting % 1 === 0
 		? totalAmountWithoutFormatting
-		: Gen.toFixedWithPrecision(
+		: toFixedWithPrecision(
 				parseFloat(`${totalAmountWithoutFormatting}`),
 				currencyPrecision,
 		  );

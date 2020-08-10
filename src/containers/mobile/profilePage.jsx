@@ -3,8 +3,15 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Link from 'next/link';
 import withCookies from 'HOC/withCookies';
-import CityUtils from 'Utils/cityUtils';
-import StateUtils from 'Utils/stateUtils';
+import { getDefaultCurrencyCode } from 'Utils/cityUtils';
+import {
+	getCurrentLanguageCode,
+	getCurrentCurrency,
+	getCitiesMap,
+	getCurrentCity,
+	getUser,
+	getCurrenciesMap,
+} from 'Utils/stateUtils';
 import {
 	changePageQuery,
 	getSelectorModalFromUrl,
@@ -36,7 +43,7 @@ import LocationSVG from 'Static/svg/tour-list-page.svg';
 import BookingPageSvg from 'Static/svg/mobile/booking-page.svg';
 import ProfilePageSvg from 'Static/svg/profile-page.svg';
 import SocialMedia from 'Components/common/socialMedia';
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 
 class ProfilePageElements extends React.Component {
 	static propTypes = {
@@ -179,10 +186,7 @@ class ProfilePageElements extends React.Component {
 						<div className='right-side'>
 							<div className='wallet-credits'>
 								<span>
-									{Gen.formatPrice(
-										walletCredits,
-										walletCurrency,
-									)}
+									{formatPrice(walletCredits, walletCurrency)}
 								</span>
 							</div>
 						</div>
@@ -368,7 +372,7 @@ class ProfilePageElements extends React.Component {
 		}
 		let defaultCurrencyCode;
 		if (!currencyCode) {
-			defaultCurrencyCode = CityUtils.getDefaultCurrencyCode(currentCity);
+			defaultCurrencyCode = getDefaultCurrencyCode(currentCity);
 		}
 		const currentCurrencyCode = currencyCode || defaultCurrencyCode;
 		return (
@@ -516,13 +520,13 @@ class ProfilePageElements extends React.Component {
 }
 
 const mapStateToProps = state => ({
-	languageCode: StateUtils.getCurrentLanguageCode(state),
-	currencyCode: StateUtils.getCurrentCurrency(state),
-	citiesMap: StateUtils.getCitiesMap(state),
-	currentCity: StateUtils.getCurrentCity(state),
-	user: StateUtils.getUser(state),
+	languageCode: getCurrentLanguageCode(state),
+	currencyCode: getCurrentCurrency(state),
+	citiesMap: getCitiesMap(state),
+	currentCity: getCurrentCity(state),
+	user: getUser(state),
 	languageMap: state.getIn(['languageStore', 'languageMap']) || new Map(),
-	currenciesMap: StateUtils.getCurrenciesMap(state) || new Map(),
+	currenciesMap: getCurrenciesMap(state) || new Map(),
 });
 
 const mapDispatchToProps = dispatch => ({

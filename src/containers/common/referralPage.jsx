@@ -14,11 +14,16 @@ import {
 	getReferralUsageInformation,
 	resetReferralUsageInformation,
 } from 'Thunks/referral';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getAllCategoryIds,
+	getCitiesMap,
+	getProductIdListFromState,
+	getUser,
+} from 'Utils/stateUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
-import LocalStore from 'Utils/localStoreUtils';
-import StringUtils from 'Utils/stringUtils';
-import ImageUtils from 'Utils/imageUtils';
+import { write } from 'Utils/localStoreUtils';
+import { getFirstName } from 'Utils/stringUtils';
+import { getImgixCompressedImageUrl } from 'Utils/imageUtils';
 
 class ReferralPageElements extends React.PureComponent {
 	static propTypes = {
@@ -74,13 +79,13 @@ class ReferralPageElements extends React.PureComponent {
 				const referrer = referralStore.getIn(['byToken', token]);
 				const { signupReferralCredits, localSymbol } = referrer;
 				if (success) {
-					LocalStore.write(REFERRAL_LOGIN, {
+					write(REFERRAL_LOGIN, {
 						...obj,
 						credit: signupReferralCredits,
 						localSymbol,
 					});
 				} else {
-					LocalStore.write(REFERRAL_LOGIN, {
+					write(REFERRAL_LOGIN, {
 						...obj,
 						offerMoney: signupReferralCredits,
 						getMoney: referrer.get('bookingReferralCredits'),
@@ -108,7 +113,7 @@ class ReferralPageElements extends React.PureComponent {
 			'currencyByCode',
 			referrer.get('currencyCode'),
 		]);
-		const firstName = StringUtils.getFirstName(referrer.get('name'));
+		const firstName = getFirstName(referrer.get('name'));
 		const referrerImage = referrer.get('imageUrl');
 		const credit =
 			currency.get('localSymbol') + referrer.get('signupReferralCredits');
@@ -116,10 +121,10 @@ class ReferralPageElements extends React.PureComponent {
 			currency.get('localSymbol') +
 			referrer.get('bookingReferralCredits');
 		const isCashback = token.toLowerCase().indexOf('cashback') !== -1;
-		const primaryBannerImgUrl = ImageUtils.getImgixCompressedImageUrl(
+		const primaryBannerImgUrl = getImgixCompressedImageUrl(
 			'https://cdn-s3-open.headout.com/referral/bg1-min.jpg',
 		);
-		const secondaryBannerImgUrl = ImageUtils.getImgixCompressedImageUrl(
+		const secondaryBannerImgUrl = getImgixCompressedImageUrl(
 			'https://cdn-s3-open.headout.com/referral/bg3.png',
 		);
 		return {
@@ -138,17 +143,14 @@ class ReferralPageElements extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const allCategoryIds = StateUtils.getAllCategoryIds(state);
+	const allCategoryIds = getAllCategoryIds(state);
 	const topCategoryIds = allCategoryIds.slice(0, 8);
-	const citiesMap = StateUtils.getCitiesMap(state);
-	const productIds = StateUtils.getProductIdListFromState(
-		state,
-		SORT_TYPE.POPULARITY,
-	);
+	const citiesMap = getCitiesMap(state);
+	const productIds = getProductIdListFromState(state, SORT_TYPE.POPULARITY);
 	return {
 		cityStore: state.get('cityStore'),
 		citiesMap,
-		userStore: StateUtils.getUser(state),
+		userStore: getUser(state),
 		topCategoryIds,
 		productIds,
 		referralStore: state.get('referralStore'),

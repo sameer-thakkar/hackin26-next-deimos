@@ -13,7 +13,7 @@ import {
 	fetchUGCUploadsByCategory,
 	fetchUGCUploadsByProduct,
 } from 'Thunks/ugcUploads';
-import IntegerUtils from 'Utils/integerUtils';
+import { intInRangeFromString } from 'Utils/integerUtils';
 
 const MODE = { CATEGORY_PAGE: 'CATEGORY_PAGE', PRODUCT_PAGE: 'PRODUCT_PAGE' };
 const MIN_STORIES_ALLOWED = 3;
@@ -136,7 +136,7 @@ class UserStoriesListElements extends React.PureComponent {
 	}
 
 	getFakeDatTimestampFromUrl({ url }) {
-		const hrsAgoInt = IntegerUtils.intInRangeFromString(url, 3, 48);
+		const hrsAgoInt = intInRangeFromString(url, 3, 48);
 		return moment().subtract('hours', hrsAgoInt).unix();
 	}
 

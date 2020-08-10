@@ -3,8 +3,14 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import moment from 'moment';
 /* Utils */
-import StateUtils from 'Utils/stateUtils';
-import PricingUtils from 'Utils/pricingUtils';
+import {
+	getPricing,
+	getBooking,
+	getProduct,
+	isDigitalExperienceCity,
+	isDiscountedFutureProductType,
+} from 'Utils/stateUtils';
+import { getMinPriceTag } from 'Utils/pricingUtils';
 import {
 	getDiscountedFuturesTours,
 	getFlexiTours,
@@ -12,7 +18,7 @@ import {
 	isSingleTimeProduct,
 	isSingleVariantProduct,
 } from 'Utils/bookingFlowUtils';
-import DateUtils from 'Utils/dateUtils';
+import { timeComparator, getLocalTimezoneSuffix } from 'Utils/dateUtils';
 /* Actions */
 import { setBookingTime } from 'Actions/booking';
 /* Components */
@@ -22,7 +28,7 @@ import Dropdown from 'Components/common/dropdown';
 import VariantSchedule from 'Components/desktop/variantSchedule';
 /* Constants */
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
-import Gen from 'Utils/gen';
+import { takeOutKeys, removeSubArrayFromArray } from 'Utils/gen';
 import { strings } from 'Constants/strings';
 
 class TimeList extends React.PureComponent {
@@ -108,7 +114,7 @@ class TimeList extends React.PureComponent {
 		let flexiToursTimeInventoryMap;
 		if (flexiToursMap.size > 0) {
 			insertFlexiStartTime = true;
-			const flexiToursIds = Gen.takeOutKeys(flexiToursMap);
+			const flexiToursIds = takeOutKeys(flexiToursMap);
 			flexiToursTimeInventoryMap = this.timeInventoryMap.filter(
 				x =>
 					flexiToursIds.indexOf(String(x.getIn([0, 'tourId']))) ===
@@ -133,7 +139,7 @@ class TimeList extends React.PureComponent {
 	) => {
 		/* Find flexi variant items possible and pass that inventory list to calculate the min price possible */
 		const flexiToursMap = getFlexiTours(tourMap);
-		const flexiToursIds = Gen.takeOutKeys(flexiToursMap);
+		const flexiToursIds = takeOutKeys(flexiToursMap);
 		// Doing map here to support the getMinPriceTag func which expects something like
 		// {id: {invObj}}
 		// Here we have {id: {0: {invObj}}}
@@ -144,11 +150,7 @@ class TimeList extends React.PureComponent {
 					-1,
 			)
 			.map(x => x.get(0));
-		return PricingUtils.getMinPriceTag(
-			flexiInvList,
-			priceProfileMap,
-			currency,
-		);
+		return getMinPriceTag(flexiInvList, priceProfileMap, currency);
 	};
 
 	getTimeSlotHTMLVerticalMode() {
@@ -169,7 +171,7 @@ class TimeList extends React.PureComponent {
 		const list = flexiToursTimeInventoryMap
 			.map((invList, timeSlot) => {
 				const isActive = timeSlot === selectedTime;
-				const priceTag = PricingUtils.getMinPriceTag(
+				const priceTag = getMinPriceTag(
 					invList,
 					priceProfileMap,
 					currency,
@@ -188,7 +190,7 @@ class TimeList extends React.PureComponent {
 				);
 			})
 			.toArray()
-			.sort((a, b) => DateUtils.timeComparator(a, b)); // keep this .toArray in react also
+			.sort((a, b) => timeComparator(a, b)); // keep this .toArray in react also
 		let flexiStartTimeHTML;
 		if (insertFlexiStartTime) {
 			flexiStartTimeHTML = this.getVerticalTimeListItem(
@@ -224,7 +226,7 @@ class TimeList extends React.PureComponent {
 		const { isDropdownOpen } = this.state;
 		const timeSlotsList = this.getTimeSlotHTMLVerticalMode();
 		const timezoneSuffix = isDigitalExperienceCity
-			? DateUtils.getLocalTimezoneSuffix()
+			? getLocalTimezoneSuffix()
 			: '';
 		if (timeSlotsList.length > 1) {
 			const selectedIndex = timeSlotsList.findIndex(
@@ -280,7 +282,7 @@ class TimeList extends React.PureComponent {
 				);
 			})
 			.toArray()
-			.sort((a, b) => DateUtils.timeComparator(a, b)); // FIXME: @himanshu toArray things causing too much perf overhead
+			.sort((a, b) => timeComparator(a, b)); // FIXME: @himanshu toArray things causing too much perf overhead
 		let flexiStartTimeHTML;
 		if (insertFlexiStartTime) {
 			flexiStartTimeHTML = this.getHorizontalTimeBlock(
@@ -347,7 +349,7 @@ class TimeList extends React.PureComponent {
 			x => x.get('startDate') === selectedDate,
 		);
 		const timezoneSuffix = isDigitalExperienceCity
-			? DateUtils.getLocalTimezoneSuffix()
+			? getLocalTimezoneSuffix()
 			: '';
 
 		return (
@@ -392,10 +394,10 @@ class TimeList extends React.PureComponent {
 			.valueSeq()
 			.flatten(true)
 			.groupBy(inv => inv.get('startTime'));
-		const allTourKeys = tourMap ? Gen.takeOutKeys(tourMap) : [];
+		const allTourKeys = tourMap ? takeOutKeys(tourMap) : [];
 		const discountedFuturesTours = getDiscountedFuturesTours(tourMap);
-		const discountedFuturesKeys = Gen.takeOutKeys(discountedFuturesTours);
-		const allKeys = Gen.removeSubArrayFromArray(
+		const discountedFuturesKeys = takeOutKeys(discountedFuturesTours);
+		const allKeys = removeSubArrayFromArray(
 			allTourKeys,
 			discountedFuturesKeys,
 		);
@@ -459,11 +461,11 @@ class TimeList extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => ({
-	pricing: StateUtils.getPricing(state, ownProps.id),
-	booking: StateUtils.getBooking(state, ownProps.id),
-	product: StateUtils.getProduct(state, ownProps.id),
-	isDigitalExperienceCity: StateUtils.isDigitalExperienceCity(state),
-	isDiscountedFlow: StateUtils.isDiscountedFutureProductType(state),
+	pricing: getPricing(state, ownProps.id),
+	booking: getBooking(state, ownProps.id),
+	product: getProduct(state, ownProps.id),
+	isDigitalExperienceCity: isDigitalExperienceCity(state),
+	isDiscountedFlow: isDiscountedFutureProductType(state),
 });
 
 const mapDispatchToProps = dispatch => ({

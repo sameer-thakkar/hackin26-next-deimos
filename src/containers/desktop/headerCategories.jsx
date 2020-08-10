@@ -4,8 +4,8 @@ import { connect } from 'react-redux';
 import { List } from 'immutable';
 import HeaderCategoryNode from 'Components/common/headerCategoryNode';
 import HeaderCategoryLeaf from 'Components/common/headerCategoryLeaf';
-import CategoryUtils from 'Utils/categoryUtils';
-import StateUtils from 'Utils/stateUtils';
+import { getCategoryUrl } from 'Utils/categoryUtils';
+import { getCategoryMap } from 'Utils/stateUtils';
 
 /**
  * @TODO - Rewrite this component.
@@ -212,7 +212,7 @@ export class HeaderCategoriesElements extends React.PureComponent {
 		columnElement.push(
 			<HeaderCategoryLeaf
 				displayName={props.nodeCategory.get('displayName')}
-				to={CategoryUtils.getCategoryUrl({
+				to={getCategoryUrl({
 					category: props.nodeCategory,
 					paramLang: this.props.paramLang,
 				})}
@@ -238,7 +238,7 @@ export class HeaderCategoriesElements extends React.PureComponent {
 
 const mapStateToProps = (state, ownProps) => {
 	const { superCategoryId } = ownProps;
-	const categoryMap = StateUtils.getCategoryMap(state);
+	const categoryMap = getCategoryMap(state);
 	const sortingMapper = id =>
 		categoryMap.has(id) ? categoryMap.getIn([id, 'name']) : '';
 	const childrenIds = (

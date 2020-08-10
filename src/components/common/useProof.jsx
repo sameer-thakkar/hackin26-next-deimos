@@ -1,11 +1,11 @@
 import React from 'react';
-import EnvUtils from 'Utils/envUtils';
+import { isServer, isProductionEnvironment } from 'Utils/envUtils';
 // import StringUtils from 'Utils/stringUtils';
 
 /* eslint-disable no-underscore-dangle */
 class UserProof extends React.Component {
 	static identifyUser(userTraits) {
-		if (!userTraits.email || !userTraits.hsid || EnvUtils.isServer()) {
+		if (!userTraits.email || !userTraits.hsid || isServer()) {
 			return;
 		}
 		fetch(this.getIdentifyWebhook(), {
@@ -24,7 +24,7 @@ class UserProof extends React.Component {
 	}
 
 	static getIdentifyWebhook() {
-		if (EnvUtils.isProductionEnvironment()) {
+		if (isProductionEnvironment()) {
 			return 'https://webhook.proofapi.com/cw/xhWpHyC1fRdjcwLLWvQVnUPqNFy2/-KypwILgwubQGv2rh_zj';
 		}
 		return 'https://webhook.proofapi.com/cw/xhWpHyC1fRdjcwLLWvQVnUPqNFy2/-KyzuH0lgWsBiw6duwVS';

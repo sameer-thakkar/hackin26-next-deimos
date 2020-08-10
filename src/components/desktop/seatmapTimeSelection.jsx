@@ -2,8 +2,8 @@ import React from 'react';
 import { fromJS } from 'immutable';
 import withCookies from 'HOC/withCookies';
 import VariantTimeSelectionBase from '../common/variantTimeSelection';
-import LogUtils from 'Utils/logUtils';
-import SeatmapUtils from 'Utils/seatmapUtils';
+import { log } from 'Utils/logUtils';
+import { getAvailableTourId } from 'Utils/seatmapUtils';
 import PageLoader from '../common/pageLoader';
 import SeatmapSeatsColumn from './seatmapSeatsColumn';
 import { trackEvent } from 'Utils/analytics';
@@ -127,7 +127,7 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 		if (date && filteredTime) {
 			onSlotChange({
 				time: filteredTime,
-				tourId: SeatmapUtils.getAvailableTourId(
+				tourId: getAvailableTourId(
 					{ time: filteredTime, date },
 					pricing,
 				),
@@ -151,7 +151,7 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 				});
 				this.props.onSlotChange({
 					time: nextProps.filteredTime,
-					tourId: SeatmapUtils.getAvailableTourId(
+					tourId: getAvailableTourId(
 						{ time: nextProps.filteredTime, date: nextProps.date },
 						nextProps.pricing,
 					),
@@ -210,7 +210,7 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 	};
 
 	onIframeResized = () => {
-		LogUtils.log('iframe resized');
+		log('iframe resized');
 		this.refreshTime = Date.now();
 		this.forceUpdate();
 	};

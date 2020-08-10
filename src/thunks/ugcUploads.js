@@ -2,7 +2,7 @@ import { List, Map } from 'immutable';
 import UGCUpload from 'Models/UGCUpload';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import fetch from 'Utils/fetchWrapper';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import { notify } from 'Components/common/notify';
 import {
@@ -40,7 +40,7 @@ export const fetchUGCUploadsByCategory = ({ categoryId, params }) => (
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 			dispatch(decrementAPICount());
 		});
@@ -69,7 +69,7 @@ export const fetchUGCUploadsByProduct = ({ tourGroupId }) => (
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			notify.showNetworkError(err);
 			dispatch(decrementAPICount());
 		});

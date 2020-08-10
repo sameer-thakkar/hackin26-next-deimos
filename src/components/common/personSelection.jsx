@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Map } from 'immutable';
-import Gen from 'Utils/gen';
+import 'Utils/gen';
 
 export default class PersonSelection extends React.Component {
 	static propTypes = {
@@ -34,12 +34,10 @@ export default class PersonSelection extends React.Component {
 
 	getOriginalPriceMap() {
 		let priceMap = new Map();
-		this.props.originalProfilePersons.map(
-			(profileType) => {
-				const { type, price } = profileType;
-				return priceMap = priceMap.set(type.toUpperCase(), price)
-			}
-		);
+		this.props.originalProfilePersons.map(profileType => {
+			const { type, price } = profileType;
+			return (priceMap = priceMap.set(type.toUpperCase(), price));
+		});
 		return priceMap;
 	}
 

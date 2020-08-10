@@ -2,19 +2,19 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Image } from '@headout/aer';
 import Conditional from 'Components/common/conditional';
-import ProductUtils, { getCashbackString } from 'Utils/productUtils';
+import { getCashbackAmount, getCashbackString } from 'Utils/productUtils';
 import { showCashbackInfoSection } from 'Utils/hostUtils';
 import CheckoutSvg from 'Static/svg/desktop/checkoutPage.svg';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import LoginWrapper from 'Components/common/loginWrapper';
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
-import ImageUtils from 'Utils/imageUtils';
+import { getImgixUrl } from 'Utils/imageUtils';
 import EmbedSVG from 'Components/common/embedSVG';
 
 const cashWings = isProductPage => (
 	<Image
-		src={ImageUtils.getImgixUrl({
+		src={getImgixUrl({
 			url: !isProductPage
 				? 'https://cdn-s3.headout.com/assets/gif/money.gif'
 				: 'https://cdn-s3.headout.com/assets/images/discounted-futures/cashImage.png',
@@ -37,7 +37,7 @@ export const CashbackBlock = props => {
 			/>
 		</div>
 	);
-	const cashbackAmount = ProductUtils.getCashbackAmount(product);
+	const cashbackAmount = getCashbackAmount(product);
 	const tooltipText = user ? (
 		<div className='product-page-tooltip'>
 			<LSpan>

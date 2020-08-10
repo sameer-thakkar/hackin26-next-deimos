@@ -4,8 +4,8 @@ import { connect } from 'react-redux';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
 import LazyImage from './lazyImage';
-import StateUtils from 'Utils/stateUtils';
-import CategoryUtils from 'Utils/categoryUtils';
+import { getCategory } from 'Utils/stateUtils';
+import { getCategoryUrl } from 'Utils/categoryUtils';
 
 class CategoryElements extends React.PureComponent {
 	getCategory = () => {
@@ -69,8 +69,8 @@ CategoryElements.propTypes = {
 
 const mapStateToProps = (state, ownProps) => {
 	const paramLang = ownProps.router.query.lang;
-	const category = StateUtils.getCategory(state, ownProps.categoryId);
-	const clickUrl = CategoryUtils.getCategoryUrl({ category, paramLang });
+	const category = getCategory(state, ownProps.categoryId);
+	const clickUrl = getCategoryUrl({ category, paramLang });
 	return { category, clickUrl, paramLang };
 };
 

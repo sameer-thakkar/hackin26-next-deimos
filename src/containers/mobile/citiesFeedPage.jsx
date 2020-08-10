@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { List, Map } from 'immutable';
-import Router, {withRouter} from 'next/router';
+import Router, { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import { changeCity } from 'Actions/city';
 import { fetchBanners } from 'Thunks/banner';
@@ -29,7 +29,14 @@ import {
 	SORT_TYPE,
 } from 'Constants/constants';
 import { getTopProductIds, trackPageView } from 'Utils/analytics';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getBanners as getBannersfromStateUtils,
+	getSuperCategoryIdsByCityCode,
+	getCitiesMap,
+	getCategoryMap,
+	getHost,
+	isDigitalExperienceCity,
+} from 'Utils/stateUtils';
 import ExpandedCategory from 'Components/mobile/expandedCategory';
 import { strings } from 'Constants/strings';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -288,14 +295,14 @@ const getBanners = (state, params) => {
 				new Banner({ imageUrl: url, redirectUrl: '', imageHtml: '' }),
 		),
 	);
-	return StateUtils.getBanners(state, params, placeHolderBanners);
+	return getBannersfromStateUtils(state, params, placeHolderBanners);
 };
 
 const mapStateToProps = (state, ownProps) => {
 	const paramLang = ownProps.router.query.lang;
 	const cityCode = getApiString(ownProps.router.query.city);
 	const categoryIds =
-		StateUtils.getSuperCategoryIdsByCityCode(state, cityCode) || new List();
+		getSuperCategoryIdsByCityCode(state, cityCode) || new List();
 	const cityDisplayName = state.getIn([
 		'city',
 		'citiesMap',
@@ -319,16 +326,16 @@ const mapStateToProps = (state, ownProps) => {
 
 	return {
 		paramLang,
-		citiesMap: StateUtils.getCitiesMap(state),
+		citiesMap: getCitiesMap(state),
 		categoryIds,
-		categoryMap: StateUtils.getCategoryMap(state) || new Map({}),
+		categoryMap: getCategoryMap(state) || new Map({}),
 		cityCode,
 		cityDisplayName,
 		trendingProductIds,
 		bestSellerProductIds,
 		banners: getBanners(state, `platform=${BANNERS_PLATFORM.MOBILE}`),
-		host: StateUtils.getHost(state),
-		isDigitalExperienceCity: StateUtils.isDigitalExperienceCity(state),
+		host: getHost(state),
+		isDigitalExperienceCity: isDigitalExperienceCity(state),
 	};
 };
 

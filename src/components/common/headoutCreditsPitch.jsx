@@ -6,12 +6,12 @@ import { Image } from '@headout/aer';
 import LSpan from './localizedTags/localizedSpan';
 import LP from './localizedTags/localizedParagraph';
 /* Utilities */
-import ImageUtils from 'Utils/imageUtils';
+import { getImgixUrl } from 'Utils/imageUtils';
 
 const HeadoutCreditsPitch = ({ gifUrl, infoHeading, infoSubText }) => (
 	<div className='information-pitch-container'>
 		<Image
-			src={ImageUtils.getImgixUrl({
+			src={getImgixUrl({
 				url: gifUrl,
 			})}
 		/>

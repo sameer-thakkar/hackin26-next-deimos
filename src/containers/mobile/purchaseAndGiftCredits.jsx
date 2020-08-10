@@ -30,14 +30,25 @@ import {
 	payableCredits,
 	priceWithCurrencySymbol,
 } from 'Utils/purchaseAndGiftCreditsUtils';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getCreditsDiscountedSlabs,
+	getCreditsDiscountedDenominations,
+	getCreditsPurchaseRedirectionStatus,
+	getSupportedCurrencyForPurchaseCredit,
+	getCurrenciesMap,
+	getCurrentCurrency,
+	getCurrentCityCode,
+	getDiscoverableCityCodes,
+	getCitiesMap,
+	getCategoryMap,
+} from 'Utils/stateUtils';
 import {
 	constructCityURL,
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
 } from 'Utils/urlUtils';
-import ImageUtils from 'Utils/imageUtils';
-import LocalStore from 'Utils/localStoreUtils';
+import { getImgixUrl } from 'Utils/imageUtils';
+import { read, write } from 'Utils/localStoreUtils';
 import { trackEvent } from 'Utils/analytics';
 import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
 import { strings } from 'Constants/strings';
@@ -77,9 +88,7 @@ class PurchaseAndGiftCredits extends Component {
 			});
 		}
 		this.setState({
-			isGiftCreditProduct: LocalStore.read(
-				HEADOUT_BUY_CREDITS.IS_GIFT_CREDITS,
-			),
+			isGiftCreditProduct: read(HEADOUT_BUY_CREDITS.IS_GIFT_CREDITS),
 		});
 		window.addEventListener('scroll', this.handleScroll);
 		onCurrencyChange({ currencyCode: currencyCurrencyCode });
@@ -93,7 +102,7 @@ class PurchaseAndGiftCredits extends Component {
 		this.setState({
 			isGiftCreditProduct: value,
 		});
-		LocalStore.write(HEADOUT_BUY_CREDITS.IS_GIFT_CREDITS, value);
+		write(HEADOUT_BUY_CREDITS.IS_GIFT_CREDITS, value);
 	};
 
 	handleScroll = () => {
@@ -243,7 +252,7 @@ class PurchaseAndGiftCredits extends Component {
 			onClick={this.handleSplashScreenClick}
 		>
 			<Image
-				src={ImageUtils.getImgixUrl({
+				src={getImgixUrl({
 					url: PURCHASE_AND_GIFT_CREDITS_IMAGES.BUY_CREDITS,
 				})}
 			/>
@@ -706,27 +715,25 @@ const mapStateToProps = (state, ownProps) => {
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	return {
 		location,
-		creditsDiscountedSlabs: StateUtils.getCreditsDiscountedSlabs(state),
-		creditsDiscountedDenominations: StateUtils.getCreditsDiscountedDenominations(
+		creditsDiscountedSlabs: getCreditsDiscountedSlabs(state),
+		creditsDiscountedDenominations: getCreditsDiscountedDenominations(
 			state,
 		),
-		creditsPurchaseRedirectionStatus: StateUtils.getCreditsPurchaseRedirectionStatus(
+		creditsPurchaseRedirectionStatus: getCreditsPurchaseRedirectionStatus(
 			state,
 		),
-		supportedCurrencyCodes: StateUtils.getSupportedCurrencyForPurchaseCredit(
-			state,
-		),
-		currenciesMap: StateUtils.getCurrenciesMap(state),
+		supportedCurrencyCodes: getSupportedCurrencyForPurchaseCredit(state),
+		currenciesMap: getCurrenciesMap(state),
 		currencyCurrencyCode: ifValidCurrencyCode(
-			StateUtils.getCurrentCurrency(state),
-			StateUtils.getSupportedCurrencyForPurchaseCredit(state),
+			getCurrentCurrency(state),
+			getSupportedCurrencyForPurchaseCredit(state),
 		)
-			? StateUtils.getCurrentCurrency(state)
+			? getCurrentCurrency(state)
 			: 'USD',
-		currentCityCode: StateUtils.getCurrentCityCode(state),
-		cityCodes: StateUtils.getDiscoverableCityCodes(state),
-		citiesMap: StateUtils.getCitiesMap(state),
-		categoryMap: StateUtils.getCategoryMap(state),
+		currentCityCode: getCurrentCityCode(state),
+		cityCodes: getDiscoverableCityCodes(state),
+		citiesMap: getCitiesMap(state),
+		categoryMap: getCategoryMap(state),
 	};
 };
 

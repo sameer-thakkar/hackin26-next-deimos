@@ -3,7 +3,13 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import exitIntentDetector from 'ouibounce';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getPricing,
+	getProduct,
+	getBooking,
+	getHost,
+	isDiscountedFutureProductType,
+} from 'Utils/stateUtils';
 import {
 	getAnalyticsFlowType,
 	isFlexiTourInfo,
@@ -11,7 +17,10 @@ import {
 	isSingleTimeProduct,
 	isSingleVariantProduct,
 } from 'Utils/bookingFlowUtils';
-import ExitIntentExpUtils from 'Utils/exitIntentExperimentUtils';
+import {
+	getOnMouseExitBehaviourConfig,
+	getExitIntentPopupProps,
+} from 'Utils/exitIntentExperimentUtils';
 import { setBookingTime, setBookingTourId } from 'Actions/booking';
 import BookingFlowTitle from 'Components/common/bookingFlowTitle';
 import DateListWrapper from './dateListWrapper';
@@ -25,7 +34,7 @@ import InformationalBanner from 'Components/common/informationalBanner';
 import Conditional from 'Components/common/conditional';
 import PageLoader from 'Components/common/pageLoader';
 import { trackPageView } from 'Utils/analytics';
-import PricingUtils from 'Utils/pricingUtils';
+import { getAvailableInventory } from 'Utils/pricingUtils';
 
 class SelectScreen extends React.Component {
 	static propTypes = {
@@ -49,10 +58,7 @@ class SelectScreen extends React.Component {
 			pageType: PAGE_TYPE.SELECT,
 			'Flow Type': flowType,
 		});
-		exitIntentDetector(
-			false,
-			ExitIntentExpUtils.getOnMouseExitBehaviourConfig(this),
-		);
+		exitIntentDetector(false, getOnMouseExitBehaviourConfig(this));
 	}
 
 	componentDidUpdate() {
@@ -63,7 +69,7 @@ class SelectScreen extends React.Component {
 		if (pricing) {
 			const { inventoryStructure } = pricing;
 			if (!selectedTime && isSingleDateProduct(inventoryStructure)) {
-				const defaultInventory = PricingUtils.getAvailableInventory(
+				const defaultInventory = getAvailableInventory(
 					{ date: selectedDate },
 					pricing,
 				);
@@ -151,9 +157,7 @@ class SelectScreen extends React.Component {
 					</div>
 					<div style={{ height: '20em' }} />
 					{/* Whitespace for footer */}
-					<ImageModal
-						{...ExitIntentExpUtils.getExitIntentPopupProps(this)}
-					/>
+					<ImageModal {...getExitIntentPopupProps(this)} />
 				</div>
 			);
 		}
@@ -163,17 +167,15 @@ class SelectScreen extends React.Component {
 
 const mapStateToProps = (state, ownProps) => {
 	const id = ownProps.router.query.id;
-	const pricing = StateUtils.getPricing(state, id);
-	const product = StateUtils.getProduct(state, id);
+	const pricing = getPricing(state, id);
+	const product = getProduct(state, id);
 	return {
 		id,
 		pricing,
 		product,
-		booking: StateUtils.getBooking(state, ownProps.router.query.id),
-		host: StateUtils.getHost(state),
-		isDiscountedFutureProduct: StateUtils.isDiscountedFutureProductType(
-			state,
-		),
+		booking: getBooking(state, ownProps.router.query.id),
+		host: getHost(state),
+		isDiscountedFutureProduct: isDiscountedFutureProductType(state),
 	};
 };
 

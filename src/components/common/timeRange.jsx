@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import EmbedSvg from './embedSVG';
-import DateUtils from 'Utils/dateUtils';
+import { formatTime } from 'Utils/dateUtils';
 
 class TimeRange extends React.Component {
 	static propTypes = {
@@ -18,12 +18,10 @@ class TimeRange extends React.Component {
 	getTimeRangeText() {
 		const { from, to } = this.props.timeRange;
 		if (to) {
-			return `${DateUtils.formatTime(from)} to ${DateUtils.formatTime(
-				to,
-			)}`;
+			return `${formatTime(from)} to ${formatTime(to)}`;
 		}
 		// else
-		return `${DateUtils.formatTime(from)} onwards`;
+		return `${formatTime(from)} onwards`;
 	}
 
 	render() {

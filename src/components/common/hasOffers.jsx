@@ -9,7 +9,7 @@ import {
 	HASOFFER_TRANSACTION_ID_COOKIE_KEY,
 	HASOFFER_TRANSACTION_ID_KEY,
 } from 'Constants/constants';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 
 const TIME_ONE_MONTH = 30 * 24 * 3600; // in secs
 
@@ -37,7 +37,7 @@ class HasOffers extends React.Component {
 	}
 
 	componentDidCatch(err, errInfo) {
-		LogUtils.error(err, errInfo);
+		error(err, errInfo);
 	}
 
 	render() {

@@ -11,7 +11,7 @@ import Button from 'Components/common/button';
 import EmbedSvg from 'Components/common/embedSVG';
 import ProductCard from 'Components/common/productCardComponent';
 import WishlistModal from 'Components/desktop/wishlistModal';
-import StateUtils from 'Utils/stateUtils';
+import { getUser } from 'Utils/stateUtils';
 
 class WishlistPageElements extends React.Component {
 	state = {
@@ -123,7 +123,7 @@ WishlistPageElements.propTypes = {
 const mapStateToProps = state => ({
 	wishlistStore: state.get('wishlistStore'),
 	productCardStore: state.getIn(['productStore', 'byCardId']),
-	userStore: StateUtils.getUser(state),
+	userStore: getUser(state),
 	cityStore: state.get('city'),
 });
 

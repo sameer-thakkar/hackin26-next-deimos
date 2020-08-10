@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { getWebPathString } from 'Utils/urlUtils';
 import CircularCategory from './circularCategory';
-import CategoryUtils from 'Utils/categoryUtils';
+import { getCategoryUrl } from 'Utils/categoryUtils';
 import { Map } from 'immutable';
 
 const CircularCategoryList = ({
@@ -24,7 +24,7 @@ const CircularCategoryList = ({
 				title={category.get('displayName')}
 				imageURL={category.get('cardImageUrl')}
 				key={index}
-				clickUrl={CategoryUtils.getCategoryUrl({
+				clickUrl={getCategoryUrl({
 					category,
 					paramLang,
 					withBase: false,

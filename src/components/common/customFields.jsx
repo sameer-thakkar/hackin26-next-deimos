@@ -3,8 +3,8 @@ import PropTypes from 'prop-types';
 import CustomTextField from './customTextField';
 import CustomDropdownField from './customDropdownField';
 import CustomFullnameField from './customFullnameField';
-import BookingUtils from 'Utils/bookingUtils';
-import StringUtils from 'Utils/stringUtils';
+import { getUserFieldValidationFunc } from 'Utils/bookingUtils';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import EmbedSvg from './embedSVG';
 import { strings } from 'Constants/strings';
 import LSpan from './localizedTags/localizedSpan';
@@ -25,7 +25,7 @@ class CustomFields extends React.Component {
 	};
 
 	getValidateFunction = ({ name }) => {
-		return BookingUtils.getUserFieldValidationFunc({ name });
+		return getUserFieldValidationFunc({ name });
 	};
 
 	getErrorSvg = () => (
@@ -207,7 +207,7 @@ class CustomFields extends React.Component {
 	};
 
 	getDisplayName = displayName => {
-		const result = StringUtils.capitalizeFirstLetter(displayName);
+		const result = capitalizeFirstLetter(displayName);
 		if (displayName === 'WEIGHT') {
 			return `${result} in kgs`;
 		}

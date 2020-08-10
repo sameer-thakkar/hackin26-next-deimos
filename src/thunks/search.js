@@ -1,8 +1,8 @@
 import { fromJS, List } from 'immutable';
-import StateUtils from 'Utils/stateUtils';
+import { getCurrentCurrency } from 'Utils/stateUtils';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import fetch from 'Utils/fetchWrapper';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 import ProductSearchResult from 'Models/productSearchResult';
 import CollectionSearchResult from 'Models/collectionSearchResult';
@@ -30,7 +30,7 @@ export const fetchSearchResults = ({
 		code ? `&city=${code.toLowerCase()}` : '';
 	const limit = 24;
 	const type = productOnly ? 'products' : 'collections';
-	const currencyCode = StateUtils.getCurrentCurrency(getState());
+	const currencyCode = getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currencyCode);
 	const langParam = getApiLanguageParameter(lang);
 	const url =
@@ -92,7 +92,7 @@ export const fetchSearchResults = ({
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.error(err);
+			error(err);
 			dispatch(decrementAPICount());
 			notify.showNetworkError(err);
 		});

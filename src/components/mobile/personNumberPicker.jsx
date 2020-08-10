@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import PersonNumberPickerBase from '../common/personNumberPicker';
 import EmbedSvg from '../common/embedSVG';
 
@@ -71,7 +71,7 @@ class PersonNumberPicker extends PersonNumberPickerBase {
 					<div className='total-price-wrapper'>
 						<div className='total-price'>
 							<span>
-								{Gen.formatPrice(
+								{formatPrice(
 									selectedNumber * priceNum,
 									currency,
 								)}
@@ -81,7 +81,7 @@ class PersonNumberPicker extends PersonNumberPickerBase {
 							<div className='cutprice-text'>
 								<span>
 									<strike>
-										{Gen.formatPrice(
+										{formatPrice(
 											selectedNumber * cutPrice,
 											currency,
 										)}

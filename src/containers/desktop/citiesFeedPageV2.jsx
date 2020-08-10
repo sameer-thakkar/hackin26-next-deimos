@@ -18,7 +18,13 @@ import {
 	getLocationObjectFromRouter,
 	getWebPathString,
 } from 'Utils/urlUtils';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getSuperCategoryIdsByCityCode,
+	getCitiesMap,
+	getCategoryMap,
+	isDigitalExperienceCity,
+	getHost,
+} from 'Utils/stateUtils';
 import ProductCardList from 'Components/common/productCardList';
 import CategoryCardList from 'Components/common/categoryCardList';
 import DownloadSection from 'Components/desktop/downloadSection';
@@ -241,7 +247,7 @@ const mapStateToProps = (state, ownProps) => {
 	const { lang } = query;
 	const cityCode = getApiString(ownProps.router.query.city);
 	const categoryIds =
-		StateUtils.getSuperCategoryIdsByCityCode(state, cityCode) || new List();
+		getSuperCategoryIdsByCityCode(state, cityCode) || new List();
 	const cityDisplayName = state.getIn([
 		'city',
 		'citiesMap',
@@ -260,14 +266,14 @@ const mapStateToProps = (state, ownProps) => {
 		location,
 		lang,
 		query,
-		citiesMap: StateUtils.getCitiesMap(state),
+		citiesMap: getCitiesMap(state),
 		categoryIds,
-		categoryMap: StateUtils.getCategoryMap(state) || new Map({}),
-		isDigitalExperienceCity: StateUtils.isDigitalExperienceCity(state),
+		categoryMap: getCategoryMap(state) || new Map({}),
+		isDigitalExperienceCity: isDigitalExperienceCity(state),
 		cityCode,
 		cityDisplayName,
 		recommendedProductIds,
-		host: StateUtils.getHost(state),
+		host: getHost(state),
 	};
 };
 

@@ -7,7 +7,7 @@ import {
 	triggerBookingRequestMail,
 } from 'Utils/conciergeUtils';
 import { openChat } from 'Utils/chatUtils';
-import StateUtils from 'Utils/stateUtils';
+import { getCurrentCity, getProduct, getBooking } from 'Utils/stateUtils';
 import EmbedSvg from '../common/embedSVG';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
@@ -95,9 +95,9 @@ class ConciergeOnRequestElements extends React.Component {
 }
 
 const mapStateToProps = (state, ownProps) => ({
-	currentCity: StateUtils.getCurrentCity(state),
-	product: StateUtils.getProduct(state, ownProps.router.query.id),
-	booking: StateUtils.getBooking(state, ownProps.router.query.id),
+	currentCity: getCurrentCity(state),
+	product: getProduct(state, ownProps.router.query.id),
+	booking: getBooking(state, ownProps.router.query.id),
 });
 
 const ConciergeOnRequest = withRouter(

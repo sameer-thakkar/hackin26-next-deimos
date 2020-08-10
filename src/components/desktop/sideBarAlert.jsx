@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { checkEmail } from 'Utils/validationUtils';
-import LocalStoreUtils from 'Utils/localStoreUtils';
+import { read, write } from 'Utils/localStoreUtils';
 import EmbedSvg from '../common/embedSVG';
 import { updateUserAttributes } from 'Actions/user';
 import { strings } from 'Constants/strings';
@@ -35,7 +35,7 @@ class SideBarAlert extends React.Component {
 		this.setState({ email: e.target.value, hasShake: false });
 	};
 
-	hasAlreadySubscribed = () => LocalStoreUtils.read(this.key);
+	hasAlreadySubscribed = () => read(this.key);
 
 	sendAnalyticsEvent = ({ alertEmail }) => {
 		// Note: Alert email is different from user identify email
@@ -57,7 +57,7 @@ class SideBarAlert extends React.Component {
 			});
 			this.sendAnalyticsEvent({ alertEmail: this.state.email });
 			window.setTimeout(() => {
-				LocalStoreUtils.write(this.key, true);
+				write(this.key, true);
 			}, 1000);
 		} else {
 			this.setState({ hasShake: true });

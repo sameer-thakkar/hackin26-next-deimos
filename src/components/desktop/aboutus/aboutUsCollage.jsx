@@ -1,6 +1,6 @@
 import React from 'react';
-import ImageUtils from 'Utils/imageUtils';
-import Modal from 'Utils/modalUtils';
+import { getImgixCarouselImageUrl } from 'Utils/imageUtils';
+import { showModal } from 'Utils/modalUtils';
 
 const AboutUsCollage = () => (
 	<div className='collage-wrapper'>
@@ -8,14 +8,14 @@ const AboutUsCollage = () => (
 			<div
 				className='collage-img half-width'
 				style={{
-					backgroundImage: `url(${ImageUtils.getImgixCarouselImageUrl(
+					backgroundImage: `url(${getImgixCarouselImageUrl(
 						'https://cdn-imgix.headout.com/assets/images/office/12.jpg',
 					)})`,
 				}}
 				onClick={() =>
-					Modal.showModal({
+					showModal({
 						type: 'image',
-						imageUrl: ImageUtils.getImgixCarouselImageUrl(
+						imageUrl: getImgixCarouselImageUrl(
 							'https://cdn-imgix.headout.com/assets/images/office/12.jpg',
 						),
 					})
@@ -24,14 +24,14 @@ const AboutUsCollage = () => (
 			<div
 				className='collage-img half-width'
 				style={{
-					backgroundImage: `url(${ImageUtils.getImgixCarouselImageUrl(
+					backgroundImage: `url(${getImgixCarouselImageUrl(
 						'https://cdn-imgix.headout.com/assets/images/office/11.jpg',
 					)})`,
 				}}
 				onClick={() =>
-					Modal.showModal({
+					showModal({
 						type: 'image',
-						imageUrl: ImageUtils.getImgixCarouselImageUrl(
+						imageUrl: getImgixCarouselImageUrl(
 							'https://cdn-imgix.headout.com/assets/images/office/11.jpg',
 						),
 					})
@@ -40,14 +40,14 @@ const AboutUsCollage = () => (
 			<div
 				className='collage-img rectangle'
 				style={{
-					backgroundImage: `url(${ImageUtils.getImgixCarouselImageUrl(
+					backgroundImage: `url(${getImgixCarouselImageUrl(
 						'https://cdn-imgix.headout.com/assets/images/office/25.jpg',
 					)})`,
 				}}
 				onClick={() =>
-					Modal.showModal({
+					showModal({
 						type: 'image',
-						imageUrl: ImageUtils.getImgixCarouselImageUrl(
+						imageUrl: getImgixCarouselImageUrl(
 							'https://cdn-imgix.headout.com/assets/images/office/25.jpg',
 						),
 					})
@@ -60,14 +60,14 @@ const AboutUsCollage = () => (
 			<div
 				className='collage-img'
 				style={{
-					backgroundImage: `url(${ImageUtils.getImgixCarouselImageUrl(
+					backgroundImage: `url(${getImgixCarouselImageUrl(
 						'https://cdn-imgix.headout.com/assets/images/office/21.jpg',
 					)})`,
 				}}
 				onClick={() =>
-					Modal.showModal({
+					showModal({
 						type: 'image',
-						imageUrl: ImageUtils.getImgixCarouselImageUrl(
+						imageUrl: getImgixCarouselImageUrl(
 							'https://cdn-imgix.headout.com/assets/images/office/21.jpg',
 						),
 					})
@@ -80,14 +80,14 @@ const AboutUsCollage = () => (
 			<div
 				className='collage-img'
 				style={{
-					backgroundImage: `url(${ImageUtils.getImgixCarouselImageUrl(
+					backgroundImage: `url(${getImgixCarouselImageUrl(
 						'https://cdn-imgix.headout.com/assets/images/office/8.jpg',
 					)})`,
 				}}
 				onClick={() =>
-					Modal.showModal({
+					showModal({
 						type: 'image',
-						imageUrl: ImageUtils.getImgixCarouselImageUrl(
+						imageUrl: getImgixCarouselImageUrl(
 							'https://cdn-imgix.headout.com/assets/images/office/8.jpg',
 						),
 					})
@@ -96,14 +96,14 @@ const AboutUsCollage = () => (
 			<div
 				className='collage-img'
 				style={{
-					backgroundImage: `url(${ImageUtils.getImgixCarouselImageUrl(
+					backgroundImage: `url(${getImgixCarouselImageUrl(
 						'https://cdn-imgix.headout.com/assets/images/office/9.jpg',
 					)})`,
 				}}
 				onClick={() =>
-					Modal.showModal({
+					showModal({
 						type: 'image',
-						imageUrl: ImageUtils.getImgixCarouselImageUrl(
+						imageUrl: getImgixCarouselImageUrl(
 							'https://cdn-imgix.headout.com/assets/images/office/9.jpg',
 						),
 					})

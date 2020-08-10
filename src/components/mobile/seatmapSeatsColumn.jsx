@@ -4,7 +4,7 @@ import SeatmapSeatDetails from './seatmapSeatDetails';
 import Conditional from '../common/conditional';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
-import SeatmapUtils from 'Utils/seatmapUtils';
+import { getOrderedSeatSelection } from 'Utils/seatmapUtils';
 
 class SeatmapSeatsColumn extends React.Component {
 	static propTypes = {
@@ -76,7 +76,7 @@ class SeatmapSeatsColumn extends React.Component {
 			? [this.state.peekSeat]
 			: previousSelectedSeats;
 		const { invalidBookableFromSelectedSeats } = this.props;
-		const orderedSeatSelection = SeatmapUtils.getOrderedSeatSelection(
+		const orderedSeatSelection = getOrderedSeatSelection(
 			seats,
 			invalidBookableFromSelectedSeats,
 		);

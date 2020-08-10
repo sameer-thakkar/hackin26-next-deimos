@@ -1,4 +1,4 @@
-import LogUtils from './logUtils';
+import { error } from './logUtils';
 import { SALES_TRACKER_ID } from 'Constants/constants';
 import { loadChat } from './chatUtils';
 
@@ -23,7 +23,7 @@ export default (id, amount, isMobile) => {
 			);
 		}
 	} catch (error) {
-		LogUtils.error('LiveChat sales tracker error:', error);
+		error('LiveChat sales tracker error:', error);
 	}
 	/* eslint-enable */
 };

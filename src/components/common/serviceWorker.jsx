@@ -1,12 +1,12 @@
 import React from 'react';
-import LogUtils from 'Utils/logUtils';
-import EnvUtils from 'Utils/envUtils';
+import { log } from 'Utils/logUtils';
+import { isDevelopmentEnvironment } from 'Utils/envUtils';
 
 /* eslint-disable */
 
 class ServiceWorker extends React.Component {
 	componentDidMount() {
-		if (EnvUtils.isDevelopmentEnvironment()) {
+		if (isDevelopmentEnvironment()) {
 			return;
 		}
 		setTimeout(() => {
@@ -29,17 +29,17 @@ class ServiceWorker extends React.Component {
 										if (
 											navigator.serviceWorker.controller
 										) {
-											LogUtils.log(
+											log(
 												'New or updated content is available.',
 											);
 										} else {
-											LogUtils.log(
+											log(
 												'Content is now available offline!',
 											);
 										}
 										break;
 									case 'redundant':
-										LogUtils.log(
+										log(
 											'The installing service worker became redundant.',
 										);
 										break;
@@ -50,17 +50,11 @@ class ServiceWorker extends React.Component {
 						};
 					},
 					err => {
-						LogUtils.log(
-							'ServiceWorker registration failed: ',
-							err,
-						);
+						log('ServiceWorker registration failed: ', err);
 					},
 				)
 				.catch(e => {
-					LogUtils.log(
-						'Error during service worker registration:',
-						e,
-					);
+					log('Error during service worker registration:', e);
 				});
 		}
 	};

@@ -6,8 +6,18 @@ import CategoryPageDesktop from 'Containers/desktop/tourListPage';
 import CategoryPageMobile from 'Containers/mobile/tourListPage';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
-import CategoryUtils from 'Utils/categoryUtils';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getCityCode,
+	getCategory as getCategoryfromCategoryUtils,
+	getCategoryUrl,
+	isSuperCategory as isSuperCategoryfromCategoryUtils,
+	getApiQuery,
+	getParams,
+} from 'Utils/categoryUtils';
+import {
+	getCitiesMap,
+	getCategory as getCategoryfromStateUtils,
+} from 'Utils/stateUtils';
 import {
 	getCurrentUrl,
 	getLocationObjectFromRouter,
@@ -69,11 +79,11 @@ CategoryPage.getInitialProps = async ({
 			}),
 		);
 	}
-	const cityCode = CategoryUtils.getCityCode({ store, location, params });
+	const cityCode = getCityCode({ store, location, params });
 	const currentBaseUrl = href;
 	const currentQuery = fromJS(getQueryObject(location));
 	if (categoryId) {
-		const category = CategoryUtils.getCategory({
+		const category = getCategoryfromCategoryUtils({
 			store,
 			location,
 			params,
@@ -93,11 +103,11 @@ CategoryPage.getInitialProps = async ({
 		const correctQueryString = getStringifiedQueryFromObject(
 			correctQuery.toJS(),
 		);
-		const correctBaseUrl = CategoryUtils.getCategoryUrl({
+		const correctBaseUrl = getCategoryUrl({
 			category,
 			paramLang: params.lang,
 		});
-		const correctUrl = `${CategoryUtils.getCategoryUrl({
+		const correctUrl = `${getCategoryUrl({
 			category,
 			paramLang: params.lang,
 		})}${correctQueryString.length > 0 ? '?' : ''}${correctQueryString}`;
@@ -116,11 +126,11 @@ CategoryPage.getInitialProps = async ({
 		}),
 	);
 	const state = store.getState();
-	const citiesMap = StateUtils.getCitiesMap(state);
+	const citiesMap = getCitiesMap(state);
 	if (!citiesMap.get(cityCode)) return renderError(res, 404);
 
 	/* PreRender Server Functions */
-	const currentCityCode = CategoryUtils.getCityCode({
+	const currentCityCode = getCityCode({
 		store,
 		location,
 		params,
@@ -141,7 +151,7 @@ CategoryPage.getInitialProps = async ({
 			);
 		}
 	}
-	const isSuperCategory = CategoryUtils.isSuperCategory({
+	const isSuperCategory = isSuperCategoryfromCategoryUtils({
 		store,
 		location,
 		params,
@@ -161,7 +171,7 @@ CategoryPage.getInitialProps = async ({
 				store.dispatch(
 					fetchProductList({
 						cityCode,
-						params: CategoryUtils.getApiQuery({
+						params: getApiQuery({
 							store,
 							location,
 							params,
@@ -185,8 +195,8 @@ CategoryPage.getInitialProps = async ({
 				store.dispatch(
 					fetchProductList({
 						cityCode,
-						params: CategoryUtils.getParams(
-							StateUtils.getCategory(
+						params: getParams(
+							getCategoryfromStateUtils(
 								store.getState(),
 								categoryId,
 							),
@@ -198,7 +208,7 @@ CategoryPage.getInitialProps = async ({
 			);
 		}
 	} else {
-		const queryParams = CategoryUtils.getApiQuery({
+		const queryParams = getApiQuery({
 			store,
 			location,
 			params,

@@ -1,5 +1,5 @@
 import fetch from 'Utils/fetchWrapper';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 import { notify } from 'Components/common/notify';
 
@@ -9,6 +9,6 @@ export const pingSession = () => (_dispatch, _getState) => {
 
 	return fetch(url).catch(err => {
 		notify.showNetworkError(err);
-		LogUtils.error(err);
+		error(err);
 	});
 };

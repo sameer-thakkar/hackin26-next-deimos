@@ -2,15 +2,22 @@ import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import { getPostRequest } from 'Utils/fetchUtils';
 import { THUNK_ERROR_CODES, THUNK_ERROR_TYPES } from 'Constants/constants';
 import fetch from 'Utils/fetchWrapper';
-import LogUtils from 'Utils/logUtils';
+import { log } from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
-import BookingUtils from 'Utils/bookingUtils';
+import {
+	updateBookingDateTimezone,
+	getAMBookingDetails as getAMBookingDetailsfromBookingUtils,
+} from 'Utils/bookingUtils';
 import { notify } from 'Components/common/notify';
-import SeatmapUtils from 'Utils/seatmapUtils';
+import { getAMBookingDetails as getAMBookingDetailsfromSeatmapUtils } from 'Utils/seatmapUtils';
 import { fetchedBreakup, fetchingBreakup } from 'Actions/breakup';
 import { setThunkErrorByCategory } from 'Actions/thunkErrors';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
-import StateUtils from 'Utils/stateUtils';
+import {
+	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
+	getCurrentCityTimeZone,
+	getOriginalPricingObject,
+} from 'Utils/stateUtils';
 
 export const fetchBreakup = ({
 	id,
@@ -20,20 +27,20 @@ export const fetchBreakup = ({
 }) => (dispatch, getState) => {
 	const promoCode = booking.getIn(['promoObject', 'promoCode']);
 	dispatch(fetchingBreakup({ id, promoCode }));
-	const isDigitalExperienceCity = StateUtils.isDigitalExperienceCity(
+	const isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
 		getState(),
 	);
-	const originalTimezone = StateUtils.getCurrentCityTimeZone(getState());
+	const originalTimezone = getCurrentCityTimeZone(getState());
 	const finalBooking = isDigitalExperienceCity
-		? BookingUtils.updateBookingDateTimezone({
+		? updateBookingDateTimezone({
 				booking,
 				targetTimezone: originalTimezone,
 		  })
 		: booking;
 	const finalPricing = isDigitalExperienceCity
-		? StateUtils.getOriginalPricingObject(getState(), id)
+		? getOriginalPricingObject(getState(), id)
 		: pricing;
-	const bookingDetails = BookingUtils.getAMBookingDetails({
+	const bookingDetails = getAMBookingDetailsfromBookingUtils({
 		booking: finalBooking,
 		pricing: finalPricing,
 		applyingPromo,
@@ -57,7 +64,7 @@ export const fetchBreakup = ({
 				);
 			}
 
-			LogUtils.log(err);
+			log(err);
 			notify.showNetworkError(err);
 			dispatch(decrementAPICount());
 		});
@@ -66,7 +73,7 @@ export const fetchBreakup = ({
 export const fetchSeatmapBreakup = ({ id, booking, pricing }) => dispatch => {
 	const promoCode = booking.getIn(['promoObject', 'promoCode']);
 	dispatch(fetchingBreakup({ id, promoCode }));
-	const bookingDetails = SeatmapUtils.getAMBookingDetails({
+	const bookingDetails = getAMBookingDetailsfromSeatmapUtils({
 		booking,
 		pricing,
 		applyingPromo: true,
@@ -83,7 +90,7 @@ export const fetchSeatmapBreakup = ({ id, booking, pricing }) => dispatch => {
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
-			LogUtils.log(err);
+			log(err);
 			dispatch(decrementAPICount());
 			notify.showNetworkError(err);
 		});

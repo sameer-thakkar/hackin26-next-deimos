@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import CategoryUtils from 'Utils/categoryUtils';
+import { getCategoryUrl } from 'Utils/categoryUtils';
 import HeaderCategoryLeaf from './headerCategoryLeaf';
 import EmbedSvg from './embedSVG';
 import Conditional from './conditional';
@@ -30,7 +30,7 @@ class HeaderCategoryNode extends React.PureComponent {
 		if (hideLeaves) return null;
 		return leafCategories.map((d, i) => (
 			<HeaderCategoryLeaf
-				to={CategoryUtils.getCategoryUrl({ category: d, paramLang })}
+				to={getCategoryUrl({ category: d, paramLang })}
 				key={i}
 				href={`${paramLang ? '/[lang]' : ''}/category/[id]/[...slug]`}
 				rel='nofollow'
@@ -41,7 +41,7 @@ class HeaderCategoryNode extends React.PureComponent {
 	render() {
 		const { nodeCategory, hideLeaves, moreCount, paramLang } = this.props;
 		const { displayName, childrenIds } = nodeCategory;
-		const categoryLink = CategoryUtils.getCategoryUrl({
+		const categoryLink = getCategoryUrl({
 			category: nodeCategory,
 			paramLang,
 		});

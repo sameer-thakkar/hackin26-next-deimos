@@ -8,8 +8,12 @@ import NonExperienceConfirmationPage from '../common/nonExperienceConfirmationPa
 import ProductCardList from 'Components/common/productCardList';
 import VoucherConfirmation from 'Components/common/voucherConfirmation';
 import FreeTourSection from 'Components/desktop/freeTourSection';
-import BookingUtils from 'Utils/bookingUtils';
-import StringUtils from 'Utils/stringUtils';
+import {
+	getUserEmailFromUserFields,
+	getNameFromUserFields,
+	updateBookingDateTimezone,
+} from 'Utils/bookingUtils';
+import { getFirstName } from 'Utils/stringUtils';
 import OrderStatusSection from 'Components/desktop/orderStatusSection';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import EmbedSvg from 'Components/common/embedSVG';
@@ -28,7 +32,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import Logo from '../common/logo';
 import CashbackSection from 'Components/common/cashbackSection';
-import CategoryUtils from 'Utils/categoryUtils';
+import { isBroadwayBTTFProduct } from 'Utils/categoryUtils';
 import { List } from 'immutable';
 import PropTypes from 'prop-types';
 import {
@@ -40,7 +44,11 @@ import {
 	SAFETY_BANNERS_TYPE,
 	SORT_TYPE,
 } from 'Constants/constants';
-import ProductUtils from 'Utils/productUtils';
+import {
+	getTourCityCode,
+	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
+	isSafetyDetailsExists,
+} from 'Utils/productUtils';
 import {
 	getProductImage,
 	getStatusText,
@@ -65,7 +73,7 @@ import {
 	getConversionTrackingParameterFromUrl,
 	removePageQuery,
 } from 'Utils/urlUtils';
-import DateUtils from 'Utils/dateUtils';
+import { getLocalTimezone } from 'Utils/dateUtils';
 
 const VoucherAndFreeTourWrapper = styled.div`
 	position: relative;
@@ -185,9 +193,9 @@ class ConfirmationPage extends React.Component {
 		const {
 			bookingResponse: { id: orderId },
 		} = booking;
-		const email = BookingUtils.getUserEmailFromUserFields(booking);
+		const email = getUserEmailFromUserFields(booking);
 		fetchProductList({
-			cityCode: ProductUtils.getTourCityCode(product),
+			cityCode: getTourCityCode(product),
 			params: `sort-type=${SORT_TYPE.TRENDING}`,
 		});
 		this.startApiCallTimer(orderId);
@@ -314,15 +322,15 @@ class ConfirmationPage extends React.Component {
 			allTags,
 		} = product;
 		const { bookingLoadedFromApi } = this.state;
-		const isDigitalExperienceProduct = ProductUtils.isDigitalExperienceProduct(
+		const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
 			product,
 		);
-		const targetTimezone = DateUtils.getLocalTimezone();
+		const targetTimezone = getLocalTimezone();
 		const ticketInfo = confirmedTicketInfo || ticketDeliveryInfo;
 		const { id, userFields, bookingResponse, stage } = booking;
-		const name = BookingUtils.getNameFromUserFields({ userFields });
-		const userName = StringUtils.getFirstName(name);
-		const email = BookingUtils.getUserEmailFromUserFields({ userFields });
+		const name = getNameFromUserFields({ userFields });
+		const userName = getFirstName(name);
+		const email = getUserEmailFromUserFields({ userFields });
 		const { phoneNumber } = currentCity;
 		const imageNumber = 1;
 		const {
@@ -331,7 +339,7 @@ class ConfirmationPage extends React.Component {
 			status: bookingStatus,
 		} = bookingResponse;
 		const disableTranslate = shouldDisableTranslate({ product, params });
-		const isBroadwayProduct = CategoryUtils.isBroadwayBTTFProduct(id);
+		const isBroadwayProduct = isBroadwayBTTFProduct(id);
 		if (showNonExperiencesConfirmationPage(productTags)) {
 			if (user && isSelfCreditProduct) {
 				Router.replace(
@@ -389,13 +397,11 @@ class ConfirmationPage extends React.Component {
 								booking={
 									isDigitalExperienceProduct &&
 									bookingLoadedFromApi
-										? BookingUtils.updateBookingDateTimezone(
-												{
-													booking,
-													originalTimezone,
-													targetTimezone,
-												},
-										  )
+										? updateBookingDateTimezone({
+												booking,
+												originalTimezone,
+												targetTimezone,
+										  })
 										: booking
 								}
 								product={product}
@@ -438,9 +444,7 @@ class ConfirmationPage extends React.Component {
 								</div>
 							</Conditional>
 						</div>
-						<Conditional
-							if={ProductUtils.isSafetyDetailsExists(allTags)}
-						>
+						<Conditional if={isSafetyDetailsExists(allTags)}>
 							<div className='safe-banner-wrapper'>
 								<SafeBanner
 									type={SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE}

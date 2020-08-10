@@ -4,8 +4,12 @@ import {
 	INFORMATION_BANNER_TYPE,
 	PRODUCT_TAG_TYPE,
 } from 'Constants/constants';
-import Gen from './gen';
-import ProductUtils from './productUtils';
+import { ifIntersectionBetweenArraysExists } from './gen';
+import {
+	isSelfCreditProduct as isSelfCreditProductfromProductUtils,
+	isGiftCreditProduct as isGiftCreditProductfromProductUtils,
+	isDiscountedFuturesProduct as isDiscountedFuturesProductfromProductUtils,
+} from './productUtils';
 
 const EXCLUDED_PRODUCT_TAGS = {
 	[CHECKOUT_SECTIONS.PAX_SELECTION]: [
@@ -60,9 +64,13 @@ const EXCLUDED_PRODUCT_TAGS = {
 	],
 };
 export const getCheckoutInfoBannerType = ({ productTags }) => {
-	const isSelfCreditProduct = ProductUtils.isSelfCreditProduct(productTags);
-	const isGiftCreditProduct = ProductUtils.isGiftCreditProduct(productTags);
-	const isDiscountedFuturesProduct = ProductUtils.isDiscountedFuturesProduct(
+	const isSelfCreditProduct = isSelfCreditProductfromProductUtils(
+		productTags,
+	);
+	const isGiftCreditProduct = isGiftCreditProductfromProductUtils(
+		productTags,
+	);
+	const isDiscountedFuturesProduct = isDiscountedFuturesProductfromProductUtils(
 		productTags,
 	);
 
@@ -78,7 +86,7 @@ export const getCheckoutInfoBannerType = ({ productTags }) => {
 };
 
 export const ifProductHaveValidTags = (productTags, excludedProductTags) =>
-	!Gen.ifIntersectionBetweenArraysExists(productTags, excludedProductTags);
+	!ifIntersectionBetweenArraysExists(productTags, excludedProductTags);
 
 export const getExcludedProductTagsForType = type =>
 	EXCLUDED_PRODUCT_TAGS[type];

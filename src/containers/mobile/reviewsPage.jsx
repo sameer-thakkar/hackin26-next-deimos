@@ -2,9 +2,9 @@ import React from 'react';
 import Link from 'next/link';
 import ReviewsPageBase, { connectReviewsPage } from '../common/reviewsPage';
 import ReviewSection from 'Components/mobile/reviewSection';
-import ReviewUtils from 'Utils/reviewUtils';
+import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import PageLoader from 'Components/common/pageLoader';
-import ProductUtils from 'Utils/productUtils';
+import { getCanonicalURL } from 'Utils/productUtils';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -12,7 +12,7 @@ import HelmetUtilities from 'Utils/helmetUtils';
 class ReviewsPageElements extends ReviewsPageBase {
 	constructor(props, context) {
 		super(props, context);
-		this.userReviews = ReviewUtils.getReviewsWithImageUrls(
+		this.userReviews = getReviewsWithImageUrls(
 			props.product.get('id'),
 			props.reviews,
 		);
@@ -43,7 +43,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 			averageRating,
 			ratingsSplit,
 		} = reviewsDetails;
-		const productLink = ProductUtils.getCanonicalURL({
+		const productLink = getCanonicalURL({
 			product,
 			paramLang: params.lang,
 			relative: true,

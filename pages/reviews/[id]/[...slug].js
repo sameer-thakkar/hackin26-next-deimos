@@ -13,7 +13,7 @@ import {
 	getCurrentUrl,
 	getLocationObjectFromRouter,
 } from 'Utils/urlUtils';
-import LogUtils from 'Utils/logUtils';
+import { log } from 'Utils/logUtils';
 /* Redux Store/Thunks */
 import { changeCity } from 'Actions/city';
 import { fetchCities } from 'Thunks/city';
@@ -70,7 +70,7 @@ ReviewsPageElements.getInitialProps = async ({
 			if (computedUrl !== url) {
 				redirectTo(res, computedUrl);
 			}
-			LogUtils.log(computedUrl, url);
+			log(computedUrl, url);
 		})
 		.catch(err => {
 			if (err && err.status === 404) {

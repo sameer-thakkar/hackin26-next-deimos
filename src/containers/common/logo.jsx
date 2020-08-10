@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { useRouter } from 'next/router';
 import { connect } from 'react-redux';
-import StateUtils, { getDomainLogoConfig } from 'Utils/stateUtils';
+import { getHost, getCurrentPage, getDomainLogoConfig } from 'Utils/stateUtils';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import LinkWrapper from 'Components/common/linkWrapper';
@@ -87,8 +87,8 @@ LogoSection.propTypes = {
 };
 
 const mapStateToProps = state => ({
-	host: StateUtils.getHost(state),
-	currentPage: StateUtils.getCurrentPage(state),
+	host: getHost(state),
+	currentPage: getCurrentPage(state),
 	logo: getDomainLogoConfig(state),
 });
 

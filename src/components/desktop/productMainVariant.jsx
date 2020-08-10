@@ -3,7 +3,7 @@ import Router from 'next/router';
 import ProductMainVariantBase from '../common/productMainVariant';
 import VariantTimeSelection from './variantTimeSelection';
 import DatePickerSmall from '../common/datePickerSmall';
-import DateUtils from 'Utils/dateUtils';
+import { format, localDateToJsDate } from 'Utils/dateUtils';
 import EmbedSvg from '../common/embedSVG';
 import FilterTime from './filterTime';
 import Logo from 'Containers/common/logo';
@@ -60,10 +60,8 @@ class ProductMainVariant extends ProductMainVariantBase {
 								{' '}
 								{/* Note: Disbale date edit for Flexi Non Flexi split */}
 								<span className='selected-date'>
-									{DateUtils.format(
-										DateUtils.localDateToJsDate(
-											selectedDate,
-										),
+									{format(
+										localDateToJsDate(selectedDate),
 										'dddd, mmmm d',
 									)}
 								</span>

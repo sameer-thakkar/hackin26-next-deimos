@@ -2,7 +2,7 @@ import { ActionTypes } from 'Actions/actions';
 import { DATA_SOURCE_TYPE, QUERY_PARAM } from 'Constants/constants';
 import { changePageQuery, getSanitizedPaxQuery } from 'Utils/urlUtils';
 import { hasValidPax } from 'Utils/bookingFlowUtils';
-import LocalStore from 'Utils/localStoreUtils';
+import { write } from 'Utils/localStoreUtils';
 
 export const resetBookingStore = ({ id }) => ({
 	id: String(id),
@@ -17,7 +17,7 @@ export const setBookingLang = ({ id, lang }) => ({
 
 export const setBookingDate = ({ id, date }, changeQuery = true) => {
 	if (changeQuery && date) {
-		LocalStore.write('dateQuery', date);
+		write('dateQuery', date);
 		changePageQuery({ [QUERY_PARAM.DATE]: date }, false);
 	}
 	return {
@@ -28,7 +28,7 @@ export const setBookingDate = ({ id, date }, changeQuery = true) => {
 };
 
 export const setBookingTime = ({ id, time }, changeQuery = true) => {
-	LocalStore.write('timeQuery', time);
+	write('timeQuery', time);
 	if (changeQuery && time) {
 		changePageQuery({ [QUERY_PARAM.TIME]: time }, false);
 	}

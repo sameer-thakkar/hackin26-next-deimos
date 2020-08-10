@@ -1,9 +1,14 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import Router, {withRouter} from 'next/router';
+import Router, { withRouter } from 'next/router';
 import { List } from 'immutable';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getOrdersList,
+	getIsFetchingOrdersList,
+	getPrevPage,
+	getCitiesMap,
+} from 'Utils/stateUtils';
 import { PAGE_TYPE, PROFILE_PAGE_TAB } from 'Constants/constants';
 import { changePage } from 'Actions/page';
 import OrderCard from 'Components/desktop/orderCard';
@@ -45,8 +50,8 @@ class BookingsPageElements extends React.Component {
 				PROFILE_PAGE_TAB.BOOKING
 			}?tab=${this.getActiveTab()}&orderId=${orderId}`,
 			{
-				shallow: true
-			}
+				shallow: true,
+			},
 		);
 		window.setTimeout(() => this.scrollToCard(orderId), 10);
 	};
@@ -65,8 +70,8 @@ class BookingsPageElements extends React.Component {
 				PROFILE_PAGE_TAB.BOOKING
 			}?tab=${this.getActiveTab()}`,
 			{
-				shallow: true
-			}
+				shallow: true,
+			},
 		);
 		window.setTimeout(() => this.scrollToCard(orderId), 10);
 	};
@@ -109,7 +114,13 @@ class BookingsPageElements extends React.Component {
 	);
 
 	getBookingsListHTML = () => {
-		const { orderStatus, isFetchingOrderStatus, citiesMap, location, router } = this.props;
+		const {
+			orderStatus,
+			isFetchingOrderStatus,
+			citiesMap,
+			location,
+			router,
+		} = this.props;
 		const loaded = !isFetchingOrderStatus && orderStatus;
 		const activeTab = this.getActiveTab().toLowerCase() || null;
 		if (!loaded) {
@@ -167,8 +178,8 @@ class BookingsPageElements extends React.Component {
 				PROFILE_PAGE_TAB.BOOKING
 			}?tab=${CARD_TYPES.UPCOMING}`,
 			{
-				shallow: true
-			}
+				shallow: true,
+			},
 		);
 	};
 
@@ -184,15 +195,17 @@ class BookingsPageElements extends React.Component {
 			}`,
 			`${lang ? `/${lang}` : ''}/profile/${
 				PROFILE_PAGE_TAB.BOOKING
-			}?tab=${CARD_TYPES.PREVIOUS}`,{
-				shallow: true
-			}
+			}?tab=${CARD_TYPES.PREVIOUS}`,
+			{
+				shallow: true,
+			},
 		);
 	};
 
 	scrollToCard = orderId => {
 		const domElement = document.querySelector(`#order-id-${orderId}`);
-		domElement && domElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+		domElement &&
+			domElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
 	};
 
 	bookingPageSvg = require('Static/svg/desktop/booking-page.svg');
@@ -262,10 +275,10 @@ class BookingsPageElements extends React.Component {
 }
 
 const mapStateToProps = state => ({
-	orderStatus: StateUtils.getOrdersList(state),
-	isFetchingOrderStatus: StateUtils.getIsFetchingOrdersList(state),
-	prevPage: StateUtils.getPrevPage(state),
-	citiesMap: StateUtils.getCitiesMap(state),
+	orderStatus: getOrdersList(state),
+	isFetchingOrderStatus: getIsFetchingOrdersList(state),
+	prevPage: getPrevPage(state),
+	citiesMap: getCitiesMap(state),
 });
 
 const mapDispatchToProps = dispatch => ({

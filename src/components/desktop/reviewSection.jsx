@@ -3,7 +3,7 @@ import { OrderedMap } from 'immutable';
 import Link from 'next/link';
 import PropTypes from 'prop-types';
 import ReviewElement from './reviewElement';
-import ProductUtils from 'Utils/productUtils';
+import { getReviewsPageUrl } from 'Utils/productUtils';
 import Conditional from '../common/conditional';
 import RatingBar from './ratingBar';
 import Rating from '../common/rating';
@@ -81,7 +81,7 @@ export default class ReviewSection extends React.PureComponent {
 		));
 		const totalReviews =
 			this.props.totalReviews || this.props.userReviews.size;
-		const reviewsPageUrl = ProductUtils.getReviewsPageUrl({
+		const reviewsPageUrl = getReviewsPageUrl({
 			product,
 			paramLang: params.lang,
 		});

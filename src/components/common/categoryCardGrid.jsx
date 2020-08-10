@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import CategoryCard from './categoryCard';
-import CategoryUtils from 'Utils/categoryUtils';
+import { getCategoryUrl } from 'Utils/categoryUtils';
 import { trackEvent } from 'Utils/analytics';
 import { SEARCH_ENTITY_TYPE, SEARCH_EVENT } from 'Constants/constants';
 
@@ -13,7 +13,7 @@ const CategoryCardGrid = ({ categories, appendParams }) => (
 					title={category.get('displayName')}
 					imageURL={category.get('cardImageUrl')}
 					key={index}
-					clickUrl={`${CategoryUtils.getCategoryUrl({
+					clickUrl={`${getCategoryUrl({
 						category,
 					})}?${appendParams || ''}`}
 					clickEvent={() => {

@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import EmbedSvg from '../common/embedSVG';
-import ClipboardUtils from 'Utils/clipboardUtils';
+import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
 
@@ -48,9 +48,7 @@ class ShareExperience extends React.Component {
 						<a
 							className='one-item'
 							onClick={() =>
-								ClipboardUtils.copyTextToClipboard(
-									this.props.shareUrl,
-								)
+								copyTextToClipboard(this.props.shareUrl)
 							}
 						>
 							<EmbedSvg path={this.svg} symbolID='copy-icon' />

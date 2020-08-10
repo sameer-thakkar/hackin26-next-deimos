@@ -4,13 +4,16 @@ import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import { withRouter } from 'next/router';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/tourListPage';
-import CategoryUtils from 'Utils/categoryUtils';
+import {
+	isCustomHtmlExperimentApplicable,
+	isCustomHtmlApplicable,
+} from 'Utils/categoryUtils';
 import PageLoader from 'Components/common/pageLoader';
 import { SuperCategoryPage } from './superCategoryPage';
 import { CategoryPage } from './categoryPage';
 import CustomLandingPage from '../desktop/tourListPage';
 import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
-import LocalStore from 'Utils/localStoreUtils';
+import { write } from 'Utils/localStoreUtils';
 
 class TourListPageElements extends React.Component {
 	static propTypes = {
@@ -43,19 +46,14 @@ class TourListPageElements extends React.Component {
 		const { categoryId, cookies, params, isBot } = this.props;
 		const { lang = 'en' } = params;
 		if (
-			CategoryUtils.isCustomHtmlExperimentApplicable(
-				categoryId,
-				cookies,
-				lang,
-				isBot,
-			)
+			isCustomHtmlExperimentApplicable(categoryId, cookies, lang, isBot)
 		) {
 			this.experimentType = 'CUSTOM_LANDING_PAGE_EXPERIMENT';
 			this.variantName = getABTestingVariant(
 				this.experimentType,
 				cookies,
 			);
-			LocalStore.write('customHtmlExperimentVariant', this.variantName);
+			write('customHtmlExperimentVariant', this.variantName);
 		}
 	}
 
@@ -72,7 +70,7 @@ class TourListPageElements extends React.Component {
 		const { lang = 'en' } = params;
 
 		const showCustomLP =
-			CategoryUtils.isCustomHtmlApplicable(categoryId, cookies, lang) &&
+			isCustomHtmlApplicable(categoryId, cookies, lang) &&
 			this.variantName === 'SHOW';
 
 		if (showCustomLP) {

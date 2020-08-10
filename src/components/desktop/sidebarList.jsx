@@ -7,8 +7,8 @@ import {
 	getLocationObjectFromRouter,
 	getWebPathString,
 } from 'Utils/urlUtils';
-import StateUtils from 'Utils/stateUtils';
-import CategoryUtils from 'Utils/categoryUtils';
+import { getCategoriesMap, getCategoryIds } from 'Utils/stateUtils';
+import { getCategoryUrl } from 'Utils/categoryUtils';
 import Sidebar from '../common/sidebar';
 import { strings } from 'Constants/strings';
 import { SORT_TYPE } from 'Constants/constants';
@@ -38,7 +38,7 @@ class SidebarListElements extends React.PureComponent {
 	getSidebarSuggestedCollections = () =>
 		this.props.categories.toArray().map(category => ({
 			displayText: category.get('displayName'),
-			clickUrl: `${CategoryUtils.getCategoryUrl({ category })}`,
+			clickUrl: `${getCategoryUrl({ category })}`,
 		}));
 
 	render() {
@@ -75,8 +75,8 @@ const mapStateToProps = (state, ownProps) => {
 	);
 	const currentPageUrl = `${location.pathname}${location.search}`;
 	const cityCode = getApiString(ownProps.router.query.city);
-	const categoriesMap = StateUtils.getCategoriesMap(state);
-	const categoryIds = StateUtils.getCategoryIds(state, cityCode);
+	const categoriesMap = getCategoriesMap(state);
+	const categoryIds = getCategoryIds(state, cityCode);
 	const categories = categoryIds
 		.map(id => categoriesMap.get(String(id)))
 		.filter(x => x !== null);

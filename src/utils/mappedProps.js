@@ -24,9 +24,35 @@ import {
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 import { deleteInvalidSelectedSeat } from 'Actions/seatSelectionValidation';
-import StateUtils from './stateUtils';
-import CardUtils from './cardUtils';
-import ProductUtils from './productUtils';
+import {
+	getBooking,
+	getCurrentCity,
+	getProduct,
+	getCitiesMap,
+	getPricing,
+	getCardCheckFlag,
+	hasAssociatedPaymentGateway as hasAssociatedPaymentGatewayfromStateUtils,
+	getPaymentGateway,
+	getPaymentGatewayType,
+	getPaymentGatewayKey,
+	getUser,
+	getCurrentCurrency,
+	getTicket,
+	getIsFetchingOrderStatusConfirmation,
+	getOrderStatusConfirmation,
+	getHost,
+	isBot as isBotfromStateUtils,
+	getUserGeoLocation,
+	getSelectedSeatsValidationDetails,
+	getProductTags,
+	isSingleVariantDiscountedFuture as isSingleVariantDiscountedFuturefromStateUtils,
+} from './stateUtils';
+import { getCardBin, getCardNumber } from './cardUtils';
+import {
+	isSelfCreditProduct as isSelfCreditProductfromProductUtils,
+	isGiftCreditProduct as isGiftCreditProductfromProductUtils,
+	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
+} from './productUtils';
 import {
 	HEADOUT_SUPPORT_LINE,
 	PAGE_TYPE,
@@ -210,15 +236,15 @@ export const mapStateToProps = (state, ownProps) => {
 		ownProps.router.asPath,
 	);
 	const params = ownProps.router.query;
-	const booking = StateUtils.getBooking(state, id);
+	const booking = getBooking(state, id);
 	const currentCityCode = state.get('city').get('currentCityCode');
-	const currentCityPhoneNumber = StateUtils.getCurrentCity(state)
-		? StateUtils.getCurrentCity(state).get('phoneNumber')
+	const currentCityPhoneNumber = getCurrentCity(state)
+		? getCurrentCity(state).get('phoneNumber')
 		: HEADOUT_SUPPORT_LINE;
 	const currentCity = state.getIn(['city', 'citiesMap', currentCityCode]);
-	const product = StateUtils.getProduct(state, id);
-	const citiesMap = StateUtils.getCitiesMap(state);
-	const pricing = StateUtils.getPricing(state, id);
+	const product = getProduct(state, id);
+	const citiesMap = getCitiesMap(state);
+	const pricing = getPricing(state, id);
 	const seatMap = state.hasIn(['seatMap', Number(id)])
 		? state.getIn(['seatMap', Number(id)])
 		: null;
@@ -231,24 +257,24 @@ export const mapStateToProps = (state, ownProps) => {
 		]) || new List();
 	const isApplePayAvailable = state.getIn(['applePayStore', 'isAvailable']);
 	const paymentCard = state.get('paymentCard');
-	const isCardCheckRequired = StateUtils.getCardCheckFlag(state);
-	const hasAssociatedPaymentGateway = StateUtils.hasAssociatedPaymentGateway(
+	const isCardCheckRequired = getCardCheckFlag(state);
+	const hasAssociatedPaymentGateway = hasAssociatedPaymentGatewayfromStateUtils(
 		state,
-		CardUtils.getCardBin(CardUtils.getCardNumber({ paymentCard })),
+		getCardBin(getCardNumber({ paymentCard })),
 	);
-	const paymentGateway = StateUtils.getPaymentGateway(
+	const paymentGateway = getPaymentGateway(
 		state,
-		CardUtils.getCardBin(CardUtils.getCardNumber({ paymentCard })),
+		getCardBin(getCardNumber({ paymentCard })),
 		isCardCheckRequired,
 		hasAssociatedPaymentGateway,
 	);
-	const paymentGatewayType = StateUtils.getPaymentGatewayType(state);
-	const paymentGatewayKey = StateUtils.getPaymentGatewayKey(state);
+	const paymentGatewayType = getPaymentGatewayType(state);
+	const paymentGatewayKey = getPaymentGatewayKey(state);
 	const seatSVG = state.getIn(['seatSVGs', String(id), 'svg']);
-	const user = StateUtils.getUser(state);
+	const user = getUser(state);
 	const currencies = state.get('currencies');
 	const currencyCode =
-		StateUtils.getCurrentCurrency(state) ||
+		getCurrentCurrency(state) ||
 		state.getIn([
 			'city',
 			'citiesMap',
@@ -257,26 +283,28 @@ export const mapStateToProps = (state, ownProps) => {
 			'currency',
 			'code',
 		]);
-	const tickets = StateUtils.getTicket(state, id);
-	const isFetchingOrderStatusConfirmation = StateUtils.getIsFetchingOrderStatusConfirmation(
+	const tickets = getTicket(state, id);
+	const isFetchingOrderStatusConfirmation = getIsFetchingOrderStatusConfirmation(
 		state,
 	);
-	const orderStatusConfirmation = StateUtils.getOrderStatusConfirmation(
+	const orderStatusConfirmation = getOrderStatusConfirmation(state);
+	const host = getHost(state);
+	const isBot = isBotfromStateUtils(state);
+	const userGeoLocation = getUserGeoLocation(state);
+	const selectedSeatsValidationDetails = getSelectedSeatsValidationDetails(
 		state,
 	);
-	const host = StateUtils.getHost(state);
-	const isBot = StateUtils.isBot(state);
-	const userGeoLocation = StateUtils.getUserGeoLocation(state);
-	const selectedSeatsValidationDetails = StateUtils.getSelectedSeatsValidationDetails(
+	const productTags = getProductTags(state, id, booking).toJS();
+	const isSelfCreditProduct = isSelfCreditProductfromProductUtils(
+		productTags,
+	);
+	const isGiftCreditProduct = isGiftCreditProductfromProductUtils(
+		productTags,
+	);
+	const isSingleVariantDiscountedFuture = isSingleVariantDiscountedFuturefromStateUtils(
 		state,
 	);
-	const productTags = StateUtils.getProductTags(state, id, booking).toJS();
-	const isSelfCreditProduct = ProductUtils.isSelfCreditProduct(productTags);
-	const isGiftCreditProduct = ProductUtils.isGiftCreditProduct(productTags);
-	const isSingleVariantDiscountedFuture = StateUtils.isSingleVariantDiscountedFuture(
-		state,
-	);
-	const isDigitalExperienceProduct = ProductUtils.isDigitalExperienceProduct(
+	const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
 		product,
 	);
 	return {

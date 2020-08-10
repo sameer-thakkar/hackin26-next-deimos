@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import withCookies from 'HOC/withCookies';
 import { connect } from 'react-redux';
 import { getCashbackString } from 'Utils/productUtils';
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import ContentBookButton from '../desktop/contentBookButton';
 import EmbedSvg from './embedSVG';
 import BestPriceGuaranteed from '../desktop/bestPriceGuaranteed';
@@ -36,12 +36,12 @@ const BookButtonCard = ({ product, cookies, showCashbackInfo }) => {
 						</Conditional>
 						<div className='listing-price'>
 							<div className='final-price-text'>
-								{Gen.formatPrice(finalPrice, currency)}
+								{formatPrice(finalPrice, currency)}
 							</div>
 							<Conditional if={originalPrice > finalPrice}>
 								<div className='original-price-text'>
 									Original Price:{' '}
-									{Gen.formatPrice(originalPrice, currency)}
+									{formatPrice(originalPrice, currency)}
 								</div>
 							</Conditional>
 						</div>

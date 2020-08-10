@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import ImageUtils from 'Utils/imageUtils';
+import { getImgixCompressedImageUrl } from 'Utils/imageUtils';
 
 class Gallery extends React.Component {
 	static propTypes = {
@@ -32,7 +32,7 @@ class Gallery extends React.Component {
 					<div
 						className='banner-gallery-image'
 						style={{
-							backgroundImage: `url(${ImageUtils.getImgixCompressedImageUrl(
+							backgroundImage: `url(${getImgixCompressedImageUrl(
 								this.props.imageURLs[i],
 							)})`,
 						}}
@@ -69,11 +69,9 @@ class Gallery extends React.Component {
 					i === 0 ? 'gallery-view-image active' : 'gallery-view-image'
 				}
 				style={{
-					backgroundImage: `url(${ImageUtils.getImgixCompressedImageUrl(
-						url,
-					)})`,
+					backgroundImage: `url(${getImgixCompressedImageUrl(url)})`,
 				}}
-				data-url={ImageUtils.getImgixCompressedImageUrl(url)}
+				data-url={getImgixCompressedImageUrl(url)}
 				key={i}
 				onClick={this.updateGallery}
 			/>
@@ -106,7 +104,7 @@ class Gallery extends React.Component {
 				<div
 					className='banner-image visible'
 					style={{
-						backgroundImage: `url(${ImageUtils.getImgixCompressedImageUrl(
+						backgroundImage: `url(${getImgixCompressedImageUrl(
 							this.props.imageURLs[0],
 						)})`,
 					}}
@@ -128,7 +126,7 @@ class Gallery extends React.Component {
 							<div className='gallery-image-wrapper'>
 								<img
 									className='gallery-image'
-									src={ImageUtils.getImgixCompressedImageUrl(
+									src={getImgixCompressedImageUrl(
 										this.props.imageURLs[0],
 									)}
 									alt=''

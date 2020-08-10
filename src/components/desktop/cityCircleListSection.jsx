@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import CircularList from '../common/circularList';
 import CityCardCircle from '../common/cityCardCircle';
 import { getWebPathString } from 'Utils/urlUtils';
-import EnvUtils from 'Utils/envUtils';
+import { isServer } from 'Utils/envUtils';
 
 import ArrowButtonList from '../common/arrowButtonList';
 
@@ -33,7 +33,7 @@ class CityCircleListSection extends React.PureComponent {
 	}
 	getSettings() {
 		let elementsToShow = 4;
-		if (!EnvUtils.isServer()) {
+		if (!isServer()) {
 			if (document.documentElement.clientWidth >= 1900) {
 				elementsToShow = 5;
 			}

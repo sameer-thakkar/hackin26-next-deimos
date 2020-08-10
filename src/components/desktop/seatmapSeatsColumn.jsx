@@ -4,7 +4,10 @@ import SeatmapSeatDetails from './seatmapSeatDetails';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { getTotalPriceOfSeats } from 'Utils/breakupUtils';
-import SeatmapUtils from 'Utils/seatmapUtils';
+import {
+	getOrderedSeatSelection,
+	getSeatSelectionInfo,
+} from 'Utils/seatmapUtils';
 
 class SeatmapSeatsColumn extends React.Component {
 	static propTypes = {
@@ -25,7 +28,7 @@ class SeatmapSeatsColumn extends React.Component {
 
 	getSeats(seats, currency, onRemoveFunc) {
 		const { invalidBookableFromSelectedSeats } = this.props;
-		const orderedSeatSelection = SeatmapUtils.getOrderedSeatSelection(
+		const orderedSeatSelection = getOrderedSeatSelection(
 			seats,
 			invalidBookableFromSelectedSeats,
 		);
@@ -88,7 +91,7 @@ class SeatmapSeatsColumn extends React.Component {
 		} else if (Object.keys(inventoryMap).length === 0) {
 			showText = strings.VPSM_SEAT_SOLD_OUT;
 		} else {
-			showText = SeatmapUtils.getSeatSelectionInfo(selectedSeats);
+			showText = getSeatSelectionInfo(selectedSeats);
 		}
 		return (
 			<div

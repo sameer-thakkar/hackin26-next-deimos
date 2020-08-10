@@ -1,6 +1,6 @@
 import React from 'react';
 import EmbedSvg from './embedSVG';
-import ImageUtils from 'Utils/imageUtils';
+import { getImgixImageUrl } from 'Utils/imageUtils';
 
 class HeadoutDescription extends React.PureComponent {
 	getDescriptionList() {
@@ -50,11 +50,11 @@ class HeadoutDescription extends React.PureComponent {
 		/>
 	);
 
-	phoneUrl1 = ImageUtils.getImgixImageUrl(
+	phoneUrl1 = getImgixImageUrl(
 		'https://cdn-s3-open.headout.com/referral/mobile4.png',
 	);
 
-	phoneUrl2 = ImageUtils.getImgixImageUrl(
+	phoneUrl2 = getImgixImageUrl(
 		'https://cdn-s3-open.headout.com/referral/mobile5.png',
 	);
 

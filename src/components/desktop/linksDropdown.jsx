@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import CategoryUtils from 'Utils/categoryUtils';
-import Gen from 'Utils/gen';
+import { getCategoryUrl } from 'Utils/categoryUtils';
+import { truncateWithEllipsis } from 'Utils/gen';
 import Conditional from '../common/conditional';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
@@ -32,7 +32,7 @@ class LinksDropdown extends React.PureComponent {
 					href={`${
 						paramLang ? '/[lang]' : ''
 					}/category/[id]/[...slug]`}
-					as={CategoryUtils.getCategoryUrl({
+					as={getCategoryUrl({
 						category: item,
 						paramLang,
 					})}
@@ -46,7 +46,7 @@ class LinksDropdown extends React.PureComponent {
 						onMouseEnter={() => this.onMouseEnter(id)}
 					>
 						<span>
-							{Gen.truncateWithEllipsis({
+							{truncateWithEllipsis({
 								text: item.get('displayName'),
 								limit: 25,
 							})}

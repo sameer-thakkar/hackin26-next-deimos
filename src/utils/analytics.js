@@ -1,5 +1,5 @@
-import EnvUtils from './envUtils';
-import CookieUtils from './cookieUtils';
+import { isServer } from './envUtils';
+import { getCookie } from './cookieUtils';
 import {
 	ANALYTICS_FLOW_TYPE,
 	CUSTOM_DIMENSIONS_KEYS,
@@ -7,18 +7,29 @@ import {
 	PROFILE_TYPE,
 } from 'Constants/constants';
 import defer from './deferUtils';
-import BookingUtils from './bookingUtils';
+import {
+	getNameFromUserFields,
+	getUserEmailFromUserFields,
+	getPhoneNumberFromUserFields,
+	getPriceProfile,
+} from './bookingUtils';
 import { getDiscount, getPricePayable } from './breakupUtils';
-import PromoUtils from './promoUtils';
-import ProductUtils from './productUtils';
-import StringUtils from './stringUtils';
-import LocalStoreUtils from './localStoreUtils';
+import { getAppliedPromoCode } from './promoUtils';
+import {
+	getExtraCharges,
+	getPaxDetails,
+	getProductPropertiesForConversionEvent,
+	getPrimaryCategoryName,
+	getPrimaryCategoryId,
+} from './productUtils';
+import { getFirstLastName } from './stringUtils';
+import { remove, write, read } from './localStoreUtils';
 import SmartLook from 'Components/common/smartLook';
 import { getAnalyticsFlowType } from './bookingFlowUtils';
 
 // This function is the single source of truth to send events to DataLayer
 export const trackEvent = ({ eventName, ...labelProps }) => {
-	if (EnvUtils.isServer()) return;
+	if (isServer()) return;
 	const allProps = {
 		event: eventName,
 		'Is NextJS': true,
@@ -28,7 +39,7 @@ export const trackEvent = ({ eventName, ...labelProps }) => {
 };
 
 export const sendVariableToDataLayer = ({ name, value }) => {
-	if (EnvUtils.isServer() || !window || !window.dataLayer) return;
+	if (isServer() || !window || !window.dataLayer) return;
 	const lastVariableEntry =
 		window.dataLayer[
 			window.dataLayer.map(prop => Object.keys(prop)[0]).lastIndexOf(name)
@@ -56,12 +67,12 @@ export const trackPageView = ({ pageType, ...otherProps }) => {
  *  WARNING: Do not send sessionId. It is auto managed.
  * */
 export const identifyUser = ({ emailId = '', attributes }) => {
-	if (EnvUtils.isServer()) return;
+	if (isServer()) return;
 	// Identify calls should be deferred because they do not rely on context variable (url, path etc.)
 	defer(() => {
 		let traits = {
 			emailId,
-			hsid: CookieUtils.getCookie(HSID_COOKIE_NAME),
+			hsid: getCookie(HSID_COOKIE_NAME),
 		};
 		if (attributes) {
 			let walletCurrencyCode = null;
@@ -107,7 +118,7 @@ export const setUserAttributes = attributes => {
 		phoneCountryName,
 		countryDialCode,
 	} = attributes;
-	const { firstName, lastName } = StringUtils.getFirstLastName(name);
+	const { firstName, lastName } = getFirstLastName(name);
 	const userAttributes = {
 		...(firstName && { we_first_name: firstName }),
 		...(lastName && { we_last_name: lastName }),
@@ -125,9 +136,9 @@ export const setUserAttributes = attributes => {
 export const identifyGuestUser = ({ userFields }) => {
 	if (!userFields) return;
 	const basicUserAttributes = {
-		name: BookingUtils.getNameFromUserFields({ userFields }),
-		email: BookingUtils.getUserEmailFromUserFields({ userFields }),
-		phone: BookingUtils.getPhoneNumberFromUserFields({ userFields }),
+		name: getNameFromUserFields({ userFields }),
+		email: getUserEmailFromUserFields({ userFields }),
+		phone: getPhoneNumberFromUserFields({ userFields }),
 	};
 	// Identify calls should be deferred because they do not rely on context variable (url, path etc.)
 	defer(() => {
@@ -176,7 +187,7 @@ export const trackOrderCompletion = ({
 		getDiscount(breakup) || Number(response.priceCouponDiscount);
 	const orderValue = pricePayable + discount;
 	const orderId = response.id;
-	const priceProfile = BookingUtils.getPriceProfile(pricing, booking);
+	const priceProfile = getPriceProfile(pricing, booking);
 	const { type: profileType } = priceProfile;
 	let flowType = getAnalyticsFlowType(pricing);
 	if (isSelfCreditProduct || isGiftCreditProduct) {
@@ -197,7 +208,7 @@ export const trackOrderFailure = (bookingRequest, error) => {
 	const { booking, pricing } = bookingRequest;
 	const { id, breakup } = booking;
 	const pricePayable = Number(getPricePayable(breakup));
-	const appliedPromoCode = PromoUtils.getAppliedPromoCode(booking) || null;
+	const appliedPromoCode = getAppliedPromoCode(booking) || null;
 	const discount = getDiscount(breakup);
 	const orderValue = pricePayable + discount;
 	const errorCode = error.code;
@@ -214,10 +225,10 @@ export const trackOrderFailure = (bookingRequest, error) => {
 };
 
 export const clearLastVisitedCategoryId = () =>
-	LocalStoreUtils.remove(CUSTOM_DIMENSIONS_KEYS.CATEGORY_ID);
+	remove(CUSTOM_DIMENSIONS_KEYS.CATEGORY_ID);
 
 export const clearLastVisitedCategoryValue = () =>
-	LocalStoreUtils.remove(CUSTOM_DIMENSIONS_KEYS.CATEGORY_NAME);
+	remove(CUSTOM_DIMENSIONS_KEYS.CATEGORY_NAME);
 
 export const trackConversion = ({
 	product,
@@ -228,11 +239,9 @@ export const trackConversion = ({
 	pricePayable,
 }) => {
 	const { breakup } = booking;
-	const extraCharges = breakup ? ProductUtils.getExtraCharges(breakup) : 0;
-	const paxDetails = ProductUtils.getPaxDetails({ booking, pricing });
-	const productProps = ProductUtils.getProductPropertiesForConversionEvent(
-		product,
-	);
+	const extraCharges = breakup ? getExtraCharges(breakup) : 0;
+	const paxDetails = getPaxDetails({ booking, pricing });
+	const productProps = getProductPropertiesForConversionEvent(product);
 	Object.assign(
 		productProps,
 		{
@@ -274,8 +283,8 @@ export const setBookingFlowVariablesInDataLayer = (
 ) => {
 	if (!product || !pricing || !currencyCode) return;
 	const { name: productName } = product;
-	const primaryCategoryName = ProductUtils.getPrimaryCategoryName(product);
-	const primaryCategoryId = ProductUtils.getPrimaryCategoryId(product);
+	const primaryCategoryName = getPrimaryCategoryName(product);
+	const primaryCategoryId = getPrimaryCategoryId(product);
 	sendVariableToDataLayer({
 		name: CUSTOM_DIMENSIONS_KEYS.CURRENCY,
 		value: currencyCode,
@@ -336,12 +345,12 @@ export const setCustomDimensions = values => {
 // Updating Custom Dimension by saving it to local Storage  : Last Visited Category
 export const storeLastVisitedCategory = category => {
 	const { displayName, id } = category;
-	LocalStoreUtils.write(CUSTOM_DIMENSIONS_KEYS.CATEGORY_ID, id);
+	write(CUSTOM_DIMENSIONS_KEYS.CATEGORY_ID, id);
 	sendVariableToDataLayer({
 		name: CUSTOM_DIMENSIONS_KEYS.CATEGORY_ID,
 		value: id,
 	});
-	LocalStoreUtils.write(CUSTOM_DIMENSIONS_KEYS.CATEGORY_NAME, displayName);
+	write(CUSTOM_DIMENSIONS_KEYS.CATEGORY_NAME, displayName);
 	sendVariableToDataLayer({
 		name: CUSTOM_DIMENSIONS_KEYS.CATEGORY_NAME,
 		value: displayName,
@@ -349,10 +358,10 @@ export const storeLastVisitedCategory = category => {
 };
 
 export const getLastVisitedCategoryId = () =>
-	LocalStoreUtils.read(CUSTOM_DIMENSIONS_KEYS.CATEGORY_ID);
+	read(CUSTOM_DIMENSIONS_KEYS.CATEGORY_ID);
 
 export const getLastVisitedCategoryName = () =>
-	LocalStoreUtils.read(CUSTOM_DIMENSIONS_KEYS.CATEGORY_NAME);
+	read(CUSTOM_DIMENSIONS_KEYS.CATEGORY_NAME);
 
 export const getTopProductIds = productIds => {
 	if (productIds) {

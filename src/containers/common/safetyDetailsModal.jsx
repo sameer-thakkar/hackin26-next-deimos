@@ -18,10 +18,16 @@ import {
 	SAFETY_DETAILS_IMAGES,
 } from 'Constants/constants';
 /* Utilities */
-import StateUtils from 'Utils/stateUtils';
-import ImageUtils from 'Utils/imageUtils';
+import {
+	getHost,
+	getSafetyDetailsModalStatus,
+	getProduct,
+	getItineraryProductId,
+	getSafetyDetailsModalType,
+} from 'Utils/stateUtils';
+import { getImgixUrl } from 'Utils/imageUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import ProductUtils from 'Utils/productUtils';
+import { getFilteredSafetyTags } from 'Utils/productUtils';
 /* SVGs */
 import FeedPageSvg from 'Static/svg/feed-page.svg';
 /* Actions */
@@ -206,7 +212,7 @@ class SafetyDetailsModal extends Component {
 							{DESCRIPTION}
 						</SafetyDescription>
 						<SafetyImage
-							src={ImageUtils.getImgixUrl({
+							src={getImgixUrl({
 								url: SAFETY_DETAILS_IMAGES[key],
 								width: 200,
 							})}
@@ -228,7 +234,7 @@ class SafetyDetailsModal extends Component {
 		if (isExperiencePageBanner) {
 			const { allTags, media } = product;
 			if (media) ifMediaImages = media.get('safetyImages').size > 0;
-			tags = ProductUtils.getFilteredSafetyTags(allTags);
+			tags = getFilteredSafetyTags(allTags);
 		}
 		return (
 			<div onClick={this.onOutsideClick}>
@@ -317,16 +323,16 @@ SafetyDetailsModal.propTypes = {
 };
 
 const mapStateToProps = (state, ownProps) => ({
-	host: StateUtils.getHost(state),
+	host: getHost(state),
 	location: ownProps.router,
-	modalStatus: StateUtils.getSafetyDetailsModalStatus(state),
+	modalStatus: getSafetyDetailsModalStatus(state),
 	params: ownProps.router.query,
-	product: StateUtils.getProduct(
+	product: getProduct(
 		state,
 		ownProps.router.query.id ||
-			StateUtils.getItineraryProductId(state, ownProps.router.query.piid),
+			getItineraryProductId(state, ownProps.router.query.piid),
 	),
-	bannerType: StateUtils.getSafetyDetailsModalType(state),
+	bannerType: getSafetyDetailsModalType(state),
 });
 
 const mapDispatchToProps = {

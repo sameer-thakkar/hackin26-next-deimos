@@ -8,7 +8,7 @@ import WhyHeadoutStrip from './whyHeadoutStrip';
 import CategoryReviews from 'Containers/mobile/categoryReviewHorizontal';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import StateUtils from 'Utils/stateUtils';
+import { getHost } from 'Utils/stateUtils';
 
 class ProductCardInfiniteScrollWithTrustElements extends ProductCardInfiniteScroll {
 	static propTypes = {
@@ -73,7 +73,7 @@ class ProductCardInfiniteScrollWithTrustElements extends ProductCardInfiniteScro
 }
 
 const mapStateToProps = (state, _ownProps) => ({
-	host: StateUtils.getHost(state),
+	host: getHost(state),
 });
 
 const mapDispatchToProps = _dispatch => ({});

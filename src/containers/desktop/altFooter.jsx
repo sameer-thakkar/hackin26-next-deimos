@@ -6,9 +6,9 @@ import { withRouter } from 'next/router';
 import { fetchSuperCategoriesAll } from 'Thunks/category';
 import { fetchCities } from 'Thunks/city';
 import { fetchProductList } from 'Thunks/productList';
-import StateUtils from 'Utils/stateUtils';
-import CategoryUtils from 'Utils/categoryUtils';
-import CityUtils from 'Utils/cityUtils';
+import { getCurrentPage, getCurrentCityCode } from 'Utils/stateUtils';
+import { getCategoryUrl } from 'Utils/categoryUtils';
+import { getCityUrl } from 'Utils/cityUtils';
 import { PAGE_TYPE, SORT_TYPE } from 'Constants/constants';
 
 class AltFooterElements extends React.PureComponent {
@@ -65,7 +65,7 @@ class AltFooterElements extends React.PureComponent {
 									.map(id =>
 										categoryStore.getIn(['byId', id]),
 									);
-								const cityUrl = CityUtils.getCityUrl({
+								const cityUrl = getCityUrl({
 									city,
 									withBase: true,
 								});
@@ -90,7 +90,7 @@ class AltFooterElements extends React.PureComponent {
 													const {
 														displayName: categoryDisplayName,
 													} = category;
-													const categoryUrl = CategoryUtils.getCategoryUrl(
+													const categoryUrl = getCategoryUrl(
 														{
 															category,
 															withBase: true,
@@ -187,11 +187,11 @@ class AltFooterElements extends React.PureComponent {
 }
 
 const mapStateToProps = (state, _ownProps) => ({
-	currentPage: StateUtils.getCurrentPage(state),
+	currentPage: getCurrentPage(state),
 	productListStore: state.get('productList'),
 	productCardStore: state.getIn(['productStore', 'byCardId']),
 	cityStore: state.get('cityStore'),
-	currentCityCode: StateUtils.getCurrentCityCode(state),
+	currentCityCode: getCurrentCityCode(state),
 	categoryStore: state.get('categoryStore'),
 });
 

@@ -4,14 +4,18 @@ import withCookies from 'HOC/withCookies';
 import VariantTimeSelectionBase from '../common/variantTimeSelection';
 import PageLoader from '../common/pageLoader';
 import SeatmapSeatsColumn from './seatmapSeatsColumn';
-import PricingUtils from 'Utils/pricingUtils';
+import { getDistinctTimes } from 'Utils/pricingUtils';
 import { trackEvent } from 'Utils/analytics';
-import SeatmapUtils from 'Utils/seatmapUtils';
+import { getAvailableTourId } from 'Utils/seatmapUtils';
 import { notify } from '../common/notify';
 import { strings } from 'Constants/strings';
 import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
-import Gen, { checkIfClassNameExistsInList } from 'Utils/gen';
-import EnvUtils from 'Utils/envUtils';
+import {
+	getNodeFromClassName,
+	getHeightForContainerInPixels,
+	checkIfClassNameExistsInList,
+} from 'Utils/gen';
+import { isServer } from 'Utils/envUtils';
 
 class SeatmapTimeSelection extends VariantTimeSelectionBase {
 	state = {
@@ -129,7 +133,7 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 		if (date && filteredTime) {
 			onSlotChange({
 				time: filteredTime,
-				tourId: SeatmapUtils.getAvailableTourId(
+				tourId: getAvailableTourId(
 					{ time: filteredTime, date },
 					pricing,
 				),
@@ -139,7 +143,7 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 		this.triggerSeatsValidation =
 			getABTestingVariant(experimentName, cookies) === 'SHOW';
 		const elem = this.selfRef.current;
-		if (!EnvUtils.isServer()) {
+		if (!isServer()) {
 			const observer = new MutationObserver(
 				(mutationsList, observerRef) => {
 					mutationsList.forEach(mutation => {
@@ -243,14 +247,14 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 			additionalPopupNodeLoaded
 		) {
 			const elem = this.selfRef && this.selfRef.current;
-			const additionalPopUpNode = Gen.getNodeFromClassName(
+			const additionalPopUpNode = getNodeFromClassName(
 				'webengage-push-down',
 			);
-			let additionalPopUpHeight = Gen.getHeightForContainerInPixels(
+			let additionalPopUpHeight = getHeightForContainerInPixels(
 				additionalPopUpNode,
 			);
 			const heightChangeInterval = setInterval(() => {
-				const newAdditionalPopUpHeight = Gen.getHeightForContainerInPixels(
+				const newAdditionalPopUpHeight = getHeightForContainerInPixels(
 					additionalPopUpNode,
 				);
 				if (
@@ -391,10 +395,9 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 			nextButtonClicked,
 			isUndoMode,
 		} = this.state;
-		const allTimeSlots = PricingUtils.getDistinctTimes(
-			pricing.get('inventoryList'),
-			{ date },
-		);
+		const allTimeSlots = getDistinctTimes(pricing.get('inventoryList'), {
+			date,
+		});
 		const showFilters = allTimeSlots.size > 1;
 		return (
 			<div

@@ -16,7 +16,7 @@ import PropTypes from 'prop-types';
  * @param Filters mobile filters or desktop Filters(Elements) component
  */
 const wrapFilters = Filters =>
-	class extends React.Component {
+	class WrapFilters extends React.Component {
 		static propTypes = {
 			metaData: PropTypes.object,
 		};

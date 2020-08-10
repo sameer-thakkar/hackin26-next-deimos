@@ -4,7 +4,7 @@ import { List } from 'immutable';
 import { connect } from 'react-redux';
 import Banner from 'Models/banner';
 import BannerComp from './banner';
-import StateUtils from 'Utils/stateUtils';
+import { getBanners as getBannersfromStateUtils } from 'Utils/stateUtils';
 import { BANNER_IMAGE_URLS } from 'Constants/constants';
 
 class BannerCarouselElements extends React.Component {
@@ -103,7 +103,7 @@ const placeHolderBanners = new List(
 );
 
 const getBanners = (state, params) =>
-	StateUtils.getBanners(state, params, placeHolderBanners);
+	getBannersfromStateUtils(state, params, placeHolderBanners);
 
 const mapStateToProps = (state, ownProps) => ({
 	banners: getBanners(state, ownProps.bannerParams),

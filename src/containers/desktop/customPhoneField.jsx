@@ -10,7 +10,11 @@ import {
 	FLAGS_IMAGE,
 	PREFERRED_COUNTRIES_CODES,
 } from 'Constants/constants';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getUserGeoLocation,
+	getCurrentCountryCode,
+	getBooking,
+} from 'Utils/stateUtils';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { checkPhoneNumberValidity } from 'Utils/validationUtils';
 import { setUserAttributes } from 'Utils/analytics';
@@ -290,9 +294,9 @@ class CustomPhoneField extends React.Component {
 
 const mapStateToProps = (state, ownProps) => ({
 	id: ownProps.router.query.id,
-	userGeoLocation: StateUtils.getUserGeoLocation(state),
-	currentCountryCode: StateUtils.getCurrentCountryCode(state),
-	booking: StateUtils.getBooking(state, ownProps.router.query.id),
+	userGeoLocation: getUserGeoLocation(state),
+	currentCountryCode: getCurrentCountryCode(state),
+	booking: getBooking(state, ownProps.router.query.id),
 });
 
 const mapDispatchToProps = dispatch => ({

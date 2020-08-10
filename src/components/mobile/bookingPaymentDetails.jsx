@@ -21,10 +21,15 @@ import {
 	validatePaymentField,
 } from 'Utils/validationUtils';
 import smoothScroll from 'Utils/scrollUtils';
-import CardUtils from 'Utils/cardUtils';
+import {
+	getCardBin,
+	shouldFetchPaymentGatewayForCard,
+	normalizeCardNumber,
+	formatCardNumber,
+} from 'Utils/cardUtils';
 import { openChat } from 'Utils/chatUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
-import ProductUtils from 'Utils/productUtils';
+import { getTourCountryCode } from 'Utils/productUtils';
 import CheckoutFootnote from '../common/checkoutFootnote';
 import { getBookingHeaderHeight } from 'Utils/gen';
 
@@ -80,10 +85,10 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 		const {
 			paymentCard: { cardNumber: prevCardNumber },
 		} = prevProps;
-		const cardBin = CardUtils.getCardBin(cardNumber);
-		const prevCardBin = CardUtils.getCardBin(prevCardNumber);
+		const cardBin = getCardBin(cardNumber);
+		const prevCardBin = getCardBin(prevCardNumber);
 		if (
-			CardUtils.shouldFetchPaymentGatewayForCard(
+			shouldFetchPaymentGatewayForCard(
 				isCardCheckRequired,
 				hasAssociatedPaymentGateway,
 				cardBin,
@@ -106,7 +111,7 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 		} = this.props;
 		const stateCopy = {
 			...this.state,
-			cardNumber: CardUtils.normalizeCardNumber(this.state.cardNumber),
+			cardNumber: normalizeCardNumber(this.state.cardNumber),
 		};
 		onUpdateCardDetails(id, stateCopy);
 	};
@@ -128,7 +133,7 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 
 	fetchPaymentGatewayForCard = cardBin => {
 		const { product, fetchPaymentGateway } = this.props;
-		const countryCode = ProductUtils.getTourCountryCode(product);
+		const countryCode = getTourCountryCode(product);
 		fetchPaymentGateway(countryCode, cardBin);
 	};
 
@@ -136,7 +141,7 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 		const { error, cardNumber } = this.state;
 		const name = e.target.getAttribute('name');
 		const stateCopy = Object.assign({}, this.state, {
-			cardNumber: CardUtils.normalizeCardNumber(cardNumber),
+			cardNumber: normalizeCardNumber(cardNumber),
 		});
 
 		const isValid = validatePaymentField(name, stateCopy[name]);
@@ -292,7 +297,7 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 							placeholder='XXXX XXXX XXXX XXXX'
 							label={strings.PMP_CARD_NUMBER.title}
 							autoComplete='cc-number'
-							value={CardUtils.formatCardNumber(cardNumber)}
+							value={formatCardNumber(cardNumber)}
 							required={true}
 							maxLength={19}
 							onChange={e => {
@@ -300,7 +305,7 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 								const { value } = e.target;
 								this.onTextFieldUpdate(
 									'cardNumber',
-									CardUtils.formatCardNumber(value),
+									formatCardNumber(value),
 									() => {
 										if (value.length === 19) {
 											this.tryAutoShiftFocus(

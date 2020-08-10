@@ -1,14 +1,18 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import withCookies from 'HOC/withCookies';
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import {
 	getBreakup,
 	getCouponCashbackAmount,
 	getCouponError,
 	getDiscount,
 } from 'Utils/breakupUtils';
-import PromoUtils from 'Utils/promoUtils';
+import {
+	getIsApplied,
+	getAppliedPromoCode,
+	getPromoCode,
+} from 'Utils/promoUtils';
 import { isAffiliate } from 'Utils/conciergeUtils';
 import { trackEvent } from 'Utils/analytics';
 import { strings } from 'Constants/strings';
@@ -74,18 +78,15 @@ class PromoCode extends React.Component {
 
 	getPromoMessageArea() {
 		const { booking, product } = this.props;
-		const isApplied = PromoUtils.getIsApplied(booking);
+		const isApplied = getIsApplied(booking);
 		const breakup = getBreakup(booking);
 		const couponError = getCouponError(breakup);
 		const discount = getDiscount(breakup);
 		const couponCashback = getCouponCashbackAmount(breakup);
 		const currency = product.get('currency');
-		const discountAsString = Gen.formatPrice(discount, currency);
-		const couponCashbackAsString = Gen.formatPrice(
-			couponCashback,
-			currency,
-		);
-		const appliedPromoCode = PromoUtils.getAppliedPromoCode(booking);
+		const discountAsString = formatPrice(discount, currency);
+		const couponCashbackAsString = formatPrice(couponCashback, currency);
+		const appliedPromoCode = getAppliedPromoCode(booking);
 		const getSuccessMessage = () => {
 			if (discount >= 3 && couponCashback > 0) {
 				return strings.formatString(
@@ -158,9 +159,9 @@ class PromoCode extends React.Component {
 		const { booking, pricing } = this.props;
 		const { id } = booking;
 		const breakup = getBreakup(booking);
-		const isApplied = PromoUtils.getIsApplied(booking);
+		const isApplied = getIsApplied(booking);
 		const couponError = getCouponError(breakup);
-		const promoCode = PromoUtils.getPromoCode(booking);
+		const promoCode = getPromoCode(booking);
 		const flowType = getAnalyticsFlowType(pricing);
 		const errorMessage =
 			couponError && couponError.getIn(['error', 'message']);
@@ -203,8 +204,8 @@ class PromoCode extends React.Component {
 
 	showPromoInputBox = () => {
 		const { booking, onPromoCodeInputChange } = this.props;
-		const promoCode = PromoUtils.getPromoCode(booking);
-		const isApplied = PromoUtils.getIsApplied(booking);
+		const promoCode = getPromoCode(booking);
+		const isApplied = getIsApplied(booking);
 		const breakup = getBreakup(booking);
 		const couponError = getCouponError(breakup);
 		return (
@@ -311,7 +312,7 @@ class PromoCode extends React.Component {
 
 	render() {
 		const { booking } = this.props;
-		const promoCode = PromoUtils.getPromoCode(booking);
+		const promoCode = getPromoCode(booking);
 		const breakup = getBreakup(booking);
 		const discount = getDiscount(breakup);
 		const showPromoInputBox =

@@ -4,7 +4,7 @@ import { connect } from 'react-redux';
 import moment from 'moment';
 import { withRouter } from 'next/router';
 /* Utils */
-import StateUtils from 'Utils/stateUtils';
+import { getBooking, getPricing } from 'Utils/stateUtils';
 import {
 	bookingFlowPush,
 	isFlexiStart,
@@ -114,8 +114,8 @@ class SeatmapBottomBarElements extends React.PureComponent {
 const mapStateToProps = (state, ownProps) => ({
 	id: ownProps.id,
 	params: ownProps.router.query,
-	booking: StateUtils.getBooking(state, ownProps.id),
-	pricing: StateUtils.getPricing(state, ownProps.id),
+	booking: getBooking(state, ownProps.id),
+	pricing: getPricing(state, ownProps.id),
 });
 
 const SeatmapBottomBar = withRouter(

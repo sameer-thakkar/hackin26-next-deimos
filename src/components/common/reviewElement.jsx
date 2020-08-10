@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import StringUtils from 'Utils/stringUtils';
+import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
 
 export default class ReviewElement extends React.PureComponent {
 	static propTypes = {
@@ -13,8 +13,6 @@ export default class ReviewElement extends React.PureComponent {
 	};
 
 	getFirstName() {
-		return StringUtils.capitalizeFirstLetter(
-			StringUtils.getFirstName(this.props.nonCustomerName),
-		);
+		return capitalizeFirstLetter(getFirstName(this.props.nonCustomerName));
 	}
 }

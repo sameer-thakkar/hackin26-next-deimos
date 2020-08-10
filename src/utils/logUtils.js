@@ -1,33 +1,33 @@
-import EnvUtils from './envUtils';
+import {
+	isDevelopmentEnvironment,
+	isProductionEnvironment,
+	isServer,
+} from './envUtils';
 
-class LogUtils {
-	static log(...printStatement) {
-		if (this.isLogEnabled() && EnvUtils.isDevelopmentEnvironment()) {
-			console.log(...printStatement); // eslint-disable-line no-console
-		}
+export const log = (...printStatement) => {
+	if (isLogEnabled() && isDevelopmentEnvironment()) {
+		console.log(...printStatement); // eslint-disable-line no-console
 	}
+};
 
-	static warn(...printStatement) {
-		if (this.isLogEnabled() && !EnvUtils.isProductionEnvironment()) {
-			console.warn(...printStatement); // eslint-disable-line no-console
-		}
+export const warn = (...printStatement) => {
+	if (isLogEnabled() && !isProductionEnvironment()) {
+		console.warn(...printStatement); // eslint-disable-line no-console
 	}
+};
 
-	static logWithTime(...printStatement) {
-		LogUtils.log(...printStatement, new Date().getTime());
+export const logWithTime = (...printStatement) => {
+	log(...printStatement, new Date().getTime());
+};
+
+export const error = (...err) => {
+	if (isServer() && !isDevelopmentEnvironment()) {
+		// TODO: log the error in sentry
+	} else {
+		console.error(...err); // eslint-disable-line no-console
 	}
+};
 
-	static error(...err) {
-		if (EnvUtils.isServer() && !EnvUtils.isDevelopmentEnvironment()) {
-			// TODO: log the error in sentry
-		} else {
-			console.error(...err); // eslint-disable-line no-console
-		}
-	}
-
-	static isLogEnabled() {
-		return process.env.LOG === 'enable';
-	}
-}
-
-export default LogUtils;
+export const isLogEnabled = () => {
+	return process.env.LOG === 'enable';
+};

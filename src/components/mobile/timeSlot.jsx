@@ -1,7 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import DateUtils from 'Utils/dateUtils';
-import TimeSlotUtils from 'Utils/timeSlotUtils';
+import { formatTime } from 'Utils/dateUtils';
+import {
+	getSeatsLeftText,
+	hasDiscount,
+	formatOriginalPrice,
+	formatPrice,
+	getDiscountText,
+} from 'Utils/timeSlotUtils';
 
 class TimeSlot extends React.Component {
 	static propTypes = {
@@ -21,25 +27,25 @@ class TimeSlot extends React.Component {
 			<div className='time-slot-wrapper' onClick={this.onClick}>
 				<div className='time-slot-time-seats-wrapper'>
 					<div className='time-slot-time'>
-						<span>{DateUtils.formatTime(time)}</span>
+						<span>{formatTime(time)}</span>
 					</div>
 					<div className='time-slot-seats'>
-						<span>{TimeSlotUtils.getSeatsLeftText(timeSlot)}</span>
+						<span>{getSeatsLeftText(timeSlot)}</span>
 					</div>
 				</div>
 				<div className='time-slot-price-tag-wrapper'>
 					<div className='time-slot-prices'>
-						{TimeSlotUtils.hasDiscount(timeSlot) ? (
+						{hasDiscount(timeSlot) ? (
 							<span className='time-slot-original-price'>
-								{TimeSlotUtils.formatOriginalPrice(timeSlot)}
+								{formatOriginalPrice(timeSlot)}
 							</span>
 						) : null}
 						<span className='time-slot-price'>
-							{TimeSlotUtils.formatPrice(timeSlot)}
+							{formatPrice(timeSlot)}
 						</span>
 					</div>
 					<div className='time-slot-discount'>
-						<span>{TimeSlotUtils.getDiscountText(timeSlot)}</span>
+						<span>{getDiscountText(timeSlot)}</span>
 					</div>
 				</div>
 			</div>

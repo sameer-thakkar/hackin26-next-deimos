@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import ImageUtils from 'Utils/imageUtils';
+import { getImgixCompressedImageUrl } from 'Utils/imageUtils';
 
 const CityCardCircle = props => (
 	<Link
@@ -17,7 +17,7 @@ const CityCardCircle = props => (
 					<div
 						className='city-image'
 						style={{
-							backgroundImage: `url(${ImageUtils.getImgixCompressedImageUrl(
+							backgroundImage: `url(${getImgixCompressedImageUrl(
 								props.city.get('imageURL'),
 							)})`,
 						}}

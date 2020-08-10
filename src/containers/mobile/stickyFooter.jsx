@@ -10,11 +10,16 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { getExperimentVariables } from 'Utils/experiments/experimentUtils';
 import { EXPERIMENTS } from 'Constants/experiments';
-import StateUtils from 'Utils/stateUtils';
+import {
+	getHost,
+	getCurrentPage,
+	getCitiesMap,
+	getCurrentCityCode,
+} from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import { hideMobileStickyFooter } from 'Utils/bookingFlowUtils';
 import Conditional from 'Components/common/conditional';
-import CityUtils from 'Utils/cityUtils';
+import { getCityDisplayName } from 'Utils/cityUtils';
 import { setGTMExperimentData } from 'Thunks/gtm';
 import FooterSvg from 'Static/svg/footer.svg';
 
@@ -215,10 +220,7 @@ class StickyFooterElements extends React.Component {
 			currentCityCode,
 			paramLang,
 		} = this.props;
-		const cityDisplayName = CityUtils.getCityDisplayName(
-			citiesMap,
-			currentCityCode,
-		);
+		const cityDisplayName = getCityDisplayName(citiesMap, currentCityCode);
 		return (
 			<Conditional
 				if={!hideMobileStickyFooter({ currentPage, location, host })}
@@ -280,11 +282,11 @@ const mapDispatchToProps = dispatch => ({
 });
 
 const mapStateToProps = (state, ownProps) => ({
-	host: StateUtils.getHost(state),
-	currentPage: StateUtils.getCurrentPage(state),
-	citiesMap: StateUtils.getCitiesMap(state),
+	host: getHost(state),
+	currentPage: getCurrentPage(state),
+	citiesMap: getCitiesMap(state),
 	gtm: state.get('gtm'),
-	currentCityCode: StateUtils.getCurrentCityCode(state),
+	currentCityCode: getCurrentCityCode(state),
 	paramLang: ownProps.router.query.lang,
 });
 

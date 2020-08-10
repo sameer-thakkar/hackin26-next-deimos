@@ -1,6 +1,6 @@
 import React from 'react';
 import GroupNumberPicker from './groupNumberPicker';
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import GroupSelectionBase from '../common/groupSelection';
 
 export default class GroupSelection extends GroupSelectionBase {
@@ -20,7 +20,7 @@ export default class GroupSelection extends GroupSelectionBase {
 				const hasDiscount = cutPrice > price;
 				return {
 					size: people,
-					price: Gen.formatPrice(price, currency),
+					price: formatPrice(price, currency),
 					cutPrice: hasDiscount ? cutPrice : '',
 				};
 			})

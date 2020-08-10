@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { PROFILE_TYPE } from 'Constants/constants';
-import Gen from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import EmbedSvg from '../common/embedSVG';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
@@ -41,11 +41,11 @@ class CheckoutDetailsComponent extends React.PureComponent {
 			return pricesWithSelections.map(priceWithSelection => {
 				const { number, price, displayName } = priceWithSelection;
 				return {
-					left: `${number} ${displayName} x ${Gen.formatPrice(
+					left: `${number} ${displayName} x ${formatPrice(
 						price,
 						currency,
 					)}`,
-					right: `${Gen.formatPrice(price * number, currency)}`,
+					right: `${formatPrice(price * number, currency)}`,
 				};
 			});
 		} else if (profileType === PROFILE_TYPE.PER_GROUP) {
@@ -54,7 +54,7 @@ class CheckoutDetailsComponent extends React.PureComponent {
 			return [
 				{
 					left: `${number} Nos`,
-					right: `${Gen.formatPrice(price, currency)}`,
+					right: `${formatPrice(price, currency)}`,
 				},
 			];
 		}
@@ -76,11 +76,8 @@ class CheckoutDetailsComponent extends React.PureComponent {
 			extraChargesList,
 		} = this.props;
 
-		const discountAsString = Gen.formatPrice(promoCodeDiscount, currency);
-		const walletCreditsAsString = Gen.formatPrice(
-			walletCreditsUsed,
-			currency,
-		);
+		const discountAsString = formatPrice(promoCodeDiscount, currency);
+		const walletCreditsAsString = formatPrice(walletCreditsUsed, currency);
 
 		return (
 			<div
@@ -135,7 +132,7 @@ class CheckoutDetailsComponent extends React.PureComponent {
 					{extraChargesList
 						? extraChargesList.map((item, index) => {
 								const { name: itemName, value } = item;
-								const valueAsString = Gen.formatPrice(
+								const valueAsString = formatPrice(
 									value,
 									currency,
 								);

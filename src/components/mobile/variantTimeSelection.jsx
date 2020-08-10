@@ -1,12 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import withCookies from 'HOC/withCookies';
-import PricingUtils from 'Utils/pricingUtils';
+import { getDistinctTimes } from 'Utils/pricingUtils';
 import SeatingChart from '../common/seatingChart';
 import VariantSlotsList from './variantSlotsList';
 import VariantTimeSelectionBase from '../common/variantTimeSelection';
 import TimeSelector from './timeSelector';
-import BookingUtils from 'Utils/bookingUtils';
+import { getScheduleInfoList } from 'Utils/bookingUtils';
 import { trackEvent } from 'Utils/analytics';
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 
@@ -73,10 +73,7 @@ class VariantTimeSelection extends VariantTimeSelectionBase {
 		} = this.props;
 		const { highlightedTourId, clickedTourId, seatmapData } = this.state;
 		const { tours } = pricing;
-		const scheduleInfoList = BookingUtils.getScheduleInfoList(
-			pricing,
-			date,
-		);
+		const scheduleInfoList = getScheduleInfoList(pricing, date);
 		const uniqueScheduleInfos = scheduleInfoList.reduce((list, cur) => {
 			if (list.indexOf(cur) === -1) {
 				list.push(cur);
@@ -84,10 +81,9 @@ class VariantTimeSelection extends VariantTimeSelectionBase {
 			return list;
 		}, []);
 		const showScheduleInfo = uniqueScheduleInfos.length === 1;
-		const allTimeSlots = PricingUtils.getDistinctTimes(
-			pricing.get('inventoryList'),
-			{ date },
-		);
+		const allTimeSlots = getDistinctTimes(pricing.get('inventoryList'), {
+			date,
+		});
 
 		const variantSlotsListProps = {
 			pricing,

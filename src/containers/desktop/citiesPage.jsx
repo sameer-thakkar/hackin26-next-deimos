@@ -5,7 +5,7 @@ import { connect } from 'react-redux';
 import Link from 'next/link';
 import { getWebPathString } from 'Utils/urlUtils';
 import Image from 'Components/common/lazyImage';
-import StateUtils from 'Utils/stateUtils';
+import { getCitiesMap, getDiscoverableCityCodes } from 'Utils/stateUtils';
 /* Utilities */
 import HelmetUtilities from 'Utils/helmetUtils';
 
@@ -77,8 +77,8 @@ CitiesPage.propTypes = {
 
 const mapStateToProps = (state, ownProps) => ({
 	params: ownProps.router.query,
-	citiesMap: StateUtils.getCitiesMap(state),
-	discoverableCityCodes: StateUtils.getDiscoverableCityCodes(state),
+	citiesMap: getCitiesMap(state),
+	discoverableCityCodes: getDiscoverableCityCodes(state),
 });
 
 export default withRouter(connect(mapStateToProps, null)(CitiesPage));

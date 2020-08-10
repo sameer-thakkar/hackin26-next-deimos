@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Router from 'next/router';
 import { getApiString, getWebPathString } from 'Utils/urlUtils';
-import StateUtils from 'Utils/stateUtils';
+import { getCurrentPage } from 'Utils/stateUtils';
 import { PAGE_TYPE, SEARCH_EVENT } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import EmbedSvg from './embedSVG';
@@ -160,7 +160,7 @@ const mapStateToProps = (state, ownProps) => {
 	return {
 		cityCode,
 		query,
-		currentPage: ownProps.currentPage || StateUtils.getCurrentPage(state),
+		currentPage: ownProps.currentPage || getCurrentPage(state),
 	};
 };
 

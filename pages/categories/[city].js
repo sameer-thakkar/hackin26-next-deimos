@@ -9,7 +9,7 @@ import { PAGE_TYPE } from 'Constants/constants';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentUrl } from 'Utils/urlUtils';
-import Gen from 'Utils/gen';
+import { getSanitizedCityName } from 'Utils/gen';
 /* Redux Store/Thunks */
 import { fetchCities } from 'Thunks/city';
 import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
@@ -34,7 +34,7 @@ CollectionsPageElements.getInitialProps = async ({ store, query, req }) => {
 		getMetaDescription,
 	} = serverFunctions;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
-	const currentCityCode = Gen.getSanitizedCityName(city);
+	const currentCityCode = getSanitizedCityName(city);
 	await store.dispatch(changePage(PAGE_TYPE.COLLECTIONS));
 	await store.dispatch(fetchCities());
 	await store.dispatch(changeCity({ cityCode: currentCityCode }));

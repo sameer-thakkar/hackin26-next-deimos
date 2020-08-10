@@ -5,10 +5,10 @@ import NonExperienceSummaryCard from './nonExperienceSummaryCard';
 import BookingFlowHeader from '../desktop/headerBookingFlow';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import { Image } from '@headout/aer';
-import ImageUtils from 'Utils/imageUtils';
+import { getImgixUrl } from 'Utils/imageUtils';
 import Conditional from 'Components/common/conditional';
 import PlatformUtils from 'Utils/platformUtils';
-import BookingUtils from 'Utils/bookingUtils';
+import { getGifteeEmailFromUserFields } from 'Utils/bookingUtils';
 import InformationalBanner from 'Components/common/informationalBanner';
 import {
 	DISCOUNTED_FUTURES_CONFIRMATION_WORKING_STEPS,
@@ -40,7 +40,7 @@ const NonExperienceConfirmationPage = ({
 }) => {
 	const { bookingResponse, userFields } = booking;
 	const { id: bookingId } = bookingResponse;
-	const gifteeEmail = BookingUtils.getGifteeEmailFromUserFields({
+	const gifteeEmail = getGifteeEmailFromUserFields({
 		userFields,
 	});
 	let headingText = strings.FUTURE_DISCOUNTS.CONFIRMATION_PAGE.HEADING;
@@ -70,7 +70,7 @@ const NonExperienceConfirmationPage = ({
 			<div className='non-experience-screen-container'>
 				<div className='tick-svg-container'>
 					<Image
-						src={ImageUtils.getImgixUrl({
+						src={getImgixUrl({
 							url:
 								'https://cdn-s3.headout.com/assets/gif/tick-icon.gif',
 						})}

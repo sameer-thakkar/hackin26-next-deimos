@@ -706,8 +706,7 @@ export const DE = {
 		},
 	},
 	//wishListModal.jsx
-	DPWL_DESCRIPTION:
-		'Diese Angebot wurde zu Ihrer Wunschliste hinzugefügt.',
+	DPWL_DESCRIPTION: 'Diese Angebot wurde zu Ihrer Wunschliste hinzugefügt.',
 	DPWL_LOVE_THIS:
 		'Interessiert? Loggen Sie sich einfach über Facebook ein, und Ihre Wunschliste ist in kürzester Zeit verfügbar.',
 	DPWL_PERSONALISE:

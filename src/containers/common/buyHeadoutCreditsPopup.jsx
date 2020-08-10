@@ -12,13 +12,13 @@ import {
 import FeedPageSvg from 'Static/svg/feed-page.svg';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import LocalStore from 'Utils/localStoreUtils';
+import { read, write } from 'Utils/localStoreUtils';
 import Modal from 'Components/common/modal';
 import LazyImage from 'Components/common/lazyImage';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import { isNonBookingFlowPage } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import StateUtils from 'Utils/stateUtils';
+import { getHost } from 'Utils/stateUtils';
 
 class BuyHeadoutCredits extends React.Component {
 	state = {
@@ -31,9 +31,7 @@ class BuyHeadoutCredits extends React.Component {
 		const { pathname } = location;
 		const isNonBookingPage = isNonBookingFlowPage(location);
 		const isNonHeadoutWhitelabelHost = isNonHeadoutWhitelabel({ host });
-		const popupWasClosed = LocalStore.read(
-			BUY_HEADOUT_POPUP.LOCAL_STORE_KEY,
-		);
+		const popupWasClosed = read(BUY_HEADOUT_POPUP.LOCAL_STORE_KEY);
 		const isHomePageOrCitiesPage =
 			pathname === '/cities/[city]' ||
 			pathname === '/[lang]/cities/[city]' ||
@@ -90,9 +88,7 @@ class BuyHeadoutCredits extends React.Component {
 
 	showPopup = () => {
 		const { isOpen, popupShown } = this.state;
-		const popupWasClosed = LocalStore.read(
-			BUY_HEADOUT_POPUP.LOCAL_STORE_KEY,
-		);
+		const popupWasClosed = read(BUY_HEADOUT_POPUP.LOCAL_STORE_KEY);
 		if (!isOpen && !popupShown && !popupWasClosed) {
 			this.setState({ isOpen: true });
 			this.setState({ popupShown: true });
@@ -104,7 +100,7 @@ class BuyHeadoutCredits extends React.Component {
 	};
 
 	triggerClose = () => {
-		LocalStore.write(BUY_HEADOUT_POPUP.LOCAL_STORE_KEY, true);
+		write(BUY_HEADOUT_POPUP.LOCAL_STORE_KEY, true);
 		this.setState({
 			isOpen: false,
 		});
@@ -174,7 +170,7 @@ BuyHeadoutCredits.propTypes = {
 };
 
 const mapStateToProps = (state, ownProps) => ({
-	host: StateUtils.getHost(state),
+	host: getHost(state),
 	location: ownProps.router,
 });
 

@@ -1,8 +1,8 @@
 import React from 'react';
-import EnvUtils from 'Utils/envUtils';
+import { isServer } from 'Utils/envUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
 
-if (!EnvUtils.isServer()) {
+if (!isServer()) {
 	require('Less/common/scholarship.less');
 }
 

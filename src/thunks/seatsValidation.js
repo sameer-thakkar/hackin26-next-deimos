@@ -1,6 +1,6 @@
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import fetch from 'Utils/fetchWrapper';
-import LogUtils from 'Utils/logUtils';
+import { error } from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 import { notify } from 'Components/common/notify';
 import {
@@ -22,7 +22,7 @@ export const fetchSelectedSeatsValidationDetails = seatsData => dispatch => {
 			dispatch(receiveSeatSelectionValidation(json));
 		})
 		.catch(err => {
-			LogUtils.error(err);
+			error(err);
 			dispatch(setAPIServerAPIStatus(url, err.status));
 			notify.showNetworkError(err);
 			dispatch(decrementAPICount());

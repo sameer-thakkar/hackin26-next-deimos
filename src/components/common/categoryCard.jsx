@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import ImageUtils from 'Utils/imageUtils';
+import { getImgixCategoryCardImageUrl } from 'Utils/imageUtils';
 
 const CategoryCard = ({
 	clickUrl,
@@ -29,7 +29,7 @@ const CategoryCard = ({
 					<div
 						className='category-image'
 						style={{
-							backgroundImage: `url(${ImageUtils.getImgixCategoryCardImageUrl(
+							backgroundImage: `url(${getImgixCategoryCardImageUrl(
 								imageURL,
 							)})`,
 						}}

@@ -5,8 +5,8 @@ import ReviewsPageBase, { connectReviewsPage } from '../common/reviewsPage';
 import ReviewSection from 'Components/desktop/reviewSection';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import PageLoader from 'Components/common/pageLoader';
-import ReviewUtils from 'Utils/reviewUtils';
-import ProductUtils from 'Utils/productUtils';
+import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
+import { getCanonicalURL } from 'Utils/productUtils';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import HeadoutPitch from 'Components/common/headoutPitch';
@@ -21,7 +21,7 @@ import { sendAlertData } from 'Utils/subscriptionUtils';
 import Sticky from 'Components/common/sticky';
 
 class ReviewsPageElements extends ReviewsPageBase {
-	userReviews = ReviewUtils.getReviewsWithImageUrls(
+	userReviews = getReviewsWithImageUrls(
 		this.props.product.get('id'),
 		this.props.reviews,
 	);
@@ -55,7 +55,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 		const isDiscountedFuturesAvailable = Boolean(
 			discountedFuturesListingPrice,
 		);
-		const productLink = ProductUtils.getCanonicalURL({
+		const productLink = getCanonicalURL({
 			product,
 			paramLang: params.lang,
 			relative: true,

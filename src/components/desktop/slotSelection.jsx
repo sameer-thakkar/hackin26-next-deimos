@@ -1,10 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import VariantSlotsList from './variantSlotsList';
-import BookingUtils from 'Utils/bookingUtils';
+import { getScheduleInfoList } from 'Utils/bookingUtils';
 import TimesHeader from './timesHeader';
 import smoothScroll from 'Utils/scrollUtils';
-import LogUtils from 'Utils/logUtils';
+import { log } from 'Utils/logUtils';
 import EmbedSvg from '../common/embedSVG';
 
 class SlotSelection extends React.PureComponent {
@@ -56,10 +56,10 @@ class SlotSelection extends React.PureComponent {
 				bottomHiddenVariant.getBoundingClientRect().top -
 				offset;
 			smoothScroll(end, 500, null, context);
-			LogUtils.log('smoothScroll', end);
+			log('smoothScroll', end);
 		} else {
 			smoothScroll(0, 500, null, context);
-			LogUtils.log('smoothScroll', '0');
+			log('smoothScroll', '0');
 		}
 	};
 
@@ -69,10 +69,7 @@ class SlotSelection extends React.PureComponent {
 	 */
 	getCommonScheduleInfo = () => {
 		const { pricing, date } = this.props;
-		const scheduleInfoList = BookingUtils.getScheduleInfoList(
-			pricing,
-			date,
-		);
+		const scheduleInfoList = getScheduleInfoList(pricing, date);
 		const uniqueScheduleInfos = scheduleInfoList.reduce((list, cur) => {
 			if (list.indexOf(cur) === -1) list.push(cur);
 			return list;
