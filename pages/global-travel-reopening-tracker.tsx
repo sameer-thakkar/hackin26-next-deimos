@@ -63,7 +63,7 @@ const SubHeaderInternal = styled.div`
 	align-items: center;
 	justify-content: center;
 	display: grid;
-	grid-template-columns: repeat(5, max-content);
+	grid-template-columns: repeat(6, max-content);
 	grid-column-gap: 64px;
 	@media (max-width: 768px) {
 		grid-column-gap: 24px;
@@ -291,9 +291,7 @@ const InternationalPage = ({
 					rel='stylesheet'
 				/>
 			</HelmetUtilities>
-			<Header isMobile={isMobile} isSticky={false}>
-				<HeaderLink text='Domestic Travel' href='#domestic-travel' />
-			</Header>
+			<Header isMobile={isMobile} isSticky={false}></Header>
 			<Banner
 				imageUrl={isMobile ? mobileBannerImage : bannerImage}
 				international
@@ -333,6 +331,9 @@ const InternationalPage = ({
 					</SubHeaderItem>
 					<SubHeaderItem to='post-covid-essentials'>
 						Future of Travel
+					</SubHeaderItem>
+					<SubHeaderItem to='domestic-travel'>
+						Domestic Travel
 					</SubHeaderItem>
 				</SubHeaderInternal>
 			</SubHeader>
