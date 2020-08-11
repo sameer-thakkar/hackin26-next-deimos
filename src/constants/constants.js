@@ -589,8 +589,8 @@ export const ACTIVE_LANGUAGE_CODES = [
 	'nl',
 	'ja',
 	'ko',
-	'zh-cn',
-	'zh-tw',
+	'zh-hans',
+	'zh-hant',
 ];
 
 export const DISNEY_SHOWS_PRODUCT_IDS = [2832, 3023];
@@ -1140,7 +1140,7 @@ export const EMERGENCY_PAGE_LINKS = {
 	pt: 'https://www.headout.com/global-travel-reopening-tracker',
 	nl:
 		'https://medium.com/headout/coronavirus-outbreak-cancellation-policy-8fe8e1104b83',
-	'zh-cn':
+	'zh-hans':
 		'https://medium.com/headout/coronavirus-outbreak-cancellation-policy-8fe8e1104b83',
 };
 
@@ -1534,6 +1534,6 @@ export const PRISMIC_LANG_MAP = {
 	nl: 'nl-nl',
 	de: 'de-de',
 	ja: 'ja-jp',
-	'zh-cn': 'zh-cn',
-	'zh-tw': 'zh-tw',
+	'zh-hans': 'zh-cn',
+	'zh-hant': 'zh-tw',
 };

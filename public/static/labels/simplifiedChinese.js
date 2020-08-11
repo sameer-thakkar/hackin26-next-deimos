@@ -1,4 +1,4 @@
-export const ZH_CN = {
+export const ZH_HANS = {
 	OR: '或者',
 	/* ************* City Page *************** */
 	CTP_CFP_NOT_IN_YOUR_CITY: '您所在的城市没有该体验？',

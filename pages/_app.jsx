@@ -369,18 +369,38 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const cookies = req ? cookie.get(ctx) : cookie.get();
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const cookieLang = cookies[COOKIE.CONTENT_LANG];
-	const pathLang = query.lang;
-	if (pathLang && !ACTIVE_LANGUAGE_CODES.includes(pathLang)) {
-		redirectTo(res, `/en${location.asPath}`);
-	}
-	if (pathLang) {
-		await store.dispatch(
-			changeLanguage({
-				code: pathLang,
-				context: ctx,
-			}),
-		);
-	} else if (cookieLang && cookieLang !== 'en') {
+	const paramLang = query.lang;
+	if (paramLang) {
+		if (ACTIVE_LANGUAGE_CODES.includes(paramLang)) {
+			await store.dispatch(
+				changeLanguage({
+					code: paramLang,
+					context: ctx,
+				}),
+			);
+		} else if (
+			cookieLang &&
+			ACTIVE_LANGUAGE_CODES.includes(cookieLang) &&
+			cookieLang !== 'en'
+		) {
+			await store.dispatch(
+				changeLanguage({
+					code: cookieLang,
+					context: ctx,
+				}),
+			);
+			redirectTo(
+				res,
+				`${location.asPath.replace(`/${paramLang}`, `/${cookieLang}`)}`,
+			);
+		} else {
+			redirectTo(res, `${location.asPath.replace(`/${paramLang}`, '')}`);
+		}
+	} else if (
+		cookieLang &&
+		ACTIVE_LANGUAGE_CODES.includes(cookieLang) &&
+		cookieLang !== 'en'
+	) {
 		await store.dispatch(
 			changeLanguage({
 				code: cookieLang,

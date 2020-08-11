@@ -85,7 +85,7 @@ export const getCategoryUrl = ({
 	const slugSuffix = urlSlug ? `/${urlSlug.trim()}` : '';
 	return `${
 		withBase ? getBaseUrl() : ''
-	}${ampPrefix}${langPrefix}/category/${category.get('id')}${slugSuffix}`;
+	}${ampPrefix}${langPrefix}/category/${categoryId}${slugSuffix}`;
 };
 
 export const getAlternateURL = ({

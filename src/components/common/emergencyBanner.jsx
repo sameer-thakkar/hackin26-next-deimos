@@ -20,9 +20,12 @@ class EmergencyBanner extends React.Component {
 
 	render() {
 		const { isGlobalHomePage, isCitiesPage, router } = this.props;
-		const isEmergencyBannerDisplayed =
-			(isGlobalHomePage || isCitiesPage) && this.state.showBanner;
 		const paramLang = router.query.lang || 'en';
+		const emergencyBannerLink = EMERGENCY_PAGE_LINKS[paramLang];
+		const isEmergencyBannerDisplayed =
+			(isGlobalHomePage || isCitiesPage) &&
+			emergencyBannerLink &&
+			this.state.showBanner;
 
 		return (
 			<Conditional if={isEmergencyBannerDisplayed}>
@@ -39,7 +42,7 @@ class EmergencyBanner extends React.Component {
 								className='read-more-text'
 								target='_blank'
 								rel='noopener noreferrer'
-								href={EMERGENCY_PAGE_LINKS[paramLang]}
+								href={emergencyBannerLink}
 							>
 								{strings.EMERGENCY_BANNER.READ_MORE}
 							</a>

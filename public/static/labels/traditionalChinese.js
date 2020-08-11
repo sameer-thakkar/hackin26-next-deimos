@@ -1,4 +1,4 @@
-export const ZH_TW = {
+export const ZH_HANT = {
 	/* ************* City Page *************** */
 	// mobile citiesFeedPage.jsx
 	CTP_CFP_NOT_IN_YOUR_CITY: '您所在的城市沒有該體驗？',
