@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import LSpan from './localizedTags/localizedSpan';
 import Conditional from './conditional';
@@ -106,4 +107,4 @@ const mapStateToProps = state => ({
 	showHeadoutPitch: getDomainConfig(state, ['showHeadoutPitch']),
 });
 
-export default connect(mapStateToProps, null)(HeadoutPitch);
+export default withRouter(connect(mapStateToProps, null)(HeadoutPitch));
