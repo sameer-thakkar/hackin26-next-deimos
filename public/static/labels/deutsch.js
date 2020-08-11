@@ -96,10 +96,10 @@ export const DE = {
 		'Unser 24-Stunden Kunden-Support hilft Ihnen gern weiter.',
 
 	// headoutPitch.jsx, PPHP
-	PPHP_PICTH_1: 'Zuverlässige Plattform mit über 100.000 Besuchern pro Monat',
-	PPHP_PICTH_2: 'Die besten Preise und Last-Minute-Angebote',
-	PPHP_PICTH_3: 'Über 10.000 Erlebnisse',
-	PPHP_PICTH_4: 'Verifizierte Bewertungen und professionelle Fotos',
+	PPHP_PITCH_1: 'Zuverlässige Plattform mit über 100.000 Besuchern pro Monat',
+	PPHP_PITCH_2: 'Die besten Preise und Last-Minute-Angebote',
+	PPHP_PITCH_3: 'Über 10.000 Erlebnisse',
+	PPHP_PITCH_4: 'Verifizierte Bewertungen und professionelle Fotos',
 
 	// productRating.jsx, PPPR,
 	PPPR_SEE_TOP: 'Top Bewertungen anzeigen',

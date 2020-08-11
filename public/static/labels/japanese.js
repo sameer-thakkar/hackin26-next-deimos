@@ -101,10 +101,10 @@ export const JA = {
 	PPSC_CONTACT_DESC: '24/7サポート',
 
 	// headoutPitch.jsx, PPHP
-	PPHP_PICTH_1: '毎月10万人以上が利用する信頼できるプラットフォーム',
-	PPHP_PICTH_2: '最安値保証と即予約確定あり',
-	PPHP_PICTH_3: '1万以上の体験を探索する',
-	PPHP_PICTH_4: '確認済みのレビューとプロの写真を閲覧する',
+	PPHP_PITCH_1: '毎月10万人以上が利用する信頼できるプラットフォーム',
+	PPHP_PITCH_2: '最安値保証と即予約確定あり',
+	PPHP_PITCH_3: '1万以上の体験を探索する',
+	PPHP_PITCH_4: '確認済みのレビューとプロの写真を閲覧する',
 
 	// productRating.jsx, PPPR,
 	PPPR_SEE_TOP: 'トップ体験談を読む',

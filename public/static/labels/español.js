@@ -101,13 +101,13 @@ export const ES = {
 		'Por favor, no dudes en contactar a nuestro equipo de atención al cliente, disponible 24x7',
 
 	// headoutPitch.jsx, PPHP
-	PPHP_PICTH_1:
+	PPHP_PITCH_1:
 		'Somos una plataforma confiable, con reservas de más de 100,000 usuarios al mes',
-	PPHP_PICTH_2:
+	PPHP_PITCH_2:
 		'Obtienes los mejores precios y la mejor disponibilidad en todo momento',
-	PPHP_PICTH_3:
+	PPHP_PITCH_3:
 		'Descubre y experimenta con más de diez mil nuevas experiencias',
-	PPHP_PICTH_4:
+	PPHP_PITCH_4:
 		'Revisa las reseñas de nuestros destinos y enamórate de las fotografías',
 
 	// productRating.jsx, PPPR,

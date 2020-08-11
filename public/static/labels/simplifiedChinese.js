@@ -97,10 +97,10 @@ export const ZH_HANS = {
 	PPSC_CONTACT_DESC: '请随时联系我们24小时客服',
 
 	// headoutPitch.jsx, PPHP
-	PPHP_PICTH_1: '每月超过10万用户使用的可信赖平台',
-	PPHP_PICTH_2: '获享最优价格和当天可预定服务',
-	PPHP_PICTH_3: '探索超过1万多款体验',
-	PPHP_PICTH_4: '浏览认证评论和专业摄影',
+	PPHP_PITCH_1: '每月超过10万用户使用的可信赖平台',
+	PPHP_PITCH_2: '获享最优价格和当天可预定服务',
+	PPHP_PITCH_3: '探索超过1万多款体验',
+	PPHP_PITCH_4: '浏览认证评论和专业摄影',
 
 	// productRating.jsx, PPPR,
 	PPPR_SEE_TOP: '查看最佳评论',

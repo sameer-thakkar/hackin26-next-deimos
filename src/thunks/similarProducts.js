@@ -43,20 +43,11 @@ const commonFetchSimilarProducts = ({
 		});
 };
 
-export const fetchSimilarProducts = PlatformUtils.isDesktop()
-	? ({ id, count, lang, req }) =>
-			commonFetchSimilarProducts({
-				id,
-				count,
-				lang,
-				useSeatmapPrices: true,
-				req,
-			})
-	: ({ id, count, lang, req }) =>
-			commonFetchSimilarProducts({
-				id,
-				count,
-				lang,
-				useSeatmapPrices: false,
-				req,
-			});
+export const fetchSimilarProducts = ({ id, count, lang, req }) =>
+	commonFetchSimilarProducts({
+		id,
+		count,
+		lang,
+		useSeatmapPrices: PlatformUtils.isDesktop(),
+		req,
+	});

@@ -414,16 +414,18 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	if (isServer) {
 		const host = req.headers.host;
 		initCookies(req, res, ctx);
-		await store.dispatch(
-			changeCurrency({
-				currencyCode: cookies[COOKIE.CURRENT_CURRENCY] || 'USD',
-				context: ctx,
-			}),
-		);
+		if (cookies[COOKIE.CURRENT_CURRENCY]) {
+			await store.dispatch(
+				changeCurrency({
+					currencyCode: cookies[COOKIE.CURRENT_CURRENCY],
+					context: ctx,
+				}),
+			);
+		}
 		if (cookies[COOKIE.CURRENT_CITY_CODE]) {
 			store.dispatch(
 				changeCity({
-					cityCode: cookies[COOKIE.CURRENT_CITY_CODE] || 'ROME',
+					cityCode: cookies[COOKIE.CURRENT_CITY_CODE],
 					context: ctx,
 				}),
 			);

@@ -95,12 +95,12 @@ export const IT = {
 		'Non esitare a contattare il nostro servizio clienti operativo 24 su 24, 7 giorni su 7',
 
 	// headoutPitch.jsx, PPHP
-	PPHP_PICTH_1:
+	PPHP_PITCH_1:
 		'Piattaforma affidabile, utilizzata ogni mese da più di 100.000 persone',
-	PPHP_PICTH_2:
+	PPHP_PITCH_2:
 		'Approfitta dei prezzi più bassi sulla piazza e delle offerte last minute',
-	PPHP_PICTH_3: 'Vai alla scoperta di più di 10.000 esperienze!',
-	PPHP_PICTH_4: 'Leggi recensioni verificate e guarda le fotografie migliori',
+	PPHP_PITCH_3: 'Vai alla scoperta di più di 10.000 esperienze!',
+	PPHP_PITCH_4: 'Leggi recensioni verificate e guarda le fotografie migliori',
 
 	// productRating.jsx, PPPR,
 	PPPR_SEE_TOP: 'Leggi le recensioni più utili',

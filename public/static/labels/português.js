@@ -93,10 +93,10 @@ export const PT = {
 	PPSC_CONTACT_DESC: 'Entre em contato com nosso atendimento 24h',
 
 	// headoutPitch.jsx, PPHP
-	PPHP_PICTH_1: 'Plataforma utilizada por mais de 100 mil pessoas todo mês',
-	PPHP_PICTH_2: 'Os menores preços e disponibilidades de última hora',
-	PPHP_PICTH_3: 'Descubra e aproveite mais de 10 mil experiências',
-	PPHP_PICTH_4: 'Confira as avaliações e fotos profissionais',
+	PPHP_PITCH_1: 'Plataforma utilizada por mais de 100 mil pessoas todo mês',
+	PPHP_PITCH_2: 'Os menores preços e disponibilidades de última hora',
+	PPHP_PITCH_3: 'Descubra e aproveite mais de 10 mil experiências',
+	PPHP_PITCH_4: 'Confira as avaliações e fotos profissionais',
 
 	// productRating.jsx, PPPR,
 	PPPR_SEE_TOP: 'Ver melhores comentários',

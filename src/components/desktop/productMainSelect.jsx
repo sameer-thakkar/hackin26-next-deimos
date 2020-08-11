@@ -107,7 +107,7 @@ class ProductMainSelect extends ProductMainSelectBase {
 									selectedTime={selectedTime}
 								/>
 								<SupportCard currentCity={currentCity} />
-								<HeadoutPitch host={host} />
+								<HeadoutPitch />
 							</div>
 						</div>
 					</div>

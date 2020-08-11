@@ -90,10 +90,10 @@ export const ZH_HANT = {
 	PPSC_CONTACT_DESC: '請隨時聯係我們24小時客服',
 
 	// headoutPitch.jsx, PPHP
-	PPHP_PICTH_1: '每月超過10萬用戶使用的可信賴平台',
-	PPHP_PICTH_2: '獲享最優價格和當天可預訂服務',
-	PPHP_PICTH_3: '探索超過1萬多款體驗',
-	PPHP_PICTH_4: '瀏覽認證評論和專業攝影',
+	PPHP_PITCH_1: '每月超過10萬用戶使用的可信賴平台',
+	PPHP_PITCH_2: '獲享最優價格和當天可預訂服務',
+	PPHP_PITCH_3: '探索超過1萬多款體驗',
+	PPHP_PITCH_4: '瀏覽認證評論和專業攝影',
 
 	// productRating.jsx, PPPR,
 	PPPR_SEE_TOP: '查看最佳評論',

@@ -102,10 +102,10 @@ export const EN = {
 	PPSC_CONTACT_DESC: 'Please feel free to contact our support 24x7',
 
 	// headoutPitch.jsx, PPHP
-	PPHP_PICTH_1: 'Trusted platform used by 100K+ people, each month',
-	PPHP_PICTH_2: 'Get the lowest prices and last minute availability',
-	PPHP_PICTH_3: 'Discover and connect with 10,000+ experiences',
-	PPHP_PICTH_4: 'Browse verified reviews and professional photographs',
+	PPHP_PITCH_1: 'Trusted platform used by 100K+ people, each month',
+	PPHP_PITCH_2: 'Get the lowest prices and last minute availability',
+	PPHP_PITCH_3: 'Discover and connect with 10,000+ experiences',
+	PPHP_PITCH_4: 'Browse verified reviews and professional photographs',
 
 	// productRating.jsx, PPPR,
 	PPPR_SEE_TOP: 'See top reviews',

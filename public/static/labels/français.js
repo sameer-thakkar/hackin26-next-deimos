@@ -95,12 +95,12 @@ export const FR = {
 		"N'hésitez pas à contacter notre service client 24h/24 et 7j/7",
 
 	// headoutPitch.jsx, PPHP
-	PPHP_PICTH_1:
+	PPHP_PITCH_1:
 		'Site de confiance utilisé par plus de 100 000 personnes, chaque mois.',
-	PPHP_PICTH_2:
+	PPHP_PITCH_2:
 		'Profitez des meilleurs prix et de disponibilités de dernière minute.',
-	PPHP_PICTH_3: 'Découvrez et profitez de plus de 10 000 expériences.',
-	PPHP_PICTH_4:
+	PPHP_PITCH_3: 'Découvrez et profitez de plus de 10 000 expériences.',
+	PPHP_PITCH_4:
 		'Parcourez nos commentaires vérifiés et nos photos professionnelles.',
 
 	// productRating.jsx, PPPR,

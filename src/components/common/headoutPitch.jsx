@@ -32,7 +32,7 @@ const HeadoutPitch = ({ showHeadoutPitch }) => (
 					<div className='pitch-content'>
 						<div>
 							<LSpan className='pitch-content-heading'>
-								{strings.PPHP_PICTH_1}
+								{strings.PPHP_PITCH_1}
 							</LSpan>
 						</div>
 					</div>
@@ -46,7 +46,7 @@ const HeadoutPitch = ({ showHeadoutPitch }) => (
 					<div className='pitch-content'>
 						<div>
 							<LSpan className='pitch-content-heading'>
-								{strings.PPHP_PICTH_2}
+								{strings.PPHP_PITCH_2}
 							</LSpan>
 						</div>
 					</div>
@@ -60,7 +60,7 @@ const HeadoutPitch = ({ showHeadoutPitch }) => (
 					<div className='pitch-content'>
 						<div>
 							<LSpan className='pitch-content-heading'>
-								{strings.PPHP_PICTH_3}
+								{strings.PPHP_PITCH_3}
 							</LSpan>
 						</div>
 					</div>
@@ -74,7 +74,7 @@ const HeadoutPitch = ({ showHeadoutPitch }) => (
 					<div className='pitch-content'>
 						<div>
 							<LSpan className='pitch-content-heading'>
-								{strings.PPHP_PICTH_4}
+								{strings.PPHP_PITCH_4}
 							</LSpan>
 						</div>
 					</div>
@@ -99,7 +99,6 @@ const HeadoutPitch = ({ showHeadoutPitch }) => (
 );
 
 HeadoutPitch.propTypes = {
-	host: PropTypes.string.isRequired,
 	showHeadoutPitch: PropTypes.bool.isRequired,
 };
 

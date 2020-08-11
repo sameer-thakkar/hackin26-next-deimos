@@ -144,7 +144,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 										/>
 									)}
 									{/*<SupportCard currentCity={this.props.currentCity} />*/}
-									<HeadoutPitch host={host} />
+									<HeadoutPitch />
 								</div>
 							</Sticky>
 						</div>

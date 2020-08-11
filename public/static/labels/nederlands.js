@@ -100,10 +100,10 @@ export const NL = {
 	PPSC_CONTACT_DESC: 'Neem gerust contact op met onze 24/7 support',
 
 	// headoutPitch.jsx, PPHP
-	PPHP_PICTH_1: 'Vertrouwd platform gebruikt door 100K+ mensen per maand',
-	PPHP_PICTH_2: 'Vind de laagste prijzen en last minute beschikbaarheid',
-	PPHP_PICTH_3: 'Ontdek en connect met 10,000+ ervaringen',
-	PPHP_PICTH_4: "Blader door geverifieerde recensies en professionele foto's",
+	PPHP_PITCH_1: 'Vertrouwd platform gebruikt door 100K+ mensen per maand',
+	PPHP_PITCH_2: 'Vind de laagste prijzen en last minute beschikbaarheid',
+	PPHP_PITCH_3: 'Ontdek en connect met 10,000+ ervaringen',
+	PPHP_PITCH_4: "Blader door geverifieerde recensies en professionele foto's",
 
 	// productRating.jsx, PPPR,
 	PPPR_SEE_TOP: 'Bekijk top recensies',
@@ -683,8 +683,7 @@ export const NL = {
 		},
 	},
 	//wishListModal.jsx
-	DPWL_DESCRIPTION:
-		'Deze ervaring is toegevoegd aan je verlanglijstje.',
+	DPWL_DESCRIPTION: 'Deze ervaring is toegevoegd aan je verlanglijstje.',
 	DPWL_LOVE_THIS:
 		'Vind je dit fantastisch? Het enige wat je nu nog hoeft te doen is inloggen via Facebook, dan hebben we je verlanglijstje in een handomdraai klaar.',
 	DPWL_PERSONALISE:
