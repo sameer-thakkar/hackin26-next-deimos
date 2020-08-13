@@ -73,6 +73,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { takeOutKeys } from 'Utils/gen';
+import HelmetUtilities from 'Utils/helmetUtils';
 
 const getSelectionInfoFromUrl = location => ({
 	dateFromUrl: getDateFromUrl(location),
@@ -85,15 +86,23 @@ const getSelectionInfoFromUrl = location => ({
 });
 
 const BookingFlow = props => {
-	const { calculatedLocationFromQuery, isServer, errorMessageToShow } = props;
+	const {
+		calculatedLocationFromQuery,
+		isServer,
+		errorMessageToShow,
+		helmetFunctions,
+	} = props;
 	return (
-		<BookingFlowData {...props}>
-			<BookingFlowRoute
-				calculatedLocationFromQuery={calculatedLocationFromQuery}
-				isServer={isServer}
-				errorMessageToShow={errorMessageToShow}
-			/>
-		</BookingFlowData>
+		<>
+			<HelmetUtilities {...helmetFunctions} />
+			<BookingFlowData {...props}>
+				<BookingFlowRoute
+					calculatedLocationFromQuery={calculatedLocationFromQuery}
+					isServer={isServer}
+					errorMessageToShow={errorMessageToShow}
+				/>
+			</BookingFlowData>
+		</>
 	);
 };
 

@@ -260,16 +260,12 @@ class BookingFlowData extends React.Component {
 
 	render() {
 		const { isDataLoaded } = this.state;
-		const { children, helmetFunctions } = this.props;
+		const { children } = this.props;
 		if (!isDataLoaded) return <PageLoader />;
 		return PlatformUtils.isDesktop() ? (
-			<>
-				<HelmetUtilities {...helmetFunctions} />
-				<div>{children}</div>
-			</>
+			<div>{children}</div>
 		) : (
 			<div className='booking-flow-entry-wrapper'>
-				<HelmetUtilities {...helmetFunctions} />
 				{this.getMobileBookingFlowHeader()}
 				{children}
 			</div>
