@@ -31,7 +31,7 @@ class PlatformUtils {
 		}
 
 		return PlatformUtils.detectDevice(
-			req ? req.userAgent : navigator.userAgent,
+			req ? req.headers['user-agent'] : navigator.userAgent,
 		);
 	}
 
