@@ -18,7 +18,7 @@ const Content = styled.div`
 
 const Wrapper = styled.div`
 	display: grid;
-	grid-row-gap: 4em;
+	grid-row-gap: 3.2em;
 	@media (max-width: 768px) {
 		grid-row-gap: 2em;
 	}

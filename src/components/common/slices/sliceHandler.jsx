@@ -44,8 +44,8 @@ const getSlice = (slice, props = {}) => {
 	}
 };
 const Wrapper = styled.div`
-	max-width: 138rem;
-	min-width: 120rem;
+	min-width: 100rem;
+	max-width: 130rem;
 	margin: auto;
 	width: 100%;
 	@media (max-width: 768px) {

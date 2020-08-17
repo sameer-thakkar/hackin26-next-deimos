@@ -6,17 +6,19 @@ import RichContent, { TitleTextCombo } from './richContent';
 import PropTypes from 'prop-types';
 import fonts from 'Static/typography/fonts';
 import { H2 } from './richContent';
+import Conditional from '../conditional';
 
 const StyledTabWrapper = styled.div`
 	display: grid;
-	grid-row-gap: 2em;
+	grid-row-gap: 2.4em;
 	line-height: 1.5;
 	font-family: ${fonts.GRAPHIK};
 	.tabs {
 		display: grid;
 		grid-auto-flow: column;
 		grid-auto-columns: auto;
-		font-size: 2.25em;
+		margin-top: 0.444444444em;
+		font-size: 1.8em;
 		line-height: 1.5;
 		grid-column-gap: 3em;
 		border-bottom: 1px solid #ebebeb;
@@ -29,10 +31,13 @@ const StyledTabWrapper = styled.div`
 	h5,
 	h6 {
 		margin: 0;
-		margin-bottom: 0.666666em;
+		margin-bottom: 0.4em;
 	}
 	${TitleTextCombo} {
 		grid-row-gap: 2em;
+		h2 {
+			margin-bottom: 0;
+		}
 	}
 	@media (max-width: 768px) {
 		.tabs {
@@ -56,7 +61,7 @@ const StyledTabWrapper = styled.div`
 
 const StyledTab = styled.div`
 	cursor: pointer;
-	padding-bottom: 1em;
+	padding-bottom: 0.666666667em;
 	display: block;
 	width: 100%;
 	${({ isActive }) => {
@@ -91,10 +96,14 @@ const TabWrapper = props => {
 
 	return (
 		<StyledTabWrapper>
-			<TitleTextCombo noMargin={true}>
-				<H2 noMargin={true}>{heading}</H2>
-				{hasDescription ? <RichContent render={description} /> : null}
-			</TitleTextCombo>
+			<Conditional if={heading || hasDescription}>
+				<TitleTextCombo noMargin={true}>
+					<H2 noMargin={true}>{heading}</H2>
+					{hasDescription ? (
+						<RichContent render={description} />
+					) : null}
+				</TitleTextCombo>
+			</Conditional>
 			<div className='tabs'>
 				{slices.map((slice, index) => {
 					return (

@@ -5,15 +5,16 @@ import styled from 'styled-components';
 import colors from 'Static/typography/colors';
 
 const LongformWrapper = styled.div`
-	font-size: 8px;
+	font-size: 10px;
 	border-top: 1em solid ${colors.GREY.F7};
 	margin-top: 3.25em;
 	display: grid;
-	grid-row-gap: 9em;
+	grid-row-gap: 7.2em;
 	padding: 6em 2rem;
 	@media (max-width: 768px) {
-		padding-left: 1em;
-		padding-right: 1em;
+		padding-left: 1.6em;
+		padding-right: 1.6em;
+		grid-row-gap: 4.8em;
 	}
 `;
 

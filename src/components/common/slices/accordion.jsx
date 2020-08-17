@@ -6,8 +6,8 @@ import fonts from 'Static/typography/fonts';
 import Chevron from '../chevron';
 
 const StyledAccordion = styled.div`
-	padding: 3em 0;
-	margin-right: 3em;
+	padding: 2.4em 0;
+	margin-right: 2.4em;
 	border-bottom: 1px solid ${colors.GREY.E2};
 	width: 100%;
 	display: grid;
@@ -15,6 +15,10 @@ const StyledAccordion = styled.div`
 	grid-row-gap: ${({ isOpen }) => (isOpen ? '8px' : '')};
 	&:last-child {
 		border-bottom: none;
+		padding-bottom: 0;
+	}
+	&:first-child {
+		padding-top: 0;
 	}
 	@media (max-width: 768px) {
 		grid-row-gap: 2em;
@@ -33,12 +37,12 @@ const Title = styled.div`
 	font-family: ${fonts.GRAPHIK};
 	outline: none;
 	color: ${colors.GREY[44]};
-	font-size: 2em;
+	font-size: 1.6em;
 	.question-text {
 		cursor: pointer;
 	}
 	@media (max-width: 768px) {
-		font-size: 1.5em;
+		font-size: 1.4em;
 	}
 `;
 
@@ -46,7 +50,6 @@ const ContentBlock = styled.div`
 	display: ${({ isOpen }) => (isOpen ? 'grid' : 'none')};
 	grid-row-gap: 1em;
 	font-family: ${fonts.AVENIR};
-	max-width: 690px;
 	p {
 		margin: 0;
 	}

@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import RichContent, { TitleTextCombo } from './richContent';
 import Accordion from './accordion';
 import styled from 'styled-components';
+import Conditional from '../conditional';
 
 const Wrapper = styled.div`
 	width: 100%;
@@ -15,9 +16,11 @@ const AccordionGroup = ({ accordions, heading, useSchema }) => {
 				itemScope: true,
 			})}
 		>
-			<TitleTextCombo>
-				{heading ? <h2>{heading}</h2> : null}
-			</TitleTextCombo>
+			<Conditional if={heading}>
+				<TitleTextCombo>
+					<h2>{heading}</h2>
+				</TitleTextCombo>
+			</Conditional>
 			{accordions.map((accordion, index) => {
 				const content = <RichContent render={accordion.content} />;
 				return (
