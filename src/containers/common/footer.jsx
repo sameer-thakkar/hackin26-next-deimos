@@ -12,18 +12,16 @@ import {
 	TOP_PERFORMING_CITIES,
 } from 'Constants/constants';
 import {
-	getHost,
-	getUserLandingUrl,
-	getDiscoverableCityCodes,
-	getCurrentPage,
 	getCurrentCityCode,
 	getCurrentLanguageCode,
+	getCurrentPage,
+	getDiscoverableCityCodes,
 	getDomainConfig,
 	getDomainLogoConfig,
+	getHost,
+	getUserLandingUrl,
 } from 'Utils/stateUtils';
 import Logo from './logo';
-import ProfilePageSvg from 'Static/svg/profile-page.svg';
-import EmbedSVG from 'Components/common/embedSVG';
 import SocialMedia from 'Components/common/socialMedia';
 import {
 	doesCurrentRouteIncludeString,
@@ -120,18 +118,7 @@ class FooterElements extends React.Component {
 						</div>
 						<div className='made-with-love'>
 							<LSpan className='text'>
-								{strings.FT_MADE_WITH_LOVE_IN_HEADOUT.firstHalf}
-							</LSpan>
-							<EmbedSVG
-								className='heart-svg'
-								path={ProfilePageSvg}
-								symbolID='heart'
-							/>
-							<LSpan className='text'>
-								{
-									strings.FT_MADE_WITH_LOVE_IN_HEADOUT
-										.secondHalf
-								}
+								{strings.FT_MADE_WITH_LOVE_IN_HEADOUT}
 							</LSpan>
 						</div>
 						<div className='headout-copyright'>

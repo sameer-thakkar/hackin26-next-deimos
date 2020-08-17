@@ -5,12 +5,12 @@ import Link from 'next/link';
 import withCookies from 'HOC/withCookies';
 import { getDefaultCurrencyCode } from 'Utils/cityUtils';
 import {
-	getCurrentLanguageCode,
-	getCurrentCurrency,
 	getCitiesMap,
-	getCurrentCity,
-	getUser,
 	getCurrenciesMap,
+	getCurrentCity,
+	getCurrentCurrency,
+	getCurrentLanguageCode,
+	getUser,
 } from 'Utils/stateUtils';
 import {
 	changePageQuery,
@@ -274,15 +274,7 @@ class ProfilePageElements extends React.Component {
 				<span>&copy; Headout Inc.</span>
 			</div>
 			<div className='profile-page-item bottom-item'>
-				<LSpan>{strings.FT_MADE_WITH_LOVE_IN_HEADOUT.firstHalf}</LSpan>
-				<EmbedSVG
-					className='heart-svg'
-					path={ProfilePageSvg}
-					symbolID='heart'
-				/>
-				<LSpan className='text'>
-					{strings.FT_MADE_WITH_LOVE_IN_HEADOUT.secondHalf}
-				</LSpan>
+				<LSpan>{strings.FT_MADE_WITH_LOVE_IN_HEADOUT}</LSpan>
 			</div>
 		</Fragment>
 	);

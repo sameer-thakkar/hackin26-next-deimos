@@ -816,10 +816,7 @@ export const ES = {
 	FT_BLOG: 'Blog',
 	FT_PRIVACY_POLICY: 'Políticas de Privacidad',
 	FT_TERMS_USE: 'Términos de Uso',
-	FT_MADE_WITH_LOVE_IN_HEADOUT: {
-		firstHalf: 'Hecho con ',
-		secondHalf: ' en SF, BLR & BER',
-	},
+	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️ all over the 🌎',
 	//* ---------Common--------- *//
 	CMN_GO_HOME: 'Ir a Inicio',
 	CMN_ABOUT_US: 'Empresa',

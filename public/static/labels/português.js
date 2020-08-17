@@ -792,10 +792,7 @@ export const PT = {
 	FT_BLOG: 'Blog',
 	FT_PRIVACY_POLICY: 'Política de Privacidade',
 	FT_TERMS_USE: 'Termos de Uso',
-	FT_MADE_WITH_LOVE_IN_HEADOUT: {
-		firstHalf: 'Feito com',
-		secondHalf: 'em SF, BLR e BER',
-	},
+	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️ all over the 🌎',
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'Ir para a Home',
 	CMN_ABOUT_US: 'Sobre nós',

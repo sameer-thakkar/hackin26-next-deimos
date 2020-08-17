@@ -769,10 +769,7 @@ export const KO = {
 	FT_BLOG: 'Blog',
 	FT_PRIVACY_POLICY: 'Privacy Policy',
 	FT_TERMS_USE: 'Terms of Usage',
-	FT_MADE_WITH_LOVE_IN_HEADOUT: {
-		firstHalf: 'Made with ',
-		secondHalf: 'in SF, BLR & BER',
-	},
+	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️ all over the 🌎',
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'Go Home',
 	CMN_ABOUT_US: 'About us',

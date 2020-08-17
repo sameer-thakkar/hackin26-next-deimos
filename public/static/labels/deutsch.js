@@ -801,10 +801,7 @@ export const DE = {
 	FT_BLOG: 'Blog',
 	FT_PRIVACY_POLICY: 'Datenschutzrichtlinie',
 	FT_TERMS_USE: 'Nutzungsbedingungen',
-	FT_MADE_WITH_LOVE_IN_HEADOUT: {
-		firstHalf: 'Mit ',
-		secondHalf: 'in SF, BLR und BER',
-	},
+	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️ all over the 🌎',
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'Zur Startseite',
 	CMN_ABOUT_US: 'Über uns',

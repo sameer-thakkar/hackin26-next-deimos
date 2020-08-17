@@ -715,10 +715,7 @@ export const ZH_HANT = {
 	FT_BLOG: '博客',
 	FT_PRIVACY_POLICY: '癮私政策',
 	FT_TERMS_USE: '使用條款',
-	FT_MADE_WITH_LOVE_IN_HEADOUT: {
-		firstHalf: '由製作 ',
-		secondHalf: '在舊金山、班加羅爾和柏林',
-	},
+	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️ all over the 🌎',
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: '回主頁',
 	CMN_ABOUT_US: '有關我們',

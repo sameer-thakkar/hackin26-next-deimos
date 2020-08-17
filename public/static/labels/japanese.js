@@ -759,10 +759,7 @@ export const JA = {
 	FT_BLOG: 'ブログ',
 	FT_PRIVACY_POLICY: 'プライバシー政策',
 	FT_TERMS_USE: '利用規約',
-	FT_MADE_WITH_LOVE_IN_HEADOUT: {
-		firstHalf: 'で作成 ',
-		secondHalf: 'サンフランシスコ、バンガロール、ベルリンにあります',
-	},
+	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️ all over the 🌎',
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'ホームページに戻る',
 	CMN_ABOUT_US: 'Headoutについて',

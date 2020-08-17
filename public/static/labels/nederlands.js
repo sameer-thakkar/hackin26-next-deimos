@@ -777,10 +777,7 @@ export const NL = {
 	FT_BLOG: 'Blog',
 	FT_PRIVACY_POLICY: 'Privacybeleid',
 	FT_TERMS_USE: 'Gebruiksvoorwaarden',
-	FT_MADE_WITH_LOVE_IN_HEADOUT: {
-		firstHalf: 'Gemaakt met ',
-		secondHalf: 'in SF, BLR & BER',
-	},
+	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️ all over the 🌎',
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'Naar de Thuispagina',
 	CMN_ABOUT_US: 'Over ons',
