@@ -26,7 +26,7 @@ class EmailLoginBoxSection extends React.Component {
 		const { query, pathname, asPath } = router;
 		const location = getLocationObjectFromRouter(query, pathname, asPath);
 		const redirectUrl = encodeURIComponent(
-			`${location.pathname}${location.search}`,
+			`${location.href}${location.search}`,
 		);
 		if (checkEmail(email)) {
 			this.setState({ isSending: true });
