@@ -195,6 +195,7 @@ class ProductPageElements extends ProductPageBase {
 			discountedFuturesListingPrice,
 			hasFreeCancellation,
 			allTags,
+			imageUploads = new List(),
 		} = product;
 		const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
 			product,
@@ -215,18 +216,22 @@ class ProductPageElements extends ProductPageBase {
 				<div className='product-page-wrapper product-page-content-wrapper no-header-margin'>
 					<div className='product-wrapper-top'>
 						<div className='product-wrapper'>
-							<RenderOneOf
-								positionalConditions={[
-									isSafetyDetailsExists(allTags),
-									isDigitalExperienceProduct,
-								]}
-							>
-								<SafeFlag shadow isProductPage />
-								<FloatingRibbon string={strings.ONLINE} />
-								<FreeCancellationRibbon
-									hasFreeCancellation={hasFreeCancellation}
-								/>
-							</RenderOneOf>
+							<Conditional if={imageUploads.length}>
+								<RenderOneOf
+									positionalConditions={[
+										isSafetyDetailsExists(allTags),
+										isDigitalExperienceProduct,
+									]}
+								>
+									<SafeFlag shadow isProductPage />
+									<FloatingRibbon string={strings.ONLINE} />
+									<FreeCancellationRibbon
+										hasFreeCancellation={
+											hasFreeCancellation
+										}
+									/>
+								</RenderOneOf>
+							</Conditional>
 
 							{this.getColumnWidthCarousel()}
 							<ProductOverview
