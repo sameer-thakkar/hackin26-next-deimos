@@ -352,23 +352,26 @@ const CountryPage = ({
 			</Banner>
 			<SubHeader>
 				<SubHeaderInternal>
-					<SubHeaderItem to='where-to-go'>Where to go</SubHeaderItem>
+					<SubHeaderItem to='travel-restrictions'>
+						Travel Restrictions
+					</SubHeaderItem>
+					<SubHeaderItem to='entry-and-exit'>
+						Entry and Exit
+					</SubHeaderItem>
+					<SubHeaderItem to='where-to-go'>Where to Go</SubHeaderItem>
 					<SubHeaderItem to='things-to-do'>
-						Things to do
+						Things to Do
 					</SubHeaderItem>
-					<SubHeaderItem to='getting-around'>
-						Getting Around
-					</SubHeaderItem>
-					<SubHeaderItem to='post-covid-essentials'>
+					<SubHeaderItem to='post-covid-travel-essentials'>
 						Post COVID Travel Essentials
 					</SubHeaderItem>
 					<SubHeaderItem to='virtual-tours'>{`Virtual Experiences`}</SubHeaderItem>
 				</SubHeaderInternal>
 			</SubHeader>
 			<ShareButtons
-				tweet={`Ready to travel to France again? Check out this post-COVID guide to France
+				tweet={`Ready to travel to ${countryName} again? Check out this post-COVID guide to ${countryName}
 #headout #worldisreopening #travelagain`}
-				facebookQuote={`France is welcoming tourists now and here's all about Post COVID-19 travel to France.`}
+				facebookQuote={`${countryName} is welcoming tourists now and here's all about Post COVID-19 travel to ${countryName}.`}
 				facebookHashtag={`#headout`}
 				type='side'
 				url={pageUrl}
@@ -398,7 +401,7 @@ const CountryPage = ({
 				</section>
 				<section>
 					<H2>
-						Is it safe travelling to {countryName} after COVID 19?
+						Is it safe travelling to {countryName} after COVID-19?
 					</H2>
 					<p>{safeTravelParagraph}</p>
 					<GraphWrapper>
@@ -407,12 +410,17 @@ const CountryPage = ({
 					</GraphWrapper>
 				</section>
 				<section>
-					<H2>Easing Travel Restrictions and Lockdown Measures</H2>
+					<H2 id='travel-restrictions'>
+						{countryName} Travel Restrictions Post COVID-19
+					</H2>
 					{easingRestrictionsStatus && (
 						<KeyText>{easingRestrictionsStatus}</KeyText>
 					)}
 					<p>{easingRestrictionsParagraph}</p>
-					<H3>Quarantine Rules</H3>
+					<H3>
+						What are the quarantine rules and restrictions for
+						international travelers coming to {countryName}?
+					</H3>
 					<p>{quarantineRules}</p>
 					<H3
 						css={`
@@ -442,6 +450,24 @@ const CountryPage = ({
 						href={easingRestrictionsLink}
 						text='Find More on Government Website'
 					/>
+				</section>
+				<section>
+					<H2 id='entry-and-exit'>Entry and Exit</H2>
+					<p>{entryParagraph}</p>
+					<Tabs>
+						<TabPane name='Flights'>
+							<Markdown source={entryFlights} />
+						</TabPane>
+						<TabPane name='Trains'>
+							<Markdown source={entryTrains} />
+						</TabPane>
+						<TabPane name='Buses'>
+							<Markdown source={entryBuses} />
+						</TabPane>
+						<TabPane name='Local Transport'>
+							<Markdown source={entryLocalTransport} />
+						</TabPane>
+					</Tabs>
 				</section>
 				<section>
 					<H2 id='where-to-go'>Where to go in {countryName}</H2>
@@ -533,24 +559,7 @@ const CountryPage = ({
 						isMobile={isMobile}
 					/>
 				</section>
-				<section>
-					<H2 id='getting-around'>Entry and Exit</H2>
-					<p>{entryParagraph}</p>
-					<Tabs>
-						<TabPane name='Flights'>
-							<Markdown source={entryFlights} />
-						</TabPane>
-						<TabPane name='Trains'>
-							<Markdown source={entryTrains} />
-						</TabPane>
-						<TabPane name='Buses'>
-							<Markdown source={entryBuses} />
-						</TabPane>
-						<TabPane name='Local Transport'>
-							<Markdown source={entryLocalTransport} />
-						</TabPane>
-					</Tabs>
-				</section>
+
 				<section>
 					<H2 id='post-covid-travel-essentials'>
 						Post COVID Travel Essentials for {countryName}

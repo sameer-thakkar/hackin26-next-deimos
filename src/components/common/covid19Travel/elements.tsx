@@ -21,6 +21,9 @@ export const Markdown = ({ source }) => {
 				p {
 					margin-bottom: 8px;
 				}
+				p > strong {
+					display: inline;
+				}
 				ul {
 					list-style: unset;
 					margin-left: 20px;
