@@ -216,7 +216,7 @@ class ProductPageElements extends ProductPageBase {
 				<div className='product-page-wrapper product-page-content-wrapper no-header-margin'>
 					<div className='product-wrapper-top'>
 						<div className='product-wrapper'>
-							<Conditional if={imageUploads.length}>
+							<Conditional if={imageUploads.size}>
 								<RenderOneOf
 									positionalConditions={[
 										isSafetyDetailsExists(allTags),
