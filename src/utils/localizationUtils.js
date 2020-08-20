@@ -1,4 +1,5 @@
 import moment from 'moment';
+import defaultsDeep from 'lodash/defaultsDeep';
 //NOTE: Need to import locale here
 import 'moment/locale/fr';
 import 'moment/locale/es';
@@ -11,15 +12,14 @@ import 'moment/locale/ko';
 import 'moment/locale/zh-cn';
 import 'moment/locale/zh-tw';
 import { COOKIE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
+
+import { EN } from 'Static/labels/english';
 
 export const initGlobalLocale = ({ lang, cookies }) => {
 	let localeCode = lang || cookies.get(COOKIE.CONTENT_LANG);
 	if (!localeCode) {
 		return;
 	}
-	// Set lang for react localization
-	strings.setLanguage(localeCode);
 	// Moment does not recognize zh-hans & zh-hant as locale codes
 	if (localeCode === 'zh-hans') {
 		localeCode = 'zh-cn';
@@ -28,4 +28,40 @@ export const initGlobalLocale = ({ lang, cookies }) => {
 	}
 	// Set language from moment JS
 	moment.locale(localeCode);
+};
+
+const langExportNameMap = {
+	en: 'EN',
+	fr: 'FR',
+	it: 'IT',
+	es: 'ES',
+	de: 'DE',
+	pt: 'PT',
+	nl: 'NL',
+	ja: 'JA',
+	ko: 'KO',
+	'zh-hans': 'ZH_HANS',
+	'zh-hant': 'ZH_HANT',
+};
+
+const langStrings = {
+	en: EN,
+	fr: import(`Static/labels/français`),
+	it: import(`Static/labels/italiano`),
+	es: import(`Static/labels/español`),
+	de: import(`Static/labels/deutsch`),
+	pt: import(`Static/labels/português`),
+	nl: import(`Static/labels/nederlands`),
+	ja: import(`Static/labels/japanese`),
+	ko: import(`Static/labels/korean`),
+	'zh-hans': import(`Static/labels/simplifiedChinese`),
+	'zh-hant': import(`Static/labels/traditionalChinese`),
+};
+
+export const getLocalizationLabels = async ({ lang }) => {
+	if (lang === 'en') {
+		return EN;
+	}
+	const localeStrings = (await langStrings[lang])[langExportNameMap[lang]];
+	return defaultsDeep(localeStrings, EN);
 };

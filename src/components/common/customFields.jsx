@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import CustomTextField from './customTextField';
 import CustomDropdownField from './customDropdownField';
 import CustomFullnameField from './customFullnameField';
-import { getUserFieldValidationFunc } from 'Utils/bookingUtils';
+import { getUserFieldValidationFunc } from 'Utils/bookingValidationUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import EmbedSvg from './embedSVG';
 import { strings } from 'Constants/strings';

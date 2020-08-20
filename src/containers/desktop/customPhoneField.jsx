@@ -16,7 +16,7 @@ import {
 	getBooking,
 } from 'Utils/stateUtils';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
-import { checkPhoneNumberValidity } from 'Utils/validationUtils';
+import { checkPhoneNumberValidity } from 'Utils/bookingValidationUtils';
 import { setUserAttributes } from 'Utils/analytics';
 
 class CustomPhoneField extends React.Component {
@@ -205,8 +205,8 @@ class CustomPhoneField extends React.Component {
 								/>
 							)}
 							<span
-								className={`label-phone 
-												${showTelephoneInputComponent ? 'telephone-input-label-animated' : ''}  
+								className={`label-phone
+												${showTelephoneInputComponent ? 'telephone-input-label-animated' : ''}
 												${
 													showTelephoneInputComponent &&
 													platform ===

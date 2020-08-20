@@ -7,6 +7,7 @@ import classNames from 'classnames';
 import withRedux from 'next-redux-wrapper';
 import { Provider } from 'react-redux';
 import { fromJS } from 'immutable';
+import { strings } from 'Constants/strings';
 
 /* Redux Store/Thunks */
 import { setServerPageStatus } from 'Actions/serverStatus';
@@ -33,6 +34,7 @@ import {
 	getHost,
 } from 'Utils/stateUtils';
 import initCookies from 'Utils/initialiseCookies';
+import { getLocalizationLabels } from 'Utils/localizationUtils';
 import {
 	hasValidCurrencyCode,
 	hasValidLanguageCode,
@@ -90,10 +92,17 @@ import {
 	ACTIVE_LANGUAGE_CODES,
 	ANALYTICS_PLATFORM,
 	COOKIE,
-	CUSTOM_DIMENSIONS_KEYS,
 } from 'Constants/constants';
 
 class AppElements extends App {
+	constructor(props) {
+		super(props);
+
+		strings.setContent({
+			default: props.localizedStrings,
+		});
+	}
+
 	state = {
 		showTimerPopUp: false,
 		pageLoaded: true,
@@ -305,12 +314,12 @@ class AppElements extends App {
 					<Conditional if={showComponent && pageLoaded}>
 						<div
 							key='content-main'
-							className={`content-main 
+							className={`content-main
                                 ${
 									PlatformUtils.isDesktop()
 										? headerClassDesktop
 										: headerClassMobile
-								} 
+								}
                                 ${
 									!PlatformUtils.isDesktop() && isHelpPage
 										? 'bg-white'
@@ -476,6 +485,11 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const APIServerStatus = getAPIServerError(store.getState());
 	const APIServerStatusCode = APIServerStatus.statusCode;
 	const serverStatusCode = ErrorCode(pageStatusCode, APIServerStatusCode);
+	// lang set in url slug takes precendence over cookie value
+	// as cookie gets set *after* the user has manually changed langauge
+	// which happens via url slug
+	const lang = paramLang || cookieLang || 'en';
+	const localizedStrings = await getLocalizationLabels({ lang });
 	return {
 		pageProps,
 		cookies,
@@ -484,6 +498,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		location,
 		serverStatusCode,
 		host: getHost(store.getState()),
+		localizedStrings,
 	};
 };
 

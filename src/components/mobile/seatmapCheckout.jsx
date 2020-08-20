@@ -14,7 +14,7 @@ import {
 	getPricePayable,
 	getRetailPriceInUSD,
 } from 'Utils/breakupUtils';
-import { validateBookingData } from 'Utils/validationUtils';
+import { validateBookingData } from 'Utils/bookingValidationUtils';
 import Button from '../common/button';
 import BookingUserDetails from './bookingUserDetails';
 import BookingPaymentDetails from './bookingPaymentDetails';

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import PaymentCardComponent from './paymentCardComponent';
 import { getTotalPassengersFromBooking } from 'Utils/bookingUtils';
-import { validateBookingData } from 'Utils/validationUtils';
+import { validateBookingData } from 'Utils/bookingValidationUtils';
 import { ProductMainCheckout as ProductMainCheckoutBase } from '../common/productMainCheckout';
 import CheckoutDetailsComponent from './checkoutDetailsComponent';
 import { notify } from '../common/notify';

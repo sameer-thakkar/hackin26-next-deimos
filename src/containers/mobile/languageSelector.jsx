@@ -5,11 +5,11 @@ import Router, { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import { fromJS, Map } from 'immutable';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-import SelectionListItem from 'Models/selectionListItem';
 import SelectorModal from 'Components/mobile/selectorModal';
 import { filterPredicateFactory } from 'Utils/gen';
 import { notify } from 'Components/common/notify';
 import { strings } from 'Constants/strings';
+import { getLocalizationLabels } from 'Utils/localizationUtils';
 
 class LanguageSelectorElements extends React.PureComponent {
 	static propTypes = {
@@ -52,14 +52,25 @@ class LanguageSelectorElements extends React.PureComponent {
 		return `/${code}${location.href}${location.search}`;
 	};
 
-	changeLanguage = languageCode => {
+	changeLanguage = async languageCode => {
 		const { paramLang, languageMap } = this.props;
 		if (paramLang !== languageCode) {
 			const { displayName: languageName } = languageMap.get(languageCode);
+			// download the new language file
+			// set the strings
+			const localizedStrings = await getLocalizationLabels({
+				lang: languageCode,
+			});
+
+			strings.setContent({
+				default: localizedStrings,
+			});
+
 			Router.replace(
 				this.getLanguageHref(),
 				this.getLanguageUrl(paramLang, languageCode),
 			);
+
 			notify.showConfirmation(
 				strings.formatString(
 					strings.SELECTOR_MODAL.LANGUAGE_CHANGE,

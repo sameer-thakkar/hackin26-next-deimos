@@ -58,6 +58,12 @@ module.exports = withBundleAnalyzer(
 		withLess(
 			withImages({
 				inlineImageLimit: 0,
+				future: {
+					excludeDefaultMomentLocales: true,
+				},
+				experimental: {
+					productionBrowserSourceMaps: true,
+				},
 				webpack(config, options) {
 					if (!options.isServer) {
 						config.node = {

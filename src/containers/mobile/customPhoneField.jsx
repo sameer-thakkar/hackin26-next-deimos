@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import ReactTelInput from 'react-telephone-input';
-import { checkPhoneNumberValidity } from 'Utils/validationUtils';
+import { checkPhoneNumberValidity } from 'Utils/bookingValidationUtils';
 import {
 	FIELD_ERROR,
 	FLAGS_IMAGE,

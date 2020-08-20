@@ -14,11 +14,6 @@ import {
 	getMinPriceTag,
 } from './pricingUtils';
 import {
-	checkEmail,
-	checkFullName,
-	checkPhoneNumberValidity,
-} from './validationUtils';
-import {
 	formatTime,
 	formatDurationToHoursMinutes,
 	localDateTimetoMomentDate,
@@ -44,7 +39,6 @@ import { getBreakup, getPricePayable } from './breakupUtils';
 import { log } from './logUtils';
 import { getSmartLookUrl } from './smartLookUtils';
 import { strings } from 'Constants/strings';
-import { isEmptyString } from './gen';
 import { isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils } from './productUtils';
 
 export const getTotalPassengersFromBooking = booking => {
@@ -56,25 +50,6 @@ export const getCustomerCount = ({ selectionMap, groupSize }) => {
 	return selectionMap && selectionMap.size !== 0
 		? selectionMap.valueSeq().reduce((people, total) => total + people)
 		: groupSize;
-};
-
-/**
- * @param name the user field or just the name of the user field as an object
- * @returns {function} the validation function for that user field
- */
-export const getUserFieldValidationFunc = ({ name }) => {
-	switch (name) {
-		case FIELD_NAME.NAME:
-			return checkFullName;
-		case FIELD_NAME.EMAIL:
-			return checkEmail;
-		case FIELD_NAME.PHONE:
-			return checkPhoneNumberValidity;
-		case FIELD_NAME.WEIGHT:
-			return isEmptyString;
-		default:
-			return isEmptyString;
-	}
 };
 
 /**

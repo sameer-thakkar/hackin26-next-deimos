@@ -17,7 +17,7 @@ import {
 	trackEvent,
 } from 'Utils/analytics';
 import { getSelectedInventory, isOnRequest } from 'Utils/bookingUtils';
-import { validateBookingData } from 'Utils/validationUtils';
+import { validateBookingData } from 'Utils/bookingValidationUtils';
 import {
 	getBreakup,
 	getCurrency,
@@ -195,14 +195,14 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const bookingEditSectionProps = {
 			title: !isSeatmap
 				? slotDesc
-				: `${slotDesc || ''} 
+				: `${slotDesc || ''}
 			${
 				slotDesc && scheduleInfo[0] !== undefined
 					? scheduleInfo[0].toLowerCase() + scheduleInfo.slice(1)
 					: scheduleInfo || ''
 			}`.trim(),
 			subTitle: !isSeatmap
-				? `${ticketDesc || ''} 
+				? `${ticketDesc || ''}
 			${
 				ticketDesc && scheduleInfo[0] !== undefined
 					? scheduleInfo[0].toLowerCase() + scheduleInfo.slice(1)

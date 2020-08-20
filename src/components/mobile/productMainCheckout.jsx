@@ -10,7 +10,7 @@ import {
 	getPricePayable,
 	getRetailPriceInUSD,
 } from 'Utils/breakupUtils';
-import { validateBookingData } from 'Utils/validationUtils';
+import { validateBookingData } from 'Utils/bookingValidationUtils';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
 import PageLoader from '../common/pageLoader';
 import { notify } from '../common/notify';
