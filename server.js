@@ -8,16 +8,27 @@ const handle = app.getRequestHandler();
 const morgan = require('morgan');
 
 // Creating custom token, ones defined in doc doesn't work (Reported in multiple github issues)
-morgan.token('request-headers', function (req, res) { return JSON.stringify(req.headers) })
-morgan.token('response-headers', function (req, res) { return JSON.stringify(req.headers) })
+morgan.token('request-headers', function (req, res) {
+	return JSON.stringify(req.headers);
+});
+morgan.token('response-headers', function (req, res) {
+	return JSON.stringify(req.headers);
+});
 
 app.prepare().then(() => {
 	const server = express();
 
 	// Two break lines for better readability
-	server.use(morgan('\n\n [NEXT REQUEST FAILED] [:status] [:method] [:date[clf]] url - :url - :response-time ms -  \n request-header :request-headers \n\n response-header :response-headers', {
-		skip: function (req, res) { return res.statusCode < 400 }
-	  }))
+	server.use(
+		morgan(
+			'\n\n [NEXT REQUEST FAILED] [:status] [:method] [:date[clf]] url - :url - :response-time ms -  \n request-header :request-headers \n\n response-header :response-headers',
+			{
+				skip: function (req, res) {
+					return res.statusCode < 400;
+				},
+			},
+		),
+	);
 
 	// Embed Redirects
 	server.get('/top-tourist-destinations-table', (req, res) => {
@@ -63,9 +74,12 @@ app.prepare().then(() => {
 		return handle(req, res);
 	});
 
-	server.listen(port, err => {
+	const serverInstance = server.listen(port, err => {
 		if (err) throw err;
 		//eslint-disable-next-line
 		console.log(`> Ready on http://localhost:${port}`);
 	});
+
+	serverInstance.keepAliveTimeout = 61 * 1000;
+	serverInstance.headersTimeout = 65 * 1000;
 });
