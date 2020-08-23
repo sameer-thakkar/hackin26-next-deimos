@@ -203,7 +203,6 @@ class CustomFields extends CustomFieldsBase {
 			required,
 			value,
 		} = field;
-
 		let displayNameLabel = this.getDisplayName(displayName);
 		let customID;
 		let subText =

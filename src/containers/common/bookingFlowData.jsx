@@ -10,6 +10,7 @@ import PageLoader from 'Components/common/pageLoader';
 /* Redux Store/Thunks/Actions */
 import { fetchPricing } from 'Thunks/pricing';
 import { fetchProduct } from 'Thunks/product';
+import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { checkApplePayAvailability } from 'Thunks/applePay';
 import { fetchPaymentGateway } from 'Thunks/paymentGateway';
 import {
@@ -31,6 +32,7 @@ import {
 	getPaymentGatewayKey,
 	getCitiesMap,
 	getCurrentCurrency,
+	getUserGeoLocation,
 } from 'Utils/stateUtils';
 import { loadPaymentGateway } from 'Utils/paymentUtils';
 import {
@@ -38,18 +40,12 @@ import {
 	getProductPageTitle,
 	getTourCountryCode,
 } from 'Utils/productUtils';
-import {
-	getDiscountedFuturesBoolFromUrl,
-	getLocationObjectFromRouter,
-	getSourceFromUrl,
-} from 'Utils/urlUtils';
+import { getLocationObjectFromRouter, getSourceFromUrl } from 'Utils/urlUtils';
 import { write } from 'Utils/localStoreUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
-	bookingFlowPush,
 	getAnalyticsFlowType,
 	getCurrentBookingStage,
-	getDiscountedFuturesTours,
 	hasValidPax,
 } from 'Utils/bookingFlowUtils';
 import 'Utils/gen';
@@ -58,15 +54,11 @@ import { computeDaysTillExperience } from 'Utils/dateUtils';
 
 /* Constants */
 import {
-	BOOKING_FLOW_STAGE,
-	BOOKING_FLOW_SUBSTAGE,
-	DIGITAL_EXPERIENCE_CITY_CODE,
 	FLEXIBLE_START_TIME,
 	PAYMENT_GATEWAY_TYPE,
 	PLATFORM,
 	POST_CHECKOUT_STAGES,
 } from 'Constants/constants';
-import HelmetUtilities from 'Utils/helmetUtils';
 import CustomHeader from 'Components/mobile/customHeader';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
 
@@ -84,11 +76,12 @@ class BookingFlowData extends React.Component {
 			paymentGatewayType,
 			paymentGatewayKey,
 			onFetchPricing,
-			currentCityCode,
+			requestUserGeoLocation,
 		} = this.props;
 		window.scrollTo(0, 0);
 		this.updateDocumentTitle();
 		onFetchPricing(id);
+		requestUserGeoLocation();
 		if (paymentGatewayType) {
 			loadPaymentGateway(
 				paymentGatewayType,
@@ -309,6 +302,7 @@ const mapStateToProps = (state, ownProps) => {
 	const paymentGatewayKey = getPaymentGatewayKey(state);
 	const currentCityCode = state.get('city').get('currentCityCode');
 	const citiesMap = getCitiesMap(state);
+	const userGeoLocation = getUserGeoLocation(state);
 	const currencyCode =
 		getCurrentCurrency(state) ||
 		state.getIn([
@@ -331,6 +325,7 @@ const mapStateToProps = (state, ownProps) => {
 		booking,
 		citiesMap,
 		currentCityCode,
+		userGeoLocation,
 	};
 };
 
@@ -363,6 +358,9 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 	onSetSingleVariantDiscountedFutures() {
 		dispatch(setProductTypeAsSingleVariantDiscountedFuture());
+	},
+	requestUserGeoLocation() {
+		dispatch(fetchUserGeoLocation());
 	},
 });
 
