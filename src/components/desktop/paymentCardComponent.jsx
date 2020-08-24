@@ -188,7 +188,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 										fit='contain'
 										src={getImgixUrl({
 											url:
-												'https://cdn-s3.headout.com/assets/images/checkout/card-list.jpg',
+												'https://cdn-s3.headout.com/assets/images/checkout/payment-methods.svg',
 											height: 16,
 											quality: 50,
 										})}

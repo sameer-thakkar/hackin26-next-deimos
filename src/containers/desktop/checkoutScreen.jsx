@@ -453,7 +453,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							tailwind='mt-2'
 							src={getImgixUrl({
 								url:
-									'https://cdn-s3.headout.com/assets/images/checkout/security-compilance.jpg',
+									'https://cdn-s3.headout.com/assets/images/checkout/security-compliance-v1.svg',
 								height: 16,
 								quality: 50,
 							})}
