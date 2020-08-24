@@ -13,7 +13,6 @@ import {
 	PAGE_TYPE,
 	SAFETY_BANNERS_TYPE,
 } from 'Constants/constants';
-import { fetchCities } from 'Thunks/city';
 import { fetchProductList } from 'Thunks/productList';
 import { changePage } from 'Actions/page';
 import {
@@ -45,6 +44,7 @@ import {
 import HelmetUtilities from 'Utils/helmetUtils';
 import { strings } from 'Constants/strings';
 import { getWebPathString } from 'Utils/urlUtils';
+import withAmp from 'HOC/withAmp';
 import SafeBanner from 'Components/common/safeBanner';
 import Conditional from 'Components/common/conditional';
 import CategoryLongForm from 'Components/common/categoryLongForm';
@@ -66,6 +66,7 @@ export class SuperCategoryPageElements extends React.Component {
 		subCategories: PropTypes.object,
 		location: PropTypes.object,
 		cookies: PropTypes.object,
+		amp: PropTypes.bool,
 		prismicCategoryContent: PropTypes.object,
 	};
 
@@ -127,7 +128,7 @@ export class SuperCategoryPageElements extends React.Component {
 	}
 
 	getSquareCategories = () => {
-		const { paramLang } = this.props;
+		const { paramLang, amp } = this.props;
 		const categories = this.getSubCategories().sortBy(category =>
 			category.get('name'),
 		);
@@ -138,6 +139,7 @@ export class SuperCategoryPageElements extends React.Component {
 						category,
 						paramLang,
 						withBase: false,
+						isAmp: amp,
 					});
 					return (
 						<CategoryCard
@@ -223,6 +225,7 @@ export class SuperCategoryPageElements extends React.Component {
 			helmetFunctions,
 			safeCategoryIds,
 			prismicCategoryContent,
+			amp,
 		} = this.props;
 		const { slices } = prismicCategoryContent;
 		if (!(citiesMap && superCategory)) return <PageLoader />;
@@ -278,7 +281,7 @@ export class SuperCategoryPageElements extends React.Component {
 					</div>
 					{this.getExpandedCategories()}
 				</div>
-				<Conditional if={slices}>
+				<Conditional if={slices && !amp}>
 					<CategoryLongForm slices={slices} />
 				</Conditional>
 			</>
@@ -386,38 +389,11 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 });
 
-const fetchData = ({ store, location, params, cookies, req }) => {
-	const { cityCode, categoryId } = getCityAndCategoryId({
-		store,
-		location,
-		params,
-	});
-	const dispatch = store.dispatch;
-
-	return Promise.all([
-		dispatch(changeCity({ cityCode, cookies })),
-		dispatch(fetchCities()),
-		dispatch(
-			fetchCategoryFeed({ categoryId, depth: 1, lang: params.lang }),
-		),
-	]).then(() =>
-		dispatch(
-			fetchProductList({
-				cityCode,
-				params: getParams(
-					getCategoryfromStateUtils(store.getState(), categoryId),
-				),
-				lang: params.lang,
-				req,
-			}),
-		),
-	);
-};
-
 const connectSuperCategoryPage = connect(mapStateToProps, mapDispatchToProps);
-
-const SuperCategoryPage = withRouter(
-	connectSuperCategoryPage(withCookies(SuperCategoryPageElements)),
+const SuperCategoryPage = withAmp(
+	withRouter(
+		connectSuperCategoryPage(withCookies(SuperCategoryPageElements)),
+	),
 );
 
-export { SuperCategoryPage, fetchData };
+export default SuperCategoryPage;

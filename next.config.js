@@ -119,6 +119,12 @@ module.exports = withBundleAnalyzer(
 							],
 						}),
 					);
+
+					config.module.rules.push({
+						test: /\.css$/,
+						use: 'raw-loader',
+					});
+
 					return config;
 				},
 			}),

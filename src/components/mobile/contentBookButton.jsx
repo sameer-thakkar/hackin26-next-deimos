@@ -6,6 +6,9 @@ import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import { getProduct, getPricing, getBooking } from 'Utils/stateUtils';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
+import withAmp from 'HOC/withAmp';
+import { getExperiencePageUrl } from 'Utils/productUtils';
+import { QUERY_PARAM } from 'Constants/constants';
 
 class ContentBookButtonElements extends React.Component {
 	displayName = 'ContentBookButton';
@@ -17,6 +20,7 @@ class ContentBookButtonElements extends React.Component {
 		location: PropTypes.object.isRequired,
 		params: PropTypes.object.isRequired,
 		handleNextStepModalClick: PropTypes.func,
+		amp: PropTypes.bool,
 	};
 
 	isProductAvailable = () => {
@@ -61,21 +65,45 @@ class ContentBookButtonElements extends React.Component {
 	};
 
 	render() {
+		const {
+			product: { id },
+			params: { lang },
+			amp,
+		} = this.props;
 		const isProductAvailable = this.isProductAvailable();
 		const isDiscountedFuturesAvailable = this.isDiscountedFuturesAvailable();
 		const ctaText =
 			isDiscountedFuturesAvailable && !isProductAvailable
 				? strings.DISCOUNTED_FUTURE.CTA_TEXT
 				: strings.CBB_CTA;
+
+		const onlyDiscountedFutures =
+			isDiscountedFuturesAvailable && !isProductAvailable;
+
+		let bookingFlowAmpUrl;
+		if (isDiscountedFuturesAvailable && !onlyDiscountedFutures) {
+			bookingFlowAmpUrl = getExperiencePageUrl({
+				id,
+				lang,
+				query: `?${QUERY_PARAM.DF_SELECTION}=1`,
+			});
+		} else {
+			bookingFlowAmpUrl = `${getBookingFlowUrl({
+				id,
+				lang,
+			})}${onlyDiscountedFutures ? `?isDiscountedFutures=1` : ''}`;
+		}
+
 		return isProductAvailable || isDiscountedFuturesAvailable ? (
 			<div
 				className='book-now-wrapper block'
-				onClick={this.handleCTAClick}
+				onClick={amp ? null : this.handleCTAClick}
 			>
 				<a
 					className='book-now-wrapper block'
-					target={'_blank'}
-					onClick={this.handleCTAClick}
+					target={amp ? null : '_blank'}
+					onClick={amp ? null : this.handleCTAClick}
+					href={amp ? bookingFlowAmpUrl : null}
 				>
 					<div className='book-now available'>
 						<LSpan>{ctaText}</LSpan>
@@ -103,8 +131,8 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const ContentBookButton = withRouter(
-	connect(mapStateToProps)(ContentBookButtonElements),
+const ContentBookButton = withAmp(
+	withRouter(connect(mapStateToProps)(ContentBookButtonElements)),
 );
 
 export default ContentBookButton;

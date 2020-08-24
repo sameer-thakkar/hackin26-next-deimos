@@ -387,3 +387,7 @@ export const getErrorMessageFromUrl = location => {
 		? queryObject.errorMessage
 		: null;
 };
+
+export const isAmpUrl = query => {
+	return query.amp === '1';
+};

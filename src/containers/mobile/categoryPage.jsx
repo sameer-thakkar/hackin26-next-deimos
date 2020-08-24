@@ -5,7 +5,11 @@ import withCookies from 'HOC/withCookies';
 import { List } from 'immutable';
 import { changeCity } from 'Actions/city';
 import { fetchProductList } from 'Thunks/productList';
-import { getCityAndCategoryId, getApiQuery } from 'Utils/categoryUtils';
+import {
+	getCityAndCategoryId,
+	getApiQuery,
+	getCategoryUrl,
+} from 'Utils/categoryUtils';
 import { getFilters, removeFilterKeys, replacePageQuery } from 'Utils/urlUtils';
 import {
 	getMockStore,
@@ -39,6 +43,7 @@ import SortOrders from 'Components/mobile/sortOrders';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import HelmetUtilities from 'Utils/helmetUtils';
+import withAmp from 'HOC/withAmp';
 import TourListPageSVG from 'Static/svg/tour-list-page.svg';
 import Conditional from 'Components/common/conditional';
 import SafeBanner from 'Components/common/safeBanner';
@@ -64,6 +69,7 @@ class CategoryPageElements extends React.Component {
 		filters: PropTypes.object,
 		isFetching: PropTypes.bool,
 		cookies: PropTypes.object,
+		amp: PropTypes.bool,
 		prismicCategoryContent: PropTypes.object,
 	};
 
@@ -185,9 +191,10 @@ class CategoryPageElements extends React.Component {
 		);
 	};
 
-	getSortType = () => {
-		const sortType = this.props.filters.get('sort-type');
-		const sortOrder = this.props.filters.get('sort-order');
+	getSortType = categoryUrl => {
+		const { amp, filters } = this.props;
+		const sortType = filters.get('sort-type');
+		const sortOrder = filters.get('sort-order');
 		let sortText = null;
 		let sortSvg = null;
 		switch (sortType) {
@@ -212,7 +219,8 @@ class CategoryPageElements extends React.Component {
 				break;
 			}
 		}
-		return (
+
+		const sortTypeButton = (
 			<div className='results-sort' onClick={this.showSort}>
 				{sortText ? <LSpan>{sortText}</LSpan> : null}
 				{sortSvg ? (
@@ -220,6 +228,15 @@ class CategoryPageElements extends React.Component {
 				) : null}
 			</div>
 		);
+
+		if (amp) {
+			return (
+				<a className='block' href={categoryUrl}>
+					{sortTypeButton}
+				</a>
+			);
+		}
+		return sortTypeButton;
 	};
 
 	setLastVisitedCategory = category => {
@@ -282,13 +299,24 @@ class CategoryPageElements extends React.Component {
 			categoryId,
 			helmetFunctions,
 			location,
+			paramLang,
 			safeCategoryIds,
 			prismicCategoryContent,
 			category,
+			amp,
 		} = this.props;
 		if (!city) return null;
 		const metaDataContent = this.getMetaDataContent();
 		const { slices } = prismicCategoryContent || {};
+
+		const categoryUrl = category
+			? getCategoryUrl({
+					category,
+					paramLang,
+					withBase: false,
+					isAmp: false,
+			  })
+			: '';
 
 		return (
 			<>
@@ -309,7 +337,7 @@ class CategoryPageElements extends React.Component {
 					<FilterTags location={location} />
 					<div className='results-head'>
 						{this.getResultsText()}
-						{this.getSortType()}
+						{this.getSortType(categoryUrl)}
 					</div>
 					<div className='sort-filter-popup'>
 						<PopUpSmall
@@ -355,7 +383,10 @@ class CategoryPageElements extends React.Component {
 							</div>
 						) : null}
 					</div>
-					<FAB clickCallback={this.showFilter}>
+					<FAB
+						clickCallback={this.showFilter}
+						ampClickUrl={categoryUrl}
+					>
 						<EmbedSvg
 							path={this.tourListPageSVG}
 							symbolID='filter-icon-2'
@@ -378,7 +409,7 @@ class CategoryPageElements extends React.Component {
 						/>
 					</PopUpSlide>
 				</div>
-				<Conditional if={slices}>
+				<Conditional if={slices & !amp}>
 					<CategoryLongForm slices={slices} />
 				</Conditional>
 			</>
@@ -445,6 +476,7 @@ const mapStateToProps = (state, ownProps) => {
 	return {
 		location,
 		params,
+		paramLang: params.lang,
 		queryParams,
 		apiQueryParams,
 		citiesMap,
@@ -494,6 +526,8 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 
 const connectCategoryPage = connect(mapStateToProps, mapDispatchToProps);
 
-const CategoryPage = connectCategoryPage(withCookies(CategoryPageElements));
+const CategoryPage = connectCategoryPage(
+	withCookies(withAmp(CategoryPageElements)),
+);
 
 export { CategoryPage };

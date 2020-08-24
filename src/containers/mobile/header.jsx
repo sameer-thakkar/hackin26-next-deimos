@@ -202,13 +202,19 @@ class HeaderElements extends React.Component {
 		return (
 			<div className='mobile-header' ref={this.selfRef}>
 				<div className='left confirmation-header'>
-					<Logo clickUrl={constructCityURL(currentCityCode)} />
+					<Logo
+						clickUrl={constructCityURL(currentCityCode)}
+						ampWidth={125}
+						ampHeight={20}
+					/>
 					<Conditional if={showDefaultLogo}>
 						<div className='seprator-logo'>|</div>
 						<Logo
 							clickUrl={`${lang ? `/${lang}` : ''}/`}
 							showPoweredLogo={true}
 							clickUrlHref={`${lang ? '/[lang]' : ''}/`}
+							ampWidth={125}
+							ampHeight={20}
 						/>
 					</Conditional>
 				</div>

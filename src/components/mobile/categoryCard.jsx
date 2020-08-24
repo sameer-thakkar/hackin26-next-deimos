@@ -3,11 +3,6 @@ import PropTypes from 'prop-types';
 import Link from 'next/link';
 import Image from '../common/image';
 
-/**
- * This is the category card which will be used through out the app
- *
- */
-
 class CategoryCard extends React.Component {
 	static propTypes = {
 		title: PropTypes.string.isRequired,
@@ -56,6 +51,7 @@ class CategoryCard extends React.Component {
 								height={180}
 								alt={titleText}
 								render={true}
+								layout='fill'
 							/>
 							<div className='category-content-wrapper'>
 								{this.svg}

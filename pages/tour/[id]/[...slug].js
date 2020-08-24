@@ -126,7 +126,7 @@ ProductPageElements.getInitialProps = async ctx => {
 	/* PreRender Server Functions */
 
 	await store.dispatch(fetchCities());
-	await store.dispatch(changePage(PAGE_TYPE.PRODUCT));
+	await store.dispatch(changePage(PAGE_TYPE.EXPERIENCE));
 	await store.dispatch(resetBookingStore({ id }));
 	await store.dispatch(fetchProduct({ id, lang, req }));
 	await store.dispatch(fetchSimilarProducts({ id, lang, req }));
@@ -204,5 +204,7 @@ ProductPageElements.getInitialProps = async ctx => {
 };
 
 const ProductPage = connectProductPage(ProductPageElements);
+
+export const config = { amp: 'hybrid' };
 
 export default ProductPage;

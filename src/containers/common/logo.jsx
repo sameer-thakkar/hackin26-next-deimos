@@ -6,6 +6,7 @@ import { getHost, getCurrentPage, getDomainLogoConfig } from 'Utils/stateUtils';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import LinkWrapper from 'Components/common/linkWrapper';
+import { useAmp } from 'next/amp';
 
 const LogoSection = ({
 	logo,
@@ -13,15 +14,16 @@ const LogoSection = ({
 	currentPage,
 	clickUrl,
 	linkProps,
-	isAmp = false,
-	width,
-	height,
+	ampWidth,
+	ampHeight,
 	layout,
 	whitewash = true,
 	forceFullyWhitewash = false,
 	confirmationPageLogo = false,
 }) => {
 	const location = useRouter();
+	const amp = useAmp();
+
 	const whitewashLogo =
 		whitewash &&
 		isBookingFlowPage({ currentPage, location }) &&
@@ -44,11 +46,11 @@ const LogoSection = ({
 			linkProps={linkProps}
 		>
 			<div className='main-logo-wrapper'>
-				{isAmp ? (
+				{amp ? (
 					<amp-img
 						src={optimizedLogoURI}
-						width={width}
-						height={height}
+						width={ampWidth}
+						height={ampHeight}
 						layout={layout}
 					/>
 				) : (
@@ -76,9 +78,8 @@ LogoSection.propTypes = {
 	currentPage: PropTypes.string.isRequired,
 	clickUrl: PropTypes.string.isRequired,
 	linkProps: PropTypes.object,
-	isAmp: PropTypes.bool,
-	width: PropTypes.number,
-	height: PropTypes.number,
+	ampWidth: PropTypes.number,
+	ampHeight: PropTypes.number,
 	layout: PropTypes.string,
 	whitewash: PropTypes.bool,
 	forceFullyWhitewash: PropTypes.bool,

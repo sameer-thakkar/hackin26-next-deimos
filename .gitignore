@@ -30,3 +30,7 @@ public/static/css
 
 # Lighthouse report files
 .lighthouseci
+
+# Generated AMP files
+amp/pageSources
+*.min.css.tmp

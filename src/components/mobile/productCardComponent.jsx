@@ -21,6 +21,7 @@ import SafeFlag from 'Components/common/safeFlag';
 import FloatingRibbon from 'Components/common/productCardRibbon';
 import { formatDurationToHoursMinutes } from 'Utils/dateUtils';
 import RenderOneOf from 'Components/common/renderOneOf';
+import withAmp from 'HOC/withAmp';
 
 class ProductCardComponentElements extends React.Component {
 	getStarSvg() {
@@ -58,6 +59,7 @@ class ProductCardComponentElements extends React.Component {
 			className,
 			showCityName,
 			paramLang,
+			amp,
 		} = this.props;
 		const {
 			name,
@@ -83,7 +85,7 @@ class ProductCardComponentElements extends React.Component {
 			otherPricesExist,
 		} = listingPrice || {};
 		const numRatings = reviewCount;
-		const clickUrl = getProductCardClickUrl({
+		let clickUrl = getProductCardClickUrl({
 			productCard,
 			paramLang,
 			withBase: false,
@@ -92,10 +94,16 @@ class ProductCardComponentElements extends React.Component {
 			productCard,
 		);
 		const duration = formatDurationToHoursMinutes(minDuration);
+		if (amp) {
+			clickUrl = `${clickUrl}?amp=1`;
+		}
 		return (
 			<div
 				className='category-card-link-wrapper block'
-				onClick={this.handleClick}
+				onClick={amp ? null : this.handleClick}
+				on={amp ? `tap:AMP.navigateTo(url="${clickUrl}")` : null}
+				role={amp ? 'button' : null}
+				tabIndex={amp ? '0' : null}
 				itemScope
 				itemType='https://schema.org/Product'
 			>
@@ -136,6 +144,7 @@ class ProductCardComponentElements extends React.Component {
 							width={MIDAS_PRODUCT_IMAGE_SIZE.WIDTH}
 							height={MIDAS_PRODUCT_IMAGE_SIZE.HEIGHT}
 							render={false}
+							layout='responsive'
 							preventLoadJerk
 						/>
 						<div className='product-content-wrapper'>
@@ -224,6 +233,7 @@ ProductCardComponentElements.propTypes = {
 	showCityName: PropTypes.bool,
 	renderImageInServer: PropTypes.bool,
 	visible: PropTypes.bool,
+	amp: PropTypes.bool,
 };
 
 const mapStateToProps = (state, ownProps) => {
@@ -239,8 +249,8 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const ProductCardComponent = withRouter(
-	connect(mapStateToProps)(ProductCardComponentElements),
+const ProductCardComponent = withAmp(
+	withRouter(connect(mapStateToProps)(ProductCardComponentElements)),
 );
 
 ProductCardComponent.propTypes = {

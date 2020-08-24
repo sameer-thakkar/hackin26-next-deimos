@@ -69,10 +69,10 @@ export const getCanonicalURL = ({
 	const canonicalUrl = product.get('canonicalUrl');
 	const langPrefix =
 		paramLang && paramLang.toUpperCase() !== 'EN' ? `/${paramLang}` : '';
-	const ampPrefix = isAmp ? '/amp' : '';
-	return `${relative ? '' : getBaseUrl()}${ampPrefix}${langPrefix}${
+	const ampQueryParam = isAmp ? '?amp=1' : '';
+	return `${relative ? '' : getBaseUrl()}${langPrefix}${
 		canonicalUrl || productUrl
-	}`;
+	}${ampQueryParam}`;
 };
 
 export const getAlternateURL = ({
@@ -88,10 +88,10 @@ export const getAlternateURL = ({
 		paramLang && paramLang.toUpperCase() !== 'EN'
 			? `/${paramLang.toLowerCase()}`
 			: '';
-	const ampPrefix = isAmp ? '/amp' : '';
-	return `${relative ? '' : getBaseUrl()}${ampPrefix}${langPrefix}${
+	const ampQueryParam = isAmp ? '?amp=1' : '';
+	return `${relative ? '' : getBaseUrl()}${langPrefix}${
 		canonicalUrl || productUrl
-	}`;
+	}${ampQueryParam}`;
 };
 
 export const isNoIndex = ({ product, paramLang }) => {
@@ -107,7 +107,7 @@ export const isNoIndex = ({ product, paramLang }) => {
 
 export const getProductCardClickAmpUrl = productCard => {
 	const { tourGroupUrl } = productCard;
-	return `/amp${tourGroupUrl}`;
+	return `${tourGroupUrl}?amp=1`;
 };
 
 export const isBroadwayProduct = productCard => {
@@ -937,4 +937,15 @@ export const getProductCashback = product => {
 		}
 	}
 	return null;
+};
+
+export const getExperiencePageUrl = ({ id, lang, query = '' }) => {
+	const langPrefix = lang ? `/${lang}` : '';
+	const routeWithId = `/tour/${id}`;
+	return `${langPrefix}${routeWithId}${query}`;
+};
+
+export const getExperienceLinkHref = lang => {
+	const langPrefix = lang ? `/[lang]` : '';
+	return `${langPrefix}/tour/[id]`;
 };

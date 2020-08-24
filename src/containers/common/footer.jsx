@@ -103,6 +103,8 @@ class FooterElements extends React.Component {
 								'/'
 							}
 							whitewash={false}
+							ampWidth={138}
+							ampHeight={22}
 						/>
 						<Conditional if={showLogo && showPoweredLogo}>
 							<div className='powered-by-logo-image-wrapper'>

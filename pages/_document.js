@@ -4,29 +4,29 @@ import { ServerStyleSheet } from 'styled-components';
 import { APP_DEEP_LINKS, DEVICE_TYPE } from 'Constants/constants';
 import PlatformUtils from 'Utils/platformUtils';
 import {
-	getExternalGTMKey,
 	getGTMKey,
 	getGTMAuth,
 	getGTMPreview,
-	getAmplitudeKey,
 	getFBAppId,
 	getFBPageId,
 	getGoogleAppClientId,
 } from 'Utils/keyUtils';
-import {
-	initializeAmplitude,
-	initializeGTM,
-	initializeNoScriptGTM,
-} from 'Server/initializeTrackingScripts';
+import { initializeNoScriptGTM } from 'Server/initializeTrackingScripts';
 import { isWhitelabel } from 'Utils/hostUtils';
 import { getHost, getConfigs } from 'Utils/stateUtils';
 import schemaMetaData from 'Constants/schema';
+import DocumentHead, { AmpAnalytics } from 'Components/common/documentHead';
+import ampTourCss from '!raw-loader!../src/css/amp/tour.min.css';
+import ampCategoryCss from '!raw-loader!../src/css/amp/category.min.css';
+import { isAmpUrl } from 'Utils/urlUtils';
 
 class MyDocument extends Document {
 	static async getInitialProps(ctx) {
-		const { store, req } = ctx;
+		const { store, req, query, pathname } = ctx;
+		const { lang } = query;
 		const sheet = new ServerStyleSheet();
 		const originalRenderPage = ctx.renderPage;
+
 		try {
 			ctx.renderPage = () =>
 				originalRenderPage({
@@ -38,17 +38,52 @@ class MyDocument extends Document {
 			const host = getHost(store.getState());
 			const favicon = getConfigs(store.getState()).getIn(['faviconUrl']);
 			const initialProps = await Document.getInitialProps(ctx);
+
+			const isAmp = isAmpUrl(query);
+			let stylesElement;
+
+			if (isAmp) {
+				let pathName;
+				let ampCss;
+
+				if (lang) {
+					pathName = pathname.split('/')[2];
+				} else {
+					pathName = pathname.split('/')[1];
+				}
+
+				if (pathName === 'category') {
+					ampCss = ampCategoryCss;
+				} else if (pathName === 'tour') {
+					ampCss = ampTourCss;
+				}
+
+				stylesElement = (
+					<>
+						{initialProps.styles}
+						<style
+							dangerouslySetInnerHTML={{
+								__html: ampCss,
+							}}
+						/>
+						{sheet.getStyleElement()}
+					</>
+				);
+			} else {
+				stylesElement = (
+					<>
+						{initialProps.styles}
+						{sheet.getStyleElement()}
+					</>
+				);
+			}
+
 			return {
 				...initialProps,
 				host,
 				favicon,
 				deviceType,
-				styles: (
-					<>
-						{initialProps.styles}
-						{sheet.getStyleElement()}
-					</>
-				),
+				styles: stylesElement,
 			};
 		} finally {
 			sheet.seal();
@@ -57,7 +92,6 @@ class MyDocument extends Document {
 
 	render() {
 		const { host, deviceType, favicon } = this.props;
-		const externalGTMKey = getExternalGTMKey(host);
 		const isWhitelabelHost = isWhitelabel({ host });
 		return (
 			<Html>
@@ -65,48 +99,7 @@ class MyDocument extends Document {
 					<meta charSet='UTF-8' />
 					<link rel='alternate' href={APP_DEEP_LINKS.ANDROID} />
 					<link rel='alternate' href={APP_DEEP_LINKS.IOS} />
-					{initializeGTM(
-						getGTMKey(DEVICE_TYPE.COMMON, host),
-						getGTMAuth(host),
-						getGTMPreview(host),
-					)}
-					{externalGTMKey ? initializeGTM(externalGTMKey) : null}
-					{initializeAmplitude(getAmplitudeKey())}
-					<link
-						rel='preload'
-						as='font'
-						href='https://cdn-s3.headout.com/assets/fonts/avenir-roman.woff2'
-						type='font/woff2'
-						crossOrigin='anonymous'
-					/>
-					<link
-						rel='preload'
-						as='font'
-						href='https://cdn-s3.headout.com/assets/fonts/avenir-black.woff2'
-						type='font/woff2'
-						crossOrigin='anonymous'
-					/>
-					<link
-						rel='preload'
-						as='font'
-						href='https://cdn-s3.headout.com/assets/fonts/Graphik-Regular-Web.woff2'
-						type='font/woff2'
-						crossOrigin='anonymous'
-					/>
-					<link
-						rel='preload'
-						as='font'
-						href='https://cdn-s3.headout.com/assets/fonts/Graphik-Medium-Web.woff2'
-						type='font/woff2'
-						crossOrigin='anonymous'
-					/>
-					<link
-						rel='preload'
-						as='font'
-						href='https://cdn-s3.headout.com/assets/fonts/Graphik-Semibold-Web.woff'
-						type='font/woff'
-						crossOrigin='anonymous'
-					/>
+					<DocumentHead host={host} deviceType={deviceType} />
 					<link
 						rel='preconnect dns-prefetch'
 						href='//cdn-imgix.headout.com'
@@ -124,19 +117,6 @@ class MyDocument extends Document {
 						href='//api.headout.com'
 					/>
 
-					{deviceType === DEVICE_TYPE.DESKTOP ? (
-						<link
-							rel='stylesheet'
-							type='text/css'
-							href='/static/css/desktopStyles.css'
-						/>
-					) : (
-						<link
-							rel='stylesheet'
-							type='text/css'
-							href='/static/css/mobileStyles.css'
-						/>
-					)}
 					<link
 						rel='apple-touch-icon'
 						type='image/png'
@@ -156,12 +136,6 @@ class MyDocument extends Document {
 						sizes='16x16'
 					/>
 					<link rel='shortcut icon' href={favicon} />
-					{/*{isWhitelabelHost ? null : (*/}
-					{/*	<link*/}
-					{/*		rel='manifest'*/}
-					{/*		href='/static/json/manifest.json'*/}
-					{/*	/>*/}
-					{/*)}*/}
 					{isWhitelabelHost ? null : (
 						<link
 							rel='mask-icon'
@@ -177,12 +151,6 @@ class MyDocument extends Document {
 					)}
 					{isWhitelabelHost ? null : (
 						<meta name='application-name' content='Headout' />
-					)}
-					{PlatformUtils.isDesktop() ? null : (
-						<meta
-							name='viewport'
-							content='initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,width=device-width,user-scalable=no'
-						/>
 					)}
 					{isWhitelabelHost ? null : (
 						<meta
@@ -239,6 +207,7 @@ class MyDocument extends Document {
 					/>
 				</Head>
 				<body>
+					<AmpAnalytics host={host} />
 					<Main />
 					<NextScript />
 				</body>

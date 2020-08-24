@@ -19,12 +19,16 @@ import {
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 	getVariantRelatedExpiryDate,
 	isSafetyDetailsExists,
+	getExperiencePageUrl,
+	getExperienceLinkHref,
 } from 'Utils/productUtils';
 import { removeBodyScroll } from 'Utils/scrollUtils';
 import {
 	CUSTOM_DIMENSIONS_KEYS,
 	PAGE_TYPE,
 	SAFETY_BANNERS_TYPE,
+	QUERY_PARAM,
+	GMAPS_AMP_IFRAME_SRC_URL,
 } from 'Constants/constants';
 import Banner from 'Models/banner';
 import BannerCarousel from 'Components/mobile/bannerCarousel';
@@ -61,10 +65,12 @@ import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
 import ProductPriceSection from 'Components/mobile/productPriceSection';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import withAmp from 'HOC/withAmp';
 import SafeBanner from 'Components/common/safeBanner';
 import SafeFlag from 'Components/common/safeFlag';
 import { getDateAfterXDays } from 'Utils/dateUtils';
 import RenderOneOf from 'Components/common/renderOneOf';
+import { getGCloudApiKey } from 'Utils/keyUtils';
 
 class ProductPageElements extends ProductPageBase {
 	static propTypes = {
@@ -77,6 +83,7 @@ class ProductPageElements extends ProductPageBase {
 		params: PropTypes.object.isRequired,
 		location: PropTypes.object.isRequired,
 		host: PropTypes.string.isRequired,
+		amp: PropTypes.bool,
 	};
 
 	state = {
@@ -276,6 +283,86 @@ class ProductPageElements extends ProductPageBase {
 		this.setOverlay(header, body, null, 'black-header');
 	};
 
+	showAddress = isDigitalExperienceProduct => {
+		const { amp, product } = this.props;
+		if (!product) return;
+		const { startLocation } = product;
+		const { longitude, latitude } = startLocation;
+		const address = getAddressAsString(product);
+		const disableTranslate = this.shouldDisableTranslate();
+
+		if (!address && isDigitalExperienceProduct) return;
+
+		if (amp) {
+			return (
+				<div className='details-content-wrapper map-section-wrapper'>
+					<div className='sub-header'>
+						<span>Where?</span>
+					</div>
+					{!latitude ? null : (
+						<div className='map-section'>
+							<amp-iframe
+								width='150'
+								height='100'
+								sandbox='allow-scripts allow-same-origin'
+								layout='responsive'
+								src={`${GMAPS_AMP_IFRAME_SRC_URL}?key=${getGCloudApiKey()}&q=${latitude},${longitude}&zoom=12`}
+							/>
+						</div>
+					)}
+				</div>
+			);
+		}
+
+		return (
+			<div className='details-content-wrapper map-section-wrapper'>
+				<div className='sub-header'>
+					<LSpan>{strings.PP_HEADING_WHERE}</LSpan>
+				</div>
+				<div className='details-content' onClick={this.showMapOverlay}>
+					<div className='details-content-marker'>
+						<EmbedSvg path={ProductSvg} symbolID='location' />
+					</div>
+					<div className='details-content-address'>
+						<p
+							className={`product-address ${
+								disableTranslate ? 'notranslate' : ''
+							}`}
+						>
+							{address}
+						</p>
+					</div>
+					<div>
+						<EmbedSvg
+							path={ProductSvg}
+							symbolID='right-arrow-thin'
+						/>
+					</div>
+				</div>
+				{!latitude ? null : (
+					<div className='map-section'>
+						<LazyGMap
+							lat={latitude}
+							lng={longitude}
+							height={'20em'}
+							zoom={14}
+							loadingMessage={''}
+							options={{
+								scrollwheel: false,
+								mapTypeControl: false,
+								fullscreenControlOptions: false,
+								zoomControlOptions: false,
+								fullscreenControl: false,
+								zoomControl: false,
+								disableDefaultUI: true,
+							}}
+						/>
+					</div>
+				)}
+			</div>
+		);
+	};
+
 	sendAnalyticsEvents = () => {
 		const { product, currentCity } = this.props;
 		// product might not exist on navigation from one product to another
@@ -320,7 +407,9 @@ class ProductPageElements extends ProductPageBase {
 			cookies,
 			onOpenDiscountedFuturesModal,
 			pricing,
+			amp,
 			booking,
+			query,
 		} = this.props;
 		const {
 			overlayVisible,
@@ -346,7 +435,6 @@ class ProductPageElements extends ProductPageBase {
 			name: headerTitle,
 			exclusions,
 			additionalInfo,
-			startLocation,
 			imageUploads = new List(),
 			discountedFuturesListingPrice,
 			currency,
@@ -354,11 +442,9 @@ class ProductPageElements extends ProductPageBase {
 			hasFreeCancellation,
 			allTags,
 		} = product;
-		const { longitude, latitude } = startLocation;
 		const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
 			product,
 		);
-		const address = getAddressAsString(product);
 		const topUserReviews = getReviewsWithImageUrls(id, topReviews);
 		const { reviewsDetails } = product;
 		const {
@@ -374,6 +460,13 @@ class ProductPageElements extends ProductPageBase {
 			booking,
 		});
 		const nextDateForBooking = getDateAfterXDays(30);
+		const experienceLink = {
+			href: getExperienceLinkHref(lang),
+			as: getExperiencePageUrl({
+				id,
+				lang,
+			}),
+		};
 		return (
 			<div
 				key='content-page'
@@ -411,7 +504,7 @@ class ProductPageElements extends ProductPageBase {
 						disableTranslate={true}
 						cookies={cookies}
 					/>
-					<Conditional if={isSafetyDetailsExists(allTags)}>
+					<Conditional if={isSafetyDetailsExists(allTags) && !amp}>
 						<div className='safe-banner-wrapper'>
 							<SafeBanner
 								isMobile
@@ -435,7 +528,10 @@ class ProductPageElements extends ProductPageBase {
 					</Conditional>
 					<div className='futures-and-regular-booking-modal'>
 						<Modal
-							open={openNextStepModal}
+							open={
+								openNextStepModal ||
+								query[QUERY_PARAM.DF_SELECTION]
+							}
 							containerClassName={'full-width-modal'}
 							contentClassName={'full-width-height'}
 						>
@@ -445,6 +541,10 @@ class ProductPageElements extends ProductPageBase {
 									svgSymbolId='rightArrow'
 									onSVGClick={() =>
 										this.handleNextStepModalClick(false)
+									}
+									experienceLink={
+										query[QUERY_PARAM.DF_SELECTION] &&
+										experienceLink
 									}
 								>
 									<BookingFlowHeader
@@ -632,6 +732,7 @@ class ProductPageElements extends ProductPageBase {
 								reviewsCount={reviewsCount}
 								ratingsCount={ratingsCount}
 								ratingsSplit={ratingsSplit}
+								product={product}
 							/>
 						) : null}
 						{ticketInfo ? (
@@ -643,63 +744,7 @@ class ProductPageElements extends ProductPageBase {
 								/>
 							</ReadMoreBox>
 						) : null}
-						<Conditional
-							if={address && !isDigitalExperienceProduct}
-						>
-							<div className='details-content-wrapper map-section-wrapper'>
-								<div className='sub-header'>
-									<LSpan>{strings.PP_HEADING_WHERE}</LSpan>
-								</div>
-								<div
-									className='details-content'
-									onClick={this.showMapOverlay}
-								>
-									<div className='details-content-marker'>
-										<EmbedSvg
-											path={ProductSvg}
-											symbolID='location'
-										/>
-									</div>
-									<div className='details-content-address'>
-										<p
-											className={`product-address ${
-												disableTranslate
-													? 'notranslate'
-													: ''
-											}`}
-										>
-											{address}
-										</p>
-									</div>
-									<div>
-										<EmbedSvg
-											path={ProductSvg}
-											symbolID='right-arrow-thin'
-										/>
-									</div>
-								</div>
-								{latitude ? (
-									<div className='map-section'>
-										<LazyGMap
-											lat={latitude}
-											lng={longitude}
-											height={'20em'}
-											zoom={14}
-											loadingMessage={''}
-											options={{
-												scrollwheel: false,
-												mapTypeControl: false,
-												fullscreenControlOptions: false,
-												zoomControlOptions: false,
-												fullscreenControl: false,
-												zoomControl: false,
-												disableDefaultUI: true,
-											}}
-										/>
-									</div>
-								) : null}
-							</div>
-						</Conditional>
+						{this.showAddress(isDigitalExperienceProduct)}
 						{additionalInfo ? (
 							<ReadMoreBox height={150}>
 								<HtmlSection
@@ -717,7 +762,7 @@ class ProductPageElements extends ProductPageBase {
 								/>
 							</ReadMoreBox>
 						) : null}
-						<MissingAnyInfo product={product} />
+						{!amp ? <MissingAnyInfo product={product} /> : null}
 						<div className='similar-product-wrapper'>
 							{similarProductIds.size > 0 && lang === 'en' ? (
 								<div className='similar-product-container'>
@@ -776,4 +821,4 @@ class ProductPageElements extends ProductPageBase {
 }
 
 const ProductPage = connectProductPage(ProductPageElements);
-export default withRouter(withCookies(ProductPage));
+export default withRouter(withCookies(withAmp(ProductPage)));

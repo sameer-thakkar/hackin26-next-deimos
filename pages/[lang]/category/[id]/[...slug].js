@@ -335,4 +335,6 @@ CategoryPage.getInitialProps = async ({
 	};
 };
 
+export const config = { amp: 'hybrid' };
+
 export default CategoryPage;

@@ -9,7 +9,7 @@ import {
 	isCustomHtmlApplicable,
 } from 'Utils/categoryUtils';
 import PageLoader from 'Components/common/pageLoader';
-import { SuperCategoryPage } from './superCategoryPage';
+import SuperCategoryPage from './superCategoryPage';
 import { CategoryPage } from './categoryPage';
 import CustomLandingPage from '../desktop/tourListPage';
 import { getABTestingVariant } from 'Utils/experiments/experimentUtils';

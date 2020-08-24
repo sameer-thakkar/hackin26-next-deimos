@@ -13,7 +13,8 @@
 		"analyze:browser": "cross-env BUNDLE_ANALYZE=browser next build",
 		"performanceChecks:prod": "NODE_ENV=production lhci autorun",
 		"performanceChecks:test": "NODE_ENV=test lhci autorun",
-		"performanceChecks:stage": "NODE_ENV=stage lhci autorun"
+		"performanceChecks:stage": "NODE_ENV=stage lhci autorun",
+		"build-amp-css": "node src/utils/buildAmpCss.js"
 	},
 	"husky": {
 		"hooks": {
@@ -107,6 +108,7 @@
 	"devDependencies": {
 		"@commitlint/cli": "^9.0.1",
 		"@commitlint/config-conventional": "^9.0.1",
+		"@fullhuman/postcss-purgecss": "^2.3.0",
 		"@lhci/cli": "^0.4.1",
 		"@types/node": "^12.7.8",
 		"@types/react": "^16.8.0",
@@ -118,6 +120,7 @@
 		"babel-plugin-styled-components": "^1.10.7",
 		"commitizen": "^4.0.4",
 		"cross-env": "^7.0.2",
+		"cssnano": "^4.1.10",
 		"eslint": "^6.8.0",
 		"eslint-config-prettier": "^6.11.0",
 		"eslint-plugin-jsx-a11y": "^6.2.3",
@@ -126,7 +129,10 @@
 		"eslint-plugin-react-hooks": "^4.0.4",
 		"husky": "^4.2.5",
 		"lint-staged": "^10.2.7",
+		"postcss-amp": "^2.0.1",
 		"prettier": "^2.0.5",
+		"purify-css": "^1.2.5",
+		"raw-loader": "^4.0.1",
 		"typescript": "^3.9.3"
 	}
 }

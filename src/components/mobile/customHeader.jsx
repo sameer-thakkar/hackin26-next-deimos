@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import Link from 'next/link';
 import EmbedSvg from '../common/embedSVG';
 import {
 	getNodeFromClassName,
@@ -7,6 +8,7 @@ import {
 	checkIfClassNameExistsInList,
 } from 'Utils/gen';
 import { isServer } from 'Utils/envUtils';
+import productPageSvg from 'Static/svg/product.svg';
 
 class CustomHeader extends React.Component {
 	state = {
@@ -102,8 +104,14 @@ class CustomHeader extends React.Component {
 	selfRef = React.createRef();
 
 	render() {
-		const { onSVGClick, children, className, svgSymbolId } = this.props;
-		const productPageSvg = require('Static/svg/product.svg');
+		const {
+			onSVGClick,
+			children,
+			className,
+			svgSymbolId,
+			experienceLink,
+		} = this.props;
+		const { href, as } = experienceLink;
 		return (
 			<div
 				className={`custom-header-container ${
@@ -111,11 +119,23 @@ class CustomHeader extends React.Component {
 				}`}
 				ref={this.selfRef}
 			>
-				<div className='close-button-wrapper' onClick={onSVGClick}>
-					<EmbedSvg
-						path={productPageSvg}
-						symbolID={svgSymbolId || 'cancel'}
-					/>
+				<div
+					className='close-button-wrapper'
+					onClick={experienceLink ? null : onSVGClick}
+				>
+					{experienceLink ? (
+						<Link href={href} as={as}>
+							<EmbedSvg
+								path={productPageSvg}
+								symbolID={svgSymbolId || 'cancel'}
+							/>
+						</Link>
+					) : (
+						<EmbedSvg
+							path={productPageSvg}
+							symbolID={svgSymbolId || 'cancel'}
+						/>
+					)}
 				</div>
 				<div className='header-component-wrapper'>{children}</div>
 			</div>
@@ -128,6 +148,7 @@ CustomHeader.propTypes = {
 	children: PropTypes.object,
 	className: PropTypes.string,
 	svgSymbolId: PropTypes.string,
+	experienceLink: PropTypes.object,
 };
 
 export default CustomHeader;

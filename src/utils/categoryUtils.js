@@ -81,11 +81,11 @@ export const getCategoryUrl = ({
 	const { id: categoryId, urlSlug } = category; // ideally this should be there in every category model. but this is to support older models. like in search
 	if (!category || !categoryId) return null;
 	const langPrefix = paramLang ? `/${paramLang}` : '';
-	const ampPrefix = isAmp ? '/amp' : '';
+	const ampQueryParam = isAmp ? '?amp=1' : '';
 	const slugSuffix = urlSlug ? `/${urlSlug.trim()}` : '';
 	return `${
 		withBase ? getBaseUrl() : ''
-	}${ampPrefix}${langPrefix}/category/${categoryId}${slugSuffix}`;
+	}${langPrefix}/category/${categoryId}${slugSuffix}${ampQueryParam}`;
 };
 
 export const getAlternateURL = ({
@@ -100,11 +100,11 @@ export const getAlternateURL = ({
 		paramLang && paramLang.toUpperCase() !== 'EN'
 			? `/${paramLang.toLowerCase()}`
 			: '';
-	const ampPrefix = isAmp ? '/amp' : '';
+	const ampQueryParam = isAmp ? '?amp=1' : '';
 	const slugSuffix = urlSlug ? `/${urlSlug}` : '';
 	return `${
 		withBase ? getBaseUrl() : ''
-	}${ampPrefix}${langPrefix}/category/${category.get('id')}${slugSuffix}`;
+	}${langPrefix}/category/${category.get('id')}${slugSuffix}${ampQueryParam}`;
 };
 
 export const isNoIndex = ({ category, paramLang }) => {
