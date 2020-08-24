@@ -111,7 +111,7 @@ class CustomHeader extends React.Component {
 			svgSymbolId,
 			experienceLink,
 		} = this.props;
-		const { href, as } = experienceLink;
+		const { href, as } = experienceLink || {};
 		return (
 			<div
 				className={`custom-header-container ${

@@ -23,6 +23,7 @@ import {
 	initializeGTM,
 } from 'Server/initializeTrackingScripts';
 import { isProductionEnvironment } from 'Utils/envUtils';
+import Conditional from './conditional';
 
 export const AmpAnalytics = () => {
 	const amp = useAmp();
@@ -79,12 +80,8 @@ const Analytics = ({ host }) => {
 };
 
 const Styles = ({ deviceType, amp }) => {
-	if (amp) {
-		return null;
-	}
-
 	return (
-		<>
+		<Conditional if={!amp}>
 			{deviceType === DEVICE_TYPE.DESKTOP ? (
 				<link
 					rel='stylesheet'
@@ -98,17 +95,13 @@ const Styles = ({ deviceType, amp }) => {
 					href='/static/css/mobileStyles.css'
 				/>
 			)}
-		</>
+		</Conditional>
 	);
 };
 
 const Fonts = ({ amp }) => {
-	if (amp) {
-		return null;
-	}
-
 	return (
-		<>
+		<Conditional if={!amp}>
 			<link
 				rel='preload'
 				as='font'
@@ -144,7 +137,7 @@ const Fonts = ({ amp }) => {
 				type='font/woff'
 				crossOrigin='anonymous'
 			/>
-		</>
+		</Conditional>
 	);
 };
 
@@ -153,7 +146,9 @@ const DocumentHead = ({ host, deviceType }) => {
 
 	return (
 		<>
-			{!amp && <Analytics host={host} documentHead />}
+			<Conditional if={!amp}>
+				<Analytics host={host} documentHead />
+			</Conditional>
 			<Styles deviceType={deviceType} amp={amp} />
 			<Fonts amp={amp} />
 		</>
