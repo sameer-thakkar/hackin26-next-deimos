@@ -223,6 +223,8 @@ class GlobalMap extends Component<any, any> {
 				[192, 84], // Northeast coordinates
 			],
 		});
+		map.dragRotate.disable();
+		map.touchZoomRotate.disableRotation();
 		this.setState({ map });
 		map.on('load', async () => {
 			const {

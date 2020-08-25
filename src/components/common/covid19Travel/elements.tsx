@@ -24,6 +24,9 @@ export const Markdown = ({ source }) => {
 				p > strong {
 					display: inline;
 				}
+				li > p > strong:first-child {
+					display: block;
+				}
 				ul {
 					list-style: unset;
 					margin-left: 20px;
