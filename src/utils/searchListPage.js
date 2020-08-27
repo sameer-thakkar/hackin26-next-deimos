@@ -109,7 +109,8 @@ const sendAnalyticsSearchEvents = (
 		'Num City Collections': cityBasedCollections.length,
 		'Num Non City Experiences': worldWideExperiences.length,
 		'Num Non City Collections': worldWideCollections.length,
-		top10Products,
+		...(Array.isArray(top10Products) &&
+			top10Products.length && { 'Top 10 Products': top10Products }),
 	});
 };
 
