@@ -29,6 +29,7 @@
 		"no-unused-vars": "off",
 		"no-case-declarations": "off",
 		"no-console": "error",
+		"prettier/prettier": "off",
 		"react/no-deprecated": "warn",
 		"react-hooks/rules-of-hooks": "error",
 		"react-hooks/exhaustive-deps": "warn",
