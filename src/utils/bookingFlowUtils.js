@@ -276,6 +276,7 @@ export const hideFooterOnMobileBookingFlow = ({ location }) =>
 export const hideMobileStickyFooter = ({ currentPage, location }) =>
 	currentPage === PAGE_TYPE.EXPERIENCE ||
 	doesCurrentRouteIncludeString('buy-gift-credits', location) ||
+	doesCurrentRouteIncludeString('supply-partner', location) ||
 	(isBookingFlowPage({ currentPage, location }) &&
 		hideFooterOnMobileBookingFlow({ location }));
 

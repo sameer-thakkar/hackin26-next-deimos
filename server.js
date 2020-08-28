@@ -56,6 +56,10 @@ app.prepare().then(() => {
 		res.redirect(301, '/post-covid-19-tourist-attractions-reopening');
 	});
 
+	server.get('/supply-partner/onboarding', (req, res) => {
+		res.redirect(301, '/supply-partner/register');
+	});
+
 	// Health Check
 	server.all('/api/health-check', (req, res) => {
 		res.status(200).json({

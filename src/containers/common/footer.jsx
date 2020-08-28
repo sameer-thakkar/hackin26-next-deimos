@@ -72,13 +72,19 @@ class FooterElements extends React.Component {
 		const isInWebviewMode =
 			getSourceFromUrl(location) === 'ios_app' ||
 			getSourceFromUrl(location) === 'android_app';
+
+		const isSupplyPartnerPage = doesCurrentRouteIncludeString(
+			'supply-partner',
+			location,
+		);
 		return (
 			!showFooter ||
 			host.startsWith('book.') ||
 			isMobileBookingPage ||
 			isProfilePage ||
 			isVariantPage ||
-			isInWebviewMode
+			isInWebviewMode ||
+			isSupplyPartnerPage
 		);
 	};
 

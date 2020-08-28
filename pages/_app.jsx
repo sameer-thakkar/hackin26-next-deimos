@@ -277,13 +277,18 @@ class AppElements extends App {
 		const showStickyHeaderFooter = this.shouldShowStickyHeaderFooter(
 			location,
 		);
+		const isSupplyPartnerPage = doesCurrentRouteIncludeString(
+			'supply-partner',
+			location,
+		);
 		const headerClassDesktop = classNames({
 			'header-spacing': !(
 				isBookingFlowPage({ currentPage, location }) ||
 				isBookingPage ||
 				isHelpPage ||
 				isCreditsPage ||
-				isPostCovid19Page
+				isPostCovid19Page ||
+				isSupplyPartnerPage
 			),
 		});
 		const headerClassMobile = classNames({
@@ -316,7 +321,13 @@ class AppElements extends App {
 					<Conditional if={pageLoaded}>
 						<CommonHeader />
 					</Conditional>
-					<Conditional if={!isHelpPage || !isPostCovid19Page}>
+					<Conditional
+						if={
+							!isHelpPage &&
+							!isPostCovid19Page &&
+							!isSupplyPartnerPage
+						}
+					>
 						<LiveChat />
 					</Conditional>
 					<StickyBanner location={location} />
