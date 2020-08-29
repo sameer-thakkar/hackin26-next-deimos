@@ -44,7 +44,8 @@ class WhyHeadoutStrip extends React.Component {
 			doesCurrentRouteIncludeString(
 				'global-travel-reopening-tracker',
 				location,
-			)
+			) ||
+			doesCurrentRouteIncludeString('supply-partner', location)
 		);
 	};
 

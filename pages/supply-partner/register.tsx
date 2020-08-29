@@ -1,15 +1,6 @@
-import styled from 'styled-components';
+import Container from 'Components/common/supplyPartnerWrapper';
 import HelmetUtilities from 'Utils/helmetUtils';
 import EmbedTypeform from 'Components/common/embedTypeform';
-
-const Container = styled.div`
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	top: 0;
-	border: 0;
-`;
 
 const getTitle = () => 'Headout - Supply Partner Onboarding';
 
