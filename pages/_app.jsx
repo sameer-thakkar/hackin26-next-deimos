@@ -98,7 +98,8 @@ import Head from 'next/head';
 class AppElements extends App {
 	constructor(props) {
 		super(props);
-
+		const state = props.store.getState();
+		this.setCustomDimension(state);
 		strings.setContent({
 			default: props.localizedStrings,
 		});
@@ -111,7 +112,6 @@ class AppElements extends App {
 
 	componentDidMount() {
 		this.setState({ pageLoaded: true });
-		this.setCustomDimension();
 		this.handleUrlParameters();
 		Router.events.on('routeChangeStart', () =>
 			this.setState({ pageLoaded: false }),
@@ -131,7 +131,18 @@ class AppElements extends App {
 		this.setCustomDimension();
 	}
 
-	getCustomProperties = () => {
+	getCustomProperties = preLoadedState => {
+		if (preLoadedState) {
+			return {
+				city: preLoadedState.get('city'),
+				backendExperimentMap: preLoadedState.get(
+					'experimentVariantMap',
+				),
+				currentPage: preLoadedState.get('page').get('currentPage'),
+				currencyCode: getCurrentCurrency(preLoadedState),
+				user: getUser(preLoadedState),
+			};
+		}
 		const { store } = this.props;
 		const state = store.getState();
 		return {
@@ -143,13 +154,13 @@ class AppElements extends App {
 		};
 	};
 
-	setCustomDimension = () => {
+	setCustomDimension = (state = null) => {
 		const {
 			user,
 			city: { currentCityCode },
 			currentPage,
 			currencyCode,
-		} = this.getCustomProperties();
+		} = this.getCustomProperties(state);
 		const {
 			location: { query, asPath },
 			host,
