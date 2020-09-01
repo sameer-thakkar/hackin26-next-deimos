@@ -369,9 +369,9 @@ const CountryPage = ({
 				</SubHeaderInternal>
 			</SubHeader>
 			<ShareButtons
-				tweet={`Ready to travel to ${countryName} again? Check out this post-COVID guide to ${countryName}
+				tweet={`Ready to travel to ${displayCountryName} again? Check out this post-COVID guide to ${displayCountryName}
 #headout #worldisreopening #travelagain`}
-				facebookQuote={`${countryName} is welcoming tourists now and here's all about Post COVID-19 travel to ${countryName}.`}
+				facebookQuote={`${displayCountryName} is welcoming tourists now and here's all about Post COVID-19 travel to ${displayCountryName}.`}
 				facebookHashtag={`#headout`}
 				type='side'
 				url={pageUrl}
@@ -401,7 +401,8 @@ const CountryPage = ({
 				</section>
 				<section>
 					<H2>
-						Is it safe travelling to {countryName} after COVID-19?
+						Is it safe travelling to {displayCountryName} after
+						COVID-19?
 					</H2>
 					<p>{safeTravelParagraph}</p>
 					<GraphWrapper>
@@ -411,7 +412,7 @@ const CountryPage = ({
 				</section>
 				<section>
 					<H2 id='travel-restrictions'>
-						{countryName} Travel Restrictions Post COVID-19
+						{displayCountryName} Travel Restrictions Post COVID-19
 					</H2>
 					{easingRestrictionsStatus && (
 						<KeyText>{easingRestrictionsStatus}</KeyText>
@@ -470,12 +471,16 @@ const CountryPage = ({
 					</Tabs>
 				</section>
 				<section>
-					<H2 id='where-to-go'>Where to go in {countryName}</H2>
+					<H2 id='where-to-go'>
+						Where to go in {displayCountryName}
+					</H2>
 					<p>{whereToGoParagraph}</p>
 					<CityCarousel cities={citiesData} isMobile={isMobile} />
 				</section>
 				<section>
-					<H2 id='things-to-do'>Things to do in {countryName}</H2>
+					<H2 id='things-to-do'>
+						Things to do in {displayCountryName}
+					</H2>
 					<p>{thingsToDoParagraph}</p>
 					<H3>
 						New Rules and Reopening of Tourist Attractions in{' '}
@@ -562,7 +567,7 @@ const CountryPage = ({
 
 				<section>
 					<H2 id='post-covid-travel-essentials'>
-						Post COVID Travel Essentials for {countryName}
+						Post COVID Travel Essentials for {displayCountryName}
 					</H2>
 					<p>{postCovidEssentials}</p>
 					{accordions.map((item, index) => {
@@ -580,7 +585,8 @@ const CountryPage = ({
 					})}
 				</section>
 				<H2 id='virtual-tours'>
-					Virtually Experience the Best Destinations in {countryName}{' '}
+					Virtually Experience the Best Destinations in{' '}
+					{displayCountryName}{' '}
 				</H2>
 				<section>
 					<p>
