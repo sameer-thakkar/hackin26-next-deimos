@@ -593,7 +593,7 @@ export const getAMBookingDetails = ({
 
 	return new AMBookingDetails(
 		fromJS({
-			comment: `sl=${getSmartLookUrl() || ''} ${comment}`,
+			comment: `${getSmartLookUrl() || ''} ${comment}`,
 			inventoryDate: selectedDate,
 			inventoryTime: selectedTime,
 			calipsoPriceProfileHid,

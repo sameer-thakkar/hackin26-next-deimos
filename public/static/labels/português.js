@@ -1012,7 +1012,7 @@ export const PT = {
 			'Descubra {0} de graça com uma excursão a pé que normalmente custa {1}.' +
 			'Escolha uma data e prepare-se para conhecer os segredos por trás das atrações mais populares de {2}.',
 		CTA: 'RECEBER AGORA',
-		POPUP_COPY: 'COPIE O CÒDIGO',
+		POPUP_COPY: 'COPIAR CÓDIGO',
 		MOBILE_BANNER_TITLE: 'Receba sua excursão a pé gratuita',
 	},
 	// Dubai Free Sim

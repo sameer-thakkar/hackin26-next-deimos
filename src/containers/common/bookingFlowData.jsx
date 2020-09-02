@@ -15,6 +15,7 @@ import { checkApplePayAvailability } from 'Thunks/applePay';
 import { fetchPaymentGateway } from 'Thunks/paymentGateway';
 import {
 	setBookingDate,
+	setBookingLang,
 	setBookingTime,
 	setBookingTourId,
 } from 'Actions/booking';
@@ -71,17 +72,20 @@ class BookingFlowData extends React.Component {
 	componentDidMount() {
 		const {
 			id,
+			lang,
 			pricing,
 			product,
 			paymentGatewayType,
 			paymentGatewayKey,
 			onFetchPricing,
 			requestUserGeoLocation,
+			onSetBookingLang,
 		} = this.props;
 		window.scrollTo(0, 0);
 		this.updateDocumentTitle();
 		onFetchPricing(id);
 		requestUserGeoLocation();
+		onSetBookingLang(id, lang);
 		if (paymentGatewayType) {
 			loadPaymentGateway(
 				paymentGatewayType,
@@ -293,7 +297,7 @@ BookingFlowData.propTypes = {
 
 const mapStateToProps = (state, ownProps) => {
 	const { query: params, pathname, asPath } = ownProps.router;
-	const { id } = params;
+	const { id, lang } = params;
 	const location = getLocationObjectFromRouter(params, pathname, asPath);
 	const pricing = getPricing(state, id);
 	const product = getProduct(state, id);
@@ -315,6 +319,7 @@ const mapStateToProps = (state, ownProps) => {
 		]);
 	return {
 		id,
+		lang,
 		params,
 		location,
 		pricing,
@@ -361,6 +366,9 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 	requestUserGeoLocation() {
 		dispatch(fetchUserGeoLocation());
+	},
+	onSetBookingLang(id, lang) {
+		dispatch(setBookingLang({ id, lang }));
 	},
 });
 

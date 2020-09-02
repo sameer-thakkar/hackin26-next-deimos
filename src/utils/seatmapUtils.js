@@ -103,7 +103,7 @@ export const getAMBookingDetails = ({
 	const billableValue = booking.getIn(['breakup', 'billablePrice', 'value']);
 
 	return new AMBookingDetails({
-		comment: `sl=${getSmartLookUrl() || ''} ${comment}`,
+		comment: `${getSmartLookUrl() || ''} ${comment}`,
 		inventoryDate: selectedDate,
 		inventoryTime: selectedTime,
 		calipsoPriceProfileHid,
