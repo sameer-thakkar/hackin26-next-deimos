@@ -577,6 +577,7 @@ export const CURRENCY_CODES = [
 	'IDR',
 	'MYR',
 	'CNY',
+	'TWD',
 ];
 
 export const ACTIVE_LANGUAGE_CODES = [
