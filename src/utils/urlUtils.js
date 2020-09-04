@@ -20,7 +20,7 @@ import { read } from 'Utils/localStoreUtils';
 export const getWebPathString = str =>
 	replaceNotAlphaNumbericWithHyphen(str.toLowerCase());
 
-export const getApiString = str => (str || '').toUpperCase().replace('-', '_');
+export const getApiString = str => (str || '').toUpperCase().replace(/-/g, '_');
 
 /**
  * Returns internal host for server-side calls, else the public endpoint
