@@ -37,7 +37,6 @@ const HelmetUtilities = props => {
 					href={replaceTestingEnvURLwithProductionURL(currentUrl)}
 				/>
 			)}
-			{ampUrl ? <link rel='amphtml' href={ampUrl} /> : null}
 			{metaTags
 				? metaTags.map((item, index) => <link key={index} {...item} />)
 				: null}
