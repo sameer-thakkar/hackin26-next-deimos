@@ -18,9 +18,6 @@ import {
 	SEGMENT_KEY_DEV,
 	SEGMENT_KEY_PROD,
 	SMARTLOOK_KEY,
-	GTM_KEY_ONLINE_TICKETS_PROD,
-	GTM_ONLINE_TICKETS_PREVIEW_PROD,
-	GTM_ONLINE_TICKETS_AUTH_PROD,
 } from 'Constants/constants';
 
 export const getSegmentKey = (deviceType = DEVICE_TYPE.DESKTOP) => {
@@ -80,19 +77,11 @@ export const getFeefoKey = () => {
 
 export const getSmartLookKey = () => SMARTLOOK_KEY;
 
-export const getGTMKey = (deviceType = DEVICE_TYPE.DESKTOP, host) => {
-	if (host === 'book.online-tickets.co') {
-		return GTM_KEY_ONLINE_TICKETS_PROD[deviceType];
-	}
-
+export const getGTMKey = (deviceType = DEVICE_TYPE.DESKTOP) => {
 	return GTM_KEY_PROD[deviceType];
 };
 
-export const getGTMAuth = host => {
-	if (host === 'book.online-tickets.co') {
-		return GTM_ONLINE_TICKETS_AUTH_PROD;
-	}
-
+export const getGTMAuth = () => {
 	if (isProductionEnvironment()) {
 		return GTM_AUTH_PROD;
 	}
@@ -100,10 +89,6 @@ export const getGTMAuth = host => {
 };
 
 export const getGTMPreview = host => {
-	if (host === 'book.online-tickets.co') {
-		return GTM_ONLINE_TICKETS_PREVIEW_PROD;
-	}
-
 	if (isProductionEnvironment()) {
 		return GTM_PREVIEW_PROD;
 	}

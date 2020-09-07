@@ -227,14 +227,6 @@ export const GTM_AUTH_PROD = 'gjKqx84Vs2f3zwF3HUVSdg';
 export const GTM_PREVIEW_DEV = 'env-305';
 export const GTM_PREVIEW_PROD = 'env-1';
 
-export const GTM_KEY_ONLINE_TICKETS_PROD = {
-	DESKTOP: 'GTM-WLT9C6T',
-	MOBILE: 'GTM-WLT9C6T',
-};
-
-export const GTM_ONLINE_TICKETS_AUTH_PROD = '';
-export const GTM_ONLINE_TICKETS_PREVIEW_PROD = '';
-
 export const GTM_KEY_DEV = {
 	COMMON: 'GTM-W7V7MT',
 };
