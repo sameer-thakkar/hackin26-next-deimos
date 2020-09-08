@@ -33,7 +33,7 @@ export const NL = {
 	CP_SORT_POPULARITY: 'Populariteit',
 	CP_OUR_RECOMMENDATION: 'Onze aanbevelingen',
 	CP_PRICE_LOW_HIGH: 'Prijs (Laag naar Hoog)',
-	CP_PRICE_HIGH_LOW: 'Price (Hoog naar Laag)',
+	CP_PRICE_HIGH_LOW: 'Prijs (Hoog naar Laag)',
 	CP_TOP_CARD_DESC: '{0} Ervaringen in {1}',
 
 	// mobile expandedCategoryPage.jsx
@@ -1495,7 +1495,7 @@ export const NL = {
 			START: 'Headout presenteert ',
 			MID: 'Veilige Ervaringen',
 			END:
-				'.Elke ervaring met deze badge voldoet aan de beste veiligheidsnormen volgens de WHO-richtlijnen.',
+				'. Elke ervaring met deze badge voldoet aan de beste veiligheidsnormen volgens de WHO-richtlijnen.',
 		},
 		CTA_TEXT: 'Details omtrent Veiligheid',
 		EXPERIENCE_DESCRIPTION:
