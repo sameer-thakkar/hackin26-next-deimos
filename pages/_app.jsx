@@ -2,13 +2,13 @@
 import React from 'react';
 import App from 'next/app';
 import Router from 'next/router';
+import Head from 'next/head';
 import cookie from 'nookies';
 import classNames from 'classnames';
 import withRedux from 'next-redux-wrapper';
 import { Provider } from 'react-redux';
 import { fromJS } from 'immutable';
-import { strings } from 'Constants/strings';
-
+import Error from './_error';
 /* Redux Store/Thunks */
 import { setServerPageStatus } from 'Actions/serverStatus';
 import { fetchCities } from 'Thunks/city';
@@ -23,15 +23,14 @@ import { changeUserProfileType } from 'Actions/user';
 import { getDomainConfig } from 'Thunks/domain';
 import configureStore from '../src/store/configureStore';
 import { ProfileType } from 'Models/user';
-
 /* Utilities */
 import {
-	getCurrentCurrency,
-	getUser,
-	getCurrentCityCode,
 	getAPIServerError,
+	getCurrentCityCode,
+	getCurrentCurrency,
 	getCurrentPage,
 	getHost,
+	getUser,
 } from 'Utils/stateUtils';
 import initCookies from 'Utils/initialiseCookies';
 import { getLocalizationLabels } from 'Utils/localizationUtils';
@@ -42,9 +41,9 @@ import {
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
+	checkTimerBannerStrip,
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
-	checkTimerBannerStrip,
 } from 'Utils/gen';
 import { isServer as isServerfromEnvUtils } from 'Utils/envUtils';
 import 'Utils/nodeFillers';
@@ -55,7 +54,7 @@ import {
 	getLanguageFromUrl,
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
-	removePageQuery,
+	removeMultiplePageQueries,
 } from 'Utils/urlUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
@@ -64,7 +63,6 @@ import {
 	setCustomDimensions,
 } from 'Utils/analytics';
 import { ErrorCode } from 'Server/errors';
-
 /* Components/Containers */
 import { GoogleTranslate } from 'Components/common/googleTranslate';
 import Footer from 'Containers/common/footer';
@@ -85,15 +83,15 @@ import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 import DiscountedFuturesModal from 'Containers/common/discountedFuturesModal';
 import SafetyDetailsModal from 'Containers/common/safetyDetailsModal';
 import SmartLook from 'Components/common/smartLook';
-
 /* Constants */
-import Error from './_error';
 import {
 	ACTIVE_LANGUAGE_CODES,
 	ANALYTICS_PLATFORM,
 	COOKIE,
+	CURRENCY_CODES,
+	QUERY_PARAM,
 } from 'Constants/constants';
-import Head from 'next/head';
+import { strings } from 'Constants/strings';
 
 class AppElements extends App {
 	constructor(props) {
@@ -112,13 +110,16 @@ class AppElements extends App {
 
 	componentDidMount() {
 		this.setState({ pageLoaded: true });
-		this.handleUrlParameters();
 		Router.events.on('routeChangeStart', () =>
 			this.setState({ pageLoaded: false }),
 		);
 		Router.events.on('routeChangeComplete', () =>
 			this.setState({ pageLoaded: true }),
 		);
+		removeMultiplePageQueries([
+			QUERY_PARAM.CURRENCY_CODE,
+			QUERY_PARAM.LANGUAGE_CODE,
+		]);
 	}
 
 	componentDidUpdate() {
@@ -193,40 +194,6 @@ class AppElements extends App {
 		});
 	};
 
-	switchLanguage = () => {
-		const {
-			location,
-			paramLang,
-			changeLanguage: onLanguageChange,
-			store,
-		} = this.props;
-		const languageFromUrl = getLanguageFromUrl(location);
-		if (languageFromUrl) {
-			if (hasValidLanguageCode(languageFromUrl, paramLang)) {
-				store.dispatch(onLanguageChange({ code: languageFromUrl }));
-			}
-			removePageQuery('languageCode');
-		}
-	};
-
-	switchCurrency = () => {
-		const {
-			location,
-			currencyCode: currentCurrencyCode,
-			changeCurrency: onCurrencyChange,
-			store,
-		} = this.props;
-		const currencyFromUrl = getCurrencyFromUrl(location);
-		if (currencyFromUrl) {
-			if (hasValidCurrencyCode(currencyFromUrl, currentCurrencyCode)) {
-				store.dispatch(
-					onCurrencyChange({ currencyCode: currencyFromUrl }),
-				);
-			}
-			removePageQuery('currencyCode');
-		}
-	};
-
 	setPaddingForMainContainer = () => {
 		if (isServerfromEnvUtils()) {
 			return;
@@ -243,11 +210,6 @@ class AppElements extends App {
 				  )
 				: 0)
 		}px`;
-	};
-
-	handleUrlParameters = () => {
-		this.switchLanguage();
-		this.switchCurrency();
 	};
 
 	shouldShowBreadcrumbs = () =>
@@ -405,12 +367,33 @@ class AppElements extends App {
 
 AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const { query, store, req, res, pathname, asPath } = ctx;
+	const isServer = !!req;
 	const userAgent = req ? req.headers['user-agent'] : navigator.userAgent;
 	const cookies = req ? cookie.get(ctx) : cookie.get();
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
+
 	const cookieLang = cookies[COOKIE.CONTENT_LANG];
 	const paramLang = query.lang;
-	if (paramLang) {
+	const languageFromUrl = getLanguageFromUrl(location);
+	if (hasValidLanguageCode(languageFromUrl, paramLang)) {
+		store.dispatch(
+			changeLanguage({
+				code: languageFromUrl,
+				context: ctx,
+			}),
+		);
+		if (paramLang) {
+			redirectTo(
+				res,
+				`${location.asPath.replace(
+					`/${paramLang}`,
+					`/${languageFromUrl}`,
+				)}`,
+			);
+		} else {
+			redirectTo(res, `/${languageFromUrl}${location.asPath}`);
+		}
+	} else if (paramLang) {
 		if (ACTIVE_LANGUAGE_CODES.includes(paramLang)) {
 			await store.dispatch(
 				changeLanguage({
@@ -449,19 +432,27 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		);
 		redirectTo(res, `/${cookieLang}${location.asPath}`);
 	}
-	const isServer = !!req;
 
 	if (isServer) {
 		const host = req.headers.host;
 		initCookies(req, res, ctx);
-		if (cookies[COOKIE.CURRENT_CURRENCY]) {
+
+		const cookieCurrency = cookies[COOKIE.CURRENT_CURRENCY];
+		let currencyCode =
+			cookieCurrency || getCurrentCurrency(store.getState());
+		const currencyFromUrl = getCurrencyFromUrl(location);
+		if (hasValidCurrencyCode(currencyFromUrl, currencyCode)) {
+			currencyCode = currencyFromUrl;
+		}
+		if (CURRENCY_CODES.includes(currencyCode)) {
 			await store.dispatch(
 				changeCurrency({
-					currencyCode: cookies[COOKIE.CURRENT_CURRENCY],
+					currencyCode,
 					context: ctx,
 				}),
 			);
 		}
+
 		if (cookies[COOKIE.CURRENT_CITY_CODE]) {
 			store.dispatch(
 				changeCity({
@@ -516,8 +507,8 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const APIServerStatus = getAPIServerError(store.getState());
 	const APIServerStatusCode = APIServerStatus.statusCode;
 	const serverStatusCode = ErrorCode(pageStatusCode, APIServerStatusCode);
-	// lang set in url slug takes precendence over cookie value
-	// as cookie gets set *after* the user has manually changed langauge
+	// lang set in url slug takes precedence over cookie value
+	// as cookie gets set *after* the user has manually changed language
 	// which happens via url slug
 	const lang = paramLang || cookieLang || 'en';
 	const localizedStrings = await getLocalizationLabels({ lang });

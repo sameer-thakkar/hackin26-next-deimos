@@ -441,7 +441,7 @@ class ConfirmationPage extends React.Component {
 				},
 			);
 			notify.show('Booking Successful', 'success', 3000);
-			removePageQuery(QUERY_PARAM.TRACK_CONVERSION, false);
+			removePageQuery(QUERY_PARAM.TRACK_CONVERSION);
 		}
 	};
 

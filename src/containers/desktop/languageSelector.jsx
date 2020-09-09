@@ -50,14 +50,13 @@ class LanguageSelectorElements extends React.PureComponent {
 	}
 
 	getLanguageUrl(paramLang, code) {
-		const { location } = this.props;
+		const {
+			location: { href },
+		} = this.props;
 		if (paramLang) {
-			return `${location.href}${location.search}`.replace(
-				`/${paramLang}/`,
-				`/${code}/`,
-			);
+			return `${href}`.replace(`/${paramLang}/`, `/${code}/`);
 		}
-		return `/${code}${location.href}${location.search}`;
+		return `/${code}${href}`;
 	}
 
 	render() {

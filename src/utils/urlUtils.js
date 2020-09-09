@@ -268,10 +268,11 @@ export const replacePageQuery = (query, refreshPage = true) => {
 			{ pathname: locationPathName, query },
 		);
 	} else {
+		const queryString = getStringifiedQueryFromObject(query);
 		history.replaceState(
 			null,
 			'',
-			`${locationPathName}?${getStringifiedQueryFromObject(query)}`,
+			`${locationPathName}${queryString ? `?${queryString}` : ''}`,
 		);
 	}
 };
@@ -295,11 +296,22 @@ export const changePageQuery = (
 	);
 };
 
-export const removePageQuery = (queryParam, refreshPage = false) => {
+export const removePageQuery = queryParam => {
+	const currentQuery = getQueryObjectFromUrl(Router.asPath);
 	const newQuery = fromEntries(
-		Object.entries(Router.query).filter(([param]) => param !== queryParam),
+		Object.entries(currentQuery).filter(([param]) => param !== queryParam),
 	);
-	replacePageQuery({ ...newQuery }, refreshPage);
+	replacePageQuery({ ...newQuery }, false);
+};
+
+export const removeMultiplePageQueries = (queryParams = []) => {
+	const currentQuery = getQueryObjectFromUrl(Router.asPath);
+	const newQuery = fromEntries(
+		Object.entries(currentQuery).filter(
+			([param]) => !queryParams.includes(param),
+		),
+	);
+	replacePageQuery({ ...newQuery }, false);
 };
 
 /**
