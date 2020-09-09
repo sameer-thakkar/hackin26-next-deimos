@@ -784,10 +784,7 @@ export const KO = {
 	FT_BLOG: '블로그',
 	FT_PRIVACY_POLICY: '개인정보보호정책',
 	FT_TERMS_USE: '이용약관',
-	FT_MADE_WITH_LOVE_IN_HEADOUT: {
-		firstHalf: 'Made with ',
-		secondHalf: 'in SF, BLR & BER',
-	},
+	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️ all over the 🌎',
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: '홈으로',
 	CMN_ABOUT_US: '헤드아웃 알아보기',
