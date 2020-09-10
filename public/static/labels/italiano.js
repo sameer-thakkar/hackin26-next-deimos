@@ -827,7 +827,7 @@ export const IT = {
 	CMN_BACK: 'INDIETRO',
 	CMN_AWESOME: 'Fantastico!',
 	CMN_NOTIFY_YOU: 'Ti invieremo una notifica.',
-	CMN_VIEW_ALL: 'Visualizza tutto',
+	CMN_SEE_ALL: 'Visualizza tutto',
 	CMN_EDIT: 'MODIFICA',
 	CMN_MODIFY: 'Modifica',
 	CMN_PROMO_CODE: 'Codice promozionale',

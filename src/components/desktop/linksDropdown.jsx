@@ -73,7 +73,7 @@ class LinksDropdown extends React.PureComponent {
 										onMouseEnter={this.onViewAllMouseEnter}
 										onClick={onClick}
 									>
-										<LSpan>{strings.CMN_VIEW_ALL}</LSpan>
+										<LSpan>{strings.CMN_SEE_ALL}</LSpan>
 									</a>
 								</Link>
 							</div>

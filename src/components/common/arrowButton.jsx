@@ -12,7 +12,10 @@ const ArrowButton = ({ className, flatArrows }) => {
 				flatArrows ? 'flat-arrows' : ''
 			}`}
 		>
-			<EmbedSvg path={arrowSvg} symbolID='left-arrow' />
+			<EmbedSvg
+				path={arrowSvg}
+				symbolID={flatArrows ? 'left-arrow' : 'chevron-right'}
+			/>
 		</div>
 	);
 };

@@ -11,8 +11,9 @@
 	cursor: pointer;
 
 	.view-all-link-text {
-		font-size: 1.8rem;
+		font-size: 1.6rem;
 		color: @core-charcoal;
+		line-height: 1.6rem;
 	}
 
 	.view-all-link-arrow {
@@ -22,12 +23,20 @@
 		.core-transition(all 0.2s ease);
 	}
 
+	svg {
+		height: 1em;
+		width: 0.5em;
+		margin-left: 0.5em;
+		stroke: @core-charcoal;
+	}
+
 	&:hover {
 		span {
 			color: @core-blue;
 		}
+
 		svg {
-			fill: @core-blue;
+			stroke: @core-blue;
 			.core-transform(translateX(0.1em));
 		}
 	}

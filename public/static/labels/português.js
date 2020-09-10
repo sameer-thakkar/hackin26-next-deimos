@@ -801,7 +801,7 @@ export const PT = {
 	CMN_BACK: 'VOLTAR',
 	CMN_AWESOME: 'Incrível!',
 	CMN_NOTIFY_YOU: 'Entraremos em contato com você.',
-	CMN_VIEW_ALL: 'Ver tudo',
+	CMN_SEE_ALL: 'Ver tudo',
 	CMN_EDIT: 'EDITAR',
 	CMN_MODIFY: 'Alterar',
 	CMN_PROMO_CODE: 'Código Promocional',

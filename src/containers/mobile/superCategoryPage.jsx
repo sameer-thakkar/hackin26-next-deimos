@@ -253,7 +253,7 @@ export class SuperCategoryPageElements extends React.Component {
 						<ProductCardGrid
 							productIds={productIds.slice(0, 12)}
 							showCityName={false}
-							showMoreText={strings.CMN_VIEW_ALL}
+							showMoreText={strings.CMN_SEE_ALL}
 							showMoreLinkHref={`/category/${getWebPathString(
 								categoryId,
 							)}?filters=1`}

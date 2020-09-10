@@ -104,7 +104,6 @@ class UserStoriesListElements extends React.PureComponent {
 		}
 		return (
 			<div className='core-column-container'>
-				<div className='core-content-section-separator' />
 				<HeaderCategoryPageDesktop title='Live user stories' />
 			</div>
 		);

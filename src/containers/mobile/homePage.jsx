@@ -129,7 +129,7 @@ class HomePage extends React.Component {
 					<ProductCardGrid
 						productIds={bestSellerProductIds}
 						showCityName={false}
-						showMoreText={strings.CMN_VIEW_ALL}
+						showMoreText={strings.CMN_SEE_ALL}
 						showMoreLink={`${
 							paramLang ? `/${paramLang}` : ''
 						}/tours/new-york?sort-type=${SORT_TYPE.POPULARITY}`}

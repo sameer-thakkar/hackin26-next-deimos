@@ -738,7 +738,7 @@ export const ZH_HANS = {
 	CMN_BACK: '返回',
 	CMN_AWESOME: '太棒了！',
 	CMN_NOTIFY_YOU: '我们将通知您。',
-	CMN_VIEW_ALL: '查看全部',
+	CMN_SEE_ALL: '查看全部',
 	CMN_EDIT: '编辑',
 	CMN_MODIFY: '修改',
 	CMN_PROMO_CODE: '优惠码',

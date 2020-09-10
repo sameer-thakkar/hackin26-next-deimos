@@ -5,12 +5,11 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import { strings } from 'Constants/strings';
 
-const AppShowcasePage = (props) => (
+const AppShowcasePage = props => (
 	<>
 		<HelmetUtilities {...props.helmetFunctions} />
 		<DownloadSection />
 		<div className='core-column-container'>
-			<div className='core-content-section-separator' />
 			<FeedSectionHeader title={strings.CT_HEADER} />
 			<CityCardList />
 		</div>

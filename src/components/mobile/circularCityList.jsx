@@ -29,7 +29,7 @@ const CircularCityList = ({
 			<div className='view-all-link-wrapper'>
 				<Link prefetch={false} as={'/cities'} href='/cities'>
 					<a className='view-all-link'>
-						<LSpan>{strings.CMN_VIEW_ALL}</LSpan>
+						<LSpan>{strings.CMN_SEE_ALL}</LSpan>
 					</a>
 				</Link>
 			</div>

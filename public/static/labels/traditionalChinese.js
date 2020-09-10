@@ -724,7 +724,7 @@ export const ZH_HANT = {
 	CMN_BACK: '返回',
 	CMN_AWESOME: '太棒了！',
 	CMN_NOTIFY_YOU: '我們將通知您。',
-	CMN_VIEW_ALL: '查看全部',
+	CMN_SEE_ALL: '查看全部',
 	CMN_EDIT: '編輯',
 	CMN_MODIFY: '修改',
 	CMN_PROMO_CODE: '優惠碼',

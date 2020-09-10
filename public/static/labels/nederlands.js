@@ -834,7 +834,7 @@ export const NL = {
 	CMN_BACK: 'TERUG',
 	CMN_AWESOME: 'Geweldig!',
 	CMN_NOTIFY_YOU: 'We zullen je informeren.',
-	CMN_VIEW_ALL: 'Bekijk Alles',
+	CMN_SEE_ALL: 'Bekijk Alles',
 	CMN_EDIT: 'BEWERK',
 	CMN_HEADOUT_CREDITS: 'Headout Credits',
 	CMN_HEADOUT_GIFT_CREDITS: 'Headout Cadeaubon',

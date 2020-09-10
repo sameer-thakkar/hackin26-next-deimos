@@ -824,7 +824,7 @@ export const FR = {
 	CMN_BACK: 'RETOUR',
 	CMN_AWESOME: 'Génial !',
 	CMN_NOTIFY_YOU: 'Nous vous en informerons.',
-	CMN_VIEW_ALL: 'Tout voir',
+	CMN_SEE_ALL: 'Tout voir',
 	CMN_EDIT: 'MODIDIER',
 	CMN_MODIFY: 'Modifier',
 	CMN_PROMO_CODE: 'Code promo',

@@ -1,9 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import EmbedSvg from '../common/embedSVG';
+import EmbedSvg from 'Components/common/embedSVG';
 import { strings } from 'Constants/strings';
-import LSpan from '../common/localizedTags/localizedSpan';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import FeedPageSvg from 'Static/svg/feed-page.svg';
 
 class ViewAllLink extends React.Component {
 	constructor(props, context) {
@@ -26,13 +27,9 @@ class ViewAllLink extends React.Component {
 				>
 					<div className='view-all-link-container'>
 						<LSpan className='view-all-link-text'>
-							{strings.CMN_VIEW_ALL}
+							{strings.CMN_SEE_ALL}
 						</LSpan>
-						<EmbedSvg
-							className='view-all-link-arrow'
-							path={this.arrowSvg}
-							symbolID='long-right-arrow'
-						/>
+						<EmbedSvg path={FeedPageSvg} symbolID='chevron-right' />
 					</div>
 				</a>
 			</Link>

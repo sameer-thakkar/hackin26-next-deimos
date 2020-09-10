@@ -15,25 +15,29 @@
 		height: 4em;
 		border-radius: 2em;
 		.core-transition;
+
 		&:not(.flat-arrows) {
 			background: white;
 			.-box-shadow(0 2px 5px 0 rgba(0, 0, 0, 0.15));
 		}
+
 		svg {
-			width: 2.4em;
-			height: 2.4em;
-			margin: 0.8em;
+			width: 1.5em;
+			height: 1.5em;
+			margin: 1.3em;
 			fill: @charcoal;
+			stroke: @charcoal;
 			.-transition;
 		}
 
 		&.prev-button {
 			left: 2em;
+			.-rotate(180deg);
 		}
 
 		&.next-button {
 			right: 2em;
-			.-rotate(180deg);
+
 			&:not(.flat-arrows) {
 				.-box-shadow(0 -2px 5px 0 rgba(0, 0, 0, 0.15));
 			}
@@ -43,8 +47,10 @@
 			&:not(.flat-arrows) {
 				.-box-shadow(0 3px 10px 0 rgba(0, 0, 0, 0.2));
 			}
+
 			svg {
 				fill: @blue;
+				stroke: @blue;
 			}
 
 			&.next-button {

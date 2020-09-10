@@ -810,7 +810,7 @@ export const DE = {
 	CMN_BACK: 'ZURÜCK',
 	CMN_AWESOME: 'Ausgezeichnet!',
 	CMN_NOTIFY_YOU: 'Wir werden Sie benachrichtigen.',
-	CMN_VIEW_ALL: 'Alle anzeigen',
+	CMN_SEE_ALL: 'Alle anzeigen',
 	CMN_EDIT: 'ÄNDERN',
 	CMN_MODIFY: 'Bearbeiten',
 	CMN_PROMO_CODE: 'Promo-Code',

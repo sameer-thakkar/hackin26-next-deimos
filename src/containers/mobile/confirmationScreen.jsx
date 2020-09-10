@@ -232,7 +232,7 @@ class ConfirmationPage extends React.Component {
 			<ProductCardGrid
 				productIds={this.props.trendingProductIds}
 				showCityName={false}
-				showMoreText={strings.CMN_VIEW_ALL}
+				showMoreText={strings.CMN_SEE_ALL}
 				showMoreClickCallback={() =>
 					onViewMoreTrendingClick(this.props.currentCityCode)
 				}

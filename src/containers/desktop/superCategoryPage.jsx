@@ -282,7 +282,6 @@ class SuperCategoryPageElements extends React.Component {
 						/>
 					</div>
 					<div className='core-column-container'>
-						<div className='core-content-section-separator' />
 						<FeedSectionHeader title='Browse by categories' />
 					</div>
 					<div className='square-categories-wrapper'>
@@ -293,7 +292,6 @@ class SuperCategoryPageElements extends React.Component {
 					</div>
 					<Conditional if={longFormDescription && heading && !slices}>
 						<div className='core-column-container'>
-							<div className='core-content-section-separator' />
 							<FeedSectionHeader title={heading} />
 							<HtmlSection htmlContent={longFormDescription} />
 						</div>

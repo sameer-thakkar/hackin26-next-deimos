@@ -29,14 +29,21 @@ const SectionHeader = props => {
 							<h2 className={computedTitleClassName}>{title}</h2>
 						)}
 					</Conditional>
-					<p className='block core-text core-section-text'>
-						{subtitle}
-					</p>
+					<Conditional if={subtitle}>
+						<p className='block core-text core-section-text'>
+							{subtitle}
+						</p>
+					</Conditional>
 				</div>
-				<div className='core-section-cta'>{children}</div>
+				<Conditional if={children}>
+					<div className='core-section-cta'>{children}</div>
+				</Conditional>
 			</div>
-			<hr className='core-section-underline' />
-			<p className='block core-text core-section-text'>{description}</p>
+			<Conditional if={description}>
+				<p className='block core-text core-section-text'>
+					{description}
+				</p>
+			</Conditional>
 		</div>
 	);
 };

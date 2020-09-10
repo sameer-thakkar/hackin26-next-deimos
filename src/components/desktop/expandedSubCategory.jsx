@@ -34,7 +34,6 @@ class ExpandedSubCategoryElements extends React.PureComponent {
 		}
 		return (
 			<div className='expanded-sub-category'>
-				<div className='core-content-section-separator' />
 				<FeedSectionHeader title={displayName} description={subtext} />
 				<ProductCardGrid
 					location={location}

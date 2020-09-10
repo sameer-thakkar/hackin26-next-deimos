@@ -816,7 +816,7 @@ export const EN = {
 	CMN_BACK: 'BACK',
 	CMN_AWESOME: 'Awesome!',
 	CMN_NOTIFY_YOU: 'We will notify you.',
-	CMN_VIEW_ALL: 'View All',
+	CMN_SEE_ALL: 'See All',
 	CMN_EDIT: 'EDIT',
 	CMN_HEADOUT_CREDITS: 'Headout Credits',
 	CMN_HEADOUT_GIFT_CREDITS: 'Headout Gift Card',

@@ -369,7 +369,7 @@ class ProfilePageElements extends React.Component {
 								className='view-all-link'
 								rel='noopener noreferrer'
 							>
-								<LSpan>{strings.CMN_VIEW_ALL}</LSpan>
+								<LSpan>{strings.CMN_SEE_ALL}</LSpan>
 							</a>
 						</Link>
 					</div>

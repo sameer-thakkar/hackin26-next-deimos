@@ -24,7 +24,7 @@ class ViewAllProducts extends React.Component {
 				<a className='view-all-products-wrapper block'>
 					{title ? <h4 className='view-all-title'>{title}</h4> : null}
 					<div className='view-all-button'>
-						{buttonText || strings.CMN_VIEW_ALL}
+						{buttonText || strings.CMN_SEE_ALL}
 					</div>
 				</a>
 			</Link>

@@ -768,7 +768,7 @@ export const JA = {
 	CMN_BACK: '戻る',
 	CMN_AWESOME: '素敵！',
 	CMN_NOTIFY_YOU: 'お知らせします。',
-	CMN_VIEW_ALL: 'すべて表示',
+	CMN_SEE_ALL: 'すべて表示',
 	CMN_EDIT: '編集',
 	CMN_MODIFY: '修正',
 	CMN_PROMO_CODE: 'プロモーションコード',

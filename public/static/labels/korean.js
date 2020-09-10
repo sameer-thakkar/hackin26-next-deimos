@@ -793,7 +793,7 @@ export const KO = {
 	CMN_BACK: '뒤로가기',
 	CMN_AWESOME: '멋지군요!',
 	CMN_NOTIFY_YOU: '알려드리겠습니다.',
-	CMN_VIEW_ALL: '전체보기',
+	CMN_SEE_ALL: '전체보기',
 	CMN_EDIT: '수정',
 	CMN_MODIFY: '수정',
 	CMN_PROMO_CODE: '프로모션 코드',

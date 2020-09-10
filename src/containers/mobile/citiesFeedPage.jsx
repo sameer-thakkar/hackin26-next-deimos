@@ -203,7 +203,7 @@ class CitiesPageElements extends React.Component {
 					<ProductCardGrid
 						productIds={trendingProductIds}
 						showCityName={false}
-						showMoreText={strings.CMN_VIEW_ALL}
+						showMoreText={strings.CMN_SEE_ALL}
 						showMoreLink={`${
 							paramLang ? `/${paramLang}` : ''
 						}/tours/${getWebPathString(cityCode)}?sort-type=${
@@ -269,7 +269,7 @@ class CitiesPageElements extends React.Component {
 					<ProductCardGrid
 						productIds={bestSellerProductIds}
 						showCityName={false}
-						showMoreText={strings.CMN_VIEW_ALL}
+						showMoreText={strings.CMN_SEE_ALL}
 						showMoreLink={`${
 							paramLang ? `/${paramLang}` : ''
 						}/tours/${getWebPathString(cityCode)}?sort-type=${

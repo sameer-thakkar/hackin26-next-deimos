@@ -1,4 +1,5 @@
 @import '../common/mixins';
+
 @blue-dark: #2980b9;
 
 @media all and (max-width: 1024px) {
@@ -53,28 +54,32 @@
 
 .core-column-container {
 	width: 100%;
-	max-width: 135rem;
-	margin: auto;
+	max-width: 130rem;
 	.core-box-sizing();
-	margin-bottom: 4em;
+	margin: auto auto 5rem;
 
 	a {
 		color: @blue-dark;
 	}
 
 	h1 {
-		font-size: 2.4em;
+		font-size: 2.4rem;
+		line-height: 3.2rem;
 	}
 
 	h2,
 	h3 {
-		font-size: 2.4em;
+		font-size: 2.4rem;
+		line-height: 3.2rem;
 	}
+
 	.big-text {
 		font-size: 3em;
 	}
+
 	ul {
 		list-style: circle;
+
 		li {
 			font-size: 1.5em;
 		}

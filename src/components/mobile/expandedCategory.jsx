@@ -30,7 +30,7 @@ class ExpandedCategoryElements extends React.PureComponent {
 				<ProductCardGrid
 					productIds={productIds.take(12)}
 					showCityName={false}
-					showMoreText={<LSpan>{strings.CMN_VIEW_ALL}</LSpan>}
+					showMoreText={<LSpan>{strings.CMN_SEE_ALL}</LSpan>}
 					showMoreLink={getCategoryUrl({
 						category,
 						paramLang,

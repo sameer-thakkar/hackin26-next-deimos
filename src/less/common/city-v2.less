@@ -1,6 +1,6 @@
 @import 'common.less';
 
-@city-card-width: 24em;
+@city-card-width: 24.35em;
 @city-card-height: 30em;
 @city-info-height: 5.6em;
 @city-triangle-height: 3em;
@@ -11,9 +11,8 @@
 }
 
 .cities-list-v2-scroll-wrapper {
-	margin: auto;
-	width: (5 * (@city-card-width + 2em)) + 2em;
-	height: @city-card-height + 4em;
+	margin: 2rem auto;
+	width: 5 * (@city-card-width + 2em);
 
 	.city-card-list {
 		height: 100%;
@@ -33,7 +32,7 @@
 		height: @city-card-height;
 		.-box-shadow(0 0.5em 1.5em 0 rgba(0, 0, 0, 0.1));
 		.-border-radius(5px);
-		margin: 2em 1em 2em 1em;
+		margin: 1rem;
 		.-card-transition;
 
 		.city-card {

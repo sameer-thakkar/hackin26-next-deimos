@@ -99,7 +99,6 @@ class HomePage extends React.Component {
 				<div className='core-column-container'>
 					<FeedSectionHeader title={strings.CT_HEADER} />
 					<CityCardList renderImagesInServer={true} />
-					<hr className='core-section-divider' />
 				</div>
 				<div className='core-column-container'>
 					<FeedSectionHeader
@@ -120,7 +119,6 @@ class HomePage extends React.Component {
 						className='home-page'
 						listNameInAnalytics='Headout Picks'
 					/>
-					<hr className='core-section-divider' />
 				</div>
 				<div className='core-column-container'>
 					<FeedSectionHeader title={strings.CFP_OUR_COLLECTIONS} />

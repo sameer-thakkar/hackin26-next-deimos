@@ -826,7 +826,7 @@ export const ES = {
 	CMN_AWESOME: '¡Genial!',
 	CMN_NOTIFY_YOU:
 		'Te notificaremos cuando la experiencia esté disponible de nuevo.',
-	CMN_VIEW_ALL: 'Ver Todos',
+	CMN_SEE_ALL: 'Ver Todos',
 	CMN_EDIT: 'EDITAR',
 	CMN_MODIFY: 'Modificar',
 	CMN_PROMO_CODE: 'Código Promocional',
