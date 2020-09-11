@@ -3,6 +3,9 @@
 @import 'sort-orders';
 @import 'products-not-found';
 
+@product-card-v2-width: 30.5em;
+@product-card-v2-margin: 1em;
+
 .tourlist-wrapper {
 	@sidebar-wrapper-width: 30em;
 
@@ -47,13 +50,13 @@
 
 	.products-wrapper {
 		.product-grid-wrapper {
-			width: calc(100% + 2em);
+			width: 3 * (@product-card-v2-width + (2 * @product-card-v2-margin));
 		}
 
 		.dummy-product-card-wrapper,
 		.product-card-v2-wrapper,
 		.view-all-products-wrapper {
-			width: 30.5em;
+			width: @product-card-v2-width;
 		}
 	}
 
