@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 
 class Sticky extends React.Component {
 	componentDidMount = () => {
-		this.initializeSticky();
+		this.initializeEventListener();
 		this.scrollY = 0;
 	};
 
@@ -14,7 +14,13 @@ class Sticky extends React.Component {
 	stickyWrapper = React.createRef();
 	stickyElement = React.createRef();
 
-	initializeSticky = () => {
+	initializeEventListener = () => {
+		if (!document || !window) return;
+		window.scroll(0, 0); // needed to get initial parent top
+		document.addEventListener('scroll', this.stickyScrollHandler);
+	};
+
+	stickyScrollHandler = () => {
 		const w = this.stickyWrapper.current; // wrapper
 		let p = document
 			? document.getElementsByClassName('core-sticky-parent')[0]
@@ -26,25 +32,12 @@ class Sticky extends React.Component {
 		if (!p) {
 			p = w.parentElement;
 			p.className = `${p.className} core-sticky-parent`;
-			w.style.width = `${p.offsetWidth}px`;
-			coreStickyElement.style.width = `${p.offsetWidth}px`;
 		}
 		const parentWidth = `${p.offsetWidth}px`;
 		w.style.width = parentWidth;
 		coreStickyElement.style.width = parentWidth;
-		this.eventListener();
-	};
-
-	eventListener = () => {
-		if (!document || !window) return;
-		window.scroll(0, 0); // needed to get initial parent top
-		document.addEventListener('scroll', this.stickyScrollHandler);
-	};
-
-	stickyScrollHandler = () => {
 		const { buffer } = this.props;
 		const e = this.stickyElement.current; // element
-		const p = this.stickyWrapper.current.parentElement; // parent
 		// Details for parent container like top, bottom and height
 		const pTop = p.getBoundingClientRect().top + window.scrollY; // initial parent top, relative to document
 		const pRect = p.getBoundingClientRect();
