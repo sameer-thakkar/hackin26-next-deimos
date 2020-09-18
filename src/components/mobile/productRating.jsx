@@ -4,9 +4,9 @@ import smoothScroll from 'Utils/scrollUtils';
 /* Comps */
 import LSpan from '../common/localizedTags/localizedSpan';
 /* Constants */
-import { strings } from 'Constants/strings';
 import Rating from '../common/rating';
 import withAmp from 'HOC/withAmp';
+import { truncateNumber } from 'Utils/gen';
 
 class ProductRating extends React.PureComponent {
 	onRatingClick = () => {
@@ -25,7 +25,7 @@ class ProductRating extends React.PureComponent {
 				<div className='product-rating-value'>
 					<span>{avgRating.toFixed(1)}</span>
 				</div>
-				<Rating value={avgRating} />
+				<Rating value={avgRating} isMobile={true} />
 				<div
 					className='product-review'
 					onClick={!amp ? this.onRatingClick : null}
@@ -37,12 +37,7 @@ class ProductRating extends React.PureComponent {
 					role={amp ? 'button' : null}
 					tabIndex={amp ? '0' : null}
 				>
-					<LSpan>
-						{numRatings}{' '}
-						{numRatings > 1
-							? strings.PPPR_REVIEWS
-							: strings.PPPR_RATINGS.singular}
-					</LSpan>
+					<LSpan>({truncateNumber(numRatings).toLowerCase()})</LSpan>
 				</div>
 			</div>
 		);

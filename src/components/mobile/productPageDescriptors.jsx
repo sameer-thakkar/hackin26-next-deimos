@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import TourDescriptor from '../common/tourDescriptor';
-import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
 import { getDescriptorList } from 'Utils/productUtils';
 
 class ProductPageDescriptors extends React.Component {
@@ -13,31 +12,6 @@ class ProductPageDescriptors extends React.Component {
 		this.setState({ collapsed: false });
 	};
 
-	scrollDescriptors = (scrollDuration = 300) => {
-		const descriptors = this.descriptorList;
-		const scrollFrom = 0;
-		const scrollTo =
-			descriptors && descriptors.scrollWidth - descriptors.offsetWidth;
-		const scrollDiff = scrollFrom - scrollTo;
-
-		const oldTimestamp = performance.now();
-		const step = newTimestamp => {
-			const easeInOutQuad = t =>
-				t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
-
-			const timeRatio = (newTimestamp - oldTimestamp) / scrollDuration;
-			const easingFactor = easeInOutQuad(timeRatio);
-
-			if (timeRatio >= 1) return;
-			if ((descriptors && descriptors.scrollLeft) === scrollTo) {
-				return;
-			}
-			descriptors.scrollLeft = scrollFrom - scrollDiff * easingFactor;
-			requestAnimFrame(step);
-		};
-		requestAnimFrame(step);
-	};
-
 	render() {
 		const { product, cookies } = this.props;
 		const descriptorList = getDescriptorList(product, cookies)
@@ -47,6 +21,7 @@ class ProductPageDescriptors extends React.Component {
 					icon={item.icon}
 					label={item.label}
 					key={'descriptor'.concat(i)}
+					isMobile={true}
 				/>
 			));
 		if (descriptorList.size <= 0) {
@@ -71,6 +46,7 @@ class ProductPageDescriptors extends React.Component {
 							.concat(
 								<TourDescriptor
 									icon='more'
+									isMobile={true}
 									label={[
 										'+',
 										descriptorList.size - 2,

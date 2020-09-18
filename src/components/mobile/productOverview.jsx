@@ -52,18 +52,21 @@ const ProductOverview = ({ product, cookies }) => {
 					<div className='product-name-wrapper'>
 						<h1 className='product-name'>{name}</h1>
 					</div>
-					<Conditional if={ratingsCount > 0}>
-						<ProductRating
-							reviewSectionRef={reviewSectionRef}
-							numRatings={ratingsCount}
-							avgRating={averageRating}
-						/>
-					</Conditional>
 				</div>
+			</div>
+
+			<div className='product-price-rating-wrapper'>
 				<ProductPriceSection
 					currency={currency}
 					listingPrice={filteredListingPrice}
 				/>
+				<Conditional if={ratingsCount > 0}>
+					<ProductRating
+						reviewSectionRef={reviewSectionRef}
+						numRatings={ratingsCount}
+						avgRating={averageRating}
+					/>
+				</Conditional>
 			</div>
 			{peopleWatching ? (
 				<p className='cvr-boosters people-watching'>
