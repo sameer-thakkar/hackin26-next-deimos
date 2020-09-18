@@ -4,7 +4,6 @@ import {
 	getGTMKey,
 	getGTMAuth,
 	getGTMPreview,
-	getAmplitudeKey,
 	getExternalGTMKey,
 } from 'Utils/keyUtils';
 import {
@@ -74,7 +73,7 @@ const Analytics = ({ host }) => {
 				getGTMPreview(host),
 			)}
 			{externalGTMKey ? initializeGTM(externalGTMKey) : null}
-			{initializeAmplitude(getAmplitudeKey())}
+			{/*{initializeAmplitude(getAmplitudeKey())}*/}
 		</>
 	);
 };
