@@ -97,7 +97,7 @@ export const truncateNumber = (num, truncateAfter = 3) => {
 			break;
 		}
 	}
-	return truncatedNumber;
+	return truncatedNumber.toString();
 };
 
 export const toFixedWithPrecision = (num, precision) => {
