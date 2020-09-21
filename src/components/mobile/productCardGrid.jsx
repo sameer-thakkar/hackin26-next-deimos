@@ -7,6 +7,7 @@ import DummyProductCard from 'Components/common/dummyProductCard';
 import wrapWithOnVisible from 'Components/common/wrapWithOnVisible';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import withAmp from 'HOC/withAmp';
+import classNames from 'classnames';
 
 class ProductCardGrid extends React.PureComponent {
 	static propTypes = {
@@ -20,16 +21,16 @@ class ProductCardGrid extends React.PureComponent {
 		amp: PropTypes.bool,
 	};
 
-	onContainerMount = (el) => {
+	onContainerMount = el => {
 		this.container = el;
 		if (this.container)
-			this.onMountListeners.forEach((listener) => listener(el));
+			this.onMountListeners.forEach(listener => listener(el));
 		this.onMountListeners = [];
 	};
 
 	onMountListeners = [];
 
-	registerOnMountListener = (onMountListener) => {
+	registerOnMountListener = onMountListener => {
 		if (this.container) {
 			onMountListener(this.container);
 		} else {
@@ -46,7 +47,7 @@ class ProductCardGrid extends React.PureComponent {
 		horizontal: this.props.horizontal,
 	});
 
-	mapProductIdToProps = (productId) => {
+	mapProductIdToProps = productId => {
 		const { showCityName } = this.props;
 		const renderImageInServer = true;
 		return { id: productId, showCityName, renderImageInServer };
@@ -61,12 +62,18 @@ class ProductCardGrid extends React.PureComponent {
 			showMoreLinkHref,
 			amp,
 		} = this.props;
-		const ProductCard = this.ProductCard;
+		const ProductCard = amp ? ProductCardComp : this.ProductCard;
 		let productCardComps = productIds
 			.map(this.mapProductIdToProps)
-			.map((props) => <ProductCard key={props.id} {...props} />);
+			.map(props => (
+				<ProductCard
+					className={classNames({ 'amp-product-card-wrapper': amp })}
+					key={props.id}
+					{...props}
+				/>
+			));
 		if (productCardComps.size === 0) {
-			productCardComps = [0, 1].map((i) => (
+			productCardComps = [0, 1].map(i => (
 				<DummyProductCard key={i} position={i} />
 			));
 		}
@@ -97,7 +104,7 @@ class ProductCardGrid extends React.PureComponent {
 		return (
 			<div className={`product-list-wrapper ${className || ''}`}>
 				<div
-					ref={(el) => {
+					ref={el => {
 						this.onContainerMount(el);
 					}}
 					className={`${
