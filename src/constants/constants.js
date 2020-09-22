@@ -761,8 +761,6 @@ export const PREFERRED_COUNTRIES_CODES = [
 	'th',
 ];
 
-export const IP_INFO_TOKEN = '108f1155413636';
-
 export const FLAGS_IMAGE =
 	'https://cdn-imgix-open.headout.com/flags/flags@2x.png';
 
