@@ -1,12 +1,14 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Star from './star';
+import { StartIcon } from 'Constants/svg';
 
 export default class Rating extends React.Component {
 	static propTypes = {
 		value: PropTypes.number.isRequired,
 		fillColor: PropTypes.string,
 		emptyColor: PropTypes.string,
+		isMobile: PropTypes.bool,
 	};
 	shouldComponentUpdate(nextProps) {
 		return (
@@ -39,6 +41,13 @@ export default class Rating extends React.Component {
 		));
 	}
 	render() {
+		const { isMobile } = this.props;
+		if (isMobile)
+			return (
+				<div className='rating-container'>
+					<StartIcon />
+				</div>
+			);
 		return <div className='rating-container'>{this.getStars()}</div>;
 	}
 }

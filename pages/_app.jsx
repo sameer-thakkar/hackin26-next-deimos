@@ -87,6 +87,8 @@ import SmartLook from 'Components/common/smartLook';
 import {
 	ACTIVE_LANGUAGE_CODES,
 	ANALYTICS_PLATFORM,
+	BARCELONA_PASS_URL,
+	BOOKING_FLOW_TOP_LEVEL_ROUTES,
 	COOKIE,
 	CURRENCY_CODES,
 	QUERY_PARAM,
@@ -435,6 +437,20 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 
 	if (isServer) {
 		const host = req.headers.host;
+
+		if (
+			!BOOKING_FLOW_TOP_LEVEL_ROUTES.some(route =>
+				req.path.includes(`/${route}/`),
+			)
+		) {
+			if (host.startsWith('book.')) {
+				redirectTo(res, `https://${host.replace('book.', 'www.')}`);
+			}
+			if (host.startsWith('barcelonapass.')) {
+				redirectTo(res, BARCELONA_PASS_URL);
+			}
+		}
+
 		initCookies(req, res, ctx);
 
 		const cookieCurrency = cookies[COOKIE.CURRENT_CURRENCY];

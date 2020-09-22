@@ -761,8 +761,6 @@ export const PREFERRED_COUNTRIES_CODES = [
 	'th',
 ];
 
-export const IP_INFO_TOKEN = '108f1155413636';
-
 export const FLAGS_IMAGE =
 	'https://cdn-imgix-open.headout.com/flags/flags@2x.png';
 
@@ -1538,10 +1536,15 @@ export const GMAPS_AMP_IFRAME_SRC_URL =
 export const GTM_AMP_URL = 'https://www.googletagmanager.com/amp.json';
 
 export const GTM_AMP_AUTH_PROD = 'y4olSlDUk655c-55krIuWA';
+
 export const GTM_AMP_AUTH_DEV = '3qc3revTMC45QlcNPJpDxA';
 
 export const GTM_AMP_KEY_PROD = 'GTM-5RT9VPF';
+
 export const GTM_AMP_KEY_DEV = 'GTM-5RT9VPF';
 
 export const GTM_AMP_PREVIEW_PROD = 'env-1';
+
 export const GTM_AMP_PREVIEW_DEV = 'env-3';
+
+export const BARCELONA_PASS_URL = 'https://www.barcelonapass.com/';

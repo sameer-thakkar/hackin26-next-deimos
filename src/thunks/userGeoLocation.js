@@ -1,20 +1,20 @@
 import { error } from 'Utils/logUtils';
 import { notify } from 'Components/common/notify';
-import { IP_INFO_TOKEN } from 'Constants/constants';
 import {
 	receivedUserCountry,
 	requestUserCountry,
 } from 'Actions/userGeoLocation';
 import { getCurrentCountryCode } from 'Utils/stateUtils';
+import { getApiBaseUrl } from 'Utils/urlUtils';
 
 export const fetchUserGeoLocation = () => (dispatch, getState) => {
-	const url = `https://ipinfo.io/json?token=${IP_INFO_TOKEN}`;
+	const url = `${getApiBaseUrl()}/api/v2/geolocate/city`;
 	dispatch(requestUserCountry());
 	const currentCountryCode = getCurrentCountryCode(getState());
 	return fetch(url)
 		.then(response => response.json())
 		.then(json => {
-			const country = json.country || currentCountryCode;
+			const country = json.currentCountry.code || currentCountryCode;
 			dispatch(receivedUserCountry(country));
 		})
 		.catch(err => {

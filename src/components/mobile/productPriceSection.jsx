@@ -25,17 +25,17 @@ const ProductPriceSection = ({ currency, listingPrice }) => {
 						{formatPrice(finalPrice, currency)}
 					</span>
 				</Conditional>
+				<Conditional if={bestDiscount >= 3}>
+					<div className='discount-percentage'>
+						<LSpan>
+							{strings.formatString(
+								strings.SAVE_PERCENT,
+								bestDiscount,
+							)}
+						</LSpan>
+					</div>
+				</Conditional>
 			</div>
-			<Conditional if={bestDiscount >= 3}>
-				<div className='discount-percentage'>
-					<LSpan>
-						{strings.formatString(
-							strings.SAVE_PERCENT,
-							bestDiscount,
-						)}
-					</LSpan>
-				</div>
-			</Conditional>
 		</div>
 	);
 };
