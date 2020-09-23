@@ -6,7 +6,7 @@ matrix:
   include:
     - env: APP_ENV=test
     - env: APP_ENV=stage
-    - if: branch = master
+    - if: tag IS present
       env: APP_ENV=production
 
 before_install:
