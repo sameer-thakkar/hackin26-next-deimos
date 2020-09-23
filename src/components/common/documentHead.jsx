@@ -1,13 +1,6 @@
 import React from 'react';
 import { useAmp } from 'next/amp';
 import {
-	getGTMKey,
-	getGTMAuth,
-	getGTMPreview,
-	getExternalGTMKey,
-} from 'Utils/keyUtils';
-import {
-	DEVICE_TYPE,
 	AMPLITUDE_KEY,
 	GTM_AMP_URL,
 	GTM_AMP_AUTH_PROD,
@@ -17,10 +10,6 @@ import {
 	GTM_AMP_PREVIEW_DEV,
 	GTM_AMP_PREVIEW_PROD,
 } from 'Constants/constants';
-import {
-	initializeAmplitude,
-	initializeGTM,
-} from 'Server/initializeTrackingScripts';
 import { isProductionEnvironment } from 'Utils/envUtils';
 import Conditional from './conditional';
 
@@ -59,42 +48,6 @@ export const AmpAnalytics = () => {
 				></script>
 			</amp-analytics>
 		</>
-	);
-};
-
-const Analytics = ({ host }) => {
-	const externalGTMKey = getExternalGTMKey(host);
-
-	return (
-		<>
-			{initializeGTM(
-				getGTMKey(DEVICE_TYPE.COMMON, host),
-				getGTMAuth(host),
-				getGTMPreview(host),
-			)}
-			{externalGTMKey ? initializeGTM(externalGTMKey) : null}
-			{/*{initializeAmplitude(getAmplitudeKey())}*/}
-		</>
-	);
-};
-
-const Styles = ({ deviceType, amp }) => {
-	return (
-		<Conditional if={!amp}>
-			{deviceType === DEVICE_TYPE.DESKTOP ? (
-				<link
-					rel='stylesheet'
-					type='text/css'
-					href='/static/css/desktopStyles.css'
-				/>
-			) : (
-				<link
-					rel='stylesheet'
-					type='text/css'
-					href='/static/css/mobileStyles.css'
-				/>
-			)}
-		</Conditional>
 	);
 };
 
@@ -140,18 +93,9 @@ const Fonts = ({ amp }) => {
 	);
 };
 
-const DocumentHead = ({ host, deviceType }) => {
+const DocumentHead = () => {
 	const amp = useAmp();
-
-	return (
-		<>
-			<Conditional if={!amp}>
-				<Analytics host={host} documentHead />
-			</Conditional>
-			<Styles deviceType={deviceType} amp={amp} />
-			<Fonts amp={amp} />
-		</>
-	);
+	return <Fonts amp={amp} />;
 };
 
 export default DocumentHead;

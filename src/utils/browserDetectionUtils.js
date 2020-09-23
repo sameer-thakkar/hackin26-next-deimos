@@ -20,5 +20,3 @@ export const checkIfIE = cookies => {
 	}
 	return false;
 };
-
-export default { checkIfIE };

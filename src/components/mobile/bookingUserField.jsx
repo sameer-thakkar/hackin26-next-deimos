@@ -1,9 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import dynamic from 'next/dynamic';
 import TextInput from '../common/textInput';
 import Dropdown from '../common/dropdown';
-import CustomEmailField from './customEmailField';
-import CustomPhoneField from 'Containers/mobile/customPhoneField';
+const CustomEmailField = dynamic(() => import('./customEmailField'));
+const CustomPhoneField = dynamic(() =>
+	import('Containers/mobile/customPhoneField'),
+);
 import {
 	checkEmail,
 	getUserFieldAutocompleteText,
@@ -12,7 +15,7 @@ import {
 	getUserFieldType,
 	getUserFieldValidationFunc,
 } from 'Utils/validationUtils';
-import smoothScroll from 'Utils/scrollUtils';
+import { smoothScroll } from 'Utils/scrollUtils';
 import { strings } from 'Constants/strings';
 import { getUserEmailFromUserFields } from 'Utils/bookingUtils';
 import { identifyGuestUser, identifyUser } from 'Utils/analytics';

@@ -2,7 +2,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import ReactTelInput from 'react-telephone-input';
+import dynamic from 'next/dynamic';
+const ReactTelInput = dynamic(() => import('react-telephone-input'), {
+	ssr: false,
+});
 import CustomFieldWrapper from 'Components/common/customFieldWrapper';
 import { setUserDetails } from 'Actions/booking';
 import {

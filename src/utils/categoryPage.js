@@ -16,7 +16,7 @@ import {
 } from './stateUtils';
 
 // To be called from server end
-const getTitle = ({ store, params, location }) => {
+export const getTitle = ({ store, params, location }) => {
 	const { lang = 'en' } = params;
 	const cityCode = getCityCode({ store, location, params });
 	const cityDisplayName = getCity(store.getState(), cityCode).get(
@@ -60,7 +60,7 @@ const getTitle = ({ store, params, location }) => {
 	return title;
 };
 
-const getAmpUrl = pageInfo => {
+export const getAmpUrl = pageInfo => {
 	const category = getCategoryfromCategoryUtils(pageInfo);
 	if (!category) return null;
 	const { params } = pageInfo;
@@ -72,13 +72,13 @@ const getAmpUrl = pageInfo => {
 	});
 };
 
-const isNoIndex = pageInfo => {
+export const isNoIndex = pageInfo => {
 	const category = getCategoryfromCategoryUtils(pageInfo);
 	const { params } = pageInfo;
 	return isNoIndexfromCategoryUtils({ category, paramLang: params.lang });
 };
 
-const getCanonicalUrl = ({ store, params, location }) => {
+export const getCanonicalUrl = ({ store, params, location }) => {
 	const { lang: paramLang } = params;
 	const categoryId = getCategoryId({ location, params });
 	if (!categoryId)
@@ -96,7 +96,7 @@ const getCanonicalUrl = ({ store, params, location }) => {
 	}${urlSlug || ''}`;
 };
 
-const getMetaDescription = ({ store, params, location }) => {
+export const getMetaDescription = ({ store, params, location }) => {
 	const cityCode = getCityCode({ store, location, params });
 	const cityDisplayName = getCity(store.getState(), cityCode).get(
 		'displayName',
@@ -140,17 +140,8 @@ const getMetaDescription = ({ store, params, location }) => {
 	return desc;
 };
 
-const getMetaTags = pageInfo =>
+export const getMetaTags = pageInfo =>
 	getCategoryMetaTags({
 		category: getCategoryfromCategoryUtils(pageInfo),
 		isAmp: false,
 	});
-
-export {
-	getTitle,
-	getAmpUrl,
-	getCanonicalUrl,
-	getMetaDescription,
-	getMetaTags,
-	isNoIndex,
-};

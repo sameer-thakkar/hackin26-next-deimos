@@ -37,7 +37,7 @@ import {
 } from 'Constants/constants';
 import MicroauthVerification from 'Components/common/microauthVerification';
 import Conditional from 'Components/common/conditional';
-import smoothScroll from 'Utils/scrollUtils';
+import { smoothScroll } from 'Utils/scrollUtils';
 import {
 	getMicroauthDetails,
 	getBookingStage,

@@ -1,15 +1,18 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import CustomTextField from './customTextField';
-import CustomDropdownField from './customDropdownField';
-import CustomFullnameField from './customFullnameField';
+import dynamic from 'next/dynamic';
+const CustomTextField = dynamic(() => import('./customTextField'));
+const CustomDropdownField = dynamic(() => import('./customDropdownField'));
+const CustomFullnameField = dynamic(() => import('./customFullnameField'));
 import { getUserFieldValidationFunc } from 'Utils/bookingValidationUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import EmbedSvg from './embedSVG';
 import { strings } from 'Constants/strings';
 import LSpan from './localizedTags/localizedSpan';
-import CustomEmailField from './customEmailField';
-import CustomPhoneField from 'Containers/desktop/customPhoneField';
+const CustomEmailField = dynamic(() => import('./customEmailField'));
+const CustomPhoneField = dynamic(() =>
+	import('Containers/desktop/customPhoneField'),
+);
 import PlatformUtils from 'Utils/platformUtils';
 import { GIFT_CARD_USER_FIELDS } from 'Constants/constants';
 

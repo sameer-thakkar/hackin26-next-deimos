@@ -1,8 +1,13 @@
 /* Node Dependencies */
 import React from 'react';
+import dynamic from 'next/dynamic';
 /* Components/Containers */
-import CollectionsPageDesktop from 'Containers/desktop/collectionsPage';
-import CollectionsPageMobile from 'Containers/mobile/collectionsPage';
+const CollectionsPageDesktop = dynamic(() =>
+	import('Containers/desktop/collectionsPage'),
+);
+const CollectionsPageMobile = dynamic(() =>
+	import('Containers/mobile/collectionsPage'),
+);
 import { serverFunctions } from 'Containers/common/collectionsPage';
 /* Constants */
 import { PAGE_TYPE } from 'Constants/constants';

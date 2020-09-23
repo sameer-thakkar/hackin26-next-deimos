@@ -1,6 +1,6 @@
 import { fromJS, List, Map } from 'immutable';
 import { localDateTimetoJSDate } from './dateUtils';
-import ConciergeUtils from './conciergeUtils';
+import { isAffiliate as isAffiliateFromConciergeUtils } from './conciergeUtils';
 import {
 	AVAILABILITY_TYPE,
 	INVENTORY_TYPE,
@@ -128,7 +128,7 @@ export const getMinMaxPax = (
 	const tour = getTour(pricing, tourId);
 	let { minPax } = tour;
 
-	const isAffiliate = ConciergeUtils.isAffiliate(cookies);
+	const isAffiliate = isAffiliateFromConciergeUtils(cookies);
 	let maxPax = isAffiliate
 		? Math.max(minPax + 29, minPax * 2)
 		: Math.max(minPax + 19, minPax * 2);

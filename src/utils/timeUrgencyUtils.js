@@ -19,5 +19,3 @@ export const computeTimestampFromWildcard = wildCard => {
 			return null;
 	}
 };
-
-export default { computeTimestampFromWildcard };

@@ -24,9 +24,11 @@ yarn-error.log
 
 # Generated CSS files
 public/static/css
+src/css/generated/*
 
 # Development Environment file
 .env.development
+.env.local
 
 # Lighthouse report files
 .lighthouseci
@@ -34,3 +36,4 @@ public/static/css
 # Generated AMP files
 amp/pageSources
 *.min.css.tmp
+stats.json

@@ -1,3 +1,4 @@
+import 'Utils/nodeFillers';
 class UniqueId {
 	constructor(sandboxIdBase64Encoded) {
 		this.value = btoa(sandboxIdBase64Encoded);

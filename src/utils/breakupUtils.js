@@ -207,26 +207,3 @@ export const getTotalPriceOfSeats = (seats, currency) => {
 	}
 	return '';
 };
-
-export default {
-	getBreakup,
-	getPriceBreakup,
-	getPricePayableBreakup,
-	getAdditionalInfoBreakup,
-	getWalletCreditsUsedForBooking,
-	getCashbackAmount,
-	getCouponCashbackAmount,
-	getDiscount,
-	getExtraChargesList,
-	getBillableCurrency,
-	getBillablePrice,
-	getCurrency,
-	getPricePayable,
-	getConversionString,
-	getOriginalPrice,
-	getUsingCoupon,
-	getCouponError,
-	getPriceSaved,
-	getPricePayableUsd,
-	getTotalPriceOfSeats,
-};

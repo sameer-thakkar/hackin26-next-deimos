@@ -4,7 +4,7 @@ import EmbedSvg from '../common/embedSVG';
 import { CALENDAR } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
-import buildCalendarUrl from 'Utils/buildCalendarUrl';
+import { buildCalendarUrl } from 'Utils/buildCalendarUrl';
 
 class AddToCalendar extends React.Component {
 	constructor(props, context) {

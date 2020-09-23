@@ -71,7 +71,7 @@ async function getDefaultCalendarUrl(event, isCrappyIE) {
 	return calendarUrl;
 }
 
-async function buildCalendarUrl(event, type, isCrappyIE) {
+export async function buildCalendarUrl(event, type, isCrappyIE) {
 	let calendarUrl = '';
 	switch (type) {
 		case CALENDAR.GOOGLE:
@@ -91,5 +91,3 @@ async function buildCalendarUrl(event, type, isCrappyIE) {
 	}
 	return calendarUrl;
 }
-
-export default buildCalendarUrl;

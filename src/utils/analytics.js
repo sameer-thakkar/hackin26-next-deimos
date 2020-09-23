@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 import { isServer } from './envUtils';
 import { getCookie } from './cookieUtils';
 import {
@@ -30,6 +31,12 @@ import { getAnalyticsFlowType } from './bookingFlowUtils';
 // This function is the single source of truth to send events to DataLayer
 export const trackEvent = ({ eventName, ...labelProps }) => {
 	if (isServer()) return;
+	if (typeof window !== 'undefined' && !window.dataLayer) {
+		console.group('trackEvent failed!');
+		console.log({ eventName, labelProps });
+		console.groupEnd();
+		return;
+	}
 	const allProps = {
 		event: eventName,
 		'Is NextJS': true,
@@ -39,7 +46,13 @@ export const trackEvent = ({ eventName, ...labelProps }) => {
 };
 
 export const sendVariableToDataLayer = ({ name, value }) => {
-	if (isServer() || !window || !window.dataLayer) return;
+	if (isServer()) return;
+	if (typeof window !== 'undefined' && !window.dataLayer) {
+		console.group('sendVariableToDataLayer failed!');
+		console.log({ name, value });
+		console.groupEnd();
+		return;
+	}
 	const lastVariableEntry =
 		window.dataLayer[
 			window.dataLayer.map(prop => Object.keys(prop)[0]).lastIndexOf(name)

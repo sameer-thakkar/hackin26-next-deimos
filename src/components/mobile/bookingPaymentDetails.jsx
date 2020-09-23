@@ -20,7 +20,7 @@ import {
 	getPaymentFieldErrorMessage,
 	validatePaymentField,
 } from 'Utils/validationUtils';
-import smoothScroll from 'Utils/scrollUtils';
+import { smoothScroll } from 'Utils/scrollUtils';
 import {
 	getCardBin,
 	shouldFetchPaymentGatewayForCard,
