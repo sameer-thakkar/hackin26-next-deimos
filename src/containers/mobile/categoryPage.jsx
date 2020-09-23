@@ -409,8 +409,8 @@ class CategoryPageElements extends React.Component {
 						/>
 					</PopUpSlide>
 				</div>
-				<Conditional if={slices & !amp}>
-					<CategoryLongForm slices={slices} />
+				<Conditional if={slices}>
+					<CategoryLongForm slices={slices} isAmp={amp} />
 				</Conditional>
 			</>
 		);

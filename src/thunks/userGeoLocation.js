@@ -1,3 +1,4 @@
+import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { notify } from 'Components/common/notify';
 import {

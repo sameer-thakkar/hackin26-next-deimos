@@ -29,7 +29,11 @@ const Tab = props => {
 	return (
 		<StyledTabPanel>
 			{slices.map((slice, index) => (
-				<StyledTabContent key={index} isActive={isActive}>
+				<StyledTabContent
+					key={index}
+					isActive={isActive}
+					className='tab-item-amp'
+				>
 					{sliceHandler(slice, {
 						index,
 						...sliceProps,
