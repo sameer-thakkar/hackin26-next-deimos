@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import classNames from 'classnames';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import colors from 'Static/typography/colors';
@@ -24,6 +25,16 @@ const StyledAccordion = styled.div`
 		grid-row-gap: 2em;
 		margin-right: 0;
 		padding: 1.5em 0;
+		&.accordion-container[expanded] header .chevron-icon {
+			&::before {
+				-webkit-transform: rotate(-45deg);
+				transform: rotate(-45deg);
+			}
+			&::after {
+				-webkit-transform: rotate(45deg);
+				transform: rotate(45deg);
+			}
+		}
 	}
 `;
 
@@ -41,7 +52,22 @@ const Title = styled.div`
 	.question-text {
 		cursor: pointer;
 	}
+	.with-amp {
+		position: absolute;
+		top: 0;
+		right: 0;
+	}
 	@media (max-width: 768px) {
+		${({ isAmp }) => {
+			return isAmp
+				? `
+			background-color: transparent;
+			outline: none;
+			border: none;
+			margin: 0;
+		`
+				: '';
+		}}
 		font-size: 1.4em;
 	}
 `;
@@ -67,26 +93,42 @@ const Accordion = ({
 	isOpenOverride = false,
 	clickHandler = null,
 	useSchema = false,
+	isAmp = false,
+	questionIndex,
 }) => {
 	const [isOpen, setOpen] = React.useState(false || isOpenOverride);
-
+	const chevronContainerClass = classNames({
+		'state-icon': true,
+		'with-amp': isAmp,
+	});
+	const accordionContainerClass = classNames({
+		'accordion-container': isAmp,
+	});
 	useEffect(() => {
 		setOpen(isOpenOverride);
 	}, [isOpenOverride]);
-
 	return (
 		<StyledAccordion
+			as={isAmp ? 'section' : 'div'}
+			isAmp={isAmp}
 			isOpen={isOpen}
 			onClick={() => {
 				clickHandler ? clickHandler() : setOpen(!isOpen);
 			}}
+			className={accordionContainerClass}
 			{...(useSchema && {
 				itemProp: 'mainEntity',
 				itemType: 'https://schema.org/Question',
 				itemScope: true,
 			})}
 		>
-			<Title role='button' tabIndex={0} className='question'>
+			<Title
+				role='button'
+				tabIndex={0}
+				className='question'
+				as={isAmp ? 'header' : 'div'}
+				isAmp={isAmp}
+			>
 				<div
 					className='question-text'
 					{...(useSchema && {
@@ -95,8 +137,12 @@ const Accordion = ({
 				>
 					{heading}
 				</div>
-				<div className='state-icon'>
-					<Chevron isActive={isOpen} activeCursor={false} />
+				<div className={chevronContainerClass}>
+					<Chevron
+						isActive={isOpen}
+						activeCursor={false}
+						className={'chevron-icon'}
+					/>
 				</div>
 			</Title>
 			<ContentBlock
@@ -125,6 +171,8 @@ Accordion.propsTypes = {
 	isOpenOverride: PropTypes.Boolean,
 	heading: PropTypes.string,
 	content: PropTypes.any,
+	isAmp: PropTypes.bool,
+	questionIndex: PropTypes.string,
 };
 
 export default Accordion;

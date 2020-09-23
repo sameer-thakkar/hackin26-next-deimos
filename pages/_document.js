@@ -68,7 +68,12 @@ class MyDocument extends Document {
 								__html: ampCss,
 							}}
 						/>
-						{sheet.getStyleElement()}
+						{JSON.parse(
+							JSON.stringify(sheet.getStyleElement()).replace(
+								/\s?!important/g,
+								'',
+							),
+						)}
 					</>
 				);
 			} else {

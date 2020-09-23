@@ -1,11 +1,12 @@
+// Node Modules
 import React from 'react';
 import styled from 'styled-components';
 
 // Slices
-import TabWrapper from './tabWrapper';
-import Tab from './tab';
-import AccordionGroup from './accordionGroup';
-import RichTextBox from './richTextBox';
+import TabWrapper from 'Components/common/slices/tabWrapper';
+import Tab from 'Components/common/slices/tab';
+import AccordionGroup from 'Components/common/slices/accordionGroup';
+import RichTextBox from 'Components/common/slices/richTextBox';
 
 const getSlice = (slice, props = {}) => {
 	const { slice_type, primary, items, slices = {} } = slice;
@@ -49,13 +50,13 @@ const Wrapper = styled.div`
 	margin: auto;
 	width: 100%;
 	@media (max-width: 768px) {
-		min-width: unset;
+		min-width: calc(100vw - 40px);
 		padding: 0;
 	}
 `;
 
-const sliceHandler = (slice, sliceProps) => {
-	const sliceComponent = getSlice(slice, sliceProps);
+const sliceHandler = (slice, sliceProps, isAmp) => {
+	const sliceComponent = getSlice(slice, sliceProps, isAmp);
 	return sliceComponent ? (
 		<Wrapper className={`slice-wrapper ${slice.slice_type}`}>
 			{sliceComponent}

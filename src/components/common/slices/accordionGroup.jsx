@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { useAmp } from 'next/amp';
 import RichContent, { TitleTextCombo } from './richContent';
 import Accordion from './accordion';
 import styled from 'styled-components';
@@ -9,6 +10,7 @@ const Wrapper = styled.div`
 `;
 
 const AccordionGroup = ({ accordions, heading, useSchema }) => {
+	const isAmp = useAmp();
 	return (
 		<Wrapper
 			{...(useSchema && {
@@ -21,18 +23,43 @@ const AccordionGroup = ({ accordions, heading, useSchema }) => {
 					<h2>{heading}</h2>
 				</TitleTextCombo>
 			</Conditional>
-			{accordions.map((accordion, index) => {
-				const content = <RichContent render={accordion.content} />;
-				return (
-					<Accordion
-						key={index}
-						content={content}
-						isOpenOverride={index == 0}
-						heading={accordion.heading}
-						useSchema={useSchema}
-					/>
-				);
-			})}
+			{isAmp ? (
+				<amp-accordion animate=''>
+					{accordions.map((accordion, index) => {
+						const content = (
+							<RichContent render={accordion.content} />
+						);
+						return (
+							<Accordion
+								key={index}
+								content={content}
+								heading={accordion.heading}
+								useSchema={useSchema}
+								isAmp
+								questionIndex={String(index)}
+							/>
+						);
+					})}
+				</amp-accordion>
+			) : (
+				<>
+					{accordions.map((accordion, index) => {
+						const content = (
+							<RichContent render={accordion.content} />
+						);
+						return (
+							<Accordion
+								key={index}
+								content={content}
+								isOpenOverride={index == 0}
+								heading={accordion.heading}
+								useSchema={useSchema}
+								questionIndex={String(index)}
+							/>
+						);
+					})}
+				</>
+			)}
 		</Wrapper>
 	);
 };

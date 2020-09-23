@@ -111,6 +111,7 @@ const StyledRichContent = styled.div`
 		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
 		line-height: 1.62;
 		color: ${colors.PURPLE};
+		text-decoration: none;
 	}
 
 	@media (max-width: 768px) {
@@ -123,22 +124,25 @@ const StyledRichContent = styled.div`
 	}
 `;
 
-const RichContent = ({ render, noMargin = false }) => {
-	return (
-		<StyledRichContent noMargin={noMargin}>
-			<RichText
-				render={render}
-				className={'block'}
-				elements={{
-					paragraph: Paragraph,
-					heading2: H2,
-					heading3: H3,
-					strong: Strong,
-				}}
-			/>
-		</StyledRichContent>
-	);
-};
+const StyledParagraph = ({ children }) => <Paragraph>{children}</Paragraph>;
+const StyledH2 = ({ children }) => <H2>{children}</H2>;
+const StyledH3 = ({ children }) => <H3>{children}</H3>;
+const StyledStrong = ({ children }) => <Strong>{children}</Strong>;
+
+const RichContent = ({ render, noMargin = false }) => (
+	<StyledRichContent noMargin={noMargin}>
+		<RichText
+			render={render}
+			className={'block'}
+			elements={{
+				paragraph: StyledParagraph,
+				heading2: StyledH2,
+				heading3: StyledH3,
+				strong: StyledStrong,
+			}}
+		/>
+	</StyledRichContent>
+);
 
 RichContent.propTypes = {
 	render: PropTypes.any,

@@ -281,8 +281,8 @@ export class SuperCategoryPageElements extends React.Component {
 					</div>
 					{this.getExpandedCategories()}
 				</div>
-				<Conditional if={slices && !amp}>
-					<CategoryLongForm slices={slices} />
+				<Conditional if={slices}>
+					<CategoryLongForm slices={slices} isAmp={amp} />
 				</Conditional>
 			</>
 		);
