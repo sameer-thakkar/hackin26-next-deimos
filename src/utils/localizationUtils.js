@@ -46,22 +46,22 @@ const langExportNameMap = {
 
 const langStrings = {
 	en: EN,
-	fr: import(`Static/labels/français`),
-	it: import(`Static/labels/italiano`),
-	es: import(`Static/labels/español`),
-	de: import(`Static/labels/deutsch`),
-	pt: import(`Static/labels/português`),
-	nl: import(`Static/labels/nederlands`),
-	ja: import(`Static/labels/japanese`),
-	ko: import(`Static/labels/korean`),
-	'zh-hans': import(`Static/labels/simplifiedChinese`),
-	'zh-hant': import(`Static/labels/traditionalChinese`),
+	fr: () => import(`Static/labels/français`),
+	it: () => import(`Static/labels/italiano`),
+	es: () => import(`Static/labels/español`),
+	de: () => import(`Static/labels/deutsch`),
+	pt: () => import(`Static/labels/português`),
+	nl: () => import(`Static/labels/nederlands`),
+	ja: () => import(`Static/labels/japanese`),
+	ko: () => import(`Static/labels/korean`),
+	'zh-hans': () => import(`Static/labels/simplifiedChinese`),
+	'zh-hant': () => import(`Static/labels/traditionalChinese`),
 };
 
 export const getLocalizationLabels = async ({ lang }) => {
-	if (lang === 'en') {
+	if (lang === 'en' || !(lang in langStrings)) {
 		return EN;
 	}
-	const localeStrings = (await langStrings[lang])[langExportNameMap[lang]];
+	const localeStrings = (await langStrings[lang]())[langExportNameMap[lang]];
 	return defaultsDeep(localeStrings, EN);
 };

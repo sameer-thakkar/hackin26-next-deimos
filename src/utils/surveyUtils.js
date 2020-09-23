@@ -9,9 +9,3 @@ export const isSurveyDone = survey => !!read(constructSurveyStoreKey(survey));
 
 export const markSurveyShown = survey =>
 	write(constructSurveyStoreKey(survey), true);
-
-export default {
-	constructSurveyStoreKey,
-	isSurveyDone,
-	markSurveyShown,
-};

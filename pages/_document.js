@@ -18,6 +18,8 @@ import schemaMetaData from 'Constants/schema';
 import DocumentHead, { AmpAnalytics } from 'Components/common/documentHead';
 import ampTourCss from '!raw-loader!../src/css/amp/tour.min.css';
 import ampCategoryCss from '!raw-loader!../src/css/amp/category.min.css';
+import desktopCss from '!raw-loader!../src/css/generated/desktopStyles.css';
+import mobileCss from '!raw-loader!../src/css/generated/mobileStyles.css';
 import { isAmpUrl } from 'Utils/urlUtils';
 
 class MyDocument extends Document {
@@ -73,6 +75,14 @@ class MyDocument extends Document {
 				stylesElement = (
 					<>
 						{initialProps.styles}
+						<style
+							dangerouslySetInnerHTML={{
+								__html:
+									deviceType === DEVICE_TYPE.DESKTOP
+										? desktopCss
+										: mobileCss,
+							}}
+						/>
 						{sheet.getStyleElement()}
 					</>
 				);

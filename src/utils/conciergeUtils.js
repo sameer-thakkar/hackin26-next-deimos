@@ -72,10 +72,3 @@ export const triggerBookingRequestMail = (product, pricing, booking, city) => {
 	);
 	window.open(`mailto:${email}?subject=${subject}&body=${body}`);
 };
-
-export default {
-	isAffiliate,
-	shouldAllowBooking,
-	getPhoneNumber,
-	triggerBookingRequestMail,
-};

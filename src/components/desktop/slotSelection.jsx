@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import VariantSlotsList from './variantSlotsList';
 import { getScheduleInfoList } from 'Utils/bookingUtils';
 import TimesHeader from './timesHeader';
-import smoothScroll from 'Utils/scrollUtils';
+import { smoothScroll } from 'Utils/scrollUtils';
 import { log } from 'Utils/logUtils';
 import EmbedSvg from '../common/embedSVG';
 

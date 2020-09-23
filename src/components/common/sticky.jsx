@@ -29,6 +29,9 @@ class Sticky extends React.Component {
 		const coreStickyElement = document.querySelector(
 			'.core-sticky-element',
 		);
+		if (!coreStickyElement) {
+			return;
+		}
 		if (!p) {
 			p = w.parentElement;
 			p.className = `${p.className} core-sticky-parent`;

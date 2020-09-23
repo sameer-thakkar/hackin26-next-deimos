@@ -35,7 +35,9 @@ const postCssPlugins = [
 const renderLess = () => {
 	const cssDirectoryPath = `${basePath}/${cssDirectory}`;
 
-	fs.rmdirSync(cssDirectoryPath, { recursive: true });
+	if (fs.existsSync(cssDirectoryPath)) {
+		fs.rmdirSync(cssDirectoryPath, { recursive: true });
+	}
 	fs.mkdirSync(cssDirectoryPath);
 
 	ampPageData.forEach(item => {

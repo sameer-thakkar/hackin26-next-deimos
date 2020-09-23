@@ -1,8 +1,9 @@
 /* Node Dependencies */
 import React from 'react';
+import dynamic from 'next/dynamic';
 /* Components/Containers */
-import HomePageDesktop from 'Containers/desktop/homePage';
-import HomePageMobile from 'Containers/mobile/homePage';
+const HomePageDesktop = dynamic(() => import('Containers/desktop/homePage'));
+const HomePageMobile = dynamic(() => import('Containers/mobile/homePage'));
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {

@@ -27,9 +27,3 @@ export const getCustomFieldName = ({ userFields }) => {
 	}
 	return '';
 };
-
-export default {
-	getCustomFieldEmail,
-	getCustomFieldPhone,
-	getCustomFieldName,
-};

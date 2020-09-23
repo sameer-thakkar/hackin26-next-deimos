@@ -6,7 +6,7 @@ const CHECKOUT_LIBRARY_ID = 'cko_script_tag';
 let checkoutLoaded = false;
 let checkoutOnLoadListeners = [];
 
-const isCheckoutLoaded = () => checkoutLoaded;
+export const isCheckoutLoaded = () => checkoutLoaded;
 
 const onCheckoutLoaded = () => {
 	checkoutLoaded = true;
@@ -33,7 +33,7 @@ const addCheckoutLoadListener = listener => {
  *
  * @param onLoadListener the listener that needs to be notified when checkout loads
  */
-const loadCheckoutLibrary = onLoadListener => {
+export const loadCheckoutLibrary = onLoadListener => {
 	if (!document.getElementById(CHECKOUT_LIBRARY_ID)) {
 		const script = document.createElement('script');
 		script.id = CHECKOUT_LIBRARY_ID;
@@ -51,7 +51,7 @@ const loadCheckoutLibrary = onLoadListener => {
  * Removes the listener from the checkout on load listeners
  * @param listener function that needs to be removed from the checkout on load listeners
  */
-const removeCheckoutLoadListener = listener => {
+export const removeCheckoutLoadListener = listener => {
 	checkoutOnLoadListeners = checkoutOnLoadListeners.filter(
 		l => l !== listener,
 	);
@@ -106,7 +106,7 @@ const getCheckoutToken = (
  * @param bookingRequest BookingRequest model that contains all the data regarding the booking
  * @returns {Promise} a promise which resolves to the token
  */
-const fetchCheckoutToken = bookingRequest => {
+export const fetchCheckoutToken = bookingRequest => {
 	const {
 		paymentMethod,
 		paymentCard,
@@ -130,11 +130,4 @@ const fetchCheckoutToken = bookingRequest => {
 			errorCB,
 		);
 	});
-};
-
-export {
-	isCheckoutLoaded,
-	loadCheckoutLibrary,
-	removeCheckoutLoadListener,
-	fetchCheckoutToken,
 };

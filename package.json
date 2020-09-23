@@ -5,7 +5,7 @@
 	"license": "UNLICENSED",
 	"scripts": {
 		"dev": "NODE_ENV=development node --max-old-space-size=4096 server.js",
-		"build": "NODE_OPTIONS=--max-old-space-size=4096 next build",
+		"build": "node src/utils/buildNonAmpCss.js && NODE_OPTIONS=--max-old-space-size=4096 next build",
 		"start": "node server.js",
 		"test": "node --version",
 		"analyze": "cross-env ANALYZE=true next build",
@@ -14,7 +14,8 @@
 		"performanceChecks:prod": "NODE_ENV=production lhci autorun",
 		"performanceChecks:test": "NODE_ENV=test lhci autorun",
 		"performanceChecks:stage": "NODE_ENV=stage lhci autorun",
-		"build-amp-css": "node src/utils/buildAmpCss.js"
+		"build-amp-css": "node src/utils/buildAmpCss.js",
+		"build-nonamp-css": "node src/utils/buildNonAmpCss.js"
 	},
 	"husky": {
 		"hooks": {
@@ -133,6 +134,7 @@
 		"prettier": "^2.0.5",
 		"purify-css": "^1.2.5",
 		"raw-loader": "^4.0.1",
-		"typescript": "^3.9.3"
+		"typescript": "^3.9.3",
+		"webpack-stats-plugin": "^0.3.2"
 	}
 }

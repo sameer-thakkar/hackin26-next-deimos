@@ -1,4 +1,5 @@
 const withImages = require('next-images');
+// const { StatsWriterPlugin } = require('webpack-stats-plugin');
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
 	enabled: process.env.ANALYZE === 'true',
 });
@@ -81,7 +82,7 @@ module.exports = withBundleAnalyzer(
 									),
 									to: path.join(
 										__dirname +
-											'/public/static/css/desktopStyles.css',
+											'/src/css/generated/desktopStyles.css',
 									),
 									async transform(content) {
 										const result = await less.render(
@@ -102,7 +103,7 @@ module.exports = withBundleAnalyzer(
 									),
 									to: path.join(
 										__dirname +
-											'/public/static/css/mobileStyles.css',
+											'/src/css/generated/mobileStyles.css',
 									),
 									async transform(content) {
 										const result = await less.render(
@@ -118,6 +119,15 @@ module.exports = withBundleAnalyzer(
 								},
 							],
 						}),
+						// new StatsWriterPlugin({
+						// 	filename: 'stats.json',
+						// 	stats: {
+						// 		assets: true,
+						// 		entrypoints: true,
+						// 		chunks: true,
+						// 		modules: true,
+						// 	},
+						// }),
 					);
 
 					config.module.rules.push({

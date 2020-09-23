@@ -1,11 +1,13 @@
 /* Node Dependencies */
 import React from 'react';
 import App from 'next/app';
+import dynamic from 'next/dynamic';
 import Router from 'next/router';
 import Head from 'next/head';
 import cookie from 'nookies';
 import classNames from 'classnames';
 import withRedux from 'next-redux-wrapper';
+import { useAmp } from 'next/amp';
 import { Provider } from 'react-redux';
 import { fromJS } from 'immutable';
 import Error from './_error';
@@ -46,7 +48,6 @@ import {
 	getNodeFromClassName,
 } from 'Utils/gen';
 import { isServer as isServerfromEnvUtils } from 'Utils/envUtils';
-import 'Utils/nodeFillers';
 import {
 	doesCurrentRouteIncludeString,
 	getApiString,
@@ -66,23 +67,37 @@ import { ErrorCode } from 'Server/errors';
 /* Components/Containers */
 import { GoogleTranslate } from 'Components/common/googleTranslate';
 import Footer from 'Containers/common/footer';
-import LoginModal from 'Containers/common/loginModal';
 import CommonHeader from 'Containers/common/commonHeader';
 import Notifications from 'Components/common/notify';
 import LiveChat from 'Containers/common/liveChat';
 import StickyBanner from 'Containers/common/stickyBanners';
-import TimeUrgencyBanner from 'Containers/common/timeUrgencyBanner';
-import TimeUrgencyPopup from 'Containers/common/timeUrgencyPopup';
 import HasOffers from 'Components/common/hasOffers';
 import ServiceWorker from 'Components/common/serviceWorker';
 import WhyHeadoutStrip from 'Components/desktop/whyHeadoutStrip';
-import FacebookSDK from 'Components/common/facebookSDK';
 import Conditional from 'Components/common/conditional';
 import PageLoader from 'Components/common/pageLoader';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
-import DiscountedFuturesModal from 'Containers/common/discountedFuturesModal';
-import SafetyDetailsModal from 'Containers/common/safetyDetailsModal';
-import SmartLook from 'Components/common/smartLook';
+const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
+	ssr: false,
+});
+const TimeUrgencyBanner = dynamic(
+	() => import('Containers/common/timeUrgencyBanner'),
+	{ ssr: false },
+);
+const TimeUrgencyPopup = dynamic(
+	() => import('Containers/common/timeUrgencyPopup'),
+	{ ssr: false },
+);
+const FacebookSDK = dynamic(() => import('Components/common/facebookSDK'));
+const DiscountedFuturesModal = dynamic(
+	() => import('Containers/common/discountedFuturesModal'),
+	{ ssr: false },
+);
+const SafetyDetailsModal = dynamic(
+	() => import('Containers/common/safetyDetailsModal'),
+	{ ssr: false },
+);
+const SmartLook = dynamic(() => import('Components/common/smartLook'));
 /* Constants */
 import {
 	ACTIVE_LANGUAGE_CODES,
@@ -94,6 +109,16 @@ import {
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+const Analytics = dynamic(() => import('Components/common/analytics'));
+
+const NonAmpAnalytics = ({ host }) => {
+	const isAmp = useAmp();
+	if (isAmp) {
+		return null;
+	}
+
+	return <Analytics host={host} />;
+};
 
 class AppElements extends App {
 	constructor(props) {
@@ -231,6 +256,7 @@ class AppElements extends App {
 			deviceType,
 			location,
 			cookies,
+			host,
 			serverStatusCode,
 		} = this.props;
 		const showComponent = !serverStatusCode;
@@ -282,6 +308,7 @@ class AppElements extends App {
 							content='initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,width=device-width,user-scalable=no'
 						/>
 					)}
+					<NonAmpAnalytics host={host} />
 				</Head>
 				<GoogleTranslate
 					location={location}

@@ -2,8 +2,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
+import dynamic from 'next/dynamic';
 import { connect } from 'react-redux';
-import ReactTelInput from 'react-telephone-input';
 import { checkPhoneNumberValidity } from 'Utils/bookingValidationUtils';
 import {
 	FIELD_ERROR,
@@ -16,11 +16,14 @@ import {
 	getBooking,
 } from 'Utils/stateUtils';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
-import smoothScroll from 'Utils/scrollUtils';
+import { smoothScroll } from 'Utils/scrollUtils';
 import Conditional from 'Components/common/conditional';
 import { setUserDetails } from 'Actions/booking';
 import { setUserAttributes } from 'Utils/analytics';
 import { getBookingHeaderHeight } from 'Utils/gen';
+const ReactTelInput = dynamic(() => import('react-telephone-input'), {
+	ssr: false,
+});
 
 class CustomPhoneField extends React.Component {
 	static propTypes = {
@@ -210,6 +213,7 @@ class CustomPhoneField extends React.Component {
 		const trimmedPreferredCountries = [
 			...new Set(preferredCountries),
 		].slice(0, 4);
+
 		return (
 			<div
 				className='core-text-input-wrapper'

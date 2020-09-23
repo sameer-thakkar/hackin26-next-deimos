@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Rating from '../common/rating';
-import smoothScroll from 'Utils/scrollUtils';
+import { smoothScroll } from 'Utils/scrollUtils';
 import Conditional from '../common/conditional';
 /* Comps */
 import LSpan from '../common/localizedTags/localizedSpan';

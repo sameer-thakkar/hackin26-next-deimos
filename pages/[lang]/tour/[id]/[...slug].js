@@ -2,9 +2,14 @@
 import React from 'react';
 import cookie from 'nookies';
 import { fromJS } from 'immutable';
+import dynamic from 'next/dynamic';
 /* Components/Containers */
-import ProductPageDesktop from 'Containers/desktop/productPage';
-import ProductPageMobile from 'Containers/mobile/productPage';
+const ProductPageDesktop = dynamic(() =>
+	import('Containers/desktop/productPage'),
+);
+const ProductPageMobile = dynamic(() =>
+	import('Containers/mobile/productPage'),
+);
 import ProductPageBase, {
 	connectProductPage,
 } from 'Containers/common/productPage';

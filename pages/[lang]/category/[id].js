@@ -1,9 +1,14 @@
 /* Node Dependencies */
 import React from 'react';
 import { fromJS } from 'immutable';
+import dynamic from 'next/dynamic';
 /* Components/Containers */
-import CategoryPageDesktop from 'Containers/desktop/tourListPage';
-import CategoryPageMobile from 'Containers/mobile/tourListPage';
+const CategoryPageDesktop = dynamic(() =>
+	import('Containers/desktop/tourListPage'),
+);
+const CategoryPageMobile = dynamic(() =>
+	import('Containers/mobile/tourListPage'),
+);
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {

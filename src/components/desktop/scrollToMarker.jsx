@@ -1,6 +1,6 @@
 import React from 'react';
 import EmbedSvg from '../common/embedSVG';
-import smoothScroll from 'Utils/scrollUtils';
+import { smoothScroll } from 'Utils/scrollUtils';
 
 const ScrollToMarker = () => {
 	const productPageSvg = require('Static/svg/product.svg');

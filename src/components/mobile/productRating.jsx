@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import smoothScroll from 'Utils/scrollUtils';
+import { smoothScroll } from 'Utils/scrollUtils';
 /* Comps */
 import LSpan from '../common/localizedTags/localizedSpan';
 /* Constants */

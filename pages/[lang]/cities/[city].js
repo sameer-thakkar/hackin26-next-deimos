@@ -1,8 +1,14 @@
 /* Node Dependencies */
 import React from 'react';
+import dynamic from 'next/dynamic';
+
 /* Components/Containers */
-import CitiesFeedPageDesktop from 'Containers/desktop/citiesFeedPageV2';
-import CitiesFeedPageMobile from 'Containers/mobile/citiesFeedPage';
+const CitiesFeedPageDesktop = dynamic(() =>
+	import('Containers/desktop/citiesFeedPageV2'),
+);
+const CitiesFeedPageMobile = dynamic(() =>
+	import('Containers/mobile/citiesFeedPage'),
+);
 /* Constants */
 import { BANNERS_PLATFORM, PAGE_TYPE, SORT_TYPE } from 'Constants/constants';
 /* Utilities */
