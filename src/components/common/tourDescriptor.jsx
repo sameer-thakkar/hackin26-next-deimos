@@ -3,18 +3,21 @@ import PropTypes from 'prop-types';
 import EmbedSvg from './embedSVG';
 import LSpan from './localizedTags/localizedSpan';
 import { descriptorSvg } from 'Constants/svg';
+import Conditional from 'Components/common/conditional';
 
 const TourDescriptor = ({ icon, label, onClick, isMobile = true }) => {
 	// This components is available only for mobile
 	if (isMobile) {
 		const DescriptorSVG = descriptorSvg[icon];
 		return (
-			<div className='descriptor' onClick={onClick}>
-				<div>
-					<DescriptorSVG />
+			<Conditional if={DescriptorSVG}>
+				<div className='descriptor' onClick={onClick}>
+					<div>
+						<DescriptorSVG />
+					</div>
+					<LSpan className='label'>{label}</LSpan>
 				</div>
-				<LSpan className='label'>{label}</LSpan>
-			</div>
+			</Conditional>
 		);
 	}
 	const productSvg = require('Static/svg/product.svg');
