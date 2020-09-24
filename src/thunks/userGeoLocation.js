@@ -20,7 +20,6 @@ export const fetchUserGeoLocation = () => (dispatch, getState) => {
 		})
 		.catch(err => {
 			error(err);
-			notify.showNetworkError(err);
 			dispatch(receivedUserCountry(currentCountryCode));
 		});
 };
