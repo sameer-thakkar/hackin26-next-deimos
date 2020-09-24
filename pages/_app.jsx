@@ -11,6 +11,7 @@ import { useAmp } from 'next/amp';
 import { Provider } from 'react-redux';
 import { fromJS } from 'immutable';
 import Error from './_error';
+
 /* Redux Store/Thunks */
 import { setServerPageStatus } from 'Actions/serverStatus';
 import { fetchCities } from 'Thunks/city';
@@ -25,6 +26,7 @@ import { changeUserProfileType } from 'Actions/user';
 import { getDomainConfig } from 'Thunks/domain';
 import configureStore from '../src/store/configureStore';
 import { ProfileType } from 'Models/user';
+
 /* Utilities */
 import {
 	getAPIServerError,
@@ -64,6 +66,7 @@ import {
 	setCustomDimensions,
 } from 'Utils/analytics';
 import { ErrorCode } from 'Server/errors';
+
 /* Components/Containers */
 import { GoogleTranslate } from 'Components/common/googleTranslate';
 import Footer from 'Containers/common/footer';
@@ -98,6 +101,8 @@ const SafetyDetailsModal = dynamic(
 	{ ssr: false },
 );
 const SmartLook = dynamic(() => import('Components/common/smartLook'));
+const Analytics = dynamic(() => import('Components/common/analytics'));
+
 /* Constants */
 import {
 	ACTIVE_LANGUAGE_CODES,
@@ -109,7 +114,6 @@ import {
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-const Analytics = dynamic(() => import('Components/common/analytics'));
 
 const NonAmpAnalytics = ({ host }) => {
 	const isAmp = useAmp();
@@ -376,7 +380,7 @@ class AppElements extends App {
 							currentPage={currentPage}
 						/>
 					</Conditional>
-					<SmartLook cookies={cookies} />
+					<SmartLook cookies={fromJS(cookies)} />
 					<Footer location={location} />
 					<ServiceWorker key='service-worker' />
 					<TimeUrgencyBanner
