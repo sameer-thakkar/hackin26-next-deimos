@@ -156,7 +156,7 @@ BookingFlow.getInitialProps = async ctx => {
 					fetchPricing({
 						productId: id,
 						lang,
-						inventoryDateLimit: !!dateFromUrl,
+						inventoryDateLimit: true,
 					}),
 				),
 			]);
