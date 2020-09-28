@@ -96,7 +96,7 @@ export const isNoIndex = ({ product, paramLang = 'en' }) => {
 	if (supportedLanguages.contains(getApiString(paramLang))) {
 		return false;
 	}
-	return false;
+	return true;
 };
 
 export const getProductCardClickAmpUrl = productCard => {
