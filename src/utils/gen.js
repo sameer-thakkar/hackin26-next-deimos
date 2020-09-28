@@ -85,7 +85,7 @@ export const formatPriceValue = (
 };
 
 export const truncateNumber = (num, truncateAfter = 3) => {
-	if (num < 10 ** (truncateAfter - 1)) return num;
+	if (num < 10 ** (truncateAfter - 1)) return num.toString();
 	let truncatedNumber = num;
 	for (let i = UNIT_ABBREVIATIONS.length - 1; i >= 0; i--) {
 		const truncationSize = 10 ** ((i + 1) * 3);
