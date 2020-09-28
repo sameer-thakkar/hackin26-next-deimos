@@ -42,7 +42,7 @@ const CityPage = props => {
 	);
 };
 
-CityPage.getInitialProps = async ({ store, query, req, res }) => {
+CityPage.getInitialProps = async ({ store, query, req, res, asPath }) => {
 	/* PrePush Server Functions */
 	await store.dispatch(fetchCities()).then(() => {
 		const host = getHost(store.getState());
@@ -57,9 +57,20 @@ CityPage.getInitialProps = async ({ store, query, req, res }) => {
 		}
 	});
 
-	/* PreRender Server Functions */
 	const { city, lang } = query;
+	const currentUrlPath = asPath.split('?')[0];
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
+	const cityCode = getApiString(query.city);
+	const citiesMap = getCitiesMap(store.getState());
+	const apiLang = getApiString(lang);
+
+	const correctLangUrl = citiesMap.getIn([cityCode, 'urlSlugs', apiLang]);
+
+	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
+		redirectTo(res, correctLangUrl);
+	}
+	/* PreRender Server Functions */
+
 	const currentCityCode = getSanitizedCityName(city);
 	await store.dispatch(changePage(PAGE_TYPE.CITY_FEED));
 	await store.dispatch(changeCity({ cityCode: currentCityCode }));
@@ -120,9 +131,9 @@ CityPage.getInitialProps = async ({ store, query, req, res }) => {
 		params: query,
 		helmetFunctions: {
 			title: getTitle({ store }),
-			canonicalUrl: getCanonicalUrl({ params: query }),
+			canonicalUrl: getCanonicalUrl({ store, params: query }),
 			metaDescription: getMetaDescription({ store }),
-			metaTags: getMetaTags({ params: query }),
+			metaTags: getMetaTags({ params: query, store }),
 			currentUrl,
 		},
 	};

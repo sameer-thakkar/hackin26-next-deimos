@@ -2,7 +2,11 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
-import { getLocationObjectFromRouter, getWebPathString } from 'Utils/urlUtils';
+import {
+	getApiString,
+	getLocationObjectFromRouter,
+	getWebPathString,
+} from 'Utils/urlUtils';
 import {
 	getHost,
 	getUserLandingUrl,
@@ -28,7 +32,13 @@ import Conditional from 'Components/common/conditional';
 
 class HeaderElements extends React.Component {
 	getFeedClickUrl = () => {
-		const { currentCityCode, landingUrl, host } = this.props;
+		const {
+			currentCityCode,
+			landingUrl,
+			host,
+			currentCity,
+			lang,
+		} = this.props;
 		if (landingUrl) {
 			return landingUrl;
 		}
@@ -36,14 +46,14 @@ class HeaderElements extends React.Component {
 			return `//${host.replace('book.', 'www.')}`;
 		}
 		if (currentCityCode) {
-			return `/cities/${getWebPathString(currentCityCode)}`;
+			return currentCity.getIn(['urlSlugs', getApiString(lang)]);
 		}
 		return '/';
 	};
 
 	render() {
 		const {
-			product: { id, name },
+			product: { id, name, urlSlugs },
 			location,
 			host,
 			loginConfig: { showWrapper },
@@ -82,6 +92,7 @@ class HeaderElements extends React.Component {
 								location={location}
 								productName={name}
 								host={host}
+								urlSlugs={urlSlugs}
 								isGiftCreditProduct={isGiftCreditProduct}
 								isSelfCreditProduct={isSelfCreditProduct}
 								isDiscountedFutures={isDiscountedFutures}
@@ -137,6 +148,7 @@ HeaderElements.propTypes = {
 	product: PropTypes.object.isRequired,
 	currentPage: PropTypes.string.isRequired,
 	currentCityCode: PropTypes.string,
+	currentCity: PropTypes.object.isRequired,
 	currentCityPhoneNumber: PropTypes.string,
 	loginConfig: PropTypes.object.isRequired,
 	showHelpLink: PropTypes.bool.isRequired,
@@ -150,7 +162,7 @@ HeaderElements.propTypes = {
 
 const mapStateToProps = (state, ownProps) => {
 	const { query, pathname, asPath } = ownProps.router;
-	const { id } = query;
+	const { id, lang = 'en' } = query;
 	return {
 		location: getLocationObjectFromRouter(query, pathname, asPath),
 		host: getHost(state),
@@ -161,6 +173,8 @@ const mapStateToProps = (state, ownProps) => {
 		),
 		currentPage: getCurrentPage(state),
 		currentCityCode: getCurrentCityCode(state),
+		currentCity: getCurrentCity(state),
+		lang,
 		currentCityPhoneNumber: getCurrentCity(state)
 			? getCurrentCity(state).get('phoneNumber')
 			: '+1 347-897-0100',

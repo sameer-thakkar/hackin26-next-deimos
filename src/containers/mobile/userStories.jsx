@@ -223,7 +223,7 @@ class UserStoriesListElements extends React.PureComponent {
 							id: index,
 							type: 'photo',
 							src: url,
-							link: `https://www.headout.com/tour/${upload.get(
+							link: `https://www.headout.com/e-/${upload.get(
 								'tourGroupId',
 							)}`,
 							linkText:

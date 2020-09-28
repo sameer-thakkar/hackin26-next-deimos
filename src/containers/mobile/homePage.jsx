@@ -131,10 +131,12 @@ class HomePage extends React.Component {
 						showCityName={false}
 						showMoreText={strings.CMN_SEE_ALL}
 						showMoreLink={`${
-							paramLang ? `/${paramLang}` : ''
+							paramLang && paramLang !== 'en'
+								? `/${paramLang}`
+								: ''
 						}/tours/new-york?sort-type=${SORT_TYPE.POPULARITY}`}
 						showMoreLinkHref={`${
-							paramLang ? '/[lang]' : ''
+							paramLang && paramLang !== 'en' ? '/[lang]' : ''
 						}/tours/[city]?sort-type=${SORT_TYPE.POPULARITY}`}
 						horizontal={true}
 					/>

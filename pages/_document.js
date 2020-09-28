@@ -20,7 +20,7 @@ import ampTourCss from '!raw-loader!../src/css/amp/tour.min.css';
 import ampCategoryCss from '!raw-loader!../src/css/amp/category.min.css';
 import desktopCss from '!raw-loader!../src/css/generated/desktopStyles.css';
 import mobileCss from '!raw-loader!../src/css/generated/mobileStyles.css';
-import { isAmpUrl } from 'Utils/urlUtils';
+import { getSEOLanguageLabel, isAmpUrl } from 'Utils/urlUtils';
 
 class MyDocument extends Document {
 	static async getInitialProps(ctx) {
@@ -98,6 +98,7 @@ class MyDocument extends Document {
 				host,
 				favicon,
 				deviceType,
+				lang: lang || 'en',
 				styles: stylesElement,
 			};
 		} finally {
@@ -106,10 +107,10 @@ class MyDocument extends Document {
 	}
 
 	render() {
-		const { host, deviceType, favicon } = this.props;
+		const { host, deviceType, favicon,lang  } = this.props;
 		const isWhitelabelHost = isWhitelabel({ host });
 		return (
-			<Html>
+			<Html lang={getSEOLanguageLabel(lang)}>
 				<Head prefix='og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# product: http://ogp.me/ns/product#'>
 					<meta charSet='UTF-8' />
 					<link rel='alternate' href={APP_DEEP_LINKS.ANDROID} />

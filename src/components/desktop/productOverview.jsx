@@ -5,9 +5,15 @@ import ProductRating from './productRating';
 import ProductPageDescriptors from './productPageDescriptors';
 import WishlistModal from './wishlistModal';
 import WishlistHeart from './wishlistHeart';
-import { getBaseUrl, getCityFeedLink } from 'Utils/urlUtils';
+import { getApiString } from 'Utils/urlUtils';
 
-const ProductOverview = ({ product, params, disableTranslate, cookies }) => {
+const ProductOverview = ({
+	product,
+	params,
+	disableTranslate,
+	cookies,
+	citiesMap,
+}) => {
 	const {
 		id,
 		categoriesFromRoot,
@@ -16,19 +22,18 @@ const ProductOverview = ({ product, params, disableTranslate, cookies }) => {
 		city: { code: cityCode, displayName },
 	} = product;
 	const { lang } = params;
-	const cityFeedLink = getCityFeedLink(cityCode);
-	const langPrefix = lang ? `/${lang}` : '';
+	const apiLang = getApiString(lang);
+	const cityFeedLink = citiesMap.getIn([cityCode, 'urlSlugs', apiLang]);
 	const linkTexts = [displayName].concat(
 		categoriesFromRoot.map(category => category.get('displayName')).toJS(),
 	);
-	const linkUrl = category =>
-		`${getBaseUrl()}${langPrefix}/category/${category.get(
-			'id',
-		)}/${category.get('urlSlug')}`;
 
 	const linkUrls = [cityFeedLink].concat(
-		categoriesFromRoot.map(category => linkUrl(category)).toJS(),
+		categoriesFromRoot
+			.map(category => category.getIn(['urlSlugs', apiLang]))
+			.toJS(),
 	);
+
 	const className = disableTranslate ? 'notranslate' : '';
 	const { reviewsCount, ratingsCount, averageRating } = reviewsDetails;
 	return (
@@ -54,6 +59,7 @@ const ProductOverview = ({ product, params, disableTranslate, cookies }) => {
 ProductOverview.propTypes = {
 	params: PropTypes.object.isRequired,
 	product: PropTypes.object.isRequired,
+	citiesMap: PropTypes.object.isRequired,
 	disableTranslate: PropTypes.bool.isRequired,
 	reviewSectionRef: PropTypes.any,
 };

@@ -357,10 +357,10 @@ class ProfilePageElements extends React.Component {
 					<div className='view-all-link'>
 						<Link
 							href={`${
-								lang ? '/[lang]' : ''
+								lang && lang !== 'en' ? '/[lang]' : ''
 							}/tours/[city]?sort-type=${SORT_TYPE.RECOMMENDED}`}
 							as={`${
-								lang ? `/${lang}` : ''
+								lang && lang !== 'en' ? `/${lang}` : ''
 							}/tours/${getWebPathString(
 								this.props.currentCityCode || CITIES.NEW_YORK,
 							)}?sort-type=${SORT_TYPE.RECOMMENDED}`}

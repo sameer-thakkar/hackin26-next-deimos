@@ -171,6 +171,8 @@ class ProductPageElements extends ProductPageBase {
 			cookies,
 			onOpenDiscountedFuturesModal,
 			booking,
+			citiesMap,
+			lang,
 		} = this.props;
 		if (!product || !topReviews || !currentCity) {
 			return <PageLoader />;
@@ -239,6 +241,7 @@ class ProductPageElements extends ProductPageBase {
 								product={product}
 								disableTranslate={disableTranslate}
 								cookies={cookies}
+								citiesMap={citiesMap}
 							/>
 							<Conditional if={isSafetyDetailsExists(allTags)}>
 								<div className='safe-banner-wrapper'>

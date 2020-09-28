@@ -169,7 +169,7 @@ class HeaderElements extends React.Component {
 
 	getCollectionsClickHref = () => {
 		const { paramLang } = this.props;
-		const langPrefix = paramLang ? `/[lang]` : '';
+		const langPrefix = paramLang && paramLang !== 'en' ? `/[lang]` : '';
 		return `${langPrefix}/categories/[city]`;
 	};
 
@@ -228,9 +228,9 @@ class HeaderElements extends React.Component {
 			.slice(0, numCategories)
 			.map(item => (
 				<Link
-					href={`${
-						paramLang ? '/[lang]' : ''
-					}/category/[id]/[...slug]`}
+					href={`/[lang]/category/[id]/?id=${item.get(
+						'id',
+					)}&lang=${paramLang}`}
 					as={getCategoryUrl({
 						category: item,
 						paramLang,
@@ -419,6 +419,7 @@ class HeaderElements extends React.Component {
 			currentCityCode,
 			showDownloadHeadoutApp,
 			showSearch,
+			citiesMap,
 		} = this.props;
 		const { headerClass } = this.state;
 		return (
@@ -430,7 +431,11 @@ class HeaderElements extends React.Component {
 								<Logo
 									clickUrl={
 										landingUrl ||
-										constructCityURL(currentCityCode)
+										constructCityURL({
+											currentCityCode,
+											citiesMap,
+											lang: paramLang,
+										})
 									}
 								/>
 								<Conditional if={showSearch}>

@@ -273,20 +273,27 @@ class PurchaseAndGiftCredits extends Component {
 		</div>
 	);
 
-	renderLogo = () => (
-		<div
-			className={`mobile-header ${
-				this.state.isSplashScreen ? 'white-washed-header' : ''
-			}`}
-		>
-			<div className='left confirmation-header'>
-				<Logo
-					clickUrl={constructCityURL(this.props.currentCityCode)}
-					forceFullyWhitewash={this.state.isSplashScreen}
-				/>
+	renderLogo = () => {
+		const { currentCityCode, citiesMap, paramLang } = this.props;
+		return (
+			<div
+				className={`mobile-header ${
+					this.state.isSplashScreen ? 'white-washed-header' : ''
+				}`}
+			>
+				<div className='left confirmation-header'>
+					<Logo
+						clickUrl={constructCityURL({
+							currentCityCode,
+							citiesMap,
+							paramLang,
+						})}
+						forceFullyWhitewash={this.state.isSplashScreen}
+					/>
+				</div>
 			</div>
-		</div>
-	);
+		);
+	};
 
 	renderCreditsPitch = () =>
 		Object.entries(
@@ -708,6 +715,7 @@ PurchaseAndGiftCredits.propTypes = {
 	cityCodes: PropTypes.instanceOf(List).isRequired,
 	citiesMap: PropTypes.instanceOf(Map).isRequired,
 	categoryMap: PropTypes.instanceOf(Map).isRequired,
+	paramLang: PropTypes.string,
 };
 
 const mapStateToProps = (state, ownProps) => {
@@ -734,6 +742,7 @@ const mapStateToProps = (state, ownProps) => {
 		cityCodes: getDiscoverableCityCodes(state),
 		citiesMap: getCitiesMap(state),
 		categoryMap: getCategoryMap(state),
+		paramLang: ownProps.router.query.lang,
 	};
 };
 

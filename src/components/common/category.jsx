@@ -37,10 +37,11 @@ class CategoryElements extends React.PureComponent {
 	componentName = 'category';
 
 	render() {
-		const { clickUrl, openInNewTab, paramLang } = this.props;
+		const { clickUrl, openInNewTab, paramLang, category } = this.props;
+		const { id } = category;
 		return openInNewTab ? (
 			<Link
-				href={`${paramLang ? '/[lang]' : ''}/category/[id]/[...slug]`}
+				href={`/[lang]/category/[id]/?id=${id}&lang=${paramLang}`}
 				as={clickUrl}
 			>
 				<a className='block' rel='noreferrer noopener' target='_blank'>
@@ -50,7 +51,7 @@ class CategoryElements extends React.PureComponent {
 		) : (
 			<Link
 				as={clickUrl}
-				href={`${paramLang ? '/[lang]' : ''}/category/[id]/[...slug]`}
+				href={`/[lang]/category/[id]/?id=${id}&lang=${paramLang}`}
 			>
 				<a className='block'>{this.getCategory()}</a>
 			</Link>

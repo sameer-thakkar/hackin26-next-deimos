@@ -58,14 +58,10 @@ class CollectionsFilter extends React.PureComponent {
 				const tempParent = this.getCategoryById(
 					parentCategoryIds.first(),
 				);
-				if (tempParent) {
-					parentCategoryIds = tempParent.get('parentIds');
-					if (
-						tempParent.get('super') ||
-						parentBreadCrumbs.size >= 3
-					) {
-						break;
-					}
+				if (tempParent)
+					parentCategoryIds = tempParent?.get('parentIds');
+				if (tempParent?.get('super') || parentBreadCrumbs.size >= 3) {
+					break;
 				}
 			}
 		}
@@ -90,19 +86,20 @@ class CollectionsFilter extends React.PureComponent {
 		const className = `category-link-text ${
 			selectedCategory ? 'highlighted' : ''
 		} ${showChildren ? 'show-children' : ''}`;
-		const { lang } = params;
+		const { lang = 'en' } = params;
 		const categoryUrl = `${getCategoryUrl({
 			category,
 			paramLang: lang,
 			withBase: false,
 		})}?filters=1`;
+
 		return (
 			<div className='category-link' key={id}>
 				<Link
 					as={categoryUrl}
-					href={`${
-						lang ? '/[lang]' : ''
-					}/category/[id]/[...slug]?filters=1`}
+					href={`/[lang]/category/[id]/?id=${category.get(
+						'id',
+					)}&lang=${lang}`}
 				>
 					<a className={className}>
 						<span className='category-display-name'>

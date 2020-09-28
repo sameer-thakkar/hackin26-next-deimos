@@ -4,7 +4,7 @@ import ReviewsPageBase, { connectReviewsPage } from '../common/reviewsPage';
 import ReviewSection from 'Components/mobile/reviewSection';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import PageLoader from 'Components/common/pageLoader';
-import { getCanonicalURL } from 'Utils/productUtils';
+import { getURLSlugForEntity } from 'Utils/productUtils';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -43,7 +43,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 			averageRating,
 			ratingsSplit,
 		} = reviewsDetails;
-		const productLink = getCanonicalURL({
+		const productLink = getURLSlugForEntity({
 			product,
 			paramLang: params.lang,
 			relative: true,

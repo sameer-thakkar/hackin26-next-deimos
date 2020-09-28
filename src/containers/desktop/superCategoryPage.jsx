@@ -220,16 +220,18 @@ class SuperCategoryPageElements extends React.Component {
 		} = prismicCategoryContent;
 		const heading = categoryHeadingOverride || scorpioHeading;
 		const subtext = categorySubtextOverride || scorpioSubtext;
+
 		const bestSellerUrl = `${getCategoryUrl({
 			category: superCategory,
 			withBase: false,
+			paramLang: lang,
 		})}?filters=1`;
 		const viewAllBestSellers = (
 			<ViewAllProducts
 				viewAllLink={bestSellerUrl}
-				href={`${
-					lang ? '/[lang]' : ''
-				}/category/[id]/[...slug]?filters=1`}
+				href={`/[lang]/category/[id]/?id=${superCategory.get(
+					'id',
+				)}&lang=${lang}`}
 			/>
 		);
 

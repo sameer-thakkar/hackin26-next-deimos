@@ -9,7 +9,7 @@ import {
 	getHost,
 	getProductIdListFromState,
 } from './stateUtils';
-import { getBaseUrl } from './urlUtils';
+import { getBaseUrl, getSEOLanguageLabel } from './urlUtils';
 import {
 	ACTIVE_LANGUAGE_CODES,
 	BANNER_NON_CITY_KEY,
@@ -29,7 +29,7 @@ export const getMetaTags = () => {
 	const tags = ACTIVE_LANGUAGE_CODES.map(lang => {
 		return {
 			rel: 'alternate',
-			hreflang: lang.toLowerCase(),
+			hreflang: getSEOLanguageLabel(lang),
 			href: `${getBaseUrl()}${
 				lang.toLowerCase() !== 'en' ? `/${lang}` : ``
 			}`,
