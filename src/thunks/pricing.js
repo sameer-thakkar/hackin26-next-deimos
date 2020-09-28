@@ -31,7 +31,8 @@ export const fetchPricing = ({
 		getState(),
 	);
 	const inventoryTimeZone = getCurrentCityTimeZone(getState());
-	const daysParam = isServer() && inventoryDateLimit ? '&for-days=7' : '';
+	// 8 days so that in the UI "more dates" button shows up after server render
+	const daysParam = isServer() && inventoryDateLimit ? '&for-days=8' : '';
 	const discountedFuturesParams = '&include-discounted-futures=true';
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),

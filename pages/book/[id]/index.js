@@ -142,7 +142,13 @@ BookingFlow.getInitialProps = async ctx => {
 		);
 		if (!isDigitalExperienceCity) {
 			await Promise.all([
-				store.dispatch(fetchPricing({ productId: id, lang })),
+				store.dispatch(
+					fetchPricing({
+						productId: id,
+						lang,
+						inventoryDateLimit: true,
+					}),
+				),
 			]);
 		}
 	}
