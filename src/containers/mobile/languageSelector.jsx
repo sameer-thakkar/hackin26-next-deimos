@@ -41,15 +41,15 @@ class LanguageSelectorElements extends React.PureComponent {
 			: `/[lang]${location.pathname}`;
 	};
 
-	getLanguageUrl = (paramLang, code) => {
+	getLanguageUrl = (paramLang = 'en', code) => {
 		const { location } = this.props;
-		if (paramLang) {
-			return `${location.href}${location.search}`.replace(
-				`/${paramLang}/`,
-				`/${code}/`,
-			);
+		const pathHasEnglishLangToken = location.href.indexOf('/en/') > -1;
+		if (paramLang === 'en' && code !== 'en' && !pathHasEnglishLangToken) {
+			return `/${code}${location.href}`;
 		}
-		return `/${code}${location.href}${location.search}`;
+
+		// Refactor this block. This should be differently handled for entities.
+		return `${location.href}`.replace(`/${paramLang}/`, `/${code}/`);
 	};
 
 	changeLanguage = async languageCode => {

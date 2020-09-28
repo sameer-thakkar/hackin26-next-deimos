@@ -245,7 +245,7 @@ class AppElements extends App {
 
 	shouldShowBreadcrumbs = () =>
 		!PlatformUtils.isDesktop() &&
-		doesCurrentRouteIncludeString('/tour/', this.props.location);
+		doesCurrentRouteIncludeString('e-', this.props.location);
 
 	shouldShowStickyHeaderFooter = location =>
 		getSourceFromUrl(location) !== 'ios_app' &&
@@ -415,7 +415,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 				context: ctx,
 			}),
 		);
-		if (paramLang) {
+		if (paramLang && paramLang !== 'en') {
 			redirectTo(
 				res,
 				`${location.asPath.replace(
@@ -470,8 +470,8 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		const host = req.headers.host;
 
 		if (
-			!BOOKING_FLOW_TOP_LEVEL_ROUTES.some(route =>
-				req.path.includes(`/${route}/`),
+			!BOOKING_FLOW_TOP_LEVEL_ROUTES.some(
+				route => req && req.path && req.path.includes(`/${route}/`),
 			)
 		) {
 			if (host.startsWith('book.')) {

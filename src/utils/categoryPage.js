@@ -8,7 +8,7 @@ import {
 	isNoIndex as isNoIndexfromCategoryUtils,
 	getCategoryMetaTags,
 } from './categoryUtils';
-import { getBaseUrl, getWebPathString } from './urlUtils';
+import { getApiString, getBaseUrl } from './urlUtils';
 import {
 	getCity,
 	getSuperCategoryIdsByCityCode,
@@ -79,21 +79,24 @@ export const isNoIndex = pageInfo => {
 };
 
 export const getCanonicalUrl = ({ store, params, location }) => {
-	const { lang: paramLang } = params;
+	const { lang: paramLang = 'en' } = params;
 	const categoryId = getCategoryId({ location, params });
-	if (!categoryId)
-		return `${getBaseUrl()}/cities/${getWebPathString(params.city)}`;
+
+	if (!categoryId) {
+		const city = getCity(store.getState(), getApiString(params.city));
+		const cityUrl = city.getIn(['urlSlugs', getApiString(paramLang)]);
+		return `${getBaseUrl()}${cityUrl}`;
+	}
+
 	const category = getCategoryfromCategoryUtils({ store, location, params });
-	const canonicalUrl = category.get('canonicalUrl');
+	const canonicalUrl = category.getIn(['urlSlugs', getApiString(paramLang)]);
 	if (canonicalUrl) {
 		return `${getBaseUrl()}${canonicalUrl}`;
 	}
-	const { urlSlug } = category; // ideally this should be there in every category model. but this is to support older models. like in search
-	const langPrefix =
-		paramLang && paramLang.toUpperCase() !== 'EN' ? `/${paramLang}` : '';
-	return `${getBaseUrl()}${langPrefix}/category/${category.get('id')}${
-		urlSlug ? '/' : ''
-	}${urlSlug || ''}`;
+	const { urlSlugs } = category; // ideally this should be there in every category model. but this is to support older models. like in search
+	const apiLang = paramLang.toUpperCase().replace(/-/g, '_');
+	const urlSlug = urlSlugs.getIn([apiLang]);
+	return urlSlug;
 };
 
 export const getMetaDescription = ({ store, params, location }) => {

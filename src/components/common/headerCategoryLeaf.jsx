@@ -5,6 +5,7 @@ import Conditional from './conditional';
 
 const HeaderCategoryLeaf = props => {
 	const { to, displayName, href } = props;
+
 	return (
 		<Conditional if={to}>
 			<Link prefetch={false} href={href} as={to}>

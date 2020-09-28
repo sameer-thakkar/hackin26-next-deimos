@@ -21,13 +21,14 @@ import PlatformUtils from 'Utils/platformUtils';
 import {
 	getSiteMapMetaData,
 	getProductPageTitle,
-	getCanonicalURL,
+	getURLSlugForEntity,
 	getProductMetaDescription,
 	isNoIndex as isNoIndexfromProductUtils,
 	getProductMetaTags,
 } from 'Utils/productUtils';
 import {
 	getApiCDNBaseUrl,
+	getApiString,
 	getBookingLandingStageUrl,
 	getCurrentUrl,
 	getLocationObjectFromRouter,
@@ -70,9 +71,10 @@ class ProductPageElements extends ProductPageBase {
 	}
 }
 
-ProductPageElements.getMetaScript = ({ product, lang, slots }) => {
+ProductPageElements.getMetaScript = ({ currentCity, product, lang, slots }) => {
 	const schemaMetaData = getSiteMapMetaData({
 		product,
+		currentCity,
 		lang,
 		slots,
 	});
@@ -88,47 +90,43 @@ ProductPageElements.getInitialProps = async ctx => {
 	const allCookies = req ? cookie.get(ctx) : cookie.get();
 	const { id, lang } = query;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
+	const currentUrlPath = asPath.split('?')[0];
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const url = `${location.href}${location.search}`;
 	if (!isNumericProductId(id)) {
 		return renderError(res, 404);
 	}
-
+	const apiLang = getApiString(lang);
 	/* PrePush Server Functions */
-	const checkForRedirect = await fetch(
-		`${getApiCDNBaseUrl({
-			state: store.getState(),
-		})}/api/v2/tour-group/basic-info/get/id/${id}`,
-	)
-		.then(response => response.json())
-		.then(json => {
-			const { city, allTags, url: sanitizedUrl } = json;
-			store.dispatch(changeCity({ cityCode: city.code }));
-			const isOneTimeEvent = allTags.indexOf(TOUR_TYPE.ONE_TIME) !== -1;
-			if (isOneTimeEvent) {
-				const computedUrl = `${getBookingLandingStageUrl(
-					sanitizedUrl,
-				)}${location.search}`;
-				redirectTo(res, computedUrl);
-			}
-			const langParam = lang ? `/${lang.toLowerCase()}` : '';
-			const computedUrl = `${langParam}${sanitizedUrl}${location.search}`;
-			if (computedUrl === url) {
-				return Promise.resolve();
-			}
-			if (computedUrl !== url) {
-				redirectTo(res, computedUrl);
-			}
-		})
-		.catch(err => {
-			if (err && err.status === 404) {
-				return renderError(res, 404);
-			}
-			return renderError(res, 500);
-		});
-
-	if (checkForRedirect) {
-		return {};
+	try {
+		await fetch(
+			`${getApiCDNBaseUrl({
+				state: store.getState(),
+			})}/api/v2/tour-group/basic-info/get/id/${id}`,
+		)
+			.then(response => response.json())
+			.then(json => {
+				const { city, allTags, url: sanitizedUrl } = json;
+				store.dispatch(changeCity({ cityCode: city.code }));
+				const isOneTimeEvent =
+					allTags.indexOf(TOUR_TYPE.ONE_TIME) !== -1;
+				if (isOneTimeEvent) {
+					const computedUrl = `${getBookingLandingStageUrl(
+						sanitizedUrl,
+					)}${location.search}`;
+					redirectTo(res, computedUrl);
+				}
+				const langParam = lang ? `/${lang.toLowerCase()}` : '';
+				const computedUrl = `${langParam}${sanitizedUrl}${location.search}`;
+				if (computedUrl === url) {
+					return Promise.resolve();
+				}
+			});
+	} catch (err) {
+		if (err && err.status === 404) {
+			return renderError(res, 404);
+		}
+		return renderError(res, 500);
 	}
 	/* PreRender Server Functions */
 
@@ -146,19 +144,24 @@ ProductPageElements.getInitialProps = async ctx => {
 		}),
 	);
 
+	const { urlSlugs } = getProduct(store.getState(), id);
+	// In case of multiple nested url and english lang. Lang will be coming wrong.
+	const correctLangUrl =
+		typeof urlSlugs.get(apiLang) !== 'undefined'
+			? urlSlugs.get(apiLang)
+			: urlSlugs.get('EN');
+	if (currentUrlPath !== correctLangUrl) {
+		redirectTo(res, correctLangUrl);
+	}
+
 	const getTitle = ({ store, params }) =>
 		getProductPageTitle(getProduct(store.getState(), params.id));
-	const getAmpUrl = ({ store, params }) =>
-		getCanonicalURL({
-			product: getProduct(store.getState(), params.id),
-			paramLang: params.lang,
-			isAmp: true,
-		});
 
-	const getCanonicalUrl = ({ store, params }) =>
-		getCanonicalURL({
+	const getExperienceUrl = ({ store, params, isAmp = false }) =>
+		getURLSlugForEntity({
 			product: getProduct(store.getState(), params.id),
 			paramLang: params.lang,
+			isAmp,
 		});
 
 	const getMetaDescription = ({ store, params }) =>
@@ -186,6 +189,7 @@ ProductPageElements.getInitialProps = async ctx => {
 			return null;
 		}
 		return ProductPageElements.getMetaScript({
+			currentCity,
 			product,
 			lang: params.lang,
 			slots,
@@ -199,11 +203,11 @@ ProductPageElements.getInitialProps = async ctx => {
 		cookies: fromJS(allCookies),
 		helmetFunctions: {
 			title: getTitle({ store, params: query }),
-			canonicalUrl: getCanonicalUrl({ store, params: query }),
+			canonicalUrl: getExperienceUrl({ store, params: query }),
 			metaDescription: getMetaDescription({ store, params: query }),
 			metaTagString: getMetaTags({ store, params: query }),
 			isNoIndex: isNoIndex({ store, params: query }),
-			ampUrl: getAmpUrl({ store, params: query }),
+			ampUrl: getExperienceUrl({ store, params: query, isAmp: true }),
 			scripts: getMetaScript({ store, params: query }),
 			currentUrl,
 		},

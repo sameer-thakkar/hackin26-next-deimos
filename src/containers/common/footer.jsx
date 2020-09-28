@@ -44,14 +44,6 @@ class FooterElements extends React.Component {
 		showFooter: PropTypes.bool.isRequired,
 		showCitiesList: PropTypes.bool.isRequired,
 	};
-
-	getPageHrefLink = lang => `${lang !== 'en' ? `/[lang]` : ''}/cities/[city]`;
-
-	getCitiesLink = (cityCode, lang) =>
-		`${
-			lang !== 'en' ? `/${lang}` : ''
-		}/cities/${cityCode.toLowerCase().replace('_', '-')}`;
-
 	getShowMoreText = () => {
 		const citiesCount = this.props.cityCodes.size - 7;
 		return `+${citiesCount} more`;
@@ -161,25 +153,36 @@ class FooterElements extends React.Component {
 									{strings.STICKY_FOOTER.HEADING.CITIES}
 								</LSpan>
 							</div>
-							{TOP_PERFORMING_CITIES.map((item, index) => (
-								<div key={index}>
-									<Link
-										href={this.getPageHrefLink(
-											languageCode,
-										)}
-										as={this.getCitiesLink(
-											item,
-											languageCode,
-										)}
-									>
-										<a>
-											{citiesMap
-												.get(item)
-												.get('displayName')}
-										</a>
-									</Link>
-								</div>
-							))}
+							{TOP_PERFORMING_CITIES.map((item, index) => {
+								const currentLang = languageCode
+									? languageCode.toUpperCase()
+									: 'EN';
+								const url = citiesMap
+									.get(item)
+									.get('urlSlugs')
+									.get(currentLang);
+
+								const pagesHref = `/[lang]/cities/[city]?city=${citiesMap
+									.get(item)
+									.get('cityCode')
+									.toLowerCase()}&lang=${currentLang}`;
+
+								return (
+									<div key={index}>
+										<Link
+											href={pagesHref}
+											as={url}
+											key={index}
+										>
+											<a>
+												{citiesMap
+													.get(item)
+													.get('displayName')}
+											</a>
+										</Link>
+									</div>
+								);
+							})}
 							<div>
 								<Link
 									as={`${

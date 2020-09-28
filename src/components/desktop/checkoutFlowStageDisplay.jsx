@@ -2,7 +2,6 @@ import React from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
-import Link from 'next/link';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import {
@@ -16,7 +15,7 @@ import chevronGallery from 'Static/svg/desktop/chevron-gallery.svg';
 import { truncateToWord } from 'Utils/stringUtils';
 import Conditional from 'Components/common/conditional';
 import { getDomainConfig } from 'Utils/stateUtils';
-import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import { getApiString, getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 const STAGES = {
 	PRODUCT: {
@@ -44,6 +43,7 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 		showCheckoutFlow: PropTypes.bool.isRequired,
 		isSingleVariantDiscountedFuture: PropTypes.bool,
 		isDiscountedFuture: PropTypes.bool,
+		urlSlugs: PropTypes.object.isRequired,
 	};
 
 	getStage = () => {
@@ -83,18 +83,17 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 			isSelfCreditProduct,
 			isSingleVariantDiscountedFuture,
 			isDiscountedFutures,
-			query,
+			urlSlugs,
+			query: { lang = 'en' },
 		} = this.props;
 		const giftCreditProductLink = `/buy-gift-credits`;
-		let productLink = `/tour/${id}`;
-		let productHref = `/tour/[id]`;
+
+		let productLink = urlSlugs.getIn([getApiString(lang)]);
 		let experienceName = truncateToWord(productName, 34);
 		if (isSelfCreditProduct) {
-			productHref = giftCreditProductLink;
 			productLink = giftCreditProductLink;
 			experienceName = strings.SELF_CREDIT_SECTION.HEADER_CONTENT;
 		} else if (isGiftCreditProduct) {
-			productHref = giftCreditProductLink;
 			productLink = giftCreditProductLink;
 			experienceName = strings.GIFT_CREDIT_SECTION.HEADER_CONTENT;
 		}
@@ -114,7 +113,7 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 							1. {truncateToWord(productName, 34)}
 						</Text>
 					) : (
-						<Link href={productHref} as={productLink}>
+						<a href={productLink}>
 							<Text
 								size='1.5'
 								color='teal'
@@ -123,7 +122,7 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 							>
 								1. {experienceName}
 							</Text>
-						</Link>
+						</a>
 					)}
 				</ContainerItem>
 				<ContainerItem tailwind='ml-2 mr-2'>

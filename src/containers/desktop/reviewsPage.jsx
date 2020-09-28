@@ -6,7 +6,7 @@ import ReviewSection from 'Components/desktop/reviewSection';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import PageLoader from 'Components/common/pageLoader';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
-import { getCanonicalURL } from 'Utils/productUtils';
+import { getURLSlugForEntity } from 'Utils/productUtils';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import HeadoutPitch from 'Components/common/headoutPitch';
@@ -55,7 +55,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 		const isDiscountedFuturesAvailable = Boolean(
 			discountedFuturesListingPrice,
 		);
-		const productLink = getCanonicalURL({
+		const productLink = getURLSlugForEntity({
 			product,
 			paramLang: params.lang,
 			relative: true,

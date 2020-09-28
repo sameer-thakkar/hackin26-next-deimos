@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { Map } from 'immutable';
 import { getWebPathString } from 'Utils/urlUtils';
 import CircularCategory from './circularCategory';
 import { getCategoryUrl } from 'Utils/categoryUtils';
-import { Map } from 'immutable';
 
 const CircularCategoryList = ({
 	categoryIds: inputCategoryIds,
@@ -29,9 +29,9 @@ const CircularCategoryList = ({
 					paramLang,
 					withBase: false,
 				})}
-				hrefPage={`${
-					paramLang ? '/[lang]' : ''
-				}/category/[id]/[...slug]`}
+				hrefPage={`/[lang]/category/[id]/?id=${category.get(
+					'id',
+				)}&lang=${paramLang}`}
 				renderImageInServer={index < (imagesInView || 0)}
 			/>
 		))
@@ -48,9 +48,9 @@ const CircularCategoryList = ({
 					showMoreLink ||
 					`/categories/${getWebPathString(category.get('cityCode'))}`
 				}
-				hrefPage={`${
-					paramLang ? '/[lang]' : ''
-				}/category/[id]/[...slug]`}
+				hrefPage={`/[lang]/category/[id]/?id=${category.get(
+					'id',
+				)}&lang=${paramLang}`}
 				moreText={`+${remainingCategoriesCount} more`}
 			/>
 		);

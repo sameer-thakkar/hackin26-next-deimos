@@ -53,12 +53,39 @@ const withLess = (nextConfig = {}) => {
 		},
 	});
 };
+/**
+ * Match initial string, for reference refer to https://docs.google.com/spreadsheets/d/1kUTIfsdrPP2QSahZR0iwWFgecDqgD0lvOdeSKQw5X_Y/edit#gid=0
+ * Rewrite url uses path-to-regex. This is
+ */
+const rewriteRules = [
+	// experience page
+	// Weird bug with nextJS. asPath with nested url is not accurate.
+	// Leading in infinite redirection. Accurate not present in ctx object :/.
+	// We had to add slug even when it's not required
+	{
+		source: '/:lang/:slug/(.*)e-:id(\\d+)/',
+		destination: '/:lang/tour/:id',
+	},
+	{ source: '/:slug/(.*)e-:id(\\d+)/', destination: '/en/tour/:id' },
+
+	// https://github.com/vercel/next.js/issues/8757
+	// { source: '/(.*)-c-:id(\\d+)', destination: '/category/:id' },
+	{ source: '/:lang/(.*)c-:id(\\d+)/', destination: '/:lang/category/:id' },
+	{ source: '/(.*)c-:id(\\d+)/', destination: '/en/category/:id' },
+	// cities page
+	{ source: '/:lang/(.*)city-:city/', destination: '/:lang/cities/:city' },
+	{ source: '/(.*)city-:city/', destination: '/en/cities/:city' },
+];
 
 module.exports = withBundleAnalyzer(
 	withCSS(
 		withLess(
 			withImages({
 				inlineImageLimit: 0,
+				rewrites: async () => {
+					return rewriteRules;
+				},
+				trailingSlash: true,
 				future: {
 					excludeDefaultMomentLocales: true,
 				},

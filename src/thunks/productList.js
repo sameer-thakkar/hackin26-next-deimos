@@ -31,6 +31,7 @@ export const fetchProductList = ({
 				state: getState(),
 		  })}/api/v5/tour-group/list-by/city/${cityCode}?${params}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${discountedFuturesParams}`;
 	if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
+
 	dispatch(requestProductList({ cityCode, params }));
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 	return fetch(url, options)

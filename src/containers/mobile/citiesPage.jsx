@@ -19,6 +19,7 @@ import { fetchCities } from 'Thunks/city';
 import LazyImage from 'Components/common/lazyImage';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
+import { getCityPageHref, getCityUrl } from 'Utils/cityUtils';
 
 class CitiesPageElements extends React.Component {
 	static propTypes = {
@@ -58,10 +59,8 @@ class CitiesPageElements extends React.Component {
 		return (
 			<Link
 				key={cityCode}
-				as={`${lang ? `/${lang}` : ''}/cities/${getWebPathString(
-					cityCode,
-				)}`}
-				href={`${lang ? `/[lang]` : ''}/cities/[city]`}
+				as={getCityUrl({ city, paramLang: lang })}
+				href={getCityPageHref({ city, paramLang: lang })}
 			>
 				<a
 					className='city-wrapper block'

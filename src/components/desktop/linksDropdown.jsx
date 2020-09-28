@@ -29,9 +29,9 @@ class LinksDropdown extends React.PureComponent {
 			return (
 				<Link
 					key={index}
-					href={`${
-						paramLang ? '/[lang]' : ''
-					}/category/[id]/[...slug]`}
+					href={`/[lang]/category/[id]/?id=${item.get(
+						'id',
+					)}&lang=${paramLang}`}
 					as={getCategoryUrl({
 						category: item,
 						paramLang,

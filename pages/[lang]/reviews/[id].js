@@ -62,8 +62,9 @@ ReviewsPageElements.getInitialProps = async ({
 		.then(json => {
 			const { city, url: sanitizedUrl } = json;
 			store.dispatch(changeCity({ cityCode: city.code }));
-			const langPrefix = lang ? `/${lang.toLowerCase()}` : '';
-			const computedUrl = `${langPrefix}${sanitizedUrl}${location.search}`.replace(
+			const langPrefix =
+				lang && lang !== 'en' ? `/${lang.toLowerCase()}` : '';
+			const computedUrl = `${langPrefix}${sanitizedUrl}/${location.search}`.replace(
 				'/tour/',
 				'/reviews/',
 			);

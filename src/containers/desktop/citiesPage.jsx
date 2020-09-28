@@ -8,6 +8,7 @@ import Image from 'Components/common/lazyImage';
 import { getCitiesMap, getDiscoverableCityCodes } from 'Utils/stateUtils';
 /* Utilities */
 import HelmetUtilities from 'Utils/helmetUtils';
+import { getCityPageHref, getCityUrl } from 'Utils/cityUtils';
 
 class CitiesPage extends React.Component {
 	static propTypes = {
@@ -19,16 +20,15 @@ class CitiesPage extends React.Component {
 	getDiscoverableCitiesListHTML = () => {
 		const { citiesMap, discoverableCityCodes, params } = this.props;
 		const { lang } = params;
+
 		return discoverableCityCodes.map((cityCode, index) => {
 			const city = citiesMap.get(cityCode);
 			const displayName = city.get('displayName');
 			return (
 				<Link
 					key={index}
-					as={`${lang ? `/${lang}` : ''}/cities/${getWebPathString(
-						cityCode,
-					)}`}
-					href={`${lang ? `/[lang]` : ''}/cities/[city]`}
+					as={getCityUrl({ city, paramLang: lang })}
+					href={getCityPageHref({ city, paramLang: lang })}
 				>
 					<a>
 						<div

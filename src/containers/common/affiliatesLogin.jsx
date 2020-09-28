@@ -1,17 +1,27 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import { Map } from 'immutable';
 import withCookies from 'HOC/withCookies';
 import Logo from './logo';
-import { constructCityURL } from 'Utils/urlUtils';
+import { constructCityURL, getApiString } from 'Utils/urlUtils';
 import Button from 'Components/common/button';
 import { authenticateAffiliate } from 'Thunks/user';
+import {
+	getCategoryMap,
+	getCitiesMap,
+	getHost,
+	getSuperCategoryIdsByCityCode,
+	isDigitalExperienceCity,
+} from 'Utils/stateUtils';
 
 class AffiliatesLogin extends React.PureComponent {
 	static propTypes = {
 		authenticateAffiliate: PropTypes.func.isRequired,
 		cookies: PropTypes.object.isRequired,
 		currentCityCode: PropTypes.string,
+		citiesMap: PropTypes.instanceOf(Map).isRequired,
+		paramLang: PropTypes.string,
 	};
 
 	constructor() {
@@ -43,13 +53,19 @@ class AffiliatesLogin extends React.PureComponent {
 
 	render() {
 		const { email, pass, tryingAuth } = this.state;
-		const { currentCityCode } = this.props;
+		const { currentCityCode, citiesMap, paramLang } = this.props;
 
 		return (
 			<div className='affiliates-login-container'>
 				<div className='card'>
 					<div className='text-center logo-container'>
-						<Logo clickUrl={constructCityURL(currentCityCode)} />
+						<Logo
+							clickUrl={constructCityURL({
+								currentCityCode,
+								citiesMap,
+								paramLang,
+							})}
+						/>
 
 						<h3 className='text-muted affiliates-login-title'>
 							Affiliates
@@ -109,13 +125,20 @@ class AffiliatesLogin extends React.PureComponent {
 	}
 }
 
+const mapStateToProps = (state, ownProps) => {
+	const paramLang = ownProps.router.query.lang;
+	return {
+		paramLang,
+		citiesMap: getCitiesMap(state),
+	};
+};
 const mapDispatchToProps = dispatch => ({
 	authenticateAffiliate: ({ creds, cookies }) =>
 		dispatch(authenticateAffiliate({ creds, cookies })),
 });
 
 const createAffiliatePage = comp =>
-	connect(undefined, mapDispatchToProps)(comp);
+	connect(mapStateToProps, mapDispatchToProps)(comp);
 
 const AffiliatePage = createAffiliatePage(AffiliatesLogin);
 

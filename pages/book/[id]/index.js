@@ -53,7 +53,7 @@ import {
 } from 'Utils/urlUtils';
 import {
 	getProductPageTitle,
-	getCanonicalURL,
+	getURLSlugForEntity,
 	getProductMetaDescription,
 } from 'Utils/productUtils';
 import {
@@ -149,7 +149,7 @@ BookingFlow.getInitialProps = async ctx => {
 
 	const helmetFunctions = {
 		title: getProductPageTitle(getProduct(store.getState(), id)),
-		canonicalUrl: getCanonicalURL({
+		canonicalUrl: getURLSlugForEntity({
 			product: getProduct(store.getState(), id),
 			paramLang: lang,
 		}),

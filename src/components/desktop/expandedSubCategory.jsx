@@ -9,10 +9,6 @@ import { getCategory, getCategoryMap } from 'Utils/stateUtils';
 import ViewAllProducts from '../common/viewAllProducts';
 import ProductCardGrid from '../common/productCardGrid';
 
-// if (!EnvUtils.isServer()) {
-// 	require('Less/desktop/expanded-sub-category.less');
-// }
-
 class ExpandedSubCategoryElements extends React.PureComponent {
 	render() {
 		const {
@@ -44,9 +40,9 @@ class ExpandedSubCategoryElements extends React.PureComponent {
 					showMoreItem={
 						<ViewAllProducts
 							viewAllLink={clickUrl}
-							href={`${
-								paramLang ? '/[lang]' : ''
-							}/category/[id]/[...slug]?filters=1`}
+							href={`/[lang]/category/[id]/?id=${subCategory.get(
+								'id',
+							)}&lang=${paramLang}`}
 						/>
 					}
 					isLoading={productIds.size === 0}

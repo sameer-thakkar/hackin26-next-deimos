@@ -106,10 +106,10 @@ class HomePage extends React.Component {
 					>
 						<ViewAllLink
 							href={`${
-								lang ? `/${lang}` : ''
+								lang && lang !== 'en' ? `/${lang}` : ''
 							}/tours/[city]?sort-type=${SORT_TYPE.POPULARITY}`}
 							to={`${
-								lang ? `/${lang}` : ''
+								lang && lang !== 'en' ? `/${lang}` : ''
 							}/tours/new-york?sort-type=${SORT_TYPE.POPULARITY}`}
 						/>
 					</FeedSectionHeader>

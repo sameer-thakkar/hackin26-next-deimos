@@ -142,24 +142,6 @@ class HeaderElements extends React.Component {
 		}
 	}
 
-	getLogoClickUrl() {
-		const { currentCityCode, lang } = this.props;
-		if (currentCityCode) {
-			return `${lang ? `/${lang}` : ''}/cities/${getWebPathString(
-				currentCityCode,
-			)}`;
-		}
-		return `${lang ? `/${lang}` : ''}/`;
-	}
-
-	getLogoClickUrlHref() {
-		const { currentCityCode, lang } = this.props;
-		if (currentCityCode) {
-			return `${lang ? '/[lang]' : ''}/cities/[city]`;
-		}
-		return `${lang ? '/[lang]' : ''}/`;
-	}
-
 	shouldHideHeader = () => {
 		const { currentPage, location } = this.props;
 		return (
@@ -195,6 +177,7 @@ class HeaderElements extends React.Component {
 			currentCityCode,
 			host,
 			lang,
+			citiesMap,
 		} = this.props;
 		const { hideSearchInHeader } = this.state;
 		const showDefaultLogo =
@@ -204,7 +187,11 @@ class HeaderElements extends React.Component {
 			<div className='mobile-header' ref={this.selfRef}>
 				<div className='left confirmation-header'>
 					<Logo
-						clickUrl={constructCityURL(currentCityCode)}
+						clickUrl={constructCityURL({
+							currentCityCode,
+							lang,
+							citiesMap,
+						})}
 						ampWidth={125}
 						ampHeight={20}
 					/>

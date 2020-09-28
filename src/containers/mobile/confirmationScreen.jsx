@@ -12,6 +12,7 @@ import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
 import OrderStatusSection from 'Components/mobile/orderStatusSection';
 import EmbedSvg from 'Components/common/embedSVG';
 import {
+	getApiString,
 	getBaseUrl,
 	getConversionTrackingParameterFromUrl,
 	getWebPathString,
@@ -478,6 +479,7 @@ class ConfirmationPage extends React.Component {
 			orderStatusConfirmation,
 			isFetchingOrderStatusConfirmation,
 			tickets,
+			lang,
 			citiesMap,
 			currentCity,
 			user,
@@ -510,7 +512,7 @@ class ConfirmationPage extends React.Component {
 			status: bookingStatus,
 		} = bookingResponse;
 		const event = getEventDetails({ product, pricing, booking, citiesMap });
-		const shareUrl = `${getBaseUrl()}/tour/${id}/`;
+		const shareUrl = `${getBaseUrl()}/${getApiString(lang)}/e-${id}/`;
 		const disableTranslate = shouldDisableTranslate({ product, params });
 		const isBroadwayProduct = isBroadwayBTTFProduct(id);
 		if (showNonExperiencesConfirmationPage(productTags)) {

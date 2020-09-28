@@ -3,11 +3,14 @@ import { getApiCDNBaseUrl, getBaseUrl, getWebPathString } from './urlUtils';
 export const getCity = (citiesMap, cityCode) => citiesMap.get(cityCode);
 
 export const getCityUrl = ({ city, paramLang, withBase = false }) => {
-	const cityCode = city.get('cityCode').toLowerCase(); // ideally this should be there in every category model. but this is to support older models. like in search
-	const langPrefix = paramLang ? `/${paramLang}` : '';
-	return `${
-		withBase ? getBaseUrl() : ''
-	}${langPrefix}/cities/${getWebPathString(cityCode)}`;
+	const { urlSlugs } = city;
+	const currentLang = paramLang ? paramLang.toUpperCase() : 'EN';
+	return urlSlugs.get(currentLang);
+};
+
+export const getCityPageHref = ({ city, paramLang, withBase = false }) => {
+	const cityCode = city.get('cityCode').toLowerCase();
+	return `/[lang]/cities/[city]?city=${cityCode}&lang=${paramLang}`;
 };
 
 export const getDefaultCurrencyCode = city =>

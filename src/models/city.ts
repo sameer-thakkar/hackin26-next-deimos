@@ -12,6 +12,7 @@ class City extends Record({
 	smsNumber: '', // TODO:: replace this with our default sms number
 	tagLine: '',
 	timeZone: null,
+	urlSlugs: null,
 }) {
 	public cityCode: string;
 	public displayName: string;
@@ -23,7 +24,7 @@ class City extends Record({
 	public smsNumber: string;
 	public country: Country;
 	public timeZone: string;
-
+	public urlSlugs: Map<string, string>;
 	constructor(props) {
 		super(props);
 	}

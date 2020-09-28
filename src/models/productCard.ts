@@ -39,6 +39,7 @@ export class ProductCard extends Record({
 	tourGroupUrl: '',
 	tourType: null,
 	minDuration: null,
+	urlSlugs: null,
 }) {
 	public id: number;
 	public name: string;
@@ -58,6 +59,7 @@ export class ProductCard extends Record({
 	public startPoint: Location;
 	public distance?: number;
 	public minDuration?: number;
+	public urlSlugs: Map<string, string>;
 
 	constructor(props) {
 		super(props);
