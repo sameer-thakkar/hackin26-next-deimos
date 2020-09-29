@@ -156,13 +156,20 @@ BookingFlow.getInitialProps = async ctx => {
 					fetchPricing({
 						productId: id,
 						lang,
-						inventoryDateLimit: true,
+						// when no date has been requested for (eg. MB flows)
+						// fetch limited inventory to fasten ssr
+						inventoryDateLimit: !dateFromUrl,
 					}),
 				),
 			]);
 			pricing = getPricing(store.getState(), id);
 			// Check for the relevant data in the store for the requested date params
-			if (dateFromUrl && !hasValidDate(pricing, dateFromUrl)) {
+			if (
+				dateFromUrl &&
+				!hasValidDate(pricing, dateFromUrl)
+				// [TODO] @tarik: create this function ⬇️ or use one if exists:
+				// || (!dateFromUrl && !hasValidPricingInLimitedInventoryData())
+			) {
 				await Promise.all([
 					store.dispatch(
 						fetchPricing({
