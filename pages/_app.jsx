@@ -141,9 +141,14 @@ class AppElements extends App {
 
 	componentDidMount() {
 		this.setState({ pageLoaded: true });
-		Router.events.on('routeChangeStart', () =>
-			this.setState({ pageLoaded: false }),
-		);
+		Router.events.on('routeChangeStart', () => {
+			window.scrollTo({
+				top: 0,
+				left: 0,
+				behavior: 'smooth',
+			});
+			this.setState({ pageLoaded: false });
+		});
 		Router.events.on('routeChangeComplete', () =>
 			this.setState({ pageLoaded: true }),
 		);
@@ -154,9 +159,14 @@ class AppElements extends App {
 	}
 
 	componentDidUpdate() {
-		Router.events.on('routeChangeStart', () =>
-			this.setState({ pageLoaded: false }),
-		);
+		Router.events.on('routeChangeStart', () => {
+			window.scrollTo({
+				top: 0,
+				left: 0,
+				behavior: 'smooth',
+			});
+			this.setState({ pageLoaded: false });
+		});
 		Router.events.on('routeChangeComplete', () =>
 			this.setState({ pageLoaded: true }),
 		);
