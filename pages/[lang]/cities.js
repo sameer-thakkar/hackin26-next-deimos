@@ -50,6 +50,7 @@ CitiesPage.getInitialProps = async ({ store, req, res, query }) => {
 		};
 	}
 	return {
+		params: query,
 		helmetFunctions: {
 			canonicalUrl: getCanonicalUrl(),
 			currentUrl,

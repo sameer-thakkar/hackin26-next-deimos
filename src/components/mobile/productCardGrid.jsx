@@ -72,6 +72,7 @@ class ProductCardGrid extends React.PureComponent {
 					{...props}
 				/>
 			));
+
 		if (productCardComps.size === 0) {
 			productCardComps = [0, 1].map(i => (
 				<DummyProductCard key={i} position={i} />

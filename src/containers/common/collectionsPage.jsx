@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { List, Map } from 'immutable';
 import { changeCity } from 'Actions/city';
-import { getApiString, getBaseUrl, getWebPathString } from 'Utils/urlUtils';
+import { getApiString, getBaseUrl, getSEOLanguageLabel, getWebPathString } from 'Utils/urlUtils';
 import { getCategoryUrl } from 'Utils/categoryUtils';
 import {
 	getCategoryIdsByCityCode,
@@ -11,6 +11,7 @@ import {
 	getCategory,
 	getCitiesMap,
 	getCategoryMap,
+	getCurrentCity,
 } from 'Utils/stateUtils';
 import { getSanitizedCityName } from 'Utils/gen';
 import { fetchCities } from 'Thunks/city';
@@ -130,9 +131,12 @@ const getCityDisplayName = ({ store }) => {
 const getTitle = ({ store }) =>
 	CollectionsPageElements.retrieveTitle(getCityDisplayName({ store }));
 
-const getCanonicalUrl = ({ params: { lang, city } }) => {
-	const langPrefix = lang && lang.toUpperCase() !== 'EN' ? `/${lang}` : ``;
-	return `${getBaseUrl()}${langPrefix}/cities/${getWebPathString(city)}`;
+const getCanonicalUrl = ({ params: { lang = 'en' }, store }) => {
+	const urlSlug = getCurrentCity(store.getState()).getIn([
+		'urlSlugs',
+		getApiString(lang),
+	]);
+	return `${getBaseUrl()}${urlSlug}`;
 };
 
 const getMetaDescription = ({ store }) =>
@@ -162,7 +166,7 @@ const getMetaTags = ({ params }) => {
 	const tags = ACTIVE_LANGUAGE_CODES.map(lang => {
 		return {
 			rel: 'alternate',
-			hreflang: lang.toLowerCase(),
+			hreflang: getSEOLanguageLabel(lang),
 			href: `${getBaseUrl()}${
 				lang.toLowerCase() !== 'en' ? `/${lang}` : ``
 			}/categories/${getWebPathString(params.city)}`,

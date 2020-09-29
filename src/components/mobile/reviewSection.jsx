@@ -49,9 +49,10 @@ class ReviewSection extends React.PureComponent {
 			: this.props.userReviews.size;
 
 	render() {
-		const { amp, product, onShowMoreClick, collapsed } = this.props;
+		const { amp, product, onShowMoreClick, collapsed, params } = this.props;
 		const reviewsPageUrl = getReviewsPageUrl({
 			product,
+			paramLang: params && params.lang,
 		});
 		const userReviews = this.getProcessedReviews(this.state.showCount);
 		const reviewSectionComps = userReviews.map((userReview, index) => (

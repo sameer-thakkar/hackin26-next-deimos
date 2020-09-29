@@ -194,10 +194,10 @@ class CitiesPageElements extends React.Component {
 							>
 								<ViewAllLink
 									href={`${
-										lang ? '/[lang]' : ''
+										lang && lang !== 'en' ? '/[lang]' : ''
 									}/tours/[city]`}
 									to={`${
-										lang ? `/${lang}` : ''
+										lang && lang !== 'en' ? `/${lang}` : ''
 									}/tours/${getWebPathString(cityCode)}`}
 								/>
 							</FeedSectionHeader>
@@ -219,10 +219,10 @@ class CitiesPageElements extends React.Component {
 						<FeedSectionHeader title={strings.CFP_OUR_COLLECTIONS}>
 							<ViewAllLink
 								href={`${
-									lang ? '/[lang]' : ''
+									lang && lang !== 'en' ? '/[lang]' : ''
 								}/categories/[city]`}
 								to={`${
-									lang ? `/${lang}` : ''
+									lang && lang !== 'en' ? `/${lang}` : ''
 								}/categories/${getWebPathString(cityCode)}`}
 							/>
 						</FeedSectionHeader>

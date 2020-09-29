@@ -73,6 +73,7 @@ export const fetchCategoriesByIdWithDepth = ({
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
 	})}/api/v1/category/get/${categoryId}?depth=${depth}${langParam}`;
+
 	if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 	dispatch(requestCategories());
 

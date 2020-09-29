@@ -1,15 +1,12 @@
 import { getCategory as getCategoryfromStateUtils } from './stateUtils';
-import {
-	ACTIVE_LANGUAGE_CODES,
-	CUSTOM_LANDING_PAGE_CATEGORIES,
-} from 'Constants/constants';
+import { CUSTOM_LANDING_PAGE_CATEGORIES } from 'Constants/constants';
 import {
 	burjKhalifaHtml,
 	ferrariWorldHtml,
 	nightSafariHtml,
 	skiDubaiHtml,
 } from 'Constants/customCategoryContent';
-import { getApiString, getBaseUrl } from './urlUtils';
+import { getApiString, getBaseUrl, getSEOLanguageLabel } from './urlUtils';
 import { getWhitelistedCategoryIds } from './hostUtils';
 
 export const isSuperCategory = ({ store, location, params }) => {
@@ -74,66 +71,45 @@ export const getCityAndCategoryId = ({ store, location, params }) => {
 
 export const getCategoryUrl = ({
 	category,
-	paramLang,
+	paramLang = 'en',
 	withBase = false,
 	isAmp = false,
 }) => {
-	const { id: categoryId, urlSlug } = category; // ideally this should be there in every category model. but this is to support older models. like in search
+	const { id: categoryId } = category; // ideally this should be there in every category model. but this is to support older models. like in search
 	if (!category || !categoryId) return null;
-	const langPrefix = paramLang ? `/${paramLang}` : '';
+	const currentLang = paramLang ? getApiString(paramLang) : 'EN';
+	const entitySlug = category.getIn(['urlSlugs', currentLang]);
 	const ampQueryParam = isAmp ? '?amp=1' : '';
-	const slugSuffix = urlSlug ? `/${urlSlug.trim()}` : '';
-	return `${
-		withBase ? getBaseUrl() : ''
-	}${langPrefix}/category/${categoryId}${slugSuffix}${ampQueryParam}`;
-};
-
-export const getAlternateURL = ({
-	category,
-	paramLang,
-	withBase = false,
-	isAmp = false,
-}) => {
-	if (!category) return null;
-	const urlSlug = category.get('urlSlug'); // ideally this should be there in every category model. but this is to support older models. like in search
-	const langPrefix =
-		paramLang && paramLang.toUpperCase() !== 'EN'
-			? `/${paramLang.toLowerCase()}`
-			: '';
-	const ampQueryParam = isAmp ? '?amp=1' : '';
-	const slugSuffix = urlSlug ? `/${urlSlug}` : '';
-	return `${
-		withBase ? getBaseUrl() : ''
-	}${langPrefix}/category/${category.get('id')}${slugSuffix}${ampQueryParam}`;
+	return `${withBase ? getBaseUrl() : ''}${entitySlug}${ampQueryParam}`;
 };
 
 export const isNoIndex = ({ category, paramLang }) => {
 	if (!category) return true; // tour-list pages
-	if (paramLang) {
-		if (paramLang.toUpperCase() === 'EN') return true;
-		if (
-			category.get('language').toUpperCase() !== paramLang.toUpperCase()
-		) {
-			return true;
-		}
+	const { supportedLanguages, noIndex } = category;
+	if (noIndex === true) return true;
+	if (supportedLanguages.contains(getApiString(paramLang))) {
+		return false;
 	}
-	return category.get('noIndex');
+	return true;
 };
 
 export const getCategoryMetaTags = ({ category, isAmp = false }) => {
 	if (!category) return null;
-	const tags = ACTIVE_LANGUAGE_CODES.map(lang => {
-		return {
-			rel: 'alternate',
-			hreflang: lang.toLowerCase(),
-			href: `${getAlternateURL({
-				category,
-				paramLang: lang,
-				isAmp,
-				withBase: true,
-			})}`,
-		};
-	});
+	const { supportedLanguages } = category;
+	const tags = supportedLanguages
+		.map(lang => {
+			return {
+				rel: 'alternate',
+				hreflang: getSEOLanguageLabel(lang),
+				href: `${getCategoryUrl({
+					category,
+					paramLang: lang,
+					isAmp,
+					withBase: true,
+				})}`,
+			};
+		})
+		.toArray();
 	tags.push({
 		rel: 'alternate',
 		hreflang: 'x-default',

@@ -55,7 +55,9 @@ class FiltersElements extends React.PureComponent {
 			replacePageQuery(newQuery);
 		} else {
 			Router.push(
-				`${lang ? '/[lang]' : ''}/category/[id]/[...slug]?filters=1`,
+				`/[lang]/category/[id]/?id=${category.get(
+					'id',
+				)}&lang=${lang}`,
 				`${getCategoryUrl({
 					category,
 					paramLang: lang,

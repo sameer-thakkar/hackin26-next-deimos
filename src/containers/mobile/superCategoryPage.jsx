@@ -147,9 +147,9 @@ export class SuperCategoryPageElements extends React.Component {
 							title={category.get('displayName')}
 							imageURL={category.get('cardImageUrl')}
 							clickUrl={clickUrl}
-							clickUrlHref={`${
-								paramLang ? '/[lang]' : ''
-							}/category/[id]/[...slug]`}
+							clickUrlHref={`/[lang]/category/[id]/?id=${category.get(
+								'id',
+							)}&lang=${paramLang}`}
 						/>
 					);
 				})}

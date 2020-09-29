@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { List, Map } from 'immutable';
 import { connect } from 'react-redux';
-import { getCityUrl } from 'Utils/cityUtils';
+import { getCityPageHref, getCityUrl } from 'Utils/cityUtils';
 import CityCard from './cityCardV2';
 import {
 	getDiscoverableCityCodes,
@@ -53,7 +53,11 @@ class CityCardListElements extends React.PureComponent {
 						paramLang,
 						withBase: false,
 					})}
-					pageHref={`${paramLang ? '/[lang]' : ''}/cities/[city]`}
+					pageHref={getCityPageHref({
+						city,
+						paramLang,
+						withBase: false,
+					})}
 					renderImageInServer={true}
 				/>
 			))

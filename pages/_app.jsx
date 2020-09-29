@@ -141,9 +141,14 @@ class AppElements extends App {
 
 	componentDidMount() {
 		this.setState({ pageLoaded: true });
-		Router.events.on('routeChangeStart', () =>
-			this.setState({ pageLoaded: false }),
-		);
+		Router.events.on('routeChangeStart', () => {
+			window.scrollTo({
+				top: 0,
+				left: 0,
+				behavior: 'smooth',
+			});
+			this.setState({ pageLoaded: false });
+		});
 		Router.events.on('routeChangeComplete', () =>
 			this.setState({ pageLoaded: true }),
 		);
@@ -154,9 +159,14 @@ class AppElements extends App {
 	}
 
 	componentDidUpdate() {
-		Router.events.on('routeChangeStart', () =>
-			this.setState({ pageLoaded: false }),
-		);
+		Router.events.on('routeChangeStart', () => {
+			window.scrollTo({
+				top: 0,
+				left: 0,
+				behavior: 'smooth',
+			});
+			this.setState({ pageLoaded: false });
+		});
 		Router.events.on('routeChangeComplete', () =>
 			this.setState({ pageLoaded: true }),
 		);
@@ -245,7 +255,7 @@ class AppElements extends App {
 
 	shouldShowBreadcrumbs = () =>
 		!PlatformUtils.isDesktop() &&
-		doesCurrentRouteIncludeString('/tour/', this.props.location);
+		doesCurrentRouteIncludeString('e-', this.props.location);
 
 	shouldShowStickyHeaderFooter = location =>
 		getSourceFromUrl(location) !== 'ios_app' &&
@@ -415,7 +425,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 				context: ctx,
 			}),
 		);
-		if (paramLang) {
+		if (paramLang && paramLang !== 'en') {
 			redirectTo(
 				res,
 				`${location.asPath.replace(
@@ -470,8 +480,8 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		const host = req.headers.host;
 
 		if (
-			!BOOKING_FLOW_TOP_LEVEL_ROUTES.some(route =>
-				req.path.includes(`/${route}/`),
+			!BOOKING_FLOW_TOP_LEVEL_ROUTES.some(
+				route => req && req.path && req.path.includes(`/${route}/`),
 			)
 		) {
 			if (host.startsWith('book.')) {

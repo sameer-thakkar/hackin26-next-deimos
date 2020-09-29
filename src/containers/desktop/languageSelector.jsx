@@ -27,11 +27,7 @@ class LanguageSelectorElements extends React.PureComponent {
 						current ? 'core-language-current' : ''
 					}`}
 				>
-					<a
-						onClick={() => (window.location = url)}
-						href={url}
-						className='block core-language-link'
-					>
+					<a href={url} className='block core-language-link'>
 						<span className='core-language-text'>
 							{displayName}
 						</span>
@@ -49,14 +45,13 @@ class LanguageSelectorElements extends React.PureComponent {
 		});
 	}
 
-	getLanguageUrl(paramLang, code) {
-		const {
-			location: { href },
-		} = this.props;
-		if (paramLang) {
-			return `${href}`.replace(`/${paramLang}/`, `/${code}/`);
+	getLanguageUrl(paramLang = 'en', code) {
+		const { location } = this.props;
+		const pathHasEnglishLangToken = location.href.indexOf('/en/') > -1;
+		if (paramLang === 'en' && code !== 'en' && !pathHasEnglishLangToken) {
+			return `/${code}${location.href}`;
 		}
-		return `/${code}${href}`;
+		return `${location.href}`.replace(`/${paramLang}/`, `/${code}/`);
 	}
 
 	render() {

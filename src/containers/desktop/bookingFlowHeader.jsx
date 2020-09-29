@@ -2,10 +2,12 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import { Map } from 'immutable';
 import {
 	getProduct,
 	getCurrentCity,
 	getCurrentCityCode,
+	getCitiesMap,
 } from 'Utils/stateUtils';
 import Logo from '../common/logo';
 import SupportOptionsDropdown from 'Components/desktop/supportOptions';
@@ -25,6 +27,8 @@ class BookingFlowHeaderElements extends React.PureComponent {
 		currentCity: PropTypes.object,
 		showBreadCrumbs: PropTypes.bool,
 		currentCityCode: PropTypes.string,
+		citiesMap: PropTypes.instanceOf(Map).isRequired,
+		paramLang: PropTypes.string,
 	};
 
 	getBreadCrumbText = i => {
@@ -74,7 +78,13 @@ class BookingFlowHeaderElements extends React.PureComponent {
 	headerSVG = require('Static/svg/product-page.svg');
 
 	render() {
-		const { currentCity, showBreadCrumbs, currentCityCode } = this.props;
+		const {
+			currentCity,
+			showBreadCrumbs,
+			currentCityCode,
+			citiesMap,
+			paramLang,
+		} = this.props;
 		const phoneNumber = currentCity
 			? getPhoneNumber(currentCity)
 			: HEADOUT_SUPPORT_LINE;
@@ -82,7 +92,13 @@ class BookingFlowHeaderElements extends React.PureComponent {
 			<div className='booking-header-wrapper'>
 				<div className='booking-header'>
 					<div className='logo-container'>
-						<Logo clickUrl={constructCityURL(currentCityCode)} />
+						<Logo
+							clickUrl={constructCityURL({
+								currentCityCode,
+								citiesMap,
+								paramLang,
+							})}
+						/>
 					</div>
 					{showBreadCrumbs ? (
 						<div className='breadcrumbs-container'>
@@ -113,6 +129,8 @@ const mapStateToProps = (state, ownProps) => ({
 	product: getProduct(state, ownProps.id),
 	currentCity: getCurrentCity(state),
 	currentCityCode: getCurrentCityCode(state),
+	citiesMap: getCitiesMap(state),
+	paramLang: ownProps.router.query.lang,
 });
 
 const BookingFlowHeader = withRouter(

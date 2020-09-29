@@ -55,7 +55,7 @@ CollectionsPageElements.getInitialProps = async ({ store, query, req }) => {
 		params: query,
 		helmetFunctions: {
 			title: getTitle({ store }),
-			canonicalUrl: getCanonicalUrl({ params: query }),
+			canonicalUrl: getCanonicalUrl({ params: query, store }),
 			metaDescription: getMetaDescription({ store }),
 			metaTags: getMetaTags({ params: query }),
 			isNoIndex: isNoIndex(),

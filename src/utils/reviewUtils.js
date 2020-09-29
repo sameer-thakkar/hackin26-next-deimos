@@ -1,6 +1,6 @@
 import moment from 'moment';
 import {
-	getCanonicalURL as getCanonicalURLfromProductUtils,
+	getURLSlugForEntity as getCanonicalURLfromProductUtils,
 	getCityDisplayName,
 } from './productUtils';
 

@@ -5,7 +5,7 @@ import { ProfileType } from 'Models/user';
 import { Map } from 'immutable';
 import { replaceNotAlphaNumbericWithHyphen } from './stringUtils';
 import { validateDate, validateTime } from './validationUtils';
-import { clone, fromEntries } from './gen';
+import { fromEntries } from './gen';
 import { formatToInventoryTime } from './dateUtils';
 import {
 	FILTER_KEYS,
@@ -19,6 +19,14 @@ import { read } from 'Utils/localStoreUtils';
 
 export const getWebPathString = str =>
 	replaceNotAlphaNumbericWithHyphen(str.toLowerCase());
+
+export const getSEOLanguageLabel = lang =>{
+	const langInLowerCase = lang.toLowerCase()
+	if(langInLowerCase === "zh-hans") return "zh-Hans";
+	if(langInLowerCase === "zh-hant") return "zh-Hant";
+
+	return langInLowerCase;
+};
 
 export const getApiString = str => (str || '').toUpperCase().replace(/-/g, '_');
 
@@ -49,9 +57,6 @@ export const getApiCDNBaseUrl = ({ state = new Map() }) => {
 export const getBaseUrl = () => process.env.NEXT_PUBLIC_BASE_URL;
 
 export const getBaseHost = () => process.env.NEXT_PUBLIC_BASE_HOST;
-
-export const getCityFeedLink = cityCode =>
-	`${getBaseUrl()}/cities/${getWebPathString(cityCode)}`;
 
 export const getCategoryParams = category => {
 	const { id, tags } = category;
@@ -90,14 +95,6 @@ export const getBookingLandingStageUrl = url => {
 	const query = getQueryObjectFromUrl(bookingUrl);
 	const selectPageQuery = Object.assign({}, query, { stage: SELECT });
 	return `${pathname}?${getStringifiedQueryFromObject(selectPageQuery)}`;
-};
-
-export const getBookingStageUrl = (location, stage) => {
-	const newLocation = clone(location);
-	const url = newLocation.pathname.replace('/tour/', '/book/');
-	const queryJson = getQueryObject(newLocation);
-	queryJson.stage = stage;
-	return `${url}?${getStringifiedQueryFromObject(queryJson)}`;
 };
 
 export const isQueryValid = (query, queryParam) =>
@@ -373,9 +370,16 @@ export const replaceTestingEnvURLwithProductionURL = url => {
 
 export const isNumericProductId = id => !isNaN(id);
 
-export const constructCityURL = currentCityCode => {
+export const constructCityURL = ({
+	currentCityCode,
+	citiesMap,
+	lang = 'en',
+}) => {
+	const apiLang = getApiString(lang);
+
 	if (currentCityCode) {
-		return `/cities/${getWebPathString(currentCityCode)}`;
+		const urlSLug = citiesMap.getIn([currentCityCode, 'urlSlugs', apiLang]);
+		return urlSLug;
 	}
 	return '/';
 };

@@ -1,23 +1,22 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import { getBaseUrl, getCityFeedLink } from 'Utils/urlUtils';
-import { getProduct } from 'Utils/stateUtils';
+import { getApiString, getBaseUrl } from 'Utils/urlUtils';
+import { getCitiesMap, getProduct } from 'Utils/stateUtils';
 import BreadCrumb from 'Components/common/breadCrumb';
 import PropTypes from 'prop-types';
 
-const BreadCrumbs = ({ params, product }) => {
+const BreadCrumbs = ({ params, product, citiesMap }) => {
 	if (!product) return null;
 	const {
 		categoriesFromRoot,
 		city: { code: cityCode, displayName },
 	} = product;
-	const { lang } = params;
-	const cityFeedLink = getCityFeedLink(cityCode);
-	const langPrefix = lang ? `/${lang}` : '';
+	const { lang = 'en' } = params;
+
+	const apiLang = getApiString(lang);
+	const cityFeedLink = citiesMap.getIn([cityCode, 'urlSlugs', apiLang]);
 	const linkUrl = category =>
-		`${getBaseUrl()}${langPrefix}/category/${category.get(
-			'id',
-		)}/${category.get('urlSlug')}`;
+		`${getBaseUrl()}${category.getIn(['urlSlugs', apiLang])}`;
 	const linkTexts = [displayName].concat(
 		categoriesFromRoot.map(category => category.get('displayName')).toJS(),
 	);
@@ -35,10 +34,12 @@ BreadCrumbs.propTypes = {
 	product: PropTypes.object.isRequired,
 	currentPage: PropTypes.string,
 	params: PropTypes.object.isRequired,
+	citiesMap: PropTypes.object.isRequired,
 };
 
 const mapStateToProps = (state, ownProps) => ({
 	product: getProduct(state, ownProps.params.id),
+	citiesMap: getCitiesMap(state),
 });
 
 const createBreadCrumbsPage = comp => connect(mapStateToProps)(comp);

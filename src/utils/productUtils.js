@@ -1,6 +1,5 @@
 import { fromJS, List, Map } from 'immutable';
 import {
-	ACTIVE_LANGUAGE_CODES,
 	CLUBBED_SAFETY_TAGS,
 	DEFAULT_SAFETY_TYPES,
 	DESCRIPTOR_MAP,
@@ -25,7 +24,7 @@ import { getPriceProfile } from './bookingUtils';
 import { getPaxPriceDetails, getPriceTag } from './pricingUtils';
 import { getExtraChargesList } from './breakupUtils';
 import { isAffiliate } from './conciergeUtils';
-import { getBaseUrl, getWebPathString } from './urlUtils';
+import { getApiString, getBaseUrl, getSEOLanguageLabel } from './urlUtils';
 
 export const getCashbackAmount = product => {
 	const { listingPrice } = product;
@@ -58,21 +57,17 @@ export const getAddressAsString = product => {
 	return addressLines.join(', ');
 };
 
-export const getCanonicalURL = ({
+export const getURLSlugForEntity = ({
 	product,
-	paramLang,
+	paramLang = 'en',
 	relative = false,
 	isAmp = false,
 }) => {
 	if (!product) return null;
-	const productUrl = product.get('url');
-	const canonicalUrl = product.get('canonicalUrl');
-	const langPrefix =
-		paramLang && paramLang.toUpperCase() !== 'EN' ? `/${paramLang}` : '';
+	const apiLang = getApiString(paramLang);
+	const productUrl = product.getIn(['urlSlugs', apiLang]);
 	const ampQueryParam = isAmp ? '?amp=1' : '';
-	return `${relative ? '' : getBaseUrl()}${langPrefix}${
-		canonicalUrl || productUrl
-	}${ampQueryParam}`;
+	return `${relative ? '' : getBaseUrl()}${productUrl}${ampQueryParam}`;
 };
 
 export const getAlternateURL = ({
@@ -94,15 +89,14 @@ export const getAlternateURL = ({
 	}${ampQueryParam}`;
 };
 
-export const isNoIndex = ({ product, paramLang }) => {
+export const isNoIndex = ({ product, paramLang = 'en' }) => {
 	if (!product) return false;
-	if (paramLang) {
-		if (paramLang.toUpperCase() === 'EN') return true;
-		if (product.get('language').toUpperCase() !== paramLang.toUpperCase()) {
-			return true;
-		}
+	const { supportedLanguages, noIndex } = product;
+	if (noIndex === true) return true;
+	if (supportedLanguages.contains(getApiString(paramLang))) {
+		return false;
 	}
-	return product.get('noIndex');
+	return true;
 };
 
 export const getProductCardClickAmpUrl = productCard => {
@@ -214,7 +208,7 @@ export const getVariantRelatedExpiryDate = ({ product, booking }) => {
 
 export const getProductCardClickUrl = ({
 	productCard,
-	paramLang,
+	paramLang = 'en',
 	withBase = false,
 }) => {
 	const { tourGroupUrl } = productCard;
@@ -222,19 +216,30 @@ export const getProductCardClickUrl = ({
 	if (isOneTimeEvent(productCard)) {
 		return bookingPageUrl;
 	}
-	const langPrefix = paramLang ? `/${paramLang}` : '';
-	return `${withBase ? getBaseUrl() : ''}${langPrefix}${tourGroupUrl}`;
+
+	const currentLang = paramLang ? paramLang.toUpperCase() : 'EN';
+	const entitySlug = productCard.getIn([
+		'urlSlugs',
+		getApiString(currentLang),
+	]);
+
+	return `${withBase ? getBaseUrl() : ''}${entitySlug}`;
 };
 
 export const getReviewsPageUrl = ({ product, paramLang, withBase = false }) => {
 	if (!product) return null;
-	const langPrefix = paramLang ? `/${paramLang}` : '';
+	const langPrefix = paramLang && paramLang !== 'en' ? `/${paramLang}` : '';
 	return `${withBase ? getBaseUrl() : ''}${langPrefix}${product
 		.get('url')
 		.replace(/\/tour\//, '/reviews/')}`;
 };
 
-export const getSiteMapMetaData = ({ product, lang = 'en', slots }) => {
+export const getSiteMapMetaData = ({
+	product,
+	currentCity,
+	lang = 'en',
+	slots,
+}) => {
 	const {
 		id: sku,
 		name,
@@ -255,7 +260,7 @@ export const getSiteMapMetaData = ({ product, lang = 'en', slots }) => {
 		metaData = {
 			'@context': 'http://www.schema.org',
 			'@type': 'Product',
-			url: getCanonicalURL({ product, paramLang: lang }),
+			url: getURLSlugForEntity({ product, paramLang: lang }),
 			brand: {
 				'@type': 'Thing',
 				name: 'Headout',
@@ -302,9 +307,10 @@ export const getSiteMapMetaData = ({ product, lang = 'en', slots }) => {
 				'@type': 'ListItem',
 				position: 1,
 				item: {
-					'@id': `${getBaseUrl()}/cities/${getWebPathString(
-						city.get('code'),
-					)}`,
+					'@id': `${getBaseUrl()}${currentCity.getIn([
+						'urlSlugs',
+						getApiString(lang),
+					])}`,
 					name: city.get('displayName'),
 					image: city.get('imageUrl'),
 				},
@@ -315,9 +321,10 @@ export const getSiteMapMetaData = ({ product, lang = 'en', slots }) => {
 					'@type': 'ListItem',
 					position: index + 2, // start from 2 here since cityName is at pos. 1
 					item: {
-						'@id': `${getBaseUrl()}/category/${category.get(
-							'id',
-						)}/${category.get('urlSlug')}`,
+						'@id': `${getBaseUrl()}${category.getIn([
+							'urlSlugs',
+							getApiString(lang),
+						])}`,
 						name: category.get('displayName'),
 						image: `https:${category.get('cardImageUrl')}`,
 					},
@@ -352,7 +359,7 @@ export const getSiteMapMetaData = ({ product, lang = 'en', slots }) => {
 						},
 						offers: {
 							'@type': 'Offer',
-							url: `${getBaseUrl()}/tour/${sku}?date=${inv.get(
+							url: `${getBaseUrl()}/e-/${sku}?date=${inv.get(
 								'startDate',
 							)}&time=${inv.get('startTime')}`,
 							price: listingPrice
@@ -409,7 +416,7 @@ export const getOffersSchema = ({ product, lang = 'en' }) => {
 		priceCurrency: listingPrice.get('currencyCode'),
 		availability: 'http://schema.org/InStock',
 		itemCondition: 'http://schema.org/NewCondition',
-		url: getCanonicalURL({ product, paramLang: lang }),
+		url: getURLSlugForEntity({ product, paramLang: lang }),
 	};
 };
 
@@ -448,11 +455,11 @@ export const getProductMetaDescription = product => {
 
 export const getProductMetaTags = ({ product, isAmp = false }) => {
 	if (!product) return null;
-	const { listingPrice, name, displayTags } = product;
+	const { listingPrice, name, displayTags, supportedLanguages } = product;
 	let tags = [
 		'<meta property="og:site_name" content="Headout" />',
 		'<meta property="og:type" content="product" />',
-		`<meta property="og:url" content="${getCanonicalURL({
+		`<meta property="og:url" content="${getURLSlugForEntity({
 			product,
 			isAmp,
 		})}" />`,
@@ -500,19 +507,27 @@ export const getProductMetaTags = ({ product, isAmp = false }) => {
 		)} ${getCityDisplayName(
 			product,
 		)}, ${name}, tickets, discount, best price, top-rated, reviews" />`,
-		`<link rel="alternate" hreflang="x-default" href="${getCanonicalURL({
-			product,
-			isAmp,
-		})}" />`,
+		`<link rel="alternate" hreflang="x-default" href="${getURLSlugForEntity(
+			{
+				product,
+				isAmp,
+			},
+		)}" />`,
 	];
 
 	tags = tags.concat(
-		ACTIVE_LANGUAGE_CODES.map(
-			lang =>
-				`<link rel="alternate" hreflang="${lang.toLowerCase()}" href="${getAlternateURL(
-					{ product, paramLang: lang, isAmp },
-				)}" />`,
-		),
+		supportedLanguages
+			.map(
+				lang =>
+					`<link rel="alternate" hreflang="${getSEOLanguageLabel(
+						lang,
+					)}" href="${getURLSlugForEntity({
+						product,
+						paramLang: lang,
+						isAmp,
+					})}" />`,
+			)
+			.toArray(),
 	);
 
 	const { imageUploads: image } = product;
@@ -530,7 +545,7 @@ export const getProductMetaTags = ({ product, isAmp = false }) => {
 				'0',
 				'url',
 			])}?auto=compress&w=768&h=480&fit=min" />`,
-			`<meta property="og:image:type" content="${getCanonicalURL({
+			`<meta property="og:image:type" content="${getURLSlugForEntity({
 				product,
 				isAmp,
 			})}" />`,
@@ -939,13 +954,13 @@ export const getProductCashback = product => {
 	return null;
 };
 
-export const getExperiencePageUrl = ({ id, lang, query = '' }) => {
-	const langPrefix = lang ? `/${lang}` : '';
-	const routeWithId = `/tour/${id}`;
+export const getExperiencePageUrl = ({ id, lang = 'en', query = '' }) => {
+	const langPrefix = `/${lang}`;
+	const routeWithId = `/e-${id}`;
 	return `${langPrefix}${routeWithId}${query}`;
 };
 
 export const getExperienceLinkHref = lang => {
 	const langPrefix = lang ? `/[lang]` : '';
-	return `${langPrefix}/tour/[id]`;
+	return `${langPrefix}/e-[id]`;
 };

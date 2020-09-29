@@ -23,6 +23,7 @@ export class Category extends Record({
 	tags: null,
 	title: null,
 	urlSlug: null,
+	urlSlugs: null,
 }) {
 	public id: string;
 	public name: string;
@@ -46,6 +47,7 @@ export class Category extends Record({
 	public canonicalUrl?: string;
 	public language: string;
 	public supportedLanguages: List<string>;
+	public urlSlugs: Map<string, string>;
 
 	constructor(props) {
 		super(props);

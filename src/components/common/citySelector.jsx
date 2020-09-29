@@ -4,7 +4,12 @@ import Router from 'next/router';
 import Link from 'next/link';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
-import { getQueryObject, getWebPathString } from 'Utils/urlUtils';
+import {
+	getApiString,
+	getBaseUrl,
+	getQueryObject,
+	getWebPathString,
+} from 'Utils/urlUtils';
 import {
 	getCitiesMap,
 	getDiscoverableCityCodes,
@@ -37,13 +42,6 @@ class CitySelectorElements extends React.Component {
 		} = this.props;
 		const selectedCityCode = cityCodes.get(index);
 		onCitySelected(selectedCityCode);
-		if (!shallNotTransit && currentPage !== PAGE_TYPE.SEARCH) {
-			const langPrefix = paramLang ? `/${paramLang}` : '';
-			Router.push(
-				`${paramLang ? '/[lang]' : ''}/cities/[city]`,
-				`${langPrefix}/cities/${getWebPathString(selectedCityCode)}`,
-			);
-		}
 	};
 
 	getLocationSvg = () => (
@@ -61,25 +59,24 @@ class CitySelectorElements extends React.Component {
 		this.props.cityCodes
 			.map(cityCode => this.props.citiesMap.get(cityCode))
 			.map(city => {
-				const { cityCode, displayName } = city;
+				const { cityCode, displayName, urlSlugs } = city;
 				const { lang, location } = this.props;
 				const { q: searchQuery } = getQueryObject(location);
 				const langPrefix = lang ? `/${lang}` : '';
+				const currentLang = lang ? getApiString(lang) : 'EN';
+
 				const url = searchQuery
 					? `${langPrefix}/search?q=${getWebPathString(
 							searchQuery,
 					  )}&c=${getWebPathString(displayName.toLowerCase())}`
-					: `${langPrefix}/cities/${getWebPathString(cityCode)}/`;
+					: urlSlugs.get(currentLang);
+
 				const pagesHref = searchQuery
 					? `${lang ? '/[lang]' : ''}/search`
-					: `${lang ? '/[lang]' : ''}/cities/[city]`;
+					: `/[lang]/cities/[city]?city=${cityCode.toLowerCase()}&lang=${currentLang}`;
+
 				return (
-					<Link
-						key={cityCode}
-						prefetch={false}
-						href={pagesHref}
-						as={url}
-					>
+					<Link key={cityCode} as={url} href={pagesHref}>
 						<a className='block city-dropdown-link'>
 							{displayName}
 						</a>

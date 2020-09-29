@@ -14,7 +14,6 @@ import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCityCode,
 	getCategory as getCategoryfromCategoryUtils,
-	getCategoryUrl,
 	isSuperCategory as isSuperCategoryfromCategoryUtils,
 	getApiQuery,
 	getParams,
@@ -24,6 +23,7 @@ import {
 	getCategory as getCategoryfromStateUtils,
 } from 'Utils/stateUtils';
 import {
+	getApiString,
 	getCurrentUrl,
 	getLocationObjectFromRouter,
 	getQueryObject,
@@ -72,14 +72,16 @@ CategoryPage.getInitialProps = async ({
 	store,
 	query,
 	pathname,
+	ctx,
 	req,
 	asPath,
 	res,
 }) => {
 	const categoryId = query.id || query.categoryId;
-	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
+	const currentUrlPath = asPath.split('?')[0];
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const { href } = location;
+
+	const { lang } = query;
 	const params = query;
 	/* PrePush Server Functions */
 	if (categoryId) {
@@ -92,7 +94,6 @@ CategoryPage.getInitialProps = async ({
 		);
 	}
 	const cityCode = getCityCode({ store, location, params });
-	const currentBaseUrl = href;
 	const currentQuery = fromJS(getQueryObject(location));
 	if (categoryId) {
 		const category = getCategoryfromCategoryUtils({
@@ -100,6 +101,7 @@ CategoryPage.getInitialProps = async ({
 			location,
 			params,
 		});
+
 		if (!category) {
 			return renderError(res, 404);
 		}
@@ -115,19 +117,18 @@ CategoryPage.getInitialProps = async ({
 		const correctQueryString = getStringifiedQueryFromObject(
 			correctQuery.toJS(),
 		);
-		const correctBaseUrl = getCategoryUrl({
-			category,
-			paramLang: params.lang,
-		});
-		const correctUrl = `${getCategoryUrl({
-			category,
-			paramLang: params.lang,
-		})}${correctQueryString.length > 0 ? '?' : ''}${correctQueryString}`;
-		if (
-			currentBaseUrl !== encodeURI(correctBaseUrl) ||
-			correctQuery !== currentQuery
-		) {
-			redirectTo(res, correctUrl);
+
+		const apiLang = getApiString(lang);
+
+		const correctLangUrl = category.getIn(['urlSlugs', apiLang]);
+		const hasQueryString = correctQueryString.length > 0;
+		if (currentUrlPath !== correctLangUrl) {
+			redirectTo(
+				res,
+				`${correctLangUrl}${
+					hasQueryString ? '?' + correctQueryString : ''
+				}`,
+			);
 		}
 	}
 	await store.dispatch(fetchCities());
@@ -330,7 +331,7 @@ CategoryPage.getInitialProps = async ({
 			metaTags: getMetaTags({ store, params: query, location }),
 			isNoIndex: indexingInfo,
 			ampUrl: getAmpUrl({ store, params: query, location }),
-			currentUrl,
+			currentUrl: currentUrlPath,
 		},
 		prismicCategoryContent: {
 			slices,

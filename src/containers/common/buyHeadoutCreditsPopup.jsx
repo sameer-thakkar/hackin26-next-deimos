@@ -33,10 +33,7 @@ class BuyHeadoutCredits extends React.Component {
 		const isNonHeadoutWhitelabelHost = isNonHeadoutWhitelabel({ host });
 		const popupWasClosed = read(BUY_HEADOUT_POPUP.LOCAL_STORE_KEY);
 		const isHomePageOrCitiesPage =
-			pathname === '/cities/[city]' ||
-			pathname === '/[lang]/cities/[city]' ||
-			pathname === '/' ||
-			pathname === '/[lang]';
+			pathname === '/' || pathname === '/[lang]';
 		if (
 			isNonBookingPage &&
 			!isNonHeadoutWhitelabelHost &&

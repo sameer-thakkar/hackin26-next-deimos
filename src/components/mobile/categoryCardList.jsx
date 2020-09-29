@@ -9,7 +9,7 @@ const CategoryCardList = ({
 	showAll,
 	showCityName,
 	categoryMap,
-	paramLang,
+	paramLang = 'en',
 	showViewMore,
 	showMoreLink,
 	scrollable,
@@ -30,20 +30,22 @@ const CategoryCardList = ({
 	const cardsList = filteredCategoryIds
 		.slice(0, showMore ? categoryLimit - 1 : categoryLimit)
 		.map(id => categoryMap.get(id));
-	const categoryCards = cardsList.map((category, index) => (
-		<CategoryCard
-			title={category.get('displayName')}
-			imageURL={category.get('cardImageUrl')}
-			key={index}
-			cityName={category.get('cityName')}
-			showCityName={showCityName}
-			svg={category.get('svg')}
-			clickUrl={getCategoryUrl({ category, paramLang })}
-			clickUrlHref={`${
-				paramLang ? '/[lang]' : ''
-			}/category/[id]/[...slug]`}
-		/>
-	));
+	const categoryCards = cardsList.map((category, index) => {
+		return (
+			<CategoryCard
+				title={category.get('displayName')}
+				imageURL={category.get('cardImageUrl')}
+				key={index}
+				cityName={category.get('cityName')}
+				showCityName={showCityName}
+				svg={category.get('svg')}
+				clickUrl={getCategoryUrl({ category, paramLang })}
+				clickUrlHref={`/[lang]/category/[id]/?id=${category.get(
+					'id',
+				)}&lang=${paramLang}`}
+			/>
+		);
+	});
 	let showMoreCard = null;
 	if (showMore) {
 		const category = categoryMap.get(
@@ -57,13 +59,10 @@ const CategoryCardList = ({
 				cityName={cityName}
 				showCityName={showCityName}
 				svg={svg}
-				clickUrl={
-					showMoreLink ||
-					`${
-						paramLang ? `/${paramLang}` : ''
-					}/categories/${getWebPathString(cityCode)}`
-				}
-				clickUrlHref={`${paramLang ? '/[lang]' : ''}/categories/[city]`}
+				clickUrl={getCategoryUrl({ category, paramLang })}
+				clickUrlHref={`/[lang]/category/[id]/?id=${category.get(
+					'id',
+				)}&lang=${paramLang}`}
 				moreText={`+${
 					filteredCategoryIds.size - categoryLimit + 1
 				} more`}

@@ -4,7 +4,7 @@ import { renderError } from 'Server/errors';
 import { getProduct } from 'Utils/stateUtils';
 import {
 	getProductPageTitle,
-	getCanonicalURL,
+	getURLSlugForEntity,
 	getProductMetaDescription,
 } from 'Utils/productUtils';
 import {
@@ -77,7 +77,7 @@ export const getBookingFlowRoute = ({
 	source,
 	isDiscountedFutures,
 }) => {
-	const langPrefix = lang ? '/[lang]' : '';
+	const langPrefix = lang && lang !== 'en' ? '/[lang]' : '';
 	const isPostCheckoutStage = POST_CHECKOUT_STAGES.includes(stage);
 	const routeWithId = !isPostCheckoutStage ? `/book/[id]` : '';
 	const flowStage = isPostCheckoutStage
@@ -122,7 +122,7 @@ export const getBookingFlowUrl = ({
 	source,
 	isDiscountedFutures,
 }) => {
-	const langPrefix = lang ? `/${lang}` : '';
+	const langPrefix = lang && lang !== 'en' ? `/${lang}` : '';
 	const routeWithId = !POST_CHECKOUT_STAGES.includes(stage)
 		? `/book/${id}`
 		: '';
@@ -233,8 +233,9 @@ export const bookingFlowReplace = ({
 	Router.replace(newRoute, newUrl);
 };
 
-export const isBookingStageValid = stage =>
-	stage && Object.values(BOOKING_FLOW_STAGE).includes(stage);
+export const isBookingStageValid = stage => {
+	return stage && Object.values(BOOKING_FLOW_STAGE).includes(stage);
+};
 
 export const doesStageHaveASecureLink = stage =>
 	POST_CHECKOUT_STAGES.includes(stage);
@@ -252,11 +253,12 @@ export const getCurrentBookingStage = location => {
 	}
 	const pathArray = pathname.split('/');
 	let stage =
-		doesStageHaveASecureLink(pathArray[pathArray.length - 2]) ||
+		doesStageHaveASecureLink(pathArray[pathArray.length - 1]) ||
 		pathArray.includes(BOOKING_FLOW_SUBSTAGE.PAX) ||
 		pathArray.includes(BOOKING_FLOW_SUBSTAGE.TIME)
-			? pathArray[pathArray.length - 2]
-			: pathArray[pathArray.length - 1];
+			? pathArray[pathArray.length - 3]
+			: pathArray[pathArray.length - 2];
+
 	return isBookingStageValid(stage) ? stage : '';
 };
 
@@ -326,7 +328,7 @@ export const getTitle = ({ store, params }) => {
 };
 
 export const getCanonicalUrl = ({ store, params }) => {
-	getCanonicalURL({
+	getURLSlugForEntity({
 		product: getProduct(store.getState(), params.id),
 		paramLang: params.lang,
 	});
@@ -736,7 +738,7 @@ export const getRoutingInfo = (
 		flowStage = getMobileFlowStage(flowType, validSelectionInfo, booking);
 	}
 	const { lang, date, time, variantId } = validSelectionInfo;
-	const langPrefix = lang ? `/${lang}` : '';
+	const langPrefix = lang && lang !== 'en' ? `/${lang}` : '';
 	return {
 		route: getBookingFlowRoute({ lang, stage: flowStage }),
 		pathname: `${langPrefix}/book/${id}/${flowStage}`,

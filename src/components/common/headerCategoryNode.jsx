@@ -28,13 +28,15 @@ class HeaderCategoryNode extends React.PureComponent {
 	getSubCategories() {
 		const { leafCategories, paramLang, hideLeaves } = this.props;
 		if (hideLeaves) return null;
-		return leafCategories.map((d, i) => (
+		return leafCategories.map((leafCategory, i) => (
 			<HeaderCategoryLeaf
-				to={getCategoryUrl({ category: d, paramLang })}
+				to={getCategoryUrl({ category: leafCategory, paramLang })}
 				key={i}
-				href={`${paramLang ? '/[lang]' : ''}/category/[id]/[...slug]`}
+				href={`/[lang]/category/[id]/?id=${leafCategory.get(
+					'id',
+				)}&lang=${this.props.paramLang}`}
 				rel='nofollow'
-				displayName={d.get('displayName')}
+				displayName={leafCategory.get('displayName')}
 			/>
 		));
 	}
@@ -53,9 +55,9 @@ class HeaderCategoryNode extends React.PureComponent {
 			viewMore = (
 				<Link
 					as={categoryLink}
-					href={`${
-						paramLang ? '/[lang]' : ''
-					}/category/[id]/[...slug]`}
+					href={`/[lang]/category/[id]/?id=${nodeCategory.get(
+						'id',
+					)}&lang=${paramLang || 'en'}`}
 				>
 					<a className='view-more' rel='nofollow'>
 						+{moreCount} more
@@ -67,10 +69,10 @@ class HeaderCategoryNode extends React.PureComponent {
 			<Conditional if={categoryLink}>
 				<div className='node'>
 					<Link
-						href={`${
-							paramLang ? '/[lang]' : ''
-						}/category/[id]/[...slug]`}
 						as={categoryLink}
+						href={`/[lang]/category/[id]/?id=${nodeCategory.get(
+							'id',
+						)}&lang=${paramLang || 'en'} `}
 					>
 						<a className='node-link' rel='nofollow'>
 							<span>{displayName}</span>

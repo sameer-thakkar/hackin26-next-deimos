@@ -6,6 +6,7 @@ import HeaderCategoryNode from 'Components/common/headerCategoryNode';
 import HeaderCategoryLeaf from 'Components/common/headerCategoryLeaf';
 import { getCategoryUrl } from 'Utils/categoryUtils';
 import { getCategoryMap } from 'Utils/stateUtils';
+import ViewAllProducts from 'Components/common/viewAllProducts';
 
 /**
  * @TODO - Rewrite this component.
@@ -216,9 +217,9 @@ export class HeaderCategoriesElements extends React.PureComponent {
 					category: props.nodeCategory,
 					paramLang: this.props.paramLang,
 				})}
-				href={`${
-					this.props.paramLang ? '/[lang]' : ''
-				}/category/[id]/[...slug]`}
+				href={`/[lang]/category/[id]/?id=${props.nodeCategory.get(
+					'id',
+				)}&lang=${this.props.paramLang}`}
 				key={props.key}
 			/>,
 		);

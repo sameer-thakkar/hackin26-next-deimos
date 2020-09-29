@@ -1,4 +1,4 @@
-import { getApiString, getBaseUrl, getWebPathString } from './urlUtils';
+import { getApiString, getBaseUrl, getSEOLanguageLabel} from './urlUtils';
 import { getHost, getCitiesMap } from './stateUtils';
 import { fetchCities } from 'Thunks/city';
 import { renderError } from 'Server/errors';
@@ -32,9 +32,13 @@ const getMetaDescription = ({ store }) => {
 	return `Discover the best things to do in ${cityName} with Headout. Book your ${cityName} tours & tickets online with our best price guarantee for a hassle free experience.`;
 };
 
-const getCanonicalUrl = ({ params: { lang, city } }) => {
-	const langPrefix = lang && lang.toUpperCase() !== 'EN' ? `/${lang}` : ``;
-	return `${getBaseUrl()}${langPrefix}/cities/${getWebPathString(city)}`;
+const getCanonicalUrl = ({ store, params: { lang } }) => {
+	const currentCityCode = store.getState().getIn(['city', 'currentCityCode']);
+	const apiLang = getApiString(lang);
+	const urlSlug = store
+		.getState()
+		.getIn(['city', 'citiesMap', currentCityCode, 'urlSlugs', apiLang]);
+	return urlSlug;
 };
 
 const prePush = ({ store, params }) =>
@@ -53,20 +57,24 @@ const prePush = ({ store, params }) =>
 		return Promise.resolve();
 	});
 
-const getMetaTags = ({ params }) => {
+const getMetaTags = ({ store }) => {
 	const tags = ACTIVE_LANGUAGE_CODES.map(lang => {
 		return {
 			rel: 'alternate',
-			hreflang: lang.toLowerCase(),
-			href: `${getBaseUrl()}${
-				lang.toLowerCase() !== 'en' ? `/${lang}` : ``
-			}/cities/${getWebPathString(params.city)}`,
+			hreflang: getSEOLanguageLabel(lang),
+			href: `${getBaseUrl()}${getCanonicalUrl({
+				store,
+				params: { lang },
+			})}`,
 		};
 	});
 	tags.push({
 		rel: 'alternate',
 		hreflang: 'x-default',
-		href: `${getBaseUrl()}/cities/${getWebPathString(params.city)}`,
+		href: `${getBaseUrl()}/${getCanonicalUrl({
+			store,
+			params: { lang: 'en' },
+		})}`,
 	});
 	return tags;
 };

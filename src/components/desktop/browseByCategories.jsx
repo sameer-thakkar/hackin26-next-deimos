@@ -51,9 +51,9 @@ class BrowseByCategories extends React.Component {
 					const { id, childrenIds, displayName } = d;
 					return (
 						<Link
-							href={`${
-								paramLang ? '/[lang]' : ''
-							}/category/[id]/[...slug]`}
+							href={`/[lang]/category/[id]/?id=${d.get(
+								'id',
+							)}&lang=${paramLang}`}
 							as={getCategoryUrl({
 								category: d,
 								paramLang,

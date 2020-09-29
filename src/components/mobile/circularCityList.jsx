@@ -7,6 +7,7 @@ import {
 	getCityImage,
 	getCityUrl,
 	getCity,
+	getCityPageHref,
 } from 'Utils/cityUtils';
 import Conditional from '../common/conditional';
 import { strings } from 'Constants/strings';
@@ -44,7 +45,10 @@ const CircularCityList = ({
 						city: getCity(citiesMap, cityCode),
 						paramLang,
 					})}
-					hrefPage={`${paramLang ? '/[lang]' : ''}/cities/[city]`}
+					hrefPage={getCityPageHref({
+						city: getCity(citiesMap, cityCode),
+						paramLang,
+					})}
 					renderImageInServer={index < (imagesInView || 0)}
 				/>
 			))}
