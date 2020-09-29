@@ -70,10 +70,12 @@ import {
 	hasValidTimeUnderVariant,
 	getFirstAvailableTimeInVariant,
 	getDiscountedFuturesTours,
+	hasValidPricingInLimitedInventoryData,
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { takeOutKeys } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { isDateParamsWithinRange } from 'Utils/dateUtils';
 
 const getSelectionInfoFromUrl = location => ({
 	dateFromUrl: getDateFromUrl(location),
@@ -158,17 +160,19 @@ BookingFlow.getInitialProps = async ctx => {
 						lang,
 						// when no date has been requested for (eg. MB flows)
 						// fetch limited inventory to fasten ssr
-						inventoryDateLimit: !dateFromUrl,
+						inventoryDateLimit:
+							!dateFromUrl ||
+							(dateFromUrl &&
+								isDateParamsWithinRange(8, dateFromUrl)),
 					}),
 				),
 			]);
 			pricing = getPricing(store.getState(), id);
 			// Check for the relevant data in the store for the requested date params
 			if (
-				dateFromUrl &&
-				!hasValidDate(pricing, dateFromUrl)
-				// [TODO] @tarik: create this function ⬇️ or use one if exists:
-				// || (!dateFromUrl && !hasValidPricingInLimitedInventoryData())
+				(dateFromUrl && !hasValidDate(pricing, dateFromUrl)) ||
+				(!dateFromUrl &&
+					!hasValidPricingInLimitedInventoryData(pricing))
 			) {
 				await Promise.all([
 					store.dispatch(
