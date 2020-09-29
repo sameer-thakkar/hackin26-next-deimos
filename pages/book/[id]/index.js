@@ -8,7 +8,11 @@ import BookingFlowData from 'Containers/common/bookingFlowData';
 import BookingFlowRoute from 'Containers/common/bookingFlowRoute';
 
 /* Constants */
-import { BOOKING_FLOW_TYPE, PAGE_TYPE } from 'Constants/constants';
+import {
+	BOOKING_FLOW_TYPE,
+	DAYS_FOR_LIMITED_INVENTORY_CALL,
+	PAGE_TYPE,
+} from 'Constants/constants';
 
 /* Redux Store/Thunks/Actions */
 import { fetchCities } from 'Thunks/city';
@@ -132,7 +136,7 @@ BookingFlow.getInitialProps = async ctx => {
 		sourcePiidFromUrl,
 		isDiscountedFutures,
 	} = getSelectionInfoFromUrl(location);
-	let pricing = getPricing(store.getState(), id);
+	let pricing;
 	if (isServer) {
 		await Promise.all([
 			store.dispatch(fetchProduct({ id, lang, req })),
@@ -163,7 +167,10 @@ BookingFlow.getInitialProps = async ctx => {
 						inventoryDateLimit:
 							!dateFromUrl ||
 							(dateFromUrl &&
-								isDateParamsWithinRange(8, dateFromUrl)),
+								isDateParamsWithinRange(
+									DAYS_FOR_LIMITED_INVENTORY_CALL,
+									dateFromUrl,
+								)),
 					}),
 				),
 			]);

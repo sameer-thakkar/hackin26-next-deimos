@@ -15,6 +15,7 @@ import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
 } from 'Utils/fetchUtils';
+import { DAYS_FOR_LIMITED_INVENTORY_CALL } from 'Constants/constants';
 
 export const fetchPricing = ({
 	productId,
@@ -32,7 +33,10 @@ export const fetchPricing = ({
 	);
 	const inventoryTimeZone = getCurrentCityTimeZone(getState());
 	// 8 days so that in the UI "more dates" button shows up after server render
-	const daysParam = isServer() && inventoryDateLimit ? '&for-days=8' : '';
+	const daysParam =
+		isServer() && inventoryDateLimit
+			? `&for-days=${DAYS_FOR_LIMITED_INVENTORY_CALL}`
+			: '';
 	const discountedFuturesParams = '&include-discounted-futures=true';
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
