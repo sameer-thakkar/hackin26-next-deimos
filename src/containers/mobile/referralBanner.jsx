@@ -7,6 +7,8 @@ import EmbedSVG from 'Components/common/embedSVG';
 import LoginWrapper from 'Components/common/loginWrapper';
 import Conditional from 'Components/common/conditional';
 import { getUser } from 'Utils/stateUtils';
+import { strings } from 'Constants/strings';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 class ReferralBannerElements extends React.Component {
 	static propTypes = {
@@ -110,18 +112,28 @@ class ReferralBannerElements extends React.Component {
 					<div className='banner-container'>
 						{typePrimary ? (
 							<div className='banner-text-container core-text-header'>
-								<span className='banner-text'>
+								<LSpan className='banner-text'>
 									{isCashback
-										? `Hey, your ${credit} is waiting for you`
-										: 'Sorry, our referral program is currently offline. We will be back soon.'}
-								</span>
+										? strings.formatString(
+												strings.REFERRAL_PAGE.BANNER
+													.BANNER_CENTER.TITLE
+													.DEFAULT,
+												credit,
+										  )
+										: strings.REFERRAL_PAGE.BANNER
+												.BANNER_CENTER.TITLE.OFFLINE}
+								</LSpan>
 							</div>
 						) : (
 							<div className='banner-text-container'>
 								<Conditional if={isCashback}>
-									<span className='banner-text core-text-header'>
-										Get {credit} Headout credit
-									</span>
+									<LSpan className='banner-text core-text-header'>
+										{strings.formatString(
+											strings.REFERRAL_PAGE.BANNER
+												.BANNER_LEFT.TITLE,
+											credit,
+										)}
+									</LSpan>
 								</Conditional>
 								{isCashback ? this.showButton() : null}
 							</div>
@@ -143,28 +155,50 @@ class ReferralBannerElements extends React.Component {
 						</Conditional>
 						<div className='primary-banner-container'>
 							<div className='primary-text-container'>
-								<span className='primary-text'>
+								<LSpan className='primary-text'>
 									{isCashback
-										? 'You can use your credit to discover and book amazing tours, activities and experiences.'
-										: 'However, you can still discover and book amazing tours, activities and experiences.'}
-								</span>
+										? strings.REFERRAL_PAGE.BANNER
+												.BANNER_CENTER.SUB_TEXT.DEFAULT
+										: strings.REFERRAL_PAGE.BANNER
+												.BANNER_CENTER.SUB_TEXT.OFFLINE}
+								</LSpan>
 							</div>
 							{isCashback ? this.showButton() : null}
 							<div className='column-info-wrapper'>
 								<div className='column-info-container'>
 									<div className='column-info-h'>
-										5 Million +
+										<LSpan>
+											{
+												strings.REFERRAL_PAGE.BANNER
+													.CUSTOMERS.START
+											}
+										</LSpan>
 									</div>
 									<div className='column-info-c'>
-										have joined us
+										<LSpan>
+											{
+												strings.REFERRAL_PAGE.BANNER
+													.CUSTOMERS.END
+											}
+										</LSpan>
 									</div>
 								</div>
 								<div className='column-info-container'>
 									<div className='column-info-h'>
-										10+ Thousand
+										<LSpan>
+											{
+												strings.REFERRAL_PAGE.BANNER
+													.EXPERIENCES.START
+											}
+										</LSpan>
 									</div>
 									<div className='column-info-c'>
-										experiences to explore
+										<LSpan>
+											{
+												strings.REFERRAL_PAGE.BANNER
+													.EXPERIENCES.END
+											}
+										</LSpan>
 									</div>
 								</div>
 							</div>

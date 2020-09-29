@@ -7,6 +7,8 @@ import Conditional from 'Components/common/conditional';
 import LoginWrapper from 'Components/common/loginWrapper';
 import { getUser } from 'Utils/stateUtils';
 import Svg from 'Static/svg/rc-invite.svg';
+import { strings } from 'Constants/strings';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 class ReferralBannerElements extends React.Component {
 	static propTypes = {
@@ -35,18 +37,25 @@ class ReferralBannerElements extends React.Component {
 				<div className='banner-text-container'>
 					<div className='banner-text-body-center'>
 						<div className='core-text-header'>
-							<span className='banner-text-h'>
+							<LSpan className='banner-text-h'>
 								{isCashback
-									? `Hey, your ${credit} is waiting for you`
-									: 'Sorry, our referral program is currently offline. We will be back soon.'}
-							</span>
+									? strings.formatString(
+											strings.REFERRAL_PAGE.BANNER
+												.BANNER_CENTER.TITLE.DEFAULT,
+											credit,
+									  )
+									: strings.REFERRAL_PAGE.BANNER.BANNER_CENTER
+											.TITLE.OFFLINE}
+							</LSpan>
 						</div>
 						<div className='banner-text-body'>
-							<span className='banner-text-s'>
+							<LSpan className='banner-text-s'>
 								{isCashback
-									? 'You can use your credit to discover and book amazing tours, activities and experiences.'
-									: 'However, you can still discover and book amazing tours, activities and experiences.'}
-							</span>
+									? strings.REFERRAL_PAGE.BANNER.BANNER_CENTER
+											.SUB_TEXT.DEFAULT
+									: strings.REFERRAL_PAGE.BANNER.BANNER_CENTER
+											.SUB_TEXT.OFFLINE}
+							</LSpan>
 						</div>
 					</div>
 				</div>
@@ -55,21 +64,24 @@ class ReferralBannerElements extends React.Component {
 		return (
 			<div className='banner-text-container'>
 				<div className='banner-text-body-left'>
-					<span className='banner-text-s'>
-						Bored during the weekend?
-					</span>
+					<LSpan className='banner-text-s'>
+						{strings.REFERRAL_PAGE.BANNER.BANNER_LEFT.SUB_TEXT_1}
+					</LSpan>
 				</div>
 				{isCashback ? (
 					<div className='banner-text-body-left'>
-						<span className='core-text-header banner-text-m'>
-							Get {credit} Headout credit
-						</span>
+						<LSpan className='core-text-header banner-text-m'>
+							{strings.formatString(
+								strings.REFERRAL_PAGE.BANNER.BANNER_LEFT.TITLE,
+								credit,
+							)}
+						</LSpan>
 					</div>
 				) : null}
 				<div className='banner-text-body-left'>
-					<span className='banner-text-s'>
-						Headout to discover the new you!
-					</span>
+					<LSpan className='banner-text-s'>
+						{strings.REFERRAL_PAGE.BANNER.BANNER_LEFT.SUB_TEXT_2}
+					</LSpan>
 				</div>
 			</div>
 		);

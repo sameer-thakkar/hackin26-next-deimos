@@ -1528,4 +1528,105 @@ export const DE = {
 		},
 	},
 	CBB_BOOK_NOW: 'Jetzt buchen',
+	REFERRAL_PAGE: {
+		GET_INSPIRED_SECTION: {
+			TITLE:
+				'Lassen Sie sich von weiteren tollen Headout-Erlebnissen inspirieren',
+			TITLE_MOBILE: 'Inspirationen',
+		},
+		CITY_CARDS_SECTION: {
+			TITLE: 'Finden Sie Headout in 14 Städten',
+		},
+		BANNER: {
+			BANNER_CENTER: {
+				TITLE: {
+					DEFAULT: 'Ihre {0} warten auf Sie',
+					OFFLINE:
+						'Unser Empfehlungsprogramm ist derzeit leider offline. Wir sind bald wieder für Sie da.',
+				},
+				SUB_TEXT: {
+					DEFAULT:
+						'Mit Ihren Credits können Sie unglaubliche Touren, Aktivitäten und Erlebnisse entdecken und buchen.',
+					OFFLINE:
+						'Allerdings können Sie trotzdem tolle Touren, Aktivitäten sowie Erlebnisse entdecken und buchen.',
+				},
+			},
+			BANNER_LEFT: {
+				TITLE: 'Holen Sie sich {0} Headout Credits',
+				SUB_TEXT_1: 'Langeweile am Wochenende?',
+				SUB_TEXT_2: 'Erleben Sie die Welt mit Headout!',
+			},
+			CUSTOMERS: {
+				START: 'Über 5 Millionen',
+				END: 'Nutzer',
+			},
+			EXPERIENCES: {
+				START: 'Über 10.000',
+				END: 'Erlebnisse',
+			},
+		},
+		HEADOUT_DESCRIPTION: {
+			TITLE: 'Headout bietet:',
+			PITCH_1: {
+				TEXT: 'eine {0} Plattform mit {1} Nutzern pro Monat',
+				SPECIAL_TEXT_0: 'zuverlässige',
+				SPECIAL_TEXT_1: 'über 100.000',
+			},
+			PITCH_2: {
+				TEXT: 'mehr {0} für weniger Geld',
+				SPECIAL_TEXT_0: 'Spaß',
+			},
+			PITCH_3: {
+				TEXT: 'zahlreiche Aktivitäten und sogar {0}',
+				SPECIAL_TEXT_0: 'Last-Minute-Erlebnisse',
+			},
+			PITCH_4: {
+				TEXT: 'einen Weg, um {0} Erlebnisse zu {1}',
+				SPECIAL_TEXT_0: 'über 10.000',
+				SPECIAL_TEXT_1: 'entdecken',
+			},
+		},
+		HEADOUT_REVIEW: {
+			SECTION_TITLE: 'Was andere Nutzer über uns sagen',
+			USER_REVIEWS: [
+				{
+					TITLE: 'Geniales Erlebnis – unschlagbarer Preis',
+					CONTENT:
+						'Unser Wüstenfahrer war total freundlich und informativ. Insgesamt ein echt gutes Erlebnis, das ich jedem empfehlen würde, der in Dubai Urlaub macht!',
+				},
+				{
+					TITLE: 'Toller Kundenservice',
+					CONTENT:
+						'Die Dame von Headout war pünktlich um 19:30 Uhr da. Unsere Sitzplätze waren super. Alles lief reibungslos ab – von Anfang bis Ende! Ich würde Headout definitiv allen meinen Freunden empfehlen!',
+				},
+				{
+					TITLE: 'Lohnt sich auf jeden Fall',
+					CONTENT:
+						'Wir standen über eine Stunden bei den Katakomben von Paris an und es ging kaum voran. Noch in der Warteschlange haben wir Tickets von Headout gekauft, die Tickets dann um die Ecke abgeholt und sind direkt in die Katakomben reinspaziert. Wir konnten so UNHEIMLICH viel Zeit sparen.',
+				},
+			],
+		},
+		REASONS_WHY: {
+			SECTION_TITLE:
+				'Noch nicht überzeugt? Hier sind 3 gute Gründe, die für Headout sprechen:',
+			PRICE_GUARANTEE: {
+				TITLE: 'Bestpreisgarantie',
+				DESCRIPTION:
+					'Genießen Sie exklusiven Zugang zu den niedrigsten Preisen für Last-Minute-Angebote.',
+			},
+			EXPERIENCES: {
+				TITLE: 'Exclusive Erlebnisse',
+				DESCRIPTION:
+					'Von Geheimtipps bis zu beliebten Hotspots – entdecken Sie die besten Attraktionen.',
+			},
+			HELP: {
+				TITLE: '24-Stunden Support',
+				DESCRIPTION:
+					'Haben Sie Fragen? Lokale Experten sind jederzeit und überall im Live-Chat erreichbar.',
+			},
+		},
+		REVIEW_CARD: {
+			READ_MORE: 'Weiterlesen',
+		},
+	},
 };
