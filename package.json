@@ -5,17 +5,17 @@
 	"license": "UNLICENSED",
 	"scripts": {
 		"dev": "NODE_TLS_REJECT_UNAUTHORIZED=0 next dev -p 4000",
-		"build": "node src/utils/buildNonAmpCss.js && NODE_OPTIONS=--max-old-space-size=4096 next build",
+		"build": "yarn buildCss:nonAmp && NODE_OPTIONS=--max-old-space-size=4096 next build",
 		"start": "node server.js",
-		"test": "node --version",
 		"analyze": "cross-env ANALYZE=true next build",
 		"analyze:server": "cross-env BUNDLE_ANALYZE=server next build",
 		"analyze:browser": "cross-env BUNDLE_ANALYZE=browser next build",
 		"performanceChecks:prod": "NODE_ENV=production lhci autorun",
 		"performanceChecks:test": "NODE_ENV=test lhci autorun",
 		"performanceChecks:stage": "NODE_ENV=stage lhci autorun",
-		"build-amp-css": "node src/utils/buildAmpCss.js",
-		"build-nonamp-css": "node src/utils/buildNonAmpCss.js"
+		"buildCss:amp": "node src/utils/buildAmpCss.js",
+		"buildCss:nonAmp": "node src/utils/buildNonAmpCss.js",
+		"commit": "cz"
 	},
 	"husky": {
 		"hooks": {
@@ -111,6 +111,7 @@
 		"@commitlint/config-conventional": "^9.0.1",
 		"@fullhuman/postcss-purgecss": "^2.3.0",
 		"@lhci/cli": "^0.4.1",
+		"@regalstreak/conventional-release-notes": "^1.1.0",
 		"@types/node": "^12.7.8",
 		"@types/react": "^16.8.0",
 		"@types/styled-components": "^5.1.0",
@@ -119,9 +120,10 @@
 		"babel-plugin-inline-react-svg": "^1.1.0",
 		"babel-plugin-module-resolver": "^3.2.0",
 		"babel-plugin-styled-components": "^1.10.7",
-		"commitizen": "^4.0.4",
+		"commitizen": "^4.2.1",
 		"cross-env": "^7.0.2",
 		"cssnano": "^4.1.10",
+		"cz-conventional-changelog": "3.3.0",
 		"eslint": "^6.8.0",
 		"eslint-config-prettier": "^6.11.0",
 		"eslint-plugin-jsx-a11y": "^6.2.3",
@@ -134,7 +136,13 @@
 		"prettier": "^2.0.5",
 		"purify-css": "^1.2.5",
 		"raw-loader": "^4.0.1",
+		"semantic-release": "^17.1.2",
 		"typescript": "^3.9.3",
 		"webpack-stats-plugin": "^0.3.2"
+	},
+	"config": {
+		"commitizen": {
+			"path": "./node_modules/cz-conventional-changelog"
+		}
 	}
 }
