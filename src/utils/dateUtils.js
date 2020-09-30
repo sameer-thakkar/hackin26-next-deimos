@@ -179,3 +179,9 @@ export const datetimeStrToTimezone = ({
 export const getDateAfterXDays = days => {
 	return format(moment().add(days, 'days'), 'mmmm d, yyyy');
 };
+
+export const isDateParamsWithinRange = (daysRange, dateString) => {
+	const givenDateObj = moment(dateString, 'YYYY-MM-DD');
+	const currentDay = moment().startOf('day');
+	return moment.duration(givenDateObj.diff(currentDay)).asDays() >= daysRange;
+};

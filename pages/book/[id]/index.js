@@ -8,7 +8,11 @@ import BookingFlowData from 'Containers/common/bookingFlowData';
 import BookingFlowRoute from 'Containers/common/bookingFlowRoute';
 
 /* Constants */
-import { BOOKING_FLOW_TYPE, PAGE_TYPE } from 'Constants/constants';
+import {
+	BOOKING_FLOW_TYPE,
+	INITIAL_INVENTORY_DATE_RANGE,
+	PAGE_TYPE,
+} from 'Constants/constants';
 
 /* Redux Store/Thunks/Actions */
 import { fetchCities } from 'Thunks/city';
@@ -70,10 +74,12 @@ import {
 	hasValidTimeUnderVariant,
 	getFirstAvailableTimeInVariant,
 	getDiscountedFuturesTours,
+	hasValidPricingInLimitedInventoryData,
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { takeOutKeys } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { isDateParamsWithinRange } from 'Utils/dateUtils';
 
 const getSelectionInfoFromUrl = location => ({
 	dateFromUrl: getDateFromUrl(location),
@@ -121,6 +127,16 @@ BookingFlow.getInitialProps = async ctx => {
 	 * Data required by all the components in booking flow
 	 *
 	 */
+	const location = getLocationObjectFromRouter(query, pathname, asPath);
+	const {
+		dateFromUrl,
+		timeFromUrl,
+		variantFromUrl,
+		paxFromUrl,
+		sourcePiidFromUrl,
+		isDiscountedFutures,
+	} = getSelectionInfoFromUrl(location);
+	let pricing;
 	if (isServer) {
 		await Promise.all([
 			store.dispatch(fetchProduct({ id, lang, req })),
@@ -142,8 +158,38 @@ BookingFlow.getInitialProps = async ctx => {
 		);
 		if (!isDigitalExperienceCity) {
 			await Promise.all([
-				store.dispatch(fetchPricing({ productId: id, lang })),
+				store.dispatch(
+					fetchPricing({
+						productId: id,
+						lang,
+						// when no date has been requested for (eg. MB flows)
+						// fetch limited inventory to fasten ssr
+						inventoryDateLimit:
+							!dateFromUrl ||
+							(dateFromUrl &&
+								isDateParamsWithinRange(
+									INITIAL_INVENTORY_DATE_RANGE,
+									dateFromUrl,
+								)),
+					}),
+				),
 			]);
+			pricing = getPricing(store.getState(), id);
+			// Check for the relevant data in the store for the requested date params
+			if (
+				(dateFromUrl && !hasValidDate(pricing, dateFromUrl)) ||
+				(!dateFromUrl &&
+					!hasValidPricingInLimitedInventoryData(pricing))
+			) {
+				await Promise.all([
+					store.dispatch(
+						fetchPricing({
+							productId: id,
+							lang,
+						}),
+					),
+				]);
+			}
 		}
 	}
 
@@ -170,10 +216,9 @@ BookingFlow.getInitialProps = async ctx => {
 	// All data variable required for routing
 	let calculatedLocationFromQuery = null;
 	let errorMessageToShow = null;
-	const pricing = getPricing(store.getState(), id);
+	pricing = getPricing(store.getState(), id);
 	const booking = getBooking(store.getState(), id);
 	const product = getProduct(store.getState(), id);
-	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const onDateChange = ({ id, date }) =>
 		store.dispatch(setBookingDate({ id, date }, false));
 	const onTimeChange = ({ id, time }) =>
@@ -205,14 +250,7 @@ BookingFlow.getInitialProps = async ctx => {
 		store.dispatch(setProductTypeAsDiscountedFuture());
 	const onSetSingleVariantDiscountedFutures = () =>
 		store.dispatch(setProductTypeAsSingleVariantDiscountedFuture());
-	const {
-		dateFromUrl,
-		timeFromUrl,
-		variantFromUrl,
-		paxFromUrl,
-		sourcePiidFromUrl,
-		isDiscountedFutures,
-	} = getSelectionInfoFromUrl(location);
+
 	// Discounted Futures
 	let isSingleVariantDiscountedFutures = false;
 	let discountedFuturesTours;
