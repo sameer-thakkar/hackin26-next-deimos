@@ -10,7 +10,7 @@ import BookingFlowRoute from 'Containers/common/bookingFlowRoute';
 /* Constants */
 import {
 	BOOKING_FLOW_TYPE,
-	DAYS_FOR_LIMITED_INVENTORY_CALL,
+	INITIAL_INVENTORY_DATE_RANGE,
 	PAGE_TYPE,
 } from 'Constants/constants';
 
@@ -168,7 +168,7 @@ BookingFlow.getInitialProps = async ctx => {
 							!dateFromUrl ||
 							(dateFromUrl &&
 								isDateParamsWithinRange(
-									DAYS_FOR_LIMITED_INVENTORY_CALL,
+									INITIAL_INVENTORY_DATE_RANGE,
 									dateFromUrl,
 								)),
 					}),
