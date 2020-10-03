@@ -1023,3 +1023,8 @@ export const getValidPax = (
 	}
 	return null;
 };
+
+export const hasValidPricingInLimitedInventoryData = pricing => {
+	const availableDatesinStore = getAvailableDates(pricing);
+	return availableDatesinStore.size > 0;
+};

@@ -62,7 +62,7 @@ const getMetaTags = ({ store }) => {
 		return {
 			rel: 'alternate',
 			hreflang: getSEOLanguageLabel(lang),
-			href: `${getBaseUrl()}/${getCanonicalUrl({
+			href: `${getBaseUrl()}${getCanonicalUrl({
 				store,
 				params: { lang },
 			})}`,

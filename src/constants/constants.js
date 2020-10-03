@@ -1548,3 +1548,5 @@ export const GTM_AMP_PREVIEW_PROD = 'env-1';
 export const GTM_AMP_PREVIEW_DEV = 'env-3';
 
 export const BARCELONA_PASS_URL = 'https://www.barcelonapass.com/';
+
+export const INITIAL_INVENTORY_DATE_RANGE = 8;

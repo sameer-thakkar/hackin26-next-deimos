@@ -15,6 +15,7 @@ import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
 } from 'Utils/fetchUtils';
+import { INITIAL_INVENTORY_DATE_RANGE } from 'Constants/constants';
 
 export const fetchPricing = ({
 	productId,
@@ -31,7 +32,11 @@ export const fetchPricing = ({
 		getState(),
 	);
 	const inventoryTimeZone = getCurrentCityTimeZone(getState());
-	const daysParam = isServer() && inventoryDateLimit ? '&for-days=7' : '';
+	// 8 days so that in the UI "more dates" button shows up after server render
+	const daysParam =
+		isServer() && inventoryDateLimit
+			? `&for-days=${INITIAL_INVENTORY_DATE_RANGE}`
+			: '';
 	const discountedFuturesParams = '&include-discounted-futures=true';
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),

@@ -1,14 +1,8 @@
 import { fromJS, List, Map } from 'immutable';
 import { pricingActions } from 'Actions/pricing';
 import Pricing from 'Models/pricing';
-import { PricingStore } from 'Models/store/pricing';
 import { ActionTypes } from 'Actions/actions';
 import { toLocalDateTime } from 'Utils/dateUtils';
-
-const initialState = new PricingStore({
-	byProductId: fromJS({}),
-	status: fromJS({ isFetching: {} }),
-});
 
 /**
  *  Takes in userFields array and returns new userFields after

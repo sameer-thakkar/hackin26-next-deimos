@@ -90,7 +90,7 @@ export const isNoIndex = ({ category, paramLang }) => {
 	if (supportedLanguages.contains(getApiString(paramLang))) {
 		return false;
 	}
-	return false;
+	return true;
 };
 
 export const getCategoryMetaTags = ({ category, isAmp = false }) => {
