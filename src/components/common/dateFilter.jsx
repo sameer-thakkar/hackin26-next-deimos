@@ -1,13 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from './embedSVG';
 import { format } from 'Utils/dateUtils';
 import MonthView from './monthView';
+import {
+	LeftNoTailArrowSvg,
+	RightNoTailArrowSvg,
+} from 'Assets/svg/tourListPage';
 
 class DateFilter extends React.PureComponent {
 	constructor(props, ...args) {
 		super(props, ...args);
-		this.tourListPageSVG = require('Static/svg/tour-list-page.svg');
 		this.state = {
 			currentDate: props.startDate, // to represent current month
 		};
@@ -75,10 +77,7 @@ class DateFilter extends React.PureComponent {
 						className={prevMonthClassName}
 						onClick={this.onPrevMonthClick}
 					>
-						<EmbedSvg
-							path={this.tourListPageSVG}
-							symbolID='left-no-tail-arrow'
-						/>
+						<LeftNoTailArrowSvg />
 					</div>
 					<div className='date-filter-current-month'>
 						<span>{this.getCurrentMonthText()}</span>
@@ -87,10 +86,7 @@ class DateFilter extends React.PureComponent {
 						className={nextMonthClassName}
 						onClick={this.onNextMonthClick}
 					>
-						<EmbedSvg
-							path={this.tourListPageSVG}
-							symbolID='right-no-tail-arrow'
-						/>
+						<RightNoTailArrowSvg />
 					</div>
 				</div>
 				<MonthView

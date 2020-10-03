@@ -10,7 +10,6 @@ import { notify } from '../common/notify';
 import CashbackEligible from './cashbackEligible';
 import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
 import ProductFooterButton from './productFooterButton';
-import EmbedSvg from '../common/embedSVG';
 import ApplePay from '../common/applePay';
 import CancellationBadge from './cancellationBadge';
 import WhyHeadoutStrip from './whyHeadoutStrip';
@@ -18,9 +17,10 @@ import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { BOOKING_STATUS, PAYMENT_METHOD } from 'Constants/constants';
 import Conditional from '../common/conditional';
-import ProductPageSvg from 'Static/svg/product.svg';
 import { getDomainConfig } from 'Utils/stateUtils';
 import { isNormalUser } from 'Utils/userUtils';
+
+import { LockSvg, SecureCodeSvg } from 'Assets/svg/product';
 
 class ProductMainPayment extends ProductMainCheckoutBase {
 	static propTypes = {
@@ -222,14 +222,11 @@ class ProductMainPayment extends ProductMainCheckoutBase {
 						</div>
 					</Conditional>
 					<div className='secure-ssl-text'>
-						<EmbedSvg path={ProductPageSvg} symbolID='lock' />
+						<LockSvg />
 						<LSpan>{strings.PMP_TRUST_ENCRYPTION}</LSpan>
 					</div>
 					<div className='secure-code-svg'>
-						<EmbedSvg
-							path={ProductPageSvg}
-							symbolID='secure-code'
-						/>
+						<SecureCodeSvg />
 					</div>
 					<CancellationBadge product={product} />
 					<WhyHeadoutStrip placement='bookingFlow' host={host} />

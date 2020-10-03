@@ -3,7 +3,6 @@ import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import { Image } from '@headout/aer';
-import EmbedSVG from 'Components/common/embedSVG';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Modal from 'Components/common/modal';
 import LP from 'Components/common/localizedTags/localizedParagraph';
@@ -27,13 +26,14 @@ import {
 } from 'Utils/stateUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { openChat } from 'Utils/chatUtils';
-import ProductPageSvg from 'Static/svg/product-page.svg';
-import FeedPageSvg from 'Static/svg/feed-page.svg';
 import { closeDiscountedFuturesModal } from 'Actions/discountedFutures';
 import PlatformUtils from 'Utils/platformUtils';
 import { getVariantRelatedExpiryDate } from 'Utils/productUtils';
 import { bookingFlowPush } from 'Utils/bookingFlowUtils';
 import Conditional from 'Components/common/conditional';
+
+import { CancelIconSvg } from 'Assets/svg/feedPage';
+import { IllustrationSvg } from 'Assets/svg/productPage';
 
 class DiscountedFuturesModal extends Component {
 	onOutsideClick = () => {
@@ -144,17 +144,10 @@ class DiscountedFuturesModal extends Component {
 							className='close-button'
 							onClick={this.onOutsideClick}
 						>
-							<EmbedSVG
-								path={FeedPageSvg}
-								symbolID={'cancel-icon'}
-							/>
+							<CancelIconSvg />
 						</div>
 						<div className='futures-booking-card-container'>
-							<EmbedSVG
-								className='illustration-icon'
-								path={ProductPageSvg}
-								symbolID='illustration'
-							/>
+							<IllustrationSvg className='illustration-icon' />
 							<LP className='info-heading'>
 								{strings.DISCOUNTED_FUTURE.INFO_HEADING}
 							</LP>

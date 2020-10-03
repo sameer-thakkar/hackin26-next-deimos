@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
 import Button from './button';
-import EmbedSVG from './embedSVG';
+import { DownloadSvg } from 'Assets/svg/rcInvite';
 
 class InviteFooter extends React.PureComponent {
 	static propTypes = {
@@ -16,7 +16,6 @@ class InviteFooter extends React.PureComponent {
 
 	constructor(props) {
 		super(props);
-		this.rcInviteSvg = require('Static/svg/rc-invite.svg');
 	}
 
 	render() {
@@ -53,10 +52,7 @@ class InviteFooter extends React.PureComponent {
 							<a>
 								<Button styleClassName='download-app-button'>
 									<div className='download-svg'>
-										<EmbedSVG
-											path={this.rcInviteSvg}
-											symbolID='download'
-										/>
+										<DownloadSvg />
 									</div>
 									<div className='bar-text'>{barText}</div>
 								</Button>

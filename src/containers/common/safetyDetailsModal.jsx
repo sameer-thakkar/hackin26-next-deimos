@@ -4,8 +4,6 @@ import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-/* Components/Containers */
-import EmbedSVG from 'Components/common/embedSVG';
 import Modal from 'Components/common/modal';
 import Conditional from 'Components/common/conditional';
 import SafeFlag from 'Components/common/safeFlag';
@@ -28,13 +26,13 @@ import {
 import { getImgixUrl } from 'Utils/imageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getFilteredSafetyTags } from 'Utils/productUtils';
-/* SVGs */
-import FeedPageSvg from 'Static/svg/feed-page.svg';
 /* Actions */
 import { closeSafetyDetailsModal } from 'Actions/safetyDetails';
 /* Fonts/Colors */
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+
+import { LightCancelIconSvg } from 'Assets/svg/feedPage';
 
 const SafetyDetailsModalContainer = styled.div`
 	position: relative;
@@ -253,10 +251,7 @@ class SafetyDetailsModal extends Component {
 							onClick={this.onOutsideClick}
 							isMobile={isMobile}
 						>
-							<EmbedSVG
-								path={FeedPageSvg}
-								symbolID={'light-cancel-icon'}
-							/>
+							<LightCancelIconSvg />
 						</CloseButton>
 						<SafetyDetailsWrapper>
 							<Heading isMobile={isMobile}>

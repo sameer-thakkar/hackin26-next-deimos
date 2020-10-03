@@ -1,12 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSVG from '../common/embedSVG';
-import AlertSVG from 'Static/svg/alert.svg';
-import SearchSVG from 'Static/svg/feed-page.svg';
-import SelectorSVG from 'Static/svg/profile-page.svg';
 import { strings } from 'Constants/strings';
 import Conditional from '../common/conditional';
 import LP from '../common/localizedTags/localizedParagraph';
+
+import { CheckIconSvg } from 'Assets/svg/alert';
+import { SearchIconMobileSvg } from 'Assets/svg/feedPage';
+import { ClearSvg, CloseSvg } from 'Assets/svg/profilePage';
 
 class SelectorModal extends React.Component {
 	static propTypes = {
@@ -45,7 +45,7 @@ class SelectorModal extends React.Component {
 				</LP>
 			);
 		}
-		return filteredList.map((details) => {
+		return filteredList.map(details => {
 			const { selectionText, selectionCode } = details;
 			if (!selectionText || !selectionCode) return null;
 			const currentSelection = selection === selectionCode;
@@ -60,7 +60,7 @@ class SelectorModal extends React.Component {
 					<span className='selection-text'>{selectionText}</span>
 					<span className='selected-check'>
 						<Conditional if={currentSelection}>
-							<EmbedSVG path={AlertSVG} symbolID='checkIcon' />
+							<CheckIconSvg />
 						</Conditional>
 					</span>
 				</li>
@@ -88,11 +88,7 @@ class SelectorModal extends React.Component {
 			<div className={`selector-modal ${className || ''}`}>
 				<div className='modal-header'>
 					<div className='search-bar'>
-						<EmbedSVG
-							className='search-icon'
-							path={SearchSVG}
-							symbolID='search-icon-mobile'
-						/>
+						<SearchIconMobileSvg className='search-icon' />
 						<input
 							type='text'
 							placeholder={strings.STICKY_FOOTER.HEADING.SEARCH}
@@ -103,16 +99,12 @@ class SelectorModal extends React.Component {
 								className='clear-search'
 								onClick={this.clearSearchQuery}
 							>
-								<EmbedSVG path={SelectorSVG} symbolID='clear' />
+								<ClearSvg />
 							</div>
 						</Conditional>
 					</div>
 					<div className='close-modal' onClick={deactivateModal}>
-						<EmbedSVG
-							className='close-icon'
-							path={SelectorSVG}
-							symbolID='close'
-						/>
+						<CloseSvg className='close-icon' />
 					</div>
 				</div>
 				<ul className='selection-list'>{this.getFilteredList()}</ul>

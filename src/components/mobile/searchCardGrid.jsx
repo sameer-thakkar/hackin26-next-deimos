@@ -2,9 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import SearchProductCard from './searchProductCard';
-import EmbedSvg from '../common/embedSVG';
 import { trackEvent } from 'Utils/analytics';
 import { SEARCH_ENTITY_TYPE, SEARCH_EVENT } from 'Constants/constants';
+import { DownArrowSvg } from 'Assets/svg/product';
 
 class SearchCardGridElements extends React.Component {
 	static propTypes = {
@@ -68,15 +68,13 @@ class SearchCardGridElements extends React.Component {
 		}
 	};
 
-	downArrowSvg = require('Static/svg/product.svg');
-
 	render() {
 		const searchCards = this.getProcessedCards();
 		const { showMore } = this.props;
 		const showMoreButton = showMore ? (
 			<div className='scroll-indicator' onClick={this.loadMore}>
 				<div className='scroll-indicator-inner'>
-					<EmbedSvg path={this.downArrowSvg} symbolID='downArrow' />
+					<DownArrowSvg />
 				</div>
 			</div>
 		) : null;

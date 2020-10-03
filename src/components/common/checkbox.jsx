@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import LSpan from './localizedTags/localizedSpan';
-import EmbedSVG from './embedSVG';
-import ProductSvg from 'Static/svg/product.svg';
 import Conditional from './conditional';
+
+import { RoundedTickSvg } from 'Assets/svg/product';
 
 const Checkbox = ({ text, checked, onToggle }) => (
 	<div className='checkbox-wrapper'>
@@ -12,11 +12,7 @@ const Checkbox = ({ text, checked, onToggle }) => (
 			onClick={onToggle}
 		>
 			<Conditional if={checked}>
-				<EmbedSVG
-					className='tick'
-					path={ProductSvg}
-					symbolID='rounded-tick'
-				/>
+				<RoundedTickSvg className='tick' />
 			</Conditional>
 		</div>
 		<LSpan>{text}</LSpan>

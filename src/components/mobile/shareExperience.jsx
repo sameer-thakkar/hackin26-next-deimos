@@ -1,14 +1,19 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from '../common/embedSVG';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
+import {
+	CrossIconSvg,
+	FbIconSvg,
+	TwitterIconSvg,
+	CopyIconSvg,
+	EmailIconSvg,
+} from 'Assets/svg/shareItems';
 
 class ShareExperience extends React.Component {
 	constructor(props, context) {
 		super(props, context);
-		this.svg = require('Static/svg/share-items.svg');
 		this.state = {
 			isIE: false,
 		};
@@ -18,11 +23,9 @@ class ShareExperience extends React.Component {
 			<div className='share-experience-wrapper'>
 				<div className='title-section'>
 					<LSpan>{strings.CNFCM_SHARE_EXPERIENCE}</LSpan>
-					<EmbedSvg
-						path={this.svg}
+					<CrossIconSvg
 						onClick={this.props.onClose}
 						className='dots-one'
-						symbolID='cross-icon'
 					/>
 				</div>
 				<div className='content-section'>
@@ -33,7 +36,7 @@ class ShareExperience extends React.Component {
 							target='_blank'
 							href={`https://www.facebook.com/sharer/sharer.php?u=${this.props.shareUrl}`}
 						>
-							<EmbedSvg path={this.svg} symbolID='fb-icon' />
+							<FbIconSvg />
 							<LSpan>{strings.CNFCM_SHARE.FB}</LSpan>
 						</a>
 						<a
@@ -42,7 +45,7 @@ class ShareExperience extends React.Component {
 							target='_blank'
 							href={`http://twitter.com/share?url=${this.props.shareUrl}`}
 						>
-							<EmbedSvg path={this.svg} symbolID='twitter-icon' />
+							<TwitterIconSvg />
 							<LSpan>{strings.CNFCM_SHARE.TWITTER}</LSpan>
 						</a>
 						<a
@@ -51,7 +54,7 @@ class ShareExperience extends React.Component {
 								copyTextToClipboard(this.props.shareUrl)
 							}
 						>
-							<EmbedSvg path={this.svg} symbolID='copy-icon' />
+							<CopyIconSvg />
 							<LSpan>{strings.CMN_COPY_LINK}</LSpan>
 						</a>
 						<a
@@ -60,7 +63,7 @@ class ShareExperience extends React.Component {
 							target='_blank'
 							href={`mailto:?subject=I just booked a tour on Headout.&body=Tour link ${this.props.shareUrl}`}
 						>
-							<EmbedSvg path={this.svg} symbolID='email-icon' />
+							<EmailIconSvg />
 							<LSpan>{strings.CNFCM_SHARE.EMAIL}</LSpan>
 						</a>
 					</div>

@@ -2,9 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { PROFILE_TYPE } from 'Constants/constants';
 import { formatPrice } from 'Utils/gen';
-import EmbedSvg from '../common/embedSVG';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
+import { DownArrowSvg, DiscountAppliedSvg } from 'Assets/svg/product';
 
 class CheckoutDetailsComponent extends React.PureComponent {
 	static propTypes = {
@@ -62,8 +62,6 @@ class CheckoutDetailsComponent extends React.PureComponent {
 		return [];
 	};
 
-	productPageSvg = require('Static/svg/product.svg');
-
 	render() {
 		const {
 			name,
@@ -108,10 +106,7 @@ class CheckoutDetailsComponent extends React.PureComponent {
 							</span>
 						) : null}
 						<div className='down-arrow-svg'>
-							<EmbedSvg
-								path={this.productPageSvg}
-								symbolID='downArrow'
-							/>
+							<DownArrowSvg />
 						</div>
 					</div>
 				</div>
@@ -150,10 +145,7 @@ class CheckoutDetailsComponent extends React.PureComponent {
 					{promoCodeDiscount ? (
 						<div className='breakup-item discount deducted'>
 							<div className='discount-svg'>
-								<EmbedSvg
-									path={this.productPageSvg}
-									symbolID='discount-applied'
-								/>
+								<DiscountAppliedSvg />
 							</div>
 							<LSpan>{strings.CPCD_PROMO_CODE_APPLIED}</LSpan>
 							<span>- {discountAsString}</span>
@@ -162,10 +154,7 @@ class CheckoutDetailsComponent extends React.PureComponent {
 					{walletCreditsUsed ? (
 						<div className='breakup-item discount deducted'>
 							<div className='discount-svg'>
-								<EmbedSvg
-									path={this.productPageSvg}
-									symbolID='discount-applied'
-								/>
+								<DiscountAppliedSvg />
 							</div>
 							<span>{strings.CMN_HEADOUT_WALLET}</span>
 							<span>- {walletCreditsAsString}</span>

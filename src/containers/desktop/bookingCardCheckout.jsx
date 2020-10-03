@@ -45,13 +45,11 @@ import {
 	Image,
 	TextBlock as Text,
 } from '@headout/aer';
-import CheckoutSvg from 'Static/svg/desktop/checkoutPage.svg';
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import CheckoutFootnote from 'Components/common/checkoutFootnote';
 import LP from 'Components/common/localizedTags/localizedParagraph';
-import EmbedSVG from 'Components/common/embedSVG';
 import {
 	showBoosterOnBookingSummary,
 	showCashbackOnBookingSummary,
@@ -60,6 +58,14 @@ import {
 	showVariantInfoOnBookingSummary,
 } from 'Utils/checkoutScreenUtils';
 import { isNormalUser } from 'Utils/userUtils';
+
+import {
+	HelpBlackSvg,
+	CalendarSvg,
+	TicketSvg,
+	StarSvg,
+	TickSvg,
+} from 'Assets/svg/desktop/checkoutPage';
 
 class BookingCardCheckout extends BookingCardCheckoutBase {
 	static propTypes = {
@@ -123,11 +129,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 	helpIcon = (
 		<Container align='center'>
 			<ContainerItem tailwind='ml-1'>
-				<EmbedSVG
-					path={CheckoutSvg}
-					symbolID='help-black'
-					className='cursor-pointer w-2 h-2 mb-.25'
-				/>
+				<HelpBlackSvg className='cursor-pointer w-2 h-2 mb-.25' />
 			</ContainerItem>
 		</Container>
 	);
@@ -270,11 +272,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 			<Conditional if={showDateTimeOnBookingSummary(productTags)}>
 				<Container tailwind='mt-2'>
 					<ContainerItem style={{ minWidth: 24 }}>
-						<EmbedSVG
-							path={CheckoutSvg}
-							symbolID='calendar'
-							className='w-2 h-2 mt-.25'
-						/>
+						<CalendarSvg className='w-2 h-2 mt-.25' />
 					</ContainerItem>
 					<ContainerItem>
 						<Text size='2' family='content'>
@@ -340,11 +338,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 			<Conditional if={showVariantInfoOnBookingSummary(productTags)}>
 				<Container tailwind='mt-2'>
 					<ContainerItem style={{ minWidth: 24 }}>
-						<EmbedSVG
-							path={CheckoutSvg}
-							symbolID='ticket'
-							className='w-2 h-2'
-						/>
+						<TicketSvg className='w-2 h-2' />
 					</ContainerItem>
 					<ContainerItem>
 						<Text size='2' family='content'>
@@ -373,11 +367,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 			<Conditional if={reviewCount > 20}>
 				<Container tailwind='mt-3' align='center'>
 					<ContainerItem>
-						<EmbedSVG
-							path={CheckoutSvg}
-							symbolID='star'
-							className='w-2 h-2'
-						/>
+						<StarSvg className='w-2 h-2' />
 					</ContainerItem>
 					<ContainerItem tailwind='ml-1'>
 						<Text size='2' family='ui'>
@@ -400,11 +390,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 			<Conditional if={hasFreeCancellation}>
 				<Container tailwind='mt-3' align='center' family='ui'>
 					<ContainerItem>
-						<EmbedSVG
-							path={CheckoutSvg}
-							symbolID='tick'
-							className='w-2 h-2'
-						/>
+						<TickSvg className='w-2 h-2' />
 					</ContainerItem>
 					<ContainerItem tailwind='ml-1'>
 						<Text size='2' family='content'>

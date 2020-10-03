@@ -1,9 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { strings } from 'Constants/strings';
-import EmbedSvg from '../common/embedSVG';
 import LSpan from '../common/localizedTags/localizedSpan';
-import productSvg from 'Static/svg/product.svg';
+import { DownArrowSvg } from 'Assets/svg/product';
 
 class GroupNumberPicker extends React.Component {
 	static propTypes = {
@@ -75,7 +74,7 @@ class GroupNumberPicker extends React.Component {
 					</div>
 					<div className='selection-right'>
 						{this.getSelectionOptions()}
-						<EmbedSvg path={productSvg} symbolID='downArrow' />
+						<DownArrowSvg />
 					</div>
 					<div className='total-price-wrapper'>
 						<div className='total-price'>

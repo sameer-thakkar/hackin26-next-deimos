@@ -1,20 +1,19 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import 'Utils/envUtils';
-import EmbedSvg from '../common/embedSVG';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
+import {
+	AddToCalendarActionSvg,
+	ShareExperienceActionSvg,
+} from 'Assets/svg/product';
 
 const HorizontalAction = ({ addToCalendar, shareExperience }) => {
-	const productSvg = require('Static/svg/product.svg');
 	return (
 		<div className='horizontal-actions-wrapper'>
 			<div className='one-item' onClick={addToCalendar}>
 				<div className='item-svg'>
-					<EmbedSvg
-						path={productSvg}
-						symbolID='add-to-calendar-action'
-					/>
+					<AddToCalendarActionSvg />
 				</div>
 				<div className='item-text'>
 					<LSpan>{strings.CNF_ADD_TO_CALENDER}</LSpan>
@@ -22,10 +21,7 @@ const HorizontalAction = ({ addToCalendar, shareExperience }) => {
 			</div>
 			<div className='one-item' onClick={shareExperience}>
 				<div className='item-svg'>
-					<EmbedSvg
-						path={productSvg}
-						symbolID='share-experience-action'
-					/>
+					<ShareExperienceActionSvg />
 				</div>
 				<div className='item-text'>
 					<span>Share Experience</span>

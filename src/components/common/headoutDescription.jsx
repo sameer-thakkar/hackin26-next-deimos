@@ -1,6 +1,6 @@
 import React from 'react';
-import EmbedSvg from './embedSVG';
 import { getImgixImageUrl } from 'Utils/imageUtils';
+import { CheckboxSvg, IllustrationSvg } from 'Assets/svg/rcInvite';
 import { strings } from 'Constants/strings';
 import LSpan from './localizedTags/localizedSpan';
 
@@ -84,15 +84,7 @@ class HeadoutDescription extends React.PureComponent {
 		);
 	}
 
-	rcInviteSvg = require('Static/svg/rc-invite.svg');
-
-	embeddedSvg = (
-		<EmbedSvg
-			path={this.rcInviteSvg}
-			symbolID='checkbox'
-			className='checkbox'
-		/>
-	);
+	embeddedSvg = (<CheckboxSvg className='checkbox' />);
 
 	phoneUrl1 = getImgixImageUrl(
 		'https://cdn-s3-open.headout.com/referral/mobile4.png',
@@ -117,11 +109,7 @@ class HeadoutDescription extends React.PureComponent {
 						</div>
 						{this.getDescriptionList()}
 						<div className='illustration-div'>
-							<EmbedSvg
-								path={this.rcInviteSvg}
-								symbolID='illustration'
-								className='illustration'
-							/>
+							<IllustrationSvg className='illustration' />
 						</div>
 					</div>
 				</div>

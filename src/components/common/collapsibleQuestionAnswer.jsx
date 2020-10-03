@@ -3,10 +3,10 @@ import PropTypes from 'prop-types';
 import LSpan from './localizedTags/localizedSpan';
 import Conditional from './conditional';
 import LP from './localizedTags/localizedParagraph';
-import ProductPageSVG from 'Static/svg/product-page.svg';
-import EmbedSVG from './embedSVG';
 import { openChat } from 'Utils/chatUtils';
 import { strings } from 'Constants/strings';
+
+import { ChevronUpSvg, ChevronDownSvg } from 'Assets/svg/productPage';
 
 class CollapsibleQuestionAnswer extends Component {
 	state = {
@@ -49,19 +49,11 @@ class CollapsibleQuestionAnswer extends Component {
 					<LSpan className='question-text'>{question}</LSpan>
 					{isAnswerShown ? (
 						<div className='minus-icon-container'>
-							<EmbedSVG
-								className='icon-svg'
-								path={ProductPageSVG}
-								symbolID='chevron-up'
-							/>
+							<ChevronUpSvg className='icon-svg' />
 						</div>
 					) : (
 						<div className='minus-icon-container'>
-							<EmbedSVG
-								className='icon-svg'
-								path={ProductPageSVG}
-								symbolID='chevron-down'
-							/>
+							<ChevronDownSvg className='icon-svg' />
 						</div>
 					)}
 				</div>

@@ -18,6 +18,7 @@ import { notify } from '../common/notify';
 import { getImgixImageUrlFixed } from 'Utils/imageUtils';
 import { strings } from 'Constants/strings';
 import LoginWrapper from '../common/loginWrapper';
+import { CloseSvg } from 'Assets/svg/productCard';
 
 class WishlistModalElements extends React.PureComponent {
 	state = {
@@ -95,10 +96,6 @@ class WishlistModalElements extends React.PureComponent {
 				return strings.DPWL_PERSONALISE;
 		}
 	};
-
-	heartSvg = require('Static/svg/heart-icon.svg');
-
-	closeSvg = require('Static/svg/product-card.svg');
 
 	render() {
 		const {
@@ -216,10 +213,8 @@ class WishlistModalElements extends React.PureComponent {
 						)}
 					</div>
 				</div>
-				<EmbedSvg
-					path={this.closeSvg}
+				<CloseSvg
 					className='modal-close'
-					symbolID='close'
 					onClick={e => {
 						onClose(e);
 					}}

@@ -4,11 +4,11 @@ import Link from 'next/link';
 import styled from 'styled-components';
 import { getBaseUrl } from 'Utils/urlUtils';
 import { formatPrice } from 'Utils/gen';
-import EmbedSVG from '../common/embedSVG';
 import { strings } from 'Constants/strings';
-import GiftWrapperSVG from 'Static/svg/giftWrapper.svg';
 import { trackEvent } from 'Utils/analytics';
 import { CITIES } from 'Constants/constants';
+
+import { GiftWrapperSvg } from 'Assets/svg/giftWrapper';
 
 const FreeTourInfoWrapper = styled.div`
 	margin-top: 2em;
@@ -149,11 +149,7 @@ class FreeTourSection extends React.Component {
 							</FreeTourHeading>
 						</FreeTourHeadingWrapper>
 						<ImageWrapper>
-							<EmbedSVG
-								className='gift-wrapper'
-								path={GiftWrapperSVG}
-								symbolID='gift-wrapper'
-							/>
+							<GiftWrapperSvg className='gift-wrapper' />
 						</ImageWrapper>
 					</ImageTextWrapper>
 					<FreeTourContent>

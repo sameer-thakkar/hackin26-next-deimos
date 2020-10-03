@@ -1,17 +1,20 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { isServer } from 'Utils/envUtils';
-import EmbedSvg from './embedSVG';
 import { getBaseUrl } from 'Utils/urlUtils';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
+import {
+	FbIconSvg,
+	EmailIconSvg,
+	CopyIconSvg,
+	TwitterIconSvg,
+} from 'Assets/svg/shareItems';
 
 if (!isServer()) {
 	require('Less/common/want-more-credits.less');
 }
 
 class WantMoreCredits extends React.Component {
-	shareSvg = require('Static/svg/share-items.svg');
-
 	render() {
 		const credits = '$10';
 		const shareUrl = `${getBaseUrl()}/invite/${this.props.referralToken}`;
@@ -33,10 +36,7 @@ class WantMoreCredits extends React.Component {
 								className='block credits-more-email'
 							>
 								<div className='svg'>
-									<EmbedSvg
-										path={this.shareSvg}
-										symbolID='fb-icon'
-									/>
+									<FbIconSvg />
 								</div>
 								<div className='text'>Facebook</div>
 							</a>
@@ -47,10 +47,7 @@ class WantMoreCredits extends React.Component {
 								className='block credits-more-email'
 							>
 								<div className='svg'>
-									<EmbedSvg
-										path={this.shareSvg}
-										symbolID='email-icon'
-									/>
+									<EmailIconSvg />
 								</div>
 								<div className='text'>Email Link</div>
 							</a>
@@ -59,10 +56,7 @@ class WantMoreCredits extends React.Component {
 								onClick={() => copyTextToClipboard(shareUrl)}
 							>
 								<div className='svg'>
-									<EmbedSvg
-										path={this.shareSvg}
-										symbolID='copy-icon'
-									/>
+									<CopyIconSvg />
 								</div>
 								<div className='text'>Copy Link</div>
 							</div>
@@ -73,10 +67,7 @@ class WantMoreCredits extends React.Component {
 								className='block credits-more-twitter'
 							>
 								<div className='svg'>
-									<EmbedSvg
-										path={this.shareSvg}
-										symbolID='twitter-icon'
-									/>
+									<TwitterIconSvg />
 								</div>
 								<div className='text'>Twitter</div>
 							</a>

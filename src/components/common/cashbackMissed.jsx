@@ -1,19 +1,14 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from './embedSVG';
 import { strings } from 'Constants/strings';
 import LSpan from './localizedTags/localizedSpan';
-import productSvg from 'Static/svg/product.svg';
+import { MoneyIllustrationSvg } from 'Assets/svg/product';
 
 const getBannerContent = (cashback, localSymbol, creditValue, slug) => (
 	<div className='cashback-missed-wrapper'>
 		<div className='cashback-missed-content'>
 			<div className='cashback-missed'>
-				<EmbedSvg
-					className='money-svg'
-					path={productSvg}
-					symbolID='money-illustration'
-				/>
+				<MoneyIllustrationSvg className='money-svg' />
 				<div className='cashback-missed-text'>
 					<div className='major-text'>
 						<LSpan>

@@ -6,7 +6,6 @@ const CustomDropdownField = dynamic(() => import('./customDropdownField'));
 const CustomFullnameField = dynamic(() => import('./customFullnameField'));
 import { getUserFieldValidationFunc } from 'Utils/bookingValidationUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
-import EmbedSvg from './embedSVG';
 import { strings } from 'Constants/strings';
 import LSpan from './localizedTags/localizedSpan';
 const CustomEmailField = dynamic(() => import('./customEmailField'));
@@ -15,6 +14,8 @@ const CustomPhoneField = dynamic(() =>
 );
 import PlatformUtils from 'Utils/platformUtils';
 import { GIFT_CARD_USER_FIELDS } from 'Constants/constants';
+
+import { CardErrorSvg } from 'Assets/svg/product';
 
 class CustomFields extends React.Component {
 	static propTypes = {
@@ -31,9 +32,7 @@ class CustomFields extends React.Component {
 		return getUserFieldValidationFunc({ name });
 	};
 
-	getErrorSvg = () => (
-		<EmbedSvg path={this.productPageSvg} symbolID='card-error' />
-	);
+	getErrorSvg = () => <CardErrorSvg />;
 
 	getIncorrectHTML = name => {
 		if (name === 'EMAIL' || name === 'PHONE') {
@@ -222,8 +221,6 @@ class CustomFields extends React.Component {
 		}
 		return result;
 	};
-
-	productPageSvg = require('Static/svg/product.svg');
 }
 
 export default CustomFields;

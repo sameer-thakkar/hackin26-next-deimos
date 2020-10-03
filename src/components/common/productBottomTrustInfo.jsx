@@ -1,12 +1,11 @@
 import React from 'react';
-import EmbedSVG from './embedSVG';
 import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
+import { SecureSvg, PaySvg, HelpSvg, GoSvg } from 'Assets/svg/trust';
 
 class ProductBottomTrustInfo extends React.Component {
 	constructor(props) {
 		super(props);
-		this.svg = require('Static/svg/trust.svg');
 	}
 
 	shouldComponentUpdate() {
@@ -17,7 +16,7 @@ class ProductBottomTrustInfo extends React.Component {
 		return (
 			<div className='bottom-info-wrapper'>
 				<div className='bottom-info-container'>
-					<EmbedSVG path={this.svg} symbolID='secure' />
+					<SecureSvg />
 					<div>
 						<LSpan className='bottom-info-title'>
 							{strings.PBTI_TITLE_1}
@@ -30,7 +29,7 @@ class ProductBottomTrustInfo extends React.Component {
 					</div>
 				</div>
 				<div className='bottom-info-container'>
-					<EmbedSVG path={this.svg} symbolID='pay' />
+					<PaySvg />
 					<div>
 						<LSpan className='bottom-info-title'>
 							{strings.PBTI_TITLE_2}
@@ -43,7 +42,7 @@ class ProductBottomTrustInfo extends React.Component {
 					</div>
 				</div>
 				<div className='bottom-info-container'>
-					<EmbedSVG path={this.svg} symbolID='help' />
+					<HelpSvg />
 					<div>
 						<LSpan className='bottom-info-title'>
 							{strings.PBTI_TITLE_3}
@@ -56,7 +55,7 @@ class ProductBottomTrustInfo extends React.Component {
 					</div>
 				</div>
 				<div className='bottom-info-container'>
-					<EmbedSVG path={this.svg} symbolID='go' />
+					<GoSvg />
 					<div>
 						<LSpan className='bottom-info-title'>
 							{strings.PBTI_TITLE_4}

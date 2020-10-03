@@ -6,9 +6,9 @@ import { getApiString, getWebPathString } from 'Utils/urlUtils';
 import { getCurrentPage } from 'Utils/stateUtils';
 import { PAGE_TYPE, SEARCH_EVENT } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import EmbedSvg from './embedSVG';
 import { trackEvent } from 'Utils/analytics';
 import { getQueryStringFromObject } from 'Utils/bookingFlowUtils';
+import { SearchIconSvg } from 'Assets/svg/feedPage';
 
 class SearchBoxElements extends React.PureComponent {
 	static propTypes = {
@@ -37,13 +37,7 @@ class SearchBoxElements extends React.PureComponent {
 		}
 	}
 
-	getSearchSvg = () => (
-		<EmbedSvg
-			path={this.svg}
-			className='search-svg'
-			symbolID='search-icon'
-		/>
-	);
+	getSearchSvg = () => <SearchIconSvg className='search-svg' />;
 
 	getPlaceholder = () => {
 		const { placeholder, query } = this.props; // Fix Me
@@ -116,8 +110,6 @@ class SearchBoxElements extends React.PureComponent {
 			},
 		);
 	};
-
-	svg = require('Static/svg/feed-page.svg');
 
 	render = () => (
 		<div

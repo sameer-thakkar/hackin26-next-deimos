@@ -6,11 +6,10 @@ import { changeCity } from 'Actions/city';
 import { getCurrentPage, getHost } from 'Utils/stateUtils';
 import { SEARCH_LOCATION } from 'Constants/constants';
 import CitySelectorSearchStrip from 'Components/common/citySelectorSearchStrip';
-import EmbedSVG from 'Components/common/embedSVG';
 import CityCardList from 'Components/common/cityCardListV2';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import { strings } from 'Constants/strings';
-import AlertSvg from 'Static/svg/alert.svg';
+import { NotfoundSvg } from 'Assets/svg/alert';
 
 const NotFoundElements = props => {
 	const { host } = props;
@@ -19,7 +18,7 @@ const NotFoundElements = props => {
 			<div id='main-fold-wrapper'>
 				<div id='main-fold-content'>
 					<div id='page-header'>
-						<EmbedSVG path={AlertSvg} symbolID='notfound' />
+						<NotfoundSvg />
 						<div id='section-error-code'>
 							<h1>404</h1>
 							<h2>

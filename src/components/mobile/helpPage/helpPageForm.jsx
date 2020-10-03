@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import FormInputs from './helpPageFormInputs';
 import FormRadios from '../../common/helpPage/helpPageFormRadios';
-import EmbedSvg from '../../common/embedSVG';
+import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
 
 const UserForm = props => {
 	const {
@@ -77,7 +77,6 @@ UserForm.propTypes = {
 
 const Form = props => {
 	const { userNeedsHelp, errorMessage, handleHappyToHelpClick } = props;
-	const tourListPageSVG = require('Static/svg/tour-list-page.svg');
 	return (
 		<section className='help-form-wrapper'>
 			<div className={`form-wrapper`}>
@@ -93,10 +92,7 @@ const Form = props => {
 						onClick={handleHappyToHelpClick}
 					>
 						{`We're happy to help`}
-						<EmbedSvg
-							path={tourListPageSVG}
-							symbolID='down-no-tail-arrow'
-						/>
+						<DownNoTailArrowSvg />
 					</button>
 				)}
 			</div>

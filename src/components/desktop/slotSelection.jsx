@@ -5,7 +5,7 @@ import { getScheduleInfoList } from 'Utils/bookingUtils';
 import TimesHeader from './timesHeader';
 import { smoothScroll } from 'Utils/scrollUtils';
 import { log } from 'Utils/logUtils';
-import EmbedSvg from '../common/embedSVG';
+import { DownArrowSvg } from 'Assets/svg/product';
 
 class SlotSelection extends React.PureComponent {
 	static propTypes = {
@@ -196,8 +196,6 @@ class SlotSelection extends React.PureComponent {
 		}
 	};
 
-	productSvg = require('Static/svg/product.svg');
-
 	render() {
 		const { pricing, onRemoveClickedTour, clickedTourId } = this.props;
 
@@ -230,7 +228,7 @@ class SlotSelection extends React.PureComponent {
 					}}
 				>
 					<div className='scroll-indicator-inner'>
-						<EmbedSvg path={this.productSvg} symbolID='downArrow' />
+						<DownArrowSvg />
 					</div>
 				</div>
 			</div>

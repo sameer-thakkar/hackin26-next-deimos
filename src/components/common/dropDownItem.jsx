@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSVG from './embedSVG';
+import { CheckIconSvg } from 'Assets/svg/alert';
 
 class DropDownItem extends React.Component {
 	static propTypes = {
@@ -13,7 +13,6 @@ class DropDownItem extends React.Component {
 
 	constructor(props) {
 		super(props);
-		this.alertSVG = require('Static/svg/alert.svg');
 	}
 
 	onClick = () => {
@@ -27,7 +26,7 @@ class DropDownItem extends React.Component {
 				<span>{item}</span>
 				{selected ? (
 					<span className='ticked'>
-						<EmbedSVG path={this.alertSVG} symbolID='checkIcon' />
+						<CheckIconSvg />
 					</span>
 				) : null}
 			</div>

@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from '../common/embedSVG';
 import { strings } from 'Constants/strings';
+import { CrossSvg } from 'Assets/svg/product';
 
 class SeatmapSeatDetails extends React.Component {
 	static propTypes = {
@@ -23,7 +23,6 @@ class SeatmapSeatDetails extends React.Component {
 
 	constructor(props) {
 		super(props);
-		this.closeSvg = require('Static/svg/product.svg');
 	}
 
 	onSeatRemove = id => {
@@ -111,11 +110,7 @@ class SeatmapSeatDetails extends React.Component {
 						className='seat-details-close'
 						onClick={() => this.onSeatRemove(id)}
 					>
-						<EmbedSvg
-							path={this.closeSvg}
-							className='cross-svg'
-							symbolID='cross'
-						/>
+						<CrossSvg className='cross-svg' />
 					</div>
 				) : null}
 			</div>

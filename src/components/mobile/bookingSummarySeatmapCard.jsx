@@ -22,7 +22,6 @@ import {
 	getPricesWithSelections,
 } from 'Utils/seatmapUtils';
 import { getAppliedPromoCode } from 'Utils/promoUtils';
-import EmbedSvg from '../common/embedSVG';
 import {
 	getBillableCurrency,
 	getBillablePrice,
@@ -50,6 +49,18 @@ import LoginWrapper from '../common/loginWrapper';
 import Conditional from '../common/conditional';
 import { setPromoCode } from 'Actions/booking';
 import { isNormalUser } from 'Utils/userUtils';
+
+import {
+	CheckIconSvg,
+	SavedMoneySvg,
+	CalendarIconSvg,
+	VariantIconSvg,
+} from 'Assets/svg/checkout';
+import {
+	NoAdditonalFeeSvg,
+	FreeCancellationSvg,
+	TimerSvg,
+} from 'Assets/svg/boosters';
 
 class BookingSummarySeatmapCardElements extends React.PureComponent {
 	static propTypes = {
@@ -201,10 +212,6 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 	showFaceValue = () =>
 		DISNEY_SHOWS_PRODUCT_IDS.indexOf(this.props.product.get('id')) >= 0;
 
-	checkoutPageSvg = require('Static/svg/checkout.svg');
-
-	boostersSvg = require('Static/svg/boosters.svg');
-
 	renderPriceSummary = () => {
 		const {
 			product,
@@ -308,10 +315,7 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 										{appliedPromoCode}
 									</span>{' '}
 									Applied
-									<EmbedSvg
-										path={this.checkoutPageSvg}
-										symbolID='check-icon'
-									/>
+									<CheckIconSvg />
 								</p>
 								<p className='block value'>
 									{promoCodeDiscount
@@ -388,20 +392,14 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 						if={!(extraChargesList && extraChargesList.size > 0)}
 					>
 						<LP className='cvr-boosters no-additional-fee'>
-							<EmbedSvg
-								path={this.boostersSvg}
-								symbolID='no-additonal-fee'
-							/>
+							<NoAdditonalFeeSvg />
 							{strings.CVRB.NO_ADDITIONAL_FEE}
 						</LP>
 					</Conditional>
 
 					<Conditional if={isFreeCancellation}>
 						<LP className='cvr-boosters free-cancellation'>
-							<EmbedSvg
-								path={this.boostersSvg}
-								symbolID='free-cancellation'
-							/>
+							<FreeCancellationSvg />
 							{`${
 								strings.CVRB.FREE_CANCELLATION
 							} ${new Date().toJSON().slice(0, 10)}`}
@@ -423,12 +421,10 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 						<div className='breakup-item'>
 							{priceSavedAmount > 0 ? (
 								<div className='value discount-box'>
-									<EmbedSvg
-										path={this.checkoutPageSvg}
-										symbolID='saved-money'
-										className='saved-money'
-									/>
-									<LSpan>{strings.YOU_SAVED}&nbsp;</LSpan>{' '}
+									<SavedMoneySvg className='saved-money' />
+									<LSpan>
+										{strings.YOU_SAVED}&nbsp;
+									</LSpan>{' '}
 									<span className='bold'>
 										{priceSavedAsString}
 									</span>
@@ -481,19 +477,13 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 				</div>
 				<div className='booking-summary'>
 					<p>
-						<EmbedSvg
-							path={this.checkoutPageSvg}
-							symbolID='calendar-icon'
-						/>
+						<CalendarIconSvg />
 						{this.getDateTime()}
 					</p>
 
 					<Conditional if={ticketDescription}>
 						<LP>
-							<EmbedSvg
-								path={this.checkoutPageSvg}
-								symbolID='variant-icon'
-							/>
+							<VariantIconSvg />
 							{ticketDescription}
 						</LP>
 					</Conditional>
@@ -505,10 +495,7 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 					/>
 					<Conditional if={isLimitedSeats}>
 						<LP className='cvr-boosters timer'>
-							<EmbedSvg
-								path={this.boostersSvg}
-								symbolID='timer'
-							/>
+							<TimerSvg />
 							{strings.CVRB.SELL_OUT_SOON}
 						</LP>
 					</Conditional>

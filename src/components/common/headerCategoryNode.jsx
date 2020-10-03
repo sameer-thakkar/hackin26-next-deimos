@@ -3,8 +3,8 @@ import PropTypes from 'prop-types';
 import Link from 'next/link';
 import { getCategoryUrl } from 'Utils/categoryUtils';
 import HeaderCategoryLeaf from './headerCategoryLeaf';
-import EmbedSvg from './embedSVG';
 import Conditional from './conditional';
+import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
 
 class HeaderCategoryNode extends React.PureComponent {
 	static propTypes = {
@@ -22,7 +22,6 @@ class HeaderCategoryNode extends React.PureComponent {
 
 	constructor(props) {
 		super(props);
-		this.tourListPageSVG = require('Static/svg/tour-list-page.svg');
 	}
 
 	getSubCategories() {
@@ -77,11 +76,7 @@ class HeaderCategoryNode extends React.PureComponent {
 						<a className='node-link' rel='nofollow'>
 							<span>{displayName}</span>
 							<Conditional if={hasLeaves}>
-								<EmbedSvg
-									path={this.tourListPageSVG}
-									symbolID='down-no-tail-arrow'
-									className='child-link-svg'
-								/>
+								<DownNoTailArrowSvg className='child-link-svg' />
 							</Conditional>
 						</a>
 					</Link>

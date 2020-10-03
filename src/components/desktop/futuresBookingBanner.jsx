@@ -6,14 +6,12 @@ import { withRouter } from 'next/router';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import TourBasicPriceWrapper from 'Components/desktop/tourBasicPriceWrapper';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import EmbedSvg from 'Components/common/embedSVG';
 /* Constants */
 import { strings } from 'Constants/strings';
 /* Utils */
 import { getDateAfterXDays } from 'Utils/dateUtils';
 import { getVariantRelatedExpiryDate } from 'Utils/productUtils';
-/* SVG */
-import ProductPageSvg from 'Static/svg/product-page.svg';
+import { ConfettiSvg } from 'Assets/svg/productPage';
 
 const FuturesBookingCard = ({
 	product,
@@ -65,11 +63,7 @@ const FuturesBookingCard = ({
 				</div>
 			</div>
 			<div className='price-section'>
-				<EmbedSvg
-					className='confetti-icon'
-					path={ProductPageSvg}
-					symbolID='confetti'
-				/>
+				<ConfettiSvg className='confetti-icon' />
 				<TourBasicPriceWrapper
 					product={product}
 					isDiscountedFutures={true}

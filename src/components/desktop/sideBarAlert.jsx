@@ -6,6 +6,7 @@ import EmbedSvg from '../common/embedSVG';
 import { updateUserAttributes } from 'Actions/user';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
+import { RightTickGreenSvg } from 'Assets/svg/alert';
 
 class SideBarAlert extends React.Component {
 	static propTypes = {
@@ -28,7 +29,6 @@ class SideBarAlert extends React.Component {
 			hasShake: false,
 			transitioning: false,
 		};
-		this.alertSvg = require('Static/svg/alert.svg');
 	}
 
 	onEmailInputChange = e => {
@@ -117,10 +117,7 @@ class SideBarAlert extends React.Component {
 					} success-container`}
 				>
 					<div className='success-svg'>
-						<EmbedSvg
-							path={this.alertSvg}
-							symbolID='rightTickGreen'
-						/>
+						<RightTickGreenSvg />
 					</div>
 					<div className='success-heading-container'>
 						<LSpan className='success-heading'>

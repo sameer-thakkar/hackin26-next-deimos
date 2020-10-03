@@ -1,14 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from '../common/embedSVG';
+import { NotificationSvg } from 'Assets/svg/product';
 
 const PushNotificationPermission = ({ onClick }) => {
-	const productSvg = require('Static/svg/product.svg');
 	return (
 		<div className='push-notification-wrapper'>
 			<div className='push-notification-container'>
 				<div className='svg-notification-container'>
-					<EmbedSvg path={productSvg} symbolID='notification' />
+					<NotificationSvg />
 				</div>
 				<div className='push-notification-text-wrapper'>
 					<div className='push-notification-text'>

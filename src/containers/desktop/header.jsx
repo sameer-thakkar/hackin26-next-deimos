@@ -5,11 +5,11 @@ import Router from 'next/router';
 import { Map } from 'immutable';
 import { getProduct, getCurrentCityCode, getCitiesMap } from 'Utils/stateUtils';
 import { getImgixImageUrlFixed } from 'Utils/imageUtils';
-import EmbedSvg from 'Components/common/embedSVG';
 import CancellationBadge from 'Components/mobile/cancellationBadge';
 import Logo from '../common/logo';
 import { getPrimaryImageUrl } from 'Utils/productUtils';
 import { constructCityURL } from 'Utils/urlUtils';
+import { LongRightArrowSvg } from 'Assets/svg/bookingPage';
 
 class BookingFlowHeaderElem extends React.PureComponent {
 	static propTypes = {
@@ -23,8 +23,6 @@ class BookingFlowHeaderElem extends React.PureComponent {
 	onGoBackClicked = () => {
 		Router.back();
 	};
-
-	bookingPageSvg = require('Static/svg/booking-page.svg');
 
 	render() {
 		const { product, currentCityCode, citiesMap, paramLang } = this.props;
@@ -51,11 +49,7 @@ class BookingFlowHeaderElem extends React.PureComponent {
 							className='product-name-wrapper'
 							onClick={this.onGoBackClicked}
 						>
-							<EmbedSvg
-								className='go-back'
-								path={this.bookingPageSvg}
-								symbolID='long-right-arrow'
-							/>
+							<LongRightArrowSvg className='go-back' />
 							<h1 className='product-name'>{name}</h1>
 						</div>
 					</div>

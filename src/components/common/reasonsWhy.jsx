@@ -1,6 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSVG from './embedSVG';
+import {
+	ReasonOneSvg,
+	ReasonTwoSvg,
+	ReasonThreeSvg,
+} from 'Assets/svg/rcInvite';
 import { strings } from 'Constants/strings';
 import LSpan from './localizedTags/localizedSpan';
 
@@ -15,7 +19,6 @@ class ReasonsWhySection extends React.PureComponent {
 
 	constructor(props) {
 		super(props);
-		this.svg = require('Static/svg/rc-invite.svg');
 	}
 
 	render() {
@@ -23,7 +26,7 @@ class ReasonsWhySection extends React.PureComponent {
 		return (
 			<div className='reasons-why-wrapper'>
 				<div className='reasons-why-container'>
-					<EmbedSVG path={this.svg} symbolID='reason-one' />
+					<ReasonOneSvg />
 					<div className='reasons-why-title'>
 						<LSpan>
 							{
@@ -44,7 +47,7 @@ class ReasonsWhySection extends React.PureComponent {
 					)}
 				</div>
 				<div className='reasons-why-container'>
-					<EmbedSVG path={this.svg} symbolID='reason-two' />
+					<ReasonTwoSvg />
 					<div className='reasons-why-title'>
 						<LSpan>
 							{
@@ -65,7 +68,7 @@ class ReasonsWhySection extends React.PureComponent {
 					)}
 				</div>
 				<div className='reasons-why-container'>
-					<EmbedSVG path={this.svg} symbolID='reason-three' />
+					<ReasonThreeSvg />
 					<div className='reasons-why-title'>
 						<LSpan>
 							{strings.REFERRAL_PAGE.REASONS_WHY.HELP.TITLE}

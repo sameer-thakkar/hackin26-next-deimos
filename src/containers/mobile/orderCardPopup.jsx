@@ -20,7 +20,6 @@ import Conditional from 'Components/common/conditional';
 class OrderCardPopup extends React.PureComponent {
 	constructor(props) {
 		super(props);
-		this.bookingPageSvg = require('Static/svg/mobile/booking-page.svg');
 	}
 
 	componentDidMount() {

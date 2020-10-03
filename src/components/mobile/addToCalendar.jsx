@@ -1,15 +1,18 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from '../common/embedSVG';
 import { CALENDAR } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { buildCalendarUrl } from 'Utils/buildCalendarUrl';
+import {
+	CrossIconSvg,
+	GoogleIconSvg,
+	AppleIconSvg,
+} from 'Assets/svg/shareItems';
 
 class AddToCalendar extends React.Component {
 	constructor(props, context) {
 		super(props, context);
-		this.svg = require('Static/svg/share-items.svg');
 		this.state = {
 			isIE: false,
 		};
@@ -39,11 +42,9 @@ class AddToCalendar extends React.Component {
 			<div className='add-to-calendar-wrapper'>
 				<div className='title-section'>
 					<LSpan>{strings.CNF_ADD_TO_CALENDER}</LSpan>
-					<EmbedSvg
-						path={this.svg}
+					<CrossIconSvg
 						onClick={this.props.onClose}
 						className='dots-one'
-						symbolID='cross-icon'
 					/>
 				</div>
 				<div className='content-section'>
@@ -54,11 +55,7 @@ class AddToCalendar extends React.Component {
 								this.addToCalendar(CALENDAR.GOOGLE, this.props)
 							}
 						>
-							<EmbedSvg
-								path={this.svg}
-								className='dots-one'
-								symbolID='google-icon'
-							/>
+							<GoogleIconSvg className='dots-one' />
 							<LSpan>{strings.CNF_ADD_TO_GOOGLE_CALENDER}</LSpan>
 						</div>
 						<div
@@ -67,11 +64,7 @@ class AddToCalendar extends React.Component {
 								this.addToCalendar(CALENDAR.ICAL, this.props)
 							}
 						>
-							<EmbedSvg
-								path={this.svg}
-								className='dots-one'
-								symbolID='apple-icon'
-							/>
+							<AppleIconSvg className='dots-one' />
 							<LSpan>{strings.CNF_ADD_TO_I_CALENDER}</LSpan>
 						</div>
 						{/* <div className='one-item' onClick={() => this.addToCalendar(CALENDAR.OUTLOOK)}>

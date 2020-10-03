@@ -7,6 +7,7 @@ import EmbedSVG from './embedSVG';
 import { PROFILE_PAGE_TAB, REFERRAL_LOGIN } from 'Constants/constants';
 import { read, remove } from 'Utils/localStoreUtils';
 import Button from './button';
+import { CancelSvg } from 'Assets/svg/referralNotificationBar';
 
 if (!isServer()) {
 	require('Less/common/referral-notification-bar.less');
@@ -29,7 +30,6 @@ class ReferralNotificationBar extends React.Component {
 		this.state = {
 			transition: false,
 		};
-		this.rcInviteSvg = require('Static/svg/referral-notification-bar.svg');
 	}
 
 	componentDidMount() {
@@ -144,10 +144,7 @@ class ReferralNotificationBar extends React.Component {
 								this.cancel();
 							}}
 						>
-							<EmbedSVG
-								path={this.rcInviteSvg}
-								symbolID='cancel'
-							/>
+							<CancelSvg />
 						</div>
 					</div>
 				</div>

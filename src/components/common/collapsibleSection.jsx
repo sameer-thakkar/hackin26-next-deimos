@@ -1,11 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from './embedSVG';
+import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
 
 class CollapsibleSection extends React.PureComponent {
 	constructor(props) {
 		super(props);
-		this.tourListPageSVG = require('Static/svg/tour-list-page.svg');
 		this.state = {
 			isCollapsed: this.props.initiallyClosed,
 		};
@@ -25,10 +24,7 @@ class CollapsibleSection extends React.PureComponent {
 					onClick={this.onHeaderClick}
 				>
 					<h3>{this.props.sectionName}</h3>
-					<EmbedSvg
-						path={this.tourListPageSVG}
-						symbolID='down-no-tail-arrow'
-					/>
+					<DownNoTailArrowSvg />
 				</div>
 				<div className='collapsible-section-content'>
 					{this.props.children}

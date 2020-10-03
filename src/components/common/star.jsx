@@ -1,18 +1,20 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSVG from './embedSVG';
+import { StarFullSvg, StarEmptySvg, StarHalfSvg } from 'Assets/svg/star';
+
+const StarSvg = ({ fillValue }) => {
+	if (fillValue < 0.25) {
+		return <StarEmptySvg />;
+	} else if (fillValue < 0.75) {
+		return <StarHalfSvg />;
+	}
+	return <StarFullSvg />;
+};
 
 const Star = ({ fillValue }) => {
-	const starSvg = require('Static/svg/star.svg');
-	let symbolID = 'star-full';
-	if (fillValue < 0.25) {
-		symbolID = 'star-empty';
-	} else if (fillValue < 0.75) {
-		symbolID = 'star-half';
-	}
 	return (
 		<div className='star-container'>
-			<EmbedSVG path={starSvg} symbolID={symbolID} />
+			<StarSvg fillValue={fillValue} />
 		</div>
 	);
 };

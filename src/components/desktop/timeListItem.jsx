@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import { getLocalTimezoneSuffix, getHumanReadableTime } from 'Utils/dateUtils';
 import PriceInfo from '../common/priceInfo';
 import PriceInfoSeatMap from '../common/priceInfoSeatMap';
-import EmbedSVG from '../common/embedSVG';
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
 import VariantSchedule from './variantSchedule';
 /* Comp */
@@ -11,6 +10,7 @@ import LSpan from '../common/localizedTags/localizedSpan';
 /* Const */
 import { strings } from 'Constants/strings';
 import Conditional from '../common/conditional';
+import { BoltIconSvg } from 'Assets/svg/desktop/bookingPage';
 
 class TimeListItem extends React.PureComponent {
 	static propTypes = {
@@ -29,7 +29,6 @@ class TimeListItem extends React.PureComponent {
 
 	constructor(props) {
 		super(props);
-		this.bookingPageSvg = require('Static/svg/desktop/booking-page.svg');
 	}
 
 	onClick = () => {
@@ -48,10 +47,7 @@ class TimeListItem extends React.PureComponent {
 				return (
 					<div className='seats-left'>
 						<span>
-							<EmbedSVG
-								path={this.bookingPageSvg}
-								symbolID='bolt-icon'
-							/>
+							<BoltIconSvg />
 							{remaining === 1
 								? strings.VPVI_TICKET_LEFT
 								: strings.formatString(

@@ -1,7 +1,7 @@
 import React from 'react';
 import Select from 'react-select';
 import PropTypes from 'prop-types';
-import EmbedSvg from './embedSVG';
+import { DownArrowSvg } from 'Assets/svg/product';
 
 class DropdownFieldAnimated extends React.PureComponent {
 	static propTypes = {
@@ -55,8 +55,6 @@ class DropdownFieldAnimated extends React.PureComponent {
 	getDesiredOptions = options =>
 		options.map(option => option.set('label', option.get('value')));
 
-	downArrowSvg = require('Static/svg/product.svg');
-
 	render() {
 		const { selectedOption } = this.state;
 		const {
@@ -101,10 +99,7 @@ class DropdownFieldAnimated extends React.PureComponent {
 							{optionsHTML}
 						</select>
 						<label htmlFor={className}>{label}</label>
-						<EmbedSvg
-							path={this.downArrowSvg}
-							symbolID='downArrow'
-						/>
+						<DownArrowSvg />
 					</div>
 				) : (
 					<div

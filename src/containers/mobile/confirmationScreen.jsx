@@ -10,7 +10,6 @@ import ProductCardGrid from 'Components/mobile/productCardGrid';
 import { formatPriceValue } from 'Utils/gen';
 import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
 import OrderStatusSection from 'Components/mobile/orderStatusSection';
-import EmbedSvg from 'Components/common/embedSVG';
 import {
 	getApiString,
 	getBaseUrl,
@@ -87,6 +86,14 @@ import {
 import { notify } from 'Components/common/notify';
 import NonExperienceConfirmationPage from '../common/nonExperienceConfirmationPage';
 import { getLocalTimezoneSuffix, getLocalTimezone } from 'Utils/dateUtils';
+
+import {
+	CalendarIconSvg,
+	PinIconSvg,
+	RightArrowIconSvg,
+	MobileHandSvg,
+} from 'Assets/svg/product';
+import { DotsIllustrationOneSvg } from 'Assets/svg/mobile/needToKnow';
 
 class ConfirmationPage extends React.Component {
 	static propTypes = {
@@ -278,10 +285,7 @@ class ConfirmationPage extends React.Component {
 				</div>
 				<div className='ticket-details-heading'>
 					<div className='ticket-icon'>
-						<EmbedSvg
-							path={this.productSvg}
-							symbolID='calendar-icon'
-						/>
+						<CalendarIconSvg />
 						<div className='date-month-info'>
 							<div className='date'>
 								<span>
@@ -327,7 +331,7 @@ class ConfirmationPage extends React.Component {
 			</div>
 		) : (
 			<div className='pinned-section'>
-				<EmbedSvg symbolID='pin-icon' path={this.productSvg} />
+				<PinIconSvg />
 				<div className='pinned-section-content'>
 					<LSpan>{strings.CNFCM_THIS_IS_NOT_FINAL_TICKET}</LSpan>
 					&nbsp;
@@ -368,12 +372,7 @@ class ConfirmationPage extends React.Component {
 					</div>
 					<div className='price-right'>
 						{price}
-						{this.showViewBooking ? (
-							<EmbedSvg
-								path={this.productSvg}
-								symbolID='right-arrow-icon'
-							/>
-						) : null}
+						{this.showViewBooking ? <RightArrowIconSvg /> : null}
 					</div>
 				</div>
 				<div className='line-two'>
@@ -458,10 +457,6 @@ class ConfirmationPage extends React.Component {
 
 	showViewBooking = !!this.props.user;
 
-	productSvg = require('Static/svg/product.svg');
-
-	needToKnowSvg = require('Static/svg/mobile/need-to-know.svg');
-
 	render() {
 		const {
 			storeHasData,
@@ -545,18 +540,11 @@ class ConfirmationPage extends React.Component {
 		return (
 			<div className='product-page-wrapper product-confirm-wrapper'>
 				<div className='product-confirm-top'>
-					<EmbedSvg
-						path={this.needToKnowSvg}
-						className='dots-one'
-						symbolID='dots-illustration-one'
-					/>
+					<DotsIllustrationOneSvg className='dots-one' />
 					<div className='top-data'>
 						{this.getTopContent()}
 						<div className='mobile-hand-svg'>
-							<EmbedSvg
-								path={this.productSvg}
-								symbolID='mobile-hand'
-							/>
+							<MobileHandSvg />
 						</div>
 					</div>
 				</div>

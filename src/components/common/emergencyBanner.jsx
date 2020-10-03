@@ -1,11 +1,11 @@
 import React from 'react';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
-import CrossSvg from 'Static/svg/product-card.svg';
-import EmbedSvg from './embedSVG';
 import { strings } from 'Constants/strings';
 import { EMERGENCY_PAGE_LINKS } from 'Constants/constants';
 import Conditional from './conditional';
+
+import { CloseSvg } from 'Assets/svg/productCard';
 
 class EmergencyBanner extends React.Component {
 	state = {
@@ -51,11 +51,7 @@ class EmergencyBanner extends React.Component {
 							className='modal-close'
 							onClick={this.hideEmergencyBanner}
 						>
-							<EmbedSvg
-								className='close-icon'
-								path={CrossSvg}
-								symbolID='close'
-							/>
+							<CloseSvg className='close-icon' />
 						</div>
 					</div>
 				</div>

@@ -1,10 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import EmbedSvg from 'Components/common/embedSVG';
 import { format } from 'Utils/dateUtils';
 import { getApiString, replacePageQuery } from 'Utils/urlUtils';
 import { clone } from 'Utils/gen';
+import { CancelSvg } from 'Assets/svg/product';
 
 class FilterTagsElements extends React.PureComponent {
 	static propTypes = {
@@ -112,7 +112,7 @@ class FilterTagsElements extends React.PureComponent {
 				className='core-tag-close'
 				onClick={() => this.removeFilter(k, v)}
 			>
-				<EmbedSvg path={this.tourListPageSVG} symbolID='cancel' />
+				<CancelSvg />
 			</span>
 		</li>
 	);
@@ -155,8 +155,6 @@ class FilterTagsElements extends React.PureComponent {
 	};
 
 	tags = this.getTags(this.props.location);
-
-	tourListPageSVG = require('Static/svg/product.svg');
 
 	render() {
 		const tagsList = this.getFilterTags();

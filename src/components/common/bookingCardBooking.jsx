@@ -2,10 +2,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Rating from './rating';
 import { format, localDateToJsDate } from 'Utils/dateUtils';
-import EmbedSVG from './embedSVG';
 import BestPriceGuaranteed from '../desktop/bestPriceGuaranteed';
 import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
+import { LocationSvg } from 'Assets/svg/product';
 
 const BookingCardBooking = ({
 	name,
@@ -14,7 +14,6 @@ const BookingCardBooking = ({
 	avgRating,
 	selectedDate,
 }) => {
-	const productSvg = require('Static/svg/product.svg');
 	const emptyDetail = '---';
 	const date = selectedDate
 		? format(localDateToJsDate(selectedDate), 'dd mmm yyyy')
@@ -32,7 +31,7 @@ const BookingCardBooking = ({
 						<span className='cta'>{cta}</span>
 					</div>
 					<div className='info-item'>
-						<EmbedSVG path={productSvg} symbolID='location' />
+						<LocationSvg />
 						<span>{address}</span>
 					</div>
 				</div>

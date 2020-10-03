@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from '../common/embedSVG';
+import { CancelSvg } from 'Assets/svg/product';
 
 class PopUpSlide extends React.Component {
 	/**
@@ -21,8 +21,6 @@ class PopUpSlide extends React.Component {
 		}
 	};
 
-	tourListPageSVG = require('Static/svg/product.svg');
-
 	render() {
 		const { visible, heading, children } = this.props;
 		return (
@@ -35,10 +33,7 @@ class PopUpSlide extends React.Component {
 				<div className='core-popup-slide-header'>
 					<span className='core-popup-slide-heading'>{heading}</span>
 					<span onClick={this.clickEvent}>
-						<EmbedSvg
-							path={this.tourListPageSVG}
-							symbolID='cancel'
-						/>
+						<CancelSvg />
 					</span>
 				</div>
 				<div className='core-popup-slide-body'>{children}</div>

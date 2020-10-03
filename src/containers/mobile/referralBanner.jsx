@@ -3,10 +3,10 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Link from 'next/link';
 import Button from 'Components/common/button';
-import EmbedSVG from 'Components/common/embedSVG';
 import LoginWrapper from 'Components/common/loginWrapper';
 import Conditional from 'Components/common/conditional';
 import { getUser } from 'Utils/stateUtils';
+import { DownloadSvg } from 'Assets/svg/rcInvite';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
@@ -32,7 +32,6 @@ class ReferralBannerElements extends React.Component {
 
 	constructor(props) {
 		super(props);
-		this.rcInviteSvg = require('Static/svg/rc-invite.svg');
 	}
 
 	showButton() {
@@ -71,10 +70,7 @@ class ReferralBannerElements extends React.Component {
 				<a className='button-link'>
 					<Button styleClassName='download-app-button'>
 						<div className='download-svg'>
-							<EmbedSVG
-								path={this.rcInviteSvg}
-								symbolID='download'
-							/>
+							<DownloadSvg />
 						</div>
 						<div className='bar-text'>{barText}</div>
 					</Button>

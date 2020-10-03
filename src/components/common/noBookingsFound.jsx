@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import EmbedSVG from './embedSVG';
 import { getWebPathString } from 'Utils/urlUtils';
+import { NoBookingsSvg } from 'Assets/svg/noBooking';
 
 class NoBookingsFound extends React.Component {
 	static propTypes = {
@@ -12,7 +12,6 @@ class NoBookingsFound extends React.Component {
 
 	constructor(props) {
 		super(props);
-		this.noBookings = require('Static/svg/noBooking.svg');
 	}
 
 	onExploreClickLink = () => {
@@ -23,7 +22,7 @@ class NoBookingsFound extends React.Component {
 	};
 
 	getNoBookingsSvg() {
-		return <EmbedSVG path={this.noBookings} symbolID='no-bookings' />;
+		return <NoBookingsSvg />;
 	}
 
 	render() {

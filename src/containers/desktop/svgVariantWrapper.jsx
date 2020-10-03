@@ -26,7 +26,6 @@ import { getTour } from 'Utils/pricingUtils';
 import SvgMapDisplay from 'Components/desktop/svgMapDisplay';
 import SvgVariantSlotList from 'Components/desktop/svgVariantSlotList';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import EmbedSvg from 'Components/common/embedSVG';
 import Conditional from 'Components/common/conditional';
 import { bookingFlowPush, bookingFlowReplace } from 'Utils/bookingFlowUtils';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
@@ -38,6 +37,7 @@ import {
 	getLeftForContainerInPixels,
 } from 'Utils/gen';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import { SeatIconSvg } from 'Assets/svg/productPage';
 
 class SvgVariantWrapperElement extends React.Component {
 	static propTypes = {
@@ -196,8 +196,6 @@ class SvgVariantWrapperElement extends React.Component {
 			: null;
 	}
 
-	productPageSvg = require('Static/svg/product-page.svg');
-
 	cashWings = (
 		<Image
 			src={getImgixUrl({
@@ -209,7 +207,7 @@ class SvgVariantWrapperElement extends React.Component {
 		/>
 	);
 
-	seatIcon = (<EmbedSvg path={this.productPageSvg} symbolID='seat-icon' />);
+	seatIcon = (<SeatIconSvg />);
 
 	selfRef = React.createRef();
 

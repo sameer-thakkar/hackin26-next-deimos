@@ -7,14 +7,14 @@ import { strings } from 'Constants/strings';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import EmailLoginBox from './emailLoginBox';
 import LoginEmailSent from 'Components/common/loginEmailSent';
-import EmbedSVG from 'Components/common/embedSVG';
-import AlertSvg from 'Static/svg/alert.svg';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import PlatformUtils from 'Utils/platformUtils';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { closeLoginModal } from 'Actions/user';
 import { isLoginModalOpen, getUser } from 'Utils/stateUtils';
+
+import { CloseSvg } from 'Assets/svg/alert';
 
 class LoginModal extends React.Component {
 	state = {
@@ -77,7 +77,7 @@ class LoginModal extends React.Component {
 							className='login-modal-exit'
 							onClick={this.triggerClose}
 						>
-							<EmbedSVG path={AlertSvg} symbolID='close' />
+							<CloseSvg />
 						</div>
 						{email ? (
 							<>

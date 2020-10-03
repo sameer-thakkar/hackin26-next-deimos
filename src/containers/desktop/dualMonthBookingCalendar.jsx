@@ -17,11 +17,11 @@ import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
 import { setBookingDate, setBookingTime } from 'Actions/booking';
 import DateBig from 'Components/common/dateBig';
 import DatePickerBigBase from 'Components/common/datePickerBig';
-import EmbedSvg from 'Components/common/embedSVG';
 import Loader from 'Components/common/pageLoader';
 import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { PAGE_TYPE } from 'Constants/constants';
+import { LeftArrowSvg } from 'Assets/svg/productPage';
 
 const MonthScrollDir = { LEFT: -1, RIGHT: +1 };
 
@@ -240,7 +240,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 				className='scroll-left'
 				onClick={() => this.onMonthChange(MonthScrollDir.LEFT)}
 			>
-				<EmbedSvg path={this.arrowSvg} symbolID='left-arrow' />
+				<LeftArrowSvg />
 			</div>
 		) : null;
 		const rightButton = isSecondMonth ? (
@@ -248,7 +248,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 				className='scroll-right'
 				onClick={() => this.onMonthChange(MonthScrollDir.RIGHT)}
 			>
-				<EmbedSvg path={this.arrowSvg} symbolID='left-arrow' />
+				<LeftArrowSvg />
 			</div>
 		) : null;
 		return (
@@ -297,8 +297,6 @@ class BookingCalendarPopup extends DatePickerBigBase {
 	};
 
 	selfRef = React.createRef();
-
-	arrowSvg = require('Static/svg/product-page.svg');
 
 	render() {
 		if (!this.monthDateMap) {

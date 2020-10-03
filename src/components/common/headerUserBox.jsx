@@ -5,13 +5,13 @@ import Link from 'next/link';
 import Router, { withRouter } from 'next/router';
 import { PAGE_TYPE, PROFILE_PAGE_TAB } from 'Constants/constants';
 import { formatPrice } from 'Utils/gen';
-import EmbedSVG from './embedSVG';
 import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import Conditional from './conditional';
 import { getHost, getDomainConfig } from 'Utils/stateUtils';
-import TourListPageSVG from 'Static/svg/tour-list-page.svg';
 import LinkWrapper from './linkWrapper';
+
+import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
 
 class HeaderUserBox extends React.Component {
 	static propTypes = {
@@ -200,10 +200,7 @@ class HeaderUserBox extends React.Component {
 										{firstName}
 									</span>
 								</span>
-								<EmbedSVG
-									path={TourListPageSVG}
-									symbolID='down-no-tail-arrow'
-								/>
+								<DownNoTailArrowSvg />
 							</div>
 						</div>
 						<div

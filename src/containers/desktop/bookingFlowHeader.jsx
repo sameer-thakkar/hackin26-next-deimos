@@ -14,10 +14,10 @@ import SupportOptionsDropdown from 'Components/desktop/supportOptions';
 import HeaderLoginBoxWrapper from './headerLoginBoxWrapper';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import EmbedSvg from 'Components/common/embedSVG';
 import { getPhoneNumber } from 'Utils/cityUtils';
 import { HEADOUT_SUPPORT_LINE } from 'Constants/constants';
 import { constructCityURL } from 'Utils/urlUtils';
+import { RightArrowSvg, SupportIconSvg } from 'Assets/svg/productPage';
 
 class BookingFlowHeaderElements extends React.PureComponent {
 	static propTypes = {
@@ -70,12 +70,10 @@ class BookingFlowHeaderElements extends React.PureComponent {
 					>
 						{`${i + 1}. ${breadCrumbName}`}
 					</LSpan>
-					<EmbedSvg path={this.headerSVG} symbolID='right-arrow' />
+					<RightArrowSvg />
 				</div>
 			);
 		});
-
-	headerSVG = require('Static/svg/product-page.svg');
 
 	render() {
 		const {
@@ -107,10 +105,7 @@ class BookingFlowHeaderElements extends React.PureComponent {
 					) : null}
 					<div className='supportLoginContainer'>
 						<div className='support-container'>
-							<EmbedSvg
-								path={this.headerSVG}
-								symbolID='support-icon'
-							/>
+							<SupportIconSvg />
 							<SupportOptionsDropdown
 								currentCityPhoneNumber={phoneNumber}
 							/>

@@ -2,11 +2,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Button from 'Components/common/button';
-import EmbedSVG from 'Components/common/embedSVG';
 import Conditional from 'Components/common/conditional';
 import LoginWrapper from 'Components/common/loginWrapper';
 import { getUser } from 'Utils/stateUtils';
-import Svg from 'Static/svg/rc-invite.svg';
+import { DownloadSvg } from 'Assets/svg/rcInvite';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
@@ -164,10 +163,7 @@ class ReferralBannerElements extends React.Component {
 											>
 												<Button styleClassName='download-app-button'>
 													<div className='download-svg'>
-														<EmbedSVG
-															path={Svg}
-															symbolID='download'
-														/>
+														<DownloadSvg />
 													</div>
 													<div className='bar-text'>
 														{barText}

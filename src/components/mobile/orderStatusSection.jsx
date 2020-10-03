@@ -5,6 +5,7 @@ import EmbedSVG from '../common/embedSVG';
 import { openChat } from 'Utils/chatUtils';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
+import { TickIconSvg, WaitIconSvg } from 'Assets/svg/orderStatusSection';
 
 const OrderStatusSection = ({ orderStatusText, className }) => {
 	const confirmationPageSvg = require('Static/svg/order-status-section.svg');
@@ -58,18 +59,12 @@ const OrderStatusSection = ({ orderStatusText, className }) => {
 			{!isCancelled ? (
 				<div>
 					<div className={paymentStatusClass}>
-						<EmbedSVG
-							path={confirmationPageSvg}
-							symbolID={'tick-icon'}
-						/>
+						<TickIconSvg />
 						<LSpan className='status-text'>{paymentStatus}</LSpan>
 					</div>
 					<div className='line gray' />
 					<div className={processSectionClass}>
-						<EmbedSVG
-							path={confirmationPageSvg}
-							symbolID={'wait-icon'}
-						/>
+						<WaitIconSvg />
 						<LSpan className='status-text'>
 							{bookingProcessStatus}
 						</LSpan>
@@ -85,10 +80,7 @@ const OrderStatusSection = ({ orderStatusText, className }) => {
 				<div>
 					<div className='line gray' />
 					<div className={processSectionClass}>
-						<EmbedSVG
-							path={confirmationPageSvg}
-							symbolID={'wait-icon'}
-						/>
+						<WaitIconSvg />
 						<LSpan className='status-text'>
 							{bookingProcessStatus}
 						</LSpan>

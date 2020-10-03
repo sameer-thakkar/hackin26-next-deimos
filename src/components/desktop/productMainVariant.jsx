@@ -4,13 +4,11 @@ import ProductMainVariantBase from '../common/productMainVariant';
 import VariantTimeSelection from './variantTimeSelection';
 import DatePickerSmall from '../common/datePickerSmall';
 import { format, localDateToJsDate } from 'Utils/dateUtils';
-import EmbedSvg from '../common/embedSVG';
 import FilterTime from './filterTime';
 import Logo from 'Containers/common/logo';
+import { LongRightArrowSvg } from 'Assets/svg/bookingPage';
 
 class ProductMainVariant extends ProductMainVariantBase {
-	svg = require('Static/svg/booking-page.svg');
-
 	componentDidMount() {
 		super.componentDidMount();
 
@@ -49,11 +47,7 @@ class ProductMainVariant extends ProductMainVariantBase {
 								className='product-name-wrapper'
 								onClick={this.onGoBackClicked}
 							>
-								<EmbedSvg
-									className='go-back'
-									path={this.svg}
-									symbolID='long-right-arrow'
-								/>
+								<LongRightArrowSvg className='go-back' />
 								<h1 className='product-name'>{name}</h1>
 							</div>
 							<div className='selected-date-wrapper'>

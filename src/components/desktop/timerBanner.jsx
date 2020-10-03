@@ -4,7 +4,6 @@ import styled from 'styled-components';
 import Router from 'next/router';
 import moment from 'moment';
 import { getBannerInfo, makeTwoDigit } from 'Utils/gen';
-import EmbedSVG from '../common/embedSVG';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import { strings } from 'Constants/strings';
 import {
@@ -15,7 +14,7 @@ import {
 import DangerousHTML from '../common/dangerousHTML';
 import { isServer } from 'Utils/envUtils';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
-import FeedPageSvg from 'Static/svg/feed-page.svg';
+import { CancelIconSvg } from 'Assets/svg/feedPage';
 
 const BannerWrapper = styled.div`
 	background-color: #000;
@@ -135,7 +134,7 @@ class TimerBanner extends React.Component {
 
 	getCloseIconHTML = () => (
 		<div className='close-banner' onClick={this.onBannerClose}>
-			<EmbedSVG path={FeedPageSvg} symbolID={'cancel-icon'} />
+			<CancelIconSvg />
 		</div>
 	);
 

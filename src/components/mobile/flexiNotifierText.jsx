@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import EmbedSVG from '../common/embedSVG';
 import { isFlexiProductByInventoryType } from 'Utils/bookingFlowUtils';
+import { InfoIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 class FlexiNotifierText extends React.PureComponent {
 	static propTypes = {
@@ -11,7 +11,6 @@ class FlexiNotifierText extends React.PureComponent {
 
 	constructor(props) {
 		super(props);
-		this.bookingPageSvg = require('Static/svg/mobile/booking-page.svg');
 	}
 
 	render() {
@@ -19,7 +18,7 @@ class FlexiNotifierText extends React.PureComponent {
 		if (isFlexiProductByInventoryType(inventoryType)) {
 			return (
 				<div className='tour-info-text'>
-					<EmbedSVG path={this.bookingPageSvg} symbolID='info-icon' />
+					<InfoIconSvg />
 					<span className='info-text'>
 						Your tickets grant entry anytime within working hours
 					</span>

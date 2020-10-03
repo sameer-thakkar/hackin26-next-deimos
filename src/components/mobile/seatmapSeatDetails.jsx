@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from '../common/embedSVG';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
+import { CrossSvg } from 'Assets/svg/product';
 
 class SeatmapSeatDetails extends React.Component {
 	static propTypes = {
@@ -29,7 +29,6 @@ class SeatmapSeatDetails extends React.Component {
 		this.state = {
 			isRemovedSeat: !this.props.isSelectedSeat,
 		};
-		this.svg = require('Static/svg/product.svg');
 	}
 
 	getToolTipItemHtml(item, value) {
@@ -127,11 +126,7 @@ class SeatmapSeatDetails extends React.Component {
 						className='seat-details-close'
 						onClick={this.handleSeatRemove}
 					>
-						<EmbedSvg
-							path={this.svg}
-							className='cross-svg'
-							symbolID='cross'
-						/>
+						<CrossSvg className='cross-svg' />
 					</div>
 				) : null}
 			</div>

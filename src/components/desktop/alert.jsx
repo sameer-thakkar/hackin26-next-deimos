@@ -1,10 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from '../common/embedSVG';
-import ProductPageSvgs from 'Static/svg/product-page.svg';
 import Modal from '../common/modal';
 import Carousel from 'nuka-carousel';
 import { strings } from 'Constants/strings';
+
+import { CrossSvg, ShieldSvg } from 'Assets/svg/productPage';
 
 class Alert extends React.Component {
 	static propTypes = {
@@ -32,7 +32,7 @@ class Alert extends React.Component {
 						contentClassName='product-alert-modal-content'
 					>
 						<div className='close' onClick={this.toggleModal}>
-							<EmbedSvg path={ProductPageSvgs} symbolID='cross' />
+							<CrossSvg />
 						</div>
 						<div className='product-alert-modal-wrapper'>
 							<div className='images'>
@@ -61,7 +61,7 @@ class Alert extends React.Component {
 					</Modal>
 				) : null}
 				<div className='product-alert-icon'>
-					<EmbedSvg path={ProductPageSvgs} symbolID='shield' />
+					<ShieldSvg />
 				</div>
 				<div className='product-alert-title'>
 					{strings.SANITARY_ALERT.TITLE}

@@ -4,7 +4,6 @@ import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import { fetchUserDetails, submitFbLoginToken } from 'Thunks/user';
 import { getFBAppId } from 'Utils/keyUtils';
-import EmbedSvg from 'Components/common/embedSVG';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { error } from 'Utils/logUtils';
 import { notify } from 'Components/common/notify';
@@ -12,6 +11,7 @@ import { strings } from 'Constants/strings';
 import { trackEvent } from 'Utils/analytics';
 import { LOGIN_EVENT, LOGIN_TYPE } from 'Constants/constants';
 import embedScript from 'Components/common/embedScript';
+import { FbIconSvg } from 'Assets/svg/signIn';
 
 class FacebookLoginButtonElements extends React.Component {
 	static propTypes = {
@@ -161,8 +161,6 @@ class FacebookLoginButtonElements extends React.Component {
 		});
 	};
 
-	signInSvg = require('Static/svg/sign-in.svg');
-
 	render = () => {
 		const { children } = this.props;
 		const { loading } = this.state;
@@ -175,11 +173,7 @@ class FacebookLoginButtonElements extends React.Component {
 					loading ? 'fb-login-button-disabled' : ''
 				}`}
 			>
-				<EmbedSvg
-					path={this.signInSvg}
-					className='fb-svg'
-					symbolID='fb-icon'
-				/>
+				<FbIconSvg className='fb-svg' />
 				<LSpan>{strings.CNF_CONTINUE.TITLE.FACEBOOK}</LSpan>
 			</div>
 		);

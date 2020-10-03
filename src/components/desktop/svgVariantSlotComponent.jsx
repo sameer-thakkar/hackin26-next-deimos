@@ -4,9 +4,9 @@ import PropTypes from 'prop-types';
 import VariantCardPrice from './variantCardPrice';
 import LSpan from '../common/localizedTags/localizedSpan';
 import Button from '../common/button';
-import EmbedSVG from '../common/embedSVG';
 /* Const */
 import { strings } from 'Constants/strings';
+import { BoltIconSvg } from 'Assets/svg/desktop/bookingPage';
 
 export default class SvgVariantSlotComponent extends React.Component {
 	static propTypes = {
@@ -40,8 +40,6 @@ export default class SvgVariantSlotComponent extends React.Component {
 				</div>
 			</div>
 		) : null;
-
-	bookingPageSvg = require('Static/svg/desktop/booking-page.svg');
 
 	render() {
 		const {
@@ -93,10 +91,7 @@ export default class SvgVariantSlotComponent extends React.Component {
 						remaining > 0 &&
 						availability === 'LIMITED' ? (
 							<LSpan>
-								<EmbedSVG
-									path={this.bookingPageSvg}
-									symbolID='bolt-icon'
-								/>
+								<BoltIconSvg />
 								{remaining === 1
 									? strings.VPVI_TICKET_LEFT
 									: strings.formatString(

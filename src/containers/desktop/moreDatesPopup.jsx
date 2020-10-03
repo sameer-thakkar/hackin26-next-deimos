@@ -15,13 +15,13 @@ import { setBookingDate } from 'Actions/booking';
 /* Components */
 import DateBig from 'Components/common/dateBig';
 import DatePickerBigBase from 'Components/common/datePickerBig';
-import EmbedSvg from 'Components/common/embedSVG';
 import Loader from 'Components/common/pageLoader';
 import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Conditional from 'Components/common/conditional';
 /* Constants */
 import { strings } from 'Constants/strings';
+import { LeftArrowSvg } from 'Assets/svg/feedPage';
 
 const MonthScrollDir = { LEFT: -1, RIGHT: +1 };
 class BookingCalendarPopup extends DatePickerBigBase {
@@ -41,7 +41,6 @@ class BookingCalendarPopup extends DatePickerBigBase {
 	constructor(props) {
 		super(props);
 		this.selfRef = React.createRef();
-		this.arrowSvg = require('Static/svg/feed-page.svg');
 	}
 
 	componentDidMount() {
@@ -185,7 +184,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 				className='scroll-left'
 				onClick={() => this.onMonthChange(MonthScrollDir.LEFT)}
 			>
-				<EmbedSvg path={this.arrowSvg} symbolID='left-arrow' />
+				<LeftArrowSvg />
 			</div>
 		);
 		const rightButton = (
@@ -193,7 +192,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 				className='scroll-right'
 				onClick={() => this.onMonthChange(MonthScrollDir.RIGHT)}
 			>
-				<EmbedSvg path={this.arrowSvg} symbolID='left-arrow' />
+				<LeftArrowSvg />
 			</div>
 		);
 		return (

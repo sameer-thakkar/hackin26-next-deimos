@@ -3,11 +3,11 @@ import withCookies from 'HOC/withCookies';
 import PropTypes from 'prop-types';
 import ProductRating from './productRating';
 import ProductPageDescriptors from './productPageDescriptors';
-import EmbedSvg from '../common/embedSVG';
 import Conditional from '../common/conditional';
 import { strings } from 'Constants/strings';
-import BoostersSvg from 'Static/svg/boosters.svg';
 import ProductPriceSection from './productPriceSection';
+
+import { PeopleWatchingSvg } from 'Assets/svg/boosters';
 
 const ProductOverview = ({ product, cookies }) => {
 	const {
@@ -70,7 +70,7 @@ const ProductOverview = ({ product, cookies }) => {
 			</div>
 			{peopleWatching ? (
 				<p className='cvr-boosters people-watching'>
-					<EmbedSvg path={BoostersSvg} symbolID='people-watching' />
+					<PeopleWatchingSvg />
 					{`${peopleWatching} ${strings.CVRB.PEOPLE_WATCHING}`}
 				</p>
 			) : null}

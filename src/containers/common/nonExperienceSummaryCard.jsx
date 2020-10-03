@@ -23,9 +23,7 @@ import {
 	Image,
 	TextBlock as Text,
 } from '@headout/aer';
-import CheckoutSvg from 'Static/svg/desktop/checkoutPage.svg';
 import { getImgixUrl } from 'Utils/imageUtils';
-import EmbedSVG from 'Components/common/embedSVG';
 import {
 	getItineraryProductId,
 	getProduct,
@@ -64,6 +62,13 @@ import {
 	getPriceProfile,
 	getPricesWithSelections as getPricesWithSelectionsfromBookingUtils,
 } from 'Utils/bookingUtils';
+
+import {
+	HelpBlackSvg,
+	TicketSvg,
+	CalendarSvg,
+	StarSvg,
+} from 'Assets/svg/desktop/checkoutPage';
 
 class NonExperienceSummaryCard extends React.Component {
 	static propTypes = {
@@ -153,11 +158,7 @@ class NonExperienceSummaryCard extends React.Component {
 	helpIcon = (
 		<Container align='center'>
 			<ContainerItem tailwind='ml-1'>
-				<EmbedSVG
-					path={CheckoutSvg}
-					symbolID='help-black'
-					className='cursor-pointer w-2 h-2 mb-.25'
-				/>
+				<HelpBlackSvg className='cursor-pointer w-2 h-2 mb-.25' />
 			</ContainerItem>
 		</Container>
 	);
@@ -417,11 +418,7 @@ class NonExperienceSummaryCard extends React.Component {
 						tailwind={'align-center'}
 						style={{ minWidth: 24 }}
 					>
-						<EmbedSVG
-							path={CheckoutSvg}
-							symbolID='ticket'
-							className='w-2 h-2'
-						/>
+						<TicketSvg className='w-2 h-2' />
 					</ContainerItem>
 					<ContainerItem>
 						<Text size='2' family='content'>
@@ -440,11 +437,7 @@ class NonExperienceSummaryCard extends React.Component {
 			<Conditional if={showDateTimeOnBookingSummary(productTags)}>
 				<Container tailwind='mt-2'>
 					<ContainerItem style={{ minWidth: 24 }}>
-						<EmbedSVG
-							path={CheckoutSvg}
-							symbolID='calendar'
-							className='w-2 h-2 mt-.25'
-						/>
+						<CalendarSvg className='w-2 h-2 mt-.25' />
 					</ContainerItem>
 					<ContainerItem>
 						<Text size='2' family='content'>
@@ -462,11 +455,7 @@ class NonExperienceSummaryCard extends React.Component {
 			<Conditional if={reviewCount > 20}>
 				<Container tailwind='mt-3' align='center'>
 					<ContainerItem>
-						<EmbedSVG
-							path={CheckoutSvg}
-							symbolID='star'
-							className='w-2 h-2'
-						/>
+						<StarSvg className='w-2 h-2' />
 					</ContainerItem>
 					<ContainerItem tailwind='ml-1'>
 						<Text size='2' family='ui'>

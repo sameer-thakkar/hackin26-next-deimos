@@ -5,6 +5,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import Tooltip from './toolTip';
 import EmbedSvg from './embedSVG';
 import Conditional from './conditional';
+import { InfoIconSvg } from 'Assets/svg/checkout';
 
 const TRIGGER_CONDITION = { CLICK: 'CLICK', HOVER: 'HOVER' };
 
@@ -60,10 +61,6 @@ class PriceBreakupItemTooltip extends React.PureComponent {
 		}
 	};
 
-	walletSvg = require('Static/svg/product.svg');
-
-	checkoutSvg = require('Static/svg/checkout.svg');
-
 	render() {
 		const {
 			walletIcon,
@@ -83,11 +80,7 @@ class PriceBreakupItemTooltip extends React.PureComponent {
 						</Conditional>
 						<span>{text || children}</span>
 						{!PlatformUtils.isDesktop() ? (
-							<EmbedSvg
-								path={this.checkoutSvg}
-								className='tooltip-svg'
-								symbolID='info-icon'
-							/>
+							<InfoIconSvg className='tooltip-svg' />
 						) : null}
 					</div>
 					<Conditional if={isTooltipOpen}>

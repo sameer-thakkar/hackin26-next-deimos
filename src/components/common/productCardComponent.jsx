@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import { truncateWithEllipsis } from 'Utils/gen';
-import EmbedSvg from './embedSVG';
 import Price from './price';
 import {
 	getProductCardClickUrl,
@@ -17,13 +16,14 @@ import LazyImage from './lazyImage';
 import WishlistHeart from '../desktop/wishlistHeart';
 import { strings } from 'Constants/strings';
 import LSpan from './localizedTags/localizedSpan';
-import FeedPageSvg from 'Static/svg/feed-page.svg';
 import { trackEvent } from 'Utils/analytics';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import SafeFlag from 'Components/common/safeFlag';
 import FloatingRibbon from 'Components/common/productCardRibbon';
 import { formatDurationToHoursMinutes } from 'Utils/dateUtils';
 import RenderOneOf from 'Components/common/renderOneOf';
+
+import { DiscountSvg, StarSvg } from 'Assets/svg/feedPage';
 
 class ProductCardComponentElements extends React.Component {
 	handleClick = e => {
@@ -159,11 +159,7 @@ class ProductCardComponentElements extends React.Component {
 							<div className='product-detail-left'>
 								{bestDiscount >= 3 ? (
 									<div className='product-discount-wrapper'>
-										<EmbedSvg
-											path={FeedPageSvg}
-											className='discount-svg'
-											symbolID='discount'
-										/>
+										<DiscountSvg className='discount-svg' />
 										<div className='product-discount'>
 											<span>
 												upto {bestDiscount}% off
@@ -190,11 +186,7 @@ class ProductCardComponentElements extends React.Component {
 												</span>
 											</div>
 										) : null}
-										<EmbedSvg
-											path={FeedPageSvg}
-											className='star-svg'
-											symbolID='star'
-										/>
+										<StarSvg className='star-svg' />
 									</div>
 									<div className='product-review-count'>
 										<LSpan>

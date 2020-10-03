@@ -2,9 +2,11 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { openChat } from 'Utils/chatUtils';
 import HoverLink from './hoverLink';
-import EmbedSVG from '../common/embedSVG';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
+
+import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
+import { ChatIconSvg, EmailIconSvg } from 'Assets/svg/support';
 
 class SupportOptionsDropdown extends React.PureComponent {
 	static propTypes = {
@@ -16,10 +18,7 @@ class SupportOptionsDropdown extends React.PureComponent {
 		return (
 			<div className='support-dropdown'>
 				<LSpan>{text}</LSpan>
-				<EmbedSVG
-					path={this.tourListPageSVG}
-					symbolID='down-no-tail-arrow'
-				/>
+				<DownNoTailArrowSvg />
 			</div>
 		);
 	};
@@ -27,10 +26,6 @@ class SupportOptionsDropdown extends React.PureComponent {
 	openChatOnClick = () => {
 		openChat();
 	};
-
-	supportSVG = require('Static/svg/support.svg');
-
-	tourListPageSVG = require('Static/svg/tour-list-page.svg');
 
 	render() {
 		return (
@@ -46,24 +41,21 @@ class SupportOptionsDropdown extends React.PureComponent {
 						className='support-item live-chat'
 						onClick={this.openChatOnClick}
 					>
-						<EmbedSVG path={this.supportSVG} symbolID='chat-icon' />
+						<ChatIconSvg />
 						<LSpan>{strings.CMN_CONTACT.liveChat}</LSpan>
 					</a>
 					<a
 						className='support-item email-us'
 						href='mailto:support@headout.com'
 					>
-						<EmbedSVG
-							path={this.supportSVG}
-							symbolID='email-icon'
-						/>
+						<EmailIconSvg />
 						<LSpan>{strings.CMN_CONTACT.emailUs}</LSpan>
 					</a>
 					<a
 						className='support-item live-chat'
 						href={'https://www.facebook.com/messages/t/headoutapp'}
 					>
-						<EmbedSVG path={this.supportSVG} symbolID='chat-icon' />
+						<ChatIconSvg />
 						<LSpan>{strings.CMN_CONTACT.facebookMessenger}</LSpan>
 					</a>
 				</div>

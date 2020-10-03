@@ -1,10 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import EmbedSVG from '../common/embedSVG';
 import { INVENTORY_TYPE } from 'Constants/constants';
 import { getOpenCloseTime } from 'Utils/variantUtils';
 import LSpan from '../common/localizedTags/localizedSpan';
+import { TimeIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 class OpenCloseTime extends React.PureComponent {
 	static propTypes = {
@@ -16,7 +16,6 @@ class OpenCloseTime extends React.PureComponent {
 
 	constructor(props) {
 		super(props);
-		this.bookingPageSvg = require('Static/svg/mobile/booking-page.svg');
 	}
 
 	render() {
@@ -30,7 +29,7 @@ class OpenCloseTime extends React.PureComponent {
 			return null;
 		return (
 			<div className='tour-info-text'>
-				<EmbedSVG path={this.bookingPageSvg} symbolID='time-icon' />
+				<TimeIconSvg />
 				<span className='info-text'>
 					{getOpenCloseTime(startTime, endTime, inventoryType)}
 					<LSpan className='time-zone'>{timezoneSuffix}</LSpan>

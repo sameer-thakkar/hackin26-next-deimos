@@ -1,8 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import EmbedSVG from '../common/embedSVG';
 import { getDuration } from 'Utils/variantUtils';
+import { DurationIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 class DurationText extends React.PureComponent {
 	static propTypes = {
@@ -12,7 +12,6 @@ class DurationText extends React.PureComponent {
 
 	constructor(props) {
 		super(props);
-		this.bookingPageSvg = require('Static/svg/mobile/booking-page.svg');
 	}
 
 	render() {
@@ -20,7 +19,7 @@ class DurationText extends React.PureComponent {
 		if (!duration) return null;
 		return (
 			<div className='tour-info-text'>
-				<EmbedSVG path={this.bookingPageSvg} symbolID='duration-icon' />
+				<DurationIconSvg />
 				<span className='info-text'>
 					{getDuration(duration, inventoryType)}
 				</span>

@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from '../common/embedSVG';
 import LSpan from '../common/localizedTags/localizedSpan';
+import { EmojiCrySvg } from 'Assets/svg/checkout';
 
 class ContextualErrorCard extends React.Component {
 	static propTypes = {
@@ -19,14 +19,12 @@ class ContextualErrorCard extends React.Component {
 		);
 	}
 
-	checkoutSvg = require('Static/svg/checkout.svg');
-
 	render() {
 		const { title, description, showCta, onClickCta, ctaText } = this.props;
 		return (
 			<div className='error-card-wrapper'>
 				<div className='left'>
-					<EmbedSvg path={this.checkoutSvg} symbolID='emoji-cry' />
+					<EmojiCrySvg />
 				</div>
 				<div className='right'>
 					<LSpan className='title'>{title}</LSpan>

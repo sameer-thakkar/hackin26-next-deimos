@@ -7,10 +7,12 @@ import { trackEvent } from 'Utils/analytics';
 import { setBookingDate } from 'Actions/booking';
 import DualMonthCalendar from './dualMonthBookingCalendar';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import EmbedSvg from 'Components/common/embedSVG';
 import { strings } from 'Constants/strings';
 import { formatUsingMoment } from 'Utils/dateUtils';
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
+
+import { DropdownArrowSolidSvg } from 'Assets/svg/productPage';
+import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
 
 class DateSelectorElement extends React.PureComponent {
 	static propTypes = {
@@ -28,11 +30,7 @@ class DateSelectorElement extends React.PureComponent {
 
 	componentDidMount() {
 		this.dropdownArrowSolid = (
-			<EmbedSvg
-				className='dropdown-svg'
-				path={this.productPageSvg}
-				symbolID='dropdown-arrow-solid'
-			/>
+			<DropdownArrowSolidSvg className='dropdown-svg' />
 		);
 		const { selectedDate } = this.props.booking;
 		if (!selectedDate) {
@@ -80,12 +78,10 @@ class DateSelectorElement extends React.PureComponent {
 				<LSpan className='date-selection-button'>{text}</LSpan>
 				<div className='dropdown-div'>
 					{isSeatMap ? (
-						<EmbedSvg
+						<DownNoTailArrowSvg
 							className={`dropdown-svg ${
 								isCalendarOpen ? 'open-calendar' : ''
 							}`}
-							path={this.arrowSvg}
-							symbolID='down-no-tail-arrow'
 						/>
 					) : (
 						this.dropdownArrowSolid
@@ -115,10 +111,6 @@ class DateSelectorElement extends React.PureComponent {
 			date: sortedInventoryDates.get(0),
 		});
 	};
-
-	productPageSvg = require('Static/svg/product-page.svg');
-
-	arrowSvg = require('Static/svg/tour-list-page.svg');
 
 	render() {
 		const { isSeatMap } = this.props;
