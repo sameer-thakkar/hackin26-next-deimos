@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from '../common/embedSVG';
+import { LeftArrowSvg, RightArrowSvg } from 'Assets/svg/productPage';
 
 class Carousel extends React.PureComponent {
 	constructor(props, context) {
@@ -8,7 +8,6 @@ class Carousel extends React.PureComponent {
 		this.state = {
 			activeIndex: props.defaultIndex,
 		};
-		this.productPageSvg = require('Static/svg/product-page.svg');
 	}
 
 	componentDidMount() {
@@ -98,10 +97,7 @@ class Carousel extends React.PureComponent {
 						}`}
 						onClick={this.onPreviousClick}
 					>
-						<EmbedSvg
-							path={this.productPageSvg}
-							symbolID='left-arrow'
-						/>
+						<LeftArrowSvg />
 					</div>
 				) : null}
 				{children.size > 1 && !isMobile ? (
@@ -113,10 +109,7 @@ class Carousel extends React.PureComponent {
 						}`}
 						onClick={this.onNextClick}
 					>
-						<EmbedSvg
-							path={this.productPageSvg}
-							symbolID='right-arrow'
-						/>
+						<RightArrowSvg />
 					</div>
 				) : null}
 			</div>

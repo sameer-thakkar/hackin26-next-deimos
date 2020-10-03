@@ -37,11 +37,9 @@ import {
 	SAFETY_BANNERS_TYPE,
 } from 'Constants/constants';
 import Sticky from 'Components/common/sticky';
-import ProductPageSvg from 'Static/svg/product.svg';
 import { updateUserAttributes } from 'Actions/user';
 import { strings } from 'Constants/strings';
 import WishlistModal from 'Components/desktop/wishlistModal';
-import EmbedSvg from 'Components/common/embedSVG';
 import PageLoader from 'Components/common/pageLoader';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
@@ -58,6 +56,8 @@ import SafeBanner from 'Components/common/safeBanner';
 import SafeFlag from 'Components/common/safeFlag';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import RenderOneOf from 'Components/common/renderOneOf';
+
+import { MapsIconSvg } from 'Assets/svg/product';
 
 class ProductPageElements extends ProductPageBase {
 	componentDidMount() {
@@ -408,10 +408,7 @@ class ProductPageElements extends ProductPageBase {
 												}}
 											>
 												<div className='maps-icon-svg'>
-													<EmbedSvg
-														path={ProductPageSvg}
-														symbolID='maps-icon'
-													/>
+													<MapsIconSvg />
 												</div>
 												<LSpan>
 													{strings.PP_LABEL_VIEW_GMAP}

@@ -1514,4 +1514,105 @@ export const PT = {
 		},
 	},
 	CBB_BOOK_NOW: 'Reserve agora',
+	REFERRAL_PAGE: {
+		GET_INSPIRED_SECTION: {
+			TITLE: 'Inspire-se com estas incríveis experiências da Headout',
+			TITLE_MOBILE: 'Inspire-se',
+		},
+		CITY_CARDS_SECTION: {
+			TITLE: 'Encontre a Headout em 14 cidades',
+		},
+		BANNER: {
+			BANNER_CENTER: {
+				TITLE: {
+					DEFAULT: 'Olá, {0} estão esperando por você.',
+					OFFLINE:
+						'Pedimos desculpas, nosso programa de recomendações está fora do ar. Voltaremos em breve.',
+				},
+				SUB_TEXT: {
+					DEFAULT:
+						'Você pode usar o crédito para descobrir e reservar incríveis excursões, atividades e experiências.',
+					OFFLINE:
+						'Porém, você ainda pode descobrir e reservar excursões incríveis, atividades e experiências.',
+				},
+			},
+			BANNER_LEFT: {
+				TITLE: 'Receba {0} em créditos da Headout',
+				SUB_TEXT_1: 'Não sabe o que fazer no fim de semana?',
+				SUB_TEXT_2: 'E saia para descobrir o mundo em sua volta!',
+			},
+			CUSTOMERS: {
+				START: 'Mais de 5 milhões de pessoas',
+				END: 'já usaram nossos serviços',
+			},
+			EXPERIENCES: {
+				START: 'Mais de 10 mil',
+				END: 'experiências para explorar',
+			},
+		},
+		HEADOUT_DESCRIPTION: {
+			TITLE: 'Headout é:',
+			PITCH_1: {
+				TEXT: 'Plataforma {0} usada por mais de {1} pessoas, todo mês',
+				SPECIAL_TEXT_0: 'de confiança',
+				SPECIAL_TEXT_1: '100 mil',
+			},
+			PITCH_2: {
+				TEXT: 'A melhor forma de {0} pagando menos',
+				SPECIAL_TEXT_0: 'se divertir',
+			},
+			PITCH_3: {
+				TEXT:
+					'O lugar onde planos viram realidade, mesmo aqueles de {0}',
+				SPECIAL_TEXT_0: 'última hora',
+			},
+			PITCH_4: {
+				TEXT: 'A maneira de {0} mais de {1} experiências.',
+				SPECIAL_TEXT_0: 'descobrir',
+				SPECIAL_TEXT_1: '10 mil',
+			},
+		},
+		HEADOUT_REVIEW: {
+			SECTION_TITLE: 'Confira a opinião das pessoas',
+			USER_REVIEWS: [
+				{
+					TITLE: 'Experiência incrível por um preço excepcional',
+					CONTENT:
+						'Nosso motorista para o deserto foi extremamente amigável e muito informativo. Em geral, um momento muito bom e recomendaria a todos os que estão de férias em Dubai!',
+				},
+				{
+					TITLE: 'Ótimo atendimento ao cliente',
+					CONTENT:
+						'A representante da Headout estava lá prontamente às 19h30. Os assentos foram ótimos. Tudo correu perfeitamente bem do começo ao fim! Definitivamente recomendaria Headout a todos os meus amigos e familiares!',
+				},
+				{
+					TITLE: 'Vale muito a pena!',
+					CONTENT:
+						'Estávamos na fila das Catacumbas em Paris por mais de uma hora e quase não nos movemos. Compramos, então, ingressos da Headout e os retiramos com um representante, entrando direto na atração depois. Isso nos poupou muito tempo.',
+				},
+			],
+		},
+		REASONS_WHY: {
+			SECTION_TITLE:
+				'Ainda não está convencido(a)? Aqui estão 3 razões para reservar com a Headout',
+			PRICE_GUARANTEE: {
+				TITLE: 'Garantia de melhor preço',
+				DESCRIPTION:
+					'Desfrute de acesso exclusivo aos preços mais baixos com disponibilidade de última hora.',
+			},
+			EXPERIENCES: {
+				TITLE: 'Experiências exclusivas',
+				DESCRIPTION:
+					'De experiências pouco conhecidas a atrações populares, descubra o melhor da cidade.',
+			},
+			HELP: {
+				TITLE: 'Atendimento 24x7',
+				DESCRIPTION:
+					'Tem alguma pergunta? Use o chat ao vivo com nossos especialistas locais em qualquer lugar, a qualquer momento.',
+			},
+		},
+		REVIEW_CARD: {
+			READ_MORE: 'Saiba mais',
+		},
+	},
 };

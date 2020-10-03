@@ -3,8 +3,6 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import Link from 'next/link';
-import EmbedSVG from '../common/embedSVG';
-import AlertSvg from 'Static/svg/alert.svg';
 import {
 	getFilters,
 	getLocationObjectFromRouter,
@@ -13,6 +11,8 @@ import {
 } from 'Utils/urlUtils';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
+
+import { NotfoundSvg } from 'Assets/svg/alert';
 
 class ProductsNotFoundElements extends React.Component {
 	onFiltersResetClick = () => {
@@ -67,7 +67,7 @@ class ProductsNotFoundElements extends React.Component {
 	render() {
 		return (
 			<div className='products-not-found'>
-				<EmbedSVG path={AlertSvg} symbolID='notfound' />
+				<NotfoundSvg />
 				{this.getMessage()}
 			</div>
 		);

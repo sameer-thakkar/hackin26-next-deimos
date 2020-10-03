@@ -4,14 +4,12 @@ import PropTypes from 'prop-types';
 /* Components/Containers */
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import EmbedSvg from 'Components/common/embedSVG';
 /* Constants */
 import { strings } from 'Constants/strings';
 /* Utils */
 import { getDateAfterXDays } from 'Utils/dateUtils';
 import { getVariantRelatedExpiryDate } from 'Utils/productUtils';
-/* SVG */
-import ProductPageSvg from 'Static/svg/product-page.svg';
+import { ConfettiMobileSvg } from 'Assets/svg/productPage';
 
 const FuturesBookingCard = ({
 	onOpenDiscountedFuturesModal,
@@ -45,11 +43,7 @@ const FuturesBookingCard = ({
 					)}
 				</LSpan>
 			</div>
-			<EmbedSvg
-				className='confetti-icon'
-				path={ProductPageSvg}
-				symbolID='confetti-mobile'
-			/>
+			<ConfettiMobileSvg className='confetti-icon' />
 			<div
 				className='info-more-container'
 				onClick={() => onOpenDiscountedFuturesModal({ showCTA: true })}

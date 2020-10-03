@@ -1,6 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Conditional from './conditional';
+import LH1 from 'Components/common/localizedTags/localizedHeading1';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
 
 /**
  * This core component implements a section header with the
@@ -24,9 +26,13 @@ const SectionHeader = props => {
 				<div className='core-section-text-container'>
 					<Conditional if={title}>
 						{headingType === 'h1' ? (
-							<h1 className={computedTitleClassName}>{title}</h1>
+							<LH1 className={computedTitleClassName}>
+								{title}
+							</LH1>
 						) : (
-							<h2 className={computedTitleClassName}>{title}</h2>
+							<LH2 className={computedTitleClassName}>
+								{title}
+							</LH2>
 						)}
 					</Conditional>
 					<Conditional if={subtitle}>

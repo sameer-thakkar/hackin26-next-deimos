@@ -11,7 +11,6 @@ import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
 import { getFirstName } from 'Utils/stringUtils';
 import { formatPriceValue } from 'Utils/gen';
 import { getImgixImageUrl } from 'Utils/imageUtils';
-import EmbedSvg from './embedSVG';
 import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import Conditional from './conditional';
@@ -22,6 +21,13 @@ import {
 	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
 	getPeopleDescription,
 } from 'Utils/seatmapUtils';
+import {
+	PaxSvg,
+	LocationSvg,
+	CalendarSvg,
+	TicketSvg,
+	ScheduleSvg,
+} from 'Assets/svg/product';
 
 const VoucherConfirmation = ({
 	product,
@@ -30,7 +36,6 @@ const VoucherConfirmation = ({
 	imageNumber,
 	showViewBooking,
 }) => {
-	const productSvg = require('Static/svg/product.svg');
 	const { name: productName, currency, imageUploads = new List() } = product;
 	const { userFields, bookingId, bookingResponse } = booking;
 	const {
@@ -94,7 +99,7 @@ const VoucherConfirmation = ({
 					</div>
 					<div className='people-desc'>
 						<div className='people-desc-svg'>
-							<EmbedSvg path={productSvg} symbolID='pax' />
+							<PaxSvg />
 						</div>
 						<div className='people-desc-text'>
 							{`${userName}, ${peopleDisplayDesc}`}
@@ -102,17 +107,14 @@ const VoucherConfirmation = ({
 					</div>
 					<Conditional if={address}>
 						<div className='info-item'>
-							<EmbedSvg path={productSvg} symbolID='location' />
+							<LocationSvg />
 							<span>{address}</span>
 						</div>
 					</Conditional>
 					<Conditional if={slotDesc}>
 						<div className='ticket-info'>
 							<div className='ticket-info-svg'>
-								<EmbedSvg
-									path={productSvg}
-									symbolID='calendar'
-								/>
+								<CalendarSvg />
 							</div>
 							<div className='ticket-info-text'>{slotDesc}</div>
 						</div>
@@ -120,7 +122,7 @@ const VoucherConfirmation = ({
 					<Conditional if={ticketDesc}>
 						{isSeatmapProduct ? (
 							<div className='info-item'>
-								<EmbedSvg path={productSvg} symbolID='ticket' />
+								<TicketSvg />
 								<span className='description'>
 									{ticketDesc.split('\n').map((i, index) => (
 										<div key={index}>{i}</div>
@@ -130,10 +132,7 @@ const VoucherConfirmation = ({
 						) : (
 							<div className='ticket-info'>
 								<div className='ticket-info-svg'>
-									<EmbedSvg
-										path={productSvg}
-										symbolID='schedule'
-									/>
+									<ScheduleSvg />
 								</div>
 								<div className='ticket-info-text'>
 									{ticketDesc}

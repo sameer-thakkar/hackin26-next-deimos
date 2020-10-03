@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import enhanceWithClickOutside from './outsideClickHoc';
 import DropDownItem from './dropDownItem';
-import EmbedSvg from './embedSVG';
+import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
 
 class DropDownSelector extends React.Component {
 	static propTypes = {
@@ -56,8 +56,6 @@ class DropDownSelector extends React.Component {
 		this.setState({ showHover: false });
 	}
 
-	tourListPageSVG = require('Static/svg/tour-list-page.svg');
-
 	render() {
 		const { className, defaultSelectedIndex, items } = this.props;
 		const { showHover } = this.state;
@@ -82,11 +80,7 @@ class DropDownSelector extends React.Component {
 							defaultSelectedIndex >= 0 ? '' : 'grayed'
 						} ${showHover ? 'hovered' : ''}`.trim()}
 					>
-						<EmbedSvg
-							path={this.tourListPageSVG}
-							className='dropdown-svg'
-							symbolID='down-no-tail-arrow'
-						/>
+						<DownNoTailArrowSvg className='dropdown-svg' />
 					</div>
 				</div>
 				<div className={`drop-down-list ${showHover ? 'hovered' : ''}`}>

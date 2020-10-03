@@ -5,7 +5,6 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { getWebPathString } from 'Utils/urlUtils';
 import { SEARCH_EVENT, SEARCH_LOCATION } from 'Constants/constants';
-import EmbedSvg from 'Components/common/embedSVG';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { getExperimentVariables } from 'Utils/experiments/experimentUtils';
@@ -21,7 +20,12 @@ import { hideMobileStickyFooter } from 'Utils/bookingFlowUtils';
 import Conditional from 'Components/common/conditional';
 import { getCityDisplayName } from 'Utils/cityUtils';
 import { setGTMExperimentData } from 'Thunks/gtm';
-import FooterSvg from 'Static/svg/footer.svg';
+import {
+	SearchIconMobileSvg,
+	CollectionsSvg,
+	ExploreSvg,
+	AccountSvg,
+} from 'Assets/svg/footer';
 
 class StickyFooterElements extends React.Component {
 	static propTypes = {
@@ -88,10 +92,7 @@ class StickyFooterElements extends React.Component {
 					onClick={this.handleSearchTabClick}
 				>
 					<div className='icon'>
-						<EmbedSvg
-							path={FooterSvg}
-							symbolID='search-icon-mobile'
-						/>
+						<SearchIconMobileSvg />
 					</div>
 					<div className='text'>
 						<LSpan>{strings.STICKY_FOOTER.HEADING.SEARCH}</LSpan>
@@ -114,7 +115,7 @@ class StickyFooterElements extends React.Component {
 					onClick={this.switchActiveTab}
 				>
 					<div className='icon'>
-						<EmbedSvg path={FooterSvg} symbolID='collections' />
+						<CollectionsSvg />
 					</div>
 					<div className='text'>
 						<LSpan>
@@ -134,7 +135,7 @@ class StickyFooterElements extends React.Component {
 					onClick={this.switchActiveTab}
 				>
 					<div className='icon'>
-						<EmbedSvg path={FooterSvg} symbolID='explore' />
+						<ExploreSvg />
 					</div>
 					<div className='text'>
 						<LSpan>{strings.STICKY_FOOTER.HEADING.CITIES}</LSpan>
@@ -236,10 +237,7 @@ class StickyFooterElements extends React.Component {
 								onClick={this.switchActiveTab}
 							>
 								<div className='icon'>
-									<EmbedSvg
-										path={FooterSvg}
-										symbolID='explore'
-									/>
+									<ExploreSvg />
 								</div>
 								<div className='text'>
 									<LSpan>
@@ -259,7 +257,7 @@ class StickyFooterElements extends React.Component {
 							onClick={this.switchActiveTab}
 						>
 							<div className='icon'>
-								<EmbedSvg path={FooterSvg} symbolID='account' />
+								<AccountSvg />
 							</div>
 							<div className='text'>
 								<LSpan>

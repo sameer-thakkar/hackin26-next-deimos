@@ -1,6 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSVG from './embedSVG';
+import {
+	ReasonOneSvg,
+	ReasonTwoSvg,
+	ReasonThreeSvg,
+} from 'Assets/svg/rcInvite';
+import { strings } from 'Constants/strings';
+import LSpan from './localizedTags/localizedSpan';
 
 class ReasonsWhySection extends React.PureComponent {
 	static propTypes = {
@@ -13,7 +19,6 @@ class ReasonsWhySection extends React.PureComponent {
 
 	constructor(props) {
 		super(props);
-		this.svg = require('Static/svg/rc-invite.svg');
 	}
 
 	render() {
@@ -21,36 +26,62 @@ class ReasonsWhySection extends React.PureComponent {
 		return (
 			<div className='reasons-why-wrapper'>
 				<div className='reasons-why-container'>
-					<EmbedSVG path={this.svg} symbolID='reason-one' />
+					<ReasonOneSvg />
 					<div className='reasons-why-title'>
-						Best Price Guarantee
+						<LSpan>
+							{
+								strings.REFERRAL_PAGE.REASONS_WHY
+									.PRICE_GUARANTEE.TITLE
+							}
+						</LSpan>
 					</div>
 					{mobile ? null : (
 						<div className='reasons-why-text'>
-							Enjoy exclusive access to the lowest prices at last
-							minute availability.
+							<LSpan>
+								{
+									strings.REFERRAL_PAGE.REASONS_WHY
+										.PRICE_GUARANTEE.DESCRIPTION
+								}
+							</LSpan>
 						</div>
 					)}
 				</div>
 				<div className='reasons-why-container'>
-					<EmbedSVG path={this.svg} symbolID='reason-two' />
+					<ReasonTwoSvg />
 					<div className='reasons-why-title'>
-						Handpicked Experiences
+						<LSpan>
+							{
+								strings.REFERRAL_PAGE.REASONS_WHY.EXPERIENCES
+									.TITLE
+							}
+						</LSpan>
 					</div>
 					{mobile ? null : (
 						<div className='reasons-why-text'>
-							From hidden gems to favorite hotspots, discover the
-							city’s best.
+							<LSpan>
+								{
+									strings.REFERRAL_PAGE.REASONS_WHY
+										.EXPERIENCES.DESCRIPTION
+								}
+							</LSpan>
 						</div>
 					)}
 				</div>
 				<div className='reasons-why-container'>
-					<EmbedSVG path={this.svg} symbolID='reason-three' />
-					<div className='reasons-why-title'>24x7 Help Center</div>
+					<ReasonThreeSvg />
+					<div className='reasons-why-title'>
+						<LSpan>
+							{strings.REFERRAL_PAGE.REASONS_WHY.HELP.TITLE}
+						</LSpan>
+					</div>
 					{mobile ? null : (
 						<div className='reasons-why-text'>
-							Have a question? Live chat with our local experts
-							anywhere, anytime.{' '}
+							<LSpan>
+								{
+									strings.REFERRAL_PAGE.REASONS_WHY.HELP
+										.DESCRIPTION
+								}
+							</LSpan>
 						</div>
 					)}
 				</div>

@@ -2,12 +2,11 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import withCookies from 'HOC/withCookies';
 import { getPhoneNumber, isAffiliate } from 'Utils/conciergeUtils';
-import EmbedSvg from '../common/embedSVG';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
+import { CallSvg } from 'Assets/svg/product';
 
 const SupportCard = ({ currentCity, cookies }) => {
-	const tourListPageSVG = require('Static/svg/product.svg');
 	return (
 		<div className='support-card-wrapper'>
 			<div className='support-title'>
@@ -17,7 +16,7 @@ const SupportCard = ({ currentCity, cookies }) => {
 				<LSpan>{strings.PPSC_CONTACT_DESC}</LSpan>
 			</div>
 			<div className='support-number-wrapper'>
-				<EmbedSvg path={tourListPageSVG} symbolID='call' />
+				<CallSvg />
 				<div className='support-number'>
 					<span>
 						{isAffiliate(cookies)

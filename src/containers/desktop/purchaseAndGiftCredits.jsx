@@ -15,7 +15,6 @@ import Conditional from 'Components/common/conditional';
 import CollapsibleQuestionAnswer from 'Components/common/collapsibleQuestionAnswer';
 import Header from 'Containers/desktop/headerDesktop';
 import Modal from 'Components/common/modal';
-import EmbedSVG from 'Components/common/embedSVG';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
@@ -53,8 +52,9 @@ import {
 	PURCHASE_AND_GIFT_CREDITS_IMAGES,
 } from 'Constants/constants';
 import ChevronDown from 'Static/svg/desktop/chevronDown.svg';
-import FeedPageSvg from 'Static/svg/feed-page.svg';
 import { trackEvent } from 'Utils/analytics';
+
+import { CancelIconSvg } from 'Assets/svg/feedPage';
 
 class PurchaseAndGiftCredits extends Component {
 	state = {
@@ -580,10 +580,7 @@ class PurchaseAndGiftCredits extends Component {
 									className='close-button'
 									onClick={this.handleModalClick}
 								>
-									<EmbedSVG
-										path={FeedPageSvg}
-										symbolID={'cancel-icon'}
-									/>
+									<CancelIconSvg />
 								</div>
 								<div className='custom-amount-section'>
 									<LSpan className='heading-text'>

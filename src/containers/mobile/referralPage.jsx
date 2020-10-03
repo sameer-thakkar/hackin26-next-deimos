@@ -10,6 +10,7 @@ import ReasonsWhySection from 'Components/common/reasonsWhy';
 import HeadoutReviewSection from 'Components/common/headoutReviewsSection';
 import { strings } from 'Constants/strings';
 import HelmetUtilities from 'Utils/helmetUtils';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
 
 class ReferralElements extends ReferralPageBase {
 	getProductList = () => (
@@ -52,7 +53,9 @@ class ReferralElements extends ReferralPageBase {
 				/>
 				<div className='referral-container review-section'>
 					<Heading className='referral-header'>
-						<h2>{'See what people are saying about us'}</h2>
+						<LH2>
+							{strings.REFERRAL_PAGE.HEADOUT_REVIEW.SECTION_TITLE}
+						</LH2>
 					</Heading>
 					<HeadoutReviewSection />
 					<hr className='core-section-divider' />
@@ -79,7 +82,12 @@ class ReferralElements extends ReferralPageBase {
 				/>
 				<div className='get-inspired-section-wrapper'>
 					<Heading className='referral-header'>
-						<h2>{'Get Inspired'}</h2>
+						<LH2>
+							{
+								strings.REFERRAL_PAGE.GET_INSPIRED_SECTION
+									.TITLE_MOBILE
+							}
+						</LH2>
 					</Heading>
 					{this.getProductList()}
 					<Link
@@ -95,7 +103,9 @@ class ReferralElements extends ReferralPageBase {
 				</div>
 				<div className='city-cards'>
 					<Heading className='referral-header'>
-						<h2>{'Find Headout in 14 cities'}</h2>
+						<LH2>
+							{strings.REFERRAL_PAGE.CITY_CARDS_SECTION.TITLE}
+						</LH2>
 					</Heading>
 					<CityCardList
 						cities={citiesMap}

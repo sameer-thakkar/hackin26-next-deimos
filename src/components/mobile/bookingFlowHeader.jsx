@@ -12,11 +12,11 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import LSpan from '../common/localizedTags/localizedSpan';
-import EmbedSVG from '../common/embedSVG';
-import SearchIconSvg from 'Static/svg/feed-page.svg';
 import { strings } from 'Constants/strings';
 import { getDomainConfig } from 'Utils/stateUtils';
 import Conditional from 'Components/common/conditional';
+
+import { HelpIconMobileSvg } from 'Assets/svg/feedPage';
 
 class BookingFlowHeader extends React.Component {
 	getStep = () => {
@@ -95,10 +95,7 @@ class BookingFlowHeader extends React.Component {
 				<Conditional if={showHelpLink}>
 					<Link prefetch={false} href={'/help'} to={'/help'}>
 						<a className='header-chat-button' href={'/help'}>
-							<EmbedSVG
-								path={SearchIconSvg}
-								symbolID='help-icon-mobile'
-							/>
+							<HelpIconMobileSvg />
 						</a>
 					</Link>
 				</Conditional>

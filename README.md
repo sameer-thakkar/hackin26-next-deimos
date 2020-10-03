@@ -1,13 +1,18 @@
 # Next Deimos
+
+[![semantic-release](https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg)](https://github.com/semantic-release/semantic-release)
+
 Next Deimos is Headout's web frontend, built with [Next.js](https://nextjs.org/)
 
 ## Prerequisites
+
 To run `next-deimos`, you need
 
 -   A working copy of `node` (>=10.13). To install different versions of node, use [nvm](https://github.com/nvm-sh/nvm) on `bash/zsh` or [fish-nvm](https://github.com/jorgebucaran/fish-nvm) on `fish`
 -   `yarn`. See [Installing Yarn](https://yarnpkg.com/lang/en/docs/install/)
 
 ### Installing Dependencies
+
 Please use `yarn` and **NOT** `npm`.
 
 ```
@@ -15,7 +20,8 @@ $ yarn
 ```
 
 ### Environment Variables
-Add an `env.development` file with the following content to the root of the repository
+
+Add an `.env.development` file with the following content to the root of the repository
 
 ```
 NEXT_PUBLIC_BASE_URL = 'https://www.headout.com'
@@ -27,13 +33,14 @@ NEXT_PUBLIC_CDN_BASE_URL = 'https://assets-web.headout.com'
 NEXT_PUBLIC_NODE_ENV = 'development'
 ```
 
-## Starting dev server 
+## Starting dev server
 
 ```
 $ yarn dev
 ```
 
 ## Local build testing
+
 ```
 $ yarn build && yarn start
 ```
@@ -42,8 +49,8 @@ $ yarn build && yarn start
 
 See [Deployment Workflow](https://github.com/headout/deployment/wiki/Deployment-Workflow).
 
-
 ### Performance Checks after deploying
+
 You can use the following commands for logging performance on our environments
 
 ```
@@ -52,16 +59,18 @@ $ yarn performanceChecks:test   # For test
 $ yarn performanceChecks:stage  # For stage
 ```
 
-##  Contributing
+## Contributing
+
 -   Clone
 -   Create a `<type>-` prefixed branch where `<type>` is a type from the below list
 -   Make a pull request
 -   Squash and merge to `master` and appropriate release branches (`release-<tag>`)
 
+We follow the conventional commit message spec. It's recommended that you read more about it below or on [conventionalcommits.org](https://www.conventionalcommits.org/).
 
-We follow the conventional commit message spec. Please read more about it [here](https://www.conventionalcommits.org/).
+If you don't want to read up on this (not recommended), you can directly use the `yarn commit` script which will take care of following the conventional commits spec for your commit messages.
 
-Basically, the commit messages should be of the following form: 
+Basically, the commit messages should be of the following form:
 
 ```
 <type>[optional scope]: <description>
@@ -71,20 +80,23 @@ Basically, the commit messages should be of the following form:
 [optional footer(s)]
 ```
 
-Types include, but are not limited to:
-* fix
-* feat
-* build
-* chore
-* ci
-* chore
-* docs
-* style
-* refactor
-* perf
-* test
-* !: A commit that appends a `!` after the type/scope, introduces a breaking API change. A BREAKING CHANGE can be part of commits of any type.
+Types include and are limited to:
+| Type | Version Bump | Description and used for |
+| :----: | :---: |-----------------------|
+| feat | minor | New features |
+| fix | patch | Fixing bugs |
+| revert | patch | Reverting commits |
+| perf | patch | Performance improvements |
+| refactor | patch | Refactoring code without changing functionality |
+| build | patch | Build-system changes (deps, webpack, etc.) |
+| chore | patch | General chores like version bump, merges, etc |
+| ci | patch | CI/CD related changes |
+| docs | none | Documentation |
+| test | none | Adding/improving tests |
+| style | none | Code-style, formatting, white-space, etc |
 
+-   !: A commit that appends a `!` after the type/scope, introduces a breaking API change. A BREAKING CHANGE can be part of commits of any type and introduces a major version bump.
+-   A scope of `norelease` with any commit message type will not bump a release version.
 
 Before commits are made, pre-commit hooks run `eslint` & `commitlint` to ensure code consistency.
 

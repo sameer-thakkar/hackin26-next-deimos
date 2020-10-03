@@ -2,11 +2,11 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import SearchProductCard from './searchProductCard';
-import EmbedSvg from '../common/embedSVG';
 import { getCityDisplayName } from 'Utils/cityUtils';
 import { trackEvent } from 'Utils/analytics';
 import { SEARCH_ENTITY_TYPE, SEARCH_EVENT } from 'Constants/constants';
 import { getCitiesMap } from 'Utils/stateUtils';
+import { DownArrowSvg } from 'Assets/svg/product';
 
 class SearchCardGridElements extends React.PureComponent {
 	static propTypes = {
@@ -67,8 +67,6 @@ class SearchCardGridElements extends React.PureComponent {
 		this.props.showMoreClickCallback();
 	};
 
-	downArrowSvg = require('Static/svg/product.svg');
-
 	render = () => {
 		const { showShowMore, className } = this.props;
 		const searchCards = this.getProcessedCards();
@@ -78,7 +76,7 @@ class SearchCardGridElements extends React.PureComponent {
 				onClick={this.showMoreClickCallback}
 			>
 				<div className='scroll-indicator-inner'>
-					<EmbedSvg path={this.downArrowSvg} symbolID='downArrow' />
+					<DownArrowSvg />
 				</div>
 			</div>
 		) : null;

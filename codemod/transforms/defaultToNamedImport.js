@@ -1,6 +1,6 @@
 /**
  * Sample usage:
- * jscodeshift pages/_document.js --transform codemod/transforms/defaultToNamedImport.js --i=StateUtils --i=PlatformUtils --i=KeyUtils
+ * yarn jscodeshift pages/_document.js --transform codemod/transforms/defaultToNamedImport.js --i=StateUtils --i=PlatformUtils --i=KeyUtils
  */
 
 /**

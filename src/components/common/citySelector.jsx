@@ -18,8 +18,8 @@ import {
 } from 'Utils/stateUtils';
 import DropDownSelector from './dropDownSelector';
 import { PAGE_TYPE } from 'Constants/constants';
-import EmbedSvg from './embedSVG';
 import { strings } from 'Constants/strings';
+import { LocationSvg } from 'Assets/svg/feedPage';
 
 class CitySelectorElements extends React.Component {
 	static propTypes = {
@@ -44,13 +44,7 @@ class CitySelectorElements extends React.Component {
 		onCitySelected(selectedCityCode);
 	};
 
-	getLocationSvg = () => (
-		<EmbedSvg
-			path={this.feedPageSvg}
-			className='location-svg'
-			symbolID='location'
-		/>
-	);
+	getLocationSvg = () => <LocationSvg className='location-svg' />;
 
 	getSelectedIndex = () =>
 		this.props.cityCodes.indexOf(this.props.currentCityCode);
@@ -83,8 +77,6 @@ class CitySelectorElements extends React.Component {
 					</Link>
 				);
 			});
-
-	feedPageSvg = require('Static/svg/feed-page.svg');
 
 	render() {
 		const { currentCityCode, citiesMap } = this.props;

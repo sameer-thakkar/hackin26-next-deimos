@@ -16,7 +16,6 @@ import {
 import { getFirstName } from 'Utils/stringUtils';
 import OrderStatusSection from 'Components/desktop/orderStatusSection';
 import WishlistModal from 'Components/desktop/wishlistModal';
-import EmbedSvg from 'Components/common/embedSVG';
 import ConfirmationPageCTA from 'Components/desktop/confirmationPageCTA';
 import InterMiles from 'Components/desktop/interMiles';
 import ReadMoreBox from 'Components/common/readMoreBox';
@@ -66,7 +65,6 @@ import {
 	trackOrderCompletion,
 	trackPageView,
 } from 'Utils/analytics';
-import ProductSvg from 'Static/svg/product.svg';
 import { notify } from 'Components/common/notify';
 import {
 	constructCityURL,
@@ -74,6 +72,8 @@ import {
 	removePageQuery,
 } from 'Utils/urlUtils';
 import { getLocalTimezone } from 'Utils/dateUtils';
+
+import { HandpickedTagSvg } from 'Assets/svg/product';
 
 const VoucherAndFreeTourWrapper = styled.div`
 	position: relative;
@@ -543,10 +543,7 @@ class ConfirmationPage extends React.Component {
 					</div>
 					<div className='feed-container'>
 						<div className='heading-container'>
-							<EmbedSvg
-								path={ProductSvg}
-								symbolID='handpicked-tag'
-							/>
+							<HandpickedTagSvg />
 							<Heading
 								heading={strings.DPCP_HANDPICK_ACTIVIY.title}
 								headingDesc={

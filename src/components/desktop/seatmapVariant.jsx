@@ -8,12 +8,11 @@ import SeatmapTimeSelection from './seatmapTimeSelection';
 import { notify } from '../common/notify';
 import DatePickerSmall from '../common/datePickerSmall';
 import { format, localDateToJsDate } from 'Utils/dateUtils';
-import EmbedSvg from '../common/embedSVG';
 import FilterTime from './filterTime';
 import Logo from 'Containers/common/logo';
 import { bookingFlowPush } from 'Utils/bookingFlowUtils';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
-import BookingSvg from 'Static/svg/booking-page.svg';
+import { LongRightArrowSvg, PencilEditSvg } from 'Assets/svg/bookingPage';
 
 class SeatmapVariant extends SeatmapVariantBase {
 	static propTypes = {
@@ -88,11 +87,7 @@ class SeatmapVariant extends SeatmapVariantBase {
 								className='product-name-wrapper'
 								onClick={this.onGoBackClicked}
 							>
-								<EmbedSvg
-									className='go-back'
-									path={BookingSvg}
-									symbolID='long-right-arrow'
-								/>
+								<LongRightArrowSvg className='go-back' />
 								<h1 className='product-name'>{name}</h1>
 							</div>
 							<div
@@ -105,11 +100,7 @@ class SeatmapVariant extends SeatmapVariantBase {
 										'dddd, mmmm d',
 									)}
 								</span>
-								<EmbedSvg
-									className='booking-slot-date-edit'
-									path={BookingSvg}
-									symbolID='pencil-edit'
-								/>
+								<PencilEditSvg className='booking-slot-date-edit' />
 							</div>
 						</div>
 						<div className='booking-slot-right'>

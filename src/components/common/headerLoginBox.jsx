@@ -1,8 +1,9 @@
 import React from 'react';
-import EmbedSVG from './embedSVG';
 import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import LoginWrapper from './loginWrapper';
+import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
+import EmbedSVG from 'Components/common/embedSVG';
 
 class HeaderLoginBox extends React.Component {
 	constructor(props) {
@@ -10,8 +11,6 @@ class HeaderLoginBox extends React.Component {
 		this.state = {
 			showHover: false,
 		};
-		this.tourListPageSVG = require('Static/svg/tour-list-page.svg');
-		this.signInSVG = require('Static/svg/sign-in.svg');
 	}
 
 	shouldComponentUpdate(_, nextState) {
@@ -69,10 +68,7 @@ class HeaderLoginBox extends React.Component {
 			>
 				<div className='login-text' onMouseEnter={this.onMouseEnter}>
 					<LSpan>{strings.CMN_SIGN_IN}</LSpan>
-					<EmbedSVG
-						path={this.tourListPageSVG}
-						symbolID='down-no-tail-arrow'
-					/>
+					<DownNoTailArrowSvg />
 				</div>
 				<div
 					className={`login-popup ${showHover ? 'hovered' : ''}`}

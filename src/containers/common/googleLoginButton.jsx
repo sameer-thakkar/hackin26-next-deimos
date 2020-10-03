@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import { fetchUserDetails, submitGoogleAuthToken } from 'Thunks/user';
-import EmbedSvg from 'Components/common/embedSVG';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { error } from 'Utils/logUtils';
 import { notify } from 'Components/common/notify';
@@ -15,7 +14,7 @@ import Conditional from 'Components/common/conditional';
 import GoogleAuth from 'Components/common/googleAuth';
 import embedScript from 'Components/common/embedScript';
 import { getGoogleAppClientId } from 'Utils/keyUtils';
-import SignInSvg from 'Static/svg/sign-in.svg';
+import { GoogleIconSvg } from 'Assets/svg/signIn';
 
 class GoogleLoginButtonElements extends React.Component {
 	static propTypes = {
@@ -142,11 +141,7 @@ class GoogleLoginButtonElements extends React.Component {
 						loading ? 'google-login-button-disabled' : ''
 					}`}
 				>
-					<EmbedSvg
-						path={SignInSvg}
-						className='google-svg'
-						symbolID='google-icon'
-					/>
+					<GoogleIconSvg className='google-svg' />
 					<LSpan>{strings.CNF_CONTINUE.TITLE.GOOGLE}</LSpan>
 				</div>
 			</Conditional>

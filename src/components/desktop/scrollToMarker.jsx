@@ -1,9 +1,8 @@
 import React from 'react';
-import EmbedSvg from '../common/embedSVG';
 import { smoothScroll } from 'Utils/scrollUtils';
+import { DownArrowSvg } from 'Assets/svg/product';
 
 const ScrollToMarker = () => {
-	const productPageSvg = require('Static/svg/product.svg');
 	return (
 		<div
 			className='scroll-to-marker-wrapper'
@@ -15,7 +14,7 @@ const ScrollToMarker = () => {
 				onClick={() => smoothScroll(this.scrollIndicator, 500)}
 			>
 				<div className='scroll-indicator-inner'>
-					<EmbedSvg path={productPageSvg} symbolID='downArrow' />
+					<DownArrowSvg />
 				</div>
 			</div>
 			<div className='half-line' />

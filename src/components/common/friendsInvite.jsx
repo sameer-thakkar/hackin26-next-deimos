@@ -21,7 +21,6 @@ class FriendsInviteComponent extends React.Component {
 
 	constructor(props) {
 		super(props);
-		this.socialSvg = require('Static/svg/social.svg');
 	}
 
 	getSvg = target => <EmbedSVG path={this.socialSvg} symbolID={target} />;

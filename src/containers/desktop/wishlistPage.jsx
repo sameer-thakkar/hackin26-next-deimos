@@ -8,10 +8,10 @@ import { createWishlist, fetchUserWishlists } from 'Thunks/wishlist';
 import { fetchCities } from 'Thunks/city';
 import SectionHeader from 'Components/common/sectionHeader';
 import Button from 'Components/common/button';
-import EmbedSvg from 'Components/common/embedSVG';
 import ProductCard from 'Components/common/productCardComponent';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import { getUser } from 'Utils/stateUtils';
+import { EmptySvg } from 'Assets/svg/wishlistEmpty';
 
 class WishlistPageElements extends React.Component {
 	state = {
@@ -23,16 +23,10 @@ class WishlistPageElements extends React.Component {
 		onMountDispatch(params.userId);
 	}
 
-	emptyStateSvg = require('Static/svg/wishlist-empty.svg');
-
 	renderEmpty() {
 		return (
 			<div className='empty-state-container'>
-				<EmbedSvg
-					path={this.emptyStateSvg}
-					symbolID='empty'
-					className='empty-svg'
-				/>
+				<EmptySvg className='empty-svg' />
 				<h1 className='core-text-header text-header'>
 					Oops! Looks like you've forgotten to fill your wishlist.
 				</h1>

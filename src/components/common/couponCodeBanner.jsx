@@ -1,8 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSVG from './embedSVG';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
-import FeedPageSVG from 'Static/svg/feed-page.svg';
+import { CancelIconSvg } from 'Assets/svg/feedPage';
 
 class CouponCodeBanner extends React.Component {
 	static propTypes = {
@@ -44,7 +43,7 @@ class CouponCodeBanner extends React.Component {
 				</div>
 				<div className='right'>
 					<div className='svg-icon' onClick={this.onClose}>
-						<EmbedSVG path={FeedPageSVG} symbolID={'cancel-icon'} />
+						<CancelIconSvg />
 					</div>
 				</div>
 			</div>

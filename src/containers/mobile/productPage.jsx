@@ -36,7 +36,6 @@ import ContentOverlay from 'Components/mobile/contentOverlay';
 import CustomHeader from 'Components/mobile/customHeader';
 import SimpleHeader from 'Components/mobile/simpleHeader';
 import ContentBookButton from 'Components/mobile/contentBookButton';
-import EmbedSvg from 'Components/common/embedSVG';
 import ProductCardGrid from 'Components/mobile/productCardGrid';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import PageLoader from 'Components/common/pageLoader';
@@ -48,7 +47,6 @@ import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import HelmetUtilities from 'Utils/helmetUtils';
-import ProductSvg from 'Static/svg/product.svg';
 import {
 	sendVariableToDataLayer,
 	trackEvent,
@@ -71,6 +69,12 @@ import SafeFlag from 'Components/common/safeFlag';
 import { getDateAfterXDays } from 'Utils/dateUtils';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { getGCloudApiKey } from 'Utils/keyUtils';
+
+import {
+	LocationSvg,
+	MapsIconSvg,
+	RightArrowThinSvg,
+} from 'Assets/svg/product';
 
 class ProductPageElements extends ProductPageBase {
 	static propTypes = {
@@ -202,7 +206,7 @@ class ProductPageElements extends ProductPageBase {
 						onClick={this.showMapOverlay}
 					>
 						<div className='details-content-marker'>
-							<EmbedSvg path={ProductSvg} symbolID='location' />
+							<LocationSvg />
 						</div>
 						<DangerousHTML
 							className='details-content-address'
@@ -217,10 +221,7 @@ class ProductPageElements extends ProductPageBase {
 							}}
 						>
 							<div className='maps-icon-svg'>
-								<EmbedSvg
-									path={ProductSvg}
-									symbolID='maps-icon'
-								/>
+								<MapsIconSvg />
 							</div>
 							<span>View in Google Maps</span>
 						</div>
@@ -321,7 +322,7 @@ class ProductPageElements extends ProductPageBase {
 				</div>
 				<div className='details-content' onClick={this.showMapOverlay}>
 					<div className='details-content-marker'>
-						<EmbedSvg path={ProductSvg} symbolID='location' />
+						<LocationSvg />
 					</div>
 					<div className='details-content-address'>
 						<p
@@ -333,10 +334,7 @@ class ProductPageElements extends ProductPageBase {
 						</p>
 					</div>
 					<div>
-						<EmbedSvg
-							path={ProductSvg}
-							symbolID='right-arrow-thin'
-						/>
+						<RightArrowThinSvg />
 					</div>
 				</div>
 				{!latitude ? null : (

@@ -11,11 +11,11 @@ import {
 	getCurrentCityCode,
 	getCurrentCity,
 } from 'Utils/stateUtils';
-import EmbedSVG from '../common/embedSVG';
 import FlowStageDisplay from './flowStageDisplay';
 import HeaderLoginBoxWrapper from 'Containers/desktop/headerLoginBoxWrapper';
 import Logo from 'Containers/common/logo';
 import { HEADOUT_SUPPORT_LINE } from 'Constants/constants';
+import { BackButtonGreySvg } from 'Assets/svg/tourListPage';
 
 class SVGVariantHeader extends React.PureComponent {
 	getFeedClickUrl = () => {
@@ -34,8 +34,6 @@ class SVGVariantHeader extends React.PureComponent {
 
 	componentName = 'header';
 
-	tourListPageSVG = require('Static/svg/tour-list-page.svg');
-
 	render() {
 		const { showHeader, product, location, whiteWashLogo } = this.props;
 		if (!showHeader) {
@@ -47,13 +45,11 @@ class SVGVariantHeader extends React.PureComponent {
 				<div className='booking-flow-header'>
 					<div className='header-first-row'>
 						<div className='left'>
-							<EmbedSVG
+							<BackButtonGreySvg
 								onClick={() => {
 									Router.back();
 								}}
 								className='back-header'
-								path={this.tourListPageSVG}
-								symbolID='back-button-grey'
 							/>
 							<Logo
 								clickUrl={this.getFeedClickUrl()}

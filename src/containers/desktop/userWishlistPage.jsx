@@ -10,9 +10,9 @@ import { PAGE_TYPE } from 'Constants/constants';
 import SectionHeader from 'Components/common/sectionHeader';
 import Button from 'Components/common/button';
 import TextInputBox from 'Components/common/textInputBox';
-import EmbedSvg from 'Components/common/embedSVG';
 import WishlistCard from 'Components/common/wishlistCard';
 import { getUser } from 'Utils/stateUtils';
+import { EmptySvg } from 'Assets/svg/wishlistEmpty';
 
 class UserWishlistPageElements extends React.Component {
 	state = {
@@ -43,16 +43,10 @@ class UserWishlistPageElements extends React.Component {
 
 	componentName = 'user-wishlist-page';
 
-	emptyStateSvg = require('Static/svg/wishlist-empty.svg');
-
 	renderNoWishlists() {
 		return (
 			<div className='empty-state-container'>
-				<EmbedSvg
-					path={this.emptyStateSvg}
-					symbolID='empty'
-					className='empty-svg'
-				/>
+				<EmptySvg className='empty-svg' />
 				<h1 className='core-text-header text-header'>
 					You have no wishlists
 				</h1>

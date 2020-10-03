@@ -25,11 +25,10 @@ import {
 	TextBlock as Text,
 } from '@headout/aer';
 import Close from 'Static/svg/desktop/close.svg';
-import CheckoutSvg from 'Static/svg/desktop/checkoutPage.svg';
 import LoginWrapper from '../common/loginWrapper';
 import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
-import EmbedSVG from '../common/embedSVG';
+import { PromoSvg } from 'Assets/svg/desktop/checkoutPage';
 
 class PromoCode extends React.Component {
 	static propTypes = {
@@ -259,11 +258,7 @@ class PromoCode extends React.Component {
 				style={{ cursor: 'pointer', display: 'flex' }}
 			>
 				<ContainerItem style={{ marginTop: 3 }}>
-					<EmbedSVG
-						path={CheckoutSvg}
-						symbolID='promo'
-						className='w-2 h-2 mb-.25'
-					/>
+					<PromoSvg className='w-2 h-2 mb-.25' />
 				</ContainerItem>
 				<ContainerItem tailwind='ml-1'>
 					<Text size='2' color='teal'>

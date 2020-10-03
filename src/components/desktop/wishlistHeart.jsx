@@ -9,7 +9,6 @@ import { requestWishlist } from 'Thunks/wishlist';
 class WishlistHeartElements extends React.PureComponent {
 	constructor(...args) {
 		super(...args);
-		this.heartSvg = require('Static/svg/heart-icon.svg');
 	}
 
 	onClick = e => {

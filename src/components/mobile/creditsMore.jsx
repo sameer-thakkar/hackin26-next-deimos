@@ -1,13 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from '../common/embedSVG';
 import ShareLink from '../common/shareLink';
 import { getBaseUrl } from 'Utils/urlUtils';
+import { EmailSvg, TextSvg, TwitterSvg } from 'Assets/svg/mobile/share';
 
 class CreditsMore extends React.Component {
 	constructor(props) {
 		super(props);
-		this.shareSvg = require('Static/svg/mobile/share.svg');
 	}
 
 	render() {
@@ -30,10 +29,7 @@ class CreditsMore extends React.Component {
 								className='block credits-more-email'
 							>
 								<div className='svg'>
-									<EmbedSvg
-										path={this.shareSvg}
-										symbolID='email'
-									/>
+									<EmailSvg />
 								</div>
 								<div className='text'>Email</div>
 							</a>
@@ -44,10 +40,7 @@ class CreditsMore extends React.Component {
 								className='block credits-more-text'
 							>
 								<div className='svg'>
-									<EmbedSvg
-										path={this.shareSvg}
-										symbolID='text'
-									/>
+									<TextSvg />
 								</div>
 								<div className='text'>Text</div>
 							</a>
@@ -58,10 +51,7 @@ class CreditsMore extends React.Component {
 								className='block credits-more-twitter'
 							>
 								<div className='svg'>
-									<EmbedSvg
-										path={this.shareSvg}
-										symbolID='twitter'
-									/>
+									<TwitterSvg />
 								</div>
 								<div className='text'>Twitter</div>
 							</a>

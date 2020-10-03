@@ -4,7 +4,6 @@ import styled from 'styled-components';
 import moment from 'moment';
 import Router from 'next/router';
 import { getBannerInfo, makeTwoDigit } from 'Utils/gen';
-import EmbedSVG from '../common/embedSVG';
 import {
 	BANNER_DISPLAY_SIZE,
 	BANNER_PLATFORM,
@@ -19,6 +18,7 @@ import DangerousHTML from '../common/dangerousHTML';
 import { strings } from 'Constants/strings';
 import Conditional from '../common/conditional';
 import { trackEvent } from 'Utils/analytics';
+import { CancelIconSvg } from 'Assets/svg/feedPage';
 
 const BannerWrapper = styled.div`
 	display: flex;
@@ -134,7 +134,6 @@ class TimerPopup extends React.PureComponent {
 		};
 		const { location, city } = this.props;
 		this.bannerInfo = getBannerInfo(location, city);
-		this.feedPageSVG = require('Static/svg/feed-page.svg');
 	}
 
 	componentDidMount = () => {
@@ -193,7 +192,7 @@ class TimerPopup extends React.PureComponent {
 			onClick={this.onModalClose}
 			fullWidth={displayType === BANNER_DISPLAY_SIZE.FULL}
 		>
-			<EmbedSVG path={this.feedPageSVG} symbolID={'cancel-icon'} />
+			<CancelIconSvg />
 		</CloseModal>
 	);
 

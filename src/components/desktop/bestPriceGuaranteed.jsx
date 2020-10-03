@@ -1,13 +1,12 @@
 import React from 'react';
-import EmbedSvg from '../common/embedSVG';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
+import { Emoji100Svg } from 'Assets/svg/productPage';
 
 const BestPriceGuaranteed = () => {
-	const productPageSvg = require('Static/svg/product-page.svg');
 	return (
 		<div className='best-price-guaranteed-wrapper'>
-			<EmbedSvg path={productPageSvg} symbolID='emoji100' />
+			<Emoji100Svg />
 			<LSpan className='block'>{strings.BBC_BEST_PRICE}</LSpan>
 		</div>
 	);

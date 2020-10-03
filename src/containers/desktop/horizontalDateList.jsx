@@ -12,7 +12,6 @@ import { trackEvent } from 'Utils/analytics';
 import { setBookingDate } from 'Actions/booking';
 /* Comp */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import EmbedSvg from 'Components/common/embedSVG';
 import DateButton from 'Components/mobile/dateButton';
 /* Const */
 import { strings } from 'Constants/strings';
@@ -20,6 +19,7 @@ import { VARIANT_FLOW_TYPE } from 'Constants/constants';
 import { isSingleVariantProduct } from 'Utils/bookingFlowUtils';
 import DualMonthCalendar from './dualMonthBookingCalendar';
 import Conditional from 'Components/common/conditional';
+import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 const SHOW_MAX_DATES = 7;
 
@@ -175,10 +175,7 @@ class HorizontalDateList extends React.PureComponent {
 		return (
 			<div className='more-dates-button-wrapper'>
 				<div className='more-dates-button' onClick={onClickMoreDates}>
-					<EmbedSvg
-						path={this.moreDatesSVG}
-						symbolID='calendar-icon'
-					/>
+					<CalendarIconSvg />
 					<p className='more-dates-button-text'>
 						<LSpan>{strings.HORIZONTAL_DATE_LIST.MORE_DATES}</LSpan>
 					</p>
@@ -293,8 +290,6 @@ class HorizontalDateList extends React.PureComponent {
 				: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW,
 		});
 	};
-
-	moreDatesSVG = require('Static/svg/mobile/booking-page.svg');
 
 	render() {
 		const { pricing } = this.props;

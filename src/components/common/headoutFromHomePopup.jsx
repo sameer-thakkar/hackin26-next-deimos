@@ -3,10 +3,8 @@ import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import exitIntentDetector from 'ouibounce';
-import EmbedSVG from 'Components/common/embedSVG';
 import { strings } from 'Constants/strings';
 import { HEADOUT_FROM_HOME } from 'Constants/constants';
-import FeedPageSvg from 'Static/svg/feed-page.svg';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { read, write } from 'Utils/localStoreUtils';
@@ -16,6 +14,8 @@ import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import { isNonBookingFlowPage } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getHost } from 'Utils/stateUtils';
+
+import { CancelIconSvg } from 'Assets/svg/feedPage';
 
 class HeadoutFromHome extends React.Component {
 	state = {
@@ -113,10 +113,7 @@ class HeadoutFromHome extends React.Component {
 							className='close-button'
 							onClick={this.triggerClose}
 						>
-							<EmbedSVG
-								path={FeedPageSvg}
-								symbolID={'cancel-icon'}
-							/>
+							<CancelIconSvg />
 						</div>
 						<div className='headout-from-home-image'>
 							<LazyImage

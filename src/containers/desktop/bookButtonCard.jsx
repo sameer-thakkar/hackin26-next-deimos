@@ -5,7 +5,6 @@ import withCookies from 'HOC/withCookies';
 import { withRouter } from 'next/router';
 import { Image } from '@headout/aer';
 import { setBookingDate } from 'Actions/booking';
-import EmbedSvg from 'Components/common/embedSVG';
 import ContentBookButton from 'Components/desktop/contentBookButton';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import BestPriceGuaranteed from 'Components/desktop/bestPriceGuaranteed';
@@ -22,11 +21,12 @@ import { strings } from 'Constants/strings';
 import { computeDaysTillExperience, formatUsingMoment } from 'Utils/dateUtils';
 import Conditional from 'Components/common/conditional';
 import { CashbackBlock } from 'Components/common/cashbackBlock';
-import ProductPageSvg from 'Static/svg/product-page.svg';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { getTourCityCode } from 'Utils/productUtils';
 import { trackEvent } from 'Utils/analytics';
 import TourBasicPriceWrapper from 'Components/desktop/tourBasicPriceWrapper';
+
+import { DropdownArrowSolidSvg } from 'Assets/svg/productPage';
 
 class BookButtonCardElements extends React.Component {
 	static propTypes = {
@@ -132,13 +132,7 @@ class BookButtonCardElements extends React.Component {
 		/>
 	);
 
-	dropdownArrowSolid = (
-		<EmbedSvg
-			className='dropdown-svg'
-			path={ProductPageSvg}
-			symbolID='dropdown-arrow-solid'
-		/>
-	);
+	dropdownArrowSolid = (<DropdownArrowSolidSvg className='dropdown-svg' />);
 
 	render() {
 		const { product, cookies, user, host } = this.props;

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { getCategoryUrl } from 'Utils/categoryUtils';
 import HeaderCategories from 'Containers/desktop/headerCategories';
 import CategoryImage from './categoryImage';
-import EmbedSvg from '../common/embedSVG';
+import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
 
 class BrowseByCategories extends React.Component {
 	constructor(props) {
@@ -13,14 +13,7 @@ class BrowseByCategories extends React.Component {
 			superCategoryId: '-1',
 			showFullMenu: false,
 		};
-		const tourListPageSVG = require('Static/svg/tour-list-page.svg');
-		this.downArrowSvg = (
-			<EmbedSvg
-				path={tourListPageSVG}
-				symbolID='down-no-tail-arrow'
-				className='child-link-svg'
-			/>
-		);
+		this.downArrowSvg = <DownNoTailArrowSvg className='child-link-svg' />;
 	}
 
 	componentWillReceiveProps(nextProps) {

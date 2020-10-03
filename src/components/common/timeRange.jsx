@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from './embedSVG';
 import { formatTime } from 'Utils/dateUtils';
+import { CheckMarkSvg } from 'Assets/svg/tourListPage';
 
 class TimeRange extends React.Component {
 	static propTypes = {
@@ -12,7 +12,6 @@ class TimeRange extends React.Component {
 
 	constructor(props) {
 		super(props);
-		this.tourListPageSVG = require('Static/svg/tour-list-page.svg');
 	}
 
 	getTimeRangeText() {
@@ -33,10 +32,7 @@ class TimeRange extends React.Component {
 						this.props.isChecked ? 'checked' : ''
 					}`}
 				>
-					<EmbedSvg
-						path={this.tourListPageSVG}
-						symbolID='check-mark'
-					/>
+					<CheckMarkSvg />
 				</div>
 				<div className='time-range-info'>
 					<div className='time-range-name'>

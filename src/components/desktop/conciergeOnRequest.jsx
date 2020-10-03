@@ -8,9 +8,9 @@ import {
 } from 'Utils/conciergeUtils';
 import { openChat } from 'Utils/chatUtils';
 import { getCurrentCity, getProduct, getBooking } from 'Utils/stateUtils';
-import EmbedSvg from '../common/embedSVG';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
+import { ChatSvg, CallSvg, MailSvg } from 'Assets/svg/product';
 
 class ConciergeOnRequestElements extends React.Component {
 	static propTypes = {
@@ -20,9 +20,7 @@ class ConciergeOnRequestElements extends React.Component {
 		booking: PropTypes.object.isRequired,
 	};
 
-	componentDidMount() {
-		this.tourListPageSVG = require('Static/svg/product.svg');
-	}
+	componentDidMount() {}
 
 	onMailClick = () => {
 		const { product, pricing, booking, currentCity } = this.props;
@@ -63,13 +61,13 @@ class ConciergeOnRequestElements extends React.Component {
 						className='help-section chat-section'
 						onClick={this.onChatClick}
 					>
-						<EmbedSvg path={this.tourListPageSVG} symbolID='chat' />
+						<ChatSvg />
 						<div className='help-section-item'>
 							<LSpan>{strings.CMN_CONTACT.chat}</LSpan>
 						</div>
 					</div>
 					<div className='help-section call-section'>
-						<EmbedSvg path={this.tourListPageSVG} symbolID='call' />
+						<CallSvg />
 						<div className='help-section-item'>
 							<LSpan>
 								{strings.formatString(
@@ -83,7 +81,7 @@ class ConciergeOnRequestElements extends React.Component {
 						className='help-section mail-section'
 						onClick={this.onMailClick}
 					>
-						<EmbedSvg path={this.tourListPageSVG} symbolID='mail' />
+						<MailSvg />
 						<div className='help-section-item'>
 							<LSpan>{strings.CMN_CONTACT.email}</LSpan>
 						</div>

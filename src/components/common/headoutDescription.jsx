@@ -1,6 +1,8 @@
 import React from 'react';
-import EmbedSvg from './embedSVG';
 import { getImgixImageUrl } from 'Utils/imageUtils';
+import { CheckboxSvg, IllustrationSvg } from 'Assets/svg/rcInvite';
+import { strings } from 'Constants/strings';
+import LSpan from './localizedTags/localizedSpan';
 
 class HeadoutDescription extends React.PureComponent {
 	getDescriptionList() {
@@ -8,47 +10,81 @@ class HeadoutDescription extends React.PureComponent {
 			<ul className='desc'>
 				<li className='desc-list'>
 					{this.embeddedSvg}
-					<span className='list-text'>
-						A <span className='special'>trusted</span> platform used
-						by <span className='special'>100K+</span> people, each
-						month
-					</span>
+					<LSpan className='list-text'>
+						{strings.formatString(
+							strings.REFERRAL_PAGE.HEADOUT_DESCRIPTION.PITCH_1
+								.TEXT,
+							<LSpan className='special'>
+								{
+									strings.REFERRAL_PAGE.HEADOUT_DESCRIPTION
+										.PITCH_1.SPECIAL_TEXT_0
+								}
+							</LSpan>,
+							<LSpan className='special'>
+								{
+									strings.REFERRAL_PAGE.HEADOUT_DESCRIPTION
+										.PITCH_1.SPECIAL_TEXT_1
+								}
+							</LSpan>,
+						)}
+					</LSpan>
 				</li>
 				<li className='desc-list'>
 					{this.embeddedSvg}
-					<span className='list-text'>
-						The best way to have{' '}
-						<span className='special'>fun</span> while paying less
-					</span>
+					<LSpan className='list-text'>
+						{strings.formatString(
+							strings.REFERRAL_PAGE.HEADOUT_DESCRIPTION.PITCH_2
+								.TEXT,
+							<LSpan className='special'>
+								{
+									strings.REFERRAL_PAGE.HEADOUT_DESCRIPTION
+										.PITCH_2.SPECIAL_TEXT_0
+								}
+							</LSpan>,
+						)}
+					</LSpan>
 				</li>
 				<li className='desc-list'>
 					{this.embeddedSvg}
-					<span className='list-text'>
-						Where plans come to life, even at the{' '}
-						<span className='special'>last minute</span>
-					</span>
+					<LSpan className='list-text'>
+						{strings.formatString(
+							strings.REFERRAL_PAGE.HEADOUT_DESCRIPTION.PITCH_3
+								.TEXT,
+							<LSpan className='special'>
+								{
+									strings.REFERRAL_PAGE.HEADOUT_DESCRIPTION
+										.PITCH_3.SPECIAL_TEXT_0
+								}
+							</LSpan>,
+						)}
+					</LSpan>
 				</li>
 				<li className='desc-list'>
 					{this.embeddedSvg}
-					<span className='list-text'>
-						How people <span className='special'>discover</span> &
-						connect to <span className='special'>10K+</span>{' '}
-						experiences
-					</span>
+					<LSpan className='list-text'>
+						{strings.formatString(
+							strings.REFERRAL_PAGE.HEADOUT_DESCRIPTION.PITCH_4
+								.TEXT,
+							<LSpan className='special'>
+								{
+									strings.REFERRAL_PAGE.HEADOUT_DESCRIPTION
+										.PITCH_4.SPECIAL_TEXT_0
+								}
+							</LSpan>,
+							<LSpan className='special'>
+								{
+									strings.REFERRAL_PAGE.HEADOUT_DESCRIPTION
+										.PITCH_4.SPECIAL_TEXT_1
+								}
+							</LSpan>,
+						)}
+					</LSpan>
 				</li>
 			</ul>
 		);
 	}
 
-	rcInviteSvg = require('Static/svg/rc-invite.svg');
-
-	embeddedSvg = (
-		<EmbedSvg
-			path={this.rcInviteSvg}
-			symbolID='checkbox'
-			className='checkbox'
-		/>
-	);
+	embeddedSvg = (<CheckboxSvg className='checkbox' />);
 
 	phoneUrl1 = getImgixImageUrl(
 		'https://cdn-s3-open.headout.com/referral/mobile4.png',
@@ -64,17 +100,16 @@ class HeadoutDescription extends React.PureComponent {
 				<div className='core-column-container'>
 					<div className='text-wrapper'>
 						<div className='core-text-header margin-adjust'>
-							<span className='description-header'>
-								Headout is
-							</span>
+							<LSpan className='description-header'>
+								{
+									strings.REFERRAL_PAGE.HEADOUT_DESCRIPTION
+										.TITLE
+								}
+							</LSpan>
 						</div>
 						{this.getDescriptionList()}
 						<div className='illustration-div'>
-							<EmbedSvg
-								path={this.rcInviteSvg}
-								symbolID='illustration'
-								className='illustration'
-							/>
+							<IllustrationSvg className='illustration' />
 						</div>
 					</div>
 				</div>

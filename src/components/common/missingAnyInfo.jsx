@@ -1,10 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { openChat } from 'Utils/chatUtils';
-import EmbedSvg from './embedSVG';
 import PlatformUtils from 'Utils/platformUtils';
 import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
+import { BondSvgSvg, SadSvgSvg } from 'Assets/svg/product';
 
 class MissingAnyInfo extends React.Component {
 	static propTypes = {
@@ -29,14 +29,12 @@ class MissingAnyInfo extends React.Component {
 
 	componentName = 'missing-info';
 
-	productSvg = require('Static/svg/product.svg');
-
 	render() {
 		if (this.state.noClick) {
 			return (
 				<div className='missing-any-info'>
 					<div className='missing-title green'>
-						<EmbedSvg path={this.productSvg} symbolID='bond-svg' />
+						<BondSvgSvg />
 						<span>Thank you for your feedback.</span>
 					</div>
 				</div>
@@ -50,7 +48,7 @@ class MissingAnyInfo extends React.Component {
 			return (
 				<div className='missing-any-info'>
 					<div className='missing-title blue'>
-						<EmbedSvg path={this.productSvg} symbolID='sad-svg' />
+						<SadSvgSvg />
 						<span>
 							{strings.PPMO_LET_US_KNOW}
 							{PlatformUtils.isDesktop() ? ' chat.' : chatHtml}

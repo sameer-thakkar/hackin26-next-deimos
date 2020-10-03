@@ -1,15 +1,12 @@
 /* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
-/* Components/Containers */
-import EmbedSvg from 'Components/common/embedSVG';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 /* Constants */
 import { strings } from 'Constants/strings';
 /* Utilities */
 import { formatPrice } from 'Utils/gen';
-/* SVGs */
-import ProductPageSvg from 'Static/svg/product-page.svg';
+import { CurrencyTeaseSvg } from 'Assets/svg/productPage';
 
 const TourBasicPriceWrapper = ({
 	product,
@@ -69,10 +66,7 @@ const TourBasicPriceWrapper = ({
 								strings.BBC_SAVE_DISCOUNT,
 								bestDiscount,
 							)}
-							<EmbedSvg
-								path={ProductPageSvg}
-								symbolID='currency-tease'
-							/>
+							<CurrencyTeaseSvg />
 						</LSpan>
 					</div>
 				)}

@@ -3,8 +3,6 @@ import React from 'react';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
-/* Components/Containers */
-import EmbedSvg from 'Components/common/embedSVG';
 import Conditional from 'Components/common/conditional';
 /* Actions */
 import { openSafetyDetailsModal } from 'Actions/safetyDetails';
@@ -15,9 +13,8 @@ import { SAFETY_BANNERS_TYPE } from 'Constants/constants';
 /* Fonts/Colors */
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-/* SVG */
-import ProductPageSvg from 'Static/svg/product-page.svg';
-import TourListPageSVG from 'Static/svg/feed-page.svg';
+import { GreenShieldSvg } from 'Assets/svg/feedPage';
+import { GreenChevronSvg } from 'Assets/svg/productPage';
 
 const StyledSafeBanner = styled.div`
 	display: grid;
@@ -162,7 +159,6 @@ const KnowMore = styled.div`
 	svg {
 		height: 0.833em;
 		width: 0.41em;
-		fill: ${colors.GREEN_3};
 	}
 	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		justify-content: left;
@@ -213,11 +209,7 @@ const SafeBanner = ({
 			isMobile={isMobile}
 			onClick={() => onOpenSafetyDetailsModal(type)}
 		>
-			<EmbedSvg
-				className='shield-icon'
-				path={TourListPageSVG}
-				symbolID='green-shield'
-			/>
+			<GreenShieldSvg className='shield-icon' />
 			<Heading bannerType={type} isMobile={isMobile}>
 				{heading}
 			</Heading>
@@ -236,11 +228,7 @@ const SafeBanner = ({
 				{type === SAFETY_BANNERS_TYPE.CATEGORY_PAGE && isMobile
 					? ''
 					: strings.SAFE_EXPERIENCE.CTA_TEXT}
-				<EmbedSvg
-					className='chevron'
-					path={ProductPageSvg}
-					symbolID='green-chevron'
-				/>
+				<GreenChevronSvg className='chevron' />
 			</KnowMore>
 		</StyledSafeBanner>
 	);

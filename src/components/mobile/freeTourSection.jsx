@@ -3,12 +3,12 @@ import Link from 'next/link';
 import PropTypes from 'prop-types';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { getBaseUrl } from 'Utils/urlUtils';
-import EmbedSVG from '../common/embedSVG';
 import { strings } from 'Constants/strings';
 import { formatPrice } from 'Utils/gen';
-import GiftWrapperSVG from 'Static/svg/giftWrapper.svg';
 import { trackEvent } from 'Utils/analytics';
 import { CITIES } from 'Constants/constants';
+
+import { GiftWrapperMobileSvg } from 'Assets/svg/giftWrapper';
 
 class FreeTourSection extends React.Component {
 	static propTypes = {
@@ -60,10 +60,7 @@ class FreeTourSection extends React.Component {
 						<span>{heading}</span>
 					</div>
 					<div className='right'>
-						<EmbedSVG
-							path={GiftWrapperSVG}
-							symbolID='gift-wrapper-mobile'
-						/>
+						<GiftWrapperMobileSvg />
 					</div>
 				</div>
 				<div className='center-text'>

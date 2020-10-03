@@ -16,7 +16,6 @@ import { fetchPricing } from 'Thunks/pricing';
 import LeftRightContent from 'Components/mobile/leftRightContent';
 import BookingFlowTitle from 'Components/common/bookingFlowTitle';
 import SingleDateBlock from '../common/singleDate';
-import EmbedSvg from 'Components/common/embedSVG';
 import TimeList from './timeList';
 import VariantSelectionList from 'Components/mobile/variantSelectionList';
 import PageLoader from 'Components/common/pageLoader';
@@ -34,13 +33,14 @@ import {
 import InformationalBanner from 'Components/common/informationalBanner';
 import Conditional from 'Components/common/conditional';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-import BookingFlowSvg from 'Static/svg/mobile/booking-page.svg';
 import {
 	getAnalyticsFlowType,
 	isSingleDateProduct as isSingleDateProductFromBookingFlowUtils,
 	isSingleVariantProduct,
 	isUnavailableProduct,
 } from 'Utils/bookingFlowUtils';
+
+import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 class SelectScreen extends React.Component {
 	static propTypes = {
@@ -134,7 +134,7 @@ class SelectScreen extends React.Component {
 	};
 
 	getMoreDatesHTML = () => {
-		const svg = <EmbedSvg path={BookingFlowSvg} symbolID='calendar-icon' />;
+		const svg = <CalendarIconSvg />;
 		return (
 			<div className='more-dates-wrapper' onClick={this.onMoreDatesClick}>
 				{svg}

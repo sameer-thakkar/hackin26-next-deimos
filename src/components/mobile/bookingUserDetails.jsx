@@ -14,7 +14,6 @@ import {
 } from 'Utils/stateUtils';
 import { setUserDetails } from 'Actions/booking';
 import { FIELD_NAME } from 'Constants/constants';
-import EmbedSvg from '../common/embedSVG';
 import LP from '../common/localizedTags/localizedParagraph';
 import LSpan from '../common/localizedTags/localizedSpan';
 import {
@@ -27,6 +26,7 @@ import {
 	getGiftCreditsUserField,
 	getGiftCreditsUserFieldIndexes,
 } from 'Utils/bookingUtils';
+import EmbedSVG from 'Components/common/embedSVG';
 import BoostersSvg from 'Static/svg/boosters.svg';
 
 class BookingUserDetailsElements extends React.PureComponent {
@@ -193,7 +193,7 @@ class BookingUserDetailsElements extends React.PureComponent {
 					item => item.get('code') === 'MOBILE_TICKET',
 				) ? (
 					<LP className='cvr-boosters timer'>
-						<EmbedSvg path={BoostersSvg} symbolID='m-ticket' />
+						<EmbedSVG path={BoostersSvg} symbolID='m-ticket' />
 						{strings.CVRB.PAPER_LESS}
 					</LP>
 				) : null}

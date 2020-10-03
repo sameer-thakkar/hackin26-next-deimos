@@ -4,10 +4,11 @@ import PropTypes from 'prop-types';
 import { SORT_ORDER, SORT_TYPE } from 'Constants/constants';
 import { trackEvent } from 'Utils/analytics';
 
-import EmbedSvg from '../common/embedSVG';
 import LSpan from '../common/localizedTags/localizedSpan';
 /* Const */
 import { strings } from 'Constants/strings';
+import { StarSvg } from 'Assets/svg/feedPage';
+import { SortIconSvg } from 'Assets/svg/tourListPage';
 /* Comp */
 
 const { POPULARITY, PRICE } = SORT_TYPE;
@@ -25,8 +26,6 @@ class SortOrders extends React.PureComponent {
 
 	constructor(props) {
 		super(props);
-		this.svgFileLocationPopularity = require('Static/svg/feed-page.svg');
-		this.svgFileLocationPrice = require('Static/svg/tour-list-page.svg');
 	}
 
 	onPopularityClicked = () => {
@@ -83,11 +82,7 @@ class SortOrders extends React.PureComponent {
 					}`}
 					onClick={this.onPopularityClicked}
 				>
-					<EmbedSvg
-						path={this.svgFileLocationPopularity}
-						symbolID='star'
-						className='star-svg'
-					/>
+					<StarSvg className='star-svg' />
 					<LSpan>{strings.CP_SORT_POPULARITY}</LSpan>
 					<div className='sort-radio' />
 				</div>
@@ -97,10 +92,7 @@ class SortOrders extends React.PureComponent {
 					}`}
 					onClick={this.onPriceLowToHighClicked}
 				>
-					<EmbedSvg
-						path={this.svgFileLocationPrice}
-						symbolID='sort-icon'
-					/>
+					<SortIconSvg />
 					<LSpan>{strings.CP_PRICE_LOW_HIGH}</LSpan>
 					<div className='sort-radio' />
 				</div>
@@ -110,11 +102,7 @@ class SortOrders extends React.PureComponent {
 					}`}
 					onClick={this.onPriceHighToLowClicked}
 				>
-					<EmbedSvg
-						path={this.svgFileLocationPrice}
-						symbolID='sort-icon'
-						className='flipped-svg'
-					/>
+					<SortIconSvg className='flipped-svg' />
 					<LSpan>{strings.CP_PRICE_HIGH_LOW}</LSpan>
 					<div className='sort-radio' />
 				</div>

@@ -2,11 +2,11 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Conditional from '../common/conditional';
 
-import EmbedSVG from '../common/embedSVG';
 /* Comp */
 import LSpan from '../common/localizedTags/localizedSpan';
 /* Const */
 import { strings } from 'Constants/strings';
+import { BoltIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 class AvailabilityText extends React.PureComponent {
 	static propTypes = {
@@ -17,7 +17,6 @@ class AvailabilityText extends React.PureComponent {
 
 	constructor(props) {
 		super(props);
-		this.bookingPageSvg = require('Static/svg/mobile/booking-page.svg');
 	}
 
 	render() {
@@ -25,7 +24,7 @@ class AvailabilityText extends React.PureComponent {
 		if (availability === 'LIMITED' && remaining < 10 && remaining > 0) {
 			return (
 				<div className='availability-wrapper tour-info-text'>
-					<EmbedSVG path={this.bookingPageSvg} symbolID='bolt-icon' />
+					<BoltIconSvg />
 					<LSpan className='availability info-text'>
 						<Conditional if={isSeatmapFlow}>
 							{strings.VPVI_SELLING_FAST}

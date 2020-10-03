@@ -1,6 +1,6 @@
 /**
  * Sample usage:
- *  jscodeshift src/utils/cardUtils --transform codemod/transforms/staticFnToNamedExport.js
+ *  yarn jscodeshift src/utils/cardUtils --transform codemod/transforms/staticFnToNamedExport.js
  *
  *  * 	1. support replacing self ref Classnames within Utility classes
  * 			2. replace the class only if it contains static methods only and nothing else

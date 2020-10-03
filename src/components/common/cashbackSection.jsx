@@ -6,15 +6,15 @@ import { isFirstVisitToSecureLink } from 'Utils/bookingFlowUtils';
 import { formatPriceValue } from 'Utils/gen';
 import { USER_STATUS_WHILE_BOOKING } from 'Constants/constants';
 import CashbackMissed from './cashbackMissed';
-import EmbedSvg from './embedSVG';
 import { strings } from 'Constants/strings';
 import Heading from './heading';
 import LH2 from './localizedTags/localizedHeading2';
-import ProductSvg from 'Static/svg/product.svg';
 import { getDefaultCurrencyCode } from 'Utils/cityUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
 import { connect } from 'react-redux';
 import { isNormalUser } from 'Utils/userUtils';
+
+import { WalletColoredSvg } from 'Assets/svg/product';
 
 const CashbackSection = ({
 	product,
@@ -49,10 +49,7 @@ const CashbackSection = ({
 				<div className='cashback-confirm-wrapper'>
 					<div className='cashback-confirm'>
 						<div className='cashback-svg'>
-							<EmbedSvg
-								path={ProductSvg}
-								symbolID='wallet-colored'
-							/>
+							<WalletColoredSvg />
 						</div>
 						<div className='cashback-text'>
 							<Heading className='confirm-page-heading'>

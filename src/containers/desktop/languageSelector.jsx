@@ -2,8 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { Map } from 'immutable';
-import EmbedSVG from 'Components/common/embedSVG';
-import alertSVG from 'Static/svg/alert.svg';
+import { CheckIconSvg } from 'Assets/svg/alert';
 
 class LanguageSelectorElements extends React.PureComponent {
 	static propTypes = {
@@ -32,12 +31,7 @@ class LanguageSelectorElements extends React.PureComponent {
 							{displayName}
 						</span>
 						<span className='core-language-check'>
-							{current ? (
-								<EmbedSVG
-									path={alertSVG}
-									symbolID='checkIcon'
-								/>
-							) : null}
+							{current ? <CheckIconSvg /> : null}
 						</span>
 					</a>
 				</li>

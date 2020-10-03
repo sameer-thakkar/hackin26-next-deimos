@@ -4,12 +4,11 @@ import styled from 'styled-components';
 import PropTypes from 'prop-types';
 /* Constants */
 import { strings } from 'Constants/strings';
-/* SVG */
-import EmbedSvg from 'Components/common/embedSVG';
-import TourListPageSVG from 'Static/svg/feed-page.svg';
 /* Fonts/Colors */
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+
+import { GreenShieldSvg } from 'Assets/svg/feedPage';
 
 const StyledSafeFlag = styled.div`
 	position: absolute;
@@ -74,11 +73,7 @@ const SafeFlag = ({
 			isModal={isModal}
 			isProductPage={isProductPage}
 		>
-			<EmbedSvg
-				className='shield-icon'
-				path={TourListPageSVG}
-				symbolID='green-shield'
-			/>
+			<GreenShieldSvg className='shield-icon' />
 			<Label isProductPage={isProductPage} isMobile={isMobile}>
 				{strings.SAFE_EXPERIENCE.FLAG_TEXT}
 			</Label>

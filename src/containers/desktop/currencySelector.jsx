@@ -5,10 +5,10 @@ import { Map } from 'immutable';
 import { changeCurrency } from 'Actions/currency';
 import { CURRENCY_CODES } from 'Constants/constants';
 import { getCurrenciesMap, getCurrentCurrency } from 'Utils/stateUtils';
-import EmbedSVG from 'Components/common/embedSVG';
 import { strings } from 'Constants/strings';
-import alertSVG from 'Static/svg/alert.svg';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { CheckIconSvg } from 'Assets/svg/alert';
 
 class CurrencySelectorElements extends React.PureComponent {
 	static propTypes = {
@@ -45,9 +45,7 @@ class CurrencySelectorElements extends React.PureComponent {
 						{currencyName} ({symbolString})
 					</span>
 					<span className='core-currency-check'>
-						{current ? (
-							<EmbedSVG path={alertSVG} symbolID='checkIcon' />
-						) : null}
+						{current ? <CheckIconSvg /> : null}
 					</span>
 				</li>
 			);

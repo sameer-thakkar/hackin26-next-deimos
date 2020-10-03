@@ -5,8 +5,6 @@ import PropTypes from 'prop-types';
 import withCookies from 'HOC/withCookies';
 import { strings } from 'Constants/strings';
 import TextInput from '../common/textInput';
-import EmbedSVG from '../common/embedSVG';
-import EmbedSvg from '../common/embedSVG';
 import ApplePay from '../common/applePay';
 import {
 	PAYMENT_METHOD,
@@ -32,6 +30,10 @@ import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { getTourCountryCode } from 'Utils/productUtils';
 import CheckoutFootnote from '../common/checkoutFootnote';
 import { getBookingHeaderHeight } from 'Utils/gen';
+
+import { TrustElementSvg } from 'Assets/svg/boosters';
+import { LockIconSvg } from 'Assets/svg/checkout';
+import { SecureCodeSvg } from 'Assets/svg/product';
 
 class BookingPaymentDetailsElements extends React.PureComponent {
 	static propTypes = {
@@ -227,12 +229,6 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 			});
 		}
 	};
-
-	checkoutSvg = require('Static/svg/checkout.svg');
-
-	boostersSvg = require('Static/svg/boosters.svg');
-
-	secureCodeSvg = require('Static/svg/product.svg');
 
 	render() {
 		const {
@@ -452,30 +448,19 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 					</div>
 				</form>
 				<div className='booking-payment-trust-wrapper'>
-					<EmbedSVG
-						path={this.boostersSvg}
-						symbolID='trust-element'
-						className='trust-element-svg'
-					/>
+					<TrustElementSvg className='trust-element-svg' />
 					<LP className='booking-payment-trust fs-15'>
 						{strings.CVRB.TRUST_ELEMENT}
 					</LP>
 				</div>
 				<div className='booking-payment-subtext-wrapper'>
-					<EmbedSVG
-						path={this.checkoutSvg}
-						symbolID='lock-icon'
-						className='pay-securely-svg'
-					/>
+					<LockIconSvg className='pay-securely-svg' />
 					<LP className='booking-payment-subtext fs-13'>
 						{strings.CPPD_CARD_ENCRYPTION}
 					</LP>
 				</div>
 				<div className='booking-secure-code-svg'>
-					<EmbedSvg
-						path={this.secureCodeSvg}
-						symbolID='secure-code'
-					/>
+					<SecureCodeSvg />
 				</div>
 				<CheckoutFootnote
 					onCheckboxToggle={onCheckboxToggle}

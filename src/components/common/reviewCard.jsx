@@ -3,6 +3,9 @@ import PropTypes from 'prop-types';
 import Rating from './rating';
 import { getFirstName } from 'Utils/stringUtils';
 import LazyImage from './lazyImage';
+import { strings } from 'Constants/strings';
+import LSpan from './localizedTags/localizedSpan';
+import LP from './localizedTags/localizedParagraph';
 
 class ReviewCard extends React.PureComponent {
 	static propTypes = {
@@ -58,15 +61,15 @@ class ReviewCard extends React.PureComponent {
 				</div>
 				<div className='review-card-right'>
 					<Rating value={rating} />
-					<span className='review-title'>{title}</span>
-					<p className='review-content'>{content}</p>
+					<LSpan className='review-title'>{title}</LSpan>
+					<LP className='review-content'>{content}</LP>
 					{this.isContentOverflowing() ? (
-						<span
+						<LSpan
 							className='review-read-more'
 							onClick={this.onReadMoreClick}
 						>
-							Read more
-						</span>
+							{strings.REFERRAL_PAGE.REVIEW_CARD.READ_MORE}
+						</LSpan>
 					) : null}
 				</div>
 			</div>

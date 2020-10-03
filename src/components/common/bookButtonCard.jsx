@@ -5,14 +5,13 @@ import { connect } from 'react-redux';
 import { getCashbackString } from 'Utils/productUtils';
 import { formatPrice } from 'Utils/gen';
 import ContentBookButton from '../desktop/contentBookButton';
-import EmbedSvg from './embedSVG';
 import BestPriceGuaranteed from '../desktop/bestPriceGuaranteed';
 import { strings } from 'Constants/strings';
 import LSpan from './localizedTags/localizedSpan';
 import Conditional from './conditional';
 import { getDomainConfig } from 'Utils/stateUtils';
 import { isNormalUser } from 'Utils/userUtils';
-import ProductSvg from 'Static/svg/product.svg';
+import { WalletSvg } from 'Assets/svg/product';
 
 const BookButtonCard = ({ product, cookies, showCashbackInfo }) => {
 	const { currency, listingPrice, callToAction: cta } = product;
@@ -69,7 +68,7 @@ const BookButtonCard = ({ product, cookies, showCashbackInfo }) => {
 			>
 				<div className='cashback-info-section'>
 					<span>
-						<EmbedSvg path={ProductSvg} symbolID='wallet' />
+						<WalletSvg />
 						{cashbackText}
 					</span>
 				</div>

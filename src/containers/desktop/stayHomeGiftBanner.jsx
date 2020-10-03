@@ -1,9 +1,9 @@
 import React from 'react';
 import Link from 'next/link';
-import EmbedSVG from 'Components/common/embedSVG';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import FeedPageSvg from 'Static/svg/feed-page.svg';
 import { strings } from 'Constants/strings';
+
+import { ChevronRightSvg, OnlineGiftBoxSvg } from 'Assets/svg/feedPage';
 
 const StayHomeGiftBanner = ({ lang }) => {
 	return (
@@ -27,11 +27,11 @@ const StayHomeGiftBanner = ({ lang }) => {
 						<LSpan className='lets-gift-text'>
 							{strings.CTP_STAY_AT_HOME_GIFT.CTA}
 						</LSpan>
-						<EmbedSVG path={FeedPageSvg} symbolID='chevron-right' />
+						<ChevronRightSvg />
 					</div>
 				</div>
 				<div className='icon'>
-					<EmbedSVG path={FeedPageSvg} symbolID='online-gift-box' />
+					<OnlineGiftBoxSvg />
 				</div>
 			</div>
 		</Link>

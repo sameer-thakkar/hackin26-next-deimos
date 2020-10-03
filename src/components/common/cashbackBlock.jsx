@@ -4,13 +4,12 @@ import { Image } from '@headout/aer';
 import Conditional from 'Components/common/conditional';
 import { getCashbackAmount, getCashbackString } from 'Utils/productUtils';
 import { showCashbackInfoSection } from 'Utils/hostUtils';
-import CheckoutSvg from 'Static/svg/desktop/checkoutPage.svg';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import LoginWrapper from 'Components/common/loginWrapper';
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import { getImgixUrl } from 'Utils/imageUtils';
-import EmbedSVG from 'Components/common/embedSVG';
+import { HelpBlackSvg } from 'Assets/svg/desktop/checkoutPage';
 
 const cashWings = isProductPage => (
 	<Image
@@ -30,11 +29,7 @@ export const CashbackBlock = props => {
 	const cashbackText = (
 		<div className='tooltip-container'>
 			{getCashbackString(product)}
-			<EmbedSVG
-				path={CheckoutSvg}
-				symbolID='help-black'
-				className='cursor-pointer w-2 h-2 ml-1'
-			/>
+			<HelpBlackSvg className='cursor-pointer w-2 h-2 ml-1' />
 		</div>
 	);
 	const cashbackAmount = getCashbackAmount(product);

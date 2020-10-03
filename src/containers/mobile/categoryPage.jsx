@@ -44,10 +44,14 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import HelmetUtilities from 'Utils/helmetUtils';
 import withAmp from 'HOC/withAmp';
-import TourListPageSVG from 'Static/svg/tour-list-page.svg';
 import Conditional from 'Components/common/conditional';
 import SafeBanner from 'Components/common/safeBanner';
 import CategoryLongForm from 'Components/common/categoryLongForm';
+import {
+	DownNoTailArrowSvg,
+	FilterIcon2Svg,
+	UpNoTailArrowSvg,
+} from 'Assets/svg/tourListPage';
 
 class CategoryPageElements extends React.Component {
 	static propTypes = {
@@ -200,22 +204,22 @@ class CategoryPageElements extends React.Component {
 		switch (sortType) {
 			case SORT_TYPE.POPULARITY: {
 				sortText = strings.CP_SORT_POPULARITY;
-				sortSvg = 'down-no-tail-arrow';
+				sortSvg = DownNoTailArrowSvg;
 				break;
 			}
 			case SORT_TYPE.PRICE: {
 				if (sortOrder === SORT_ORDER.ASC) {
 					sortText = strings.CP_PRICE_LOW_HIGH;
-					sortSvg = 'up-no-tail-arrow';
+					sortSvg = UpNoTailArrowSvg;
 				} else if (sortOrder === SORT_ORDER.DESC) {
 					sortText = strings.CP_PRICE_HIGH_LOW;
-					sortSvg = 'down-no-tail-arrow';
+					sortSvg = DownNoTailArrowSvg;
 				}
 				break;
 			}
 			default: {
 				sortText = strings.CPF_SORT_BY;
-				sortSvg = 'down-no-tail-arrow';
+				sortSvg = DownNoTailArrowSvg;
 				break;
 			}
 		}
@@ -223,9 +227,7 @@ class CategoryPageElements extends React.Component {
 		const sortTypeButton = (
 			<div className='results-sort' onClick={this.showSort}>
 				{sortText ? <LSpan>{sortText}</LSpan> : null}
-				{sortSvg ? (
-					<EmbedSvg path={TourListPageSVG} symbolID={sortSvg} />
-				) : null}
+				{sortSvg()}
 			</div>
 		);
 
@@ -387,10 +389,7 @@ class CategoryPageElements extends React.Component {
 						clickCallback={this.showFilter}
 						ampClickUrl={categoryUrl}
 					>
-						<EmbedSvg
-							path={this.tourListPageSVG}
-							symbolID='filter-icon-2'
-						/>
+						<FilterIcon2Svg />
 						<LSpan>
 							<strong>{strings.CPF_TITLE}</strong>
 						</LSpan>

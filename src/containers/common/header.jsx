@@ -47,7 +47,6 @@ import {
 	fetchCategoriesByCityCodeWithDepth,
 	fetchSuperCategoriesAll,
 } from 'Thunks/category';
-import EmbedSVG from 'Components/common/embedSVG';
 import CurrencySelector from '../desktop/currencySelector';
 import LanguageSelector from '../desktop/languageSelector';
 import Logo from './logo';
@@ -62,6 +61,9 @@ import {
 	checkIfClassNameExistsInList,
 } from 'Utils/gen';
 import { isServer } from 'Utils/envUtils';
+
+import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
+import { AppIconSvg } from 'Assets/svg/header';
 
 class HeaderElements extends React.Component {
 	state = {
@@ -201,10 +203,7 @@ class HeaderElements extends React.Component {
 				<span>
 					{languageText} / {currencyText}
 				</span>
-				<EmbedSVG
-					path={this.tourListPageSVG}
-					symbolID='down-no-tail-arrow'
-				/>
+				<DownNoTailArrowSvg />
 			</div>
 		);
 	};
@@ -212,7 +211,7 @@ class HeaderElements extends React.Component {
 	getAppText = () => (
 		<div className='app-dropdown'>
 			<LSpan>{strings.CMN_DOWNLOAD_APP}</LSpan>
-			<EmbedSVG path={this.headerSVG} symbolID='app-icon' />
+			<AppIconSvg />
 		</div>
 	);
 
@@ -266,10 +265,7 @@ class HeaderElements extends React.Component {
 				</div>
 				<div className='categories-dropdown-large-text'>
 					{strings.CATEGORIES}
-					<EmbedSVG
-						path={this.tourListPageSVG}
-						symbolID='down-no-tail-arrow'
-					/>
+					<DownNoTailArrowSvg />
 				</div>
 			</div>
 		) : (
@@ -400,10 +396,6 @@ class HeaderElements extends React.Component {
 	scrollPos = 0;
 
 	isScrollIncreasing = false;
-
-	tourListPageSVG = require('Static/svg/tour-list-page.svg');
-
-	headerSVG = require('Static/svg/header.svg');
 
 	selfRef = React.createRef();
 

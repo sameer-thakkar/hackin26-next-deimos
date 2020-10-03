@@ -146,6 +146,7 @@
 				svg {
 					width: 8em;
 					height: 8em;
+					margin: 0 auto;
 				}
 
 				.reasons-why-title {
@@ -188,9 +189,33 @@
 		.card-list-wrapper {
 			margin-top: 6rem;
 
+			.arrow-button-list-wrapper {
+
+				.arrow-button-list {
+
+					&.flat-arrows {
+						width: calc(100% - 5em);
+					}
+				}
+			}
+
 			.arrow-button-wrapper {
 				height: 18rem;
 				bottom: auto;
+
+				.arrow-button {
+					&.prev-button {
+						transform: unset;
+					}
+					&.next-button {
+						transform: rotate(180deg);
+					}
+
+					svg {
+						width: 1.5em;
+						height: 2em;
+					}
+				}
 			}
 		}
 	}

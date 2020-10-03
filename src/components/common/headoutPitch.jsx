@@ -5,30 +5,22 @@ import { connect } from 'react-redux';
 import LSpan from './localizedTags/localizedSpan';
 import Conditional from './conditional';
 import { strings } from 'Constants/strings';
-import EmbedSvg from 'Components/common/embedSVG';
-import ProductPageSvg from 'Static/svg/product-page.svg';
 import { getDomainConfig } from 'Utils/stateUtils';
+
+import { LogoSvg, GreenTickSvg } from 'Assets/svg/productPage';
 
 const HeadoutPitch = ({ showHeadoutPitch }) => (
 	<Conditional if={showHeadoutPitch}>
 		<div className='headout-pitch-wrapper'>
 			<div className='pitch-header'>
-				<EmbedSvg
-					className='logo'
-					path={ProductPageSvg}
-					symbolID='logo'
-				/>
+				<LogoSvg className='logo' />
 				<div className='pitch-title'>
 					<LSpan>{strings.GMHS_WHY_HEADOUT}</LSpan>
 				</div>
 			</div>
 			<div className='pitch-content-wrapper'>
 				<div className='pitch-row-wrapper'>
-					<EmbedSvg
-						className='green-tick'
-						path={ProductPageSvg}
-						symbolID='green-tick'
-					/>
+					<GreenTickSvg className='green-tick' />
 					<div className='pitch-content'>
 						<div>
 							<LSpan className='pitch-content-heading'>
@@ -38,11 +30,7 @@ const HeadoutPitch = ({ showHeadoutPitch }) => (
 					</div>
 				</div>
 				<div className='pitch-row-wrapper'>
-					<EmbedSvg
-						className='green-tick'
-						path={ProductPageSvg}
-						symbolID='green-tick'
-					/>
+					<GreenTickSvg className='green-tick' />
 					<div className='pitch-content'>
 						<div>
 							<LSpan className='pitch-content-heading'>
@@ -52,11 +40,7 @@ const HeadoutPitch = ({ showHeadoutPitch }) => (
 					</div>
 				</div>
 				<div className='pitch-row-wrapper'>
-					<EmbedSvg
-						className='green-tick'
-						path={ProductPageSvg}
-						symbolID='green-tick'
-					/>
+					<GreenTickSvg className='green-tick' />
 					<div className='pitch-content'>
 						<div>
 							<LSpan className='pitch-content-heading'>
@@ -66,11 +50,7 @@ const HeadoutPitch = ({ showHeadoutPitch }) => (
 					</div>
 				</div>
 				<div className='pitch-row-wrapper'>
-					<EmbedSvg
-						className='green-tick'
-						path={ProductPageSvg}
-						symbolID='green-tick'
-					/>
+					<GreenTickSvg className='green-tick' />
 					<div className='pitch-content'>
 						<div>
 							<LSpan className='pitch-content-heading'>
@@ -80,11 +60,7 @@ const HeadoutPitch = ({ showHeadoutPitch }) => (
 					</div>
 				</div>
 				<div className='pitch-row-wrapper'>
-					<EmbedSvg
-						className='green-tick'
-						path={ProductPageSvg}
-						symbolID='green-tick'
-					/>
+					<GreenTickSvg className='green-tick' />
 					<div className='pitch-content'>
 						<div>
 							<LSpan className='pitch-content-heading'>

@@ -10,7 +10,6 @@ import HeadoutCreditsPitch from 'Components/common/headoutCreditsPitch';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import ToggleButton from 'Components/common/toggleButton';
 import SlabTab from 'Components/mobile/slabTab';
-import EmbedSVG from 'Components/common/embedSVG';
 import Conditional from 'Components/common/conditional';
 import CollapsibleQuestionAnswer from 'Components/common/collapsibleQuestionAnswer';
 import LP from 'Components/common/localizedTags/localizedParagraph';
@@ -20,7 +19,6 @@ import PageLoader from 'Components/common/pageLoader';
 import { Image } from '@headout/aer';
 import CircularCityList from 'Components/mobile/circularCityList';
 import CategoryCardList from 'Components/mobile/categoryCardList';
-import ChevronDown from 'Static/svg/product-page.svg';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	getDiscountSlabForAmount,
@@ -59,6 +57,8 @@ import {
 	PURCHASE_AND_GIFT_CREDITS_GIFS,
 	PURCHASE_AND_GIFT_CREDITS_IMAGES,
 } from 'Constants/constants';
+
+import { ChevronDownSvg } from 'Assets/svg/productPage';
 
 class PurchaseAndGiftCredits extends Component {
 	state = {
@@ -343,11 +343,7 @@ class PurchaseAndGiftCredits extends Component {
 						return <option value={code}>{code}</option>;
 					})}
 				</select>
-				<EmbedSVG
-					className='down-arrow-svg'
-					path={ChevronDown}
-					symbolID='chevron-down'
-				/>
+				<ChevronDownSvg className='down-arrow-svg' />
 			</div>
 		);
 	};

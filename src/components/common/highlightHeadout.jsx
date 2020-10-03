@@ -1,6 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSVG from './embedSVG';
+import {
+	BestPricesSvg,
+	CuratedDealsSvg,
+	SecureSvg,
+	SupportSvg,
+} from 'Assets/svg/highlightHeadout';
 
 class HighlightHeadout extends React.Component {
 	static propTypes = {
@@ -9,7 +14,6 @@ class HighlightHeadout extends React.Component {
 
 	constructor(props) {
 		super(props);
-		this.highlightSVG = require('Static/svg/highlight-headout.svg');
 	}
 
 	render() {
@@ -27,10 +31,7 @@ class HighlightHeadout extends React.Component {
 						<div className='one-item'>
 							<div className='top-part'>
 								<div className='svg-image'>
-									<EmbedSVG
-										path={this.highlightSVG}
-										symbolID='best-prices'
-									/>
+									<BestPricesSvg />
 								</div>
 								<div className='title'>Best Prices</div>
 							</div>
@@ -42,10 +43,7 @@ class HighlightHeadout extends React.Component {
 						<div className='one-item'>
 							<div className='top-part'>
 								<div className='svg-image'>
-									<EmbedSVG
-										path={this.highlightSVG}
-										symbolID='curated-deals'
-									/>
+									<CuratedDealsSvg />
 								</div>
 								<div className='title'>Curated Deals</div>
 							</div>
@@ -57,10 +55,7 @@ class HighlightHeadout extends React.Component {
 						<div className='one-item'>
 							<div className='top-part'>
 								<div className='svg-image'>
-									<EmbedSVG
-										path={this.highlightSVG}
-										symbolID='secure'
-									/>
+									<SecureSvg />
 								</div>
 								<div className='title'>100% Secure</div>
 							</div>
@@ -72,10 +67,7 @@ class HighlightHeadout extends React.Component {
 						<div className='one-item'>
 							<div className='top-part'>
 								<div className='svg-image'>
-									<EmbedSVG
-										path={this.highlightSVG}
-										symbolID='support'
-									/>
+									<SupportSvg />
 								</div>
 								<div className='title'>24x7 Support</div>
 							</div>

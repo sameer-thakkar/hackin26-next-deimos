@@ -2,7 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import VariantCardPrice from './variantCardPrice';
 import DangerousHTML from '../common/dangerousHTML';
-import EmbedSVG from '../common/embedSVG';
 import ReadMore from '../mobile/readMore';
 import Button from '../common/button';
 import VariantSchedule from './variantSchedule';
@@ -12,7 +11,11 @@ import { isFlexiStart } from 'Utils/bookingFlowUtils';
 import { strings } from 'Constants/strings';
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
 import { trackEvent } from 'Utils/analytics';
-import BookingPageSvg from 'Static/svg/desktop/booking-page.svg';
+import {
+	BoltIconSvg,
+	ChevronRedSvg,
+	ChevronWhiteSvg,
+} from 'Assets/svg/desktop/bookingPage';
 
 class VariantItem extends React.Component {
 	static propTypes = {
@@ -190,10 +193,7 @@ class VariantItem extends React.Component {
 										remaining > 0 &&
 										availability === 'LIMITED' ? (
 											<LSpan>
-												<EmbedSVG
-													path={BookingPageSvg}
-													symbolID='bolt-icon'
-												/>
+												<BoltIconSvg />
 												{remaining === 1
 													? strings.VPVI_TICKET_LEFT
 													: strings.formatString(
@@ -217,16 +217,8 @@ class VariantItem extends React.Component {
 							<div className='button-wrapper'>
 								<Button styleClassName='variant-button variant-select-button'>
 									<LSpan>{strings.CMN_SELECT}</LSpan>
-									<EmbedSVG
-										path={BookingPageSvg}
-										symbolID='chevron-red'
-										className='chevron-red'
-									/>
-									<EmbedSVG
-										path={BookingPageSvg}
-										symbolID='chevron-white'
-										className='chevron-white'
-									/>
+									<ChevronRedSvg className='chevron-red' />
+									<ChevronWhiteSvg className='chevron-white' />
 								</Button>
 							</div>
 						</Conditional>

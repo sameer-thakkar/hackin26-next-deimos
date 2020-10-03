@@ -1583,4 +1583,104 @@ export const EN = {
 				'This badge on an experience confirms that safety standards have been verified by Headout',
 		},
 	},
+	REFERRAL_PAGE: {
+		GET_INSPIRED_SECTION: {
+			TITLE: 'Get inspired with these awesome Headout experiences',
+			TITLE_MOBILE: 'Get inspired',
+		},
+		CITY_CARDS_SECTION: {
+			TITLE: 'Find Headout in 14 cities',
+		},
+		BANNER: {
+			BANNER_CENTER: {
+				TITLE: {
+					DEFAULT: 'Hey, your {0} is waiting for you',
+					OFFLINE:
+						'Sorry, our referral program is currently offline. We will be back soon.',
+				},
+				SUB_TEXT: {
+					DEFAULT:
+						'You can use your credit to discover and book amazing tours, activities and experiences.',
+					OFFLINE:
+						'However, you can still discover and book amazing tours, activities and experiences.',
+				},
+			},
+			BANNER_LEFT: {
+				TITLE: 'Get {0} Headout credit',
+				SUB_TEXT_1: 'Bored during the weekend?',
+				SUB_TEXT_2: 'Headout to discover the new you!',
+			},
+			CUSTOMERS: {
+				START: '5 Million +',
+				END: 'have joined us',
+			},
+			EXPERIENCES: {
+				START: '10+ Thousand',
+				END: 'experiences to explore',
+			},
+		},
+		HEADOUT_DESCRIPTION: {
+			TITLE: 'Headout is',
+			PITCH_1: {
+				TEXT: 'A {0} platform used by {1} people, each month',
+				SPECIAL_TEXT_0: 'trusted',
+				SPECIAL_TEXT_1: '100K+',
+			},
+			PITCH_2: {
+				TEXT: 'The best way to have {0} while paying less',
+				SPECIAL_TEXT_0: 'fun',
+			},
+			PITCH_3: {
+				TEXT: 'Where plans come to life, even at the {0}',
+				SPECIAL_TEXT_0: 'last minute',
+			},
+			PITCH_4: {
+				TEXT: 'How people {0} & connect to {1} experiences',
+				SPECIAL_TEXT_0: 'discover',
+				SPECIAL_TEXT_1: '10K+',
+			},
+		},
+		HEADOUT_REVIEW: {
+			SECTION_TITLE: 'See what people are saying about us',
+			USER_REVIEWS: [
+				{
+					TITLE: 'Amazing experience for a brilliant price',
+					CONTENT:
+						'Our driver for the desert was extremely friendly and very informative. Overall a really good time and would recommend this to everyone on holiday in dubai!',
+				},
+				{
+					TITLE: 'Great customer service',
+					CONTENT:
+						'The Headout woman was there promptly at 7:30 PM. The seats were great. Every thing went perfectly from beginning to end! Would definitely recommend Headout to all my friends & family!',
+				},
+				{
+					TITLE: 'Absolutely worth it.',
+					CONTENT:
+						'We stood in line at the Catacombs in Paris for over an hour and it hardly moved. We bought tickets from headout while standing in line, picked them up down the street, and walked right in. It saved us SO much time.',
+				},
+			],
+		},
+		REASONS_WHY: {
+			SECTION_TITLE:
+				'Still not convinced? Here are 3 reasons to give Headout a try',
+			PRICE_GUARANTEE: {
+				TITLE: 'Best Price Guarantee',
+				DESCRIPTION:
+					'Enjoy exclusive access to the lowest prices at last minute availability.',
+			},
+			EXPERIENCES: {
+				TITLE: 'Handpicked Experiences',
+				DESCRIPTION:
+					'From hidden gems to favorite hotspots, discover the city’s best.',
+			},
+			HELP: {
+				TITLE: '24x7 Help Center',
+				DESCRIPTION:
+					'Have a question? Live chat with our local experts anywhere, anytime.',
+			},
+		},
+		REVIEW_CARD: {
+			READ_MORE: 'Read more',
+		},
+	},
 };

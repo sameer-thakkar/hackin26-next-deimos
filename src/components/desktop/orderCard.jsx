@@ -18,6 +18,11 @@ import { openChatWithCustomMessage } from 'Utils/chatUtils';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
+import {
+	WaitIconSvg,
+	MailIconSvg,
+	CrossIconSvg,
+} from 'Assets/svg/orderStatusSection';
 
 class OrderCardComponent extends React.Component {
 	static propTypes = {
@@ -48,10 +53,7 @@ class OrderCardComponent extends React.Component {
 			case ORDER_STATUS_TYPES.PENDING:
 				return (
 					<div className='status-section yellow'>
-						<EmbedSVG
-							path={this.orderStatusSvg}
-							symbolID='wait-icon'
-						/>
+						<WaitIconSvg />
 						<LSpan className='status-text'>
 							{strings.BPOC_STATUS.PENDING.bookingProcessStatus}
 						</LSpan>
@@ -60,10 +62,7 @@ class OrderCardComponent extends React.Component {
 			case ORDER_STATUS_TYPES.COMPLETED:
 				return (
 					<div className='status-section green'>
-						<EmbedSVG
-							path={this.orderStatusSvg}
-							symbolID='mail-icon'
-						/>
+						<MailIconSvg />
 						<LSpan className='status-text'>
 							{strings.BPOC_STATUS.COMPLETED.statusText}
 						</LSpan>
@@ -72,10 +71,7 @@ class OrderCardComponent extends React.Component {
 			case ORDER_STATUS_TYPES.CANCELLED:
 				return (
 					<div className='status-section red'>
-						<EmbedSVG
-							path={this.orderStatusSvg}
-							symbolID='cross-icon'
-						/>
+						<CrossIconSvg />
 						<LSpan className='status-text'>
 							{strings.BPOC_STATUS.CANCELLED.statusText}
 						</LSpan>
@@ -103,10 +99,6 @@ class OrderCardComponent extends React.Component {
 		const { orderCard } = this.props;
 		return !orderCard.get('elapsed');
 	}
-
-	bookingPageSvg = require('Static/svg/desktop/booking-page.svg');
-
-	orderStatusSvg = require('Static/svg/order-status-section.svg');
 
 	render() {
 		const {

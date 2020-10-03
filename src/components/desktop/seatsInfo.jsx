@@ -1,17 +1,16 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import EmbedSvg from '../common/embedSVG';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
+import { InfoSvg } from 'Assets/svg/product';
 
 const SeatsInfo = ({ seats }) => {
-	const tourListPageSVG = require('Static/svg/product.svg');
 	return (
 		<div className='seats-info'>
 			<div className='seat-details-header sub-header'>
 				<LSpan>{strings.VPSM_YOUR_SEATS}</LSpan>
 				<div className='tool-tip-info' title={strings.VPSM_ISI}>
-					<EmbedSvg path={tourListPageSVG} symbolID='info' />
+					<InfoSvg />
 				</div>
 			</div>
 			<div>

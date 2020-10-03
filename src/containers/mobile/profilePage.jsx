@@ -29,7 +29,6 @@ import { changePage } from 'Actions/page';
 import { fetchCurrencies } from 'Thunks/currency';
 import { fetchUserDetails, signOut, updateAffiliateDetails } from 'Thunks/user';
 import Modal from 'Components/common/modal';
-import EmbedSVG from 'Components/common/embedSVG';
 import CurrencySelector from './currencySelector';
 import LanguageSelector from './languageSelector';
 import AffiliatesPreferences from 'Components/desktop/AffiliatesPreferences';
@@ -39,11 +38,12 @@ import LoginWrapper from 'Components/common/loginWrapper';
 import Conditional from 'Components/common/conditional';
 import LoadingDots from 'Components/common/loadingDots';
 import HelmetUtilities from 'Utils/helmetUtils';
-import LocationSVG from 'Static/svg/tour-list-page.svg';
-import BookingPageSvg from 'Static/svg/mobile/booking-page.svg';
-import ProfilePageSvg from 'Static/svg/profile-page.svg';
 import SocialMedia from 'Components/common/socialMedia';
 import { formatPrice } from 'Utils/gen';
+
+import { CrossIconSvg } from 'Assets/svg/mobile/bookingPage';
+import { DefaultUserImageSvg, FlyerSvg } from 'Assets/svg/profilePage';
+import { RightNoTailArrowSvg } from 'Assets/svg/tourListPage';
 
 class ProfilePageElements extends React.Component {
 	static propTypes = {
@@ -91,9 +91,7 @@ class ProfilePageElements extends React.Component {
 		}
 	}
 
-	getCrossIconSvg = () => (
-		<EmbedSVG path={BookingPageSvg} symbolID='cross-icon' />
-	);
+	getCrossIconSvg = () => <CrossIconSvg />;
 
 	getLoginSection(user, cookies) {
 		const isSignedInCookie = cookies.get(COOKIE.IS_SIGNED_IN);
@@ -103,9 +101,7 @@ class ProfilePageElements extends React.Component {
 		return !isSignedInCookie ? this.getLoggedOutContent() : <LoadingDots />;
 	}
 
-	getDefaultUserImage = () => (
-		<EmbedSVG path={ProfilePageSvg} symbolID='defaultUserImage' />
-	);
+	getDefaultUserImage = () => <DefaultUserImageSvg />;
 
 	getUserImage() {
 		const {
@@ -147,7 +143,7 @@ class ProfilePageElements extends React.Component {
 		);
 	}
 
-	getFlyerSvg = () => <EmbedSVG path={ProfilePageSvg} symbolID='flyer' />;
+	getFlyerSvg = () => <FlyerSvg />;
 
 	getLoggedOutContent() {
 		const { user } = this.props;
@@ -213,11 +209,7 @@ class ProfilePageElements extends React.Component {
 							<span>{currentCity.get('displayName')}</span>
 						</a>
 					</Link>
-					<EmbedSVG
-						className='down-arrow'
-						path={LocationSVG}
-						symbolID='right-no-tail-arrow'
-					/>
+					<RightNoTailArrowSvg className='down-arrow' />
 				</div>
 			</div>
 		) : null;
@@ -259,11 +251,7 @@ class ProfilePageElements extends React.Component {
 				<a href='/help' className='left-side'>
 					<LSpan>{strings.PROFILE_PAGE.HELP_SECTION.LINK}</LSpan>
 				</a>
-				<EmbedSVG
-					className='help-arrow'
-					path={LocationSVG}
-					symbolID='right-no-tail-arrow'
-				/>
+				<RightNoTailArrowSvg className='help-arrow' />
 			</div>
 		</div>
 	);
@@ -378,11 +366,7 @@ class ProfilePageElements extends React.Component {
 				{currentCurrencyCode ? (
 					<div className='right-side'>
 						<span>{currentCurrencyCode}</span>
-						<EmbedSVG
-							className='down-arrow'
-							path={LocationSVG}
-							symbolID='right-no-tail-arrow'
-						/>
+						<RightNoTailArrowSvg className='down-arrow' />
 					</div>
 				) : null}
 			</div>
@@ -404,11 +388,7 @@ class ProfilePageElements extends React.Component {
 						<span>
 							{languageMap.get(languageCode).get('displayName')}
 						</span>
-						<EmbedSVG
-							className='down-arrow'
-							path={LocationSVG}
-							symbolID='right-no-tail-arrow'
-						/>
+						<RightNoTailArrowSvg className='down-arrow' />
 					</div>
 				</Conditional>
 			</div>

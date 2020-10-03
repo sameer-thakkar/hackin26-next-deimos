@@ -1,6 +1,5 @@
 import React from 'react';
-import EmbedSVG from './embedSVG';
-import SocialSvg from 'Static/svg/social.svg';
+import { FbLogoSvg, TwitterLogoSvg, InstagramLogoSvg } from 'Assets/svg/social';
 
 const SocialMedia = () => (
 	<div className='social-media-links'>
@@ -11,11 +10,7 @@ const SocialMedia = () => (
 			target='_blank'
 			title='Headout - Facebook'
 		>
-			<EmbedSVG
-				className='facebook-logo'
-				path={SocialSvg}
-				symbolID='fb-logo'
-			/>
+			<FbLogoSvg className='facebook-logo' />
 		</a>
 		<a
 			className='footer-tc-content icon-text'
@@ -24,11 +19,7 @@ const SocialMedia = () => (
 			target='_blank'
 			title='Headout - Twitter'
 		>
-			<EmbedSVG
-				className='twitter-logo'
-				path={SocialSvg}
-				symbolID='twitter-logo'
-			/>
+			<TwitterLogoSvg className='twitter-logo' />
 		</a>
 		<a
 			className='footer-tc-content icon-text'
@@ -37,11 +28,7 @@ const SocialMedia = () => (
 			target='_blank'
 			title='Headout - Instagram'
 		>
-			<EmbedSVG
-				className='instagram-logo'
-				path={SocialSvg}
-				symbolID='instagram-logo'
-			/>
+			<InstagramLogoSvg className='instagram-logo' />
 		</a>
 	</div>
 );

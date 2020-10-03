@@ -1,20 +1,20 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import EmbedSVG from 'Components/common/embedSVG';
 import { PAGE_TYPE, SEARCH_LOCATION } from 'Constants/constants';
 import SearchBox from 'Components/common/searchBox';
 import { isProductionEnvironment } from 'Utils/envUtils';
 import { getErrorInfo } from 'Utils/stateUtils';
-import AlertSvg from 'Static/svg/alert.svg';
 import Conditional from 'Components/common/conditional';
+
+import { ErrorSvg } from 'Assets/svg/alert';
 
 const ErrorElements = ({ errorInfo }) => (
 	<div id='error-page'>
 		<div id='main-fold-wrapper'>
 			<div id='main-fold-content'>
 				<div id='page-header'>
-					<EmbedSVG path={AlertSvg} symbolID='error' />
+					<ErrorSvg />
 					<h1>500</h1>
 					<h2>Please check back in a minute, we are working on it</h2>
 				</div>

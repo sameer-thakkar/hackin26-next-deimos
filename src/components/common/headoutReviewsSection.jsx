@@ -2,6 +2,7 @@ import React from 'react';
 import ReviewCard from './reviewCard';
 import PlatformUtils from 'Utils/platformUtils';
 import { DEVICE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 class HeadoutReviewSection extends React.PureComponent {
 	constructor(props) {
@@ -11,9 +12,12 @@ class HeadoutReviewSection extends React.PureComponent {
 				{
 					nonCustomerName: 'Andrew',
 					rating: 5,
-					title: 'Amazing experience for a brilliant price',
-					content: `Our driver for the desert was extremely friendly and very informative. 
-				Overall a really good time and would recommend this to everyone on holiday in dubai!`,
+					title:
+						strings.REFERRAL_PAGE.HEADOUT_REVIEW.USER_REVIEWS[0]
+							.TITLE,
+					content:
+						strings.REFERRAL_PAGE.HEADOUT_REVIEW.USER_REVIEWS[0]
+							.CONTENT,
 					reviewerImageUrl:
 						'https://cdn-s3.headout.com/assets/images/reviews/13.jpg',
 					className: '',
@@ -21,10 +25,12 @@ class HeadoutReviewSection extends React.PureComponent {
 				{
 					nonCustomerName: 'Melissa',
 					rating: 4,
-					title: 'Great customer service',
-					content: `The Headout woman was there promptly at 7:30 PM. 
-				The seats were great. Every thing went perfectly from beginning to end! 
-				Would definitely recommend Headout to all my friends & family!`,
+					title:
+						strings.REFERRAL_PAGE.HEADOUT_REVIEW.USER_REVIEWS[1]
+							.TITLE,
+					content:
+						strings.REFERRAL_PAGE.HEADOUT_REVIEW.USER_REVIEWS[1]
+							.CONTENT,
 					reviewerImageUrl:
 						'https://cdn-s3.headout.com/assets/images/reviews/2.jpg',
 					className: '',
@@ -32,10 +38,12 @@ class HeadoutReviewSection extends React.PureComponent {
 				{
 					nonCustomerName: 'Adeline',
 					rating: 5,
-					title: 'Absolutely worth it.',
-					content: `We stood in line at the Catacombs in Paris for over an hour and it hardly moved. 
-				We bought tickets from headout while standing in line, picked them up down the street, and walked right in. 
-				It saved us SO much time.`,
+					title:
+						strings.REFERRAL_PAGE.HEADOUT_REVIEW.USER_REVIEWS[2]
+							.TITLE,
+					content:
+						strings.REFERRAL_PAGE.HEADOUT_REVIEW.USER_REVIEWS[2]
+							.CONTENT,
 					reviewerImageUrl:
 						'https://cdn-s3.headout.com/assets/images/reviews/23.jpg',
 					className: '',

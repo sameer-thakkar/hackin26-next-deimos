@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { formatPrice } from 'Utils/gen';
 import PersonNumberPickerBase from '../common/personNumberPicker';
-import EmbedSvg from '../common/embedSVG';
+import { DownArrowSvg } from 'Assets/svg/product';
 
 class PersonNumberPicker extends PersonNumberPickerBase {
 	static propTypes = {
@@ -42,8 +42,6 @@ class PersonNumberPicker extends PersonNumberPickerBase {
 		);
 	};
 
-	productSvg = require('Static/svg/product.svg');
-
 	render() {
 		const {
 			displayName,
@@ -66,7 +64,7 @@ class PersonNumberPicker extends PersonNumberPickerBase {
 					</div>
 					<div className='selection-right'>
 						{this.getSelectionOptions()}
-						<EmbedSvg path={this.productSvg} symbolID='downArrow' />
+						<DownArrowSvg />
 					</div>
 					<div className='total-price-wrapper'>
 						<div className='total-price'>

@@ -208,8 +208,6 @@ class BookingsPageElements extends React.Component {
 			domElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
 	};
 
-	bookingPageSvg = require('Static/svg/desktop/booking-page.svg');
-
 	render() {
 		const { orderStatus, isFetchingOrderStatus } = this.props;
 		const loaded = !isFetchingOrderStatus && orderStatus;

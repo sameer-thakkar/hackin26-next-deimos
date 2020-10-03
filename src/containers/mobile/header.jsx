@@ -20,7 +20,6 @@ import {
 } from 'Utils/urlUtils';
 import Logo from '../common/logo';
 import { PAGE_TYPE, SEARCH_EVENT, SEARCH_LOCATION } from 'Constants/constants';
-import EmbedSVG from 'Components/common/embedSVG';
 import { trackEvent } from 'Utils/analytics';
 import Conditional from 'Components/common/conditional';
 
@@ -33,8 +32,9 @@ import {
 	getHeightForContainerInPixels,
 	checkIfClassNameExistsInList,
 } from 'Utils/gen';
-import SearchIconSvg from 'Static/svg/feed-page.svg';
 import { isWhitelabel } from 'Utils/hostUtils';
+
+import { SearchIconMobileSvg } from 'Assets/svg/feedPage';
 
 class HeaderElements extends React.Component {
 	static propTypes = {
@@ -225,10 +225,7 @@ class HeaderElements extends React.Component {
 								rel='noopener noreferrer'
 								onClick={this.sendSearchInitiatedEvent}
 							>
-								<EmbedSVG
-									path={SearchIconSvg}
-									symbolID='search-icon-mobile'
-								/>
+								<SearchIconMobileSvg />
 							</a>
 						</Link>
 					</div>

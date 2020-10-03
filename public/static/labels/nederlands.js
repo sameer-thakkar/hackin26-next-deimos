@@ -1607,4 +1607,107 @@ export const NL = {
 				'Deze badge bij een ervaring bevestigt dat de veiligheidsnormen zijn geverifieerd door Headout',
 		},
 	},
+	REFERRAL_PAGE: {
+		GET_INSPIRED_SECTION: {
+			TITLE:
+				'Laat je inspireren door deze geweldige ervaringen op Headout',
+			TITLE_MOBILE: 'Laat je inspireren',
+		},
+		CITY_CARDS_SECTION: {
+			TITLE: 'Je vindt Headout in 14 steden',
+		},
+		BANNER: {
+			BANNER_CENTER: {
+				TITLE: {
+					DEFAULT: 'Hoi! Jouw {0} wachten op je',
+					OFFLINE:
+						'Sorry, ons verwijzingsprogramma is momenteel offline. We zijn snel weer terug.',
+				},
+				SUB_TEXT: {
+					DEFAULT:
+						'Je kunt je credits gebruiken om geweldige rondleidingen, activiteiten en ervaringen te ontdekken en reserveren.',
+					OFFLINE:
+						'Je kunt echter nog steeds geweldige rondleidingen, activiteiten en ervaringen ontdekken en reserveren.',
+				},
+			},
+			BANNER_LEFT: {
+				TITLE: 'Ontvang {0} Headout-credits',
+				SUB_TEXT_1: 'Verveeld in het weekend?',
+				SUB_TEXT_2: 'Ontdek de wereld met Headout!',
+			},
+			CUSTOMERS: {
+				START: 'Meer dan 5 miljoen mensen',
+				END: 'maakten al gebruik van onze diensten',
+			},
+			EXPERIENCES: {
+				START: 'Meer dan 10.000',
+				END: 'ervaringen om te verkennen',
+			},
+		},
+		HEADOUT_DESCRIPTION: {
+			TITLE: 'Headout is:',
+			PITCH_1: {
+				TEXT:
+					'Een {0} platform dat maandelijks door {1} mensen wordt gebruikt',
+				SPECIAL_TEXT_0: 'betrouwbaar',
+				SPECIAL_TEXT_1: '+100K',
+			},
+			PITCH_2: {
+				TEXT: 'Meer {0} voor minder geld',
+				SPECIAL_TEXT_0: 'plezier',
+			},
+			PITCH_3: {
+				TEXT: 'Waar plannen tot leven komen, zelfs op {0}',
+				SPECIAL_TEXT_0: 'het laatste moment',
+			},
+			PITCH_4: {
+				TEXT:
+					'Een manier om {0} ervaringen te {1} en er mee in contact komen',
+				SPECIAL_TEXT_0: 'meer dan 10.000',
+				SPECIAL_TEXT_1: 'ontdekken',
+			},
+		},
+		HEADOUT_REVIEW: {
+			SECTION_TITLE: 'Wat andere gebruikers over ons zeggen',
+			USER_REVIEWS: [
+				{
+					TITLE: 'Geweldige ervaring voor een uitstekende prijs',
+					CONTENT:
+						'Onze chauffeur die ons door de woestijn reed was uiterst vriendelijk en zeer informatief. Over het geheel genomen een zeer goede tijd en zou dit aan iedereen aanraden op vakantie in Dubai!',
+				},
+				{
+					TITLE: 'Geweldige klantenservice',
+					CONTENT:
+						'De mevrouw van Headout was er stipt om 19:30 uur. De stoelen waren geweldig. Alles ging perfect van begin tot eind! Zou Headout zeker aanraden aan mijn vrienden en familie!',
+				},
+				{
+					TITLE: 'Absoluut de moeite waard.',
+					CONTENT:
+						'We stonden ruim een uur in de rij bij de Catacomben in Parijs en er zat nauwelijks beweging in. We kochten kaartjes bij Headout terwijl we in de rij stonden, haalden ze op in een nabijgelegen straat en liepen meteen naar binnen. Het bespaarde ons zo veel tijd!',
+				},
+			],
+		},
+		REASONS_WHY: {
+			SECTION_TITLE:
+				'Nog niet overtuigd? Hier zijn 3 redenen om Headout een kans te geven:',
+			PRICE_GUARANTEE: {
+				TITLE: 'Beste prijsgarantie',
+				DESCRIPTION:
+					'Exclusieve toegang tot de laagste prijzen voor last-minute aanbiedingen.',
+			},
+			EXPERIENCES: {
+				TITLE: 'Exclusieve ervaringen',
+				DESCRIPTION:
+					'Van verborgen juweeltjes tot favoriete hotspots, ontdek het beste van elke stad.',
+			},
+			HELP: {
+				TITLE: '24/7 klantenservice',
+				DESCRIPTION:
+					'Heb je een vraag? Chat live met onze lokale experts, waar en wanneer dan ook.',
+			},
+		},
+		REVIEW_CARD: {
+			READ_MORE: 'Lees meer',
+		},
+	},
 };

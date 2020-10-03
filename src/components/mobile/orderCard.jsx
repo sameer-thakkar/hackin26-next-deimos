@@ -17,6 +17,11 @@ import EmbedSVG from '../common/embedSVG';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
 import Conditional from '../common/conditional';
+import {
+	WaitIconSvg,
+	MailIconSvg,
+	CrossIconSvg,
+} from 'Assets/svg/orderStatusSection';
 
 class OrderCardComponent extends React.Component {
 	static propTypes = {
@@ -28,8 +33,6 @@ class OrderCardComponent extends React.Component {
 
 	constructor(props, context) {
 		super(props, context);
-		this.bookingPageSvg = require('Static/svg/mobile/booking-page.svg');
-		this.orderStatusSvg = require('Static/svg/order-status-section.svg');
 	}
 
 	onClickOpen = () => {
@@ -71,10 +74,7 @@ class OrderCardComponent extends React.Component {
 			case ORDER_STATUS_TYPES.PENDING:
 				return (
 					<div className='status-section yellow'>
-						<EmbedSVG
-							path={this.orderStatusSvg}
-							symbolID='wait-icon'
-						/>
+						<WaitIconSvg />
 						<LSpan className='status-text'>
 							{strings.BPOC_STATUS.PENDING.bookingProcessStatus}
 						</LSpan>
@@ -83,10 +83,7 @@ class OrderCardComponent extends React.Component {
 			case ORDER_STATUS_TYPES.COMPLETED:
 				return (
 					<div className='status-section green'>
-						<EmbedSVG
-							path={this.orderStatusSvg}
-							symbolID='mail-icon'
-						/>
+						<MailIconSvg />
 						<LSpan className='status-text'>
 							{strings.BPOC_STATUS.COMPLETED.statusText}
 						</LSpan>
@@ -95,10 +92,7 @@ class OrderCardComponent extends React.Component {
 			case ORDER_STATUS_TYPES.CANCELLED:
 				return (
 					<div className='status-section red'>
-						<EmbedSVG
-							path={this.orderStatusSvg}
-							symbolID='cross-icon'
-						/>
+						<CrossIconSvg />
 						<LSpan className='status-text'>
 							{strings.BPOC_STATUS.CANCELLED.statusText}
 						</LSpan>

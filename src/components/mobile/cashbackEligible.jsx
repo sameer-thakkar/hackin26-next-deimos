@@ -1,14 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { getFirstName } from 'Utils/stringUtils';
-import EmbedSvg from '../common/embedSVG';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
 import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
 import LoginWrapper from '../common/loginWrapper';
+import { WalletColoredSvg } from 'Assets/svg/product';
 
 const CashbackEligible = ({ user, cashbackAsString }) => {
-	const productSvg = require('Static/svg/product.svg');
 	const cashbackText = strings.formatString(
 		strings.CNF_CASHBACK_ELIGIBLE,
 		cashbackAsString,
@@ -27,7 +26,7 @@ const CashbackEligible = ({ user, cashbackAsString }) => {
 	return (
 		<div className='cashback-eligible-wrapper'>
 			<div className='wallet-svg'>
-				<EmbedSvg path={productSvg} symbolID='wallet-colored' />
+				<WalletColoredSvg />
 			</div>
 			{user ? (
 				<div className='cashback-details-wrapper'>

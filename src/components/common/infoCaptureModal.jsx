@@ -2,9 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Modal from './modal';
 import { checkEmail } from 'Utils/validationUtils';
-import EmbedSvg from './embedSVG';
 import Conditional from './conditional';
 import LoginWrapper from './loginWrapper';
+import { TickFilledSvg } from 'Assets/svg/modalIcon';
 
 const STAGE = {
 	PITCH: 'pitch',
@@ -36,7 +36,6 @@ class InfoCaptureModal extends React.Component {
 			inputValue: '',
 			hasShake: false,
 		};
-		this.modalSvg = require('Static/svg/modal-icon.svg');
 	}
 
 	onLoginSucceeded = () => {
@@ -134,7 +133,7 @@ class InfoCaptureModal extends React.Component {
 			) : (
 				<div className='capture-modal-step2'>
 					<div className='success-icon'>
-						<EmbedSvg path={this.modalSvg} symbolID='tick-filled' />
+						<TickFilledSvg />
 					</div>
 					<span className='step-1-title'>{succeededTitle}</span>
 					<span className='step-1-description'>

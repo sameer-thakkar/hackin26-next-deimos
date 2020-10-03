@@ -156,8 +156,6 @@ class OrderStatusSection extends React.Component {
 		ticketTab.focus();
 	};
 
-	confirmationPageSvg = require('Static/svg/order-status-section.svg');
-
 	render() {
 		return this.getOrderStatusSection();
 	}

@@ -9,7 +9,6 @@ import { strings } from 'Constants/strings';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
-import EmbedSVG from 'Components/common/embedSVG';
 import { notify } from 'Components/common/notify';
 import {
 	changeStageToMicroauth,
@@ -46,6 +45,7 @@ import {
 } from 'Utils/bookingUtils';
 import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
 import { setBookingFlowVariablesInDataLayer } from 'Utils/analytics';
+import { AlertIconSvg } from 'Assets/svg/alert';
 
 class MicroauthPage extends React.Component {
 	static propTypes = {
@@ -306,8 +306,6 @@ class MicroauthPage extends React.Component {
 		}
 	};
 
-	alertSvg = require('Static/svg/alert.svg');
-
 	render() {
 		const {
 			microauthAmount,
@@ -334,10 +332,7 @@ class MicroauthPage extends React.Component {
 					<div className='microauth-wrapper'>
 						<div className='microauth-section primary-section'>
 							<div className='section-heading primary-heading'>
-								<EmbedSVG
-									path={this.alertSvg}
-									symbolID='alert-icon'
-								/>
+								<AlertIconSvg />
 								<LH2>
 									{
 										strings.MICROAUTH_PAGE.VERIFY_OWNERSHIP

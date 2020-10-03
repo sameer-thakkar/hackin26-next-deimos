@@ -1,9 +1,8 @@
 /* Node modules */
 import React from 'react';
 import PropTypes from 'prop-types';
-/* Comps */
-import EmbedSvg from '../common/embedSVG';
 import { strings } from 'Constants/strings';
+import { CancellationBadgeSvg } from 'Assets/svg/mobile/bookingPage';
 
 class CancellationBadge extends React.PureComponent {
 	static propTypes = {
@@ -12,7 +11,6 @@ class CancellationBadge extends React.PureComponent {
 
 	constructor(props) {
 		super(props);
-		this.bookingFlowSvgs = require('Static/svg/mobile/booking-page.svg');
 	}
 
 	componentDidMount() {
@@ -44,10 +42,7 @@ class CancellationBadge extends React.PureComponent {
 		return (
 			<div className='cancellation-badge-container'>
 				<div className='badge'>
-					<EmbedSvg
-						path={this.bookingFlowSvgs}
-						symbolID='cancellation-badge'
-					/>
+					<CancellationBadgeSvg />
 				</div>
 				<div className='content'>
 					<span className='title'>{strings.HD_CHANGE_PLANS}</span>

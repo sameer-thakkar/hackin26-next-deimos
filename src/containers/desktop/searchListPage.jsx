@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import EmbedSVG from 'Components/common/embedSVG';
 import SearchCardGrid from 'Components/desktop/searchCardGrid';
 import SearchCategoryCardList from 'Components/desktop/searchCategoryCardList';
 import WishlistModal from 'Components/desktop/wishlistModal';
@@ -20,6 +19,7 @@ import {
 	sendAnalyticsSearchEvents,
 } from 'Utils/searchListPage';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { NotfoundSvg } from 'Assets/svg/alert';
 
 class SearchListPageElements extends React.PureComponent {
 	static propTypes = {
@@ -86,7 +86,7 @@ class SearchListPageElements extends React.PureComponent {
 	}
 
 	getLocationSvg() {
-		return <EmbedSVG path={this.locationSVG} symbolID='notfound' />;
+		return <NotfoundSvg />;
 	}
 
 	getProductAndCollectionSection = (searchResults, isCityBasedSearch) => {
@@ -191,8 +191,6 @@ class SearchListPageElements extends React.PureComponent {
 			</div>
 		);
 	};
-
-	locationSVG = require('Static/svg/alert.svg');
 
 	render() {
 		const {

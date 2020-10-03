@@ -10,6 +10,8 @@ import TrustSvg from 'Static/svg/trust.svg';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 import { getHost, getDomainConfig } from 'Utils/stateUtils';
 
+import { TrustpilotStarsSvg } from 'Assets/svg/trust';
+
 class WhyHeadoutStrip extends React.Component {
 	static propTypes = {
 		footerMode: PropTypes.bool,
@@ -56,11 +58,7 @@ class WhyHeadoutStrip extends React.Component {
 		const trustpilotSubsection = (
 			<div className='trustpilot-stars'>
 				<span className='trustpilot-stars-text'>{'4.4/5'}</span>
-				<EmbedSvg
-					className='block-svg'
-					path={TrustSvg}
-					symbolID='trustpilot-stars'
-				/>
+				<TrustpilotStarsSvg className='block-svg' />
 			</div>
 		);
 		return (

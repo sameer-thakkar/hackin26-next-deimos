@@ -9,6 +9,7 @@ import HeadoutReviewSection from 'Components/common/headoutReviewsSection';
 import ReasonsWhySection from 'Components/common/reasonsWhy';
 import CityCircleListSection from 'Components/desktop/cityCircleListSection';
 import ProductCardList from 'Components/common/productCardList';
+import { strings } from 'Constants/strings';
 import HelmetUtilities from 'Utils/helmetUtils';
 
 class ReferralElements extends ReferralPageBase {
@@ -62,7 +63,11 @@ class ReferralElements extends ReferralPageBase {
 				/>
 				<HeadoutDescription />
 				<div className='core-column-container'>
-					<FeedSectionHeader title='See what people are saying about us' />
+					<FeedSectionHeader
+						title={
+							strings.REFERRAL_PAGE.HEADOUT_REVIEW.SECTION_TITLE
+						}
+					/>
 					<HeadoutReviewSection />
 				</div>
 				<ReferralBanner
@@ -78,12 +83,16 @@ class ReferralElements extends ReferralPageBase {
 					personImage={referrerImage}
 				/>
 				<div className='core-column-container reasons-why-section-wrapper'>
-					<FeedSectionHeader title='Still not convinced? Here are 3 reasons to give Headout a try' />
+					<FeedSectionHeader
+						title={strings.REFERRAL_PAGE.REASONS_WHY.SECTION_TITLE}
+					/>
 					<ReasonsWhySection />
 					<hr className='core-section-divider' />
 				</div>
 				<div className='core-column-container get-inspired-section-wrapper'>
-					<FeedSectionHeader title='Get inspired with these awesome Headout experiences'>
+					<FeedSectionHeader
+						title={strings.REFERRAL_PAGE.GET_INSPIRED_SECTION.TITLE}
+					>
 						<ViewAllLink to='/' href={'/'} />
 					</FeedSectionHeader>
 					<div className='margin-adjust' />
@@ -93,7 +102,9 @@ class ReferralElements extends ReferralPageBase {
 					<hr className='core-section-divider' />
 				</div>
 				<div className='core-column-container'>
-					<FeedSectionHeader title='Find Headout in 14 cities'>
+					<FeedSectionHeader
+						title={strings.REFERRAL_PAGE.CITY_CARDS_SECTION.TITLE}
+					>
 						<ViewAllLink to='/' href={'/'} />
 					</FeedSectionHeader>
 					<CityCircleListSection cities={this.getCitiesAsArray()} />

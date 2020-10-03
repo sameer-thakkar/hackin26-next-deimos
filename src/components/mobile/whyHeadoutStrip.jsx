@@ -1,10 +1,24 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
-import EmbedSvg from '../common/embedSVG';
 import { strings } from 'Constants/strings';
-import TrustSvg from 'Static/svg/trust.svg';
 import { getDomainConfig } from 'Utils/stateUtils';
+import {
+	AppleLogoSvg,
+	MedalSvg,
+	TrustpilotLogoSvg,
+	TrustpilotStarsSvg,
+} from 'Assets/svg/trust';
+
+const WhyHeadoutSvg = ({ svgSymbol, className }) => {
+	if (svgSymbol === 'medal') {
+		return <MedalSvg className={className} />;
+	} else if (svgSymbol === 'trustpilot-logo') {
+		return <TrustpilotLogoSvg className={className} />;
+	} else {
+		return <AppleLogoSvg className={className} />;
+	}
+};
 
 const WhyHeadoutStrip = ({ showWhyHeadoutBlock }) => {
 	if (!showWhyHeadoutBlock) {
@@ -12,7 +26,7 @@ const WhyHeadoutStrip = ({ showWhyHeadoutBlock }) => {
 	}
 	const getWhyBlock = (svg, title, description) => (
 		<div className='why-block'>
-			<EmbedSvg className='block-svg' path={TrustSvg} symbolID={svg} />
+			<WhyHeadoutSvg svgSymbol={svg} className='block-svg' />
 			<span className='block-title'>{title}</span>
 			<span className='block-description'>{description}</span>
 		</div>
@@ -20,11 +34,7 @@ const WhyHeadoutStrip = ({ showWhyHeadoutBlock }) => {
 	const trustpilotStarsSvg = (
 		<div className='trustpilot-stars'>
 			<span className='trustpilot-stars-text'>{'4.4/5'}</span>
-			<EmbedSvg
-				className='block-svg'
-				path={TrustSvg}
-				symbolID='trustpilot-stars'
-			/>
+			<TrustpilotStarsSvg className='block-svg' />
 		</div>
 	);
 	return (
