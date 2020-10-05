@@ -2,22 +2,23 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import CategoryCard from '../common/categoryCard';
 import HorizontalScroll from '../common/horizontalScroll';
-import { getCategoryUrl } from 'Utils/categoryUtils';
 import { trackEvent } from 'Utils/analytics';
 import { SEARCH_ENTITY_TYPE, SEARCH_EVENT } from 'Constants/constants';
 
-const SearchCategoryCardList = ({ categories, categoryClickTarget }) => {
+const SearchCategoryCardList = ({ categories, categoryClickTarget, lang }) => {
 	const categoryCards = categories.map((category, index) => {
 		if (category.get('isHidden')) {
 			return null;
 		}
+
+		const categoryUrl = `/${lang}/-c-${category.get('id')}/`;
 		return (
 			<CategoryCard
 				title={category.get('displayName')}
 				imageURL={category.get('imageUrl')}
 				key={index}
 				cityName={category.get('cityName')}
-				clickUrl={getCategoryUrl({ category })}
+				clickUrl={categoryUrl}
 				clickTarget={categoryClickTarget}
 				clickEvent={() => {
 					trackEvent({
@@ -51,6 +52,7 @@ const SearchCategoryCardList = ({ categories, categoryClickTarget }) => {
 
 SearchCategoryCardList.propTypes = {
 	categories: PropTypes.array.isRequired,
+	lang: PropTypes.string.isRequired,
 	categoryClickTarget: PropTypes.oneOf(['_blank', '_self']),
 };
 

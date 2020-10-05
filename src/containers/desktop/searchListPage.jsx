@@ -90,7 +90,13 @@ class SearchListPageElements extends React.PureComponent {
 	}
 
 	getProductAndCollectionSection = (searchResults, isCityBasedSearch) => {
-		const { query, cityCode, citiesMap, showMorePressed } = this.props;
+		const {
+			params: { lang = 'en' },
+			query,
+			cityCode,
+			citiesMap,
+			showMorePressed,
+		} = this.props;
 		if (!hasAvailableSearchResults(searchResults)) {
 			return null;
 		}
@@ -125,6 +131,7 @@ class SearchListPageElements extends React.PureComponent {
 						/>
 						<SearchCategoryCardList
 							categories={filteredCollectionHits.toArray()}
+							lang={lang}
 						/>
 					</div>
 				) : null}
