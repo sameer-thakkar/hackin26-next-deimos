@@ -28,6 +28,7 @@ import {
 	getLocationObjectFromRouter,
 	getQueryObject,
 	getStringifiedQueryFromObject,
+	isAmpUrl,
 } from 'Utils/urlUtils';
 import { isNoIndex as isNoIndexSuperCategory } from 'Utils/superCategoryPage';
 import {
@@ -83,6 +84,9 @@ CategoryPage.getInitialProps = async ({
 
 	const { lang } = query;
 	const params = query;
+
+	const isAmp = isAmpUrl(query);
+
 	/* PrePush Server Functions */
 	if (categoryId) {
 		await store.dispatch(
@@ -328,7 +332,7 @@ CategoryPage.getInitialProps = async ({
 			title,
 			canonicalUrl: getCanonicalUrl({ store, params: query, location }),
 			metaDescription,
-			metaTags: getMetaTags({ store, params: query, location }),
+			metaTags: getMetaTags({ store, params: query, location, isAmp }),
 			isNoIndex: indexingInfo,
 			ampUrl: getAmpUrl({ store, params: query, location }),
 			currentUrl: currentUrlPath,

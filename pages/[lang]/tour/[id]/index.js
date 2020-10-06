@@ -32,6 +32,7 @@ import {
 	getBookingLandingStageUrl,
 	getCurrentUrl,
 	getLocationObjectFromRouter,
+	isAmpUrl,
 	isNumericProductId,
 } from 'Utils/urlUtils';
 import { getProduct, getSlots } from 'Utils/stateUtils';
@@ -93,6 +94,8 @@ ProductPageElements.getInitialProps = async ctx => {
 	const currentUrlPath = asPath.split('?')[0];
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const url = `${location.href}${location.search}`;
+	const isAmp = isAmpUrl(query);
+
 	if (!isNumericProductId(id)) {
 		return renderError(res, 404);
 	}
@@ -173,10 +176,10 @@ ProductPageElements.getInitialProps = async ctx => {
 			paramLang: params.lang,
 		});
 
-	const getMetaTags = ({ store, params }) =>
+	const getMetaTags = ({ store, params, isAmp }) =>
 		getProductMetaTags({
 			product: getProduct(store.getState(), params.id),
-			isAmp: false,
+			isAmp,
 		});
 
 	const getMetaScript = ({ store, params }) => {
@@ -205,7 +208,7 @@ ProductPageElements.getInitialProps = async ctx => {
 			title: getTitle({ store, params: query }),
 			canonicalUrl: getExperienceUrl({ store, params: query }),
 			metaDescription: getMetaDescription({ store, params: query }),
-			metaTagString: getMetaTags({ store, params: query }),
+			metaTagString: getMetaTags({ store, params: query, isAmp }),
 			isNoIndex: isNoIndex({ store, params: query }),
 			ampUrl: getExperienceUrl({ store, params: query, isAmp: true }),
 			scripts: getMetaScript({ store, params: query }),

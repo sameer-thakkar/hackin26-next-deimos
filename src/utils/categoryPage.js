@@ -146,5 +146,5 @@ export const getMetaDescription = ({ store, params, location }) => {
 export const getMetaTags = pageInfo =>
 	getCategoryMetaTags({
 		category: getCategoryfromCategoryUtils(pageInfo),
-		isAmp: false,
+		isAmp: pageInfo.isAmp,
 	});
