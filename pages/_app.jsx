@@ -111,9 +111,11 @@ import {
 	BOOKING_FLOW_TOP_LEVEL_ROUTES,
 	COOKIE,
 	CURRENCY_CODES,
+	EXPERIMENT_TYPES,
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+import { isWhitelabel } from 'Utils/hostUtils';
 
 const NonAmpAnalytics = ({ host }) => {
 	const isAmp = useAmp();
@@ -224,6 +226,9 @@ class AppElements extends App {
 			lastVisitedCategoryId: getLastVisitedCategoryId(),
 			lastVisitedCategoryName: getLastVisitedCategoryName(),
 			currencyCode: currencyCode,
+			experiment: isWhitelabel({ host })
+				? EXPERIMENT_TYPES.PRODUCT_CARD_REVAMP_EXCLUDED
+				: EXPERIMENT_TYPES.PRODUCT_CARD_REVAMP_INTERIM,
 		});
 	};
 

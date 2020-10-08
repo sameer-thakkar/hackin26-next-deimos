@@ -8,7 +8,19 @@
 		white-space: nowrap;
 		overflow-x: hidden;
 		padding: 0;
+		display: grid;
+		grid-row-gap: 3.7em;
+		margin: 1.6em;
 
+		.product-card-wrap {
+			width: 100%;
+			.product-card {
+				grid-template-rows: unset;
+				.product-image {
+					max-height: 21.8em;
+				}
+			}
+		}
 		&::-webkit-scrollbar-track {
 			border-radius: 10px;
 			background-color: rgba(186, 186, 186, 0.2);
@@ -35,9 +47,6 @@
 			}
 		}
 
-		.product-card-wrapper {
-			margin-bottom: 1em;
-		}
 	}
 
 	.why-headout-strip-container {

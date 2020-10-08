@@ -797,6 +797,7 @@ export const CUSTOM_DIMENSIONS_KEYS = {
 	TRAFFIC_ORIGIN_COUNTRY: 'Traffic Origin Country',
 	CARD_ORIGIN_COUNTRY: 'Card Origin Country',
 	FLOW_TYPE: 'Flow Type',
+	EXPERIMENT: 'experiment',
 };
 
 export const LOCAL_STORAGE_VALID_RESPONSE_KEY = 'aq-valid-status';
@@ -1549,4 +1550,16 @@ export const GTM_AMP_PREVIEW_DEV = 'env-3';
 
 export const BARCELONA_PASS_URL = 'https://www.barcelonapass.com/';
 
+export const PRODUCT_CARD_TYPES = {
+	SEARCH_CARD: 'search_card',
+	REGULAR: 'regular',
+};
+
 export const INITIAL_INVENTORY_DATE_RANGE = 8;
+
+export const CATEGORY_PRODUCT_LIST_LIMIT = 7;
+
+export const EXPERIMENT_TYPES = {
+	PRODUCT_CARD_REVAMP_INTERIM: 'product_cards_revamp_interim',
+	PRODUCT_CARD_REVAMP_EXCLUDED: 'product_cards_revamp_excluded',
+};

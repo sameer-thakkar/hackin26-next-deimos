@@ -808,6 +808,8 @@ export const KO = {
 	CMN_LOADING: '로딩중 ... ',
 	CMN_UNAVAILABLE: '이용불가',
 	CMN_FROM: '부터',
+	CMN_MORE: '더알아보기',
+	CMN_SAVE_UPTO_PERCENT: '최대{0}% 절약',
 	CMN_NOW: '지금',
 	CMN_NOTE: '참고:',
 	CMN_PROCESSING: '처리중',

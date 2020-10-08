@@ -3,11 +3,12 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import { List, Map } from 'immutable';
-import FeedSectionHeader from '../common/feedSectionHeader';
+import ViewAllProducts from 'Components/common/viewAllProducts';
+import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import ProductCardGrid from 'Components/common/productCardGrid';
 import { getCategoryUrl } from 'Utils/categoryUtils';
 import { getCategory, getCategoryMap } from 'Utils/stateUtils';
-import ViewAllProducts from '../common/viewAllProducts';
-import ProductCardGrid from '../common/productCardGrid';
+import { CATEGORY_PRODUCT_LIST_LIMIT } from 'Constants/constants';
 
 class ExpandedSubCategoryElements extends React.PureComponent {
 	render() {
@@ -16,6 +17,7 @@ class ExpandedSubCategoryElements extends React.PureComponent {
 			productIds: inputProductIds,
 			location,
 			paramLang,
+			totalAvailableProducts,
 		} = this.props;
 		if (!subCategory) return null;
 		const { subtext, displayName } = subCategory;
@@ -28,18 +30,21 @@ class ExpandedSubCategoryElements extends React.PureComponent {
 		if (productIds === null || productIds.size === 0) {
 			return null;
 		}
+		const remaining = totalAvailableProducts - CATEGORY_PRODUCT_LIST_LIMIT;
+
 		return (
 			<div className='expanded-sub-category'>
 				<FeedSectionHeader title={displayName} description={subtext} />
 				<ProductCardGrid
 					location={location}
 					productIds={productIds}
-					limit={7}
+					limit={CATEGORY_PRODUCT_LIST_LIMIT}
 					showCityName={false}
 					showShowMore={false}
 					showMoreItem={
 						<ViewAllProducts
 							viewAllLink={clickUrl}
+							remainingCardCount={remaining}
 							href={`/[lang]/category/[id]/?id=${subCategory.get(
 								'id',
 							)}&lang=${paramLang}`}
@@ -60,6 +65,7 @@ ExpandedSubCategoryElements.propTypes = {
 	categoryMap: PropTypes.instanceOf(Map),
 	subCategoryId: PropTypes.string.isRequired,
 	paramLang: PropTypes.string,
+	totalAvailableProducts: PropTypes.number,
 };
 
 const mapStateToProps = (state, ownProps) => {
@@ -67,19 +73,22 @@ const mapStateToProps = (state, ownProps) => {
 	const location = ownProps.router;
 	const paramLang = location.query.lang;
 	let productIds = List();
+	let totalAvailableProducts = 0;
 	if (subCategory) {
-		productIds = state.getIn([
+		const category = state.getIn([
 			'categoryStore',
 			'categoryMap',
 			ownProps.subCategoryId,
-			'productIds',
 		]);
+		productIds = category.get('productIds', List([]));
+		totalAvailableProducts = category.get('totalAvailableProducts', 0);
 	}
 	const categoryMap = getCategoryMap(state);
 	return {
 		subCategory,
 		productIds,
 		categoryMap,
+		totalAvailableProducts,
 		paramLang,
 		location,
 	};

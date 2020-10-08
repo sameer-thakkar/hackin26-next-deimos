@@ -90,6 +90,8 @@ export const EN = {
 	//Newly Arrived
 	PRODUCT_CARD: {
 		PREVIEW_COUNT: '{0} Ratings',
+		CASHBACK: '{0} Cashback',
+		SAVE: 'Save {0}%',
 	},
 
 	// contentBookButton.jsx
@@ -829,9 +831,12 @@ export const EN = {
 	CMN_LIVE_CHAT: 'Have a question? Live chat with our experts 24/7',
 	CMN_NEED_HELP: 'NEED HELP?',
 	CMN_NEWLY_ARRIVED: 'Newly Arrived',
+	CMN_NEW: 'New',
 	CMN_LOADING: 'Loading ... ',
 	CMN_UNAVAILABLE: 'Unavailable',
 	CMN_FROM: 'from',
+	CMN_SAVE_UPTO_PERCENT: 'Save upto {0}%',
+	CMN_MORE: 'More',
 	CMN_NOW: 'Now',
 	CMN_NOTE: 'NOTE:',
 	CMN_PROCESSING: 'Processing',

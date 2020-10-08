@@ -333,6 +333,7 @@ export const setCustomDimensions = values => {
 		pageId,
 		lastVisitedCategoryId,
 		lastVisitedCategoryName,
+		experiment,
 	} = values;
 	const dimensionsMap = {
 		[CUSTOM_DIMENSIONS_KEYS.PLATFORM_NAME]: platform,
@@ -346,6 +347,7 @@ export const setCustomDimensions = values => {
 		[CUSTOM_DIMENSIONS_KEYS.PAGE_ID]: pageId,
 		[CUSTOM_DIMENSIONS_KEYS.DOMAIN]: host,
 		[CUSTOM_DIMENSIONS_KEYS.PAGE_URL]: `${host}${path}`,
+		[CUSTOM_DIMENSIONS_KEYS.EXPERIMENT]: experiment,
 	};
 	Object.keys(dimensionsMap).forEach(key => {
 		sendVariableToDataLayer({

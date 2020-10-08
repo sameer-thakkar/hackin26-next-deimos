@@ -1,4 +1,4 @@
-import { getApiString, getBaseUrl, getSEOLanguageLabel} from './urlUtils';
+import { getApiString, getBaseUrl, getSEOLanguageLabel } from './urlUtils';
 import { getHost, getCitiesMap } from './stateUtils';
 import { fetchCities } from 'Thunks/city';
 import { renderError } from 'Server/errors';

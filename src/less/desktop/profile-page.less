@@ -183,11 +183,12 @@
 	width: 34em;
 	min-height: 100vh;
 	background: @white;
-	flex-shrink: 0;
+	display: grid;
+	justify-content: center;
 
 	.section-title {
 		display: flex;
-		padding: 2em 2em 0em 2em;
+		padding: 2em 0em;
 		justify-content: space-between;
 
 		.title {
@@ -196,6 +197,10 @@
 			color: @charcoal;
 			font-weight: 600;
 		}
+	}
+	.product-card-vertical-list {
+		display: grid;
+		grid-row-gap: 3.2em;
 	}
 }
 

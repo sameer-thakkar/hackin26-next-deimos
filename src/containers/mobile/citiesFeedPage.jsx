@@ -36,6 +36,7 @@ import {
 	getCategoryMap,
 	getHost,
 	isDigitalExperienceCity,
+	getAvailableProductIds,
 } from 'Utils/stateUtils';
 import ExpandedCategory from 'Components/mobile/expandedCategory';
 import { strings } from 'Constants/strings';
@@ -343,7 +344,7 @@ const mapStateToProps = (state, ownProps) => {
 		categoryMap: getCategoryMap(state) || new Map({}),
 		cityCode,
 		cityDisplayName,
-		trendingProductIds,
+		trendingProductIds: getAvailableProductIds(state, trendingProductIds),
 		bestSellerProductIds,
 		banners: getBanners(state, `platform=${BANNERS_PLATFORM.MOBILE}`),
 		host: getHost(state),

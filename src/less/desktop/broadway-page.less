@@ -79,15 +79,13 @@
 			margin-bottom: 2rem;
 		}
 
-		.products-wrapper {
-			width: (@product-card-v2-width + @product-card-v2-margin) * 4 + 2em;
-			margin: auto auto 5rem;
-
-			.product-grid-wrapper {
-				display: flex;
-				flex-wrap: wrap;
-				justify-content: flex-start;
-				width: calc(100% + 2em);
+		.product-grid-wrapper {
+			display: grid;
+			grid-gap: @product-card-row-gap @product-card-col-gap;
+			grid-template-columns: repeat(4, @product-card-v2-width);
+			transform: unset;
+			.product-card-wrap {
+				margin: 0;
 			}
 		}
 

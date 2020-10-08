@@ -738,6 +738,8 @@ export const ZH_HANT = {
 	CMN_LOADING: '加載中... ',
 	CMN_UNAVAILABLE: '無效',
 	CMN_FROM: '從',
+	CMN_SAVE_UPTO_PERCENT: '節省高達{0}%',
+	MORE: '更多',
 	CMN_NOW: '現在',
 	CMN_NOTE: '提示：',
 	CMN_PROCESSING: '處理中',

@@ -90,6 +90,7 @@ export const NL = {
 	//Newly Arrived
 	PRODUCT_CARD: {
 		PREVIEW_COUNT: '{0} Waarderingen',
+		SAVE: 'Bespaar {0}%',
 	},
 
 	// contentBookButton.jsx
@@ -850,6 +851,8 @@ export const NL = {
 	CMN_LOADING: 'Laden ... ',
 	CMN_UNAVAILABLE: 'Niet beschikbaar',
 	CMN_FROM: 'Van',
+	CMN_SAVE_UPTO_PERCENT: 'Bespaar tot {0}%',
+	CMN_MORE: 'Meer',
 	CMN_NOW: 'Nu',
 	CMN_NOTE: 'NOTITIE:',
 	CMN_PROCESSING: 'Verwerken',

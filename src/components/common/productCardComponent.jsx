@@ -3,38 +3,204 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
+import styled from 'styled-components';
 import withCookies from 'HOC/withCookies';
 import { truncateWithEllipsis } from 'Utils/gen';
-import Price from './price';
+
 import {
 	getProductCardClickUrl,
+	getProductCashback,
 	isDigitalExperienceProductCard as isDigitalExperienceProductCardfromProductUtils,
 	isSafetyDetailsExists,
 } from 'Utils/productUtils';
+import { truncateNumber } from 'Utils/gen';
 import { getProductCard, getCity } from 'Utils/stateUtils';
 import LazyImage from './lazyImage';
 import WishlistHeart from '../desktop/wishlistHeart';
 import { strings } from 'Constants/strings';
-import LSpan from './localizedTags/localizedSpan';
+import { StarSvg } from 'Assets/svg/feedPage';
 import { trackEvent } from 'Utils/analytics';
-import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
+import CancellationRibbon from 'Components/common/freeCancellationRibbon';
 import SafeFlag from 'Components/common/safeFlag';
 import FloatingRibbon from 'Components/common/productCardRibbon';
 import { formatDurationToHoursMinutes } from 'Utils/dateUtils';
 import RenderOneOf from 'Components/common/renderOneOf';
+import PriceBlock from './priceBlock';
+import Conditional from './conditional';
+import colors from 'Static/typography/colors';
+import withAmp from 'HOC/withAmp';
+import { PRODUCT_CARD_TYPES } from 'Constants/constants';
+import LSpan from './localizedTags/localizedSpan';
 
-import { DiscountSvg, StarSvg } from 'Assets/svg/feedPage';
+export const ProductCard = styled.div`
+	position: relative;
+	display: flex;
+	width: 28.3em;
+	cursor: pointer;
+	outline: none;
+	&:hover {
+		transform: translateY(-0.3em);
+		transition: all 0.2s ease-in-out 0s;
+	}
+
+	@media (max-width: 768px) {
+		margin: 0;
+	}
+`;
+
+const CardContainer = styled.div`
+	display: grid;
+	grid-row-gap: 1.2em;
+	grid-template-rows: 18.3em auto;
+	width: 100%;
+	align-content: start;
+	.wishlist-icon {
+		position: absolute;
+		cursor: pointer;
+		top: 8px;
+		right: 8px;
+		height: 1.6em;
+		width: 1.6em;
+		fill: ${colors.GREY[74]};
+		fill-opacity: 0.3;
+	}
+	.wishlist-icon.filled {
+		fill: ${colors.PINK};
+		fill-opacity: unset;
+	}
+
+	@media (max-width: 768px) {
+		.wishlist-icon {
+			display: none;
+		}
+	}
+`;
+
+const ProductImage = styled.div`
+	background: linear-gradient(
+		249.08deg,
+		#e6e5e5 25.57%,
+		rgba(249, 247, 247, 0.55) 97.08%
+	);
+	img {
+		background: none;
+		min-height: 18.3em;
+		height: 100%;
+		width: 100%;
+		border-radius: 4px;
+	}
+`;
+
+const ProductContent = styled.div`
+	display: grid;
+	grid-gap: 0.6em;
+	grid-template-columns: 1fr auto;
+	grid-template-areas:
+		'tour-l2booster tour-rating'
+		'tour-name tour-name'
+		${({ hasL3Booster }) =>
+			hasL3Booster ? `'tour-l3booster tour-l3booster'` : ''}
+		'tour-price tour-price';
+`;
+
+const L2Booster = styled.div`
+	grid-area: tour-l2booster;
+	font-family: Avenir;
+	font-style: normal;
+	font-weight: 500;
+	font-size: 1.2em;
+	line-height: 0.92;
+	letter-spacing: 0.05em;
+	margin-bottom: 0.2em;
+	svg {
+		height: 1.6em;
+		width: 1.6em;
+	}
+`;
+
+const ProductTitleAnchor = styled.a`
+	grid-area: tour-name;
+	font-family: Avenir;
+	font-style: normal;
+	font-weight: 500;
+	font-size: 1.6em;
+	line-height: 1.25;
+`;
+
+const ProductRatingContainer = styled.div`
+	grid-area: tour-rating;
+	justify-self: right;
+	span {
+		font-family: Avenir;
+		font-style: normal;
+		font-weight: 500;
+		font-size: 1.2rem;
+		line-height: 1.2rem;
+	}
+	svg {
+		margin: auto;
+		height: 0.9em;
+		width: 0.9em;
+		fill: ${colors.JOY_MUSTARD};
+	}
+`;
+
+const Ratings = styled.div`
+	display: grid;
+	grid-template-columns: auto auto;
+	grid-column-gap: 0.4em;
+	align-items: center;
+	.product-rating {
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		display: grid;
+		grid-template-columns: auto auto;
+		grid-column-gap: 0.4em;
+		color: ${colors.JOY_MUSTARD};
+		align-items: start;
+	}
+`;
+
+const Reviews = styled.div`
+	font-family: Avenir;
+	font-style: normal;
+	font-weight: normal;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	font-size: 1.1em;
+	color: ${colors.GREY['75']};
+	line-height: 1;
+`;
+
+const L3Booster = styled.div`
+	grid-area: tour-l3booster;
+	font-family: Avenir;
+	font-style: normal;
+	font-weight: 500;
+	font-size: 1.2em;
+	line-height: 1;
+	margin-top: 0.2em;
+	color: ${colors.OCEAN_BLUE};
+`;
+
+const PriceContainer = styled.div`
+	margin-top: 0.8em;
+	grid-area: tour-price;
+`;
 
 class ProductCardComponentElements extends React.Component {
 	handleClick = e => {
 		e.stopPropagation();
 		e.preventDefault();
 		const { productCard, paramLang } = this.props;
+		const { productURL } = productCard;
 		this.sendAnalyticsEvent();
-		const clickUrl = getProductCardClickUrl({
-			productCard,
-			paramLang,
-		});
+		const clickUrl =
+			productURL ||
+			getProductCardClickUrl({
+				productCard,
+				paramLang,
+			});
 		window.open(clickUrl, '_blank');
 		return false;
 	};
@@ -56,7 +222,14 @@ class ProductCardComponentElements extends React.Component {
 	componentName = 'product-card';
 
 	render() {
-		const { city, productCard, paramLang, className } = this.props;
+		const {
+			city,
+			productCard,
+			paramLang,
+			className,
+			amp,
+			cardType,
+		} = this.props;
 		const cityName =
 			city && this.props.showCityName ? city.get('displayName') : '';
 		const {
@@ -70,45 +243,49 @@ class ProductCardComponentElements extends React.Component {
 			cancellationPolicy,
 			allTags,
 			minDuration,
+			promotionLabel,
+			productURL,
+			discountedFuturesListingPrice,
 		} = productCard;
 		const hasFreeCancellation = cancellationPolicy
 			? cancellationPolicy.get('cancellable')
 			: false;
-		const {
-			finalPrice,
-			originalPrice,
-			bestDiscount,
-			currencyCode,
-			otherPricesExist,
-		} = listingPrice || {};
 		const { displayName: primaryCategoryDisplayName } = primaryCategory;
-		const newArrivalClass = !averageRating ? 'new-arrival' : '';
-		const productUrl = getProductCardClickUrl({
-			productCard,
-			paramLang,
-		});
+		let productUrl =
+			productURL ||
+			getProductCardClickUrl({
+				productCard,
+				paramLang,
+			});
 		const isDigitalExperienceProductCard = isDigitalExperienceProductCardfromProductUtils(
 			productCard,
 		);
 		const duration = formatDurationToHoursMinutes(minDuration);
+		if (amp) {
+			productUrl = `${productUrl}?amp=1`;
+		}
+		const cashback = getProductCashback(productCard);
+
 		return (
-			<div
-				className={`product-card-v2-wrapper ${className || ''} ${
-					cityName ? '' : 'no-city-name'
-				}`}
+			<ProductCard
+				className={`product-card-wrap ${className}`}
 				itemProp='product'
 				itemScope
 				itemType='https://schema.org/Product'
-				onClick={this.handleClick}
+				onClick={amp ? null : this.handleClick}
+				on={amp ? `tap:AMP.navigateTo(url="${productUrl}")` : null}
+				role={'button'}
+				tabIndex={0}
 			>
 				<meta itemProp='url' content={productUrl} />
 				<meta itemProp='name' content={name} />
 				<meta itemProp='image' content={`https:${imageUrl}`} />
-				<div className='product-card'>
+				<CardContainer className='product-card'>
 					<RenderOneOf
 						positionalConditions={[
 							isSafetyDetailsExists(allTags),
 							isDigitalExperienceProductCard && duration,
+							hasFreeCancellation,
 						]}
 					>
 						<SafeFlag isProductCard />
@@ -116,12 +293,12 @@ class ProductCardComponentElements extends React.Component {
 							string={duration}
 							iconSymbolID={'timer-clock'}
 						/>
-						<FreeCancellationRibbon
+						<CancellationRibbon
 							hasFreeCancellation={hasFreeCancellation}
 						/>
 					</RenderOneOf>
 
-					<div className='product-image-wrapper'>
+					<ProductImage>
 						<LazyImage
 							className='product-image'
 							alt={name}
@@ -130,123 +307,85 @@ class ProductCardComponentElements extends React.Component {
 							height={210}
 							render={false}
 						/>
-					</div>
-					<div className='product-content-wrapper'>
-						{cityName ? (
-							<div className='city-title'>
-								<span>{cityName}</span>
-							</div>
-						) : (
-							<div className='category-name'>
-								{truncateWithEllipsis({
-									text: primaryCategoryDisplayName,
-									limit: 40,
-								})}
-							</div>
-						)}
+					</ProductImage>
+					<ProductContent hasL3Booster={promotionLabel}>
+						<L2Booster>
+							{cityName
+								? cityName
+								: truncateWithEllipsis({
+										text: primaryCategoryDisplayName,
+										limit: 25,
+								  })}
+						</L2Booster>
 						<Link prefetch={false} href={productUrl}>
-							<a
+							<ProductTitleAnchor
 								className='product-title block'
 								onClick={this.handleClick}
 							>
 								{truncateWithEllipsis({
 									text: name,
-									limit: 68,
+									limit: 65,
 								})}
-							</a>
+							</ProductTitleAnchor>
 						</Link>
-						<div className='product-detail'>
-							<div className='product-detail-left'>
-								{bestDiscount >= 3 ? (
-									<div className='product-discount-wrapper'>
-										<DiscountSvg className='discount-svg' />
-										<div className='product-discount'>
-											<span>
-												upto {bestDiscount}% off
-											</span>
-										</div>
-									</div>
-								) : null}
-								<div
-									className='product-review-wrapper'
-									{...(averageRating && {
-										itemProp: 'aggregateRating',
-										itemScope: true,
-										itemType:
-											'https://schema.org/AggregateRating',
-									})}
-								>
-									<div
-										className={`product-card-rating-wrapper ${newArrivalClass}`}
-									>
-										{averageRating ? (
-											<div className='product-rating'>
-												<span itemProp='ratingValue'>
-													{averageRating.toFixed(1)}
-												</span>
-											</div>
-										) : null}
+
+						<Conditional if={promotionLabel}>
+							<L3Booster>
+								{truncateWithEllipsis({
+									text: promotionLabel || '',
+									limit: 25,
+								})}
+							</L3Booster>
+						</Conditional>
+						<ProductRatingContainer
+							className='product-review-wrapper'
+							{...(averageRating && {
+								itemProp: 'aggregateRating',
+								itemScope: true,
+								itemType: 'https://schema.org/AggregateRating',
+							})}
+						>
+							<Conditional
+								if={cardType === PRODUCT_CARD_TYPES.REGULAR}
+							>
+								<Ratings>
+									<div className='product-rating'>
+										<LSpan className='block'>
+											{averageRating
+												? averageRating.toFixed(1)
+												: strings.CMN_NEW}
+										</LSpan>
 										<StarSvg className='star-svg' />
 									</div>
-									<div className='product-review-count'>
-										<LSpan>
-											{averageRating ? (
-												<>
-													<meta
-														itemProp='ratingCount'
-														content={reviewCount}
-													/>
-													{strings.formatString(
-														strings.PRODUCT_CARD
-															.PREVIEW_COUNT,
-														reviewCount,
-													)}
-												</>
-											) : (
-												strings.CMN_NEWLY_ARRIVED
-											)}
-										</LSpan>
-									</div>
-								</div>
-							</div>
-							<div
-								className='product-detail-right'
-								itemScope
-								itemProp='offers'
-								itemType='https://schema.org/Offer'
-							>
-								<meta itemProp='price' content={finalPrice} />
-								<meta
-									itemProp='priceCurrency'
-									content={currencyCode}
-								/>
-								{otherPricesExist ? (
-									<div className='product-from-text'>
-										<LSpan>{strings.CMN_FROM}</LSpan>
-									</div>
-								) : null}
-								<div className='product-cut-price'>
-									<Price
-										currencyCode={currencyCode}
-										amount={
-											originalPrice > finalPrice
-												? originalPrice
-												: null
-										}
-									/>
-								</div>
-								<div className='product-price'>
-									<Price
-										currencyCode={currencyCode}
-										amount={finalPrice}
-									/>
-								</div>
-							</div>
-						</div>
-					</div>
-					<WishlistHeart productId={id} strokeSymbolId='stroke' />
-				</div>
-			</div>
+									<Conditional if={averageRating}>
+										<Reviews>
+											<meta
+												itemProp='ratingCount'
+												content={reviewCount}
+											/>
+											({truncateNumber(reviewCount)})
+										</Reviews>
+									</Conditional>
+								</Ratings>
+							</Conditional>
+						</ProductRatingContainer>
+						<PriceContainer>
+							<PriceBlock
+								listingPrice={listingPrice}
+								showSavings={true}
+								cashback={cashback}
+								hasDf={!!discountedFuturesListingPrice}
+							/>
+						</PriceContainer>
+					</ProductContent>
+					<Conditional if={cardType === PRODUCT_CARD_TYPES.REGULAR}>
+						<WishlistHeart
+							productId={id}
+							className='wishlist-flag'
+						/>
+					</Conditional>
+				</CardContainer>
+			</ProductCard>
 		);
 	}
 }
@@ -259,10 +398,17 @@ ProductCardComponentElements.propTypes = {
 	paramLang: PropTypes.string,
 	renderImageInServer: PropTypes.bool,
 	cookies: PropTypes.object,
+	amp: PropTypes.bool,
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const { id, router } = ownProps;
+	const { id, router, searchCardData } = ownProps;
+	if (searchCardData) {
+		return {
+			productCard: searchCardData,
+			type: PRODUCT_CARD_TYPES.SEARCH_CARD,
+		};
+	}
 	const productCard = getProductCard(state, id);
 	const cityCode = productCard.get('cityCode');
 	const city = getCity(state, cityCode);
@@ -271,11 +417,14 @@ const mapStateToProps = (state, ownProps) => {
 		productCard,
 		city,
 		paramLang,
+		cardType: PRODUCT_CARD_TYPES.REGULAR,
 	};
 };
 
-const ProductCardComponent = withCookies(
-	withRouter(connect(mapStateToProps)(ProductCardComponentElements)),
+const ProductCardComponent = withAmp(
+	withCookies(
+		withRouter(connect(mapStateToProps)(ProductCardComponentElements)),
+	),
 );
 
 export default ProductCardComponent;

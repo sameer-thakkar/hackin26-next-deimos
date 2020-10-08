@@ -106,7 +106,7 @@ const Heading = styled.div`
 
 const Description = styled.div`
 	max-width: ${({ bannerType }) =>
-		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ? 'none' : '55%'};
+		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ? 'none' : '65%'};
 	${({ bannerType }) =>
 		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
 			? `

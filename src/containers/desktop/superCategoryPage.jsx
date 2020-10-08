@@ -11,6 +11,7 @@ import HtmlSection from 'Components/common/htmlSection';
 import ProductCardGrid from 'Components/common/productCardGrid';
 import ViewAllProducts from 'Components/common/viewAllProducts';
 import {
+	CATEGORY_PRODUCT_LIST_LIMIT,
 	COLLECTION_TYPE,
 	PAGE_TYPE,
 	SAFETY_BANNERS_TYPE,
@@ -101,7 +102,7 @@ class SuperCategoryPageElements extends React.Component {
 	getCircularCategories = () => {
 		const subCategoryIds = this.getSubCategoryIds();
 		return subCategoryIds
-			.slice(0, 7)
+			.slice(0, CATEGORY_PRODUCT_LIST_LIMIT)
 			.map(categoryId => (
 				<Category
 					categoryId={categoryId}
@@ -229,6 +230,7 @@ class SuperCategoryPageElements extends React.Component {
 		const viewAllBestSellers = (
 			<ViewAllProducts
 				viewAllLink={bestSellerUrl}
+				remainingCardCount={bestSellersProductIds.size}
 				href={`/[lang]/category/[id]/?id=${superCategory.get(
 					'id',
 				)}&lang=${lang}`}
@@ -272,16 +274,18 @@ class SuperCategoryPageElements extends React.Component {
 					<div className='core-column-container'>
 						<FeedSectionHeader title='Bestsellers' />
 					</div>
-					<div className='products-wrapper' key='best-sellers'>
-						<ProductCardGrid
-							location={location}
-							productIds={bestSellersProductIds}
-							limit={7}
-							showCityName={false}
-							showShowMore={false}
-							showMoreItem={viewAllBestSellers}
-							isLoading={bestSellersProductIds.size === 0}
-						/>
+					<div className='core-column-container'>
+						<div className='products-wrapper' key='best-sellers'>
+							<ProductCardGrid
+								location={location}
+								productIds={bestSellersProductIds}
+								limit={CATEGORY_PRODUCT_LIST_LIMIT}
+								showCityName={false}
+								showShowMore={false}
+								showMoreItem={viewAllBestSellers}
+								isLoading={bestSellersProductIds.size === 0}
+							/>
+						</div>
 					</div>
 					<div className='core-column-container'>
 						<FeedSectionHeader title='Browse by categories' />

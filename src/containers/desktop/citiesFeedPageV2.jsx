@@ -24,6 +24,7 @@ import {
 	getCategoryMap,
 	isDigitalExperienceCity,
 	getHost,
+	getAvailableProductIds,
 } from 'Utils/stateUtils';
 import ProductCardList from 'Components/common/productCardList';
 import CategoryCardList from 'Components/common/categoryCardList';
@@ -272,7 +273,10 @@ const mapStateToProps = (state, ownProps) => {
 		isDigitalExperienceCity: isDigitalExperienceCity(state),
 		cityCode,
 		cityDisplayName,
-		recommendedProductIds,
+		recommendedProductIds: getAvailableProductIds(
+			state,
+			recommendedProductIds,
+		),
 		host: getHost(state),
 	};
 };

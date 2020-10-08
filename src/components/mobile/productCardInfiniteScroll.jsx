@@ -1,10 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
-import ProductCardComp from './productCardComponent';
-import wrapWithOnVisible from '../common/wrapWithOnVisible';
-import OnVisible from '../common/onVisible';
-import LSpan from '../common/localizedTags/localizedSpan';
+import ProductCardComponent from 'Components/common/productCardComponent';
+import wrapWithOnVisible from 'Components/common/wrapWithOnVisible';
+import OnVisible from 'Components/common/onVisible';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 class ProductCardInfiniteScroll extends React.PureComponent {
@@ -21,7 +21,7 @@ class ProductCardInfiniteScroll extends React.PureComponent {
 	constructor(...args) {
 		super(...args);
 		this.state = { visible: false };
-		this.ProductCard = wrapWithOnVisible(ProductCardComp, {
+		this.ProductCard = wrapWithOnVisible(ProductCardComponent, {
 			percent: -20,
 			className: 'product-card-on-visible',
 		});

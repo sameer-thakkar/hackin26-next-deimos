@@ -752,6 +752,8 @@ export const ZH_HANS = {
 	CMN_LOADING: '加载中... ',
 	CMN_UNAVAILABLE: '无效',
 	CMN_FROM: '从',
+	CMN_SAVE_UPTO_PERCENT: '节省高达{0}%',
+	CMN_MORE: '更多',
 	CMN_NOW: '现在',
 	CMN_NOTE: '提示：',
 	CMN_PROCESSING: '处理中',
