@@ -35,7 +35,7 @@ import LSpan from './localizedTags/localizedSpan';
 export const ProductCard = styled.div`
 	position: relative;
 	display: flex;
-	width: 28.3em;
+	width: ${({ isAmp }) => (isAmp ? '100%' : '28.3em')};
 	cursor: pointer;
 	outline: none;
 	&:hover {
@@ -77,17 +77,17 @@ const CardContainer = styled.div`
 `;
 
 const ProductImage = styled.div`
-	background: linear-gradient(
-		249.08deg,
-		#e6e5e5 25.57%,
-		rgba(249, 247, 247, 0.55) 97.08%
-	);
+	overflow: hidden;
+	border-radius: 0.4em;
 	img {
-		background: none;
+		background: linear-gradient(
+			249.08deg,
+			#e6e5e5 25.57%,
+			rgba(249, 247, 247, 0.55) 97.08%
+		);
 		min-height: 18.3em;
 		height: 100%;
 		width: 100%;
-		border-radius: 4px;
 	}
 `;
 
@@ -226,7 +226,7 @@ class ProductCardComponentElements extends React.Component {
 			city,
 			productCard,
 			paramLang,
-			className,
+			className = '',
 			amp,
 			cardType,
 		} = this.props;
@@ -276,11 +276,12 @@ class ProductCardComponentElements extends React.Component {
 				on={amp ? `tap:AMP.navigateTo(url="${productUrl}")` : null}
 				role={'button'}
 				tabIndex={0}
+				isAmp={amp}
 			>
 				<meta itemProp='url' content={productUrl} />
 				<meta itemProp='name' content={name} />
 				<meta itemProp='image' content={`https:${imageUrl}`} />
-				<CardContainer className='product-card'>
+				<CardContainer isAmp={amp} className='product-card'>
 					<RenderOneOf
 						positionalConditions={[
 							isSafetyDetailsExists(allTags),
@@ -306,6 +307,7 @@ class ProductCardComponentElements extends React.Component {
 							width={336}
 							height={210}
 							render={false}
+							layout={amp ? 'responsive' : null}
 						/>
 					</ProductImage>
 					<ProductContent hasL3Booster={promotionLabel}>

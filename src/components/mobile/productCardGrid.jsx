@@ -93,7 +93,7 @@ class ProductCardGrid extends React.PureComponent {
 				className='product-grid-carousel'
 				autoplay=''
 				controls=''
-				height='300'
+				height='280'
 				width='300'
 				layout='responsive'
 				type='slides'
