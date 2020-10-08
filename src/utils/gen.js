@@ -84,7 +84,7 @@ export const formatPriceValue = (
 	return stripUnnecessaryDecimals(parseFloat(priceAsString).toLocaleString());
 };
 
-export const truncateNumber = (num, truncateAfter = 3) => {
+export const truncateNumber = (num = 0, truncateAfter = 3) => {
 	if (num < 10 ** (truncateAfter - 1)) return num.toString();
 	let truncatedNumber = num;
 	for (let i = UNIT_ABBREVIATIONS.length - 1; i >= 0; i--) {
