@@ -17,8 +17,9 @@ jobs:
             - name: Install yarn
               run: npm install -g yarn
             - name: Install dependencies
-              run: yarn add -D semantic-release @regalstreak/conventional-release-notes --frozen-lockfile
+              run: yarn add -D semantic-release @regalstreak/conventional-release-notes semantic-release-slack-bot --frozen-lockfile
             - name: Release
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
               run: yarn semantic-release
