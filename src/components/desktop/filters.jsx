@@ -173,7 +173,7 @@ class FiltersElements extends React.PureComponent {
 		const endPrice = Number(filters.get('filter-price-high'));
 		// How much the sticky element should stick from the top. So, buffer = header height 110px + additional 30px gap.
 		return (
-			<div style={{ width: '33em' }}>
+			<div style={{ width: '28em' }}>
 				<Sticky>
 					<div className='filters-wrapper'>
 						<div className='filters-header'>

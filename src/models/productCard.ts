@@ -30,6 +30,7 @@ export class ProductCard extends Record({
 	id: null,
 	imageUrl: null,
 	listingPrice: null,
+	discountedFuturesListingPrice: null,
 	name: '',
 	neighbourhood: null,
 	primaryCategory: null,
@@ -48,6 +49,7 @@ export class ProductCard extends Record({
 	public imageUrl: string;
 	public tourGroupUrl: string;
 	public listingPrice?: ListingPrice;
+	public discountedFuturesListingPrice?: object;
 	public cancellationPolicy: object;
 	public neighbourhood: string;
 	public primaryCategory: ProductPrimaryCategory;

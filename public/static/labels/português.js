@@ -82,6 +82,7 @@ export const PT = {
 	//Newly Arrived
 	PRODUCT_CARD: {
 		PREVIEW_COUNT: '{0} Avaliações',
+		SAVE: 'Economize {0}%',
 	},
 
 	// contentBookButton.jsx
@@ -815,6 +816,8 @@ export const PT = {
 	CMN_LOADING: 'Carregando ... ',
 	CMN_UNAVAILABLE: 'Indisponível',
 	CMN_FROM: 'de',
+	CMN_SAVE_UPTO_PERCENT: 'Economize até {0}%',
+	CMN_MORE: 'Mais',
 	CMN_NOW: 'Agora',
 	CMN_NOTE: 'NOTA:',
 	CMN_PROCESSING: 'Processando',

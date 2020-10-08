@@ -13,12 +13,24 @@
 		flex-wrap: wrap;
 		justify-content: flex-start;
 		width: calc(100% + 2em);
-		transform: translateX(-1em);
+		transform: translateX(-1.15em);
+		
 
 		.product-card-wrapper {
 			margin-bottom: 1.25em;
 			display: inline-block;
-			float: left;
+		}
+	}
+	.product-grid-wrapper {
+		display: grid;
+		grid-gap: @product-card-row-gap @product-card-col-gap;
+		grid-template-columns: repeat(4, 1fr);
+		width: auto;
+		justify-content: unset;
+		transform: unset;
+		.product-card-wrap {
+			margin: 0;
+			width: 100%;
 		}
 	}
 }

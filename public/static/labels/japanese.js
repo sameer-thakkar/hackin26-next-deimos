@@ -782,6 +782,8 @@ export const JA = {
 	CMN_LOADING: '読み込み中... ',
 	CMN_UNAVAILABLE: '利用不可',
 	CMN_FROM: 'から',
+	CMN_SAVE_UPTO_PERCENT: '最大{0}%割引',
+	CMN_MORE: '続きを読む',
 	CMN_NOW: '現在',
 	CMN_NOTE: '提示：',
 	CMN_PROCESSING: '处理中',

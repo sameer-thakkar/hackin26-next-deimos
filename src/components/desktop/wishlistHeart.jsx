@@ -2,9 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import { connect } from 'react-redux';
-import EmbedSvg from '../common/embedSVG';
 import { getProduct, getProductCard, getUser } from 'Utils/stateUtils';
 import { requestWishlist } from 'Thunks/wishlist';
+import { WishlistFlagSvg } from 'Assets/svg/feedPage';
 
 class WishlistHeartElements extends React.PureComponent {
 	constructor(...args) {
@@ -21,10 +21,10 @@ class WishlistHeartElements extends React.PureComponent {
 	render() {
 		const { isWishlisted, strokeSymbolId } = this.props;
 		return (
-			<EmbedSvg
-				className='heart-svg'
+			<WishlistFlagSvg
+				className={`wishlist-icon ${isWishlisted ? 'filled' : ''}`}
 				path={this.heartSvg}
-				symbolID={isWishlisted === true ? 'filled' : strokeSymbolId}
+				symbolID={strokeSymbolId}
 				onClick={this.onClick}
 			/>
 		);

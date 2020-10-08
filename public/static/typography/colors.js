@@ -20,9 +20,16 @@ const colors = {
 		F3: '#f3f3f3',
 		FE: '#fefefe',
 		F7: '#f7f7f7',
+		['46']: '#464646',
+		['75']: '#757575',
+		['74']: '#747474',
+		C4: '#c4c4c4',
+		['66']: '#666666',
 	},
 	DARK_BLUE: '#1A4D57',
 	GREEN_3: '#088943',
+	JOY_MUSTARD: '#ffbc00',
+	OCEAN_BLUE: '#00C4EB',
 };
 
 export default colors;

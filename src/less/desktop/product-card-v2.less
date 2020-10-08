@@ -1,18 +1,23 @@
 @import 'common.less';
 @import '../common/variables.less';
 
-@product-card-v2-width: 31em;
+@product-card-v2-width: 28em;
 @product-card-v2-image-height: 18.75em;
-@product-card-v2-margin: 1em;
+@product-card-v2-margin: 1.15em;
 @dummy-product-card-v2-height: 33em;
 
 .circular-list-inner-wrapper {
 	display: inline-flex;
 	position: relative;
+	.product-card-wrap {
+		margin: 1.15em;
+		width: 28.3em;
+	}
 }
 
 .product-card-list-wrapper {
 	width: 4 * (@product-card-v2-width + (2 * @product-card-v2-margin));
+	width: 120em;
 	margin-top: 2rem;
 }
 
@@ -33,30 +38,8 @@
 }
 
 .view-all-products-wrapper {
-	background: lighten(@pink, 10%);
-	padding: 12em 5em 5em 5em;
 	text-decoration: none;
 	text-align: center;
-
-	.view-all-title {
-		margin: 0;
-		font-family: @font-family-bold;
-		font-weight: 600;
-		color: white;
-		text-align: center;
-		font-size: 3em !important;
-	}
-
-	.view-all-button {
-		display: inline-block;
-		margin: 1em auto;
-		padding: 1.2em 3.6em;
-		background: lighten(@yellow, 2%);
-		color: @charcoal;
-		font-family: @font-family-bold;
-		font-weight: 500;
-		font-size: 1.5em;
-	}
 }
 
 .dummy-product-card-wrapper {
@@ -119,7 +102,7 @@
 		grid-template-rows: @product-card-v2-image-height auto;
 		position: relative;
 
-		.heart-svg {
+		.wishlist-icon {
 			position: absolute;
 			top: 2rem;
 			right: 1.5rem;

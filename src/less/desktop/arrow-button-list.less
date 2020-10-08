@@ -4,11 +4,11 @@
 	position: relative;
 
 	.arrow-button-list {
-		width: 100%;
+		width: calc(100% + 1.15em);
 		height: 100%;
 		overflow: hidden;
 		margin: 0;
-		transform: translateX(-1em);
+		transform: translateX(-1.15em);
 
 		&.flat-arrows {
 			width: ~'calc(100% - 10em)';
@@ -17,17 +17,17 @@
 
 	.prev-button-wrapper,
 	.next-button-wrapper {
-		width: 5em;
-		height: 100%;
+		height: auto;
 		position: absolute;
-		top: 0;
-		bottom: 100%;
-		cursor: pointer;
-		z-index: 5;
+		top: 50%;
+    bottom: 100%;
+    cursor: pointer;
+    z-index: 5;
+    transform: translateY(-50%);
 	}
 
 	.prev-button-wrapper {
-		left: -4em;
+		left: -2em;
 	}
 
 	.next-button-wrapper {

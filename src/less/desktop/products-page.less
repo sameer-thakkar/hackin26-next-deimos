@@ -3,15 +3,17 @@
 @import 'sort-orders';
 @import 'products-not-found';
 
-@product-card-v2-width: 30.5em;
-@product-card-v2-margin: 1em;
+@product-card-v2-width: 28.3em;
+@product-card-v2-margin: 1.15em;
+@product-card-col-gap: 2.3em;
+@product-card-row-gap: 3.2em;
 
 .tourlist-wrapper {
 	@sidebar-wrapper-width: 30em;
 
 	margin: auto;
 	overflow: auto;
-	max-width: 130em;
+	max-width: 120em;
 	min-width: 120em;
 	padding: 3em 1em @header-height;
 
@@ -38,7 +40,7 @@
 		}
 
 		.safe-banner-wrapper {
-			width: 94em;
+			width: 89.6em;
 			margin-bottom: 3.2em;
 		}
 	}
@@ -50,7 +52,13 @@
 
 	.products-wrapper {
 		.product-grid-wrapper {
-			width: 3 * (@product-card-v2-width + (2 * @product-card-v2-margin));
+			display: grid;
+			grid-gap: @product-card-row-gap @product-card-col-gap;
+			grid-template-columns: repeat(3, minmax(auto, @product-card-v2-width));
+			transform: unset;
+			.product-card-wrap {
+				margin: 0;
+			}
 		}
 
 		.dummy-product-card-wrapper,
@@ -86,4 +94,14 @@
 		font-size: 1.6em !important;
 		.-bold();
 	}
+
+	@media (max-width: 960px) {
+		.products-wrapper {
+			.product-grid-wrapper {
+				width: 2 * (@product-card-v2-width + (@product-card-v2-margin));
+				grid-template-columns: auto auto;
+			}
+		}
+	}
+
 }

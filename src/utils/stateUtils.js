@@ -563,3 +563,9 @@ export const showGoogleLoginButton = state =>
 	getConfigs(state).getIn(['login', 'showGoogleLoginButton']);
 
 export const getDomainConfig = (state, key) => getConfigs(state).getIn(key);
+
+export const getAvailableProductIds = (state, productIds) => {
+	return productIds.filter(id =>
+		getProductCard(state, id).get('listingPrice'),
+	);
+};

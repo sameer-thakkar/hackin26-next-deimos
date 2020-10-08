@@ -558,3 +558,17 @@ export const LightCancelIconSvg = props => {
 		</svg>
 	);
 };
+
+export const WishlistFlagSvg = props => {
+	return (
+		<svg viewBox='0 0 15 18' fill='none' {...props}>
+			<path
+				d='M13.4444 17L7.22222 12.5556L1 17V2.77778C1 2.30628 1.1873 1.8541 1.5207 1.5207C1.8541 1.1873 2.30628 1 2.77778 1H11.6667C12.1382 1 12.5903 1.1873 12.9237 1.5207C13.2571 1.8541 13.4444 2.30628 13.4444 2.77778V17Z'
+				stroke='white'
+				strokeWidth='1.5'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+		</svg>
+	);
+};

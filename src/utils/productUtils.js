@@ -964,3 +964,31 @@ export const getExperienceLinkHref = lang => {
 	const langPrefix = lang ? `/[lang]` : '';
 	return `${langPrefix}/e-[id]`;
 };
+
+export const getSavingsPercent = ({ originalPrice, finalPrice }) =>
+	((originalPrice - finalPrice) / originalPrice) * 100;
+
+export const getSavingsString = (savings, cashback) => {
+	let savingsString = '';
+	if (!cashback && savings > 0)
+		savingsString = strings.formatString(
+			strings.CMN_SAVE_UPTO_PERCENT,
+			savings.toFixed(0),
+		);
+
+	if (cashback) {
+		savingsString =
+			savings > 0
+				? `${strings.formatString(
+						strings.PRODUCT_CARD.SAVE,
+						savings.toFixed(0),
+				  )}${cashback ? ' + ' : ''}`
+				: '';
+		savingsString += `${strings.formatString(
+			strings.PRODUCT_CARD.CASHBACK,
+			cashback,
+		)}`;
+	}
+
+	return savingsString;
+};
