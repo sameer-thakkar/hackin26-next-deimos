@@ -241,29 +241,31 @@ export class SuperCategoryPageElements extends React.Component {
 							heading={strings.SAFE_EXPERIENCE.MOBILE_HEADING}
 						/>
 					</Conditional>
-					<div className='feed-container'>
-						<Heading
-							headingDesc='Browse our most popular experiences now'
-							className='feed-elements-heading'
-						>
-							<span className='section-heading-text'>
-								{'Bestsellers'}
-							</span>
-						</Heading>
-						<ProductCardGrid
-							productIds={productIds.slice(0, 12)}
-							showCityName={false}
-							showMoreText={strings.CMN_SEE_ALL}
-							showMoreLinkHref={`/category/${getWebPathString(
-								categoryId,
-							)}?filters=1`}
-							showMoreLink={`/category/${getWebPathString(
-								categoryId,
-							)}?filters=1`}
-							className='super-category-page'
-							horizontal={true}
-						/>
-					</div>
+					{!amp && (
+						<div className='feed-container'>
+							<Heading
+								headingDesc='Browse our most popular experiences now'
+								className='feed-elements-heading'
+							>
+								<span className='section-heading-text'>
+									{'Bestsellers'}
+								</span>
+							</Heading>
+							<ProductCardGrid
+								productIds={productIds.slice(0, 12)}
+								showCityName={false}
+								showMoreText={strings.CMN_SEE_ALL}
+								showMoreLinkHref={`/category/${getWebPathString(
+									categoryId,
+								)}?filters=1`}
+								showMoreLink={`/category/${getWebPathString(
+									categoryId,
+								)}?filters=1`}
+								className='super-category-page'
+								horizontal={true}
+							/>
+						</div>
+					)}
 					<UserStoriesList
 						categoryId={categoryId}
 						mode='CATEGORY_PAGE'

@@ -42,5 +42,12 @@ module.exports = {
 			},
 		],
 		'@semantic-release/github',
+		[
+			'semantic-release-slack-bot',
+			{
+				notifyOnSuccess: true,
+				notifyOnFail: true,
+			},
+		],
 	],
 };
