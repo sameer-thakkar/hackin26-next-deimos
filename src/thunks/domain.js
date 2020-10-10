@@ -14,7 +14,7 @@ export const getDomainConfig = domain => (dispatch, getState) => {
 	const customHeaders = new Headers();
 	customHeaders.append(
 		CUSTOM_HEADER.ORIGIN,
-		isDev() ? `https://www.localhost.com` : `https://www.headout.com`,
+		isDev() ? `https://www.localhost.com` : domain,
 	);
 	const requestOptions = {
 		headers: customHeaders,

@@ -359,7 +359,11 @@ class ProductCardComponentElements extends React.Component {
 										</LSpan>
 										<StarSvg className='star-svg' />
 									</div>
-									<Conditional if={averageRating}>
+									<Conditional
+										if={
+											averageRating > 0 && reviewCount > 0
+										}
+									>
 										<Reviews>
 											<meta
 												itemProp='ratingCount'
