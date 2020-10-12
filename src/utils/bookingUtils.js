@@ -618,6 +618,7 @@ export const getAMBooking = ({
 	booking,
 	paymentInfo,
 	comment,
+	affiliateMetadata,
 	paymentGateway,
 }) => {
 	const amListBookingUserFields = getAMCustomerUser({
@@ -638,6 +639,7 @@ export const getAMBooking = ({
 			paymentDetails: amPaymentDetails,
 			listBookingUserFields: amListBookingUserFields,
 			usingHeadoutWalletPay: true,
+			affiliateMetadata: affiliateMetadata,
 			paymentGatewayCode: paymentGateway,
 		}),
 	);

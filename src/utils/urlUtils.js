@@ -3,11 +3,13 @@ import queryParser from 'query-string';
 import { isServer } from './envUtils';
 import { ProfileType } from 'Models/user';
 import { Map } from 'immutable';
+import { setCookie } from 'nookies';
 import { replaceNotAlphaNumbericWithHyphen } from './stringUtils';
 import { validateDate, validateTime } from './validationUtils';
 import { fromEntries } from './gen';
 import { formatToInventoryTime } from './dateUtils';
 import {
+	COOKIE,
 	FILTER_KEYS,
 	FLEXIBLE_START_TIME,
 	PRODUCT_BOOKING_STAGE,
@@ -20,10 +22,10 @@ import { read } from 'Utils/localStoreUtils';
 export const getWebPathString = str =>
 	replaceNotAlphaNumbericWithHyphen(str.toLowerCase());
 
-export const getSEOLanguageLabel = lang =>{
-	const langInLowerCase = lang.toLowerCase()
-	if(langInLowerCase === "zh-hans") return "zh-Hans";
-	if(langInLowerCase === "zh-hant") return "zh-Hant";
+export const getSEOLanguageLabel = lang => {
+	const langInLowerCase = lang.toLowerCase();
+	if (langInLowerCase === 'zh-hans') return 'zh-Hans';
+	if (langInLowerCase === 'zh-hant') return 'zh-Hant';
 
 	return langInLowerCase;
 };
@@ -301,6 +303,28 @@ export const removePageQuery = queryParam => {
 	replacePageQuery({ ...newQuery }, false);
 };
 
+export const saveAffiliateParamsToCookies = () => {
+	const queryParams = getQueryObjectFromUrl(Router.asPath);
+	const affiliatePublicKey = queryParams[QUERY_PARAM.AFFILIATE_CODE];
+
+	// Parse utm params from query Params
+	const affiliateUtmInfo = Object.entries(queryParams)
+		.filter(([key, _value]) => key.indexOf('utm_') > -1)
+		.map(([key, value]) => `${key}=${value}`)
+		.join('&');
+
+	const affiliateCookieExpirationTime = 30 * 24 * 60 * 60; // 30 days
+	if (affiliatePublicKey) {
+		setCookie(null, COOKIE.AFFILIATE_CODE, affiliatePublicKey, {
+			maxAge: affiliateCookieExpirationTime,
+			path: '/',
+		});
+		setCookie(null, COOKIE.AFFILIATE_UTM_INFO, affiliateUtmInfo, {
+			maxAge: affiliateCookieExpirationTime,
+			path: '/',
+		});
+	}
+};
 export const removeMultiplePageQueries = (queryParams = []) => {
 	const currentQuery = getQueryObjectFromUrl(Router.asPath);
 	const newQuery = fromEntries(

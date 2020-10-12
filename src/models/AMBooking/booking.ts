@@ -8,6 +8,7 @@ class Booking extends Record(
 		listBookingUserFields: null,
 		paymentDetails: new PaymentDetails(),
 		paymentGatewayCode: null,
+		affiliateMetadata: null,
 		usingHeadoutWalletPay: Boolean,
 	},
 	'Booking',
@@ -16,6 +17,7 @@ class Booking extends Record(
 	public listBookingUserFields: any;
 	public paymentDetails: PaymentDetails;
 	public paymentGatewayCode: string;
+	public affiliateMetadata: string;
 	public usingHeadoutWalletPay: boolean;
 }
 

@@ -295,10 +295,13 @@ export const COOKIE = {
 	DEBUG_MODE: 'debug_mode',
 	ORIGINAL_HOST_URL: 'original_host_url',
 	BOOKING_FLOW_SERVER_REDIRECTION: 'booking-flow-server-redirection',
+	AFFILIATE_CODE: 'affiliate_code',
+	AFFILIATE_UTM_INFO: 'affiliate_utm_info',
 };
 
 export const CUSTOM_HEADER = {
 	ORIGIN: 'h-origin',
+	AFFILIATE_CODE: 'affiliate-code',
 };
 
 export const HEADER = {
@@ -1215,6 +1218,7 @@ export const QUERY_PARAM = {
 	RETAIN: 'retain',
 	DISCOUNTED_FUTURES: 'isDiscountedFutures',
 	DF_SELECTION: 'dfSelection',
+	AFFILIATE_CODE: 'affiliate_code',
 };
 
 export const HEADOUT_FROM_HOME = {
