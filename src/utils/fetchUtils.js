@@ -3,11 +3,12 @@ import { hasValidCurrencyCode, hasValidLanguageCode } from './bookingFlowUtils';
 import { isServer } from './envUtils';
 import { ACTIVE_LANGUAGE_CODES } from 'Constants/constants';
 
-export const getPostRequest = (postData = {}) => ({
+export const getPostRequest = (postData = {}, headers = {}) => ({
 	method: 'POST',
 	headers: {
 		Accept: 'application/json',
 		'Content-Type': 'application/json',
+		...headers,
 	},
 	body: JSON.stringify(postData),
 });

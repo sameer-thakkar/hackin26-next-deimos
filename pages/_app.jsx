@@ -58,6 +58,7 @@ import {
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
 	removeMultiplePageQueries,
+	saveAffiliateParamsToCookies,
 } from 'Utils/urlUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
@@ -154,6 +155,7 @@ class AppElements extends App {
 		Router.events.on('routeChangeComplete', () =>
 			this.setState({ pageLoaded: true }),
 		);
+		saveAffiliateParamsToCookies();
 		removeMultiplePageQueries([
 			QUERY_PARAM.CURRENCY_CODE,
 			QUERY_PARAM.LANGUAGE_CODE,

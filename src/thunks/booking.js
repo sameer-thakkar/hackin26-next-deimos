@@ -1,4 +1,5 @@
 import { fromJS } from 'immutable';
+import { parseCookies } from 'nookies';
 import {
 	madeBooking,
 	makingBooking,
@@ -11,7 +12,9 @@ import { getPostRequest } from 'Utils/fetchUtils';
 import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
 import {
 	BOOKING_STATUS,
+	COOKIE,
 	CUSTOM_DIMENSIONS_KEYS,
+	CUSTOM_HEADER,
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
@@ -164,14 +167,26 @@ const createBookWithToken = (bookingRequest, isSeatmap) => (
 				targetTimezone,
 		  })
 		: booking;
+
+	const cookies = parseCookies();
+	const affiliateUTMInfo = cookies[COOKIE.AFFILIATE_UTM_INFO];
+	const affiliatePublicKey = cookies[COOKIE.AFFILIATE_CODE];
 	const bookingData = getAMBooking({
 		pricing: finalPricing,
 		booking: finalBooking,
 		paymentInfo,
 		comment,
+		affiliateMetadata: affiliateUTMInfo,
 		paymentGateway,
 	});
-	const request = getPostRequest(bookingData);
+
+	const headers = affiliatePublicKey
+		? {
+				[CUSTOM_HEADER.AFFILIATE_CODE]: affiliatePublicKey,
+		  }
+		: null;
+
+	const request = getPostRequest(bookingData, headers);
 	return fetch(`${getApiBaseUrl()}/api/v1/itineraries/`, request)
 		.then(response => response.json())
 		.then(json => {
