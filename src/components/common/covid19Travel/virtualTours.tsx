@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import NukaCarousel from 'nuka-carousel';
-import { DropDown as Select } from '@headout/aer';
+import { Dropdown as Select } from '@headout/aer';
 import OverflowScroll from './overflowScroll';
 import Image from './image';
 import chevronDown from 'Static/svg/desktop/chevronDown.svg';

@@ -7,7 +7,7 @@ import { strings } from 'Constants/strings';
 import {
 	Container,
 	ContainerItem,
-	DropDown,
+	Dropdown,
 	FormElement,
 	Input,
 	PhoneInput,
@@ -430,7 +430,7 @@ class CustomFields extends CustomFieldsBase {
 						id={customID}
 						error={showErrorMessage}
 					>
-						<DropDown
+						<Dropdown
 							key={index}
 							size='full'
 							handleChange={dropDownChangeHandler}

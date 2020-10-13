@@ -13,7 +13,7 @@ import {
 	FilterWrapper,
 	Markdown,
 } from 'Components/common/covid19Travel/elements';
-import { DropDown as Select } from '@headout/aer';
+import { Dropdown as Select } from '@headout/aer';
 import {
 	ATTRACTION_TRACKER_AIRTABLE_LINK,
 	AIRTABLE_BASE_LINK,
