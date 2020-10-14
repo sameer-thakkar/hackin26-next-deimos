@@ -57,7 +57,7 @@ app.prepare().then(() => {
 	});
 
 	server.get('/supply-partner/onboarding', (req, res) => {
-		res.redirect(301, '/supply-partner/register');
+		res.redirect(301, '/supply-partner/sign-up');
 	});
 
 	// Health Check

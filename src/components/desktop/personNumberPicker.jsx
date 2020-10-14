@@ -5,7 +5,7 @@ import Conditional from '../common/conditional';
 import {
 	Container,
 	ContainerItem,
-	DropDown,
+	Dropdown,
 	TextBlock as Text,
 } from '@headout/aer';
 
@@ -120,7 +120,7 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 
 				<ContainerItem width='1/8' tailwind='ml-3 justify-end'>
 					<Container tailwind='w-full'>
-						<DropDown
+						<Dropdown
 							value={options[selectedIndex]}
 							options={options}
 							handleChange={this.onChange}

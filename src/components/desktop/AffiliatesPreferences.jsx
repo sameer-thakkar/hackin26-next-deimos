@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { DropDown, Input } from '@headout/aer';
+import { Dropdown, Input } from '@headout/aer';
 
 import { notify } from '../common/notify';
 import Button from '../common/button';
@@ -197,7 +197,7 @@ class AffiliatesPreferences extends React.Component {
 										</LSpan>
 									</label>
 									<div>
-										<DropDown
+										<Dropdown
 											id='price-markup-currency-dropdown'
 											className='core-currency'
 											placeholder={markupCurrencyCode}

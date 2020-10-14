@@ -4,7 +4,7 @@ import { strings } from 'Constants/strings';
 import {
 	Container,
 	ContainerItem,
-	DropDown,
+	Dropdown,
 	TextBlock as Text,
 } from '@headout/aer';
 import Conditional from '../common/conditional';
@@ -134,7 +134,7 @@ export default class GroupSelection extends React.Component {
 
 				<ContainerItem width='1/8' tailwind='ml-3'>
 					<Container tailwind='w-full'>
-						<DropDown
+						<Dropdown
 							value={this.getSelectedValue()}
 							options={this.getSelectionOptions()}
 							handleChange={this.handleSelectionChange}

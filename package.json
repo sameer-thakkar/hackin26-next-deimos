@@ -24,7 +24,7 @@
 		}
 	},
 	"dependencies": {
-		"@headout/aer": "git+https://79a51ca7a1dd4d382d4719fc1e4f50f24605ab7a:x-oauth-basic@github.com/headout/aer.git#0bc293de912d1654c3598acaa64ef4e900fecc88",
+		"@headout/aer": "git+https://79a51ca7a1dd4d382d4719fc1e4f50f24605ab7a:x-oauth-basic@github.com/headout/aer.git#2e1172a4eb68ba9b92a8fc551c69ea947f66d379",
 		"@next/bundle-analyzer": "^9.4.1",
 		"@zeit/next-css": "^1.0.1",
 		"algoliasearch": "^3.27.0",
@@ -66,6 +66,7 @@
 		"next": "^9.5.0",
 		"next-images": "^1.4.0",
 		"next-redux-wrapper": "^4.0.0",
+		"next-transpile-modules": "^4.1.0",
 		"nookies": "^2.0.8",
 		"nuka-carousel": "^4.6.6",
 		"ouibounce": "0.0.12",

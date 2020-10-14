@@ -8,6 +8,8 @@ const CopyWebpackPlugin = require('copy-webpack-plugin');
 const cssLoaderConfig = require('@zeit/next-css/css-loader-config');
 const less = require('less');
 const path = require('path');
+// next.config.js
+const withTM = require('next-transpile-modules')(['@headout/aer']); // pass the modules you would like to see transpiled
 
 const withLess = (nextConfig = {}) => {
 	return Object.assign({}, nextConfig, {
@@ -78,93 +80,95 @@ const rewriteRules = [
 ];
 
 module.exports = withBundleAnalyzer(
-	withCSS(
-		withLess(
-			withImages({
-				inlineImageLimit: 0,
-				rewrites: async () => {
-					return rewriteRules;
-				},
-				trailingSlash: true,
-				future: {
-					excludeDefaultMomentLocales: true,
-				},
-				experimental: {
-					productionBrowserSourceMaps: true,
-				},
-				webpack(config, options) {
-					if (!options.isServer) {
-						config.node = {
-							fs: 'empty',
-						};
-					}
+	withTM(
+		withCSS(
+			withLess(
+				withImages({
+					inlineImageLimit: 0,
+					rewrites: async () => {
+						return rewriteRules;
+					},
+					trailingSlash: true,
+					future: {
+						excludeDefaultMomentLocales: true,
+					},
+					experimental: {
+						productionBrowserSourceMaps: true,
+					},
+					webpack(config, options) {
+						if (!options.isServer) {
+							config.node = {
+								fs: 'empty',
+							};
+						}
 
-					config.plugins.push(
-						new CopyWebpackPlugin({
-							patterns: [
-								{
-									from: path.join(
-										__dirname,
-										'/src/less/desktop/DesktopStyle.less',
-									),
-									to: path.join(
-										__dirname +
-											'/src/css/generated/desktopStyles.css',
-									),
-									async transform(content) {
-										const result = await less.render(
-											content.toString('utf8'),
-											{
-												filename:
-													'./src/less/desktop/DesktopStyle.less',
-												compress: true,
-											},
-										);
-										return result.css;
+						config.plugins.push(
+							new CopyWebpackPlugin({
+								patterns: [
+									{
+										from: path.join(
+											__dirname,
+											'/src/less/desktop/DesktopStyle.less',
+										),
+										to: path.join(
+											__dirname +
+												'/src/css/generated/desktopStyles.css',
+										),
+										async transform(content) {
+											const result = await less.render(
+												content.toString('utf8'),
+												{
+													filename:
+														'./src/less/desktop/DesktopStyle.less',
+													compress: true,
+												},
+											);
+											return result.css;
+										},
 									},
-								},
-								{
-									from: path.join(
-										__dirname,
-										'/src/less/mobile/MobileStyle.less',
-									),
-									to: path.join(
-										__dirname +
-											'/src/css/generated/mobileStyles.css',
-									),
-									async transform(content) {
-										const result = await less.render(
-											content.toString('utf8'),
-											{
-												filename:
-													'./src/less/mobile/MobileStyle.less',
-												compress: true,
-											},
-										);
-										return result.css;
+									{
+										from: path.join(
+											__dirname,
+											'/src/less/mobile/MobileStyle.less',
+										),
+										to: path.join(
+											__dirname +
+												'/src/css/generated/mobileStyles.css',
+										),
+										async transform(content) {
+											const result = await less.render(
+												content.toString('utf8'),
+												{
+													filename:
+														'./src/less/mobile/MobileStyle.less',
+													compress: true,
+												},
+											);
+											return result.css;
+										},
 									},
-								},
-							],
-						}),
-						// new StatsWriterPlugin({
-						// 	filename: 'stats.json',
-						// 	stats: {
-						// 		assets: true,
-						// 		entrypoints: true,
-						// 		chunks: true,
-						// 		modules: true,
-						// 	},
-						// }),
-					);
+								],
+							}),
+							// new StatsWriterPlugin({
+							// 	filename: 'stats.json',
+							// 	stats: {
+							// 		assets: true,
+							// 		entrypoints: true,
+							// 		chunks: true,
+							// 		modules: true,
+							// 	},
+							// }),
+						);
 
-					config.module.rules.push({
-						test: /\.css$/,
-						use: 'raw-loader',
-					});
+						config.module.rules.push({
+							test: /\.css$/,
+							use: 'raw-loader',
+						});
 
-					return config;
-				},
-			}),
+						return config;
+					},
+				}),
+			),
 		),
 	),
 );

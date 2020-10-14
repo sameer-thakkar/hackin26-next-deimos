@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import Router from 'next/router';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { DropDown, Image } from '@headout/aer';
+import { Dropdown, Image } from '@headout/aer';
 import { List } from 'immutable';
 import { changeCurrency } from 'Actions/currency';
 import { fetchCreditsPurchaseRedirection } from 'Thunks/creditsPurchaseRedirection';
@@ -249,7 +249,7 @@ class PurchaseAndGiftCredits extends Component {
 		);
 		return (
 			<div className='currency-dropdown'>
-				<DropDown
+				<Dropdown
 					value={selectedValue}
 					options={options}
 					height={48}
