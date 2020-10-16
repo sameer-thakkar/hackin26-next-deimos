@@ -945,6 +945,7 @@ export const getProductCashback = product => {
 	if (cashbackValue && cashbackValue > 0) {
 		if (cashbackType === 'ABSOLUTE') {
 			const { currency } = product;
+			if (!currency) return null;
 			const priceAsString = formatPrice(cashbackValue, currency);
 			return `${priceAsString}`;
 		} else if (cashbackType === 'PERCENTAGE') {
