@@ -154,7 +154,7 @@ ProductPageElements.getInitialProps = async ctx => {
 			? urlSlugs.get(apiLang)
 			: urlSlugs.get('EN');
 	if (currentUrlPath !== correctLangUrl) {
-		redirectTo(res, correctLangUrl);
+		redirectTo(res, `${correctLangUrl}${location.search}`);
 	}
 
 	const getTitle = ({ store, params }) =>

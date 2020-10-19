@@ -13,7 +13,11 @@ const CitiesFeedPageMobile = dynamic(() =>
 import { BANNERS_PLATFORM, PAGE_TYPE, SORT_TYPE } from 'Constants/constants';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
-import { getApiString, getCurrentUrl } from 'Utils/urlUtils';
+import {
+	getApiString,
+	getCurrentUrl,
+	getLocationObjectFromRouter,
+} from 'Utils/urlUtils';
 import { getHost, getCitiesMap } from 'Utils/stateUtils';
 import { getSanitizedCityName } from 'Utils/gen';
 import {
@@ -42,7 +46,14 @@ const CityPage = props => {
 	);
 };
 
-CityPage.getInitialProps = async ({ store, query, req, res, asPath }) => {
+CityPage.getInitialProps = async ({
+	store,
+	query,
+	req,
+	res,
+	asPath,
+	pathname,
+}) => {
 	/* PrePush Server Functions */
 	await store.dispatch(fetchCities()).then(() => {
 		const host = getHost(store.getState());
@@ -57,6 +68,7 @@ CityPage.getInitialProps = async ({ store, query, req, res, asPath }) => {
 		}
 	});
 
+	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { city, lang } = query;
 	const currentUrlPath = asPath.split('?')[0];
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
@@ -67,7 +79,7 @@ CityPage.getInitialProps = async ({ store, query, req, res, asPath }) => {
 	const correctLangUrl = citiesMap.getIn([cityCode, 'urlSlugs', apiLang]);
 
 	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
-		redirectTo(res, correctLangUrl);
+		redirectTo(res, `${correctLangUrl}${location.search}`);
 	}
 	/* PreRender Server Functions */
 
