@@ -1562,8 +1562,3 @@ export const PRODUCT_CARD_TYPES = {
 export const INITIAL_INVENTORY_DATE_RANGE = 8;
 
 export const CATEGORY_PRODUCT_LIST_LIMIT = 7;
-
-export const EXPERIMENT_TYPES = {
-	PRODUCT_CARD_REVAMP_INTERIM: 'product_cards_revamp_interim',
-	PRODUCT_CARD_REVAMP_EXCLUDED: 'product_cards_revamp_excluded',
-};
