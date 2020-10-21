@@ -233,7 +233,7 @@ class SuperCategoryPageElements extends React.Component {
 				remainingCardCount={bestSellersProductIds.size}
 				href={`/[lang]/category/[id]/?id=${superCategory.get(
 					'id',
-				)}&lang=${lang}`}
+				)}&lang=${lang}&filters=1`}
 			/>
 		);
 

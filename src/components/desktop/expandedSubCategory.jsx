@@ -47,7 +47,7 @@ class ExpandedSubCategoryElements extends React.PureComponent {
 							remainingCardCount={remaining}
 							href={`/[lang]/category/[id]/?id=${subCategory.get(
 								'id',
-							)}&lang=${paramLang}`}
+							)}&lang=${paramLang}&filters=1`}
 						/>
 					}
 					isLoading={productIds.size === 0}

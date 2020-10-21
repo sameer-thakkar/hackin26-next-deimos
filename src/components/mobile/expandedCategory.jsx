@@ -38,7 +38,7 @@ class ExpandedCategoryElements extends React.PureComponent {
 					})}
 					showMoreLinkHref={`/[lang]/category/[id]/?id=${category.get(
 						'id',
-					)}&lang=${paramLang}`}
+					)}&lang=${paramLang}&filters=1`}
 					className={gridClassName}
 					horizontal={true}
 				/>
