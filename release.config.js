@@ -48,6 +48,16 @@ module.exports = {
 				notifyOnSuccess: true,
 				notifyOnFail: true,
 				markdownReleaseNotes: true,
+				slackWebhookEnVar: 'SLACK_RELEASE_NOTIF_FRONTEND_INTERNAL',
+			},
+		],
+		[
+			'semantic-release-slack-bot',
+			{
+				notifyOnSuccess: true,
+				notifyOnFail: false,
+				markdownReleaseNotes: true,
+				slackWebhookEnVar: 'SLACK_RELEASE_NOTIF_PT_WEB',
 			},
 		],
 	],
