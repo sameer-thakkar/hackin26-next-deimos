@@ -113,7 +113,7 @@ const L2Booster = styled.div`
 	font-weight: 500;
 	font-size: 1.2em;
 	line-height: 0.92;
-	letter-spacing: 0.05em;
+	letter-spacing: 0.04166666em;
 	margin-bottom: 0.2em;
 	color: ${colors.GREY['66']};
 	svg {
@@ -173,7 +173,7 @@ const Reviews = styled.div`
 	letter-spacing: 0.05em;
 	text-transform: uppercase;
 	font-size: 1.1em;
-	color: ${colors.GREY['66']};
+	color: ${colors.GREY['75']};
 	line-height: 1;
 `;
 

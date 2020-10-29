@@ -16,7 +16,6 @@ import {
 	constructCityURL,
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
-	getWebPathString,
 } from 'Utils/urlUtils';
 import Logo from '../common/logo';
 import { PAGE_TYPE, SEARCH_EVENT, SEARCH_LOCATION } from 'Constants/constants';
@@ -25,14 +24,13 @@ import Conditional from 'Components/common/conditional';
 
 import { getExperimentVariables } from 'Utils/experiments/experimentUtils';
 import { EXPERIMENTS } from 'Constants/experiments';
-import { isBookingFlowPage, isConfirmationPage } from 'Utils/bookingFlowUtils';
+import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import { setGTMExperimentData } from 'Thunks/gtm';
 import {
 	getNodeFromClassName,
 	getHeightForContainerInPixels,
 	checkIfClassNameExistsInList,
 } from 'Utils/gen';
-import { isWhitelabel } from 'Utils/hostUtils';
 
 import { SearchIconMobileSvg } from 'Assets/svg/feedPage';
 
@@ -176,13 +174,10 @@ class HeaderElements extends React.Component {
 			showSearch,
 			location,
 			currentCityCode,
-			host,
 			lang,
 			citiesMap,
 		} = this.props;
 		const { hideSearchInHeader } = this.state;
-		const showDefaultLogo =
-			isConfirmationPage({ location }) && isWhitelabel({ host });
 
 		return (
 			<div className='mobile-header' ref={this.selfRef}>
@@ -196,16 +191,6 @@ class HeaderElements extends React.Component {
 						ampWidth={125}
 						ampHeight={20}
 					/>
-					<Conditional if={showDefaultLogo}>
-						<div className='seprator-logo'>|</div>
-						<Logo
-							clickUrl={`${lang ? `/${lang}` : ''}/`}
-							showPoweredLogo={true}
-							clickUrlHref={`${lang ? '/[lang]' : ''}/`}
-							ampWidth={125}
-							ampHeight={20}
-						/>
-					</Conditional>
 				</div>
 				<Conditional
 					if={
