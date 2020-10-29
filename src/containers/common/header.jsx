@@ -61,8 +61,7 @@ import {
 	checkIfClassNameExistsInList,
 } from 'Utils/gen';
 import { isServer } from 'Utils/envUtils';
-
-import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
+import { ChevronDown } from 'Assets/svg/tourListPage';
 import { AppIconSvg } from 'Assets/svg/header';
 
 class HeaderElements extends React.Component {
@@ -203,7 +202,7 @@ class HeaderElements extends React.Component {
 				<span>
 					{languageText} / {currencyText}
 				</span>
-				<DownNoTailArrowSvg />
+				<ChevronDown />
 			</div>
 		);
 	};
@@ -260,12 +259,9 @@ class HeaderElements extends React.Component {
 			);
 		const text = currentCityCode ? (
 			<div className='categories-dropdown-header'>
-				<div className='categories-dropdown-small-text'>
-					{strings.HD_BROWSE_BY}
-				</div>
 				<div className='categories-dropdown-large-text'>
 					{strings.CATEGORIES}
-					<DownNoTailArrowSvg />
+					<ChevronDown />
 				</div>
 			</div>
 		) : (
@@ -387,7 +383,8 @@ class HeaderElements extends React.Component {
 				'global-travel-reopening-tracker',
 				location,
 			) ||
-			doesCurrentRouteIncludeString('supply-partner', location)
+			doesCurrentRouteIncludeString('supply-partner', location) ||
+			doesCurrentRouteIncludeString('/cities', location)
 		);
 	};
 
@@ -415,94 +412,88 @@ class HeaderElements extends React.Component {
 		} = this.props;
 		const { headerClass } = this.state;
 		return (
-			<div>
-				<div className='header-wrapper' ref={this.selfRef}>
-					<div className={`header ${headerClass}`.trim()}>
-						<div className='header-first-row'>
-							<div className='left'>
-								<Logo
-									clickUrl={
-										landingUrl ||
-										constructCityURL({
-											currentCityCode,
-											citiesMap,
-											lang: paramLang,
-										})
-									}
-								/>
-								<Conditional if={showSearch}>
-									<div className='city-search-box-wrapper'>
-										<CitySelectorSearchStrip
-											searchLocation={SEARCH_LOCATION.TOP}
-											onCityChange={this.cityChange}
-											host={host}
-											location={location}
-											query={query}
-											lang={paramLang}
-										/>
-									</div>
-								</Conditional>
-							</div>
-							<div className='right'>
-								<HeaderLoginBoxWrapper showWishlist={true} />
-							</div>
-							<Loader fetchingStatus={fetchingStatus} />
+			<div className='header-wrapper' ref={this.selfRef}>
+				<div className={`header ${headerClass}`.trim()}>
+					<div className='header-first-row'>
+						<div className='left'>
+							<Logo
+								clickUrl={
+									landingUrl ||
+									constructCityURL({
+										currentCityCode,
+										citiesMap,
+										lang: paramLang,
+									})
+								}
+							/>
+							<Conditional if={showSearch}>
+								<div className='city-search-box-wrapper'>
+									<CitySelectorSearchStrip
+										searchLocation={SEARCH_LOCATION.TOP}
+										onCityChange={this.cityChange}
+										host={host}
+										location={location}
+										query={query}
+										lang={paramLang}
+									/>
+								</div>
+							</Conditional>
 						</div>
-						<div className='header-second-row'>
-							<div className='left'>
-								{this.getHeaderLeftItems()}
-							</div>
-							<div className='right'>
-								<a
-									href={`${
-										paramLang ? `/${paramLang}` : ''
-									}/help`}
-									className={
-										'header-element-wrapper help-section block'
-									}
-									key={'help'}
-								>
-									<div className='header-element'>
-										<span>{strings.HELP_PAGE.HELP}</span>
-									</div>
-								</a>
+						<div className='right'>
+							<HeaderLoginBoxWrapper showWishlist={true} />
+						</div>
+						<Loader fetchingStatus={fetchingStatus} />
+					</div>
+					<div className='header-second-row'>
+						<div className='left'>{this.getHeaderLeftItems()}</div>
+						<div className='right'>
+							<a
+								href={`${
+									paramLang ? `/${paramLang}` : ''
+								}/help`}
+								className={
+									'header-element-wrapper help-section block'
+								}
+								key={'help'}
+							>
+								<div className='header-element'>
+									<span>{strings.HELP_PAGE.HELP}</span>
+								</div>
+							</a>
+							<HoverLink
+								className={
+									'header-element-wrapper block currency-div extra-settings-popup-div currency-popup-div'
+								}
+								text={this.getCurrencyLanguageText()}
+								isLink={false}
+							>
+								<div className='content-wrapper display-flex'>
+									<LanguageSelector
+										location={location}
+										query={query}
+										paramLang={paramLang}
+									/>
+									<div className='spacing' />
+									<CurrencySelector
+										location={location}
+										query={query}
+										paramLang={paramLang}
+									/>
+								</div>
+							</HoverLink>
+							<Conditional if={showDownloadHeadoutApp}>
 								<HoverLink
 									className={
-										'header-element-wrapper block currency-div extra-settings-popup-div currency-popup-div'
+										'header-element-wrapper block app-div extra-settings-popup-div app-popup-div'
 									}
-									text={this.getCurrencyLanguageText()}
-									isLink={false}
-								>
-									<div className='content-wrapper display-flex'>
-										<LanguageSelector
-											location={location}
-											query={query}
-											paramLang={paramLang}
-										/>
-										<div className='spacing' />
-										<CurrencySelector
-											location={location}
-											query={query}
-											paramLang={paramLang}
-										/>
-									</div>
-								</HoverLink>
-								<Conditional if={showDownloadHeadoutApp}>
-									<HoverLink
-										className={
-											'header-element-wrapper block app-div extra-settings-popup-div app-popup-div'
-										}
-										text={this.getAppText()}
-										isLink={true}
-										to={`${
-											paramLang ? `/${paramLang}` : ''
-										}/app`}
-										href={`${
-											paramLang ? `/[lang]` : ''
-										}/app`}
-									/>
-								</Conditional>
-							</div>
+									text={this.getAppText()}
+									isLink={true}
+									to={`${
+										paramLang ? `/${paramLang}` : ''
+									}/app`}
+									href={`${paramLang ? `/[lang]` : ''}/app`}
+								/>
+							</Conditional>
 						</div>
 					</div>
 				</div>

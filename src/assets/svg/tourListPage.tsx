@@ -142,3 +142,21 @@ export const BackButtonGreySvg = props => {
 		</svg>
 	);
 };
+
+export const ChevronDown = props => {
+	return (
+		<svg
+			viewBox='0 0 16 8'
+			fill='none'
+			xmlns='http://www.w3.org/2000/svg'
+			{...props}
+		>
+			<path
+				d='M1.33332 0.666747L7.99999 7.33341L14.6667 0.666748'
+				stroke='#444444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+		</svg>
+	);
+};

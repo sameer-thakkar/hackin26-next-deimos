@@ -155,7 +155,8 @@ class HeaderElements extends React.Component {
 				'global-travel-reopening-tracker',
 				location,
 			) ||
-			doesCurrentRouteIncludeString('supply-partner', location)
+			doesCurrentRouteIncludeString('supply-partner', location) ||
+			doesCurrentRouteIncludeString('/cities', location)
 		);
 	};
 

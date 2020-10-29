@@ -97,7 +97,19 @@ class HomePage extends React.Component {
 					/>
 				</div>
 				<div className='core-column-container'>
-					<FeedSectionHeader title={strings.CT_HEADER} />
+					<FeedSectionHeader
+						title={strings.CITY_DROPDOWN.CAROUSEL_HEADING}
+					>
+						<ViewAllLink
+							href={`${
+								lang && lang !== 'en' ? `/[lang]` : ''
+							}/cities`}
+							to={`${
+								lang && lang !== 'en' ? `/${lang}` : ''
+							}/cities`}
+						/>
+					</FeedSectionHeader>
+
 					<CityCardList renderImagesInServer={true} />
 				</div>
 				<div className='core-column-container'>

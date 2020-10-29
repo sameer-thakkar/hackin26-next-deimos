@@ -1664,4 +1664,28 @@ export const ES = {
 			READ_MORE: 'Leer más',
 		},
 	},
+	CITY_DROPDOWN: {
+		DEFAULT_TEXT: 'Where to?',
+		SEARCH_BAR: 'Search experiences',
+		CAROUSEL_HEADING: 'Top Destinations',
+	},
+	CITY_SEARCH_PAGE: {
+		HEADING: ' Where are you heading?',
+		SEARCH_INPUT_PLACEHOLDER: 'Search cities, regions and countries',
+		CLOSE_CITIES: 'Close To You',
+		ALL_LOCATION: 'All Destinations',
+		RECENT_SEARCHES: 'Recently Viewed',
+		USE_MY_LOCATION: 'Use my location',
+		TOP_LOCATION: 'Top Locations',
+		EXPLORE_LOCATIONS: 'Explore all destinations',
+		DIGITAL_EXPERIENCES: {
+			HEADING:
+				"Hmm, we aren't live here yet. Try searching for another city or check out our Digital Experiences.",
+			CTA: 'Explore Digital Experiences',
+		},
+		SEARCHING: 'Searching...',
+	},
+	HOME_PAGE: {
+		CITIES_HEADING: 'Popular Cities',
+	},
 };

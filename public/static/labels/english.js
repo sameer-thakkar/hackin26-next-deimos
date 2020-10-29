@@ -1,3 +1,5 @@
+import { strings } from 'Constants/strings';
+
 export const EN = {
 	OR: 'or',
 	/* ************* City Page *************** */
@@ -895,7 +897,7 @@ export const EN = {
 
 	// Search Bar
 	SEARCH_BAR: {
-		CTA: "Let's Go",
+		CTA: "Let's Go!",
 		PLACEHOLDER: 'Search for experiences',
 		SELECT: 'Select City',
 	},
@@ -1687,5 +1689,29 @@ export const EN = {
 		REVIEW_CARD: {
 			READ_MORE: 'Read more',
 		},
+	},
+	CITY_DROPDOWN: {
+		DEFAULT_TEXT: 'Where to?',
+		SEARCH_BAR: 'Search experiences',
+		CAROUSEL_HEADING: 'Top Destinations',
+	},
+	CITY_SEARCH_PAGE: {
+		HEADING: ' Where are you heading?',
+		SEARCH_INPUT_PLACEHOLDER: 'Search cities, regions and countries',
+		CLOSE_CITIES: 'Nearby Destinations',
+		ALL_LOCATION: 'All Destinations',
+		RECENT_SEARCHES: 'Recently Searched',
+		USE_MY_LOCATION: 'Use my location',
+		TOP_LOCATION: 'Top Destinations',
+		EXPLORE_LOCATIONS: 'Explore all destinations',
+		DIGITAL_EXPERIENCES: {
+			HEADING:
+				"Hmm, we aren't live here yet. Try searching for another city or check out our Digital Experiences.",
+			CTA: 'Explore Digital Experiences',
+		},
+		SEARCHING: 'Searching...',
+	},
+	HOME_PAGE: {
+		CITIES_HEADING: 'Popular Cities',
 	},
 };

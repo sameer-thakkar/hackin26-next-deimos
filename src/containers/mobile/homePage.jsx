@@ -1,9 +1,33 @@
+/* Node Modules */
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import styled from 'styled-components';
 import { List, Map } from 'immutable';
+
+/* Components */
 import BannerCarousel from 'Components/mobile/bannerCarousel';
 import SearchBox from 'Components/common/searchBox';
+import Banner from 'Models/banner';
+import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
+import PageLoader from 'Components/common/pageLoader';
+import Heading from 'Components/common/heading';
+import LH1 from 'Components/common/localizedTags/localizedHeading1';
+import ProductCardGrid from 'Components/mobile/productCardGrid';
+import CategoryCardList from 'Components/mobile/categoryCardList';
+import EmergencyBanner from 'Components/common/emergencyBanner';
+import SafeBanner from 'Components/common/safeBanner';
+
+/* Utils */
+import {
+	mapDispatchToProps,
+	mapStateToProps,
+	mergeProps,
+	sendHomePageViewEvent,
+} from 'Utils/homePage';
+import HelmetUtilities from 'Utils/helmetUtils';
+
+/* Constants */
 import {
 	BANNER_IMAGE_URLS_MOBILE,
 	PAGE_TYPE,
@@ -11,23 +35,24 @@ import {
 	SEARCH_LOCATION,
 	SORT_TYPE,
 } from 'Constants/constants';
-import {
-	mapDispatchToProps,
-	mapStateToProps,
-	mergeProps,
-	sendHomePageViewEvent,
-} from 'Utils/homePage';
-import Banner from 'Models/banner';
-import CircularCityList from 'Components/mobile/circularCityList';
-import PageLoader from 'Components/common/pageLoader';
-import Heading from 'Components/common/heading';
 import { strings } from 'Constants/strings';
-import LH1 from 'Components/common/localizedTags/localizedHeading1';
-import ProductCardGrid from 'Components/mobile/productCardGrid';
-import CategoryCardList from 'Components/mobile/categoryCardList';
-import HelmetUtilities from 'Utils/helmetUtils';
-import EmergencyBanner from 'Components/common/emergencyBanner';
-import SafeBanner from 'Components/common/safeBanner';
+
+/* Typography */
+import fonts from 'Static/typography/fonts';
+import colors from 'Static/typography/colors';
+
+/* Styled Components */
+const StyledHeading = styled.div`
+	padding: 0 1.6em;
+	margin-bottom: 1.6em;
+	h1 {
+		font-size: 1.6em;
+		font-family: ${fonts.GRAPHIK};
+		font-weight: ${fonts.FONT_WEIGHT.SEMI_BOLD};
+		color: ${colors.GREY['44']};
+		line-height: 1.5em;
+	}
+`;
 
 class HomePage extends React.Component {
 	static propTypes = {
@@ -98,15 +123,16 @@ class HomePage extends React.Component {
 					/>
 				</div>
 				<div className='feed-container no-top-padding'>
-					<Heading className='feed-elements-heading no-top-margin'>
-						<LH1>{strings.CT_HEADER}</LH1>
-					</Heading>
-					<CircularCityList
+					<StyledHeading>
+						<LH1>{strings.HOME_PAGE.CITIES_HEADING}</LH1>
+					</StyledHeading>
+					<HorizontalCityCardList
 						paramLang={paramLang}
 						cityCodes={cityCodes}
 						citiesMap={citiesMap}
 						imageInView={4}
 						showViewAll={true}
+						showChevron={true}
 					/>
 				</div>
 				<div className='feed-container'>

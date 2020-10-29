@@ -1,16 +1,11 @@
+import React from 'react';
 import {
 	getGTMKey,
 	getGTMAuth,
 	getGTMPreview,
-	// getAmplitudeKey,
 	getExternalGTMKey,
 } from 'Utils/keyUtils';
-
-import {
-	// initializeAmplitude,
-	initializeGTM,
-} from 'Server/initializeTrackingScripts';
-
+import { initializeGTM } from 'Server/initializeTrackingScripts';
 import { DEVICE_TYPE } from 'Constants/constants';
 
 const Analytics = ({ host }) => {
@@ -24,7 +19,6 @@ const Analytics = ({ host }) => {
 				getGTMPreview(host),
 			)}
 			{externalGTMKey ? initializeGTM(externalGTMKey) : null}
-			{/* {initializeAmplitude(getAmplitudeKey())} */}
 		</>
 	);
 };

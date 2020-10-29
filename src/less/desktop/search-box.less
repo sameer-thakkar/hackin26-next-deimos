@@ -6,37 +6,35 @@
 	height: @header-height - 2em;
 	position: relative;
 	border-radius: 0.5em;
-	background: #eee;
+	background: @white;
 	align-items: center;
 	font-family: @font-family;
-	// GIFT-CARD-REMOVE
-	// margin-right: 3.5em;
 	input {
 		width: 20em;
 		height: 100%;
 		outline: 0;
-		font-size: 1.4em;
-		margin-left: 1em;
+		font-size: 1.6em;
+		margin-left: 0.5em;
+		line-height: 1em;
 		border: none;
 		transition: all 300ms ease-in-out;
 		font-family: @font-family;
-		.core-placeholder({color: @gray-ba;});
+		.core-placeholder({color: @gray-44;});
 	}
 	svg {
-		width: 1.8em;
-		height: 1.8em;
-		fill: @charcoal;
+		width: 1.6em;
+		height: 1.6em;
 	}
 
 	.search-button {
 		cursor: pointer;
 		padding-right: 1em;
 		display: flex;
+		background: transparent;
 
 		svg {
-			width: 1.8em;
-			height: 1.8em;
-			fill: @gray;
+			width: 1.6em;
+			height: 1.6em;
 		}
 	}
 	&.focused {

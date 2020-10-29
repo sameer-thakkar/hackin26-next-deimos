@@ -1562,3 +1562,15 @@ export const PRODUCT_CARD_TYPES = {
 export const INITIAL_INVENTORY_DATE_RANGE = 8;
 
 export const CATEGORY_PRODUCT_LIST_LIMIT = 7;
+
+export const ALGOLIA_API_KEYS = {
+	APPLICATION_KEY: '6POGGBHH6E',
+	SEARCH_API_KEY: 'f985e63a294a910d1e07ad1bc6cd3681',
+};
+
+export const ALGOLIA_SEARCH_INDEXES = {
+	citySearchIndex: 'headout-cities',
+	productSearchIndex: 'headout-products-en',
+};
+
+export const RECENTLY_VIEWED_CITIES_KEY = 'recentlyViewedCities';

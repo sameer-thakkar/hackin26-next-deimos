@@ -1,4 +1,5 @@
 import { fromJS, List, Map, OrderedMap } from 'immutable';
+import { ActionTypes } from 'Actions/actions';
 import Currency from 'Models/currency';
 import { CityByCode, CityStore, CountryByCode } from 'Models/store/city';
 import { cityActions } from 'Actions/city';
@@ -77,6 +78,7 @@ const initialState = new Map({
 	currentCityCode: null,
 	citiesMap: new OrderedMap(),
 	cityCodes: new List(),
+	closeByCityCodes: new List(),
 	isFetching: false,
 });
 
@@ -104,6 +106,10 @@ export const city = (state = initialState, action) => {
 				.set('discoverableCityCodes', discoverableCityCodes)
 				.set('citiesMap', citiesMap)
 				.set('lastUpdated', receivedAt);
+		}
+		case ActionTypes.RECEIVE_NEARBY_CITY_CODES: {
+			const { codes } = action;
+			return state.set('closeByCityCodes', new List(codes));
 		}
 		default:
 			return state;

@@ -2,13 +2,44 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Router from 'next/router';
+import styled from 'styled-components';
 import { getApiString, getWebPathString } from 'Utils/urlUtils';
 import { getCurrentPage } from 'Utils/stateUtils';
-import { PAGE_TYPE, SEARCH_EVENT } from 'Constants/constants';
+import PlatformUtils from 'Utils/platformUtils';
+import { PAGE_TYPE, SEARCH_EVENT, SEARCH_LOCATION } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { trackEvent } from 'Utils/analytics';
-import { getQueryStringFromObject } from 'Utils/bookingFlowUtils';
-import { SearchIconSvg } from 'Assets/svg/feedPage';
+import { SmallSearchIconSvg } from 'Assets/svg/feedPage';
+import colors from 'Static/typography/colors';
+
+const SearchInputWrapper = styled.div`
+	border-radius: 4px !important;
+	background: ${colors.WHITE} !important;
+	border: 1px solid ${colors.GREY['E2']};
+	${props =>
+		props.searchLocation === SEARCH_LOCATION.MID
+			? 'margin: 0 0.4em!important;'
+			: ''}
+	${props =>
+		props.isMobile
+			? `
+			margin: 0 1.6em!important;
+		`
+			: ''}
+	.search-button-icon {
+		svg {
+			width: 1.6em;
+			height: 1.6em;
+		}
+	}
+	input {
+		&:focus {
+			&::placeholder {
+				color: ${colors.GREY['9F']};
+			}
+		}
+	}
+`;
 
 class SearchBoxElements extends React.PureComponent {
 	static propTypes = {
@@ -37,14 +68,9 @@ class SearchBoxElements extends React.PureComponent {
 		}
 	}
 
-	getSearchSvg = () => <SearchIconSvg className='search-svg' />;
+	getSearchSvg = () => <SmallSearchIconSvg className='search-svg' />;
 
-	getPlaceholder = () => {
-		const { placeholder, query } = this.props; // Fix Me
-		// if (query) return query;
-		// if (placeholder) return placeholder;
-		return strings.SEARCH_BAR.PLACEHOLDER;
-	};
+	getPlaceholder = () => strings.CITY_DROPDOWN.SEARCH_BAR;
 
 	checkEnter = target => {
 		if (target.charCode === 13) {
@@ -112,11 +138,16 @@ class SearchBoxElements extends React.PureComponent {
 	};
 
 	render = () => (
-		<div
+		<SearchInputWrapper
 			className={`search-input-wrapper ${
 				this.state.isFocused ? 'focused' : ''
 			}`}
+			isMobile={!PlatformUtils.isDesktop()}
+			searchLocation={this.props.searchLocation}
 		>
+			<div className='search-button-icon' onClick={this.handleSearch}>
+				{this.getSearchSvg()}
+			</div>
 			<input
 				type='text'
 				value={this.state.query || ''}
@@ -131,16 +162,7 @@ class SearchBoxElements extends React.PureComponent {
 				onBlur={this.handleBlur}
 				onFocus={this.handleFocus}
 			/>
-			{this.props.showSearchAsButton ||
-			this.props.hideSearchSvg ? null : (
-				<div onClick={this.handleSearch}>{this.getSearchSvg()}</div>
-			)}
-			{this.props.showSearchAsButton ? (
-				<div className='search-button' onClick={this.handleSearch}>
-					{this.getSearchSvg()}
-				</div>
-			) : null}
-		</div>
+		</SearchInputWrapper>
 	);
 }
 

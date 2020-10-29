@@ -79,6 +79,7 @@ import HasOffers from 'Components/common/hasOffers';
 import ServiceWorker from 'Components/common/serviceWorker';
 import WhyHeadoutStrip from 'Components/desktop/whyHeadoutStrip';
 import Conditional from 'Components/common/conditional';
+import CloseByCities from 'Containers/common/closeByCities';
 import PageLoader from 'Components/common/pageLoader';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
@@ -104,9 +105,15 @@ const SafetyDetailsModal = dynamic(
 const SmartLook = dynamic(() => import('Components/common/smartLook'));
 const Analytics = dynamic(() => import('Components/common/analytics'));
 
+/* Context */
+import AlgoliaSearchContextProvider, {
+	AlgoliaSearchContext,
+} from 'Contexts/algoliaSearchContext';
+
 /* Constants */
 import {
 	ACTIVE_LANGUAGE_CODES,
+	ALGOLIA_SEARCH_INDEXES,
 	ANALYTICS_PLATFORM,
 	BARCELONA_PASS_URL,
 	BOOKING_FLOW_TOP_LEVEL_ROUTES,
@@ -280,6 +287,10 @@ class AppElements extends App {
 		const { query } = location;
 		const { lang = 'en' } = query;
 		const isHelpPage = doesCurrentRouteIncludeString('/help', location);
+		const isCitySearchPage = doesCurrentRouteIncludeString(
+			'/cities',
+			location,
+		);
 		const isBookingPage = doesCurrentRouteIncludeString('/book/', location);
 		const isPostCovid19Page =
 			doesCurrentRouteIncludeString('post-covid', location) ||
@@ -305,7 +316,8 @@ class AppElements extends App {
 				isHelpPage ||
 				isCreditsPage ||
 				isPostCovid19Page ||
-				isSupplyPartnerPage
+				isSupplyPartnerPage ||
+				isCitySearchPage
 			),
 		});
 		const headerClassMobile = classNames({
@@ -313,7 +325,8 @@ class AppElements extends App {
 				!showStickyHeaderFooter ||
 				isHelpPage ||
 				isCreditsPage ||
-				isPostCovid19Page,
+				isPostCovid19Page ||
+				isCitySearchPage,
 		});
 		return (
 			<Provider store={store}>
@@ -326,85 +339,90 @@ class AppElements extends App {
 					)}
 					<NonAmpAnalytics host={host} />
 				</Head>
-				<GoogleTranslate
-					location={location}
-					paramLang={lang}
-					key='google-translate'
-					cookies={cookies}
+				<AlgoliaSearchContextProvider
+					isBookingPage={isBookingPage}
+					searchIndexes={ALGOLIA_SEARCH_INDEXES}
 				>
-					<Conditional if={!pageLoaded}>
-						<PageLoader />
-					</Conditional>
-					<Notifications key='notifications' />
-					<Conditional if={pageLoaded}>
-						<CommonHeader />
-					</Conditional>
-					<Conditional
-						if={
-							!isHelpPage &&
-							!isPostCovid19Page &&
-							!isSupplyPartnerPage
-						}
-					>
-						<LiveChat />
-					</Conditional>
-					<StickyBanner location={location} />
-					<Conditional if={showComponent && pageLoaded}>
-						<div
-							key='content-main'
-							className={`content-main
-                                ${
-									PlatformUtils.isDesktop()
-										? headerClassDesktop
-										: headerClassMobile
-								}
-                                ${
-									!PlatformUtils.isDesktop() && isHelpPage
-										? 'bg-white'
-										: ''
-								}`}
-							ref={this.selfRef}
-						>
-							<Component {...pageProps} deviceType={deviceType} />
-						</div>
-					</Conditional>
-					<Conditional if={!showComponent && serverStatusCode}>
-						<Error
-							statusCode={serverStatusCode}
-							location={location}
-							query={location.query}
-						/>
-					</Conditional>
-					<TimeUrgencyPopup
-						showTimerPopUp={showTimerPopUp}
-						setShowTimerPopUp={this.setShowTimerPopUp}
+					<GoogleTranslate
 						location={location}
-					/>
-					<FacebookSDK key='fb-sdk' />
-					<HasOffers key='has-offers' />
-					<WhyHeadoutStrip key='whyHeadoutStrip' />
-					<Conditional
-						if={this.shouldShowBreadcrumbs() && pageLoaded}
+						paramLang={lang}
+						key='google-translate'
+						cookies={cookies}
 					>
-						<BreadCrumbs
-							params={query}
+						<Conditional if={!pageLoaded}>
+							<PageLoader />
+						</Conditional>
+						<Notifications key='notifications' />
+						<Conditional if={pageLoaded}>
+							<CommonHeader />
+						</Conditional>
+						<Conditional
+							if={
+								!isHelpPage &&
+								!isPostCovid19Page &&
+								!isSupplyPartnerPage
+							}
+						>
+							<LiveChat />
+						</Conditional>
+						<StickyBanner location={location} />
+						<Conditional if={showComponent && pageLoaded}>
+							<div
+								key='content-main'
+								className={`content-main
+									${PlatformUtils.isDesktop() ? headerClassDesktop : headerClassMobile}
+									${!PlatformUtils.isDesktop() && isHelpPage ? 'bg-white' : ''}`}
+								ref={this.selfRef}
+							>
+								<Component
+									{...pageProps}
+									deviceType={deviceType}
+								/>
+							</div>
+						</Conditional>
+						<Conditional if={!showComponent && serverStatusCode}>
+							<Error
+								statusCode={serverStatusCode}
+								location={location}
+								query={location.query}
+							/>
+						</Conditional>
+						<TimeUrgencyPopup
+							showTimerPopUp={showTimerPopUp}
+							setShowTimerPopUp={this.setShowTimerPopUp}
+							location={location}
+						/>
+						<FacebookSDK key='fb-sdk' />
+						<HasOffers key='has-offers' />
+						<WhyHeadoutStrip key='whyHeadoutStrip' />
+						<Conditional
+							if={this.shouldShowBreadcrumbs() && pageLoaded}
+						>
+							<BreadCrumbs
+								params={query}
+								location={location}
+								currentPage={currentPage}
+							/>
+						</Conditional>
+						<SmartLook cookies={fromJS(cookies)} />
+						<Footer location={location} />
+						<ServiceWorker key='service-worker' />
+						<TimeUrgencyBanner
+							callback={() => this.setPaddingForMainContainer()}
+							setShowTimerPopUp={this.setShowTimerPopUp}
 							location={location}
 							currentPage={currentPage}
 						/>
-					</Conditional>
-					<SmartLook cookies={fromJS(cookies)} />
-					<Footer location={location} />
-					<ServiceWorker key='service-worker' />
-					<TimeUrgencyBanner
-						callback={() => this.setPaddingForMainContainer()}
-						setShowTimerPopUp={this.setShowTimerPopUp}
-						location={location}
-						currentPage={currentPage}
-					/>
-					<LoginModal location={location} />
-					<DiscountedFuturesModal />
-					<SafetyDetailsModal />
-				</GoogleTranslate>
+						<LoginModal location={location} />
+						<DiscountedFuturesModal />
+						<SafetyDetailsModal />
+						<AlgoliaSearchContext.Consumer>
+							{algoliaSearchIndexes => (
+								<CloseByCities {...algoliaSearchIndexes} />
+							)}
+						</AlgoliaSearchContext.Consumer>
+					</GoogleTranslate>
+				</AlgoliaSearchContextProvider>
 			</Provider>
 		);
 	}

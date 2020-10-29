@@ -571,3 +571,7 @@ export const getAvailableProductIds = (state, productIds) => {
 		getProductCard(state, id).get('listingPrice'),
 	);
 };
+
+export const getCloseByCityCodes = state => {
+	return state.getIn(['city', 'closeByCityCodes']);
+};

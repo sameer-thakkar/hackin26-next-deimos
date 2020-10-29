@@ -195,7 +195,10 @@ class ProfilePageElements extends React.Component {
 	getCityInfo() {
 		const { currentCity, params } = this.props;
 		const { lang } = params;
-		return currentCity ? (
+		const cityName = currentCity
+			? currentCity.get('displayName')
+			: strings.SEARCH_BAR.SELECT;
+		return (
 			<div className='profile-page-item city'>
 				<div className='left-side'>
 					<span>City</span>
@@ -206,13 +209,13 @@ class ProfilePageElements extends React.Component {
 						as={`${lang ? `/${lang}` : ''}/cities`}
 					>
 						<a>
-							<span>{currentCity.get('displayName')}</span>
+							<span>{cityName}</span>
 						</a>
 					</Link>
 					<RightNoTailArrowSvg className='down-arrow' />
 				</div>
 			</div>
-		) : null;
+		);
 	}
 
 	getSimpleLink(className, displayName, url, href) {

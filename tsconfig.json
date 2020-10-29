@@ -17,6 +17,7 @@
 			"Components/*": ["src/components/*"],
 			"Containers/*": ["src/containers/*"],
 			"Constants/*": ["src/constants/*"],
+			"Contexts/*": ["src/contexts/*"],
 			"Utils/*": ["src/utils/*"],
 			"HOC/*": ["src/hoc/*"],
 			"Less/*": ["src/less/*"],

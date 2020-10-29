@@ -11,24 +11,17 @@
 
 .city-selector-wrapper {
 	position: relative;
-	width: 24em;
+	width: 23.3em;
 	align-items: center;
-	> svg {
-		position: absolute;
-		left: 2em;
-		top: 2em;
-		width: 2em;
-		height: 2em;
-		fill: @gray;
-	}
 
 	.dropdown-selector-wrapper {
 		width: 100%;
+
 		.city-selector {
 			width: 100%;
 			display: flex;
 			align-items: center;
-			padding: 2em 1em 2em 2.6em;
+			padding-left: 0.8em;
 			height: 100%;
 			cursor: pointer;
 
@@ -37,26 +30,11 @@
 				display: inline-block;
 			}
 
-			&:hover {
-				.default-name-wrapper {
-					span {
-						color: @pink;
-					}
-				}
-
-				.dropdown-svg-wrapper {
-					svg {
-						fill: @pink;
-					}
-				}
-			}
-
 			.default-name-wrapper {
-				margin-left: 0.4em;
 				flex: 1;
 				span {
-					font-size: 1.4em;
-					color: @charcoal;
+					font-size: 1.6em;
+					color: @gray-44;
 					.-transition();
 				}
 			}
@@ -64,10 +42,8 @@
 			.dropdown-svg-wrapper {
 				svg {
 					.-transition();
-					fill: @charcoal;
-					width: 1em;
+					width: 1.33em;
 					height: 1em;
-					margin-top: 0.4em;
 				}
 
 				&.hovered {
@@ -76,6 +52,10 @@
 					}
 				}
 			}
+		}
+
+		.no-padding-left{
+			padding-left: 0;
 		}
 
 		.drop-down-list {

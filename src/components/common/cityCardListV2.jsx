@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { Component } from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
 import { List, Map } from 'immutable';
 import { connect } from 'react-redux';
 import { getCityPageHref, getCityUrl } from 'Utils/cityUtils';
@@ -12,8 +13,16 @@ import {
 import CircularList from './circularList';
 import ArrowButtonList from './arrowButtonList';
 import { fetchCities } from 'Thunks/city';
+import RenderOneOf from 'Components/common/renderOneOf';
+import { sortObjectAlphabetically } from 'Utils/gen';
 
-class CityCardListElements extends React.PureComponent {
+const AllCardsContainer = styled.div`
+	display: flex;
+	flex-wrap: wrap;
+	width: 125em;
+`;
+
+class CityCardListElements extends Component {
 	static propTypes = {
 		citiesMap: PropTypes.instanceOf(Map).isRequired,
 		cityCodes: PropTypes.instanceOf(List).isRequired,
@@ -22,6 +31,7 @@ class CityCardListElements extends React.PureComponent {
 		requestCities: PropTypes.func.isRequired,
 		renderImagesInServer: PropTypes.bool,
 	};
+
 	componentDidMount() {
 		const { cityCodes, requestCities } = this.props;
 		if (!cityCodes || cityCodes.size === 0) requestCities();
@@ -40,9 +50,21 @@ class CityCardListElements extends React.PureComponent {
 	};
 
 	getCityCardList() {
-		const { paramLang, cityCodes, currentCityCode, citiesMap } = this.props;
-		const cityCards = cityCodes
-			.filter(cityCode => cityCode !== currentCityCode)
+		const {
+			paramLang,
+			cityCodes,
+			citiesMap,
+			preCalculatedCityCodes,
+			showAllCards,
+			showAlphabetically,
+		} = this.props;
+		const cityCodesToShow = preCalculatedCityCodes
+			? preCalculatedCityCodes
+			: showAlphabetically
+			? sortObjectAlphabetically(cityCodes)
+			: cityCodes;
+		const isCardsArrowsRequired = cityCodesToShow.size > 6;
+		const cityCards = cityCodesToShow
 			.map(cityCode => citiesMap.get(cityCode))
 			.map((city, index) => (
 				<CityCard
@@ -59,21 +81,37 @@ class CityCardListElements extends React.PureComponent {
 						withBase: false,
 					})}
 					renderImageInServer={true}
+					className={showAllCards ? 'margin-to-right' : ''}
 				/>
 			))
 			.toArray();
 		const settings = {
 			className: 'cities-card-list',
-			elementsToSlide: 5,
-			elementsToShow: 5,
+			elementsToSlide: 6,
+			elementsToShow: 6,
 			registerNext: this.registerNext,
 			registerPrev: this.registerPrev,
 		};
 		return (
-			<div className='horizontal-scroll-wrapper cities-list-v2-scroll-wrapper'>
-				<ArrowButtonList onNext={this.onNext} onPrev={this.onPrev}>
+			<div
+				className={`horizontal-scroll-wrapper cities-list-v2-scroll-wrapper ${
+					isCardsArrowsRequired ? '' : 'no-arrow-button-city-search'
+				}`}
+			>
+				<RenderOneOf
+					positionalConditions={[
+						isCardsArrowsRequired && !showAllCards,
+						!isCardsArrowsRequired && !showAllCards,
+						true,
+						showAllCards,
+					]}
+				>
+					<ArrowButtonList onNext={this.onNext} onPrev={this.onPrev}>
+						<CircularList {...settings}>{cityCards}</CircularList>
+					</ArrowButtonList>
 					<CircularList {...settings}>{cityCards}</CircularList>
-				</ArrowButtonList>
+					<AllCardsContainer>{cityCards}</AllCardsContainer>
+				</RenderOneOf>
 			</div>
 		);
 	}
@@ -111,10 +149,15 @@ const CityCardList = connect(
 
 CityCardList.propTypes = {
 	renderImagesInServer: PropTypes.bool,
+	showAllCards: PropTypes.bool,
+	preCalculatedCityCodes: PropTypes.array,
+	noOfCards: PropTypes.number,
+	showAlphabetically: PropTypes.bool,
 };
 
 CityCardList.defaultProps = {
 	renderImagesInServer: false,
+	showAllCards: false,
 };
 
 export default CityCardList;
