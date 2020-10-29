@@ -1697,7 +1697,7 @@ export const EN = {
 	},
 	CITY_SEARCH_PAGE: {
 		HEADING: ' Where are you heading?',
-		SEARCH_INPUT_PLACEHOLDER: 'Search cities, regions and countries',
+		SEARCH_INPUT_PLACEHOLDER: 'Find your next adventure here',
 		CLOSE_CITIES: 'Nearby Destinations',
 		ALL_LOCATION: 'All Destinations',
 		RECENT_SEARCHES: 'Recently Searched',
