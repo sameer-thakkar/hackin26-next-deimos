@@ -42,6 +42,9 @@ export const ProductCard = styled.div`
 		transform: translateY(-0.3em);
 		transition: all 0.2s ease-in-out 0s;
 	}
+	a {
+		color: ${colors.GREY['44']};
+	}
 
 	@media (max-width: 768px) {
 		margin: 0;
@@ -110,8 +113,9 @@ const L2Booster = styled.div`
 	font-weight: 500;
 	font-size: 1.2em;
 	line-height: 0.92;
-	letter-spacing: 0.05em;
+	letter-spacing: 0.04166666em;
 	margin-bottom: 0.2em;
+	color: ${colors.GREY['66']};
 	svg {
 		height: 1.6em;
 		width: 1.6em;
@@ -130,6 +134,7 @@ const ProductTitleAnchor = styled.a`
 const ProductRatingContainer = styled.div`
 	grid-area: tour-rating;
 	justify-self: right;
+	display: flex;
 	span {
 		font-family: Avenir;
 		font-style: normal;

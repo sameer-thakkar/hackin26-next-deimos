@@ -79,7 +79,7 @@ const showConfirmation = (msg, timeout) => {
 
 /* Export notification container */
 // eslint-disable-next-line react/display-name
-export default function () {
+export default function ToastFunc() {
 	return <Toast ref={node => (toast = node)} />;
 }
 

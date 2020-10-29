@@ -73,3 +73,21 @@ export const MessageIconSvg = props => {
 		</svg>
 	);
 };
+
+export const ChevronRight = props => {
+	return (
+		<svg
+			viewBox='0 0 16 16'
+			fill='none'
+			xmlns='http://www.w3.org/2000/svg'
+			{...props}
+		>
+			<path
+				d='M4.66666 14.6667L11.3333 8.00004L4.66666 1.33337'
+				stroke='#444444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+		</svg>
+	);
+};

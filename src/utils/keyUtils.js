@@ -1,10 +1,6 @@
 import { isProductionEnvironment, isTestingEnvironment } from './envUtils';
 import {
-	AMPLITUDE_KEY,
 	DEVICE_TYPE,
-	FEEFO_KEY,
-	GA_KEY_DEV,
-	GA_KEY_PROD,
 	GCLOUD_KEY,
 	GOOGLE_AUTH_CLIENT_ID,
 	GTM_AUTH_DEV,
@@ -14,39 +10,9 @@ import {
 	GTM_PREVIEW_DEV,
 	GTM_PREVIEW_PROD,
 	LIVE_CHAT_LICENCE_KEY,
-	PAPERTRAIL_CONFIG,
-	SEGMENT_KEY_DEV,
-	SEGMENT_KEY_PROD,
 	SMARTLOOK_KEY,
+	ALGOLIA_API_KEYS,
 } from 'Constants/constants';
-
-export const getSegmentKey = (deviceType = DEVICE_TYPE.DESKTOP) => {
-	if (isProductionEnvironment()) {
-		return SEGMENT_KEY_PROD[deviceType];
-	}
-	return SEGMENT_KEY_DEV[deviceType];
-};
-
-export const getGAKey = (deviceType = DEVICE_TYPE.DESKTOP) => {
-	if (isProductionEnvironment()) {
-		return GA_KEY_PROD[deviceType];
-	}
-	return GA_KEY_DEV[deviceType];
-};
-
-export const getAdWordsIdMCC = () => {
-	if (isProductionEnvironment()) {
-		return 'AW-947283925';
-	}
-	return 'AW-839086444';
-};
-
-export const getAdWordsIdNY = () => {
-	if (isProductionEnvironment()) {
-		return 'AW-948752315';
-	}
-	return 'AW-839086444';
-};
 
 export const getFBAppId = () => {
 	if (isProductionEnvironment()) {
@@ -68,13 +34,6 @@ export const getFBPageId = () => {
 
 export const getGoogleAppClientId = () => GOOGLE_AUTH_CLIENT_ID;
 
-export const getFeefoKey = () => {
-	if (isProductionEnvironment()) {
-		return FEEFO_KEY;
-	}
-	return '';
-};
-
 export const getSmartLookKey = () => SMARTLOOK_KEY;
 
 export const getGTMKey = (deviceType = DEVICE_TYPE.DESKTOP) => {
@@ -88,7 +47,7 @@ export const getGTMAuth = () => {
 	return GTM_AUTH_DEV;
 };
 
-export const getGTMPreview = host => {
+export const getGTMPreview = () => {
 	if (isProductionEnvironment()) {
 		return GTM_PREVIEW_PROD;
 	}
@@ -104,13 +63,6 @@ export const getExternalGTMKey = host => {
 	}
 };
 
-export const getAmplitudeKey = () => {
-	if (isProductionEnvironment()) {
-		return AMPLITUDE_KEY.PROD;
-	}
-	return AMPLITUDE_KEY.SANDBOX;
-};
-
 export const getGCloudApiKey = () => {
 	if (isProductionEnvironment()) {
 		return GCLOUD_KEY.PROD;
@@ -120,5 +72,9 @@ export const getGCloudApiKey = () => {
 	return GCLOUD_KEY.DEV;
 };
 
-export const getPaperTrailConfig = () => PAPERTRAIL_CONFIG;
 export const getLiveChatLicenceKey = () => LIVE_CHAT_LICENCE_KEY;
+
+export const getAlgoliaConfig = () => ({
+	SEARCH_API: ALGOLIA_API_KEYS.SEARCH_API_KEY,
+	APPLICATION_ID: ALGOLIA_API_KEYS.APPLICATION_KEY,
+});

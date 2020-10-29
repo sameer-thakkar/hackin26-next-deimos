@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { Map } from 'immutable';
+import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import Logo from './logo';
 import { constructCityURL, getApiString } from 'Utils/urlUtils';
@@ -138,7 +139,7 @@ const mapDispatchToProps = dispatch => ({
 });
 
 const createAffiliatePage = comp =>
-	connect(mapStateToProps, mapDispatchToProps)(comp);
+	withRouter(connect(mapStateToProps, mapDispatchToProps)(comp));
 
 const AffiliatePage = createAffiliatePage(AffiliatesLogin);
 

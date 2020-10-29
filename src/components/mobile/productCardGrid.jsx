@@ -8,6 +8,7 @@ import wrapWithOnVisible from 'Components/common/wrapWithOnVisible';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import withAmp from 'HOC/withAmp';
 import classNames from 'classnames';
+import { ChevronRightSvg } from 'Assets/svg/feedPage';
 
 class ProductCardGrid extends React.PureComponent {
 	static propTypes = {
@@ -82,6 +83,7 @@ class ProductCardGrid extends React.PureComponent {
 			<Link prefetch={false} as={showMoreLink} href={showMoreLinkHref}>
 				<a className='show-more'>
 					<LSpan>{showMoreText}</LSpan>
+					<ChevronRightSvg />
 				</a>
 			</Link>
 		) : (

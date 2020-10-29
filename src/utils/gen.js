@@ -417,3 +417,6 @@ export const checkIfClassNameExistsInList = (list = [], className) => {
 	});
 	return result;
 };
+
+export const sortObjectAlphabetically = objIds =>
+	objIds.sort((a, b) => a.localeCompare(b));

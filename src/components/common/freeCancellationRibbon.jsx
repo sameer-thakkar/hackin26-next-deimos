@@ -9,7 +9,7 @@ import fonts from 'Static/typography/fonts';
 const CancellationRibbon = styled.div`
 	position: absolute;
 	top: 0.8em;
-	left: 1em;
+	left: 0.8em;
 	display: flex;
 	align-self: center;
 	background: ${colors.GREY[46]};
@@ -18,8 +18,8 @@ const CancellationRibbon = styled.div`
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	font-size: 1em;
 	text-transform: uppercase;
-	line-height: 1em;
-	padding: 0.2em 0.8em;
+	line-height: 0.7;
+	padding: 0.55em 0.8em;
 	border-radius: 0.2em;
 	color: ${colors.WHITE};
 	z-index: 10;

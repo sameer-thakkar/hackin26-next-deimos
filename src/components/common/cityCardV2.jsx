@@ -17,7 +17,11 @@ class CityCard extends React.PureComponent {
 
 	getCityCard() {
 		const { city, clickUrl, className, pageHref } = this.props;
-		const { imageURL, displayName, tagLine } = city;
+		const {
+			imageURL,
+			displayName,
+			country: { displayName: countryDisplayName },
+		} = city;
 		return (
 			<Link prefetch={false} as={clickUrl} href={pageHref}>
 				<a className='city-card-link-wrapper block'>
@@ -27,21 +31,18 @@ class CityCard extends React.PureComponent {
 								<LazyImage
 									className='city-image'
 									url={imageURL}
-									width={275}
-									height={324}
+									width={180}
+									height={180}
 									alt={displayName}
 									render={false}
 								/>
 							</div>
 							<div className='city-bottom-wrapper'>
-								<div className='bottom-triangle' />
-								<div className='city-info-wrapper'>
-									<div className='city-title'>
-										<span>{displayName}</span>
-									</div>
-									<div className='city-tag-line'>
-										<span>{tagLine}</span>
-									</div>
+								<div className='city-title'>
+									<span>{displayName}</span>
+								</div>
+								<div className='city-tag-line'>
+									<span>{countryDisplayName}</span>
 								</div>
 							</div>
 						</div>

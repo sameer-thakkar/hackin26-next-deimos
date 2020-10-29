@@ -2,7 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import enhanceWithClickOutside from './outsideClickHoc';
 import DropDownItem from './dropDownItem';
-import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
+import { ChevronDown } from 'Assets/svg/tourListPage';
+import { SEARCH_LOCATION } from 'Constants/constants';
 
 class DropDownSelector extends React.Component {
 	static propTypes = {
@@ -57,7 +58,12 @@ class DropDownSelector extends React.Component {
 	}
 
 	render() {
-		const { className, defaultSelectedIndex, items } = this.props;
+		const {
+			className,
+			defaultSelectedIndex,
+			items,
+			dropdownSearchLocation,
+		} = this.props;
 		const { showHover } = this.state;
 		return (
 			<div
@@ -65,7 +71,8 @@ class DropDownSelector extends React.Component {
 				onMouseLeave={this.onMouseLeave}
 			>
 				<div
-					className={`dropdown-selector ${className || ''}`}
+					className={`dropdown-selector ${className || ''}  
+					${dropdownSearchLocation === SEARCH_LOCATION.MID ? 'no-padding-left' : ''}`}
 					onClick={this.toggleHover}
 				>
 					<div
@@ -80,7 +87,7 @@ class DropDownSelector extends React.Component {
 							defaultSelectedIndex >= 0 ? '' : 'grayed'
 						} ${showHover ? 'hovered' : ''}`.trim()}
 					>
-						<DownNoTailArrowSvg className='dropdown-svg' />
+						<ChevronDown className='dropdown-svg' />
 					</div>
 				</div>
 				<div className={`drop-down-list ${showHover ? 'hovered' : ''}`}>

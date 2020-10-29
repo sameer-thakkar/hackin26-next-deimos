@@ -29,12 +29,12 @@ export const StyledPriceBlock = styled.div`
 		font-weight: normal;
 		font-size: 1.2em;
 		line-height: 1.1;
-		color: ${colors.GREY['75']};
+		color: ${colors.GREY['66']};
 		text-transform: lowercase;
 		& > span {
 			text-transform: uppercase;
 			text-decoration: line-through;
-			color: ${colors.GREY['75']};
+			color: ${colors.GREY['66']};
 		}
 	}
 `;

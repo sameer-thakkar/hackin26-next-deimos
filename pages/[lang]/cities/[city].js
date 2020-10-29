@@ -84,7 +84,7 @@ CityPage.getInitialProps = async ({
 	/* PreRender Server Functions */
 
 	const currentCityCode = getSanitizedCityName(city);
-	await store.dispatch(changePage(PAGE_TYPE.CITY_FEED));
+	await store.dispatch(changePage(PAGE_TYPE.CITY_PAGE));
 	await store.dispatch(changeCity({ cityCode: currentCityCode }));
 	await Promise.all([
 		store.dispatch(fetchCities()),

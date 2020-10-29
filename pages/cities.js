@@ -1,29 +1,51 @@
 /* Node Dependencies */
 import React from 'react';
+
 /* Components/Containers */
 import CitiesPageDesktop from 'Containers/desktop/citiesPage';
 import CitiesPageMobile from 'Containers/mobile/citiesPage';
+
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
-import { getBaseUrl, getCurrentUrl } from 'Utils/urlUtils';
+import {
+	getBaseUrl,
+	getCurrentUrl,
+	getLocationObjectFromRouter,
+} from 'Utils/urlUtils';
 import { getHost } from 'Utils/stateUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { redirectTo } from 'Utils/redirectUtils';
+
 /* Redux Store/Thunks */
 import { fetchCities } from 'Thunks/city';
 
-const CitiesPage = props => {
-	return PlatformUtils.isDesktop() ? (
-		<CitiesPageDesktop {...props} />
-	) : (
-		<CitiesPageMobile {...props} />
-	);
-};
+/* Context */
+import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
 
-CitiesPage.getInitialProps = async ({ store, req, res, query }) => {
+const CitiesPage = props => (
+	<AlgoliaSearchContext.Consumer>
+		{algoliaSearchIndexes =>
+			PlatformUtils.isDesktop() ? (
+				<CitiesPageDesktop {...algoliaSearchIndexes} {...props} />
+			) : (
+				<CitiesPageMobile {...algoliaSearchIndexes} {...props} />
+			)
+		}
+	</AlgoliaSearchContext.Consumer>
+);
+
+CitiesPage.getInitialProps = async ({
+	store,
+	req,
+	res,
+	query,
+	pathname,
+	asPath,
+}) => {
 	const getCanonicalUrl = () => `${getBaseUrl()}`;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
-
+	const location = getLocationObjectFromRouter(query, pathname, asPath);
+	const { lang = 'en' } = query;
 	if (!PlatformUtils.isDesktop()) {
 		/* PrePush Server Functions */
 		const host = getHost(store.getState());
@@ -40,6 +62,8 @@ CitiesPage.getInitialProps = async ({ store, req, res, query }) => {
 			'Hand-picked experiences that you can browse & book on Headout in  New York, Las Vegas, San Francisco, Los Angeles, Dubai, Abu Dhabi, London, Orlando, Hawaii, Paris, Rome, Amsterdam, Barcelona, Madrid,. ✔ Best Price Guaranteed  ✔ No hidden fees/taxes ✔ Last-minute deals ✔ User reviews ✔ Hassle-free booking process ✔ 24x7 Customer Support';
 		/* eslint-enable max-len */
 		return {
+			location,
+			lang,
 			params: query,
 			helmetFunctions: {
 				title: getTitle(),
@@ -50,6 +74,8 @@ CitiesPage.getInitialProps = async ({ store, req, res, query }) => {
 		};
 	}
 	return {
+		location,
+		lang,
 		params: query,
 		helmetFunctions: {
 			canonicalUrl: getCanonicalUrl(),

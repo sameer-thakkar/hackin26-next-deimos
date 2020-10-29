@@ -1,8 +1,12 @@
+/* Node Modules */
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { List, Map } from 'immutable';
+import styled from 'styled-components';
 import Router, { withRouter } from 'next/router';
+
+/* Actions/Thunks */
 import withCookies from 'HOC/withCookies';
 import { changeCity } from 'Actions/city';
 import { fetchBanners } from 'Thunks/banner';
@@ -10,24 +14,11 @@ import { fetchCityFeed } from 'Thunks/feed';
 import { fetchProductList } from 'Thunks/productList';
 import { changePage } from 'Actions/page';
 import { updateUserAttributes } from 'Actions/user';
+
+/* Utilities */
 import { getTitleForCity } from 'Utils/citiesFeedPage';
 import { getApiString, getWebPathString } from 'Utils/urlUtils';
-import ProductCardGrid from 'Components/mobile/productCardGrid';
 import Banner from 'Models/banner';
-import BannerCarousel from 'Components/mobile/bannerCarousel';
-import CircularCategoryList from 'Components/mobile/circularCategoryList';
-import CategoryCardList from 'Components/mobile/categoryCardList';
-import LinkBarList from 'Components/mobile/linkBarList';
-import SearchBox from 'Components/common/searchBox';
-import Heading from 'Components/common/heading';
-import {
-	BANNER_IMAGE_URLS_MOBILE,
-	BANNERS_PLATFORM,
-	PAGE_TYPE,
-	SAFETY_BANNERS_TYPE,
-	SEARCH_LOCATION,
-	SORT_TYPE,
-} from 'Constants/constants';
 import { getTopProductIds, trackPageView } from 'Utils/analytics';
 import {
 	getBanners as getBannersfromStateUtils,
@@ -37,16 +28,58 @@ import {
 	getHost,
 	isDigitalExperienceCity,
 	getAvailableProductIds,
+	getDiscoverableCityCodes,
 } from 'Utils/stateUtils';
-import ExpandedCategory from 'Components/mobile/expandedCategory';
-import { strings } from 'Constants/strings';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
+
+/* Components/Containers */
+import ProductCardGrid from 'Components/mobile/productCardGrid';
+import BannerCarousel from 'Components/mobile/bannerCarousel';
+import CircularCategoryList from 'Components/mobile/circularCategoryList';
+import CategoryCardList from 'Components/mobile/categoryCardList';
+import LinkBarList from 'Components/mobile/linkBarList';
+import SearchBox from 'Components/common/searchBox';
+import Heading from 'Components/common/heading';
+import ExpandedCategory from 'Components/mobile/expandedCategory';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import EmergencyBanner from 'Components/common/emergencyBanner';
-import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import Conditional from 'Components/common/conditional';
 import SafeBanner from 'Components/common/safeBanner';
+import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
+
+/* Constants */
+import {
+	BANNER_IMAGE_URLS_MOBILE,
+	BANNERS_PLATFORM,
+	PAGE_TYPE,
+	SAFETY_BANNERS_TYPE,
+	SEARCH_LOCATION,
+	SORT_TYPE,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+/* Typography */
+import fonts from 'Static/typography/fonts';
+import colors from 'Static/typography/colors';
+
+/* Styled Components */
+const TopCitiesContainer = styled.div`
+	margin-top: 2em;
+`;
+
+const StyledHeading = styled.div`
+	padding: 0 1.6em;
+	margin-bottom: 1.6em;
+	h1 {
+		font-size: 1.6em;
+		font-family: ${fonts.GRAPHIK};
+		font-weight: ${fonts.FONT_WEIGHT.SEMI_BOLD};
+		color: ${colors.GREY['44']};
+		line-height: 1.5em;
+	}
+`;
 
 class CitiesPageElements extends React.Component {
 	static propTypes = {
@@ -141,6 +174,7 @@ class CitiesPageElements extends React.Component {
 			trendingProductIds,
 			helmetFunctions,
 			isDigitalExperienceCity,
+			cityCodes,
 		} = this.props;
 		if (!citiesMap) return null;
 		return (
@@ -257,6 +291,20 @@ class CitiesPageElements extends React.Component {
 						]}
 					/>
 				</div>
+				<TopCitiesContainer className='feed-container'>
+					<StyledHeading>
+						<LH1>{strings.HOME_PAGE.CITIES_HEADING}</LH1>
+					</StyledHeading>
+					<HorizontalCityCardList
+						paramLang={paramLang}
+						cityCodes={cityCodes}
+						citiesMap={citiesMap}
+						imageInView={4}
+						showViewAll={true}
+						showChevron={true}
+						cityFeedPage
+					/>
+				</TopCitiesContainer>
 				<div className='feed-container'>
 					<Heading
 						headingDesc={strings.CTP_CFP_COLLECTIONS.description}
@@ -349,6 +397,7 @@ const mapStateToProps = (state, ownProps) => {
 		banners: getBanners(state, `platform=${BANNERS_PLATFORM.MOBILE}`),
 		host: getHost(state),
 		isDigitalExperienceCity: isDigitalExperienceCity(state),
+		cityCodes: getDiscoverableCityCodes(state),
 	};
 };
 

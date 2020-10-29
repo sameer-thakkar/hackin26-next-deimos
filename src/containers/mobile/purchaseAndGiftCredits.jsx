@@ -17,7 +17,7 @@ import Logo from '../common/logo';
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 import { Image } from '@headout/aer';
-import CircularCityList from 'Components/mobile/circularCityList';
+import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import CategoryCardList from 'Components/mobile/categoryCardList';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
@@ -660,7 +660,7 @@ class PurchaseAndGiftCredits extends Component {
 						<LH2 className='redemption-heading-text'>
 							{strings.PURCHASE_AND_GIFT_CREDITS.TOP_CITIES}
 						</LH2>
-						<CircularCityList
+						<HorizontalCityCardList
 							paramLang={lang}
 							cityCodes={cityCodes}
 							citiesMap={citiesMap}
@@ -668,7 +668,6 @@ class PurchaseAndGiftCredits extends Component {
 							showViewAll={true}
 						/>
 					</div>
-
 					<div className='redemption-section'>
 						<LH2 className='redemption-heading-text'>
 							{strings.PURCHASE_AND_GIFT_CREDITS.TOP_EXPERIENCES}

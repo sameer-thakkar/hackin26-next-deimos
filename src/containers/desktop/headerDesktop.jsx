@@ -1,25 +1,41 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
-import { getWebPathString } from 'Utils/urlUtils';
+import styled from 'styled-components';
+import { getLocationObjectFromRouter, getWebPathString } from 'Utils/urlUtils';
 import {
 	getHost,
 	getUserLandingUrl,
 	getCurrentPage,
 	getCurrentCityCode,
 	getCurrentCity,
+	getDomainConfig,
+	getCurrentLanguageCode,
+	getCurrentCurrency,
+	getLanguageMap,
+	getCitiesMap,
 } from 'Utils/stateUtils';
-import {
-	Container,
-	ContainerItem,
-	Link,
-	TextBlock as Text,
-} from '@headout/aer';
+import { Container, ContainerItem, Link } from '@headout/aer';
 import HeaderLoginBoxWrapper from './headerLoginBoxWrapper';
 import Logo from '../common/logo';
 import { strings } from 'Constants/strings';
 import { isExternalWhitelabel, isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import Conditional from 'Components/common/conditional';
+import fonts from 'Static/typography/fonts';
+import colors from 'Static/typography/colors';
+import HoverLink from 'Components/desktop/hoverLink';
+import LanguageSelector from 'Containers/desktop/languageSelector';
+import CurrencySelector from 'Containers/desktop/currencySelector';
+import { ChevronDown } from 'Assets/svg/tourListPage';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { AppIconSvg } from 'Assets/svg/header';
+
+const StyledText = styled.span`
+	font-size: 1.6em;
+	font-family: ${fonts.AVENIR};
+	color: ${colors.GREY['44']};
+`;
 
 class HeaderElements extends React.Component {
 	getFeedClickUrl = () => {
@@ -36,8 +52,48 @@ class HeaderElements extends React.Component {
 		return '/';
 	};
 
+	getCurrencyLanguageText = () => {
+		const {
+			currencyCode,
+			languageCode,
+			citiesMap,
+			currentCityCode,
+			languageMap,
+		} = this.props;
+		if (!citiesMap || !languageMap) return null;
+		const currencyText =
+			currencyCode ||
+			citiesMap.getIn([currentCityCode, 'country', 'currency', 'code']) ||
+			'USD';
+		const languageText =
+			languageMap.getIn([languageCode, 'displayName']) || 'Language';
+		return (
+			<div className='currency-dropdown'>
+				<span>
+					{languageText} / {currencyText}
+				</span>
+				<ChevronDown />
+			</div>
+		);
+	};
+
+	getAppText = () => (
+		<div className='app-dropdown'>
+			<LSpan>{strings.CMN_DOWNLOAD_APP}</LSpan>
+			<AppIconSvg />
+		</div>
+	);
+
 	render() {
-		const { host } = this.props;
+		const {
+			host,
+			showDownloadHeadoutApp,
+			paramLang,
+			location,
+			query,
+			nonBookingFlow,
+			minimal,
+		} = this.props;
 		return (
 			<div
 				id='checkout-header'
@@ -59,40 +115,93 @@ class HeaderElements extends React.Component {
 							/>
 						</ContainerItem>
 					</ContainerItem>
-					<ContainerItem width='1/2' tailwind='ml-3' />
-					<ContainerItem
+					<div
+						className='header-wrapper minimal-header-second-row'
 						id='header-right-section'
 						width='1/3'
 						tailwind='ml-3'
 					>
-						<Container
+						<div
+							className='header'
 							align='center'
 							justify='end'
 							tailwind='w-full'
 						>
-							<Conditional if={!isNonHeadoutWhitelabel({ host })}>
-								<ContainerItem>
-									<Link
-										prefetch={false}
-										href='/help'
-										target='_blank'
+							<div className='header-second-row'>
+								<div className='right align-items-center'>
+									<Conditional
+										if={!isNonHeadoutWhitelabel({ host })}
 									>
-										<Text size='2' color='davy-grey'>
-											{strings.HELP_PAGE.HELP}
-										</Text>
-									</Link>
-								</ContainerItem>
-							</Conditional>
-							<Conditional if={!isExternalWhitelabel({ host })}>
-								<ContainerItem>
-									<HeaderLoginBoxWrapper
-										showWishlist={false}
-										ignoreWishList
-									/>
-								</ContainerItem>
-							</Conditional>
-						</Container>
-					</ContainerItem>
+										<ContainerItem>
+											<Link
+												prefetch={false}
+												href='/help'
+												target='_blank'
+											>
+												<StyledText>
+													{strings.HELP_PAGE.HELP}
+												</StyledText>
+											</Link>
+										</ContainerItem>
+									</Conditional>
+									<Conditional if={nonBookingFlow && minimal}>
+										<HoverLink
+											className={
+												'header-element-wrapper block currency-div extra-settings-popup-div currency-popup-div align-center'
+											}
+											text={this.getCurrencyLanguageText()}
+											isLink={false}
+										>
+											<div className='content-wrapper display-flex'>
+												<LanguageSelector
+													location={location}
+													query={query}
+													paramLang={paramLang}
+												/>
+												<div className='spacing' />
+												<CurrencySelector
+													location={location}
+													query={query}
+													paramLang={paramLang}
+												/>
+											</div>
+										</HoverLink>
+									</Conditional>
+									<Conditional
+										if={
+											showDownloadHeadoutApp &&
+											nonBookingFlow &&
+											minimal
+										}
+									>
+										<HoverLink
+											className={
+												'header-element-wrapper block app-div extra-settings-popup-div app-popup-div align-center'
+											}
+											text={this.getAppText()}
+											isLink={true}
+											to={`${
+												paramLang ? `/${paramLang}` : ''
+											}/app`}
+											href={`${
+												paramLang ? `/[lang]` : ''
+											}/app`}
+										/>
+									</Conditional>
+									<Conditional
+										if={!isExternalWhitelabel({ host })}
+									>
+										<div className='header-element-wrapper block '>
+											<HeaderLoginBoxWrapper
+												showWishlist={false}
+												ignoreWishList
+											/>
+										</div>
+									</Conditional>
+								</div>
+							</div>
+						</div>
+					</div>
 				</Container>
 			</div>
 		);
@@ -105,10 +214,20 @@ HeaderElements.propTypes = {
 	currentCityCode: PropTypes.string,
 	currentCityPhoneNumber: PropTypes.string,
 	ignoreWishList: PropTypes.bool,
+	nonBookingFlow: PropTypes.bool,
+	minimal: PropTypes.bool,
 };
 
-const mapStateToProps = state => {
+const mapStateToProps = (state, ownProps) => {
+	const {
+		router: { query, pathname, asPath },
+	} = ownProps;
+	const location = getLocationObjectFromRouter(query, pathname, asPath);
+	const { lang: paramLang } = query;
 	return {
+		location,
+		query,
+		paramLang,
 		host: getHost(state),
 		landingUrl: getUserLandingUrl(state),
 		currentPage: getCurrentPage(state),
@@ -116,9 +235,16 @@ const mapStateToProps = state => {
 		currentCityPhoneNumber: getCurrentCity(state)
 			? getCurrentCity(state).get('phoneNumber')
 			: '+1 347-897-0100',
+		showDownloadHeadoutApp: getDomainConfig(state, [
+			'showDownloadHeadoutApp',
+		]),
+		languageMap: getLanguageMap(state),
+		citiesMap: getCitiesMap(state),
+		languageCode: getCurrentLanguageCode(state),
+		currencyCode: getCurrentCurrency(state),
 	};
 };
 
-const Header = connect(mapStateToProps, null)(HeaderElements);
+const Header = withRouter(connect(mapStateToProps, null)(HeaderElements));
 
 export default Header;

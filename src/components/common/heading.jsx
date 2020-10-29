@@ -7,7 +7,7 @@ const Heading = ({ className, children, headingDesc }) => (
 	<div className={`heading-wrapper ${className}`}>
 		<div className='heading'>
 			<span className='heading-spacing' />
-			<LSpan>{children}</LSpan>
+			{children}
 		</div>
 		<Conditional if={headingDesc}>
 			<p className='heading-desc'>

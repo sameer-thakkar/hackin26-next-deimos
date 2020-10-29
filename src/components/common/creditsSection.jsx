@@ -35,7 +35,7 @@ import {
 } from 'Constants/constants';
 import { fetchUserDetails, requestRefundOptOut } from 'Thunks/user';
 import { fetchProductList } from 'Thunks/productList';
-import CircularCityList from '../mobile/circularCityList';
+import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import PageLoader from './pageLoader';
 import PlatformUtils from 'Utils/platformUtils';
 import ProductCardGrid from '../mobile/productCardGrid';
@@ -312,7 +312,7 @@ class CreditsSectionElements extends React.Component {
 				<div className='credits-subsection'>
 					<LH3>{strings.PROFILE_PAGE.CREDITS_SECTION.EXPLORE}</LH3>
 					{isMobile ? (
-						<CircularCityList
+						<HorizontalCityCardList
 							paramLang={lang}
 							cityCodes={cityCodes}
 							citiesMap={citiesMap}

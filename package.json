@@ -1,7 +1,7 @@
 {
 	"name": "next-deimos",
 	"repository": "git@github.com:headout/next-deimos.git",
-	"private": "true",
+	"private": true,
 	"license": "UNLICENSED",
 	"scripts": {
 		"dev": "NODE_TLS_REJECT_UNAUTHORIZED=0 next dev -p 4000",
@@ -27,7 +27,7 @@
 		"@headout/aer": "git+https://79a51ca7a1dd4d382d4719fc1e4f50f24605ab7a:x-oauth-basic@github.com/headout/aer.git#2e1172a4eb68ba9b92a8fc551c69ea947f66d379",
 		"@next/bundle-analyzer": "^9.4.1",
 		"@zeit/next-css": "^1.0.1",
-		"algoliasearch": "^3.27.0",
+		"algoliasearch": "^4.5.1",
 		"babel-plugin-extensible-destructuring": "^4.2.0",
 		"babel-polyfill": "^6.26.0",
 		"babel-register": "^6.26.0",

@@ -572,3 +572,151 @@ export const WishlistFlagSvg = props => {
 		</svg>
 	);
 };
+
+export const SmallSearchIconSvg = props => {
+	return (
+		<svg viewBox='0 0 16 16' fill='none' {...props}>
+			<path
+				d='M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z'
+				stroke='#444444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+			<path
+				d='M14 14L11.1 11.1'
+				stroke='#444444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+		</svg>
+	);
+};
+
+export const CloseSVGIcon = props => (
+	<svg
+		viewBox='0 0 16 16'
+		fill='none'
+		xmlns='http://www.w3.org/2000/svg'
+		{...props}
+	>
+		<path
+			d='M13.3334 2.66663L2.66669 13.3333'
+			stroke='#444444'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+		<path
+			d='M2.66669 2.66663L13.3334 13.3333'
+			stroke='#444444'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+	</svg>
+);
+
+export const LocationPinSVG = props => (
+	<svg
+		xmlns='http://www.w3.org/2000/svg'
+		width='16'
+		height='16'
+		viewBox='0 0 16 16'
+		fill='none'
+		{...props}
+	>
+		<g clipPath='url(#clip0)'>
+			<path
+				d='M14 6.66663C14 11.3333 8 15.3333 8 15.3333C8 15.3333 2 11.3333 2 6.66663C2 5.07533 2.63214 3.5492 3.75736 2.42399C4.88258 1.29877 6.4087 0.666626 8 0.666626C9.5913 0.666626 11.1174 1.29877 12.2426 2.42399C13.3679 3.5492 14 5.07533 14 6.66663Z'
+				stroke='#444444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+			<path
+				d='M8 8.66663C9.10457 8.66663 10 7.7712 10 6.66663C10 5.56206 9.10457 4.66663 8 4.66663C6.89543 4.66663 6 5.56206 6 6.66663C6 7.7712 6.89543 8.66663 8 8.66663Z'
+				stroke='#444444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+		</g>
+		<defs>
+			<clipPath id='clip0'>
+				<rect width='16' height='16' fill='white' />
+			</clipPath>
+		</defs>
+	</svg>
+);
+
+export const CrossHairSvg = props => (
+	<svg
+		viewBox='0 0 25 24'
+		fill='none'
+		xmlns='http://www.w3.org/2000/svg'
+		{...props}
+	>
+		<path
+			d='M12.7673 22C18.2902 22 22.7673 17.5228 22.7673 12C22.7673 6.47715 18.2902 2 12.7673 2C7.24449 2 2.76733 6.47715 2.76733 12C2.76733 17.5228 7.24449 22 12.7673 22Z'
+			stroke='#444444'
+			strokeWidth='2'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+		<path
+			d='M22.7673 12H18.7673'
+			stroke='#444444'
+			strokeWidth='2'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+		<path
+			d='M6.76733 12H2.76733'
+			stroke='#444444'
+			strokeWidth='2'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+		<path
+			d='M12.7673 6V2'
+			stroke='#444444'
+			strokeWidth='2'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+		<path
+			d='M12.7673 22V18'
+			stroke='#444444'
+			strokeWidth='2'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+	</svg>
+);
+
+export const DigitalExperienceIcon = props => (
+	<svg
+		viewBox='0 0 24 24'
+		fill='none'
+		xmlns='http://www.w3.org/2000/svg'
+		{...props}
+	>
+		<path
+			d='M20 3H4C2.89543 3 2 3.89543 2 5V15C2 16.1046 2.89543 17 4 17H20C21.1046 17 22 16.1046 22 15V5C22 3.89543 21.1046 3 20 3Z'
+			stroke='#444444'
+			strokeWidth='2'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+		<path
+			d='M8 21H16'
+			stroke='#444444'
+			strokeWidth='2'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+		<path
+			d='M12 17V21'
+			stroke='#444444'
+			strokeWidth='2'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+	</svg>
+);
