@@ -3,9 +3,11 @@ import { Record } from 'immutable';
 class TicketDetails extends Record({
 	ticketDeliveryType: null,
 	url: null,
+	isFetching: null,
 }) {
 	public ticketDeliveryType: TicketDeliveryType;
 	public url: string;
+	public isFetching: boolean;
 
 	constructor(props) {
 		super(props);

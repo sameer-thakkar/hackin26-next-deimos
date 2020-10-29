@@ -48,8 +48,10 @@ export const getTicket = (state, id) => {
 	if (!booking) {
 		return null;
 	}
-	const { bookingResponse } = booking;
-	return state.getIn(['ticketStore', 'byId', `${bookingResponse.id}`]);
+	const {
+		bookingResponse: { id: itineraryId },
+	} = booking;
+	return state.getIn(['ticketStore', 'byId', `${itineraryId}`]);
 };
 
 export const getLanguageMap = state => {

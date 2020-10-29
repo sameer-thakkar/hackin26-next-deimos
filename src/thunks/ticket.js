@@ -3,11 +3,12 @@ import { error } from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 import fetch from 'Utils/fetchWrapper';
 import { notify } from 'Components/common/notify';
-import { receiveTickets } from 'Actions/ticket';
+import { receiveTickets, requestTickets } from 'Actions/ticket';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchTickets = ({ bookingId, secureId }) => dispatch => {
 	const url = `${getApiBaseUrl()}/api/v2/order/secure/${secureId}/tickets`;
+	dispatch(requestTickets({ bookingId }));
 	return fetch(url)
 		.then(response => response.json())
 		.then(ticketJson => {

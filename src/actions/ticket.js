@@ -1,9 +1,12 @@
-export const ticketActions = {
-	RECEIVE_TICKETS: 'RECEIVE_TICKETS',
-};
+import { ActionTypes } from 'Actions/actions';
 
 export const receiveTickets = ({ ticketJson, bookingId }) => ({
 	ticketJson,
 	bookingId,
-	type: ticketActions.RECEIVE_TICKETS,
+	type: ActionTypes.RECEIVE_TICKETS,
+});
+
+export const requestTickets = ({ bookingId }) => ({
+	bookingId,
+	type: ActionTypes.REQUEST_TICKETS,
 });

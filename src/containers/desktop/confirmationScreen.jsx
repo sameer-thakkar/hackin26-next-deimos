@@ -134,7 +134,7 @@ class ConfirmationPage extends React.Component {
 		}
 	}
 
-	componentDidUpdate() {
+	componentDidUpdate(prevProps) {
 		const {
 			booking,
 			orderStatusConfirmation,
@@ -150,10 +150,13 @@ class ConfirmationPage extends React.Component {
 			bookingResponse: { secureId, id: bookingId, status: bookingStatus },
 			stage,
 		} = booking;
+		const ticketUrl = tickets?.get('url');
+		const isFetchingTickets = tickets?.get('isFetching');
 		if (
 			getStatusText(orderStatusConfirmation, bookingStatus) ===
 				ORDER_STATUS_TYPES.COMPLETED &&
-			!tickets &&
+			!ticketUrl &&
+			!isFetchingTickets &&
 			!isCityExcludedFromViewingTickets(currentCityCode)
 		) {
 			fetchTickets({ secureId, bookingId });
