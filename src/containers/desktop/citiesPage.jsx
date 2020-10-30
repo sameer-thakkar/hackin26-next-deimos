@@ -333,7 +333,8 @@ class CitiesPage extends Component {
 										<SmallSearchIconSvg />
 									</SearchIcon>
 									<input
-										type='text'
+										type='search'
+										autoComplete='off'
 										className='city-search-input'
 										value={cityInputValue}
 										onChange={this.handleCitySearchInput}

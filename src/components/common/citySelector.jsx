@@ -364,7 +364,8 @@ class CitySelectorElements extends React.Component {
 			<CitySelectorWrapper className='city-selector-wrapper'>
 				<LocationPinSVG className={locationPinClass} />
 				<input
-					type='text'
+					type='search'
+					autoComplete='off'
 					value={cityInputValue}
 					onChange={this.handleCitySearchInput}
 					placeholder={cityInputPlaceholder}
