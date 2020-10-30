@@ -68,6 +68,13 @@ const CitySelectorWrapper = styled.div`
 			}
 		}
 	}
+
+	input[type='search']::-webkit-search-decoration,
+	input[type='search']::-webkit-search-cancel-button,
+	input[type='search']::-webkit-search-results-button,
+	input[type='search']::-webkit-search-results-decoration {
+		display: none;
+	}
 `;
 
 export const CitySearchResultsDropdown = styled.div`
@@ -365,7 +372,7 @@ class CitySelectorElements extends React.Component {
 				<LocationPinSVG className={locationPinClass} />
 				<input
 					type='search'
-					autocomplete='off'
+					autoComplete='off'
 					value={cityInputValue}
 					onChange={this.handleCitySearchInput}
 					placeholder={cityInputPlaceholder}
