@@ -271,7 +271,9 @@ class CitySelectorElements extends React.Component {
 					{cityCodeSearchResults &&
 						cityCodeSearchResults.map((code, index) => {
 							if (index >= numberOfResults) return;
-							const cityDetails = citiesMap.get(code);
+							const cityDetails =
+								citiesMap && citiesMap.get(code);
+							if (!cityDetails) return null;
 							const {
 								cityCode,
 								displayName,
