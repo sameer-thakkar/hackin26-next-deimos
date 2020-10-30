@@ -94,7 +94,7 @@ class ProductCardGrid extends React.PureComponent {
 						{prevOffset !== null && prevOffset >= 0 ? (
 							<Link
 								as={`${href}?${prevPageQueryPath}`}
-								href={`${pathname}?${prevPageQueryPath}`}
+								href={`${href}?${prevPageQueryPath}`}
 							>
 								<a className='block'>
 									<div className='show-more'>
@@ -106,7 +106,7 @@ class ProductCardGrid extends React.PureComponent {
 						{nextOffset !== null && nextOffset > 0 ? (
 							<Link
 								as={`${href}?${nextPageQueryPath}`}
-								href={`${pathname}?${nextPageQueryPath}`}
+								href={`${href}?${nextPageQueryPath}`}
 							>
 								<a className='block'>
 									<div className='show-more'>
