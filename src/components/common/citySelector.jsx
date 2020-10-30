@@ -365,7 +365,7 @@ class CitySelectorElements extends React.Component {
 				<LocationPinSVG className={locationPinClass} />
 				<input
 					type='search'
-					autoComplete='off'
+					autocomplete='off'
 					value={cityInputValue}
 					onChange={this.handleCitySearchInput}
 					placeholder={cityInputPlaceholder}

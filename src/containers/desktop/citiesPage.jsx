@@ -334,7 +334,7 @@ class CitiesPage extends Component {
 									</SearchIcon>
 									<input
 										type='search'
-										autoComplete='off'
+										autocomplete='off'
 										className='city-search-input'
 										value={cityInputValue}
 										onChange={this.handleCitySearchInput}
