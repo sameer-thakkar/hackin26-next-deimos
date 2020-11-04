@@ -122,13 +122,13 @@ const L2Booster = styled.div`
 	}
 `;
 
-const ProductTitleAnchor = styled.a`
+const ProductTitle = styled.h3`
 	grid-area: tour-name;
 	font-family: Avenir;
 	font-style: normal;
 	font-weight: 500;
-	font-size: 1.6em;
-	line-height: 1.25;
+	font-size: 1.6em !important;
+	line-height: 1.25 !important;
 `;
 
 const ProductRatingContainer = styled.div`
@@ -286,116 +286,137 @@ class ProductCardComponentElements extends React.Component {
 				<meta itemProp='url' content={productUrl} />
 				<meta itemProp='name' content={name} />
 				<meta itemProp='image' content={`https:${imageUrl}`} />
-				<CardContainer isAmp={amp} className='product-card'>
-					<RenderOneOf
-						positionalConditions={[
-							isSafetyDetailsExists(allTags),
-							isDigitalExperienceProductCard && duration,
-							hasFreeCancellation,
-						]}
+				<Link prefetch={false} href={productUrl} passHref>
+					<a
+						className='block'
+						onClick={this.handleClick}
+						target='_blank'
+						rel='noopener noreferrer'
 					>
-						<SafeFlag isProductCard />
-						<FloatingRibbon
-							string={duration}
-							iconSymbolID={'timer-clock'}
-						/>
-						<CancellationRibbon
-							hasFreeCancellation={hasFreeCancellation}
-						/>
-					</RenderOneOf>
-
-					<ProductImage>
-						<LazyImage
-							className='product-image'
-							alt={name}
-							url={imageUrl}
-							width={336}
-							height={210}
-							render={false}
-							layout={amp ? 'responsive' : null}
-						/>
-					</ProductImage>
-					<ProductContent hasL3Booster={promotionLabel}>
-						<L2Booster>
-							{cityName
-								? cityName
-								: truncateWithEllipsis({
-										text: primaryCategoryDisplayName,
-										limit: 25,
-								  })}
-						</L2Booster>
-						<Link prefetch={false} href={productUrl}>
-							<ProductTitleAnchor
-								className='product-title block'
-								onClick={this.handleClick}
+						<CardContainer isAmp={amp} className='product-card'>
+							<RenderOneOf
+								positionalConditions={[
+									isSafetyDetailsExists(allTags),
+									isDigitalExperienceProductCard && duration,
+									hasFreeCancellation,
+								]}
 							>
-								{truncateWithEllipsis({
-									text: name,
-									limit: 65,
-								})}
-							</ProductTitleAnchor>
-						</Link>
+								<SafeFlag isProductCard />
+								<FloatingRibbon
+									string={duration}
+									iconSymbolID={'timer-clock'}
+								/>
+								<CancellationRibbon
+									hasFreeCancellation={hasFreeCancellation}
+								/>
+							</RenderOneOf>
 
-						<Conditional if={promotionLabel}>
-							<L3Booster>
-								{truncateWithEllipsis({
-									text: promotionLabel || '',
-									limit: 25,
-								})}
-							</L3Booster>
-						</Conditional>
-						<ProductRatingContainer
-							className='product-review-wrapper'
-							{...(averageRating && {
-								itemProp: 'aggregateRating',
-								itemScope: true,
-								itemType: 'https://schema.org/AggregateRating',
-							})}
-						>
+							<ProductImage>
+								<LazyImage
+									className='product-image'
+									alt={name}
+									url={imageUrl}
+									width={336}
+									height={210}
+									render={false}
+									layout={amp ? 'responsive' : null}
+								/>
+							</ProductImage>
+							<ProductContent hasL3Booster={promotionLabel}>
+								<L2Booster>
+									{cityName
+										? cityName
+										: truncateWithEllipsis({
+												text: primaryCategoryDisplayName,
+												limit: 25,
+										  })}
+								</L2Booster>
+
+								<ProductTitle
+									className='product-title block'
+									onClick={this.handleClick}
+								>
+									{truncateWithEllipsis({
+										text: name,
+										limit: 65,
+									})}
+								</ProductTitle>
+
+								<Conditional if={promotionLabel}>
+									<L3Booster>
+										{truncateWithEllipsis({
+											text: promotionLabel || '',
+											limit: 25,
+										})}
+									</L3Booster>
+								</Conditional>
+								<ProductRatingContainer
+									className='product-review-wrapper'
+									{...(averageRating && {
+										itemProp: 'aggregateRating',
+										itemScope: true,
+										itemType:
+											'https://schema.org/AggregateRating',
+									})}
+								>
+									<Conditional
+										if={
+											cardType ===
+											PRODUCT_CARD_TYPES.REGULAR
+										}
+									>
+										<Ratings>
+											<div className='product-rating'>
+												<LSpan className='block'>
+													{averageRating
+														? averageRating.toFixed(
+																1,
+														  )
+														: strings.CMN_NEW}
+												</LSpan>
+												<StarSvg className='star-svg' />
+											</div>
+											<Conditional
+												if={
+													averageRating > 0 &&
+													reviewCount > 0
+												}
+											>
+												<Reviews>
+													<meta
+														itemProp='ratingCount'
+														content={reviewCount}
+													/>
+													(
+													{truncateNumber(
+														reviewCount,
+													)}
+													)
+												</Reviews>
+											</Conditional>
+										</Ratings>
+									</Conditional>
+								</ProductRatingContainer>
+								<PriceContainer>
+									<PriceBlock
+										listingPrice={listingPrice}
+										showSavings={true}
+										cashback={cashback}
+										hasDf={!!discountedFuturesListingPrice}
+									/>
+								</PriceContainer>
+							</ProductContent>
 							<Conditional
 								if={cardType === PRODUCT_CARD_TYPES.REGULAR}
 							>
-								<Ratings>
-									<div className='product-rating'>
-										<LSpan className='block'>
-											{averageRating
-												? averageRating.toFixed(1)
-												: strings.CMN_NEW}
-										</LSpan>
-										<StarSvg className='star-svg' />
-									</div>
-									<Conditional
-										if={
-											averageRating > 0 && reviewCount > 0
-										}
-									>
-										<Reviews>
-											<meta
-												itemProp='ratingCount'
-												content={reviewCount}
-											/>
-											({truncateNumber(reviewCount)})
-										</Reviews>
-									</Conditional>
-								</Ratings>
+								<WishlistHeart
+									productId={id}
+									className='wishlist-flag'
+								/>
 							</Conditional>
-						</ProductRatingContainer>
-						<PriceContainer>
-							<PriceBlock
-								listingPrice={listingPrice}
-								showSavings={true}
-								cashback={cashback}
-								hasDf={!!discountedFuturesListingPrice}
-							/>
-						</PriceContainer>
-					</ProductContent>
-					<Conditional if={cardType === PRODUCT_CARD_TYPES.REGULAR}>
-						<WishlistHeart
-							productId={id}
-							className='wishlist-flag'
-						/>
-					</Conditional>
-				</CardContainer>
+						</CardContainer>
+					</a>
+				</Link>
 			</ProductCard>
 		);
 	}
