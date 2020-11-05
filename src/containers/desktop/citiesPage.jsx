@@ -237,7 +237,9 @@ class CitiesPage extends Component {
 					{cityCodeSearchResults &&
 						cityCodeSearchResults.map((code, index) => {
 							if (index >= numberOfResults) return;
-							const cityDetails = citiesMap.get(code);
+							const cityDetails =
+								citiesMap && citiesMap.get(code);
+							if (!cityDetails) return null;
 							const {
 								cityCode,
 								displayName,
@@ -331,7 +333,8 @@ class CitiesPage extends Component {
 										<SmallSearchIconSvg />
 									</SearchIcon>
 									<input
-										type='text'
+										type='search'
+										autocomplete='off'
 										className='city-search-input'
 										value={cityInputValue}
 										onChange={this.handleCitySearchInput}

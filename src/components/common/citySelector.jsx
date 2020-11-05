@@ -271,7 +271,9 @@ class CitySelectorElements extends React.Component {
 					{cityCodeSearchResults &&
 						cityCodeSearchResults.map((code, index) => {
 							if (index >= numberOfResults) return;
-							const cityDetails = citiesMap.get(code);
+							const cityDetails =
+								citiesMap && citiesMap.get(code);
+							if (!cityDetails) return null;
 							const {
 								cityCode,
 								displayName,
@@ -362,7 +364,8 @@ class CitySelectorElements extends React.Component {
 			<CitySelectorWrapper className='city-selector-wrapper'>
 				<LocationPinSVG className={locationPinClass} />
 				<input
-					type='text'
+					type='search'
+					autoComplete='off'
 					value={cityInputValue}
 					onChange={this.handleCitySearchInput}
 					placeholder={cityInputPlaceholder}

@@ -285,7 +285,8 @@ class CitiesPageElements extends Component {
 							</SearchIcon>
 							<input
 								className={searchBoxWrapperClass}
-								type='text'
+								type='search'
+								autocomplete='off'
 								value={cityInputValue}
 								onChange={this.handleCitySearchInput}
 								placeholder={strings.CITY_DROPDOWN.DEFAULT_TEXT}
