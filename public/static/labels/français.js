@@ -694,12 +694,12 @@ export const FR = {
 			REFUND: {
 				INFO: {
 					TITLE:
-						'Préférez-vous un remboursement sur votre carte sans la remise de 25 % ?',
+						'Préférez-vous un remboursement sur votre carte sans la remise de 20 % ?',
 					DESC:
-						'Vos crédits Headout prévoient une remise de 25 % en plus de votre remboursement. ' +
+						'Vos crédits Headout prévoient une remise de 20 % en plus de votre remboursement. ' +
 						"Vous pouvez utiliser ces crédits pour n'importe quelle offre, n'importe où dans le monde, quand vous le souhaitez. " +
 						'Si vous choisissez de transférer le remboursement sur votre carte, vous perdrez cette remise. ' +
-						'En outre, le remboursement prendra plus de 7 jours ouvrables en fonction de votre carte ou de votre banque.',
+						'En outre, le remboursement prendra plus de 28 jours ouvrables en fonction de votre carte ou de votre banque.',
 					BUTTON: 'Remboursement sur votre carte.',
 				},
 				PROMPT: {
@@ -712,7 +712,7 @@ export const FR = {
 				CONFIRMED: {
 					TITLE: 'Remboursement sur votre carte confirmé.',
 					DESC:
-						'Nous avons procédé au remboursement de votre carte. Cette opération peut prendre 4 à 7 jours ouvrables, en fonction de votre processus de traitement des paiements et de votre banque.',
+						'Nous avons procédé au remboursement de votre carte. Cette opération peut prendre 18 à 20 jours ouvrables, en fonction de votre processus de traitement des paiements et de votre banque.',
 					BUTTON: 'Remboursement confirmé',
 				},
 			},

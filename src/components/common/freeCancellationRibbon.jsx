@@ -18,7 +18,7 @@ const CancellationRibbon = styled.div`
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	font-size: 1em;
 	text-transform: uppercase;
-	line-height: 0.7;
+	line-height: 0.8;
 	padding: 0.55em 0.8em;
 	border-radius: 0.2em;
 	color: ${colors.WHITE};

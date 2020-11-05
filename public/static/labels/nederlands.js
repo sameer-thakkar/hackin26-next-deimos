@@ -703,12 +703,12 @@ export const NL = {
 			REFUND: {
 				INFO: {
 					TITLE:
-						'Liever een terugbetaling op je kaart zonder de bonus van 25%?',
+						'Liever een terugbetaling op je kaart zonder de bonus van 20%?',
 					DESC:
-						'Je Headout-credits bevatten een bonus van 25% bovenop je terugbetaling. ' +
+						'Je Headout-credits bevatten een bonus van 20% bovenop je terugbetaling. ' +
 						'Je kunt deze credits gebruiken voor elke ervaring waar ook ter wereld, wanneer je maar wilt. ' +
 						'Als je ervoor kiest om de terugbetaling op je kaart te storten, verlies je deze bonus. ' +
-						'Bovendien duurt de terugbetaling 7+ werkdagen, afhankelijk van je kaart of bank.',
+						'Bovendien duurt de terugbetaling 28 werkdagen, afhankelijk van je kaart of bank.',
 					BUTTON: 'Restitutie op kaart',
 				},
 				PROMPT: {
@@ -721,7 +721,7 @@ export const NL = {
 				CONFIRMED: {
 					TITLE: 'Terugbetaling op kaart bevestigd',
 					DESC:
-						'We hebben een teruggave op uw kaart uitgevoerd. Dit duurt 4-7 werkdagen, afhankelijk van uw kaartproces en uw bank.',
+						'We hebben een teruggave op uw kaart uitgevoerd. Dit duurt 18-20 werkdagen, afhankelijk van uw kaartproces en uw bank.',
 					BUTTON: 'Restitutie bevestigd',
 				},
 			},

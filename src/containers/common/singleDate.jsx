@@ -44,7 +44,7 @@ class SingleDateElem extends React.Component {
 			? getLocalTimezoneSuffix()
 			: '';
 		return this.isSingleTimeProduct()
-			? dateTime.format('ddd, D MMM YYYY, h:mm A [${timezone}]')
+			? dateTime.format(`ddd, D MMM YYYY, h:mm A [${timezone}]`)
 			: dateTime.format('ddd, D MMM YYYY');
 	}
 

@@ -702,7 +702,7 @@ export const ES = {
 					'Si eliges un reembolso en Créditos Headout, este incluye una bonificación del 25% además del monto de tu reembolso. ' +
 					'Puedes utilizar estos créditos para reservar cualquier experiencia, en cualquier lugar del mundo, cuando tú quieras. ' +
 					'Si eliges un reembolso a tu tarjeta, perderás esta bonificación. ' +
-					'Asimismo, el reembolso tardará más de 7 días hábiles dependiendo de tu tarjeta o banco emisor. ',
+					'Asimismo, el reembolso tardará más de 28 días hábiles dependiendo de tu tarjeta o banco emisor. ',
 				BUTTON: 'Reembolsar a tarjeta',
 			},
 			PROMPT: {
@@ -715,7 +715,7 @@ export const ES = {
 			CONFIRMED: {
 				TITLE: 'El reembolso a tu tarjeta ha sido confirmado.',
 				DESC:
-					'Hemos iniciado el proceso de reembolso a tu tarjeta. Esto tomará de 4 a 7 días hábiles dependiendo del proceso de tu tarjeta y del banco emisor.',
+					'Hemos iniciado el proceso de reembolso a tu tarjeta. Esto tomará de 18 a 20 días hábiles dependiendo del proceso de tu tarjeta y del banco emisor.',
 				BUTTON: 'Reembolso confirmado',
 			},
 		},
