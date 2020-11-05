@@ -74,8 +74,7 @@ const renderVerticalCityCard = ({
 }) =>
 	cityCodes &&
 	cityCodes.map(code => {
-		const cityDetails = citiesMap && citiesMap.get(code);
-		if (!cityDetails) return null;
+		const cityDetails = citiesMap.get(code);
 		const {
 			cityCode,
 			displayName,

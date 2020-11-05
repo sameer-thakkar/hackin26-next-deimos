@@ -225,20 +225,22 @@ class HeaderElements extends React.Component {
 			)
 			.slice(0, numCategories)
 			.map(item => (
-				<a
-					href={getCategoryUrl({
+				<Link
+					href={`/[lang]/category/[id]/?id=${item.get(
+						'id',
+					)}&lang=${paramLang}`}
+					as={getCategoryUrl({
 						category: item,
 						paramLang,
 					})}
 					key={item.get('id')}
-					className={'header-element-wrapper block'}
 				>
-					<div>
+					<a className={'header-element-wrapper block'}>
 						<div className='header-element'>
 							<span>{item.get('displayName')}</span>
 						</div>
-					</div>
-				</a>
+					</a>
+				</Link>
 			));
 	};
 
