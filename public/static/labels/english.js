@@ -837,7 +837,7 @@ export const EN = {
 	CMN_LOADING: 'Loading ... ',
 	CMN_UNAVAILABLE: 'Unavailable',
 	CMN_FROM: 'from',
-	CMN_SAVE_UPTO_PERCENT: 'Save upto {0}%',
+	CMN_SAVE_UPTO_PERCENT: 'Save up to {0}%',
 	CMN_MORE: 'More',
 	CMN_NOW: 'Now',
 	CMN_NOTE: 'NOTE:',

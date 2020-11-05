@@ -44,7 +44,12 @@ class ProductCardInfiniteScroll extends React.PureComponent {
 	mapProductIdToProps = (productId, index) => {
 		const { showCityName, imagesInView } = this.props;
 		const renderImageInServer = index < (imagesInView || 0);
-		return { id: productId, showCityName, renderImageInServer };
+		return {
+			id: productId,
+			showCityName,
+			renderImageInServer,
+			fullWidthCard: true,
+		};
 	};
 
 	loadMore = () => {

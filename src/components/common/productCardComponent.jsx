@@ -140,10 +140,9 @@ const ProductRatingContainer = styled.div`
 		font-style: normal;
 		font-weight: 500;
 		font-size: 1.2rem;
-		line-height: 1.2rem;
+		line-height: 1rem;
 	}
 	svg {
-		margin: auto;
 		height: 0.9em;
 		width: 0.9em;
 		fill: ${colors.JOY_MUSTARD};
@@ -154,7 +153,7 @@ const Ratings = styled.div`
 	display: grid;
 	grid-template-columns: auto auto;
 	grid-column-gap: 0.4em;
-	align-items: center;
+	align-items: start;
 	.product-rating {
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
@@ -173,7 +172,7 @@ const Reviews = styled.div`
 	letter-spacing: 0.05em;
 	text-transform: uppercase;
 	font-size: 1.1em;
-	color: ${colors.GREY['75']};
+	color: ${colors.GREY['66']};
 	line-height: 1;
 `;
 
@@ -191,6 +190,7 @@ const L3Booster = styled.div`
 const PriceContainer = styled.div`
 	margin-top: 0.8em;
 	grid-area: tour-price;
+	color: ${colors.GREY['66']};
 `;
 
 class ProductCardComponentElements extends React.Component {
@@ -234,6 +234,7 @@ class ProductCardComponentElements extends React.Component {
 			className = '',
 			amp,
 			cardType,
+			fullWidthCard,
 		} = this.props;
 		const cityName =
 			city && this.props.showCityName ? city.get('displayName') : '';
@@ -328,7 +329,7 @@ class ProductCardComponentElements extends React.Component {
 										? cityName
 										: truncateWithEllipsis({
 												text: primaryCategoryDisplayName,
-												limit: 25,
+												limit: fullWidthCard ? 40 : 25,
 										  })}
 								</L2Booster>
 
@@ -338,7 +339,7 @@ class ProductCardComponentElements extends React.Component {
 								>
 									{truncateWithEllipsis({
 										text: name,
-										limit: 65,
+										limit: fullWidthCard ? 85 : 65,
 									})}
 								</ProductTitle>
 
@@ -346,7 +347,7 @@ class ProductCardComponentElements extends React.Component {
 									<L3Booster>
 										{truncateWithEllipsis({
 											text: promotionLabel || '',
-											limit: 25,
+											limit: fullWidthCard ? 50 : 30,
 										})}
 									</L3Booster>
 								</Conditional>
