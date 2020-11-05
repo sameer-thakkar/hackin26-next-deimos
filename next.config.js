@@ -55,6 +55,20 @@ const withLess = (nextConfig = {}) => {
 		},
 	});
 };
+
+/**
+ * Match initial string, for reference refer to https://docs.google.com/spreadsheets/d/1kUTIfsdrPP2QSahZR0iwWFgecDqgD0lvOdeSKQw5X_Y/edit#gid=0
+ * Rewrite url uses path-to-regex. This is
+ */
+const redirectRules = [
+	{
+		source:
+			'/post-covid19-travelling-to-:redirected_country(france|germany|italy|malaysia|singapore|spain|thailand|turkey|united-kingdom|united-states-of-america)/',
+		destination: '/covid-travel-restrictions/:redirected_country',
+		permanent: true,
+	},
+];
+
 /**
  * Match initial string, for reference refer to https://docs.google.com/spreadsheets/d/1kUTIfsdrPP2QSahZR0iwWFgecDqgD0lvOdeSKQw5X_Y/edit#gid=0
  * Rewrite url uses path-to-regex. This is
@@ -62,8 +76,7 @@ const withLess = (nextConfig = {}) => {
 const rewriteRules = [
 	// experience page
 	// Weird bug with nextJS. asPath with nested url is not accurate.
-	// Leading in infinite redirection. Accurate not present in ctx object :/.
-	// We had to add slug even when it's not required
+	// Leading in infinite redirection. Accurate query lang is not present in ctx object :/.
 	{
 		source: '/:lang/:slug/(.*)e-:id(\\d+)/',
 		destination: '/:lang/tour/:id',
@@ -77,6 +90,26 @@ const rewriteRules = [
 	// cities page
 	{ source: '/:lang/(.*)city-:city/', destination: '/:lang/cities/:city' },
 	{ source: '/(.*)city-:city/', destination: '/en/cities/:city' },
+	// covid travel tracker
+	{
+		source: '/covid-travel-restrictions/',
+		destination: 'https://travel-tracker.netlify.app/',
+	},
+	// Enable multimatch https://github.com/vercel/next.js/blob/master/errors/invalid-multi-match.md
+	{
+		source: '/covid-travel-restrictions/:path*',
+		destination: 'https://travel-tracker.netlify.app/:path*',
+	},
+	// Bug :- Multimatch should cover this but one next level path is not being rewrite
+	// eg : /covid-travel-restrictions/../../.js is working fine but not /covid-travel-restrictions/spain
+	{
+		source: '/covid-travel-restrictions/:country/',
+		destination: 'https://travel-tracker.netlify.app/:country/',
+	},
+	{
+		source: '/post-covid19-travelling-to-:country/',
+		destination: '/post-covid-attraction-tracker/:country',
+	},
 ];
 
 module.exports = withBundleAnalyzer(
@@ -87,6 +120,9 @@ module.exports = withBundleAnalyzer(
 					inlineImageLimit: 0,
 					rewrites: async () => {
 						return rewriteRules;
+					},
+					redirects: async () => {
+						return redirectRules;
 					},
 					trailingSlash: true,
 					future: {

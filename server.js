@@ -67,13 +67,6 @@ app.prepare().then(() => {
 		});
 	});
 
-	server.get(/\/post-covid19-travelling-to-(.*)/, (req, res) => {
-		app.render(req, res, `/post-covid19-travelling-to-country`, {
-			...req.query,
-			country: req.params['0'],
-		});
-	});
-
 	server.all('*', (req, res) => {
 		return handle(req, res);
 	});
