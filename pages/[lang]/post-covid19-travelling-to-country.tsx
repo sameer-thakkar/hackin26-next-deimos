@@ -1,2 +1,2 @@
-import PostCovidCountryTravelPage from '../post-covid19-travelling-to-country';
+import PostCovidCountryTravelPage from '../post-covid-attraction-tracker/[country]';
 export default PostCovidCountryTravelPage;
