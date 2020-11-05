@@ -682,12 +682,12 @@ export const DE = {
 			REFUND: {
 				INFO: {
 					TITLE:
-						'Möchten Sie lieber eine Rückerstattung auf Ihre Karte ohne den Bonus von 25 % erhalten?',
+						'Möchten Sie lieber eine Rückerstattung auf Ihre Karte ohne den Bonus von 20 % erhalten?',
 					DESC:
-						'Ihre Headout Credits enthalten zusätzlich zur Rückerstattung einen Bonus von 25 %. ' +
+						'Ihre Headout Credits enthalten zusätzlich zur Rückerstattung einen Bonus von 20 %. ' +
 						'Sie können diese Credits für jedes Erlebnis auf der ganzen Welt verwenden, wann immer Sie möchten. ' +
 						'Wenn Sie sich für eine Rückerstattung auf Ihre Karte entscheiden, verlieren Sie den Bonus. ' +
-						'Des Weiteren dauert die Rückerstattung je nach Karte oder Bank mehr als 7 Werktage.',
+						'Des Weiteren dauert die Rückerstattung je nach Karte oder Bank mehr als 28 Werktage.',
 					BUTTON: 'Kartenrückerstattung',
 				},
 				PROMPT: {
@@ -700,7 +700,7 @@ export const DE = {
 				CONFIRMED: {
 					TITLE: 'Kartenrückerstattung bestätigt',
 					DESC:
-						'Wir haben eine Rückerstattung auf Ihre Karte veranlasst. Diese erfolgt je nach Kartenabwicklung und Bankunternehmen innerhalb von 4 bis 7 Werktagen.',
+						'Wir haben eine Rückerstattung auf Ihre Karte veranlasst. Diese erfolgt je nach Kartenabwicklung und Bankunternehmen innerhalb von 18 bis 20 Werktagen.',
 					BUTTON: 'Rückerstattung bestätigt',
 				},
 			},

@@ -678,12 +678,12 @@ export const IT = {
 			REFUND: {
 				INFO: {
 					TITLE:
-						'Preferisci un rimborso sulla tua carta senza approfittare di un bonus del 25%?',
+						'Preferisci un rimborso sulla tua carta senza approfittare di un bonus del 20%?',
 					DESC:
-						'I tuoi crediti Headout includeranno un bonus del 25% in aggiunta al tuo rimborso. ' +
+						'I tuoi crediti Headout includeranno un bonus del 20% in aggiunta al tuo rimborso. ' +
 						'Puoi utilizzare questi crediti per prenotare esperienze in ogni parte del mondo in qualsiasi momento. ' +
 						"Se scegli di richiedere un rimborso su carta di credito, perderai l'occasione di approfittare di questo bonus. " +
-						'Inoltre, il rimborso su carta potrebbe richiedere più di 7 giorni lavorativi, a seconda della carta o della banca che elaborerà la transazione.',
+						'Inoltre, il rimborso su carta potrebbe richiedere più di 28 giorni lavorativi, a seconda della carta o della banca che elaborerà la transazione.',
 					BUTTON: 'Effettua il Rimborso su Carta',
 				},
 				PROMPT: {
@@ -696,7 +696,7 @@ export const IT = {
 				CONFIRMED: {
 					TITLE: 'Rimborso su Carta Confermato',
 					DESC:
-						'Abbiamo avviato un processo di rimborso sulla tua carta. Questa transazione richiederà dai 4 ai 7 giorni lavorativi a seconda delle misure legali previste dalla tua carta e dalla tua banca.',
+						'Abbiamo avviato un processo di rimborso sulla tua carta. Questa transazione richiederà dai 18 ai 20 giorni lavorativi a seconda delle misure legali previste dalla tua carta e dalla tua banca.',
 					BUTTON: 'Rimborso Confermato',
 				},
 			},

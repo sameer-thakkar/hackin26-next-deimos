@@ -673,12 +673,12 @@ export const PT = {
 			REFUND: {
 				INFO: {
 					TITLE:
-						'Prefere um reembolso em seu cartão sem o bônus de 25%?',
+						'Prefere um reembolso em seu cartão sem o bônus de 20%?',
 					DESC:
-						'Seus créditos Headout incluem um bônus de 25% além do total já reembolsado em créditos. ' +
+						'Seus créditos Headout incluem um bônus de 20% além do total já reembolsado em créditos. ' +
 						'Você pode usá-los para reservar qualquer experiência em qualquer parte do mundo, quando quiser. ' +
 						'Se preferir receber o reembolso em seu cartão, você não receberá o bônus. ' +
-						'Além disso, o reembolso levará mais de 7 dias úteis, a depender do seu cartão ou banco.',
+						'Além disso, o reembolso levará mais de 28 dias úteis, a depender do seu cartão ou banco.',
 					BUTTON: 'Reembolsar para o cartão',
 				},
 				PROMPT: {
@@ -690,7 +690,7 @@ export const PT = {
 				CONFIRMED: {
 					TITLE: 'Reembolso para o cartão confirmado',
 					DESC:
-						'Iniciamos o reembolso para o seu cartão. O reembolso levará de 4 a 7 dias úteis, a depender do seu cartão e banco.',
+						'Iniciamos o reembolso para o seu cartão. O reembolso levará de 18 a 20 dias úteis, a depender do seu cartão e banco.',
 					BUTTON: 'Reembolso Confirmado',
 				},
 			},

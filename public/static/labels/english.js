@@ -688,12 +688,12 @@ export const EN = {
 			REFUND: {
 				INFO: {
 					TITLE:
-						'Prefer a refund to your card without the 25% bonus?',
+						'Prefer a refund to your card without the 20% bonus?',
 					DESC:
-						'Your Headout credits include a 25% bonus on top of your refund. ' +
+						'Your Headout credits include a 20% bonus on top of your refund. ' +
 						'You can use these credits for any experience anywhere in the world whenever you want. ' +
 						"If you choose to take the refund to your card, you'll lose this bonus. " +
-						'Additionally, the refund will take 7+ business days depending on your card or bank.',
+						'Additionally, the refund will up to 4 weeks depending on your card or bank.',
 					BUTTON: 'Refund to Card',
 				},
 				PROMPT: {
