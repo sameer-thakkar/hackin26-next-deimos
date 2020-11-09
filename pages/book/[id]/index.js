@@ -2,18 +2,15 @@
 import React from 'react';
 import { fromJS } from 'immutable';
 import cookie from 'nookies';
-
 /* Components/Containers */
 import BookingFlowData from 'Containers/common/bookingFlowData';
 import BookingFlowRoute from 'Containers/common/bookingFlowRoute';
-
 /* Constants */
 import {
 	BOOKING_FLOW_TYPE,
 	INITIAL_INVENTORY_DATE_RANGE,
 	PAGE_TYPE,
 } from 'Constants/constants';
-
 /* Redux Store/Thunks/Actions */
 import { fetchCities } from 'Thunks/city';
 import { fetchProduct } from 'Thunks/product';
@@ -33,19 +30,41 @@ import {
 	setProductTypeAsDiscountedFuture,
 	setProductTypeAsSingleVariantDiscountedFuture,
 } from 'Actions/discountedFutures';
-
+import { productList } from 'Reducers/productList';
+import { productStore, similarProductStore } from 'Reducers/product';
+import { fetchingStatus } from 'Reducers/fetch';
+import { bookings, checkoutExtraInformation, seatSVGs } from 'Reducers/booking';
+import { paymentCard } from 'Reducers/paymentCard';
+import {
+	orderDetails,
+	orderStatus,
+	orderStatusConfirmation,
+} from 'Reducers/orderStatus';
+import { paymentGatewayStore } from 'Reducers/paymentGateway';
+import { ticketStore } from 'Reducers/ticket';
+import { pricingStore } from 'Reducers/pricing';
+import { slotsStore } from 'Reducers/slots';
+import { applePayStore } from 'Reducers/applePay';
+import { thunkErrorStore } from 'Reducers/thunkErrors';
+import { ugcUploads } from 'Reducers/ugcUploads';
+import { userGeoLocation } from 'Reducers/userGeoLocation';
+import { selectedSeatsValidationDetails } from 'Reducers/selectedSeatsValidation';
+import { discountedFutures } from 'Reducers/discountedFutures';
+import { creditsDiscountedSlabs } from 'Reducers/creditsDiscountedSlabs';
+import { injectReducers, withReducers } from 'Store/injectReducers';
 /* Utilities */
 import {
+	getBooking,
+	getPricing,
 	getProduct,
 	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
-	getPricing,
-	getBooking,
 } from 'Utils/stateUtils';
 import {
 	getCouponCodeFromUrl,
 	getCurrentUrl,
 	getDateFromUrl,
 	getDiscountedFuturesBoolFromUrl,
+	getErrorMessageFromUrl,
 	getLocationObjectFromRouter,
 	getPaxFromUrl,
 	getSanitizedPaxQuery,
@@ -53,28 +72,27 @@ import {
 	getTimeFromUrl,
 	getVariantFromUrl,
 	isNumericProductId,
-	getErrorMessageFromUrl,
 } from 'Utils/urlUtils';
 import {
+	getProductMetaDescription,
 	getProductPageTitle,
 	getURLSlugForEntity,
-	getProductMetaDescription,
 } from 'Utils/productUtils';
 import {
+	getCorrectRouteToBookingFlow,
+	getDiscountedFuturesTours,
 	getFirstAvailableTimeAcrossVariants,
+	getFirstAvailableTimeInVariant,
 	getFlowType,
 	getValidPax,
 	hasValidDate,
 	hasValidPax,
-	hasValidTime,
-	hasValidVariantUnderTime,
-	getCorrectRouteToBookingFlow,
-	hasValidSourcePiid,
-	hasValidVariant,
-	hasValidTimeUnderVariant,
-	getFirstAvailableTimeInVariant,
-	getDiscountedFuturesTours,
 	hasValidPricingInLimitedInventoryData,
+	hasValidSourcePiid,
+	hasValidTime,
+	hasValidTimeUnderVariant,
+	hasValidVariant,
+	hasValidVariantUnderTime,
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { takeOutKeys } from 'Utils/gen';
@@ -121,6 +139,9 @@ BookingFlow.getInitialProps = async ctx => {
 	if (!isNumericProductId(id)) {
 		renderError(res, 404);
 	}
+
+	injectReducers(store, reducers);
+
 	let isDigitalExperienceCity;
 	/*
 	 *
@@ -597,4 +618,29 @@ BookingFlow.getInitialProps = async ctx => {
 	};
 };
 
-export default BookingFlow;
+const reducers = {
+	productStore,
+	productList,
+	bookings,
+	paymentCard,
+	seatSVGs,
+	fetchingStatus,
+	similarProductStore,
+	orderStatus,
+	orderDetails,
+	orderStatusConfirmation,
+	paymentGatewayDetails: paymentGatewayStore,
+	ticketStore,
+	pricingStore,
+	slotsStore,
+	applePayStore,
+	checkoutExtraInformation,
+	thunkErrorStore,
+	ugcUploads,
+	userGeoLocation,
+	selectedSeatsValidationDetails,
+	discountedFutures,
+	creditsDiscountedSlabs,
+};
+
+export default withReducers(BookingFlow, reducers);

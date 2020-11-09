@@ -18,6 +18,10 @@ import {
 import { changePage } from 'Actions/page';
 import { changeCity } from 'Actions/city';
 import { fetchCities } from 'Thunks/city';
+import { searchResults } from 'Reducers/search';
+import { categoryStore, subCategories } from 'Reducers/category';
+import { productStore } from 'Reducers/product';
+import { injectReducers, withReducers } from 'Store/injectReducers';
 
 const SearchListPageElements = props => {
 	return PlatformUtils.isDesktop() ? (
@@ -41,6 +45,7 @@ SearchListPageElements.getInitialProps = async ({
 		search: asPath.indexOf('?') !== -1 ? `?${asPath.split('?')[1]}` : '',
 		asPath,
 	};
+	injectReducers(store, reducers);
 	const cityCode =
 		getApiString(c || '') || getCurrentCityCode(store.getState()) || '';
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
@@ -79,4 +84,11 @@ SearchListPageElements.getInitialProps = async ({
 	};
 };
 
-export default SearchListPageElements;
+const reducers = {
+	searchResults,
+	categoryStore,
+	subCategories,
+	productStore,
+};
+
+export default withReducers(SearchListPageElements, reducers);

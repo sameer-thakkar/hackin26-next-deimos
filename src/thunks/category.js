@@ -43,7 +43,6 @@ export const fetchCategoriesByCityCodeWithDepth = ({
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
 	})}/api/v1/category/top/list-by/city/${cityCode}?depth=${depth}${langParam}`;
-	if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 	dispatch(requestCategories({ cityCodes: [cityCode] }));
 
 	return fetch(url)

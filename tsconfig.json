@@ -13,6 +13,7 @@
 			"Hooks/*": ["src/hooks/*"],
 			"Static/*": ["public/static/*"],
 			"Server/*": ["src/server/*"],
+			"Store/*": ["src/store/*"],
 			"Client/*": ["src/client/*"],
 			"Components/*": ["src/components/*"],
 			"Containers/*": ["src/containers/*"],

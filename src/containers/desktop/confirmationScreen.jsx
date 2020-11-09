@@ -74,6 +74,28 @@ import {
 import { getLocalTimezone } from 'Utils/dateUtils';
 
 import { HandpickedTagSvg } from 'Assets/svg/product';
+import { withReducers } from 'Store/injectReducers';
+import { productStore, similarProductStore } from 'Reducers/product';
+import { productList } from 'Reducers/productList';
+import { bookings, checkoutExtraInformation, seatSVGs } from 'Reducers/booking';
+import { paymentCard } from 'Reducers/paymentCard';
+import { fetchingStatus } from 'Reducers/fetch';
+import {
+	orderDetails,
+	orderStatus,
+	orderStatusConfirmation,
+} from 'Reducers/orderStatus';
+import { paymentGatewayStore } from 'Reducers/paymentGateway';
+import { ticketStore } from 'Reducers/ticket';
+import { pricingStore } from 'Reducers/pricing';
+import { slotsStore } from 'Reducers/slots';
+import { applePayStore } from 'Reducers/applePay';
+import { thunkErrorStore } from 'Reducers/thunkErrors';
+import { ugcUploads } from 'Reducers/ugcUploads';
+import { userGeoLocation } from 'Reducers/userGeoLocation';
+import { selectedSeatsValidationDetails } from 'Reducers/selectedSeatsValidation';
+import { discountedFutures } from 'Reducers/discountedFutures';
+import { creditsDiscountedSlabs } from 'Reducers/creditsDiscountedSlabs';
 
 const VoucherAndFreeTourWrapper = styled.div`
 	position: relative;
@@ -564,8 +586,38 @@ class ConfirmationPage extends React.Component {
 	}
 }
 
-const ConfirmationScreen = withCookies(
-	withRouter(connect(mapStateToProps, mapDispatchToProps)(ConfirmationPage)),
+const reducers = {
+	productStore,
+	productList,
+	bookings,
+	paymentCard,
+	seatSVGs,
+	fetchingStatus,
+	similarProductStore,
+	orderStatus,
+	orderDetails,
+	orderStatusConfirmation,
+	paymentGatewayDetails: paymentGatewayStore,
+	ticketStore,
+	pricingStore,
+	slotsStore,
+	applePayStore,
+	checkoutExtraInformation,
+	thunkErrorStore,
+	ugcUploads,
+	userGeoLocation,
+	selectedSeatsValidationDetails,
+	discountedFutures,
+	creditsDiscountedSlabs,
+};
+
+const ConfirmationScreen = withReducers(
+	withCookies(
+		withRouter(
+			connect(mapStateToProps, mapDispatchToProps)(ConfirmationPage),
+		),
+	),
+	reducers,
 );
 
 export default ConfirmationScreen;

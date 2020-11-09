@@ -11,6 +11,9 @@ import { hasValidCurrencyCode } from 'Utils/bookingFlowUtils';
 import { fetchCreditsDiscountedSlabs } from 'Thunks/creditsDiscountedSlabs';
 import { changeCurrency } from 'Actions/currency';
 import { fetchCategoriesByIds } from 'Thunks/category';
+import { categoryStore, subCategories } from 'Reducers/category';
+import { creditsDiscountedSlabs } from 'Reducers/creditsDiscountedSlabs';
+import { injectReducers, withReducers } from 'Store/injectReducers';
 /* Constants */
 import { BUY_CREDITS_CATEGORIES_IDS } from 'Constants/constants';
 
@@ -23,6 +26,7 @@ const PurchaseAndGiftCredits = props => {
 };
 
 PurchaseAndGiftCredits.getInitialProps = async ({ store, req, query }) => {
+	injectReducers(store, reducers);
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const { currency: currencyFromUrl, lang } = query;
 	if (hasValidCurrencyCode(currencyFromUrl)) {
@@ -52,4 +56,10 @@ PurchaseAndGiftCredits.getInitialProps = async ({ store, req, query }) => {
 	};
 };
 
-export default PurchaseAndGiftCredits;
+const reducers = {
+	categoryStore,
+	subCategories,
+	creditsDiscountedSlabs,
+};
+
+export default withReducers(PurchaseAndGiftCredits, reducers);

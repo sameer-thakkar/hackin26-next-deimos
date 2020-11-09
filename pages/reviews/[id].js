@@ -14,6 +14,7 @@ import {
 	getLocationObjectFromRouter,
 } from 'Utils/urlUtils';
 import { log } from 'Utils/logUtils';
+import { redirectTo } from 'Utils/redirectUtils';
 /* Redux Store/Thunks */
 import { changeCity } from 'Actions/city';
 import { fetchCities } from 'Thunks/city';
@@ -21,7 +22,11 @@ import { fetchProduct } from 'Thunks/product';
 import { fetchReviewsByTgid } from 'Thunks/review';
 import { changePage } from 'Actions/page';
 import { renderError } from 'Server/errors';
-import { redirectTo } from 'Utils/redirectUtils';
+import { productStore } from 'Reducers/product';
+import { reviewStore } from 'Reducers/review';
+import { pricingStore } from 'Reducers/pricing';
+import { discountedFutures } from 'Reducers/discountedFutures';
+import { injectReducers, withReducers } from 'Store/injectReducers';
 
 const ReviewsPageElements = props => {
 	return PlatformUtils.isDesktop() ? (
@@ -49,6 +54,8 @@ ReviewsPageElements.getInitialProps = async ({
 		getMetaDescription,
 	} = serverFunctions;
 
+	injectReducers(store, reducers);
+
 	/* PrePush Server Functions */
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const url = `${location.href}${location.search}`;
@@ -62,7 +69,8 @@ ReviewsPageElements.getInitialProps = async ({
 		.then(json => {
 			const { city, url: sanitizedUrl } = json;
 			store.dispatch(changeCity({ cityCode: city.code }));
-			const langPrefix = lang && lang !== 'EN' ? `/${lang.toLowerCase()}` : '';
+			const langPrefix =
+				lang && lang !== 'EN' ? `/${lang.toLowerCase()}` : '';
 			const computedUrl = `${langPrefix}${sanitizedUrl}/${location.search}`.replace(
 				'/tour/',
 				'/reviews/',
@@ -102,4 +110,11 @@ ReviewsPageElements.getInitialProps = async ({
 	};
 };
 
-export default ReviewsPageElements;
+const reducers = {
+	productStore,
+	reviewStore,
+	pricingStore,
+	discountedFutures,
+};
+
+export default withReducers(ReviewsPageElements, reducers);

@@ -1,15 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
 import dynamic from 'next/dynamic';
-
-/* Components/Containers */
-const ProductPageDesktop = dynamic(() =>
-	import('Containers/desktop/productPage'),
-);
-const ProductPageMobile = dynamic(() =>
-	import('Containers/mobile/productPage'),
-);
-
 import cookie from 'nookies';
 import { fromJS } from 'immutable';
 import ProductPageBase, {
@@ -19,12 +10,12 @@ import embedStructuredData from 'Components/common/embedStructuredData';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
-	getSiteMapMetaData,
-	getProductPageTitle,
-	getURLSlugForEntity,
 	getProductMetaDescription,
-	isNoIndex as isNoIndexfromProductUtils,
 	getProductMetaTags,
+	getProductPageTitle,
+	getSiteMapMetaData,
+	getURLSlugForEntity,
+	isNoIndex as isNoIndexfromProductUtils,
 } from 'Utils/productUtils';
 import {
 	getApiCDNBaseUrl,
@@ -51,8 +42,21 @@ import {
 } from 'Thunks/review';
 import { fetchCities } from 'Thunks/city';
 import { changeCity } from 'Actions/city';
+import { productStore, similarProductStore } from 'Reducers/product';
+import { pricingStore } from 'Reducers/pricing';
+import { discountedFutures } from 'Reducers/discountedFutures';
+import { reviewStore } from 'Reducers/review';
+import { bookings } from 'Reducers/booking';
+import { injectReducers, withReducers } from 'Store/injectReducers';
 /* Constants */
 import { PAGE_TYPE, TOUR_TYPE } from 'Constants/constants';
+/* Components/Containers */
+const ProductPageDesktop = dynamic(() =>
+	import('Containers/desktop/productPage'),
+);
+const ProductPageMobile = dynamic(() =>
+	import('Containers/mobile/productPage'),
+);
 
 class ProductPageElements extends ProductPageBase {
 	componentDidMount() {
@@ -100,6 +104,9 @@ ProductPageElements.getInitialProps = async ctx => {
 		return renderError(res, 404);
 	}
 	const apiLang = getApiString(lang);
+
+	injectReducers(store, reducers);
+
 	/* PrePush Server Functions */
 	try {
 		await fetch(
@@ -217,7 +224,19 @@ ProductPageElements.getInitialProps = async ctx => {
 	};
 };
 
-const ProductPage = connectProductPage(ProductPageElements);
+const reducers = {
+	productStore,
+	similarProductStore,
+	pricingStore,
+	discountedFutures,
+	reviewStore,
+	bookings,
+};
+
+const ProductPage = withReducers(
+	connectProductPage(ProductPageElements),
+	reducers,
+);
 
 export const config = { amp: 'hybrid' };
 

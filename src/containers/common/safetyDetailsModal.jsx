@@ -33,6 +33,9 @@ import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 
 import { LightCancelIconSvg } from 'Assets/svg/feedPage';
+import { withReducers } from 'Store/injectReducers';
+import { safetyDetails } from 'Reducers/safetyDetails';
+import { bookings } from 'Reducers/booking';
 
 const SafetyDetailsModalContainer = styled.div`
 	position: relative;
@@ -334,8 +337,16 @@ const mapDispatchToProps = {
 	closeSafetyDetailsModal,
 };
 
+const reducers = {
+	safetyDetails,
+	bookings,
+};
+
 const SafetyDetailsModalElem = withRouter(
-	connect(mapStateToProps, mapDispatchToProps)(SafetyDetailsModal),
+	withReducers(
+		connect(mapStateToProps, mapDispatchToProps)(SafetyDetailsModal),
+		reducers,
+	),
 );
 
 export default SafetyDetailsModalElem;

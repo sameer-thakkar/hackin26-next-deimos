@@ -30,13 +30,18 @@ import { fetchCities } from 'Thunks/city';
 import { fetchSuperCategoriesAll } from 'Thunks/category';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchBanners } from 'Thunks/banner';
+import { banners } from 'Reducers/banner';
+import { productList } from 'Reducers/productList';
+import { productStore, similarProductStore } from 'Reducers/product';
+import { categoryStore, subCategories } from 'Reducers/category';
+import { injectReducers, withReducers } from 'Store/injectReducers';
+
 /* Constants */
 import {
 	BANNER_NON_CITY_KEY,
 	BANNERS_PLATFORM,
 	SORT_TYPE,
 } from 'Constants/constants';
-
 const HomePage = props => {
 	return PlatformUtils.isDesktop() ? (
 		<HomePageDesktop {...props} />
@@ -59,6 +64,9 @@ HomePage.getInitialProps = async ({
 	const isBot = isBotfromStateUtils(state);
 	const host = getHost(state);
 	const redirectUrl = getWhitelistedCategoryUrl({ host });
+
+	injectReducers(store, reducers);
+
 	/* PrePush Server Functions */
 	if (redirectUrl) {
 		redirectTo(res, redirectUrl);
@@ -149,4 +157,13 @@ HomePage.getInitialProps = async ({
 	};
 };
 
-export default HomePage;
+const reducers = {
+	banners,
+	productList,
+	similarProductStore,
+	subCategories,
+	categoryStore,
+	productStore,
+};
+
+export default withReducers(HomePage, reducers);

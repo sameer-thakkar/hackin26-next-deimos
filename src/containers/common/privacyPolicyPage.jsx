@@ -214,12 +214,16 @@ class PrivacyPolicyElements extends React.Component {
 					sold to other parties at our discretion. Any such data
 					aggregation would not contain any of your Personally
 					Identifiable Information. We may provide your Personally
-					Identifiable Information to affiliates that provide Websites
+					Identifiable Information to affiliates that provide services
 					to <b>Headout</b> with regards to our Website (i.e. payment
 					processors, webhosting companies, etc.); such affiliates
 					will only receive information necessary to provide the
-					respective Websites and will be bound by confidentiality
-					agreements limiting the use of such information.
+					respective services and will be bound by confidentiality
+					agreements limiting the use of such information. We use the
+					personal information we collect in connection with providing
+					you our services to detect and prevent fraudulent activity.
+					We share this information with a third-party service
+					provider to assist us with this effort.
 				</p>
 				<h3 className='compilance-page-heading-3'>
 					Community Discussion Boards
@@ -411,9 +415,9 @@ class PrivacyPolicyElements extends React.Component {
 					<br />
 					Attn: CEO
 					<br />
-					500 7th Avenue, Floor 17A
+					82 Nassau St #60351
 					<br />
-					New York, NY 10018
+					New York, NY 10038
 					<br />
 					By E-mail: hi@headout.com
 				</p>

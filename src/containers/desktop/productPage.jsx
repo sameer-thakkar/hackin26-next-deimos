@@ -16,8 +16,8 @@ import HtmlSection from 'Components/common/htmlSection';
 import ReviewSection from 'Components/desktop/reviewSection';
 import {
 	getAddressAsString,
-	getPrimaryCategoryName,
 	getPrimaryCategoryId,
+	getPrimaryCategoryName,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 	isSafetyDetailsExists,
 } from 'Utils/productUtils';
@@ -172,7 +172,6 @@ class ProductPageElements extends ProductPageBase {
 			onOpenDiscountedFuturesModal,
 			booking,
 			citiesMap,
-			lang,
 		} = this.props;
 		if (!product || !topReviews || !currentCity) {
 			return <PageLoader />;

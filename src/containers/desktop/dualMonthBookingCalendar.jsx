@@ -34,7 +34,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		if (shouldScrollIntoView) {
 			requestAnimFrame(() => {
 				const elem = this.selfRef.current;
-				elem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+				// elem.scrollIntoView({ behavior: 'smooth', block: 'center' });
 			});
 		}
 	}

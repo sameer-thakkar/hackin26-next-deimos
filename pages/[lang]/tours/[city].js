@@ -45,6 +45,10 @@ import {
 } from 'Thunks/category';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchCategoryFeed } from 'Thunks/feed';
+import { categoryStore, subCategories } from 'Reducers/category';
+import { productList } from 'Reducers/productList';
+import { productStore } from 'Reducers/product';
+import { injectReducers, withReducers } from 'Store/injectReducers';
 /* Constants */
 import { PAGE_TYPE } from 'Constants/constants';
 
@@ -69,6 +73,9 @@ CategoryPage.getInitialProps = async ({
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { href } = location;
 	const params = query;
+
+	injectReducers(store, reducers);
+
 	/* PrePush Server Functions */
 	if (categoryId) {
 		await store.dispatch(
@@ -275,4 +282,11 @@ CategoryPage.getInitialProps = async ({
 	};
 };
 
-export default CategoryPage;
+const reducers = {
+	categoryStore,
+	subCategories,
+	productStore,
+	productList,
+};
+
+export default withReducers(CategoryPage, reducers);

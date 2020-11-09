@@ -80,9 +80,10 @@ const mapStateToProps = (state, ownProps) => {
 			'categoryMap',
 			ownProps.subCategoryId,
 		]);
-		productIds = category && category.get('productIds', List([]));
-		totalAvailableProducts =
-			category && category.get('totalAvailableProducts', 0);
+		if (category) {
+			productIds = category.get('productIds', List([]));
+			totalAvailableProducts = category.get('totalAvailableProducts', 0);
+		}
 	}
 	const categoryMap = getCategoryMap(state);
 	return {
