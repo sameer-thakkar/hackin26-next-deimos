@@ -21,23 +21,23 @@ import {
 	getWebPathString,
 } from 'Utils/urlUtils';
 import {
-	getCurrentCityCode,
-	getSuperCategoryIdsByCityCode,
-	getCategoryIdsByCityCode,
-	getCategory,
 	getAllCategoryIds,
-	getUser,
-	getCurrentPage,
-	getCurrentLanguageCode,
-	getCurrentCurrency,
-	getCurrentCity,
-	getFetchingStatus,
-	getLanguageMap,
+	getCategory,
+	getCategoryIdsByCityCode,
 	getCitiesMap,
+	getCurrentCity,
+	getCurrentCityCode,
+	getCurrentCurrency,
+	getCurrentLanguageCode,
+	getCurrentPage,
+	getDomainConfig,
+	getFetchingStatus,
 	getHost,
+	getLanguageMap,
+	getSuperCategoryIdsByCityCode,
+	getUser,
 	getUserLandingUrl,
 	isBot,
-	getDomainConfig,
 } from 'Utils/stateUtils';
 import Loader from 'Components/common/loader';
 import HoverLink from 'Components/desktop/hoverLink';
@@ -56,11 +56,17 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import {
-	getNodeFromClassName,
-	getHeightForContainerInPixels,
 	checkIfClassNameExistsInList,
+	getHeightForContainerInPixels,
+	getNodeFromClassName,
 } from 'Utils/gen';
 import { isServer } from 'Utils/envUtils';
+import { withReducers } from 'Store/injectReducers';
+import { categoryStore, subCategories } from 'Reducers/category';
+import { userStore } from 'Reducers/user';
+import { productStore } from 'Reducers/product';
+import { wishlistStore } from 'Reducers/wishlist';
+import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
 import { ChevronDown } from 'Assets/svg/tourListPage';
 import { AppIconSvg } from 'Assets/svg/header';
 
@@ -634,6 +640,16 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 });
 
-const Header = connect(mapStateToProps, mapDispatchToProps)(HeaderElements);
+const reducers = {
+	user: userStore,
+	subCategories,
+	categoryStore,
+	wishlistStore,
+};
+
+const Header = withReducers(
+	connect(mapStateToProps, mapDispatchToProps)(HeaderElements),
+	reducers,
+);
 
 export default Header;

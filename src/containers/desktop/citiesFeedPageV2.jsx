@@ -19,12 +19,12 @@ import {
 	getWebPathString,
 } from 'Utils/urlUtils';
 import {
-	getSuperCategoryIdsByCityCode,
-	getCitiesMap,
-	getCategoryMap,
-	isDigitalExperienceCity,
-	getHost,
 	getAvailableProductIds,
+	getCategoryMap,
+	getCitiesMap,
+	getHost,
+	getSuperCategoryIdsByCityCode,
+	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
 import ProductCardList from 'Components/common/productCardList';
 import CategoryCardList from 'Components/common/categoryCardList';

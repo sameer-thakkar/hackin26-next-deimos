@@ -1,10 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
-/* Components/Containers */
 import dynamic from 'next/dynamic';
-/* Components/Containers */
-const HomePageDesktop = dynamic(() => import('Containers/desktop/homePage'));
-const HomePageMobile = dynamic(() => import('Containers/mobile/homePage'));
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -20,10 +16,10 @@ import {
 } from 'Utils/homePage';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import {
-	isBot as isBotfromStateUtils,
+	getCurrentCityCode,
 	getHost,
 	getUserLandingUrl,
-	getCurrentCityCode,
+	isBot as isBotfromStateUtils,
 } from 'Utils/stateUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 /* Redux Store/Thunks */
@@ -31,12 +27,20 @@ import { fetchCities } from 'Thunks/city';
 import { fetchSuperCategoriesAll } from 'Thunks/category';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchBanners } from 'Thunks/banner';
+import { banners } from 'Reducers/banner';
+import { productList } from 'Reducers/productList';
+import { productStore, similarProductStore } from 'Reducers/product';
+import { categoryStore, subCategories } from 'Reducers/category';
+import { injectReducers, withReducers } from 'Store/injectReducers';
 /* Constants */
 import {
 	BANNER_NON_CITY_KEY,
 	BANNERS_PLATFORM,
 	SORT_TYPE,
 } from 'Constants/constants';
+/* Components/Containers */
+const HomePageDesktop = dynamic(() => import('Containers/desktop/homePage'));
+const HomePageMobile = dynamic(() => import('Containers/mobile/homePage'));
 
 const HomePage = props => {
 	return PlatformUtils.isDesktop() ? (
@@ -60,6 +64,9 @@ HomePage.getInitialProps = async ({
 	const isBot = isBotfromStateUtils(state);
 	const host = getHost(state);
 	const redirectUrl = getWhitelistedCategoryUrl({ host });
+
+	injectReducers(store, reducers);
+
 	/* PrePush Server Functions */
 	if (redirectUrl) {
 		redirectTo(res, redirectUrl);
@@ -150,4 +157,13 @@ HomePage.getInitialProps = async ({
 	};
 };
 
-export default HomePage;
+const reducers = {
+	banners,
+	productList,
+	similarProductStore,
+	subCategories,
+	categoryStore,
+	productStore,
+};
+
+export default withReducers(HomePage, reducers);

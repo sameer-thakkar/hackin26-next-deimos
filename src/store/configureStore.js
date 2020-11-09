@@ -1,15 +1,43 @@
 import thunkMiddleware from 'redux-thunk';
+import { combineReducers } from 'redux-immutable';
 import { applyMiddleware, compose, createStore } from 'redux';
-import rootReducer from 'Reducers/reducers';
 import { isServer } from 'Utils/envUtils';
+import { deviceStore } from 'Reducers/device';
+import { city, cityReducer } from 'Reducers/city';
+import { page } from 'Reducers/page';
+import { currencies } from 'Reducers/currency';
+import { domainConfig } from 'Reducers/domainConfig';
+import { userStore } from 'Reducers/user';
+import { languageReducer } from 'Reducers/language';
+import { serverStatus } from 'Reducers/serverStatus';
+import { fetchStore } from 'Reducers/fetch';
+import { gtm } from 'Reducers/gtm';
 
-export default function configureStore(preloadedState) {
+export const createRootReducer = injectedReducers =>
+	combineReducers({ ...injectedReducers });
+
+export const configureStore = preloadedState => {
+	const reducers = {
+		deviceStore,
+		city,
+		page,
+		currencies,
+		domainConfig,
+		user: userStore,
+		cityStore: cityReducer,
+		languageStore: languageReducer,
+		serverStatus,
+		fetchStore,
+		gtm,
+	}; // Initial Reducers
 	if (isServer()) {
-		return createStore(
-			rootReducer,
+		const store = createStore(
+			createRootReducer(reducers),
 			preloadedState,
 			applyMiddleware(thunkMiddleware),
 		);
+		store.injectedReducers = { ...reducers }; // Reducer Registry
+		return store;
 	}
 	/*
 	 Instead of window.devToolsExtension (which was planned to be deprecated in
@@ -23,9 +51,12 @@ export default function configureStore(preloadedState) {
 		window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__
 			? window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__
 			: compose;
-	return createStore(
-		rootReducer,
+
+	const store = createStore(
+		createRootReducer(reducers),
 		preloadedState,
 		composeEnhancers(applyMiddleware(thunkMiddleware)),
 	);
-}
+	store.injectedReducers = { ...reducers }; // Reducer registry
+	return store;
+};

@@ -11,7 +11,6 @@ import { useAmp } from 'next/amp';
 import { Provider } from 'react-redux';
 import { fromJS } from 'immutable';
 import Error from './_error';
-
 /* Redux Store/Thunks */
 import { setServerPageStatus } from 'Actions/serverStatus';
 import { fetchCities } from 'Thunks/city';
@@ -24,9 +23,8 @@ import { changeCurrency } from 'Actions/currency';
 import { changeLanguage } from 'Actions/language';
 import { changeUserProfileType } from 'Actions/user';
 import { getDomainConfig } from 'Thunks/domain';
-import configureStore from '../src/store/configureStore';
+import { configureStore } from 'Store/configureStore';
 import { ProfileType } from 'Models/user';
-
 /* Utilities */
 import {
 	getAPIServerError,
@@ -67,7 +65,6 @@ import {
 	setCustomDimensions,
 } from 'Utils/analytics';
 import { ErrorCode } from 'Server/errors';
-
 /* Components/Containers */
 import { GoogleTranslate } from 'Components/common/googleTranslate';
 import Footer from 'Containers/common/footer';
@@ -82,6 +79,24 @@ import Conditional from 'Components/common/conditional';
 import CloseByCities from 'Containers/common/closeByCities';
 import PageLoader from 'Components/common/pageLoader';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
+/* Constants */
+import {
+	ACTIVE_LANGUAGE_CODES,
+	ALGOLIA_SEARCH_INDEXES,
+	ANALYTICS_PLATFORM,
+	BARCELONA_PASS_URL,
+	BOOKING_FLOW_TOP_LEVEL_ROUTES,
+	COOKIE,
+	CURRENCY_CODES,
+	QUERY_PARAM,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+import { page } from 'Reducers/page';
+/* Context */
+import AlgoliaSearchContextProvider, {
+	AlgoliaSearchContext,
+} from 'Contexts/algoliaSearchContext';
+
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
 });
@@ -104,24 +119,6 @@ const SafetyDetailsModal = dynamic(
 );
 const SmartLook = dynamic(() => import('Components/common/smartLook'));
 const Analytics = dynamic(() => import('Components/common/analytics'));
-
-/* Context */
-import AlgoliaSearchContextProvider, {
-	AlgoliaSearchContext,
-} from 'Contexts/algoliaSearchContext';
-
-/* Constants */
-import {
-	ACTIVE_LANGUAGE_CODES,
-	ALGOLIA_SEARCH_INDEXES,
-	ANALYTICS_PLATFORM,
-	BARCELONA_PASS_URL,
-	BOOKING_FLOW_TOP_LEVEL_ROUTES,
-	COOKIE,
-	CURRENCY_CODES,
-	QUERY_PARAM,
-} from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 const NonAmpAnalytics = ({ host }) => {
 	const isAmp = useAmp();

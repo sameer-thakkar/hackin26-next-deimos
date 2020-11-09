@@ -14,13 +14,22 @@ import {
 import { changePage } from 'Actions/page';
 import { CUSTOM_DIMENSIONS_KEYS, PAGE_TYPE } from 'Constants/constants';
 import { getProductPageTitle, getTourCityCode } from 'Utils/productUtils';
-import { getCitiesMap, getUser, getHost, getBooking } from 'Utils/stateUtils';
+import { getBooking, getCitiesMap, getHost, getUser } from 'Utils/stateUtils';
 import { getReviewsFromStore } from 'Utils/reviewUtils';
 import { formatPrice } from 'Utils/gen';
 import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
-import { bookingFlowPush, getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import { openSafetyDetailsModal } from 'Actions/safetyDetails';
 import { sendVariableToDataLayer } from 'Utils/analytics';
+import { banners } from 'Reducers/banner';
+import { productList } from 'Reducers/productList';
+import { productStore, similarProductStore } from 'Reducers/product';
+import { categoryStore, subCategories } from 'Reducers/category';
+import { wishlistStore } from 'Reducers/wishlist';
+import { safetyDetails } from 'Reducers/safetyDetails';
+import { bookings } from 'Reducers/booking';
+import { pricingStore } from 'Reducers/pricing';
+import { discountedFutures } from 'Reducers/discountedFutures';
 
 class ProductPageElements extends React.Component {
 	static propTypes = {
@@ -202,6 +211,9 @@ const handleDiscountedFuturesCTA = ({ product, lang }) => {
 };
 
 const connectProductPage = connect(mapStateToProps, mapDispatchToProps);
+
 const serverFunctions = {};
+
 export default ProductPageElements;
+
 export { serverFunctions, connectProductPage, handleDiscountedFuturesCTA };

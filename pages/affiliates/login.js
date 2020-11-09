@@ -9,16 +9,11 @@ import { getBaseUrl } from 'Utils/urlUtils';
 const getTitle = () => 'Affiliates | Headout';
 const getCanonicalUrl = () => `${getBaseUrl()}/affiliates/login`;
 
-const AffiliatesLogin = () => {
-	return (
-		<React.Fragment>
-			<HelmetUtilities
-				title={getTitle()}
-				canonicalUrl={getCanonicalUrl()}
-			/>
-			<AffiliatesLoginPage />
-		</React.Fragment>
-	);
-};
+const AffiliatesLogin = () => (
+	<>
+		<HelmetUtilities title={getTitle()} canonicalUrl={getCanonicalUrl()} />
+		<AffiliatesLoginPage />
+	</>
+);
 
 export default AffiliatesLogin;

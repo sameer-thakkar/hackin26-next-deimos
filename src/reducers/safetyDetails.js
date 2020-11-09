@@ -1,9 +1,10 @@
+import { Map } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
 
-const initialState = {
+const initialState = new Map({
 	isSafetyDetailsModalOpen: false,
 	bannerType: null,
-};
+});
 
 export const safetyDetails = (state = initialState, action) => {
 	switch (action.type) {

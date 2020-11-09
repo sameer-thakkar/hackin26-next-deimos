@@ -14,14 +14,19 @@ import {
 	getLocationObjectFromRouter,
 } from 'Utils/urlUtils';
 import { log } from 'Utils/logUtils';
+import { redirectTo } from 'Utils/redirectUtils';
 /* Redux Store/Thunks */
 import { changeCity } from 'Actions/city';
 import { fetchCities } from 'Thunks/city';
 import { fetchProduct } from 'Thunks/product';
 import { fetchReviewsByTgid } from 'Thunks/review';
 import { changePage } from 'Actions/page';
+import { reviewStore } from 'Reducers/review';
+import { productStore } from 'Reducers/product';
+import { discountedFutures } from 'Reducers/discountedFutures';
+import { pricingStore } from 'Reducers/pricing';
+import { injectReducers, withReducers } from 'Store/injectReducers';
 import { renderError } from 'Server/errors';
-import { redirectTo } from 'Utils/redirectUtils';
 
 const ReviewsPageElements = props => {
 	return PlatformUtils.isDesktop() ? (
@@ -48,6 +53,8 @@ ReviewsPageElements.getInitialProps = async ({
 		getMetaScript,
 		getMetaDescription,
 	} = serverFunctions;
+
+	injectReducers(store, reducers);
 
 	/* PrePush Server Functions */
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
@@ -103,4 +110,11 @@ ReviewsPageElements.getInitialProps = async ({
 	};
 };
 
-export default ReviewsPageElements;
+const reducers = {
+	productStore,
+	reviewStore,
+	pricingStore,
+	discountedFutures,
+};
+
+export default withReducers(ReviewsPageElements, reducers);

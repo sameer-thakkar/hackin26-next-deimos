@@ -2,29 +2,21 @@
 import React from 'react';
 import { fromJS } from 'immutable';
 import dynamic from 'next/dynamic';
-/* Components/Containers */
-const CategoryPageDesktop = dynamic(() =>
-	import('Containers/desktop/tourListPage'),
-);
-const CategoryPageMobile = dynamic(() =>
-	import('Containers/mobile/tourListPage'),
-);
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
-	getCityCode,
-	getCategory as getCategoryfromCategoryUtils,
-	isSuperCategory as isSuperCategoryfromCategoryUtils,
 	getApiQuery,
+	getCategory as getCategoryfromCategoryUtils,
+	getCityCode,
 	getParams,
+	isSuperCategory as isSuperCategoryfromCategoryUtils,
 } from 'Utils/categoryUtils';
 import {
-	getCitiesMap,
 	getCategory as getCategoryfromStateUtils,
+	getCitiesMap,
 } from 'Utils/stateUtils';
 import {
 	getApiString,
-	getCurrentUrl,
 	getLocationObjectFromRouter,
 	getQueryObject,
 	getStringifiedQueryFromObject,
@@ -43,7 +35,6 @@ import { redirectTo } from 'Utils/redirectUtils';
 import { renderError } from 'Server/errors';
 import { PrismicClient } from 'config/prismic-config';
 import { groupSlices } from 'Utils/prismicUtils';
-
 /* Redux Store */
 import { fetchCities } from 'Thunks/city';
 import { changePage } from 'Actions/page';
@@ -54,12 +45,25 @@ import {
 } from 'Thunks/category';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchCategoryFeed } from 'Thunks/feed';
+import { banners } from 'Reducers/banner';
+import { productList } from 'Reducers/productList';
+import { productStore, similarProductStore } from 'Reducers/product';
+import { categoryStore, subCategories } from 'Reducers/category';
+import { reviewStore } from 'Reducers/review';
+import { injectReducers, withReducers } from 'Store/injectReducers';
 /* Constants */
 import {
 	PAGE_TYPE,
 	PRISMIC_CUSTOM_TYPES,
 	PRISMIC_LANG_MAP,
 } from 'Constants/constants';
+/* Components/Containers */
+const CategoryPageDesktop = dynamic(() =>
+	import('Containers/desktop/tourListPage'),
+);
+const CategoryPageMobile = dynamic(() =>
+	import('Containers/mobile/tourListPage'),
+);
 
 const CategoryPage = props => {
 	return PlatformUtils.isDesktop() ? (
@@ -86,6 +90,8 @@ CategoryPage.getInitialProps = async ({
 	const params = query;
 
 	const isAmp = isAmpUrl(query);
+
+	injectReducers(store, reducers);
 
 	/* PrePush Server Functions */
 	if (categoryId) {
@@ -345,6 +351,16 @@ CategoryPage.getInitialProps = async ({
 	};
 };
 
+const reducers = {
+	banners,
+	productList,
+	similarProductStore,
+	subCategories,
+	categoryStore,
+	productStore,
+	reviewStore,
+};
+
 export const config = { amp: 'hybrid' };
 
-export default CategoryPage;
+export default withReducers(CategoryPage, reducers);

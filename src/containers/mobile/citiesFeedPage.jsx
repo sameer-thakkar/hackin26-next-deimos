@@ -5,7 +5,6 @@ import { connect } from 'react-redux';
 import { List, Map } from 'immutable';
 import styled from 'styled-components';
 import Router, { withRouter } from 'next/router';
-
 /* Actions/Thunks */
 import withCookies from 'HOC/withCookies';
 import { changeCity } from 'Actions/city';
@@ -14,25 +13,23 @@ import { fetchCityFeed } from 'Thunks/feed';
 import { fetchProductList } from 'Thunks/productList';
 import { changePage } from 'Actions/page';
 import { updateUserAttributes } from 'Actions/user';
-
 /* Utilities */
 import { getTitleForCity } from 'Utils/citiesFeedPage';
 import { getApiString, getWebPathString } from 'Utils/urlUtils';
 import Banner from 'Models/banner';
 import { getTopProductIds, trackPageView } from 'Utils/analytics';
 import {
-	getBanners as getBannersfromStateUtils,
-	getSuperCategoryIdsByCityCode,
-	getCitiesMap,
-	getCategoryMap,
-	getHost,
-	isDigitalExperienceCity,
 	getAvailableProductIds,
+	getBanners as getBannersfromStateUtils,
+	getCategoryMap,
+	getCitiesMap,
 	getDiscoverableCityCodes,
+	getHost,
+	getSuperCategoryIdsByCityCode,
+	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
-
 /* Components/Containers */
 import ProductCardGrid from 'Components/mobile/productCardGrid';
 import BannerCarousel from 'Components/mobile/bannerCarousel';
@@ -48,7 +45,6 @@ import EmergencyBanner from 'Components/common/emergencyBanner';
 import Conditional from 'Components/common/conditional';
 import SafeBanner from 'Components/common/safeBanner';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
-
 /* Constants */
 import {
 	BANNER_IMAGE_URLS_MOBILE,
@@ -59,7 +55,6 @@ import {
 	SORT_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
 /* Typography */
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
@@ -490,8 +485,8 @@ const connectCitiesPage = connect(
 	mergeProps,
 );
 
-const createCitiesPage = comp => connectCitiesPage(comp);
+const CitiesPage = withRouter(
+	connectCitiesPage(withCookies(CitiesPageElements)),
+);
 
-const CitiesPage = createCitiesPage(withCookies(CitiesPageElements));
-
-export default withRouter(CitiesPage);
+export default CitiesPage;

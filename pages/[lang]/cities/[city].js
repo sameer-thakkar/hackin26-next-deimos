@@ -1,14 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
 import dynamic from 'next/dynamic';
-
-/* Components/Containers */
-const CitiesFeedPageDesktop = dynamic(() =>
-	import('Containers/desktop/citiesFeedPageV2'),
-);
-const CitiesFeedPageMobile = dynamic(() =>
-	import('Containers/mobile/citiesFeedPage'),
-);
 /* Constants */
 import { BANNERS_PLATFORM, PAGE_TYPE, SORT_TYPE } from 'Constants/constants';
 /* Utilities */
@@ -18,7 +10,7 @@ import {
 	getCurrentUrl,
 	getLocationObjectFromRouter,
 } from 'Utils/urlUtils';
-import { getHost, getCitiesMap } from 'Utils/stateUtils';
+import { getCitiesMap, getHost } from 'Utils/stateUtils';
 import { getSanitizedCityName } from 'Utils/gen';
 import {
 	getCanonicalUrl,
@@ -37,6 +29,19 @@ import { changePage } from 'Actions/page';
 import { changeCity } from 'Actions/city';
 import { fetchCityFeed } from 'Thunks/feed';
 import { fetchSuperCategoriesAll } from 'Thunks/category';
+import { categoryStore, subCategories } from 'Reducers/category';
+import { banners } from 'Reducers/banner';
+import { productList } from 'Reducers/productList';
+import { productStore, similarProductStore } from 'Reducers/product';
+import { injectReducers, withReducers } from 'Store/injectReducers';
+
+/* Components/Containers */
+const CitiesFeedPageDesktop = dynamic(() =>
+	import('Containers/desktop/citiesFeedPageV2'),
+);
+const CitiesFeedPageMobile = dynamic(() =>
+	import('Containers/mobile/citiesFeedPage'),
+);
 
 const CityPage = props => {
 	return PlatformUtils.isDesktop() ? (
@@ -54,6 +59,8 @@ CityPage.getInitialProps = async ({
 	asPath,
 	pathname,
 }) => {
+	injectReducers(store, reducers);
+
 	/* PrePush Server Functions */
 	await store.dispatch(fetchCities()).then(() => {
 		const host = getHost(store.getState());
@@ -151,4 +158,13 @@ CityPage.getInitialProps = async ({
 	};
 };
 
-export default CityPage;
+const reducers = {
+	banners,
+	productList,
+	similarProductStore,
+	subCategories,
+	categoryStore,
+	productStore,
+};
+
+export default withReducers(CityPage, reducers);

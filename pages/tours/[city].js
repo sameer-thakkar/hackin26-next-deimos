@@ -7,16 +7,16 @@ import CategoryPageMobile from 'Containers/mobile/tourListPage';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
-	getCityCode,
+	getApiQuery,
 	getCategory as getCategoryfromCategoryUtils,
 	getCategoryUrl,
-	isSuperCategory as isSuperCategoryfromCategoryUtils,
-	getApiQuery,
+	getCityCode,
 	getParams,
+	isSuperCategory as isSuperCategoryfromCategoryUtils,
 } from 'Utils/categoryUtils';
 import {
-	getCitiesMap,
 	getCategory as getCategoryfromStateUtils,
+	getCitiesMap,
 } from 'Utils/stateUtils';
 import {
 	getCurrentUrl,
@@ -45,6 +45,10 @@ import {
 } from 'Thunks/category';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchCategoryFeed } from 'Thunks/feed';
+import { productList } from 'Reducers/productList';
+import { categoryStore, subCategories } from 'Reducers/category';
+import { productStore } from 'Reducers/product';
+import { injectReducers, withReducers } from 'Store/injectReducers';
 /* Constants */
 import { PAGE_TYPE } from 'Constants/constants';
 
@@ -69,6 +73,9 @@ CategoryPage.getInitialProps = async ({
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { href } = location;
 	const params = query;
+
+	injectReducers(store, reducers);
+
 	/* PrePush Server Functions */
 	if (categoryId) {
 		await store.dispatch(
@@ -275,4 +282,11 @@ CategoryPage.getInitialProps = async ({
 	};
 };
 
-export default CategoryPage;
+const reducers = {
+	categoryStore,
+	subCategories,
+	productStore,
+	productList,
+};
+
+export default withReducers(CategoryPage, reducers);

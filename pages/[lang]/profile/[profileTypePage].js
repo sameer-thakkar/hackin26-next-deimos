@@ -8,7 +8,7 @@ import ProfilePageDesktop from 'Containers/desktop/profilePage';
 import ProfileBookingPage from 'Containers/mobile/bookingsPage';
 import ProfileCreditsPage from 'Components/common/creditsSection';
 /* Constants */
-import { PAGE_TYPE, PROFILE_PAGE_TAB } from 'Constants/constants';
+import { PROFILE_PAGE_TAB } from 'Constants/constants';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -19,7 +19,12 @@ import {
 /* Redux Store/Thunks */
 import { fetchUserDetails } from 'Thunks/user';
 import { fetchOrderStatus } from 'Thunks/order';
-import { changePage } from 'Actions/page';
+import { userStore } from 'Reducers/user';
+import { orderStatus } from 'Reducers/orderStatus';
+import { productList } from 'Reducers/productList';
+import { productStore } from 'Reducers/product';
+import { wishlistStore } from 'Reducers/wishlist';
+import { injectReducers, withReducers } from 'Store/injectReducers';
 
 const ProfileTypePageElements = props => {
 	const { profileTypePage } = props.params;
@@ -42,11 +47,12 @@ ProfileTypePageElements.getInitialProps = async ctx => {
 	const cookies = req ? cookie.get(ctx) : cookie.get();
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
+
+	injectReducers(store, reducers);
+
 	const getTitle = () => 'Headout: Profile Page';
-	/* eslint-disable max-len */
 	const getMetaDescription = () =>
 		'Hand-picked experiences that you can browse & book on Headout in  New York, Las Vegas, San Francisco, Los Angeles, Dubai, Abu Dhabi, London, Orlando, Hawaii, Paris, Rome, Amsterdam, Barcelona, Madrid,. ✔ Best Price Guaranteed  ✔ No hidden fees/taxes ✔ Last-minute deals ✔ User reviews ✔ Hassle-free booking process ✔ 24x7 Customer Support';
-	/* eslint-enable max-len */
 	const getCanonicalUrl = () => `${getBaseUrl()}/booking`;
 	const isNoIndex = () => true;
 	if (PlatformUtils.isDesktop()) {
@@ -73,4 +79,12 @@ ProfileTypePageElements.getInitialProps = async ctx => {
 	};
 };
 
-export default ProfileTypePageElements;
+const reducers = {
+	userStore,
+	orderStatus,
+	productStore,
+	productList,
+	wishlistStore,
+};
+
+export default withReducers(ProfileTypePageElements, reducers);

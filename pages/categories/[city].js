@@ -15,6 +15,8 @@ import { fetchCities } from 'Thunks/city';
 import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
 import { changePage } from 'Actions/page';
 import { changeCity } from 'Actions/city';
+import { categoryStore } from 'Reducers/category';
+import { injectReducers, withReducers } from 'Store/injectReducers';
 
 const CollectionsPageElements = props => {
 	return PlatformUtils.isDesktop() ? (
@@ -35,6 +37,9 @@ CollectionsPageElements.getInitialProps = async ({ store, query, req }) => {
 	} = serverFunctions;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentCityCode = getSanitizedCityName(city);
+
+	injectReducers(store, reducers);
+
 	await store.dispatch(changePage(PAGE_TYPE.COLLECTIONS));
 	await store.dispatch(fetchCities());
 	await store.dispatch(changeCity({ cityCode: currentCityCode }));
@@ -59,4 +64,8 @@ CollectionsPageElements.getInitialProps = async ({ store, query, req }) => {
 	};
 };
 
-export default CollectionsPageElements;
+const reducers = {
+	categoryStore,
+};
+
+export default withReducers(CollectionsPageElements, reducers);
