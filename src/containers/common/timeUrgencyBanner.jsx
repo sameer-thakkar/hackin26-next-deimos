@@ -43,18 +43,20 @@ const TimeUrgencyBanner = ({
 		} else {
 			setShowTimerBanner(true);
 		}
-	}, [location]);
+	}, []);
 	React.useEffect(() => {
-		const { isUserCountrySameAsCurrentCountryCode } = userGeoLocation;
-		const { enableGeoLocationDiscount } = bannerInfoFromBiLink;
-		if (
-			isUserCountrySameAsCurrentCountryCode === false &&
-			enableGeoLocationDiscount &&
-			href !== '/'
-		) {
-			setShowTimerBanner(true);
+		if (userGeoLocation) {
+			const { isUserCountrySameAsCurrentCountryCode } = userGeoLocation;
+			const { enableGeoLocationDiscount } = bannerInfoFromBiLink;
+			if (
+				isUserCountrySameAsCurrentCountryCode === false &&
+				enableGeoLocationDiscount &&
+				href !== '/'
+			) {
+				setShowTimerBanner(true);
+			}
 		}
-	}, [userGeoLocation, currentPage]);
+	}, [userGeoLocation]);
 	const desktopTimerBanner =
 		showTimerBanner &&
 		bannerInfoFromBiLink &&
