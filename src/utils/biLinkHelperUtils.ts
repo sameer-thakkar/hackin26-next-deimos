@@ -1,0 +1,226 @@
+import { BANNER_TYPES, TIMER_INFO_EXPERIMENT } from 'Constants/constants';
+import { computeTimestampFromWildcard } from 'Utils/timeUrgencyUtils';
+import { read, write } from 'Utils/localStoreUtils';
+import { log } from 'Utils/logUtils';
+
+export const getValidBannerInfoFromLocalStore = (
+	location,
+	currentCity,
+	bannerDataFromLocalStore,
+) => {
+	const bannerType = bannerDataFromLocalStore.type;
+	switch (bannerType) {
+		case BANNER_TYPES.COUPON: {
+			const currentTourGroupId = location.query.id;
+			const tourGroupIdFromStore = bannerDataFromLocalStore.validId;
+			return currentTourGroupId === tourGroupIdFromStore &&
+				!location.pathname.includes('category')
+				? bannerDataFromLocalStore
+				: null;
+		}
+		default: {
+			const currentCityFromStore = bannerDataFromLocalStore.validCity;
+			return currentCityFromStore === currentCity
+				? bannerDataFromLocalStore
+				: null;
+		}
+	}
+};
+
+export const checkBannerInfoInLocalStore = (bannerInfo, storeValue) =>
+	storeValue.d === bannerInfo.d &&
+	storeValue.c === bannerInfo.c &&
+	storeValue.t === bannerInfo.t &&
+	storeValue.type === bannerInfo.type &&
+	storeValue.displayType === bannerInfo.displayType &&
+	storeValue.onClose === bannerInfo.onClose &&
+	storeValue.platform === bannerInfo.platform &&
+	storeValue.tnc === bannerInfo.tnc &&
+	storeValue.desc === bannerInfo.desc &&
+	storeValue.actionPrimary === bannerInfo.actionPrimary &&
+	storeValue.actionSecondary === bannerInfo.actionSecondary &&
+	storeValue.formHint === bannerInfo.formHint &&
+	storeValue.background === bannerInfo.background &&
+	storeValue.isBannerSticky === bannerInfo.isBannerSticky &&
+	storeValue.enableGeoLocationDiscount ===
+		bannerInfo.enableGeoLocationDiscount;
+
+export const getBannerInfo = (location, city) => {
+	const bannerInfoRaw = location.query.bi;
+	const currentCity = city.get('currentCityCode');
+	let bannerInfo;
+	if (bannerInfoRaw) {
+		try {
+			bannerInfo = decodeBiLink(bannerInfoRaw);
+			bannerInfo.isValid = true;
+			if (bannerInfo.wildCard) {
+				bannerInfo.d =
+					computeTimestampFromWildcard(bannerInfo.wildCard) ||
+					bannerInfo.d;
+			}
+			const storeValue = read(TIMER_INFO_EXPERIMENT);
+			if (
+				storeValue &&
+				checkBannerInfoInLocalStore(bannerInfo, storeValue)
+			) {
+				storeValue.openModal = true;
+				storeValue.validCity = currentCity;
+				storeValue.validId = location.query ? location.query.id : null;
+				write(TIMER_INFO_EXPERIMENT, storeValue);
+				return storeValue;
+			}
+			bannerInfo.openModal = true;
+			bannerInfo.validCity = currentCity;
+			bannerInfo.validId = location.query ? location.query.id : null;
+
+			// Can add some checks before writing to local storage
+
+			write(TIMER_INFO_EXPERIMENT, bannerInfo);
+			return bannerInfo;
+		} catch (e) {
+			log(e);
+		}
+	}
+	//Take info from local store with checks if present otherwise send a false bannerInfo
+	const bannerInfoFromStore = read(TIMER_INFO_EXPERIMENT);
+	const validBannerInfoFromLocalStore = bannerInfoFromStore
+		? getValidBannerInfoFromLocalStore(
+				location,
+				currentCity,
+				bannerInfoFromStore,
+		  )
+		: null;
+	return validBannerInfoFromLocalStore || { isValid: false };
+};
+
+export const decodeBiLink = biLink =>
+	JSON.parse(decodeURIComponent(atob(biLink)));
+
+export const encodeBiLink = (biLinkObj, isEditor) =>
+	isEditor ? btoa(encodeURIComponent(JSON.stringify(biLinkObj, null, '\t'))) : btoa(encodeURIComponent(JSON.stringify(biLinkObj)));
+
+export const defaultBiLinkConfigObj = [
+	{
+		keyProp: 't',
+		valueProp: '',
+		description: 'Heading of the banner',
+		enabled: true,
+		type: 'input',
+	},
+	{
+		keyProp: 'c',
+		valueProp: '',
+		description: 'Coupon Code',
+		type: 'input',
+		enabled: true,
+	},
+	{
+		keyProp: 'desc',
+		valueProp: '',
+		description: 'Description/Sub Heading of the banner',
+		type: 'input',
+		enabled: false,
+	},
+	{
+		keyProp: 'd',
+		valueProp: '',
+		description: 'Timestamp when this coupon code will expire',
+		type: 'input',
+		enabled: false,
+	},
+	{
+		keyProp: 'wildCard',
+		valueProp: 'MONTHLY',
+		description:
+			'The expiry pattern for expiry of coupon like the end of the month/day/week. wildCard will take precedence over d.',
+		enabled: false,
+		type: 'dropdown',
+		options: ['MONTHLY', 'WEEKLY', 'DAILY', 'FORTNIGHTLY'],
+	},
+	{
+		keyProp: 'type',
+		valueProp: 'COUPON',
+		description:
+			'Type of the banner Coupon, Timer Urgency, Input Form, Dual CTA banner.',
+		enabled: false,
+		type: 'dropdown',
+		options: ['COUPON', 'ACTION', 'FORM'],
+	},
+	{
+		keyProp: 'displayType',
+		valueProp: 'PARTIAL',
+		description:
+			'The size of the Banner Popup. Full width or partial view.',
+		enabled: false,
+		type: 'dropdown',
+		options: ['PARTIAL', 'FULL'],
+	},
+	{
+		keyProp: 'onClose',
+		valueProp: 'BOTTOM',
+		description:
+			'Decides whether we want to show the banner, and if yes then the position of it. Top or Bottom of the screen',
+		enabled: false,
+		type: 'dropdown',
+		options: ['BOTTOM', 'TOP', 'NONE'],
+	},
+	{
+		keyProp: 'platform',
+		valueProp: 'ALL',
+		description:
+			'The platform where we want to show the popup that is desktop web or mWeb or both.',
+		enabled: false,
+		type: 'dropdown',
+		options: ['ALL', 'MOBILE', 'DESKTOP'],
+	},
+	{
+		keyProp: 'isBannerSticky',
+		valueProp: false,
+		description:
+			'Decides whether you want the banner to be sticky or not. If false we show cross button on the sticky banner to close it.',
+		enabled: false,
+		type: 'checkbox',
+	},
+	{
+		keyProp: 'enableGeoLocationDiscount',
+		valueProp: false,
+		description: 'Enable Geolocation Discounts feature',
+		enabled: false,
+		type: 'checkbox',
+	},
+	{
+		keyProp: 'tnc',
+		valueProp: '',
+		description: 'Terms and condition for the Popup ',
+		enabled: false,
+		type: 'input',
+	},
+];
+
+export const modifyBiLinkState = (keyValue, value, biLinkObj, modifyEnable) => {
+	let modifiedProperty = biLinkObj?.find(({keyProp}) =>  keyValue === keyProp);
+	if(modifiedProperty) modifiedProperty[modifyEnable ? 'enabled': 'valueProp'] = value;
+	return biLinkObj;
+};
+
+export const getMinifiedBiLinkObject = (biLinkObj) => {
+	let modifiedBiLink = {};
+	biLinkObj.forEach(({keyProp, valueProp, enabled}) => {
+		if(enabled) modifiedBiLink[keyProp] = valueProp
+	});
+	return modifiedBiLink;
+};
+
+export const getExpandedBiLinkObject = (minifiedBiLink) => {
+	let expandedBiLinkObject = [...defaultBiLinkConfigObj];
+	expandedBiLinkObject.forEach((configObject) => {
+		const {keyProp} = configObject;
+		if(minifiedBiLink.hasOwnProperty(keyProp)){
+			configObject.enabled = true;
+			configObject.valueProp = minifiedBiLink[keyProp];
+		}else{
+			configObject.enabled = false;
+		}
+	});
+	return expandedBiLinkObject;
+};

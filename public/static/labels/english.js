@@ -1,5 +1,3 @@
-import { strings } from 'Constants/strings';
-
 export const EN = {
 	OR: 'or',
 	/* ************* City Page *************** */

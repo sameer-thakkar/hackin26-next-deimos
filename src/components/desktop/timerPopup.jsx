@@ -3,7 +3,8 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import moment from 'moment';
 import Router from 'next/router';
-import { getBannerInfo, makeTwoDigit } from 'Utils/gen';
+import { makeTwoDigit } from 'Utils/gen';
+import { getBannerInfo } from 'Utils/biLinkHelperUtils';
 import {
 	BANNER_DISPLAY_SIZE,
 	BANNER_PLATFORM,
@@ -152,19 +153,19 @@ class TimerPopup extends React.PureComponent {
 		city: PropTypes.object,
 	};
 
-	constructor(props) {
-		super(props);
-		this.state = {
-			timeRemaining: false,
-			isNegativeTime: true,
-			openModal: false,
-		};
-		const { location, city } = this.props;
-		this.bannerInfo = getBannerInfo(location, city);
-	}
+	state = {
+		timeRemaining: false,
+		isNegativeTime: true,
+		openModal: false,
+	};
 
 	componentDidMount() {
-		const { isValid, openModal, d: timeRemaining, type } = this.bannerInfo;
+		const {
+			isValid,
+			openModal,
+			d: timeRemaining,
+			type,
+		} = this.props.bannerInfo;
 		if (type === BANNER_TYPES.COUPON) {
 			this.sendAnalyticsEvent('Popup Viewed');
 		}
@@ -175,13 +176,6 @@ class TimerPopup extends React.PureComponent {
 			if (timeRemaining) {
 				this.startTimer();
 			}
-		}
-	}
-
-	componentDidUpdate(prevProps) {
-		const { location, city } = this.props;
-		if (prevProps.location !== location || prevProps.city !== city) {
-			this.bannerInfo = getBannerInfo(location, city);
 		}
 	}
 
@@ -236,7 +230,7 @@ class TimerPopup extends React.PureComponent {
 			tnc,
 			actionSecondary,
 			formHint,
-		} = this.bannerInfo;
+		} = this.props.bannerInfo;
 		let actionText;
 		if (actionPrimary) {
 			actionText =
@@ -259,9 +253,7 @@ class TimerPopup extends React.PureComponent {
 						</SecondaryButton>
 						<PrimaryButton
 							onClick={() =>
-								this.handlePrimaryBannerActionClick(
-									actionPrimary.action,
-								)
+								this.handlePrimaryBannerActionClick()
 							}
 						>
 							<Text actionable className='block'>
@@ -346,7 +338,7 @@ class TimerPopup extends React.PureComponent {
 	};
 
 	getTimerHTML = time => {
-		const { displayType } = this.bannerInfo;
+		const { displayType } = this.props.bannerInfo;
 		// Create some utility function for this.
 		const days = makeTwoDigit(time.days());
 		const hours = makeTwoDigit(time.hours());
@@ -424,7 +416,7 @@ class TimerPopup extends React.PureComponent {
 			displayType,
 			background,
 			type,
-		} = this.bannerInfo;
+		} = this.props.bannerInfo;
 		const fullWidth = displayType === BANNER_DISPLAY_SIZE.FULL;
 		const { timeRemaining: time } = this.state;
 		const description =
@@ -476,14 +468,14 @@ class TimerPopup extends React.PureComponent {
 	handlePrimaryBannerActionClick = action => {
 		switch (action) {
 			case 'COPY': {
-				const { c: code } = this.bannerInfo;
+				const { c: code } = this.props.bannerInfo;
 				copyTextToClipboard(code, 'Coupon code copied!');
 				this.sendAnalyticsEvent('Popup Coupon Copied');
 				this.onModalClose();
 				break;
 			}
 			case undefined: {
-				const { c: code } = this.bannerInfo;
+				const { c: code } = this.props.bannerInfo;
 				copyTextToClipboard(code, 'Coupon code copied!');
 				this.onModalClose();
 				break;
@@ -496,12 +488,12 @@ class TimerPopup extends React.PureComponent {
 	handleSecondaryBannerActionClick = action => {
 		switch (action) {
 			case 'COPY': {
-				const { c: code } = this.bannerInfo;
+				const { c: code } = this.props.bannerInfo;
 				copyTextToClipboard(code, 'Coupon code copied!');
 				break;
 			}
 			case undefined: {
-				const { c: code } = this.bannerInfo;
+				const { c: code } = this.props.bannerInfo;
 				copyTextToClipboard(code, 'Coupon code copied!');
 				this.onModalClose();
 				break;
@@ -532,12 +524,12 @@ class TimerPopup extends React.PureComponent {
 
 	startTimer = () => {
 		this.timer = window.setInterval(() => {
-			this.timeRemaining(this.bannerInfo.d);
+			this.timeRemaining(this.props.bannerInfo.d);
 		}, 1000);
 	};
 
 	sendAnalyticsEvent = eventName => {
-		const { c: couponCode } = this.bannerInfo;
+		const { c: couponCode } = this.props.bannerInfo;
 		trackEvent({
 			eventName,
 			couponCode,
@@ -554,7 +546,7 @@ class TimerPopup extends React.PureComponent {
 			isValid,
 			displayType,
 			platform,
-		} = this.bannerInfo;
+		} = this.props.bannerInfo;
 		if (
 			!isValid ||
 			displayType === BANNER_DISPLAY_SIZE.BOTTOM ||

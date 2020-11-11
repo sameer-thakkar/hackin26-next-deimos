@@ -2,6 +2,7 @@ import { ActionTypes } from 'Actions/actions';
 
 const initialState = {
 	userCountryCode: null,
+	isUserCountrySameAsCurrentCountryCode: null,
 	isFetching: null,
 };
 
@@ -12,10 +13,15 @@ export const userGeoLocation = (state = initialState, action) => {
 		}
 		case ActionTypes.RECEIVE_USER_GEO_LOCATION: {
 			const {
-				payload: { userCountryCode },
+				payload: { userCountryCode, currentCountryCode },
 			} = action;
+
 			return state
 				.set('userCountryCode', userCountryCode)
+				.set(
+					'isUserCountrySameAsCurrentCountryCode',
+					userCountryCode === currentCountryCode,
+				)
 				.set('isFetching', false);
 		}
 		default:

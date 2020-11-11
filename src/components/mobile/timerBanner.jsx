@@ -2,7 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Router from 'next/router';
 import moment from 'moment';
-import { getBannerInfo, makeTwoDigit } from 'Utils/gen';
+import { makeTwoDigit } from 'Utils/gen';
+import { getBannerInfo } from 'Utils/biLinkHelperUtils';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import {
 	BANNER_PLATFORM,
@@ -33,17 +34,15 @@ class TimerBanner extends React.Component {
 	};
 
 	componentDidMount() {
-		if (this.bannerInfo.isValid) {
+		const { isValid, d } = this.props.bannerInfo;
+		if (isValid && d) {
 			this.startTimer();
 		}
 	}
 
 	componentDidUpdate(prevProps) {
-		const { location, city, params, callback } = this.props;
-		if (prevProps.location !== location || prevProps.city !== city) {
-			this.bannerInfo = getBannerInfo(location, city, params);
-		}
-		const { onClose, isValid, platform } = this.bannerInfo;
+		const { callback } = this.props;
+		const { onClose, isValid, platform } = this.props.bannerInfo;
 		// Don't want the banner if position is set to NONE or bannerInfo is invalid.
 		if (
 			onClose === BANNER_POSITION.NONE ||
@@ -53,7 +52,7 @@ class TimerBanner extends React.Component {
 			return;
 		}
 		const { timeRemaining: time, isNegativeTime, showBanner } = this.state;
-		const { d: expiryTime } = this.bannerInfo;
+		const { d: expiryTime } = this.props.bannerInfo;
 		// Don't want to show this as the expiry for the code is already passed.
 		if (expiryTime && (!time || isNegativeTime)) {
 			return;
@@ -142,7 +141,7 @@ class TimerBanner extends React.Component {
 	};
 
 	getCouponStickyStrip = () => {
-		const { c: code, isValid } = this.bannerInfo;
+		const { c: code, isValid } = this.props.bannerInfo;
 		const title = strings.FREE_TOUR_CONTENT.MOBILE_BANNER_TITLE;
 		const description = strings.formatString(
 			strings.CPPC_USE_CODE_CHECKOUT.WITHOUT_TITLE,
@@ -176,7 +175,7 @@ class TimerBanner extends React.Component {
 	};
 
 	getTimeUrgencyStrip = (expiryTime, time, description) => {
-		const { isValid } = this.bannerInfo;
+		const { isValid } = this.props.bannerInfo;
 		if (!isValid) {
 			this.props.callback();
 			return null;
@@ -200,7 +199,7 @@ class TimerBanner extends React.Component {
 	};
 
 	getActionSection = () => {
-		const { actionPrimary, type } = this.bannerInfo;
+		const { actionPrimary, type } = this.props.bannerInfo;
 		let actionText;
 		if (actionPrimary) {
 			actionText =
@@ -217,7 +216,7 @@ class TimerBanner extends React.Component {
 					<div
 						className='primary-action-button'
 						onClick={() =>
-							this.handlePrimaryBannerClick(actionPrimary.action)
+							this.handlePrimaryBannerClick()
 						}
 					>
 						<span>{actionText}</span>
@@ -237,7 +236,7 @@ class TimerBanner extends React.Component {
 	};
 
 	handlePrimaryBannerClick = action => {
-		const { c: code, isBannerSticky = false } = this.bannerInfo;
+		const { c: code, isBannerSticky = false } = this.props.bannerInfo;
 		switch (action) {
 			case 'COPY': {
 				copyTextToClipboard(code, 'Coupon code copied!');
@@ -267,7 +266,7 @@ class TimerBanner extends React.Component {
 
 	startTimer = () => {
 		this.timer = setInterval(() => {
-			this.timeRemaining(this.bannerInfo.d);
+			this.timeRemaining(this.props.bannerInfo.d);
 		}, 1000);
 	};
 
@@ -309,7 +308,7 @@ class TimerBanner extends React.Component {
 		if (isServer() || this.shouldHideBanner() || !this.state.showBanner) {
 			return null;
 		}
-		const { c: code, type, d: expiryTime } = this.bannerInfo;
+		const { c: code, type, d: expiryTime } = this.props.bannerInfo;
 		const { timeRemaining: time } = this.state;
 		const description =
 			(type === BANNER_TYPES.COUPON || !type) && code

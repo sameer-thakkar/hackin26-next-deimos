@@ -1,0 +1,323 @@
+/* Node Dependencies */
+import React from 'react';
+import styled from 'styled-components';
+import dynamic from 'next/dynamic';
+
+/* Components */
+import Conditional from 'Components/common/conditional';
+import DynamicObjectGenerator from 'Components/desktop/dynamicObjectGenerator';
+import Header from 'Containers/desktop/headerDesktop';
+import { notify } from 'Components/common/notify';
+const CodeEditor = dynamic(() => import('Components/desktop/codeEditor'), {
+	ssr: false,
+});
+
+
+/* Utilities */
+import HelmetUtilities from 'Utils/helmetUtils';
+import { isServer } from 'Utils/envUtils';
+import { copyTextToClipboard } from 'Utils/clipboardUtils';
+import { encodeBiLink, decodeBiLink, defaultBiLinkConfigObj, getMinifiedBiLinkObject, getExpandedBiLinkObject } from 'Utils/biLinkHelperUtils';
+
+/* Typography */
+import fonts from 'Static/typography/fonts';
+import colors from 'Static/typography/colors';
+
+/* Styled Components */
+const HeadingText = styled.h1`
+	font-size: 32px;
+	font-family: ${fonts.GRAPHIK};
+	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+	color: ${colors.GREY['44']};
+	margin-bottom: 0.75em;
+`;
+
+const MainContainer = styled.div`
+	display: flex;
+	flex: 1;
+	justify-content: center;
+	align-items: center;
+	max-width: 120em;
+	margin: 2.4em auto;
+	flex-direction: column;
+	position: relative;
+`;
+
+const ContentContainer = styled.div`
+	display: flex;
+	flex: 1;
+	justify-content: center;
+	align-items: center;
+	width: 100%;
+`;
+
+const SectionWrapper = styled.div`
+	flex: 2;
+	display: flex;
+	flex-direction: column;
+	span {
+		font-size: 16px;
+		font-family: ${fonts.AVENIR};
+		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
+		color: ${colors.GREY['44']};
+		margin-bottom: 0.5em;
+		text-align: center;
+	}
+	&.editorSection {
+		flex: 4.5;
+	}
+`;
+
+const EditorContainer = styled.div`
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	&.show-editor{
+		height: 60vh;
+		border: 1px solid ${colors.GREY.E2};
+		.ace_editor,
+		.ace_editor * {
+			font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Droid Sans Mono','Consolas', monospace !important;
+			font-size: 16px !important;
+			font-weight: 400 !important;
+			letter-spacing: 0 !important;
+		}
+	}
+`;
+
+const ResultContainer = styled.div`
+	display: flex;
+	flex-direction: column;
+	border: 1px solid ${colors.GREY.E2};
+	border-radius: 0.4em;
+	justify-content: center;
+	align-items: center;
+	height: 60vh;
+`;
+
+const GenerateButton = styled.div`
+	flex: 1.5;
+	display: flex;
+	flex-direction: column;
+`;
+
+const ButtonWrapper = styled.div`
+	margin: 1.6em 2.4em;
+	height: 4.8em;
+	background: ${colors.PINK};
+	border-radius: 4px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	cursor: pointer;
+	&.copyText {
+		width: 16em;
+	}
+	span {
+		font-size: 16px;
+		font-family: ${fonts.GRAPHIK};
+		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+		color: ${colors.WHITE};
+	}
+`;
+
+const BiLinkResult = styled.div`
+	height: calc(60vh - 8em);
+	width: 100%;
+	.biLinkText {
+		height: 100%;
+		width: 100%;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		textarea {
+			border: 1px solid ${colors.GREY.E2};
+			width: 100%;
+			word-break: break-all !important;
+			margin: 1.6em;
+			padding: 1.6em;
+			word-wrap: normal !important;
+			font-size: 16px;
+			font-family: ${fonts.GRAPHIK};
+			font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+			color: ${colors.GREY['44']};
+			&::placeholder {
+				color: ${colors.GREY['44']};
+			}
+			&:focus {
+				outline: none;
+				&::placeholder {
+					color: ${colors.GREY['9F']};
+				}
+			}
+		}
+	}
+`;
+
+const LoadingText = styled.span`
+	font-size: 16px;
+	font-family: ${fonts.GRAPHIK};
+	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+	color: ${colors.GREY['44']};
+`;
+
+const UseEditorSection = styled.div`
+	position:absolute;
+	bottom: -3em;
+	left :0;
+	display: flex;
+	align-items: center;
+	input{
+		&:focus {
+				outline: none;
+		}
+	}
+	label.useEditor{
+		margin-left: 0.4em;
+		font-size: 1.3em;
+		font-family: ${fonts.AVENIR};
+		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
+		color: ${colors.GREY['44']};
+	}
+`;
+
+const getTitle = () => 'Headout BiLink Generator';
+
+const BiLinkGenerator = () => {
+	const [biLinkObjFromCodeEditor, setBiLinkObjFromCodeEditor] = React.useState('');
+	const [biLinkFromCodeEditor, setBiLinkFromCodeEditor] = React.useState('');
+	const [biLinkObj, setBiLinkObj] = React.useState(defaultBiLinkConfigObj);
+	const [showEditor, setShowEditor] = React.useState(false);
+	const [biLink, setBiLink] = React.useState('');
+	const [isCodeEditorLoaded, setIsCodeEditorLoaded] = React.useState(false);
+	const handleGenerateBiLink = () => {
+		const inValidObjectError = () => notify.show('This is not a valid object', 'error', 3000);
+		const emptyObjectError = () => notify.show('Enter a object to encode', 'error', 3000);
+		const successfulGenerated = () => notify.show('BiLink Generated Successfully', 'success', 3000);
+		if (biLinkObj && !showEditor) {
+			try {
+				const biLinkInfoObj = getMinifiedBiLinkObject(biLinkObj);
+				if (
+					typeof biLinkInfoObj === 'object' &&
+					!Array.isArray(biLinkInfoObj)
+				) {
+					successfulGenerated();
+					setBiLink(encodeBiLink(biLinkInfoObj, false));
+				}
+			} catch (e) {
+				inValidObjectError();
+			}
+		}
+		else if (biLinkObjFromCodeEditor && showEditor) {
+			try {
+				const biLinkInfoObj = JSON.parse(biLinkObjFromCodeEditor);
+				if (
+					typeof biLinkInfoObj === 'object' &&
+					!Array.isArray(biLinkInfoObj)
+				) {
+					successfulGenerated();
+					setBiLinkFromCodeEditor(encodeBiLink(biLinkInfoObj , true));
+				}
+			} catch (e) {
+				inValidObjectError();
+			}
+		} else {
+			emptyObjectError();
+		}
+
+	};
+	const handleDecodeBiLinkObj = () => {
+		const successfulGenerated = () => notify.show('BiLink Decoded Successfully', 'success', 3000);
+		if (biLink && !showEditor) {
+			successfulGenerated();
+			setBiLinkObj(getExpandedBiLinkObject(decodeBiLink(biLink)));
+		}
+		else if (biLinkFromCodeEditor && showEditor) {
+			successfulGenerated();
+			setBiLinkObjFromCodeEditor(JSON.stringify(decodeBiLink(biLinkFromCodeEditor), null, '\t'));
+		} else {
+			notify.show('Enter valid bi Link to decode', 'error', 3000);
+		}
+	};
+	const handleTextAreaChange = e => {
+		showEditor ? setBiLinkFromCodeEditor(e.target.value) :  setBiLink(e.target.value);
+	};
+	const setBiLinkObject = (value) => setBiLinkObj(value);
+	const handleShowEditor = e => {
+		setShowEditor(e.target.value !== "true")
+	};
+	return (
+		<>
+			<Header nonBookingFlow minimal noLangSupport/>
+			<HelmetUtilities title={getTitle()} isNoIndex={true} />
+			<MainContainer>
+				<HeadingText>Bi Link Generator</HeadingText>
+				<ContentContainer>
+					<SectionWrapper className={'editorSection'}>
+						<span>Enter the object here</span>
+						<EditorContainer className={`${showEditor ? 'show-editor': ''}`}>
+							<Conditional if={!isServer() && showEditor}>
+								<CodeEditor
+									biLinkObj={biLinkObjFromCodeEditor}
+									setBiLinkObj={setBiLinkObjFromCodeEditor}
+									onLoad={() => setIsCodeEditorLoaded(true)}
+								/>
+								<Conditional if={!isCodeEditorLoaded}>
+									<LoadingText>
+										Loading Code Editor....
+									</LoadingText>
+								</Conditional>
+							</Conditional>
+							<Conditional if={!showEditor}>
+								<DynamicObjectGenerator
+									biLinkObject={biLinkObj}
+									setBiLinkObject={setBiLinkObject}
+								/>
+							</Conditional>
+						</EditorContainer>
+					</SectionWrapper>
+					<GenerateButton>
+						<ButtonWrapper onClick={handleGenerateBiLink}>
+							<span>Generate BiLink &#8594;</span>
+						</ButtonWrapper>
+
+						<ButtonWrapper onClick={handleDecodeBiLinkObj}>
+							<span>&#8592; Decode BiLink</span>
+						</ButtonWrapper>
+					</GenerateButton>
+					<SectionWrapper>
+						<span>Bi-Link</span>
+						<ResultContainer>
+							<BiLinkResult>
+								<div className={'biLinkText'}>
+									<textarea
+										name={'biLink'}
+										value={showEditor ? biLinkFromCodeEditor :  biLink}
+										onChange={handleTextAreaChange}
+									/>
+								</div>
+							</BiLinkResult>
+							<ButtonWrapper
+								className={'copyText'}
+								onClick={() =>
+									copyTextToClipboard(
+										showEditor ? biLinkFromCodeEditor :  biLink,
+										'Bi Link copied!',
+									)
+								}
+							>
+								<span>Copy</span>
+							</ButtonWrapper>
+						</ResultContainer>
+					</SectionWrapper>
+				</ContentContainer>
+				<UseEditorSection>
+					<input type="checkbox" name="codeEditor" value={showEditor} onChange={handleShowEditor}  checked={showEditor}/>
+					<label htmlFor="codeEditor" className='useEditor'>Use Code Editor</label>
+				</UseEditorSection>
+			</MainContainer>
+		</>
+	);
+};
+
+export default BiLinkGenerator;

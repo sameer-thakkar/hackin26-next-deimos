@@ -4,21 +4,24 @@ import {
 	receivedUserCountry,
 	requestUserCountry,
 } from 'Actions/userGeoLocation';
-import { getCurrentCountryCode } from 'Utils/stateUtils';
+import { getCurrentCountryCode, shouldFetch } from 'Utils/stateUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
 export const fetchUserGeoLocation = () => (dispatch, getState) => {
 	const url = `${getApiBaseUrl()}/api/v2/geolocate/city`;
+	if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 	dispatch(requestUserCountry());
 	const currentCountryCode = getCurrentCountryCode(getState());
 	return fetch(url)
 		.then(response => response.json())
 		.then(json => {
 			const country = json.currentCountry.code || currentCountryCode;
-			dispatch(receivedUserCountry(country));
+			dispatch(receivedUserCountry(country, currentCountryCode));
 		})
 		.catch(err => {
 			error(err);
-			dispatch(receivedUserCountry(currentCountryCode));
+			dispatch(
+				receivedUserCountry(currentCountryCode, currentCountryCode),
+			);
 		});
 };

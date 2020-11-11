@@ -388,7 +388,8 @@ class HeaderElements extends React.Component {
 				location,
 			) ||
 			doesCurrentRouteIncludeString('supply-partner', location) ||
-			doesCurrentRouteIncludeString('/cities', location)
+			doesCurrentRouteIncludeString('/cities', location) ||
+			doesCurrentRouteIncludeString('/bilink-generator', location)
 		);
 	};
 
