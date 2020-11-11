@@ -93,6 +93,7 @@ class HeaderElements extends React.Component {
 			query,
 			nonBookingFlow,
 			minimal,
+			noLangSupport
 		} = this.props;
 		return (
 			<div
@@ -144,7 +145,7 @@ class HeaderElements extends React.Component {
 											</Link>
 										</ContainerItem>
 									</Conditional>
-									<Conditional if={nonBookingFlow && minimal}>
+									<Conditional if={nonBookingFlow && minimal && !noLangSupport }>
 										<HoverLink
 											className={
 												'header-element-wrapper block currency-div extra-settings-popup-div currency-popup-div align-center'
@@ -216,6 +217,7 @@ HeaderElements.propTypes = {
 	ignoreWishList: PropTypes.bool,
 	nonBookingFlow: PropTypes.bool,
 	minimal: PropTypes.bool,
+	noLangSupport: PropTypes.bool,
 };
 
 const mapStateToProps = (state, ownProps) => {

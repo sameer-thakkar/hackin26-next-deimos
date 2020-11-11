@@ -17,6 +17,7 @@ export const fetchStore = (state = new Map({}), action) => {
 		case ActionTypes.RECEIVE_CITIES:
 		case wishlistActions.RECEIVE_USER_WISHLISTS:
 		case ActionTypes.RECEIVE_BANNERS:
+		case ActionTypes.RECEIVE_USER_GEO_LOCATION:
 		case ActionTypes.RECEIVE_LANGUAGES:
 			return fetched(action.url);
 		default:
@@ -32,6 +33,7 @@ export const fetchingStatus = (state = new Map({ isFetching: 0 }), action) => {
 		case reviewActions.REQUEST_REVIEWS:
 		case ActionTypes.REQUEST_PRODUCT_LIST:
 		case ActionTypes.REQUEST_CITIES:
+		case ActionTypes.REQUEST_USER_GEO_LOCATION:
 		case ActionTypes.REQUEST_CURRENCIES:
 		case ActionTypes.REQUEST_PRODUCTS:
 		case wishlistActions.REQUEST_USER_WISHLISTS:
@@ -44,6 +46,7 @@ export const fetchingStatus = (state = new Map({ isFetching: 0 }), action) => {
 		case reviewActions.RECEIVE_REVIEWS_BY_CATEGORY_ID:
 		case ActionTypes.RECEIVE_PRODUCT_LIST:
 		case ActionTypes.RECEIVE_CITIES:
+		case ActionTypes.RECEIVE_USER_GEO_LOCATION:
 		case ActionTypes.RECEIVE_CURRENCIES:
 		case ActionTypes.RECEIVE_PRODUCTS:
 		case wishlistActions.RECEIVE_USER_WISHLISTS:

@@ -306,6 +306,10 @@ class AppElements extends App {
 			'supply-partner',
 			location,
 		);
+		const isBiLinkGeneratorPage = doesCurrentRouteIncludeString(
+			'bilink-generator',
+			location,
+		);
 		const headerClassDesktop = classNames({
 			'header-spacing': !(
 				isBookingFlowPage({ currentPage, location }) ||
@@ -314,7 +318,8 @@ class AppElements extends App {
 				isCreditsPage ||
 				isPostCovid19Page ||
 				isSupplyPartnerPage ||
-				isCitySearchPage
+				isCitySearchPage ||
+				isBiLinkGeneratorPage
 			),
 		});
 		const headerClassMobile = classNames({
@@ -384,11 +389,14 @@ class AppElements extends App {
 								query={location.query}
 							/>
 						</Conditional>
-						<TimeUrgencyPopup
-							showTimerPopUp={showTimerPopUp}
-							setShowTimerPopUp={this.setShowTimerPopUp}
-							location={location}
-						/>
+						<Conditional if={!isBiLinkGeneratorPage}>
+							<TimeUrgencyPopup
+								showTimerPopUp={showTimerPopUp}
+								setShowTimerPopUp={this.setShowTimerPopUp}
+								location={location}
+								currentPage={currentPage}
+							/>
+						</Conditional>
 						<FacebookSDK key='fb-sdk' />
 						<HasOffers key='has-offers' />
 						<WhyHeadoutStrip key='whyHeadoutStrip' />
@@ -404,12 +412,14 @@ class AppElements extends App {
 						<SmartLook cookies={fromJS(cookies)} />
 						<Footer location={location} />
 						<ServiceWorker key='service-worker' />
-						<TimeUrgencyBanner
-							callback={() => this.setPaddingForMainContainer()}
-							setShowTimerPopUp={this.setShowTimerPopUp}
-							location={location}
-							currentPage={currentPage}
-						/>
+						<Conditional if={!isBiLinkGeneratorPage}>
+							<TimeUrgencyBanner
+								callback={() => this.setPaddingForMainContainer()}
+								setShowTimerPopUp={this.setShowTimerPopUp}
+								location={location}
+								currentPage={currentPage}
+							/>
+						</Conditional>
 						<LoginModal location={location} />
 						<DiscountedFuturesModal />
 						<SafetyDetailsModal />

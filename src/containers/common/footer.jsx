@@ -69,6 +69,10 @@ class FooterElements extends React.Component {
 			'supply-partner',
 			location,
 		);
+		const isBiLinkGeneratorPage = doesCurrentRouteIncludeString(
+			'bilink-generator',
+			location,
+		);
 		return (
 			!showFooter ||
 			host.startsWith('book.') ||
@@ -76,7 +80,8 @@ class FooterElements extends React.Component {
 			isProfilePage ||
 			isVariantPage ||
 			isInWebviewMode ||
-			isSupplyPartnerPage
+			isSupplyPartnerPage ||
+			isBiLinkGeneratorPage
 		);
 	};
 
