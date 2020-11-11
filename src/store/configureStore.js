@@ -12,6 +12,7 @@ import { languageReducer } from 'Reducers/language';
 import { serverStatus } from 'Reducers/serverStatus';
 import { fetchStore } from 'Reducers/fetch';
 import { gtm } from 'Reducers/gtm';
+import { userGeoLocation } from 'Reducers/userGeoLocation';
 
 export const createRootReducer = injectedReducers =>
 	combineReducers({ ...injectedReducers });
@@ -29,6 +30,7 @@ export const configureStore = preloadedState => {
 		serverStatus,
 		fetchStore,
 		gtm,
+		userGeoLocation,
 	}; // Initial Reducers
 	if (isServer()) {
 		const store = createStore(
