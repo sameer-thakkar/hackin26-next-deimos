@@ -96,7 +96,7 @@ export class ProductMainCheckout extends React.Component {
 	state = {
 		forceValidate: false,
 		exitSurveyVisible: false,
-		userSubscribed: true,
+		userSubscribed: false,
 		checkoutStarted: false,
 	};
 
