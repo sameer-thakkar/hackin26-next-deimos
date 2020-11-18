@@ -21,45 +21,42 @@ const CheckoutFootnote = ({
 	productTags,
 	isGiftCreditProduct,
 	isSelfCreditProduct,
-}) => {
-	const headoutCreditsTermsLink = CREDITS_TERMS_AND_CONDITIONS_LINK;
-	return (
-		<>
-			<Conditional
-				if={
-					PlatformUtils.isDesktop() &&
-					(showUserSubscriptionCheckbox || showTermsSection)
-				}
-			>
-				<hr className='border-chalk mt-4' />
-			</Conditional>
-			<Conditional
-				if={
-					showUserSubscriptionCheckbox &&
-					showSubscriptionSectionOnBookingSummary(productTags)
-				}
-			>
-				<Checkbox
-					text={strings.formatString(
-						strings.CHECKOUT_PAGE.SUBSCRIBE_CHECKBOX,
-						capitalizeFirstLetter(domainLabel),
-					)}
-					checked={checkboxState}
-					onToggle={onCheckboxToggle}
-				/>
-			</Conditional>
-			<Conditional if={showTermsSection}>
-				<TermsSection
-					host={host}
-					productTags={productTags}
-					isGiftCreditProduct={isGiftCreditProduct}
-					isSelfCreditProduct={isSelfCreditProduct}
-					headoutCreditsTermsLink={headoutCreditsTermsLink}
-				/>
-			</Conditional>
-		</>
-	);
-};
+}) => (
+	<>
+		<Conditional
+			if={
+				PlatformUtils.isDesktop() &&
+				(showUserSubscriptionCheckbox || showTermsSection)
+			}
+		>
+			<hr className='border-chalk mt-4' />
+		</Conditional>
+		<Conditional
+			if={
+				showUserSubscriptionCheckbox &&
+				showSubscriptionSectionOnBookingSummary(productTags)
+			}
+		>
+			<Checkbox
+				text={strings.formatString(
+					strings.CHECKOUT_PAGE.SUBSCRIBE_CHECKBOX,
+					capitalizeFirstLetter(domainLabel),
+				)}
+				checked={checkboxState}
+				onToggle={onCheckboxToggle}
+			/>
+		</Conditional>
+		<Conditional if={showTermsSection}>
+			<TermsSection
+				host={host}
+				productTags={productTags}
+				isGiftCreditProduct={isGiftCreditProduct}
+				isSelfCreditProduct={isSelfCreditProduct}
+				headoutCreditsTermsLink={CREDITS_TERMS_AND_CONDITIONS_LINK}
+			/>
+		</Conditional>
+	</>
+);
 
 CheckoutFootnote.propTypes = {
 	host: PropTypes.string.isRequired,
