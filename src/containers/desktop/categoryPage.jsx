@@ -98,6 +98,7 @@ class CategoryPageElements extends Component {
 	componentDidUpdate(prevProps) {
 		const {
 			category,
+			categoryId,
 			city,
 			onUrlChange,
 			offset,
@@ -120,9 +121,9 @@ class CategoryPageElements extends Component {
 			this.setLastVisitedCategory(category);
 		}
 		if (
-			prevProps.city !== city ||
+			prevProps.city?.get('cityCode') !== city?.get('cityCode') ||
 			prevProps.queryParams !== queryParams ||
-			prevProps.category !== category
+			prevProps.categoryId !== categoryId
 		) {
 			const {
 				city: nextCity,
