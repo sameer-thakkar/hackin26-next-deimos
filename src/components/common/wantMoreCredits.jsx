@@ -4,9 +4,9 @@ import { isServer } from 'Utils/envUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import {
-	FbIconSvg,
-	EmailIconSvg,
 	CopyIconSvg,
+	EmailIconSvg,
+	FbIconSvg,
 	TwitterIconSvg,
 } from 'Assets/svg/shareItems';
 

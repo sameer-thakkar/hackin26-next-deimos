@@ -8,7 +8,7 @@ import LSpan from '../common/localizedTags/localizedSpan';
 import PlatformUtils from 'Utils/platformUtils';
 import TrustSvg from 'Static/svg/trust.svg';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
-import { getHost, getDomainConfig } from 'Utils/stateUtils';
+import { getDomainConfig, getHost } from 'Utils/stateUtils';
 
 import { TrustpilotStarsSvg } from 'Assets/svg/trust';
 

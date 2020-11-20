@@ -1,18 +1,14 @@
 import { fromJS, List } from 'immutable';
 import {
 	BANNER_IMAGE_SIZE,
-	BANNER_TYPES,
 	PAGE_TYPE,
 	PRODUCT_BANNER_SIZE,
 	STORE_ENTITY_TYPE,
 	STORE_JS_VERSION,
-	TIMER_INFO_EXPERIMENT,
 	UNIT_ABBREVIATIONS,
 } from 'Constants/constants';
-import { read, clear, write } from './localStoreUtils';
-import { log } from './logUtils';
+import { clear, read, write } from './localStoreUtils';
 import { stripUnnecessaryDecimals } from './stringUtils';
-import { computeTimestampFromWildcard } from './timeUrgencyUtils';
 import { strings } from 'Constants/strings';
 import { format, localDateToJsDate } from 'Utils/dateUtils';
 

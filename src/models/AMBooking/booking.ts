@@ -4,20 +4,24 @@ import PaymentDetails from './paymentDetails';
 
 class Booking extends Record(
 	{
+		affiliateMetadata: null,
 		bookingDetails: new BookingDetails(),
+		externalPaymentSourceInfo: null,
 		listBookingUserFields: null,
 		paymentDetails: new PaymentDetails(),
 		paymentGatewayCode: null,
-		affiliateMetadata: null,
+		paymentMethod: null,
 		usingHeadoutWalletPay: Boolean,
 	},
 	'Booking',
 ) {
+	public affiliateMetadata: string;
 	public bookingDetails: BookingDetails;
+	public externalPaymentSourceInfo: object;
 	public listBookingUserFields: any;
 	public paymentDetails: PaymentDetails;
 	public paymentGatewayCode: string;
-	public affiliateMetadata: string;
+	public paymentMethod: string;
 	public usingHeadoutWalletPay: boolean;
 }
 

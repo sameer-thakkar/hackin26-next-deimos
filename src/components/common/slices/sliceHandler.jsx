@@ -1,7 +1,6 @@
 // Node Modules
 import React from 'react';
 import styled from 'styled-components';
-
 // Slices
 import TabWrapper from 'Components/common/slices/tabWrapper';
 import Tab from 'Components/common/slices/tab';

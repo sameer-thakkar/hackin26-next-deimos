@@ -1,8 +1,8 @@
 import { Map } from 'immutable';
 import { decrementAPICount } from 'Actions/apiCount';
 import {
-	requestCreditsPurchaseRedirection,
 	receivedCreditsPurchaseRedirection,
+	requestCreditsPurchaseRedirection,
 } from 'Actions/creditsPurchaseRedirection';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';

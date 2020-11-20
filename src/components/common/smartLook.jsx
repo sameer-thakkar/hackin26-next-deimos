@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { getSmartLookKey } from 'Utils/keyUtils';
 import { COOKIE, PAGE_TYPE } from 'Constants/constants';
-import { isBot, getCurrentPage } from 'Utils/stateUtils';
+import { getCurrentPage, isBot } from 'Utils/stateUtils';
 import { isServer } from 'Utils/envUtils';
 import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 

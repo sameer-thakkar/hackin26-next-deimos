@@ -10,7 +10,7 @@ import {
 	PROFILE_TYPE,
 } from 'Constants/constants';
 import { getPriceProfile } from 'Utils/bookingUtils';
-import { getProduct, getPricing, getBooking } from 'Utils/stateUtils';
+import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { isServer } from 'Utils/envUtils';
 import { setBookingTourId } from 'Actions/booking';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';

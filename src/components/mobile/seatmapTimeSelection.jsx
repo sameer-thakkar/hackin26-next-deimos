@@ -11,9 +11,9 @@ import { notify } from '../common/notify';
 import { strings } from 'Constants/strings';
 import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 import {
-	getNodeFromClassName,
-	getHeightForContainerInPixels,
 	checkIfClassNameExistsInList,
+	getHeightForContainerInPixels,
+	getNodeFromClassName,
 } from 'Utils/gen';
 import { isServer } from 'Utils/envUtils';
 

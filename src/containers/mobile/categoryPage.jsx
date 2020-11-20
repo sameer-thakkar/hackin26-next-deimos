@@ -6,15 +6,15 @@ import { List } from 'immutable';
 import { changeCity } from 'Actions/city';
 import { fetchProductList } from 'Thunks/productList';
 import {
-	getCityAndCategoryId,
 	getApiQuery,
 	getCategoryUrl,
+	getCityAndCategoryId,
 } from 'Utils/categoryUtils';
 import { getFilters, removeFilterKeys, replacePageQuery } from 'Utils/urlUtils';
 import {
-	getMockStore,
-	getCitiesMap,
 	getCategory,
+	getCitiesMap,
+	getMockStore,
 	getSafeCategoryIds,
 } from 'Utils/stateUtils';
 import { changePage } from 'Actions/page';

@@ -6,7 +6,7 @@ import { withRouter } from 'next/router';
 import { fetchSuperCategoriesAll } from 'Thunks/category';
 import { fetchCities } from 'Thunks/city';
 import { fetchProductList } from 'Thunks/productList';
-import { getCurrentPage, getCurrentCityCode } from 'Utils/stateUtils';
+import { getCurrentCityCode, getCurrentPage } from 'Utils/stateUtils';
 import { getCategoryUrl } from 'Utils/categoryUtils';
 import { getCityUrl } from 'Utils/cityUtils';
 import { PAGE_TYPE, SORT_TYPE } from 'Constants/constants';

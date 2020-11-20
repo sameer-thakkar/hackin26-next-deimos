@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Conditional from '../common/conditional';
-
 /* Comp */
 import LSpan from '../common/localizedTags/localizedSpan';
 /* Const */

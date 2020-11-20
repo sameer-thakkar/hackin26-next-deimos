@@ -3,7 +3,7 @@ import {
 	COOKIE,
 	NYC_CONCIERGE_SUPPORT_PHONE_NUMBER,
 } from 'Constants/constants';
-import { getTimeSlot, getPeopleDescription } from './bookingUtils';
+import { getPeopleDescription, getTimeSlot } from './bookingUtils';
 import { format, formatTime } from './dateUtils';
 import { getTour } from './pricingUtils';
 import { ProfileType } from 'Models/user';

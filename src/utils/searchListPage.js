@@ -1,10 +1,10 @@
 import Router from 'next/router';
 import { PAGE_TYPE, SEARCH_EVENT } from 'Constants/constants';
 import {
-	getSearchResults,
-	getFetchingStatusFromSearchResults,
 	getCitiesMap,
 	getCurrentCityCode,
+	getFetchingStatusFromSearchResults,
+	getSearchResults,
 } from './stateUtils';
 import { fetchSearchResults } from 'Thunks/search';
 import {

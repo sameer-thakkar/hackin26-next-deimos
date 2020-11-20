@@ -1,27 +1,27 @@
 import Router from 'next/router';
 import {
-	getTourCityCode,
 	getPrimaryImageUrl,
-	isSelfCreditProduct as isSelfCreditProductfromProductUtils,
-	isGiftCreditProduct as isGiftCreditProductfromProductUtils,
+	getTourCityCode,
 	isDiscountedFuturesProduct,
+	isGiftCreditProduct as isGiftCreditProductfromProductUtils,
+	isSelfCreditProduct as isSelfCreditProductfromProductUtils,
 } from './productUtils';
 import { getImgixImageUrlFixed } from './imageUtils';
 import { List } from 'immutable';
 import {
-	getItineraryProductId,
 	getBooking,
-	getProductTags,
-	getCurrentCityTimeZone,
 	getCitiesMap,
-	getProduct,
-	getPricing,
-	getUser,
-	getTicket,
-	getIsFetchingOrderStatusConfirmation,
-	getOrderStatusConfirmation,
-	getHost,
+	getCurrentCityTimeZone,
 	getDomainLogoConfig,
+	getHost,
+	getIsFetchingOrderStatusConfirmation,
+	getItineraryProductId,
+	getOrderStatusConfirmation,
+	getPricing,
+	getProduct,
+	getProductTags,
+	getTicket,
+	getUser,
 } from './stateUtils';
 import liveChatSalesTracker from './liveChatSalesTracker';
 import { setBookingStage } from 'Actions/booking';
@@ -30,10 +30,10 @@ import { fetchTickets } from 'Thunks/ticket';
 import { fetchItineraryDetails } from 'Thunks/itinerary';
 import { bookingFlowReplace, getCurrentBookingStage } from './bookingFlowUtils';
 import {
-	getTicketDescription,
-	getPeopleDescription,
 	getAddressLine,
 	getMicroauthDetails,
+	getPeopleDescription,
+	getTicketDescription,
 } from './bookingUtils';
 import {
 	BOOKING_FLOW_STAGE,

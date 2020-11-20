@@ -5,8 +5,8 @@ import fetch from 'Utils/fetchWrapper';
 import { log } from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 import {
-	updateBookingDateTimezone,
 	getAMBookingDetails as getAMBookingDetailsfromBookingUtils,
+	updateBookingDateTimezone,
 } from 'Utils/bookingUtils';
 import { notify } from 'Components/common/notify';
 import { getAMBookingDetails as getAMBookingDetailsfromSeatmapUtils } from 'Utils/seatmapUtils';
@@ -14,9 +14,9 @@ import { fetchedBreakup, fetchingBreakup } from 'Actions/breakup';
 import { setThunkErrorByCategory } from 'Actions/thunkErrors';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import {
-	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 	getCurrentCityTimeZone,
 	getOriginalPricingObject,
+	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 } from 'Utils/stateUtils';
 
 export const fetchBreakup = ({

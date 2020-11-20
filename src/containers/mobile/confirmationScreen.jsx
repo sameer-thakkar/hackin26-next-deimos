@@ -22,11 +22,11 @@ import FreeTourSection from 'Components/mobile/freeTourSection';
 import NeedToKnow from 'Components/mobile/needToKnow';
 import { truncateToWord } from 'Utils/stringUtils';
 import {
+	getConstructedDateTimeData,
+	getPeopleDisplayDescription,
+	getTicketDescription as getTicketDescriptionfromBookingUtils,
 	getUserEmailFromUserFields,
 	updateBookingDateTimezone,
-	getConstructedDateTimeData,
-	getTicketDescription as getTicketDescriptionfromBookingUtils,
-	getPeopleDisplayDescription,
 } from 'Utils/bookingUtils';
 import PopUpFooter from 'Components/mobile/popUpFooter';
 import ShareExperience from 'Components/mobile/shareExperience';
@@ -80,18 +80,18 @@ import {
 	trackPageView,
 } from 'Utils/analytics';
 import {
-	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
 	getPeopleDescription,
+	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
 } from 'Utils/seatmapUtils';
 import { notify } from 'Components/common/notify';
 import NonExperienceConfirmationPage from '../common/nonExperienceConfirmationPage';
-import { getLocalTimezoneSuffix, getLocalTimezone } from 'Utils/dateUtils';
+import { getLocalTimezone, getLocalTimezoneSuffix } from 'Utils/dateUtils';
 
 import {
 	CalendarIconSvg,
+	MobileHandSvg,
 	PinIconSvg,
 	RightArrowIconSvg,
-	MobileHandSvg,
 } from 'Assets/svg/product';
 import { DotsIllustrationOneSvg } from 'Assets/svg/mobile/needToKnow';
 import { productStore, similarProductStore } from 'Reducers/product';

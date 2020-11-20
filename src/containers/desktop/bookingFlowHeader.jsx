@@ -4,10 +4,10 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import { Map } from 'immutable';
 import {
-	getProduct,
+	getCitiesMap,
 	getCurrentCity,
 	getCurrentCityCode,
-	getCitiesMap,
+	getProduct,
 } from 'Utils/stateUtils';
 import Logo from '../common/logo';
 import SupportOptionsDropdown from 'Components/desktop/supportOptions';

@@ -26,32 +26,34 @@ import { changePage } from 'Actions/page';
 import { deleteInvalidSelectedSeat } from 'Actions/seatSelectionValidation';
 import {
 	getBooking,
-	getCurrentCity,
-	getProduct,
-	getCitiesMap,
-	getPricing,
 	getCardCheckFlag,
-	hasAssociatedPaymentGateway as hasAssociatedPaymentGatewayfromStateUtils,
-	getPaymentGateway,
-	getPaymentGatewayType,
-	getPaymentGatewayKey,
-	getUser,
+	getCitiesMap,
+	getCurrentCity,
 	getCurrentCurrency,
-	getTicket,
+	getCustomPaymentFieldValues,
+	getHost,
 	getIsFetchingOrderStatusConfirmation,
 	getOrderStatusConfirmation,
-	getHost,
-	isBot as isBotfromStateUtils,
-	getUserGeoLocation,
-	getSelectedSeatsValidationDetails,
+	getPaymentGateway,
+	getPaymentGatewayKey,
+	getPaymentGatewayType,
+	getPaymentMethodsInfo,
+	getPricing,
+	getProduct,
 	getProductTags,
+	getSelectedSeatsValidationDetails,
+	getTicket,
+	getUser,
+	getUserGeoLocation,
+	hasAssociatedPaymentGateway as hasAssociatedPaymentGatewayfromStateUtils,
+	isBot as isBotfromStateUtils,
 	isSingleVariantDiscountedFuture as isSingleVariantDiscountedFuturefromStateUtils,
 } from './stateUtils';
 import { getCardBin, getCardNumber } from './cardUtils';
 import {
-	isSelfCreditProduct as isSelfCreditProductfromProductUtils,
-	isGiftCreditProduct as isGiftCreditProductfromProductUtils,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
+	isGiftCreditProduct as isGiftCreditProductfromProductUtils,
+	isSelfCreditProduct as isSelfCreditProductfromProductUtils,
 } from './productUtils';
 import {
 	HEADOUT_SUPPORT_LINE,
@@ -74,6 +76,7 @@ import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { fetchSelectedSeatsValidationDetails } from 'Thunks/seatsValidation';
 import { fetchOrderStatusConfirmation } from 'Thunks/order';
 import { getLocationObjectFromRouter } from './urlUtils';
+import { setCustomPaymentFieldValue } from 'Actions/paymentGateway';
 
 export const mapDispatchToProps = (dispatch, ownProps) => ({
 	fetchUserDetails({ cookies }) {
@@ -226,6 +229,11 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 	onDeleteSeatFromSelectedSeatsValidationDetails(bookableId) {
 		dispatch(deleteInvalidSelectedSeat(bookableId));
 	},
+	onSettingCustomPaymentFieldValue(paymentMethod, customFieldId, value) {
+		dispatch(
+			setCustomPaymentFieldValue(paymentMethod, customFieldId, value),
+		);
+	},
 });
 
 export const mapStateToProps = (state, ownProps) => {
@@ -262,7 +270,7 @@ export const mapStateToProps = (state, ownProps) => {
 		state,
 		getCardBin(getCardNumber({ paymentCard })),
 	);
-	const paymentGateway = getPaymentGateway(
+	const paymentGatewayCode = getPaymentGateway(
 		state,
 		getCardBin(getCardNumber({ paymentCard })),
 		isCardCheckRequired,
@@ -270,6 +278,8 @@ export const mapStateToProps = (state, ownProps) => {
 	);
 	const paymentGatewayType = getPaymentGatewayType(state);
 	const paymentGatewayKey = getPaymentGatewayKey(state);
+	const paymentMethodsInfo = getPaymentMethodsInfo(state);
+	const customPaymentFieldValues = getCustomPaymentFieldValues(state);
 	const seatSVG = state.getIn(['seatSVGs', String(id), 'svg']);
 	const user = getUser(state);
 	const currencies = state.get('currencies');
@@ -311,9 +321,11 @@ export const mapStateToProps = (state, ownProps) => {
 		id,
 		location,
 		params,
-		paymentGateway,
+		paymentGatewayCode,
 		paymentGatewayType,
 		paymentGatewayKey,
+		paymentMethodsInfo,
+		customPaymentFieldValues,
 		isCardCheckRequired,
 		isSelfCreditProduct,
 		isGiftCreditProduct,

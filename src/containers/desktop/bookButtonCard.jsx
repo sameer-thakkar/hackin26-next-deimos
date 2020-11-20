@@ -11,10 +11,10 @@ import BestPriceGuaranteed from 'Components/desktop/bestPriceGuaranteed';
 import DualMonthCalendar from './dualMonthBookingCalendar';
 import {
 	getBooking,
-	getPricing,
 	getCitiesMap,
-	getUser,
 	getHost,
+	getPricing,
+	getUser,
 } from 'Utils/stateUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { strings } from 'Constants/strings';

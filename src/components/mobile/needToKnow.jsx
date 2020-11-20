@@ -4,11 +4,11 @@ import { openChat } from 'Utils/chatUtils';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
 import {
-	DotsIllustrationOneSvg,
 	CalendarIconSvg,
+	ChatIconSvg,
+	DotsIllustrationOneSvg,
 	RightArrowIconSvg,
 	ShareIconSvg,
-	ChatIconSvg,
 } from 'Assets/svg/mobile/needToKnow';
 
 const NeedToKnow = ({ addToCalendar, shareExperience }) => {

@@ -20,17 +20,17 @@ import {
 	PRODUCT_TAG_TYPE,
 } from 'Constants/constants';
 import {
+	getHost,
+	getPricing,
 	getSelectedDate,
 	getSelectedTime,
 	getVariantOrdering,
-	getPricing,
-	getHost,
 } from 'Utils/stateUtils';
 import {
 	compareTime,
 	format,
-	localDateToJsDate,
 	getHumanReadableTime,
+	localDateToJsDate,
 } from 'Utils/dateUtils';
 import { log } from 'Utils/logUtils';
 import { getPriceTag } from 'Utils/pricingUtils';
@@ -40,7 +40,7 @@ import {
 	getFirstAvailableTimeAcrossVariants,
 	getFlexiTours,
 } from 'Utils/bookingFlowUtils';
-import { takeOutKeys, removeSubArrayFromArray } from 'Utils/gen';
+import { removeSubArrayFromArray, takeOutKeys } from 'Utils/gen';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 class VariantWrapper extends React.Component {

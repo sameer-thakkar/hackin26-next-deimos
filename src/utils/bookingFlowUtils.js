@@ -3,15 +3,15 @@ import { List, Map } from 'immutable';
 import { renderError } from 'Server/errors';
 import { getProduct } from 'Utils/stateUtils';
 import {
+	getProductMetaDescription,
 	getProductPageTitle,
 	getURLSlugForEntity,
-	getProductMetaDescription,
 } from 'Utils/productUtils';
 import {
-	localDateToJsDate,
 	format,
-	formatTime,
 	formatDurationToHoursMinutes,
+	formatTime,
+	localDateToJsDate,
 } from 'Utils/dateUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
@@ -33,12 +33,12 @@ import {
 } from 'Constants/constants';
 import fetch from 'Utils/fetchWrapper';
 import {
+	getAvailableDates,
 	getInventoryWithMinPrice,
 	getListingPriceFromPriceProfile,
-	getAvailableDates,
 	getMinMaxPax,
 } from 'Utils/pricingUtils';
-import { takeOutKeys, removeSubArrayFromArray, fromEntries } from 'Utils/gen';
+import { fromEntries, removeSubArrayFromArray, takeOutKeys } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	doesCurrentRouteIncludeString,
@@ -47,6 +47,7 @@ import {
 	getStringifiedQueryFromObject,
 	isNumericProductId,
 } from 'Utils/urlUtils';
+import { strings } from 'Constants/strings';
 
 export const getSelectionStateQuery = ({
 	date,
@@ -1028,3 +1029,7 @@ export const hasValidPricingInLimitedInventoryData = pricing => {
 	const availableDatesinStore = getAvailableDates(pricing);
 	return availableDatesinStore.size > 0;
 };
+
+export const getBookButtonText = (paymentMethodsInfo, method) =>
+	paymentMethodsInfo?.find(({ paymentMethod }) => paymentMethod === method)
+		?.bookButtonText || strings.CPCB_CONFIRM_N_PAY;

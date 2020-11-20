@@ -5,10 +5,10 @@ import { withRouter } from 'next/router';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import {
-	TextBlock as Text,
 	Container,
 	ContainerItem,
 	Icon,
+	TextBlock as Text,
 } from '@headout/aer';
 import chevron from 'Static/svg/desktop/chevron.svg';
 import chevronGallery from 'Static/svg/desktop/chevron-gallery.svg';

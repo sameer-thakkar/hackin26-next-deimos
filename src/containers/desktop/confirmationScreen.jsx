@@ -9,8 +9,8 @@ import ProductCardList from 'Components/common/productCardList';
 import VoucherConfirmation from 'Components/common/voucherConfirmation';
 import FreeTourSection from 'Components/desktop/freeTourSection';
 import {
-	getUserEmailFromUserFields,
 	getNameFromUserFields,
+	getUserEmailFromUserFields,
 	updateBookingDateTimezone,
 } from 'Utils/bookingUtils';
 import { getFirstName } from 'Utils/stringUtils';

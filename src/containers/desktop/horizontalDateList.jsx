@@ -6,7 +6,7 @@ import moment from 'moment';
 import withCookies from 'HOC/withCookies';
 /* Utils */
 import PlatformUtils from 'Utils/platformUtils';
-import { getPricing, getBooking } from 'Utils/stateUtils';
+import { getBooking, getPricing } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 /* Actions */
 import { setBookingDate } from 'Actions/booking';

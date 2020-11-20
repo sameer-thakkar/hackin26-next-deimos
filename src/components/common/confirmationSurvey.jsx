@@ -84,10 +84,7 @@ class ConfirmationSurvey extends React.Component {
 	render() {
 		const { showCitySelectionList, userName, cityName } = this.props;
 		return (
-			<Modal
-				open={this.state.open}
-				contentClassName='confirmation-popup-content'
-			>
+			<Modal open={this.state.open} contentClassName='popup-content'>
 				<p className='core-text-header confirmation-popup-header'>
 					{userName}, your booking is done.
 				</p>

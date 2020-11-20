@@ -9,6 +9,7 @@ import { openChatWithCustomVariables } from 'Utils/chatUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { trackEvent, trackPageView } from 'Utils/analytics';
+import { strings } from 'Constants/strings';
 
 const getHelpPageComponent = ComponentToRender => {
 	return class extends React.Component {
@@ -179,7 +180,7 @@ const getHelpPageComponent = ComponentToRender => {
 				return null;
 			}
 			if (!selectedFlow && userValidated) {
-				this.showError(`Please select an option`);
+				this.showError(strings.PLEASE_SELECT);
 				return null;
 			}
 			if (selectedFlow === HELP_PAGE.BOOKING_FLOW.RESEND) {

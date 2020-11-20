@@ -3,7 +3,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
-
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
 import { notify } from 'Components/common/notify';
@@ -23,34 +22,43 @@ import SvgSelectPaxScreen from 'Containers/mobile/svgSelectPaxScreen';
 import SeatmapSelectScreenMobile from 'Containers/mobile/seatmapSelectScreen';
 import SeatmapVariantScreenMobile from 'Containers/mobile/seatmapVariantScreen';
 import CheckoutScreenMobile from 'Containers/mobile/checkoutScreen';
-
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-
 /* Constants */
 import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
 
 const BookingFlowRouteScreen = props => {
-	const [hasDiscountedFuturesHandled, setHasDiscountedFuturesHandled] = React.useState(false);
+	const [
+		hasDiscountedFuturesHandled,
+		setHasDiscountedFuturesHandled,
+	] = React.useState(false);
 	const {
 		location: { href, query },
 		calculatedLocationFromQuery = {},
 		errorMessageToShow,
-		isServer
+		isServer,
 	} = props;
 	if (errorMessageToShow) {
 		notify.show(errorMessageToShow, 'error', 8000);
 	}
-	const {lang} = query;
-	const stageAsPerUrl = href && href.split('/') ? href.split('/')[lang ? 4: 3] : '';
-	const subStageAsPerUrl = href && href.split('/') ? href.split('/')[lang ? 5 : 4] : '';
-	let finalStage = `${stageAsPerUrl}${subStageAsPerUrl ? subStageAsPerUrl : ''}`;
-	if (calculatedLocationFromQuery ) {
-		const { calculatedRoute, calculatedHref, calculatedPagesRoute } = calculatedLocationFromQuery;
+	const { lang } = query;
+	const stageAsPerUrl =
+		href && href.split('/') ? href.split('/')[lang ? 4 : 3] : '';
+	const subStageAsPerUrl =
+		href && href.split('/') ? href.split('/')[lang ? 5 : 4] : '';
+	let finalStage = `${stageAsPerUrl}${
+		subStageAsPerUrl ? subStageAsPerUrl : ''
+	}`;
+	if (calculatedLocationFromQuery) {
+		const {
+			calculatedRoute,
+			calculatedHref,
+			calculatedPagesRoute,
+		} = calculatedLocationFromQuery;
 		const stageAsPerQuery =
 			calculatedHref && calculatedHref.split('/')
-				? calculatedHref.split('/')[lang ? 4: 3]
+				? calculatedHref.split('/')[lang ? 4 : 3]
 				: '';
 		const subStageAsPerQuery =
 			calculatedHref && calculatedHref.split('/')
@@ -58,90 +66,81 @@ const BookingFlowRouteScreen = props => {
 				: '';
 
 		if (stageAsPerQuery && stageAsPerUrl !== stageAsPerQuery) {
-			finalStage = `${stageAsPerQuery}${subStageAsPerQuery ? subStageAsPerQuery : ''}`;
+			finalStage = `${stageAsPerQuery}${
+				subStageAsPerQuery ? subStageAsPerQuery : ''
+			}`;
 			Router.replace(calculatedPagesRoute, calculatedRoute);
 		}
 	}
 	const isDesktop = PlatformUtils.isDesktop();
 	switch (finalStage) {
 		case BOOKING_FLOW_STAGE.SELECT:
-			return isDesktop ?
-				<SelectScreenDesktop/> :
-				<SelectScreenMobile/>;
+			return isDesktop ? <SelectScreenDesktop /> : <SelectScreenMobile />;
 
 		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.TIME}`:
-			return isDesktop ?
-				null :
-				(
-					<SelectScreenMobile>
-						<SelectTimeScreenMobile/>
-					</SelectScreenMobile>
-				);
+			return isDesktop ? null : (
+				<SelectScreenMobile>
+					<SelectTimeScreenMobile />
+				</SelectScreenMobile>
+			);
 
 		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.PAX}`:
-			return isDesktop ? null :
-				(
-					<SelectScreenMobile>
-						<SelectPaxScreenMobile/>
-					</SelectScreenMobile>
-				);
+			return isDesktop ? null : (
+				<SelectScreenMobile>
+					<SelectPaxScreenMobile />
+				</SelectScreenMobile>
+			);
 
 		case BOOKING_FLOW_STAGE.CHECKOUT:
 			return isDesktop ? (
-				<CheckoutScreenDesktop/>
+				<CheckoutScreenDesktop />
 			) : (
-				<CheckoutScreenMobile/>
+				<CheckoutScreenMobile />
 			);
 
 		case BOOKING_FLOW_STAGE.SVG_SELECT:
 			return isDesktop ? (
-				<SvgSelectScreenDesktop/>
+				<SvgSelectScreenDesktop />
 			) : (
-				<SvgSelectScreenMobile/>
+				<SvgSelectScreenMobile />
 			);
 
 		case BOOKING_FLOW_STAGE.SVG_VARIANT:
 			return isDesktop ? (
-				<SvgVariantScreenDesktop/>
+				<SvgVariantScreenDesktop />
 			) : (
-				<SvgVariantScreenMobile/>
+				<SvgVariantScreenMobile />
 			);
 
 		case `${BOOKING_FLOW_STAGE.SVG_VARIANT}${BOOKING_FLOW_SUBSTAGE.PAX}`:
-			return isDesktop ?
-				null
-			 : (
+			return isDesktop ? null : (
 				<SvgVariantScreenMobile>
 					<SvgSelectPaxScreen />
 				</SvgVariantScreenMobile>
 			);
 
 		case BOOKING_FLOW_STAGE.SVG_CHECKOUT:
-			return isDesktop ?
-				null :
-				<CheckoutScreenMobile/>;
+			return isDesktop ? null : <CheckoutScreenMobile />;
 
 		case BOOKING_FLOW_STAGE.SEATMAP_SELECT:
 			return isDesktop ? (
-				<SeatmapSelectScreenDesktop/>
+				<SeatmapSelectScreenDesktop />
 			) : (
-				<SeatmapSelectScreenMobile/>
+				<SeatmapSelectScreenMobile />
 			);
 
 		case BOOKING_FLOW_STAGE.SEATMAP_VARIANT:
 			return isDesktop ? (
-				<SeatmapVariantScreenDesktop/>
+				<SeatmapVariantScreenDesktop />
 			) : (
-				<SeatmapVariantScreenMobile/>
+				<SeatmapVariantScreenMobile />
 			);
 
 		case BOOKING_FLOW_STAGE.SEATMAP_CHECKOUT:
-			return isDesktop ?
-				null :
-				<SeatmapCheckoutScreenMobile/>;
+			return isDesktop ? null : <SeatmapCheckoutScreenMobile />;
 
 		default:
-			return <PageLoader/>;
+			return <PageLoader />;
 	}
 };
 

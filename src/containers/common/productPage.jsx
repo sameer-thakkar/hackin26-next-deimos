@@ -21,15 +21,6 @@ import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import { openSafetyDetailsModal } from 'Actions/safetyDetails';
 import { sendVariableToDataLayer } from 'Utils/analytics';
-import { banners } from 'Reducers/banner';
-import { productList } from 'Reducers/productList';
-import { productStore, similarProductStore } from 'Reducers/product';
-import { categoryStore, subCategories } from 'Reducers/category';
-import { wishlistStore } from 'Reducers/wishlist';
-import { safetyDetails } from 'Reducers/safetyDetails';
-import { bookings } from 'Reducers/booking';
-import { pricingStore } from 'Reducers/pricing';
-import { discountedFutures } from 'Reducers/discountedFutures';
 
 class ProductPageElements extends React.Component {
 	static propTypes = {

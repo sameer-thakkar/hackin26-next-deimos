@@ -2,7 +2,7 @@ import React from 'react';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { getProduct, getPricing, getBooking } from 'Utils/stateUtils';
+import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { trackEvent, trackPageView } from 'Utils/analytics';
 import { setBookingTime, setBookingTourId } from 'Actions/booking';
 import { fetchPricing } from 'Thunks/pricing';
@@ -18,8 +18,8 @@ import { strings } from 'Constants/strings';
 import { BOOKING_FLOW_TYPE, PAGE_TYPE } from 'Constants/constants';
 import {
 	getAnalyticsFlowType,
-	isUnavailableProduct,
 	isSingleDateProduct as isSingleDateProductFromBookingUtils,
+	isUnavailableProduct,
 } from 'Utils/bookingFlowUtils';
 
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';

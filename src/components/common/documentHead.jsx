@@ -2,13 +2,13 @@ import React from 'react';
 import { useAmp } from 'next/amp';
 import {
 	AMPLITUDE_KEY,
-	GTM_AMP_URL,
-	GTM_AMP_AUTH_PROD,
 	GTM_AMP_AUTH_DEV,
-	GTM_AMP_KEY_PROD,
+	GTM_AMP_AUTH_PROD,
 	GTM_AMP_KEY_DEV,
+	GTM_AMP_KEY_PROD,
 	GTM_AMP_PREVIEW_DEV,
 	GTM_AMP_PREVIEW_PROD,
+	GTM_AMP_URL,
 } from 'Constants/constants';
 import { isProductionEnvironment } from 'Utils/envUtils';
 import Conditional from './conditional';

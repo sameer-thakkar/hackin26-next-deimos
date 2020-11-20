@@ -7,10 +7,10 @@ import {
 } from './bookingFlowUtils';
 import MicroauthRequest from 'Models/microauth/microauthRequest';
 import {
-	getItineraryProductId,
-	getProduct,
-	getPricing,
 	getBooking,
+	getItineraryProductId,
+	getPricing,
+	getProduct,
 } from './stateUtils';
 import { resetBookingStore, setBookingStage } from 'Actions/booking';
 import { fetchItineraryDetails } from 'Thunks/itinerary';

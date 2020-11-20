@@ -5,7 +5,7 @@ import { getDuration, getOpenCloseTime } from 'Utils/variantUtils';
 import { INVENTORY_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
-import { TimeIconSvg, DurationIconSvg } from 'Assets/svg/mobile/bookingPage';
+import { DurationIconSvg, TimeIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 const VariantSchedule = ({ tour, inventory, timezoneSuffix, className }) => {
 	if (tour.size <= 0 || !inventory || inventory.size <= 0) return null;

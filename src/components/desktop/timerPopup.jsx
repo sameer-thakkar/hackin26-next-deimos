@@ -4,7 +4,6 @@ import styled from 'styled-components';
 import moment from 'moment';
 import Router from 'next/router';
 import { makeTwoDigit } from 'Utils/gen';
-import { getBannerInfo } from 'Utils/biLinkHelperUtils';
 import {
 	BANNER_DISPLAY_SIZE,
 	BANNER_PLATFORM,

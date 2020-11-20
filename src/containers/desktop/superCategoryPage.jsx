@@ -25,11 +25,11 @@ import {
 	trackPageView,
 } from 'Utils/analytics';
 import {
-	getMockStore,
 	getCategory,
 	getCategoryMap,
-	getSafeCategoryIds,
 	getCitiesMap,
+	getMockStore,
+	getSafeCategoryIds,
 } from 'Utils/stateUtils';
 import {
 	getCategoryUrl,

@@ -6,7 +6,6 @@ import HeaderCategoryNode from 'Components/common/headerCategoryNode';
 import HeaderCategoryLeaf from 'Components/common/headerCategoryLeaf';
 import { getCategoryUrl } from 'Utils/categoryUtils';
 import { getCategoryMap } from 'Utils/stateUtils';
-import ViewAllProducts from 'Components/common/viewAllProducts';
 
 /**
  * @TODO - Rewrite this component.

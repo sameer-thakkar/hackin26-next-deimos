@@ -3,10 +3,8 @@ import React from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-
 /* Components */
 import Image from '../common/lazyImage';
-
 /* Typography */
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';

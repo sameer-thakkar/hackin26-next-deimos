@@ -64,9 +64,7 @@ import { isServer } from 'Utils/envUtils';
 import { withReducers } from 'Store/injectReducers';
 import { categoryStore, subCategories } from 'Reducers/category';
 import { userStore } from 'Reducers/user';
-import { productStore } from 'Reducers/product';
 import { wishlistStore } from 'Reducers/wishlist';
-import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
 import { ChevronDown } from 'Assets/svg/tourListPage';
 import { AppIconSvg } from 'Assets/svg/header';
 

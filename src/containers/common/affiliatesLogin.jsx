@@ -5,16 +5,10 @@ import { Map } from 'immutable';
 import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import Logo from './logo';
-import { constructCityURL, getApiString } from 'Utils/urlUtils';
+import { constructCityURL } from 'Utils/urlUtils';
 import Button from 'Components/common/button';
 import { authenticateAffiliate } from 'Thunks/user';
-import {
-	getCategoryMap,
-	getCitiesMap,
-	getHost,
-	getSuperCategoryIdsByCityCode,
-	isDigitalExperienceCity,
-} from 'Utils/stateUtils';
+import { getCitiesMap } from 'Utils/stateUtils';
 
 class AffiliatesLogin extends React.PureComponent {
 	static propTypes = {

@@ -23,6 +23,12 @@ import amex from 'Static/svg/desktop/amex.svg';
 import discover from 'Static/svg/desktop/discover.svg';
 import { identifyCardProvider, isValidCardNo } from 'Utils/paymentUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
+import {
+	CARD_NUMBER_PLACEHOLDER,
+	SECURITY_COMPLIANCE_SVG,
+} from 'Constants/constants';
+import AcceptedPaymentMethods from 'Components/common/acceptedPaymentMethods';
+import Conditional from 'Components/common/conditional';
 
 class PaymentCardComponentElements extends PaymentCardComponentBase {
 	icon = creditFront;
@@ -127,7 +133,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 	};
 
 	render() {
-		const { paymentCard, forceValidate } = this.props;
+		const { paymentCard, paymentMethodsInfo, forceValidate } = this.props;
 		const { cardHolderName, cvv } = paymentCard;
 
 		if (forceValidate) {
@@ -139,18 +145,14 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 
 		const expiryText = this.getExpiryText();
 		return (
-			<Container direction='col' tailwind='mt-4'>
-				<ContainerItem>
-					<Container tailwind='w-full' direction='col'>
-						<Text size='2' weight='bold' color='davy-grey'>
-							{strings.PMP_HOLDER_NAME.title}
-						</Text>
-
-						<ContainerItem>
-							<Container
-								align='center'
-								tailwind='w-full mt-2 mb-2'
-							>
+			<>
+				<Container direction='col' tailwind='mt-4'>
+					<ContainerItem>
+						<Container tailwind='w-full' direction='col'>
+							<Text size='2' weight='bold' color='davy-grey'>
+								{strings.PMP_HOLDER_NAME.title}
+							</Text>
+							<Container tailwind='mt-2 mb-2'>
 								<ContainerItem
 									width='1/2'
 									tailwind='relative  pr-1.5'
@@ -182,110 +184,132 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 										</Text>
 									) : null}
 								</ContainerItem>
-
-								<ContainerItem width='1/2' tailwind='pl-1.5'>
-									<Image
-										fit='contain'
-										src={getImgixUrl({
-											url:
-												'https://cdn-s3.headout.com/assets/images/checkout/payment-methods.svg',
-											height: 16,
-											quality: 50,
-										})}
-										height={2}
-									/>
-								</ContainerItem>
+								<Conditional
+									if={!paymentMethodsInfo?.length > 1}
+								>
+									<ContainerItem
+										width='1/2'
+										tailwind='pl-1.5 items-center'
+									>
+										<AcceptedPaymentMethods />
+									</ContainerItem>
+								</Conditional>
 							</Container>
-						</ContainerItem>
-					</Container>
-				</ContainerItem>
+						</Container>
+					</ContainerItem>
 
-				<ContainerItem tailwind='mt-4'>
-					<Container size='full' tailwind='w-full 2 mb-2 fs-block'>
-						<ContainerItem width='1/2' tailwind='pr-1.5'>
-							<FormElement
-								size='full'
-								title={strings.PMP_CARD_NUMBER.title}
-								error={this.cardError}
-							>
-								<Input
-									placeholder='XXXX XXXX XXXX XXXX'
-									size='full'
-									id='credit-card-number'
-									handleBlur={this.validateCardNo}
-									handleChange={this.handleCardNumberChange}
-									value={this.getCardNumberText()}
-									maxLength={19}
-									icon={this.icon}
-									tailwind={`fs-block ${
-										this.cardError ? 'border-rhapsody' : ''
-									}`}
-									autoComplete='cc-number'
-								/>
-							</FormElement>
-						</ContainerItem>
-
-						<ContainerItem
-							width='1/4'
-							tailwind='relative pl-1.5 pr-1.5'
+					<ContainerItem tailwind='mt-4'>
+						<Container
+							size='full'
+							tailwind='w-full 2 mb-2 fs-block'
 						>
-							<FormElement
-								size='full'
-								title={strings.DCPPD_CARD_EXPIRY}
-								error={this.cardExpiryError}
-								tailwind='relativePaymentCardComponent'
-							>
-								<Input
-									placeholder='MM/YY'
+							<ContainerItem width='1/2' tailwind='pr-1.5'>
+								<FormElement
 									size='full'
-									label={strings.DCPPD_CARD_EXPIRY}
-									maxLength={5}
-									id='credit-card-expiry'
-									value={expiryText}
-									tailwind={`fs-block ${
-										this.cardExpiryError
-											? 'border-rhapsody'
-											: ''
-									}`}
-									handleChange={this.onExpiryChange}
-									handleBlur={this.validateCardExpiry}
-									autoComplete='cc-exp'
-								/>
-							</FormElement>
-						</ContainerItem>
+									title={strings.PMP_CARD_NUMBER.title}
+									error={this.cardError}
+								>
+									<Input
+										placeholder={CARD_NUMBER_PLACEHOLDER}
+										size='full'
+										id='credit-card-number'
+										handleBlur={this.validateCardNo}
+										handleChange={
+											this.handleCardNumberChange
+										}
+										value={this.getCardNumberText()}
+										maxLength={19}
+										icon={this.icon}
+										tailwind={`fs-block ${
+											this.cardError
+												? 'border-rhapsody'
+												: ''
+										}`}
+										autoComplete='cc-number'
+									/>
+								</FormElement>
+							</ContainerItem>
 
-						<ContainerItem width='1/4' tailwind='relative pl-1.5'>
-							<FormElement
-								size='full'
-								title={strings.PMP_CARD_CVV.title}
-								error={this.cardCVVError}
+							<ContainerItem
+								width='1/4'
+								tailwind='relative pl-1.5 pr-1.5'
 							>
-								<Input
-									placeholder=''
+								<FormElement
 									size='full'
-									id='credit-card-cvv'
-									label={strings.PMP_CARD_CVV.title}
-									handleChange={this.onCVVChange}
-									value={cvv}
-									handleBlur={this.validateCardCVV}
-									maxLength={4}
-									tailwind={`fs-block ${
-										this.cardCVVError
-											? 'border-rhapsody'
-											: ''
-									}`}
-									icon={creditCVV}
-									autoComplete='cc-csc'
-								/>
-							</FormElement>
-						</ContainerItem>
-					</Container>
-				</ContainerItem>
+									title={strings.DCPPD_CARD_EXPIRY}
+									error={this.cardExpiryError}
+									tailwind='relative-payment-card-component'
+								>
+									<Input
+										placeholder='MM/YY'
+										size='full'
+										label={strings.DCPPD_CARD_EXPIRY}
+										maxLength={5}
+										id='credit-card-expiry'
+										value={expiryText}
+										tailwind={`fs-block ${
+											this.cardExpiryError
+												? 'border-rhapsody'
+												: ''
+										}`}
+										handleChange={this.onExpiryChange}
+										handleBlur={this.validateCardExpiry}
+										autoComplete='cc-exp'
+									/>
+								</FormElement>
+							</ContainerItem>
 
-				<ContainerItem tailwind='mt-4'>
-					<Text size='1.5'>{strings.PMPCMN_CARD_SECURE_TEXT}</Text>
-				</ContainerItem>
-			</Container>
+							<ContainerItem
+								width='1/4'
+								tailwind='relative pl-1.5'
+							>
+								<FormElement
+									size='full'
+									title={strings.PMP_CARD_CVV.title}
+									error={this.cardCVVError}
+								>
+									<Input
+										placeholder=''
+										size='full'
+										id='credit-card-cvv'
+										label={strings.PMP_CARD_CVV.title}
+										handleChange={this.onCVVChange}
+										value={cvv}
+										handleBlur={this.validateCardCVV}
+										maxLength={4}
+										tailwind={`fs-block ${
+											this.cardCVVError
+												? 'border-rhapsody'
+												: ''
+										}`}
+										icon={creditCVV}
+										autoComplete='cc-csc'
+									/>
+								</FormElement>
+							</ContainerItem>
+						</Container>
+					</ContainerItem>
+
+					<ContainerItem tailwind='mt-4'>
+						<Text size='1.5'>
+							{strings.PMPCMN_CARD_SECURE_TEXT}
+						</Text>
+					</ContainerItem>
+				</Container>
+
+				<Container>
+					<Image
+						fit='contain'
+						style={{ width: 250 }}
+						tailwind='mt-2'
+						src={getImgixUrl({
+							url: SECURITY_COMPLIANCE_SVG,
+							height: 16,
+							quality: 50,
+						})}
+					/>
+				</Container>
+			</>
 		);
 	}
 }

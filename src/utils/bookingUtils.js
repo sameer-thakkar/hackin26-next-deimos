@@ -5,24 +5,25 @@ import {
 	FIELD_NAME,
 	GIFT_CARD_USER_FIELDS,
 	INVENTORY_TYPE,
+	PAYMENT_METHOD,
 	PROFILE_TYPE,
 } from 'Constants/constants';
 import {
-	getTour,
 	getAvailableInventory,
 	getInventoriesForTuple,
 	getMinPriceTag,
+	getTour,
 } from './pricingUtils';
 import {
-	formatTime,
+	datetimeStrToTimezone,
+	format,
 	formatDurationToHoursMinutes,
-	localDateTimetoMomentDate,
+	formatTime,
 	formatUsingMoment,
+	getLocalTimezone,
 	getLocalTimezoneSuffix,
 	localDateTimetoJSDate,
-	format,
-	datetimeStrToTimezone,
-	getLocalTimezone,
+	localDateTimetoMomentDate,
 } from './dateUtils';
 import { capitalizeFirstLetter } from './stringUtils';
 import { isAffiliate, shouldAllowBooking } from './conciergeUtils';
@@ -521,8 +522,10 @@ export const getAMCustomerUser = ({ booking }) => {
 	return fromJS(keyValueUserDetails);
 };
 
-export const getAMPaymentDetails = ({ paymentInfo }) => {
-	return new AMPaymentDetails(fromJS(paymentInfo));
+export const getAMPaymentDetails = ({ paymentInfo, paymentMethod }) => {
+	return paymentMethod === PAYMENT_METHOD.CARD
+		? new AMPaymentDetails(fromJS(paymentInfo))
+		: null;
 };
 
 export const updateBookingDateTimezone = bookingDetails => {
@@ -619,28 +622,33 @@ export const getAMBooking = ({
 	paymentInfo,
 	comment,
 	affiliateMetadata,
-	paymentGateway,
+	paymentGatewayCode,
+	paymentMethod,
+	externalPaymentSourceInfo,
 }) => {
-	const amListBookingUserFields = getAMCustomerUser({
+	const listBookingUserFields = getAMCustomerUser({
 		booking,
 	});
-	const amPaymentDetails = getAMPaymentDetails({
-		paymentInfo,
-	});
-	const amBookingDetails = getAMBookingDetails({
+	const bookingDetails = getAMBookingDetails({
 		pricing,
 		booking,
 		comment,
 		applyingPromo: true,
 	});
+	const paymentDetails = getAMPaymentDetails({
+		paymentInfo,
+		paymentMethod,
+	});
 	return new AMBooking(
 		fromJS({
-			bookingDetails: amBookingDetails,
-			paymentDetails: amPaymentDetails,
-			listBookingUserFields: amListBookingUserFields,
+			bookingDetails,
+			paymentDetails,
+			affiliateMetadata,
+			paymentGatewayCode,
+			paymentMethod,
+			externalPaymentSourceInfo,
+			listBookingUserFields,
 			usingHeadoutWalletPay: true,
-			affiliateMetadata: affiliateMetadata,
-			paymentGatewayCode: paymentGateway,
 		}),
 	);
 };

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { openChat } from 'Utils/chatUtils';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
-import { ChatSvg, EmailSvg, CallSvg } from 'Assets/svg/confirmationPageCta';
+import { CallSvg, ChatSvg, EmailSvg } from 'Assets/svg/confirmationPageCta';
 
 const ConfirmationPageCTA = ({ phoneNumber, email }) => {
 	return (

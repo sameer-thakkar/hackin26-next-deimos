@@ -3,10 +3,9 @@ import styled from 'styled-components';
 import { useAmp } from 'next/amp';
 import sliceHandler from './sliceHandler';
 import { RichText } from 'prismic-reactjs';
-import RichContent, { TitleTextCombo } from './richContent';
+import RichContent, { H2, TitleTextCombo } from './richContent';
 import PropTypes from 'prop-types';
 import fonts from 'Static/typography/fonts';
-import { H2 } from './richContent';
 import Conditional from '../conditional';
 
 const StyledTabWrapper = styled.div`

@@ -1,4 +1,4 @@
-import { write, read } from 'Utils/localStoreUtils';
+import { read, write } from 'Utils/localStoreUtils';
 import { getApiCDNBaseUrl } from './urlUtils';
 import { isServer } from 'Utils/envUtils';
 import { RECENTLY_VIEWED_CITIES_KEY } from 'Constants/constants';

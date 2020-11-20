@@ -487,7 +487,6 @@ export const JA = {
 	PMPCMN_TERMS_3: 'および ',
 	PMPCMN_TERMS_4: 'プライバシー政策',
 	PMPCMN_PAY_PRICE: '支払い {0}',
-	// productMainPayment.jsx
 	PMP_TRUST_ENCRYPTION:
 		'機密カードの詳細は、SSLを使用して暗号化されてから、安全な決済サービス提供者に送信されます。',
 	PMP_HEADOUT_PROMISE: {
@@ -1030,6 +1029,7 @@ export const JA = {
 	CHECKOUT_PAGE: {
 		SUBSCRIBE_CHECKBOX:
 			'{0}についての最新限定オファーをすべてお知らせください',
+		SELECT_PAYMENT_OPTION: 'Select your payment option',
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
@@ -1112,4 +1112,6 @@ export const JA = {
 	HOME_PAGE: {
 		CITIES_HEADING: 'Popular Cities',
 	},
+	SELECT_OPTION: 'Select an Option',
+	PLEASE_SELECT: 'Please make a selection',
 };

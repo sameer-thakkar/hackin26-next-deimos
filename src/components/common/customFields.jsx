@@ -1,21 +1,22 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import dynamic from 'next/dynamic';
-const CustomTextField = dynamic(() => import('./customTextField'));
-const CustomDropdownField = dynamic(() => import('./customDropdownField'));
-const CustomFullnameField = dynamic(() => import('./customFullnameField'));
 import { getUserFieldValidationFunc } from 'Utils/bookingValidationUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { strings } from 'Constants/strings';
 import LSpan from './localizedTags/localizedSpan';
-const CustomEmailField = dynamic(() => import('./customEmailField'));
-const CustomPhoneField = dynamic(() =>
-	import('Containers/desktop/customPhoneField'),
-);
 import PlatformUtils from 'Utils/platformUtils';
 import { GIFT_CARD_USER_FIELDS } from 'Constants/constants';
 
 import { CardErrorSvg } from 'Assets/svg/product';
+
+const CustomTextField = dynamic(() => import('./customTextField'));
+const CustomDropdownField = dynamic(() => import('./customDropdownField'));
+const CustomFullnameField = dynamic(() => import('./customFullnameField'));
+const CustomEmailField = dynamic(() => import('./customEmailField'));
+const CustomPhoneField = dynamic(() =>
+	import('Containers/desktop/customPhoneField'),
+);
 
 class CustomFields extends React.Component {
 	static propTypes = {

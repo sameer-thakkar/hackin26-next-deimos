@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import { getProduct, getPricing, getBooking } from 'Utils/stateUtils';
+import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import {
 	bookingFlowReplace,
 	getBookingFlowRoute,

@@ -26,7 +26,7 @@ import {
 	PAGE_TYPE,
 } from 'Constants/constants';
 import { changePage } from 'Actions/page';
-import { getProduct, getPricing } from 'Utils/stateUtils';
+import { getPricing, getProduct } from 'Utils/stateUtils';
 import { setMicroauthDetails } from 'Actions/microauth';
 import { write } from 'Utils/localStoreUtils';
 import { changeCity } from 'Actions/city';

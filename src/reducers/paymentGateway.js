@@ -24,6 +24,13 @@ export const paymentGatewayStore = (state = new Map({}), action) => {
 				),
 			);
 		}
+		case ActionTypes.SET_CUSTOM_PAYMENT_FIELD_VALUE: {
+			const { paymentMethod, customFieldId, value } = action.payload;
+			return state.setIn(
+				['customPaymentFieldValues', paymentMethod, customFieldId],
+				value,
+			);
+		}
 		default:
 			return state;
 	}

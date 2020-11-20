@@ -3,10 +3,10 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import moment from 'moment';
 import {
-	getProduct,
-	getInventory,
 	getBooking,
+	getInventory,
 	getInventoryStructure,
+	getProduct,
 	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
 import { setBookingDate } from 'Actions/booking';

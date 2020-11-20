@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import moment from 'moment';
 import { range } from 'Utils/gen';
-import { format, addDay } from 'Utils/dateUtils';
+import { addDay, format } from 'Utils/dateUtils';
 /* Const */
 import LSpan from './localizedTags/localizedSpan';
 

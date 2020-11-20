@@ -97,7 +97,9 @@ export const decodeBiLink = biLink =>
 	JSON.parse(decodeURIComponent(atob(biLink)));
 
 export const encodeBiLink = (biLinkObj, isEditor) =>
-	isEditor ? btoa(encodeURIComponent(JSON.stringify(biLinkObj, null, '\t'))) : btoa(encodeURIComponent(JSON.stringify(biLinkObj)));
+	isEditor
+		? btoa(encodeURIComponent(JSON.stringify(biLinkObj, null, '\t')))
+		: btoa(encodeURIComponent(JSON.stringify(biLinkObj)));
 
 export const defaultBiLinkConfigObj = [
 	{
@@ -198,27 +200,30 @@ export const defaultBiLinkConfigObj = [
 ];
 
 export const modifyBiLinkState = (keyValue, value, biLinkObj, modifyEnable) => {
-	let modifiedProperty = biLinkObj?.find(({keyProp}) =>  keyValue === keyProp);
-	if(modifiedProperty) modifiedProperty[modifyEnable ? 'enabled': 'valueProp'] = value;
+	let modifiedProperty = biLinkObj?.find(
+		({ keyProp }) => keyValue === keyProp,
+	);
+	if (modifiedProperty)
+		modifiedProperty[modifyEnable ? 'enabled' : 'valueProp'] = value;
 	return biLinkObj;
 };
 
-export const getMinifiedBiLinkObject = (biLinkObj) => {
+export const getMinifiedBiLinkObject = biLinkObj => {
 	let modifiedBiLink = {};
-	biLinkObj.forEach(({keyProp, valueProp, enabled}) => {
-		if(enabled) modifiedBiLink[keyProp] = valueProp
+	biLinkObj.forEach(({ keyProp, valueProp, enabled }) => {
+		if (enabled) modifiedBiLink[keyProp] = valueProp;
 	});
 	return modifiedBiLink;
 };
 
-export const getExpandedBiLinkObject = (minifiedBiLink) => {
+export const getExpandedBiLinkObject = minifiedBiLink => {
 	let expandedBiLinkObject = [...defaultBiLinkConfigObj];
-	expandedBiLinkObject.forEach((configObject) => {
-		const {keyProp} = configObject;
-		if(minifiedBiLink.hasOwnProperty(keyProp)){
+	expandedBiLinkObject.forEach(configObject => {
+		const { keyProp } = configObject;
+		if (Object.prototype.hasOwnProperty.call(minifiedBiLink, keyProp)) {
 			configObject.enabled = true;
 			configObject.valueProp = minifiedBiLink[keyProp];
-		}else{
+		} else {
 			configObject.enabled = false;
 		}
 	});

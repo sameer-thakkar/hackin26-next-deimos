@@ -1,18 +1,18 @@
 import List from 'immutable';
 import { strings } from 'Constants/strings';
 import {
-	getCityCode,
-	getCategoryId,
 	getCategory as getCategoryfromCategoryUtils,
-	getCategoryUrl,
-	isNoIndex as isNoIndexfromCategoryUtils,
+	getCategoryId,
 	getCategoryMetaTags,
+	getCategoryUrl,
+	getCityCode,
+	isNoIndex as isNoIndexfromCategoryUtils,
 } from './categoryUtils';
 import { getApiString, getBaseUrl } from './urlUtils';
 import {
+	getCategory as getCategoryfromStateUtils,
 	getCity,
 	getSuperCategoryIdsByCityCode,
-	getCategory as getCategoryfromStateUtils,
 } from './stateUtils';
 
 // To be called from server end

@@ -14,21 +14,21 @@ import HtmlSection from 'Components/common/htmlSection';
 import ReviewSection from 'Components/mobile/reviewSection';
 import {
 	getAddressAsString,
-	getPrimaryCategoryName,
-	getPrimaryCategoryId,
-	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
-	getVariantRelatedExpiryDate,
-	isSafetyDetailsExists,
-	getExperiencePageUrl,
 	getExperienceLinkHref,
+	getExperiencePageUrl,
+	getPrimaryCategoryId,
+	getPrimaryCategoryName,
+	getVariantRelatedExpiryDate,
+	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
+	isSafetyDetailsExists,
 } from 'Utils/productUtils';
 import { removeBodyScroll } from 'Utils/scrollUtils';
 import {
 	CUSTOM_DIMENSIONS_KEYS,
-	PAGE_TYPE,
-	SAFETY_BANNERS_TYPE,
-	QUERY_PARAM,
 	GMAPS_AMP_IFRAME_SRC_URL,
+	PAGE_TYPE,
+	QUERY_PARAM,
+	SAFETY_BANNERS_TYPE,
 } from 'Constants/constants';
 import Banner from 'Models/banner';
 import BannerCarousel from 'Components/mobile/bannerCarousel';

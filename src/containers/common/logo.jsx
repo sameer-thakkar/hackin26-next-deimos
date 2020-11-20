@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { useRouter } from 'next/router';
 import { connect } from 'react-redux';
-import { getHost, getCurrentPage, getDomainLogoConfig } from 'Utils/stateUtils';
+import { getCurrentPage, getDomainLogoConfig, getHost } from 'Utils/stateUtils';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import LinkWrapper from 'Components/common/linkWrapper';

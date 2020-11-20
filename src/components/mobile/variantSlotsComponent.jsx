@@ -2,10 +2,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import DangerousHTML from '../common/dangerousHTML';
 import {
-	hasDiscount,
 	formatOriginalPrice,
 	formatPrice,
 	getDiscountText,
+	hasDiscount,
 } from 'Utils/timeSlotUtils';
 import { INVENTORY_TYPE } from 'Constants/constants';
 import ReadMore from './readMore';

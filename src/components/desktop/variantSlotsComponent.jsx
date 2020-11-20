@@ -4,12 +4,12 @@ import { INVENTORY_TYPE } from 'Constants/constants';
 import { formatTime } from 'Utils/dateUtils';
 import DangerousHTML from '../common/dangerousHTML';
 import {
-	isSoldOut as isSoldOutfromTimeSlotUtils,
-	getSeatsLeftText,
-	hasDiscount,
 	formatOriginalPrice,
 	formatPrice,
 	getDiscountText,
+	getSeatsLeftText,
+	hasDiscount,
+	isSoldOut as isSoldOutfromTimeSlotUtils,
 } from 'Utils/timeSlotUtils';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';

@@ -5,8 +5,8 @@ import withCookies from 'HOC/withCookies';
 import {
 	getCurrentPage,
 	getUser,
-	getWishlistCount,
 	getUserFetchStatus,
+	getWishlistCount,
 } from 'Utils/stateUtils';
 import { fetchUserDetails, signOut } from 'Thunks/user';
 import HeaderUserBox from 'Components/common/headerUserBox';

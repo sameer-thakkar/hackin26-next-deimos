@@ -1,9 +1,9 @@
 import React from 'react';
 import {
-	getGTMKey,
-	getGTMAuth,
-	getGTMPreview,
 	getExternalGTMKey,
+	getGTMAuth,
+	getGTMKey,
+	getGTMPreview,
 } from 'Utils/keyUtils';
 import { initializeGTM } from 'Server/initializeTrackingScripts';
 import { DEVICE_TYPE } from 'Constants/constants';

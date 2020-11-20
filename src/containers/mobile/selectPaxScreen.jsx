@@ -12,18 +12,18 @@ import {
 } from 'Constants/constants';
 import { getPriceProfile } from 'Utils/bookingUtils';
 import {
-	getProduct,
-	getPricing,
 	getBooking,
-	getSelectedDate,
-	getSelectedTourId,
-	getSelectedTime,
-	getSelectionMap,
+	getDiscountedFutureModalStatus,
 	getGroupSize,
+	getHost,
+	getPricing,
+	getProduct,
+	getSelectedDate,
+	getSelectedTime,
+	getSelectedTourId,
+	getSelectionMap,
 	isDiscountedFutureProductType,
 	isSingleVariantDiscountedFuture as isSingleVariantDiscountedFuturefromStateUtils,
-	getHost,
-	getDiscountedFutureModalStatus,
 } from 'Utils/stateUtils';
 import { isServer } from 'Utils/envUtils';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
@@ -36,8 +36,8 @@ import {
 	bookingFlowReplace,
 	getBookingFlowRoute,
 	getBookingFlowUrl,
-	isSingleVariantProduct,
 	getCurrentBookingStage,
+	isSingleVariantProduct,
 } from 'Utils/bookingFlowUtils';
 import Conditional from 'Components/common/conditional';
 import CustomHeader from 'Components/mobile/customHeader';

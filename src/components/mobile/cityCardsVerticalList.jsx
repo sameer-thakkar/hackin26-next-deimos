@@ -3,13 +3,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import Link from 'next/link';
-
 /* Components/Containers */
 import LazyImage from 'Components/common/lazyImage';
-
 /* Utilities */
 import { getCityPageHref, getCityUrl } from 'Utils/cityUtils';
-
 /* Typography */
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';

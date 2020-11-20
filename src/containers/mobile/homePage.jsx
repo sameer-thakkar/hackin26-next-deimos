@@ -4,7 +4,6 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 import { List, Map } from 'immutable';
-
 /* Components */
 import BannerCarousel from 'Components/mobile/bannerCarousel';
 import SearchBox from 'Components/common/searchBox';
@@ -17,7 +16,6 @@ import ProductCardGrid from 'Components/mobile/productCardGrid';
 import CategoryCardList from 'Components/mobile/categoryCardList';
 import EmergencyBanner from 'Components/common/emergencyBanner';
 import SafeBanner from 'Components/common/safeBanner';
-
 /* Utils */
 import {
 	mapDispatchToProps,
@@ -26,7 +24,6 @@ import {
 	sendHomePageViewEvent,
 } from 'Utils/homePage';
 import HelmetUtilities from 'Utils/helmetUtils';
-
 /* Constants */
 import {
 	BANNER_IMAGE_URLS_MOBILE,
@@ -36,7 +33,6 @@ import {
 	SORT_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
 /* Typography */
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';

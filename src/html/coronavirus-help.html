@@ -246,6 +246,8 @@
 		></script>
 
 		<script>
+			import { strings } from '../constants/strings';
+
 			function sendData(emailId, option, onSuccess, onFailure) {
 				$.ajax({
 					url: `https://www.${
@@ -367,7 +369,7 @@
 						"input[type='radio'][name='booking-option']:checked",
 					).val();
 					if (!selectedOption) {
-						showFailure('Please select an option');
+						showFailure(strings.PLEASE_SELECT);
 						return;
 					}
 

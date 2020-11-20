@@ -6,9 +6,9 @@ import { connect } from 'react-redux';
 import { getCityPageHref, getCityUrl } from 'Utils/cityUtils';
 import CityCard from './cityCardV2';
 import {
-	getDiscoverableCityCodes,
 	getCitiesMap,
 	getCurrentCityCode,
+	getDiscoverableCityCodes,
 } from 'Utils/stateUtils';
 import CircularList from './circularList';
 import ArrowButtonList from './arrowButtonList';

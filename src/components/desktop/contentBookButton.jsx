@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
-import { getProduct, getPricing, getBooking } from 'Utils/stateUtils';
+import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 /* Comps */
 import LSpan from '../common/localizedTags/localizedSpan';
 /* Constants */

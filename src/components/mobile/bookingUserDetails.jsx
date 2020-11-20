@@ -7,9 +7,9 @@ import { strings } from 'Constants/strings';
 import BookingUserField from './bookingUserField';
 import {
 	getBooking,
-	getProductTags,
-	getProduct,
 	getPricing,
+	getProduct,
+	getProductTags,
 	getUser,
 } from 'Utils/stateUtils';
 import { setUserDetails } from 'Actions/booking';
@@ -17,8 +17,8 @@ import { FIELD_NAME } from 'Constants/constants';
 import LP from '../common/localizedTags/localizedParagraph';
 import LSpan from '../common/localizedTags/localizedSpan';
 import {
-	isSelfCreditProduct as isSelfCreditProductfromProductUtils,
 	isGiftCreditProduct as isGiftCreditProductfromProductUtils,
+	isSelfCreditProduct as isSelfCreditProductfromProductUtils,
 } from 'Utils/productUtils';
 import { showUserDetailsSubtextElement } from 'Utils/checkoutScreenUtils';
 import Conditional from '../common/conditional';

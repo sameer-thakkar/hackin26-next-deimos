@@ -4,8 +4,8 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import {
-	isCustomHtmlExperimentApplicable,
 	isCustomHtmlApplicable,
+	isCustomHtmlExperimentApplicable,
 } from 'Utils/categoryUtils';
 import SuperCategoryPage from './superCategoryPage';
 import CategoryPage from './categoryPage';

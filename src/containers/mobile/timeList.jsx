@@ -4,9 +4,9 @@ import { connect } from 'react-redux';
 import { List } from 'immutable';
 import { setBookingSlot, setBookingTime } from 'Actions/booking';
 import {
-	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 	getBooking,
 	getPricing,
+	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 } from 'Utils/stateUtils';
 import { getPriceTag, getStructuredTimeList } from 'Utils/pricingUtils';
 import {

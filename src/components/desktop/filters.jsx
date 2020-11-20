@@ -9,7 +9,7 @@ import {
 	getCityAndCategoryId,
 	showCategories,
 } from 'Utils/categoryUtils';
-import { getMockStore, getHost } from 'Utils/stateUtils';
+import { getHost, getMockStore } from 'Utils/stateUtils';
 import { getArrayFromString } from 'Utils/stringUtils';
 import { getFilters, removeFilterKeys, replacePageQuery } from 'Utils/urlUtils';
 import { localDateToJsDate } from 'Utils/dateUtils';
@@ -55,9 +55,7 @@ class FiltersElements extends React.PureComponent {
 			replacePageQuery(newQuery);
 		} else {
 			Router.push(
-				`/[lang]/category/[id]/?id=${category.get(
-					'id',
-				)}&lang=${lang}`,
+				`/[lang]/category/[id]/?id=${category.get('id')}&lang=${lang}`,
 				`${getCategoryUrl({
 					category,
 					paramLang: lang,

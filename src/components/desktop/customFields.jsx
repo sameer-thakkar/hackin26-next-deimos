@@ -16,10 +16,10 @@ import {
 } from '@headout/aer';
 import ChevronDown from 'Static/svg/desktop/chevronDown.svg';
 import {
-	getUserEmailFromUserFields,
-	getUserFieldSubText,
 	getGiftCreditsUserField,
 	getGiftCreditsUserFieldIndexes,
+	getUserEmailFromUserFields,
+	getUserFieldSubText,
 } from 'Utils/bookingUtils';
 import {
 	FIELD_NAME,
@@ -28,11 +28,11 @@ import {
 } from 'Constants/constants';
 import { checkEmail } from 'Utils/validationUtils';
 import {
-	getProduct,
+	getCurrentCountryCode,
 	getPricing,
+	getProduct,
 	getUser,
 	getUserGeoLocation,
-	getCurrentCountryCode,
 } from 'Utils/stateUtils';
 import { setUserDetails } from 'Actions/booking';
 import { identifyGuestUser, identifyUser } from 'Utils/analytics';

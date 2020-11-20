@@ -18,17 +18,17 @@ import {
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { DISNEY_SHOWS_PRODUCT_IDS, PROFILE_TYPE } from 'Constants/constants';
 import {
-	getProduct,
-	getPricing,
 	getBooking,
-	getUser,
-	getSelectedDate,
-	getSelectedTime,
 	getBreakup,
 	getBreakupFetchingStatus,
-	getHost,
-	isDiscountedFutureProductType as isDiscountedFutureProductTypefromStateUtils,
 	getDomainConfig,
+	getHost,
+	getPricing,
+	getProduct,
+	getSelectedDate,
+	getSelectedTime,
+	getUser,
+	isDiscountedFutureProductType as isDiscountedFutureProductTypefromStateUtils,
 } from 'Utils/stateUtils';
 import { getPeopleDisplayDescription } from 'Utils/bookingUtils';
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';

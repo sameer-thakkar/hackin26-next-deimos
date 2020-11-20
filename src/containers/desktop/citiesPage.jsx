@@ -7,17 +7,14 @@ import styled from 'styled-components';
 import Link from 'next/link';
 import { List } from 'immutable';
 import classNames from 'classnames';
-
 /* Components */
 import Header from 'Containers/desktop/headerDesktop';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import CityCardList from 'Components/common/cityCardListV2';
 import Conditional from 'Components/common/conditional';
 import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
-
 /* Actions */
 import { changeCity } from 'Actions/city';
-
 /* Utilities */
 import {
 	getCitiesMap,
@@ -30,22 +27,19 @@ import {
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getApiString, getQueryObject, getWebPathString } from 'Utils/urlUtils';
 import { getRecentCitiesFromLocalStore } from 'Utils/cityUtils';
-
 /* Constants */
 import { strings } from 'Constants/strings';
 import { PAGE_TYPE } from 'Constants/constants';
-
 /* Assets */
-import { SmallSearchIconSvg, DigitalExperienceIcon } from 'Assets/svg/feedPage';
+import { DigitalExperienceIcon, SmallSearchIconSvg } from 'Assets/svg/feedPage';
 import {
 	CitySearchResultsDropdown,
+	ExploreDigitalExperienceSection,
 	ResultSection,
 	ResultSectionHeading,
 	ResultsItem,
-	ExploreDigitalExperienceSection,
 	SeparationSection,
 } from 'Components/common/citySelector';
-
 /* Typography */
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';

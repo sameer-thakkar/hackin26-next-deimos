@@ -7,11 +7,11 @@ import AMBookable from 'Models/AMBooking/bookable';
 import AMPeopleProfile from 'Models/AMBooking/peopleProfile';
 import AMPersonProfile from 'Models/AMBooking/personProfile';
 import {
-	getAMGroupProfile,
 	getAMCustomerUser,
+	getAMGroupProfile,
 	getAMPaymentDetails,
 } from './bookingUtils';
-import { getLocalTimezone, localDateTimetoJSDate, format } from './dateUtils';
+import { format, getLocalTimezone, localDateTimetoJSDate } from './dateUtils';
 import { getBreakup, getDiscount, getPricePayable } from './breakupUtils';
 import { getMaxSubarrayIncreasingByN } from './arrayUtils';
 import { getSmartLookUrl } from './smartLookUtils';
@@ -129,27 +129,32 @@ export const getAMBooking = ({
 	paymentInfo,
 	comment,
 	affiliateMetadata,
-	paymentGateway,
+	paymentGatewayCode,
+	paymentMethod,
+	externalPaymentSourceInfo,
 }) => {
-	const amListBookingUserFields = getAMCustomerUser({
+	const listBookingUserFields = getAMCustomerUser({
 		booking,
 	});
-	const amPaymentDetails = getAMPaymentDetails({
-		paymentInfo,
-	});
-	const amBookingDetails = getAMBookingDetails({
+	const bookingDetails = getAMBookingDetails({
 		pricing,
 		booking,
 		comment,
 		applyingPromo: true,
 	});
+	const paymentDetails = getAMPaymentDetails({
+		paymentInfo,
+		paymentMethod,
+	});
 	return new AMBooking({
-		bookingDetails: amBookingDetails,
-		paymentDetails: amPaymentDetails,
-		listBookingUserFields: amListBookingUserFields,
+		bookingDetails,
+		paymentDetails,
+		listBookingUserFields,
+		affiliateMetadata,
+		paymentGatewayCode,
+		paymentMethod,
 		usingHeadoutWalletPay: true,
-		affiliateMetadata: affiliateMetadata,
-		paymentGatewayCode: paymentGateway,
+		externalPaymentSourceInfo,
 	});
 };
 

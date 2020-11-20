@@ -1,10 +1,11 @@
 /* Node Dependencies */
 import React from 'react';
 import styled from 'styled-components';
-
 /* Utils */
-import { defaultBiLinkConfigObj , modifyBiLinkState} from 'Utils/biLinkHelperUtils';
-
+import {
+	defaultBiLinkConfigObj,
+	modifyBiLinkState,
+} from 'Utils/biLinkHelperUtils';
 /* Typography */
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
@@ -27,7 +28,7 @@ const RowContainer = styled.div`
 	flex: 1;
 	height: fit-content;
 	&:nth-child(even) {
-		background: ${colors.GREY.F7}
+		background: ${colors.GREY.F7};
 	}
 	&.header-row {
 		input {
@@ -118,8 +119,7 @@ const DescriptionContainer = styled.div`
 	align-items: center;
 `;
 
-
-const HeaderRow = () =>
+const HeaderRow = () => (
 	<RowContainer className={'header-row'}>
 		<CheckBoxContainer>
 			<span className='text'>ENABLE</span>
@@ -133,8 +133,8 @@ const HeaderRow = () =>
 		<DescriptionContainer>
 			<span className='text'>DESCRIPTION</span>
 		</DescriptionContainer>
-	</RowContainer>;
-
+	</RowContainer>
+);
 
 const Row = ({
 	keyProp,
@@ -143,21 +143,41 @@ const Row = ({
 	type,
 	options,
 	setBiLinkObject,
-	biLinkObject
+	biLinkObject,
 }) => {
-	const value = biLinkObject?.find(({keyProp: keyValue }) =>  keyValue === keyProp)['valueProp'];
-	const enabled = biLinkObject?.find(({keyProp: keyValue }) =>  keyValue === keyProp)['enabled'];
-	const onChangeInput = (e) => {
-		const newStateObj = [...modifyBiLinkState(keyProp, e.target.value, biLinkObject, false)];
-		setBiLinkObject(newStateObj)
+	const value = biLinkObject?.find(
+		({ keyProp: keyValue }) => keyValue === keyProp,
+	)['valueProp'];
+	const enabled = biLinkObject?.find(
+		({ keyProp: keyValue }) => keyValue === keyProp,
+	)['enabled'];
+	const onChangeInput = e => {
+		const newStateObj = [
+			...modifyBiLinkState(keyProp, e.target.value, biLinkObject, false),
+		];
+		setBiLinkObject(newStateObj);
 	};
-	const onChangeEnableInput = (e) => {
-		const newStateObj = [...modifyBiLinkState(keyProp, e.target.value !== "true", biLinkObject, true)];
-		setBiLinkObject(newStateObj)
+	const onChangeEnableInput = e => {
+		const newStateObj = [
+			...modifyBiLinkState(
+				keyProp,
+				e.target.value !== 'true',
+				biLinkObject,
+				true,
+			),
+		];
+		setBiLinkObject(newStateObj);
 	};
-	const onChangeCheckBoxInput = (e) => {
-		const newStateObj = [...modifyBiLinkState(keyProp, e.target.value !== "true", biLinkObject, false)];
-		setBiLinkObject(newStateObj)
+	const onChangeCheckBoxInput = e => {
+		const newStateObj = [
+			...modifyBiLinkState(
+				keyProp,
+				e.target.value !== 'true',
+				biLinkObject,
+				false,
+			),
+		];
+		setBiLinkObject(newStateObj);
 	};
 	const valueInputBox = () => {
 		switch (type) {
@@ -171,12 +191,26 @@ const Row = ({
 					/>
 				);
 			case 'checkbox':
-				return <input type='checkbox' onChange={onChangeCheckBoxInput} value={value} checked={value} />;
+				return (
+					<input
+						type='checkbox'
+						onChange={onChangeCheckBoxInput}
+						value={value}
+						checked={value}
+					/>
+				);
 			case 'dropdown':
 				return (
-					<select name='dropDown' id={keyProp} onChange={onChangeInput}>
+					<select
+						name='dropDown'
+						id={keyProp}
+						onChange={onChangeInput}
+					>
 						{options.map(option => (
-							<option value={option} key={option}>{`${option}`}</option>
+							<option
+								value={option}
+								key={option}
+							>{`${option}`}</option>
 						))}
 					</select>
 				);
@@ -197,7 +231,12 @@ const Row = ({
 				{header ? (
 					<span className='text'>ENABLE</span>
 				) : (
-					<input type='checkbox' checked={enabled} value={enabled}  onChange={onChangeEnableInput}/>
+					<input
+						type='checkbox'
+						checked={enabled}
+						value={enabled}
+						onChange={onChangeEnableInput}
+					/>
 				)}
 			</CheckBoxContainer>
 			<KeyContainer>
@@ -228,17 +267,12 @@ const Row = ({
 	);
 };
 
-const DynamicObjectGenerator = ({setBiLinkObject, biLinkObject}) => {
+const DynamicObjectGenerator = ({ setBiLinkObject, biLinkObject }) => {
 	return (
 		<MainContainer>
 			<HeaderRow />
 			{defaultBiLinkConfigObj.map(
-				({
-					keyProp,
-					description,
-					type,
-					options,
-				}) => (
+				({ keyProp, description, type, options }) => (
 					<Row
 						key={keyProp}
 						keyProp={keyProp}

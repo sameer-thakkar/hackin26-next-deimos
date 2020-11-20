@@ -16,8 +16,8 @@ import {
 	fetchCategoryAndCategoriesByCityCodeWithDepth,
 } from 'Thunks/category';
 import {
-	getMockStore,
 	getCategory,
+	getMockStore,
 	isBot as isBotfromStateUtils,
 } from './stateUtils';
 

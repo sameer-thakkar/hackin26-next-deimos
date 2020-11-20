@@ -10,21 +10,21 @@ import {
 import defer from './deferUtils';
 import {
 	getNameFromUserFields,
-	getUserEmailFromUserFields,
 	getPhoneNumberFromUserFields,
 	getPriceProfile,
+	getUserEmailFromUserFields,
 } from './bookingUtils';
 import { getDiscount, getPricePayable } from './breakupUtils';
 import { getAppliedPromoCode } from './promoUtils';
 import {
 	getExtraCharges,
 	getPaxDetails,
-	getProductPropertiesForConversionEvent,
-	getPrimaryCategoryName,
 	getPrimaryCategoryId,
+	getPrimaryCategoryName,
+	getProductPropertiesForConversionEvent,
 } from './productUtils';
 import { getFirstLastName } from './stringUtils';
-import { remove, write, read } from './localStoreUtils';
+import { read, remove, write } from './localStoreUtils';
 import SmartLook from 'Components/common/smartLook';
 import { getAnalyticsFlowType } from './bookingFlowUtils';
 

@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import Link from 'next/link';
 import { withRouter } from 'next/router';
 import LazyImage from './lazyImage';
 import { getCategory } from 'Utils/stateUtils';

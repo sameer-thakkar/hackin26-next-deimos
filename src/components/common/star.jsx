@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { StarFullSvg, StarEmptySvg, StarHalfSvg } from 'Assets/svg/star';
+import { StarEmptySvg, StarFullSvg, StarHalfSvg } from 'Assets/svg/star';
 
 const StarSvg = ({ fillValue }) => {
 	if (fillValue < 0.25) {

@@ -32,12 +32,12 @@ import {
 	priceWithCurrencySymbol,
 } from 'Utils/purchaseAndGiftCreditsUtils';
 import {
-	getCreditsDiscountedSlabs,
 	getCreditsDiscountedDenominations,
+	getCreditsDiscountedSlabs,
 	getCreditsPurchaseRedirectionStatus,
-	getSupportedCurrencyForPurchaseCredit,
 	getCurrenciesMap,
 	getCurrentCurrency,
+	getSupportedCurrencyForPurchaseCredit,
 } from 'Utils/stateUtils';
 import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
 import { getImgixUrl } from 'Utils/imageUtils';

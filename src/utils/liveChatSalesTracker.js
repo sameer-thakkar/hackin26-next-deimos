@@ -1,4 +1,3 @@
-import { error } from './logUtils';
 import { SALES_TRACKER_ID } from 'Constants/constants';
 import { loadChat } from './chatUtils';
 

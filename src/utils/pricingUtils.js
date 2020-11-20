@@ -11,8 +11,8 @@ import { EN } from 'Static/labels/english';
 import { strings } from 'Constants/strings';
 import { formatPrice } from './gen';
 import {
-	isSelfCreditProduct as isSelfCreditProductfromProductUtils,
 	isGiftCreditProduct as isGiftCreditProductfromProductUtils,
+	isSelfCreditProduct as isSelfCreditProductfromProductUtils,
 } from './productUtils';
 
 export const getAvailableDates = pricing => {

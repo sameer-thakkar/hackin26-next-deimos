@@ -14,9 +14,9 @@ import {
 import { formatPrice, getFirstOccurringDate, htmlToString } from './gen';
 import {
 	format,
-	localDateToJsDate,
-	getHumanReadableDateTime,
 	formatDurationToHoursMinutes,
+	getHumanReadableDateTime,
+	localDateToJsDate,
 } from './dateUtils';
 import { strings } from 'Constants/strings';
 import { getFlexiTours, isSeatmap } from './bookingFlowUtils';

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Router from 'next/router';
 import { Map } from 'immutable';
-import { getProduct, getCurrentCityCode, getCitiesMap } from 'Utils/stateUtils';
+import { getCitiesMap, getCurrentCityCode, getProduct } from 'Utils/stateUtils';
 import { getImgixImageUrlFixed } from 'Utils/imageUtils';
 import CancellationBadge from 'Components/mobile/cancellationBadge';
 import Logo from '../common/logo';

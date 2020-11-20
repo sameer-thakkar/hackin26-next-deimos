@@ -8,15 +8,15 @@ import { getAddressAsString, getPrimaryImageUrl } from 'Utils/productUtils';
 import { getSeatDetails } from 'Utils/seatmapUtils';
 import { getMinMaxPax } from 'Utils/pricingUtils';
 import {
-	getSlotDescription,
-	getTicketDescription,
-	getScheduleInfo,
+	getCustomerEmail,
 	getPeopleSelections,
 	getPriceProfile,
 	getPricesWithSelections,
+	getScheduleInfo,
 	getSelectedInventory,
+	getSlotDescription,
+	getTicketDescription,
 	getTotalPassengersFromBooking,
-	getCustomerEmail,
 } from 'Utils/bookingUtils';
 import {
 	getBillableCurrency,
@@ -48,6 +48,13 @@ import {
 	PROFILE_TYPE,
 	SURVEY,
 } from 'Constants/constants';
+import LP from 'Components/common/localizedTags/localizedParagraph';
+import { strings } from 'Constants/strings';
+import Conditional from 'Components/common/conditional';
+import PaymentMethodSelection from 'Components/mobile/paymentMethodSelection';
+import BookingPaymentDetails from 'Components/mobile/bookingPaymentDetails';
+import { TrustElementSvg } from 'Assets/svg/boosters';
+import CheckoutFootnote from 'Components/common/checkoutFootnote';
 
 export class ProductMainCheckout extends React.Component {
 	static propTypes = {
@@ -77,9 +84,12 @@ export class ProductMainCheckout extends React.Component {
 		onContinueToPay: PropTypes.func,
 		onStageChange: PropTypes.func.isRequired,
 		bookingFlowStage: PropTypes.number,
-		paymentGateway: PropTypes.string,
+		paymentGatewayCode: PropTypes.string,
 		paymentGatewayType: PropTypes.string,
 		paymentGatewayKey: PropTypes.string,
+		paymentMethodsInfo: PropTypes.array,
+		customPaymentFieldValues: PropTypes.object,
+		onSettingCustomPaymentFieldValue: PropTypes.func.isRequired,
 		fetchUserDetails: PropTypes.func.isRequired,
 		onFetchBreakup: PropTypes.func,
 		onFetchSeatmapBreakup: PropTypes.func,
@@ -98,16 +108,25 @@ export class ProductMainCheckout extends React.Component {
 		exitSurveyVisible: false,
 		userSubscribed: false,
 		checkoutStarted: false,
+		paymentMethod: null,
+		showBookButton: true,
 	};
 
 	componentDidMount() {
-		const { pricing } = this.props;
+		const { pricing, paymentMethodsInfo } = this.props;
+		const { paymentMethod } = this.state;
 		this.flowType = getFlowType(pricing);
 		const analyticsFlowType = getAnalyticsFlowType(pricing);
 		trackPageView({
 			pageType: PAGE_TYPE.CHECKOUT,
 			'Flow Type': analyticsFlowType,
 		});
+		if (!paymentMethod && paymentMethodsInfo) {
+			this.setState({
+				paymentMethod:
+					paymentMethodsInfo[0]?.paymentMethod || PAYMENT_METHOD.CARD,
+			});
+		}
 		if (this.flowType === BOOKING_FLOW_TYPE.SEATMAP) {
 			return;
 		}
@@ -168,6 +187,10 @@ export class ProductMainCheckout extends React.Component {
 			name: 'userSubscribed',
 			value: this.state.userSubscribed,
 		});
+	};
+
+	toggleBookButton = () => {
+		this.setState({ showBookButton: !this.state.showBookButton });
 	};
 
 	getProcessedData = () => {
@@ -336,6 +359,59 @@ export class ProductMainCheckout extends React.Component {
 	getBookButtonLockStatus = () =>
 		this.props.booking.get('isBookButtonLocked');
 
+	getPaymentSection = () => {
+		const {
+			host,
+			isGiftCreditProduct,
+			isSelfCreditProduct,
+			productTags,
+			paymentMethodsInfo,
+			onSettingCustomPaymentFieldValue,
+			customPaymentFieldValues,
+		} = this.props;
+		const { forceValidate, paymentMethod, userSubscribed } = this.state;
+		return (
+			<div className='payment-section-wrapper'>
+				<LP id='payment-details-title' className='sub-title'>
+					{strings.PMPCMN_ENTER_PAYMENT_DETAILS}
+				</LP>
+				<Conditional if={paymentMethodsInfo?.length > 1}>
+					<PaymentMethodSelection
+						selectedPaymentMethod={paymentMethod}
+						onChange={paymentMethod =>
+							this.setState({
+								paymentMethod,
+								forceValidate: false,
+							})
+						}
+						paymentMethodsInfo={paymentMethodsInfo}
+						setFieldValue={onSettingCustomPaymentFieldValue}
+						customFieldValues={customPaymentFieldValues}
+						forceValidate={forceValidate}
+						toggleBookButton={this.toggleBookButton}
+					/>
+				</Conditional>
+				<Conditional if={paymentMethod === PAYMENT_METHOD.CARD}>
+					<BookingPaymentDetails />
+				</Conditional>
+				<div className='booking-payment-trust-wrapper'>
+					<TrustElementSvg className='trust-element-svg' />
+					<LP className='booking-payment-trust fs-15'>
+						{strings.CVRB.TRUST_ELEMENT}
+					</LP>
+				</div>
+				<CheckoutFootnote
+					onCheckboxToggle={this.onCheckboxToggle}
+					host={host}
+					checkboxState={userSubscribed}
+					productTags={productTags}
+					isGiftCreditProduct={isGiftCreditProduct}
+					isSelfCreditProduct={isSelfCreditProduct}
+				/>
+			</div>
+		);
+	};
+
 	makeSettingsForSurvey(nextProps) {
 		const { booking: nextBooking } = nextProps;
 		const emailField = getCustomFieldEmail(nextBooking);
@@ -372,12 +448,16 @@ export class ProductMainCheckout extends React.Component {
 			booking,
 			paymentCard,
 			user,
-			paymentGateway,
+			paymentGatewayCode,
 			paymentGatewayType,
 			paymentGatewayKey,
 			makeSeatmapBooking,
+			customPaymentFieldValues,
 		} = this.props;
+		const { paymentMethod } = this.state;
 		const { id } = product;
+		const externalPaymentSourceInfo =
+			customPaymentFieldValues?.get(paymentMethod) || null;
 		const bookingRequest = new BookingRequest(
 			fromJS({
 				id,
@@ -387,9 +467,11 @@ export class ProductMainCheckout extends React.Component {
 				paymentCard,
 				customerEmail: getCustomerEmail(user, booking),
 				comment: this.comment,
-				paymentGateway,
+				paymentGatewayCode,
 				paymentGatewayType,
 				paymentGatewayKey,
+				paymentMethod,
+				externalPaymentSourceInfo,
 			}),
 		);
 		return makeSeatmapBooking(bookingRequest, callback);
@@ -400,19 +482,23 @@ export class ProductMainCheckout extends React.Component {
 		onPromoCodeApply(promoObject);
 	};
 
-	makeBooking = (callback, paymentMethod = PAYMENT_METHOD.CARD) => {
+	makeBooking = callback => {
 		const {
 			product,
 			pricing,
 			booking,
 			paymentCard,
 			user,
-			paymentGateway,
+			paymentGatewayCode,
 			paymentGatewayType,
 			paymentGatewayKey,
 			makeBooking,
+			customPaymentFieldValues,
 		} = this.props;
+		const { paymentMethod } = this.state;
 		const { id } = product;
+		const externalPaymentSourceInfo =
+			customPaymentFieldValues?.get(paymentMethod) || null;
 		const bookingRequest = new BookingRequest(
 			fromJS({
 				id,
@@ -422,10 +508,11 @@ export class ProductMainCheckout extends React.Component {
 				paymentCard,
 				customerEmail: getCustomerEmail(user, booking),
 				comment: this.comment,
-				paymentGateway,
+				paymentGatewayCode,
 				paymentGatewayType,
 				paymentGatewayKey,
 				paymentMethod,
+				externalPaymentSourceInfo,
 			}),
 		);
 		return makeBooking(bookingRequest, callback);

@@ -9,7 +9,6 @@ import { openSafetyDetailsModal } from 'Actions/safetyDetails';
 /* Constants */
 import { strings } from 'Constants/strings';
 import { SAFETY_BANNERS_TYPE } from 'Constants/constants';
-
 /* Fonts/Colors */
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';

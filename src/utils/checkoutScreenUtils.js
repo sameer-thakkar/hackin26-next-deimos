@@ -6,9 +6,9 @@ import {
 } from 'Constants/constants';
 import { ifIntersectionBetweenArraysExists } from './gen';
 import {
-	isSelfCreditProduct as isSelfCreditProductfromProductUtils,
-	isGiftCreditProduct as isGiftCreditProductfromProductUtils,
 	isDiscountedFuturesProduct as isDiscountedFuturesProductfromProductUtils,
+	isGiftCreditProduct as isGiftCreditProductfromProductUtils,
+	isSelfCreditProduct as isSelfCreditProductfromProductUtils,
 } from './productUtils';
 
 const EXCLUDED_PRODUCT_TAGS = {

@@ -414,7 +414,9 @@ class AppElements extends App {
 						<ServiceWorker key='service-worker' />
 						<Conditional if={!isBiLinkGeneratorPage}>
 							<TimeUrgencyBanner
-								callback={() => this.setPaddingForMainContainer()}
+								callback={() =>
+									this.setPaddingForMainContainer()
+								}
 								setShowTimerPopUp={this.setShowTimerPopUp}
 								location={location}
 								currentPage={currentPage}

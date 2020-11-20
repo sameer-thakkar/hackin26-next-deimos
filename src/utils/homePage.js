@@ -1,13 +1,13 @@
 import Router from 'next/router';
 import {
-	getDiscoverableCityCodes,
-	getCitiesMap,
-	getCategoryMap,
 	getAllCategoryIds,
+	getCategoryMap,
+	getCitiesMap,
 	getCurrentCityCode,
-	getUser,
+	getDiscoverableCityCodes,
 	getHost,
 	getProductIdListFromState,
+	getUser,
 } from './stateUtils';
 import { getBaseUrl, getSEOLanguageLabel } from './urlUtils';
 import {

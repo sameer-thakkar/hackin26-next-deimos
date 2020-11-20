@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { getLocalTimezoneSuffix, getHumanReadableTime } from 'Utils/dateUtils';
+import { getHumanReadableTime, getLocalTimezoneSuffix } from 'Utils/dateUtils';
 import PriceInfo from '../common/priceInfo';
 import PriceInfoSeatMap from '../common/priceInfoSeatMap';
 import { FLEXIBLE_START_TIME } from 'Constants/constants';

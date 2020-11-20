@@ -500,7 +500,6 @@ export const KO = {
 	PMPCMN_TERMS_3: '그리고 ',
 	PMPCMN_TERMS_4: '개인정보보호정책',
 	PMPCMN_PAY_PRICE: '결제 {0}',
-	// productMainPayment.jsx
 	PMP_TRUST_ENCRYPTION:
 		'결제 카드 정보는 2048-bit SSL encryption로 암호화되어 결제 서비스 제공자에게 안전하게 전송됩니다.',
 	PMP_HEADOUT_PROMISE: {
@@ -1062,6 +1061,7 @@ export const KO = {
 	// Checkout Page
 	CHECKOUT_PAGE: {
 		SUBSCRIBE_CHECKBOX: '{0}이후 모든 최근의 혜택들을 업데이트해주세요',
+		SELECT_PAYMENT_OPTION: 'Select your payment option',
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
@@ -1580,4 +1580,6 @@ export const KO = {
 	HOME_PAGE: {
 		CITIES_HEADING: 'Popular Cities',
 	},
+	SELECT_OPTION: 'Select an Option',
+	PLEASE_SELECT: 'Please make a selection',
 };

@@ -7,7 +7,7 @@ import DatePickerBig from './datePickerBig';
 import BookingCardBooking from '../common/bookingCardBooking';
 import SupportCard from './supportCard';
 import HeadoutPitch from '../common/headoutPitch';
-import { getPrimaryImageUrl, getAddressAsString } from 'Utils/productUtils';
+import { getAddressAsString, getPrimaryImageUrl } from 'Utils/productUtils';
 import { getImgixImageUrlFixed } from 'Utils/imageUtils';
 import {
 	bookingFlowPush,

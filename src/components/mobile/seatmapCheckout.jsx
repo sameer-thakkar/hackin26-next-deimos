@@ -17,12 +17,12 @@ import {
 import { validateBookingData } from 'Utils/bookingValidationUtils';
 import Button from '../common/button';
 import BookingUserDetails from './bookingUserDetails';
-import BookingPaymentDetails from './bookingPaymentDetails';
 import { strings } from 'Constants/strings';
 import WhyHeadoutStrip from './whyHeadoutStrip';
 import { ProductMainCheckout } from '../common/productMainCheckout';
 import { sendVariableToDataLayer } from 'Utils/analytics';
 import CheckoutInformationalBanner from '../common/informationalBanner';
+import Conditional from 'Components/common/conditional';
 
 class SeatmapCheckout extends ProductMainCheckout {
 	static propTypes = {
@@ -54,6 +54,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		windowWidth: window.innerWidth,
 		windowHeight: window.innerHeight,
 		checkoutStarted: false,
+		paymentMethod: null,
 	};
 
 	componentDidMount() {
@@ -65,21 +66,35 @@ class SeatmapCheckout extends ProductMainCheckout {
 	}
 
 	componentDidUpdate(prevProps, prevState) {
-		const { booking, paymentCard } = this.props;
+		const {
+			booking,
+			paymentCard,
+			paymentMethodsInfo,
+			customPaymentFieldValues,
+		} = this.props;
 		const {
 			windowWidth,
 			windowHeight,
 			checkoutStarted,
 			isBookingDetailsError,
+			paymentMethod,
 		} = this.state;
 		const { booking: prevBooking } = prevProps;
+		if (!paymentMethod && paymentMethodsInfo) {
+			this.setState({
+				paymentMethod:
+					paymentMethodsInfo[0]?.paymentMethod || PAYMENT_METHOD.CARD,
+			});
+		}
 		const breakup = getBreakup(booking);
 		const finalPrice = getPricePayable(breakup);
 		const bookingDataValidity = validateBookingData({
 			booking,
 			paymentCard,
 			finalPrice,
-			paymentMethod: PAYMENT_METHOD.CARD,
+			paymentMethod,
+			paymentMethodsInfo,
+			customPaymentFieldValues,
 		});
 		if (breakup) {
 			if (breakup !== getBreakup(prevBooking)) {
@@ -137,14 +152,16 @@ class SeatmapCheckout extends ProductMainCheckout {
 		}
 	};
 
-	onPaymentMethodSelected = paymentMethod => {
-		this.onMakeBooking(paymentMethod);
-	};
-
 	getBookingStatus = booking => booking.getIn(['bookingResponse', 'status']);
 
-	onMakeBooking = (paymentMethod = PAYMENT_METHOD.CARD) => {
-		const { booking, paymentCard, onStageChange } = this.props;
+	onMakeBooking = paymentMethod => {
+		const {
+			booking,
+			paymentCard,
+			onStageChange,
+			paymentMethodsInfo,
+			customPaymentFieldValues,
+		} = this.props;
 		const breakup = getBreakup(booking);
 		const finalPrice = getPricePayable(breakup);
 		const bookingDataValidity = validateBookingData({
@@ -152,9 +169,11 @@ class SeatmapCheckout extends ProductMainCheckout {
 			paymentCard,
 			finalPrice,
 			paymentMethod,
+			paymentMethodsInfo,
+			customPaymentFieldValues,
 		});
 		if (bookingDataValidity.isValid) {
-			this.makeSeatmapBooking(onStageChange, paymentMethod);
+			this.makeSeatmapBooking(onStageChange);
 		} else {
 			// scroll to first error input field
 			const firstError = document.querySelectorAll(
@@ -174,14 +193,14 @@ class SeatmapCheckout extends ProductMainCheckout {
 	};
 
 	onClickBook = () => {
-		const { isBookNowClicked } = this.state;
+		const { isBookNowClicked, paymentMethod } = this.state;
 		if (!isBookNowClicked || !this.checkIfAlreadyMadeSuccessfulBooking()) {
 			this.setState(
 				{
 					isBookNowClicked: true,
 				},
 				() => {
-					this.onMakeBooking(PAYMENT_METHOD.CARD);
+					this.onMakeBooking(paymentMethod);
 				},
 			);
 		}
@@ -209,7 +228,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 
 	render() {
 		const { isKeyBoardOpen } = this.state;
-		const { booking, host, product } = this.props;
+		const { booking, host, product, onPromoCodeInputChange } = this.props;
 		const { pricePayable, profileType } = this.getProcessedData();
 		const { callToAction, onClickCallback } = this.getButtonAction();
 		const { selectedTourId } = booking;
@@ -233,28 +252,15 @@ class SeatmapCheckout extends ProductMainCheckout {
 					/>
 					<BookingSummarySeatmapCard
 						onPromoCodeApply={this.handlePromoCodeApply}
-						onPromoCodeInputChange={
-							this.props.onPromoCodeInputChange
-						}
+						onPromoCodeInputChange={onPromoCodeInputChange}
 					/>
 					<BookingUserDetails
 						isSeatMap={true}
 						profileType={profileType}
 					/>
-					{pricePayable ? (
-						<BookingPaymentDetails
-							onPaymentMethodSelected={
-								this.onPaymentMethodSelected
-							}
-							isSeatMap={true}
-							profileType={profileType}
-							host={host}
-							checkboxState={this.state.userSubscribed}
-							onCheckboxToggle={this.onCheckboxToggle}
-						/>
-					) : (
-						<p id='payment-details-title' />
-					)}
+					<Conditional if={pricePayable}>
+						{this.getPaymentSection()}
+					</Conditional>
 					<WhyHeadoutStrip placement='bookingFlow' host={host} />
 					<div
 						className={`checkout-confirm-container ${

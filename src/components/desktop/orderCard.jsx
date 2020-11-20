@@ -1,10 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import {
-	toLocalDateTime,
+	format,
 	getLocalTimezoneSuffix,
 	localDateTimetoJSDate,
-	format,
+	toLocalDateTime,
 } from 'Utils/dateUtils';
 import { getImgixCarouselImageUrl } from 'Utils/imageUtils';
 import OrderCardPopupContainer from 'Containers/desktop/orderCardPopup';
@@ -19,9 +19,9 @@ import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
 import {
-	WaitIconSvg,
-	MailIconSvg,
 	CrossIconSvg,
+	MailIconSvg,
+	WaitIconSvg,
 } from 'Assets/svg/orderStatusSection';
 
 class OrderCardComponent extends React.Component {

@@ -13,14 +13,14 @@ import {
 } from 'Actions/booking';
 import { getImgixUrl } from 'Utils/imageUtils';
 import {
-	getUser,
-	getPricing,
-	getProduct,
 	getBooking,
 	getCurrentCity,
+	getHost,
+	getPricing,
+	getProduct,
 	getSelectedDate,
 	getSelectedTime,
-	getHost,
+	getUser,
 } from 'Utils/stateUtils';
 import { getTour } from 'Utils/pricingUtils';
 import SvgMapDisplay from 'Components/desktop/svgMapDisplay';
@@ -32,9 +32,9 @@ import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { CashbackBlock } from 'Components/common/cashbackBlock';
 import {
-	getWidthForContainerInPixels,
-	getNodeFromClassName,
 	getLeftForContainerInPixels,
+	getNodeFromClassName,
+	getWidthForContainerInPixels,
 } from 'Utils/gen';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { SeatIconSvg } from 'Assets/svg/productPage';

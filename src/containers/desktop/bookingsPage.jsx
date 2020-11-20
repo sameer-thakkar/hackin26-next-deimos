@@ -4,10 +4,10 @@ import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
 import { List } from 'immutable';
 import {
-	getOrdersList,
-	getIsFetchingOrdersList,
-	getPrevPage,
 	getCitiesMap,
+	getIsFetchingOrdersList,
+	getOrdersList,
+	getPrevPage,
 } from 'Utils/stateUtils';
 import { PAGE_TYPE, PROFILE_PAGE_TAB } from 'Constants/constants';
 import { changePage } from 'Actions/page';

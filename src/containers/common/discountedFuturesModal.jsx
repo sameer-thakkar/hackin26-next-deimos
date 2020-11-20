@@ -18,11 +18,11 @@ import {
 	DISCOUNTED_FUTURES_WORKING_STEPS,
 } from 'Constants/constants';
 import {
-	getHost,
-	getDiscountedFutureModalStatus,
-	showDiscountedFuturesCTA,
-	getProduct,
 	getBooking,
+	getDiscountedFutureModalStatus,
+	getHost,
+	getProduct,
+	showDiscountedFuturesCTA,
 } from 'Utils/stateUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { openChat } from 'Utils/chatUtils';

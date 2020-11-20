@@ -1,6 +1,6 @@
 import React from 'react';
 import PersonNumberPicker from './personNumberPicker';
-import { getProfileText, formatPrice } from 'Utils/gen';
+import { formatPrice, getProfileText } from 'Utils/gen';
 import { getSelectedNumberFromMap } from 'Utils/bookingUtils';
 import PersonSelectionBase from '../common/personSelection';
 import LSpan from '../common/localizedTags/localizedSpan';

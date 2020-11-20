@@ -5,9 +5,9 @@ import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { buildCalendarUrl } from 'Utils/buildCalendarUrl';
 import {
+	AppleIconSvg,
 	CrossIconSvg,
 	GoogleIconSvg,
-	AppleIconSvg,
 } from 'Assets/svg/shareItems';
 
 class AddToCalendar extends React.Component {

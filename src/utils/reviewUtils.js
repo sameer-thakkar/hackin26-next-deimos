@@ -1,7 +1,7 @@
 import moment from 'moment';
 import {
-	getURLSlugForEntity as getCanonicalURLfromProductUtils,
 	getCityDisplayName,
+	getURLSlugForEntity as getCanonicalURLfromProductUtils,
 } from './productUtils';
 
 export const getReviewsWithImageUrls = (tgId, reviews) => {

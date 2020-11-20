@@ -3,25 +3,21 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
 import { List } from 'immutable';
-
 /* Components */
 import HorizontalCards from './horizontalCards';
 import Conditional from '../common/conditional';
 import LSpan from '../common/localizedTags/localizedSpan';
-
 /* Utils */
 import {
+	getCity,
+	getCityCountryName,
 	getCityDisplayName,
 	getCityImage,
-	getCityUrl,
-	getCity,
 	getCityPageHref,
-	getCityCountryName,
+	getCityUrl,
 } from 'Utils/cityUtils';
-
 /* Constants */
 import { strings } from 'Constants/strings';
-
 /* Assets */
 import { ChevronRight } from 'Assets/svg/productCard';
 

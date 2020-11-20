@@ -3,7 +3,7 @@ import moment from 'moment';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import HorizontalScroll from './horizontalScroll';
-import { localDateToJsDate, addDay, format } from 'Utils/dateUtils';
+import { addDay, format, localDateToJsDate } from 'Utils/dateUtils';
 import { getInventoriesForTuple } from 'Utils/pricingUtils';
 
 class DatePickerSmall extends React.PureComponent {

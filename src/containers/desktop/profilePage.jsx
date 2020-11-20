@@ -7,11 +7,11 @@ import Router from 'next/router';
 import withCookies from 'HOC/withCookies';
 import { getLargerFacebookImage } from 'Utils/imageUtils';
 import {
+	getCurrenciesMap,
 	getCurrentCityCode,
 	getProductIdListFromState,
-	getCurrenciesMap,
-	getUser,
 	getResetPassword,
+	getUser,
 } from 'Utils/stateUtils';
 import { trackPageView } from 'Utils/analytics';
 import {

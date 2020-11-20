@@ -420,17 +420,20 @@ export const getPaymentGateway = (
 	return state.getIn(['paymentGatewayDetails', 'paymentGateway', 'default']);
 };
 
-export const getCardCheckFlag = state => {
-	return state.getIn(['paymentGatewayDetails', 'cardCheckRequired']);
-};
+export const getCardCheckFlag = state =>
+	state.getIn(['paymentGatewayDetails', 'cardCheckRequired']);
 
-export const getPaymentGatewayKey = state => {
-	return state.getIn(['paymentGatewayDetails', 'publicKey']);
-};
+export const getPaymentGatewayKey = state =>
+	state.getIn(['paymentGatewayDetails', 'publicKey']);
 
-export const getPaymentGatewayType = state => {
-	return state.getIn(['paymentGatewayDetails', 'paymentGatewayType']);
-};
+export const getPaymentGatewayType = state =>
+	state.getIn(['paymentGatewayDetails', 'paymentGatewayType']);
+
+export const getPaymentMethodsInfo = state =>
+	state.getIn(['paymentGatewayDetails', 'paymentMethodsInfo']);
+
+export const getCustomPaymentFieldValues = state =>
+	state.getIn(['paymentGatewayDetails', 'customPaymentFieldValues']);
 
 export const getWishlistStore = state => {
 	return state.get('wishlistStore');

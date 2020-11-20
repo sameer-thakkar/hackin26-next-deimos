@@ -6,31 +6,26 @@ import styled from 'styled-components';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
 import classNames from 'classnames';
-
 /* Utilities */
 import { getApiString, getQueryObject, getWebPathString } from 'Utils/urlUtils';
 import {
 	getCitiesMap,
-	getDiscoverableCityCodes,
+	getCloseByCityCodes,
 	getCurrentCityCode,
 	getCurrentPage,
+	getDiscoverableCityCodes,
 	getUser,
-	getCloseByCityCodes,
 } from 'Utils/stateUtils';
 import { getRecentCitiesFromLocalStore } from 'Utils/cityUtils';
-
 /* Components/Containers */
 import Conditional from 'Components/common/conditional';
 import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
-
 /* Constants */
 import { strings } from 'Constants/strings';
-import { SEARCH_LOCATION, PAGE_TYPE } from 'Constants/constants';
-
+import { PAGE_TYPE, SEARCH_LOCATION } from 'Constants/constants';
 /* Assets */
-import { LocationPinSVG, DigitalExperienceIcon } from 'Assets/svg/feedPage';
+import { DigitalExperienceIcon, LocationPinSVG } from 'Assets/svg/feedPage';
 import { ChevronRight } from 'Assets/svg/productCard';
-
 /* Typography */
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';

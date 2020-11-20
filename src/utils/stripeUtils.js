@@ -167,15 +167,13 @@ const fetchApplePayToken = ({ product, booking }) => {
  * @return Promise a promise that resolves to the stripe token for the paymentCard
  */
 const fetchStripeToken = bookingRequest => {
-	const { paymentMethod, paymentCard, product, booking } = bookingRequest;
+	const { paymentMethod, paymentCard } = bookingRequest;
 	if (paymentMethod === PAYMENT_METHOD.CARD) {
 		return new Promise((resolve, reject) => {
 			const successCB = token => resolve(token);
 			const errorCB = err => reject(err);
 			getStripeToken(paymentCard, successCB, errorCB);
 		});
-	} else if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
-		return fetchApplePayToken({ product, booking });
 	}
 	return Promise.reject(
 		new Error(`Stripe does not support payment method: ${paymentMethod}`),

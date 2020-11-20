@@ -4,12 +4,12 @@ import Router, { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import { getLocationObjectFromRouter, getWebPathString } from 'Utils/urlUtils';
 import {
-	getHost,
-	getUserLandingUrl,
-	getProduct,
-	getCurrentPage,
-	getCurrentCityCode,
 	getCurrentCity,
+	getCurrentCityCode,
+	getCurrentPage,
+	getHost,
+	getProduct,
+	getUserLandingUrl,
 } from 'Utils/stateUtils';
 import FlowStageDisplay from './flowStageDisplay';
 import HeaderLoginBoxWrapper from 'Containers/desktop/headerLoginBoxWrapper';

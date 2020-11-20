@@ -4,13 +4,13 @@ import PropTypes from 'prop-types';
 import { fromJS, List, Map } from 'immutable';
 import { formatPrice } from 'Utils/gen';
 import {
+	getCustomerEmail,
+	getPriceProfile,
+	getScheduleInfo,
+	getSelectedInventory,
 	getSlotDescription,
 	getTicketDescription,
-	getScheduleInfo,
-	getPriceProfile,
-	getSelectedInventory,
 	getTotalPassengersFromBooking,
-	getCustomerEmail,
 } from 'Utils/bookingUtils';
 import {
 	getBreakup,
@@ -56,7 +56,7 @@ export class SeatmapCheckout extends React.Component {
 		onContinueToPay: PropTypes.func,
 		onStageChange: PropTypes.func.isRequired,
 		bookingFlowStage: PropTypes.number,
-		paymentGateway: PropTypes.string,
+		paymentGatewayCode: PropTypes.string,
 		paymentGatewayType: PropTypes.string,
 		paymentGatewayKey: PropTypes.string,
 		fetchUserDetails: PropTypes.func.isRequired,
@@ -64,10 +64,12 @@ export class SeatmapCheckout extends React.Component {
 		cookies: PropTypes.object.isRequired,
 		host: PropTypes.string.isRequired,
 		showCashbackInfo: PropTypes.bool.isRequired,
+		customPaymentFieldValues: PropTypes.object,
 	};
 
 	state = {
 		forceValidate: false,
+		paymentMethod: null,
 	};
 
 	componentDidMount() {
@@ -228,12 +230,16 @@ export class SeatmapCheckout extends React.Component {
 			booking,
 			paymentCard,
 			user,
-			paymentGateway,
+			paymentGatewayCode,
 			paymentGatewayType,
 			paymentGatewayKey,
 			makeSeatmapBooking,
+			customPaymentFieldValues,
 		} = this.props;
+		const { paymentMethod } = this.state;
 		const { id } = product;
+		const externalPaymentSourceInfo =
+			customPaymentFieldValues?.get(paymentMethod) || null;
 		const bookingRequest = new BookingRequest(
 			fromJS({
 				id,
@@ -243,9 +249,11 @@ export class SeatmapCheckout extends React.Component {
 				paymentCard,
 				customerEmail: getCustomerEmail(user, booking),
 				comment: this.comment,
-				paymentGateway,
+				paymentGatewayCode,
 				paymentGatewayType,
 				paymentGatewayKey,
+				paymentMethod,
+				externalPaymentSourceInfo,
 			}),
 		);
 		return makeSeatmapBooking(bookingRequest, callback);

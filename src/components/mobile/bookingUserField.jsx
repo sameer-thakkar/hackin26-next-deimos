@@ -3,10 +3,6 @@ import PropTypes from 'prop-types';
 import dynamic from 'next/dynamic';
 import TextInput from '../common/textInput';
 import Dropdown from '../common/dropdown';
-const CustomEmailField = dynamic(() => import('./customEmailField'));
-const CustomPhoneField = dynamic(() =>
-	import('Containers/mobile/customPhoneField'),
-);
 import {
 	checkEmail,
 	getUserFieldAutocompleteText,
@@ -23,6 +19,11 @@ import LSpan from '../common/localizedTags/localizedSpan';
 import { GIFT_CARD_USER_FIELDS } from 'Constants/constants';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { getBookingHeaderHeight } from 'Utils/gen';
+
+const CustomEmailField = dynamic(() => import('./customEmailField'));
+const CustomPhoneField = dynamic(() =>
+	import('Containers/mobile/customPhoneField'),
+);
 
 class BookingUserField extends React.PureComponent {
 	static propTypes = {

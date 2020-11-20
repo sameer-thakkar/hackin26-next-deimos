@@ -6,7 +6,7 @@ import LP from './localizedTags/localizedParagraph';
 import { openChat } from 'Utils/chatUtils';
 import { strings } from 'Constants/strings';
 
-import { ChevronUpSvg, ChevronDownSvg } from 'Assets/svg/productPage';
+import { ChevronDownSvg, ChevronUpSvg } from 'Assets/svg/productPage';
 
 class CollapsibleQuestionAnswer extends Component {
 	state = {

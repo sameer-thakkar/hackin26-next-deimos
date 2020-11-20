@@ -14,7 +14,11 @@ import {
 	loadCheckoutLibrary,
 	removeCheckoutLoadListener,
 } from './checkoutUtils';
-import { PAYMENT_GATEWAY_TYPE } from 'Constants/constants';
+import {
+	PAYMENT_GATEWAY_TYPE,
+	PAYMENT_METHOD_ICONS,
+} from 'Constants/constants';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 export const fetchPaymentToken = bookingRequest => {
 	const { paymentGatewayType } = bookingRequest;
@@ -127,3 +131,19 @@ export const confirmPayment = (secureId, sessionId) => {
 		requestData,
 	);
 };
+
+export const getPaymentOptions = paymentMethodsInfo =>
+	paymentMethodsInfo?.map(({ paymentMethod, displayName }) => ({
+		value: paymentMethod,
+		label:
+			displayName ||
+			capitalizeFirstLetter(String(paymentMethod).split('_').join(' ')),
+		Icon: PAYMENT_METHOD_ICONS[paymentMethod],
+	}));
+
+export const getPaymentMethodDisplayName = (paymentMethodsInfo, method) =>
+	paymentMethodsInfo?.find(({ paymentMethod }) => paymentMethod === method)
+		?.displayName;
+
+export const getCustomPaymentFieldLabel = (options, selectedOption) =>
+	options?.find(({ value }) => selectedOption === value)?.label || '';

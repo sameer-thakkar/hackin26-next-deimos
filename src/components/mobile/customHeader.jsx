@@ -3,9 +3,9 @@ import PropTypes from 'prop-types';
 import Link from 'next/link';
 import EmbedSvg from '../common/embedSVG';
 import {
-	getNodeFromClassName,
-	getHeightForContainerInPixels,
 	checkIfClassNameExistsInList,
+	getHeightForContainerInPixels,
+	getNodeFromClassName,
 } from 'Utils/gen';
 import { isServer } from 'Utils/envUtils';
 import productPageSvg from 'Static/svg/product.svg';

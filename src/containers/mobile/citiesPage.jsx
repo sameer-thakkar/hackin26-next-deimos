@@ -7,40 +7,34 @@ import Link from 'next/link';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
-
 /* Components/Containers */
 import withCookies from 'HOC/withCookies';
 import Conditional from 'Components/common/conditional';
 import CityCardsVerticalList from 'Components/mobile/cityCardsVerticalList';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-
 /* Action Redux Store/Thunks */
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 import { fetchCities } from 'Thunks/city';
-
 /* Constants */
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
 /* Assets */
 import { CloseSVGIcon, SmallSearchIconSvg } from 'Assets/svg/feedPage';
 import { ChevronRight } from 'Assets/svg/productCard';
-
 /* Utilities */
 import {
 	getCitiesMap,
-	getDiscoverableCityCodes,
-	getUser,
-	getHost,
 	getCloseByCityCodes,
+	getDiscoverableCityCodes,
+	getHost,
+	getUser,
 } from 'Utils/stateUtils';
 import { sortObjectAlphabetically } from 'Utils/gen';
 import { trackPageView } from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { getRecentCitiesFromLocalStore } from 'Utils/cityUtils';
-
 /* Typography */
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';

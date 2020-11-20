@@ -4,7 +4,7 @@ import { PROFILE_TYPE } from 'Constants/constants';
 import { formatPrice } from 'Utils/gen';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import { DownArrowSvg, DiscountAppliedSvg } from 'Assets/svg/product';
+import { DiscountAppliedSvg, DownArrowSvg } from 'Assets/svg/product';
 
 class CheckoutDetailsComponent extends React.PureComponent {
 	static propTypes = {

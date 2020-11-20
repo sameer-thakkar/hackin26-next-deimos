@@ -6,7 +6,7 @@ import { OrderedMap } from 'immutable';
 import moment from 'moment';
 /* Utils */
 import { getBooking, getPricing, getSelectedDate } from 'Utils/stateUtils';
-import { formatInMonthTitleFormat, format } from 'Utils/dateUtils';
+import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';
 import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
 import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';

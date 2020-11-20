@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { CDN_IMGIX_BASE_SERVER } from 'Constants/constants';
 import { warn } from 'Utils/logUtils';
-import { isServer, isDevelopmentEnvironment } from 'Utils/envUtils';
+import { isDevelopmentEnvironment, isServer } from 'Utils/envUtils';
 import LazyLoad from 'react-lazyload';
 import withAmp from 'HOC/withAmp';
 

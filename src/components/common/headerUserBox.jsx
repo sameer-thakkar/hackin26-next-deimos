@@ -8,7 +8,7 @@ import { formatPrice } from 'Utils/gen';
 import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import Conditional from './conditional';
-import { getHost, getDomainConfig } from 'Utils/stateUtils';
+import { getDomainConfig, getHost } from 'Utils/stateUtils';
 import LinkWrapper from './linkWrapper';
 
 import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';

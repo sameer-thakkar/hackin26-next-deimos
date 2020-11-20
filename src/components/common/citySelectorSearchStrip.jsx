@@ -3,20 +3,16 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
-
 /* Components/Containers */
 import CitySelector from './citySelector';
 import Conditional from './conditional';
 import SearchBox from './searchBox';
 import LSpan from './localizedTags/localizedSpan';
-
 /* Constants */
 import { strings } from 'Constants/strings';
-
 /* Utilities */
 import { getBaseHost } from 'Utils/urlUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
-
 /* Context */
 import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
 

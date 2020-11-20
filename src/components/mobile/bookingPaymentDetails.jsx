@@ -5,9 +5,8 @@ import PropTypes from 'prop-types';
 import withCookies from 'HOC/withCookies';
 import { strings } from 'Constants/strings';
 import TextInput from '../common/textInput';
-import ApplePay from '../common/applePay';
 import {
-	PAYMENT_METHOD,
+	CARD_NUMBER_PLACEHOLDER,
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
@@ -20,22 +19,20 @@ import {
 } from 'Utils/validationUtils';
 import { smoothScroll } from 'Utils/scrollUtils';
 import {
-	getCardBin,
-	shouldFetchPaymentGatewayForCard,
-	normalizeCardNumber,
 	formatCardNumber,
+	getCardBin,
+	normalizeCardNumber,
+	shouldFetchPaymentGatewayForCard,
 } from 'Utils/cardUtils';
 import { openChat } from 'Utils/chatUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { getTourCountryCode } from 'Utils/productUtils';
-import CheckoutFootnote from '../common/checkoutFootnote';
 import { getBookingHeaderHeight } from 'Utils/gen';
-
-import { TrustElementSvg } from 'Assets/svg/boosters';
 import { LockIconSvg } from 'Assets/svg/checkout';
+import Conditional from 'Components/common/conditional';
 import { SecureCodeSvg } from 'Assets/svg/product';
 
-class BookingPaymentDetailsElements extends React.PureComponent {
+class BookingPaymentDetailsElements extends React.Component {
 	static propTypes = {
 		product: PropTypes.object.isRequired,
 		booking: PropTypes.object.isRequired,
@@ -44,19 +41,11 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 		autoShiftFocus: PropTypes.bool,
 		clearThunkError: PropTypes.func,
 		isSeatMap: PropTypes.bool,
-		profileType: PropTypes.string,
 		paymentCard: PropTypes.object,
 		isCardCheckRequired: PropTypes.bool,
 		hasAssociatedPaymentGateway: PropTypes.bool,
-		onPaymentMethodSelected: PropTypes.func.isRequired,
 		fetchPaymentGateway: PropTypes.func.isRequired,
 		onUpdateCardDetails: PropTypes.func.isRequired,
-		host: PropTypes.string.isRequired,
-		checkboxState: PropTypes.bool.isRequired,
-		onCheckboxToggle: PropTypes.func.isRequired,
-		productTags: PropTypes.array,
-		isSelfCreditProduct: PropTypes.bool,
-		isGiftCreditProduct: PropTypes.bool,
 	};
 
 	static defaultProps = {
@@ -100,11 +89,6 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 			this.fetchPaymentGatewayForCard(cardBin);
 		}
 	}
-
-	onApplePayClicked = () => {
-		const { onPaymentMethodSelected } = this.props;
-		onPaymentMethodSelected(PAYMENT_METHOD.APPLE_PAY);
-	};
 
 	onCardDetailsUpdate = () => {
 		const {
@@ -232,14 +216,6 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 
 	render() {
 		const {
-			host,
-			onCheckboxToggle,
-			checkboxState,
-			productTags,
-			isGiftCreditProduct,
-			isSelfCreditProduct,
-		} = this.props;
-		const {
 			error,
 			cardHolderName,
 			cardNumber,
@@ -249,19 +225,15 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 			isContextualErrorShown,
 		} = this.state;
 		return (
-			<div className='booking-payment-details-wrapper'>
-				<LP id='payment-details-title' className='sub-title'>
-					{strings.CPPD_CARD_DETAILS}
-				</LP>
-				<ApplePay onApplePayClick={this.onApplePayClicked} />
-				{isContextualErrorShown ? (
+			<>
+				<Conditional if={isContextualErrorShown}>
 					<ContextualErrorCard
 						title={strings.CPPD_PAYMENT_FAILURE}
 						description={strings.CPPD_PAYMENT_FAILURE_DESCRIPTION}
 						ctaText={strings.CPPD_CHAT_NOW}
 						onClickCta={() => openChat()}
 					/>
-				) : null}
+				</Conditional>
 				<form className='payment-form-container'>
 					<div className='card-name-input-wrapper booking-payment-wrapper'>
 						<TextInput
@@ -290,7 +262,7 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 							id='booking-card-number'
 							type='tel'
 							name='cardNumber'
-							placeholder='XXXX XXXX XXXX XXXX'
+							placeholder={CARD_NUMBER_PLACEHOLDER}
 							label={strings.PMP_CARD_NUMBER.title}
 							autoComplete='cc-number'
 							value={formatCardNumber(cardNumber)}
@@ -447,12 +419,6 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 						</div>
 					</div>
 				</form>
-				<div className='booking-payment-trust-wrapper'>
-					<TrustElementSvg className='trust-element-svg' />
-					<LP className='booking-payment-trust fs-15'>
-						{strings.CVRB.TRUST_ELEMENT}
-					</LP>
-				</div>
 				<div className='booking-payment-subtext-wrapper'>
 					<LockIconSvg className='pay-securely-svg' />
 					<LP className='booking-payment-subtext fs-13'>
@@ -462,15 +428,7 @@ class BookingPaymentDetailsElements extends React.PureComponent {
 				<div className='booking-secure-code-svg'>
 					<SecureCodeSvg />
 				</div>
-				<CheckoutFootnote
-					onCheckboxToggle={onCheckboxToggle}
-					host={host}
-					checkboxState={checkboxState}
-					productTags={productTags}
-					isGiftCreditProduct={isGiftCreditProduct}
-					isSelfCreditProduct={isSelfCreditProduct}
-				/>
-			</div>
+			</>
 		);
 	}
 }

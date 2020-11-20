@@ -12,12 +12,17 @@ const CodeEditor = dynamic(() => import('Components/desktop/codeEditor'), {
 	ssr: false,
 });
 
-
 /* Utilities */
 import HelmetUtilities from 'Utils/helmetUtils';
 import { isServer } from 'Utils/envUtils';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
-import { encodeBiLink, decodeBiLink, defaultBiLinkConfigObj, getMinifiedBiLinkObject, getExpandedBiLinkObject } from 'Utils/biLinkHelperUtils';
+import {
+	encodeBiLink,
+	decodeBiLink,
+	defaultBiLinkConfigObj,
+	getMinifiedBiLinkObject,
+	getExpandedBiLinkObject,
+} from 'Utils/biLinkHelperUtils';
 
 /* Typography */
 import fonts from 'Static/typography/fonts';
@@ -72,12 +77,13 @@ const EditorContainer = styled.div`
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	&.show-editor{
+	&.show-editor {
 		height: 60vh;
 		border: 1px solid ${colors.GREY.E2};
 		.ace_editor,
 		.ace_editor * {
-			font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Droid Sans Mono','Consolas', monospace !important;
+			font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Droid Sans Mono',
+				'Consolas', monospace !important;
 			font-size: 16px !important;
 			font-weight: 400 !important;
 			letter-spacing: 0 !important;
@@ -162,17 +168,17 @@ const LoadingText = styled.span`
 `;
 
 const UseEditorSection = styled.div`
-	position:absolute;
+	position: absolute;
 	bottom: -3em;
-	left :0;
+	left: 0;
 	display: flex;
 	align-items: center;
-	input{
+	input {
 		&:focus {
-				outline: none;
+			outline: none;
 		}
 	}
-	label.useEditor{
+	label.useEditor {
 		margin-left: 0.4em;
 		font-size: 1.3em;
 		font-family: ${fonts.AVENIR};
@@ -184,16 +190,22 @@ const UseEditorSection = styled.div`
 const getTitle = () => 'Headout BiLink Generator';
 
 const BiLinkGenerator = () => {
-	const [biLinkObjFromCodeEditor, setBiLinkObjFromCodeEditor] = React.useState('');
+	const [
+		biLinkObjFromCodeEditor,
+		setBiLinkObjFromCodeEditor,
+	] = React.useState('');
 	const [biLinkFromCodeEditor, setBiLinkFromCodeEditor] = React.useState('');
 	const [biLinkObj, setBiLinkObj] = React.useState(defaultBiLinkConfigObj);
 	const [showEditor, setShowEditor] = React.useState(false);
 	const [biLink, setBiLink] = React.useState('');
 	const [isCodeEditorLoaded, setIsCodeEditorLoaded] = React.useState(false);
 	const handleGenerateBiLink = () => {
-		const inValidObjectError = () => notify.show('This is not a valid object', 'error', 3000);
-		const emptyObjectError = () => notify.show('Enter a object to encode', 'error', 3000);
-		const successfulGenerated = () => notify.show('BiLink Generated Successfully', 'success', 3000);
+		const inValidObjectError = () =>
+			notify.show('This is not a valid object', 'error', 3000);
+		const emptyObjectError = () =>
+			notify.show('Enter a object to encode', 'error', 3000);
+		const successfulGenerated = () =>
+			notify.show('BiLink Generated Successfully', 'success', 3000);
 		if (biLinkObj && !showEditor) {
 			try {
 				const biLinkInfoObj = getMinifiedBiLinkObject(biLinkObj);
@@ -207,8 +219,7 @@ const BiLinkGenerator = () => {
 			} catch (e) {
 				inValidObjectError();
 			}
-		}
-		else if (biLinkObjFromCodeEditor && showEditor) {
+		} else if (biLinkObjFromCodeEditor && showEditor) {
 			try {
 				const biLinkInfoObj = JSON.parse(biLinkObjFromCodeEditor);
 				if (
@@ -216,7 +227,7 @@ const BiLinkGenerator = () => {
 					!Array.isArray(biLinkInfoObj)
 				) {
 					successfulGenerated();
-					setBiLinkFromCodeEditor(encodeBiLink(biLinkInfoObj , true));
+					setBiLinkFromCodeEditor(encodeBiLink(biLinkInfoObj, true));
 				}
 			} catch (e) {
 				inValidObjectError();
@@ -224,38 +235,43 @@ const BiLinkGenerator = () => {
 		} else {
 			emptyObjectError();
 		}
-
 	};
 	const handleDecodeBiLinkObj = () => {
-		const successfulGenerated = () => notify.show('BiLink Decoded Successfully', 'success', 3000);
+		const successfulGenerated = () =>
+			notify.show('BiLink Decoded Successfully', 'success', 3000);
 		if (biLink && !showEditor) {
 			successfulGenerated();
 			setBiLinkObj(getExpandedBiLinkObject(decodeBiLink(biLink)));
-		}
-		else if (biLinkFromCodeEditor && showEditor) {
+		} else if (biLinkFromCodeEditor && showEditor) {
 			successfulGenerated();
-			setBiLinkObjFromCodeEditor(JSON.stringify(decodeBiLink(biLinkFromCodeEditor), null, '\t'));
+			setBiLinkObjFromCodeEditor(
+				JSON.stringify(decodeBiLink(biLinkFromCodeEditor), null, '\t'),
+			);
 		} else {
 			notify.show('Enter valid bi Link to decode', 'error', 3000);
 		}
 	};
 	const handleTextAreaChange = e => {
-		showEditor ? setBiLinkFromCodeEditor(e.target.value) :  setBiLink(e.target.value);
+		showEditor
+			? setBiLinkFromCodeEditor(e.target.value)
+			: setBiLink(e.target.value);
 	};
-	const setBiLinkObject = (value) => setBiLinkObj(value);
+	const setBiLinkObject = value => setBiLinkObj(value);
 	const handleShowEditor = e => {
-		setShowEditor(e.target.value !== "true")
+		setShowEditor(e.target.value !== 'true');
 	};
 	return (
 		<>
-			<Header nonBookingFlow minimal noLangSupport/>
+			<Header nonBookingFlow minimal noLangSupport />
 			<HelmetUtilities title={getTitle()} isNoIndex={true} />
 			<MainContainer>
 				<HeadingText>Bi Link Generator</HeadingText>
 				<ContentContainer>
 					<SectionWrapper className={'editorSection'}>
 						<span>Enter the object here</span>
-						<EditorContainer className={`${showEditor ? 'show-editor': ''}`}>
+						<EditorContainer
+							className={`${showEditor ? 'show-editor' : ''}`}
+						>
 							<Conditional if={!isServer() && showEditor}>
 								<CodeEditor
 									biLinkObj={biLinkObjFromCodeEditor}
@@ -292,7 +308,11 @@ const BiLinkGenerator = () => {
 								<div className={'biLinkText'}>
 									<textarea
 										name={'biLink'}
-										value={showEditor ? biLinkFromCodeEditor :  biLink}
+										value={
+											showEditor
+												? biLinkFromCodeEditor
+												: biLink
+										}
 										onChange={handleTextAreaChange}
 									/>
 								</div>
@@ -301,7 +321,9 @@ const BiLinkGenerator = () => {
 								className={'copyText'}
 								onClick={() =>
 									copyTextToClipboard(
-										showEditor ? biLinkFromCodeEditor :  biLink,
+										showEditor
+											? biLinkFromCodeEditor
+											: biLink,
 										'Bi Link copied!',
 									)
 								}
@@ -312,8 +334,16 @@ const BiLinkGenerator = () => {
 					</SectionWrapper>
 				</ContentContainer>
 				<UseEditorSection>
-					<input type="checkbox" name="codeEditor" value={showEditor} onChange={handleShowEditor}  checked={showEditor}/>
-					<label htmlFor="codeEditor" className='useEditor'>Use Code Editor</label>
+					<input
+						type='checkbox'
+						name='codeEditor'
+						value={showEditor}
+						onChange={handleShowEditor}
+						checked={showEditor}
+					/>
+					<label htmlFor='codeEditor' className='useEditor'>
+						Use Code Editor
+					</label>
 				</UseEditorSection>
 			</MainContainer>
 		</>

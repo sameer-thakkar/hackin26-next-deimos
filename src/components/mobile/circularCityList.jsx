@@ -3,11 +3,11 @@ import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import CircularCategory from './circularCategory';
 import {
+	getCity,
 	getCityDisplayName,
 	getCityImage,
-	getCityUrl,
-	getCity,
 	getCityPageHref,
+	getCityUrl,
 } from 'Utils/cityUtils';
 import Conditional from '../common/conditional';
 import { strings } from 'Constants/strings';

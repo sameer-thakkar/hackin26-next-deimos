@@ -4,8 +4,8 @@ import { connect } from 'react-redux';
 import moment from 'moment';
 /* Utils */
 import {
-	getPricing,
 	getBooking,
+	getPricing,
 	getProduct,
 	isDigitalExperienceCity,
 	isDiscountedFutureProductType,
@@ -18,7 +18,7 @@ import {
 	isSingleTimeProduct,
 	isSingleVariantProduct,
 } from 'Utils/bookingFlowUtils';
-import { timeComparator, getLocalTimezoneSuffix } from 'Utils/dateUtils';
+import { getLocalTimezoneSuffix, timeComparator } from 'Utils/dateUtils';
 /* Actions */
 import { setBookingTime } from 'Actions/booking';
 /* Components */
@@ -28,7 +28,7 @@ import Dropdown from 'Components/common/dropdown';
 import VariantSchedule from 'Components/desktop/variantSchedule';
 /* Constants */
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
-import { takeOutKeys, removeSubArrayFromArray } from 'Utils/gen';
+import { removeSubArrayFromArray, takeOutKeys } from 'Utils/gen';
 import { strings } from 'Constants/strings';
 
 class TimeList extends React.PureComponent {

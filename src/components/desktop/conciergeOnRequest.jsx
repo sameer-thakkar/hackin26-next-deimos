@@ -7,10 +7,10 @@ import {
 	triggerBookingRequestMail,
 } from 'Utils/conciergeUtils';
 import { openChat } from 'Utils/chatUtils';
-import { getCurrentCity, getProduct, getBooking } from 'Utils/stateUtils';
+import { getBooking, getCurrentCity, getProduct } from 'Utils/stateUtils';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import { ChatSvg, CallSvg, MailSvg } from 'Assets/svg/product';
+import { CallSvg, ChatSvg, MailSvg } from 'Assets/svg/product';
 
 class ConciergeOnRequestElements extends React.Component {
 	static propTypes = {

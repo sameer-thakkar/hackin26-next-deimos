@@ -14,9 +14,9 @@ import {
 } from 'Utils/bookingFlowUtils';
 /* Util functions */
 import {
-	getTourCountryCode,
 	getProductPageTitle,
 	getTourCityCode,
+	getTourCountryCode,
 } from 'Utils/productUtils';
 import { loadPaymentGateway, removeLoadListener } from 'Utils/paymentUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';

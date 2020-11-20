@@ -3,10 +3,8 @@ import React from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import Router, { withRouter } from 'next/router';
-
 /* Components */
 import PageLoader from 'Components/common/pageLoader';
-
 /* Redux Store/Thunks/Actions */
 import { fetchPricing } from 'Thunks/pricing';
 import { fetchProduct } from 'Thunks/product';
@@ -23,22 +21,21 @@ import {
 	setProductTypeAsDiscountedFuture,
 	setProductTypeAsSingleVariantDiscountedFuture,
 } from 'Actions/discountedFutures';
-
 /* Utilities */
 import {
-	getPricing,
-	getProduct,
 	getBooking,
-	getPaymentGatewayType,
-	getPaymentGatewayKey,
 	getCitiesMap,
 	getCurrentCurrency,
+	getPaymentGatewayKey,
+	getPaymentGatewayType,
+	getPricing,
+	getProduct,
 	getUserGeoLocation,
 } from 'Utils/stateUtils';
 import { loadPaymentGateway } from 'Utils/paymentUtils';
 import {
-	getTourCityCode,
 	getProductPageTitle,
+	getTourCityCode,
 	getTourCountryCode,
 } from 'Utils/productUtils';
 import { getLocationObjectFromRouter, getSourceFromUrl } from 'Utils/urlUtils';
@@ -52,7 +49,6 @@ import {
 import 'Utils/gen';
 import { trackEvent } from 'Utils/analytics';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
-
 /* Constants */
 import {
 	FLEXIBLE_START_TIME,

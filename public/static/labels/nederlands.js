@@ -527,7 +527,6 @@ export const NL = {
 	PMPCMN_TERMS_4: 'privacybeleid',
 	PMPCMN_TERMS_5: 'Headout-creditsbeleid',
 	PMPCMN_PAY_PRICE: 'BETAAL {0}',
-	// productMainPayment.jsx
 	PMP_TRUST_ENCRYPTION:
 		'Uw gevoelige kaartgegevens worden gecodeerd met SSL voordat ze naar onze beveiligde betalingsdienstaanbieder worden verzonden.',
 	PMP_HEADOUT_PROMISE: {
@@ -1106,6 +1105,7 @@ export const NL = {
 	CHECKOUT_PAGE: {
 		SUBSCRIBE_CHECKBOX:
 			'Houd me op de hoogte van de nieuwste exclusieve aanbiedingen van {0}',
+		SELECT_PAYMENT_OPTION: 'Select your payment option',
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
@@ -1737,4 +1737,6 @@ export const NL = {
 	HOME_PAGE: {
 		CITIES_HEADING: 'Populaire steden',
 	},
+	SELECT_OPTION: 'Select an Option',
+	PLEASE_SELECT: 'Please make a selection',
 };

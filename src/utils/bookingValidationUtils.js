@@ -11,22 +11,23 @@ import {
 } from 'Constants/constants';
 
 import {
-	getUserEmailFromUserFields,
 	getGifteeEmailFromUserFields,
+	getUserEmailFromUserFields,
 } from './bookingUtils';
 
 import {
 	checkEmail,
 	checkFullName,
 	getFieldId,
-	getUserFieldErrorMessage,
 	getTotalPassengersFromBooking,
-	validatePromoCodeInBookingData,
-	validateCardDetailsInBookingData,
+	getUserFieldErrorMessage,
 	UNKNOWN_ERROR,
+	validateCardDetailsInBookingData,
+	validatePromoCodeInBookingData,
 } from './validationUtils';
 
 import { isEmptyString } from './gen';
+import customFields from 'Components/mobile/customFields';
 
 const isNumberExcludedFromValidation = (phoneNumber, startsWith, minDigits) => {
 	Raven.captureMessage(INVALID_PHONE_NUMBER_ERROR, {
@@ -192,8 +193,10 @@ const validateBookingDataOnCheckoutPage = ({
 	booking,
 	paymentCard,
 	finalPrice,
-	paymentMethod = PAYMENT_METHOD.CARD,
+	paymentMethod,
 	maxNumber,
+	paymentMethodsInfo,
+	customPaymentFieldValues,
 }) => {
 	const bookingError = () => (booking ? '' : UNKNOWN_ERROR);
 	const numberOfTixError = () =>
@@ -219,6 +222,18 @@ const validateBookingDataOnCheckoutPage = ({
 		const cardValidity = validateCardDetailsInBookingData(paymentCard);
 		return cardValidity.isValid ? '' : cardValidity.error;
 	};
+	const customPaymentFieldError = () => {
+		const customFields = paymentMethodsInfo.find(
+			({ paymentMethod: method }) => method === paymentMethod,
+		)?.customFields;
+		return customFields?.length > 0 &&
+			customFields.some(
+				({ id }) =>
+					!customPaymentFieldValues?.get(paymentMethod)?.get(id),
+			)
+			? strings.PLEASE_SELECT
+			: '';
+	};
 
 	const error =
 		bookingError() ||
@@ -226,7 +241,8 @@ const validateBookingDataOnCheckoutPage = ({
 		maxNumberOfBookingError() ||
 		userFieldsError() ||
 		promoCodeError() ||
-		paymentDetailsError();
+		paymentDetailsError() ||
+		customPaymentFieldError();
 
 	const isValid = !error;
 	return { isValid, error };
@@ -236,8 +252,10 @@ export const validateBookingData = ({
 	booking,
 	paymentCard,
 	finalPrice,
-	paymentMethod = PAYMENT_METHOD.CARD,
+	paymentMethod,
 	maxNumber,
+	paymentMethodsInfo,
+	customPaymentFieldValues,
 }) => {
 	const selectPageError = () => {
 		const selectPageValidity = validateBookingDataOnSelectPage(booking);
@@ -250,6 +268,8 @@ export const validateBookingData = ({
 			finalPrice,
 			paymentMethod,
 			maxNumber,
+			paymentMethodsInfo,
+			customPaymentFieldValues,
 		});
 		return checkoutPageValidity.isValid ? '' : checkoutPageValidity.error;
 	};

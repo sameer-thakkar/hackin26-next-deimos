@@ -3,10 +3,10 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import exitIntentDetector from 'ouibounce';
-import { getPricing, getProduct, getBooking, getHost } from 'Utils/stateUtils';
+import { getBooking, getHost, getPricing, getProduct } from 'Utils/stateUtils';
 import {
-	getOnMouseExitBehaviourConfig,
 	getExitIntentPopupProps,
+	getOnMouseExitBehaviourConfig,
 } from 'Utils/exitIntentExperimentUtils';
 import ImageModal from 'Components/desktop/imageModal';
 import TitleSelectScreen from 'Components/desktop/titleSelectScreen';

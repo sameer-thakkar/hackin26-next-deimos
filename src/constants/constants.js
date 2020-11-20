@@ -2,6 +2,7 @@
  * Generic constants used throughout
  */
 import { strings } from './strings';
+import { ApplePaySvg, CardSvg, IDealSvg, PayPalSvg } from 'Assets/svg/payment';
 
 // @NOTE: IMPORTANT. If you are changing the versions.
 // All of our users current store data is cleared. We need to do this ONLY when
@@ -549,7 +550,16 @@ export const PAYMENT_GATEWAY_TYPE = {
 
 export const PAYMENT_METHOD = {
 	CARD: 'CARD',
-	APPLE_PAY: 'APPLE_PAY',
+	APPLE_PAY: 'APPLEPAY_CHECKOUT',
+	PAYPAL: 'PAYPAL_CHECKOUT',
+	IDEAL: 'IDEAL_CHECKOUT',
+};
+
+export const PAYMENT_METHOD_ICONS = {
+	[PAYMENT_METHOD.CARD]: CardSvg,
+	[PAYMENT_METHOD.APPLE_PAY]: ApplePaySvg,
+	[PAYMENT_METHOD.PAYPAL]: PayPalSvg,
+	[PAYMENT_METHOD.IDEAL]: IDealSvg,
 };
 
 export const CURRENCY_CODES = [
@@ -1574,3 +1584,8 @@ export const ALGOLIA_SEARCH_INDEXES = {
 };
 
 export const RECENTLY_VIEWED_CITIES_KEY = 'recentlyViewedCities';
+
+export const CARD_NUMBER_PLACEHOLDER = 'XXXX XXXX XXXX XXXX';
+
+export const SECURITY_COMPLIANCE_SVG =
+	'https://cdn-s3.headout.com/assets/images/checkout/security-compliance-v1.svg';

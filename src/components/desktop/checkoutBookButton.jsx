@@ -17,6 +17,7 @@ class CheckoutBookButton extends React.Component {
 		className: PropTypes.string,
 		bookingStatus: PropTypes.string.isRequired,
 		onBookNowClick: PropTypes.func.isRequired,
+		bookButtonText: PropTypes.string,
 	};
 
 	state = {
@@ -70,8 +71,9 @@ class CheckoutBookButton extends React.Component {
 	};
 
 	render() {
-		const { bookingStatus } = this.props;
-		let bookingButtonText = this.getDefaultBookButtonText();
+		const { bookingStatus, bookButtonText } = this.props;
+		let bookingButtonText =
+			bookButtonText || this.getDefaultBookButtonText();
 		let isButtonDisabled = false;
 		if (bookingStatus === BOOKING_STATUS.ON_REQUEST) {
 			bookingButtonText = this.getOnRequestBookButtonText();

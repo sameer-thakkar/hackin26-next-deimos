@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import DropdownFieldAnimated from './dropdownFieldAnimated';
+import DropdownField from './dropdownField';
 
 class DropdownFieldValidated extends React.PureComponent {
 	static propTypes = {
@@ -39,7 +39,7 @@ class DropdownFieldValidated extends React.PureComponent {
 					hasToShake ? 'shake' : ''
 				} ${shouldValidate && !this.isValid() ? 'error' : ''}`}
 			>
-				<DropdownFieldAnimated
+				<DropdownField
 					className={this.props.className}
 					label={this.props.label}
 					value={this.props.value}

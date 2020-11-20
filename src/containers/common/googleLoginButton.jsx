@@ -4,7 +4,6 @@ import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import { fetchUserDetails, submitGoogleAuthToken } from 'Thunks/user';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { error } from 'Utils/logUtils';
 import { notify } from 'Components/common/notify';
 import { strings } from 'Constants/strings';
 import { trackEvent } from 'Utils/analytics';

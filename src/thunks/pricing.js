@@ -1,8 +1,8 @@
 import { isServer } from 'Utils/envUtils';
 import {
+	getCurrentCityTimeZone,
 	getCurrentCurrency,
 	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
-	getCurrentCityTimeZone,
 } from 'Utils/stateUtils';
 import { fetchSeatingSVG } from './seatingSVG';
 import { receivePricing, requestPricing } from 'Actions/pricing';

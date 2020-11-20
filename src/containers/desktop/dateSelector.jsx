@@ -2,7 +2,7 @@ import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
-import { getProduct, getBooking, getPricing } from 'Utils/stateUtils';
+import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import { setBookingDate } from 'Actions/booking';
 import DualMonthCalendar from './dualMonthBookingCalendar';

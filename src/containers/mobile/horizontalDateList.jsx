@@ -5,7 +5,7 @@ import { List } from 'immutable';
 import moment from 'moment';
 import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
-import { getPricing, getBooking } from 'Utils/stateUtils';
+import { getBooking, getPricing } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import DateButton from 'Components/mobile/dateButton';
 import { setBookingDate } from 'Actions/booking';

@@ -29,16 +29,16 @@ import {
 	priceWithCurrencySymbol,
 } from 'Utils/purchaseAndGiftCreditsUtils';
 import {
-	getCreditsDiscountedSlabs,
-	getCreditsDiscountedDenominations,
-	getCreditsPurchaseRedirectionStatus,
-	getSupportedCurrencyForPurchaseCredit,
-	getCurrenciesMap,
-	getCurrentCurrency,
-	getCurrentCityCode,
-	getDiscoverableCityCodes,
-	getCitiesMap,
 	getCategoryMap,
+	getCitiesMap,
+	getCreditsDiscountedDenominations,
+	getCreditsDiscountedSlabs,
+	getCreditsPurchaseRedirectionStatus,
+	getCurrenciesMap,
+	getCurrentCityCode,
+	getCurrentCurrency,
+	getDiscoverableCityCodes,
+	getSupportedCurrencyForPurchaseCredit,
 } from 'Utils/stateUtils';
 import {
 	constructCityURL,

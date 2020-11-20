@@ -2,8 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import {
 	ReasonOneSvg,
-	ReasonTwoSvg,
 	ReasonThreeSvg,
+	ReasonTwoSvg,
 } from 'Assets/svg/rcInvite';
 import { strings } from 'Constants/strings';
 import LSpan from './localizedTags/localizedSpan';

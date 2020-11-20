@@ -7,3 +7,16 @@ export const setPaymentGatewayDetails = (paymentGatewayInfo, cardBin) => ({
 		paymentGatewayInfo,
 	},
 });
+
+export const setCustomPaymentFieldValue = (
+	paymentMethod,
+	customFieldId,
+	value,
+) => ({
+	type: ActionTypes.SET_CUSTOM_PAYMENT_FIELD_VALUE,
+	payload: {
+		paymentMethod,
+		customFieldId,
+		value,
+	},
+});

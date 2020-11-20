@@ -7,10 +7,10 @@ import { isServer } from 'Utils/envUtils';
 import {
 	getCitiesMap,
 	getCurrentCityCode,
-	getCurrentPage,
 	getCurrentCurrency,
-	getHost,
+	getCurrentPage,
 	getDomainConfig,
+	getHost,
 } from 'Utils/stateUtils';
 import {
 	constructCityURL,
@@ -27,9 +27,9 @@ import { EXPERIMENTS } from 'Constants/experiments';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import { setGTMExperimentData } from 'Thunks/gtm';
 import {
-	getNodeFromClassName,
-	getHeightForContainerInPixels,
 	checkIfClassNameExistsInList,
+	getHeightForContainerInPixels,
+	getNodeFromClassName,
 } from 'Utils/gen';
 
 import { SearchIconMobileSvg } from 'Assets/svg/feedPage';

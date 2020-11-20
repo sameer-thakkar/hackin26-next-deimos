@@ -2,12 +2,12 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { checkCardDetail } from 'Utils/validationUtils';
 import {
-	getCardBin,
-	shouldFetchPaymentGatewayForCard,
-	formatExpiryText,
-	getMonthAndYear,
 	formatCardNumber,
+	formatExpiryText,
+	getCardBin,
+	getMonthAndYear,
 	normalizeCardNumber,
+	shouldFetchPaymentGatewayForCard,
 } from 'Utils/cardUtils';
 import { getTourCountryCode } from 'Utils/productUtils';
 
@@ -19,6 +19,7 @@ export default class PaymentCardComponent extends React.Component {
 		paymentCard: PropTypes.object,
 		isCardCheckRequired: PropTypes.bool,
 		hasAssociatedPaymentGateway: PropTypes.bool,
+		paymentMethodsInfo: PropTypes.array,
 		onAddressChange: PropTypes.func,
 		forceValidate: PropTypes.bool,
 		showAddress: PropTypes.bool,

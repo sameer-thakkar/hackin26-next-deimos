@@ -7,7 +7,7 @@ import Conditional from './conditional';
 import { strings } from 'Constants/strings';
 import { getDomainConfig } from 'Utils/stateUtils';
 
-import { LogoSvg, GreenTickSvg } from 'Assets/svg/productPage';
+import { GreenTickSvg, LogoSvg } from 'Assets/svg/productPage';
 
 const HeadoutPitch = ({ showHeadoutPitch }) => (
 	<Conditional if={showHeadoutPitch}>

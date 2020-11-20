@@ -2,21 +2,17 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
+import { getApiString, getLocationObjectFromRouter } from 'Utils/urlUtils';
 import {
-	getApiString,
-	getLocationObjectFromRouter,
-	getWebPathString,
-} from 'Utils/urlUtils';
-import {
-	getHost,
-	getUserLandingUrl,
-	getProduct,
-	getItineraryProductId,
-	getCurrentPage,
-	getCurrentCityCode,
 	getCurrentCity,
-	isDiscountedFutureProductType,
+	getCurrentCityCode,
+	getCurrentPage,
 	getDomainConfig,
+	getHost,
+	getItineraryProductId,
+	getProduct,
+	getUserLandingUrl,
+	isDiscountedFutureProductType,
 } from 'Utils/stateUtils';
 import {
 	Container,

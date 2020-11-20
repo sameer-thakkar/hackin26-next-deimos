@@ -26,7 +26,6 @@ import {
 import enhanceWithThunkErrors from 'HOC/thunkErrorEnhancer';
 import ContextualErrorCard from './contextualErrorCard';
 import BookingUserDetails from './bookingUserDetails';
-import BookingPaymentDetails from './bookingPaymentDetails';
 import Button from '../common/button';
 import WhyHeadoutStrip from './whyHeadoutStrip';
 import { getPeopleSelections, isBroadwayShow } from 'Utils/bookingUtils';
@@ -34,7 +33,8 @@ import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 import CheckoutInformationalBanner from '../common/informationalBanner';
 import { getCheckoutInfoBannerType } from 'Utils/checkoutScreenUtils';
 import { formatPrice } from 'Utils/gen';
-import { bookingFlowReplace } from 'Utils/bookingFlowUtils';
+import { bookingFlowReplace, getBookButtonText } from 'Utils/bookingFlowUtils';
+import Conditional from 'Components/common/conditional';
 
 class ProductMainCheckout extends ProductMainCheckoutBase {
 	static propTypes = {
@@ -61,6 +61,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		productTags: PropTypes.array,
 		isSelfCreditProduct: PropTypes.bool,
 		isGiftCreditProduct: PropTypes.bool,
+		paymentMethodsInfo: PropTypes.array,
 	};
 
 	state = {
@@ -73,6 +74,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		windowHeight: window.innerHeight,
 		isBookNowClicked: false,
 		checkoutStarted: false,
+		paymentMethod: null,
+		showBookButton: true,
 	};
 
 	componentDidMount() {
@@ -100,14 +103,26 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 	}
 
 	componentDidUpdate(prevProps, prevState) {
-		const { booking, paymentCard } = this.props;
+		const {
+			booking,
+			paymentCard,
+			paymentMethodsInfo,
+			customPaymentFieldValues,
+		} = this.props;
 		const {
 			isBookingDetailsError,
 			windowWidth,
 			windowHeight,
 			checkoutStarted,
+			paymentMethod,
 		} = this.state;
 		const { booking: prevBooking } = prevProps;
+		if (!paymentMethod && paymentMethodsInfo) {
+			this.setState({
+				paymentMethod:
+					paymentMethodsInfo[0]?.paymentMethod || PAYMENT_METHOD.CARD,
+			});
+		}
 		const breakup = getBreakup(booking);
 		const prevBreakup = getBreakup(prevProps.booking);
 		if (breakup !== prevBreakup) {
@@ -118,7 +133,9 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			booking,
 			paymentCard,
 			finalPrice,
-			paymentMethod: PAYMENT_METHOD.CARD,
+			paymentMethod,
+			paymentMethodsInfo,
+			customPaymentFieldValues,
 		});
 		if (breakup) {
 			if (breakup !== getBreakup(prevBooking)) {
@@ -200,16 +217,17 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		}
 	};
 
-	onPaymentMethodSelected = paymentMethod => {
-		if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
-			this.onMakeBooking(paymentMethod);
-		}
-	};
-
 	getBookingStatus = booking => booking.getIn(['bookingResponse', 'status']);
 
-	onMakeBooking = (paymentMethod = PAYMENT_METHOD.CARD) => {
-		const { booking, paymentCard, onStageChange } = this.props;
+	onMakeBooking = () => {
+		const {
+			booking,
+			paymentCard,
+			onStageChange,
+			paymentMethodsInfo,
+			customPaymentFieldValues,
+		} = this.props;
+		const { paymentMethod } = this.state;
 		const breakup = getBreakup(booking);
 		const finalPrice = getPricePayable(breakup);
 		const { maxNumber } = this.getProcessedData();
@@ -219,9 +237,11 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			finalPrice,
 			paymentMethod,
 			maxNumber,
+			paymentMethodsInfo,
+			customPaymentFieldValues,
 		});
 		if (bookingDataValidity.isValid) {
-			this.makeBooking(onStageChange, paymentMethod);
+			this.makeBooking(onStageChange);
 		} else {
 			// scroll to first error input field
 			const firstError = document.querySelectorAll(
@@ -246,18 +266,25 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			this.setState(
 				{
 					isBookNowClicked: true,
+					forceValidate: true,
 				},
 				() => {
-					this.onMakeBooking(PAYMENT_METHOD.CARD);
+					this.onMakeBooking();
 				},
 			);
 		}
 	};
 
+	getButtonText = () =>
+		getBookButtonText(
+			this.props.paymentMethodsInfo,
+			this.state.paymentMethod,
+		) || strings.CPCB_CONFIRM_N_PAY;
+
 	getButtonAction = () => ({
 		callToAction: this.state.isBookingDetailsError
 			? strings.CP_ADD_DETAILS
-			: strings.CPCB_CONFIRM_N_PAY,
+			: this.getButtonText(),
 		onClickCallback: this.onClickBook,
 	});
 
@@ -292,11 +319,14 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			host,
 			onPromoCodeInputChange,
 			product,
-			isGiftCreditProduct,
-			isSelfCreditProduct,
 			productTags,
 		} = this.props;
-		const { isKeyBoardOpen, isErrorCardShown } = this.state;
+		const {
+			isKeyBoardOpen,
+			isErrorCardShown,
+			paymentMethod,
+			showBookButton,
+		} = this.state;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
 		if (!selectedDate || !selectedTime || !selectedTourId) {
 			return <PageLoader />;
@@ -327,38 +357,34 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 						onPromoCodeInputChange={onPromoCodeInputChange}
 					/>
 					<BookingUserDetails profileType={profileType} />
-					{pricePayable ? (
-						<BookingPaymentDetails
-							onPaymentMethodSelected={
-								this.onPaymentMethodSelected
-							}
-							profileType={profileType}
-							host={host}
-							productTags={productTags}
-							checkboxState={this.state.userSubscribed}
-							onCheckboxToggle={this.onCheckboxToggle}
-							isGiftCreditProduct={isGiftCreditProduct}
-							isSelfCreditProduct={isSelfCreditProduct}
-						/>
-					) : (
-						<p id='payment-details-title' />
-					)}
+					<Conditional if={pricePayable}>
+						{this.getPaymentSection()}
+					</Conditional>
 					<WhyHeadoutStrip placement='bookingFlow' host={host} />
-					<div
-						className={`checkout-confirm-container ${
-							isKeyBoardOpen ? '' : 'fixed'
-						}`}
-					>
-						<Button
-							primary
-							disabled={bookingStatus === BOOKING_STATUS.PENDING}
-							styleClassName='checkout-confirm-button'
-							onClick={onClickCallback}
+					<Conditional if={showBookButton}>
+						<div
+							className={`checkout-confirm-container ${
+								isKeyBoardOpen ? '' : 'fixed'
+							}`}
 						>
-							{callToAction}
-						</Button>
-					</div>
-					{isErrorCardShown ? (
+							<Button
+								primary
+								disabled={
+									bookingStatus === BOOKING_STATUS.PENDING
+								}
+								styleClassName='checkout-confirm-button'
+								onClick={onClickCallback}
+							>
+								{callToAction}
+							</Button>
+						</div>
+					</Conditional>
+					<Conditional
+						if={
+							isErrorCardShown &&
+							paymentMethod === PAYMENT_METHOD.CARD
+						}
+					>
 						<div className='full-page-error'>
 							<ContextualErrorCard
 								title={strings.CPPM_CONTEXT_ERROR_BOARD.title}
@@ -372,7 +398,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 								showCta={true}
 							/>
 						</div>
-					) : null}
+					</Conditional>
 				</div>
 			</div>
 		);

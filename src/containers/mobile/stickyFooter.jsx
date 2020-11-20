@@ -10,10 +10,10 @@ import { strings } from 'Constants/strings';
 import { getExperimentVariables } from 'Utils/experiments/experimentUtils';
 import { EXPERIMENTS } from 'Constants/experiments';
 import {
-	getHost,
-	getCurrentPage,
 	getCitiesMap,
 	getCurrentCityCode,
+	getCurrentPage,
+	getHost,
 } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import { hideMobileStickyFooter } from 'Utils/bookingFlowUtils';
@@ -21,10 +21,10 @@ import Conditional from 'Components/common/conditional';
 import { getCityDisplayName } from 'Utils/cityUtils';
 import { setGTMExperimentData } from 'Thunks/gtm';
 import {
-	SearchIconMobileSvg,
+	AccountSvg,
 	CollectionsSvg,
 	ExploreSvg,
-	AccountSvg,
+	SearchIconMobileSvg,
 } from 'Assets/svg/footer';
 
 class StickyFooterElements extends React.Component {

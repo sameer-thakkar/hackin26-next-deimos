@@ -12,7 +12,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { closeLoginModal } from 'Actions/user';
-import { isLoginModalOpen, getUser } from 'Utils/stateUtils';
+import { getUser, isLoginModalOpen } from 'Utils/stateUtils';
 
 import { CloseSvg } from 'Assets/svg/alert';
 

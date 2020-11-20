@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import TimeSlot from './timeSlot';
-import { getProduct, getPricing, getBooking } from 'Utils/stateUtils';
+import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { getDistinctTimes } from 'Utils/pricingUtils';
 import { getTimeSlot } from 'Utils/bookingUtils';
 import { log } from 'Utils/logUtils';

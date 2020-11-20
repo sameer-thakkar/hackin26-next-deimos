@@ -3,10 +3,10 @@ import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import {
-	getTicketDescription,
 	getConstructedDateTimeData,
+	getTicketDescription,
 } from 'Utils/bookingUtils';
-import { getProduct, getPricing, getBooking } from 'Utils/stateUtils';
+import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 /* Const */
 import LSpan from '../common/localizedTags/localizedSpan';
 

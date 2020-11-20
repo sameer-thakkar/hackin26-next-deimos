@@ -11,11 +11,11 @@ import {
 	mapStateToProps,
 } from '../common/bookingCardCheckout';
 import {
-	getSlotDescription,
-	getTicketDescription as getTicketDescriptionfromBookingUtils,
-	getScheduleInfo,
 	getPriceProfile,
 	getPricesWithSelections as getPricesWithSelectionsfromBookingUtils,
+	getScheduleInfo,
+	getSlotDescription,
+	getTicketDescription as getTicketDescriptionfromBookingUtils,
 } from 'Utils/bookingUtils';
 import Sticky from 'Components/common/sticky';
 import {
@@ -34,8 +34,8 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { BOOKING_FLOW_STAGE, BOOKING_FLOW_TYPE } from 'Constants/constants';
 import {
-	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
 	getPricesWithSelections as getPricesWithSelectionsfromSeatmapUtils,
+	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
 } from 'Utils/seatmapUtils';
 import { formatPrice } from 'Utils/gen';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
@@ -60,10 +60,10 @@ import {
 import { isNormalUser } from 'Utils/userUtils';
 
 import {
-	HelpBlackSvg,
 	CalendarSvg,
-	TicketSvg,
+	HelpBlackSvg,
 	StarSvg,
+	TicketSvg,
 	TickSvg,
 } from 'Assets/svg/desktop/checkoutPage';
 
@@ -86,6 +86,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 		checkboxState: PropTypes.bool.isRequired,
 		onCheckboxToggle: PropTypes.func.isRequired,
 		isSingleVariantDiscountedFuture: PropTypes.bool,
+		bookButtonText: PropTypes.string,
 	};
 
 	componentDidMount() {
@@ -459,7 +460,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 			if (name === 'Fees') {
 				itemName = strings.EXTRA_CHARGES.SERVICE_FEE.TEXT;
 				tooltip = (
-					<ContainerItem>
+					<ContainerItem key={itemName}>
 						<BreakupItemTooltip
 							tooltipHTML={
 								<LP>
@@ -479,7 +480,12 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 				);
 			}
 			return (
-				<Container tailwind='mt-3' align='center' justify='between'>
+				<Container
+					key={itemName}
+					tailwind='mt-3'
+					align='center'
+					justify='between'
+				>
 					<ContainerItem>
 						<Text size='2' family='ui'>
 							{itemName}
@@ -788,6 +794,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 			bookingStatus={this.props.bookingStatus}
 			onBookNowClick={this.props.onBookNowClick}
 			bookButtonLockStatus={this.props.bookButtonLockStatus}
+			bookButtonText={this.props.bookButtonText}
 		/>
 	);
 

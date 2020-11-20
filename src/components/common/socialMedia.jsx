@@ -1,5 +1,5 @@
 import React from 'react';
-import { FbLogoSvg, TwitterLogoSvg, InstagramLogoSvg } from 'Assets/svg/social';
+import { FbLogoSvg, InstagramLogoSvg, TwitterLogoSvg } from 'Assets/svg/social';
 
 const SocialMedia = () => (
 	<div className='social-media-links'>

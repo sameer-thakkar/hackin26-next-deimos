@@ -12,10 +12,10 @@ import BookingResponse from 'Models/bookingResponse';
 import BreakupObject from 'Models/breakup';
 import PromoObject from 'Models/promoObject';
 import {
-	getCustomerCount,
-	getUserFieldsArray,
-	getUserFieldIndex,
 	getBookingId,
+	getCustomerCount,
+	getUserFieldIndex,
+	getUserFieldsArray,
 } from 'Utils/bookingUtils';
 import { customMergeDeep } from 'Utils/gen';
 import { getAllBookingsFromStore } from 'Utils/localStoreUtils';

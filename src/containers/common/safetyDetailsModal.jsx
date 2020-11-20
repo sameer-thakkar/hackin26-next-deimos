@@ -18,9 +18,9 @@ import {
 /* Utilities */
 import {
 	getHost,
-	getSafetyDetailsModalStatus,
-	getProduct,
 	getItineraryProductId,
+	getProduct,
+	getSafetyDetailsModalStatus,
 	getSafetyDetailsModalType,
 } from 'Utils/stateUtils';
 import { getImgixUrl } from 'Utils/imageUtils';

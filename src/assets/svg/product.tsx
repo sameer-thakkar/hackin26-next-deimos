@@ -197,6 +197,34 @@ export const DownArrowSvg = props => {
 	);
 };
 
+export const ChevronDownSvg = props => (
+	<svg
+		viewBox='0 0 16 16'
+		fill='none'
+		xmlns='http://www.w3.org/2000/svg'
+		{...props}
+	>
+		<g clipPath='url(#clip4301)'>
+			<path
+				d='M1.33341 4.66675L8.00008 11.3334L14.6667 4.66675'
+				stroke='#444444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+		</g>
+		<defs>
+			<clipPath id='clip4301'>
+				<rect
+					width='16'
+					height='16'
+					fill='white'
+					transform='translate(16) rotate(90)'
+				/>
+			</clipPath>
+		</defs>
+	</svg>
+);
+
 export const InstantSvg = props => {
 	return (
 		<svg

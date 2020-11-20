@@ -3,9 +3,9 @@ import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import SvgVariantSlotComponent from './svgVariantSlotComponent';
 import {
-	localDateToJsDate,
 	format,
 	getHumanReadableTime,
+	localDateToJsDate,
 } from 'Utils/dateUtils';
 import { getListingPriceFromInventory } from 'Utils/pricingUtils';
 import { takeOutKeys } from 'Utils/gen';

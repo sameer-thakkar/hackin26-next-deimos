@@ -12,8 +12,8 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { getFlowType } from 'Utils/bookingFlowUtils';
 import LoginWrapper from 'Components/common/loginWrapper';
 import {
-	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
 	getPricesWithSelections as getPricesWithSelectionsfromSeatmapUtils,
+	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
 } from 'Utils/seatmapUtils';
 import {
 	Button,
@@ -25,17 +25,17 @@ import {
 } from '@headout/aer';
 import { getImgixUrl } from 'Utils/imageUtils';
 import {
-	getItineraryProductId,
-	getProduct,
-	getPricing,
 	getBooking,
-	getUser,
-	getSelectedDate,
-	getSelectedTime,
 	getBreakup,
 	getBreakupFetchingStatus,
-	getHost,
 	getDomainConfig,
+	getHost,
+	getItineraryProductId,
+	getPricing,
+	getProduct,
+	getSelectedDate,
+	getSelectedTime,
+	getUser,
 } from 'Utils/stateUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import lock from 'Static/svg/desktop/lock.svg';
@@ -56,18 +56,18 @@ import {
 } from 'Utils/checkoutScreenUtils';
 import { getAddressAsString } from 'Utils/productUtils';
 import {
-	getSlotDescription,
-	getTicketDescription as getTicketDescriptionfromBookingUtils,
-	getScheduleInfo,
 	getPriceProfile,
 	getPricesWithSelections as getPricesWithSelectionsfromBookingUtils,
+	getScheduleInfo,
+	getSlotDescription,
+	getTicketDescription as getTicketDescriptionfromBookingUtils,
 } from 'Utils/bookingUtils';
 
 import {
-	HelpBlackSvg,
-	TicketSvg,
 	CalendarSvg,
+	HelpBlackSvg,
 	StarSvg,
+	TicketSvg,
 } from 'Assets/svg/desktop/checkoutPage';
 
 class NonExperienceSummaryCard extends React.Component {

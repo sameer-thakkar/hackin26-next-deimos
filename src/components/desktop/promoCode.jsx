@@ -9,8 +9,8 @@ import {
 	getDiscount,
 } from 'Utils/breakupUtils';
 import {
-	getIsApplied,
 	getAppliedPromoCode,
+	getIsApplied,
 	getPromoCode,
 } from 'Utils/promoUtils';
 import { isAffiliate } from 'Utils/conciergeUtils';

@@ -8,7 +8,7 @@ import {
 	REFUND_STATE,
 } from 'Constants/constants';
 import RefundButton from './refundButton';
-import { write, read } from 'Utils/localStoreUtils';
+import { read, write } from 'Utils/localStoreUtils';
 
 class RefundSection extends React.Component {
 	state = {

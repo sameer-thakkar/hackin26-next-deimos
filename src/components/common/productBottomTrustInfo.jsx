@@ -1,7 +1,7 @@
 import React from 'react';
 import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import { SecureSvg, PaySvg, HelpSvg, GoSvg } from 'Assets/svg/trust';
+import { GoSvg, HelpSvg, PaySvg, SecureSvg } from 'Assets/svg/trust';
 
 class ProductBottomTrustInfo extends React.Component {
 	constructor(props) {

@@ -3,7 +3,7 @@ import Select from 'react-select';
 import PropTypes from 'prop-types';
 import { DownArrowSvg } from 'Assets/svg/product';
 
-class DropdownFieldAnimated extends React.PureComponent {
+class DropdownField extends React.Component {
 	static propTypes = {
 		className: PropTypes.string.isRequired,
 		label: PropTypes.string,
@@ -17,6 +17,8 @@ class DropdownFieldAnimated extends React.PureComponent {
 		options: PropTypes.object,
 		noEmptyOption: PropTypes.bool,
 		searchable: PropTypes.bool,
+		defaultOption: PropTypes.string,
+		onClick: PropTypes.func,
 	};
 
 	state = {
@@ -53,7 +55,10 @@ class DropdownFieldAnimated extends React.PureComponent {
 	};
 
 	getDesiredOptions = options =>
-		options.map(option => option.set('label', option.get('value')));
+		options.map(
+			option =>
+				option.get('label') || option.set('label', option.get('value')),
+		);
 
 	render() {
 		const { selectedOption } = this.state;
@@ -66,11 +71,12 @@ class DropdownFieldAnimated extends React.PureComponent {
 			options,
 			searchable,
 			noEmptyOption,
+			onClick,
 		} = this.props;
 		const optionsHTML = options
-			.map((item, key) => (
-				<option key={key} value={item.get('value')}>
-					{item.get('value')}
+			.map(({ value, label }, key) => (
+				<option key={key} value={value} label={label || value}>
+					{label || value}
 				</option>
 			))
 			.toArray();
@@ -78,7 +84,7 @@ class DropdownFieldAnimated extends React.PureComponent {
 			? this.getDesiredOptions(options).toJS()
 			: null;
 		return (
-			<div className='dropdown-field-animated-wrapper'>
+			<div onClick={onClick} className='dropdown-field-animated-wrapper'>
 				{!searchable ? (
 					<div className={`dropdown-field-animated ${className}`}>
 						<select
@@ -113,7 +119,7 @@ class DropdownFieldAnimated extends React.PureComponent {
 							type='text'
 							placeholder={label}
 							maxLength={maxLength}
-							value={this.state.selectedOption}
+							value={selectedOption}
 							onChange={this.onChangeSearchableDropdown}
 							onBlur={this.onBlur}
 							onFocus={this.onFocus}
@@ -132,4 +138,4 @@ class DropdownFieldAnimated extends React.PureComponent {
 	}
 }
 
-export default DropdownFieldAnimated;
+export default DropdownField;

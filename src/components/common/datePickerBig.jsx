@@ -4,24 +4,24 @@ import { List, Map } from 'immutable';
 import DateBig from './dateBig';
 import { setBookingDate } from 'Actions/booking';
 import {
-	localDateToJsDate,
 	addDay,
-	getLastAndFirstDayOfMonthAndYear,
-	formatInMonthTitleFormat,
 	format,
+	formatInMonthTitleFormat,
+	getLastAndFirstDayOfMonthAndYear,
+	localDateToJsDate,
 } from 'Utils/dateUtils';
 import {
-	getPriceTag,
 	getListingPriceFromPriceProfile,
+	getPriceTag,
 } from 'Utils/pricingUtils';
 import {
-	getProduct,
-	getPricing,
 	getBooking,
 	getInventoryMap,
+	getPricing,
+	getProduct,
 } from 'Utils/stateUtils';
 import { getProductListingPriceValue } from 'Utils/productUtils';
-import { formatPrice, floorPrice, takeOutKeys } from 'Utils/gen';
+import { floorPrice, formatPrice, takeOutKeys } from 'Utils/gen';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { PRODUCT_TAG_TYPE } from 'Constants/constants';
 

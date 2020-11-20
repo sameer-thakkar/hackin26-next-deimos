@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { withRouter } from 'next/router';
 import { Gmaps, Marker } from 'react-gmaps';
 import { fetchOrderDetails } from 'Thunks/order';
-import { getOrderDetails, getIsFetchingOrderDetails } from 'Utils/stateUtils';
+import { getIsFetchingOrderDetails, getOrderDetails } from 'Utils/stateUtils';
 import { format } from 'Utils/dateUtils';
 import { openChatWithCustomMessage } from 'Utils/chatUtils';
 import { GMAPS_PARAM, ORDER_STATUS_TYPES } from 'Constants/constants';

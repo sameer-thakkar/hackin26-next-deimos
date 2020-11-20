@@ -5,28 +5,28 @@ import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import 'Utils/envUtils';
 import {
-	getProduct,
-	getPricing,
 	getBooking,
 	getBreakup,
-	getUser,
-	getHost,
-	getProductTags,
 	getDomainConfig,
+	getHost,
+	getPricing,
+	getProduct,
+	getProductTags,
+	getUser,
 } from 'Utils/stateUtils';
 import Rating from '../common/rating';
 import { formatPrice } from 'Utils/gen';
 import {
 	getConstructedDateTimeData,
-	getTicketDescription as getTicketDescriptionfromBookingUtils,
 	getPeopleDescription,
-	getSelectedInventory,
-	getPriceProfile,
 	getPeopleSelections,
+	getPriceProfile,
+	getSelectedInventory,
+	getTicketDescription as getTicketDescriptionfromBookingUtils,
 } from 'Utils/bookingUtils';
 import {
-	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
 	getPricesWithSelections,
+	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
 } from 'Utils/seatmapUtils';
 import { isSeatmap } from 'Utils/bookingFlowUtils';
 import { getAppliedPromoCode } from 'Utils/promoUtils';
@@ -69,22 +69,22 @@ import {
 	showVariantInfoOnBookingSummary,
 } from 'Utils/checkoutScreenUtils';
 import {
-	isSelfCreditProduct as isSelfCreditProductfromProductUtils,
-	isGiftCreditProduct as isGiftCreditProductfromProductUtils,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
+	isGiftCreditProduct as isGiftCreditProductfromProductUtils,
+	isSelfCreditProduct as isSelfCreditProductfromProductUtils,
 } from 'Utils/productUtils';
 import { isNormalUser } from 'Utils/userUtils';
 import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
 
 import {
+	CalendarIconSvg,
 	CheckIconSvg,
 	SavedMoneySvg,
-	CalendarIconSvg,
 	VariantIconSvg,
 } from 'Assets/svg/checkout';
 import {
-	NoAdditonalFeeSvg,
 	FreeCancellationSvg,
+	NoAdditonalFeeSvg,
 	TimerSvg,
 } from 'Assets/svg/boosters';
 

@@ -1,7 +1,8 @@
 import React from 'react';
+import Link from 'next/link';
 import PropTypes from 'prop-types';
 import { strings } from 'Constants/strings';
-import { Link, TextBlock as Text } from '@headout/aer';
+import { TextBlock as Text } from '@headout/aer';
 import { getDomainConfig } from 'Utils/stateUtils';
 import { connect } from 'react-redux';
 import Conditional from './conditional';
@@ -24,7 +25,13 @@ const TermsSection = ({
 				href={headoutCreditsTermsLink}
 				target='_blank'
 			>
-				<a className={PlatformUtils.isDesktop() ? 'text-1.5 underline' : 'underline'}>
+				<a
+					className={
+						PlatformUtils.isDesktop()
+							? 'text-1.5 underline'
+							: 'underline'
+					}
+				>
 					{isGiftCreditProduct
 						? strings.GIFT_CREDIT_SECTION.GIFT_CREDIT_TERMS
 						: strings.SELF_CREDIT_SECTION.SELF_CREDIT_TERMS}
@@ -37,7 +44,13 @@ const TermsSection = ({
 			href={termsOfUsageLink}
 			target='_blank'
 		>
-			<a className={PlatformUtils.isDesktop() ? 'text-1.5 underline' : 'underline'}>
+			<a
+				className={
+					PlatformUtils.isDesktop()
+						? 'text-1.5 underline'
+						: 'underline'
+				}
+			>
 				{strings.PMPCMN_TERMS_2}
 			</a>
 		</Link>{' '}
@@ -47,7 +60,13 @@ const TermsSection = ({
 			href={privacyPolicyLink}
 			target='_blank'
 		>
-			<a className={PlatformUtils.isDesktop() ? 'text-1.5 underline' : 'underline'}>
+			<a
+				className={
+					PlatformUtils.isDesktop()
+						? 'text-1.5 underline'
+						: 'underline'
+				}
+			>
 				{strings.PMPCMN_TERMS_4}
 			</a>
 		</Link>

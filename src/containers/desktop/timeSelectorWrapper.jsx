@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 /* Utils */
-import { getPricing, getBooking } from 'Utils/stateUtils';
+import { getBooking, getPricing } from 'Utils/stateUtils';
 import { getMinPriceTag } from 'Utils/pricingUtils';
 import { isSingleVariantProduct } from 'Utils/bookingFlowUtils';
 import { timeComparator } from 'Utils/dateUtils';

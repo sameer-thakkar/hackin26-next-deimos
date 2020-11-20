@@ -215,9 +215,7 @@ class TimerBanner extends React.Component {
 				return (
 					<div
 						className='primary-action-button'
-						onClick={() =>
-							this.handlePrimaryBannerClick()
-						}
+						onClick={() => this.handlePrimaryBannerClick()}
 					>
 						<span>{actionText}</span>
 					</div>

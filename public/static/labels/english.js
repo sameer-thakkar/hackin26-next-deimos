@@ -517,7 +517,6 @@ export const EN = {
 	PMPCMN_TERMS_4: 'privacy policy',
 	PMPCMN_TERMS_5: 'Headout credits policy',
 	PMPCMN_PAY_PRICE: 'PAY {0}',
-	// productMainPayment.jsx
 	PMP_TRUST_ENCRYPTION:
 		'Your sensitive card details are encrypted using SSL before transmission to our secure payment service provider.',
 	PMP_HEADOUT_PROMISE: {
@@ -1091,6 +1090,7 @@ export const EN = {
 	CHECKOUT_PAGE: {
 		SUBSCRIBE_CHECKBOX:
 			'Keep me up to date with all the latest exclusive offers from {0}',
+		SELECT_PAYMENT_OPTION: 'Select your payment option',
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
@@ -1712,4 +1712,6 @@ export const EN = {
 	HOME_PAGE: {
 		CITIES_HEADING: 'Popular Cities',
 	},
+	SELECT_OPTION: 'Select an Option',
+	PLEASE_SELECT: 'Please make a selection',
 };

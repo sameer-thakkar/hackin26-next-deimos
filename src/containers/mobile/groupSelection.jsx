@@ -6,8 +6,8 @@ import { Map } from 'immutable';
 import withCookies from 'HOC/withCookies';
 import { BOOKING_FLOW_TYPE, VARIANT_FLOW_TYPE } from 'Constants/constants';
 import { setBookingPeople } from 'Actions/booking';
-import { getSelectedInventory, getPriceProfile } from 'Utils/bookingUtils';
-import { getProduct, getBooking, getPricing } from 'Utils/stateUtils';
+import { getPriceProfile, getSelectedInventory } from 'Utils/bookingUtils';
+import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { formatPrice } from 'Utils/gen';
 import {
 	hasSeatingChart,

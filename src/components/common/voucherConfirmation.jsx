@@ -3,9 +3,9 @@ import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import Link from 'next/link';
 import {
+	getPeopleDisplayDescription,
 	getSlotDescription as getSlotDescriptionfromBookingUtils,
 	getTicketDescription as getTicketDescriptionfromBookingUtils,
-	getPeopleDisplayDescription,
 } from 'Utils/bookingUtils';
 import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
 import { getFirstName } from 'Utils/stringUtils';
@@ -17,16 +17,16 @@ import Conditional from './conditional';
 import { getAddressAsString } from 'Utils/productUtils';
 import { isSeatmap } from 'Utils/bookingFlowUtils';
 import {
+	getPeopleDescription,
 	getSlotDescription as getSlotDescriptionfromSeatmapUtils,
 	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
-	getPeopleDescription,
 } from 'Utils/seatmapUtils';
 import {
-	PaxSvg,
-	LocationSvg,
 	CalendarSvg,
-	TicketSvg,
+	LocationSvg,
+	PaxSvg,
 	ScheduleSvg,
+	TicketSvg,
 } from 'Assets/svg/product';
 
 const VoucherConfirmation = ({

@@ -6,24 +6,26 @@ import { Map } from 'immutable';
 import withCookies from 'HOC/withCookies';
 import { setBookingPeople } from 'Actions/booking';
 import {
-	isBroadwayShow as isBroadwayShowfromBookingUtils,
-	getSelectedInventory,
 	getPriceProfile,
+	getSelectedInventory,
+	isBroadwayShow as isBroadwayShowfromBookingUtils,
 } from 'Utils/bookingUtils';
 import { getMinMaxPax } from 'Utils/pricingUtils';
 import {
-	getProduct,
 	getBooking,
-	getPricing,
 	getBreakup,
+	getPricing,
+	getProduct,
 } from 'Utils/stateUtils';
-import { getProfileText, formatPrice } from 'Utils/gen';
+import { formatPrice, getProfileText } from 'Utils/gen';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import NumberPicker from 'Components/common/numberPicker';
 import { strings } from 'Constants/strings';
 import LP from 'Components/common/localizedTags/localizedParagraph';
-import { isSingleVariantProduct } from 'Utils/bookingFlowUtils';
-import { hasSeatingChart } from 'Utils/bookingFlowUtils';
+import {
+	hasSeatingChart,
+	isSingleVariantProduct,
+} from 'Utils/bookingFlowUtils';
 import { trackEvent } from 'Utils/analytics';
 import { BOOKING_FLOW_TYPE, VARIANT_FLOW_TYPE } from 'Constants/constants';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';

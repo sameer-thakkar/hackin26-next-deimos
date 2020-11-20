@@ -4,10 +4,10 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
 import {
-	getOrdersList,
-	getIsFetchingOrdersList,
-	getPrevPage,
 	getCurrentCityCode,
+	getIsFetchingOrdersList,
+	getOrdersList,
+	getPrevPage,
 } from 'Utils/stateUtils';
 import { PAGE_TYPE, PROFILE_PAGE_TAB } from 'Constants/constants';
 import { changePage } from 'Actions/page';

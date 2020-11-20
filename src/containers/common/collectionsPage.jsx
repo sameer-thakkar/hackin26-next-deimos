@@ -3,15 +3,20 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { List, Map } from 'immutable';
 import { changeCity } from 'Actions/city';
-import { getApiString, getBaseUrl, getSEOLanguageLabel, getWebPathString } from 'Utils/urlUtils';
+import {
+	getApiString,
+	getBaseUrl,
+	getSEOLanguageLabel,
+	getWebPathString,
+} from 'Utils/urlUtils';
 import { getCategoryUrl } from 'Utils/categoryUtils';
 import {
-	getCategoryIdsByCityCode,
-	getSuperCategoryIdsByCityCode,
 	getCategory,
-	getCitiesMap,
+	getCategoryIdsByCityCode,
 	getCategoryMap,
+	getCitiesMap,
 	getCurrentCity,
+	getSuperCategoryIdsByCityCode,
 } from 'Utils/stateUtils';
 import { getSanitizedCityName } from 'Utils/gen';
 import { fetchCities } from 'Thunks/city';

@@ -467,7 +467,6 @@ export const ZH_HANS = {
 	PMPCMN_TERMS_2: '一般条例',
 	PMPCMN_TERMS_3: '和 ',
 	PMPCMN_TERMS_4: '隐私政策',
-	// productMainPayment.jsx
 	PMP_TRUST_ENCRYPTION:
 		'您的银行卡信息在传达至我们的安全支付服务器前受2048位加密协议保护。',
 	PMP_HEADOUT_PROMISE: {
@@ -995,6 +994,7 @@ export const ZH_HANS = {
 	// Checkout Page
 	CHECKOUT_PAGE: {
 		SUBSCRIBE_CHECKBOX: '让我随时了解{0}的所有最新独家优惠',
+		SELECT_PAYMENT_OPTION: 'Select your payment option',
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
@@ -1095,4 +1095,6 @@ export const ZH_HANS = {
 	HOME_PAGE: {
 		CITIES_HEADING: 'Popular Cities',
 	},
+	SELECT_OPTION: 'Select an Option',
+	PLEASE_SELECT: 'Please make a selection',
 };

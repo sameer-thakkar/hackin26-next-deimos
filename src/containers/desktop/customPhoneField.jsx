@@ -3,9 +3,6 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import dynamic from 'next/dynamic';
-const ReactTelInput = dynamic(() => import('react-telephone-input'), {
-	ssr: false,
-});
 import CustomFieldWrapper from 'Components/common/customFieldWrapper';
 import { setUserDetails } from 'Actions/booking';
 import {
@@ -14,13 +11,17 @@ import {
 	PREFERRED_COUNTRIES_CODES,
 } from 'Constants/constants';
 import {
-	getUserGeoLocation,
-	getCurrentCountryCode,
 	getBooking,
+	getCurrentCountryCode,
+	getUserGeoLocation,
 } from 'Utils/stateUtils';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { checkPhoneNumberValidity } from 'Utils/bookingValidationUtils';
 import { setUserAttributes } from 'Utils/analytics';
+
+const ReactTelInput = dynamic(() => import('react-telephone-input'), {
+	ssr: false,
+});
 
 class CustomPhoneField extends React.Component {
 	static propTypes = {

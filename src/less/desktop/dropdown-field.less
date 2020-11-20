@@ -34,6 +34,7 @@
 			.searchable-dropdown__indicator-separator {
 				display: none;
 			}
+
 			.searchable-dropdown__dropdown-indicator {
 				svg {
 					width: 1.6em;
@@ -81,19 +82,6 @@
 		color: @charcoal;
 		transition: all 0.2s ease-in-out;
 		padding: 1.4em 2.3em 0.4em 0;
-		// Animations
-		&:focus {
-			padding: 1.4em 2.3em 0.4em 0;
-			outline: 0;
-		}
-
-		&:focus + label,
-		&.filled + label {
-			color: @gray;
-			font-size: 10px !important;
-			text-transform: uppercase;
-			transform: translate3d(0, -1.4em, 0);
-		}
 	}
 
 	svg {

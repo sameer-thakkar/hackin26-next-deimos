@@ -17,7 +17,7 @@ import { getUserEmailFromUserFields } from 'Utils/bookingUtils';
 
 export const initiateMicroauth = (data, bookingRequest, paymentToken) => {
 	const { paymentTransactionId } = data;
-	const { paymentGateway, paymentCard, booking } = bookingRequest;
+	const { paymentGatewayCode, paymentCard, booking } = bookingRequest;
 	const { cardNumber } = paymentCard;
 	const email = getUserEmailFromUserFields(booking);
 	const paymentDetails = new PaymentDetails(
@@ -34,7 +34,7 @@ export const initiateMicroauth = (data, bookingRequest, paymentToken) => {
 		fromJS({
 			email,
 			paymentDetails,
-			paymentGatewayCode: paymentGateway,
+			paymentGatewayCode,
 			paymentTransactionId,
 		}),
 	);

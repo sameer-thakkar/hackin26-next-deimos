@@ -1,5 +1,6 @@
 import { isProductionEnvironment, isTestingEnvironment } from './envUtils';
 import {
+	ALGOLIA_API_KEYS,
 	DEVICE_TYPE,
 	GCLOUD_KEY,
 	GOOGLE_AUTH_CLIENT_ID,
@@ -11,7 +12,6 @@ import {
 	GTM_PREVIEW_PROD,
 	LIVE_CHAT_LICENCE_KEY,
 	SMARTLOOK_KEY,
-	ALGOLIA_API_KEYS,
 } from 'Constants/constants';
 
 export const getFBAppId = () => {

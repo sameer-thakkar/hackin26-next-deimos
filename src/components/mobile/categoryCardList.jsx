@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import CategoryCard from './categoryCard';
-import { getWebPathString } from 'Utils/urlUtils';
 import { getCategoryUrl } from 'Utils/categoryUtils';
 
 const CategoryCardList = ({

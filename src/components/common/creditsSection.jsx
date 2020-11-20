@@ -18,11 +18,11 @@ import ProductCardList from './productCardList';
 import RefundSection from './refundSection';
 import Conditional from './conditional';
 import {
-	getUser,
-	getUserFetchStatus,
 	getCitiesMap,
 	getDiscoverableCityCodes,
 	getProductIdListFromState,
+	getUser,
+	getUserFetchStatus,
 } from 'Utils/stateUtils';
 import {
 	COOKIE,
@@ -46,7 +46,7 @@ import {
 } from 'Utils/urlUtils';
 import { requestRefund } from 'Thunks/order';
 import { error } from 'Utils/logUtils';
-import { write, read } from 'Utils/localStoreUtils';
+import { read, write } from 'Utils/localStoreUtils';
 import { Image } from '@headout/aer';
 import { getImgixUrl } from 'Utils/imageUtils';
 

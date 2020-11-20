@@ -11,22 +11,22 @@ import { fetchReviewsByTgid } from 'Thunks/review';
 import { changePage } from 'Actions/page';
 import embedScript from 'Components/common/embedScript';
 import { PAGE_TYPE, PRODUCT_BOOKING_STAGE } from 'Constants/constants';
-import { getApiCDNBaseUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 import {
-	getCitiesMap,
-	getUser,
-	getHost,
 	getBooking,
+	getCitiesMap,
+	getHost,
 	getProduct,
+	getUser,
 } from 'Utils/stateUtils';
 import fetch from 'Utils/fetchWrapper';
 import { log } from 'Utils/logUtils';
 import {
-	getReviewsPageTitle,
-	getReviewsFromStore,
-	getSiteMapMetaData,
 	getCanonicalURL,
+	getReviewsFromStore,
 	getReviewsMetaDescription,
+	getReviewsPageTitle,
+	getSiteMapMetaData,
 	isNoIndex as isNoIndexfromReviewUtils,
 } from 'Utils/reviewUtils';
 import { openDiscountedFuturesModal } from 'Actions/discountedFutures';

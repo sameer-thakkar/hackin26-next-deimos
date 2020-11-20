@@ -274,7 +274,7 @@ class ProfilePageElements extends React.Component {
 		return (
 			<Modal
 				open={this.state.activeModal === PROFILE_PAGE_MODAL.CURRENCY}
-				contentClassName='confirmation-popup-content currency-popup-content'
+				contentClassName='popup-content currency-popup-content'
 			>
 				<div className='modal-content'>
 					<CurrencySelector deactivateModal={this.deactivateModal} />
@@ -287,7 +287,7 @@ class ProfilePageElements extends React.Component {
 		return (
 			<Modal
 				open={this.state.activeModal === PROFILE_PAGE_MODAL.LANGUAGE}
-				contentClassName='confirmation-popup-content language-popup-content'
+				contentClassName='popup-content language-popup-content'
 			>
 				<div className='modal-content'>
 					<LanguageSelector deactivateModal={this.deactivateModal} />
@@ -305,7 +305,7 @@ class ProfilePageElements extends React.Component {
 				return (
 					<Modal
 						open={activeModal === PROFILE_PAGE_MODAL.MARKUP}
-						contentClassName='confirmation-popup-content'
+						contentClassName='popup-content'
 					>
 						<div className='modal-content'>
 							<div

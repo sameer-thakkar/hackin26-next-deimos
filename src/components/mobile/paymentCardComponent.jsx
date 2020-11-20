@@ -5,12 +5,12 @@ import Cleave from 'cleave.js/react';
 import InputFieldAnimated from '../common/inputFieldAnimated';
 import InputFieldValidated from '../common/inputFieldValidated';
 import {
-	isValidCardNumber as isValidCardNumberfromCardUtils,
 	getType,
-	normalizeCardNumber,
-	isValidExpiryText,
+	isValidCardNumber as isValidCardNumberfromCardUtils,
 	isValidCvc,
+	isValidExpiryText,
 	isValidName,
+	normalizeCardNumber,
 } from 'Utils/cardUtils';
 import PaymentCardComponentBase from '../common/paymentCardComponent';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';

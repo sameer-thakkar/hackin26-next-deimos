@@ -11,12 +11,12 @@ import {
 	fetchCategoriesByCityCodeWithDepth,
 	fetchCategoriesByIdWithDepth,
 } from 'Thunks/category';
-import { getCityAndCategoryId, getApiQuery } from 'Utils/categoryUtils';
+import { getApiQuery, getCityAndCategoryId } from 'Utils/categoryUtils';
 import { getFilters } from 'Utils/urlUtils';
 import {
-	getMockStore,
 	getCategory,
 	getCity,
+	getMockStore,
 	getSafeCategoryIds,
 } from 'Utils/stateUtils';
 import { changePage } from 'Actions/page';

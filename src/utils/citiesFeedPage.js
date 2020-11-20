@@ -1,5 +1,5 @@
 import { getApiString, getBaseUrl, getSEOLanguageLabel } from './urlUtils';
-import { getHost, getCitiesMap } from './stateUtils';
+import { getCitiesMap, getHost } from './stateUtils';
 import { fetchCities } from 'Thunks/city';
 import { renderError } from 'Server/errors';
 import { redirectTo } from './redirectUtils';

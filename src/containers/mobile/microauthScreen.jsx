@@ -18,7 +18,7 @@ import {
 	bookingFlowReplace,
 	resetBookingFlow,
 } from 'Utils/bookingFlowUtils';
-import { warn, error } from 'Utils/logUtils';
+import { error, warn } from 'Utils/logUtils';
 import {
 	changeStageToMicroauth,
 	handleBookingStage,
@@ -38,8 +38,8 @@ import MicroauthVerification from 'Components/common/microauthVerification';
 import Conditional from 'Components/common/conditional';
 import { smoothScroll } from 'Utils/scrollUtils';
 import {
-	getMicroauthDetails,
 	getBookingStage,
+	getMicroauthDetails,
 	getMicroauthVerificationStatus,
 } from 'Utils/bookingUtils';
 import { getBreakup, getPricePayable } from 'Utils/breakupUtils';

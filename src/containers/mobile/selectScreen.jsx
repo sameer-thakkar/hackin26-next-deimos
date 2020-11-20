@@ -3,14 +3,21 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import {
+	getBooking,
 	getPricing,
 	getProduct,
-	getBooking,
 	isDiscountedFutureProductType,
 	isSingleVariantDiscountedFuture,
 } from 'Utils/stateUtils';
 import { trackEvent, trackPageView } from 'Utils/analytics';
-import { getBookingFlowRoute, getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import {
+	getAnalyticsFlowType,
+	getBookingFlowRoute,
+	getBookingFlowUrl,
+	isSingleDateProduct as isSingleDateProductFromBookingFlowUtils,
+	isSingleVariantProduct,
+	isUnavailableProduct,
+} from 'Utils/bookingFlowUtils';
 import { setBookingTime, setBookingTourId } from 'Actions/booking';
 import { fetchPricing } from 'Thunks/pricing';
 import LeftRightContent from 'Components/mobile/leftRightContent';
@@ -33,12 +40,6 @@ import {
 import InformationalBanner from 'Components/common/informationalBanner';
 import Conditional from 'Components/common/conditional';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-import {
-	getAnalyticsFlowType,
-	isSingleDateProduct as isSingleDateProductFromBookingFlowUtils,
-	isSingleVariantProduct,
-	isUnavailableProduct,
-} from 'Utils/bookingFlowUtils';
 
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 

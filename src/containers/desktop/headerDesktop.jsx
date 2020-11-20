@@ -5,16 +5,16 @@ import { connect } from 'react-redux';
 import styled from 'styled-components';
 import { getLocationObjectFromRouter, getWebPathString } from 'Utils/urlUtils';
 import {
-	getHost,
-	getUserLandingUrl,
-	getCurrentPage,
-	getCurrentCityCode,
-	getCurrentCity,
-	getDomainConfig,
-	getCurrentLanguageCode,
-	getCurrentCurrency,
-	getLanguageMap,
 	getCitiesMap,
+	getCurrentCity,
+	getCurrentCityCode,
+	getCurrentCurrency,
+	getCurrentLanguageCode,
+	getCurrentPage,
+	getDomainConfig,
+	getHost,
+	getLanguageMap,
+	getUserLandingUrl,
 } from 'Utils/stateUtils';
 import { Container, ContainerItem, Link } from '@headout/aer';
 import HeaderLoginBoxWrapper from './headerLoginBoxWrapper';
@@ -93,7 +93,7 @@ class HeaderElements extends React.Component {
 			query,
 			nonBookingFlow,
 			minimal,
-			noLangSupport
+			noLangSupport,
 		} = this.props;
 		return (
 			<div
@@ -145,7 +145,13 @@ class HeaderElements extends React.Component {
 											</Link>
 										</ContainerItem>
 									</Conditional>
-									<Conditional if={nonBookingFlow && minimal && !noLangSupport }>
+									<Conditional
+										if={
+											nonBookingFlow &&
+											minimal &&
+											!noLangSupport
+										}
+									>
 										<HoverLink
 											className={
 												'header-element-wrapper block currency-div extra-settings-popup-div currency-popup-div align-center'

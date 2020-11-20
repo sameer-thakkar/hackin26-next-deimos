@@ -16,19 +16,19 @@ import {
 import { fetchProductList } from 'Thunks/productList';
 import { changePage } from 'Actions/page';
 import {
-	getMockStore,
 	getCategory as getCategoryfromStateUtils,
 	getCategoryChildren,
-	getSafeCategoryIds,
 	getCategoryMap,
 	getCitiesMap,
+	getMockStore,
+	getSafeCategoryIds,
 } from 'Utils/stateUtils';
 import {
+	getApiQuery,
+	getCategory as getCategoryfromCategoryUtils,
 	getCategoryUrl,
 	getCityAndCategoryId,
-	getApiQuery,
 	getParams,
-	getCategory as getCategoryfromCategoryUtils,
 } from 'Utils/categoryUtils';
 import { scrollTo } from 'Utils/scrollUtils';
 import Heading from 'Components/common/heading';

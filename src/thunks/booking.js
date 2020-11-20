@@ -15,11 +15,12 @@ import {
 	COOKIE,
 	CUSTOM_DIMENSIONS_KEYS,
 	CUSTOM_HEADER,
+	PAYMENT_METHOD,
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
 import fetch from 'Utils/fetchWrapper';
-import { warn, error as errorfromLogUtils } from 'Utils/logUtils';
+import { error as errorfromLogUtils, warn } from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 import {
 	getAMBooking as getAMBookingfromBookingUtils,
@@ -35,9 +36,9 @@ import { submitJpn } from './jpmiles';
 import { enterMicroauthFlow } from './microauth';
 import PaymentDetails from 'Models/AMBooking/paymentDetails';
 import {
-	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 	getCurrentCityTimeZone,
 	getOriginalPricingObject,
+	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 } from 'Utils/stateUtils';
 
 /**
@@ -58,10 +59,10 @@ const createOnBookingSuccess = bookingRequest => dispatch => ({
 			name: 'cardCountry',
 			value: paymentInfo.get('country'),
 		});
-	if (json['3ds'] && json['3ds'].performRedirect) {
-		const redirectUrl = json['3ds'].redirectUrl;
-		window.location.replace(redirectUrl);
-		return Promise.reject('3DS Verification');
+	const performRedirect = json.redirect?.performRedirect;
+	if (performRedirect) {
+		window.location.replace(json.redirect.redirectUrl);
+		return Promise.reject(`Redirect Type: ${json.redirect.redirectType}`);
 	}
 	if (json.risky) {
 		enterMicroauthFlow({ dispatch, json, bookingRequest, id });
@@ -132,8 +133,10 @@ const createBookWithToken = (bookingRequest, isSeatmap) => (
 		pricing,
 		booking,
 		comment,
-		paymentGateway,
+		paymentGatewayCode,
 		paymentCard,
+		paymentMethod,
+		externalPaymentSourceInfo,
 	} = bookingRequest;
 	const { cardNumber } = paymentCard;
 	sendVariableToDataLayer({
@@ -177,7 +180,9 @@ const createBookWithToken = (bookingRequest, isSeatmap) => (
 		paymentInfo,
 		comment,
 		affiliateMetadata: affiliateUTMInfo,
-		paymentGateway,
+		paymentGatewayCode,
+		paymentMethod,
+		externalPaymentSourceInfo,
 	});
 
 	const headers = affiliatePublicKey
@@ -202,13 +207,13 @@ const createBookWithToken = (bookingRequest, isSeatmap) => (
  * @param isSeatmap
  */
 const sendBookingRequest = (bookingRequest, isSeatmap) => dispatch => {
-	const { booking } = bookingRequest;
+	const { booking, paymentMethod } = bookingRequest;
 	const breakup = getBreakup(booking);
 	const finalPrice = getPricePayable(breakup);
 	const bookWithToken = dispatch(
 		createBookWithToken(bookingRequest, isSeatmap),
 	);
-	if (finalPrice === 0) {
+	if (paymentMethod !== PAYMENT_METHOD.CARD || finalPrice === 0) {
 		return bookWithToken({ token: '' });
 	}
 	return fetchPaymentToken(bookingRequest).then(bookWithToken);

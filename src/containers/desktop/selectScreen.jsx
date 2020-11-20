@@ -4,10 +4,10 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import exitIntentDetector from 'ouibounce';
 import {
-	getPricing,
-	getProduct,
 	getBooking,
 	getHost,
+	getPricing,
+	getProduct,
 	isDiscountedFutureProductType,
 } from 'Utils/stateUtils';
 import {
@@ -18,8 +18,8 @@ import {
 	isSingleVariantProduct,
 } from 'Utils/bookingFlowUtils';
 import {
-	getOnMouseExitBehaviourConfig,
 	getExitIntentPopupProps,
+	getOnMouseExitBehaviourConfig,
 } from 'Utils/exitIntentExperimentUtils';
 import { setBookingTime, setBookingTourId } from 'Actions/booking';
 import BookingFlowTitle from 'Components/common/bookingFlowTitle';
@@ -132,22 +132,11 @@ class SelectScreen extends React.Component {
 								</div>
 							)}
 						</Conditional>
-						{!isSingleVariant ? (
+						<Conditional if={!isSingleVariant}>
 							<BookingFlowTitle
-								title={
-									(isSingleTime && isSingleDate) ||
-									(isFlexiHomo && !isSingleVariant)
-										? strings.formatString(
-												strings.VP_TITLE_SELECT_VARIANT,
-												2,
-										  )
-										: strings.formatString(
-												strings.VP_TITLE_SELECT_VARIANT,
-												3,
-										  )
-								}
+								title={strings.VP_TITLE_SELECT_VARIANT}
 							/>
-						) : null}
+						</Conditional>
 						<VariantWrapper
 							id={id}
 							isDiscountedFutureProduct={

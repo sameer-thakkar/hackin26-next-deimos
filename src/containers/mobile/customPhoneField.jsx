@@ -11,9 +11,9 @@ import {
 	PREFERRED_COUNTRIES_CODES,
 } from 'Constants/constants';
 import {
-	getUserGeoLocation,
-	getCurrentCountryCode,
 	getBooking,
+	getCurrentCountryCode,
+	getUserGeoLocation,
 } from 'Utils/stateUtils';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { smoothScroll } from 'Utils/scrollUtils';
@@ -21,6 +21,7 @@ import Conditional from 'Components/common/conditional';
 import { setUserDetails } from 'Actions/booking';
 import { setUserAttributes } from 'Utils/analytics';
 import { getBookingHeaderHeight } from 'Utils/gen';
+
 const ReactTelInput = dynamic(() => import('react-telephone-input'), {
 	ssr: false,
 });

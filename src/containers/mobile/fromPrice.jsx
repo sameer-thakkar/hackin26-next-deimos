@@ -3,8 +3,8 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import {
-	getPricing,
 	getBooking,
+	getPricing,
 	isDiscountedFutureProductType as isDiscountedFutureProductTypefromStateUtils,
 } from 'Utils/stateUtils';
 import { getMinPriceTag } from 'Utils/pricingUtils';

@@ -2,11 +2,11 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { formatTime } from 'Utils/dateUtils';
 import {
-	getSeatsLeftText,
-	hasDiscount,
 	formatOriginalPrice,
 	formatPrice,
 	getDiscountText,
+	getSeatsLeftText,
+	hasDiscount,
 } from 'Utils/timeSlotUtils';
 
 class TimeSlot extends React.Component {

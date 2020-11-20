@@ -6,20 +6,20 @@ import PropTypes from 'prop-types';
 import { DISNEY_SHOWS_PRODUCT_IDS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import {
-	getProduct,
-	getPricing,
 	getBooking,
 	getBreakup,
-	getUser,
-	getHost,
 	getDomainConfig,
+	getHost,
+	getPricing,
+	getProduct,
+	getUser,
 } from 'Utils/stateUtils';
 import Rating from '../common/rating';
 import { formatPrice } from 'Utils/gen';
 import { getConstructedDateTimeData } from 'Utils/bookingUtils';
 import {
-	getTicketDescription,
 	getPricesWithSelections,
+	getTicketDescription,
 } from 'Utils/seatmapUtils';
 import { getAppliedPromoCode } from 'Utils/promoUtils';
 import {
@@ -51,14 +51,14 @@ import { setPromoCode } from 'Actions/booking';
 import { isNormalUser } from 'Utils/userUtils';
 
 import {
+	CalendarIconSvg,
 	CheckIconSvg,
 	SavedMoneySvg,
-	CalendarIconSvg,
 	VariantIconSvg,
 } from 'Assets/svg/checkout';
 import {
-	NoAdditonalFeeSvg,
 	FreeCancellationSvg,
+	NoAdditonalFeeSvg,
 	TimerSvg,
 } from 'Assets/svg/boosters';
 

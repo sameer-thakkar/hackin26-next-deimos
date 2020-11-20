@@ -46,7 +46,7 @@ class SelectorModal extends React.Component {
 			);
 		}
 		return filteredList.map(details => {
-			const { selectionText, selectionCode } = details;
+			const { selectionText, selectionCode, Icon } = details;
 			if (!selectionText || !selectionCode) return null;
 			const currentSelection = selection === selectionCode;
 			return (
@@ -57,12 +57,11 @@ class SelectorModal extends React.Component {
 					}`}
 					onClick={() => onSelectionChange(selectionCode)}
 				>
+					{Icon ? <Icon className='icon' /> : null}
 					<span className='selection-text'>{selectionText}</span>
-					<span className='selected-check'>
-						<Conditional if={currentSelection}>
-							<CheckIconSvg />
-						</Conditional>
-					</span>
+					<Conditional if={currentSelection}>
+						<CheckIconSvg className='selected-check' />
+					</Conditional>
 				</li>
 			);
 		});
@@ -82,27 +81,31 @@ class SelectorModal extends React.Component {
 	};
 
 	render() {
-		const { className, deactivateModal } = this.props;
+		const { className, deactivateModal, selectionList } = this.props;
 		const { query } = this.state;
 		return (
 			<div className={`selector-modal ${className || ''}`}>
 				<div className='modal-header'>
-					<div className='search-bar'>
-						<SearchIconMobileSvg className='search-icon' />
-						<input
-							type='text'
-							placeholder={strings.STICKY_FOOTER.HEADING.SEARCH}
-							onChange={this.onSearchInputChange}
-						/>
-						<Conditional if={query}>
-							<div
-								className='clear-search'
-								onClick={this.clearSearchQuery}
-							>
-								<ClearSvg />
-							</div>
-						</Conditional>
-					</div>
+					<Conditional if={selectionList.length > 5}>
+						<div className='search-bar'>
+							<SearchIconMobileSvg className='search-icon' />
+							<input
+								type='text'
+								placeholder={
+									strings.STICKY_FOOTER.HEADING.SEARCH
+								}
+								onChange={this.onSearchInputChange}
+							/>
+							<Conditional if={query}>
+								<div
+									className='clear-search'
+									onClick={this.clearSearchQuery}
+								>
+									<ClearSvg />
+								</div>
+							</Conditional>
+						</div>
+					</Conditional>
 					<div className='close-modal' onClick={deactivateModal}>
 						<CloseSvg className='close-icon' />
 					</div>

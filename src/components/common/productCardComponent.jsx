@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 import withCookies from 'HOC/withCookies';
-import { truncateWithEllipsis } from 'Utils/gen';
+import { truncateNumber, truncateWithEllipsis } from 'Utils/gen';
 
 import {
 	getProductCardClickUrl,
@@ -13,8 +13,7 @@ import {
 	isDigitalExperienceProductCard as isDigitalExperienceProductCardfromProductUtils,
 	isSafetyDetailsExists,
 } from 'Utils/productUtils';
-import { truncateNumber } from 'Utils/gen';
-import { getProductCard, getCity } from 'Utils/stateUtils';
+import { getCity, getProductCard } from 'Utils/stateUtils';
 import LazyImage from './lazyImage';
 import WishlistHeart from '../desktop/wishlistHeart';
 import { strings } from 'Constants/strings';

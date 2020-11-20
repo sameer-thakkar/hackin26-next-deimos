@@ -1,4 +1,4 @@
-import { log, error } from 'Utils/logUtils';
+import { error, log } from 'Utils/logUtils';
 import { notify } from 'Components/common/notify';
 import { getPostRequest } from 'Utils/fetchUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';

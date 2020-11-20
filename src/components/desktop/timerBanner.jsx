@@ -164,9 +164,7 @@ class TimerBanner extends React.Component {
 						</SecondaryButton>
 						<PrimaryButton
 							isFreeTour
-							onClick={() =>
-								this.handlePrimaryBannerClick()
-							}
+							onClick={() => this.handlePrimaryBannerClick()}
 						>
 							<Text className='block'>{actionText}</Text>
 						</PrimaryButton>

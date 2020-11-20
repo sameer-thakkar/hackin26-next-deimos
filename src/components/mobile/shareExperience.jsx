@@ -4,11 +4,11 @@ import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
 import {
+	CopyIconSvg,
 	CrossIconSvg,
+	EmailIconSvg,
 	FbIconSvg,
 	TwitterIconSvg,
-	CopyIconSvg,
-	EmailIconSvg,
 } from 'Assets/svg/shareItems';
 
 class ShareExperience extends React.Component {

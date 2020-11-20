@@ -1,5 +1,5 @@
 import React from 'react';
-import { isServer, isProductionEnvironment } from 'Utils/envUtils';
+import { isProductionEnvironment, isServer } from 'Utils/envUtils';
 // import StringUtils from 'Utils/stringUtils';
 
 /* eslint-disable no-underscore-dangle */

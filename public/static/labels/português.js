@@ -497,7 +497,6 @@ export const PT = {
 	PMPCMN_TERMS_3: 'e ',
 	PMPCMN_TERMS_4: 'política de privacidade',
 	PMPCMN_PAY_PRICE: 'PAGAR {0}',
-	// productMainPayment.jsx
 	PMP_TRUST_ENCRYPTION:
 		'As informações do seu cartão serão criptografadas com o método SSL antes de serem transmitidas ao nosso operador de pagamentos seguros.',
 	PMP_HEADOUT_PROMISE: {
@@ -1073,6 +1072,7 @@ export const PT = {
 	CHECKOUT_PAGE: {
 		SUBSCRIBE_CHECKBOX:
 			'Desejo receber informações sobre as últimas ofertas exclusivas da experiência {0}',
+		SELECT_PAYMENT_OPTION: 'Select your payment option',
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
@@ -1642,4 +1642,6 @@ export const PT = {
 	HOME_PAGE: {
 		CITIES_HEADING: 'Cidades mais populares',
 	},
+	SELECT_OPTION: 'Select an Option',
+	PLEASE_SELECT: 'Please make a selection',
 };

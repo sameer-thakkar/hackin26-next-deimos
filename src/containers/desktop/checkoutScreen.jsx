@@ -9,6 +9,7 @@ import {
 	BOOKING_FLOW_TYPE,
 	BOOKING_STATUS,
 	CUSTOM_DIMENSIONS_KEYS,
+	PAYMENT_METHOD,
 	PROFILE_TYPE,
 } from 'Constants/constants';
 import {
@@ -28,8 +29,8 @@ import {
 import ConciergeOnRequest from 'Components/desktop/conciergeOnRequest';
 import { notify } from 'Components/common/notify';
 import {
-	getOnMouseExitBehaviourConfig,
 	getExitIntentPopupProps,
+	getOnMouseExitBehaviourConfig,
 } from 'Utils/exitIntentExperimentUtils';
 import PaymentCardComponent from 'Components/desktop/paymentCardComponent';
 import GroupSelection from 'Components/desktop/groupSelection';
@@ -45,14 +46,12 @@ import {
 	Container,
 	ContainerItem,
 	Icon,
-	Image,
 	TextBlock as Text,
 } from '@headout/aer';
 import Lightning from 'Static/svg/desktop/lightning.svg';
 import BookingCardCheckout from './bookingCardCheckout';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
-import { getImgixUrl } from 'Utils/imageUtils';
 import CheckoutFootnote from 'Components/common/checkoutFootnote';
 import CheckoutInformationalBanner from 'Components/common/informationalBanner';
 import {
@@ -62,13 +61,23 @@ import {
 	showUserDetailsSubtextElement,
 } from 'Utils/checkoutScreenUtils';
 import { formatPrice } from 'Utils/gen';
+import PaymentMethodSelection from 'Components/desktop/paymentMethodSelection';
+import { getBookButtonText } from 'Utils/bookingFlowUtils';
 
 class CheckoutScreen extends ProductMainCheckoutBase {
 	onBookNowClick = () => {
-		if (this.state.forceValidate !== true) {
+		const { forceValidate, paymentMethod } = this.state;
+		if (!forceValidate) {
 			this.setState({ forceValidate: true });
 		}
-		const { booking, paymentCard, onStageChange, user } = this.props;
+		const {
+			booking,
+			paymentCard,
+			onStageChange,
+			user,
+			paymentMethodsInfo,
+			customPaymentFieldValues,
+		} = this.props;
 		const breakup = getBreakup(booking);
 		const finalPrice = getPricePayable(breakup);
 		const { maxNumber } = this.getProcessedData();
@@ -77,6 +86,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			paymentCard,
 			finalPrice,
 			maxNumber,
+			paymentMethod,
+			paymentMethodsInfo,
+			customPaymentFieldValues,
 		});
 		const isSeatmap = this.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 		if (bookingDataValidity.isValid) {
@@ -116,11 +128,22 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	}
 
 	componentDidUpdate(prevProps) {
-		const { booking, onFetchBreakup, pricing } = this.props;
-		const { checkoutStarted } = this.state;
+		const {
+			booking,
+			onFetchBreakup,
+			pricing,
+			paymentMethodsInfo,
+		} = this.props;
+		const { checkoutStarted, paymentMethod } = this.state;
 		const { selectionMap, groupSize, id } = booking;
 		const { booking: prevBooking } = prevProps;
 		const breakup = getBreakup(booking);
+		if (!paymentMethod && paymentMethodsInfo) {
+			this.setState({
+				paymentMethod:
+					paymentMethodsInfo[0]?.paymentMethod || PAYMENT_METHOD.CARD,
+			});
+		}
 		if (breakup) {
 			if (breakup !== getBreakup(prevBooking)) {
 				sendVariableToDataLayer({
@@ -341,8 +364,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		</Conditional>
 	);
 
-	renderSecurePaymentInfo() {
-		const { forceValidate } = this.state;
+	renderSecurePaymentInfo = () => {
+		const { forceValidate, paymentMethodsInfo } = this.state;
 		const {
 			booking,
 			onMonthChange,
@@ -368,9 +391,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				onAddressChange={onAddressChange}
 				paymentCard={paymentCard}
 				forceValidate={forceValidate}
+				paymentMethodsInfo={paymentMethodsInfo}
 			/>
 		);
-	}
+	};
 
 	renderUserInfoSection = childrenProps => {
 		const { forceValidate } = this.state;
@@ -413,7 +437,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						</LSpan>
 					</Text>
 				</Conditional>
-
 				<CustomFieldsContainer
 					productTags={productTags}
 					isSelfCreditProduct={isSelfCreditProduct}
@@ -427,10 +450,16 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 	renderPaymentSection = () => {
 		const {
+			paymentMethodsInfo,
+			onSettingCustomPaymentFieldValue,
+			customPaymentFieldValues,
+		} = this.props;
+		const { forceValidate, paymentMethod } = this.state;
+		const {
 			pricePayableAsString,
 			pricePayable,
 			billablePriceAsString,
-			billableCurrency,
+			billableCurrency: { localSymbol },
 		} = this.getProcessedData();
 		const showcaseOnlyCurrency =
 			billablePriceAsString === pricePayableAsString;
@@ -441,24 +470,28 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						size='3'
 						family='heading'
 						weight='bold'
-						tailwind='mt-10'
+						tailwind='mt-8'
 					>
 						<LSpan> {strings.PMPCMN_ENTER_PAYMENT_DETAILS}</LSpan>
 					</Text>
-					{this.renderSecurePaymentInfo()}
-					<Container>
-						<Image
-							fit='contain'
-							style={{ width: 250 }}
-							tailwind='mt-2'
-							src={getImgixUrl({
-								url:
-									'https://cdn-s3.headout.com/assets/images/checkout/security-compliance-v1.svg',
-								height: 16,
-								quality: 50,
-							})}
+					<Conditional if={paymentMethodsInfo?.length > 1}>
+						<PaymentMethodSelection
+							selectedPaymentMethod={paymentMethod}
+							onChange={paymentMethod =>
+								this.setState({
+									paymentMethod,
+									forceValidate: false,
+								})
+							}
+							paymentMethodsInfo={paymentMethodsInfo}
+							setFieldValue={onSettingCustomPaymentFieldValue}
+							customFieldValues={customPaymentFieldValues}
+							forceValidate={forceValidate}
 						/>
-					</Container>
+					</Conditional>
+					<Conditional if={paymentMethod === PAYMENT_METHOD.CARD}>
+						{this.renderSecurePaymentInfo()}
+					</Conditional>
 				</Conditional>
 
 				<hr className='border-chalk mt-5' />
@@ -474,8 +507,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 				{!showcaseOnlyCurrency ? (
 					<Text size='2' weight='bold' tailwind='mt-2'>
-						{strings.CP_TOTAL_PAYABLE} (in{' '}
-						{billableCurrency.get('localSymbol').trim()}):{' '}
+						{strings.CP_TOTAL_PAYABLE} (in {localSymbol.trim()}):{' '}
 						{billablePriceAsString}
 					</Text>
 				) : null}
@@ -535,6 +567,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					bookingStatus={this.getBookingStatus()}
 					onBookNowClick={this.onBookNowClick}
 					bookButtonLockStatus={this.getBookButtonLockStatus()}
+					bookButtonText={getBookButtonText(
+						this.props.paymentMethodsInfo,
+						this.state.paymentMethod,
+					)}
 				/>
 			</ContainerItem>
 		</Container>
@@ -581,11 +617,13 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			isSelfCreditProduct,
 			productTags,
 			isSingleVariantDiscountedFuture,
+			paymentMethodsInfo,
 		} = this.props;
 		const breakup = getBreakup(booking);
 		if (!breakup) {
 			return <PageLoader />;
 		}
+		const { paymentMethod, userSubscribed } = this.state;
 		const { selectedTourId } = booking;
 		const { cancellationPolicy } = product;
 		const selectedVariantCancellationPolicy =
@@ -593,6 +631,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				? cancellationPolicy.get(`${selectedTourId}`)
 				: null;
 		const childrenProps = this.getChildrenProps();
+		const bookButtonText = getBookButtonText(
+			paymentMethodsInfo,
+			paymentMethod,
+		);
 		return (
 			<>
 				<CheckoutHeader
@@ -638,11 +680,12 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								onBookNowClick={this.onBookNowClick}
 								bookingStatus={this.getBookingStatus()}
 								bookButtonLockStatus={this.getBookButtonLockStatus()}
-								checkboxState={this.state.userSubscribed}
+								checkboxState={userSubscribed}
 								onCheckboxToggle={this.onCheckboxToggle}
 								isSingleVariantDiscountedFuture={
 									isSingleVariantDiscountedFuture
 								}
+								bookButtonText={bookButtonText}
 							/>
 						</ContainerItem>
 					</Container>
