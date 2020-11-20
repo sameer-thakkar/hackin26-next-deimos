@@ -6,13 +6,13 @@ import { RECENTLY_VIEWED_CITIES_KEY } from 'Constants/constants';
 export const getCity = (citiesMap, cityCode) => citiesMap.get(cityCode);
 
 export const getCityUrl = ({ city, paramLang, withBase = false }) => {
-	const { urlSlugs } = city;
+	const urlSlugs = city.get('urlSlugs');
 	const currentLang = paramLang ? paramLang.toUpperCase() : 'EN';
-	return urlSlugs.get(currentLang);
+	return urlSlugs?.get(currentLang);
 };
 
 export const getCityPageHref = ({ city, paramLang, withBase = false }) => {
-	const cityCode = city.get('cityCode').toLowerCase();
+	const cityCode = city?.get('cityCode').toLowerCase();
 	return `/[lang]/cities/[city]?city=${cityCode}&lang=${paramLang}`;
 };
 
