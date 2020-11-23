@@ -155,7 +155,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 							<Container tailwind='mt-2 mb-2'>
 								<ContainerItem
 									width='1/2'
-									tailwind='relative  pr-1.5'
+									tailwind='relative pr-1.5'
 								>
 									<Input
 										size='full'
@@ -185,7 +185,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 									) : null}
 								</ContainerItem>
 								<Conditional
-									if={!paymentMethodsInfo?.length > 1}
+									if={paymentMethodsInfo?.length <= 1}
 								>
 									<ContainerItem
 										width='1/2'

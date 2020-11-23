@@ -7,6 +7,7 @@ import { strings } from 'Constants/strings';
 import Modal from 'Components/common/modal';
 import SelectorModal from 'Components/mobile/selectorModal';
 import { filterPredicateFactory } from 'Utils/gen';
+import { SEARCHABLE_MODAL_MIN_ITEMS } from 'Constants/constants';
 
 const SelectionModal = ({
 	className,
@@ -56,6 +57,11 @@ const SelectionModal = ({
 			<Conditional if={options}>
 				<Modal
 					open={isModalActive}
+					containerClassName={
+						options.length >= SEARCHABLE_MODAL_MIN_ITEMS
+							? 'searchable'
+							: ''
+					}
 					contentClassName='popup-content'
 					onRequestClose={() => {
 						toggleModalActivation(false);

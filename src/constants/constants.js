@@ -1589,3 +1589,5 @@ export const CARD_NUMBER_PLACEHOLDER = 'XXXX XXXX XXXX XXXX';
 
 export const SECURITY_COMPLIANCE_SVG =
 	'https://cdn-s3.headout.com/assets/images/checkout/security-compliance-v1.svg';
+
+export const SEARCHABLE_MODAL_MIN_ITEMS = 5;

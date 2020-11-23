@@ -3,10 +3,10 @@ import PropTypes from 'prop-types';
 import { strings } from 'Constants/strings';
 import Conditional from '../common/conditional';
 import LP from '../common/localizedTags/localizedParagraph';
-
 import { CheckIconSvg } from 'Assets/svg/alert';
 import { SearchIconMobileSvg } from 'Assets/svg/feedPage';
 import { ClearSvg, CloseSvg } from 'Assets/svg/profilePage';
+import { SEARCHABLE_MODAL_MIN_ITEMS } from 'Constants/constants';
 
 class SelectorModal extends React.Component {
 	static propTypes = {
@@ -37,13 +37,13 @@ class SelectorModal extends React.Component {
 		let filteredList = selectionList;
 		if (query) {
 			filteredList = filterPredicate({ query, list: selectionList });
-		}
-		if (!filteredList.length) {
-			return (
-				<LP>
-					Nothing found for <b>{query}</b>
-				</LP>
-			);
+			if (!filteredList.length) {
+				return (
+					<LP>
+						Nothing found for <b>{query}</b>
+					</LP>
+				);
+			}
 		}
 		return filteredList.map(details => {
 			const { selectionText, selectionCode, Icon } = details;
@@ -83,10 +83,11 @@ class SelectorModal extends React.Component {
 	render() {
 		const { className, deactivateModal, selectionList } = this.props;
 		const { query } = this.state;
+		const searchable = selectionList.length >= SEARCHABLE_MODAL_MIN_ITEMS;
 		return (
 			<div className={`selector-modal ${className || ''}`}>
 				<div className='modal-header'>
-					<Conditional if={selectionList.length > 5}>
+					<Conditional if={searchable}>
 						<div className='search-bar'>
 							<SearchIconMobileSvg className='search-icon' />
 							<input
