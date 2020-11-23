@@ -1105,7 +1105,7 @@ export const NL = {
 	CHECKOUT_PAGE: {
 		SUBSCRIBE_CHECKBOX:
 			'Houd me op de hoogte van de nieuwste exclusieve aanbiedingen van {0}',
-		SELECT_PAYMENT_OPTION: 'Select your payment option',
+		SELECT_PAYMENT_OPTION: 'Selecciona tu opción de pago',
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
@@ -1737,6 +1737,6 @@ export const NL = {
 	HOME_PAGE: {
 		CITIES_HEADING: 'Populaire steden',
 	},
-	SELECT_OPTION: 'Select an Option',
-	PLEASE_SELECT: 'Please make a selection',
+	SELECT_OPTION: 'Selecteer een optie',
+	PLEASE_SELECT: 'Maak a.u.b. een selectie',
 };

@@ -1103,7 +1103,7 @@ export const ES = {
 	CHECKOUT_PAGE: {
 		SUBSCRIBE_CHECKBOX:
 			'Por favor, quiero estar informado de las últimas ofertas exclusivas de {0}',
-		SELECT_PAYMENT_OPTION: 'Select your payment option',
+		SELECT_PAYMENT_OPTION: 'Selecciona tu opción de pago',
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
@@ -1688,6 +1688,6 @@ export const ES = {
 	HOME_PAGE: {
 		CITIES_HEADING: 'Ciudades más populares',
 	},
-	SELECT_OPTION: 'Select an Option',
-	PLEASE_SELECT: 'Please make a selection',
+	SELECT_OPTION: 'Selecciona una opción',
+	PLEASE_SELECT: 'Por favor, selecciona una opción',
 };

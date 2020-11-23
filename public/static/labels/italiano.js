@@ -1105,7 +1105,7 @@ export const IT = {
 	CHECKOUT_PAGE: {
 		SUBSCRIBE_CHECKBOX:
 			'Aggiornami su tutte le ultime offerte esclusive per {0}',
-		SELECT_PAYMENT_OPTION: 'Select your payment option',
+		SELECT_PAYMENT_OPTION: 'Seleziona la tua opzione di pagamento',
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
@@ -1695,6 +1695,6 @@ export const IT = {
 	HOME_PAGE: {
 		CITIES_HEADING: 'Le città più popolari',
 	},
-	SELECT_OPTION: 'Select an Option',
-	PLEASE_SELECT: 'Please make a selection',
+	SELECT_OPTION: "Seleziona un'opzione",
+	PLEASE_SELECT: 'Si prega di effettuare una selezione',
 };
