@@ -28,6 +28,7 @@ import LoginWrapper from 'Components/common/loginWrapper';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import {
+	getBookButtonText,
 	getBookingFlowRoute,
 	getBookingFlowUrl,
 	getFlowType,
@@ -776,6 +777,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 			productTags,
 			isGiftCreditProduct,
 			isSelfCreditProduct,
+			bookButtonText,
 		} = this.props;
 		return (
 			<>
@@ -786,6 +788,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 					productTags={productTags}
 					isGiftCreditProduct={isGiftCreditProduct}
 					isSelfCreditProduct={isSelfCreditProduct}
+					bookButtonText={bookButtonText}
 				/>
 			</>
 		);

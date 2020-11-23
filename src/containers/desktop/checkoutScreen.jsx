@@ -555,6 +555,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				checkboxState={this.state.userSubscribed}
 				isGiftCreditProduct={isGiftCreditProduct}
 				isSelfCreditProduct={isSelfCreditProduct}
+				bookButtonText={getBookButtonText(
+					this.props.paymentMethodsInfo,
+					this.state.paymentMethod,
+				)}
 			/>
 		);
 	};

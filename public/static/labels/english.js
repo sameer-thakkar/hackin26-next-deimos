@@ -510,7 +510,7 @@ export const EN = {
 
 	PMPCMN_PAYMENT_DETAILS: 'Add payment details',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Likely to sell out',
-	PMPCMN_TERMS_1: "By clicking 'Confirm & Pay' you agree to our ",
+	PMPCMN_TERMS_1: "By clicking '{0}' you agree to our ",
 	PMPCMN_TERMS_2: 'general terms',
 	PMPCMN_TERMS_3: 'and ',
 	PMPCMN_TERMS_4: 'privacy policy',

@@ -40,7 +40,11 @@ import { getCustomFieldEmail } from 'Utils/userFieldUtils';
 import { checkEmail } from 'Utils/validationUtils';
 import { isSurveyDone, markSurveyShown } from 'Utils/surveyUtils';
 import BookingRequest from 'Models/bookingRequest';
-import { getAnalyticsFlowType, getFlowType } from 'Utils/bookingFlowUtils';
+import {
+	getAnalyticsFlowType,
+	getBookButtonText,
+	getFlowType,
+} from 'Utils/bookingFlowUtils';
 import {
 	BOOKING_FLOW_TYPE,
 	PAGE_TYPE,
@@ -407,6 +411,10 @@ export class ProductMainCheckout extends React.Component {
 					productTags={productTags}
 					isGiftCreditProduct={isGiftCreditProduct}
 					isSelfCreditProduct={isSelfCreditProduct}
+					bookButtonText={getBookButtonText(
+						this.props.paymentMethodsInfo,
+						this.state.paymentMethod,
+					)}
 				/>
 			</div>
 		);

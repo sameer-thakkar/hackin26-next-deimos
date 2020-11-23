@@ -491,8 +491,7 @@ export const PT = {
 
 	PMPCMN_PAYMENT_DETAILS: 'Adicione detalhes do pagamento',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Deve esgotar em breve',
-	PMPCMN_TERMS_1:
-		"Ao clicar em 'Confirmar e pagar' você concorda com nossos ",
+	PMPCMN_TERMS_1: "Ao clicar em '{0}' você concorda com nossos ",
 	PMPCMN_TERMS_2: 'termos gerais',
 	PMPCMN_TERMS_3: 'e ',
 	PMPCMN_TERMS_4: 'política de privacidade',

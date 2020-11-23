@@ -21,6 +21,7 @@ const CheckoutFootnote = ({
 	productTags,
 	isGiftCreditProduct,
 	isSelfCreditProduct,
+	bookButtonText,
 }) => (
 	<>
 		<Conditional
@@ -53,6 +54,7 @@ const CheckoutFootnote = ({
 				isGiftCreditProduct={isGiftCreditProduct}
 				isSelfCreditProduct={isSelfCreditProduct}
 				headoutCreditsTermsLink={CREDITS_TERMS_AND_CONDITIONS_LINK}
+				bookButtonText={bookButtonText}
 			/>
 		</Conditional>
 	</>
@@ -68,6 +70,7 @@ CheckoutFootnote.propTypes = {
 	productTags: PropTypes.array,
 	isGiftCreditProduct: PropTypes.bool,
 	isSelfCreditProduct: PropTypes.bool,
+	bookButtonText: PropTypes.string,
 };
 
 const mapStateToProps = state => ({

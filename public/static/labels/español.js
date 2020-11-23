@@ -514,7 +514,7 @@ export const ES = {
 	PMPCMN_PAYMENT_DETAILS: 'Ingresa los datos de tu tarjeta',
 	PMPCMN_LIKELY_TO_SELL_OUT:
 		'Es probable que las entradas se agoten rápidamente',
-	PMPCMN_TERMS_1: "Al hacer clic en 'Confirmar y Pagar' aceptas nuestros",
+	PMPCMN_TERMS_1: "Al hacer clic en '{0}' aceptas nuestros ",
 	PMPCMN_TERMS_2: 'términos generales',
 	PMPCMN_TERMS_3: 'y',
 	PMPCMN_TERMS_4: 'política de privacidad',

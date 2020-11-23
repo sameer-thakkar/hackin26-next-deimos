@@ -494,7 +494,7 @@ export const IT = {
 
 	PMPCMN_PAYMENT_DETAILS: 'Aggiungi i dati di pagamento',
 	PMPCMN_LIKELY_TO_SELL_OUT: "Prossimo all'esaurimento",
-	PMPCMN_TERMS_1: "Cliccando su 'Conferma & Paga' si accettano le nostre ",
+	PMPCMN_TERMS_1: "Cliccando su '{0}' si accettano le nostre ",
 	PMPCMN_TERMS_2: 'condizioni generali',
 	PMPCMN_TERMS_3: 'e la nostra',
 	PMPCMN_TERMS_4: 'informativa sulla privacy',

@@ -501,8 +501,7 @@ export const DE = {
 
 	PMPCMN_PAYMENT_DETAILS: 'Zahlungsdaten eingeben',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Bald ausverkauft',
-	PMPCMN_TERMS_1:
-		'Wenn Sie auf Bestätigen und bezahlen klicken, stimmen Sie dem Folgenden zu:',
+	PMPCMN_TERMS_1: "Wenn Sie auf '{0}' klicken, stimmen Sie dem Folgenden zu:",
 	PMPCMN_TERMS_2: 'unseren AGB',
 	PMPCMN_TERMS_3: 'und unserer ',
 	PMPCMN_TERMS_4: 'Datenschutzrichtlinie.',
@@ -1082,7 +1081,7 @@ export const DE = {
 	CHECKOUT_PAGE: {
 		SUBSCRIBE_CHECKBOX:
 			'Ich möchte über aktuelle exklusive Angebote von {0} informiert werden.',
-		SELECT_PAYMENT_OPTION: 'Select your payment option',
+		SELECT_PAYMENT_OPTION: 'Zahlungsmethode',
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
@@ -1656,6 +1655,6 @@ export const DE = {
 	HOME_PAGE: {
 		CITIES_HEADING: 'Beliebte Städte',
 	},
-	SELECT_OPTION: 'Select an Option',
-	PLEASE_SELECT: 'Please make a selection',
+	SELECT_OPTION: 'Option wählen',
+	PLEASE_SELECT: 'Bitte eine Option wählen',
 };

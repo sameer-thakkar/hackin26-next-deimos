@@ -495,7 +495,7 @@ export const KO = {
 
 	PMPCMN_PAYMENT_DETAILS: '결제 상세정보를 입력하세요',
 	PMPCMN_LIKELY_TO_SELL_OUT: '매진 직전입니다',
-	PMPCMN_TERMS_1: "동의한다면 '확인 & 결제하기'를 클릭하세요 ",
+	PMPCMN_TERMS_1: "동의한다면 '{0}'를 클릭하세요 ",
 	PMPCMN_TERMS_2: '일반 조항',
 	PMPCMN_TERMS_3: '그리고 ',
 	PMPCMN_TERMS_4: '개인정보보호정책',

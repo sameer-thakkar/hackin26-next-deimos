@@ -15,9 +15,13 @@ const TermsSection = ({
 	productTags,
 	isGiftCreditProduct,
 	headoutCreditsTermsLink,
+	bookButtonText,
 }) => (
 	<Text size={PlatformUtils.isDesktop() ? '1.5' : '1.6'} tailwind='mt-3'>
-		{strings.PMPCMN_TERMS_1}
+		{strings.formatString(
+			strings.PMPCMN_TERMS_1,
+			bookButtonText || strings.CPCB_CONFIRM_N_PAY,
+		)}
 		<Conditional if={!showCreditsTermsAndCondition(productTags)}>
 			<Link
 				prefetch={false}
@@ -80,6 +84,7 @@ TermsSection.propTypes = {
 	isGiftCreditProduct: PropTypes.bool,
 	isSelfCreditProduct: PropTypes.bool,
 	headoutCreditsTermsLink: PropTypes.string,
+	bookButtonText: PropTypes.string,
 };
 
 const mapStateToProps = state => ({

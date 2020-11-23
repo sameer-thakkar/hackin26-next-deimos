@@ -520,8 +520,7 @@ export const NL = {
 
 	PMPCMN_PAYMENT_DETAILS: 'Voeg betaalgegevens toe',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Waarschijnlijk snel uitverkocht',
-	PMPCMN_TERMS_1:
-		"Door op 'Bevestig & Betaal' te klikken stemt u in met ons ",
+	PMPCMN_TERMS_1: "Door op '{0}' te klikken stemt u in met ons ",
 	PMPCMN_TERMS_2: 'algemene voorwaarden',
 	PMPCMN_TERMS_3: 'en ',
 	PMPCMN_TERMS_4: 'privacybeleid',

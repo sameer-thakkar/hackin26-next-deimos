@@ -456,7 +456,7 @@ export const ZH_HANT = {
 
 	PMPCMN_PAYMENT_DETAILS: '添加支付信息',
 	PMPCMN_LIKELY_TO_SELL_OUT: '很可能即將售罄',
-	PMPCMN_TERMS_1: '點擊“確認&支付”即表示您同意我們的行程内容',
+	PMPCMN_TERMS_1: "點擊'{0}'即表示您同意我們的行程内容",
 	PMPCMN_TERMS_2: '一般條款',
 	PMPCMN_TERMS_3: '和 ',
 	PMPCMN_TERMS_4: '政策',

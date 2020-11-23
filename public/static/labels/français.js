@@ -510,7 +510,7 @@ export const FR = {
 
 	PMPCMN_PAYMENT_DETAILS: 'Entrer les détails du paiement',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Peut-être bientôt en rupture de stock',
-	PMPCMN_TERMS_1: 'En cliquant sur « Confirmer et payer », vous acceptez',
+	PMPCMN_TERMS_1: 'En cliquant sur « {0} », vous acceptez ',
 	PMPCMN_TERMS_2: 'nos conditions générales',
 	PMPCMN_TERMS_3: 'et ',
 	PMPCMN_TERMS_4: 'notre politique de confidentialité.',
