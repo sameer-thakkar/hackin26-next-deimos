@@ -301,7 +301,7 @@ export const JA = {
 	CP_X_TO_Y_YEAR: '{0}歳から{1}歳まで',
 	CP_UNDER_X_YEAR: '{0}歳以下',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: 'Get {0} Cashback',
+		CASHBACK: '{0}キャッシュバックを受け取る',
 		COUPON_DISCOUNT: 'クーポン割引',
 		DISCOUNT: '割引',
 		WALLET: 'ポイント',

@@ -77,8 +77,8 @@ export const DE = {
 		'Sie erhalten {0} Cashback, wenn Sie dieses Erlebnis buchen. ' +
 		'Ihr Cashback wird automatisch Ihrem Headout-Konto gutgeschrieben und kann für zukünftige Buchungen mit Headout verwendet werden.',
 	BBC_LOGIN_INFO:
-		'Sie müssen angemeldet sein, um {0} Cashback auf Ihrem Headout-Konto als Guthaben zu erhalten.' +
-		'Ihr Cashback kann für zukünftige Buchungen mit Headout verwendet werden.',
+		'Melden Sie sich an, um {0} Cashback in Form von Headout Credits zu erhalten, und sparen Sie bei Ihrem nächsten Erlebnis. ' +
+		'Unbegrenzte Gültigkeit.',
 
 	//productCard.jsx
 	//Newly Arrived
@@ -306,7 +306,7 @@ export const DE = {
 	CP_X_TO_Y_YEAR: '{0} bis {1} Jahre',
 	CP_UNDER_X_YEAR: 'bis {0} Jahre',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: 'Get {0} Cashback',
+		CASHBACK: 'Melden Sie sich an und erhalten Sie {0} Cashback',
 		COUPON_DISCOUNT: 'Coupon Rabatt',
 		HEADOUT_DISCOUNT: 'Headout Rabatt',
 		DISCOUNT: 'Rabatt',

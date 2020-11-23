@@ -81,8 +81,8 @@ export const ES = {
 		'Recibirás {0} en créditos al reservar esta experencia.' +
 		' Los créditos se agregarán automáticamente a tu cuenta de Headout y los podrás usar para futuras reservas con nosotros.',
 	BBC_LOGIN_INFO:
-		'Debes iniciar sesión para recibir {0} en créditos automáticamente en tu cuenta de Headout.' +
-		'Estos créditos se pueden usar para cualquier reserva que realices en el futuro con nosotros.',
+		'Regístrate y obtén {0} en Cashback como créditos Headout. ' +
+		'Los puedes utilizar para reservar tu próxima experiencia. Validez ilimitada. ',
 	ONLINE: 'Online',
 
 	//productCard.jsx
@@ -317,7 +317,7 @@ export const ES = {
 	CP_X_TO_Y_YEAR: 'De {0} a {1} años',
 	CP_UNDER_X_YEAR: 'Menor a {0} años',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: 'Get {0} Cashback',
+		CASHBACK: 'Regístrate y obtén {0} en Cashback',
 		COUPON_DISCOUNT: 'Cupón de Descuento',
 		DISCOUNT: 'Descuento',
 		WALLET: 'Créditos en tu cuenta Headout',

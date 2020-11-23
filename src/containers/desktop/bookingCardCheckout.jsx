@@ -473,6 +473,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 							disableToolTipIcon={false}
 							triggerCondition='click'
 							position='br'
+							tooltipType='service fee'
 						>
 							{this.helpIcon}
 						</BreakupItemTooltip>
@@ -550,23 +551,24 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 						height={3}
 					/>
 				</ContainerItem>
-				<ContainerItem tailwind='ml-1'>
-					<Text size='1' family='ui'>
-						{strings.formatString(
-							strings.CP_BREAKUP_SECTION_TYPES.CASHBACK,
-							cashbackAsString,
-						)}
-					</Text>
-				</ContainerItem>
-				<ContainerItem>
-					<BreakupItemTooltip
-						tooltipHTML={loginPromptSection}
-						disableToolTipIcon={false}
-						triggerCondition='click'
-					>
-						{this.helpIcon}
-					</BreakupItemTooltip>
-				</ContainerItem>
+				<BreakupItemTooltip
+					tooltipHTML={loginPromptSection}
+					disableToolTipIcon={false}
+					triggerCondition='click'
+					tooltipType='cashback'
+				>
+					<Container>
+						<ContainerItem tailwind='ml-1'>
+							<Text size='1' family='ui' className='underline'>
+								{strings.formatString(
+									strings.CP_BREAKUP_SECTION_TYPES.CASHBACK,
+									cashbackAsString,
+								)}
+							</Text>
+						</ContainerItem>
+						<ContainerItem>{this.helpIcon}</ContainerItem>
+					</Container>
+				</BreakupItemTooltip>
 			</Container>
 		);
 	};
@@ -737,6 +739,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 								}
 								disableToolTipIcon={false}
 								triggerCondition='click'
+								tooltipType='billable currency'
 							>
 								{this.helpIcon}
 							</BreakupItemTooltip>

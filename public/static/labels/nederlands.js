@@ -82,8 +82,8 @@ export const NL = {
 		'Je krijgt {0} cashback wanneer uw deze ervaring kiest. ' +
 		'Je cashback zal automatisch worden bijgeschreven op je Headout account en kan worden gebruikt voor elke toekomstige reservering.',
 	BBC_LOGIN_INFO:
-		'Je moet ingelogd zijn om {0} cashback te ontvangen op je Headout account als credits.' +
-		'Deze credits kunnen worden gebruikt voor elke toekomstige reservering bij Headout.',
+		'Registreer en ontvang {0} cashback als Headout-credits. ' +
+		'Gebruik ze voor je volgende ervaring bij ons. Onbeperkt geldig.',
 	ONLINE: 'Online',
 
 	//productCard.jsx
@@ -338,7 +338,7 @@ export const NL = {
 	CP_X_TO_Y_YEAR: '{0} tot {1} yrs',
 	CP_UNDER_X_YEAR: 'Jonger dan {0} yrs',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: 'Ontvang {0} Cashback',
+		CASHBACK: 'Registreer en ontvang {0} cashback',
 		COUPON_DISCOUNT: 'Coupon Korting',
 		DISCOUNT: 'Korting',
 		WALLET: 'Portemonnee credits',

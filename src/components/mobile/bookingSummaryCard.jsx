@@ -263,6 +263,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 										}
 									</LP>
 								}
+								tooltipType='service fee'
 							/>
 						);
 					}
@@ -547,6 +548,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 						<BreakupItemTooltip
 							text={cashbackText}
 							tooltipHTML={tooltipText}
+							tooltipType='cashback'
 						/>
 					) : null}
 
@@ -580,6 +582,7 @@ class BookingSummaryCardElements extends React.PureComponent {
 										: null}
 								</LP>
 							}
+							tooltipType='billable currency'
 						/>
 					</Conditional>
 

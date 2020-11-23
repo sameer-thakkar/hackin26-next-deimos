@@ -75,8 +75,8 @@ export const PT = {
 		'Você recebe {0} em cashback ao comprar esta experiência' +
 		'O valor em cashback será automaticamente adicionado a sua conta Headout e poderá ser utilizado em sua próxima reserva com a Headout.',
 	BBC_LOGIN_INFO:
-		'Você deve estar logado para receber {0} em cashback na sua conta Headout.' +
-		'O valor pode ser utilizado na próxima reserva com a Headout.',
+		'Faça login e receba {0} em Cashback como créditos Headout. ' +
+		'Utilize-os em sua próxima experiência para poupar. Validade ilimitada.',
 
 	//productCard.jsx
 	//Newly Arrived
@@ -306,7 +306,7 @@ export const PT = {
 	CP_X_TO_Y_YEAR: 'de {0} a {1} anos',
 	CP_UNDER_X_YEAR: 'Menos de {0} anos',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: 'Get {0} Cashback',
+		CASHBACK: 'Faça login e obtenha {0} em Cashback',
 		COUPON_DISCOUNT: 'Cupom de Desconto',
 		DISCOUNT: 'Desconto',
 		WALLET: 'Créditos na Carteira',

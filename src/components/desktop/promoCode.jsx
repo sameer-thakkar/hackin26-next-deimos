@@ -301,6 +301,7 @@ class PromoCode extends React.Component {
 				text={cashBackHTML}
 				tooltipHTML={loginPromptSection}
 				disableToolTipIcon={false}
+				tooltipType='cashback'
 			/>
 		);
 	};

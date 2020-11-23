@@ -76,8 +76,8 @@ export const IT = {
 		'Quando prenoti questa esperienza riceverai un Cashback di {0}' +
 		'il tuo Cashback verrà automaticamente accreditato sul tuo account Headout e potrai utilizzarlo per qualsiasi futura prenotazione con noi.',
 	BBC_LOGIN_INFO:
-		"Dovrai effettuare l'accesso al tuo account per ricevere il tuo Cashback di {0} come credito sul tuo conto Headout." +
-		'Questo credito potrà essere utilizzato per qualsiasi futura prenotazione con Headout.',
+		'Registrati e riscatta {0} di Cashback sotto forma di Crediti Headout. ' +
+		'Potrai usare i Crediti per acquistare la tua prossima esperienza. I Crediti sono validi per sempre.',
 
 	//productCard.jsx
 	//Newly Arrived
@@ -747,7 +747,7 @@ export const IT = {
 
 	/* ************** Checkout Page ******************* */
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: 'Get {0} Cashback',
+		CASHBACK: 'Registrati e riscatta {0} in Cashback',
 		COUPON_DISCOUNT: 'Buono sconto',
 		DISCOUNT: 'Sconto',
 		WALLET: 'Crediti Portafoglio',

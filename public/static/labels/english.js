@@ -82,8 +82,7 @@ export const EN = {
 		'You will receive {0} cashback when you book this experience. ' +
 		'Your cashback will automatically be credited to your Headout account and can be used towards any future booking with Headout.',
 	BBC_LOGIN_INFO:
-		'You must be logged in to receive {0} cashback into your Headout account as credit.' +
-		' This credit can be used towards any future booking with Headout.',
+		'Sign up to get {0} cashback as Headout Credits.Use them to save on your next experience. Valid forever.',
 	ONLINE: 'Online',
 
 	//productCard.jsx
@@ -330,7 +329,7 @@ export const EN = {
 	CP_X_TO_Y_YEAR: '{0} to {1} yrs',
 	CP_UNDER_X_YEAR: 'Under {0} yrs',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: 'Get {0} Cashback',
+		CASHBACK: 'Sign up and get {0} cashback',
 		COUPON_DISCOUNT: 'Coupon Discount',
 		DISCOUNT: 'Discount',
 		WALLET: 'Wallet Credits',

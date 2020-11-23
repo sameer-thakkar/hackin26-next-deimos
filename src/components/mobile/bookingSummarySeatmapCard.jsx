@@ -352,6 +352,7 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 						<BreakupItemTooltip
 							text={cashbackText}
 							tooltipHTML={tooltipText}
+							tooltipType='cashback'
 						/>
 					</Conditional>
 
@@ -385,6 +386,7 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 										: null}
 								</LP>
 							}
+							tooltipType='billable currency'
 						/>
 					</Conditional>
 

@@ -53,6 +53,7 @@ const CashbackEligible = ({ user, cashbackAsString }) => {
 						text={cashbackText}
 						tooltipHTML={loginPromptSection}
 						position='tc'
+						tooltipType='cashback'
 					/>
 				</div>
 			)}

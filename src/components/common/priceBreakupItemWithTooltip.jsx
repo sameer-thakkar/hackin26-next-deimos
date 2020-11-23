@@ -6,10 +6,11 @@ import Tooltip from './toolTip';
 import EmbedSvg from './embedSVG';
 import Conditional from './conditional';
 import { InfoIconSvg } from 'Assets/svg/checkout';
+import { trackEvent } from 'Utils/analytics';
 
 const TRIGGER_CONDITION = { CLICK: 'CLICK', HOVER: 'HOVER' };
 
-class PriceBreakupItemTooltip extends React.PureComponent {
+class PriceBreakupItemTooltip extends React.Component {
 	static propTypes = {
 		text: PropTypes.any,
 		tooltipHTML: PropTypes.node.isRequired,
@@ -19,6 +20,7 @@ class PriceBreakupItemTooltip extends React.PureComponent {
 		disableToolTipIcon: PropTypes.bool,
 		children: PropTypes.element,
 		className: PropTypes.string,
+		tooltipType: PropTypes.string,
 	};
 
 	state = { isTooltipOpen: false };
@@ -29,6 +31,11 @@ class PriceBreakupItemTooltip extends React.PureComponent {
 		this.props.triggerCondition === TRIGGER_CONDITION.HOVER; // Default is click
 
 	toggleTooltip = () => {
+		const { tooltipType } = this.props;
+		trackEvent({
+			eventName: 'Tooltip Viewed',
+			...(tooltipType && { 'Tooltip Type': tooltipType }),
+		});
 		if (this.isHoverTheTrigger()) {
 			return;
 		}

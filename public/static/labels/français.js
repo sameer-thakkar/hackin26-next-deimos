@@ -76,8 +76,8 @@ export const FR = {
 		'Vous recevrez {0} de crédits Headout en réservant cette activité. ' +
 		'Votre réduction sera automatiquement créditée sur votre compte Headout et pourra être utilisée pour toute réservation future avec Headout.',
 	BBC_LOGIN_INFO:
-		'Vous devez être connecté(e) pour recevoir {0} en crédit sur votre compte Headout.' +
-		' Ce crédit pourra être utilisé pour toute prochaine réservation sur Headout.',
+		'Inscrivez-vous pour obtenir {0} en cashback sous la forme de crédits Headout. ' +
+		"Utilisez-les pour bénéficier d'une réduction lors de votre prochaine expérience. Ils sont valables indéfiniment.",
 
 	//productCard.jsx
 	//Newly Arrived
@@ -314,7 +314,7 @@ export const FR = {
 	CP_X_TO_Y_YEAR: '{0} à {1} ans',
 	CP_UNDER_X_YEAR: 'Moins de {0} ans',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: 'Get {0} Cashback',
+		CASHBACK: "Inscrivez-vous et bénéficiez d'un cashback de {0}",
 		COUPON_DISCOUNT: 'Coupon de réduction',
 		DISCOUNT: 'Réduction',
 		WALLET: 'Portefeuille de credits',
