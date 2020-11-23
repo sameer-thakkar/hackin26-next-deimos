@@ -60,13 +60,7 @@ class SmartLook extends React.Component {
 			return;
 		}
 
-		// Proceed only for select views.
-		switch (currentPage) {
-			case PAGE_TYPE.BOOKING:
-				this.initialize();
-				break;
-			default:
-		}
+		this.initialize();
 	}
 
 	initialize() {
