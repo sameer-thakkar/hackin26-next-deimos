@@ -118,7 +118,7 @@ class ProductCardGrid extends React.PureComponent {
 				>
 					{amp ? productCardAmp : productCardComps}
 				</div>
-				{viewAllLink}
+				{productCardComps.size > 1 ? viewAllLink : null}
 			</div>
 		);
 	}

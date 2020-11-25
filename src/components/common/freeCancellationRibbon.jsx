@@ -12,16 +12,16 @@ const CancellationRibbon = styled.div`
 	left: 0.8em;
 	display: flex;
 	align-self: center;
-	background: ${colors.GREY[46]};
+	background: ${colors.WHITE};
 	font-family: ${fonts.GRAPHIK};
 	font-style: normal;
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-	font-size: 1em;
+	font-size: 1.2em;
 	text-transform: uppercase;
-	line-height: 0.8;
-	padding: 0.55em 0.8em;
+	line-height: 0.9;
+	padding: 0.46em 0.8em;
 	border-radius: 0.2em;
-	color: ${colors.WHITE};
+	color: ${colors.GREY['44']};
 	z-index: 10;
 `;
 

@@ -17,7 +17,7 @@ const StyledSafeFlag = styled.div`
 		isProductPage ? '3.2em' : isModal ? '2.4em' : '2.2em'};
 	display: grid;
 	grid-template-columns: auto 1fr;
-	padding: 0.4em 0.8em 0.4em 0;
+	padding: 0.461em 0.8em 0.44em 0;
 	grid-gap: 0.8em;
 	background: ${colors.WHITE};
 	${({ hasShadow }) =>
