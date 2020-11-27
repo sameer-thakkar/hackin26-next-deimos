@@ -1321,7 +1321,7 @@ export const EN = {
 		},
 		BANNER: {
 			HEADING:
-				"We'll travel again. Save today for that beautiful tomorrow.",
+				"We'll travel again. Save today for that beautiful tomorrow. #BlackFridaySale",
 			SUB_TEXT:
 				'Get up to 20% off on Headout Credits. Use them anytime for any experience anywhere in the world. No conditions applied.',
 			CTA: 'Buy Headout Credits',
