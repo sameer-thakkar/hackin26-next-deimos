@@ -73,23 +73,19 @@
 			font-size: 1.5em;
 			color: @core-charcoal;
 			margin: 0.3em 0;
-			text-align: justify;
 			display: flex;
-			align-items: center;
+			align-items: flex-start;
 
 			svg {
 				width: 1.6rem;
 				height: 1.6rem;
 				margin-right: 1rem;
+				margin-top: 4px;
 			}
 		}
 
 		.cta {
 			color: @core-yellow;
-			font-weight: 500;
-		}
-
-		.cvr-boosters {
 			font-weight: 500;
 		}
 
@@ -243,7 +239,6 @@
 				}
 
 				span {
-					font-size: 1.2em !important;
 					text-align: left;
 					font-family: @font-family;
 					text-transform: none !important;
@@ -317,10 +312,6 @@
 			}
 		}
 
-		.cvr-boosters {
-			font-weight: 500;
-		}
-
 		.no-additional-fee {
 			color: @cyan;
 		}
@@ -328,5 +319,11 @@
 		.free-cancellation {
 			color: @cyan;
 		}
+	}
+
+	.cvr-boosters {
+		display: flex;
+		align-items: center;
+		font-weight: 500;
 	}
 }

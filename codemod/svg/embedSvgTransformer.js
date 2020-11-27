@@ -1,5 +1,3 @@
-/* eslint-disable no-console */
-
 /**
  * Usage:
  * 1. Check svgSymbolTransformer.js for instructions
@@ -8,6 +6,8 @@
  *
  * This transformer replaces EmbedSvg components with their corresponding svg react elements
  */
+
+import { log } from 'Utils/logUtils';
 
 const getCamelCase = str => {
 	return (str.slice(0, 1).toLowerCase() + str.slice(1))
@@ -153,9 +153,7 @@ export default function transformer(file, api) {
 							requireDeclaration.type === 'ConditionalExpression'
 						) {
 							// if p is in ternary -> ignore
-							console.log(
-								'require is conditional, pls fix manually',
-							);
+							log('require is conditional, pls fix manually');
 							symbolToPush.isReplacable = false;
 						} else if (
 							requireDeclaration.type === 'CallExpression'
@@ -169,14 +167,12 @@ export default function transformer(file, api) {
 									requireDeclaration.arguments[0].value;
 								j(p).remove();
 							} else {
-								console.log('require error, pls fix manually');
+								log('require error, pls fix manually');
 								symbolToPush.isReplacable = false;
 							}
 						} else {
 							// if p is anything else -> ignore
-							console.log(
-								'require is somethinng else, fix manually',
-							);
+							log('require is something else, fix manually');
 							symbolToPush.isReplacable = false;
 						}
 					});
@@ -270,9 +266,7 @@ export default function transformer(file, api) {
 					attributeVal.expression &&
 					attributeVal.expression.type === 'ConditionalExpression'
 				) {
-					console.log(
-						'embedsvg symbolID is conditional, pls fix manually',
-					);
+					log('embedsvg symbolID is conditional, pls fix manually');
 					symbolToPush.isReplacable = false;
 					symbolToPush.symbolToImport = undefined;
 				} else if (
