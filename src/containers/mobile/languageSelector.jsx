@@ -11,28 +11,22 @@ import { notify } from 'Components/common/notify';
 import { strings } from 'Constants/strings';
 import { getLocalizationLabels } from 'Utils/localizationUtils';
 
-class LanguageSelectorElements extends React.PureComponent {
+class LanguageSelectorElements extends React.Component {
 	static propTypes = {
-		languageMap: PropTypes.object,
+		languages: PropTypes.array,
 		location: PropTypes.object,
 		paramLang: PropTypes.string,
 		deactivateModal: PropTypes.func,
 		cookies: PropTypes.object.isRequired,
 	};
 
-	getSelectionList = () => {
-		const { languageMap } = this.props;
-		return languageMap
-			.valueSeq()
-			.toJS()
-			.map(language => {
-				const { code, displayName } = language;
-				return fromJS({
-					selectionText: displayName,
-					selectionCode: code,
-				});
-			});
-	};
+	getSelectionList = () =>
+		this.props.languages.map(({ code, displayName }) =>
+			fromJS({
+				selectionText: displayName,
+				selectionCode: code,
+			}),
+		);
 
 	getLanguageHref = () => {
 		const { location } = this.props;
@@ -53,9 +47,11 @@ class LanguageSelectorElements extends React.PureComponent {
 	};
 
 	changeLanguage = async languageCode => {
-		const { paramLang, languageMap } = this.props;
+		const { paramLang, languages } = this.props;
 		if (paramLang !== languageCode) {
-			const { displayName: languageName } = languageMap.get(languageCode);
+			const languageName = languages
+				?.find(({ code }) => code === languageCode)
+				?.get('displayName');
 			// download the new language file
 			// set the strings
 			const localizedStrings = await getLocalizationLabels({
@@ -97,13 +93,12 @@ class LanguageSelectorElements extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const languageMap =
-		state.getIn(['languageStore', 'languageMap']) || new Map();
+	const languages = state.getIn(['languageStore', 'languages']) || new Map();
 	const { query, pathname, asPath } = ownProps.router;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const params = location.query;
 	return {
-		languageMap,
+		languages,
 		paramLang: params.lang,
 		location,
 	};

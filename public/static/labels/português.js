@@ -862,15 +862,8 @@ export const PT = {
 			'Baixe nosso app e finalize suas compras de um jeito mais rápido e fácil.\nPodemos enviar um link de download para começar agora mesmo!',
 	},
 
-	// Language/Currency Navigation Bar Dropdown
-	NBD_MENU: {
-		LANGUAGE: {
-			TITLE: 'Idioma',
-		},
-		CURRENCY: {
-			TITLE: 'Moeda',
-		},
-	},
+	LANGUAGE: 'Idioma',
+	CURRENCY: 'Moeda',
 
 	// Search Bar
 	SEARCH_BAR: {

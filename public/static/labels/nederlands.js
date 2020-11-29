@@ -896,15 +896,8 @@ export const NL = {
 			'Download onze mobiele app om gemakkelijker en sneller af te rekenen. We kunnen je de downloadlink sturen om meteen aan de slag te gaan!',
 	},
 
-	// Language/Currency Navigation Bar Dropdown
-	NBD_MENU: {
-		LANGUAGE: {
-			TITLE: 'Taal',
-		},
-		CURRENCY: {
-			TITLE: 'Valuta',
-		},
-	},
+	LANGUAGE: 'Taal',
+	CURRENCY: 'Valuta',
 
 	// Search Bar
 	SEARCH_BAR: {

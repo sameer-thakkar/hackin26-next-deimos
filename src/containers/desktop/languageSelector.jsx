@@ -1,22 +1,23 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { Map } from 'immutable';
+import { List } from 'immutable';
 import { CheckIconSvg } from 'Assets/svg/alert';
+import { strings } from 'Constants/strings';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 class LanguageSelectorElements extends React.PureComponent {
 	static propTypes = {
-		languageMap: PropTypes.object,
+		languages: PropTypes.array,
 		location: PropTypes.object,
 		paramLang: PropTypes.string,
 		onChange: PropTypes.func,
 	};
 
 	getAllLanguages() {
-		const { languageMap, paramLang } = this.props;
+		const { languages, paramLang } = this.props;
 		const currentLanguageCode = paramLang || 'en';
-		return languageMap.valueSeq().map(language => {
-			const { code, displayName } = language;
+		return languages.map(({ code, displayName }) => {
 			const current = currentLanguageCode === code;
 			const url = this.getLanguageUrl(paramLang, code);
 			return (
@@ -52,7 +53,7 @@ class LanguageSelectorElements extends React.PureComponent {
 		return (
 			<div className='language-selector'>
 				<div className='sub-heading'>
-					<span>Language:</span>
+					<LSpan>{strings.LANGUAGE}:</LSpan>
 				</div>
 				<ul className='core-language-list'>{this.getAllLanguages()}</ul>
 			</div>
@@ -61,10 +62,9 @@ class LanguageSelectorElements extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const languageMap =
-		state.getIn(['languageStore', 'languageMap']) || new Map();
+	const languages = state.getIn(['languageStore', 'languages']) || new List();
 	return {
-		languageMap,
+		languages,
 		paramLang: ownProps.paramLang,
 	};
 };

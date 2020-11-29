@@ -871,15 +871,8 @@ export const DE = {
 			'Laden Sie unsere mobile App für bequemere und schnellere Buchungen herunter. \nMit unserem Download-Link können Sie sofort loslegen!',
 	},
 
-	// Language/Currency Navigation Bar Dropdown
-	NBD_MENU: {
-		LANGUAGE: {
-			TITLE: 'Sprache',
-		},
-		CURRENCY: {
-			TITLE: 'Währung',
-		},
-	},
+	LANGUAGE: 'Sprache',
+	CURRENCY: 'Währung',
 
 	// Search Bar
 	SEARCH_BAR: {

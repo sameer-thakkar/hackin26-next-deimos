@@ -855,15 +855,8 @@ export const KO = {
 			'더 쉽고 빠른 결제를 위해 모바일 앱을 다운받으세요.\n지금 바로 이용 가능한 다운로드 링크를 보내드립니다!',
 	},
 
-	// Language/Currency Navigation Bar Dropdown
-	NBD_MENU: {
-		LANGUAGE: {
-			TITLE: '언어',
-		},
-		CURRENCY: {
-			TITLE: '통화',
-		},
-	},
+	LANGUAGE: '언어',
+	CURRENCY: '통화',
 
 	// Search Bar
 	SEARCH_BAR: {

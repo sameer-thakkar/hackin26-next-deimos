@@ -54,8 +54,8 @@ export const getTicket = (state, id) => {
 	return state.getIn(['ticketStore', 'byId', `${itineraryId}`]);
 };
 
-export const getLanguageMap = state => {
-	return state.getIn(['languageStore', 'languageMap']);
+export const getLanguages = state => {
+	return state.getIn(['languageStore', 'languages']);
 };
 
 export const getCurrentCity = state => {

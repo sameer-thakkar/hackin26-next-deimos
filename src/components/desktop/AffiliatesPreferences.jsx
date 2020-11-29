@@ -192,9 +192,7 @@ class AffiliatesPreferences extends React.Component {
 							<div className='content-wrapper'>
 								<div className='currency-field'>
 									<label htmlFor='price-markup-currency-dropdown'>
-										<LSpan>
-											{strings.NBD_MENU.CURRENCY.TITLE}:
-										</LSpan>
+										<LSpan>{strings.CURRENCY}:</LSpan>
 									</label>
 									<div>
 										<Dropdown

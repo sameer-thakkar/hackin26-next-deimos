@@ -885,15 +885,8 @@ export const FR = {
 			'Téléchargez notre application mobile pour payer plus facilement et rapidement.\nNous pouvons vous envoyer le lien de téléchargement pour commencer tout de suite !',
 	},
 
-	// Language/Currency Navigation Bar Dropdown
-	NBD_MENU: {
-		LANGUAGE: {
-			TITLE: 'Langue',
-		},
-		CURRENCY: {
-			TITLE: 'Devise',
-		},
-	},
+	LANGUAGE: 'Langue',
+	CURRENCY: 'Devise',
 
 	// Search Bar
 	SEARCH_BAR: {

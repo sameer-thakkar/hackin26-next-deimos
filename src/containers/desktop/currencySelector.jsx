@@ -68,7 +68,7 @@ class CurrencySelectorElements extends React.PureComponent {
 		return (
 			<div className='currency-selector'>
 				<div className='sub-heading'>
-					<LSpan>{strings.NBD_MENU.CURRENCY.TITLE}:</LSpan>
+					<LSpan>{strings.CURRENCY}:</LSpan>
 				</div>
 				<ul className='core-currencies-list'>
 					{this.getAllCurrencies()}

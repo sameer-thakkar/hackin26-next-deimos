@@ -40,7 +40,6 @@ import LoadingDots from 'Components/common/loadingDots';
 import HelmetUtilities from 'Utils/helmetUtils';
 import SocialMedia from 'Components/common/socialMedia';
 import { formatPrice } from 'Utils/gen';
-
 import { CrossIconSvg } from 'Assets/svg/mobile/bookingPage';
 import { DefaultUserImageSvg, FlyerSvg } from 'Assets/svg/profilePage';
 import { RightNoTailArrowSvg } from 'Assets/svg/tourListPage';
@@ -55,7 +54,7 @@ class ProfilePageElements extends React.Component {
 		languageCode: PropTypes.string,
 		currencyCode: PropTypes.string,
 		onUpdateAffiliateDetails: PropTypes.func.isRequired,
-		languageMap: PropTypes.object,
+		languages: PropTypes.array,
 		currenciesMap: PropTypes.object,
 		onFetchUserDetails: PropTypes.func.isRequired,
 		cookies: PropTypes.object,
@@ -377,19 +376,21 @@ class ProfilePageElements extends React.Component {
 	};
 
 	getChangeLanguage = () => {
-		const { languageMap, languageCode } = this.props;
+		const { languages, languageCode } = this.props;
 		return (
 			<div
 				className='profile-page-item'
 				onClick={this.changeLanguageOnClick}
 			>
 				<div className='left-side'>
-					<span>Language</span>
+					<LSpan>{strings.LANGUAGE}</LSpan>
 				</div>
-				<Conditional if={languageMap}>
+				<Conditional if={languages}>
 					<div className='right-side'>
 						<span>
-							{languageMap.get(languageCode).get('displayName')}
+							{languages
+								.find(({ code }) => code === languageCode)
+								?.get('displayName')}
 						</span>
 						<RightNoTailArrowSvg className='down-arrow' />
 					</div>
@@ -500,7 +501,7 @@ const mapStateToProps = state => ({
 	citiesMap: getCitiesMap(state),
 	currentCity: getCurrentCity(state),
 	user: getUser(state),
-	languageMap: state.getIn(['languageStore', 'languageMap']) || new Map(),
+	languages: state.getIn(['languageStore', 'languages']) || new Map(),
 	currenciesMap: getCurrenciesMap(state) || new Map(),
 });
 

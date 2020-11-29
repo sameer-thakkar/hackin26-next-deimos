@@ -33,7 +33,7 @@ import {
 	getDomainConfig,
 	getFetchingStatus,
 	getHost,
-	getLanguageMap,
+	getLanguages,
 	getSuperCategoryIdsByCityCode,
 	getUser,
 	getUserLandingUrl,
@@ -192,20 +192,22 @@ class HeaderElements extends React.Component {
 			languageCode,
 			citiesMap,
 			currentCityCode,
-			languageMap,
+			languages,
 		} = this.props;
-		if (!citiesMap || !languageMap) return null;
+		if (!citiesMap || !languages) return null;
 		const currencyText =
 			currencyCode ||
 			citiesMap.getIn([currentCityCode, 'country', 'currency', 'code']) ||
 			'USD';
 		const languageText =
-			languageMap.getIn([languageCode, 'displayName']) || 'Language';
+			languages
+				.find(({ code }) => code === languageCode)
+				?.get('displayName') || strings.LANGUAGE;
 		return (
 			<div className='currency-dropdown'>
-				<span>
+				<LSpan>
 					{languageText} / {currencyText}
-				</span>
+				</LSpan>
 				<ChevronDown />
 			</div>
 		);
@@ -522,7 +524,7 @@ HeaderElements.propTypes = {
 	categoriesList: PropTypes.object,
 	location: PropTypes.object,
 	superCategories: PropTypes.object,
-	languageMap: PropTypes.object,
+	languages: PropTypes.array,
 	citiesMap: PropTypes.object,
 	host: PropTypes.string.isRequired,
 	showDownloadHeadoutApp: PropTypes.bool.isRequired,
@@ -575,7 +577,7 @@ const mapStateToProps = (state, ownProps) => {
 			: HEADOUT_SUPPORT_LINE,
 		fetchingStatus: getFetchingStatus(state),
 		categoriesList: categories,
-		languageMap: getLanguageMap(state),
+		languages: getLanguages(state),
 		citiesMap: getCitiesMap(state),
 		host: getHost(state),
 		landingUrl: getUserLandingUrl(state),

@@ -796,15 +796,8 @@ export const ZH_HANS = {
 	DS_SUBTITLE:
 		'下载我们的手机应用，获取更轻松快捷的信息。\n我们可以立即给您发送下载链接！',
 
-	// Language/Currency Navigation Bar Dropdown
-	NBD_MENU: {
-		LANGUAGE: {
-			TITLE: '语言',
-		},
-		CURRENCY: {
-			TITLE: '货币',
-		},
-	},
+	LANGUAGE: '语言',
+	CURRENCY: '货币',
 
 	// Search Bar
 	SEARCH_BAR: {

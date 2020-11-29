@@ -826,15 +826,8 @@ export const JA = {
 	DS_SUBTITLE:
 		'アプリをダウンロードして、より簡単で迅速にチェックアウトできます。 nダウンロードリンクを送信して、すぐに開始できます',
 
-	// Language/Currency Navigation Bar Dropdown
-	NBD_MENU: {
-		LANGUAGE: {
-			TITLE: '言語',
-		},
-		CURRENCY: {
-			TITLE: '通貨',
-		},
-	},
+	LANGUAGE: '言語',
+	CURRENCY: '通貨',
 
 	// Search Bar
 	SEARCH_BAR: {

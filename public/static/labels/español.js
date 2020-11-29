@@ -890,15 +890,8 @@ export const ES = {
 			'Descarga nuestra aplicación móvil para una compra más fácil y rápida.\n¡Podemos enviarte el enlace de descarga para empezar de inmediato!',
 	},
 
-	// Language/Currency Navigation Bar Dropdown
-	NBD_MENU: {
-		LANGUAGE: {
-			TITLE: 'Idioma',
-		},
-		CURRENCY: {
-			TITLE: 'Monedas',
-		},
-	},
+	LANGUAGE: 'Idioma',
+	CURRENCY: 'Monedas',
 
 	// Search Bar
 	SEARCH_BAR: {

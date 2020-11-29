@@ -782,15 +782,8 @@ export const ZH_HANT = {
 	DS_SUBTITLE:
 		'下載我們的手機應用，獲取更輕鬆快捷的信息。\n我們可以立即给您發送下載鏈接！',
 
-	// Language/Currency Navigation Bar Dropdown
-	NBD_MENU: {
-		LANGUAGE: {
-			TITLE: '語言',
-		},
-		CURRENCY: {
-			TITLE: '貨幣',
-		},
-	},
+	LANGUAGE: '語言',
+	CURRENCY: '貨幣',
 
 	// Search Bar
 	SEARCH_BAR: {

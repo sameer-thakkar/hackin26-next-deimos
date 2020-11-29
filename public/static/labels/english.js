@@ -881,15 +881,8 @@ export const EN = {
 			'Download our mobile app for easier & faster checkout.\nWe can send you the download link to get started right away!',
 	},
 
-	// Language/Currency Navigation Bar Dropdown
-	NBD_MENU: {
-		LANGUAGE: {
-			TITLE: 'Language',
-		},
-		CURRENCY: {
-			TITLE: 'Currency',
-		},
-	},
+	LANGUAGE: 'Language',
+	CURRENCY: 'Currency',
 
 	// Search Bar
 	SEARCH_BAR: {

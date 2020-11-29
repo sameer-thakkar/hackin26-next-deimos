@@ -891,15 +891,8 @@ export const IT = {
 			'Scarica la nostra applicazione mobile per effettuare prenotazioni in modo semplice e veloce.\nTi possiamo inviare il link per il download subito, così potrai cominciare a navigare le offerte in pochi minuti!',
 	},
 
-	// Language/Currency Navigation Bar Dropdown
-	NBD_MENU: {
-		LANGUAGE: {
-			TITLE: 'Lingua',
-		},
-		CURRENCY: {
-			TITLE: 'Valuta',
-		},
-	},
+	LANGUAGE: 'Lingua',
+	CURRENCY: 'Valuta',
 
 	// Search Bar
 	SEARCH_BAR: {

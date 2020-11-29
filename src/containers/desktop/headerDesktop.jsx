@@ -13,7 +13,7 @@ import {
 	getCurrentPage,
 	getDomainConfig,
 	getHost,
-	getLanguageMap,
+	getLanguages,
 	getUserLandingUrl,
 } from 'Utils/stateUtils';
 import { Container, ContainerItem, Link } from '@headout/aer';
@@ -58,20 +58,22 @@ class HeaderElements extends React.Component {
 			languageCode,
 			citiesMap,
 			currentCityCode,
-			languageMap,
+			languages,
 		} = this.props;
-		if (!citiesMap || !languageMap) return null;
+		if (!citiesMap || !languages) return null;
 		const currencyText =
 			currencyCode ||
 			citiesMap.getIn([currentCityCode, 'country', 'currency', 'code']) ||
 			'USD';
 		const languageText =
-			languageMap.getIn([languageCode, 'displayName']) || 'Language';
+			languages
+				.find(({ code }) => code === languageCode)
+				?.get('displayName') || strings.LANGUAGE;
 		return (
 			<div className='currency-dropdown'>
-				<span>
+				<LSpan>
 					{languageText} / {currencyText}
-				</span>
+				</LSpan>
 				<ChevronDown />
 			</div>
 		);
@@ -246,7 +248,7 @@ const mapStateToProps = (state, ownProps) => {
 		showDownloadHeadoutApp: getDomainConfig(state, [
 			'showDownloadHeadoutApp',
 		]),
-		languageMap: getLanguageMap(state),
+		languages: getLanguages(state),
 		citiesMap: getCitiesMap(state),
 		languageCode: getCurrentLanguageCode(state),
 		currencyCode: getCurrentCurrency(state),
