@@ -17,7 +17,8 @@ class LanguageSelectorElements extends React.PureComponent {
 	getAllLanguages() {
 		const { languages, paramLang } = this.props;
 		const currentLanguageCode = paramLang || 'en';
-		return languages.map(({ code, displayName }) => {
+		return languages.map(language => {
+			const { code, displayName } = language;
 			const current = currentLanguageCode === code;
 			const url = this.getLanguageUrl(paramLang, code);
 			return (
