@@ -42,7 +42,7 @@ PurchaseAndGiftCredits.getInitialProps = async ({ store, req, query }) => {
 	const getMetaDescription = () =>
 		"Buy an incredible gift of an experience for yourself or your loved ones with Headout credits. Move over flowers and gadgets, it's time for a gift that matters.";
 	const getCanonicalUrl = () => `${getBaseUrl()}/buy-gift-credits`;
-	const isNoIndex = () => true;
+	const isNoIndex = () => false;
 	return {
 		lang,
 		helmetFunctions: {
