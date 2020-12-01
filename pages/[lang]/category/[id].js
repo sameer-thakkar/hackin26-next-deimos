@@ -138,6 +138,7 @@ CategoryPage.getInitialProps = async ({
 				`${correctLangUrl}${
 					hasQueryString ? '?' + correctQueryString : ''
 				}`,
+				301,
 			);
 		}
 	}
