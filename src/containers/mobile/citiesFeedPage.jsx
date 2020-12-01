@@ -39,7 +39,6 @@ import LinkBarList from 'Components/mobile/linkBarList';
 import SearchBox from 'Components/common/searchBox';
 import Heading from 'Components/common/heading';
 import ExpandedCategory from 'Components/mobile/expandedCategory';
-import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import EmergencyBanner from 'Components/common/emergencyBanner';
 import Conditional from 'Components/common/conditional';
@@ -67,7 +66,7 @@ const TopCitiesContainer = styled.div`
 const StyledHeading = styled.div`
 	padding: 0 1.6em;
 	margin-bottom: 1.6em;
-	h1 {
+	h2 {
 		font-size: 1.6em;
 		font-family: ${fonts.GRAPHIK};
 		font-weight: ${fonts.FONT_WEIGHT.SEMI_BOLD};
@@ -221,14 +220,14 @@ class CitiesPageElements extends React.Component {
 						}
 						className='feed-elements-heading'
 					>
-						<LH1>
+						<LH2>
 							{strings.formatString(
 								isDigitalExperienceCity
 									? strings.CTP_CFP_BESTSELLERS.title
 									: strings.CTP_CFP_TOP_EXP_IN_CITY.title,
 								cityDisplayName,
 							)}
-						</LH1>
+						</LH2>
 					</Heading>
 					<ProductCardGrid
 						productIds={trendingProductIds}
@@ -288,7 +287,7 @@ class CitiesPageElements extends React.Component {
 				</div>
 				<TopCitiesContainer className='feed-container'>
 					<StyledHeading>
-						<LH1>{strings.HOME_PAGE.CITIES_HEADING}</LH1>
+						<LH2>{strings.HOME_PAGE.CITIES_HEADING}</LH2>
 					</StyledHeading>
 					<HorizontalCityCardList
 						paramLang={paramLang}

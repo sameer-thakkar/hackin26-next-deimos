@@ -11,7 +11,7 @@ import Banner from 'Models/banner';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import PageLoader from 'Components/common/pageLoader';
 import Heading from 'Components/common/heading';
-import LH1 from 'Components/common/localizedTags/localizedHeading1';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import ProductCardGrid from 'Components/mobile/productCardGrid';
 import CategoryCardList from 'Components/mobile/categoryCardList';
 import EmergencyBanner from 'Components/common/emergencyBanner';
@@ -120,7 +120,7 @@ class HomePage extends React.Component {
 				</div>
 				<div className='feed-container no-top-padding'>
 					<StyledHeading>
-						<LH1>{strings.HOME_PAGE.CITIES_HEADING}</LH1>
+						<LH2>{strings.HOME_PAGE.CITIES_HEADING}</LH2>
 					</StyledHeading>
 					<HorizontalCityCardList
 						paramLang={paramLang}
@@ -146,7 +146,7 @@ class HomePage extends React.Component {
 						headingDesc={strings.CTP_CFP_HEADOUT_PICKS.description}
 						className='feed-elements-heading'
 					>
-						<LH1>{strings.CTP_CFP_HEADOUT_PICKS.title}</LH1>
+						<LH2>{strings.CTP_CFP_HEADOUT_PICKS.title}</LH2>
 					</Heading>
 					<ProductCardGrid
 						productIds={bestSellerProductIds}
@@ -168,7 +168,7 @@ class HomePage extends React.Component {
 						headingDesc={strings.CTP_CFP_COLLECTIONS.description}
 						className='feed-elements-heading'
 					>
-						<LH1>{strings.CTP_CFP_COLLECTIONS.title}</LH1>
+						<LH2>{strings.CTP_CFP_COLLECTIONS.title}</LH2>
 					</Heading>
 					<CategoryCardList
 						paramLang={paramLang}

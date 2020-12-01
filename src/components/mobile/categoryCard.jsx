@@ -56,7 +56,7 @@ class CategoryCard extends React.Component {
 							<div className='category-content-wrapper'>
 								{this.svg}
 								<div className='category-title'>
-									<h2 className='title-text'>{titleText}</h2>
+									<h3 className='title-text'>{titleText}</h3>
 								</div>
 								{cityName && showCityName ? (
 									<div className='category-cityName'>

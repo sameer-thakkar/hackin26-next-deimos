@@ -48,6 +48,7 @@ import withAmp from 'HOC/withAmp';
 import SafeBanner from 'Components/common/safeBanner';
 import Conditional from 'Components/common/conditional';
 import CategoryLongForm from 'Components/common/categoryLongForm';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
 
 export class SuperCategoryPageElements extends React.Component {
 	static propTypes = {
@@ -247,9 +248,9 @@ export class SuperCategoryPageElements extends React.Component {
 								headingDesc='Browse our most popular experiences now'
 								className='feed-elements-heading'
 							>
-								<span className='section-heading-text'>
+								<LH2 className='section-heading-text'>
 									{'Bestsellers'}
-								</span>
+								</LH2>
 							</Heading>
 							<ProductCardGrid
 								productIds={productIds.slice(0, 12)}

@@ -8,7 +8,7 @@ import LSpan from './localizedTags/localizedSpan';
 import colors from 'Static/typography/colors';
 
 const StyledRibbon = styled.div`
-	padding: 0.8em;
+	padding: 0.46em 0.8em;
 	background: ${colors.WHITE};
 	font-family: 500;
 	position: absolute;
