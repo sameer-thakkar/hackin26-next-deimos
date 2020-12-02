@@ -30,6 +30,7 @@ import colors from 'Static/typography/colors';
 import withAmp from 'HOC/withAmp';
 import { PRODUCT_CARD_TYPES } from 'Constants/constants';
 import LSpan from './localizedTags/localizedSpan';
+import fonts from 'Static/typography/fonts';
 
 export const ProductCard = styled.div`
 	position: relative;
@@ -107,7 +108,7 @@ const ProductContent = styled.div`
 
 const L2Booster = styled.div`
 	grid-area: tour-l2booster;
-	font-family: Avenir;
+	font-family: ${fonts.AVENIR};
 	font-style: normal;
 	font-weight: 500;
 	font-size: 1.2em;
@@ -123,9 +124,10 @@ const L2Booster = styled.div`
 
 const ProductTitle = styled.h3`
 	grid-area: tour-name;
-	font-family: Avenir;
+	font-family: ${fonts.AVENIR};
 	font-style: normal;
 	font-weight: 500;
+	color: ${colors.GREY[44]};
 	font-size: 1.6em !important;
 	line-height: 1.25 !important;
 `;
@@ -135,15 +137,16 @@ const ProductRatingContainer = styled.div`
 	justify-self: right;
 	display: flex;
 	span {
-		font-family: Avenir;
+		font-family: ${fonts.AVENIR};
 		font-style: normal;
 		font-weight: 500;
-		font-size: 1.2rem;
-		line-height: 1rem;
+		font-size: 1.2em;
+		line-height: 0.9em;
 	}
 	svg {
-		height: 0.9em;
+		height: 0.856em;
 		width: 0.9em;
+		margin-left: 0.4em;
 		fill: ${colors.JOY_MUSTARD};
 	}
 `;
@@ -152,20 +155,16 @@ const Ratings = styled.div`
 	display: grid;
 	grid-template-columns: auto auto;
 	grid-column-gap: 0.4em;
-	align-items: start;
 	.product-rating {
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
-		display: grid;
-		grid-template-columns: auto auto;
-		grid-column-gap: 0.4em;
+		display: flex;
 		color: ${colors.JOY_MUSTARD};
-		align-items: start;
 	}
 `;
 
 const Reviews = styled.div`
-	font-family: Avenir;
+	font-family: ${fonts.AVENIR};
 	font-style: normal;
 	font-weight: normal;
 	letter-spacing: 0.05em;
@@ -177,12 +176,13 @@ const Reviews = styled.div`
 
 const L3Booster = styled.div`
 	grid-area: tour-l3booster;
-	font-family: Avenir;
+	font-family: ${fonts.AVENIR};
 	font-style: normal;
 	font-weight: 500;
 	font-size: 1.2em;
 	line-height: 1;
 	margin-top: 0.2em;
+	text-transform: capitalize;
 	color: ${colors.OCEAN_BLUE};
 `;
 
@@ -345,7 +345,9 @@ class ProductCardComponentElements extends React.Component {
 								<Conditional if={promotionLabel}>
 									<L3Booster>
 										{truncateWithEllipsis({
-											text: promotionLabel || '',
+											text:
+												promotionLabel?.toLowerCase() ||
+												'',
 											limit: fullWidthCard ? 50 : 30,
 										})}
 									</L3Booster>

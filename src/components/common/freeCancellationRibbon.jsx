@@ -8,7 +8,7 @@ import fonts from 'Static/typography/fonts';
 
 const CancellationRibbon = styled.div`
 	position: absolute;
-	top: 0.8em;
+	top: 0.91666em;
 	left: 0.8em;
 	display: flex;
 	align-self: center;
@@ -17,12 +17,14 @@ const CancellationRibbon = styled.div`
 	font-style: normal;
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	font-size: 1.2em;
-	text-transform: uppercase;
-	line-height: 0.9;
-	padding: 0.46em 0.8em;
+	line-height: 1.166666em;
+	padding: 0.3333em 0.66666em;
 	border-radius: 0.2em;
 	color: ${colors.GREY['44']};
 	z-index: 10;
+	@media (max-width: 768px) {
+		line-height: 1em;
+	}
 `;
 
 const FreeCancellationRibbon = ({ hasFreeCancellation }) => (
