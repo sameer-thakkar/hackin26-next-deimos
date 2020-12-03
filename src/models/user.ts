@@ -4,7 +4,7 @@ import MarkupDetails from './markupDetails';
 
 export enum ProfileType {
 	CUSTOMER = 'CUSTOMER',
-	AFFILIATE = 'AFFILIATE',
+	DISTRIBUTION_PARTNER = 'DISTRIBUTION_PARTNER',
 	ANONYMOUS = 'ANONYMOUS',
 }
 

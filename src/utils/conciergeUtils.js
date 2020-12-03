@@ -9,7 +9,8 @@ import { getTour } from './pricingUtils';
 import { ProfileType } from 'Models/user';
 
 export const isAffiliate = cookies =>
-	cookies && cookies.get(COOKIE.USER_PROFILE_TYPE) === ProfileType.AFFILIATE;
+	cookies &&
+	cookies.get(COOKIE.USER_PROFILE_TYPE) === ProfileType.DISTRIBUTION_PARTNER;
 
 /**
  * @param pricing

@@ -46,7 +46,7 @@ export const getApiBaseUrl = () => {
 };
 
 export const getApiCDNBaseUrl = ({ state = new Map() }) => {
-	if (getUserProfileType(state) === ProfileType.AFFILIATE) {
+	if (getUserProfileType(state) === ProfileType.DISTRIBUTION_PARTNER) {
 		return getApiBaseUrl();
 	}
 	return process.env.NEXT_PUBLIC_API_CDN_BASE_URL;

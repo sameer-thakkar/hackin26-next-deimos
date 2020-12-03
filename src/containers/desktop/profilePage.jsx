@@ -215,7 +215,7 @@ class ProfilePageElements extends React.Component {
 									</div>
 								</div>
 							</Link>
-							{userProfileType === 'AFFILIATE' &&
+							{userProfileType === 'DISTRIBUTION_PARTNER' &&
 							affiliateDetails.get('markUpEnabled') === true ? (
 								<div
 									className={
@@ -245,7 +245,7 @@ class ProfilePageElements extends React.Component {
 									</div>
 								</div>
 							) : null}
-							{userProfileType === 'AFFILIATE' ? (
+							{userProfileType === 'DISTRIBUTION_PARTNER' ? (
 								<div
 									className={
 										activeTab ===

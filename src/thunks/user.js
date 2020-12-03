@@ -27,13 +27,18 @@ import { identifyUser, sendUserVariablesToDataLayer } from 'Utils/analytics';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 const setUserProfileTypeCookie = ({ userProfileType, context = {} }) => {
-	if (userProfileType === ProfileType.AFFILIATE) {
-		Cookies.set(context, COOKIE.USER_PROFILE_TYPE, ProfileType.AFFILIATE, {
-			httpOnly: false,
-			maxAge: 1 * TIME.SECONDS_IN_YEARS,
-			path: '/',
-			secure: true,
-		});
+	if (userProfileType === ProfileType.DISTRIBUTION_PARTNER) {
+		Cookies.set(
+			context,
+			COOKIE.USER_PROFILE_TYPE,
+			ProfileType.DISTRIBUTION_PARTNER,
+			{
+				httpOnly: false,
+				maxAge: 1 * TIME.SECONDS_IN_YEARS,
+				path: '/',
+				secure: true,
+			},
+		);
 	} else {
 		Cookies.set(context, COOKIE.USER_PROFILE_TYPE, ProfileType.CUSTOMER, {
 			httpOnly: false,
@@ -282,7 +287,10 @@ export const signOut = () => (dispatch, getState) => {
 			dispatch(deleteUserDetails());
 		})
 		.then(() => {
-			if (getUserProfileType(getState()) === ProfileType.AFFILIATE) {
+			if (
+				getUserProfileType(getState()) ===
+				ProfileType.DISTRIBUTION_PARTNER
+			) {
 				window.location = getBaseUrl();
 			}
 		})
