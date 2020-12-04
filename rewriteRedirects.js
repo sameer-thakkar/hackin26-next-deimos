@@ -64,12 +64,8 @@ const externalRewrites = [
 		destination: 'https://travel-tracker.netlify.app/:country/',
 	},
 	{
-		source: '/distribution-partner/',
-		destination: 'https://partner.headout.com/distribution-partner',
-	},
-	{
-		source: '/affiliate-partner/',
-		destination: 'https://partner.headout.com/affiliate-partner',
+		source: '/partner/:path*',
+		destination: 'https://partner.headout.com/:path*',
 	},
 ];
 
