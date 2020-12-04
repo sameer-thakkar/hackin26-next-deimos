@@ -63,9 +63,19 @@ const externalRewrites = [
 		source: '/covid-travel-restrictions/:country/',
 		destination: 'https://travel-tracker.netlify.app/:country/',
 	},
+	// Intentionally skipped adding trailing slash to destination, as it was causing api routes to be 404 on partners page.
+	// netlify at the time didnt honor nextjs, trailing slash config.
 	{
-		source: '/partner/:path*',
-		destination: 'https://partner.headout.com/:path*',
+		source: '/partner/',
+		destination: 'https://affiliate-tools.netlify.app',
+	},
+	{
+		source: '/partner/:path*(/)?',
+		destination: 'https://affiliate-tools.netlify.app/:path*',
+	},
+	{
+		source: '/partner/:slug(/)?',
+		destination: 'https://affiliate-tools.netlify.app/:slug',
 	},
 ];
 
