@@ -3,7 +3,7 @@
 	function price(tgid) {
 		var elementSelector = 'span.price' + '_' + tgid;
 		var getURL = 'https://api.headout.com/api/v5/tour-group/get/' + tgid;
-		jQuery.get(getURL, function (data) {
+		jQuery.get(getURL, function(data) {
 			var curPrice =
 				data.currency.localSymbol +
 				Math.floor(data.listingPrice.finalPrice);
@@ -17,7 +17,7 @@
 		var elementSelector = '.price' + '_' + tgid + '_' + tid;
 		var getURL =
 			'https://api.headout.com/api/v5/tour-group/inventory/get/' + tgid;
-		jQuery.get(getURL, function (data) {
+		jQuery.get(getURL, function(data) {
 			var inventoryList = data.inventoryList;
 			var tourDetails = inventoryList.find(
 				inventoryList => inventoryList.tourId === tid,
@@ -37,7 +37,7 @@
 			'.price' + '_' + tgid + '_' + tid + '_' + personType;
 		var getURL =
 			'https://api.headout.com/api/v5/tour-group/inventory/get/' + tgid;
-		jQuery.get(getURL, function (data) {
+		jQuery.get(getURL, function(data) {
 			var inventoryList = data.inventoryList;
 			var tourDetails = inventoryList.find(
 				inventoryList => inventoryList.tourId === tid,
@@ -70,7 +70,7 @@
 		}
 	}
 
-	document.addEventListener('DOMContentLoaded', function () {
+	document.addEventListener('DOMContentLoaded', function() {
 		if (typeof tgids != 'undefined' && tgids.length >= 1) {
 			iterateTGID(tgids);
 		}
@@ -82,7 +82,7 @@
 		}
 	});
 
-	var tgids = [6111, 4292, 4444, 6232];
+	var tgids = [1866, 2545, 1864, 3022, 9705, 2565];
 </script>
 <style>
 	.prev-nav {
@@ -155,9 +155,9 @@
 		height: 100%;
 		width: 100%;
 		background-color: #000000;
-		background-image: url('https://cdn-imgix-open.headout.com/ski-dubai/ski1.jpg?auto=compress&fm=pjpg&h=1800&crop=faces&q=60');
+		background-image: url('https://cdn-imgix-open.headout.com/burj/burj1.jpg?auto=compress&fm=pjpg&w=1800&crop=faces&q=60');
 		background-repeat: no-repeat;
-		background-position-y: bottom;
+		background-position-y: center;
 		background-attachment: fixed;
 		background-size: cover;
 		position: absolute;
@@ -171,7 +171,7 @@
 		height: 100%;
 		width: 100%;
 		background-color: #000000;
-		background-image: url('https://cdn-imgix-open.headout.com/ski-dubai/ski2.jpg?auto=compress&fm=pjpg&h=1800&crop=faces&q=60');
+		background-image: url('https://cdn-imgix-open.headout.com/burj/burj2.jpg?auto=compress&fm=pjpg&w=1800&crop=faces&q=60');
 		background-repeat: no-repeat;
 		background-position-y: bottom;
 		background-attachment: fixed;
@@ -300,13 +300,15 @@
 		}
 
 		.banner-1 {
+			background-image: url('https://cdn-imgix-open.headout.com/burj/burj4.jpg?auto=compress&fm=pjpg&h=1000&crop=faces&q=60');
 			background-size: cover !important;
-			background-position: 20% !important;
+			background-position: 40% !important;
 		}
 
 		.banner-2 {
+			background-image: url('https://cdn-imgix-open.headout.com/burj/burj6.jpg?auto=compress&fm=pjpg&h=1000&crop=faces&q=60');
 			background-size: cover !important;
-			background-position: 10% !important;
+			background-position: 48% !important;
 		}
 
 		.caption-1 {
@@ -375,24 +377,11 @@
 		id="prevnav"
 		onclick="prevBanner()"
 		class="prev-nav"
-		style="
-			position: absolute;
-			height: 100%;
-			width: 8%;
-			font-size: 40px;
-			color: #ffffff;
-			padding-left: 50px;
-			z-index: 2;
-		"
+		style="position: absolute; height: 100%;  width: 8%; font-size: 40px; color: #ffffff; padding-left: 50px; z-index: 2;"
 	>
 		<div
 			class="prev-arrow"
-			style="
-				top: 50%;
-				transform: translateY(-50%);
-				position: absolute;
-				opacity: 1;
-			"
+			style="top: 50%; transform: translateY(-50%); position: absolute; opacity: 1;"
 		>
 			&#10094;
 		</div>
@@ -402,25 +391,11 @@
 		id="nextnav"
 		onclick="nextBanner()"
 		class="next-nav"
-		style="
-			position: absolute;
-			height: 100%;
-			width: 8%;
-			right: 0;
-			font-size: 40px;
-			color: #ffffff;
-			z-index: 2;
-		"
+		style="position: absolute; height: 100%;  width: 8%; right: 0; font-size: 40px; color: #ffffff; z-index: 2;"
 	>
 		<div
 			class="next-arrow"
-			style="
-				top: 50%;
-				transform: translateY(-50%);
-				right: 10%;
-				position: absolute;
-				opacity: 1;
-			"
+			style="top: 50%; transform: translateY(-50%); right: 10%; position: absolute; opacity: 1;"
 		>
 			&#10095;
 		</div>
@@ -432,7 +407,7 @@
 	</div>
 
 	<div id="caption2" class="caption-2">
-		Book Tickets to Ski Dubai
+		Buy tickets to the Burj Khalifa
 	</div>
 
 	<a href="#select-tickets">
@@ -594,7 +569,7 @@
 	}
 
 	function autoSlide() {
-		setInterval(function () {
+		setInterval(function() {
 			if (shiftcount === 0) {
 				slideTo(2);
 			} else if (shiftcount === 1) {
@@ -1121,16 +1096,290 @@
 			<div class="inner-container">
 				<div class="product-header">
 					<div class="product-name">
-						Ski Dubai: Polar Pass - Access to Park & Rides
+						Burj Khalifa: At the Top (Level 124 & 125)
 					</div>
 					<div class="product-details">
 						<div class="product-tags">
 							<ul>
 								<li>
-									All Day Access
+									Last Minute Availability
 								</li>
 								<li>
-									Unlimited Rides
+									Flexible Cancellation
+								</li>
+								<li>
+									Bestseller
+								</li>
+							</ul>
+						</div>
+						<div class="product-price">
+							<span class="price_1866">
+								<span class="dot"></span>
+								<span class="dot"></span>
+								<span class="dot"></span>
+							</span>
+						</div>
+					</div>
+				</div>
+				<div class="product-body" onclick="toggleContent(this)">
+					<div class="product-description">
+						<ul>
+							<li>
+								Gain entry to the tallest building in the world,
+								the Burj Khalifa, one of the most iconic
+								attractions in Dubai.
+							</li>
+							<li>
+								Make your way to the 124th floor of the Burj in
+								the super fast elevators while you watch an
+								incredible multimedia presentation on Dubai's
+								history and the Burj's provenance.
+							</li>
+							<li>
+								Look out at the sprawling metropolis around the
+								Burj from the observation deck which offers 360
+								degree, panoramic views of the city and the
+								Arabian Gulf.
+							</li>
+							<li>
+								Please note that the Burj Khalifa has a strict
+								cancellation policy and all cancellations,
+								amendments and alterations must be made 96 hours
+								in advance of the time slot you book.
+							</li>
+						</ul>
+					</div>
+
+					<div class="toggle-trigger">
+						+ Read More
+					</div>
+				</div>
+			</div>
+
+			<div class="cta-wrapper">
+				<a
+					href="/tour/1866?experiment=landing_page&group=treatment"
+					target="_blank"
+				>
+					<div class="border-button">
+						Learn More
+					</div>
+				</a>
+				<a
+					href="/book/1866?experiment=landing_page&group=treatment"
+					target="_blank"
+				>
+					<div class="solid-button">
+						Book Now
+					</div>
+				</a>
+			</div>
+		</div>
+	</div>
+
+	<div class="product">
+		<div class="booster">Bestseller</div>
+		<div class="main-container">
+			<div class="inner-container">
+				<div class="product-header">
+					<div class="product-name">
+						Dubai Aquarium & Underwater Zoo + Burj Khalifa Combo
+					</div>
+					<div class="product-details">
+						<div class="product-tags">
+							<ul>
+								<li>
+									Super Saver Combo
+								</li>
+								<li>
+									Best of Dubai
+								</li>
+								<li>
+									Recommended
+								</li>
+							</ul>
+						</div>
+						<div class="product-price">
+							<span class="price_2545">
+								<span class="dot"></span>
+								<span class="dot"></span>
+								<span class="dot"></span>
+							</span>
+						</div>
+					</div>
+				</div>
+				<div class="product-body" onclick="toggleContent(this)">
+					<div class="product-description">
+						<ul>
+							<li>
+								Take advantage of this combo that allows you to
+								visit two of the most popular attractions in the
+								city at discounted prices, both conveniently
+								located at the Dubai Mall.
+							</li>
+							<li>
+								Head up to the 124th and 125th floor of the
+								famed Burj Khalifa in the world's fastest
+								elevator.
+							</li>
+							<li>
+								Gaze out at the golden sands of the Dubai desert
+								and the azure waters of the Arabian gulf along
+								with the rest of the city from the Burj's 360
+								degree observation deck.
+							</li>
+							<li>
+								Afterward, make your way to the aquatic
+								wonderland that is the Dubai Aquarium and
+								Underwater Zoo.
+							</li>
+							<li>
+								Walk around the different zones of the Aquarum
+								and Underwater Zoo so you can marvel at the over
+								30,000 different species of marine life housed
+								here.
+							</li>
+							<li>
+								All cancellations, amendments and alterations to
+								this combo must be made 96 hours in advance for
+								a full refund.
+							</li>
+						</ul>
+					</div>
+
+					<div class="toggle-trigger">
+						+ Read More
+					</div>
+				</div>
+			</div>
+
+			<div class="cta-wrapper">
+				<a
+					href="/tour/2545?experiment=landing_page&group=treatment"
+					target="_blank"
+				>
+					<div class="border-button">
+						Learn More
+					</div>
+				</a>
+				<a
+					href="/book/2545?experiment=landing_page&group=treatment"
+					target="_blank"
+				>
+					<div class="solid-button">
+						Book Now
+					</div>
+				</a>
+			</div>
+		</div>
+	</div>
+
+	<div class="product">
+		<div class="main-container">
+			<div class="inner-container">
+				<div class="product-header">
+					<div class="product-name">
+						Burj Khalifa: At the Top Sky with Coffee & Introductory
+						Tour (Level 124 & 148)
+					</div>
+					<div class="product-details">
+						<div class="product-tags">
+							<ul>
+								<li>
+									Skip the Line
+								</li>
+								<li>
+									Introductory Tour
+								</li>
+								<li>
+									Coffee & Arabic Dates
+								</li>
+							</ul>
+						</div>
+						<div class="product-price">
+							<span class="price_1864">
+								<span class="dot"></span>
+								<span class="dot"></span>
+								<span class="dot"></span>
+							</span>
+						</div>
+					</div>
+				</div>
+				<div class="product-body" onclick="toggleContent(this)">
+					<div class="product-description">
+						<ul>
+							<li>
+								Enjoy priority access into the Burj Khalifa, the
+								crown jewel of Dubai, with these skip the line
+								tickets.
+							</li>
+							<li>
+								Visit the the 148th floor of the tallest
+								building in the world and be greeted by a
+								refreshing cup of coffee and Arabic dates.
+							</li>
+							<li>
+								Get an introductory tour from one of the Guest
+								Ambassadors before making your way to the
+								terrace, from where you can take in unparalleled
+								views of the city.
+							</li>
+							<li>
+								Head down to the Observation Deck on the 125th
+								and 124th floor and marvel at the cityscape for
+								as long as you'd like.
+							</li>
+							<li>
+								Please note that the Burj Khalifa has a strict
+								cancellation policy and all cancellations,
+								amendments and alterations must be made 96 hours
+								in advance of the time slot you book.
+							</li>
+						</ul>
+					</div>
+
+					<div class="toggle-trigger">
+						+ Read More
+					</div>
+				</div>
+			</div>
+
+			<div class="cta-wrapper">
+				<a
+					href="/tour/1864?experiment=landing_page&group=treatment"
+					target="_blank"
+				>
+					<div class="border-button">
+						Learn More
+					</div>
+				</a>
+				<a
+					href="/book/1864?experiment=landing_page&group=treatment"
+					target="_blank"
+				>
+					<div class="solid-button">
+						Book Now
+					</div>
+				</a>
+			</div>
+		</div>
+	</div>
+	<div class="product">
+		<div class="main-container">
+			<div class="inner-container">
+				<div class="product-header">
+					<div class="product-name">
+						Burj Khalifa: At the Top Fast Track Access (Level 124 &
+						125)
+					</div>
+					<div class="product-details">
+						<div class="product-tags">
+							<ul>
+								<li>
+									Fast Track Access
+								</li>
+								<li>
+									Highly Rated
 								</li>
 								<li>
 									Instant Confirmation
@@ -1138,7 +1387,7 @@
 							</ul>
 						</div>
 						<div class="product-price">
-							<span class="price_6111">
+							<span class="price_2565">
 								<span class="dot"></span>
 								<span class="dot"></span>
 								<span class="dot"></span>
@@ -1150,18 +1399,28 @@
 					<div class="product-description">
 						<ul>
 							<li>
-								Get unlimited access to the Snow Park and one
-								ride each on the Mountain Thriller and
-								Chairlift.
+								Gain convenient skip the line access into the
+								famous Burj Khalifa with your fast track access
+								tickets and head straight to the fastest
+								elevator in the world.
 							</li>
 							<li>
-								Take multiple rides on the Giant Snowball/Zorb
-								Ride, Snow Bumpers, and Tubing and Tobbagan runs
-								down the slopes.
+								Zoom up to the 124th and 125th floor of the
+								world's tallest building while you watch a
+								presentation that gives you insight into the
+								city's history.
 							</li>
 							<li>
-								Watch the March of the Penguins, which takes
-								place multiple times in the day.
+								Gaze out in awe at extraordinary views of Dubai
+								from the 360 degree observation deck, an
+								experience that is sure to be the highlight of
+								your visit to the city.
+							</li>
+							<li>
+								Please note that the Burj Khalifa has a strict
+								cancellation policy and all cancellations,
+								amendments and alterations must be made 96 hours
+								in advance of the time slot you book.
 							</li>
 						</ul>
 					</div>
@@ -1174,7 +1433,7 @@
 
 			<div class="cta-wrapper">
 				<a
-					href="/tour/6111?experiment=landing_page&group=treatment"
+					href="/tour/2565?experiment=landing_page&group=treatment"
 					target="_blank"
 				>
 					<div class="border-button">
@@ -1182,7 +1441,92 @@
 					</div>
 				</a>
 				<a
-					href="/book/6111?experiment=landing_page&group=treatment"
+					href="/book/2565?experiment=landing_page&group=treatment"
+					target="_blank"
+				>
+					<div class="solid-button">
+						Book Now
+					</div>
+				</a>
+			</div>
+		</div>
+	</div>
+	<div class="product">
+		<div class="booster">Likely To Sell Out</div>
+		<div class="main-container">
+			<div class="inner-container">
+				<div class="product-header">
+					<div class="product-name">
+						Burj Khalifa + Pastry & Coffee At The Café
+					</div>
+					<div class="product-details">
+						<div class="product-tags">
+							<ul>
+								<li>
+									Value For Money
+								</li>
+								<li>
+									Coffee & Pastry
+								</li>
+								<li>
+									Mobile Tickets
+								</li>
+							</ul>
+						</div>
+						<div class="product-price">
+							<span class="price_3022">
+								<span class="dot"></span>
+								<span class="dot"></span>
+								<span class="dot"></span>
+							</span>
+						</div>
+					</div>
+				</div>
+				<div class="product-body" onclick="toggleContent(this)">
+					<div class="product-description">
+						<ul>
+							<li>
+								Enter the world famous Burj Khalifa and make
+								your way to the Cafe to enjoy hot coffee and the
+								pastry of the day.
+							</li>
+							<li>
+								Ascend to the 124th and 125th floors of the Burj
+								while find out fascinating facts about the city
+								as well as the development of the Burj Khalifa
+								itself.
+							</li>
+							<li>
+								Stay at the Observation deck for as long as
+								you'd like and look out at the horizon, a truly
+								breathtaking sight regardless of time of day.
+							</li>
+							<li>
+								Please note that the Burj Khalifa has a strict
+								cancellation policy and all cancellations,
+								amendments and alterations must be made 96 hours
+								in advance of the time slot you book.
+							</li>
+						</ul>
+					</div>
+
+					<div class="toggle-trigger">
+						+ Read More
+					</div>
+				</div>
+			</div>
+
+			<div class="cta-wrapper">
+				<a
+					href="/tour/3022?experiment=landing_page&group=treatment"
+					target="_blank"
+				>
+					<div class="border-button">
+						Learn More
+					</div>
+				</a>
+				<a
+					href="/book/3022?experiment=landing_page&group=treatment"
 					target="_blank"
 				>
 					<div class="solid-button">
@@ -1198,24 +1542,25 @@
 			<div class="inner-container">
 				<div class="product-header">
 					<div class="product-name">
-						Ski Dubai: Polar Express Pass
+						Burj Khalifa: At the Top Sunrise + Breakfast (Level 124
+						& 125)
 					</div>
 					<div class="product-details">
 						<div class="product-tags">
 							<ul>
 								<li>
-									All Day Access
+									Exclusive Experience
 								</li>
 								<li>
-									Unlimited Rides
+									Includes Breakfast
 								</li>
 								<li>
-									Additional Activity
+									Likely to Sell Out
 								</li>
 							</ul>
 						</div>
 						<div class="product-price">
-							<span class="price_4292">
+							<span class="price_9705">
 								<span class="dot"></span>
 								<span class="dot"></span>
 								<span class="dot"></span>
@@ -1227,17 +1572,27 @@
 					<div class="product-description">
 						<ul>
 							<li>
-								Get one ride each on the Mountain Thriller & the
-								Chairlift and multiple rides on the Giant
-								Snowball/Zorb Ride, Snow Bumpers, and tubing and
-								tobbagan runs.
+								Enjoy this unique opportunity to enjoy a quick
+								meal at the Burj Khalifa while admiring the
+								sunrise, an experience that is only offered by
+								the Burj authorities during winter months!
 							</li>
 							<li>
-								Along with unlimited access to the Snow Park,
-								you can choose one activity from Discovery
-								Skiing Session, Discovery Snowboarding Session,
-								Snow Bullet Ride (2 Runs), and a 40 min Penguin
-								Encounter.
+								Grab a cup of hot coffee and a pastry from a
+								selection created by Michelin starred chef
+								Jerome Legarde specifically for the Cafe.
+							</li>
+							<li>
+								Go up to the 124th and 125th floors of the Burj
+								in the super fast elevators and head to the
+								Observation Deck so you can admire the Dubai
+								skyline in the golden sunlight.
+							</li>
+							<li>
+								Please note that the Burj Khalifa has a strict
+								cancellation policy and all cancellations,
+								amendments and alterations must be made 96 hours
+								in advance of the time slot you book.
 							</li>
 						</ul>
 					</div>
@@ -1250,7 +1605,7 @@
 
 			<div class="cta-wrapper">
 				<a
-					href="/tour/4292?experiment=landing_page&group=treatment"
+					href="/tour/9705?experiment=landing_page&group=treatment"
 					target="_blank"
 				>
 					<div class="border-button">
@@ -1258,147 +1613,7 @@
 					</div>
 				</a>
 				<a
-					href="/book/4292?experiment=landing_page&group=treatment"
-					target="_blank"
-				>
-					<div class="solid-button">
-						Book Now
-					</div>
-				</a>
-			</div>
-		</div>
-	</div>
-
-	<div class="product">
-		<div class="main-container">
-			<div class="inner-container">
-				<div class="product-header">
-					<div class="product-name">
-						Ski Dubai: Penguin Pass (Meet the Penguins)
-					</div>
-					<div class="product-details">
-						<div class="product-tags">
-							<ul>
-								<li>
-									Penguin Encounter
-								</li>
-								<li>
-									Personal Interaction
-								</li>
-							</ul>
-						</div>
-						<div class="product-price">
-							<span class="price_4444">
-								<span class="dot"></span>
-								<span class="dot"></span>
-								<span class="dot"></span>
-							</span>
-						</div>
-					</div>
-				</div>
-				<div class="product-body" onclick="toggleContent(this)">
-					<div class="product-description">
-						<ul>
-							<li>
-								Encounter penguins in the middle of the Arabian
-								desert! Meet these majestic Antarctic birds in
-								the heart of the Mall of the Emirates.
-							</li>
-							<li>
-								Get an underwater view of the penguins.
-							</li>
-							<li>
-								Interact with the Gentoo and King Penguins.
-							</li>
-						</ul>
-					</div>
-
-					<div class="toggle-trigger">
-						+ Read More
-					</div>
-				</div>
-			</div>
-
-			<div class="cta-wrapper">
-				<a
-					href="/tour/4444?experiment=landing_page&group=treatment"
-					target="_blank"
-				>
-					<div class="border-button">
-						Learn More
-					</div>
-				</a>
-				<a
-					href="/book/4444?experiment=landing_page&group=treatment"
-					target="_blank"
-				>
-					<div class="solid-button">
-						Book Now
-					</div>
-				</a>
-			</div>
-		</div>
-	</div>
-	<div class="product">
-		<div class="main-container">
-			<div class="inner-container">
-				<div class="product-header">
-					<div class="product-name">
-						Ski Dubai: Snow Bullet Ride
-					</div>
-					<div class="product-details">
-						<div class="product-tags">
-							<ul>
-								<li>
-									Most Thrilling Ride at Ski Dubai
-								</li>
-							</ul>
-						</div>
-						<div class="product-price">
-							<span class="price_6232">
-								<span class="dot"></span>
-								<span class="dot"></span>
-								<span class="dot"></span>
-							</span>
-						</div>
-					</div>
-				</div>
-				<div class="product-body" onclick="toggleContent(this)">
-					<div class="product-description">
-						<ul>
-							<li>
-								This 150m long ride is Middle East's first and
-								only sub-zero zipline.
-							</li>
-							<li>
-								Feel the wind rush through your hair as you zoom
-								16m above the snow slopes.
-							</li>
-							<li>
-								With the option of two people going at once, you
-								can also choose to race your friends and family
-								on this ride!
-							</li>
-						</ul>
-					</div>
-
-					<div class="toggle-trigger">
-						+ Read More
-					</div>
-				</div>
-			</div>
-
-			<div class="cta-wrapper">
-				<a
-					href="/tour/6232?experiment=landing_page&group=treatment"
-					target="_blank"
-				>
-					<div class="border-button">
-						Learn More
-					</div>
-				</a>
-				<a
-					href="/book/6232?experiment=landing_page&group=treatment"
+					href="/book/9705?experiment=landing_page&group=treatment"
 					target="_blank"
 				>
 					<div class="solid-button">

@@ -36,7 +36,9 @@ export default class GroupSelection extends React.Component {
 		const { finalProfileGroups, currency } = this.props;
 		const originalPriceMap = this.getOriginalPriceMap();
 		const groupSizeAndPrices = finalProfileGroups
-			.map(({ people, price }) => {
+			.map(groupPriceItem => {
+				const people = groupPriceItem.get('people');
+				const price = groupPriceItem.get('price');
 				const cutPrice = originalPriceMap.get(people) || 0;
 				const hasDiscount = cutPrice > price;
 				return {

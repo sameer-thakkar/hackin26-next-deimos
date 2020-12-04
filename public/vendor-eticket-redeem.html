@@ -9,7 +9,7 @@
 		<link
 			rel="icon"
 			type="image/png"
-			href="/Static/favicons/favicon-32x32.png"
+			href="/static/favicons/favicon-32x32.png"
 			sizes="32x32"
 		/>
 		<link
@@ -18,7 +18,7 @@
 			integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u"
 			crossorigin="anonymous"
 		/>
-		<link rel="shortcut icon" href="/Static/favicons/favicon.ico" />
+		<link rel="shortcut icon" href="/static/favicons/favicon.ico" />
 		<style>
 			@font-face {
 				font-family: 'Graphik-Medium';
@@ -314,11 +314,11 @@
 			var bookingDetails = null;
 			var database = firebase.database();
 			$('.error-bar').hide();
-			$('.home-button').click(function () {
+			$('.home-button').click(function() {
 				window.location.href = '/etickets/validate';
 			});
 
-			$(document).ready(function () {
+			$(document).ready(function() {
 				$('.redeem-button').hide();
 				$('.home-button').hide();
 
@@ -332,10 +332,10 @@
 							window.location.hostname +
 							'/api/v1/voucher/eticket/validate/' +
 							code,
-						success: function (result) {
+						success: function(result) {
 							handleSuccess(result);
 						},
-						error: function (xhr, textStatus, errorThrown) {
+						error: function(xhr, textStatus, errorThrown) {
 							console.log(xhr, textStatus, errorThrown);
 							handleFailure(errorThrown);
 						},
@@ -347,7 +347,7 @@
 				bookingDetails = response;
 				var itineraryId = bookingDetails.bookingNumber;
 				fillDetailsInPage(bookingDetails);
-				checkFirebase(itineraryId, function (exists) {
+				checkFirebase(itineraryId, function(exists) {
 					if (exists) {
 						$('.error-bar').show();
 						$('.status').text(
@@ -360,9 +360,9 @@
 							'Check the details and click on redeem below',
 						);
 						$('.redeem-button').show();
-						$('.redeem-button').click(function () {
+						$('.redeem-button').click(function() {
 							if (bookingDetails != null) {
-								redeemCode(itineraryId, function () {
+								redeemCode(itineraryId, function() {
 									$('.status').text('Successfully redeemed.');
 									$('.redeem-button').hide();
 									$('.home-button').show();
@@ -388,7 +388,7 @@
 					.database()
 					.ref('/' + getDBKey() + '/' + code)
 					.once('value')
-					.then(function (snapshot) {
+					.then(function(snapshot) {
 						var val = snapshot.val();
 						if (val != null) {
 							onSuccess(val.redeemed);
@@ -407,7 +407,7 @@
 						redeemed: true,
 						timestamp: new Date().toISOString(),
 					})
-					.then(function () {
+					.then(function() {
 						onSuccess();
 					});
 			}

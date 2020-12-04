@@ -3,7 +3,7 @@
 	function price(tgid) {
 		var elementSelector = 'span.price' + '_' + tgid;
 		var getURL = 'https://api.headout.com/api/v5/tour-group/get/' + tgid;
-		jQuery.get(getURL, function (data) {
+		jQuery.get(getURL, function(data) {
 			var curPrice =
 				data.currency.localSymbol +
 				Math.floor(data.listingPrice.finalPrice);
@@ -17,7 +17,7 @@
 		var elementSelector = '.price' + '_' + tgid + '_' + tid;
 		var getURL =
 			'https://api.headout.com/api/v5/tour-group/inventory/get/' + tgid;
-		jQuery.get(getURL, function (data) {
+		jQuery.get(getURL, function(data) {
 			var inventoryList = data.inventoryList;
 			var tourDetails = inventoryList.find(
 				inventoryList => inventoryList.tourId === tid,
@@ -37,7 +37,7 @@
 			'.price' + '_' + tgid + '_' + tid + '_' + personType;
 		var getURL =
 			'https://api.headout.com/api/v5/tour-group/inventory/get/' + tgid;
-		jQuery.get(getURL, function (data) {
+		jQuery.get(getURL, function(data) {
 			var inventoryList = data.inventoryList;
 			var tourDetails = inventoryList.find(
 				inventoryList => inventoryList.tourId === tid,
@@ -70,7 +70,7 @@
 		}
 	}
 
-	document.addEventListener('DOMContentLoaded', function () {
+	document.addEventListener('DOMContentLoaded', function() {
 		if (typeof tgids != 'undefined' && tgids.length >= 1) {
 			iterateTGID(tgids);
 		}
@@ -82,7 +82,7 @@
 		}
 	});
 
-	var tgids = [1866, 2545, 1864, 3022, 9705, 2565];
+	var tgids = [9894, 9357, 5073, 3448, 5061];
 </script>
 <style>
 	.prev-nav {
@@ -155,9 +155,9 @@
 		height: 100%;
 		width: 100%;
 		background-color: #000000;
-		background-image: url('https://cdn-imgix-open.headout.com/burj/burj1.jpg?auto=compress&fm=pjpg&w=1800&crop=faces&q=60');
+		background-image: url('https://cdn-imgix-open.headout.com/ferrari/ferrari1.jpg?auto=compress&fm=pjpg&h=1800&crop=faces&q=60');
 		background-repeat: no-repeat;
-		background-position-y: center;
+		background-position-y: bottom;
 		background-attachment: fixed;
 		background-size: cover;
 		position: absolute;
@@ -171,7 +171,7 @@
 		height: 100%;
 		width: 100%;
 		background-color: #000000;
-		background-image: url('https://cdn-imgix-open.headout.com/burj/burj2.jpg?auto=compress&fm=pjpg&w=1800&crop=faces&q=60');
+		background-image: url('https://cdn-imgix-open.headout.com/ferrari/ferrari2.jpg?auto=compress&fm=pjpg&h=1800&crop=faces&q=60');
 		background-repeat: no-repeat;
 		background-position-y: bottom;
 		background-attachment: fixed;
@@ -300,15 +300,13 @@
 		}
 
 		.banner-1 {
-			background-image: url('https://cdn-imgix-open.headout.com/burj/burj4.jpg?auto=compress&fm=pjpg&h=1000&crop=faces&q=60');
 			background-size: cover !important;
-			background-position: 40% !important;
+			background-position: 20% !important;
 		}
 
 		.banner-2 {
-			background-image: url('https://cdn-imgix-open.headout.com/burj/burj6.jpg?auto=compress&fm=pjpg&h=1000&crop=faces&q=60');
 			background-size: cover !important;
-			background-position: 48% !important;
+			background-position: 10% !important;
 		}
 
 		.caption-1 {
@@ -377,24 +375,11 @@
 		id="prevnav"
 		onclick="prevBanner()"
 		class="prev-nav"
-		style="
-			position: absolute;
-			height: 100%;
-			width: 8%;
-			font-size: 40px;
-			color: #ffffff;
-			padding-left: 50px;
-			z-index: 2;
-		"
+		style="position: absolute; height: 100%;  width: 8%; font-size: 40px; color: #ffffff; padding-left: 50px; z-index: 2;"
 	>
 		<div
 			class="prev-arrow"
-			style="
-				top: 50%;
-				transform: translateY(-50%);
-				position: absolute;
-				opacity: 1;
-			"
+			style="top: 50%; transform: translateY(-50%); position: absolute; opacity: 1;"
 		>
 			&#10094;
 		</div>
@@ -404,25 +389,11 @@
 		id="nextnav"
 		onclick="nextBanner()"
 		class="next-nav"
-		style="
-			position: absolute;
-			height: 100%;
-			width: 8%;
-			right: 0;
-			font-size: 40px;
-			color: #ffffff;
-			z-index: 2;
-		"
+		style="position: absolute; height: 100%;  width: 8%; right: 0; font-size: 40px; color: #ffffff; z-index: 2;"
 	>
 		<div
 			class="next-arrow"
-			style="
-				top: 50%;
-				transform: translateY(-50%);
-				right: 10%;
-				position: absolute;
-				opacity: 1;
-			"
+			style="top: 50%; transform: translateY(-50%); right: 10%; position: absolute; opacity: 1;"
 		>
 			&#10095;
 		</div>
@@ -434,7 +405,7 @@
 	</div>
 
 	<div id="caption2" class="caption-2">
-		Buy tickets to the Burj Khalifa
+		Buy Tickets to Ferrari World
 	</div>
 
 	<a href="#select-tickets">
@@ -596,7 +567,7 @@
 	}
 
 	function autoSlide() {
-		setInterval(function () {
+		setInterval(function() {
 			if (shiftcount === 0) {
 				slideTo(2);
 			} else if (shiftcount === 1) {
@@ -1123,24 +1094,27 @@
 			<div class="inner-container">
 				<div class="product-header">
 					<div class="product-name">
-						Burj Khalifa: At the Top (Level 124 & 125)
+						Ferrari World + Free Meal Voucher
 					</div>
 					<div class="product-details">
 						<div class="product-tags">
 							<ul>
 								<li>
-									Last Minute Availability
+									Free Meal Voucher
 								</li>
 								<li>
-									Flexible Cancellation
+									Best Seller
 								</li>
 								<li>
-									Bestseller
+									Same Day Availability
+								</li>
+								<li>
+									Unlimited All-day Access
 								</li>
 							</ul>
 						</div>
 						<div class="product-price">
-							<span class="price_1866">
+							<span class="price_9894">
 								<span class="dot"></span>
 								<span class="dot"></span>
 								<span class="dot"></span>
@@ -1152,27 +1126,29 @@
 					<div class="product-description">
 						<ul>
 							<li>
-								Gain entry to the tallest building in the world,
-								the Burj Khalifa, one of the most iconic
-								attractions in Dubai.
+								Easily one of the UAE's most popular theme
+								parks, Ferrari World is situated on Yas Island
+								in Abu Dhabi and it's the number one destination
+								to get your Ferrari fix.
 							</li>
 							<li>
-								Make your way to the 124th floor of the Burj in
-								the super fast elevators while you watch an
-								incredible multimedia presentation on Dubai's
-								history and the Burj's provenance.
+								Whether it's hopping on to the bullet fast rides
+								on offer or getting to taste some genuine
+								Italian cuisine or even just marvelling at the
+								park itself, there's something for everyone
+								here!
 							</li>
 							<li>
-								Look out at the sprawling metropolis around the
-								Burj from the observation deck which offers 360
-								degree, panoramic views of the city and the
-								Arabian Gulf.
+								Your pass gives you unlimited all day access to
+								the 25 hair raising rides, like Formula Rossa,
+								Flying Aces and Junior Grand Prix for the little
+								kids.
 							</li>
 							<li>
-								Please note that the Burj Khalifa has a strict
-								cancellation policy and all cancellations,
-								amendments and alterations must be made 96 hours
-								in advance of the time slot you book.
+								With your pass being valid for 6 months from the
+								date of purchase, you have complete flexibility
+								to plan your visit according to your
+								convenience.
 							</li>
 						</ul>
 					</div>
@@ -1185,7 +1161,7 @@
 
 			<div class="cta-wrapper">
 				<a
-					href="/tour/1866?experiment=landing_page&group=treatment"
+					href="/tour/9894?experiment=landing_page&group=treatment"
 					target="_blank"
 				>
 					<div class="border-button">
@@ -1193,7 +1169,7 @@
 					</div>
 				</a>
 				<a
-					href="/book/1866?experiment=landing_page&group=treatment"
+					href="/book/9894?experiment=landing_page&group=treatment"
 					target="_blank"
 				>
 					<div class="solid-button">
@@ -1205,12 +1181,93 @@
 	</div>
 
 	<div class="product">
-		<div class="booster">Bestseller</div>
 		<div class="main-container">
 			<div class="inner-container">
 				<div class="product-header">
 					<div class="product-name">
-						Dubai Aquarium & Underwater Zoo + Burj Khalifa Combo
+						Ferrari World and Warner Bros. World
+					</div>
+					<div class="product-details">
+						<div class="product-tags">
+							<ul>
+								<li>
+									Value for Money
+								</li>
+								<li>
+									Recommended
+								</li>
+								<li>
+									Headout Exclusive
+								</li>
+							</ul>
+						</div>
+						<div class="product-price">
+							<span class="price_9357">
+								<span class="dot"></span>
+								<span class="dot"></span>
+								<span class="dot"></span>
+							</span>
+						</div>
+					</div>
+				</div>
+				<div class="product-body" onclick="toggleContent(this)">
+					<div class="product-description">
+						<ul>
+							<li>
+								Save both time and money with this combo that
+								gives you access to the recently opened Warner
+								Bros. World along with Ferrari World, both
+								conveniently located minutes from each other on
+								Yas Island.
+							</li>
+							<li>
+								Easily one of the most exciting theme parks in
+								the world, Ferrari World draws in adrenaline
+								junkies and racing fans of all ages to come
+								experience the over 20 Ferrari inspired rides
+								and more!
+							</li>
+							<li>
+								Your tickets are valid for 6 months from the
+								date of purchase so you can plan your visit at
+								ease!
+							</li>
+						</ul>
+					</div>
+
+					<div class="toggle-trigger">
+						+ Read More
+					</div>
+				</div>
+			</div>
+
+			<div class="cta-wrapper">
+				<a
+					href="/tour/9357?experiment=landing_page&group=treatment"
+					target="_blank"
+				>
+					<div class="border-button">
+						Learn More
+					</div>
+				</a>
+				<a
+					href="/book/9357?experiment=landing_page&group=treatment"
+					target="_blank"
+				>
+					<div class="solid-button">
+						Book Now
+					</div>
+				</a>
+			</div>
+		</div>
+	</div>
+
+	<div class="product">
+		<div class="main-container">
+			<div class="inner-container">
+				<div class="product-header">
+					<div class="product-name">
+						Ferrari World and Yas Waterworld
 					</div>
 					<div class="product-details">
 						<div class="product-tags">
@@ -1219,15 +1276,15 @@
 									Super Saver Combo
 								</li>
 								<li>
-									Best of Dubai
+									Highly Rated
 								</li>
 								<li>
-									Recommended
+									Fastselling
 								</li>
 							</ul>
 						</div>
 						<div class="product-price">
-							<span class="price_2545">
+							<span class="price_5073">
 								<span class="dot"></span>
 								<span class="dot"></span>
 								<span class="dot"></span>
@@ -1239,37 +1296,28 @@
 					<div class="product-description">
 						<ul>
 							<li>
-								Take advantage of this combo that allows you to
-								visit two of the most popular attractions in the
-								city at discounted prices, both conveniently
-								located at the Dubai Mall.
+								Invest in this cost effective combo ticket that
+								gives you access to two of Abu Dhabi's most
+								popular theme parks, Yas Waterworld and Ferrari
+								World, mere walking distance from each other on
+								Yas Island.
 							</li>
 							<li>
-								Head up to the 124th and 125th floor of the
-								famed Burj Khalifa in the world's fastest
-								elevator.
+								Your pass gives your unlimited all day access to
+								both parks so you can experience the best of
+								both, no holds barred!
 							</li>
 							<li>
-								Gaze out at the golden sands of the Dubai desert
-								and the azure waters of the Arabian gulf along
-								with the rest of the city from the Burj's 360
-								degree observation deck.
+								Whether you want to experience the 20 thrill
+								rides that are created as a tribute to the
+								Ferrari legacy or the over 40 rides and slides
+								for fun in the sun at Yas Waterworld, this pass
+								is perfect for everyone!
 							</li>
 							<li>
-								Afterward, make your way to the aquatic
-								wonderland that is the Dubai Aquarium and
-								Underwater Zoo.
-							</li>
-							<li>
-								Walk around the different zones of the Aquarum
-								and Underwater Zoo so you can marvel at the over
-								30,000 different species of marine life housed
-								here.
-							</li>
-							<li>
-								All cancellations, amendments and alterations to
-								this combo must be made 96 hours in advance for
-								a full refund.
+								Since your tickets are valid for 6 months, you
+								have complee flexibility to visit on a day of
+								your choosing.
 							</li>
 						</ul>
 					</div>
@@ -1282,7 +1330,7 @@
 
 			<div class="cta-wrapper">
 				<a
-					href="/tour/2545?experiment=landing_page&group=treatment"
+					href="/tour/5073?experiment=landing_page&group=treatment"
 					target="_blank"
 				>
 					<div class="border-button">
@@ -1290,7 +1338,7 @@
 					</div>
 				</a>
 				<a
-					href="/book/2545?experiment=landing_page&group=treatment"
+					href="/book/5073?experiment=landing_page&group=treatment"
 					target="_blank"
 				>
 					<div class="solid-button">
@@ -1300,14 +1348,99 @@
 			</div>
 		</div>
 	</div>
-
 	<div class="product">
 		<div class="main-container">
 			<div class="inner-container">
 				<div class="product-header">
 					<div class="product-name">
-						Burj Khalifa: At the Top Sky with Coffee & Introductory
-						Tour (Level 124 & 148)
+						Abu Dhabi City Tour & Ferrari World Combo
+					</div>
+					<div class="product-details">
+						<div class="product-tags">
+							<ul>
+								<li>
+									Hotel Transfers from Dubai
+								</li>
+								<li>
+									Guided Tour
+								</li>
+								<li>
+									Best of Abu Dhabi
+								</li>
+							</ul>
+						</div>
+						<div class="product-price">
+							<span class="price_3448">
+								<span class="dot"></span>
+								<span class="dot"></span>
+								<span class="dot"></span>
+							</span>
+						</div>
+					</div>
+				</div>
+				<div class="product-body" onclick="toggleContent(this)">
+					<div class="product-description">
+						<ul>
+							<li>
+								Experience the best that the city of Abu Dhabi
+								has to offer with this combo that let's you
+								experience the city like a true native while
+								also getting to visit the world famous Ferrari
+								World.
+							</li>
+							<li>
+								Tour the city and discover it's many wonders,
+								like the Sheikh Zayed Grand Mosque, the Abu
+								Dhabi Corniche, Heritage Village & Museum of Abu
+								Dhabi.
+							</li>
+							<li>
+								From thrilling rides for adrenaline junkies to
+								wonderful family rides, to race courses for true
+								racing fanatics, Ferrari World does not
+								disappoint!
+							</li>
+							<li>
+								This ticket includes hotel transfers from your
+								accommodation in Dubai, making it the most
+								convenient way to visit Abu Dhabi at the most
+								cost effective rate!
+							</li>
+						</ul>
+					</div>
+
+					<div class="toggle-trigger">
+						+ Read More
+					</div>
+				</div>
+			</div>
+
+			<div class="cta-wrapper">
+				<a
+					href="/tour/3448?experiment=landing_page&group=treatment"
+					target="_blank"
+				>
+					<div class="border-button">
+						Learn More
+					</div>
+				</a>
+				<a
+					href="/book/3448?experiment=landing_page&group=treatment"
+					target="_blank"
+				>
+					<div class="solid-button">
+						Book Now
+					</div>
+				</a>
+			</div>
+		</div>
+	</div>
+	<div class="product">
+		<div class="main-container">
+			<div class="inner-container">
+				<div class="product-header">
+					<div class="product-name">
+						Ferrari World Tickets with All Ride Quick Pass
 					</div>
 					<div class="product-details">
 						<div class="product-tags">
@@ -1316,184 +1449,7 @@
 									Skip the Line
 								</li>
 								<li>
-									Introductory Tour
-								</li>
-								<li>
-									Coffee & Arabic Dates
-								</li>
-							</ul>
-						</div>
-						<div class="product-price">
-							<span class="price_1864">
-								<span class="dot"></span>
-								<span class="dot"></span>
-								<span class="dot"></span>
-							</span>
-						</div>
-					</div>
-				</div>
-				<div class="product-body" onclick="toggleContent(this)">
-					<div class="product-description">
-						<ul>
-							<li>
-								Enjoy priority access into the Burj Khalifa, the
-								crown jewel of Dubai, with these skip the line
-								tickets.
-							</li>
-							<li>
-								Visit the the 148th floor of the tallest
-								building in the world and be greeted by a
-								refreshing cup of coffee and Arabic dates.
-							</li>
-							<li>
-								Get an introductory tour from one of the Guest
-								Ambassadors before making your way to the
-								terrace, from where you can take in unparalleled
-								views of the city.
-							</li>
-							<li>
-								Head down to the Observation Deck on the 125th
-								and 124th floor and marvel at the cityscape for
-								as long as you'd like.
-							</li>
-							<li>
-								Please note that the Burj Khalifa has a strict
-								cancellation policy and all cancellations,
-								amendments and alterations must be made 96 hours
-								in advance of the time slot you book.
-							</li>
-						</ul>
-					</div>
-
-					<div class="toggle-trigger">
-						+ Read More
-					</div>
-				</div>
-			</div>
-
-			<div class="cta-wrapper">
-				<a
-					href="/tour/1864?experiment=landing_page&group=treatment"
-					target="_blank"
-				>
-					<div class="border-button">
-						Learn More
-					</div>
-				</a>
-				<a
-					href="/book/1864?experiment=landing_page&group=treatment"
-					target="_blank"
-				>
-					<div class="solid-button">
-						Book Now
-					</div>
-				</a>
-			</div>
-		</div>
-	</div>
-	<div class="product">
-		<div class="main-container">
-			<div class="inner-container">
-				<div class="product-header">
-					<div class="product-name">
-						Burj Khalifa: At the Top Fast Track Access (Level 124 &
-						125)
-					</div>
-					<div class="product-details">
-						<div class="product-tags">
-							<ul>
-								<li>
-									Fast Track Access
-								</li>
-								<li>
-									Highly Rated
-								</li>
-								<li>
-									Instant Confirmation
-								</li>
-							</ul>
-						</div>
-						<div class="product-price">
-							<span class="price_2565">
-								<span class="dot"></span>
-								<span class="dot"></span>
-								<span class="dot"></span>
-							</span>
-						</div>
-					</div>
-				</div>
-				<div class="product-body" onclick="toggleContent(this)">
-					<div class="product-description">
-						<ul>
-							<li>
-								Gain convenient skip the line access into the
-								famous Burj Khalifa with your fast track access
-								tickets and head straight to the fastest
-								elevator in the world.
-							</li>
-							<li>
-								Zoom up to the 124th and 125th floor of the
-								world's tallest building while you watch a
-								presentation that gives you insight into the
-								city's history.
-							</li>
-							<li>
-								Gaze out in awe at extraordinary views of Dubai
-								from the 360 degree observation deck, an
-								experience that is sure to be the highlight of
-								your visit to the city.
-							</li>
-							<li>
-								Please note that the Burj Khalifa has a strict
-								cancellation policy and all cancellations,
-								amendments and alterations must be made 96 hours
-								in advance of the time slot you book.
-							</li>
-						</ul>
-					</div>
-
-					<div class="toggle-trigger">
-						+ Read More
-					</div>
-				</div>
-			</div>
-
-			<div class="cta-wrapper">
-				<a
-					href="/tour/2565?experiment=landing_page&group=treatment"
-					target="_blank"
-				>
-					<div class="border-button">
-						Learn More
-					</div>
-				</a>
-				<a
-					href="/book/2565?experiment=landing_page&group=treatment"
-					target="_blank"
-				>
-					<div class="solid-button">
-						Book Now
-					</div>
-				</a>
-			</div>
-		</div>
-	</div>
-	<div class="product">
-		<div class="booster">Likely To Sell Out</div>
-		<div class="main-container">
-			<div class="inner-container">
-				<div class="product-header">
-					<div class="product-name">
-						Burj Khalifa + Pastry & Coffee At The Café
-					</div>
-					<div class="product-details">
-						<div class="product-tags">
-							<ul>
-								<li>
-									Value For Money
-								</li>
-								<li>
-									Coffee & Pastry
+									Unlimited Fast Track Access
 								</li>
 								<li>
 									Mobile Tickets
@@ -1501,7 +1457,7 @@
 							</ul>
 						</div>
 						<div class="product-price">
-							<span class="price_3022">
+							<span class="price_5061">
 								<span class="dot"></span>
 								<span class="dot"></span>
 								<span class="dot"></span>
@@ -1513,26 +1469,29 @@
 					<div class="product-description">
 						<ul>
 							<li>
-								Enter the world famous Burj Khalifa and make
-								your way to the Cafe to enjoy hot coffee and the
-								pastry of the day.
+								Made for true blue Ferrari fans, this pass not
+								only gives you unlimited access to all rides in
+								the park, but also the added benefit of
+								unlimited access to all rides and attractions
+								through the fast track lane.
 							</li>
 							<li>
-								Ascend to the 124th and 125th floors of the Burj
-								while find out fascinating facts about the city
-								as well as the development of the Burj Khalifa
-								itself.
+								Your pass also allows you to have priority
+								seating at all of the shows at Ferrari World
+								throughout the day.
 							</li>
 							<li>
-								Stay at the Observation deck for as long as
-								you'd like and look out at the horizon, a truly
-								breathtaking sight regardless of time of day.
+								Feel your pulse race as you twist and turn
+								upside down on Flying Aces, and feel free to
+								scream as your ride the Formula Rossa, the
+								world’s fastest rollercoaster, an
+								adrenaline-fuelled ride that reaches speeds of
+								up to 240 km per hour!
 							</li>
 							<li>
-								Please note that the Burj Khalifa has a strict
-								cancellation policy and all cancellations,
-								amendments and alterations must be made 96 hours
-								in advance of the time slot you book.
+								With flexible validity and the promise of no
+								waiting in lines, what better way to visit
+								Ferrari World?
 							</li>
 						</ul>
 					</div>
@@ -1545,7 +1504,7 @@
 
 			<div class="cta-wrapper">
 				<a
-					href="/tour/3022?experiment=landing_page&group=treatment"
+					href="/tour/5061?experiment=landing_page&group=treatment"
 					target="_blank"
 				>
 					<div class="border-button">
@@ -1553,94 +1512,7 @@
 					</div>
 				</a>
 				<a
-					href="/book/3022?experiment=landing_page&group=treatment"
-					target="_blank"
-				>
-					<div class="solid-button">
-						Book Now
-					</div>
-				</a>
-			</div>
-		</div>
-	</div>
-
-	<div class="product">
-		<div class="main-container">
-			<div class="inner-container">
-				<div class="product-header">
-					<div class="product-name">
-						Burj Khalifa: At the Top Sunrise + Breakfast (Level 124
-						& 125)
-					</div>
-					<div class="product-details">
-						<div class="product-tags">
-							<ul>
-								<li>
-									Exclusive Experience
-								</li>
-								<li>
-									Includes Breakfast
-								</li>
-								<li>
-									Likely to Sell Out
-								</li>
-							</ul>
-						</div>
-						<div class="product-price">
-							<span class="price_9705">
-								<span class="dot"></span>
-								<span class="dot"></span>
-								<span class="dot"></span>
-							</span>
-						</div>
-					</div>
-				</div>
-				<div class="product-body" onclick="toggleContent(this)">
-					<div class="product-description">
-						<ul>
-							<li>
-								Enjoy this unique opportunity to enjoy a quick
-								meal at the Burj Khalifa while admiring the
-								sunrise, an experience that is only offered by
-								the Burj authorities during winter months!
-							</li>
-							<li>
-								Grab a cup of hot coffee and a pastry from a
-								selection created by Michelin starred chef
-								Jerome Legarde specifically for the Cafe.
-							</li>
-							<li>
-								Go up to the 124th and 125th floors of the Burj
-								in the super fast elevators and head to the
-								Observation Deck so you can admire the Dubai
-								skyline in the golden sunlight.
-							</li>
-							<li>
-								Please note that the Burj Khalifa has a strict
-								cancellation policy and all cancellations,
-								amendments and alterations must be made 96 hours
-								in advance of the time slot you book.
-							</li>
-						</ul>
-					</div>
-
-					<div class="toggle-trigger">
-						+ Read More
-					</div>
-				</div>
-			</div>
-
-			<div class="cta-wrapper">
-				<a
-					href="/tour/9705?experiment=landing_page&group=treatment"
-					target="_blank"
-				>
-					<div class="border-button">
-						Learn More
-					</div>
-				</a>
-				<a
-					href="/book/9705?experiment=landing_page&group=treatment"
+					href="/book/5061?experiment=landing_page&group=treatment"
 					target="_blank"
 				>
 					<div class="solid-button">

@@ -107,7 +107,7 @@ class MyDocument extends Document {
 	}
 
 	render() {
-		const { host, deviceType, favicon,lang  } = this.props;
+		const { host, deviceType, favicon,lang} = this.props;
 		const isWhitelabelHost = isWhitelabel({ host });
 		return (
 			<Html lang={getSEOLanguageLabel(lang)}>

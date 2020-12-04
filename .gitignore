@@ -26,6 +26,10 @@ yarn-error.log
 public/static/css
 src/css/generated/*
 
+# Generated Service worker
+public/service-worker.js
+public/service-worker.js.map
+
 # Development Environment file
 .env.development
 .env.local

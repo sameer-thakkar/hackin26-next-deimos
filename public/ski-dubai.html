@@ -3,7 +3,7 @@
 	function price(tgid) {
 		var elementSelector = 'span.price' + '_' + tgid;
 		var getURL = 'https://api.headout.com/api/v5/tour-group/get/' + tgid;
-		jQuery.get(getURL, function (data) {
+		jQuery.get(getURL, function(data) {
 			var curPrice =
 				data.currency.localSymbol +
 				Math.floor(data.listingPrice.finalPrice);
@@ -17,7 +17,7 @@
 		var elementSelector = '.price' + '_' + tgid + '_' + tid;
 		var getURL =
 			'https://api.headout.com/api/v5/tour-group/inventory/get/' + tgid;
-		jQuery.get(getURL, function (data) {
+		jQuery.get(getURL, function(data) {
 			var inventoryList = data.inventoryList;
 			var tourDetails = inventoryList.find(
 				inventoryList => inventoryList.tourId === tid,
@@ -37,7 +37,7 @@
 			'.price' + '_' + tgid + '_' + tid + '_' + personType;
 		var getURL =
 			'https://api.headout.com/api/v5/tour-group/inventory/get/' + tgid;
-		jQuery.get(getURL, function (data) {
+		jQuery.get(getURL, function(data) {
 			var inventoryList = data.inventoryList;
 			var tourDetails = inventoryList.find(
 				inventoryList => inventoryList.tourId === tid,
@@ -70,7 +70,7 @@
 		}
 	}
 
-	document.addEventListener('DOMContentLoaded', function () {
+	document.addEventListener('DOMContentLoaded', function() {
 		if (typeof tgids != 'undefined' && tgids.length >= 1) {
 			iterateTGID(tgids);
 		}
@@ -82,7 +82,7 @@
 		}
 	});
 
-	var tgids = [9894, 9357, 5073, 3448, 5061];
+	var tgids = [6111, 4292, 4444, 6232];
 </script>
 <style>
 	.prev-nav {
@@ -155,7 +155,7 @@
 		height: 100%;
 		width: 100%;
 		background-color: #000000;
-		background-image: url('https://cdn-imgix-open.headout.com/ferrari/ferrari1.jpg?auto=compress&fm=pjpg&h=1800&crop=faces&q=60');
+		background-image: url('https://cdn-imgix-open.headout.com/ski-dubai/ski1.jpg?auto=compress&fm=pjpg&h=1800&crop=faces&q=60');
 		background-repeat: no-repeat;
 		background-position-y: bottom;
 		background-attachment: fixed;
@@ -171,7 +171,7 @@
 		height: 100%;
 		width: 100%;
 		background-color: #000000;
-		background-image: url('https://cdn-imgix-open.headout.com/ferrari/ferrari2.jpg?auto=compress&fm=pjpg&h=1800&crop=faces&q=60');
+		background-image: url('https://cdn-imgix-open.headout.com/ski-dubai/ski2.jpg?auto=compress&fm=pjpg&h=1800&crop=faces&q=60');
 		background-repeat: no-repeat;
 		background-position-y: bottom;
 		background-attachment: fixed;
@@ -375,24 +375,11 @@
 		id="prevnav"
 		onclick="prevBanner()"
 		class="prev-nav"
-		style="
-			position: absolute;
-			height: 100%;
-			width: 8%;
-			font-size: 40px;
-			color: #ffffff;
-			padding-left: 50px;
-			z-index: 2;
-		"
+		style="position: absolute; height: 100%;  width: 8%; font-size: 40px; color: #ffffff; padding-left: 50px; z-index: 2;"
 	>
 		<div
 			class="prev-arrow"
-			style="
-				top: 50%;
-				transform: translateY(-50%);
-				position: absolute;
-				opacity: 1;
-			"
+			style="top: 50%; transform: translateY(-50%); position: absolute; opacity: 1;"
 		>
 			&#10094;
 		</div>
@@ -402,25 +389,11 @@
 		id="nextnav"
 		onclick="nextBanner()"
 		class="next-nav"
-		style="
-			position: absolute;
-			height: 100%;
-			width: 8%;
-			right: 0;
-			font-size: 40px;
-			color: #ffffff;
-			z-index: 2;
-		"
+		style="position: absolute; height: 100%;  width: 8%; right: 0; font-size: 40px; color: #ffffff; z-index: 2;"
 	>
 		<div
 			class="next-arrow"
-			style="
-				top: 50%;
-				transform: translateY(-50%);
-				right: 10%;
-				position: absolute;
-				opacity: 1;
-			"
+			style="top: 50%; transform: translateY(-50%); right: 10%; position: absolute; opacity: 1;"
 		>
 			&#10095;
 		</div>
@@ -432,7 +405,7 @@
 	</div>
 
 	<div id="caption2" class="caption-2">
-		Buy Tickets to Ferrari World
+		Book Tickets to Ski Dubai
 	</div>
 
 	<a href="#select-tickets">
@@ -594,7 +567,7 @@
 	}
 
 	function autoSlide() {
-		setInterval(function () {
+		setInterval(function() {
 			if (shiftcount === 0) {
 				slideTo(2);
 			} else if (shiftcount === 1) {
@@ -1121,27 +1094,24 @@
 			<div class="inner-container">
 				<div class="product-header">
 					<div class="product-name">
-						Ferrari World + Free Meal Voucher
+						Ski Dubai: Polar Pass - Access to Park & Rides
 					</div>
 					<div class="product-details">
 						<div class="product-tags">
 							<ul>
 								<li>
-									Free Meal Voucher
+									All Day Access
 								</li>
 								<li>
-									Best Seller
+									Unlimited Rides
 								</li>
 								<li>
-									Same Day Availability
-								</li>
-								<li>
-									Unlimited All-day Access
+									Instant Confirmation
 								</li>
 							</ul>
 						</div>
 						<div class="product-price">
-							<span class="price_9894">
+							<span class="price_6111">
 								<span class="dot"></span>
 								<span class="dot"></span>
 								<span class="dot"></span>
@@ -1153,29 +1123,18 @@
 					<div class="product-description">
 						<ul>
 							<li>
-								Easily one of the UAE's most popular theme
-								parks, Ferrari World is situated on Yas Island
-								in Abu Dhabi and it's the number one destination
-								to get your Ferrari fix.
+								Get unlimited access to the Snow Park and one
+								ride each on the Mountain Thriller and
+								Chairlift.
 							</li>
 							<li>
-								Whether it's hopping on to the bullet fast rides
-								on offer or getting to taste some genuine
-								Italian cuisine or even just marvelling at the
-								park itself, there's something for everyone
-								here!
+								Take multiple rides on the Giant Snowball/Zorb
+								Ride, Snow Bumpers, and Tubing and Tobbagan runs
+								down the slopes.
 							</li>
 							<li>
-								Your pass gives you unlimited all day access to
-								the 25 hair raising rides, like Formula Rossa,
-								Flying Aces and Junior Grand Prix for the little
-								kids.
-							</li>
-							<li>
-								With your pass being valid for 6 months from the
-								date of purchase, you have complete flexibility
-								to plan your visit according to your
-								convenience.
+								Watch the March of the Penguins, which takes
+								place multiple times in the day.
 							</li>
 						</ul>
 					</div>
@@ -1188,7 +1147,7 @@
 
 			<div class="cta-wrapper">
 				<a
-					href="/tour/9894?experiment=landing_page&group=treatment"
+					href="/tour/6111?experiment=landing_page&group=treatment"
 					target="_blank"
 				>
 					<div class="border-button">
@@ -1196,7 +1155,7 @@
 					</div>
 				</a>
 				<a
-					href="/book/9894?experiment=landing_page&group=treatment"
+					href="/book/6111?experiment=landing_page&group=treatment"
 					target="_blank"
 				>
 					<div class="solid-button">
@@ -1212,24 +1171,24 @@
 			<div class="inner-container">
 				<div class="product-header">
 					<div class="product-name">
-						Ferrari World and Warner Bros. World
+						Ski Dubai: Polar Express Pass
 					</div>
 					<div class="product-details">
 						<div class="product-tags">
 							<ul>
 								<li>
-									Value for Money
+									All Day Access
 								</li>
 								<li>
-									Recommended
+									Unlimited Rides
 								</li>
 								<li>
-									Headout Exclusive
+									Additional Activity
 								</li>
 							</ul>
 						</div>
 						<div class="product-price">
-							<span class="price_9357">
+							<span class="price_4292">
 								<span class="dot"></span>
 								<span class="dot"></span>
 								<span class="dot"></span>
@@ -1241,23 +1200,17 @@
 					<div class="product-description">
 						<ul>
 							<li>
-								Save both time and money with this combo that
-								gives you access to the recently opened Warner
-								Bros. World along with Ferrari World, both
-								conveniently located minutes from each other on
-								Yas Island.
+								Get one ride each on the Mountain Thriller & the
+								Chairlift and multiple rides on the Giant
+								Snowball/Zorb Ride, Snow Bumpers, and tubing and
+								tobbagan runs.
 							</li>
 							<li>
-								Easily one of the most exciting theme parks in
-								the world, Ferrari World draws in adrenaline
-								junkies and racing fans of all ages to come
-								experience the over 20 Ferrari inspired rides
-								and more!
-							</li>
-							<li>
-								Your tickets are valid for 6 months from the
-								date of purchase so you can plan your visit at
-								ease!
+								Along with unlimited access to the Snow Park,
+								you can choose one activity from Discovery
+								Skiing Session, Discovery Snowboarding Session,
+								Snow Bullet Ride (2 Runs), and a 40 min Penguin
+								Encounter.
 							</li>
 						</ul>
 					</div>
@@ -1270,7 +1223,7 @@
 
 			<div class="cta-wrapper">
 				<a
-					href="/tour/9357?experiment=landing_page&group=treatment"
+					href="/tour/4292?experiment=landing_page&group=treatment"
 					target="_blank"
 				>
 					<div class="border-button">
@@ -1278,7 +1231,7 @@
 					</div>
 				</a>
 				<a
-					href="/book/9357?experiment=landing_page&group=treatment"
+					href="/book/4292?experiment=landing_page&group=treatment"
 					target="_blank"
 				>
 					<div class="solid-button">
@@ -1294,24 +1247,21 @@
 			<div class="inner-container">
 				<div class="product-header">
 					<div class="product-name">
-						Ferrari World and Yas Waterworld
+						Ski Dubai: Penguin Pass (Meet the Penguins)
 					</div>
 					<div class="product-details">
 						<div class="product-tags">
 							<ul>
 								<li>
-									Super Saver Combo
+									Penguin Encounter
 								</li>
 								<li>
-									Highly Rated
-								</li>
-								<li>
-									Fastselling
+									Personal Interaction
 								</li>
 							</ul>
 						</div>
 						<div class="product-price">
-							<span class="price_5073">
+							<span class="price_4444">
 								<span class="dot"></span>
 								<span class="dot"></span>
 								<span class="dot"></span>
@@ -1323,28 +1273,15 @@
 					<div class="product-description">
 						<ul>
 							<li>
-								Invest in this cost effective combo ticket that
-								gives you access to two of Abu Dhabi's most
-								popular theme parks, Yas Waterworld and Ferrari
-								World, mere walking distance from each other on
-								Yas Island.
+								Encounter penguins in the middle of the Arabian
+								desert! Meet these majestic Antarctic birds in
+								the heart of the Mall of the Emirates.
 							</li>
 							<li>
-								Your pass gives your unlimited all day access to
-								both parks so you can experience the best of
-								both, no holds barred!
+								Get an underwater view of the penguins.
 							</li>
 							<li>
-								Whether you want to experience the 20 thrill
-								rides that are created as a tribute to the
-								Ferrari legacy or the over 40 rides and slides
-								for fun in the sun at Yas Waterworld, this pass
-								is perfect for everyone!
-							</li>
-							<li>
-								Since your tickets are valid for 6 months, you
-								have complee flexibility to visit on a day of
-								your choosing.
+								Interact with the Gentoo and King Penguins.
 							</li>
 						</ul>
 					</div>
@@ -1357,7 +1294,7 @@
 
 			<div class="cta-wrapper">
 				<a
-					href="/tour/5073?experiment=landing_page&group=treatment"
+					href="/tour/4444?experiment=landing_page&group=treatment"
 					target="_blank"
 				>
 					<div class="border-button">
@@ -1365,7 +1302,7 @@
 					</div>
 				</a>
 				<a
-					href="/book/5073?experiment=landing_page&group=treatment"
+					href="/book/4444?experiment=landing_page&group=treatment"
 					target="_blank"
 				>
 					<div class="solid-button">
@@ -1380,24 +1317,18 @@
 			<div class="inner-container">
 				<div class="product-header">
 					<div class="product-name">
-						Abu Dhabi City Tour & Ferrari World Combo
+						Ski Dubai: Snow Bullet Ride
 					</div>
 					<div class="product-details">
 						<div class="product-tags">
 							<ul>
 								<li>
-									Hotel Transfers from Dubai
-								</li>
-								<li>
-									Guided Tour
-								</li>
-								<li>
-									Best of Abu Dhabi
+									Most Thrilling Ride at Ski Dubai
 								</li>
 							</ul>
 						</div>
 						<div class="product-price">
-							<span class="price_3448">
+							<span class="price_6232">
 								<span class="dot"></span>
 								<span class="dot"></span>
 								<span class="dot"></span>
@@ -1409,29 +1340,17 @@
 					<div class="product-description">
 						<ul>
 							<li>
-								Experience the best that the city of Abu Dhabi
-								has to offer with this combo that let's you
-								experience the city like a true native while
-								also getting to visit the world famous Ferrari
-								World.
+								This 150m long ride is Middle East's first and
+								only sub-zero zipline.
 							</li>
 							<li>
-								Tour the city and discover it's many wonders,
-								like the Sheikh Zayed Grand Mosque, the Abu
-								Dhabi Corniche, Heritage Village & Museum of Abu
-								Dhabi.
+								Feel the wind rush through your hair as you zoom
+								16m above the snow slopes.
 							</li>
 							<li>
-								From thrilling rides for adrenaline junkies to
-								wonderful family rides, to race courses for true
-								racing fanatics, Ferrari World does not
-								disappoint!
-							</li>
-							<li>
-								This ticket includes hotel transfers from your
-								accommodation in Dubai, making it the most
-								convenient way to visit Abu Dhabi at the most
-								cost effective rate!
+								With the option of two people going at once, you
+								can also choose to race your friends and family
+								on this ride!
 							</li>
 						</ul>
 					</div>
@@ -1444,7 +1363,7 @@
 
 			<div class="cta-wrapper">
 				<a
-					href="/tour/3448?experiment=landing_page&group=treatment"
+					href="/tour/6232?experiment=landing_page&group=treatment"
 					target="_blank"
 				>
 					<div class="border-button">
@@ -1452,94 +1371,7 @@
 					</div>
 				</a>
 				<a
-					href="/book/3448?experiment=landing_page&group=treatment"
-					target="_blank"
-				>
-					<div class="solid-button">
-						Book Now
-					</div>
-				</a>
-			</div>
-		</div>
-	</div>
-	<div class="product">
-		<div class="main-container">
-			<div class="inner-container">
-				<div class="product-header">
-					<div class="product-name">
-						Ferrari World Tickets with All Ride Quick Pass
-					</div>
-					<div class="product-details">
-						<div class="product-tags">
-							<ul>
-								<li>
-									Skip the Line
-								</li>
-								<li>
-									Unlimited Fast Track Access
-								</li>
-								<li>
-									Mobile Tickets
-								</li>
-							</ul>
-						</div>
-						<div class="product-price">
-							<span class="price_5061">
-								<span class="dot"></span>
-								<span class="dot"></span>
-								<span class="dot"></span>
-							</span>
-						</div>
-					</div>
-				</div>
-				<div class="product-body" onclick="toggleContent(this)">
-					<div class="product-description">
-						<ul>
-							<li>
-								Made for true blue Ferrari fans, this pass not
-								only gives you unlimited access to all rides in
-								the park, but also the added benefit of
-								unlimited access to all rides and attractions
-								through the fast track lane.
-							</li>
-							<li>
-								Your pass also allows you to have priority
-								seating at all of the shows at Ferrari World
-								throughout the day.
-							</li>
-							<li>
-								Feel your pulse race as you twist and turn
-								upside down on Flying Aces, and feel free to
-								scream as your ride the Formula Rossa, the
-								world’s fastest rollercoaster, an
-								adrenaline-fuelled ride that reaches speeds of
-								up to 240 km per hour!
-							</li>
-							<li>
-								With flexible validity and the promise of no
-								waiting in lines, what better way to visit
-								Ferrari World?
-							</li>
-						</ul>
-					</div>
-
-					<div class="toggle-trigger">
-						+ Read More
-					</div>
-				</div>
-			</div>
-
-			<div class="cta-wrapper">
-				<a
-					href="/tour/5061?experiment=landing_page&group=treatment"
-					target="_blank"
-				>
-					<div class="border-button">
-						Learn More
-					</div>
-				</a>
-				<a
-					href="/book/5061?experiment=landing_page&group=treatment"
+					href="/book/6232?experiment=landing_page&group=treatment"
 					target="_blank"
 				>
 					<div class="solid-button">

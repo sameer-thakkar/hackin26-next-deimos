@@ -1,11 +1,12 @@
 const express = require('express');
 const next = require('next');
 
-const port = parseInt(process.env.PORT, 10) || 4001;
+const port = parseInt(process.env.PORT, 10) || 4000;
 const dev = process.env.NODE_ENV === 'development';
 const app = next({ dev });
 const handle = app.getRequestHandler();
 const morgan = require('morgan');
+const { join } = require('path');
 
 // Creating custom token, ones defined in doc doesn't work (Reported in multiple github issues)
 morgan.token('request-headers', function (req, res) {
@@ -31,13 +32,6 @@ app.prepare().then(() => {
 	);
 
 	// Embed Redirects
-	server.get('/top-tourist-destinations-table', (req, res) => {
-		res.redirect(
-			301,
-			'https://airtable.com/embed/shre7qZ3jdTXcHIzq?backgroundColor=gray&viewControls=on',
-		);
-	});
-
 	server.get('/attractions-tracker-table', (req, res) => {
 		if (req.query.mobile === '1') {
 			res.redirect(
@@ -49,15 +43,6 @@ app.prepare().then(() => {
 			301,
 			'https://airtable.com/embed/shrxPunRNi4o7WOoD?backgroundColor=gray&viewControls=on',
 		);
-	});
-
-	// Redirects
-	server.get('/help/attractions-tracker', (req, res) => {
-		res.redirect(301, '/post-covid-19-tourist-attractions-reopening');
-	});
-
-	server.get('/supply-partner/onboarding', (req, res) => {
-		res.redirect(301, '/supply-partner/sign-up');
 	});
 
 	// Health Check

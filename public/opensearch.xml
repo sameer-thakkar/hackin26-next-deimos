@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+    <ShortName>Headout</ShortName>
+    <Description>Use headout.com to search your next destination.</Description>
+    <Contact>admin@example.com</Contact>
+    <Url type="text/html"
+         template="https://www.headout.com/search?q={searchTerms}" />
+    <AdultContent>false</AdultContent>
+    <Language>en-us</Language>
+    <OutputEncoding>UTF-8</OutputEncoding>
+    <InputEncoding>UTF-8</InputEncoding>
+</OpenSearchDescription>
