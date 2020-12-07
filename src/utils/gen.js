@@ -128,7 +128,7 @@ export const customMergeDeep = (a, b) => {
 };
 
 export const getSanitizedCityName = cityName => {
-	return cityName.replace('-', '_').toUpperCase();
+	return cityName.toUpperCase().replace(/-/g, '_');
 };
 
 export const selectTextInNode = node => {
