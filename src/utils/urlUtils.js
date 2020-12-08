@@ -14,6 +14,7 @@ import {
 	FLEXIBLE_START_TIME,
 	PRODUCT_BOOKING_STAGE,
 	QUERY_PARAM,
+	REWRITE_NORMALISED_HREF_MAP,
 } from 'Constants/constants';
 import { hasValidPax } from './bookingFlowUtils';
 import { getUserProfileType } from './stateUtils';
@@ -255,6 +256,17 @@ export const removeFilterKeys = query => {
 	return newQuery;
 };
 
+export const getRewriteNormalisedHrefFromCurrentHref = href => {
+	if (/tour\//.test(href)) return REWRITE_NORMALISED_HREF_MAP.EXPERIENCE_PAGE;
+
+	if (/cities\//.test(href)) return REWRITE_NORMALISED_HREF_MAP.CITY_PAGE;
+
+	if (/category\//.test(href))
+		return REWRITE_NORMALISED_HREF_MAP.CATEGORY_PAGE;
+
+	return href;
+};
+
 export const replacePageQuery = (query, refreshPage = true) => {
 	const locationPathName = Router.asPath.split('?')[0];
 	const locationHref = Router.pathname;
@@ -268,11 +280,25 @@ export const replacePageQuery = (query, refreshPage = true) => {
 		);
 	} else {
 		const queryString = getStringifiedQueryFromObject(query);
-		history.replaceState(
-			null,
-			'',
-			`${locationPathName}${queryString ? `?${queryString}` : ''}`,
-		);
+		const url = `${locationHref}${queryString ? `?${queryString}` : ''}`;
+		const asPath = `${locationPathName}${
+			queryString ? `?${queryString}` : ''
+		}`;
+
+		// NextJS internally handles routes for popState using this object (nextHistoryState), and renders the page accordingly.
+		// if for any reason popState misbehaves, its probably because NextJS has changed
+		// something under the hood (at the time of writing this NextJS was v9.5),
+		// check the router module in NextJS and reverify the logic there and match it here.
+		const nextHistoryState = {
+			as: asPath,
+			options: {
+				shallow: true,
+			},
+			url: getRewriteNormalisedHrefFromCurrentHref(url),
+			__N: true,
+		};
+
+		history.replaceState(nextHistoryState, '', asPath);
 	}
 };
 

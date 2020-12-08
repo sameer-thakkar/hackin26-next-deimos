@@ -410,7 +410,7 @@ class AppElements extends App {
 							/>
 						</Conditional>
 						<SmartLook cookies={fromJS(cookies)} />
-						<Footer location={location} />
+						<Footer />
 						<ServiceWorker key='service-worker' />
 						<Conditional if={!isBiLinkGeneratorPage}>
 							<TimeUrgencyBanner
