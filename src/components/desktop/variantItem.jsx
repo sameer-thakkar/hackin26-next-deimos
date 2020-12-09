@@ -55,7 +55,9 @@ class VariantItem extends React.Component {
 		}
 	}
 
-	onClick = () => {
+	onClick = e => {
+		// On anchor tag click return early
+		if (e.target.tagName === 'A') return;
 		const {
 			variantId,
 			isAvailable,

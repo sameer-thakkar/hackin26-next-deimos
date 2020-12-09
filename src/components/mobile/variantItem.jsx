@@ -33,7 +33,9 @@ class VariantItem extends React.PureComponent {
 		onClickNextAvailableDate: PropTypes.func,
 	};
 
-	onClick = () => {
+	onClick = e => {
+		// On anchor tag click return early
+		if (e.target.tagName === 'A') return;
 		const {
 			variantId,
 			isAvailable,
