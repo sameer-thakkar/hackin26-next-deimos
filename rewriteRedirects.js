@@ -81,6 +81,16 @@ const externalRewrites = [
 
 const oldURLToNewURLRedirects = [
 	{
+		source: '/:lang/tour/:id/:path*/',
+		destination: '/:lang/redirect/e-:id/',
+		permanent: true,
+	},
+	{
+		source: '/tour/:id/:path*/',
+		destination: '/redirect/e-:id/',
+		permanent: true,
+	},
+	{
 		source: '/:lang/tour/:id/',
 		destination: '/:lang/redirect/e-:id/',
 		permanent: true,
@@ -91,8 +101,18 @@ const oldURLToNewURLRedirects = [
 		permanent: true,
 	},
 	{
+		source: '/:lang/category/:id/:path*/',
+		destination: '/:lang/-c-:id/',
+		permanent: true,
+	},
+	{
 		source: '/:lang/category/:id/',
 		destination: '/:lang/-c-:id/',
+		permanent: true,
+	},
+	{
+		source: '/category/:id/:path*/',
+		destination: '/-c-:id/',
 		permanent: true,
 	},
 	{
