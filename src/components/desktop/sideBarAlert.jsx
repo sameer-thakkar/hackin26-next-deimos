@@ -2,11 +2,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { checkEmail } from 'Utils/validationUtils';
 import { read, write } from 'Utils/localStoreUtils';
-import EmbedSvg from '../common/embedSVG';
 import { updateUserAttributes } from 'Actions/user';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
-import { RightTickGreenSvg } from 'Assets/svg/alert';
+import { EmailBoxSvg, RightTickGreenSvg } from 'Assets/svg/alert';
 
 class SideBarAlert extends React.Component {
 	static propTypes = {
@@ -75,10 +74,7 @@ class SideBarAlert extends React.Component {
 				>
 					<div className='alert-text-container'>
 						<div className='left-container'>
-							<EmbedSvg
-								path={this.alertSvg}
-								symbolID={this.props.imageSvgSymbol}
-							/>
+							<EmailBoxSvg />
 						</div>
 						<div className='right-container'>
 							<div className='info-header'>

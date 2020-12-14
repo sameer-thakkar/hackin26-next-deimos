@@ -27,6 +27,7 @@ import {
 	PAGE_TYPE,
 	SEO_META_DESC,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 export class CollectionsPageElements extends React.Component {
 	static propTypes = {
@@ -123,7 +124,10 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 
 CollectionsPageElements.retrieveTitle = cityDisplayName =>
 	cityDisplayName
-		? `Top Collections in ${cityDisplayName} | Local Tours & Tickets on Headout`
+		? strings.formatString(
+				strings.META_DATA.COLLECTIONS.TITLE,
+				cityDisplayName,
+		  )
 		: 'Headout';
 
 const getCityDisplayName = ({ store }) => {
@@ -145,9 +149,13 @@ const getCanonicalUrl = ({ params: { lang = 'en' }, store }) => {
 };
 
 const getMetaDescription = ({ store }) =>
-	`Explore the best things to do in ${getCityDisplayName({
-		store,
-	})} with Headout. ${SEO_META_DESC}`;
+	strings.formatString(
+		strings.META_DATA.GENERIC_COLLECTIONS.DESCRIPTION,
+		getCityDisplayName({
+			store,
+		}),
+		SEO_META_DESC,
+	);
 
 const isNoIndex = () => true;
 

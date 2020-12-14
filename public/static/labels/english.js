@@ -1706,4 +1706,25 @@ export const EN = {
 	},
 	SELECT_OPTION: 'Select an Option',
 	PLEASE_SELECT: 'Please make a selection',
+	/** Fallback Meta Data */
+
+	META_DATA: {
+		GENERIC: {
+			DESCRIPTION: `Discover the best things to do in {0}. Book tickets & tours to {1}. Best price guaranteed.`,
+			CATEGORY_NAMES: `{0} and more`,
+			TITLE: '',
+		},
+		GENERIC_COLLECTIONS: {
+			TITLE: ``,
+			DESCRIPTION: `Explore the best things to do in {0} with Headout. {1}`,
+		},
+		CATEGORY: {
+			TITLE: '',
+			DESCRIPTION: `Book your {0} tickets & tours online to save time and money. Find {0} information, timings, reviews and photos here.`,
+		},
+		COLLECTIONS: {
+			TITLE: 'Top Collections in {0} | Local Tours & Tickets on Headout',
+			DESCRIPTION: '',
+		},
+	},
 };

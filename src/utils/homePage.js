@@ -24,6 +24,7 @@ import { fetchBanners } from 'Thunks/banner';
 import PlatformUtils from './platformUtils';
 import { trackPageView } from './analytics';
 import { getWhitelistedCategoryUrl } from './categoryUtils';
+import { strings } from 'Constants/strings';
 
 export const getMetaTags = () => {
 	const tags = ACTIVE_LANGUAGE_CODES.map(lang => {
@@ -43,18 +44,14 @@ export const getMetaTags = () => {
 	return tags;
 };
 
-export const getTitle = () =>
-	'Headout: Discover Attractions, Activities & Events In Your City';
+export const getTitle = () => strings.META_DATA.HOMEPAGE.TITLE;
 
 export const getCanonicalUrl = ({ params: { lang } }) => {
 	const langPrefix = lang && lang.toUpperCase() !== 'EN' ? `/${lang}` : ``;
 	return `${getBaseUrl()}${langPrefix}`;
 };
 
-export const getMetaDescription = () =>
-	'Explore and book the top attractions, sightseeing tours, events ' +
-	'and things to do in your city. Get exclusive discounts and ' +
-	'priority access with Headout.';
+export const getMetaDescription = () => strings.META_DATA.HOMEPAGE.DESCRIPTION;
 
 export const sendHomePageViewEvent = () => {
 	trackPageView({

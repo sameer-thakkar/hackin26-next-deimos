@@ -1731,4 +1731,31 @@ export const NL = {
 	},
 	SELECT_OPTION: 'Selecteer een optie',
 	PLEASE_SELECT: 'Maak a.u.b. een selectie',
+	META_DATA: {
+		GENERIC: {
+			TITLE: '',
+			DESCRIPTION: `Ontdek de leukste dingen om te doen in {0}. Boek tickets & tours voor {1}. Gegarandeerd de beste prijs.`,
+			CATEGORY_NAMES: `{0} en meer`,
+		},
+		GENERIC_COLLECTIONS: {
+			TITLE: ``,
+			DESCRIPTION: `Ontdek de leukste dingen om te doen in {0} met Headout. {1}`,
+		},
+		CATEGORY: {
+			TITLE: '',
+			DESCRIPTION: `Boek je {0} tickets & tours online om tijd en geld te besparen. Vind {0} hier meer informatie, tijden, reviews en foto's.`,
+		},
+		COLLECTIONS: {
+			TITLE: 'Topcollecties in {0} | Lokale tours & tickets bij Headout',
+			DESCRIPTION: '',
+		},
+		HOMEPAGE: {
+			TITLE:
+				'Headout: Ontdek attracties, activititeiten & evenementen in jouw stad',
+			DESCRIPTION:
+				'ontdek en boek topattracties, sightseeing tours, evenementen ' +
+				'en dingen om te doen in jouw stad. Krijg exclusieve kortingen en ' +
+				'prioritaire toegang met Headout.',
+		},
+	},
 };

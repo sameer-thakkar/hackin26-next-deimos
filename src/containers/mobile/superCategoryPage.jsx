@@ -43,7 +43,7 @@ import {
 } from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { strings } from 'Constants/strings';
-import { getWebPathString } from 'Utils/urlUtils';
+import { getURLLanguagePrefix, getWebPathString } from 'Utils/urlUtils';
 import withAmp from 'HOC/withAmp';
 import SafeBanner from 'Components/common/safeBanner';
 import Conditional from 'Components/common/conditional';
@@ -227,6 +227,7 @@ export class SuperCategoryPageElements extends React.Component {
 			safeCategoryIds,
 			prismicCategoryContent,
 			amp,
+			paramLang,
 		} = this.props;
 		const { slices } = prismicCategoryContent;
 		if (!(citiesMap && superCategory)) return <PageLoader />;
@@ -245,21 +246,27 @@ export class SuperCategoryPageElements extends React.Component {
 					{!amp && (
 						<div className='feed-container'>
 							<Heading
-								headingDesc='Browse our most popular experiences now'
+								headingDesc={
+									strings.CTP_CFP_BESTSELLERS.description
+								}
 								className='feed-elements-heading'
 							>
 								<LH2 className='section-heading-text'>
-									{'Bestsellers'}
+									{strings.CTP_CFP_BESTSELLERS.title}
 								</LH2>
 							</Heading>
 							<ProductCardGrid
 								productIds={productIds.slice(0, 12)}
 								showCityName={false}
 								showMoreText={strings.CMN_SEE_ALL}
-								showMoreLinkHref={`/category/${getWebPathString(
+								showMoreLinkHref={`${getURLLanguagePrefix(
+									paramLang,
+								)}/category/${getWebPathString(
 									categoryId,
 								)}?filters=1`}
-								showMoreLink={`/category/${getWebPathString(
+								showMoreLink={`${getURLLanguagePrefix(
+									paramLang,
+								)}/category/${getWebPathString(
 									categoryId,
 								)}?filters=1`}
 								className='super-category-page'
@@ -273,11 +280,13 @@ export class SuperCategoryPageElements extends React.Component {
 					/>
 					<div className='feed-container'>
 						<Heading
-							headingDesc='Browse by Categories'
+							headingDesc={
+								strings.CTP_CFP_COLLECTIONS.description
+							}
 							className='feed-elements-heading'
 						>
 							<span className='section-heading-text'>
-								{'Collections'}
+								{strings.CTP_CFP_COLLECTIONS.title}
 							</span>
 						</Heading>
 						{this.getSquareCategories()}

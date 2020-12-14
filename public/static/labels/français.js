@@ -1676,4 +1676,32 @@ export const FR = {
 	},
 	SELECT_OPTION: 'Sélectionner une option',
 	PLEASE_SELECT: 'Veuillez sélectionner',
+	META_DATA: {
+		GENERIC: {
+			TITLE: '',
+			DESCRIPTION: `Découvrez les meilleures expériences à {0}. Réservez des billets et des visites « {1} ». Meilleurs prix garantis.`,
+			CATEGORY_NAMES: `{0} et plus`,
+		},
+		GENERIC_COLLECTIONS: {
+			TITLE: ``,
+			DESCRIPTION: `Découvrez les meilleures expériences à {0} avec Headout. {1}`,
+		},
+		CATEGORY: {
+			TITLE: '',
+			DESCRIPTION: `Réservez vos billets et visites « {0} » en ligne pour économiser du temps et de l'argent. Retrouvez toutes les informations, les horaires, les avis et les photos concernant les {0}.`,
+		},
+		COLLECTIONS: {
+			TITLE:
+				'Nos meilleures collections à {0}. | Visites locales et billets sur Headout',
+			DESCRIPTION: '',
+		},
+		HOMEPAGE: {
+			TITLE:
+				'Headout : Découvrez les attractions, activités et événements de votre ville',
+			DESCRIPTION:
+				'Découvrez et réservez vos billets pour les meilleures attractions, visites guidées, événements ' +
+				'et choses à faire dans votre ville. Bénéficiez de réductions exclusives et ' +
+				"d'offres avec accès prioritaire grâce à Headout.",
+		},
+	},
 };

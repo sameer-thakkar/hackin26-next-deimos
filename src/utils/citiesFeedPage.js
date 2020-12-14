@@ -71,7 +71,7 @@ const getMetaTags = ({ store }) => {
 	tags.push({
 		rel: 'alternate',
 		hreflang: 'x-default',
-		href: `${getBaseUrl()}/${getCanonicalUrl({
+		href: `${getBaseUrl()}${getCanonicalUrl({
 			store,
 			params: { lang: 'en' },
 		})}`,

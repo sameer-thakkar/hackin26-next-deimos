@@ -457,3 +457,6 @@ export const getErrorMessageFromUrl = location => {
 export const isAmpUrl = query => {
 	return query.amp === '1';
 };
+
+export const getURLLanguagePrefix = language =>
+	language && language !== 'en' ? `/${language}` : '';

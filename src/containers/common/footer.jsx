@@ -151,7 +151,9 @@ const FooterElements = props => {
 						</div>
 						{TOP_PERFORMING_CITIES.map((item, index) => {
 							const currentLang = languageCode
-								? languageCode.toUpperCase()
+								? languageCode
+										?.toUpperCase()
+										?.replace(/-/g, '_')
 								: 'EN';
 							const url = citiesMap
 								.get(item)

@@ -46,7 +46,9 @@ const CircularCategoryList = ({
 				imageURL={category.get('cardImageUrl')}
 				clickUrl={
 					showMoreLink ||
-					`/categories/${getWebPathString(category.get('cityCode'))}`
+					`${
+						paramLang && paramLang !== 'en' ? `/${paramLang}` : ''
+					}/categories/${getWebPathString(category.get('cityCode'))}`
 				}
 				hrefPage={`/[lang]/category/[id]/?id=${category.get(
 					'id',

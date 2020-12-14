@@ -487,7 +487,6 @@ class ProductPageElements extends ProductPageBase {
 									) : (
 										<SideBarAlert
 											tourId={id}
-											imageSvgSymbol='emailBox'
 											alertHeader={
 												INVENTORY_ALERT.ALERT_HEADER
 											}

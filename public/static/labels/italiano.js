@@ -1690,4 +1690,32 @@ export const IT = {
 	},
 	SELECT_OPTION: "Seleziona un'opzione",
 	PLEASE_SELECT: 'Si prega di effettuare una selezione',
+	META_DATA: {
+		GENERIC: {
+			TITLE: '',
+			DESCRIPTION: `Scopri le cose migliori da fare a {0}. Prenotando con noi, puoi scegliere tra {1}. Miglior prezzo garantito.`,
+			CATEGORY_NAMES: `{0} e tanto altro`,
+		},
+		GENERIC_COLLECTIONS: {
+			TITLE: ``,
+			DESCRIPTION: `Scopri le cose migliori da fare a {0} con Headout. {1}`,
+		},
+		CATEGORY: {
+			TITLE: '',
+			DESCRIPTION: `Risparmia tempo e denaro prenotando online i tuoi biglietti per {0}. Troverai qui informazioni, orari, recensioni e foto per {0}.`,
+		},
+		COLLECTIONS: {
+			TITLE:
+				'Le migliori collezioni per le esperienze a {0} | Tour e biglietti Headout per le attrazioni locali.',
+			DESCRIPTION: '',
+		},
+		HOMEPAGE: {
+			TITLE:
+				'Headout: Scopri le attrazioni, le attività e gli eventi della tua città',
+			DESCRIPTION:
+				'Naviga un catalogo di visite guidate ed eventi nelle migliori attrazioni' +
+				'scopri nuove cose da fare nella tua città. Approfitta di sconti esclusivi e ' +
+				'accessi prioritari prenotando offerte con Headout.',
+		},
+	},
 };

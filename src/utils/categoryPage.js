@@ -113,12 +113,17 @@ export const getMetaDescription = ({ store, params, location }) => {
 		.toJS();
 	const categoriesString =
 		superCategoryNames.length > 4
-			? `${superCategoryNames.splice(0, 4).join(', ')} and more`
+			? strings.formatString(
+					strings.META_DATA.GENERIC.CATEGORY_NAMES,
+					superCategoryNames.splice(0, 4).join(', '),
+			  )
 			: superCategoryNames.join(', ');
 
-	let desc = `Discover the best things to do in ${cityDisplayName}. Book tickets & tours to ${categoriesString}. Best price guaranteed.`;
-	if (desc.length > 160)
-		desc = `Discover the best things to do in ${cityDisplayName}. Book tickets & tours to ${categoriesString}. Best price guaranteed.`;
+	let desc = strings.formatString(
+		strings.META_DATA.GENERIC.DESCRIPTION,
+		cityDisplayName,
+		categoriesString,
+	);
 
 	const categoryId = getCategoryId({ location, params });
 	if (categoryId) {
@@ -128,11 +133,10 @@ export const getMetaDescription = ({ store, params, location }) => {
 			params,
 		});
 		if (category) {
-			desc = `Book your ${category.get(
-				'displayName',
-			)} tickets & tours online to save time and money. Find ${category.get(
-				'displayName',
-			)} information, timings, reviews and photos here.`;
+			desc = strings.formatString(
+				strings.META_DATA.CATEGORY.DESCRIPTION,
+				category.get('displayName'),
+			);
 		}
 
 		if (category.get('metaDescription')) {
