@@ -20,12 +20,8 @@ import { hideMobileStickyFooter } from 'Utils/bookingFlowUtils';
 import Conditional from 'Components/common/conditional';
 import { getCityDisplayName } from 'Utils/cityUtils';
 import { setGTMExperimentData } from 'Thunks/gtm';
-import {
-	AccountSvg,
-	CollectionsSvg,
-	ExploreSvg,
-	SearchIconMobileSvg,
-} from 'Assets/svg/footer';
+import { AccountSvg, CollectionsSvg, ExploreSvg } from 'Assets/svg/footer';
+import { SmallSearchIconSvg } from 'Assets/svg/feedPage';
 
 class StickyFooterElements extends React.Component {
 	static propTypes = {
@@ -66,83 +62,41 @@ class StickyFooterElements extends React.Component {
 		this.updateActiveTab();
 	}
 
-	getClickUrl = (pageType = 'categories') => {
-		const { currentCityCode, paramLang } = this.props;
-		if (currentCityCode) {
+	getClickUrl = pageType => {
+		const { currentCityCode, paramLang, citiesMap } = this.props;
+		if (currentCityCode && pageType === 'city') {
+			return citiesMap.getIn([
+				currentCityCode,
+				'urlSlugs',
+				paramLang ? paramLang.toUpperCase() : 'EN',
+			]);
+		}
+		if (pageType === 'categories') {
 			return `${
 				paramLang ? `/${paramLang}` : ''
 			}/${pageType}/${getWebPathString(currentCityCode)}`;
 		}
-		return `${paramLang ? `/${paramLang}` : ''}/cities`;
+		return `${paramLang ? `/${paramLang}/${pageType}` : `/${pageType}`}`;
 	};
 
-	getClickUrlHref = (pageType = 'categories') => {
-		const { currentCityCode, paramLang } = this.props;
-		if (currentCityCode) {
+	getClickUrlHref = pageType => {
+		const { currentCityCode, paramLang, citiesMap } = this.props;
+		if (currentCityCode && pageType === 'city') {
+			const cityDisplayName = getCityDisplayName(
+				citiesMap,
+				currentCityCode,
+			);
+			return `${
+				paramLang ? '/[lang]' : ''
+			}/${pageType}/[city]?city=${getWebPathString(
+				cityDisplayName,
+			)}&lang=${paramLang ? paramLang : 'en'}`;
+		}
+		if (pageType === 'categories') {
 			return `${paramLang ? '/[lang]' : ''}/${pageType}/[city]`;
 		}
-		return `${paramLang ? '/[lang]' : ''}/cities`;
+		return `${paramLang ? `/[lang]/${pageType}` : `/${pageType}`}`;
 	};
-
-	getMiddleItem = () =>
-		this.state.showSearchInStickyFooter ? (
-			<Link prefetch={false} href={'/search'} as={'/search'}>
-				<a
-					className={'tile block search-tab'}
-					onClick={this.handleSearchTabClick}
-				>
-					<div className='icon'>
-						<SearchIconMobileSvg />
-					</div>
-					<div className='text'>
-						<LSpan>{strings.STICKY_FOOTER.HEADING.SEARCH}</LSpan>
-					</div>
-				</a>
-			</Link>
-		) : (
-			this.getDefaultMiddleItem()
-		);
-
-	getDefaultMiddleItem = () =>
-		this.props.currentCityCode ? (
-			<Link
-				prefetch={false}
-				as={this.getClickUrl()}
-				href={this.getClickUrlHref()}
-			>
-				<a
-					className={'tile block collections-tab'}
-					onClick={this.switchActiveTab}
-				>
-					<div className='icon'>
-						<CollectionsSvg />
-					</div>
-					<div className='text'>
-						<LSpan>
-							{strings.STICKY_FOOTER.HEADING.COLLECTIONS}
-						</LSpan>
-					</div>
-				</a>
-			</Link>
-		) : (
-			<Link
-				prefetch={false}
-				as={this.getClickUrl()}
-				href={this.getClickUrlHref()}
-			>
-				<a
-					className={'tile block cities-tab'}
-					onClick={this.switchActiveTab}
-				>
-					<div className='icon'>
-						<ExploreSvg />
-					</div>
-					<div className='text'>
-						<LSpan>{strings.STICKY_FOOTER.HEADING.CITIES}</LSpan>
-					</div>
-				</a>
-			</Link>
-		);
 
 	handleSearchTabClick = e => {
 		this.sendAnalyticsEvent();
@@ -189,22 +143,18 @@ class StickyFooterElements extends React.Component {
 		} = this.props;
 		this.removeActiveTab();
 		switch (true) {
-			case pathname.includes('/cities/'):
-				this.activateTab('feed-tab');
-				break;
 			case pathname.includes('/search'):
 				this.activateTab('search-tab');
 				break;
 			case pathname.includes('/categories'):
 				this.activateTab('collections-tab');
 				break;
-			case pathname.includes('/cities'):
-				this.activateTab('cities-tab');
-				break;
 			case pathname.includes('/profile'):
 				this.activateTab('account-tab');
 				break;
 			default:
+				this.activateTab('feed-tab');
+				break;
 		}
 	};
 
@@ -217,37 +167,76 @@ class StickyFooterElements extends React.Component {
 			currentPage,
 			router: location,
 			host,
-			citiesMap,
 			currentCityCode,
 			paramLang,
 		} = this.props;
-		const cityDisplayName = getCityDisplayName(citiesMap, currentCityCode);
 		return (
 			<Conditional
 				if={!hideMobileStickyFooter({ currentPage, location, host })}
 			>
 				<div className='sticky-footer' ref={this.stickyFooterNode}>
-					<Conditional if={cityDisplayName}>
+					<Link
+						as={this.getClickUrl(currentCityCode ? 'city' : '')}
+						href={this.getClickUrlHref(
+							currentCityCode ? 'city' : '',
+						)}
+					>
+						<a
+							className={'tile block feed-tab'}
+							onClick={this.switchActiveTab}
+						>
+							<div className='icon'>
+								<ExploreSvg />
+							</div>
+							<div className='text'>
+								<LSpan>
+									{strings.STICKY_FOOTER.HEADING.EXPLORE}
+								</LSpan>
+							</div>
+						</a>
+					</Link>
+					<Link
+						as={this.getClickUrl('search')}
+						href={this.getClickUrlHref('search')}
+					>
+						<a
+							className={'tile block search-tab'}
+							onClick={this.handleSearchTabClick}
+						>
+							<div className='icon'>
+								<SmallSearchIconSvg />
+							</div>
+							<div className='text'>
+								<LSpan>
+									{strings.STICKY_FOOTER.HEADING.SEARCH}
+								</LSpan>
+							</div>
+						</a>
+					</Link>
+					<Conditional if={currentCityCode}>
 						<Link
-							as={this.getClickUrl('cities')}
-							href={this.getClickUrlHref('cities')}
+							prefetch={false}
+							as={this.getClickUrl('categories')}
+							href={this.getClickUrlHref('categories')}
 						>
 							<a
-								className={'tile block feed-tab'}
+								className={'tile block collections-tab'}
 								onClick={this.switchActiveTab}
 							>
 								<div className='icon'>
-									<ExploreSvg />
+									<CollectionsSvg />
 								</div>
 								<div className='text'>
 									<LSpan>
-										{strings.STICKY_FOOTER.HEADING.EXPLORE}
+										{
+											strings.STICKY_FOOTER.HEADING
+												.COLLECTIONS
+										}
 									</LSpan>
 								</div>
 							</a>
 						</Link>
 					</Conditional>
-					{this.getMiddleItem()}
 					<Link
 						href={`${paramLang ? '/[lang]' : ''}/profile`}
 						as={`${paramLang ? `/${paramLang}` : ''}/profile`}
@@ -261,7 +250,6 @@ class StickyFooterElements extends React.Component {
 							</div>
 							<div className='text'>
 								<LSpan>
-									{' '}
 									{strings.STICKY_FOOTER.HEADING.ACCOUNT}
 								</LSpan>
 							</div>

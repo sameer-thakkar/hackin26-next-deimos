@@ -1,0 +1,768 @@
+/* Node Dependencies */
+import React from 'react';
+import Router from 'next/router';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+import { connect } from 'react-redux';
+import { List } from 'immutable';
+import classNames from 'classnames';
+import Link from 'next/link';
+
+/* Utilities */
+import { getWebPathString } from 'Utils/urlUtils';
+import {
+	getCitiesMap,
+	getDiscoverableCityCodes,
+	getCurrentCityCode,
+	getCurrentPage,
+	getUser,
+	getCloseByCityCodes,
+	getCurrentCity,
+} from 'Utils/stateUtils';
+import {
+	getCityCountryName,
+	getDetailedCityData,
+	getRecentEntitiesFromLocalStore,
+} from 'Utils/cityUtils';
+import { getAlgoliaIndexSetting } from 'Utils/algoliaUtils';
+import { truncateToWord } from 'Utils/stringUtils';
+
+/* Components/Containers */
+import Conditional from 'Components/common/conditional';
+import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
+import Image from 'Components/common/image';
+
+/* Constants */
+import { strings } from 'Constants/strings';
+import { SEARCH_LOCATION, PAGE_TYPE } from 'Constants/constants';
+
+/* Assets */
+import {
+	LocationPinSVG,
+	SmallSearchIconSvg,
+	CollectionsSvg,
+} from 'Assets/svg/feedPage';
+
+/* Typography */
+import fonts from 'Static/typography/fonts';
+import colors from 'Static/typography/colors';
+
+/* Styled Components */
+const UniversalSearchWrapper = styled.div`
+	border: 1px solid ${colors.GREY['E2']};
+	border-radius: 8px !important;
+	background: ${colors.WHITE} !important;
+	.location-pin-icon {
+		width: 1.6em;
+		height: 1.6em;
+		margin-left: 1.6em;
+	}
+
+	input {
+		width: 80%;
+		margin-left: 0.5em;
+		font-size: 1.6em;
+		line-height: 1em;
+		font-family: ${fonts.AVENIR};
+		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
+		color: ${colors.GREY['44']};
+		&::placeholder {
+			color: ${colors.GREY['9F']};
+		}
+		&:focus {
+			outline: none;
+			&::placeholder {
+				color: ${colors.GREY['9F']};
+			}
+		}
+	}
+`;
+
+const UniversalSearchResultsDropdown = styled.div`
+	position: absolute;
+	top: ${props => (props.pageType === PAGE_TYPE.CITIES ? '5.6em' : '5.6em')};
+	border: 1px solid ${colors.GREY.E2};
+	width: ${props =>
+		props.pageType === PAGE_TYPE.CITIES ? '38.4em' : '58.8em'};
+	border-radius: 0.8em;
+	background: ${colors.WHITE};
+	z-index: 99;
+	padding: 1.6em 0 1.2em 0;
+	&.top-modified {
+		top: 6.2em;
+	}
+	${props => (props.pageType === PAGE_TYPE.CITIES ? 'right: 0' : '')}
+`;
+
+const ResultSection = styled.div`
+	display: flex;
+	flex-direction: column;
+`;
+
+export const ResultSectionHeading = styled.div`
+	font-size: 1.2em;
+	font-family: ${fonts.GRAPHIK};
+	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+	color: ${colors.GREY['66']};
+	line-height: 1.3333333333em;
+	margin: 0.6666666667em 1.3333333333em;
+`;
+
+export const ResultsItem = styled.div`
+	display: flex;
+	flex-direction: column;
+	.city-link-desktop {
+		padding: 0.8em 1.6em;
+		font-size: 10px;
+		&:hover {
+			background: ${colors.GREY['F8']};
+		}
+	}
+	.city-link {
+		padding: 0.8em 1.6em;
+		font-size: 10px;
+	}
+`;
+
+export const NoResultsSection = styled.div`
+	display: flex;
+	align-items: center;
+	padding: 1.6em;
+	cursor: pointer;
+	&:hover {
+		background: ${colors.GREY['F8']};
+	}
+	.digital-icon {
+		width: 1.6em;
+		height: 1.6em;
+		margin-right: 0.8em;
+	}
+	.explore-dex-text {
+		font-size: 1.4em;
+		font-family: ${fonts.GRAPHIK};
+		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+		color: ${colors.GREY['88']};
+		line-height: 1.14em;
+	}
+	.mobile-search {
+		padding-top: 4em;
+	}
+`;
+
+const SearchResultLinks = styled.a`
+	display: flex;
+	flex: 1;
+	img {
+		border-radius: 0.4em;
+		max-width: fit-content;
+	}
+	&.city-link-desktop {
+		padding: 0.8em 1.6em;
+		font-size: 10px;
+		&:hover {
+			background: ${colors.GREY['F8']};
+		}
+	}
+	&.city-link {
+		padding: 0.8em 1.6em;
+		font-size: 10px;
+	}
+
+	.icon-container {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		width: 4.4em;
+		height: 4.4em;
+		border: 1px solid ${colors.GREY.E2};
+		background-color: ${colors.GREY.F8};
+		border-radius: 0.4em;
+		svg {
+			width: 1.8em;
+			height: 1.8em;
+		}
+	}
+	.city-description {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		margin-left: 1.2em;
+		font-size: 10px;
+		.city-name {
+			font-size: 1.4em;
+			font-family: ${fonts.GRAPHIK};
+			font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+			color: ${colors.GREY['44']};
+			line-height: 1.2857142857em;
+		}
+		.country-name {
+			margin-top: 0.4em;
+			font-size: 1.1em;
+			font-family: ${fonts.AVENIR};
+			font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+			color: ${colors.GREY['88']};
+			line-height: 1.0909090909em;
+		}
+	}
+	.search-item-container {
+		display: flex;
+		font-size: 10px;
+		margin-left: 1.2em;
+		justify-content: center;
+		align-items: center;
+
+		.input-text {
+			font-size: 1.4em;
+			font-family: ${fonts.GRAPHIK};
+			font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+			color: ${colors.GREY['44']};
+			line-height: 1.2857142857em;
+		}
+		.search-text {
+			color: ${colors.GREY['88']};
+			margin-right: 0.4em;
+		}
+	}
+`;
+
+const SearchContainer = styled.div`
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 10.5em;
+	height: 4.4em;
+	background-color: ${colors.PINK};
+	border-radius: 6px;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+	position: absolute;
+	right: 0.6em;
+	cursor: pointer;
+	span.search-icon {
+		font-size: 1.6em;
+		font-family: ${fonts.AVENIR};
+		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+		color: ${colors.WHITE};
+		line-height: 1em;
+	}
+`;
+
+const ImagePlaceholderBlock = styled.div`
+	width: 4.4em;
+	height: 4.4em;
+	background-color: ${colors.GREY.E2};
+	border-radius: 0.4em;
+`;
+
+class UniversalSelectorElements extends React.Component {
+	static propTypes = {
+		citiesMap: PropTypes.object.isRequired,
+		cityCodes: PropTypes.instanceOf(List).isRequired,
+		currentCityCode: PropTypes.string,
+		currentPage: PropTypes.string,
+		onCitySelected: PropTypes.func.isRequired,
+		shallNotTransit: PropTypes.bool,
+		location: PropTypes.object.isRequired,
+	};
+	state = {
+		universalInputValue: '',
+		isUniversalSearchInputFocused: false,
+		isFetchingCityResults: false,
+		isFetchingCollectionsResults: false,
+		isFetchingExperiencesResults: false,
+		topCitySearchCodeResults: [],
+		topProductSearchCodeResults: [],
+		topCollectionsSearchCodeResults: [],
+	};
+
+	handleUniversalSearchInput = e => {
+		this.setState(
+			{
+				universalInputValue: e.target.value,
+			},
+			() => {
+				const { universalInputValue } = this.state;
+				const {
+					citySearchIndex,
+					productSearchIndex,
+					collectionSearchIndex,
+				} = this.props;
+				if (universalInputValue.length > 0) {
+					this.setState(
+						{
+							isFetchingCityResults: true,
+							isFetchingCollectionsResults: true,
+							isFetchingExperiencesResults: true,
+						},
+						() => {
+							citySearchIndex
+								.search(
+									universalInputValue,
+									getAlgoliaIndexSetting(['displayName', 'country.displayName', 'timeZone' ], 1),
+								)
+								.then(({ hits }) => {
+									this.setState({
+										topCitySearchCodeResults: hits,
+										isFetchingCityResults: false,
+									});
+								});
+
+							productSearchIndex
+								.search(
+									universalInputValue,
+									getAlgoliaIndexSetting(['name'], 2),
+								)
+								.then(({ hits }) => {
+									this.setState({
+										topProductSearchCodeResults: hits,
+										isFetchingExperiencesResults: true,
+									});
+								});
+
+							collectionSearchIndex
+								.search(
+									universalInputValue,
+									getAlgoliaIndexSetting(['displayName'], 2),
+								)
+								.then(({ hits }) => {
+									this.setState({
+										topCollectionsSearchCodeResults: hits,
+										isFetchingCollectionsResults: true,
+									});
+								});
+						},
+					);
+				}
+			},
+		);
+	};
+
+	handleCitySearchFocus = () => {
+		const {setFetchNearbyCities} = this.props;
+		this.setState({ isUniversalSearchInputFocused: true });
+		if(setFetchNearbyCities){
+			setFetchNearbyCities();
+		}
+	};
+
+	handleCloseByCities= () => {
+		const {setFetchNearbyCities} = this.props;
+		if(setFetchNearbyCities){
+			setFetchNearbyCities();
+		}
+	};
+
+	handleClickOutside = () => {
+		this.setState({
+			isUniversalSearchInputFocused: false,
+		});
+	};
+
+	handleSearchButton = searchPageUrl => {
+		if (searchPageUrl) Router.push(searchPageUrl);
+	};
+
+	handleEnterPressed = target => {
+		const { lang, currentCity } = this.props;
+		let cityDisplayName = '';
+		if (currentCity) {
+			cityDisplayName = currentCity.get('displayName');
+		}
+		const { universalInputValue } = this.state;
+		if (
+			target.charCode === 13
+		) {
+			const searchPageUrl = `${
+				lang ? `/${lang}` : ''
+			}/search?q=${universalInputValue}&c=${getWebPathString(
+				cityDisplayName,
+			)}`;
+			this.handleSearchButton(searchPageUrl);
+		}
+	};
+
+	getCombinedResults = () => {
+		const { citiesMap, lang } = this.props;
+		const {
+			topCitySearchCodeResults,
+			topProductSearchCodeResults,
+			topCollectionsSearchCodeResults,
+		} = this.state;
+		const combinedResults = [
+			...topCitySearchCodeResults,
+			...topProductSearchCodeResults,
+			...topCollectionsSearchCodeResults,
+		];
+		combinedResults.forEach(results => {
+			const {
+				cityCode,
+				urlSlugs,
+				neighbourhood,
+				id,
+				cityName,
+				displayName,
+				name,
+			} = results;
+			const type = urlSlugs
+				? 'city'
+				: neighbourhood
+				? 'product'
+				: 'collections';
+			let pageHref;
+			let countryAndCityDescription;
+			const countryName = getCityCountryName(citiesMap, cityCode);
+			switch (type) {
+				case 'city':
+					pageHref = urlSlugs[lang ? lang.toUpperCase() : 'EN'];
+					countryAndCityDescription = countryName;
+					break;
+				case 'collections':
+					pageHref = `${lang ? `/${lang}` : ''}/category/${id}`;
+					countryAndCityDescription = `${cityName}${
+						countryName ? `, ${countryName}` : ''
+					}`;
+					break;
+				case 'product':
+					pageHref = `${lang ? `/${lang}` : ''}/tour/${id}`;
+					countryAndCityDescription = `${cityName}${
+						countryName ? `, ${countryName}` : ''
+					}`;
+					break;
+				default:
+					pageHref = null;
+					break;
+			}
+			results.countryAndCityDescription = countryAndCityDescription;
+			results.pageHref = pageHref;
+			results.searchType = type;
+			results.key = `${type}_${displayName || name}_${id || cityCode}`;
+		});
+		return combinedResults;
+	};
+
+	renderSearchResults = ({
+		title,
+		results,
+		numberOfResults,
+		isNearBy,
+		isSearchResults,
+		isRecentSearches,
+	}) => {
+		const { lang, citiesMap } = this.props;
+		const resultSectionClassName = classNames({
+			'nearby-cities-section': isNearBy,
+			'search-result-section': isSearchResults,
+		});
+		const resultsData = isSearchResults
+			? this.getCombinedResults()
+			: results;
+		return (
+			<ResultSection className={resultSectionClassName}>
+				<Conditional if={title}>
+					<ResultSectionHeading>{title}</ResultSectionHeading>
+				</Conditional>
+				<ResultsItem>
+					{resultsData &&
+						resultsData.map((result, index) => {
+							if (index >= numberOfResults) return;
+							const {
+								cityCode,
+								displayName,
+								name,
+								pageAsPath,
+								countryAndCityDescription,
+								searchType,
+								country,
+								id,
+								urlSlugs,
+								imageUrl,
+								urlSlug,
+								key,
+							} = result;
+							let countryName;
+							let recentSearchDisplayName;
+							let recentSearchCountryName;
+							let recentSearchCityAndCountryName;
+							let recentSearchCityAs;
+							if (
+								isRecentSearches &&
+								citiesMap &&
+								citiesMap.size > 0
+							) {
+								recentSearchDisplayName = citiesMap.getIn([
+									cityCode,
+									'displayName',
+								]);
+								recentSearchCountryName = citiesMap.getIn([
+									cityCode,
+									'country',
+									'displayName',
+								]);
+								recentSearchCityAs = citiesMap.getIn([
+									cityCode,
+									'urlSlugs',
+									lang ? lang.toUpperCase() : 'EN',
+								]);
+								if (searchType === 'city') {
+									recentSearchCityAndCountryName = recentSearchCountryName;
+								} else {
+									recentSearchCityAndCountryName = `${recentSearchDisplayName}, ${recentSearchCountryName}`;
+								}
+							}
+							if (!countryAndCityDescription && country) {
+								const { displayName } = country;
+								countryName = displayName;
+							}
+							let searchTypeIcon;
+							let pageLinkHref;
+							let pageLinkAs;
+							switch (searchType) {
+								case 'city':
+									searchTypeIcon = <LocationPinSVG />;
+									pageLinkHref = `/[lang]/cities/[city]?city=${getWebPathString(
+										displayName || recentSearchDisplayName,
+									)}&lang=${lang ? lang : 'en'}`;
+									pageLinkAs = isRecentSearches
+										? recentSearchCityAs
+										: urlSlugs &&
+										  urlSlugs[
+												lang ? lang.toUpperCase() : 'EN'
+										  ];
+									break;
+								case 'collections':
+									searchTypeIcon = <CollectionsSvg />;
+									pageLinkHref = `/[lang]/category/[id]?id=${id}&lang=${
+										lang ? lang : 'en'
+									}`;
+									pageLinkAs = isRecentSearches
+										? pageAsPath
+										: urlSlug;
+									break;
+								case 'product':
+									searchTypeIcon = imageUrl ? (
+										<Image
+											className='city-image'
+											url={imageUrl}
+											width={44}
+											height={44}
+											alt={displayName || name}
+											render={true}
+										/>
+									) : (
+										<ImagePlaceholderBlock />
+									);
+
+									pageLinkHref = `/[lang]/tour/[id]?id=${id}&lang=${
+										lang ? lang : 'en'
+									}`;
+									pageLinkAs = isRecentSearches
+										? pageAsPath
+										: urlSlug;
+									break;
+								default:
+									searchTypeIcon = <LocationPinSVG />;
+									break;
+							}
+							if (isNearBy) {
+								pageLinkAs = citiesMap.getIn([
+									cityCode,
+									'urlSlugs',
+									lang ? lang.toUpperCase() : 'EN',
+								]);
+								pageLinkHref = `/[lang]/cities/[city]?city=${getWebPathString(
+									displayName || recentSearchDisplayName,
+								)}&lang=${lang ? lang : 'en'}`;
+							}
+							return (
+								<Link
+									as={pageLinkAs}
+									href={pageLinkHref}
+									passHref
+									key={
+										key ||
+										`${searchType}_${displayName || name}_${
+											id || cityCode
+										}`
+									}
+								>
+									<SearchResultLinks className='city-link-desktop'>
+										<div className={'icon-container'}>
+											{searchTypeIcon}
+										</div>
+										<div className='city-description'>
+											<h2 className='city-name'>
+												{`${truncateToWord(
+													displayName ||
+														name ||
+														recentSearchDisplayName,
+													65,
+												)}`}
+											</h2>
+											<h2 className='country-name'>
+												{countryAndCityDescription ||
+													countryName ||
+													recentSearchCityAndCountryName}
+											</h2>
+										</div>
+									</SearchResultLinks>
+								</Link>
+							);
+						})}
+				</ResultsItem>
+			</ResultSection>
+		);
+	};
+
+	render() {
+		const {
+			searchLocation,
+			lang,
+			closeByCityCodes,
+			citiesMap,
+			currentCity
+		} = this.props;
+		let cityDisplayName = '';
+		if (currentCity) {
+			cityDisplayName = currentCity.get('displayName');
+		}
+		const {
+			universalInputValue,
+			isUniversalSearchInputFocused,
+			isFetchingCityResults,
+			isFetchingCollectionsResults,
+			isFetchingExperiencesResults,
+			topCitySearchCodeResults,
+			topProductSearchCodeResults,
+			topCollectionsSearchCodeResults,
+		} = this.state;
+		const citySearchDropdownClass = classNames({
+			'top-modified': searchLocation === SEARCH_LOCATION.MID,
+		});
+		const recentCitySearches = getRecentEntitiesFromLocalStore();
+		const showCloseByCities =
+			closeByCityCodes &&
+			closeByCityCodes.size > 0 &&
+			!universalInputValue &&
+			!(recentCitySearches && recentCitySearches.length > 0);
+		const showRecentSearches =
+			recentCitySearches &&
+			recentCitySearches.length > 0 &&
+			!showCloseByCities &&
+			!universalInputValue;
+		const doesUniversalSearchResultExists = !!(
+			(topCitySearchCodeResults && topCitySearchCodeResults.length > 0) ||
+			(topProductSearchCodeResults &&
+				topProductSearchCodeResults.length > 0) ||
+			(topCollectionsSearchCodeResults &&
+				topCollectionsSearchCodeResults.length > 0)
+		);
+		const isFetchingResults =
+			isFetchingCityResults &&
+			isFetchingCollectionsResults &&
+			isFetchingExperiencesResults;
+		const locationPinClass = classNames({
+			'location-pin-icon': true,
+		});
+
+		const searchPageUrl = `${
+			lang ? `/${lang}` : ''
+		}/search?q=${universalInputValue}&c=${getWebPathString(
+			cityDisplayName,
+		)}`;
+		return (
+			<UniversalSearchWrapper className='city-selector-wrapper'>
+				<SmallSearchIconSvg className={locationPinClass} />
+				<input
+					type='search'
+					autoComplete='off'
+					value={universalInputValue}
+					onChange={this.handleUniversalSearchInput}
+					placeholder={strings.CITY_SEARCH_PAGE.HEADING}
+					onFocus={this.handleCitySearchFocus}
+					onKeyPress={this.handleEnterPressed}
+					onMouseEnter={this.handleCloseByCities}
+				/>
+				<Conditional if={searchLocation === SEARCH_LOCATION.MID}>
+					<SearchContainer
+						onClick={() => this.handleSearchButton(searchPageUrl)}
+					>
+						<span className={'search-icon'}>
+							{strings.STICKY_FOOTER.HEADING.SEARCH}
+						</span>
+					</SearchContainer>
+				</Conditional>
+				<Conditional if={isUniversalSearchInputFocused}>
+					<UniversalSearchResultsDropdown
+						className={citySearchDropdownClass}
+					>
+						<Conditional if={showCloseByCities}>
+							{this.renderSearchResults({
+								title: strings.CITY_SEARCH_PAGE.CLOSE_CITIES,
+								results: getDetailedCityData(
+									closeByCityCodes,
+									citiesMap,
+								),
+								numberOfResults: 3,
+								isNearBy: true,
+							})}
+						</Conditional>
+						<Conditional if={showRecentSearches}>
+							{this.renderSearchResults({
+								title: strings.CITY_SEARCH_PAGE.RECENT_SEARCHES,
+								results: recentCitySearches,
+								numberOfResults: 5,
+								isRecentSearches: true,
+							})}
+						</Conditional>
+						<Conditional if={universalInputValue}>
+							{this.renderSearchResults({
+								tittle: null,
+								numberOfResults: 5,
+								isNearBy: false,
+								isSearchResults: true,
+							})}
+						</Conditional>
+						<Conditional if={universalInputValue}>
+							<SearchResultLinks
+								className='city-link-desktop'
+								href={searchPageUrl}
+							>
+								<div className={'icon-container'}>
+									<SmallSearchIconSvg className='digital-icon' />
+								</div>
+								<div className={'search-item-container'}>
+									<h2 className='input-text search-text '>
+										{strings.STICKY_FOOTER.HEADING.SEARCH}
+									</h2>
+									<h2 className='input-text'>
+										{universalInputValue}
+									</h2>
+								</div>
+							</SearchResultLinks>
+						</Conditional>
+						<Conditional if={false}>
+							<NoResultsSection className='explore-digital-experiences-section'>
+								<span className='explore-dex-text'>
+									{strings.CITY_SEARCH_PAGE.SEARCHING}
+								</span>
+							</NoResultsSection>
+						</Conditional>
+					</UniversalSearchResultsDropdown>
+				</Conditional>
+			</UniversalSearchWrapper>
+		);
+	}
+}
+
+const mapStateToProps = state => ({
+	citiesMap: getCitiesMap(state),
+	cityCodes: getDiscoverableCityCodes(state),
+	currentCityCode: getCurrentCityCode(state),
+	closeByCityCodes: getCloseByCityCodes(state),
+	currentCity: getCurrentCity(state),
+	currentPage: getCurrentPage(state),
+	user: getUser(state),
+});
+const UniversalSearch = connect(mapStateToProps)(
+	enhanceWithClickOutside(UniversalSelectorElements),
+);
+export default UniversalSearch;

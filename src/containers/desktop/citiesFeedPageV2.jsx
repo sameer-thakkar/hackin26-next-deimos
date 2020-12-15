@@ -32,7 +32,7 @@ import DownloadSection from 'Components/desktop/downloadSection';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 import BannerCarousel from 'Components/desktop/bannerCarousel';
-import CitySelectorSearchStrip from 'Components/common/citySelectorSearchStrip';
+import UniversalSearchStrip from 'Components/common/universalSearchStrip';
 import {
 	BANNERS_PLATFORM,
 	PAGE_TYPE,
@@ -148,6 +148,7 @@ class CitiesPageElements extends React.Component {
 			lang,
 			helmetFunctions,
 			isDigitalExperienceCity,
+			setFetchNearbyCities
 		} = this.props;
 		return (
 			<div className='feed-wrapper'>
@@ -160,7 +161,7 @@ class CitiesPageElements extends React.Component {
 					<BannerCarousel
 						bannerParams={`platform=${BANNERS_PLATFORM.DESKTOP}`}
 					/>
-					<CitySelectorSearchStrip
+					<UniversalSearchStrip
 						onCityChange={onCityChange}
 						cookies={cookies}
 						host={host}
@@ -168,6 +169,7 @@ class CitiesPageElements extends React.Component {
 						location={location}
 						query={query}
 						lang={lang}
+						setFetchNearbyCities={setFetchNearbyCities}
 					/>
 					<Conditional if={!isDigitalExperienceCity}>
 						<div className='core-column-container'>

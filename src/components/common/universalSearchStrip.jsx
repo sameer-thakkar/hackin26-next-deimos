@@ -1,22 +1,24 @@
 /* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
+import classNames from 'classnames';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 /* Components/Containers */
-import CitySelector from './citySelector';
+import UniversalSearch from './universalSearch';
 import Conditional from './conditional';
-import SearchBox from './searchBox';
-import LSpan from './localizedTags/localizedSpan';
+
 /* Constants */
-import { strings } from 'Constants/strings';
+import { SEARCH_LOCATION } from 'Constants/constants';
+
 /* Utilities */
 import { getBaseHost } from 'Utils/urlUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
+
 /* Context */
 import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
 
-class CitySelectorSearchStrip extends React.Component {
+class UniversalSearchStrip extends React.Component {
 	static propTypes = {
 		searchLocation: PropTypes.string.isRequired,
 		onCityChange: PropTypes.func,
@@ -52,38 +54,30 @@ class CitySelectorSearchStrip extends React.Component {
 		const {
 			lang,
 			location,
-			query,
 			searchLocation,
 			shallNotTransit,
 			showCitiesList,
+			setFetchNearbyCities
 		} = this.props;
+		const universalSearchStripClassName = classNames({
+			'universal-search-strip': true,
+			'mid-location': searchLocation === SEARCH_LOCATION.MID,
+		});
 		return (
 			<AlgoliaSearchContext.Consumer>
 				{algoliaSearchIndexes => (
-					<div className='city-selector-search-strip'>
+					<div className={universalSearchStripClassName}>
 						<Conditional if={showCitiesList}>
-							<CitySelector
+							<UniversalSearch
 								onCitySelected={this.onCitySelected}
 								shallNotTransit={shallNotTransit}
 								lang={lang}
 								location={location}
 								searchLocation={searchLocation}
 								{...algoliaSearchIndexes}
+								setFetchNearbyCities={setFetchNearbyCities}
 							/>
 						</Conditional>
-						<SearchBox
-							registerOnSubmit={this.registerOnSubmit}
-							searchLocation={searchLocation}
-							location={location}
-							query={query}
-							{...algoliaSearchIndexes}
-						/>
-						<div
-							className='search-button main-cta-button'
-							onClick={this.onSearchClick}
-						>
-							<LSpan>{strings.SEARCH_BAR.CTA}</LSpan>
-						</div>
 					</div>
 				)}
 			</AlgoliaSearchContext.Consumer>
@@ -97,5 +91,5 @@ const mapStateToProps = state => ({
 });
 
 export default withCookies(
-	connect(mapStateToProps, null)(CitySelectorSearchStrip),
+	connect(mapStateToProps, null)(UniversalSearchStrip),
 );

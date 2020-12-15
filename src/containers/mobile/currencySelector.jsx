@@ -1,11 +1,16 @@
 import React from 'react';
+import Cookies from 'nookies';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { fromJS, Map } from 'immutable';
 import withCookies from 'HOC/withCookies';
 import { changeCurrency } from 'Actions/currency';
-import { CURRENCY_CODES } from 'Constants/constants';
-import { getCurrenciesMap, getCurrentCurrency } from 'Utils/stateUtils';
+import { COOKIE, CURRENCY_CODES } from 'Constants/constants';
+import {
+	getCurrenciesMap,
+	getCurrentCurrency,
+	getGeolocationCurrency,
+} from 'Utils/stateUtils';
 import SelectorModal from 'Components/mobile/selectorModal';
 import SelectionListItem from 'Models/selectionListItem';
 import { filterPredicateFactory } from 'Utils/gen';
@@ -22,11 +27,16 @@ class CurrencySelectorElements extends React.Component {
 	};
 
 	getSelectionList = () => {
-		const { currenciesMap, currencyCode: currentCurrencyCode } = this.props;
-		const currencyCodesList = CURRENCY_CODES.join(',').split(',');
-		if (currencyCodesList.indexOf(currentCurrencyCode) === -1) {
-			currencyCodesList.push(currentCurrencyCode);
+		const { currenciesMap, geolocationCurrency } = this.props;
+		let currencyCodesList;
+		currencyCodesList = CURRENCY_CODES.join(',').split(',');
+		if (currencyCodesList.indexOf(geolocationCurrency) !== -1) {
+			currencyCodesList.splice(
+				currencyCodesList.indexOf(geolocationCurrency),
+				1,
+			);
 		}
+		currencyCodesList.unshift(geolocationCurrency);
 		return currencyCodesList.map(currencyCode => {
 			const currency = currenciesMap.get(currencyCode);
 			if (!currency) return new SelectionListItem();
@@ -47,6 +57,7 @@ class CurrencySelectorElements extends React.Component {
 			currencyCode: currentCurrencyCode,
 			onCurrencySelected,
 			cookies,
+			isHeader,
 		} = this.props;
 		if (currentCurrencyCode !== currencyCode) {
 			onCurrencySelected({ currencyCode, cookies });
@@ -57,6 +68,14 @@ class CurrencySelectorElements extends React.Component {
 				),
 				3000,
 			);
+			if (isHeader) {
+				Cookies.set({}, COOKIE.CURRENT_CURRENCY, currencyCode, {
+					httpOnly: false,
+					path: '/',
+				});
+
+				window.location.reload();
+			}
 		}
 	};
 
@@ -81,6 +100,7 @@ class CurrencySelectorElements extends React.Component {
 const mapStateToProps = (state, _ownProps) => ({
 	currenciesMap: getCurrenciesMap(state) || new Map(),
 	currencyCode: getCurrentCurrency(state),
+	geolocationCurrency: getGeolocationCurrency(state),
 });
 
 const mapDispatchToProps = dispatch => ({

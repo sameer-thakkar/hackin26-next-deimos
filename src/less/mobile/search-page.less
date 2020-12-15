@@ -3,24 +3,30 @@
 .search-page-wrapper {
 	background: white;
 	padding-bottom: 5em;
+	margin-top:2.4em;
 
 	.search-header-container {
 		position: fixed;
 		top: 0;
 		z-index: 100;
 		width: 100%;
-		height: 5em;
+		height: 8em;
 		overflow: hidden;
-		background: white;
+		background: @white;
+		padding: 0 2em;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		flex: 1;
 
 		svg {
-			margin: 1.7em 2em;
 			float: left;
 			cursor: pointer;
 		}
 
 		.search-input-wrapper {
 			top: 0;
+			width: calc(100vw - 7.2em);
 			box-shadow: none;
 			margin: 0 2em 0 5.6em;
 
@@ -37,7 +43,7 @@
 	}
 
 	.search-count-display {
-		padding: 2em 1em 0.8em;
+		padding: 2em;
 	}
 
 	.gray-hr {

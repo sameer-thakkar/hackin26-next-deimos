@@ -21,7 +21,7 @@ import { getUserProfileType } from './stateUtils';
 import { read } from 'Utils/localStoreUtils';
 
 export const getWebPathString = str =>
-	replaceNotAlphaNumbericWithHyphen(str.toLowerCase());
+	str && replaceNotAlphaNumbericWithHyphen(str.toLowerCase());
 
 export const getSEOLanguageLabel = lang => {
 	const langInLowerCase = lang.toLowerCase();

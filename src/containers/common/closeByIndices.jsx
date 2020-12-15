@@ -4,11 +4,12 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 /* Actions */
 import { receiveCloseByCities } from 'Actions/city';
+import { getCloseByCityCodes } from 'Utils/stateUtils';
 
-class CloseByCities extends Component {
+class CloseByIndices extends Component {
 	componentDidUpdate(prevProps) {
-		const { citySearchIndex, onReceiveCloseByCities } = this.props;
-		if (citySearchIndex !== prevProps.citySearchIndex) {
+		const { citySearchIndex, onReceiveCloseByCities, closeByCityCodes, fetchNearbyCities } = this.props;
+		if (citySearchIndex !== prevProps.citySearchIndex && !(closeByCityCodes && closeByCityCodes.size > 0) && fetchNearbyCities) {
 			citySearchIndex
 				.search('', {
 					aroundLatLngViaIP: true,
@@ -29,10 +30,15 @@ class CloseByCities extends Component {
 	}
 }
 
-CloseByCities.propTypes = {
+CloseByIndices.propTypes = {
 	citySearchIndex: PropTypes.object,
 	onReceiveCloseByCities: PropTypes.func,
+	fetchNearbyCities: PropTypes.bool
 };
+
+const mapStateToProps = state => ({
+	closeByCityCodes: getCloseByCityCodes(state),
+});
 
 const mapDispatchToProps = dispatch => ({
 	onReceiveCloseByCities: cityCodes => {
@@ -40,4 +46,4 @@ const mapDispatchToProps = dispatch => ({
 	},
 });
 
-export default connect(null, mapDispatchToProps)(CloseByCities);
+export default connect(mapStateToProps, mapDispatchToProps)(CloseByIndices);

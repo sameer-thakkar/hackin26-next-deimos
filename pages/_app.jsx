@@ -24,6 +24,7 @@ import { changeLanguage } from 'Actions/language';
 import { changeUserProfileType } from 'Actions/user';
 import { getDomainConfig } from 'Thunks/domain';
 import { configureStore } from 'Store/configureStore';
+import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { ProfileType } from 'Models/user';
 /* Utilities */
 import {
@@ -76,7 +77,7 @@ import HasOffers from 'Components/common/hasOffers';
 import ServiceWorker from 'Components/common/serviceWorker';
 import WhyHeadoutStrip from 'Components/desktop/whyHeadoutStrip';
 import Conditional from 'Components/common/conditional';
-import CloseByCities from 'Containers/common/closeByCities';
+import CloseByCities from 'Containers/common/closeByIndices';
 import PageLoader from 'Components/common/pageLoader';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 /* Constants */
@@ -87,15 +88,15 @@ import {
 	BARCELONA_PASS_URL,
 	BOOKING_FLOW_TOP_LEVEL_ROUTES,
 	COOKIE,
-	CURRENCY_CODES,
+	CURRENCY_CODES, PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import { page } from 'Reducers/page';
 /* Context */
 import AlgoliaSearchContextProvider, {
 	AlgoliaSearchContext,
 } from 'Contexts/algoliaSearchContext';
+import { changePage } from 'Actions/page';
 
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
@@ -132,16 +133,19 @@ const NonAmpAnalytics = ({ host }) => {
 class AppElements extends App {
 	constructor(props) {
 		super(props);
-		const state = props.store.getState();
+		const { store } = props;
+		const state = store.getState();
 		this.setCustomDimension(state);
 		strings.setContent({
 			default: props.localizedStrings,
 		});
+		store.dispatch(fetchUserGeoLocation());
 	}
 
 	state = {
 		showTimerPopUp: false,
 		pageLoaded: true,
+		fetchNearbyCities: false,
 	};
 
 	componentDidMount() {
@@ -241,6 +245,12 @@ class AppElements extends App {
 		});
 	};
 
+	setFetchNearbyCities = () => {
+		this.setState({
+			fetchNearbyCities: true
+		})
+	};
+
 	setPaddingForMainContainer = () => {
 		if (isServerfromEnvUtils()) {
 			return;
@@ -280,7 +290,7 @@ class AppElements extends App {
 			serverStatusCode,
 		} = this.props;
 		const showComponent = !serverStatusCode;
-		const { showTimerPopUp, pageLoaded } = this.state;
+		const { showTimerPopUp, pageLoaded, fetchNearbyCities } = this.state;
 		const { query } = location;
 		const { lang = 'en' } = query;
 		const isHelpPage = doesCurrentRouteIncludeString('/help', location);
@@ -317,9 +327,7 @@ class AppElements extends App {
 				isHelpPage ||
 				isCreditsPage ||
 				isPostCovid19Page ||
-				isSupplyPartnerPage ||
-				isCitySearchPage ||
-				isBiLinkGeneratorPage
+				isSupplyPartnerPage
 			),
 		});
 		const headerClassMobile = classNames({
@@ -344,6 +352,7 @@ class AppElements extends App {
 				<AlgoliaSearchContextProvider
 					isBookingPage={isBookingPage}
 					searchIndexes={ALGOLIA_SEARCH_INDEXES}
+					lang={lang}
 				>
 					<GoogleTranslate
 						location={location}
@@ -356,7 +365,7 @@ class AppElements extends App {
 						</Conditional>
 						<Notifications key='notifications' />
 						<Conditional if={pageLoaded}>
-							<CommonHeader />
+							<CommonHeader currentPage={currentPage} setFetchNearbyCities={() => this.setFetchNearbyCities()}/>
 						</Conditional>
 						<Conditional
 							if={
@@ -379,6 +388,7 @@ class AppElements extends App {
 								<Component
 									{...pageProps}
 									deviceType={deviceType}
+									setFetchNearbyCities={() => this.setFetchNearbyCities()}
 								/>
 							</div>
 						</Conditional>
@@ -427,7 +437,7 @@ class AppElements extends App {
 						<SafetyDetailsModal />
 						<AlgoliaSearchContext.Consumer>
 							{algoliaSearchIndexes => (
-								<CloseByCities {...algoliaSearchIndexes} />
+								<CloseByCities {...algoliaSearchIndexes} fetchNearbyCities={fetchNearbyCities || currentPage === PAGE_TYPE.CITIES || currentPage === PAGE_TYPE.SEARCH_LIST} />
 							)}
 						</AlgoliaSearchContext.Consumer>
 					</GoogleTranslate>

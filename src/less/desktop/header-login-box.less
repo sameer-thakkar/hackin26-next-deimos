@@ -2,19 +2,33 @@
 
 .header-login-box-wrapper {
 	position: relative;
-	margin-left: 4em;
+	margin-left: 2.4em;
 
 	.login-text {
+		border: 1px solid @gray-66;
 		cursor: pointer;
-		color: @gray-44;
+		color: @gray-66;
 		display: flex;
 		align-items: center;
+		border-radius: 0.4em;
+		justify-content: center;
+		height: 4em;
+		padding: 0 1.6em;
+
+		&:hover{
+			background: @pink;
+			border: 1px solid @pink;
+			span{
+				color: @white;
+			}
+		}
 
 		span {
+			color: @gray-66;
 			vertical-align: middle;
-			margin-left: 1em;
 			font-size: 1.6em;
 			line-height: 1em;
+			font-family: @font-family;
 		}
 
 		svg {

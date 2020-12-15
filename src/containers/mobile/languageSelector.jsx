@@ -4,16 +4,20 @@ import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import { fromJS, Map } from 'immutable';
-import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import {
+	getLocationObjectFromRouter,
+	getStringifiedQueryFromObject,
+} from 'Utils/urlUtils';
 import SelectorModal from 'Components/mobile/selectorModal';
 import { filterPredicateFactory } from 'Utils/gen';
 import { notify } from 'Components/common/notify';
 import { strings } from 'Constants/strings';
 import { getLocalizationLabels } from 'Utils/localizationUtils';
+import { changeLanguage } from 'Actions/language';
 
 class LanguageSelectorElements extends React.Component {
 	static propTypes = {
-		languages: PropTypes.array,
+		languageMap: PropTypes.array,
 		location: PropTypes.object,
 		paramLang: PropTypes.string,
 		deactivateModal: PropTypes.func,
@@ -21,18 +25,24 @@ class LanguageSelectorElements extends React.Component {
 	};
 
 	getSelectionList = () =>
-		this.props.languages.map(({ code, displayName }) =>
+		this.props.languageMap.map(({ code, displayName }) =>
 			fromJS({
 				selectionText: displayName,
 				selectionCode: code,
 			}),
 		);
 
-	getLanguageHref = () => {
-		const { location } = this.props;
-		return location.pathname.indexOf('[lang]') !== -1
-			? location.pathname
-			: `/[lang]${location.pathname}`;
+	getLanguageHref = languageCode => {
+		const {
+			location: { pathname, query },
+		} = this.props;
+		const queryStr = getStringifiedQueryFromObject({
+			...query,
+			lang: languageCode,
+		});
+		return pathname.indexOf('[lang]') !== -1
+			? `${pathname}?${queryStr}`
+			: `/[lang]${pathname}?${queryStr}`;
 	};
 
 	getLanguageUrl = (paramLang = 'en', code) => {
@@ -47,9 +57,16 @@ class LanguageSelectorElements extends React.Component {
 	};
 
 	changeLanguage = async languageCode => {
-		const { paramLang, languages } = this.props;
+		const {
+			paramLang,
+			languageMap,
+			isHeader,
+			deactivateModal,
+			location,
+			onLanguageChange,
+		} = this.props;
 		if (paramLang !== languageCode) {
-			const languageName = languages
+			const languageName = languageMap
 				?.find(({ code }) => code === languageCode)
 				?.get('displayName');
 			// download the new language file
@@ -61,11 +78,19 @@ class LanguageSelectorElements extends React.Component {
 			strings.setContent({
 				default: localizedStrings,
 			});
-
-			Router.replace(
-				this.getLanguageHref(),
-				this.getLanguageUrl(paramLang, languageCode),
-			);
+			if (isHeader) {
+				deactivateModal();
+				onLanguageChange(languageCode);
+				Router.replace(
+					this.getLanguageHref(languageCode),
+					this.getLanguageUrl(paramLang, languageCode),
+				);
+			} else {
+				Router.replace(
+					this.getLanguageHref(),
+					this.getLanguageUrl(paramLang, languageCode),
+				);
+			}
 
 			notify.showConfirmation(
 				strings.formatString(
@@ -93,19 +118,28 @@ class LanguageSelectorElements extends React.Component {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const languages = state.getIn(['languageStore', 'languages']) || new Map();
+	const languageMap =
+		state.getIn(['languageStore', 'languages']) || new Map();
 	const { query, pathname, asPath } = ownProps.router;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const params = location.query;
 	return {
-		languages,
+		languageMap,
 		paramLang: params.lang,
 		location,
 	};
 };
 
+const mapDispatchToProps = dispatch => ({
+	onLanguageChange: paramLang => {
+		dispatch(changeLanguage({ code: paramLang }));
+	},
+});
+
 const LanguageSelector = withCookies(
-	withRouter(connect(mapStateToProps, null)(LanguageSelectorElements)),
+	withRouter(
+		connect(mapStateToProps, mapDispatchToProps)(LanguageSelectorElements),
+	),
 );
 
 export default LanguageSelector;

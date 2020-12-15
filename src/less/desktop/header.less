@@ -20,161 +20,89 @@
 	position: fixed;
 	top: 0;
 	width: 100%;
-	background-color: #fff;
+	background-color: @white;
 	z-index: 100;
-	.-box-shadow(0 1px 1em 0 rgba(0, 0, 0, 0.1));
 	transform: translateZ(0);
+	border-bottom: 1px solid @gray-e2;
 
 	.header {
 		min-width: 100em;
 		max-width: @desktop-general-width;
 		margin: 0 auto;
 		justify-content: space-between;
-		padding: 1.4em 0 2em 0;
+		padding-top: 1.6em;
 
 		.header-first-row {
 			display: flex;
 			height: 4.8em;
+			flex: 1;
+			align-items: center;
+			margin-bottom: 2.8em;
 
-			.left {
+			.logo-wrapper {
+				margin-right: 1.6em;
 				display: flex;
-				align-items: center;
-				flex: 1;
+				justify-content: center;
+				flex-direction: column;
 
-				.logo-wrapper {
-					margin-right: 1.6em;
-					display: flex;
-					justify-content: center;
-					flex-direction: column;
+				.main-logo-wrapper {
+					height: 24px;
 
-					.main-logo-wrapper {
-						height: 24px;
+					img {
+						height: 100%;
 
-						img {
-							height: 100%;
-
-							&.whitewash {
-								filter: brightness(0) invert(1);
-							}
-						}
-					}
-				}
-
-				.city-search-box-wrapper {
-					flex: 1;
-
-					.city-selector-search-strip {
-						transform: none;
-						margin: 0;
-						justify-content: flex-start;
-
-						.city-selector-wrapper {
-							height: 48px;
-							box-shadow: none;
-							background: @off-white;
-							padding: 0 1.6em 0 0;
-							width: 23.3em;
-							.-border-radius(0);
-
-							.location-svg {
-								display: none;
-							}
-
-							.dropdown-selector-wrapper {
-								.drop-down-list.hovered {
-									max-height: 80vh;
-									overflow: auto;
-									visibility: inherit;
-								}
-
-								.city-selector {
-									.default-name-wrapper {
-										span {
-											color: @gray-44;
-										}
-
-										&.selected {
-											span {
-												color: @gray-44;
-											}
-										}
-									}
-								}
-							}
-						}
-
-						.search-input-wrapper {
-							height: 48px;
-							box-shadow: none;
-							background: @off-white;
-							padding: 0 1.6em;
-							flex: 1;
-							.-border-radius(0);
-
-							.search-svg {
-								cursor: pointer;
-								order: 2;
-							}
-
-							input {
-								width: 100% !important;
-								height: 100%;
-							}
-
-						}
-
-						.search-button {
-							display: none;
+						&.whitewash {
+							filter: brightness(0) invert(1);
 						}
 					}
 				}
 			}
 
-			.right {
-				display: flex;
-				align-items: center;
+			.sign-out-link {
+				line-height: 4em;
+				margin-left: 4em;
 
-				.sign-out-link {
-					line-height: 4em;
-					margin-left: 4em;
-
-					&:hover {
-						color: @pink;
-					}
+				&:hover {
+					color: @pink;
 				}
+			}
 
-				.core-loading-dots {
-					margin: 0 12em;
-				}
+			.core-loading-dots {
+				margin: 0 12em;
+			}
+		}
+
+		.left, .right{
+			display: flex;
+		}
+		.highlightText{
+			svg line {
+				stroke: @pink !important;
 			}
 		}
 
 		.header-second-row {
 			display: flex;
 			justify-content: space-between;
-			margin-top: 2em;
-			height: 1.6em;
+			height: 2.8em;
 			.-transition(all, 0.3s, linear);
 			animation: overflow 300ms 1;
 
 			.categories-dropdown-header {
-				margin-top: 0.4rem;
 
 				.categories-dropdown-small-text {
 					font-size: 1.2rem;
 				}
 
 				.categories-dropdown-large-text {
-					font-size: 1em;
-					line-height: 1em;
-					color: @gray-44;
 					display: flex;
 					align-items: center;
+					font-size: 10px;
 
 					svg {
 						width: 1.6rem;
 						height: 1.6rem;
-						margin-left: 0.8rem;
+						margin-right: 0.8rem;
 					}
 				}
 
@@ -182,6 +110,9 @@
 					.categories-dropdown-large-text {
 						svg  path {
 							stroke: @pink;
+						}
+						svg  line {
+							stroke: @pink !important;
 						}
 						color: @pink;
 					}
@@ -232,157 +163,46 @@
 				}
 			}
 
-			.left {
-				display: flex;
-				flex: 1;
+		}
 
-				.header-element-wrapper {
-					margin-right: 2.4em;
-					span{
-						font-size: 1.6em;
-						color: @gray-44;
-						line-height: 1em;
-						font-weight: normal;
-						font-family: @font-family;
-						&:hover{
-							color: @pink;
-						}
-					}
+		.header-element-wrapper {
+			position: relative;
+			font-size: 10px;
+			margin-right: 3em;
+			cursor: pointer !important;
 
+			&:hover{
+				span.header-element-text {
+					color: @pink !important;
 				}
 			}
 
-			.right {
+			.header-element {
+				cursor: pointer;
+				white-space: nowrap;
 				display: flex;
-				&.align-center{
-					align-items: center;
+				align-items: center;
+				justify-content: center;
+				font-size: 10px;
+				&:hover {
+					color: @pink;
 				}
-
-				.popup-container {
-					top: -1.5em !important;
-				}
-
-				.header-element {
-					span {
-						font-size: 1.6em;
-						color: @gray-44;
-						line-height: 1em;
-						font-weight: normal;
-						font-family: @font-family;
-						&:hover{
-							color: @pink;
-						}
-					}
-
-				}
-
-				.help-section {
-					line-height: 6em;
-				}
-
-				.currency-div,
-				.support-div {
-					margin-left: 2.4em;
-
-					.spacing {
-						width: 5em;
-					}
-
-					.display-flex {
-						display: flex;
-					}
-
-					.header-element {
-						span {
-							font-size: 1em;
-							line-height: 1em;
-						}
-					}
-
-					span {
-						.currency-dropdown,
-						.support-dropdown {
-							display: flex;
-							align-items: center;
-
-							span {
-								font-size: 1.6rem;
-								line-height: 1em;
-							}
-
-							svg {
-								width: 1.6em;
-								height: 1.6em;
-								margin-left: 0.8em;
-								display: inline;
-							}
-
-							&:hover {
-								svg path {
-									stroke: @pink;
-								}
-							}
-						}
+				span{
+					font-size: 1.6em;
+					color: @gray-66;
+					line-height: 1em;
+					font-weight: normal;
+					font-family: @font-family;
+					&:hover {
+						color: @pink;
 					}
 				}
 
-				.app-div {
-					margin-left: 2.4em;
-
-					span {
-						font-size: 1em;
-
-						.app-dropdown {
-							color: @gray-44;
-							display: flex;
-							align-items: center;
-
-							span {
-								font-size: 1.6rem;
-							}
-
-							svg {
-								width: 1.6em;
-								height: 1.6em;
-								margin-left: 0.8em;
-								vertical-align: text-bottom;
-							}
-							&:hover{
-								span{
-									color: @pink
-								}
-								svg path{
-									stroke: @pink;
-								}
-							}
-						}
-					}
-				}
-
-				.support-div {
-					line-height: 6em;
-				}
 			}
 		}
 	}
 
-	.header-element-wrapper {
-		position: relative;
 
-		.header-element {
-			cursor: pointer;
-			white-space: nowrap;
-			height: 100%;
-			display: flex;
-			align-items: flex-end;
-			&:hover {
-				color: @pink;
-			}
-		}
-		&.align-center .header-element{
-			align-items: center;
-		}
-	}
 }
 
 .shrink-header {

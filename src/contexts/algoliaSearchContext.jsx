@@ -13,7 +13,7 @@ class AlgoliaSearchContextProvider extends Component {
 
 	componentDidMount() {
 		const { isBookingPage } = this.props;
-		const { SEARCH_API, APPLICATION_ID } = getAlgoliaConfig();
+		const { APPLICATION_ID, SEARCH_API } = getAlgoliaConfig();
 		const algoliaClient = isBookingPage
 			? null
 			: algoliasearch(APPLICATION_ID, SEARCH_API);
@@ -22,23 +22,26 @@ class AlgoliaSearchContextProvider extends Component {
 		});
 	}
 
-	getAllAlgoliaIndexes = (searchIndexes, algoliaClient) => {
+	getAllAlgoliaIndexes = (searchIndexes, algoliaClient, lang) => {
 		const initiatedSearchIndexes = {};
 		Object.keys(searchIndexes).forEach(
 			searchIndex =>
 				(initiatedSearchIndexes[searchIndex] = algoliaClient?.initIndex(
-					`${searchIndexes[searchIndex]}`,
+					`${searchIndexes[searchIndex]}${
+						searchIndex !== 'citySearchIndex' ? `-${lang}` : ''
+					}`,
 				)),
 		);
 		return initiatedSearchIndexes;
 	};
 
 	render() {
-		const { children, searchIndexes } = this.props;
+		const { children, searchIndexes, lang } = this.props;
 		const { algoliaClient } = this.state;
 		const algoliaSearchIndexes = this.getAllAlgoliaIndexes(
 			searchIndexes,
 			algoliaClient,
+			lang,
 		);
 		return (
 			<AlgoliaSearchContext.Provider

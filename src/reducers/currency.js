@@ -8,6 +8,7 @@ export const currencies = (
 		currentCurrencyCode: null,
 		locationCurrencyCode: null,
 		isFetching: false,
+		geolocationCurrency: null,
 	}),
 	action,
 ) => {
@@ -20,6 +21,9 @@ export const currencies = (
 		}
 		case ActionTypes.REQUEST_CURRENCIES: {
 			return state.set('isFetching', true);
+		}
+		case ActionTypes.SET_GEOLOCATION_CURRENCY: {
+			return state.set('geolocationCurrency', action.currency);
 		}
 		case ActionTypes.RECEIVE_CURRENCIES: {
 			const { currenciesList, dataSource } = action;

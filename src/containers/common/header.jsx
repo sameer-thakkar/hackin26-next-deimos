@@ -1,9 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
+import styled from 'styled-components';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
-import CitySelectorSearchStrip from 'Components/common/citySelectorSearchStrip';
+import UniversalSearchStrip from 'Components/common/universalSearchStrip';
+import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import { fetchProductList } from 'Thunks/productList';
 import { changeCity } from 'Actions/city';
 import Conditional from 'Components/common/conditional';
@@ -25,6 +27,7 @@ import {
 	getCategory,
 	getCategoryIdsByCityCode,
 	getCitiesMap,
+	getCurrenciesMap,
 	getCurrentCity,
 	getCurrentCityCode,
 	getCurrentCurrency,
@@ -54,7 +57,6 @@ import { getCategoryUrl, showCategories } from 'Utils/categoryUtils';
 import HeaderLoginBoxWrapper from '../desktop/headerLoginBoxWrapper';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import {
 	checkIfClassNameExistsInList,
 	getHeightForContainerInPixels,
@@ -65,12 +67,128 @@ import { withReducers } from 'Store/injectReducers';
 import { categoryStore, subCategories } from 'Reducers/category';
 import { userStore } from 'Reducers/user';
 import { wishlistStore } from 'Reducers/wishlist';
-import { ChevronDown } from 'Assets/svg/tourListPage';
-import { AppIconSvg } from 'Assets/svg/header';
+import {
+	AppIconSvg,
+	HelpIcon,
+	GlobeIcon,
+	HamburgerIcon,
+} from 'Assets/svg/header';
+import fonts from 'Static/typography/fonts';
+import colors from 'Static/typography/colors';
+
+const HeaderElementSection = styled.div`
+	display: flex;
+	margin-left: 0.6em;
+	cursor: pointer;
+	padding: 1.2em;
+	position: relative;
+	background: ${colors.WHITE};
+
+	.descriptionIcon {
+		width: 1.6em;
+		height: 1.6em;
+	}
+	.elementText {
+		font-size: 1.6em;
+		font-family: ${fonts.AVENIR};
+		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
+		color: ${colors.GREY['66']};
+		line-height: 1em;
+		margin-left: 0.4em;
+	}
+	.no-margin {
+		margin-left: 0;
+	}
+	&:hover {
+		background: ${colors.GREY['F8']};
+		border-radius: 0.4em;
+	}
+	.helpIcon {
+		width: 1.6em;
+		height: 1.6em;
+	}
+`;
+
+const DropdownContainer = styled.div`
+	display: flex;
+	position: absolute;
+	top: 4.8em;
+	background: ${colors.WHITE};
+	border-radius: 0.4em;
+	border: 1px solid ${colors.GREY.E2};
+	padding: 1.2em 0;
+	left: 0;
+	width: max-content;
+	z-index: 99999;
+	max-height: 60em;
+	overflow-y: scroll;
+	&.fixed-width {
+		width: 14.8em;
+	}
+	&.full-width {
+		width: 100vw;
+	}
+	&.app-download-section {
+		display: flex;
+		flex: 1;
+		top: 12em;
+		height: 0;
+		border: 0;
+		padding: 0;
+		transition: height 200ms ease-in-out !important;
+	}
+	&.show-app-section {
+		height: 25.5em;
+		border-bottom: 1px solid ${colors.GREY['E2']};
+	}
+	&.scrollable {
+		&::-webkit-scrollbar-track {
+			background-color: transparent;
+		}
+
+		&::-webkit-scrollbar {
+			width: 0.2em;
+			height: 0.2em;
+		}
+
+		&::-webkit-scrollbar-thumb {
+			background-color: ${colors.GREY['75']};
+		}
+	}
+`;
+
+const AppDownloadSection = styled.div`
+	display: flex;
+	cursor: pointer;
+	&:hover {
+		.elementText {
+			color: ${colors.PINK};
+		}
+		svg path {
+			stroke: ${colors.PINK};
+		}
+	}
+	.app-icon {
+		width: 1.6em;
+		height: 1.6em;
+	}
+	.elementText {
+		font-size: 1.6em;
+		font-family: ${fonts.AVENIR};
+		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
+		color: ${colors.GREY['66']};
+		line-height: 1em;
+		margin-left: 0.4em;
+	}
+`;
 
 class HeaderElements extends React.Component {
 	state = {
 		headerClass: '',
+		showLanguageDropdown: false,
+		showCurrencyDropdown: false,
+		showMoreElementsDropdown: false,
+		showAppDownloadDropdown: false,
 	};
 
 	componentDidMount() {
@@ -164,6 +282,40 @@ class HeaderElements extends React.Component {
 		this.removeListeners();
 	}
 
+	setShowCurrencyDropdown = () => {
+		this.setState({
+			showCurrencyDropdown: !this.state.showCurrencyDropdown,
+			showLanguageDropdown: false,
+			showAppDownloadDropdown: false,
+		});
+	};
+
+	setShowLanguageDropdown = () => {
+		this.setState({
+			showCurrencyDropdown: false,
+			showLanguageDropdown: !this.state.showLanguageDropdown,
+			showAppDownloadDropdown: false,
+		});
+	};
+
+	setShowAppDownloadDropdown = val => {
+		if (this.timer && val) {
+			clearTimeout(this.timer);
+		}
+		if (!val) {
+			this.timer = setTimeout(() => {
+				this.setState({ showAppDownloadDropdown: val });
+			}, 40);
+		} else {
+			this.setState({
+				showCurrencyDropdown: false,
+				showLanguageDropdown: false,
+				showMoreElementsDropdown: false,
+				showAppDownloadDropdown: val,
+			});
+		}
+	};
+
 	getCollectionsClickUrl = () => {
 		const { paramLang, currentCityCode } = this.props;
 		const langPrefix = paramLang ? `/${paramLang}` : '';
@@ -186,40 +338,6 @@ class HeaderElements extends React.Component {
 		)}?sort-type=${SORT_TYPE.POPULARITY}`;
 	};
 
-	getCurrencyLanguageText = () => {
-		const {
-			currencyCode,
-			languageCode,
-			citiesMap,
-			currentCityCode,
-			languages,
-		} = this.props;
-		if (!citiesMap || !languages) return null;
-		const currencyText =
-			currencyCode ||
-			citiesMap.getIn([currentCityCode, 'country', 'currency', 'code']) ||
-			'USD';
-		const languageText =
-			languages
-				.find(({ code }) => code === languageCode)
-				?.get('displayName') || strings.LANGUAGE;
-		return (
-			<div className='currency-dropdown'>
-				<LSpan>
-					{languageText} / {currencyText}
-				</LSpan>
-				<ChevronDown />
-			</div>
-		);
-	};
-
-	getAppText = () => (
-		<div className='app-dropdown'>
-			<LSpan>{strings.CMN_DOWNLOAD_APP}</LSpan>
-			<AppIconSvg />
-		</div>
-	);
-
 	getTopCategoriesLink = (numCategories = 3, filterCategoryIds) => {
 		const { categoriesList, superCategories, paramLang } = this.props;
 		const categories = superCategories || categoriesList;
@@ -237,12 +355,12 @@ class HeaderElements extends React.Component {
 						paramLang,
 					})}
 					key={item.get('id')}
-					className={'header-element-wrapper block'}
+					className={'header-element-wrapper'}
 				>
-					<div>
-						<div className='header-element'>
-							<span>{item.get('displayName')}</span>
-						</div>
+					<div className='header-element'>
+						<LSpan className={'header-element-text'}>
+							{item.get('displayName')}
+						</LSpan>
 					</div>
 				</a>
 			));
@@ -264,8 +382,10 @@ class HeaderElements extends React.Component {
 		const text = currentCityCode ? (
 			<div className='categories-dropdown-header'>
 				<div className='categories-dropdown-large-text'>
-					{strings.CATEGORIES}
-					<ChevronDown />
+					<HamburgerIcon classsName={'menu-icon'} />
+					<LSpan className={'header-element-text'}>
+						{strings.ALL_CATEGORIES}
+					</LSpan>
 				</div>
 			</div>
 		) : (
@@ -276,7 +396,7 @@ class HeaderElements extends React.Component {
 			<HoverLink
 				href={this.getCollectionsClickHref()}
 				to={this.getCollectionsClickUrl()}
-				className={`header-element-wrapper block headout-picks-popup-div${
+				className={`header-element-wrapper headout-picks-popup-div${
 					currentCityCode ? ' browse-by-categories-popup' : ''
 				} ${currentPage === PAGE_TYPE.COLLECTION ? 'selected' : ''}`}
 				text={text}
@@ -304,12 +424,14 @@ class HeaderElements extends React.Component {
 				key='best-sellers'
 			>
 				<a
-					className={`header-element-wrapper block ${
+					className={`header-element-wrapper ${
 						currentPage === PAGE_TYPE.COLLECTION ? 'selected' : ''
 					}`}
 				>
 					<div className='header-element'>
-						<LSpan>{strings.HD_BEST_SELLERS}</LSpan>
+						<LSpan className='header-element-text'>
+							{strings.HD_BEST_SELLERS}
+						</LSpan>
 					</div>
 				</a>
 			</Link>
@@ -373,25 +495,16 @@ class HeaderElements extends React.Component {
 		}
 	};
 
-	checkIfSearchPage = props => props.currentPage === PAGE_TYPE.SEARCH;
-
-	shouldHideHeader = () => {
-		const { currentPage, location } = this.props;
+	hideHeaderSecondRow = () => {
+		const { location } = this.props;
 		return (
-			isBookingFlowPage({ currentPage, location }) ||
-			doesCurrentRouteIncludeString('/help', location) ||
-			doesCurrentRouteIncludeString('/book/', location) ||
 			doesCurrentRouteIncludeString('buy-gift-credits', location) ||
-			doesCurrentRouteIncludeString('post-covid', location) ||
-			doesCurrentRouteIncludeString(
-				'global-travel-reopening-tracker',
-				location,
-			) ||
-			doesCurrentRouteIncludeString('supply-partner', location) ||
 			doesCurrentRouteIncludeString('/cities', location) ||
-			doesCurrentRouteIncludeString('/bilink-generator', location)
+			doesCurrentRouteIncludeString('bilink-generator', location)
 		);
 	};
+
+	checkIfSearchPage = props => props.currentPage === PAGE_TYPE.SEARCH;
 
 	componentName = 'header';
 
@@ -402,7 +515,11 @@ class HeaderElements extends React.Component {
 	selfRef = React.createRef();
 
 	render() {
-		if (this.shouldHideHeader()) return null;
+		const {
+			showLanguageDropdown,
+			showCurrencyDropdown,
+			showAppDownloadDropdown,
+		} = this.state;
 		const {
 			landingUrl,
 			host,
@@ -414,93 +531,146 @@ class HeaderElements extends React.Component {
 			showDownloadHeadoutApp,
 			showSearch,
 			citiesMap,
+			currencyCode,
+			languageMap,
+			languageCode,
+			currenciesMap,
+			setFetchNearbyCities
 		} = this.props;
+		const currency =
+			currencyCode ||
+			citiesMap.getIn([currentCityCode, 'country', 'currency', 'code']) ||
+			'USD';
+		const currencyLocalSymbol =
+			currenciesMap.getIn([currency, 'localSymbol']) || '$';
+		const languageText =
+			languageMap
+				.find(({ code }) => code === languageCode)
+				?.get('displayName') || strings.LANGUAGE;
 		const { headerClass } = this.state;
 		return (
 			<div className='header-wrapper' ref={this.selfRef}>
 				<div className={`header ${headerClass}`.trim()}>
 					<div className='header-first-row'>
-						<div className='left'>
-							<Logo
-								clickUrl={
-									landingUrl ||
-									constructCityURL({
-										currentCityCode,
-										citiesMap,
-										lang: paramLang,
-									})
-								}
+						<Logo
+							clickUrl={
+								landingUrl ||
+								constructCityURL({
+									currentCityCode,
+									citiesMap,
+									lang: paramLang,
+								})
+							}
+						/>
+						<Conditional if={showSearch}>
+							<UniversalSearchStrip
+								searchLocation={SEARCH_LOCATION.TOP}
+								onCityChange={this.cityChange}
+								host={host}
+								location={location}
+								query={query}
+								lang={paramLang}
+								setFetchNearbyCities={setFetchNearbyCities}
 							/>
-							<Conditional if={showSearch}>
-								<div className='city-search-box-wrapper'>
-									<CitySelectorSearchStrip
-										searchLocation={SEARCH_LOCATION.TOP}
-										onCityChange={this.cityChange}
-										host={host}
-										location={location}
-										query={query}
-										lang={paramLang}
-									/>
-								</div>
-							</Conditional>
-						</div>
-						<div className='right'>
-							<HeaderLoginBoxWrapper showWishlist={true} />
-						</div>
-						<Loader fetchingStatus={fetchingStatus} />
-					</div>
-					<div className='header-second-row'>
-						<div className='left'>{this.getHeaderLeftItems()}</div>
-						<div className='right'>
-							<a
-								href={`${
-									paramLang ? `/${paramLang}` : ''
-								}/help`}
-								className={
-									'header-element-wrapper help-section block'
-								}
-								key={'help'}
-							>
-								<div className='header-element'>
-									<span>{strings.HELP_PAGE.HELP}</span>
-								</div>
-							</a>
-							<HoverLink
-								className={
-									'header-element-wrapper block currency-div extra-settings-popup-div currency-popup-div'
-								}
-								text={this.getCurrencyLanguageText()}
-								isLink={false}
-							>
-								<div className='content-wrapper display-flex'>
+						</Conditional>
+						<HeaderElementSection
+							onClick={() => this.setShowLanguageDropdown()}
+						>
+							<GlobeIcon className='descriptionIcon' />
+							<span className='elementText'>{languageText}</span>
+							<Conditional if={showLanguageDropdown}>
+								<DropdownContainer>
 									<LanguageSelector
 										location={location}
 										query={query}
 										paramLang={paramLang}
+										languageCode={languageCode}
+										onCloseModal={() =>
+											this.setShowLanguageDropdown()
+										}
 									/>
-									<div className='spacing' />
+								</DropdownContainer>
+							</Conditional>
+						</HeaderElementSection>
+						<HeaderElementSection
+							onClick={() => this.setShowCurrencyDropdown()}
+						>
+							<span className='elementText no-margin'>
+								{currencyLocalSymbol}
+							</span>
+							<Conditional
+								if={
+									currencyLocalSymbol.trim() !==
+									currency.trim()
+								}
+							>
+								<span className='elementText'>{currency}</span>
+							</Conditional>
+							<Conditional if={showCurrencyDropdown}>
+								<DropdownContainer className={'scrollable'}>
 									<CurrencySelector
 										location={location}
 										query={query}
 										paramLang={paramLang}
+										currencyCode={currency}
+										onCloseModal={() =>
+											this.setShowCurrencyDropdown()
+										}
 									/>
-								</div>
-							</HoverLink>
-							<Conditional if={showDownloadHeadoutApp}>
-								<HoverLink
-									className={
-										'header-element-wrapper block app-div extra-settings-popup-div app-popup-div'
-									}
-									text={this.getAppText()}
-									isLink={true}
-									to={`${
-										paramLang ? `/${paramLang}` : ''
-									}/app`}
-									href={`${paramLang ? `/[lang]` : ''}/app`}
-								/>
+								</DropdownContainer>
 							</Conditional>
-						</div>
+						</HeaderElementSection>
+						<Link
+							href={`${paramLang ? `/[lang]` : ''}/help`}
+							as={`${paramLang ? `/${paramLang}` : ''}/help`}
+						>
+							<HeaderElementSection>
+								<HelpIcon className='helpIcon' />
+								<span className='elementText'>
+									{strings.CMN_CONTACT.help}
+								</span>
+							</HeaderElementSection>
+						</Link>
+						<HeaderLoginBoxWrapper showWishlist={true} />
+						<Loader fetchingStatus={fetchingStatus} />
 					</div>
+					{!this.hideHeaderSecondRow() && (
+						<div className='header-second-row'>
+							<div className='left'>
+								{this.getHeaderLeftItems()}
+							</div>
+							<div className='right'>
+								<Conditional if={showDownloadHeadoutApp}>
+									<AppDownloadSection
+										onMouseEnter={() =>
+											this.setShowAppDownloadDropdown(
+												true,
+											)
+										}
+										onMouseLeave={() =>
+											this.setShowAppDownloadDropdown(
+												false,
+											)
+										}
+									>
+										<AppIconSvg className='app-icon' />
+										<span className='elementText'>
+											{strings.CMN_DOWNLOAD_APP}
+										</span>
+										<DropdownContainer
+											className={`full-width app-download-section ${
+												showAppDownloadDropdown
+													? 'show-app-section'
+													: ''
+											}`}
+										>
+											<DownloadAppSection />
+										</DropdownContainer>
+									</AppDownloadSection>
+								</Conditional>
+							</div>
+						</div>
+					)}
 				</div>
 			</div>
 		);
@@ -524,7 +694,7 @@ HeaderElements.propTypes = {
 	categoriesList: PropTypes.object,
 	location: PropTypes.object,
 	superCategories: PropTypes.object,
-	languages: PropTypes.array,
+	languageMap: PropTypes.array,
 	citiesMap: PropTypes.object,
 	host: PropTypes.string.isRequired,
 	showDownloadHeadoutApp: PropTypes.bool.isRequired,
@@ -577,10 +747,11 @@ const mapStateToProps = (state, ownProps) => {
 			: HEADOUT_SUPPORT_LINE,
 		fetchingStatus: getFetchingStatus(state),
 		categoriesList: categories,
-		languages: getLanguages(state),
+		languageMap: getLanguages(state),
 		citiesMap: getCitiesMap(state),
 		host: getHost(state),
 		landingUrl: getUserLandingUrl(state),
+		currenciesMap: getCurrenciesMap(state),
 		isBot: isBot(state),
 		showDownloadHeadoutApp: getDomainConfig(state, [
 			'showDownloadHeadoutApp',

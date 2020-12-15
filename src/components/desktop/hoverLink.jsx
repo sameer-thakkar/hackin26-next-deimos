@@ -36,7 +36,9 @@ class HoverLink extends React.Component {
 					onMouseLeave={this.hidePopupBox}
 				>
 					<div className='header-element'>
-						<span>{text}</span>
+						<span className={showPopup ? 'highlightText' : ''}>
+							{text}
+						</span>
 					</div>
 					<div
 						className={`popup-container ${

@@ -58,6 +58,9 @@ const FooterElements = props => {
 		const isMobileBookingPage =
 			!PlatformUtils.isDesktop() &&
 			doesCurrentRouteIncludeString('/book/', location);
+		const isMobileSearchPage =
+			!PlatformUtils.isDesktop() &&
+			doesCurrentRouteIncludeString('/search/', location);
 		const isVariantPage =
 			doesCurrentRouteIncludeString('svg-variant', location) ||
 			doesCurrentRouteIncludeString('seatmap-variant', location);
@@ -81,7 +84,8 @@ const FooterElements = props => {
 			isVariantPage ||
 			isInWebviewMode ||
 			isSupplyPartnerPage ||
-			isBiLinkGeneratorPage
+			isBiLinkGeneratorPage ||
+			isMobileSearchPage
 		);
 	};
 

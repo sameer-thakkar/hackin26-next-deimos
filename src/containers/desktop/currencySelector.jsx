@@ -3,12 +3,15 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { Map } from 'immutable';
 import { changeCurrency } from 'Actions/currency';
-import { CURRENCY_CODES } from 'Constants/constants';
-import { getCurrenciesMap, getCurrentCurrency } from 'Utils/stateUtils';
-import { strings } from 'Constants/strings';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-
-import { CheckIconSvg } from 'Assets/svg/alert';
+import { COOKIE, CURRENCY_CODES } from 'Constants/constants';
+import {
+	getCurrenciesMap,
+	getCurrentCurrency,
+	getGeolocationCurrency,
+} from 'Utils/stateUtils';
+import { UIList, ListItem } from 'Containers/desktop/languageSelector';
+import Cookies from 'nookies';
+import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
 
 class CurrencySelectorElements extends React.PureComponent {
 	static propTypes = {
@@ -18,36 +21,38 @@ class CurrencySelectorElements extends React.PureComponent {
 		currencyCode: PropTypes.string,
 	};
 
+	handleClickOutside = () => this.props.onCloseModal();
+
 	getAllCurrencies = () => {
-		const { currenciesMap, currencyCode: currentCurrencyCode } = this.props;
-		const currencyCodesList = CURRENCY_CODES.join(',').split(',');
-		if (currencyCodesList.indexOf(currentCurrencyCode) === -1) {
-			currencyCodesList.push(currentCurrencyCode);
+		const {
+			currenciesMap,
+			geolocationCurrency,
+			currencyCode: currentCurrencyCode,
+		} = this.props;
+		let currencyCodesList;
+		currencyCodesList = CURRENCY_CODES.join(',').split(',');
+		if (currencyCodesList.indexOf(geolocationCurrency) !== -1) {
+			currencyCodesList.splice(
+				currencyCodesList.indexOf(geolocationCurrency),
+				1,
+			);
 		}
+		currencyCodesList.unshift(geolocationCurrency);
 		return currencyCodesList.map((currencyCode, key) => {
 			const currency = currenciesMap.get(currencyCode);
 			if (!currency) return null;
 			const { code, currencyName, localSymbol } = currency;
-			const current = currentCurrencyCode === code;
 			const symbolString =
 				code.trim() === localSymbol.trim()
 					? code.trim()
 					: `${code.trim()} ${localSymbol.trim()}`;
+			if (code === currentCurrencyCode) return null;
 			return (
-				<li
-					key={key}
-					className={`core-currency ${
-						current ? 'current-selection' : ''
-					}`}
-					onClick={() => this.changeCurrency(code)}
-				>
-					<span className='core-currency-text'>
+				<ListItem key={key} onClick={() => this.changeCurrency(code)}>
+					<span className='text-element'>
 						{currencyName} ({symbolString})
 					</span>
-					<span className='core-currency-check'>
-						{current ? <CheckIconSvg /> : null}
-					</span>
-				</li>
+				</ListItem>
 			);
 		});
 	};
@@ -66,30 +71,29 @@ class CurrencySelectorElements extends React.PureComponent {
 
 	render() {
 		return (
-			<div className='currency-selector'>
-				<div className='sub-heading'>
-					<LSpan>{strings.CURRENCY}:</LSpan>
-				</div>
-				<ul className='core-currencies-list'>
-					{this.getAllCurrencies()}
-				</ul>
-			</div>
+			<UIList className={'currency-list'}>
+				{this.getAllCurrencies()}
+			</UIList>
 		);
 	}
 }
 
 const mapStateToProps = (state, _ownProps) => {
 	const currenciesMap = getCurrenciesMap(state) || new Map();
-
 	return {
 		currenciesMap,
 		currencyCode: getCurrentCurrency(state),
+		geolocationCurrency: getGeolocationCurrency(state),
 	};
 };
 
 const mapDispatchToProps = dispatch => ({
 	onCurrencySelected: ({ currencyCode }) => {
 		dispatch(changeCurrency({ currencyCode }));
+		Cookies.set({}, COOKIE.CURRENT_CURRENCY, currencyCode, {
+			httpOnly: false,
+			path: '/',
+		});
 		window.location.reload();
 	},
 });
@@ -97,6 +101,6 @@ const mapDispatchToProps = dispatch => ({
 const CurrencySelector = connect(
 	mapStateToProps,
 	mapDispatchToProps,
-)(CurrencySelectorElements);
+)(enhanceWithClickOutside(CurrencySelectorElements));
 
 export default CurrencySelector;

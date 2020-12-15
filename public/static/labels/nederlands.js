@@ -1731,6 +1731,14 @@ export const NL = {
 	},
 	SELECT_OPTION: 'Selecteer een optie',
 	PLEASE_SELECT: 'Maak a.u.b. een selectie',
+
+	DOWNLOAD_APPS: {
+		TITLE: 'De wereld binnen handbereik',
+		SUB_HEADING:
+			'Download de Headout-app om tickets te ontvangen op je mobiel en toegang te krijgen tot app-only deals. Ontdekken loont zich!',
+	},
+	ALL_CATEGORIES: 'All Categories',
+
 	META_DATA: {
 		GENERIC: {
 			TITLE: '',
@@ -1758,4 +1766,5 @@ export const NL = {
 				'prioritaire toegang met Headout.',
 		},
 	},
+
 };

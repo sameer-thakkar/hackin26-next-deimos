@@ -1,45 +1,58 @@
 import React from 'react';
+import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { List } from 'immutable';
-import { CheckIconSvg } from 'Assets/svg/alert';
-import { strings } from 'Constants/strings';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
+import fonts from 'Static/typography/fonts';
+import colors from 'Static/typography/colors';
+import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
+
+export const UIList = styled.ul`
+	display: flex;
+	flex-direction: column;
+	background: ${colors.WHITE};
+	width: 100%;
+	height: 100%;
+`;
+
+export const ListItem = styled.li`
+	&:hover {
+		background: ${colors.GREY['F8']};
+	}
+	span.text-element{
+		font-size: 14px;!important;
+		font-family: ${fonts.AVENIR};
+		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
+		color: ${colors.GREY['44']};
+		line-height: 1.1428571429em !important;
+	}
+	padding: 1.0666666667em;
+`;
 
 class LanguageSelectorElements extends React.PureComponent {
 	static propTypes = {
-		languages: PropTypes.array,
+		languageMap: PropTypes.array,
 		location: PropTypes.object,
 		paramLang: PropTypes.string,
 		onChange: PropTypes.func,
 	};
 
 	getAllLanguages() {
-		const { languages, paramLang } = this.props;
-		const currentLanguageCode = paramLang || 'en';
-		return languages.map(language => {
+		const { languageMap, paramLang, languageCode } = this.props;
+		return languageMap.valueSeq().map(language => {
 			const { code, displayName } = language;
-			const current = currentLanguageCode === code;
 			const url = this.getLanguageUrl(paramLang, code);
+			if (code === languageCode) return null;
 			return (
-				<li
-					key={code}
-					className={`core-language ${
-						current ? 'core-language-current' : ''
-					}`}
-				>
+				<ListItem key={code}>
 					<a href={url} className='block core-language-link'>
-						<span className='core-language-text'>
-							{displayName}
-						</span>
-						<span className='core-language-check'>
-							{current ? <CheckIconSvg /> : null}
-						</span>
+						<span className='text-element'>{displayName}</span>
 					</a>
-				</li>
+				</ListItem>
 			);
 		});
 	}
+
+	handleClickOutside = () => this.props.onCloseModal();
 
 	getLanguageUrl(paramLang = 'en', code) {
 		const { location } = this.props;
@@ -51,21 +64,14 @@ class LanguageSelectorElements extends React.PureComponent {
 	}
 
 	render() {
-		return (
-			<div className='language-selector'>
-				<div className='sub-heading'>
-					<LSpan>{strings.LANGUAGE}:</LSpan>
-				</div>
-				<ul className='core-language-list'>{this.getAllLanguages()}</ul>
-			</div>
-		);
+		return <UIList>{this.getAllLanguages()}</UIList>;
 	}
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const languages = state.getIn(['languageStore', 'languages']) || new List();
+	const languageMap = state.getIn(['languageStore', 'languages']);
 	return {
-		languages,
+		languageMap,
 		paramLang: ownProps.paramLang,
 	};
 };
@@ -73,6 +79,6 @@ const mapStateToProps = (state, ownProps) => {
 const LanguageSelector = connect(
 	mapStateToProps,
 	null,
-)(LanguageSelectorElements);
+)(enhanceWithClickOutside(LanguageSelectorElements));
 
 export default LanguageSelector;

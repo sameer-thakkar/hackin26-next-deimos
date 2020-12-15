@@ -7,7 +7,6 @@ import DangerousHTML from 'Components/common/dangerousHTML';
 import PageLoader from 'Components/common/pageLoader';
 import { strings } from 'Constants/strings';
 import {
-	backClick,
 	filterSearchResults,
 	getTotalUnavailableResults,
 	hasAvailableSearchResults,
@@ -18,6 +17,8 @@ import {
 	sendAnalyticsSearchEvents,
 } from 'Utils/searchListPage';
 import HelmetUtilities from 'Utils/helmetUtils';
+import UniversalSearch from 'Containers/mobile/universalSearch';
+import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
 
 class SearchListPageElements extends React.Component {
 	static propTypes = {
@@ -171,20 +172,25 @@ class SearchListPageElements extends React.Component {
 			isFetchingWorldWideResults,
 			cityCode,
 			helmetFunctions,
+			location,
 		} = this.props;
+		const {
+			query: { lang },
+		} = location;
 		if (!query) {
 			return (
-				<div className='search-page-wrapper'>
-					<HelmetUtilities {...helmetFunctions} />
-					<SearchHeader searched={query} backClick={backClick} />
-					<div className='no-results-found'>
-						<div className='products-search-results'>
-							<div className='search-count-display'>
-								<span>Type something and enter to search!</span>
-							</div>
-						</div>
-					</div>
-				</div>
+				<AlgoliaSearchContext.Consumer>
+					{algoliaSearchIndexes => (
+						<>
+							<HelmetUtilities {...helmetFunctions} />
+							<UniversalSearch
+								{...algoliaSearchIndexes}
+								lang={lang}
+								location={location}
+							/>
+						</>
+					)}
+				</AlgoliaSearchContext.Consumer>
 			);
 		}
 		if (
@@ -201,7 +207,7 @@ class SearchListPageElements extends React.Component {
 		return (
 			<div className='search-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
-				<SearchHeader searched={query} backClick={backClick} />
+				<SearchHeader searched={query} />
 				{hasSearchResults(cityBasedSearchResults) && cityCode
 					? this.getProductAndCollectionSection(
 							cityBasedSearchResults,

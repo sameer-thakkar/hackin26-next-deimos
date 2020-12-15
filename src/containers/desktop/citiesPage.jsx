@@ -8,11 +8,9 @@ import Link from 'next/link';
 import { List } from 'immutable';
 import classNames from 'classnames';
 /* Components */
-import Header from 'Containers/desktop/headerDesktop';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import CityCardList from 'Components/common/cityCardListV2';
 import Conditional from 'Components/common/conditional';
-import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
 /* Actions */
 import { changeCity } from 'Actions/city';
 /* Utilities */
@@ -31,15 +29,8 @@ import { getRecentCitiesFromLocalStore } from 'Utils/cityUtils';
 import { strings } from 'Constants/strings';
 import { PAGE_TYPE } from 'Constants/constants';
 /* Assets */
-import { DigitalExperienceIcon, SmallSearchIconSvg } from 'Assets/svg/feedPage';
-import {
-	CitySearchResultsDropdown,
-	ExploreDigitalExperienceSection,
-	ResultSection,
-	ResultSectionHeading,
-	ResultsItem,
-	SeparationSection,
-} from 'Components/common/citySelector';
+import { SmallSearchIconSvg, DigitalExperienceIcon } from 'Assets/svg/feedPage';
+
 /* Typography */
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
@@ -48,6 +39,7 @@ import colors from 'Static/typography/colors';
 const MainContainer = styled.div`
 	display: flex;
 	flex-direction: column;
+	margin-top: -2.8em;
 	.core-column-container {
 		.cities-list-v2-scroll-wrapper {
 			margin-top: 2rem;
@@ -131,6 +123,93 @@ const SearchIcon = styled.div`
 	}
 `;
 
+const CitySearchResultsDropdown = styled.div`
+	position: absolute;
+	top: ${props => (props.pageType === PAGE_TYPE.CITIES ? '5.6em' : '5.6em')};
+	border: 1px solid ${colors.GREY.E2};
+	width: ${props =>
+		props.pageType === PAGE_TYPE.CITIES ? '38.4em' : '23.3em'};
+	box-shadow: 0 0.4em 0.6em rgba(0, 0, 0, 0.08);
+	border-radius: 0.4em;
+	background: ${colors.WHITE};
+	z-index: 99;
+	padding: 1.2em 0;
+	&.top-modified {
+		top: 5.6em;
+		right: 0;
+	}
+	${props => (props.pageType === PAGE_TYPE.CITIES ? 'right: 0' : '')}
+`;
+
+const ResultSection = styled.div`
+	display: flex;
+	flex-direction: column;
+	margin-top: 2.4em;
+	&.nearby-cities-section {
+		margin-top: 1.2em;
+	}
+	&.search-result-section {
+		margin-top: 0;
+	}
+`;
+
+const ResultSectionHeading = styled.div`
+	font-size: 1.2em;
+	font-family: ${fonts.AVENIR};
+	font-weight: ${fonts.FONT_WEIGHT.BOLD};
+	color: ${colors.GREY['88']};
+	line-height: 1.3333333333em;
+	margin: 0 1.3333333333em 1.3333333333em 1.3333333333em;
+`;
+
+const ResultsItem = styled.div`
+	display: flex;
+	flex-direction: column;
+	.city-link {
+		padding: 1.6em;
+		font-size: 10px;
+		&:hover {
+			background: ${colors.GREY['F8']};
+		}
+		.city-display-name {
+			font-size: 1.4em;
+			font-family: ${fonts.AVENIR};
+			font-weight: ${fonts.FONT_WEIGHT.LIGHT};
+			color: ${colors.GREY['44']};
+			line-height: 1.1428571429em;
+		}
+	}
+`;
+
+const ExploreDigitalExperienceSection = styled.div`
+	display: flex;
+	align-items: center;
+	padding: 1.6em;
+	cursor: pointer;
+	&:hover {
+		background: ${colors.GREY['F8']};
+	}
+	.digital-icon {
+		width: 1.6em;
+		height: 1.6em;
+		margin-right: 0.8em;
+	}
+	.explore-dex-text {
+		font-size: 1.4em;
+		font-family: ${fonts.AVENIR};
+		font-weight: ${fonts.FONT_WEIGHT.LIGHT};
+		color: ${colors.GREY['44']};
+		line-height: 1.14em;
+	}
+`;
+
+const SeparationSection = styled.div`
+	margin: 0.8em 1.6em;
+	width: calc(100% - 3.2em);
+	height: 0;
+	border-bottom: 1px solid ${colors.GREY['E2']};
+`;
+
 class CitiesPage extends Component {
 	static propTypes = {
 		citiesMap: PropTypes.object,
@@ -144,6 +223,14 @@ class CitiesPage extends Component {
 		cityCodeSearchResults: null,
 		isFetchingResults: false,
 	};
+
+	componentDidMount() {
+		document.addEventListener('click', this.handleClickOutside, true);
+	}
+
+	componentWillUnmount() {
+		document.removeEventListener('click', this.handleClickOutside, true);
+	}
 
 	handleCitySearchInput = e => {
 		this.setState(
@@ -313,7 +400,6 @@ class CitiesPage extends Component {
 			!isFetchingResults;
 		return (
 			<>
-				<Header nonBookingFlow minimal />
 				<MainContainer>
 					<HelmetUtilities {...this.props.helmetFunctions} />
 					<CitySearchBanner>
@@ -480,8 +566,5 @@ const mapDispatchToProps = dispatch => ({
 	},
 });
 export default withRouter(
-	connect(
-		mapStateToProps,
-		mapDispatchToProps,
-	)(enhanceWithClickOutside(CitiesPage)),
+	connect(mapStateToProps, mapDispatchToProps)(CitiesPage),
 );

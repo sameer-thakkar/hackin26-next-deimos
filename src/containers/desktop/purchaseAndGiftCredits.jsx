@@ -13,7 +13,6 @@ import ToggleButton from 'Components/common/toggleButton';
 import SlabTab from 'Components/mobile/slabTab';
 import Conditional from 'Components/common/conditional';
 import CollapsibleQuestionAnswer from 'Components/common/collapsibleQuestionAnswer';
-import Header from 'Containers/desktop/headerDesktop';
 import Modal from 'Components/common/modal';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import { notify } from 'Components/common/notify';
@@ -448,7 +447,6 @@ class PurchaseAndGiftCredits extends Component {
 		const showInputSubText = customAmount && customAmount >= 10;
 		return (
 			<>
-				<Header ignoreWishList />
 				<HelmetUtilities {...this.props.helmetFunctions} />
 				<div className='purchase-credits-banner-section-wrapper'>
 					<Image

@@ -42,6 +42,7 @@ import {
 	BANNERS_PLATFORM,
 	SORT_TYPE,
 } from 'Constants/constants';
+
 const HomePage = props => {
 	return PlatformUtils.isDesktop() ? (
 		<HomePageDesktop {...props} />
@@ -64,7 +65,6 @@ HomePage.getInitialProps = async ({
 	const isBot = isBotfromStateUtils(state);
 	const host = getHost(state);
 	const redirectUrl = getWhitelistedCategoryUrl({ host });
-
 	injectReducers(store, reducers);
 
 	/* PrePush Server Functions */

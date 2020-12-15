@@ -49,7 +49,12 @@ import { reviewStore } from 'Reducers/review';
 import { bookings } from 'Reducers/booking';
 import { injectReducers, withReducers } from 'Store/injectReducers';
 /* Constants */
-import { PAGE_TYPE, TOUR_TYPE } from 'Constants/constants';
+import {
+	PAGE_TYPE,
+	RECENTLY_VIEWED_ENTITIES,
+	TOUR_TYPE,
+} from 'Constants/constants';
+import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
 /* Components/Containers */
 const ProductPageDesktop = dynamic(() =>
 	import('Containers/desktop/productPage'),
@@ -60,7 +65,24 @@ const ProductPageMobile = dynamic(() =>
 
 class ProductPageElements extends ProductPageBase {
 	componentDidMount() {
+		const { product, lang } = this.props;
 		super.componentDidMount();
+		const { id, name, urlSlugs, city, imageUploads } = product;
+		const recentlyViewedProductObj = {
+			id,
+			pageAsPath: urlSlugs.get(lang ? lang.toUpperCase() : 'EN'),
+			displayName: name,
+			cityCode: city.get('code'),
+			searchType: 'product',
+			imageUrl:
+				imageUploads &&
+				imageUploads.get(0) &&
+				imageUploads.getIn([0, 'url']),
+		};
+		saveEntitiesToLocalStorage({
+			key: RECENTLY_VIEWED_ENTITIES,
+			value: recentlyViewedProductObj,
+		});
 	}
 
 	componentDidUpdate(prevProps, prevState) {
@@ -210,6 +232,7 @@ ProductPageElements.getInitialProps = async ctx => {
 		id,
 		lang: lang || 'en',
 		query,
+		product: getProduct(store.getState(), id),
 		cookies: fromJS(allCookies),
 		helmetFunctions: {
 			title: getTitle({ store, params: query }),

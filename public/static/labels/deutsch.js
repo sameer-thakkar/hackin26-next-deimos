@@ -1650,6 +1650,12 @@ export const DE = {
 	},
 	SELECT_OPTION: 'Option wählen',
 	PLEASE_SELECT: 'Bitte eine Option wählen',
+	DOWNLOAD_APPS: {
+		TITLE: 'Die Welt mit einem Klick',
+		SUB_HEADING:
+			'Mit der Headout-App erhalten Sie Tickets direkt auf Ihr Handy und exklusive App-Angebote. Entdecken lohnt sich!',
+	},
+	ALL_CATEGORIES: 'Alle Kategorien',
 	META_DATA: {
 		GENERIC: {
 			TITLE: '',

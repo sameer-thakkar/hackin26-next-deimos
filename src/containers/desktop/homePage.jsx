@@ -10,7 +10,7 @@ import ProductCardList from 'Components/common/productCardList';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 import DownloadSection from 'Components/desktop/downloadSection';
-import CitySelectorSearchStrip from 'Components/common/citySelectorSearchStrip';
+import UniversalSearchStrip from 'Components/common/universalSearchStrip';
 import BannerCarousel from 'Components/desktop/bannerCarousel';
 import {
 	BANNERS_PLATFORM,
@@ -66,7 +66,9 @@ class HomePage extends React.Component {
 			cookies,
 			location,
 			helmetFunctions,
-		} = this.props;
+			setFetchNearbyCities
+		}
+		 = this.props;
 		const { query } = location;
 		if (inTransition) {
 			return null;
@@ -79,13 +81,14 @@ class HomePage extends React.Component {
 				<BannerCarousel
 					bannerParams={`platform=${BANNERS_PLATFORM.DESKTOP}`}
 				/>
-				<CitySelectorSearchStrip
+				<UniversalSearchStrip
 					cookies={cookies}
 					host={host}
 					searchLocation={SEARCH_LOCATION.MID}
 					location={location}
 					query={query}
 					lang={lang}
+					setFetchNearbyCities={setFetchNearbyCities}
 				/>
 				<div className='core-column-container'>
 					<SafeBanner

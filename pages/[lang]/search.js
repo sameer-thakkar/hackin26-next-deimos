@@ -10,14 +10,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import { getApiString, getCurrentUrl } from 'Utils/urlUtils';
 import { getCurrentCityCode } from 'Utils//stateUtils';
 /* Redux Store/Thunks */
-import { fetchSearchResults } from 'Thunks/search';
-import {
-	fetchCategoriesByCityCodeWithDepth,
-	fetchSuperCategoriesAll,
-} from 'Thunks/category';
 import { changePage } from 'Actions/page';
-import { changeCity } from 'Actions/city';
-import { fetchCities } from 'Thunks/city';
 import { searchResults } from 'Reducers/search';
 import { categoryStore, subCategories } from 'Reducers/category';
 import { productStore } from 'Reducers/product';
@@ -38,7 +31,6 @@ SearchListPageElements.getInitialProps = async ({
 	pathname,
 	asPath,
 }) => {
-	const { q, c, lang = 'en' } = query;
 	const location = {
 		query,
 		pathname,
@@ -46,32 +38,7 @@ SearchListPageElements.getInitialProps = async ({
 		asPath,
 	};
 	injectReducers(store, reducers);
-	const cityCode =
-		getApiString(c || '') || getCurrentCityCode(store.getState()) || '';
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
-	await store.dispatch(changeCity({ cityCode }));
-	if (cityCode) {
-		await store.dispatch(
-			fetchCategoriesByCityCodeWithDepth({
-				cityCode,
-				depth: 0,
-				lang,
-			}),
-		);
-	} else {
-		await store.dispatch(fetchSuperCategoriesAll({ lang }));
-	}
-	await store.dispatch(fetchCities());
-	await store.dispatch(fetchSearchResults({ query: q, cityCode, lang, req }));
-	await store.dispatch(
-		fetchSearchResults({
-			query: q,
-			cityCode,
-			productOnly: false,
-			lang,
-			req,
-		}),
-	);
 	await store.dispatch(changePage(PAGE_TYPE.SEARCH_LIST));
 	const isNoIndex = () => true;
 	return {

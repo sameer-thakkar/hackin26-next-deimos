@@ -1555,7 +1555,7 @@ export const KO = {
 		CAROUSEL_HEADING: 'Top Destinations',
 	},
 	CITY_SEARCH_PAGE: {
-		HEADING: ' Where are you heading?',
+		HEADING: 'Where are you heading?',
 		SEARCH_INPUT_PLACEHOLDER: 'Search cities, regions and countries',
 		CLOSE_CITIES: 'Close To You',
 		ALL_LOCATION: 'All Destinations',
@@ -1575,4 +1575,10 @@ export const KO = {
 	},
 	SELECT_OPTION: 'Select an Option',
 	PLEASE_SELECT: 'Please make a selection',
+	DOWNLOAD_APPS: {
+		TITLE: 'The world on your tap',
+		SUB_HEADING:
+			'Get the Headout app to get tickets on your phone and access app-only deals. Talk about win-win.',
+	},
+	ALL_CATEGORIES: 'All Categories',
 };

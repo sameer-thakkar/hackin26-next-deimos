@@ -2,7 +2,13 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 /* Constants */
-import { BANNERS_PLATFORM, PAGE_TYPE, SORT_TYPE } from 'Constants/constants';
+import {
+	BANNERS_PLATFORM,
+	DIGITAL_EXPERIENCE_CITY_CODE,
+	PAGE_TYPE,
+	RECENTLY_VIEWED_ENTITIES,
+	SORT_TYPE,
+} from 'Constants/constants';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -18,6 +24,7 @@ import {
 	getMetaTags,
 	getTitle,
 } from 'Utils/citiesFeedPage';
+import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
@@ -44,6 +51,18 @@ const CitiesFeedPageMobile = dynamic(() =>
 );
 
 const CityPage = props => {
+	const { cityCode } = props;
+	React.useEffect(() => {
+		if (cityCode !== DIGITAL_EXPERIENCE_CITY_CODE && cityCode) {
+			saveEntitiesToLocalStorage({
+				key: RECENTLY_VIEWED_ENTITIES,
+				value: {
+					cityCode,
+					searchType: 'city',
+				},
+			});
+		}
+	}, [cityCode]);
 	return PlatformUtils.isDesktop() ? (
 		<CitiesFeedPageDesktop {...props} />
 	) : (
@@ -148,6 +167,7 @@ CityPage.getInitialProps = async ({
 
 	return {
 		params: query,
+		cityCode,
 		helmetFunctions: {
 			title: getTitle({ store }),
 			canonicalUrl: getCanonicalUrl({ store, params: query }),

@@ -45,7 +45,7 @@ class LinksDropdown extends React.PureComponent {
 						}
 						onMouseEnter={() => this.onMouseEnter(id)}
 					>
-						<span>
+						<span className={'header-element-text'}>
 							{truncateWithEllipsis({
 								text: item.get('displayName'),
 								limit: 25,

@@ -1,7 +1,10 @@
 import { read, write } from 'Utils/localStoreUtils';
 import { getApiCDNBaseUrl } from './urlUtils';
 import { isServer } from 'Utils/envUtils';
-import { RECENTLY_VIEWED_CITIES_KEY } from 'Constants/constants';
+import {
+	RECENTLY_VIEWED_ENTITIES,
+	RECENTLY_VIEWED_CITIES_KEY,
+} from 'Constants/constants';
 
 export const getCity = (citiesMap, cityCode) => citiesMap.get(cityCode);
 
@@ -30,7 +33,7 @@ export const getCityImage = (citiesMap, cityCode) =>
 	citiesMap.getIn([cityCode, 'imageURL']);
 
 export const getCityCountryName = (citiesMap, cityCode) =>
-	citiesMap.getIn([cityCode, 'country', 'displayName']);
+	cityCode ? citiesMap.getIn([cityCode, 'country', 'displayName']) : null;
 
 export const getCitiesList = () => {
 	const url = `${getApiCDNBaseUrl({})}/api/v2/city/list`;
@@ -43,6 +46,52 @@ export const getCitiesList = () => {
 		.catch(err => {
 			return err;
 		});
+};
+
+export const saveEntitiesToLocalStorage = ({ key, value }) => {
+	if (isServer()) return;
+	const recentlyViewedEntities = read(key) ? read(key) : [];
+	if (recentlyViewedEntities) {
+		const { searchType, cityCode, id } = value;
+		const ifEntityAlreadyExists = recentlyViewedEntities.findIndex(
+			entity => {
+				const {
+					searchType: entityType,
+					cityCode: entityCityCode,
+					id: entityId,
+				} = entity;
+				if (searchType === 'city' && searchType === entityType) {
+					return cityCode === entityCityCode;
+				} else if (
+					searchType === 'product' &&
+					searchType === entityType
+				) {
+					return id === entityId;
+				} else {
+					return id === entityId;
+				}
+			},
+		);
+		if (ifEntityAlreadyExists !== -1)
+			recentlyViewedEntities.splice(ifEntityAlreadyExists, 1);
+		const newRecentlyViewedEntities = [
+			value,
+			...recentlyViewedEntities,
+		].splice(0, 5);
+		write(key, newRecentlyViewedEntities);
+	} else {
+		write(key, [...recentlyViewedEntities, value]);
+	}
+};
+
+export const getRecentEntitiesFromLocalStore = () => {
+	if (isServer()) return;
+	return read(RECENTLY_VIEWED_ENTITIES);
+};
+
+export const getDetailedCityData = (cityCodes, citiesMap) => {
+	if (!citiesMap) return;
+	return cityCodes.map(code => citiesMap.get(code));
 };
 
 export const saveCityToLocalStorage = ({ key, value }) => {

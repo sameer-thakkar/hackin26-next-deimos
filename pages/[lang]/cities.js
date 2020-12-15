@@ -21,6 +21,8 @@ import { fetchCities } from 'Thunks/city';
 
 /* Context */
 import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
+import { changePage } from 'Actions/page';
+import { PAGE_TYPE } from 'Constants/constants';
 
 const CitiesPage = props => (
 	<AlgoliaSearchContext.Consumer>
@@ -46,6 +48,7 @@ CitiesPage.getInitialProps = async ({
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang = 'en' } = query;
+	await store.dispatch(changePage(PAGE_TYPE.CITIES));
 	if (!PlatformUtils.isDesktop()) {
 		/* PrePush Server Functions */
 		const host = getHost(store.getState());

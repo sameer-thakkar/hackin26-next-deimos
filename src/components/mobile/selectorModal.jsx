@@ -83,7 +83,9 @@ class SelectorModal extends React.Component {
 	render() {
 		const { className, deactivateModal, selectionList } = this.props;
 		const { query } = this.state;
-		const searchable = selectionList.length >= SEARCHABLE_MODAL_MIN_ITEMS;
+		const searchable =
+			selectionList.length >= SEARCHABLE_MODAL_MIN_ITEMS ||
+			selectionList.size >= SEARCHABLE_MODAL_MIN_ITEMS;
 		return (
 			<div className={`selector-modal ${className || ''}`}>
 				<div className='modal-header'>

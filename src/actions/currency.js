@@ -39,3 +39,10 @@ export const changeCurrency = ({ currencyCode = 'USD', context = {} }) => {
 		type: ActionTypes.CHANGE_CURRENCY,
 	};
 };
+
+export const setGeoLocationCurrency = ({ currencyCode = 'USD' }) => {
+	return {
+		currency: currencyCode,
+		type: ActionTypes.SET_GEOLOCATION_CURRENCY,
+	};
+};

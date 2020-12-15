@@ -205,7 +205,6 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 		} else {
 			dispatch(fetchSuperCategoriesAll({ lang: ownProps.params.lang }));
 		}
-		dispatch(changePage(PAGE_TYPE.SEARCH));
 	},
 	showMorePressed({ query, cityCode, nextPageUrl, isWorldWideSearch }) {
 		if (query) {

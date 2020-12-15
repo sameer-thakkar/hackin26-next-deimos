@@ -1690,6 +1690,13 @@ export const IT = {
 	},
 	SELECT_OPTION: "Seleziona un'opzione",
 	PLEASE_SELECT: 'Si prega di effettuare una selezione',
+	DOWNLOAD_APPS: {
+		TITLE: 'Tutto il mondo a un tocco di distanza',
+		SUB_HEADING:
+			'Scarica l\'app di Headout per ricevere i biglietti direttamente sul tuo telefono e approfitta di offerte accessibili solo tramite la nostra applicazione. Vantaggi e privilegi per tutti.',
+	},
+	ALL_CATEGORIES: 'Tutte le categorie',
+
 	META_DATA: {
 		GENERIC: {
 			TITLE: '',
@@ -1718,4 +1725,5 @@ export const IT = {
 				'accessi prioritari prenotando offerte con Headout.',
 		},
 	},
+
 };

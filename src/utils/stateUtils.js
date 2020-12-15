@@ -35,6 +35,10 @@ export const getCurrentCurrency = state => {
 	);
 };
 
+export const getGeolocationCurrency = state => {
+	return state.getIn(['currencies', 'geolocationCurrency']);
+};
+
 export const getCurrenciesMap = state => {
 	return state.getIn(['currencies', 'currenciesMap']);
 };

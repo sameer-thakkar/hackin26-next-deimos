@@ -114,7 +114,6 @@ class HomePage extends React.Component {
 				>
 					<SearchBox
 						currentPage={PAGE_TYPE.HOME}
-						onFocusCallback={this.handleSearchFocus}
 						searchLocation={SEARCH_LOCATION.MID}
 					/>
 				</div>

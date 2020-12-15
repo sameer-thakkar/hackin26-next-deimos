@@ -56,7 +56,9 @@ import {
 	PAGE_TYPE,
 	PRISMIC_CUSTOM_TYPES,
 	PRISMIC_LANG_MAP,
+	RECENTLY_VIEWED_ENTITIES,
 } from 'Constants/constants';
+import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
 /* Components/Containers */
 const CategoryPageDesktop = dynamic(() =>
 	import('Containers/desktop/tourListPage'),
@@ -66,6 +68,24 @@ const CategoryPageMobile = dynamic(() =>
 );
 
 const CategoryPage = props => {
+	const { category, categoryId, params } = props;
+	const { lang = 'en' } = params;
+	React.useEffect(() => {
+		if (categoryId) {
+			const { id, cityCode, displayName, urlSlugs } = category;
+			const recentlyViewedCategoryObj = {
+				id,
+				pageAsPath: urlSlugs[lang ? lang.toUpperCase() : 'EN'],
+				displayName,
+				cityCode,
+				searchType: 'collections',
+			};
+			saveEntitiesToLocalStorage({
+				key: RECENTLY_VIEWED_ENTITIES,
+				value: recentlyViewedCategoryObj,
+			});
+		}
+	}, [categoryId]);
 	return PlatformUtils.isDesktop() ? (
 		<CategoryPageDesktop {...props} />
 	) : (
@@ -77,7 +97,6 @@ CategoryPage.getInitialProps = async ({
 	store,
 	query,
 	pathname,
-	ctx,
 	req,
 	asPath,
 	res,
@@ -105,8 +124,9 @@ CategoryPage.getInitialProps = async ({
 	}
 	const cityCode = getCityCode({ store, location, params });
 	const currentQuery = fromJS(getQueryObject(location));
+	let category;
 	if (categoryId) {
-		const category = getCategoryfromCategoryUtils({
+		category = getCategoryfromCategoryUtils({
 			store,
 			location,
 			params,
@@ -335,6 +355,9 @@ CategoryPage.getInitialProps = async ({
 	return {
 		location,
 		params,
+		category,
+		currentCityCode,
+		categoryId,
 		helmetFunctions: {
 			title,
 			canonicalUrl: getCanonicalUrl({ store, params: query, location }),

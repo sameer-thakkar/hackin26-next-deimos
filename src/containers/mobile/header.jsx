@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
-import Link from 'next/link';
+import styled from 'styled-components';
 import { connect } from 'react-redux';
 import { isServer } from 'Utils/envUtils';
 import {
@@ -10,6 +10,9 @@ import {
 	getCurrentCurrency,
 	getCurrentPage,
 	getDomainConfig,
+	getLanguages,
+	getCurrentLanguageCode,
+	getCurrenciesMap,
 	getHost,
 } from 'Utils/stateUtils';
 import {
@@ -18,10 +21,8 @@ import {
 	getLocationObjectFromRouter,
 } from 'Utils/urlUtils';
 import Logo from '../common/logo';
-import { PAGE_TYPE, SEARCH_EVENT, SEARCH_LOCATION } from 'Constants/constants';
-import { trackEvent } from 'Utils/analytics';
+import { PAGE_TYPE, PROFILE_PAGE_MODAL } from 'Constants/constants';
 import Conditional from 'Components/common/conditional';
-
 import { getExperimentVariables } from 'Utils/experiments/experimentUtils';
 import { EXPERIMENTS } from 'Constants/experiments';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
@@ -31,8 +32,49 @@ import {
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
+import { GlobeIcon } from 'Assets/svg/header';
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+import Modal from 'Components/common/modal';
+import CurrencySelector from 'Containers/mobile/currencySelector';
+import LanguageSelector from 'Containers/mobile/languageSelector';
+import { strings } from 'Constants/strings';
 
-import { SearchIconMobileSvg } from 'Assets/svg/feedPage';
+const HeaderElementSection = styled.div`
+	display: flex;
+	margin-left: 1.6em;
+	cursor: pointer;
+	position: relative;
+
+	.descriptionIcon {
+		width: 1.2em;
+		height: 1.2em;
+	}
+	.elementText {
+		font-size: 1.2em;
+		font-family: ${fonts.AVENIR};
+		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
+		color: ${colors.GREY['44']};
+		line-height: 1em;
+		margin-left: 0.3333333333em;
+	}
+	.no-margin {
+		margin-left: 0;
+	}
+	.helpIcon {
+		width: 1.2em;
+		height: 1.2em;
+	}
+	.modal-content {
+		overflow-y: auto;
+		height: 100%;
+		width: 100%;
+	}
+	.core-modal-content {
+		height: 100%;
+		width: 100%;
+	}
+`;
 
 class HeaderElements extends React.Component {
 	static propTypes = {
@@ -50,6 +92,7 @@ class HeaderElements extends React.Component {
 
 	state = {
 		hideSearchInHeader: false,
+		activeModal: PROFILE_PAGE_MODAL.NONE,
 	};
 
 	componentDidMount() {
@@ -158,27 +201,80 @@ class HeaderElements extends React.Component {
 		);
 	};
 
-	sendSearchInitiatedEvent = () => {
-		trackEvent({
-			eventName: SEARCH_EVENT.SEARCH_INITIATED,
-			searchLocation: SEARCH_LOCATION.TOP,
-		});
+	selfRef = React.createRef();
+
+	changeCurrencyOnClick = () => {
+		this.setState({ activeModal: PROFILE_PAGE_MODAL.CURRENCY });
 	};
 
-	selfRef = React.createRef();
+	changeLanguageOnClick = () => {
+		this.setState({ activeModal: PROFILE_PAGE_MODAL.LANGUAGE });
+	};
+
+	deactivateModal = () => {
+		this.setState({ activeModal: PROFILE_PAGE_MODAL.NONE });
+	};
+
+	getCurrencySelectorModal() {
+		return (
+			<Modal
+				open={this.state.activeModal === PROFILE_PAGE_MODAL.CURRENCY}
+				contentClassName='confirmation-popup-content currency-popup-content'
+			>
+				<div className='modal-content'>
+					<CurrencySelector
+						deactivateModal={this.deactivateModal}
+						isHeader
+					/>
+				</div>
+			</Modal>
+		);
+	}
+
+	getLanguageSelectorModal() {
+		const { citiesMap, currentCityCode } = this.props;
+		return (
+			<Modal
+				open={this.state.activeModal === PROFILE_PAGE_MODAL.LANGUAGE}
+				contentClassName='confirmation-popup-content language-popup-content'
+			>
+				<div className='modal-content'>
+					<LanguageSelector
+						deactivateModal={this.deactivateModal}
+						isHeader
+						citiesMap={citiesMap}
+						currentCityCode={currentCityCode}
+					/>
+				</div>
+			</Modal>
+		);
+	}
 
 	render() {
 		if (this.shouldHideHeader()) return null;
 		const {
 			currentPage,
-			showSearch,
 			location,
 			currentCityCode,
 			lang,
 			citiesMap,
+			currencyCode,
+			languageMap,
+			languageCode,
+			currenciesMap,
 		} = this.props;
-		const { hideSearchInHeader } = this.state;
-
+		if (!languageMap) return;
+		const currency =
+			currencyCode ||
+			citiesMap.getIn([currentCityCode, 'country', 'currency', 'code']) ||
+			'USD';
+		const currencyLocalSymbol =
+			currenciesMap.getIn([currency, 'localSymbol']) || '$';
+		const languageText =
+			languageMap
+				.find(({ code }) => code === languageCode)
+				?.get('code')
+				.toUpperCase() || (lang ? lang.toUpperCase() : 'EN');
 		return (
 			<div className='mobile-header' ref={this.selfRef}>
 				<div className='left confirmation-header'>
@@ -192,28 +288,31 @@ class HeaderElements extends React.Component {
 						ampHeight={20}
 					/>
 				</div>
-				<Conditional
-					if={
-						showSearch &&
-						!isBookingFlowPage({ currentPage, location }) &&
-						!hideSearchInHeader &&
-						currentPage !== PAGE_TYPE.EXPERIENCE &&
-						!doesCurrentRouteIncludeString(
-							'buy-gift-credits',
-							location,
-						)
-					}
-				>
+				<Conditional if={!isBookingFlowPage({ currentPage, location })}>
 					<div className='right'>
-						<Link prefetch={false} href={'/search'} as={'/search'}>
-							<a
-								className='header-search-icon'
-								rel='noopener noreferrer'
-								onClick={this.sendSearchInitiatedEvent}
+						<HeaderElementSection
+							onClick={this.changeLanguageOnClick}
+						>
+							<GlobeIcon className='descriptionIcon' />
+							<span className='elementText'>{languageText}</span>
+							{this.getLanguageSelectorModal()}
+						</HeaderElementSection>
+						<HeaderElementSection
+							onClick={this.changeCurrencyOnClick}
+						>
+							<span className='elementText no-margin'>
+								{currencyLocalSymbol}
+							</span>
+							<Conditional
+								if={
+									currencyLocalSymbol.trim() !==
+									currency.trim()
+								}
 							>
-								<SearchIconMobileSvg />
-							</a>
-						</Link>
+								<span className='elementText'>{currency}</span>
+							</Conditional>
+							{this.getCurrencySelectorModal()}
+						</HeaderElementSection>
 					</div>
 				</Conditional>
 			</div>
@@ -229,11 +328,14 @@ const mapStateToProps = (state, ownProps) => {
 	const { lang } = query;
 	return {
 		citiesMap: getCitiesMap(state),
+		languageMap: getLanguages(state),
+		languageCode: getCurrentLanguageCode(state),
 		currentCityCode: getCurrentCityCode(state),
 		currentPage: getCurrentPage(state),
 		lang,
 		gtm: state.get('gtm'),
 		currencyCode: getCurrentCurrency(state),
+		currenciesMap: getCurrenciesMap(state),
 		host: getHost(state),
 		location,
 		showSearch: getDomainConfig(state, ['showSearch']),

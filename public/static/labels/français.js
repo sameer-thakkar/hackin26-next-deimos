@@ -820,7 +820,7 @@ export const FR = {
 	CMN_GO_HOME: "Nous n'avons rien à vous proposer ici.",
 	CMN_ABOUT_US: 'À propos de nous',
 	CMN_SIGN_IN: 'Inscrivez-vous',
-	CMN_DOWNLOAD_APP: "Téléchargez l'application",
+	CMN_DOWNLOAD_APP: 'Télécharger l’app',
 	CMN_BACK: 'RETOUR',
 	CMN_AWESOME: 'Génial !',
 	CMN_NOTIFY_YOU: 'Nous vous en informerons.',
@@ -1676,6 +1676,12 @@ export const FR = {
 	},
 	SELECT_OPTION: 'Sélectionner une option',
 	PLEASE_SELECT: 'Veuillez sélectionner',
+	DOWNLOAD_APPS: {
+		TITLE: 'Le monde à votre portée',
+		SUB_HEADING:
+			'Téléchargez l\'application Headout pour réserver vos billets sur votre téléphone et accéder aux offres exclusives de l\'application. Tout le monde y gagne !',
+	},
+	ALL_CATEGORIES: 'Toutes les catégories',
 	META_DATA: {
 		GENERIC: {
 			TITLE: '',

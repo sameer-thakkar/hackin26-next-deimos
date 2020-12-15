@@ -1686,7 +1686,7 @@ export const EN = {
 		CAROUSEL_HEADING: 'Top Destinations',
 	},
 	CITY_SEARCH_PAGE: {
-		HEADING: ' Where are you heading?',
+		HEADING: 'Where are you heading?',
 		SEARCH_INPUT_PLACEHOLDER: 'Find your next adventure here',
 		CLOSE_CITIES: 'Nearby Destinations',
 		ALL_LOCATION: 'All Destinations',
@@ -1702,10 +1702,28 @@ export const EN = {
 		SEARCHING: 'Searching...',
 	},
 	HOME_PAGE: {
-		CITIES_HEADING: 'Popular Cities',
+		CITIES_HEADING: 'Top Destinations',
+	},
+	HEADER: {
+		MORE_ELEMENTS_SECTION: {
+			AFFILIATE_LOGIN: 'Affiliate Login',
+			BLOG: 'Blog',
+			PARTNER: 'Partner',
+			ABOUT_US: 'About us',
+			DOWNLOAD_APP: 'Download App',
+		},
 	},
 	SELECT_OPTION: 'Select an Option',
 	PLEASE_SELECT: 'Please make a selection',
+
+	TOP_COLLECTIONS: 'Top Collections',
+	DOWNLOAD_APPS: {
+		TITLE: 'The world on your tap',
+		SUB_HEADING:
+			'Get the Headout app to get tickets on your phone and access app-only deals. Talk about win-win.',
+	},
+	ALL_CATEGORIES: 'All Categories',
+
 	/** Fallback Meta Data */
 
 	META_DATA: {

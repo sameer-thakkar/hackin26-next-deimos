@@ -1636,6 +1636,14 @@ export const PT = {
 	},
 	SELECT_OPTION: 'Selecionar uma opção',
 	PLEASE_SELECT: 'Por favor, selecione uma opção',
+
+	DOWNLOAD_APPS: {
+		TITLE: 'O mundo a um clique de distância',
+		SUB_HEADING:
+			'Baixe o aplicativo da Headout e reserve ingressos em seu celular com ofertas especiais para o app. Somente vantagens para você!',
+	},
+	ALL_CATEGORIES: 'Todas as categorias ',
+
 	META_DATA: {
 		GENERIC: {
 			TITLE: '',
@@ -1664,4 +1672,5 @@ export const PT = {
 				'acesso prioritário com a Headout.',
 		},
 	},
+
 };

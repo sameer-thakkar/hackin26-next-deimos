@@ -1683,6 +1683,12 @@ export const ES = {
 	},
 	SELECT_OPTION: 'Selecciona una opción',
 	PLEASE_SELECT: 'Por favor, selecciona una opción',
+	DOWNLOAD_APPS: {
+		TITLE: '¡El mundo en un solo clic!',
+		SUB_HEADING:
+			'Descarga la App de Headout para reservar tus entradas directamente en tu móvil y aprovechar las ofertas exclusivas. Todas las ventajas en un mismo lugar.',
+	},
+	ALL_CATEGORIES: 'Todas las categorías',
 	META_DATA: {
 		GENERIC: {
 			TITLE: '',

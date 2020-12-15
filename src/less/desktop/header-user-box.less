@@ -3,7 +3,7 @@
 
 .header-user-box-wrapper {
 	position: relative;
-	margin-left: 40px;
+	margin-left: 12px;
 	display: flex;
 	align-items: center;
 
@@ -14,8 +14,8 @@
 		align-items: center;
 
 		.user-image {
-			width: 24px;
-			height: 24px;
+			width: 40px;
+			height: 40px;
 			.-border-radius(50%);
 			overflow: hidden;
 
@@ -26,54 +26,6 @@
 				object-fit: cover;
 			}
 		}
-
-		.user-name {
-			margin-left: 1em;
-			display: flex;
-			align-items: center;
-
-			.highlight {
-				color: @cyan;
-			}
-
-			svg {
-				width: 1em;
-				height: 1em;
-				margin-left: 1em;
-				fill: @cyan;
-				display: inline-block !important;
-			}
-		}
-	}
-
-	.wishlist-svg-container {
-		margin-right: 40px;
-		color: white;
-		text-decoration: none;
-		display: flex;
-		align-items: center;
-
-		.yellow-block {
-			width: 1.67em;
-			height: 1.5em;
-			border-radius: 2px;
-			display: inline-block;
-			background: linear-gradient(132deg, #ffd08c, #ffbb58);
-			margin-left: 10px;
-			text-align: center;
-			font-size: 0.8em;
-			line-height: 1.6em;
-			font-weight: 900;
-			color: white;
-		}
-
-		&:hover {
-			color: @pink;
-		}
-	}
-
-	.heart-container-black {
-		color: @core-charcoal;
 	}
 
 	.user-popup {
@@ -81,7 +33,7 @@
 		width: 30em;
 		.core-transform(scaleY(0));
 		transform-origin: top;
-		top: 3.8em;
+		top: 6em;
 		right: 0;
 		.-box-shadow (0 -1px 12px rgba(0, 0, 0, 0.1));;
 		.-transition();

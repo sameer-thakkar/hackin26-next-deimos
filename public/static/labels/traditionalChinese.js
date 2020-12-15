@@ -1022,7 +1022,7 @@ export const ZH_HANT = {
 		CAROUSEL_HEADING: 'Top Destinations',
 	},
 	CITY_SEARCH_PAGE: {
-		HEADING: ' Where are you heading?',
+		HEADING: 'Where are you heading?',
 		SEARCH_INPUT_PLACEHOLDER: 'Search cities, regions and countries',
 		CLOSE_CITIES: 'Close To You',
 		ALL_LOCATION: 'All Destinations',
@@ -1042,4 +1042,10 @@ export const ZH_HANT = {
 	},
 	SELECT_OPTION: 'Select an Option',
 	PLEASE_SELECT: 'Please make a selection',
+	DOWNLOAD_APPS: {
+		TITLE: '點擊打開全世界',
+		SUB_HEADING:
+			' 現在下載Headout APP用手機即可購買票卷并享受APP特別優惠，獲取雙贏',
+	},
+	ALL_CATEGORIES: 'All Categories',
 };

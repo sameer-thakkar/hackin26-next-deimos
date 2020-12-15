@@ -10,8 +10,7 @@ import { strings } from 'Constants/strings';
 import Conditional from './conditional';
 import { getDomainConfig, getHost } from 'Utils/stateUtils';
 import LinkWrapper from './linkWrapper';
-
-import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
+import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
 
 class HeaderUserBox extends React.Component {
 	static propTypes = {
@@ -26,7 +25,7 @@ class HeaderUserBox extends React.Component {
 	};
 
 	state = {
-		showHover: false,
+		showUserInfo: false,
 	};
 
 	onSignOut = () => {
@@ -41,15 +40,12 @@ class HeaderUserBox extends React.Component {
 		onSignOut();
 	};
 
-	onMouseLeave = () => {
-		this.timer = setTimeout(() => this.setState({ showHover: false }), 150);
+	handleUserInfoDropdown = () => {
+		this.setState({ showUserInfo: !this.state.showUserInfo });
 	};
 
-	onMouseEnter = () => {
-		if (this.timer) {
-			clearTimeout(this.timer);
-		}
-		this.setState({ showHover: true });
+	handleClickOutside = () => {
+		this.setState({ showUserInfo: false });
 	};
 
 	getDefaultUserImage = () => {
@@ -125,47 +121,12 @@ class HeaderUserBox extends React.Component {
 		);
 	};
 
-	gotToProfilePage = () => {
-		const {
-			router: {
-				query: { lang },
-			},
-		} = this.props;
-		Router.push(
-			`${lang ? '/[lang]' : ''}/profile/${PROFILE_PAGE_TAB.BOOKING}`,
-			`${lang ? `/${lang}` : ''}/profile/${PROFILE_PAGE_TAB.BOOKING}`,
-		);
-	};
-
-	renderWishlistCount = () => {
-		const {
-			user,
-			wishlistCount,
-			router: {
-				query: { lang },
-			},
-		} = this.props;
-		const { customerId } = user;
-		return (
-			<Link
-				href={`${lang ? '/[lang]' : ''}/wishlists/user/[userId]`}
-				as={`${lang ? `/${lang}` : ''}/wishlists/user/${customerId}`}
-			>
-				<a className='wishlist-svg-container heart-container-black'>
-					Wishlists
-					<span className='yellow-block'>{wishlistCount}</span>
-				</a>
-			</Link>
-		);
-	};
-
 	render() {
 		const {
 			user,
 			wishlistCount,
 			showWishlist,
 			loginConfig: { showWrapper },
-			checkoutFlow,
 			router: {
 				query: { lang },
 			},
@@ -176,44 +137,23 @@ class HeaderUserBox extends React.Component {
 			walletCredits,
 			walletCurrency,
 		);
-		const firstName = name.split(' ')[0];
 		return (
 			<div className='header-user-box-wrapper'>
-				{showWishlist && !checkoutFlow && !ignoreWishList
-					? this.renderWishlistCount()
-					: null}
 				<Conditional if={showWrapper}>
 					<div
 						className='header-user-wrapper'
-						onMouseLeave={this.onMouseLeave}
+						onClick={this.handleUserInfoDropdown}
 					>
-						<div
-							className='user-info-wrapper'
-							onMouseEnter={this.onMouseEnter}
-							onClick={() => this.gotToProfilePage()}
-						>
+						<div className='user-info-wrapper'>
 							{this.getUserImage()}
-							<div className='user-name'>
-								<span>
-									Hi,{' '}
-									<span className='highlight'>
-										{firstName}
-									</span>
-								</span>
-								<DownNoTailArrowSvg />
-							</div>
 						</div>
 						<div
 							className={`user-popup ${
-								this.state.showHover ? 'hovered' : ''
+								this.state.showUserInfo ? 'hovered' : ''
 							}`}
-							onMouseEnter={this.onMouseEnter}
 						>
 							<div className='user-details-wrapper'>
-								<div
-									className='user-image-large'
-									onClick={() => this.gotToProfilePage()}
-								>
+								<div className='user-image-large'>
 									{this.getUserImage()}
 								</div>
 								<div className='user-name-email-wrapper'>
@@ -319,4 +259,6 @@ const mapStateToProps = state => ({
 	showWishlist: getDomainConfig(state, ['showWishlist']),
 });
 
-export default withRouter(connect(mapStateToProps, null)(HeaderUserBox));
+export default withRouter(
+	connect(mapStateToProps, null)(enhanceWithClickOutside(HeaderUserBox)),
+);

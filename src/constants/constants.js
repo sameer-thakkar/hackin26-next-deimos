@@ -563,26 +563,27 @@ export const PAYMENT_METHOD_ICONS = {
 };
 
 export const CURRENCY_CODES = [
-	'USD',
-	'AED',
-	'EUR',
-	'GBP',
-	'ISK',
-	'SGD',
-	'HKD',
-	'INR',
 	'AUD',
+	'GBP',
 	'CAD',
-	'NZD',
 	'CNY',
+	'EUR',
+	'HKD',
+	'ISK',
+	'INR',
+	'IDR',
+	'JPY',
+	'MOP',
+	'MYR',
+	'NZD',
+	'SGD',
+	'ZAR',
 	'KRW',
 	'CHF',
-	'JPY',
-	'THB',
-	'IDR',
-	'MYR',
-	'CNY',
 	'TWD',
+	'THB',
+	'AED',
+	'USD',
 ];
 
 export const ACTIVE_LANGUAGE_CODES = [
@@ -1580,8 +1581,11 @@ export const ALGOLIA_API_KEYS = {
 
 export const ALGOLIA_SEARCH_INDEXES = {
 	citySearchIndex: 'headout-cities',
-	productSearchIndex: 'headout-products-en',
+	productSearchIndex: 'headout-products',
+	collectionSearchIndex: 'headout-collections',
 };
+
+export const RECENTLY_VIEWED_ENTITIES = 'recentlyViewedEntities';
 
 export const RECENTLY_VIEWED_CITIES_KEY = 'recentlyViewedCities';
 

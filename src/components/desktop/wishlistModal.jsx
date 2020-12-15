@@ -244,7 +244,7 @@ WishlistModalElements.propTypes = {
 const mapStateToProps = state => {
 	const { wishlistStore, productStore } = state;
 	const productCards = productStore.get('byCardId');
-	const open = wishlistStore.getIn(['forModal', 'open']);
+	const open = wishlistStore?.getIn(['forModal', 'open']);
 	let userId;
 	let productCard;
 	let wishlists = new Map({});

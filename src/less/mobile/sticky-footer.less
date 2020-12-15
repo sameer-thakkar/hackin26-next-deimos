@@ -8,34 +8,36 @@
 	width: 100%;
 	background-color: @white;
 	z-index: 100;
-	box-shadow: 0 -0.1em 0.2em rgba(0, 0, 0, 0.05);
+	border-top: 1px solid @gray-e2;
 	display: flex;
 	justify-content: space-around;
-	height: @mobile-sticky-footer-height;
+	height: 5.4em;
 
 	.tile {
 		width: 33%;
-		height: @footer-height;
+		height: 5.4em;
 		cursor: pointer;
 		text-align: center;
+		padding: 0.8em 0;
 
 		.icon {
-			padding-top: 0.5em;
-
 			svg {
-				width: 2.2em;
+				width: 2em;
 				display: inline-block;
-				height: 2.2em;
-				stroke: #545454;
+				height: 2em;
+				stroke: @gray-66;
 				transition: all 0.2s ease-in-out 0s;
 			}
 		}
 
 		.text {
 			transition: color 0.2s ease-in-out 0s;
+			margin-top: 0.6em;
 
 			span {
 				font-size: 1.2em;
+				font-family: @font-family;
+				font-weight: 500;
 			}
 		}
 
@@ -43,12 +45,15 @@
 		&:hover {
 			.icon {
 				svg {
-					stroke: #ec1943;
+					stroke: @pink;
+				}
+				svg path {
+					stroke: @pink;
 				}
 			}
 
 			.text {
-				color: #ec1943;
+				color: @pink;
 			}
 		}
 	}

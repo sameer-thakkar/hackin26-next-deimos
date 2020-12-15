@@ -196,3 +196,9 @@ export const getWhitelistedCategoryUrl = ({ host }) => {
 
 export const showCategories = ({ host }) =>
 	!getWhitelistedCategoryIds({ host });
+
+export const getDetailedCategoryData = (categoryIds, categoryMap) => {
+	if (!categoryMap) return;
+	const filteredCategoryIds = categoryIds.filter(id => categoryMap.has(id));
+	return filteredCategoryIds.slice(0, 5).map(id => categoryMap.get(id));
+};
