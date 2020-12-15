@@ -1726,5 +1726,13 @@ export const EN = {
 			TITLE: 'Top Collections in {0} | Local Tours & Tickets on Headout',
 			DESCRIPTION: '',
 		},
+		HOMEPAGE: {
+			TITLE:
+				'Headout: Discover Attractions, Activities & Events In Your City',
+			DESCRIPTION:
+				'Explore and book the top attractions, sightseeing tours, events ' +
+				'and things to do in your city. Get exclusive discounts and ' +
+				'priority access with Headout.',
+		},
 	},
 };
