@@ -1,3 +1,8 @@
+import { NEXT_LOCATION_PAGE_PATH } from 'Constants/constants';
+import { getCategory, getCity, getProduct } from 'Utils/stateUtils';
+import { getCategoryId, getCityFromLocationObject } from 'Utils/categoryUtils';
+import { getProductIdFromLocation } from 'Utils/productUtils';
+
 export const getAppMetaTags = () => {
 	let tags = [];
 	tags.push({
@@ -26,4 +31,16 @@ export const getAppMetaTags = () => {
 		content: '899327000',
 	});
 	return tags;
+};
+
+export const getPageDataFromLocation = (state, location) => {
+	switch (location.pathname) {
+		case NEXT_LOCATION_PAGE_PATH.CATEGORY_PAGE:
+			return getCategory(state, getCategoryId({ location }));
+		case NEXT_LOCATION_PAGE_PATH.CITY_PAGE:
+			return getCity(state, getCityFromLocationObject(location));
+		case NEXT_LOCATION_PAGE_PATH.EXPERIENCE_PAGE:
+			return getProduct(state, getProductIdFromLocation(location));
+	}
+	return null;
 };

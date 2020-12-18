@@ -1601,3 +1601,9 @@ export const REWRITE_NORMALISED_HREF_MAP = {
 	CATEGORY_PAGE: '/:lang/(.*)c-:id(\\d+)/',
 	CITY_PAGE: '/:lang/(.*)city-:city/',
 };
+
+export const NEXT_LOCATION_PAGE_PATH = {
+	CITY_PAGE: '/[lang]/cities/[city]',
+	CATEGORY_PAGE: '/[lang]/category/[id]',
+	EXPERIENCE_PAGE: '/[lang]/tour/[id]',
+};

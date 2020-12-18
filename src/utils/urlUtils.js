@@ -17,8 +17,15 @@ import {
 	REWRITE_NORMALISED_HREF_MAP,
 } from 'Constants/constants';
 import { hasValidPax } from './bookingFlowUtils';
-import { getUserProfileType } from './stateUtils';
+import {
+	getCategory,
+	getProduct,
+	getUserProfileType,
+	getCity,
+} from './stateUtils';
 import { read } from 'Utils/localStoreUtils';
+import { getCategoryId, getCityFromLocationObject } from 'Utils/categoryUtils';
+import { getProductIdFromLocation } from 'Utils/productUtils';
 
 export const getWebPathString = str =>
 	str && replaceNotAlphaNumbericWithHyphen(str.toLowerCase());

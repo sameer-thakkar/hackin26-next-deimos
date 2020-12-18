@@ -993,3 +993,7 @@ export const getSavingsString = (savings, cashback) => {
 
 	return savingsString;
 };
+
+export const getProductIdFromLocation = location => {
+	return location.query.id;
+};

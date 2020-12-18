@@ -5,6 +5,7 @@ import Router, { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import { fromJS, Map } from 'immutable';
 import {
+	getApiString,
 	getLocationObjectFromRouter,
 	getStringifiedQueryFromObject,
 } from 'Utils/urlUtils';
@@ -14,6 +15,7 @@ import { notify } from 'Components/common/notify';
 import { strings } from 'Constants/strings';
 import { getLocalizationLabels } from 'Utils/localizationUtils';
 import { changeLanguage } from 'Actions/language';
+import { getPageDataFromLocation } from 'Utils/appUtils';
 
 class LanguageSelectorElements extends React.Component {
 	static propTypes = {
@@ -46,7 +48,14 @@ class LanguageSelectorElements extends React.Component {
 	};
 
 	getLanguageUrl = (paramLang = 'en', code) => {
-		const { location } = this.props;
+		const { location, urlSlugsLanguageMap } = this.props;
+
+		// If we have URl slug map, return URL Slug for particular language.
+		// This is computed on backend.
+		if (urlSlugsLanguageMap) {
+			return urlSlugsLanguageMap.get(getApiString(code));
+		}
+
 		const pathHasEnglishLangToken = location.href.indexOf('/en/') > -1;
 		if (paramLang === 'en' && code !== 'en' && !pathHasEnglishLangToken) {
 			return `/${code}${location.href}`;
@@ -123,7 +132,10 @@ const mapStateToProps = (state, ownProps) => {
 	const { query, pathname, asPath } = ownProps.router;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const params = location.query;
+	const pageData = getPageDataFromLocation(state, location);
+	const urlSlugsLanguageMap = pageData && pageData.get('urlSlugs');
 	return {
+		urlSlugsLanguageMap,
 		languageMap,
 		paramLang: params.lang,
 		location,

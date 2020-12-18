@@ -5,6 +5,8 @@ import { connect } from 'react-redux';
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
 import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
+import { getApiString } from 'Utils/urlUtils';
+import { getPageDataFromLocation } from 'Utils/appUtils';
 
 export const UIList = styled.ul`
 	display: flex;
@@ -55,7 +57,14 @@ class LanguageSelectorElements extends React.PureComponent {
 	handleClickOutside = () => this.props.onCloseModal();
 
 	getLanguageUrl(paramLang = 'en', code) {
-		const { location } = this.props;
+		const { location, urlSlugsLanguageMap } = this.props;
+
+		// If we have URl slug map, return URL Slug for particular language.
+		// This is computed on backend
+		if (urlSlugsLanguageMap) {
+			return urlSlugsLanguageMap.get(getApiString(code));
+		}
+
 		const pathHasEnglishLangToken = location.href.indexOf('/en/') > -1;
 		if (paramLang === 'en' && code !== 'en' && !pathHasEnglishLangToken) {
 			return `/${code}${location.href}`;
@@ -69,8 +78,13 @@ class LanguageSelectorElements extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => {
+	const { location } = ownProps;
 	const languageMap = state.getIn(['languageStore', 'languages']);
+	const pageData = getPageDataFromLocation(state, location);
+	const urlSlugsLanguageMap = pageData && pageData.get('urlSlugs');
+
 	return {
+		urlSlugsLanguageMap,
 		languageMap,
 		paramLang: ownProps.paramLang,
 	};

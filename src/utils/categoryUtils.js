@@ -53,13 +53,21 @@ export const getApiQuery = ({ store, location, params }) => {
 };
 
 export const getCategoryId = ({ location, params }) => {
-	return params.id || location.query.categoryId;
+	return (params && params.id) || location.query.id;
 };
 
+/*
+	This needs to be checked again.
+	@TODO : Why are we checking category while getting city. This might have repurcussion at various places.
+ */
 export const getCityCode = ({ store, location, params }) => {
 	const category = getCategory({ store, location, params });
 	if (category) return category.get('cityCode');
 	return getApiString(params.city);
+};
+
+export const getCityFromLocationObject = location => {
+	return getApiString(location.query.city);
 };
 
 export const getCityAndCategoryId = ({ store, location, params }) => {
