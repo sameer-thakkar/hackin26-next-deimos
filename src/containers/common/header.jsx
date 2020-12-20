@@ -109,6 +109,13 @@ const HeaderElementSection = styled.div`
 	}
 `;
 
+const GhostViewSection = styled.div`
+	margin: 0;
+	flex: 1;
+	display: flex;
+	height: 4.8em;
+`;
+
 const DropdownContainer = styled.div`
 	display: flex;
 	position: absolute;
@@ -535,7 +542,7 @@ class HeaderElements extends React.Component {
 			languageMap,
 			languageCode,
 			currenciesMap,
-			setFetchNearbyCities
+			setFetchNearbyCities,
 		} = this.props;
 		const currency =
 			currencyCode ||
@@ -548,6 +555,7 @@ class HeaderElements extends React.Component {
 				.find(({ code }) => code === languageCode)
 				?.get('displayName') || strings.LANGUAGE;
 		const { headerClass } = this.state;
+		const showHeaderSecondRow = !this.hideHeaderSecondRow();
 		return (
 			<div className='header-wrapper' ref={this.selfRef}>
 				<div className={`header ${headerClass}`.trim()}>
@@ -562,7 +570,7 @@ class HeaderElements extends React.Component {
 								})
 							}
 						/>
-						<Conditional if={showSearch}>
+						<Conditional if={showSearch && showHeaderSecondRow}>
 							<UniversalSearchStrip
 								searchLocation={SEARCH_LOCATION.TOP}
 								onCityChange={this.cityChange}
@@ -572,6 +580,9 @@ class HeaderElements extends React.Component {
 								lang={paramLang}
 								setFetchNearbyCities={setFetchNearbyCities}
 							/>
+						</Conditional>
+						<Conditional if={!(showSearch && showHeaderSecondRow)}>
+							<GhostViewSection />
 						</Conditional>
 						<HeaderElementSection
 							onClick={() => this.setShowLanguageDropdown()}
@@ -634,7 +645,7 @@ class HeaderElements extends React.Component {
 						<HeaderLoginBoxWrapper showWishlist={true} />
 						<Loader fetchingStatus={fetchingStatus} />
 					</div>
-					{!this.hideHeaderSecondRow() && (
+					{showHeaderSecondRow && (
 						<div className='header-second-row'>
 							<div className='left'>
 								{this.getHeaderLeftItems()}
