@@ -155,6 +155,11 @@ const redirects = [
 		destination: '/post-covid-19-tourist-attractions-reopening',
 		permanent: true,
 	},
+	{
+		source: '/r/:slug*',
+		destination: 'https://links.headout.com/:slug*',
+		permanent: true,
+	},
 ];
 
 module.exports = {
