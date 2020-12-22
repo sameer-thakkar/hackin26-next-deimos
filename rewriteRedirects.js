@@ -156,7 +156,7 @@ const redirects = [
 		permanent: true,
 	},
 	{
-		source: '/r/:slug*',
+		source: '/r/:slug*/',
 		destination: 'https://links.headout.com/:slug*',
 		permanent: true,
 	},
