@@ -5,7 +5,6 @@ import TimerBannerMobile from 'Components/mobile/timerBanner';
 import PlatformUtils from 'Utils/platformUtils';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 import { PAGE_TYPE } from 'Constants/constants';
-import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { getUserGeoLocation } from 'Utils/stateUtils';
 import { getBannerInfo } from 'Utils/biLinkHelperUtils';
 
@@ -30,17 +29,14 @@ const TimeUrgencyBanner = ({
 	callback,
 	setShowTimerPopUp,
 	currentPage,
-	requestUserGeoLocation,
 	userGeoLocation,
 }) => {
 	const { href } = location;
-	const [showTimerBanner, setShowTimerBanner] = React.useState(false);
+	const [showTimerBanner, setShowTimerBanner] = React.useState(true);
 	const bannerInfoFromBiLink = getBannerInfo(location, city);
 	React.useEffect(() => {
 		const { enableGeoLocationDiscount } = bannerInfoFromBiLink;
-		if (enableGeoLocationDiscount) {
-			requestUserGeoLocation();
-		} else {
+		if (!enableGeoLocationDiscount) {
 			setShowTimerBanner(true);
 		}
 	}, []);
@@ -92,10 +88,4 @@ const mapStateToProps = state => ({
 	userGeoLocation: getUserGeoLocation(state),
 });
 
-const mapDispatchToProps = dispatch => ({
-	requestUserGeoLocation() {
-		dispatch(fetchUserGeoLocation());
-	},
-});
-
-export default connect(mapStateToProps, mapDispatchToProps)(TimeUrgencyBanner);
+export default connect(mapStateToProps, null)(TimeUrgencyBanner);

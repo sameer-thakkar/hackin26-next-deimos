@@ -149,6 +149,8 @@ class CitiesPageElements extends React.Component {
 			helmetFunctions,
 			isDigitalExperienceCity,
 			setFetchNearbyCities,
+			onHideEmergencyBanner,
+			showEmergencyBanner,
 		} = this.props;
 		return (
 			<div className='feed-wrapper'>
@@ -157,6 +159,8 @@ class CitiesPageElements extends React.Component {
 					<EmergencyBanner
 						isCitiesPage={true}
 						currencyCityCode={cityCode}
+						onHideEmergencyBanner={onHideEmergencyBanner}
+						showEmergencyBanner={showEmergencyBanner}
 					/>
 					<BannerCarousel
 						bannerParams={`platform=${BANNERS_PLATFORM.DESKTOP}`}

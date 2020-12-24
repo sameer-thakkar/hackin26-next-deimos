@@ -16,9 +16,11 @@ import DangerousHTML from '../common/dangerousHTML';
 import { isServer } from 'Utils/envUtils';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 import { CancelIconSvg } from 'Assets/svg/feedPage';
+import fonts from 'Static/typography/fonts';
+import colors from 'Static/typography/colors';
 
 const BannerWrapper = styled.div`
-	background-color: #000;
+	background: ${colors.GREY['22']};
 	width: 100%;
 	position: fixed;
 	display: flex;
@@ -34,15 +36,18 @@ const BannerContent = styled.div`
 	width: 120em;
 	margin: auto;
 	display: flex;
+	justify-content: center;
+	align-items: center;
+	position: relative;
 `;
 
 const TimerSection = styled.div`
-	padding: 1.5em 0;
+	margin-left: 8.8em;
 `;
 
 const DescriptionSection = styled.div`
-	display : flex;
-	flex: ${props => (props.isSecondaryButtonAvailable ? 1 : 1.5)}
+	display: flex;
+	flex: ${props => (props.isSecondaryButtonAvailable ? 1 : 1.5)};
 	flex-direction: column;
 	justify-content: flex-start;
 	padding: 1.5em 0;
@@ -50,17 +55,15 @@ const DescriptionSection = styled.div`
 
 const ActionSection = styled.div`
 	display: flex;
-	flex: 1;
 	justify-content: flex-end;
-	padding: 1.5em 0;
 `;
 
 const Title = styled.span`
-	font-size: 2.7em;
-	color: #fff;
-	font-family: Graphik;
-	line-height: 1.29;
-	font-weight: 600;
+	font-size: 1.6em;
+	color: ${colors.WHITE};
+	font-family: ${fonts.GRAPHIK};
+	line-height: 1.5;
+	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 `;
 
 const SecondaryButton = styled.div`
@@ -78,24 +81,25 @@ const PrimaryButton = styled.div`
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	padding: 1em 4em;
-	width: ${props => (props.isFreeTour ? '40%' : 'auto')};
-	background-image: linear-gradient(76deg, #fd6280, #ec1943);
+	height: 4.8em;
+	width: ${props => (props.isFreeTour ? '40%' : '20em')};
+	background: ${colors.PINK};
+	border-radius: 0.4em;
 `;
 
 const Text = styled.span`
-	font-size: 2em;
-	color: #fff;
+	font-size: 1.6em;
+	color: ${colors.WHITE};
 	line-height: 1.3;
-	font-family: Graphik;
-	font-weight: 500;
-	letter-spacing: normal;
+	font-family: ${fonts.AVENIR};
+	font-weight: ${fonts.FONT_WEIGHT.NORMAL};
 `;
 
 const Partition = styled.div`
 	width: 0;
-	border-right: ${props => (props.show ? '1px solid #fff' : 'none')};
-	margin: ${props => (props.show ? '0 4em' : '0')};
+	height: 6em;
+	border-right: ${props => (props.show ? '1px solid #9F9F9F' : 'none')};
+	margin: ${props => (props.show ? '1em 2.4em' : '0')};
 `;
 
 class TimerBanner extends React.Component {

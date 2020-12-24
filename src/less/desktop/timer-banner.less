@@ -1,27 +1,29 @@
 @import '../common/common.less';
 
 .timer-banner {
+	height: 8em;
 	.close-banner {
-		width: 1.5em;
-		height: 1.5em;
+		width: 1.6em;
+		height: 1.6em;
 		position: absolute;
-		left: 2.4em;
-		top: 3em;
+		left: 0;
+		top: 1.6em;
 		cursor: pointer;
 		svg {
 			width: 100%;
 			height: 100%;
-			stroke: white;
-			stroke-width: 2px;
+			stroke: @white;
+			stroke-width: 1px;
 		}
 	}
 	.-transition();
 	.description {
-		font-size: 1.5em;
+		font-size: 1.4em;
 		color: @white;
 		font-family: @font-family;
-		line-height: 1.29;
+		line-height: 1.4285714286;
 		font-weight: normal;
+		margin-top: 0.28571428571em;
 	}
 	.time-remaining {
 		//display: flex;
@@ -62,12 +64,13 @@
 			.item {
 				.box {
 					span {
-						font-size: 3.2em;
+						font-size: 2.4em;
+						line-height: 1.3333333333em;
 					}
 				}
 				.desc {
 					span {
-						font-size: 1.4em;
+						font-size: 1.2em;
 					}
 				}
 			}
@@ -92,9 +95,7 @@
 				display: flex;
 				align-items: center;
 				justify-content: center;
-				span {
-					font-size: 1.6em;
-				}
+				margin-top: 0.2em;
 			}
 		}
 		.partition {

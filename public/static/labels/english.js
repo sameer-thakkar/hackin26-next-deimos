@@ -1025,7 +1025,7 @@ export const EN = {
 			'Explore {0} with a guided walking tour worth {1} for free.' +
 			'Just pick your date and get ready to discover the secrets behind some of the most popular attractions in {2}.',
 		CTA: 'GET IT NOW',
-		POPUP_COPY: 'COPY CODE',
+		POPUP_COPY: 'Copy Code',
 		MOBILE_BANNER_TITLE: 'Get Your Free Tour',
 	},
 	// Dubai Free Sim

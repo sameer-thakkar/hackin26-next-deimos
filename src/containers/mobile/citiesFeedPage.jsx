@@ -98,6 +98,11 @@ class CitiesPageElements extends React.Component {
 		onMountDispatch({ cityCode });
 		this.updateDocumentTitle();
 		this.sendAnalyticsEvents();
+		window.scrollTo({
+			top: 0,
+			left: 0,
+			behavior: 'smooth',
+		});
 	}
 
 	componentDidUpdate(prevProps) {
@@ -146,13 +151,6 @@ class CitiesPageElements extends React.Component {
 			: document.title;
 	};
 
-	handleSearchFocus = () => {
-		const top = this.searchContainer.offsetTop - 100;
-		if (window) {
-			window.scrollTo(0, top);
-		}
-	};
-
 	componentName = 'cities-page';
 
 	render() {
@@ -169,6 +167,8 @@ class CitiesPageElements extends React.Component {
 			helmetFunctions,
 			isDigitalExperienceCity,
 			cityCodes,
+			onHideEmergencyBanner,
+			showEmergencyBanner,
 		} = this.props;
 		if (!citiesMap) return null;
 		return (
@@ -177,19 +177,17 @@ class CitiesPageElements extends React.Component {
 				<EmergencyBanner
 					isCitiesPage={true}
 					currencyCityCode={cityCode}
+					onHideEmergencyBanner={onHideEmergencyBanner}
+					showEmergencyBanner={showEmergencyBanner}
 				/>
 				<BannerCarousel
 					banners={banners}
 					className='main-page-banner'
 					pageType={PAGE_TYPE.CITY}
 				/>
-				<div
-					className='feed-container search-feed-container'
-					ref={node => (this.searchContainer = node)}
-				>
+				<div className='feed-container search-feed-container'>
 					<SearchBox
 						currentPage={PAGE_TYPE.CITY}
-						onFocusCallback={this.handleSearchFocus}
 						searchLocation={SEARCH_LOCATION.MID}
 					/>
 				</div>

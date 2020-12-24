@@ -12,17 +12,14 @@ const TimeUrgencyPopup = ({
 	city,
 	showTimerPopUp,
 	setShowTimerPopUp,
-	requestUserGeoLocation,
 	userGeoLocation,
 }) => {
 	const { href } = location;
-	const [showTimerBanner, setShowTimerBanner] = React.useState(false);
+	const [showTimerBanner, setShowTimerBanner] = React.useState(true);
 	const bannerInfoFromBiLink = getBannerInfo(location, city);
 	React.useEffect(() => {
 		const { enableGeoLocationDiscount } = bannerInfoFromBiLink;
-		if (enableGeoLocationDiscount) {
-			requestUserGeoLocation();
-		} else {
+		if (!enableGeoLocationDiscount) {
 			setShowTimerBanner(true);
 		}
 	}, []);

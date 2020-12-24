@@ -88,7 +88,8 @@ import {
 	BARCELONA_PASS_URL,
 	BOOKING_FLOW_TOP_LEVEL_ROUTES,
 	COOKIE,
-	CURRENCY_CODES, PAGE_TYPE,
+	CURRENCY_CODES,
+	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -96,7 +97,6 @@ import { strings } from 'Constants/strings';
 import AlgoliaSearchContextProvider, {
 	AlgoliaSearchContext,
 } from 'Contexts/algoliaSearchContext';
-import { changePage } from 'Actions/page';
 
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
@@ -139,16 +139,18 @@ class AppElements extends App {
 		strings.setContent({
 			default: props.localizedStrings,
 		});
-		store.dispatch(fetchUserGeoLocation());
 	}
 
 	state = {
 		showTimerPopUp: false,
 		pageLoaded: true,
 		fetchNearbyCities: false,
+		showEmergencyBanner: true,
 	};
 
 	componentDidMount() {
+		const { store } = this.props;
+		store.dispatch(fetchUserGeoLocation());
 		this.setState({ pageLoaded: true });
 		Router.events.on('routeChangeStart', () => {
 			window.scrollTo({
@@ -247,8 +249,14 @@ class AppElements extends App {
 
 	setFetchNearbyCities = () => {
 		this.setState({
-			fetchNearbyCities: true
-		})
+			fetchNearbyCities: true,
+		});
+	};
+
+	hideEmergencyBanner = () => {
+		this.setState({
+			showEmergencyBanner: false,
+		});
 	};
 
 	setPaddingForMainContainer = () => {
@@ -290,8 +298,13 @@ class AppElements extends App {
 			serverStatusCode,
 		} = this.props;
 		const showComponent = !serverStatusCode;
-		const { showTimerPopUp, pageLoaded, fetchNearbyCities } = this.state;
-		const { query } = location;
+		const {
+			showTimerPopUp,
+			pageLoaded,
+			fetchNearbyCities,
+			showEmergencyBanner,
+		} = this.state;
+		const { query, pathname } = location;
 		const { lang = 'en' } = query;
 		const isHelpPage = doesCurrentRouteIncludeString('/help', location);
 		const isCitySearchPage = doesCurrentRouteIncludeString(
@@ -320,7 +333,13 @@ class AppElements extends App {
 			'bilink-generator',
 			location,
 		);
+		const isGlobalHomePage = pathname === '/' || pathname === '/[lang]';
+		const isCityFeedPage = doesCurrentRouteIncludeString(
+			'tours-city',
+			location,
+		);
 		const headerClassDesktop = classNames({
+			'content-main': true,
 			'header-spacing': !(
 				isBookingFlowPage({ currentPage, location }) ||
 				isBookingPage ||
@@ -329,14 +348,20 @@ class AppElements extends App {
 				isPostCovid19Page ||
 				isSupplyPartnerPage
 			),
+			'extra-spacing':
+				(isGlobalHomePage || isCityFeedPage) && showEmergencyBanner,
 		});
 		const headerClassMobile = classNames({
+			'content-main': true,
 			'no-padding':
 				!showStickyHeaderFooter ||
 				isHelpPage ||
 				isCreditsPage ||
 				isPostCovid19Page ||
 				isCitySearchPage,
+			'bg-white': isHelpPage,
+			'extra-spacing':
+				(isGlobalHomePage || isCityFeedPage) && showEmergencyBanner,
 		});
 		return (
 			<Provider store={store}>
@@ -365,7 +390,12 @@ class AppElements extends App {
 						</Conditional>
 						<Notifications key='notifications' />
 						<Conditional if={pageLoaded}>
-							<CommonHeader currentPage={currentPage} setFetchNearbyCities={() => this.setFetchNearbyCities()}/>
+							<CommonHeader
+								currentPage={currentPage}
+								setFetchNearbyCities={() =>
+									this.setFetchNearbyCities()
+								}
+							/>
 						</Conditional>
 						<Conditional
 							if={
@@ -380,15 +410,23 @@ class AppElements extends App {
 						<Conditional if={showComponent && pageLoaded}>
 							<div
 								key='content-main'
-								className={`content-main
-									${PlatformUtils.isDesktop() ? headerClassDesktop : headerClassMobile}
-									${!PlatformUtils.isDesktop() && isHelpPage ? 'bg-white' : ''}`}
+								className={`${
+									PlatformUtils.isDesktop()
+										? headerClassDesktop
+										: headerClassMobile
+								}`}
 								ref={this.selfRef}
 							>
 								<Component
 									{...pageProps}
 									deviceType={deviceType}
-									setFetchNearbyCities={() => this.setFetchNearbyCities()}
+									setFetchNearbyCities={() =>
+										this.setFetchNearbyCities()
+									}
+									onHideEmergencyBanner={() =>
+										this.hideEmergencyBanner()
+									}
+									showEmergencyBanner={showEmergencyBanner}
 								/>
 							</div>
 						</Conditional>
@@ -437,7 +475,14 @@ class AppElements extends App {
 						<SafetyDetailsModal />
 						<AlgoliaSearchContext.Consumer>
 							{algoliaSearchIndexes => (
-								<CloseByCities {...algoliaSearchIndexes} fetchNearbyCities={fetchNearbyCities || currentPage === PAGE_TYPE.CITIES || currentPage === PAGE_TYPE.SEARCH_LIST} />
+								<CloseByCities
+									{...algoliaSearchIndexes}
+									fetchNearbyCities={
+										fetchNearbyCities ||
+										currentPage === PAGE_TYPE.CITIES ||
+										currentPage === PAGE_TYPE.SEARCH_LIST
+									}
+								/>
 							)}
 						</AlgoliaSearchContext.Consumer>
 					</GoogleTranslate>

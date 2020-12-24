@@ -22,6 +22,8 @@ import { isServer } from 'Utils/envUtils';
 import { trackEvent } from 'Utils/analytics';
 import InputFieldValidated from '../common/inputFieldValidated';
 import { CancelIconSvg } from 'Assets/svg/feedPage';
+import fonts from 'Static/typography/fonts';
+import colors from 'Static/typography/colors';
 
 const BannerWrapper = styled.div`
 	display: flex;
@@ -38,11 +40,12 @@ const BannerSection = styled.div`
 
 const BannerInfoContent = styled.div`
 	display: flex;
-	flex: 1.3;
+	flex: 1;
 	flex-direction: column;
 	justify-content: center;
-	background: #fff;
-	margin: ${props => (props.fullWidth ? '6em 25em 6em 6em' : '7.5em 4em')};
+	background: ${colors.WHITE};
+	margin: ${props =>
+		props.fullWidth ? '6em 25em 6em 6em' : '0 3.3em 0 2.4em'};
 `;
 
 const BannerDisplayContent = styled.div`
@@ -53,7 +56,7 @@ const BannerDisplayContent = styled.div`
 			const { direction, stops } = props.background.gradient;
 			return `linear-gradient(${direction}, ${[...stops]})`;
 		}
-		return '#8a92f2';
+		return `${colors.GREY['22']}`;
 	}};
 `;
 
@@ -67,13 +70,13 @@ const BannerDisplayImage = styled.img`
 const DescriptionSection = styled.div`
 	display: flex;
 	flex-direction: column;
-	width: 85%;
+	width: 100%;
 `;
 
 const ActionSection = styled.div`
 	display: flex;
 	flex-direction: column;
-	width: 70%;
+	width: 100%;
 `;
 
 const SecondaryButton = styled.div`
@@ -97,26 +100,27 @@ const PrimaryButton = styled.div`
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
-	padding: 2.5em 1em;
 	cursor: pointer;
-	background-image: linear-gradient(76deg, #fd6280, #ec1943);
+	height: 4.8em;
+	border-radius: 0.4em;
+	background: ${colors.PINK};
 `;
 
 const Title = styled.span`
-	font-size: 4.2em;
-	color: #545454;
-	font-family: Graphik;
-	line-height: 1.16;
-	font-weight: 600;
-	padding-bottom: 0.8em;
+	font-size: 2.4em;
+	color: ${colors.GREY['44']};
+	font-family: ${fonts.GRAPHIK};
+	line-height: 1.3333333333;
+	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+	padding-bottom: 0.5em;
 `;
 
 const Text = styled.span`
-	font-size: 2.2em;
-	font-family: ${props => (props.offerInfoText ? 'Avenir' : 'Graphik')};
-	color: ${props => (props.actionable ? '#fff' : '#545454')};
-	line-height: 1.3;
-	font-weight: ${props => (props.offerInfoText ? 'normal' : '500')};
+	font-size: 1.6em;
+	font-family: ${fonts.AVENIR};
+	color: ${colors.WHITE};
+	line-height: 1;
+	font-weight: ${fonts.FONT_WEIGHT.NORMAL};
 `;
 
 const CloseModal = styled.div`
@@ -130,11 +134,11 @@ const CloseModal = styled.div`
 
 const TermsAndCondition = styled.span`
 	font-size: 1.2em;
-	font-family: Graphik;
-	color: '#545454';
+	font-family: ${fonts.AVENIR};
+	color: ${colors.GREY['88']};
 	line-height: 1.25;
 	font-weight: normal;
-	margin-top: 1em;
+	margin-top: 0.6666666667em;
 `;
 
 const TimerContainer = styled.div`
@@ -143,7 +147,7 @@ const TimerContainer = styled.div`
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
-	font-size: ${props => (props.fullWidth ? '1.7em' : '1.2em')};
+	font-size: ${props => (props.fullWidth ? '1.7em' : '1em')};
 `;
 
 class TimerPopup extends React.PureComponent {
@@ -244,12 +248,6 @@ class TimerPopup extends React.PureComponent {
 			case BANNER_TYPES.COUPON: {
 				return (
 					<ActionSection>
-						<SecondaryButton
-							isCouponCode
-							className='notranslate block'
-						>
-							<Text className='block'>{code}</Text>
-						</SecondaryButton>
 						<PrimaryButton
 							onClick={() =>
 								this.handlePrimaryBannerActionClick()
@@ -313,12 +311,6 @@ class TimerPopup extends React.PureComponent {
 			default:
 				return (
 					<ActionSection>
-						<SecondaryButton
-							isCouponCode
-							className='notranslate block'
-						>
-							<Text className='block'>{code}</Text>
-						</SecondaryButton>
 						<PrimaryButton
 							onClick={() =>
 								this.handlePrimaryBannerActionClick()

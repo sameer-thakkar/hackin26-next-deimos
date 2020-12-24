@@ -66,9 +66,10 @@ class HomePage extends React.Component {
 			cookies,
 			location,
 			helmetFunctions,
-			setFetchNearbyCities
-		}
-		 = this.props;
+			setFetchNearbyCities,
+			onHideEmergencyBanner,
+			showEmergencyBanner,
+		} = this.props;
 		const { query } = location;
 		if (inTransition) {
 			return null;
@@ -77,7 +78,11 @@ class HomePage extends React.Component {
 		return (
 			<div className='feed-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
-				<EmergencyBanner isGlobalHomePage={true} />
+				<EmergencyBanner
+					isGlobalHomePage={true}
+					onHideEmergencyBanner={onHideEmergencyBanner}
+					showEmergencyBanner={showEmergencyBanner}
+				/>
 				<BannerCarousel
 					bannerParams={`platform=${BANNERS_PLATFORM.DESKTOP}`}
 				/>

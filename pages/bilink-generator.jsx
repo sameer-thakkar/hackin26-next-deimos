@@ -6,7 +6,6 @@ import dynamic from 'next/dynamic';
 /* Components */
 import Conditional from 'Components/common/conditional';
 import DynamicObjectGenerator from 'Components/desktop/dynamicObjectGenerator';
-import Header from 'Containers/desktop/headerDesktop';
 import { notify } from 'Components/common/notify';
 const CodeEditor = dynamic(() => import('Components/desktop/codeEditor'), {
 	ssr: false,
@@ -262,7 +261,6 @@ const BiLinkGenerator = () => {
 	};
 	return (
 		<>
-			<Header nonBookingFlow minimal noLangSupport />
 			<HelmetUtilities title={getTitle()} isNoIndex={true} />
 			<MainContainer>
 				<HeadingText>Bi Link Generator</HeadingText>

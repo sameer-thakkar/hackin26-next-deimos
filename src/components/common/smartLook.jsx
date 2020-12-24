@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { getSmartLookKey } from 'Utils/keyUtils';
-import { COOKIE, PAGE_TYPE } from 'Constants/constants';
+import { COOKIE } from 'Constants/constants';
 import { getCurrentPage, isBot } from 'Utils/stateUtils';
 import { isServer } from 'Utils/envUtils';
 import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
@@ -43,7 +43,7 @@ class SmartLook extends React.Component {
 	}
 
 	initializeIfApplicable() {
-		const { cookies, isBot, currentPage } = this.props;
+		const { cookies, isBot } = this.props;
 		const experimentName = 'USER_RECORDING_SCRIPT_RANDOMIZATION';
 		const abTestingVariant = getABTestingVariant(experimentName, cookies);
 		// Only proceed if A/B variant allows

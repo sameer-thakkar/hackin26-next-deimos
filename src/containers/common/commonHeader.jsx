@@ -23,20 +23,25 @@ const shouldHideDesktopHeader = ({ currentPage, location }) =>
 		'global-travel-reopening-tracker',
 		location,
 	) ||
-	doesCurrentRouteIncludeString('supply-partner', location) ||
-	doesCurrentRouteIncludeString('/bilink-generator', location);
+	doesCurrentRouteIncludeString('supply-partner', location);
 
 const CommonHeader = props => {
 	const {
 		router: { query, pathname, asPath },
 		currentPage,
-		setFetchNearbyCities
+		setFetchNearbyCities,
 	} = props;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const desktopHeader = !shouldHideDesktopHeader({
 		currentPage,
 		location,
-	}) && <DesktopHeader key='desktop-header' location={location} setFetchNearbyCities={setFetchNearbyCities}/>;
+	}) && (
+		<DesktopHeader
+			key='desktop-header'
+			location={location}
+			setFetchNearbyCities={setFetchNearbyCities}
+		/>
+	);
 	const mobileHeader = (
 		<StickyHeaderFooter
 			key='mobile-header'

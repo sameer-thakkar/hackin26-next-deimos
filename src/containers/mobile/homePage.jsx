@@ -67,6 +67,11 @@ class HomePage extends React.Component {
 		const { onMountDispatch } = this.props;
 		sendHomePageViewEvent();
 		onMountDispatch();
+		window.scrollTo({
+			top: 0,
+			left: 0,
+			behavior: 'smooth',
+		});
 	}
 
 	getBanners = () =>
@@ -81,13 +86,6 @@ class HomePage extends React.Component {
 			),
 		);
 
-	handleSearchFocus = () => {
-		const top = this.searchContainer.offsetTop - 100;
-		if (window) {
-			window.scrollTo(0, top);
-		}
-	};
-
 	render() {
 		const {
 			paramLang,
@@ -97,21 +95,24 @@ class HomePage extends React.Component {
 			categoryMap,
 			bestSellerProductIds,
 			helmetFunctions,
+			onHideEmergencyBanner,
+			showEmergencyBanner,
 		} = this.props;
 		if (!citiesMap) return <PageLoader />;
 		return (
 			<div className='feed-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
-				<EmergencyBanner isGlobalHomePage={true} />
+				<EmergencyBanner
+					isGlobalHomePage={true}
+					onHideEmergencyBanner={onHideEmergencyBanner}
+					showEmergencyBanner={showEmergencyBanner}
+				/>
 				<BannerCarousel
 					banners={this.getBanners()}
 					className='main-page-banner'
 					pageType={PAGE_TYPE.HOME}
 				/>
-				<div
-					className='feed-container search-feed-container'
-					ref={node => (this.searchContainer = node)}
-				>
+				<div className='feed-container search-feed-container'>
 					<SearchBox
 						currentPage={PAGE_TYPE.HOME}
 						searchLocation={SEARCH_LOCATION.MID}

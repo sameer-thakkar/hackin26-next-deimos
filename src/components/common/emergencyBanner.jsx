@@ -8,27 +8,24 @@ import Conditional from './conditional';
 import { CloseSvg } from 'Assets/svg/productCard';
 
 class EmergencyBanner extends React.Component {
-	state = {
-		showBanner: true,
-	};
-
 	hideEmergencyBanner = () => {
-		this.setState({
-			showBanner: false,
-		});
+		const { onHideEmergencyBanner } = this.props;
+		if (onHideEmergencyBanner) onHideEmergencyBanner();
 	};
 
 	render() {
-		const { isGlobalHomePage, isCitiesPage, router } = this.props;
+		const {
+			isGlobalHomePage,
+			isCitiesPage,
+			router,
+			showEmergencyBanner,
+		} = this.props;
 		const paramLang = router.query.lang || 'en';
 		const emergencyBannerLink = EMERGENCY_PAGE_LINKS[paramLang];
 		const isEmergencyBannerDisplayed =
-			(isGlobalHomePage || isCitiesPage) &&
-			emergencyBannerLink &&
-			this.state.showBanner;
-
+			(isGlobalHomePage || isCitiesPage) && emergencyBannerLink;
 		return (
-			<Conditional if={isEmergencyBannerDisplayed}>
+			<Conditional if={isEmergencyBannerDisplayed && showEmergencyBanner}>
 				<div className='emergency-banner-container'>
 					<div className='emergency-banner-content'>
 						<div className='heading'>
@@ -65,6 +62,7 @@ EmergencyBanner.propTypes = {
 	isGlobalHomePage: PropTypes.bool,
 	isCitiesPage: PropTypes.bool,
 	params: PropTypes.object.isRequired,
+	onHideEmergencyBanner: PropTypes.func,
 };
 
 export default withRouter(EmergencyBanner);
