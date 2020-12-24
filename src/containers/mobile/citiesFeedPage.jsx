@@ -106,7 +106,7 @@ class CitiesPageElements extends React.Component {
 		if (cityCode !== prevProps.cityCode) {
 			onCityChange({ cityCode });
 		}
-		if (prevProps.trendingProductIds !== trendingProductIds) {
+		if (!prevProps.trendingProductIds.equals(trendingProductIds)) {
 			this.sendAnalyticsEvents();
 		}
 	}

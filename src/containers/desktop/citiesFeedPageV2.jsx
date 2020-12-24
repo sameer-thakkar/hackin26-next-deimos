@@ -91,7 +91,7 @@ class CitiesPageElements extends React.Component {
 
 	componentDidUpdate(prevProps) {
 		const { recommendedProductIds } = this.props;
-		if (prevProps.recommendedProductIds !== recommendedProductIds) {
+		if (!prevProps.recommendedProductIds.equals(recommendedProductIds)) {
 			this.sendAnalyticsEvents();
 		}
 		this.updateDocumentTitle();
@@ -148,7 +148,7 @@ class CitiesPageElements extends React.Component {
 			lang,
 			helmetFunctions,
 			isDigitalExperienceCity,
-			setFetchNearbyCities
+			setFetchNearbyCities,
 		} = this.props;
 		return (
 			<div className='feed-wrapper'>
