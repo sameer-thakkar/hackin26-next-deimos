@@ -2,6 +2,13 @@ language: node_js
 node_js:
   - "12.18"
 
+cache:
+  yarn: true
+  directories:
+    - $HOME/.cache/yarn
+    - node_modules
+    - .next/cache
+
 matrix:
   include:
     - env: APP_ENV=test

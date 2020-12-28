@@ -4,12 +4,14 @@ import App from 'next/app';
 import dynamic from 'next/dynamic';
 import Router from 'next/router';
 import Head from 'next/head';
-import cookie from 'nookies';
+import cookie, { setCookie } from 'nookies';
+import Cookies from 'js-cookie';
 import classNames from 'classnames';
 import withRedux from 'next-redux-wrapper';
 import { useAmp } from 'next/amp';
 import { Provider } from 'react-redux';
 import { fromJS } from 'immutable';
+import { TIME } from 'Constants/constants';
 import Error from './_error';
 /* Redux Store/Thunks */
 import { setServerPageStatus } from 'Actions/serverStatus';
@@ -130,6 +132,25 @@ const NonAmpAnalytics = ({ host }) => {
 	return <Analytics host={host} />;
 };
 
+const HSID_VAR = 'h-sid';
+const HeadoutSessionIdSetterComponent = () => {
+	const validHsidFromCookie = Cookies.get(HSID_VAR);
+	if (validHsidFromCookie) {
+		return null;
+	}
+
+	return (
+		<iframe
+			width='0'
+			height='0'
+			tabIndex={-1}
+			title='empty'
+			className='hidden'
+			src={`${process.env.NEXT_PUBLIC_BASE_URL}/hsid-provider/`}
+		></iframe>
+	);
+};
+
 class AppElements extends App {
 	constructor(props) {
 		super(props);
@@ -168,6 +189,45 @@ class AppElements extends App {
 			QUERY_PARAM.CURRENCY_CODE,
 			QUERY_PARAM.LANGUAGE_CODE,
 		]);
+
+		window.addEventListener(
+			'message',
+			e => {
+				const { origin } = e;
+				if (origin !== process.env.NEXT_PUBLIC_BASE_URL) {
+					return;
+				}
+
+				try {
+					const { hsid } = JSON.parse(e.data);
+					if (hsid) {
+						const domainParts = location.hostname.split('.');
+						// only works on already naked domains and one subdomain level deep domains.
+						// also doesn't work on .co.uk type domains.
+						// to accurately determine we'd need an exhaustive check for all TLDs
+						// not supporting those use cases
+						const nakedDomain =
+							domainParts.length > 2
+								? location.hostname
+										.split('.')
+										.slice(1)
+										.join('.')
+								: location.hostname;
+
+						setCookie(null, COOKIE.SANDBOX_ID, hsid, {
+							domain: nakedDomain,
+							path: '/',
+							httpOnly: false,
+							maxAge: TIME.SECONDS_IN_YEARS,
+						});
+					}
+				} catch (e) {
+					// eslint-disable-next-line no-console
+					// console.error(e);
+				}
+			},
+			true,
+		);
 	}
 
 	componentDidUpdate() {
@@ -487,6 +547,9 @@ class AppElements extends App {
 						</AlgoliaSearchContext.Consumer>
 					</GoogleTranslate>
 				</AlgoliaSearchContextProvider>
+				<Conditional if={typeof window !== 'undefined'}>
+					<HeadoutSessionIdSetterComponent />
+				</Conditional>
 			</Provider>
 		);
 	}
@@ -576,7 +639,11 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 			}
 		}
 
-		initCookies(req, res, ctx);
+		try {
+			await initCookies(req, res, ctx);
+		} catch (e) {
+			// console.log(e);
+		}
 
 		const cookieCurrency = cookies[COOKIE.CURRENT_CURRENCY];
 		let currencyCode =

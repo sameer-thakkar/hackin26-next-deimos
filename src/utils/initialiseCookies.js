@@ -1,10 +1,11 @@
 import 'isomorphic-fetch';
+import cookie from 'cookie';
 import cookies from 'nookies';
 import { Map } from 'immutable';
-import { COOKIE, HEADER, TIME } from 'Constants/constants';
-import { getApiBaseUrl, getQueryObjectFromUrl } from './urlUtils';
+import { COOKIE, TIME } from 'Constants/constants';
+import { getQueryObjectFromUrl } from './urlUtils';
 import fetch from './fetchWrapper';
-import { error, log } from './logUtils';
+import { log, error } from './logUtils';
 
 /**
  * initiates the cookies in response from request
@@ -13,32 +14,9 @@ import { error, log } from './logUtils';
  * @param res
  * @param context
  */
-const initCookies = (req, res, context) => {
+const initCookies = async (req, res, context) => {
 	try {
 		const allCookies = cookies.get(context);
-		if (!allCookies[COOKIE.SANDBOX_ID]) {
-			fetch(`${getApiBaseUrl()}/api/v1/session/ping`, {
-				headers: {
-					...req.headers,
-					Accept: 'application/json',
-				},
-			})
-				.then(response => {
-					const sandboxId = response.headers.get(HEADER.SANDBOX_ID);
-					if (sandboxId) {
-						cookies.set(context, COOKIE.SANDBOX_ID, sandboxId, {
-							httpOnly: false,
-							path: '/',
-							maxAge: TIME.SECONDS_IN_YEARS,
-						});
-					}
-					return response;
-				})
-				.catch(err => {
-					error(err);
-				});
-		}
-
 		// set display traffic cookie if it came from display traffic
 		if (
 			!allCookies[COOKIE.IS_DISPLAY_TRAFFIC] &&
