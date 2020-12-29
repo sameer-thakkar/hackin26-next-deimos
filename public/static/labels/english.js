@@ -82,7 +82,7 @@ export const EN = {
 		'You will receive {0} cashback when you book this experience. ' +
 		'Your cashback will automatically be credited to your Headout account and can be used towards any future booking with Headout.',
 	BBC_LOGIN_INFO:
-		'Sign up to get {0} cashback as Headout Credits.Use them to save on your next experience. Valid forever.',
+		'Sign up to get {0} cashback as Headout Credits. Use them to save on your next experience. Valid forever.',
 	ONLINE: 'Online',
 
 	//productCard.jsx

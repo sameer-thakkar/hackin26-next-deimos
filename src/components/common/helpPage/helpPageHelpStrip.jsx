@@ -13,6 +13,7 @@ export const SidePopup = props => (
 		</a>
 		<a href='tel:+44 117 325 5305'>
 			<img src='https://cdn-imgix-open.headout.com/Home%20Page/1280-px-flag-of-the-united-kingdom-svg@3x.png' />
+			<span>+44 117 325 5305</span>
 		</a>
 	</div>
 );
