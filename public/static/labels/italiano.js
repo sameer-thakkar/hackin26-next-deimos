@@ -1693,7 +1693,7 @@ export const IT = {
 	DOWNLOAD_APPS: {
 		TITLE: 'Tutto il mondo a un tocco di distanza',
 		SUB_HEADING:
-			'Scarica l\'app di Headout per ricevere i biglietti direttamente sul tuo telefono e approfitta di offerte accessibili solo tramite la nostra applicazione. Vantaggi e privilegi per tutti.',
+			"Scarica l'app di Headout per ricevere i biglietti direttamente sul tuo telefono e approfitta di offerte accessibili solo tramite la nostra applicazione. Vantaggi e privilegi per tutti.",
 	},
 	ALL_CATEGORIES: 'Tutte le categorie',
 
@@ -1706,6 +1706,11 @@ export const IT = {
 		GENERIC_COLLECTIONS: {
 			TITLE: ``,
 			DESCRIPTION: `Scopri le cose migliori da fare a {0} con Headout. {1}`,
+		},
+		CITIES_FEED: {
+			TITLE: `La Top 10 per tour, attrazioni e attività da fare a {0} nel {1} | Headout`,
+			TITLE_SHORT: `La Top 10 di tour, attrazioni e attività a {0} | Headout`,
+			DESCRIPTION: `Scopri con Headout le cose migliori da fare a {0}. Prenota online biglietti e tour di {0}, approfitta della garanzia del miglior prezzo e partecipa a esperienze prive di stress.`,
 		},
 		CATEGORY: {
 			TITLE: '',
@@ -1725,5 +1730,4 @@ export const IT = {
 				'accessi prioritari prenotando offerte con Headout.',
 		},
 	},
-
 };

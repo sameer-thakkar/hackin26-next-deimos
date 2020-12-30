@@ -1749,6 +1749,11 @@ export const NL = {
 			TITLE: ``,
 			DESCRIPTION: `Ontdek de leukste dingen om te doen in {0} met Headout. {1}`,
 		},
+		CITIES_FEED: {
+			TITLE: `De 10 beste tours, attracties & activititeit in {0} in {1} | Headout`,
+			TITLE_SHORT: `De 10 beste tours, attracties & activiteiten in {0} | Headout`,
+			DESCRIPTION: `Ontdek de leukste dingen om te doen in {0} met Headout. Boek je {0} tours & tickets online met onze beste prijsgarantie voor een zorgeloze ervaring.`,
+		},
 		CATEGORY: {
 			TITLE: '',
 			DESCRIPTION: `Boek je {0} tickets & tours online om tijd en geld te besparen. Vind {0} hier meer informatie, tijden, reviews en foto's.`,
@@ -1766,5 +1771,4 @@ export const NL = {
 				'prioritaire toegang met Headout.',
 		},
 	},
-
 };

@@ -1736,6 +1736,11 @@ export const EN = {
 			TITLE: ``,
 			DESCRIPTION: `Explore the best things to do in {0} with Headout. {1}`,
 		},
+		CITIES_FEED: {
+			TITLE: `10 Best {0} Tours, Attractions & Activities in {1} | Headout`,
+			TITLE_SHORT: `10 Best {0} Tours, Attractions & Activities | Headout`,
+			DESCRIPTION: `Discover the best things to do in {0} with Headout. Book your {0} tours & tickets online with our best price guarantee for a hassle free experience.`,
+		},
 		CATEGORY: {
 			TITLE: '',
 			DESCRIPTION: `Book your {0} tickets & tours online to save time and money. Find {0} information, timings, reviews and photos here.`,

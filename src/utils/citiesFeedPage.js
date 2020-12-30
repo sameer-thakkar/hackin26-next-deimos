@@ -5,13 +5,19 @@ import { renderError } from 'Server/errors';
 import { redirectTo } from './redirectUtils';
 import { ACTIVE_LANGUAGE_CODES } from 'Constants/constants';
 import { getWhitelistedCategoryUrl } from './categoryUtils';
+import { strings } from 'Constants/strings';
 
 const getTitleForCity = cityName => {
-	let title = `10 Best ${cityName} Tours, Attractions & Activities in ${
-		new Date().getYear() + 1900
-	} | Headout`;
+	let title = strings.formatString(
+		strings.META_DATA.CITIES_FEED.TITLE,
+		cityName,
+		new Date().getFullYear(),
+	);
 	if (title.length > 69)
-		title = `10 Best ${cityName} Tours, Attractions & Activities | Headout`;
+		title = strings.formatString(
+			strings.META_DATA.CITIES_FEED.TITLE_SHORT,
+			cityName,
+		);
 	return title;
 };
 
@@ -29,7 +35,10 @@ const getMetaDescription = ({ store }) => {
 	const cityName = store
 		.getState()
 		.getIn(['city', 'citiesMap', currentCityCode, 'displayName']);
-	return `Discover the best things to do in ${cityName} with Headout. Book your ${cityName} tours & tickets online with our best price guarantee for a hassle free experience.`;
+	return strings.formatString(
+		strings.META_DATA.CITIES_FEED.DESCRIPTION,
+		cityName,
+	);
 };
 
 const getCanonicalUrl = ({ store, params: { lang } }) => {

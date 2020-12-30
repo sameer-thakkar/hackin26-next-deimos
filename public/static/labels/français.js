@@ -1679,7 +1679,7 @@ export const FR = {
 	DOWNLOAD_APPS: {
 		TITLE: 'Le monde à votre portée',
 		SUB_HEADING:
-			'Téléchargez l\'application Headout pour réserver vos billets sur votre téléphone et accéder aux offres exclusives de l\'application. Tout le monde y gagne !',
+			"Téléchargez l'application Headout pour réserver vos billets sur votre téléphone et accéder aux offres exclusives de l'application. Tout le monde y gagne !",
 	},
 	ALL_CATEGORIES: 'Toutes les catégories',
 	META_DATA: {
@@ -1691,6 +1691,11 @@ export const FR = {
 		GENERIC_COLLECTIONS: {
 			TITLE: ``,
 			DESCRIPTION: `Découvrez les meilleures expériences à {0} avec Headout. {1}`,
+		},
+		CITIES_FEED: {
+			TITLE: `Les 10 meilleures visites, attractions et activités à {0} en {1} | Headout`,
+			TITLE_SHORT: `Les 10 meilleures visites, attractions et activités à {0} | Headout`,
+			DESCRIPTION: `Découvrez les meilleures expériences à {0} avec Headout. Réservez vos visites et billets en ligne de {0}, au meilleur prix garanti, pour une expérience sans tracas.`,
 		},
 		CATEGORY: {
 			TITLE: '',

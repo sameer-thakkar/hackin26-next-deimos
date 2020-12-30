@@ -1654,6 +1654,11 @@ export const PT = {
 			TITLE: ``,
 			DESCRIPTION: `Explore as melhores coisas para fazer em {0} com a Headout. {1}`,
 		},
+		CITIES_FEED: {
+			TITLE: `Os 10 melhores tours, atrações e atividades de {0} em {1} | Headout`,
+			TITLE_SHORT: `Os 10 melhores tours, atrações e atividades de {0} | Headout`,
+			DESCRIPTION: `Descubra as melhores coisas para fazer em {0} com a Headout. Reserve visitas e ingressos online para {0} com garantia de melhor preço e uma experiência sem complicações.`,
+		},
 		CATEGORY: {
 			TITLE: '',
 			DESCRIPTION: `Reserve experiências como {0} online para poupar tempo e dinheiro. Encontre informações sobre {0}, horários, avaliações e fotos aqui.`,
@@ -1672,5 +1677,4 @@ export const PT = {
 				'acesso prioritário com a Headout.',
 		},
 	},
-
 };

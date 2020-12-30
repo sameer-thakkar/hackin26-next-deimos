@@ -16,9 +16,17 @@ const CancellationRibbon = styled.div`
 	font-family: ${fonts.GRAPHIK};
 	font-style: normal;
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-	font-size: 1.2em;
-	line-height: 1.166666em;
-	padding: 0.3333em 0.66666em;
+	line-height: 1;
+	${({ isProductPage }) =>
+		isProductPage
+			? `
+		font-size: 1.4em;
+		padding: 0.572em;
+	`
+			: `
+		font-size: 1.2em;
+		padding: 0.3333em 0.66666em;
+	`}
 	border-radius: 0.2em;
 	color: ${colors.GREY['44']};
 	z-index: 10;
@@ -27,9 +35,14 @@ const CancellationRibbon = styled.div`
 	}
 `;
 
-const FreeCancellationRibbon = ({ hasFreeCancellation }) => (
+const FreeCancellationRibbon = ({
+	hasFreeCancellation,
+	isProductPage = false,
+}) => (
 	<Conditional if={hasFreeCancellation}>
-		<CancellationRibbon>{strings.PPD_FREE_CANCEL}</CancellationRibbon>
+		<CancellationRibbon isProductPage={isProductPage}>
+			{strings.PPD_FREE_CANCEL}
+		</CancellationRibbon>
 	</Conditional>
 );
 

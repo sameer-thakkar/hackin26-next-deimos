@@ -227,6 +227,7 @@ class ProductPageElements extends ProductPageBase {
 									<SafeFlag shadow isProductPage />
 									<FloatingRibbon string={strings.ONLINE} />
 									<FreeCancellationRibbon
+										isProductPage
 										hasFreeCancellation={
 											hasFreeCancellation
 										}

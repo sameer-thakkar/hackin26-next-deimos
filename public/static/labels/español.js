@@ -1699,6 +1699,11 @@ export const ES = {
 			TITLE: ``,
 			DESCRIPTION: `Explora las mejores cosas que hacer en {0} con Headout. {1}`,
 		},
+		CITIES_FEED: {
+			TITLE: `Los 10 mejores tours, atracciones y actividades en {0} del {1} | Headout`,
+			TITLE_SHORT: `Los 10 mejores tours, atracciones y actividades en {0} | Headout`,
+			DESCRIPTION: `Descubre las mejores experiencias en {0} con Headout. Reserva tus entradas y tours en línea, al mejor precio garantizado, y disfruta de una experiencia sin complicaciones.`,
+		},
 		CATEGORY: {
 			TITLE: '',
 			DESCRIPTION: `Reserva en línea tus entradas y tours en {0} y ahorra tiempo y dinero. Encuentra toda la información de {0}, horarios, reseñas y fotos aquí.`,
