@@ -22,7 +22,7 @@ import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 const SHOW_MAX_DATES = 14;
 const MIN_DATES_FOR_CALENDAR_POPUP = 2;
 
-class HorizontalDateList extends React.PureComponent {
+class HorizontalDateList extends React.Component {
 	static getDateStrFromMomentDate(date) {
 		return date.format('YYYY-MM-DD');
 	}
@@ -69,15 +69,15 @@ class HorizontalDateList extends React.PureComponent {
 		const firstDateToDisplay = this.computeInitialDateToDisplay(
 			this.datesToDisplay,
 		);
+		const dateFromUrl = getDateFromUrl(location);
 		if (
 			inventoryMap.get(firstDateToDisplay) &&
-			(!selectedDate || isSeatMap)
+			(!dateFromUrl || isSeatMap)
 		) {
 			this.onDateBlockClick(firstDateToDisplay);
 			const nextDatesToCheck = this.getDesiredDatesArray(
 				MIN_DATES_FOR_CALENDAR_POPUP,
 			);
-			const dateFromUrl = getDateFromUrl(location);
 			// open full calendar if auto-selecting future date
 			if (!this.showCalendarPopUp(nextDatesToCheck) && !dateFromUrl) {
 				onClickMoreDates();
