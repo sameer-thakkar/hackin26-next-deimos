@@ -33,6 +33,7 @@ import ShareExperience from 'Components/mobile/shareExperience';
 import AddToCalendar from 'Components/mobile/addToCalendar';
 import {
 	BOOKING_FLOW_STAGE,
+	INSTANT_CHECKOUT_TOUR_IDS,
 	ORDER_STATUS_API_POLLING_INTERVAL,
 	ORDER_STATUS_TYPES,
 	PAGE_TYPE,
@@ -116,6 +117,8 @@ import { selectedSeatsValidationDetails } from 'Reducers/selectedSeatsValidation
 import { discountedFutures } from 'Reducers/discountedFutures';
 import { creditsDiscountedSlabs } from 'Reducers/creditsDiscountedSlabs';
 import { withReducers } from 'Store/injectReducers';
+import { write, read } from 'Utils/localStoreUtils';
+import { setInstantCheckoutType } from 'Actions/booking';
 
 class ConfirmationPage extends React.Component {
 	static propTypes = {
@@ -164,8 +167,27 @@ class ConfirmationPage extends React.Component {
 		} = this.props;
 		window.scrollTo(0, 0);
 		if (booking) {
+			const instantCheckoutToursFromLocalStorage = read(
+				INSTANT_CHECKOUT_TOUR_IDS,
+			);
+			const isTourInstantCheckoutType =
+				instantCheckoutToursFromLocalStorage &&
+				instantCheckoutToursFromLocalStorage.includes(String(id));
 			if (instantCheckout) {
+				if (!isTourInstantCheckoutType) {
+					write(
+						INSTANT_CHECKOUT_TOUR_IDS,
+						instantCheckoutToursFromLocalStorage
+							? [...instantCheckoutToursFromLocalStorage, id]
+							: [id],
+					);
+				}
 				setInstantCheckoutType({ id });
+			}
+			if (instantCheckoutToursFromLocalStorage) {
+				if (isTourInstantCheckoutType) {
+					setInstantCheckoutType({ id });
+				}
 			}
 			this.setState({ storeHasData: true }, () => {
 				this.onPageLoad();
