@@ -56,6 +56,7 @@ export const getSelectionStateQuery = ({
 	pax,
 	couponCode,
 	isDiscountedFutures,
+	instantCheckout,
 }) => ({
 	...(date && { date }),
 	...(time && { time }),
@@ -64,6 +65,9 @@ export const getSelectionStateQuery = ({
 	...(couponCode && { couponCode }),
 	...(isDiscountedFutures && {
 		isDiscountedFutures: isDiscountedFutures ? '1' : '',
+	}),
+	...(instantCheckout && {
+		instantCheckout: instantCheckout ? '1' : '',
 	}),
 });
 
@@ -77,6 +81,7 @@ export const getBookingFlowRoute = ({
 	trackConversion,
 	source,
 	isDiscountedFutures,
+	instantCheckout,
 }) => {
 	const langPrefix = lang && lang !== 'en' ? '/[lang]' : '';
 	const isPostCheckoutStage = POST_CHECKOUT_STAGES.includes(stage);
@@ -96,6 +101,7 @@ export const getBookingFlowRoute = ({
 				variantId,
 				pax,
 				isDiscountedFutures,
+				instantCheckout,
 			}),
 			...(trackConversion &&
 				stage === BOOKING_FLOW_STAGE.CONFIRMATION && {
@@ -122,6 +128,7 @@ export const getBookingFlowUrl = ({
 	trackConversion,
 	source,
 	isDiscountedFutures,
+	instantCheckout,
 }) => {
 	const langPrefix = lang && lang !== 'en' ? `/${lang}` : '';
 	const routeWithId = !POST_CHECKOUT_STAGES.includes(stage)
@@ -138,6 +145,7 @@ export const getBookingFlowUrl = ({
 				variantId,
 				pax,
 				isDiscountedFutures,
+				instantCheckout,
 			}),
 			...(trackConversion &&
 				stage === BOOKING_FLOW_STAGE.CONFIRMATION && {
@@ -164,6 +172,7 @@ export const bookingFlowPush = ({
 	trackConversion,
 	source,
 	isDiscountedFutures,
+	instantCheckout,
 }) => {
 	const nextRoute = getBookingFlowRoute({
 		lang,
@@ -176,6 +185,7 @@ export const bookingFlowPush = ({
 		trackConversion,
 		source,
 		isDiscountedFutures,
+		instantCheckout,
 	});
 	const nextUrl = getBookingFlowUrl({
 		id,
@@ -190,6 +200,7 @@ export const bookingFlowPush = ({
 		trackConversion,
 		source,
 		isDiscountedFutures,
+		instantCheckout,
 	});
 	Router.push(nextRoute, nextUrl);
 };

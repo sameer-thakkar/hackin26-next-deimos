@@ -84,7 +84,7 @@ class CheckoutWrapper extends React.Component {
 			},
 		} = this.props;
 		const { id } = product;
-		const { stage, bookingResponse } = booking;
+		const { stage, bookingResponse, instantCheckout } = booking;
 		if (this.hasStageChanged(booking)) {
 			const { secureId } = bookingResponse;
 			bookingFlowPush({
@@ -93,6 +93,7 @@ class CheckoutWrapper extends React.Component {
 				lang,
 				key: secureId,
 				trackConversion: true,
+				instantCheckout,
 			});
 		}
 	};

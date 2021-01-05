@@ -254,6 +254,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 				query: { lang },
 			},
 			productTags,
+			booking: { instantCheckout },
 		} = this.props;
 		let stage;
 		switch (this.flowType) {
@@ -271,7 +272,12 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 		const dateEditURL = getBookingFlowUrl({ id, stage });
 
 		return (
-			<Conditional if={showDateTimeOnBookingSummary(productTags)}>
+			<Conditional
+				if={
+					showDateTimeOnBookingSummary(productTags) &&
+					!instantCheckout
+				}
+			>
 				<Container tailwind='mt-2'>
 					<ContainerItem style={{ minWidth: 24 }}>
 						<CalendarSvg className='w-2 h-2 mt-.25' />
@@ -309,6 +315,7 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 			selectedTime,
 			productTags,
 			isSingleVariantDiscountedFuture,
+			booking: { instantCheckout },
 		} = this.props;
 
 		let stage;
@@ -346,7 +353,12 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 						<Text size='2' family='content'>
 							{ticketDesc}
 						</Text>
-						<Conditional if={!isSingleVariantDiscountedFuture}>
+						<Conditional
+							if={
+								!isSingleVariantDiscountedFuture &&
+								!instantCheckout
+							}
+						>
 							<Link
 								prefetch={false}
 								as={lastStageUrl}

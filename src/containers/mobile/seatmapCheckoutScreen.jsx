@@ -69,7 +69,7 @@ function propsGetterWrapper(WrappedComponent) {
 		);
 
 		triggerStageChange = () => {
-			const { booking } = this.props;
+			const { booking, instantCheckout } = this.props;
 			const { stage, bookingResponse } = booking;
 			if (this.hasStageChanged(stage)) {
 				const { secureId } = bookingResponse;
@@ -77,6 +77,7 @@ function propsGetterWrapper(WrappedComponent) {
 					stage,
 					key: secureId,
 					trackConversion: true,
+					instantCheckout,
 				});
 			}
 		};

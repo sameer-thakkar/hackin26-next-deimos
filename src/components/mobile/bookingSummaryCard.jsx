@@ -639,7 +639,12 @@ class BookingSummaryCardElements extends React.PureComponent {
 		const priceBreakup = getPriceBreakup(breakup);
 		const { name, averageRating, reviewCount } = product;
 		const { inventoryMapByDateTime } = pricing;
-		const { selectedDate, selectedTime, selectedTourId } = booking;
+		const {
+			selectedDate,
+			selectedTime,
+			selectedTourId,
+			instantCheckout,
+		} = booking;
 		const getVariantsInformation = inventoryMapByDateTime.hasIn([
 			selectedDate,
 			selectedTime,
@@ -670,7 +675,12 @@ class BookingSummaryCardElements extends React.PureComponent {
 					</Conditional>
 				</div>
 				<div className='booking-summary'>
-					<Conditional if={showDateTimeOnBookingSummary(productTags)}>
+					<Conditional
+						if={
+							showDateTimeOnBookingSummary(productTags) &&
+							!instantCheckout
+						}
+					>
 						<p>
 							<CalendarIconSvg />
 							{this.getDateTime()}

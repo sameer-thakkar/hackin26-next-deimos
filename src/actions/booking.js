@@ -231,3 +231,8 @@ export const setItineraryDetails = ({ id, itineraryDetails }) => ({
 	itineraryDetails,
 	type: ActionTypes.SET_ITINERARY_DETAILS,
 });
+
+export const setInstantCheckoutType = ({ id }) => ({
+	id: String(id),
+	type: ActionTypes.SET_INSTANT_CHECKOUT_TYPE,
+});

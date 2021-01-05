@@ -35,7 +35,13 @@ class SlideUpPopup extends React.PureComponent {
 	};
 
 	render() {
-		const { visible, heading, children, isFullWidthSlider } = this.props;
+		const {
+			visible,
+			heading,
+			children,
+			isFullWidthSlider,
+			isSingleVariantDiscountedFuture,
+		} = this.props;
 		return (
 			<div
 				className={`slideup-popup-container ${
@@ -51,7 +57,7 @@ class SlideUpPopup extends React.PureComponent {
 						isFullWidthSlider ? 'full-width' : ''
 					}`}
 				>
-					<Conditional if={isFullWidthSlider}>
+					<Conditional if={isSingleVariantDiscountedFuture}>
 						<InformationalBanner
 							type={INFORMATION_BANNER_TYPE.DISCOUNTED_FUTURES}
 							isSingleVariantDiscountedFuture={isFullWidthSlider}

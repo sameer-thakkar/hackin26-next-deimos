@@ -92,7 +92,12 @@ class BottomBarElements extends React.Component {
 	 * 2. Date in SV case
 	 */
 	getTitleText = () => {
-		const { pricing, booking, isDiscountedFutureProduct } = this.props;
+		const {
+			pricing,
+			booking,
+			isDiscountedFutureProduct,
+			instantCheckout,
+		} = this.props;
 		const { selectedDate, selectedTourId } = booking;
 		if (!selectedTourId) {
 			return null;
@@ -101,7 +106,7 @@ class BottomBarElements extends React.Component {
 			isSingleVariantProduct(pricing.get('inventoryStructure')) &&
 			!isDiscountedFutureProduct
 		) {
-			return selectedDate
+			return selectedDate && !instantCheckout
 				? moment(selectedDate).format('ddd, MMM D, YYYY')
 				: null;
 		}
@@ -109,7 +114,7 @@ class BottomBarElements extends React.Component {
 	};
 
 	render() {
-		const { show, isDiscountedFutureProduct } = this.props;
+		const { show, isDiscountedFutureProduct, instantCheckout } = this.props;
 		return (
 			/* Note: Fix: Always append wrapper in class-name for top level div class */
 			<div
@@ -119,7 +124,9 @@ class BottomBarElements extends React.Component {
 			>
 				<div className='info'>
 					<LSpan className='tour'>{this.getTitleText()}</LSpan>
-					<Conditional if={!isDiscountedFutureProduct}>
+					<Conditional
+						if={!(isDiscountedFutureProduct || instantCheckout)}
+					>
 						<LSpan className='date-time'>
 							{this.getSubtitleText()}
 						</LSpan>

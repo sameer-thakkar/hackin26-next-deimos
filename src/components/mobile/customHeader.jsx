@@ -9,6 +9,7 @@ import {
 } from 'Utils/gen';
 import { isServer } from 'Utils/envUtils';
 import productPageSvg from 'Static/svg/product.svg';
+import Conditional from 'Components/common/conditional';
 
 class CustomHeader extends React.Component {
 	state = {
@@ -110,6 +111,7 @@ class CustomHeader extends React.Component {
 			className,
 			svgSymbolId,
 			experienceLink,
+			instantCheckout,
 		} = this.props;
 		const { href, as } = experienceLink || {};
 		return (
@@ -119,24 +121,26 @@ class CustomHeader extends React.Component {
 				}`}
 				ref={this.selfRef}
 			>
-				<div
-					className='close-button-wrapper'
-					onClick={experienceLink ? null : onSVGClick}
-				>
-					{experienceLink ? (
-						<Link href={href} as={as}>
+				<Conditional if={!instantCheckout}>
+					<div
+						className='close-button-wrapper'
+						onClick={experienceLink ? null : onSVGClick}
+					>
+						{experienceLink ? (
+							<Link href={href} as={as}>
+								<EmbedSvg
+									path={productPageSvg}
+									symbolID={svgSymbolId || 'cancel'}
+								/>
+							</Link>
+						) : (
 							<EmbedSvg
 								path={productPageSvg}
 								symbolID={svgSymbolId || 'cancel'}
 							/>
-						</Link>
-					) : (
-						<EmbedSvg
-							path={productPageSvg}
-							symbolID={svgSymbolId || 'cancel'}
-						/>
-					)}
-				</div>
+						)}
+					</div>
+				</Conditional>
 				<div className='header-component-wrapper'>{children}</div>
 			</div>
 		);
@@ -149,6 +153,7 @@ CustomHeader.propTypes = {
 	className: PropTypes.string,
 	svgSymbolId: PropTypes.string,
 	experienceLink: PropTypes.object,
+	instantCheckout: PropTypes.bool,
 };
 
 export default CustomHeader;

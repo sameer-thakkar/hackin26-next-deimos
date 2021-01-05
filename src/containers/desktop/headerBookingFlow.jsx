@@ -4,6 +4,7 @@ import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import { getApiString, getLocationObjectFromRouter } from 'Utils/urlUtils';
 import {
+	getBooking,
 	getCurrentCity,
 	getCurrentCityCode,
 	getCurrentPage,
@@ -59,6 +60,7 @@ class HeaderElements extends React.Component {
 			isConfirmationStage,
 			isSingleVariantDiscountedFuture,
 			isDiscountedFutures,
+			booking: { instantCheckout },
 		} = this.props;
 		return (
 			<div
@@ -82,7 +84,9 @@ class HeaderElements extends React.Component {
 						</ContainerItem>
 					</ContainerItem>
 					<ContainerItem width='1/2' tailwind='ml-3'>
-						<Conditional if={!isConfirmationStage}>
+						<Conditional
+							if={!isConfirmationStage && !instantCheckout}
+						>
 							<CheckoutFlowStageDisplay
 								id={id}
 								location={location}
@@ -164,6 +168,10 @@ const mapStateToProps = (state, ownProps) => {
 		host: getHost(state),
 		landingUrl: getUserLandingUrl(state),
 		product: getProduct(
+			state,
+			id || getItineraryProductId(state, query.piid),
+		),
+		booking: getBooking(
 			state,
 			id || getItineraryProductId(state, query.piid),
 		),

@@ -3,6 +3,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
+
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
 import { notify } from 'Components/common/notify';
@@ -22,6 +23,7 @@ import SvgSelectPaxScreen from 'Containers/mobile/svgSelectPaxScreen';
 import SeatmapSelectScreenMobile from 'Containers/mobile/seatmapSelectScreen';
 import SeatmapVariantScreenMobile from 'Containers/mobile/seatmapVariantScreen';
 import CheckoutScreenMobile from 'Containers/mobile/checkoutScreen';
+
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
@@ -29,15 +31,10 @@ import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
 
 const BookingFlowRouteScreen = props => {
-	const [
-		hasDiscountedFuturesHandled,
-		setHasDiscountedFuturesHandled,
-	] = React.useState(false);
 	const {
 		location: { href, query },
 		calculatedLocationFromQuery = {},
 		errorMessageToShow,
-		isServer,
 	} = props;
 	if (errorMessageToShow) {
 		notify.show(errorMessageToShow, 'error', 8000);

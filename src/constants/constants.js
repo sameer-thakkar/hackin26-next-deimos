@@ -1230,6 +1230,7 @@ export const QUERY_PARAM = {
 	DISCOUNTED_FUTURES: 'isDiscountedFutures',
 	DF_SELECTION: 'dfSelection',
 	AFFILIATE_CODE: 'affiliate_code',
+	INSTANT_CHECKOUT: 'instantCheckout',
 };
 
 export const HEADOUT_FROM_HOME = {
@@ -1586,6 +1587,7 @@ export const ALGOLIA_SEARCH_INDEXES = {
 };
 
 export const RECENTLY_VIEWED_ENTITIES = 'recentlyViewedEntities';
+export const INSTANT_CHECKOUT_TOUR_IDS = 'instantCheckoutTourIds';
 
 export const RECENTLY_VIEWED_CITIES_KEY = 'recentlyViewedCities';
 

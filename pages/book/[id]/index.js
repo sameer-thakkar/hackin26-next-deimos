@@ -2,6 +2,7 @@
 import React from 'react';
 import { fromJS } from 'immutable';
 import cookie from 'nookies';
+import { useDispatch } from 'react-redux';
 /* Components/Containers */
 import BookingFlowData from 'Containers/common/bookingFlowData';
 import BookingFlowRoute from 'Containers/common/bookingFlowRoute';
@@ -9,6 +10,7 @@ import BookingFlowRoute from 'Containers/common/bookingFlowRoute';
 import {
 	BOOKING_FLOW_TYPE,
 	INITIAL_INVENTORY_DATE_RANGE,
+	INSTANT_CHECKOUT_TOUR_IDS,
 	PAGE_TYPE,
 } from 'Constants/constants';
 /* Redux Store/Thunks/Actions */
@@ -21,6 +23,7 @@ import {
 	setBookingSlot,
 	setBookingTime,
 	setBookingTourId,
+	setInstantCheckoutType,
 } from 'Actions/booking';
 import { changePage } from 'Actions/page';
 import { changeCity } from 'Actions/city';
@@ -65,6 +68,7 @@ import {
 	getDateFromUrl,
 	getDiscountedFuturesBoolFromUrl,
 	getErrorMessageFromUrl,
+	getInstantCheckoutFromUrl,
 	getLocationObjectFromRouter,
 	getPaxFromUrl,
 	getSanitizedPaxQuery,
@@ -98,6 +102,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import { takeOutKeys } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { isDateParamsWithinRange } from 'Utils/dateUtils';
+import { write, read } from 'Utils/localStoreUtils';
 
 const getSelectionInfoFromUrl = location => ({
 	dateFromUrl: getDateFromUrl(location),
@@ -107,6 +112,7 @@ const getSelectionInfoFromUrl = location => ({
 	couponCodeFromUrl: getCouponCodeFromUrl(location),
 	sourcePiidFromUrl: getSourcePiidFromUrl(location),
 	isDiscountedFutures: getDiscountedFuturesBoolFromUrl(location),
+	instantCheckout: getInstantCheckoutFromUrl(location),
 });
 
 const BookingFlow = props => {
@@ -115,7 +121,40 @@ const BookingFlow = props => {
 		isServer,
 		errorMessageToShow,
 		helmetFunctions,
+		location,
 	} = props;
+	const dispatch = useDispatch();
+	const {
+		query: { id, time, date },
+	} = location;
+	const { instantCheckout } = getSelectionInfoFromUrl(location);
+	React.useEffect(() => {
+		const instantCheckoutToursFromLocalStorage = read(
+			INSTANT_CHECKOUT_TOUR_IDS,
+		);
+		const isTourInstantCheckoutType =
+			instantCheckoutToursFromLocalStorage &&
+			instantCheckoutToursFromLocalStorage.includes(String(id));
+		if (instantCheckout) {
+			if (!isTourInstantCheckoutType) {
+				write(
+					INSTANT_CHECKOUT_TOUR_IDS,
+					instantCheckoutToursFromLocalStorage
+						? [...instantCheckoutToursFromLocalStorage, id]
+						: [id],
+				);
+			}
+			dispatch(setInstantCheckoutType({ id }));
+		}
+
+		if (instantCheckoutToursFromLocalStorage) {
+			if (isTourInstantCheckoutType) {
+				dispatch(setInstantCheckoutType({ id }));
+			}
+		}
+		if (date) write('dateQuery', date);
+		if (time) write('timeQuery', time);
+	}, []);
 	return (
 		<>
 			<HelmetUtilities {...helmetFunctions} />
@@ -156,6 +195,7 @@ BookingFlow.getInitialProps = async ctx => {
 		paxFromUrl,
 		sourcePiidFromUrl,
 		isDiscountedFutures,
+		instantCheckout,
 	} = getSelectionInfoFromUrl(location);
 	let pricing;
 	if (isServer) {
@@ -174,6 +214,10 @@ BookingFlow.getInitialProps = async ctx => {
 				}),
 			);
 		});
+		if (instantCheckout) {
+			store.dispatch(setInstantCheckoutType({ id }));
+		}
+
 		isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
 			store.getState(),
 		);
@@ -325,6 +369,7 @@ BookingFlow.getInitialProps = async ctx => {
 			calculatedLocationFromQuery,
 			isServer,
 			errorMessageToShow,
+			location,
 		};
 	}
 
@@ -403,6 +448,7 @@ BookingFlow.getInitialProps = async ctx => {
 							calculatedLocationFromQuery,
 							isServer,
 							errorMessageToShow,
+							location,
 						};
 					}
 					// Valid: date, variantId, time && Invalid: pax
@@ -425,6 +471,7 @@ BookingFlow.getInitialProps = async ctx => {
 						calculatedLocationFromQuery,
 						isServer,
 						errorMessageToShow,
+						location,
 					};
 				}
 				// Valid: date, variantId && Invalid: time, pax
@@ -444,6 +491,7 @@ BookingFlow.getInitialProps = async ctx => {
 					calculatedLocationFromQuery,
 					isServer,
 					errorMessageToShow,
+					location,
 				};
 			}
 			// Valid: date && Invalid: variantId, time, pax
@@ -462,6 +510,7 @@ BookingFlow.getInitialProps = async ctx => {
 				calculatedLocationFromQuery,
 				isServer,
 				errorMessageToShow,
+				location,
 			};
 		}
 	}
@@ -523,6 +572,7 @@ BookingFlow.getInitialProps = async ctx => {
 							calculatedLocationFromQuery,
 							isServer,
 							errorMessageToShow,
+							location,
 						};
 					}
 					// Valid: date, time, variantId && Invalid: pax
@@ -545,6 +595,7 @@ BookingFlow.getInitialProps = async ctx => {
 						calculatedLocationFromQuery,
 						isServer,
 						errorMessageToShow,
+						location,
 					};
 				}
 				// Valid: date, time && Invalid: variantId, pax
@@ -566,6 +617,7 @@ BookingFlow.getInitialProps = async ctx => {
 					calculatedLocationFromQuery,
 					isServer,
 					errorMessageToShow,
+					location,
 				};
 			}
 			// Valid: date && Invalid: time, variantId, pax
@@ -586,6 +638,7 @@ BookingFlow.getInitialProps = async ctx => {
 				calculatedLocationFromQuery,
 				isServer,
 				errorMessageToShow,
+				location,
 			};
 		}
 	}
@@ -608,6 +661,7 @@ BookingFlow.getInitialProps = async ctx => {
 			calculatedLocationFromQuery,
 			isServer,
 			errorMessageToShow,
+			location,
 		};
 	}
 	return {
@@ -615,6 +669,7 @@ BookingFlow.getInitialProps = async ctx => {
 		calculatedLocationFromQuery,
 		isServer,
 		errorMessageToShow,
+		location,
 	};
 };
 

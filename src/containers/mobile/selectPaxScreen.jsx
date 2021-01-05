@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import Router from 'next/router';
 import { Map } from 'immutable';
 import { withRouter } from 'next/router';
 import { setBookingTime, setBookingTourId } from 'Actions/booking';
@@ -107,7 +108,11 @@ class selectPaxScreen extends React.PureComponent {
 			params: { lang },
 			onPaxSelectionClose,
 			selectedDate,
+			booking: { instantCheckout },
 		} = this.props;
+		if (instantCheckout) {
+			Router.back();
+		}
 		onPaxSelectionClose(id);
 		const stage = BOOKING_FLOW_STAGE.SELECT;
 		bookingFlowReplace({
@@ -153,6 +158,7 @@ class selectPaxScreen extends React.PureComponent {
 			location,
 			discountedFutureModalStatus,
 		} = this.props;
+		const { instantCheckout } = booking;
 		const { name: headerTitle } = product;
 		const stage = getCurrentBookingStage(location);
 		const nextStage = BOOKING_FLOW_STAGE.CHECKOUT;
@@ -184,12 +190,20 @@ class selectPaxScreen extends React.PureComponent {
 					visible={true}
 					heading={strings.CP_SELECT_NUMBER_OF_TIX}
 					onClose={this.onPaxSelectionClose}
-					isFullWidthSlider={isSingleVariantDiscountedFuture}
+					isFullWidthSlider={
+						isSingleVariantDiscountedFuture || instantCheckout
+					}
+					isSingleVariantDiscountedFuture={
+						isSingleVariantDiscountedFuture
+					}
 				>
-					<Conditional if={isSingleVariantDiscountedFuture}>
+					<Conditional
+						if={isSingleVariantDiscountedFuture || instantCheckout}
+					>
 						<>
 							<CustomHeader
 								onSVGClick={this.onPaxSelectionClose}
+								instantCheckout={instantCheckout}
 								className='booking-flow-header'
 								svgSymbolId='rightArrow'
 							>
@@ -216,6 +230,7 @@ class selectPaxScreen extends React.PureComponent {
 					nextUrl={nextUrl}
 					replaceUrl={true}
 					isDiscountedFutureProduct={isDiscountedFutureProduct}
+					instantCheckout={instantCheckout}
 				/>
 			</div>
 		);

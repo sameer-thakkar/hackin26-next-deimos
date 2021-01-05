@@ -156,12 +156,17 @@ class ConfirmationPage extends React.Component {
 
 	componentDidMount() {
 		const {
+			id,
 			booking,
-			params: { lang, piid },
+			params: { lang, piid, instantCheckout },
 			fetchItineraryDetails,
+			setInstantCheckoutType,
 		} = this.props;
 		window.scrollTo(0, 0);
 		if (booking) {
+			if (instantCheckout) {
+				setInstantCheckoutType({ id });
+			}
 			this.setState({ storeHasData: true }, () => {
 				this.onPageLoad();
 			});
@@ -278,9 +283,14 @@ class ConfirmationPage extends React.Component {
 	);
 
 	getTopContent = () => {
-		const { booking, pricing, product } = this.props;
+		const {
+			booking,
+			pricing,
+			product,
+			params: { instantCheckout: instantCheckoutParam },
+		} = this.props;
 		const { bookingLoadedFromApi } = this.state;
-		const { bookingId } = booking;
+		const { bookingId, instantCheckout } = booking;
 		const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
 			product,
 		);
@@ -308,32 +318,38 @@ class ConfirmationPage extends React.Component {
 					<LSpan>{strings.CNFCM_RESERVATION}</LSpan>
 					<span className='thick-text'>{` #${bookingId} `}</span>
 				</div>
-				<div className='ticket-details-heading'>
-					<div className='ticket-icon'>
-						<CalendarIconSvg />
-						<div className='date-month-info'>
-							<div className='date'>
+				<Conditional if={!instantCheckoutParam || !instantCheckout}>
+					<div className='ticket-details-heading'>
+						<div className='ticket-icon'>
+							<CalendarIconSvg />
+							<div className='date-month-info'>
+								<div className='date'>
+									<span>
+										{constructedDateTimeData.dateOfMonth}
+									</span>
+								</div>
+								<div className='month'>
+									<span>
+										{constructedDateTimeData.monthName}
+									</span>
+								</div>
+							</div>
+						</div>
+						<div className='full-date-time'>
+							<div className='full-date'>
 								<span>
-									{constructedDateTimeData.dateOfMonth}
+									{constructedDateTimeData.expandedDate}
 								</span>
 							</div>
-							<div className='month'>
-								<span>{constructedDateTimeData.monthName}</span>
+							<div className='time'>
+								<span>
+									{constructedDateTimeData.timeWithoutSeconds}
+									{timezoneSuffix}
+								</span>
 							</div>
 						</div>
 					</div>
-					<div className='full-date-time'>
-						<div className='full-date'>
-							<span>{constructedDateTimeData.expandedDate}</span>
-						</div>
-						<div className='time'>
-							<span>
-								{constructedDateTimeData.timeWithoutSeconds}
-								{timezoneSuffix}
-							</span>
-						</div>
-					</div>
-				</div>
+				</Conditional>
 			</div>
 		);
 	};

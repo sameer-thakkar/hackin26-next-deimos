@@ -35,9 +35,11 @@ const VoucherConfirmation = ({
 	booking,
 	imageNumber,
 	showViewBooking,
+	params,
 }) => {
 	const { name: productName, currency, imageUploads = new List() } = product;
-	const { userFields, bookingId, bookingResponse } = booking;
+	const { userFields, bookingId, bookingResponse, instantCheckout } = booking;
+	const { instantCheckout: instantCheckoutParam } = params;
 	const {
 		id: orderId,
 		pricePayableClientCurrencyAmount,
@@ -111,7 +113,13 @@ const VoucherConfirmation = ({
 							<span>{address}</span>
 						</div>
 					</Conditional>
-					<Conditional if={slotDesc}>
+					<Conditional
+						if={
+							slotDesc &&
+							!instantCheckout &&
+							!instantCheckoutParam
+						}
+					>
 						<div className='ticket-info'>
 							<div className='ticket-info-svg'>
 								<CalendarSvg />

@@ -142,12 +142,17 @@ class ConfirmationPage extends React.Component {
 
 	componentDidMount() {
 		const {
+			id,
 			booking,
-			params: { lang, piid },
+			params: { lang, piid, instantCheckout },
 			fetchItineraryDetails,
+			setInstantCheckoutType,
 		} = this.props;
 		window.scrollTo(0, 0);
 		if (booking) {
+			if (instantCheckout) {
+				setInstantCheckoutType({ id });
+			}
 			this.onPageLoad();
 			this.setState({ storeHasData: true });
 		} else {
@@ -433,6 +438,7 @@ class ConfirmationPage extends React.Component {
 								pricing={pricing}
 								imageNumber={imageNumber}
 								showViewBooking={this.showViewBooking}
+								params={params}
 							/>
 							{freeTourInfo && freeTourInfo.get('id') ? (
 								<FreeTourSection

@@ -518,6 +518,16 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 			}
 			return state.set(id, booking);
 		}
+		case ActionTypes.SET_INSTANT_CHECKOUT_TYPE: {
+			const { id } = action;
+			let booking = state.get(id);
+			if (booking) {
+				booking = booking.set('instantCheckout', true);
+			} else {
+				throw new Error('Booking object not set-');
+			}
+			return state.set(id, booking);
+		}
 		default:
 			return state;
 	}

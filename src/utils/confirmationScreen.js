@@ -24,7 +24,7 @@ import {
 	getUser,
 } from './stateUtils';
 import liveChatSalesTracker from './liveChatSalesTracker';
-import { setBookingStage } from 'Actions/booking';
+import { setBookingStage, setInstantCheckoutType } from 'Actions/booking';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchTickets } from 'Thunks/ticket';
 import { fetchItineraryDetails } from 'Thunks/itinerary';
@@ -176,6 +176,7 @@ export const mapStateToProps = (state, ownProps) => {
 	const isDiscountedFutureProduct = isDiscountedFuturesProduct(productTags);
 
 	return {
+		id,
 		params: query,
 		location,
 		currentCityCode,
@@ -233,4 +234,5 @@ export const mapDispatchToProps = {
 	fetchOrderStatusConfirmation,
 	fetchTickets,
 	fetchItineraryDetails,
+	setInstantCheckoutType,
 };

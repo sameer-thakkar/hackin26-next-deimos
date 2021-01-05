@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import Router from 'next/router';
 import { connect } from 'react-redux';
 import { Map } from 'immutable';
 import { withRouter } from 'next/router';
@@ -10,7 +11,7 @@ import {
 	PROFILE_TYPE,
 } from 'Constants/constants';
 import { getPriceProfile } from 'Utils/bookingUtils';
-import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
+import { getBooking, getHost, getPricing, getProduct } from 'Utils/stateUtils';
 import { isServer } from 'Utils/envUtils';
 import { setBookingTourId } from 'Actions/booking';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
@@ -29,6 +30,9 @@ import {
 	getLocationObjectFromRouter,
 	getSanitizedPaxQuery,
 } from 'Utils/urlUtils';
+import Conditional from 'Components/common/conditional';
+import CustomHeader from 'Components/mobile/customHeader';
+import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
 
 class SvgSelectPaxScreen extends React.Component {
 	static propTypes = {
@@ -72,7 +76,11 @@ class SvgSelectPaxScreen extends React.Component {
 			selectedDate,
 			onPaxSelectionClose,
 			selectedTime,
+			booking: { instantCheckout },
 		} = this.props;
+		if (instantCheckout) {
+			Router.back();
+		}
 		onPaxSelectionClose(id);
 		const stage = BOOKING_FLOW_STAGE.SVG_VARIANT;
 		bookingFlowReplace({
@@ -107,7 +115,13 @@ class SvgSelectPaxScreen extends React.Component {
 			selectedDate,
 			selectionMap,
 			groupSize,
+			instantCheckout,
+			product,
+			pricing,
+			booking,
+			host,
 		} = this.props;
+		const { name: headerTitle } = product;
 		const stage = BOOKING_FLOW_STAGE.CHECKOUT;
 		const nextRoute = getBookingFlowRoute({
 			lang,
@@ -132,7 +146,26 @@ class SvgSelectPaxScreen extends React.Component {
 					visible={true}
 					heading={strings.CP_SELECT_NUMBER_OF_TIX}
 					onClose={this.onPaxSelectionClose}
+					isFullWidthSlider={instantCheckout}
+					isSingleVariantDiscountedFuture={false}
 				>
+					<Conditional if={instantCheckout}>
+						<>
+							<CustomHeader
+								onSVGClick={this.onPaxSelectionClose}
+								className='booking-flow-header'
+								svgSymbolId='rightArrow'
+							>
+								<BookingFlowHeader
+									title={headerTitle}
+									stage={stage}
+									pricing={pricing}
+									booking={booking}
+									host={host}
+								/>
+							</CustomHeader>
+						</>
+					</Conditional>
 					{profileType === PROFILE_TYPE.PER_PERSON ? (
 						<PersonSelection />
 					) : (
@@ -145,6 +178,7 @@ class SvgSelectPaxScreen extends React.Component {
 					nextRoute={nextRoute}
 					nextUrl={nextUrl}
 					replaceUrl={true}
+					instantCheckout={instantCheckout}
 				/>
 			</div>
 		);
@@ -169,10 +203,11 @@ const mapStateToProps = (state, ownProps) => {
 		selectedDate,
 		selectionMap,
 		groupSize,
+		instantCheckout,
 	} = booking;
 	const priceProfile = getPriceProfile(pricing, booking);
 	const profileType = priceProfile.get('type');
-
+	const host = getHost(state);
 	return {
 		id,
 		params,
@@ -188,6 +223,8 @@ const mapStateToProps = (state, ownProps) => {
 		inventoryList,
 		profileType,
 		selectedDate,
+		instantCheckout,
+		host,
 	};
 };
 

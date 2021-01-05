@@ -13,6 +13,7 @@ class Booking extends Record(
 		fetchingBreakup: null,
 		groupSize: 0,
 		id: null,
+		instantCheckout: false,
 		isBookButtonLocked: false,
 		itineraryComment: null,
 		itineraryDetails: null,
@@ -48,6 +49,7 @@ class Booking extends Record(
 	public bookingResponse: BookingResponse;
 	public breakup: Breakup;
 	public fetchingBreakup: boolean;
+	public instantCheckout?: boolean;
 	public itineraryComment?: string;
 	public variantOrdering: string[];
 	public isBookButtonLocked?: boolean;
