@@ -23,7 +23,7 @@ import { setUserAgent } from 'Actions/device';
 import { changeCity } from 'Actions/city';
 import { changeCurrency } from 'Actions/currency';
 import { changeLanguage } from 'Actions/language';
-import { changeUserProfileType } from 'Actions/user';
+import { changeUserProfileType, setSandboxID } from 'Actions/user';
 import { getDomainConfig } from 'Thunks/domain';
 import { configureStore } from 'Store/configureStore';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
@@ -99,6 +99,8 @@ import { strings } from 'Constants/strings';
 import AlgoliaSearchContextProvider, {
 	AlgoliaSearchContext,
 } from 'Contexts/algoliaSearchContext';
+import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
@@ -154,12 +156,15 @@ const HeadoutSessionIdSetterComponent = () => {
 class AppElements extends App {
 	constructor(props) {
 		super(props);
-		const { store } = props;
-		const state = store.getState();
-		this.setCustomDimension(state);
 		strings.setContent({
 			default: props.localizedStrings,
 		});
+		const { cookies } = props;
+		const hsidReady = !!cookies[COOKIE.SANDBOX_ID];
+		this.state = {
+			...this.state,
+			hsidReady,
+		};
 	}
 
 	state = {
@@ -167,7 +172,16 @@ class AppElements extends App {
 		pageLoaded: true,
 		fetchNearbyCities: false,
 		showEmergencyBanner: true,
+		hsidReady: false,
 	};
+
+	onHSIDReady({ hsid }) {
+		const { store } = this.props;
+		const state = store.getState();
+		store.dispatch(setSandboxID({ hsid }));
+		this.setCustomDimension(state);
+		this.setState({ hsidReady: true });
+	}
 
 	componentDidMount() {
 		const { store } = this.props;
@@ -220,6 +234,8 @@ class AppElements extends App {
 							httpOnly: false,
 							maxAge: TIME.SECONDS_IN_YEARS,
 						});
+
+						this.onHSIDReady({ hsid });
 					}
 				} catch (e) {
 					// eslint-disable-next-line no-console
@@ -269,6 +285,7 @@ class AppElements extends App {
 	};
 
 	setCustomDimension = (state = null) => {
+		if (!this.state.hsidReady) return;
 		const {
 			user,
 			city: { currentCityCode },
@@ -278,9 +295,14 @@ class AppElements extends App {
 		const {
 			location: { query, asPath },
 			host,
-			cookies,
+			cookies: serverCookies,
 		} = this.props;
 		const { lang, id } = query;
+		const cookies = isServerfromEnvUtils() ? serverCookies : Cookies.get();
+		getABTestingVariant(
+			EXPERIMENT_NAMES.PRODUCT_CARD_EXPERIMENT,
+			fromJS(cookies),
+		);
 		setCustomDimensions({
 			platform: PlatformUtils.isDesktop()
 				? ANALYTICS_PLATFORM.DESKTOP
@@ -363,6 +385,7 @@ class AppElements extends App {
 			pageLoaded,
 			fetchNearbyCities,
 			showEmergencyBanner,
+			hsidReady,
 		} = this.state;
 		const { query, pathname } = location;
 		const { lang = 'en' } = query;
@@ -446,7 +469,7 @@ class AppElements extends App {
 						cookies={cookies}
 					>
 						<Conditional if={!pageLoaded}>
-							<PageLoader />
+							<PageLoader shouldoverlay={!hsidReady} />
 						</Conditional>
 						<Notifications key='notifications' />
 						<Conditional if={pageLoaded}>
@@ -470,11 +493,11 @@ class AppElements extends App {
 						<Conditional if={showComponent && pageLoaded}>
 							<div
 								key='content-main'
-								className={`${
+								className={
 									PlatformUtils.isDesktop()
 										? headerClassDesktop
 										: headerClassMobile
-								}`}
+								}
 								ref={this.selfRef}
 							>
 								<Component
@@ -561,10 +584,11 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const userAgent = req ? req.headers['user-agent'] : navigator.userAgent;
 	const cookies = req ? cookie.get(ctx) : cookie.get();
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
-
 	const cookieLang = cookies[COOKIE.CONTENT_LANG];
 	const paramLang = query.lang;
 	const languageFromUrl = getLanguageFromUrl(location);
+	const cookieHSID = cookies[COOKIE.SANDBOX_ID];
+	if (cookieHSID) store.dispatch(setSandboxID({ hsid: cookieHSID }));
 	if (hasValidLanguageCode(languageFromUrl, paramLang)) {
 		store.dispatch(
 			changeLanguage({

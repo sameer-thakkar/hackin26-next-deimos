@@ -3102,3 +3102,52 @@ export const SuitableSvg = props => {
 		</svg>
 	);
 };
+
+export const InstantConfirmationSvg = props => (
+	<svg
+		width='16'
+		height='16'
+		viewBox='0 0 16 16'
+		fill='none'
+		xmlns='http://www.w3.org/2000/svg'
+		{...props}
+	>
+		<path
+			d='M8.66667 1.33325L2 9.33325H8L7.33333 14.6666L14 6.66659H8L8.66667 1.33325Z'
+			stroke='#666666'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+	</svg>
+);
+
+export const FreeCancellationSvg = props => (
+	<svg
+		width='16'
+		height='16'
+		viewBox='0 0 16 16'
+		fill='none'
+		xmlns='http://www.w3.org/2000/svg'
+		{...props}
+	>
+		<g clipPath='url(#cancelcardicon)'>
+			<path
+				d='M7.835 15.5875C7.835 15.5875 13.67 12.67 13.67 8.29375V3.18813L7.835 1L2 3.18813V8.29375C2 12.67 7.835 15.5875 7.835 15.5875Z'
+				stroke='#666666'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+			<path
+				d='M11.5 5.5L7.1875 11.0556L5 8.75758'
+				stroke='#666666'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+		</g>
+		<defs>
+			<clipPath id='cancelcardicon'>
+				<rect width='16' height='16' fill='white' />
+			</clipPath>
+		</defs>
+	</svg>
+);

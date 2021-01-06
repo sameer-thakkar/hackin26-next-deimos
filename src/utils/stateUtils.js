@@ -582,3 +582,7 @@ export const getAvailableProductIds = (state, productIds) => {
 export const getCloseByCityCodes = state => {
 	return state.getIn(['city', 'closeByCityCodes']);
 };
+
+export const getSandboxID = state => {
+	return state.getIn(['user', 'hsid'], '');
+};

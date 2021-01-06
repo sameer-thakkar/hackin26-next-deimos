@@ -1,8 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import classNames from 'classnames';
 
-const PageLoader = ({ className, textToDisplay }) => (
-	<div className={!className ? 'page-loader' : `page-loader ${className}`}>
+const PageLoader = ({ className, textToDisplay, shouldOverlay = false }) => (
+	<div
+		className={classNames({
+			'page-loader': true,
+			[className]: !!className,
+			overlay: shouldOverlay,
+		})}
+	>
 		{textToDisplay ? (
 			<div className='loader-text'>{textToDisplay}</div>
 		) : (

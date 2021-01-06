@@ -892,7 +892,12 @@ export const getCashbackString = product => {
 	return null;
 };
 
-const getDescriptorObject = descriptor => {
+export const getDescriptorByType = ({
+	descriptorType,
+	descriptors = new List(),
+}) => descriptors.find(desc => desc.get('code') === descriptorType);
+
+export const getDescriptorObject = descriptor => {
 	if (descriptor.includes(VARIABLE_DESCRIPTORS.GROUP_SIZE)) {
 		const count = /\d+/.exec(descriptor);
 		const { label, icon } = DESCRIPTOR_MAP[VARIABLE_DESCRIPTORS.GROUP_SIZE];

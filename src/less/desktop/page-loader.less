@@ -7,6 +7,10 @@
 	text-align: center;
 	position: relative;
 	background-color: @white;
+	&.overlay {
+		position: fixed;
+		z-index: 99;
+	}
 
 	.loader-container {
 		position: absolute;
@@ -58,4 +62,8 @@
 		margin-top: 56px;
 		font-size: 22px;
 	}
+}
+
+.page-loader.overlay {
+	
 }

@@ -1,6 +1,7 @@
 import { List, Record } from 'immutable';
 import ListingPrice from './listingPrice';
 import Location from './location';
+import { Descriptor } from './descriptor';
 
 export class ProductPrimaryCategory extends Record({
 	displayName: '',
@@ -41,6 +42,7 @@ export class ProductCard extends Record({
 	tourType: null,
 	minDuration: null,
 	urlSlugs: null,
+	descriptors: null,
 }) {
 	public id: number;
 	public name: string;
@@ -62,6 +64,7 @@ export class ProductCard extends Record({
 	public distance?: number;
 	public minDuration?: number;
 	public urlSlugs: Map<string, string>;
+	public descriptors: List<Descriptor>;
 
 	constructor(props) {
 		super(props);

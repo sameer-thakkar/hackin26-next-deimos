@@ -51,3 +51,8 @@ export const openLoginModal = () => ({
 export const closeLoginModal = () => ({
 	type: ActionTypes.CLOSE_LOGIN_MODAL,
 });
+
+export const setSandboxID = ({ hsid }) => ({
+	type: ActionTypes.SET_SANDBOX_ID,
+	hsid,
+});

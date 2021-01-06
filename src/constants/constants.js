@@ -1131,6 +1131,10 @@ export const DESCRIPTOR_MAP = {
 	},
 };
 
+export const DESCRIPTORS = {
+	INSTANT_CONFIRMATION: 'INSTANT_CONFIRMATION',
+};
+
 export const VARIABLE_DESCRIPTORS = {
 	GROUP_SIZE: 'GROUP_SIZE',
 };

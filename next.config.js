@@ -139,6 +139,19 @@ module.exports = withBundleAnalyzer(
 						redirects: async () => {
 							return redirectRules;
 						},
+						headers: async () => {
+							return [
+								{
+									source: '/hsid-provider/',
+									headers: [
+										{
+											key: 'X-Robots-Tag',
+											value: 'noindex, nofollow',
+										},
+									],
+								},
+							];
+						},
 						trailingSlash: true,
 						future: {
 							excludeDefaultMomentLocales: true,

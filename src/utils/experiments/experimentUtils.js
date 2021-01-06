@@ -13,14 +13,35 @@ export const resolveBucket = (experiment, cookies) => {
 	return experiment.getBucket(uniqueId);
 };
 
-export const getABTestingVariant = (EXPERIMENT_TYPE, cookies) => {
+export const getABTestingVariant = (
+	EXPERIMENT_TYPE,
+	cookies,
+	noTrack = false,
+) => {
 	const experiment = EXPERIMENTS[EXPERIMENT_TYPE];
 	const variant = resolveBucket(experiment, cookies);
-	trackEvent({
-		eventName: 'Experiment Viewed',
-		'Experiment Name': experiment.experimentName,
-		'Experiment Variant': variant,
-	});
+	if (!noTrack)
+		trackEvent({
+			eventName: 'Experiment Viewed',
+			'Experiment Name': experiment.experimentName,
+			'Experiment Variant': variant,
+		});
+	return variant;
+};
+
+export const getABTestingVariantBySandboxId = (
+	EXPERIMENT_TYPE,
+	sandboxId,
+	noTrack = false,
+) => {
+	const experiment = EXPERIMENTS[EXPERIMENT_TYPE];
+	const variant = experiment.getBucket(new UniqueId(sandboxId));
+	if (!noTrack)
+		trackEvent({
+			eventName: 'Experiment Viewed',
+			'Experiment Name': experiment.experimentName,
+			'Experiment Variant': variant,
+		});
 	return variant;
 };
 

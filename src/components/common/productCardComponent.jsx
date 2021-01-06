@@ -8,29 +8,33 @@ import withCookies from 'HOC/withCookies';
 import { truncateNumber, truncateWithEllipsis } from 'Utils/gen';
 
 import {
+	getDescriptorByType,
 	getProductCardClickUrl,
 	getProductCashback,
 	isDigitalExperienceProductCard as isDigitalExperienceProductCardfromProductUtils,
 	isSafetyDetailsExists,
 } from 'Utils/productUtils';
-import { getCity, getProductCard } from 'Utils/stateUtils';
+import { getCity, getProductCard, getSandboxID } from 'Utils/stateUtils';
 import LazyImage from './lazyImage';
 import WishlistHeart from '../desktop/wishlistHeart';
 import { strings } from 'Constants/strings';
 import { StarSvg } from 'Assets/svg/feedPage';
 import { trackEvent } from 'Utils/analytics';
-import CancellationRibbon from 'Components/common/freeCancellationRibbon';
+import { InstantConfirmationSvg } from 'Assets/svg/product';
 import SafeFlag from 'Components/common/safeFlag';
 import FloatingRibbon from 'Components/common/productCardRibbon';
+import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import { formatDurationToHoursMinutes } from 'Utils/dateUtils';
 import RenderOneOf from 'Components/common/renderOneOf';
 import PriceBlock from './priceBlock';
 import Conditional from './conditional';
 import colors from 'Static/typography/colors';
 import withAmp from 'HOC/withAmp';
-import { PRODUCT_CARD_TYPES } from 'Constants/constants';
+import { DESCRIPTORS, PRODUCT_CARD_TYPES } from 'Constants/constants';
 import LSpan from './localizedTags/localizedSpan';
 import fonts from 'Static/typography/fonts';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 export const ProductCard = styled.div`
 	position: relative;
@@ -101,6 +105,8 @@ const ProductContent = styled.div`
 	grid-template-areas:
 		'tour-l2booster tour-rating'
 		'tour-name tour-name'
+		${({ hasDescriptors }) =>
+			hasDescriptors ? `'tour-descriptors tour-descriptors'` : ''}
 		${({ hasL3Booster }) =>
 			hasL3Booster ? `'tour-l3booster tour-l3booster'` : ''}
 		'tour-price tour-price';
@@ -108,18 +114,37 @@ const ProductContent = styled.div`
 
 const L2Booster = styled.div`
 	grid-area: tour-l2booster;
+	letter-spacing: 0.04166666em;
+	padding: 0.2em 0.4em;
+	margin-bottom: 0.2em;
+	color: ${colors.GREY['66']};
+	background: ${colors.GREY['G7']};
+	border-radius: 0.2em;
+	align-self: start;
+	justify-self: left;
+	span {
+		font-family: ${fonts.AVENIR};
+		font-style: normal;
+		font-weight: 800;
+		font-size: 1.2em;
+		line-height: 1.1em;
+	}
+	svg {
+		height: 1.6em;
+		width: 1.6em;
+	}
+`;
+
+const L2BoosterLegacy = styled(L2Booster)`
+	padding: unset;
+	background: unset;
 	font-family: ${fonts.AVENIR};
 	font-style: normal;
 	font-weight: 500;
 	font-size: 1.2em;
 	line-height: 0.92;
-	letter-spacing: 0.04166666em;
-	margin-bottom: 0.2em;
-	color: ${colors.GREY['66']};
-	svg {
-		height: 1.6em;
-		width: 1.6em;
-	}
+	align-self: unset;
+	justify-self: unset;
 `;
 
 const ProductTitle = styled.h3`
@@ -136,6 +161,7 @@ const ProductRatingContainer = styled.div`
 	grid-area: tour-rating;
 	justify-self: right;
 	display: flex;
+	align-items: center;
 	span {
 		font-family: ${fonts.AVENIR};
 		font-style: normal;
@@ -192,6 +218,39 @@ const PriceContainer = styled.div`
 	color: ${colors.GREY['66']};
 `;
 
+const Descriptors = styled.div`
+	grid-area: tour-descriptors;
+	display: grid;
+	align-items: flex-start;
+	grid-row-gap: 0.6em;
+	margin: 0.6em 0;
+	${({ hasL3Booster }) =>
+		hasL3Booster
+			? `
+		
+	`
+			: `
+		margin-bottom: 0.1em;
+	`}
+`;
+
+const Descriptor = styled.div`
+	display: grid;
+	grid-template-columns: 1.6em auto;
+	color: ${colors.GREY['66']};
+	grid-column-gap: 0.8em;
+	align-items: center;
+	span {
+		font-size: 1.4em;
+		line-height: 1.45em;
+		font-weight: 500;
+	}
+	svg {
+		height: 1.6em;
+		width: 1.6em;
+	}
+`;
+
 class ProductCardComponentElements extends React.Component {
 	handleClick = e => {
 		e.stopPropagation();
@@ -234,6 +293,7 @@ class ProductCardComponentElements extends React.Component {
 			amp,
 			cardType,
 			fullWidthCard,
+			experimentVariant,
 		} = this.props;
 		const cityName =
 			city && this.props.showCityName ? city.get('displayName') : '';
@@ -251,6 +311,7 @@ class ProductCardComponentElements extends React.Component {
 			promotionLabel,
 			productURL,
 			discountedFuturesListingPrice,
+			descriptors,
 		} = productCard;
 		const hasFreeCancellation = cancellationPolicy
 			? cancellationPolicy.get('cancellable')
@@ -269,8 +330,15 @@ class ProductCardComponentElements extends React.Component {
 		if (amp) {
 			productUrl = `${productUrl}?amp=1`;
 		}
+		const hasInstantConfirmation =
+			getDescriptorByType({
+				descriptorType: DESCRIPTORS.INSTANT_CONFIRMATION,
+				descriptors,
+			}) || false;
+		const hasDescriptors = hasFreeCancellation || hasInstantConfirmation;
 		const cashback = getProductCashback(productCard);
-
+		const isDescriptorsVariant = //true;
+			experimentVariant === VARIANTS.PRODUCT_CARD_WITH_DESCRIPTORS;
 		return (
 			<ProductCard
 				className={`product-card-wrap ${className}`}
@@ -300,7 +368,7 @@ class ProductCardComponentElements extends React.Component {
 							string={duration}
 							iconSymbolID={'timer-clock'}
 						/>
-						<CancellationRibbon
+						<FreeCancellationRibbon
 							hasFreeCancellation={hasFreeCancellation}
 						/>
 					</RenderOneOf>
@@ -316,15 +384,32 @@ class ProductCardComponentElements extends React.Component {
 							layout={amp ? 'responsive' : null}
 						/>
 					</ProductImage>
-					<ProductContent hasL3Booster={promotionLabel}>
-						<L2Booster>
-							{cityName
-								? cityName
-								: truncateWithEllipsis({
-										text: primaryCategoryDisplayName,
-										limit: fullWidthCard ? 40 : 25,
-								  })}
-						</L2Booster>
+					<ProductContent
+						hasDescriptors={hasDescriptors}
+						hasL3Booster={promotionLabel}
+					>
+						<Conditional if={isDescriptorsVariant}>
+							<L2Booster>
+								<LSpan className='block'>
+									{cityName
+										? cityName
+										: truncateWithEllipsis({
+												text: primaryCategoryDisplayName,
+												limit: fullWidthCard ? 40 : 25,
+										  })}
+								</LSpan>
+							</L2Booster>
+						</Conditional>
+						<Conditional if={!isDescriptorsVariant}>
+							<L2BoosterLegacy>
+								{cityName
+									? cityName
+									: truncateWithEllipsis({
+											text: primaryCategoryDisplayName,
+											limit: fullWidthCard ? 40 : 25,
+									  })}
+							</L2BoosterLegacy>
+						</Conditional>
 
 						<Link prefetch={false} href={productUrl} passHref>
 							<ProductTitle
@@ -340,6 +425,21 @@ class ProductCardComponentElements extends React.Component {
 								})}
 							</ProductTitle>
 						</Link>
+
+						<Conditional
+							if={hasDescriptors && isDescriptorsVariant}
+						>
+							<Descriptors hasL3Booster={promotionLabel}>
+								<Conditional if={hasInstantConfirmation}>
+									<Descriptor key={'instant-confirmation'}>
+										<InstantConfirmationSvg />
+										<LSpan className='block'>
+											{strings.PPD_INSTANT_CONFIRMATION}
+										</LSpan>
+									</Descriptor>
+								</Conditional>
+							</Descriptors>
+						</Conditional>
 
 						<Conditional if={promotionLabel}>
 							<L3Booster>
@@ -429,11 +529,17 @@ const mapStateToProps = (state, ownProps) => {
 	const cityCode = productCard.get('cityCode');
 	const city = getCity(state, cityCode);
 	const paramLang = router.query.lang;
+	const experimentVariant = getABTestingVariantBySandboxId(
+		EXPERIMENT_NAMES.PRODUCT_CARD_EXPERIMENT,
+		getSandboxID(state),
+		true,
+	);
 	return {
 		productCard,
 		city,
 		paramLang,
 		cardType: PRODUCT_CARD_TYPES.REGULAR,
+		experimentVariant,
 	};
 };
 

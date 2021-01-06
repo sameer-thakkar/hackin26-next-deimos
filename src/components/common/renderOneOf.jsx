@@ -13,12 +13,14 @@
  *  </RenderOneOf>
  */
 
-const RenderOneOf = ({ children, positionalConditions }) => {
+const RenderOneOf = ({ children, positionalConditions, noDefault }) => {
 	const indexOfFirstTrueChild = positionalConditions
 		.map(condition => !!condition)
 		.indexOf(true);
 	return (
-		children[indexOfFirstTrueChild] || children[children.length - 1] || null
+		children[indexOfFirstTrueChild] ||
+		(noDefault ? null : children[children.length - 1]) ||
+		null
 	);
 };
 

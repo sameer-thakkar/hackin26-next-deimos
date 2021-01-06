@@ -18,6 +18,8 @@ const onRequestUser = (state, action) =>
 		.set('isFetchingUser', true)
 		.set('baseCurrencyCode', action.currencyCode);
 
+const setSandboxID = (state, { hsid }) => state.set('hsid', hsid);
+
 const updateUserAttributes = (state, action) => {
 	const mergedAttributes = state
 		.get('attributes')
@@ -111,6 +113,9 @@ export const userStore = (state = initialStateReducer, action) => {
 		}
 		case ActionTypes.CLOSE_LOGIN_MODAL: {
 			return closeLoginModal(state);
+		}
+		case ActionTypes.SET_SANDBOX_ID: {
+			return setSandboxID(state, action);
 		}
 		default:
 			return state;

@@ -21,7 +21,7 @@ export const truncateWithEllipsis = ({ text = '', limit = 54 }) => {
 		return text.substring(0, limit);
 	}
 
-	return `${text.substring(0, limit - 4)}...`;
+	return `${text.substring(0, limit - 4)?.trim()}...`;
 };
 
 export const getProfileText = (ageFrom, ageTo) => {

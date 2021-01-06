@@ -349,12 +349,14 @@ export const setCustomDimensions = values => {
 		[CUSTOM_DIMENSIONS_KEYS.PAGE_URL]: `${host}${path}`,
 		[CUSTOM_DIMENSIONS_KEYS.EXPERIMENT]: experiment,
 	};
-	Object.keys(dimensionsMap).forEach(key => {
-		sendVariableToDataLayer({
-			name: key,
-			value: dimensionsMap[key],
+	Object.keys(dimensionsMap)
+		.filter(k => dimensionsMap[k])
+		.forEach(key => {
+			sendVariableToDataLayer({
+				name: key,
+				value: dimensionsMap[key],
+			});
 		});
-	});
 };
 
 // Updating Custom Dimension by saving it to local Storage  : Last Visited Category
