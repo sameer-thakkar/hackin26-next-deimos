@@ -64,38 +64,34 @@ const AttractionTrackerPage = ({
 			<Header isMobile={isMobile}>
 				<HeaderDropdown
 					isMobile={isMobile}
-					name='International Travel'
+					name='Covid 19 Travel'
 					links={[
 						{
-							text: 'Tourist Destinations',
-							href:
-								'/global-travel-reopening-tracker#tourist-destinations',
+							text: 'Countries Reopening',
+							href: '/global-travel-reopening-tracker',
 						},
 						{
-							text: 'Top Attractions',
-							href:
-								'/global-travel-reopening-tracker#top-attractions',
+							text: 'Travel Restrictions',
+							href: '/covid-travel-restrictions',
 						},
 						{
 							text: 'Travel Recommendations',
 							href:
-								'/global-travel-reopening-tracker#travel-recommendations',
+								'/global-travel-reopening-tracker/#travel-recommendations',
 						},
 						{
-							text: 'Post COVID Essentials',
+							text: 'Domestic Travel',
 							href:
-								'/global-travel-reopening-tracker#post-covid-essentials',
+								'/global-travel-reopening-tracker/#domestic-travel',
+						},
+						{
+							text: 'Covid Travel Essentials',
+							href:
+								'/global-travel-reopening-tracker/#post-covid-essentials',
 						},
 					]}
 				/>
-				<HeaderLink
-					text='Domestic Travel'
-					href='/global-travel-reopening-tracker#domestic-travel'
-				/>
-				<HeaderLink
-					text='Travel from Home'
-					href='/global-travel-reopening-tracker#virtual-tours'
-				/>
+				<HeaderLink text='Visit Headout' href='/' />
 			</Header>
 			<ShareButtons
 				tweet={`Ready to travel again? Here's what's welcoming tourists and what's not (yet) #headout #worldisreopening #travelagain`}

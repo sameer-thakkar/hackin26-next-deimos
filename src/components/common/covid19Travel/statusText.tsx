@@ -35,22 +35,17 @@ const StatusText: React.FC<{ text: string }> = ({ text }) => {
 	let circleColor = '#15D676';
 	let bgColor = '#15D676';
 	switch (text.toLowerCase().split(' ').join('_')) {
-		case 'only_domestic_travel_is_open':
-			textColor = '#A4563B';
-			circleColor = '#FF9D7C';
-			bgColor = '#FFECE5';
-			break;
-		case 'limited_international_travel':
+		case 'partial_restrictions':
 			textColor = '#DB8708';
 			circleColor = '#FFBC00';
 			bgColor = '#FFF8EF';
 			break;
-		case 'travel_is_open_for_everyone':
+		case 'no_restrictions':
 			textColor = '#088943';
 			circleColor = '#15D676';
 			bgColor = '#F2FDEB';
 			break;
-		case 'tourism_activities_are_closed':
+		case 'complete_restrictions':
 			textColor = '#D60404';
 			circleColor = '#EF4C4C';
 			bgColor = '#FFF2F8';

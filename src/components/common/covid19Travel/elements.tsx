@@ -62,14 +62,14 @@ export const ContentWrapper = styled.div`
 			height: 17px;
 		}
 	}
-	@media (max-height: 550px){
+	@media (max-height: 550px) {
 		iframe {
 			max-height: 400px;
 		}
 	}
 	@media (max-width: 768px) {
 		margin: 32px auto 0 auto;
-		padding 0 16px;
+		padding: 0 16px;
 		p {
 			font-size: 14px !important;
 			line-height: 20px !important;

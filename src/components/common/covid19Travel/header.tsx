@@ -39,8 +39,8 @@ const HeaderItems = styled.div`
 	padding: 16px;
 	div,
 	a {
-		font-family: Graphik;
-		font-weight: 500;
+		font-family: Avenir, proxima-nova, Arial, sans-serif;
+		font-weight: 400;
 		font-size: 16px !important;
 		line-height: 24px !important;
 		cursor: pointer;

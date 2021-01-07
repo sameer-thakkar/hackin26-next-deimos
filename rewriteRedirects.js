@@ -135,7 +135,7 @@ const oldURLToNewURLRedirects = [
 const redirects = [
 	{
 		source:
-			'/post-covid19-travelling-to-:redirected_country(france|germany|italy|malaysia|singapore|spain|thailand|turkey|united-kingdom|united-states-of-america)/',
+			'/post-covid19-travelling-to-:redirected_country(france|germany|italy|malaysia|singapore|spain|thailand|turkey|united-kingdom|united-states-of-america|china|mexico|austria|japan|hong-kong|greece|russia|canada|poland|netherlands|saudi-arabia|croatia|india|portugal|ukraine|indonesia|south-korea|vietnam|denmark|ireland|south-africa|switzerland|bulgaria|australia|belgium|egypt|argentina|brazil)/',
 		destination: '/covid-travel-restrictions/:redirected_country',
 		permanent: true,
 	},

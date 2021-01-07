@@ -1,6 +1,9 @@
 import React, { useRef, useEffect } from 'react';
 import styled from 'styled-components';
-import Header, { HeaderLink } from 'Components/common/covid19Travel/header';
+import Header, {
+	HeaderDropdown,
+	HeaderLink,
+} from 'Components/common/covid19Travel/header';
 import JumpLink from 'Components/common/covid19Travel/jumpLink';
 import Tabs, { TabPane } from 'Components/common/covid19Travel/tabs';
 import AttractionCards from 'Components/common/covid19Travel/attractionCards';
@@ -195,7 +198,7 @@ const InternationalPage = ({
 		domesticTravelHeading,
 	},
 	attractionData,
-	countryData,
+	covidRestrictionsData,
 }) => {
 	const [filter, setFilter] = React.useState({
 		country: { label: 'Italy', value: 'Italy' },
@@ -291,7 +294,25 @@ const InternationalPage = ({
 					rel='stylesheet'
 				/>
 			</HelmetUtilities>
-			<Header isMobile={isMobile} isSticky={false}></Header>
+
+			<Header isMobile={isMobile} isSticky={false}>
+				<HeaderDropdown
+					isMobile={isMobile}
+					name='Covid 19 Travel'
+					links={[
+						{
+							text: 'Attractions Reopening',
+							href:
+								'/post-covid-19-tourist-attractions-reopening',
+						},
+						{
+							text: 'Travel Restrictions',
+							href: '/covid-travel-restrictions',
+						},
+					]}
+				/>
+				<HeaderLink text='Visit Headout' href='/' />
+			</Header>
 			<Banner
 				imageUrl={isMobile ? mobileBannerImage : bannerImage}
 				international
@@ -366,11 +387,15 @@ const InternationalPage = ({
 					<iframe
 						title='top-international-tourist-destinations-table'
 						className='airtable-embed'
-						src='https://airtable.com/embed/shre7qZ3jdTXcHIzq?backgroundColor=gray&viewControls=on'
+						src='https://airtable.com/embed/shrRhs7CEw2dOmmWf?backgroundColor=gray&viewControls=on'
 						frameBorder='0'
 						width='100%'
 						height='533'
-					/>
+						style={{
+							background: 'transparent',
+							border: '1px solid #ccc',
+						}}
+					></iframe>
 					<CountryCarousel
 						countries={topCountries}
 						isMobile={isMobile}
@@ -408,7 +433,7 @@ const InternationalPage = ({
 					<Markdown
 						source={internationalTravelRecommendationsContent}
 					/>
-					<GlobalMap allCountries={countryData} />
+					<GlobalMap allCountries={covidRestrictionsData} />
 				</section>
 				<section>
 					<H2 id='post-covid-essentials'>{postCovidHeading}</H2>
@@ -571,22 +596,6 @@ InternationalPage.getInitialProps = async () => {
 	}));
 	topCountries = topCountries.slice(0, 30);
 
-	let finalCountryData = countryData.reduce((acc, { fields }) => {
-		return [
-			...acc,
-			{
-				name: fields['Country'],
-				status: fields['Status'],
-				visa: fields['VISA information'],
-				restrictions: fields['Country Restrictions'],
-				govt:
-					fields[
-						'Easing Restrictions (Official Link - Gove. Website)'
-					],
-			},
-		];
-	}, []);
-
 	const attractionDataUrl = encodeURI(
 		`https://api.airtable.com/v0/appCiV6q7KyN8meXg/POI Table?filterByFormula=OR(${topCountries.map(
 			country => {
@@ -594,6 +603,77 @@ InternationalPage.getInitialProps = async () => {
 			},
 		)})`,
 	);
+
+	let allCountries = [];
+	const fetchRestrictionsRecords = async (offset = null) => {
+		const response = await fetch(
+			`https://api.airtable.com/v0/appCiV6q7KyN8meXg/tbl5C8Pqzu6oOMS9y?fields%5B%5D=Country&fields%5B%5D=ISO3&fields%5B%5D=Travel+Restrictions&fields%5B%5D=Who+can+enter&fields%5B%5D=Quarantine+Rule+Details&fields%5B%5D=Health+Check+Up+on+Arrival&fields%5B%5D=Free+Text+Content&fields%5B%5D=Covid+19+negative+certificate&fields%5B%5D=New+Forms%2FDocuments+Required&fields%5B%5D=Travel+Health+Insurance&fields%5B%5D=Download+Apps&fields%5B%5D=Quarantine+Restrictions&fields%5B%5D=Tourist+Attractions&fields%5B%5D=Public+Transport&fields%5B%5D=Dining+and+Bars&fields%5B%5D=Land+Borders&view=Travel+Restrictions+Master+-+DNT${
+				offset ? `&offset=${offset}` : ''
+			}`,
+			{
+				headers: {
+					Authorization: `Bearer keyVxWBHqS7PO79vb`,
+				},
+			},
+		).then(r => r.json());
+		allCountries = [...allCountries, ...response.records];
+		if (response.offset) {
+			return fetchRestrictionsRecords(response.offset);
+		}
+	};
+	await fetchRestrictionsRecords();
+
+	const finalCountryData = allCountries.reduce((acc, { fields }) => {
+		return [
+			...acc,
+			{
+				name: fields['Country'] ? fields['Country'].trim() : '',
+				status: fields['Travel Restrictions']
+					? fields['Travel Restrictions'].trim()
+					: '',
+				iso3: fields['ISO3'] ? fields['ISO3'].trim() : '',
+				whoCanEnter: fields['Who can enter']
+					? fields['Who can enter'].trim()
+					: '',
+				quarantineRules: fields['Quarantine Rule Details']
+					? fields['Quarantine Rule Details'].trim()
+					: '',
+				healthCheckUp: fields['Health Check Up on Arrival']
+					? fields['Health Check Up on Arrival'].trim()
+					: '',
+				freeTextContent: fields['Free Text Content']
+					? fields['Free Text Content'].trim()
+					: '',
+				covidCertificate: fields['Covid 19 negative certificate']
+					? fields['Covid 19 negative certificate'].trim()
+					: '',
+				documents: fields['New Forms/Documents Required']
+					? fields['New Forms/Documents Required'].trim()
+					: '',
+				travelInsurance: fields['Travel Health Insurance']
+					? fields['Travel Health Insurance'].trim()
+					: '',
+				downloadApps: fields['Download Apps']
+					? fields['Download Apps'].trim()
+					: '',
+				quarantineRestrictions: fields['Quarantine Restrictions']
+					? fields['Quarantine Restrictions'].trim()
+					: '',
+				attractions: fields['Tourist Attractions']
+					? fields['Tourist Attractions'].trim()
+					: '',
+				publicTransport: fields['Public Transport']
+					? fields['Public Transport'].trim()
+					: '',
+				dining: fields['Dining and Bars']
+					? fields['Dining and Bars'].trim()
+					: '',
+				landBorders: fields['Land Borders']
+					? fields['Land Borders'].trim()
+					: '',
+			},
+		];
+	}, []);
 
 	let attractions = [];
 	const fetchRecords = async (offset = null) => {
@@ -689,7 +769,7 @@ InternationalPage.getInitialProps = async () => {
 	return {
 		pageData,
 		attractionData,
-		countryData: finalCountryData,
+		covidRestrictionsData: finalCountryData,
 	};
 };
 

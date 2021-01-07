@@ -31,7 +31,7 @@ const CountryCarousel = ({ countries, isMobile }) => {
 		return (
 			<CountryCard
 				key={index}
-				href={`/post-covid19-travelling-to-${country.name
+				href={`/covid-travel-restrictions/${country.name
 					.split(' ')
 					.join('-')
 					.toLowerCase()}`}

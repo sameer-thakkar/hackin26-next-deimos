@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import mapboxgl from 'mapbox-gl';
+import Conditional from '../conditional';
 import StatusText from './statusText';
 import { CHEVRON, CLOSE } from 'Assets/commonSvgs';
 import { Markdown } from './elements';
@@ -8,6 +9,7 @@ import { Markdown } from './elements';
 const StyledContainer = styled.div`
 	a {
 		text-decoration: none;
+		color: #03829d;
 	}
 	a:visited {
 		color: #03829d;
@@ -102,21 +104,6 @@ const StyledContainer = styled.div`
 		margin-right: 12px;
 	}
 
-	#country-info-bullets {
-		margin: 0;
-		font-size: 16px;
-		line-height: 26px;
-		list-style: disc;
-	}
-
-	#country-info-bullets > div > ul > li {
-		margin-bottom: 0px;
-	}
-
-	#country-info-bullets + div {
-		margin: 16px 0;
-	}
-
 	#country-page-link {
 		font-family: 'Avenir', sans-serif;
 		font-style: normal;
@@ -154,6 +141,16 @@ const StyledContainer = styled.div`
 		line-height: 20px;
 	}
 
+	.mapboxgl-ctrl-attrib-inner {
+		a {
+			color: #444;
+
+			&:visited {
+				color: #444;
+			}
+		}
+	}
+
 	@media (max-width: 768px) {
 		#country-info {
 			top: 40%;
@@ -169,16 +166,8 @@ const StyledContainer = styled.div`
 			font-size: 14px !important;
 			line-height: 24px !important;
 		}
-
-		#country-info-bullets > div > ul > li {
-			font-size: 14px !important;
-			line-height: 24px !important;
-		}
-
 		#country-info > div,
-		#country-page-link,
-		#country-govt,
-		#country-visa {
+		#country-page-link {
 			font-size: 14px !important;
 			line-height: 24px !important;
 		}
@@ -193,8 +182,97 @@ const StyledContainer = styled.div`
 	}
 `;
 
+const HighlightsWrapper = styled.div`
+	margin-top: 32px;
+	margin-bottom: 16px;
+	display: grid;
+	grid-template-columns: 204px 204px;
+	grid-template-rows: auto;
+	row-gap: 40px;
+	grid-area: highlights;
+	@media screen and (max-width: 500px) {
+		row-gap: 32px;
+		grid-template-columns: 1fr 1fr;
+	}
+`;
+
+const commonCSS = css`
+	margin-top: 32px;
+	display: grid;
+	grid-template-rows: repeat(2, max-content);
+	row-gap: 12px;
+	h3 {
+		font-family: Graphik, Arial, 'San Fransisco', sans-serif;
+		font-weight: 500;
+		font-size: 16px;
+		line-height: 24px;
+		letter-spacing: 0.55%;
+		color: #444;
+	}
+`;
+
+const TravelRules = styled.div`
+	${commonCSS}
+	ol {
+		list-style: decimal;
+		margin-left: 24px;
+		li {
+			p {
+				margin-bottom: 4px;
+			}
+		}
+	}
+`;
+
+const EntryDetails = styled.div`
+	${commonCSS}
+	p {
+		margin-bottom: 0;
+	}
+`;
+
+const HighlightIcon = styled.div`
+	font-family: Graphik, Arial, 'San Fransisco', sans-serif;
+	font-weight: 500;
+	font-size: 32px;
+	line-height: 32px;
+	letter-spacing: 0.0055em;
+	margin-bottom: 12px;
+`;
+
+const HighlightTitle = styled.div`
+	font-family: Avenir, proxima-nova, Arial, sans-serif;
+	font-weight: normal;
+	font-size: 14px;
+	line-height: 22px;
+`;
+
+const HighlightInfo = styled.div`
+	font-family: Graphik, Arial, 'San Fransisco', sans-serif;
+	font-weight: 500;
+	font-size: 18px;
+	line-height: 26px;
+	letter-spacing: 0.0055em;
+	@media screen and (max-width: 768px) {
+		font-size: 16px;
+		line-height: 24px;
+	}
+`;
+
+const Highlight = ({ icon, title, info }) => {
+	return (
+		<div>
+			<HighlightIcon>{icon}</HighlightIcon>
+			<HighlightTitle>{title}</HighlightTitle>
+			<HighlightInfo>{info}</HighlightInfo>
+		</div>
+	);
+};
+
+// mapboxgl.accessToken =
+// 	'pk.eyJ1IjoiaGVhZG91dC1tYXBzIiwiYSI6ImNrYTVhNndrOTA3ancza2xoYnh6cmFycmwifQ.MdI5qhSaOY5EUXIdWdExAw';
 mapboxgl.accessToken =
-	'pk.eyJ1IjoiaGVhZG91dC1tYXBzIiwiYSI6ImNrYTVhNndrOTA3ancza2xoYnh6cmFycmwifQ.MdI5qhSaOY5EUXIdWdExAw';
+	'pk.eyJ1Ijoiamhuc21sIiwiYSI6ImNraWhrMDJ0YzA4dDcyeW1sYXpsazgzcXgifQ.wwYU47d57UyY0k6PbM5L0w';
 
 let hoveredStateId = null;
 
@@ -207,10 +285,10 @@ class GlobalMap extends Component<any, any> {
 
 	componentDidMount() {
 		const { allCountries } = this.props;
-		const allCountryNames = allCountries.map(country => country.name);
+		const allCountryISO3 = allCountries.map(data => data['iso3']);
 		const map = new mapboxgl.Map({
 			container: this.mapContainer,
-			style: 'mapbox://styles/headout-maps/ckb7o10fw4lvy1jqofc05l6xk',
+			style: 'mapbox://styles/jhnsml/ckjl0rw420gim19pbgah0g1ik',
 			center: [0, 20],
 			zoom: 1,
 			minZoom: 1,
@@ -228,45 +306,36 @@ class GlobalMap extends Component<any, any> {
 		this.setState({ map });
 		map.on('load', async () => {
 			const {
-				lowRiskCountries,
-				mediumRiskCountries,
-				highRiskCountries,
-				extremeRiskCountries,
+				noRestrictions,
+				partialRestrictions,
+				completeRestrictions,
 			} = allCountries
-				.filter(country => country.name)
+				.filter(data => data.name)
 				.reduce(
 					(acc, country) => {
 						switch (country.status) {
-							case 'Travel is Open for Everyone':
+							case 'No Restrictions':
 								return {
 									...acc,
-									lowRiskCountries: [
-										...acc.lowRiskCountries,
-										country.name,
+									noRestrictions: [
+										...acc.noRestrictions,
+										country.iso3,
 									],
 								};
-							case 'Limited International Travel':
+							case 'Partial Restrictions':
 								return {
 									...acc,
-									mediumRiskCountries: [
-										...acc.mediumRiskCountries,
-										country.name,
+									partialRestrictions: [
+										...acc.partialRestrictions,
+										country.iso3,
 									],
 								};
-							case 'Only Domestic Travel is Open':
+							case 'Complete Restrictions':
 								return {
 									...acc,
-									highRiskCountries: [
-										...acc.highRiskCountries,
-										country.name,
-									],
-								};
-							case 'Tourism Activities are Closed':
-								return {
-									...acc,
-									extremeRiskCountries: [
-										...acc.extremeRiskCountries,
-										country.name,
+									completeRestrictions: [
+										...acc.completeRestrictions,
+										country.iso3,
 									],
 								};
 							default:
@@ -274,54 +343,30 @@ class GlobalMap extends Component<any, any> {
 						}
 					},
 					{
-						lowRiskCountries: [],
-						mediumRiskCountries: [],
-						highRiskCountries: [],
-						extremeRiskCountries: [],
+						noRestrictions: [],
+						partialRestrictions: [],
+						completeRestrictions: [],
 					},
 				);
 
 			map.addSource('countries', {
 				type: 'geojson',
-				data: 'countries.geojson',
+				data: '/countries.geojson',
 				generateId: true,
 			});
 
 			map.setFilter(
-				'low-risk-countries',
-				['in', 'admin'].concat(lowRiskCountries),
+				'no-restrictions',
+				['in', 'iso_a3'].concat(noRestrictions),
 			);
-
 			map.setFilter(
-				'medium-risk-countries',
-				['in', 'admin'].concat(mediumRiskCountries),
+				'partial-restrictions',
+				['in', 'iso_a3'].concat(partialRestrictions),
 			);
-
 			map.setFilter(
-				'high-risk-countries',
-				['in', 'admin'].concat(highRiskCountries),
+				'complete-restrictions',
+				['in', 'iso_a3'].concat(completeRestrictions),
 			);
-
-			map.setFilter(
-				'extreme-risk-countries',
-				['in', 'admin'].concat(extremeRiskCountries),
-			);
-
-			map.addLayer({
-				id: 'country-strokes',
-				type: 'line',
-				source: 'countries',
-				layout: {},
-				paint: {
-					'line-color': '#CC7E63',
-					'line-width': [
-						'case',
-						['boolean', ['feature-state', 'hover'], false],
-						2,
-						0,
-					],
-				},
-			});
 
 			map.addLayer({
 				id: 'country-fills',
@@ -334,10 +379,26 @@ class GlobalMap extends Component<any, any> {
 				},
 			});
 
+			map.addLayer({
+				id: 'country-strokes',
+				type: 'line',
+				source: 'countries',
+				layout: {},
+				paint: {
+					'line-color': '#fff',
+					'line-width': [
+						'case',
+						['boolean', ['feature-state', 'hover'], false],
+						1,
+						0,
+					],
+				},
+			});
+
 			map.on('mousemove', 'country-fills', function (e) {
 				if (
 					e.features.length > 0 &&
-					allCountryNames.includes(e.features[0].properties.admin)
+					allCountryISO3.includes(e.features[0].properties['iso_a3'])
 				) {
 					if (hoveredStateId) {
 						map.setFeatureState(
@@ -363,7 +424,7 @@ class GlobalMap extends Component<any, any> {
 				}
 			});
 
-			map.on('mouseleave', 'all-countries', function () {
+			map.on('mouseleave', 'countries', function () {
 				if (hoveredStateId) {
 					map.setFeatureState(
 						{
@@ -378,10 +439,13 @@ class GlobalMap extends Component<any, any> {
 				hoveredStateId = null;
 			});
 
-			map.on('click', 'all-countries', e => {
-				if (allCountryNames.includes(e.features[0].properties.admin)) {
+			map.on('click', 'countries', e => {
+				if (
+					allCountryISO3.includes(e.features[0].properties['iso_a3'])
+				) {
 					let currentCountry = allCountries.find(
-						({ name }) => name === e.features[0].properties.admin,
+						({ iso3 }) =>
+							iso3 === e.features[0].properties['iso_a3'],
 					);
 
 					this.setState({
@@ -410,9 +474,12 @@ class GlobalMap extends Component<any, any> {
 						ref={el => (this.mapContainer = el)}
 						className='mapContainer'
 					/>
+
 					{currentCountry && (
 						<div id='country-info'>
-							<h2 id='country-name'>{currentCountry.name}</h2>
+							<Conditional if={currentCountry.name !== ''}>
+								<h2 id='country-name'>{currentCountry.name}</h2>
+							</Conditional>
 							<div
 								className='country-info-close'
 								onClick={() => {
@@ -433,19 +500,168 @@ class GlobalMap extends Component<any, any> {
 							>
 								{CLOSE}
 							</div>
-							<div id='country-status'>
-								<StatusText text={currentCountry.status} />
-							</div>
-
-							<ul id='country-info-bullets'>
-								<Markdown
-									source={currentCountry.restrictions}
-								/>
-							</ul>
+							<Conditional if={currentCountry.status !== ''}>
+								<div id='country-status'>
+									<StatusText text={currentCountry.status} />
+								</div>
+							</Conditional>
+							<Conditional if={currentCountry.whoCanEnter !== ''}>
+								<EntryDetails>
+									<h3>Who can enter?</h3>
+									<Markdown
+										source={currentCountry.whoCanEnter}
+									/>
+								</EntryDetails>
+							</Conditional>
+							<TravelRules>
+								<h3>Rules for travelers</h3>
+								<ol>
+									<Conditional
+										if={
+											currentCountry.quarantineRules !==
+											''
+										}
+									>
+										<li>
+											<Markdown
+												source={
+													currentCountry.quarantineRules
+												}
+											/>
+										</li>
+									</Conditional>
+									<Conditional
+										if={currentCountry.healthCheckUp !== ''}
+									>
+										<li>
+											<Markdown
+												source={
+													currentCountry.healthCheckUp
+												}
+											/>
+										</li>
+									</Conditional>
+									<Conditional
+										if={
+											currentCountry.freeTextContent !==
+											''
+										}
+									>
+										<li>
+											<Markdown
+												source={
+													currentCountry.freeTextContent
+												}
+											/>
+										</li>
+									</Conditional>
+									<Conditional
+										if={
+											currentCountry.covidCertificate !==
+											''
+										}
+									>
+										<li>
+											<Markdown
+												source={
+													currentCountry.covidCertificate
+												}
+											/>
+										</li>
+									</Conditional>
+									<Conditional
+										if={currentCountry.documents !== ''}
+									>
+										<li>
+											<Markdown
+												source={
+													currentCountry.documents
+												}
+											/>
+										</li>
+									</Conditional>
+									<Conditional
+										if={
+											currentCountry.travelInsurance !==
+											''
+										}
+									>
+										<li>
+											<Markdown
+												source={
+													currentCountry.travelInsurance
+												}
+											/>
+										</li>
+									</Conditional>
+									<Conditional
+										if={currentCountry.downloadApps !== ''}
+									>
+										<li>
+											<Markdown
+												source={
+													currentCountry.downloadApps
+												}
+											/>
+										</li>
+									</Conditional>
+								</ol>
+							</TravelRules>
+							<HighlightsWrapper>
+								<Conditional
+									if={
+										currentCountry.quarantineRestrictions !==
+										''
+									}
+								>
+									<Highlight
+										icon={'🏡'}
+										title={'Quarantine'}
+										info={currentCountry.quarantineRestrictions.replace(
+											' Quarantine',
+											'',
+										)}
+									/>
+								</Conditional>
+								<Conditional
+									if={currentCountry.attractions !== ''}
+								>
+									<Highlight
+										icon={'🏰'}
+										title={'Tourist Attractions'}
+										info={currentCountry.attractions}
+									/>
+								</Conditional>
+								<Conditional
+									if={currentCountry.publicTransport !== ''}
+								>
+									<Highlight
+										icon={'🚌'}
+										title={'Public Transport'}
+										info={currentCountry.publicTransport}
+									/>
+								</Conditional>
+								<Conditional if={currentCountry.dining !== ''}>
+									<Highlight
+										icon={'🍻'}
+										title={'Dining & Bars'}
+										info={currentCountry.dining}
+									/>
+								</Conditional>
+								<Conditional
+									if={currentCountry.landBorders !== ''}
+								>
+									<Highlight
+										icon={'🚧'}
+										title={'Land Borders'}
+										info={currentCountry.landBorders}
+									/>
+								</Conditional>
+							</HighlightsWrapper>
 							<div>
 								<a
 									id='country-page-link'
-									href={`/post-covid19-travelling-to-${currentCountry.name
+									href={`/covid-travel-restrictions/${currentCountry.name
 										.replace(/\s+/g, '-')
 										.toLowerCase()}`}
 									target='_blank'
@@ -468,48 +684,6 @@ class GlobalMap extends Component<any, any> {
 									</span>
 								</a>
 							</div>
-
-							{currentCountry.visa &&
-								currentCountry.visa.match(
-									/\bhttps?:\/\/\S+/gi,
-								) && (
-									<div>
-										For Visa and Passport information,{' '}
-										<a
-											target='_blank'
-											rel='noopener noreferrer'
-											href={
-												currentCountry.visa.match(
-													/\bhttps?:\/\/\S+/gi,
-												)[0]
-											}
-											id='country-visa'
-										>
-											click here.
-										</a>
-									</div>
-								)}
-							{currentCountry.govt &&
-								currentCountry.govt.match(
-									/\bhttps?:\/\/\S+/gi,
-								) && (
-									<div>
-										Refer to{' '}
-										<a
-											target='_blank'
-											rel='noopener noreferrer'
-											href={
-												currentCountry.govt.match(
-													/\bhttps?:\/\/\S+/gi,
-												)[0]
-											}
-											id='country-govt'
-										>
-											Government Website
-										</a>{' '}
-										for more information
-									</div>
-								)}
 						</div>
 					)}
 					<div
@@ -534,10 +708,9 @@ class GlobalMap extends Component<any, any> {
 						`}
 					>
 						<div id='status-text'>
-							<StatusText text='Tourism Activities are Closed' />
-							<StatusText text='Only Domestic Travel is Open' />
-							<StatusText text='Limited International Travel' />
-							<StatusText text='Travel is Open for Everyone' />
+							<StatusText text='Complete Restrictions' />
+							<StatusText text='Partial Restrictions' />
+							<StatusText text='No Restrictions' />
 						</div>
 					</div>
 				</div>
