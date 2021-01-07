@@ -335,7 +335,7 @@ class ProductCardComponentElements extends React.Component {
 				descriptorType: DESCRIPTORS.INSTANT_CONFIRMATION,
 				descriptors,
 			}) || false;
-		const hasDescriptors = hasFreeCancellation || hasInstantConfirmation;
+		const hasDescriptors = hasInstantConfirmation;
 		const cashback = getProductCashback(productCard);
 		const isDescriptorsVariant = //true;
 			experimentVariant === VARIANTS.PRODUCT_CARD_WITH_DESCRIPTORS;

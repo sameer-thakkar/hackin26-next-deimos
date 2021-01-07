@@ -17,23 +17,16 @@ import {
 	REWRITE_NORMALISED_HREF_MAP,
 } from 'Constants/constants';
 import { hasValidPax } from './bookingFlowUtils';
-import {
-	getCategory,
-	getProduct,
-	getUserProfileType,
-	getCity,
-} from './stateUtils';
+import { getUserProfileType } from './stateUtils';
 import { read } from 'Utils/localStoreUtils';
-import { getCategoryId, getCityFromLocationObject } from 'Utils/categoryUtils';
-import { getProductIdFromLocation } from 'Utils/productUtils';
 
 export const getWebPathString = str =>
 	str && replaceNotAlphaNumbericWithHyphen(str.toLowerCase());
 
 export const getSEOLanguageLabel = lang => {
 	const langInLowerCase = lang.toLowerCase();
-	if (langInLowerCase === 'zh-hans') return 'zh-Hans';
-	if (langInLowerCase === 'zh-hant') return 'zh-Hant';
+	if (/zh[-_]hans/.test(langInLowerCase)) return 'zh-Hans';
+	if (/zh[-_]hant/.test(langInLowerCase)) return 'zh-Hant';
 
 	return langInLowerCase;
 };

@@ -186,6 +186,12 @@ class AppElements extends App {
 	componentDidMount() {
 		const { store } = this.props;
 		store.dispatch(fetchUserGeoLocation());
+		const cookies = Cookies.get();
+		const cookieHSID = cookies[COOKIE.SANDBOX_ID];
+		if (cookieHSID) {
+			store.dispatch(setSandboxID({ hsid: cookieHSID }));
+			this.setState({ hsidReady: true });
+		}
 		this.setState({ pageLoaded: true });
 		Router.events.on('routeChangeStart', () => {
 			window.scrollTo({
@@ -587,8 +593,6 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const cookieLang = cookies[COOKIE.CONTENT_LANG];
 	const paramLang = query.lang;
 	const languageFromUrl = getLanguageFromUrl(location);
-	const cookieHSID = cookies[COOKIE.SANDBOX_ID];
-	if (cookieHSID) store.dispatch(setSandboxID({ hsid: cookieHSID }));
 	if (hasValidLanguageCode(languageFromUrl, paramLang)) {
 		store.dispatch(
 			changeLanguage({
