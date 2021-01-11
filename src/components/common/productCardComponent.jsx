@@ -467,7 +467,9 @@ class ProductCardComponentElements extends React.Component {
 												? averageRating.toFixed(1)
 												: strings.CMN_NEW}
 										</LSpan>
-										<StarSvg className='star-svg' />
+										<Conditional if={averageRating}>
+											<StarSvg className='star-svg' />
+										</Conditional>
 									</div>
 									<Conditional
 										if={

@@ -41,7 +41,7 @@ import colors from 'Static/typography/colors';
 const StyledHeading = styled.div`
 	padding: 0 1.6em;
 	margin-bottom: 1.6em;
-	h1 {
+	h2 {
 		font-size: 1.6em;
 		font-family: ${fonts.GRAPHIK};
 		font-weight: ${fonts.FONT_WEIGHT.SEMI_BOLD};

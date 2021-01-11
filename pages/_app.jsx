@@ -474,8 +474,8 @@ class AppElements extends App {
 						key='google-translate'
 						cookies={cookies}
 					>
-						<Conditional if={!pageLoaded}>
-							<PageLoader shouldoverlay={!hsidReady} />
+						<Conditional if={!(pageLoaded && hsidReady)}>
+							<PageLoader shouldOverlay={!hsidReady} />
 						</Conditional>
 						<Notifications key='notifications' />
 						<Conditional if={pageLoaded}>

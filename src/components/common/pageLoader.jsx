@@ -24,6 +24,7 @@ const PageLoader = ({ className, textToDisplay, shouldOverlay = false }) => (
 PageLoader.propTypes = {
 	className: PropTypes.string,
 	textToDisplay: PropTypes.string,
+	shouldOverlay: PropTypes.bool,
 };
 
 export default PageLoader;
