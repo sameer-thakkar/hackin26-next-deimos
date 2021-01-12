@@ -88,7 +88,8 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 		} = this.props;
 		const giftCreditProductLink = `/buy-gift-credits`;
 
-		let productLink = urlSlugs.getIn([getApiString(lang)]);
+		const referrer = document?.referrer;
+		let productLink = referrer || urlSlugs.getIn([getApiString(lang)]);
 		let experienceName = truncateToWord(productName, 34);
 		if (isSelfCreditProduct) {
 			productLink = giftCreditProductLink;
