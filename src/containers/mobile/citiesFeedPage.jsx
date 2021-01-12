@@ -40,7 +40,6 @@ import SearchBox from 'Components/common/searchBox';
 import Heading from 'Components/common/heading';
 import ExpandedCategory from 'Components/mobile/expandedCategory';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import EmergencyBanner from 'Components/common/emergencyBanner';
 import Conditional from 'Components/common/conditional';
 import SafeBanner from 'Components/common/safeBanner';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
@@ -167,19 +166,11 @@ class CitiesPageElements extends React.Component {
 			helmetFunctions,
 			isDigitalExperienceCity,
 			cityCodes,
-			onHideEmergencyBanner,
-			showEmergencyBanner,
 		} = this.props;
 		if (!citiesMap) return null;
 		return (
 			<div className='feed-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
-				<EmergencyBanner
-					isCitiesPage={true}
-					currencyCityCode={cityCode}
-					onHideEmergencyBanner={onHideEmergencyBanner}
-					showEmergencyBanner={showEmergencyBanner}
-				/>
 				<BannerCarousel
 					banners={banners}
 					className='main-page-banner'

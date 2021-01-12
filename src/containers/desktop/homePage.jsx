@@ -27,7 +27,6 @@ import {
 	sendHomePageViewEvent,
 } from 'Utils/homePage';
 import HelmetUtilities from 'Utils/helmetUtils';
-import EmergencyBanner from 'Components/common/emergencyBanner';
 import SafeBanner from 'Components/common/safeBanner';
 import { getExitIntentConfiguration } from 'Utils/analytics';
 
@@ -67,8 +66,6 @@ class HomePage extends React.Component {
 			location,
 			helmetFunctions,
 			setFetchNearbyCities,
-			onHideEmergencyBanner,
-			showEmergencyBanner,
 		} = this.props;
 		const { query } = location;
 		if (inTransition) {
@@ -78,11 +75,6 @@ class HomePage extends React.Component {
 		return (
 			<div className='feed-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
-				<EmergencyBanner
-					isGlobalHomePage={true}
-					onHideEmergencyBanner={onHideEmergencyBanner}
-					showEmergencyBanner={showEmergencyBanner}
-				/>
 				<BannerCarousel
 					bannerParams={`platform=${BANNERS_PLATFORM.DESKTOP}`}
 				/>

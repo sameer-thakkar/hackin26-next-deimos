@@ -1139,21 +1139,6 @@ export const VARIABLE_DESCRIPTORS = {
 	GROUP_SIZE: 'GROUP_SIZE',
 };
 
-export const EMERGENCY_PAGE_LINKS = {
-	en: 'https://www.headout.com/global-travel-reopening-tracker',
-	es: 'https://www.headout.com/global-travel-reopening-tracker',
-	fr:
-		'https://medium.com/headout/%C3%A9pid%C3%A9mie-de-coronavirus-politique-dannulation-595a47a8bb50',
-	it: 'https://www.headout.com/global-travel-reopening-tracker',
-	de:
-		'https://medium.com/headout/coronavirus-ausbruch-stornierungsbedingungen-cec74ac7641b',
-	pt: 'https://www.headout.com/global-travel-reopening-tracker',
-	nl:
-		'https://medium.com/headout/coronavirus-outbreak-cancellation-policy-8fe8e1104b83',
-	'zh-hans':
-		'https://medium.com/headout/coronavirus-outbreak-cancellation-policy-8fe8e1104b83',
-};
-
 export const PROFILE_PAGE_TAB = {
 	BOOKING: 'booking',
 	CREDITS: 'credits',

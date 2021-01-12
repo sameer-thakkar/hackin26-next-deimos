@@ -51,7 +51,6 @@ import { updateUserAttributes } from 'Actions/user';
 import { strings } from 'Constants/strings';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
-import EmergencyBanner from 'Components/common/emergencyBanner';
 import Conditional from 'Components/common/conditional';
 import SafeBanner from 'Components/common/safeBanner';
 import StayHomeGiftBanner from 'Containers/desktop/stayHomeGiftBanner';
@@ -149,19 +148,11 @@ class CitiesPageElements extends React.Component {
 			helmetFunctions,
 			isDigitalExperienceCity,
 			setFetchNearbyCities,
-			onHideEmergencyBanner,
-			showEmergencyBanner,
 		} = this.props;
 		return (
 			<div className='feed-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
 				<div className='feed-page-wrapper'>
-					<EmergencyBanner
-						isCitiesPage={true}
-						currencyCityCode={cityCode}
-						onHideEmergencyBanner={onHideEmergencyBanner}
-						showEmergencyBanner={showEmergencyBanner}
-					/>
 					<BannerCarousel
 						bannerParams={`platform=${BANNERS_PLATFORM.DESKTOP}`}
 					/>

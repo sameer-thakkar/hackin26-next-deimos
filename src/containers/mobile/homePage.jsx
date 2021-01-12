@@ -14,7 +14,6 @@ import Heading from 'Components/common/heading';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import ProductCardGrid from 'Components/mobile/productCardGrid';
 import CategoryCardList from 'Components/mobile/categoryCardList';
-import EmergencyBanner from 'Components/common/emergencyBanner';
 import SafeBanner from 'Components/common/safeBanner';
 /* Utils */
 import {
@@ -95,18 +94,11 @@ class HomePage extends React.Component {
 			categoryMap,
 			bestSellerProductIds,
 			helmetFunctions,
-			onHideEmergencyBanner,
-			showEmergencyBanner,
 		} = this.props;
 		if (!citiesMap) return <PageLoader />;
 		return (
 			<div className='feed-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
-				<EmergencyBanner
-					isGlobalHomePage={true}
-					onHideEmergencyBanner={onHideEmergencyBanner}
-					showEmergencyBanner={showEmergencyBanner}
-				/>
 				<BannerCarousel
 					banners={this.getBanners()}
 					className='main-page-banner'

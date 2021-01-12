@@ -240,12 +240,6 @@ class SvgVariantWrapperElement extends React.Component {
 						host={host}
 						user={user}
 					/>
-					<div className='horizontal-align seats-arrangement'>
-						<div className='display-flex'>
-							{this.seatIcon}
-							<LSpan>{strings.SVG_FLOW_VIEW_DESC}</LSpan>
-						</div>
-					</div>
 				</div>
 				<div className='variant-seat-times-wrapper'>
 					<SvgVariantSlotList

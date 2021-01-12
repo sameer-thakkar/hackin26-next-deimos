@@ -171,7 +171,6 @@ class AppElements extends App {
 		showTimerPopUp: false,
 		pageLoaded: true,
 		fetchNearbyCities: false,
-		showEmergencyBanner: true,
 		hsidReady: false,
 	};
 
@@ -341,12 +340,6 @@ class AppElements extends App {
 		});
 	};
 
-	hideEmergencyBanner = () => {
-		this.setState({
-			showEmergencyBanner: false,
-		});
-	};
-
 	setPaddingForMainContainer = () => {
 		if (isServerfromEnvUtils()) {
 			return;
@@ -390,7 +383,6 @@ class AppElements extends App {
 			showTimerPopUp,
 			pageLoaded,
 			fetchNearbyCities,
-			showEmergencyBanner,
 			hsidReady,
 		} = this.state;
 		const { query, pathname } = location;
@@ -422,11 +414,6 @@ class AppElements extends App {
 			'bilink-generator',
 			location,
 		);
-		const isGlobalHomePage = pathname === '/' || pathname === '/[lang]';
-		const isCityFeedPage = doesCurrentRouteIncludeString(
-			'tours-city',
-			location,
-		);
 		const headerClassDesktop = classNames({
 			'content-main': true,
 			'header-spacing': !(
@@ -437,8 +424,6 @@ class AppElements extends App {
 				isPostCovid19Page ||
 				isSupplyPartnerPage
 			),
-			'extra-spacing':
-				(isGlobalHomePage || isCityFeedPage) && showEmergencyBanner,
 		});
 		const headerClassMobile = classNames({
 			'content-main': true,
@@ -449,8 +434,6 @@ class AppElements extends App {
 				isPostCovid19Page ||
 				isCitySearchPage,
 			'bg-white': isHelpPage,
-			'extra-spacing':
-				(isGlobalHomePage || isCityFeedPage) && showEmergencyBanner,
 		});
 		return (
 			<Provider store={store}>
@@ -512,10 +495,6 @@ class AppElements extends App {
 									setFetchNearbyCities={() =>
 										this.setFetchNearbyCities()
 									}
-									onHideEmergencyBanner={() =>
-										this.hideEmergencyBanner()
-									}
-									showEmergencyBanner={showEmergencyBanner}
 								/>
 							</div>
 						</Conditional>
