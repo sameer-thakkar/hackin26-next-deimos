@@ -15,6 +15,11 @@ import { fetchUserDetails } from 'Thunks/user';
 import { fetchCities } from 'Thunks/city';
 import { fetchSuperCategoriesAll } from 'Thunks/category';
 import { fetchReferralInformation } from 'Thunks/referral';
+import { injectReducers, withReducers } from 'Store/injectReducers';
+import { referralStore } from 'Reducers/referral';
+import { categoryStore } from 'Reducers/category';
+import { productStore } from 'Reducers/product';
+import { productList } from 'Reducers/productList';
 
 const ReferralElements = props => {
 	return PlatformUtils.isDesktop() ? (
@@ -26,6 +31,7 @@ const ReferralElements = props => {
 
 ReferralElements.getInitialProps = async ctx => {
 	const { store, query, req, pathname, asPath } = ctx;
+	injectReducers(store, reducers);
 	const { token, lang = 'en' } = query;
 	const location = {
 		query,
@@ -75,6 +81,13 @@ ReferralElements.getInitialProps = async ctx => {
 			currentUrl,
 		},
 	};
+};
+
+const reducers = {
+	referralStore,
+	categoryStore,
+	productStore,
+	productList,
 };
 
 export default ReferralElements;

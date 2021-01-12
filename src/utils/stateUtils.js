@@ -363,11 +363,12 @@ export const getProductIdListFromState = (state, sortType) => {
 		)
 		.slice(0, 3);
 
-	trendingProductIdsFromAllCitiesDeFlattened.forEach(ids => {
-		trendingProductIdsFromAllCities = trendingProductIdsFromAllCities.concat(
-			ids,
-		);
-	});
+	trendingProductIdsFromAllCitiesDeFlattened &&
+		trendingProductIdsFromAllCitiesDeFlattened.forEach(ids => {
+			trendingProductIdsFromAllCities = trendingProductIdsFromAllCities.concat(
+				ids,
+			);
+		});
 	return trendingProductIdsFromAllCities;
 };
 
