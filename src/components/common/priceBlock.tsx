@@ -24,7 +24,7 @@ export const StyledPriceBlock = styled.div`
 	}
 	.tour-scratch-price {
 		grid-column: 1 / 3;
-		font-family: Avenir;
+		font-family: ${fonts.AVENIR};
 		font-style: normal;
 		font-weight: normal;
 		font-size: 1.2em;
@@ -40,7 +40,7 @@ export const StyledPriceBlock = styled.div`
 `;
 
 export const SavedTag = styled.div`
-	font-family: Avenir;
+	font-family: ${fonts.AVENIR};
 	grid-column: 2 / 3;
 	font-weight: 500;
 	font-size: 1em;
@@ -84,10 +84,12 @@ const PriceBlock = ({
 }) => {
 	if (!listingPrice && hasDf) return null;
 	if (!listingPrice) return <UnavailableTag />;
-	const { originalPrice, finalPrice, currencyCode } = listingPrice || {};
+	const { originalPrice, finalPrice, currencyCode, otherPricesExist } =
+		listingPrice || {};
 	const savings =
 		listingPrice && showSavings ? getSavingsPercent(listingPrice) : -1;
 	const savingsString = getSavingsString(savings, cashback);
+	const scratchPriceAvailable = originalPrice > finalPrice;
 
 	return (
 		<StyledPriceBlock
@@ -97,12 +99,17 @@ const PriceBlock = ({
 		>
 			<meta itemProp='price' content={finalPrice} />
 			<meta itemProp='priceCurrency' content={currencyCode} />
-			{showScratchPrice && originalPrice > finalPrice ? (
+			<Conditional if={otherPricesExist || scratchPriceAvailable}>
 				<span className='tour-scratch-price'>
 					{prefix ? strings.CMN_FROM + ' ' : ''}
-					<Price currencyCode={currencyCode} amount={originalPrice} />
+					<Conditional if={showScratchPrice && scratchPriceAvailable}>
+						<Price
+							currencyCode={currencyCode}
+							amount={originalPrice}
+						/>
+					</Conditional>
 				</span>
-			) : null}
+			</Conditional>
 			<Price
 				className='tour-price'
 				currencyCode={currencyCode}

@@ -107,8 +107,6 @@ const ProductContent = styled.div`
 		'tour-name tour-name'
 		${({ hasDescriptors }) =>
 			hasDescriptors ? `'tour-descriptors tour-descriptors'` : ''}
-		${({ hasL3Booster }) =>
-			hasL3Booster ? `'tour-l3booster tour-l3booster'` : ''}
 		'tour-price tour-price';
 `;
 
@@ -200,18 +198,6 @@ const Reviews = styled.div`
 	line-height: 1;
 `;
 
-const L3Booster = styled.div`
-	grid-area: tour-l3booster;
-	font-family: ${fonts.AVENIR};
-	font-style: normal;
-	font-weight: 500;
-	font-size: 1.2em;
-	line-height: 1;
-	margin-top: 0.2em;
-	text-transform: capitalize;
-	color: ${colors.OCEAN_BLUE};
-`;
-
 const PriceContainer = styled.div`
 	margin-top: 0.8em;
 	grid-area: tour-price;
@@ -224,14 +210,7 @@ const Descriptors = styled.div`
 	align-items: flex-start;
 	grid-row-gap: 0.6em;
 	margin: 0.6em 0;
-	${({ hasL3Booster }) =>
-		hasL3Booster
-			? `
-		
-	`
-			: `
-		margin-bottom: 0.1em;
-	`}
+	margin-bottom: 0.1em;
 `;
 
 const Descriptor = styled.div`
@@ -308,7 +287,6 @@ class ProductCardComponentElements extends React.Component {
 			cancellationPolicy,
 			allTags,
 			minDuration,
-			promotionLabel,
 			productURL,
 			discountedFuturesListingPrice,
 			descriptors,
@@ -335,10 +313,11 @@ class ProductCardComponentElements extends React.Component {
 				descriptorType: DESCRIPTORS.INSTANT_CONFIRMATION,
 				descriptors,
 			}) || false;
-		const hasDescriptors = hasInstantConfirmation;
 		const cashback = getProductCashback(productCard);
-		const isDescriptorsVariant = //true;
+		const isDescriptorsVariant =
 			experimentVariant === VARIANTS.PRODUCT_CARD_WITH_DESCRIPTORS;
+		const hasDescriptors =
+			!!listingPrice && isDescriptorsVariant && hasInstantConfirmation;
 		return (
 			<ProductCard
 				className={`product-card-wrap ${className}`}
@@ -384,10 +363,7 @@ class ProductCardComponentElements extends React.Component {
 							layout={amp ? 'responsive' : null}
 						/>
 					</ProductImage>
-					<ProductContent
-						hasDescriptors={hasDescriptors}
-						hasL3Booster={promotionLabel}
-					>
+					<ProductContent hasDescriptors={hasDescriptors}>
 						<Conditional if={isDescriptorsVariant}>
 							<L2Booster>
 								<LSpan className='block'>
@@ -429,7 +405,7 @@ class ProductCardComponentElements extends React.Component {
 						<Conditional
 							if={hasDescriptors && isDescriptorsVariant}
 						>
-							<Descriptors hasL3Booster={promotionLabel}>
+							<Descriptors>
 								<Conditional if={hasInstantConfirmation}>
 									<Descriptor key={'instant-confirmation'}>
 										<InstantConfirmationSvg />
@@ -439,15 +415,6 @@ class ProductCardComponentElements extends React.Component {
 									</Descriptor>
 								</Conditional>
 							</Descriptors>
-						</Conditional>
-
-						<Conditional if={promotionLabel}>
-							<L3Booster>
-								{truncateWithEllipsis({
-									text: promotionLabel?.toLowerCase() || '',
-									limit: fullWidthCard ? 50 : 30,
-								})}
-							</L3Booster>
 						</Conditional>
 						<ProductRatingContainer
 							className='product-review-wrapper'

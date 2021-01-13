@@ -16,7 +16,7 @@ const CancellationRibbon = styled.div`
 	font-family: ${fonts.GRAPHIK};
 	font-style: normal;
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-	line-height: 1;
+	line-height: 1.4;
 	${({ isProductPage }) =>
 		isProductPage
 			? `
@@ -25,14 +25,11 @@ const CancellationRibbon = styled.div`
 	`
 			: `
 		font-size: 1.2em;
-		padding: 0.3333em 0.66666em;
+		padding: 0.33333333em 0.66666666em;
 	`}
 	border-radius: 0.2em;
 	color: ${colors.GREY['44']};
 	z-index: 10;
-	@media (max-width: 768px) {
-		line-height: 1em;
-	}
 `;
 
 const FreeCancellationRibbon = ({
