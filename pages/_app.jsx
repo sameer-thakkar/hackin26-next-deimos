@@ -266,7 +266,10 @@ class AppElements extends App {
 			});
 		});
 		Router.events.on('routeChangeComplete', () =>
-			this.setState({ pageLoaded: true }),
+			this.setState({
+				pageLoaded: true,
+				searchBarDropdownStatus: SEARCH_LOCATION.NONE,
+			}),
 		);
 		this.setCustomDimension();
 	}
