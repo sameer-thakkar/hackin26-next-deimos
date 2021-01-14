@@ -80,6 +80,14 @@ const CategoryPage = props => {
 				cityCode,
 				searchType: 'collections',
 			};
+			if (
+				recentlyViewedCategoryObj &&
+				!recentlyViewedCategoryObj.pageAsPath
+			) {
+				recentlyViewedCategoryObj.pageAsPath = urlSlugs.get(
+					lang ? lang.toUpperCase() : 'EN',
+				);
+			}
 			saveEntitiesToLocalStorage({
 				key: RECENTLY_VIEWED_ENTITIES,
 				value: recentlyViewedCategoryObj,
