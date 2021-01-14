@@ -1043,6 +1043,7 @@ export const EN = {
 		SHOW_MORE: 'Show More',
 		WORLD_COLLECTION: 'World Wide Collections',
 		WORLD_EXPERIENCES: 'World Wide Experiences',
+		SHOWING_RESULTS: 'Showing results for',
 	},
 	// Browser not supported popup
 	NOT_SUPPORTED_POPUP: {

@@ -543,6 +543,8 @@ class HeaderElements extends React.Component {
 			languageCode,
 			currenciesMap,
 			setFetchNearbyCities,
+			handleSearchBarDropdown,
+			searchBarDropdownStatus,
 		} = this.props;
 		const currency =
 			currencyCode ||
@@ -578,6 +580,12 @@ class HeaderElements extends React.Component {
 								location={location}
 								query={query}
 								lang={paramLang}
+								searchBarDropdownStatus={
+									searchBarDropdownStatus
+								}
+								handleSearchBarDropdown={
+									handleSearchBarDropdown
+								}
 								setFetchNearbyCities={setFetchNearbyCities}
 							/>
 						</Conditional>
@@ -710,6 +718,8 @@ HeaderElements.propTypes = {
 	host: PropTypes.string.isRequired,
 	showDownloadHeadoutApp: PropTypes.bool.isRequired,
 	showSearch: PropTypes.bool.isRequired,
+	handleSearchBarDropdown: PropTypes.func.isRequired,
+	searchBarDropdownStatus: PropTypes.string.isRequired,
 };
 
 const mapStateToProps = (state, ownProps) => {

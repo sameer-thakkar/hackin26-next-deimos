@@ -984,6 +984,7 @@ export const JA = {
 		SHOW_MORE: '続きを読む',
 		WORLD_COLLECTION: '世界中のクラクション',
 		WORLD_EXPERIENCES: 'グローバル体验',
+		SHOWING_RESULTS: 'Showing results for',
 	},
 	// Browser not supported popup
 	NOT_SUPPORTED_POPUP: {

@@ -24,7 +24,13 @@ export const fetchSearchResults = ({
 	isWorldWideSearch = false,
 }) => (dispatch, getState) => {
 	dispatch(
-		requestSearchResults({ query, cityCode, nextPageUrl, productOnly }),
+		requestSearchResults({
+			query,
+			cityCode,
+			nextPageUrl,
+			productOnly,
+			isWorldWideSearch,
+		}),
 	);
 	const getCityNameQuery = code =>
 		code ? `&city=${code.toLowerCase()}` : '';

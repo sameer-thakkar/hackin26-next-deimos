@@ -30,6 +30,8 @@ const CommonHeader = props => {
 		router: { query, pathname, asPath },
 		currentPage,
 		setFetchNearbyCities,
+		handleSearchBarDropdown,
+		searchBarDropdownStatus,
 	} = props;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const desktopHeader = !shouldHideDesktopHeader({
@@ -40,6 +42,8 @@ const CommonHeader = props => {
 			key='desktop-header'
 			location={location}
 			setFetchNearbyCities={setFetchNearbyCities}
+			searchBarDropdownStatus={searchBarDropdownStatus}
+			handleSearchBarDropdown={handleSearchBarDropdown}
 		/>
 	);
 	const mobileHeader = (

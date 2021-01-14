@@ -1058,6 +1058,7 @@ export const NL = {
 		SHOW_MORE: 'Laat meer zien',
 		WORLD_COLLECTION: 'Wereldwijde Collecties',
 		WORLD_EXPERIENCES: 'Wereldwijde Ervaringen',
+		SHOWING_RESULTS: 'Showing results for',
 	},
 	// Browser not supported popup
 	NOT_SUPPORTED_POPUP: {

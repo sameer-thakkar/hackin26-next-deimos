@@ -262,10 +262,13 @@ class UniversalSelectorElements extends React.Component {
 		onCitySelected: PropTypes.func.isRequired,
 		shallNotTransit: PropTypes.bool,
 		location: PropTypes.object.isRequired,
+		handleSearchBarDropdown: PropTypes.func.isRequired,
+		searchBarDropdownStatus: PropTypes.string.isRequired,
 	};
+
 	state = {
 		universalInputValue: '',
-		isUniversalSearchInputFocused: false,
+		isUniversalSearchInputFocused: true,
 		isFetchingCityResults: false,
 		isFetchingCollectionsResults: false,
 		isFetchingExperiencesResults: false,
@@ -297,7 +300,14 @@ class UniversalSelectorElements extends React.Component {
 							citySearchIndex
 								.search(
 									universalInputValue,
-									getAlgoliaIndexSetting(['displayName', 'country.displayName', 'timeZone' ], 1),
+									getAlgoliaIndexSetting(
+										[
+											'displayName',
+											'country.displayName',
+											'timeZone',
+										],
+										1,
+									),
 								)
 								.then(({ hits }) => {
 									this.setState({
@@ -337,21 +347,28 @@ class UniversalSelectorElements extends React.Component {
 	};
 
 	handleCitySearchFocus = () => {
-		const {setFetchNearbyCities} = this.props;
-		this.setState({ isUniversalSearchInputFocused: true });
-		if(setFetchNearbyCities){
+		const {
+			setFetchNearbyCities,
+			handleSearchBarDropdown,
+			searchLocation,
+		} = this.props;
+		this.setState({
+			isUniversalSearchInputFocused: true,
+		});
+		handleSearchBarDropdown(searchLocation);
+		if (setFetchNearbyCities) {
 			setFetchNearbyCities();
 		}
 	};
 
-	handleCloseByCities= () => {
-		const {setFetchNearbyCities} = this.props;
-		if(setFetchNearbyCities){
+	handleCloseByCities = () => {
+		const { setFetchNearbyCities } = this.props;
+		if (setFetchNearbyCities) {
 			setFetchNearbyCities();
 		}
 	};
 
-	handleClickOutside = () => {
+	handleClickOutside = e => {
 		this.setState({
 			isUniversalSearchInputFocused: false,
 		});
@@ -368,9 +385,7 @@ class UniversalSelectorElements extends React.Component {
 			cityDisplayName = currentCity.get('displayName');
 		}
 		const { universalInputValue } = this.state;
-		if (
-			target.charCode === 13
-		) {
+		if (target.charCode === 13) {
 			const searchPageUrl = `${
 				lang ? `/${lang}` : ''
 			}/search?q=${universalInputValue}&c=${getWebPathString(
@@ -618,7 +633,8 @@ class UniversalSelectorElements extends React.Component {
 			lang,
 			closeByCityCodes,
 			citiesMap,
-			currentCity
+			currentCity,
+			searchBarDropdownStatus,
 		} = this.props;
 		let cityDisplayName = '';
 		if (currentCity) {
@@ -690,7 +706,12 @@ class UniversalSelectorElements extends React.Component {
 						</span>
 					</SearchContainer>
 				</Conditional>
-				<Conditional if={isUniversalSearchInputFocused}>
+				<Conditional
+					if={
+						searchBarDropdownStatus === searchLocation &&
+						isUniversalSearchInputFocused
+					}
+				>
 					<UniversalSearchResultsDropdown
 						className={citySearchDropdownClass}
 					>

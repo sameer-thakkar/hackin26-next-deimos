@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
+
 /* Components/Containers */
 import UniversalSearch from './universalSearch';
 import Conditional from './conditional';
@@ -26,6 +27,8 @@ class UniversalSearchStrip extends React.Component {
 		host: PropTypes.string.isRequired,
 		showCitiesList: PropTypes.bool.isRequired,
 		showSearch: PropTypes.bool.isRequired,
+		handleSearchBarDropdown: PropTypes.func.isRequired,
+		searchBarDropdownStatus: PropTypes.string.isRequired,
 	};
 
 	static defaultProps = {
@@ -40,16 +43,6 @@ class UniversalSearchStrip extends React.Component {
 		}
 	};
 
-	onSearchClick = () => {
-		if (this.onSubmit) {
-			this.onSubmit();
-		}
-	};
-
-	registerOnSubmit = onSubmit => {
-		this.onSubmit = onSubmit;
-	};
-
 	render() {
 		const {
 			lang,
@@ -57,7 +50,9 @@ class UniversalSearchStrip extends React.Component {
 			searchLocation,
 			shallNotTransit,
 			showCitiesList,
-			setFetchNearbyCities
+			setFetchNearbyCities,
+			handleSearchBarDropdown,
+			searchBarDropdownStatus,
 		} = this.props;
 		const universalSearchStripClassName = classNames({
 			'universal-search-strip': true,
@@ -76,6 +71,12 @@ class UniversalSearchStrip extends React.Component {
 								searchLocation={searchLocation}
 								{...algoliaSearchIndexes}
 								setFetchNearbyCities={setFetchNearbyCities}
+								searchBarDropdownStatus={
+									searchBarDropdownStatus
+								}
+								handleSearchBarDropdown={
+									handleSearchBarDropdown
+								}
 							/>
 						</Conditional>
 					</div>

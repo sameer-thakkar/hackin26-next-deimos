@@ -11,7 +11,6 @@ import withRedux from 'next-redux-wrapper';
 import { useAmp } from 'next/amp';
 import { Provider } from 'react-redux';
 import { fromJS } from 'immutable';
-import { TIME } from 'Constants/constants';
 import Error from './_error';
 /* Redux Store/Thunks */
 import { setServerPageStatus } from 'Actions/serverStatus';
@@ -93,6 +92,8 @@ import {
 	CURRENCY_CODES,
 	PAGE_TYPE,
 	QUERY_PARAM,
+	SEARCH_LOCATION,
+	TIME,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 /* Context */
@@ -172,6 +173,7 @@ class AppElements extends App {
 		pageLoaded: true,
 		fetchNearbyCities: false,
 		hsidReady: false,
+		searchBarDropdownStatus: SEARCH_LOCATION.NONE,
 	};
 
 	onHSIDReady({ hsid }) {
@@ -340,6 +342,12 @@ class AppElements extends App {
 		});
 	};
 
+	handleSearchBarDropdown = val => {
+		this.setState({
+			searchBarDropdownStatus: val,
+		});
+	};
+
 	setPaddingForMainContainer = () => {
 		if (isServerfromEnvUtils()) {
 			return;
@@ -384,6 +392,7 @@ class AppElements extends App {
 			pageLoaded,
 			fetchNearbyCities,
 			hsidReady,
+			searchBarDropdownStatus,
 		} = this.state;
 		const { query, pathname } = location;
 		const { lang = 'en' } = query;
@@ -467,6 +476,12 @@ class AppElements extends App {
 								setFetchNearbyCities={() =>
 									this.setFetchNearbyCities()
 								}
+								searchBarDropdownStatus={
+									searchBarDropdownStatus
+								}
+								handleSearchBarDropdown={
+									this.handleSearchBarDropdown
+								}
 							/>
 						</Conditional>
 						<Conditional
@@ -494,6 +509,12 @@ class AppElements extends App {
 									deviceType={deviceType}
 									setFetchNearbyCities={() =>
 										this.setFetchNearbyCities()
+									}
+									searchBarDropdownStatus={
+										searchBarDropdownStatus
+									}
+									handleSearchBarDropdown={
+										this.handleSearchBarDropdown
 									}
 								/>
 							</div>

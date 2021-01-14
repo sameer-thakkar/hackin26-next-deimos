@@ -950,6 +950,7 @@ export const ZH_HANS = {
 		SHOW_MORE: '显示更多',
 		WORLD_COLLECTION: '世界范围内的收集',
 		WORLD_EXPERIENCES: '全球体验',
+		SHOWING_RESULTS: 'Showing results for',
 	},
 	// Browser not supported popup
 	NOT_SUPPORTED_POPUP: {

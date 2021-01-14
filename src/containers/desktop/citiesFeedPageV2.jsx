@@ -70,6 +70,8 @@ class CitiesPageElements extends React.Component {
 		sendUserAttributes: PropTypes.func.isRequired,
 		cookies: PropTypes.object,
 		host: PropTypes.string.isRequired,
+		handleSearchBarDropdown: PropTypes.func.isRequired,
+		searchBarDropdownStatus: PropTypes.string.isRequired,
 	};
 
 	componentDidMount() {
@@ -148,6 +150,8 @@ class CitiesPageElements extends React.Component {
 			helmetFunctions,
 			isDigitalExperienceCity,
 			setFetchNearbyCities,
+			handleSearchBarDropdown,
+			searchBarDropdownStatus,
 		} = this.props;
 		return (
 			<div className='feed-wrapper'>
@@ -165,6 +169,8 @@ class CitiesPageElements extends React.Component {
 						query={query}
 						lang={lang}
 						setFetchNearbyCities={setFetchNearbyCities}
+						searchBarDropdownStatus={searchBarDropdownStatus}
+						handleSearchBarDropdown={handleSearchBarDropdown}
 					/>
 					<Conditional if={!isDigitalExperienceCity}>
 						<div className='core-column-container'>

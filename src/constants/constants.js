@@ -827,6 +827,7 @@ export const SEARCH_LOCATION = {
 	TOP: 'top',
 	MID: 'mid',
 	TAB: 'tab',
+	NONE: 'none',
 };
 
 export const SEARCH_EVENT = {

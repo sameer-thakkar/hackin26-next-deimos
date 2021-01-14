@@ -1,4 +1,5 @@
 import React from 'react';
+import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import SearchCardGrid from 'Components/desktop/searchCardGrid';
@@ -20,8 +21,30 @@ import {
 } from 'Utils/searchListPage';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { NotfoundSvg } from 'Assets/svg/alert';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import Conditional from 'Components/common/conditional';
+import fonts from 'Static/typography/fonts';
+import colors from 'Static/typography/colors';
 
-class SearchListPageElements extends React.PureComponent {
+const SearchedQueryHeading = styled.div`
+	display: flex;
+	flex-direction: row;
+	width: 120em;
+	margin: 2.4em auto 0 auto;
+	h2 {
+		font-size: 2.4em;
+		font-family: ${fonts.GRAPHIK};
+		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+		color: ${colors.GREY['88']};
+		line-height: 1.3333333333em;
+
+		&.bold-text {
+			color: ${colors.GREY['44']};
+		}
+	}
+`;
+
+class SearchListPageElements extends React.Component {
 	static propTypes = {
 		query: PropTypes.string,
 		cityCode: PropTypes.string,
@@ -207,6 +230,7 @@ class SearchListPageElements extends React.PureComponent {
 			isFetchingWorldWideResults,
 			cityCode,
 			helmetFunctions,
+			query,
 		} = this.props;
 		if (
 			!haveSearchResultsLoaded({
@@ -222,6 +246,12 @@ class SearchListPageElements extends React.PureComponent {
 		return (
 			<div className='search-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
+				<Conditional if={query}>
+					<SearchedQueryHeading>
+						<LH2>{strings.SEARCH_LIST_PAGE.SHOWING_RESULTS}</LH2>
+						<LH2 className='bold-text'>&nbsp;{query}</LH2>
+					</SearchedQueryHeading>
+				</Conditional>
 				{hasSearchResults(cityBasedSearchResults) && cityCode
 					? this.getProductAndCollectionSection(
 							cityBasedSearchResults,

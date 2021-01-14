@@ -936,6 +936,7 @@ export const ZH_HANT = {
 		SHOW_MORE: '顯示更多',
 		WORLD_COLLECTION: '世界範圍内的收集',
 		WORLD_EXPERIENCES: '全球體驗',
+		SHOWING_RESULTS: 'Showing results for',
 	},
 	// Browser not supported popup
 	NOT_SUPPORTED_POPUP: {

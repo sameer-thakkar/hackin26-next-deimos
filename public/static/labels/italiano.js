@@ -1058,6 +1058,7 @@ export const IT = {
 		SHOW_MORE: 'Mostra di più',
 		WORLD_COLLECTION: 'Collezioni per tutto il mondo',
 		WORLD_EXPERIENCES: 'Esperienze in tutto il mondo',
+		SHOWING_RESULTS: 'Risultati per',
 	},
 	// Browser not supported popup
 	NOT_SUPPORTED_POPUP: {

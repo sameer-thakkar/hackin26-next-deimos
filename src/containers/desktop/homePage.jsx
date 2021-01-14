@@ -44,6 +44,7 @@ class HomePage extends React.Component {
 		user: PropTypes.object,
 		cookies: PropTypes.object.isRequired,
 		host: PropTypes.string.isRequired,
+		handleSearchBarDropdown: PropTypes.func.isRequired,
 	};
 
 	componentDidMount() {
@@ -66,6 +67,8 @@ class HomePage extends React.Component {
 			location,
 			helmetFunctions,
 			setFetchNearbyCities,
+			handleSearchBarDropdown,
+			searchBarDropdownStatus,
 		} = this.props;
 		const { query } = location;
 		if (inTransition) {
@@ -86,6 +89,8 @@ class HomePage extends React.Component {
 					query={query}
 					lang={lang}
 					setFetchNearbyCities={setFetchNearbyCities}
+					searchBarDropdownStatus={searchBarDropdownStatus}
+					handleSearchBarDropdown={handleSearchBarDropdown}
 				/>
 				<div className='core-column-container'>
 					<SafeBanner

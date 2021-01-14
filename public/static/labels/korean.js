@@ -1016,6 +1016,7 @@ export const KO = {
 		SHOW_MORE: '더 보기',
 		WORLD_COLLECTION: '전세계 콜렉션',
 		WORLD_EXPERIENCES: '전세계 상품',
+		SHOWING_RESULTS: 'Showing results for',
 	},
 	// Browser not supported popup
 	NOT_SUPPORTED_POPUP: {
