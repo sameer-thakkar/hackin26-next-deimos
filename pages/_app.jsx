@@ -260,7 +260,10 @@ class AppElements extends App {
 				left: 0,
 				behavior: 'smooth',
 			});
-			this.setState({ pageLoaded: false });
+			this.setState({
+				pageLoaded: false,
+				searchBarDropdownStatus: SEARCH_LOCATION.NONE,
+			});
 		});
 		Router.events.on('routeChangeComplete', () =>
 			this.setState({ pageLoaded: true }),
