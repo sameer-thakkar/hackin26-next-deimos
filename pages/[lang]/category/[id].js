@@ -75,7 +75,7 @@ const CategoryPage = props => {
 			const { id, cityCode, displayName, urlSlugs } = category;
 			const recentlyViewedCategoryObj = {
 				id,
-				pageAsPath: urlSlugs.get(lang ? lang.toUpperCase() : 'EN'),
+				pageAsPath: urlSlugs[lang ? lang.toUpperCase() : 'EN'],
 				displayName,
 				cityCode,
 				searchType: 'collections',
