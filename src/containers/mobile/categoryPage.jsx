@@ -375,16 +375,18 @@ class CategoryPageElements extends React.Component {
 							/>
 						)}
 					</div>
-					<div className='bottom-wrapper hidden-div'>
-						{metaDataContent ? (
-							<div className='collection-content-wrapper'>
-								<DangerousHTML
-									html={metaDataContent}
-									className='collection-content'
-								/>
-							</div>
-						) : null}
-					</div>
+					<Conditional if={!slices}>
+						<div className='bottom-wrapper hidden-div'>
+							{metaDataContent ? (
+								<div className='collection-content-wrapper'>
+									<DangerousHTML
+										html={metaDataContent}
+										className='collection-content'
+									/>
+								</div>
+							) : null}
+						</div>
+					</Conditional>
 					<FAB
 						clickCallback={this.showFilter}
 						ampClickUrl={categoryUrl}

@@ -151,8 +151,8 @@ const ProductTitle = styled.h3`
 	font-style: normal;
 	font-weight: 500;
 	color: ${colors.GREY[44]};
-	font-size: 1.6em !important;
-	line-height: 1.25 !important;
+	font-size: 1.6em;
+	line-height: 1.25;
 `;
 
 const ProductRatingContainer = styled.div`
