@@ -22,7 +22,9 @@ const EmbedScript = ({
 		}
 		script.async = !(scriptAsync === false);
 		document.body.appendChild(script);
-		if (typeof callback !== 'undefined') callback();
+		script.onload = () => {
+			if (typeof callback !== 'undefined') callback();
+		};
 		return script;
 	}
 	const typeText = type ? `type="${type}"` : '';

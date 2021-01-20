@@ -66,6 +66,7 @@ import {
 	getLastVisitedCategoryName,
 	setCustomDimensions,
 } from 'Utils/analytics';
+import { isSignedIn } from 'Utils/userUtils';
 import { ErrorCode } from 'Server/errors';
 /* Components/Containers */
 import { GoogleTranslate } from 'Components/common/googleTranslate';
@@ -121,6 +122,10 @@ const DiscountedFuturesModal = dynamic(
 );
 const SafetyDetailsModal = dynamic(
 	() => import('Containers/common/safetyDetailsModal'),
+	{ ssr: false },
+);
+const GoogleOneTapSignin = dynamic(
+	() => import('Containers/common/googleOneTapSignin'),
 	{ ssr: false },
 );
 const SmartLook = dynamic(() => import('Components/common/smartLook'));
@@ -472,6 +477,9 @@ class AppElements extends App {
 						key='google-translate'
 						cookies={cookies}
 					>
+						<Conditional if={!isSignedIn(fromJS(cookies))}>
+							<GoogleOneTapSignin />
+						</Conditional>
 						<Conditional if={!(pageLoaded && hsidReady)}>
 							<PageLoader shouldOverlay={!hsidReady} />
 						</Conditional>
@@ -754,6 +762,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	// which happens via url slug
 	const lang = paramLang || cookieLang || 'en';
 	const localizedStrings = await getLocalizationLabels({ lang });
+
 	return {
 		pageProps,
 		cookies,

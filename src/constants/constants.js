@@ -750,6 +750,12 @@ export const LOGIN_TYPE = {
 	EMAIL: 'email',
 };
 
+export const LOGIN_RECIPES = {
+	GOOGLE_ONE_TAP_SIGNIN: 'GOOGLE_ONE_TAP_SIGNIN',
+};
+
+export const GOOGLE_ONE_TAP_SCRIPT = 'https://accounts.google.com/gsi/client';
+
 export const GOOGLE_AUTH_CLIENT_ID =
 	'519261007287-b6lj2ppf2r8gk8cnd7bt23d8t1jkro11.apps.googleusercontent.com';
 
