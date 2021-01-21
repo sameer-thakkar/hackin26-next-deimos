@@ -586,7 +586,7 @@ export const CURRENCY_CODES = [
 	'USD',
 ];
 
-export const ACTIVE_LANGUAGE_CODES = [
+export const SEO_INDEXABLE_LANGUAGE_CODES = [
 	'en',
 	'fr',
 	'de',
@@ -594,10 +594,18 @@ export const ACTIVE_LANGUAGE_CODES = [
 	'es',
 	'pt',
 	'nl',
+];
+
+export const SEO_NON_INDEXABLE_LANGUAGE_CODES = [
 	'ja',
 	'ko',
 	'zh-hans',
 	'zh-hant',
+];
+
+export const ACTIVE_LANGUAGE_CODES = [
+	...SEO_INDEXABLE_LANGUAGE_CODES,
+	...SEO_NON_INDEXABLE_LANGUAGE_CODES,
 ];
 
 export const DISNEY_SHOWS_PRODUCT_IDS = [2832, 3023];

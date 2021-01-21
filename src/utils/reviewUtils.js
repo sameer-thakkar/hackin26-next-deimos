@@ -37,7 +37,9 @@ export const isNoIndex = ({ product, reviews, paramLang }) => {
 	if (!reviews) return true;
 	if (paramLang && paramLang.toUpperCase() !== 'EN') return true;
 	if (getReviewsCount(reviews) < 15) return true;
-	return product.get('noIndex');
+	return (
+		product.get('noIndex')
+	);
 };
 
 export const getSiteMapMetaData = (product, reviews) => {

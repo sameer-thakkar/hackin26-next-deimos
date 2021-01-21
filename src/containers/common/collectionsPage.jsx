@@ -23,8 +23,8 @@ import { fetchCities } from 'Thunks/city';
 import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
 import { changePage } from 'Actions/page';
 import {
-	ACTIVE_LANGUAGE_CODES,
 	PAGE_TYPE,
+	SEO_INDEXABLE_LANGUAGE_CODES,
 	SEO_META_DESC,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -176,7 +176,7 @@ const fetchData = ({ store, params }) => {
 };
 
 const getMetaTags = ({ params }) => {
-	const tags = ACTIVE_LANGUAGE_CODES.map(lang => {
+	const tags = SEO_INDEXABLE_LANGUAGE_CODES.map(lang => {
 		return {
 			rel: 'alternate',
 			hreflang: getSEOLanguageLabel(lang),

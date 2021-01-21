@@ -173,7 +173,7 @@ CityPage.getInitialProps = async ({
 			canonicalUrl: getCanonicalUrl({ store, params: query }),
 			metaDescription: getMetaDescription({ store }),
 			metaTags: getMetaTags({ params: query, store }),
-			currentUrl,
+			currentUrl
 		},
 	};
 };

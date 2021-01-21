@@ -95,6 +95,7 @@ import {
 	QUERY_PARAM,
 	SEARCH_LOCATION,
 	TIME,
+	SEO_NON_INDEXABLE_LANGUAGE_CODES
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 /* Context */
@@ -235,9 +236,9 @@ class AppElements extends App {
 						const nakedDomain =
 							domainParts.length > 2
 								? location.hostname
-										.split('.')
-										.slice(1)
-										.join('.')
+									.split('.')
+									.slice(1)
+									.join('.')
 								: location.hostname;
 
 						setCookie(null, COOKIE.SANDBOX_ID, hsid, {
@@ -371,8 +372,8 @@ class AppElements extends App {
 			mobileHeaderHeight +
 			(checkTimerBannerStrip()
 				? getHeightForContainerInPixels(
-						getNodeFromClassName('timer-banner'),
-				  )
+					getNodeFromClassName('timer-banner'),
+				)
 				: 0)
 		}px`;
 	};
@@ -763,8 +764,12 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const lang = paramLang || cookieLang || 'en';
 	const localizedStrings = await getLocalizationLabels({ lang });
 
+
+	const isNoIndexPage = (pageProps && pageProps.helmetFunctions && pageProps.helmetFunctions.isNoIndex) || SEO_NON_INDEXABLE_LANGUAGE_CODES.includes(lang)
+	const transformedPageProps = Object.assign({ },{...pageProps, helmetFunctions: {...pageProps.helmetFunctions, isNoIndex: isNoIndexPage}})
+
 	return {
-		pageProps,
+		pageProps: transformedPageProps,
 		cookies,
 		currentPage: getCurrentPage(store.getState()),
 		isServer,

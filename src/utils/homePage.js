@@ -11,10 +11,10 @@ import {
 } from './stateUtils';
 import { getBaseUrl, getSEOLanguageLabel } from './urlUtils';
 import {
-	ACTIVE_LANGUAGE_CODES,
 	BANNER_NON_CITY_KEY,
 	BANNERS_PLATFORM,
 	PAGE_TYPE,
+	SEO_INDEXABLE_LANGUAGE_CODES,
 	SORT_TYPE,
 } from 'Constants/constants';
 import { changePage } from 'Actions/page';
@@ -27,7 +27,7 @@ import { getWhitelistedCategoryUrl } from './categoryUtils';
 import { strings } from 'Constants/strings';
 
 export const getMetaTags = () => {
-	const tags = ACTIVE_LANGUAGE_CODES.map(lang => {
+	const tags = SEO_INDEXABLE_LANGUAGE_CODES.map(lang => {
 		return {
 			rel: 'alternate',
 			hreflang: getSEOLanguageLabel(lang),

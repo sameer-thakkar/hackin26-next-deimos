@@ -3,7 +3,7 @@ import { getCitiesMap, getHost } from './stateUtils';
 import { fetchCities } from 'Thunks/city';
 import { renderError } from 'Server/errors';
 import { redirectTo } from './redirectUtils';
-import { ACTIVE_LANGUAGE_CODES } from 'Constants/constants';
+import { SEO_INDEXABLE_LANGUAGE_CODES } from 'Constants/constants';
 import { getWhitelistedCategoryUrl } from './categoryUtils';
 import { strings } from 'Constants/strings';
 
@@ -67,7 +67,7 @@ const prePush = ({ store, params }) =>
 	});
 
 const getMetaTags = ({ store }) => {
-	const tags = ACTIVE_LANGUAGE_CODES.map(lang => {
+	const tags = SEO_INDEXABLE_LANGUAGE_CODES.map(lang => {
 		return {
 			rel: 'alternate',
 			hreflang: getSEOLanguageLabel(lang),

@@ -7,7 +7,7 @@ import {
 	FLEXIBLE_START_TIME,
 	PRODUCT_TAG_TYPE,
 	PROFILE_TYPE,
-	SAFETY_DETAILS_TYPE,
+	SAFETY_DETAILS_TYPE, SEO_NON_INDEXABLE_LANGUAGE_CODES,
 	TOUR_TYPE,
 	VARIABLE_DESCRIPTORS,
 } from 'Constants/constants';
@@ -24,7 +24,7 @@ import { getPriceProfile } from './bookingUtils';
 import { getPaxPriceDetails, getPriceTag } from './pricingUtils';
 import { getExtraChargesList } from './breakupUtils';
 import { isAffiliate } from './conciergeUtils';
-import { getApiString, getBaseUrl, getSEOLanguageLabel } from './urlUtils';
+import { getApiString, getBaseUrl, getSEOLanguageLabel, getWebPathString } from './urlUtils';
 
 export const getCashbackAmount = product => {
 	const { listingPrice } = product;
@@ -92,7 +92,10 @@ export const getAlternateURL = ({
 export const isNoIndex = ({ product, paramLang = 'en' }) => {
 	if (!product) return false;
 	const { supportedLanguages, noIndex } = product;
-	if (noIndex === true) return true;
+	if (
+		noIndex === true
+	)
+		return true;
 	if (supportedLanguages.contains(getApiString(paramLang))) {
 		return false;
 	}
@@ -516,7 +519,7 @@ export const getProductMetaTags = ({ product, isAmp = false }) => {
 	];
 
 	tags = tags.concat(
-		supportedLanguages
+		supportedLanguages.filter((lang)=>!SEO_NON_INDEXABLE_LANGUAGE_CODES.includes(getWebPathString(lang)))
 			.map(
 				lang =>
 					`<link rel="alternate" hreflang="${getSEOLanguageLabel(
