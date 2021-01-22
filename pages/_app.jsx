@@ -550,19 +550,23 @@ class AppElements extends App {
 							/>
 						</Conditional>
 						<FacebookSDK key='fb-sdk' />
+
 						<HasOffers key='has-offers' />
-						<WhyHeadoutStrip key='whyHeadoutStrip' />
-						<Conditional
-							if={this.shouldShowBreadcrumbs() && pageLoaded}
-						>
-							<BreadCrumbs
-								params={query}
-								location={location}
-								currentPage={currentPage}
-							/>
+						<Conditional if={pageLoaded}>
+							<WhyHeadoutStrip key='whyHeadoutStrip' />
+							<Conditional
+								if={this.shouldShowBreadcrumbs()}
+							>
+								<BreadCrumbs
+									params={query}
+									location={location}
+									currentPage={currentPage}
+								/>
+							</Conditional>
+							<Footer />
 						</Conditional>
 						<SmartLook cookies={fromJS(cookies)} />
-						<Footer />
+
 						<ServiceWorker key='service-worker' />
 						<Conditional if={!isBiLinkGeneratorPage}>
 							<TimeUrgencyBanner
