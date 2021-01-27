@@ -53,6 +53,8 @@ export const EN = {
 	CPTF_NOON: 'Afternoon',
 	CPTF_EVE: 'Evening',
 	CPTF_NIGHT: 'Night',
+	TIME_ONWARDS: '{0} onwards',
+	FROM_TO_TIME: '{0} to {1}',
 
 	// Mobile Sticky Footer, image - https://imgur.com/jgvZWiO.jpg
 	STICKY_FOOTER: {

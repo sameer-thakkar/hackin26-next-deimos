@@ -1,11 +1,13 @@
 @import 'common';
 
-@date-width: 3.4em;
-@date-margin: 0.3em;
+@date-width: 3em;
+@date-margin: 0.175em;
 
 .month-view {
 	overflow: auto;
+	cursor: pointer;
 	width: (@date-width + (2 * @date-margin)) * 7;
+
 	.week-day,
 	.month-view-day {
 		display: inline-block;
@@ -24,10 +26,12 @@
 
 	.month-view-day {
 		cursor: pointer;
+
 		&.prev,
 		&.next {
 			opacity: 0.6;
 		}
+
 		&.highlighted {
 			border-radius: 50%;
 			background: @pink;

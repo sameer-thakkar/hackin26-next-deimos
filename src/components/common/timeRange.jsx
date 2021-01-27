@@ -2,51 +2,44 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { formatTime } from 'Utils/dateUtils';
 import { CheckMarkSvg } from 'Assets/svg/tourListPage';
+import { strings } from 'Constants/strings';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 
-class TimeRange extends React.Component {
-	static propTypes = {
-		timeRange: PropTypes.object.isRequired,
-		isChecked: PropTypes.bool.isRequired,
-		onClick: PropTypes.func.isRequired,
-	};
+const TimeRange = ({ timeRange, onClick, isChecked }) => {
+	const { from, to, name } = timeRange;
+	const timeRangeText = to
+		? strings.formatString(
+				strings.FROM_TO_TIME,
+				formatTime(from),
+				formatTime(to),
+		  )
+		: strings.formatString(strings.TIME_ONWARDS, formatTime(from));
 
-	constructor(props) {
-		super(props);
-	}
-
-	getTimeRangeText() {
-		const { from, to } = this.props.timeRange;
-		if (to) {
-			return `${formatTime(from)} to ${formatTime(to)}`;
-		}
-		// else
-		return `${formatTime(from)} onwards`;
-	}
-
-	render() {
-		const { name } = this.props.timeRange;
-		return (
-			<div className='time-range' onClick={this.props.onClick}>
-				<div
-					className={`time-range-checkbox ${
-						this.props.isChecked ? 'checked' : ''
-					}`}
-				>
-					<CheckMarkSvg />
+	return (
+		<div className='time-range' onClick={onClick}>
+			<div
+				className={`time-range-checkbox ${isChecked ? 'checked' : ''}`}
+			>
+				<CheckMarkSvg />
+			</div>
+			<div className='time-range-info'>
+				<div className='time-range-name'>
+					<LSpan>{name}</LSpan>
 				</div>
-				<div className='time-range-info'>
-					<div className='time-range-name'>
-						<span>{name}</span>
-					</div>
-					<div className='time-range-desc'>
-						<div className='time-range-text'>
-							<span>{this.getTimeRangeText()}</span>
-						</div>
+				<div className='time-range-desc'>
+					<div className='time-range-text'>
+						<LSpan>{timeRangeText}</LSpan>
 					</div>
 				</div>
 			</div>
-		);
-	}
-}
+		</div>
+	);
+};
+
+TimeRange.propTypes = {
+	timeRange: PropTypes.object.isRequired,
+	isChecked: PropTypes.bool.isRequired,
+	onClick: PropTypes.func.isRequired,
+};
 
 export default TimeRange;

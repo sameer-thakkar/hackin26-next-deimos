@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import moment from 'moment-timezone';
 import { format } from 'Utils/dateUtils';
 import MonthView from './monthView';
 import {
@@ -49,7 +50,8 @@ class DateFilter extends React.PureComponent {
 		this.setState({ currentDate: nextMonthStart });
 	};
 
-	getCurrentMonthText = () => format(this.state.currentDate, 'mmmm yyyy');
+	getCurrentMonthText = () =>
+		moment(this.state.currentDate)?.format('MMMM YYYY') || '';
 
 	isPrevMonthEnabled = () => {
 		const firstDate = this.props.startDate;

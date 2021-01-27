@@ -7,11 +7,11 @@ const ProductPageDescriptors = ({ product, cookies }) => (
 	<div className='product-page-descriptors'>
 		{getDescriptorList(product, cookies)
 			.filter(x => x)
-			.map((item, i) => (
+			.map(item => (
 				<TourDescriptor
 					icon={item.icon}
 					label={item.label}
-					key={'descriptor'.concat(i)}
+					key={item.label}
 				/>
 			))}
 	</div>

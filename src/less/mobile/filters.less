@@ -3,13 +3,16 @@
 .results-head {
 	padding: 2.5em 1.6em 1em;
 	display: flex;
+
 	.results-text {
 		font-size: 1.6em;
 		line-height: 1.25em;
 		flex: 1;
 	}
+
 	.results-sort {
 		order: 2;
+
 		span {
 			font-size: 1.6em;
 			line-height: 1.25em;
@@ -18,6 +21,7 @@
 			vertical-align: bottom;
 			font-weight: 600;
 		}
+
 		svg {
 			stroke: @blue;
 			fill: @blue;
@@ -41,15 +45,18 @@
 	height: 100%;
 	position: relative;
 	padding-bottom: 3em;
+
 	.filters-wrapper {
 		height: 100%;
 		overflow-y: auto;
 		-webkit-overflow-scrolling: touch;
 		padding: 2em 2em 0;
+
 		.filters-header {
 			text-align: right;
 			border: 0;
 			padding: 0;
+
 			.filters-reset {
 				flex: 1;
 			}
@@ -62,6 +69,7 @@
 	left: 5px;
 	right: 5px;
 	bottom: 5px;
+
 	.filter-apply {
 		-webkit-backdrop-filter: blur(15px);
 		backdrop-filter: blur(15px);
@@ -92,29 +100,35 @@
 
 .sort-orders {
 	padding: 0 1em;
+
 	.sort-orders-item {
 		margin-top: 2.5em;
+
 		svg {
 			width: 1.8em;
 			height: 1.8em;
 			display: inline-block;
 			margin-right: 1.5em;
 			fill: @charcoal;
+
 			&.star-svg {
 				fill: none;
 				stroke: @charcoal;
 				stroke-width: 20px;
 			}
+
 			&.flipped-svg {
 				transform: rotate3d(0.5, 0, 0, 180deg);
 			}
 		}
+
 		span {
 			font-size: 1.6em;
 			line-height: 1.25em;
 			vertical-align: top;
 			display: inline-block;
 		}
+
 		.sort-radio {
 			float: right;
 			width: 1.6em;
@@ -122,16 +136,20 @@
 			border: solid 1px @charcoal;
 			border-radius: 50%;
 		}
+
 		&.highlighted {
 			color: @pink;
 			font-weight: 500;
+
 			svg {
 				fill: red;
+
 				&.star-svg {
 					fill: none;
 					stroke: @pink;
 				}
 			}
+
 			.sort-radio {
 				border: 4px solid @pink;
 			}
@@ -141,35 +159,39 @@
 
 .price-filter {
 	margin-top: 2.5em;
+
 	.input-range__track--background {
 		padding: 1rem 0;
-		background: linear-gradient(
-			to bottom,
-			white 50%,
-			#e7e7e7 50%,
-			#e7e7e7 65%,
-			white 65%,
-			white 100%
-		);
+		background: linear-gradient(to bottom,
+		white 50%,
+		#e7e7e7 50%,
+		#e7e7e7 65%,
+		white 65%,
+		white 100%);
 		margin-top: -0.5rem;
 	}
+
 	.input-range__slider {
 		background: @pink;
 		margin-top: -1.15rem;
 		height: 2rem;
 		width: 2rem;
 	}
+
 	.price-filter-input {
 		margin-top: 3em;
+
 		.editable-price {
 			font-size: 0;
 			padding: 0.4rem 0.8rem;
+
 			.editable-price-currency,
 			.editable-price-input {
 				font-size: 1.4rem;
 			}
 		}
 	}
+
 	.price-range-picker {
 		display: none;
 	}
@@ -177,8 +199,10 @@
 
 .date-filter {
 	margin-top: 2.5em;
+
 	.month-view {
 		width: 100%;
+
 		.week-day,
 		.month-view-day {
 			margin-left: ~'calc(50% * (1/7) - 17px)';
@@ -189,30 +213,37 @@
 
 .time-filter {
 	margin-top: 0.5em;
+
 	.time-range {
 		padding: 2em 1em 0;
+
 		.time-range-checkbox {
 			order: 2;
 			width: 1.6em;
 			height: 1.6em;
 			border-radius: 2px;
+
 			svg {
 				width: 1.1em;
 				height: 1.1em;
 			}
 		}
+
 		.time-range-info {
 			margin: 0;
+
 			.time-range-name {
 				span {
 					font-size: 1.6em;
 				}
 			}
+
 			.time-range-desc {
 				svg {
 					width: 1.6em;
 					height: 1.6em;
 				}
+
 				.time-range-text {
 					span {
 						font-size: 1.2em;
