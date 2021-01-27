@@ -95,7 +95,7 @@ import {
 	QUERY_PARAM,
 	SEARCH_LOCATION,
 	TIME,
-	SEO_NON_INDEXABLE_LANGUAGE_CODES
+	SEO_NON_INDEXABLE_LANGUAGE_CODES,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 /* Context */
@@ -227,19 +227,13 @@ class AppElements extends App {
 
 				try {
 					const { hsid } = JSON.parse(e.data);
+					const { hostname } = location;
 					if (hsid) {
-						const domainParts = location.hostname.split('.');
-						// only works on already naked domains and one subdomain level deep domains.
-						// also doesn't work on .co.uk type domains.
-						// to accurately determine we'd need an exhaustive check for all TLDs
-						// not supporting those use cases
+						const domainParts = hostname.split('.');
 						const nakedDomain =
-							domainParts.length > 2
-								? location.hostname
-									.split('.')
-									.slice(1)
-									.join('.')
-								: location.hostname;
+							domainParts.length === 2
+								? hostname
+								: hostname.split('.').slice(1).join('.');
 
 						setCookie(null, COOKIE.SANDBOX_ID, hsid, {
 							domain: nakedDomain,
@@ -252,7 +246,8 @@ class AppElements extends App {
 					}
 				} catch (e) {
 					// eslint-disable-next-line no-console
-					// console.error(e);
+					console.error(e);
+					this.onHSIDReady({ hsid: null });
 				}
 			},
 			true,
@@ -372,8 +367,8 @@ class AppElements extends App {
 			mobileHeaderHeight +
 			(checkTimerBannerStrip()
 				? getHeightForContainerInPixels(
-					getNodeFromClassName('timer-banner'),
-				)
+						getNodeFromClassName('timer-banner'),
+				  )
 				: 0)
 		}px`;
 	};
@@ -554,9 +549,7 @@ class AppElements extends App {
 						<HasOffers key='has-offers' />
 						<Conditional if={pageLoaded}>
 							<WhyHeadoutStrip key='whyHeadoutStrip' />
-							<Conditional
-								if={this.shouldShowBreadcrumbs()}
-							>
+							<Conditional if={this.shouldShowBreadcrumbs()}>
 								<BreadCrumbs
 									params={query}
 									location={location}
@@ -768,9 +761,21 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const lang = paramLang || cookieLang || 'en';
 	const localizedStrings = await getLocalizationLabels({ lang });
 
-
-	const isNoIndexPage = (pageProps && pageProps.helmetFunctions && pageProps.helmetFunctions.isNoIndex) || SEO_NON_INDEXABLE_LANGUAGE_CODES.includes(lang)
-	const transformedPageProps = Object.assign({ },{...pageProps, helmetFunctions: {...pageProps.helmetFunctions, isNoIndex: isNoIndexPage}})
+	const isNoIndexPage =
+		(pageProps &&
+			pageProps.helmetFunctions &&
+			pageProps.helmetFunctions.isNoIndex) ||
+		SEO_NON_INDEXABLE_LANGUAGE_CODES.includes(lang);
+	const transformedPageProps = Object.assign(
+		{},
+		{
+			...pageProps,
+			helmetFunctions: {
+				...pageProps.helmetFunctions,
+				isNoIndex: isNoIndexPage,
+			},
+		},
+	);
 
 	return {
 		pageProps: transformedPageProps,
