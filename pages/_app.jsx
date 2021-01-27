@@ -241,9 +241,9 @@ class AppElements extends App {
 							httpOnly: false,
 							maxAge: TIME.SECONDS_IN_YEARS,
 						});
-
-						this.onHSIDReady({ hsid });
 					}
+
+					this.onHSIDReady({ hsid: hsid || null });
 				} catch (e) {
 					// eslint-disable-next-line no-console
 					console.error(e);
