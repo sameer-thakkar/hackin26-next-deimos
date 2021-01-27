@@ -16,7 +16,11 @@ import {
 	getCurrentUrl,
 	getLocationObjectFromRouter,
 } from 'Utils/urlUtils';
-import { getCitiesMap, getHost } from 'Utils/stateUtils';
+import {
+	getCitiesMap,
+	getDiscoverableCityCodes,
+	getHost,
+} from 'Utils/stateUtils';
 import { getSanitizedCityName } from 'Utils/gen';
 import {
 	getCanonicalUrl,
@@ -164,7 +168,7 @@ CityPage.getInitialProps = async ({
 			),
 		]);
 	}
-
+	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
 	return {
 		params: query,
 		cityCode,
@@ -173,7 +177,8 @@ CityPage.getInitialProps = async ({
 			canonicalUrl: getCanonicalUrl({ store, params: query }),
 			metaDescription: getMetaDescription({ store }),
 			metaTags: getMetaTags({ params: query, store }),
-			currentUrl
+			currentUrl,
+			isNoIndex: !discoverableCityCodes.includes(currentCityCode),
 		},
 	};
 };

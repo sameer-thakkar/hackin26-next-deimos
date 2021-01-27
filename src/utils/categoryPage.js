@@ -73,6 +73,8 @@ export const getAmpUrl = pageInfo => {
 };
 
 export const isNoIndex = pageInfo => {
+	const { isCityDiscoverable } = pageInfo;
+	if (!isCityDiscoverable) return true;
 	const category = getCategoryfromCategoryUtils(pageInfo);
 	const { params } = pageInfo;
 	return isNoIndexfromCategoryUtils({ category, paramLang: params.lang });

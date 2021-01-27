@@ -17,6 +17,7 @@ import {
 import {
 	getCategory as getCategoryfromStateUtils,
 	getCitiesMap,
+	getDiscoverableCityCodes,
 } from 'Utils/stateUtils';
 import {
 	getCurrentUrl,
@@ -142,7 +143,14 @@ CategoryPage.getInitialProps = async ({
 		location,
 		params,
 	});
-	let indexingInfo = isNoIndex({ store, params: query, location });
+	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
+	const isCityDiscoverable = discoverableCityCodes.includes(currentCityCode);
+	let indexingInfo = isNoIndex({
+		store,
+		params: query,
+		location,
+		isCityDiscoverable,
+	});
 	if (categoryId) {
 		if (PlatformUtils.isDesktop()) {
 			await store.dispatch(
@@ -168,6 +176,7 @@ CategoryPage.getInitialProps = async ({
 			store,
 			params: query,
 			location,
+			isCityDiscoverable,
 		});
 		if (PlatformUtils.isDesktop()) {
 			await Promise.all([

@@ -26,7 +26,11 @@ import {
 	isAmpUrl,
 	isNumericProductId,
 } from 'Utils/urlUtils';
-import { getProduct, getSlots } from 'Utils/stateUtils';
+import {
+	getDiscoverableCityCodes,
+	getProduct,
+	getSlots,
+} from 'Utils/stateUtils';
 import fetch from 'Utils/fetchWrapper';
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
@@ -199,10 +203,11 @@ ProductPageElements.getInitialProps = async ctx => {
 	const getMetaDescription = ({ store, params }) =>
 		getProductMetaDescription(getProduct(store.getState(), params.id));
 
-	const isNoIndex = ({ store, params }) =>
+	const isNoIndex = ({ store, params, isCityDiscoverable }) =>
 		isNoIndexfromProductUtils({
 			product: getProduct(store.getState(), params.id),
 			paramLang: params.lang,
+			isCityDiscoverable,
 		});
 
 	const getMetaTags = ({ store, params, isAmp }) =>
@@ -210,12 +215,11 @@ ProductPageElements.getInitialProps = async ctx => {
 			product: getProduct(store.getState(), params.id),
 			isAmp,
 		});
-
-	const getMetaScript = ({ store, params }) => {
-		const state = store.getState();
+	const state = store.getState();
+	const currentCityCode = state.getIn(['city', 'currentCityCode']);
+	const getMetaScript = ({ params }) => {
 		const product = getProduct(state, params.id);
 		const slots = getSlots(state, params.id);
-		const currentCityCode = state.getIn(['city', 'currentCityCode']);
 		const currentCity = state.getIn(['city', 'citiesMap', currentCityCode]);
 		if (!product || !currentCity) {
 			return null;
@@ -228,6 +232,8 @@ ProductPageElements.getInitialProps = async ctx => {
 		});
 	};
 
+	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
+	const isCityDiscoverable = discoverableCityCodes.includes(currentCityCode);
 	return {
 		id,
 		lang: lang || 'en',
@@ -239,7 +245,7 @@ ProductPageElements.getInitialProps = async ctx => {
 			canonicalUrl: getExperienceUrl({ store, params: query }),
 			metaDescription: getMetaDescription({ store, params: query }),
 			metaTagString: getMetaTags({ store, params: query, isAmp }),
-			isNoIndex: isNoIndex({ store, params: query }),
+			isNoIndex: isNoIndex({ store, params: query, isCityDiscoverable }),
 			ampUrl: getExperienceUrl({ store, params: query, isAmp: true }),
 			scripts: getMetaScript({ store, params: query }),
 			currentUrl,
