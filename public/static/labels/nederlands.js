@@ -1097,7 +1097,7 @@ export const NL = {
 	// Checkout Page
 	CHECKOUT_PAGE: {
 		SUBSCRIBE_CHECKBOX:
-			'Houd me op de hoogte van de nieuwste exclusieve aanbiedingen van {0}',
+			'Krijg exclusieve toegang tot insider-only deals, gepersonaliseerde aanbiedingen en updates van {0}. Je kunt je uitschrijven wanneer je maar wilt.',
 		SELECT_PAYMENT_OPTION: 'Selecciona tu opción de pago',
 	},
 	// Don't change the keyNames as API provides that

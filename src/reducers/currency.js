@@ -27,13 +27,11 @@ export const currencies = (
 		}
 		case ActionTypes.RECEIVE_CURRENCIES: {
 			const { currenciesList, dataSource } = action;
-			const currenciesMap = currenciesList
-				? currenciesList.reduce(
-						(result, item) =>
-							result.set(item.code, new Currency(item)),
-						Map(),
-				  ) // eslint-disable-line
-				: new Map({});
+			const currenciesMap =
+				currenciesList?.reduce(
+					(result, item) => result.set(item.code, new Currency(item)),
+					Map(),
+				) || new Map({});
 			return state
 				.set('isFetching', !(dataSource === DATA_SOURCE_TYPE.API))
 				.set('currenciesMap', currenciesMap);

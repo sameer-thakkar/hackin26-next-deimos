@@ -1084,7 +1084,7 @@ export const EN = {
 	// Checkout Page
 	CHECKOUT_PAGE: {
 		SUBSCRIBE_CHECKBOX:
-			'Keep me up to date with all the latest exclusive offers from {0}',
+			'Get exclusive access to insider-only deals, personalised offers and updates from {0}. Unsubscribe anytime.',
 		SELECT_PAYMENT_OPTION: 'Select your payment option',
 	},
 	// Don't change the keyNames as API provides that

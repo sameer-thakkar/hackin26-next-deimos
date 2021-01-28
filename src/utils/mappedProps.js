@@ -31,6 +31,7 @@ import {
 	getCurrentCity,
 	getCurrentCurrency,
 	getCustomPaymentFieldValues,
+	getGeolocationCurrency,
 	getHost,
 	getIsFetchingOrderStatusConfirmation,
 	getOrderStatusConfirmation,
@@ -301,6 +302,7 @@ export const mapStateToProps = (state, ownProps) => {
 	const host = getHost(state);
 	const isBot = isBotfromStateUtils(state);
 	const userGeoLocation = getUserGeoLocation(state);
+	const geolocationCurrency = getGeolocationCurrency(state);
 	const selectedSeatsValidationDetails = getSelectedSeatsValidationDetails(
 		state,
 	);
@@ -355,6 +357,7 @@ export const mapStateToProps = (state, ownProps) => {
 		productTags,
 		isDigitalExperienceProduct,
 		isSingleVariantDiscountedFuture,
+		geolocationCurrency,
 	};
 };
 

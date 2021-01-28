@@ -1074,7 +1074,7 @@ export const DE = {
 	// Checkout Page
 	CHECKOUT_PAGE: {
 		SUBSCRIBE_CHECKBOX:
-			'Ich möchte über aktuelle exklusive Angebote von {0} informiert werden.',
+			'Erhalten Sie exklusiven Zugang zu Insider-Deals, personalisierten Angeboten und Updates von {0}. Jederzeit abbestellbar.',
 		SELECT_PAYMENT_OPTION: 'Zahlungsmethode',
 	},
 	// Don't change the keyNames as API provides that

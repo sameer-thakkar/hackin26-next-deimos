@@ -1096,7 +1096,7 @@ export const ES = {
 	// Checkout Page
 	CHECKOUT_PAGE: {
 		SUBSCRIBE_CHECKBOX:
-			'Por favor, quiero estar informado de las últimas ofertas exclusivas de {0}',
+			'Obtén acceso a descuentos exclusivos, ofertas especiales y las últimas novedades de {0}. Cancela tu suscripción en cualquier momento.',
 		SELECT_PAYMENT_OPTION: 'Selecciona tu opción de pago',
 	},
 	// Don't change the keyNames as API provides that

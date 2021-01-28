@@ -105,6 +105,7 @@ export class ProductMainCheckout extends React.Component {
 		productTags: PropTypes.array,
 		isSelfCreditProduct: PropTypes.bool,
 		isGiftCreditProduct: PropTypes.bool,
+		geolocationCurrency: PropTypes.string,
 	};
 
 	state = {
@@ -117,8 +118,9 @@ export class ProductMainCheckout extends React.Component {
 	};
 
 	componentDidMount() {
-		const { pricing, paymentMethodsInfo } = this.props;
+		const { pricing, paymentMethodsInfo, geolocationCurrency } = this.props;
 		const { paymentMethod } = this.state;
+		let isEUCountry = false;
 		this.flowType = getFlowType(pricing);
 		const analyticsFlowType = getAnalyticsFlowType(pricing);
 		trackPageView({
@@ -131,10 +133,17 @@ export class ProductMainCheckout extends React.Component {
 					paymentMethodsInfo[0]?.paymentMethod || PAYMENT_METHOD.CARD,
 			});
 		}
+		if (geolocationCurrency) {
+			isEUCountry =
+				geolocationCurrency === 'EUR' || geolocationCurrency === 'GBP';
+		}
+		this.setState(
+			{ userSubscribed: !isEUCountry },
+			this.setUserSubscriptionStatus,
+		);
 		if (this.flowType === BOOKING_FLOW_TYPE.SEATMAP) {
 			return;
 		}
-		this.setUserSubscriptionStatusInDataLayer();
 		window.addEventListener('popstate', e => {
 			// If dropoff, show survey
 			if (
@@ -182,14 +191,19 @@ export class ProductMainCheckout extends React.Component {
 			{
 				userSubscribed: !this.state.userSubscribed,
 			},
-			this.setUserSubscriptionStatusInDataLayer,
+			this.setUserSubscriptionStatus,
 		);
 	};
 
-	setUserSubscriptionStatusInDataLayer = () => {
+	setUserSubscriptionStatus = () => {
+		const { userSubscribed } = this.state;
 		sendVariableToDataLayer({
 			name: 'userSubscribed',
-			value: this.state.userSubscribed,
+			value: userSubscribed,
+		});
+		trackEvent({
+			eventName: 'User Subscribed',
+			Subscribed: userSubscribed,
 		});
 	};
 
