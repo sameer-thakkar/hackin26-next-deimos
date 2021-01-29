@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Star from './star';
-import { StartIcon } from 'Constants/svg';
+import { StartIcon } from 'Constants/descriptorSvg';
 
 export default class Rating extends React.Component {
 	static propTypes = {

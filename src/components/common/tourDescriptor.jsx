@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import EmbedSvg from './embedSVG';
 import LSpan from './localizedTags/localizedSpan';
-import { descriptorSvg } from 'Constants/svg';
+import { descriptorSvg } from 'Constants/descriptorSvg';
 import Conditional from 'Components/common/conditional';
 
 const TourDescriptor = ({ icon, label, onClick, isMobile = true }) => {
