@@ -96,6 +96,7 @@ import {
 	SEARCH_LOCATION,
 	TIME,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
+	EVENTS,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 /* Context */
@@ -104,6 +105,7 @@ import AlgoliaSearchContextProvider, {
 } from 'Contexts/algoliaSearchContext';
 import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
+import { waitForEventWithTimeout } from 'Utils/eventUtils';
 
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
@@ -183,10 +185,12 @@ class AppElements extends App {
 	};
 
 	onHSIDReady({ hsid }) {
-		const { store } = this.props;
-		const state = store.getState();
-		store.dispatch(setSandboxID({ hsid }));
-		this.setCustomDimension(state);
+		if (hsid) {
+			const { store } = this.props;
+			const state = store.getState();
+			store.dispatch(setSandboxID({ hsid }));
+			this.setCustomDimension(state);
+		}
 		this.setState({ hsidReady: true });
 	}
 
@@ -216,42 +220,50 @@ class AppElements extends App {
 			QUERY_PARAM.CURRENCY_CODE,
 			QUERY_PARAM.LANGUAGE_CODE,
 		]);
+		const onMessageRecieved = e => {
+			const { origin, data } = e;
+			if (origin !== process.env.NEXT_PUBLIC_BASE_URL) {
+				return;
+			}
 
-		window.addEventListener(
-			'message',
-			e => {
-				const { origin } = e;
-				if (origin !== process.env.NEXT_PUBLIC_BASE_URL) {
-					return;
+			try {
+				const { hsid } =
+					typeof data === 'object' ? data : JSON.parse(data);
+				const { hostname } = location;
+				if (hsid) {
+					const domainParts = hostname.split('.');
+					const nakedDomain =
+						domainParts.length === 2
+							? hostname
+							: hostname.split('.').slice(1).join('.');
+
+					setCookie(null, COOKIE.SANDBOX_ID, hsid, {
+						domain: nakedDomain,
+						path: '/',
+						httpOnly: false,
+						maxAge: TIME.SECONDS_IN_YEARS,
+					});
 				}
 
-				try {
-					const { hsid } = JSON.parse(e.data);
-					const { hostname } = location;
-					if (hsid) {
-						const domainParts = hostname.split('.');
-						const nakedDomain =
-							domainParts.length === 2
-								? hostname
-								: hostname.split('.').slice(1).join('.');
+				this.onHSIDReady({ hsid: hsid || null });
+			} catch (e) {
+				this.onHSIDReady({ hsid: null });
+			}
+		};
+		const onMessageTimeout = () => {
+			this.onHSIDReady({ hsid: null });
+		};
+		// the correct hsid-provider data will be a stringified JSON and will have hsid
+		// all other message events will be invalidated by this Fn.
+		const validateMessage = ({ data = {} }) =>
+			typeof data !== 'object' && JSON.parse(data)?.hsid;
 
-						setCookie(null, COOKIE.SANDBOX_ID, hsid, {
-							domain: nakedDomain,
-							path: '/',
-							httpOnly: false,
-							maxAge: TIME.SECONDS_IN_YEARS,
-						});
-					}
-
-					this.onHSIDReady({ hsid: hsid || null });
-				} catch (e) {
-					// eslint-disable-next-line no-console
-					console.error(e);
-					this.onHSIDReady({ hsid: null });
-				}
-			},
-			true,
-		);
+		waitForEventWithTimeout({
+			emitter: window,
+			eventName: EVENTS.WINDOW.MESSAGE,
+			timeout: 5000,
+			validatorFn: validateMessage,
+		}).then(onMessageRecieved, onMessageTimeout);
 	}
 
 	componentDidUpdate() {

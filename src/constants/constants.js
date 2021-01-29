@@ -205,6 +205,12 @@ export const DEVICE_TYPE = {
 	COMMON: 'COMMON',
 };
 
+export const EVENTS = {
+	WINDOW: {
+		MESSAGE: 'message',
+	},
+};
+
 export const GA_DEVICE_DIMENSION = {
 	DESKTOP: 'DESKTOP',
 	MOBILE: 'MIDAS',
