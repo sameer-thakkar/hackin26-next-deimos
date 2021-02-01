@@ -927,7 +927,7 @@ export const HELP_PAGE = {
 	},
 	LISTICLES: [
 		{
-			HEADING: 'Booking',
+			HEADING: 'Booking Details',
 			OPTIONS: [
 				{
 					NAME: 'Experience duration & start time',
@@ -945,11 +945,6 @@ export const HELP_PAGE = {
 						'https://headout.kb.help/1-booking-details/meeting-point-pick-up-directions/',
 				},
 				{
-					NAME: 'Meeting point information',
-					SRC:
-						'https://headout.kb.help/1-booking-details/meeting-point-information/',
-				},
-				{
 					NAME: 'Instant confirmation',
 					SRC:
 						'https://headout.kb.help/1-booking-details/instant-confirmation/',
@@ -958,6 +953,11 @@ export const HELP_PAGE = {
 					NAME: 'Mobile & Print Tickets',
 					SRC:
 						'https://headout.kb.help/1-booking-details/mobile-print-tickets/',
+				},
+				{
+					NAME: 'Reduced price tickets',
+					SRC:
+						'https://headout.kb.help/1-booking-details/reduced-price-tickets/',
 				},
 			],
 		},
