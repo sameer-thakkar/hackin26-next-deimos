@@ -581,6 +581,7 @@ export const CURRENCY_CODES = [
 	'JPY',
 	'MOP',
 	'MYR',
+	'MXN',
 	'NZD',
 	'SGD',
 	'ZAR',
