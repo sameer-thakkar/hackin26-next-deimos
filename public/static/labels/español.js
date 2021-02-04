@@ -406,7 +406,7 @@ export const ES = {
 
 	// promoCode.jsx
 	CPPC_HAVE_COUPON: '¿Tienes un código promocional?',
-	CPPC_ENTER_PROMO: 'Ingresa el código promocional',
+	CPPC_ENTER_PROMO: 'Introduce el código promocional',
 	CPPC_COUPON_CODE_COPIES: '¡Se ha copiado el código!',
 	CPPC_COPY_CODE: 'COPIAR CÓDIGO',
 	CPPC_COPY_DISCOUNT_CODE: 'COPIAR CÓDIGO PROMOCIONAL',
@@ -426,7 +426,7 @@ export const ES = {
 	CPPC_CASHBACK_APPLIED: 'Se ha aplicado {0}. Recibirás {1} en créditos',
 
 	// userDetails.jsx
-	CPUD_ENTER_DETAILS: 'Ingresa tus datos de contacto',
+	CPUD_ENTER_DETAILS: 'Introduce tus datos de contacto',
 	CPUD_EMAIL: {
 		description: 'Los detalles de tu reserva serán enviados aquí',
 		confirmationLabel: 'Confirmar correo electrónico',
@@ -434,26 +434,26 @@ export const ES = {
 	},
 	CPUD_YOUR_TICKETS_SENT_HERE:
 		'Los detalles de tu reserva serán enviados aquí',
-	CPUD_MENTION_COUNTRY: 'Por favor ingresa el código de tu país',
-	CPUD_ERROR_NAME: 'Por favor ingresa un nombre válido',
-	CPUD_ERROR_EMAIL: 'Por favor ingresa un correo electrónico válido',
+	CPUD_MENTION_COUNTRY: 'Por favor introduce el código de tu país',
+	CPUD_ERROR_NAME: 'Por favor introduce un nombre válido',
+	CPUD_ERROR_EMAIL: 'Por favor introduce un correo electrónico válido',
 	CPUD_DROPDOWN_HELP: 'Busca o elige la opción más adecuada para ti',
 	CPUD_NAME_HELPER_TEXT:
-		'Ingresa el nombre tal y como aparece en tu identificación',
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Por favor ingresa el nombre completo',
-	CPUD_ERROR_WEIGHT: 'Por favor ingresa un peso válido',
+		'Introduce el nombre tal y como aparece en tu identificación',
+	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Por favor introduce el nombre completo',
+	CPUD_ERROR_WEIGHT: 'Por favor introduce un peso válido',
 	CPUD_ERROR_MAX_PAX:
 		'Sólo se permite hasta un máximo de {0} personas en este tour',
 	CPUD_ENTER_CREDIT_CARD_EROR:
-		'Por favor ingresa el nombre tal y como aparece en la tarjeta',
-	CPUD_ENTER_VALID_CARD: 'Por favor ingresa un número de tarjeta válido',
+		'Por favor introduce el nombre tal y como aparece en la tarjeta',
+	CPUD_ENTER_VALID_CARD: 'Por favor introduce un número de tarjeta válido',
 	CPUD_MIN_CVV_ERROR: 'Se requiere un mínimo de 3 caracteres',
 	CPUD_EXPIRED_CARD_ERROR:
-		'Esta tarjeta está vencida, por favor ingresa otra tarjeta.',
+		'Esta tarjeta está vencida, por favor introduce otra tarjeta.',
 
 	CPCF_PHONE: {
 		displayname: 'Teléfono',
-		prompt: 'Por favor ingresa el código de tu país',
+		prompt: 'Por favor introduce el código de tu país',
 	},
 	CPCF_FIRST_NAME: { displayname: 'Nombre(s)', prompt: '' },
 	CPCF_LAST_NAME: { displayname: 'Apellido(s)', prompt: '' },
@@ -468,7 +468,7 @@ export const ES = {
 
 	// bookingPaymentDetails.jsx
 	CPPD_PAY_SECURE: 'Pagar de forma segura con',
-	CPPD_CARD_DETAILS: 'Ingresa los detalles de la tarjeta',
+	CPPD_CARD_DETAILS: 'Introduce los detalles de la tarjeta',
 	CPPD_CARD_HOLDER_NAME: 'Nombre tal y como aparece en la tarjeta',
 	CPPD_CARD_EXPIRY_MONTH: 'Mes de Caducidad',
 	CPPD_CARD_EXPIRY_YEAR: 'Año de Caducidad',
@@ -490,28 +490,28 @@ export const ES = {
 	PMPCMN_RATING: 'Valorado en {0} por {1} clientes',
 	PMPCMN_FREE_CANCELLATION:
 		'Cancelación gratuita hasta 24 horas antes del inicio de tu experiencia',
-	PMPCMN_ENTER_PAYMENT_DETAILS: 'Ingresa los datos de tu tarjeta',
+	PMPCMN_ENTER_PAYMENT_DETAILS: 'Introduce los datos de tu tarjeta',
 	PMPCMN_BOOK_TEXT:
-		'¿La reserva es para alguien más? Por favor ingresa sus datos',
+		'¿La reserva es para alguien más? Por favor introduce sus datos',
 	PMPCMN_GUESTS: 'Participantes',
 	PMPCMN_WALLET_USED: 'Créditos Headout utilizados',
-	PMPCMN_ENTER_DETAILS: 'Ingresa tus datos',
+	PMPCMN_ENTER_DETAILS: 'Introduce tus datos',
 	PMPCMN_NO_TICKETS_ERROR:
 		'Por favor, selecciona al menos un tipo de entrada para continuar.',
 	PMPCMN_NO_TICKETS_MESSAGE: 'No has seleccionado ninguna entrada',
 	PMPCMN_CONFIRM_EMAIL: 'Confirmar correo electrónico',
 	PMPCMN_VERIFY_EMAIL_ERROR:
 		'¡Lo sentimos! la dirección de correo electrónico no coincide',
-	PMPCMN_PHONE_NO_ERROR: 'Por favor ingresa un número de teléfono válido',
+	PMPCMN_PHONE_NO_ERROR: 'Por favor introduce un número de teléfono válido',
 	PMPCMN_FULL_NAME: 'Nombre completo',
 	PMPCMN_CARD_SECURE_TEXT:
 		'Los datos de tu tarjeta están protegidos con cifrado SSL de 2048 bits.',
 	CPUD_EMAIL_HELPER_TEXT: 'Enviaremos tus entradas a este correo',
 	CPUD_PHONE_HELPER_TEXT:
 		'Es posible que te enviemos actualizaciones por este medio',
-	CPUD_ERROR_PHONE: 'Por favor ingresa un número de teléfono válido',
+	CPUD_ERROR_PHONE: 'Por favor introduce un número de teléfono válido',
 
-	PMPCMN_PAYMENT_DETAILS: 'Ingresa los datos de tu tarjeta',
+	PMPCMN_PAYMENT_DETAILS: 'Introduce los datos de tu tarjeta',
 	PMPCMN_LIKELY_TO_SELL_OUT:
 		'Es probable que las entradas se agoten rápidamente',
 	PMPCMN_TERMS_1: "Al hacer clic en '{0}' aceptas nuestros ",
@@ -531,13 +531,13 @@ export const ES = {
 	// paymentCardComponent.jsx
 	PMP_CARD_NUMBER: {
 		title: 'Número de tarjeta',
-		hint: 'Ingresa el número de tarjeta',
+		hint: 'Introduce el número de tarjeta',
 	},
 	PMP_CARD_EXPIRY: { title: 'Fecha de caducidad', hint: 'MM/AA' },
 	PMP_CARD_CVV: { title: 'Código de seguridad', hint: '' },
 	PMP_HOLDER_NAME: {
 		title: 'Nombre del titular de la tarjeta',
-		hint: 'Ingresa el nombre del titular de la tarjeta',
+		hint: 'Introduce el nombre del titular de la tarjeta',
 	},
 	PAYMENT_CARD: {
 		ERROR: {
@@ -568,7 +568,7 @@ export const ES = {
 			EMAIL: 'Continuar con Email',
 		},
 		DESCRIPTION:
-			'Ingresa a tu cuenta para ver el estado de tu reserva, tu lista de favoritos y tus Créditos Headout',
+			'Introduce a tu cuenta para ver el estado de tu reserva, tu lista de favoritos y tus Créditos Headout',
 	},
 	// headerLoginBox.jsx
 	HEADER_LOGIN_BOX: {
@@ -765,7 +765,7 @@ export const ES = {
 	// checkoutBookButton.jsx
 	CPCB_ON_REQUEST: 'POR PEDIDO',
 	CPCB_PENDING: 'RESERVACIÓN PENDIENTE',
-	CPCB_CONFIRM_N_PAY: 'Confirmar y Pagar',
+	CPCB_CONFIRM_N_PAY: 'Confirmar y pagar',
 	CPCB_COMPLETE_MY_BOOKING: 'COMPLETAR MI RESERVA',
 	// conceirgeOnRequest.jsx
 	CPCOR_LIMITED_AVAILABILITY: {
@@ -963,13 +963,13 @@ export const ES = {
 		VERIFY_MICROAUTH: {
 			HEADING: 'Verifica el cargo adicional',
 			FAIL_HEADING:
-				'Ups, ¡el monto de verificación ingresado es incorrecto!',
+				'Ups, ¡el monto de verificación introducedo es incorrecto!',
 			TEXT:
 				'Por favor, introduce el monto exacto que se ha cargado en tu tarjeta.',
 			NOTE_TEXT:
 				'Tienes que proporcionar el cargo adicional que se ha realizado en tu tarjeta para la verificación y no el pago original que has realizado para la experiencia',
 			FAIL_TEXT:
-				'Ya que el monto ingresado es incorrecto, no pudimos verificar la legitimidad de esta transacción. ' +
+				'Ya que el monto introducedo es incorrecto, no pudimos verificar la legitimidad de esta transacción. ' +
 				'Tu reservación ha sido cancelada y el monto total ha sido reembolsado. ' +
 				'La cantidad se reflejará en tu cuenta en las próximas 24 horas.',
 			INVALID: 'Por favor, introduce un monto válido',
@@ -1151,7 +1151,7 @@ export const ES = {
 	},
 	EMAIL_LOGIN: {
 		PLACEHOLDER: 'Correo electrónico',
-		INPUT_ERROR: 'Por favor, ingresa un correo electrónico válido',
+		INPUT_ERROR: 'Por favor, introduce un correo electrónico válido',
 		INVALID: 'Correo electrónico inválido',
 		FIELD_DESC:
 			'Te enviaremos un enlace a tu correo electrónico que te dará acceso inmediato',
@@ -1199,7 +1199,7 @@ export const ES = {
 			DISCOUNT_FIXED: 'Ahorra {0}%',
 			DISCOUNT_CUSTOM: 'Ahorra hasta 20%',
 			SELECT_AMOUNT: 'Elige un monto',
-			SELECT_AMOUNT_MODAL: 'Ingresa el monto que deseas comprar',
+			SELECT_AMOUNT_MODAL: 'Introduce el monto que deseas comprar',
 		},
 		PITCH: {
 			SAVE_MONEY: {
@@ -1270,12 +1270,12 @@ export const ES = {
 		},
 		CUSTOM_AMOUNT_SECTION: {
 			SELF_CREDIT: {
-				HEADING: 'Ingresa el monto que deseas comprar',
+				HEADING: 'Introduce el monto que deseas comprar',
 				SUB_TEXT:
 					'Recibirás hasta un 20% de descuento en el monto total a pagar',
 			},
 			GIFT_CREDIT: {
-				HEADING: 'Ingresa el monto que deseas comprar',
+				HEADING: 'Introduce el monto que deseas comprar',
 				SUB_TEXT:
 					'Recibirás hasta un 20% de descuento en el monto total a pagar',
 			},
