@@ -17,6 +17,7 @@ import { changePage } from 'Actions/page';
 import { changeCity } from 'Actions/city';
 import { categoryStore } from 'Reducers/category';
 import { injectReducers, withReducers } from 'Store/injectReducers';
+import { strings } from 'Constants/strings';
 
 const CollectionsPageElements = props => {
 	return PlatformUtils.isDesktop() ? (
@@ -26,7 +27,12 @@ const CollectionsPageElements = props => {
 	);
 };
 
-CollectionsPageElements.getInitialProps = async ({ store, query, req }) => {
+CollectionsPageElements.getInitialProps = async ({
+	store,
+	query,
+	req,
+	localizedStrings,
+}) => {
 	const { city, lang = 'en' } = query;
 	const {
 		isNoIndex,
@@ -39,6 +45,12 @@ CollectionsPageElements.getInitialProps = async ({ store, query, req }) => {
 	const currentCityCode = getSanitizedCityName(city);
 
 	injectReducers(store, reducers);
+
+	if (localizedStrings) {
+		strings.setContent({
+			default: localizedStrings,
+		});
+	}
 
 	await store.dispatch(changePage(PAGE_TYPE.COLLECTIONS));
 	await store.dispatch(fetchCities());

@@ -2,6 +2,7 @@
 import React from 'react';
 import { fromJS } from 'immutable';
 import dynamic from 'next/dynamic';
+import { strings } from 'Constants/strings';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -109,6 +110,7 @@ CategoryPage.getInitialProps = async ({
 	req,
 	asPath,
 	res,
+	localizedStrings,
 }) => {
 	const categoryId = query.id || query.categoryId;
 	const currentUrlPath = asPath.split('?')[0];
@@ -120,6 +122,12 @@ CategoryPage.getInitialProps = async ({
 	const isAmp = isAmpUrl(query);
 
 	injectReducers(store, reducers);
+
+	if (localizedStrings) {
+		strings.setContent({
+			default: localizedStrings,
+		});
+	}
 
 	/* PrePush Server Functions */
 	if (categoryId) {

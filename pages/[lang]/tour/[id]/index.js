@@ -1,5 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
+import { strings } from 'Constants/strings';
 import dynamic from 'next/dynamic';
 import cookie from 'nookies';
 import { fromJS } from 'immutable';
@@ -117,7 +118,7 @@ ProductPageElements.getMetaScript = ({ currentCity, product, lang, slots }) => {
 };
 
 ProductPageElements.getInitialProps = async ctx => {
-	const { store, query, req, pathname, asPath, res } = ctx;
+	const { store, query, req, pathname, asPath, res, localizedStrings } = ctx;
 	const allCookies = req ? cookie.get(ctx) : cookie.get();
 	const { id, lang } = query;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
@@ -132,6 +133,12 @@ ProductPageElements.getInitialProps = async ctx => {
 	const apiLang = getApiString(lang);
 
 	injectReducers(store, reducers);
+
+	if (localizedStrings) {
+		strings.setContent({
+			default: localizedStrings,
+		});
+	}
 
 	/* PrePush Server Functions */
 	try {

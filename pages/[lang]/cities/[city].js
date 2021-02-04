@@ -45,6 +45,7 @@ import { banners } from 'Reducers/banner';
 import { productList } from 'Reducers/productList';
 import { productStore, similarProductStore } from 'Reducers/product';
 import { injectReducers, withReducers } from 'Store/injectReducers';
+import { strings } from 'Constants/strings';
 
 /* Components/Containers */
 const CitiesFeedPageDesktop = dynamic(() =>
@@ -81,6 +82,7 @@ CityPage.getInitialProps = async ({
 	res,
 	asPath,
 	pathname,
+	localizedStrings,
 }) => {
 	injectReducers(store, reducers);
 
@@ -112,6 +114,12 @@ CityPage.getInitialProps = async ({
 		redirectTo(res, `${correctLangUrl}${location.search}`);
 	}
 	/* PreRender Server Functions */
+
+	if (localizedStrings) {
+		strings.setContent({
+			default: localizedStrings,
+		});
+	}
 
 	const currentCityCode = getSanitizedCityName(city);
 	await store.dispatch(changePage(PAGE_TYPE.CITY_PAGE));

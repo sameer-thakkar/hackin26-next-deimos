@@ -27,6 +27,7 @@ import { discountedFutures } from 'Reducers/discountedFutures';
 import { pricingStore } from 'Reducers/pricing';
 import { injectReducers, withReducers } from 'Store/injectReducers';
 import { renderError } from 'Server/errors';
+import { strings } from 'Constants/strings';
 
 const ReviewsPageElements = props => {
 	return PlatformUtils.isDesktop() ? (
@@ -43,6 +44,7 @@ ReviewsPageElements.getInitialProps = async ({
 	pathname,
 	asPath,
 	res,
+	localizedStrings,
 }) => {
 	const { id, lang } = query;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
@@ -89,6 +91,12 @@ ReviewsPageElements.getInitialProps = async ({
 
 	if (checkForRedirect) {
 		return {};
+	}
+
+	if (localizedStrings) {
+		strings.setContent({
+			default: localizedStrings,
+		});
 	}
 
 	/* PreRender Server Functions */

@@ -1,5 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
+import { strings } from 'Constants/strings';
 import { fromJS } from 'immutable';
 import cookie from 'nookies';
 import { useDispatch } from 'react-redux';
@@ -170,7 +171,7 @@ const BookingFlow = props => {
 };
 
 BookingFlow.getInitialProps = async ctx => {
-	const { store, query, pathname, req, asPath, res } = ctx;
+	const { store, query, pathname, req, asPath, res, localizedStrings } = ctx;
 	const { id, lang } = query;
 	const cookies = req ? fromJS(cookie.get(ctx)) : fromJS(cookie.get());
 	const isServer = !!req;
@@ -180,6 +181,12 @@ BookingFlow.getInitialProps = async ctx => {
 	}
 
 	injectReducers(store, reducers);
+
+	if (localizedStrings) {
+		strings.setContent({
+			default: localizedStrings,
+		});
+	}
 
 	let isDigitalExperienceCity;
 	/*

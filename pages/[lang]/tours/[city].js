@@ -1,5 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
+import { strings } from 'Constants/strings';
 import { fromJS } from 'immutable';
 /* Components/Containers */
 import CategoryPageDesktop from 'Containers/desktop/tourListPage';
@@ -68,6 +69,7 @@ CategoryPage.getInitialProps = async ({
 	req,
 	asPath,
 	res,
+	localizedStrings,
 }) => {
 	const categoryId = query.id || query.categoryId;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
@@ -76,6 +78,12 @@ CategoryPage.getInitialProps = async ({
 	const params = query;
 
 	injectReducers(store, reducers);
+
+	if (localizedStrings) {
+		strings.setContent({
+			default: localizedStrings,
+		});
+	}
 
 	/* PrePush Server Functions */
 	if (categoryId) {

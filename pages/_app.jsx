@@ -756,8 +756,16 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		store.dispatch(fetchCurrencies()),
 		store.dispatch(fetchLanguages()),
 	]);
+	// lang set in url slug takes precedence over cookie value
+	// as cookie gets set *after* the user has manually changed language
+	// which happens via url slug
+	const lang = paramLang || cookieLang || 'en';
+	const localizedStrings = await getLocalizationLabels({ lang });
 	const pageProps = Component.getInitialProps
-		? await Component.getInitialProps(ctx)
+		? await Component.getInitialProps({
+				...ctx,
+				localizedStrings,
+		  })
 		: {};
 	const pageStatusCode = res ? res.statusCode : null;
 
@@ -767,11 +775,6 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const APIServerStatus = getAPIServerError(store.getState());
 	const APIServerStatusCode = APIServerStatus.statusCode;
 	const serverStatusCode = ErrorCode(pageStatusCode, APIServerStatusCode);
-	// lang set in url slug takes precedence over cookie value
-	// as cookie gets set *after* the user has manually changed language
-	// which happens via url slug
-	const lang = paramLang || cookieLang || 'en';
-	const localizedStrings = await getLocalizationLabels({ lang });
 
 	const isNoIndexPage =
 		(pageProps &&

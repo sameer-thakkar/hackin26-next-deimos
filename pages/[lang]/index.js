@@ -38,6 +38,7 @@ import {
 	BANNERS_PLATFORM,
 	SORT_TYPE,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 /* Components/Containers */
 const HomePageDesktop = dynamic(() => import('Containers/desktop/homePage'));
 const HomePageMobile = dynamic(() => import('Containers/mobile/homePage'));
@@ -57,6 +58,7 @@ HomePage.getInitialProps = async ({
 	res,
 	pathname,
 	asPath,
+	localizedStrings,
 }) => {
 	const { lang } = query;
 	const state = store.getState();
@@ -144,6 +146,13 @@ HomePage.getInitialProps = async ({
 			}`,
 		}),
 	);
+
+	if (localizedStrings) {
+		strings.setContent({
+			default: localizedStrings,
+		});
+	}
+
 	return {
 		helmetFunctions: {
 			title: getTitle(),

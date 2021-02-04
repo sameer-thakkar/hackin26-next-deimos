@@ -35,6 +35,7 @@ import { productList } from 'Reducers/productList';
 import { productStore, similarProductStore } from 'Reducers/product';
 import { categoryStore, subCategories } from 'Reducers/category';
 import { injectReducers, withReducers } from 'Store/injectReducers';
+import { strings } from 'Constants/strings';
 
 /* Constants */
 import {
@@ -58,6 +59,7 @@ HomePage.getInitialProps = async ({
 	res,
 	pathname,
 	asPath,
+	localizedStrings,
 }) => {
 	const { lang } = query;
 	const state = store.getState();
@@ -144,6 +146,13 @@ HomePage.getInitialProps = async ({
 			}`,
 		}),
 	);
+
+	if (localizedStrings) {
+		strings.setContent({
+			default: localizedStrings,
+		});
+	}
+
 	return {
 		helmetFunctions: {
 			title: getTitle(),

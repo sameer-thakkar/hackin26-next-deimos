@@ -15,6 +15,7 @@ import { changePage } from 'Actions/page';
 import { changeCity } from 'Actions/city';
 import { categoryStore } from 'Reducers/category';
 import { injectReducers, withReducers } from 'Store/injectReducers';
+import { strings } from 'Constants/strings';
 /* Components/Containers */
 const CollectionsPageDesktop = dynamic(() =>
 	import('Containers/desktop/collectionsPage'),
@@ -31,7 +32,12 @@ const CollectionsPageElements = props => {
 	);
 };
 
-CollectionsPageElements.getInitialProps = async ({ store, query, req }) => {
+CollectionsPageElements.getInitialProps = async ({
+	store,
+	query,
+	req,
+	localizedStrings,
+}) => {
 	const { city, lang = 'en' } = query;
 	const {
 		isNoIndex,
@@ -55,6 +61,12 @@ CollectionsPageElements.getInitialProps = async ({ store, query, req }) => {
 			lang,
 		}),
 	);
+
+	if (localizedStrings) {
+		strings.setContent({
+			default: localizedStrings,
+		});
+	}
 
 	return {
 		params: query,

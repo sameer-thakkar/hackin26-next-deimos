@@ -12,6 +12,7 @@ import { fetchCities } from 'Thunks/city';
 import { changePage } from 'Actions/page';
 /* Constants */
 import { PAGE_TYPE, SEO_META_DESC } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const AppShowCasePage = props => {
 	return PlatformUtils.isDesktop() ? (
@@ -21,7 +22,7 @@ const AppShowCasePage = props => {
 	);
 };
 
-AppShowCasePage.getInitialProps = async ({ store, req }) => {
+AppShowCasePage.getInitialProps = async ({ store, req, localizedStrings }) => {
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const getTitle = () => 'Headout on the go - Your City On-Demand';
 	const getCanonicalUrl = () => `${getBaseUrl()}/app`;
@@ -35,6 +36,13 @@ AppShowCasePage.getInitialProps = async ({ store, req }) => {
 	if (PlatformUtils.isDesktop()) {
 		await store.dispatch(fetchCities());
 	}
+
+	if (localizedStrings) {
+		strings.setContent({
+			default: localizedStrings,
+		});
+	}
+
 	return {
 		helmetFunctions: {
 			title: getTitle(),

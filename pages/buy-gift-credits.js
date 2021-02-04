@@ -16,6 +16,7 @@ import { creditsDiscountedSlabs } from 'Reducers/creditsDiscountedSlabs';
 import { injectReducers, withReducers } from 'Store/injectReducers';
 /* Constants */
 import { BUY_CREDITS_CATEGORIES_IDS } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const PurchaseAndGiftCredits = props => {
 	return PlatformUtils.isDesktop() ? (
@@ -25,7 +26,12 @@ const PurchaseAndGiftCredits = props => {
 	);
 };
 
-PurchaseAndGiftCredits.getInitialProps = async ({ store, req, query }) => {
+PurchaseAndGiftCredits.getInitialProps = async ({
+	store,
+	req,
+	query,
+	localizedStrings,
+}) => {
 	injectReducers(store, reducers);
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const { currency: currencyFromUrl, lang } = query;
@@ -43,6 +49,13 @@ PurchaseAndGiftCredits.getInitialProps = async ({ store, req, query }) => {
 		"Buy an incredible gift of an experience for yourself or your loved ones with Headout credits. Move over flowers and gadgets, it's time for a gift that matters.";
 	const getCanonicalUrl = () => `${getBaseUrl()}/buy-gift-credits`;
 	const isNoIndex = () => false;
+
+	if (localizedStrings) {
+		strings.setContent({
+			default: localizedStrings,
+		});
+	}
+
 	return {
 		lang,
 		helmetFunctions: {

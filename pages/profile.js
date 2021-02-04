@@ -41,6 +41,7 @@ ProfilePageElements.getInitialProps = async ctx => {
 	/* eslint-enable max-len */
 	const getCanonicalUrl = () => `${getBaseUrl()}/profile`;
 	const isNoIndex = () => true;
+
 	return {
 		location,
 		params: query,

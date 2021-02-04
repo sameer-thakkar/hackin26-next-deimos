@@ -1,5 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
+import { strings } from 'Constants/strings';
 /* Components/Containers */
 import ReviewsPageDesktop from 'Containers/desktop/reviewsPage';
 import ReviewsPageMobile from 'Containers/mobile/reviewsPage';
@@ -43,6 +44,7 @@ ReviewsPageElements.getInitialProps = async ({
 	pathname,
 	asPath,
 	res,
+	localizedStrings,
 }) => {
 	const { id, lang } = query;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
@@ -55,6 +57,12 @@ ReviewsPageElements.getInitialProps = async ({
 	} = serverFunctions;
 
 	injectReducers(store, reducers);
+
+	if (localizedStrings) {
+		strings.setContent({
+			default: localizedStrings,
+		});
+	}
 
 	/* PrePush Server Functions */
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
