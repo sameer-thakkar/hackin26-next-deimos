@@ -92,6 +92,7 @@ export const fetchUserDetails = ({ req, onSuccess }) => (
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));
+			dispatch(handleLoginFailure());
 			error(err);
 			notify.showNetworkError(err);
 		});

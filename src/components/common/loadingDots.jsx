@@ -4,10 +4,14 @@ import PropTypes from 'prop-types';
 const LoadingDots = props => {
 	const { className, ...otherProps } = props;
 	return (
-		<div {...otherProps} className={`core-loading-dots ${className}`}>
-			<div className='dot' />
-			<div className='dot' />
-			<div className='dot' />
+		<div
+			key='loading-dots'
+			{...otherProps}
+			className={`core-loading-dots ${className}`}
+		>
+			<div className='dot' key='dot-1' />
+			<div className='dot' key='dot-2' />
+			<div className='dot' key='dot-3' />
 		</div>
 	);
 };
