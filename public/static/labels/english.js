@@ -115,10 +115,10 @@ export const EN = {
 	PPPR_RATINGS: { singular: 'Rating', plural: 'Ratings' },
 
 	// productPageDescriptors.jsx, PPD
-	PPD_SHOW_TICKETS: 'Show tickets on your phone',
+	PPD_SHOW_TICKETS: 'Show Tickets on Your Phone',
 	PPD_HOTEL_PICKUP: 'Hotel Pickup',
 	PPD_INSTANT_CONFIRMATION: 'Instant Confirmation',
-	PPD_SKIP_LINE: 'Skip the line and save time',
+	PPD_SKIP_LINE: 'Skip the Line and Save Time',
 	PPD_FLEXI_DATE: 'Flexible Dates',
 	PPD_FLEXI_HOURS: 'Flexible Hours',
 	PPD_FREE_CANCEL: 'Free Cancellation',
