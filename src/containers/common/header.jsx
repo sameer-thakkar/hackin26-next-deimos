@@ -396,7 +396,18 @@ class HeaderElements extends React.Component {
 				</div>
 			</div>
 		) : (
-			strings.HD_HEADOUT_PICKS
+			<a
+				className={`header-element-wrapper ${
+					currentPage === PAGE_TYPE.COLLECTION ? 'selected' : ''
+				}`}
+				href={this.getProductClickUrl()}
+			>
+				<div className='header-element'>
+					<LSpan className='header-element-text'>
+						{strings.HD_HEADOUT_PICKS}
+					</LSpan>
+				</div>
+			</a>
 		);
 
 		const headoutPicks = (
