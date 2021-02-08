@@ -87,25 +87,25 @@ CityPage.getInitialProps = async ({
 	injectReducers(store, reducers);
 
 	/* PrePush Server Functions */
-	await store.dispatch(fetchCities()).then(() => {
-		const host = getHost(store.getState());
-		const redirectUrl = getWhitelistedCategoryUrl({ host });
-		if (redirectUrl) {
-			redirectTo(res, redirectUrl, 301);
-		}
-		const citiesMap = getCitiesMap(store.getState());
-		const cityCode = getApiString(query.city);
-		if (!citiesMap.get(cityCode)) {
-			return renderError(res, 404);
-		}
-	});
+	await store.dispatch(fetchCities());
+
+	const host = getHost(store.getState());
+
+	const redirectUrl = getWhitelistedCategoryUrl({ host });
+	if (redirectUrl) {
+		redirectTo(res, redirectUrl, 301);
+	}
+	const citiesMap = getCitiesMap(store.getState());
+	const cityCode = getApiString(query.city);
+
+	if (!citiesMap.get(cityCode)) {
+		return renderError(res, 404);
+	}
 
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { city, lang } = query;
 	const currentUrlPath = asPath.split('?')[0];
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
-	const cityCode = getApiString(query.city);
-	const citiesMap = getCitiesMap(store.getState());
 	const apiLang = getApiString(lang);
 
 	const correctLangUrl = citiesMap.getIn([cityCode, 'urlSlugs', apiLang]);
