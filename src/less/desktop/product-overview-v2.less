@@ -1,4 +1,5 @@
 @import 'common.less';
+@import '../common/variables.less';
 @import '../core/common/mixins';
 
 .product-overview-wrapper-v2 {
@@ -16,11 +17,19 @@
 
 		.wishlist-icon {
 			display: inline-block;
-			width: 3em;
-			height: 3em;
+			width: 2.7em;
+			height: 2.7em;
 			margin-left: 0.5em;
+			margin-top: 0.2em;
+			fill: @gray-75;
+			fill-opacity: 0.3;
 			cursor: pointer;
 			.core-transition(all 0.4s ease);
+
+			&.filled {
+				fill: #ec1943;
+				fill-opacity: unset;
+			}
 
 			&:hover {
 				transform: scale(1.1);
