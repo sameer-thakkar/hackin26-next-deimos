@@ -41,6 +41,11 @@ const BannerContent = styled.div`
 	position: relative;
 `;
 
+const BannerContainer = styled.div`
+	position: relative;
+	width: 100%;
+`;
+
 const TimerSection = styled.div`
 	margin-left: 8.8em;
 `;
@@ -162,7 +167,7 @@ class TimerBanner extends React.Component {
 						<SecondaryButton
 							isCouponCode
 							isFreeTour
-							className='notranslate block'
+							className='notranslate'
 						>
 							<Text className='block'>{code}</Text>
 						</SecondaryButton>
@@ -390,25 +395,32 @@ class TimerBanner extends React.Component {
 				className='timer-banner'
 				position={onClose || BANNER_POSITION.BOTTOM}
 			>
-				<BannerContent>
-					{expiryTime ? this.getTimerHTML(time) : null}
-					{this.getPartition(expiryTime)}
-					<DescriptionSection
-						isSecondaryButtonAvailable={!!actionSecondary}
-					>
-						{title ? (
-							<Title className='block notranslate'>{title}</Title>
-						) : null}
-						{description ? (
-							<DangerousHTML
-								className={'description'}
-								html={`${description.replace(/\r\n/g, '<br>')}`}
-							/>
-						) : null}
-					</DescriptionSection>
-					{this.getActionSection()}
+				<BannerContainer>
+					<BannerContent>
+						{expiryTime ? this.getTimerHTML(time) : null}
+						{this.getPartition(expiryTime)}
+						<DescriptionSection
+							isSecondaryButtonAvailable={!!actionSecondary}
+						>
+							{title ? (
+								<Title className='block notranslate'>
+									{title}
+								</Title>
+							) : null}
+							{description ? (
+								<DangerousHTML
+									className={'description'}
+									html={`${description.replace(
+										/\r\n/g,
+										'<br>',
+									)}`}
+								/>
+							) : null}
+						</DescriptionSection>
+						{this.getActionSection()}
+					</BannerContent>
 					{!isBannerSticky && this.getCloseIconHTML()}
-				</BannerContent>
+				</BannerContainer>
 			</BannerWrapper>
 		);
 	}
