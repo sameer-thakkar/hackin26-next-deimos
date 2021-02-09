@@ -31,6 +31,26 @@ app.prepare().then(() => {
 		),
 	);
 
+	server.get('/covid-travel-restrictions/*', (req, res) => {
+		res.redirect(
+			302,
+			`https://traveltracker.headout.com${req.originalUrl.replace(
+				'/covid-travel-restrictions',
+				'',
+			)}`,
+		);
+	});
+
+	server.get('/partner/*', (req, res) => {
+		res.redirect(
+			302,
+			`https://partner.headout.com${req.originalUrl.replace(
+				'/partner',
+				'',
+			)}`,
+		);
+	});
+
 	// Embed Redirects
 	server.get('/attractions-tracker-table', (req, res) => {
 		if (req.query.mobile === '1') {
