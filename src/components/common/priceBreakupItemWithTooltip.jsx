@@ -80,7 +80,10 @@ class PriceBreakupItemTooltip extends React.Component {
 		const { isTooltipOpen } = this.state;
 		return (
 			<div className={`breakup-item ${className}`}>
-				<div className='info-item-wrapper' onClick={this.toggleTooltip}>
+				<div
+					className='info-item-wrapper cursor-pointer'
+					onClick={this.toggleTooltip}
+				>
 					<div className='info-item'>
 						<Conditional if={walletIcon}>
 							{this.getSvg('wallet')}
