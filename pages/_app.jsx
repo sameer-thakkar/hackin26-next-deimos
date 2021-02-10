@@ -157,7 +157,7 @@ const HeadoutSessionIdSetterComponent = () => {
 			tabIndex={-1}
 			title='empty'
 			className='hidden'
-			src={`${process.env.NEXT_PUBLIC_BASE_URL}/hsid-provider/`}
+			src={`${process.env.NEXT_PUBLIC_BASE_URL}/hsid-provider.html`}
 		></iframe>
 	);
 };
