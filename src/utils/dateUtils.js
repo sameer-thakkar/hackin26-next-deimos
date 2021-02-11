@@ -147,6 +147,7 @@ export const getLastAndFirstDayOfMonthAndYear = (year, month, isLastDayDate) =>
 
 export const compareTime = (a, b, date) =>
 	Date.parse(`${date} ${a}`) > Date.parse(`${date} ${b}`);
+
 export const computeDaysTillExperience = (experienceDate, timeZone) =>
 	moment(experienceDate).diff(moment().tz(timeZone), 'days');
 export const getDurationInHours = duration => Math.round(duration / 60);
@@ -184,4 +185,25 @@ export const isDateParamsWithinRange = (daysRange, dateString) => {
 	const givenDateObj = moment(dateString, 'YYYY-MM-DD');
 	const currentDay = moment().startOf('day');
 	return moment.duration(givenDateObj.diff(currentDay)).asDays() >= daysRange;
+};
+
+export const getCancellationDayAndTime = ({
+	selectedDate,
+	selectedTime,
+	durationInHours,
+}) => {
+	const cancellationDateTimeObj = localDateTimetoMomentDate(
+		selectedDate,
+		selectedTime,
+	).subtract({
+		hours: durationInHours,
+	});
+	return cancellationDateTimeObj.isBefore(moment())
+		? null
+		: {
+				date: cancellationDateTimeObj.format('Do'),
+				time: cancellationDateTimeObj.format('HH:mm'),
+				month: cancellationDateTimeObj.format('MMMM'),
+				year: cancellationDateTimeObj.format('YYYY'),
+		  };
 };

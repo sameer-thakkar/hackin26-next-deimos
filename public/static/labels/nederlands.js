@@ -1142,6 +1142,8 @@ export const NL = {
 			'Gratis annulering tot {0} uur voor aanvang van uw ervaring',
 		CANCELLATION_ANYTIME:
 			'Gratis annulering op elk moment voor het begin van uw ervaring',
+		CANCELLATION_UNTIL_X_DATE_Y_TIME:
+			'Je kunt gratis annuleren tot {0} uur op {1}. {2} {3}',
 	},
 	LOGIN_MODAL: {
 		TITLE: 'Welkom',

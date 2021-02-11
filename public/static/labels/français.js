@@ -1136,6 +1136,8 @@ export const FR = {
 			"Annulation gratuite jusqu'à {0} heures avant le début de votre activité.",
 		CANCELLATION_ANYTIME:
 			'Annulation gratuite à tout moment avant le début de votre activité',
+		CANCELLATION_UNTIL_X_DATE_Y_TIME:
+			"Vous pouvez annuler gratuitement jusqu'à {0} le {1} {2} {3}.",
 	},
 	LOGIN_MODAL: {
 		TITLE: 'Bienvenue',

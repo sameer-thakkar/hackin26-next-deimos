@@ -1030,6 +1030,8 @@ export const ZH_HANS = {
 	FREE_CANCELLATION_BANNER: {
 		CANCELLATION_BEFORE_X_HOURS: '出行前{0}小时免费取消',
 		CANCELLATION_ANYTIME: '出行前任意时间免费取消',
+		CANCELLATION_UNTIL_X_DATE_Y_TIME:
+			'You can cancel for free until {0} on {1} {2} {3}.',
 	},
 	LOGIN_MODAL: {
 		TITLE: 'Welcome',

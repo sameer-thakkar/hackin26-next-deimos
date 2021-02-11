@@ -249,6 +249,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 						selectedVariantCancellationPolicy={
 							selectedVariantCancellationPolicy
 						}
+						booking={booking}
 					/>
 					<BookingSummarySeatmapCard
 						onPromoCodeApply={this.handlePromoCodeApply}

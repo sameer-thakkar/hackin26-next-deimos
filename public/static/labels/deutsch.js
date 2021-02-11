@@ -1120,6 +1120,8 @@ export const DE = {
 			'Kostenfreie Stornierung bis zu {0} Stunden vor Beginn Ihres Erlebnisses',
 		CANCELLATION_ANYTIME:
 			'Kostenfreie Stornierung vor Beginn Ihres Erlebnisses',
+		CANCELLATION_UNTIL_X_DATE_Y_TIME:
+			'Kostenlose Stornierung bis um {0} Uhr am {1}. {2} {3}',
 	},
 	LOGIN_MODAL: {
 		TITLE: 'Willkommen,',

@@ -10,6 +10,7 @@ import { INFORMATION_BANNER_TYPE } from 'Constants/constants';
 import Conditional from './conditional';
 import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
 import { getVariantRelatedExpiryDate } from 'Utils/productUtils';
+import { getCancellationDayAndTime } from 'Utils/dateUtils';
 
 const InformationalBanner = ({
 	selectedVariantCancellationPolicy,
@@ -19,6 +20,7 @@ const InformationalBanner = ({
 	booking,
 	product,
 }) => {
+	const { selectedDate, selectedTime } = booking;
 	if (
 		!selectedVariantCancellationPolicy &&
 		type === INFORMATION_BANNER_TYPE.CANCELLATION_INFO
@@ -44,14 +46,27 @@ const InformationalBanner = ({
 	}
 	let cancellationTypeContent = null;
 	if (durationInHours !== undefined) {
-		cancellationTypeContent =
-			durationInHours === 0
-				? strings.FREE_CANCELLATION_BANNER.CANCELLATION_ANYTIME
-				: strings.formatString(
-						strings.FREE_CANCELLATION_BANNER
-							.CANCELLATION_BEFORE_X_HOURS,
-						durationInHours,
-				  );
+		let cancellationDateTime = getCancellationDayAndTime({
+			selectedDate,
+			selectedTime,
+			durationInHours,
+		});
+		if (!cancellationDateTime) {
+			return null;
+		} else {
+			const { date, time, year, month } = cancellationDateTime;
+			cancellationTypeContent =
+				durationInHours === 0
+					? strings.FREE_CANCELLATION_BANNER.CANCELLATION_ANYTIME
+					: strings.formatString(
+							strings.FREE_CANCELLATION_BANNER
+								.CANCELLATION_UNTIL_X_DATE_Y_TIME,
+							time,
+							date,
+							month,
+							year,
+					  );
+		}
 	}
 	let bannerContent = cancellationTypeContent;
 	switch (type) {

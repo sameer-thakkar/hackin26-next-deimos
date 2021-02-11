@@ -1097,6 +1097,8 @@ export const KO = {
 	FREE_CANCELLATION_BANNER: {
 		CANCELLATION_BEFORE_X_HOURS: '상품 이용 최대 {0} 시간 전 무료 취소',
 		CANCELLATION_ANYTIME: '상품 이용 전 상시 무료 취소',
+		CANCELLATION_UNTIL_X_DATE_Y_TIME:
+			'You can cancel for free until {0} on {1} {2} {3}.',
 	},
 	LOGIN_MODAL: {
 		TITLE: 'Welcome',

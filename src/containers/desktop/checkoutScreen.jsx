@@ -667,6 +667,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 									type={getCheckoutInfoBannerType({
 										productTags,
 									})}
+									booking={booking}
 								/>
 								{this.getCheckoutSection(childrenProps)}
 							</Container>

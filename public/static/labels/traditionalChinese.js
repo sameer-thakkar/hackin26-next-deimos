@@ -1016,6 +1016,8 @@ export const ZH_HANT = {
 	FREE_CANCELLATION_BANNER: {
 		CANCELLATION_BEFORE_X_HOURS: '出行前{0}小時免費取消',
 		CANCELLATION_ANYTIME: '出行前任意時間免費取消',
+		CANCELLATION_UNTIL_X_DATE_Y_TIME:
+			'You can cancel for free until {0} on {1} {2} {3}.',
 	},
 	CITY_DROPDOWN: {
 		DEFAULT_TEXT: 'Where to?',

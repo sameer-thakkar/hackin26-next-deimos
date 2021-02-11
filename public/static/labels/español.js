@@ -1142,6 +1142,8 @@ export const ES = {
 			'Cancelación gratuita hasta {0} horas antes del comienzo de tu experiencia',
 		CANCELLATION_ANYTIME:
 			'Cancelación gratuita en cualquier momento antes del comienzo de tu experiencia',
+		CANCELLATION_UNTIL_X_DATE_Y_TIME:
+			'Puedes cancelar gratis hasta las {0} del {1} de {2} de {3}',
 	},
 	LOGIN_MODAL: {
 		TITLE: 'Bienvenido',

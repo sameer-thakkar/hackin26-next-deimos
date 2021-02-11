@@ -350,6 +350,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 						selectedVariantCancellationPolicy={
 							selectedVariantCancellationPolicy
 						}
+						booking={booking}
 						type={getCheckoutInfoBannerType({ productTags })}
 					/>
 					<BookingSummaryCard

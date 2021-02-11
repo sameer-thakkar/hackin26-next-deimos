@@ -1063,6 +1063,8 @@ export const JA = {
 	FREE_CANCELLATION_BANNER: {
 		CANCELLATION_BEFORE_X_HOURS: '旅行日前の{0}時間まで無料キャンセル',
 		CANCELLATION_ANYTIME: '旅行日前いつでも無料キャンセル',
+		CANCELLATION_UNTIL_X_DATE_Y_TIME:
+			'You can cancel for free until {0} on {1} {2} {3}.',
 	},
 	ATTRACTION_TRACKER_PAGE: {
 		CONTENT: {
