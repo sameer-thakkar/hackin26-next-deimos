@@ -331,7 +331,10 @@ export const EN = {
 	CP_X_TO_Y_YEAR: '{0} to {1} yrs',
 	CP_UNDER_X_YEAR: 'Under {0} yrs',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: 'Sign up and get {0} cashback',
+		CASHBACK: {
+			GUEST: 'Sign up to get {0} cashback!',
+			LOGGED_IN: "You'll get {0} as cashback!",
+		},
 		COUPON_DISCOUNT: 'Coupon Discount',
 		DISCOUNT: 'Discount',
 		WALLET: 'Wallet Credits',

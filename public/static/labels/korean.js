@@ -314,7 +314,9 @@ export const KO = {
 	CP_X_TO_Y_YEAR: '{0} 세 이상 {1} 세 이하',
 	CP_UNDER_X_YEAR: '{0} 세 미만',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: '{0} 캐시백 받습니다',
+		CASHBACK: {
+			GUEST: '{0} 캐시백 받습니다',
+		},
 		COUPON_DISCOUNT: '쿠폰 할인',
 		DISCOUNT: '할인',
 		WALLET: '크레딧',

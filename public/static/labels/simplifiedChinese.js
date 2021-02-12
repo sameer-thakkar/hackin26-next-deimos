@@ -296,7 +296,9 @@ export const ZH_HANS = {
 	CP_X_TO_Y_YEAR: '{0}岁到{1}岁',
 	CP_UNDER_X_YEAR: '{0}岁以下',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: '现金返还',
+		CASHBACK: {
+			GUEST: '现金返还',
+		},
 		COUPON_DISCOUNT: '优惠券折扣',
 		DISCOUNT: '折扣',
 		WALLET: '钱包积分',

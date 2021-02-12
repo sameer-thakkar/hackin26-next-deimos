@@ -573,10 +573,17 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 					<Container>
 						<ContainerItem tailwind='ml-1'>
 							<Text size='1' family='ui' className='underline'>
-								{strings.formatString(
-									strings.CP_BREAKUP_SECTION_TYPES.CASHBACK,
-									cashbackAsString,
-								)}
+								{user
+									? strings.formatString(
+											strings.CP_BREAKUP_SECTION_TYPES
+												.CASHBACK.LOGGED_IN,
+											cashbackAsString,
+									  )
+									: strings.formatString(
+											strings.CP_BREAKUP_SECTION_TYPES
+												.CASHBACK.GUEST,
+											cashbackAsString,
+									  )}
 							</Text>
 						</ContainerItem>
 						<ContainerItem>{this.helpIcon}</ContainerItem>

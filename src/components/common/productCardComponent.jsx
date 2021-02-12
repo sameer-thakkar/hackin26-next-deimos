@@ -153,6 +153,7 @@ const ProductTitle = styled.h3`
 	color: ${colors.GREY[44]};
 	font-size: 1.6em;
 	line-height: 1.25;
+	white-space: break-spaces;
 `;
 
 const ProductRatingContainer = styled.div`

@@ -289,7 +289,9 @@ export const ZH_HANT = {
 	CP_X_TO_Y_YEAR: '{0}歲到{1}歲',
 	CP_UNDER_X_YEAR: '{0}歲以下',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: '現金返還',
+		CASHBACK: {
+			GUEST: '現金返還',
+		},
 		COUPON_DISCOUNT: '優惠券折扣',
 		DISCOUNT: '折扣',
 		WALLET: '錢包積分',

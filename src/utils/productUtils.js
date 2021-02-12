@@ -2,7 +2,7 @@ import { fromJS, List, Map } from 'immutable';
 import {
 	CLUBBED_SAFETY_TAGS,
 	DEFAULT_SAFETY_TYPES,
-	DESCRIPTOR_MAP,
+	getDescriptorsMap,
 	DIGITAL_EXPERIENCE_CITY_CODE,
 	FLEXIBLE_START_TIME,
 	PRODUCT_TAG_TYPE,
@@ -915,6 +915,7 @@ export const getDescriptorByType = ({
 }) => descriptors.find(desc => desc.get('code') === descriptorType);
 
 export const getDescriptorObject = descriptor => {
+	const DESCRIPTOR_MAP = getDescriptorsMap();
 	if (descriptor.includes(VARIABLE_DESCRIPTORS.GROUP_SIZE)) {
 		const count = /\d+/.exec(descriptor);
 		const { label, icon } = DESCRIPTOR_MAP[VARIABLE_DESCRIPTORS.GROUP_SIZE];

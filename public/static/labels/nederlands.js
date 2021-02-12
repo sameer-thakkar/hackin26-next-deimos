@@ -338,7 +338,10 @@ export const NL = {
 	CP_X_TO_Y_YEAR: '{0} tot {1} yrs',
 	CP_UNDER_X_YEAR: 'Jonger dan {0} yrs',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: 'Registreer en ontvang {0} cashback',
+		CASHBACK: {
+			GUEST: 'Meld je aan om {0} cashback te ontvangen!',
+			LOGGED_IN: 'Je ontvangt {0} cashback!',
+		},
 		COUPON_DISCOUNT: 'Coupon Korting',
 		DISCOUNT: 'Korting',
 		WALLET: 'Portemonnee credits',
@@ -884,10 +887,11 @@ export const NL = {
 	BEST_PRICE: 'Beste Prijs',
 	CPGNP_GROUP_SIZE: 'Groepsgrootte',
 	INVENTORY_ALERT: {
-		ALERT_HEADER: 'Waarschuw me als dit live is',
+		ALERT_HEADER: 'Op de hoogte blijven',
 		ALERT_CONTENT:
-			'Sorry! Je bent de eerste die weet wanneer de kaartjes weer beschikbaar zijn.',
-		BUTTON_TEXT: 'MAAK EEN MELDING',
+			'Sorry! Je zult de eerste zijn die het hoort als de tickets binnenkort beschikbaar zijn.',
+		BUTTON_TEXT: 'GEEF ME EEN SEINTJE',
+		INPUT_PLACEHOLDER: 'Voer je email in om bericht te krijgen',
 	},
 	// Download Section
 	DOWNLOAD_SECTION: {

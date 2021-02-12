@@ -306,7 +306,10 @@ export const DE = {
 	CP_X_TO_Y_YEAR: '{0} bis {1} Jahre',
 	CP_UNDER_X_YEAR: 'bis {0} Jahre',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: 'Melden Sie sich an und erhalten Sie {0} Cashback',
+		CASHBACK: {
+			GUEST: 'Jetzt anmelden und {0} Cashback erhalten!',
+			LOGGED_IN: 'Sie erhalten {0} Cashback!',
+		},
 		COUPON_DISCOUNT: 'Coupon Rabatt',
 		HEADOUT_DISCOUNT: 'Headout Rabatt',
 		DISCOUNT: 'Rabatt',
@@ -858,10 +861,11 @@ export const DE = {
 	BEST_PRICE: 'Preisvorteil',
 	CPGNP_GROUP_SIZE: 'Gruppengröße',
 	INVENTORY_ALERT: {
-		ALERT_HEADER: 'Benachrichtigung erhalten, wenn dieses Angebot live ist',
+		ALERT_HEADER: 'Auf dem Laufenden bleiben',
 		ALERT_CONTENT:
-			'Tut uns leid! Sobald die Tickets wieder erhältlich sind, werden Sie zuallererst von uns benachrichtigt.',
-		BUTTON_TEXT: 'BENACHRICHTIGUNG ERSTELLEN',
+			'Sobald diese Tickets wieder verfügbar sind, schicken wir Ihnen eine E-Mail.',
+		BUTTON_TEXT: 'BENACHRICHTIGT WERDEN',
+		INPUT_PLACEHOLDER: 'E-Mail-Adresse für Benachrichtigungen eingeben',
 	},
 
 	// Download Section

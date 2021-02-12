@@ -317,7 +317,6 @@ export const ES = {
 	CP_X_TO_Y_YEAR: 'De {0} a {1} años',
 	CP_UNDER_X_YEAR: 'Menor a {0} años',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: 'Regístrate y obtén {0} en Cashback',
 		COUPON_DISCOUNT: 'Cupón de Descuento',
 		DISCOUNT: 'Descuento',
 		WALLET: 'Créditos en tu cuenta Headout',
@@ -876,11 +875,11 @@ export const ES = {
 	BEST_PRICE: 'Mejor Precio',
 	CPGNP_GROUP_SIZE: 'Tamaño del Grupo',
 	INVENTORY_ALERT: {
-		ALERT_HEADER:
-			'Me gustaría recibir una alerta cuando esta experiencia esté disponible de nuevo',
+		ALERT_HEADER: 'Recibir una alerta cuando esté disponible',
 		ALERT_CONTENT:
-			'¡Lo sentimos! Serás el primero en saber cuándo esta experiencia está disponible nuevamente.',
+			'¡Lo sentimos! Te informaremos tan pronto las entradas estén disponibles.',
 		BUTTON_TEXT: 'CREAR UNA ALERTA',
+		INPUT_PLACEHOLDER: 'Introduce tu correo electrónico',
 	},
 
 	// Download Section

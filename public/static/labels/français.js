@@ -314,7 +314,10 @@ export const FR = {
 	CP_X_TO_Y_YEAR: '{0} à {1} ans',
 	CP_UNDER_X_YEAR: 'Moins de {0} ans',
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: "Inscrivez-vous et bénéficiez d'un cashback de {0}",
+		CASHBACK: {
+			GUEST: 'Inscrivez-vous pour recevoir {0} de cashback !',
+			LOGGED_IN: 'Vous recevrez {0} de cashback !',
+		},
 		COUPON_DISCOUNT: 'Coupon de réduction',
 		DISCOUNT: 'Réduction',
 		WALLET: 'Portefeuille de credits',
@@ -872,10 +875,11 @@ export const FR = {
 	BEST_PRICE: 'Meilleur prix',
 	CPGNP_GROUP_SIZE: 'Taille du groupe',
 	INVENTORY_ALERT: {
-		ALERT_HEADER: "M'avertir quand c'est disponible. ",
+		ALERT_HEADER: 'Prévenez-moi quand ce sera disponible.',
 		ALERT_CONTENT:
-			'Désolé ! Vous serez le premier à savoir quand les billets seront bientôt disponibles.',
+			'Désolé ! Vous serez informé(e) en priorité quand les billets seront disponibles.',
 		BUTTON_TEXT: 'CRÉER UNE ALERTE',
+		INPUT_PLACEHOLDER: 'Saisissez votre e-mail pour être informé(e)',
 	},
 
 	// Download Section

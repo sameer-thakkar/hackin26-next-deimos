@@ -1122,7 +1122,7 @@ export const TOP_PERFORMING_CITIES = [
 
 export const HEADOUT_DOMAIN = 'www.headout.com';
 
-export const DESCRIPTOR_MAP = {
+export const getDescriptorsMap = () => ({
 	FREE_CANCELLATION: {
 		icon: 'circle-cancel',
 		label: strings.PPD_FREE_CANCEL,
@@ -1151,7 +1151,7 @@ export const DESCRIPTOR_MAP = {
 		icon: 'suitable',
 		label: strings.PPD_SUITABLE_FOR_ANYONE,
 	},
-};
+});
 
 export const DESCRIPTORS = {
 	INSTANT_CONFIRMATION: 'INSTANT_CONFIRMATION',

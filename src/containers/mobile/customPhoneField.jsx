@@ -214,7 +214,6 @@ class CustomPhoneField extends React.Component {
 		const trimmedPreferredCountries = [
 			...new Set(preferredCountries),
 		].slice(0, 4);
-
 		return (
 			<div
 				className='core-text-input-wrapper'
@@ -228,7 +227,6 @@ class CustomPhoneField extends React.Component {
 					<ReactTelInput
 						type={type || 'text'}
 						name={label}
-						value={value}
 						defaultCountry={defaultCountry}
 						preferredCountries={trimmedPreferredCountries}
 						ref={this.reactTelephoneInputRef}
@@ -240,6 +238,7 @@ class CustomPhoneField extends React.Component {
 						className={`core-text-input ${
 							required && !value ? 'input-empty' : ''
 						} ${errorMessage ? 'input-error' : ''}`}
+						{...(value && { value })}
 					/>
 				) : null}
 				<Conditional if={errorMessage}>

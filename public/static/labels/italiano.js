@@ -747,7 +747,9 @@ export const IT = {
 
 	/* ************** Checkout Page ******************* */
 	CP_BREAKUP_SECTION_TYPES: {
-		CASHBACK: 'Registrati e riscatta {0} in Cashback',
+		CASHBACK: {
+			GUEST: 'Registrati e riscatta {0} in Cashback',
+		},
 		COUPON_DISCOUNT: 'Buono sconto',
 		DISCOUNT: 'Sconto',
 		WALLET: 'Crediti Portafoglio',
@@ -877,11 +879,11 @@ export const IT = {
 	BEST_PRICE: 'Prezzo Migliore',
 	CPGNP_GROUP_SIZE: 'Dimensione del Gruppo',
 	INVENTORY_ALERT: {
-		ALERT_HEADER:
-			'Avvisami quando questi biglietti sono disponibili online',
+		ALERT_HEADER: 'Avvisami quando diventa disponibile',
 		ALERT_CONTENT:
-			'Ci dispiace! Ti informeremo non appena i biglietti verrano resi disponibili online.',
+			'Ci dispiace! Ti informeremo non appena i biglietti saranno disponibili.',
 		BUTTON_TEXT: 'CREA UN AVVISO',
+		INPUT_PLACEHOLDER: "Inserisci l'email per ricevere l'avviso",
 	},
 
 	// Download Section
