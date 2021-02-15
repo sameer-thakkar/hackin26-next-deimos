@@ -187,7 +187,7 @@ ProductPageElements.getInitialProps = async ctx => {
 		}),
 	);
 
-	const { urlSlugs } = getProduct(store.getState(), id);
+	const { urlSlugs, canonicalUrl } = getProduct(store.getState(), id);
 	// In case of multiple nested url and english lang. Lang will be coming wrong.
 	const correctLangUrl =
 		typeof urlSlugs.get(apiLang) !== 'undefined'
@@ -249,7 +249,9 @@ ProductPageElements.getInitialProps = async ctx => {
 		cookies: fromJS(allCookies),
 		helmetFunctions: {
 			title: getTitle({ store, params: query }),
-			canonicalUrl: getExperienceUrl({ store, params: query }),
+			canonicalUrl: canonicalUrl
+				? canonicalUrl
+				: getExperienceUrl({ store, params: query }),
 			metaDescription: getMetaDescription({ store, params: query }),
 			metaTagString: getMetaTags({ store, params: query, isAmp }),
 			isNoIndex: isNoIndex({ store, params: query, isCityDiscoverable }),
