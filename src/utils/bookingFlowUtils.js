@@ -1041,6 +1041,4 @@ export const hasValidPricingInLimitedInventoryData = pricing => {
 	return availableDatesinStore.size > 0;
 };
 
-export const getBookButtonText = (paymentMethodsInfo, method) =>
-	paymentMethodsInfo?.find(({ paymentMethod }) => paymentMethod === method)
-		?.bookButtonText || strings.CPCB_CONFIRM_N_PAY;
+export const getBookButtonText = () => strings.CPCB_CONFIRM_N_PAY;
