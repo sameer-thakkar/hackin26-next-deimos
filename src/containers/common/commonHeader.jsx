@@ -34,6 +34,7 @@ const CommonHeader = props => {
 		searchBarDropdownStatus,
 	} = props;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
+	const { lang = 'en' } = query;
 	const desktopHeader = !shouldHideDesktopHeader({
 		currentPage,
 		location,
@@ -44,6 +45,7 @@ const CommonHeader = props => {
 			setFetchNearbyCities={setFetchNearbyCities}
 			searchBarDropdownStatus={searchBarDropdownStatus}
 			handleSearchBarDropdown={handleSearchBarDropdown}
+			paramLang={lang}
 		/>
 	);
 	const mobileHeader = (

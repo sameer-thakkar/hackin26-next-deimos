@@ -33,6 +33,11 @@ const StyledTabWrapper = styled.div`
 		margin: 0;
 		margin-bottom: 0.4em;
 	}
+	.tabs {
+		h3 {
+			margin-bottom: 0;
+		}
+	}
 	${TitleTextCombo} {
 		grid-row-gap: 2em;
 		h2 {
@@ -55,6 +60,9 @@ const StyledTabWrapper = styled.div`
 		.tabs {
 			font-size: 1.5em;
 			grid-column-gap: 2em;
+			h3 {
+				margin-bottom: 0;
+			}
 		}
 	}
 `;
@@ -186,6 +194,7 @@ const TabWrapper = props => {
 						{slices.map((slice, index) => {
 							return (
 								<StyledTab
+									as='h3'
 									key={index}
 									isActive={activeTabId === index}
 									onClick={() => setActiveTab(index)}
