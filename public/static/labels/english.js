@@ -326,6 +326,14 @@ export const EN = {
 			singular: 'Senior Refundable',
 			plural: 'Seniors Refundable',
 		},
+		RESIDENT: {
+			singular: 'Resident',
+			plural: 'Residents',
+		},
+		TOURIST: {
+			singular: 'Tourist',
+			plural: 'Tourists',
+		},
 	},
 	CP_ABOVE_X_YEAR: 'Above {0} yrs',
 	CP_X_TO_Y_YEAR: '{0} to {1} yrs',
