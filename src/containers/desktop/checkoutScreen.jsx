@@ -95,6 +95,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			if (!user) {
 				identifyGuestUser(booking);
 			}
+			this.sendBookButtonClickedEvent();
 			isSeatmap
 				? this.makeSeatmapBooking(onStageChange)
 				: this.makeBooking(onStageChange);

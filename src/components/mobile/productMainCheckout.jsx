@@ -241,6 +241,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			customPaymentFieldValues,
 		});
 		if (bookingDataValidity.isValid) {
+			this.sendBookButtonClickedEvent();
 			this.makeBooking(onStageChange);
 		} else {
 			// scroll to first error input field

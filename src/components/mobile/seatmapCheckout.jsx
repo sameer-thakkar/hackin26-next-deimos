@@ -173,6 +173,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			customPaymentFieldValues,
 		});
 		if (bookingDataValidity.isValid) {
+			this.sendBookButtonClickedEvent();
 			this.makeSeatmapBooking(onStageChange);
 		} else {
 			// scroll to first error input field

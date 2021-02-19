@@ -136,11 +136,13 @@ export class ProductMainCheckout extends React.Component {
 		if (geolocationCurrency) {
 			isEUCountry =
 				geolocationCurrency === 'EUR' || geolocationCurrency === 'GBP';
+			this.setState(
+				{ userSubscribed: !isEUCountry },
+				this.setUserSubscriptionStatus,
+			);
+		} else {
+			this.setUserSubscriptionStatus();
 		}
-		this.setState(
-			{ userSubscribed: !isEUCountry },
-			this.setUserSubscriptionStatus,
-		);
 		if (this.flowType === BOOKING_FLOW_TYPE.SEATMAP) {
 			return;
 		}
@@ -201,9 +203,20 @@ export class ProductMainCheckout extends React.Component {
 			name: 'userSubscribed',
 			value: userSubscribed,
 		});
+	};
+
+	sendBookButtonClickedEvent = () => {
+		const {
+			pricing,
+			product: { id },
+		} = this.props;
+		const { userSubscribed } = this.state;
+		const flowType = getAnalyticsFlowType(pricing);
 		trackEvent({
-			eventName: 'User Subscribed',
-			Subscribed: userSubscribed,
+			eventName: 'Book Button Clicked',
+			'User Subscribed': userSubscribed,
+			'Tour Group ID': id,
+			'Flow Type': flowType,
 		});
 	};
 
