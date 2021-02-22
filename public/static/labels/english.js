@@ -334,6 +334,47 @@ export const EN = {
 			singular: 'Tourist',
 			plural: 'Tourists',
 		},
+		DISCOUNTED_TICKETS: {
+			singular: 'Discounted Tickets',
+			plural: 'Discounted Tickets',
+		},
+		PRIVATE_GROUP: {
+			singular: 'Private Group',
+			plural: 'Private Groups',
+		},
+		SMALL_GROUP: {
+			singular: 'Small Group',
+			plural: 'Small Groups',
+		},
+		UNEMPLOYED: {
+			singular: 'Unemployed',
+			plural: 'Unemployed',
+		},
+		REDUCED_PRICE: {
+			singular: 'Reduced Price',
+			plural: 'Reduced Price',
+		},
+		DISABLED_PERSON: {
+			singular: 'Person with disability',
+			plural: 'Persons with disability',
+		},
+		// Refer this: https://headout.slack.com/archives/C07CU9U5Q/p1611640652005500 for reasoning for PAX down below
+		FAMILY_2_ADULT_1_CHILD: {
+			singular: 'Family (2 adults + 1 child)',
+			plural: 'Family (2 adults + 1 child)',
+		},
+		FAMILY_2_ADULT_2_CHILDREN: {
+			singular: 'Family (2 adults + 2 children)',
+			plural: 'Family (2 adults + 2 children)',
+		},
+		FAMILY_2_ADULT_3_CHILDREN: {
+			singular: 'Family (2 adults + 3 children)',
+			plural: 'Family (2 adults + 3 children)',
+		},
+		FAMILY_2_ADULT_4_CHILDREN: {
+			singular: 'Family (2 adults + 3 children)',
+			plural: 'Family (2 adults + 3 children)',
+		},
 	},
 	CP_ABOVE_X_YEAR: 'Above {0} yrs',
 	CP_X_TO_Y_YEAR: '{0} to {1} yrs',
