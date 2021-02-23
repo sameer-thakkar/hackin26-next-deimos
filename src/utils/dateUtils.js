@@ -201,7 +201,7 @@ export const getCancellationDayAndTime = ({
 	return cancellationDateTimeObj.isBefore(moment())
 		? null
 		: {
-				date: cancellationDateTimeObj.format('Do'),
+				date: cancellationDateTimeObj.format('D'),
 				time: cancellationDateTimeObj.format('HH:mm'),
 				month: cancellationDateTimeObj.format('MMMM'),
 				year: cancellationDateTimeObj.format('YYYY'),

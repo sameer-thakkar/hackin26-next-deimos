@@ -168,63 +168,63 @@ module.exports = withBundleAnalyzer(
 								};
 							}
 
-							config.plugins.push(
-								new CopyWebpackPlugin({
-									patterns: [
-										{
-											from: path.join(
-												__dirname,
-												'/src/less/desktop/DesktopStyle.less',
-											),
-											to: path.join(
-												__dirname +
-													'/src/css/generated/desktopStyles.css',
-											),
-											async transform(content) {
-												const result = await less.render(
-													content.toString('utf8'),
-													{
-														filename:
-															'./src/less/desktop/DesktopStyle.less',
-														compress: true,
-													},
-												);
-												return result.css;
-											},
-										},
-										{
-											from: path.join(
-												__dirname,
-												'/src/less/mobile/MobileStyle.less',
-											),
-											to: path.join(
-												__dirname +
-													'/src/css/generated/mobileStyles.css',
-											),
-											async transform(content) {
-												const result = await less.render(
-													content.toString('utf8'),
-													{
-														filename:
-															'./src/less/mobile/MobileStyle.less',
-														compress: true,
-													},
-												);
-												return result.css;
-											},
-										},
-									],
-								}),
-								// new StatsWriterPlugin({
-								// 	filename: 'stats.json',
-								// 	stats: {
-								// 		assets: true,
-								// 		entrypoints: true,
-								// 		chunks: true,
-								// 		modules: true,
-								// 	},
-								// }),
-							);
+							// config.plugins.push(
+							// 	new CopyWebpackPlugin({
+							// 		patterns: [
+							// 			{
+							// 				from: path.join(
+							// 					__dirname,
+							// 					'/src/less/desktop/DesktopStyle.less',
+							// 				),
+							// 				to: path.join(
+							// 					__dirname +
+							// 						'/src/css/generated/desktopStyles.css',
+							// 				),
+							// 				async transform(content) {
+							// 					const result = await less.render(
+							// 						content.toString('utf8'),
+							// 						{
+							// 							filename:
+							// 								'./src/less/desktop/DesktopStyle.less',
+							// 							compress: true,
+							// 						},
+							// 					);
+							// 					return result.css;
+							// 				},
+							// 			},
+							// 			{
+							// 				from: path.join(
+							// 					__dirname,
+							// 					'/src/less/mobile/MobileStyle.less',
+							// 				),
+							// 				to: path.join(
+							// 					__dirname +
+							// 						'/src/css/generated/mobileStyles.css',
+							// 				),
+							// 				async transform(content) {
+							// 					const result = await less.render(
+							// 						content.toString('utf8'),
+							// 						{
+							// 							filename:
+							// 								'./src/less/mobile/MobileStyle.less',
+							// 							compress: true,
+							// 						},
+							// 					);
+							// 					return result.css;
+							// 				},
+							// 			},
+							// 		],
+							// 	}),
+							// 	// new StatsWriterPlugin({
+							// 	// 	filename: 'stats.json',
+							// 	// 	stats: {
+							// 	// 		assets: true,
+							// 	// 		entrypoints: true,
+							// 	// 		chunks: true,
+							// 	// 		modules: true,
+							// 	// 	},
+							// 	// }),
+							// );
 
 							config.module.rules.push({
 								test: /\.css$/,
