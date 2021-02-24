@@ -168,8 +168,8 @@ class AppElements extends App {
 		strings.setContent({
 			default: props.localizedStrings,
 		});
-		const { cookies } = props;
-		const hsidReady = !!cookies[COOKIE.SANDBOX_ID];
+		const { cookies, isBot } = props;
+		const hsidReady = !!cookies[COOKIE.SANDBOX_ID] || isBot;
 		this.state = {
 			...this.state,
 			hsidReady,
@@ -801,6 +801,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		serverStatusCode,
 		host: getHost(store.getState()),
 		localizedStrings,
+		isBot: PlatformUtils.isBot(userAgent),
 	};
 };
 
