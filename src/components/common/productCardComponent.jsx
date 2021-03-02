@@ -323,9 +323,9 @@ class ProductCardComponentElements extends React.Component {
 		return (
 			<ProductCard
 				className={`product-card-wrap ${className}`}
-				{...(constructStructuralData && { itemProp: 'product' })}
-				{...(constructStructuralData && { itemScope: true })}
 				{...(constructStructuralData && {
+					itemProp: 'product',
+					itemScope: true,
 					itemType: 'https://schema.org/Product',
 				})}
 				onClick={amp ? null : this.handleClick}
@@ -335,11 +335,6 @@ class ProductCardComponentElements extends React.Component {
 				isAmp={amp}
 			>
 				<Conditional if={constructStructuralData}>
-					<meta itemProp='bestRating' content={5} />
-					<meta itemProp='worstRating' content={1} />
-					<meta itemProp='ratingValue' content={averageRating} />
-					<meta itemProp='ratingCount' content={reviewCount} />
-					<meta itemProp='reviewCount' content={reviewCount} />
 					<meta itemProp='url' content={productUrl} />
 					<meta itemProp='name' content={name} />
 					<meta itemProp='image' content={`https:${imageUrl}`} />
@@ -428,13 +423,11 @@ class ProductCardComponentElements extends React.Component {
 						</Conditional>
 						<ProductRatingContainer
 							className='product-review-wrapper'
-							{...(averageRating > 0 &&
-								reviewCount > 0 && {
-									itemProp: 'aggregateRating',
-									itemScope: true,
-									itemType:
-										'https://schema.org/AggregateRating',
-								})}
+							{...(constructStructuralData && {
+								itemProp: 'aggregateRating',
+								itemScope: true,
+								itemType: 'https://schema.org/AggregateRating',
+							})}
 						>
 							<Conditional
 								if={cardType === PRODUCT_CARD_TYPES.REGULAR}
@@ -450,11 +443,27 @@ class ProductCardComponentElements extends React.Component {
 											<StarSvg className='star-svg' />
 										</Conditional>
 									</div>
-									<Conditional
-										if={
-											averageRating > 0 && reviewCount > 0
-										}
-									>
+									<Conditional if={constructStructuralData}>
+										<meta
+											itemProp='bestRating'
+											content={5}
+										/>
+										<meta
+											itemProp='worstRating'
+											content={1}
+										/>
+										<meta
+											itemProp='ratingValue'
+											content={averageRating}
+										/>
+										<meta
+											itemProp='ratingCount'
+											content={reviewCount}
+										/>
+										<meta
+											itemProp='reviewCount'
+											content={reviewCount}
+										/>
 										<Reviews>
 											({truncateNumber(reviewCount)})
 										</Reviews>
