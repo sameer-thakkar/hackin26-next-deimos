@@ -419,11 +419,13 @@ class ProductCardComponentElements extends React.Component {
 						</Conditional>
 						<ProductRatingContainer
 							className='product-review-wrapper'
-							{...(averageRating && {
-								itemProp: 'aggregateRating',
-								itemScope: true,
-								itemType: 'https://schema.org/AggregateRating',
-							})}
+							{...(averageRating > 0 &&
+								reviewCount > 0 && {
+									itemProp: 'aggregateRating',
+									itemScope: true,
+									itemType:
+										'https://schema.org/AggregateRating',
+								})}
 						>
 							<Conditional
 								if={cardType === PRODUCT_CARD_TYPES.REGULAR}
@@ -444,11 +446,27 @@ class ProductCardComponentElements extends React.Component {
 											averageRating > 0 && reviewCount > 0
 										}
 									>
+										<meta
+											itemProp='bestRating'
+											content={5}
+										/>
+										<meta
+											itemProp='worstRating'
+											content={1}
+										/>
+										<meta
+											itemProp='ratingValue'
+											content={averageRating}
+										/>
+										<meta
+											itemProp='ratingCount'
+											content={reviewCount}
+										/>
+										<meta
+											itemProp='reviewCount'
+											content={reviewCount}
+										/>
 										<Reviews>
-											<meta
-												itemProp='ratingCount'
-												content={reviewCount}
-											/>
 											({truncateNumber(reviewCount)})
 										</Reviews>
 									</Conditional>
