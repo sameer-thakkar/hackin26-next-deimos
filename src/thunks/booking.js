@@ -247,12 +247,13 @@ const commonMakeBooking = (bookingRequest, callback, isSeatmap) => (
 	return dispatch(sendBookingRequest(bookingRequest, isSeatmap))
 		.then(dispatch(createOnBookingSuccess(bookingRequest)))
 		.then(callback)
-		.catch(() => {
+		.catch(e => {
 			Sentry.captureMessage(BOOKING_API_FLOW_EVENTS.FAILURE, {
 				extra: {
 					tgid: id,
 					hsid: getSandboxID(getState()),
 					user: getUser(getState()),
+					exception: JSON.stringify(e),
 				},
 			});
 		});
