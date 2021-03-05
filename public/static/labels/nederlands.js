@@ -520,6 +520,8 @@ export const NL = {
 	CPUD_EMAIL_HELPER_TEXT: 'We sturen je kaartjes hierheen',
 	CPUD_PHONE_HELPER_TEXT: 'We kunnen hier contact opnemen voor updates',
 	CPUD_ERROR_PHONE: 'Voer een geldig telefoonnummer in',
+	CP_CONFIRM_NAVIGATION:
+		'Je boeking wordt verwerkt en zal worden verstoord als je deze pagina verlaat.',
 
 	PMPCMN_PAYMENT_DETAILS: 'Voeg betaalgegevens toe',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Waarschijnlijk snel uitverkocht',

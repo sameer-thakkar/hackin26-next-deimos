@@ -113,6 +113,11 @@ class PlatformUtils {
 	static isApps(source) {
 		return source === 'ios_app' || source === 'android_app';
 	}
+
+	static isSafari(useragent = '') {
+		const ua = useragent?.toLowerCase();
+		return ua?.includes('safari') && !ua?.includes('chrome');
+	}
 }
 
 export default PlatformUtils;

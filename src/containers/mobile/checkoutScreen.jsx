@@ -1,17 +1,20 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { withRouter } from 'next/router';
+import { Router, withRouter } from 'next/router';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import ProductMainCheckout from 'Components/mobile/productMainCheckout';
 import { bookingFlowPush } from 'Utils/bookingFlowUtils';
 import PageLoader from 'Components/common/pageLoader';
 import {
 	BOOKING_FLOW_STAGE,
+	BOOKING_STATUS,
 	FLAGS_IMAGE,
 	POST_CHECKOUT_STAGES,
 } from 'Constants/constants';
 import { getImgixCompressedImageUrl } from 'Utils/imageUtils';
+import { strings } from 'Constants/strings';
+import PlatformUtils from 'Utils/platformUtils';
 
 function propsGetterWrapper(WrappedComponent) {
 	class PropsGetterComponent extends React.Component {
@@ -35,11 +38,49 @@ function propsGetterWrapper(WrappedComponent) {
 			flagImg.src = getImgixCompressedImageUrl(FLAGS_IMAGE);
 		}
 
-		componentDidUpdate() {
+		beforeUnloadHandler = e => {
+			(e || window.event).returnValue = strings.CP_CONFIRM_NAVIGATION;
+			return strings.CP_CONFIRM_NAVIGATION; // Gecko + Webkit, Safari, Chrome etc.
+		};
+
+		getBookingStatus = booking =>
+			booking.getIn(['bookingResponse', 'status']);
+
+		disableRouteChangeConfirmation = () => {
+			if (!PlatformUtils.isSafari(navigator?.userAgent)) {
+				window.removeEventListener(
+					'beforeunload',
+					this.beforeUnloadHandler,
+				);
+			}
+		};
+
+		enableRouteChangeConfirmation = () => {
+			if (!PlatformUtils.isSafari(navigator?.userAgent)) {
+				window.addEventListener(
+					'beforeunload',
+					this.beforeUnloadHandler,
+				);
+			}
+		};
+
+		componentDidUpdate(prevProps) {
 			const { booking, instantCheckout } = this.props;
+			const { booking: prevBooking } = prevProps;
 			const { stage, bookingResponse } = booking;
+			const bookingStatus = this.getBookingStatus(booking);
+			const prevBookingStatus = this.getBookingStatus(prevBooking);
+			const hasBookingStatusChanged = prevBookingStatus !== bookingStatus;
+
+			if (hasBookingStatusChanged) {
+				if (bookingStatus === BOOKING_STATUS.PENDING)
+					this.enableRouteChangeConfirmation();
+				else this.disableRouteChangeConfirmation();
+			}
+
 			if (this.hasStageChanged(stage)) {
 				const { secureId } = bookingResponse;
+				this.disableRouteChangeConfirmation();
 				bookingFlowPush({
 					stage,
 					key: secureId,
@@ -47,6 +88,10 @@ function propsGetterWrapper(WrappedComponent) {
 					instantCheckout,
 				});
 			}
+		}
+
+		componentWillUnmount() {
+			this.disableRouteChangeConfirmation();
 		}
 
 		onPeopleChange = people => {

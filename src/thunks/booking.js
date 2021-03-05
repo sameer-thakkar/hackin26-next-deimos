@@ -1,5 +1,6 @@
 import { fromJS } from 'immutable';
 import { parseCookies } from 'nookies';
+import * as Sentry from '@sentry/browser';
 import {
 	madeBooking,
 	makingBooking,
@@ -18,6 +19,7 @@ import {
 	PAYMENT_METHOD,
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
+	BOOKING_API_FLOW_EVENTS,
 } from 'Constants/constants';
 import fetch from 'Utils/fetchWrapper';
 import { error as errorfromLogUtils, warn } from 'Utils/logUtils';
@@ -39,7 +41,10 @@ import {
 	getCurrentCityTimeZone,
 	getOriginalPricingObject,
 	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
+	getSandboxID,
+	getUser,
 } from 'Utils/stateUtils';
+import { initSentry } from 'Utils/sentryUtils';
 
 /**
  * Returns onBookingSuccess function. See usage
@@ -225,8 +230,12 @@ const sendBookingRequest = (bookingRequest, isSeatmap) => dispatch => {
  * @param callback - function that is called on booking success
  * @param isSeatmap
  */
-const commonMakeBooking = (bookingRequest, callback, isSeatmap) => dispatch => {
+const commonMakeBooking = (bookingRequest, callback, isSeatmap) => (
+	dispatch,
+	getState,
+) => {
 	const { id, booking } = bookingRequest;
+	initSentry();
 	if (
 		booking.getIn(['bookingResponse', 'status']) ===
 		BOOKING_STATUS.SUCCESSFUL
@@ -238,7 +247,15 @@ const commonMakeBooking = (bookingRequest, callback, isSeatmap) => dispatch => {
 	return dispatch(sendBookingRequest(bookingRequest, isSeatmap))
 		.then(dispatch(createOnBookingSuccess(bookingRequest)))
 		.then(callback)
-		.catch(() => {});
+		.catch(() => {
+			Sentry.captureMessage(BOOKING_API_FLOW_EVENTS.FAILURE, {
+				extra: {
+					tgid: id,
+					hsid: getSandboxID(getState()),
+					user: getUser(getState()),
+				},
+			});
+		});
 };
 
 export const makeBooking = (bookingRequest, callback) =>

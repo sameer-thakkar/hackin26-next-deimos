@@ -512,6 +512,8 @@ export const FR = {
 	CPUD_PHONE_HELPER_TEXT:
 		'Nous vous tiendrons au courant des mises à jour ici.',
 	CPUD_ERROR_PHONE: 'Veuillez introduire un numéro de téléphone valide.',
+	CP_CONFIRM_NAVIGATION:
+		'Votre réservation est en cours et ne sera pas traitée si vous quittez cette page.',
 
 	PMPCMN_PAYMENT_DETAILS: 'Entrer les détails du paiement',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Peut-être bientôt en rupture de stock',

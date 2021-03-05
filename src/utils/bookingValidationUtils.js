@@ -1,11 +1,9 @@
-import Raven from 'raven-js';
 import { strings } from 'Constants/strings';
 
 import { parsePhoneNumberFromString } from 'libphonenumber-js/mobile';
 
 import {
 	FIELD_NAME,
-	INVALID_PHONE_NUMBER_ERROR,
 	MAX_LENGTH_FOR_PHONE_NUMBER,
 	PAYMENT_METHOD,
 } from 'Constants/constants';
@@ -27,16 +25,8 @@ import {
 } from './validationUtils';
 
 import { isEmptyString } from './gen';
-import customFields from 'Components/mobile/customFields';
 
 const isNumberExcludedFromValidation = (phoneNumber, startsWith, minDigits) => {
-	Raven.captureMessage(INVALID_PHONE_NUMBER_ERROR, {
-		extra: {
-			countryCode: startsWith,
-			phoneNumber,
-			Reason: 'Specific Country Issue',
-		},
-	});
 	return !!(
 		phoneNumber.startsWith(startsWith) &&
 		phoneNumber.length >= minDigits &&
@@ -51,23 +41,9 @@ export const checkPhoneNumberValidity = field => {
 	}
 
 	if (value === countryDialCode || !countryDialCode || !value) {
-		Raven.captureMessage(INVALID_PHONE_NUMBER_ERROR, {
-			extra: {
-				countryCode: countryDialCode,
-				phoneNumber: value,
-				Reason: 'Incomplete Number',
-			},
-		});
 		return false;
 	}
 	if (value.length >= 18 || value.length <= countryDialCode.length) {
-		Raven.captureMessage(INVALID_PHONE_NUMBER_ERROR, {
-			extra: {
-				countryCode: countryDialCode,
-				phoneNumber: value,
-				Reason: 'Out of Range, Incomplete Number',
-			},
-		});
 		return false;
 	}
 	const unformattedValue = value.replace(/\D+/g, '');
@@ -83,15 +59,6 @@ export const checkPhoneNumberValidity = field => {
 	}
 
 	if (value && parsePhoneNumberFromString(String(value))) {
-		if (!parsePhoneNumberFromString(String(value)).isValid()) {
-			Raven.captureMessage(INVALID_PHONE_NUMBER_ERROR, {
-				extra: {
-					countryCode: countryDialCode,
-					phoneNumber: value,
-					Reason: 'libphonenumber Library Validation',
-				},
-			});
-		}
 		return parsePhoneNumberFromString(String(value)).isValid();
 	}
 	return true;

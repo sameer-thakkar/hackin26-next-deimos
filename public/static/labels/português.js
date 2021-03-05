@@ -492,6 +492,8 @@ export const PT = {
 	CPUD_PHONE_HELPER_TEXT:
 		'Podemos entrar em contato para atualizações por aqui',
 	CPUD_ERROR_PHONE: 'Insira um número de telefone válido',
+	CP_CONFIRM_NAVIGATION:
+		'Sua reserva está em andamento e pode ser afetada se você sair da página.',
 
 	PMPCMN_PAYMENT_DETAILS: 'Adicione detalhes do pagamento',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Deve esgotar em breve',

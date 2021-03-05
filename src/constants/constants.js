@@ -1621,6 +1621,10 @@ export const NEXT_LOCATION_PAGE_PATH = {
 	EXPERIENCE_PAGE: '/[lang]/tour/[id]',
 };
 
+export const BOOKING_API_FLOW_EVENTS = {
+	FAILURE: 'Booking API Failure',
+}
+
 export const SECONDS_IN_HOURS = 3600000;
 
 export const FAQ_POI_IDS = {

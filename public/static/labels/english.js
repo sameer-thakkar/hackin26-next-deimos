@@ -562,6 +562,8 @@ export const EN = {
 	CPUD_EMAIL_HELPER_TEXT: "We'll send your tickets here",
 	CPUD_PHONE_HELPER_TEXT: 'We may reach out for updates here',
 	CPUD_ERROR_PHONE: 'Please enter a valid phone number',
+	CP_CONFIRM_NAVIGATION:
+		'Your booking is in progress and will get affected if you move away from this page.',
 
 	PMPCMN_PAYMENT_DETAILS: 'Add payment details',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Likely to sell out',

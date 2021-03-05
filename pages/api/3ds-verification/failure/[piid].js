@@ -1,8 +1,8 @@
 import * as PaymentUtils from 'Utils/paymentUtils';
 import { PAYMENT_FAILURE_MESSAGE, THREE_DS_MESSAGE } from 'Constants/constants';
-import Raven from 'raven-js';
-import redirectToLandingPage from '../../../../src/html/redirect3DS';
-import { init } from '../../../../src/utils/ravenUtils';
+import * as Sentry from '@sentry/browser';
+import redirectToLandingPage from 'src/html/redirect3DS';
+import { initSentry } from 'src/utils/sentryUtils';
 
 export default function handler(req, res) {
 	const {
@@ -12,8 +12,8 @@ export default function handler(req, res) {
 	const sessionId = req.query['cko-session-id'];
 	const tourGroupId = req.query.tgid;
 	PaymentUtils.confirmPayment(piid, sessionId);
-	init();
-	Raven.captureMessage(THREE_DS_MESSAGE.FAILURE, {
+	initSentry();
+	Sentry.captureMessage(THREE_DS_MESSAGE.FAILURE, {
 		extra: {
 			piid,
 			sessionId,

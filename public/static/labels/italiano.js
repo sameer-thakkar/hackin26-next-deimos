@@ -492,6 +492,8 @@ export const IT = {
 	CPUD_PHONE_HELPER_TEXT:
 		"Potremmo utilizzare l'indirizzo anche per informarti su eventuali aggiornamenti",
 	CPUD_ERROR_PHONE: 'Inserisci un numero di telefono valido',
+	CP_CONFIRM_NAVIGATION:
+		'Votre réservation est en cours et ne sera pas traitée si vous quittez cette page.',
 
 	PMPCMN_PAYMENT_DETAILS: 'Aggiungi i dati di pagamento',
 	PMPCMN_LIKELY_TO_SELL_OUT: "Prossimo all'esaurimento",

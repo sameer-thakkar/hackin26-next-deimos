@@ -3,12 +3,12 @@
  */
 import sessionStore from 'sessionstorage';
 
-const Raven =
+const Sentry =
 	process.env.PLATFORM === 'server'
 		? {
 				captureException: () => {},
 		  }
-		: require('raven-js');
+		: require('@sentry/browser');
 
 /* NOte:
  * Session storage gives at max 5mb, and is supported in mordern browsers only.
@@ -28,7 +28,7 @@ export const write = (key, value) => {
 		sessionStore.setItem(key, value);
 	} catch (e) {
 		clear();
-		Raven.captureException(
+		Sentry.captureException(
 			new Error('Session Store overflowed and cleared'),
 		);
 	}

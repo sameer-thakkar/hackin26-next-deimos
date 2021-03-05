@@ -2,12 +2,12 @@ import * as storejs from 'store';
 import { fromJS, Map } from 'immutable';
 import { STORE_ENTITY_TYPE } from 'Constants/constants';
 
-const Raven =
+const Sentry =
 	process.env.PLATFORM === 'server'
 		? {
 				captureException: () => {},
 		  }
-		: require('raven-js');
+		: require('@sentry/browser');
 
 export const isEnabled = () => {
 	return storejs.enabled;
@@ -32,7 +32,7 @@ export const write = (key, value) => {
 			storejs.set(key, value);
 		} catch (e) {
 			clear();
-			Raven.captureException(
+			Sentry.captureException(
 				new Error('Local Store overflowed and cleared'),
 			);
 		}
