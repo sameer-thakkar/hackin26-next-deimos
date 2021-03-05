@@ -1,0 +1,134 @@
+// import { useEffect, useRef } from 'react';
+import { useSelector } from 'react-redux';
+import styled from 'styled-components';
+import PropTypes from 'prop-types';
+import { TextBlock } from '@headout/aer';
+
+import Accordion from 'Components/common/covid19Travel/accordion';
+import withCookies from 'HOC/withCookies';
+
+import { getProduct } from 'Utils/stateUtils';
+import { trackEvent } from 'Utils/analytics';
+
+import getFaqsById from 'Constants/faqContent';
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+import { useRouter } from 'next/router';
+
+const H2 = styled.h2`
+	font-family: ${fonts.GRAPHIK};
+	font-weight: 600;
+	font-size: 2.4em;
+	line-height: 1.2em;
+	margin: 4em 0 1em;
+	letter-spacing: -0.0025em;
+	@media (max-width: 768px) {
+		font-size: 2em;
+		margin: 1.5em 0;
+		padding: 0 1.5rem;
+	}
+`;
+
+const FaqWrapper = styled.div`
+	border-top: 1px ${colors.GREY} solid;
+	max-width: 120em;
+	margin: 0 auto 5em;
+	div {
+		max-width: 100em;
+	}
+	div[role='button'] {
+		margin: 1em 0;
+		div {
+			user-select: text;
+		}
+		@media (max-width: 768px) {
+			margin: 0;
+		}
+	}
+	p {
+		user-select: text;
+		button,
+		a {
+			font-size: inherit;
+			color: ${colors.PINK};
+		}
+		br {
+			height: 10em;
+		}
+	}
+	@media (max-width: 768px) {
+		padding-bottom: 15vh;
+		margin-bottom: 0;
+	}
+`;
+
+const SelectionAndCheckoutFaqs = ({
+	id,
+	selectionPageData,
+	checkoutPageData,
+	cookies,
+}) => {
+	const product = useSelector(state => getProduct(state, id));
+
+	// const renderFAQs = useRef();
+
+	const {
+		query: { lang },
+	} = useRouter();
+
+	// Don't render FAQs on a Combo page
+	if (product.get('allTags').indexOf('COMBO') !== -1) {
+		return null;
+	}
+
+	const questions = getFaqsById(
+		lang,
+		strings,
+		id,
+		selectionPageData,
+		checkoutPageData,
+	);
+	return (
+		<FaqWrapper id='booking-flow-faqs'>
+			<div>
+				<H2 className='faq-heading-text'>
+					{strings.PURCHASE_AND_GIFT_CREDITS.FAQ}
+				</H2>
+				{questions
+					.filter(qa => qa !== null)
+					.map((qa, i) => (
+						<Accordion
+							isOpenOverride={i === 0}
+							heading={qa.question}
+							key={`acc-${i}`}
+							clickEvent={() =>
+								trackEvent({
+									eventName: 'FAQ Question clicked',
+									qid: qa.qid,
+									tgid: id,
+								})
+							}
+						>
+							<TextBlock
+								size='2'
+								tailwind='text-lg leading-10'
+								key={`ans-${i}}`}
+							>
+								{qa.answer}
+							</TextBlock>
+						</Accordion>
+					))}
+			</div>
+		</FaqWrapper>
+	);
+};
+
+SelectionAndCheckoutFaqs.propTypes = {
+	id: PropTypes.number.isRequired,
+	selectionPageData: PropTypes.object,
+	checkoutPageData: PropTypes.object,
+};
+
+export default withCookies(SelectionAndCheckoutFaqs);

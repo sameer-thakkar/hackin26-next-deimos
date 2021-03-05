@@ -40,6 +40,7 @@ const Title = styled.div`
 
 const ContentBlock = styled.div<{ isOpen: boolean }>`
 	display: ${({ isOpen }) => (isOpen ? 'block' : 'none')};
+	cursor: pointer;
 	:focus {
 		outline: none;
 	}
@@ -48,22 +49,25 @@ const ContentBlock = styled.div<{ isOpen: boolean }>`
 const Accordion: React.FC<{
 	heading: string;
 	isOpenOverride?: boolean;
-}> = ({ heading, children, isOpenOverride = false }) => {
+	clickEvent?: () => void | undefined;
+}> = ({ heading, children, isOpenOverride = false, clickEvent }) => {
 	const [isOpen, setOpen] = React.useState(false || isOpenOverride);
 
 	React.useEffect(() => {
 		setOpen(isOpenOverride);
 	}, [isOpenOverride]);
 
+	const handleClick = () => {
+		setOpen(c => !c);
+	};
+
 	return (
-		<StyledAccordion isOpen={isOpen}>
+		<StyledAccordion isOpen={isOpen} onClick={clickEvent}>
 			<Title
 				role='button'
 				tabIndex={0}
 				className='question'
-				onClick={() => {
-					setOpen(c => !c);
-				}}
+				onClick={handleClick}
 			>
 				<div>{heading}</div>
 				<div
@@ -75,7 +79,9 @@ const Accordion: React.FC<{
 					<CHEVRON />
 				</div>
 			</Title>
-			<ContentBlock isOpen={isOpen}>{children}</ContentBlock>
+			<ContentBlock isOpen={isOpen} onClick={handleClick}>
+				{children}
+			</ContentBlock>
 		</StyledAccordion>
 	);
 };

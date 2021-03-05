@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import exitIntentDetector from 'ouibounce';
+import styled from 'styled-components';
 import {
 	getBooking,
 	getHost,
@@ -12,6 +13,8 @@ import {
 } from 'Utils/stateUtils';
 import {
 	getAnalyticsFlowType,
+	getExperiencePolicyInfo,
+	getOperationalHours,
 	isFlexiTourInfo,
 	isSingleDateProduct,
 	isSingleTimeProduct,
@@ -21,6 +24,7 @@ import {
 	getExitIntentPopupProps,
 	getOnMouseExitBehaviourConfig,
 } from 'Utils/exitIntentExperimentUtils';
+import { formatTime } from 'Utils/dateUtils';
 import { setBookingTime, setBookingTourId } from 'Actions/booking';
 import BookingFlowTitle from 'Components/common/bookingFlowTitle';
 import DateListWrapper from './dateListWrapper';
@@ -29,12 +33,22 @@ import VariantWrapper from './variantWrapper';
 import TimeListWrapper from './timeList';
 import CheckoutHeader from './headerBookingFlow';
 import { strings } from 'Constants/strings';
-import { INFORMATION_BANNER_TYPE, PAGE_TYPE } from 'Constants/constants';
+import {
+	INFORMATION_BANNER_TYPE,
+	PAGE_TYPE,
+	DESCRIPTORS,
+} from 'Constants/constants';
 import InformationalBanner from 'Components/common/informationalBanner';
 import Conditional from 'Components/common/conditional';
 import PageLoader from 'Components/common/pageLoader';
+import SelectionAndCheckoutFaqs from 'Components/common/selectionAndCheckoutFaqs';
+import JumpToSectionLink from 'Components/common/jumpToSectionLink';
 import { trackPageView } from 'Utils/analytics';
 import { getAvailableInventory } from 'Utils/pricingUtils';
+
+const PaddingDiv = styled.div`
+	height: 10em;
+`;
 
 class SelectScreen extends React.Component {
 	static propTypes = {
@@ -86,13 +100,31 @@ class SelectScreen extends React.Component {
 	};
 
 	render() {
-		const { id, pricing, product, isDiscountedFutureProduct } = this.props;
+		const {
+			booking,
+			id,
+			pricing,
+			product,
+			isDiscountedFutureProduct,
+		} = this.props;
 		if (pricing && product) {
 			const { inventoryStructure, tourMap } = pricing;
+			const { cancellation } = product;
+			const isInstantlyConfirmable =
+				product.getIn(['descriptors', 0, 'code']) ===
+				DESCRIPTORS.INSTANT_CONFIRMATION;
 			const isSingleTime = isSingleTimeProduct(inventoryStructure);
 			const isSingleDate = isSingleDateProduct(inventoryStructure);
 			const isSingleVariant = isSingleVariantProduct(inventoryStructure);
 			const { isFlexiHomo } = isFlexiTourInfo(tourMap);
+
+			const operationalHours = getOperationalHours(pricing, booking);
+
+			const {
+				isStrictBookingPolicy,
+				amendableUntil,
+			} = getExperiencePolicyInfo(pricing, booking, product);
+
 			return (
 				<div className='desktop-select-screen-page-container'>
 					<CheckoutHeader />
@@ -111,7 +143,12 @@ class SelectScreen extends React.Component {
 										? strings.VP_TITLE_DATE
 										: strings.VP_TITLE_SELECT_DATE
 								}
-							/>
+							>
+								<JumpToSectionLink
+									title={strings.VP_HAVE_QUESTIONS}
+									to='booking-flow-faqs'
+								/>
+							</BookingFlowTitle>
 							<DateListWrapper id={id} />
 							{isSingleTime && isSingleDate ? null : (
 								<div
@@ -144,8 +181,24 @@ class SelectScreen extends React.Component {
 							}
 						/>
 					</div>
-					<div style={{ height: '20em' }} />
+					<SelectionAndCheckoutFaqs
+						id={id}
+						selectionPageData={{
+							cancellationPolicy: cancellation,
+							operationalHours: operationalHours
+								? strings.formatString(
+										strings.FROM_TO_TIME,
+										formatTime(operationalHours.startTime),
+										formatTime(operationalHours.endTime),
+								  )
+								: null,
+							isInstantlyConfirmable,
+							isStrictBookingPolicy,
+							amendableUntil,
+						}}
+					/>
 					{/* Whitespace for footer */}
+					<PaddingDiv />
 					<ImageModal {...getExitIntentPopupProps(this)} />
 				</div>
 			);

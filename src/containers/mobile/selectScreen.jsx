@@ -14,10 +14,13 @@ import {
 	getAnalyticsFlowType,
 	getBookingFlowRoute,
 	getBookingFlowUrl,
+	getExperiencePolicyInfo,
+	getOperationalHours,
 	isSingleDateProduct as isSingleDateProductFromBookingFlowUtils,
 	isSingleVariantProduct,
 	isUnavailableProduct,
 } from 'Utils/bookingFlowUtils';
+import { formatTime } from 'Utils/dateUtils';
 import { setBookingTime, setBookingTourId } from 'Actions/booking';
 import { fetchPricing } from 'Thunks/pricing';
 import LeftRightContent from 'Components/mobile/leftRightContent';
@@ -36,12 +39,15 @@ import {
 	INFORMATION_BANNER_TYPE,
 	PAGE_TYPE,
 	VARIANT_FLOW_TYPE,
+	DESCRIPTORS,
 } from 'Constants/constants';
 import InformationalBanner from 'Components/common/informationalBanner';
 import Conditional from 'Components/common/conditional';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
+import SelectionAndCheckoutFaqs from 'Components/common/selectionAndCheckoutFaqs';
+import JumpToSectionLink from 'Components/common/jumpToSectionLink';
 
 class SelectScreen extends React.Component {
 	static propTypes = {
@@ -219,13 +225,27 @@ class SelectScreen extends React.Component {
 			isNextAvailableDateClick,
 		} = this.state;
 		const {
+			booking,
 			id,
 			children,
 			pricing,
 			isDiscountedFutureProduct,
 			isSingleVariantDiscountedFuture,
+			product,
 		} = this.props;
 		if (!pricing) return <PageLoader />;
+
+		const { cancellation } = product;
+		const isInstantlyConfirmable =
+			product.getIn(['descriptors', 0, 'code']) ===
+			DESCRIPTORS.INSTANT_CONFIRMATION;
+
+		const {
+			isStrictBookingPolicy,
+			amendableUntil,
+		} = getExperiencePolicyInfo(pricing, booking, product);
+		const operationalHours = getOperationalHours(pricing, booking);
+
 		const { inventory, inventoryStructure } = pricing;
 		const isSingleDateProduct = isSingleDateProductFromBookingFlowUtils(
 			inventoryStructure,
@@ -246,7 +266,12 @@ class SelectScreen extends React.Component {
 										? strings.VP_TITLE_DATE
 										: strings.VP_TITLE_SELECT_DATE
 								}
-							/>
+							>
+								<JumpToSectionLink
+									title={strings.VP_HAVE_QUESTIONS}
+									to='booking-flow-faqs'
+								/>
+							</BookingFlowTitle>
 						}
 						right={
 							isSingleDateProduct ? null : this.getMoreDatesHTML()
@@ -285,6 +310,22 @@ class SelectScreen extends React.Component {
 				{showLoader && !isCalendarOpen && inventory ? (
 					<PageLoader className={'more-date-loader'} />
 				) : null}
+				<SelectionAndCheckoutFaqs
+					id={id}
+					selectionPageData={{
+						cancellationPolicy: cancellation,
+						operationalHours: operationalHours
+							? strings.formatString(
+									strings.FROM_TO_TIME,
+									formatTime(operationalHours.startTime),
+									formatTime(operationalHours.endTime),
+							  )
+							: null,
+						isInstantlyConfirmable,
+						isStrictBookingPolicy,
+						amendableUntil,
+					}}
+				/>
 			</div>
 		);
 	}

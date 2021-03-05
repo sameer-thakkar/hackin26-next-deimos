@@ -1,0 +1,899 @@
+import { openChat } from 'Utils/chatUtils';
+import { FAQ_POI_IDS } from 'Constants/constants';
+
+const QIDS = {
+	COMMON: {
+		CANCELLATION: 'CMN_CANCELLATION',
+		CONFIRMATION_WHEN: 'CMN_CONFIRM_WHEN',
+		BOOKING_POLICY: 'CMN_BOOKING_POLICY',
+		BOOKING_FEE: 'CMN_BOOKING_FEE',
+		TICKETS_CHILDREN: 'CMN_TICKETS_CHILDREN',
+		EXPERIENCE_DURATION: 'CMN_EXPERIENCE_DURATION',
+		CAN_BE_USED_BY_ANOTHER: 'CMN_CAN_USED_BY_ANOTHER',
+		UNABLE_TO_SELECT_MORE: 'CMN_UNABLE_TO_SELECT_MORE',
+		BOOKING_FOR_MULTIPLE: 'CMN_MULTIPLE_BOOKING',
+		PAYMENT_MODES: 'CMN_PAYMENT_MODES',
+	},
+
+	DEFAULT: {
+		OPERATIONAL_HOURS: 'DFLT_OPERATIONAL_HRS',
+		UNABLE_TO_SELECT_DATE: 'DFLT_UNABLE_TO_SELECT_DATE',
+	},
+
+	DUBAI_SAFARI_PARK: {
+		CANCELLATION: 'DSF_CANCELLATION',
+		TICKETS_DIFFERENCE: 'DSF_TICKETS_DIFFERENCE',
+		PERSONAL_CARS: 'DSF_PERSONAL_CAR',
+		FOOD_STALS: 'DSF_FOOD_STALS',
+		DATE_UNAVAILABLE: 'DSF_DATE_UNAVALBL',
+		TICKETS_KIDS: 'DSF_TICKETS_KIDS',
+	},
+
+	VATICAN_AND_CISTINE: {
+		DISABLED: 'VNC_DISABLED',
+		SAINT_PETERS_BASILICA: 'VNC_SAINT_PETERS_BASILICA',
+	},
+
+	DUBAI_FRAME: {
+		VALIDITY: 'DF_VALIDITY',
+		DATE_UNAVAILABLE: 'DF_DATE_UNAVAILABLE',
+	},
+
+	BURJ: {
+		RESCHEDULE: 'BURJ_RESCHEDULE',
+		PASSPORT: 'BURJ_PASSPORT',
+	},
+
+	IMG: {
+		TOURISTS_OR_RESIDENTS: 'IMG_TOURISTS_OR_RESIDENTS',
+		RIDES: 'IMG_RIDES',
+		FAST_TRACK_ACCESS: 'IMG_FAST_TRACK_ACCESS',
+		REDUCED_PRICE: 'IMG_REDUCED_PRICE',
+		ENTRY_CHILDREN: 'IMG_ENTRY_CHILDREN',
+	},
+
+	GARDENS_BY_THE_BAY: {
+		TIME_SLOTS: 'GBTB_TIME_SLOTS',
+		WHAT_IF_RAIN: 'GBTB_WHAT_IF_RAIN',
+	},
+
+	GARDEN_GLOW: {
+		AGE_LIMIT: 'GG_AGE_LIMIT',
+		VALIDITY: 'GG_VALIDITY',
+		CARRY_FOOD: 'GG_CARRY_FOOD',
+	},
+
+	FLORAL_FANTASY: {
+		AGE_LIMIT: 'FF_AGE_LIMIT',
+		TIME_SLOTS: 'FF_TIME_SLOTS',
+		WHAT_IF_RAIN: 'FF_WHAT_IF_RAIN',
+	},
+};
+
+const getHrefs = (lang = 'en') => {
+	const HREFS = {
+		DUBAI_FRAME: '/dubai-frame/dubai-frame-tickets-skip-the-line-e-8541/',
+		IMG_WORLD_UNLIMITED:
+			'/img-worlds-of-adventure/img-worlds-of-adventure-unlimited-access-to-all-rides-e-4445/',
+		IMG_FAST_TRACK:
+			'/img-worlds-of-adventure/img-worlds-of-adventure-fast-track-access-e-6867/',
+		GARDEN_GLOW: '/dubai-garden-glow/dubai-garden-glow-tickets-e-7210/',
+	};
+	Object.keys(HREFS).forEach(function (key) {
+		HREFS[key] = lang + HREFS[key];
+	});
+	return HREFS;
+};
+
+const getQNAs = (lang, strings) => {
+	const {
+		PLACEHOLDERS,
+		COMMON,
+		DEFAULT,
+		DUBAI_SAFARI_PARK,
+		VATICAN_AND_CISTINE,
+		DUBAI_FRAME,
+		BURJ,
+		IMG,
+		GARDENS_BY_THE_BAY,
+		GARDEN_GLOW,
+		FLORAL_FANTASY,
+	} = strings.FAQS;
+
+	const Hrefs = getHrefs(lang);
+
+	const commonQuestions = {
+		cancellation: cancellationPolicy => {
+			if (!cancellationPolicy) {
+				return null;
+			}
+			const question = COMMON.CANCELLATION.QUESTION;
+			const qid = QIDS.COMMON.CANCELLATION;
+
+			if (/<p>/.test(cancellationPolicy)) {
+				let answer = cancellationPolicy.match(/<p>(.*)<\/p>/)[1];
+				answer = answer.endsWith('.') ? answer : answer.concat('.');
+				return { question, answer };
+			}
+			return { qid, question, answer: cancellationPolicy };
+		},
+
+		confirmationWhen: isInstantlyConfirmable => ({
+			qid: QIDS.COMMON.CONFIRMATION_WHEN,
+			question: COMMON.CONFIRMATION_WHEN.QUESTION,
+			answer: isInstantlyConfirmable
+				? COMMON.CONFIRMATION_WHEN.ANSWER.INSTANT
+				: COMMON.CONFIRMATION_WHEN.ANSWER.NON_INSTANT,
+		}),
+
+		changesPolicy: (isStrictBookingPolicy, amendableUntil) => {
+			if (isStrictBookingPolicy === null) {
+				return null;
+			}
+
+			const question = COMMON.BOOKING_POLICY.QUESTION;
+			const qid = QIDS.COMMON.BOOKING_POLICY;
+			let answer;
+
+			if (isStrictBookingPolicy) {
+				answer = strings.formatString(
+					COMMON.BOOKING_POLICY.ANSWER.STRICT,
+					<button onClick={() => openChat()}>
+						{PLACEHOLDERS.HERE}
+					</button>,
+				);
+			} else {
+				const shortenedAmendableUntil =
+					amendableUntil > 72 ? amendableUntil / 24 : amendableUntil;
+				const daysOrHours =
+					amendableUntil > 72
+						? PLACEHOLDERS.DAYS
+						: PLACEHOLDERS.HOURS;
+				answer = strings.formatString(
+					COMMON.BOOKING_POLICY.ANSWER.FLEXI,
+					shortenedAmendableUntil,
+					daysOrHours,
+				);
+			}
+			return { qid, question, answer };
+		},
+
+		bookingFee: bookingFee =>
+			bookingFee
+				? {
+						qid: QIDS.COMMON.BOOKING_FEE,
+						question: COMMON.BOOKING_FEE.QUESTION,
+						answer: COMMON.BOOKING_FEE.ANSWER,
+				  }
+				: null,
+		ticketsForChildren: minAge =>
+			minAge
+				? {
+						qid: QIDS.COMMON.TICKETS_CHILDREN,
+						question: COMMON.TICKETS_CHILDREN.QUESTION,
+						answer: strings.formatString(
+							COMMON.TICKETS_CHILDREN.ANSWER,
+							minAge,
+						),
+				  }
+				: null,
+
+		durationOfExperience: (isFixedDuration, experienceDuration) => ({
+			qid: QIDS.COMMON.EXPERIENCE_DURATION,
+			question: COMMON.EXPERIENCE_DURATION.QUESTION,
+			answer: isFixedDuration
+				? strings.formatString(
+						COMMON.EXPERIENCE_DURATION.ANSWER.FIXED,
+						experienceDuration,
+				  )
+				: COMMON.EXPERIENCE_DURATION.ANSWER.FLEXI,
+		}),
+
+		canTicketBeUsedByAnotherPerson: (certain = false, experienceName) => ({
+			qid: QIDS.COMMON.CAN_BE_USED_BY_ANOTHER,
+			question: COMMON.CAN_BE_USED_BY_ANOTHER.QUESTION,
+			answer: certain
+				? strings.formatString(
+						COMMON.CAN_BE_USED_BY_ANOTHER.ANSWER.YES,
+						experienceName,
+				  )
+				: COMMON.CAN_BE_USED_BY_ANOTHER.ANSWER.MAYBE,
+		}),
+
+		unableToSelectMoreTickets: {
+			qid: QIDS.COMMON.UNABLE_TO_SELECT_MORE,
+			question: COMMON.UNABLE_TO_SELECT_MORE.QUESTION,
+			answer: strings.formatString(
+				COMMON.UNABLE_TO_SELECT_MORE.ANSWER,
+				<button onClick={() => openChat()}>{PLACEHOLDERS.HERE}</button>,
+			),
+		},
+
+		bookingForMultiple: (isInfoRequiredForAllPax = false) =>
+			isInfoRequiredForAllPax
+				? null
+				: {
+						qid: QIDS.COMMON.BOOKING_FOR_MULTIPLE,
+						question: COMMON.BOOKING_FOR_MULTIPLE.QUESTION,
+						answer: COMMON.BOOKING_FOR_MULTIPLE.ANSWER,
+				  },
+		modesOfPayment: {
+			qid: QIDS.COMMON.PAYMENT_MODES,
+			question: COMMON.PAYMENT_MODES.QUESTION,
+			answer: COMMON.PAYMENT_MODES.ANSWER,
+		},
+	};
+
+	const defaultQuestions = {
+		selectionPage: ({
+			cancellationPolicy,
+			isInstantlyConfirmable,
+			isStrictBookingPolicy,
+			amendableUntil = null,
+			operationalHours,
+		}) => [
+			commonQuestions.cancellation(cancellationPolicy),
+
+			commonQuestions.confirmationWhen(isInstantlyConfirmable),
+
+			commonQuestions.changesPolicy(
+				isStrictBookingPolicy,
+				amendableUntil,
+			),
+
+			operationalHours
+				? {
+						qid: QIDS.DEFAULT.OPERATIONAL_HOURS,
+						question: DEFAULT.OPERATIONAL_HOURS.QUESTION,
+						answer: `${operationalHours}`,
+				  }
+				: null,
+
+			{
+				qid: QIDS.DEFAULT.UNABLE_TO_SELECT_DATE,
+				question: DEFAULT.UNABLE_TO_SELECT_DATE.QUESTION,
+				answer: strings.formatString(
+					DEFAULT.UNABLE_TO_SELECT_DATE.ANSWER,
+					<button onClick={() => openChat()}>
+						{PLACEHOLDERS.CHAT}
+					</button>,
+				),
+			},
+		],
+
+		checkoutPage: ({
+			cancellationPolicy,
+			bookingFee,
+			minAge,
+			isFixedDuration,
+			experienceDuration,
+			isInfoRequiredForAllPax,
+		}) => [
+			commonQuestions.cancellation(cancellationPolicy),
+
+			commonQuestions.bookingFee(bookingFee),
+
+			commonQuestions.ticketsForChildren(minAge),
+
+			commonQuestions.durationOfExperience(
+				isFixedDuration,
+				experienceDuration,
+			),
+
+			commonQuestions.canTicketBeUsedByAnotherPerson(),
+			commonQuestions.unableToSelectMoreTickets,
+
+			commonQuestions.bookingForMultiple(isInfoRequiredForAllPax),
+
+			commonQuestions.modesOfPayment,
+		],
+	};
+
+	const dubaiSafariParkQuestions = {
+		selectionPage: [
+			{
+				qid: QIDS.DUBAI_SAFARI_PARK.CANCELLATION,
+				question: DUBAI_SAFARI_PARK.CANCELLATION.QUESTION,
+				answer: DUBAI_SAFARI_PARK.CANCELLATION.ANSWER,
+			},
+			{
+				qid: QIDS.DUBAI_SAFARI_PARK.TICKETS_DIFFERENCE,
+				question: DUBAI_SAFARI_PARK.TICKETS_DIFFERENCE.QUESTION,
+				answer: DUBAI_SAFARI_PARK.TICKETS_DIFFERENCE.ANSWER,
+			},
+			{
+				qid: QIDS.DUBAI_SAFARI_PARK.PERSONAL_CARS,
+				question: DUBAI_SAFARI_PARK.PERSONAL_CARS.QUESTION,
+				answer: DUBAI_SAFARI_PARK.PERSONAL_CARS.ANSWER,
+			},
+			{
+				qid: QIDS.DUBAI_SAFARI_PARK.FOOD_STALS,
+				question: DUBAI_SAFARI_PARK.FOOD_STALS.QUESTION,
+				answer: DUBAI_SAFARI_PARK.FOOD_STALS.ANSWER,
+			},
+			{
+				qid: QIDS.DUBAI_SAFARI_PARK.DATE_UNAVAILABLE,
+				question: DUBAI_SAFARI_PARK.DATE_UNAVAILABLE.QUESTION,
+				answer: DUBAI_SAFARI_PARK.DATE_UNAVAILABLE.ANSWER,
+			},
+		],
+
+		checkoutPage: (
+			cancellationPolicy,
+			bookingFee,
+			isFixedDuration,
+			experienceDuration,
+			isInfoRequiredForAllPax,
+		) => [
+			commonQuestions.cancellation(cancellationPolicy),
+
+			commonQuestions.bookingFee(bookingFee),
+
+			{
+				qid: QIDS.DUBAI_SAFARI_PARK.TICKETS_KIDS,
+				question: DUBAI_SAFARI_PARK.TICKETS_KIDS.QUESTION,
+				answer: DUBAI_SAFARI_PARK.TICKETS_KIDS.ANSWER,
+			},
+
+			commonQuestions.durationOfExperience(
+				isFixedDuration,
+				experienceDuration,
+			),
+			commonQuestions.unableToSelectMoreTickets,
+			commonQuestions.bookingForMultiple(isInfoRequiredForAllPax),
+			commonQuestions.modesOfPayment,
+		],
+	};
+
+	const vaticanAndSistineQuestions = {
+		selectionPage: (cancellationPolicy, isInstantlyConfirmable) => [
+			commonQuestions.cancellation(cancellationPolicy),
+			commonQuestions.confirmationWhen(isInstantlyConfirmable),
+			{
+				qid: QIDS.VATICAN_AND_CISTINE.DISABLED,
+				question: VATICAN_AND_CISTINE.DISABLED.QUESTION,
+				answer: VATICAN_AND_CISTINE.DISABLED.ANSWER,
+			},
+			{
+				qid: QIDS.VATICAN_AND_CISTINE.SAINT_PETERS_BASILICA,
+				question: VATICAN_AND_CISTINE.SAINT_PETERS_BASILICA.QUESTION,
+
+				answer: strings.formatString(
+					VATICAN_AND_CISTINE.SAINT_PETERS_BASILICA.ANSWER,
+					<button onClick={() => openChat()}>
+						{PLACEHOLDERS.HERE}
+					</button>,
+				),
+			},
+		],
+		checkoutPage: (
+			cancellationPolicy,
+			minAge,
+			isFixedDuration,
+			experienceDuration,
+			isInfoRequiredForAllPax,
+		) => [
+			commonQuestions.cancellation(cancellationPolicy),
+
+			commonQuestions.ticketsForChildren(minAge),
+			commonQuestions.durationOfExperience(
+				isFixedDuration,
+				experienceDuration,
+			),
+			commonQuestions.canTicketBeUsedByAnotherPerson(),
+			commonQuestions.unableToSelectMoreTickets,
+			commonQuestions.bookingForMultiple(isInfoRequiredForAllPax),
+			commonQuestions.modesOfPayment,
+		],
+	};
+
+	const dubaiFrameQuestions = {
+		selectionPage: (cancellationPolicy, isInstantlyConfirmable) => [
+			commonQuestions.cancellation(cancellationPolicy),
+			commonQuestions.confirmationWhen(isInstantlyConfirmable),
+			{
+				qid: QIDS.DUBAI_FRAME.VALIDITY,
+				question: DUBAI_FRAME.VALIDITY.QUESTION,
+				answer: strings.formatString(
+					DUBAI_FRAME.VALIDITY.ANSWER,
+					<a
+						href={Hrefs.DUBAI_FRAME}
+						target='_blank'
+						rel='noreferrer noopener'
+					>
+						{PLACEHOLDERS.DUBAI_FRAME_TCKTS}
+					</a>,
+				),
+			},
+			{
+				qid: QIDS.DUBAI_FRAME.DATE_UNAVAILABLE,
+				question: DUBAI_FRAME.DATE_UNAVAILABLE.QUESTION,
+				answer: strings.formatString(
+					DUBAI_FRAME.DATE_UNAVAILABLE.ANSWER,
+					<button onClick={() => openChat()}>
+						{PLACEHOLDERS.HERE}
+					</button>,
+				),
+			},
+		],
+		checkoutPage: (
+			cancellationPolicy,
+			bookingFee,
+			isFixedDuration,
+			experienceDuration,
+			isInfoRequiredForAllPax,
+		) => [
+			commonQuestions.cancellation(cancellationPolicy),
+
+			commonQuestions.bookingFee(bookingFee),
+			commonQuestions.ticketsForChildren(3),
+			commonQuestions.durationOfExperience(
+				isFixedDuration,
+				experienceDuration,
+			),
+			commonQuestions.canTicketBeUsedByAnotherPerson(),
+			commonQuestions.bookingForMultiple(isInfoRequiredForAllPax),
+			commonQuestions.modesOfPayment,
+		],
+	};
+
+	const burjQuestions = {
+		selectionPage: (
+			cancellationPolicy,
+			isStrictBookingPolicy,
+			amendableUntil,
+		) => [
+			commonQuestions.cancellation(cancellationPolicy),
+
+			commonQuestions.changesPolicy(
+				isStrictBookingPolicy,
+				amendableUntil,
+			),
+			{
+				qid: QIDS.BURJ.RESCHEDULE,
+				question: BURJ.RESCHEDULE.QUESTION,
+				answer: BURJ.RESCHEDULE.ANSWER,
+			},
+			{
+				qid: QIDS.BURJ.PASSPORT,
+				question: BURJ.PASSPORT.QUESTION,
+				answer: BURJ.PASSPORT.ANSWER,
+			},
+		],
+
+		checkoutPage: (
+			cancellationPolicy,
+			bookingFee,
+			isFixedDuration,
+			experienceDuration,
+			isInfoRequiredForAllPax,
+		) => [
+			commonQuestions.cancellation(cancellationPolicy),
+
+			commonQuestions.bookingFee(bookingFee),
+			commonQuestions.ticketsForChildren(3),
+			commonQuestions.durationOfExperience(
+				isFixedDuration,
+				experienceDuration,
+			),
+			commonQuestions.canTicketBeUsedByAnotherPerson(),
+			commonQuestions.bookingForMultiple(isInfoRequiredForAllPax),
+			commonQuestions.modesOfPayment,
+		],
+	};
+
+	const imgQuestions = {
+		selectionPage: cancellationPolicy => [
+			commonQuestions.cancellation(cancellationPolicy),
+			{
+				qid: QIDS.IMG.TOURISTS_OR_RESIDENTS,
+				question: IMG.TOURISTS_OR_RESIDENTS.QUESTION,
+				answer: IMG.TOURISTS_OR_RESIDENTS.ANSWER,
+			},
+			{
+				qid: QIDS.IMG.RIDES,
+				question: IMG.RIDES.QUESTION,
+				answer: (
+					<>
+						{IMG.RIDES.ANSWER[0]}
+						<div className='mb-1' />
+						{strings.formatString(
+							IMG.RIDES.ANSWER[1],
+							<a
+								href={Hrefs.IMG_WORLD_UNLIMITED}
+								target='_blank'
+								rel='noreferrer noopener'
+							>
+								{PLACEHOLDERS.IMG_FAST_TRACK}
+							</a>,
+						)}
+						<div className='mb-1' />
+
+						{strings.formatString(
+							IMG.RIDES.ANSWER[2],
+							<a
+								href={Hrefs.IMG_FAST_TRACK}
+								target='_blank'
+								rel='noreferrer noopener'
+							>
+								{PLACEHOLDERS.IMG_UNLIMITED}
+							</a>,
+						)}
+					</>
+				),
+			},
+			{
+				qid: QIDS.IMG.FAST_TRACK_ACCESS,
+				question: IMG.FAST_TRACK_ACCESS.QUESTION,
+				answer: strings.formatString(
+					IMG.FAST_TRACK_ACCESS.ANSWER,
+					<a
+						href={Hrefs.IMG_FAST_TRACK}
+						target='_blank'
+						rel='noreferrer noopener'
+					>
+						{PLACEHOLDERS.FAST_TRACK_ACCESS}
+					</a>,
+				),
+			},
+			{
+				qid: QIDS.IMG.REDUCED_PRICE,
+				question: IMG.REDUCED_PRICE.QUESTION,
+				answer: IMG.REDUCED_PRICE.ANSWER,
+			},
+		],
+		checkoutPage: (
+			cancellationPolicy,
+			isFixedDuration,
+			experienceDuration,
+			isInfoRequiredForAllPax,
+		) => [
+			commonQuestions.cancellation(cancellationPolicy),
+			{
+				qid: QIDS.IMG.ENTRY_CHILDREN,
+				question: IMG.ENTRY_CHILDREN.QUESTION,
+				answer: IMG.ENTRY_CHILDREN.ANSWER,
+			},
+			commonQuestions.durationOfExperience(
+				isFixedDuration,
+				experienceDuration,
+			),
+			commonQuestions.unableToSelectMoreTickets,
+			commonQuestions.bookingForMultiple(isInfoRequiredForAllPax),
+			commonQuestions.modesOfPayment,
+		],
+	};
+
+	const gardensByTheBayQuestions = {
+		selectionPage: (
+			cancellationPolicy,
+			isStrictBookingPolicy,
+			amendableUntil,
+		) => [
+			commonQuestions.cancellation(cancellationPolicy),
+			{
+				qid: QIDS.GARDENS_BY_THE_BAY.TIME_SLOTS,
+				question: GARDENS_BY_THE_BAY.TIME_SLOTS.QUESTION,
+				answer: GARDENS_BY_THE_BAY.TIME_SLOTS.ANSWER,
+			},
+			commonQuestions.changesPolicy(
+				isStrictBookingPolicy,
+				amendableUntil,
+			),
+			{
+				qid: QIDS.GARDENS_BY_THE_BAY.WHAT_IF_RAIN,
+				question: GARDENS_BY_THE_BAY.WHAT_IF_RAIN.QUESTION,
+				answer: GARDENS_BY_THE_BAY.WHAT_IF_RAIN.ANSWER,
+			},
+		],
+		checkoutPage: (
+			cancellationPolicy,
+			isFixedDuration,
+			experienceDuration,
+			isInfoRequiredForAllPax,
+		) => [
+			commonQuestions.cancellation(cancellationPolicy),
+
+			commonQuestions.ticketsForChildren(3),
+			commonQuestions.durationOfExperience(
+				isFixedDuration,
+				experienceDuration,
+			),
+			commonQuestions.canTicketBeUsedByAnotherPerson(
+				true,
+				'Gardens by the Bay',
+			),
+			commonQuestions.unableToSelectMoreTickets,
+			commonQuestions.bookingForMultiple(isInfoRequiredForAllPax),
+			commonQuestions.modesOfPayment,
+		],
+	};
+
+	const gardenGlowQuestions = {
+		selectionPage: (
+			cancellationPolicy,
+			isInstantlyConfirmable,
+			isStrictBookingPolicy,
+			amendableUntil = null,
+		) => [
+			commonQuestions.cancellation(cancellationPolicy),
+			commonQuestions.confirmationWhen(isInstantlyConfirmable),
+			{
+				qid: QIDS.GARDEN_GLOW.VALIDITY,
+				question: GARDEN_GLOW.VALIDITY.QUESTION,
+				answer: strings.formatString(
+					GARDEN_GLOW.VALIDITY.ANSWER,
+					<a
+						href={Hrefs.GARDEN_GLOW}
+						target='_blank'
+						rel='noreferrer noopener'
+					>
+						Dubai Garden Glow
+					</a>,
+				),
+			},
+			commonQuestions.changesPolicy(
+				isStrictBookingPolicy,
+				amendableUntil,
+			),
+			{
+				qid: QIDS.GARDEN_GLOW.CARRY_FOOD,
+				question: GARDEN_GLOW.CARRY_FOOD.QUESTION,
+				answer: GARDEN_GLOW.CARRY_FOOD.ANSWER,
+			},
+		],
+
+		checkoutPage: (
+			cancellationPolicy,
+			isFixedDuration,
+			experienceDuration,
+			isInfoRequiredForAllPax,
+		) => [
+			commonQuestions.cancellation(cancellationPolicy),
+
+			{
+				qid: QIDS.GARDEN_GLOW.AGE_LIMIT,
+				question: GARDEN_GLOW.AGE_LIMIT.QUESTION,
+				answer: GARDEN_GLOW.AGE_LIMIT.ANSWER,
+			},
+			commonQuestions.durationOfExperience(
+				isFixedDuration,
+				experienceDuration,
+			),
+			commonQuestions.canTicketBeUsedByAnotherPerson(true, 'Garden Glow'),
+			commonQuestions.bookingForMultiple(isInfoRequiredForAllPax),
+			commonQuestions.modesOfPayment,
+		],
+	};
+
+	const floralFantasyQuestions = {
+		selectionPage: (
+			cancellationPolicy,
+			isStrictBookingPolicy,
+			amendableUntil = null,
+		) => [
+			commonQuestions.cancellation(cancellationPolicy),
+			{
+				qid: QIDS.FLORAL_FANTASY.TIME_SLOTS,
+				question: FLORAL_FANTASY.TIME_SLOTS.QUESTION,
+				answer: FLORAL_FANTASY.TIME_SLOTS.ANSWER,
+			},
+			commonQuestions.changesPolicy(
+				isStrictBookingPolicy,
+				amendableUntil,
+			),
+			{
+				qid: QIDS.FLORAL_FANTASY.WHAT_IF_RAIN,
+				question: FLORAL_FANTASY.WHAT_IF_RAIN.QUESTION,
+				answer: FLORAL_FANTASY.WHAT_IF_RAIN.ANSWER,
+			},
+		],
+		checkoutPage: (
+			cancellationPolicy,
+			isFixedDuration,
+			experienceDuration,
+			isInfoRequiredForAllPax,
+		) => [
+			commonQuestions.cancellation(cancellationPolicy),
+
+			{
+				qid: QIDS.FLORAL_FANTASY.AGE_LIMIT,
+				question: FLORAL_FANTASY.AGE_LIMIT.QUESTION,
+				answer: FLORAL_FANTASY.AGE_LIMIT.ANSWER,
+			},
+			commonQuestions.durationOfExperience(
+				isFixedDuration,
+				experienceDuration,
+			),
+			commonQuestions.canTicketBeUsedByAnotherPerson(
+				true,
+				'Floral Fantasy',
+			),
+			commonQuestions.bookingForMultiple(isInfoRequiredForAllPax),
+			commonQuestions.modesOfPayment,
+		],
+	};
+	return {
+		defaultQuestions,
+		dubaiSafariParkQuestions,
+		vaticanAndSistineQuestions,
+		dubaiFrameQuestions,
+		burjQuestions,
+		imgQuestions,
+		gardenGlowQuestions,
+		gardensByTheBayQuestions,
+		floralFantasyQuestions,
+	};
+};
+
+const getFaqsById = (
+	lang,
+	strings,
+	id,
+	selectionPageData = null,
+	checkoutPageData = null,
+) => {
+	const {
+		defaultQuestions,
+		dubaiSafariParkQuestions,
+		vaticanAndSistineQuestions,
+		dubaiFrameQuestions,
+		burjQuestions,
+		imgQuestions,
+		gardenGlowQuestions,
+		gardensByTheBayQuestions,
+		floralFantasyQuestions,
+	} = getQNAs(lang, strings);
+
+	const {
+		dubaiSafariPark,
+		vaticanAndSistine,
+		dubaiFrame,
+		burj,
+		img,
+		gardensByTheBay,
+		gardenGlow,
+		floralFantasy,
+	} = FAQ_POI_IDS;
+
+	if (selectionPageData) {
+		const {
+			cancellationPolicy,
+			isInstantlyConfirmable,
+			isStrictBookingPolicy,
+			amendableUntil,
+		} = selectionPageData;
+
+		if (dubaiSafariPark.includes(id)) {
+			return dubaiSafariParkQuestions.selectionPage;
+		}
+		if (vaticanAndSistine.includes(id)) {
+			return vaticanAndSistineQuestions.selectionPage(
+				cancellationPolicy,
+				isInstantlyConfirmable,
+			);
+		}
+		if (dubaiFrame.includes(id)) {
+			return dubaiFrameQuestions.selectionPage(
+				cancellationPolicy,
+				isInstantlyConfirmable,
+			);
+		}
+		if (burj.includes(id)) {
+			return burjQuestions.selectionPage(
+				cancellationPolicy,
+				isStrictBookingPolicy,
+				amendableUntil,
+			);
+		}
+		if (img.includes(id)) {
+			return imgQuestions.selectionPage(cancellationPolicy);
+		}
+		if (gardensByTheBay.includes(id)) {
+			return gardensByTheBayQuestions.selectionPage(
+				cancellationPolicy,
+				isStrictBookingPolicy,
+				amendableUntil,
+			);
+		}
+		if (gardenGlow.includes(id)) {
+			return gardenGlowQuestions.selectionPage(
+				cancellationPolicy,
+				isInstantlyConfirmable,
+				isStrictBookingPolicy,
+				amendableUntil,
+			);
+		}
+		if (floralFantasy.includes(id)) {
+			return floralFantasyQuestions.selectionPage(
+				cancellationPolicy,
+				isStrictBookingPolicy,
+				amendableUntil,
+			);
+		}
+		return defaultQuestions.selectionPage({ ...selectionPageData });
+	}
+
+	if (checkoutPageData) {
+		const {
+			cancellationPolicy,
+			bookingFee,
+			minAge,
+			isFixedDuration,
+			experienceDuration,
+			isInfoRequiredForAllPax,
+		} = checkoutPageData;
+
+		if (dubaiSafariPark.includes(id)) {
+			return dubaiSafariParkQuestions.checkoutPage(
+				cancellationPolicy,
+				bookingFee,
+				isFixedDuration,
+				experienceDuration,
+				isInfoRequiredForAllPax,
+			);
+		}
+		if (vaticanAndSistine.includes(id)) {
+			return vaticanAndSistineQuestions.checkoutPage(
+				cancellationPolicy,
+				minAge,
+				isFixedDuration,
+				experienceDuration,
+				isInfoRequiredForAllPax,
+			);
+		}
+		if (dubaiFrame.includes(id)) {
+			return dubaiFrameQuestions.checkoutPage(
+				cancellationPolicy,
+				bookingFee,
+				isFixedDuration,
+				experienceDuration,
+				isInfoRequiredForAllPax,
+			);
+		}
+		if (burj.includes(id)) {
+			return burjQuestions.checkoutPage(
+				cancellationPolicy,
+				bookingFee,
+				isFixedDuration,
+				experienceDuration,
+				isInfoRequiredForAllPax,
+			);
+		}
+		if (img.includes(id)) {
+			return imgQuestions.checkoutPage(
+				cancellationPolicy,
+				isFixedDuration,
+				experienceDuration,
+				isInfoRequiredForAllPax,
+			);
+		}
+		if (gardensByTheBay.includes(id)) {
+			return gardensByTheBayQuestions.checkoutPage(
+				cancellationPolicy,
+				isFixedDuration,
+				experienceDuration,
+				isInfoRequiredForAllPax,
+			);
+		}
+		if (gardenGlow.includes(id)) {
+			return gardenGlowQuestions.checkoutPage(
+				cancellationPolicy,
+				isFixedDuration,
+				experienceDuration,
+				isInfoRequiredForAllPax,
+			);
+		}
+		if (floralFantasy.includes(id)) {
+			return floralFantasyQuestions.checkoutPage(
+				cancellationPolicy,
+				isFixedDuration,
+				experienceDuration,
+				isInfoRequiredForAllPax,
+			);
+		}
+		return defaultQuestions.checkoutPage({ ...checkoutPageData });
+	}
+};
+
+export default getFaqsById;

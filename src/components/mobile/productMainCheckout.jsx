@@ -9,6 +9,7 @@ import {
 	getOriginalPrice,
 	getPricePayable,
 	getRetailPriceInUSD,
+	getPricePayableBreakup,
 } from 'Utils/breakupUtils';
 import { validateBookingData } from 'Utils/bookingValidationUtils';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
@@ -28,13 +29,24 @@ import ContextualErrorCard from './contextualErrorCard';
 import BookingUserDetails from './bookingUserDetails';
 import Button from '../common/button';
 import WhyHeadoutStrip from './whyHeadoutStrip';
-import { getPeopleSelections, isBroadwayShow } from 'Utils/bookingUtils';
+import {
+	getPeopleSelections,
+	getPriceProfile,
+	isBroadwayShow,
+} from 'Utils/bookingUtils';
 import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 import CheckoutInformationalBanner from '../common/informationalBanner';
 import { getCheckoutInfoBannerType } from 'Utils/checkoutScreenUtils';
 import { formatPrice } from 'Utils/gen';
-import { bookingFlowReplace, getBookButtonText } from 'Utils/bookingFlowUtils';
+import {
+	bookingFlowReplace,
+	getBookButtonText,
+	getExperienceDurationInHrs,
+	getExperiencePolicyInfo,
+	isInfoRequiredForAllPax,
+} from 'Utils/bookingFlowUtils';
 import Conditional from 'Components/common/conditional';
+import SelectionAndCheckoutFaqs from 'Components/common/selectionAndCheckoutFaqs';
 
 class ProductMainCheckout extends ProductMainCheckoutBase {
 	static propTypes = {
@@ -318,8 +330,10 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		const {
 			booking,
 			host,
+			id,
 			onPromoCodeInputChange,
 			product,
+			pricing,
 			productTags,
 		} = this.props;
 		const {
@@ -329,9 +343,17 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			showBookButton,
 		} = this.state;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
+		const breakup = getBreakup(booking);
+		const priceProfile = getPriceProfile(pricing, booking);
+		const finalProfilePersons = priceProfile.get('persons');
+		const minAge =
+			finalProfilePersons.getIn([1, 'ageFrom']) ??
+			finalProfilePersons.getIn([0, 'ageFrom']);
+
 		if (!selectedDate || !selectedTime || !selectedTourId) {
 			return <PageLoader />;
 		}
+		const pricePayableBreakup = getPricePayableBreakup(breakup);
 		const { pricePayable, profileType } = this.getProcessedData();
 		const { callToAction, onClickCallback } = this.getButtonAction();
 		const bookingStatus = this.getBookingStatus(booking);
@@ -340,6 +362,37 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			cancellationPolicy && cancellationPolicy.get(`${selectedTourId}`)
 				? cancellationPolicy.get(`${selectedTourId}`)
 				: null;
+
+		const experiencePolicyInfo = getExperiencePolicyInfo(
+			pricing,
+			booking,
+			product,
+			true,
+		);
+		let detailedCancellationPolicy;
+		if (
+			!experiencePolicyInfo.isStrictBookingPolicy &&
+			typeof experiencePolicyInfo.amendableUntil === 'object'
+		) {
+			const {
+				date,
+				time,
+				month,
+				year,
+			} = experiencePolicyInfo.amendableUntil;
+			detailedCancellationPolicy = strings.formatString(
+				strings.FREE_CANCELLATION_BANNER
+					.CANCELLATION_UNTIL_X_DATE_Y_TIME,
+				time,
+				date,
+				month,
+				year,
+			);
+		}
+		const experienceDuration = getExperienceDurationInHrs(
+			selectedTourId,
+			pricing,
+		);
 		return (
 			<div
 				className={`product-page-wrapper ${
@@ -362,6 +415,25 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					<Conditional if={pricePayable}>
 						{this.getPaymentSection()}
 					</Conditional>
+
+					<SelectionAndCheckoutFaqs
+						id={id}
+						checkoutPageData={{
+							cancellationPolicy:
+								detailedCancellationPolicy ?? null,
+							bookingFee:
+								pricePayableBreakup?.getIn([3, 'name']) ===
+									'Fees' &&
+								pricePayableBreakup?.getIn([3, 'value']) > 0,
+							minAge: minAge,
+							isFixedDuration: !!experienceDuration,
+							experienceDuration,
+							isInfoRequiredForAllPax: isInfoRequiredForAllPax(
+								booking,
+							),
+						}}
+					/>
+
 					<WhyHeadoutStrip placement='bookingFlow' host={host} />
 					<Conditional if={showBookButton}>
 						<div

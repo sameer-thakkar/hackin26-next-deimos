@@ -188,6 +188,7 @@ export const ES = {
 	VP_TITLE_SELECT_TIME: 'Selecciona una hora de inicio',
 	VP_TITLE_SELECT_VARIANT: 'Selecciona la opción deseada',
 	VP_YOUR_STARTING_TIME: 'Hora de inicio',
+	VP_HAVE_QUESTIONS: '¿Tienes alguna pregunta?',
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
 		normal: 'No hay disponibilidad',
@@ -1026,7 +1027,7 @@ export const ES = {
 
 	// HELP PAGE
 	HELP_PAGE: {
-		HELP: 'Ayuda y Preguntas Frecuentes',
+		HELP: 'Ayuda',
 	},
 
 	// Free Tours
@@ -1722,6 +1723,268 @@ export const ES = {
 				'Explora y reserva las principales atracciones, visitas turísticas, eventos ' +
 				'y cosas que hacer en tu ciudad. Consigue descuentos exclusivos y ' +
 				'acceso prioritario con Headout.',
+		},
+	},
+
+	FAQS: {
+		PLACEHOLDERS: {
+			HERE: 'aquí',
+			CHAT: 'chatea',
+			HOURS: 'horas',
+			DAYS: 'dias',
+			DUBAI_FRAME_TCKTS: 'entradas para Dubai Frame',
+			IMG_FAST_TRACK: 'acceso prioritario a IMG Worlds of Adventure',
+			IMG_UNLIMITED:
+				'IMG Worlds of Adventure: acceso ilimitado a todas las atracciones',
+			FAST_TRACK_ACCESS: 'entradas de acceso prioritario',
+		},
+
+		COMMON: {
+			CANCELLATION: {
+				QUESTION: '¿Puedo cancelar la reserva?',
+			},
+			CONFIRMATION_WHEN: {
+				QUESTION: '¿Cuándo recibiré la confirmación de la reserva?',
+				ANSWER: {
+					INSTANT:
+						'Tu reserva se confirmará instantáneamente y la tendrás en tu bandeja de entrada en un abrir y cerrar de ojos. Comprueba la bandeja de correo no deseado por si acaso.',
+					NON_INSTANT:
+						'Recibirás la confirmación por correo electrónico instantáneamente. Te enviaremos las entradas entre 30 minutos y 2 horas después, dependiendo de la experiencia que hayas reservado.',
+				},
+			},
+			BOOKING_POLICY: {
+				QUESTION: '¿Puedo realizar cambios en mi reserva a posteriori?',
+				ANSWER: {
+					STRICT:
+						'No se pueden realizar cambios en esta reserva debido a una política de cambios estricta. Sin embargo, puedes chatear con nosotros {0) y te ayudaremos.',
+					FLEXI:
+						'Puedes realizar cambios en tu reserva hasta {0} {1} antes del comienzo de tu experiencia.',
+				},
+			},
+			BOOKING_FEE: {
+				QUESTION: '¿Por qué hay una tasa de reserva?',
+				ANSWER:
+					'La tasa incluye los costes de la reserva, las tasas de servicio y los gastos por procesamiento del pago. También cubre el servicio de atención al cliente 24x7 y todos los cargos establecidos por nuestros socios locales.',
+			},
+			TICKETS_CHILDREN: {
+				QUESTION: '¿Hay entradas gratuitas para niños?',
+				ANSWER:
+					'Los niños menos de {0} no necesitan entrada y pueden entrar gratis.',
+			},
+			EXPERIENCE_DURATION: {
+				QUESTION: '¿Cuánto dura mi experiencia?',
+				ANSWER: {
+					FIXED: 'Tu experiencia tiene una duración de {0} horas.',
+					FLEXI: 'Puedes quedarte todo el tiempo que quieras.',
+				},
+			},
+			CAN_BE_USED_BY_ANOTHER: {
+				QUESTION:
+					'¿Puede otra persona utilizar la entrada reservada a mi nombre?',
+				ANSWER: {
+					MAYBE:
+						'La mayoría de nuestras entradas no son estrictamente nominales y pueden ser utilizadas por otra persona. Sin embargo, en algunas experiencias tendrás que mostrar una identificación válida con fotografía que coincida con el nombre en la entrada. Puedes comprobar esta información dentro de la sección "Mis entradas" en la página de la experiencia.',
+					YES:
+						'Sí, las entradas para {0} son tranferibles y puede utilizarlas otra persona. ', // {0} -> experience name
+				},
+			},
+			UNABLE_TO_SELECT_MORE: {
+				QUESTION: '¿Por qué no puedo seleccionar más entradas?',
+				ANSWER:
+					'Si no puedes seleccionar el número de entradas deseado para una franja horaria es porque no quedan plazas disponibles. Puedes intentar reservar otra franja horaria. Si quieres realizar una reserva para más de 10 personas, ponte en contacto con nosotros {0} y te ayudaremos.', // {0} -> 'here'
+			},
+			BOOKING_FOR_MULTIPLE: {
+				QUESTION:
+					'Estoy realizando una reserva para más de una persona y solo hay espacio para introducir el nombre de un viajero. ¿Habrá algún problema si todas las entradas están a mi nombre?',
+				ANSWER:
+					'Para la mayoría de nuestras experiencias solo son necesarios los datos del viajero principal. En el caso de que la visita requiera los datos de todos los viajeros, tendrás la opción de rellenar los datos de los demás.',
+			},
+			PAYMENT_MODES: {
+				QUESTION:
+					'¿Cuáles son las formas de pago aceptadas? ¿Es segura mi transacción?',
+				ANSWER:
+					'Puedes pagar con cualquier tarjeta de crédito o débito o con Apple Pay en la aplicación IOS. Todos los pagos son gestionados por el procesador de pagos más fiable. Headout nunca tiene acceso a los datos de tu tarjeta. ¡Estás en buenas manos!',
+			},
+		},
+
+		DEFAULT: {
+			OPERATIONAL_HOURS: {
+				QUESTION: '¿Cuál es el horario de funcionamiento del local?',
+			},
+			UNABLE_TO_SELECT_DATE: {
+				QUESTION:
+					'No puedo seleccionar la fecha deseada en el calendario. ¿Qué hago?',
+				ANSWER:
+					'Esto se debe probablemente a que la experiencia está agotada o cerrada en esas fechas. Puedes elegir cualquier otra fecha disponible. Si realmente necesitas una fecha específica que no está disponible, {0} con nosotros.', // {0} -> chat
+			},
+		},
+
+		DUBAI_SAFARI_PARK: {
+			CANCELLATION: {
+				QUESTION: '¿Puedo cancelar la reserva?',
+				ANSWER:
+					'La reserva para el Dubai Safari Park no se puede cancelar, modificar ni reembolsar una vez confirmada.',
+			},
+			TICKETS_DIFFERENCE: {
+				QUESTION:
+					"¿Cuál es la diferencia entre las 'entradas' y el 'paquete de viaje Safari'?",
+				ANSWER:
+					"La única diferencia entre ambas experiencias es el viaje adicional en autobús de 45 minutos incluido en el 'paquete de viaje Safari'.",
+			},
+			PERSONAL_CARS: {
+				QUESTION:
+					'¿Podemos conducir nuestros propios coches dentro del Safari Park? ¿Hay coches disponibles en el recinto?',
+				ANSWER:
+					'No, los vehículos personales no están permitidos dentro del Safari Park. En el recinto hay vehículos ecológicos y con energía solar para explorar el parque.',
+			},
+			FOOD_STALS: {
+				QUESTION:
+					'¿Hay puestos de comida en el Safari Park? ¿Podemos llevar nuestra propia comida?',
+				ANSWER:
+					'En el interior del parque hay varios restaurantes que ofrecen tentempiés y comidas. En el Dubai Safari Park no está permitida la comida externa, excepto la infantil.',
+			},
+			DATE_UNAVAILABLE: {
+				QUESTION:
+					'No puedo seleccionar la fecha deseada en el calendario. ¿Qué hago?',
+				ANSWER:
+					'Esto se debe a que esas fechas están agotadas. Puedes elegir cualquier otra fecha disponible.',
+			},
+			TICKETS_KIDS: {
+				QUESTION: '¿Las entradas son gratis para niños?',
+				ANSWER:
+					'La entrada es gratuita para niños menores de 3 años. Para niños de 3 a 12 años hay entradas a precio reducido.',
+			},
+		},
+
+		VATICAN_AND_CISTINE: {
+			DISABLED: {
+				QUESTION:
+					'Soy una persona con discapacidad y tengo un acompañante. ¿Dónde puedo reservar mis entradas?',
+				ANSWER:
+					'Los visitantes con discapacidad no necesitan reservar entradas. Pueden entrar gratis presentando un certificado de discapacidad superior al 74%. El Vaticano permite también la entrada gratuita de un acompañante.',
+			},
+			SAINT_PETERS_BASILICA: {
+				QUESTION:
+					'¿Necesito una entrada adicional para entrar en la Basílica de San Pedro?',
+				ANSWER:
+					'La entrada a la Basílica de San Pedro es gratuita, pero si no quieres hacer colas, puedes comprar las entradas {0}.', // {0} -> here
+			},
+		},
+
+		DUBAI_FRAME: {
+			VALIDITY: {
+				QUESTION: '¿Cuál es el periodo de validez de las entradas?',
+				ANSWER:
+					'Las {0} son válidas durante 6 meses desde la fecha de la reserva.', // {0} -> Dubai Frame Tickets
+			},
+			DATE_UNAVAILABLE: {
+				QUESTION:
+					'No puedo seleccionar la fecha deseada en el calendario. ¿Qué hago?',
+				ANSWER:
+					'Esto se debe probablemente a que la experiencia está agotada o cerrada en esas fechas. Puedes elegir cualquier otra fecha disponible. Si realmente necesitas una fecha específica que no está disponible, {0} con nosotros.', // {0} -> chat
+			},
+		},
+
+		BURJ: {
+			RESCHEDULE: {
+				QUESTION:
+					'¿Puedo entrar en el recinto después de la franja horaria seleccionada?',
+				ANSWER:
+					'Estas entradas tienen un horario estricto. Los visitantes deben llegar 15 minutos antes de la hora de inicio.',
+			},
+			PASSPORT: {
+				QUESTION:
+					'¿Es necesario mostrar el pasaporte para entrar en el Burj Khalifa?',
+				ANSWER:
+					'Tienes que mostrar un documento de identidad válido con fotografía, como el pasaporte o el permiso de conducir, para su verificación.',
+			},
+		},
+
+		IMG: {
+			TOURISTS_OR_RESIDENTS: {
+				QUESTION:
+					'¿Las entradas son válidas para turistas o solo para residentes?',
+				ANSWER:
+					'Estas entradas son válidas tanto para residentes como para no residentes o turistas.',
+			},
+			RIDES: {
+				QUESTION:
+					'¿La entrada incluye todas las atracciones del interior?',
+				ANSWER: [
+					'Puedes escoger entre las siguientes experiencias:',
+					"a) El {0} te permite escoger entre entradas '3 Shot Fast Track' (acceso sin colas a tres atracciones), 'Ultimate Fast Track' (acceso sin colas a 22 atracciones) o 'Ultimate Fast Track+1 Shot Haunted House' (acceso sin colas a todas las atracciones, incluyendo una visita a la Casa Encantada).", // {0} -> IMG Worlds of Adventure Fast Track Access
+					'b) El {0} te permite acceder a las 22 atracciones del recinto.', // {0} -> IMG Worlds of Adventure: Unlimited Access to All Rides
+				],
+			},
+			FAST_TRACK_ACCESS: {
+				QUESTION:
+					'¿Qué son las entradas Fast Track? ¿Proporcionan acceso prioritario dentro del recinto o a todas las atracciones dentro del recinto?',
+				ANSWER: 'Las {0} ofrecen acceso rápido a las atracciones.', // (0} -> Fast track access tickets
+			},
+			REDUCED_PRICE: {
+				QUESTION:
+					'¿Hay entradas a precio reducido para padres o cuidadores que no quieran montar en las atracciones?',
+				ANSWER:
+					'No disponemos de entradas adicionales o de precio reducido para padres o cuidadores.',
+			},
+			ENTRY_CHILDREN: {
+				QUESTION: '¿La entrada es gratuita para los niños?',
+				ANSWER:
+					'Los niños de hasta 1,05 metros de altura pueden entrar gratis y no necesitan entradas.',
+			},
+		},
+
+		GARDENS_BY_THE_BAY: {
+			TIME_SLOTS: {
+				QUESTION:
+					'¿Es necesario reservar una franja horaria para acceder al recinto?',
+				ANSWER:
+					'Sí, tienes que seleccionar una fecha y hora determinadas al hacer la reserva.',
+			},
+			WHAT_IF_RAIN: {
+				QUESTION:
+					'¿Qué pasa si llueve? ¿Podré cambiar la fecha de la visita u obtener un reembolso a pesar de la estricta política de cancelación?',
+				ANSWER:
+					'Si el recinto cierra por la lluvia, te devolveremos el importe íntegro. Si está operativo, nos atendremos a la política de cancelación.',
+			},
+		},
+
+		GARDEN_GLOW: {
+			AGE_LIMIT: {
+				QUESTION: '¿Los niños también tienen que pagar entrada?',
+				ANSWER:
+					'Los niños menores de 3 años pueden entrar gratis y no necesitan entrada. ',
+			},
+			VALIDITY: {
+				QUESTION: '¿Cuál es el periodo de validez de estas entradas?',
+				ANSWER:
+					'Las entradas para {0} son válidas durante 3 meses a partir de la fecha de la reserva.', // {0} ->  Dubai Garden Glow
+			},
+			CARRY_FOOD: {
+				QUESTION: '¿Podemos traer comida al parque?',
+				ANSWER:
+					'No está permitido introducir alimentos ni bebidas en el jardín.',
+			},
+		},
+
+		FLORAL_FANTASY: {
+			AGE_LIMIT: {
+				QUESTION: '¿Los niños también tienen que pagar entrada?',
+				ANSWER:
+					'Los niños menores de 3 años pueden entrar gratis y no necesitan entrada. Los niños entre 3 y 12 años de edad tienen un descuento en la entrada.',
+			},
+			TIME_SLOTS: {
+				QUESTION:
+					'¿Hay que reservar una franja horaria para entrar al recinto?',
+				ANSWER:
+					'Sí, tienes que seleccionar una franja horaria al hacer la reserva.',
+			},
+			WHAT_IF_RAIN: {
+				QUESTION:
+					'¿Qué pasa si llueve? ¿Podré modificar la fecha de la visita u obtener un reembolso a pesar de la estricta política de cancelación?',
+				ANSWER:
+					'Si el recinto cierra por la lluvia, te devolveremos el importe íntegro. Si está operativo, nos atendremos a la política de cancelación.',
+			},
 		},
 	},
 };

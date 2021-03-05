@@ -24,6 +24,7 @@ import {
 	getCurrency,
 	getOriginalPrice,
 	getPricePayable,
+	getPricePayableBreakup,
 	getRetailPriceInUSD,
 } from 'Utils/breakupUtils';
 import ConciergeOnRequest from 'Components/desktop/conciergeOnRequest';
@@ -62,7 +63,13 @@ import {
 } from 'Utils/checkoutScreenUtils';
 import { formatPrice } from 'Utils/gen';
 import PaymentMethodSelection from 'Components/desktop/paymentMethodSelection';
-import { getBookButtonText } from 'Utils/bookingFlowUtils';
+import {
+	getBookButtonText,
+	getExperiencePolicyInfo,
+	getExperienceDurationInHrs,
+	isInfoRequiredForAllPax,
+} from 'Utils/bookingFlowUtils';
+import SelectionAndCheckoutFaqs from 'Components/common/selectionAndCheckoutFaqs';
 
 class CheckoutScreen extends ProductMainCheckoutBase {
 	onBookNowClick = () => {
@@ -127,7 +134,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		}
 		exitIntentDetector(false, getOnMouseExitBehaviourConfig(this));
 	}
-
 	componentDidUpdate(prevProps) {
 		const {
 			booking,
@@ -618,8 +624,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const {
 			product,
 			booking,
+			pricing,
 			isGiftCreditProduct,
 			isSelfCreditProduct,
+			id,
 			productTags,
 			isSingleVariantDiscountedFuture,
 			paymentMethodsInfo,
@@ -628,6 +636,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		if (!breakup) {
 			return <PageLoader />;
 		}
+		const pricePayableBreakup = getPricePayableBreakup(breakup);
 		const { paymentMethod, userSubscribed } = this.state;
 		const { selectedTourId } = booking;
 		const { cancellationPolicy } = product;
@@ -636,9 +645,44 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				? cancellationPolicy.get(`${selectedTourId}`)
 				: null;
 		const childrenProps = this.getChildrenProps();
+		const { finalProfilePersons } = childrenProps.personSelectionProps;
 		const bookButtonText = getBookButtonText(
 			paymentMethodsInfo,
 			paymentMethod,
+		);
+		const minAge =
+			finalProfilePersons.getIn([1, 'ageFrom']) ??
+			finalProfilePersons.getIn([0, 'ageFrom']);
+
+		const experiencePolicyInfo = getExperiencePolicyInfo(
+			pricing,
+			booking,
+			product,
+			true,
+		);
+		let detailedCancellationPolicy;
+		if (
+			!experiencePolicyInfo.isStrictBookingPolicy &&
+			typeof experiencePolicyInfo.amendableUntil === 'object'
+		) {
+			const {
+				date,
+				time,
+				month,
+				year,
+			} = experiencePolicyInfo.amendableUntil;
+			detailedCancellationPolicy = strings.formatString(
+				strings.FREE_CANCELLATION_BANNER
+					.CANCELLATION_UNTIL_X_DATE_Y_TIME,
+				time,
+				date,
+				month,
+				year,
+			);
+		}
+		const experienceDuration = getExperienceDurationInHrs(
+			selectedTourId,
+			pricing,
 		);
 		return (
 			<>
@@ -695,6 +739,23 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							/>
 						</ContainerItem>
 					</Container>
+					<SelectionAndCheckoutFaqs
+						id={id}
+						checkoutPageData={{
+							cancellationPolicy:
+								detailedCancellationPolicy ?? null,
+							bookingFee:
+								pricePayableBreakup?.getIn([3, 'name']) ===
+									'Fees' &&
+								pricePayableBreakup?.getIn([3, 'value']) > 0,
+							minAge: minAge,
+							isFixedDuration: !!experienceDuration,
+							experienceDuration,
+							isInfoRequiredForAllPax: isInfoRequiredForAllPax(
+								booking,
+							),
+						}}
+					/>
 
 					<ImageModal {...getExitIntentPopupProps(this)} />
 				</div>

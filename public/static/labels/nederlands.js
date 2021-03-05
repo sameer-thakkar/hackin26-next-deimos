@@ -1034,7 +1034,7 @@ export const NL = {
 
 	// HELP PAGE
 	HELP_PAGE: {
-		HELP: 'Hulp & FAQs',
+		HELP: 'Hulp',
 	},
 
 	// Free Tours
@@ -1776,6 +1776,294 @@ export const NL = {
 				'ontdek en boek topattracties, sightseeing tours, evenementen ' +
 				'en dingen om te doen in jouw stad. Krijg exclusieve kortingen en ' +
 				'prioritaire toegang met Headout.',
+		},
+	},
+
+	FAQS: {
+		PLACEHOLDERS: {
+			HERE: 'hier',
+			CHAT: 'chat',
+			HOURS: 'uren',
+			DAYS: 'dagen',
+			DUBAI_FRAME_TCKTS: 'Dubai Frame tickets',
+			IMG_FAST_TRACK: 'IMG Worlds of Adventure Fast Track-toegang',
+			IMG_UNLIMITED:
+				'IMG Worlds of Adventure: Onbeperkt toegang tot alle attracties',
+			FAST_TRACK_ACCESS: 'Fast Track-tickets',
+		},
+
+		COMMON: {
+			CANCELLATION: {
+				QUESTION: 'Kan ik deze boeking annuleren?',
+			},
+
+			CONFIRMATION_WHEN: {
+				QUESTION: 'Wanneer ontvang ik de bevestiging van mijn boeking?',
+				ANSWER: {
+					INSTANT:
+						'Je boeking wordt onmiddellijk bevestigd en in een oogwenk naar je inbox gestuurd. Controleer voor de zekerheid je spam. ',
+					NON_INSTANT:
+						'Je ontvangt direct je bevestigingsmail. De tickets zelf worden binnen 30 minuten tot 2 uur in je inbox bezorgd, afhankelijk van de geboekte ervaring.',
+				},
+			},
+
+			BOOKING_POLICY: {
+				QUESTION:
+					'Kan ik mijn boeking wijzigen nadat ik heb gereserveerd?',
+				ANSWER: {
+					STRICT:
+						'Deze boeking kan niet worden verplaatst vanwege een strikt beleid. Je kunt wel {0} met ons chatten als je persoonlijke gegevens zoals naam of contactnummer wilt bijwerken.', // {0} -> here
+					FLEXI:
+						'Je boeking kan {0} {1} voor de starttijd van je ervaring worden gewijzigd.', // {1} -> hours or days
+				},
+			},
+
+			BOOKING_FEE: {
+				QUESTION: 'Waarom zijn er boekingskosten?',
+				ANSWER:
+					'De boekingskosten omvatten kosten voor de verwerking van betalingen en leveringsgerelateerde kosten. Het helpt ons om 24/7 klantenservice te bieden en een veilige, wereldwijde marktplaats te runnen.',
+			},
+
+			TICKETS_CHILDREN: {
+				QUESTION: 'Zijn tickets gratis voor kinderen?',
+				ANSWER:
+					'Kinderen onder de {0} jaar hebben geen ticket nodig. Ze mogen gratis deelnemen.',
+			},
+
+			EXPERIENCE_DURATION: {
+				QUESTION: 'Hoelang duurt mijn ervaring?',
+				ANSWER: {
+					FIXED: 'De duur van je ervaring zal {0} uur beslaan.',
+					FLEXI:
+						'Als je eenmaal binnen bent, kun je zo lang blijven als je wilt.',
+				},
+			},
+
+			CAN_BE_USED_BY_ANOTHER: {
+				QUESTION:
+					'Kan iemand anders een ticket gebruiken dat op mijn naam is geboekt?',
+				ANSWER: {
+					MAYBE:
+						'De meeste van onze tickets zijn niet strikt nominaal en kunnen door een andere persoon gebruikt worden. Voor sommige ervaringen moet je echter een geldig ID met foto tonen dat overeenkomt met de naam op het ticket. Je kunt deze informatie controleren in de "Mijn tickets"-sectie op de pagina van de ervaring.',
+					YES:
+						'Ja, de tickets voor {0} kunnen worden doorgegeven en gebruikt door een ander persoon.	', // {0} -> experience name
+				},
+			},
+
+			UNABLE_TO_SELECT_MORE: {
+				QUESTION: 'Waarom kan ik niet meer tickets selecteren?',
+				ANSWER:
+					'Als je het gewenste aantal tickets voor een tijdslot niet kunt selecteren, komt dat omdat er geen beschikbaarheid voor is. Je kunt proberen om een ander slot te boeken. Probeer je te boeken voor meer dan 10 gasten? Chat dan {0} met ons en wij zullen je helpen.', // {0} -> here
+			},
+
+			BOOKING_FOR_MULTIPLE: {
+				QUESTION:
+					'Ik boek voor meer dan één persoon en er is ruimte om slechts de naam van één reiziger in te vullen. Is het een probleem als alle tickets op mijn naam staan? ',
+				ANSWER:
+					'Voor de meeste ervaringen hebben we alleen de gegevens van de hoofdreiziger nodig. Als een locatie de gegevens van alle reizigers nodig heeft, is er een optie om de gegevens van iedereen in te vullen.',
+			},
+
+			PAYMENT_MODES: {
+				QUESTION:
+					'Welke betalingswijzen worden aanvaard? Is mijn transactie veilig?',
+				ANSWER:
+					'Je kunt betalen met elke bekende creditcard/debit card of met Apple Pay op de iOS-app. Alle betalingen worden afgehandeld door de meest betrouwbare betalingsverwerker. Headout heeft nooit toegang tot je kaartgegevens. Je bent in goede handen!',
+			},
+		},
+
+		DEFAULT: {
+			OPERATIONAL_HOURS: {
+				QUESTION: 'Wat zijn de openingstijden van de locatie?',
+			},
+
+			UNABLE_TO_SELECT_DATE: {
+				QUESTION:
+					'Ik kan mijn voorkeursdatum niet selecteren in de kalender. Wat moet ik doen?',
+				ANSWER:
+					'Dat is meestal omdat die data ofwel uitverkocht zijn of de ervaring gesloten is. Je kunt elke andere datum kiezen uit de beschikbare data. Als je een bepaalde datum echt nodig hebt die niet beschikbaar is, kun je gewoon {0} of met ons bellen.', // {0} -> chat
+			},
+		},
+
+		DUBAI_SAFARI_PARK: {
+			CANCELLATION: {
+				QUESTION: 'Kan ik deze boeking annuleren?',
+				ANSWER:
+					'Tickets voor het Dubai Safari park kunnen niet worden geannuleerd, gewijzigd of terugbetaald na bevestiging.',
+			},
+
+			TICKETS_DIFFERENCE: {
+				QUESTION:
+					"Wat is het verschil tussen 'Toegangstickets' en het 'Safari reispakket'?",
+				ANSWER:
+					"Het enige verschil tussen beide ervaringen is de extra busrit van 45 minuten die is inbegrepen in het 'Safari reispakket'.",
+			},
+
+			PERSONAL_CARS: {
+				QUESTION:
+					'Kunnen we met onze eigen auto het safaripark in? Zijn er voertuigen beschikbaar op de locatie?',
+				ANSWER:
+					'Nee, persoonlijke voertuigen zijn niet toegestaan in het safaripark. Eco-vriendelijke en op zonne-energie aangedreven voertuigen zijn beschikbaar op de locatie om het park te verkennen. ',
+			},
+
+			FOOD_STALS: {
+				QUESTION:
+					'Zijn er eetkraampjes in het safaripark? Kunnen we ons eigen eten meenemen?',
+				ANSWER:
+					'Er zijn verschillende restaurants in het park om snacks en goede maaltijden te verstrekken. Voedsel van buitenaf, met uitzondering van babyvoeding, is niet toegestaan in het Dubai Safari Park.',
+			},
+
+			DATE_UNAVAILABLE: {
+				QUESTION:
+					'Ik kan mijn voorkeursdatum niet selecteren in de kalender. Wat moet ik doen?',
+				ANSWER:
+					'Dat is omdat die data uitverkocht zijn. Je kunt een andere datum kiezen uit de beschikbare data. ',
+			},
+
+			TICKETS_KIDS: {
+				QUESTION: 'Zijn tickets gratis voor kinderen? ',
+				ANSWER:
+					'Kinderen onder de 3 jaar hebben gratis toegang. Kinderen tussen 3 en 12 jaar kunnen tickets tegen een gereduceerd tarief kopen.',
+			},
+		},
+
+		VATICAN_AND_CISTINE: {
+			DISABLED: {
+				QUESTION:
+					'Waar kan ik tickets boeken voor een persoon met een handicap en zijn/haar begeleider?',
+				ANSWER:
+					'Bezoekers met een handicap van meer dan 74% hebben geen ticket nodig, maar krijgen gratis toegang op vertoon van een gehandicaptenpas. In het Vaticaan is de toegang ook gratis voor een begeleider. ',
+			},
+
+			SAINT_PETERS_BASILICA: {
+				QUESTION:
+					'Heb ik keen apart ticket nodig om de Sint-Pietersbasiliek te betreden?',
+
+				ANSWER:
+					'De toegang tot de Sint-Pietersbasiliek is gratis. Als je echter de rij wilt overslaan, kun je {0} tickets kopen', // {0} -> here
+			},
+		},
+
+		DUBAI_FRAME: {
+			VALIDITY: {
+				QUESTION: 'Wat is de geldigheid van deze tickets?',
+				ANSWER: 'De {0} zijn 6 maanden geldig vanaf de boekingsdatum.', // {0} -> Dubai Frame Tickets
+			},
+
+			DATE_UNAVAILABLE: {
+				QUESTION:
+					'Ik kan mijn voorkeursdatum niet selecteren in de kalender. Wat moet ik doen?',
+				ANSWER:
+					'Dat is meestal omdat die data ofwel uitverkocht zijn of de ervaring gesloten is. Je kunt elke andere datum kiezen uit de beschikbare data. Als je echt een bepaalde datum nodig hebt die niet beschikbaar is, kun je met ons {0}.', // {0} -> chat
+			},
+		},
+
+		BURJ: {
+			RESCHEDULE: {
+				QUESTION:
+					'Kan ik de locatie betreden na het door mij gekozen tijdstip?',
+				ANSWER:
+					'Deze tickets zijn strikt getimed. Gasten moeten 15 minuten voor de aanvangstijd aanwezig zijn.', //here
+			},
+			PASSPORT: {
+				QUESTION:
+					'Moeten we ons paspoort laten zien als we de Burj Khalifa binnengaan?',
+				ANSWER:
+					'Ter verificatie moet je een geldig identiteitsbewijs met foto laten zien, zoals je paspoort of rijbewijs.',
+			},
+		},
+
+		IMG: {
+			TOURISTS_OR_RESIDENTS: {
+				QUESTION:
+					'Zijn de tickets geldig voor toeristen of alleen voor inwoners?',
+				ANSWER:
+					'Deze tickets zijn geldig voor zowel ingezetenen als niet-ingezetenen/toeristen.',
+			},
+
+			RIDES: {
+				QUESTION: 'Is het ticket inclusief alle attracties binnen?',
+				ANSWER: [
+					'Je kunt kiezen uit de onderstaande ervaringen:',
+					'a) "{0}" geeft je de keuze tussen Fast Track-toegang + 3 shots of Ultieme Fast Track-toegang + 1 shot Haunted House.', // {0} -> IMG Worlds of Adventure Fast Track Access
+					'b) "{0}" geeft je toegang tot alle 22 attracties in de locatie.', // {0} -> IMG Worlds of Adventure: Unlimited Access to All Rides
+				],
+			},
+
+			FAST_TRACK_ACCESS: {
+				QUESTION:
+					'Wat houden tickets met Fast Track-toegang in? Geeft het voorrang bij de toegang tot de locatie of tot alle attracties in de locatie?',
+				ANSWER: 'De {0} bieden snelle toegang tot de attracties.', // (0} -> Fast track access tickets
+			},
+
+			REDUCED_PRICE: {
+				QUESTION:
+					'Zijn er gereduceerde tickets voor ouders of verzorgers die niet willen deelnemen aan de attracties?',
+				ANSWER:
+					'Wij verstrekken geen speciale/gereduceerde tickets voor ouders of verzorgers.',
+			},
+
+			ENTRY_CHILDREN: {
+				QUESTION: 'Is toegang gratis voor kinderen?',
+				ANSWER:
+					'Kinderen met een lengte tot 1.05 meter mogen gratis naar binnen en hebben geen ticket nodig.',
+			},
+		},
+
+		GARDENS_BY_THE_BAY: {
+			TIME_SLOTS: {
+				QUESTION:
+					'Moeten we een tijdslot boeken om een locatie te kunnen betreden?',
+
+				ANSWER:
+					'Ja, je moet een bepaalde datum en tijd kiezen wanneer je reserveert. ',
+			},
+			WHAT_IF_RAIN: {
+				QUESTION:
+					'Wat als het regent? Kan ik mijn ticket verplaatsen of mijn geld terugkrijgen ondanks strikte annuleringsvoorwaarden?',
+				ANSWER:
+					'Als de locatie gesloten is vanwege regen, zullen we een volledige terugbetaling doen. Als de locatie operationeel is, gelden de reguliere annuleringsvoorwaarden.',
+			},
+		},
+
+		GARDEN_GLOW: {
+			AGE_LIMIT: {
+				QUESTION: 'Wat is de leeftijdsgrens om tickets te kopen?',
+				ANSWER:
+					'Kinderen onder de 3 jaar mogen gratis naar binnen en hebben geen tickets nodig. ',
+			},
+
+			VALIDITY: {
+				QUESTION: 'Wat is de geldigheidsduur van deze tickets?',
+				ANSWER:
+					'De {0} tickets zijn geldig voor 3 maanden vanaf de datum van reservering.', // {0} -> experience name
+			},
+
+			CARRY_FOOD: {
+				QUESTION: 'Mogen we eten meenemen in het park?',
+				ANSWER: 'Je mag geen eten en drinken meenemen in de tuin.',
+			},
+		},
+
+		FLORAL_FANTASY: {
+			AGE_LIMIT: {
+				QUESTION: 'Wat is de leeftijdsgrens om tickets te kopen?',
+				ANSWER:
+					'Kinderen onder de 3 jaar hebben gratis toegang en hoeven geen tickets te kopen. Kinderen tussen 3 en 12 jaar kunnen tegen gereduceerd tarief tickets kopen.',
+			},
+
+			TIME_SLOTS: {
+				QUESTION:
+					'Moeten we een tijdslot boeken om de locatie te kunnen betreden? ',
+				ANSWER:
+					'Ja, je moet een tijdslot kiezen bij het maken van de reservering. ',
+			},
+
+			WHAT_IF_RAIN: {
+				QUESTION:
+					'Wat als het regent? Kan ik mijn ticket verplaatsen of mijn geld terugkrijgen ondanks strikte annuleringsvoorwaarden?',
+				ANSWER:
+					'Als de locatie gesloten is vanwege regen, zullen we een volledige terugbetaling doen. Als de locatie operationeel is, gelden de reguliere annuleringsvoorwaarden.',
+			},
 		},
 	},
 };

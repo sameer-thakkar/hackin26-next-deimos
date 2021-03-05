@@ -177,6 +177,7 @@ export const DE = {
 	VP_TITLE_SELECT_TIME: 'Wählen Sie die gewünschte Erlebniszeit aus',
 	VP_TITLE_SELECT_VARIANT: 'Wählen Sie die gewünschte Ticketvariante aus',
 	VP_YOUR_STARTING_TIME: 'Beginn Ihres Erlebnisses',
+	VP_HAVE_QUESTIONS: 'Haben Sie Fragen?',
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
 		normal: 'Tickets nicht verfügbar ',
@@ -1693,6 +1694,299 @@ export const DE = {
 				'Buchen Sie die besten Attraktionen, Sightseeing-Touren, Events ' +
 				'und Erlebnisse in Ihrer Stadt. Holen Sie sich exklusive Rabatte und ' +
 				'bevorzugten Einlass mit Headout.',
+		},
+	},
+
+	FAQS: {
+		PLACEHOLDERS: {
+			HERE: 'hier',
+			CHAT: 'Live-Chat',
+			HOURS: 'Stunden',
+			DAYS: 'Tage',
+			DUBAI_FRAME_TCKTS: 'Dubai Frame-Tickets',
+			IMG_FAST_TRACK: 'IMG Worlds of Adventure Fast Track-Zugang',
+			IMG_UNLIMITED:
+				'IMG Worlds of Adventure: Unbegrenzter Zugang zu ALLEN Fahrgeschäften',
+			FAST_TRACK_ACCESS: 'Fast Track-Tickets',
+		},
+
+		COMMON: {
+			CANCELLATION: {
+				QUESTION: 'Kann man diese Buchung stornieren?',
+			},
+
+			CONFIRMATION_WHEN: {
+				QUESTION: 'Wann erhalte ich meine Buchungsbestätigung?',
+				ANSWER: {
+					INSTANT:
+						'Die Buchungsbestätigung erhalten Sie sofort per E-Mail. Schauen Sie sicherheitshalber auch in Ihrem Spam-Ordner nach.',
+					NON_INSTANT:
+						'Sie erhalten Ihre Buchungsbestätigung sofort per E-Mail. Ihre eigentlichen Tickets werden je nach gebuchtem Erlebnis innerhalb von 30 Minuten bis 2 Stunden in Ihrem Posteingang eintreffen.',
+				},
+			},
+
+			BOOKING_POLICY: {
+				QUESTION:
+					'Kann die Buchung nach der Reservierung geändert werden?',
+				ANSWER: {
+					STRICT:
+						'Aufgrund der strengen Stornierungsbedingungen kann diese Buchung nicht geändert werden. Über unseren Live-Chat {0} können Sie jedoch persönliche Angaben wie Ihren Namen oder Ihre Kontaktnummer aktualiseren.', // {0} -> here
+					FLEXI:
+						'Ihre Buchung kann bis zu {0} {1} vor Ihrem Erlebnis geändert werden.', // {1} -> hours or days
+				},
+			},
+
+			BOOKING_FEE: {
+				QUESTION: 'Warum wird eine Buchungsgebühr erhoben?',
+				ANSWER:
+					'Die Gebühren umfassen Zahlungsabwicklungs- und Versorgungskosten. Dadurch können wir außerdem einen 24-Stunden Support anbieten und einen sicheren, globalen Marktplatz betreiben.',
+			},
+
+			TICKETS_CHILDREN: {
+				QUESTION: 'Sind Tickets für Kinder kostenlos?',
+				ANSWER:
+					'Kinder unter {0} Jahren benötigen kein Ticket. Sie erhalten freien Eintritt.',
+			},
+
+			EXPERIENCE_DURATION: {
+				QUESTION: 'Wie lange dauert das Erlebnis?',
+				ANSWER: {
+					FIXED: 'Das Erlebnis dauert {0} Stunden.',
+					FLEXI:
+						'Sie können so lange am Veranstaltungsort bleiben, wie Sie möchten.',
+				},
+			},
+
+			CAN_BE_USED_BY_ANOTHER: {
+				QUESTION:
+					'Kann jemand anderes das in meinem Namen gebuchte Ticket nutzen?',
+				ANSWER: {
+					MAYBE:
+						'Die meisten Tickets sind nicht namensgebunden und können von einer anderen Person genutzt werden. Bei manchen Erlebnissen muss jedoch ein gültiger Lichtbildausweis vorgelegt werden, der mit dem Namen auf dem Ticket übereinstimmt. Mehr dazu finden Sie unter dem Abschnitt „Ticketinformationen“ auf der Erlebnisseite auf unserer Website.',
+					YES:
+						'Ja, die Tickets für das Erlebnis „{0}“ können übertragen und von einer anderen Person genutzt werden.	', // {0} -> experience name
+				},
+			},
+
+			UNABLE_TO_SELECT_MORE: {
+				QUESTION: 'Warum kann ich nicht mehr Tickets auswählen?',
+				ANSWER:
+					'Wenn Sie für ein Zeitfenster nicht die gewünschte Anzahl an Tickets auswählen können, liegt das daran, dass für dieses Zeitfenster keine Verfügbarkeit besteht. Versuchen Sie, ein anderes Zeitfenster zu buchen. Wenn Sie Tickets für mehr als 10 Teilnehmer buchen möchten, kontaktieren Sie uns bitte {0}. Wir helfen Ihnen gern weiter.', // {0} -> here
+			},
+
+			BOOKING_FOR_MULTIPLE: {
+				QUESTION:
+					'Ich buche Tickets für mehrere Personen, kann aber nur einen Namen angeben. Ist es in Ordnung, wenn alle Tickets auf meinen Namen ausgestellt sind?',
+				ANSWER:
+					'Für die meisten Erlebnisse benötigen wir nur die Angaben des Hauptteilnehmers. Sollten die Angaben aller Teilnehmer vom Veranstaltungsort benötigt werden, werden auf der Buchungsseite dementsprechend mehrere Eingabefelder angezeigt.',
+			},
+
+			PAYMENT_MODES: {
+				QUESTION:
+					'Welche Zahlungsmethoden werden akzeptiert? Ist meine Transaktion sicher?',
+				ANSWER:
+					'Sie können mit jeder gängigen Kredit-/Debitkarte oder mit Apple Pay in der IOS-App bezahlen. Alle Transaktionen werden über den zuverlässigsten Zahlungsabwickler ausgeführt und Headout hat niemals Zugriff auf Ihre Kartendaten. Sie sind in guten Händen!',
+			},
+		},
+
+		DEFAULT: {
+			OPERATIONAL_HOURS: {
+				QUESTION:
+					'Wie lauten die Öffnungszeiten des Veranstaltungsortes?',
+			},
+
+			UNABLE_TO_SELECT_DATE: {
+				QUESTION:
+					'Ich kann meinen Wunschtermin nicht im Kalender auswählen. Was muss ich tun?',
+				ANSWER:
+					'Meistens liegt das daran, dass Ihr Wunschtermin ausgebucht oder der Erlebnisort geschlossen ist. Versuchen Sie, ein anderes verfügbares Datum auszuwählen. Wenn Sie ein bestimmtes, nicht verfügbares Datum dringend benötigen, nutzen Sie bitte unseren {0}.', // {0} -> chat
+			},
+		},
+
+		DUBAI_SAFARI_PARK: {
+			CANCELLATION: {
+				QUESTION: 'Kann man diese Buchung stornieren?',
+				ANSWER:
+					'Erlebnisse im Dubai Safari Park können nach der Buchungsbestätigung nicht storniert, geändert oder zurückerstattet werden.',
+			},
+
+			TICKETS_DIFFERENCE: {
+				QUESTION:
+					'Was ist der Unterschied zwischen „Standardtickets“ und einem „Safaripaket“?',
+				ANSWER:
+					'Der einzige Unterschied zwischen den beiden Erlebnissen ist die 45-minütige Busfahrt, die im „Safaripaket“ enthalten ist.',
+			},
+
+			PERSONAL_CARS: {
+				QUESTION:
+					'Kann man mit dem eigenen Auto in den Safaripark fahren oder werden vor Ort Autos zur Verfügung gestellt?',
+				ANSWER:
+					'Nein, private Fahrzeuge sind im Safaripark nicht erlaubt. Für die Erkundung des Parks stehen vor Ort umweltfreundliche und solarbetriebene Fahrzeuge zur Verfügung.',
+			},
+
+			FOOD_STALS: {
+				QUESTION:
+					'Gibt es im Safaripark etwas zu essen oder sind mitgebrachte Speisen im Park erlaubt?',
+				ANSWER:
+					'Im Park gibt es verschiedene Restaurants, die leichte Snacks und richtige Mahlzeiten anbieten. Abgesehen von Babynahrung ist der Verzehr von mitgebrachten Speisen im Dubai Safari Park nicht gestattet.',
+			},
+
+			DATE_UNAVAILABLE: {
+				QUESTION:
+					'Ich kann meinen Wunschtermin nicht im Kalender auswählen. Was muss ich tun?',
+				ANSWER:
+					'Das liegt daran, dass Ihr Wunschtermin ausgebucht ist. Versuchen Sie, einen der anderen verfügbaren Termine auszuwählen.',
+			},
+
+			TICKETS_KIDS: {
+				QUESTION: 'Sind Tickets für Kinder kostenlos? ',
+				ANSWER:
+					'Kinder unter 3 Jahren erhalten freien Eintritt. Kinder von 3 bis 12 Jahren genießen ermäßigte Ticketpreise.',
+			},
+		},
+
+		VATICAN_AND_CISTINE: {
+			DISABLED: {
+				QUESTION:
+					'Wo können Tickets für Besucher mit Behinderung und deren Begleitperson gebucht werden?',
+				ANSWER:
+					'Besucher mit einer Behinderung von mehr als 74 % benötigen kein Ticket, sondern erhalten gegen Vorlage eines Behindertenausweises freien Eintritt. Im Vatikan wird der freie Eintritt auch auf eine Begleitperson erweitert.',
+			},
+
+			SAINT_PETERS_BASILICA: {
+				QUESTION:
+					'Ist ein separates Ticket erforderlich, um den Petersdom zu besuchen?',
+
+				ANSWER:
+					'Der Eintritt in den Petersdom ist kostenlos. Wenn Sie jedoch die Warteschlangen umgehen möchten, können Sie {0} Tickets buchen.', // {0} -> here
+			},
+		},
+
+		DUBAI_FRAME: {
+			VALIDITY: {
+				QUESTION: 'Wie lange sind diese Tickets gültig?',
+				ANSWER:
+					'{0} sind ab dem Buchungsdatum sechs Monate lang gültig.', // {0} -> Dubai Frame Tickets
+			},
+
+			DATE_UNAVAILABLE: {
+				QUESTION:
+					'Ich kann meinen Wunschtermin nicht im Kalender auswählen. Was muss ich tun?',
+				ANSWER:
+					'Meistens liegt das daran, dass Ihr Wunschtermin ausgebucht oder der Erlebnisort geschlossen ist. Versuchen Sie, ein anderes verfügbares Datum auszuwählen. Wenn Sie ein bestimmtes, nicht verfügbares Datum dringend benötigen, nutzen Sie bitte unseren {0}.', // {0} -> chat
+			},
+		},
+
+		BURJ: {
+			RESCHEDULE: {
+				QUESTION:
+					'Kann ich den Veranstaltungsort nach dem von mir gewählten Zeitfenster betreten?',
+				ANSWER:
+					'Diese Tickets unterliegen strengen Zeitvorgaben. Die Besucher sollten 15 Minuten vor Beginn des Erlebnisses ankommen.',
+			},
+			PASSPORT: {
+				QUESTION:
+					'Muss man beim Einlass in den Burj Khalifa einen Reisepass vorzeigen?',
+				ANSWER:
+					'Beim Einlass muss ein gültiger Lichtbildausweis als Nachweis vorgezeigt werden, z. B. ein Reisepass oder ein Führerschein.',
+			},
+		},
+
+		IMG: {
+			TOURISTS_OR_RESIDENTS: {
+				QUESTION:
+					'Gelten diese Tickets für Touristen oder nur für Einwohner?',
+				ANSWER:
+					'Diese Tickets sind sowohl für Einwohner als auch Nicht-Einwohner/Touristen gültig.',
+			},
+
+			RIDES: {
+				QUESTION:
+					'Bietet dieses Ticket Zugang zu allen Fahrgeschäften?',
+				ANSWER: [
+					'Es stehen die folgenden Erlebnisse zur Auswahl:',
+					'a) „{0}“ bietet Ihnen die Wahl zwischen dem Fast Track-Zugang + 3 Shots oder dem Ultimativen Fast Track-Zugang + 1 Shot Haunted Hotel.', // {0} -> IMG Worlds of Adventure Fast Track Access
+					'b) „{0}“ bietet Zugang zu allen 22 Fahrgeschäften.', // {0} -> IMG Worlds of Adventure: Unlimited Access to All Rides
+				],
+			},
+
+			FAST_TRACK_ACCESS: {
+				QUESTION:
+					'Was sind Fast Track-Tickets? Bieten sie vorrangigen Zugang innerhalb des Veranstaltungsortes bzw. zu allen Fahrgeschäften?',
+				ANSWER:
+					'Mit {0} umgehen Sie die Warteschlangen an den Fahrgeschäften.', // (0} -> Fast track access tickets
+			},
+
+			REDUCED_PRICE: {
+				QUESTION:
+					'Gibt es ermäßigte Tickets für Eltern oder Betreuer, die nicht die Fahrgeschäfte nutzen möchten?',
+				ANSWER:
+					'Zusätzliche/ermäßigte Tickets für Eltern oder Betreuer werden nicht angeboten.',
+			},
+
+			ENTRY_CHILDREN: {
+				QUESTION: 'Ist der Eintritt für Kinder frei?',
+				ANSWER:
+					'Kinder, die kleiner als 1,05 Meter sind, erhalten freien Eintritt und benötigen kein Ticket.',
+			},
+		},
+
+		GARDENS_BY_THE_BAY: {
+			TIME_SLOTS: {
+				QUESTION:
+					'Muss für den Einlass ein Zeitfenster gebucht werden?',
+
+				ANSWER:
+					'Ja, bei der Buchung muss ein bestimmtes Datum und eine bestimmte Uhrzeit für den Einlass ausgewählt werden. ',
+			},
+			WHAT_IF_RAIN: {
+				QUESTION:
+					'Was ist, wenn es regnet? Kann ich den Termin trotz strenger Stornierungsbedingungen verschieben oder eine Rückerstattung erhalten?',
+				ANSWER:
+					'Wenn der Veranstaltungsort wegen Regen geschlossen ist, erstatten wir den vollen Betrag. Wenn der Veranstaltungsort geöffnet ist, gelten die Stornierungsbedingungen.',
+			},
+		},
+
+		GARDEN_GLOW: {
+			AGE_LIMIT: {
+				QUESTION: 'Ab welchem Alter werden Tickets benötigt?',
+				ANSWER:
+					'Kinder unter 3 Jahren erhalten freien Eintritt und brauchen kein Ticket. ',
+			},
+
+			VALIDITY: {
+				QUESTION: 'Wie lange sind diese Tickets gültig?',
+				ANSWER:
+					'{0}-Tickets sind 3 Monate ab dem Buchungsdatum gültig.', // {0} -> experience name
+			},
+
+			CARRY_FOOD: {
+				QUESTION: 'Sind mitgebrachte Speisen im Park erlaubt?',
+				ANSWER:
+					'Das Mitbringen von Essen und Getränken ist im Park nicht gestattet.',
+			},
+		},
+
+		FLORAL_FANTASY: {
+			AGE_LIMIT: {
+				QUESTION: 'Ab welchem Alter werden Tickets benötigt?',
+				ANSWER:
+					'Kinder unter 3 Jahren erhalten freien Eintritt und brauchen kein Ticket. Kinder von 3 bis 12 Jahren genießen ermäßigte Ticketpreise.',
+			},
+
+			TIME_SLOTS: {
+				QUESTION:
+					'Muss für den Einlass ein Zeitfenster gebucht werden? ',
+				ANSWER:
+					'Ja, bei der Buchung muss ein bestimmtes Datum und eine bestimmte Uhrzeit für den Einlass ausgewählt werden.',
+			},
+
+			WHAT_IF_RAIN: {
+				QUESTION:
+					'Was ist, wenn es regnet? Kann ich den Termin trotz strenger Stornierungsbedingungen verschieben oder eine Rückerstattung erhalten?',
+				ANSWER:
+					'Wenn der Veranstaltungsort wegen Regen geschlossen ist, erstatten wir den vollen Betrag. Wenn der Veranstaltungsort geöffnet ist, gelten die Stornierungsbedingungen.',
+			},
 		},
 	},
 };

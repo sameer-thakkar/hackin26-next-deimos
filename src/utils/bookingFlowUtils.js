@@ -12,6 +12,7 @@ import {
 	formatDurationToHoursMinutes,
 	formatTime,
 	localDateToJsDate,
+	getCancellationDayAndTime,
 } from 'Utils/dateUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
@@ -30,6 +31,7 @@ import {
 	POST_CHECKOUT_STAGES,
 	PRODUCT_TAG_TYPE,
 	PROFILE_TYPE,
+	SECONDS_IN_HOURS,
 } from 'Constants/constants';
 import fetch from 'Utils/fetchWrapper';
 import {
@@ -1042,3 +1044,117 @@ export const hasValidPricingInLimitedInventoryData = pricing => {
 };
 
 export const getBookButtonText = () => strings.CPCB_CONFIRM_N_PAY;
+
+export const getExperiencePolicyInfo = (
+	pricing,
+	booking,
+	product,
+	onCheckoutPage = false,
+) => {
+	const { selectedDate, selectedTime } = booking;
+	if (!selectedDate) {
+		return { isStrictBookingPolicy: null, amendableUntil: null };
+	}
+	let availableTourIds;
+	if (
+		selectedDate &&
+		selectedTime &&
+		pricing.hasIn(['inventoryMapByDateTime', selectedDate, selectedTime])
+	) {
+		availableTourIds = pricing
+			.getIn(['inventoryMapByDateTime', selectedDate, selectedTime])
+			.map(e => e.get('tourId'))
+			.valueSeq()
+			.toArray();
+	} else {
+		availableTourIds = pricing
+			.getIn(['inventoryMap', selectedDate])
+			.keySeq()
+			.toArray();
+	}
+
+	const cancellationPolicy = product.get('cancellationPolicy');
+
+	const isEveryTidCancellable = availableTourIds.every(
+		tid => cancellationPolicy.getIn([`${tid}`, 'cancellable']) === true,
+	);
+	const isEveryTidNonCancellable = availableTourIds.every(
+		tid => cancellationPolicy.getIn([`${tid}`, 'cancellable']) === false,
+	);
+	if (isEveryTidCancellable) {
+		const amendableUntilInM = Math.min(
+			...availableTourIds.map(tid =>
+				cancellationPolicy.getIn([`${tid}`, 'cancellableUpTo']),
+			),
+		);
+		const amendableUntil = amendableUntilInM / 60;
+
+		let amendableUntilDetailed;
+		if (onCheckoutPage) {
+			amendableUntilDetailed = getCancellationDayAndTime({
+				selectedDate,
+				selectedTime,
+				durationInHours: amendableUntil,
+			});
+		}
+
+		return {
+			isStrictBookingPolicy: false,
+			amendableUntil: amendableUntilDetailed
+				? amendableUntilDetailed
+				: amendableUntil,
+		};
+	}
+	if (isEveryTidNonCancellable) {
+		return { isStrictBookingPolicy: true, amendableUntil: null };
+	}
+	// some tids are both cancellable and non cancellable
+	return { isStrictBookingPolicy: null, amendableUntil: null };
+};
+
+export const isFlexiFlexi = pricing => {
+	return pricing
+		.get('tours')
+		.every(
+			tour =>
+				tour.get('inventoryType') ===
+				INVENTORY_TYPE.FLEXIBLE_START_FLEXIBLE_DURATION,
+		);
+};
+
+export const getOperationalHours = (pricing, booking) => {
+	if (!isFlexiFlexi(pricing)) {
+		return null;
+	}
+	const { selectedDate } = booking;
+	if (selectedDate) {
+		const { startTime, endTime } = pricing
+			.getIn(['inventoryMapByDateTime', selectedDate])
+			.first()
+			.first();
+		return { startTime, endTime };
+	}
+	return null;
+};
+
+export const getExperienceDurationInHrs = (tid, pricing) => {
+	const tour = pricing.getIn(['tourMap', String(tid), 0]);
+	const inventoryType = getInventoryType(tour);
+	if (
+		inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION ||
+		inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FLEXIBLE_DURATION
+	) {
+		return null;
+	}
+	const duration = tour.get('duration');
+	return duration / SECONDS_IN_HOURS;
+};
+
+export const isInfoRequiredForAllPax = booking => {
+	const userFields = booking.getIn(['userFields', 0]);
+	return userFields.some(
+		field =>
+			field.get('name') === 'NAME' &&
+			field.get('level') === 'ALL_CUSTOMER',
+	);
+};

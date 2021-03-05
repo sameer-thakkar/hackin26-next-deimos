@@ -26,6 +26,7 @@ import HeaderLoginBoxWrapper from './headerLoginBoxWrapper';
 import Logo from '../common/logo';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
+import { HelpIcon } from 'Assets/svg/header';
 
 class HeaderElements extends React.Component {
 	getFeedClickUrl = () => {
@@ -119,7 +120,8 @@ class HeaderElements extends React.Component {
 										href='/help'
 										target='_blank'
 									>
-										<Text size='2' color='davy-grey'>
+										<Text size='2' color='davy-grey mr-1.5'>
+											<HelpIcon className='h-2.5 w-2 mr-1 inline' />
 											{strings.HELP_PAGE.HELP}
 										</Text>
 									</Link>

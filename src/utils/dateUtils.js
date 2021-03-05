@@ -16,7 +16,7 @@ export const format = (date, formatAsString, timeZone) => {
  * @param timeAsString in HH:MM:SS format
  * @param formatAsString reference: https://github.com/felixge/node-dateformat
  */
-export const formatTime = (timeAsString, formatAsString = 'h:MM tt') => {
+export const formatTime = (timeAsString, formatAsString = 'h:MM TT') => {
 	const dateAsString = format(new Date(), 'yyyy-mm-dd');
 	const jsDate = localDateTimetoJSDate(dateAsString, timeAsString);
 	return format(jsDate, formatAsString);

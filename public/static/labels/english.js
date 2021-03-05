@@ -188,6 +188,7 @@ export const EN = {
 	VP_TITLE_SELECT_TIME: 'Select your starting time',
 	VP_TITLE_SELECT_VARIANT: 'Select your preference',
 	VP_YOUR_STARTING_TIME: 'Your starting time',
+	VP_HAVE_QUESTIONS: 'Have questions?',
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
 		normal: 'Tickets unavailable ',
@@ -1069,7 +1070,7 @@ export const EN = {
 
 	// HELP PAGE
 	HELP_PAGE: {
-		HELP: 'Help & FAQs',
+		HELP: 'Help',
 	},
 
 	// Free Tours
@@ -1813,6 +1814,294 @@ export const EN = {
 				'Explore and book the top attractions, sightseeing tours, events ' +
 				'and things to do in your city. Get exclusive discounts and ' +
 				'priority access with Headout.',
+		},
+	},
+
+	// FAQs (Selection & Checkout Page)
+	FAQS: {
+		PLACEHOLDERS: {
+			HERE: 'here',
+			CHAT: 'chat',
+			HOURS: 'hours',
+			DAYS: 'days',
+			DUBAI_FRAME_TCKTS: 'Dubai Frame Tickets',
+			IMG_FAST_TRACK: 'IMG Worlds of Adventure Fast Track Access',
+			IMG_UNLIMITED:
+				'IMG Worlds of Adventure: Unlimited Access to All Rides',
+			FAST_TRACK_ACCESS: 'Fast track access tickets',
+		},
+
+		COMMON: {
+			CANCELLATION: {
+				QUESTION: 'Can I cancel this booking?',
+			},
+
+			CONFIRMATION_WHEN: {
+				QUESTION: 'When will I receive my booking confirmation?',
+				ANSWER: {
+					INSTANT:
+						'Your booking is confirmed instantly and sent to your inbox in a jiffy. Do check the spam folder just in case. ',
+					NON_INSTANT:
+						"You'll receive your confirmation email instantaneously. Your actual tickets will be delivered in your inbox in no more than 30 minutes to 2 hours depending on the experience booked.",
+				},
+			},
+
+			BOOKING_POLICY: {
+				QUESTION:
+					'Can I make changes to my booking after I make the reservation?',
+				ANSWER: {
+					STRICT:
+						'This booking cannot be rescheduled due to a strict policy. Although, you can chat with us {0} if you want to update personal details like name or contact number.', // {0} -> here
+					FLEXI:
+						'Your booking can be amended {0} {1} before the start time of your experience.', // {1} -> hours or days
+				},
+			},
+
+			BOOKING_FEE: {
+				QUESTION: 'Why is there a booking fee?',
+				ANSWER:
+					'The fees include payment processing charges and supply related costs. It helps us offer 24/7 concierge support and run a safe, global marketplace.',
+			},
+
+			TICKETS_CHILDREN: {
+				QUESTION: 'Are tickets free for children?',
+				ANSWER:
+					'Children under the age of {0} do not need a ticket. They can enter for free.',
+			},
+
+			EXPERIENCE_DURATION: {
+				QUESTION: 'What is the duration of my experience?',
+				ANSWER: {
+					FIXED: 'The duration of your Experience will be {0} hours.',
+					FLEXI:
+						'Once you enter the venue, you can stay as long as you want.',
+				},
+			},
+
+			CAN_BE_USED_BY_ANOTHER: {
+				QUESTION:
+					'Can someone else use the ticket booked under my name?',
+				ANSWER: {
+					MAYBE:
+						'Most of our tickets are not strictly nominal and can be used by another person. Though, for some experiences, you will have to show a valid photo ID which matches the name on the ticket. You can check this information within the "My tickets" section on the experience page.',
+					YES:
+						'Yes, the tickets for {0} can be passed on and used by another person.	', // {0} -> experience name
+				},
+			},
+
+			UNABLE_TO_SELECT_MORE: {
+				QUESTION: 'Why am I not able to select more tickets?',
+				ANSWER:
+					"If you are unable to select the desired number of tickets for a slot, it's because there is no availability for it. You can try to book another slot. In case you are trying to book for more than 10 guests, chat with us {0} and we will assist you.", // {0} -> here
+			},
+
+			BOOKING_FOR_MULTIPLE: {
+				QUESTION:
+					"I am booking for more than one person and there is space to enter only one traveller's name. Will it be a problem if all the tickets are under my name? ",
+				ANSWER:
+					'For most of our experiences, we only require details of the lead traveller. Wherever the venue requires the details for all the travellers, we have an option to fill the details for everyone.',
+			},
+
+			PAYMENT_MODES: {
+				QUESTION:
+					'What are the modes of payment accepted? Is my transaction secure?',
+				ANSWER:
+					'You can pay via any major credit/debit card or using Apple Pay on the iOS app. All payments are handled by the most trusted payment processor. Headout never has access to your card details. You are in good hands!',
+			},
+		},
+
+		DEFAULT: {
+			OPERATIONAL_HOURS: {
+				QUESTION: 'What are the operational hours of the venue?',
+			},
+
+			UNABLE_TO_SELECT_DATE: {
+				QUESTION:
+					'I am not able to select my preferred date in the calendar. What do I do?',
+				ANSWER:
+					"That's mostly because those dates are either sold out or the experience is closed. You can pick any other date from the ones available. If you really need a specific date that isn't available, just {0} with us.", // {0} -> chat
+			},
+		},
+
+		DUBAI_SAFARI_PARK: {
+			CANCELLATION: {
+				QUESTION: 'Can I cancel this booking?',
+				ANSWER:
+					'The Dubai Safari park cannot be canceled, amended, or refunded once confirmed.',
+			},
+
+			TICKETS_DIFFERENCE: {
+				QUESTION:
+					"What is the difference between 'Admission tickets' and 'Safari journey package'?",
+				ANSWER:
+					"The only difference between both the experiences is the additional bus ride of 45 minutes included in the 'Safari journey package'.",
+			},
+
+			PERSONAL_CARS: {
+				QUESTION:
+					'Can we take our personal cars inside the Safari park? Are there cars available at the venue?',
+				ANSWER:
+					'No, personal vehicles are not allowed inside the Safari park. Eco-friendly and solar-powered vehicles are available at the venue to explore the Park. ',
+			},
+
+			FOOD_STALS: {
+				QUESTION:
+					'Are there food stalls at the Safari park? Can we carry our own food?',
+				ANSWER:
+					'There are various restaurants inside the park to provide snacks and proper meals. Outside food, apart from infant food, is not permitted in Dubai Safari Park.',
+			},
+
+			DATE_UNAVAILABLE: {
+				QUESTION:
+					'I am not able to select my preferred date in the calendar. What do I do?',
+				ANSWER:
+					"That's because those dates are sold out. You can pick any other date from the ones available. ",
+			},
+
+			TICKETS_KIDS: {
+				QUESTION: 'Are tickets free for children? ',
+				ANSWER:
+					'Children under 3 years are free to enter. Children between 3 to 12 years can buy reduced priced tickets.',
+			},
+		},
+
+		VATICAN_AND_CISTINE: {
+			DISABLED: {
+				QUESTION:
+					'I am disabled and have a companion, where can I book my tickets from?',
+				ANSWER:
+					"Disabled visitors don't need to book tickets. They can enter for free by presenting a certificate of their disability of more than 74%. The Vatican extends the free entry to one companion as well.",
+			},
+
+			SAINT_PETERS_BASILICA: {
+				QUESTION:
+					"Do I need a separate ticket to enter Saint Peter's Basilica?",
+
+				ANSWER:
+					"Entrance to Saint Peter's Basilica is free of cost. Although, if you wish to skip the line, you can buy the tickets {0}", // {0} -> here
+			},
+		},
+
+		DUBAI_FRAME: {
+			VALIDITY: {
+				QUESTION: 'What is the validity period of these tickets?',
+				ANSWER:
+					'The {0} are valid for 6 months from the date of booking.', // {0} -> Dubai Frame Tickets
+			},
+
+			DATE_UNAVAILABLE: {
+				QUESTION:
+					'I am not able to select my preferred date in the calendar. What do I do?',
+				ANSWER:
+					"That's mostly because those dates are either sold out or the experience is closed. You can pick any other date from the ones available. If you really need a specific date that isn't available, just {0} with us.", // {0} -> chat
+			},
+		},
+
+		BURJ: {
+			RESCHEDULE: {
+				QUESTION:
+					'Can I enter the venue after the time slot selected by me?',
+				ANSWER:
+					'These tickets are strictly timed. Guests need to arrive 15 minutes before the start time.', //here
+			},
+			PASSPORT: {
+				QUESTION:
+					'Do we need to show our passport while entering the Burj Khalifa?',
+				ANSWER:
+					'You have to show a valid photo ID for verification like your passport or driving license.',
+			},
+		},
+
+		IMG: {
+			TOURISTS_OR_RESIDENTS: {
+				QUESTION:
+					'Are the tickets valid for tourisits or only residents?',
+				ANSWER:
+					'These tickets are valid for both residents and non-residents/tourists.',
+			},
+
+			RIDES: {
+				QUESTION: 'Does the ticket include all the rides inside?',
+				ANSWER: [
+					'You can choose from the experiences below:',
+					'a) The {0} gives you an option to choose from, 3 Shot Fast Track Ultimate Fast Track access or Ultimate Fast Track+1 Shot Haunted House.', // {0} -> IMG Worlds of Adventure Fast Track Access
+					'b) The {0} Rides gives access to all 22 rides inside the venue.', // {0} -> IMG Worlds of Adventure: Unlimited Access to All Rides
+				],
+			},
+
+			FAST_TRACK_ACCESS: {
+				QUESTION:
+					'What is the Fast track access tickets? Does it provide priority access inside the venue or to all the rides inside the venue?',
+				ANSWER: 'The {0} give fast track entery to rides.', // (0} -> Fast track access tickets
+			},
+
+			REDUCED_PRICE: {
+				QUESTION:
+					"Do you provide reduced priced tickets for parents or caretakers who don't want to participate in the rides?",
+				ANSWER:
+					'We do not provide additional/reduced priced tickets for parents or caretakers.',
+			},
+
+			ENTRY_CHILDREN: {
+				QUESTION: 'Is entry free for children?',
+				ANSWER:
+					"Children of height up to 1.05 meters can enter for free and don't need tickets.",
+			},
+		},
+
+		GARDENS_BY_THE_BAY: {
+			TIME_SLOTS: {
+				QUESTION: 'Do we need to book time slots to enter the venue?',
+
+				ANSWER:
+					'Yes, you will have to select a particular date and time while making the reservation. ',
+			},
+			WHAT_IF_RAIN: {
+				QUESTION:
+					'What if it rains? Will I be able to reschedule or get a refund despite strict cancellation?',
+				ANSWER:
+					'If the venue is shut due to rain, we will provide a full refund. If the venue is operational, we will abide by the cancellation policy.',
+			},
+		},
+
+		GARDEN_GLOW: {
+			AGE_LIMIT: {
+				QUESTION: 'What is the age limit to buy tickets?',
+				ANSWER:
+					"Children under 3 years are free to enter and don't need tickets. ",
+			},
+
+			VALIDITY: {
+				QUESTION: 'What is the validity period of these tickets?',
+				ANSWER:
+					'The {0} Tickets are valid for 3 months from the date of booking.', // {0} -> experience name
+			},
+
+			CARRY_FOOD: {
+				QUESTION: 'Can we carry food with us inside the park?',
+				ANSWER: 'You cannot carry food and drinks inside the garden.',
+			},
+		},
+
+		FLORAL_FANTASY: {
+			AGE_LIMIT: {
+				QUESTION: 'What is the age limit to purchase tickets?',
+				ANSWER:
+					"Children under 3 years are free to enter and don't need tickets. Children between the age of 3 to 12 can buy reduced priced tickets.",
+			},
+
+			TIME_SLOTS: {
+				QUESTION: 'Do we have to book a time slot to enter the venue? ',
+				ANSWER:
+					'Yes, you will have to select a time slot while making the reservation. ',
+			},
+
+			WHAT_IF_RAIN: {
+				QUESTION:
+					'What if it rains? Will I be able to reschedule or get a refund despite strict cancellation?',
+				ANSWER:
+					'If the venue is shut due to rain, we will provide a full refund. If the venue is operational, we will abide by the cancellation policy.',
+			},
 		},
 	},
 };

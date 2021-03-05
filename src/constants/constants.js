@@ -1620,3 +1620,26 @@ export const NEXT_LOCATION_PAGE_PATH = {
 	CATEGORY_PAGE: '/[lang]/category/[id]',
 	EXPERIENCE_PAGE: '/[lang]/tour/[id]',
 };
+
+export const SECONDS_IN_HOURS = 3600000;
+
+export const FAQ_POI_IDS = {
+	dubaiSafariPark: ['8843'],
+	vaticanAndSistine: [
+		'9379',
+		'9682',
+		'6732',
+		'6796',
+		'7969',
+		'3137',
+		'3241',
+		'8846',
+		'8847',
+	],
+	dubaiFrame: ['8541', '14089'],
+	burj: ['3022', '1864', '2700'],
+	img: ['4445', '6867'],
+	gardensByTheBay: ['7358'],
+	gardenGlow: ['7210'],
+	floralFantasy: ['13841'],
+};
