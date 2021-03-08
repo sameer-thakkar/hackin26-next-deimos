@@ -19,8 +19,9 @@ import { useRouter } from 'next/router';
 
 const H2 = styled.h2`
 	font-family: ${fonts.GRAPHIK};
+	color: ${colors.GREY['44']};
 	font-weight: 600;
-	font-size: 2.4em;
+	font-size: 2.8em;
 	line-height: 1.2em;
 	margin: 4em 0 1em;
 	letter-spacing: -0.0025em;
@@ -35,12 +36,14 @@ const FaqWrapper = styled.div`
 	border-top: 1px ${colors.GREY} solid;
 	max-width: 120em;
 	margin: 0 auto 5em;
+
 	div {
 		max-width: 100em;
 	}
 	div[role='button'] {
 		margin: 1em 0;
 		div {
+			font-size: 1.8em;
 			user-select: text;
 		}
 		@media (max-width: 768px) {
@@ -59,7 +62,7 @@ const FaqWrapper = styled.div`
 		}
 	}
 	@media (max-width: 768px) {
-		padding-bottom: 15vh;
+		padding: 0 1em 15vh;
 		margin-bottom: 0;
 	}
 `;

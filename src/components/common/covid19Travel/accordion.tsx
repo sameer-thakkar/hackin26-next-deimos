@@ -7,6 +7,7 @@ import { CHEVRON } from 'Assets/commonSvgs';
  */
 
 const StyledAccordion = styled.div<{ isOpen: boolean }>`
+	cursor: pointer;
 	padding: 16px 0;
 	margin-right: 24px;
 	border-bottom: 1px solid #e2e2e2;
@@ -40,7 +41,6 @@ const Title = styled.div`
 
 const ContentBlock = styled.div<{ isOpen: boolean }>`
 	display: ${({ isOpen }) => (isOpen ? 'block' : 'none')};
-	cursor: pointer;
 	:focus {
 		outline: none;
 	}
@@ -57,18 +57,17 @@ const Accordion: React.FC<{
 		setOpen(isOpenOverride);
 	}, [isOpenOverride]);
 
-	const handleClick = () => {
+	const handleClick = e => {
+		if (e.target.localName === 'button') {
+			return;
+		}
 		setOpen(c => !c);
+		clickEvent();
 	};
 
 	return (
-		<StyledAccordion isOpen={isOpen} onClick={clickEvent}>
-			<Title
-				role='button'
-				tabIndex={0}
-				className='question'
-				onClick={handleClick}
-			>
+		<StyledAccordion isOpen={isOpen} onClick={handleClick}>
+			<Title role='button' tabIndex={0} className='question'>
 				<div>{heading}</div>
 				<div
 					css={`
@@ -79,9 +78,7 @@ const Accordion: React.FC<{
 					<CHEVRON />
 				</div>
 			</Title>
-			<ContentBlock isOpen={isOpen} onClick={handleClick}>
-				{children}
-			</ContentBlock>
+			<ContentBlock isOpen={isOpen}>{children}</ContentBlock>
 		</StyledAccordion>
 	);
 };

@@ -1853,7 +1853,7 @@ export const EN = {
 					'Can I make changes to my booking after I make the reservation?',
 				ANSWER: {
 					STRICT:
-						'This booking cannot be rescheduled due to a strict policy. Although, you can chat with us {0} if you want to update personal details like name or contact number.', // {0} -> here
+						"This experience doesn't allow reschedules or cancellations as per the policy set by the local supplier. However, you can certainly edit your personal details by chatting with us {0}.", // {0} -> here
 					FLEXI:
 						'Your booking can be amended {0} {1} before the start time of your experience.', // {1} -> hours or days
 				},
@@ -1921,7 +1921,7 @@ export const EN = {
 				QUESTION:
 					'I am not able to select my preferred date in the calendar. What do I do?',
 				ANSWER:
-					"That's mostly because those dates are either sold out or the experience is closed. You can pick any other date from the ones available. If you really need a specific date that isn't available, just {0} with us.", // {0} -> chat
+					"That's because the experience you have chosen is sold out or not open on your preferred date. If you really need a specific date that isn't available, just {0} with us.", // {0} -> chat
 			},
 		},
 
