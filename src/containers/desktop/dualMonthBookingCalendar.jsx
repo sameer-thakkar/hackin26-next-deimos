@@ -3,11 +3,13 @@ import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import { OrderedMap } from 'immutable';
 import moment from 'moment';
+import styled from 'styled-components';
 import {
 	getBooking,
 	getCurrentPage,
 	getInventoryMap,
 	getPricing,
+	getProduct,
 	getSelectedDate,
 } from 'Utils/stateUtils';
 import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
@@ -20,8 +22,25 @@ import DatePickerBigBase from 'Components/common/datePickerBig';
 import Loader from 'Components/common/pageLoader';
 import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import ValidityStrip from 'Components/common/validityStrip';
 import { PAGE_TYPE } from 'Constants/constants';
 import { LeftArrowSvg } from 'Assets/svg/productPage';
+
+const Calendar = styled.div`
+	display: grid;
+`;
+
+const CalendarContainer = styled.div`
+	display: flex;
+	.booking-calendar-wrapper-dual-month {
+		${({ hasValidityStrip }) =>
+			hasValidityStrip
+				? `
+			padding-bottom: 0;
+		`
+				: ``};
+	}
+`;
 
 const MonthScrollDir = { LEFT: -1, RIGHT: +1 };
 
@@ -296,12 +315,23 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		}
 	};
 
+	getValidityStrip = () => {
+		const { product, currentPage } = this.props;
+		const { validity } = product;
+		if (validity && currentPage !== PAGE_TYPE.BOOKING)
+			return <ValidityStrip validity={validity} />;
+	};
+
 	selfRef = React.createRef();
 
 	render() {
 		if (!this.monthDateMap) {
 			return this.getCalendarLoaderView();
 		}
+		const {
+			product: { validity },
+		} = this.props;
+
 		return (
 			<div
 				className={`booking-calendar-container-dual-month ${
@@ -309,40 +339,42 @@ class BookingCalendarPopup extends DatePickerBigBase {
 				}`}
 				onClick={e => this.onOutsideClick(e)}
 			>
-				<div
-					className='booking-calendar-wrapper-dual-month first-month notranslate'
-					ref={this.selfRef}
-				>
-					<div className='top-bar'>
-						{this.getMonthHead(false)}
-						{this.getDaysDiv()}
-					</div>
-					{this.getCalendarHTML(false)}
-					{/*<div className='bottom-bar'>*/}
-					{/*<LSpan>{strings.formatString(strings.HORIZONTAL_DATE_LIST.FOOTNOTE, `${currencyName} (${localSymbol})`)}</LSpan>*/}
-					{/*</div>*/}
-				</div>
-				<div className='booking-calendar-wrapper-dual-month next-month notranslate'>
-					<div className='top-bar'>
-						{this.getMonthHead(true)}
-						{this.getDaysDiv()}
-					</div>
-					{this.getCalendarHTML(true)}
-				</div>
+				<Calendar>
+					<CalendarContainer hasValidityStrip={!!validity}>
+						<div
+							className='booking-calendar-wrapper-dual-month first-month notranslate'
+							ref={this.selfRef}
+						>
+							<div className='top-bar'>
+								{this.getMonthHead(false)}
+								{this.getDaysDiv()}
+							</div>
+							{this.getCalendarHTML(false)}
+						</div>
+						<div className='booking-calendar-wrapper-dual-month next-month notranslate'>
+							<div className='top-bar'>
+								{this.getMonthHead(true)}
+								{this.getDaysDiv()}
+							</div>
+							{this.getCalendarHTML(true)}
+						</div>
+					</CalendarContainer>
+					{this.getValidityStrip()}
+				</Calendar>
 			</div>
 		);
 	}
 }
 
 const mapStateToProps = (state, ownProps) => {
+	const { id } = ownProps;
 	return {
-		pricing: getPricing(state, ownProps.id),
-		booking: getBooking(state, ownProps.id),
-		inventoryMap: getPricing(state, ownProps.id)
-			? getInventoryMap(state, ownProps.id)
-			: null,
-		selectedDate: getSelectedDate(state, ownProps.id),
+		pricing: getPricing(state, id),
+		booking: getBooking(state, id),
+		inventoryMap: getPricing(state, id) ? getInventoryMap(state, id) : null,
+		selectedDate: getSelectedDate(state, id),
 		currentPage: getCurrentPage(state),
+		product: getProduct(state, id),
 	};
 };
 

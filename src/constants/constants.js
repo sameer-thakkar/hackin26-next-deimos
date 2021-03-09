@@ -1623,7 +1623,7 @@ export const NEXT_LOCATION_PAGE_PATH = {
 
 export const BOOKING_API_FLOW_EVENTS = {
 	FAILURE: 'Booking API Failure',
-}
+};
 
 export const SECONDS_IN_HOURS = 3600000;
 

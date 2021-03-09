@@ -30,12 +30,15 @@ const colors = {
 		['88']: '#888888',
 		['22']: '#222222',
 		G7: '#f0f0f0',
+		EC: '#ececec',
 	},
 	DARK_BLUE: '#1A4D57',
 	GREEN_3: '#088943',
 	JOY_MUSTARD: '#ffbc00',
 	OCEAN_BLUE: '#00C4EB',
 	BEACH: '#03829D',
+	FADED_PALE: '#FFF8EF',
+	PEACHY_ORANGE: '#A4563B',
 };
 
 export default colors;

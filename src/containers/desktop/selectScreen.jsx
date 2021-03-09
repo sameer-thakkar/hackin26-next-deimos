@@ -41,6 +41,7 @@ import {
 import InformationalBanner from 'Components/common/informationalBanner';
 import Conditional from 'Components/common/conditional';
 import PageLoader from 'Components/common/pageLoader';
+import ValidityStrip from 'Components/common/validityStrip';
 import SelectionAndCheckoutFaqs from 'Components/common/selectionAndCheckoutFaqs';
 import JumpToSectionLink from 'Components/common/jumpToSectionLink';
 import { trackPageView } from 'Utils/analytics';
@@ -117,7 +118,7 @@ class SelectScreen extends React.Component {
 			const isSingleDate = isSingleDateProduct(inventoryStructure);
 			const isSingleVariant = isSingleVariantProduct(inventoryStructure);
 			const { isFlexiHomo } = isFlexiTourInfo(tourMap);
-
+			const { validity } = product;
 			const operationalHours = getOperationalHours(pricing, booking);
 
 			const {
@@ -149,6 +150,12 @@ class SelectScreen extends React.Component {
 									to='booking-flow-faqs'
 								/>
 							</BookingFlowTitle>
+							<Conditional if={validity}>
+								<ValidityStrip
+									validity={validity}
+									isSelectScreen
+								/>
+							</Conditional>
 							<DateListWrapper id={id} />
 							{isSingleTime && isSingleDate ? null : (
 								<div

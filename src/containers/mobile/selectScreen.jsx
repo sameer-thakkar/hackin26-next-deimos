@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import styled from 'styled-components';
 import { withRouter } from 'next/router';
 import {
 	getBooking,
@@ -43,11 +44,19 @@ import {
 } from 'Constants/constants';
 import InformationalBanner from 'Components/common/informationalBanner';
 import Conditional from 'Components/common/conditional';
+import ValidityStrip from 'Components/common/validityStrip';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import colors from 'Static/typography/colors';
 
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 import SelectionAndCheckoutFaqs from 'Components/common/selectionAndCheckoutFaqs';
 import JumpToSectionLink from 'Components/common/jumpToSectionLink';
+
+const ValidityContainer = styled.div`
+	padding-top: 1rem;
+	padding-bottom: 1.2rem;
+	border-bottom: 0.1em solid ${colors.GREY['EC']};
+`;
 
 class SelectScreen extends React.Component {
 	static propTypes = {
@@ -235,7 +244,7 @@ class SelectScreen extends React.Component {
 		} = this.props;
 		if (!pricing) return <PageLoader />;
 
-		const { cancellation } = product;
+		const { cancellation, validity } = product;
 		const isInstantlyConfirmable =
 			product.getIn(['descriptors', 0, 'code']) ===
 			DESCRIPTORS.INSTANT_CONFIRMATION;
@@ -250,6 +259,7 @@ class SelectScreen extends React.Component {
 		const isSingleDateProduct = isSingleDateProductFromBookingFlowUtils(
 			inventoryStructure,
 		);
+
 		return (
 			<div className='select-screen-page-wrapper m-b-50'>
 				<Conditional if={isDiscountedFutureProduct}>
@@ -292,6 +302,11 @@ class SelectScreen extends React.Component {
 					) : (
 						<SingleDateBlock id={id} />
 					)}
+					<Conditional if={validity}>
+						<ValidityContainer className='p-lr-20'>
+							<ValidityStrip validity={validity} isSelectScreen />
+						</ValidityContainer>
+					</Conditional>
 				</Conditional>
 				<LeftRightContent
 					left={

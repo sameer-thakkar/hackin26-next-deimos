@@ -78,6 +78,7 @@ class Product extends Record({
 	vendorSanitaryInfo: null,
 	venueId: null,
 	urlSlugs: null,
+	validity: null,
 }) {
 	public id: number;
 	public venueId?: number;
@@ -137,6 +138,7 @@ class Product extends Record({
 	public vendorSanitaryInfo?: string;
 	public vendorSanitaryImages?: List<string>;
 	public urlSlugs: Map<string, string>;
+	public validity?: string;
 
 	constructor(props) {
 		super(props);
