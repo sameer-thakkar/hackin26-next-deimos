@@ -8,7 +8,7 @@ import {
 	UNIT_ABBREVIATIONS,
 } from 'Constants/constants';
 import { clear, read, write } from './localStoreUtils';
-import { stripUnnecessaryDecimals } from './stringUtils';
+import { isAlphabeticString, stripUnnecessaryDecimals } from './stringUtils';
 import { strings } from 'Constants/strings';
 import { format, localDateToJsDate } from 'Utils/dateUtils';
 
@@ -51,7 +51,9 @@ export const formatPrice = (
 	truncateAfter = 3,
 ) => {
 	const { localSymbol } = currency;
-	return `${localSymbol}${formatPriceValue(
+	let space = '';
+	if (isAlphabeticString(localSymbol)) space = ' ';
+	return `${localSymbol}${space}${formatPriceValue(
 		price,
 		currency,
 		truncate,

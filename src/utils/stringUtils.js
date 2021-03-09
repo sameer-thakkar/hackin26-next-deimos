@@ -90,3 +90,5 @@ export const joinScripts = scripts =>
 
 export const joinStyles = scripts =>
 	scripts.reduce((script, allScripts) => `${allScripts} \n ${script}`, '');
+
+export const isAlphabeticString = str => /^[a-z]*$/gi.test(str);
