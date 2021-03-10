@@ -75,8 +75,6 @@ const SelectionAndCheckoutFaqs = ({
 }) => {
 	const product = useSelector(state => getProduct(state, id));
 
-	// const renderFAQs = useRef();
-
 	const {
 		query: { lang },
 	} = useRouter();
@@ -103,7 +101,6 @@ const SelectionAndCheckoutFaqs = ({
 					.filter(qa => qa !== null)
 					.map((qa, i) => (
 						<Accordion
-							isOpenOverride={i === 0}
 							heading={qa.question}
 							key={`acc-${i}`}
 							clickEvent={() =>
