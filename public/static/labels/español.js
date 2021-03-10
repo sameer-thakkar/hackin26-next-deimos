@@ -1756,7 +1756,7 @@ export const ES = {
 				QUESTION: '¿Puedo realizar cambios en mi reserva a posteriori?',
 				ANSWER: {
 					STRICT:
-						'No se pueden realizar cambios en esta reserva debido a una política de cambios estricta. Sin embargo, puedes chatear con nosotros {0) y te ayudaremos.',
+						'No se pueden realizar cambios en esta reserva debido a una política de cambios estricta. Sin embargo, puedes chatear con nosotros {0} y te ayudaremos.',
 					FLEXI:
 						'Puedes realizar cambios en tu reserva hasta {0} {1} antes del comienzo de tu experiencia.',
 				},
