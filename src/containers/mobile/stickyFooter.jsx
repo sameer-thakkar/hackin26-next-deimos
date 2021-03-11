@@ -36,6 +36,7 @@ class StickyFooterElements extends React.Component {
 
 	state = {
 		showSearchInStickyFooter: false,
+		hideFooter: false,
 	};
 
 	componentDidMount() {
@@ -56,11 +57,25 @@ class StickyFooterElements extends React.Component {
 		}
 		this.setState({ showSearchInStickyFooter });
 		this.updateActiveTab();
+		this.initialInnerHeight = window.innerHeight;
+		window.addEventListener('resize', this.toggleFooterVisiblity);
 	}
 
 	componentDidUpdate() {
 		this.updateActiveTab();
 	}
+
+	componentWillUnmount() {
+		window.removeEventListener('resize', this.toggleFooterVisiblity);
+	}
+
+	toggleFooterVisiblity = () => {
+		if (window.innerHeight < this.initialInnerHeight) {
+			this.setState({ hideFooter: true });
+		} else {
+			this.setState({ hideFooter: false });
+		}
+	};
 
 	getClickUrl = pageType => {
 		const { currentCityCode, paramLang, citiesMap } = this.props;
@@ -174,7 +189,12 @@ class StickyFooterElements extends React.Component {
 			<Conditional
 				if={!hideMobileStickyFooter({ currentPage, location, host })}
 			>
-				<div className='sticky-footer' ref={this.stickyFooterNode}>
+				<div
+					className={`sticky-footer ${
+						this.state.hideFooter ? 'hidden' : ''
+					}`}
+					ref={this.stickyFooterNode}
+				>
 					<Link
 						as={this.getClickUrl(currentCityCode ? 'city' : '')}
 						href={this.getClickUrlHref(
