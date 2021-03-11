@@ -19,6 +19,7 @@ import {
 import { hasValidPax } from './bookingFlowUtils';
 import { getUserProfileType } from './stateUtils';
 import { read } from 'Utils/localStoreUtils';
+import { getCookie } from 'Utils/cookieUtils';
 
 export const getWebPathString = str =>
 	str && replaceNotAlphaNumbericWithHyphen(str.toLowerCase());
@@ -347,7 +348,10 @@ export const saveAffiliateParamsToCookies = () => {
 		.join('&');
 
 	const affiliateCookieExpirationTime = 30 * 24 * 60 * 60; // 30 days
-	if (affiliatePublicKey) {
+	const affiliateCookie = getCookie(COOKIE.AFFILIATE_CODE);
+
+	// Set cookies when affiliate cookie is not present
+	if (affiliatePublicKey && !affiliateCookie) {
 		setCookie(null, COOKIE.AFFILIATE_CODE, affiliatePublicKey, {
 			maxAge: affiliateCookieExpirationTime,
 			path: '/',
