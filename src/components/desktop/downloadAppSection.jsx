@@ -35,6 +35,7 @@ const AppDetailsSection = styled.div`
 		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 		color: ${colors.GREY['44']};
 		line-height: 1em;
+		cursor: default;
 	}
 	.subtitle {
 		padding-top: 0.375em;
@@ -45,6 +46,7 @@ const AppDetailsSection = styled.div`
 		line-height: 1.625em;
 		padding-bottom: 2.125em;
 		width: 24em;
+		cursor: default;
 	}
 	.download-links {
 		display: flex;

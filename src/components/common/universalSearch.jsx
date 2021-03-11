@@ -114,7 +114,8 @@ export const ResultsItem = styled.div`
 	.city-link-desktop {
 		padding: 0.8em 1.6em;
 		font-size: 10px;
-		&:hover {
+		&:hover,
+		&.hovered {
 			background: ${colors.GREY['F8']};
 		}
 	}
@@ -159,7 +160,8 @@ const SearchResultLinks = styled.a`
 	&.city-link-desktop {
 		padding: 0.8em 1.6em;
 		font-size: 10px;
-		&:hover {
+		&:hover,
+		&.hovered {
 			background: ${colors.GREY['F8']};
 		}
 	}
@@ -275,6 +277,7 @@ class UniversalSelectorElements extends React.Component {
 		topCitySearchCodeResults: [],
 		topProductSearchCodeResults: [],
 		topCollectionsSearchCodeResults: [],
+		hoveredItem: 0,
 	};
 
 	handleUniversalSearchInput = e => {
@@ -378,21 +381,71 @@ class UniversalSelectorElements extends React.Component {
 		if (searchPageUrl) Router.push(searchPageUrl);
 	};
 
-	handleEnterPressed = target => {
-		const { lang, currentCity } = this.props;
-		let cityDisplayName = '';
-		if (currentCity) {
-			cityDisplayName = currentCity.get('displayName');
-		}
-		const { universalInputValue } = this.state;
-		if (target.charCode === 13) {
+	handleKeyBoardKeys = event => {
+		const { which } = event;
+		const { hoveredItem } = this.state;
+		const searchDropdownItems = document.querySelectorAll(
+			'.city-link-desktop',
+		);
+		let newHoveredItem = hoveredItem;
+		const currentHoveredElement = document.querySelectorAll(
+			'.city-link-desktop.hovered',
+		);
+		if (which === 40) {
+			newHoveredItem =
+				hoveredItem === searchDropdownItems.length
+					? 1
+					: hoveredItem + 1;
+			if (newHoveredItem > 0) {
+				const currentDropdownItem =
+					searchDropdownItems[
+						newHoveredItem - 1 > 0 ? newHoveredItem - 1 : 0
+					];
+				if (currentHoveredElement && currentHoveredElement.length > 0) {
+					currentHoveredElement[0].classList.remove('hovered');
+				}
+				currentDropdownItem.classList.add('hovered');
+			}
+		} else if (which === 38) {
+			newHoveredItem =
+				hoveredItem === 1 || hoveredItem === 0
+					? searchDropdownItems.length
+					: hoveredItem - 1;
+			if (newHoveredItem > 0) {
+				const currentDropdownItem =
+					searchDropdownItems[
+						newHoveredItem - 1 > 0 ? newHoveredItem - 1 : 0
+					];
+				if (currentHoveredElement && currentHoveredElement.length > 0) {
+					currentHoveredElement[0].classList.remove('hovered');
+				}
+				currentDropdownItem.classList.add('hovered');
+			}
+		} else if (which === 13) {
+			const { lang, currentCity } = this.props;
+			let cityDisplayName = '';
+			if (currentCity) {
+				cityDisplayName = currentCity.get('displayName');
+			}
+			const { universalInputValue } = this.state;
 			const searchPageUrl = `${
 				lang ? `/${lang}` : ''
 			}/search?q=${universalInputValue}&c=${getWebPathString(
 				cityDisplayName,
 			)}`;
-			this.handleSearchButton(searchPageUrl);
+			if (hoveredItem === 0) {
+				this.handleSearchButton(searchPageUrl);
+			} else {
+				const currentDropdownItem =
+					searchDropdownItems[
+						hoveredItem - 1 > 0 ? hoveredItem - 1 : 0
+					];
+				currentDropdownItem.click();
+			}
 		}
+		this.setState({
+			hoveredItem: newHoveredItem,
+		});
 	};
 
 	getCombinedResults = () => {
@@ -652,6 +705,7 @@ class UniversalSelectorElements extends React.Component {
 		} = this.state;
 		const citySearchDropdownClass = classNames({
 			'top-modified': searchLocation === SEARCH_LOCATION.MID,
+			'universal-dropdown-container': true,
 		});
 		const recentCitySearches = getRecentEntitiesFromLocalStore();
 		const showCloseByCities =
@@ -688,13 +742,14 @@ class UniversalSelectorElements extends React.Component {
 			<UniversalSearchWrapper className='city-selector-wrapper'>
 				<SmallSearchIconSvg className={locationPinClass} />
 				<input
+					id='universal-search-input'
 					type='search'
 					autoComplete='off'
 					value={universalInputValue}
 					onChange={this.handleUniversalSearchInput}
 					placeholder={strings.CITY_SEARCH_PAGE.HEADING}
 					onFocus={this.handleCitySearchFocus}
-					onKeyPress={this.handleEnterPressed}
+					onKeyDown={this.handleKeyBoardKeys}
 					onMouseEnter={this.handleCloseByCities}
 				/>
 				<Conditional if={searchLocation === SEARCH_LOCATION.MID}>

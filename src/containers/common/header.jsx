@@ -166,7 +166,6 @@ const DropdownContainer = styled.div`
 
 const AppDownloadSection = styled.div`
 	display: flex;
-	cursor: pointer;
 	&:hover {
 		.elementText {
 			color: ${colors.PINK};
@@ -178,6 +177,7 @@ const AppDownloadSection = styled.div`
 	.app-icon {
 		width: 1.6em;
 		height: 1.6em;
+		cursor: pointer;
 	}
 	.elementText {
 		font-size: 1.6em;
@@ -186,6 +186,7 @@ const AppDownloadSection = styled.div`
 		color: ${colors.GREY['66']};
 		line-height: 1em;
 		margin-left: 0.4em;
+		cursor: pointer;
 	}
 `;
 

@@ -202,7 +202,7 @@ export const getCancellationDayAndTime = ({
 		? null
 		: {
 				date: cancellationDateTimeObj.format('D'),
-				time: cancellationDateTimeObj.format('HH:mm'),
+				time: cancellationDateTimeObj.format('hh:mm a'),
 				month: cancellationDateTimeObj.format('MMMM'),
 				year: cancellationDateTimeObj.format('YYYY'),
 		  };
