@@ -103,11 +103,12 @@ const SelectionAndCheckoutFaqs = ({
 						<Accordion
 							heading={qa.question}
 							key={`acc-${i}`}
-							clickEvent={() =>
+							clickEvent={isOpen =>
 								trackEvent({
-									eventName: 'FAQ Question clicked',
-									qid: qa.qid,
-									tgid: id,
+									eventName: 'FAQClicked',
+									QuestionID: qa.qid,
+									Rank: i + 1,
+									Action: !isOpen ? 'expand' : 'collapse',
 								})
 							}
 						>

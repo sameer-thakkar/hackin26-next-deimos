@@ -49,7 +49,7 @@ const ContentBlock = styled.div<{ isOpen: boolean }>`
 const Accordion: React.FC<{
 	heading: string;
 	isOpenOverride?: boolean;
-	clickEvent?: () => void | undefined;
+	clickEvent?: (isOpen?: boolean) => void | undefined;
 }> = ({ heading, children, isOpenOverride = false, clickEvent }) => {
 	const [isOpen, setOpen] = React.useState(false || isOpenOverride);
 
@@ -62,7 +62,7 @@ const Accordion: React.FC<{
 			return;
 		}
 		setOpen(c => !c);
-		clickEvent();
+		clickEvent(isOpen);
 	};
 
 	return (

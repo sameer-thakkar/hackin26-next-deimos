@@ -189,6 +189,7 @@ export const NL = {
 	VP_TITLE_SELECT_TIME: 'Kies je aanvangstijd',
 	VP_TITLE_SELECT_VARIANT: 'Selecteer je voorkeur',
 	VP_YOUR_STARTING_TIME: 'Je aanvangstijd',
+	VP_HAVE_QUESTIONS: 'Heeft u vragen?',
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
 		normal: 'Kaartjes niet beschikbaar ',

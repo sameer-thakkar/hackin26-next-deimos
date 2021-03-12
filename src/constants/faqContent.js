@@ -113,7 +113,7 @@ const getQNAs = (lang, strings) => {
 			if (/<p>/.test(cancellationPolicy)) {
 				let answer = cancellationPolicy.match(/<p>(.*)<\/p>/)[1];
 				answer = answer.endsWith('.') ? answer : answer.concat('.');
-				return { question, answer };
+				return { qid, question, answer };
 			}
 			return { qid, question, answer: cancellationPolicy };
 		},
