@@ -573,6 +573,7 @@ export const CURRENCY_CODES = [
 	'GBP',
 	'CAD',
 	'CNY',
+	'EGP',
 	'EUR',
 	'HKD',
 	'ISK',
