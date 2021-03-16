@@ -663,8 +663,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		let detailedCancellationPolicy;
 		if (
 			!experiencePolicyInfo.isStrictBookingPolicy &&
-			typeof experiencePolicyInfo.amendableUntil === 'object' &&
-			experiencePolicyInfo.isStrictBookingPolicy !== null
+			typeof experiencePolicyInfo.amendableUntil === 'object'
 		) {
 			const {
 				date,
