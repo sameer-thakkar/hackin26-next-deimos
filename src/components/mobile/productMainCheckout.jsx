@@ -370,9 +370,11 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			true,
 		);
 		let detailedCancellationPolicy;
+
 		if (
 			!experiencePolicyInfo.isStrictBookingPolicy &&
-			typeof experiencePolicyInfo.amendableUntil === 'object'
+			typeof experiencePolicyInfo.amendableUntil === 'object' &&
+			experiencePolicyInfo.isStrictBookingPolicy !== null
 		) {
 			const {
 				date,
