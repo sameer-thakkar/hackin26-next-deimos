@@ -51,7 +51,7 @@ class CustomPhoneField extends React.Component {
 		isEdited: false,
 		isFocused: false,
 		isError: false,
-		value: null,
+		value: '',
 		initialDialCode: '',
 		showTelephoneInputComponent: false,
 	};
