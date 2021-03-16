@@ -15,7 +15,7 @@ const StyledValidityStrip = styled.div`
 		height: 1.6rem;
 		width: 1.6rem;
 		path {
-			stroke: ${colors.GREY['22']};
+			stroke: ${colors.GREY['44']};
 		}
 	}
 	span {
@@ -24,7 +24,7 @@ const StyledValidityStrip = styled.div`
 		font-weight: normal;
 		font-size: 1.2rem;
 		line-height: 1.92rem;
-		color: ${colors.GREY['66']};
+		color: ${colors.GREY['44']};
 	}
 	${({ isSelectScreen }) =>
 		!isSelectScreen
@@ -56,7 +56,6 @@ const StyledValidityStrip = styled.div`
 			line-height: 1.4rem;
 		}
 		svg {
-			margin-top: 0.3rem;
 			height: 1.2rem;
 			width: 1.2rem;
 		}

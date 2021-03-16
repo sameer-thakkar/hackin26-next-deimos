@@ -11,7 +11,11 @@ export const waitForEventWithTimeout = ({
 		let timer;
 
 		const listener = data => {
-			if (validatorFn && !validatorFn(data)) return;
+			try {
+				if (validatorFn && !validatorFn(data)) return;
+			} catch (e) {
+				//
+			}
 			clearTimeout(timer);
 			emitter.removeEventListener(eventName, listener);
 			resolve(data);

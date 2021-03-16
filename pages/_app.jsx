@@ -255,8 +255,10 @@ class AppElements extends App {
 		};
 		// the correct hsid-provider data will be a stringified JSON and will have hsid
 		// all other message events will be invalidated by this Fn.
-		const validateMessage = ({ data = {} }) =>
-			typeof data !== 'object' && JSON.parse(data)?.hsid;
+		const validateMessage = ({ origin, data = {} }) =>
+			origin === process.env.NEXT_PUBLIC_BASE_URL &&
+			typeof data !== 'object' &&
+			JSON.parse(data)?.hsid;
 
 		waitForEventWithTimeout({
 			emitter: window,
