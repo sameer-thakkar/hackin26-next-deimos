@@ -77,7 +77,6 @@ const getHrefs = (lang = 'en') => {
 			'/img-worlds-of-adventure/img-worlds-of-adventure-unlimited-access-to-all-rides-e-4445/',
 		IMG_FAST_TRACK:
 			'/img-worlds-of-adventure/img-worlds-of-adventure-fast-track-access-e-6867/',
-		GARDEN_GLOW: '/dubai-garden-glow/dubai-garden-glow-tickets-e-7210/',
 	};
 	Object.keys(HREFS).forEach(function (key) {
 		HREFS[key] = lang + HREFS[key];
@@ -621,16 +620,7 @@ const getQNAs = (lang, strings) => {
 			{
 				qid: QIDS.GARDEN_GLOW.VALIDITY,
 				question: GARDEN_GLOW.VALIDITY.QUESTION,
-				answer: strings.formatString(
-					GARDEN_GLOW.VALIDITY.ANSWER,
-					<a
-						href={Hrefs.GARDEN_GLOW}
-						target='_blank'
-						rel='noreferrer noopener'
-					>
-						Dubai Garden Glow
-					</a>,
-				),
+				answer: GARDEN_GLOW.VALIDITY.ANSWER,
 			},
 			commonQuestions.changesPolicy(
 				isStrictBookingPolicy,

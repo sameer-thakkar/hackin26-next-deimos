@@ -2038,7 +2038,7 @@ export const NL = {
 			VALIDITY: {
 				QUESTION: 'Wat is de geldigheidsduur van deze tickets?',
 				ANSWER:
-					'De {0} tickets zijn geldig voor 3 maanden vanaf de datum van reservering.', // {0} -> experience name
+					'Tickets voor Dubai Garden Glow zijn geldig tot 30 mei 2021. Tickets voor Dubai Garden Glow + Magic Park zijn geldig tot 31 maart 2021.',
 			},
 
 			CARRY_FOOD: {

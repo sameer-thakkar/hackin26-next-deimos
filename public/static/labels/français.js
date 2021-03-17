@@ -1987,7 +1987,7 @@ export const FR = {
 			VALIDITY: {
 				QUESTION: 'Quelle est la durée de validité de ces billets ?',
 				ANSWER:
-					'Les billets « {0} » sont valables 3 mois à compter de la date de réservation.', // {0} -> experience name
+					"Les billets pour Dubai Garden Glow sont valables jusqu'au 30 mai 2021. Les billets pour Dubai Garden Glow + Magic Park sont valables jusqu'au 31 mars 2021.",
 			},
 
 			CARRY_FOOD: {

@@ -2076,7 +2076,7 @@ export const EN = {
 			VALIDITY: {
 				QUESTION: 'What is the validity period of these tickets?',
 				ANSWER:
-					'The {0} Tickets are valid for 3 months from the date of booking.', // {0} -> experience name
+					'Dubai Garden Glow tickets are valid till May 30th, 2021. Dubai Garden Glow + Magic Park tickets are valid till March 31st, 2021.',
 			},
 
 			CARRY_FOOD: {

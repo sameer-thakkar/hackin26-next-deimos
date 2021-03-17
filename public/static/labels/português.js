@@ -1923,7 +1923,7 @@ export const PT = {
 			VALIDITY: {
 				QUESTION: 'Qual é o período de validade destes ingressos?',
 				ANSWER:
-					'Os ingressos para {0} são válidos por 3 meses a partir da data da reserva.',
+					'Os ingressos do Dubai Garden Glow são válidos até 30 de maio de 2021. Ingressos do Dubai Garden Glow + Magic Park são válidos até 31 de março de 2021.',
 			},
 			CARRY_FOOD: {
 				QUESTION: 'É permitido entrar com comida no parque?',
