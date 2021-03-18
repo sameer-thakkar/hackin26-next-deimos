@@ -82,7 +82,7 @@ class SeatmapVariant extends SeatmapVariantBase {
 					/>
 					<div className='booking-slot'>
 						<div className='booking-slot-left'>
-							<Logo clickUrl='/' />
+							<Logo forceFullyWhitewash clickUrl='/' />
 							<div
 								className='product-name-wrapper'
 								onClick={this.onGoBackClicked}

@@ -489,13 +489,16 @@ class ProductPageElements extends ProductPageBase {
 										<SideBarAlert
 											tourId={id}
 											alertHeader={
-												INVENTORY_ALERT.ALERT_HEADER
+												strings.INVENTORY_ALERT
+													.ALERT_HEADER
 											}
 											alertContent={
-												INVENTORY_ALERT.ALERT_CONTENT
+												strings.INVENTORY_ALERT
+													.ALERT_CONTENT
 											}
 											buttonText={
-												INVENTORY_ALERT.BUTTON_TEXT
+												strings.INVENTORY_ALERT
+													.BUTTON_TEXT
 											}
 											buttonColor={
 												INVENTORY_ALERT.BUTTON_COLOR
