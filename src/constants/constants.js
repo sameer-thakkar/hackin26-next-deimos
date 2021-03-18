@@ -440,7 +440,7 @@ export const MORE_LINKS_LIST = [
 	{
 		displayName: 'Our Blog',
 		trackingName: 'blog',
-		link: '//blog.headout.com/',
+		link: 'https://www.headout.com/blog',
 	},
 	{
 		displayName: 'Privacy Policy',
@@ -1195,28 +1195,29 @@ export const ATTRACTION_TRACKER_AIRTABLE_LINK = {
 export const COVID_PAGES_MORE_READS = [
 	{
 		heading: 'Post COVID 19 Packing Essentials',
-		link: 'https://blog.headout.com/post-covid-travel-packing-checklist/',
+		link:
+			'https://www.headout.com/blog/post-covid-travel-packing-checklist/',
 		imageUrl:
 			'https://cdn-imgix-open.headout.com/Post+Covid+19+Travel/Packing+Essentials.jpg',
 		description: 'The ultimate post COVID-19 packing checklist',
 	},
 	{
 		heading: 'Travel Reopening Trends - Future of Travel',
-		link: 'https://blog.headout.com/post-covid-travel-reopening-trends',
+		link: 'https://www.headout.com/blog/post-covid-travel-reopening-trends',
 		imageUrl:
 			'https://cdn-imgix-open.headout.com/Post+Covid+19+Travel/Global+Travel+Reopening+Tracker+Social+Media.jpg',
 		description: 'Travel trends and what lies ahead',
 	},
 	{
 		heading: 'When Can We Travel Again',
-		link: 'https://blog.headout.com/when-can-we-travel-again/',
+		link: 'https://www.headout.com/blog/when-can-we-travel-again/',
 		imageUrl:
 			'https://cdn-imgix-open.headout.com/blog/Travel+Reopens/Travel+Bubble.jpg',
 		description: 'Travel bubbles and the reopening of countries',
 	},
 	{
 		heading: 'Headout Attraction and Country Tracker Trends',
-		link: 'https://blog.headout.com/emerging-travel-trends-post-covid/',
+		link: 'https://www.headout.com/blog/emerging-travel-trends-post-covid/',
 		imageUrl:
 			'https://cdn-imgix-open.headout.com/Post+Covid+19+Travel/Travel+Trends.jpg',
 		description: 'Attraction opening dates, new rules and more',
@@ -1247,7 +1248,7 @@ export const QUERY_PARAM = {
 
 export const HEADOUT_FROM_HOME = {
 	IMAGE: 'https://cdn-imgix-open.headout.com/headout-from-home/popup.jpg',
-	LINK: 'https://blog.headout.com/virtual-tour-world/',
+	LINK: 'https://www.headout.com/blog/virtual-tour-world/',
 	LOCAL_STORE_KEY: 'headout_from_home_popup_closed',
 	WAIT_TIME: 25000,
 };
@@ -1287,7 +1288,7 @@ export const INFORMATION_BANNER_TYPE = {
 	DISCOUNTED_FUTURES: 'DISCOUNTED_FUTURES',
 	DISCOUNTED_FUTURES_CONFIRMATION: 'DISCOUNTED_FUTURES_CONFIRMATION',
 };
-export const BLOG_LINK = 'https://blog.headout.com/';
+export const BLOG_LINK = 'https://www.headout.com/blog';
 
 export const ANALYTICS_FLOW_TYPE = {
 	SINGLE_VARIANT: 'single-variant',

@@ -10,7 +10,7 @@ const MoreElementsSelector = ({ lang }) => {
 		},
 		{
 			label: 'BLOG',
-			url: 'https://blog.headout.com/',
+			url: '/blog',
 		},
 		{
 			label: 'PARTNER',
