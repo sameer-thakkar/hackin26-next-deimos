@@ -31,6 +31,7 @@ import {
 	POST_CHECKOUT_STAGES,
 	PRODUCT_TAG_TYPE,
 	PROFILE_TYPE,
+	QUERY_PARAM_WHITELIST,
 	SECONDS_IN_HOURS,
 } from 'Constants/constants';
 import fetch from 'Utils/fetchWrapper';
@@ -46,6 +47,7 @@ import {
 	doesCurrentRouteIncludeString,
 	getApiBaseUrl,
 	getCouponCodeFromUrl,
+	getQueryFromURLByName,
 	getStringifiedQueryFromObject,
 	isNumericProductId,
 } from 'Utils/urlUtils';
@@ -59,6 +61,7 @@ export const getSelectionStateQuery = ({
 	couponCode,
 	isDiscountedFutures,
 	instantCheckout,
+	whitelistedQueryparams = {},
 }) => ({
 	...(date && { date }),
 	...(time && { time }),
@@ -71,6 +74,7 @@ export const getSelectionStateQuery = ({
 	...(instantCheckout && {
 		instantCheckout: instantCheckout ? '1' : '',
 	}),
+	...whitelistedQueryparams,
 });
 
 export const getBookingFlowRoute = ({
@@ -843,6 +847,17 @@ export const getCorrectRouteToBookingFlow = (
 		isDiscountedFutures,
 	} = selectionInfoFromUrl;
 	const couponCode = getCouponCodeFromUrl(location);
+	const whitelistedQueryparams = QUERY_PARAM_WHITELIST.reduce(
+		(acc, queryParam) => {
+			const queryValue = getQueryFromURLByName(location, queryParam);
+			if (!queryValue) return acc;
+			return {
+				...acc,
+				[queryParam]: queryValue,
+			};
+		},
+		{},
+	);
 	const { route, pathname } = getRoutingInfo(
 		id,
 		pricing,
@@ -856,6 +871,7 @@ export const getCorrectRouteToBookingFlow = (
 		pax,
 		couponCode,
 		isDiscountedFutures,
+		whitelistedQueryparams,
 	});
 	const queryString = getQueryStringFromObject(selectionState);
 	const query = queryString ? `?${queryString}` : '';

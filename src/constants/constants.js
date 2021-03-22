@@ -1244,7 +1244,10 @@ export const QUERY_PARAM = {
 	DF_SELECTION: 'dfSelection',
 	AFFILIATE_CODE: 'affiliate_code',
 	INSTANT_CHECKOUT: 'instantCheckout',
+	GA_TRACKER: '_gl',
 };
+
+export const QUERY_PARAM_WHITELIST = [QUERY_PARAM.GA_TRACKER];
 
 export const HEADOUT_FROM_HOME = {
 	IMAGE: 'https://cdn-imgix-open.headout.com/headout-from-home/popup.jpg',

@@ -209,6 +209,11 @@ export const getConversionTrackingParameterFromUrl = location => {
 		: null;
 };
 
+export const getQueryFromURLByName = (location, queryParam) => {
+	const query = getQueryObject(location);
+	return isQueryValid(query, queryParam) ? query[queryParam] : null;
+};
+
 export const getSelectorModalFromUrl = location => {
 	const query = getQueryObject(location);
 	return isQueryValid(query, QUERY_PARAM.SELECTOR)
