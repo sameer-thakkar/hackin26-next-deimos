@@ -8,7 +8,8 @@ export default function handler(req, res) {
 		query: { piid },
 	} = req;
 	const sessionId = req.query['cko-session-id'];
-	PaymentUtils.confirmPayment(piid, sessionId);
+	const status = 'success';
+	PaymentUtils.confirmPayment(piid, sessionId, status);
 	res.send(
 		redirectToLandingPage(
 			getBookingFlowUrl({

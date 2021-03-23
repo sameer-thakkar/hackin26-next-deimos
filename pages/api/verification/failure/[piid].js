@@ -10,7 +10,8 @@ export default function handler(req, res) {
 	} = req;
 	const sessionId = req.query['cko-session-id'];
 	const tourGroupId = req.query.tgid;
-	PaymentUtils.confirmPayment(piid, sessionId);
+	const status = 'fail';
+	PaymentUtils.confirmPayment(piid, sessionId, status);
 	initSentry();
 	Sentry.captureMessage(PAYMENT_FAILURE_MESSAGE, {
 		extra: {

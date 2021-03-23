@@ -124,10 +124,10 @@ export const isValidCardNo = cardNo => {
 	return cardValidator.number(cardNo).isValid;
 };
 
-export const confirmPayment = (secureId, sessionId) => {
+export const confirmPayment = (secureId, sessionId, status) => {
 	const requestData = getPatchRequest({ sessionId });
 	return fetch(
-		`${getApiBaseUrl()}/api/v1/itineraries/${secureId}/payment/confirm`,
+		`${getApiBaseUrl()}/api/v1/itineraries/${secureId}/payment/confirm?status=${status}`,
 		requestData,
 	);
 };
