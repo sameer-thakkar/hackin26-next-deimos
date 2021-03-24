@@ -88,6 +88,7 @@ const Text = styled.span`
 	color: ${props => (props.actionable ? '#fff' : '#545454')};
 	line-height: 1.3;
 	font-weight: ${props => (props.offerInfoText ? 'normal' : '500')};
+	text-align: center;
 `;
 
 const CloseModal = styled.div`
