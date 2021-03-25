@@ -15,11 +15,14 @@
 	width: 100%;
 
 	.footer {
-		display: flex;
 		width: @desktop-general-width;
 		margin: auto;
 		padding: 1em;
-		padding-top: 5.6em;
+		padding-top: 6.4em;
+		display: grid;
+		grid-template-columns: 2fr 1fr 1fr 1fr;
+		justify-items: flex-start;
+		column-gap: 4em;
 
 		.content {
 			margin-top: 0;
@@ -28,17 +31,15 @@
 
 		.footer-heading {
 			font-family: @font-family-bold;
-			margin-bottom: 2em;
+			margin-bottom: 2.4em;
 
 			span {
-				font-size: 1.8em;
+				font-size: 2em;
 				font-weight: 600;
 			}
 		}
 
 		.branding {
-			width: 30%;
-
 			.headout-description {
 				padding-top: 2em;
 			}
@@ -66,13 +67,14 @@
 				margin-top: 12px;
 
 				.address-block {
-					margin-bottom: 6px;
+					font-size: 1.2rem;
+					margin-bottom: 12px;
+					line-height: 1.92rem;
 				}
 			}
 
 			.made-with-love {
 				font-size: @font-size-s1;
-				color: @blue-dark;
 				padding-top: @padding;
 				padding-bottom: 0.5em;
 				display: inline-flex;
@@ -87,16 +89,13 @@
 			}
 		}
 
-		.headout-copyright{
-			p{
+		.headout-copyright {
+			p {
 				font-size: 1.5em;
 			}
 		}
 
 		.cities {
-			width: 20%;
-			padding-left: 6em;
-
 			div {
 				line-height: 3em;
 			}
@@ -113,31 +112,14 @@
 		}
 
 		.about-us {
-			width: 20%;
-			padding-left: 4em;
-
 			div {
 				line-height: 3em;
 			}
 		}
 
-		.contact {
-			width: 30%;
-			padding-left: 2em;
-
-			.headout-phone {
-				padding-top: 1em;
-				line-height: 2em;
-
-				span {
-					font-weight: bold;
-				}
-			}
-
-			.headout-email {
-				a {
-					color: @blue;
-				}
+		.partner {
+			div {
+				line-height: 3em;
 			}
 		}
 
@@ -152,6 +134,30 @@
 
 			&:hover {
 				color: @core-red;
+			}
+		}
+
+		.footer-bottom {
+			width: 100%;
+			grid-row: 2;
+			border-top: 1px solid #e2e2e2;
+			grid-column: 1 / span all;
+			padding: 16px 0;
+			display: flex;
+			justify-content: space-between;
+			margin-top: 64px;
+
+			.footer-bottom-links {
+				display: grid;
+				grid-auto-flow: column;
+				column-gap: 16px;
+			}
+
+			.social-media-links {
+				svg {
+					margin-right: 0;
+					margin-left: 1.6em;
+				}
 			}
 		}
 	}

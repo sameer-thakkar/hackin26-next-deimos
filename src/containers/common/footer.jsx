@@ -8,8 +8,12 @@ import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import {
+	AFFILIATES_PORTAL_LINK,
 	BLOG_LINK,
+	COMPANY_BLOG_LINK,
+	HUB_LINK,
 	POWERED_BY_HEADOUT,
+	SP_SUPPORT_LINK,
 	TOP_PERFORMING_CITIES,
 } from 'Constants/constants';
 import {
@@ -122,13 +126,10 @@ const FooterElements = props => {
 							{strings.FT_MADE_WITH_LOVE_IN_HEADOUT}
 						</LSpan>
 					</div>
-					<div className='headout-copyright'>
-						<p>&copy; Headout Inc.</p>
-					</div>
 
 					<div className='headout-address'>
 						<div className='address-block'>
-							Headout,Inc.
+							Headout, Inc.
 							<br />
 							1501 Broadway, 12th Floor, Suite 12036, New York, NY
 							10036
@@ -209,7 +210,7 @@ const FooterElements = props => {
 							href={'/about-us'}
 						>
 							<a rel='noreferrer noopener' target='_blank'>
-								{strings.FT_ABOUT_HEADOUT}
+								{strings.FT_ABOUT_US}
 							</a>
 						</Link>
 					</div>
@@ -247,28 +248,65 @@ const FooterElements = props => {
 						</Link>
 					</div>
 					<div>
-						<Link href={'/privacy-policy'} as={'/privacy-policy'}>
+						<Link href={COMPANY_BLOG_LINK} prefetch={false}>
 							<a rel='noreferrer noopener' target='_blank'>
-								{strings.FT_PRIVACY_POLICY}
-							</a>
-						</Link>
-					</div>
-					<div>
-						<Link
-							prefetch={false}
-							href={'/terms-of-use'}
-							as={'/terms-of-use'}
-						>
-							<a rel='noreferrer noopener' target='_blank'>
-								{strings.FT_TERMS_USE}
+								{strings.FT_COMPANY_BLOG}
 							</a>
 						</Link>
 					</div>
 				</div>
-				<div className='contact'>
+				<div className='partner'>
 					<div className='footer-heading'>
-						<LSpan>{strings.CMN_CONTACT.text}</LSpan>
+						<LSpan>{strings.CMN_PARTNERS}</LSpan>
 					</div>
+
+					<div>
+						<Link href={HUB_LINK} prefetch={false}>
+							<a rel='noreferrer noopener' target='_blank'>
+								{strings.FT_HUB}
+							</a>
+						</Link>
+					</div>
+					<div>
+						<Link href={AFFILIATES_PORTAL_LINK} prefetch={false}>
+							<a rel='noreferrer noopener' target='_blank'>
+								{strings.FT_AFFILIATES_PORTAL}
+							</a>
+						</Link>
+					</div>
+					<div>
+						<Link href={SP_SUPPORT_LINK} prefetch={false}>
+							<a rel='noreferrer noopener' target='_blank'>
+								{strings.FT_SP_SUPPORT}
+							</a>
+						</Link>
+					</div>
+				</div>
+				<div className='footer-bottom'>
+					<div className='footer-bottom-links'>
+						<div>
+							<Link
+								href={'/privacy-policy'}
+								as={'/privacy-policy'}
+							>
+								<a rel='noreferrer noopener' target='_blank'>
+									{strings.FT_PRIVACY_POLICY}
+								</a>
+							</Link>
+						</div>
+						<div>
+							<Link
+								prefetch={false}
+								href={'/terms-of-use'}
+								as={'/terms-of-use'}
+							>
+								<a rel='noreferrer noopener' target='_blank'>
+									{strings.FT_TERMS_USE}
+								</a>
+							</Link>
+						</div>
+					</div>
+
 					<SocialMedia />
 				</div>
 			</div>

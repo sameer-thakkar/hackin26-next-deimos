@@ -9,7 +9,7 @@
 
 	.footer {
 		display: grid;
-		grid-template-areas: 'logo logo' 'cities about-us' 'social-media social-media' 'love love' 'copyright copyright' 'address address';
+		grid-template-areas: 'logo logo' 'cities about-us' 'partner partner' 'social-media social-media' 'love love' 'copyright copyright' 'address address';
 		border-top: 1px solid @white-da;
 		margin: auto;
 		padding: @vertical-spacing 1.75em @mobile-sticky-footer-height +
@@ -30,6 +30,7 @@
 
 		.branding {
 			display: contents;
+			min-height: 40px;
 
 			.headout-description {
 				display: none;
@@ -132,27 +133,33 @@
 			}
 		}
 
-		.contact {
-			grid-area: social-media;
+		.partner {
+			grid-area: partner;
 			padding-bottom: @vertical-padding;
 
-			.footer-heading {
-				display: none;
-			}
+			div {
+				line-height: 3.5em;
 
-			.headout-phone {
-				padding-top: 1em;
-				line-height: 2em;
-
-				span {
-					font-weight: bold;
-				}
-			}
-
-			.headout-email {
 				a {
-					color: @blue;
+					font-size: 1.5em;
 				}
+			}
+		}
+
+		.footer-bottom {
+			grid-area: social-media;
+			display: grid;
+			grid-auto-flow: column;
+			padding: 1rem 0 3rem;
+
+			.footer-bottom-links {
+				display: flex;
+				justify-content: flex-end;
+				column-gap: 1em;
+			}
+
+			.social-media-links {
+				grid-column: 1;
 			}
 		}
 

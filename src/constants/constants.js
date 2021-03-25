@@ -1292,6 +1292,10 @@ export const INFORMATION_BANNER_TYPE = {
 	DISCOUNTED_FUTURES_CONFIRMATION: 'DISCOUNTED_FUTURES_CONFIRMATION',
 };
 export const BLOG_LINK = 'https://www.headout.com/blog';
+export const COMPANY_BLOG_LINK = 'https://backstage.headout.com/';
+export const HUB_LINK = 'https://backstage.headout.com/';
+export const AFFILIATES_PORTAL_LINK = 'https://backstage.headout.com/';
+export const SP_SUPPORT_LINK = 'https://backstage.headout.com/';
 
 export const ANALYTICS_FLOW_TYPE = {
 	SINGLE_VARIANT: 'single-variant',
