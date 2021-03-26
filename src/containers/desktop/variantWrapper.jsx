@@ -238,7 +238,10 @@ class VariantWrapper extends React.Component {
 		);
 		if (selectedDate && selectedTime && !isDiscountedFutureProduct) {
 			const datedInventory = inventoryMap.get(selectedDate);
-			if (selectedTime === FLEXIBLE_START_TIME) {
+			if (
+				selectedTime === FLEXIBLE_START_TIME ||
+				getFlexiTours(tourMap)?.size > 1
+			) {
 				const flexiTours = getFlexiTours(tourMap);
 				const tourIdsWithFlexibleTime = flexiTours
 					? takeOutKeys(flexiTours)
@@ -452,7 +455,7 @@ class VariantWrapper extends React.Component {
 			setNextAvailableTime,
 		} = this.props;
 		let sortedVariantList;
-		if (variantOrdering && variantOrdering.size > 0) {
+		if (variantOrdering?.size > 0) {
 			// Sort according to previous values
 			sortedVariantList = variantList.sort(this.variantSortBySavedOrder);
 		} else {
