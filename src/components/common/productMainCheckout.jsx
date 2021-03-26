@@ -59,6 +59,7 @@ import PaymentMethodSelection from 'Components/mobile/paymentMethodSelection';
 import BookingPaymentDetails from 'Components/mobile/bookingPaymentDetails';
 import { TrustElementSvg } from 'Assets/svg/boosters';
 import CheckoutFootnote from 'Components/common/checkoutFootnote';
+import { getCancellationInsuranceTours } from 'Utils/variantUtils';
 
 export class ProductMainCheckout extends React.Component {
 	static propTypes = {
@@ -167,15 +168,35 @@ export class ProductMainCheckout extends React.Component {
 		const {
 			onPeopleChange,
 			booking: { groupSize },
+			pricing: { tourMap },
 		} = this.props;
-		onPeopleChange({ selectionMap, groupSize });
+		const cancellationInsuranceTours = getCancellationInsuranceTours(
+			tourMap,
+		);
+		onPeopleChange({
+			selectionMap,
+			groupSize,
+			preserveOtherQuery:
+				cancellationInsuranceTours &&
+				cancellationInsuranceTours.length > 0,
+		});
 	};
 
 	onGroupSizeChange = groupSize => {
-		const { onPeopleChange, booking } = this.props;
+		const {
+			onPeopleChange,
+			booking,
+			pricing: { tourMap },
+		} = this.props;
+		const cancellationInsuranceTours = getCancellationInsuranceTours(
+			tourMap,
+		);
 		onPeopleChange({
 			selectionMap: booking.get('selectionMap'),
 			groupSize,
+			preserveOtherQuery:
+				cancellationInsuranceTours &&
+				cancellationInsuranceTours.length > 0,
 		});
 	};
 

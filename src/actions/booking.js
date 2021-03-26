@@ -39,9 +39,17 @@ export const setBookingTime = ({ id, time }, changeQuery = true) => {
 	};
 };
 
-export const setBookingTourId = ({ id, tourId }, changeQuery = true) => {
+export const setBookingTourId = (
+	{ id, tourId, preserveOtherQuery },
+	changeQuery = true,
+) => {
 	if (changeQuery && tourId) {
-		changePageQuery({ [QUERY_PARAM.VARIANT_ID]: tourId }, false);
+		changePageQuery(
+			{ [QUERY_PARAM.VARIANT_ID]: tourId },
+			false,
+			true,
+			preserveOtherQuery,
+		);
 	}
 	return {
 		id: String(id),
@@ -54,8 +62,14 @@ export const setBookingPeople = (
 	{ id, pricing, people },
 	changeQuery = true,
 ) => {
+	const { preserveOtherQuery = false } = people;
 	if (changeQuery && hasValidPax(people)) {
-		changePageQuery(getSanitizedPaxQuery(people), false);
+		changePageQuery(
+			getSanitizedPaxQuery(people),
+			false,
+			true,
+			preserveOtherQuery,
+		);
 	}
 	return {
 		id: String(id),
@@ -73,6 +87,15 @@ export const setBookingSlot = ({ id, tourId, time, pricing }) => ({
 	pricing,
 	type: ActionTypes.SET_BOOKING_SLOT,
 });
+
+export const setBookingUserFields = ({ id, tourId, time, pricing }) => ({
+	id: String(id),
+	tourId,
+	time,
+	pricing,
+	type: ActionTypes.SET_BOOKING_USER_FIELDS,
+});
+
 
 export const setBookingSeatMap = ({ id, seatMapInfo, pricing }) => ({
 	id: String(id),

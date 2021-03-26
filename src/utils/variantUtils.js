@@ -1,4 +1,7 @@
-import { INVENTORY_TYPE } from 'Constants/constants';
+import {
+	CANCELLATION_INSURANCE_TOUR_TAG_PREFIX,
+	INVENTORY_TYPE,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 export const getDuration = (duration, inventoryType) => {
@@ -43,3 +46,49 @@ export const getOpenCloseTime = (startTime, endTime, inventoryType) => {
 	}
 	return null;
 };
+
+export const getAllCancellationInsuranceIdsMap = tourMap => {
+	let cancellationInsuranceIdsMap = [];
+	tourMap.forEach(tour => {
+		let cancellationInsuranceTourId = null;
+		const cancellationInsuranceTourIdTag = tour
+			.getIn([0, 'tags'])
+			.filter(tag =>
+				tag.includes(CANCELLATION_INSURANCE_TOUR_TAG_PREFIX),
+			);
+		if (
+			cancellationInsuranceTourIdTag &&
+			cancellationInsuranceTourIdTag.size > 0
+		) {
+			const originalTourId = tour.getIn([0, 'id']);
+			cancellationInsuranceTourId = cancellationInsuranceTourIdTag
+				.get('0')
+				.match(/^CANCELLATION-INSURANCE-TOUR-ID-([0-9]*)$/)[1];
+			cancellationInsuranceIdsMap.push({
+				originalTourId: originalTourId,
+				cancellationInsuranceTourId: cancellationInsuranceTourId,
+			});
+		}
+	});
+	return cancellationInsuranceIdsMap;
+};
+
+export const getCancellationInsuranceIdsMap = (tourMap, selectedTourId) => {
+	const cancellationInsuranceIdsMap = getAllCancellationInsuranceIdsMap(
+		tourMap,
+	);
+	const cancellationInsuranceMap =  cancellationInsuranceIdsMap && cancellationInsuranceIdsMap.length > 0
+		? cancellationInsuranceIdsMap.find(
+				({ originalTourId, cancellationInsuranceTourId }) =>
+					String(originalTourId) === String(selectedTourId) ||
+					String(cancellationInsuranceTourId) ===
+						String(selectedTourId),
+		  )
+		: {};
+	return cancellationInsuranceMap ? cancellationInsuranceMap : {}
+};
+
+export const getCancellationInsuranceTours = tourMap =>
+	getAllCancellationInsuranceIdsMap(tourMap).map(
+		({ cancellationInsuranceTourId }) => cancellationInsuranceTourId,
+	);

@@ -304,6 +304,7 @@ export const COOKIE = {
 	BOOKING_FLOW_SERVER_REDIRECTION: 'booking-flow-server-redirection',
 	AFFILIATE_CODE: 'affiliate_code',
 	AFFILIATE_UTM_INFO: 'affiliate_utm_info',
+	CANCELLATION_INSURANCE_FEE: 'cancellation_insurance_fee',
 };
 
 export const CUSTOM_HEADER = {
@@ -1656,3 +1657,6 @@ export const FAQ_POI_IDS = {
 	gardenGlow: ['7210'],
 	floralFantasy: ['13841'],
 };
+
+export const CANCELLATION_INSURANCE_TOUR_TAG_PREFIX =
+	'CANCELLATION-INSURANCE-TOUR-ID-';

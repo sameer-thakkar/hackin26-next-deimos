@@ -1,22 +1,28 @@
+/* Node modules */
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import { connect } from 'react-redux';
-import { strings } from 'Constants/strings';
+
+/* Components/Containers */
+import {
+	Container,
+	ContainerItem,
+	Image,
+	TextBlock as Text,
+} from '@headout/aer';
 import {
 	BookingCardCheckout as BookingCardCheckoutBase,
 	mapDispatchToProps,
 	mapStateToProps,
-} from '../common/bookingCardCheckout';
-import {
-	getPriceProfile,
-	getPricesWithSelections as getPricesWithSelectionsfromBookingUtils,
-	getScheduleInfo,
-	getSlotDescription,
-	getTicketDescription as getTicketDescriptionfromBookingUtils,
-} from 'Utils/bookingUtils';
+} from 'Containers/common/bookingCardCheckout';
+import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
+import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
+import CheckoutFootnote from 'Components/common/checkoutFootnote';
+import LP from 'Components/common/localizedTags/localizedParagraph';
+import CancellationInsuranceSection from 'Components/common/cancellationInsuranceSection';
 import Sticky from 'Components/common/sticky';
 import {
 	getCurrency,
@@ -27,30 +33,26 @@ import { getAddressAsString } from 'Utils/productUtils';
 import LoginWrapper from 'Components/common/loginWrapper';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import {
-	getBookButtonText,
-	getBookingFlowRoute,
-	getBookingFlowUrl,
-	getFlowType,
-} from 'Utils/bookingFlowUtils';
+
+/* Constants */
+import { strings } from 'Constants/strings';
 import { BOOKING_FLOW_STAGE, BOOKING_FLOW_TYPE } from 'Constants/constants';
+
+/* Utilities */
 import {
 	getPricesWithSelections as getPricesWithSelectionsfromSeatmapUtils,
 	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
 } from 'Utils/seatmapUtils';
 import { formatPrice } from 'Utils/gen';
-import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 import {
-	Container,
-	ContainerItem,
-	Image,
-	TextBlock as Text,
-} from '@headout/aer';
-import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
+	getPriceProfile,
+	getPricesWithSelections as getPricesWithSelectionsfromBookingUtils,
+	getScheduleInfo,
+	getSlotDescription,
+	getTicketDescription as getTicketDescriptionfromBookingUtils,
+} from 'Utils/bookingUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
-import CheckoutFootnote from 'Components/common/checkoutFootnote';
-import LP from 'Components/common/localizedTags/localizedParagraph';
 import {
 	showBoosterOnBookingSummary,
 	showCashbackOnBookingSummary,
@@ -59,7 +61,13 @@ import {
 	showVariantInfoOnBookingSummary,
 } from 'Utils/checkoutScreenUtils';
 import { isNormalUser } from 'Utils/userUtils';
+import {
+	getBookingFlowRoute,
+	getBookingFlowUrl,
+	getFlowType,
+} from 'Utils/bookingFlowUtils';
 
+/* Assets */
 import {
 	CalendarSvg,
 	HelpBlackSvg,

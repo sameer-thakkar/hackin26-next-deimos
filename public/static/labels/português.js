@@ -1953,4 +1953,11 @@ export const PT = {
 			},
 		},
 	},
+	CANCELLATION_INSURANCE_SECTION: {
+		HEADING:
+			'Escolha a opção cancelamento grátis para receber reembolso total até as {0} do dia {1} {2} {3}',
+		HEADING_WITHOUT_DATE:
+			'Escolha a opção cancelamento grátis para receber reembolso total',
+		CHECKBOX: 'Cancelamento flexível',
+	},
 };

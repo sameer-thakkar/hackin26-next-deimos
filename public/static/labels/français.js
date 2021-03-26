@@ -2020,4 +2020,11 @@ export const FR = {
 			},
 		},
 	},
+	CANCELLATION_INSURANCE_SECTION: {
+		HEADING:
+			"Optez pour une annulation gratuite jusqu'à {0} le {1} {2} {3} pour obtenir un remboursement complet",
+		HEADING_WITHOUT_DATE:
+			'Optez pour une annulation gratuite pour obtenir un remboursement complet',
+		CHECKBOX: 'Annulation flexible',
+	},
 };

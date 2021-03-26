@@ -15,7 +15,7 @@ import {
 	getBookingId,
 	getCustomerCount,
 	getUserFieldIndex,
-	getUserFieldsArray,
+	getUserFieldsArray
 } from 'Utils/bookingUtils';
 import { customMergeDeep } from 'Utils/gen';
 import { getAllBookingsFromStore } from 'Utils/localStoreUtils';
@@ -63,6 +63,57 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 						customerCount,
 						tourId,
 						oldUserFields,
+					});
+					booking = booking.merge(
+						new Map({
+							selectedTime: time,
+							selectedTourId: tourId,
+							selectionMap,
+							groupSize,
+							promoObject: new PromoObject(fromJS({})),
+							userFields,
+						}),
+					);
+				} else {
+					error(THUNK_ERROR_CODES.INVENTORY_EXPIRED);
+				}
+			} else {
+				throw new Error('Booking object not set');
+			}
+			return state.set(id, booking);
+		}
+		case ActionTypes.SET_BOOKING_USER_FIELDS: {
+			const { id, pricing } = action;
+			let { time, tourId } = action;
+			let booking = state.get(id);
+			if (booking) {
+				const {
+					selectedDate,
+					selectedTime: bookingTime,
+					selectedTourId: bookingTourId,
+					userFields: oldUserFields,
+				} = booking;
+				tourId = tourId || bookingTourId;
+				time = time || bookingTime;
+				const inventories = getInventoriesForTuple(
+					{ date: selectedDate, time, tourId },
+					pricing,
+				);
+				if (inventories) {
+					const {
+						selectionMap,
+						groupSize,
+					} = booking;
+					const customerCount = getCustomerCount({
+						selectionMap,
+						groupSize,
+					});
+					const userFields = getUserFieldsArray({
+						pricing,
+						customerCount,
+						tourId,
+						oldUserFields,
+						doesRetainValues: true,
 					});
 					booking = booking.merge(
 						new Map({
@@ -270,10 +321,11 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 			return state.set(id, booking);
 		}
 		case ActionTypes.FETCHED_BREAKUP: {
-			const { id, couponCode, breakup } = action;
+			const { id, couponCode, breakup, selectedTourId } = action;
 			const { usingCoupon } = breakup;
 			let booking = state.get(id);
 			if (booking) {
+				const {breakup: previousBreakup} = booking;
 				const promoObject = new PromoObject(
 					fromJS({
 						promoCode: couponCode,
@@ -282,9 +334,14 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 						shallApplyPromoCode: false,
 					}),
 				);
+
 				const breakupObject = new BreakupObject(fromJS(breakup));
+				const tourLevelBreakupObject = fromJS({
+					...(previousBreakup && {...previousBreakup.toJS()}),
+					[selectedTourId] : breakupObject.toJS()
+				})
 				booking = booking.set('promoObject', promoObject);
-				booking = booking.set('breakup', breakupObject);
+				booking = booking.set('breakup', tourLevelBreakupObject);
 				booking = booking.set('fetchingBreakup', false);
 			} else {
 				throw new Error('Booking object not set');

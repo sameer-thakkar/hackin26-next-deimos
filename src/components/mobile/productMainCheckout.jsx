@@ -47,6 +47,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import Conditional from 'Components/common/conditional';
 import SelectionAndCheckoutFaqs from 'Components/common/selectionAndCheckoutFaqs';
+import CancellationInsuranceSection from 'Components/common/cancellationInsuranceSection';
 
 class ProductMainCheckout extends ProductMainCheckoutBase {
 	static propTypes = {
@@ -116,11 +117,15 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 
 	componentDidUpdate(prevProps, prevState) {
 		const {
+			id,
+			pricing,
 			booking,
 			paymentCard,
 			paymentMethodsInfo,
 			customPaymentFieldValues,
+			onFetchBreakup,
 		} = this.props;
+		const { selectedTourId } = booking;
 		const {
 			isBookingDetailsError,
 			windowWidth,
@@ -182,6 +187,9 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			{ newWidth: windowWidth, newHeight: windowHeight },
 			prevState.isKeyBoardOpen,
 		);
+		if (selectedTourId !== prevBooking.get('selectedTourId')) {
+			onFetchBreakup({ id, booking, pricing });
+		}
 	}
 
 	handleResize = () => {
@@ -417,7 +425,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					<Conditional if={pricePayable}>
 						{this.getPaymentSection()}
 					</Conditional>
-
 					<SelectionAndCheckoutFaqs
 						id={id}
 						checkoutPageData={{

@@ -238,8 +238,9 @@ export const getPromoObject = (state, id) => {
 };
 
 export const getBreakup = (state, id) => {
-	if (state.hasIn(['bookings', String(id), 'breakup'])) {
-		return state.getIn(['bookings', String(id), 'breakup']);
+	if (state.hasIn(['bookings', String(id)])) {
+		const tourId = state.getIn(['bookings', String(id), 'selectedTourId']);
+		return state.getIn(['bookings', String(id), 'breakup', String(tourId)]);
 	}
 	return undefined;
 };

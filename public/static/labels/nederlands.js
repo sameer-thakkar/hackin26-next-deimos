@@ -2069,4 +2069,11 @@ export const NL = {
 			},
 		},
 	},
+	CANCELLATION_INSURANCE_SECTION: {
+		HEADING:
+			'Kies voor gratis annulering om een volledige terugbetaling te krijgen tot {0} op {1} {2} {3}',
+		HEADING_WITHOUT_DATE:
+			'Kies voor gratis annulering voor een volledige terugbetaling',
+		CHECKBOX: 'Flexibele annulering',
+	},
 };

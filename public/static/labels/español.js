@@ -1987,4 +1987,11 @@ export const ES = {
 			},
 		},
 	},
+	CANCELLATION_INSURANCE_SECTION: {
+		HEADING:
+			'Escoge cancelación gratuita para obtener un reembolso completo hasta las {0} del {1} {2} {3}',
+		HEADING_WITHOUT_DATE:
+			'Escoge cancelación gratuita para obtener un reembolso completo',
+		CHECKBOX: 'Cancelación flexible',
+	},
 };

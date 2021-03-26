@@ -4,7 +4,7 @@ import LSpan from './localizedTags/localizedSpan';
 import Conditional from './conditional';
 import { RoundedTickSvg } from 'Assets/svg/product';
 
-const Checkbox = ({ text, checked, onToggle }) => (
+const Checkbox = ({ text, checked, onToggle, className }) => (
 	<div className='checkbox-wrapper'>
 		<div
 			className={`checkbox ${checked ? 'checked' : ''}`}
@@ -14,7 +14,7 @@ const Checkbox = ({ text, checked, onToggle }) => (
 				<RoundedTickSvg className='tick' />
 			</Conditional>
 		</div>
-		<LSpan>{text}</LSpan>
+		<LSpan className={className}>{text}</LSpan>
 	</div>
 );
 

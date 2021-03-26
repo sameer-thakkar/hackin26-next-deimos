@@ -310,7 +310,6 @@ export const replacePageQuery = (query, refreshPage = true) => {
 			url: getRewriteNormalisedHrefFromCurrentHref(url),
 			__N: true,
 		};
-
 		history.replaceState(nextHistoryState, '', asPath);
 	}
 };
@@ -319,8 +318,10 @@ export const changePageQuery = (
 	query,
 	refreshPage = true,
 	isNonBookingFlow = true,
+	preserveOtherQuery = false
+
 ) => {
-	const currentQuery = getQueryObjectFromUrl(Router.asPath);
+	const currentQuery = getQueryObjectFromUrl(preserveOtherQuery ? window.location.href: Router.asPath );
 	const date = read('dateQuery');
 	const time = read('timeQuery');
 	replacePageQuery(

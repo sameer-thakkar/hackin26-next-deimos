@@ -1991,4 +1991,11 @@ export const DE = {
 			},
 		},
 	},
+	CANCELLATION_INSURANCE_SECTION: {
+		HEADING:
+			'Bis um {0} Uhr am {1} {2} {3} kostenlos stornieren und eine volle Rückerstattung erhalten.',
+		HEADING_WITHOUT_DATE:
+			'Kostenlose Stornierung mit voller Rückerstattung möglich.',
+		CHECKBOX: 'Flexible Stornierung',
+	},
 };

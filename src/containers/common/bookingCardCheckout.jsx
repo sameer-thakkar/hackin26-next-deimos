@@ -32,6 +32,7 @@ import {
 } from 'Utils/stateUtils';
 import { getPeopleDisplayDescription } from 'Utils/bookingUtils';
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
+import { setBookingTourId } from 'Actions/booking';
 
 export class BookingCardCheckout extends React.PureComponent {
 	static propTypes = {
@@ -195,6 +196,7 @@ export const mapStateToProps = (state, ownProps) => {
 		state,
 	);
 	return {
+		id,
 		product,
 		pricing,
 		booking,
@@ -215,5 +217,8 @@ export const mapDispatchToProps = dispatch => ({
 	},
 	onFetchSeatmapBreakup({ id, booking, pricing }) {
 		dispatch(fetchSeatmapBreakup({ id, booking, pricing }));
+	},
+	onVariantChange({ id, variantId }) {
+		dispatch(setBookingTourId({ id, tourId: Number(variantId) }));
 	},
 });

@@ -1991,4 +1991,11 @@ export const IT = {
 			},
 		},
 	},
+	CANCELLATION_INSURANCE_SECTION: {
+		HEADING:
+			'Puoi richiedere la cancellazione gratuita per ottenere un rimborso completo fino alle {0} del giorno {1} {2} {3}.',
+		HEADING_WITHOUT_DATE:
+			'Puoi richiedere una cancellazione gratuita per ottenere un rimborso completo.',
+		CHECKBOX: 'Cancellazione flessibile',
+	},
 };

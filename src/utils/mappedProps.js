@@ -138,6 +138,9 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 	onSlotChange({ id, pricing, time, tourId }) {
 		dispatch(setBookingSlot({ id, pricing, time, tourId }));
 	},
+	onVariantChange({ id, variantId }) {
+		dispatch(setBookingTourId({ id, tourId: Number(variantId) }));
+	},
 	onSeatMapChange({ id, seatMapInfo }) {
 		dispatch(setBookingSeatMap({ id, seatMapInfo }));
 	},

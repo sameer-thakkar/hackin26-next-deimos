@@ -26,6 +26,7 @@ export const fetchBreakup = ({
 	applyingPromo = true,
 }) => (dispatch, getState) => {
 	const promoCode = booking.getIn(['promoObject', 'promoCode']);
+	const { selectedTourId } = booking;
 	dispatch(fetchingBreakup({ id, promoCode }));
 	const isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
 		getState(),
@@ -52,7 +53,14 @@ export const fetchBreakup = ({
 		.then(response => response.json())
 		.then(json => {
 			dispatch(decrementAPICount());
-			dispatch(fetchedBreakup({ id, couponCode: promoCode, json }));
+			dispatch(
+				fetchedBreakup({
+					id,
+					couponCode: promoCode,
+					json,
+					selectedTourId,
+				}),
+			);
 		})
 		.catch(err => {
 			if (err.code === 'CAL-0120') {
@@ -73,6 +81,7 @@ export const fetchBreakup = ({
 export const fetchSeatmapBreakup = ({ id, booking, pricing }) => dispatch => {
 	const promoCode = booking.getIn(['promoObject', 'promoCode']);
 	dispatch(fetchingBreakup({ id, promoCode }));
+	const { selectedTourId } = booking;
 	const bookingDetails = getAMBookingDetailsfromSeatmapUtils({
 		booking,
 		pricing,
@@ -86,7 +95,14 @@ export const fetchSeatmapBreakup = ({ id, booking, pricing }) => dispatch => {
 		.then(response => response.json())
 		.then(json => {
 			dispatch(decrementAPICount());
-			dispatch(fetchedBreakup({ id, couponCode: promoCode, json }));
+			dispatch(
+				fetchedBreakup({
+					id,
+					couponCode: promoCode,
+					json,
+					selectedTourId,
+				}),
+			);
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));

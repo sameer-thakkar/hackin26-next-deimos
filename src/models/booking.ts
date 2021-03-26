@@ -47,7 +47,7 @@ class Booking extends Record(
 	public paymentCard: PaymentCard;
 	public userFields: any;
 	public bookingResponse: BookingResponse;
-	public breakup: Breakup;
+	public breakup: Map<string,Breakup>;
 	public fetchingBreakup: boolean;
 	public instantCheckout?: boolean;
 	public itineraryComment?: string;
