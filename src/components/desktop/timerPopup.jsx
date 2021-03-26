@@ -245,12 +245,15 @@ class TimerPopup extends React.PureComponent {
 			actionText = strings.FREE_TOUR_CONTENT.POPUP_COPY;
 		}
 		switch (type) {
-			case BANNER_TYPES.COUPON: {
+			case BANNER_TYPES.COUPON:
 				return (
 					<ActionSection>
 						<PrimaryButton
 							onClick={() =>
-								this.handlePrimaryBannerActionClick()
+								this.handlePrimaryBannerActionClick(
+									type,
+									actionPrimary?.action,
+								)
 							}
 						>
 							<Text actionable className='block'>
@@ -262,7 +265,6 @@ class TimerPopup extends React.PureComponent {
 						</Conditional>
 					</ActionSection>
 				);
-			}
 			case BANNER_TYPES.ACTION:
 				return (
 					<ActionSection>
@@ -275,7 +277,10 @@ class TimerPopup extends React.PureComponent {
 						) : null}
 						<PrimaryButton
 							onClick={() =>
-								this.handlePrimaryBannerActionClick()
+								this.handlePrimaryBannerActionClick(
+									type,
+									actionPrimary?.action,
+								)
 							}
 						>
 							<Text actionable className='block'>
@@ -298,7 +303,10 @@ class TimerPopup extends React.PureComponent {
 						</PopupInput>
 						<PrimaryButton
 							onClick={() =>
-								this.handlePrimaryBannerActionClick()
+								this.handlePrimaryBannerActionClick(
+									type,
+									actionPrimary?.action,
+								)
 							}
 						>
 							<Text actionable className='block'>
@@ -313,7 +321,10 @@ class TimerPopup extends React.PureComponent {
 					<ActionSection>
 						<PrimaryButton
 							onClick={() =>
-								this.handlePrimaryBannerActionClick()
+								this.handlePrimaryBannerActionClick(
+									type,
+									actionPrimary?.action,
+								)
 							}
 						>
 							<Text actionable className='block'>
@@ -456,23 +467,20 @@ class TimerPopup extends React.PureComponent {
 		);
 	};
 
-	handlePrimaryBannerActionClick = action => {
-		switch (action) {
-			case 'COPY': {
+	handlePrimaryBannerActionClick = (type, action) => {
+		switch (type) {
+			case BANNER_TYPES.COUPON:
+			case undefined:
 				const { c: code } = this.props.bannerInfo;
 				copyTextToClipboard(code, 'Coupon code copied!');
 				this.sendAnalyticsEvent('Popup Coupon Copied');
 				this.onModalClose();
 				break;
-			}
-			case undefined: {
-				const { c: code } = this.props.bannerInfo;
-				copyTextToClipboard(code, 'Coupon code copied!');
+			case BANNER_TYPES.ACTION:
+			default:
+				if (action) Router.push(action);
 				this.onModalClose();
 				break;
-			}
-			default:
-				Router.push(action);
 		}
 	};
 

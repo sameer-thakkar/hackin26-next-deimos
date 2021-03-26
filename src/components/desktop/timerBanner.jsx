@@ -161,7 +161,7 @@ class TimerBanner extends React.Component {
 			actionText = strings.FREE_TOUR_CONTENT.POPUP_COPY;
 		}
 		switch (type) {
-			case BANNER_TYPES.COUPON: {
+			case BANNER_TYPES.COUPON:
 				return (
 					<ActionSection>
 						<SecondaryButton
@@ -173,13 +173,17 @@ class TimerBanner extends React.Component {
 						</SecondaryButton>
 						<PrimaryButton
 							isFreeTour
-							onClick={() => this.handlePrimaryBannerClick()}
+							onClick={() =>
+								this.handlePrimaryBannerClick(
+									type,
+									actionPrimary?.action,
+								)
+							}
 						>
 							<Text className='block'>{actionText}</Text>
 						</PrimaryButton>
 					</ActionSection>
 				);
-			}
 			case BANNER_TYPES.ACTION:
 				return (
 					<ActionSection>
@@ -191,7 +195,12 @@ class TimerBanner extends React.Component {
 							</SecondaryButton>
 						) : null}
 						<PrimaryButton
-							onClick={() => this.handlePrimaryBannerClick()}
+							onClick={() =>
+								this.handlePrimaryBannerClick(
+									type,
+									actionPrimary?.action,
+								)
+							}
 						>
 							<Text className='block'>{actionText}</Text>
 						</PrimaryButton>
@@ -318,20 +327,19 @@ class TimerBanner extends React.Component {
 		this.props.params,
 	);
 
-	handlePrimaryBannerClick = action => {
+	handlePrimaryBannerClick = (type, action) => {
 		const { c: code, isBannerSticky = false } = this.props.bannerInfo;
-		switch (action) {
-			case 'COPY': {
+		switch (type) {
+			case BANNER_TYPES.COUPON:
+			case undefined:
 				copyTextToClipboard(code, 'Coupon code copied!');
 				if (!isBannerSticky) this.onBannerClose();
 				break;
-			}
-			case undefined: {
-				copyTextToClipboard(code, 'Coupon code copied!');
-				if (!isBannerSticky) this.onBannerClose();
-				break;
-			}
+			case BANNER_TYPES.ACTION:
 			default:
+				if (action) Router.push(action);
+				if (!isBannerSticky) this.onBannerClose();
+				break;
 		}
 	};
 

@@ -210,44 +210,32 @@ class TimerBanner extends React.Component {
 		if (!actionText) {
 			actionText = strings.FREE_TOUR_CONTENT.POPUP_COPY;
 		}
-		switch (type) {
-			case BANNER_TYPES.COUPON: {
-				return (
-					<div
-						className='primary-action-button'
-						onClick={() => this.handlePrimaryBannerClick()}
-					>
-						<span>{actionText}</span>
-					</div>
-				);
-			}
-			default:
-				return (
-					<div
-						className='primary-action-button'
-						onClick={() => this.handlePrimaryBannerClick()}
-					>
-						<span>{strings.CPPC_COPY_DISCOUNT_CODE}</span>
-					</div>
-				);
-		}
+
+		return (
+			<div
+				className='primary-action-button'
+				onClick={() =>
+					this.handlePrimaryBannerClick(type, actionPrimary?.action)
+				}
+			>
+				<span>{actionText}</span>
+			</div>
+		);
 	};
 
-	handlePrimaryBannerClick = action => {
+	handlePrimaryBannerClick = (type, action) => {
 		const { c: code, isBannerSticky = false } = this.props.bannerInfo;
-		switch (action) {
-			case 'COPY': {
+		switch (type) {
+			case BANNER_TYPES.COUPON:
+			case undefined:
 				copyTextToClipboard(code, 'Coupon code copied!');
 				if (!isBannerSticky) this.onBannerClose();
 				break;
-			}
-			case undefined: {
-				copyTextToClipboard(code, 'Coupon code copied!');
-				if (!isBannerSticky) this.onBannerClose();
-				break;
-			}
+			case BANNER_TYPES.ACTION:
 			default:
-				Router.push(action);
+				if (action) Router.push(action);
+				if (!isBannerSticky) this.onBannerClose();
+				break;
 		}
 	};
 
