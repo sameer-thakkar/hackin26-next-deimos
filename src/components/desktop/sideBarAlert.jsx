@@ -92,7 +92,7 @@ class SideBarAlert extends React.Component {
 					>
 						<input
 							type='text'
-							placeholder='Enter email to get notified'
+							placeholder={this.props.inputPlaceholder}
 							className='email-input'
 							onChange={this.onEmailInputChange}
 						/>

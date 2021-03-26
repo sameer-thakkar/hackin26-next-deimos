@@ -500,6 +500,10 @@ class ProductPageElements extends ProductPageBase {
 												strings.INVENTORY_ALERT
 													.BUTTON_TEXT
 											}
+											inputPlaceholder={
+												strings.INVENTORY_ALERT
+													.INPUT_PLACEHOLDER
+											}
 											buttonColor={
 												INVENTORY_ALERT.BUTTON_COLOR
 											}

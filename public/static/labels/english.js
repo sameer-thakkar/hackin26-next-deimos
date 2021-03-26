@@ -934,6 +934,7 @@ export const EN = {
 		ALERT_CONTENT:
 			'Sorry! You’ll be the first to know when the tickets are available soon.',
 		BUTTON_TEXT: 'CREATE AN ALERT',
+		INPUT_PLACEHOLDER: 'Enter email to get notified',
 	},
 
 	// Download Section
@@ -2112,9 +2113,9 @@ export const EN = {
 		},
 	},
 	CANCELLATION_INSURANCE_SECTION: {
-		HEADING: 'Opt for free cancellation to get full refund until {0} on {1} {2} {3}',
+		HEADING:
+			'Opt for free cancellation to get full refund until {0} on {1} {2} {3}',
 		HEADING_WITHOUT_DATE: 'Opt for free cancellation to get full refund',
-		CHECKBOX: 'Flexible Cancellation'
-	}
-
+		CHECKBOX: 'Flexible Cancellation',
+	},
 };
