@@ -489,8 +489,7 @@ export const IT = {
 		'I dati della tua carta verranno protetti con la crittografia SSL a 2048 bit.',
 	CPUD_EMAIL_HELPER_TEXT:
 		'Invieremo i tuoi biglietti a questo indirizzo e-mail',
-	CPUD_PHONE_HELPER_TEXT:
-		"Potremmo utilizzare l'indirizzo anche per informarti su eventuali aggiornamenti",
+	CPUD_PHONE_HELPER_TEXT: 'Potremmo contattarti in caso di aggiornamenti',
 	CPUD_ERROR_PHONE: 'Inserisci un numero di telefono valido',
 	CP_CONFIRM_NAVIGATION:
 		'Votre réservation est en cours et ne sera pas traitée si vous quittez cette page.',
