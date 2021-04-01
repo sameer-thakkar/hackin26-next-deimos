@@ -19,23 +19,20 @@ class Banner extends React.PureComponent {
 			display: 'block',
 		};
 		return redirectUrl ? (
-			<Link prefetch={false} href={redirectUrl}>
-				<a
-					className={`slider-image-wrapper ${
-						isActive ? 'active' : ''
-					}`}
-					style={style}
-					rel='noreferrer noopener'
-					target='_blank'
-				>
-					<Image
-						url={imageUrl}
-						height={334}
-						render={renderImage}
-						role='presentation'
-					/>
-				</a>
-			</Link>
+			<a
+				className={`slider-image-wrapper ${isActive ? 'active' : ''}`}
+				style={style}
+				href={redirectUrl}
+				rel='noreferrer noopener'
+				target='_blank'
+			>
+				<Image
+					url={imageUrl}
+					height={334}
+					render={renderImage}
+					role='presentation'
+				/>
+			</a>
 		) : (
 			<div
 				style={style}
