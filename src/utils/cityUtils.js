@@ -10,7 +10,11 @@ export const getCity = (citiesMap, cityCode) => citiesMap.get(cityCode);
 
 export const getCityUrl = ({ city, paramLang, withBase = false }) => {
 	const urlSlugs = city?.get('urlSlugs');
-	const currentLang = paramLang ? paramLang.toUpperCase() : 'EN';
+	const currentLang = paramLang
+		? paramLang
+			?.toUpperCase()
+			?.replace(/-/g, '_')
+		: 'EN';
 	return urlSlugs?.get(currentLang);
 };
 

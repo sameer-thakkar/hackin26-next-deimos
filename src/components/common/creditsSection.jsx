@@ -319,7 +319,7 @@ class CreditsSectionElements extends React.Component {
 							imageInView={4}
 						/>
 					) : (
-						<CityCardList renderImagesInServer={true} />
+						<CityCardList renderImagesInServer={true} paramLang={lang} />
 					)}
 				</div>
 				<div className='credits-subsection'>

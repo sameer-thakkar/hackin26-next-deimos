@@ -261,7 +261,7 @@ class UniversalSearchElements extends Component {
 							citySearchIndex
 								.search(
 									universalInputValue,
-									getAlgoliaIndexSetting(['displayName', 'country.displayName', 'timeZone' ], 1),
+									getAlgoliaIndexSetting(['displayName', 'country.displayName', 'timeZone' ], 1, true),
 								)
 								.then(({ hits }) => {
 									this.setState({
@@ -273,7 +273,7 @@ class UniversalSearchElements extends Component {
 							productSearchIndex
 								.search(
 									universalInputValue,
-									getAlgoliaIndexSetting(['name'], 2),
+									getAlgoliaIndexSetting(['name'], 2, false),
 								)
 								.then(({ hits }) => {
 									this.setState({
@@ -285,7 +285,7 @@ class UniversalSearchElements extends Component {
 							collectionSearchIndex
 								.search(
 									universalInputValue,
-									getAlgoliaIndexSetting(['displayName'], 2),
+									getAlgoliaIndexSetting(['displayName'], 2, false),
 								)
 								.then(({ hits }) => {
 									this.setState({

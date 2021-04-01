@@ -143,6 +143,8 @@ const CancellationInsuranceSection = (props: Props) => {
 					month,
 					year,
 				)
+			}else {
+				return null;
 			}
 		}
 	}

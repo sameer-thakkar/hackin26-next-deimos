@@ -115,7 +115,7 @@ class HomePage extends React.Component {
 						/>
 					</FeedSectionHeader>
 
-					<CityCardList renderImagesInServer={true} />
+					<CityCardList renderImagesInServer={true} paramLang={lang}/>
 				</div>
 				<div className='core-column-container'>
 					<FeedSectionHeader
