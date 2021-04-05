@@ -43,6 +43,7 @@ import {
 	getBookButtonText,
 	getExperienceDurationInHrs,
 	getExperiencePolicyInfo,
+	getMinAgeForTickets,
 	isInfoRequiredForAllPax,
 } from 'Utils/bookingFlowUtils';
 import Conditional from 'Components/common/conditional';
@@ -354,9 +355,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		const breakup = getBreakup(booking);
 		const priceProfile = getPriceProfile(pricing, booking);
 		const finalProfilePersons = priceProfile.get('persons');
-		const minAge =
-			finalProfilePersons.getIn([1, 'ageFrom']) ??
-			finalProfilePersons.getIn([0, 'ageFrom']);
+		const minAge = getMinAgeForTickets(id, finalProfilePersons);
 
 		if (!selectedDate || !selectedTime || !selectedTourId) {
 			return <PageLoader />;

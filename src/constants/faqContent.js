@@ -72,11 +72,7 @@ const QIDS = {
 
 const getHrefs = (lang = 'en') => {
 	const HREFS = {
-		DUBAI_FRAME: '/dubai-frame/dubai-frame-tickets-skip-the-line-e-8541/',
-		IMG_WORLD_UNLIMITED:
-			'/img-worlds-of-adventure/img-worlds-of-adventure-unlimited-access-to-all-rides-e-4445/',
-		IMG_FAST_TRACK:
-			'/img-worlds-of-adventure/img-worlds-of-adventure-fast-track-access-e-6867/',
+		ST_PETERS_BASILICA_CAT: '/st-peters-basilica-tickets-c-592/?filters=1',
 	};
 	Object.keys(HREFS).forEach(function (key) {
 		HREFS[key] = lang + HREFS[key];
@@ -109,8 +105,10 @@ const getQNAs = (lang, strings) => {
 			const question = COMMON.CANCELLATION.QUESTION;
 			const qid = QIDS.COMMON.CANCELLATION;
 
-			if (/<p>/.test(cancellationPolicy)) {
-				let answer = cancellationPolicy.match(/<p>(.*)<\/p>/)[1];
+			if (/<(p|li)>/.test(cancellationPolicy)) {
+				let answer = cancellationPolicy.match(
+					/<(p|li)>(.*)<\/(p|li)>/,
+				)[2];
 				answer = answer.endsWith('.') ? answer : answer.concat('.');
 				return { qid, question, answer };
 			}
@@ -251,12 +249,7 @@ const getQNAs = (lang, strings) => {
 			{
 				qid: QIDS.DEFAULT.UNABLE_TO_SELECT_DATE,
 				question: DEFAULT.UNABLE_TO_SELECT_DATE.QUESTION,
-				answer: strings.formatString(
-					DEFAULT.UNABLE_TO_SELECT_DATE.ANSWER,
-					<button onClick={() => openChat()}>
-						{PLACEHOLDERS.CHAT}
-					</button>,
-				),
+				answer: DEFAULT.UNABLE_TO_SELECT_DATE.ANSWER,
 			},
 		],
 
@@ -359,9 +352,13 @@ const getQNAs = (lang, strings) => {
 
 				answer: strings.formatString(
 					VATICAN_AND_CISTINE.SAINT_PETERS_BASILICA.ANSWER,
-					<button onClick={() => openChat()}>
+					<a
+						href={Hrefs.ST_PETERS_BASILICA_CAT}
+						target='_blank'
+						rel='noreferrer noopener'
+					>
 						{PLACEHOLDERS.HERE}
-					</button>,
+					</a>,
 				),
 			},
 		],
@@ -395,13 +392,7 @@ const getQNAs = (lang, strings) => {
 				question: DUBAI_FRAME.VALIDITY.QUESTION,
 				answer: strings.formatString(
 					DUBAI_FRAME.VALIDITY.ANSWER,
-					<a
-						href={Hrefs.DUBAI_FRAME}
-						target='_blank'
-						rel='noreferrer noopener'
-					>
-						{PLACEHOLDERS.DUBAI_FRAME_TCKTS}
-					</a>,
+					PLACEHOLDERS.DUBAI_FRAME_TCKTS,
 				),
 			},
 			{
@@ -495,28 +486,16 @@ const getQNAs = (lang, strings) => {
 				answer: (
 					<>
 						{IMG.RIDES.ANSWER[0]}
-						<div className='mb-1' />
+						<span className='mb-1 block' />
 						{strings.formatString(
 							IMG.RIDES.ANSWER[1],
-							<a
-								href={Hrefs.IMG_WORLD_UNLIMITED}
-								target='_blank'
-								rel='noreferrer noopener'
-							>
-								{PLACEHOLDERS.IMG_FAST_TRACK}
-							</a>,
+							PLACEHOLDERS.IMG_FAST_TRACK,
 						)}
-						<div className='mb-1' />
+						<span className='mb-1 block' />
 
 						{strings.formatString(
 							IMG.RIDES.ANSWER[2],
-							<a
-								href={Hrefs.IMG_FAST_TRACK}
-								target='_blank'
-								rel='noreferrer noopener'
-							>
-								{PLACEHOLDERS.IMG_UNLIMITED}
-							</a>,
+							PLACEHOLDERS.IMG_UNLIMITED,
 						)}
 					</>
 				),
@@ -526,13 +505,7 @@ const getQNAs = (lang, strings) => {
 				question: IMG.FAST_TRACK_ACCESS.QUESTION,
 				answer: strings.formatString(
 					IMG.FAST_TRACK_ACCESS.ANSWER,
-					<a
-						href={Hrefs.IMG_FAST_TRACK}
-						target='_blank'
-						rel='noreferrer noopener'
-					>
-						{PLACEHOLDERS.FAST_TRACK_ACCESS}
-					</a>,
+					PLACEHOLDERS.FAST_TRACK_ACCESS,
 				),
 			},
 			{

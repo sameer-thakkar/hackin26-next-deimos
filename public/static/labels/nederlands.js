@@ -1870,7 +1870,7 @@ export const NL = {
 				QUESTION:
 					'Welke betalingswijzen worden aanvaard? Is mijn transactie veilig?',
 				ANSWER:
-					'Je kunt betalen met elke bekende creditcard/debit card of met Apple Pay op de iOS-app. Alle betalingen worden afgehandeld door de meest betrouwbare betalingsverwerker. Headout heeft nooit toegang tot je kaartgegevens. Je bent in goede handen!',
+					'Je kunt betalen met elke gangbare creditcard/betaalkaart of met Apple Pay op de IOS app. Alle betalingen worden afgehandeld door de meest betrouwbare betalingsverwerker. Wij hebben geen toegang tot je kaartgegevens. Je bent in goede handen!',
 			},
 		},
 
@@ -1883,7 +1883,7 @@ export const NL = {
 				QUESTION:
 					'Ik kan mijn voorkeursdatum niet selecteren in de kalender. Wat moet ik doen?',
 				ANSWER:
-					'Dat is meestal omdat die data ofwel uitverkocht zijn of de ervaring gesloten is. Je kunt elke andere datum kiezen uit de beschikbare data. Als je een bepaalde datum echt nodig hebt die niet beschikbaar is, kun je gewoon {0} of met ons bellen.', // {0} -> chat
+					'Dat komt omdat die data ofwel uitverkocht zijn of omdat de ervaring gesloten is. Je kunt een andere datum kiezen uit de beschikbare data.',
 			},
 		},
 
@@ -1896,9 +1896,9 @@ export const NL = {
 
 			TICKETS_DIFFERENCE: {
 				QUESTION:
-					"Wat is het verschil tussen 'Toegangstickets' en het 'Safari reispakket'?",
+					"Wat is het verschil tussen 'Toegangstickets', het 'Safari reispakket' en het 'Live show pakket'?",
 				ANSWER:
-					"Het enige verschil tussen beide ervaringen is de extra busrit van 45 minuten die is inbegrepen in het 'Safari reispakket'.",
+					"Bij het 'Safari reispakket' is alleen een extra busrit van 45 minuten inbegrepen. Bij de 'Toegangstickets + live shows' en het 'Safari reispakket + Live shows' zijn gereserveerde zitplaatsen inbegrepen.",
 			},
 
 			PERSONAL_CARS: {
@@ -2038,7 +2038,7 @@ export const NL = {
 			VALIDITY: {
 				QUESTION: 'Wat is de geldigheidsduur van deze tickets?',
 				ANSWER:
-					'Tickets voor Dubai Garden Glow zijn geldig tot 30 mei 2021. Tickets voor Dubai Garden Glow + Magic Park zijn geldig tot 31 maart 2021.',
+					'De toegezonden tickets zijn geldig voor een langere periode en vermelden de exacte datum tot wanneer ze kunnen worden gebruikt.',
 			},
 
 			CARRY_FOOD: {

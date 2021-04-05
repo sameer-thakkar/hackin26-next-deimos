@@ -1815,7 +1815,7 @@ export const IT = {
 				QUESTION:
 					'Quali sono le modalità di pagamento accettate? La mia transazione è sicura?',
 				ANSWER:
-					"Puoi pagare con qualsiasi carta di credito/debito o usando Apple Pay sull'app iOS. Tutti i pagamenti sono gestiti dal più affidabile processore di pagamento. Headout non ha mai accesso ai dati della tua carta. Sei in buone mani!",
+					"Puoi pagare con qualsiasi carta di credito/debito o usando Apple Pay sull'app iOS. Tutti i pagamenti sono gestiti dal processore di pagamento più affidabile. Non abbiamo accesso diretto alle informazioni della tua carta. La tua privacy è al sicuro!",
 			},
 		},
 		DEFAULT: {
@@ -1826,7 +1826,7 @@ export const IT = {
 				QUESTION:
 					'Non riesco a selezionare la mia data preferita nel calendario. Cosa devo fare?',
 				ANSWER:
-					"Probabilmente quelle date sono già esaurite o l'esperienza è chiusa. Puoi scegliere qualsiasi altra data tra quelle disponibili. Se hai davvero bisogno di una data specifica che non è disponibile, basta accedere alla nostra {0}.", // {0} -> chat
+					"È probabile che quelle date siano esaurite o che l'esperienza sia chiusa. Puoi scegliere qualsiasi altra data tra quelle disponibili.",
 			},
 		},
 		DUBAI_SAFARI_PARK: {
@@ -1837,9 +1837,9 @@ export const IT = {
 			},
 			TICKETS_DIFFERENCE: {
 				QUESTION:
-					"Qual è la differenza tra 'Biglietti d'ingresso' e il 'Pacchetto di Safari Journey'?",
+					"Qual è la differenza tra 'Biglietti d'ingresso', il pacchetto 'Safari Journey' e il pacchetto 'Spettacoli dal vivo'?",
 				ANSWER:
-					"L'unica differenza tra le due esperienze è il viaggio aggiuntivo in autobus di 45 minuti incluso nel Pacchetto 'Safari Journey'.",
+					"Il pacchetto turistico 'Safari Journey' offre solo 45 minuti di viaggio in pullman come aggiunta al biglietto base. Il pacchetto 'Biglietti d'ingresso + Spettacoli dal vivo' e il pacchetto 'Safari Journey + Spettacoli dal vivo' includono dei posti a sedere riservati.",
 			},
 			PERSONAL_CARS: {
 				QUESTION:
@@ -1962,7 +1962,7 @@ export const IT = {
 			VALIDITY: {
 				QUESTION: 'Qual è il periodo di validità di questi biglietti?',
 				ANSWER:
-					'I biglietti "Dubai Garden Glow" sono validi fino al 30 maggio 2021. I biglietti "Dubai Garden Glow + Magic Park" sono validi fino al 31 marzo 2021.',
+					'Die zugesandten Tickets sind für einen längeren Zeitraum gültig und können bis zu dem Datum eingelöst werden, das auf dem Ticket vermerkt ist.',
 			},
 			CARRY_FOOD: {
 				QUESTION:

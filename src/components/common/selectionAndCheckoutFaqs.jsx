@@ -71,7 +71,6 @@ const SelectionAndCheckoutFaqs = ({
 	id,
 	selectionPageData,
 	checkoutPageData,
-	cookies,
 }) => {
 	const product = useSelector(state => getProduct(state, id));
 
@@ -127,9 +126,9 @@ const SelectionAndCheckoutFaqs = ({
 };
 
 SelectionAndCheckoutFaqs.propTypes = {
-	id: PropTypes.number.isRequired,
+	id: PropTypes.string.isRequired,
 	selectionPageData: PropTypes.object,
 	checkoutPageData: PropTypes.object,
 };
 
-export default withCookies(SelectionAndCheckoutFaqs);
+export default SelectionAndCheckoutFaqs;

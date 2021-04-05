@@ -1769,7 +1769,7 @@ export const PT = {
 				QUESTION:
 					'Quais são as formas de pagamento aceitas? A transação é segura?',
 				ANSWER:
-					'Você pode pagar com qualquer um dos principais cartões de crédito/débito ou usando o Apple Pay no aplicativo IOS. Todos os pagamentos são processados por um processador confiável e a Headout não tem acesso aos detalhes de seu cartão. Você está em boas mãos!',
+					'Você pode pagar com qualquer um dos principais cartões de crédito/débito ou usando o Apple Pay no aplicativo IOS. Todos os pagamentos são processados por um processador confiável e nós não temos acesso aos detalhes de seu cartão. Você está em boas mãos!',
 			},
 		},
 
@@ -1781,7 +1781,7 @@ export const PT = {
 				QUESTION:
 					'Não consigo selecionar minha data preferida no calendário. O que eu faço?',
 				ANSWER:
-					'As datas estão provavelmente esgotadas ou a experiência está indisponível. Você pode escolher qualquer outra data a partir das disponíveis. Se realmente precisar de uma data específica que não esteja disponível, basta entrar em contato no {0} com a gente.',
+					'As datas estão provavelmente esgotadas ou a experiência está indisponível. Você pode escolher qualquer outra data a partir das disponíveis.',
 			},
 		},
 
@@ -1793,9 +1793,9 @@ export const PT = {
 			},
 			TICKETS_DIFFERENCE: {
 				QUESTION:
-					"Qual é a diferença entre 'ingressos de admissão' e 'Pacote Safari Journey'?",
+					"Qual é a diferença entre 'Ingressos de Entrada', 'Pacote Safari Journey e 'Pacote com Shows'?",
 				ANSWER:
-					"A única diferença entre ambas as experiências é o passeio de ônibus adicional de 45 minutos incluído no 'Pacote Safari Journey'.",
+					"A opção Pacote Safari Journey inclui um passeio de ônibus adicional de 45 minutos. As opções 'Ingressos de Entrada + Shows' e 'Pacote Safari Journey + Shows' incluem assentos reservados para os espetáculos.",
 			},
 			PERSONAL_CARS: {
 				QUESTION:
@@ -1923,7 +1923,7 @@ export const PT = {
 			VALIDITY: {
 				QUESTION: 'Qual é o período de validade destes ingressos?',
 				ANSWER:
-					'Os ingressos do Dubai Garden Glow são válidos até 30 de maio de 2021. Ingressos do Dubai Garden Glow + Magic Park são válidos até 31 de março de 2021.',
+					'Os ingressos enviados são válidos por um período estendido e indicarão até quando podem ser utilizados.',
 			},
 			CARRY_FOOD: {
 				QUESTION: 'É permitido entrar com comida no parque?',

@@ -1660,5 +1660,14 @@ export const FAQ_POI_IDS = {
 	floralFantasy: ['13841'],
 };
 
+// tgids for which "Free tickets for children" question should be hidden
+export const HIDDEN_TGIDS_TICKETS_CHILDREN = [
+	'14187',
+	'14188',
+	'14189',
+	'14190',
+	'14392',
+];
+
 export const CANCELLATION_INSURANCE_TOUR_TAG_PREFIX =
 	'CANCELLATION-INSURANCE-TOUR-ID-';

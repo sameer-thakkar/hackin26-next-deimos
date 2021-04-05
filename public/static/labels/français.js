@@ -1817,7 +1817,7 @@ export const FR = {
 				QUESTION:
 					'Quels sont les modes de paiement acceptés ? Ma transaction est-elle sécurisée ?',
 				ANSWER:
-					"Vous pouvez payer avec n'importe quelle carte de crédit/débit ou en utilisant l'application Apple Pay disponible sur IOS. Tous les paiements sont traités par le processeur de paiement le plus fiable. Headout n'a jamais accès aux détails de votre carte. Vous êtes entre de bonnes mains !",
+					"Vous pouvez payer avec la plupart des cartes de crédit/débit ou en utilisant Apple Pay sur IOS. Tous les paiements sont traités par le processeur de paiement le plus fiable. Nous n'avons pas accès aux détails de votre carte. Vous êtes entre de bonnes mains !",
 			},
 		},
 
@@ -1830,7 +1830,7 @@ export const FR = {
 				QUESTION:
 					'Je ne peux pas sélectionner la date de mon choix dans le calendrier. Que dois-je faire ?',
 				ANSWER:
-					"C'est certainement parce que ces dates ne sont plus disponibles ou parce que le lieu de l'expérience est fermé. Vous pouvez choisir n'importe quelle autre date parmi celles qui sont disponibles. Si vous avez vraiment besoin d'une date précise qui n'est pas disponible, venez {0} avec nous.", // {0} -> chat
+					"C'est parce que ces dates sont soit complètes, soit l'expérience est fermée. Vous pouvez choisir n'importe quelle autre date parmi celles disponibles.",
 			},
 		},
 
@@ -1843,9 +1843,9 @@ export const FR = {
 
 			TICKETS_DIFFERENCE: {
 				QUESTION:
-					"Quelle est la différence entre les « billets d'entrée » et le « forfait Safari » ?",
+					"Quelle est la différence entre les « Billets d'entrée », les « Forfaits Safari » et les « Forfaits spectacle » ?",
 				ANSWER:
-					"La seule différence entre les deux offres est le trajet supplémentaire de 45 minutes en bus inclus dans le forfait Safari'.",
+					"      Le « Forfait Safari » prévoit uniquement un trajet supplémentaire de 45 minutes en bus. Les formules « Billets d'entrée + spectacles » et « Forfait Safari + spectacles » comprennent chacun des sièges réservés.",
 			},
 
 			PERSONAL_CARS: {
@@ -1987,7 +1987,7 @@ export const FR = {
 			VALIDITY: {
 				QUESTION: 'Quelle est la durée de validité de ces billets ?',
 				ANSWER:
-					"Les billets pour Dubai Garden Glow sont valables jusqu'au 30 mai 2021. Les billets pour Dubai Garden Glow + Magic Park sont valables jusqu'au 31 mars 2021.",
+					"Les billets envoyés sont valables pour une durée prolongée et indiqueront la date exacte jusqu'à laquelle ils pourront être utilisés.",
 			},
 
 			CARRY_FOOD: {

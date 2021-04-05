@@ -1914,7 +1914,7 @@ export const EN = {
 				QUESTION:
 					'What are the modes of payment accepted? Is my transaction secure?',
 				ANSWER:
-					'You can pay via any major credit/debit card or using Apple Pay on the iOS app. All payments are handled by the most trusted payment processor. Headout never has access to your card details. You are in good hands!',
+					'You can pay via any major credit/debit card or using Apple Pay on the IOS app. All payments are handled by the most trusted payment processor. We do not have access to your card details. You are in good hands!',
 			},
 		},
 
@@ -1927,7 +1927,7 @@ export const EN = {
 				QUESTION:
 					'I am not able to select my preferred date in the calendar. What do I do?',
 				ANSWER:
-					"That's because the experience you have chosen is sold out or not open on your preferred date. If you really need a specific date that isn't available, just {0} with us.", // {0} -> chat
+					"That's because those dates are either sold out or the experience is closed. You can pick any other date from the ones available.",
 			},
 		},
 
@@ -1940,9 +1940,9 @@ export const EN = {
 
 			TICKETS_DIFFERENCE: {
 				QUESTION:
-					"What is the difference between 'Admission tickets' and 'Safari journey package'?",
+					"What is the diffence between 'Admission tickets', 'Safari journey package' and the 'Live show' packages?",
 				ANSWER:
-					"The only difference between both the experiences is the additional bus ride of 45 minutes included in the 'Safari journey package'.",
+					"The 'Safari journey package' only has an additional 45 minutes bus ride included in it. The 'Admission tickets + Live shows' and 'Safari journey pacakge + Live shows' have reserved seats included in them respectively.",
 			},
 
 			PERSONAL_CARS: {
@@ -1986,7 +1986,7 @@ export const EN = {
 					"Do I need a separate ticket to enter Saint Peter's Basilica?",
 
 				ANSWER:
-					"Entrance to Saint Peter's Basilica is free of cost. Although, if you wish to skip the line, you can buy the tickets {0}", // {0} -> here
+					"Entrance to Saint Peter's Basilica is free of cost. Although, if you wish to skip the line, you can buy the tickets {0}.", // {0} -> here
 			},
 		},
 
@@ -2082,7 +2082,7 @@ export const EN = {
 			VALIDITY: {
 				QUESTION: 'What is the validity period of these tickets?',
 				ANSWER:
-					'Dubai Garden Glow tickets are valid till May 30th, 2021. Dubai Garden Glow + Magic Park tickets are valid till March 31st, 2021.',
+					'The tickets sent are valid for an extended duration and will mention the exact date until when they can be used',
 			},
 
 			CARRY_FOOD: {

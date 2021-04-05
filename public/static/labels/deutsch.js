@@ -1787,7 +1787,7 @@ export const DE = {
 				QUESTION:
 					'Welche Zahlungsmethoden werden akzeptiert? Ist meine Transaktion sicher?',
 				ANSWER:
-					'Sie können mit jeder gängigen Kredit-/Debitkarte oder mit Apple Pay in der IOS-App bezahlen. Alle Transaktionen werden über den zuverlässigsten Zahlungsabwickler ausgeführt und Headout hat niemals Zugriff auf Ihre Kartendaten. Sie sind in guten Händen!',
+					'Sie können mit jeder gängigen Kredit-/Debitkarte oder mit Apple Pay in der IOS-App bezahlen. Alle Transaktionen werden über den zuverlässigsten Zahlungsabwickler ausgeführt. Wir haben keinen Zugriff auf Ihre Kartendaten. Sie sind in guten Händen!',
 			},
 		},
 
@@ -1801,7 +1801,7 @@ export const DE = {
 				QUESTION:
 					'Ich kann meinen Wunschtermin nicht im Kalender auswählen. Was muss ich tun?',
 				ANSWER:
-					'Meistens liegt das daran, dass Ihr Wunschtermin ausgebucht oder der Erlebnisort geschlossen ist. Versuchen Sie, ein anderes verfügbares Datum auszuwählen. Wenn Sie ein bestimmtes, nicht verfügbares Datum dringend benötigen, nutzen Sie bitte unseren {0}.', // {0} -> chat
+					'Das liegt daran, dass Ihr Wunschtermin entweder ausgebucht oder der Erlebnisort geschlossen ist. Versuchen Sie, ein anderes verfügbares Datum auszuwählen.',
 			},
 		},
 
@@ -1814,9 +1814,9 @@ export const DE = {
 
 			TICKETS_DIFFERENCE: {
 				QUESTION:
-					'Was ist der Unterschied zwischen „Standardtickets“ und einem „Safaripaket“?',
+					'Was ist der Unterschied zwischen „Standardtickets“, einem „Safaripaket“ und „der Live-Show-Option“?',
 				ANSWER:
-					'Der einzige Unterschied zwischen den beiden Erlebnissen ist die 45-minütige Busfahrt, die im „Safaripaket“ enthalten ist.',
+					'Das „Safaripaket“ beinhaltet eine zusätzliche 45-minütige Busfahrt. Das „Standardticket + Live-Shows“ und das „Safaripaket + Live-Shows“ beinhaltet eine Sitzplatzreservierung für die Live-Shows.',
 			},
 
 			PERSONAL_CARS: {
@@ -1959,7 +1959,7 @@ export const DE = {
 			VALIDITY: {
 				QUESTION: 'Wie lange sind diese Tickets gültig?',
 				ANSWER:
-					'Dubai Garden Glow-Tickets sind bis zum 30.05.2021 gültig. Dubai Garden Glow + Magic Park-Tickets sind bis zum 31.03.2021 gültig.', // {0} -> experience name
+					'Die zugesandten Tickets sind für einen längeren Zeitraum gültig und können bis zu dem Datum eingelöst werden, das auf dem Ticket vermerkt ist.',
 			},
 
 			CARRY_FOOD: {

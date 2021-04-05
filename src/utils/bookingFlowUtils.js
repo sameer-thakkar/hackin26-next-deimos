@@ -33,6 +33,7 @@ import {
 	PROFILE_TYPE,
 	QUERY_PARAM_WHITELIST,
 	SECONDS_IN_HOURS,
+	HIDDEN_TGIDS_TICKETS_CHILDREN,
 } from 'Constants/constants';
 import fetch from 'Utils/fetchWrapper';
 import {
@@ -1185,4 +1186,14 @@ export const isInfoRequiredForAllPax = booking => {
 			field.get('name') === 'NAME' &&
 			field.get('level') === 'ALL_CUSTOMER',
 	);
+};
+
+export const getMinAgeForTickets = (id, finalProfilePersons) => {
+	if (HIDDEN_TGIDS_TICKETS_CHILDREN.includes(id)) return null;
+
+	const isChildTypeAvailable = finalProfilePersons.find(
+		person => person.get('type') === 'CHILD',
+	);
+
+	return isChildTypeAvailable ? isChildTypeAvailable.get('ageFrom') : null;
 };
