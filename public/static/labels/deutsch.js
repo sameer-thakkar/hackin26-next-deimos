@@ -801,12 +801,15 @@ export const DE = {
 	/* ************** Footer ******************* */
 	FT_HEADOUT_EXPERIENCE: 'Mit Headout erleben wir unsere Städte neu.',
 	FT_CONTACT_EMAIL: 'Gern können Sie uns per E-Mail kontaktieren:',
-	FT_ABOUT_HEADOUT: 'Über Headout',
 	FT_CAREERS: 'Karriere',
-	FT_BLOG: 'Blog',
 	FT_PRIVACY_POLICY: 'Datenschutzrichtlinie',
 	FT_TERMS_USE: 'Nutzungsbedingungen',
-	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️ all over the 🌎',
+	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Mit ❤️ auf der ganzen 🌎',
+	FT_ABOUT_US: 'Über uns',
+	FT_BLOG: 'Reiseblog',
+	FT_COMPANY_BLOG: 'Unternehmensblog',
+	FT_AFFILIATES_PORTAL: 'Partnerportal',
+	FT_SP_SUPPORT: 'Partner Support',
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'Zur Startseite',
 	CMN_ABOUT_US: 'Über uns',
@@ -840,6 +843,7 @@ export const DE = {
 	CMN_BOOK: 'BUCHEN',
 	CMN_DETAILS: { view: 'Details anzeigen', hide: 'Details ausblenden' },
 	CMN_COPY_LINK: 'Diesen Link kopieren',
+	CMN_PARTNERS: 'Partner',
 	CMN_CONTACT: {
 		help: 'Hilfe',
 		text: 'Kontakt',

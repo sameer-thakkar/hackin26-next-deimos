@@ -824,13 +824,16 @@ export const NL = {
 	FT_HEADOUT_EXPERIENCE:
 		'Headout bouwt aan de toekomst van hoe we onze steden ervaren.',
 	FT_CONTACT_EMAIL: 'Neem gerust contact op via e-mail',
-	FT_ABOUT_HEADOUT: 'Over Headout',
 	FT_BUY_GIFT: 'Cadeaubonnen',
 	FT_CAREERS: 'Carrières',
-	FT_BLOG: 'Blog',
 	FT_PRIVACY_POLICY: 'Privacybeleid',
 	FT_TERMS_USE: 'Gebruikersvoorwaarden',
-	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Gemaakt met ❤️ over de hele 🌎',
+	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Met ❤️ gemaakt over de hele 🌎',
+	FT_ABOUT_US: 'Over ons',
+	FT_BLOG: 'Reisblog',
+	FT_COMPANY_BLOG: 'Bedrijfsblog',
+	FT_AFFILIATES_PORTAL: 'Partnerportaal',
+	FT_SP_SUPPORT: 'Partner support',
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'Ga naar Homepage',
 	CMN_ABOUT_US: 'Over ons',
@@ -866,6 +869,7 @@ export const NL = {
 	CMN_BOOK: 'RESERVEER',
 	CMN_DETAILS: { view: 'Bekijk Gegevens', hide: 'Verberg gegevens' },
 	CMN_COPY_LINK: 'Kopieer deze link',
+	CMN_PARTNERS: 'Onze partners',
 	CMN_CONTACT: {
 		help: 'Help',
 		text: 'Contact',

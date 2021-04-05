@@ -40,8 +40,15 @@
 		}
 
 		.branding {
+			max-width: 36em;
+
+			.headout-description > span,
+			.made-with-love > span {
+				font-size: 1.6em;
+			}
+      
 			.headout-description {
-				padding-top: 2em;
+				padding-top: 2.4em;
 			}
 
 			.logo-wrapper {
@@ -51,7 +58,7 @@
 				flex-direction: column;
 
 				.main-logo-wrapper {
-					height: 25px;
+					height: 1.6em;
 
 					img {
 						height: 100%;
@@ -64,28 +71,19 @@
 			}
 
 			.headout-address {
-				margin-top: 12px;
+				margin-top: 4.6em;
 
 				.address-block {
-					font-size: 1.2rem;
-					margin-bottom: 12px;
-					line-height: 1.92rem;
+					font-size: 1.2em;
+					margin-bottom: 1em;
+					line-height: 1.92;
 				}
 			}
 
 			.made-with-love {
-				font-size: @font-size-s1;
-				padding-top: @padding;
-				padding-bottom: 0.5em;
+				padding-top: 1.6em;
 				display: inline-flex;
 				align-items: center;
-
-				svg {
-					width: 24px;
-					height: 24px;
-					fill: red;
-					margin: 0 0.2em;
-				}
 			}
 		}
 
@@ -140,17 +138,17 @@
 		.footer-bottom {
 			width: 100%;
 			grid-row: 2;
-			border-top: 1px solid #e2e2e2;
+			border-top: 1px solid @gray-e2;
 			grid-column: 1 / span all;
-			padding: 16px 0;
+			padding: 1.6em 0;
 			display: flex;
 			justify-content: space-between;
-			margin-top: 64px;
+			margin-top: 6.4em;
 
 			.footer-bottom-links {
 				display: grid;
 				grid-auto-flow: column;
-				column-gap: 16px;
+				column-gap: 1.6em;
 			}
 
 			.social-media-links {

@@ -1296,9 +1296,10 @@ export const INFORMATION_BANNER_TYPE = {
 };
 export const BLOG_LINK = 'https://www.headout.com/blog';
 export const COMPANY_BLOG_LINK = 'https://backstage.headout.com/';
-export const HUB_LINK = 'https://backstage.headout.com/';
-export const AFFILIATES_PORTAL_LINK = 'https://backstage.headout.com/';
-export const SP_SUPPORT_LINK = 'https://backstage.headout.com/';
+export const HUB_LINK = 'https://hub.headout.com/';
+export const AFFILIATES_PORTAL_LINK = 'https://partner.headout.com/affiliate';
+export const SP_SUPPORT_LINK =
+	'https://calendly.com/contact-1553/training-inventory-management-dashboard-1';
 
 export const ANALYTICS_FLOW_TYPE = {
 	SINGLE_VARIANT: 'single-variant',

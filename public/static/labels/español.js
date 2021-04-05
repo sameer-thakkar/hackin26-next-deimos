@@ -811,12 +811,15 @@ export const ES = {
 	FT_HEADOUT_EXPERIENCE:
 		'Headout está construyendo una nueva forma de descubrir las ciudades.',
 	FT_CONTACT_EMAIL: 'No dudes en ponerte en contacto vía correo electrónico',
-	FT_ABOUT_HEADOUT: 'Acerca de Headout',
 	FT_CAREERS: 'Trabaja con Nosotros',
-	FT_BLOG: 'Blog',
 	FT_PRIVACY_POLICY: 'Políticas de Privacidad',
 	FT_TERMS_USE: 'Términos de Uso',
-	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️ all over the 🌎',
+	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Hecho con ❤️ desde todo el 🌎',
+	FT_ABOUT_US: 'Conócenos',
+	FT_BLOG: 'Blog de viajes',
+	FT_COMPANY_BLOG: 'Blog de empresa',
+	FT_AFFILIATES_PORTAL: 'Portal de colaboradores',
+	FT_SP_SUPPORT: 'Soporte a colaboradores',
 	//* ---------Common--------- *//
 	CMN_GO_HOME: 'Ir a Inicio',
 	CMN_ABOUT_US: 'Empresa',
@@ -852,6 +855,7 @@ export const ES = {
 	CMN_BOOK: 'RESERVAR AHORA',
 	CMN_DETAILS: { view: 'Ver Detalles', hide: 'Ocultar Detalles' },
 	CMN_COPY_LINK: 'Copia este enlace',
+	CMN_PARTNERS: 'Colaboradores',
 	CMN_CONTACT: {
 		help: 'Ayuda',
 		text: 'Contacto',

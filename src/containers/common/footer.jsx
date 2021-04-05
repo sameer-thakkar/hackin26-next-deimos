@@ -201,7 +201,7 @@ const FooterElements = props => {
 				</Conditional>
 				<div className='about-us'>
 					<div className='footer-heading'>
-						<LSpan>{strings.CMN_ABOUT_US}</LSpan>
+						<LSpan>{strings.CMN_HEADOUT}</LSpan>
 					</div>
 					<div>
 						<Link
