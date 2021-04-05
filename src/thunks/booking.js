@@ -179,12 +179,21 @@ const createBookWithToken = (bookingRequest, isSeatmap) => (
 	const cookies = parseCookies();
 	const affiliateUTMInfo = cookies[COOKIE.AFFILIATE_UTM_INFO];
 	const affiliatePublicKey = cookies[COOKIE.AFFILIATE_CODE];
+	const travelPayoutsSubID = cookies[COOKIE.TRAVELPAYOUTS_SUB_ID];
+	let affiliateMetadata = affiliateUTMInfo;
+
+	if (travelPayoutsSubID && affiliateUTMInfo) {
+		affiliateMetadata = affiliateUTMInfo.concat(
+			`&sub_id=${travelPayoutsSubID}`,
+		);
+	}
+
 	const bookingData = getAMBooking({
 		pricing: finalPricing,
 		booking: finalBooking,
 		paymentInfo,
 		comment,
-		affiliateMetadata: affiliateUTMInfo,
+		affiliateMetadata,
 		paymentGatewayCode,
 		paymentMethod,
 		externalPaymentSourceInfo,

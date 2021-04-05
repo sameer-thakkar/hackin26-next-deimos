@@ -305,6 +305,7 @@ export const COOKIE = {
 	AFFILIATE_CODE: 'affiliate_code',
 	AFFILIATE_UTM_INFO: 'affiliate_utm_info',
 	CANCELLATION_INSURANCE_FEE: 'cancellation_insurance_fee',
+	TRAVELPAYOUTS_SUB_ID: 'sub_id',
 };
 
 export const CUSTOM_HEADER = {
@@ -1246,6 +1247,7 @@ export const QUERY_PARAM = {
 	AFFILIATE_CODE: 'affiliate_code',
 	INSTANT_CHECKOUT: 'instantCheckout',
 	GA_TRACKER: '_gl',
+	SUB_ID: 'sub_id',
 };
 
 export const QUERY_PARAM_WHITELIST = [QUERY_PARAM.GA_TRACKER];

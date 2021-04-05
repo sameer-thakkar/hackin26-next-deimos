@@ -318,10 +318,11 @@ export const changePageQuery = (
 	query,
 	refreshPage = true,
 	isNonBookingFlow = true,
-	preserveOtherQuery = false
-
+	preserveOtherQuery = false,
 ) => {
-	const currentQuery = getQueryObjectFromUrl(preserveOtherQuery ? window.location.href: Router.asPath );
+	const currentQuery = getQueryObjectFromUrl(
+		preserveOtherQuery ? window.location.href : Router.asPath,
+	);
 	const date = read('dateQuery');
 	const time = read('timeQuery');
 	replacePageQuery(
@@ -353,8 +354,15 @@ export const saveAffiliateParamsToCookies = () => {
 		.map(([key, value]) => `${key}=${value}`)
 		.join('&');
 
+	// Get sub_id for TravelPayouts links
+	let travelPayoutsSubID;
+	if (queryParams[QUERY_PARAM.SUB_ID]) {
+		travelPayoutsSubID = queryParams[QUERY_PARAM.SUB_ID];
+	}
+
 	const affiliateCookieExpirationTime = 30 * 24 * 60 * 60; // 30 days
 	const affiliateCookie = getCookie(COOKIE.AFFILIATE_CODE);
+	const travelPayoutsSubIDCookie = getCookie(COOKIE.TRAVELPAYOUTS_SUB_ID);
 
 	// Set cookies when affiliate cookie is not present
 	if (affiliatePublicKey && !affiliateCookie) {
@@ -366,6 +374,13 @@ export const saveAffiliateParamsToCookies = () => {
 			maxAge: affiliateCookieExpirationTime,
 			path: '/',
 		});
+
+		if (travelPayoutsSubID && !travelPayoutsSubIDCookie) {
+			setCookie(null, COOKIE.TRAVELPAYOUTS_SUB_ID, travelPayoutsSubID, {
+				maxAge: affiliateCookieExpirationTime,
+				path: '/',
+			});
+		}
 	}
 };
 export const removeMultiplePageQueries = (queryParams = []) => {
