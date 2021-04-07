@@ -20,13 +20,13 @@ import { useRouter } from 'next/router';
 const H2 = styled.h2`
 	font-family: ${fonts.GRAPHIK};
 	color: ${colors.GREY['44']};
-	font-weight: 600;
+	font-weight: 500;
 	font-size: 2.8em;
 	line-height: 1.2em;
 	margin: 4em 0 1em;
 	letter-spacing: -0.0025em;
 	@media (max-width: 768px) {
-		font-size: 2em;
+		font-size: 2.4em;
 		margin: 1.5em 0;
 		padding: 0 1.5rem;
 	}
@@ -44,10 +44,15 @@ const FaqWrapper = styled.div`
 		margin: 1em 0;
 		div {
 			font-size: 1.8em;
+			font-weight: 500;
+			letter-spacing: 0.0055em;
 			user-select: text;
 		}
 		@media (max-width: 768px) {
 			margin: 0;
+			div {
+				font-size: 1.6em;
+			}
 		}
 	}
 	p {
