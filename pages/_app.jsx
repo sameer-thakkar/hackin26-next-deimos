@@ -12,6 +12,7 @@ import { useAmp } from 'next/amp';
 import { Provider } from 'react-redux';
 import { fromJS } from 'immutable';
 import Error from './_error';
+
 /* Redux Store/Thunks */
 import { setServerPageStatus } from 'Actions/serverStatus';
 import { fetchCities } from 'Thunks/city';
@@ -27,6 +28,7 @@ import { getDomainConfig } from 'Thunks/domain';
 import { configureStore } from 'Store/configureStore';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { ProfileType } from 'Models/user';
+
 /* Utilities */
 import {
 	getAPIServerError,
@@ -36,6 +38,7 @@ import {
 	getHost,
 	getUser,
 } from 'Utils/stateUtils';
+import { waitForEventWithTimeout } from 'Utils/eventUtils';
 import initCookies from 'Utils/initialiseCookies';
 import { getLocalizationLabels } from 'Utils/localizationUtils';
 import {
@@ -44,6 +47,7 @@ import {
 	isBookingFlowPage,
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 import {
 	checkTimerBannerStrip,
 	getHeightForContainerInPixels,
@@ -68,6 +72,7 @@ import {
 } from 'Utils/analytics';
 import { isSignedIn } from 'Utils/userUtils';
 import { ErrorCode } from 'Server/errors';
+
 /* Components/Containers */
 import { GoogleTranslate } from 'Components/common/googleTranslate';
 import Footer from 'Containers/common/footer';
@@ -82,31 +87,6 @@ import Conditional from 'Components/common/conditional';
 import CloseByCities from 'Containers/common/closeByIndices';
 import PageLoader from 'Components/common/pageLoader';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
-/* Constants */
-import {
-	ACTIVE_LANGUAGE_CODES,
-	ALGOLIA_SEARCH_INDEXES,
-	ANALYTICS_PLATFORM,
-	BARCELONA_PASS_URL,
-	BOOKING_FLOW_TOP_LEVEL_ROUTES,
-	COOKIE,
-	CURRENCY_CODES,
-	PAGE_TYPE,
-	QUERY_PARAM,
-	SEARCH_LOCATION,
-	TIME,
-	SEO_NON_INDEXABLE_LANGUAGE_CODES,
-	EVENTS,
-} from 'Constants/constants';
-import { strings } from 'Constants/strings';
-/* Context */
-import AlgoliaSearchContextProvider, {
-	AlgoliaSearchContext,
-} from 'Contexts/algoliaSearchContext';
-import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
-import { waitForEventWithTimeout } from 'Utils/eventUtils';
-
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
 });
@@ -133,6 +113,30 @@ const GoogleOneTapSignin = dynamic(
 );
 const SmartLook = dynamic(() => import('Components/common/smartLook'));
 const Analytics = dynamic(() => import('Components/common/analytics'));
+
+/* Constants */
+import {
+	ACTIVE_LANGUAGE_CODES,
+	ALGOLIA_SEARCH_INDEXES,
+	ANALYTICS_PLATFORM,
+	BARCELONA_PASS_URL,
+	BOOKING_FLOW_TOP_LEVEL_ROUTES,
+	COOKIE,
+	CURRENCY_CODES,
+	PAGE_TYPE,
+	QUERY_PARAM,
+	SEARCH_LOCATION,
+	TIME,
+	SEO_NON_INDEXABLE_LANGUAGE_CODES,
+	EVENTS,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
+
+/* Context */
+import AlgoliaSearchContextProvider, {
+	AlgoliaSearchContext,
+} from 'Contexts/algoliaSearchContext';
 
 const NonAmpAnalytics = ({ host }) => {
 	const isAmp = useAmp();
@@ -168,7 +172,9 @@ class AppElements extends App {
 		strings.setContent({
 			default: props.localizedStrings,
 		});
-		const { cookies, isBot } = props;
+		const { cookies, isBot, store } = props;
+		const state = store.getState();
+		this.setCustomDimension(state);
 		const hsidReady = !!cookies[COOKIE.SANDBOX_ID] || isBot;
 		this.state = {
 			...this.state,
@@ -313,7 +319,6 @@ class AppElements extends App {
 	};
 
 	setCustomDimension = (state = null) => {
-		if (!this.state.hsidReady) return;
 		const {
 			user,
 			city: { currentCityCode },
