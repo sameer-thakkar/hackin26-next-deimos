@@ -35,6 +35,7 @@ import LSpan from './localizedTags/localizedSpan';
 import fonts from 'Static/typography/fonts';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import PlatformUtils from 'Utils/platformUtils';
 
 export const ProductCard = styled.div`
 	position: relative;
@@ -244,7 +245,14 @@ class ProductCardComponentElements extends React.Component {
 				productCard,
 				paramLang,
 			});
-		window.open(clickUrl, '_blank');
+
+		if (!PlatformUtils.isDesktop()) {
+			// Do not open a new tab if on mobile
+			this.props.router.push(clickUrl);
+		} else {
+			window.open(clickUrl, '_blank');
+		}
+
 		return false;
 	};
 
