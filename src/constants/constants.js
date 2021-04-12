@@ -1659,6 +1659,7 @@ export const FAQ_POI_IDS = {
 	gardensByTheBay: ['7358'],
 	gardenGlow: ['7210'],
 	floralFantasy: ['13841'],
+	phillipIslandNaturePark: ['13942', '14496'],
 };
 
 // tgids for which "Free tickets for children" question should be hidden

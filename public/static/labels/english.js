@@ -1860,6 +1860,8 @@ export const EN = {
 						'Your booking is confirmed instantly and sent to your inbox in a jiffy. Do check the spam folder just in case. ',
 					NON_INSTANT:
 						"You'll receive your confirmation email instantaneously. Your actual tickets will be delivered in your inbox in no more than 30 minutes to 2 hours depending on the experience booked.",
+					HOURS_24_TO_48:
+						"You'll recieve your payment confirmation email instantaneously. The tickets will be sent within 24 to 48 hours without fail. While the ticket delivery for this experience isn't immediate just yet, we are working on it.",
 				},
 			},
 
@@ -2118,6 +2120,35 @@ export const EN = {
 					'What if it rains? Will I be able to reschedule or get a refund despite strict cancellation?',
 				ANSWER:
 					'If the venue is shut due to rain, we will provide a full refund. If the venue is operational, we will abide by the cancellation policy.',
+			},
+		},
+
+		PHILLIP_ISLAND_NATURE_PARK: {
+			OPERATIONAL_HOURS: {
+				QUESTION: 'What are the operational hours of the venue?',
+				ANSWER:
+					'Click {0} to see the penguin arrival time calendar for estimated penguin arrival times throughout the year.', // {0} -> here
+			},
+			ARRIVAL_BEFORE_EXP: {
+				QUESTION:
+					' How much time before the experience do we have to reach the venue?',
+				ANSWER: [
+					'Time of arrival depends on the type of ticket purchased:',
+					'General Viewing ticket- You should plan to arrive at least 1 hour before penguin arrival time.',
+					'Penguins Plus- You should plan to arrive at least 1 hour before penguin arrival time.',
+					'Underground Viewing- You should plan to arrive 30 minutes before penguin arrival time.',
+					'Guided ranger tour- All tours have a specific departure time, kindly check your tickets.',
+				],
+			},
+			EXPERIENCE_DURATION: {
+				QUESTION: 'What is the duration of my experience?',
+				ANSWER:
+					'The official viewing time of penguin parade is 50 minutes',
+			},
+			TICKETS_CHILDREN: {
+				QUESTION: 'Are tickets free for children?',
+				ANSWER:
+					'Tickets are free for children under 3 years of age, however, you need to select infant tickets for them while booking.',
 			},
 		},
 	},

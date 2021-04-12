@@ -68,6 +68,9 @@ const QIDS = {
 		TIME_SLOTS: 'FF_TIME_SLOTS',
 		WHAT_IF_RAIN: 'FF_WHAT_IF_RAIN',
 	},
+	PHILLIP_ISLAND_NATURE_PARK: {
+		ARRIVAL_BEFORE_EXP: 'PHILLIP_ISLAND_ARRIVAL_BEFORE_EXP',
+	},
 };
 
 const getHrefs = (lang = 'en') => {
@@ -79,6 +82,9 @@ const getHrefs = (lang = 'en') => {
 	});
 	return HREFS;
 };
+
+const PENGUIN_CALENDAR_URL =
+	'https://cdn-imgix-open.headout.com/Meeting+Points/Penguin-Calendar.pdf';
 
 const getQNAs = (lang, strings) => {
 	const {
@@ -93,6 +99,7 @@ const getQNAs = (lang, strings) => {
 		GARDENS_BY_THE_BAY,
 		GARDEN_GLOW,
 		FLORAL_FANTASY,
+		PHILLIP_ISLAND_NATURE_PARK,
 	} = strings.FAQS;
 
 	const Hrefs = getHrefs(lang);
@@ -676,6 +683,86 @@ const getQNAs = (lang, strings) => {
 			commonQuestions.modesOfPayment,
 		],
 	};
+
+	const phillipIslandNatureParkQuestions = {
+		selectionPage: ({
+			cancellationPolicy,
+			isStrictBookingPolicy,
+			amendableUntil = null,
+		}) => [
+			commonQuestions.cancellation(cancellationPolicy),
+			{
+				qid: QIDS.COMMON.CONFIRMATION_WHEN,
+				question: COMMON.CONFIRMATION_WHEN.QUESTION,
+				answer: COMMON.CONFIRMATION_WHEN.ANSWER.HOURS_24_TO_48,
+			},
+
+			commonQuestions.changesPolicy(
+				isStrictBookingPolicy,
+				amendableUntil,
+			),
+
+			{
+				qid: QIDS.DEFAULT.OPERATIONAL_HOURS,
+				question: PHILLIP_ISLAND_NATURE_PARK.OPERATIONAL_HOURS.QUESTION,
+				answer: strings.formatString(
+					PHILLIP_ISLAND_NATURE_PARK.OPERATIONAL_HOURS.ANSWER,
+					<a
+						href={PENGUIN_CALENDAR_URL}
+						target='_blank'
+						rel='noreferrer noopener'
+					>
+						{PLACEHOLDERS.HERE}
+					</a>,
+				),
+			},
+
+			{
+				qid: QIDS.DEFAULT.UNABLE_TO_SELECT_DATE,
+				question: DEFAULT.UNABLE_TO_SELECT_DATE.QUESTION,
+				answer: DEFAULT.UNABLE_TO_SELECT_DATE.ANSWER,
+			},
+			{
+				qid: QIDS.PHILLIP_ISLAND_NATURE_PARK.ARRIVAL_BEFORE_EXP,
+				question:
+					PHILLIP_ISLAND_NATURE_PARK.ARRIVAL_BEFORE_EXP.QUESTION,
+				answer: PHILLIP_ISLAND_NATURE_PARK.ARRIVAL_BEFORE_EXP.ANSWER.map(
+					a => (
+						<>
+							{a}
+							<span className='mb-1 block' />
+						</>
+					),
+				),
+			},
+		],
+		checkoutPage: ({
+			cancellationPolicy,
+			bookingFee,
+			isInfoRequiredForAllPax,
+		}) => [
+			commonQuestions.cancellation(cancellationPolicy),
+			commonQuestions.bookingFee(bookingFee),
+
+			{
+				qid: QIDS.COMMON.TICKETS_CHILDREN,
+				question: PHILLIP_ISLAND_NATURE_PARK.TICKETS_CHILDREN.QUESTION,
+				answer: PHILLIP_ISLAND_NATURE_PARK.TICKETS_CHILDREN.ANSWER,
+			},
+			{
+				qid: QIDS.COMMON.EXPERIENCE_DURATION,
+				question:
+					PHILLIP_ISLAND_NATURE_PARK.EXPERIENCE_DURATION.QUESTION,
+				answer: PHILLIP_ISLAND_NATURE_PARK.EXPERIENCE_DURATION.ANSWER,
+			},
+
+			commonQuestions.canTicketBeUsedByAnotherPerson(),
+			commonQuestions.unableToSelectMoreTickets,
+
+			commonQuestions.bookingForMultiple(isInfoRequiredForAllPax),
+			commonQuestions.modesOfPayment,
+		],
+	};
 	return {
 		defaultQuestions,
 		dubaiSafariParkQuestions,
@@ -686,6 +773,7 @@ const getQNAs = (lang, strings) => {
 		gardenGlowQuestions,
 		gardensByTheBayQuestions,
 		floralFantasyQuestions,
+		phillipIslandNatureParkQuestions,
 	};
 };
 
@@ -706,6 +794,7 @@ const getFaqsById = (
 		gardenGlowQuestions,
 		gardensByTheBayQuestions,
 		floralFantasyQuestions,
+		phillipIslandNatureParkQuestions,
 	} = getQNAs(lang, strings);
 
 	const {
@@ -717,6 +806,7 @@ const getFaqsById = (
 		gardensByTheBay,
 		gardenGlow,
 		floralFantasy,
+		phillipIslandNaturePark,
 	} = FAQ_POI_IDS;
 
 	if (selectionPageData) {
@@ -773,6 +863,13 @@ const getFaqsById = (
 				isStrictBookingPolicy,
 				amendableUntil,
 			);
+		}
+		if (phillipIslandNaturePark.includes(id)) {
+			return phillipIslandNatureParkQuestions.selectionPage({
+				cancellationPolicy,
+				isStrictBookingPolicy,
+				amendableUntil,
+			});
 		}
 		return defaultQuestions.selectionPage({ ...selectionPageData });
 	}
@@ -854,6 +951,13 @@ const getFaqsById = (
 				experienceDuration,
 				isInfoRequiredForAllPax,
 			);
+		}
+		if (phillipIslandNaturePark.includes(id)) {
+			return phillipIslandNatureParkQuestions.checkoutPage({
+				cancellationPolicy,
+				bookingFee,
+				isInfoRequiredForAllPax,
+			});
 		}
 		return defaultQuestions.checkoutPage({ ...checkoutPageData });
 	}
