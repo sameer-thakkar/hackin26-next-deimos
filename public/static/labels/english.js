@@ -376,6 +376,14 @@ export const EN = {
 			singular: 'Family (2 adults + 3 children)',
 			plural: 'Family (2 adults + 3 children)',
 		},
+		SWISS_TRAVEL_PASS: {
+			singular: 'Swiss Travel Pass',
+			plural: 'Swiss Travel Pass',
+		},
+		SWISS_HALF_FARE_CARD: {
+			singular: 'Swiss Half Fare card or SBB G.A.',
+			plural: 'Swiss Half Fare card or SBB G.A.',
+		},
 	},
 	CP_ABOVE_X_YEAR: 'Above {0} yrs',
 	CP_X_TO_Y_YEAR: '{0} to {1} yrs',

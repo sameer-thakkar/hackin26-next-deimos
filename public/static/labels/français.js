@@ -311,6 +311,14 @@ export const FR = {
 			plural: 'Adultes hors UE',
 		},
 		FAMILY: { singular: 'Famille', plural: 'Familles' },
+		SWISS_TRAVEL_PASS: {
+			singular: 'Swiss Travel Pass',
+			plural: 'Swiss Travel Pass',
+		},
+		SWISS_HALF_FARE_CARD: {
+			singular: 'Swiss Half Fare Card ou AG CFF',
+			plural: 'Swiss Half Fare Card ou AG CFF',
+		},
 	},
 	CP_ABOVE_X_YEAR: 'Au dessus de {0} ans',
 	CP_X_TO_Y_YEAR: '{0} à {1} ans',
