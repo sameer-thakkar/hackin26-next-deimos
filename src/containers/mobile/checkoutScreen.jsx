@@ -31,8 +31,10 @@ function propsGetterWrapper(WrappedComponent) {
 		};
 
 		componentDidMount() {
-			const { id, onFetchPricing } = this.props;
-			onFetchPricing(id);
+			const { id, pricing, onFetchPricing } = this.props;
+			if (!pricing) {
+				onFetchPricing(id);
+			}
 			// Note: This is to prefetch the flags png we use in checkout page
 			const flagImg = new Image();
 			flagImg.src = getImgixCompressedImageUrl(FLAGS_IMAGE);

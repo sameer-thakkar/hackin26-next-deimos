@@ -245,7 +245,7 @@ class PromoCode extends React.Component {
 						<div className='promo-code-field-wrapper field-wrapper'>
 							<TextInput
 								className='promo-code-input'
-								label='Enter Promo Code'
+								label={strings.CPPC_ENTER_PROMO}
 								maxLength='15'
 								value={promoCode}
 								required={false}
@@ -260,7 +260,7 @@ class PromoCode extends React.Component {
 							borderButton={true}
 							styleClassName='promo-code-apply-button'
 						>
-							Apply
+							{strings.CPPC_APPLY}
 						</Button>
 					</div>
 					{promoCodeApplied}
