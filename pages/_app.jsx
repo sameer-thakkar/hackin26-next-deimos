@@ -40,7 +40,10 @@ import {
 } from 'Utils/stateUtils';
 import { waitForEventWithTimeout } from 'Utils/eventUtils';
 import initCookies from 'Utils/initialiseCookies';
-import { getLocalizationLabels } from 'Utils/localizationUtils';
+import {
+	getLocalizationLabels,
+	initGlobalLocale,
+} from 'Utils/localizationUtils';
 import {
 	hasValidCurrencyCode,
 	hasValidLanguageCode,
@@ -74,7 +77,6 @@ import { isSignedIn } from 'Utils/userUtils';
 import { ErrorCode } from 'Server/errors';
 
 /* Components/Containers */
-import { GoogleTranslate } from 'Components/common/googleTranslate';
 import Footer from 'Containers/common/footer';
 import CommonHeader from 'Containers/common/commonHeader';
 import Notifications from 'Components/common/notify';
@@ -208,7 +210,7 @@ class AppElements extends App {
 	}
 
 	componentDidMount() {
-		const { store } = this.props;
+		const { store, lang } = this.props;
 		store.dispatch(fetchUserGeoLocation());
 		const cookies = Cookies.get();
 		const cookieHSID = cookies[COOKIE.SANDBOX_ID];
@@ -233,6 +235,10 @@ class AppElements extends App {
 			QUERY_PARAM.CURRENCY_CODE,
 			QUERY_PARAM.LANGUAGE_CODE,
 		]);
+		initGlobalLocale({
+			lang,
+			cookies,
+		});
 		const onMessageRecieved = e => {
 			const { origin, data } = e;
 			if (origin !== process.env.NEXT_PUBLIC_BASE_URL) {
@@ -282,6 +288,8 @@ class AppElements extends App {
 	}
 
 	componentDidUpdate() {
+		const { lang } = this.props;
+		const cookies = Cookies.get();
 		Router.events.on('routeChangeStart', () => {
 			window.scrollTo({
 				top: 0,
@@ -292,6 +300,10 @@ class AppElements extends App {
 				pageLoaded: false,
 				searchBarDropdownStatus: SEARCH_LOCATION.NONE,
 			});
+		});
+		initGlobalLocale({
+			lang,
+			cookies,
 		});
 		Router.events.on('routeChangeComplete', () =>
 			this.setState({
@@ -423,7 +435,7 @@ class AppElements extends App {
 			hsidReady,
 			searchBarDropdownStatus,
 		} = this.state;
-		const { query, pathname } = location;
+		const { query } = location;
 		const { lang = 'en' } = query;
 		const isHelpPage = doesCurrentRouteIncludeString('/help', location);
 		const isCitySearchPage = doesCurrentRouteIncludeString(
@@ -489,22 +501,48 @@ class AppElements extends App {
 					searchIndexes={ALGOLIA_SEARCH_INDEXES}
 					lang={lang}
 				>
-					<GoogleTranslate
-						location={location}
-						paramLang={lang}
-						key='google-translate'
-						cookies={cookies}
+					<Conditional if={!isSignedIn(fromJS(cookies))}>
+						<GoogleOneTapSignin />
+					</Conditional>
+					<Conditional if={!(pageLoaded && hsidReady)}>
+						<PageLoader shouldOverlay={!hsidReady} />
+					</Conditional>
+					<Notifications key='notifications' />
+					<Conditional if={pageLoaded}>
+						<CommonHeader
+							currentPage={currentPage}
+							setFetchNearbyCities={() =>
+								this.setFetchNearbyCities()
+							}
+							searchBarDropdownStatus={searchBarDropdownStatus}
+							handleSearchBarDropdown={
+								this.handleSearchBarDropdown
+							}
+						/>
+					</Conditional>
+					<Conditional
+						if={
+							!isHelpPage &&
+							!isPostCovid19Page &&
+							!isSupplyPartnerPage
+						}
 					>
-						<Conditional if={!isSignedIn(fromJS(cookies))}>
-							<GoogleOneTapSignin />
-						</Conditional>
-						<Conditional if={!(pageLoaded && hsidReady)}>
-							<PageLoader shouldOverlay={!hsidReady} />
-						</Conditional>
-						<Notifications key='notifications' />
-						<Conditional if={pageLoaded}>
-							<CommonHeader
-								currentPage={currentPage}
+						<LiveChat />
+					</Conditional>
+					<StickyBanner location={location} />
+					<Conditional if={showComponent && pageLoaded}>
+						<div
+							key='content-main'
+							className={
+								PlatformUtils.isDesktop()
+									? headerClassDesktop
+									: headerClassMobile
+							}
+							ref={this.selfRef}
+						>
+							<Component
+								{...pageProps}
+								deviceType={deviceType}
 								setFetchNearbyCities={() =>
 									this.setFetchNearbyCities()
 								}
@@ -515,100 +553,63 @@ class AppElements extends App {
 									this.handleSearchBarDropdown
 								}
 							/>
-						</Conditional>
-						<Conditional
-							if={
-								!isHelpPage &&
-								!isPostCovid19Page &&
-								!isSupplyPartnerPage
-							}
-						>
-							<LiveChat />
-						</Conditional>
-						<StickyBanner location={location} />
-						<Conditional if={showComponent && pageLoaded}>
-							<div
-								key='content-main'
-								className={
-									PlatformUtils.isDesktop()
-										? headerClassDesktop
-										: headerClassMobile
-								}
-								ref={this.selfRef}
-							>
-								<Component
-									{...pageProps}
-									deviceType={deviceType}
-									setFetchNearbyCities={() =>
-										this.setFetchNearbyCities()
-									}
-									searchBarDropdownStatus={
-										searchBarDropdownStatus
-									}
-									handleSearchBarDropdown={
-										this.handleSearchBarDropdown
-									}
-								/>
-							</div>
-						</Conditional>
-						<Conditional if={!showComponent && serverStatusCode}>
-							<Error
-								statusCode={serverStatusCode}
-								location={location}
-								query={location.query}
-							/>
-						</Conditional>
-						<Conditional if={!isBiLinkGeneratorPage}>
-							<TimeUrgencyPopup
-								showTimerPopUp={showTimerPopUp}
-								setShowTimerPopUp={this.setShowTimerPopUp}
+						</div>
+					</Conditional>
+					<Conditional if={!showComponent && serverStatusCode}>
+						<Error
+							statusCode={serverStatusCode}
+							location={location}
+							query={location.query}
+						/>
+					</Conditional>
+					<Conditional if={!isBiLinkGeneratorPage}>
+						<TimeUrgencyPopup
+							showTimerPopUp={showTimerPopUp}
+							setShowTimerPopUp={this.setShowTimerPopUp}
+							location={location}
+							currentPage={currentPage}
+						/>
+					</Conditional>
+					<FacebookSDK key='fb-sdk' />
+
+					<HasOffers key='has-offers' />
+					<Conditional if={pageLoaded}>
+						<WhyHeadoutStrip key='whyHeadoutStrip' />
+						<Conditional if={this.shouldShowBreadcrumbs()}>
+							<BreadCrumbs
+								params={query}
 								location={location}
 								currentPage={currentPage}
 							/>
 						</Conditional>
-						<FacebookSDK key='fb-sdk' />
+						<Footer />
+					</Conditional>
+					<SmartLook cookies={fromJS(cookies)} />
 
-						<HasOffers key='has-offers' />
-						<Conditional if={pageLoaded}>
-							<WhyHeadoutStrip key='whyHeadoutStrip' />
-							<Conditional if={this.shouldShowBreadcrumbs()}>
-								<BreadCrumbs
-									params={query}
-									location={location}
-									currentPage={currentPage}
-								/>
-							</Conditional>
-							<Footer />
-						</Conditional>
-						<SmartLook cookies={fromJS(cookies)} />
-
-						<ServiceWorker key='service-worker' />
-						<Conditional if={!isBiLinkGeneratorPage}>
-							<TimeUrgencyBanner
-								callback={() =>
-									this.setPaddingForMainContainer()
+					<ServiceWorker key='service-worker' />
+					<Conditional if={!isBiLinkGeneratorPage}>
+						<TimeUrgencyBanner
+							callback={() => this.setPaddingForMainContainer()}
+							setShowTimerPopUp={this.setShowTimerPopUp}
+							location={location}
+							currentPage={currentPage}
+						/>
+					</Conditional>
+					<LoginModal location={location} />
+					<DiscountedFuturesModal />
+					<SafetyDetailsModal />
+					<AlgoliaSearchContext.Consumer>
+						{algoliaSearchIndexes => (
+							<CloseByCities
+								{...algoliaSearchIndexes}
+								fetchNearbyCities={
+									fetchNearbyCities ||
+									currentPage === PAGE_TYPE.CITIES ||
+									currentPage === PAGE_TYPE.SEARCH_LIST
 								}
-								setShowTimerPopUp={this.setShowTimerPopUp}
-								location={location}
-								currentPage={currentPage}
 							/>
-						</Conditional>
-						<LoginModal location={location} />
-						<DiscountedFuturesModal />
-						<SafetyDetailsModal />
-						<AlgoliaSearchContext.Consumer>
-							{algoliaSearchIndexes => (
-								<CloseByCities
-									{...algoliaSearchIndexes}
-									fetchNearbyCities={
-										fetchNearbyCities ||
-										currentPage === PAGE_TYPE.CITIES ||
-										currentPage === PAGE_TYPE.SEARCH_LIST
-									}
-								/>
-							)}
-						</AlgoliaSearchContext.Consumer>
-					</GoogleTranslate>
+						)}
+					</AlgoliaSearchContext.Consumer>
 				</AlgoliaSearchContextProvider>
 				<Conditional if={typeof window !== 'undefined'}>
 					<HeadoutSessionIdSetterComponent />
@@ -803,6 +804,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	);
 
 	return {
+		lang,
 		pageProps: transformedPageProps,
 		cookies,
 		currentPage: getCurrentPage(store.getState()),

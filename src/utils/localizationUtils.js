@@ -1,6 +1,5 @@
 import moment from 'moment';
 import defaultsDeep from 'lodash/defaultsDeep';
-//NOTE: Need to import locale here
 import 'moment/locale/fr';
 import 'moment/locale/es';
 import 'moment/locale/de';
@@ -12,11 +11,10 @@ import 'moment/locale/ko';
 import 'moment/locale/zh-cn';
 import 'moment/locale/zh-tw';
 import { COOKIE } from 'Constants/constants';
-
 import { EN } from 'Static/labels/english';
 
 export const initGlobalLocale = ({ lang, cookies }) => {
-	let localeCode = lang || cookies.get(COOKIE.CONTENT_LANG);
+	let localeCode = lang || cookies[COOKIE.CONTENT_LANG];
 	if (!localeCode) {
 		return;
 	}
