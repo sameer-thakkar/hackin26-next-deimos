@@ -14,6 +14,7 @@ import { fetchStore } from 'Reducers/fetch';
 import { gtm } from 'Reducers/gtm';
 import { userGeoLocation } from 'Reducers/userGeoLocation';
 import { wishlistStore } from 'Reducers/wishlist';
+import { slotsStore } from 'Reducers/slots';
 
 export const createRootReducer = injectedReducers =>
 	combineReducers({ ...injectedReducers });
@@ -33,6 +34,7 @@ export const configureStore = preloadedState => {
 		gtm,
 		userGeoLocation,
 		wishlistStore,
+		slotsStore,
 	}; // Initial Reducers
 	if (isServer()) {
 		const store = createStore(

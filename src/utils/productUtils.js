@@ -11,6 +11,7 @@ import {
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
 	TOUR_TYPE,
 	VARIABLE_DESCRIPTORS,
+	SUFFIX_PRODUCT_NAME,
 } from 'Constants/constants';
 import { formatPrice, getFirstOccurringDate, htmlToString } from './gen';
 import {
@@ -31,6 +32,7 @@ import {
 	getSEOLanguageLabel,
 	getWebPathString,
 } from './urlUtils';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 export const getCashbackAmount = product => {
 	const { listingPrice } = product;
@@ -1019,4 +1021,17 @@ export const getSavingsString = (savings, cashback) => {
 
 export const getProductIdFromLocation = location => {
 	return location.query.id;
+};
+
+export const getSuffixNameFromTag = (allTags = []) => {
+	const suffixProductTagObj = allTags.filter(tag =>
+		tag.includes(SUFFIX_PRODUCT_NAME),
+	);
+	let suffixProductTag;
+	if (suffixProductTagObj && suffixProductTagObj.size > 0) {
+		suffixProductTag = suffixProductTagObj.get('0').match(/^SFX-(.*)$/)[1];
+	}
+	return suffixProductTag
+		? ` - ${capitalizeFirstLetter(suffixProductTag)}`
+		: '';
 };

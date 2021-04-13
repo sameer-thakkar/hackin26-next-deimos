@@ -6,6 +6,7 @@ import ProductPageDescriptors from './productPageDescriptors';
 import WishlistModal from './wishlistModal';
 import WishlistHeart from './wishlistHeart';
 import { getApiString } from 'Utils/urlUtils';
+import { getSuffixNameFromTag } from 'Utils/productUtils';
 
 const ProductOverview = ({
 	product,
@@ -19,6 +20,7 @@ const ProductOverview = ({
 		categoriesFromRoot,
 		name,
 		reviewsDetails,
+		allTags,
 		city: { code: cityCode, displayName },
 	} = product;
 	const { lang } = params;
@@ -36,11 +38,12 @@ const ProductOverview = ({
 
 	const className = disableTranslate ? 'notranslate' : '';
 	const { reviewsCount, ratingsCount, averageRating } = reviewsDetails;
+	const suffixProductName = getSuffixNameFromTag(allTags);
 	return (
 		<div className={`product-overview-wrapper-v2 ${className}`}>
 			<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
 			<div className='product-name-wrapper'>
-				<h1 className='product-name'>{name}</h1>
+				<h1 className='product-name'>{`${name}${suffixProductName}`}</h1>
 				<WishlistHeart productId={id} strokeSymbolId='grey-stroke' />
 			</div>
 			{ratingsCount > 0 ? (
