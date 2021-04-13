@@ -2150,6 +2150,12 @@ export const EN = {
 				ANSWER:
 					'Tickets are free for children under 3 years of age, however, you need to select infant tickets for them while booking.',
 			},
+			CAN_BE_USED_BY_ANOTHER: {
+				QUESTION:
+					'Can someone else use the ticket booked under my name?',
+				ANSWER:
+					'The tickets cannot be used by anyone else. If you are booking for another person kinly mention their name and other details while booking.',
+			},
 		},
 	},
 	CANCELLATION_INSURANCE_SECTION: {

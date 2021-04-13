@@ -740,23 +740,36 @@ const getQNAs = (lang, strings) => {
 			cancellationPolicy,
 			bookingFee,
 			isInfoRequiredForAllPax,
+			showTicketsForChildrenQuestion = true,
 		}) => [
 			commonQuestions.cancellation(cancellationPolicy),
 			commonQuestions.bookingFee(bookingFee),
 
-			{
-				qid: QIDS.COMMON.TICKETS_CHILDREN,
-				question: PHILLIP_ISLAND_NATURE_PARK.TICKETS_CHILDREN.QUESTION,
-				answer: PHILLIP_ISLAND_NATURE_PARK.TICKETS_CHILDREN.ANSWER,
-			},
+			// TODO: highly specific, refactor this
+			showTicketsForChildrenQuestion
+				? {
+						qid: QIDS.COMMON.TICKETS_CHILDREN,
+						question:
+							PHILLIP_ISLAND_NATURE_PARK.TICKETS_CHILDREN
+								.QUESTION,
+						answer:
+							PHILLIP_ISLAND_NATURE_PARK.TICKETS_CHILDREN.ANSWER,
+				  }
+				: null,
+
 			{
 				qid: QIDS.COMMON.EXPERIENCE_DURATION,
 				question:
 					PHILLIP_ISLAND_NATURE_PARK.EXPERIENCE_DURATION.QUESTION,
 				answer: PHILLIP_ISLAND_NATURE_PARK.EXPERIENCE_DURATION.ANSWER,
 			},
-
-			commonQuestions.canTicketBeUsedByAnotherPerson(),
+			{
+				qid: QIDS.COMMON.CAN_BE_USED_BY_ANOTHER,
+				question:
+					PHILLIP_ISLAND_NATURE_PARK.CAN_BE_USED_BY_ANOTHER.QUESTION,
+				answer:
+					PHILLIP_ISLAND_NATURE_PARK.CAN_BE_USED_BY_ANOTHER.ANSWER,
+			},
 			commonQuestions.unableToSelectMoreTickets,
 
 			commonQuestions.bookingForMultiple(isInfoRequiredForAllPax),
@@ -882,6 +895,7 @@ const getFaqsById = (
 			isFixedDuration,
 			experienceDuration,
 			isInfoRequiredForAllPax,
+			showTicketsForChildrenQuestion, // TODO: refactor
 		} = checkoutPageData;
 
 		if (dubaiSafariPark.includes(id)) {
@@ -957,6 +971,7 @@ const getFaqsById = (
 				cancellationPolicy,
 				bookingFee,
 				isInfoRequiredForAllPax,
+				showTicketsForChildrenQuestion,
 			});
 		}
 		return defaultQuestions.checkoutPage({ ...checkoutPageData });
