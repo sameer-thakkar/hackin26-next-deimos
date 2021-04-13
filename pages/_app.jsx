@@ -197,6 +197,13 @@ class AppElements extends App {
 			store.dispatch(setSandboxID({ hsid }));
 			this.setCustomDimension(state);
 		}
+		const { location } = this.props;
+		const isBookingPage = doesCurrentRouteIncludeString('/book/', location);
+		if (!isBookingPage)
+			getABTestingVariant(
+				EXPERIMENT_NAMES.PRODUCT_CARD_EXPERIMENT,
+				fromJS({ [COOKIE.SANDBOX_ID]: hsid }),
+			);
 		this.setState({ hsidReady: true });
 	}
 
@@ -207,7 +214,7 @@ class AppElements extends App {
 		const cookieHSID = cookies[COOKIE.SANDBOX_ID];
 		if (cookieHSID) {
 			store.dispatch(setSandboxID({ hsid: cookieHSID }));
-			this.setState({ hsidReady: true });
+			this.onHSIDReady({ hsid: cookieHSID });
 		}
 		this.setState({ pageLoaded: true });
 		Router.events.on('routeChangeStart', () => {
@@ -332,10 +339,6 @@ class AppElements extends App {
 		} = this.props;
 		const { lang, id } = query;
 		const cookies = isServerfromEnvUtils() ? serverCookies : Cookies.get();
-		getABTestingVariant(
-			EXPERIMENT_NAMES.PRODUCT_CARD_EXPERIMENT,
-			fromJS(cookies),
-		);
 		setCustomDimensions({
 			platform: PlatformUtils.isDesktop()
 				? ANALYTICS_PLATFORM.DESKTOP
