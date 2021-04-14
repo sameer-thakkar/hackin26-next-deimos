@@ -57,13 +57,14 @@ export const fetchProductList = ({
 };
 
 export const fetchProductListByTag = ({
-	 cityCode,
-	 params,
-	 nextPageUrl = null,
-	 limit = 24,
-	 useSeatmapPrices = false,
-	 lang = 'en',
-	 req,
+	tag,
+	cityCode,
+	params,
+	nextPageUrl = null,
+	limit = 24,
+	useSeatmapPrices = false,
+	lang = 'en',
+	req,
 }) => (dispatch, getState) => {
 	const currencyCode = getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currencyCode);
@@ -74,8 +75,8 @@ export const fetchProductListByTag = ({
 	const url = nextPageUrl
 		? `${getApiCDNBaseUrl({ state: getState() })}${nextPageUrl}`
 		: `${getApiCDNBaseUrl({
-			state: getState(),
-		})}/api/v5/tour-group/list-by/city/${cityCode}?${params}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${discountedFuturesParams}${unavailableTours}`;
+				state: getState(),
+		  })}/api/v5/tour-group/list-by/tag/${tag}?${params}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${discountedFuturesParams}${unavailableTours}`;
 	if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 
 	dispatch(requestProductList({ cityCode, params }));
@@ -100,4 +101,3 @@ export const fetchProductListByTag = ({
 			notify.showNetworkError(err);
 		});
 };
-

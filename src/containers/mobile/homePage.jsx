@@ -92,8 +92,8 @@ class HomePage extends React.Component {
 			citiesMap,
 			categoryIds,
 			categoryMap,
-			bestSellerProductIds,
 			helmetFunctions,
+			headoutPicksProductIds,
 		} = this.props;
 		if (!citiesMap) return <PageLoader />;
 		return (
@@ -141,7 +141,7 @@ class HomePage extends React.Component {
 						<LH2>{strings.CTP_CFP_HEADOUT_PICKS.title}</LH2>
 					</Heading>
 					<ProductCardGrid
-						productIds={bestSellerProductIds}
+						productIds={headoutPicksProductIds}
 						showCityName={false}
 						showMoreText={strings.CMN_SEE_ALL}
 						showMoreLink={`${

@@ -3,6 +3,7 @@ import {
 	BANNER_NON_CITY_KEY,
 	CARD_BIN_LENGTH,
 	DIGITAL_EXPERIENCE_CITY_CODE,
+	GLOBAL_CITY_CODE,
 } from 'Constants/constants';
 import { ProfileType } from 'Models/user';
 
@@ -371,6 +372,15 @@ export const getProductIdListFromState = (state, sortType) => {
 			);
 		});
 	return trendingProductIdsFromAllCities;
+};
+
+export const getProductIdListFromTag = (state, tag) => {
+	return state.getIn([
+		'productList',
+		GLOBAL_CITY_CODE,
+		`sort-type=${tag}`,
+		'productIdList',
+	]);
 };
 
 export const getSelectedDate = (state, id) => {

@@ -61,7 +61,7 @@ class HomePage extends React.Component {
 		const {
 			host,
 			inTransition,
-			bestSellerProductIds,
+			headoutPicksProductIds,
 			categoryIds,
 			cookies,
 			location,
@@ -131,7 +131,7 @@ class HomePage extends React.Component {
 						/>
 					</FeedSectionHeader>
 					<ProductCardList
-						productIds={bestSellerProductIds}
+						productIds={headoutPicksProductIds}
 						showCityName
 						className='home-page'
 						listNameInAnalytics='Headout Picks'

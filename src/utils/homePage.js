@@ -7,19 +7,22 @@ import {
 	getDiscoverableCityCodes,
 	getHost,
 	getProductIdListFromState,
+	getProductIdListFromTag,
 	getUser,
 } from './stateUtils';
 import { getBaseUrl, getSEOLanguageLabel } from './urlUtils';
 import {
 	BANNER_NON_CITY_KEY,
 	BANNERS_PLATFORM,
+	GLOBAL_CITY_CODE,
+	GLOBAL_HEADOUT_PICKS_TAG,
 	PAGE_TYPE,
 	SEO_INDEXABLE_LANGUAGE_CODES,
 	SORT_TYPE,
 } from 'Constants/constants';
 import { changePage } from 'Actions/page';
 import { fetchSuperCategoriesAll } from 'Thunks/category';
-import { fetchProductList } from 'Thunks/productList';
+import { fetchProductListByTag } from 'Thunks/productList';
 import { fetchBanners } from 'Thunks/banner';
 import PlatformUtils from './platformUtils';
 import { trackPageView } from './analytics';
@@ -72,6 +75,10 @@ export const mapStateToProps = (state, ownProps) => ({
 		state,
 		SORT_TYPE.POPULARITY,
 	),
+	headoutPicksProductIds: getProductIdListFromTag(
+		state,
+		GLOBAL_HEADOUT_PICKS_TAG,
+	),
 	paramLang: ownProps.params && ownProps.params.lang,
 });
 
@@ -79,49 +86,6 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 	onMountDispatch() {
 		dispatch(changePage(PAGE_TYPE.HOME));
 		dispatch(fetchSuperCategoriesAll({ lang: ownProps.params.lang }));
-		// TODO: Shouldn't he hardcoded. Moreover the api call should be combined.
-		dispatch(
-			fetchProductList({
-				cityCode: 'DUBAI',
-				params: `sort-type=${SORT_TYPE.POPULARITY}`,
-				lang: ownProps.params.lang,
-			}),
-		);
-		dispatch(
-			fetchProductList({
-				cityCode: 'PARIS',
-				params: `sort-type=${SORT_TYPE.POPULARITY}`,
-				lang: ownProps.params.lang,
-			}),
-		);
-		dispatch(
-			fetchProductList({
-				cityCode: 'NEW_YORK',
-				params: `sort-type=${SORT_TYPE.POPULARITY}`,
-				lang: ownProps.params.lang,
-			}),
-		);
-		dispatch(
-			fetchProductList({
-				cityCode: 'DUBAI',
-				params: `sort-type=${SORT_TYPE.TRENDING}`,
-				lang: ownProps.params.lang,
-			}),
-		);
-		dispatch(
-			fetchProductList({
-				cityCode: 'PARIS',
-				params: `sort-type=${SORT_TYPE.TRENDING}`,
-				lang: ownProps.params.lang,
-			}),
-		);
-		dispatch(
-			fetchProductList({
-				cityCode: 'NEW_YORK',
-				params: `sort-type=${SORT_TYPE.TRENDING}`,
-				lang: ownProps.params.lang,
-			}),
-		);
 		dispatch(
 			fetchBanners({
 				cityCode: BANNER_NON_CITY_KEY,
@@ -130,6 +94,14 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 						? BANNERS_PLATFORM.DESKTOP
 						: BANNERS_PLATFORM.MOBILE
 				}`,
+			}),
+		);
+		dispatch(
+			fetchProductListByTag({
+				cityCode: GLOBAL_CITY_CODE,
+				params: `sort-type=${GLOBAL_HEADOUT_PICKS_TAG}`,
+				lang: ownProps.params.lang,
+				tag: GLOBAL_HEADOUT_PICKS_TAG,
 			}),
 		);
 	},

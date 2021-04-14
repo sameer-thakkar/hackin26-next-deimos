@@ -1662,6 +1662,9 @@ export const FAQ_POI_IDS = {
 	phillipIslandNaturePark: ['13942', '14496'],
 };
 
+
+export const GLOBAL_CITY_CODE = 'GLOBAL';
+export const GLOBAL_HEADOUT_PICKS_TAG = 'GLOBAL-HEADOUT-PICKS';
 // tgids for which "Free tickets for children" question should be hidden
 export const HIDDEN_TGIDS_TICKETS_CHILDREN = [
 	'14187',
@@ -1670,6 +1673,7 @@ export const HIDDEN_TGIDS_TICKETS_CHILDREN = [
 	'14190',
 	'14392',
 ];
+
 
 export const CANCELLATION_INSURANCE_TOUR_TAG_PREFIX =
 	'CANCELLATION-INSURANCE-TOUR-ID-';

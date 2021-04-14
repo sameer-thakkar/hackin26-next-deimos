@@ -28,7 +28,7 @@ import { redirectTo } from 'Utils/redirectUtils';
 /* Redux Store/Thunks */
 import { fetchCities } from 'Thunks/city';
 import { fetchSuperCategoriesAll } from 'Thunks/category';
-import { fetchProductList } from 'Thunks/productList';
+import { fetchProductList, fetchProductListByTag } from 'Thunks/productList';
 import { fetchBanners } from 'Thunks/banner';
 import { banners } from 'Reducers/banner';
 import { productList } from 'Reducers/productList';
@@ -41,6 +41,8 @@ import { strings } from 'Constants/strings';
 import {
 	BANNER_NON_CITY_KEY,
 	BANNERS_PLATFORM,
+	GLOBAL_CITY_CODE,
+	GLOBAL_HEADOUT_PICKS_TAG,
 	SORT_TYPE,
 } from 'Constants/constants';
 
@@ -89,51 +91,12 @@ HomePage.getInitialProps = async ({
 	await store.dispatch(fetchCities());
 	await store.dispatch(fetchSuperCategoriesAll({ lang }));
 	await store.dispatch(
-		fetchProductList({
-			cityCode: 'DUBAI',
-			params: `sort-type=${SORT_TYPE.POPULARITY}`,
+		fetchProductListByTag({
+			cityCode: GLOBAL_CITY_CODE,
+			params: `sort-type=${GLOBAL_HEADOUT_PICKS_TAG}`,
 			lang,
 			req,
-		}),
-	);
-	await store.dispatch(
-		fetchProductList({
-			cityCode: 'PARIS',
-			params: `sort-type=${SORT_TYPE.POPULARITY}`,
-			lang,
-			req,
-		}),
-	);
-	await store.dispatch(
-		fetchProductList({
-			cityCode: 'NEW_YORK',
-			params: `sort-type=${SORT_TYPE.POPULARITY}`,
-			lang,
-			req,
-		}),
-	);
-	await store.dispatch(
-		fetchProductList({
-			cityCode: 'DUBAI',
-			params: `sort-type=${SORT_TYPE.TRENDING}`,
-			lang,
-			req,
-		}),
-	);
-	await store.dispatch(
-		fetchProductList({
-			cityCode: 'PARIS',
-			params: `sort-type=${SORT_TYPE.TRENDING}`,
-			lang,
-			req,
-		}),
-	);
-	await store.dispatch(
-		fetchProductList({
-			cityCode: 'NEW_YORK',
-			params: `sort-type=${SORT_TYPE.TRENDING}`,
-			lang,
-			req,
+			tag: GLOBAL_HEADOUT_PICKS_TAG,
 		}),
 	);
 	await store.dispatch(
