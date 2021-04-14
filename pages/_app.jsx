@@ -623,6 +623,9 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const { query, store, req, res, pathname, asPath } = ctx;
 	const isServer = !!req;
 	const userAgent = req ? req.headers['user-agent'] : navigator.userAgent;
+	const isUABot = req
+		? req.headers['x-bot'] === 'true'
+		: PlatformUtils.isBot(userAgent);
 	const cookies = req ? cookie.get(ctx) : cookie.get();
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const cookieLang = cookies[COOKIE.CONTENT_LANG];
@@ -813,7 +816,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		serverStatusCode,
 		host: getHost(store.getState()),
 		localizedStrings,
-		isBot: PlatformUtils.isBot(userAgent),
+		isBot: isUABot,
 	};
 };
 
