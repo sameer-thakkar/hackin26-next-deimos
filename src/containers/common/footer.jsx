@@ -12,6 +12,7 @@ import {
 	BLOG_LINK,
 	COMPANY_BLOG_LINK,
 	HUB_LINK,
+	JOIN_HEADOUT_LINK,
 	POWERED_BY_HEADOUT,
 	SP_SUPPORT_LINK,
 	TOP_PERFORMING_CITIES,
@@ -261,6 +262,13 @@ const FooterElements = props => {
 					</div>
 
 					<div>
+						<Link href={JOIN_HEADOUT_LINK} prefetch={false}>
+							<a rel='noreferrer noopener' target='_blank'>
+								{strings.FT_JOIN_HEADOUT}
+							</a>
+						</Link>
+					</div>
+					<div>
 						<Link href={HUB_LINK} prefetch={false}>
 							<a rel='noreferrer noopener' target='_blank'>
 								{strings.FT_HUB}
@@ -271,13 +279,6 @@ const FooterElements = props => {
 						<Link href={AFFILIATES_PORTAL_LINK} prefetch={false}>
 							<a rel='noreferrer noopener' target='_blank'>
 								{strings.FT_AFFILIATES_PORTAL}
-							</a>
-						</Link>
-					</div>
-					<div>
-						<Link href={SP_SUPPORT_LINK} prefetch={false}>
-							<a rel='noreferrer noopener' target='_blank'>
-								{strings.FT_SP_SUPPORT}
 							</a>
 						</Link>
 					</div>
