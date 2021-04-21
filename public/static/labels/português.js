@@ -1718,7 +1718,9 @@ export const PT = {
 					INSTANT:
 						'Sua reserva é confirmada imediatamente e enviada ao seu e-mail em seguida. Caso não encontre a confirmação, verifique a pasta de spam. ',
 					NON_INSTANT:
-						'Você receberá um e-mail de confirmação imediatamente. Seus ingressos serão enviados por e-mail nos próximos 30 minutos a 2 horas, dependendo da experiência reservada.',
+						'Você receberá uma confirmação imediata de sua reserva por e-mail. Os ingressos serão enviados, porém, dentro de 2 horas. Embora o envio dos ingressos para esta experiência ainda não seja imediato, estamos trabalhando para isso.',
+					HOURS_24_TO_48:
+						'Você receberá seu e-mail de confirmação de pagamento imediatamente. Os ingressos serão enviados, porém, dentro de 24 a 48 horas. Embora o envio dos ingressos para esta experiência ainda não seja imediato, estamos trabalhando para isso.',
 				},
 			},
 
@@ -1799,9 +1801,9 @@ export const PT = {
 			},
 			TICKETS_DIFFERENCE: {
 				QUESTION:
-					"Qual é a diferença entre 'Ingressos de Entrada', 'Pacote Safari Journey e 'Pacote com Shows'?",
+					'Qual é a diferença entre os 4 pacotes oferecidos para o Dubai Safari Park?',
 				ANSWER:
-					"A opção Pacote Safari Journey inclui um passeio de ônibus adicional de 45 minutos. As opções 'Ingressos de Entrada + Shows' e 'Pacote Safari Journey + Shows' incluem assentos reservados para os espetáculos.",
+					"O pacote 'Ingresso de Entrada' inclui a entrada em 3 aldeias diferentes, Kids Farm e Wadi. O pacote 'Safari Journey' inclui adicionalmente uma viagem de 45 minutos de ônibus e o pacote 'Ingresso de Entrada + Shows' inclui adicionalmente assentos reservados para os shows ao vivo. O último pacote 'Safari Journey + Shows' inclui todos os itens anteriores. ",
 			},
 			PERSONAL_CARS: {
 				QUESTION:
@@ -1956,6 +1958,42 @@ export const PT = {
 					'E se chover? Poderei reagendar ou obter um reembolso, apesar do cancelamento restrito?',
 				ANSWER:
 					'Se o local for fechado devido à chuva, providenciaremos um reembolso total. Se o local estiver funcionando, seguiremos a política de cancelamento.',
+			},
+
+			PHILLIP_ISLAND_NATURE_PARK: {
+				OPERATIONAL_HOURS: {
+					QUESTION:
+						'¿Cuál es el horario de funcionamiento del recinto?',
+					ANSWER:
+						'Haz clic {0} para ver el calendario de horarios de llegada de los pingüinos con los horarios estimados de llegada de los pingüinos a lo largo del año.', // {0} -> here
+				},
+				ARRIVAL_BEFORE_EXP: {
+					QUESTION:
+						'¿De cuánto tiempo disponemos antes de la experiencia para llegar al recinto?',
+					ANSWER: [
+						'La hora de llegada depende del tipo de entrada adquirida:',
+						'Entrada General Viewing- Debes planear llegar al menos 1 hora antes de la hora de llegada de los pingüinos.',
+						'Entrada Penguins Plus- Debes planear llegar al menos 1 hora antes de la hora de llegada de los pingüinos.',
+						'Underground Viewing- Debes planear llegar al menos 30 minutos antes de la hora de llegada de los pingüinos.',
+						'Visita guiada con guardas- Todas las visitas tienen una hora de salida específica, por favor, comprueba tu entrada.',
+					],
+				},
+				EXPERIENCE_DURATION: {
+					QUESTION: '¿Cuánto dura mi experiencia?',
+					ANSWER:
+						'La duración oficial del desfile de pingüinos es de 50 minutos.',
+				},
+				TICKETS_CHILDREN: {
+					QUESTION: '¿Las entradas son gratuitas para los niños?',
+					ANSWER:
+						'Las entradas son gratuitas para los niños menores de 3 años, pero hay que seleccionar entradas infantiles para ellos al hacer la reserva.',
+				},
+				CAN_BE_USED_BY_ANOTHER: {
+					QUESTION:
+						'É possível outra pessoa usar o ingresso reservado em meu nome?',
+					ANSWER:
+						'Os ingressos não podem ser utilizadas por outra pessoa. Se estiver reservando para alguém, insira o nome da pessoa e outros detalhes como participante principal durante a reserva.',
+				},
 			},
 		},
 	},

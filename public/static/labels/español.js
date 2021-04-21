@@ -1755,7 +1755,9 @@ export const ES = {
 					INSTANT:
 						'Tu reserva se confirmará instantáneamente y la tendrás en tu bandeja de entrada en un abrir y cerrar de ojos. Comprueba la bandeja de correo no deseado por si acaso.',
 					NON_INSTANT:
-						'Recibirás la confirmación por correo electrónico instantáneamente. Te enviaremos las entradas entre 30 minutos y 2 horas después, dependiendo de la experiencia que hayas reservado.',
+						'Recibirás una confirmación de tu reserva por correo electrónico al instante. Las entradas se enviarán en un plazo de 2 horas sin falta. La entrega de entradas para esta experiencia todavía no es inmediata, pero estamos trabajando para mejorarlo.',
+					HOURS_24_TO_48:
+						'Recibirás el correo electrónico de confirmación del pago instantáneamente. Las entradas se enviarán en un plazo de 24 a 48 horas sin falta. La entrega de entradas para esta experiencia todavía no es inmediata, pero estamos trabajando para mejorarlo.',
 				},
 			},
 			BOOKING_POLICY: {
@@ -1833,9 +1835,9 @@ export const ES = {
 			},
 			TICKETS_DIFFERENCE: {
 				QUESTION:
-					'¿Cuál es la diferencia entre las opciones de "Entradas", "Paquete de viaje Safari" y "Espectáculo en vivo"?',
+					'¿Cuál es la diferencia entre los 4 paquetes ofertados para el parque Safari de Dubai?',
 				ANSWER:
-					'El "Paquete de viaje Safari" solo incluye 45 minutos adicionales de trayecto en autobús. Los paquetes de "Entradas + Espectáculo en vivo" y "Paquete de viaje Safari + Espectáculo en vivo" incluyen la reserva de asientos.',
+					"El paquete 'Admission' incluye la entrada a 3 pueblos diferentes, la granja infantil y el Wadi. El paquete 'Admission + Bus safari' también incluye un viaje en bus de 45 minutos y el paquete 'Admission + Live show' incluye además asientos reservados para el espectáculo en vivo. El paquete 'Admission + Bus safari + Live show' incluye todo lo anterior. ",
 			},
 			PERSONAL_CARS: {
 				QUESTION:
@@ -1992,7 +1994,43 @@ export const ES = {
 					'Si el recinto cierra por la lluvia, te devolveremos el importe íntegro. Si está operativo, nos atendremos a la política de cancelación.',
 			},
 		},
+
+		PHILLIP_ISLAND_NATURE_PARK: {
+			OPERATIONAL_HOURS: {
+				QUESTION: '¿Cuál es el horario de funcionamiento del recinto?',
+				ANSWER:
+					'Haz clic {0} para ver el calendario de horarios de llegada de los pingüinos con los horarios estimados de llegada de los pingüinos a lo largo del año.', // {0} -> here
+			},
+			ARRIVAL_BEFORE_EXP: {
+				QUESTION:
+					'¿De cuánto tiempo disponemos antes de la experiencia para llegar al recinto?',
+				ANSWER: [
+					'La hora de llegada depende del tipo de entrada adquirida:',
+					'Entrada General Viewing- Debes planear llegar al menos 1 hora antes de la hora de llegada de los pingüinos.',
+					'Entrada Penguins Plus- Debes planear llegar al menos 1 hora antes de la hora de llegada de los pingüinos.',
+					'Underground Viewing- Debes planear llegar al menos 30 minutos antes de la hora de llegada de los pingüinos.',
+					'Visita guiada con guardas- Todas las visitas tienen una hora de salida específica, por favor, comprueba tu entrada.',
+				],
+			},
+			EXPERIENCE_DURATION: {
+				QUESTION: '¿Cuánto dura mi experiencia?',
+				ANSWER:
+					'La duración oficial del desfile de pingüinos es de 50 minutos.',
+			},
+			TICKETS_CHILDREN: {
+				QUESTION: '¿Las entradas son gratuitas para los niños?',
+				ANSWER:
+					'Las entradas son gratuitas para los niños menores de 3 años, pero hay que seleccionar entradas infantiles para ellos al hacer la reserva.',
+			},
+			CAN_BE_USED_BY_ANOTHER: {
+				QUESTION:
+					'¿Puede otra persona utilizar la entrada reservada a mi nombre?',
+				ANSWER:
+					'Estas entradas no pueden ser utilizadas por otra persona. Si has reservado para alguien más, te pedimos por favor que especifiques su nombre y datos al hacer la reserva.',
+			},
+		},
 	},
+
 	CANCELLATION_INSURANCE_SECTION: {
 		HEADING:
 			'Escoge cancelación gratuita para obtener un reembolso completo hasta las {0} del {1} {2} {3}',

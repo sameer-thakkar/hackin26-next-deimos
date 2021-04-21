@@ -15,6 +15,7 @@ import {
 	getAnalyticsFlowType,
 	getBookingFlowRoute,
 	getBookingFlowUrl,
+	getConfirmationType,
 	getExperiencePolicyInfo,
 	getOperationalHours,
 	isSingleDateProduct as isSingleDateProductFromBookingFlowUtils,
@@ -245,9 +246,7 @@ class SelectScreen extends React.Component {
 		if (!pricing) return <PageLoader />;
 
 		const { cancellation, validity } = product;
-		const isInstantlyConfirmable =
-			product.getIn(['descriptors', 0, 'code']) ===
-			DESCRIPTORS.INSTANT_CONFIRMATION;
+		const confirmationType = getConfirmationType(id, product);
 
 		const {
 			isStrictBookingPolicy,
@@ -336,7 +335,7 @@ class SelectScreen extends React.Component {
 									formatTime(operationalHours.endTime),
 							  )
 							: null,
-						isInstantlyConfirmable,
+						confirmationType,
 						isStrictBookingPolicy,
 						amendableUntil,
 					}}

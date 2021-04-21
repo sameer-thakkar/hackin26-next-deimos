@@ -1,5 +1,5 @@
 import { openChat } from 'Utils/chatUtils';
-import { FAQ_POI_IDS } from 'Constants/constants';
+import { FAQ_POI_IDS, FAQS_CONFIRMATION_TYPE } from 'Constants/constants';
 
 const QIDS = {
 	COMMON: {
@@ -122,13 +122,31 @@ const getQNAs = (lang, strings) => {
 			return { qid, question, answer: cancellationPolicy };
 		},
 
-		confirmationWhen: isInstantlyConfirmable => ({
-			qid: QIDS.COMMON.CONFIRMATION_WHEN,
-			question: COMMON.CONFIRMATION_WHEN.QUESTION,
-			answer: isInstantlyConfirmable
-				? COMMON.CONFIRMATION_WHEN.ANSWER.INSTANT
-				: COMMON.CONFIRMATION_WHEN.ANSWER.NON_INSTANT,
-		}),
+		confirmationWhen: confirmationType => {
+			const {
+				INSTANT,
+				NON_INSTANT,
+				HOURS_24_TO_48,
+			} = FAQS_CONFIRMATION_TYPE;
+
+			const qid = QIDS.COMMON.CONFIRMATION_WHEN;
+			const question = COMMON.CONFIRMATION_WHEN.QUESTION;
+			let answer;
+			switch (confirmationType) {
+				case INSTANT:
+					answer = COMMON.CONFIRMATION_WHEN.ANSWER.INSTANT;
+					break;
+				case NON_INSTANT:
+					answer = COMMON.CONFIRMATION_WHEN.ANSWER.NON_INSTANT;
+					break;
+				case HOURS_24_TO_48:
+					answer = COMMON.CONFIRMATION_WHEN.ANSWER.HOURS_24_TO_48;
+					break;
+				default:
+					break;
+			}
+			return { qid, question, answer };
+		},
 
 		changesPolicy: (isStrictBookingPolicy, amendableUntil) => {
 			if (isStrictBookingPolicy === null) {
@@ -231,14 +249,14 @@ const getQNAs = (lang, strings) => {
 	const defaultQuestions = {
 		selectionPage: ({
 			cancellationPolicy,
-			isInstantlyConfirmable,
+			confirmationType,
 			isStrictBookingPolicy,
 			amendableUntil = null,
 			operationalHours,
 		}) => [
 			commonQuestions.cancellation(cancellationPolicy),
 
-			commonQuestions.confirmationWhen(isInstantlyConfirmable),
+			commonQuestions.confirmationWhen(confirmationType),
 
 			commonQuestions.changesPolicy(
 				isStrictBookingPolicy,
@@ -345,9 +363,9 @@ const getQNAs = (lang, strings) => {
 	};
 
 	const vaticanAndSistineQuestions = {
-		selectionPage: (cancellationPolicy, isInstantlyConfirmable) => [
+		selectionPage: (cancellationPolicy, confirmationType) => [
 			commonQuestions.cancellation(cancellationPolicy),
-			commonQuestions.confirmationWhen(isInstantlyConfirmable),
+			commonQuestions.confirmationWhen(confirmationType),
 			{
 				qid: QIDS.VATICAN_AND_CISTINE.DISABLED,
 				question: VATICAN_AND_CISTINE.DISABLED.QUESTION,
@@ -391,9 +409,9 @@ const getQNAs = (lang, strings) => {
 	};
 
 	const dubaiFrameQuestions = {
-		selectionPage: (cancellationPolicy, isInstantlyConfirmable) => [
+		selectionPage: (cancellationPolicy, confirmationType) => [
 			commonQuestions.cancellation(cancellationPolicy),
-			commonQuestions.confirmationWhen(isInstantlyConfirmable),
+			commonQuestions.confirmationWhen(confirmationType),
 			{
 				qid: QIDS.DUBAI_FRAME.VALIDITY,
 				question: DUBAI_FRAME.VALIDITY.QUESTION,
@@ -591,12 +609,12 @@ const getQNAs = (lang, strings) => {
 	const gardenGlowQuestions = {
 		selectionPage: (
 			cancellationPolicy,
-			isInstantlyConfirmable,
+			confirmationType,
 			isStrictBookingPolicy,
 			amendableUntil = null,
 		) => [
 			commonQuestions.cancellation(cancellationPolicy),
-			commonQuestions.confirmationWhen(isInstantlyConfirmable),
+			commonQuestions.confirmationWhen(confirmationType),
 			{
 				qid: QIDS.GARDEN_GLOW.VALIDITY,
 				question: GARDEN_GLOW.VALIDITY.QUESTION,
@@ -687,15 +705,13 @@ const getQNAs = (lang, strings) => {
 	const phillipIslandNatureParkQuestions = {
 		selectionPage: ({
 			cancellationPolicy,
+			confirmationType,
 			isStrictBookingPolicy,
 			amendableUntil = null,
 		}) => [
 			commonQuestions.cancellation(cancellationPolicy),
-			{
-				qid: QIDS.COMMON.CONFIRMATION_WHEN,
-				question: COMMON.CONFIRMATION_WHEN.QUESTION,
-				answer: COMMON.CONFIRMATION_WHEN.ANSWER.HOURS_24_TO_48,
-			},
+
+			commonQuestions.confirmationWhen(confirmationType),
 
 			commonQuestions.changesPolicy(
 				isStrictBookingPolicy,
@@ -745,7 +761,6 @@ const getQNAs = (lang, strings) => {
 			commonQuestions.cancellation(cancellationPolicy),
 			commonQuestions.bookingFee(bookingFee),
 
-			// TODO: highly specific, refactor this
 			showTicketsForChildrenQuestion
 				? {
 						qid: QIDS.COMMON.TICKETS_CHILDREN,
@@ -825,7 +840,7 @@ const getFaqsById = (
 	if (selectionPageData) {
 		const {
 			cancellationPolicy,
-			isInstantlyConfirmable,
+			confirmationType,
 			isStrictBookingPolicy,
 			amendableUntil,
 		} = selectionPageData;
@@ -836,13 +851,13 @@ const getFaqsById = (
 		if (vaticanAndSistine.includes(id)) {
 			return vaticanAndSistineQuestions.selectionPage(
 				cancellationPolicy,
-				isInstantlyConfirmable,
+				confirmationType,
 			);
 		}
 		if (dubaiFrame.includes(id)) {
 			return dubaiFrameQuestions.selectionPage(
 				cancellationPolicy,
-				isInstantlyConfirmable,
+				confirmationType,
 			);
 		}
 		if (burj.includes(id)) {
@@ -865,7 +880,7 @@ const getFaqsById = (
 		if (gardenGlow.includes(id)) {
 			return gardenGlowQuestions.selectionPage(
 				cancellationPolicy,
-				isInstantlyConfirmable,
+				confirmationType,
 				isStrictBookingPolicy,
 				amendableUntil,
 			);
@@ -880,6 +895,7 @@ const getFaqsById = (
 		if (phillipIslandNaturePark.includes(id)) {
 			return phillipIslandNatureParkQuestions.selectionPage({
 				cancellationPolicy,
+				confirmationType,
 				isStrictBookingPolicy,
 				amendableUntil,
 			});
@@ -895,7 +911,6 @@ const getFaqsById = (
 			isFixedDuration,
 			experienceDuration,
 			isInfoRequiredForAllPax,
-			showTicketsForChildrenQuestion, // TODO: refactor
 		} = checkoutPageData;
 
 		if (dubaiSafariPark.includes(id)) {
@@ -971,7 +986,7 @@ const getFaqsById = (
 				cancellationPolicy,
 				bookingFee,
 				isInfoRequiredForAllPax,
-				showTicketsForChildrenQuestion,
+				showTicketsForChildrenQuestion: id !== '13942',
 			});
 		}
 		return defaultQuestions.checkoutPage({ ...checkoutPageData });

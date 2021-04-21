@@ -34,6 +34,10 @@ import {
 	QUERY_PARAM_WHITELIST,
 	SECONDS_IN_HOURS,
 	HIDDEN_TGIDS_TICKETS_CHILDREN,
+	CONFIRMATION_24_TO_48_TGIDS,
+	FAQS_CONFIRMATION_TYPE,
+	DESCRIPTORS,
+	SHOW_TGIDS_TICKETS_CHILDREN,
 } from 'Constants/constants';
 import fetch from 'Utils/fetchWrapper';
 import {
@@ -1191,9 +1195,24 @@ export const isInfoRequiredForAllPax = booking => {
 export const getMinAgeForTickets = (id, finalProfilePersons) => {
 	if (HIDDEN_TGIDS_TICKETS_CHILDREN.includes(id)) return null;
 
+	if (Object.keys(SHOW_TGIDS_TICKETS_CHILDREN).includes(id))
+		return SHOW_TGIDS_TICKETS_CHILDREN[id];
+
 	const isChildTypeAvailable = finalProfilePersons.find(
 		person => person.get('type') === 'CHILD',
 	);
 
 	return isChildTypeAvailable ? isChildTypeAvailable.get('ageFrom') : null;
+};
+
+export const getConfirmationType = (id, product) => {
+	const { INSTANT, NON_INSTANT, HOURS_24_TO_48 } = FAQS_CONFIRMATION_TYPE;
+
+	if (CONFIRMATION_24_TO_48_TGIDS.includes(id)) {
+		return HOURS_24_TO_48;
+	}
+	return product.getIn(['descriptors', 0, 'code']) ===
+		DESCRIPTORS.INSTANT_CONFIRMATION
+		? INSTANT
+		: NON_INSTANT;
 };

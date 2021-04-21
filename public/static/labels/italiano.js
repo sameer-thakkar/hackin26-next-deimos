@@ -1765,7 +1765,9 @@ export const IT = {
 					INSTANT:
 						"La tua prenotazione è confermata istantaneamente e inviata alla tua casella di posta elettronica in un batter d'occhio. Controlla la cartella dello spam per assicurarti che non sia finita lì. ",
 					NON_INSTANT:
-						"Riceverai la tua email di conferma istantaneamente. I tuoi biglietti effettivi saranno consegnati nella tua casella di posta elettronica in un intervallo di tempo tra i 30 minuti e le 2 ore, a seconda dell'esperienza prenotata.",
+						"Riceverai una conferma della tua prenotazione via e-mail immediatamente. I biglietti saranno inviati entro 2 ore dall'acquisto. Anche se la consegna dei biglietti per questa esperienza non è ancora istantanea, ci stiamo lavorando.",
+					HOURS_24_TO_48:
+						"Riceverai l'e-mail di conferma del pagamento istantaneamente. I biglietti ti saranno inviati entro 24-48 ore. Anche se la consegna dei biglietti per questa esperienza non è ancora istantanea, stiamo lavorando per migliorare ulteriormente i tempi di consegna.",
 				},
 			},
 			BOOKING_POLICY: {
@@ -1843,9 +1845,9 @@ export const IT = {
 			},
 			TICKETS_DIFFERENCE: {
 				QUESTION:
-					"Qual è la differenza tra 'Biglietti d'ingresso', il pacchetto 'Safari Journey' e il pacchetto 'Spettacoli dal vivo'?",
+					'Qual è la differenza tra i 4 pacchetti offerti per il Dubai Safari Park?',
 				ANSWER:
-					"Il pacchetto turistico 'Safari Journey' offre solo 45 minuti di viaggio in pullman come aggiunta al biglietto base. Il pacchetto 'Biglietti d'ingresso + Spettacoli dal vivo' e il pacchetto 'Safari Journey + Spettacoli dal vivo' includono dei posti a sedere riservati.",
+					"Il pacchetto 'Ammissione' include l'ingresso a 3 diversi villaggi, la fattoria dei bambini e Wadi. Il pacchetto 'Ammissione + Safari in bus' include un viaggio aggiuntivo in autobus di 45 minuti. Il pacchetto 'Ammissione + Show dal vivo' include anche i posti riservati per lo spettacolo dal vivo. L'ultimo pacchetto 'Ammissione + Bus safari + Spettacolo dal vivo' include tutte le attività già menzionate. ",
 			},
 			PERSONAL_CARS: {
 				QUESTION:
@@ -1994,6 +1996,42 @@ export const IT = {
 					'E se piove? Sarò in grado di riprogrammare o ottenere un rimborso nonostante la rigorosa polizza cancellazione?',
 				ANSWER:
 					'Se il locale è chiuso a causa della pioggia, forniremo un rimborso completo. Se il locale è operativo, rispetteremo la politica di cancellazione.',
+			},
+
+			PHILLIP_ISLAND_NATURE_PARK: {
+				OPERATIONAL_HOURS: {
+					QUESTION:
+						"Quali sono gli orari di esercizio dell'esperienza?",
+					ANSWER:
+						"Clicca {0} per vedere il calendario con le previsioni degli orari di arrivo dei pinguini durante tutto l'anno.", // {0} -> here
+				},
+				ARRIVAL_BEFORE_EXP: {
+					QUESTION:
+						" Con quanto anticipo dobbiamo presentarci alla sede dell'esperienza?",
+					ANSWER: [
+						"L'orario di arrivo dipende dal tipo di biglietto acquistato:",
+						"Biglietto generale per assistere alla parata - devi pianificare di farti trovare in loco almeno 1 ora prima dell'orario di arrivo dei pinguini.",
+						"Penguins Plus - devi pianificare di farti trovare in loco almeno 1 ora prima dell'orario di arrivo dei pinguini.",
+						"Osservazione dai sotterranei - devi pianificare di farti trovare in loco almeno 30 minuti prima dell'orario di arrivo dei pinguini.",
+						'Visita guidata con i ranger - tutti i tour impongono un orario di partenza specifico, ti preghiamo di controllare attentamente i tuoi biglietti.',
+					],
+				},
+				EXPERIENCE_DURATION: {
+					QUESTION: 'Qual è la durata della mia esperienza?',
+					ANSWER:
+						'Il tempo di osservazione ufficiale della parata dei pinguini è di 50 minuti.',
+				},
+				TICKETS_CHILDREN: {
+					QUESTION: 'I biglietti per i bambini sono gratuiti?',
+					ANSWER:
+						'I biglietti sono gratuiti per i bambini sotto i 3 anni di età, tuttavia, è necessario selezionare i biglietti per bambini durante la prenotazione.',
+				},
+				CAN_BE_USED_BY_ANOTHER: {
+					QUESTION:
+						'Può qualcun altro utilizzare il biglietto prenotato a mio nome?',
+					ANSWER:
+						'Les billets sont nominatifs et ne peuvent pas être utilisés par un tiers. Si vous réservez pour une autre personne, veuillez mentionner son nom et ses coordonnées lors de la réservation.',
+				},
 			},
 		},
 	},

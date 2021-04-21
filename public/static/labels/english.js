@@ -1860,9 +1860,9 @@ export const EN = {
 					INSTANT:
 						'Your booking is confirmed instantly and sent to your inbox in a jiffy. Do check the spam folder just in case. ',
 					NON_INSTANT:
-						"You'll receive your confirmation email instantaneously. Your actual tickets will be delivered in your inbox in no more than 30 minutes to 2 hours depending on the experience booked.",
+						"You'll get a confirmation of your reservation over email instantly. The tickets will be sent within 2 hours without fail. While the ticket delivery for this experience isn't immediate just yet, we are working on it.",
 					HOURS_24_TO_48:
-						"You'll recieve your payment confirmation email instantaneously. The tickets will be sent within 24 to 48 hours without fail. While the ticket delivery for this experience isn't immediate just yet, we are working on it.",
+						"You'll receive your payment confirmation email instantaneously. The tickets will be sent within 24 to 48 hours without fail. While the ticket delivery for this experience isn't immediate just yet, we are working on it.",
 				},
 			},
 
@@ -1952,9 +1952,9 @@ export const EN = {
 
 			TICKETS_DIFFERENCE: {
 				QUESTION:
-					"What is the diffence between 'Admission tickets', 'Safari journey package' and the 'Live show' packages?",
+					'What is the diffence between the 4 packages offered for Dubai Safari park?',
 				ANSWER:
-					"The 'Safari journey package' only has an additional 45 minutes bus ride included in it. The 'Admission tickets + Live shows' and 'Safari journey pacakge + Live shows' have reserved seats included in them respectively.",
+					"The 'Admission' package includes entry to 3 different villages, kids farm and Wadi. The 'Admission + Bus safari' package additionally includes a 45 minutes bus journey and the 'Admission + Live show' package additionally includes reserved seats for the live show. The last package 'Admission + Bus safari + Live show' includes all of the above. ",
 			},
 
 			PERSONAL_CARS: {
@@ -2155,7 +2155,7 @@ export const EN = {
 				QUESTION:
 					'Can someone else use the ticket booked under my name?',
 				ANSWER:
-					'The tickets cannot be used by anyone else. If you are booking for another person kinly mention their name and other details while booking.',
+					'The tickets cannot be used by anyone else. If you are booking for another person kindly mention their name and other details while booking.',
 			},
 		},
 	},

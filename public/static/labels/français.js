@@ -1766,7 +1766,9 @@ export const FR = {
 					INSTANT:
 						'Votre réservation est confirmée immédiatement et envoyée dans votre boîte de réception en un rien de temps. Vérifiez votre courrier indésirable au cas où. ',
 					NON_INSTANT:
-						"Vous recevrez votre e-mail de confirmation immédiatement. Vos billets vous seront envoyés dans votre boîte de réception dans un délai maximum de 30 minutes à 2 heures selon l'expérience réservée.",
+						'Vous recevrez immédiatement une confirmation de votre réservation par e-mail. Les billets seront envoyés dans un délai de 2 heures maximum. Bien que ce ne soit pas encore le cas, nous mettons tout en œuvre pour que les billets de cette expérience vous soient envoyés rapidement.',
+					HOURS_24_TO_48:
+						"Vous recevrez immédiatement l'e-mail de confirmation de votre paiement. Les billets seront envoyés dans un délai de 24 à 48 heures maximum. Bien que ce ne soit pas encore le cas, nous mettons tout en œuvre pour que les billets de cette expérience vous soient envoyés rapidemen..",
 				},
 			},
 
@@ -1857,9 +1859,9 @@ export const FR = {
 
 			TICKETS_DIFFERENCE: {
 				QUESTION:
-					"Quelle est la différence entre les « Billets d'entrée », les « Forfaits Safari » et les « Forfaits spectacle » ?",
+					'Quelle est la différence entre les quatre forfaits proposés pour le Dubai Safari Park ?',
 				ANSWER:
-					"      Le « Forfait Safari » prévoit uniquement un trajet supplémentaire de 45 minutes en bus. Les formules « Billets d'entrée + spectacles » et « Forfait Safari + spectacles » comprennent chacun des sièges réservés.",
+					"Le forfait « Entrée » comprend l'accès à trois villages différents, à la ferme pour enfants et à l'espace Wadi. Le forfait « Entrée + Bus Safari » comprend en plus un trajet en bus de 45 minutes et le forfait « Entrée + spectacles » comprend en plus des sièges réservés pour le spectacle. Le dernier forfait « Entrée + spectacles + Bus Safari » comprend tous les éléments mentionnés ci-dessus. ",
 			},
 
 			PERSONAL_CARS: {
@@ -2031,6 +2033,42 @@ export const FR = {
 					"Que faire en cas de pluie ? Pourrai-je reporter ou obtenir un remboursement malgré une politique d'annulation stricte ?",
 				ANSWER:
 					"Si le lieu est fermé en raison de la pluie, nous vous rembourserons intégralement. Si le lieu est ouvert, nous nous conformons à la politique d'annulation.",
+			},
+		},
+
+		PHILLIP_ISLAND_NATURE_PARK: {
+			OPERATIONAL_HOURS: {
+				QUESTION:
+					"Quelles sont les heures d'ouverture de l'attraction ?",
+				ANSWER:
+					"Cliquez {0} pour voir les horaires prévus des passages des pingouins tout au long de l'année.", // {0} -> here
+			},
+			ARRIVAL_BEFORE_EXP: {
+				QUESTION:
+					" Combien de temps faut-il prévoir avant l'expérience pour se rendre sur place ?",
+				ANSWER: [
+					"L'heure d'arrivée dépend du type de billet acheté :",
+					"Billets General Viewing : Vous devez prévoir d'arriver au moins une heure avant le début du passage des pingouins.",
+					"Billets Penguins Plus : Vous devez prévoir d'arriver au moins une heure avant le début du passage des pingouins.",
+					"Billets Underground Viewing : Vous devez prévoir d'arriver 30 minutes avant le début du passage des pingouins.",
+					'Visite guidée avec ranger : Toutes les visites ont une heure de départ spécifique, veuillez vérifier vos billets.',
+				],
+			},
+			EXPERIENCE_DURATION: {
+				QUESTION: 'Combien de temps dure mon expérience ?',
+				ANSWER:
+					'La durée officielle de la parade des pingouins est de 50 minutes.',
+			},
+			TICKETS_CHILDREN: {
+				QUESTION: 'Les billets sont-ils gratuits pour les enfants ?',
+				ANSWER:
+					'Les billets sont gratuits pour les enfants de moins de 3 ans, mais vous devez sélectionner des billets pour enfants en bas âge lors de la réservation.',
+			},
+			CAN_BE_USED_BY_ANOTHER: {
+				QUESTION:
+					'Une autre personne peut-elle utiliser le billet réservé à mon nom ?',
+				ANSWER:
+					'Les billets sont nominatifs et ne peuvent pas être utilisés par un tiers. Si vous réservez pour une autre personne, veuillez mentionner son nom et ses coordonnées lors de la réservation.',
 			},
 		},
 	},

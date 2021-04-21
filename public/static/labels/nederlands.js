@@ -1812,7 +1812,9 @@ export const NL = {
 					INSTANT:
 						'Je boeking wordt onmiddellijk bevestigd en in een oogwenk naar je inbox gestuurd. Controleer voor de zekerheid je spam. ',
 					NON_INSTANT:
-						'Je ontvangt direct je bevestigingsmail. De tickets zelf worden binnen 30 minuten tot 2 uur in je inbox bezorgd, afhankelijk van de geboekte ervaring.',
+						'Je krijgt direct een bevestiging van je boeking per email. De tickets worden uiterlijk binnen 2 uur verzonden. Hoewel de tickets voor deze ervaring dus nog niet onmiddellijk kunnen worden verzonden, werken we eraan dit te verbeteren.',
+					HOURS_24_TO_48:
+						'Je ontvangt direct een bevestigingsmail van je betaling. De tickets worden binnen 24 tot 48 uur verzonden. Hoewel de tickets voor deze ervaring dus nog niet onmiddellijk kunnen worden verzonden, werken we eraan dit te verbeteren.',
 				},
 			},
 
@@ -1902,9 +1904,9 @@ export const NL = {
 
 			TICKETS_DIFFERENCE: {
 				QUESTION:
-					"Wat is het verschil tussen 'Toegangstickets', het 'Safari reispakket' en het 'Live show pakket'?",
+					'Wat is het verschil tussen de 4 aangeboden pakketten voor het Dubai Safari Park?',
 				ANSWER:
-					"Bij het 'Safari reispakket' is alleen een extra busrit van 45 minuten inbegrepen. Bij de 'Toegangstickets + live shows' en het 'Safari reispakket + Live shows' zijn gereserveerde zitplaatsen inbegrepen.",
+					'Het standaardticket geeft toegang tot drie verschillende dorpen, de kinderboerderij en het wadi-gebied. Het safaripakket is inclusief een extra safaririt van 45 minuten met de bus. Het standaardticket + live show omvat zowel de toegang als een zitplaatsreservering voor de live show. Het safaripakket + live show combineert al het bovenstaande.',
 			},
 
 			PERSONAL_CARS: {
@@ -2072,6 +2074,41 @@ export const NL = {
 					'Wat als het regent? Kan ik mijn ticket verplaatsen of mijn geld terugkrijgen ondanks strikte annuleringsvoorwaarden?',
 				ANSWER:
 					'Als de locatie gesloten is vanwege regen, zullen we een volledige terugbetaling doen. Als de locatie operationeel is, gelden de reguliere annuleringsvoorwaarden.',
+			},
+		},
+
+		PHILLIP_ISLAND_NATURE_PARK: {
+			OPERATIONAL_HOURS: {
+				QUESTION: 'Wat zijn de openingstijden van deze locatie?',
+				ANSWER:
+					'Klik {0} om de kalender met de aankomsttijd van de pinguïns te zien voor de geschatte aankomsttijden van de pinguïns gedurende het hele jaar.', // {0} -> here
+			},
+			ARRIVAL_BEFORE_EXP: {
+				QUESTION:
+					'Hoeveel tijd voor de start van de ervaring moeten we bij de locatie aanwezig zijn?',
+				ANSWER: [
+					'Je aankomsttijd hangt af van het type ticket dat je hebt gekozen:',
+					'Ticket voor algemene bezichtiging - Je moet ten minste 1 uur voor de aankomst van de pinguïns aanwezig zijn.',
+					'Pinguïns Plus ticket - Je moet ten minste 1 uur voor de aankomst van de pinguïns aanwezig zijn.',
+					'Ticket voor ondergrondse bezichtiging - Je moet 30 minuten voor de aankomst van de pinguïns aanwezig zijn.',
+					'Ticket met tour door ranger - Alle tours hebben een specifieke vertrektijd, gelieve je tickets te controleren.',
+				],
+			},
+			EXPERIENCE_DURATION: {
+				QUESTION: 'Hoe lang duurt deze ervaring?',
+				ANSWER:
+					'De officiële kijktijd van de pinguïn parade is 50 minuten',
+			},
+			TICKETS_CHILDREN: {
+				QUESTION: 'Zijn tickets gratis voor kinderen?',
+				ANSWER:
+					'Tickets zijn gratis voor kinderen jonger dan 3 jaar, maar je moet bij het reserveren wel kindertickets voor hen selecteren.',
+			},
+			CAN_BE_USED_BY_ANOTHER: {
+				QUESTION:
+					'Kan iemand anders een ticket gebruiken dat op mijn naam is geboekt?',
+				ANSWER:
+					'De tickets kunnen niet door een andere persoon worden gebruikt. Als je tickets boekt voor een andere persoon, vul dan diens naam en gegevens in bij het boeken.',
 			},
 		},
 	},

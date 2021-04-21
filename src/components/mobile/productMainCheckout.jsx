@@ -439,7 +439,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 							isInfoRequiredForAllPax: isInfoRequiredForAllPax(
 								booking,
 							),
-							showTicketsForChildrenQuestion: id !== '13942', // TODO: highly specific, refactor this
 						}}
 					/>
 

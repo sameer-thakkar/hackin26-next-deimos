@@ -1,11 +1,10 @@
-// import { useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import { TextBlock } from '@headout/aer';
 
 import Accordion from 'Components/common/covid19Travel/accordion';
-import withCookies from 'HOC/withCookies';
 
 import { getProduct } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
@@ -15,7 +14,6 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-import { useRouter } from 'next/router';
 
 const H2 = styled.h2`
 	font-family: ${fonts.GRAPHIK};
@@ -95,6 +93,7 @@ const SelectionAndCheckoutFaqs = ({
 		selectionPageData,
 		checkoutPageData,
 	);
+
 	return (
 		<FaqWrapper id='booking-flow-faqs'>
 			<div>

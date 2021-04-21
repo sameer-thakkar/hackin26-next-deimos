@@ -1663,10 +1663,7 @@ export const FAQ_POI_IDS = {
 	phillipIslandNaturePark: ['13942', '14496'],
 };
 
-
-export const GLOBAL_CITY_CODE = 'GLOBAL';
-export const GLOBAL_HEADOUT_PICKS_TAG = 'GLOBAL-HEADOUT-PICKS';
-// tgids for which "Free tickets for children" question should be hidden
+// Tgids for which "Free tickets for children" question should be hidden
 export const HIDDEN_TGIDS_TICKETS_CHILDREN = [
 	'14187',
 	'14188',
@@ -1675,6 +1672,34 @@ export const HIDDEN_TGIDS_TICKETS_CHILDREN = [
 	'14392',
 ];
 
+// Explicitly show "Free tickets for children" question | { id : age } mapping
+export const SHOW_TGIDS_TICKETS_CHILDREN = {
+	'14342': 15,
+	'14344': 15,
+	'14345': 15,
+};
+
+// Booking Flow FAQS - TGIDs for which he "When will I receive my booking confirmation?" will be 24 to 48 hours
+export const CONFIRMATION_24_TO_48_TGIDS = [
+	'10511',
+	'10513',
+	'10551',
+	'13722',
+	'13802',
+	'13823',
+	'13924',
+	'13942',
+	'14496',
+];
+
+export const FAQS_CONFIRMATION_TYPE = {
+	INSTANT: 'INSTANT',
+	NON_INSTANT: 'NON_INSTANT',
+	HOURS_24_TO_48: 'HOURS_24_TO_48',
+};
+
+export const GLOBAL_CITY_CODE = 'GLOBAL';
+export const GLOBAL_HEADOUT_PICKS_TAG = 'GLOBAL-HEADOUT-PICKS';
 
 export const CANCELLATION_INSURANCE_TOUR_TAG_PREFIX =
 	'CANCELLATION-INSURANCE-TOUR-ID-';

@@ -13,6 +13,7 @@ import {
 } from 'Utils/stateUtils';
 import {
 	getAnalyticsFlowType,
+	getConfirmationType,
 	getExperiencePolicyInfo,
 	getOperationalHours,
 	isFlexiTourInfo,
@@ -33,11 +34,7 @@ import VariantWrapper from './variantWrapper';
 import TimeListWrapper from './timeList';
 import CheckoutHeader from './headerBookingFlow';
 import { strings } from 'Constants/strings';
-import {
-	INFORMATION_BANNER_TYPE,
-	PAGE_TYPE,
-	DESCRIPTORS,
-} from 'Constants/constants';
+import { INFORMATION_BANNER_TYPE, PAGE_TYPE } from 'Constants/constants';
 import InformationalBanner from 'Components/common/informationalBanner';
 import Conditional from 'Components/common/conditional';
 import PageLoader from 'Components/common/pageLoader';
@@ -111,9 +108,7 @@ class SelectScreen extends React.Component {
 		if (pricing && product) {
 			const { inventoryStructure, tourMap } = pricing;
 			const { cancellation } = product;
-			const isInstantlyConfirmable =
-				product.getIn(['descriptors', 0, 'code']) ===
-				DESCRIPTORS.INSTANT_CONFIRMATION;
+			const confirmationType = getConfirmationType(id, product);
 			const isSingleTime = isSingleTimeProduct(inventoryStructure);
 			const isSingleDate = isSingleDateProduct(inventoryStructure);
 			const isSingleVariant = isSingleVariantProduct(inventoryStructure);
@@ -199,7 +194,7 @@ class SelectScreen extends React.Component {
 										formatTime(operationalHours.endTime),
 								  )
 								: null,
-							isInstantlyConfirmable,
+							confirmationType,
 							isStrictBookingPolicy,
 							amendableUntil,
 						}}
