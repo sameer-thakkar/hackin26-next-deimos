@@ -2041,4 +2041,8 @@ export const FR = {
 			'Optez pour une annulation gratuite pour obtenir un remboursement complet',
 		CHECKBOX: 'Annulation flexible',
 	},
+	PAYMENT_METHOD: {
+		CARD: 'Carte de crédit ou de débit',
+		IDEAL_CHECKOUT: 'iDEAL',
+	},
 };

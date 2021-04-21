@@ -1966,4 +1966,8 @@ export const PT = {
 			'Escolha a opção cancelamento grátis para receber reembolso total',
 		CHECKBOX: 'Cancelamento flexível',
 	},
+	PAYMENT_METHOD: {
+		CARD: 'Cartão de crédito ou débito',
+		IDEAL_CHECKOUT: 'iDEAL',
+	},
 };

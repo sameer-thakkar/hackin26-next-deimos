@@ -2082,4 +2082,8 @@ export const NL = {
 			'Kies voor gratis annulering voor een volledige terugbetaling',
 		CHECKBOX: 'Flexibele annulering',
 	},
+	PAYMENT_METHOD: {
+		CARD: 'Creditcard of betaalpas',
+		IDEAL_CHECKOUT: 'iDEAL',
+	},
 };

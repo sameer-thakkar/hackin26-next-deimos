@@ -141,7 +141,12 @@ const redirects = [
 	},
 	{
 		source: '/vendor/onboarding/',
-		destination: '/supply-partner/onboarding',
+		destination: '/supply-partner/register',
+		permanent: true,
+	},
+	{
+		source: '/supply-partner/onboarding/',
+		destination: '/supply-partner/register',
 		permanent: true,
 	},
 	{

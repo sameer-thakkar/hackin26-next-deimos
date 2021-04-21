@@ -1118,4 +1118,8 @@ export const JA = {
 			'Get the Headout app to get tickets on your phone and access app-only deals. Talk about win-win.',
 	},
 	ALL_CATEGORIES: 'All Categories',
+	PAYMENT_METHOD: {
+		CARD: 'Credit or Debit Card',
+		IDEAL_CHECKOUT: 'iDEAL',
+	},
 };

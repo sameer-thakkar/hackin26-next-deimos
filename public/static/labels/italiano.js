@@ -2004,4 +2004,8 @@ export const IT = {
 			'Puoi richiedere una cancellazione gratuita per ottenere un rimborso completo.',
 		CHECKBOX: 'Cancellazione flessibile',
 	},
+	PAYMENT_METHOD: {
+		CARD: 'Carta di credito o di debito',
+		IDEAL_CHECKOUT: 'iDEAL',
+	},
 };

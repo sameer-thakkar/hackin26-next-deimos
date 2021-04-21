@@ -2165,4 +2165,8 @@ export const EN = {
 		HEADING_WITHOUT_DATE: 'Opt for free cancellation to get full refund',
 		CHECKBOX: 'Flexible Cancellation',
 	},
+	PAYMENT_METHOD: {
+		CARD: 'Credit or Debit Card',
+		IDEAL_CHECKOUT: 'iDEAL',
+	},
 };

@@ -1053,4 +1053,8 @@ export const ZH_HANT = {
 			' 現在下載Headout APP用手機即可購買票卷并享受APP特別優惠，獲取雙贏',
 	},
 	ALL_CATEGORIES: 'All Categories',
+	PAYMENT_METHOD: {
+		CARD: 'Credit or Debit Card',
+		IDEAL_CHECKOUT: 'iDEAL',
+	},
 };

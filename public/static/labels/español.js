@@ -2000,4 +2000,8 @@ export const ES = {
 			'Escoge cancelación gratuita para obtener un reembolso completo',
 		CHECKBOX: 'Cancelación flexible',
 	},
+	PAYMENT_METHOD: {
+		CARD: 'Tarjeta de crédito o débito',
+		IDEAL_CHECKOUT: 'iDEAL',
+	},
 };

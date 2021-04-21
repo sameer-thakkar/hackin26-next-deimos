@@ -2012,4 +2012,8 @@ export const DE = {
 			'Kostenlose Stornierung mit voller Rückerstattung möglich.',
 		CHECKBOX: 'Flexible Stornierung',
 	},
+	PAYMENT_METHOD: {
+		CARD: 'Kredit- oder Debitkarte',
+		IDEAL_CHECKOUT: 'iDEAL',
+	},
 };

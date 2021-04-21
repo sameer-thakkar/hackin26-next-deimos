@@ -19,6 +19,7 @@ import {
 	PAYMENT_METHOD_ICONS,
 } from 'Constants/constants';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
+import { strings } from 'Constants/strings';
 
 export const fetchPaymentToken = bookingRequest => {
 	const { paymentGatewayType } = bookingRequest;
@@ -136,14 +137,17 @@ export const getPaymentOptions = paymentMethodsInfo =>
 	paymentMethodsInfo?.map(({ paymentMethod, displayName }) => ({
 		value: paymentMethod,
 		label:
+			strings.PAYMENT_METHOD[paymentMethod] ||
 			displayName ||
 			capitalizeFirstLetter(String(paymentMethod).split('_').join(' ')),
 		Icon: PAYMENT_METHOD_ICONS[paymentMethod],
 	}));
 
 export const getPaymentMethodDisplayName = (paymentMethodsInfo, method) =>
+	strings.PAYMENT_METHOD[method] ||
 	paymentMethodsInfo?.find(({ paymentMethod }) => paymentMethod === method)
-		?.displayName;
+		?.displayName ||
+	capitalizeFirstLetter(String(method).split('_').join(' '));
 
 export const getCustomPaymentFieldLabel = (options, selectedOption) =>
 	options?.find(({ value }) => selectedOption === value)?.label || '';

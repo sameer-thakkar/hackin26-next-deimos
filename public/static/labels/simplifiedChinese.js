@@ -1101,4 +1101,8 @@ export const ZH_HANS = {
 			'现在下载Headout APP用手机即可购买票卷并享受APP专属优惠，获取双赢',
 	},
 	ALL_CATEGORIES: 'All Categories',
+	PAYMENT_METHOD: {
+		CARD: 'Credit or Debit Card',
+		IDEAL_CHECKOUT: 'iDEAL',
+	},
 };
