@@ -197,9 +197,8 @@ export const range = (start, end) => {
 	return new Array(e - s).fill(0).map((_, i) => i + s);
 };
 
-export const checkTimerBannerStrip = () => {
-	return document ? !!document.querySelector('.timer-banner') : false;
-};
+export const checkTimerBannerStrip = () =>
+	!!document?.querySelector('.timer-banner');
 
 export const isEven = n => {
 	return n === 0 || !!(n && !(n % 2));

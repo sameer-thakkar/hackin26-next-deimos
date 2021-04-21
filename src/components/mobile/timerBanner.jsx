@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Router from 'next/router';
 import moment from 'moment';
-import { makeTwoDigit } from 'Utils/gen';
+import { getNodeFromClassName, makeTwoDigit } from 'Utils/gen';
 import { getBannerInfo } from 'Utils/biLinkHelperUtils';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import {
@@ -23,7 +23,8 @@ class TimerBanner extends React.Component {
 		location: PropTypes.object,
 		city: PropTypes.object,
 		params: PropTypes.object,
-		callback: PropTypes.func,
+		pageNode: PropTypes.func,
+		headerNode: PropTypes.node,
 		setShowTimerPopUp: PropTypes.func,
 	};
 
@@ -41,7 +42,7 @@ class TimerBanner extends React.Component {
 	}
 
 	componentDidUpdate(prevProps) {
-		const { callback } = this.props;
+		const { callback, pageNode } = this.props;
 		const { onClose, isValid, platform } = this.props.bannerInfo;
 		// Don't want the banner if position is set to NONE or bannerInfo is invalid.
 		if (
@@ -57,7 +58,7 @@ class TimerBanner extends React.Component {
 		if (expiryTime && (!time || isNegativeTime)) {
 			return;
 		}
-		if (!showBanner) {
+		if (!showBanner && pageNode && getComputedStyle(pageNode)?.height) {
 			this.setState(
 				{
 					showBanner: true,
@@ -66,6 +67,9 @@ class TimerBanner extends React.Component {
 					callback();
 				},
 			);
+		}
+		if (showBanner && !(pageNode && getComputedStyle(pageNode)?.height)) {
+			this.setState({ showBanner: false });
 		}
 	}
 
@@ -152,7 +156,13 @@ class TimerBanner extends React.Component {
 			return null;
 		}
 		return (
-			<div className='timer-banner'>
+			<div
+				className={`timer-banner ${
+					getNodeFromClassName('booking-flow-header')
+						? 'booking-flow-banner'
+						: ''
+				}`}
+			>
 				<div className='sticky-banner-description-section'>
 					{title ? (
 						<div className='title'>
@@ -182,7 +192,11 @@ class TimerBanner extends React.Component {
 		}
 		return (
 			<div
-				className='timer-banner with-gradient'
+				className={`timer-banner with-gradient ${
+					getNodeFromClassName('booking-flow-header')
+						? 'booking-flow-banner'
+						: ''
+				}`}
 				onClick={this.handleTimeUrgencyBannerClose}
 			>
 				<div className='timer-description-section'>
@@ -291,11 +305,13 @@ class TimerBanner extends React.Component {
 	);
 
 	render() {
-		if (isServer() || this.shouldHideBanner() || !this.state.showBanner) {
+		const {
+			bannerInfo: { c: code, type, d: expiryTime },
+		} = this.props;
+		const { timeRemaining: time, showBanner } = this.state;
+		if (isServer() || this.shouldHideBanner() || !showBanner) {
 			return null;
 		}
-		const { c: code, type, d: expiryTime } = this.props.bannerInfo;
-		const { timeRemaining: time } = this.state;
 		const description =
 			(type === BANNER_TYPES.COUPON || !type) && code
 				? `${strings.formatString(

@@ -27,6 +27,7 @@ const TimeUrgencyBanner = ({
 	location,
 	city,
 	callback,
+	pageNode,
 	setShowTimerPopUp,
 	currentPage,
 	userGeoLocation,
@@ -75,6 +76,7 @@ const TimeUrgencyBanner = ({
 				location={location}
 				city={city}
 				callback={callback}
+				pageNode={pageNode}
 				currentPage={currentPage}
 				setShowTimerPopUp={setShowTimerPopUp}
 				bannerInfo={bannerInfoFromBiLink}

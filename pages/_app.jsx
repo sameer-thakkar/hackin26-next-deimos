@@ -395,16 +395,19 @@ class AppElements extends App {
 		}
 		const elem = this.selfRef.current;
 		const mobileHeaderHeight = getHeightForContainerInPixels(
-			getNodeFromClassName('mobile-header'),
+			getNodeFromClassName('mobile-header') ||
+				getNodeFromClassName('booking-flow-header'),
 		);
-		elem.style.paddingTop = `${
-			mobileHeaderHeight +
-			(checkTimerBannerStrip()
-				? getHeightForContainerInPixels(
-						getNodeFromClassName('timer-banner'),
-				  )
-				: 0)
-		}px`;
+		if (elem) {
+			elem.style.paddingTop = `${
+				mobileHeaderHeight +
+				(checkTimerBannerStrip()
+					? getHeightForContainerInPixels(
+							getNodeFromClassName('timer-banner'),
+					  )
+					: 0)
+			}px`;
+		}
 	};
 
 	shouldShowBreadcrumbs = () =>
@@ -590,6 +593,7 @@ class AppElements extends App {
 					<Conditional if={!isBiLinkGeneratorPage}>
 						<TimeUrgencyBanner
 							callback={() => this.setPaddingForMainContainer()}
+              pageNode={this.selfRef.current}
 							setShowTimerPopUp={this.setShowTimerPopUp}
 							location={location}
 							currentPage={currentPage}
