@@ -829,7 +829,7 @@ export const FR = {
 	FT_PRIVACY_POLICY: 'Politique de confidentialité',
 	FT_TERMS_USE: "Conditions d'utilisation",
 	FT_HUB: 'Hub pour partenaires',
-	FT_JOIN_HEADOUT: 'Join Headout',
+	FT_JOIN_HEADOUT: 'Rejoindre Headout',
 	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Fait avec ❤️ à travers le 🌎',
 	FT_ABOUT_US: 'Qui sommes-nous ?',
 	FT_BLOG: 'Blog de voyage',

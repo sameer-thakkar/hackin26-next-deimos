@@ -815,7 +815,7 @@ export const ES = {
 	FT_PRIVACY_POLICY: 'Políticas de Privacidad',
 	FT_TERMS_USE: 'Términos de Uso',
 	FT_HUB: 'Hub para socios proveedores',
-	FT_JOIN_HEADOUT: 'Join Headout',
+	FT_JOIN_HEADOUT: 'Regístrate en Headout',
 	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Hecho con ❤️ desde todo el 🌎',
 	FT_ABOUT_US: 'Conócenos',
 	FT_BLOG: 'Blog de viajes',
@@ -857,7 +857,7 @@ export const ES = {
 	CMN_BOOK: 'RESERVAR AHORA',
 	CMN_DETAILS: { view: 'Ver Detalles', hide: 'Ocultar Detalles' },
 	CMN_COPY_LINK: 'Copia este enlace',
-	CMN_PARTNERS: 'Colaboradores',
+	CMN_PARTNERS: 'Socios',
 	CMN_CONTACT: {
 		help: 'Ayuda',
 		text: 'Contacto',

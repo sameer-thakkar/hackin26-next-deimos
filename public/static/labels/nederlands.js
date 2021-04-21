@@ -829,7 +829,7 @@ export const NL = {
 	FT_PRIVACY_POLICY: 'Privacybeleid',
 	FT_TERMS_USE: 'Gebruikersvoorwaarden',
 	FT_HUB: 'Partner hub',
-	FT_JOIN_HEADOUT: 'Join Headout',
+	FT_JOIN_HEADOUT: 'Sluit je aan bij Headout',
 	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Met ❤️ gemaakt over de hele 🌎',
 	FT_ABOUT_US: 'Over ons',
 	FT_BLOG: 'Reisblog',

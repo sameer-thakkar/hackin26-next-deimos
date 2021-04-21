@@ -821,7 +821,7 @@ export const IT = {
 	FT_PRIVACY_POLICY: 'Informazioni sulla privacy',
 	FT_TERMS_USE: "Termini d'uso",
 	FT_HUB: 'Hub per i Partner',
-	FT_JOIN_HEADOUT: 'Join Headout',
+	FT_JOIN_HEADOUT: 'Diventa un Partner Headout',
 	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Creato con ❤️ in tutto il 🌎',
 	FT_ABOUT_US: 'Chi siamo',
 	FT_BLOG: 'Blog di viaggio',
