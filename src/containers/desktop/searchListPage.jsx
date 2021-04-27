@@ -173,7 +173,8 @@ class SearchListPageElements extends React.Component {
 							showMoreText={strings.SEARCH_LIST_PAGE.SHOW_MORE}
 							showShowMore={
 								productHits.size <
-								totalResults - totalUnavailableResults
+									totalResults - totalUnavailableResults &&
+								nextPageUrl
 							}
 							showMoreClickCallback={() => {
 								showMorePressed({

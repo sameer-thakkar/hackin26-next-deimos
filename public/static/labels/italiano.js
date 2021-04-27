@@ -1458,6 +1458,10 @@ export const IT = {
 			"Questa esperienza è stata certificata per seguire i migliori standard di sicurezza in accordo con le linee guida dell'OMS",
 		FLAG_TEXT: 'Massima Sicurezza',
 		MODAL: {
+			HEADING_PRODUCT:
+				"Questa è un'Esperienza Sicura verificata da Headout",
+			SUB_HEADING_PRODUCT:
+				"Headout ha certificato questa esperienza come sicura e conforme agli standard di sicurezza imposti dalle linee guida dell'OMS. Tutte le misure di sicurezza verificate sono elencate in questa sezione.",
 			HEADING: 'Le Esperienze Sicure di Headout',
 			SUB_HEADING:
 				"Headout sta lavorando con i nostri partner in tutto il mondo per implementare i migliori standard di sicurezza in accordo con le linee guida dell'OMS. Tutte le misure adottate sul campo sono state verificate: le puoi vedere elencate in questa sezione. È tempo di godersi di nuovo il mondo che ci circonda.",
@@ -1568,7 +1572,7 @@ export const IT = {
 					HEADING:
 						"L'ingresso senza nessun contatto fisico con altre persone annulla ogni tipo di rischio ",
 					DESCRIPTION:
-						'Siamo nel 2020 ed è nostra opinione che dovresti essere in grado di goderti la tua esperienza senza dover toccare nulla o nessuno. Le nostre misure di sciurezza hanno come obbiettivo proprio questo servizio.',
+						'Siamo nel 2021 ed è nostra opinione che dovresti essere in grado di goderti la tua esperienza senza dover toccare nulla o nessuno. Le nostre misure di sciurezza hanno come obbiettivo proprio questo servizio.',
 				},
 			},
 			BATCH_DESCRIPTION:

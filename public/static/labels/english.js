@@ -1649,7 +1649,7 @@ export const EN = {
 				SAFETY_CONTACTLESS: {
 					HEADING: 'Contactless entry with zero hassles ',
 					DESCRIPTION:
-						"It's 2020 and you should be able to enjoy your experience without having to touch anything or anyone. And you can.",
+						"It's 2021 and you should be able to enjoy your experience without having to touch anything or anyone. And you can.",
 				},
 			},
 			BATCH_DESCRIPTION:

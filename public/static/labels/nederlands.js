@@ -1611,7 +1611,7 @@ export const NL = {
 				SAFETY_CONTACTLESS: {
 					HEADING: 'Contactloze toegang zonder gedoe ',
 					DESCRIPTION:
-						'Het is 2020 en je zou van je ervaring moeten kunnen genieten zonder iets of iemand aan te raken. En dat kan!',
+						'Het is 2021 en je zou van je ervaring moeten kunnen genieten zonder iets of iemand aan te raken. En dat kan!',
 				},
 			},
 			BATCH_DESCRIPTION:

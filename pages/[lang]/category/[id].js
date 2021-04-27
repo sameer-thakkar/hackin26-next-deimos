@@ -86,8 +86,9 @@ const CategoryPage = props => {
 				recentlyViewedCategoryObj &&
 				!recentlyViewedCategoryObj.pageAsPath
 			) {
-				recentlyViewedCategoryObj.pageAsPath =
-					urlSlugs[lang ? lang.toUpperCase() : 'EN'];
+				recentlyViewedCategoryObj.pageAsPath = urlSlugs.get(
+					lang ? lang.toUpperCase() : 'EN',
+				);
 			}
 			saveEntitiesToLocalStorage({
 				key: RECENTLY_VIEWED_ENTITIES,
@@ -127,7 +128,6 @@ CategoryPage.getInitialProps = async ({
 			default: localizedStrings,
 		});
 	}
-
 	/* PrePush Server Functions */
 	if (categoryId) {
 		await store.dispatch(

@@ -1457,7 +1457,7 @@ export const FR = {
 		MOBILE_HEADING: 'Expériences classées sans risque par Headout',
 		GENERAL_DESCRIPTION: {
 			START: 'Headout a dressé une liste',
-			MID: "d'expériences sans risque",
+			MID: " d'expériences sans risque",
 			END:
 				". Toute expérience marquée de ce badge a été vérifiée et est conforme aux normes de sécurité et sanitaires selon les directives de l'OMS.",
 		},
@@ -1466,6 +1466,10 @@ export const FR = {
 			"Cette expérience a été vérifiée et respecte les normes de sécurité et sanitaires, conformément aux réglementations locales et à l'OMS",
 		FLAG_TEXT: 'sécurité renforcée',
 		MODAL: {
+			HEADING_PRODUCT:
+				'Cette expérience est certifiée conforme aux mesures sanitaires par Headout.',
+			SUB_HEADING_PRODUCT:
+				"Headout a veillé à ce que cette expérience soit conforme aux normes sanitaires et de sécurité les plus strictes, en accord avec les directives de l'OMS. Toutes les mesures prises sur place ont été vérifiées et sont affichées sur ce site.",
 			HEADING: 'Expériences classées sans risque par Headout',
 			SUB_HEADING:
 				"Headout collabore avec ses partenaires dans le monde entier pour appliquer les normes de sécurité et sanitaires conformément aux directives de l'OMS. Toutes les mesures prises sur le terrain ont été vérifiées et sont indiquées ici. Il est grand temps de profiter à nouveau du monde qui nous entoure.",
@@ -1563,7 +1567,7 @@ export const FR = {
 				SAFETY_CONTACTLESS: {
 					HEADING: 'Une entrée sans contact et sans tracas',
 					DESCRIPTION:
-						"Nous sommes en 2020 et vous devriez pouvoir profiter de votre expérience sans avoir à toucher quoi que ce soit ou qui que ce soit. Et c'est le cas.",
+						"Nous sommes en 2021 et vous devriez pouvoir profiter de votre expérience sans avoir à toucher quoi que ce soit ou qui que ce soit. Et c'est le cas.",
 				},
 			},
 			BATCH_DESCRIPTION:

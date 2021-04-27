@@ -1450,6 +1450,10 @@ export const ES = {
 			'Se ha verificado que esta experiencia cumple con los estándares de seguridad más estrictos, conforme a las regulaciones locales y de la OMS.',
 		FLAG_TEXT: 'Seguridad Verificada',
 		MODAL: {
+			HEADING_PRODUCT:
+				'Los estándares de seguridad de esta experiencia han sido verificados por Headout',
+			SUB_HEADING_PRODUCT:
+				'Headout ha garantizado y verificado que esta experiencia cumple con los estándares sanitarios y de seguridad conforme a las directrices de la OMS. Todas las medidas adoptadas durante esta experiencia han sido verificadas, ¡y aquí te las explicamos!',
 			HEADING: 'Experiencias Seguras en Headout',
 			SUB_HEADING:
 				'En Headout estamos trabajando de cerca con nuestros socios locales en todo el mundo para cumplir con los mejores estándares de seguridad, según las directrices de la OMS. Todas las medidas implementadas durante tu visita han sido verificadas y a continuación las podrás encontrar. Es hora de volver a disfrutar del mundo que nos rodea.',
@@ -1556,7 +1560,7 @@ export const ES = {
 					HEADING:
 						'Acceso sin ningún contacto y sin ningún contratiempo',
 					DESCRIPTION:
-						'Estamos en el 2020 y deberías poder disfrutar de tu experiencia sin tener que tocar nada ni a nadie. Con esta experiencia puedes hacerlo.',
+						'Estamos en el 2021 y deberías poder disfrutar de tu experiencia sin tener que tocar nada ni a nadie. Con esta experiencia puedes hacerlo.',
 				},
 			},
 			BATCH_DESCRIPTION:

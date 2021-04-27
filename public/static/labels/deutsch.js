@@ -1446,6 +1446,10 @@ export const DE = {
 			'Dieses Erlebnis entspricht nachweislich den besten Sicherheitsstandards in Übereinstimmung mit den örtlichen Vorschriften und der WHO.',
 		FLAG_TEXT: 'Nachweislich sicher',
 		MODAL: {
+			HEADING_PRODUCT:
+				'Dies ist ein von Headout geprüftes sicheres Erlebnis',
+			SUB_HEADING_PRODUCT:
+				'Headout hat überprüft, dass dieses Erlebnis den besten Sicherheitsstandards gemäß den WHO-Richtlinien entspricht. Alle vor Ort getroffenen Maßnahmen wurden verifiziert und werden hier angezeigt. Gemeinsam schaffen wir das!',
 			HEADING: 'Sichere Erlebnisse von Headout',
 			SUB_HEADING:
 				'Headout arbeitet mit Partnern auf der ganzen Welt an der Umsetzung der besten Sicherheitsstandards gemäß den WHO-Richtlinien. Alle vor Ort getroffenen Maßnahmen wurden überprüft und werden hier angezeigt. Es ist an der Zeit, dass wir unsere Welt wieder genießen.',
@@ -1539,7 +1543,7 @@ export const DE = {
 				SAFETY_CONTACTLESS: {
 					HEADING: 'Kontaktloser, unproblematischer Einlass',
 					DESCRIPTION:
-						'Es ist das Jahr 2020: Sie können Ihr Erlebnis genießen, ohne etwas oder jemanden berühren zu müssen.',
+						'Es ist das Jahr 2021: Sie können Ihr Erlebnis genießen, ohne etwas oder jemanden berühren zu müssen.',
 				},
 			},
 			BATCH_DESCRIPTION:
