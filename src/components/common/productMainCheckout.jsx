@@ -4,7 +4,11 @@ import { fromJS, List, Map } from 'immutable';
 import Router from 'next/router';
 import { formatPrice } from 'Utils/gen';
 import SurveyModal from './surveyModal';
-import { getAddressAsString, getPrimaryImageUrl } from 'Utils/productUtils';
+import {
+	getAddressAsString,
+	getPrimaryImageUrl,
+	getTourCityCode,
+} from 'Utils/productUtils';
 import { getSeatDetails } from 'Utils/seatmapUtils';
 import { getMinMaxPax } from 'Utils/pricingUtils';
 import {
@@ -60,6 +64,10 @@ import BookingPaymentDetails from 'Components/mobile/bookingPaymentDetails';
 import { TrustElementSvg } from 'Assets/svg/boosters';
 import CheckoutFootnote from 'Components/common/checkoutFootnote';
 import { getCancellationInsuranceTours } from 'Utils/variantUtils';
+import {
+	computeDaysTillExperience,
+	experienceDateTimeToUTC,
+} from 'Utils/dateUtils';
 
 export class ProductMainCheckout extends React.Component {
 	static propTypes = {
@@ -484,16 +492,27 @@ export class ProductMainCheckout extends React.Component {
 	}
 
 	sendCheckoutStartedEvent = () => {
-		const { booking, pricing } = this.props;
+		const { booking, pricing, citiesMap, product } = this.props;
 		const { profileType } = this.getProcessedData();
-		const { id } = booking;
+		const { id, selectedDate, selectedTime } = booking;
 		const cartValue = getRetailPriceInUSD(getBreakup(booking));
+		const timeZone = citiesMap.getIn([
+			getTourCityCode(product),
+			'timeZone',
+		]);
 		trackEvent({
 			eventName: 'Checkout Started',
 			'Tour Group ID': id,
 			'Is Group': profileType === PROFILE_TYPE.PER_GROUP,
+			'Lead Time Days': computeDaysTillExperience(selectedDate, timeZone),
 			'Flow Type': getAnalyticsFlowType(pricing),
 			'Cart Value': cartValue,
+			'Experience Date Time': experienceDateTimeToUTC({
+				dateStr: selectedDate,
+				timeStr: selectedTime,
+				originalTimezone: timeZone,
+				targetTimezone: 'UTC',
+			}),
 		});
 	};
 

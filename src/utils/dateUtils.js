@@ -207,3 +207,15 @@ export const getCancellationDayAndTime = ({
 				year: cancellationDateTimeObj.format('YYYY'),
 		  };
 };
+
+export const experienceDateTimeToUTC = ({
+	dateStr,
+	timeStr,
+	targetTimezone,
+	originalTimezone,
+}) => {
+	const UTCMomentObj = moment
+		.tz(`${dateStr} ${timeStr}`, originalTimezone)
+		.tz(targetTimezone);
+	return UTCMomentObj.format();
+};

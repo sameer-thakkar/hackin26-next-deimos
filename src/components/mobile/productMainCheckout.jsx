@@ -165,7 +165,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			if (!checkoutStarted) {
 				this.setState({ checkoutStarted: true }, () => {
 					this.sendCheckoutStartedEvent();
-					this.sendCheckoutStartedEventForCredits();
 				});
 			}
 		}
@@ -198,30 +197,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			windowWidth: window.innerWidth,
 			windowHeight: window.innerHeight,
 		});
-	};
-
-	sendCheckoutStartedEventForCredits = () => {
-		const {
-			booking,
-			isGiftCreditProduct,
-			isSelfCreditProduct,
-		} = this.props;
-		const { id } = booking;
-		const breakup = getBreakup(booking);
-		let cartValue;
-		if (breakup) {
-			const currency = getCurrency(breakup);
-			cartValue = formatPrice(getOriginalPrice(breakup), currency);
-		}
-		if (isGiftCreditProduct || isSelfCreditProduct) {
-			trackEvent({
-				eventName: 'Checkout Started',
-				'Tour Group ID': id,
-				'Is Group': false,
-				'Flow Type': ANALYTICS_FLOW_TYPE.GIFT_CREDITS,
-				'Cart Value': cartValue,
-			});
-		}
 	};
 
 	checkIfKeyboardOpen = (newDimension, prevStateKeyboardOpen) => {
