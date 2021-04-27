@@ -108,6 +108,7 @@ class SelectScreen extends React.Component {
 		} = this.props;
 		if (pricing && product) {
 			const { inventoryStructure, tourMap } = pricing;
+			const { selectedDate, selectedTime } = booking;
 			const { cancellation } = product;
 			const confirmationType = getConfirmationType(id, product);
 			const isSingleTime = isSingleTimeProduct(inventoryStructure);
@@ -120,7 +121,19 @@ class SelectScreen extends React.Component {
 				isStrictBookingPolicy,
 				amendableUntil,
 			} = getExperiencePolicyInfo(pricing, booking, product);
-
+			let isMultiVariantSingleAvailability = false;
+			if (selectedDate && selectedTime) {
+				const variantList = getVariantList(
+					pricing,
+					selectedDate,
+					selectedTime,
+				);
+				isMultiVariantSingleAvailability =
+					!isSingleVariant &&
+					variantList &&
+					variantList.length === 1 &&
+					variantList[0].isAvailable;
+			}
 			return (
 				<div className='desktop-select-screen-page-container'>
 					<CheckoutHeader />
@@ -155,7 +168,9 @@ class SelectScreen extends React.Component {
 							{isSingleTime && isSingleDate ? null : (
 								<div
 									className={
-										isFlexiHomo && !isSingleVariant
+										isFlexiHomo &&
+										!isSingleVariant &&
+										!isMultiVariantSingleAvailability
 											? 'hidden-element'
 											: ''
 									}
@@ -167,18 +182,27 @@ class SelectScreen extends React.Component {
 												: strings.VP_TITLE_SELECT_TIME
 										}
 									/>
-									<TimeListWrapper id={id} />
+									<TimeListWrapper
+										id={id}
+										isMultiVariantSingleAvailability={
+											isMultiVariantSingleAvailability
+										}
+									/>
 								</div>
 							)}
 						</Conditional>
-						<Conditional if={!isSingleVariant}>
+						<Conditional
+							if={
+								!isSingleVariant &&
+								!isMultiVariantSingleAvailability
+							}
+						>
 							<BookingFlowTitle
 								title={strings.VP_TITLE_SELECT_VARIANT}
 							/>
 						</Conditional>
 						<VariantWrapper
 							id={id}
-							isSingleVariant={isSingleVariant}
 							isDiscountedFutureProduct={
 								isDiscountedFutureProduct
 							}
