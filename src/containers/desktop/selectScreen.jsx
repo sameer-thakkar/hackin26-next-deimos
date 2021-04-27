@@ -108,7 +108,6 @@ class SelectScreen extends React.Component {
 		} = this.props;
 		if (pricing && product) {
 			const { inventoryStructure, tourMap } = pricing;
-			const { selectedDate, selectedTime } = booking;
 			const { cancellation } = product;
 			const confirmationType = getConfirmationType(id, product);
 			const isSingleTime = isSingleTimeProduct(inventoryStructure);
@@ -117,16 +116,6 @@ class SelectScreen extends React.Component {
 			const { isFlexiHomo } = isFlexiTourInfo(tourMap);
 			const { validity } = product;
 			const operationalHours = getOperationalHours(pricing, booking);
-			const variantList = getVariantList(
-				pricing,
-				selectedDate,
-				selectedTime,
-				isDiscountedFutureProduct,
-			);
-			const isMultiVariantSingleAvailability =
-				variantList &&
-				variantList.length === 1 &&
-				variantList[0].isAvailable;
 			const {
 				isStrictBookingPolicy,
 				amendableUntil,
@@ -166,9 +155,7 @@ class SelectScreen extends React.Component {
 							{isSingleTime && isSingleDate ? null : (
 								<div
 									className={
-										isFlexiHomo &&
-										!isSingleVariant &&
-										!isMultiVariantSingleAvailability
+										isFlexiHomo && !isSingleVariant
 											? 'hidden-element'
 											: ''
 									}
@@ -180,30 +167,17 @@ class SelectScreen extends React.Component {
 												: strings.VP_TITLE_SELECT_TIME
 										}
 									/>
-									<TimeListWrapper
-										id={id}
-										isMultiVariantSingleAvailability={
-											isMultiVariantSingleAvailability
-										}
-									/>
+									<TimeListWrapper id={id} />
 								</div>
 							)}
 						</Conditional>
-						<Conditional
-							if={
-								!isSingleVariant &&
-								!isMultiVariantSingleAvailability
-							}
-						>
+						<Conditional if={!isSingleVariant}>
 							<BookingFlowTitle
 								title={strings.VP_TITLE_SELECT_VARIANT}
 							/>
 						</Conditional>
 						<VariantWrapper
 							id={id}
-							isMultiVariantSingleAvailability={
-								isMultiVariantSingleAvailability
-							}
 							isSingleVariant={isSingleVariant}
 							isDiscountedFutureProduct={
 								isDiscountedFutureProduct

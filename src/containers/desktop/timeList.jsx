@@ -438,16 +438,14 @@ class TimeList extends React.PureComponent {
 		const {
 			pricing: { inventoryStructure },
 			booking: { selectedDate },
-			isMultiVariantSingleAvailability,
 		} = this.props;
 		if (!selectedDate) {
 			return null;
 		}
 		let timeListHtml;
 		if (
-			(isSingleVariantProduct(inventoryStructure) &&
-				isSingleTimeProduct(inventoryStructure)) ||
-			isMultiVariantSingleAvailability
+			isSingleVariantProduct(inventoryStructure) &&
+			isSingleTimeProduct(inventoryStructure)
 		) {
 			timeListHtml = this.getSingleTimeSingleVariantTime();
 		} else if (
