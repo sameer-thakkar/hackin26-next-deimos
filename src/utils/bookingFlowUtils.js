@@ -1198,11 +1198,19 @@ export const getMinAgeForTickets = (id, finalProfilePersons) => {
 	if (Object.keys(SHOW_TGIDS_TICKETS_CHILDREN).includes(id))
 		return SHOW_TGIDS_TICKETS_CHILDREN[id];
 
+	const isInfantTypeAvailable = finalProfilePersons.find(
+		person => person.get('type') === 'INFANT',
+	);
+
+	if (isInfantTypeAvailable) return isInfantTypeAvailable.get('ageFrom');
+
 	const isChildTypeAvailable = finalProfilePersons.find(
 		person => person.get('type') === 'CHILD',
 	);
 
-	return isChildTypeAvailable ? isChildTypeAvailable.get('ageFrom') : null;
+	if (isChildTypeAvailable) return isChildTypeAvailable.get('ageFrom');
+
+	return null;
 };
 
 export const getConfirmationType = (id, product) => {
