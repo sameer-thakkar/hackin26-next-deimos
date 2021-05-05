@@ -1,5 +1,5 @@
 import React from 'react';
-import { withRouter } from 'next/router';
+import Router, { withRouter } from 'next/router';
 import Link from 'next/link';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
@@ -24,6 +24,7 @@ import {
 	getUserFetchStatus,
 } from 'Utils/stateUtils';
 import {
+	COOKIE,
 	PURCHASE_AND_GIFT_CREDITS_GIFS,
 	PURCHASE_AND_GIFT_CREDITS_IMAGES,
 	SORT_TYPE,
@@ -45,6 +46,7 @@ class CreditsSectionElements extends React.Component {
 
 	componentDidMount() {
 		window.scrollTo(0, 0);
+		this.handleUserFlow();
 		this.fetchBestsellingProducts();
 	}
 
@@ -54,6 +56,18 @@ class CreditsSectionElements extends React.Component {
 			cookies,
 			onSuccess: () => this.setState({ hasUpdatedUserInfo: true }),
 		});
+	};
+
+	handleUserFlow = () => {
+		const { cookies, user, isFetchingUserInfo } = this.props;
+		const isUserSignedIn = cookies.get(COOKIE.IS_SIGNED_IN);
+		if (!isUserSignedIn) {
+			Router.replace('/');
+		} else if (!user && !isFetchingUserInfo) {
+			this.fetchUser();
+		} else {
+			this.setState({ hasUpdatedUserInfo: true });
+		}
 	};
 
 	fetchBestsellingProducts = () => {
