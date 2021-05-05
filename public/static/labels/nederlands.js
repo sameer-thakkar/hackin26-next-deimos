@@ -408,14 +408,6 @@ export const NL = {
 		},
 	],
 
-	// interMiles.jsx
-	INTERMILES: {
-		title: 'InterMiles leden verdienen nu InterMiles met Headout',
-		bonusDesc:
-			'Verdien 200 bonus InterMiles met je eerste transactie op Headout en nog veel meer.',
-		earnNow: 'Verdien nu',
-	},
-
 	// promoCode.jsx
 	CPPC_HAVE_COUPON: 'Heb je een promotiecode?',
 	CPPC_ENTER_PROMO: 'Voer de promotiecode in',

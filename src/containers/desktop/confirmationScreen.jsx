@@ -17,7 +17,6 @@ import { getFirstName } from 'Utils/stringUtils';
 import OrderStatusSection from 'Components/desktop/orderStatusSection';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import ConfirmationPageCTA from 'Components/desktop/confirmationPageCTA';
-import InterMiles from 'Components/desktop/interMiles';
 import ReadMoreBox from 'Components/common/readMoreBox';
 import HtmlSection from 'Components/common/htmlSection';
 import { strings } from 'Constants/strings';
@@ -97,8 +96,7 @@ import { userGeoLocation } from 'Reducers/userGeoLocation';
 import { selectedSeatsValidationDetails } from 'Reducers/selectedSeatsValidation';
 import { discountedFutures } from 'Reducers/discountedFutures';
 import { creditsDiscountedSlabs } from 'Reducers/creditsDiscountedSlabs';
-import { write, read } from 'Utils/localStoreUtils';
-import { setInstantCheckoutType } from 'Actions/booking';
+import { read, write } from 'Utils/localStoreUtils';
 
 const VoucherAndFreeTourWrapper = styled.div`
 	position: relative;
@@ -437,7 +435,7 @@ class ConfirmationPage extends React.Component {
 								clickUrl={constructCityURL(currentCityCode)}
 							/>
 							<Conditional if={showPoweredLogo}>
-								<div className='seprator-logo' />
+								<div className='separator-logo' />
 								<Logo clickUrl='/' showPoweredLogo={true} />
 							</Conditional>
 						</div>
@@ -593,7 +591,6 @@ class ConfirmationPage extends React.Component {
 							cookies={cookies}
 							host={host}
 						/>
-						<InterMiles orderId={orderId} email={email} />
 					</div>
 					<div className='feed-container'>
 						<div className='heading-container'>

@@ -395,15 +395,6 @@ export const ES = {
 		},
 	],
 
-	// interMiles.jsx
-	INTERMILES: {
-		title:
-			'Para miembros de InterMiles, ahora pueden ganar InterMiles con Headout',
-		bonusDesc:
-			'Gana 200 bonos InterMiles en tu primera reserva con Headout, y mucho más.',
-		earnNow: 'Reserva Ahora',
-	},
-
 	// promoCode.jsx
 	CPPC_HAVE_COUPON: '¿Tienes un código promocional?',
 	CPPC_ENTER_PROMO: 'Introduce el código promocional',

@@ -376,14 +376,6 @@ export const PT = {
 		},
 	],
 
-	//interMiles.jsx
-	INTERMILES: {
-		title: 'Membros da InterMiles ganham milhas com a Headout',
-		bonusDesc:
-			'Ganhe até 200 InterMiles de bônus na sua primeira compra com a Headout e muito mais.',
-		earnNow: 'Ganhe Agora',
-	},
-
 	// promoCode.jsx
 	CPPC_HAVE_COUPON: 'Tem um código promocional?',
 	CPPC_ENTER_PROMO: 'Insira o código promocional',

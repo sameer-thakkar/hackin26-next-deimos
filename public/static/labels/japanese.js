@@ -367,13 +367,6 @@ export const JA = {
 		},
 	],
 
-	//interMiles.jsx
-	INTERMILES: {
-		title: 'インターマイル 会員，Headoutでインターマイルを獲得',
-		bonusDesc: '初回は200インターマイルポイと、他のたくさんも獲得する',
-		earnNow: '今すぐ獲得',
-	},
-
 	// promoCode.jsx
 	CPPC_HAVE_COUPON: 'プロモーションコードをある？',
 	CPPC_ENTER_PROMO: 'プロモーションコードを入力する',

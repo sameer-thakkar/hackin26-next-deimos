@@ -446,6 +446,10 @@ class AppElements extends App {
 			location,
 		);
 		const isBookingPage = doesCurrentRouteIncludeString('/book/', location);
+		const isConfirmationPage = doesCurrentRouteIncludeString(
+			'/confirmation',
+			location,
+		);
 		const isPostCovid19Page =
 			doesCurrentRouteIncludeString('post-covid', location) ||
 			doesCurrentRouteIncludeString(
@@ -472,6 +476,7 @@ class AppElements extends App {
 			'header-spacing': !(
 				isBookingFlowPage({ currentPage, location }) ||
 				isBookingPage ||
+				isConfirmationPage ||
 				isHelpPage ||
 				isCreditsPage ||
 				isPostCovid19Page ||
@@ -593,7 +598,7 @@ class AppElements extends App {
 					<Conditional if={!isBiLinkGeneratorPage}>
 						<TimeUrgencyBanner
 							callback={() => this.setPaddingForMainContainer()}
-              pageNode={this.selfRef.current}
+							pageNode={this.selfRef.current}
 							setShowTimerPopUp={this.setShowTimerPopUp}
 							location={location}
 							currentPage={currentPage}

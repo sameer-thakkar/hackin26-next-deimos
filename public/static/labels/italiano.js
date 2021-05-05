@@ -365,15 +365,6 @@ export const IT = {
 		},
 	],
 
-	// interMiles.jsx
-	INTERMILES: {
-		title:
-			'I membri di InterMiles ora possono guadagnare InterMiles usando Headout',
-		bonusDesc:
-			'Grazie alla tua prima transazione con Headout otterrai 200 InterMiles di bonus e molto altro ancora.',
-		earnNow: 'Guadagna ora',
-	},
-
 	// promoCode.jsx
 	CPPC_HAVE_COUPON: 'Sei in possesso di un Codice Promozionale?',
 	CPPC_ENTER_PROMO: 'Inserisci il codice promozionale',

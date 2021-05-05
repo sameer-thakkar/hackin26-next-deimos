@@ -346,13 +346,6 @@ export const ZH_HANT = {
 		},
 	],
 
-	//interMiles.jsx
-	INTERMILES: {
-		title: 'InterMiles 會員，現在可以通過Headout掙取飛行里程',
-		bonusDesc: '第一次預定您將獲得200個InterMiles積分，以及更多優惠',
-		earnNow: '现在獲取',
-	},
-
 	// promoCode.jsx
 	CPPC_HAVE_COUPON: '有優惠碼？',
 	CPPC_ENTER_PROMO: '輸入優惠碼',

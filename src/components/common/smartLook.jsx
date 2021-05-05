@@ -4,7 +4,7 @@ import { connect } from 'react-redux';
 import { getSmartLookKey } from 'Utils/keyUtils';
 import { COOKIE } from 'Constants/constants';
 import { getCurrentPage, isBot } from 'Utils/stateUtils';
-import { isServer } from 'Utils/envUtils';
+import { isDevelopmentEnvironment, isServer } from 'Utils/envUtils';
 import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 
 class SmartLook extends React.Component {
@@ -46,10 +46,15 @@ class SmartLook extends React.Component {
 		const { cookies, isBot } = this.props;
 		const experimentName = 'USER_RECORDING_SCRIPT_RANDOMIZATION';
 		const abTestingVariant = getABTestingVariant(experimentName, cookies);
+
+		// Do not initialize on dev env
+		// if (isDevelopmentEnvironment()) return;
+
 		// Only proceed if A/B variant allows
 		if (abTestingVariant !== 'LOAD') {
 			return;
 		}
+
 		// Only proceed if not already initialized.
 		if (this.state.initialized) {
 			return;

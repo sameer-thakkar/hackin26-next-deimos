@@ -378,15 +378,6 @@ export const KO = {
 		},
 	],
 
-	// interMiles.jsx
-	INTERMILES: {
-		title:
-			'InterMiles 멤버를 위한 혜택, 지금 헤드아웃에서 InterMiles 보너스를 적립하세요',
-		bonusDesc:
-			'헤드아웃에서 첫 결제 시 InterMiles 200보너스가 적립되며, 추가 결제 시 추가 적립됩니다.',
-		earnNow: '지금 적립하기',
-	},
-
 	// promoCode.jsx
 	CPPC_HAVE_COUPON: '보유하고 있는 프로모션 코드가 있으신가요?',
 	CPPC_ENTER_PROMO: '프로모션 코드를 입력하세요',

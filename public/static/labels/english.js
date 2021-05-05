@@ -457,14 +457,6 @@ export const EN = {
 		},
 	],
 
-	// interMiles.jsx
-	INTERMILES: {
-		title: 'InterMiles members, now earn InterMiles with Headout',
-		bonusDesc:
-			'Earn 200 bonus InterMiles on your first transaction with Headout, and lots more.',
-		earnNow: 'Earn Now',
-	},
-
 	// promoCode.jsx
 	CPPC_HAVE_COUPON: 'Have a Promo Code?',
 	CPPC_ENTER_PROMO: 'Enter promo code',

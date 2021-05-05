@@ -386,15 +386,6 @@ export const DE = {
 		},
 	],
 
-	//interMiles.jsx
-	INTERMILES: {
-		title:
-			'Mitglieder von InterMiles erhalten jetzt InterMiles mit Headout',
-		bonusDesc:
-			'Erhalten Sie 200 Bonus-InterMiles und vieles mehr bei Ihrer ersten Buchung mit Headout.',
-		earnNow: 'InterMiles sammeln',
-	},
-
 	// promoCode.jsx
 	CPPC_HAVE_COUPON: 'Haben Sie einen Promo-Code?',
 	CPPC_ENTER_PROMO: 'Promo-Code eingeben',
