@@ -666,11 +666,6 @@ export const DE = {
 				NOTE:
 					'Sie haben keine Credits. Buchen Sie Erlebnisse mit Headout, um Credits zu erhalten – ganz einfach.',
 			},
-			TOTAL_CREDITS: {
-				TITLE: 'Credits sind insgesamt bis zum 31.12.2021 gültig.',
-				NOTE:
-					'Enthält ggf. einen Bonus von 25 % für eine Stornierung aufgrund von Covid-19.',
-			},
 			INFO: {
 				TITLE: 'Wie funktionieren Credits von Headout?',
 				DESC:
@@ -679,34 +674,6 @@ export const DE = {
 			},
 			EXPLORE: 'Die besten Städte entdecken',
 			BROWSE: 'Headout Tipps ansehen',
-			OPT_OUT:
-				'Vielen Dank für Ihre Unterstützung in diesen schweren Zeiten. ' +
-				'Ihre Headout Credits wurden erfolgreich hinzugefügt.',
-			REFUND: {
-				INFO: {
-					TITLE:
-						'Möchten Sie lieber eine Rückerstattung auf Ihre Karte ohne den Bonus von 20 % erhalten?',
-					DESC:
-						'Ihre Headout Credits enthalten zusätzlich zur Rückerstattung einen Bonus von 20 %. ' +
-						'Sie können diese Credits für jedes Erlebnis auf der ganzen Welt verwenden, wann immer Sie möchten. ' +
-						'Wenn Sie sich für eine Rückerstattung auf Ihre Karte entscheiden, verlieren Sie den Bonus. ' +
-						'Des Weiteren dauert die Rückerstattung je nach Karte oder Bank mehr als 28 Werktage.',
-					BUTTON: 'Kartenrückerstattung',
-				},
-				PROMPT: {
-					TITLE: 'Sind Sie sicher?',
-					CONFIRM_BUTTON: 'Ja',
-					CANCEL_BUTTON: 'Abbrechen',
-					DUPLICATE_ERROR:
-						'Wir haben bereits eine Rückerstattung auf Ihre Karte veranlasst.',
-				},
-				CONFIRMED: {
-					TITLE: 'Kartenrückerstattung bestätigt',
-					DESC:
-						'Wir haben eine Rückerstattung auf Ihre Karte veranlasst. Diese erfolgt je nach Kartenabwicklung und Bankunternehmen innerhalb von 18 bis 20 Werktagen.',
-					BUTTON: 'Rückerstattung bestätigt',
-				},
-			},
 		},
 	},
 	//wishListModal.jsx

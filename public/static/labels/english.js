@@ -723,10 +723,6 @@ export const EN = {
 				NOTE:
 					'You have zero credits. Start buying experiences on Headout and get credits. That simple.',
 			},
-			TOTAL_CREDITS: {
-				TITLE: 'Total Credits valid until 31st Dec, 2021',
-				NOTE: 'May include 25% bonus for COVID-19 related cancellation',
-			},
 			INFO: {
 				TITLE: 'How do Headout Credits work?',
 				DESC:
@@ -735,34 +731,6 @@ export const EN = {
 			},
 			EXPLORE: 'Explore Top Cities',
 			BROWSE: 'Browse Headout Picks',
-			OPT_OUT:
-				'Thanks for supporting us in these testing times. ' +
-				'Your Headout credits have been successfully added.',
-			REFUND: {
-				INFO: {
-					TITLE:
-						'Prefer a refund to your card without the 20% bonus?',
-					DESC:
-						'Your Headout credits include a 20% bonus on top of your refund. ' +
-						'You can use these credits for any experience anywhere in the world whenever you want. ' +
-						"If you choose to take the refund to your card, you'll lose this bonus. " +
-						'Additionally, the refund will up to 4 weeks depending on your card or bank.',
-					BUTTON: 'Refund to Card',
-				},
-				PROMPT: {
-					TITLE: 'Are you sure?',
-					CONFIRM_BUTTON: 'Yes',
-					CANCEL_BUTTON: 'Cancel',
-					DUPLICATE_ERROR:
-						'We have already initiated a refund to your card',
-				},
-				CONFIRMED: {
-					TITLE: 'Refund to Card Confirmed',
-					DESC:
-						"We've initiated a refund to your card. This will take 4-7 business days depending on your card process and your bank.",
-					BUTTON: 'Refund Confirmed',
-				},
-			},
 		},
 	},
 	//wishListModal.jsx

@@ -15,7 +15,7 @@ class TermsOfUseElements extends React.Component {
 	render() {
 		return (
 			<div className='core-column-container core-content-container-pad core-container-content-pad-mobile terms-page'>
-				<h1 className='compilance-page-heading-1'>Terms of Use</h1>
+				<h1 className='compliance-page-heading-1'>Terms of Use</h1>
 				<p>
 					This web page represents a legal document that serves as the
 					terms of use for our website (“Terms of Use”),
@@ -62,7 +62,7 @@ class TermsOfUseElements extends React.Component {
 					discontinue use of our Website.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>Definitions</h2>
+				<h2 className='compliance-page-heading-2'>Definitions</h2>
 				<p>
 					The terms: “us” or “we” or “our” refers to Headout, the
 					owner of the Website.
@@ -96,7 +96,7 @@ class TermsOfUseElements extends React.Component {
 					to our Website, our Content is included by reference.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>Limited License</h2>
+				<h2 className='compliance-page-heading-2'>Limited License</h2>
 				<p>
 					<b>
 						Headout grants you a non-exclusive, non-transferable,
@@ -106,7 +106,7 @@ class TermsOfUseElements extends React.Component {
 					</b>
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					Our Relationship to You
 				</h2>
 				<p>
@@ -118,7 +118,7 @@ class TermsOfUseElements extends React.Component {
 					other Users, or our affiliates.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>Legal Compliance</h2>
+				<h2 className='compliance-page-heading-2'>Legal Compliance</h2>
 				<p>
 					You agree to comply with all applicable domestic and
 					international laws, statutes, ordinances, and regulations
@@ -134,7 +134,7 @@ class TermsOfUseElements extends React.Component {
 					information, as allowed under our Privacy Policy.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					Eligibility and Registration for Membership
 				</h2>
 				<p>
@@ -186,7 +186,7 @@ class TermsOfUseElements extends React.Component {
 					as discussed herein.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					Information From Children
 				</h2>
 				<p>
@@ -194,7 +194,7 @@ class TermsOfUseElements extends React.Component {
 					from any individuals under the age of 13.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					Providers and Sales of Goods/Services
 				</h2>
 				<p>
@@ -232,7 +232,7 @@ class TermsOfUseElements extends React.Component {
 					with no notice to you.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>Member Content</h2>
+				<h2 className='compliance-page-heading-2'>Member Content</h2>
 				<p>
 					As a Member, any information you upload to our Website is
 					considered Member Content. By uploading Member Content, you
@@ -282,7 +282,7 @@ class TermsOfUseElements extends React.Component {
 					see fit.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					Digital Millennium Copyright Act Compliance
 				</h2>
 				<p>
@@ -340,7 +340,7 @@ class TermsOfUseElements extends React.Component {
 					contact you used to file your notice with us.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>Member Conduct</h2>
+				<h2 className='compliance-page-heading-2'>Member Conduct</h2>
 				<p>
 					As a Member, you agree not to use our Website to do any of
 					the following:
@@ -449,7 +449,7 @@ class TermsOfUseElements extends React.Component {
 					</li>
 				</ul>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					Intellectual Property
 				</h2>
 				<p>
@@ -469,7 +469,7 @@ class TermsOfUseElements extends React.Component {
 					belongs to you already.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					Linking to Our Website
 				</h2>
 				<p>
@@ -481,7 +481,7 @@ class TermsOfUseElements extends React.Component {
 					us.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					Links to Other Websites
 				</h2>
 				<p>
@@ -497,7 +497,7 @@ class TermsOfUseElements extends React.Component {
 					access any such Third Party Websites at your own risk.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					Warranty Disclaimer
 				</h2>
 				<p>
@@ -563,7 +563,7 @@ class TermsOfUseElements extends React.Component {
 					EXPRESSLY STATED IN OUR LEGAL TERMS.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					Limitation of Liability
 				</h2>
 				<p>
@@ -599,7 +599,7 @@ class TermsOfUseElements extends React.Component {
 					CEASING USE OF OUR WEBSITE.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					<LSpan>{strings.CP_BREAKUP_SECTION_TYPES.FEES}</LSpan>
 				</h2>
 				<p>
@@ -639,7 +639,7 @@ class TermsOfUseElements extends React.Component {
 					Headout and the service providers.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					Use of Information
 				</h2>
 				<p>
@@ -670,7 +670,7 @@ class TermsOfUseElements extends React.Component {
 					copyright.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>Indemnification</h2>
+				<h2 className='compliance-page-heading-2'>Indemnification</h2>
 				<p>
 					You agree to indemnify, defend and hold harmless Headout and
 					our partners, agents, officers, directors, employees,
@@ -679,7 +679,7 @@ class TermsOfUseElements extends React.Component {
 					loss, claim and expense, including
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					Termination of Your Account
 				</h2>
 				<p>
@@ -694,7 +694,7 @@ class TermsOfUseElements extends React.Component {
 					Website.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>Arbitration</h2>
+				<h2 className='compliance-page-heading-2'>Arbitration</h2>
 				<p>
 					Any legal controversy or legal claim arising out of or
 					relating to our Legal Terms and/or our Website, excluding
@@ -719,7 +719,7 @@ class TermsOfUseElements extends React.Component {
 					and reasonable attorney fees.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>Promotions</h2>
+				<h2 className='compliance-page-heading-2'>Promotions</h2>
 				<p>
 					Headout and its partners may, from time to time, choose to
 					run certain marketing promotions. These promotions may be
@@ -753,7 +753,7 @@ class TermsOfUseElements extends React.Component {
 					expired or unused credits.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>General Terms</h2>
+				<h2 className='compliance-page-heading-2'>General Terms</h2>
 				<p>
 					For Headout Inc. legal terms shall be treated as though it
 					were executed and performed in New York,, USA, without

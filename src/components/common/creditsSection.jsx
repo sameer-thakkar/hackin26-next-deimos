@@ -1,5 +1,5 @@
 import React from 'react';
-import Router, { withRouter } from 'next/router';
+import { withRouter } from 'next/router';
 import Link from 'next/link';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
@@ -15,7 +15,6 @@ import LH4 from './localizedTags/localizedHeading4';
 import LP from './localizedTags/localizedParagraph';
 import CityCardList from './cityCardListV2';
 import ProductCardList from './productCardList';
-import RefundSection from './refundSection';
 import Conditional from './conditional';
 import {
 	getCitiesMap,
@@ -25,50 +24,29 @@ import {
 	getUserFetchStatus,
 } from 'Utils/stateUtils';
 import {
-	COOKIE,
-	LOCAL_STORE_CREDIT_REFUND_KEYS,
 	PURCHASE_AND_GIFT_CREDITS_GIFS,
 	PURCHASE_AND_GIFT_CREDITS_IMAGES,
-	QUERY_PARAM,
-	RETAIN_CREDITS_QUERY_VALUE,
 	SORT_TYPE,
 } from 'Constants/constants';
-import { fetchUserDetails, requestRefundOptOut } from 'Thunks/user';
+import { fetchUserDetails } from 'Thunks/user';
 import { fetchProductList } from 'Thunks/productList';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import PageLoader from './pageLoader';
 import PlatformUtils from 'Utils/platformUtils';
 import ProductCardGrid from '../mobile/productCardGrid';
-import {
-	getLocationObjectFromRouter,
-	getRetainParameterFromUrl,
-	removePageQuery,
-} from 'Utils/urlUtils';
-import { requestRefund } from 'Thunks/order';
-import { error } from 'Utils/logUtils';
-import { read, write } from 'Utils/localStoreUtils';
 import { Image } from '@headout/aer';
 import { getImgixUrl } from 'Utils/imageUtils';
-
-const OPT_OUT_MAX_RETRY_COUNT = 1;
 
 class CreditsSectionElements extends React.Component {
 	state = {
 		isMobile: !PlatformUtils.isDesktop(),
-		hasUserOptedOut: false,
 		hasUpdatedUserInfo: false,
 	};
 
 	componentDidMount() {
 		window.scrollTo(0, 0);
-		this.handleUserState();
 		this.fetchBestsellingProducts();
 	}
-
-	onOptOutSuccess = () => {
-		this.setState({ hasUserOptedOut: true }, this.fetchUser);
-		write(LOCAL_STORE_CREDIT_REFUND_KEYS.REFUND_OPT_OUT_FLAG, true);
-	};
 
 	fetchUser = () => {
 		const { cookies, onFetchUser } = this.props;
@@ -76,59 +54,6 @@ class CreditsSectionElements extends React.Component {
 			cookies,
 			onSuccess: () => this.setState({ hasUpdatedUserInfo: true }),
 		});
-	};
-
-	handleOptOutFailure = err => {
-		const { optOut } = this.props;
-		this.retryCount++;
-		if (this.retryCount <= OPT_OUT_MAX_RETRY_COUNT) {
-			optOut(this.onOptOutSuccess, this.handleOptOutFailure);
-		} else {
-			this.fetchUser();
-		}
-		error(err);
-	};
-
-	handleUserFlow = () => {
-		const { optOut, cookies, user, isFetchingUserInfo } = this.props;
-		const isUserSignedIn = cookies.get(COOKIE.IS_SIGNED_IN);
-		if (!isUserSignedIn) Router.replace('/');
-
-		const { hasUserOptedOut } = this.state;
-		if (!hasUserOptedOut && this.shouldOptOutOfRefund()) {
-			optOut(this.onOptOutSuccess, this.handleOptOutFailure);
-		} else {
-			this.setState({ hasUpdatedUserInfo: true });
-			if (!user || !isFetchingUserInfo) {
-				this.fetchUser();
-			}
-		}
-	};
-
-	handleUserState = () =>
-		this.setState(
-			{
-				hasUserOptedOut:
-					read(LOCAL_STORE_CREDIT_REFUND_KEYS.REFUND_OPT_OUT_FLAG) ||
-					false,
-			},
-			this.handleUserFlow,
-		);
-
-	shouldOptOutOfRefund = () => {
-		const {
-			location: { query, pathname, asPath },
-		} = this.props;
-		const locationObj = getLocationObjectFromRouter(
-			query,
-			pathname,
-			asPath,
-		);
-		const retainParameter = getRetainParameterFromUrl(locationObj);
-
-		if (retainParameter) removePageQuery(QUERY_PARAM.RETAIN);
-
-		return retainParameter === RETAIN_CREDITS_QUERY_VALUE;
 	};
 
 	fetchBestsellingProducts = () => {
@@ -161,10 +86,9 @@ class CreditsSectionElements extends React.Component {
 			params,
 			citiesMap,
 			cityCodes,
-			onRequestRefund,
 			bestSellerProductIds,
 		} = this.props;
-		const { hasUpdatedUserInfo, isMobile, hasUserOptedOut } = this.state;
+		const { hasUpdatedUserInfo, isMobile } = this.state;
 
 		if (!user || !hasUpdatedUserInfo) return <PageLoader />;
 
@@ -290,24 +214,6 @@ class CreditsSectionElements extends React.Component {
 						</LP>
 					</div>
 				</div>
-				{hasUserOptedOut ? (
-					<div className='credits-subsection opt-out-section'>
-						<div className='opt-out-content'>
-							<span role='img' aria-label='halo'>
-								😇
-							</span>{' '}
-							<LSpan>
-								{strings.PROFILE_PAGE.CREDITS_SECTION.OPT_OUT}
-							</LSpan>
-						</div>
-					</div>
-				) : (
-					<Conditional if={walletCredits > 0}>
-						<div className='credits-subsection'>
-							<RefundSection requestRefund={onRequestRefund} />
-						</div>
-					</Conditional>
-				)}
 
 				<div className='credits-subsection'>
 					<LH3>{strings.PROFILE_PAGE.CREDITS_SECTION.EXPLORE}</LH3>
@@ -319,7 +225,10 @@ class CreditsSectionElements extends React.Component {
 							imageInView={4}
 						/>
 					) : (
-						<CityCardList renderImagesInServer={true} paramLang={lang} />
+						<CityCardList
+							renderImagesInServer={true}
+							paramLang={lang}
+						/>
 					)}
 				</div>
 				<div className='credits-subsection'>
@@ -353,8 +262,6 @@ CreditsSectionElements.propTypes = {
 	bestSellerProductIds: PropTypes.instanceOf(List).isRequired,
 	citiesMap: PropTypes.object.isRequired,
 	cityCodes: PropTypes.instanceOf(List).isRequired,
-	onRequestRefund: PropTypes.func.isRequired,
-	optOut: PropTypes.func.isRequired,
 	onFetchUser: PropTypes.func.isRequired,
 	fetchProducts: PropTypes.func.isRequired,
 };
@@ -374,8 +281,6 @@ const mapStateToProps = (state, ownProps) => ({
 
 const mapDispatchToProps = {
 	onFetchUser: fetchUserDetails,
-	onRequestRefund: requestRefund,
-	optOut: requestRefundOptOut,
 	fetchProducts: fetchProductList,
 };
 

@@ -43,6 +43,7 @@
 				font-weight: bold;
 			}
 		}
+
 		.total-credits-title {
 			margin-top: 0.8em;
 		}
@@ -52,10 +53,12 @@
 			justify-content: flex-start;
 			display: flex;
 			align-items: flex-end;
+
 			img {
 				width: 2.4em;
 				height: 2.4em;
 			}
+
 			span {
 				margin-left: 0.4em;
 				font-size: 1.6em;
@@ -99,104 +102,32 @@
 				padding-left: 0;
 			}
 		}
-
-		.refund-section {
-			padding-bottom: @vertical-section-spacing;
-			border-bottom: 1px solid @gray-e2;
-
-			.refund-button-wrapper {
-				display: flex;
-				margin-top: 2em;
-
-				.refund-button {
-					padding: 1em 0;
-					width: 100%;
-					border: 1px solid @pink;
-					border-radius: 2px;
-					background: @white;
-					text-align: center;
-
-					span {
-						color: @pink;
-						font-weight: bold;
-						font-size: 1.6em;
-					}
-
-					&.confirm {
-						margin-right: 1em;
-					}
-
-					&.cancel {
-						border-color: @charcoal;
-
-						span {
-							color: @charcoal;
-						}
-					}
-
-					&.disabled {
-						border-color: @gray-88;
-						cursor: default;
-
-						span {
-							color: @gray-88;
-						}
-
-						&:hover,
-						&:active {
-							border-color: @gray-88;
-
-							span {
-								color: @gray-88;
-							}
-						}
-					}
-
-					&:focus {
-						outline: none;
-					}
-				}
-			}
-		}
-
-		&.opt-out-section {
-			margin-top: 1.5em;
-			padding-bottom: @vertical-section-spacing;
-			border-bottom: 1px solid @gray-e2;
-
-			.opt-out-content {
-				width: -moz-fit-content;
-				width: fit-content;
-				padding: 1em;
-				background-color: @light-green;
-				border-radius: 4px;
-
-				span {
-					font-size: 1.6em;
-					line-height: 1.6em;
-				}
-			}
-		}
 	}
+
 	.no-padding {
 		padding: 0 !important;
 	}
+
 	.buy-credits-section {
 		display: flex;
 		background: @light-primary-green;
 		justify-content: space-between;
 		height: 22em;
 		padding: 2.4em 1.5em !important;
+
 		.coins-image {
 			margin-right: 1.6em;
+
 			img {
 				height: 17.2em;
 			}
 		}
+
 		.content-section {
 			display: flex;
 			flex-direction: column;
 			justify-content: center;
+
 			.heading {
 				font-size: 2.2em;
 				font-family: @font-family-bold;
@@ -205,6 +136,7 @@
 				margin-bottom: 0.5em;
 				line-height: 1.2em;
 			}
+
 			.sub-text {
 				font-size: 1.1em;
 				font-family: @font-family;
@@ -214,6 +146,7 @@
 				line-height: 1.2em;
 				max-width: 85%;
 			}
+
 			.buy-now {
 				text-align: center;
 				cursor: pointer;
@@ -221,6 +154,7 @@
 				height: 4.8em;
 				background: @dark-secondary-green;
 				padding: 1.6em 0;
+
 				span {
 					font-size: 1.6em;
 					font-weight: 800;

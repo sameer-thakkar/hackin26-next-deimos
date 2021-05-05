@@ -582,11 +582,6 @@ export const ZH_HANT = {
 				NOTE:
 					'您的積分為零。開始在Headout上購買體驗並獲得積分。非常簡單。',
 			},
-			TOTAL_CREDITS: {
-				TITLE: '總積分有效期至2021年12月31日',
-				NOTE:
-					'由於近期COVID-19的影響，若活動取消您有可能獲得額外25％的補貼',
-			},
 			INFO: {
 				TITLE: '如何使用Headout積分？',
 				DESC:
@@ -595,29 +590,6 @@ export const ZH_HANT = {
 			},
 			EXPLORE: '探索熱門城市',
 			BROWSE: '瀏覽Headout精選',
-			REFUND: {
-				INFO: {
-					TITLE: '是否希望在無額外20％獎勵的情况下退款至您的卡片？',
-					DESC:
-						'您的Headout積分中包含20％的額外獎勵。' +
-						'您可以隨時使用这些積分購買任何地方的任何體驗。' +
-						'如果您手機選擇將退款退還到您的卡中，則會失去这筆額外積分。' +
-						'此外，退款將需要28個工作日以上，具体取决於您銀行卡所屬銀行。',
-					BUTTON: '退款至銀行卡',
-				},
-				PROMPT: {
-					TITLE: '您確定嗎？',
-					CONFIRM_BUTTON: '是',
-					CANCEL_BUTTON: '取消',
-					DUPLICATE_ERROR: '我們以開始進行退款操作',
-				},
-				CONFIRMED: {
-					TITLE: '退款至已確認的銀行卡',
-					DESC:
-						'我们已開始退款操作。这將需要18-20個工作日，具體取决於您的銀行卡處理程序和銀行。',
-					BUTTON: '退款已確認',
-				},
-			},
 		},
 	},
 	//wishListModal.jsx

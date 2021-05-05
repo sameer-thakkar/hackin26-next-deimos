@@ -651,11 +651,6 @@ export const IT = {
 				NOTE:
 					'Hai zero crediti nel tuo Wallet. Acquistando esperienze con Headout otterrai crediti che verranno aggiunti direttamente al tuo Wallet.',
 			},
-			TOTAL_CREDITS: {
-				TITLE: 'Totale Crediti valido fino al 31 dicembre 2021',
-				NOTE:
-					"Può includere bonus del 25% per cancellazioni dovute all'emergenza COVID-19",
-			},
 			INFO: {
 				TITLE: 'Come funzionano i Crediti Headout?',
 				DESC:
@@ -664,34 +659,6 @@ export const IT = {
 			},
 			EXPLORE: 'Esplora le Città Più Importanti',
 			BROWSE: 'Sfoglia Le Scelte dello Staff di Headout',
-			OPT_OUT:
-				'Grazie per il tuo sostegno in questi tempi difficili. ' +
-				'I crediti Headout sono stati aggiunti con successo al tuo Wallet.',
-			REFUND: {
-				INFO: {
-					TITLE:
-						'Preferisci un rimborso sulla tua carta senza approfittare di un bonus del 20%?',
-					DESC:
-						'I tuoi crediti Headout includeranno un bonus del 20% in aggiunta al tuo rimborso. ' +
-						'Puoi utilizzare questi crediti per prenotare esperienze in ogni parte del mondo in qualsiasi momento. ' +
-						"Se scegli di richiedere un rimborso su carta di credito, perderai l'occasione di approfittare di questo bonus. " +
-						'Inoltre, il rimborso su carta potrebbe richiedere più di 28 giorni lavorativi, a seconda della carta o della banca che elaborerà la transazione.',
-					BUTTON: 'Effettua il Rimborso su Carta',
-				},
-				PROMPT: {
-					TITLE: 'Confermi la tua scelta?',
-					CONFIRM_BUTTON: 'Sì',
-					CANCEL_BUTTON: 'Annulla',
-					DUPLICATE_ERROR:
-						'Abbiamo già avviato un processo di rimborso sulla tua carta',
-				},
-				CONFIRMED: {
-					TITLE: 'Rimborso su Carta Confermato',
-					DESC:
-						'Abbiamo avviato un processo di rimborso sulla tua carta. Questa transazione richiederà dai 18 ai 20 giorni lavorativi a seconda delle misure legali previste dalla tua carta e dalla tua banca.',
-					BUTTON: 'Rimborso Confermato',
-				},
-			},
 		},
 	},
 	//wishListModal.jsx

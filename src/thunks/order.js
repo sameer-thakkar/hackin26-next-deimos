@@ -50,9 +50,3 @@ export const fetchOrderStatusConfirmation = id => dispatch => {
 			error(err);
 		});
 };
-
-export const requestRefund = ({ onSuccess, onFailure }) => () =>
-	fetch(`${getApiBaseUrl()}/api/v2/order/refund-request`, getPutRequest())
-		.then(response => response.json())
-		.then(json => onSuccess(json))
-		.catch(err => onFailure(err));

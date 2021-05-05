@@ -13,7 +13,7 @@ class PrivacyPolicyElements extends React.Component {
 	render() {
 		return (
 			<div className='core-column-container core-content-container-pad core-container-content-pad-mobile'>
-				<h1 className='compilance-page-heading-1'>Privacy Policy</h1>
+				<h1 className='compliance-page-heading-1'>Privacy Policy</h1>
 				<p>
 					This document represents a legal document that serves as our
 					privacy policy (“Privacy Policy”). It governs the privacy
@@ -31,7 +31,7 @@ class PrivacyPolicyElements extends React.Component {
 					https://www.headout.com/privacy-policy.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>Your Privacy</h2>
+				<h2 className='compliance-page-heading-2'>Your Privacy</h2>
 				<p>
 					Headout Inc. (“<b>Headout</b>”) follows all legal
 					requirements to protect your privacy. Our Privacy Policy is
@@ -71,7 +71,7 @@ class PrivacyPolicyElements extends React.Component {
 					).
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					Information We Collect
 				</h2>
 				<p>
@@ -90,7 +90,7 @@ class PrivacyPolicyElements extends React.Component {
 					Website. As a Member, we collect your Personally
 					Identifiable Information in the following ways:
 				</p>
-				<h3 className='compilance-page-heading-3'>
+				<h3 className='compliance-page-heading-3'>
 					At Member Registration
 				</h3>
 				<p>
@@ -98,7 +98,7 @@ class PrivacyPolicyElements extends React.Component {
 					email address so that we can communicate with you about our
 					Website.
 				</p>
-				<h3 className='compilance-page-heading-3'>
+				<h3 className='compliance-page-heading-3'>
 					Participation in Our Website
 				</h3>
 				<p>
@@ -107,7 +107,7 @@ class PrivacyPolicyElements extends React.Component {
 					to infringe on your own privacy or that of others. We don’t
 					have a duty to review what you upload.
 				</p>
-				<h3 className='compilance-page-heading-3'>Online Purchases</h3>
+				<h3 className='compliance-page-heading-3'>Online Purchases</h3>
 				<p>
 					Members can make purchases of products/services from a
 					Provider through our Website. The payment information you
@@ -116,14 +116,14 @@ class PrivacyPolicyElements extends React.Component {
 					to a Provider outside of our Website is not subject to this
 					Privacy Policy.
 				</p>
-				<h3 className='compilance-page-heading-3'>Online Forms</h3>
+				<h3 className='compliance-page-heading-3'>Online Forms</h3>
 				<p>
 					There may be online forms used in our Website. The
 					information you enter into these online forms may contain
 					Personally Identifiable Information.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					Computer Information Collected
 				</h2>
 				<p>
@@ -133,7 +133,7 @@ class PrivacyPolicyElements extends React.Component {
 					information is typically considered Non Personal
 					Information. <b>Headout</b> also collects the following:
 				</p>
-				<h3 className='compilance-page-heading-3'>Cookies</h3>
+				<h3 className='compliance-page-heading-3'>Cookies</h3>
 				<p>
 					Our Website uses “Cookies” to identify the areas of our
 					Website that you have visited. A Cookie is a small piece of
@@ -145,7 +145,7 @@ class PrivacyPolicyElements extends React.Component {
 					or at all. We never place Personally Identifiable
 					Information in Cookies.
 				</p>
-				<h3 className='compilance-page-heading-3'>Web Beacons</h3>
+				<h3 className='compliance-page-heading-3'>Web Beacons</h3>
 				<p>
 					We may also use a technology called, web beacons, to collect
 					general information about your use of our Website and your
@@ -157,7 +157,7 @@ class PrivacyPolicyElements extends React.Component {
 					Information from the Web Beacons to Personally Identifiable
 					Information without your permission.
 				</p>
-				<h3 className='compilance-page-heading-3'>
+				<h3 className='compliance-page-heading-3'>
 					Automatic Information
 				</h3>
 				<p>
@@ -173,14 +173,14 @@ class PrivacyPolicyElements extends React.Component {
 					among our Users to help improve our Website.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					How We Use Your Information
 				</h2>
 				<p>
 					<b>Headout</b> uses the information we receive from you as
 					follows:
 				</p>
-				<h3 className='compilance-page-heading-3'>
+				<h3 className='compliance-page-heading-3'>
 					Providing and Improving Our Website
 				</h3>
 				<p>
@@ -189,7 +189,7 @@ class PrivacyPolicyElements extends React.Component {
 					information we receive to provide our Website to you as well
 					as to make improvements to it.
 				</p>
-				<h3 className='compilance-page-heading-3'>
+				<h3 className='compliance-page-heading-3'>
 					Communications and Email Alerts
 				</h3>
 				<p>
@@ -203,7 +203,7 @@ class PrivacyPolicyElements extends React.Component {
 					account. While you can opt-out of promotional messages, you
 					cannot opt-out of receiving Website alerts.
 				</p>
-				<h3 className='compilance-page-heading-3'>
+				<h3 className='compliance-page-heading-3'>
 					Sharing Information with Affiliates and Other Third Parties
 				</h3>
 				<p>
@@ -225,7 +225,7 @@ class PrivacyPolicyElements extends React.Component {
 					We share this information with a third-party service
 					provider to assist us with this effort.
 				</p>
-				<h3 className='compilance-page-heading-3'>
+				<h3 className='compliance-page-heading-3'>
 					Community Discussion Boards
 				</h3>
 				<p>
@@ -239,7 +239,7 @@ class PrivacyPolicyElements extends React.Component {
 					we liable should you choose to disclose Personally
 					Identifiable Information through such postings.
 				</p>
-				<h3 className='compilance-page-heading-3'>
+				<h3 className='compliance-page-heading-3'>
 					Legally Required Releases of Information
 				</h3>
 				<p>
@@ -255,7 +255,7 @@ class PrivacyPolicyElements extends React.Component {
 					property, or personal safety of <b>Headout</b>, our Users,
 					employees, and affiliates.
 				</p>
-				<h3 className='compilance-page-heading-3'>
+				<h3 className='compliance-page-heading-3'>
 					Disclosures to Successors
 				</h3>
 				<p>
@@ -269,7 +269,7 @@ class PrivacyPolicyElements extends React.Component {
 					this Privacy Policy as instituted by the new business.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					Protecting Your Child’s Privacy
 				</h2>
 				<p>
@@ -290,7 +290,7 @@ class PrivacyPolicyElements extends React.Component {
 					please do not access our Website.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					Protecting the Privacy Rights of Third Parties
 				</h2>
 				<p>
@@ -303,7 +303,7 @@ class PrivacyPolicyElements extends React.Component {
 					violate the privacy rights of others.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					Links to Other Websites
 				</h2>
 				<p>
@@ -319,7 +319,7 @@ class PrivacyPolicyElements extends React.Component {
 					access of these Websites is solely at your own risk.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>Our Email Policy</h2>
+				<h2 className='compliance-page-heading-2'>Our Email Policy</h2>
 				<p>
 					<b>Headout</b> and our affiliates fully comply with
 					international laws regarding SPAM. You can always opt out of
@@ -329,7 +329,7 @@ class PrivacyPolicyElements extends React.Component {
 					without your permission.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					Our Security Policy
 				</h2>
 				<p>
@@ -350,7 +350,7 @@ class PrivacyPolicyElements extends React.Component {
 					public computer.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					Privacy Policy Updates
 				</h2>
 				<p>
@@ -364,7 +364,7 @@ class PrivacyPolicyElements extends React.Component {
 					date and replace any prior Privacy Policies.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					Changing Your Information
 				</h2>
 				<p>
@@ -373,7 +373,7 @@ class PrivacyPolicyElements extends React.Component {
 					management features found on our Website.
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					Questions About Our Privacy Practices or This Privacy Policy
 				</h2>
 				<p>
@@ -384,7 +384,7 @@ class PrivacyPolicyElements extends React.Component {
 					</a>
 				</p>
 
-				<h2 className='compilance-page-heading-2'>
+				<h2 className='compliance-page-heading-2'>
 					Your California Privacy Rights
 				</h2>
 				<p>

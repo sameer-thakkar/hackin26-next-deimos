@@ -593,11 +593,6 @@ export const ZH_HANS = {
 				NOTE:
 					'您的积分为零。开始在Headout上购买体验并获得积分。非常简单。',
 			},
-			TOTAL_CREDITS: {
-				TITLE: '总积分有效期至2021年12月31日',
-				NOTE:
-					'由于近期COVID-19的影响，若活动取消您有可能获得额外25％的补贴',
-			},
 			INFO: {
 				TITLE: '如何使用Headout积分？',
 				DESC:
@@ -606,32 +601,6 @@ export const ZH_HANS = {
 			},
 			EXPLORE: '探索热门城市',
 			BROWSE: '浏览Headout精选',
-			OPT_OUT:
-				'Thanks for supporting us in these testing times. ' +
-				'Your Headout credits have been successfully added.',
-			REFUND: {
-				INFO: {
-					TITLE: '是否希望在无额外20％奖励的情况下退款至您的卡片？',
-					DESC:
-						'您的Headout积分中包含20％的额外奖励。' +
-						'您可以随时使用这些积分购买任何地方的任何体验。' +
-						'如果您选择将退款退还到您的卡中，则会失去这笔额外积分。' +
-						'此外，退款将需要28个工作日以上，具体取决于您银行卡所属银行。',
-					BUTTON: '退款至银行卡',
-				},
-				PROMPT: {
-					TITLE: '您确定吗？',
-					CONFIRM_BUTTON: '是',
-					CANCEL_BUTTON: '取消',
-					DUPLICATE_ERROR: '我们已开始进行退款操作',
-				},
-				CONFIRMED: {
-					TITLE: '退款至已确认的银行卡',
-					DESC:
-						'我们已开始退款操作。这将需要18-20个工作日，具体取决于您的银行卡处理程序和银行。',
-					BUTTON: '退款已确认',
-				},
-			},
 		},
 	},
 	//wishListModal.jsx

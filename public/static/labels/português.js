@@ -650,11 +650,6 @@ export const PT = {
 				NOTE:
 					'Você não tem créditos ainda. Reserve experiências com a Headout e receba créditos. Simples assim.',
 			},
-			TOTAL_CREDITS: {
-				TITLE: 'Total de Créditos válido até 31 de dezembro de 2021',
-				NOTE:
-					'Podem estar incluídos 25% de bônus para cancelamentos relacionados ao COVID-19.',
-			},
 			INFO: {
 				TITLE: 'Como funcionam os Créditos da Headout?',
 				DESC:
@@ -663,33 +658,6 @@ export const PT = {
 			},
 			EXPLORE: 'Explore as cidades mais populares',
 			BROWSE: 'Navegue pelas Seleções da Headout',
-			OPT_OUT:
-				'Agradecemos pelo suporte neste período de testes. ' +
-				'Seus créditos Headout foram adicionados com sucesso.',
-			REFUND: {
-				INFO: {
-					TITLE:
-						'Prefere um reembolso em seu cartão sem o bônus de 20%?',
-					DESC:
-						'Seus créditos Headout incluem um bônus de 20% além do total já reembolsado em créditos. ' +
-						'Você pode usá-los para reservar qualquer experiência em qualquer parte do mundo, quando quiser. ' +
-						'Se preferir receber o reembolso em seu cartão, você não receberá o bônus. ' +
-						'Além disso, o reembolso levará mais de 28 dias úteis, a depender do seu cartão ou banco.',
-					BUTTON: 'Reembolsar para o cartão',
-				},
-				PROMPT: {
-					TITLE: 'Tem certeza?',
-					CONFIRM_BUTTON: 'Sim',
-					CANCEL_BUTTON: 'Cancelar',
-					DUPLICATE_ERROR: 'Iniciamos o reembolso para o seu cartão',
-				},
-				CONFIRMED: {
-					TITLE: 'Reembolso para o cartão confirmado',
-					DESC:
-						'Iniciamos o reembolso para o seu cartão. O reembolso levará de 18 a 20 dias úteis, a depender do seu cartão e banco.',
-					BUTTON: 'Reembolso Confirmado',
-				},
-			},
 		},
 	},
 	//wishListModal.jsx

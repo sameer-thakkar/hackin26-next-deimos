@@ -302,11 +302,6 @@ export const signOut = () => (dispatch, getState) => {
 		});
 };
 
-export const requestRefundOptOut = (onSuccess, onFailure) => () =>
-	fetch(`${getApiBaseUrl()}/api/v3/account/refund-covid19`, getPostRequest())
-		.then(() => onSuccess())
-		.catch(err => onFailure(err));
-
 export const requestEmailLoginLink = ({
 	email,
 	redirectUrl,

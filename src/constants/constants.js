@@ -1173,20 +1173,6 @@ export const PROFILE_PAGE_TAB = {
 	RESET_PASSWORD: 'reset',
 };
 
-export const REFUND_STATE = {
-	INFO: 'INFO',
-	PROMPT: 'PROMPT',
-	PROCESSING: 'PROCESSING',
-	CONFIRMED: 'CONFIRMED',
-};
-
-export const RETAIN_CREDITS_QUERY_VALUE = 'covid19_hocredits';
-
-export const LOCAL_STORE_CREDIT_REFUND_KEYS = {
-	REFUND_OPT_OUT_FLAG: 'refund_opt_out_flag',
-	REFUNDED: 'refund_initiated',
-};
-
 export const ATTRACTION_TRACKER_AIRTABLE_LINK = {
 	DESKTOP:
 		'https://airtable.com/embed/shrxPunRNi4o7WOoD?backgroundColor=gray&viewControls=on',

@@ -668,11 +668,6 @@ export const ES = {
 			NOTE:
 				'Tienes cero créditos. Empieza a comprar experiencias en Headout y consigue créditos. Así de simple.',
 		},
-		TOTAL_CREDITS: {
-			TITLE: 'Tus créditos son válidos hasta el 31 de diciembre de 2021',
-			NOTE:
-				'Los créditos pueden incluir una bonificación del 25% debido a las nuevas políticas de cancelación relacionada con COVID-19',
-		},
 		INFO: {
 			TITLE: '¿Cómo funcionan los Créditos Headout?',
 			DESC:
@@ -681,34 +676,6 @@ export const ES = {
 		},
 		EXPLORE: 'Explora los mejores destinos',
 		BROWSE: 'Consulta la mejor selección de Headout',
-		OPT_OUT:
-			'Gracias por apoyarnos en estos tiempos difíciles. ' +
-			'Tus créditos han sido bonificados con éxito.',
-		REFUND: {
-			INFO: {
-				TITLE:
-					'¿Prefieres un reembolso a tu tarjeta sin la bonificación del 25%?',
-				DESC:
-					'Si eliges un reembolso en Créditos Headout, este incluye una bonificación del 25% además del monto de tu reembolso. ' +
-					'Puedes utilizar estos créditos para reservar cualquier experiencia, en cualquier lugar del mundo, cuando tú quieras. ' +
-					'Si eliges un reembolso a tu tarjeta, perderás esta bonificación. ' +
-					'Asimismo, el reembolso tardará más de 28 días hábiles dependiendo de tu tarjeta o banco emisor. ',
-				BUTTON: 'Reembolsar a tarjeta',
-			},
-			PROMPT: {
-				TITLE: '¿Estás seguro?',
-				CONFIRM_BUTTON: 'Sí',
-				CANCEL_BUTTON: 'Cancelar',
-				DUPLICATE_ERROR:
-					'Hemos iniciado el proceso de reembolso a tu tarjeta.',
-			},
-			CONFIRMED: {
-				TITLE: 'El reembolso a tu tarjeta ha sido confirmado.',
-				DESC:
-					'Hemos iniciado el proceso de reembolso a tu tarjeta. Esto tomará de 18 a 20 días hábiles dependiendo del proceso de tu tarjeta y del banco emisor.',
-				BUTTON: 'Reembolso confirmado',
-			},
-		},
 	},
 	//wishListModal.jsx
 	DPWL_DESCRIPTION: 'Esta experiencia ha  sido añadida a tu lista de deseos.',

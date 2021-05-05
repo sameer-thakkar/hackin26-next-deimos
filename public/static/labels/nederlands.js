@@ -680,11 +680,6 @@ export const NL = {
 				NOTE:
 					'Je hebt nul credits. Begin met het kopen van ervaringen op Headout en ontvang credits. Zo simpel is het!',
 			},
-			TOTAL_CREDITS: {
-				TITLE: 'Totaal aantal credits geldig tot 31 december 2021',
-				NOTE:
-					'Bevat mogelijk 25% bonus voor COVID-19-gerelateerde annulering',
-			},
 			INFO: {
 				TITLE: 'Hoe werken Headout-credits?',
 				DESC:
@@ -693,34 +688,6 @@ export const NL = {
 			},
 			EXPLORE: 'Verken Topsteden',
 			BROWSE: 'Verken Headouts Tips',
-			OPT_OUT:
-				'Bedankt voor je steun in deze moeilijke tijden.' +
-				'Je Headout-credits zijn succesvol toegevoegd.',
-			REFUND: {
-				INFO: {
-					TITLE:
-						'Liever een terugbetaling op je kaart zonder de bonus van 20%?',
-					DESC:
-						'Je Headout-credits bevatten een bonus van 20% bovenop je terugbetaling. ' +
-						'Je kunt deze credits gebruiken voor elke ervaring waar ook ter wereld, wanneer je maar wilt. ' +
-						'Als je ervoor kiest om de terugbetaling op je kaart te storten, verlies je deze bonus. ' +
-						'Bovendien duurt de terugbetaling 28 werkdagen, afhankelijk van je kaart of bank.',
-					BUTTON: 'Restitutie op kaart',
-				},
-				PROMPT: {
-					TITLE: 'Weet je het zeker',
-					CONFIRM_BUTTON: 'Ja',
-					CANCEL_BUTTON: 'Annuleer',
-					DUPLICATE_ERROR:
-						'We hebben al een terugbetaling op uw kaart gedaan',
-				},
-				CONFIRMED: {
-					TITLE: 'Terugbetaling op kaart bevestigd',
-					DESC:
-						'We hebben een teruggave op uw kaart uitgevoerd. Dit duurt 18-20 werkdagen, afhankelijk van uw kaartproces en uw bank.',
-					BUTTON: 'Restitutie bevestigd',
-				},
-			},
 		},
 	},
 	//wishListModal.jsx

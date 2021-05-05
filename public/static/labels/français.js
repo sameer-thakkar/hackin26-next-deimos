@@ -679,12 +679,6 @@ export const FR = {
 				NOTE:
 					"Vous n'avez aucun crédit. Achetez sans plus attendre sur Headout et recevez du crédit. C'est aussi simple que ça.",
 			},
-			TOTAL_CREDITS: {
-				TITLE:
-					"Total de vos crédits valables jusqu'au 31 décembre 2021.",
-				NOTE:
-					'Peut inclure une réduction de 25 % pour une annulation liée au COVID-19.',
-			},
 			INFO: {
 				TITLE: 'Comment utiliser vos crédits Headout ?',
 				DESC:
@@ -693,34 +687,6 @@ export const FR = {
 			},
 			EXPLORE: 'Explorez nos meilleures destinations',
 			BROWSE: 'Parcourez la sélection de Headout',
-			OPT_OUT:
-				'Merci pour votre soutien en ces temps difficiles. ' +
-				'Vos crédits Headout ont été ajoutés avec succès.',
-			REFUND: {
-				INFO: {
-					TITLE:
-						'Préférez-vous un remboursement sur votre carte sans la remise de 20 % ?',
-					DESC:
-						'Vos crédits Headout prévoient une remise de 20 % en plus de votre remboursement. ' +
-						"Vous pouvez utiliser ces crédits pour n'importe quelle offre, n'importe où dans le monde, quand vous le souhaitez. " +
-						'Si vous choisissez de transférer le remboursement sur votre carte, vous perdrez cette remise. ' +
-						'En outre, le remboursement prendra plus de 28 jours ouvrables en fonction de votre carte ou de votre banque.',
-					BUTTON: 'Remboursement sur votre carte.',
-				},
-				PROMPT: {
-					TITLE: 'Êtes-vous sûr(e) ?',
-					CONFIRM_BUTTON: 'Oui',
-					CANCEL_BUTTON: 'Annuler',
-					DUPLICATE_ERROR:
-						'Nous avons procédé au remboursement de votre carte.',
-				},
-				CONFIRMED: {
-					TITLE: 'Remboursement sur votre carte confirmé.',
-					DESC:
-						'Nous avons procédé au remboursement de votre carte. Cette opération peut prendre 18 à 20 jours ouvrables, en fonction de votre processus de traitement des paiements et de votre banque.',
-					BUTTON: 'Remboursement confirmé',
-				},
-			},
 		},
 	},
 	//wishListModal.jsx

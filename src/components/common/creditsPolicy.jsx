@@ -2,10 +2,10 @@ import React from 'react';
 
 const CreditsPolicy = () => (
 	<div className='core-column-container core-content-container-pad core-container-content-pad-mobile terms-page'>
-		<h1 className='compilance-page-heading-1 big-text'>
+		<h1 className='compliance-page-heading-1 big-text'>
 			Headout Credits Policy
 		</h1>
-		<h2 className='compilance-page-heading-2'>
+		<h2 className='compliance-page-heading-2'>
 			General overview & Redemption
 		</h2>
 		<p>
@@ -44,7 +44,7 @@ const CreditsPolicy = () => (
 			credits purchasers & receiver of credits as a gift with information
 			about the redemption status of credits that they purchase.
 		</p>
-		<h1 className='compilance-page-heading-1'>Limitations</h1>
+		<h1 className='compliance-page-heading-1'>Limitations</h1>
 		<p>
 			Your Headout.com credits cannot be used to purchase other Headout
 			credits. Headout credits cannot be reloaded; resold; used for
@@ -131,7 +131,7 @@ const CreditsPolicy = () => (
 			portion of your Headout.com credits may be transferred to another
 			Headout.com account.
 		</p>
-		<h2 className='compilance-page-heading-2'>Risk of Loss.</h2>
+		<h2 className='compliance-page-heading-2'>Risk of Loss.</h2>
 		<p>
 			The risk of loss and title for Headout credits pass to the purchaser
 			upon our electronic transmission of the Headout Credits to the
@@ -145,7 +145,7 @@ const CreditsPolicy = () => (
 			conduct or fraud by any third party associated with any credits or
 			gift cards.
 		</p>
-		<h2 className='compilance-page-heading-2'>
+		<h2 className='compliance-page-heading-2'>
 			Use of Headout.com credits in Violation of these Terms and
 			Conditions.
 		</h2>
@@ -163,7 +163,7 @@ const CreditsPolicy = () => (
 			applied to a purchase) fraudulently, unlawfully, or otherwise in
 			violation of these terms and conditions.
 		</p>
-		<h2 className=' compilance-page-heading-2'>Limitation of Liability</h2>
+		<h2 className=' compliance-page-heading-2'>Limitation of Liability</h2>
 		<p>
 			TO THE FULL EXTENT PERMISSIBLE BY LAW, WE MAKE NO WARRANTIES,
 			EXPRESS OR IMPLIED, WITH RESPECT TO HEADOUT CREDITS OR YOUR
@@ -173,7 +173,7 @@ const CreditsPolicy = () => (
 			CREDITS ARE NON-FUNCTIONAL, YOUR SOLE REMEDY, AND OUR SOLE
 			LIABILITY, WILL BE THE REPLACEMENT OF THE HEADOUT CREDITS.
 		</p>
-		<h2 className='compilance-page-heading-2'>Disputes</h2>
+		<h2 className='compliance-page-heading-2'>Disputes</h2>
 		<p>
 			Any dispute or claim relating in any way to your Headout.com credits
 			will be resolved by binding arbitration, rather than in court,
@@ -207,7 +207,7 @@ const CreditsPolicy = () => (
 			in court to enjoin infringement or other misuse of intellectual
 			property rights
 		</p>
-		<h2 className='compilance-page-heading-2'>Limitation of Liability.</h2>
+		<h2 className='compliance-page-heading-2'>Limitation of Liability.</h2>
 		<p>
 			TO THE FULL EXTENT PERMISSIBLE BY LAW, WE MAKE NO WARRANTIES,
 			EXPRESS OR IMPLIED, WITH RESPECT TO HEADOUT CREDITS OR YOUR
@@ -218,7 +218,7 @@ const CreditsPolicy = () => (
 			LIABILITY, WILL BE THE REPLACEMENT OF THE HEADOUT CREDITS.
 		</p>
 
-		<h2 className='compilance-page-heading-2'>General Terms</h2>
+		<h2 className='compliance-page-heading-2'>General Terms</h2>
 		<p>
 			The{' '}
 			<a href={'https://www.headout.com/terms-of-use'}>
@@ -241,7 +241,7 @@ const CreditsPolicy = () => (
 			term will be deemed severable and will not affect the validity and
 			enforceability of any remaining terms and conditions.
 		</p>
-		<h2 className='compilance-page-heading-2'>
+		<h2 className='compliance-page-heading-2'>
 			Headout.com Credits Expiration
 		</h2>
 		<p>
