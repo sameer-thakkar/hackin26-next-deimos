@@ -71,6 +71,9 @@ const QIDS = {
 	PHILLIP_ISLAND_NATURE_PARK: {
 		ARRIVAL_BEFORE_EXP: 'PHILLIP_ISLAND_ARRIVAL_BEFORE_EXP',
 	},
+	INTERLAKEN_TANDEM_PARAGLIDING: {
+		BUYING_RESTRICTIONS: 'INTERLAKEN_TANDEM_PARAGLIDING_RESTRICTIONS',
+	},
 };
 
 const getHrefs = (lang = 'en') => {
@@ -100,6 +103,7 @@ const getQNAs = (lang, strings) => {
 		GARDEN_GLOW,
 		FLORAL_FANTASY,
 		PHILLIP_ISLAND_NATURE_PARK,
+		INTERLAKEN_TANDEM_PARAGLIDING,
 	} = strings.FAQS;
 
 	const Hrefs = getHrefs(lang);
@@ -166,7 +170,9 @@ const getQNAs = (lang, strings) => {
 				);
 			} else {
 				const shortenedAmendableUntil =
-					amendableUntil > 72 ? amendableUntil / 24 : amendableUntil;
+					amendableUntil > 72
+						? Math.floor(amendableUntil / 24)
+						: amendableUntil;
 				const daysOrHours =
 					amendableUntil > 72
 						? PLACEHOLDERS.DAYS
@@ -188,17 +194,24 @@ const getQNAs = (lang, strings) => {
 						answer: COMMON.BOOKING_FEE.ANSWER,
 				  }
 				: null,
-		ticketsForChildren: minAge =>
-			minAge
-				? {
-						qid: QIDS.COMMON.TICKETS_CHILDREN,
-						question: COMMON.TICKETS_CHILDREN.QUESTION,
-						answer: strings.formatString(
-							COMMON.TICKETS_CHILDREN.ANSWER,
-							minAge,
-						),
-				  }
-				: null,
+
+		ticketsForChildren: (minAge, isTicketRequiredForMinAge = false) => {
+			if (!minAge) return null;
+
+			const qid = QIDS.COMMON.TICKETS_CHILDREN;
+			const question = COMMON.TICKETS_CHILDREN.QUESTION;
+			const answer = isTicketRequiredForMinAge
+				? strings.formatString(
+						COMMON.TICKETS_CHILDREN.ANSWER.WITH_TICKET,
+						minAge,
+				  )
+				: strings.formatString(
+						COMMON.TICKETS_CHILDREN.ANSWER.NO_TICKET,
+						minAge,
+				  );
+
+			return { qid, question, answer };
+		},
 
 		durationOfExperience: (isFixedDuration, experienceDuration) => ({
 			qid: QIDS.COMMON.EXPERIENCE_DURATION,
@@ -282,6 +295,7 @@ const getQNAs = (lang, strings) => {
 			cancellationPolicy,
 			bookingFee,
 			minAge,
+			isTicketRequiredForMinAge,
 			isFixedDuration,
 			experienceDuration,
 			isInfoRequiredForAllPax,
@@ -290,7 +304,10 @@ const getQNAs = (lang, strings) => {
 
 			commonQuestions.bookingFee(bookingFee),
 
-			commonQuestions.ticketsForChildren(minAge),
+			commonQuestions.ticketsForChildren(
+				minAge,
+				isTicketRequiredForMinAge,
+			),
 
 			commonQuestions.durationOfExperience(
 				isFixedDuration,
@@ -791,6 +808,18 @@ const getQNAs = (lang, strings) => {
 			commonQuestions.modesOfPayment,
 		],
 	};
+
+	const interlakenTandemParaglidingQuestions = {
+		checkoutPage: ({ ...checkoutPageData }) =>
+			defaultQuestions.checkoutPage({ ...checkoutPageData }).concat({
+				qid: QIDS.INTERLAKEN_TANDEM_PARAGLIDING.BUYING_RESTRICTIONS,
+				question:
+					INTERLAKEN_TANDEM_PARAGLIDING.BUYING_RESTRICTIONS.QUESTION,
+				answer:
+					INTERLAKEN_TANDEM_PARAGLIDING.BUYING_RESTRICTIONS.ANSWER,
+			}),
+	};
+
 	return {
 		defaultQuestions,
 		dubaiSafariParkQuestions,
@@ -802,6 +831,7 @@ const getQNAs = (lang, strings) => {
 		gardensByTheBayQuestions,
 		floralFantasyQuestions,
 		phillipIslandNatureParkQuestions,
+		interlakenTandemParaglidingQuestions,
 	};
 };
 
@@ -823,6 +853,7 @@ const getFaqsById = (
 		gardensByTheBayQuestions,
 		floralFantasyQuestions,
 		phillipIslandNatureParkQuestions,
+		interlakenTandemParaglidingQuestions,
 	} = getQNAs(lang, strings);
 
 	const {
@@ -835,6 +866,7 @@ const getFaqsById = (
 		gardenGlow,
 		floralFantasy,
 		phillipIslandNaturePark,
+		interlakenTandemParagliding,
 	} = FAQ_POI_IDS;
 
 	if (selectionPageData) {
@@ -987,6 +1019,11 @@ const getFaqsById = (
 				bookingFee,
 				isInfoRequiredForAllPax,
 				showTicketsForChildrenQuestion: id !== '13942',
+			});
+		}
+		if (interlakenTandemParagliding.includes(id)) {
+			return interlakenTandemParaglidingQuestions.checkoutPage({
+				...checkoutPageData,
 			});
 		}
 		return defaultQuestions.checkoutPage({ ...checkoutPageData });

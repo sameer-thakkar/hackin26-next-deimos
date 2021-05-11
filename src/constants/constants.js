@@ -1647,6 +1647,7 @@ export const FAQ_POI_IDS = {
 	gardenGlow: ['7210'],
 	floralFantasy: ['13841'],
 	phillipIslandNaturePark: ['13942', '14496'],
+	interlakenTandemParagliding: ['13884'],
 };
 
 // Tgids for which "Free tickets for children" question should be hidden

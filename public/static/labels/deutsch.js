@@ -1722,8 +1722,12 @@ export const DE = {
 
 			TICKETS_CHILDREN: {
 				QUESTION: 'Sind Tickets für Kinder kostenlos?',
-				ANSWER:
-					'Kinder unter {0} Jahren benötigen kein Ticket. Sie erhalten freien Eintritt.',
+				ANSWER: {
+					NO_TICKET:
+						'Kinder unter {0} Jahren benötigen kein Ticket. Sie erhalten freien Eintritt.',
+					WITH_TICKET:
+						'Für Kinder unter {0} Jahren ist der Eintritt kostenlos. Es müssen allerdings trotzdem Tickets gebucht werden.',
+				},
 			},
 
 			EXPERIENCE_DURATION: {
@@ -1964,6 +1968,14 @@ export const DE = {
 					'Was ist, wenn es regnet? Kann ich den Termin trotz strenger Stornierungsbedingungen verschieben oder eine Rückerstattung erhalten?',
 				ANSWER:
 					'Wenn der Veranstaltungsort wegen Regen geschlossen ist, erstatten wir den vollen Betrag. Wenn der Veranstaltungsort geöffnet ist, gelten die Stornierungsbedingungen.',
+			},
+		},
+		INTERLAKEN_TANDEM_PARAGLIDING: {
+			BUYING_RESTRICTIONS: {
+				QUESTION:
+					'Gibt es beim Kauf dieser Tickets irgendwelche Einschränkungen?',
+				ANSWER:
+					'Kinder ab 6 Jahren können mit Einverständnis der Eltern an dem Erlebnis teilnehmen. Es gibt keine maximale Altersbeschränkung. Teilnehmer dürfen nicht mehr als 100 kg wiegen. ',
 			},
 		},
 	},

@@ -1845,8 +1845,12 @@ export const EN = {
 
 			TICKETS_CHILDREN: {
 				QUESTION: 'Are tickets free for children?',
-				ANSWER:
-					'Children under the age of {0} do not need a ticket. They can enter for free.',
+				ANSWER: {
+					NO_TICKET:
+						'Children under the age of {0} do not need a ticket. They can enter for free.',
+					WITH_TICKET:
+						'For children upto the age of {0}, admission is free of cost. Although, you still need to book tickets for them to allow entry.',
+				},
 			},
 
 			EXPERIENCE_DURATION: {
@@ -2116,6 +2120,14 @@ export const EN = {
 					'Can someone else use the ticket booked under my name?',
 				ANSWER:
 					'The tickets cannot be used by anyone else. If you are booking for another person kindly mention their name and other details while booking.',
+			},
+		},
+
+		INTERLAKEN_TANDEM_PARAGLIDING: {
+			BUYING_RESTRICTIONS: {
+				QUESTION: 'Are there any restrictions to buy these tickets?',
+				ANSWER:
+					"Children above the age of 6 years with their parent's consent can go for the experience. No maximum age restriction. Participants must be under 100kg/220lbs on the day of the experience. ",
 			},
 		},
 	},

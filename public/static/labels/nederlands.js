@@ -1796,8 +1796,12 @@ export const NL = {
 
 			TICKETS_CHILDREN: {
 				QUESTION: 'Zijn tickets gratis voor kinderen?',
-				ANSWER:
-					'Kinderen onder de {0} jaar hebben geen ticket nodig. Ze mogen gratis deelnemen.',
+				ANSWER: {
+					NO_TICKET:
+						'Kinderen onder de {0} jaar hebben geen ticket nodig. Ze mogen gratis deelnemen.',
+					WITH_TICKET:
+						'Kinderen tot de leeftijd van {0} hebben gratis toegang. Je moet echter wel tickets voor hen reserveren om toegang te krijgen.',
+				},
 			},
 
 			EXPERIENCE_DURATION: {
@@ -2068,6 +2072,13 @@ export const NL = {
 					'Kan iemand anders een ticket gebruiken dat op mijn naam is geboekt?',
 				ANSWER:
 					'De tickets kunnen niet door een andere persoon worden gebruikt. Als je tickets boekt voor een andere persoon, vul dan diens naam en gegevens in bij het boeken.',
+			},
+		},
+		INTERLAKEN_TANDEM_PARAGLIDING: {
+			BUYING_RESTRICTIONS: {
+				QUESTION: 'Zijn er beperkingen om deze tickets te kopen?',
+				ANSWER:
+					'Kinderen ouder dan 6 jaar kunnen met toestemming van hun ouders deelnemen aan de ervaring. Er geldt geen maximum leeftijd. Deelnemers moeten op de dag van de belevenis onder de 100 kg zijn. ',
 			},
 		},
 	},

@@ -1749,8 +1749,12 @@ export const IT = {
 			},
 			TICKETS_CHILDREN: {
 				QUESTION: 'I biglietti sono gratuiti per i bambini?',
-				ANSWER:
-					'I bambini di età inferiore a {0} anni non hanno bisogno di un biglietto. Possono entrare gratuitamente.',
+				ANSWER: {
+					NO_TICKET:
+						'I bambini di età inferiore a {0} anni non hanno bisogno di un biglietto. Possono entrare gratuitamente.',
+					WITH_TICKET:
+						"Per i bambini fino all'età di {0}, l'ingresso è gratuito. In ogni caso, sarà necessario prenotare i biglietti anche per loro per garantire l'ingresso ai bambini sotto la soglia di età.",
+				},
 			},
 			EXPERIENCE_DURATION: {
 				QUESTION: 'Qual è la durata della mia esperienza?',
@@ -1993,6 +1997,14 @@ export const IT = {
 						'Può qualcun altro utilizzare il biglietto prenotato a mio nome?',
 					ANSWER:
 						'Les billets sont nominatifs et ne peuvent pas être utilisés par un tiers. Si vous réservez pour une autre personne, veuillez mentionner son nom et ses coordonnées lors de la réservation.',
+				},
+			},
+			INTERLAKEN_TANDEM_PARAGLIDING: {
+				BUYING_RESTRICTIONS: {
+					QUESTION:
+						'Ci sono delle restrizioni per comprare questi biglietti?',
+					ANSWER:
+						"I bambini di età superiore ai 6 anni, con il consenso dei loro genitori, possono partecipare a questa esperienza. Nessuna restrizione di età massima. I partecipanti devono avere un peso inferiore a 100kg/220lbs quando si presentano il giorno dell'esperienza. ",
 				},
 			},
 		},

@@ -330,7 +330,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		const breakup = getBreakup(booking);
 		const priceProfile = getPriceProfile(pricing, booking);
 		const finalProfilePersons = priceProfile.get('persons');
-		const minAge = getMinAgeForTickets(id, finalProfilePersons);
+		const { minAge, isTicketRequiredForMinAge } =
+			getMinAgeForTickets(id, finalProfilePersons) ?? {};
 
 		if (!selectedDate || !selectedTime || !selectedTourId) {
 			return <PageLoader />;
@@ -408,7 +409,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 								pricePayableBreakup?.getIn([3, 'name']) ===
 									'Fees' &&
 								pricePayableBreakup?.getIn([3, 'value']) > 0,
-							minAge: minAge,
+							minAge,
+							isTicketRequiredForMinAge,
 							isFixedDuration: !!experienceDuration,
 							experienceDuration,
 							isInfoRequiredForAllPax: isInfoRequiredForAllPax(

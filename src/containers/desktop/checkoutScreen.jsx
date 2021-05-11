@@ -684,7 +684,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			paymentMethodsInfo,
 			paymentMethod,
 		);
-		const minAge = getMinAgeForTickets(id, finalProfilePersons);
+		const { minAge, isTicketRequiredForMinAge } =
+			getMinAgeForTickets(id, finalProfilePersons) ?? {};
 
 		const experiencePolicyInfo = getExperiencePolicyInfo(
 			pricing,
@@ -781,7 +782,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								pricePayableBreakup?.getIn([3, 'name']) ===
 									'Fees' &&
 								pricePayableBreakup?.getIn([3, 'value']) > 0,
-							minAge: minAge,
+							minAge,
+							isTicketRequiredForMinAge,
 							isFixedDuration: !!experienceDuration,
 							experienceDuration,
 							isInfoRequiredForAllPax: isInfoRequiredForAllPax(

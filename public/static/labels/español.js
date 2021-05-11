@@ -1738,8 +1738,12 @@ export const ES = {
 			},
 			TICKETS_CHILDREN: {
 				QUESTION: '¿Hay entradas gratuitas para niños?',
-				ANSWER:
-					'Los niños menos de {0} no necesitan entrada y pueden entrar gratis.',
+				ANSWER: {
+					NO_TICKET:
+						'Los niños menos de {0} no necesitan entrada y pueden entrar gratis.',
+					WITH_TICKET:
+						'La entrada para niños de hasta {0} años es gratuita. Sin embargo, es necesario reservar entradas para ellos para que puedan ingresar',
+				},
 			},
 			EXPERIENCE_DURATION: {
 				QUESTION: '¿Cuánto dura mi experiencia?',
@@ -1989,6 +1993,14 @@ export const ES = {
 					'¿Puede otra persona utilizar la entrada reservada a mi nombre?',
 				ANSWER:
 					'Estas entradas no pueden ser utilizadas por otra persona. Si has reservado para alguien más, te pedimos por favor que especifiques su nombre y datos al hacer la reserva.',
+			},
+		},
+		INTERLAKEN_TANDEM_PARAGLIDING: {
+			BUYING_RESTRICTIONS: {
+				QUESTION:
+					'¿Hay alguna restricción para comprar estas entradas?',
+				ANSWER:
+					'Los niños mayores de 6 años, con el consentimiento de sus padres, pueden participar en la experiencia. No hay restricción de edad máxima. Los participantes deben pesar menos de 100 kg el día de la experiencia.',
 			},
 		},
 	},

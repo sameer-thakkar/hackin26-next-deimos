@@ -1196,19 +1196,28 @@ export const getMinAgeForTickets = (id, finalProfilePersons) => {
 	if (HIDDEN_TGIDS_TICKETS_CHILDREN.includes(id)) return null;
 
 	if (Object.keys(SHOW_TGIDS_TICKETS_CHILDREN).includes(id))
-		return SHOW_TGIDS_TICKETS_CHILDREN[id];
+		return { minAge: SHOW_TGIDS_TICKETS_CHILDREN[id] };
 
 	const isInfantTypeAvailable = finalProfilePersons.find(
 		person => person.get('type') === 'INFANT',
 	);
 
-	if (isInfantTypeAvailable) return isInfantTypeAvailable.get('ageFrom');
+	if (isInfantTypeAvailable)
+		return { minAge: isInfantTypeAvailable.get('ageFrom') };
 
 	const isChildTypeAvailable = finalProfilePersons.find(
 		person => person.get('type') === 'CHILD',
 	);
 
-	if (isChildTypeAvailable) return isChildTypeAvailable.get('ageFrom');
+	if (isChildTypeAvailable) {
+		const price = isChildTypeAvailable.get('price');
+		return price === 0
+			? {
+					minAge: isChildTypeAvailable.get('ageTo'),
+					isTicketRequiredForMinAge: true,
+			  }
+			: { minAge: isChildTypeAvailable.get('ageFrom') };
+	}
 
 	return null;
 };
