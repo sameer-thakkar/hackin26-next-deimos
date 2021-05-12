@@ -272,7 +272,9 @@ class SuperCategoryPageElements extends React.Component {
 						</div>
 					</Conditional>
 					<div className='core-column-container'>
-						<FeedSectionHeader title='Bestsellers' />
+						<FeedSectionHeader
+							title={strings.CTP_CFP_BESTSELLERS.title}
+						/>
 						<div className='products-wrapper' key='best-sellers'>
 							<ProductCardGrid
 								location={location}
@@ -286,7 +288,9 @@ class SuperCategoryPageElements extends React.Component {
 						</div>
 					</div>
 					<div className='core-column-container'>
-						<FeedSectionHeader title='Browse by categories' />
+						<FeedSectionHeader
+							title={strings.BROWSE_BY_CATEGORIES}
+						/>
 						<div className='square-categories-wrapper'>
 							{this.getSquareCategories()}
 						</div>

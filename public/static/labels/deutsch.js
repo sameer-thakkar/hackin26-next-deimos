@@ -1990,4 +1990,5 @@ export const DE = {
 		CARD: 'Kredit- oder Debitkarte',
 		IDEAL_CHECKOUT: 'iDEAL',
 	},
+	BROWSE_BY_CATEGORIES: 'Kategorien durchstöbern',
 };

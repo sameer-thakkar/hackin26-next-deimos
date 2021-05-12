@@ -4,7 +4,7 @@ export const PT = {
 	CTP_CFP_NOT_IN_YOUR_CITY: 'Não está na sua cidade?',
 	CTP_CFP_FRET_NOT: 'Não se preocupe, há mais opções para você',
 	CTP_CFP_BESTSELLERS: {
-		title: 'Mais Vendidos',
+		title: 'Mais vendidos',
 		description: 'Encontre nossas experiências mais populares',
 	},
 	CTP_CFP_COLLECTIONS: {
@@ -16,6 +16,7 @@ export const PT = {
 		title: 'Melhores Experiências em {0}',
 		description: 'Atividades escolhidas a dedo só para você',
 	},
+	BROWSE_BY_CATEGORIES: 'Buscar por categorias',
 	CTP_CFP_THIS_WEEK_ONLY: 'Apenas Esta Semana',
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Seleções da Headout',

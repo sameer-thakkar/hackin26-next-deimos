@@ -16,6 +16,7 @@ export const NL = {
 		title: 'Topervaringen in {0}',
 		description: 'Zorgvuldig gekozen activiteiten speciaal voor jou',
 	},
+	BROWSE_BY_CATEGORIES: 'Zoeken per categorie',
 	CTP_CFP_THIS_WEEK_ONLY: 'Alleen deze week geldig',
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Headouts Suggesties',

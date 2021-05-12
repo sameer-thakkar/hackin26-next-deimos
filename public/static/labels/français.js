@@ -5,13 +5,14 @@ export const FR = {
 	CTP_CFP_FRET_NOT:
 		"Pas d'inquiétude, il y en a d'autres parmi lesquelles vous pouvez choisir.",
 	CTP_CFP_BESTSELLERS: {
-		title: 'Meilleures Ventes',
+		title: 'Meilleures ventes',
 		description: 'Parcourez nos activités les plus populaires',
 	},
 	CTP_CFP_COLLECTIONS: {
 		title: 'Collections',
 		description: 'Découvrez des activités par thème',
 	},
+	BROWSE_BY_CATEGORIES: 'Rechercher par catégories',
 	CTP_CFP_TOP_TEN_EXP: '10 Meilleures Expériences',
 	CTP_CFP_TOP_EXP_IN_CITY: {
 		title: 'Meilleures Expériences à {0}',

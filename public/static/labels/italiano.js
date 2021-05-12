@@ -5,13 +5,14 @@ export const IT = {
 	CTP_CFP_FRET_NOT:
 		'Non preoccuparti, ci sono altre esperienze tra cui puoi scegliere',
 	CTP_CFP_BESTSELLERS: {
-		title: 'Le più vendute',
+		title: 'I più venduti',
 		description: 'Sfoglia le nostre offerte più popolari',
 	},
 	CTP_CFP_COLLECTIONS: {
 		title: 'Collezioni',
 		description: 'Scopri le esperienze disponibili per questo tema!',
 	},
+	BROWSE_BY_CATEGORIES: 'Cerca per categoria',
 	CTP_CFP_TOP_TEN_EXP: 'Le 10 migliori esperienze',
 	CTP_CFP_TOP_EXP_IN_CITY: {
 		title: 'Le migliori esperienze in {0}',

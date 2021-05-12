@@ -4,13 +4,14 @@ export const ES = {
 	CTP_CFP_NOT_IN_YOUR_CITY: '¿No es la ciudad que estás buscando?',
 	CTP_CFP_FRET_NOT: 'No te preocupes, tenemos otras opciones para ti',
 	CTP_CFP_BESTSELLERS: {
-		title: 'Lo Más Vendido',
+		title: 'Los más vendidos',
 		description: 'Explora nuestras experiencias más populares',
 	},
 	CTP_CFP_COLLECTIONS: {
 		title: 'Colecciones',
 		description: 'Descubre experiencias únicas en los mejores destinos',
 	},
+	BROWSE_BY_CATEGORIES: 'Busca por categoría',
 	CTP_CFP_TOP_TEN_EXP: 'Las Mejores Experiencias',
 	CTP_CFP_TOP_EXP_IN_CITY: {
 		title: 'Las Mejores Experiencias en {0}',

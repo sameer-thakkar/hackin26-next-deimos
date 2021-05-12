@@ -7,6 +7,7 @@ export const EN = {
 		title: 'Bestsellers',
 		description: 'Browse our most popular experiences now',
 	},
+	BROWSE_BY_CATEGORIES: 'Browse by categories',
 	CTP_CFP_COLLECTIONS: {
 		title: 'Collections',
 		description: 'Discover experiences based on these themes',
