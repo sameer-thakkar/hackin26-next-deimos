@@ -385,10 +385,10 @@ class ConfirmationPage extends React.Component {
 		getStatusText(orderStatusConfirmation, bookingStatus) ===
 			ORDER_STATUS_TYPES.COMPLETED &&
 		tickets &&
-		tickets.url ? (
+		tickets.get('url') ? (
 			<div
 				className='view-tickets-button'
-				onClick={() => handleViewTickets(tickets.url)}
+				onClick={() => handleViewTickets(tickets.get('url'))}
 			>
 				<LSpan>{strings.CNF_PAGE.VIEW_TICKETS}</LSpan>
 			</div>

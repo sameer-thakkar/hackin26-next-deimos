@@ -120,10 +120,12 @@ class OrderStatusSection extends React.Component {
 					</div>
 					{orderStatusText === ORDER_STATUS_TYPES.COMPLETED &&
 					tickets &&
-					tickets.url ? (
+					tickets.get('url') ? (
 						<div
 							className='view-tickets-button'
-							onClick={() => this.handleViewTickets(tickets.url)}
+							onClick={() =>
+								this.handleViewTickets(tickets.get('url'))
+							}
 						>
 							<LSpan>{strings.CNF_PAGE.VIEW_TICKETS}</LSpan>
 						</div>
