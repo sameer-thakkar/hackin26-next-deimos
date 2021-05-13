@@ -24,6 +24,7 @@ class EmailLoginBoxSection extends React.Component {
 		if (isSending) return;
 		const { sendLoginEmail, router, host } = this.props;
 		const { query, pathname, asPath } = router;
+		const { lang = 'en' } = query;
 		const location = getLocationObjectFromRouter(query, pathname, asPath);
 		const redirectUrl = encodeURIComponent(
 			`${location.href}${location.search}`,
@@ -33,6 +34,7 @@ class EmailLoginBoxSection extends React.Component {
 			sendLoginEmail({
 				email,
 				redirectUrl,
+				language: lang,
 				host,
 				onSuccess: this.onSuccess,
 				onFailure: () => this.setState({ isSending: false }),

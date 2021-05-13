@@ -305,11 +305,12 @@ export const signOut = () => (dispatch, getState) => {
 export const requestEmailLoginLink = ({
 	email,
 	redirectUrl,
+	language,
 	host,
 	onSuccess,
 	onFailure,
 }) => () => {
-	const postOptions = getPostRequest({ email, redirectUrl });
+	const postOptions = getPostRequest({ email, redirectUrl, language });
 	const { headers } = postOptions;
 	const customHeaders = new Headers(headers);
 	customHeaders.append(CUSTOM_HEADER.ORIGIN, `https://${host}`);
