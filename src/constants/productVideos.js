@@ -94,7 +94,7 @@ const PRODUCT_VIDEOS = {
 	926: 'x6c1d3ZoVMY',
 	1866: 'M2fA34iZJmk',
 	1878: 'eCVSa0y_KFA',
-	1875: 'UMvG9OglK6w',
+	1875: 'yN9krguTeLQ',
 	6111: 'G-xVN9aOjWI',
 	1870: '-rIbc-iEFy0',
 	7353: 'EbcyGHrfF4Y',
@@ -219,6 +219,7 @@ const PRODUCT_VIDEOS = {
 	10546: 'ucFP4WlqjF0',
 	10549: 'kQSRvp1RIJA',
 	13843: 'fVUo_bYiWOA',
+	8541: 'B3MPpsay5Lo',
 };
 
 export default PRODUCT_VIDEOS;
