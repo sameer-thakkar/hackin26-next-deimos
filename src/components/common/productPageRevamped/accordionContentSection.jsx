@@ -1,0 +1,160 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+import DangerousHTML from '../dangerousHTML';
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+import Accordion from './accordion';
+
+const Wrapper = styled.div`
+	margin-top: 4.4rem;
+`;
+
+const SectionHeading = styled.h2`
+	color: ${colors.GREY['44']};
+	font-family: ${fonts.HALYARD_DISPLAY};
+	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+	letter-spacing: 0.8px;
+	font-size: 2.4rem;
+
+	@media (max-width: 768px) {
+		font-size: 2.1rem;
+	}
+`;
+
+const HtmlContentWrapper = styled.div`
+	.content-html {
+		margin-top: 0.8rem;
+		width: 90%;
+		color: ${colors.GREY['44']};
+		font-weight: ${fonts.FONT_WEIGHT.LIGHT};
+		h3,
+		h2 {
+			font-family: ${fonts.HALYARD_DISPLAY};
+			letter-spacing: 0.06rem;
+			color: ${colors.GREY['44']};
+			font-size: 1.8rem;
+			font-weight: 500;
+			margin-bottom: 1.6rem;
+
+			margin-top: 2.4rem;
+
+			:first-child {
+				margin-top: 1.6rem;
+			}
+		}
+		p,
+		li {
+			font-size: 1.7rem;
+		}
+		li {
+			line-height: 3.2rem;
+			margin-bottom: 0.8rem;
+		}
+
+		ul {
+			list-style: unset;
+			padding: 0 2rem;
+			:not(:last-child) {
+				margin-bottom: 1.6rem;
+			}
+		}
+		p {
+			line-height: 2.8rem;
+
+			margin-bottom: 1rem;
+			:last-child {
+				margin-bottom: 0;
+			}
+			:first-child > strong {
+				margin-top: 0.8rem;
+			}
+		}
+		strong {
+			font-family: ${fonts.HALYARD_DISPLAY};
+			letter-spacing: 0.06rem;
+			display: block;
+			margin-top: 2.4rem;
+			margin-bottom: 1rem;
+
+			+ br {
+				display: none;
+			}
+		}
+	}
+
+	@media (max-width: 768px) {
+		.content-html {
+			width: 100%;
+			ul {
+				padding: 0 1.6rem;
+			}
+			p,
+			li {
+				font-size: 1.4rem;
+				line-height: 2rem;
+			}
+			h3,
+			h2,
+			strong {
+				font-size: 1.5rem;
+				margin-bottom: 0.8rem;
+				font-weight: 500;
+			}
+		}
+	}
+`;
+
+const HtmlContent = ({ disableTranslate, htmlContent }) => {
+	const className = disableTranslate ? 'notranslate' : 'translate';
+	const whiteSpaceStrippedContent = htmlContent
+		.replace(/[\s]+/g, ' ')
+		.replace(/<h2>(.*)<\/h2>/, '');
+	return (
+		<HtmlContentWrapper>
+			<DangerousHTML
+				html={whiteSpaceStrippedContent}
+				className={`content-html ${className}`}
+			/>
+		</HtmlContentWrapper>
+	);
+};
+
+const AccordionContentSection = ({
+	disableTranslate,
+	htmlContent,
+	children,
+	heading,
+	isOpenOverride,
+}) => {
+	const extractedHeading = heading
+		? heading
+		: htmlContent.match(/<h2>(.*?)</)[1];
+
+	return (
+		<Wrapper>
+			<Accordion
+				header={<SectionHeading>{extractedHeading}</SectionHeading>}
+				isOpenOverride={isOpenOverride}
+			>
+				{htmlContent ? (
+					<HtmlContent
+						disableTranslate={disableTranslate}
+						htmlContent={htmlContent}
+					/>
+				) : (
+					children
+				)}
+			</Accordion>
+		</Wrapper>
+	);
+};
+
+AccordionContentSection.propTypes = {
+	heading: PropTypes.string,
+	htmlContent: PropTypes.string,
+	disableTranslate: PropTypes.bool,
+	isOpenOverride: PropTypes.bool,
+};
+
+export default AccordionContentSection;

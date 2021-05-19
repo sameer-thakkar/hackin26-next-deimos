@@ -1,0 +1,247 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import { connect } from 'react-redux';
+import withCookies from 'HOC/withCookies';
+import { withRouter } from 'next/router';
+import { setBookingDate } from 'Actions/booking';
+import ContentBookButton from './contentBookButton';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import BestPriceGuaranteed from './bestPriceGuaranteed';
+import DualMonthCalendar from './dualMonthBookingCalendar';
+import {
+	getBooking,
+	getCitiesMap,
+	getHost,
+	getPricing,
+	getUser,
+} from 'Utils/stateUtils';
+import { strings } from 'Constants/strings';
+import { computeDaysTillExperience, formatUsingMoment } from 'Utils/dateUtils';
+import Conditional from 'Components/common/conditional';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import { getTourCityCode } from 'Utils/productUtils';
+import { trackEvent } from 'Utils/analytics';
+import TourBasicPriceWrapper from './tourBasicPriceWrapper';
+
+import { DropdownArrowSolidSvg } from 'Assets/svg/productPage';
+import styled from 'styled-components';
+import fonts from 'Static/typography/fonts';
+import colors from 'Static/typography/colors';
+import { CashbackBlock } from 'Components/common/productPageRevamped/cashbackBlock';
+
+const BookNowCard = styled.div`
+	font-family: ${fonts.HALYARD_TEXT};
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	border: 1px solid ${colors.GREY.E2};
+	border-radius: 0.4em;
+
+	.date-selection-wrapper {
+		height: 5em;
+		border: 1px solid ${colors.GREY.E2};
+		border-radius: 0.2em;
+		margin-top: 2.2em;
+		display: flex;
+		width: 100%;
+		align-items: center;
+		cursor: pointer;
+		justify-content: space-between;
+
+		transition: all 0.7s ease;
+
+		:hover {
+			box-shadow: 0px 3px 4px ${colors.GREY.LIGHTEST};
+		}
+
+		.date-selection-button {
+			align-items: center;
+			color: ${colors.GREY['44']};
+			font-size: 1.5em;
+			line-height: 1.5em;
+			cursor: pointer;
+			padding: 0 1em;
+		}
+	}
+	.dropdown-div {
+		width: 3.4em;
+		height: 100%;
+		background: ${colors.GREY.G7};
+		display: flex;
+		align-items: center;
+		justify-content: center;
+
+		.dropdown-svg {
+			width: 1.2em;
+			height: 1.2em;
+			fill: ${colors.GREY['66']};
+		}
+	}
+`;
+
+const Divider = styled.hr`
+	width: 100%;
+	border-color: ${colors.GREY.E2};
+`;
+
+const BookerBottomWrapper = styled.div`
+	padding: 1.8em 2em;
+`;
+
+class BookButtonCardElements extends React.Component {
+	static propTypes = {
+		product: PropTypes.object.isRequired,
+		pricing: PropTypes.object,
+		booking: PropTypes.object,
+		onDateChange: PropTypes.func.isRequired,
+		citiesMap: PropTypes.object.isRequired,
+		user: PropTypes.object,
+		cookies: PropTypes.object,
+		host: PropTypes.string.isRequired,
+	};
+
+	state = {
+		isCalendarOpen: false,
+		isGetTicketsClicked: false,
+		isTooltipOpen: false,
+	};
+
+	componentDidUpdate(prevProps) {
+		const { product, pricing, booking, citiesMap } = this.props;
+		const { booking: prevBooking } = prevProps;
+		if (booking && prevBooking) {
+			const { id, selectedDate: date } = booking;
+			const { selectedDate: prevDate } = prevBooking;
+			if (pricing && date && date !== prevDate) {
+				const flowType = getAnalyticsFlowType(pricing);
+				const timeZone = citiesMap.getIn([
+					getTourCityCode(product),
+					'timeZone',
+				]);
+				trackEvent({
+					eventName: 'Experience Date Selected',
+					'Tour Group ID': Number(id),
+					'Flow Type': flowType,
+					'Experience Date': date,
+					'Lead Time Days': computeDaysTillExperience(date, timeZone),
+				});
+			}
+		}
+	}
+
+	onClickDateSelector = () => {
+		this.setState({ isGetTicketsClicked: false });
+		this.showDateSelector();
+	};
+
+	onClickGetTickets = () => {
+		this.showDateSelector();
+		this.setState({ isGetTicketsClicked: true });
+	};
+
+	getDateSelector = () => {
+		const { booking } = this.props;
+		let dateSelected;
+		if (booking) {
+			const { selectedDate } = booking;
+			dateSelected = selectedDate;
+		}
+		const text = dateSelected
+			? formatUsingMoment(dateSelected, 'ddd, D MMM YYYY')
+			: strings.BBC_CTA_SELECT_DATE;
+		return (
+			<div
+				className='date-selection-wrapper'
+				onClick={this.onClickDateSelector}
+			>
+				<LSpan className='date-selection-button'>{text}</LSpan>
+				<div className='dropdown-div'>{this.dropdownArrowSolid}</div>
+			</div>
+		);
+	};
+
+	getBookingCalendarHTML = () => (
+		<DualMonthCalendar
+			shouldScrollIntoView
+			id={String(this.props.product.get('id'))}
+			onClose={() => this.setState({ isCalendarOpen: false })}
+			isGetTicketsClicked={this.state.isGetTicketsClicked}
+			useGetTicketsClicked={true}
+			changeQueryOnSelection={false}
+			excludedClassesForClosingCalendar={[
+				'date-selection-wrapper',
+				'date-selection-button',
+				'dropdown-div',
+				'dropdown-svg',
+			]}
+		/>
+	);
+
+	showDateSelector = () => {
+		this.setState({ isCalendarOpen: !this.state.isCalendarOpen });
+	};
+
+	dropdownArrowSolid = (<DropdownArrowSolidSvg className='dropdown-svg' />);
+
+	render() {
+		const { product, cookies, user, host } = this.props;
+		const { isCalendarOpen } = this.state;
+		const { listingPrice, discountedFuturesListingPrice } = product;
+		const isInventoryAvailable = !!listingPrice;
+		const { cashbackValue } = listingPrice || {};
+		return (
+			<BookNowCard>
+				<CashbackBlock
+					product={product}
+					cookies={cookies}
+					host={host}
+					user={user}
+					isProductPage
+				/>
+				<Conditional if={cashbackValue && cashbackValue > 0}>
+					<Divider />
+				</Conditional>
+				<BookerBottomWrapper>
+					{isInventoryAvailable ? (
+						<TourBasicPriceWrapper product={product} />
+					) : null}
+					<Conditional if={isInventoryAvailable}>
+						{this.getDateSelector()}
+					</Conditional>
+					{isCalendarOpen ? this.getBookingCalendarHTML() : null}
+					<ContentBookButton
+						openDateCalendar={this.onClickGetTickets}
+					/>
+					<Conditional if={!discountedFuturesListingPrice}>
+						<BestPriceGuaranteed />
+					</Conditional>
+				</BookerBottomWrapper>
+			</BookNowCard>
+		);
+	}
+}
+
+const mapStateToProps = (state, ownProps) => {
+	const id = ownProps.router.query.id;
+	return {
+		booking: getBooking(state, id),
+		pricing: getPricing(state, id),
+		citiesMap: getCitiesMap(state),
+		user: getUser(state),
+		host: getHost(state),
+	};
+};
+
+const mapDispatchToProps = dispatch => ({
+	onDateChange({ id, date }) {
+		dispatch(setBookingDate({ id, date }));
+	},
+});
+
+const BookButtonCard = withRouter(
+	withCookies(
+		connect(mapStateToProps, mapDispatchToProps)(BookButtonCardElements),
+	),
+);
+
+export default BookButtonCard;

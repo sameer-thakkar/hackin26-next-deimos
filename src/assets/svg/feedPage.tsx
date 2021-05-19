@@ -573,6 +573,25 @@ export const WishlistFlagSvg = props => {
 	);
 };
 
+export const WishListFlagSvgNew = ({ strokeColor, otherProps }) => {
+	return (
+		<svg
+			width='11'
+			height='14'
+			viewBox='0 0 11 14'
+			fill='none'
+			{...otherProps}
+		>
+			<path
+				d='M10.3333 13L5.66667 9.66667L1 13V2.33333C1 1.97971 1.14048 1.64057 1.39052 1.39052C1.64057 1.14048 1.97971 1 2.33333 1H9C9.35362 1 9.69276 1.14048 9.94281 1.39052C10.1929 1.64057 10.3333 1.97971 10.3333 2.33333V13Z'
+				stroke={strokeColor ?? '#666666'}
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+		</svg>
+	);
+};
+
 export const SmallSearchIconSvg = props => {
 	return (
 		<svg viewBox='0 0 16 16' fill='none' {...props}>

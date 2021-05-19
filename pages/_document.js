@@ -152,6 +152,10 @@ class MyDocument extends Document {
 						sizes='16x16'
 					/>
 					<link rel='shortcut icon' href={favicon} />
+					<link
+						rel='stylesheet'
+						href='https://use.typekit.net/uet6lwb.css'
+					/>
 					{isWhitelabelHost ? null : (
 						<link
 							rel='mask-icon'

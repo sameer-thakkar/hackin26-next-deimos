@@ -160,6 +160,24 @@ export const StartIcon = props => {
 	);
 };
 
+export const StarIcon = props => (
+	<svg
+		width='19'
+		height='18'
+		viewBox='0 0 19 18'
+		fill='none'
+		xmlns='http://www.w3.org/2000/svg'
+	>
+		<path
+			d='M9.20833 1.125L11.7833 6.34167L17.5417 7.18333L13.375 11.2417L14.3583 16.975L9.20833 14.2667L4.05833 16.975L5.04167 11.2417L0.875 7.18333L6.63333 6.34167L9.20833 1.125Z'
+			fill='#FF007A'
+			stroke='#FF007A'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+	</svg>
+);
+
 export const taxiSvg = props => {
 	return (
 		<svg

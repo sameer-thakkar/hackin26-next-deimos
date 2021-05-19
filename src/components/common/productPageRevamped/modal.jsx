@@ -1,0 +1,153 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+import colors from 'Static/typography/colors';
+
+const CoreModalContainer = styled.div`
+	position: fixed;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.5);
+	opacity: 1;
+	z-index: 999;
+	transition: all 0.2s ease;
+
+	&.right-end-modal {
+		justify-content: flex-end;
+		align-items: flex-start;
+	}
+
+	&.core-modal-hide {
+		opacity: 0;
+		height: 0;
+		top: 50%;
+	}
+`;
+
+const CoreModalContent = styled.div`
+	overflow: auto;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-width: 80%;
+	min-height: 50%;
+	background: ${colors.WHITE};
+	box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+	align-items: center;
+	justify-content: center;
+
+	&.display-block {
+		display: block;
+	}
+
+	&.fixed-width {
+		min-width: auto;
+		width: 37.5em;
+	}
+
+	&.large-fixed-width {
+		min-width: auto;
+		width: 60em;
+	}
+
+	&.full-width {
+		min-width: auto;
+		width: 100vw;
+	}
+
+	&.full-width-height {
+		min-width: auto;
+		width: 100vw;
+		height: 100vh;
+	}
+`;
+
+/**
+ * This is a core modal component
+ * The show/hide animation styles can be overridden via a combination of
+ * "containerClassName" and "containerHideClassName"
+ */
+class Modal extends React.Component {
+	componentDidMount() {
+		this.toggleBodyOverflow(this.props.open);
+	}
+
+	componentWillUnmount() {
+		this.toggleBodyOverflow(false);
+	}
+
+	bodyHasOverflowHidden() {
+		return window.document.body.className.includes('overflow-hidden');
+	}
+
+	// Prevents scrolling background
+	toggleBodyOverflow = isOpen => {
+		if (isOpen === true && !this.bodyHasOverflowHidden()) {
+			window.document.body.className +=
+				window.document.body.className === ''
+					? 'overflow-hidden'
+					: ' overflow-hidden';
+		} else if (!isOpen) {
+			window.document.body.className = window.document.body.className.replace(
+				/(?:\soverflow-hidden|overflow-hidden\s|^overflow-hidden)/,
+				'',
+			);
+		}
+	};
+	render() {
+		const {
+			open,
+			containerClassName,
+			containerHideClassName,
+			contentClassName,
+			onRequestClose,
+			children,
+		} = this.props;
+		return open ? (
+			<CoreModalContainer
+				className={` ${containerClassName} ${
+					!open ? `core-modal-hide ${containerHideClassName}` : ''
+				}`}
+				onClick={e => {
+					e.preventDefault();
+					if (onRequestClose) {
+						onRequestClose(e);
+					}
+				}}
+			>
+				<CoreModalContent
+					className={` ${contentClassName}`}
+					onClick={e => {
+						// need both as one was not enough
+						e.stopPropagation();
+						e.preventDefault();
+					}}
+				>
+					{children}
+				</CoreModalContent>
+			</CoreModalContainer>
+		) : null;
+	}
+}
+
+Modal.propTypes = {
+	containerClassName: PropTypes.string,
+	containerHideClassName: PropTypes.string,
+	contentClassName: PropTypes.string,
+	open: PropTypes.bool.isRequired,
+	children: PropTypes.any.isRequired,
+	onRequestClose: PropTypes.func,
+};
+
+Modal.defaultProps = {
+	containerClassName: '',
+	containerHideClassName: '',
+	contentClassName: '',
+};
+
+export default Modal;

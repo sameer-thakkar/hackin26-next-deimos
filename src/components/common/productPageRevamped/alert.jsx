@@ -1,0 +1,199 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import Carousel from 'nuka-carousel';
+import styled from 'styled-components';
+
+import Modal from './modal';
+import HtmlSection from 'Components/common/productPageRevamped/htmlSection';
+import { strings } from 'Constants/strings';
+
+import { CrossSvg, ShieldSvg } from 'Assets/svg/productPage';
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+
+const Wrapper = styled.div`
+	display: grid;
+	padding: 1.6rem;
+	border-radius: 1.2em;
+	background: ${colors.LIGHT_BLUE};
+	color: ${colors.GREY['44']};
+	grid-row-gap: 0.8rem;
+	grid-column-gap: 1.5rem;
+	grid-template-columns: min-content auto;
+	grid-template-areas: 'icon title' 'alert-content alert-content';
+	margin: 3.2rem 0;
+
+	@media (max-width: 768px) {
+		.product-alert-modal-content {
+			width: 100% !important;
+			min-height: 200px !important;
+		}
+		.product-alert-modal-control {
+			align-items: flex-end !important;
+		}
+	}
+`;
+
+const CloseButton = styled.div`
+	height: 2.4rem;
+	width: 2.4rem;
+	z-index: 2;
+	position: absolute;
+	top: 0;
+	right: 0;
+	margin: 0.8rem;
+`;
+
+const AlertIcon = styled.div`
+	grid-area: icon;
+	width: 1.6rem;
+	height: 2rem;
+`;
+
+const AlertTitle = styled.div`
+	font-family: ${fonts.HALYARD_DISPLAY};
+	grid-area: title;
+	font-size: 1.5rem;
+	font-weight: 500;
+	align-self: center;
+`;
+
+const AlertDescription = styled.div`
+	grid-area: alert-content;
+	width: 85%;
+	font-size: 1.4rem;
+	line-height: 2.2rem;
+
+	@media (max-width: 768px) {
+		font-size: 1.2rem;
+		width: auto;
+	}
+`;
+
+const AlertReadMore = styled.div`
+	display: inline-block;
+	margin-left: 0.4rem;
+	font-size: 1.2rem;
+	text-decoration: underline;
+	cursor: pointer;
+`;
+
+const ProductAlertModalWrapper = styled.div`
+	display: grid;
+	height: 100%;
+	width: 100%;
+	grid-template-columns: 1.5fr 2fr;
+	grid-template-areas: 'images content';
+	grid-column-gap: 2rem;
+	color: ${colors.GREY['44']};
+
+	@media (max-width: 768px) {
+		max-height: 100vh;
+		display: block;
+	}
+
+	.info {
+		font-size: 1.2rem;
+	}
+`;
+
+const ModalImages = styled.div`
+	grid-area: images;
+	max-height: 522px;
+
+	img {
+		max-height: 522px;
+		object-fit: cover;
+	}
+
+	@media (max-width: 768px) {
+		img {
+			max-height: 200px;
+		}
+	}
+`;
+
+const ModalContent = styled.div`
+	grid-area: content;
+	align-self: center;
+	padding: 2.8rem 1.6rem;
+
+	@media (max-width: 768px) {
+		width: 100vw;
+	}
+`;
+
+const ContentTitle = styled.div`
+	font-family: ${fonts.HALYARD_DISPLAY};
+	font-weight: 500;
+	font-size: 2.2rem;
+	margin-bottom: 1.6rem;
+`;
+
+const Alert = ({ images, info }) => {
+	const [modalActive, setModalActive] = React.useState(false);
+
+	const toggleModal = () => {
+		setModalActive(active => !active);
+	};
+
+	return (
+		<Wrapper>
+			{modalActive ? (
+				<Modal
+					open={modalActive}
+					onRequestClose={toggleModal}
+					containerClassName='product-alert-modal-control'
+					contentClassName='product-alert-modal-content'
+				>
+					<CloseButton onClick={toggleModal}>
+						<CrossSvg />
+					</CloseButton>
+					<ProductAlertModalWrapper>
+						<ModalImages>
+							<Carousel
+								renderCenterLeftControls={() => null}
+								renderCenterRightControls={() => null}
+							>
+								{images.map((image, index) => {
+									return (
+										<img
+											key={index}
+											src={image}
+											alt='sanitary-info'
+										/>
+									);
+								})}
+							</Carousel>
+						</ModalImages>
+						<ModalContent>
+							<ContentTitle>
+								{strings.SANITARY_ALERT.TITLE}
+							</ContentTitle>
+							<div className='info'>
+								<HtmlSection htmlContent={info} />
+							</div>
+						</ModalContent>
+					</ProductAlertModalWrapper>
+				</Modal>
+			) : null}
+			<AlertIcon>
+				<ShieldSvg />
+			</AlertIcon>
+			<AlertTitle>{strings.SANITARY_ALERT.TITLE}</AlertTitle>
+			<AlertDescription>
+				{strings.SANITARY_ALERT.DESCRIPTION}{' '}
+				<AlertReadMore onClick={toggleModal}>
+					{strings.SANITARY_ALERT.READ_MORE}
+				</AlertReadMore>
+			</AlertDescription>
+		</Wrapper>
+	);
+};
+
+Alert.propTypes = {
+	info: PropTypes.string.isRequired,
+	images: PropTypes.array.isRequired,
+};
+
+export default Alert;

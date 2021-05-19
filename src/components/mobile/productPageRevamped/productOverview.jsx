@@ -1,0 +1,116 @@
+import React from 'react';
+import withCookies from 'HOC/withCookies';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+import ProductRating from './productRating';
+// import ProductPageDescriptors from '../productPageDescriptors';
+import Conditional from 'Components/common/conditional';
+import { strings } from 'Constants/strings';
+import ProductPriceSection from './productPriceSection';
+
+import { PeopleWatchingSvg } from 'Assets/svg/boosters';
+import fonts from 'Static/typography/fonts';
+import colors from 'Static/typography/colors';
+import ProductPageDescriptors from 'Components/common/productPageRevamped/productPageDescriptors';
+
+const ProductName = styled.h1`
+	font-family: ${fonts.HALYARD_DISPLAY};
+	font-size: 2.1rem;
+	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+	letter-spacing: 0.08rem;
+	line-height: 2.8rem;
+	color: ${colors.GREY['44']};
+
+	margin: 0 0 2rem;
+`;
+
+const PriceRatingWrapper = styled.div`
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+`;
+
+const CVRBoosters = styled.p`
+	font-size: 1.4em;
+	margin: 0.7em 0 0.3em 0;
+	display: flex;
+	align-items: center;
+
+	svg {
+		width: 1.6rem;
+		height: 1.6rem;
+		margin-right: 1rem;
+	}
+
+	.people-watching {
+		color: ${colors.PINK};
+		font-weight: 500;
+	}
+`;
+
+const ProductOverview = ({ product, cookies }) => {
+	const {
+		reviewsDetails,
+		name,
+		currency,
+		listingPrice,
+		discountedFuturesListingPrice,
+	} = product;
+
+	let filteredListingPrice = listingPrice;
+
+	let normalFinalPrice = Number.MAX_SAFE_INTEGER;
+
+	if (listingPrice) {
+		const { finalPrice } = listingPrice;
+		normalFinalPrice = finalPrice;
+	}
+	if (discountedFuturesListingPrice) {
+		const {
+			finalPrice: discountedFuturePrice,
+		} = discountedFuturesListingPrice;
+
+		if (Number(normalFinalPrice) > Number(discountedFuturePrice)) {
+			filteredListingPrice = discountedFuturesListingPrice;
+		}
+	}
+
+	const { averageRating, ratingsCount } = reviewsDetails;
+
+	const peopleWatching = false;
+
+	return (
+		<>
+			<ProductName>{name}</ProductName>
+
+			<PriceRatingWrapper>
+				<ProductPriceSection
+					currency={currency}
+					listingPrice={filteredListingPrice}
+				/>
+				<Conditional if={ratingsCount > 0}>
+					<ProductRating
+						numRatings={ratingsCount}
+						avgRating={averageRating}
+					/>
+				</Conditional>
+			</PriceRatingWrapper>
+			{peopleWatching ? (
+				<CVRBoosters className='people-watching'>
+					<PeopleWatchingSvg />
+					{`${peopleWatching} ${strings.CVRB.PEOPLE_WATCHING}`}
+				</CVRBoosters>
+			) : null}
+			<ProductPageDescriptors product={product} cookies={cookies} />
+		</>
+	);
+};
+
+ProductOverview.propTypes = {
+	product: PropTypes.object.isRequired,
+	cookies: PropTypes.object,
+	params: PropTypes.object.isRequired,
+	disableTranslate: PropTypes.bool.isRequired,
+};
+
+export default withCookies(ProductOverview);

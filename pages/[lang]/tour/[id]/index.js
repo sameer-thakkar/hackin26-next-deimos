@@ -60,7 +60,17 @@ import {
 	TOUR_TYPE,
 } from 'Constants/constants';
 import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
+import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
+
 /* Components/Containers */
+const ProductPageDesktopRevamped = dynamic(() =>
+	import('Containers/desktop/productPageRevamped'),
+);
+const ProductPageMobileRevamped = dynamic(() =>
+	import('Containers/mobile/productPageRevamped'),
+);
+
 const ProductPageDesktop = dynamic(() =>
 	import('Containers/desktop/productPage'),
 );
@@ -70,7 +80,7 @@ const ProductPageMobile = dynamic(() =>
 
 class ProductPageElements extends ProductPageBase {
 	componentDidMount() {
-		const { product, lang } = this.props;
+		const { product, lang, cookies } = this.props;
 		super.componentDidMount();
 		const { id, name, urlSlugs, city, imageUploads } = product;
 		const recentlyViewedProductObj = {
@@ -88,6 +98,9 @@ class ProductPageElements extends ProductPageBase {
 			key: RECENTLY_VIEWED_ENTITIES,
 			value: recentlyViewedProductObj,
 		});
+		this.showPPRevamp =
+			getABTestingVariant(EXPERIMENT_NAMES.NEW_PRODUCT_PAGE, cookies) ===
+				'SHOW' || cookies.get('showPPRevamp') === 'true';
 	}
 
 	componentDidUpdate(prevProps, prevState) {
@@ -96,7 +109,13 @@ class ProductPageElements extends ProductPageBase {
 
 	render() {
 		return PlatformUtils.isDesktop() ? (
-			<ProductPageDesktop {...this.props} />
+			this.showPPRevamp ? (
+				<ProductPageDesktopRevamped {...this.props} />
+			) : (
+				<ProductPageDesktop {...this.props} />
+			)
+		) : this.showPPRevamp ? (
+			<ProductPageMobileRevamped {...this.props} />
 		) : (
 			<ProductPageMobile {...this.props} />
 		);

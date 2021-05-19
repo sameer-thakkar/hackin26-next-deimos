@@ -2395,6 +2395,34 @@ export const MapsIconSvg = props => {
 	);
 };
 
+export const MapIconSvgNew = ({ stroke = '#444444', otherProps }) => (
+	<svg
+		{...otherProps}
+		viewBox='0 0 16 16'
+		fill='none'
+		xmlns='http://www.w3.org/2000/svg'
+	>
+		<path
+			d='M1 4.54545V14.7273L5.45455 12.1818L10.5455 14.7273L15 12.1818V2L10.5455 4.54545L5.45455 2L1 4.54545Z'
+			stroke={stroke}
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+		<path
+			d='M5.45459 2V12.1818'
+			stroke={stroke}
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+		<path
+			d='M10.5454 4.54541V14.7272'
+			stroke={stroke}
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+	</svg>
+);
+
 export const WalletColoredSvg = props => {
 	return (
 		<svg viewBox='0 0 72 67' xmlns='http://www.w3.org/2000/svg' {...props}>
@@ -3082,18 +3110,18 @@ export const SuitableSvg = props => {
 	);
 };
 
-export const InstantConfirmationSvg = props => (
+export const InstantConfirmationSvg = ({ strokeColor, otherProps }) => (
 	<svg
 		width='16'
 		height='16'
 		viewBox='0 0 16 16'
 		fill='none'
 		xmlns='http://www.w3.org/2000/svg'
-		{...props}
+		{...otherProps}
 	>
 		<path
 			d='M8.66667 1.33325L2 9.33325H8L7.33333 14.6666L14 6.66659H8L8.66667 1.33325Z'
-			stroke='#666666'
+			stroke={strokeColor ?? '#666666'}
 			strokeLinecap='round'
 			strokeLinejoin='round'
 		/>

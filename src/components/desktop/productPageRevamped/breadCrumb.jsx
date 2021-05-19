@@ -1,0 +1,70 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import { clone } from 'Utils/gen';
+import styled from 'styled-components';
+
+import colors from 'Static/typography/colors';
+
+const BreadCrumbWrapper = styled.div`
+	margin: 2.4rem auto 2rem;
+	width: 120rem;
+`;
+
+const LinkWrapper = styled.span`
+	text-transform: capitalize;
+	display: inline-flex;
+	align-items: center;
+
+	a {
+		color: ${colors.GREY['88']};
+		font-size: 1em;
+		display: block;
+	}
+
+	svg {
+		width: 0.6em;
+		height: 0.6em;
+		margin: 0 0.5em;
+	}
+`;
+
+const BreadCrumb = ({ linkTexts, linkUrls }) => {
+	const size = Math.min(linkTexts.length, linkUrls.length);
+	const linkTextsCopy = clone(linkTexts);
+	return (
+		<BreadCrumbWrapper className='notranslate'>
+			{linkTextsCopy.splice(0, size).map((text, index) => {
+				const link = linkUrls[index];
+				return (
+					<LinkWrapper key={index}>
+						<a
+							className={
+								index === size - 1 ? 'underline' : undefined
+							}
+							href={link}
+						>
+							{text}
+						</a>
+						{index < size - 1 ? getRightArrowSvg() : null}
+					</LinkWrapper>
+				);
+			})}
+		</BreadCrumbWrapper>
+	);
+};
+
+const getRightArrowSvg = () => (
+	<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 451.8 451.8'>
+		<path
+			d='M345.4 248.3L151.2 442.6c-12.4 12.4-32.4 12.4-44.7 0 -12.4-12.4-12.4-32.4 0-44.7L278.3 225.9 106.4 54c-12.4-12.4-12.4-32.4 0-44.7 12.4-12.4 32.4-12.4 44.8 0l194.3 194.3c6.2 6.2 9.3 14.3 9.3 22.4C354.7 234 351.6 242.1 345.4 248.3z'
+			fill='#888888'
+		/>
+	</svg>
+);
+
+BreadCrumb.propTypes = {
+	linkTexts: PropTypes.array.isRequired,
+	linkUrls: PropTypes.array.isRequired,
+};
+
+export default BreadCrumb;

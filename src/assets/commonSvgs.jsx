@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const CHEVRON = ({ orientation = 'bottom' }) => {
+export const CHEVRON = ({ orientation = 'bottom', strokeColor = '#444' }) => {
 	let transform = '';
 	switch (orientation) {
 		case 'down':
@@ -26,7 +26,11 @@ export const CHEVRON = ({ orientation = 'bottom' }) => {
 			fill='none'
 			xmlns='http://www.w3.org/2000/svg'
 		>
-			<path d='M1 1L10.3333 9L19 1' stroke='#444' strokeWidth='2' />
+			<path
+				d='M1 1L10.3333 9L19 1'
+				stroke={strokeColor}
+				strokeWidth='2'
+			/>
 		</svg>
 	);
 };
