@@ -11,6 +11,7 @@ const Youtube = dynamic(() => import('Components/common/youtubeVideo'));
 const VideoCarouselWrapper = styled.div`
 	position: relative;
 	border-radius: 0.8rem;
+	z-index: 0;
 
 	&.column-width {
 		width: 100%;

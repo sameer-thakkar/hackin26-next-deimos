@@ -166,6 +166,7 @@ const DateList = styled.div`
 `;
 
 const CalendarBody = styled.div`
+	z-index: 999;
 	padding: ${props =>
 		props.isFirstMonth
 			? '1.6rem 1.6rem 1.6rem 2.4rem'
