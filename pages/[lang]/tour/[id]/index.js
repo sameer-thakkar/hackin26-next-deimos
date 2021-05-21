@@ -1,3 +1,4 @@
+/* eslint-disable react/display-name */
 /* Node Dependencies */
 import React from 'react';
 import { strings } from 'Constants/strings';
@@ -8,6 +9,7 @@ import ProductPageBase, {
 	connectProductPage,
 } from 'Containers/common/productPage';
 import embedStructuredData from 'Components/common/embedStructuredData';
+
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -35,6 +37,9 @@ import {
 import fetch from 'Utils/fetchWrapper';
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
+import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
+import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
+
 /* Redux Store/Thunks */
 import { changePage } from 'Actions/page';
 import { resetBookingStore } from 'Actions/booking';
@@ -53,34 +58,53 @@ import { discountedFutures } from 'Reducers/discountedFutures';
 import { reviewStore } from 'Reducers/review';
 import { bookings } from 'Reducers/booking';
 import { injectReducers, withReducers } from 'Store/injectReducers';
+
 /* Constants */
 import {
+	COOKIE,
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
 	TOUR_TYPE,
 } from 'Constants/constants';
-import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
-import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
 
 /* Components/Containers */
-const ProductPageDesktopRevamped = dynamic(() =>
-	import('Containers/desktop/productPageRevamped'),
+import PageLoader from 'Components/common/pageLoader';
+const ProductPageDesktopRevamped = dynamic(
+	() => import('Containers/desktop/productPageRevamped'),
+	{
+		loading: () => <PageLoader />,
+	},
 );
-const ProductPageMobileRevamped = dynamic(() =>
-	import('Containers/mobile/productPageRevamped'),
+const ProductPageMobileRevamped = dynamic(
+	() => import('Containers/mobile/productPageRevamped'),
+	{
+		loading: () => <PageLoader />,
+	},
 );
 
-const ProductPageDesktop = dynamic(() =>
-	import('Containers/desktop/productPage'),
+const ProductPageDesktop = dynamic(
+	() => import('Containers/desktop/productPage'),
+	{
+		loading: () => <PageLoader />,
+	},
 );
-const ProductPageMobile = dynamic(() =>
-	import('Containers/mobile/productPage'),
+const ProductPageMobile = dynamic(
+	() => import('Containers/mobile/productPage'),
+	{
+		loading: () => <PageLoader />,
+	},
 );
 
 class ProductPageElements extends ProductPageBase {
+	showPPRevamp = false;
+
+	state = {
+		isABVariantSelected: this.props.isBot,
+	};
+
 	componentDidMount() {
-		const { product, lang, cookies } = this.props;
+		const { product, lang, isBot, hsid, cookies } = this.props;
 		super.componentDidMount();
 		const { id, name, urlSlugs, city, imageUploads } = product;
 		const recentlyViewedProductObj = {
@@ -98,27 +122,57 @@ class ProductPageElements extends ProductPageBase {
 			key: RECENTLY_VIEWED_ENTITIES,
 			value: recentlyViewedProductObj,
 		});
-		this.showPPRevamp =
-			getABTestingVariant(EXPERIMENT_NAMES.NEW_PRODUCT_PAGE, cookies) ===
-				'SHOW' || cookies.get('showPPRevamp') === 'true';
+		const updatedHsid = hsid || cookies.get(COOKIE.SANDBOX_ID);
+		if (updatedHsid && !isBot) {
+			this.setABTestingVariant(updatedHsid, cookies);
+			this.setState({
+				isABVariantSelected: true,
+			});
+		}
 	}
 
 	componentDidUpdate(prevProps, prevState) {
+		const { isBot, hsid, cookies } = this.props;
+		if (hsid && hsid !== prevProps.hsid && !isBot && !this.showPPRevamp) {
+			this.setABTestingVariant(hsid, cookies);
+			this.setState({
+				isABVariantSelected: true,
+			});
+		}
 		super.componentDidUpdate(prevProps, prevState);
 	}
 
+	setABTestingVariant = (hsid, cookies) => {
+		this.showPPRevamp =
+			getABTestingVariant(
+				EXPERIMENT_NAMES.NEW_PRODUCT_PAGE,
+				fromJS({ [COOKIE.SANDBOX_ID]: hsid }),
+			) === 'SHOW' || cookies.get('showPPRevamp') === 'true';
+	};
+
 	render() {
-		return PlatformUtils.isDesktop() ? (
-			this.showPPRevamp ? (
-				<ProductPageDesktopRevamped {...this.props} />
-			) : (
-				<ProductPageDesktop {...this.props} />
-			)
-		) : this.showPPRevamp ? (
-			<ProductPageMobileRevamped {...this.props} />
+		const { isBot } = this.props;
+		const { isABVariantSelected } = this.state;
+		const isDesktop = PlatformUtils.isDesktop();
+		const oldProductPageVersion = isDesktop ? (
+			<ProductPageDesktop {...this.props} />
 		) : (
 			<ProductPageMobile {...this.props} />
 		);
+		const revampedProductPageVersion = isDesktop ? (
+			<ProductPageDesktopRevamped {...this.props} />
+		) : (
+			<ProductPageMobileRevamped {...this.props} />
+		);
+		if (isBot) {
+			return oldProductPageVersion;
+		} else if (!isABVariantSelected) {
+			return <PageLoader />;
+		} else {
+			return this.showPPRevamp
+				? revampedProductPageVersion
+				: oldProductPageVersion;
+		}
 	}
 }
 

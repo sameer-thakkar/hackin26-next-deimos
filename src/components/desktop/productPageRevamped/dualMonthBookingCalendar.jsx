@@ -74,7 +74,7 @@ const CalendarContainerDualMonth = styled.div`
 const CalendarWrapperDualMonth = styled.div`
 	display: flex;
 	flex-direction: column;
-	width: 25vw;
+	width: 27vw;
 	z-index: 9999;
 
 	&.first-month {
@@ -117,12 +117,7 @@ const MonthTitle = styled.div`
 	position: relative;
 
 	.scroll-left {
-		/* left: 1em;
-		bottom: 1em;
-		position: absolute; */
-		cursor: pointer;
-
-		/* margin-right: 1rem; */
+		position: absolute;
 		svg {
 			width: 1em;
 			height: 1.3em;
@@ -149,6 +144,10 @@ const MonthTitle = styled.div`
 		color: ${colors.GREY['66']};
 		text-transform: capitalize;
 		margin-left: 2.4rem;
+
+		&.first {
+			margin-left: 3.2rem;
+		}
 	}
 `;
 

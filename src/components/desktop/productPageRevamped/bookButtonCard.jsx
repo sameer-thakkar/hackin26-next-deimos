@@ -35,12 +35,12 @@ const BookNowCard = styled.div`
 	flex-direction: column;
 	position: relative;
 	border: 1px solid ${colors.GREY.E2};
-	border-radius: 0.4em;
+	border-radius: 0.8em;
 
 	.date-selection-wrapper {
 		height: 5em;
 		border: 1px solid ${colors.GREY.E2};
-		border-radius: 0.2em;
+		border-radius: 0.4em;
 		margin-top: 2.2em;
 		display: flex;
 		width: 100%;

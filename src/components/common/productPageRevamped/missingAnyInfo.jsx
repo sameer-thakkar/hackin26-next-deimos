@@ -44,7 +44,6 @@ const ActionItems = styled.div`
 	display: flex;
 	align-items: center;
 	div {
-		width: 4.8em;
 		padding: 0.8rem 1.2rem;
 		margin-right: 1.2em;
 		text-align: center;

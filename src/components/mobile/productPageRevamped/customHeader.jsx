@@ -19,20 +19,20 @@ const CustomHeaderContainer = styled.div`
 	top: 0;
 	width: 100%;
 	display: flex;
+	align-items: center;
+	padding: 0 2.4rem;
+	justify-content: space-between;
 	height: 5em;
 	box-shadow: 0 2.5px 7.5px 0 rgba(0, 0, 0, 0.07);
 	background-color: rgb(255, 255, 255);
 `;
 
 const CloseButtonWrapper = styled.div`
-	width: 5em;
-	padding: 1.5em;
 	z-index: 1;
 	svg {
-		fill: ${colors.PINK};
-		height: 2em;
-		width: 2em;
-		padding: 0 0.25em;
+		fill: ${colors.GREY['44']};
+		height: 1.6em;
+		width: 1.6em;
 	}
 `;
 
@@ -144,6 +144,7 @@ class CustomHeader extends React.Component {
 				className={`${className ? className.toString() : ''}`}
 				ref={this.selfRef}
 			>
+				<div className='header-component-wrapper'>{children}</div>
 				<Conditional if={!instantCheckout}>
 					<CloseButtonWrapper
 						onClick={experienceLink ? null : onSVGClick}
@@ -163,7 +164,6 @@ class CustomHeader extends React.Component {
 						)}
 					</CloseButtonWrapper>
 				</Conditional>
-				<div className='header-component-wrapper'>{children}</div>
 			</CustomHeaderContainer>
 		);
 	}

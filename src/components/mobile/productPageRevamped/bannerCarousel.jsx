@@ -19,7 +19,7 @@ const BannerWrapper = styled.div`
 `;
 
 const PaginatorWrapper = styled.ul`
-	bottom: 3rem;
+	bottom: ${props => (props.isOverlay ? '1.2rem' : '3rem')};
 	left: 0;
 	right: 0;
 	display: flex;
@@ -51,6 +51,7 @@ class BannerCarousel extends React.PureComponent {
 		onClick: PropTypes.func,
 		pageType: PropTypes.string,
 		amp: PropTypes.bool,
+		isOverlay: PropTypes.bool,
 	};
 
 	state = { curIndex: 0 };
@@ -129,7 +130,7 @@ class BannerCarousel extends React.PureComponent {
 		});
 	}
 
-	createPagination() {
+	createPagination(isOverlay) {
 		const { banners } = this.props;
 		const { curIndex } = this.state;
 		const size = banners.size;
@@ -143,7 +144,11 @@ class BannerCarousel extends React.PureComponent {
 			);
 			return true;
 		});
-		return <PaginatorWrapper>{paginator}</PaginatorWrapper>;
+		return (
+			<PaginatorWrapper isOverlay={isOverlay}>
+				{paginator}
+			</PaginatorWrapper>
+		);
 	}
 
 	getBannersAmp() {
@@ -160,7 +165,7 @@ class BannerCarousel extends React.PureComponent {
 	}
 
 	render() {
-		const { className, onClick, amp } = this.props;
+		const { className, onClick, amp, isOverlay } = this.props;
 		return (
 			<BannerWrapper
 				className={className}
@@ -183,7 +188,7 @@ class BannerCarousel extends React.PureComponent {
 				</Conditional>
 				<Conditional if={!amp}>
 					{this.getBannerComponents()}
-					{this.createPagination()}
+					{this.createPagination(isOverlay)}
 				</Conditional>
 			</BannerWrapper>
 		);

@@ -1,11 +1,17 @@
+/* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
+import { fromJS } from 'immutable';
 import { connect } from 'react-redux';
+
+/* Utilities */
 import { getSmartLookKey } from 'Utils/keyUtils';
-import { COOKIE } from 'Constants/constants';
-import { getCurrentPage, isBot } from 'Utils/stateUtils';
-import { isDevelopmentEnvironment, isServer } from 'Utils/envUtils';
+import { getCurrentPage, getSandboxID, isBot } from 'Utils/stateUtils';
+import { isServer } from 'Utils/envUtils';
 import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
+
+/* Constants */
+import { COOKIE } from 'Constants/constants';
 
 class SmartLook extends React.Component {
 	static identifyUser(userTraits) {
@@ -43,29 +49,30 @@ class SmartLook extends React.Component {
 	}
 
 	initializeIfApplicable() {
-		const { cookies, isBot } = this.props;
-		const experimentName = 'USER_RECORDING_SCRIPT_RANDOMIZATION';
-		const abTestingVariant = getABTestingVariant(experimentName, cookies);
-
+		const { isBot, hsid, cookies } = this.props;
 		// Do not initialize on dev env
 		// if (isDevelopmentEnvironment()) return;
-
-		// Only proceed if A/B variant allows
-		if (abTestingVariant !== 'LOAD') {
-			return;
-		}
 
 		// Only proceed if not already initialized.
 		if (this.state.initialized) {
 			return;
 		}
-
 		// Do not proceed forward for bots or display traffic.
-		if (isBot || cookies[COOKIE.IS_DISPLAY_TRAFFIC]) {
+		if (isBot || cookies.get(COOKIE.IS_DISPLAY_TRAFFIC)) {
 			return;
 		}
-
-		this.initialize();
+		const updatedHsid = hsid || cookies.get(COOKIE.SANDBOX_ID);
+		const experimentName = 'USER_RECORDING_SCRIPT_RANDOMIZATION';
+		if (updatedHsid) {
+			const abTestingVariant = getABTestingVariant(
+				experimentName,
+				fromJS({ [COOKIE.SANDBOX_ID]: updatedHsid }),
+			);
+			// Only proceed if A/B variant allows
+			if (abTestingVariant === 'LOAD') {
+				this.initialize();
+			}
+		}
 	}
 
 	initialize() {
@@ -85,6 +92,7 @@ class SmartLook extends React.Component {
 const mapStateToProps = (state, _ownProps) => ({
 	isBot: isBot(state),
 	currentPage: getCurrentPage(state),
+	hsid: getSandboxID(state),
 });
 
 export default connect(mapStateToProps, null)(SmartLook);

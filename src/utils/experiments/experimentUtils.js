@@ -7,7 +7,7 @@ import { trackEvent } from '../analytics';
 export const resolveBucket = (experiment, cookies) => {
 	const sandboxId = cookies.get(COOKIE.SANDBOX_ID);
 	if (!sandboxId) {
-		error('null sandbox id', cookies);
+		error('null sandbox id', cookies, experiment.experimentName);
 	}
 	const uniqueId = sandboxId ? new UniqueId(sandboxId) : null;
 	return experiment.getBucket(uniqueId);

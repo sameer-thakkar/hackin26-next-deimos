@@ -1,15 +1,26 @@
 import React from 'react';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import TourDescriptor from './tourDescriptor';
 import PropTypes from 'prop-types';
 import { getDescriptorList } from 'Utils/productUtils';
 import colors from 'Static/typography/colors';
 
-const DescriptorsWrapper = styled.div`
+const gridLayout = css`
 	display: grid;
 	grid-template-columns: auto auto auto;
 	grid-template-rows: auto auto;
 	align-items: space-between;
+`;
+
+const flexLayout = css`
+	display: flex;
+	> div {
+		margin-right: 3.2rem;
+	}
+`;
+
+const DescriptorsWrapper = styled.div`
+	${({ useGridLayout }) => (useGridLayout ? gridLayout : flexLayout)};
 	margin: 4em 0 2em;
 	max-width: 100%;
 
@@ -20,19 +31,21 @@ const DescriptorsWrapper = styled.div`
 	}
 `;
 
-const ProductPageDescriptors = ({ product, cookies }) => (
-	<DescriptorsWrapper>
-		{getDescriptorList(product, cookies)
-			.filter(x => x)
-			.map(item => (
+const ProductPageDescriptors = ({ product, cookies }) => {
+	const descriptors = getDescriptorList(product, cookies).filter(x => x);
+	const descriptorsLength = descriptors.size;
+	return (
+		<DescriptorsWrapper useGridLayout={descriptorsLength > 3}>
+			{descriptors.map(item => (
 				<TourDescriptor
 					icon={item.icon}
 					label={item.label}
 					key={item.label}
 				/>
 			))}
-	</DescriptorsWrapper>
-);
+		</DescriptorsWrapper>
+	);
+};
 
 ProductPageDescriptors.propTypes = {
 	product: PropTypes.object.isRequired,

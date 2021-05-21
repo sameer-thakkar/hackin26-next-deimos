@@ -23,6 +23,7 @@ const ProductNameWrapper = styled.div`
 const ProductName = styled.h1`
 	display: flex;
 	align-items: center;
+	width: 90%;
 
 	font-family: ${fonts.HALYARD_DISPLAY};
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};

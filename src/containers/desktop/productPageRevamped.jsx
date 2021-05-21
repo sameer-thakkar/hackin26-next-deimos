@@ -77,7 +77,7 @@ const ProductWrapperTop = styled.div`
 
 	margin-bottom: 4rem;
 
-	border-bottom: 1px solid ${colors.GREY.E2};
+	box-shadow: inset 0 -1px 0 ${colors.GREY.E2};
 `;
 
 const ProductWrapper = styled.div`

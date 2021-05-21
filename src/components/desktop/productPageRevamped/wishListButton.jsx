@@ -11,6 +11,8 @@ import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 
 const WishListButtonWrapper = styled.div`
+	align-self: baseline;
+	margin-top: 1.3rem;
 	margin-left: auto;
 	display: flex;
 	align-items: center;

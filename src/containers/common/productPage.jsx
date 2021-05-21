@@ -14,7 +14,14 @@ import {
 import { changePage } from 'Actions/page';
 import { CUSTOM_DIMENSIONS_KEYS, PAGE_TYPE } from 'Constants/constants';
 import { getProductPageTitle, getTourCityCode } from 'Utils/productUtils';
-import { getBooking, getCitiesMap, getHost, getUser } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getCitiesMap,
+	getHost,
+	getSandboxID,
+	getUser,
+	isBot,
+} from 'Utils/stateUtils';
 import { getReviewsFromStore } from 'Utils/reviewUtils';
 import { formatPrice } from 'Utils/gen';
 import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
@@ -141,6 +148,8 @@ const mapStateToProps = (state, ownProps) => {
 		),
 		user: getUser(state),
 		host: getHost(state),
+		isBot: isBot(state),
+		hsid: getSandboxID(state),
 		similarProductIds,
 		cookies: fromJS(ownProps.cookies),
 		booking: getBooking(state, String(id)),

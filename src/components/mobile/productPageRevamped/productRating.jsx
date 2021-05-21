@@ -31,10 +31,10 @@ const RatingWrapper = styled.div`
 
 const ReviewCount = styled.div`
 	height: 100%;
+	line-height: 1;
+
 	.product-review {
 		color: ${colors.GREY.G3};
-		height: 100%;
-		line-height: normal;
 	}
 `;
 

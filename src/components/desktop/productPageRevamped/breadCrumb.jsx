@@ -6,7 +6,7 @@ import styled from 'styled-components';
 import colors from 'Static/typography/colors';
 
 const BreadCrumbWrapper = styled.div`
-	margin: 2.4rem auto 2rem;
+	margin: 3.2rem auto 2rem;
 	width: 120rem;
 `;
 

@@ -57,6 +57,9 @@ export const ProductCard = styled.div`
 
 	@media (max-width: 768px) {
 		margin: 0 1.2rem 0 0;
+		:hover {
+			transform: none;
+		}
 	}
 `;
 

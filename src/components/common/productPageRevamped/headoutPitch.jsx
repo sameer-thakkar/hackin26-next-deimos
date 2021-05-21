@@ -15,7 +15,7 @@ import { GreenTickSvg, LogoSvg } from 'Assets/svg/productPage';
 const Wrapper = styled.div`
 	margin-top: 2.4em;
 	border: 1px solid ${colors.GREY.E2};
-	border-radius: 0.4em;
+	border-radius: 0.8em;
 `;
 
 const Header = styled.div`

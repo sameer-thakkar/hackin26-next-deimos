@@ -13,10 +13,9 @@ import { ChevronRightSvg } from 'Assets/svg/feedPage';
 import colors from 'Static/typography/colors';
 
 const ListWrapper = styled.div`
-	width: auto;
 	overflow: visible;
 	position: relative;
-	margin-bottom: 2em;
+	margin: 0 -2.4rem 2rem;
 
 	.amp-product-card-wrapper {
 		height: 100%;
@@ -33,13 +32,20 @@ const grid = css`
 	display: flex;
 	overflow-x: auto;
 	-webkit-overflow-scrolling: touch;
-	padding: 1.2em 0 2.4em 0;
+	padding: 1.2em 0 2.4em 2.4em;
 	transform: translateZ(0);
+
+	scroll-snap-type: x mandatory;
+	scroll-padding: 2.4rem;
+
+	.product-card-on-visible {
+		scroll-snap-align: start;
+	}
 
 	&::-webkit-scrollbar-track {
 		border-radius: 10px;
 		background-color: rgba(186, 186, 186, 0.2);
-		margin: 0 20px;
+		margin: 0 2.4rem;
 	}
 
 	&::-webkit-scrollbar {
@@ -47,7 +53,6 @@ const grid = css`
 		height: 2px;
 		background-color: transparent;
 	}
-
 	&::-webkit-scrollbar-thumb {
 		border-radius: 10px;
 		width: 75px;

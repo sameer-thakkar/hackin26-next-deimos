@@ -81,6 +81,7 @@ const Price = styled.div`
 		color: ${colors.GREY['88']};
 		font-size: 1em;
 		letter-spacing: 0.02em;
+		word-wrap: break-word;
 	}
 `;
 
