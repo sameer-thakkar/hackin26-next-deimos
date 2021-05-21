@@ -14,6 +14,7 @@ const Wrapper = styled.div`
 	align-items: center;
 	margin-top: 4.4rem;
 	padding-bottom: 2.8rem;
+	border-bottom: 1px solid ${colors.GREY.E2};
 
 	@media (max-width: 768px) {
 		justify-content: space-between;

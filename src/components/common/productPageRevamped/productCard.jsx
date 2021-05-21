@@ -125,6 +125,8 @@ const L2Booster = styled.div`
 		font-family: ${fonts.HALYARD_TEXT};
 		font-style: normal;
 		font-size: 1.2em;
+		line-height: 1.3333333333em;
+		color: ${colors.GREY['88']};
 	}
 	svg {
 		height: 1.6em;
@@ -152,7 +154,7 @@ const ProductTitle = styled.h3`
 	color: ${colors.GREY[44]};
 	font-size: 1.7em;
 	letter-spacing: 0.06rem;
-	line-height: 1.25;
+	line-height: 1.1764705882em;
 	white-space: break-spaces;
 `;
 
@@ -180,11 +182,14 @@ const Ratings = styled.div`
 	grid-column-gap: 0.4em;
 	align-items: center;
 	.product-rating {
-		font-size: 1.2em;
-		text-transform: uppercase;
+		span {
+			font-size: 12px;
+			line-height: 20px;
+			text-transform: uppercase;
+			color: ${colors.CANDY_PINK_1};
+		}
 		display: flex;
 		align-items: center;
-		color: ${colors.CANDY_PINK_1};
 	}
 `;
 
@@ -195,6 +200,7 @@ const Reviews = styled.div`
 	letter-spacing: 0.05em;
 	text-transform: uppercase;
 	font-size: 1.2em;
+	line-height: 20px;
 	color: ${colors.GREY['88']};
 `;
 
@@ -221,8 +227,8 @@ const Descriptor = styled.div`
 	align-items: center;
 	span {
 		font-size: 1.2em;
-		line-height: 1.45em;
-		font-weight: 500;
+		line-height: 1.3333333333em;
+		font-weight: 400;
 	}
 	svg {
 		stroke: ${colors.BEACH} !important;
@@ -278,7 +284,6 @@ class ProductCardComponentElements extends React.Component {
 			amp,
 			cardType,
 			fullWidthCard,
-			experimentVariant,
 		} = this.props;
 		const cityName =
 			city && this.props.showCityName ? city.get('displayName') : '';
@@ -320,8 +325,7 @@ class ProductCardComponentElements extends React.Component {
 				descriptors,
 			}) || false;
 		const cashback = getProductCashback(productCard);
-		const isDescriptorsVariant =
-			experimentVariant === VARIANTS.PRODUCT_CARD_WITH_DESCRIPTORS;
+		const isDescriptorsVariant = true;
 		const hasDescriptors =
 			!!listingPrice && isDescriptorsVariant && hasInstantConfirmation;
 		const constructStructuralData = averageRating > 0 && reviewCount > 0;

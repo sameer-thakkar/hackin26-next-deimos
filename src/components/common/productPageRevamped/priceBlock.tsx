@@ -21,7 +21,8 @@ export const StyledPriceBlock = styled.div`
 		color: ${colors.GREY['66']};
 		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 		font-size: 1.6em;
-		line-height: 1;
+		line-height: 16px;
+		height: 16px;
 	}
 	.tour-scratch-price {
 		grid-column: 1 / 3;
@@ -49,7 +50,8 @@ export const SavedTag = styled.div`
 	grid-column: 2 / 3;
 	font-weight: 500;
 	font-size: 1.1em;
-	line-height: 1.2;
+	line-height: 12px;
+	letter-spacing: 0.02em;
 	border-radius: 0.3em;
 	color: ${colors.GREEN_3};
 	margin-bottom: 0.1em; // hack to align text with price.

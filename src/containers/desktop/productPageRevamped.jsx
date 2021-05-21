@@ -76,8 +76,6 @@ const ProductWrapperTop = styled.div`
 	justify-content: space-between;
 
 	margin-bottom: 4rem;
-
-	box-shadow: inset 0 -1px 0 ${colors.GREY.E2};
 `;
 
 const ProductWrapper = styled.div`

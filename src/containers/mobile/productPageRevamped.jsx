@@ -348,7 +348,7 @@ class ProductPageElements extends ProductPageBase {
 		}
 		const { startLocation } = product;
 		const { longitude, latitude } = startLocation;
-		const header = <SimpleHeader text='Location' />;
+		const header = <SimpleHeader text={strings.PP_HEADING_WHERE} />;
 		const address = getAddressAsString(product);
 		const body = (
 			<MapOverlayWrapper>
@@ -389,7 +389,7 @@ class ProductPageElements extends ProductPageBase {
 							<MapsIconSvgWrapper>
 								<MapsIconSvg />
 							</MapsIconSvgWrapper>
-							<span>View in Google Maps</span>
+							<span>{strings.PP_LABEL_VIEW_GMAP}</span>
 						</ViewInMapsWrapper>
 					</MapDetailsContent>
 				</MapSectionWrapper>

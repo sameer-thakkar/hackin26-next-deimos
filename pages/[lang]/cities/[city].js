@@ -1,6 +1,7 @@
 /* Node Dependencies */
 import React from 'react';
 import dynamic from 'next/dynamic';
+
 /* Constants */
 import {
 	BANNERS_PLATFORM,
@@ -9,6 +10,7 @@ import {
 	RECENTLY_VIEWED_ENTITIES,
 	SORT_TYPE,
 } from 'Constants/constants';
+
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -32,6 +34,7 @@ import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
+
 /* Redux Store/Thunks */
 import { fetchCities } from 'Thunks/city';
 import { fetchProductList } from 'Thunks/productList';
