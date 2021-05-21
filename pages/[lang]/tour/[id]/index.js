@@ -104,7 +104,8 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	componentDidMount() {
-		const { product, lang, isBot, hsid, cookies } = this.props;
+		const { product, lang, isBot, hsid } = this.props;
+		const cookies = cookie.get();
 		super.componentDidMount();
 		const { id, name, urlSlugs, city, imageUploads } = product;
 		const recentlyViewedProductObj = {
@@ -122,7 +123,7 @@ class ProductPageElements extends ProductPageBase {
 			key: RECENTLY_VIEWED_ENTITIES,
 			value: recentlyViewedProductObj,
 		});
-		const updatedHsid = hsid || cookies.get(COOKIE.SANDBOX_ID);
+		const updatedHsid = hsid || cookies[COOKIE.SANDBOX_ID];
 		if (updatedHsid && !isBot) {
 			this.setABTestingVariant(updatedHsid, cookies);
 			this.setState({
@@ -132,7 +133,8 @@ class ProductPageElements extends ProductPageBase {
 	}
 
 	componentDidUpdate(prevProps, prevState) {
-		const { isBot, hsid, cookies } = this.props;
+		const { isBot, hsid } = this.props;
+		const cookies = cookie.get();
 		if (hsid && hsid !== prevProps.hsid && !isBot && !this.showPPRevamp) {
 			this.setABTestingVariant(hsid, cookies);
 			this.setState({
@@ -147,7 +149,7 @@ class ProductPageElements extends ProductPageBase {
 			getABTestingVariant(
 				EXPERIMENT_NAMES.NEW_PRODUCT_PAGE,
 				fromJS({ [COOKIE.SANDBOX_ID]: hsid }),
-			) === 'SHOW' || cookies.get('showPPRevamp') === 'true';
+			) === 'SHOW' || cookies['showPPRevamp'] === 'true';
 	};
 
 	render() {
