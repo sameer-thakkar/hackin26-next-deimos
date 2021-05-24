@@ -153,7 +153,7 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	render() {
-		const { isBot } = this.props;
+		const { isBot, isAmp } = this.props;
 		const { isABVariantSelected } = this.state;
 		const isDesktop = PlatformUtils.isDesktop();
 		const oldProductPageVersion = isDesktop ? (
@@ -166,9 +166,10 @@ class ProductPageElements extends ProductPageBase {
 		) : (
 			<ProductPageMobileRevamped {...this.props} />
 		);
+		if (isAmp) this.showPPRevamp = false;
 		if (isBot) {
 			return oldProductPageVersion;
-		} else if (!isABVariantSelected) {
+		} else if (!isABVariantSelected && !isAmp) {
 			return <PageLoader />;
 		} else {
 			return this.showPPRevamp
@@ -318,6 +319,7 @@ ProductPageElements.getInitialProps = async ctx => {
 	const isCityDiscoverable = discoverableCityCodes.includes(currentCityCode);
 	return {
 		id,
+		isAmp,
 		lang: lang || 'en',
 		query,
 		product: getProduct(store.getState(), id),
