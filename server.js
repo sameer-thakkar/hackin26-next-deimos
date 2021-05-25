@@ -51,27 +51,27 @@ app.prepare().then(() => {
 	});
 
 	// Embed Redirects
-	// server.get('/privacy-policy/', (req, res, next) => {
-	// 	if (
-	// 		req.query.source === 'ios_app' ||
-	// 		req.query.source === 'android_app'
-	// 	) {
-	// 		res.sendFile('src/html/privacy-policy.html', { root: __dirname });
-	// 	} else {
-	// 		next();
-	// 	}
-	// });
-	//
-	// server.get('/terms-of-use/', (req, res, next) => {
-	// 	if (
-	// 		req.query.source === 'ios_app' ||
-	// 		req.query.source === 'android_app'
-	// 	) {
-	// 		res.sendFile('src/html/terms-of-use.html', { root: __dirname });
-	// 	} else {
-	// 		next();
-	// 	}
-	// });
+	server.get('/privacy-policy/', (req, res, next) => {
+		if (
+			req.query.source === 'ios_app' ||
+			req.query.source === 'android_app'
+		) {
+			res.sendFile('src/html/privacy-policy.html', { root: __dirname });
+		} else {
+			next();
+		}
+	});
+
+	server.get('/terms-of-use/', (req, res, next) => {
+		if (
+			req.query.source === 'ios_app' ||
+			req.query.source === 'android_app'
+		) {
+			res.sendFile('src/html/terms-of-use.html', { root: __dirname });
+		} else {
+			next();
+		}
+	});
 
 	// Embed Redirects
 	server.get('/attractions-tracker-table', (req, res) => {
