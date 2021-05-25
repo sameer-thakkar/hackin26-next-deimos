@@ -6,7 +6,6 @@ const dev = process.env.NODE_ENV === 'development';
 const app = next({ dev });
 const handle = app.getRequestHandler();
 const morgan = require('morgan');
-const { join } = require('path');
 
 // Creating custom token, ones defined in doc doesn't work (Reported in multiple github issues)
 morgan.token('request-headers', function (req, res) {
@@ -49,6 +48,29 @@ app.prepare().then(() => {
 				'',
 			)}`,
 		);
+	});
+
+	// Embed Redirects
+	server.get('/privacy-policy/', (req, res, next) => {
+		if (
+			req.query.source === 'ios_app' ||
+			req.query.source === 'android_app'
+		) {
+			res.sendFile('src/html/privacy-policy.html', { root: __dirname });
+		} else {
+			next();
+		}
+	});
+
+	server.get('/terms-of-use/', (req, res, next) => {
+		if (
+			req.query.source === 'ios_app' ||
+			req.query.source === 'android_app'
+		) {
+			res.sendFile('src/html/terms-of-use.html', { root: __dirname });
+		} else {
+			next();
+		}
 	});
 
 	// Embed Redirects

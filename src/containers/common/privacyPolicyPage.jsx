@@ -10,6 +10,9 @@ class PrivacyPolicyElements extends React.Component {
 		this.props.onMountDispatch();
 	}
 
+	/*
+		If you're changing this content. Please also change in src/html/privacy-policy.html
+	 */
 	render() {
 		return (
 			<div className='core-column-container core-content-container-pad core-container-content-pad-mobile'>
