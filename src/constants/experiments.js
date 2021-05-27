@@ -53,7 +53,7 @@ export const EXPERIMENTS = {
 			VARIANTS.PRODUCT_CARD_WITH_DESCRIPTORS,
 			VARIANTS.PRODUCT_CARD_WITHOUT_DESCRIPTORS,
 		],
-		[50, 50],
+		[100, 0],
 	),
 	[EXPERIMENT_NAMES.BOOKING_FLOW_FAQ]: new Experiment(
 		'FAQ Section on Booking Flow',
@@ -71,6 +71,6 @@ export const EXPERIMENTS = {
 	[EXPERIMENT_NAMES.NEW_PRODUCT_PAGE]: new Experiment(
 		'New Product Page Design',
 		[VARIANTS.SHOW_NEW_PRODUCT_PAGE, VARIANTS.HIDE_NEW_PRODUCT_PAGE],
-		[20, 80],
+		[50, 50],
 	),
 };
