@@ -71,6 +71,6 @@ export const EXPERIMENTS = {
 	[EXPERIMENT_NAMES.NEW_PRODUCT_PAGE]: new Experiment(
 		'New Product Page Design',
 		[VARIANTS.SHOW_NEW_PRODUCT_PAGE, VARIANTS.HIDE_NEW_PRODUCT_PAGE],
-		[50, 50],
+		[75, 25],
 	),
 };
