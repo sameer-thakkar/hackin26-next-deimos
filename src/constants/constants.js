@@ -229,6 +229,10 @@ export const GTM_KEY_PROD = {
 	COMMON: 'GTM-NPMNPB',
 };
 
+export const GTM_KEY_TEST = {
+	COMMON: 'GTM-5NXSKCP',
+};
+
 export const GTM_AUTH_DEV = '8pwO-VJc8ITZdfyLd4gB9g';
 export const GTM_AUTH_PROD = 'gjKqx84Vs2f3zwF3HUVSdg';
 export const GTM_PREVIEW_DEV = 'env-305';

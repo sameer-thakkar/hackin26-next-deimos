@@ -10,7 +10,6 @@ import { DEVICE_TYPE } from 'Constants/constants';
 
 const Analytics = ({ host }) => {
 	const externalGTMKey = getExternalGTMKey(host);
-
 	return (
 		<>
 			{initializeGTM(

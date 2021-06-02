@@ -8,6 +8,7 @@ import {
 	GTM_AUTH_PROD,
 	GTM_KEY_EXT,
 	GTM_KEY_PROD,
+	GTM_KEY_TEST,
 	GTM_PREVIEW_DEV,
 	GTM_PREVIEW_PROD,
 	LIVE_CHAT_LICENCE_KEY,
@@ -37,21 +38,23 @@ export const getGoogleAppClientId = () => GOOGLE_AUTH_CLIENT_ID;
 export const getSmartLookKey = () => SMARTLOOK_KEY;
 
 export const getGTMKey = (deviceType = DEVICE_TYPE.DESKTOP) => {
-	return GTM_KEY_PROD[deviceType];
+	return isProductionEnvironment()
+		? GTM_KEY_PROD[deviceType]
+		: GTM_KEY_TEST[deviceType];
 };
 
 export const getGTMAuth = () => {
 	if (isProductionEnvironment()) {
 		return GTM_AUTH_PROD;
 	}
-	return GTM_AUTH_DEV;
+	return null;
 };
 
 export const getGTMPreview = () => {
 	if (isProductionEnvironment()) {
 		return GTM_PREVIEW_PROD;
 	}
-	return GTM_PREVIEW_DEV;
+	return null;
 };
 
 export const getExternalGTMKey = host => {
