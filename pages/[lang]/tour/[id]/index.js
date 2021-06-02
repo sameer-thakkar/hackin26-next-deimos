@@ -195,6 +195,10 @@ ProductPageElements.getMetaScript = ({ currentCity, product, lang, slots }) => {
 
 ProductPageElements.getInitialProps = async ctx => {
 	const { store, query, req, pathname, asPath, res, localizedStrings } = ctx;
+	const userAgent = req ? req.headers['user-agent'] : navigator.userAgent;
+	const isBot = req
+		? req.headers['x-bot'] === 'true'
+		: PlatformUtils.isBot(userAgent);
 	const allCookies = req ? cookie.get(ctx) : cookie.get();
 	const { id, lang } = query;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
@@ -336,6 +340,7 @@ ProductPageElements.getInitialProps = async ctx => {
 			scripts: getMetaScript({ store, params: query }),
 			currentUrl,
 		},
+		isBot,
 	};
 };
 

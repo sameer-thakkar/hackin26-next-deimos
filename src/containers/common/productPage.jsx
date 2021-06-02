@@ -148,7 +148,6 @@ const mapStateToProps = (state, ownProps) => {
 		),
 		user: getUser(state),
 		host: getHost(state),
-		isBot: isBot(state),
 		hsid: getSandboxID(state),
 		similarProductIds,
 		cookies: fromJS(ownProps.cookies),
