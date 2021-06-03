@@ -109,7 +109,7 @@ const HtmlContent = ({ disableTranslate, htmlContent }) => {
 	const className = disableTranslate ? 'notranslate' : 'translate';
 	const whiteSpaceStrippedContent = htmlContent
 		.replace(/[\s]+/g, ' ')
-		.replace(/<h2>(.*)<\/h2>/, '');
+		.replace(/<h[1-6]>(.*)<\/h[1-6]>/, '');
 	return (
 		<HtmlContentWrapper>
 			<DangerousHTML
@@ -129,7 +129,7 @@ const AccordionContentSection = ({
 }) => {
 	const extractedHeading = heading
 		? heading
-		: htmlContent.match(/<h2>(.*?)</)[1];
+		: htmlContent.match(/<h[1-6]>(.*?)</)?.[1] || null;
 
 	return (
 		<Wrapper>
