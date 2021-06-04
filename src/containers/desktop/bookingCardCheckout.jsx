@@ -22,7 +22,6 @@ import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import CheckoutFootnote from 'Components/common/checkoutFootnote';
 import LP from 'Components/common/localizedTags/localizedParagraph';
-import CancellationInsuranceSection from 'Components/common/cancellationInsuranceSection';
 import Sticky from 'Components/common/sticky';
 import {
 	getCurrency,
@@ -258,9 +257,6 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 		const { slotDesc } = this.getBookingCardInfo();
 		const {
 			product: { id },
-			router: {
-				query: { lang },
-			},
 			productTags,
 			booking: { instantCheckout },
 		} = this.props;

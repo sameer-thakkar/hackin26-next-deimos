@@ -42,7 +42,6 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { removeSubArrayFromArray, takeOutKeys } from 'Utils/gen';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { getCancellationInsuranceTours } from 'Utils/variantUtils';
 
 class VariantWrapper extends React.Component {
 	static propTypes = {
@@ -232,13 +231,10 @@ class VariantWrapper extends React.Component {
 		const availableVariants = [];
 		let unavailableVariants = [];
 		const discountedFuturesTours = getDiscountedFuturesTours(tourMap);
-		const cancellationInsuranceTours = getCancellationInsuranceTours(
-			tourMap,
-		);
 		const discountedFuturesKeys = takeOutKeys(discountedFuturesTours);
 		const allKeys = removeSubArrayFromArray(
 			allTourKeys,
-			discountedFuturesKeys.concat(cancellationInsuranceTours),
+			discountedFuturesKeys,
 		);
 		if (selectedDate && selectedTime && !isDiscountedFutureProduct) {
 			const datedInventory = inventoryMap.get(selectedDate);
@@ -260,14 +256,9 @@ class VariantWrapper extends React.Component {
 					.forEach(inv => {
 						const variantId = String(inv.getIn([0, 'tourId']));
 						const tour = tourMap.getIn([variantId, 0]);
-						const { tags, id: tourId } = tour;
+						const { tags } = tour;
 						if (
-							!tags.includes(
-								PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES,
-							) &&
-							cancellationInsuranceTours.indexOf(
-								`${String(tourId)}`,
-							) === -1
+							!tags.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES)
 						) {
 							availableVariants.push({
 								id: variantId,
@@ -289,14 +280,9 @@ class VariantWrapper extends React.Component {
 					filteredInventoryByTime.forEach(inv => {
 						const variantId = String(inv.get('tourId'));
 						const tour = tourMap.getIn([variantId, 0]);
-						const { tags, id: tourId } = tour;
+						const { tags } = tour;
 						if (
-							!tags.includes(
-								PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES,
-							) &&
-							cancellationInsuranceTours.indexOf(
-								`${String(tourId)}`,
-							) === -1
+							!tags.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES)
 						) {
 							availableVariants.push({
 								id: variantId,

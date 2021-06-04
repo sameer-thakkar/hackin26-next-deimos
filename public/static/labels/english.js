@@ -2132,12 +2132,6 @@ export const EN = {
 			},
 		},
 	},
-	CANCELLATION_INSURANCE_SECTION: {
-		HEADING:
-			'Opt for free cancellation to get full refund until {0} on {1} {2} {3}',
-		HEADING_WITHOUT_DATE: 'Opt for free cancellation to get full refund',
-		CHECKBOX: 'Flexible Cancellation',
-	},
 	PAYMENT_METHOD: {
 		CARD: 'Credit or Debit Card',
 		IDEAL_CHECKOUT: 'iDEAL',

@@ -57,7 +57,6 @@ import {
 	isNumericProductId,
 } from 'Utils/urlUtils';
 import { strings } from 'Constants/strings';
-import { getCancellationInsuranceTours } from 'Utils/variantUtils';
 
 export const getSelectionStateQuery = ({
 	date,
@@ -438,31 +437,20 @@ export const getVariantList = (
 	pricing,
 	selectedDate,
 	isDiscountedFutureProduct,
-	includeCancellationInsurance,
 ) => {
 	const { inventoryMap, tourMap } = pricing;
 	const allTourKeys = tourMap ? takeOutKeys(tourMap) : [];
 	const discountedFuturesTours = getDiscountedFuturesTours(tourMap);
 	const discountedFuturesKeys = takeOutKeys(discountedFuturesTours);
-	const cancellationInsuranceTours = getCancellationInsuranceTours(tourMap);
 	let availableKeys;
 	let unavailableKeys;
-	const allKeys = removeSubArrayFromArray(
-		allTourKeys,
-		includeCancellationInsurance
-			? discountedFuturesKeys
-			: discountedFuturesKeys.concat(cancellationInsuranceTours),
-	);
+	const allKeys = removeSubArrayFromArray(allTourKeys, discountedFuturesKeys);
 	if (selectedDate && !isDiscountedFutureProduct) {
 		const datedInventory = inventoryMap.get(selectedDate);
 		availableKeys = datedInventory
 			? removeSubArrayFromArray(
 					takeOutKeys(datedInventory),
-					includeCancellationInsurance
-						? discountedFuturesKeys
-						: discountedFuturesKeys.concat(
-								cancellationInsuranceTours,
-						  ),
+					discountedFuturesKeys,
 			  )
 			: allKeys;
 		unavailableKeys = allKeys.filter(x => availableKeys.indexOf(x) === -1);
@@ -950,7 +938,7 @@ export const hasValidVariantUnderTime = (
 
 export const hasValidVariant = (pricing, dateFromUrl, variantFromUrl) => {
 	const variantId = Number(variantFromUrl);
-	const variantList = getVariantList(pricing, dateFromUrl, false, true);
+	const variantList = getVariantList(pricing, dateFromUrl);
 	return !!variantList.find(
 		({ id: tourId, isAvailable }) =>
 			variantId === Number(tourId) && isAvailable,

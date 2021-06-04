@@ -5,7 +5,6 @@ import { useRouter } from 'next/router';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import { TextBlock } from '@headout/aer';
-import withCookies from 'HOC/withCookies';
 
 /* Components/Containers */
 import Accordion from 'Components/common/covid19Travel/accordion';
@@ -13,12 +12,10 @@ import Accordion from 'Components/common/covid19Travel/accordion';
 /* Utilities */
 import { getProduct } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
-import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 
 /* Constants */
 import getFaqsById from 'Constants/faqContent';
 import { strings } from 'Constants/strings';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 
 /* Typography */
 import colors from 'Static/typography/colors';
@@ -83,24 +80,11 @@ const SelectionAndCheckoutFaqs = ({
 	id,
 	selectionPageData,
 	checkoutPageData,
-	cookies,
 }) => {
 	const product = useSelector(state => getProduct(state, id));
-	const renderFAQs = React.useRef();
 	const {
 		query: { lang },
 	} = useRouter();
-
-	React.useEffect(() => {
-		renderFAQs.current =
-			getABTestingVariant(EXPERIMENT_NAMES.BOOKING_FLOW_FAQ, cookies) ===
-				'SHOW' || cookies.get('toggleFAQ') === 'true';
-	}, [cookies]);
-
-	if (!renderFAQs.current) {
-		return null;
-	}
-
 	// Don't render FAQs on a Combo page
 	if (product.get('allTags').indexOf('COMBO') !== -1) {
 		return null;
@@ -155,4 +139,4 @@ SelectionAndCheckoutFaqs.propTypes = {
 	checkoutPageData: PropTypes.object,
 };
 
-export default withCookies(SelectionAndCheckoutFaqs);
+export default SelectionAndCheckoutFaqs;

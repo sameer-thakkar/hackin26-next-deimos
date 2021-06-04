@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Router from 'next/router';
-import { fromJS, Map } from 'immutable';
+import { Map } from 'immutable';
 import { withRouter } from 'next/router';
 import { setBookingTime, setBookingTourId } from 'Actions/booking';
 import { fetchBreakup } from 'Thunks/breakup';
@@ -47,8 +47,6 @@ import {
 	getLocationObjectFromRouter,
 	getSanitizedPaxQuery,
 } from 'Utils/urlUtils';
-import CancellationInsuranceSection from 'Components/common/cancellationInsuranceSection';
-import { getCancellationInsuranceIdsMap, getCancellationInsuranceTours } from 'Utils/variantUtils';
 
 class selectPaxScreen extends React.PureComponent {
 	static propTypes = {
@@ -86,7 +84,6 @@ class selectPaxScreen extends React.PureComponent {
 			onFetchBreakup,
 			params: { lang },
 		} = this.props;
-		const { tourMap } = pricing;
 		const {
 			selectedDate,
 			selectedTime,
@@ -103,42 +100,6 @@ class selectPaxScreen extends React.PureComponent {
 		}
 		this.sendAnalyticsEvent();
 		onFetchBreakup({ id: bookingId, booking, pricing });
-		const { cancellationInsuranceTourId, originalTourId } = getCancellationInsuranceIdsMap(
-			tourMap,
-			selectedTourId,
-		);
-		if( cancellationInsuranceTourId && originalTourId) {
-			let modifiedBooking = fromJS({ ...booking.toJS() });
-			modifiedBooking = modifiedBooking.set(
-				'selectedTourId',
-				String(selectedTourId) === String(originalTourId) ? cancellationInsuranceTourId : originalTourId,
-			);
-			onFetchBreakup({ id, booking: modifiedBooking, pricing });
-		}
-	}
-
-	componentDidUpdate(prevProps) {
-		const {booking, onFetchBreakup, pricing} = this.props;
-		const { selectionMap, groupSize, id, selectedTourId } = booking;
-		const { booking: prevBooking } = prevProps;
-		if (
-			selectionMap !== prevBooking.get('selectionMap') ||
-			groupSize !== prevBooking.get('groupSize')
-		) {
-			const {tourMap} = pricing;
-			const { cancellationInsuranceTourId, originalTourId } = getCancellationInsuranceIdsMap(
-				tourMap,
-				selectedTourId,
-			);
-			if( cancellationInsuranceTourId && originalTourId) {
-				let modifiedBooking = fromJS({ ...booking.toJS() });
-				modifiedBooking = modifiedBooking.set(
-					'selectedTourId',
-					cancellationInsuranceTourId,
-				);
-				onFetchBreakup({ id, booking: modifiedBooking, pricing });
-			}
-		}
 	}
 
 	onPaxSelectionClose = () => {
@@ -198,7 +159,6 @@ class selectPaxScreen extends React.PureComponent {
 			discountedFutureModalStatus,
 		} = this.props;
 		const { instantCheckout } = booking;
-		const {tourMap} = pricing;
 		const { name: headerTitle } = product;
 		const stage = getCurrentBookingStage(location);
 		const nextStage = BOOKING_FLOW_STAGE.CHECKOUT;
@@ -224,7 +184,6 @@ class selectPaxScreen extends React.PureComponent {
 		if (!selectedDate || !selectedTime) {
 			return null;
 		}
-		const cancellationInsuranceTours = getCancellationInsuranceTours(tourMap);
 		return (
 			<div className='p-lr-20 p-b-20'>
 				<SlideUpPopup
@@ -263,9 +222,6 @@ class selectPaxScreen extends React.PureComponent {
 					) : (
 						<GroupSelection />
 					)}
-					<Conditional if={cancellationInsuranceTours && cancellationInsuranceTours.length > 0}>
-						<CancellationInsuranceSection id={id} isMobile />
-					</Conditional>
 				</SlideUpPopup>
 				<BottomBar
 					id={id}

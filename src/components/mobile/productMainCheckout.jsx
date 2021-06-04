@@ -5,8 +5,6 @@ import withCookies from 'HOC/withCookies';
 import BookingSummaryCard from './bookingSummaryCard';
 import {
 	getBreakup,
-	getCurrency,
-	getOriginalPrice,
 	getPricePayable,
 	getRetailPriceInUSD,
 	getPricePayableBreakup,
@@ -17,7 +15,6 @@ import PageLoader from '../common/pageLoader';
 import { notify } from '../common/notify';
 import { strings } from 'Constants/strings';
 import {
-	ANALYTICS_FLOW_TYPE,
 	BOOKING_STATUS,
 	CUSTOM_DIMENSIONS_KEYS,
 	PAYMENT_METHOD,
@@ -34,10 +31,9 @@ import {
 	getPriceProfile,
 	isBroadwayShow,
 } from 'Utils/bookingUtils';
-import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
+import { sendVariableToDataLayer } from 'Utils/analytics';
 import CheckoutInformationalBanner from '../common/informationalBanner';
 import { getCheckoutInfoBannerType } from 'Utils/checkoutScreenUtils';
-import { formatPrice } from 'Utils/gen';
 import {
 	bookingFlowReplace,
 	getBookButtonText,
@@ -48,7 +44,6 @@ import {
 } from 'Utils/bookingFlowUtils';
 import Conditional from 'Components/common/conditional';
 import SelectionAndCheckoutFaqs from 'Components/common/selectionAndCheckoutFaqs';
-import CancellationInsuranceSection from 'Components/common/cancellationInsuranceSection';
 
 class ProductMainCheckout extends ProductMainCheckoutBase {
 	static propTypes = {
@@ -118,15 +113,11 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 
 	componentDidUpdate(prevProps, prevState) {
 		const {
-			id,
-			pricing,
 			booking,
 			paymentCard,
 			paymentMethodsInfo,
 			customPaymentFieldValues,
-			onFetchBreakup,
 		} = this.props;
-		const { selectedTourId } = booking;
 		const {
 			isBookingDetailsError,
 			windowWidth,
@@ -187,9 +178,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			{ newWidth: windowWidth, newHeight: windowHeight },
 			prevState.isKeyBoardOpen,
 		);
-		if (selectedTourId !== prevBooking.get('selectedTourId')) {
-			onFetchBreakup({ id, booking, pricing });
-		}
 	}
 
 	handleResize = () => {

@@ -308,7 +308,6 @@ export const COOKIE = {
 	BOOKING_FLOW_SERVER_REDIRECTION: 'booking-flow-server-redirection',
 	AFFILIATE_CODE: 'affiliate_code',
 	AFFILIATE_UTM_INFO: 'affiliate_utm_info',
-	CANCELLATION_INSURANCE_FEE: 'cancellation_insurance_fee',
 	TRAVELPAYOUTS_SUB_ID: 'sub_id',
 };
 
@@ -1691,8 +1690,5 @@ export const FAQS_CONFIRMATION_TYPE = {
 
 export const GLOBAL_CITY_CODE = 'GLOBAL';
 export const GLOBAL_HEADOUT_PICKS_TAG = 'GLOBAL-HEADOUT-PICKS';
-
-export const CANCELLATION_INSURANCE_TOUR_TAG_PREFIX =
-	'CANCELLATION-INSURANCE-TOUR-ID-';
 
 export const SUFFIX_PRODUCT_NAME = 'SFX-';

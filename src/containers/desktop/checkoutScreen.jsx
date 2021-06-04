@@ -5,24 +5,17 @@ import exitIntentDetector from 'ouibounce';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
 import CheckoutHeader from './headerBookingFlow';
 import {
-	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_TYPE,
 	BOOKING_STATUS,
 	CUSTOM_DIMENSIONS_KEYS,
 	PAYMENT_METHOD,
 	PROFILE_TYPE,
 } from 'Constants/constants';
-import {
-	identifyGuestUser,
-	sendVariableToDataLayer,
-	trackEvent,
-} from 'Utils/analytics';
+import { identifyGuestUser, sendVariableToDataLayer } from 'Utils/analytics';
 import { getSelectedInventory, isOnRequest } from 'Utils/bookingUtils';
 import { validateBookingData } from 'Utils/bookingValidationUtils';
 import {
 	getBreakup,
-	getCurrency,
-	getOriginalPrice,
 	getPricePayable,
 	getPricePayableBreakup,
 	getRetailPriceInUSD,
@@ -61,7 +54,6 @@ import {
 	showPromoCodeSection,
 	showUserDetailsSubtextElement,
 } from 'Utils/checkoutScreenUtils';
-import { formatPrice } from 'Utils/gen';
 import PaymentMethodSelection from 'Components/desktop/paymentMethodSelection';
 import {
 	getBookButtonText,
@@ -71,12 +63,6 @@ import {
 	getMinAgeForTickets,
 } from 'Utils/bookingFlowUtils';
 import SelectionAndCheckoutFaqs from 'Components/common/selectionAndCheckoutFaqs';
-import CancellationInsuranceSection from 'Components/common/cancellationInsuranceSection';
-import { fromJS } from 'immutable';
-import {
-	getCancellationInsuranceIdsMap,
-	getCancellationInsuranceTours,
-} from 'Utils/variantUtils';
 
 class CheckoutScreen extends ProductMainCheckoutBase {
 	onBookNowClick = () => {
@@ -129,22 +115,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			onFetchSeatmapBreakup,
 			onFetchBreakup,
 		} = this.props;
-		const { tourMap } = pricing;
-		const { id, selectedTourId } = booking;
-		const {
-			cancellationInsuranceTourId,
-			originalTourId,
-		} = getCancellationInsuranceIdsMap(tourMap, selectedTourId);
-		if (cancellationInsuranceTourId && originalTourId) {
-			let modifiedBooking = fromJS({ ...booking.toJS() });
-			modifiedBooking = modifiedBooking.set(
-				'selectedTourId',
-				String(selectedTourId) === String(originalTourId)
-					? cancellationInsuranceTourId
-					: originalTourId,
-			);
-			onFetchBreakup({ id, booking: modifiedBooking, pricing });
-		}
+		const { id } = booking;
 		this.setState({ isExitIntentPopupOpen: false });
 		const isSeatmap = this.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 		isSeatmap
@@ -164,7 +135,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			paymentMethodsInfo,
 		} = this.props;
 		const { checkoutStarted, paymentMethod } = this.state;
-		const { selectionMap, groupSize, id, selectedTourId } = booking;
+		const { selectionMap, groupSize, id } = booking;
 		const { booking: prevBooking } = prevProps;
 		const breakup = getBreakup(booking);
 		if (!paymentMethod && paymentMethodsInfo) {
@@ -190,22 +161,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			selectionMap !== prevBooking.get('selectionMap') ||
 			groupSize !== prevBooking.get('groupSize')
 		) {
-			const { tourMap } = pricing;
-			const {
-				cancellationInsuranceTourId,
-				originalTourId,
-			} = getCancellationInsuranceIdsMap(tourMap, selectedTourId);
-			if (cancellationInsuranceTourId && originalTourId) {
-				let modifiedBooking = fromJS({ ...booking.toJS() });
-				modifiedBooking = modifiedBooking.set(
-					'selectedTourId',
-					cancellationInsuranceTourId,
-				);
-				onFetchBreakup({ id, booking: modifiedBooking, pricing });
-			}
-			onFetchBreakup({ id, booking, pricing });
-		}
-		if (selectedTourId !== prevBooking.get('selectedTourId')) {
 			onFetchBreakup({ id, booking, pricing });
 		}
 	}
@@ -600,30 +555,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		</Container>
 	);
 
-	renderCancellationInsuranceCheckBox = () => {
-		const {
-			id,
-			pricing: { tourMap },
-		} = this.props;
-		const cancellationInsuranceTours = getCancellationInsuranceTours(
-			tourMap,
-		);
-		return (
-			<Conditional
-				if={
-					cancellationInsuranceTours &&
-					cancellationInsuranceTours.length > 0
-				}
-			>
-				<CancellationInsuranceSection id={id} />
-			</Conditional>
-		);
-	};
-
 	getNormalCheckoutSection = childrenProps => (
 		<>
 			{this.renderUserCountSelection(childrenProps)}
-			{this.renderCancellationInsuranceCheckBox()}
 			{this.renderUserInfoSection(childrenProps)}
 			{this.renderPromoCodeSection(childrenProps)}
 			{this.renderPaymentSection()}

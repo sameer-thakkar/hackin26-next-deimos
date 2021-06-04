@@ -1,11 +1,10 @@
 import {
-	CANCELLATION_INSURANCE_TOUR_TAG_PREFIX,
 	FLEXIBLE_START_TIME,
 	INVENTORY_TYPE,
 	PRODUCT_TAG_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import { removeSubArrayFromArray, takeOutKeys } from 'Utils/gen';
+import { takeOutKeys } from 'Utils/gen';
 import { getFlexiTours } from 'Utils/bookingFlowUtils';
 import { List } from 'immutable';
 
@@ -52,64 +51,12 @@ export const getOpenCloseTime = (startTime, endTime, inventoryType) => {
 	return null;
 };
 
-export const getAllCancellationInsuranceIdsMap = tourMap => {
-	let cancellationInsuranceIdsMap = [];
-	tourMap.forEach(tour => {
-		let cancellationInsuranceTourId = null;
-		const cancellationInsuranceTourIdTag = tour
-			.getIn([0, 'tags'])
-			.filter(tag =>
-				tag.includes(CANCELLATION_INSURANCE_TOUR_TAG_PREFIX),
-			);
-		if (
-			cancellationInsuranceTourIdTag &&
-			cancellationInsuranceTourIdTag.size > 0
-		) {
-			const originalTourId = tour.getIn([0, 'id']);
-			cancellationInsuranceTourId = cancellationInsuranceTourIdTag
-				.get('0')
-				.match(/^CANCELLATION-INSURANCE-TOUR-ID-([0-9]*)$/)[1];
-			cancellationInsuranceIdsMap.push({
-				originalTourId: originalTourId,
-				cancellationInsuranceTourId: cancellationInsuranceTourId,
-			});
-		}
-	});
-	return cancellationInsuranceIdsMap;
-};
-
-export const getCancellationInsuranceIdsMap = (tourMap, selectedTourId) => {
-	const cancellationInsuranceIdsMap = getAllCancellationInsuranceIdsMap(
-		tourMap,
-	);
-	const cancellationInsuranceMap =
-		cancellationInsuranceIdsMap && cancellationInsuranceIdsMap.length > 0
-			? cancellationInsuranceIdsMap.find(
-					({ originalTourId, cancellationInsuranceTourId }) =>
-						String(originalTourId) === String(selectedTourId) ||
-						String(cancellationInsuranceTourId) ===
-							String(selectedTourId),
-			  )
-			: {};
-	return cancellationInsuranceMap ? cancellationInsuranceMap : {};
-};
-
-export const getCancellationInsuranceTours = tourMap =>
-	getAllCancellationInsuranceIdsMap(tourMap).map(
-		({ cancellationInsuranceTourId }) => cancellationInsuranceTourId,
-	);
-
 export const getVariantList = (pricing, selectedDate, selectedTime) => {
 	// Todo: Fix this. This function can be simplified now since we no longer need to sort these.
 	const { inventoryMap, inventoryMapByDateTime, tourMap } = pricing;
 	const allTourKeys = tourMap ? takeOutKeys(tourMap) : [];
 	const availableVariants = [];
 	let unavailableVariants = [];
-	const cancellationInsuranceTours = getCancellationInsuranceTours(tourMap);
-	const allKeys = removeSubArrayFromArray(
-		allTourKeys,
-		cancellationInsuranceTours,
-	);
 	if (selectedDate && selectedTime) {
 		const datedInventory = inventoryMap.get(selectedDate);
 		if (
@@ -130,13 +77,8 @@ export const getVariantList = (pricing, selectedDate, selectedTime) => {
 				.forEach(inv => {
 					const variantId = String(inv.getIn([0, 'tourId']));
 					const tour = tourMap.getIn([variantId, 0]);
-					const { tags, id: tourId } = tour;
-					if (
-						!tags.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES) &&
-						cancellationInsuranceTours.indexOf(
-							`${String(tourId)}`,
-						) === -1
-					) {
+					const { tags } = tour;
+					if (!tags.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES)) {
 						availableVariants.push({
 							id: variantId,
 							isAvailable: true,
@@ -154,13 +96,8 @@ export const getVariantList = (pricing, selectedDate, selectedTime) => {
 				filteredInventoryByTime.forEach(inv => {
 					const variantId = String(inv.get('tourId'));
 					const tour = tourMap.getIn([variantId, 0]);
-					const { tags, id: tourId } = tour;
-					if (
-						!tags.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES) &&
-						cancellationInsuranceTours.indexOf(
-							`${String(tourId)}`,
-						) === -1
-					) {
+					const { tags } = tour;
+					if (!tags.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES)) {
 						availableVariants.push({
 							id: variantId,
 							isAvailable: true,
@@ -172,7 +109,7 @@ export const getVariantList = (pricing, selectedDate, selectedTime) => {
 		const availableVariantKeys = availableVariants.map(
 			variant => variant.id,
 		);
-		const unavailableVariantKeys = allKeys
+		const unavailableVariantKeys = allTourKeys
 			.filter(x => !availableVariantKeys.includes(x))
 			.sort((a, b) => Number(a.id) - Number(b.id));
 

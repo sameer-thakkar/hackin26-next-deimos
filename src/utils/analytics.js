@@ -27,7 +27,6 @@ import { getFirstLastName } from './stringUtils';
 import { read, remove, write } from './localStoreUtils';
 import SmartLook from 'Components/common/smartLook';
 import { getAnalyticsFlowType } from './bookingFlowUtils';
-import { getCancellationInsuranceTours } from 'Utils/variantUtils';
 
 // This function is the single source of truth to send events to DataLayer
 export const trackEvent = ({ eventName, ...labelProps }) => {
@@ -195,9 +194,8 @@ export const trackOrderCompletion = ({
 	isGiftCreditProduct,
 }) => {
 	const { bookingResponse: response } = booking;
-	const { id, selectedTourId } = booking;
+	const { id } = booking;
 	const breakup = getBreakup(booking);
-	const { tourMap } = pricing;
 	const pricePayable = Number(response.pricePayable);
 	const discount =
 		getDiscount(breakup) || Number(response.priceCouponDiscount);
@@ -209,9 +207,6 @@ export const trackOrderCompletion = ({
 	if (isSelfCreditProduct || isGiftCreditProduct) {
 		flowType = ANALYTICS_FLOW_TYPE.GIFT_CREDITS;
 	}
-	const cancellationInsuranceToursIds = getCancellationInsuranceTours(
-		tourMap,
-	);
 	trackEvent({
 		eventName: 'Order Completed',
 		'Tour Group ID': id,
@@ -220,16 +215,12 @@ export const trackOrderCompletion = ({
 		'Order Value': orderValue,
 		'Order Id': orderId,
 		'Coupon Code': response.coupon ? response.coupon.code : null,
-		'Cancellation Opted':
-			cancellationInsuranceToursIds.indexOf(`${String(selectedTourId)}`) >
-			-1,
 	});
 };
 
 export const trackOrderFailure = (bookingRequest, error) => {
 	const { booking, pricing } = bookingRequest;
-	const { id, selectedTourId } = booking;
-	const { tourMap } = pricing;
+	const { id } = booking;
 	const breakup = getBreakup(booking);
 	const pricePayable = Number(getPricePayable(breakup));
 	const appliedPromoCode = getAppliedPromoCode(booking) || null;
@@ -237,9 +228,6 @@ export const trackOrderFailure = (bookingRequest, error) => {
 	const orderValue = pricePayable + discount;
 	const errorCode = error.code;
 	const errorMessage = error.message;
-	const cancellationInsuranceToursIds = getCancellationInsuranceTours(
-		tourMap,
-	);
 	trackEvent({
 		eventName: 'Order Failed',
 		'Tour Group ID': id,
@@ -248,9 +236,6 @@ export const trackOrderFailure = (bookingRequest, error) => {
 		'Coupon Code': appliedPromoCode,
 		'Error Code': errorCode,
 		'Error Reason': errorMessage,
-		'Cancellation Opted':
-			cancellationInsuranceToursIds.indexOf(`${String(selectedTourId)}`) >
-			-1,
 	});
 };
 

@@ -213,23 +213,3 @@ export const getTotalPriceOfSeats = (seats, currency) => {
 	}
 	return '';
 };
-
-export const getCancellationInsuranceAmount = breakup => {
-	if (!breakup) return null;
-	const pricePayableBreakup = getPricePayableBreakup(breakup);
-	const extraCharges = pricePayableBreakup
-		? pricePayableBreakup.find(item => item.get('type') === 'EXTRA_CHARGES')
-		: undefined;
-
-	const breakupDetails = extraCharges
-		? extraCharges.get('breakupDetails')
-		: undefined;
-	const cancellationInsuranceObj = breakupDetails
-		? breakupDetails.find(
-				item => item.get('name') === 'Cancellation Insurance Fee',
-		  )
-		: undefined;
-	return cancellationInsuranceObj
-		? cancellationInsuranceObj.get('value')
-		: undefined;
-};

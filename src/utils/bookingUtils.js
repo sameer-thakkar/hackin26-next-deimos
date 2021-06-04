@@ -708,31 +708,17 @@ export const getCombinedAvailability = (inventories, availableSeatsMap) => {
 	return new Availability(availabilityAsJSObj);
 };
 
-export const getFreshUserFieldsArray = ({ pricing, customerCount, tourId, oldUserFields, doesRetainValues }) => {
-	// Get Tour ID
+export const getFreshUserFieldsArray = ({ pricing, customerCount, tourId }) => {
+	// Get Tour I
 	const tours = pricing.get('tours').toJS();
 	const indexOfUserDetails = tours.findIndex(tour => tour.id === tourId);
 	const userFields = tours[indexOfUserDetails].userFields;
 	const primaryCustomerFields = [];
 	const allCustomerFields = [];
-	let valueMap = {};
-	if(doesRetainValues) {
-		const oldUserFieldObj = oldUserFields.toJS()[0];
-		oldUserFieldObj.forEach(field => {
-			const {name, level, value} = field;
-			if (level === 'PRIMARY_CUSTOMER') {
-				valueMap[name] = value
-			}
-		})
-	}
 	userFields.forEach(field => {
 		const fieldStruct = JSON.parse(JSON.stringify(field));
 		fieldStruct.edited = false;
 
-		if(doesRetainValues) {
-			fieldStruct.value = valueMap[fieldStruct.name];
-			fieldStruct.edited = true;
-		}
 		// level
 		if (field.level === 'PRIMARY_CUSTOMER') {
 			primaryCustomerFields.push(fieldStruct);
@@ -765,7 +751,6 @@ export const getUserFieldsArray = ({
 	customerCount,
 	tourId,
 	oldUserFields,
-	doesRetainValues = false
 }) => {
 	if (oldUserFields) {
 		const oldTourId = oldUserFields.getIn([0, 0, 'tourId']);
@@ -774,8 +759,6 @@ export const getUserFieldsArray = ({
 				pricing,
 				customerCount,
 				tourId,
-				oldUserFields,
-				doesRetainValues,
 			});
 		}
 		let newUserFields = oldUserFields;
@@ -817,7 +800,6 @@ export const getUserFieldsArray = ({
 		tourId,
 	});
 };
-
 
 // Wallet credits a user has.
 export const getWalletCredits = user => {
