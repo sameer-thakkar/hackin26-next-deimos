@@ -30,6 +30,7 @@ import {
 import Logo from './logo';
 import SocialMedia from 'Components/common/socialMedia';
 import {
+	constructCityURL,
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
@@ -41,6 +42,7 @@ const FooterElements = props => {
 	const {
 		landingUrl,
 		city: { citiesMap },
+		currentCityCode,
 		host,
 		languageCode,
 		logo: { showLogo, showPoweredLogo },
@@ -48,6 +50,7 @@ const FooterElements = props => {
 	} = props;
 	const { query, pathname, asPath } = useRouter();
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
+	const { lang } = query;
 
 	const getShowMoreText = () => {
 		const citiesCount = props.cityCodes.size - 7;
@@ -104,7 +107,11 @@ const FooterElements = props => {
 						clickUrl={
 							getWhitelistedCategoryUrl({ host }) ||
 							landingUrl ||
-							'/'
+							constructCityURL({
+								currentCityCode,
+								citiesMap,
+								lang,
+							})
 						}
 						whitewash={false}
 						ampWidth={138}

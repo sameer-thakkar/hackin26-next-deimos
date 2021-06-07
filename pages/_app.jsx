@@ -789,10 +789,10 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 				...ctx,
 				localizedStrings,
 		  })
-		: {};
+		: {} || {};
 	const pageStatusCode = res ? res.statusCode : null;
 
-	const url = req ? req.url : window.location.href;
+	const url = req ? req.url : window?.location.href;
 	await store.dispatch(setServerPageStatus(url, pageStatusCode));
 
 	const APIServerStatus = getAPIServerError(store.getState());
@@ -800,16 +800,14 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const serverStatusCode = ErrorCode(pageStatusCode, APIServerStatusCode);
 
 	const isNoIndexPage =
-		(pageProps &&
-			pageProps.helmetFunctions &&
-			pageProps.helmetFunctions.isNoIndex) ||
+		pageProps?.helmetFunctions?.isNoIndex ||
 		SEO_NON_INDEXABLE_LANGUAGE_CODES.includes(lang);
 	const transformedPageProps = Object.assign(
 		{},
 		{
 			...pageProps,
 			helmetFunctions: {
-				...pageProps.helmetFunctions,
+				...pageProps?.helmetFunctions,
 				isNoIndex: isNoIndexPage,
 			},
 		},
