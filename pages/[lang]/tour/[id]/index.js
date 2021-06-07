@@ -38,7 +38,6 @@ import fetch from 'Utils/fetchWrapper';
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
 import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
-import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 
 /* Redux Store/Thunks */
 import { changePage } from 'Actions/page';
@@ -61,12 +60,10 @@ import { injectReducers, withReducers } from 'Store/injectReducers';
 
 /* Constants */
 import {
-	COOKIE,
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
 	TOUR_TYPE,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
@@ -97,15 +94,8 @@ const ProductPageMobile = dynamic(
 );
 
 class ProductPageElements extends ProductPageBase {
-	showPPRevamp = false;
-
-	state = {
-		isABVariantSelected: this.props.isBot,
-	};
-
 	componentDidMount() {
-		const { product, lang, isBot, hsid } = this.props;
-		const cookies = cookie.get();
+		const { product, lang } = this.props;
 		super.componentDidMount();
 		const { id, name, urlSlugs, city, imageUploads } = product;
 		const recentlyViewedProductObj = {
@@ -123,38 +113,14 @@ class ProductPageElements extends ProductPageBase {
 			key: RECENTLY_VIEWED_ENTITIES,
 			value: recentlyViewedProductObj,
 		});
-		const updatedHsid = hsid || cookies[COOKIE.SANDBOX_ID];
-		if (updatedHsid && !isBot) {
-			this.setABTestingVariant(updatedHsid, cookies);
-			this.setState({
-				isABVariantSelected: true,
-			});
-		}
 	}
 
 	componentDidUpdate(prevProps, prevState) {
-		const { isBot, hsid } = this.props;
-		const cookies = cookie.get();
-		if (hsid && hsid !== prevProps.hsid && !isBot && !this.showPPRevamp) {
-			this.setABTestingVariant(hsid, cookies);
-			this.setState({
-				isABVariantSelected: true,
-			});
-		}
 		super.componentDidUpdate(prevProps, prevState);
 	}
 
-	setABTestingVariant = (hsid, cookies) => {
-		this.showPPRevamp =
-			getABTestingVariant(
-				EXPERIMENT_NAMES.NEW_PRODUCT_PAGE,
-				fromJS({ [COOKIE.SANDBOX_ID]: hsid }),
-			) === 'SHOW' || cookies['showPPRevamp'] === 'true';
-	};
-
 	render() {
-		const { isBot, isAmp } = this.props;
-		const { isABVariantSelected } = this.state;
+		const { isAmp } = this.props;
 		const isDesktop = PlatformUtils.isDesktop();
 		const oldProductPageVersion = isDesktop ? (
 			<ProductPageDesktop {...this.props} />
@@ -166,16 +132,7 @@ class ProductPageElements extends ProductPageBase {
 		) : (
 			<ProductPageMobileRevamped {...this.props} />
 		);
-		if (isAmp) this.showPPRevamp = false;
-		if (isBot) {
-			return oldProductPageVersion;
-		} else if (!isABVariantSelected && !isAmp) {
-			return <PageLoader />;
-		} else {
-			return this.showPPRevamp
-				? revampedProductPageVersion
-				: oldProductPageVersion;
-		}
+		return isAmp ? oldProductPageVersion : revampedProductPageVersion;
 	}
 }
 
