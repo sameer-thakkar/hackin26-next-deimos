@@ -12,6 +12,8 @@ import {
 	TOUR_TYPE,
 	VARIABLE_DESCRIPTORS,
 	SUFFIX_PRODUCT_NAME,
+	FLEXI_CANCELLATION_TAG,
+	COOKIE,
 } from 'Constants/constants';
 import { formatPrice, getFirstOccurringDate, htmlToString } from './gen';
 import {
@@ -33,6 +35,8 @@ import {
 	getWebPathString,
 } from './urlUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
+import { getABTestingVariant } from './experiments/experimentUtils';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 
 export const getCashbackAmount = product => {
 	const { listingPrice } = product;
@@ -929,7 +933,7 @@ export const getDescriptorObject = descriptor => {
 	return DESCRIPTOR_MAP[descriptor];
 };
 
-export const getDescriptorList = (product, cookies) => {
+export const getDescriptorList = (product, cookies, showFlexiCancellation) => {
 	const { flexiDate, minDuration, maxDuration, descriptors } = product;
 	const cashbackText = !isAffiliate(cookies)
 		? getCashbackString(product)
@@ -960,6 +964,31 @@ export const getDescriptorList = (product, cookies) => {
 		const DurationDescriptor = { icon: 'clock', label: durationText };
 		descriptorList.push(DurationDescriptor);
 	}
+
+	// flexi cancellation exp here - hide free cancellation / show
+
+	const flexiCancellationDescriptorIndex = descriptorList.findIndex(
+		d => d?.label === strings.PPD_FREE_CANCEL,
+	);
+
+	if (
+		showFlexiCancellation !== undefined &&
+		flexiCancellationDescriptorIndex !== -1
+	) {
+		if (showFlexiCancellation) {
+			// reorder flexi cancellation descriptor to be first in the list
+			if (flexiCancellationDescriptorIndex !== 0) {
+				const flexiCancellationDescriptor = descriptorList.splice(
+					flexiCancellationDescriptorIndex,
+					1,
+				);
+				descriptorList.unshift(flexiCancellationDescriptor);
+			}
+		} else {
+			descriptorList.splice(flexiCancellationDescriptorIndex, 1);
+		}
+	}
+
 	return new List(descriptorList);
 };
 
@@ -1034,4 +1063,38 @@ export const getSuffixNameFromTag = (allTags = []) => {
 	return suffixProductTag
 		? ` - ${capitalizeFirstLetter(suffixProductTag)}`
 		: '';
+};
+
+// Flexi cancellation experiment
+export const getCancellationIfFlexiCancellationProduct = (
+	showFlexiCancellation,
+	textOnly = false,
+) => {
+	if (showFlexiCancellation === undefined) return null;
+
+	const showStrictCancellation = !showFlexiCancellation;
+	if (showStrictCancellation) {
+		return textOnly
+			? `<p>${strings.FLEXI_CANCELLATION.STRICT_CANCELLATION_TEXT}</p>`
+			: `<h2>${strings.FLEXI_CANCELLATION.STRICT_CANCELLATION_HEADING}</h2> <p>${strings.FLEXI_CANCELLATION.STRICT_CANCELLATION_TEXT}</p>`;
+	}
+	return null;
+};
+
+export const showFlexiCancellationIfExists = (product, cookieWithHsid) => {
+	if (!cookieWithHsid?.get(COOKIE.SANDBOX_ID)) return;
+
+	const { allTags = [] } = product;
+	if (allTags.includes(FLEXI_CANCELLATION_TAG)) {
+		return (
+			getABTestingVariant(
+				EXPERIMENT_NAMES.FLEXI_CANCELLATION_EXPERIMENT,
+				cookieWithHsid,
+			) === 'SHOW'
+		);
+	}
+};
+
+export const getCancellationTextFromHTML = (cancellation = '') => {
+	return cancellation.match(/<(p|li)>(.*)<\/(p|li)>/)[2] ?? cancellation;
 };

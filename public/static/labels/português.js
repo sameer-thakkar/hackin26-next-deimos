@@ -1977,4 +1977,10 @@ export const PT = {
 		CARD: 'Cartão de crédito ou débito',
 		IDEAL_CHECKOUT: 'iDEAL',
 	},
+
+	FLEXI_CANCELLATION: {
+		STRICT_CANCELLATION_HEADING: 'Política de cancelamento restrita',
+		STRICT_CANCELLATION_TEXT:
+			'Esses ingressos não podem ser cancelados, alterados ou reagendados.',
+	},
 };

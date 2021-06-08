@@ -2014,4 +2014,10 @@ export const IT = {
 		CARD: 'Carta di credito o di debito',
 		IDEAL_CHECKOUT: 'iDEAL',
 	},
+
+	FLEXI_CANCELLATION: {
+		STRICT_CANCELLATION_HEADING: 'Polizza di cancellazione rigida',
+		STRICT_CANCELLATION_TEXT:
+			'Questi biglietti non possono essere cancellati, modificati né riprogrammati. ',
+	},
 };

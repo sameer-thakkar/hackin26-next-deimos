@@ -1,7 +1,8 @@
 import React from 'react';
+import cookie from 'nookies';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
-import { List } from 'immutable';
+import { fromJS, List } from 'immutable';
 import styled from 'styled-components';
 import withCookies from 'HOC/withCookies';
 import ProductPageBase, { connectProductPage } from '../common/productPage';
@@ -11,6 +12,7 @@ import HtmlSection from 'Components/common/productPageRevamped/htmlSection';
 import ReviewSection from 'Components/mobile/productPageRevamped/reviewSection';
 import {
 	getAddressAsString,
+	getCancellationIfFlexiCancellationProduct,
 	getExperienceLinkHref,
 	getExperiencePageUrl,
 	getPrimaryCategoryId,
@@ -18,9 +20,11 @@ import {
 	getVariantRelatedExpiryDate,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 	isSafetyDetailsExists,
+	showFlexiCancellationIfExists,
 } from 'Utils/productUtils';
 import { removeBodyScroll } from 'Utils/scrollUtils';
 import {
+	COOKIE,
 	CUSTOM_DIMENSIONS_KEYS,
 	GMAPS_AMP_IFRAME_SRC_URL,
 	PAGE_TYPE,
@@ -54,7 +58,6 @@ import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import withAmp from 'HOC/withAmp';
 import SafeBanner from 'Components/common/productPageRevamped/safetyBanner';
 import SafeFlag from 'Components/common/safeFlag';
-import { getDateAfterXDays } from 'Utils/dateUtils';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { getGCloudApiKey } from 'Utils/keyUtils';
 
@@ -272,14 +275,57 @@ class ProductPageElements extends ProductPageBase {
 
 	componentDidMount() {
 		super.componentDidMount();
-		const { router, onOpenSafetyDetailsModal } = this.props;
+		const {
+			router,
+			onOpenSafetyDetailsModal,
+			cookies: cookiesFromProps,
+			product,
+			isAmp,
+		} = this.props;
 		const {
 			query: { safeModalActive },
 		} = router;
 		if (safeModalActive) {
 			onOpenSafetyDetailsModal();
 		}
+		// Flexi cancellation experiment
+		if (!isAmp) {
+			const updatedHsid =
+				cookiesFromProps.get(COOKIE.SANDBOX_ID) ||
+				cookie.get()[COOKIE.SANDBOX_ID];
+
+			this.showFlexiCancellation = showFlexiCancellationIfExists(
+				product,
+				fromJS({
+					[COOKIE.SANDBOX_ID]: updatedHsid,
+				}),
+			);
+		}
+
 		this.sendAnalyticsEvents();
+	}
+
+	componentDidUpdate(prevProps) {
+		super.componentDidUpdate(prevProps);
+
+		const { product, isAmp, cookies: cookiesFromProps } = this.props;
+
+		const updatedHsid =
+			cookiesFromProps.get(COOKIE.SANDBOX_ID) ||
+			cookie.get()[COOKIE.SANDBOX_ID];
+
+		if (
+			prevProps.cookies.get(COOKIE.SANDBOX_ID) !== updatedHsid &&
+			!isAmp &&
+			this.showFlexiCancellation === undefined
+		) {
+			this.showFlexiCancellation = showFlexiCancellationIfExists(
+				product,
+				fromJS({
+					[COOKIE.SANDBOX_ID]: updatedHsid,
+				}),
+			);
+		}
 	}
 
 	componentWillUnmount() {
@@ -563,7 +609,7 @@ class ProductPageElements extends ProductPageBase {
 			shortSummary,
 			highlights,
 			faq,
-			cancellation,
+			cancellation: cancellationPolicy,
 			adhoc,
 			ticketDeliveryInfo: ticketInfo,
 			inclusions,
@@ -589,18 +635,12 @@ class ProductPageElements extends ProductPageBase {
 		} = reviewsDetails;
 		const disableTranslate = this.shouldDisableTranslate();
 		const { vendorSanitaryInfo, vendorSanitaryImages } = product;
-		const expiryDate = getVariantRelatedExpiryDate({
-			product,
-			booking,
-		});
-		const nextDateForBooking = getDateAfterXDays(30);
-		const experienceLink = {
-			href: getExperienceLinkHref(lang),
-			as: getExperiencePageUrl({
-				id,
-				lang,
-			}),
-		};
+
+		const cancellation =
+			getCancellationIfFlexiCancellationProduct(
+				this.showFlexiCancellation,
+			) ?? cancellationPolicy;
+
 		return (
 			<ProductPageWrapper key='content-page'>
 				<HelmetUtilities {...helmetFunctions} />
@@ -614,9 +654,14 @@ class ProductPageElements extends ProductPageBase {
 						>
 							<SafeFlag shadow isProductPage isMobile />
 							<FloatingRibbon string={strings.ONLINE} />
-							<FreeCancellationRibbon
-								hasFreeCancellation={hasFreeCancellation}
-							/>
+
+							{/* Flexi cancellation experiment */}
+							{this.showFlexiCancellation !== undefined &&
+							!this.showFlexiCancellation ? null : (
+								<FreeCancellationRibbon
+									hasFreeCancellation={hasFreeCancellation}
+								/>
+							)}
 						</RenderOneOf>
 
 						<BannerCarousel
@@ -629,10 +674,10 @@ class ProductPageElements extends ProductPageBase {
 				) : null}
 				<ProductWrapper>
 					<ProductOverview
-						params={params}
 						product={product}
 						disableTranslate={true}
 						cookies={cookies}
+						showFlexiCancellation={this.showFlexiCancellation}
 					/>
 					<Conditional if={isSafetyDetailsExists(allTags) && !amp}>
 						<SafeBanner

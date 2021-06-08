@@ -48,7 +48,7 @@ const CVRBoosters = styled.p`
 	}
 `;
 
-const ProductOverview = ({ product, cookies }) => {
+const ProductOverview = ({ product, cookies, showFlexiCancellation }) => {
 	const {
 		reviewsDetails,
 		name,
@@ -101,7 +101,11 @@ const ProductOverview = ({ product, cookies }) => {
 					{`${peopleWatching} ${strings.CVRB.PEOPLE_WATCHING}`}
 				</CVRBoosters>
 			) : null}
-			<ProductPageDescriptors product={product} cookies={cookies} />
+			<ProductPageDescriptors
+				product={product}
+				cookies={cookies}
+				showFlexiCancellation={showFlexiCancellation}
+			/>
 		</>
 	);
 };
@@ -109,7 +113,6 @@ const ProductOverview = ({ product, cookies }) => {
 ProductOverview.propTypes = {
 	product: PropTypes.object.isRequired,
 	cookies: PropTypes.object,
-	params: PropTypes.object.isRequired,
 	disableTranslate: PropTypes.bool.isRequired,
 };
 

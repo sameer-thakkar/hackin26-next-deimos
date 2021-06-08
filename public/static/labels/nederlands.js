@@ -2087,4 +2087,10 @@ export const NL = {
 		CARD: 'Creditcard of betaalpas',
 		IDEAL_CHECKOUT: 'iDEAL',
 	},
+
+	FLEXI_CANCELLATION: {
+		STRICT_CANCELLATION_HEADING: 'Strikt annuleringsbeleid',
+		STRICT_CANCELLATION_TEXT:
+			'Deze tickets kunnen niet worden geannuleerd, gewijzigd of herschikt',
+	},
 };

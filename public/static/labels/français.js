@@ -2051,4 +2051,10 @@ export const FR = {
 		CARD: 'Carte de crédit ou de débit',
 		IDEAL_CHECKOUT: 'iDEAL',
 	},
+
+	FLEXI_CANCELLATION: {
+		STRICT_CANCELLATION_HEADING: "Politique d'annulation stricte",
+		STRICT_CANCELLATION_TEXT:
+			'Ces billets ne peuvent être ni annulés, ni modifiés, ni reportés.',
+	},
 };

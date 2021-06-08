@@ -1,32 +1,41 @@
 import React from 'react';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
-import { OrderedMap } from 'immutable';
+import { fromJS, OrderedMap } from 'immutable';
 import moment from 'moment';
 import styled from 'styled-components';
-import {
-	getBooking,
-	getCurrentPage,
-	getInventoryMap,
-	getPricing,
-	getProduct,
-	getSelectedDate,
-} from 'Utils/stateUtils';
-import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
-import { formatPrice } from 'Utils/gen';
-import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
-import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
-import { setBookingDate, setBookingTime } from 'Actions/booking';
+
 import DateBig from './dateBig';
 import DatePickerBigBase from 'Components/common/productPageRevamped/datePickerBig';
 import Loader from 'Components/common/pageLoader';
 import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import ValidityStrip from 'Components/common/productPageRevamped/validityStrip';
-import { PAGE_TYPE } from 'Constants/constants';
+
+import { setBookingDate, setBookingTime } from 'Actions/booking';
+import {
+	getBooking,
+	getCurrentPage,
+	getInventoryMap,
+	getPricing,
+	getProduct,
+	getSandboxID,
+	getSelectedDate,
+} from 'Utils/stateUtils';
+import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
+import { formatPrice } from 'Utils/gen';
+import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
+import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
+
+import { COOKIE, PAGE_TYPE } from 'Constants/constants';
 import { LeftArrowSvg } from 'Assets/svg/productPage';
+import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import {
+	getCancellationTextFromHTML,
+	showFlexiCancellationIfExists,
+} from 'Utils/productUtils';
 
 const Calendar = styled.div`
 	display: grid;
@@ -193,7 +202,13 @@ const MonthScrollDir = { LEFT: -1, RIGHT: +1 };
 
 class BookingCalendarPopup extends DatePickerBigBase {
 	componentDidMount() {
-		const { inventoryMap, shouldScrollIntoView } = this.props;
+		const {
+			inventoryMap,
+			shouldScrollIntoView,
+			product,
+			hsidCookie,
+		} = this.props;
+
 		if (inventoryMap) {
 			this.computeMonthDateMap();
 		}
@@ -203,6 +218,11 @@ class BookingCalendarPopup extends DatePickerBigBase {
 				// elem.scrollIntoView({ behavior: 'smooth', block: 'center' });
 			});
 		}
+		// Flexi cancellation experiment
+		this.showFlexiCancellation = showFlexiCancellationIfExists(
+			product,
+			hsidCookie,
+		);
 	}
 
 	componentDidUpdate(prevProps) {
@@ -462,7 +482,16 @@ class BookingCalendarPopup extends DatePickerBigBase {
 
 	getValidityStrip = () => {
 		const { product, currentPage } = this.props;
-		const { validity } = product;
+		const { validity: validityFromProduct } = product;
+
+		const { cancellation } = product;
+
+		const cancellationText = getCancellationTextFromHTML(cancellation);
+
+		const validity = this.showFlexiCancellation
+			? cancellationText
+			: validityFromProduct;
+
 		if (validity && currentPage !== PAGE_TYPE.BOOKING)
 			return <ValidityStrip validity={validity} />;
 	};
@@ -520,6 +549,7 @@ const mapStateToProps = (state, ownProps) => {
 		selectedDate: getSelectedDate(state, id),
 		currentPage: getCurrentPage(state),
 		product: getProduct(state, id),
+		hsidCookie: fromJS({ [COOKIE.SANDBOX_ID]: getSandboxID(state) }),
 	};
 };
 

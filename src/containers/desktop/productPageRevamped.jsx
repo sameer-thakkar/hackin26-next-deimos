@@ -1,62 +1,71 @@
+/* Node Dependencies */
 import React from 'react';
-import { List } from 'immutable';
+import cookie from 'nookies';
+import styled from 'styled-components';
+import { fromJS, List } from 'immutable';
 import { withRouter } from 'next/router';
-import { sendAlertData } from 'Utils/subscriptionUtils';
-import ProductPageBase, { connectProductPage } from '../common/productPage';
 
+/* Components/Containers */
+import ProductPageBase, { connectProductPage } from '../common/productPage';
 import HeadoutPitch from 'Components/common/productPageRevamped/headoutPitch';
 import SideBarAlert from 'Components/desktop/productPageRevamped/sideBarAlert';
 import HtmlSection from 'Components/common/productPageRevamped/htmlSection';
-import {
-	getAddressAsString,
-	getPrimaryCategoryId,
-	getPrimaryCategoryName,
-	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
-	isSafetyDetailsExists,
-} from 'Utils/productUtils';
 import ProductCardList from 'Components/common/productPageRevamped/productCardList';
-import {
-	sendVariableToDataLayer,
-	trackEvent,
-	trackPageView,
-} from 'Utils/analytics';
-import PRODUCT_VIDEOS from 'Constants/productVideos';
-import {
-	ALERT_TYPE,
-	CUSTOM_DIMENSIONS_KEYS,
-	INVENTORY_ALERT,
-	PAGE_TYPE,
-	SAFETY_BANNERS_TYPE,
-} from 'Constants/constants';
-import { updateUserAttributes } from 'Actions/user';
-import { strings } from 'Constants/strings';
+import AccordionContentSection from 'Components/common/productPageRevamped/accordionContentSection';
+import Summary from 'Components/common/productPageRevamped/summary';
+import ReviewSection from 'Components/desktop/productPageRevamped/reviewSection';
+import MapSection from 'Components/common/productPageRevamped/mapSection';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import PageLoader from 'Components/common/pageLoader';
-import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import MissingAnyInfo from 'Components/common/productPageRevamped/missingAnyInfo';
-import HelmetUtilities from 'Utils/helmetUtils';
 import Alert from 'Components/common/productPageRevamped/alert';
-
 import Conditional from 'Components/common/conditional';
 import FloatingRibbon from 'Components/common/productCardRibbon';
 import SafeFlag from 'Components/common/safeFlag';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import RenderOneOf from 'Components/common/renderOneOf';
-
+import BookButtonCard from 'Components/desktop/productPageRevamped/bookButtonCard';
 import BreadCrumb from 'Components/desktop/productPageRevamped/breadCrumb';
-import { getApiString } from 'Utils/urlUtils';
-import styled from 'styled-components';
 import ProductOverview from 'Components/desktop/productPageRevamped/productOverview';
 import VideoCarousel from 'Components/desktop/productPageRevamped/videoCarousel';
 import SafetyBanner from 'Components/common/productPageRevamped/safetyBanner';
-import colors from 'Static/typography/colors';
-import AccordionContentSection from 'Components/common/productPageRevamped/accordionContentSection';
-import Summary from 'Components/common/productPageRevamped/summary';
-import ReviewSection from 'Components/desktop/productPageRevamped/reviewSection';
-import MapSection from 'Components/common/productPageRevamped/mapSection';
 
+/* Utilities */
+import {
+	sendVariableToDataLayer,
+	trackEvent,
+	trackPageView,
+} from 'Utils/analytics';
+import {
+	getAddressAsString,
+	getCancellationIfFlexiCancellationProduct,
+	getPrimaryCategoryId,
+	getPrimaryCategoryName,
+	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
+	isSafetyDetailsExists,
+	showFlexiCancellationIfExists,
+} from 'Utils/productUtils';
+import { sendAlertData } from 'Utils/subscriptionUtils';
+import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
+import HelmetUtilities from 'Utils/helmetUtils';
+import { getApiString } from 'Utils/urlUtils';
+
+/* Constants */
+import { updateUserAttributes } from 'Actions/user';
+import PRODUCT_VIDEOS from 'Constants/productVideos';
+import {
+	ALERT_TYPE,
+	COOKIE,
+	CUSTOM_DIMENSIONS_KEYS,
+	INVENTORY_ALERT,
+	PAGE_TYPE,
+	SAFETY_BANNERS_TYPE,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+/* Typography */
+import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-import BookButtonCard from 'Components/desktop/productPageRevamped/bookButtonCard';
 
 const ProductPageWrapper = styled.div`
 	position: relative;
@@ -125,6 +134,8 @@ class ProductPageElements extends ProductPageBase {
 			topReviews,
 			router,
 			onOpenSafetyDetailsModal,
+			cookies: cookiesFromProps,
+			isAmp,
 		} = this.props;
 		if (product && topReviews) {
 			this.preCalculate(this.props);
@@ -135,14 +146,48 @@ class ProductPageElements extends ProductPageBase {
 		if (safeModalActive) {
 			onOpenSafetyDetailsModal();
 		}
+		if (!isAmp) {
+			const updatedHsid =
+				cookiesFromProps.get(COOKIE.SANDBOX_ID) ||
+				cookie.get()[COOKIE.SANDBOX_ID];
+
+			this.showFlexiCancellation = showFlexiCancellationIfExists(
+				product,
+				fromJS({
+					[COOKIE.SANDBOX_ID]: updatedHsid,
+				}),
+			);
+		}
+
 		this.sendAnalyticsEvents();
 	}
 
 	componentDidUpdate(prevProps, prevState) {
-		const { product, topReviews } = this.props;
+		const {
+			product,
+			topReviews,
+			isAmp,
+			cookies: cookiesFromProps,
+		} = this.props;
 		super.componentDidUpdate(prevProps, prevState);
 		if (product && topReviews) {
 			this.preCalculate(this.props);
+		}
+		const updatedHsid =
+			cookiesFromProps.get(COOKIE.SANDBOX_ID) ||
+			cookie.get()[COOKIE.SANDBOX_ID];
+
+		if (
+			prevProps.cookies.get(COOKIE.SANDBOX_ID) !== updatedHsid &&
+			!isAmp &&
+			this.showFlexiCancellation === undefined
+		) {
+			this.showFlexiCancellation = showFlexiCancellationIfExists(
+				product,
+				fromJS({
+					[COOKIE.SANDBOX_ID]: updatedHsid,
+				}),
+			);
 		}
 	}
 
@@ -222,7 +267,7 @@ class ProductPageElements extends ProductPageBase {
 			shortSummary,
 			highlights,
 			faq,
-			cancellation,
+			cancellation: cancellationPolicy,
 			adhoc,
 			ticketDeliveryInfo: ticketInfo,
 			inclusions,
@@ -274,6 +319,11 @@ class ProductPageElements extends ProductPageBase {
 				.toJS(),
 		);
 
+		const cancellation =
+			getCancellationIfFlexiCancellationProduct(
+				this.showFlexiCancellation,
+			) ?? cancellationPolicy;
+
 		return (
 			<div>
 				<HelmetUtilities {...helmetFunctions} />
@@ -290,12 +340,17 @@ class ProductPageElements extends ProductPageBase {
 								>
 									<SafeFlag shadow isProductPage />
 									<FloatingRibbon string={strings.ONLINE} />
-									<FreeCancellationRibbon
-										isProductPage
-										hasFreeCancellation={
-											hasFreeCancellation
-										}
-									/>
+
+									{/* Flexi cancellation experiment */}
+									{this.showFlexiCancellation !== undefined &&
+									!this.showFlexiCancellation ? null : (
+										<FreeCancellationRibbon
+											isProductPage
+											hasFreeCancellation={
+												hasFreeCancellation
+											}
+										/>
+									)}
 								</RenderOneOf>
 							</Conditional>
 
@@ -304,6 +359,9 @@ class ProductPageElements extends ProductPageBase {
 								product={product}
 								disableTranslate={disableTranslate}
 								cookies={cookies}
+								showFlexiCancellation={
+									this.showFlexiCancellation
+								}
 							/>
 							<Conditional if={isSafetyDetailsExists(allTags)}>
 								<MarginTopWrapper>
@@ -370,6 +428,7 @@ class ProductPageElements extends ProductPageBase {
 									) : null}
 								</>
 							) : null}
+							{/* flexi cancellation experiment here */}
 							{cancellation ? (
 								<AccordionContentSection
 									htmlContent={cancellation}

@@ -1,14 +1,31 @@
 import React from 'react';
+import cookie from 'nookies';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import exitIntentDetector from 'ouibounce';
 import styled from 'styled-components';
+import { fromJS } from 'immutable';
+
+import InformationalBanner from 'Components/common/informationalBanner';
+import Conditional from 'Components/common/conditional';
+import PageLoader from 'Components/common/pageLoader';
+import BookingFlowTitle from 'Components/common/bookingFlowTitle';
+import ValidityStrip from 'Components/common/validityStrip';
+import SelectionAndCheckoutFaqs from 'Components/common/selectionAndCheckoutFaqs';
+import JumpToSectionLink from 'Components/common/jumpToSectionLink';
+import DateListWrapper from './dateListWrapper';
+import ImageModal from 'Components/desktop/imageModal';
+import VariantWrapper from './variantWrapper';
+import TimeListWrapper from './timeList';
+import CheckoutHeader from './headerBookingFlow';
+
 import {
 	getBooking,
 	getHost,
 	getPricing,
 	getProduct,
+	getSandboxID,
 	isDiscountedFutureProductType,
 } from 'Utils/stateUtils';
 import {
@@ -28,22 +45,21 @@ import {
 } from 'Utils/exitIntentExperimentUtils';
 import { formatTime } from 'Utils/dateUtils';
 import { setBookingTime, setBookingTourId } from 'Actions/booking';
-import BookingFlowTitle from 'Components/common/bookingFlowTitle';
-import DateListWrapper from './dateListWrapper';
-import ImageModal from 'Components/desktop/imageModal';
-import VariantWrapper from './variantWrapper';
-import TimeListWrapper from './timeList';
-import CheckoutHeader from './headerBookingFlow';
-import { strings } from 'Constants/strings';
-import { INFORMATION_BANNER_TYPE, PAGE_TYPE } from 'Constants/constants';
-import InformationalBanner from 'Components/common/informationalBanner';
-import Conditional from 'Components/common/conditional';
-import PageLoader from 'Components/common/pageLoader';
-import ValidityStrip from 'Components/common/validityStrip';
-import SelectionAndCheckoutFaqs from 'Components/common/selectionAndCheckoutFaqs';
-import JumpToSectionLink from 'Components/common/jumpToSectionLink';
 import { trackPageView } from 'Utils/analytics';
 import { getAvailableInventory } from 'Utils/pricingUtils';
+
+import {
+	getCancellationIfFlexiCancellationProduct,
+	getCancellationTextFromHTML,
+	showFlexiCancellationIfExists,
+} from 'Utils/productUtils';
+
+import { strings } from 'Constants/strings';
+import {
+	COOKIE,
+	INFORMATION_BANNER_TYPE,
+	PAGE_TYPE,
+} from 'Constants/constants';
 
 const PaddingDiv = styled.div`
 	height: 10em;
@@ -67,6 +83,20 @@ class SelectScreen extends React.Component {
 
 	componentDidMount() {
 		const flowType = getAnalyticsFlowType(this.props.pricing);
+		const { hsidCookie, product } = this.props;
+
+		// Flexi cancellation experiment
+		const updatedHsid =
+			hsidCookie.get(COOKIE.SANDBOX_ID) ||
+			cookie.get()[COOKIE.SANDBOX_ID];
+
+		this.showFlexiCancellation = showFlexiCancellationIfExists(
+			product,
+			fromJS({
+				[COOKIE.SANDBOX_ID]: updatedHsid,
+			}),
+		);
+
 		trackPageView({
 			pageType: PAGE_TYPE.SELECT,
 			'Flow Type': flowType,
@@ -74,10 +104,12 @@ class SelectScreen extends React.Component {
 		exitIntentDetector(false, getOnMouseExitBehaviourConfig(this));
 	}
 
-	componentDidUpdate() {
+	componentDidUpdate(prevProps) {
 		const {
 			pricing,
 			booking: { selectedDate, selectedTime },
+			product,
+			hsidCookie,
 		} = this.props;
 		if (pricing) {
 			const { inventoryStructure } = pricing;
@@ -90,6 +122,23 @@ class SelectScreen extends React.Component {
 					this.setDefaultTime(defaultInventory);
 				}
 			}
+		}
+
+		// Flexi cancellation experiment
+		const updatedHsid =
+			hsidCookie.get(COOKIE.SANDBOX_ID) ||
+			cookie.get()[COOKIE.SANDBOX_ID];
+
+		if (
+			prevProps.hsidCookie.get(COOKIE.SANDBOX_ID) !== updatedHsid &&
+			this.showFlexiCancellation === undefined
+		) {
+			this.showFlexiCancellation = showFlexiCancellationIfExists(
+				product,
+				fromJS({
+					[COOKIE.SANDBOX_ID]: updatedHsid,
+				}),
+			);
 		}
 	}
 
@@ -106,16 +155,17 @@ class SelectScreen extends React.Component {
 			product,
 			isDiscountedFutureProduct,
 		} = this.props;
+
 		if (pricing && product) {
 			const { inventoryStructure, tourMap } = pricing;
 			const { selectedDate, selectedTime } = booking;
-			const { cancellation } = product;
+			const { cancellation: cancellationFromProduct } = product;
 			const confirmationType = getConfirmationType(id, product);
 			const isSingleTime = isSingleTimeProduct(inventoryStructure);
 			const isSingleDate = isSingleDateProduct(inventoryStructure);
 			const isSingleVariant = isSingleVariantProduct(inventoryStructure);
 			const { isFlexiHomo } = isFlexiTourInfo(tourMap);
-			const { validity } = product;
+			const { validity: validityFromProduct } = product;
 			const operationalHours = getOperationalHours(pricing, booking);
 			const {
 				isStrictBookingPolicy,
@@ -134,6 +184,17 @@ class SelectScreen extends React.Component {
 					variantList.length === 1 &&
 					variantList[0].isAvailable;
 			}
+
+			const validity = this.showFlexiCancellation
+				? getCancellationTextFromHTML(cancellationFromProduct)
+				: validityFromProduct;
+
+			const cancellation =
+				getCancellationIfFlexiCancellationProduct(
+					this.showFlexiCancellation,
+					true,
+				) ?? cancellationFromProduct;
+
 			return (
 				<div className='desktop-select-screen-page-container'>
 					<CheckoutHeader />
@@ -245,6 +306,7 @@ const mapStateToProps = (state, ownProps) => {
 		booking: getBooking(state, ownProps.router.query.id),
 		host: getHost(state),
 		isDiscountedFutureProduct: isDiscountedFutureProductType(state),
+		hsidCookie: fromJS({ [COOKIE.SANDBOX_ID]: getSandboxID(state) }),
 	};
 };
 

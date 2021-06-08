@@ -1,4 +1,5 @@
 import React from 'react';
+import cookie from 'nookies';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
@@ -7,6 +8,7 @@ import {
 	getBooking,
 	getPricing,
 	getProduct,
+	getSandboxID,
 	isDiscountedFutureProductType,
 	isSingleVariantDiscountedFuture,
 } from 'Utils/stateUtils';
@@ -41,7 +43,7 @@ import {
 	INFORMATION_BANNER_TYPE,
 	PAGE_TYPE,
 	VARIANT_FLOW_TYPE,
-	DESCRIPTORS,
+	COOKIE,
 } from 'Constants/constants';
 import InformationalBanner from 'Components/common/informationalBanner';
 import Conditional from 'Components/common/conditional';
@@ -52,6 +54,13 @@ import colors from 'Static/typography/colors';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 import SelectionAndCheckoutFaqs from 'Components/common/selectionAndCheckoutFaqs';
 import JumpToSectionLink from 'Components/common/jumpToSectionLink';
+
+import {
+	getCancellationIfFlexiCancellationProduct,
+	getCancellationTextFromHTML,
+	showFlexiCancellationIfExists,
+} from 'Utils/productUtils';
+import { fromJS } from 'immutable';
 
 const ValidityContainer = styled.div`
 	padding-top: 1rem;
@@ -86,8 +95,27 @@ class SelectScreen extends React.Component {
 	};
 
 	componentDidMount() {
-		const { id, onMountDispatch, pricing } = this.props;
+		const {
+			id,
+			onMountDispatch,
+			pricing,
+			hsidCookie,
+			product,
+		} = this.props;
 		onMountDispatch(id);
+
+		// Flexi cancellation experiment
+		const updatedHsid =
+			hsidCookie.get(COOKIE.SANDBOX_ID) ||
+			cookie.get()[COOKIE.SANDBOX_ID];
+
+		this.showFlexiCancellation = showFlexiCancellationIfExists(
+			product,
+			fromJS({
+				[COOKIE.SANDBOX_ID]: updatedHsid,
+			}),
+		);
+
 		const flowType = getAnalyticsFlowType(pricing);
 		trackPageView({
 			pageType: PAGE_TYPE.SELECT,
@@ -96,11 +124,28 @@ class SelectScreen extends React.Component {
 	}
 
 	componentDidUpdate(prevProps) {
-		const { selectedTourId, pricing } = this.props;
+		const { selectedTourId, pricing, hsidCookie, product } = this.props;
 		if (!pricing) return;
 		const { inventoryStructure } = pricing;
 		if (!selectedTourId && isSingleVariantProduct(inventoryStructure)) {
 			this.setDefaultVariant();
+		}
+
+		// Flexi cancellation experiment
+		const updatedHsid =
+			hsidCookie.get(COOKIE.SANDBOX_ID) ||
+			cookie.get()[COOKIE.SANDBOX_ID];
+
+		if (
+			prevProps.hsidCookie.get(COOKIE.SANDBOX_ID) !== updatedHsid &&
+			this.showFlexiCancellation === undefined
+		) {
+			this.showFlexiCancellation = showFlexiCancellationIfExists(
+				product,
+				fromJS({
+					[COOKIE.SANDBOX_ID]: updatedHsid,
+				}),
+			);
 		}
 	}
 
@@ -245,7 +290,10 @@ class SelectScreen extends React.Component {
 		} = this.props;
 		if (!pricing) return <PageLoader />;
 
-		const { cancellation, validity } = product;
+		const {
+			cancellation: cancellationFromProduct,
+			validity: validityFromProduct,
+		} = product;
 		const confirmationType = getConfirmationType(id, product);
 
 		const {
@@ -258,6 +306,16 @@ class SelectScreen extends React.Component {
 		const isSingleDateProduct = isSingleDateProductFromBookingFlowUtils(
 			inventoryStructure,
 		);
+
+		const validity = this.showFlexiCancellation
+			? getCancellationTextFromHTML(cancellationFromProduct)
+			: validityFromProduct;
+
+		const cancellation =
+			getCancellationIfFlexiCancellationProduct(
+				this.showFlexiCancellation,
+				true,
+			) ?? cancellationFromProduct;
 
 		return (
 			<div className='select-screen-page-wrapper m-b-50'>
@@ -354,6 +412,8 @@ const mapStateToProps = (state, ownProps) => {
 		state,
 		id,
 	);
+	const hsidCookie = fromJS({ [COOKIE.SANDBOX_ID]: getSandboxID(state) });
+
 	return {
 		id,
 		params: ownProps.router.query,
@@ -370,6 +430,7 @@ const mapStateToProps = (state, ownProps) => {
 		selectedTime,
 		isDiscountedFutureProduct: isDiscountedFutureProductType(state),
 		isSingleVariantDiscountedFuture: isSingleVariantDiscountedFuture(state),
+		hsidCookie,
 	};
 };
 

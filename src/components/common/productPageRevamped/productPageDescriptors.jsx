@@ -31,8 +31,17 @@ const DescriptorsWrapper = styled.div`
 	}
 `;
 
-const ProductPageDescriptors = ({ product, cookies }) => {
-	const descriptors = getDescriptorList(product, cookies).filter(x => x);
+const ProductPageDescriptors = ({
+	product,
+	cookies,
+	showFlexiCancellation,
+}) => {
+	const descriptors = getDescriptorList(
+		product,
+		cookies,
+		showFlexiCancellation,
+	).filter(x => x);
+
 	const descriptorsLength = descriptors.size;
 	return (
 		<DescriptorsWrapper useGridLayout={descriptorsLength > 3}>
@@ -49,6 +58,8 @@ const ProductPageDescriptors = ({ product, cookies }) => {
 
 ProductPageDescriptors.propTypes = {
 	product: PropTypes.object.isRequired,
+	cookies: PropTypes.object,
+	showFlexiCancellation: PropTypes.bool,
 };
 
 export default ProductPageDescriptors;
