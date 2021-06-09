@@ -9,6 +9,7 @@ export const resolveBucket = (experiment, cookies) => {
 	if (!sandboxId) {
 		error('null sandbox id', cookies, experiment.experimentName);
 	}
+	console.log("HSID", sandboxId, experiment.experimentName);
 	const uniqueId = sandboxId ? new UniqueId(sandboxId) : null;
 	return experiment.getBucket(uniqueId);
 };
