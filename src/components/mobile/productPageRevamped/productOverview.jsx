@@ -3,15 +3,15 @@ import withCookies from 'HOC/withCookies';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import ProductRating from './productRating';
-// import ProductPageDescriptors from '../productPageDescriptors';
 import Conditional from 'Components/common/conditional';
-import { strings } from 'Constants/strings';
+import ProductPageDescriptors from 'Components/common/productPageRevamped/productPageDescriptors';
 import ProductPriceSection from './productPriceSection';
 
+import { getSuffixNameFromTag } from 'Utils/productUtils';
 import { PeopleWatchingSvg } from 'Assets/svg/boosters';
+import { strings } from 'Constants/strings';
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
-import ProductPageDescriptors from 'Components/common/productPageRevamped/productPageDescriptors';
 
 const ProductName = styled.h1`
 	font-family: ${fonts.HALYARD_DISPLAY};
@@ -55,6 +55,7 @@ const ProductOverview = ({ product, cookies, showFlexiCancellation }) => {
 		currency,
 		listingPrice,
 		discountedFuturesListingPrice,
+		allTags,
 	} = product;
 
 	let filteredListingPrice = listingPrice;
@@ -78,10 +79,11 @@ const ProductOverview = ({ product, cookies, showFlexiCancellation }) => {
 	const { averageRating, ratingsCount } = reviewsDetails;
 
 	const peopleWatching = false;
+	const suffixProductName = getSuffixNameFromTag(allTags);
 
 	return (
 		<>
-			<ProductName>{name}</ProductName>
+			<ProductName>{`${name}${suffixProductName}`}</ProductName>
 
 			<PriceRatingWrapper>
 				<ProductPriceSection

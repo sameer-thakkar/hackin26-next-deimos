@@ -9,6 +9,7 @@ import WishListButton from './wishListButton';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import ProductPageDescriptors from 'Components/common/productPageRevamped/productPageDescriptors';
+import { getSuffixNameFromTag } from 'Utils/productUtils';
 
 const ProductOverviewWrapper = styled.div`
 	margin: 3rem 0;
@@ -38,14 +39,16 @@ const ProductOverview = ({
 	cookies,
 	showFlexiCancellation,
 }) => {
-	const { id, name, reviewsDetails } = product;
+	const { id, name, reviewsDetails, allTags } = product;
 
 	const className = disableTranslate ? 'notranslate' : '';
 	const { reviewsCount, ratingsCount, averageRating } = reviewsDetails;
+	const suffixProductName = getSuffixNameFromTag(allTags);
+
 	return (
 		<ProductOverviewWrapper className={className}>
 			<ProductNameWrapper>
-				<ProductName>{name}</ProductName>
+				<ProductName>{`${name}${suffixProductName}`}</ProductName>
 				<WishListButton productId={id} showSaveText />
 			</ProductNameWrapper>
 			{ratingsCount > 0 ? (
