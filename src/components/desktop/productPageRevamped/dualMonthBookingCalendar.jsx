@@ -486,10 +486,8 @@ class BookingCalendarPopup extends DatePickerBigBase {
 
 		const { cancellation } = product;
 
-		const cancellationText = getCancellationTextFromHTML(cancellation);
-
 		const validity = this.showFlexiCancellation
-			? cancellationText
+			? getCancellationTextFromHTML(cancellation)
 			: validityFromProduct;
 
 		if (validity && currentPage !== PAGE_TYPE.BOOKING)

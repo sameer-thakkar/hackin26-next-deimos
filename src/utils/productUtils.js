@@ -1096,5 +1096,5 @@ export const showFlexiCancellationIfExists = (product, cookieWithHsid) => {
 };
 
 export const getCancellationTextFromHTML = (cancellation = '') => {
-	return cancellation.match(/<(p|li)>(.*)<\/(p|li)>/)[2] ?? cancellation;
+	return cancellation.match(/<(p|li)>(.*)<\/(p|li)>/)?.[2] ?? cancellation;
 };
