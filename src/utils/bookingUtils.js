@@ -1,10 +1,12 @@
 import { fromJS, List } from 'immutable';
 import {
 	BROADWAY_SHOWS_LISTS,
+	CUSTOM_DIMENSIONS_KEYS,
 	FIELD_ERROR,
 	FIELD_NAME,
 	GIFT_CARD_USER_FIELDS,
 	INVENTORY_TYPE,
+	PAGE_TYPE,
 	PAYMENT_METHOD,
 	PROFILE_TYPE,
 } from 'Constants/constants';
@@ -41,6 +43,7 @@ import { log } from './logUtils';
 import { getSmartLookUrl } from './smartLookUtils';
 import { strings } from 'Constants/strings';
 import { isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils } from './productUtils';
+import { sendVariableToDataLayer, trackPageView } from './analytics';
 
 export const getTotalPassengersFromBooking = booking => {
 	const { selectionMap, groupSize } = booking;
@@ -941,3 +944,34 @@ export const isBroadwayShow = id => {
 
 export const UNKNOWN_ERROR =
 	'Oops! Some error occurred. Try reloading the page.';
+
+/**
+ * @param flowType
+ * @param price
+ * @param currencyCode
+ * @param hasCurrencyParam: boolean
+ * @returns triggers the event for select page.
+ */
+export const selectPageEvents = (
+	flowType,
+	price,
+	currencyCode,
+	hasCurrencyParam,
+) => {
+	trackPageView({
+		pageType: PAGE_TYPE.SELECT,
+		'Flow Type': flowType,
+	});
+
+	sendVariableToDataLayer({
+		name: CUSTOM_DIMENSIONS_KEYS.FB_PIXEL_VALUE,
+		value: price,
+	});
+
+	if (!hasCurrencyParam) {
+		sendVariableToDataLayer({
+			name: CUSTOM_DIMENSIONS_KEYS.CURRENCY,
+			value: currencyCode,
+		});
+	}
+};

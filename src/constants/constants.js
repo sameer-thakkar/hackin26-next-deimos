@@ -839,6 +839,7 @@ export const CUSTOM_DIMENSIONS_KEYS = {
 	CARD_ORIGIN_COUNTRY: 'Card Origin Country',
 	FLOW_TYPE: 'Flow Type',
 	EXPERIMENT: 'experiment',
+	FB_PIXEL_VALUE: 'FB Pixel Value',
 };
 
 export const LOCAL_STORAGE_VALID_RESPONSE_KEY = 'aq-valid-status';

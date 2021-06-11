@@ -45,7 +45,6 @@ import {
 } from 'Utils/exitIntentExperimentUtils';
 import { formatTime } from 'Utils/dateUtils';
 import { setBookingTime, setBookingTourId } from 'Actions/booking';
-import { trackPageView } from 'Utils/analytics';
 import { getAvailableInventory } from 'Utils/pricingUtils';
 
 import {
@@ -55,11 +54,8 @@ import {
 } from 'Utils/productUtils';
 
 import { strings } from 'Constants/strings';
-import {
-	COOKIE,
-	INFORMATION_BANNER_TYPE,
-	PAGE_TYPE,
-} from 'Constants/constants';
+import { COOKIE, INFORMATION_BANNER_TYPE } from 'Constants/constants';
+import { selectPageEvents } from 'Utils/bookingUtils';
 
 const PaddingDiv = styled.div`
 	height: 10em;
@@ -83,7 +79,10 @@ class SelectScreen extends React.Component {
 
 	componentDidMount() {
 		const flowType = getAnalyticsFlowType(this.props.pricing);
-		const { hsidCookie, product } = this.props;
+		const { hsidCookie, product, router } = this.props;
+		const {
+			listingPrice: { finalPrice, currencyCode },
+		} = product;
 
 		// Flexi cancellation experiment
 		const updatedHsid =
@@ -97,10 +96,13 @@ class SelectScreen extends React.Component {
 			}),
 		);
 
-		trackPageView({
-			pageType: PAGE_TYPE.SELECT,
-			'Flow Type': flowType,
-		});
+		selectPageEvents(
+			flowType,
+			finalPrice,
+			currencyCode,
+			router.query?.currencyCode,
+		);
+
 		exitIntentDetector(false, getOnMouseExitBehaviourConfig(this));
 	}
 

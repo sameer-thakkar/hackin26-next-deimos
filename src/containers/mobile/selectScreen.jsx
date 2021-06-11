@@ -12,7 +12,7 @@ import {
 	isDiscountedFutureProductType,
 	isSingleVariantDiscountedFuture,
 } from 'Utils/stateUtils';
-import { trackEvent, trackPageView } from 'Utils/analytics';
+import { trackEvent } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
 	getBookingFlowRoute,
@@ -41,7 +41,6 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	INFORMATION_BANNER_TYPE,
-	PAGE_TYPE,
 	VARIANT_FLOW_TYPE,
 	COOKIE,
 } from 'Constants/constants';
@@ -61,6 +60,7 @@ import {
 	showFlexiCancellationIfExists,
 } from 'Utils/productUtils';
 import { fromJS } from 'immutable';
+import { selectPageEvents } from 'Utils/bookingUtils';
 
 const ValidityContainer = styled.div`
 	padding-top: 1rem;
@@ -98,11 +98,16 @@ class SelectScreen extends React.Component {
 		const {
 			id,
 			onMountDispatch,
-			pricing,
 			hsidCookie,
+			pricing,
 			product,
+			router,
 		} = this.props;
 		onMountDispatch(id);
+
+		const {
+			listingPrice: { finalPrice, currencyCode },
+		} = product;
 
 		// Flexi cancellation experiment
 		const updatedHsid =
@@ -117,10 +122,13 @@ class SelectScreen extends React.Component {
 		);
 
 		const flowType = getAnalyticsFlowType(pricing);
-		trackPageView({
-			pageType: PAGE_TYPE.SELECT,
-			'Flow Type': flowType,
-		});
+
+		selectPageEvents(
+			flowType,
+			finalPrice,
+			currencyCode,
+			router.query?.currencyCode,
+		);
 	}
 
 	componentDidUpdate(prevProps) {
