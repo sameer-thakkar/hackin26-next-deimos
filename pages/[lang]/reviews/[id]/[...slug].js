@@ -33,7 +33,7 @@ const ReviewsPageElements = props => {
 	return PlatformUtils.isDesktop() ? (
 		<ReviewsPageDesktopRevamped {...props} />
 	) : (
-		<ReviewsPageDesktopRevamped {...props} />
+		<ReviewsPageMobileRevamped {...props} />
 	);
 };
 
