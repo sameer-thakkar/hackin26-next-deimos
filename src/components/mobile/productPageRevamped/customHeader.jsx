@@ -23,8 +23,8 @@ const CustomHeaderContainer = styled.div`
 	padding: 0 2.4rem;
 	justify-content: space-between;
 	height: 5em;
-	box-shadow: 0 2.5px 7.5px 0 rgba(0, 0, 0, 0.07);
 	background-color: rgb(255, 255, 255);
+	border-bottom: 1px solid ${colors.GREY.EB};
 `;
 
 const CloseButtonWrapper = styled.div`

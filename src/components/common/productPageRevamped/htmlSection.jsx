@@ -14,7 +14,8 @@ const HtmlSectionWrapper = styled.div`
 	@media (max-width: 768px) {
 		width: 100%;
 		.content-html p {
-			font-size: 1.4rem;
+			font-size: 1.5rem;
+			line-height: 2.4rem;
 		}
 	}
 `;

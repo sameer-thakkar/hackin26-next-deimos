@@ -5,7 +5,7 @@ import PropTypes from 'prop-types';
 import { fromJS, List } from 'immutable';
 import styled from 'styled-components';
 import withCookies from 'HOC/withCookies';
-import ProductPageBase, { connectProductPage } from '../common/productPage';
+import ProductPageBase, { connectProductPage } from '../../common/productPage';
 import { GMap } from 'Components/common/lazyGMap';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import HtmlSection from 'Components/common/productPageRevamped/htmlSection';
@@ -39,7 +39,6 @@ import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import PageLoader from 'Components/common/pageLoader';
 import Summary from 'Components/common/productPageRevamped/summary';
 import MissingAnyInfo from 'Components/common/productPageRevamped/missingAnyInfo';
-import UserStories from './userStories';
 import WhyHeadoutStrip from 'Components/mobile/productPageRevamped/whyHeadoutStrip';
 import { strings } from 'Constants/strings';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -153,6 +152,7 @@ const ReviewOverlayWrapper = styled.div`
 `;
 
 const SimilarProductsContainer = styled.div`
+	margin-top: 4rem;
 	margin-bottom: 2.4rem;
 `;
 
@@ -183,9 +183,8 @@ const MapOverlayWrapper = styled.div`
 
 const MapSectionWrapper = styled.div`
 	position: absolute;
-	bottom: 0em;
+	bottom: 2.4em;
 	padding: 2.4rem;
-	height: 17em;
 	width: 100%;
 `;
 
@@ -199,6 +198,7 @@ const MapDetailsContent = styled.div`
 	margin-bottom: -2em;
 	box-shadow: 0 2.5px 12.5px 0 rgba(0, 0, 0, 0.08);
 	display: flex;
+	flex-direction: column;
 	border-radius: 0.4em;
 
 	p {
@@ -218,19 +218,22 @@ const MapDetailsContent = styled.div`
 `;
 
 const DetailsContentMarker = styled.div`
-	margin: 0.3em 1em 0 -0.2em;
+	margin: 0.4em 1em 0;
+	display: flex;
+	align-items: flex-start;
 
 	svg {
-		width: 1.5em;
+		margin-top: 0.6rem;
+		margin-right: 0.8rem;
+		width: 1.5rem;
+		min-width: 1.5em;
 		height: 1.5em;
 	}
 `;
 
 const ViewInMapsWrapper = styled.div`
 	color: ${colors.BEACH};
-	position: absolute;
-	bottom: 1.5em;
-	right: 2em;
+	margin-left: auto;
 	display: flex;
 	align-items: center;
 	font-weight: 400;
@@ -420,11 +423,12 @@ class ProductPageElements extends ProductPageBase {
 					<MapDetailsContent onClick={this.showMapOverlay}>
 						<DetailsContentMarker>
 							<LocationSvg />
+							<DangerousHTML
+								className='details-content-address'
+								html={`<p>${address}</p>`}
+							/>
 						</DetailsContentMarker>
-						<DangerousHTML
-							className='details-content-address'
-							html={`<p>${address}</p>`}
-						/>
+
 						<ViewInMapsWrapper
 							onClick={() => {
 								window.open(
@@ -704,7 +708,6 @@ class ProductPageElements extends ProductPageBase {
 							images={vendorSanitaryImages}
 						/>
 					</Conditional>
-					<UserStories productId={id} mode='PRODUCT_PAGE' />
 					{highlights ? (
 						<AccordionContentSection
 							heading={strings.PP_HEADING_HIGHLIGHTS}

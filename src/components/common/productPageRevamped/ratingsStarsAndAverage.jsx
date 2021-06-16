@@ -9,6 +9,7 @@ import fonts from 'Static/typography/fonts';
 const Wrapper = styled.div`
 	.ratings-count {
 		color: ${colors.GREY['66']};
+		font-weight: ${fonts.FONT_WEIGHT.LIGHT};
 	}
 
 	@media (max-width: 768px) {

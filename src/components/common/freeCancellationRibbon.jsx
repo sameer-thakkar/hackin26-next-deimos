@@ -8,20 +8,19 @@ import fonts from 'Static/typography/fonts';
 
 const CancellationRibbon = styled.div`
 	position: absolute;
-	top: 0.91666em;
-	left: 0.8em;
+	top: 1.6rem;
+	left: 1.6rem;
 	display: flex;
 	align-self: center;
 	background: ${colors.WHITE};
 	font-family: ${fonts.GRAPHIK};
 	font-style: normal;
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-	line-height: 1.4;
 	${({ isProductPage }) =>
 		isProductPage
 			? `
-		font-size: 1.4em;
-		padding: 0.572em;
+		font-size: 1.2em;
+		padding: 0.6rem 0.8rem;
 	`
 			: `
 		font-size: 1.2em;

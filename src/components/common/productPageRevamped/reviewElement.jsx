@@ -94,13 +94,15 @@ const ReviewTitle = styled.span`
 const ReviewContent = styled.div`
 	line-height: 2.8rem;
 	font-size: 1.7rem;
+	font-weight: ${fonts.FONT_WEIGHT.LIGHT};
 	color: ${colors.GREY['44']};
 	width: 100%;
 	margin-bottom: 1rem;
+	white-space: pre-line;
 
 	@media (max-width: 768px) {
-		line-height: 2rem;
-		font-size: 1.4rem;
+		line-height: 2.2rem;
+		font-size: 1.5rem;
 	}
 `;
 

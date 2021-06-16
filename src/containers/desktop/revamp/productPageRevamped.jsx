@@ -6,7 +6,7 @@ import { fromJS, List } from 'immutable';
 import { withRouter } from 'next/router';
 
 /* Components/Containers */
-import ProductPageBase, { connectProductPage } from '../common/productPage';
+import ProductPageBase, { connectProductPage } from '../../common/productPage';
 import HeadoutPitch from 'Components/common/productPageRevamped/headoutPitch';
 import SideBarAlert from 'Components/desktop/productPageRevamped/sideBarAlert';
 import HtmlSection from 'Components/common/productPageRevamped/htmlSection';

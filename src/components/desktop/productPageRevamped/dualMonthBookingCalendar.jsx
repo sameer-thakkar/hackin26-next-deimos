@@ -22,20 +22,20 @@ import {
 	getSandboxID,
 	getSelectedDate,
 } from 'Utils/stateUtils';
+import {
+	getCancellationTextFromHTML,
+	showFlexiCancellationIfExists,
+} from 'Utils/productUtils';
 import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';
 import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
 import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
 
+import { RightArrowSvgThicker } from 'Assets/svg/productPage';
 import { COOKIE, PAGE_TYPE } from 'Constants/constants';
-import { LeftArrowSvg } from 'Assets/svg/productPage';
-import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-import {
-	getCancellationTextFromHTML,
-	showFlexiCancellationIfExists,
-} from 'Utils/productUtils';
 
 const Calendar = styled.div`
 	display: grid;
@@ -64,9 +64,9 @@ const CalendarContainerDualMonth = styled.div`
 	background: none;
 	z-index: 999;
 	background: white;
-	border: solid #ebebeb 1px;
 	border-radius: 0.8em;
-	box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.06);
+	box-shadow: 0px -1px 2px rgba(0, 0, 0, 0.08),
+		0px 4px 8px rgba(0, 0, 0, 0.12);
 	min-height: 30em;
 
 	&.single-month {
@@ -76,6 +76,14 @@ const CalendarContainerDualMonth = styled.div`
 
 		.next-month {
 			display: none;
+		}
+	}
+
+	.page-loader {
+		max-height: 30rem;
+		.loader-text {
+			font-family: ${fonts.HALYARD_TEXT};
+			font-size: 2.1rem;
 		}
 	}
 `;
@@ -115,22 +123,24 @@ const TopBar = styled.div`
 `;
 
 const MonthTitle = styled.div`
+	border-radius: 0.8rem 0 0 0;
 	background-color: ${colors.GREY.F8} !important;
+	height: 4.8rem;
 
 	padding: 1.2rem;
 	background: none;
 	display: flex;
 	flex-direction: row;
-	/* justify-content: center; */
 	align-items: center;
 	position: relative;
 
 	.scroll-left {
 		position: absolute;
 		svg {
-			width: 1em;
-			height: 1.3em;
-			fill: ${colors.GREY['44']};
+			width: 1.6em;
+			height: 1.6em;
+			transform: rotate(180deg);
+			stroke: ${colors.GREY['44']};
 		}
 	}
 
@@ -139,10 +149,9 @@ const MonthTitle = styled.div`
 		margin-left: auto;
 
 		svg {
-			transform: rotate(180deg);
-			width: 1em;
-			height: 1.3em;
-			fill: ${colors.GREY['44']};
+			width: 1.6em;
+			height: 1.6em;
+			stroke: ${colors.GREY['44']};
 		}
 	}
 
@@ -155,7 +164,7 @@ const MonthTitle = styled.div`
 		margin-left: 2.4rem;
 
 		&.first {
-			margin-left: 3.2rem;
+			margin-left: 4rem;
 		}
 	}
 `;
@@ -177,8 +186,8 @@ const CalendarBody = styled.div`
 	z-index: 999;
 	padding: ${props =>
 		props.isFirstMonth
-			? '1.6rem 1.6rem 1.6rem 2.4rem'
-			: '1.6rem 2.4rem 1.6rem 1.6rem'};
+			? '1.6rem 2rem 2.4rem 3.2rem'
+			: '1.6rem 3.2rem 2.4rem 2rem'};
 
 	.day-list-container-dual-month {
 		.day-list {
@@ -188,7 +197,7 @@ const CalendarBody = styled.div`
 				text-align: center;
 				width: 14.28%;
 				span {
-					font-size: 1.34em;
+					font-size: 1.5em;
 					line-height: 1.25em;
 					font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 					color: ${colors.GREY['44']};
@@ -365,7 +374,16 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		let priceAsString = '';
 		if (priceTag) {
 			const { price, currency } = priceTag;
-			priceAsString = formatPrice(price, currency, true);
+			const currencyWithPrecisionAsOne = {
+				...currency.toJS(),
+				precision: 1,
+			};
+			priceAsString = formatPrice(
+				price,
+				fromJS(currencyWithPrecisionAsOne),
+				true,
+				0,
+			);
 		}
 		const selectedDateAsString = String(selectedDate);
 		const fullDateAsString = format(date, 'yyyy-mm-dd');
@@ -423,7 +441,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 				className='scroll-left'
 				onClick={() => this.onMonthChange(MonthScrollDir.LEFT)}
 			>
-				<LeftArrowSvg />
+				<RightArrowSvgThicker />
 			</div>
 		) : null;
 		const rightButton = isSecondMonth ? (
@@ -431,7 +449,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 				className='scroll-right'
 				onClick={() => this.onMonthChange(MonthScrollDir.RIGHT)}
 			>
-				<LeftArrowSvg />
+				<RightArrowSvgThicker />
 			</div>
 		) : null;
 		return (
@@ -451,10 +469,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 	};
 
 	getCalendarLoaderView = () => (
-		<CalendarContainerDualMonth
-			className='booking-calendar-container-dual-month'
-			onClick={e => this.onOutsideClick(e)}
-		>
+		<CalendarContainerDualMonth onClick={e => this.onOutsideClick(e)}>
 			<CalendarWrapperDualMonth>
 				<Loader />
 			</CalendarWrapperDualMonth>

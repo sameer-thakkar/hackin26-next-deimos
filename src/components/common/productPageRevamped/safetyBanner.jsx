@@ -24,12 +24,12 @@ const StyledSafeBanner = styled.div`
 	grid-gap: ${({ bannerType }) =>
 		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ||
 		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE
-			? '1em'
+			? '0.8rem'
 			: '2.8em'};
 	justify-content: left;
 	padding: ${({ bannerType }) =>
 		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
-			? '1.6em 2.4em'
+			? '1.6em'
 			: '1.6em 2.8em'};
 	align-items: center;
 	border-radius: 1.2em;
@@ -129,6 +129,7 @@ const Description = styled.div`
 `;
 
 const DescriptionText = styled.span`
+	margin-right: 0.8rem;
 	font-family: ${fonts.HALYARD_TEXT};
 	font-weight: ${fonts.FONT_WEIGHT.LIGHT} !important;
 	font-size: 1.4rem !important;
@@ -199,7 +200,7 @@ const SafeBanner = ({
 						<DescriptionText isMobile={isMobile}>
 							{description}
 						</DescriptionText>
-					)}{' '}
+					)}
 					<KnowMore bannerType={type} isMobile={isMobile}>
 						{type === SAFETY_BANNERS_TYPE.CATEGORY_PAGE && isMobile
 							? ''

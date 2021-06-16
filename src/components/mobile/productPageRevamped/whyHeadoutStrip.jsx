@@ -49,7 +49,7 @@ const BlockTitle = styled.span`
 	font-size: 1.3em;
 	padding: 1em 0;
 
-	svg {
+	.block-svg {
 		width: 4.2em;
 		height: 1em !important;
 	}

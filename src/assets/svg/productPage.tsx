@@ -241,6 +241,32 @@ export const LeftArrowSvg = props => {
 	);
 };
 
+export const RightArrowSvgThicker = props => (
+	<svg
+		width='16'
+		height='16'
+		viewBox='0 0 16 16'
+		fill='none'
+		xmlns='http://www.w3.org/2000/svg'
+		{...props}
+	>
+		<g clipPath='url(#clip0)'>
+			<path
+				d='M4.66666 14.6666L11.3333 7.99998L4.66666 1.33331'
+				stroke='#444444'
+				strokeWidth='2'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+		</g>
+		<defs>
+			<clipPath id='clip0'>
+				<rect width='16' height='16' fill='white' />
+			</clipPath>
+		</defs>
+	</svg>
+);
+
 export const RightArrowSvg = props => {
 	return (
 		<svg viewBox='0 0 12 20' {...props}>

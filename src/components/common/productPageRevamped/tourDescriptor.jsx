@@ -11,7 +11,6 @@ import fonts from 'Static/typography/fonts';
 const Descriptor = styled.div`
 	display: flex;
 	align-items: center;
-	text-align: center;
 	margin-bottom: 1.6rem;
 	margin-right: 1.6rem;
 
@@ -30,9 +29,10 @@ const Descriptor = styled.div`
 	}
 
 	@media only screen and (max-width: 768px) {
+		margin-bottom: 1.2rem;
 		.label {
 			margin-left: 1.6rem;
-			font-size: 1.4rem;
+			font-size: 1.5rem;
 		}
 	}
 `;

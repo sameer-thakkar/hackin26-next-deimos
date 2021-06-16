@@ -12,12 +12,12 @@ export const StyledPriceBlock = styled.div`
 	justify-content: left;
 	grid-row-gap: 0.4em;
 	grid-column-gap: 0.8em;
-	/* align-items: end; */
+
 	text-transform: uppercase;
+
 	.tour-price {
 		grid-column: 1 / 2;
 		font-family: ${fonts.HALYARD_TEXT};
-		font-style: normal;
 		color: ${colors.GREY['66']};
 		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 		font-size: 1.6em;
@@ -26,7 +26,7 @@ export const StyledPriceBlock = styled.div`
 	}
 	.tour-scratch-price {
 		grid-column: 1 / 3;
-		font-family: ${fonts.AVENIR};
+		font-family: ${fonts.HALYARD_TEXT};
 		font-style: normal;
 		font-weight: normal;
 		font-size: 1.2em;
@@ -42,19 +42,17 @@ export const StyledPriceBlock = styled.div`
 `;
 
 export const SavedTag = styled.div`
-	padding: 0.25rem 0.4rem;
+	padding: 0.2rem 0.4rem 0.25rem;
 	background-color: ${colors.BACKGROUND_GREEN};
 
 	font-family: ${fonts.HALYARD_TEXT};
+	font-weight: ${fonts.FONT_WEIGHT.NORMAL};
 	text-transform: capitalize;
 	grid-column: 2 / 3;
-	font-weight: 500;
-	font-size: 1.1em;
 	line-height: 12px;
 	letter-spacing: 0.02em;
 	border-radius: 0.3em;
 	color: ${colors.GREEN_3};
-	margin-bottom: 0.1em; // hack to align text with price.
 `;
 
 const StyledUnavailableTag = styled.div`

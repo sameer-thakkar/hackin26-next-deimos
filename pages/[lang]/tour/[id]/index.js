@@ -68,26 +68,13 @@ import {
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
 const ProductPageDesktopRevamped = dynamic(
-	() => import('Containers/desktop/productPageRevamped'),
+	() => import('Containers/desktop/revamp/productPageRevamped'),
 	{
 		loading: () => <PageLoader />,
 	},
 );
 const ProductPageMobileRevamped = dynamic(
-	() => import('Containers/mobile/productPageRevamped'),
-	{
-		loading: () => <PageLoader />,
-	},
-);
-
-const ProductPageDesktop = dynamic(
-	() => import('Containers/desktop/productPage'),
-	{
-		loading: () => <PageLoader />,
-	},
-);
-const ProductPageMobile = dynamic(
-	() => import('Containers/mobile/productPage'),
+	() => import('Containers/mobile/revamp/productPageRevamped'),
 	{
 		loading: () => <PageLoader />,
 	},
@@ -120,19 +107,12 @@ class ProductPageElements extends ProductPageBase {
 	}
 
 	render() {
-		const { isAmp } = this.props;
 		const isDesktop = PlatformUtils.isDesktop();
-		const oldProductPageVersion = isDesktop ? (
-			<ProductPageDesktop {...this.props} />
-		) : (
-			<ProductPageMobile {...this.props} />
-		);
-		const revampedProductPageVersion = isDesktop ? (
+		return isDesktop ? (
 			<ProductPageDesktopRevamped {...this.props} />
 		) : (
 			<ProductPageMobileRevamped {...this.props} />
 		);
-		return isAmp ? oldProductPageVersion : revampedProductPageVersion;
 	}
 }
 

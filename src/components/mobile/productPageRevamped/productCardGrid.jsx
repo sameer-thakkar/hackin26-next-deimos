@@ -19,12 +19,13 @@ const ListWrapper = styled.div`
 
 	.amp-product-card-wrapper {
 		height: 100%;
+		width: 100%;
 	}
 `;
 
 const ampGrid = css`
 	overflow-x: auto;
-	padding: 0 1em 2.5em 2em;
+	padding: 0 2.4em 2em;
 	transform: translateZ(0);
 `;
 

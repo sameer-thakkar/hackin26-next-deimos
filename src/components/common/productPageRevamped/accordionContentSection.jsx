@@ -16,6 +16,7 @@ const SectionHeading = styled.h2`
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	letter-spacing: 0.8px;
 	font-size: 2.4rem;
+	text-transform: capitalize;
 
 	@media (max-width: 768px) {
 		font-size: 2.1rem;
@@ -44,12 +45,16 @@ const HtmlContentWrapper = styled.div`
 			}
 		}
 		p,
-		li {
+		li,
+		a {
 			font-size: 1.7rem;
 		}
 		li {
 			line-height: 3.2rem;
 			margin-bottom: 0.8rem;
+			strong {
+				display: inline;
+			}
 		}
 
 		ul {
@@ -81,6 +86,13 @@ const HtmlContentWrapper = styled.div`
 				display: none;
 			}
 		}
+		a {
+			text-decoration: underline;
+		}
+		div {
+			max-width: 88rem;
+			align-self: stretch;
+		}
 	}
 
 	@media (max-width: 768px) {
@@ -90,9 +102,16 @@ const HtmlContentWrapper = styled.div`
 				padding: 0 1.6rem;
 			}
 			p,
+			li,
+			a {
+				font-size: 1.5rem;
+				line-height: 2.2rem;
+			}
 			li {
-				font-size: 1.4rem;
-				line-height: 2rem;
+				line-height: 2.4rem;
+			}
+			p {
+				margin-bottom: 1.2rem;
 			}
 			h3,
 			h2,
@@ -100,6 +119,11 @@ const HtmlContentWrapper = styled.div`
 				font-size: 1.5rem;
 				margin-bottom: 0.8rem;
 				font-weight: 500;
+			}
+			div {
+				flex-wrap: wrap;
+				border-right: none !important;
+				max-width: calc(100vw - 4.8rem);
 			}
 		}
 	}
@@ -134,8 +158,13 @@ const AccordionContentSection = ({
 	return (
 		<Wrapper>
 			<Accordion
-				header={<SectionHeading>{extractedHeading}</SectionHeading>}
+				header={
+					<SectionHeading>
+						{extractedHeading.toLowerCase()}
+					</SectionHeading>
+				}
 				isOpenOverride={isOpenOverride}
+				clickableRegion='icon'
 			>
 				{htmlContent ? (
 					<HtmlContent

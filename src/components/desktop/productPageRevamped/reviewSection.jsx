@@ -16,7 +16,6 @@ import RatingsStarsAndAverage from 'Components/common/productPageRevamped/rating
 
 const Wrapper = styled.div`
 	margin-bottom: 2rem;
-	width: 90%;
 `;
 
 const Ratings = styled.div`
@@ -31,6 +30,11 @@ const RatingsGraph = styled.div`
 	padding-left: 4em;
 	flex: 1 1 auto;
 	max-width: 42rem;
+	margin-right: 10%;
+`;
+
+const ReviewElementsWrapper = styled.div`
+	width: 90%;
 `;
 
 const ShowMoreButton = styled.div`
@@ -48,6 +52,7 @@ const ShowMoreButton = styled.div`
 
 	svg {
 		margin-left: 0.5rem;
+		margin-bottom: -0.1rem;
 		width: 1.2rem;
 	}
 `;
@@ -129,7 +134,7 @@ const ReviewSection = ({
 
 				<RatingsGraph>{ratingBarComps}</RatingsGraph>
 			</Ratings>
-			{reviewSectionComps}
+			<ReviewElementsWrapper>{reviewSectionComps}</ReviewElementsWrapper>
 			{collapsed ? (
 				<Conditional if={showCount < totalReviews}>
 					<Link

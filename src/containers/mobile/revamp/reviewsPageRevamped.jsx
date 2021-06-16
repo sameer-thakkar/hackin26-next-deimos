@@ -1,0 +1,111 @@
+import React from 'react';
+import Link from 'next/link';
+import styled from 'styled-components';
+
+import ReviewsPageBase, {
+	connectReviewsPage,
+} from 'Containers/common/reviewsPage';
+import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
+import PageLoader from 'Components/common/pageLoader';
+import { getURLSlugForEntity } from 'Utils/productUtils';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import HelmetUtilities from 'Utils/helmetUtils';
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+import { LeftArrowSvg } from 'Assets/svg/product';
+import ReviewSection from 'Components/mobile/productPageRevamped/reviewSection';
+
+const ReviewsPageWrapper = styled.div`
+	padding: 2.4rem;
+`;
+
+const ProductNav = styled.div`
+	display: flex;
+	align-items: flex-start;
+	padding-bottom: 1.2rem;
+	margin-bottom: 1.6rem;
+	border-bottom: 1px solid ${colors.GREY.E2};
+
+	a {
+		margin-right: 1.1rem;
+		margin-top: 0.4rem;
+		padding: 1rem;
+		border-radius: 100%;
+		border: 1px solid ${colors.GREY.C4};
+
+		svg {
+			height: 2rem;
+			width: 2rem;
+		}
+	}
+
+	h1 {
+		font-family: ${fonts.HALYARD_DISPLAY};
+		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+		font-size: 2.1rem;
+		letter-spacing: 0.04rem;
+	}
+`;
+
+class ReviewsPageElements extends ReviewsPageBase {
+	constructor(props, context) {
+		super(props, context);
+		this.userReviews = getReviewsWithImageUrls(
+			props.product.get('id'),
+			props.reviews,
+		);
+	}
+	componentName = 'reviews-page';
+
+	render() {
+		const { product, reviews, params, helmetFunctions } = this.props;
+		if (!product || !reviews) {
+			return <PageLoader />;
+		}
+
+		const userReviews = this.userReviews;
+		const { reviewsDetails, name } = product;
+		const {
+			reviewsCount,
+			ratingsCount,
+			averageRating,
+			ratingsSplit,
+		} = reviewsDetails;
+		const productLink = getURLSlugForEntity({
+			product,
+			paramLang: params.lang,
+			relative: true,
+		});
+
+		return (
+			<ReviewsPageWrapper>
+				<HelmetUtilities {...helmetFunctions} />
+				<ProductNav>
+					<Link className='product-link' href={productLink}>
+						<a>
+							<LeftArrowSvg />
+						</a>
+					</Link>
+					<LSpan>
+						<h1>{name}</h1>
+					</LSpan>
+				</ProductNav>
+
+				<ReviewSection
+					userReviews={userReviews}
+					averageRating={averageRating}
+					collapsed={false}
+					reviewsCount={reviewsCount}
+					ratingsCount={ratingsCount}
+					ratingsSplit={ratingsSplit}
+				/>
+			</ReviewsPageWrapper>
+		);
+	}
+}
+
+const makeMobileReviewsPage = comp => connectReviewsPage(comp);
+
+const ReviewsPage = makeMobileReviewsPage(ReviewsPageElements);
+
+export default ReviewsPage;

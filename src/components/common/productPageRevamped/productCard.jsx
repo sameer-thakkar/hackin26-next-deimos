@@ -33,7 +33,7 @@ import { DESCRIPTORS, PRODUCT_CARD_TYPES } from 'Constants/constants';
 import LSpan from '../localizedTags/localizedSpan';
 import fonts from 'Static/typography/fonts';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import WishlistButton from 'Components/desktop/productPageRevamped/wishListButton';
 import PlatformUtils from 'Utils/platformUtils';
 
@@ -56,7 +56,7 @@ export const ProductCard = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		margin: 0 1.2rem 0 0;
+		margin: ${({ isAmp }) => (isAmp ? '0' : '0 1.2rem 0 0')};
 		:hover {
 			transform: none;
 		}
@@ -71,14 +71,18 @@ const CardContainer = styled.div`
 	align-content: start;
 
 	.wishlist-icon {
+		margin-top: 0.3rem;
 		position: absolute;
 		cursor: pointer;
 		top: 8px;
-		right: 8px;
-		height: 1.6em;
-		width: 1.6em;
-		fill: ${colors.GREY[74]};
-		fill-opacity: 0.3;
+		right: 1.2rem;
+
+		svg {
+			fill: ${colors.GREY[74]};
+			fill-opacity: 0.3;
+			height: 1.8em;
+			width: 1.4em;
+		}
 	}
 
 	@media (max-width: 768px) {
@@ -123,7 +127,7 @@ const L2Booster = styled.div`
 	justify-self: left;
 	span {
 		font-family: ${fonts.HALYARD_TEXT};
-		font-style: normal;
+		font-weight: normal;
 		font-size: 1.2em;
 		line-height: 1.3333333333em;
 		color: ${colors.GREY['88']};
@@ -170,7 +174,7 @@ const ProductRatingContainer = styled.div`
 		font-size: 1.2em;
 	}
 	svg {
-		width: 0.9em;
+		width: 1em;
 		margin-left: 0.4em;
 		fill: ${colors.CANDY_PINK};
 	}
@@ -194,7 +198,7 @@ const Ratings = styled.div`
 `;
 
 const Reviews = styled.div`
-	font-family: ${fonts.AVENIR};
+	font-family: ${fonts.HALYARD_TEXT};
 	font-style: normal;
 	font-weight: normal;
 	letter-spacing: 0.05em;
@@ -222,16 +226,13 @@ const Descriptors = styled.div`
 const Descriptor = styled.div`
 	display: grid;
 	grid-template-columns: 1.6em auto;
-	color: ${colors.BEACH};
+	color: ${colors.GREY['66']};
 	grid-column-gap: 0.8em;
 	align-items: center;
 	span {
-		font-size: 1.2em;
-		line-height: 1.3333333333em;
-		font-weight: 400;
+		font-size: 1.4em;
 	}
 	svg {
-		stroke: ${colors.BEACH} !important;
 		height: 1.6em;
 		width: 1.6em;
 	}
@@ -423,7 +424,7 @@ class ProductCardComponentElements extends React.Component {
 								<Conditional if={hasInstantConfirmation}>
 									<Descriptor key={'instant-confirmation'}>
 										<InstantConfirmationSvg
-											strokeColor={colors.BEACH}
+											strokeColor={colors.GREY['66']}
 										/>
 										<LSpan className='block'>
 											{strings.PPD_INSTANT_CONFIRMATION}

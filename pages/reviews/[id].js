@@ -4,6 +4,7 @@ import React from 'react';
 import { strings } from 'Constants/strings';
 import ReviewsPageDesktop from 'Containers/desktop/reviewsPage';
 import ReviewsPageMobile from 'Containers/mobile/reviewsPage';
+
 import { serverFunctions } from 'Containers/common/reviewsPage';
 /* Constants */
 import { PAGE_TYPE } from 'Constants/constants';

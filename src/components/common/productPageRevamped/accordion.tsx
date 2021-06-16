@@ -13,9 +13,13 @@ const CHEVRON = () => (
 	</svg>
 );
 
-const AccordionWrapper = styled.div<{ isOpen: boolean }>`
+const AccordionWrapper = styled.div<{
+	isOpen: boolean;
+	isWholeAccordionClickable: boolean;
+}>`
 	padding-bottom: 2.8rem;
-	cursor: pointer;
+	${({ isWholeAccordionClickable }) =>
+		isWholeAccordionClickable && `cursor: pointer`};
 	border-bottom: 1px solid #e2e2e2;
 	display: grid;
 	grid-template-rows: max-content max-content;
@@ -27,11 +31,14 @@ const AccordionWrapper = styled.div<{ isOpen: boolean }>`
 	}
 `;
 
-const HeaderWrapper = styled.div`
+const HeaderWrapper = styled.div<{
+	isWholeAccordionClickable: boolean;
+}>`
 	display: grid;
 	grid-template-columns: 1fr auto;
 	grid-column-gap: 1rem;
-	cursor: pointer;
+	${({ isWholeAccordionClickable }) =>
+		isWholeAccordionClickable && `cursor: pointer`};
 	:focus {
 		outline: none;
 	}
@@ -40,6 +47,7 @@ const HeaderWrapper = styled.div`
 const IconWrapper = styled.div<{ isOpen: boolean }>`
 	align-self: center;
 	margin-left: auto;
+	cursor: pointer;
 	${({ isOpen }) => isOpen && 'transform: rotate(180deg);'}
 	transition: transform 0.1s ease !important;
 `;
@@ -51,13 +59,16 @@ const ContentBlock = styled.div<{ isOpen: boolean }>`
 	}
 `;
 
+type ClickableRegionTypes = 'icon' | 'whole';
+
 interface IAccordionProps {
 	header: React.ReactNode;
 	children: React.ReactNode;
 	customIcon?: React.ReactNode;
-	isOpenOverride?: boolean;
 	clickEvent?: (isOpen: boolean) => void;
+	isOpenOverride?: boolean;
 	ignoredElementsForClickBubbling?: Array<string>;
+	clickableRegion?: ClickableRegionTypes;
 }
 
 const Accordion = ({
@@ -67,6 +78,7 @@ const Accordion = ({
 	isOpenOverride,
 	clickEvent,
 	ignoredElementsForClickBubbling = ['a', 'button', 'input', 'iframe'],
+	clickableRegion = 'whole',
 }: IAccordionProps): JSX.Element => {
 	const [isOpen, setOpen] = React.useState(false || isOpenOverride);
 
@@ -83,11 +95,21 @@ const Accordion = ({
 	};
 
 	return (
-		<AccordionWrapper isOpen={isOpen} onClick={handleClick}>
-			<HeaderWrapper role='button'>
+		<AccordionWrapper
+			isOpen={isOpen}
+			onClick={clickableRegion === 'whole' ? handleClick : null}
+			isWholeAccordionClickable={clickableRegion === 'whole'}
+		>
+			<HeaderWrapper
+				role={clickableRegion === 'whole' ? 'button' : null}
+				isWholeAccordionClickable={clickableRegion === 'whole'}
+			>
 				{header}
 
-				<IconWrapper isOpen={isOpen}>
+				<IconWrapper
+					isOpen={isOpen}
+					onClick={clickableRegion === 'icon' ? handleClick : null}
+				>
 					{customIcon ? customIcon : <CHEVRON />}
 				</IconWrapper>
 			</HeaderWrapper>

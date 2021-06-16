@@ -2,7 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { OrderedMap } from 'immutable';
 import styled from 'styled-components';
-import Rating from 'Components/common/rating';
 import { getReviewsPageUrl } from 'Utils/productUtils';
 import Conditional from 'Components/common/conditional';
 /* Comps */
@@ -18,10 +17,12 @@ import fonts from 'Static/typography/fonts';
 
 const Wrapper = styled.div`
 	margin: 0.8rem 0;
+	font-family: ${fonts.HALYARD_TEXT};
 `;
 
 const ShowMoreButton = styled.button`
 	border: 1px solid ${colors.GREY['44']};
+	background-color: white;
 	border-radius: 0.4rem;
 	padding: 1em 2em;
 	margin-top: 2.4rem;
@@ -34,6 +35,7 @@ const ShowMoreButton = styled.button`
 		letter-spacing: 0.06rem;
 		color: ${colors.GREY['44']};
 		font-weight: 500;
+		line-height: 2rem;
 	}
 `;
 

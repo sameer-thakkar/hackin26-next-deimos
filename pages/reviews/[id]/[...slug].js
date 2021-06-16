@@ -2,11 +2,13 @@
 import React from 'react';
 import { strings } from 'Constants/strings';
 /* Components/Containers */
-import ReviewsPageDesktop from 'Containers/desktop/reviewsPage';
-import ReviewsPageMobile from 'Containers/mobile/reviewsPage';
+import ReviewsPageDesktopRevamped from 'Containers/desktop/revamp/reviewsPageRevamped';
+import ReviewsPageMobileRevamped from 'Containers/mobile/revamp/reviewsPageRevamped';
 import { serverFunctions } from 'Containers/common/reviewsPage';
+import { renderError } from 'Server/errors';
 /* Constants */
 import { PAGE_TYPE } from 'Constants/constants';
+
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -16,6 +18,7 @@ import {
 } from 'Utils/urlUtils';
 import { log } from 'Utils/logUtils';
 import { redirectTo } from 'Utils/redirectUtils';
+
 /* Redux Store/Thunks */
 import { changeCity } from 'Actions/city';
 import { fetchCities } from 'Thunks/city';
@@ -27,13 +30,12 @@ import { reviewStore } from 'Reducers/review';
 import { pricingStore } from 'Reducers/pricing';
 import { discountedFutures } from 'Reducers/discountedFutures';
 import { injectReducers, withReducers } from 'Store/injectReducers';
-import { renderError } from 'Server/errors';
 
 const ReviewsPageElements = props => {
 	return PlatformUtils.isDesktop() ? (
-		<ReviewsPageDesktop {...props} />
+		<ReviewsPageDesktopRevamped {...props} />
 	) : (
-		<ReviewsPageMobile {...props} />
+		<ReviewsPageMobileRevamped {...props} />
 	);
 };
 

@@ -38,6 +38,7 @@ const ListingPrice = styled.div`
 	flex-direction: row;
 	align-items: center;
 	margin-right: 1.2em;
+	margin-bottom: 0.4rem;
 `;
 
 const FinalPriceText = styled.div`

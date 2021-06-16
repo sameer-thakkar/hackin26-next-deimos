@@ -15,15 +15,20 @@ const StyledSafeFlag = styled.div`
 	top: ${({ isProductPage }) => (isProductPage ? '1.6em' : '1.2em')};
 	left: ${({ isProductPage, isModal }) =>
 		isProductPage ? '3em' : isModal ? '2.4em' : '2.2em'};
-	display: grid;
-	grid-template-columns: auto 1fr;
+
+	display: flex;
+	align-items: center;
 	padding: 0.6em 0.8em 0.6em 0;
-	grid-gap: 0.8em;
+	height: ${({ isProductCard }) => (isProductCard ? '2rem' : '2.2rem')};
 	background: ${colors.WHITE};
+
 	${({ hasShadow }) =>
-		hasShadow ? 'box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);' : ''};
-	border-radius: 0 0.4em 0.4em 0;
+		hasShadow &&
+		'box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);'};
+
+	border-radius: 0 0.2em 0.2em 0;
 	z-index: 9;
+
 	.shield-icon {
 		height: ${({ isProductPage, isMobile }) =>
 			isMobile
@@ -31,7 +36,7 @@ const StyledSafeFlag = styled.div`
 					? '1.1em'
 					: '1.1em'
 				: isProductPage
-				? '1.34em'
+				? '1.2rem'
 				: '1.1em'};
 		width: ${({ isProductPage, isMobile }) =>
 			isMobile
@@ -39,23 +44,24 @@ const StyledSafeFlag = styled.div`
 					? '1.1em'
 					: '1.1em'
 				: isProductPage
-				? '1.34em'
+				? '1.2em'
 				: '1.1em'};
 		transform: translateX(-50%) scale(2.545);
 	}
+
 	@media (max-width: 768px) {
 		${({ isProductCard }) => !isProductCard && `left: 3.2em;`}
+		height: 2.1rem;
 	}
 `;
 
 const Label = styled.div`
 	font-family: inherit;
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-	font-size: ${({ isProductPage, isMobile }) =>
-		isMobile ? '1.2em' : isProductPage ? '1.4em' : '1.2em'};
-	line-height: 1em;
-	transform: translateY(-3.5%);
-	color: ${colors.GREY['44']};
+	font-size: 1.2rem;
+	color: ${colors.BEACH};
+	margin-left: 0.7rem;
+	transform: translateY(-0.05rem);
 `;
 
 const SafeFlag = ({

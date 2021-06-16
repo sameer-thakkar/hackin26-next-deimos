@@ -17,7 +17,7 @@ const LinkWrapper = styled.span`
 
 	a {
 		color: ${colors.GREY['88']};
-		font-size: 1em;
+		font-size: 1.2rem !important;
 		display: block;
 	}
 

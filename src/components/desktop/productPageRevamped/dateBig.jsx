@@ -10,9 +10,8 @@ const selectedAndHoveredDate = css`
 	border-radius: 0.8rem;
 	background-color: ${colors.BG_PINK};
 
-	.date-label,
+	.date-label span,
 	.price {
-		font-size: 1rem;
 		color: ${colors.PINK};
 	}
 `;
@@ -30,7 +29,7 @@ const DateBigWrapper = styled.div`
 	cursor: pointer;
 	transition: all 0.6 ease;
 
-	.date-label {
+	.date-label span {
 		font-size: 1.7rem;
 		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 		color: ${colors.CHARCOAL};
@@ -54,8 +53,8 @@ const DateBigWrapper = styled.div`
 	&.unavailable {
 		pointer-events: none;
 		cursor: auto;
-		.date-label {
-			color: ${colors.GREY.BA};
+		.date-label span {
+			color: ${colors.GREY.C4};
 		}
 	}
 	&.selected-date {
@@ -78,8 +77,9 @@ const PriceWrapper = styled.div`
 const Price = styled.div`
 	display: inline-block;
 	.price {
-		color: ${colors.GREY['88']};
+		color: ${colors.GREY['66']};
 		font-size: 1em;
+		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
 		letter-spacing: 0.02em;
 		word-wrap: break-word;
 	}

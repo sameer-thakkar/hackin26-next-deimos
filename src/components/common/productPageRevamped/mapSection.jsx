@@ -19,8 +19,13 @@ const AddressWrapper = styled.div`
 	svg {
 		display: inline-block;
 		height: 1.6rem;
-		width: 1.6rem;
+		min-width: 1.6rem;
 		margin-right: 0.75rem;
+
+		@media (max-width: 768px) {
+			margin-top: 0.5rem;
+			align-self: flex-start;
+		}
 	}
 `;
 

@@ -2,8 +2,8 @@
 import React from 'react';
 import { strings } from 'Constants/strings';
 /* Components/Containers */
-import ReviewsPageDesktop from 'Containers/desktop/reviewsPage';
-import ReviewsPageMobile from 'Containers/mobile/reviewsPage';
+import ReviewsPageDesktopRevamped from 'Containers/desktop/revamp/reviewsPageRevamped';
+import ReviewsPageMobileRevamped from 'Containers/mobile/revamp/reviewsPageRevamped';
 import { serverFunctions } from 'Containers/common/reviewsPage';
 /* Constants */
 import { PAGE_TYPE } from 'Constants/constants';
@@ -31,9 +31,9 @@ import { injectReducers, withReducers } from 'Store/injectReducers';
 
 const ReviewsPageElements = props => {
 	return PlatformUtils.isDesktop() ? (
-		<ReviewsPageDesktop {...props} />
+		<ReviewsPageDesktopRevamped {...props} />
 	) : (
-		<ReviewsPageMobile {...props} />
+		<ReviewsPageDesktopRevamped {...props} />
 	);
 };
 
