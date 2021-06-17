@@ -129,15 +129,21 @@ const HtmlContentWrapper = styled.div`
 	}
 `;
 
-const HtmlContent = ({ disableTranslate, htmlContent }) => {
+const HtmlContent = ({
+	disableTranslate,
+	htmlContent,
+	removeFirstHeading = true,
+}) => {
 	const className = disableTranslate ? 'notranslate' : 'translate';
-	const whiteSpaceStrippedContent = htmlContent
-		.replace(/[\s]+/g, ' ')
-		.replace(/<h[1-6]>([^>]*)<\/h[1-6]>/, '');
+	const whiteSpaceStrippedContent = htmlContent.replace(/[\s]+/g, ' ');
+	const finalHtml = removeFirstHeading
+		? whiteSpaceStrippedContent.replace(/<h[1-6]>([^<]*)<\/h[1-6]>/, '')
+		: whiteSpaceStrippedContent;
+
 	return (
 		<HtmlContentWrapper>
 			<DangerousHTML
-				html={whiteSpaceStrippedContent}
+				html={finalHtml}
 				className={`content-html ${className}`}
 			/>
 		</HtmlContentWrapper>
@@ -164,12 +170,13 @@ const AccordionContentSection = ({
 					</SectionHeading>
 				}
 				isOpenOverride={isOpenOverride}
-				clickableRegion='icon'
+				clickableRegion='header'
 			>
 				{htmlContent ? (
 					<HtmlContent
 						disableTranslate={disableTranslate}
 						htmlContent={htmlContent}
+						removeFirstHeading={!heading}
 					/>
 				) : (
 					children

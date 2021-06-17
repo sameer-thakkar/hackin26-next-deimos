@@ -31,14 +31,11 @@ const AccordionWrapper = styled.div<{
 	}
 `;
 
-const HeaderWrapper = styled.div<{
-	isWholeAccordionClickable: boolean;
-}>`
+const HeaderWrapper = styled.div`
 	display: grid;
 	grid-template-columns: 1fr auto;
 	grid-column-gap: 1rem;
-	${({ isWholeAccordionClickable }) =>
-		isWholeAccordionClickable && `cursor: pointer`};
+	cursor: pointer;
 	:focus {
 		outline: none;
 	}
@@ -59,7 +56,7 @@ const ContentBlock = styled.div<{ isOpen: boolean }>`
 	}
 `;
 
-type ClickableRegionTypes = 'icon' | 'whole';
+type ClickableRegionTypes = 'header' | 'whole';
 
 interface IAccordionProps {
 	header: React.ReactNode;
@@ -101,15 +98,12 @@ const Accordion = ({
 			isWholeAccordionClickable={clickableRegion === 'whole'}
 		>
 			<HeaderWrapper
-				role={clickableRegion === 'whole' ? 'button' : null}
-				isWholeAccordionClickable={clickableRegion === 'whole'}
+				role='button'
+				onClick={clickableRegion === 'header' ? handleClick : null}
 			>
 				{header}
 
-				<IconWrapper
-					isOpen={isOpen}
-					onClick={clickableRegion === 'icon' ? handleClick : null}
-				>
+				<IconWrapper isOpen={isOpen}>
 					{customIcon ? customIcon : <CHEVRON />}
 				</IconWrapper>
 			</HeaderWrapper>
