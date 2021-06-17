@@ -12,11 +12,11 @@ const StarContainer = styled.div`
 
 const StarSvg = ({ fillValue, fillColor }) => {
 	if (fillValue < 0.25) {
-		return <StarEmptySvg fillColor={fillColor} />;
+		return <StarEmptySvg />;
 	} else if (fillValue < 0.75) {
-		return <StarHalfSvg fillColor={fillColor} />;
+		return <StarHalfSvg fill={fillColor} />;
 	}
-	return <StarFullSvg fillColor={fillColor} />;
+	return <StarFullSvg fill={fillColor} />;
 };
 
 const Star = ({ fillValue, fillColor }) => {
