@@ -958,20 +958,17 @@ export const selectPageEvents = (
 	currencyCode,
 	hasCurrencyParam,
 ) => {
-	trackPageView({
-		pageType: PAGE_TYPE.SELECT,
-		'Flow Type': flowType,
-	});
-
-	sendVariableToDataLayer({
-		name: CUSTOM_DIMENSIONS_KEYS.FB_PIXEL_VALUE,
-		value: price,
-	});
-
 	if (!hasCurrencyParam) {
 		sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.CURRENCY,
 			value: currencyCode,
 		});
 	}
+
+	trackPageView({
+		pageType: PAGE_TYPE.SELECT,
+		'Flow Type': flowType,
+		[CUSTOM_DIMENSIONS_KEYS.FB_PIXEL_VALUE]: price,
+		[CUSTOM_DIMENSIONS_KEYS.FB_PIXEL_CURRENCY]: currencyCode,
+	});
 };

@@ -840,6 +840,7 @@ export const CUSTOM_DIMENSIONS_KEYS = {
 	FLOW_TYPE: 'Flow Type',
 	EXPERIMENT: 'experiment',
 	FB_PIXEL_VALUE: 'FB Pixel Value',
+	FB_PIXEL_CURRENCY: 'FB Pixel Currency',
 };
 
 export const LOCAL_STORAGE_VALID_RESPONSE_KEY = 'aq-valid-status';
