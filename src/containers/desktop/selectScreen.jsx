@@ -78,11 +78,13 @@ class SelectScreen extends React.Component {
 	};
 
 	componentDidMount() {
-		const flowType = getAnalyticsFlowType(this.props.pricing);
-		const { hsidCookie, product, router } = this.props;
-		const {
-			listingPrice: { finalPrice, currencyCode },
-		} = product;
+		const { hsidCookie, product, pricing, router } = this.props;
+		const { listingPrice } = product;
+
+		if (!listingPrice) return;
+
+		const { finalPrice, currencyCode } = listingPrice;
+		const flowType = getAnalyticsFlowType(pricing);
 
 		// Flexi cancellation experiment
 		const updatedHsid =

@@ -11,31 +11,28 @@ import Conditional from '../common/conditional';
 import chevronDown from 'Static/svg/desktop/chevronDown.svg';
 import PropTypes from 'prop-types';
 
-export default class GroupSelection extends React.Component {
-	static propTypes = {
-		finalProfileGroups: PropTypes.object.isRequired,
-		selectedSize: PropTypes.number.isRequired,
-		groupSize: PropTypes.number.isRequired,
-		groupSizeAndPrices: PropTypes.number.isRequired,
-		maxNumber: PropTypes.number.isRequired,
-		minNumber: PropTypes.object.isRequired,
-		onGroupSizeChange: PropTypes.func.isRequired,
-		currency: PropTypes.string.isRequired,
-		originalProfileGroups: PropTypes.object,
-	};
-
-	getOriginalPriceMap() {
+const GroupSelection = ({
+	originalProfileGroups,
+	finalProfileGroups,
+	currency,
+	minNumber,
+	maxNumber,
+	groupSize,
+	onGroupSizeChange,
+}) => {
+	const getOriginalPriceMap = React.useCallback(() => {
 		let priceMap = new Map();
-		this.props.originalProfileGroups.map(
+		originalProfileGroups.map(
 			({ people, price }) => (priceMap = priceMap.set(people, price)),
 		);
-		return priceMap;
-	}
 
-	getAllGroupPrices = () => {
-		const { finalProfileGroups, currency } = this.props;
-		const originalPriceMap = this.getOriginalPriceMap();
-		const groupSizeAndPrices = finalProfileGroups
+		return priceMap;
+	}, [originalProfileGroups]);
+
+	const getAllGroupPrices = React.useCallback(() => {
+		const originalPriceMap = getOriginalPriceMap();
+
+		return finalProfileGroups
 			.map(groupPriceItem => {
 				const people = groupPriceItem.get('people');
 				const price = groupPriceItem.get('price');
@@ -50,13 +47,10 @@ export default class GroupSelection extends React.Component {
 				};
 			})
 			.toArray();
+	}, [currency, finalProfileGroups, getOriginalPriceMap]);
 
-		return groupSizeAndPrices;
-	};
-
-	getSelectionOptions = () => {
-		const { minNumber, maxNumber } = this.props;
-		const options = this.getAllGroupPrices()
+	const getSelectionOptions = React.useCallback(() => {
+		const options = getAllGroupPrices()
 			.filter(group => group.size >= minNumber && group.size <= maxNumber)
 			.map(group => ({ label: group.size, value: group.size }));
 
@@ -67,11 +61,18 @@ export default class GroupSelection extends React.Component {
 		}
 
 		return options;
-	};
+	}, [getAllGroupPrices, maxNumber, minNumber]);
 
-	getSelectedValue = () => {
-		const options = this.getSelectionOptions();
-		const { groupSize } = this.props;
+	React.useEffect(() => {
+		const groupSizes = getSelectionOptions();
+		const defaultGroup = groupSizes?.find(group => !group.isDisabled);
+		if (defaultGroup) {
+			onGroupSizeChange(defaultGroup.value);
+		}
+	}, [getSelectionOptions, onGroupSizeChange]);
+
+	const getSelectedValue = () => {
+		const options = getSelectionOptions();
 		let selectedIndex = 0;
 		for (let i = 0; i < options.length; i++) {
 			if (options[i].value === groupSize) {
@@ -79,72 +80,83 @@ export default class GroupSelection extends React.Component {
 				break;
 			}
 		}
+
 		return options[selectedIndex];
 	};
 
-	getGroupPrice = () => {
+	const getGroupPrice = () => {
 		let i = 0;
-		const groupPriceList = this.getAllGroupPrices();
+		const groupPriceList = getAllGroupPrices();
+
 		for (i < 0; i < groupPriceList.length; i++) {
 			if (groupPriceList[i].size === i) {
 				return groupPriceList[i];
 			}
 		}
+
 		return groupPriceList[0];
 	};
 
-	handleSelectionChange = object => {
-		this.props.onGroupSizeChange(object.value);
+	const handleSelectionChange = object => {
+		onGroupSizeChange(object.value);
 	};
 
-	render() {
-		const groupPrice = this.getGroupPrice();
+	const groupPrice = getGroupPrice();
 
-		return (
-			<Container justify='between' tailwind='mb-4 w-full'>
-				<ContainerItem width='1/2'>
-					<Container direction='col' justify='center'>
+	return (
+		<Container justify='between' tailwind='mb-4 w-full'>
+			<ContainerItem width='1/2'>
+				<Container direction='col' justify='center'>
+					<ContainerItem>
+						<Text size='2' weight='bold'>
+							{strings.CPGNP_GROUP_SIZE}
+						</Text>
+					</ContainerItem>
+				</Container>
+			</ContainerItem>
+
+			<ContainerItem width='1/4' tailwind='ml-3 justify-end pr-3'>
+				<Container direction='col' justify='center' align='end'>
+					<ContainerItem>
+						<Text size='2' weight='bold'>
+							{groupPrice.price}
+						</Text>
+					</ContainerItem>
+
+					<Conditional if={groupPrice.cutPrice}>
 						<ContainerItem>
-							<Text size='2' weight='bold'>
-								{strings.CPGNP_GROUP_SIZE}
+							<Text size='2' color='grey' tailwind='line-through'>
+								{groupPrice.cutPrice}
 							</Text>
 						</ContainerItem>
-					</Container>
-				</ContainerItem>
+					</Conditional>
+				</Container>
+			</ContainerItem>
 
-				<ContainerItem width='1/4' tailwind='ml-3 justify-end pr-3'>
-					<Container direction='col' justify='center' align='end'>
-						<ContainerItem>
-							<Text size='2' weight='bold'>
-								{groupPrice.price}
-							</Text>
-						</ContainerItem>
+			<ContainerItem width='1/8' tailwind='ml-3'>
+				<Container tailwind='w-full'>
+					<Dropdown
+						value={getSelectedValue()}
+						options={getSelectionOptions()}
+						handleChange={handleSelectionChange}
+						iconSrc={chevronDown}
+					/>
+				</Container>
+			</ContainerItem>
+		</Container>
+	);
+};
 
-						<Conditional if={groupPrice.cutPrice}>
-							<ContainerItem>
-								<Text
-									size='2'
-									color='grey'
-									tailwind='line-through'
-								>
-									{groupPrice.cutPrice}
-								</Text>
-							</ContainerItem>
-						</Conditional>
-					</Container>
-				</ContainerItem>
+GroupSelection.propTypes = {
+	finalProfileGroups: PropTypes.object.isRequired,
+	selectedSize: PropTypes.number.isRequired,
+	groupSize: PropTypes.number.isRequired,
+	groupSizeAndPrices: PropTypes.number.isRequired,
+	maxNumber: PropTypes.number.isRequired,
+	minNumber: PropTypes.object.isRequired,
+	onGroupSizeChange: PropTypes.func.isRequired,
+	currency: PropTypes.string.isRequired,
+	originalProfileGroups: PropTypes.object,
+};
 
-				<ContainerItem width='1/8' tailwind='ml-3'>
-					<Container tailwind='w-full'>
-						<Dropdown
-							value={this.getSelectedValue()}
-							options={this.getSelectionOptions()}
-							handleChange={this.handleSelectionChange}
-							iconSrc={chevronDown}
-						/>
-					</Container>
-				</ContainerItem>
-			</Container>
-		);
-	}
-}
+export default GroupSelection;
