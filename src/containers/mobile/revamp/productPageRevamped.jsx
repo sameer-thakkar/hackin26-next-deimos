@@ -797,6 +797,7 @@ class ProductPageElements extends ProductPageBase {
 							disableTranslate={disableTranslate}
 						/>
 					) : null}
+
 					{!amp ? <MissingAnyInfo product={product} /> : null}
 
 					{similarProductIds.size > 0 && lang === 'en' ? (

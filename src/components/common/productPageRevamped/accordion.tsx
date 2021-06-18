@@ -13,7 +13,7 @@ const CHEVRON = () => (
 	</svg>
 );
 
-const AccordionWrapper = styled.div<{
+const AccordionWrapper = styled.section<{
 	isOpen: boolean;
 	isWholeAccordionClickable: boolean;
 }>`
@@ -31,7 +31,7 @@ const AccordionWrapper = styled.div<{
 	}
 `;
 
-const HeaderWrapper = styled.div`
+const HeaderWrapper = styled.div<{ isAmp: boolean }>`
 	display: grid;
 	grid-template-columns: 1fr auto;
 	grid-column-gap: 1rem;
@@ -39,14 +39,26 @@ const HeaderWrapper = styled.div`
 	:focus {
 		outline: none;
 	}
+	${({ isAmp }) =>
+		isAmp &&
+		`background-color: white; 
+		border: none; 
+		padding-right: 0; 
+		`}
 `;
 
-const IconWrapper = styled.div<{ isOpen: boolean }>`
+const IconWrapper = styled.div<{ isOpen: boolean; isAmp: boolean }>`
+	display: inline-block;
 	align-self: center;
 	margin-left: auto;
 	cursor: pointer;
 	${({ isOpen }) => isOpen && 'transform: rotate(180deg);'}
 	transition: transform 0.1s ease !important;
+
+	${({ isAmp }) =>
+		isAmp &&
+		`margin-bottom: 1rem; transform: none;
+	`}
 `;
 
 const ContentBlock = styled.div<{ isOpen: boolean }>`
@@ -58,6 +70,32 @@ const ContentBlock = styled.div<{ isOpen: boolean }>`
 
 type ClickableRegionTypes = 'header' | 'whole';
 
+const AmpWrapperHOC = ({
+	isAmp,
+	children,
+	isOpen,
+	onClick,
+	isWholeAccordionClickable,
+	classNameForAmpAccordionSection,
+}) =>
+	isAmp ? (
+		<section
+			className={classNameForAmpAccordionSection}
+			// @ts-ignore
+			expanded={isOpen ? '' : undefined}
+		>
+			{children}
+		</section>
+	) : (
+		<AccordionWrapper
+			isOpen={isOpen}
+			isWholeAccordionClickable={isWholeAccordionClickable}
+			onClick={onClick}
+		>
+			{children}
+		</AccordionWrapper>
+	);
+
 interface IAccordionProps {
 	header: React.ReactNode;
 	children: React.ReactNode;
@@ -66,6 +104,8 @@ interface IAccordionProps {
 	isOpenOverride?: boolean;
 	ignoredElementsForClickBubbling?: Array<string>;
 	clickableRegion?: ClickableRegionTypes;
+	isAmp?: boolean;
+	classNameForAmpAccordionSection?: string;
 }
 
 const Accordion = ({
@@ -76,6 +116,8 @@ const Accordion = ({
 	clickEvent,
 	ignoredElementsForClickBubbling = ['a', 'button', 'input', 'iframe'],
 	clickableRegion = 'whole',
+	isAmp = false,
+	classNameForAmpAccordionSection = 'amp-accordion-custom',
 }: IAccordionProps): JSX.Element => {
 	const [isOpen, setOpen] = React.useState(false || isOpenOverride);
 
@@ -92,24 +134,28 @@ const Accordion = ({
 	};
 
 	return (
-		<AccordionWrapper
+		<AmpWrapperHOC
 			isOpen={isOpen}
+			isAmp={isAmp}
 			onClick={clickableRegion === 'whole' ? handleClick : null}
 			isWholeAccordionClickable={clickableRegion === 'whole'}
+			classNameForAmpAccordionSection={classNameForAmpAccordionSection}
 		>
 			<HeaderWrapper
 				role='button'
 				onClick={clickableRegion === 'header' ? handleClick : null}
+				as={isAmp ? 'header' : 'div'}
+				isAmp={isAmp}
 			>
 				{header}
 
-				<IconWrapper isOpen={isOpen}>
+				<IconWrapper isOpen={isOpen} isAmp={isAmp}>
 					{customIcon ? customIcon : <CHEVRON />}
 				</IconWrapper>
 			</HeaderWrapper>
 
 			<ContentBlock isOpen={isOpen}>{children}</ContentBlock>
-		</AccordionWrapper>
+		</AmpWrapperHOC>
 	);
 };
 

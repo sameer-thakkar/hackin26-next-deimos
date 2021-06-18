@@ -5,12 +5,29 @@ import DangerousHTML from '../dangerousHTML';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import Accordion from './accordion';
+import { useAmp } from 'next/amp';
 
-const Wrapper = styled.div`
+const Container = styled.div`
 	margin-top: 4.4rem;
+	/* styling for amp 'section' child */
+	.amp-accordion-custom {
+		border-bottom: 1px solid #e2e2e2;
+		padding-bottom: 2.4rem;
+
+		&[expanded] header div svg {
+			transform: rotate(180deg);
+		}
+
+		header {
+			h2:first-child {
+				width: 95%;
+			}
+		}
+	}
 `;
 
 const SectionHeading = styled.h2`
+	display: inline-block;
 	color: ${colors.GREY['44']};
 	font-family: ${fonts.HALYARD_DISPLAY};
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
@@ -150,6 +167,13 @@ const HtmlContent = ({
 	);
 };
 
+const AmpAccordionWrapper = ({ isAmp, children }) =>
+	isAmp ? (
+		<amp-accordion animate=''>{children}</amp-accordion>
+	) : (
+		<>{children}</>
+	);
+
 const AccordionContentSection = ({
 	disableTranslate,
 	htmlContent,
@@ -161,28 +185,33 @@ const AccordionContentSection = ({
 		? heading
 		: htmlContent.match(/<h[1-6]>([^>]*)</)?.[1] || null;
 
+	const isAmp = useAmp();
+
 	return (
-		<Wrapper>
-			<Accordion
-				header={
-					<SectionHeading>
-						{extractedHeading?.toLowerCase()}
-					</SectionHeading>
-				}
-				isOpenOverride={isOpenOverride}
-				clickableRegion='header'
-			>
-				{htmlContent ? (
-					<HtmlContent
-						disableTranslate={disableTranslate}
-						htmlContent={htmlContent}
-						removeFirstHeading={!heading}
-					/>
-				) : (
-					children
-				)}
-			</Accordion>
-		</Wrapper>
+		<Container>
+			<AmpAccordionWrapper isAmp={isAmp}>
+				<Accordion
+					header={
+						<SectionHeading>
+							{extractedHeading?.toLowerCase()}
+						</SectionHeading>
+					}
+					isOpenOverride={isOpenOverride}
+					clickableRegion='header'
+					isAmp={isAmp}
+				>
+					{htmlContent ? (
+						<HtmlContent
+							disableTranslate={disableTranslate}
+							htmlContent={htmlContent}
+							removeFirstHeading={!heading}
+						/>
+					) : (
+						children
+					)}
+				</Accordion>
+			</AmpAccordionWrapper>
+		</Container>
 	);
 };
 
