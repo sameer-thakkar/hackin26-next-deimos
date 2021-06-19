@@ -256,6 +256,9 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 	renderEventTimeInfo = () => {
 		const { slotDesc } = this.getBookingCardInfo();
 		const {
+			router: {
+				query: { lang },
+			},
 			product: { id },
 			productTags,
 			booking: { instantCheckout },
@@ -272,8 +275,15 @@ class BookingCardCheckout extends BookingCardCheckoutBase {
 				stage = BOOKING_FLOW_STAGE.SELECT;
 		}
 
-		const dateEditRoute = getBookingFlowRoute({ stage });
-		const dateEditURL = getBookingFlowUrl({ id, stage });
+		const dateEditRoute = getBookingFlowRoute({
+			lang,
+			stage,
+		});
+		const dateEditURL = getBookingFlowUrl({
+			id,
+			lang,
+			stage,
+		});
 
 		return (
 			<Conditional
