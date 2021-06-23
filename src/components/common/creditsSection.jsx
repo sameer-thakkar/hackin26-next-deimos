@@ -1,6 +1,5 @@
 import React from 'react';
 import Router, { withRouter } from 'next/router';
-import Link from 'next/link';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import PropTypes from 'prop-types';
@@ -26,7 +25,6 @@ import {
 import {
 	COOKIE,
 	PURCHASE_AND_GIFT_CREDITS_GIFS,
-	PURCHASE_AND_GIFT_CREDITS_IMAGES,
 	SORT_TYPE,
 } from 'Constants/constants';
 import { fetchUserDetails } from 'Thunks/user';
@@ -171,51 +169,7 @@ class CreditsSectionElements extends React.Component {
 						</div>
 					)}
 				</div>
-				<Conditional if={walletCredits === 0}>
-					<div className='credits-subsection no-padding'>
-						<div className='buy-credits-section'>
-							<div className='content-section'>
-								<LH1 className='heading'>
-									{strings.WALLET_PAGE_BUY_CREDITS.HEADING}
-								</LH1>
-								<LH4 className='sub-text'>
-									{strings.WALLET_PAGE_BUY_CREDITS.SUB_TEXT}
-								</LH4>
-								<Link
-									href={`${
-										lang ? '/[lang]' : ''
-									}/buy-gift-credits`}
-									as={`${
-										lang ? `/${lang}` : ''
-									}/buy-gift-credits`}
-								>
-									<a
-										className='buy-now-link-wrapper'
-										rel='nofollow'
-									>
-										<div className='buy-now'>
-											<LSpan>
-												{
-													strings
-														.WALLET_PAGE_BUY_CREDITS
-														.CTA_TEXT
-												}
-											</LSpan>
-										</div>
-									</a>
-								</Link>
-							</div>
-							<div className='coins-image'>
-								<Image
-									src={getImgixUrl({
-										url:
-											PURCHASE_AND_GIFT_CREDITS_IMAGES.HEADOUT_COINS,
-									})}
-								/>
-							</div>
-						</div>
-					</div>
-				</Conditional>
+
 				<div className='credits-subsection'>
 					<div className='credits-info-title'>
 						<LH2>

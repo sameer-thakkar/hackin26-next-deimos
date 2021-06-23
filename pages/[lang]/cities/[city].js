@@ -10,6 +10,7 @@ import {
 	RECENTLY_VIEWED_ENTITIES,
 	SORT_TYPE,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
@@ -48,14 +49,21 @@ import { banners } from 'Reducers/banner';
 import { productList } from 'Reducers/productList';
 import { productStore, similarProductStore } from 'Reducers/product';
 import { injectReducers, withReducers } from 'Store/injectReducers';
-import { strings } from 'Constants/strings';
+
 
 /* Components/Containers */
-const CitiesFeedPageDesktop = dynamic(() =>
-	import('Containers/desktop/citiesFeedPageV2'),
+import PageLoader from 'Components/common/pageLoader';
+const CitiesFeedPageDesktop = dynamic(
+	() => import('Containers/desktop/citiesFeedPageV2'),
+	{
+		loading: () => <PageLoader />,
+	},
 );
 const CitiesFeedPageMobile = dynamic(() =>
 	import('Containers/mobile/citiesFeedPage'),
+	{
+		loading: () => <PageLoader />,
+	},
 );
 
 const CityPage = props => {

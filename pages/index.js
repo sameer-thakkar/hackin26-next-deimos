@@ -1,9 +1,20 @@
 /* Node Dependencies */
 import React from 'react';
 import dynamic from 'next/dynamic';
+
 /* Components/Containers */
-const HomePageDesktop = dynamic(() => import('Containers/desktop/homePage'));
-const HomePageMobile = dynamic(() => import('Containers/mobile/homePage'));
+const HomePageDesktop = dynamic(
+	() => import('Containers/desktop/homePage'),
+	{
+		loading: () => <PageLoader />,
+	},);
+const HomePageMobile = dynamic(
+	() => import('Containers/mobile/homePage'),
+	{
+		loading: () => <PageLoader />,
+	},);
+import PageLoader from 'Components/common/pageLoader';
+
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -25,10 +36,11 @@ import {
 	getCurrentCityCode,
 } from 'Utils/stateUtils';
 import { redirectTo } from 'Utils/redirectUtils';
+
 /* Redux Store/Thunks */
 import { fetchCities } from 'Thunks/city';
 import { fetchSuperCategoriesAll } from 'Thunks/category';
-import { fetchProductList, fetchProductListByTag } from 'Thunks/productList';
+import { fetchProductListByTag } from 'Thunks/productList';
 import { fetchBanners } from 'Thunks/banner';
 import { banners } from 'Reducers/banner';
 import { productList } from 'Reducers/productList';
@@ -43,7 +55,6 @@ import {
 	BANNERS_PLATFORM,
 	GLOBAL_CITY_CODE,
 	GLOBAL_HEADOUT_PICKS_TAG,
-	SORT_TYPE,
 } from 'Constants/constants';
 
 const HomePage = props => {
