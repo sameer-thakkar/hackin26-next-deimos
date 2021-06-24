@@ -9,8 +9,6 @@ export const resolveBucket = (experiment, cookies) => {
 	if (!sandboxId) {
 		error('null sandbox id', cookies, experiment.experimentName);
 	}
-	// eslint-disable-next-line no-console
-	console.log('HSID', sandboxId, experiment.experimentName);
 	const uniqueId = sandboxId ? new UniqueId(sandboxId) : null;
 	return experiment.getBucket(uniqueId);
 };

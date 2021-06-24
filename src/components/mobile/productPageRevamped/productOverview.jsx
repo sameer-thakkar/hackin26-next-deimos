@@ -48,7 +48,7 @@ const CVRBoosters = styled.p`
 	}
 `;
 
-const ProductOverview = ({ product, cookies, showFlexiCancellation }) => {
+const ProductOverview = ({ product, cookies }) => {
 	const {
 		reviewsDetails,
 		name,
@@ -103,11 +103,7 @@ const ProductOverview = ({ product, cookies, showFlexiCancellation }) => {
 					{`${peopleWatching} ${strings.CVRB.PEOPLE_WATCHING}`}
 				</CVRBoosters>
 			) : null}
-			<ProductPageDescriptors
-				product={product}
-				cookies={cookies}
-				showFlexiCancellation={showFlexiCancellation}
-			/>
+			<ProductPageDescriptors product={product} cookies={cookies} />
 		</>
 	);
 };

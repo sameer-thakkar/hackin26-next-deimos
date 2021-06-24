@@ -1984,10 +1984,4 @@ export const DE = {
 		IDEAL_CHECKOUT: 'iDEAL',
 	},
 	BROWSE_BY_CATEGORIES: 'Kategorien durchstöbern',
-
-	FLEXI_CANCELLATION: {
-		STRICT_CANCELLATION_HEADING: 'Strenge Stornierungsbedingungen',
-		STRICT_CANCELLATION_TEXT:
-			'Diese Tickets können nicht storniert, geändert oder erstattet werden.',
-	},
 };

@@ -19,20 +19,15 @@ import {
 	getInventoryMap,
 	getPricing,
 	getProduct,
-	getSandboxID,
 	getSelectedDate,
 } from 'Utils/stateUtils';
-import {
-	getCancellationTextFromHTML,
-	showFlexiCancellationIfExists,
-} from 'Utils/productUtils';
 import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';
 import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
 import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
 
 import { RightArrowSvgThicker } from 'Assets/svg/productPage';
-import { COOKIE, PAGE_TYPE } from 'Constants/constants';
+import { PAGE_TYPE } from 'Constants/constants';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -211,12 +206,7 @@ const MonthScrollDir = { LEFT: -1, RIGHT: +1 };
 
 class BookingCalendarPopup extends DatePickerBigBase {
 	componentDidMount() {
-		const {
-			inventoryMap,
-			shouldScrollIntoView,
-			product,
-			hsidCookie,
-		} = this.props;
+		const { inventoryMap, shouldScrollIntoView } = this.props;
 
 		if (inventoryMap) {
 			this.computeMonthDateMap();
@@ -227,11 +217,6 @@ class BookingCalendarPopup extends DatePickerBigBase {
 				// elem.scrollIntoView({ behavior: 'smooth', block: 'center' });
 			});
 		}
-		// Flexi cancellation experiment
-		this.showFlexiCancellation = showFlexiCancellationIfExists(
-			product,
-			hsidCookie,
-		);
 	}
 
 	componentDidUpdate(prevProps) {
@@ -497,14 +482,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 
 	getValidityStrip = () => {
 		const { product, currentPage } = this.props;
-		const { validity: validityFromProduct } = product;
-
-		const { cancellation } = product;
-
-		const validity = this.showFlexiCancellation
-			? getCancellationTextFromHTML(cancellation)
-			: validityFromProduct;
-
+		const { validity } = product;
 		if (validity && currentPage !== PAGE_TYPE.BOOKING)
 			return <ValidityStrip validity={validity} />;
 	};
@@ -562,7 +540,6 @@ const mapStateToProps = (state, ownProps) => {
 		selectedDate: getSelectedDate(state, id),
 		currentPage: getCurrentPage(state),
 		product: getProduct(state, id),
-		hsidCookie: fromJS({ [COOKIE.SANDBOX_ID]: getSandboxID(state) }),
 	};
 };
 

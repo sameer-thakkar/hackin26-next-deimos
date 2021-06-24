@@ -1,5 +1,4 @@
 import React from 'react';
-import cookie from 'nookies';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
@@ -8,7 +7,6 @@ import {
 	getBooking,
 	getPricing,
 	getProduct,
-	getSandboxID,
 	isDiscountedFutureProductType,
 	isSingleVariantDiscountedFuture,
 } from 'Utils/stateUtils';
@@ -42,7 +40,6 @@ import {
 	BOOKING_FLOW_SUBSTAGE,
 	INFORMATION_BANNER_TYPE,
 	VARIANT_FLOW_TYPE,
-	COOKIE,
 } from 'Constants/constants';
 import InformationalBanner from 'Components/common/informationalBanner';
 import Conditional from 'Components/common/conditional';
@@ -53,13 +50,6 @@ import colors from 'Static/typography/colors';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 import SelectionAndCheckoutFaqs from 'Components/common/selectionAndCheckoutFaqs';
 import JumpToSectionLink from 'Components/common/jumpToSectionLink';
-
-import {
-	getCancellationIfFlexiCancellationProduct,
-	getCancellationTextFromHTML,
-	showFlexiCancellationIfExists,
-} from 'Utils/productUtils';
-import { fromJS } from 'immutable';
 import { selectPageEvents } from 'Utils/bookingUtils';
 
 const ValidityContainer = styled.div`
@@ -95,31 +85,12 @@ class SelectScreen extends React.Component {
 	};
 
 	componentDidMount() {
-		const {
-			id,
-			onMountDispatch,
-			hsidCookie,
-			pricing,
-			product,
-			router,
-		} = this.props;
+		const { id, onMountDispatch, pricing, product, router } = this.props;
 		onMountDispatch(id);
 
 		const {
 			listingPrice: { finalPrice, currencyCode },
 		} = product;
-
-		// Flexi cancellation experiment
-		const updatedHsid =
-			hsidCookie.get(COOKIE.SANDBOX_ID) ||
-			cookie.get()[COOKIE.SANDBOX_ID];
-
-		this.showFlexiCancellation = showFlexiCancellationIfExists(
-			product,
-			fromJS({
-				[COOKIE.SANDBOX_ID]: updatedHsid,
-			}),
-		);
 
 		const flowType = getAnalyticsFlowType(pricing);
 
@@ -132,28 +103,11 @@ class SelectScreen extends React.Component {
 	}
 
 	componentDidUpdate(prevProps) {
-		const { selectedTourId, pricing, hsidCookie, product } = this.props;
+		const { selectedTourId, pricing } = this.props;
 		if (!pricing) return;
 		const { inventoryStructure } = pricing;
 		if (!selectedTourId && isSingleVariantProduct(inventoryStructure)) {
 			this.setDefaultVariant();
-		}
-
-		// Flexi cancellation experiment
-		const updatedHsid =
-			hsidCookie.get(COOKIE.SANDBOX_ID) ||
-			cookie.get()[COOKIE.SANDBOX_ID];
-
-		if (
-			prevProps.hsidCookie.get(COOKIE.SANDBOX_ID) !== updatedHsid &&
-			this.showFlexiCancellation === undefined
-		) {
-			this.showFlexiCancellation = showFlexiCancellationIfExists(
-				product,
-				fromJS({
-					[COOKIE.SANDBOX_ID]: updatedHsid,
-				}),
-			);
 		}
 	}
 
@@ -298,10 +252,7 @@ class SelectScreen extends React.Component {
 		} = this.props;
 		if (!pricing) return <PageLoader />;
 
-		const {
-			cancellation: cancellationFromProduct,
-			validity: validityFromProduct,
-		} = product;
+		const { cancellation, validity } = product;
 		const confirmationType = getConfirmationType(id, product);
 
 		const {
@@ -314,16 +265,6 @@ class SelectScreen extends React.Component {
 		const isSingleDateProduct = isSingleDateProductFromBookingFlowUtils(
 			inventoryStructure,
 		);
-
-		const validity = this.showFlexiCancellation
-			? getCancellationTextFromHTML(cancellationFromProduct)
-			: validityFromProduct;
-
-		const cancellation =
-			getCancellationIfFlexiCancellationProduct(
-				this.showFlexiCancellation,
-				true,
-			) ?? cancellationFromProduct;
 
 		return (
 			<div className='select-screen-page-wrapper m-b-50'>
@@ -420,8 +361,6 @@ const mapStateToProps = (state, ownProps) => {
 		state,
 		id,
 	);
-	const hsidCookie = fromJS({ [COOKIE.SANDBOX_ID]: getSandboxID(state) });
-
 	return {
 		id,
 		params: ownProps.router.query,
@@ -438,7 +377,6 @@ const mapStateToProps = (state, ownProps) => {
 		selectedTime,
 		isDiscountedFutureProduct: isDiscountedFutureProductType(state),
 		isSingleVariantDiscountedFuture: isSingleVariantDiscountedFuture(state),
-		hsidCookie,
 	};
 };
 

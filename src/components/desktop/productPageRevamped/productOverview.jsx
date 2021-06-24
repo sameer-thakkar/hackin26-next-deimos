@@ -33,12 +33,7 @@ const ProductName = styled.h1`
 	color: ${colors.GREY['44']};
 `;
 
-const ProductOverview = ({
-	product,
-	disableTranslate,
-	cookies,
-	showFlexiCancellation,
-}) => {
+const ProductOverview = ({ product, disableTranslate, cookies }) => {
 	const { id, name, reviewsDetails, allTags } = product;
 
 	const className = disableTranslate ? 'notranslate' : '';
@@ -58,11 +53,7 @@ const ProductOverview = ({
 					avgRating={averageRating}
 				/>
 			) : null}
-			<ProductPageDescriptors
-				product={product}
-				cookies={cookies}
-				showFlexiCancellation={showFlexiCancellation}
-			/>
+			<ProductPageDescriptors product={product} cookies={cookies} />
 			<WishlistModal />
 		</ProductOverviewWrapper>
 	);
@@ -71,7 +62,6 @@ const ProductOverview = ({
 ProductOverview.propTypes = {
 	product: PropTypes.object.isRequired,
 	disableTranslate: PropTypes.bool.isRequired,
-	showFlexiCancellation: PropTypes.bool,
 };
 
 export default ProductOverview;

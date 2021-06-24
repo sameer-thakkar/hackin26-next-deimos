@@ -2136,10 +2136,4 @@ export const EN = {
 		CARD: 'Credit or Debit Card',
 		IDEAL_CHECKOUT: 'iDEAL',
 	},
-
-	FLEXI_CANCELLATION: {
-		STRICT_CANCELLATION_HEADING: 'Strict Cancellation Policy ',
-		STRICT_CANCELLATION_TEXT:
-			'These tickets cannot be canceled, amended or rescheduled.',
-	},
 };

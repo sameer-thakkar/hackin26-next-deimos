@@ -1,5 +1,5 @@
 import React from 'react';
-import cookie from 'nookies';
+import withCookies from 'HOC/withCookies';
 import { withRouter } from 'next/router';
 import exitIntentDetector from 'ouibounce';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
@@ -64,11 +64,6 @@ import {
 	getMinAgeForTickets,
 } from 'Utils/bookingFlowUtils';
 import SelectionAndCheckoutFaqs from 'Components/common/selectionAndCheckoutFaqs';
-import {
-	getCancellationIfFlexiCancellationProduct,
-	showFlexiCancellationIfExists,
-} from 'Utils/productUtils';
-import { fromJS } from 'immutable';
 
 class CheckoutScreen extends ProductMainCheckoutBase {
 	onBookNowClick = () => {
@@ -115,28 +110,13 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const {
 			booking,
 			pricing,
-			product,
 			user,
-			hsidCookie,
 			cookies,
 			fetchUserDetails,
 			onFetchSeatmapBreakup,
 			onFetchBreakup,
 		} = this.props;
 		const { id } = booking;
-
-		// Flexi cancellation experiment
-		const updatedHsid =
-			hsidCookie.get(COOKIE.SANDBOX_ID) ||
-			cookie.get()[COOKIE.SANDBOX_ID];
-
-		this.showFlexiCancellation = showFlexiCancellationIfExists(
-			product,
-			fromJS({
-				[COOKIE.SANDBOX_ID]: updatedHsid,
-			}),
-		);
-
 		this.setState({ isExitIntentPopupOpen: false });
 		const isSeatmap = this.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 		isSeatmap
@@ -154,8 +134,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			onFetchBreakup,
 			pricing,
 			paymentMethodsInfo,
-			hsidCookie,
-			product,
 		} = this.props;
 		const { checkoutStarted, paymentMethod } = this.state;
 		const { selectionMap, groupSize, id } = booking;
@@ -185,24 +163,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			groupSize !== prevBooking.get('groupSize')
 		) {
 			onFetchBreakup({ id, booking, pricing });
-		}
-
-		// Flexi cancellation experiment
-		const updatedHsid =
-			hsidCookie.get(COOKIE.SANDBOX_ID) ||
-			cookie.get()[COOKIE.SANDBOX_ID];
-
-		if (
-			(prevProps.hsidCookie.get(COOKIE.SANDBOX_ID) !== updatedHsid &&
-				this.showFlexiCancellation === undefined) ||
-			this.showFlexiCancellation === undefined
-		) {
-			this.showFlexiCancellation = showFlexiCancellationIfExists(
-				product,
-				fromJS({
-					[COOKIE.SANDBOX_ID]: updatedHsid,
-				}),
-			);
 		}
 	}
 
@@ -689,10 +649,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				year,
 			);
 		}
-		detailedCancellationPolicy =
-			getCancellationIfFlexiCancellationProduct(
-				this.showFlexiCancellation,
-			) ?? detailedCancellationPolicy;
 
 		const experienceDuration = getExperienceDurationInHrs(
 			selectedTourId,
@@ -719,19 +675,15 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					>
 						<ContainerItem width='2/3'>
 							<Container direction='col' tailwind='w-full'>
-								{this.showFlexiCancellation === undefined ||
-								this.showFlexiCancellation ? (
-									<CheckoutInformationalBanner
-										selectedVariantCancellationPolicy={
-											selectedVariantCancellationPolicy
-										}
-										type={getCheckoutInfoBannerType({
-											productTags,
-										})}
-										booking={booking}
-									/>
-								) : null}
-
+								<CheckoutInformationalBanner
+									selectedVariantCancellationPolicy={
+										selectedVariantCancellationPolicy
+									}
+									type={getCheckoutInfoBannerType({
+										productTags,
+									})}
+									booking={booking}
+								/>
 								{this.getCheckoutSection(childrenProps)}
 							</Container>
 						</ContainerItem>
@@ -783,4 +735,4 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	}
 }
 
-export default withRouter(CheckoutScreen);
+export default withCookies(withRouter(CheckoutScreen));

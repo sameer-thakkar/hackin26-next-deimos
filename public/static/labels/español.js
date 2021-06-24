@@ -2010,10 +2010,4 @@ export const ES = {
 		CARD: 'Tarjeta de crédito o débito',
 		IDEAL_CHECKOUT: 'iDEAL',
 	},
-
-	FLEXI_CANCELLATION: {
-		STRICT_CANCELLATION_HEADING: 'Política de Cancelación Estricta',
-		STRICT_CANCELLATION_TEXT:
-			'Estas entradas no pueden ser canceladas, reprogramadas, ni reembolsadas.',
-	},
 };

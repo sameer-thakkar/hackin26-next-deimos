@@ -46,11 +46,6 @@ import {
 } from 'Utils/bookingFlowUtils';
 import Conditional from 'Components/common/conditional';
 import SelectionAndCheckoutFaqs from 'Components/common/selectionAndCheckoutFaqs';
-import {
-	getCancellationIfFlexiCancellationProduct,
-	showFlexiCancellationIfExists,
-} from 'Utils/productUtils';
-import { fromJS } from 'immutable';
 
 class ProductMainCheckout extends ProductMainCheckoutBase {
 	static propTypes = {
@@ -99,29 +94,16 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		const {
 			booking,
 			pricing,
-			product,
+			cookies,
 			user,
-			cookies: cookiesFromProps,
 			onFetchBreakup,
 			fetchUserDetails,
 		} = this.props;
 		const { id } = booking;
 
-		// Flexi cancellation experiment
-		const updatedHsid =
-			cookiesFromProps.get(COOKIE.SANDBOX_ID) ||
-			cookie.get()[COOKIE.SANDBOX_ID];
-
-		this.showFlexiCancellation = showFlexiCancellationIfExists(
-			product,
-			fromJS({
-				[COOKIE.SANDBOX_ID]: updatedHsid,
-			}),
-		);
-
 		onFetchBreakup({ id, booking, pricing });
 		if (!user) {
-			fetchUserDetails({ cookiesFromProps });
+			fetchUserDetails({ cookies });
 		}
 		window.addEventListener('resize', this.handleResize);
 
@@ -138,8 +120,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			paymentCard,
 			paymentMethodsInfo,
 			customPaymentFieldValues,
-			cookies: cookiesFromProps,
-			product,
 		} = this.props;
 		const {
 			isBookingDetailsError,
@@ -201,23 +181,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			{ newWidth: windowWidth, newHeight: windowHeight },
 			prevState.isKeyBoardOpen,
 		);
-
-		// Flexi cancellation experiment
-		const updatedHsid =
-			cookiesFromProps.get(COOKIE.SANDBOX_ID) ||
-			cookie.get()[COOKIE.SANDBOX_ID];
-
-		if (
-			prevProps.cookies.get(COOKIE.SANDBOX_ID) !== updatedHsid &&
-			this.showFlexiCancellation === undefined
-		) {
-			this.showFlexiCancellation = showFlexiCancellationIfExists(
-				product,
-				fromJS({
-					[COOKIE.SANDBOX_ID]: updatedHsid,
-				}),
-			);
-		}
 	}
 
 	handleResize = () => {
@@ -403,11 +366,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			);
 		}
 
-		detailedCancellationPolicy =
-			getCancellationIfFlexiCancellationProduct(
-				this.showFlexiCancellation,
-			) ?? detailedCancellationPolicy;
-
 		const experienceDuration = getExperienceDurationInHrs(
 			selectedTourId,
 			pricing,
@@ -419,16 +377,13 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				}`}
 			>
 				<div className='checkout-page-container'>
-					{this.showFlexiCancellation === undefined ||
-					this.showFlexiCancellation ? (
-						<CheckoutInformationalBanner
-							selectedVariantCancellationPolicy={
-								selectedVariantCancellationPolicy
-							}
-							booking={booking}
-							type={getCheckoutInfoBannerType({ productTags })}
-						/>
-					) : null}
+					<CheckoutInformationalBanner
+						selectedVariantCancellationPolicy={
+							selectedVariantCancellationPolicy
+						}
+						booking={booking}
+						type={getCheckoutInfoBannerType({ productTags })}
+					/>
 					<BookingSummaryCard
 						onPromoCodeApply={this.handlePromoCodeApply}
 						onPromoCodeInputChange={onPromoCodeInputChange}

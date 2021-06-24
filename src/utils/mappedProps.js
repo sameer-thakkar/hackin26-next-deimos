@@ -1,4 +1,4 @@
-import { fromJS, List } from 'immutable';
+import { List } from 'immutable';
 import {
 	applyPromoCode,
 	resetBookingStore,
@@ -42,7 +42,6 @@ import {
 	getPricing,
 	getProduct,
 	getProductTags,
-	getSandboxID,
 	getSelectedSeatsValidationDetails,
 	getTicket,
 	getUser,
@@ -58,7 +57,6 @@ import {
 	isSelfCreditProduct as isSelfCreditProductfromProductUtils,
 } from './productUtils';
 import {
-	COOKIE,
 	HEADOUT_SUPPORT_LINE,
 	PAGE_TYPE,
 	SORT_TYPE,
@@ -288,7 +286,6 @@ export const mapStateToProps = (state, ownProps) => {
 	const customPaymentFieldValues = getCustomPaymentFieldValues(state);
 	const seatSVG = state.getIn(['seatSVGs', String(id), 'svg']);
 	const user = getUser(state);
-	const hsidCookie = fromJS({ [COOKIE.SANDBOX_ID]: getSandboxID(state) });
 	const currencies = state.get('currencies');
 	const currencyCode =
 		getCurrentCurrency(state) ||
@@ -338,7 +335,6 @@ export const mapStateToProps = (state, ownProps) => {
 		isSelfCreditProduct,
 		isGiftCreditProduct,
 		hasAssociatedPaymentGateway,
-		hsidCookie,
 		currentCity,
 		currentCityCode,
 		citiesMap,

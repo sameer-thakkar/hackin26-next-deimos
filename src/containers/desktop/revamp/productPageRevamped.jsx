@@ -1,8 +1,7 @@
 /* Node Dependencies */
 import React from 'react';
-import cookie from 'nookies';
 import styled from 'styled-components';
-import { fromJS, List } from 'immutable';
+import { List } from 'immutable';
 import { withRouter } from 'next/router';
 
 /* Components/Containers */
@@ -38,12 +37,10 @@ import {
 } from 'Utils/analytics';
 import {
 	getAddressAsString,
-	getCancellationIfFlexiCancellationProduct,
 	getPrimaryCategoryId,
 	getPrimaryCategoryName,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 	isSafetyDetailsExists,
-	showFlexiCancellationIfExists,
 } from 'Utils/productUtils';
 import { sendAlertData } from 'Utils/subscriptionUtils';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
@@ -134,8 +131,6 @@ class ProductPageElements extends ProductPageBase {
 			topReviews,
 			router,
 			onOpenSafetyDetailsModal,
-			cookies: cookiesFromProps,
-			isAmp,
 		} = this.props;
 		if (product && topReviews) {
 			this.preCalculate(this.props);
@@ -146,48 +141,14 @@ class ProductPageElements extends ProductPageBase {
 		if (safeModalActive) {
 			onOpenSafetyDetailsModal();
 		}
-		if (!isAmp) {
-			const updatedHsid =
-				cookiesFromProps.get(COOKIE.SANDBOX_ID) ||
-				cookie.get()[COOKIE.SANDBOX_ID];
-
-			this.showFlexiCancellation = showFlexiCancellationIfExists(
-				product,
-				fromJS({
-					[COOKIE.SANDBOX_ID]: updatedHsid,
-				}),
-			);
-		}
-
 		this.sendAnalyticsEvents();
 	}
 
 	componentDidUpdate(prevProps, prevState) {
-		const {
-			product,
-			topReviews,
-			isAmp,
-			cookies: cookiesFromProps,
-		} = this.props;
+		const { product, topReviews } = this.props;
 		super.componentDidUpdate(prevProps, prevState);
 		if (product && topReviews) {
 			this.preCalculate(this.props);
-		}
-		const updatedHsid =
-			cookiesFromProps.get(COOKIE.SANDBOX_ID) ||
-			cookie.get()[COOKIE.SANDBOX_ID];
-
-		if (
-			prevProps.cookies.get(COOKIE.SANDBOX_ID) !== updatedHsid &&
-			!isAmp &&
-			this.showFlexiCancellation === undefined
-		) {
-			this.showFlexiCancellation = showFlexiCancellationIfExists(
-				product,
-				fromJS({
-					[COOKIE.SANDBOX_ID]: updatedHsid,
-				}),
-			);
 		}
 	}
 
@@ -267,7 +228,7 @@ class ProductPageElements extends ProductPageBase {
 			shortSummary,
 			highlights,
 			faq,
-			cancellation: cancellationPolicy,
+			cancellation,
 			adhoc,
 			ticketDeliveryInfo: ticketInfo,
 			inclusions,
@@ -319,11 +280,6 @@ class ProductPageElements extends ProductPageBase {
 				.toJS(),
 		);
 
-		const cancellation =
-			getCancellationIfFlexiCancellationProduct(
-				this.showFlexiCancellation,
-			) ?? cancellationPolicy;
-
 		return (
 			<div>
 				<HelmetUtilities {...helmetFunctions} />
@@ -340,17 +296,12 @@ class ProductPageElements extends ProductPageBase {
 								>
 									<SafeFlag shadow isProductPage />
 									<FloatingRibbon string={strings.ONLINE} />
-
-									{/* Flexi cancellation experiment */}
-									{this.showFlexiCancellation !== undefined &&
-									!this.showFlexiCancellation ? null : (
-										<FreeCancellationRibbon
-											isProductPage
-											hasFreeCancellation={
-												hasFreeCancellation
-											}
-										/>
-									)}
+									<FreeCancellationRibbon
+										isProductPage
+										hasFreeCancellation={
+											hasFreeCancellation
+										}
+									/>
 								</RenderOneOf>
 							</Conditional>
 
@@ -359,9 +310,6 @@ class ProductPageElements extends ProductPageBase {
 								product={product}
 								disableTranslate={disableTranslate}
 								cookies={cookies}
-								showFlexiCancellation={
-									this.showFlexiCancellation
-								}
 							/>
 							<Conditional if={isSafetyDetailsExists(allTags)}>
 								<MarginTopWrapper>
@@ -428,7 +376,6 @@ class ProductPageElements extends ProductPageBase {
 									) : null}
 								</>
 							) : null}
-							{/* flexi cancellation experiment here */}
 							{cancellation ? (
 								<AccordionContentSection
 									htmlContent={cancellation}
