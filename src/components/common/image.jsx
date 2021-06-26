@@ -79,9 +79,6 @@ class Image extends React.PureComponent {
 			!isServer() &&
 			isDevelopmentEnvironment()
 		) {
-			// Removing the _owner line since it's not stable and has broken in recent version.
-			// const parentCompName = this._reactInternalInstance._currentElement._owner._instance.__proto__.constructor.name; // eslint-disable-line
-			// LogUtils.warn('Image needs to have an alt text(`alt` prop) or role="presentation".', parentCompName);
 			warn(
 				'Image needs to have an alt text(`alt` prop) or role="presentation".',
 			);

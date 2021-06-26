@@ -10,7 +10,8 @@ import { strings } from 'Constants/strings';
 import SelectionDropdown from 'Components/desktop/selectionDropdown';
 import AcceptedPaymentMethods from 'Components/common/acceptedPaymentMethods';
 import Conditional from 'Components/common/conditional';
-import { PAYMENT_METHOD_ICONS } from 'Constants/constants';
+import { PAYMENT_METHOD_ICONS, TYPE_LABELS } from 'Constants/constants';
+import colors from 'Static/typography/colors';
 
 const PaymentMethodSelection = ({
 	selectedPaymentMethod,
@@ -55,7 +56,11 @@ const PaymentMethodSelection = ({
 	}
 	return (
 		<Container direction='col' tailwind='mt-4'>
-			<Text size='2' color='davy-grey'>
+			<Text
+				color={colors.GREY['44']}
+				typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
+				className='block'
+			>
 				{strings.CHECKOUT_PAGE.SELECT_PAYMENT_OPTION}
 			</Text>
 			<Container tailwind='mt-2'>

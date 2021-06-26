@@ -16,7 +16,7 @@ const RatingWrapper = styled.div`
 	align-items: flex-start;
 
 	.product-rating-value {
-		font-family: ${fonts.HALYARD_TEXT};
+		font-family: ${fonts.HALYARD.TEXT};
 		font-weight: 500;
 		font-size: 1.5rem;
 

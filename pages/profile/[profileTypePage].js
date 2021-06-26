@@ -18,10 +18,10 @@ import {
 } from 'Utils/urlUtils';
 /* Redux Store/Thunks */
 import { fetchUserDetails } from 'Thunks/user';
-import { fetchOrderStatus } from 'Thunks/order';
+import { fetchOrderList } from 'Thunks/order';
 import { changePage } from 'Actions/page';
 import { userStore } from 'Reducers/user';
-import { orderStatus } from 'Reducers/orderStatus';
+import { orderDetails, orderList } from 'Reducers/order';
 import { productList } from 'Reducers/productList';
 import { wishlistStore } from 'Reducers/wishlist';
 import { productStore } from 'Reducers/product';
@@ -56,7 +56,7 @@ ProfileTypePageElements.getInitialProps = async ctx => {
 		'Hand-picked experiences that you can browse & book on Headout in  New York, Las Vegas, San Francisco, Los Angeles, Dubai, Abu Dhabi, London, Orlando, Hawaii, Paris, Rome, Amsterdam, Barcelona, Madrid,. ✔ Best Price Guaranteed  ✔ No hidden fees/taxes ✔ Last-minute deals ✔ User reviews ✔ Hassle-free booking process ✔ 24x7 Customer Support';
 	const getCanonicalUrl = () => `${getBaseUrl()}/booking`;
 	const isNoIndex = () => true;
-	await store.dispatch(fetchOrderStatus());
+	await store.dispatch(fetchOrderList());
 	if (PlatformUtils.isDesktop()) {
 		await store.dispatch(
 			fetchUserDetails({ req, cookies: fromJS(cookies) }),
@@ -82,7 +82,8 @@ ProfileTypePageElements.getInitialProps = async ctx => {
 
 const reducers = {
 	userStore,
-	orderStatus,
+	orderList,
+	orderDetails,
 	productStore,
 	productList,
 	wishlistStore,

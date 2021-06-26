@@ -1,17 +1,16 @@
 import { Record } from 'immutable';
 
-class TicketDetails extends Record({
-	ticketDeliveryType: null,
-	url: null,
-	isFetching: null,
-}) {
+class TicketDetails extends Record(
+	{
+		bookingId: null,
+		ticketDeliveryType: null,
+		url: null,
+	},
+	'TicketDetails',
+) {
+	public bookingId: number;
 	public ticketDeliveryType: TicketDeliveryType;
 	public url: string;
-	public isFetching: boolean;
-
-	constructor(props) {
-		super(props);
-	}
 }
 
 enum TicketDeliveryType {

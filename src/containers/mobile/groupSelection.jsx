@@ -4,21 +4,20 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import { Map } from 'immutable';
 import withCookies from 'HOC/withCookies';
-import { BOOKING_FLOW_TYPE, VARIANT_FLOW_TYPE } from 'Constants/constants';
+import { BOOKING_FLOW_TYPE, TOUR_FLOW_TYPE } from 'Constants/constants';
 import { setBookingPeople } from 'Actions/booking';
 import { getPriceProfile, getSelectedInventory } from 'Utils/bookingUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { formatPrice } from 'Utils/gen';
-import {
-	hasSeatingChart,
-	isSingleVariantProduct,
-} from 'Utils/bookingFlowUtils';
+import { hasSeatingChart, isSingleTourProduct } from 'Utils/bookingFlowUtils';
 import { getMinMaxPax } from 'Utils/pricingUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { trackEvent } from 'Utils/analytics';
+import { strings } from 'Constants/strings';
 
-class GroupSelectionElements extends React.PureComponent {
+class GroupSelectionElements extends React.Component {
 	static propTypes = {
+		id: PropTypes.string.isRequired,
 		product: PropTypes.object.isRequired,
 		booking: PropTypes.object.isRequired,
 		pricing: PropTypes.object.isRequired,
@@ -35,15 +34,14 @@ class GroupSelectionElements extends React.PureComponent {
 		this.selectDefaultGroupSize();
 	}
 
-	onDropdownSelect = i => {
+	onGroupSelection = i => {
 		const {
+			id,
 			finalProfileGroups,
 			onPeopleChange,
-			product,
 			pricing,
 			booking: { selectionMap },
 		} = this.props;
-		const { id } = product;
 		this.setState({ selectedIndex: i });
 		const { people } = finalProfileGroups.get(i);
 		this.sendAnalyticsEvent(people);
@@ -58,7 +56,9 @@ class GroupSelectionElements extends React.PureComponent {
 		const { inventory, pricing, cookies, finalProfileGroups } = this.props;
 		const { minPax, maxPax } = getMinMaxPax(inventory, pricing, cookies);
 		return finalProfileGroups.filter(
-			({ people }) => people >= minPax && people <= maxPax,
+			group =>
+				group?.get('people') >= minPax &&
+				group?.get('people') <= maxPax,
 		);
 	};
 
@@ -66,28 +66,27 @@ class GroupSelectionElements extends React.PureComponent {
 		const { booking, pricing } = this.props;
 		const { inventoryStructure } = pricing;
 		const { id, selectedDate, selectedTime, selectedTourId } = booking;
-		const isMultiVariant = !isSingleVariantProduct(inventoryStructure);
-		const variantFlowType = isMultiVariant
-			? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
-			: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW;
-		// Analytics Mobile Events # Pax Selected: VARIANT FLOW
+		const isMultiTour = !isSingleTourProduct(inventoryStructure);
+		const tourFlowType = isMultiTour
+			? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
+			: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW;
 		trackEvent({
 			eventName: 'Pax Selected',
 			'Tour Group ID': id,
 			date: selectedDate,
 			time: selectedTime,
-			variantId: selectedTourId,
+			tourId: selectedTourId,
 			paxSelected: { groupSize },
 			'Flow Type': hasSeatingChart(pricing)
 				? BOOKING_FLOW_TYPE.SVG
-				: variantFlowType,
+				: tourFlowType,
 		});
 	};
 
 	selectDefaultGroupSize = () => {
 		const validProfileGroups = this.getValidProfileGroups();
 		if (validProfileGroups.size) {
-			this.onDropdownSelect(0);
+			this.onGroupSelection(0);
 		}
 	};
 
@@ -95,6 +94,7 @@ class GroupSelectionElements extends React.PureComponent {
 		const { originalProfileGroups, currency, booking } = this.props;
 		const { groupSize } = booking;
 		const validProfileGroups = this.getValidProfileGroups();
+
 		return (
 			<div className='mobile-group-selection'>
 				{validProfileGroups.map((profile, i) => {
@@ -103,11 +103,12 @@ class GroupSelectionElements extends React.PureComponent {
 						i,
 					);
 					const formattedPrice = formatPrice(price, currency);
+
 					return (
 						<div
 							className='group-selection-item'
 							key={i}
-							onClick={() => this.onDropdownSelect(i)}
+							onClick={() => this.onGroupSelection(i)}
 						>
 							<div
 								className={`group-item-radio ${
@@ -130,8 +131,8 @@ class GroupSelectionElements extends React.PureComponent {
 						</div>
 					);
 				})}
-				<p className='group-selection-info'>
-					* Price displayed is total for the group
+				<p className='group-selection-info mt-2'>
+					* {strings.GROUP_PRICE_DISPLAYED}
 				</p>
 			</div>
 		);
@@ -177,11 +178,10 @@ const mapStateToProps = (state, ownProps) => {
 		currency: product.get('currency'),
 	};
 };
-const mapDispatchToProps = dispatch => ({
-	onPeopleChange({ id, pricing, people }) {
-		dispatch(setBookingPeople({ id, pricing, people }));
-	},
-});
+
+const mapDispatchToProps = {
+	onPeopleChange: setBookingPeople,
+};
 
 const GroupSelection = withRouter(
 	withCookies(

@@ -4,7 +4,7 @@ import { getHumanReadableTime, getLocalTimezoneSuffix } from 'Utils/dateUtils';
 import PriceInfo from '../common/priceInfo';
 import PriceInfoSeatMap from '../common/priceInfoSeatMap';
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
-import VariantSchedule from './variantSchedule';
+import TourSchedule from './tourSchedule';
 /* Comp */
 import LSpan from '../common/localizedTags/localizedSpan';
 /* Const */
@@ -20,7 +20,7 @@ class TimeListItem extends React.PureComponent {
 		singleTimeSlotMode: PropTypes.bool.isRequired,
 		priceTag: PropTypes.object.isRequired,
 		onDropDownItemSelect: PropTypes.func.isRequired,
-		isSingleVariant: PropTypes.bool.isRequired,
+		hasSingleTour: PropTypes.bool.isRequired,
 		isFlexi: PropTypes.bool.isRequired,
 		isSeatMap: PropTypes.bool,
 		tourObject: PropTypes.object,
@@ -37,11 +37,11 @@ class TimeListItem extends React.PureComponent {
 
 	/*  Todo: Himanshu
 	 *   this can be extracted into it's own component which takes in inventory and contains all the logic of when to show and when to not.
-	 *	The single variant if condition can be in this itself.
+	 *	The single tour if condition can be in this itself.
 	 * */
 	getRemainingSeatsText = () => {
-		const { isSingleVariant, inventory } = this.props;
-		if (isSingleVariant && !!inventory) {
+		const { hasSingleTour, inventory } = this.props;
+		if (hasSingleTour && !!inventory) {
 			const { availability, remaining } = inventory;
 			if (availability === 'LIMITED' && remaining < 10 && remaining > 0) {
 				return (
@@ -62,13 +62,13 @@ class TimeListItem extends React.PureComponent {
 		return null;
 	};
 
-	getBottomText = (singleTimeSlotMode, isSingleVariant, isFlexi) => {
-		if (singleTimeSlotMode && isSingleVariant && isFlexi) {
+	getBottomText = (singleTimeSlotMode, hasSingleTour, isFlexi) => {
+		if (singleTimeSlotMode && hasSingleTour && isFlexi) {
 			return null;
 		} else if (singleTimeSlotMode) {
 			return (
 				<LSpan className='single-time-slot'>
-					{strings.VPTLI_ONLY_AVAIL_GIVEN_TIME}
+					{strings.AVAILABLE_ONLY_ON_TIME}
 				</LSpan>
 			);
 		}
@@ -76,11 +76,11 @@ class TimeListItem extends React.PureComponent {
 	};
 
 	getPriceInfo = () => {
-		const { priceTag, isSingleVariant, isSeatMap } = this.props;
+		const { priceTag, hasSingleTour, isSeatMap } = this.props;
 		return !isSeatMap ? (
 			<PriceInfo
 				priceTag={priceTag}
-				isSingleVariant={isSingleVariant}
+				hasSingleTour={hasSingleTour}
 				showFrom={true}
 			/>
 		) : (
@@ -94,7 +94,7 @@ class TimeListItem extends React.PureComponent {
 			timeSlot,
 			singleTimeSlotMode,
 			priceTag,
-			isSingleVariant,
+			hasSingleTour,
 			isFlexi,
 			inventory,
 			tourObject,
@@ -128,9 +128,9 @@ class TimeListItem extends React.PureComponent {
 							</LSpan>
 						</Conditional>
 					</LSpan>
-					{/* Required for this case, 1675, for flexi case Variant Schedule comes from timeList render -> getSingleTimeSingleVariantTime */}
-					{inventory && isSingleVariant && !isFlexi && !isSeatMap ? (
-						<VariantSchedule
+					{/* Required for this case, 1675, for flexi case Tour Schedule comes from timeList render -> getSingleTimeSingleTourTime */}
+					{inventory && hasSingleTour && !isFlexi && !isSeatMap ? (
+						<TourSchedule
 							tour={tourObject}
 							inventory={inventory}
 							timezoneSuffix={localTimezoneSuffix}
@@ -140,7 +140,7 @@ class TimeListItem extends React.PureComponent {
 					{!isSeatMap
 						? this.getBottomText(
 								singleTimeSlotMode,
-								isSingleVariant,
+								hasSingleTour,
 								isFlexi,
 						  )
 						: null}

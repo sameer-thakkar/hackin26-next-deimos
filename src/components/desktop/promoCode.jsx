@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import withCookies from 'HOC/withCookies';
 import { formatPrice } from 'Utils/gen';
 import {
-	getBreakup,
+	getBreakupObject,
 	getCouponCashbackAmount,
 	getCouponError,
 	getDiscount,
@@ -29,6 +29,7 @@ import LoginWrapper from '../common/loginWrapper';
 import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { PromoSvg } from 'Assets/svg/desktop/checkoutPage';
+import { TYPE_LABELS } from 'Constants/constants';
 
 class PromoCode extends React.Component {
 	static propTypes = {
@@ -48,8 +49,8 @@ class PromoCode extends React.Component {
 		const { booking, onSetPromoCode, onPromoCodeApply } = this.props;
 		const { id, autoAppliedCoupon } = booking;
 		const { autoApplyAttempted } = this.state;
-		const breakup = getBreakup(booking);
-		if (breakup !== getBreakup(prevProps.booking)) {
+		const breakup = getBreakupObject(booking);
+		if (breakup !== getBreakupObject(prevProps.booking)) {
 			this.sendAnalyticsEvent();
 		}
 		if (
@@ -78,7 +79,7 @@ class PromoCode extends React.Component {
 	getPromoMessageArea() {
 		const { booking, product } = this.props;
 		const isApplied = getIsApplied(booking);
-		const breakup = getBreakup(booking);
+		const breakup = getBreakupObject(booking);
 		const couponError = getCouponError(breakup);
 		const discount = getDiscount(breakup);
 		const couponCashback = getCouponCashbackAmount(breakup);
@@ -141,7 +142,7 @@ class PromoCode extends React.Component {
 				</Text>
 			);
 		}
-		return <div style={{ height: 25 }} />;
+		return null;
 	}
 
 	clearPromoCode = () => {
@@ -157,7 +158,7 @@ class PromoCode extends React.Component {
 	sendAnalyticsEvent = () => {
 		const { booking, pricing } = this.props;
 		const { id } = booking;
-		const breakup = getBreakup(booking);
+		const breakup = getBreakupObject(booking);
 		const isApplied = getIsApplied(booking);
 		const couponError = getCouponError(breakup);
 		const promoCode = getPromoCode(booking);
@@ -191,7 +192,7 @@ class PromoCode extends React.Component {
 		if (isAffiliate(cookies)) {
 			return false;
 		}
-		const error = getCouponError(getBreakup(booking));
+		const error = getCouponError(getBreakupObject(booking));
 		if (!error) {
 			return false;
 		}
@@ -205,7 +206,7 @@ class PromoCode extends React.Component {
 		const { booking, onPromoCodeInputChange } = this.props;
 		const promoCode = getPromoCode(booking);
 		const isApplied = getIsApplied(booking);
-		const breakup = getBreakup(booking);
+		const breakup = getBreakupObject(booking);
 		const couponError = getCouponError(breakup);
 		return (
 			<Container direction='row' type='flex' tailwind='mt-3'>
@@ -216,6 +217,7 @@ class PromoCode extends React.Component {
 								size='full'
 								value={promoCode}
 								placeholder={strings.CPPC_ENTER_PROMO}
+								typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
 								handleChange={onPromoCodeInputChange}
 								maxLength='15'
 								handleReturnFun={this.onPromoCodeApply}
@@ -238,8 +240,8 @@ class PromoCode extends React.Component {
 							>
 								<Text
 									color='white'
-									weight='bold'
-									tailwind='leading-none'
+									className='block'
+									typeSetLabel={TYPE_LABELS.BUTTON_MEDIUM}
 								>
 									{strings.CPPC_APPLY}
 								</Text>
@@ -261,7 +263,10 @@ class PromoCode extends React.Component {
 					<PromoSvg className='w-2 h-2 mb-.25' />
 				</ContainerItem>
 				<ContainerItem tailwind='ml-1'>
-					<Text size='2' color='teal'>
+					<Text
+						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+						color='teal'
+					>
 						{strings.CPPC_HAVE_COUPON}
 					</Text>
 				</ContainerItem>
@@ -275,15 +280,11 @@ class PromoCode extends React.Component {
 
 	showErrorWithLogin = () => {
 		const { booking } = this.props;
-		const breakup = getBreakup(booking);
+		const breakup = getBreakupObject(booking);
 		const couponError = getCouponError(breakup);
 		const { user } = this.props;
 
-		const loginPromptSection = (
-			<React.Fragment>
-				<LoginWrapper user={user} />
-			</React.Fragment>
-		);
+		const loginPromptSection = <LoginWrapper user={user} />;
 
 		const cashBackHTML = (
 			<Text
@@ -309,7 +310,7 @@ class PromoCode extends React.Component {
 	render() {
 		const { booking } = this.props;
 		const promoCode = getPromoCode(booking);
-		const breakup = getBreakup(booking);
+		const breakup = getBreakupObject(booking);
 		const discount = getDiscount(breakup);
 		const showPromoInputBox =
 			discount || this.state.showPromoInput || promoCode;

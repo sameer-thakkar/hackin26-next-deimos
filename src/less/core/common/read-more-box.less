@@ -10,6 +10,7 @@
 		overflow: hidden;
 		.core-transition(max-height 2500ms ease-out);
 	}
+
 	.core-read-more-text {
 		font-size: 14px;
 		position: absolute;
@@ -20,9 +21,11 @@
 		cursor: pointer;
 		transform: translateY(-20px);
 		background: #ffffff;
+
 		&:hover {
 			text-decoration: underline;
 		}
+
 		&:before {
 			content: '';
 			.-core-gradient(
@@ -38,9 +41,11 @@
 			z-index: -1;
 		}
 	}
+
 	&.is-mobile {
 		.core-read-more-text {
 			text-align: right;
+
 			&:before {
 				left: 0;
 			}

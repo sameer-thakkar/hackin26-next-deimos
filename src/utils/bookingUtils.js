@@ -3,6 +3,7 @@ import {
 	BROADWAY_SHOWS_LISTS,
 	CUSTOM_DIMENSIONS_KEYS,
 	FIELD_ERROR,
+	FIELD_LEVEL,
 	FIELD_NAME,
 	GIFT_CARD_USER_FIELDS,
 	INVENTORY_TYPE,
@@ -12,10 +13,11 @@ import {
 } from 'Constants/constants';
 import {
 	getAvailableInventory,
+	getClientCurrency,
 	getInventoriesForTuple,
 	getMinPriceTag,
 	getTour,
-} from './pricingUtils';
+} from 'Utils/pricingUtils';
 import {
 	datetimeStrToTimezone,
 	format,
@@ -26,35 +28,64 @@ import {
 	getLocalTimezoneSuffix,
 	localDateTimetoJSDate,
 	localDateTimetoMomentDate,
-} from './dateUtils';
-import { capitalizeFirstLetter } from './stringUtils';
-import { isAffiliate, shouldAllowBooking } from './conciergeUtils';
-import { filterSeatMapBySlot } from './seatmapUtils';
+} from 'Utils/dateUtils';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
+import { isAffiliate, shouldAllowBooking } from 'Utils/conciergeUtils';
+import { filterSeatMapBySlot } from 'Utils/seatmapUtils';
 import AMBooking from 'Models/AMBooking/booking';
 import AMBookingDetails from 'Models/AMBooking/bookingDetails';
-import AMPaymentDetails from 'Models/AMBooking/paymentDetails';
 import AMPeopleProfile from 'Models/AMBooking/peopleProfile';
 import AMPersonProfile from 'Models/AMBooking/personProfile';
 import AMGroupProfile from 'Models/AMBooking/groupProfile';
 import TimeSlot from 'Models/timeSlot';
 import Availability from 'Models/availability';
-import { getBreakup, getPricePayable } from './breakupUtils';
-import { log } from './logUtils';
-import { getSmartLookUrl } from './smartLookUtils';
+import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
+import { log } from 'Utils/logUtils';
+import { getSmartLookUrl } from 'Utils/smartLookUtils';
 import { strings } from 'Constants/strings';
-import { isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils } from './productUtils';
-import { sendVariableToDataLayer, trackPageView } from './analytics';
+import { isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils } from 'Utils/productUtils';
+import VariantBookingBreakupDetails from 'Models/AMBooking/variantBookingBreakupDetails';
+import VariantBookingBreakupRequest from 'Models/AMBooking/variantBookingBreakupRequest';
+import {
+	getFirstAvailableTimeInTourDate,
+	isComboVariant,
+	isSeatmap,
+} from 'Utils/bookingFlowUtils';
+import PaymentDetails from 'Models/AMBooking/paymentDetails';
+import VariantBookingRequest from 'Models/AMBooking/variantBookingRequest';
+import BookingRequestDetails from 'Models/AMBooking/bookingRequestDetails';
+import CardDetails from 'Models/AMBooking/cardDetails';
+import { getSeatmapBookingDetails } from 'Utils/seatmapUtils';
+import { getAppliedPromoCode } from 'Utils/promoUtils';
+import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
 
 export const getTotalPassengersFromBooking = booking => {
 	const { selectionMap, groupSize } = booking;
 	return getCustomerCount({ selectionMap, groupSize });
 };
 
-export const getCustomerCount = ({ selectionMap, groupSize }) => {
-	return selectionMap && selectionMap.size !== 0
+export const getCustomerCount = ({ selectionMap, groupSize }) =>
+	selectionMap && selectionMap.size !== 0
 		? selectionMap.valueSeq().reduce((people, total) => total + people)
 		: groupSize;
-};
+
+export const getGuestList = ({ selectionMap, groupSize }) =>
+	selectionMap && selectionMap.size !== 0
+		? Object.entries(selectionMap.toJS())
+				.map(([paxType, paxSelection]) =>
+					Array.from(
+						{ length: paxSelection },
+						(_x, i) =>
+							`${
+								strings.CP_PERSON_TYPES[paxType]?.singular ||
+								capitalizeFirstLetter(paxType)
+							} ${i + 1}`,
+					),
+				)
+				.reduce((guestList, paxList) => guestList.concat(paxList), [])
+		: Array.from({ length: groupSize }, (_x, i) =>
+				strings.formatString(strings.GUEST_NUMBER, i + 1),
+		  );
 
 /**
  * @param name the user field or just the name of the user field as an object
@@ -131,9 +162,12 @@ export const getScheduleInfo = (booking, pricing) => {
 	return scheduleInfo;
 };
 
-export const getBookingId = bookingResponse => {
-	return bookingResponse.bookings[0].id;
-};
+export const getBookingId = (bookingResponse, tourId) =>
+	tourId
+		? bookingResponse.bookings.find(
+				booking => booking.tourId === Number(tourId),
+		  )?.id
+		: bookingResponse.bookings[0].id;
 
 export const getScheduleInfoList = (pricing, date) => {
 	const { tours } = pricing;
@@ -167,10 +201,13 @@ export const getSlotDescription = (booking, pricing, product) => {
 		? getLocalTimezoneSuffix()
 		: '';
 	const tour = getTour(pricing, tourId);
-	const { inventoryType } = tour;
-	const isFixedStart =
-		inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION ||
-		inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION;
+	let isFixedStart;
+	if (tour) {
+		const { inventoryType } = tour;
+		isFixedStart =
+			inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION ||
+			inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION;
+	}
 
 	return isFixedStart ? `${date}, ${time}${timezoneSuffix}` : `${date}`;
 };
@@ -187,7 +224,7 @@ export const getConstructedDateTimeData = (booking, pricing) => {
 	const monthName = format(dateTime, 'mmm');
 	const dateOfMonth = format(dateTime, 'dd');
 
-	// Handle case of embedded seat maps - if no variant selected then simple return the time.
+	// Handle case of embedded seat maps - if no tour selected then simple return the time.
 	if (tourId) {
 		const tour = getTour(pricing, tourId);
 		const inventoryType = tour.get('inventoryType');
@@ -208,22 +245,11 @@ export const getConstructedDateTimeData = (booking, pricing) => {
 };
 
 export const getTicketDescription = (booking, pricing) => {
-	const tourCount = pricing.get('tours').size;
 	const { selectedTourId: tourId } = booking;
-
-	// Handle case of embedded seatmaps - no variant is selected.
-	if (!tourId) {
-		return null;
-	}
-	const tour = getTour(pricing, tourId);
-	const { name: tourName } = tour;
-	const multiVariant = tourCount > 1;
-
-	if (multiVariant) {
-		return `${tourName}`;
-	}
-
-	return null;
+	if (!tourId) return null;
+	const tourCount = pricing.get('tours').size;
+	const { name } = getTour(pricing, tourId);
+	return tourCount > 1 ? name : '';
 };
 
 export const getPeopleDisplayDescription = booking => {
@@ -232,14 +258,14 @@ export const getPeopleDisplayDescription = booking => {
 	if (selectionMap && selectionMap.size > 0) {
 		return selections
 			.map(selection => {
-				let personDisplayName;
+				let personDisplayName = capitalizeFirstLetter(selection.type);
 				if (strings.CP_PERSON_TYPES[selection.type]) {
 					personDisplayName =
-						selection.number > 1
-							? strings.CP_PERSON_TYPES[selection.type].plural
-							: strings.CP_PERSON_TYPES[selection.type].singular;
-				} else {
-					personDisplayName = capitalizeFirstLetter(selection.type);
+						(selection.number > 1
+							? strings.CP_PERSON_TYPES[selection.type]?.plural
+							: strings.CP_PERSON_TYPES[selection.type]
+									?.singular) ||
+						capitalizeFirstLetter(selection.type);
 				}
 				return `${selection.number} ${personDisplayName}`;
 			})
@@ -275,9 +301,9 @@ export const getPeopleDescription = booking => {
  * returns {Object} {nos: [2, 1], types: ['ADULT', 'CHILD']} or {nos: [3], types: ['Tickets']}
  */
 export const getPeopleSelections = booking => {
-	const { selectionMap, groupSize } = booking;
+	const { selectionMap, groupSize, comboSelections } = booking;
 	const selections = [];
-	if (selectionMap && selectionMap.size > 0) {
+	if (selectionMap?.size > 0) {
 		// PROFILE_TYPE = PERSON
 		for (const selection of selectionMap.entrySeq()) {
 			const type = selection[0];
@@ -286,6 +312,22 @@ export const getPeopleSelections = booking => {
 				selections.push({ number, type });
 			}
 		}
+	} else if (comboSelections?.size > 0) {
+		comboSelections.valueSeq().forEach(comboSelectionMap => {
+			const { tourSelectionMap, tourGroupSize } = comboSelectionMap;
+			if (tourSelectionMap?.size > 0) {
+				tourSelectionMap?.entrySeq()?.forEach(selection => {
+					const type = selection[0];
+					const number = selection[1];
+					if (number > 0) {
+						selections.push({ number, type });
+					}
+				});
+			} else if (tourGroupSize > 0) {
+				const type = tourGroupSize > 1 ? 'Tickets' : 'Ticket';
+				selections.push({ number: tourGroupSize, type });
+			}
+		});
 	} else if (groupSize > 0) {
 		// PROFILE_TYPE = GROUP
 		const type = groupSize > 1 ? 'Tickets' : 'Ticket';
@@ -310,30 +352,33 @@ export const getPricesWithSelections = (pricing, booking, priceProfile) => {
 	const selections = getPeopleSelections(booking);
 
 	const getPerson = personType =>
-		persons.filter(person => person.get('type') === personType).first();
+		persons.find(person => person.get('type') === personType);
 
 	if (type === PROFILE_TYPE.PER_PERSON) {
 		pricesWithSelections = selections.map(selection => {
 			const person = getPerson(selection.type);
-			const { price, displayName } = person;
+			const price = person?.get('price');
+			const displayName = person?.get('displayName');
 			const originalProfilePersons = pricing.getIn([
 				'priceProfileMap',
 				String(originalPriceProfileId),
 				'persons',
 			]);
-			const originaPricingObject = originalProfilePersons.find(object => {
-				return person.get('type') === object.get('type');
-			});
+			const originalPricingObject = originalProfilePersons.find(
+				object => {
+					return person?.get('type') === object.get('type');
+				},
+			);
 
 			return {
 				number: selection.number,
 				type: selection.type,
 				price,
-				originalPrice: originaPricingObject.get('price'),
+				originalPrice: originalPricingObject?.get('price'),
 				displayName:
 					(Number(selection.number) > 1
-						? strings.CP_PERSON_TYPES[selection.type].plural
-						: strings.CP_PERSON_TYPES[selection.type].singular) ||
+						? strings.CP_PERSON_TYPES[selection.type]?.plural
+						: strings.CP_PERSON_TYPES[selection.type]?.singular) ||
 					displayName,
 			};
 		});
@@ -525,10 +570,31 @@ export const getAMCustomerUser = ({ booking }) => {
 	return fromJS(keyValueUserDetails);
 };
 
-export const getAMPaymentDetails = ({ paymentInfo, paymentMethod }) => {
-	return paymentMethod === PAYMENT_METHOD.CARD
-		? new AMPaymentDetails(fromJS(paymentInfo))
-		: null;
+export const getTourUserDetails = ({ booking, tourId }) => {
+	const keyValueUserDetails = [];
+	const tourUserFields = getTourSelectionState(booking, tourId)?.get(
+		'tourUserFields',
+	);
+	tourUserFields.forEach((user, index) => {
+		const singleUserFields = [];
+		user.forEach(field => {
+			if (!field) return;
+			const fieldObj = {
+				tourUserFieldId: field.get('id'),
+				tourUserFieldType: field.get('name'),
+				tourUserCustomFieldType: field.get('customFieldType'),
+				customerNumber: index + 1,
+				name: field.get('displayName'),
+				value: field.get('value'),
+				required: field.get('required'),
+			};
+			singleUserFields.push(fieldObj);
+		});
+		if (singleUserFields.length) {
+			keyValueUserDetails.push(singleUserFields);
+		}
+	});
+	return fromJS(keyValueUserDetails);
 };
 
 export const updateBookingDateTimezone = bookingDetails => {
@@ -543,15 +609,14 @@ export const updateBookingDateTimezone = bookingDetails => {
 		originalTimezone: originalTimezone || getLocalTimezone(),
 		targetTimezone,
 	});
-	const updatedBooking = booking.update(oldBooking =>
+	return booking.update(oldBooking =>
 		oldBooking
 			.set('selectedTime', selectedTime)
 			.set('selectedDate', selectedDate),
 	);
-	return updatedBooking;
 };
 
-export const getAMBookingDetails = ({
+export const getBookingDetails = ({
 	pricing,
 	booking,
 	applyingPromo = true,
@@ -591,11 +656,14 @@ export const getAMBookingDetails = ({
 		.get('tours')
 		.filter(tour => tour.get('id') === selectedTourId);
 	const tourHid = filteredTour.getIn([0, 'hid']);
-	const pricePayable = Number(getPricePayable(getBreakup(booking)));
+	const pricePayable = Number(getPricePayable(getBreakupObject(booking)));
 	const clientLanguage = booking.get('language');
 	const clientTimezone = getLocalTimezone();
-	const clientCurrency = pricing.getIn(['currency', 'code']);
-	const billableValue = booking.getIn(['breakup', 'billablePrice', 'value']);
+	const clientCurrency = getClientCurrency(pricing);
+	const billableValue = getBreakupObject(booking)?.getIn([
+		'billablePrice',
+		'value',
+	]);
 
 	return new AMBookingDetails(
 		fromJS({
@@ -607,7 +675,6 @@ export const getAMBookingDetails = ({
 			tourId: selectedTourId,
 			tourHid,
 			peopleProfile,
-			couponCode,
 			pricePayable,
 			seatInfos: seatMapInfo,
 			clientCurrency,
@@ -619,39 +686,335 @@ export const getAMBookingDetails = ({
 	);
 };
 
-export const getAMBooking = ({
+export const getBreakupRequest = ({
+	pricing,
+	booking,
+	applyingPromo = true,
+	comment,
+}) => {
+	const {
+		id,
+		selectedDate,
+		selectedTime,
+		selectedTourId,
+		selectionMap,
+		groupSize,
+		promoObject,
+		seatMapInfo,
+		itineraryComment,
+		language: clientLanguage,
+		selectedVariantId,
+	} = booking;
+	const appliedPromoCode =
+		applyingPromo && promoObject && promoObject.get('isApplied')
+			? promoObject.get('appliedPromoCode')
+			: null;
+	const couponCode =
+		applyingPromo && promoObject
+			? promoObject.get('promoCode')
+			: appliedPromoCode;
+	const peopleProfile = getAMPeopleProfile({
+		selectionMap,
+		groupSize,
+		seatMapInfo,
+	});
+	const inventory = getAvailableInventory(
+		{ date: selectedDate, time: selectedTime, tourId: selectedTourId },
+		pricing,
+	);
+	const calipsoPriceProfileHid =
+		inventory && inventory.getIn(['finalPriceProfile', 'hid']);
+	const filteredTour = pricing
+		.get('tours')
+		.filter(tour => tour.get('id') === selectedTourId);
+	const tourHid = filteredTour.getIn([0, 'hid']);
+	const pricePayable = Number(getPricePayable(getBreakupObject(booking)));
+	const clientTimezone = getLocalTimezone();
+	const clientCurrency = getClientCurrency(pricing);
+	const billableValue = getBreakupObject(booking)?.getIn([
+		'billablePrice',
+		'value',
+	]);
+	const bookingDetails = new AMBookingDetails(
+		fromJS({
+			comment: `${getSmartLookUrl() || ''} ${comment}`,
+			inventoryDate: selectedDate,
+			inventoryTime: selectedTime,
+			calipsoPriceProfileHid,
+			tourGroupId: id,
+			tourId: selectedTourId,
+			tourHid,
+			peopleProfile,
+			pricePayable,
+			seatInfos: seatMapInfo,
+			clientLanguage,
+			billableValue,
+			itineraryComment,
+			clientTimezone,
+		}),
+	);
+
+	const variantBookingBreakupDetails = new VariantBookingBreakupDetails(
+		fromJS({
+			bookingDetailsList: [bookingDetails],
+			productId: Number(id),
+			variantId: Number(selectedVariantId),
+		}),
+	);
+
+	return new VariantBookingBreakupRequest(
+		fromJS({
+			variantBookingBreakupRequestList: [variantBookingBreakupDetails],
+			clientCurrency,
+			couponCode,
+		}),
+	);
+};
+
+export const getComboBreakupRequest = ({
+	pricing,
+	booking,
+	applyingPromo = true,
+	comment,
+}) => {
+	const {
+		id,
+		promoObject,
+		seatMapInfo,
+		itineraryComment,
+		language: clientLanguage,
+		selectedVariantId,
+		comboSelections,
+	} = booking;
+	const { tourIds } = pricing;
+	const clientCurrency = getClientCurrency(pricing);
+	const appliedPromoCode =
+		applyingPromo && promoObject?.get('isApplied')
+			? promoObject.get('appliedPromoCode')
+			: '';
+	const couponCode =
+		applyingPromo && promoObject
+			? promoObject.get('promoCode')
+			: appliedPromoCode;
+
+	const bookingDetails = tourIds.map(tourId => {
+		const tourSelections = comboSelections.get(String(tourId));
+		if (!tourSelections) return {};
+		const {
+			selectedTourDate,
+			selectedTourTime,
+			tourSelectionMap,
+			tourGroupSize,
+		} = tourSelections;
+		const peopleProfile = getAMPeopleProfile({
+			selectionMap: tourSelectionMap,
+			groupSize: tourGroupSize,
+		});
+		const inventory = getAvailableInventory(
+			{ date: selectedTourDate, time: selectedTourTime, tourId },
+			pricing,
+		);
+		const time = getFirstAvailableTimeInTourDate(
+			pricing,
+			tourId,
+			selectedTourDate,
+			selectedTourTime,
+		);
+		const calipsoPriceProfileHid = inventory?.getIn([
+			'finalPriceProfile',
+			'hid',
+		]);
+		const filteredTour = pricing
+			.get('tours')
+			.filter(tour => tour.get('id') === tourId);
+		const tourHid = filteredTour.getIn([0, 'hid']);
+		const pricePayable = Number(getPricePayable(getBreakupObject(booking)));
+		const clientTimezone = getLocalTimezone();
+		const billableValue = booking.getIn([
+			'breakup',
+			'billablePrice',
+			'value',
+		]);
+
+		return new AMBookingDetails(
+			fromJS({
+				comment: `${getSmartLookUrl() || ''} ${comment}`,
+				inventoryDate: selectedTourDate,
+				inventoryTime: time,
+				calipsoPriceProfileHid,
+				tourGroupId: id,
+				tourId,
+				tourHid,
+				peopleProfile,
+				pricePayable,
+				seatInfos: seatMapInfo,
+				clientLanguage,
+				billableValue,
+				itineraryComment,
+				clientTimezone,
+			}),
+		);
+	});
+
+	const variantBookingBreakupDetails = new VariantBookingBreakupDetails(
+		fromJS({
+			bookingDetailsList: bookingDetails,
+			productId: Number(id),
+			variantId: Number(selectedVariantId),
+		}),
+	);
+
+	return new VariantBookingBreakupRequest(
+		fromJS({
+			variantBookingBreakupRequestList: [variantBookingBreakupDetails],
+			clientCurrency,
+			couponCode,
+		}),
+	);
+};
+
+export const getBookingData = ({
 	pricing,
 	booking,
 	paymentInfo,
 	comment,
 	affiliateMetadata,
-	paymentGatewayCode,
+	paymentGateway,
 	paymentMethod,
 	externalPaymentSourceInfo,
 }) => {
-	const listBookingUserFields = getAMCustomerUser({
-		booking,
-	});
-	const bookingDetails = getAMBookingDetails({
-		pricing,
-		booking,
-		comment,
-		applyingPromo: true,
-	});
-	const paymentDetails = getAMPaymentDetails({
-		paymentInfo,
-		paymentMethod,
-	});
+	const {
+		id,
+		selectedVariantId,
+		comboSelections,
+		itineraryComment,
+		seatMapInfo,
+		language,
+	} = booking;
+	const { tourIds } = pricing;
+	const clientCurrency = getClientCurrency(pricing);
+	const couponCode = getAppliedPromoCode(booking);
+	let bookingRequestList;
+	if (isComboVariant(pricing, selectedVariantId)) {
+		bookingRequestList = tourIds.map(tourId => {
+			const tourSelections = comboSelections.get(String(tourId));
+			if (!tourSelections) return {};
+			const {
+				selectedTourDate,
+				selectedTourTime,
+				tourSelectionMap,
+				tourGroupSize,
+			} = tourSelections;
+			const peopleProfile = getAMPeopleProfile({
+				selectionMap: tourSelectionMap,
+				groupSize: tourGroupSize,
+			});
+			const inventory = getAvailableInventory(
+				{ date: selectedTourDate, time: selectedTourTime, tourId },
+				pricing,
+			);
+			const time = getFirstAvailableTimeInTourDate(
+				pricing,
+				tourId,
+				selectedTourDate,
+				selectedTourTime,
+			);
+			const calipsoPriceProfileHid =
+				inventory && inventory.getIn(['finalPriceProfile', 'hid']);
+			const filteredTour = pricing
+				.get('tours')
+				.filter(tour => tour.get('id') === tourId);
+			const tourHid = filteredTour.getIn([0, 'hid']);
+			const pricePayable = Number(
+				getPricePayable(getBreakupObject(booking)),
+			);
+			const clientTimezone = getLocalTimezone();
+			const billableValue = booking.getIn([
+				'breakup',
+				'billablePrice',
+				'value',
+			]);
+			const listBookingUserFields = getTourUserDetails({
+				booking,
+				tourId,
+			});
+			const bookingDetails = new AMBookingDetails(
+				fromJS({
+					comment: `${getSmartLookUrl() || ''} ${comment}`,
+					inventoryDate: selectedTourDate,
+					inventoryTime: time,
+					calipsoPriceProfileHid,
+					tourGroupId: id,
+					tourId,
+					tourHid,
+					peopleProfile,
+					pricePayable,
+					seatInfos: seatMapInfo,
+					clientCurrency,
+					clientLanguage: language,
+					billableValue,
+					itineraryComment,
+					clientTimezone,
+				}),
+			);
+
+			return new BookingRequestDetails(
+				fromJS({
+					bookingDetails,
+					listBookingUserFields,
+				}),
+			);
+		});
+	} else {
+		const getDetails = isSeatmap(pricing)
+			? getSeatmapBookingDetails
+			: getBookingDetails;
+		const bookingDetails = getDetails({
+			pricing,
+			booking,
+			comment,
+			applyingPromo: true,
+		});
+		const listBookingUserFields = getAMCustomerUser({
+			booking,
+		});
+		const bookingRequest = new BookingRequestDetails(
+			fromJS({
+				bookingDetails,
+				listBookingUserFields,
+			}),
+		);
+		bookingRequestList = [bookingRequest];
+	}
+	const variantBookingRequest = new VariantBookingRequest(
+		fromJS({
+			bookingRequestList,
+			productId: Number(id),
+			variantId: Number(selectedVariantId),
+		}),
+	);
+	const cardDetails =
+		paymentMethod === PAYMENT_METHOD.CARD
+			? new CardDetails(fromJS(paymentInfo))
+			: null;
+	const paymentDetails = new PaymentDetails(
+		fromJS({
+			cardDetails,
+			paymentGateway,
+			paymentMethod,
+			usingHeadoutWalletPay: true,
+			couponCode,
+			externalPaymentSourceInfo,
+		}),
+	);
+
 	return new AMBooking(
 		fromJS({
-			bookingDetails,
+			variantBookingRequestList: [variantBookingRequest],
 			paymentDetails,
 			affiliateMetadata,
-			paymentGatewayCode,
-			paymentMethod,
-			externalPaymentSourceInfo,
-			listBookingUserFields,
-			usingHeadoutWalletPay: true,
+			clientCurrency,
+			clientLanguage: language,
 		}),
 	);
 };
@@ -711,19 +1074,29 @@ export const getCombinedAvailability = (inventories, availableSeatsMap) => {
 	return new Availability(availabilityAsJSObj);
 };
 
-export const getFreshUserFieldsArray = ({ pricing, customerCount, tourId }) => {
-	// Get Tour I
+export const getFreshUserFieldsArray = ({
+	pricing,
+	tourId,
+	selectionMap,
+	groupSize,
+}) => {
 	const tours = pricing.get('tours').toJS();
-	const indexOfUserDetails = tours.findIndex(tour => tour.id === tourId);
-	const userFields = tours[indexOfUserDetails].userFields;
+	const tour = tours.find(tour => tour.id === Number(tourId)) || tours[0];
+	const customerCount = getCustomerCount({
+		selectionMap,
+		groupSize,
+	});
+	const userFields = tour.userFields;
 	const primaryCustomerFields = [];
 	const allCustomerFields = [];
-	userFields.forEach(field => {
+	const guestList = getGuestList({ selectionMap, groupSize });
+
+	userFields.forEach((field, i) => {
 		const fieldStruct = JSON.parse(JSON.stringify(field));
 		fieldStruct.edited = false;
 
 		// level
-		if (field.level === 'PRIMARY_CUSTOMER') {
+		if (field.level === FIELD_LEVEL.PRIMARY_CUSTOMER) {
 			primaryCustomerFields.push(fieldStruct);
 		} else {
 			// ALL_CUSTOMER
@@ -731,12 +1104,14 @@ export const getFreshUserFieldsArray = ({ pricing, customerCount, tourId }) => {
 			primaryCustomerFields.push(fieldStruct);
 		}
 	});
+
 	let customerArrayWithFields;
 	if (customerCount > 0 && allCustomerFields.length > 0) {
-		customerArrayWithFields = Array(...Array(customerCount - 1)).map(() =>
-			JSON.parse(JSON.stringify(allCustomerFields)),
-		);
+		customerArrayWithFields = guestList
+			?.slice(1)
+			.map(() => JSON.parse(JSON.stringify(allCustomerFields)));
 	}
+
 	let userFieldsArray = [];
 	[primaryCustomerFields[1], primaryCustomerFields[2]] = [
 		primaryCustomerFields[2],
@@ -746,62 +1121,74 @@ export const getFreshUserFieldsArray = ({ pricing, customerCount, tourId }) => {
 	if (allCustomerFields.length > 0 && customerCount > 0) {
 		userFieldsArray = userFieldsArray.concat(customerArrayWithFields);
 	}
+
 	return fromJS(userFieldsArray);
 };
 
 export const getUserFieldsArray = ({
 	pricing,
-	customerCount,
 	tourId,
 	oldUserFields,
+	selectionMap,
+	groupSize,
 }) => {
-	if (oldUserFields) {
-		const oldTourId = oldUserFields.getIn([0, 0, 'tourId']);
-		if (oldTourId !== tourId) {
-			return getFreshUserFieldsArray({
-				pricing,
-				customerCount,
-				tourId,
-			});
-		}
-		let newUserFields = oldUserFields;
-		// in this case just add or remove entries, take care of 0 customerCount
-		if (customerCount === 0) {
-			// keep only primary user
-			newUserFields = oldUserFields.take(1);
-		} else if (oldUserFields.size === 1) {
-			if (customerCount > 1) {
-				const tempUserFields = getFreshUserFieldsArray({
-					pricing,
-					customerCount,
-					tourId,
-				});
-				newUserFields = tempUserFields
-					.slice(1)
-					.unshift(oldUserFields.first());
-				return newUserFields;
-			}
-			return oldUserFields;
-		} else if (customerCount > oldUserFields.size) {
+	if (!oldUserFields) {
+		return getFreshUserFieldsArray({
+			pricing,
+			tourId,
+			selectionMap,
+			groupSize,
+		});
+	}
+
+	const oldTourId = oldUserFields.getIn([0, 0, 'tourId']);
+	if (Number(oldTourId) !== Number(tourId)) {
+		return getFreshUserFieldsArray({
+			pricing,
+			tourId,
+			selectionMap,
+			groupSize,
+		});
+	}
+
+	let newUserFields = oldUserFields;
+	const customerCount = getCustomerCount({
+		selectionMap,
+		groupSize,
+	});
+	// in this case just add or remove entries, take care of 0 customerCount
+	if (customerCount === 0) {
+		// keep only primary user
+		newUserFields = oldUserFields.take(1);
+	} else if (oldUserFields.size === 1) {
+		if (customerCount > 1) {
 			const tempUserFields = getFreshUserFieldsArray({
 				pricing,
-				customerCount,
 				tourId,
+				selectionMap,
+				groupSize,
 			});
-			const endOfOldUserFields = tempUserFields.slice(oldUserFields.size);
-			newUserFields = new List().concat(oldUserFields);
-			newUserFields = newUserFields.concat(endOfOldUserFields);
+			newUserFields = tempUserFields
+				.slice(1)
+				.unshift(oldUserFields.first());
 			return newUserFields;
-		} else if (customerCount < oldUserFields.size) {
-			newUserFields = oldUserFields.slice(0, customerCount);
 		}
+		return oldUserFields;
+	} else if (customerCount > oldUserFields.size) {
+		const tempUserFields = getFreshUserFieldsArray({
+			pricing,
+			tourId,
+			selectionMap,
+			groupSize,
+		});
+		const endOfOldUserFields = tempUserFields.slice(oldUserFields.size);
+		newUserFields = new List().concat(oldUserFields);
+		newUserFields = newUserFields.concat(endOfOldUserFields);
 		return newUserFields;
+	} else if (customerCount < oldUserFields.size) {
+		newUserFields = oldUserFields.slice(0, customerCount);
 	}
-	return getFreshUserFieldsArray({
-		pricing,
-		customerCount,
-		tourId,
-	});
+	return newUserFields;
 };
 
 // Wallet credits a user has.
@@ -821,14 +1208,13 @@ export const isOnRequest = (pricing, booking, cookies) => {
 /* Returns value in email field from custom fields.
  * WARNING: Algo is O(N)
  */
-export const getUserEmailFromUserFields = booking => {
-	const { userFields } = booking;
+export const getUserEmailFromUserFields = ({ userFields }) => {
 	const emailIndex = userFields
-		.get(0)
-		.findIndex(field => field.get('name') === 'EMAIL');
+		?.get(0)
+		?.findIndex(field => field.get('name') === FIELD_NAME.EMAIL);
 	// If field is not found, index will be -1. Return null in that case.
 	return emailIndex !== -1
-		? userFields.getIn([0, emailIndex, 'value'])
+		? userFields?.getIn([0, emailIndex, 'value'])
 		: null;
 };
 
@@ -838,8 +1224,8 @@ export const getUserEmailFromUserFields = booking => {
 export const getNameFromUserFields = ({ userFields }) => {
 	const nameIndex = userFields
 		.get(0)
-		.findIndex(field => field.get('name') === 'NAME');
-	return nameIndex !== -1 ? userFields.getIn([0, nameIndex, 'value']) : null;
+		.findIndex(field => field.get('name') === FIELD_NAME.NAME);
+	return nameIndex !== -1 ? userFields?.getIn([0, nameIndex, 'value']) : null;
 };
 
 /* Returns value in phone field from custom fields.
@@ -848,7 +1234,7 @@ export const getNameFromUserFields = ({ userFields }) => {
 export const getPhoneNumberFromUserFields = ({ userFields }) => {
 	const phoneIndex = userFields
 		.get(0)
-		.findIndex(field => field.get('name') === 'PHONE');
+		.findIndex(field => field.get('name') === FIELD_NAME.PHONE);
 	return phoneIndex !== -1
 		? userFields.getIn([0, phoneIndex, 'value'])
 		: null;
@@ -870,7 +1256,8 @@ export const getCustomerEmail = (user, booking) => {
 		const { email } = user;
 		return email;
 	}
-	return getUserEmailFromUserFields(booking);
+	const { userFields } = booking;
+	return getUserEmailFromUserFields({ userFields });
 };
 
 export const getUserFieldIndex = (userFields, fieldName) => {
@@ -944,6 +1331,15 @@ export const isBroadwayShow = id => {
 
 export const UNKNOWN_ERROR =
 	'Oops! Some error occurred. Try reloading the page.';
+
+export const getTourSelectionState = (booking, tourId) =>
+	booking?.get('comboSelections')?.get(String(tourId));
+
+export const getTourUserFields = (booking, tourId) =>
+	getTourSelectionState(booking, tourId)?.get('tourUserFields');
+
+export const getCommonTourUserFields = booking =>
+	booking?.get('comboSelections')?.valueSeq()?.get(0)?.get('tourUserFields');
 
 /**
  * @param flowType

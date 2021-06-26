@@ -28,7 +28,7 @@ class SearchCardGridElements extends React.PureComponent {
 					name,
 					neighbourhood,
 					cityCode,
-					primaryCategory,
+					primaryCollection,
 					imageUrl,
 					listingPrice,
 					isHidden,
@@ -45,7 +45,7 @@ class SearchCardGridElements extends React.PureComponent {
 						name={name}
 						neighbourhood={neighbourhood}
 						cityName={showCityName ? cityName : ''}
-						category={primaryCategory}
+						category={primaryCollection}
 						imageURL={imageUrl}
 						listingPrice={listingPrice}
 						clickUrl={`/tour/${id}`}

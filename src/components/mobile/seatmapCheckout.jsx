@@ -10,13 +10,13 @@ import {
 	PAYMENT_METHOD,
 } from 'Constants/constants';
 import {
-	getBreakup,
+	getBreakupObject,
 	getPricePayable,
 	getRetailPriceInUSD,
 } from 'Utils/breakupUtils';
 import { validateBookingData } from 'Utils/bookingValidationUtils';
 import Button from '../common/button';
-import BookingUserDetails from './bookingUserDetails';
+import BookingUserDetails from './customFields';
 import { strings } from 'Constants/strings';
 import WhyHeadoutStrip from './whyHeadoutStrip';
 import { ProductMainCheckout } from '../common/productMainCheckout';
@@ -86,7 +86,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 					paymentMethodsInfo[0]?.paymentMethod || PAYMENT_METHOD.CARD,
 			});
 		}
-		const breakup = getBreakup(booking);
+		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
 		const bookingDataValidity = validateBookingData({
 			booking,
@@ -95,9 +95,10 @@ class SeatmapCheckout extends ProductMainCheckout {
 			paymentMethod,
 			paymentMethodsInfo,
 			customPaymentFieldValues,
+			isCombo: this.isCombo,
 		});
 		if (breakup) {
-			if (breakup !== getBreakup(prevBooking)) {
+			if (breakup !== getBreakupObject(prevBooking)) {
 				sendVariableToDataLayer({
 					name: CUSTOM_DIMENSIONS_KEYS.CART_VALUE,
 					value: getRetailPriceInUSD(breakup),
@@ -162,7 +163,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			paymentMethodsInfo,
 			customPaymentFieldValues,
 		} = this.props;
-		const breakup = getBreakup(booking);
+		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
 		const bookingDataValidity = validateBookingData({
 			booking,
@@ -171,6 +172,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			paymentMethod,
 			paymentMethodsInfo,
 			customPaymentFieldValues,
+			isCombo: this.isCombo,
 		});
 		if (bookingDataValidity.isValid) {
 			this.sendBookButtonClickedEvent();
@@ -235,7 +237,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		const { selectedTourId } = booking;
 		const bookingStatus = this.getBookingStatus(booking);
 		const { cancellationPolicy } = product;
-		const selectedVariantCancellationPolicy =
+		const selectedTourCancellationPolicy =
 			cancellationPolicy && cancellationPolicy.get(`${selectedTourId}`)
 				? cancellationPolicy.get(`${selectedTourId}`)
 				: null;
@@ -247,8 +249,8 @@ class SeatmapCheckout extends ProductMainCheckout {
 			>
 				<div className='seatmap-checkout-page-container'>
 					<CheckoutInformationalBanner
-						selectedVariantCancellationPolicy={
-							selectedVariantCancellationPolicy
+						selectedTourCancellationPolicy={
+							selectedTourCancellationPolicy
 						}
 						booking={booking}
 					/>

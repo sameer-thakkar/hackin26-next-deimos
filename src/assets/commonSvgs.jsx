@@ -1,6 +1,8 @@
 import React from 'react';
+import { getImgixUrl } from 'Utils/imageUtils';
+import { Image } from '@headout/aer';
 
-export const CHEVRON = ({ orientation = 'bottom', strokeColor = '#444' }) => {
+export const Chevron = ({ orientation = 'down', strokeColor = '#444' }) => {
 	let transform = '';
 	switch (orientation) {
 		case 'down':
@@ -302,4 +304,17 @@ export const SHARE = (
 			strokeLinejoin='round'
 		/>
 	</svg>
+);
+
+export const CashWings = ({ staticWings, height = null, width = null }) => (
+	<Image
+		src={getImgixUrl({
+			url: staticWings
+				? 'https://cdn-s3.headout.com/assets/images/discounted-futures/cashImage.png'
+				: 'https://cdn-s3.headout.com/assets/gif/money.gif',
+		})}
+		width={width || staticWings ? 3 : 2}
+		height={height || staticWings ? 3 : 2}
+		tailwind='mr-.75'
+	/>
 );

@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import { CHEVRON } from 'Assets/commonSvgs';
+import { Chevron } from 'Assets/commonSvgs';
 
 const Anchor = styled.a`
 	font-family: Graphik;
@@ -28,7 +28,7 @@ const LinkCTA = ({ href, text }) => {
 		<Anchor href={href} target='_blank' rel='noopener noreferrer'>
 			{text}
 			<Icon>
-				<CHEVRON orientation='right' />
+				<Chevron orientation='right' />
 			</Icon>
 		</Anchor>
 	);

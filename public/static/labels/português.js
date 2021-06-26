@@ -160,7 +160,6 @@ export const PT = {
 	PPMI_MISSING_ANY_INFO: 'Faltou alguma informação?',
 	PPMO_LET_US_KNOW: 'Diga-nos o que ficou faltando',
 
-	/* ********************** variant page **************** */
 	// common
 	VP_SEAT: { singular: 'Assento', plural: 'Assentos' },
 	VP_UNDO: 'DESFAZER',
@@ -172,7 +171,7 @@ export const PT = {
 	VP_TITLE_TIME: 'Horário de início',
 	VP_TITLE_SHOWTIME: 'Selecione um horário',
 	VP_TITLE_SELECT_TIME: 'Selecione um horário de início',
-	VP_TITLE_SELECT_VARIANT: 'Selecione uma opção',
+	VP_TITLE_SELECT_PREFERENCE: 'Selecione uma opção',
 	VP_YOUR_STARTING_TIME: 'Horário de início',
 	VP_HAVE_QUESTIONS: 'Tem alguma pergunta?',
 	//productMainSelect.jsx
@@ -208,20 +207,18 @@ export const PT = {
 
 	// timeListItem.jsx
 	VPTLI_ENTER_INFO: 'Entre quando preferir no horário de funcionamento',
-	VPTLI_ONLY_AVAIL_GIVEN_TIME:
-		'A experiência está disponível apenas neste horário',
 
 	// priceInfo.jsx
 	VPPI_DISCOUNT: '{0}% DE DESCONTO',
 
-	// variantItem.jsx
+	// tourItem.jsx
 	VPVI_TICKETS_LEFT: 'Apenas {0} ingressos restantes',
 	VPVI_TICKET_LEFT: 'Apenas 1 ingresso restante',
 	VPVI_SELLING_FAST: 'Rápido, está esgotando!',
 	VPVI_NEXT_AVAIL: 'próxima disponibilidade às',
 	VPVI_FLEX_ENTRY: 'Entrada flexível',
 
-	// variantUtils.js
+	// tourUtils.js
 	VPVD_FIXED: 'Duração: {0}',
 	VPVD_FIX_FLEXI: 'Duração: flexível',
 	VPVD_FLEXI_FLEXI: 'Duração: quanto tempo você quiser',
@@ -261,7 +258,7 @@ export const PT = {
 	},
 
 	/* ************** Previous Reservation Details ******************* */
-	// orderCardPopup.jsx
+	// orderDetails.jsx
 	ORDER_DETAILS_HEADERS: {
 		DATE: 'DATA DA RESERVA',
 		CONTACT: 'INFORMAÇÕES DE CONTATO',
@@ -321,7 +318,6 @@ export const PT = {
 	CP_FEES_DESC: 'Some Dummy Text Here',
 	CP_SELECT_NUMBER_OF_TIX: 'Selecione a quantidade de ingressos',
 	CP_ANY_AGE: 'Qualquer idade',
-	CP_GUEST_DETAILS: 'Participantes',
 	CP_VALIDATION_TEXT: {
 		SINGULAR: 'Selecione pelo menos um ingresso para continuar',
 		PLURAL: 'Selecione no mínimo {0} para continuar',
@@ -332,7 +328,6 @@ export const PT = {
 	CP_ADD_DETAILS: 'ADICIONAR INFORMAÇÕES',
 	CP_CONFIRM_BOOKING: 'CONFIRMAR MINHA RESERVA',
 	CP_CTA: 'ÚLTIMO PASSO DA RESERVA',
-	CP_TOTAL: 'Total',
 	CP_TOTAL_IN_CURRENCY: 'Total (em {0})',
 
 	// bookingSummaryCard.jsx
@@ -405,7 +400,6 @@ export const PT = {
 	CPPC_DISCOUNT_APPLIED: '{0} Adicionado. Você economizou {1}',
 	CPPC_CASHBACK_APPLIED: '{0} Adicionado. Você vai receber {1} em cashback',
 
-	// userDetails.jsx
 	CPUD_YOUR_DETAILS: 'Insira informações do participante',
 	CPUD_ENTER_DETAILS: 'Insira informações do participante',
 	CPUD_EMAIL: {
@@ -470,7 +464,7 @@ export const PT = {
 		'Cancelamento gratuito até 24 horas antes da experiência',
 	PMPCMN_ENTER_PAYMENT_DETAILS: 'Insira detalhes do pagamento',
 	PMPCMN_BOOK_TEXT: 'Reservando para um amigo? Insira os detalhes dele',
-	PMPCMN_GUESTS: 'Participantes',
+	GUESTS: 'Participantes',
 	PMPCMN_WALLET_USED: 'Total usado da carteira',
 	PMPCMN_ENTER_DETAILS: 'Insira seus detalhes',
 	PMPCMN_NO_TICKETS_ERROR: 'Selecione pelo menos um ingresso para continuar',
@@ -524,7 +518,7 @@ export const PT = {
 
 	/* ********** Confirmation Page ******************* */
 	// common
-	CNFCM_RESERVATION: 'NÚMERO DA RESRVA',
+	BOOKING_ID: 'NÚMERO DA RESRVA',
 	CNFCM_THIS_IS_NOT_FINAL_TICKET:
 		'Este não é o seu ingresso. Um e-mail de confirmação será enviado para',
 	CNFCM_SHARE_EXPERIENCE: 'Compartilhe esta experiência',
@@ -699,7 +693,6 @@ export const PT = {
 		description: 'Porque apenas uma é muito pouco.',
 	},
 
-	/* ************** Variant Page ******************* */
 	// timesHeader.jsx
 	VPTP_CHOOSE_ONE_OF_THE_BELOW: 'Escolha uma opção abaixo',
 
@@ -732,7 +725,6 @@ export const PT = {
 
 	// paymentCardComponent.jsx
 	DCPPD_CARD_EXPIRY: 'Vencimento (MM/AA)',
-	// groupNumberPicker.jsx
 	/* ************** Review Page ******************* */
 	RP_REVIEWD_IN: 'Comentário realizado em {0}',
 	RP_SHOW_ALL_REVIEWS: 'Ver todos os comentários',
@@ -877,10 +869,9 @@ export const PT = {
 		CONFIRM_NEW_PASSWORD: 'CONFIRMAR NOVA SENHA',
 		ERROR_TEXT: 'NÃO CONFERE',
 	},
-	// CONFIRMATION PAGE
-	CNF_PAGE: {
-		VIEW_TICKETS: 'VER INGRESSOS',
-	},
+
+	VIEW_TICKETS: 'VER INGRESSOS',
+
 	// SEATMAP_SELECT_PAGE
 	SEATMAP_SELECT_PAGE: {
 		CONFIRM_PAY: 'CONFIRMAR E PAGAR',
@@ -1007,17 +998,17 @@ export const PT = {
 			'Infelizmente não trabalhamos com este navegador.\n' +
 			'Para obter a melhor experiência, baixe a versão mais recente do Google Chrome, Safari, Firefox ou Microsoft Edge.',
 	},
-	//svgVariantWrapper.jsx
+	//svgTourWrapper.jsx
 	SVG_FLOW_VIEW_DESC:
 		'Seus assentos serão juntos e com uma boa vista para o palco',
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
 	YOU_SAVED: 'Você economizou',
-	//variantWrapper.jsx
+	//tourWrapper.jsx
 	SELECT_DATE_AND_TIME: 'Selecione data e hora',
 	//singleDate.jsx
 	NOT_AVAILABLE: 'Indisponível',
 
-	//svgVariantScreen.jsx
+	//svgTourScreen.jsx
 	SCREEN_TITLE: {
 		DATE: 'Data',
 		SHOWTIME: 'Horário do Espetáculo',

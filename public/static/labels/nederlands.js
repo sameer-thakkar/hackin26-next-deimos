@@ -176,7 +176,6 @@ export const NL = {
 	PPMI_MISSING_ANY_INFO: 'Mis je informatie?',
 	PPMO_LET_US_KNOW: 'Laat ons weten wat er mist op',
 
-	/* ********************** variant page **************** */
 	// common
 	VP_SEAT: { singular: 'Plek', plural: 'Plekken' },
 	VP_UNDO: 'ONGEDAAN MAKEN',
@@ -188,7 +187,7 @@ export const NL = {
 	VP_TITLE_TIME: 'Je aanvangstijd',
 	VP_TITLE_SHOWTIME: 'Kies een aanvangstijd voor de show',
 	VP_TITLE_SELECT_TIME: 'Kies je aanvangstijd',
-	VP_TITLE_SELECT_VARIANT: 'Selecteer je voorkeur',
+	VP_TITLE_SELECT_PREFERENCE: 'Selecteer je voorkeur',
 	VP_YOUR_STARTING_TIME: 'Je aanvangstijd',
 	VP_HAVE_QUESTIONS: 'Heeft u vragen?',
 	//productMainSelect.jsx
@@ -226,20 +225,18 @@ export const NL = {
 	TIMELIST_TIMEZONE_DISCLAIMER: '*De aanvangstijd in jouw tijdzone is om {0}',
 	// timeListItem.jsx
 	VPTLI_ENTER_INFO: 'Voer elk moment binnen de openingstijden in',
-	VPTLI_ONLY_AVAIL_GIVEN_TIME:
-		'Het evenement is alleen beschikbaar voor deze tijd',
 
 	// priceInfo.jsx
 	VPPI_DISCOUNT: '{0}% KORTING',
 
-	// variantItem.jsx
+	// tourItem.jsx
 	VPVI_TICKETS_LEFT: 'Slechts {0} kaartjes beschikbaar',
 	VPVI_TICKET_LEFT: 'Slechts 1 kaartje nog beschikbaar',
 	VPVI_SELLING_FAST: 'Schiet op, snelle uitverkoop!',
 	VPVI_NEXT_AVAIL: 'Weer beschikbaar op',
 	VPVI_FLEX_ENTRY: 'Flexibele toegang',
 
-	// variantUtils.js
+	// tourUtils.js
 	VPVD_FIXED: 'Duur: {0}',
 	VPVD_FIX_FLEXI: 'Duur: Flexibele uren',
 	VPVD_FLEXI_FLEXI: 'Duur: zolang als je wilt',
@@ -279,7 +276,7 @@ export const NL = {
 	},
 
 	/* ************** Previous Reservation Details ******************* */
-	// orderCardPopup.jsx
+	// orderDetails.jsx
 	ORDER_DETAILS_HEADERS: {
 		DATE: 'DATUM VAN RESERVERING',
 		CONTACT: 'CONTACTINFO',
@@ -353,7 +350,6 @@ export const NL = {
 	CP_FEES_DESC: 'Hier wat dummytekst',
 	CP_SELECT_NUMBER_OF_TIX: 'Selecteer het aantal kaartjes',
 	CP_ANY_AGE: 'Elke leeftijd',
-	CP_GUEST_DETAILS: 'Gasten',
 	CP_VALIDATION_TEXT: {
 		SINGULAR: 'Selecteer in elk geval 1 kaartje om verder te gaan',
 		PLURAL: 'Selecteer in elk geval {0} kaartjes om verder te gaan',
@@ -364,7 +360,6 @@ export const NL = {
 	CP_ADD_DETAILS: 'VOEG GEGEVENS TOE',
 	CP_CONFIRM_BOOKING: 'BEVESTIG MIJN RESERVERING',
 	CP_CTA: 'NAAR DE LAATSTE STAP',
-	CP_TOTAL: 'Totaal te betalen',
 	CP_TOTAL_IN_CURRENCY: 'Totaal (in {0})',
 
 	// bookingSummaryCard.jsx
@@ -437,7 +432,6 @@ export const NL = {
 	CPPC_DISCOUNT_APPLIED: 'Toegepast {0}. U bespaart {1}',
 	CPPC_CASHBACK_APPLIED: 'Toegepast {0}. U ontvangt {1} aanvullende cashback',
 
-	// userDetails.jsx
 	CPUD_YOUR_DETAILS: 'Voeg gastgegevens toe',
 	CPUD_ENTER_DETAILS: 'Voeg gastgegevens toe',
 	CPUD_EMAIL: {
@@ -450,7 +444,7 @@ export const NL = {
 	CPUD_MENTION_COUNTRY: 'Gelieve de landcode te vermelden',
 	CPUD_ERROR_NAME: 'Voer een geldige volledige naam in',
 	CPUD_ERROR_EMAIL: 'Voeg een geldige email ID toe',
-	CPUD_DROPDOWN_HELP: 'Zoek of kies jouw optie.',
+	CPUD_DROPDOWN_HELP: 'Zoek of kies jouw optie',
 	CPUD_NAME_HELPER_TEXT: 'Hetzelfde als op je ID',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Voeg volledige naam toe',
 	CPUD_ERROR_WEIGHT: 'Voer een geldig gewicht in',
@@ -500,7 +494,7 @@ export const NL = {
 	PMPCMN_FREE_CANCELLATION: 'Gratis annulering tot 24 uur na betaling',
 	PMPCMN_ENTER_PAYMENT_DETAILS: 'Voeg betalingsgegevens toe',
 	PMPCMN_BOOK_TEXT: 'Reserveer je voor een vriend? Voeg hun gegevens toe',
-	PMPCMN_GUESTS: 'Gasten',
+	GUESTS: 'Gasten',
 	PMPCMN_WALLET_USED: 'Gebruikt bedrag uit portemonnee',
 	PMPCMN_ENTER_DETAILS: 'Voeg je gegevens toe',
 	PMPCMN_NO_TICKETS_ERROR: 'Selecteer minstens 1 kaartje om verder te gaan.',
@@ -554,7 +548,7 @@ export const NL = {
 
 	/* ********** Confirmation Page ******************* */
 	// common
-	CNFCM_RESERVATION: 'RESERVERING ID',
+	BOOKING_ID: 'RESERVERING ID',
 	CNFCM_THIS_IS_NOT_FINAL_TICKET:
 		'Dit is niet je definitieve kaartje. U ontvangt een definitieve e-mailbevestiging op',
 	CNFCM_SHARE_EXPERIENCE: 'Deel deze ervaring',
@@ -729,7 +723,6 @@ export const NL = {
 		description: 'Omdat een van alles nooit genoeg is.',
 	},
 
-	/* ************** Variant Page ******************* */
 	// timesHeader.jsx
 	VPTP_CHOOSE_ONE_OF_THE_BELOW: 'Kies een van de onderstaande opties',
 
@@ -763,7 +756,6 @@ export const NL = {
 
 	// paymentCardComponent.jsx
 	DCPPD_CARD_EXPIRY: 'Vervaldatum',
-	// groupNumberPicker.jsx
 	/* ************** Review Page ******************* */
 	RP_REVIEWED_IN: 'Beoordeeld in {0}',
 	RP_SHOW_ALL_REVIEWS: 'Laat alle recensies zien',
@@ -909,10 +901,8 @@ export const NL = {
 		CONFIRM_NEW_PASSWORD: 'BEVESTIG NIEUW WACHTWOORD',
 		ERROR_TEXT: 'KOMT NIET OVEREEN',
 	},
-	// CONFIRMATION PAGE
-	CNF_PAGE: {
-		VIEW_TICKETS: 'BEKJK KAARTJES',
-	},
+
+	VIEW_TICKETS: 'BEKJK KAARTJES',
 
 	// SEATMAP_SELECT_PAGE
 	SEATMAP_SELECT_PAGE: {
@@ -1040,16 +1030,16 @@ export const NL = {
 			'Helaas ondersteunen we deze browser niet.\n' +
 			'Download de nieuwste versie van Google Chrome, Safari, Firefox of Microsoft Edge voor de beste ervaring.',
 	},
-	//svgVariantWrapper.jsx
+	//svgTourWrapper.jsx
 	SVG_FLOW_VIEW_DESC: 'je plekken bieden een onbeperkt zicht',
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
 	YOU_SAVED: 'Je bespaart',
-	//variantWrapper.jsx
+	//tourWrapper.jsx
 	SELECT_DATE_AND_TIME: 'Kies een datum en tijdstip',
 	//singleDate.jsx
 	NOT_AVAILABLE: 'Niet Beschikbaar',
 
-	//svgVariantScreen.jsx
+	//svgTourScreen.jsx
 	SCREEN_TITLE: {
 		DATE: 'DATUM',
 		SHOWTIME: 'SHOWTIME',
@@ -1195,7 +1185,6 @@ export const NL = {
 		},
 	},
 	TOTAL_PAID: 'Totaal Betaald',
-	ORDER_ID: 'ORDER ID',
 	PURCHASE_AND_GIFT_CREDITS: {
 		HEADING:
 			'Headout Credits is de gemakkelijkste manier om de wereld opnieuw te ervaren met alle flexibiliteit en besparing die je maar wilt.',

@@ -336,7 +336,6 @@
 							handleSuccess(result);
 						},
 						error: function(xhr, textStatus, errorThrown) {
-							console.log(xhr, textStatus, errorThrown);
 							handleFailure(errorThrown);
 						},
 					});
@@ -374,7 +373,6 @@
 			}
 
 			function handleFailure(error) {
-				console.log(error);
 				$('.status').text(
 					'Wrong code. Check the code, internet connection and try again',
 				);

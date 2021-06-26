@@ -1,28 +1,22 @@
-import { Record } from 'immutable';
-import BookingDetails from './bookingDetails';
-import PaymentDetails from './paymentDetails';
+import { List, Record } from 'immutable';
+import PaymentDetails from 'src/models/AMBooking/paymentDetails';
+import VariantBookingRequest from 'Models/AMBooking/variantBookingRequest';
 
 class Booking extends Record(
 	{
 		affiliateMetadata: null,
-		bookingDetails: new BookingDetails(),
-		externalPaymentSourceInfo: null,
-		listBookingUserFields: null,
+		clientCurrency: null,
+		clientLanguage: null,
+		variantBookingRequestList: null,
 		paymentDetails: new PaymentDetails(),
-		paymentGatewayCode: null,
-		paymentMethod: null,
-		usingHeadoutWalletPay: Boolean,
 	},
 	'Booking',
 ) {
 	public affiliateMetadata: string;
-	public bookingDetails: BookingDetails;
-	public externalPaymentSourceInfo: object;
-	public listBookingUserFields: any;
+	public clientCurrency: string;
+	public clientLanguage: string;
+	public variantBookingRequestList: List<VariantBookingRequest>;
 	public paymentDetails: PaymentDetails;
-	public paymentGatewayCode: string;
-	public paymentMethod: string;
-	public usingHeadoutWalletPay: boolean;
 }
 
 export default Booking;

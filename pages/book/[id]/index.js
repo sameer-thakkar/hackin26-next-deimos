@@ -1,20 +1,21 @@
-/* Node Dependencies */
 import React from 'react';
 import { strings } from 'Constants/strings';
 import { fromJS } from 'immutable';
 import cookie from 'nookies';
 import { useDispatch } from 'react-redux';
-/* Components/Containers */
 import BookingFlowData from 'Containers/common/bookingFlowData';
 import BookingFlowRoute from 'Containers/common/bookingFlowRoute';
-/* Constants */
 import {
+	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
+	COMBO_SUBSTEP,
+	FIELD_LEVEL,
+	FIELD_NAME,
 	INITIAL_INVENTORY_DATE_RANGE,
 	INSTANT_CHECKOUT_TOUR_IDS,
 	PAGE_TYPE,
+	QUERY_PARAM,
 } from 'Constants/constants';
-/* Redux Store/Thunks/Actions */
 import { fetchCities } from 'Thunks/city';
 import { fetchProduct } from 'Thunks/product';
 import {
@@ -24,16 +25,17 @@ import {
 	setBookingSlot,
 	setBookingTime,
 	setBookingTourId,
+	setBookingVariantId,
 	setInstantCheckoutType,
+	setTourDate,
+	setTourPeople,
+	setTourSlot,
+	setTourTime,
 } from 'Actions/booking';
 import { changePage } from 'Actions/page';
 import { changeCity } from 'Actions/city';
 import { fetchPricing } from 'Thunks/pricing';
 import { renderError } from 'Server/errors';
-import {
-	setProductTypeAsDiscountedFuture,
-	setProductTypeAsSingleVariantDiscountedFuture,
-} from 'Actions/discountedFutures';
 import { productList } from 'Reducers/productList';
 import { productStore, similarProductStore } from 'Reducers/product';
 import { fetchingStatus } from 'Reducers/fetch';
@@ -41,9 +43,9 @@ import { bookings, checkoutExtraInformation, seatSVGs } from 'Reducers/booking';
 import { paymentCard } from 'Reducers/paymentCard';
 import {
 	orderDetails,
-	orderStatus,
+	orderList,
 	orderStatusConfirmation,
-} from 'Reducers/orderStatus';
+} from 'Reducers/order';
 import { paymentGatewayStore } from 'Reducers/paymentGateway';
 import { ticketStore } from 'Reducers/ticket';
 import { pricingStore } from 'Reducers/pricing';
@@ -56,7 +58,6 @@ import { selectedSeatsValidationDetails } from 'Reducers/selectedSeatsValidation
 import { discountedFutures } from 'Reducers/discountedFutures';
 import { creditsDiscountedSlabs } from 'Reducers/creditsDiscountedSlabs';
 import { injectReducers, withReducers } from 'Store/injectReducers';
-/* Utilities */
 import {
 	getBooking,
 	getPricing,
@@ -67,52 +68,66 @@ import {
 	getCouponCodeFromUrl,
 	getCurrentUrl,
 	getDateFromUrl,
-	getDiscountedFuturesBoolFromUrl,
 	getErrorMessageFromUrl,
 	getInstantCheckoutFromUrl,
 	getLocationObjectFromRouter,
 	getPaxFromUrl,
 	getSanitizedPaxQuery,
+	getSanitizedTourPaxQuery,
 	getSourcePiidFromUrl,
 	getTimeFromUrl,
+	getTourDateFromUrl,
+	getTourFromUrl,
+	getTourPaxFromUrl,
+	getTourTimeFromUrl,
 	getVariantFromUrl,
 	isNumericProductId,
 } from 'Utils/urlUtils';
 import {
+	getAvailableVariants,
 	getProductMetaDescription,
 	getProductPageTitle,
 	getURLSlugForEntity,
+	hasComboVariants,
+	isMultiVariantComboProduct,
 } from 'Utils/productUtils';
 import {
+	checkVariantIdValidity,
+	getBookingFlowRoutes,
 	getCorrectRouteToBookingFlow,
-	getDiscountedFuturesTours,
-	getFirstAvailableTimeAcrossVariants,
-	getFirstAvailableTimeInVariant,
+	getFirstAvailableTimeAcrossTours,
+	getFirstAvailableTimeInTour,
+	getFirstAvailableTimeInTourDate,
 	getFlowType,
 	getValidPax,
+	getValidTourPax,
 	hasValidDate,
 	hasValidPax,
 	hasValidPricingInLimitedInventoryData,
 	hasValidSourcePiid,
 	hasValidTime,
-	hasValidTimeUnderVariant,
+	hasValidTimeUnderTour,
+	hasValidTour,
+	hasValidTourDate,
+	hasValidTourTime,
+	hasValidTourUnderTime,
 	hasValidVariant,
-	hasValidVariantUnderTime,
+	isComboVariant,
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { takeOutKeys } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { isDateParamsWithinRange } from 'Utils/dateUtils';
-import { write, read } from 'Utils/localStoreUtils';
+import { read, write } from 'Utils/localStoreUtils';
+import { fetchItineraryDetails } from 'Thunks/itinerary';
 
 const getSelectionInfoFromUrl = location => ({
 	dateFromUrl: getDateFromUrl(location),
 	timeFromUrl: getTimeFromUrl(location),
+	tourFromUrl: getTourFromUrl(location),
 	variantFromUrl: getVariantFromUrl(location),
 	paxFromUrl: getPaxFromUrl(location),
 	couponCodeFromUrl: getCouponCodeFromUrl(location),
 	sourcePiidFromUrl: getSourcePiidFromUrl(location),
-	isDiscountedFutures: getDiscountedFuturesBoolFromUrl(location),
 	instantCheckout: getInstantCheckoutFromUrl(location),
 });
 
@@ -123,12 +138,17 @@ const BookingFlow = props => {
 		errorMessageToShow,
 		helmetFunctions,
 		location,
+		isCombo,
+		comboStep,
+		comboSubstep,
 	} = props;
 	const dispatch = useDispatch();
 	const {
 		query: { id, time, date },
 	} = location;
-	const { instantCheckout } = getSelectionInfoFromUrl(location);
+	const { instantCheckout, variantFromUrl } = getSelectionInfoFromUrl(
+		location,
+	);
 	React.useEffect(() => {
 		const instantCheckoutToursFromLocalStorage = read(
 			INSTANT_CHECKOUT_TOUR_IDS,
@@ -155,15 +175,18 @@ const BookingFlow = props => {
 		}
 		if (date) write('dateQuery', date);
 		if (time) write('timeQuery', time);
-	}, []);
+	}, [date, dispatch, id, instantCheckout, time]);
 	return (
 		<>
 			<HelmetUtilities {...helmetFunctions} />
-			<BookingFlowData {...props}>
+			<BookingFlowData {...props} variantId={variantFromUrl}>
 				<BookingFlowRoute
 					calculatedLocationFromQuery={calculatedLocationFromQuery}
 					isServer={isServer}
 					errorMessageToShow={errorMessageToShow}
+					isCombo={isCombo}
+					comboStep={comboStep}
+					comboSubstep={comboSubstep}
 				/>
 			</BookingFlowData>
 		</>
@@ -172,7 +195,7 @@ const BookingFlow = props => {
 
 BookingFlow.getInitialProps = async ctx => {
 	const { store, query, pathname, req, asPath, res, localizedStrings } = ctx;
-	const { id, lang } = query;
+	const { id, lang, [QUERY_PARAM.EDIT_VARIANT_ID]: editVariantId } = query;
 	const cookies = req ? fromJS(cookie.get(ctx)) : fromJS(cookie.get());
 	const isServer = !!req;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
@@ -198,10 +221,10 @@ BookingFlow.getInitialProps = async ctx => {
 	const {
 		dateFromUrl,
 		timeFromUrl,
+		tourFromUrl,
 		variantFromUrl,
 		paxFromUrl,
 		sourcePiidFromUrl,
-		isDiscountedFutures,
 		instantCheckout,
 	} = getSelectionInfoFromUrl(location);
 	let pricing;
@@ -214,7 +237,7 @@ BookingFlow.getInitialProps = async ctx => {
 		]).then(() => {
 			store.dispatch(
 				changeCity({
-					cityCode: getProduct(store.getState(), id).getIn([
+					cityCode: getProduct(store.getState(), id)?.getIn([
 						'city',
 						'code',
 					]),
@@ -229,11 +252,19 @@ BookingFlow.getInitialProps = async ctx => {
 			store.getState(),
 		);
 		if (!isDigitalExperienceCity) {
+			const product = getProduct(store.getState(), id);
+			const isVariantFromUrlValid = checkVariantIdValidity(
+				product,
+				variantFromUrl,
+			);
 			await Promise.all([
 				store.dispatch(
 					fetchPricing({
 						productId: id,
 						lang,
+						...(isVariantFromUrlValid && {
+							variantId: variantFromUrl,
+						}),
 						// when no date has been requested for (eg. MB flows)
 						// fetch limited inventory to fasten ssr
 						inventoryDateLimit:
@@ -249,7 +280,7 @@ BookingFlow.getInitialProps = async ctx => {
 			pricing = getPricing(store.getState(), id);
 			// Check for the relevant data in the store for the requested date params
 			if (
-				(dateFromUrl && !hasValidDate(pricing, dateFromUrl)) ||
+				!hasValidDate(pricing, dateFromUrl) ||
 				(!dateFromUrl &&
 					!hasValidPricingInLimitedInventoryData(pricing))
 			) {
@@ -258,10 +289,14 @@ BookingFlow.getInitialProps = async ctx => {
 						fetchPricing({
 							productId: id,
 							lang,
+							...(isVariantFromUrlValid && {
+								variantId: variantFromUrl,
+							}),
 						}),
 					),
 				]);
 			}
+			pricing = getPricing(store.getState(), id);
 		}
 	}
 
@@ -285,88 +320,88 @@ BookingFlow.getInitialProps = async ctx => {
 	 *
 	 */
 
-	// All data variable required for routing
+	// All data variables required for routing
 	let calculatedLocationFromQuery = null;
 	let errorMessageToShow = null;
 	pricing = getPricing(store.getState(), id);
 	const booking = getBooking(store.getState(), id);
 	const product = getProduct(store.getState(), id);
-	const onDateChange = ({ id, date }) =>
-		store.dispatch(setBookingDate({ id, date }, false));
-	const onTimeChange = ({ id, time }) =>
-		store.dispatch(setBookingTime({ id, time }, false));
+	const isMultiVariant = isMultiVariantComboProduct(product);
 	const onVariantChange = ({ id, variantId }) =>
 		store.dispatch(
-			setBookingTourId({ id, tourId: Number(variantId) }, false),
+			setBookingVariantId({ id, variantId: Number(variantId) }, false),
 		);
+	const onDateChange = ({ id, date }) => {
+		store.dispatch(setBookingDate({ id, date }, false));
+	};
+	const onTimeChange = ({ id, time }) =>
+		store.dispatch(setBookingTime({ id, time }, false));
+	const onTourChange = ({ id, tourId }) =>
+		store.dispatch(setBookingTourId({ id, tourId: Number(tourId) }, false));
 	const onPeopleChange = ({ id, pricing, people }) =>
 		store.dispatch(setBookingPeople({ id, pricing, people }, false));
-	const onVariantTimePresentInUrl = ({ id, pricing, time, variantId }) =>
+	const onTourTimePresentInUrl = ({ id, pricing, time, tourId }) =>
 		store.dispatch(
-			setBookingSlot({ id, time, pricing, tourId: Number(variantId) }),
+			setBookingSlot({ id, time, pricing, tourId: Number(tourId) }),
 		);
-	const onVariantClick = (id, time, pricing, variantId) => {
+	const onTourDateChange = ({ id, date, tourId }) =>
+		store.dispatch(setTourDate({ id, date, tourId }, false));
+	const onTourTimeChange = ({ id, time, tourId }) => {
+		store.dispatch(setTourTime({ id, time, tourId }, false));
+	};
+	const onTourSlotChange = ({ id, time, tourId }) => {
 		store.dispatch(
-			setBookingTourId({ id, tourId: parseInt(variantId, 10) }, false),
-		);
-		store.dispatch(
-			setBookingSlot({
+			setTourSlot({
 				id,
 				time,
 				pricing,
-				tourId: parseInt(variantId, 10),
+				tourId: parseInt(tourId, 10),
 			}),
 		);
 	};
-	const onSetProductTypeAsDiscountedFuture = () =>
-		store.dispatch(setProductTypeAsDiscountedFuture());
-	const onSetSingleVariantDiscountedFutures = () =>
-		store.dispatch(setProductTypeAsSingleVariantDiscountedFuture());
+	const onTourPeopleChange = ({ id, pricing, people, tourId }) =>
+		store.dispatch(setTourPeople({ id, pricing, people, tourId }, false));
+	const getItineraryDetails = (lang, piid, callback) =>
+		store.dispatch(fetchItineraryDetails(lang, piid, callback));
 
-	// Discounted Futures
-	let isSingleVariantDiscountedFutures = false;
-	let discountedFuturesTours;
-	if (pricing && isDiscountedFutures) {
-		const { tourMap } = pricing;
-		discountedFuturesTours = getDiscountedFuturesTours(tourMap);
-		isSingleVariantDiscountedFutures =
-			discountedFuturesTours && discountedFuturesTours.size === 1;
+	let variantId = variantFromUrl;
+	// Auto-select Variant in case of single variant product
+	if (!isMultiVariant && hasComboVariants(product)) {
+		variantId = getAvailableVariants(product)?.first()?.get('id');
+		onVariantChange({ id, variantId });
 	}
-	if (isDiscountedFutures) {
-		onSetProductTypeAsDiscountedFuture();
-	}
+	const isCombo = isComboVariant(pricing, variantId);
 
-	if (
-		pricing &&
-		isSingleVariantDiscountedFutures &&
-		!asPath.includes('checkout')
-	) {
-		onSetSingleVariantDiscountedFutures();
-		let inventory = null;
-		const { inventoryMap } = pricing;
-		const discountedFuturesKey = takeOutKeys(discountedFuturesTours)[0];
-		inventoryMap.forEach(inv => {
-			if (inv.has(discountedFuturesKey)) {
-				inventory = inv.getIn([discountedFuturesKey, 0]);
-				return false;
-			}
-			return true;
-		});
-		const { startDate, startTime } = inventory;
-		onDateChange({ id, date: startDate });
-		onTimeChange({ id, time: startTime });
-		onVariantClick(id, startTime, pricing, discountedFuturesKey);
+	const onBookingStoreDataFetch = () => {
+		const {
+			id,
+			selectedVariantId,
+			selectedDate,
+			selectedTime,
+			selectedTourId,
+			groupSize,
+			selectionMap,
+		} = booking;
+		const people = {
+			groupSize,
+			selectionMap,
+		};
+		const errorMessageFromURL = getErrorMessageFromUrl(location);
+		if (errorMessageFromURL) {
+			errorMessageToShow = errorMessageFromURL;
+		}
 		calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 			id,
-			pricing,
-			booking,
+			getPricing(store.getState(), id),
+			getBooking(store.getState(), id),
 			{
 				location,
 				lang,
-				date: startDate,
-				time: startTime,
-				variantId: discountedFuturesKey,
-				isDiscountedFutures: '1',
+				variantId: selectedVariantId,
+				date: selectedDate,
+				time: selectedTime,
+				tourId: selectedTourId,
+				pax: getSanitizedPaxQuery(people),
 			},
 			isServer,
 			res,
@@ -375,19 +410,159 @@ BookingFlow.getInitialProps = async ctx => {
 			helmetFunctions,
 			calculatedLocationFromQuery,
 			isServer,
+			isCombo,
+			errorMessageToShow,
+			location,
+		};
+	};
+
+	// 3DS  Failure
+	if (isServer && hasValidSourcePiid(sourcePiidFromUrl)) {
+		getItineraryDetails(lang, sourcePiidFromUrl, onBookingStoreDataFetch);
+	}
+
+	if (isMultiVariant && !hasValidVariant(pricing, variantId)) {
+		const { id } = product;
+		const productPageQuery = '?variantId=UNSELECTED';
+		return {
+			helmetFunctions,
+			calculatedLocationFromQuery: {
+				calculatedRoute: `/tour/${id}${productPageQuery}`,
+				calculatedHref: `/tour/${id}`,
+				calculatedPagesRoute: `/tour/[id]${productPageQuery}`,
+			},
+			isServer,
+			isCombo,
 			errorMessageToShow,
 			location,
 		};
 	}
 
-	// 3DS  Failure
-	if (isServer) {
-		if (hasValidSourcePiid(sourcePiidFromUrl)) {
-			const errorMessageFromURL = getErrorMessageFromUrl(location);
-			if (errorMessageFromURL) {
-				errorMessageToShow = errorMessageFromURL;
-			}
+	if (isCombo && isServer) {
+		let selectionQuery = {};
+		const { tourIds, tours } = pricing;
+		if (hasValidVariant(pricing, variantId)) {
+			selectionQuery = {
+				[QUERY_PARAM.VARIANT_ID]: variantId,
+			};
+			onVariantChange({ id, variantId });
 		}
+		const tourCount = tourIds.size;
+		let stage = BOOKING_FLOW_STAGE.SELECT;
+		let comboStep = 1;
+		let comboSubstep = COMBO_SUBSTEP.DATE_TIME;
+		let isEditFlow = false;
+		const customFieldTourIndex =
+			tours?.findIndex(tour =>
+				tour
+					?.get('userFields')
+					.some(
+						userField =>
+							(userField?.get('name') === FIELD_NAME.CUSTOM ||
+								userField?.get('level') ===
+									FIELD_LEVEL.ALL_CUSTOMER) &&
+							userField?.get('required'),
+					),
+			) ?? -1;
+
+		tourIds.forEach((tourId, index) => {
+			let tourSelectionQuery = {};
+			const tourDateFromUrl = getTourDateFromUrl(location, tourId);
+			if (hasValidTourDate(pricing, tourDateFromUrl, tourId)) {
+				const dateQueryParam = `${QUERY_PARAM.DATE}.${tourId}`;
+				tourSelectionQuery = {
+					[dateQueryParam]: tourDateFromUrl,
+				};
+				onTourDateChange({ id, date: tourDateFromUrl, tourId });
+
+				const tourTimeFromUrl = getTourTimeFromUrl(location, tourId);
+				if (
+					hasValidTourTime(
+						pricing,
+						tourDateFromUrl,
+						tourTimeFromUrl,
+						tourId,
+					)
+				) {
+					const timeQueryParam = `${QUERY_PARAM.TIME}.${tourId}`;
+					tourSelectionQuery = {
+						[dateQueryParam]: tourDateFromUrl,
+						[timeQueryParam]: tourTimeFromUrl,
+					};
+					const time = getFirstAvailableTimeInTourDate(
+						pricing,
+						tourId,
+						tourDateFromUrl,
+						tourTimeFromUrl,
+					);
+					comboSubstep = COMBO_SUBSTEP.PAX_FIELDS;
+					onTourTimeChange({ id, time, tourId });
+					onTourSlotChange({ id, time, tourId });
+
+					const tourPaxFromUrl = getTourPaxFromUrl(location, tourId);
+					const people = getValidTourPax(
+						pricing,
+						variantId,
+						Number(tourId),
+						tourDateFromUrl,
+						time,
+						tourPaxFromUrl,
+					);
+					if (hasValidPax(people)) {
+						tourSelectionQuery = {
+							[dateQueryParam]: tourDateFromUrl,
+							[timeQueryParam]: tourTimeFromUrl,
+							...getSanitizedTourPaxQuery(people, tourId),
+						};
+						comboSubstep = COMBO_SUBSTEP.DATE_TIME;
+						onTourPeopleChange({ id, pricing, people, tourId });
+						if (
+							Number(editVariantId) === Number(tourId) ||
+							isEditFlow
+						) {
+							// user is editing selection, early return guarantees comboStep is restored correctly
+							// and user is not redirected to checkout flow.
+							isEditFlow = true;
+							return;
+						}
+						if (
+							comboStep === tourCount &&
+							customFieldTourIndex === -1
+						) {
+							stage = BOOKING_FLOW_STAGE.CHECKOUT;
+						}
+						if (comboStep === index + 1) {
+							comboStep++;
+						}
+					}
+				}
+			}
+			selectionQuery = {
+				...selectionQuery,
+				...tourSelectionQuery,
+			};
+		});
+		calculatedLocationFromQuery = getBookingFlowRoutes({
+			id,
+			lang,
+			query: selectionQuery,
+			stage,
+			source: 'index',
+		});
+		if (customFieldTourIndex !== -1) {
+			comboStep = Math.min(comboStep, customFieldTourIndex + 1);
+		}
+
+		return {
+			helmetFunctions,
+			calculatedLocationFromQuery,
+			isServer,
+			location,
+			errorMessageToShow,
+			isCombo,
+			comboStep,
+			comboSubstep,
+		};
 	}
 
 	// Mobile Routing
@@ -395,32 +570,35 @@ BookingFlow.getInitialProps = async ctx => {
 		!PlatformUtils.isDesktop() &&
 		getFlowType(pricing) === BOOKING_FLOW_TYPE.NORMAL &&
 		isServer &&
+		!isCombo &&
 		!isDigitalExperienceCity
 	) {
-		//  Mobile Routing
+		if (hasValidVariant(pricing, variantId)) {
+			onVariantChange({ id, variantId });
+		}
 		if (hasValidDate(pricing, dateFromUrl)) {
 			onDateChange({ id, date: dateFromUrl });
-			if (hasValidVariant(pricing, dateFromUrl, variantFromUrl)) {
-				onVariantChange({ id, variantId: variantFromUrl });
+			if (hasValidTour(pricing, dateFromUrl, tourFromUrl)) {
+				onTourChange({ id, tourId: tourFromUrl });
 				if (
-					hasValidTimeUnderVariant(
+					hasValidTimeUnderTour(
 						pricing,
 						dateFromUrl,
-						variantFromUrl,
+						tourFromUrl,
 						timeFromUrl,
 					)
 				) {
-					const time = getFirstAvailableTimeInVariant(
+					const time = getFirstAvailableTimeInTour(
 						pricing,
 						dateFromUrl,
-						variantFromUrl,
+						tourFromUrl,
 						timeFromUrl,
 					);
 					onTimeChange({ id, time });
-					onVariantTimePresentInUrl({
+					onTourTimePresentInUrl({
 						id,
 						pricing,
-						variantId: variantFromUrl,
+						tourId: tourFromUrl,
 						time,
 					});
 					const people = getValidPax(
@@ -428,13 +606,13 @@ BookingFlow.getInitialProps = async ctx => {
 						cookies,
 						dateFromUrl,
 						time,
-						variantFromUrl,
+						tourFromUrl,
 						paxFromUrl,
 						product,
 					);
 					if (hasValidPax(people)) {
 						onPeopleChange({ id, pricing, people });
-						// Valid: date, variantId, time, pax
+						// Valid: date, tourId, time, pax
 						calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 							id,
 							pricing,
@@ -442,8 +620,9 @@ BookingFlow.getInitialProps = async ctx => {
 							{
 								location,
 								lang,
+								variantId,
 								date: dateFromUrl,
-								variantId: variantFromUrl,
+								tourId: tourFromUrl,
 								time,
 								pax: getSanitizedPaxQuery(people),
 							},
@@ -454,11 +633,12 @@ BookingFlow.getInitialProps = async ctx => {
 							helmetFunctions,
 							calculatedLocationFromQuery,
 							isServer,
+							isCombo,
 							errorMessageToShow,
 							location,
 						};
 					}
-					// Valid: date, variantId, time && Invalid: pax
+					// Valid: date, tourId, time && Invalid: pax
 					calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 						id,
 						pricing,
@@ -466,8 +646,9 @@ BookingFlow.getInitialProps = async ctx => {
 						{
 							location,
 							lang,
+							variantId,
 							date: dateFromUrl,
-							variantId: variantFromUrl,
+							tourId: tourFromUrl,
 							time,
 						},
 						isServer,
@@ -477,11 +658,12 @@ BookingFlow.getInitialProps = async ctx => {
 						helmetFunctions,
 						calculatedLocationFromQuery,
 						isServer,
+						isCombo,
 						errorMessageToShow,
 						location,
 					};
 				}
-				// Valid: date, variantId && Invalid: time, pax
+				// Valid: date, tourId && Invalid: time, pax
 				calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 					id,
 					pricing,
@@ -489,19 +671,21 @@ BookingFlow.getInitialProps = async ctx => {
 					{
 						location,
 						lang,
+						variantId,
 						date: dateFromUrl,
-						variantId: variantFromUrl,
+						tourId: tourFromUrl,
 					},
 				);
 				return {
 					helmetFunctions,
 					calculatedLocationFromQuery,
 					isServer,
+					isCombo,
 					errorMessageToShow,
 					location,
 				};
 			}
-			// Valid: date && Invalid: variantId, time, pax
+			// Valid: date && Invalid: tourId, time, pax
 			calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 				id,
 				pricing,
@@ -509,6 +693,7 @@ BookingFlow.getInitialProps = async ctx => {
 				{
 					location,
 					lang,
+					variantId,
 					date: dateFromUrl,
 				},
 			);
@@ -516,35 +701,59 @@ BookingFlow.getInitialProps = async ctx => {
 				helmetFunctions,
 				calculatedLocationFromQuery,
 				isServer,
+				isCombo,
 				errorMessageToShow,
 				location,
 			};
 		}
+		calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
+			id,
+			pricing,
+			booking,
+			{
+				location,
+				lang: lang,
+				variantId,
+			},
+			isServer,
+			res,
+		);
+		return {
+			helmetFunctions,
+			calculatedLocationFromQuery,
+			isServer,
+			isCombo,
+			errorMessageToShow,
+			location,
+		};
 	}
 
-	if (isServer && !isDigitalExperienceCity) {
+	if (isServer && !isCombo && !isDigitalExperienceCity) {
+		if (hasValidVariant(pricing, variantId)) {
+			onVariantChange({ id, variantId });
+		}
 		if (hasValidDate(pricing, dateFromUrl)) {
 			onDateChange({ id, date: dateFromUrl });
 			if (hasValidTime(pricing, dateFromUrl, timeFromUrl)) {
-				const time = getFirstAvailableTimeAcrossVariants(
+				const time = getFirstAvailableTimeAcrossTours(
 					pricing,
 					dateFromUrl,
 					timeFromUrl,
 				);
 				onTimeChange({ id, time });
 				if (
-					hasValidVariantUnderTime(
+					hasValidTourUnderTime(
 						pricing,
 						dateFromUrl,
 						time,
-						variantFromUrl,
+						tourFromUrl,
 					)
 				) {
-					onVariantChange({ id, variantId: variantFromUrl });
-					onVariantTimePresentInUrl({
+					onTourChange({ id, tourId: tourFromUrl });
+					onTourTimePresentInUrl({
 						id,
 						pricing,
-						variantId: variantFromUrl,
+						tourId: tourFromUrl,
 						time,
 					});
 					const people = getValidPax(
@@ -552,13 +761,13 @@ BookingFlow.getInitialProps = async ctx => {
 						cookies,
 						dateFromUrl,
 						time,
-						variantFromUrl,
+						tourFromUrl,
 						paxFromUrl,
 						product,
 					);
 					if (hasValidPax(people)) {
 						onPeopleChange({ id, pricing, people });
-						// Valid: date, time, variantId, pax
+						// Valid: date, time, tourId, pax
 						calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 							id,
 							pricing,
@@ -566,9 +775,10 @@ BookingFlow.getInitialProps = async ctx => {
 							{
 								location,
 								lang,
+								variantId,
 								date: dateFromUrl,
 								time,
-								variantId: variantFromUrl,
+								tourId: tourFromUrl,
 								pax: getSanitizedPaxQuery(people),
 							},
 							isServer,
@@ -578,11 +788,12 @@ BookingFlow.getInitialProps = async ctx => {
 							helmetFunctions,
 							calculatedLocationFromQuery,
 							isServer,
+							isCombo,
 							errorMessageToShow,
 							location,
 						};
 					}
-					// Valid: date, time, variantId && Invalid: pax
+					// Valid: date, time, tourId && Invalid: pax
 					calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 						id,
 						pricing,
@@ -590,9 +801,10 @@ BookingFlow.getInitialProps = async ctx => {
 						{
 							location,
 							lang,
+							variantId,
 							date: dateFromUrl,
 							time,
-							variantId: variantFromUrl,
+							tourId: tourFromUrl,
 						},
 						isServer,
 						res,
@@ -601,11 +813,12 @@ BookingFlow.getInitialProps = async ctx => {
 						helmetFunctions,
 						calculatedLocationFromQuery,
 						isServer,
+						isCombo,
 						errorMessageToShow,
 						location,
 					};
 				}
-				// Valid: date, time && Invalid: variantId, pax
+				// Valid: date, time && Invalid: tourId, pax
 				calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 					id,
 					pricing,
@@ -613,6 +826,7 @@ BookingFlow.getInitialProps = async ctx => {
 					{
 						location,
 						lang,
+						variantId,
 						date: dateFromUrl,
 						time,
 					},
@@ -623,11 +837,12 @@ BookingFlow.getInitialProps = async ctx => {
 					helmetFunctions,
 					calculatedLocationFromQuery,
 					isServer,
+					isCombo,
 					errorMessageToShow,
 					location,
 				};
 			}
-			// Valid: date && Invalid: time, variantId, pax
+			// Valid: date && Invalid: time, tourId, pax
 			calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
 				id,
 				pricing,
@@ -635,6 +850,7 @@ BookingFlow.getInitialProps = async ctx => {
 				{
 					location,
 					lang: lang,
+					variantId,
 					date: dateFromUrl,
 				},
 				isServer,
@@ -644,10 +860,31 @@ BookingFlow.getInitialProps = async ctx => {
 				helmetFunctions,
 				calculatedLocationFromQuery,
 				isServer,
+				isCombo,
 				errorMessageToShow,
 				location,
 			};
 		}
+		calculatedLocationFromQuery = getCorrectRouteToBookingFlow(
+			id,
+			pricing,
+			booking,
+			{
+				location,
+				lang: lang,
+				variantId,
+			},
+			isServer,
+			res,
+		);
+		return {
+			helmetFunctions,
+			calculatedLocationFromQuery,
+			isServer,
+			isCombo,
+			errorMessageToShow,
+			location,
+		};
 	}
 
 	// No query params -> Send the user to first stage of flow
@@ -663,18 +900,12 @@ BookingFlow.getInitialProps = async ctx => {
 			isServer,
 			res,
 		);
-		return {
-			helmetFunctions,
-			calculatedLocationFromQuery,
-			isServer,
-			errorMessageToShow,
-			location,
-		};
 	}
 	return {
 		helmetFunctions,
 		calculatedLocationFromQuery,
 		isServer,
+		isCombo,
 		errorMessageToShow,
 		location,
 	};
@@ -688,7 +919,7 @@ const reducers = {
 	seatSVGs,
 	fetchingStatus,
 	similarProductStore,
-	orderStatus,
+	orderList,
 	orderDetails,
 	orderStatusConfirmation,
 	paymentGatewayDetails: paymentGatewayStore,

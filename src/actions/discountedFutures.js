@@ -13,6 +13,6 @@ export const setProductTypeAsDiscountedFuture = () => ({
 	type: ActionTypes.DISCOUNTED_FUTURE_PRODUCT_TYPE,
 });
 
-export const setProductTypeAsSingleVariantDiscountedFuture = () => ({
-	type: ActionTypes.DISCOUNTED_FUTURE_SINGLE_VARIANT_PRODUCT_TYPE,
+export const setProductTypeAsSingleTourDiscountedFuture = () => ({
+	type: ActionTypes.DISCOUNTED_FUTURE_SINGLE_TOUR_PRODUCT_TYPE,
 });

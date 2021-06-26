@@ -20,7 +20,7 @@ const Wrapper = styled.div`
 	.best-price {
 		text-transform: uppercase;
 		color: ${colors.PINK};
-		font-family: ${fonts.HALYARD_TEXT};
+		font-family: ${fonts.HALYARD.TEXT};
 		letter-spacing: 0.08em;
 		font-size: 1em;
 		font-weight: 500;

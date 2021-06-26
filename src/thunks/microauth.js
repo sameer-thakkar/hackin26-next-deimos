@@ -3,7 +3,6 @@ import { getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 import MicroauthCreation from 'Models/microauth/microauthCreation';
-import PaymentDetails from 'Models/AMBooking/paymentDetails';
 import {
 	changeMicroauthStatus,
 	handleMicroauthAttemptFailure,
@@ -14,13 +13,18 @@ import { fetchPaymentToken } from 'Utils/paymentUtils';
 import { setBookingStage } from 'Actions/booking';
 import { BOOKING_FLOW_STAGE, MICROAUTH_STATUS } from 'Constants/constants';
 import { getUserEmailFromUserFields } from 'Utils/bookingUtils';
+import CardDetails from 'Models/AMBooking/cardDetails';
 
 export const initiateMicroauth = (data, bookingRequest, paymentToken) => {
 	const { paymentTransactionId } = data;
-	const { paymentGatewayCode, paymentCard, booking } = bookingRequest;
+	const {
+		paymentGateway,
+		paymentCard,
+		booking: { userFields },
+	} = bookingRequest;
 	const { cardNumber } = paymentCard;
-	const email = getUserEmailFromUserFields(booking);
-	const paymentDetails = new PaymentDetails(
+	const email = getUserEmailFromUserFields({ userFields });
+	const paymentDetails = new CardDetails(
 		fromJS({
 			token: paymentToken.token,
 			country: paymentToken.country,
@@ -34,7 +38,7 @@ export const initiateMicroauth = (data, bookingRequest, paymentToken) => {
 		fromJS({
 			email,
 			paymentDetails,
-			paymentGatewayCode,
+			paymentGatewayCode: paymentGateway,
 			paymentTransactionId,
 		}),
 	);

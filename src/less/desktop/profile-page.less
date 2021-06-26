@@ -79,7 +79,7 @@
 	.-box-shadow(0 5px 15px 0 rgba(0, 0, 0, 0.03));
 	width: @navigation-section-width;
 	background: @white;
-	min-height: 100vh;
+	height: max-content;
 	margin-top: -20em;
 	flex-shrink: 0;
 
@@ -181,14 +181,17 @@
 
 .profile-right-section {
 	width: 34em;
-	min-height: 100vh;
+	margin-top: 3rem;
+	padding-bottom: 3.2rem;
+	height: max-content;
 	background: @white;
 	display: grid;
+	grid-template-rows: repeat(2, max-content);
 	justify-content: center;
 
 	.section-title {
 		display: flex;
-		padding: 2em 0em;
+		padding: 2em 0;
 		justify-content: space-between;
 
 		.title {

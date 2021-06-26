@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import styled from 'styled-components';
 import Header, {
 	HeaderDropdown,
@@ -12,14 +12,14 @@ import PlatformUtils from 'Utils/platformUtils';
 import chevronDown from 'Static/svg/desktop/chevronDown.svg';
 import {
 	ContentWrapper,
-	H2,
 	FilterWrapper,
+	H2,
 	Markdown,
 } from 'Components/common/covid19Travel/elements';
 import { Dropdown as Select } from '@headout/aer';
 import {
-	ATTRACTION_TRACKER_AIRTABLE_LINK,
 	AIRTABLE_BASE_LINK,
+	ATTRACTION_TRACKER_AIRTABLE_LINK,
 	COVID_PAGES_MORE_READS,
 } from 'Constants/constants';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -45,16 +45,19 @@ const SubHeader = styled.div`
 	margin-bottom: 32px;
 	top: 0;
 	z-index: 11;
+
 	${LiveUpdates} {
 		color: #fff;
 		transition: margin-left 0.4s ease-in-out, opacity 0.3s ease-in-out !important;
 	}
+
 	@media (max-width: 768px) {
+		height: 46px;
+		margin-bottom: 24px;
+
 		${LiveUpdates} {
 			display: none;
 		}
-		height: 46px;
-		margin-bottom: 24px;
 	}
 `;
 
@@ -68,6 +71,7 @@ const SubHeaderInternal = styled.div`
 	display: grid;
 	grid-template-columns: repeat(6, max-content);
 	grid-column-gap: 64px;
+
 	@media (max-width: 768px) {
 		grid-column-gap: 24px;
 		overflow-x: auto;
@@ -82,6 +86,7 @@ const SubHeaderItem = ({ to, children }) => {
 				font-size: 18px !important;
 				line-height: 20px !important;
 				cursor: pointer;
+
 				@media (max-width: 768px) {
 					font-size: 14px !important;
 					line-height: 160% !important;
@@ -114,6 +119,7 @@ const MobileDisclaimerPopup = styled.div`
 	transform: translateX(-50%);
 	width: calc(100% - 28px - 16px);
 	z-index: 11;
+
 	path {
 		stroke: #fff;
 	}

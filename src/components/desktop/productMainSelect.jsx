@@ -15,7 +15,7 @@ import {
 	skipDateSelection,
 } from 'Utils/bookingFlowUtils';
 import { trackEvent } from 'Utils/analytics';
-import CheckoutHeader from 'Containers/desktop/headerBookingFlow';
+import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
@@ -41,6 +41,7 @@ class ProductMainSelect extends ProductMainSelectBase {
 		const {
 			product: { id },
 			router,
+			booking: { selectedTourId, selectedVariantId },
 		} = this.props;
 		const { query, pathname, asPath } = router;
 		const location = getLocationObjectFromRouter(query, pathname, asPath);
@@ -50,14 +51,10 @@ class ProductMainSelect extends ProductMainSelectBase {
 			id,
 			stage,
 			date,
+			tourId: selectedTourId,
+			variantId: selectedVariantId,
 		});
 	};
-
-	getProductImage() {
-		const { product } = this.props;
-		const imageUrl = getPrimaryImageUrl(product);
-		return getImgixImageUrlFixed(imageUrl, 400, 300, 30);
-	}
 
 	sendAnalyticsEvent = () => {
 		if (this.props.booking) {
@@ -82,7 +79,7 @@ class ProductMainSelect extends ProductMainSelectBase {
 			const address = getAddressAsString(product);
 			return (
 				<div className='product-booking-wrapper'>
-					<CheckoutHeader />
+					<BookingFlowHeader />
 					<div className='product-page-wrapper product-select-wrapper'>
 						<div className='product-page-pane-wrapper'>
 							<div className='product-page-center'>

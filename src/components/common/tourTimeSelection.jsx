@@ -1,0 +1,68 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import { List } from 'immutable';
+import { filterSeatMapBySlot } from 'Utils/seatmapUtils';
+
+class TourTimeSelection extends React.Component {
+	static propTypes = {
+		seatSVG: PropTypes.string,
+		pricing: PropTypes.object.isRequired,
+		booking: PropTypes.object.isRequired,
+		date: PropTypes.string.isRequired,
+		filteredTime: PropTypes.string,
+		onTimeChange: PropTypes.func.isRequired,
+		onSlotChange: PropTypes.func.isRequired,
+		availableSeatsMap: PropTypes.object,
+		cookies: PropTypes.object.isRequired,
+	};
+
+	state = {
+		highlightedTourId: 0,
+		clickedTourId: 0,
+		seatmapData: new List(),
+	};
+
+	componentWillReceiveProps(nextProps) {
+		if (this.props.date !== nextProps.date) {
+			this.setState({
+				highlightedTourId: 0,
+				clickedTourId: 0,
+				seatmapData: new List(),
+			});
+		}
+	}
+
+	onSvgClick = tourId => {
+		this.setState({
+			highlightedTourId: Number(tourId),
+			clickedTourId: Number(tourId),
+			seatmapData: this.getCorrespondingSeatMapData(tourId),
+		});
+	};
+
+	onSvgHover = tourId => {
+		if (
+			!(
+				this.state.clickedTourId ||
+				this.state.highlightedTourId === Number(tourId)
+			)
+		) {
+			this.setState({
+				highlightedTourId: Number(tourId),
+				seatmapData: this.getCorrespondingSeatMapData(tourId),
+			});
+		}
+	};
+
+	getCorrespondingSeatMapData(tourId, time) {
+		const { availableSeatsMap, date } = this.props;
+		return filterSeatMapBySlot({
+			availableSeatsMap,
+			date,
+			time,
+			tourId,
+		});
+	}
+}
+
+export default TourTimeSelection;

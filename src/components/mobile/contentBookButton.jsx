@@ -2,13 +2,25 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
-import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
-import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
+import {
+	getAnalyticsFlowType,
+	getBookingFlowUrl,
+} from 'Utils/bookingFlowUtils';
+import {
+	getBooking,
+	getPricing,
+	getProduct,
+	getSelectedVariantId,
+} from 'Utils/stateUtils';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import withAmp from 'HOC/withAmp';
-import { getExperiencePageUrl } from 'Utils/productUtils';
+import {
+	getExperiencePageUrl,
+	isMultiVariantComboProduct,
+} from 'Utils/productUtils';
 import { QUERY_PARAM } from 'Constants/constants';
+import { trackEvent } from 'Utils/analytics';
 
 class ContentBookButtonElements extends React.Component {
 	displayName = 'ContentBookButton';
@@ -21,6 +33,8 @@ class ContentBookButtonElements extends React.Component {
 		params: PropTypes.object.isRequired,
 		handleNextStepModalClick: PropTypes.func,
 		amp: PropTypes.bool,
+		selectedVariantId: PropTypes.number,
+		scrollToVariantSection: PropTypes.func,
 	};
 
 	isProductAvailable = () => {
@@ -38,30 +52,70 @@ class ContentBookButtonElements extends React.Component {
 	};
 
 	handleCTAClick = () => {
-		const { handleNextStepModalClick } = this.props;
+		const {
+			product,
+			selectedVariantId,
+			scrollToVariantSection,
+			handleNextStepModalClick,
+			pricing,
+		} = this.props;
+		const isMultiVariantCombo = isMultiVariantComboProduct(product);
 		const isProductAvailable = this.isProductAvailable();
 		const isDiscountedFuturesAvailable = this.isDiscountedFuturesAvailable();
-		if (isProductAvailable && isDiscountedFuturesAvailable) {
+		if (isMultiVariantCombo && !selectedVariantId) {
+			scrollToVariantSection();
+		} else if (isProductAvailable && isDiscountedFuturesAvailable) {
 			handleNextStepModalClick();
 		} else {
+			const { product, selectedVariantId } = this.props;
+			const { id } = product;
+			const isCombo = isMultiVariantComboProduct(product);
+			if (isCombo)
+				trackEvent({
+					eventName: 'Lets Go CTA Clicked',
+					'Tour Group ID': id,
+					'Variant ID': selectedVariantId,
+					Position: 'Sticky Footer Mobile',
+					'Flow Type': getAnalyticsFlowType(pricing),
+				});
 			this.routeToBookingFlow();
 		}
 	};
 
 	routeToBookingFlow = () => {
 		const {
-			product: { id },
+			product,
 			params: { lang },
+			selectedVariantId,
 		} = this.props;
+		const { id } = product;
 		const isProductAvailable = this.isProductAvailable();
+		const variantId =
+			isMultiVariantComboProduct(product) && selectedVariantId;
 		const isDiscountedFuturesAvailable = this.isDiscountedFuturesAvailable();
 		const onlyDiscountedFutures =
 			isDiscountedFuturesAvailable && !isProductAvailable;
-		const { protocol, hostname } = window.location;
-		window.location = `${protocol}//${hostname}${getBookingFlowUrl({
+		window.location = getBookingFlowUrl({
 			id,
 			lang,
-		})}${onlyDiscountedFutures ? `?isDiscountedFutures=1` : ''}`;
+			variantId,
+			isDiscountedFutures: onlyDiscountedFutures,
+		});
+	};
+
+	getCtaText = () => {
+		const { product, selectedVariantId } = this.props;
+		const isMultiVariantCombo = isMultiVariantComboProduct(product);
+		const isProductAvailable = this.isProductAvailable();
+		const isDiscountedFuturesAvailable = this.isDiscountedFuturesAvailable();
+		switch (true) {
+			case isMultiVariantCombo && !selectedVariantId:
+				return strings.SELECT_TICKET;
+			case isDiscountedFuturesAvailable && !isProductAvailable:
+				return strings.DISCOUNTED_FUTURE.CTA_TEXT;
+			default:
+				return strings.CBB_CTA;
+		}
 	};
 
 	render() {
@@ -72,14 +126,9 @@ class ContentBookButtonElements extends React.Component {
 		} = this.props;
 		const isProductAvailable = this.isProductAvailable();
 		const isDiscountedFuturesAvailable = this.isDiscountedFuturesAvailable();
-		const ctaText =
-			isDiscountedFuturesAvailable && !isProductAvailable
-				? strings.DISCOUNTED_FUTURE.CTA_TEXT
-				: strings.CBB_CTA;
-
 		const onlyDiscountedFutures =
 			isDiscountedFuturesAvailable && !isProductAvailable;
-
+		const ctaText = this.getCtaText();
 		let bookingFlowAmpUrl;
 		if (isDiscountedFuturesAvailable && !onlyDiscountedFutures) {
 			bookingFlowAmpUrl = getExperiencePageUrl({
@@ -102,7 +151,6 @@ class ContentBookButtonElements extends React.Component {
 				<a
 					className='book-now-wrapper block'
 					target={amp ? null : '_blank'}
-					onClick={amp ? null : this.handleCTAClick}
 					href={amp ? bookingFlowAmpUrl : null}
 				>
 					<div className='book-now available'>
@@ -128,6 +176,7 @@ const mapStateToProps = (state, ownProps) => {
 		booking: getBooking(state, id),
 		location: ownProps.router,
 		params: ownProps.router.query,
+		selectedVariantId: getSelectedVariantId(state, String(id)),
 	};
 };
 

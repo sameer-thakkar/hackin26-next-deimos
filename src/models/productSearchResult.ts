@@ -25,14 +25,14 @@ class ListingPrice extends Record(
 	public otherPricesExist: boolean;
 }
 
-class PrimaryCategory extends Record(
+class PrimaryCollection extends Record(
 	{
 		id: null,
 		name: '',
 		displayName: '',
 		url: '',
 	},
-	'PrimaryCategory',
+	'PrimaryCollection',
 ) {
 	public id: number;
 	public name: string;
@@ -51,7 +51,7 @@ class ProductSearchResult extends Record(
 		listingPrice: null,
 		name: '',
 		neighbourhood: '',
-		primaryCategory: null,
+		primaryCollection: null,
 		reviewCount: null,
 	},
 	'ProductSearchResult',
@@ -63,9 +63,9 @@ class ProductSearchResult extends Record(
 	public cityCode: string;
 	public imageUrl: string;
 	public neighbourhood?: string;
-	public primaryCategoryDisplayName?: string;
+	public primaryCollectionDisplayName?: string;
 	public listingPrice?: ListingPrice;
-	public primaryCategory?: PrimaryCategory;
+	public primaryCollection?: PrimaryCollection;
 	public callToAction?: string;
 	public isHidden: boolean;
 	public currencyCode?: string;

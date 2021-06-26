@@ -17,7 +17,7 @@ export default class PersonNumberPicker extends React.Component {
 
 	componentDidMount() {
 		const { onSelectionChange, personType, selectedNumber } = this.props;
-		onSelectionChange(personType, selectedNumber);
+		onSelectionChange(personType, selectedNumber, false);
 	}
 
 	shouldComponentUpdate(nextProps) {

@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import PageLoader from 'Components/common/pageLoader';
-import Header from './bookingFlowHeader';
 import VoucherConfirmation from 'Components/common/voucherConfirmation';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -43,7 +42,7 @@ import {
 	getMicroauthDetails,
 	getMicroauthVerificationStatus,
 } from 'Utils/bookingUtils';
-import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
+import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
 import { setBookingFlowVariablesInDataLayer } from 'Utils/analytics';
 import { AlertIconSvg } from 'Assets/svg/alert';
 import { productStore, similarProductStore } from 'Reducers/product';
@@ -53,9 +52,9 @@ import { paymentCard } from 'Reducers/paymentCard';
 import { fetchingStatus } from 'Reducers/fetch';
 import {
 	orderDetails,
-	orderStatus,
+	orderList,
 	orderStatusConfirmation,
-} from 'Reducers/orderStatus';
+} from 'Reducers/order';
 import { paymentGatewayStore } from 'Reducers/paymentGateway';
 import { ticketStore } from 'Reducers/ticket';
 import { pricingStore } from 'Reducers/pricing';
@@ -68,6 +67,7 @@ import { selectedSeatsValidationDetails } from 'Reducers/selectedSeatsValidation
 import { discountedFutures } from 'Reducers/discountedFutures';
 import { creditsDiscountedSlabs } from 'Reducers/creditsDiscountedSlabs';
 import { withReducers } from 'Store/injectReducers';
+import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 
 class MicroauthPage extends React.Component {
 	static propTypes = {
@@ -294,7 +294,7 @@ class MicroauthPage extends React.Component {
 			bookingResponse: { pricePayableClientCurrencyAmount },
 		} = booking;
 		const pricePayable =
-			getPricePayable(getBreakup(booking)) ||
+			getPricePayable(getBreakupObject(booking)) ||
 			pricePayableClientCurrencyAmount;
 		const microauthDetails = getMicroauthDetails(booking);
 		const { id: microauthTransactionId, scale } = microauthDetails;
@@ -349,7 +349,7 @@ class MicroauthPage extends React.Component {
 		const imageNumber = 1;
 		return (
 			<div className='microauth-page-container'>
-				<Header id={id} showBreadCrumbs={false} />
+				<BookingFlowHeader />
 				<div className='microauth-page-body'>
 					<div className='microauth-wrapper'>
 						<div className='microauth-section primary-section'>
@@ -494,7 +494,7 @@ const reducers = {
 	seatSVGs,
 	fetchingStatus,
 	similarProductStore,
-	orderStatus,
+	orderList,
 	orderDetails,
 	orderStatusConfirmation,
 	paymentGatewayDetails: paymentGatewayStore,

@@ -7,15 +7,15 @@ import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import { getBooking, getPricing } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
-import DateButton from 'Components/mobile/dateButton';
+import DateButton from 'Components/common/dateButton';
 import { setBookingDate } from 'Actions/booking';
 /* Comp */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 /* Const */
 import { strings } from 'Constants/strings';
-import { BOOKING_FLOW_TYPE, VARIANT_FLOW_TYPE } from 'Constants/constants';
+import { BOOKING_FLOW_TYPE, TOUR_FLOW_TYPE } from 'Constants/constants';
 /* Utils */
-import { isSingleVariantProduct } from 'Utils/bookingFlowUtils';
+import { isSingleTourProduct } from 'Utils/bookingFlowUtils';
 import { getDateFromUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 
@@ -324,18 +324,15 @@ class HorizontalDateList extends React.Component {
 
 	sendAnalyticsEvent = () => {
 		const { inventoryStructure, id, isSeatMap } = this.props;
-		const isMultiVariant = !isSingleVariantProduct(inventoryStructure);
-		const variantFLowType = isMultiVariant
-			? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
-			: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW;
-		// Analytics Mobile Events # Calendar Viewed: VARIANT FLOW
+		const isMultiTour = !isSingleTourProduct(inventoryStructure);
+		const tourFlowType = isMultiTour
+			? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
+			: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW;
 		trackEvent({
 			eventName: 'Calendar Viewed',
 			'Tour Group ID': id,
 			'Calendar Type': 'popup',
-			'Flow Type': isSeatMap
-				? BOOKING_FLOW_TYPE.SEATMAP
-				: variantFLowType,
+			'Flow Type': isSeatMap ? BOOKING_FLOW_TYPE.SEATMAP : tourFlowType,
 		});
 	};
 

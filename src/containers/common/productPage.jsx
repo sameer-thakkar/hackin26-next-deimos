@@ -2,7 +2,11 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { fromJS, List } from 'immutable';
-import { resetBookingStore, setBookingStage } from 'Actions/booking';
+import {
+	resetBookingStore,
+	setBookingStage,
+	setBookingVariantId,
+} from 'Actions/booking';
 import { changeCity } from 'Actions/city';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
 import { fetchProduct } from 'Thunks/product';
@@ -19,8 +23,8 @@ import {
 	getCitiesMap,
 	getHost,
 	getSandboxID,
+	getSelectedVariantId,
 	getUser,
-	isBot,
 } from 'Utils/stateUtils';
 import { getReviewsFromStore } from 'Utils/reviewUtils';
 import { formatPrice } from 'Utils/gen';
@@ -54,7 +58,9 @@ class ProductPageElements extends React.Component {
 		onUrlChange: PropTypes.func.isRequired,
 		onStageChange: PropTypes.func.isRequired,
 		host: PropTypes.string.isRequired,
-		onOpenSafetyDetailsModal: PropTypes.func,
+		onOpenSafetyDetailsModal: PropTypes.func.isRequired,
+		selectVariantId: PropTypes.func.isRequired,
+		variantId: PropTypes.number,
 	};
 
 	componentDidMount() {
@@ -152,6 +158,7 @@ const mapStateToProps = (state, ownProps) => {
 		similarProductIds,
 		cookies: fromJS(ownProps.cookies),
 		booking: getBooking(state, String(id)),
+		variantId: getSelectedVariantId(state, String(id)),
 	};
 };
 
@@ -191,6 +198,9 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 	onOpenSafetyDetailsModal() {
 		dispatch(openSafetyDetailsModal());
+	},
+	selectVariantId({ id, variantId }) {
+		dispatch(setBookingVariantId({ id, variantId }, false));
 	},
 });
 

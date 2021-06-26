@@ -21,7 +21,7 @@ const RatingWrapper = styled.div`
 
 const RatingValue = styled.div`
 	margin-left: 0.5rem;
-	font-family: ${fonts.HALYARD_DISPLAY};
+	font-family: ${fonts.HALYARD.DISPLAY};
 	font-weight: 500;
 	font-size: 2.1em;
 	color: ${colors.CANDY_PINK_1};

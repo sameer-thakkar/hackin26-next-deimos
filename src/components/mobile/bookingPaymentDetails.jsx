@@ -1,450 +1,309 @@
 import React from 'react';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
-import PropTypes from 'prop-types';
-import withCookies from 'HOC/withCookies';
+import PaymentCardComponentBase from '../common/paymentCardComponent';
 import { strings } from 'Constants/strings';
-import TextInput from '../common/textInput';
+import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
+import {
+	Container,
+	ContainerItem,
+	FormElement,
+	Image,
+	Input,
+	TextBlock as Text,
+} from '@headout/aer';
+import creditFront from 'Static/svg/desktop/credit-front.svg';
+import creditCVV from 'Static/svg/desktop/credit-cvv.svg';
+import mastercard from 'Static/svg/desktop/mastercard.svg';
+import visa from 'Static/svg/desktop/visa.svg';
+import diners from 'Static/svg/desktop/diners.svg';
+import amex from 'Static/svg/desktop/amex.svg';
+import discover from 'Static/svg/desktop/discover.svg';
+import { identifyCardProvider, isValidCardNo } from 'Utils/paymentUtils';
+import { getImgixUrl } from 'Utils/imageUtils';
 import {
 	CARD_NUMBER_PLACEHOLDER,
-	THUNK_ERROR_CODES,
-	THUNK_ERROR_TYPES,
+	SECURITY_COMPLIANCE_SVG,
+	TYPE_LABELS,
 } from 'Constants/constants';
-import enhanceWithThunkErrors from 'HOC/thunkErrorEnhancer';
-import ContextualErrorCard from './contextualErrorCard';
-import LP from '../common/localizedTags/localizedParagraph';
-import {
-	getPaymentFieldErrorMessage,
-	validatePaymentField,
-} from 'Utils/validationUtils';
-import { smoothScroll } from 'Utils/scrollUtils';
-import {
-	formatCardNumber,
-	getCardBin,
-	normalizeCardNumber,
-	shouldFetchPaymentGatewayForCard,
-} from 'Utils/cardUtils';
-import { openChat } from 'Utils/chatUtils';
-import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
-import { getTourCountryCode } from 'Utils/productUtils';
-import { getBookingHeaderHeight } from 'Utils/gen';
-import { LockIconSvg } from 'Assets/svg/checkout';
-import Conditional from 'Components/common/conditional';
-import { SecureCodeSvg } from 'Assets/svg/product';
+import colors from 'Static/typography/colors';
 
-class BookingPaymentDetailsElements extends React.Component {
-	static propTypes = {
-		product: PropTypes.object.isRequired,
-		booking: PropTypes.object.isRequired,
-		pricing: PropTypes.object.isRequired,
-		autoScroll: PropTypes.bool,
-		autoShiftFocus: PropTypes.bool,
-		clearThunkError: PropTypes.func,
-		isSeatMap: PropTypes.bool,
-		paymentCard: PropTypes.object,
-		isCardCheckRequired: PropTypes.bool,
-		hasAssociatedPaymentGateway: PropTypes.bool,
-		fetchPaymentGateway: PropTypes.func.isRequired,
-		onUpdateCardDetails: PropTypes.func.isRequired,
-	};
+class BookingPaymentDetailsElements extends PaymentCardComponentBase {
+	icon = creditFront;
 
-	static defaultProps = {
-		autoScroll: true,
-		autoShiftFocus: false,
-	};
-
-	state = {
-		error: {},
-		cardHolderName: '',
-		cardNumber: '',
-		cvv: '',
-		month: '',
-		year: '',
-		isContextualErrorShown: false,
-	};
-
-	componentWillReceiveProps(nextProps) {
-		this.tryAutoFillName(nextProps, false);
+	setPaymentCardIcon(number) {
+		const cardProvider = identifyCardProvider(number);
+		if (cardProvider === 'visa') {
+			this.icon = visa;
+		} else if (cardProvider === 'mastercard') {
+			this.icon = mastercard;
+		} else if (cardProvider === 'diners') {
+			this.icon = diners;
+		} else if (cardProvider === 'amex') {
+			this.icon = amex;
+		} else if (cardProvider === 'discover') {
+			this.icon = discover;
+		} else {
+			this.icon = creditFront;
+		}
 	}
 
-	componentDidUpdate(prevProps) {
-		const {
-			isCardCheckRequired,
-			hasAssociatedPaymentGateway,
-			paymentCard: { cardNumber },
-		} = this.props;
-		const {
-			paymentCard: { cardNumber: prevCardNumber },
-		} = prevProps;
-		const cardBin = getCardBin(cardNumber);
-		const prevCardBin = getCardBin(prevCardNumber);
+	validateCardHolderName = () => {
+		const { cardHolderName } = this.props.paymentCard;
+
+		if (cardHolderName.length < 1 && !this.props.forceValidate) {
+			this.cardHolderError = null;
+			this.forceUpdate();
+			return;
+		}
+
+		this.cardHolderError =
+			cardHolderName.length < 1
+				? strings.CPUD_ENTER_CREDIT_CARD_EROR
+				: null;
+		if (!this.props.forceValidate) {
+			this.forceUpdate();
+		}
+	};
+
+	validateCardNo = () => {
+		const { cardNumber } = this.props.paymentCard;
+
+		if (cardNumber.length < 1 && !this.props.forceValidate) {
+			this.cardError = null;
+			this.forceUpdate();
+			return;
+		}
+
+		this.cardError = !isValidCardNo(cardNumber)
+			? strings.CPUD_ENTER_VALID_CARD
+			: null;
+		if (!this.props.forceValidate) {
+			this.forceUpdate();
+		}
+	};
+
+	validateCardCVV = () => {
+		const { cvv } = this.props.paymentCard;
+		if (cvv.length < 1 && !this.props.forceValidate) {
+			this.cardCVVError = null;
+			this.forceUpdate();
+			return;
+		}
+		this.cardCVVError = cvv.length < 3 ? strings.CPUD_MIN_CVV_ERROR : null;
+		if (!this.props.forceValidate) {
+			this.forceUpdate();
+		}
+	};
+
+	validateCardExpiry = () => {
+		const { month, year } = this.props.paymentCard;
+		const d = new Date();
+		const currentYear = d.getFullYear();
+		const customCurrentYear = Number(currentYear.toString().substr(-2));
+		const customMonth = d.getMonth();
+
+		if (month.length < 1 && year.length < 1 && !this.props.forceValidate) {
+			this.cardExpiryError = null;
+			this.forceUpdate();
+			return;
+		}
+
+		// Valid Current Year
 		if (
-			shouldFetchPaymentGatewayForCard(
-				isCardCheckRequired,
-				hasAssociatedPaymentGateway,
-				cardBin,
-				prevCardBin,
-			)
+			Number(month) < 1 ||
+			Number(month) > 12 ||
+			Number(year) < customCurrentYear
 		) {
-			this.fetchPaymentGatewayForCard(cardBin);
+			this.cardExpiryError = strings.CPUD_EXPIRED_CARD_ERROR;
+		} else if (
+			Number(month) < customMonth &&
+			Number(year) === customCurrentYear
+		) {
+			this.cardExpiryError = strings.CPUD_EXPIRED_CARD_ERROR;
+		} else {
+			this.cardExpiryError = null;
 		}
-	}
 
-	onCardDetailsUpdate = () => {
-		const {
-			product: { id },
-			onUpdateCardDetails,
-		} = this.props;
-		const stateCopy = {
-			...this.state,
-			cardNumber: normalizeCardNumber(this.state.cardNumber),
-		};
-		onUpdateCardDetails(id, stateCopy);
-	};
-
-	onTextFieldFocus = e => {
-		if (this.props.autoScroll) {
-			this.tryAutoScrollToView(e);
-		}
-	};
-
-	onTextFieldBlur = e => {
-		this.onCardDetailsUpdate();
-		this.revalidateField(e);
-	};
-
-	onTextFieldUpdate = (key, value, callback) => {
-		this.setState({ [key]: value }, callback);
-	};
-
-	fetchPaymentGatewayForCard = cardBin => {
-		const { product, fetchPaymentGateway } = this.props;
-		const countryCode = getTourCountryCode(product);
-		fetchPaymentGateway(countryCode, cardBin);
-	};
-
-	revalidateField = e => {
-		const { error, cardNumber } = this.state;
-		const name = e.target.getAttribute('name');
-		const stateCopy = Object.assign({}, this.state, {
-			cardNumber: normalizeCardNumber(cardNumber),
-		});
-
-		const isValid = validatePaymentField(name, stateCopy[name]);
-		const newError = Object.assign({}, error, { [name]: !isValid });
-		this.setState({ error: newError });
-	};
-
-	handleCVVChangeBlur = e => {
-		this.onTextFieldBlur(e);
-	};
-
-	/* Error handling HOC calls this function */
-	handleThunkError = error => {
-		if (error === THUNK_ERROR_CODES.INVALID_CARD_DETAILS) {
-			// this.state.error = {cardNumber: true,	cvv: true, month: true, year: true};
-			this.setState({ isContextualErrorShown: true });
-			const ref = document.getElementById('payment-details-title');
-			smoothScroll(
-				ref,
-				500,
-				null,
-				window,
-				false,
-				getBookingHeaderHeight() + 10,
-			);
-			this.props.clearThunkError(THUNK_ERROR_TYPES.CHECKOUT_PAGE);
-		}
-	};
-
-	/**
-	 * This is needed to prevent keyboard overlapping the input field
-	 */
-	tryAutoScrollToView = e => {
-		smoothScroll(
-			e.target.parentNode.parentNode,
-			500,
-			null,
-			window,
-			false,
-			getBookingHeaderHeight() + 10,
-		);
-	};
-
-	tryAutoShiftFocus = (
-		e,
-		targetId,
-		autoShiftFocus = this.props.autoShiftFocus,
-	) => {
-		if (autoShiftFocus) {
-			const targetNode = document.getElementById(targetId);
-			targetNode.focus();
-		}
-	};
-
-	/**
-	 * This routine tries to fill the card holder name automatically from
-	 * the first user field
-	 */
-	tryAutoFillName = (props, reportError = false) => {
-		const { booking, onUpdateCardDetails, product } = props;
-		const { cardHolderName, error } = this.state;
-		if (booking && !cardHolderName) {
-			const { userFields } = booking;
-			const { value } = userFields
-				.first()
-				.filter(f => f.get('name') === 'NAME')
-				.get(0);
-			this.setState({ cardHolderName: value }, () => {
-				const stateCopy = Object.assign({}, this.state, {
-					cardHolderName: value,
-				});
-				onUpdateCardDetails(product.get('id'), stateCopy);
-				if (reportError) {
-					const isValid = validatePaymentField(
-						'cardHolderName',
-						stateCopy.cardHolderName,
-					);
-					const newError = Object.assign({}, error, {
-						cardHolderName: !isValid,
-					});
-					this.setState({ error: newError });
-				}
-			});
+		if (!this.props.forceValidate) {
+			this.forceUpdate();
 		}
 	};
 
 	render() {
-		const {
-			error,
-			cardHolderName,
-			cardNumber,
-			cvv,
-			month,
-			year,
-			isContextualErrorShown,
-		} = this.state;
+		const { paymentCard, forceValidate } = this.props;
+		const { cardHolderName, cvv } = paymentCard;
+		if (forceValidate) {
+			this.validateCardHolderName();
+			this.validateCardNo();
+			this.validateCardCVV();
+			this.validateCardExpiry();
+		}
+
+		const expiryText = this.getExpiryText();
 		return (
 			<>
-				<Conditional if={isContextualErrorShown}>
-					<ContextualErrorCard
-						title={strings.CPPD_PAYMENT_FAILURE}
-						description={strings.CPPD_PAYMENT_FAILURE_DESCRIPTION}
-						ctaText={strings.CPPD_CHAT_NOW}
-						onClickCta={() => openChat()}
+				<Container tailwind='mt-4' direction='col'>
+					<ContainerItem tailwind='mb-4'>
+						<FormElement
+							size='full'
+							title={strings.PMP_HOLDER_NAME.title}
+							error={this.cardHolderError}
+							noSubtitle
+						>
+							<Container tailwind='w-full' direction='col'>
+								<ContainerItem>
+									<Input
+										size='full'
+										id='credit-card-name'
+										handleChange={
+											this.onCardHolderNameChange
+										}
+										value={cardHolderName}
+										placeholder={cardHolderName}
+										handleBlur={this.validateCardHolderName}
+										tailwind={`fs-block ${
+											this.cardHolderError
+												? 'border-rhapsody'
+												: ''
+										}`}
+										autoComplete='cc-name'
+										noSubtitle
+									/>
+								</ContainerItem>
+							</Container>
+						</FormElement>
+					</ContainerItem>
+
+					<ContainerItem tailwind='mb-4'>
+						<FormElement
+							size='full'
+							title={strings.PMP_CARD_NUMBER.title}
+							error={this.cardError}
+							noSubtitle
+						>
+							<Input
+								placeholder={CARD_NUMBER_PLACEHOLDER}
+								size='full'
+								id='credit-card-number'
+								pattern='[0-9\s]{13,19}'
+								type='tel'
+								handleBlur={this.validateCardNo}
+								handleChange={this.handleCardNumberChange}
+								value={this.getCardNumberText()}
+								maxLength={19}
+								icon={this.icon}
+								tailwind={`fs-block ${
+									this.cardError ? 'border-rhapsody' : ''
+								}`}
+								autoComplete='cc-number'
+							/>
+						</FormElement>
+					</ContainerItem>
+
+					<ContainerItem tailwind='mb-4'>
+						<Container
+							size='full'
+							tailwind='w-full 2 mb-2 fs-block'
+						>
+							<ContainerItem width='1/2' tailwind='relative'>
+								<FormElement
+									size='full'
+									title={strings.DCPPD_CARD_EXPIRY}
+									error={this.cardExpiryError}
+									tailwind='relative-payment-card-component'
+									noSubtitle
+								>
+									<Input
+										placeholder='MM/YY'
+										type='tel'
+										size='full'
+										label={strings.DCPPD_CARD_EXPIRY}
+										maxLength={5}
+										id='credit-card-expiry'
+										value={expiryText}
+										tailwind={`fs-block ${
+											this.cardExpiryError
+												? 'border-rhapsody'
+												: ''
+										}`}
+										handleChange={this.onExpiryChange}
+										handleBlur={this.validateCardExpiry}
+										autoComplete='cc-exp'
+									/>
+								</FormElement>
+							</ContainerItem>
+
+							<ContainerItem
+								width='1/2'
+								tailwind='relative pl-1.5'
+							>
+								<FormElement
+									size='full'
+									title={strings.PMP_CARD_CVV.title}
+									error={this.cardCVVError}
+									noSubtitle
+								>
+									<Input
+										placeholder=''
+										size='full'
+										type='tel'
+										id='credit-card-cvv'
+										label={strings.PMP_CARD_CVV.title}
+										handleChange={this.onCVVChange}
+										value={cvv}
+										handleBlur={this.validateCardCVV}
+										maxLength={4}
+										tailwind={`fs-block ${
+											this.cardCVVError
+												? 'border-rhapsody'
+												: ''
+										}`}
+										icon={creditCVV}
+										autoComplete='cc-csc'
+									/>
+								</FormElement>
+							</ContainerItem>
+						</Container>
+					</ContainerItem>
+
+					<ContainerItem>
+						<Text
+							className={'block'}
+							typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+							color={colors.GREY['44']}
+						>
+							{strings.PMPCMN_CARD_SECURE_TEXT}
+						</Text>
+					</ContainerItem>
+				</Container>
+
+				<Container>
+					<Image
+						fit='contain'
+						style={{ width: 250 }}
+						tailwind='mt-2'
+						src={getImgixUrl({
+							url: SECURITY_COMPLIANCE_SVG,
+							height: 16,
+							quality: 50,
+						})}
 					/>
-				</Conditional>
-				<form className='payment-form-container'>
-					<div className='card-name-input-wrapper booking-payment-wrapper'>
-						<TextInput
-							name='cardHolderName'
-							label={strings.PMP_HOLDER_NAME.title}
-							autoComplete='cc-name'
-							value={cardHolderName}
-							required={true}
-							onChange={e => {
-								const { value } = e.target;
-								this.onTextFieldUpdate('cardHolderName', value);
-							}}
-							onFocus={this.onTextFieldFocus}
-							onBlur={this.onTextFieldBlur}
-							errorMessage={
-								error.cardHolderName
-									? getPaymentFieldErrorMessage(
-											'cardHolderName',
-									  )
-									: null
-							}
-						/>
-					</div>
-					<div className='card-number-input-wrapper booking-payment-wrapper'>
-						<TextInput
-							id='booking-card-number'
-							type='tel'
-							name='cardNumber'
-							placeholder={CARD_NUMBER_PLACEHOLDER}
-							label={strings.PMP_CARD_NUMBER.title}
-							autoComplete='cc-number'
-							value={formatCardNumber(cardNumber)}
-							required={true}
-							maxLength={19}
-							onChange={e => {
-								e.persist();
-								const { value } = e.target;
-								this.onTextFieldUpdate(
-									'cardNumber',
-									formatCardNumber(value),
-									() => {
-										if (value.length === 19) {
-											this.tryAutoShiftFocus(
-												e,
-												'booking-card-month',
-											);
-										}
-										this.onCardDetailsUpdate();
-										if (error.cardNumber) {
-											this.revalidateField(e);
-										}
-									},
-								);
-							}}
-							onFocus={this.onTextFieldFocus}
-							onBlur={this.onTextFieldBlur}
-							errorMessage={
-								error.cardNumber
-									? getPaymentFieldErrorMessage('cardNumber')
-									: null
-							}
-						/>
-					</div>
-					<div className='card-input-column'>
-						<div className='card-expiry-input-wrapper booking-payment-wrapper'>
-							<TextInput
-								id='booking-card-month'
-								type='tel'
-								name='month'
-								placeholder='MM'
-								label={strings.CPPD_CARD_EXPIRY_MONTH}
-								autoComplete='cc-exp-month'
-								value={month}
-								required={true}
-								maxLength={2}
-								min={1}
-								max={12}
-								onChange={e => {
-									e.persist();
-									const { value } = e.target;
-									if (value.length <= 2) {
-										this.onTextFieldUpdate(
-											'month',
-											value,
-											() => {
-												if (value.length === 2) {
-													this.tryAutoShiftFocus(
-														e,
-														'booking-card-year',
-														true,
-													);
-												}
-												if (error.month) {
-													this.revalidateField(e);
-												}
-											},
-										);
-									}
-								}}
-								onFocus={this.onTextFieldFocus}
-								onBlur={this.onTextFieldBlur}
-								errorMessage={
-									error.month
-										? getPaymentFieldErrorMessage('month')
-										: null
-								}
-							/>
-							<div className='date-divider' />
-							<TextInput
-								id='booking-card-year'
-								type='tel'
-								name='year'
-								placeholder='YY'
-								label={strings.CPPD_CARD_EXPIRY_YEAR}
-								autoComplete='cc-exp-year'
-								maxLength={2}
-								value={year}
-								required={true}
-								onChange={e => {
-									e.persist();
-									const { value } = e.target;
-									if (value.length <= 2) {
-										this.onTextFieldUpdate(
-											'year',
-											value,
-											() => {
-												if (value.length === 2) {
-													this.tryAutoShiftFocus(
-														e,
-														'booking-card-cvv',
-														true,
-													);
-												}
-												if (error.year) {
-													this.revalidateField(e);
-												}
-											},
-										);
-									}
-								}}
-								onFocus={this.onTextFieldFocus}
-								onBlur={this.onTextFieldBlur}
-								errorMessage={
-									error.year
-										? getPaymentFieldErrorMessage('year')
-										: null
-								}
-							/>
-						</div>
-						<div className='card-cvv-input-wrapper booking-payment-wrapper'>
-							<TextInput
-								id='booking-card-cvv'
-								name='cvv'
-								type='tel'
-								label={strings.PMP_CARD_CVV.title}
-								autoComplete='cc-csc'
-								maxLength={4}
-								value={cvv}
-								required={true}
-								onChange={e => {
-									e.persist();
-									const { value } = e.target;
-									if (value.length <= 4) {
-										this.onTextFieldUpdate(
-											'cvv',
-											value,
-											() => {
-												if (error.cvv) {
-													this.revalidateField(e);
-												}
-											},
-										);
-									}
-								}}
-								onFocus={this.onTextFieldFocus}
-								onBlur={this.handleCVVChangeBlur}
-								errorMessage={
-									error.cvv
-										? getPaymentFieldErrorMessage('cvv')
-										: null
-								}
-							/>
-						</div>
-					</div>
-				</form>
-				<div className='booking-payment-subtext-wrapper'>
-					<LockIconSvg className='pay-securely-svg' />
-					<LP className='booking-payment-subtext fs-13'>
-						{strings.CPPD_CARD_ENCRYPTION}
-					</LP>
-				</div>
-				<div className='booking-secure-code-svg'>
-					<SecureCodeSvg />
-				</div>
+				</Container>
 			</>
 		);
 	}
 }
 
-const BookingPaymentDetails = withCookies(
-	withRouter(
-		connect(
-			mapStateToProps,
-			mapDispatchToProps,
-		)(
-			enhanceWithThunkErrors(
-				BookingPaymentDetailsElements,
-				THUNK_ERROR_TYPES.CHECKOUT_PAGE,
-			),
-		),
-	),
+const connectPaymentCardComponent = connect(
+	mapStateToProps,
+	mapDispatchToProps,
+);
+
+const createTermsOfUsePage = comp => connectPaymentCardComponent(comp);
+
+const BookingPaymentDetails = withRouter(
+	createTermsOfUsePage(BookingPaymentDetailsElements),
 );
 
 export default BookingPaymentDetails;

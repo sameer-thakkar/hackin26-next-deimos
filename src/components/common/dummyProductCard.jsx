@@ -14,6 +14,7 @@ const DummyContentWrapper = styled.div`
 	width: 100%;
 	display: grid;
 	grid-gap: 0.8em;
+
 	* {
 		border-radius: 0.3em;
 	}
@@ -41,7 +42,9 @@ const DummyPrice = styled.div`
 `;
 
 const DummyCard = styled.div`
+	min-width: 28.3em;
 	min-height: 23em;
+	margin-right: 1em;
 	display: grid;
 	grid-gap: 1.2em;
 

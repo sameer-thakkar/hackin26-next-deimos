@@ -34,11 +34,15 @@ class TimeSlotSelectionElements extends React.Component {
 		const { product, pricing, onSlotSelected, onStageChange } = this.props;
 		const { time } = timeSlot;
 		const tourId = this.getTourId();
+		const variantId = this.getVariantId();
 		onSlotSelected(product, pricing, tourId, time);
-		onStageChange(tourId, true);
+		onStageChange(tourId, variantId, true);
 	};
 
-	getTourId = () => this.props.pricing.get('tours').first().get('id');
+	getTourId = () => this.props.pricing?.get('tours')?.first()?.get('id');
+
+	getVariantId = () =>
+		this.props.pricing?.get('tours')?.first()?.get('variantId');
 
 	getTimeSlots() {
 		const { pricing, booking } = this.props;

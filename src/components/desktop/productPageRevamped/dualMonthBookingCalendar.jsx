@@ -4,14 +4,12 @@ import { connect } from 'react-redux';
 import { fromJS, OrderedMap } from 'immutable';
 import moment from 'moment';
 import styled from 'styled-components';
-
 import DateBig from './dateBig';
 import DatePickerBigBase from 'Components/common/productPageRevamped/datePickerBig';
 import Loader from 'Components/common/pageLoader';
 import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import ValidityStrip from 'Components/common/productPageRevamped/validityStrip';
-
 import { setBookingDate, setBookingTime } from 'Actions/booking';
 import {
 	getBooking,
@@ -25,7 +23,6 @@ import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';
 import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
 import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
-
 import { RightArrowSvgThicker } from 'Assets/svg/productPage';
 import { PAGE_TYPE } from 'Constants/constants';
 
@@ -76,8 +73,9 @@ const CalendarContainerDualMonth = styled.div`
 
 	.page-loader {
 		max-height: 30rem;
+
 		.loader-text {
-			font-family: ${fonts.HALYARD_TEXT};
+			font-family: ${fonts.HALYARD.TEXT};
 			font-size: 2.1rem;
 		}
 	}
@@ -91,6 +89,7 @@ const CalendarWrapperDualMonth = styled.div`
 
 	&.first-month {
 	}
+
 	&.next-month {
 	}
 `;

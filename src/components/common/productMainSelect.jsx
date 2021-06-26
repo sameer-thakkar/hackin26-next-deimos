@@ -32,6 +32,29 @@ export default class ProductMainSelect extends React.Component {
 		}
 	}
 
+	setDefaultTour = () => {
+		const {
+			id,
+			pricing,
+			booking: { selectedTourId, selectedVariantId },
+			onTourChange,
+			onVariantChange,
+		} = this.props;
+		if (selectedTourId && selectedVariantId) return;
+		const { tourMap, inventoryList, sortedInventoryDates } = pricing;
+		// For page to function, need to set tourId if single tour product
+		if (inventoryList.size > 0) {
+			const firstDate = sortedInventoryDates.first();
+			const { tourId } = inventoryList
+				.filter(inv => inv.get('startDate') === firstDate)
+				.first();
+			const tour = tourMap.getIn([String(tourId), 0]);
+			const variantId = tour?.get('variantId');
+			onTourChange({ id, tourId });
+			onVariantChange({ id, variantId });
+		}
+	};
+
 	onDateChange = date => {
 		const { onDateChange } = this.props;
 		onDateChange(date);

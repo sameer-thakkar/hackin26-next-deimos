@@ -7,8 +7,8 @@ import { formatPrice } from 'Utils/gen';
 import { strings } from 'Constants/strings';
 import { trackEvent } from 'Utils/analytics';
 import { CITIES } from 'Constants/constants';
-
 import { GiftWrapperSvg } from 'Assets/svg/giftWrapper';
+import fonts from 'Static/typography/fonts';
 
 const FreeTourInfoWrapper = styled.div`
 	margin-top: 2em;
@@ -51,7 +51,7 @@ const FreeTourContent = styled.div`
 const FreeTourInformation = styled.span`
 	font-size: 1.4em;
 	color: #545454;
-	font-family: Avenir;
+	font-family: ${fonts.AVENIR};
 	line-height: 1.33;
 	font-weight: normal;
 	letter-spacing: normal;
@@ -91,7 +91,7 @@ const FreeTourButtonContainer = styled.div`
 const FreeTourButtonText = styled.span`
 	font-size: 1.8em;
 	color: #373c66;
-	font-family: Graphik;
+	font-family: ${fonts.GRAPHIK};
 	line-height: 1.33;
 	font-weight: 500;
 `;
@@ -100,19 +100,19 @@ class FreeTourSection extends React.Component {
 	static propTypes = {
 		freeTourInfo: PropTypes.object.isRequired,
 		currentCity: PropTypes.object.isRequired,
-		orderId: PropTypes.number.isRequired,
+		itineraryId: PropTypes.number.isRequired,
 	};
 
 	componentDidMount() {
 		const {
 			freeTourInfo: { id, code },
-			orderId,
+			itineraryId,
 		} = this.props;
 		trackEvent({
 			eventName: 'FreeTour Section Viewed',
 			FTCouponCode: code,
 			FTTourGroupId: id,
-			orderId,
+			itineraryId,
 		});
 	}
 

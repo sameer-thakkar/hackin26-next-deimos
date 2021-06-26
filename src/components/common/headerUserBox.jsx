@@ -130,13 +130,13 @@ class HeaderUserBox extends React.Component {
 			router: {
 				query: { lang },
 			},
-			ignoreWishList,
 		} = this.props;
 		const { name, email, walletCredits, walletCurrency } = user;
 		const formattedWalletAmount = formatPrice(
 			walletCredits,
 			walletCurrency,
 		);
+
 		return (
 			<div className='header-user-box-wrapper'>
 				<Conditional if={showWrapper}>

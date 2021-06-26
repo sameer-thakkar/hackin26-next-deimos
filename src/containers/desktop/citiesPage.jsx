@@ -29,7 +29,7 @@ import { getRecentCitiesFromLocalStore } from 'Utils/cityUtils';
 import { strings } from 'Constants/strings';
 import { PAGE_TYPE } from 'Constants/constants';
 /* Assets */
-import { SmallSearchIconSvg, DigitalExperienceIcon } from 'Assets/svg/feedPage';
+import { DigitalExperienceIcon, SmallSearchIconSvg } from 'Assets/svg/feedPage';
 
 /* Typography */
 import fonts from 'Static/typography/fonts';

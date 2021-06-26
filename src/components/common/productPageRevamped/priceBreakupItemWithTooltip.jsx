@@ -4,10 +4,10 @@ import styled from 'styled-components';
 import enhanceWithClickOutside from 'react-click-outside';
 import PlatformUtils from 'Utils/platformUtils';
 import Tooltip from './toolTip';
-import EmbedSvg from '../embedSVG';
 import Conditional from '../conditional';
 import { InfoIconSvg } from 'Assets/svg/checkout';
 import { trackEvent } from 'Utils/analytics';
+import { CashWings } from 'Assets/commonSvgs';
 
 const TRIGGER_CONDITION = { CLICK: 'CLICK', HOVER: 'HOVER' };
 
@@ -23,7 +23,6 @@ class PriceBreakupItemTooltip extends React.Component {
 		tooltipHTML: PropTypes.node.isRequired,
 		position: PropTypes.string,
 		triggerCondition: PropTypes.string,
-		walletIcon: PropTypes.bool,
 		disableToolTipIcon: PropTypes.bool,
 		children: PropTypes.element,
 		className: PropTypes.string,
@@ -31,8 +30,6 @@ class PriceBreakupItemTooltip extends React.Component {
 	};
 
 	state = { isTooltipOpen: false };
-
-	getSvg = icon => <EmbedSvg path={this.walletSvg} symbolID={icon} />;
 
 	isHoverTheTrigger = () =>
 		this.props.triggerCondition === TRIGGER_CONDITION.HOVER; // Default is click
@@ -77,7 +74,6 @@ class PriceBreakupItemTooltip extends React.Component {
 
 	render() {
 		const {
-			walletIcon,
 			text,
 			position,
 			tooltipHTML,
@@ -89,9 +85,7 @@ class PriceBreakupItemTooltip extends React.Component {
 			<div className={`breakup-item ${className}`}>
 				<div className='cursor-pointer' onClick={this.toggleTooltip}>
 					<InfoItem>
-						<Conditional if={walletIcon}>
-							{this.getSvg('wallet')}
-						</Conditional>
+						<CashWings />
 						<span>{text || children}</span>
 						{!PlatformUtils.isDesktop() ? (
 							<InfoIconSvg className='tooltip-svg' />

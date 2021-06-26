@@ -22,13 +22,347 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import NumberPicker from 'Components/common/numberPicker';
 import { strings } from 'Constants/strings';
 import LP from 'Components/common/localizedTags/localizedParagraph';
-import {
-	hasSeatingChart,
-	isSingleVariantProduct,
-} from 'Utils/bookingFlowUtils';
+import { hasSeatingChart, isSingleTourProduct } from 'Utils/bookingFlowUtils';
 import { trackEvent } from 'Utils/analytics';
-import { BOOKING_FLOW_TYPE, VARIANT_FLOW_TYPE } from 'Constants/constants';
+import {
+	BOOKING_FLOW_TYPE,
+	TOUR_FLOW_TYPE,
+	TYPE_LABELS,
+} from 'Constants/constants';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import colors from 'Static/typography/colors';
+import { getFontDetailsByLabel } from '@headout/aer';
+import styled from 'styled-components';
+import fonts from 'Static/typography/fonts';
+
+const CorePersonSelection = styled.div`
+	position: relative;
+	width: 100%;
+	box-sizing: border-box;
+	display: grid;
+	grid-row-gap: 2.4rem;
+
+	.person-profile {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		grid-column-gap: 10em;
+		width: calc(100% - 4em);
+		box-sizing: border-box;
+		font-family: ${fonts.HALYARD.TEXT};
+
+		.profile-description {
+			.profile-type {
+				width: 100%;
+				margin: 0;
+				text-transform: capitalize;
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+				color: ${colors.GREY['44']};
+			}
+
+			.profile-text {
+				width: 100%;
+				margin-top: 0.8rem;
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+				color: ${colors.GREY['66']};
+			}
+
+			.price-tag {
+				display: flex;
+				flex-direction: column;
+				align-items: end;
+				justify-content: center;
+
+				.final-price {
+					margin: 0;
+					font-size: 1.2em;
+					font-weight: 500;
+					color: ${colors.CHARCOAL};
+					text-align: right;
+				}
+
+				.original-price {
+					margin: 0;
+					font-size: 1.2em;
+					font-weight: 500;
+					opacity: 0.5;
+					text-decoration: line-through;
+					color: ${colors.CHARCOAL};
+					text-align: right;
+				}
+			}
+		}
+
+		.core-number-picker {
+			display: flex;
+			align-items: center;
+			margin-left: 12rem;
+
+			.disabled {
+				background: ${colors.GREY.F0};
+				color: ${colors.GREY['88']};
+				cursor: auto;
+			}
+
+			.value {
+				font-family: ${fonts.HALYARD.TEXT};
+				padding-top: 0;
+			}
+		}
+
+		.profile-price {
+			display: flex;
+			justify-content: flex-end;
+			align-items: center;
+			margin-right: 2rem;
+
+			.list-price {
+				margin: 0;
+				color: #444;
+				text-align: right;
+				${getFontDetailsByLabel(TYPE_LABELS.TABLE_LARGE_HEAVY)};
+			}
+		}
+	}
+
+	.total-price-wrapper {
+		display: flex;
+		border-top: 1px solid #eee;
+		width: 100%;
+		justify-content: space-between;
+		padding: 1em 0;
+		margin-top: 2em;
+
+		.split-left {
+			span {
+				font-size: 1.6em;
+				color: ${colors.CHARCOAL};
+				font-weight: 900;
+			}
+		}
+
+		.split-right {
+			span {
+				font-family: ${fonts.HALYARD.DISPLAY};
+				font-size: 1.6em;
+				font-weight: 500;
+				color: ${colors.CHARCOAL};
+			}
+		}
+	}
+
+	.tap-for-more {
+		display: block;
+		width: 100%;
+		text-align: left;
+		font-family: ${fonts.HALYARD.TEXT};
+		color: ${colors.PINK};
+		font-size: 1.4em;
+		margin-bottom: 0;
+
+		.tap-types {
+			text-transform: capitalize;
+		}
+	}
+
+	.overlay {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 1999;
+		visibility: visible;
+
+		.overlay-cover {
+			position: absolute;
+			width: 100%;
+			height: 100vh;
+			background-color: rgba(0, 0, 0, 0.7);
+		}
+
+		.selection-container {
+			position: absolute;
+			box-sizing: border-box;
+			padding: 2em;
+			bottom: 0;
+			width: 100%;
+			background-color: ${colors.WHITE};
+			display: flex;
+			flex-direction: column;
+
+			.title {
+				width: 100%;
+				font-size: 1.6em;
+				color: ${colors.CHARCOAL};
+				font-weight: 900;
+				margin: 0;
+				text-transform: capitalize;
+				padding-bottom: 1em;
+				margin-bottom: 0.5em;
+				border-bottom: solid 0.5px ${colors.GREY[88]};
+			}
+
+			.person-profile {
+				height: 7em;
+				position: relative;
+				align-items: flex-start;
+				margin: 0;
+				padding: 1.5em 0;
+
+				.profile-description {
+					width: auto;
+					flex: 1;
+					flex-wrap: nowrap;
+
+					.profile-type,
+					.profile-text {
+						width: initial;
+						display: inline-block;
+					}
+
+					.profile-text {
+						margin-top: 0.3em;
+						margin-left: 1em;
+
+						&:before {
+							content: '(';
+						}
+
+						&:after {
+							content: ')';
+						}
+					}
+
+					.price-tag {
+						display: flex;
+						position: absolute;
+						left: 0;
+						bottom: 0.9em;
+						width: initial;
+						font-size: 1.2rem;
+						font-weight: 400;
+
+						&:after {
+							content: '';
+						}
+
+						.final-price {
+							margin: 0;
+							font-size: 1.2em;
+							font-weight: 400;
+							color: ${colors.CHARCOAL};
+						}
+
+						.original-price {
+							display: none;
+							margin: 0 0.5em;
+							font-size: 1.2em;
+							font-weight: 400;
+							opacity: 0.5;
+							text-decoration: line-through;
+							color: ${colors.CHARCOAL};
+						}
+					}
+				}
+
+				.profile-price {
+					display: flex;
+					flex-direction: column;
+					position: absolute;
+					left: 0;
+					bottom: 0.9em;
+					width: 10em;
+					font-size: 1.2rem;
+					font-weight: 400;
+
+					&:after {
+						content: '';
+					}
+
+					.list-price {
+						margin: 0;
+						font-family: ${fonts.HALYARD.DISPLAY};
+						font-size: 1.2em;
+						font-weight: 400;
+						color: ${colors.CHARCOAL};
+						text-align: right;
+					}
+				}
+			}
+
+			.core-button {
+				width: 12.6rem;
+				margin-top: 1em;
+				align-self: flex-end;
+			}
+		}
+	}
+
+	.overlay-close {
+		visibility: hidden;
+	}
+
+	@media (max-width: 768px) {
+		.person-profile {
+			grid-column-gap: unset;
+			align-items: start;
+
+			.profile-description {
+				.profile-type {
+					font-weight: 500;
+					font-size: 1.5rem;
+					line-height: 2rem;
+				}
+
+				.profile-text {
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
+					color: ${colors.GREY['88']};
+				}
+			}
+
+			.core-number-picker {
+				display: flex;
+				align-items: center;
+				margin-left: 0;
+
+				.action-handle {
+					height: 3.2rem;
+					width: 3.2rem;
+				}
+
+				.disabled {
+					background: ${colors.GREY.F0};
+					color: ${colors.GREY['88']};
+					cursor: auto;
+				}
+
+				.value {
+					${getFontDetailsByLabel(TYPE_LABELS.TABLE_REGULAR_HEAVY)};
+					color: ${colors.GREY['44']};
+					padding-top: 0;
+				}
+			}
+
+			.profile-price {
+				margin-right: 0;
+
+				.list-price {
+					${getFontDetailsByLabel(TYPE_LABELS.TABLE_MEDIUM_HEAVY)};
+					color: ${colors.GREY['44']};
+				}
+			}
+		}
+	}
+`;
+
+const TourPersonSelectionWrapper = styled.div`
+	width: 100%;
+	.price-label,
+	.price-value {
+		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
+		color: ${colors.GREY['44']};
+	}
+`;
 
 class PersonSelectionElements extends React.Component {
 	static propTypes = {
@@ -76,22 +410,20 @@ class PersonSelectionElements extends React.Component {
 		const { id, booking, pricing } = this.props;
 		const { inventoryStructure } = pricing;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
-		const isMultiVariant = !isSingleVariantProduct(inventoryStructure);
-		const variantFlowType = isMultiVariant
-			? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
-			: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW;
-
-		// Analytics Mobile Events # Pax Selected: VARIANT FLOW
+		const isMultiTour = !isSingleTourProduct(inventoryStructure);
+		const tourFlowType = isMultiTour
+			? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
+			: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW;
 		trackEvent({
 			eventName: 'Pax Selected',
 			'Tour Group ID': id,
 			date: selectedDate,
 			time: selectedTime,
-			variantId: selectedTourId,
+			tourId: selectedTourId,
 			paxSelected: selectionMap.toJS(),
 			'Flow Type': hasSeatingChart(pricing)
 				? BOOKING_FLOW_TYPE.SVG
-				: variantFlowType,
+				: tourFlowType,
 		});
 	};
 
@@ -146,18 +478,6 @@ class PersonSelectionElements extends React.Component {
 						{strings.CP_PERSON_TYPES[type].singular || displayName}
 					</LP>
 					<p className='profile-text'>{profileText}</p>
-					<div className='price-tag'>
-						<p className='final-price'>
-							{' '}
-							{formatPrice(price, currency)}{' '}
-							{isOverlay ? 'each' : ''}
-						</p>
-						<p className='original-price'>
-							{originalPrice > price
-								? formatPrice(originalPrice, currency)
-								: null}
-						</p>
-					</div>
 				</div>
 				<NumberPicker
 					value={selectionCount}
@@ -182,21 +502,25 @@ class PersonSelectionElements extends React.Component {
 	render() {
 		const { finalProfilePersons, breakup, currency } = this.props;
 		return (
-			<div className='mobile-person-selection'>
-				{finalProfilePersons.map(this.renderProfile)}
+			<TourPersonSelectionWrapper className='mobile-person-selection'>
+				<CorePersonSelection>
+					{finalProfilePersons.map(this.renderProfile)}
+				</CorePersonSelection>
 				{breakup ? (
 					<div className='total-price-wrapper'>
-						<div className='split-left'>
-							<LSpan>{strings.CP_TOTAL}</LSpan>
+						<div className='price-label'>
+							<LSpan className='block'>
+								{strings.CP_TOTAL_PAYABLE}
+							</LSpan>
 						</div>
-						<div className='split-right'>
-							<span>
+						<div className='price-value'>
+							<LSpan className='block'>
 								{formatPrice(this.calcTotal(), currency)}
-							</span>
+							</LSpan>
 						</div>
 					</div>
 				) : null}
-			</div>
+			</TourPersonSelectionWrapper>
 		);
 	}
 }
@@ -218,7 +542,7 @@ const mapStateToProps = (state, ownProps) => {
 	const groupSize = booking.get('groupSize') || 0;
 	const originalPriceProfileId = inventory.get('originalPriceProfileId');
 	const priceProfile = getPriceProfile(pricing, booking);
-	const finalProfilePersons = priceProfile.get('persons');
+	const finalProfilePersons = priceProfile?.get('persons');
 	const originalProfilePersons = pricing.getIn([
 		'priceProfileMap',
 		String(originalPriceProfileId),

@@ -13,15 +13,15 @@ import { strings } from 'Constants/strings';
 import { format, localDateToJsDate } from 'Utils/dateUtils';
 
 export const truncateWithEllipsis = ({ text = '', limit = 54 }) => {
-	if (text.length < limit) {
+	if (text?.length < limit) {
 		return text;
 	}
 
 	if (limit <= 3) {
-		return text.substring(0, limit);
+		return text?.substring(0, limit);
 	}
 
-	return `${text.substring(0, limit - 4)?.trim()}...`;
+	return `${text?.substring(0, limit - 4)?.trim()}...`;
 };
 
 export const getProfileText = (ageFrom, ageTo) => {
@@ -205,7 +205,7 @@ export const isEven = n => {
 };
 
 export const getFirstOccurringDate = datesArray => {
-	if (datesArray && datesArray.length === 0) return null;
+	if (datesArray?.length === 0) return null;
 	let closestDateIndex = 0;
 	let closestDate = Infinity;
 	datesArray.forEach((date, i) => {

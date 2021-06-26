@@ -11,7 +11,7 @@ import {
 	StyledCardRow,
 	ViewMoreButton,
 } from './elements';
-import { CHEVRON, CLOSE } from 'Assets/commonSvgs';
+import { Chevron, CLOSE } from 'Assets/commonSvgs';
 
 const ActiveCardContext = React.createContext(null);
 
@@ -144,7 +144,7 @@ const AttractionCards = ({ isMobile, attractions }) => {
 						}}
 					>
 						View More ({data.length - noOfCardsVisible})
-						<CHEVRON />
+						<Chevron />
 					</ViewMoreButton>
 				)}
 			</div>

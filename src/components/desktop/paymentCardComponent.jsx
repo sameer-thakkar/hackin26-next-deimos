@@ -4,7 +4,6 @@ import { connect } from 'react-redux';
 import PaymentCardComponentBase from '../common/paymentCardComponent';
 import { strings } from 'Constants/strings';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
-
 import {
 	Container,
 	ContainerItem,
@@ -13,7 +12,6 @@ import {
 	Input,
 	TextBlock as Text,
 } from '@headout/aer';
-
 import creditFront from 'Static/svg/desktop/credit-front.svg';
 import creditCVV from 'Static/svg/desktop/credit-cvv.svg';
 import mastercard from 'Static/svg/desktop/mastercard.svg';
@@ -26,9 +24,11 @@ import { getImgixUrl } from 'Utils/imageUtils';
 import {
 	CARD_NUMBER_PLACEHOLDER,
 	SECURITY_COMPLIANCE_SVG,
+	TYPE_LABELS,
 } from 'Constants/constants';
 import AcceptedPaymentMethods from 'Components/common/acceptedPaymentMethods';
 import Conditional from 'Components/common/conditional';
+import colors from 'Static/typography/colors';
 
 class PaymentCardComponentElements extends PaymentCardComponentBase {
 	icon = creditFront;
@@ -148,54 +148,64 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 			<>
 				<Container direction='col' tailwind='mt-4'>
 					<ContainerItem>
-						<Container tailwind='w-full' direction='col'>
-							<Text size='2' weight='bold' color='davy-grey'>
-								{strings.PMP_HOLDER_NAME.title}
-							</Text>
-							<Container tailwind='mt-2 mb-2'>
-								<ContainerItem
-									width='1/2'
-									tailwind='relative pr-1.5'
-								>
-									<Input
-										size='full'
-										id='credit-card-name'
-										handleChange={
-											this.onCardHolderNameChange
-										}
-										value={cardHolderName}
-										placeholder={cardHolderName}
-										handleBlur={this.validateCardHolderName}
-										tailwind={`fs-block ${
-											this.cardHolderError
-												? 'border-rhapsody'
-												: ''
-										}`}
-										autoComplete='cc-name'
-									/>
-									{this.cardHolderError ? (
-										<Text
-											size='1.5'
-											color='rhapsody'
-											tailwind='mt-1 absolute'
-											style={{ bottom: -24 }}
-										>
-											{this.cardHolderError}
-										</Text>
-									) : null}
-								</ContainerItem>
-								<Conditional
-									if={paymentMethodsInfo?.length <= 1}
-								>
+						<FormElement
+							size='full'
+							title={strings.PMP_HOLDER_NAME.title}
+							error={this.cardError}
+							noSubtitle
+						>
+							<Container tailwind='w-full' direction='col'>
+								<Container tailwind='mb-2'>
 									<ContainerItem
 										width='1/2'
-										tailwind='pl-1.5 items-center'
+										tailwind='relative pr-1.5'
 									>
-										<AcceptedPaymentMethods />
+										<Input
+											size='full'
+											id='credit-card-name'
+											handleChange={
+												this.onCardHolderNameChange
+											}
+											value={cardHolderName}
+											placeholder={cardHolderName}
+											handleBlur={
+												this.validateCardHolderName
+											}
+											tailwind={`fs-block ${
+												this.cardHolderError
+													? 'border-rhapsody'
+													: ''
+											}`}
+											autoComplete='cc-name'
+											noSubtitle
+										/>
+										{this.cardHolderError ? (
+											<Text
+												size='1.5'
+												color='rhapsody'
+												tailwind='mt-1 absolute'
+												style={{
+													bottom: -24,
+													position: 'absolute',
+												}}
+											>
+												{this.cardHolderError}
+											</Text>
+										) : null}
 									</ContainerItem>
-								</Conditional>
+									<Conditional
+										if={paymentMethodsInfo?.length <= 1}
+									>
+										<ContainerItem
+											width='1/2'
+											tailwind='pl-1.5 items-center'
+										>
+											<AcceptedPaymentMethods />
+										</ContainerItem>
+									</Conditional>
+								</Container>
 							</Container>
-						</Container>
+						</FormElement>
 					</ContainerItem>
 
 					<ContainerItem tailwind='mt-4'>
@@ -208,6 +218,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 									size='full'
 									title={strings.PMP_CARD_NUMBER.title}
 									error={this.cardError}
+									noSubtitle
 								>
 									<Input
 										placeholder={CARD_NUMBER_PLACEHOLDER}
@@ -239,6 +250,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 									title={strings.DCPPD_CARD_EXPIRY}
 									error={this.cardExpiryError}
 									tailwind='relative-payment-card-component'
+									noSubtitle
 								>
 									<Input
 										placeholder='MM/YY'
@@ -267,6 +279,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 									size='full'
 									title={strings.PMP_CARD_CVV.title}
 									error={this.cardCVVError}
+									noSubtitle
 								>
 									<Input
 										placeholder=''
@@ -291,7 +304,11 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 					</ContainerItem>
 
 					<ContainerItem tailwind='mt-4'>
-						<Text size='1.5'>
+						<Text
+							className={'block'}
+							typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+							color={colors.GREY['44']}
+						>
 							{strings.PMPCMN_CARD_SECURE_TEXT}
 						</Text>
 					</ContainerItem>

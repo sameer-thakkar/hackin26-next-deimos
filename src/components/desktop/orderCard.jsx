@@ -1,54 +1,153 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+import AnimateHeight from 'react-animate-height';
+import { connect } from 'react-redux';
+import { fromJS, List } from 'immutable';
+import { Image } from '@headout/aer';
 import {
 	format,
 	getLocalTimezoneSuffix,
 	localDateTimetoJSDate,
 	toLocalDateTime,
 } from 'Utils/dateUtils';
-import { getImgixCarouselImageUrl } from 'Utils/imageUtils';
-import OrderCardPopupContainer from 'Containers/desktop/orderCardPopup';
+import { getImgixImageUrlFixed } from 'Utils/imageUtils';
+import OrderDetails from 'Containers/desktop/orderDetails';
 import {
 	DIGITAL_EXPERIENCE_CITY_CODE,
 	ORDER_STATUS_TYPES,
-	PRODUCT_TAG_TYPE,
 } from 'Constants/constants';
-import EmbedSVG from '../common/embedSVG';
 import { openChatWithCustomMessage } from 'Utils/chatUtils';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import Conditional from 'Components/common/conditional';
 import {
 	CrossIconSvg,
 	MailIconSvg,
 	WaitIconSvg,
 } from 'Assets/svg/orderStatusSection';
+import { BackIconSvg } from 'Assets/svg/desktop/bookingPage';
+import { fetchProduct } from 'Thunks/product';
+import { getOrderDetails, getProduct } from 'Utils/stateUtils';
+import { getPrimaryImageUrl } from 'Utils/productUtils';
+import { formatPrice } from 'Utils/gen';
+import { fetchOrderDetails } from 'Thunks/order';
+import Conditional from 'Components/common/conditional';
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+import { Chevron } from 'Assets/commonSvgs';
 
-class OrderCardComponent extends React.Component {
-	static propTypes = {
-		orderCard: PropTypes.object,
-		isOpen: PropTypes.bool,
-		isAnyOtherCardOpen: PropTypes.bool,
-		onClickOpen: PropTypes.func,
-		onClickClose: PropTypes.func,
-		citiesMap: PropTypes.object,
-	};
+const TourReservationsWrapper = styled.div`
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+`;
 
-	getSvg = svgId => <EmbedSVG path={this.bookingPageSvg} symbolID={svgId} />;
+const TourReservation = styled.div`
+	padding-bottom: 2.4rem;
+	margin-bottom: 2.4rem;
+	border-bottom: 1px dashed ${colors.GREY.E2};
 
-	getBookingSplitUp = splitUpInfo =>
-		splitUpInfo &&
+	&:last-child {
+		padding-bottom: 0;
+		margin-bottom: 0;
+		border-bottom: none;
+	}
+
+	.tour-name {
+		font-family: ${fonts.GRAPHIK};
+		font-size: 1.6rem;
+		line-height: 2.4rem;
+		margin-bottom: 0.8rem;
+		font-weight: 500;
+	}
+
+	.view-reservation {
+		display: flex;
+		align-items: center;
+		margin-top: 2.8rem;
+		cursor: pointer;
+
+		span {
+			color: ${colors.PINK};
+		}
+
+		svg {
+			margin-left: 0.8rem;
+			width: 1.25rem;
+			height: 1.25rem;
+		}
+	}
+`;
+
+const OrderCardSection = ({
+	id,
+	itineraryId,
+	getProduct,
+	getOrderDetails,
+	orderCard,
+	citiesMap,
+	isOpen,
+	isAnyOtherCardOpen,
+	onClickOpen,
+	onClickClose,
+	product,
+	orderDetailsList,
+}) => {
+	React.useEffect(() => {
+		getProduct({ id });
+	}, [getProduct, id]);
+
+	React.useEffect(() => {
+		if (!orderDetailsList) {
+			getOrderDetails(itineraryId);
+		}
+	}, [getOrderDetails, itineraryId, orderDetailsList]);
+
+	const [tourIndex, selectTourIndex] = React.useState(0);
+
+	if (!orderCard || !orderDetailsList) return null;
+
+	const {
+		startDate: tempStartDate,
+		startTime: tempStartTime,
+		cityCode,
+		pricePayed,
+		pricePayedCurrency,
+		productName,
+		variantName,
+		elapsed,
+		orderStatus,
+	} = orderCard;
+	const { uiOrderId } = orderDetailsList?.first() || {};
+	const isDigitalExperience = cityCode === DIGITAL_EXPERIENCE_CITY_CODE;
+	const { date: startDate, time: startTime } = isDigitalExperience
+		? toLocalDateTime(tempStartDate, tempStartTime, 'UTC')
+		: { date: tempStartDate, time: tempStartTime };
+	const timezoneSuffix = isDigitalExperience ? getLocalTimezoneSuffix() : '';
+	const dateTime = localDateTimetoJSDate(startDate, startTime);
+	const date = format(dateTime, "d mmm 'yy");
+	const time = format(dateTime, 'h:MM tt');
+	const imageUrl =
+		!!product &&
+		getImgixImageUrlFixed({
+			url: getPrimaryImageUrl(product),
+			width: 480,
+			compression: 30,
+		});
+	const isComboBooking = orderDetailsList?.size > 1;
+
+	const getBookingSplitUp = splitUpInfo =>
 		splitUpInfo
-			.entrySeq()
+			?.entrySeq()
 			.map(e => `${e[1]} ${e[0]}`)
 			.join(', ');
 
-	getSplitUpInfo = ({ groupBooking, groupSize, bookingSplitUp }) =>
+	const getSplitUpInfo = ({ groupBooking, groupSize, bookingSplitUp }) =>
 		groupBooking
 			? `Group: ${groupSize}`
-			: this.getBookingSplitUp(bookingSplitUp);
+			: getBookingSplitUp(bookingSplitUp);
 
-	getOrderStatusText = status => {
+	const getOrderStatusText = status => {
 		switch (status) {
 			case ORDER_STATUS_TYPES.PENDING:
 				return (
@@ -82,143 +181,123 @@ class OrderCardComponent extends React.Component {
 		}
 	};
 
-	getOrderDetailsForZopim = action => {
-		const { orderCard } = this.props;
-		const orderId = orderCard.get('id');
-		return `Hey I'd like to ${action} my reservation. (Id: ${orderId})`;
+	const getOrderDetailsForZopim = action =>
+		`Hey I'd like to ${action} my reservation. (Id: ${itineraryId})`;
+
+	const getCityName = cityCode =>
+		citiesMap?.get(cityCode)?.get('displayName')?.toUpperCase() || '';
+
+	const getTourReservations = () => {
+		if (!isComboBooking || isOpen) return null;
+
+		return orderDetailsList.map((orderDetails, i) => {
+			const { variantName, orderStatus } = orderDetails;
+			const handleClick = () => {
+				if (isOpen) return;
+				selectTourIndex(i);
+				onClickOpen();
+			};
+
+			return (
+				<TourReservation key={variantName}>
+					<div className='tour-name'>{variantName}</div>
+					<div className='order-status'>
+						{getOrderStatusText(orderStatus)}
+					</div>
+					<div className='view-reservation' onClick={handleClick}>
+						<LSpan>{strings.BPOC_VIEW_RESERVATION}</LSpan>
+						<Chevron
+							orientation='right'
+							strokeColor={colors.PINK}
+						/>
+					</div>
+				</TourReservation>
+			);
+		});
 	};
 
-	getCityName = cityCode => {
-		const { citiesMap } = this.props;
-		return citiesMap && citiesMap.hasIn([cityCode, 'displayName'])
-			? citiesMap.getIn([cityCode, 'displayName']).toUpperCase()
-			: '';
-	};
-
-	checkIfUpcoming() {
-		const { orderCard } = this.props;
-		return !orderCard.get('elapsed');
-	}
-
-	render() {
-		const {
-			orderCard,
-			isOpen,
-			isAnyOtherCardOpen,
-			onClickOpen,
-			onClickClose,
-		} = this.props;
-		const {
-			productId,
-			id: orderId,
-			startDate: tempStartDate,
-			startTime: tempStartTime,
-			bookingType,
-		} = orderCard;
-		const isDigitalExperience =
-			orderCard.get('cityCode') === DIGITAL_EXPERIENCE_CITY_CODE;
-		const { date: startDate, time: startTime } = isDigitalExperience
-			? toLocalDateTime(tempStartDate, tempStartTime, 'UTC')
-			: { date: tempStartDate, time: tempStartTime };
-		const timezoneSuffix = isDigitalExperience
-			? getLocalTimezoneSuffix()
-			: '';
-		const isDiscountedFutures = bookingType === PRODUCT_TAG_TYPE.FUTURES;
-		const dateTime = localDateTimetoJSDate(startDate, startTime);
-		const date = format(dateTime, "d mmm 'yy");
-		const time = format(dateTime, 'h:MM tt');
-		const backgroundImage = `url(${getImgixCarouselImageUrl(
-			`/api/v3/tour-group/get/id/${productId}/image`,
-		)})`;
-		return (
+	return (
+		<div
+			id={`itinerary-id-${itineraryId}`}
+			className={
+				isAnyOtherCardOpen && !isOpen
+					? 'hide-card order-card'
+					: 'order-card'
+			}
+			style={{ scrollMarginTop: isOpen ? '120px' : '20px' }}
+		>
 			<div
-				id={`order-id-${orderId}`}
 				className={
-					isAnyOtherCardOpen && !isOpen
-						? 'hide-card order-card'
-						: 'order-card'
+					isOpen ? 'open card-container' : 'closed card-container'
 				}
 			>
-				<div
-					className={
-						isOpen ? 'open card-container' : 'closed card-container'
-					}
-				>
-					<div className='card-content-wrapper'>
-						<div className='card-small-wrapper'>
-							<div className='card-top-actions'>
-								<div
-									className={
-										isOpen
-											? 'back-card'
-											: 'hide-back back-card'
-									}
-									onClick={onClickClose}
-								>
-									<span>{this.getSvg('back-icon')}</span>
-								</div>
-								{/* <div className='download-ticket'>
-									<span>
-										&#10515; Download Ticket
-									</span>
-								</div> */}
-							</div>
-							<div className='city-name'>
+				<div className='card-content-wrapper'>
+					<div className='card-small-wrapper'>
+						<div
+							className={`card-top-actions ${
+								!isOpen ? 'is-closed' : ''
+							}`}
+						>
+							<div
+								className={
+									isOpen ? 'back-card' : 'hide-back back-card'
+								}
+								onClick={onClickClose}
+							>
 								<span>
-									{this.getCityName(
-										orderCard.get('cityCode'),
-									)}
+									<BackIconSvg />
 								</span>
 							</div>
-							<div className='product-name-price-info'>
-								<div className='product-name'>
-									<span>{orderCard.get('productName')}</span>
-								</div>
-								<div className='price'>
-									{`${orderCard.getIn([
-										'pricePayedCurrency',
-										'localSymbol',
-									])}${orderCard.get('pricePayed')}`}
-								</div>
+						</div>
+						<div className='city-name'>
+							<span>{getCityName(cityCode)}</span>
+						</div>
+						<div className='product-name-price-info'>
+							<div className='product-name'>
+								<span>{productName}</span>
 							</div>
-							<div className='time-variant-info'>
-								<Conditional if={!isDiscountedFutures}>
-									<>
-										<span className='date'>{`${date}, `}</span>
-										<span className='variant-name'>{` ${time}${timezoneSuffix}, ${orderCard.get(
-											'variantName',
-										)}`}</span>
-									</>
-								</Conditional>
-								<Conditional if={isDiscountedFutures}>
-									<span className='variant-name'>{`${orderCard.get(
-										'variantName',
-									)}`}</span>
-								</Conditional>
+							<div className='price'>
+								{formatPrice(pricePayed, pricePayedCurrency)}
+							</div>
+						</div>
+						<Conditional if={!isComboBooking}>
+							<div className='time-tour-info'>
+								<span className='date'>{`${date}, `}</span>
+								<span className='tour-name'>{` ${time}${timezoneSuffix}, ${variantName}`}</span>
 								<div className='splitup-info'>
 									<div className='splitup'>
-										{this.getSplitUpInfo(orderCard)}
+										{getSplitUpInfo(orderCard)}
 									</div>
 								</div>
 							</div>
 							<div className='order-status'>
 								{!isOpen
-									? this.getOrderStatusText(
-											orderCard.get('orderStatus'),
-									  )
+									? getOrderStatusText(orderStatus)
 									: null}
 							</div>
-							<div
+						</Conditional>
+						<Conditional if={isComboBooking}>
+							<div>
+								<LSpan>
+									{strings.ITINERARY_ID}: {uiOrderId}
+								</LSpan>
+							</div>
+						</Conditional>
+						<Conditional if={imageUrl}>
+							<Image
 								className='order-card-product-image'
-								style={{ backgroundImage }}
+								src={imageUrl}
+								alt={productName}
 							/>
-							<div className='modify-view-booking'>
-								{this.checkIfUpcoming() ? (
+						</Conditional>
+						<div className='modify-view-booking'>
+							<Conditional if={!isComboBooking}>
+								<Conditional if={!elapsed}>
 									<div
 										className='modify-booking'
 										onClick={() => {
 											openChatWithCustomMessage(
-												this.getOrderDetailsForZopim(
+												getOrderDetailsForZopim(
 													'modify',
 												),
 											);
@@ -226,7 +305,7 @@ class OrderCardComponent extends React.Component {
 									>
 										<LSpan>{strings.CMN_MODIFY}</LSpan>
 									</div>
-								) : null}
+								</Conditional>
 								<div
 									className='view-booking'
 									onClick={!isOpen ? onClickOpen : null}
@@ -235,20 +314,56 @@ class OrderCardComponent extends React.Component {
 										{strings.BPOC_VIEW_RESERVATION}
 									</LSpan>
 								</div>
-							</div>
+							</Conditional>
+							<Conditional if={isComboBooking}>
+								<TourReservationsWrapper>
+									{getTourReservations()}
+								</TourReservationsWrapper>
+							</Conditional>
 						</div>
-						{isOpen ? (
-							<OrderCardPopupContainer
-								orderId={orderId}
-								isDiscountedFutures={isDiscountedFutures}
-								isDigitalExperience={isDigitalExperience}
-							/>
-						) : null}
 					</div>
+					<AnimateHeight duration={300} height={isOpen ? 'auto' : 0}>
+						<OrderDetails
+							orderDetails={fromJS(
+								orderDetailsList?.get(tourIndex || 0),
+							)}
+							isDigitalExperience={isDigitalExperience}
+							isComboBooking={isComboBooking}
+						/>
+					</AnimateHeight>
 				</div>
 			</div>
-		);
-	}
-}
+		</div>
+	);
+};
 
-export default OrderCardComponent;
+OrderCardSection.propTypes = {
+	id: PropTypes.string.isRequired,
+	itineraryId: PropTypes.number.isRequired,
+	orderCard: PropTypes.object,
+	isOpen: PropTypes.bool,
+	onClickOpen: PropTypes.func,
+	onClickClose: PropTypes.func,
+	citiesMap: PropTypes.object,
+	product: PropTypes.object,
+	orderDetailsList: PropTypes.instanceOf(List),
+	getProduct: PropTypes.func.isRequired,
+	getOrderDetails: PropTypes.func.isRequired,
+};
+
+const mapStateToProps = (state, ownProps) => ({
+	product: getProduct(state, ownProps.id),
+	orderDetailsList: getOrderDetails(state, ownProps.itineraryId),
+});
+
+const mapDispatchToProps = {
+	getProduct: fetchProduct,
+	getOrderDetails: fetchOrderDetails,
+};
+
+const OrderCard = connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(OrderCardSection);
+
+export default OrderCard;

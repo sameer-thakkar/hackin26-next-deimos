@@ -11,20 +11,19 @@ import HtmlSection from 'Components/common/productPageRevamped/htmlSection';
 import ReviewSection from 'Components/mobile/productPageRevamped/reviewSection';
 import {
 	getAddressAsString,
-	getExperienceLinkHref,
-	getExperiencePageUrl,
-	getPrimaryCategoryId,
-	getPrimaryCategoryName,
-	getVariantRelatedExpiryDate,
+	getPrimaryCollectionId,
+	getPrimaryCollectionName,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
+	isMultiVariantComboProduct,
 	isSafetyDetailsExists,
 } from 'Utils/productUtils';
-import { removeBodyScroll } from 'Utils/scrollUtils';
+import { removeBodyScroll, smoothScroll } from 'Utils/scrollUtils';
 import {
 	CUSTOM_DIMENSIONS_KEYS,
 	GMAPS_AMP_IFRAME_SRC_URL,
 	PAGE_TYPE,
 	SAFETY_BANNERS_TYPE,
+	TYPE_LABELS,
 } from 'Constants/constants';
 import Banner from 'Models/banner';
 import CustomHeader from 'Components/mobile/productPageRevamped/customHeader';
@@ -49,7 +48,10 @@ import Conditional from 'Components/common/conditional';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import FloatingRibbon from 'Components/common/productCardRibbon';
 
-import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import {
+	getAnalyticsFlowType,
+	getBookingFlowUrl,
+} from 'Utils/bookingFlowUtils';
 import withAmp from 'HOC/withAmp';
 import SafeBanner from 'Components/common/productPageRevamped/safetyBanner';
 import SafeFlag from 'Components/common/safeFlag';
@@ -63,6 +65,9 @@ import fonts from 'Static/typography/fonts';
 import AccordionContentSection from 'Components/common/productPageRevamped/accordionContentSection';
 import MapSection from 'Components/common/productPageRevamped/mapSection';
 import colors from 'Static/typography/colors';
+import VariantCardList from 'Components/common/variantCardList';
+import { getFontDetailsByLabel } from '@headout/aer';
+import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
 
 const ProductPageWrapper = styled.div`
 	position: relative;
@@ -71,7 +76,7 @@ const ProductPageWrapper = styled.div`
 	overflow-x: hidden;
 	background: white;
 
-	font-family: ${fonts.HALYARD_TEXT};
+	font-family: ${fonts.HALYARD.TEXT};
 	font-weight: ${fonts.FONT_WEIGHT.LIGHT};
 
 	#short-summary-section {
@@ -153,7 +158,7 @@ const SimilarProductsContainer = styled.div`
 `;
 
 const FeedSectionHeader = styled.div`
-	font-family: ${fonts.HALYARD_DISPLAY};
+	font-family: ${fonts.HALYARD.DISPLAY};
 	font-size: 2.4rem;
 	font-weight: 500;
 	letter-spacing: 0.08rem;
@@ -179,7 +184,7 @@ const MapOverlayWrapper = styled.div`
 
 const MapSectionWrapper = styled.div`
 	position: absolute;
-	bottom: 2.4em;
+	bottom: 2.4rem;
 	padding: 2.4rem;
 	width: 100%;
 `;
@@ -248,6 +253,13 @@ const MapsIconSvgWrapper = styled.div`
 	}
 `;
 
+const VariantListHeading = styled.div`
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+	margin-bottom: 2.4rem;
+	margin-top: 2.8rem;
+	scroll-margin-top: 8rem;
+`;
+
 class ProductPageElements extends ProductPageBase {
 	static propTypes = {
 		product: PropTypes.object, // product might not exist on navigation from one product to another
@@ -274,10 +286,14 @@ class ProductPageElements extends ProductPageBase {
 
 	componentDidMount() {
 		super.componentDidMount();
-		const { router, onOpenSafetyDetailsModal } = this.props;
+		const { router, location, onOpenSafetyDetailsModal } = this.props;
 		const {
 			query: { safeModalActive },
 		} = router;
+		if (getVariantFromUrl(location) === 'UNSELECTED') {
+			this.scrollToVariantSection();
+			removePageQuery('variantId');
+		}
 		if (safeModalActive) {
 			onOpenSafetyDetailsModal();
 		}
@@ -510,15 +526,15 @@ class ProductPageElements extends ProductPageBase {
 		}
 		const { id } = product;
 		const { displayName: cityName } = currentCity;
-		const primaryCategoryName = getPrimaryCategoryName(product);
-		const primaryCategoryId = getPrimaryCategoryId(product);
+		const primaryCollectionName = getPrimaryCollectionName(product);
+		const primaryCollectionId = getPrimaryCollectionId(product);
 		sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_CATEGORY_NAME,
-			value: primaryCategoryName,
+			value: primaryCollectionName,
 		});
 		sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_CATEGORY_ID,
-			value: primaryCategoryId,
+			value: primaryCollectionId,
 		});
 		trackPageView({
 			pageType: PAGE_TYPE.EXPERIENCE,
@@ -533,21 +549,45 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
+	variantSection = React.createRef();
+
+	scrollToVariantSection = () => {
+		const variantSectionNode = this.variantSection.current;
+		const { product, pricing } = this.props;
+		const { id } = product;
+		if (pricing)
+			trackEvent({
+				eventName: 'Select Tickets CTA Clicked',
+				'Tour Group ID': id,
+				'Flow Type': getAnalyticsFlowType(pricing),
+			});
+		// avoiding Element.scrollIntoView ATM, since easing is not supported on Safari.
+		smoothScroll(variantSectionNode, 500, () => {}, null, false, 150);
+	};
+
+	trackVariantSelection = ({ id, variantId }) => {
+		const { pricing } = this.props;
+		trackEvent({
+			eventName: 'Experience Variant Selected',
+			'Tour Group ID': id,
+			'Variant ID': variantId,
+			'Flow Type': getAnalyticsFlowType(pricing),
+		});
+	};
+
 	render() {
 		const {
 			product,
 			lang,
-			params,
 			host,
 			reviews,
 			topReviews,
 			helmetFunctions,
 			similarProductIds,
 			cookies,
-			pricing,
 			amp,
-			booking,
-			query,
+			selectVariantId,
+			variantId,
 		} = this.props;
 		const {
 			overlayVisible,
@@ -555,7 +595,6 @@ class ProductPageElements extends ProductPageBase {
 			overlayHeader,
 			overlayBody,
 			overlayFooter,
-			openNextStepModal,
 		} = this.state;
 		if (!product || !reviews || !topReviews) {
 			return <PageLoader />;
@@ -570,20 +609,20 @@ class ProductPageElements extends ProductPageBase {
 			adhoc,
 			ticketDeliveryInfo: ticketInfo,
 			inclusions,
-			name: headerTitle,
 			exclusions,
 			additionalInfo,
 			imageUploads = new List(),
-			currency,
-			listingPrice,
 			hasFreeCancellation,
 			allTags,
+			variants,
+			reviewsDetails,
+			vendorSanitaryInfo,
+			vendorSanitaryImages,
 		} = product;
 		const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
 			product,
 		);
 		const topUserReviews = getReviewsWithImageUrls(id, topReviews);
-		const { reviewsDetails } = product;
 		const {
 			reviewsCount,
 			ratingsCount,
@@ -591,7 +630,6 @@ class ProductPageElements extends ProductPageBase {
 			ratingsSplit,
 		} = reviewsDetails;
 		const disableTranslate = this.shouldDisableTranslate();
-		const { vendorSanitaryInfo, vendorSanitaryImages } = product;
 
 		return (
 			<ProductPageWrapper key='content-page'>
@@ -642,6 +680,28 @@ class ProductPageElements extends ProductPageBase {
 							disableTranslate={disableTranslate}
 						/>
 					) : null}
+					<Conditional if={isMultiVariantComboProduct(product)}>
+						<VariantListHeading
+							ref={this.variantSection}
+							className='variant-selection-heading'
+						>
+							{strings.SELECT_TICKET_TYPE}
+						</VariantListHeading>
+						<VariantCardList
+							variants={variants}
+							selectVariant={selectedVariantId => {
+								this.trackVariantSelection({
+									id,
+									variantId: selectedVariantId,
+								});
+								selectVariantId({
+									id,
+									variantId: selectedVariantId,
+								});
+							}}
+							selectedVariantId={variantId}
+						/>
+					</Conditional>
 					<Conditional
 						if={vendorSanitaryInfo && vendorSanitaryImages}
 					>
@@ -764,6 +824,7 @@ class ProductPageElements extends ProductPageBase {
 						handleNextStepModalClick={() =>
 							this.handleNextStepModalClick(true)
 						}
+						scrollToVariantSection={this.scrollToVariantSection}
 					/>
 				</BookNowCTA>
 				{overlayVisible && (

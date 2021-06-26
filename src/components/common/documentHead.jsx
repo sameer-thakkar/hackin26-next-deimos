@@ -89,6 +89,7 @@ const Fonts = ({ amp }) => {
 				type='font/woff'
 				crossOrigin='anonymous'
 			/>
+			<link rel='stylesheet' href='https://use.typekit.net/uet6lwb.css' />
 		</Conditional>
 	);
 };

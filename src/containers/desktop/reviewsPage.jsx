@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import Router from 'next/router';
 import withCookies from 'HOC/withCookies';
 import ReviewsPageBase, { connectReviewsPage } from '../common/reviewsPage';
 import ReviewSection from 'Components/desktop/reviewSection';
@@ -16,7 +17,11 @@ import Conditional from 'Components/common/conditional';
 import FuturesBookingCard from 'Components/desktop/futuresBookingCard';
 import { handleDiscountedFuturesCTA } from 'Containers/common/productPage';
 import SideBarAlert from 'Components/desktop/sideBarAlert';
-import { ALERT_TYPE, INVENTORY_ALERT } from 'Constants/constants';
+import {
+	ALERT_TYPE,
+	INVENTORY_ALERT,
+	REWRITE_NORMALISED_HREF_MAP,
+} from 'Constants/constants';
 import { sendAlertData } from 'Utils/subscriptionUtils';
 import Sticky from 'Components/common/sticky';
 
@@ -39,7 +44,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 			cookies,
 			booking,
 		} = this.props;
-		if (!product || !reviews) {
+		if (!product || !reviews || !booking) {
 			return <PageLoader />;
 		}
 
@@ -55,11 +60,18 @@ class ReviewsPageElements extends ReviewsPageBase {
 		const isDiscountedFuturesAvailable = Boolean(
 			discountedFuturesListingPrice,
 		);
+		const { lang } = params;
 		const productLink = getURLSlugForEntity({
 			product,
-			paramLang: params.lang,
+			paramLang: lang,
 			relative: true,
 		});
+		const redirectScrollToVariantSection = productLink =>
+			Router.replace(
+				REWRITE_NORMALISED_HREF_MAP.EXPERIENCE_PAGE,
+				`${productLink}?variantId=UNSELECTED`,
+			);
+
 		return (
 			<div>
 				<HelmetUtilities {...helmetFunctions} />
@@ -98,6 +110,11 @@ class ReviewsPageElements extends ReviewsPageBase {
 											cookies={cookies}
 											product={product}
 											host={host}
+											scrollToVariantSection={() =>
+												redirectScrollToVariantSection(
+													productLink,
+												)
+											}
 										/>
 									</Conditional>
 									<Conditional

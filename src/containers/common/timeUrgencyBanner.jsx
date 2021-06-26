@@ -10,13 +10,13 @@ import { getBannerInfo } from 'Utils/biLinkHelperUtils';
 
 const shouldShowTimerBannerDesktop = location => {
 	return (
-		!doesCurrentRouteIncludeString('svg-variant', location) &&
-		!doesCurrentRouteIncludeString('seatmap-variant', location)
+		!doesCurrentRouteIncludeString('svg-tours', location) &&
+		!doesCurrentRouteIncludeString('seatmap-tours', location)
 	);
 };
 
 const shouldShowTimerBannerMobile = location =>
-	!doesCurrentRouteIncludeString('seatmap-variant', location) ||
+	!doesCurrentRouteIncludeString('seatmap-tours', location) ||
 	!doesCurrentRouteIncludeString('help', location);
 
 const shouldShowTimerBanner = ({ currentPage }) => {

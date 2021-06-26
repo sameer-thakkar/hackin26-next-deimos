@@ -103,7 +103,7 @@ const getCheckoutToken = (
 };
 
 /**
- * @param bookingRequest BookingRequest model that contains all the data regarding the booking
+ * @param bookingRequest BookingRequestDetails model that contains all the data regarding the booking
  * @returns {Promise} a promise which resolves to the token
  */
 export const fetchCheckoutToken = bookingRequest => {

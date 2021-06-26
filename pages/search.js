@@ -7,12 +7,7 @@ import SearchListPageMobile from 'Containers/mobile/searchListPage';
 import { PAGE_TYPE } from 'Constants/constants';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
-import {
-	getApiString,
-	getCurrentUrl,
-	getLocationObjectFromRouter,
-} from 'Utils/urlUtils';
-import { getCurrentCityCode } from 'Utils//stateUtils';
+import { getCurrentUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
 /* Redux Store/Thunks */
 import { changePage } from 'Actions/page';
 import { searchResults } from 'Reducers/search';

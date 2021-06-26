@@ -1,7 +1,5 @@
 import { getCategory as getCategoryfromStateUtils } from './stateUtils';
-import {
-	CUSTOM_LANDING_PAGE_CATEGORIES,
-} from 'Constants/constants';
+import { CUSTOM_LANDING_PAGE_CATEGORIES } from 'Constants/constants';
 import {
 	burjKhalifaHtml,
 	ferrariWorldHtml,
@@ -96,10 +94,7 @@ export const getCategoryUrl = ({
 export const isNoIndex = ({ category, paramLang }) => {
 	if (!category) return true; // tour-list pages
 	const { supportedLanguages, noIndex } = category;
-	if (
-		noIndex === true
-	)
-		return true;
+	if (noIndex === true) return true;
 	if (supportedLanguages.contains(getApiString(paramLang))) {
 		return false;
 	}

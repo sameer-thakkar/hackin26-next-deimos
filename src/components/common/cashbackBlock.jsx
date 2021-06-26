@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Image } from '@headout/aer';
 import Conditional from 'Components/common/conditional';
 import { getCashbackAmount, getCashbackString } from 'Utils/productUtils';
 import { showCashbackInfoSection } from 'Utils/hostUtils';
@@ -8,21 +7,8 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import LoginWrapper from 'Components/common/loginWrapper';
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
-import { getImgixUrl } from 'Utils/imageUtils';
 import { HelpBlackSvg } from 'Assets/svg/desktop/checkoutPage';
-
-const cashWings = isProductPage => (
-	<Image
-		src={getImgixUrl({
-			url: !isProductPage
-				? 'https://cdn-s3.headout.com/assets/gif/money.gif'
-				: 'https://cdn-s3.headout.com/assets/images/discounted-futures/cashImage.png',
-		})}
-		width={isProductPage ? 2 : 3}
-		height={isProductPage ? 2 : 3}
-		tailwind='mr-.75'
-	/>
-);
+import { CashWings } from 'Assets/commonSvgs';
 
 export const CashbackBlock = props => {
 	const { product, cookies, host, user, isProductPage } = props;
@@ -35,7 +21,7 @@ export const CashbackBlock = props => {
 	const cashbackAmount = getCashbackAmount(product);
 	const tooltipText = user ? (
 		<div className='product-page-tooltip'>
-			<LSpan>
+			<LSpan className='block'>
 				{strings.formatString(
 					strings.BBC_CASHBACK_INFO,
 					cashbackAmount || '',
@@ -50,7 +36,7 @@ export const CashbackBlock = props => {
 					cashbackAmount || '',
 				)}
 			</LSpan>
-			<LoginWrapper user={user} />
+			<LoginWrapper className='mt-1' user={user} />
 		</div>
 	);
 	return (
@@ -62,7 +48,7 @@ export const CashbackBlock = props => {
 		>
 			<div className='cashback-info-section'>
 				<div className='display-flex'>
-					{cashWings(isProductPage)}
+					<CashWings staticWings={isProductPage} />
 					<BreakupItemTooltip
 						text={cashbackText}
 						tooltipHTML={tooltipText}

@@ -59,7 +59,7 @@ const ReviewerName = styled.span`
 	overflow: hidden;
 	width: 100%;
 
-	font-family: ${fonts.HALYARD_DISPLAY};
+	font-family: ${fonts.HALYARD.DISPLAY};
 	font-size: 1.8rem !important;
 	font-weight: 500;
 	letter-spacing: 0.06rem;

@@ -2,7 +2,7 @@ import React from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
-import { BOOKING_FLOW_STAGE } from 'Constants/constants';
+import { BOOKING_FLOW_STAGE, QUERY_PARAM } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import {
 	Container,
@@ -13,9 +13,9 @@ import {
 import chevron from 'Static/svg/desktop/chevron.svg';
 import chevronGallery from 'Static/svg/desktop/chevron-gallery.svg';
 import { truncateToWord } from 'Utils/stringUtils';
-import Conditional from 'Components/common/conditional';
-import { getDomainConfig } from 'Utils/stateUtils';
+import { getDomainConfig, getPricing } from 'Utils/stateUtils';
 import { getApiString, getLocationObjectFromRouter } from 'Utils/urlUtils';
+import { isComboVariant } from 'Utils/bookingFlowUtils';
 
 const STAGES = {
 	PRODUCT: {
@@ -37,12 +37,8 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 		tourId: PropTypes.number.isRequired,
 		productName: PropTypes.string.isRequired,
 		location: PropTypes.object.isRequired,
-		isSelfCreditProduct: PropTypes.bool,
-		isGiftCreditProduct: PropTypes.bool,
 		host: PropTypes.string,
 		showCheckoutFlow: PropTypes.bool.isRequired,
-		isSingleVariantDiscountedFuture: PropTypes.bool,
-		isDiscountedFuture: PropTypes.bool,
 		urlSlugs: PropTypes.object.isRequired,
 	};
 
@@ -79,32 +75,32 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 			productName,
 			id,
 			showCheckoutFlow,
-			isGiftCreditProduct,
-			isSelfCreditProduct,
-			isSingleVariantDiscountedFuture,
-			isDiscountedFutures,
 			urlSlugs,
-			query: { lang = 'en' },
+			isCombo,
+			query: { lang = 'en', variantId },
+			location,
 		} = this.props;
-		const giftCreditProductLink = `/buy-gift-credits`;
 
-		const referrer = document?.referrer;
-		let productLink = referrer || urlSlugs.getIn([getApiString(lang)]);
+		const referrer = location?.host?.includes('book.')
+			? document?.referrer
+			: null;
+		let productLink = referrer || urlSlugs?.getIn([getApiString(lang)]);
 		let experienceName = truncateToWord(productName, 34);
-		if (isSelfCreditProduct) {
-			productLink = giftCreditProductLink;
-			experienceName = strings.SELF_CREDIT_SECTION.HEADER_CONTENT;
-		} else if (isGiftCreditProduct) {
-			productLink = giftCreditProductLink;
-			experienceName = strings.GIFT_CREDIT_SECTION.HEADER_CONTENT;
-		}
+
+		const ticketsSearchParams = new URLSearchParams();
+		if (variantId)
+			ticketsSearchParams.set(QUERY_PARAM.VARIANT_ID, variantId);
+
+		const productLinkSearchParams = new URLSearchParams(
+			productLink.split('?')[1],
+		);
+		if (isCombo)
+			productLinkSearchParams.set(QUERY_PARAM.VARIANT_ID, 'UNSELECTED');
 
 		return (
 			<Container align='center'>
 				<ContainerItem>
-					{showCheckoutFlow &&
-					!isSelfCreditProduct &&
-					!isGiftCreditProduct ? (
+					{showCheckoutFlow ? (
 						<Text
 							size='1.5'
 							color='teal'
@@ -114,7 +110,9 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 							1. {truncateToWord(productName, 34)}
 						</Text>
 					) : (
-						<a href={productLink}>
+						<a
+							href={`${productLink}?${productLinkSearchParams.toString()}`}
+						>
 							<Text
 								size='1.5'
 								color='teal'
@@ -129,39 +127,21 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 				<ContainerItem tailwind='ml-2 mr-2'>
 					{this.getChevronIcon()}
 				</ContainerItem>
-				<Conditional
-					if={
-						!(
-							isGiftCreditProduct ||
-							isSelfCreditProduct ||
-							isSingleVariantDiscountedFuture
-						)
-					}
-				>
-					<>
-						<ContainerItem>
-							<a
-								href={`/book/${id}${
-									isDiscountedFutures
-										? '?isDiscountedFutures=1'
-										: ''
-								}`}
-							>
-								<Text
-									size='1.5'
-									color='teal'
-									weight='bold'
-									tailwind={'cursor-pointer'}
-								>
-									2. {strings.TICKETS}
-								</Text>
-							</a>
-						</ContainerItem>
-						<ContainerItem tailwind='ml-2 mr-2'>
-							{this.getChevronIcon()}
-						</ContainerItem>
-					</>
-				</Conditional>
+				<ContainerItem>
+					<a href={`/book/${id}/?${ticketsSearchParams.toString()}`}>
+						<Text
+							size='1.5'
+							color='teal'
+							weight='bold'
+							tailwind={'cursor-pointer'}
+						>
+							2. {strings.TICKETS}
+						</Text>
+					</a>
+				</ContainerItem>
+				<ContainerItem tailwind='ml-2 mr-2'>
+					{this.getChevronIcon()}
+				</ContainerItem>
 				<ContainerItem>
 					<Text
 						size='1.5'
@@ -172,13 +152,7 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 						}
 						weight='bold'
 					>
-						{`${
-							isSelfCreditProduct ||
-							isGiftCreditProduct ||
-							isSingleVariantDiscountedFuture
-								? '2.'
-								: '3.'
-						} ${strings.CPCB_CONFIRM_N_PAY}`}
+						{strings.CPCB_CONFIRM_N_PAY}
 					</Text>
 				</ContainerItem>
 			</Container>
@@ -189,10 +163,14 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 const mapStateToProps = (state, ownProps) => {
 	const { query, pathname, asPath } = ownProps.router;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
+	const pricing = getPricing(state, ownProps.id);
+	const { variantId: selectedVariantId } = query;
+	const isCombo = isComboVariant(pricing, selectedVariantId);
 	return {
 		showCheckoutFlow: getDomainConfig(state, ['showCheckoutFlow']),
 		query,
 		location,
+		isCombo,
 	};
 };
 

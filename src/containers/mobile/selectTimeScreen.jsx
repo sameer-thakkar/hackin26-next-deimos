@@ -8,7 +8,11 @@ import {
 	getBookingFlowRoute,
 	getBookingFlowUrl,
 } from 'Utils/bookingFlowUtils';
-import { setBookingTime, setBookingTourId } from 'Actions/booking';
+import {
+	setBookingTime,
+	setBookingTourId,
+	setBookingVariantId,
+} from 'Actions/booking';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 import TimeList from './timeList';
 import BottomBar from './bottomBar';
@@ -16,7 +20,7 @@ import { strings } from 'Constants/strings';
 import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
-class selectTimeScreen extends React.PureComponent {
+class SelectTimeScreen extends React.PureComponent {
 	static propTypes = {
 		id: PropTypes.string.isRequired,
 		params: PropTypes.object.isRequired,
@@ -27,6 +31,7 @@ class selectTimeScreen extends React.PureComponent {
 		onTimeListClose: PropTypes.func.isRequired,
 		selectedDate: PropTypes.string,
 		selectedTourId: PropTypes.number,
+		selectedVariantId: PropTypes.number,
 		selectedTime: PropTypes.string,
 	};
 
@@ -67,8 +72,9 @@ class selectTimeScreen extends React.PureComponent {
 		const {
 			id,
 			selectedDate,
-			selectedTourId: selectedVariantId,
 			selectedTime,
+			selectedTourId,
+			selectedVariantId,
 			params: { lang },
 		} = this.props;
 		const stage = BOOKING_FLOW_STAGE.SELECT;
@@ -79,6 +85,7 @@ class selectTimeScreen extends React.PureComponent {
 			subStage,
 			date: selectedDate,
 			time: selectedTime,
+			tourId: selectedTourId,
 			variantId: selectedVariantId,
 		});
 		const nextUrl = getBookingFlowUrl({
@@ -88,20 +95,21 @@ class selectTimeScreen extends React.PureComponent {
 			subStage,
 			date: selectedDate,
 			time: selectedTime,
+			tourId: selectedTourId,
 			variantId: selectedVariantId,
 		});
 		return (
 			<div className='p-lr-20 p-b-20'>
 				<SlideUpPopup
-					visible={selectedVariantId !== null}
+					visible={selectedTourId !== null}
 					heading={strings.VP_YOUR_STARTING_TIME}
 					onClose={this.onTimeListClose}
 				>
-					<TimeList id={id} variantId={selectedVariantId} />
+					<TimeList id={id} tourId={selectedTourId} />
 				</SlideUpPopup>
 				<BottomBar
 					id={id}
-					show={!!selectedVariantId}
+					show={!!selectedTourId}
 					nextRoute={nextRoute}
 					nextUrl={nextUrl}
 					replaceUrl={true}
@@ -118,10 +126,12 @@ const mapStateToProps = (state, ownProps) => {
 	const product = getProduct(state, id);
 	const pricing = getPricing(state, id);
 	const booking = getBooking(state, id);
-	const { selectedDate, selectedTourId, selectedTime } = getBooking(
-		state,
-		id,
-	);
+	const {
+		selectedDate,
+		selectedTime,
+		selectedTourId,
+		selectedVariantId,
+	} = getBooking(state, id);
 	return {
 		id,
 		params: query,
@@ -131,6 +141,7 @@ const mapStateToProps = (state, ownProps) => {
 		booking,
 		selectedDate,
 		selectedTourId,
+		selectedVariantId,
 		selectedTime,
 	};
 };
@@ -138,12 +149,13 @@ const mapStateToProps = (state, ownProps) => {
 const mapDispatchToProps = dispatch => ({
 	onTimeListClose(id) {
 		dispatch(setBookingTourId({ id, tourId: null }));
+		dispatch(setBookingVariantId({ id, variantId: null }));
 		dispatch(setBookingTime({ id, time: null }));
 	},
 });
 
-const SelectTimeScreenPage = withRouter(
-	connect(mapStateToProps, mapDispatchToProps)(selectTimeScreen),
+const SelectTimePage = withRouter(
+	connect(mapStateToProps, mapDispatchToProps)(SelectTimeScreen),
 );
 
-export default SelectTimeScreenPage;
+export default SelectTimePage;

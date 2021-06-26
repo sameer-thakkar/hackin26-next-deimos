@@ -13,7 +13,7 @@ class BookingRequest extends Record(
 		externalPaymentSourceInfo: null,
 		id: 0,
 		paymentCard: null,
-		paymentGatewayCode: 'UNKNOWN',
+		paymentGateway: 'UNKNOWN',
 		paymentGatewayKey: null,
 		paymentGatewayType: PAYMENT_GATEWAY_TYPE.CHECKOUT,
 		paymentMethod: null,
@@ -30,7 +30,7 @@ class BookingRequest extends Record(
 	public product: Product;
 	public pricing: Pricing;
 	public paymentCard: PaymentCard;
-	public paymentGatewayCode: string;
+	public paymentGateway: string;
 	public paymentGatewayKey: string;
 	public paymentGatewayType: string;
 	public paymentMethod: string;

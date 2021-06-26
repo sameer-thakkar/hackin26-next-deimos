@@ -24,7 +24,7 @@
 		}
 	},
 	"dependencies": {
-		"@headout/aer": "git+https://79a51ca7a1dd4d382d4719fc1e4f50f24605ab7a:x-oauth-basic@github.com/headout/aer.git#2e1172a4eb68ba9b92a8fc551c69ea947f66d379",
+		"@headout/aer": "git+https://79a51ca7a1dd4d382d4719fc1e4f50f24605ab7a:x-oauth-basic@github.com/headout/aer.git#aa28c168bdcaca7db5e83a4a3ca99b70c191ec32",
 		"@next/bundle-analyzer": "^9.4.1",
 		"@sentry/browser": "^6.2.1",
 		"@sentry/tracing": "^6.2.1",
@@ -81,6 +81,7 @@
 		"react": "^16.8.0",
 		"react-ace": "^9.2.0",
 		"react-addons-perf": "^15.4.2",
+		"react-animate-height": "^2.0.23",
 		"react-click-outside": "^2.3.1",
 		"react-dom": "^16.8.0",
 		"react-gmaps": "^1.6.0",

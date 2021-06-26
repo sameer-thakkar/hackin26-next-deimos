@@ -24,11 +24,10 @@ export const fetchCategoryFeed = ({ categoryId, depth = 1, lang = 'en' }) => (
 	const currencyCode = getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currencyCode);
 	const langParam = getApiLanguageParameter(lang);
-	const discountedFuturesParams = '&include-discounted-futures=true';
 	const unavailableTours = '&include-unavailable=true';
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
-	})}/api/v1/feed/category/get/${categoryId}?${depthParam}${langParam}${currencyParam}${discountedFuturesParams}${unavailableTours}`;
+	})}/api/v1/feed/category/get/${categoryId}?${depthParam}${langParam}${currencyParam}${unavailableTours}`;
 	if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 
 	return fetch(url)
@@ -71,11 +70,10 @@ export const fetchCityFeed = ({ cityCode, depth = 1, lang = 'en' }) => (
 	const currencyCode = getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currencyCode);
 	const langParam = getApiLanguageParameter(lang);
-	const discountedFuturesParams = '&include-discounted-futures=true';
 	const unavailableTours = '&include-unavailable=true';
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
-	})}/api/v1/feed/city/get/${cityCode}?${langParam}${depthParam}${currencyParam}${discountedFuturesParams}${unavailableTours}`;
+	})}/api/v1/feed/city/get/${cityCode}?${langParam}${depthParam}${currencyParam}${unavailableTours}`;
 	if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 
 	return fetch(url)

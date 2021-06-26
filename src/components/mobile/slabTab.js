@@ -13,10 +13,10 @@ import {
 	payableCredits,
 	priceWithCurrencySymbol,
 } from 'Utils/purchaseAndGiftCreditsUtils';
+import PlatformUtils from 'Utils/platformUtils';
 /* Constants */
 import { PURCHASE_AND_GIFT_CREDITS_GIFS, SLAB_TAB } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import PlatformUtils from 'Utils/platformUtils';
 
 const SlabTab = ({
 	denomination = 0,

@@ -116,7 +116,11 @@ class WishlistModalElements extends React.PureComponent {
 		if (!imageUrl) {
 			srcImageUrl = productCard.getIn(['imageUploads', 0, 'url']);
 		}
-		const computedImageSrc = getImgixImageUrlFixed(srcImageUrl, 290, 440);
+		const computedImageSrc = getImgixImageUrlFixed({
+			url: srcImageUrl,
+			width: 290,
+			height: 440,
+		});
 		return (
 			<Modal
 				open={open}
@@ -145,9 +149,9 @@ class WishlistModalElements extends React.PureComponent {
 								name='title'
 								value={this.state.titleInputText}
 								maxLength={100}
-								onChange={e => {
+								onChange={value => {
 									this.setState({
-										titleInputText: e.target.value,
+										titleInputText: value,
 									});
 								}}
 								onKeyPress={e => {

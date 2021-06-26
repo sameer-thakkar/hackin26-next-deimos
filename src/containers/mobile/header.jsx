@@ -6,14 +6,14 @@ import { connect } from 'react-redux';
 import { isServer } from 'Utils/envUtils';
 import {
 	getCitiesMap,
+	getCurrenciesMap,
 	getCurrentCityCode,
 	getCurrentCurrency,
+	getCurrentLanguageCode,
 	getCurrentPage,
 	getDomainConfig,
-	getLanguages,
-	getCurrentLanguageCode,
-	getCurrenciesMap,
 	getHost,
+	getLanguages,
 } from 'Utils/stateUtils';
 import {
 	constructCityURL,
@@ -38,7 +38,6 @@ import fonts from 'Static/typography/fonts';
 import Modal from 'Components/common/modal';
 import CurrencySelector from 'Containers/mobile/currencySelector';
 import LanguageSelector from 'Containers/mobile/languageSelector';
-import { strings } from 'Constants/strings';
 
 const HeaderElementSection = styled.div`
 	display: flex;

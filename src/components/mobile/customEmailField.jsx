@@ -118,8 +118,8 @@ class CustomEmailField extends React.Component {
 				<TextInput
 					label={label}
 					value={emailValue}
-					onChange={e => this.onChange(e.target.value, 'email')}
-					onBlur={e => this.onChangeComplete(e.target.value, 'email')}
+					onChange={value => this.onChange(value, 'email')}
+					onBlur={value => this.onChangeComplete(value, 'email')}
 					onFocus={onFocus}
 					autoComplete={autoComplete}
 					autoFocus={false}
@@ -147,11 +147,9 @@ class CustomEmailField extends React.Component {
 				<TextInput
 					label={confirmLabel}
 					value={this.state.emailConfirmValue}
-					onChange={e =>
-						this.onChange(e.target.value, 'confirmEmail')
-					}
-					onBlur={e =>
-						this.onChangeComplete(e.target.value, 'confirmEmail')
+					onChange={value => this.onChange(value, 'confirmEmail')}
+					onBlur={value =>
+						this.onChangeComplete(value, 'confirmEmail')
 					}
 					onFocus={onFocus}
 					autoComplete={autoComplete}

@@ -8,16 +8,16 @@ import CategoryPageMobile from 'Containers/mobile/tourListPage';
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
-	getCityCode,
+	getApiQuery,
 	getCategory as getCategoryfromCategoryUtils,
 	getCategoryUrl,
-	isSuperCategory as isSuperCategoryfromCategoryUtils,
-	getApiQuery,
+	getCityCode,
 	getParams,
+	isSuperCategory as isSuperCategoryfromCategoryUtils,
 } from 'Utils/categoryUtils';
 import {
-	getCitiesMap,
 	getCategory as getCategoryfromStateUtils,
+	getCitiesMap,
 	getDiscoverableCityCodes,
 } from 'Utils/stateUtils';
 import {

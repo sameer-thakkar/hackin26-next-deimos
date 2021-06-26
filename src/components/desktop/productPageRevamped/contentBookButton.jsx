@@ -12,6 +12,10 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import {
+	hasComboVariants,
+	isMultiVariantComboProduct,
+} from 'Utils/productUtils';
 
 const BookNowButton = styled.div`
 	text-align: center;
@@ -24,7 +28,7 @@ const BookNowButton = styled.div`
 	border-radius: 0.4em;
 
 	.book-now-btn-text {
-		font-family: ${fonts.HALYARD_DISPLAY};
+		font-family: ${fonts.HALYARD.DISPLAY};
 		font-size: 1.6em;
 		line-height: 1em;
 		font-weight: 500;
@@ -47,27 +51,50 @@ const ContentBookButton = ({
 	booking,
 	openDateCalendar,
 	lang,
+	scrollToVariantSection,
 }) => {
+	if (!booking) return null;
+	const { id, listingPrice } = product;
+	const { selectedDate, selectedVariantId } = booking;
+	const isProductAvailable = Boolean(listingPrice);
+	const isMultiVariant = isMultiVariantComboProduct(product);
+
 	const onClick = () => {
-		goToNextStage();
+		const isMultiVariant = isMultiVariantComboProduct(product);
+		if (isMultiVariant && !selectedVariantId && scrollToVariantSection) {
+			scrollToVariantSection();
+		} else {
+			goToNextStage();
+		}
 	};
 
-	const isProductAvailable = () => {
-		const { listingPrice } = product;
-		return Boolean(listingPrice);
+	const getCTAText = () => {
+		switch (true) {
+			case !isProductAvailable:
+				return strings.CMN_UNAVAILABLE;
+			case isMultiVariant && !selectedVariantId:
+				return strings.SELECT_TICKET;
+			case isMultiVariant && !!selectedVariantId:
+				return strings.CBB_CTA;
+			default:
+				return strings.CBB_BOOK_NOW;
+		}
 	};
 
 	const goToNextStage = () => {
-		const id = product.get('id');
-		const { selectedDate } = booking;
 		if (pricing) {
-			if (selectedDate) {
+			if (
+				selectedDate ||
+				(isMultiVariant && selectedVariantId) ||
+				(!isMultiVariant && hasComboVariants(product))
+			) {
 				routeToBookingFlow(
 					id,
 					pricing,
 					booking,
 					{
 						lang,
+						variantId: selectedVariantId,
 					},
 					true,
 				);
@@ -79,14 +106,10 @@ const ContentBookButton = ({
 
 	return (
 		<BookNowButton
-			isProductAvailable={isProductAvailable()}
-			onClick={isProductAvailable() ? onClick : null}
+			isProductAvailable={isProductAvailable}
+			onClick={isProductAvailable ? onClick : null}
 		>
-			<LSpan className='book-now-btn-text'>
-				{isProductAvailable()
-					? strings.CBB_BOOK_NOW
-					: strings.CMN_UNAVAILABLE}
-			</LSpan>
+			<LSpan className='book-now-btn-text'>{getCTAText()}</LSpan>
 		</BookNowButton>
 	);
 };
@@ -107,6 +130,7 @@ ContentBookButton.propTypes = {
 	pricing: PropTypes.object,
 	booking: PropTypes.object.isRequired,
 	openDateCalendar: PropTypes.func.isRequired,
+	scrollToVariantSection: PropTypes.func,
 };
 
 export default withRouter(connect(mapStateToProps)(ContentBookButton));

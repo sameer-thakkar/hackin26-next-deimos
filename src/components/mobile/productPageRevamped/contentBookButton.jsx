@@ -4,17 +4,23 @@ import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
-import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getPricing,
+	getProduct,
+	getSelectedVariantId,
+} from 'Utils/stateUtils';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import withAmp from 'HOC/withAmp';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import { isMultiVariantComboProduct } from 'Utils/productUtils';
 
 const BookNowButton = styled.div`
 	background: ${colors.PINK};
-	box-shadow: 0px 8px 15px rgba(236, 25, 67, 0.3);
+	box-shadow: 0 8px 15px rgba(236, 25, 67, 0.3);
 	border-radius: 0.4em;
 	text-align: center;
 	color: ${colors.WHITE};
@@ -34,7 +40,7 @@ const BookNowButton = styled.div`
         `}
 
 	.btn-text {
-		font-family: ${fonts.HALYARD_DISPLAY};
+		font-family: ${fonts.HALYARD.DISPLAY};
 		letter-spacing: 0.06rem;
 		font-size: 1.6em;
 		font-weight: 500;
@@ -61,23 +67,62 @@ class ContentBookButtonElements extends React.Component {
 		return Boolean(listingPrice);
 	};
 
+	isDiscountedFuturesAvailable = () => {
+		const {
+			product: { discountedFuturesListingPrice },
+		} = this.props;
+		return Boolean(discountedFuturesListingPrice);
+	};
+
 	handleCTAClick = () => {
+		const {
+			product,
+			selectedVariantId,
+			scrollToVariantSection,
+		} = this.props;
+		const isMultiVariantCombo = isMultiVariantComboProduct(product);
 		const isProductAvailable = this.isProductAvailable();
-		if (isProductAvailable) {
+		if (isMultiVariantCombo && !selectedVariantId) {
+			scrollToVariantSection();
+		} else if (isProductAvailable) {
 			this.routeToBookingFlow();
 		}
 	};
 
 	routeToBookingFlow = () => {
 		const {
-			product: { id },
+			product,
 			params: { lang },
+			selectedVariantId,
 		} = this.props;
-		const { protocol, hostname } = window.location;
-		window.location = `${protocol}//${hostname}${getBookingFlowUrl({
+		const { id } = product;
+		const isProductAvailable = this.isProductAvailable();
+		const variantId =
+			isMultiVariantComboProduct(product) && selectedVariantId;
+		const isDiscountedFuturesAvailable = this.isDiscountedFuturesAvailable();
+		const onlyDiscountedFutures =
+			isDiscountedFuturesAvailable && !isProductAvailable;
+		window.location = getBookingFlowUrl({
 			id,
 			lang,
-		})}`;
+			variantId,
+			isDiscountedFutures: onlyDiscountedFutures,
+		});
+	};
+
+	getCtaText = () => {
+		const { product, selectedVariantId } = this.props;
+		const isMultiVariantCombo = isMultiVariantComboProduct(product);
+		const isProductAvailable = this.isProductAvailable();
+		const isDiscountedFuturesAvailable = this.isDiscountedFuturesAvailable();
+		switch (true) {
+			case isMultiVariantCombo && !selectedVariantId:
+				return strings.SELECT_TICKET;
+			case isDiscountedFuturesAvailable && !isProductAvailable:
+				return strings.DISCOUNTED_FUTURE.CTA_TEXT;
+			default:
+				return strings.CBB_CTA;
+		}
 	};
 
 	render() {
@@ -87,7 +132,6 @@ class ContentBookButtonElements extends React.Component {
 			amp,
 		} = this.props;
 		const isProductAvailable = this.isProductAvailable();
-		const ctaText = strings.CBB_BOOK_NOW;
 
 		const bookingFlowAmpUrl = `${getBookingFlowUrl({
 			id,
@@ -99,11 +143,10 @@ class ContentBookButtonElements extends React.Component {
 				<a
 					className='block'
 					target={amp ? null : '_blank'}
-					onClick={amp ? null : this.handleCTAClick}
 					href={amp ? bookingFlowAmpUrl : null}
 				>
 					<BookNowButton isAvailable>
-						<LSpan className='btn-text'>{ctaText}</LSpan>
+						<LSpan className='btn-text'>{this.getCtaText()}</LSpan>
 					</BookNowButton>
 				</a>
 			</div>
@@ -127,6 +170,7 @@ const mapStateToProps = (state, ownProps) => {
 		booking: getBooking(state, id),
 		location: ownProps.router,
 		params: ownProps.router.query,
+		selectedVariantId: getSelectedVariantId(state, String(id)),
 	};
 };
 

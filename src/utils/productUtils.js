@@ -2,16 +2,16 @@ import { fromJS, List, Map } from 'immutable';
 import {
 	CLUBBED_SAFETY_TAGS,
 	DEFAULT_SAFETY_TYPES,
-	getDescriptorsMap,
 	DIGITAL_EXPERIENCE_CITY_CODE,
 	FLEXIBLE_START_TIME,
+	getDescriptorsMap,
 	PRODUCT_TAG_TYPE,
 	PROFILE_TYPE,
 	SAFETY_DETAILS_TYPE,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
+	SUFFIX_PRODUCT_NAME,
 	TOUR_TYPE,
 	VARIABLE_DESCRIPTORS,
-	SUFFIX_PRODUCT_NAME,
 } from 'Constants/constants';
 import { formatPrice, getFirstOccurringDate, htmlToString } from './gen';
 import {
@@ -21,7 +21,7 @@ import {
 	localDateToJsDate,
 } from './dateUtils';
 import { strings } from 'Constants/strings';
-import { getFlexiTours, isSeatmap } from './bookingFlowUtils';
+import { getFlexiTours, isComboVariant, isSeatmap } from './bookingFlowUtils';
 import { getPriceProfile } from './bookingUtils';
 import { getPaxPriceDetails, getPriceTag } from './pricingUtils';
 import { getExtraChargesList } from './breakupUtils';
@@ -33,6 +33,7 @@ import {
 	getWebPathString,
 } from './urlUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
+import { getImgixImageUrlFixed } from 'Utils/imageUtils';
 
 export const getCashbackAmount = product => {
 	const { listingPrice } = product;
@@ -124,8 +125,8 @@ export const isBroadwayProduct = productCard => {
 
 export const isSafetyDetailsExists = (tags, isImmutable = true) => {
 	return isImmutable
-		? tags.filter(x => x.includes('SAFETY')).size > 0
-		: tags.filter(x => x.includes('SAFETY')).length > 0;
+		? tags?.filter(x => x.includes('SAFETY')).size > 0
+		: tags?.filter(x => x.includes('SAFETY')).length > 0;
 };
 
 export const ifProductIncludesSafetyDetails = products => {
@@ -141,8 +142,8 @@ export const getFilteredSafetyTags = allTags => {
 	}
 
 	if (
-		tags.includes(SAFETY_DETAILS_TYPE.SAFETY_RESTRICTED_CAPACITY) &&
-		tags.includes(SAFETY_DETAILS_TYPE.SAFETY_SOCIAL_DISTANCING)
+		tags?.includes(SAFETY_DETAILS_TYPE.SAFETY_RESTRICTED_CAPACITY) &&
+		tags?.includes(SAFETY_DETAILS_TYPE.SAFETY_SOCIAL_DISTANCING)
 	) {
 		tags.splice(
 			tags.indexOf(SAFETY_DETAILS_TYPE.SAFETY_SOCIAL_DISTANCING),
@@ -150,7 +151,7 @@ export const getFilteredSafetyTags = allTags => {
 		);
 	}
 	for (let [_key, value] of Object.entries(CLUBBED_SAFETY_TAGS)) {
-		if (tags.includes(value[0]) && tags.includes(value[1])) {
+		if (tags?.includes(value[0]) && tags?.includes(value[1])) {
 			tags.splice(tags.indexOf(value[0]), 1);
 			tags.splice(tags.indexOf(value[1]), 1);
 			tags.push(value[2]);
@@ -160,56 +161,56 @@ export const getFilteredSafetyTags = allTags => {
 };
 
 export const isSelfCreditProduct = tags => {
-	if (Object.keys(tags).length === 0) return null;
+	if (!tags || Object.keys(tags).length === 0) return null;
 	return (
-		tags.filter(x => x.includes(PRODUCT_TAG_TYPE.SELF_CREDIT)).length > 0
+		tags?.filter(x => x.includes(PRODUCT_TAG_TYPE.SELF_CREDIT)).length > 0
 	);
 };
 
 export const isGiftCreditProduct = tags => {
-	if (Object.keys(tags).length === 0) return null;
+	if (!tags || Object.keys(tags).length === 0) return null;
 	return (
-		tags.filter(x => x.includes(PRODUCT_TAG_TYPE.GIFT_CREDIT)).length > 0
+		tags?.filter(x => x.includes(PRODUCT_TAG_TYPE.GIFT_CREDIT)).length > 0
 	);
 };
 
 export const isDiscountedFuturesProduct = tags => {
-	if (Object.keys(tags).length === 0) return null;
+	if (!tags || Object.keys(tags).length === 0) return null;
 	return (
-		tags.filter(x => x.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES))
+		tags?.filter(x => x.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES))
 			.length > 0
 	);
 };
 
 export const getDiscountedFuturesExpiryDate = variants => {
-	let expiryVariantTime = '';
-	if (variants) {
-		const futureVariants = variants.filter(variant =>
-			variant.tags.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES),
+	const expiryVariantTime = variants.map(variant => {
+		let expiryTourTime = '';
+		const futureTours = variant?.tours?.filter(tour =>
+			tour?.tags?.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES),
 		);
-		if (futureVariants && futureVariants.length > 0) {
+		if (futureTours?.length > 0) {
 			const expiryTimeInfo = [];
-			futureVariants.forEach(variant => {
-				expiryTimeInfo.push(variant.discountedFutureExpiry);
+			futureTours.forEach(tour => {
+				expiryTimeInfo.push(tour?.discountedFutureExpiry);
 			});
-			expiryVariantTime = getFirstOccurringDate(expiryTimeInfo);
+			expiryTourTime = getFirstOccurringDate(expiryTimeInfo);
 		}
-	}
-	return expiryVariantTime;
+		return expiryTourTime;
+	});
+	return getFirstOccurringDate(expiryVariantTime) || '';
 };
 
-export const getVariantRelatedExpiryDate = ({ product, booking }) => {
+export const getTourRelatedExpiryDate = ({ product, booking }) => {
 	if (product && booking) {
-		const { discountedFutureExpiryDate, variants } = product;
+		const { discountedFuturesExpiryDate, tours } = product;
 		const { selectedTourId } = booking;
-		if (!selectedTourId) return discountedFutureExpiryDate;
+		if (!selectedTourId) return discountedFuturesExpiryDate;
 		return format(
 			localDateToJsDate(
-				variants
+				tours
 					.filter(
-						variant =>
-							Number(variant.get('id')) ===
-							Number(selectedTourId),
+						tour =>
+							Number(tour.get('id')) === Number(selectedTourId),
 					)
 					.getIn([0, 'discountedFutureExpiry']),
 			),
@@ -258,7 +259,7 @@ export const getSiteMapMetaData = ({
 		name,
 		imageUploads: image,
 		summary: description,
-		categoriesFromRoot,
+		collectionsFromRoot,
 		city,
 		listingPrice,
 		reviewsDetails,
@@ -329,7 +330,7 @@ export const getSiteMapMetaData = ({
 				},
 			},
 		].concat(
-			categoriesFromRoot
+			collectionsFromRoot
 				.map((category, index) => ({
 					'@type': 'ListItem',
 					position: index + 2, // start from 2 here since cityName is at pos. 1
@@ -497,7 +498,7 @@ export const getProductMetaTags = ({ product, isAmp = false }) => {
 			listingPrice ? 'instock' : 'out of stock'
 		}" />`,
 		`<meta property="product:category" content="${product.getIn([
-			'collection',
+			'primaryCollection',
 			'displayName',
 		])}" />`,
 		'<meta property="product:condition" content="new" />',
@@ -591,12 +592,12 @@ export const getProductListingPriceValue = product => {
 	return listingPrice.get('finalPrice');
 };
 
-export const getPrimaryCategoryId = product => {
-	return product.getIn(['collection', 'id']);
+export const getPrimaryCollectionId = product => {
+	return product.getIn(['primaryCollection', 'id']);
 };
 
-export const getPrimaryCategoryName = product => {
-	return product.getIn(['collection', 'displayName']);
+export const getPrimaryCollectionName = product => {
+	return product.getIn(['primaryCollection', 'displayName']);
 };
 
 export const getReviewsSchema = ({ topReviews, name }) => {
@@ -636,9 +637,9 @@ export const getGroupedSelectedSeats = seatsInfo => {
 };
 
 export const getPaxDetails = ({ booking, pricing }) => {
-	const { selectionMap, seatMapInfo, groupSize } = booking;
+	const { selectionMap, seatMapInfo, groupSize, selectedVariantId } = booking;
 	const priceProfile = getPriceProfile(pricing, booking);
-	if (!priceProfile) {
+	if (!priceProfile || isComboVariant(pricing, selectedVariantId)) {
 		return null;
 	}
 	const profileType = priceProfile.get('type');
@@ -696,11 +697,7 @@ export const getStructuredFilters = filters => {
 	return structuredFilter;
 };
 
-export const getStructuredVariantList = (
-	selectedDate,
-	selectedTime,
-	pricing,
-) => {
+export const getStructuredTourList = (selectedDate, selectedTime, pricing) => {
 	const {
 		inventoryMap,
 		inventoryMapByDateTime,
@@ -709,7 +706,7 @@ export const getStructuredVariantList = (
 		currency,
 	} = pricing;
 	const allKeys = tourMap.keySeq().toArray();
-	const variantsList = [];
+	const toursList = [];
 	if (selectedDate && selectedTime) {
 		const datedInventory = inventoryMap.get(selectedDate);
 		if (selectedTime === FLEXIBLE_START_TIME) {
@@ -723,9 +720,9 @@ export const getStructuredVariantList = (
 						) !== -1,
 				)
 				.forEach(inv => {
-					const variantId = String(inv.getIn([0, 'tourId']));
+					const tourId = String(inv.getIn([0, 'tourId']));
 					const inventoryType = tourMap.getIn([
-						variantId,
+						tourId,
 						0,
 						'inventoryType',
 					]);
@@ -735,8 +732,8 @@ export const getStructuredVariantList = (
 						currency,
 						inventoryType,
 					);
-					variantsList.push({
-						id: variantId,
+					toursList.push({
+						id: tourId,
 						availability: true,
 						netPrice: formatPrice(price, currency),
 						originalPrice: formatPrice(originalPrice, currency),
@@ -751,9 +748,9 @@ export const getStructuredVariantList = (
 				: new List();
 			if (filteredInventoryByTime) {
 				filteredInventoryByTime.forEach(inv => {
-					const variantId = String(inv.get('tourId'));
+					const tourId = String(inv.get('tourId'));
 					const inventoryType = tourMap.getIn([
-						variantId,
+						tourId,
 						0,
 						'inventoryType',
 					]);
@@ -762,8 +759,8 @@ export const getStructuredVariantList = (
 						priceProfileMap,
 						currency,
 					);
-					variantsList.push({
-						id: variantId,
+					toursList.push({
+						id: tourId,
 						availability: true,
 						netPrice: formatPrice(price, currency),
 						originalPrice: formatPrice(originalPrice, currency),
@@ -772,27 +769,27 @@ export const getStructuredVariantList = (
 				});
 			}
 		}
-		const availableVariantsKeys = variantsList.map(variant => variant.id);
-		const unavailableVariantsKeys = allKeys.filter(
-			x => !availableVariantsKeys.includes(x),
+		const availableToursKeys = toursList.map(tour => tour.id);
+		const unavailableToursKeys = allKeys.filter(
+			x => !availableToursKeys.includes(x),
 		);
-		unavailableVariantsKeys.forEach(id => {
-			const variantId = String(id);
-			variantsList.push({
-				id: variantId,
+		unavailableToursKeys.forEach(id => {
+			const tourId = String(id);
+			toursList.push({
+				id: tourId,
 				availability: false,
 			});
 		});
 	}
-	return fromJS(variantsList)
+	return fromJS(toursList)
 		.groupBy(x => x.get('id'))
 		.toJS();
 };
 
-export const getStructuredVariantListMobile = (selectedDate, pricing) => {
+export const getStructuredTourListMobile = (selectedDate, pricing) => {
 	const { inventoryMap, tourMap, priceProfileMap, currency } = pricing;
 	const allKeys = tourMap.keySeq().toArray();
-	const variantsList = [];
+	const toursList = [];
 	if (selectedDate) {
 		const datedInventory = inventoryMap.get(selectedDate);
 		const availableKeys = datedInventory.keySeq().toArray();
@@ -803,9 +800,9 @@ export const getStructuredVariantListMobile = (selectedDate, pricing) => {
 					-1,
 			)
 			.forEach(inv => {
-				const variantId = String(inv.getIn([0, 'tourId']));
+				const tourId = String(inv.getIn([0, 'tourId']));
 				const inventoryType = tourMap.getIn([
-					variantId,
+					tourId,
 					0,
 					'inventoryType',
 				]);
@@ -814,27 +811,27 @@ export const getStructuredVariantListMobile = (selectedDate, pricing) => {
 					priceProfileMap,
 					currency,
 				);
-				variantsList.push({
-					id: variantId,
+				toursList.push({
+					id: tourId,
 					availability: true,
 					netPrice: formatPrice(price, currency),
 					originalPrice: formatPrice(originalPrice, currency),
 					inventoryType,
 				});
 			});
-		const availableVariantsKeys = variantsList.map(variant => variant.id);
-		const unavailableVariantsKeys = allKeys.filter(
-			x => !availableVariantsKeys.includes(x),
+		const availableToursKeys = toursList.map(tour => tour.id);
+		const unavailableToursKeys = allKeys.filter(
+			x => !availableToursKeys.includes(x),
 		);
-		unavailableVariantsKeys.forEach(id => {
-			const variantId = String(id);
-			variantsList.push({
-				id: variantId,
+		unavailableToursKeys.forEach(id => {
+			const tourId = String(id);
+			toursList.push({
+				id: tourId,
 				availability: false,
 			});
 		});
 	}
-	return fromJS(variantsList)
+	return fromJS(toursList)
 		.groupBy(x => x.get('id'))
 		.toJS();
 };
@@ -859,10 +856,10 @@ export const getProductPropertiesForConversionEvent = product => {
 		tourGroupName: name,
 		currency: product.getIn(['currency', 'code']),
 		cityCode: getTourCityCode(product),
-		categoryId: product.getIn(['collection', 'id']),
-		category: product.getIn(['collection', 'displayName']),
-		list: product.getIn(['collection', 'displayName']),
-		list_name: product.getIn(['collection', 'displayName']),
+		categoryId: product.getIn(['primaryCollection', 'id']),
+		category: product.getIn(['primaryCollection', 'displayName']),
+		list: product.getIn(['primaryCollection', 'displayName']),
+		list_name: product.getIn(['primaryCollection', 'displayName']),
 		brand: getCityDisplayName(product),
 	};
 	if (listingPrice) {
@@ -878,10 +875,13 @@ export const getProductPropertiesForConversionEvent = product => {
 };
 
 export const getPrimaryImageUrl = product =>
-	product.getIn(['imageUploads', 0, 'url']);
+	product?.getIn(['imageUploads', 0, 'url']);
+
 export const getTourCountryCode = product =>
 	product.getIn(['city', 'country', 'code']);
+
 export const getTourCityCode = product => product.getIn(['city', 'code']);
+
 export const getCityDisplayName = product =>
 	product.getIn(['city', 'displayName']);
 
@@ -995,34 +995,53 @@ export const getExperienceLinkHref = lang => {
 export const getSavingsPercent = ({ originalPrice, finalPrice }) =>
 	((originalPrice - finalPrice) / originalPrice) * 100;
 
-export const getSavingsString = (savings, cashback) => {
+export const getSavingsString = (savings, cashback, saveStringOverride) => {
 	let savingsString = '';
-	if (!cashback && savings > 0)
-		savingsString = strings.formatString(
-			strings.CMN_SAVE_UPTO_PERCENT,
-			savings.toFixed(0),
-		);
 
-	if (cashback) {
-		savingsString =
-			savings > 0
-				? `${strings.formatString(
-						strings.PRODUCT_CARD.SAVE,
-						savings.toFixed(0),
-				  )}${cashback ? ' + ' : ''}`
-				: '';
-		savingsString += `${strings.formatString(
+	if (isNaN(savings) || savings < 3) return savingsString;
+
+	if (cashback && !isNaN(cashback)) {
+		const saveString = strings.formatString(
+			strings.PRODUCT_CARD.SAVE,
+			Math.floor(savings),
+		);
+		const cashbackString = strings.formatString(
 			strings.PRODUCT_CARD.CASHBACK,
 			cashback,
-		)}`;
+		);
+		savingsString = `${saveString} + ${cashbackString}`;
+	} else {
+		savingsString = strings.formatString(
+			saveStringOverride
+				? saveStringOverride
+				: strings.CMN_SAVE_UPTO_PERCENT,
+			Math.floor(savings),
+		);
 	}
 
 	return savingsString;
 };
 
-export const getProductIdFromLocation = location => {
-	return location.query.id;
-};
+export const getAvailableVariants = product =>
+	product?.get('variants')?.filter(variant => !!variant.get('listingPrice'));
+
+export const isMultiVariantProduct = product =>
+	getAvailableVariants(product)?.size > 1;
+
+export const hasComboVariants = product =>
+	getAvailableVariants(product)?.some(
+		variant => variant.get('tours')?.size > 1,
+	);
+
+export const hasComboVariantsInPricing = pricing =>
+	getAvailableVariants(pricing)
+		.get('variants')
+		?.some(variant => variant.get('tours')?.size > 1);
+
+export const isMultiVariantComboProduct = product =>
+	isMultiVariantProduct(product) && hasComboVariants(product);
+
+export const getProductIdFromLocation = location => location?.query?.id;
 
 export const getSuffixNameFromTag = (allTags = []) => {
 	const suffixProductTagObj = allTags.filter(tag =>
@@ -1032,7 +1051,19 @@ export const getSuffixNameFromTag = (allTags = []) => {
 	if (suffixProductTagObj && suffixProductTagObj.size > 0) {
 		suffixProductTag = suffixProductTagObj.get('0').match(/^SFX-(.*)$/)[1];
 	}
+
 	return suffixProductTag
 		? ` - ${capitalizeFirstLetter(suffixProductTag)}`
 		: '';
+};
+
+export const getProductImage = ({ product }) => {
+	const imageUrl = getPrimaryImageUrl(product);
+
+	return getImgixImageUrlFixed({
+		url: imageUrl,
+		width: 400,
+		height: 300,
+		compression: 30,
+	});
 };

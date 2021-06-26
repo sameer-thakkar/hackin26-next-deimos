@@ -282,9 +282,9 @@ class ProductCardComponentElements extends React.Component {
 			cardType,
 			fullWidthCard,
 			experimentVariant,
+			showCityName,
 		} = this.props;
-		const cityName =
-			city && this.props.showCityName ? city.get('displayName') : '';
+		const cityName = city && showCityName ? city?.get('displayName') : '';
 		const {
 			id,
 			name,
@@ -292,7 +292,7 @@ class ProductCardComponentElements extends React.Component {
 			listingPrice,
 			averageRating,
 			reviewCount,
-			primaryCategory,
+			primaryCollection,
 			cancellationPolicy,
 			allTags,
 			minDuration,
@@ -303,7 +303,8 @@ class ProductCardComponentElements extends React.Component {
 		const hasFreeCancellation = cancellationPolicy
 			? cancellationPolicy.get('cancellable')
 			: false;
-		const { displayName: primaryCategoryDisplayName } = primaryCategory;
+		const primaryCollectionDisplayName =
+			primaryCollection?.get('displayName') || '';
 		let productUrl =
 			productURL ||
 			getProductCardClickUrl({
@@ -383,7 +384,7 @@ class ProductCardComponentElements extends React.Component {
 									{cityName
 										? cityName
 										: truncateWithEllipsis({
-												text: primaryCategoryDisplayName,
+												text: primaryCollectionDisplayName,
 												limit: fullWidthCard ? 40 : 25,
 										  })}
 								</LSpan>
@@ -394,7 +395,7 @@ class ProductCardComponentElements extends React.Component {
 								{cityName
 									? cityName
 									: truncateWithEllipsis({
-											text: primaryCategoryDisplayName,
+											text: primaryCollectionDisplayName,
 											limit: fullWidthCard ? 40 : 25,
 									  })}
 							</L2BoosterLegacy>

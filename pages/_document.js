@@ -4,16 +4,16 @@ import { ServerStyleSheet } from 'styled-components';
 import { APP_DEEP_LINKS, DEVICE_TYPE } from 'Constants/constants';
 import PlatformUtils from 'Utils/platformUtils';
 import {
-	getGTMKey,
-	getGTMAuth,
-	getGTMPreview,
 	getFBAppId,
 	getFBPageId,
 	getGoogleAppClientId,
+	getGTMAuth,
+	getGTMKey,
+	getGTMPreview,
 } from 'Utils/keyUtils';
 import { initializeNoScriptGTM } from 'Server/initializeTrackingScripts';
 import { isWhitelabel } from 'Utils/hostUtils';
-import { getHost, getConfigs } from 'Utils/stateUtils';
+import { getConfigs, getHost } from 'Utils/stateUtils';
 import schemaMetaData from 'Constants/schema';
 import DocumentHead, { AmpAnalytics } from 'Components/common/documentHead';
 import ampTourCss from '!raw-loader!../src/css/amp/tour.min.css';

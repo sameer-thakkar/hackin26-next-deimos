@@ -161,7 +161,6 @@ export const ZH_HANS = {
 	PPMI_MISSING_ANY_INFO: '遗漏任何信息？',
 	PPMO_LET_US_KNOW: '如有任何遗漏，请与我们联系',
 
-	/* ********************** variant page **************** */
 	// common
 	VP_SEAT: { singular: '位置', plural: '位置' },
 	VP_UNDO: '撤销',
@@ -173,7 +172,7 @@ export const ZH_HANS = {
 	VP_TITLE_TIME: '活动开始时间',
 	VP_TITLE_SHOWTIME: '选择秀场时间',
 	VP_TITLE_SELECT_TIME: '选择开始时间',
-	VP_TITLE_SELECT_VARIANT: '选择您的偏好',
+	VP_TITLE_SELECT_PREFERENCE: '选择您的偏好',
 	VP_YOUR_STARTING_TIME: '开始时间',
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
@@ -206,19 +205,18 @@ export const ZH_HANS = {
 	},
 	// timeListItem.jsx
 	VPTLI_ENTER_INFO: '可在运营时段内任意时间入场',
-	VPTLI_ONLY_AVAIL_GIVEN_TIME: '该活动仅在该时段有效',
 
 	// priceInfo.jsx
 	VPPI_DISCOUNT: '{0}%折扣',
 
-	// variantItem.jsx
+	// tourItem.jsx
 	VPVI_TICKETS_LEFT: '仅剩{0}张门票',
 	VPVI_TICKET_LEFT: '仅剩1张门票',
 	VPVI_SELLING_FAST: '即将售罄！',
 	VPVI_NEXT_AVAIL: '下一个可预定时段为',
 	VPVI_FLEX_ENTRY: '灵活入场',
 
-	// variantUtils.js
+	// tourUtils.js
 	VPVD_FIXED: '可使用期间： {0}',
 	VPVD_FIX_FLEXI: '可使用期间： 灵活时段',
 	VPVD_FLEXI_FLEXI: '可使用期间： 任意时段',
@@ -258,7 +256,7 @@ export const ZH_HANS = {
 	},
 
 	/* ************** Previous Reservation Details ******************* */
-	// orderCardPopup.jsx
+	// orderDetails.jsx
 	ORDER_DETAILS_HEADERS: {
 		DATE: '预定日期',
 		CONTACT: '联系方式',
@@ -308,14 +306,12 @@ export const ZH_HANS = {
 	CP_FEES_DESC: '一些虚拟文字',
 	CP_SELECT_NUMBER_OF_TIX: '选择票券数量',
 	CP_ANY_AGE: '任何年龄',
-	CP_GUEST_DETAILS: '访客',
 	CP_VALIDATION_TEXT: '请至少选择 {0} {1}以继续预定',
 	CP_USER_DETAILS_FORM: '输入客人信息',
 	CP_SUBTEXT_DETAILS_FORM: '如果您是为他人预定，请添加其具体信息',
 	CP_ADD_DETAILS: '添加信息',
 	CP_CONFIRM_BOOKING: '确定我的预定',
 	CP_CTA: '最后一步',
-	CP_TOTAL: '总计',
 	CP_TOTAL_IN_CURRENCY: '共计({0})',
 
 	// bookingSummaryCard.jsx
@@ -381,7 +377,6 @@ export const ZH_HANS = {
 	CPPC_DISCOUNT_APPLIED: '已使用{0}。您节省了{1}',
 	CPPC_CASHBACK_APPLIED: '已使用{0}。您将获得{1}额外现金返还',
 
-	// userDetails.jsx
 	CPUD_YOUR_DETAILS: '输入客人详情',
 	CPUD_ENTER_DETAILS: '输入客人详情',
 	CPUD_EMAIL: {
@@ -393,7 +388,7 @@ export const ZH_HANS = {
 	CPUD_MENTION_COUNTRY: '请输入国家区号',
 	CPUD_ERROR_NAME: '请输入正确的姓名',
 	CPUD_ERROR_EMAIL: '请输入正确电子邮件地址',
-	CPUD_DROPDOWN_HELP: '搜索或选择您的选项..',
+	CPUD_DROPDOWN_HELP: '搜索或选择您的选项',
 	CPUD_NAME_HELPER_TEXT: '与您ID上的一致',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: '添加全名',
 	CPUD_ERROR_WEIGHT: '请输入体重',
@@ -442,7 +437,7 @@ export const ZH_HANS = {
 	PMPCMN_FREE_CANCELLATION: '提前24小时免费取消',
 	PMPCMN_ENTER_PAYMENT_DETAILS: '输入付款游戏',
 	PMPCMN_BOOK_TEXT: '为朋友预定? 输入他们的详细信息',
-	PMPCMN_GUESTS: '客人',
+	GUESTS: '客人',
 	PMPCMN_WALLET_USED: '已使用的钱包金额',
 	PMPCMN_ENTER_DETAILS: '输入您的详细信息',
 	PMPCMN_NO_TICKETS_ERROR: '请至少选择一张票卷以继续您的预订.',
@@ -488,7 +483,7 @@ export const ZH_HANS = {
 
 	/* ********** Confirmation Page ******************* */
 	// common
-	CNFCM_RESERVATION: '预定ID号码',
+	BOOKING_ID: '预定ID号码',
 	CNFCM_THIS_IS_NOT_FINAL_TICKET: '这不是您的最终票券。您将收到最终邮件确认',
 	CNFCM_SHARE_EXPERIENCE: '分享该体验',
 	CNFCM_SHARE: {
@@ -637,7 +632,6 @@ export const ZH_HANS = {
 		description: '因为只尝试一个总有些不过瘾。',
 	},
 
-	/* ************** Variant Page ******************* */
 	// timesHeader.jsx
 	VPTP_CHOOSE_ONE_OF_THE_BELOW: '请选择以下选项',
 
@@ -668,7 +662,6 @@ export const ZH_HANS = {
 
 	// paymentCardComponent.jsx
 	DCPPD_CARD_EXPIRY: '有效截止日期 (月/年)',
-	// groupNumberPicker.jsx
 	/* ************** Review Page ******************* */
 	RP_REVIEWD_IN: '{0}的评论',
 	RP_SHOW_ALL_REVIEWS: '显示所有评价',
@@ -800,10 +793,8 @@ export const ZH_HANS = {
 		CONFIRM_NEW_PASSWORD: '确定新密码',
 		ERROR_TEXT: '不匹配',
 	},
-	// CONFIRMATION PAGE
-	CNF_PAGE: {
-		VIEW_TICKETS: '查看票券',
-	},
+
+	VIEW_TICKETS: '查看票券',
 
 	// SEATMAP_SELECT_PAGE
 	SEATMAP_SELECT_PAGE: {
@@ -923,15 +914,15 @@ export const ZH_HANS = {
 			'很抱歉, 不支持此浏览器.\n' +
 			'为获得最佳体验,请下载最新版本谷歌浏览器, Safari, 火狐或微软浏览器.',
 	},
-	//svgVariantWrapper.jsx
+	//svgTourWrapper.jsx
 	SVG_FLOW_VIEW_DESC: '您的座位将被安排在不受限制视野区域',
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
 	YOU_SAVED: '你已保存',
-	//variantWrapper.jsx
+	//tourWrapper.jsx
 	SELECT_DATE_AND_TIME: '选择日期和时间',
 	//singleDate.jsx
 	NOT_AVAILABLE: '无法使用',
-	//svgVariantScreen.jsx
+	//svgTourScreen.jsx
 	SCREEN_TITLE: {
 		DATE: '日期',
 		SHOWTIME: '秀场时间',
@@ -995,7 +986,7 @@ export const ZH_HANS = {
 		CANCELLATION_BEFORE_X_HOURS: '出行前{0}小时免费取消',
 		CANCELLATION_ANYTIME: '出行前任意时间免费取消',
 		CANCELLATION_UNTIL_X_DATE_Y_TIME:
-			'You can cancel for free until {0} on {1} {2} {3}.',
+			'You can cancel for free until {0} on {1} {2} {3}',
 	},
 	LOGIN_MODAL: {
 		TITLE: 'Welcome',

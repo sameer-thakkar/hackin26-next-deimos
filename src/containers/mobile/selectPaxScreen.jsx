@@ -1,15 +1,18 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import Router from 'next/router';
+import Router, { withRouter } from 'next/router';
 import { Map } from 'immutable';
-import { withRouter } from 'next/router';
-import { setBookingTime, setBookingTourId } from 'Actions/booking';
+import {
+	setBookingTime,
+	setBookingTourId,
+	setBookingVariantId,
+} from 'Actions/booking';
 import { fetchBreakup } from 'Thunks/breakup';
 import {
 	BOOKING_FLOW_STAGE,
 	PROFILE_TYPE,
-	VARIANT_FLOW_TYPE,
+	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
 import { getPriceProfile } from 'Utils/bookingUtils';
 import {
@@ -22,9 +25,10 @@ import {
 	getSelectedDate,
 	getSelectedTime,
 	getSelectedTourId,
+	getSelectedVariantId,
 	getSelectionMap,
 	isDiscountedFutureProductType,
-	isSingleVariantDiscountedFuture as isSingleVariantDiscountedFuturefromStateUtils,
+	isSingleTourDiscountedFuture as isSingleTourDiscountedFuturefromStateUtils,
 } from 'Utils/stateUtils';
 import { isServer } from 'Utils/envUtils';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
@@ -38,7 +42,7 @@ import {
 	getBookingFlowRoute,
 	getBookingFlowUrl,
 	getCurrentBookingStage,
-	isSingleVariantProduct,
+	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
 import Conditional from 'Components/common/conditional';
 import CustomHeader from 'Components/mobile/customHeader';
@@ -61,14 +65,15 @@ class selectPaxScreen extends React.PureComponent {
 		profileType: PropTypes.string.isRequired,
 		inventoryStructure: PropTypes.string.isRequired,
 		inventoryList: PropTypes.object.isRequired,
-		setBookingVariant: PropTypes.func.isRequired,
+		setBookingTour: PropTypes.func.isRequired,
 		selectedDate: PropTypes.string,
 		selectedTourId: PropTypes.number,
+		selectedVariantId: PropTypes.number,
 		selectedTime: PropTypes.string,
 		selectionMap: PropTypes.instanceOf(Map),
 		groupSize: PropTypes.number,
 		isDiscountedFutureProduct: PropTypes.bool,
-		isSingleVariantDiscountedFuture: PropTypes.bool,
+		isSingleTourDiscountedFuture: PropTypes.bool,
 		host: PropTypes.string,
 		discountedFutureModalStatus: PropTypes.bool,
 	};
@@ -84,12 +89,7 @@ class selectPaxScreen extends React.PureComponent {
 			onFetchBreakup,
 			params: { lang },
 		} = this.props;
-		const {
-			selectedDate,
-			selectedTime,
-			selectedTourId,
-			id: bookingId,
-		} = booking;
+		const { selectedDate, selectedTime, selectedTourId } = booking;
 		if (!selectedDate || !selectedTime || !selectedTourId) {
 			const stage = BOOKING_FLOW_STAGE.SELECT;
 			bookingFlowReplace({
@@ -99,7 +99,7 @@ class selectPaxScreen extends React.PureComponent {
 			});
 		}
 		this.sendAnalyticsEvent();
-		onFetchBreakup({ id: bookingId, booking, pricing });
+		onFetchBreakup({ id, booking, pricing });
 	}
 
 	onPaxSelectionClose = () => {
@@ -126,16 +126,16 @@ class selectPaxScreen extends React.PureComponent {
 	sendAnalyticsEvent = () => {
 		const { id, booking, inventoryStructure } = this.props;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
-		const isMultiVariant = !isSingleVariantProduct(inventoryStructure);
+		const isMultiTour = !isSingleTourProduct(inventoryStructure);
 		trackEvent({
 			eventName: 'Pax Viewed',
 			'Tour Group ID': id,
 			date: selectedDate,
 			time: selectedTime,
-			variantId: selectedTourId,
-			'Flow Type': isMultiVariant
-				? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
-				: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW,
+			tourId: selectedTourId,
+			'Flow Type': isMultiTour
+				? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
+				: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW,
 		});
 	};
 
@@ -145,12 +145,12 @@ class selectPaxScreen extends React.PureComponent {
 			profileType,
 			params: { lang },
 			selectedDate,
-			selectedTourId: selectedVariantId,
+			selectedTourId,
+			selectedVariantId,
 			selectedTime,
 			selectionMap,
 			groupSize,
 			isDiscountedFutureProduct,
-			isSingleVariantDiscountedFuture,
 			product,
 			pricing,
 			booking,
@@ -167,6 +167,7 @@ class selectPaxScreen extends React.PureComponent {
 			stage: nextStage,
 			date: selectedDate,
 			time: selectedTime,
+			tourId: selectedTourId,
 			variantId: selectedVariantId,
 			pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 			isDiscountedFutures: isDiscountedFutureProduct,
@@ -177,6 +178,7 @@ class selectPaxScreen extends React.PureComponent {
 			stage: nextStage,
 			date: selectedDate,
 			time: selectedTime,
+			tourId: selectedTourId,
 			variantId: selectedVariantId,
 			pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 			isDiscountedFutures: isDiscountedFutureProduct,
@@ -190,16 +192,9 @@ class selectPaxScreen extends React.PureComponent {
 					visible={true}
 					heading={strings.CP_SELECT_NUMBER_OF_TIX}
 					onClose={this.onPaxSelectionClose}
-					isFullWidthSlider={
-						isSingleVariantDiscountedFuture || instantCheckout
-					}
-					isSingleVariantDiscountedFuture={
-						isSingleVariantDiscountedFuture
-					}
+					isFullWidthSlider={instantCheckout}
 				>
-					<Conditional
-						if={isSingleVariantDiscountedFuture || instantCheckout}
-					>
+					<Conditional if={instantCheckout}>
 						<>
 							<CustomHeader
 								onSVGClick={this.onPaxSelectionClose}
@@ -213,6 +208,7 @@ class selectPaxScreen extends React.PureComponent {
 									pricing={pricing}
 									booking={booking}
 									host={host}
+									product={product}
 								/>
 							</CustomHeader>
 						</>
@@ -225,7 +221,7 @@ class selectPaxScreen extends React.PureComponent {
 				</SlideUpPopup>
 				<BottomBar
 					id={id}
-					show={!!selectedVariantId && !discountedFutureModalStatus}
+					show={!!selectedTourId && !discountedFutureModalStatus}
 					nextRoute={nextRoute}
 					nextUrl={nextUrl}
 					replaceUrl={true}
@@ -245,13 +241,14 @@ const mapStateToProps = (state, ownProps) => {
 	const { inventoryStructure, inventoryList } = getPricing(state, id);
 	const selectedDate = getSelectedDate(state, id);
 	const selectedTourId = getSelectedTourId(state, id);
+	const selectedVariantId = getSelectedVariantId(state, id);
 	const selectedTime = getSelectedTime(state, id);
 	const selectionMap = getSelectionMap(state, id);
 	const groupSize = getGroupSize(state, id);
 	const priceProfile = getPriceProfile(pricing, booking);
 	const profileType = priceProfile.get('type');
 	const isDiscountedFutureProduct = isDiscountedFutureProductType(state);
-	const isSingleVariantDiscountedFuture = isSingleVariantDiscountedFuturefromStateUtils(
+	const isSingleTourDiscountedFuture = isSingleTourDiscountedFuturefromStateUtils(
 		state,
 	);
 	const host = getHost(state);
@@ -270,6 +267,7 @@ const mapStateToProps = (state, ownProps) => {
 		host,
 		selectedDate,
 		selectedTourId,
+		selectedVariantId,
 		selectedTime,
 		selectionMap,
 		groupSize,
@@ -277,7 +275,7 @@ const mapStateToProps = (state, ownProps) => {
 		inventoryList,
 		profileType,
 		isDiscountedFutureProduct,
-		isSingleVariantDiscountedFuture,
+		isSingleTourDiscountedFuture,
 		discountedFutureModalStatus,
 	};
 };
@@ -285,18 +283,19 @@ const mapStateToProps = (state, ownProps) => {
 const mapDispatchToProps = dispatch => ({
 	onPaxSelectionClose(id) {
 		dispatch(setBookingTourId({ id, tourId: null }));
+		dispatch(setBookingVariantId({ id, variantId: null }));
 		dispatch(setBookingTime({ id, time: null }));
 	},
-	setBookingVariant(id, variantId) {
-		dispatch(setBookingTourId({ id, tourId: parseInt(variantId, 10) }));
+	setBookingTour(id, tourId) {
+		dispatch(setBookingTourId({ id, tourId: parseInt(tourId, 10) }));
 	},
 	onFetchBreakup({ id, booking, pricing }) {
 		dispatch(fetchBreakup({ id, booking, pricing, applyingPromo: false }));
 	},
 });
 
-const SelectPaxScreenPage = withRouter(
+const SelectPaxPage = withRouter(
 	connect(mapStateToProps, mapDispatchToProps)(selectPaxScreen),
 );
 
-export default SelectPaxScreenPage;
+export default SelectPaxPage;

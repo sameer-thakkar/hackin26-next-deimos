@@ -23,7 +23,7 @@ const SearchProductCard = ({
 				name,
 				imageUrl: imageURL,
 				listingPrice,
-				primaryCategory: category,
+				primaryCollection: category,
 				allTags: [],
 				clickEvent,
 				neighbourhood,

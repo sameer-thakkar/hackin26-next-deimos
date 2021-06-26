@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import PlatformUtils from 'Utils/platformUtils';
 import { useAmp } from 'next/amp';
 import classNames from 'classnames';
-import Lspan from './localizedTags/localizedSpan';
+import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { READ_MORE_BOX_MAX_HEIGHT } from 'Constants/constants';
 
@@ -44,7 +44,7 @@ const ReadMoreBox = ({ height, className, children }) => {
 						top: `calc(${height}px + (${height}px - (100% - 20px)) * 20)`,
 					}}
 				>
-					<Lspan>{strings.PPRM_READ_MORE}</Lspan>
+					<LSpan>{strings.PPRM_READ_MORE}</LSpan>
 				</div>
 			) : null}
 		</div>

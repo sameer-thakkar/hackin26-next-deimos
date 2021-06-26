@@ -2,12 +2,18 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
+import {
+	getAnalyticsFlowType,
+	routeToBookingFlow,
+} from 'Utils/bookingFlowUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
-/* Comps */
 import LSpan from '../common/localizedTags/localizedSpan';
-/* Constants */
 import { strings } from 'Constants/strings';
+import {
+	hasComboVariants,
+	isMultiVariantComboProduct,
+} from 'Utils/productUtils';
+import { trackEvent } from 'Utils/analytics';
 
 class ContentBookButton extends React.Component {
 	static propTypes = {
@@ -16,10 +22,31 @@ class ContentBookButton extends React.Component {
 		booking: PropTypes.object.isRequired,
 		openDateCalendar: PropTypes.func.isRequired,
 		onClick: PropTypes.func,
+		scrollToVariantSection: PropTypes.func,
 	};
 
 	onClick = () => {
-		this.goToNextStage();
+		const {
+			product,
+			scrollToVariantSection,
+			booking: { selectedVariantId },
+			pricing,
+		} = this.props;
+		const { id } = product;
+		const isMultiVariant = isMultiVariantComboProduct(product);
+		if (isMultiVariant && !selectedVariantId && scrollToVariantSection) {
+			scrollToVariantSection();
+		} else {
+			if (isMultiVariant)
+				trackEvent({
+					eventName: 'Lets Go CTA Clicked',
+					'Tour Group ID': id,
+					'Variant ID': selectedVariantId,
+					Position: 'Sidebar',
+					'Flow Type': getAnalyticsFlowType(pricing),
+				});
+			this.goToNextStage();
+		}
 	};
 
 	isProductAvailable = () => {
@@ -27,6 +54,25 @@ class ContentBookButton extends React.Component {
 			product: { listingPrice },
 		} = this.props;
 		return Boolean(listingPrice);
+	};
+
+	getCTAText = () => {
+		const {
+			product,
+			booking: { selectedVariantId },
+		} = this.props;
+		const isProductAvailable = this.isProductAvailable();
+		const isMultiVariant = isMultiVariantComboProduct(product);
+		switch (true) {
+			case !isProductAvailable:
+				return strings.CMN_UNAVAILABLE;
+			case isMultiVariant && !selectedVariantId:
+				return strings.SELECT_TICKET;
+			case isMultiVariant && !!selectedVariantId:
+				return strings.CBB_CTA;
+			default:
+				return strings.CBB_BOOK_NOW;
+		}
 	};
 
 	goToNextStage = () => {
@@ -37,16 +83,22 @@ class ContentBookButton extends React.Component {
 			openDateCalendar,
 			lang,
 		} = this.props;
-		const id = product.get('id');
-		const { selectedDate } = booking;
+		const { selectedDate, selectedVariantId } = booking;
+		const { id } = product;
+		const isMultiVariant = isMultiVariantComboProduct(product);
 		if (pricing) {
-			if (selectedDate) {
+			if (
+				selectedDate ||
+				(isMultiVariant && selectedVariantId) ||
+				(!isMultiVariant && hasComboVariants(product))
+			) {
 				routeToBookingFlow(
 					id,
 					pricing,
 					booking,
 					{
 						lang,
+						variantId: selectedVariantId,
 					},
 					true,
 				);
@@ -65,11 +117,7 @@ class ContentBookButton extends React.Component {
 				}`}
 				onClick={isProductAvailable ? this.onClick : null}
 			>
-				<LSpan>
-					{isProductAvailable
-						? strings.CBB_BOOK_NOW
-						: strings.CMN_UNAVAILABLE}
-				</LSpan>
+				<LSpan>{this.getCTAText()}</LSpan>
 			</div>
 		);
 	}

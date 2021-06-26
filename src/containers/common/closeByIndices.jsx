@@ -8,8 +8,17 @@ import { getCloseByCityCodes } from 'Utils/stateUtils';
 
 class CloseByIndices extends Component {
 	componentDidUpdate(prevProps) {
-		const { citySearchIndex, onReceiveCloseByCities, closeByCityCodes, fetchNearbyCities } = this.props;
-		if (citySearchIndex !== prevProps.citySearchIndex && !(closeByCityCodes && closeByCityCodes.size > 0) && fetchNearbyCities) {
+		const {
+			citySearchIndex,
+			onReceiveCloseByCities,
+			closeByCityCodes,
+			fetchNearbyCities,
+		} = this.props;
+		if (
+			citySearchIndex !== prevProps.citySearchIndex &&
+			!(closeByCityCodes && closeByCityCodes.size > 0) &&
+			fetchNearbyCities
+		) {
 			citySearchIndex
 				.search('', {
 					aroundLatLngViaIP: true,
@@ -33,7 +42,7 @@ class CloseByIndices extends Component {
 CloseByIndices.propTypes = {
 	citySearchIndex: PropTypes.object,
 	onReceiveCloseByCities: PropTypes.func,
-	fetchNearbyCities: PropTypes.bool
+	fetchNearbyCities: PropTypes.bool,
 };
 
 const mapStateToProps = state => ({

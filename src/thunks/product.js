@@ -27,13 +27,12 @@ export const fetchProductCards = ({
 	const currencyCode = getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currencyCode);
 	const langParam = getApiLanguageParameter(lang);
-	const discountedFuturesParams = '&include-discounted-futures=true';
 	const unavailableTours = '&include-unavailable=true';
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
-	})}/api/v5/tour-group/list?ids[]=${productIds.join(
+	})}/api/v6/tour-groups/?ids[]=${productIds.join(
 		',',
-	)}${langParam}${currencyParam}&use-seatmap-prices=${useSeatmapPrices}${discountedFuturesParams}${unavailableTours}`;
+	)}${langParam}${currencyParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 	return fetch(url, options)
 		.then(response => response.json())
@@ -58,11 +57,10 @@ export const fetchProduct = ({
 	const currencyCode = getCurrentCurrency(getState()) || clientCurrencyCode;
 	const currencyParam = getApiCurrencyParameter(currencyCode);
 	const langParam = getApiLanguageParameter(lang);
-	const discountedFuturesParams = '&include-discounted-futures=true';
 	const unavailableTours = '&include-unavailable=true';
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
-	})}/api/v5/tour-group/get/${id}?fetch-collection-svg=false&fetch-all-listing-prices=1${langParam}${currencyParam}&use-seatmap-prices=${useSeatmapPrices}${discountedFuturesParams}${unavailableTours}`;
+	})}/api/v6/tour-groups/${id}?fetch-collection-svg=false&fetch-all-listing-prices=1${langParam}${currencyParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
 	if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 	dispatch(requestProduct({ id }));
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};

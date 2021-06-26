@@ -18,6 +18,7 @@ const MainContainer = styled.div`
 	height: 60vh;
 	overflow: scroll;
 	border: 1px solid ${colors.GREY.E2};
+
 	&::-webkit-scrollbar {
 		display: none;
 	}
@@ -27,15 +28,18 @@ const RowContainer = styled.div`
 	display: flex;
 	flex: 1;
 	height: fit-content;
+
 	&:nth-child(even) {
 		background: ${colors.GREY.F7};
 	}
+
 	&.header-row {
 		input {
 			font-size: 1.6em;
 			font-family: ${fonts.GRAPHIK};
 			font-weight: ${fonts.FONT_WEIGHT.BOLD};
 		}
+
 		span {
 			font-size: 1.6em;
 			font-family: ${fonts.GRAPHIK};
@@ -44,6 +48,7 @@ const RowContainer = styled.div`
 			margin: 1em;
 		}
 	}
+
 	.inputField {
 		margin: 1em;
 		width: 100%;
@@ -54,17 +59,21 @@ const RowContainer = styled.div`
 		font-family: ${fonts.AVENIR};
 		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 		color: ${colors.GREY['44']};
+
 		&::placeholder {
 			color: ${colors.GREY['44']};
 		}
+
 		&:focus {
 			outline: none;
 			background: ${colors.WHITE};
+
 			&::placeholder {
 				color: ${colors.GREY['9F']};
 			}
 		}
 	}
+
 	.descriptionInput {
 		border: none;
 	}
@@ -77,12 +86,14 @@ const CheckBoxContainer = styled.div`
 	justify-content: center;
 	align-items: center;
 `;
+
 const ValueContainer = styled.div`
 	flex: 2;
 	display: flex;
 	border-bottom: 1px solid ${colors.GREY.E2};
 	justify-content: center;
 	align-items: center;
+
 	select {
 		margin: 1em;
 		width: 100%;
@@ -96,14 +107,17 @@ const ValueContainer = styled.div`
 		-webkit-appearance: none;
 		-moz-appearance: none;
 		text-align-last: center;
+
 		&:focus {
 			outline: none;
 		}
 	}
+
 	select::-ms-expand {
 		display: none;
 	}
 `;
+
 const KeyContainer = styled.div`
 	flex: 2;
 	display: flex;
@@ -111,6 +125,7 @@ const KeyContainer = styled.div`
 	justify-content: center;
 	align-items: center;
 `;
+
 const DescriptionContainer = styled.div`
 	flex: 3;
 	display: flex;

@@ -8,7 +8,7 @@ import PropTypes from 'prop-types';
 const BreadCrumbs = ({ params, product, citiesMap }) => {
 	if (!product) return null;
 	const {
-		categoriesFromRoot,
+		collectionsFromRoot,
 		city: { code: cityCode, displayName },
 	} = product;
 	const { lang = 'en' } = params;
@@ -18,10 +18,10 @@ const BreadCrumbs = ({ params, product, citiesMap }) => {
 	const linkUrl = category =>
 		`${getBaseUrl()}${category.getIn(['urlSlugs', apiLang])}`;
 	const linkTexts = [displayName].concat(
-		categoriesFromRoot.map(category => category.get('displayName')).toJS(),
+		collectionsFromRoot.map(category => category.get('displayName')).toJS(),
 	);
 	const linkUrls = [cityFeedLink].concat(
-		categoriesFromRoot.map(category => linkUrl(category)).toJS(),
+		collectionsFromRoot.map(category => linkUrl(category)).toJS(),
 	);
 	return (
 		<div>

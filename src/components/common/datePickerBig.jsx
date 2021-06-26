@@ -21,7 +21,7 @@ import {
 	getProduct,
 } from 'Utils/stateUtils';
 import { getProductListingPriceValue } from 'Utils/productUtils';
-import { floorPrice, formatPrice, takeOutKeys } from 'Utils/gen';
+import { floorPrice, formatPrice } from 'Utils/gen';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { PRODUCT_TAG_TYPE } from 'Constants/constants';
 
@@ -211,7 +211,7 @@ export class DatePickerBig extends React.Component {
 	getDiscountedFuturesTours = tourMap =>
 		tourMap.filter(item => {
 			const tags = item.getIn([0, 'tags']);
-			return tags.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES);
+			return tags?.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES);
 		});
 
 	computeMinInventoryMap = () => {
@@ -222,21 +222,11 @@ export class DatePickerBig extends React.Component {
 			);
 		};
 		const { pricing } = this.props;
-		const { tourMap, inventoryMap } = pricing;
+		const { inventoryMap } = pricing;
 		let minInventoryMap = new Map();
-		const discountedFuturesTours = this.getDiscountedFuturesTours(tourMap);
-		const discountedFuturesKeys = takeOutKeys(discountedFuturesTours);
 		inventoryMap.forEach((tourInvMap, dateKey) => {
 			const allInv = new List(tourInvMap.valueSeq().flatten(true));
-			const filteredTourInventory = allInv.filter(
-				inventory =>
-					!discountedFuturesKeys.includes(
-						String(inventory.get('tourId')),
-					),
-			);
-			const minPriceInv = filteredTourInventory.minBy(inv =>
-				priceOf(inv),
-			);
+			const minPriceInv = allInv.minBy(inv => priceOf(inv));
 			minInventoryMap = minInventoryMap.set(dateKey, minPriceInv);
 		});
 		this.setState({ minInventoryMap });

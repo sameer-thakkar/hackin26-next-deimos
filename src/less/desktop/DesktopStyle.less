@@ -1,18 +1,3 @@
-/*
-    Disable animations on all elements to disable weird behaviour.
-    If we want to show transition, add !important (CSS specificity takes precedence) to enable transition
-    After successful migration to NextJS remove.
-    1.) Remove all the transitions without !important
-    2.) Remove the block below.
-    3.) Remove !important.
-*/
-* {
-	-webkit-transition: none !important;
-	-moz-transition: none !important;
-	-o-transition: none !important;
-	transition: none !important;
-}
-
 @import '../core/desktop/main';
 @import 'common';
 @import 'bootstrap';
@@ -52,8 +37,8 @@
 @import 'date-big';
 @import 'date-picker-small';
 @import 'date-picker-big';
-@import 'variant-time-selection';
-@import 'variant-slots-component';
+@import 'tour-time-selection';
+@import 'tour-slots-component';
 @import 'support-card';
 @import 'share-link';
 @import '../common/product-bottom-trust-info';
@@ -112,7 +97,7 @@
 @import 'bookings-page';
 @import 'embed-create';
 @import 'order-card';
-@import 'order-card-popup';
+@import 'order-details';
 @import 'order-status-section';
 @import 'credits-section';
 @import 'vertical-product-cards';
@@ -130,24 +115,24 @@
 @import 'booking-flow-title';
 @import 'time-list';
 @import 'from-price';
-@import 'variant-card-price';
+@import 'tour-card-price';
 @import 'single-date-container';
 @import '../common/price-markup';
-@import 'variant-wrapper';
+@import 'tour-wrapper';
 @import '../common/read-more';
 @import '../common/summary';
-@import 'variant-schedule';
+@import 'tour-schedule';
 @import 'booking-flow-header';
 @import 'date-selector-seatmap';
 @import 'time-selector-seatmap';
 @import 'missing-any-info';
 @import 'svg-select-screen';
 @import 'date-selector';
-@import 'svg-variant-wrapper';
+@import 'svg-tours-wrapper';
 @import 'time-selector-wrapper';
 @import 'radio-time-button';
-@import 'svg-variant-slot-list';
-@import 'svg-variant-slot';
+@import 'svg-tours-slot-list';
+@import 'svg-tours-slot';
 @import 'booking-flow-header-v2';
 @import 'booking-flow-entry';
 @import 'cancellation-badge';
@@ -176,6 +161,7 @@
 @import 'seatmap-time-selection-depriciated';
 @import '../common/accepted-payment-methods';
 @import 'selection-dropdown';
+@import '../common/person-selection';
 
 .cls-1 {
 	fill: none;
@@ -237,10 +223,20 @@
 @import '../../../node_modules/@headout/aer/exports/style';
 
 /* clears the ‘X’ from Internet Explorer */
-input[type=search]::-ms-clear { display: none; width : 0; height: 0; }
-input[type=search]::-ms-reveal { display: none; width : 0; height: 0; }
+input[type='search']::-ms-clear {
+	display: none;
+	width: 0;
+	height: 0;
+}
+input[type='search']::-ms-reveal {
+	display: none;
+	width: 0;
+	height: 0;
+}
 /* clears the ‘X’ from Chrome */
-input[type="search"]::-webkit-search-decoration,
-input[type="search"]::-webkit-search-cancel-button,
-input[type="search"]::-webkit-search-results-button,
-input[type="search"]::-webkit-search-results-decoration { display: none; }
+input[type='search']::-webkit-search-decoration,
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-results-button,
+input[type='search']::-webkit-search-results-decoration {
+	display: none;
+}

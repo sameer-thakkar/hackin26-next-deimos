@@ -36,7 +36,7 @@ class CustomPhoneField extends React.Component {
 		type: PropTypes.string,
 		booking: PropTypes.object,
 		value: PropTypes.string,
-		userFields: PropTypes.object,
+		userField: PropTypes.object,
 		autoComplete: PropTypes.string,
 		required: PropTypes.bool,
 		errorMessage: PropTypes.string,
@@ -60,9 +60,9 @@ class CustomPhoneField extends React.Component {
 		const {
 			userGeoLocation,
 			requestUserGeoLocation,
-			userFields,
+			userField,
 		} = this.props;
-		const phoneNumber = userFields ? userFields.get('value') : '';
+		const phoneNumber = userField?.get('value') || '';
 		if (phoneNumber) {
 			this.setState({
 				value: phoneNumber,
@@ -153,17 +153,20 @@ class CustomPhoneField extends React.Component {
 				phoneCountryName: selectedCountry.name,
 				countryDialCode,
 			});
-		}
-		onPhoneFieldChange(value);
+			onPhoneFieldChange(value, countryDialCode);
+		} else onPhoneFieldChange(value);
 	};
 
-	handlePhoneFieldBlur = value => {
+	handlePhoneFieldBlur = (value, selectedCountry) => {
 		const { onPhoneFieldBlur } = this.props;
 		this.setState({
 			value,
 			errorMessage: this.isValid() ? null : FIELD_ERROR.PHONE,
 		});
-		onPhoneFieldBlur(value);
+		if (selectedCountry) {
+			const countryDialCode = selectedCountry.dialCode;
+			onPhoneFieldBlur(value, countryDialCode);
+		} else onPhoneFieldBlur(value);
 	};
 
 	handleScrollToTop = () => {

@@ -42,7 +42,7 @@ import {
 	getMicroauthDetails,
 	getMicroauthVerificationStatus,
 } from 'Utils/bookingUtils';
-import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
+import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
 import { setBookingFlowVariablesInDataLayer } from 'Utils/analytics';
 import { getMobileHeaderHeight } from 'Utils/gen';
 import { AlertIconSvg } from 'Assets/svg/alert';
@@ -53,9 +53,9 @@ import { paymentCard } from 'Reducers/paymentCard';
 import { fetchingStatus } from 'Reducers/fetch';
 import {
 	orderDetails,
-	orderStatus,
+	orderList,
 	orderStatusConfirmation,
-} from 'Reducers/orderStatus';
+} from 'Reducers/order';
 import { paymentGatewayStore } from 'Reducers/paymentGateway';
 import { ticketStore } from 'Reducers/ticket';
 import { pricingStore } from 'Reducers/pricing';
@@ -303,7 +303,7 @@ class MicroauthPage extends React.Component {
 			bookingResponse: { pricePayableClientCurrencyAmount },
 		} = booking;
 		const pricePayable =
-			getPricePayable(getBreakup(booking)) ||
+			getPricePayable(getBreakupObject(booking)) ||
 			pricePayableClientCurrencyAmount;
 		const microauthDetails = getMicroauthDetails(booking);
 		const { id: microauthTransactionId, scale } = microauthDetails;
@@ -361,7 +361,7 @@ class MicroauthPage extends React.Component {
 					<div className='microauth-wrapper'>
 						<div className='microauth-section details-section top-section'>
 							<div className='section-heading'>
-								<LSpan>{strings.CNFCM_RESERVATION}&nbsp;</LSpan>
+								<LSpan>{strings.BOOKING_ID}&nbsp;</LSpan>
 								<span>{bookingId}</span>
 							</div>
 						</div>
@@ -496,7 +496,7 @@ const reducers = {
 	seatSVGs,
 	fetchingStatus,
 	similarProductStore,
-	orderStatus,
+	orderList,
 	orderDetails,
 	orderStatusConfirmation,
 	paymentGatewayDetails: paymentGatewayStore,

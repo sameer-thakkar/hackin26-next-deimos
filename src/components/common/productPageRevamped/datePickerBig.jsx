@@ -211,7 +211,7 @@ export class DatePickerBig extends React.Component {
 	getDiscountedFuturesTours = tourMap =>
 		tourMap.filter(item => {
 			const tags = item.getIn([0, 'tags']);
-			return tags.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES);
+			return tags?.includes(PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES);
 		});
 
 	computeMinInventoryMap = () => {

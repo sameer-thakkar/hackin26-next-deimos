@@ -4,7 +4,11 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { trackEvent, trackPageView } from 'Utils/analytics';
-import { setBookingTime, setBookingTourId } from 'Actions/booking';
+import {
+	setBookingTime,
+	setBookingTourId,
+	setBookingVariantId,
+} from 'Actions/booking';
 import { fetchPricing } from 'Thunks/pricing';
 import LeftRightContent from 'Components/mobile/leftRightContent';
 import BookingFlowTitle from 'Components/common/bookingFlowTitle';
@@ -30,20 +34,21 @@ class SeatmapSelectScreen extends React.Component {
 		product: PropTypes.object.isRequired,
 		pricing: PropTypes.object.isRequired,
 		booking: PropTypes.object.isRequired,
-		preMountDispatch: PropTypes.func.isRequired,
 		onMountDispatch: PropTypes.func.isRequired,
 		onTimeListClose: PropTypes.func.isRequired,
 		selectedTourId: PropTypes.number,
 		inventoryStructure: PropTypes.string.isRequired,
 		inventoryList: PropTypes.object.isRequired,
 		sortedInventoryDates: PropTypes.object.isRequired,
+		tourMap: PropTypes.object.isRequired,
+		setBookingTour: PropTypes.func.isRequired,
 		setBookingVariant: PropTypes.func.isRequired,
 	};
 
 	constructor(props) {
 		super(props);
 		const { id, preMountDispatch } = this.props;
-		this.setDefaultVariant();
+		this.setDefaultTour();
 		preMountDispatch(id);
 	}
 
@@ -87,16 +92,27 @@ class SeatmapSelectScreen extends React.Component {
 		this.setState({ isCalendarOpen: false });
 	};
 
-	setDefaultVariant() {
-		// For page to function, need to set tourId if single variant product
-		if (this.props.inventoryList.size > 0) {
-			const firstDate = this.props.sortedInventoryDates.first();
-			const { tourId } = this.props.inventoryList
+	setDefaultTour = () => {
+		const {
+			id,
+			tourMap,
+			inventoryList,
+			sortedInventoryDates,
+			setBookingTour,
+			setBookingVariant,
+		} = this.props;
+		// For page to function, need to set tourId if single tour product
+		if (inventoryList.size > 0) {
+			const firstDate = sortedInventoryDates.first();
+			const { tourId } = inventoryList
 				.filter(inv => inv.get('startDate') === firstDate)
 				.first();
-			this.props.setBookingVariant(this.props.id, tourId);
+			const tour = tourMap.getIn([String(tourId), 0]);
+			const variantId = tour?.get('variantId');
+			setBookingTour(id, tourId);
+			setBookingVariant({ id, variantId });
 		}
-	}
+	};
 
 	getMoreDatesHTML = () => {
 		const svg = <CalendarIconSvg />;
@@ -110,23 +126,23 @@ class SeatmapSelectScreen extends React.Component {
 		);
 	};
 
-	getVariantTimeSectionHTML = () => {
-		const { id, selectedTourId: selectedVariantId } = this.props;
+	getTourTimeSectionHTML = () => {
+		const { id, selectedTourId: selectedTourId } = this.props;
 		return (
 			<div>
-				<div className='p-b-20'>
+				<div>
 					<TimeList
 						id={id}
-						variantId={selectedVariantId}
+						tourId={selectedTourId}
 						isSeatmapFlow={true}
 					/>
-					<SeatmapBottomBar id={id} show={!!selectedVariantId} />
+					<SeatmapBottomBar id={id} show={!!selectedTourId} />
 				</div>
 			</div>
 		);
 	};
 
-	getVariantTimeSectionTitle = () => {
+	getTourTimeSectionTitle = () => {
 		const { inventoryStructure } = this.props;
 		if (isUnavailableProduct(inventoryStructure)) {
 			return null;
@@ -173,12 +189,12 @@ class SeatmapSelectScreen extends React.Component {
 				<LeftRightContent
 					left={
 						<BookingFlowTitle
-							title={this.getVariantTimeSectionTitle()}
+							title={this.getTourTimeSectionTitle()}
 						/>
 					}
 					className={'p-t-30 p-b-20 p-lr-20'}
 				/>
-				{this.getVariantTimeSectionHTML()}
+				{this.getTourTimeSectionHTML()}
 				{isCalendarOpen && BookingCalendar ? (
 					<BookingCalendar id={id} onClose={this.onCalendarClose} />
 				) : null}
@@ -195,7 +211,12 @@ const mapStateToProps = (state, ownProps) => {
 	const product = getProduct(state, id);
 	const pricing = getPricing(state, id);
 	const booking = getBooking(state, id);
-	const { inventoryStructure, inventoryList, sortedInventoryDates } = pricing;
+	const {
+		inventoryStructure,
+		inventoryList,
+		sortedInventoryDates,
+		tourMap,
+	} = pricing;
 	const { selectedTourId } = getBooking(state, id);
 	return {
 		id,
@@ -205,6 +226,7 @@ const mapStateToProps = (state, ownProps) => {
 		selectedTourId,
 		inventoryStructure,
 		inventoryList,
+		tourMap,
 		sortedInventoryDates,
 	};
 };
@@ -230,16 +252,20 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 	onTimeListClose(id) {
 		dispatch(setBookingTourId({ id, tourId: null }));
+		dispatch(setBookingVariantId({ id, variantId: null }));
 		dispatch(setBookingTime({ id, time: null }));
 	},
-	setBookingVariant(id, variantId) {
-		dispatch(setBookingTourId({ id, tourId: parseInt(variantId, 10) }));
+	setBookingTour(id, tourId) {
+		dispatch(setBookingTourId({ id, tourId: parseInt(tourId, 10) }));
+	},
+	setBookingVariant({ id, variantId }) {
+		dispatch(setBookingVariantId({ id, variantId: Number(variantId) }));
 	},
 });
 
-const SeatmapSelectScreenPage = connect(
+const SeatmapSelectPage = connect(
 	mapStateToProps,
 	mapDispatchToProps,
 )(SeatmapSelectScreen);
 
-export default withRouter(SeatmapSelectScreenPage);
+export default withRouter(SeatmapSelectPage);

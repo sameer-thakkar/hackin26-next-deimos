@@ -9,9 +9,9 @@ import { faqStore } from 'Reducers/faq';
 import { fetchingStatus, fetchStore } from 'Reducers/fetch';
 import {
 	orderDetails,
-	orderStatus,
+	orderList,
 	orderStatusConfirmation,
-} from 'Reducers/orderStatus';
+} from 'Reducers/order';
 import { page } from 'Reducers/page';
 import { paymentCard } from 'Reducers/paymentCard';
 import { pricingStore } from 'Reducers/pricing';
@@ -60,7 +60,7 @@ const createRootReducer = (injectedReducers = {}) =>
 		searchResults,
 		similarProductStore,
 		subCategories,
-		orderStatus,
+		orderList,
 		orderDetails,
 		orderStatusConfirmation,
 		paymentGatewayDetails: paymentGatewayStore,

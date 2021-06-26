@@ -10,15 +10,11 @@ import PriceTag from 'Models/priceTag';
 import { EN } from 'Static/labels/english';
 import { strings } from 'Constants/strings';
 import { formatPrice } from './gen';
-import {
-	isGiftCreditProduct as isGiftCreditProductfromProductUtils,
-	isSelfCreditProduct as isSelfCreditProductfromProductUtils,
-} from './productUtils';
 
 export const getAvailableDates = pricing => {
-	const inventoryList = pricing.get('inventoryList');
+	const inventoryList = pricing?.get('inventoryList');
 	return inventoryList
-		.map(inventory => inventory.get('startDate'))
+		?.map(inventory => inventory.get('startDate'))
 		.toOrderedSet();
 };
 
@@ -44,12 +40,11 @@ export const getDistinctTimes = (inventories, timingDetails) => {
 	);
 };
 
-export const getTour = (pricing, tourId) => {
-	return pricing.get('tours').find(tour => tour.get('id') === tourId);
-};
+export const getTour = (pricing, tourId) =>
+	pricing.get('tours').find(tour => tour.get('id') === tourId);
 
 export const isTourFixedStart = (pricing, tourId) => {
-	const inventoryType = getTour(pricing, tourId).get('inventoryType');
+	const inventoryType = getTour(pricing, tourId)?.get('inventoryType');
 	return (
 		inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION ||
 		inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION
@@ -117,16 +112,10 @@ export const getAvailableInventory = (tourDetails, pricing) => {
 	return null;
 };
 
-export const getMinMaxPax = (
-	inventory,
-	pricing,
-	cookies,
-	product,
-	variantId,
-) => {
-	const { tourId, availability, remaining } = inventory;
-	const tour = getTour(pricing, tourId);
-	let { minPax } = tour;
+export const getMinMaxPax = (inventory, pricing, cookies) => {
+	const { tourId: invTourId, availability, remaining } = inventory;
+	const tour = getTour(pricing, invTourId);
+	let minPax = getMinPax(inventory, pricing);
 
 	const isAffiliate = isAffiliateFromConciergeUtils(cookies);
 	let maxPax = isAffiliate
@@ -137,39 +126,17 @@ export const getMinMaxPax = (
 	}
 
 	// NOTE: 10 is the default max-pax in suppliers
-	if (tour.get('maxPax') && tour.get('maxPax') < 20) {
+	if (tour?.get('maxPax') && tour?.get('maxPax') < 20) {
 		maxPax = Math.min(maxPax, tour.get('maxPax'));
 	}
-	if (product && variantId) {
-		const { variants } = product;
-		if (variants.size > 0) {
-			let productTags = [];
-			const filteredProductTags = variants
-				.filter(variant => variant.get('id') === variantId)
-				.getIn([0, 'tags']);
-			if (filteredProductTags) {
-				productTags = filteredProductTags.toJS();
-			}
-			const isSelfCreditProduct = isSelfCreditProductfromProductUtils(
-				productTags,
-			);
-			const isGiftCreditProduct = isGiftCreditProductfromProductUtils(
-				productTags,
-			);
-			if (isSelfCreditProduct || isGiftCreditProduct) {
-				maxPax = Number.MAX_SAFE_INTEGER;
-				minPax = 0;
-			}
-		}
-	}
+
 	return { minPax, maxPax };
 };
 
 export const getMinPax = (inventory, pricing) => {
 	const { tourId } = inventory;
 	const tour = getTour(pricing, tourId);
-	const { minPax } = tour;
-	return minPax;
+	return tour?.get('minPax') || 1;
 };
 
 export const getPeopleSelectionsFromProduct = (inventory, pricing) => {
@@ -187,7 +154,9 @@ export const getPeopleSelectionsFromProduct = (inventory, pricing) => {
 	} else if (
 		priceProfileFromInventory.get('type') === PROFILE_TYPE.PER_GROUP
 	) {
-		groupSize = minPax;
+		groupSize =
+			priceProfileFromInventory?.get('groups')?.get(0)?.get('people') ||
+			minPax;
 	}
 
 	return { selectionMap, groupSize };
@@ -285,3 +254,9 @@ export const getPaxPriceDetails = (selectionMap, finalPriceProfile) => {
 	});
 	return paxPriceDetails;
 };
+
+export const doesTourHaveSingleTimeSlot = (invMap, tourId) =>
+	invMap?.get(tourId)?.every(invList => invList.size === 1);
+
+export const getClientCurrency = pricing =>
+	pricing?.getIn(['currency', 'code']);

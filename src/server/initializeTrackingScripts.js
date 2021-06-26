@@ -53,8 +53,7 @@ const initializeAmplitude = key => (
     ;r.integrity="sha384-a+mq7tiLwde/00Oc7avFHLn/ttGfdAq1rtZc7u97SEzIiyYoT2IsOKWCkAThwdEu"
     ;r.crossOrigin="anonymous";r.async=true
     ;r.src="https://cdn.amplitude.com/libs/amplitude-5.3.0-min.gz.js"
-    ;r.onload=function(){if(!e.amplitude.runQueuedFunctions){
-    console.log("[Amplitude] Error: could not load SDK")}}
+    ;r.onload=function(){if(!e.amplitude.runQueuedFunctions){}}
     ;var i=t.getElementsByTagName("script")[0];i.parentNode.insertBefore(r,i)
     ;function s(e,t){e.prototype[t]=function(){
     this._q.push([t].concat(Array.prototype.slice.call(arguments,0)));return this}}

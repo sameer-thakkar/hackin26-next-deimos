@@ -1,0 +1,259 @@
+@import 'variables';
+@import '../core/common/colors';
+@import '../core/common/mixins';
+
+.mobile-person-selection {
+	position: relative;
+	width: 100%;
+	padding-bottom: 4rem;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+
+	.person-profile {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		grid-column-gap: 1em;
+		width: 100%;
+		box-sizing: border-box;
+		font-family: @font-family;
+		margin: 1rem 2rem;
+
+		.profile-description {
+			.profile-type {
+				width: 100%;
+				font-size: 1.6em;
+				color: #444;
+				margin: 0;
+				text-transform: capitalize;
+			}
+
+			.profile-text {
+				width: 100%;
+				font-size: 1.2em;
+				color: #888;
+				margin: 0;
+			}
+
+			.price-tag {
+				display: flex;
+				flex-direction: column;
+				align-items: end;
+				justify-content: center;
+
+				.final-price {
+					margin: 0;
+					font-size: 1.2em;
+					font-weight: 500;
+					color: @core-charcoal;
+					text-align: right;
+				}
+
+				.original-price {
+					margin: 0;
+					font-size: 1.2em;
+					font-weight: 500;
+					opacity: 0.5;
+					text-decoration: line-through;
+					color: @core-charcoal;
+					text-align: right;
+				}
+			}
+		}
+
+		.profile-price {
+			display: flex;
+			justify-content: flex-end;
+			align-items: center;
+
+			.list-price {
+				margin: 0;
+				font-family: halyard-text, sans-serif;
+				font-size: 15px;
+				line-height: 20px;
+				color: #444;
+				text-align: right;
+			}
+		}
+	}
+
+	.total-price-wrapper {
+		display: flex;
+		border-top: 1px solid #eee;
+		width: 100%;
+		justify-content: space-between;
+		padding: 1rem 2rem;
+		margin-top: 2rem;
+
+		.split-left {
+			span {
+				font-size: 1.6em;
+				color: @core-charcoal;
+				font-weight: 900;
+			}
+		}
+
+		.split-right {
+			span {
+				font-family: @font-family-bold;
+				font-size: 1.6em;
+				font-weight: 500;
+				color: @core-charcoal;
+			}
+		}
+	}
+
+	.tap-for-more {
+		display: block;
+		width: 100%;
+		text-align: left;
+		font-family: @font-family;
+		color: @core-link-color;
+		font-size: 1.4em;
+		margin-bottom: 0;
+
+		.tap-types {
+			text-transform: capitalize;
+		}
+	}
+
+	.overlay {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 1999;
+		visibility: visible;
+
+		.overlay-cover {
+			position: absolute;
+			width: 100%;
+			height: 100vh;
+			background-color: rgba(0, 0, 0, 0.7);
+		}
+
+		.selection-container {
+			position: absolute;
+			box-sizing: border-box;
+			padding: 2em;
+			bottom: 0;
+			width: 100%;
+			background-color: @core-white;
+			display: flex;
+			flex-direction: column;
+
+			.title {
+				width: 100%;
+				font-size: 1.6em;
+				color: @core-charcoal;
+				font-weight: 900;
+				margin: 0;
+				text-transform: capitalize;
+				padding-bottom: 1em;
+				margin-bottom: 0.5em;
+				border-bottom: solid 0.5px @core-lightest-gray;
+			}
+
+			.person-profile {
+				height: 7em;
+				position: relative;
+				align-items: flex-start;
+				margin: 0;
+				padding: 1.5em 0;
+
+				.profile-description {
+					width: auto;
+					flex: 1;
+					flex-wrap: nowrap;
+
+					.profile-type,
+					.profile-text {
+						width: initial;
+						display: inline-block;
+					}
+
+					.profile-text {
+						margin-top: 0.3em;
+						margin-left: 1em;
+
+						&:before {
+							content: '(';
+						}
+
+						&:after {
+							content: ')';
+						}
+					}
+
+					.price-tag {
+						display: flex;
+						position: absolute;
+						left: 0;
+						bottom: 0.9em;
+						width: initial;
+						font-size: 1.2rem;
+						font-weight: 400;
+
+						&:after {
+							content: '';
+						}
+
+						.final-price {
+							margin: 0;
+							font-size: 1.2em;
+							font-weight: 400;
+							color: @core-charcoal;
+						}
+
+						.original-price {
+							display: none;
+							margin: 0 0.5em;
+							font-size: 1.2em;
+							font-weight: 400;
+							opacity: 0.5;
+							text-decoration: line-through;
+							color: @core-charcoal;
+						}
+					}
+				}
+
+				.profile-price {
+					display: flex;
+					flex-direction: column;
+					position: absolute;
+					left: 0;
+					bottom: 0.9em;
+					width: 10em;
+					font-size: 1.2rem;
+					font-weight: 400;
+
+					&:after {
+						content: '';
+					}
+
+					.list-price {
+						margin: 0;
+						font-family: @font-family-bold;
+						font-size: 1.2em;
+						font-weight: 400;
+						color: @core-charcoal;
+						text-align: right;
+					}
+				}
+			}
+
+			.core-button {
+				width: 12.6rem;
+				margin-top: 1em;
+				align-self: flex-end;
+			}
+		}
+	}
+
+	.overlay-close {
+		visibility: hidden;
+	}
+}

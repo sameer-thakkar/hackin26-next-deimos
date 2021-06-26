@@ -358,8 +358,8 @@ class TimerBanner extends React.Component {
 	shouldHideBanner = () => {
 		const { location } = this.props;
 		return (
-			doesCurrentRouteIncludeString('svg-variant', location) ||
-			doesCurrentRouteIncludeString('seatmap-variant', location)
+			doesCurrentRouteIncludeString('svg-tours', location) ||
+			doesCurrentRouteIncludeString('seatmap-tours', location)
 		);
 	};
 

@@ -8,7 +8,7 @@ import {
 	getPricing,
 	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
-import { isFlexiStart, isSingleVariantProduct } from 'Utils/bookingFlowUtils';
+import { isFlexiStart, isSingleTourProduct } from 'Utils/bookingFlowUtils';
 import Button from 'Components/common/button';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
@@ -42,7 +42,7 @@ class BottomBarElements extends React.Component {
 		const { booking, show } = this.props;
 		if (show) {
 			const { selectedTourId: tourId } = booking;
-			this.variantName = this.getTourFromTourId(tourId).get('name');
+			this.tourName = this.getTourFromTourId(tourId).get('name');
 		}
 	}
 
@@ -56,8 +56,8 @@ class BottomBarElements extends React.Component {
 		}
 	};
 
-	/* Subtitle displays: 1. Date time in Fixed start case & MV. Only time in Fixed start & SV case.
-	 * Don't display anything if flexi start and SV.
+	/* Subtitle displays: 1. Date time in Fixed start case & Mt. Only time in Fixed start & St case.
+	 * Don't display anything if flexi start and St.
 	 * */
 	getSubtitleText = () => {
 		const { booking, pricing, isDigitalExperienceCity } = this.props;
@@ -68,7 +68,7 @@ class BottomBarElements extends React.Component {
 		const isFlexStart = isFlexiStart(
 			this.getTourFromTourId(selectedTourId),
 		);
-		const isSingleVariant = isSingleVariantProduct(
+		const hasSingleTour = isSingleTourProduct(
 			pricing.get('inventoryStructure'),
 		);
 		if (isFlexStart) {
@@ -78,7 +78,7 @@ class BottomBarElements extends React.Component {
 			? getLocalTimezoneSuffix()
 			: '';
 		const localDateTime = moment(`${selectedDate} ${selectedTime || ''}`);
-		return isSingleVariant
+		return hasSingleTour
 			? localDateTime.format(`hh:mm A [${timeZone}]`)
 			: localDateTime.format(`MMM D, hh:mm A [${timeZone}]`);
 	};
@@ -88,8 +88,8 @@ class BottomBarElements extends React.Component {
 
 	/**
 	 * Title displays:
-	 * 1. Variant name in MV case
-	 * 2. Date in SV case
+	 * 1. Tour name in Mt case
+	 * 2. Date in St case
 	 */
 	getTitleText = () => {
 		const {
@@ -103,7 +103,7 @@ class BottomBarElements extends React.Component {
 			return null;
 		}
 		if (
-			isSingleVariantProduct(pricing.get('inventoryStructure')) &&
+			isSingleTourProduct(pricing.get('inventoryStructure')) &&
 			!isDiscountedFutureProduct
 		) {
 			return selectedDate && !instantCheckout

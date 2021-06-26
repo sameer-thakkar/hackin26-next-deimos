@@ -6,6 +6,8 @@
  * This transformer exports all child symbols to react function components
  */
 
+import { log } from 'Utils/logUtils';
+
 const getCamelCase = str => {
 	return (str.slice(0, 1).toLowerCase() + str.slice(1))
 		.replace(/([-_ ]){1,}/g, ' ')
@@ -38,8 +40,7 @@ export default function transformer(file, api) {
 				]),
 			);
 		} else {
-			// eslint-disable-next-line no-console
-			console.log('Did not recieve createArrowFunction args');
+			log('Did not recieve createArrowFunction args');
 		}
 	};
 

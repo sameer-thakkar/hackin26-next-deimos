@@ -4,7 +4,6 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import exitIntentDetector from 'ouibounce';
 import styled from 'styled-components';
-
 import InformationalBanner from 'Components/common/informationalBanner';
 import Conditional from 'Components/common/conditional';
 import PageLoader from 'Components/common/pageLoader';
@@ -14,10 +13,8 @@ import SelectionAndCheckoutFaqs from 'Components/common/selectionAndCheckoutFaqs
 import JumpToSectionLink from 'Components/common/jumpToSectionLink';
 import DateListWrapper from './dateListWrapper';
 import ImageModal from 'Components/desktop/imageModal';
-import VariantWrapper from './variantWrapper';
-import TimeListWrapper from './timeList';
-import CheckoutHeader from './headerBookingFlow';
-
+import TimeListWrapper from 'Containers/desktop/timeList';
+import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 import {
 	getBooking,
 	getHost,
@@ -33,18 +30,19 @@ import {
 	isFlexiTourInfo,
 	isSingleDateProduct,
 	isSingleTimeProduct,
-	isSingleVariantProduct,
+	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
-import { getVariantList } from 'Utils/variantUtils';
+import { getVariantList } from 'Utils/tourUtils';
 import {
 	getExitIntentPopupProps,
 	getOnMouseExitBehaviourConfig,
 } from 'Utils/exitIntentExperimentUtils';
 import { formatTime } from 'Utils/dateUtils';
-import { setBookingTime, setBookingTourId } from 'Actions/booking';
-import { getAvailableInventory } from 'Utils/pricingUtils';
+import { setBookingTime } from 'Actions/booking';
+import TourWrapper from './tourWrapper';
 import { strings } from 'Constants/strings';
 import { INFORMATION_BANNER_TYPE } from 'Constants/constants';
+import { getAvailableInventory } from 'Utils/pricingUtils';
 import { selectPageEvents } from 'Utils/bookingUtils';
 
 const PaddingDiv = styled.div`
@@ -58,7 +56,6 @@ class SelectScreen extends React.Component {
 		pricing: PropTypes.object,
 		booking: PropTypes.object,
 		setTime: PropTypes.func.isRequired,
-		setBookingVariant: PropTypes.func.isRequired,
 		host: PropTypes.string.isRequired,
 		isDiscountedFutureProduct: PropTypes.bool,
 	};
@@ -126,7 +123,7 @@ class SelectScreen extends React.Component {
 			const confirmationType = getConfirmationType(id, product);
 			const isSingleTime = isSingleTimeProduct(inventoryStructure);
 			const isSingleDate = isSingleDateProduct(inventoryStructure);
-			const isSingleVariant = isSingleVariantProduct(inventoryStructure);
+			const hasSingleTour = isSingleTourProduct(inventoryStructure);
 			const { isFlexiHomo } = isFlexiTourInfo(tourMap);
 			const { validity } = product;
 			const operationalHours = getOperationalHours(pricing, booking);
@@ -134,15 +131,15 @@ class SelectScreen extends React.Component {
 				isStrictBookingPolicy,
 				amendableUntil,
 			} = getExperiencePolicyInfo(pricing, booking, product);
-			let isMultiVariantSingleAvailability = false;
+			let isMultiTourSingleAvailability = false;
 			if (selectedDate && selectedTime) {
 				const variantList = getVariantList(
 					pricing,
 					selectedDate,
 					selectedTime,
 				);
-				isMultiVariantSingleAvailability =
-					!isSingleVariant &&
+				isMultiTourSingleAvailability =
+					!hasSingleTour &&
 					variantList &&
 					variantList.length === 1 &&
 					variantList[0].isAvailable;
@@ -150,7 +147,7 @@ class SelectScreen extends React.Component {
 
 			return (
 				<div className='desktop-select-screen-page-container'>
-					<CheckoutHeader />
+					<BookingFlowHeader />
 					<div className='desktop-select-screen-page-wrapper'>
 						<Conditional if={isDiscountedFutureProduct}>
 							<InformationalBanner
@@ -183,8 +180,8 @@ class SelectScreen extends React.Component {
 								<div
 									className={
 										isFlexiHomo &&
-										!isSingleVariant &&
-										!isMultiVariantSingleAvailability
+										!hasSingleTour &&
+										!isMultiTourSingleAvailability
 											? 'hidden-element'
 											: ''
 									}
@@ -198,8 +195,8 @@ class SelectScreen extends React.Component {
 									/>
 									<TimeListWrapper
 										id={id}
-										isMultiVariantSingleAvailability={
-											isMultiVariantSingleAvailability
+										isMultiTourSingleAvailability={
+											isMultiTourSingleAvailability
 										}
 									/>
 								</div>
@@ -207,15 +204,14 @@ class SelectScreen extends React.Component {
 						</Conditional>
 						<Conditional
 							if={
-								!isSingleVariant &&
-								!isMultiVariantSingleAvailability
+								!hasSingleTour && !isMultiTourSingleAvailability
 							}
 						>
 							<BookingFlowTitle
-								title={strings.VP_TITLE_SELECT_VARIANT}
+								title={strings.VP_TITLE_SELECT_PREFERENCE}
 							/>
 						</Conditional>
-						<VariantWrapper
+						<TourWrapper
 							id={id}
 							isDiscountedFutureProduct={
 								isDiscountedFutureProduct
@@ -265,9 +261,6 @@ const mapStateToProps = (state, ownProps) => {
 const mapDispatchToProps = dispatch => ({
 	setTime(id, time) {
 		dispatch(setBookingTime({ id, time }));
-	},
-	setBookingVariant(id, variantId) {
-		dispatch(setBookingTourId({ id, tourId: parseInt(variantId, 10) }));
 	},
 });
 

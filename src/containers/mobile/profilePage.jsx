@@ -31,7 +31,7 @@ import { fetchUserDetails, signOut, updateAffiliateDetails } from 'Thunks/user';
 import Modal from 'Components/common/modal';
 import CurrencySelector from './currencySelector';
 import LanguageSelector from './languageSelector';
-import AffiliatesPreferences from 'Components/desktop/AffiliatesPreferences';
+import AffiliatesPreferences from 'Components/common/affiliatesPreferences';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LoginWrapper from 'Components/common/loginWrapper';

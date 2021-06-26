@@ -20,7 +20,7 @@ const StripContainer = styled.div`
 `;
 
 const Title = styled.div`
-	font-family: ${fonts.HALYARD_DISPLAY};
+	font-family: ${fonts.HALYARD.DISPLAY};
 	margin-top: 1em;
 	font-weight: 500;
 	font-size: 2em;
@@ -45,7 +45,7 @@ const WhyBlock = styled.div`
 `;
 
 const BlockTitle = styled.span`
-	font-family: ${fonts.HALYARD_DISPLAY};
+	font-family: ${fonts.HALYARD.DISPLAY};
 	font-size: 1.3em;
 	padding: 1em 0;
 

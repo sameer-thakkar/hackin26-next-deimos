@@ -287,7 +287,7 @@ class TimerBanner extends React.Component {
 	};
 
 	shouldHideBanner = () =>
-		doesCurrentRouteIncludeString('seatmap-variant', this.props.location) ||
+		doesCurrentRouteIncludeString('seatmap-tours', this.props.location) ||
 		doesCurrentRouteIncludeString('help', this.props.location);
 
 	handleBannerActionClick = (code, action) => {

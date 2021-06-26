@@ -1,47 +1,47 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
-import Category from './category';
+import Category from 'Components/common/category';
 
-class CategoryCardList extends React.Component {
-	static propTypes = {
-		categoryIds: PropTypes.instanceOf(List).isRequired,
-		categoryClickTarget: PropTypes.oneOf(['_blank', '_self']),
-		limit: PropTypes.number,
-		imagesInView: PropTypes.number,
-	};
+const CategoryCardList = ({
+	limit,
+	categoryIds,
+	imagesInView,
+	categoryClickTarget,
+}) => {
+	const categoryLimit = limit || categoryIds?.size;
+	const squareCategories = categoryIds
+		.slice(0, categoryLimit)
+		.map((categoryId, index) => (
+			<Category
+				categoryId={categoryId}
+				key={categoryId}
+				imageWidth={320}
+				imageHeight={320}
+				openInNewTab={categoryClickTarget === '_blank'}
+				renderImageInServer={index < (imagesInView || 0)}
+				className='square-category-wrapper'
+			/>
+		));
 
-	getSquareCategories = () => {
-		const limit = this.props.limit || this.props.categoryIds.size;
-		return this.props.categoryIds
-			.slice(0, limit)
-			.map((categoryId, index) => (
-				<Category
-					categoryId={categoryId}
-					key={categoryId}
-					imageWidth={320}
-					imageHeight={320}
-					openInNewTab={false}
-					renderImageInServer={index < (this.props.imagesInView || 0)}
-					className='square-category-wrapper'
-				/>
-			));
-	};
+	return (
+		<div
+			className={
+				squareCategories.length < 3
+					? 'square-categories-wrapper justify-content-left'
+					: 'square-categories-wrapper'
+			}
+		>
+			{squareCategories}
+		</div>
+	);
+};
 
-	render() {
-		const squareCategories = this.getSquareCategories();
-		return (
-			<div
-				className={
-					squareCategories.length < 3
-						? 'square-categories-wrapper justify-content-left'
-						: 'square-categories-wrapper'
-				}
-			>
-				{squareCategories}
-			</div>
-		);
-	}
-}
+CategoryCardList.propTypes = {
+	categoryIds: PropTypes.instanceOf(List).isRequired,
+	categoryClickTarget: PropTypes.oneOf(['_blank', '_self']),
+	limit: PropTypes.number,
+	imagesInView: PropTypes.number,
+};
 
 export default CategoryCardList;

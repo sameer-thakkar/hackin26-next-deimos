@@ -310,7 +310,7 @@ class UniversalSelectorElements extends React.Component {
 											'timeZone',
 										],
 										1,
-										true
+										true,
 									),
 								)
 								.then(({ hits }) => {
@@ -335,7 +335,11 @@ class UniversalSelectorElements extends React.Component {
 							collectionSearchIndex
 								.search(
 									universalInputValue,
-									getAlgoliaIndexSetting(['displayName'], 2, false),
+									getAlgoliaIndexSetting(
+										['displayName'],
+										2,
+										false,
+									),
 								)
 								.then(({ hits }) => {
 									this.setState({

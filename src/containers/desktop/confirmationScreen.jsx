@@ -27,6 +27,7 @@ import {
 	getAnalyticsFlowType,
 	getQueryStringFromObject,
 	isCityExcludedFromViewingTickets,
+	isComboVariant,
 } from 'Utils/bookingFlowUtils';
 import Logo from '../common/logo';
 import CashbackSection from 'Components/common/cashbackSection';
@@ -44,12 +45,12 @@ import {
 	SORT_TYPE,
 } from 'Constants/constants';
 import {
+	getProductImage,
 	getTourCityCode,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 	isSafetyDetailsExists,
 } from 'Utils/productUtils';
 import {
-	getProductImage,
 	getStatusText,
 	handleBookingStage,
 	mapDispatchToProps,
@@ -82,9 +83,9 @@ import { paymentCard } from 'Reducers/paymentCard';
 import { fetchingStatus } from 'Reducers/fetch';
 import {
 	orderDetails,
-	orderStatus,
+	orderList,
 	orderStatusConfirmation,
-} from 'Reducers/orderStatus';
+} from 'Reducers/order';
 import { paymentGatewayStore } from 'Reducers/paymentGateway';
 import { ticketStore } from 'Reducers/ticket';
 import { pricingStore } from 'Reducers/pricing';
@@ -119,7 +120,7 @@ class ConfirmationPage extends React.Component {
 		isFetchingOrderStatusConfirmation: PropTypes.bool,
 		orderStatusConfirmation: PropTypes.object,
 		fetchOrderStatusConfirmation: PropTypes.func.isRequired,
-		tickets: PropTypes.object,
+		ticketMap: PropTypes.object,
 		fetchTickets: PropTypes.func,
 		fetchProductList: PropTypes.func.isRequired,
 		setBookingStage: PropTypes.func.isRequired,
@@ -139,6 +140,7 @@ class ConfirmationPage extends React.Component {
 		storeHasData: false,
 		fetchedOrderStatus: false,
 		bookingLoadedFromApi: false,
+		fetchedTickets: false,
 	};
 
 	componentDidMount() {
@@ -173,51 +175,57 @@ class ConfirmationPage extends React.Component {
 					setInstantCheckoutType({ id });
 				}
 			}
-
-			this.onPageLoad();
-			this.setState({ storeHasData: true });
+			this.setState({ storeHasData: true }, this.onPageLoad);
 		} else {
 			fetchItineraryDetails(lang, piid, this.onBookingStoreHydration);
 			this.setState({ bookingLoadedFromApi: true });
 		}
 	}
 
-	componentDidUpdate(prevProps) {
+	componentDidUpdate() {
 		const {
 			booking,
 			orderStatusConfirmation,
-			tickets,
+			ticketMap,
 			fetchTickets,
 			currentCityCode,
 		} = this.props;
-		const { storeHasData } = this.state;
-		if (!booking) {
-			return;
-		}
+		const { storeHasData, fetchedTickets } = this.state;
+
+		if (!booking) return;
+
 		const {
-			bookingResponse: { secureId, id: bookingId, status: bookingStatus },
+			bookingResponse: { secureId, status: bookingStatus },
 			stage,
 		} = booking;
-		const ticketUrl = tickets?.get('url');
-		const isFetchingTickets = tickets?.get('isFetching');
+		const orderStatusText = getStatusText(
+			orderStatusConfirmation,
+			bookingStatus,
+		);
 		if (
-			getStatusText(orderStatusConfirmation, bookingStatus) ===
-				ORDER_STATUS_TYPES.COMPLETED &&
-			!ticketUrl &&
-			!isFetchingTickets &&
+			orderStatusText === ORDER_STATUS_TYPES.COMPLETED &&
+			!ticketMap?.size &&
+			!fetchedTickets &&
 			!isCityExcludedFromViewingTickets(currentCityCode)
 		) {
-			fetchTickets({ secureId, bookingId });
+			this.setState({ fetchedTickets: true }, () =>
+				fetchTickets({ secureId }),
+			);
 		}
 		this.sendAnalyticsEvents();
 		if (!storeHasData && stage === BOOKING_FLOW_STAGE.CONFIRMATION) {
-			this.onPageLoad();
-			this.setState({ storeHasData: true });
+			this.setState({ storeHasData: true }, this.onPageLoad);
+		}
+		if (
+			orderStatusText === ORDER_STATUS_TYPES.COMPLETED ||
+			orderStatusText === ORDER_STATUS_TYPES.CANCELLED
+		) {
+			window?.clearInterval(this.apiCallTimer);
 		}
 	}
 
 	componentWillUnmount() {
-		window.clearInterval(this.apiCallTimer);
+		window?.clearInterval(this.apiCallTimer);
 	}
 
 	onBookingStoreHydration = () => {
@@ -240,16 +248,32 @@ class ConfirmationPage extends React.Component {
 	};
 
 	onPageLoad = () => {
-		const { product, booking, fetchProductList, pricing } = this.props;
 		const {
-			bookingResponse: { id: orderId },
+			product,
+			booking,
+			fetchProductList,
+			pricing,
+			orderStatusConfirmation,
+		} = this.props;
+		const {
+			bookingResponse: { id: itineraryId, status: bookingStatus },
+			userFields,
 		} = booking;
-		const email = getUserEmailFromUserFields(booking);
+		const email = getUserEmailFromUserFields({ userFields });
+		const orderStatusText = getStatusText(
+			orderStatusConfirmation,
+			bookingStatus,
+		);
 		fetchProductList({
 			cityCode: getTourCityCode(product),
 			params: `sort-type=${SORT_TYPE.TRENDING}`,
 		});
-		this.startApiCallTimer(orderId);
+		if (
+			orderStatusText !== ORDER_STATUS_TYPES.COMPLETED &&
+			orderStatusText !== ORDER_STATUS_TYPES.CANCELLED
+		) {
+			this.startApiCallTimer(itineraryId);
+		}
 		const flowType = getAnalyticsFlowType(pricing);
 		trackPageView({
 			pageType: PAGE_TYPE.ORDER_CONFIRMATION,
@@ -282,7 +306,7 @@ class ConfirmationPage extends React.Component {
 		const { fetchedOrderStatus } = this.state;
 		const {
 			bookingResponse: {
-				id: bookingId,
+				id: itineraryId,
 				status: bookingStatus,
 				pricePayableUsd,
 				pricePayable,
@@ -310,7 +334,7 @@ class ConfirmationPage extends React.Component {
 					trackConversion({
 						product,
 						pricePayableUsd,
-						bookingId,
+						itineraryId,
 						booking,
 						pricing,
 						pricePayable,
@@ -329,9 +353,9 @@ class ConfirmationPage extends React.Component {
 		}
 	};
 
-	startApiCallTimer = orderId => {
+	startApiCallTimer = itineraryId => {
 		this.apiCallTimer = setInterval(() => {
-			this.props.fetchOrderStatusConfirmation(orderId);
+			this.props.fetchOrderStatusConfirmation(itineraryId);
 		}, ORDER_STATUS_API_POLLING_INTERVAL);
 	};
 
@@ -348,7 +372,7 @@ class ConfirmationPage extends React.Component {
 			currentCity,
 			currentCityCode,
 			orderStatusConfirmation,
-			tickets,
+			ticketMap,
 			product,
 			pricing,
 			isFetchingOrderStatusConfirmation,
@@ -356,9 +380,6 @@ class ConfirmationPage extends React.Component {
 			cookies,
 			host,
 			productTags,
-			isSelfCreditProduct,
-			isGiftCreditProduct,
-			isDiscountedFutureProduct,
 			logoConfig,
 			originalTimezone,
 		} = this.props;
@@ -378,21 +399,31 @@ class ConfirmationPage extends React.Component {
 		);
 		const targetTimezone = getLocalTimezone();
 		const ticketInfo = confirmedTicketInfo || ticketDeliveryInfo;
-		const { id, userFields, bookingResponse, stage } = booking;
+		const {
+			id,
+			bookingId,
+			userFields,
+			bookingResponse,
+			stage,
+			selectedVariantId,
+		} = booking;
 		const name = getNameFromUserFields({ userFields });
 		const userName = getFirstName(name);
 		const email = getUserEmailFromUserFields({ userFields });
 		const { phoneNumber } = currentCity;
+		const { showPoweredLogo } = logoConfig;
 		const imageNumber = 1;
 		const {
-			id: orderId,
+			id: itineraryId,
 			freeTourInfo,
 			status: bookingStatus,
 		} = bookingResponse;
 		const disableTranslate = shouldDisableTranslate({ product, params });
 		const isBroadwayProduct = isBroadwayBTTFProduct(id);
+		const isCombo = isComboVariant(pricing, selectedVariantId);
+
 		if (showNonExperiencesConfirmationPage(productTags)) {
-			if (user && isSelfCreditProduct) {
+			if (user) {
 				Router.replace(
 					`/profile/[profileTypePage]?${getQueryStringFromObject({
 						profileTypePage: 'credits',
@@ -410,15 +441,11 @@ class ConfirmationPage extends React.Component {
 						stage === BOOKING_FLOW_STAGE.CONFIRMATION
 					}
 					productTags={productTags}
-					isGiftCreditProduct={isGiftCreditProduct}
-					isSelfCreditProduct={isSelfCreditProduct}
-					isDiscountedFutureProduct={isDiscountedFutureProduct}
 					user={user}
-					product={product}
 				/>
 			);
 		}
-		const { showPoweredLogo } = logoConfig;
+
 		return (
 			<div className='product-booking-wrapper'>
 				<div className='booking-page-header'>
@@ -460,12 +487,13 @@ class ConfirmationPage extends React.Component {
 								imageNumber={imageNumber}
 								showViewBooking={this.showViewBooking}
 								params={params}
+								ticketMap={ticketMap}
 							/>
-							{freeTourInfo && freeTourInfo.get('id') ? (
+							{freeTourInfo?.get('id') ? (
 								<FreeTourSection
 									freeTourInfo={freeTourInfo}
 									currentCity={currentCity}
-									orderId={orderId}
+									itineraryId={itineraryId}
 								/>
 							) : null}
 						</VoucherAndFreeTourWrapper>
@@ -490,8 +518,10 @@ class ConfirmationPage extends React.Component {
 											orderStatusConfirmation,
 											bookingStatus,
 										)}
+										bookingId={bookingId}
 										email={email}
-										tickets={tickets}
+										ticketMap={ticketMap}
+										isCombo={isCombo}
 									/>
 								</div>
 							</Conditional>
@@ -620,7 +650,7 @@ const reducers = {
 	seatSVGs,
 	fetchingStatus,
 	similarProductStore,
-	orderStatus,
+	orderList,
 	orderDetails,
 	orderStatusConfirmation,
 	paymentGatewayDetails: paymentGatewayStore,

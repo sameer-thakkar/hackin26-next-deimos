@@ -1,6 +1,6 @@
 import React from 'react';
 import { withRouter } from 'next/router';
-import DesktopHeader from './header';
+import DesktopHeader from '../desktop/header';
 import StickyHeaderFooter from '../mobile/stickyHeaderFooter';
 import PlatformUtils from 'Utils/platformUtils';
 import {

@@ -26,7 +26,7 @@ const ProductName = styled.h1`
 	align-items: center;
 	width: 90%;
 
-	font-family: ${fonts.HALYARD_DISPLAY};
+	font-family: ${fonts.HALYARD.DISPLAY};
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	font-size: 3em;
 	letter-spacing: 0.4px;

@@ -48,16 +48,7 @@ export const getCurrentLanguageCode = state => {
 	return state.getIn(['languageStore', 'code']) || 'en';
 };
 
-export const getTicket = (state, id) => {
-	const booking = state.getIn(['bookings', String(id)]);
-	if (!booking) {
-		return null;
-	}
-	const {
-		bookingResponse: { id: itineraryId },
-	} = booking;
-	return state.getIn(['ticketStore', 'byId', `${itineraryId}`]);
-};
+export const getTicketMap = state => state.get('ticketStore');
 
 export const getLanguages = state => {
 	return state.getIn(['languageStore', 'languages']);
@@ -103,22 +94,23 @@ export const getProductCard = (state, id) => {
 
 export const getProductTags = (state, id, booking) => {
 	if (!booking) return fromJS([]);
-	const variantsInfo = state.getIn([
+	const toursInfo = state.getIn([
 		'productStore',
 		'byId',
 		String(id),
-		'variants',
+		'tours',
 	]);
-	if (!variantsInfo || variantsInfo.size === 0) return fromJS([]);
+	if (!toursInfo || toursInfo.size === 0) return fromJS([]);
 	const { selectedTourId: tourId } = booking;
-	const filteredVariantInfo = variantsInfo
-		.filter(variant => {
-			const { id } = variant;
+	const filteredTourInfo = toursInfo
+		.filter(tour => {
+			const { id } = tour;
 			return id === tourId;
 		})
-		.getIn([0, 'tags']);
-	if (filteredVariantInfo && filteredVariantInfo.size !== 0) {
-		return filteredVariantInfo;
+		?.get(0)
+		?.get('tags');
+	if (filteredTourInfo && filteredTourInfo.size !== 0) {
+		return filteredTourInfo;
 	}
 	return fromJS([]);
 };
@@ -136,6 +128,10 @@ export const getPricing = (state, productId) => {
 
 export const getInventoryMap = (state, productId) => {
 	return getPricing(state, productId).get('inventoryMap');
+};
+
+export const getInventoryMapByTourDate = (state, productId) => {
+	return getPricing(state, productId).get('inventoryMapByTourDate');
 };
 
 export const getInventory = (state, productId) => {
@@ -240,8 +236,17 @@ export const getPromoObject = (state, id) => {
 
 export const getBreakup = (state, id) => {
 	if (state.hasIn(['bookings', String(id)])) {
-		const tourId = state.getIn(['bookings', String(id), 'selectedTourId']);
-		return state.getIn(['bookings', String(id), 'breakup', String(tourId)]);
+		const variantId = state.getIn([
+			'bookings',
+			String(id),
+			'selectedVariantId',
+		]);
+		return state.getIn([
+			'bookings',
+			String(id),
+			'breakup',
+			String(variantId),
+		]);
 	}
 	return undefined;
 };
@@ -250,39 +255,23 @@ export const getBreakupFetchingStatus = (state, id) => {
 	return state.getIn(['bookings', String(id), 'fetchingBreakup']);
 };
 
-export const getOrdersList = state => {
-	return state.getIn(['orderStatus', 'data']);
-};
-
-export const getIsFetchingOrdersList = state => {
-	return state.getIn(['orderStatus', 'isFetching']);
-};
+export const getOrderList = state => state.get('orderList');
 
 // this gets order status for confirmation page, which has partial data for logged out user too.
-export const getOrderStatusConfirmation = state => {
-	return state.getIn(['orderStatusConfirmation', 'data']);
-};
+export const getOrderStatusConfirmationStatus = state =>
+	state.getIn(['orderStatusConfirmation', 'data']);
 
-export const getIsFetchingOrderStatusConfirmation = state => {
-	return state.getIn(['orderStatusConfirmation', 'isFetching']);
-};
+export const getIsFetchingOrderStatusConfirmation = state =>
+	state.getIn(['orderStatusConfirmation', 'isFetching']);
 
-// orderDetails is for one order only
-export const getOrderDetails = state => {
-	return state.getIn(['orderDetails', 'data']);
-};
+export const getOrderDetails = (state, itineraryId) =>
+	state.get('orderDetails')?.get(String(itineraryId));
 
-export const getIsFetchingOrderDetails = state => {
-	return state.getIn(['orderDetails', 'isFetching']);
-};
+export const getErrorInfo = state =>
+	state.getIn(['serverStatus', 'pageStatus', 'info']);
 
-export const getErrorInfo = state => {
-	return state.getIn(['serverStatus', 'pageStatus', 'info']);
-};
-
-export const getAPIServerError = state => {
-	return state.getIn(['serverStatus', 'APIStatus']);
-};
+export const getAPIServerError = state =>
+	state.getIn(['serverStatus', 'APIStatus']);
 
 export const getAllCategoryIds = state => {
 	const categoriesByCity = state.getIn(['categoryStore', 'byId']);
@@ -395,6 +384,10 @@ export const getSelectedTourId = (state, id) => {
 	return state.getIn(['bookings', String(id), 'selectedTourId']);
 };
 
+export const getSelectedVariantId = (state, id) => {
+	return state.getIn(['bookings', String(id), 'selectedVariantId']);
+};
+
 export const getSelectionMap = (state, id) => {
 	return state.getIn(['bookings', String(id), 'selectionMap']);
 };
@@ -403,9 +396,24 @@ export const getGroupSize = (state, id) => {
 	return state.getIn(['bookings', String(id), 'groupSize']);
 };
 
-export const getVariantOrdering = (state, id) => {
-	return state.getIn(['bookings', String(id), 'variantOrdering']);
+export const getTourOrdering = (state, id) => {
+	return state.getIn(['bookings', String(id), 'tourOrdering']);
 };
+
+export const getComboSelections = (state, id) =>
+	getBooking(state, id)?.get('comboSelections');
+
+export const getSelectedTourDate = (state, id, tourId) =>
+	getComboSelections(state, id)?.get(String(tourId))?.get('selectedTourDate');
+
+export const getSelectedTourTime = (state, id, tourId) =>
+	getComboSelections(state, id)?.get(String(tourId))?.get('selectedTourTime');
+
+export const getTourSelectionMap = (state, id, tourId) =>
+	getComboSelections(state, id)?.get(String(tourId))?.get('tourSelectionMap');
+
+export const getTourGroupSize = (state, id, tourId) =>
+	getComboSelections(state, id)?.get(String(tourId))?.get('tourGroupSize');
 
 export const shouldFetch = (state, url, cacheTimeInSeconds) => {
 	const fetches = state.get('fetchStore');
@@ -541,11 +549,8 @@ export const isDiscountedFutureProductType = state => {
 	]);
 };
 
-export const isSingleVariantDiscountedFuture = state => {
-	return state.getIn([
-		'discountedFutures',
-		'isDiscountedFuturesSingleVariant',
-	]);
+export const isSingleTourDiscountedFuture = state => {
+	return state.getIn(['discountedFutures', 'isDiscountedFuturesSingleTour']);
 };
 
 export const getCreditsDiscountedSlabs = state => {

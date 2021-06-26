@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import Logo from 'Containers/common/logo';
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import JumpLink from './jumpLink';
-import { CHEVRON, HAMBURGER } from 'Assets/commonSvgs';
+import { Chevron, HAMBURGER } from 'Assets/commonSvgs';
 
 const HeaderInternal = styled.div`
 	max-width: 1200px;
@@ -144,7 +144,7 @@ export const HeaderDropdown: React.FC<{
 					setHeaderDropdown(c => !c);
 				}}
 			>
-				{name} <CHEVRON />
+				{name} <Chevron />
 			</StyledHeaderDropdown>
 			<HeaderDropdownLinks
 				onClick={() => {

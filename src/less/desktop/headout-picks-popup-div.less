@@ -12,17 +12,21 @@
 			white-space: normal;
 			line-height: normal;
 			top: 2.8em;
+
 			.content-wrapper {
-				.-flex-display();
+				.-flex-display;
 				padding: 3em 4em;
+
 				.center-list,
 				.right-list {
 					flex: 1;
 					text-align: left;
 					font-size: 1.4em;
+
 					.list-div {
 						color: @charcoal !important;
 						width: 24em;
+
 						.one-item {
 							padding-bottom: 1.7em;
 							width: 50%;
@@ -31,12 +35,15 @@
 							text-decoration: none;
 							font-size: 1em;
 						}
+
 						.one-item.current-active {
 							color: @pink;
 						}
 					}
+
 					.view-all {
 						width: 24em;
+
 						.one-item {
 							color: @blue !important;
 							text-decoration: underline;
@@ -44,9 +51,11 @@
 						}
 					}
 				}
+
 				.left-image {
 					width: 10.8em;
 					margin-right: 4em;
+
 					.image-div {
 						width: 10.8em;
 						height: 10.8em;
@@ -55,6 +64,7 @@
 						background-size: cover;
 						.-transition();
 					}
+
 					.display-name-div {
 						margin-top: 1.42em;
 						font-size: 1.4em;
@@ -72,16 +82,19 @@
 .single-column {
 	.popup-container {
 		align-items: center;
+
 		.popup-div {
 			.right-image,
 			.left-navigation,
 			.left-image {
 				display: none;
 			}
+
 			.center-list,
 			.right-list {
 				width: 12em;
 				display: block;
+
 				.list-div {
 					.one-item {
 						width: 100% !important;

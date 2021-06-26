@@ -17,7 +17,7 @@ const ProductOverview = ({
 }) => {
 	const {
 		id,
-		categoriesFromRoot,
+		collectionsFromRoot,
 		name,
 		reviewsDetails,
 		allTags,
@@ -27,11 +27,11 @@ const ProductOverview = ({
 	const apiLang = getApiString(lang);
 	const cityFeedLink = citiesMap.getIn([cityCode, 'urlSlugs', apiLang]);
 	const linkTexts = [displayName].concat(
-		categoriesFromRoot.map(category => category.get('displayName')).toJS(),
+		collectionsFromRoot.map(category => category.get('displayName')).toJS(),
 	);
 
 	const linkUrls = [cityFeedLink].concat(
-		categoriesFromRoot
+		collectionsFromRoot
 			.map(category => category.getIn(['urlSlugs', apiLang]))
 			.toJS(),
 	);

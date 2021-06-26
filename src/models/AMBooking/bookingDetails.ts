@@ -11,7 +11,6 @@ class BookingDetails extends Record(
 		clientLanguage: null,
 		clientTimezone: null,
 		comment: '',
-		couponCode: null,
 		inventoryDate: null,
 		inventoryTime: null,
 		itineraryComment: null,
@@ -32,7 +31,6 @@ class BookingDetails extends Record(
 	public tourId: number;
 	public tourHid: number;
 	public peopleProfile: PeopleProfile;
-	public couponCode: string;
 	public pricePayable: number;
 	public seatInfos: any;
 	public bookables: List<Bookable>;

@@ -34,7 +34,6 @@ const NotFoundElements = props => {
 				shallNotTransit={true}
 				searchLocation={SEARCH_LOCATION.MID}
 				setFetchNearbyCities={setFetchNearbyCities}
-
 			/>
 			<div className='core-column-container'>
 				<FeedSectionHeader title={strings.CT_HEADER} />

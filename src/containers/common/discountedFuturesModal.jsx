@@ -28,7 +28,7 @@ import { getImgixUrl } from 'Utils/imageUtils';
 import { openChat } from 'Utils/chatUtils';
 import { closeDiscountedFuturesModal } from 'Actions/discountedFutures';
 import PlatformUtils from 'Utils/platformUtils';
-import { getVariantRelatedExpiryDate } from 'Utils/productUtils';
+import { getTourRelatedExpiryDate } from 'Utils/productUtils';
 import { bookingFlowPush } from 'Utils/bookingFlowUtils';
 import Conditional from 'Components/common/conditional';
 
@@ -45,7 +45,7 @@ class DiscountedFuturesModal extends Component {
 			([key, { HEADING, SUB_TEXT }]) => {
 				const { product, booking } = this.props;
 				let infoSubText = SUB_TEXT;
-				const expiryDate = getVariantRelatedExpiryDate({
+				const expiryDate = getTourRelatedExpiryDate({
 					product,
 					booking,
 				});
@@ -68,7 +68,7 @@ class DiscountedFuturesModal extends Component {
 			([key, { HEADING, SUB_TEXT }]) => {
 				const { product, booking } = this.props;
 				let infoSubText = SUB_TEXT;
-				const expiryDate = getVariantRelatedExpiryDate({
+				const expiryDate = getTourRelatedExpiryDate({
 					product,
 					booking,
 				});
@@ -123,7 +123,7 @@ class DiscountedFuturesModal extends Component {
 
 	render() {
 		const { modalStatus, showCTA, product, booking } = this.props;
-		const expiryDate = getVariantRelatedExpiryDate({
+		const expiryDate = getTourRelatedExpiryDate({
 			product,
 			booking,
 		});

@@ -8,9 +8,10 @@ import {
 } from 'Utils/paymentUtils';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
-import { PAYMENT_METHOD_ICONS } from 'Constants/constants';
+import { PAYMENT_METHOD_ICONS, TYPE_LABELS } from 'Constants/constants';
 import SelectionModal from 'Components/mobile/selectionModal';
 import AcceptedPaymentMethods from 'Components/common/acceptedPaymentMethods';
+import colors from 'Static/typography/colors';
 
 const PaymentMethodSelection = ({
 	selectedPaymentMethod,
@@ -28,9 +29,11 @@ const PaymentMethodSelection = ({
 			Icon,
 		}),
 	);
+
 	const customFields = paymentMethodsInfo.find(
 		({ paymentMethod }) => paymentMethod === selectedPaymentMethod,
 	)?.customFields;
+
 	let customFieldsSection;
 	if (customFields?.length > 0) {
 		customFieldsSection = customFields?.map(({ label, id, options }) => {
@@ -44,8 +47,12 @@ const PaymentMethodSelection = ({
 				selectionText: label,
 			}));
 			return (
-				<Container direction='col' tailwind='w-full mt-2' key={id}>
-					<Text size='2' color='davy-grey'>
+				<Container direction='col' tailwind='w-full mt-4' key={id}>
+					<Text
+						color={colors.GREY['44']}
+						typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
+						className='block'
+					>
 						{label}
 					</Text>
 					<ContainerItem tailwind='relative mt-2'>
@@ -66,9 +73,14 @@ const PaymentMethodSelection = ({
 			);
 		});
 	}
+
 	return (
 		<Container direction='col' tailwind='w-full mt-2'>
-			<Text size='2' color='davy-grey'>
+			<Text
+				color={colors.GREY['44']}
+				typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
+				className='block'
+			>
 				{strings.CHECKOUT_PAGE.SELECT_PAYMENT_OPTION}
 			</Text>
 			<ContainerItem tailwind='relative mt-2'>

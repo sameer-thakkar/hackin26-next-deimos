@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import { getDuration } from 'Utils/variantUtils';
+import { getDuration } from 'Utils/tourUtils';
 import { DurationIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 class DurationText extends React.PureComponent {

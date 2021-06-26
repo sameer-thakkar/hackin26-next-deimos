@@ -227,6 +227,25 @@ export const TimeIconSvg = props => {
 	);
 };
 
+export const HourGlassSvg = props => (
+	<svg viewBox='0 0 10 11' fill='none' {...props}>
+		<path
+			fillRule='evenodd'
+			clipRule='evenodd'
+			d='M1.12602 1C1.04375 1.31962 1 1.6547 1 2C1 4.20914 2.79086 6 5 6C7.20914 6 9 4.20914 9 2C9 1.6547 8.95625 1.31962 8.87398 1H7.82929C7.93985 1.31278 8 1.64936 8 2C8 3.65685 6.65685 5 5 5C3.34315 5 2 3.65685 2 2C2 1.64936 2.06015 1.31278 2.17071 1H1.12602Z'
+			fill='#444444'
+		/>
+		<path
+			fillRule='evenodd'
+			clipRule='evenodd'
+			d='M8.87398 10C8.95625 9.68038 9 9.3453 9 9C9 6.79086 7.20914 5 5 5C2.79086 5 1 6.79086 1 9C1 9.3453 1.04375 9.68038 1.12602 10L2.17071 10C2.06015 9.68722 2 9.35064 2 9C2 7.34315 3.34315 6 5 6C6.65685 6 8 7.34315 8 9C8 9.35064 7.93985 9.68722 7.82929 10L8.87398 10Z'
+			fill='#444444'
+		/>
+		<line y1='10.5' x2='10' y2='10.5' stroke='#444444' />
+		<line y1='0.5' x2='10' y2='0.5' stroke='#444444' />
+	</svg>
+);
+
 export const BoltIconSvg = props => {
 	return (
 		<svg viewBox='0 0 28 29' {...props}>
@@ -289,3 +308,58 @@ export const CancellationBadgeSvg = props => {
 		</svg>
 	);
 };
+
+export const PlusIcon = ({ disabled }) => (
+	<svg
+		width='32'
+		height='32'
+		viewBox='0 0 32 32'
+		fill='none'
+		xmlns='http://www.w3.org/2000/svg'
+	>
+		<circle
+			cx='16'
+			cy='16'
+			r='16'
+			fill={disabled ? '#F8F8F8' : '#FDE8EC'}
+		/>
+		<line
+			x1='16.5'
+			y1='23'
+			x2='16.5'
+			y2='8'
+			stroke={disabled ? '#BDBDBD' : '#EC1943'}
+		/>
+		<line
+			x1='24'
+			y1='15.5'
+			x2='9'
+			y2='15.5'
+			stroke={disabled ? '#BDBDBD' : '#EC1943'}
+		/>
+	</svg>
+);
+
+export const MinusIcon = ({ disabled }) => (
+	<svg
+		width='32'
+		height='32'
+		viewBox='0 0 32 32'
+		fill='none'
+		xmlns='http://www.w3.org/2000/svg'
+	>
+		<circle
+			cx='16'
+			cy='16'
+			r='16'
+			fill={disabled ? '#F8F8F8' : '#FDE8EC'}
+		/>
+		<line
+			x1='24'
+			y1='15.5'
+			x2='9'
+			y2='15.5'
+			stroke={disabled ? '#BDBDBD' : '#EC1943'}
+		/>
+	</svg>
+);

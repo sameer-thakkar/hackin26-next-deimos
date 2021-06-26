@@ -40,7 +40,7 @@ class CheckoutWrapper extends React.Component {
 		getOrderStatusConfirmation: PropTypes.func.isRequired,
 		isFetchingOrderStatusConfirmation: PropTypes.bool,
 		orderStatusConfirmation: PropTypes.object,
-		paymentGatewayCode: PropTypes.string,
+		paymentGateway: PropTypes.string,
 		onAddressChange: PropTypes.func.isRequired,
 	};
 

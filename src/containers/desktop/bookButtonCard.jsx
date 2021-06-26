@@ -22,7 +22,7 @@ import { computeDaysTillExperience, formatUsingMoment } from 'Utils/dateUtils';
 import Conditional from 'Components/common/conditional';
 import { CashbackBlock } from 'Components/common/cashbackBlock';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
-import { getTourCityCode } from 'Utils/productUtils';
+import { getTourCityCode, hasComboVariants } from 'Utils/productUtils';
 import { trackEvent } from 'Utils/analytics';
 import TourBasicPriceWrapper from 'Components/desktop/tourBasicPriceWrapper';
 
@@ -38,6 +38,7 @@ class BookButtonCardElements extends React.Component {
 		user: PropTypes.object,
 		cookies: PropTypes.object,
 		host: PropTypes.string.isRequired,
+		scrollToVariantSection: PropTypes.func,
 	};
 
 	state = {
@@ -135,7 +136,13 @@ class BookButtonCardElements extends React.Component {
 	dropdownArrowSolid = (<DropdownArrowSolidSvg className='dropdown-svg' />);
 
 	render() {
-		const { product, cookies, user, host } = this.props;
+		const {
+			product,
+			cookies,
+			user,
+			host,
+			scrollToVariantSection,
+		} = this.props;
 		const { isCalendarOpen } = this.state;
 		const { listingPrice, discountedFuturesListingPrice } = product;
 		const isInventoryAvailable = !!listingPrice;
@@ -158,7 +165,12 @@ class BookButtonCardElements extends React.Component {
 							{isInventoryAvailable ? (
 								<TourBasicPriceWrapper product={product} />
 							) : null}
-							<Conditional if={isInventoryAvailable}>
+							<Conditional
+								if={
+									isInventoryAvailable &&
+									!hasComboVariants(product)
+								}
+							>
 								{this.getDateSelector()}
 							</Conditional>
 							{isCalendarOpen
@@ -166,6 +178,7 @@ class BookButtonCardElements extends React.Component {
 								: null}
 							<ContentBookButton
 								openDateCalendar={this.onClickGetTickets}
+								scrollToVariantSection={scrollToVariantSection}
 							/>
 							<Conditional if={!discountedFuturesListingPrice}>
 								<BestPriceGuaranteed />

@@ -40,7 +40,7 @@ const ProductNav = styled.div`
 	}
 
 	h1 {
-		font-family: ${fonts.HALYARD_DISPLAY};
+		font-family: ${fonts.HALYARD.DISPLAY};
 		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 		font-size: 2.1rem;
 		letter-spacing: 0.04rem;

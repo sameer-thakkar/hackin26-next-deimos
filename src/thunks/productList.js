@@ -23,14 +23,13 @@ export const fetchProductList = ({
 	const currencyCode = getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currencyCode);
 	const langParam = getApiLanguageParameter(lang);
-	const discountedFuturesParams = '&include-discounted-futures=true';
 	const unavailableTours = '&include-unavailable=true';
 	const limitParam = params.indexOf('limit=') > -1 ? '' : `&limit=${limit}`;
 	const url = nextPageUrl
 		? `${getApiCDNBaseUrl({ state: getState() })}${nextPageUrl}`
 		: `${getApiCDNBaseUrl({
 				state: getState(),
-		  })}/api/v5/tour-group/list-by/city/${cityCode}?${params}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${discountedFuturesParams}${unavailableTours}`;
+		  })}/api/v6/tour-groups/list-by/city/${cityCode}?${params}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
 	if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
 
 	dispatch(requestProductList({ cityCode, params }));
@@ -69,15 +68,13 @@ export const fetchProductListByTag = ({
 	const currencyCode = getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currencyCode);
 	const langParam = getApiLanguageParameter(lang);
-	const discountedFuturesParams = '&include-discounted-futures=true';
 	const unavailableTours = '&include-unavailable=true';
 	const limitParam = params.indexOf('limit=') > -1 ? '' : `&limit=${limit}`;
 	const url = nextPageUrl
 		? `${getApiCDNBaseUrl({ state: getState() })}${nextPageUrl}`
 		: `${getApiCDNBaseUrl({
 				state: getState(),
-		  })}/api/v5/tour-group/list-by/tag/${tag}?${params}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${discountedFuturesParams}${unavailableTours}`;
-	if (!shouldFetch(getState(), url, 10)) return Promise.resolve();
+		  })}/api/v5/tour-group/list-by/tag/${tag}?${params}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
 
 	dispatch(requestProductList({ cityCode, params }));
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};

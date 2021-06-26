@@ -14,7 +14,7 @@ import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
 
 const ProductName = styled.h1`
-	font-family: ${fonts.HALYARD_DISPLAY};
+	font-family: ${fonts.HALYARD.DISPLAY};
 	font-size: 2.1rem;
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	letter-spacing: 0.08rem;

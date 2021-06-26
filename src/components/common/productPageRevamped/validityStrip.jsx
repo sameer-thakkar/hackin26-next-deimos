@@ -19,7 +19,7 @@ const StyledValidityStrip = styled.div`
 		}
 	}
 	span {
-		font-family: ${fonts.HALYARD_TEXT};
+		font-family: ${fonts.HALYARD.TEXT};
 		font-style: normal;
 		font-weight: normal;
 		font-size: 1.2rem;

@@ -34,6 +34,12 @@ function propsGetterWrapper(WrappedComponent) {
 			onTimeChange({ id, time });
 		};
 
+		onTourChange = ({ id, tourId }) =>
+			this.props.onTourChange({ id, tourId });
+
+		onVariantChange = ({ id, variantId }) =>
+			this.props.onVariantChange({ id, variantId });
+
 		onSlotChange = ({ time, tourId }) => {
 			const {
 				product: { id },
@@ -48,6 +54,8 @@ function propsGetterWrapper(WrappedComponent) {
 				{...this.props}
 				onDateChange={this.onDateChange}
 				onTimeChange={this.onTimeChange}
+				onTourChange={this.onTourChange}
+				onVariantChange={this.onVariantChange}
 				onSlotChange={this.onSlotChange}
 			/>
 		);

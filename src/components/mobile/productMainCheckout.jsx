@@ -5,10 +5,10 @@ import PropTypes from 'prop-types';
 import withCookies from 'HOC/withCookies';
 import BookingSummaryCard from './bookingSummaryCard';
 import {
-	getBreakup,
+	getBreakupObject,
 	getPricePayable,
-	getRetailPriceInUSD,
 	getPricePayableBreakup,
+	getRetailPriceInUSD,
 } from 'Utils/breakupUtils';
 import { validateBookingData } from 'Utils/bookingValidationUtils';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
@@ -25,7 +25,7 @@ import {
 } from 'Constants/constants';
 import enhanceWithThunkErrors from 'HOC/thunkErrorEnhancer';
 import ContextualErrorCard from './contextualErrorCard';
-import BookingUserDetails from './bookingUserDetails';
+import BookingUserDetails from './customFields';
 import Button from '../common/button';
 import WhyHeadoutStrip from './whyHeadoutStrip';
 import {
@@ -135,8 +135,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					paymentMethodsInfo[0]?.paymentMethod || PAYMENT_METHOD.CARD,
 			});
 		}
-		const breakup = getBreakup(booking);
-		const prevBreakup = getBreakup(prevProps.booking);
+		const breakup = getBreakupObject(booking);
+		const prevBreakup = getBreakupObject(prevProps.booking);
 		if (breakup !== prevBreakup) {
 			this.sendCheckoutStartedEvent();
 		}
@@ -148,9 +148,10 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			paymentMethod,
 			paymentMethodsInfo,
 			customPaymentFieldValues,
+			isCombo: this.isCombo,
 		});
 		if (breakup) {
-			if (breakup !== getBreakup(prevBooking)) {
+			if (breakup !== getBreakupObject(prevBooking)) {
 				sendVariableToDataLayer({
 					name: CUSTOM_DIMENSIONS_KEYS.CART_VALUE,
 					value: getRetailPriceInUSD(breakup),
@@ -215,7 +216,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			customPaymentFieldValues,
 		} = this.props;
 		const { paymentMethod } = this.state;
-		const breakup = getBreakup(booking);
+		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
 		const { maxNumber } = this.getProcessedData();
 		const bookingDataValidity = validateBookingData({
@@ -226,6 +227,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			maxNumber,
 			paymentMethodsInfo,
 			customPaymentFieldValues,
+			isCombo: this.isCombo,
 		});
 		if (bookingDataValidity.isValid) {
 			this.sendBookButtonClickedEvent();
@@ -316,15 +318,19 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			isErrorCardShown,
 			paymentMethod,
 			showBookButton,
+			forceValidate,
 		} = this.state;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
-		const breakup = getBreakup(booking);
+		const breakup = getBreakupObject(booking);
 		const priceProfile = getPriceProfile(pricing, booking);
-		const finalProfilePersons = priceProfile.get('persons');
+		const finalProfilePersons = priceProfile?.get('persons');
 		const { minAge, isTicketRequiredForMinAge } =
 			getMinAgeForTickets(id, finalProfilePersons) ?? {};
 
-		if (!selectedDate || !selectedTime || !selectedTourId) {
+		if (
+			!this.isCombo &&
+			(!selectedDate || !selectedTime || !selectedTourId)
+		) {
 			return <PageLoader />;
 		}
 		const pricePayableBreakup = getPricePayableBreakup(breakup);
@@ -332,10 +338,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		const { callToAction, onClickCallback } = this.getButtonAction();
 		const bookingStatus = this.getBookingStatus(booking);
 		const { cancellationPolicy } = product;
-		const selectedVariantCancellationPolicy =
-			cancellationPolicy && cancellationPolicy.get(`${selectedTourId}`)
-				? cancellationPolicy.get(`${selectedTourId}`)
-				: null;
+		const selectedTourCancellationPolicy =
+			cancellationPolicy?.get(`${selectedTourId}`) || null;
 
 		const experiencePolicyInfo = getExperiencePolicyInfo(
 			pricing,
@@ -378,8 +382,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			>
 				<div className='checkout-page-container'>
 					<CheckoutInformationalBanner
-						selectedVariantCancellationPolicy={
-							selectedVariantCancellationPolicy
+						selectedTourCancellationPolicy={
+							selectedTourCancellationPolicy
 						}
 						booking={booking}
 						type={getCheckoutInfoBannerType({ productTags })}
@@ -387,29 +391,37 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					<BookingSummaryCard
 						onPromoCodeApply={this.handlePromoCodeApply}
 						onPromoCodeInputChange={onPromoCodeInputChange}
+						isCombo={this.isCombo}
 					/>
-					<BookingUserDetails profileType={profileType} />
+					<BookingUserDetails
+						profileType={profileType}
+						isCombo={this.isCombo}
+						forceValidate={forceValidate}
+					/>
 					<Conditional if={pricePayable}>
 						{this.getPaymentSection()}
 					</Conditional>
-					<SelectionAndCheckoutFaqs
-						id={id}
-						checkoutPageData={{
-							cancellationPolicy:
-								detailedCancellationPolicy ?? null,
-							bookingFee:
-								pricePayableBreakup?.getIn([3, 'name']) ===
-									'Fees' &&
-								pricePayableBreakup?.getIn([3, 'value']) > 0,
-							minAge,
-							isTicketRequiredForMinAge,
-							isFixedDuration: !!experienceDuration,
-							experienceDuration,
-							isInfoRequiredForAllPax: isInfoRequiredForAllPax(
-								booking,
-							),
-						}}
-					/>
+					<Conditional if={!this.isCombo}>
+						<SelectionAndCheckoutFaqs
+							id={id}
+							checkoutPageData={{
+								cancellationPolicy:
+									detailedCancellationPolicy ?? null,
+								bookingFee:
+									pricePayableBreakup?.getIn([3, 'name']) ===
+										'Fees' &&
+									pricePayableBreakup?.getIn([3, 'value']) >
+										0,
+								minAge,
+								isTicketRequiredForMinAge,
+								isFixedDuration: !!experienceDuration,
+								experienceDuration,
+								isInfoRequiredForAllPax: isInfoRequiredForAllPax(
+									booking,
+								),
+							}}
+						/>
+					</Conditional>
 					<WhyHeadoutStrip placement='bookingFlow' host={host} />
 					<Conditional if={showBookButton}>
 						<div

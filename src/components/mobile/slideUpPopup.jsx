@@ -1,11 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import SelectScreenPopupHeader from './popupHeader';
-import Conditional from '../common/conditional';
-import InformationalBanner from '../common/informationalBanner';
-import { INFORMATION_BANNER_TYPE } from 'Constants/constants';
+import SelectScreenPopupHeader from 'Components/mobile/popupHeader';
 
-class SlideUpPopup extends React.PureComponent {
+class SlideUpPopup extends React.Component {
 	componentDidMount() {
 		this.toggleBodyOverflow(false);
 	}
@@ -35,13 +32,7 @@ class SlideUpPopup extends React.PureComponent {
 	};
 
 	render() {
-		const {
-			visible,
-			heading,
-			children,
-			isFullWidthSlider,
-			isSingleVariantDiscountedFuture,
-		} = this.props;
+		const { visible, heading, children, isFullWidthSlider } = this.props;
 		return (
 			<div
 				className={`slideup-popup-container ${
@@ -57,12 +48,6 @@ class SlideUpPopup extends React.PureComponent {
 						isFullWidthSlider ? 'full-width' : ''
 					}`}
 				>
-					<Conditional if={isSingleVariantDiscountedFuture}>
-						<InformationalBanner
-							type={INFORMATION_BANNER_TYPE.DISCOUNTED_FUTURES}
-							isSingleVariantDiscountedFuture={isFullWidthSlider}
-						/>
-					</Conditional>
 					<SelectScreenPopupHeader
 						onClose={this.closeClickEvent}
 						heading={heading}

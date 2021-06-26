@@ -11,7 +11,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-import { CHEVRON } from 'Assets/commonSvgs';
+import { Chevron } from 'Assets/commonSvgs';
 import RatingsStarsAndAverage from 'Components/common/productPageRevamped/ratingsStarsAndAverage';
 
 const Wrapper = styled.div`
@@ -46,7 +46,7 @@ const ShowMoreButton = styled.div`
 	cursor: pointer;
 
 	color: ${colors.BEACH};
-	font-family: ${fonts.HALYARD_DISPLAY};
+	font-family: ${fonts.HALYARD.DISPLAY};
 	letter-spacing: 0.06rem;
 	font-size: 1.8rem;
 
@@ -147,7 +147,7 @@ const ReviewSection = ({
 							{/* prevent accordion collapse on click */}
 							<ShowMoreButton onClick={e => e.stopPropagation()}>
 								<LSpan>{strings.RP_SHOW_ALL_REVIEWS}</LSpan>
-								<CHEVRON
+								<Chevron
 									orientation='right'
 									strokeColor={colors.BEACH}
 								/>
@@ -167,7 +167,7 @@ const ReviewSection = ({
 								),
 							)}
 						</LSpan>
-						<CHEVRON
+						<Chevron
 							orientation='right'
 							strokeColor={colors.BEACH}
 						/>

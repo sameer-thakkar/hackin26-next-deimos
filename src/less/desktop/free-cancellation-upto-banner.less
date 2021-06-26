@@ -6,14 +6,17 @@
 	justify-content: flex-start;
 	background-color: @light-green;
 	margin-bottom: 40px;
+
 	.expiry-date {
 		margin-top: 1.2em;
 	}
+
 	&.discounted-futures {
 		background-color: @faded-pale;
 		border-radius: 0.4em;
 		height: 4.8em;
 	}
+
 	&.discounted-futures-confirmation {
 		background-color: @light-primary-green;
 	}
@@ -26,20 +29,25 @@
 			stroke: @dark-green;
 		}
 	}
+
 	.content {
 		align-self: center;
 		margin-left: 12px;
 		color: @dark-green;
+		font-family: halyard-text, sans-serif;
 		font-size: 16px;
 		line-height: 16px;
 		font-weight: normal;
+
 		&.discounted-futures {
 			margin-left: 0;
 			color: @peach-orange;
 		}
+
 		&.discounted-futures-confirmation {
 			color: @dark-green;
 		}
+
 		&.text-decoration {
 			text-decoration: underline;
 			cursor: pointer;

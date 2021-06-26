@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { fromJS, List, Map } from 'immutable';
 import Router from 'next/router';
+import styled from 'styled-components';
 import { formatPrice } from 'Utils/gen';
 import SurveyModal from './surveyModal';
 import {
@@ -25,7 +26,7 @@ import {
 import {
 	getBillableCurrency,
 	getBillablePrice,
-	getBreakup,
+	getBreakupObject,
 	getCashbackAmount,
 	getDiscount,
 	getExtraChargesList,
@@ -48,6 +49,7 @@ import {
 	getAnalyticsFlowType,
 	getBookButtonText,
 	getFlowType,
+	isComboVariant,
 } from 'Utils/bookingFlowUtils';
 import {
 	BOOKING_FLOW_TYPE,
@@ -67,6 +69,20 @@ import {
 	computeDaysTillExperience,
 	experienceDateTimeToUTC,
 } from 'Utils/dateUtils';
+import { getFontDetailsByLabel } from '@headout/aer';
+import { TYPE_LABELS } from 'Constants/constants';
+import colors from 'Static/typography/colors';
+
+const SectionHeading = styled.div`
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+	color: ${colors.GREY['44']};
+`;
+
+const HeadingBlock = styled.div`
+	display: grid;
+	grid-row-gap: 0.4rem;
+	margin-bottom: 4rem;
+`;
 
 export class ProductMainCheckout extends React.Component {
 	static propTypes = {
@@ -96,7 +112,7 @@ export class ProductMainCheckout extends React.Component {
 		onContinueToPay: PropTypes.func,
 		onStageChange: PropTypes.func.isRequired,
 		bookingFlowStage: PropTypes.number,
-		paymentGatewayCode: PropTypes.string,
+		paymentGateway: PropTypes.string,
 		paymentGatewayType: PropTypes.string,
 		paymentGatewayKey: PropTypes.string,
 		paymentMethodsInfo: PropTypes.array,
@@ -105,7 +121,6 @@ export class ProductMainCheckout extends React.Component {
 		fetchUserDetails: PropTypes.func.isRequired,
 		onFetchBreakup: PropTypes.func,
 		onFetchSeatmapBreakup: PropTypes.func,
-		isApplePayAvailable: PropTypes.bool, // only required on mobile web
 		cookies: PropTypes.object.isRequired,
 		params: PropTypes.object,
 		host: PropTypes.string.isRequired,
@@ -126,10 +141,16 @@ export class ProductMainCheckout extends React.Component {
 	};
 
 	componentDidMount() {
-		const { pricing, paymentMethodsInfo, geolocationCurrency } = this.props;
+		const {
+			pricing,
+			paymentMethodsInfo,
+			geolocationCurrency,
+			booking: { selectedVariantId },
+		} = this.props;
 		const { paymentMethod } = this.state;
 		let isEUCountry = false;
 		this.flowType = getFlowType(pricing);
+		this.isCombo = isComboVariant(pricing, selectedVariantId);
 		const analyticsFlowType = getAnalyticsFlowType(pricing);
 		trackPageView({
 			pageType: PAGE_TYPE.CHECKOUT,
@@ -246,7 +267,7 @@ export class ProductMainCheckout extends React.Component {
 			availableSeatsMap,
 			cookies,
 		} = this.props;
-		const breakup = getBreakup(booking);
+		const breakup = getBreakupObject(booking);
 		const {
 			name,
 			averageRating: avgRating,
@@ -371,12 +392,6 @@ export class ProductMainCheckout extends React.Component {
 		};
 	};
 
-	getProductImage() {
-		const { product } = this.props;
-		const imageUrl = getPrimaryImageUrl(product);
-		return getImgixImageUrlFixed(imageUrl, 400, 300, 30);
-	}
-
 	getCheckoutSurveyModal() {
 		return (
 			<SurveyModal
@@ -414,9 +429,11 @@ export class ProductMainCheckout extends React.Component {
 		const { forceValidate, paymentMethod, userSubscribed } = this.state;
 		return (
 			<div className='payment-section-wrapper'>
-				<LP id='payment-details-title' className='sub-title'>
-					{strings.PMPCMN_ENTER_PAYMENT_DETAILS}
-				</LP>
+				<HeadingBlock>
+					<SectionHeading id='payment-details-title'>
+						{strings.PMPCMN_ENTER_PAYMENT_DETAILS}
+					</SectionHeading>
+				</HeadingBlock>
 				<Conditional if={paymentMethodsInfo?.length > 1}>
 					<PaymentMethodSelection
 						selectedPaymentMethod={paymentMethod}
@@ -434,7 +451,7 @@ export class ProductMainCheckout extends React.Component {
 					/>
 				</Conditional>
 				<Conditional if={paymentMethod === PAYMENT_METHOD.CARD}>
-					<BookingPaymentDetails />
+					<BookingPaymentDetails forceValidate={forceValidate} />
 				</Conditional>
 				<div className='booking-payment-trust-wrapper'>
 					<TrustElementSvg className='trust-element-svg' />
@@ -477,7 +494,7 @@ export class ProductMainCheckout extends React.Component {
 		const { booking, pricing, citiesMap, product } = this.props;
 		const { profileType } = this.getProcessedData();
 		const { id, selectedDate, selectedTime } = booking;
-		const cartValue = getRetailPriceInUSD(getBreakup(booking));
+		const cartValue = getRetailPriceInUSD(getBreakupObject(booking));
 		const timeZone = citiesMap.getIn([
 			getTourCityCode(product),
 			'timeZone',
@@ -505,7 +522,7 @@ export class ProductMainCheckout extends React.Component {
 			booking,
 			paymentCard,
 			user,
-			paymentGatewayCode,
+			paymentGateway,
 			paymentGatewayType,
 			paymentGatewayKey,
 			makeSeatmapBooking,
@@ -524,7 +541,7 @@ export class ProductMainCheckout extends React.Component {
 				paymentCard,
 				customerEmail: getCustomerEmail(user, booking),
 				comment: this.comment,
-				paymentGatewayCode,
+				paymentGateway,
 				paymentGatewayType,
 				paymentGatewayKey,
 				paymentMethod,
@@ -546,7 +563,7 @@ export class ProductMainCheckout extends React.Component {
 			booking,
 			paymentCard,
 			user,
-			paymentGatewayCode,
+			paymentGateway,
 			paymentGatewayType,
 			paymentGatewayKey,
 			makeBooking,
@@ -565,7 +582,7 @@ export class ProductMainCheckout extends React.Component {
 				paymentCard,
 				customerEmail: getCustomerEmail(user, booking),
 				comment: this.comment,
-				paymentGatewayCode,
+				paymentGateway,
 				paymentGatewayType,
 				paymentGatewayKey,
 				paymentMethod,

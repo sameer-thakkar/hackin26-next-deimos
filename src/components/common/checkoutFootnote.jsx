@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
 import { strings } from 'Constants/strings';
 import Conditional from './conditional';
 import Checkbox from './checkbox';
@@ -10,6 +11,12 @@ import { getDomainConfig } from 'Utils/stateUtils';
 import { connect } from 'react-redux';
 import { showSubscriptionSectionOnBookingSummary } from 'Utils/checkoutScreenUtils';
 import { CREDITS_TERMS_AND_CONDITIONS_LINK } from 'Constants/constants';
+import { ContainerItem } from '@headout/aer';
+import colors from 'Static/typography/colors';
+
+const Separator = styled.hr`
+	border-color: ${colors.GREY.E2};
+`;
 
 const CheckoutFootnote = ({
 	host,
@@ -22,6 +29,7 @@ const CheckoutFootnote = ({
 	isGiftCreditProduct,
 	isSelfCreditProduct,
 	bookButtonText,
+	isBookingCard = false,
 }) => (
 	<>
 		<Conditional
@@ -30,7 +38,7 @@ const CheckoutFootnote = ({
 				(showUserSubscriptionCheckbox || showTermsSection)
 			}
 		>
-			<hr className='border-chalk mt-4' />
+			<Separator className={isBookingCard ? 'mt-2.5' : 'mt-4 mb-1'} />
 		</Conditional>
 		<Conditional
 			if={
@@ -48,14 +56,16 @@ const CheckoutFootnote = ({
 			/>
 		</Conditional>
 		<Conditional if={showTermsSection}>
-			<TermsSection
-				host={host}
-				productTags={productTags}
-				isGiftCreditProduct={isGiftCreditProduct}
-				isSelfCreditProduct={isSelfCreditProduct}
-				headoutCreditsTermsLink={CREDITS_TERMS_AND_CONDITIONS_LINK}
-				bookButtonText={bookButtonText}
-			/>
+			<ContainerItem tailwind='mt-1.5'>
+				<TermsSection
+					host={host}
+					productTags={productTags}
+					isGiftCreditProduct={isGiftCreditProduct}
+					isSelfCreditProduct={isSelfCreditProduct}
+					headoutCreditsTermsLink={CREDITS_TERMS_AND_CONDITIONS_LINK}
+					bookButtonText={bookButtonText}
+				/>
+			</ContainerItem>
 		</Conditional>
 	</>
 );

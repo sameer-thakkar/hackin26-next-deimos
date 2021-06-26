@@ -4,15 +4,16 @@ import LSpan from './localizedTags/localizedSpan';
 import LeftRightContent from '../mobile/leftRightContent';
 import { strings } from 'Constants/strings';
 import { formatPrice } from 'Utils/gen';
+import PlatformUtils from 'Utils/platformUtils';
 
-const PriceInfo = ({ isSingleVariant, priceTag, showFrom }) => {
-	if (!priceTag) {
-		return null;
-	}
+const PriceInfo = ({ hasSingleTour, priceTag, showFrom }) => {
+	if (!priceTag) return null;
+
 	const { price, originalPrice, discountInPercent, currency } = priceTag;
+
 	return (
 		<div className='from-price-wrapper'>
-			{!isSingleVariant && showFrom ? (
+			{!hasSingleTour && showFrom ? (
 				<div className='from-text'>
 					<LSpan>{strings.CMN_FROM}</LSpan>
 				</div>
@@ -35,10 +36,15 @@ const PriceInfo = ({ isSingleVariant, priceTag, showFrom }) => {
 			{discountInPercent && discountInPercent > 0 ? (
 				<div>
 					<LSpan className='discount'>
-						{strings.formatString(
-							strings.VPPI_DISCOUNT,
-							discountInPercent.toFixed(),
-						)}
+						{PlatformUtils.isDesktop()
+							? strings.formatString(
+									strings.VPPI_DISCOUNT,
+									discountInPercent.toFixed(),
+							  )
+							: strings.formatString(
+									strings.SAVE_PERCENT,
+									discountInPercent.toFixed(),
+							  )}
 					</LSpan>
 				</div>
 			) : null}
@@ -48,7 +54,7 @@ const PriceInfo = ({ isSingleVariant, priceTag, showFrom }) => {
 
 PriceInfo.propTypes = {
 	priceTag: PropTypes.object.isRequired,
-	isSingleVariant: PropTypes.bool,
+	hasSingleTour: PropTypes.bool,
 	showFrom: PropTypes.bool,
 };
 

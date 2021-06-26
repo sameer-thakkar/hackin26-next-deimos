@@ -34,7 +34,7 @@ const Title = styled.div`
 	.why-headout-title {
 		font-size: 1.8em;
 		color: ${colors.GREY['44']};
-		font-family: ${fonts.HALYARD_DISPLAY};
+		font-family: ${fonts.HALYARD.DISPLAY};
 		font-weight: 500;
 		line-height: 1.3em;
 		margin-left: 0.5em;
@@ -66,7 +66,7 @@ const Content = styled.div`
 	.pitch-content-heading {
 		font-size: 1.4em;
 		color: ${colors.GREY['66']};
-		font-family: ${fonts.HALYARD_TEXT};
+		font-family: ${fonts.HALYARD.TEXT};
 		line-height: 1.5em;
 	}
 `;

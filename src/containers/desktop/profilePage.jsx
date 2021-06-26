@@ -36,7 +36,7 @@ import BookingsPage from './bookingsPage';
 import VerticalProductCards from 'Components/desktop/verticalProductCards';
 import ResetPassword from 'Components/desktop/resetPassword';
 import WishlistModal from 'Components/desktop/wishlistModal';
-import AffiliatesPreferences from 'Components/desktop/AffiliatesPreferences';
+import AffiliatesPreferences from 'Components/common/affiliatesPreferences';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import ProfilePageSvg from 'Static/svg/profile-page.svg';
@@ -45,7 +45,6 @@ import CreditsSection from 'Components/common/creditsSection';
 import Conditional from 'Components/common/conditional';
 import { formatPrice } from 'Utils/gen';
 import PageLoader from 'Components/common/pageLoader';
-import { fetchOrderStatus } from 'Thunks/order';
 
 class ProfilePageElements extends React.Component {
 	static propTypes = {
@@ -387,7 +386,7 @@ class ProfilePageElements extends React.Component {
 			params: { profileTypePage, lang },
 			location,
 		} = this.props;
-		const { query, asPath } = location;
+		const { query } = location;
 		const validTab =
 			profileTypePage &&
 			Object.values(PROFILE_PAGE_TAB).includes(profileTypePage)
@@ -460,7 +459,6 @@ const mapDispatchToProps = dispatch => ({
 	onMountDispatch({ cityCode, cookies }) {
 		dispatch(changePage(PAGE_TYPE.ACCOUNT));
 		dispatch(fetchUserDetails({ cookies }));
-		dispatch(fetchOrderStatus());
 		dispatch(fetchCurrencies());
 		if (cityCode) {
 			dispatch(

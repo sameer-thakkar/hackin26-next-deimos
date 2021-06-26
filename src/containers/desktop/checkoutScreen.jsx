@@ -1,22 +1,30 @@
 import React from 'react';
+import styled from 'styled-components';
 import withCookies from 'HOC/withCookies';
 import { withRouter } from 'next/router';
 import exitIntentDetector from 'ouibounce';
+import {
+	Container,
+	ContainerItem,
+	Icon,
+	TextBlock as Text,
+} from '@headout/aer';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
-import CheckoutHeader from './headerBookingFlow';
+import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
+import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import {
 	BOOKING_FLOW_TYPE,
 	BOOKING_STATUS,
-	COOKIE,
 	CUSTOM_DIMENSIONS_KEYS,
 	PAYMENT_METHOD,
 	PROFILE_TYPE,
+	TYPE_LABELS,
 } from 'Constants/constants';
 import { identifyGuestUser, sendVariableToDataLayer } from 'Utils/analytics';
 import { getSelectedInventory, isOnRequest } from 'Utils/bookingUtils';
 import { validateBookingData } from 'Utils/bookingValidationUtils';
 import {
-	getBreakup,
+	getBreakupObject,
 	getPricePayable,
 	getPricePayableBreakup,
 	getRetailPriceInUSD,
@@ -37,14 +45,8 @@ import CustomFieldsContainer from 'Components/desktop/customFields';
 import PageLoader from 'Components/common/pageLoader';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import {
-	Container,
-	ContainerItem,
-	Icon,
-	TextBlock as Text,
-} from '@headout/aer';
 import Lightning from 'Static/svg/desktop/lightning.svg';
-import BookingCardCheckout from './bookingCardCheckout';
+import BookingCardCheckout from 'Containers/desktop/bookingCardCheckout';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
 import CheckoutFootnote from 'Components/common/checkoutFootnote';
@@ -58,12 +60,20 @@ import {
 import PaymentMethodSelection from 'Components/desktop/paymentMethodSelection';
 import {
 	getBookButtonText,
-	getExperiencePolicyInfo,
 	getExperienceDurationInHrs,
-	isInfoRequiredForAllPax,
+	getExperiencePolicyInfo,
 	getMinAgeForTickets,
+	isComboVariant,
+	isInfoRequiredForAllPax,
 } from 'Utils/bookingFlowUtils';
 import SelectionAndCheckoutFaqs from 'Components/common/selectionAndCheckoutFaqs';
+import LP from 'Components/common/localizedTags/localizedParagraph';
+import { HelpBlackSvg } from 'Assets/svg/desktop/checkoutPage';
+import colors from 'Static/typography/colors';
+
+const Separator = styled.hr`
+	border-color: ${colors.GREY.E2};
+`;
 
 class CheckoutScreen extends ProductMainCheckoutBase {
 	onBookNowClick = () => {
@@ -79,7 +89,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			paymentMethodsInfo,
 			customPaymentFieldValues,
 		} = this.props;
-		const breakup = getBreakup(booking);
+		const breakup = getBreakupObject(booking);
 		const finalPrice = getPricePayable(breakup);
 		const { maxNumber } = this.getProcessedData();
 		const bookingDataValidity = validateBookingData({
@@ -90,6 +100,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			paymentMethod,
 			paymentMethodsInfo,
 			customPaymentFieldValues,
+			isCombo: this.isCombo,
 		});
 		const isSeatmap = this.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 		if (bookingDataValidity.isValid) {
@@ -128,6 +139,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		}
 		exitIntentDetector(false, getOnMouseExitBehaviourConfig(this));
 	}
+
 	componentDidUpdate(prevProps) {
 		const {
 			booking,
@@ -138,7 +150,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const { checkoutStarted, paymentMethod } = this.state;
 		const { selectionMap, groupSize, id } = booking;
 		const { booking: prevBooking } = prevProps;
-		const breakup = getBreakup(booking);
+		const breakup = getBreakupObject(booking);
 		if (!paymentMethod && paymentMethodsInfo) {
 			this.setState({
 				paymentMethod:
@@ -146,7 +158,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			});
 		}
 		if (breakup) {
-			if (breakup !== getBreakup(prevBooking)) {
+			if (breakup !== getBreakupObject(prevBooking)) {
 				sendVariableToDataLayer({
 					name: CUSTOM_DIMENSIONS_KEYS.CART_VALUE,
 					value: getRetailPriceInUSD(breakup),
@@ -260,11 +272,17 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		);
 	}
 
+	isCombo = isComboVariant(
+		this.props.pricing,
+		this.props.booking?.get('selectedVariantId'),
+	);
+
 	getPeopleSectionSection({
 		profileType,
 		personSelectionProps,
 		groupSelectionProps,
 	}) {
+		if (this.isCombo) return null;
 		if (profileType === PROFILE_TYPE.PER_PERSON) {
 			return (
 				<PersonSelection
@@ -315,30 +333,31 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		);
 	};
 
-	renderUserCountSelection = childrenProps => (
-		<Conditional
-			if={showPaxSelectionElement({
-				flowType: this.flowType,
-				productTags: this.props.productTags,
-			})}
-		>
-			<Text
-				size='3'
-				family='heading'
-				weight='bold'
-				tailwind='leading-none'
+	renderUserCountSelection = childrenProps => {
+		const { productTags } = this.props;
+		return (
+			<Conditional
+				if={
+					showPaxSelectionElement({
+						flowType: this.flowType,
+						productTags,
+					}) && !this.isCombo
+				}
 			>
-				<LSpan style={{ lineHeight: 1 }}>
-					{' '}
-					{strings.PMPCMN_GUESTS}
-				</LSpan>
-			</Text>
-			<Container tailwind='mt-1'>{this.renderSeatsInfo()}</Container>
-			<Container tailwind='mt-4'>
-				{this.getPeopleSectionSection(childrenProps)}
-			</Container>
-		</Conditional>
-	);
+				<Text
+					color={colors.GREY['44']}
+					typeSetLabel={TYPE_LABELS.HEADING_LARGE}
+					className='block'
+				>
+					{strings.GUESTS}
+				</Text>
+				<Container tailwind='mt-1'>{this.renderSeatsInfo()}</Container>
+				<Container tailwind='mt-4'>
+					{this.getPeopleSectionSection(childrenProps)}
+				</Container>
+			</Conditional>
+		);
+	};
 
 	renderSecurePaymentInfo = () => {
 		const { forceValidate, paymentMethodsInfo } = this.state;
@@ -381,36 +400,34 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		} = childrenProps;
 		const { profileType } = this.getProcessedData();
 		const isNotSeatmap = this.flowType !== BOOKING_FLOW_TYPE.SEATMAP;
-		const showPaxSelectionElem = showPaxSelectionElement({
-			flowType: this.flowType,
-			productTags,
-		});
+		const showPaxSelectionElem =
+			showPaxSelectionElement({
+				flowType: this.flowType,
+				productTags,
+			}) && !this.isCombo;
 		return (
 			<>
 				<Text
-					size='3'
-					family='heading'
-					weight='bold'
 					tailwind={
-						isNotSeatmap && showPaxSelectionElem
-							? 'mt-6 leading-none'
-							: 'leading-none'
+						isNotSeatmap && showPaxSelectionElem ? 'mt-6' : ''
 					}
+					className='block'
+					color={colors.GREY['44']}
+					typeSetLabel={TYPE_LABELS.HEADING_LARGE}
 				>
-					<LSpan style={{ lineHeight: 1 }}>
-						{isGiftCreditProduct
-							? strings.GIFT_CREDIT_SECTION.USER_DETAILS.HEADING
-							: strings.PMPCMN_ENTER_DETAILS}
-					</LSpan>
+					{isGiftCreditProduct
+						? strings.GIFT_CREDIT_SECTION.USER_DETAILS.HEADING
+						: strings.PMPCMN_ENTER_DETAILS}
 				</Text>
 				<Conditional if={showUserDetailsSubtextElement(productTags)}>
-					<Text size='2' tailwind='mt-1' color='grey'>
-						<LSpan>
-							{isGiftCreditProduct
-								? strings.GIFT_CREDIT_SECTION.USER_DETAILS
-										.SUB_TEXT
-								: strings.PMPCMN_BOOK_TEXT}
-						</LSpan>
+					<Text
+						className='mt-1 block'
+						color={colors.GREY['44']}
+						typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
+					>
+						{isGiftCreditProduct
+							? strings.GIFT_CREDIT_SECTION.USER_DETAILS.SUB_TEXT
+							: strings.PMPCMN_BOOK_TEXT}
 					</Text>
 				</Conditional>
 				<CustomFieldsContainer
@@ -424,6 +441,14 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		);
 	};
 
+	helpIcon = (
+		<Container align='center'>
+			<ContainerItem tailwind='ml-1'>
+				<HelpBlackSvg className='cursor-pointer w-2 h-2' />
+			</ContainerItem>
+		</Container>
+	);
+
 	renderPaymentSection = () => {
 		const {
 			paymentMethodsInfo,
@@ -435,7 +460,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			pricePayableAsString,
 			pricePayable,
 			billablePriceAsString,
-			billableCurrency: { localSymbol },
+			billableCurrency,
+			currency: displayCurrency,
 		} = this.getProcessedData();
 		const showcaseOnlyCurrency =
 			billablePriceAsString === pricePayableAsString;
@@ -443,12 +469,15 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			<>
 				<Conditional if={pricePayable > 0}>
 					<Text
-						size='3'
-						family='heading'
-						weight='bold'
-						tailwind='mt-8'
+						tailwind='mt-6'
+						typeSetLabel={TYPE_LABELS.HEADING_LARGE}
+						color={colors.GREY['44']}
+						className='block'
 					>
-						<LSpan> {strings.PMPCMN_ENTER_PAYMENT_DETAILS}</LSpan>
+						<LSpan className='block'>
+							{' '}
+							{strings.PMPCMN_ENTER_PAYMENT_DETAILS}
+						</LSpan>
 					</Text>
 					<Conditional if={paymentMethodsInfo?.length > 1}>
 						<PaymentMethodSelection
@@ -471,21 +500,69 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				</Conditional>
 
 				<hr className='border-chalk mt-5' />
-				<Container>
-					<Text size='2' weight={'bold'} tailwind='mt-4'>
+				<Container tailwind='mt-4'>
+					<Text
+						typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
+						className='block'
+						color={colors.GREY['44']}
+					>
 						{strings.CP_TOTAL_PAYABLE}:
 					</Text>
 
-					<Text size='2' tailwind='mt-4'>
+					<Text
+						typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
+						className='block'
+						color={colors.GREY['44']}
+					>
 						&nbsp;{pricePayableAsString}
 					</Text>
 				</Container>
 
 				{!showcaseOnlyCurrency ? (
-					<Text size='2' weight='bold' tailwind='mt-2'>
-						{strings.CP_TOTAL_PAYABLE} (in {localSymbol.trim()}):{' '}
-						{billablePriceAsString}
-					</Text>
+					<Container tailwind='mt-2 items-center'>
+						<ContainerItem>
+							<Text
+								size='2'
+								typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
+								color={colors.GREY['44']}
+								className='block'
+							>
+								{strings.formatString(
+									strings.CP_YOU_PAY,
+									billablePriceAsString,
+								)}
+							</Text>
+						</ContainerItem>
+						<ContainerItem>
+							<BreakupItemTooltip
+								tooltipHTML={
+									<LP className='block'>
+										{billableCurrency
+											? strings.formatString(
+													strings.CP_BILLABLE
+														.DESCRIPTION,
+													<b>
+														{displayCurrency.get(
+															'code',
+														)}
+													</b>,
+													<b>
+														{billableCurrency.get(
+															'code',
+														)}
+													</b>,
+											  )
+											: null}
+									</LP>
+								}
+								disableToolTipIcon={false}
+								triggerCondition='click'
+								tooltipType='billable currency'
+							>
+								{this.helpIcon}
+							</BreakupItemTooltip>
+						</ContainerItem>
+					</Container>
 				) : null}
 			</>
 		);
@@ -540,7 +617,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	};
 
 	renderBookButton = () => (
-		<Container tailwind='w-full mb-10'>
+		<Container tailwind='w-full mt-4 mb-10'>
 			<ContainerItem width='1/2' tailwind='pr-1.5'>
 				<CheckoutBookButton
 					className='product-checkout-button'
@@ -564,6 +641,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			{this.renderPaymentSection()}
 			{this.renderFootnote(childrenProps)}
 			{this.renderBookButton()}
+			<Conditional if={!this.isCombo}>
+				<Separator />
+			</Conditional>
 		</>
 	);
 
@@ -598,18 +678,18 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			isSelfCreditProduct,
 			id,
 			productTags,
-			isSingleVariantDiscountedFuture,
+			isSingleTourDiscountedFuture,
 			paymentMethodsInfo,
 		} = this.props;
-		const breakup = getBreakup(booking);
+		const { selectedTourId } = booking;
+		const breakup = getBreakupObject(booking);
 		if (!breakup) {
 			return <PageLoader />;
 		}
 		const pricePayableBreakup = getPricePayableBreakup(breakup);
 		const { paymentMethod, userSubscribed } = this.state;
-		const { selectedTourId } = booking;
 		const { cancellationPolicy } = product;
-		const selectedVariantCancellationPolicy =
+		const selectedTourCancellationPolicy =
 			cancellationPolicy && cancellationPolicy.get(`${selectedTourId}`)
 				? cancellationPolicy.get(`${selectedTourId}`)
 				: null;
@@ -656,13 +736,11 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		);
 		return (
 			<>
-				<CheckoutHeader
+				<BookingFlowHeader
 					productTags={productTags}
 					isSelfCreditProduct={isSelfCreditProduct}
 					isGiftCreditProduct={isGiftCreditProduct}
-					isSingleVariantDiscountedFuture={
-						isSingleVariantDiscountedFuture
-					}
+					isSingleTourDiscountedFuture={isSingleTourDiscountedFuture}
 				/>
 
 				<div className='product-booking-wrapper'>
@@ -676,8 +754,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						<ContainerItem width='2/3'>
 							<Container direction='col' tailwind='w-full'>
 								<CheckoutInformationalBanner
-									selectedVariantCancellationPolicy={
-										selectedVariantCancellationPolicy
+									selectedTourCancellationPolicy={
+										selectedTourCancellationPolicy
 									}
 									type={getCheckoutInfoBannerType({
 										productTags,
@@ -690,7 +768,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 						<ContainerItem
 							width='1/3'
-							tailwind='ml-3 items-start'
+							tailwind='ml-3 items-start mb-8'
 							style={{ maxWidth: 360 }}
 						>
 							<BookingCardCheckout
@@ -702,31 +780,35 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								bookButtonLockStatus={this.getBookButtonLockStatus()}
 								checkboxState={userSubscribed}
 								onCheckboxToggle={this.onCheckboxToggle}
-								isSingleVariantDiscountedFuture={
-									isSingleVariantDiscountedFuture
+								isSingleTourDiscountedFuture={
+									isSingleTourDiscountedFuture
 								}
 								bookButtonText={bookButtonText}
 							/>
 						</ContainerItem>
 					</Container>
-					<SelectionAndCheckoutFaqs
-						id={id}
-						checkoutPageData={{
-							cancellationPolicy:
-								detailedCancellationPolicy ?? null,
-							bookingFee:
-								pricePayableBreakup?.getIn([3, 'name']) ===
-									'Fees' &&
-								pricePayableBreakup?.getIn([3, 'value']) > 0,
-							minAge,
-							isTicketRequiredForMinAge,
-							isFixedDuration: !!experienceDuration,
-							experienceDuration,
-							isInfoRequiredForAllPax: isInfoRequiredForAllPax(
-								booking,
-							),
-						}}
-					/>
+					<Conditional if={!this.isCombo}>
+						<SelectionAndCheckoutFaqs
+							id={id}
+							checkoutPageData={{
+								cancellationPolicy:
+									detailedCancellationPolicy ?? null,
+								bookingFee:
+									pricePayableBreakup?.getIn([3, 'name']) ===
+										'Fees' &&
+									pricePayableBreakup?.getIn([3, 'value']) >
+										0,
+								minAge,
+								isTicketRequiredForMinAge,
+								isFixedDuration: !!experienceDuration,
+								experienceDuration,
+								isInfoRequiredForAllPax: isInfoRequiredForAllPax(
+									booking,
+								),
+							}}
+							noSeparator
+						/>
+					</Conditional>
 
 					<ImageModal {...getExitIntentPopupProps(this)} />
 				</div>

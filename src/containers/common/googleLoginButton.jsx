@@ -8,12 +8,13 @@ import { notify } from 'Components/common/notify';
 import { strings } from 'Constants/strings';
 import { trackEvent } from 'Utils/analytics';
 import { LOGIN_EVENT, LOGIN_TYPE } from 'Constants/constants';
-import { getHost, showGoogleLoginButton } from 'Utils/stateUtils';
+import { getHost, getUser, showGoogleLoginButton } from 'Utils/stateUtils';
 import Conditional from 'Components/common/conditional';
 import GoogleAuth from 'Components/common/googleAuth';
 import embedScript from 'Components/common/embedScript';
 import { getGoogleAppClientId } from 'Utils/keyUtils';
 import { GoogleIconSvg } from 'Assets/svg/signIn';
+import { error as logError } from 'Utils/logUtils';
 
 class GoogleLoginButtonElements extends React.Component {
 	static propTypes = {
@@ -23,6 +24,7 @@ class GoogleLoginButtonElements extends React.Component {
 		onFetchUserDetails: PropTypes.func,
 		onClick: PropTypes.func,
 		cookies: PropTypes.object,
+		user: PropTypes.object,
 		showGoogleLogin: PropTypes.bool.isRequired,
 	};
 
@@ -32,11 +34,17 @@ class GoogleLoginButtonElements extends React.Component {
 	};
 
 	componentDidMount() {
-		const { onFetchUserDetails, cookies, showGoogleLogin } = this.props;
-		onFetchUserDetails({ cookies });
-		if (!showGoogleLogin) {
-			return;
-		}
+		const {
+			onFetchUserDetails,
+			cookies,
+			showGoogleLogin,
+			user,
+		} = this.props;
+
+		if (!user) onFetchUserDetails({ cookies });
+
+		if (!showGoogleLogin) return;
+
 		if (!window || !window.gapi) {
 			embedScript({
 				id: 'googleMerchantSurveyLib',
@@ -119,7 +127,7 @@ class GoogleLoginButtonElements extends React.Component {
 	handleFailure = error => {
 		this.setState({ isProcessing: false });
 		if (error) {
-			error(error);
+			logError(error);
 			notify.showNetworkError(error);
 		}
 		trackEvent({
@@ -149,6 +157,7 @@ class GoogleLoginButtonElements extends React.Component {
 }
 
 const mapStateToProps = state => ({
+	user: getUser(state),
 	host: getHost(state),
 	showGoogleLogin: showGoogleLoginButton(state),
 });

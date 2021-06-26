@@ -8,7 +8,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 /* Utils */
 import { getDateAfterXDays } from 'Utils/dateUtils';
-import { getVariantRelatedExpiryDate } from 'Utils/productUtils';
+import { getTourRelatedExpiryDate } from 'Utils/productUtils';
 import { ConfettiMobileSvg } from 'Assets/svg/productPage';
 
 const FuturesBookingCard = ({
@@ -18,7 +18,7 @@ const FuturesBookingCard = ({
 }) => {
 	const { discountedFuturesListingPrice } = product;
 	const { bestDiscount } = discountedFuturesListingPrice;
-	const expiryDate = getVariantRelatedExpiryDate({
+	const expiryDate = getTourRelatedExpiryDate({
 		product,
 		booking,
 	});

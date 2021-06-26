@@ -42,7 +42,7 @@ const ListingPrice = styled.div`
 `;
 
 const FinalPriceText = styled.div`
-	font-family: ${fonts.HALYARD_DISPLAY};
+	font-family: ${fonts.HALYARD.DISPLAY};
 	font-size: 2.4rem;
 	font-weight: 500;
 	color: ${colors.GREY['44']};

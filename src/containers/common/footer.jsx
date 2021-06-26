@@ -14,7 +14,6 @@ import {
 	HUB_LINK,
 	JOIN_HEADOUT_LINK,
 	POWERED_BY_HEADOUT,
-	SP_SUPPORT_LINK,
 	TOP_PERFORMING_CITIES,
 } from 'Constants/constants';
 import {
@@ -59,19 +58,17 @@ const FooterElements = props => {
 
 	const shouldHideFooter = () => {
 		const { host, showFooter } = props;
-		const isProfilePage = doesCurrentRouteIncludeString(
-			'profile',
-			location,
-		);
+		const isMobile = !PlatformUtils.isDesktop();
+		const isMobileProfilePage =
+			isMobile && doesCurrentRouteIncludeString('profile', location);
 		const isMobileBookingPage =
-			!PlatformUtils.isDesktop() &&
-			doesCurrentRouteIncludeString('/book/', location);
+			isMobile && doesCurrentRouteIncludeString('/book/', location);
+		const isTourSelectionPage =
+			doesCurrentRouteIncludeString('svg-tours', location) ||
+			doesCurrentRouteIncludeString('seatmap-tours', location);
 		const isMobileSearchPage =
 			!PlatformUtils.isDesktop() &&
 			doesCurrentRouteIncludeString('/search/', location);
-		const isVariantPage =
-			doesCurrentRouteIncludeString('svg-variant', location) ||
-			doesCurrentRouteIncludeString('seatmap-variant', location);
 		const isInWebviewMode =
 			getSourceFromUrl(location) === 'ios_app' ||
 			getSourceFromUrl(location) === 'android_app';
@@ -88,8 +85,8 @@ const FooterElements = props => {
 			!showFooter ||
 			host.startsWith('book.') ||
 			isMobileBookingPage ||
-			isProfilePage ||
-			isVariantPage ||
+			isMobileProfilePage ||
+			isTourSelectionPage ||
 			isInWebviewMode ||
 			isSupplyPartnerPage ||
 			isBiLinkGeneratorPage ||

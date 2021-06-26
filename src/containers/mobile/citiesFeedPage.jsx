@@ -84,6 +84,7 @@ class CitiesPageElements extends React.Component {
 		categoryMap: PropTypes.instanceOf(Map).isRequired,
 		cityCode: PropTypes.string.isRequired,
 		trendingProductIds: PropTypes.instanceOf(List).isRequired,
+		recommendedProductIds: PropTypes.instanceOf(List).isRequired,
 		bestSellerProductIds: PropTypes.instanceOf(List).isRequired,
 		onMountDispatch: PropTypes.func.isRequired,
 		onCityChange: PropTypes.func.isRequired,
@@ -163,6 +164,7 @@ class CitiesPageElements extends React.Component {
 			categoryIds,
 			banners,
 			trendingProductIds,
+			recommendedProductIds,
 			helmetFunctions,
 			isDigitalExperienceCity,
 			cityCodes,
@@ -219,7 +221,7 @@ class CitiesPageElements extends React.Component {
 						</LH2>
 					</Heading>
 					<ProductCardGrid
-						productIds={trendingProductIds}
+						productIds={recommendedProductIds}
 						showCityName={false}
 						showMoreText={strings.CMN_SEE_ALL}
 						showMoreLink={`${
@@ -367,6 +369,13 @@ const mapStateToProps = (state, ownProps) => {
 			`sort-type=${SORT_TYPE.POPULARITY}`,
 			'productIdList',
 		]) || new List();
+	const recommendedProductIds =
+		state.getIn([
+			'productList',
+			cityCode,
+			`sort-type=${SORT_TYPE.RECOMMENDED}`,
+			'productIdList',
+		]) || new List();
 
 	return {
 		paramLang,
@@ -376,6 +385,10 @@ const mapStateToProps = (state, ownProps) => {
 		cityCode,
 		cityDisplayName,
 		trendingProductIds: getAvailableProductIds(state, trendingProductIds),
+		recommendedProductIds: getAvailableProductIds(
+			state,
+			recommendedProductIds,
+		),
 		bestSellerProductIds,
 		banners: getBanners(state, `platform=${BANNERS_PLATFORM.MOBILE}`),
 		host: getHost(state),
@@ -411,6 +424,13 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 			}),
 		);
 		dispatch(
+			fetchProductList({
+				cityCode,
+				params: `sort-type=${SORT_TYPE.RECOMMENDED}`,
+				lang: ownProps.router.query.lang,
+			}),
+		);
+		dispatch(
 			fetchBanners({
 				cityCode,
 				params: `platform=${BANNERS_PLATFORM.MOBILE}`,
@@ -437,6 +457,13 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 			fetchProductList({
 				cityCode,
 				params: `sort-type=${SORT_TYPE.POPULARITY}`,
+				lang: ownProps.router.query.lang,
+			}),
+		);
+		dispatch(
+			fetchProductList({
+				cityCode,
+				params: `sort-type=${SORT_TYPE.RECOMMENDED}`,
 				lang: ownProps.router.query.lang,
 			}),
 		);

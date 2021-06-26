@@ -1,12 +1,10 @@
 import Router from 'next/router';
 import {
-	getPrimaryImageUrl,
 	getTourCityCode,
 	isDiscountedFuturesProduct,
 	isGiftCreditProduct as isGiftCreditProductfromProductUtils,
 	isSelfCreditProduct as isSelfCreditProductfromProductUtils,
 } from './productUtils';
-import { getImgixImageUrlFixed } from './imageUtils';
 import { List } from 'immutable';
 import {
 	getBooking,
@@ -16,11 +14,11 @@ import {
 	getHost,
 	getIsFetchingOrderStatusConfirmation,
 	getItineraryProductId,
-	getOrderStatusConfirmation,
+	getOrderStatusConfirmationStatus,
 	getPricing,
 	getProduct,
 	getProductTags,
-	getTicket,
+	getTicketMap,
 	getUser,
 } from './stateUtils';
 import liveChatSalesTracker from './liveChatSalesTracker';
@@ -68,7 +66,7 @@ export const getEventDetails = ({ product, pricing, booking, citiesMap }) => {
 	const tourId = booking.get('selectedTourId');
 	// For no tour id events considering them in FIXED_START_FLEXIBLE_DURATION
 	let inventoryType = INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION;
-	// Handle case of embedded seat maps - if no variant selected then simple return the time.
+	// Handle case of embedded seat maps - if no tour selected then simple return the time.
 	if (tourId) {
 		const tour = getTour(pricing, tourId);
 		inventoryType = tour.get('inventoryType');
@@ -83,11 +81,6 @@ export const getEventDetails = ({ product, pricing, booking, citiesMap }) => {
 		duration,
 		inventoryType,
 	};
-};
-
-export const getProductImage = ({ product }) => {
-	const imageUrl = getPrimaryImageUrl(product);
-	return getImgixImageUrlFixed(imageUrl, 400, 300, 30);
 };
 
 export const getStatusText = (
@@ -159,6 +152,26 @@ export const handleBookingStage = (
 	}
 };
 
+export const trackLiveChatSales = (booking, isMobile) => {
+	const {
+		bookingResponse: { id: itineraryId },
+	} = booking;
+	const pricePayableUsd = getPricePayableUsd(booking);
+	liveChatSalesTracker(itineraryId, pricePayableUsd, isMobile);
+};
+
+export const ifProductHaveValidTags = (productTags, excludedProductTags) =>
+	!ifIntersectionBetweenArraysExists(productTags, excludedProductTags);
+
+export const getExcludedProductTagsForType = type =>
+	EXCLUDED_PRODUCT_TAGS[type];
+
+export const showNonExperiencesConfirmationPage = productTags =>
+	!ifProductHaveValidTags(
+		productTags,
+		getExcludedProductTagsForType(PRODUCT_BOOKING_STAGE.CONFIRMATION),
+	);
+
 export const mapStateToProps = (state, ownProps) => {
 	const { query, pathname, asPath } = ownProps.router;
 	const id = getItineraryProductId(state, query.piid);
@@ -197,36 +210,16 @@ export const mapStateToProps = (state, ownProps) => {
 				`sort-type=${SORT_TYPE.TRENDING}`,
 				'productIdList',
 			]) || new List(),
-		tickets: getTicket(state, id),
+		ticketMap: getTicketMap(state),
 		isFetchingOrderStatusConfirmation: getIsFetchingOrderStatusConfirmation(
 			state,
 		),
-		orderStatusConfirmation: getOrderStatusConfirmation(state),
+		orderStatusConfirmation: getOrderStatusConfirmationStatus(state),
 		host: getHost(state),
 		logoConfig: getDomainLogoConfig(state),
 		originalTimezone,
 	};
 };
-
-export const trackLiveChatSales = (booking, isMobile) => {
-	const {
-		bookingResponse: { id: orderId },
-	} = booking;
-	const pricePayableUsd = getPricePayableUsd(booking);
-	liveChatSalesTracker(orderId, pricePayableUsd, isMobile);
-};
-
-export const ifProductHaveValidTags = (productTags, excludedProductTags) =>
-	!ifIntersectionBetweenArraysExists(productTags, excludedProductTags);
-
-export const getExcludedProductTagsForType = type =>
-	EXCLUDED_PRODUCT_TAGS[type];
-
-export const showNonExperiencesConfirmationPage = productTags =>
-	!ifProductHaveValidTags(
-		productTags,
-		getExcludedProductTagsForType(PRODUCT_BOOKING_STAGE.CONFIRMATION),
-	);
 
 export const mapDispatchToProps = {
 	setBookingStage,

@@ -1,7 +1,7 @@
 import React from 'react';
 import { fromJS } from 'immutable';
 import withCookies from 'HOC/withCookies';
-import VariantTimeSelectionBase from '../common/variantTimeSelection';
+import TourTimeSelectionBase from '../common/tourTimeSelection';
 import PageLoader from '../common/pageLoader';
 import SeatmapSeatsColumn from './seatmapSeatsColumn';
 import { getDistinctTimes } from 'Utils/pricingUtils';
@@ -17,7 +17,7 @@ import {
 } from 'Utils/gen';
 import { isServer } from 'Utils/envUtils';
 
-class SeatmapTimeSelection extends VariantTimeSelectionBase {
+class SeatmapTimeSelection extends TourTimeSelectionBase {
 	state = {
 		isUndoMode: false,
 		allSelectedSeats: new Set(),
@@ -124,20 +124,27 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 	componentDidMount() {
 		const {
 			onSlotChange,
+			onVariantChange,
 			filteredTime,
 			date,
 			pricing,
+			booking: { id },
 			cookies,
 		} = this.props;
+		const { tourMap } = pricing;
 		window.addEventListener('resize', this.onIframeResized);
 		if (date && filteredTime) {
+			const tourId = getAvailableTourId(
+				{ time: filteredTime, date },
+				pricing,
+			);
+			const tour = tourMap.getIn([String(tourId), 0]);
+			const variantId = tour?.get('variantId');
 			onSlotChange({
 				time: filteredTime,
-				tourId: getAvailableTourId(
-					{ time: filteredTime, date },
-					pricing,
-				),
+				tourId,
 			});
+			onVariantChange({ id, variantId }, false);
 		}
 		const experimentName = 'SEATS_SELECTION_VALIDATION';
 		this.triggerSeatsValidation =
@@ -401,7 +408,7 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 		const showFilters = allTimeSlots.size > 1;
 		return (
 			<div
-				className={`variant-time-selection-wrapper${
+				className={`tour-time-selection-wrapper${
 					seatSVG ? ' seat-list' : ''
 				}${seatSVG || showFilters ? ' time-list' : ''}`}
 			>

@@ -14,14 +14,9 @@ export default function transformer(file, api) {
 	const root = j(file.source);
 
 	root.find(j.ClassDeclaration).replaceWith(path => {
-		// console.log(path.value);
 		staticMethodsClassname = path.value.id.name;
-		// const body = path.value.body.body;
-		// console.log(body);
-		// console.log(JSON.stringify(body, null, 2));
 		const newNodes = [];
 		const staticFnToNamedExport = node => {
-			// console.log(node.value.type);
 			const exportStatement = j.exportDeclaration(
 				false,
 				j.variableDeclaration('const', [

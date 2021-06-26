@@ -1,292 +1,230 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import { fromJS } from 'immutable';
 import Router, { withRouter } from 'next/router';
-import { List } from 'immutable';
-import {
-	getCitiesMap,
-	getIsFetchingOrdersList,
-	getOrdersList,
-	getPrevPage,
-} from 'Utils/stateUtils';
-import { PAGE_TYPE, PROFILE_PAGE_TAB } from 'Constants/constants';
-import { changePage } from 'Actions/page';
+import { getCitiesMap, getOrderList } from 'Utils/stateUtils';
+import { PROFILE_PAGE_TAB, RESERVATION_TYPE } from 'Constants/constants';
 import OrderCard from 'Components/desktop/orderCard';
-import EmbedSVG from 'Components/common/embedSVG';
 import NoBookingsFound from 'Components/common/noBookingsFound';
 import { strings } from 'Constants/strings';
+import Conditional from 'Components/common/conditional';
+import { fetchOrderList } from 'Thunks/order';
+import { getSortedOrderList } from 'Utils/orderUtils';
 
-const CARD_TYPES = {
-	UPCOMING: 'UPCOMING',
-	PREVIOUS: 'PREVIOUS',
-};
+const BookingsPageElements = ({
+	orderList,
+	currentCityCode,
+	getOrderList,
+	router,
+	citiesMap,
+}) => {
+	React.useEffect(() => {
+		getOrderList();
+	}, [getOrderList]);
 
-class BookingsPageElements extends React.Component {
-	static propTypes = {
-		onMountDispatch: PropTypes.func,
-		orderStatus: PropTypes.object,
-		isFetchingOrderStatus: PropTypes.bool,
-		prevPage: PropTypes.string,
-		location: PropTypes.object.isRequired,
-		currentCityCode: PropTypes.string,
-		citiesMap: PropTypes.object,
-	};
+	const activeTab =
+		RESERVATION_TYPE[router.query?.tab] || RESERVATION_TYPE.UPCOMING;
+	const totalOrders = orderList?.get('total') || 0;
 
-	componentDidMount() {
-		this.props.onMountDispatch();
-	}
-
-	onClickOpenCard = orderId => {
+	const onClickOpenCard = itineraryId => {
 		const {
-			router: {
-				query: { lang },
-			},
-		} = this.props;
+			query: { lang },
+		} = router;
 		Router.replace(
 			`${
 				lang ? '/[lang]' : ''
-			}/profile/[profileTypePage]?tab=${this.getActiveTab()}&orderId=${orderId}`,
+			}/profile/[profileTypePage]?tab=${activeTab}&itineraryId=${itineraryId}`,
 			`${lang ? `/${lang}` : ''}/profile/${
 				PROFILE_PAGE_TAB.BOOKING
-			}?tab=${this.getActiveTab()}&orderId=${orderId}`,
+			}?tab=${activeTab}&itineraryId=${itineraryId}`,
 			{
 				shallow: true,
 			},
 		);
-		window.setTimeout(() => this.scrollToCard(orderId), 10);
+		window?.setTimeout(() => scrollToCard(itineraryId), 10);
 	};
 
-	onClickCloseCard = orderId => {
+	const onClickCloseCard = itineraryId => {
 		const {
-			router: {
-				query: { lang },
-			},
-		} = this.props;
+			query: { lang },
+		} = router;
 		Router.replace(
 			`${
 				lang ? '/[lang]' : ''
-			}/profile/[profileTypePage]?tab=${this.getActiveTab()}`,
+			}/profile/[profileTypePage]?tab=${activeTab}`,
 			`${lang ? `/${lang}` : ''}/profile/${
 				PROFILE_PAGE_TAB.BOOKING
-			}?tab=${this.getActiveTab()}`,
+			}?tab=${activeTab}`,
 			{
 				shallow: true,
 			},
 		);
-		window.setTimeout(() => this.scrollToCard(orderId), 10);
+		window?.setTimeout(() => scrollToCard(itineraryId), 100);
 	};
 
-	getLoadingState = () => (
+	const getLoadingState = () => (
 		<div className='no-results'>
 			<span>Loading data ...</span>
 		</div>
 	);
 
-	// stateInfo = upcoming, previous or undefined, if undefined it means 0 bookings altogether, if specified it means 0 bookings in that section.
-	getEmptyState = stateInfo => (
+	const getEmptyState = stateInfo => (
 		<NoBookingsFound
 			stateInfo={stateInfo}
-			currentCityCode={this.props.currentCityCode}
+			currentCityCode={currentCityCode}
 		/>
 	);
 
-	getBookingsList = () => {
-		const { orderStatus, isFetchingOrderStatus } = this.props;
-		const loaded = !isFetchingOrderStatus && orderStatus;
-		if (!loaded) {
-			return new List();
-		}
-		const list = orderStatus.has('items')
-			? orderStatus.get('items').filter(item => {
-					const elapsed = item.get('elapsed');
-					return this.getActiveTab() === CARD_TYPES.UPCOMING
-						? !elapsed
-						: elapsed;
-			  })
-			: new List();
-		const sortedList =
-			list.size > 0 ? list.sortBy(item => item.get('time')) : new List();
-		return sortedList.reverse();
-	};
-
-	getSymbolFromBookingPageSvg = svgId => (
-		<EmbedSVG path={this.bookingPageSvg} symbolID={svgId} />
-	);
-
-	getBookingsListHTML = () => {
-		const {
-			orderStatus,
-			isFetchingOrderStatus,
-			citiesMap,
-			location,
-			router,
-		} = this.props;
-		const loaded = !isFetchingOrderStatus && orderStatus;
-		const activeTab = this.getActiveTab().toLowerCase() || null;
-		if (!loaded) {
+	const getOrderListSection = () => {
+		if (!orderList) {
 			return (
 				<div className='loading-results'>
-					<span>Loading {activeTab} reservations ...</span>
+					<span>
+						Loading {activeTab?.toLowerCase() || ''} reservations
+						...
+					</span>
 				</div>
 			);
 		}
-		const items = this.getBookingsList();
-		return items && items.size > 0
+
+		const items = getSortedOrderList(orderList, activeTab);
+
+		return items?.size > 0
 			? items.map(item => {
-					const orderId = item.get('id');
-					const openCard = this.getOpenCard();
+					const itineraryId = item?.get('id');
+					const id = item?.get('productId');
+
+					if (!itineraryId) return null;
+
+					const openCard = router.query?.itineraryId || -1;
+
 					return (
 						<OrderCard
-							key={orderId}
+							id={id}
+							itineraryId={itineraryId}
+							key={itineraryId}
 							orderCard={item}
-							isOpen={orderId.toString() === openCard}
+							isOpen={String(itineraryId) === openCard}
 							isAnyOtherCardOpen={openCard !== -1}
-							onClickOpen={() => this.onClickOpenCard(orderId)}
-							onClickClose={() => this.onClickCloseCard(orderId)}
+							onClickOpen={() => onClickOpenCard(itineraryId)}
+							onClickClose={() => onClickCloseCard(itineraryId)}
 							citiesMap={citiesMap}
 						/>
 					);
 			  })
-			: this.getEmptyState(activeTab);
+			: getEmptyState(activeTab);
 	};
 
-	getActiveTab = () =>
-		CARD_TYPES[this.props.router.query.tab] || CARD_TYPES.UPCOMING;
-
-	getOpenCard = () => this.props.router.query.orderId || -1;
-
-	getTotalOrders = () => {
-		const { orderStatus, isFetchingOrderStatus } = this.props;
-		const loaded = !isFetchingOrderStatus && orderStatus;
-		if (loaded) {
-			return orderStatus.get('total');
-		}
-		return 0;
-	};
-
-	upcomingTabClicked = () => {
+	const upcomingTabClicked = () => {
 		const {
-			router: {
-				query: { lang },
-			},
-		} = this.props;
+			query: { lang },
+		} = router;
 		Router.replace(
 			`${lang ? '/[lang]' : ''}/profile/[profileTypePage]?tab=${
-				CARD_TYPES.UPCOMING
+				RESERVATION_TYPE.UPCOMING
 			}`,
 			`${lang ? `/${lang}` : ''}/profile/${
 				PROFILE_PAGE_TAB.BOOKING
-			}?tab=${CARD_TYPES.UPCOMING}`,
+			}?tab=${RESERVATION_TYPE.UPCOMING}`,
 			{
 				shallow: true,
 			},
 		);
 	};
 
-	previousTabClicked = () => {
+	const previousTabClicked = () => {
 		const {
-			router: {
-				query: { lang },
-			},
-		} = this.props;
+			query: { lang },
+		} = router;
 		Router.replace(
 			`${lang ? '/[lang]' : ''}/profile/[profileTypePage]?tab=${
-				CARD_TYPES.PREVIOUS
+				RESERVATION_TYPE.PREVIOUS
 			}`,
 			`${lang ? `/${lang}` : ''}/profile/${
 				PROFILE_PAGE_TAB.BOOKING
-			}?tab=${CARD_TYPES.PREVIOUS}`,
+			}?tab=${RESERVATION_TYPE.PREVIOUS}`,
 			{
 				shallow: true,
 			},
 		);
 	};
 
-	scrollToCard = orderId => {
-		const domElement = document.querySelector(`#order-id-${orderId}`);
-		domElement &&
-			domElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+	const scrollToCard = itineraryId => {
+		const domElement = document?.querySelector(
+			`#itinerary-id-${itineraryId}`,
+		);
+		domElement?.scrollIntoView({ behavior: 'smooth' });
 	};
 
-	render() {
-		const { orderStatus, isFetchingOrderStatus } = this.props;
-		const loaded = !isFetchingOrderStatus && orderStatus;
-		const totalOrders = this.getTotalOrders();
-		return (
-			<div>
-				{loaded ? (
-					<div className='desktop-bookings-page-wrapper'>
-						<div className='bookings-header-wrapper'>
-							{totalOrders > 0 ? (
-								<div className='left-tabs'>
-									<div
-										onClick={() =>
-											this.upcomingTabClicked()
-										}
-										className={
-											this.getActiveTab() ===
-											CARD_TYPES.UPCOMING
-												? 'one-tab active'
-												: 'one-tab'
-										}
-									>
-										<span>
-											{
-												strings.UPP_TABS
-													.UPCOMING_RESERVATIONS
-											}
-										</span>
-									</div>
-									<div className='divider' />
-									<div
-										onClick={() =>
-											this.previousTabClicked()
-										}
-										className={
-											this.getActiveTab() ===
-											CARD_TYPES.PREVIOUS
-												? 'one-tab active'
-												: 'one-tab'
-										}
-									>
-										<span>
-											{strings.UPP_TABS.PREV_RESERVATIONS}
-										</span>
-									</div>
+	return (
+		<div>
+			{orderList ? (
+				<div className='desktop-bookings-page-wrapper'>
+					<div className='bookings-header-wrapper'>
+						<Conditional if={totalOrders > 0}>
+							<div className='left-tabs'>
+								<div
+									onClick={() => upcomingTabClicked()}
+									className={
+										activeTab === RESERVATION_TYPE.UPCOMING
+											? 'one-tab active'
+											: 'one-tab'
+									}
+								>
+									<span>
+										{strings.UPP_TABS.UPCOMING_RESERVATIONS}
+									</span>
 								</div>
-							) : null}
-						</div>
-						{totalOrders > 0 ? (
-							<div className='bookings-content-wrapper'>
-								{this.getBookingsListHTML()}
+								<div className='divider' />
+								<div
+									onClick={() => previousTabClicked()}
+									className={
+										activeTab === RESERVATION_TYPE.PREVIOUS
+											? 'one-tab active'
+											: 'one-tab'
+									}
+								>
+									<span>
+										{strings.UPP_TABS.PREV_RESERVATIONS}
+									</span>
+								</div>
 							</div>
-						) : (
-							this.getEmptyState()
-						)}
+						</Conditional>
 					</div>
-				) : (
-					this.getLoadingState()
-				)}
-			</div>
-		);
-	}
-}
+					{totalOrders > 0 ? (
+						<div className='bookings-content-wrapper'>
+							{getOrderListSection()}
+						</div>
+					) : (
+						getEmptyState()
+					)}
+				</div>
+			) : (
+				getLoadingState()
+			)}
+		</div>
+	);
+};
+
+BookingsPageElements.propTypes = {
+	orderList: PropTypes.object,
+	currentCityCode: PropTypes.string,
+	citiesMap: PropTypes.object,
+	getOrderList: PropTypes.func.isRequired,
+};
 
 const mapStateToProps = state => ({
-	orderStatus: getOrdersList(state),
-	isFetchingOrderStatus: getIsFetchingOrdersList(state),
-	prevPage: getPrevPage(state),
+	orderList: getOrderList(state),
 	citiesMap: getCitiesMap(state),
 });
 
-const mapDispatchToProps = dispatch => ({
-	onMountDispatch() {
-		dispatch(changePage(PAGE_TYPE.ORDER_STATUS));
-	},
-});
+const mapDispatchToProps = {
+	getOrderList: fetchOrderList,
+};
 
 const connectBookingsPage = connect(mapStateToProps, mapDispatchToProps);
 
-const BookingsPage = connectBookingsPage(BookingsPageElements);
+const BookingsPage = withRouter(connectBookingsPage(BookingsPageElements));
 
-export default withRouter(BookingsPage);
+export default BookingsPage;

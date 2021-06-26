@@ -89,6 +89,32 @@ import Conditional from 'Components/common/conditional';
 import CloseByCities from 'Containers/common/closeByIndices';
 import PageLoader from 'Components/common/pageLoader';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
+
+/* Constants */
+import {
+	ACTIVE_LANGUAGE_CODES,
+	ALGOLIA_SEARCH_INDEXES,
+	ANALYTICS_PLATFORM,
+	BARCELONA_PASS_URL,
+	BOOKING_FLOW_TOP_LEVEL_ROUTES,
+	COOKIE,
+	CURRENCY_CODES,
+	EVENTS,
+	PAGE_TYPE,
+	QUERY_PARAM,
+	SEARCH_LOCATION,
+	SEO_NON_INDEXABLE_LANGUAGE_CODES,
+	TIME,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
+
+/* Context */
+import AlgoliaSearchContextProvider, {
+	AlgoliaSearchContext,
+} from 'Contexts/algoliaSearchContext';
+
+/* Dynamic Imports */
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
 });
@@ -101,10 +127,6 @@ const TimeUrgencyPopup = dynamic(
 	{ ssr: false },
 );
 const FacebookSDK = dynamic(() => import('Components/common/facebookSDK'));
-const DiscountedFuturesModal = dynamic(
-	() => import('Containers/common/discountedFuturesModal'),
-	{ ssr: false },
-);
 const SafetyDetailsModal = dynamic(
 	() => import('Containers/common/safetyDetailsModal'),
 	{ ssr: false },
@@ -115,30 +137,6 @@ const GoogleOneTapSignin = dynamic(
 );
 const SmartLook = dynamic(() => import('Components/common/smartLook'));
 const Analytics = dynamic(() => import('Components/common/analytics'));
-
-/* Constants */
-import {
-	ACTIVE_LANGUAGE_CODES,
-	ALGOLIA_SEARCH_INDEXES,
-	ANALYTICS_PLATFORM,
-	BARCELONA_PASS_URL,
-	BOOKING_FLOW_TOP_LEVEL_ROUTES,
-	COOKIE,
-	CURRENCY_CODES,
-	PAGE_TYPE,
-	QUERY_PARAM,
-	SEARCH_LOCATION,
-	TIME,
-	SEO_NON_INDEXABLE_LANGUAGE_CODES,
-	EVENTS,
-} from 'Constants/constants';
-import { strings } from 'Constants/strings';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
-
-/* Context */
-import AlgoliaSearchContextProvider, {
-	AlgoliaSearchContext,
-} from 'Contexts/algoliaSearchContext';
 
 const NonAmpAnalytics = ({ host }) => {
 	const isAmp = useAmp();
@@ -605,7 +603,6 @@ class AppElements extends App {
 						/>
 					</Conditional>
 					<LoginModal location={location} />
-					<DiscountedFuturesModal />
 					<SafetyDetailsModal />
 					<AlgoliaSearchContext.Consumer>
 						{algoliaSearchIndexes => (
@@ -717,7 +714,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		try {
 			await initCookies(req, res, ctx);
 		} catch (e) {
-			// console.log(e);
+			//
 		}
 
 		const cookieCurrency = cookies[COOKIE.CURRENT_CURRENCY];

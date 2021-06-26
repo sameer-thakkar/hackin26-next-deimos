@@ -2,7 +2,8 @@ import React from 'react';
 import withCookies from 'HOC/withCookies';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import CustomFieldsBase from '../common/customFields';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import { strings } from 'Constants/strings';
 import {
 	Container,
@@ -16,8 +17,10 @@ import {
 } from '@headout/aer';
 import ChevronDown from 'Static/svg/desktop/chevronDown.svg';
 import {
+	getCommonTourUserFields,
 	getGiftCreditsUserField,
 	getGiftCreditsUserFieldIndexes,
+	getTourSelectionState,
 	getUserEmailFromUserFields,
 	getUserFieldSubText,
 } from 'Utils/bookingUtils';
@@ -25,6 +28,7 @@ import {
 	FIELD_NAME,
 	GIFT_CARD_USER_FIELDS,
 	PREFERRED_COUNTRIES_CODES,
+	TYPE_LABELS,
 } from 'Constants/constants';
 import { checkEmail } from 'Utils/validationUtils';
 import {
@@ -34,12 +38,24 @@ import {
 	getUser,
 	getUserGeoLocation,
 } from 'Utils/stateUtils';
-import { setUserDetails } from 'Actions/booking';
+import { setTourUserDetails, setUserDetails } from 'Actions/booking';
 import { identifyGuestUser, identifyUser } from 'Utils/analytics';
 import { showUserFieldsPlaceholder } from 'Utils/checkoutScreenUtils';
-import LSpan from '../common/localizedTags/localizedSpan';
+import { isComboVariant } from 'Utils/bookingFlowUtils';
+import { getUserFieldValidationFunc } from 'Utils/bookingValidationUtils';
+import { CardErrorSvg } from 'Assets/svg/product';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import Conditional from 'Components/common/conditional';
+import colors from 'Static/typography/colors';
 
-class CustomFields extends CustomFieldsBase {
+const GuestTitle = styled.div`
+	margin-top: 4rem;
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+	color: ${colors.GREY['44']};
+`;
+
+class CustomFields extends React.Component {
 	state = {
 		email: { value: null },
 		verifyEmail: { value: null },
@@ -49,18 +65,22 @@ class CustomFields extends CustomFieldsBase {
 	componentDidMount() {
 		const { user } = this.props;
 		if (user) {
-			this.autofillFields(this.props);
+			this.autofillFields();
 		}
 	}
 
 	componentDidUpdate(prevProps, prevState) {
-		const {
-			user,
-			booking: { userFields },
-		} = this.props;
-		const {
-			booking: { userFields: prevUserFields },
-		} = prevProps;
+		const { user, booking } = this.props;
+		const { booking: prevBooking } = prevProps;
+		let userFields;
+		let prevUserFields;
+		if (this.isCombo) {
+			userFields = getCommonTourUserFields(booking);
+			prevUserFields = getCommonTourUserFields(prevBooking);
+		} else {
+			userFields = booking.get('userFields');
+			prevUserFields = prevBooking.get('userFields');
+		}
 		const email = getUserEmailFromUserFields({ userFields });
 		const prevEmail = getUserEmailFromUserFields({
 			userFields: prevUserFields,
@@ -75,42 +95,100 @@ class CustomFields extends CustomFieldsBase {
 		}
 	}
 
-	autofillFields = nextProps => {
-		const { onUserDetailsChange } = this.props;
-		const { userFields } = nextProps.booking;
+	autofillFieldsForNonComboFlow = () => {
+		const {
+			onSetUserDetails,
+			booking: { userFields, id },
+			user: { name, email },
+		} = this.props;
 		if (userFields) {
 			let userFieldsName;
 			let userFieldsEmail;
 			const nameIndex = userFields
-				.first()
-				.findIndex(item => item.get('name') === 'NAME');
+				.get(0)
+				.findIndex(item => item.get('name') === FIELD_NAME.NAME);
 			const nameInStore = userFields.getIn([0, nameIndex, 'value']);
 			const emailIndex = userFields
-				.first()
-				.findIndex(item => item.get('name') === 'EMAIL');
+				.get(0)
+				.findIndex(item => item.get('name') === FIELD_NAME.EMAIL);
 			const emailInStore = userFields.getIn([0, emailIndex, 'value']);
 			if (nameInStore === '' || nameInStore === undefined) {
 				userFieldsName = userFields.setIn(
 					[0, nameIndex, 'value'],
-					nextProps.user.get('name'),
+					name,
 				);
-				onUserDetailsChange(userFieldsName);
+				onSetUserDetails(id, userFieldsName);
 			}
 			if (emailInStore === '' || emailInStore === undefined) {
 				userFieldsEmail = userFields.setIn(
 					[0, emailIndex, 'value'],
-					nextProps.user.get('email'),
+					email,
 				);
-				onUserDetailsChange(userFieldsEmail);
+				onSetUserDetails(id, userFieldsEmail);
 			}
 		}
 	};
 
+	autofillFieldsForComboFlow = () => {
+		const {
+			onSetTourUserDetails,
+			booking,
+			pricing: { tourIds },
+			product: { id },
+			user: { name, email },
+		} = this.props;
+		const userFieldsList = tourIds.map(tourId =>
+			getTourSelectionState(booking, tourId)?.get('tourUserFields'),
+		);
+		userFieldsList.forEach((userFields, i) => {
+			const tourId = tourIds.get(i);
+			if (userFields) {
+				let userFieldsName;
+				let userFieldsEmail;
+				const nameIndex = userFields
+					.get(0)
+					.findIndex(item => item.get('name') === FIELD_NAME.NAME);
+				const nameInStore = userFields.getIn([0, nameIndex, 'value']);
+				const emailIndex = userFields
+					.get(0)
+					.findIndex(item => item.get('name') === FIELD_NAME.EMAIL);
+				const emailInStore = userFields.getIn([0, emailIndex, 'value']);
+				if (nameInStore === '' || nameInStore === undefined) {
+					userFieldsName = userFields.setIn(
+						[0, nameIndex, 'value'],
+						name,
+					);
+					onSetTourUserDetails(id, tourId, userFieldsName);
+				}
+				if (emailInStore === '' || emailInStore === undefined) {
+					userFieldsEmail = userFields.setIn(
+						[0, emailIndex, 'value'],
+						email,
+					);
+					onSetTourUserDetails(id, tourId, userFieldsEmail);
+				}
+			}
+		});
+	};
+
 	identifyUser = emailId => identifyUser({ emailId });
 
-	handleBlur = ({ index, customerIndex, value, countryCode }) => {
-		const { booking, onUserDetailsChange, user } = this.props;
-		const { userFields } = booking;
+	isCombo = isComboVariant(
+		this.props.pricing,
+		this.props.booking.get('selectedVariantId'),
+	);
+
+	handleBlurForNonComboFlow = ({
+		index,
+		customerIndex,
+		value,
+		countryCode,
+	}) => {
+		const {
+			booking: { id, userFields },
+			user,
+			onSetUserDetails,
+		} = this.props;
 		const { showSameEmailValueError } = this.state;
 		const newUserFields = this.isPhoneField(customerIndex, index)
 			? userFields
@@ -126,7 +204,6 @@ class CustomFields extends CustomFieldsBase {
 			: userFields
 					.setIn([customerIndex, index, 'value'], value)
 					.setIn([customerIndex, index, 'edited'], true);
-		// Sending the Analytics Checkout Step "Customer Details" Events when user filled the last field
 		const emailUserFieldValue = userFields.getIn([0, 2, 'value']);
 		const gifteeEmailUserFieldValue = userFields.getIn([0, 3, 'value']);
 		if (
@@ -139,7 +216,7 @@ class CustomFields extends CustomFieldsBase {
 					showSameEmailValueError: true,
 				},
 				() => {
-					onUserDetailsChange(newUserFields);
+					onSetUserDetails(id, newUserFields);
 				},
 			);
 		} else {
@@ -148,7 +225,7 @@ class CustomFields extends CustomFieldsBase {
 					showSameEmailValueError: false,
 				},
 				() => {
-					onUserDetailsChange(newUserFields);
+					onSetUserDetails(id, newUserFields);
 				},
 			);
 		}
@@ -161,28 +238,110 @@ class CustomFields extends CustomFieldsBase {
 		}
 	};
 
-	isEmailField = (customerIndex, userFieldIndex) => {
+	handleBlurForComboFlow = ({ index, customerIndex, value, countryCode }) => {
 		const {
-			booking: { userFields },
+			booking,
+			pricing: { tourIds },
+			user,
+			onSetTourUserDetails,
 		} = this.props;
+		const { id } = booking;
+		const userFieldsList = tourIds.map(tourId =>
+			getTourSelectionState(booking, tourId)?.get('tourUserFields'),
+		);
+		const { showSameEmailValueError } = this.state;
+		userFieldsList.forEach((userFields, i) => {
+			const tourId = tourIds.get(i);
+			const newUserFields = this.isPhoneField(customerIndex, index)
+				? userFields
+						.setIn(
+							[customerIndex, index, 'value'],
+							`+${value.replace(/\D+/g, '')}`,
+						)
+						.setIn(
+							[customerIndex, index, 'unFormattedValue'],
+							value,
+						)
+						.setIn(
+							[customerIndex, index, 'countryDialCode'],
+							countryCode,
+						)
+				: userFields
+						.setIn([customerIndex, index, 'value'], value)
+						.setIn([customerIndex, index, 'edited'], true);
+			const emailUserFieldValue = userFields.getIn([0, 2, 'value']);
+			const gifteeEmailUserFieldValue = userFields.getIn([0, 3, 'value']);
+			if (
+				emailUserFieldValue &&
+				emailUserFieldValue === gifteeEmailUserFieldValue &&
+				!showSameEmailValueError
+			) {
+				this.setState(
+					{
+						showSameEmailValueError: true,
+					},
+					() => {
+						onSetTourUserDetails(id, tourId, newUserFields);
+					},
+				);
+			} else {
+				this.setState(
+					{
+						showSameEmailValueError: false,
+					},
+					() => {
+						onSetTourUserDetails(id, tourId, newUserFields);
+					},
+				);
+			}
+		});
+
+		// Identify user
+		if (!user && this.isEmailField(customerIndex, index)) {
+			if (checkEmail(value)) {
+				this.identifyUser(value);
+			}
+		}
+	};
+
+	handleBlur = this.isCombo
+		? this.handleBlurForComboFlow
+		: this.handleBlurForNonComboFlow;
+
+	autofillFields = this.isCombo
+		? this.autofillFieldsForComboFlow
+		: this.autofillFieldsForNonComboFlow;
+
+	isEmailField = (customerIndex, userFieldIndex) => {
+		const { booking } = this.props;
+		let userFields;
+		if (this.isCombo) {
+			userFields = getCommonTourUserFields(booking);
+		} else {
+			userFields = booking.get('userFields');
+		}
 		const fieldName = userFields.getIn([
 			customerIndex,
 			userFieldIndex,
 			'name',
 		]);
-		return fieldName === 'EMAIL';
+		return fieldName === FIELD_NAME.EMAIL;
 	};
 
 	isPhoneField = (customerIndex, userFieldIndex) => {
-		const {
-			booking: { userFields },
-		} = this.props;
+		const { booking } = this.props;
+		let userFields;
+		if (this.isCombo) {
+			userFields = getCommonTourUserFields(booking);
+		} else {
+			userFields = booking.get('userFields');
+		}
 		const fieldName = userFields.getIn([
 			customerIndex,
 			userFieldIndex,
 			'name',
 		]);
-		return fieldName === 'PHONE';
+		return fieldName === FIELD_NAME.PHONE;
 	};
 
 	getFieldHTML = (field, index, customerIndex) => {
@@ -191,8 +350,16 @@ class CustomFields extends CustomFieldsBase {
 			productTags,
 			isGiftCreditProduct,
 			isSelfCreditProduct,
-			booking: { userFields },
+			booking,
+			onSetUserDetails,
 		} = this.props;
+		let userFields;
+		if (this.isCombo) {
+			userFields = getCommonTourUserFields(booking);
+		} else {
+			userFields = booking.get('userFields');
+		}
+		const { id } = booking;
 		const {
 			displayName,
 			dataType,
@@ -203,6 +370,10 @@ class CustomFields extends CustomFieldsBase {
 			required,
 			value,
 		} = field;
+
+		// Do not render custom fields on checkout page for combo flow
+		if (this.isCombo && name === FIELD_NAME.CUSTOM) return null;
+
 		let displayNameLabel = this.getDisplayName(displayName);
 		let customID;
 		let subText =
@@ -226,24 +397,24 @@ class CustomFields extends CustomFieldsBase {
 			subText =
 				strings.GIFT_CREDIT_SECTION.USER_DETAILS.GIFT_EMAIL_PLACEHOLDER;
 		}
-		const validateFunction = this.getValidateFunction({ name });
+		const validateFunction = getUserFieldValidationFunc({ name });
 		const uniqueIdForLabel = `${fieldID}_${customerIndex}`;
 
-		if (name === 'EMAIL') {
+		if (name === FIELD_NAME.EMAIL) {
 			displayNameLabel = strings.CPCF_EMAIL.displayname;
-		} else if (name === 'PHONE') {
+		} else if (name === FIELD_NAME.PHONE) {
 			displayNameLabel = strings.CPCF_PHONE.displayname;
 		}
 
 		const checkErrorMessage = inputValue => {
-			if (name !== 'PHONE' && name !== 'CUSTOM') {
+			if (name !== FIELD_NAME.PHONE && name !== FIELD_NAME.CUSTOM) {
 				return ((edited && inputValue && inputValue.length > 0) ||
 					forceValidate) &&
 					required &&
 					!validateFunction(inputValue)
 					? errorMessage
 					: null;
-			} else if (name === 'PHONE') {
+			} else if (name === FIELD_NAME.PHONE) {
 				const {
 					value,
 					countryDialCode,
@@ -282,15 +453,13 @@ class CustomFields extends CustomFieldsBase {
 			return inputValue &&
 				inputValue.length < 1 &&
 				required &&
-				forceValidate &&
-				!(displayName === 'Gift Message')
+				forceValidate
 				? `${displayName} is missing`
 				: null;
 		};
 
 		const blurHandler = inputValue => {
-			const { onUserDetailsChange } = this.props;
-			if (name !== 'PHONE') {
+			if (name !== FIELD_NAME.PHONE) {
 				this.handleBlur({
 					index,
 					customerIndex,
@@ -304,7 +473,7 @@ class CustomFields extends CustomFieldsBase {
 					[0, 1, 'countryDialCode'],
 					countryDialCode,
 				);
-				onUserDetailsChange(newUserField);
+				onSetUserDetails(id, newUserField);
 
 				this.handleBlur({
 					index,
@@ -317,7 +486,7 @@ class CustomFields extends CustomFieldsBase {
 
 		const showErrorMessage = checkErrorMessage(value);
 		// Showing nothing on correct HTML
-		if (name === 'NAME') {
+		if (name === FIELD_NAME.NAME) {
 			return (
 				<ContainerItem
 					style={{ width: `calc(50% - 12px)` }}
@@ -344,7 +513,7 @@ class CustomFields extends CustomFieldsBase {
 					</FormElement>
 				</ContainerItem>
 			);
-		} else if (name === 'PHONE') {
+		} else if (name === FIELD_NAME.PHONE) {
 			const { userGeoLocation, currentCountryCode = '' } = this.props;
 			const { userCountryCode } = userGeoLocation;
 			const defaultCountry = userCountryCode
@@ -448,7 +617,7 @@ class CustomFields extends CustomFieldsBase {
 					</FormElement>
 				</ContainerItem>
 			);
-		} else if (name === 'EMAIL') {
+		} else if (name === FIELD_NAME.EMAIL) {
 			return this.getCustomEmailField({
 				index,
 				displayNameLabel,
@@ -460,78 +629,21 @@ class CustomFields extends CustomFieldsBase {
 				value,
 			});
 		}
-		const isGiftMessageField =
-			name === 'CUSTOM' && displayName === 'Gift Message';
-		const giftCardSameEmailError = strings.PMPCMN_BUY_CREDITS_SAME_EMAIL;
-		if (isGiftCreditProduct && index === 5) {
-			return (
-				<ContainerItem
-					style={{ width: `calc(50% - 12px)` }}
-					tailwind={`pb-2.5 flex-col ${
-						isGiftMessageField ? 'mr-4' : ''
-					}`}
-					key={index}
-				>
-					<ContainerItem
-						tailwind={`mt-4 pb-2.5 w-full ${
-							isGiftMessageField ? 'mr-4' : ''
-						}`}
-						key={index}
-					>
-						<FormElement
-							size='full'
-							title={displayNameLabel}
-							subtitle={subText}
-							error={showErrorMessage}
-						>
-							<Input
-								placeholder={
-									strings.GIFT_CREDIT_SECTION.USER_DETAILS
-										.GIFT_MESSAGE
-								}
-								height={isGiftMessageField ? 10 : null}
-								size='full'
-								tailwind={
-									showErrorMessage ? 'border-rhapsody' : ''
-								}
-								handleBlur={blurHandler}
-								id={customID}
-							/>
-						</FormElement>
-					</ContainerItem>
-					<Text
-						size='3'
-						family='heading'
-						weight='bold'
-						tailwind={'mt-6 leading-none'}
-					>
-						<LSpan style={{ lineHeight: 1 }}>
-							{strings.PMPCMN_ENTER_DETAILS}
-						</LSpan>
-					</Text>
-				</ContainerItem>
-			);
-		}
 
 		return (
 			<ContainerItem
 				style={{ width: `calc(50% - 12px)` }}
-				tailwind={`mt-4 pb-2.5 ${isGiftMessageField ? 'mr-4' : ''}`}
+				tailwind='mt-4 pb-2.5'
 				key={index}
 			>
 				<FormElement
 					size='full'
 					title={displayNameLabel}
 					subtitle={subText}
-					error={
-						showErrorMessage ||
-						(this.state.showSameEmailValueError &&
-							displayName === GIFT_CARD_USER_FIELDS.EMAIL &&
-							giftCardSameEmailError)
-					}
+					error={showErrorMessage}
 				>
 					<Input
-						height={isGiftMessageField ? 100 : null}
+						height={null}
 						size='full'
 						tailwind={showErrorMessage ? 'border-rhapsody' : ''}
 						handleBlur={blurHandler}
@@ -626,7 +738,7 @@ class CustomFields extends CustomFieldsBase {
 				this.verifyEmailError = strings.PMPCMN_VERIFY_EMAIL_ERROR;
 			}
 		}
-		const giftCardSameEmailError = strings.PMPCMN_BUY_CREDITS_SAME_EMAIL;
+
 		return (
 			<React.Fragment key='email'>
 				<ContainerItem
@@ -638,11 +750,7 @@ class CustomFields extends CustomFieldsBase {
 						size='full'
 						title={displayNameLabel}
 						subtitle={subText}
-						error={
-							this.emailErrorMessage ||
-							(this.state.showSameEmailValueError &&
-								giftCardSameEmailError)
-						}
+						error={this.emailErrorMessage}
 					>
 						<Input
 							key={index}
@@ -687,18 +795,21 @@ class CustomFields extends CustomFieldsBase {
 	};
 
 	getPrimaryCustomerFieldsForm = () => {
-		const {
-			booking: { userFields },
-			isGiftCreditProduct,
-		} = this.props;
-		const onlyCustomer = userFields.size > 1;
-		const giftCardUserDetails = isGiftCreditProduct
+		const { booking, isGiftCreditProduct } = this.props;
+		let userFields;
+		if (this.isCombo) {
+			userFields = getCommonTourUserFields(booking);
+		} else {
+			userFields = booking.get('userFields');
+		}
+		const requiresMultipleGuestDetails = userFields.size > 1;
+		userFields = isGiftCreditProduct
 			? getGiftCreditsUserField(userFields)
 			: userFields;
 		const giftCardUserDetailsIndex = isGiftCreditProduct
 			? getGiftCreditsUserFieldIndexes(userFields)
 			: null;
-		const primaryCustomerFormData = giftCardUserDetails
+		const primaryCustomerFormData = userFields
 			.get(0)
 			.map((field, index) =>
 				this.getFieldHTML(
@@ -711,17 +822,11 @@ class CustomFields extends CustomFieldsBase {
 			);
 		return (
 			<>
-				{onlyCustomer ? (
-					<ContainerItem tailwind='w-full h-2 mt-4'>
-						<TextBlock
-							size='2'
-							weight='bold'
-							color='davy-grey'
-						>{`Guest 1`}</TextBlock>
-					</ContainerItem>
-				) : null}
-				<ContainerItem>
-					<Container tailwind='flex-wrap' justify='between'>
+				<Conditional if={requiresMultipleGuestDetails && !this.isCombo}>
+					<GuestTitle>{strings.PRIMARY_GUEST}</GuestTitle>
+				</Conditional>
+				<ContainerItem tailwind='w-full'>
+					<Container tailwind='flex-wrap w-full' justify='between'>
 						{primaryCustomerFormData}
 					</Container>
 				</ContainerItem>
@@ -730,9 +835,13 @@ class CustomFields extends CustomFieldsBase {
 	};
 
 	getRemainingCustomerFieldsForm = () => {
-		const {
-			booking: { userFields },
-		} = this.props;
+		const { booking } = this.props;
+		let userFields;
+		if (this.isCombo) {
+			return null;
+		} else {
+			userFields = booking.get('userFields');
+		}
 		const allCustomerForm = userFields
 			.slice(1)
 			.map((customer, customerIndex) => (
@@ -771,12 +880,32 @@ class CustomFields extends CustomFieldsBase {
 		return null;
 	};
 
+	getIncorrectHTML = name => {
+		if (name === FIELD_NAME.EMAIL || name === FIELD_NAME.PHONE) {
+			return strings.INPUT_SECTION.INVALID;
+		}
+		return <CardErrorSvg />;
+	};
+
+	getDisplayName = displayName => {
+		const result = capitalizeFirstLetter(displayName);
+		if (displayName === FIELD_NAME.WEIGHT) {
+			return `${result} in kgs`;
+		}
+		return result;
+	};
+
 	render() {
-		const {
-			booking: { userFields },
-		} = this.props;
+		const { booking } = this.props;
+		let userFields;
+		if (this.isCombo) {
+			userFields = getCommonTourUserFields(booking);
+		} else {
+			userFields = booking.get('userFields');
+		}
 		const primaryCustomerFieldsForm = this.getPrimaryCustomerFieldsForm();
 		const remainingCustomerFieldsForm = this.getRemainingCustomerFieldsForm();
+
 		if (!userFields) {
 			return <div>No user fields present!</div>;
 		}
@@ -815,11 +944,10 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const mapDispatchToProps = (dispatch, ownProps) => ({
-	onUserDetailsChange(userDetails) {
-		dispatch(setUserDetails(ownProps.router.query.id, userDetails));
-	},
-});
+const mapDispatchToProps = {
+	onSetUserDetails: setUserDetails,
+	onSetTourUserDetails: setTourUserDetails,
+};
 
 const CustomFieldsContainer = withRouter(
 	withCookies(connect(mapStateToProps, mapDispatchToProps)(CustomFields)),

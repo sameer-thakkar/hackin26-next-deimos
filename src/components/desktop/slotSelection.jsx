@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import VariantSlotsList from './variantSlotsList';
+import TourSlotsList from './tourSlotsList';
 import { getScheduleInfoList } from 'Utils/bookingUtils';
 import TimesHeader from './timesHeader';
 import { smoothScroll } from 'Utils/scrollUtils';
@@ -14,7 +14,7 @@ class SlotSelection extends React.PureComponent {
 		filteredTime: PropTypes.string,
 		highlightedTourId: PropTypes.number,
 		clickedTourId: PropTypes.number,
-		onVariantHover: PropTypes.func.isRequired,
+		onTourHover: PropTypes.func.isRequired,
 		onTimeChange: PropTypes.func.isRequired,
 		onSlotChange: PropTypes.func.isRequired,
 		availableSeatsMap: PropTypes.object,
@@ -41,20 +41,18 @@ class SlotSelection extends React.PureComponent {
 	onScrollIndicatorClicked = () => {
 		const seatMap = this.props.pricing.get('seatingChartUpload');
 		const context = seatMap
-			? document.getElementsByClassName('variant-slots-list-wrapper')[0]
+			? document.getElementsByClassName('tour-slots-list-wrapper')[0]
 			: null;
 		const headerNode = document.getElementsByClassName('header')[0];
-		const { bottomHiddenVariant } = this.getHiddenVariants();
+		const { bottomHiddenTour } = this.getHiddenTours();
 
-		if (bottomHiddenVariant) {
+		if (bottomHiddenTour) {
 			const initial = context ? context.scrollTop : pageYOffset;
 			const offset = context
-				? bottomHiddenVariant.offsetHeight
+				? bottomHiddenTour.offsetHeight
 				: headerNode.offsetHeight;
 			const end =
-				initial +
-				bottomHiddenVariant.getBoundingClientRect().top -
-				offset;
+				initial + bottomHiddenTour.getBoundingClientRect().top - offset;
 			smoothScroll(end, 500, null, context);
 			log('smoothScroll', end);
 		} else {
@@ -64,7 +62,7 @@ class SlotSelection extends React.PureComponent {
 	};
 
 	/**
-	 * @returns {string} the common schedule info if all the variants have the
+	 * @returns {string} the common schedule info if all the tours have the
 	 * same schedule info. Empty string o.w
 	 */
 	getCommonScheduleInfo = () => {
@@ -77,7 +75,7 @@ class SlotSelection extends React.PureComponent {
 		return uniqueScheduleInfos.length === 1 ? scheduleInfoList.get(0) : '';
 	};
 
-	getVariantSlotsListProps = showScheduleInfo => {
+	getTourSlotsListProps = showScheduleInfo => {
 		const {
 			pricing,
 			date,
@@ -94,7 +92,7 @@ class SlotSelection extends React.PureComponent {
 			clickedTourId,
 			onSlotChange,
 			availableSeatsMap,
-			onVariantHover: this.props.onVariantHover,
+			onTourHover: this.props.onTourHover,
 			filteredTime,
 			showScheduleInfo,
 		};
@@ -106,13 +104,13 @@ class SlotSelection extends React.PureComponent {
 			return;
 		}
 		const context = seatingChartUpload
-			? document.getElementsByClassName('variant-slots-list-wrapper')[0]
+			? document.getElementsByClassName('tour-slots-list-wrapper')[0]
 			: window;
 
 		context.addEventListener('scroll', this.onScrollChanged);
 
 		const scrollingWrapper = document.getElementsByClassName(
-			'variant-slots-scrolling-wrapper',
+			'tour-slots-scrolling-wrapper',
 		)[0];
 		scrollingWrapper.addEventListener(
 			'transitionend',
@@ -120,37 +118,37 @@ class SlotSelection extends React.PureComponent {
 		);
 	};
 
-	getHiddenVariants = () => {
+	getHiddenTours = () => {
 		const seatMap = this.props.pricing.get('seatingChartUpload');
 		const context = seatMap
-			? document.getElementsByClassName('variant-slots-list-wrapper')[0]
+			? document.getElementsByClassName('tour-slots-list-wrapper')[0]
 			: window;
 		const scrollTop = seatMap ? context.getBoundingClientRect().top : 0;
 		const scrollBottom = seatMap
 			? context.offsetHeight + context.getBoundingClientRect().top
 			: window.innerHeight;
-		const variantSlotsWrappers = document.querySelectorAll(
-			'.variant-slots-outer-wrapper',
+		const tourSlotsWrappers = document.querySelectorAll(
+			'.tour-slots-outer-wrapper',
 		);
 
-		let bottomHiddenVariant = null;
-		let topHiddenVariant = null;
-		for (let i = 0; i < variantSlotsWrappers.length; i++) {
-			const wrapper = variantSlotsWrappers[i];
+		let bottomHiddenTour = null;
+		let topHiddenTour = null;
+		for (let i = 0; i < tourSlotsWrappers.length; i++) {
+			const wrapper = tourSlotsWrappers[i];
 			const top = wrapper.getBoundingClientRect().top;
 			const bottom = wrapper.getBoundingClientRect().bottom;
 
 			if (bottom < scrollTop) {
-				topHiddenVariant = wrapper;
+				topHiddenTour = wrapper;
 			}
 
 			if (top > scrollBottom && !wrapper.classList.contains('hidden')) {
-				bottomHiddenVariant = wrapper;
+				bottomHiddenTour = wrapper;
 				break;
 			}
 		}
 
-		return { topHiddenVariant, bottomHiddenVariant };
+		return { topHiddenTour, bottomHiddenTour };
 	};
 
 	removeScrollObservers = () => {
@@ -159,14 +157,14 @@ class SlotSelection extends React.PureComponent {
 			return;
 		}
 		const context = seatingChartUpload
-			? document.getElementsByClassName('variant-slots-list-wrapper')[0]
+			? document.getElementsByClassName('tour-slots-list-wrapper')[0]
 			: window;
 
 		if (context)
 			context.removeEventListener('scroll', this.onScrollChanged);
 
 		const scrollingWrapper = document.getElementsByClassName(
-			'variant-slots-scrolling-wrapper',
+			'tour-slots-scrolling-wrapper',
 		)[0];
 		if (scrollingWrapper)
 			scrollingWrapper.removeEventListener(
@@ -176,18 +174,15 @@ class SlotSelection extends React.PureComponent {
 	};
 
 	updateScrollIndicatorState = () => {
-		const {
-			topHiddenVariant,
-			bottomHiddenVariant,
-		} = this.getHiddenVariants();
+		const { topHiddenTour, bottomHiddenTour } = this.getHiddenTours();
 
 		if (this.scrollIndicator) {
-			if (!topHiddenVariant && !bottomHiddenVariant) {
+			if (!topHiddenTour && !bottomHiddenTour) {
 				this.scrollIndicator.classList.add('hidden');
 			} else {
 				this.scrollIndicator.classList.remove('hidden');
 
-				if (topHiddenVariant && !bottomHiddenVariant) {
+				if (topHiddenTour && !bottomHiddenTour) {
 					this.scrollIndicator.classList.add('to-top');
 				} else {
 					this.scrollIndicator.classList.remove('to-top');
@@ -199,11 +194,11 @@ class SlotSelection extends React.PureComponent {
 	render() {
 		const { pricing, onRemoveClickedTour, clickedTourId } = this.props;
 
-		// if the schedule is common for all variants it will be shown outside
-		// at a common place other wise inside each variant
+		// if the schedule is common for all tours it will be shown outside
+		// at a common place other wise inside each tour
 		const commonScheduleInfo = this.getCommonScheduleInfo();
 		const showIndividualScheduleInfo = !commonScheduleInfo;
-		const variantSlotsListProps = this.getVariantSlotsListProps(
+		const tourSlotsListProps = this.getTourSlotsListProps(
 			showIndividualScheduleInfo,
 		);
 
@@ -219,7 +214,7 @@ class SlotSelection extends React.PureComponent {
 						<span>{commonScheduleInfo}</span>
 					</div>
 				) : null}
-				<VariantSlotsList {...variantSlotsListProps} />
+				<TourSlotsList {...tourSlotsListProps} />
 				<div
 					className='scroll-indicator hidden'
 					onClick={this.onScrollIndicatorClicked}

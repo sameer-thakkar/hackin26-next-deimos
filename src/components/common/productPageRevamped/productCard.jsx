@@ -43,9 +43,7 @@ export const ProductCard = styled.div`
 	width: ${({ isAmp }) => (isAmp ? '100%' : '28.3em')};
 	cursor: pointer;
 	outline: none;
-
 	margin: 1.15em;
-	width: 28.3em;
 
 	&:hover {
 		transform: translateY(-0.3em);
@@ -95,6 +93,7 @@ const CardContainer = styled.div`
 const ProductImage = styled.div`
 	overflow: hidden;
 	border-radius: 0.4em;
+
 	img {
 		background: linear-gradient(
 			249.08deg,
@@ -125,13 +124,16 @@ const L2Booster = styled.div`
 	color: ${colors.GREY['88']};
 	align-self: center;
 	justify-self: left;
+
 	span {
-		font-family: ${fonts.HALYARD_TEXT};
+		font-family: ${fonts.HALYARD.TEXT};
 		font-weight: normal;
+		font-style: normal;
 		font-size: 1.2em;
 		line-height: 1.3333333333em;
 		color: ${colors.GREY['88']};
 	}
+
 	svg {
 		height: 1.6em;
 		width: 1.6em;
@@ -146,13 +148,12 @@ const L2BoosterLegacy = styled(L2Booster)`
 	font-weight: 500;
 	font-size: 1.2em;
 	line-height: 0.92;
-	/* align-self: unset; */
 	justify-self: unset;
 `;
 
 const ProductTitle = styled.h3`
 	grid-area: tour-name;
-	font-family: ${fonts.HALYARD_DISPLAY};
+	font-family: ${fonts.HALYARD.DISPLAY};
 	font-style: normal;
 	font-weight: 500;
 	color: ${colors.GREY[44]};
@@ -167,12 +168,14 @@ const ProductRatingContainer = styled.div`
 	justify-self: right;
 	display: flex;
 	align-items: center;
+
 	span {
-		font-family: ${fonts.HALYARD_TEXT};
+		font-family: ${fonts.HALYARD.TEXT};
 		font-style: normal;
 		font-weight: 500;
 		font-size: 1.2em;
 	}
+
 	svg {
 		width: 1em;
 		margin-left: 0.4em;
@@ -185,20 +188,22 @@ const Ratings = styled.div`
 	grid-template-columns: auto auto;
 	grid-column-gap: 0.4em;
 	align-items: center;
+
 	.product-rating {
+		display: flex;
+		align-items: center;
+
 		span {
 			font-size: 12px;
 			line-height: 20px;
 			text-transform: uppercase;
 			color: ${colors.CANDY_PINK_1};
 		}
-		display: flex;
-		align-items: center;
 	}
 `;
 
 const Reviews = styled.div`
-	font-family: ${fonts.HALYARD_TEXT};
+	font-family: ${fonts.HALYARD.TEXT};
 	font-style: normal;
 	font-weight: normal;
 	letter-spacing: 0.05em;
@@ -229,9 +234,11 @@ const Descriptor = styled.div`
 	color: ${colors.GREY['66']};
 	grid-column-gap: 0.8em;
 	align-items: center;
+
 	span {
 		font-size: 1.4em;
 	}
+
 	svg {
 		height: 1.6em;
 		width: 1.6em;
@@ -295,7 +302,7 @@ class ProductCardComponentElements extends React.Component {
 			listingPrice,
 			averageRating,
 			reviewCount,
-			primaryCategory,
+			primaryCollection,
 			cancellationPolicy,
 			allTags,
 			minDuration,
@@ -306,7 +313,7 @@ class ProductCardComponentElements extends React.Component {
 		const hasFreeCancellation = cancellationPolicy
 			? cancellationPolicy.get('cancellable')
 			: false;
-		const { displayName: primaryCategoryDisplayName } = primaryCategory;
+		const { displayName: primaryCollectionDisplayName } = primaryCollection;
 		let productUrl =
 			productURL ||
 			getProductCardClickUrl({
@@ -385,7 +392,7 @@ class ProductCardComponentElements extends React.Component {
 									{cityName
 										? cityName
 										: truncateWithEllipsis({
-												text: primaryCategoryDisplayName,
+												text: primaryCollectionDisplayName,
 												limit: fullWidthCard ? 40 : 25,
 										  })}
 								</LSpan>
@@ -396,7 +403,7 @@ class ProductCardComponentElements extends React.Component {
 								{cityName
 									? cityName
 									: truncateWithEllipsis({
-											text: primaryCategoryDisplayName,
+											text: primaryCollectionDisplayName,
 											limit: fullWidthCard ? 40 : 25,
 									  })}
 							</L2BoosterLegacy>

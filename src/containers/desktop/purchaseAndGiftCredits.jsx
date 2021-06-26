@@ -299,7 +299,7 @@ class PurchaseAndGiftCredits extends Component {
 						!customInputFocused
 					}
 				>
-					<LSpan className='editText' onClick={this.handleEditClick}>
+					<LSpan className='edit-text' onClick={this.handleEditClick}>
 						{strings.CMN_EDIT}
 					</LSpan>
 				</Conditional>

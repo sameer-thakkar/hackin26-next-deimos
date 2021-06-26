@@ -51,7 +51,7 @@ const AlertIcon = styled.div`
 `;
 
 const AlertTitle = styled.div`
-	font-family: ${fonts.HALYARD_DISPLAY};
+	font-family: ${fonts.HALYARD.DISPLAY};
 	grid-area: title;
 	font-size: 1.5rem;
 	font-weight: 500;
@@ -124,7 +124,7 @@ const ModalContent = styled.div`
 `;
 
 const ContentTitle = styled.div`
-	font-family: ${fonts.HALYARD_DISPLAY};
+	font-family: ${fonts.HALYARD.DISPLAY};
 	font-weight: 500;
 	font-size: 2.2rem;
 	margin-bottom: 1.6rem;

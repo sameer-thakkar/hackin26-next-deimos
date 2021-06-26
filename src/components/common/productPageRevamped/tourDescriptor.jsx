@@ -22,7 +22,7 @@ const Descriptor = styled.div`
 	}
 	.label {
 		width: max-content;
-		font-family: ${fonts.HALYARD_TEXT};
+		font-family: ${fonts.HALYARD.TEXT};
 		color: ${colors.GREY['44']};
 		font-size: 1.7rem;
 		margin-left: 0.8rem;

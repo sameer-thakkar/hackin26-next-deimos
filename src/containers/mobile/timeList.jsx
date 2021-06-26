@@ -12,7 +12,7 @@ import { getPriceTag, getStructuredTimeList } from 'Utils/pricingUtils';
 import {
 	getSchedule,
 	isFlexiStart,
-	isSingleVariantProduct,
+	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
 import { trackEvent } from 'Utils/analytics';
 import TimeListItem from 'Components/mobile/timeListItem';
@@ -22,7 +22,7 @@ import PageLoader from 'Components/common/pageLoader';
 import {
 	BOOKING_FLOW_TYPE,
 	INVENTORY_TYPE,
-	VARIANT_FLOW_TYPE,
+	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
@@ -79,28 +79,28 @@ class VerticalTimeList extends React.Component {
 		onTimeChange({
 			id,
 			time: selectedTimeKey,
-			tourId: this.getSelectedVariantId(),
+			tourId: this.getSelectedTourId(),
 			pricing,
 		});
 	};
 
-	getSelectedVariantId = () => this.props.booking.get('selectedTourId');
+	getSelectedTourId = () => this.props.booking.get('selectedTourId');
 
 	getSelectedDate = () => this.props.booking.get('selectedDate');
 
 	getTimeSlots = () => {
 		// TODO: They have to be sorted in such a way that available slots always precede unavailable slots
 		const { pricing } = this.props;
-		const variantId = this.getSelectedVariantId();
+		const tourId = this.getSelectedTourId();
 		const selectedDate = this.getSelectedDate();
 		if (
-			variantId &&
-			pricing.hasIn(['inventoryMap', selectedDate, String(variantId)])
+			tourId &&
+			pricing.hasIn(['inventoryMap', selectedDate, String(tourId)])
 		) {
 			return pricing.getIn([
 				'inventoryMap',
 				selectedDate,
-				String(variantId),
+				String(tourId),
 			]);
 		}
 		return new List();
@@ -145,13 +145,13 @@ class VerticalTimeList extends React.Component {
 			pricing: { inventoryStructure, inventoryMap },
 			tour,
 		} = this.props;
-		if (isSingleVariantProduct(inventoryStructure)) {
-			const variantId = this.getSelectedVariantId();
+		if (isSingleTourProduct(inventoryStructure)) {
+			const tourId = this.getSelectedTourId();
 			const selectedDate = this.getSelectedDate();
-			/* Supply the first inventory assuming the data for all times available will be same when Single Variant Case */
+			/* Supply the first inventory assuming the data for all times available will be same in Single Tour Case */
 			const inventory = inventoryMap.getIn([
 				selectedDate,
-				String(variantId),
+				String(tourId),
 				0,
 			]);
 			const { inventoryType } = tour;
@@ -204,25 +204,24 @@ class VerticalTimeList extends React.Component {
 		const { id, booking, pricing, isSeatmapFlow } = this.props;
 		const { selectedDate, selectedTourId } = booking;
 		const { inventoryStructure } = pricing;
-		const isMultiVariant = !isSingleVariantProduct(inventoryStructure);
+		const isMultiTour = !isSingleTourProduct(inventoryStructure);
 		if (selectedDate) {
 			const structuredTimeList = getStructuredTimeList(
 				this.getTimeSlots(),
 				pricing,
 				isSeatmapFlow,
 			);
-			const variantFlowType = isMultiVariant
-				? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
-				: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW;
+			const tourFlowType = isMultiTour
+				? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
+				: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW;
 			const flowType = isSeatmapFlow
 				? BOOKING_FLOW_TYPE.SEATMAP
-				: variantFlowType;
-			// Analytics Mobile Events # TimeSlots Viewed : Variant Flow and SeatMap Flow
+				: tourFlowType;
 			trackEvent({
 				eventName: 'TimeSlots Viewed',
 				tourGroupId: id,
 				date: selectedDate,
-				variantId: selectedTourId,
+				tourId: selectedTourId,
 				timeSlots: structuredTimeList,
 				flowType,
 			});

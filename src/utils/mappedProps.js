@@ -10,6 +10,7 @@ import {
 	setBookingStage,
 	setBookingTime,
 	setBookingTourId,
+	setBookingVariantId,
 	setCardAddress,
 	setCardCVV,
 	setCardDetails,
@@ -34,7 +35,7 @@ import {
 	getGeolocationCurrency,
 	getHost,
 	getIsFetchingOrderStatusConfirmation,
-	getOrderStatusConfirmation,
+	getOrderStatusConfirmationStatus,
 	getPaymentGateway,
 	getPaymentGatewayKey,
 	getPaymentGatewayType,
@@ -43,12 +44,12 @@ import {
 	getProduct,
 	getProductTags,
 	getSelectedSeatsValidationDetails,
-	getTicket,
+	getTicketMap,
 	getUser,
 	getUserGeoLocation,
 	hasAssociatedPaymentGateway as hasAssociatedPaymentGatewayfromStateUtils,
 	isBot as isBotfromStateUtils,
-	isSingleVariantDiscountedFuture as isSingleVariantDiscountedFuturefromStateUtils,
+	isSingleTourDiscountedFuture as isSingleTourDiscountedFuturefromStateUtils,
 } from './stateUtils';
 import { getCardBin, getCardNumber } from './cardUtils';
 import {
@@ -138,8 +139,11 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 	onSlotChange({ id, pricing, time, tourId }) {
 		dispatch(setBookingSlot({ id, pricing, time, tourId }));
 	},
+	onTourChange({ id, tourId }) {
+		dispatch(setBookingTourId({ id, tourId: Number(tourId) }));
+	},
 	onVariantChange({ id, variantId }) {
-		dispatch(setBookingTourId({ id, tourId: Number(variantId) }));
+		dispatch(setBookingVariantId({ id, variantId: Number(variantId) }));
 	},
 	onSeatMapChange({ id, seatMapInfo }) {
 		dispatch(setBookingSeatMap({ id, seatMapInfo }));
@@ -200,14 +204,14 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 	makeSeatmapBooking(bookingRequest, callback) {
 		dispatch(makeSeatmapBooking(bookingRequest, callback));
 	},
-	getOrderStatusConfirmation(id) {
-		dispatch(fetchOrderStatusConfirmation(id));
+	getOrderStatusConfirmation(itineraryId) {
+		dispatch(fetchOrderStatusConfirmation(itineraryId));
 	},
 	fetchPaymentGateway(tourCountry, bin) {
 		dispatch(fetchPaymentGateway(tourCountry, bin));
 	},
-	fetchTickets(secureId, bookingId) {
-		dispatch(fetchTickets({ secureId, bookingId }));
+	fetchTickets(secureId) {
+		dispatch(fetchTickets({ secureId }));
 	},
 	onFetchBreakup({ id, booking, pricing }) {
 		dispatch(fetchBreakup({ id, booking, pricing }));
@@ -220,6 +224,7 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 	onTimeListClose(id) {
 		dispatch(setBookingTourId({ id, tourId: null }));
+		dispatch(setBookingVariantId({ id, variantId: null }));
 	},
 	onFetchPricing(id) {
 		dispatch(fetchPricing({ productId: id }));
@@ -274,7 +279,7 @@ export const mapStateToProps = (state, ownProps) => {
 		state,
 		getCardBin(getCardNumber({ paymentCard })),
 	);
-	const paymentGatewayCode = getPaymentGateway(
+	const paymentGateway = getPaymentGateway(
 		state,
 		getCardBin(getCardNumber({ paymentCard })),
 		isCardCheckRequired,
@@ -297,11 +302,11 @@ export const mapStateToProps = (state, ownProps) => {
 			'currency',
 			'code',
 		]);
-	const tickets = getTicket(state, id);
+	const ticketMap = getTicketMap(state);
 	const isFetchingOrderStatusConfirmation = getIsFetchingOrderStatusConfirmation(
 		state,
 	);
-	const orderStatusConfirmation = getOrderStatusConfirmation(state);
+	const orderStatusConfirmation = getOrderStatusConfirmationStatus(state);
 	const host = getHost(state);
 	const isBot = isBotfromStateUtils(state);
 	const userGeoLocation = getUserGeoLocation(state);
@@ -316,7 +321,7 @@ export const mapStateToProps = (state, ownProps) => {
 	const isGiftCreditProduct = isGiftCreditProductfromProductUtils(
 		productTags,
 	);
-	const isSingleVariantDiscountedFuture = isSingleVariantDiscountedFuturefromStateUtils(
+	const isSingleTourDiscountedFuture = isSingleTourDiscountedFuturefromStateUtils(
 		state,
 	);
 	const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
@@ -326,7 +331,7 @@ export const mapStateToProps = (state, ownProps) => {
 		id,
 		location,
 		params,
-		paymentGatewayCode,
+		paymentGateway,
 		paymentGatewayType,
 		paymentGatewayKey,
 		paymentMethodsInfo,
@@ -348,7 +353,7 @@ export const mapStateToProps = (state, ownProps) => {
 		trendingProductIds,
 		currencies,
 		currencyCode,
-		tickets,
+		ticketMap,
 		isFetchingOrderStatusConfirmation,
 		orderStatusConfirmation,
 		isApplePayAvailable,
@@ -359,7 +364,7 @@ export const mapStateToProps = (state, ownProps) => {
 		selectedSeatsValidationDetails,
 		productTags,
 		isDigitalExperienceProduct,
-		isSingleVariantDiscountedFuture,
+		isSingleTourDiscountedFuture,
 		geolocationCurrency,
 	};
 };

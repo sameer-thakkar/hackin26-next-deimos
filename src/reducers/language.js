@@ -1,4 +1,4 @@
-import { Map, List } from 'immutable';
+import { List, Map } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
 import Language from 'Models/language';
 

@@ -1,18 +1,17 @@
 import { fromJS, List, Map } from 'immutable';
 import { INVENTORY_TYPE, PROFILE_TYPE } from 'Constants/constants';
-import { getAvailableInventory, getTour } from './pricingUtils';
-import AMBooking from 'Models/AMBooking/booking';
+import {
+	getAvailableInventory,
+	getClientCurrency,
+	getTour,
+} from './pricingUtils';
 import AMBookingDetails from 'Models/AMBooking/bookingDetails';
 import AMBookable from 'Models/AMBooking/bookable';
 import AMPeopleProfile from 'Models/AMBooking/peopleProfile';
 import AMPersonProfile from 'Models/AMBooking/personProfile';
-import {
-	getAMCustomerUser,
-	getAMGroupProfile,
-	getAMPaymentDetails,
-} from './bookingUtils';
+import { getAMGroupProfile } from './bookingUtils';
 import { format, getLocalTimezone, localDateTimetoJSDate } from './dateUtils';
-import { getBreakup, getDiscount, getPricePayable } from './breakupUtils';
+import { getBreakupObject, getDiscount, getPricePayable } from './breakupUtils';
 import { getMaxSubarrayIncreasingByN } from './arrayUtils';
 import { getSmartLookUrl } from './smartLookUtils';
 import { capitalizeFirstLetter } from './stringUtils';
@@ -54,7 +53,7 @@ export const getBookables = seatMapInfo => {
 	return null;
 };
 
-export const getAMBookingDetails = ({
+export const getSeatmapBookingDetails = ({
 	pricing,
 	booking,
 	applyingPromo = false,
@@ -95,11 +94,11 @@ export const getAMBookingDetails = ({
 		.get('tours')
 		.filter(tour => tour.get('id') === selectedTourId);
 	const tourHid = filteredTour.getIn([0, 'hid']);
-	const pricePayable = Number(getPricePayable(getBreakup(booking)));
+	const pricePayable = Number(getPricePayable(getBreakupObject(booking)));
 	const bookables = getBookables(seatMapInfo);
 	const clientLanguage = booking.get('language');
 	const clientTimezone = getLocalTimezone();
-	const clientCurrency = pricing.getIn(['currency', 'code']);
+	const clientCurrency = getClientCurrency(pricing);
 	const billableValue = booking.getIn(['breakup', 'billablePrice', 'value']);
 
 	return new AMBookingDetails({
@@ -120,41 +119,6 @@ export const getAMBookingDetails = ({
 		clientTimezone,
 		billableValue,
 		itineraryComment,
-	});
-};
-
-export const getAMBooking = ({
-	pricing,
-	booking,
-	paymentInfo,
-	comment,
-	affiliateMetadata,
-	paymentGatewayCode,
-	paymentMethod,
-	externalPaymentSourceInfo,
-}) => {
-	const listBookingUserFields = getAMCustomerUser({
-		booking,
-	});
-	const bookingDetails = getAMBookingDetails({
-		pricing,
-		booking,
-		comment,
-		applyingPromo: true,
-	});
-	const paymentDetails = getAMPaymentDetails({
-		paymentInfo,
-		paymentMethod,
-	});
-	return new AMBooking({
-		bookingDetails,
-		paymentDetails,
-		listBookingUserFields,
-		affiliateMetadata,
-		paymentGatewayCode,
-		paymentMethod,
-		usingHeadoutWalletPay: true,
-		externalPaymentSourceInfo,
 	});
 };
 
@@ -208,7 +172,7 @@ export const getSlotDescription = (booking, pricing) => {
 	const time = format(dateTime, 'h:MM tt');
 	const tourId = booking.get('selectedTourId');
 
-	// Handle case of embedded seatmaps - no variant is selected.
+	// Handle case of embedded seatmaps - no tour is selected.
 	if (!tourId) {
 		return time ? `${date}, ${time}` : `${date}`;
 	}

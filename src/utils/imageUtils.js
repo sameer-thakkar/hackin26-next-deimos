@@ -7,12 +7,8 @@ export const getSanitizedImgixUrl = url => {
 
 /**
  * Imgixify the url based on image tag/view width and height
- * @param url image url
- * @param width image tag/view width
- * @param height image tag/view height
- * @returns string Imgixified url with format and size params
  */
-export const getImgixImageUrlFixed = (url, width, height, compression) => {
+export const getImgixImageUrlFixed = ({ url, width, height, compression }) => {
 	const urlCopy = getSanitizedImgixUrl(url).replace(
 		'headout-s3.imgix.net',
 		CDN_IMGIX_BASE_SERVER,
@@ -55,23 +51,23 @@ export const getImgixUrl = ({
 
 // Add the Suffix to Image Url for imgix images
 export const getImgixImageUrl = url => {
-	return getImgixImageUrlFixed(url, 336, 210);
+	return getImgixImageUrlFixed({ url, width: 336, height: 210 });
 };
 
 export const getImgixCarouselImageUrl = url => {
-	return getImgixImageUrlFixed(url, 560, 321);
+	return getImgixImageUrlFixed({ url, width: 560, height: 321 });
 };
 
 export const getImgixCategoryCardImageUrl = url => {
-	return getImgixImageUrlFixed(url, 266, 160);
+	return getImgixImageUrlFixed({ url, width: 266, height: 160 });
 };
 
 export const getCityCardImgixImageUrl = url => {
-	return getImgixImageUrlFixed(url, 235, 138);
+	return getImgixImageUrlFixed({ url, width: 235, height: 138 });
 };
 
 export const getMidasProductImageUrl = url => {
-	return getImgixImageUrlFixed(url, 512, 340);
+	return getImgixImageUrlFixed({ url, width: 512, height: 340 });
 };
 
 export const getLargerFacebookImage = (width, height, imageUrl) => {

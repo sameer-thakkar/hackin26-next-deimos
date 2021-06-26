@@ -175,7 +175,6 @@ export const EN = {
 	PPMI_MISSING_ANY_INFO: 'Missing any information?',
 	PPMO_LET_US_KNOW: "Please let us know what's missing on",
 
-	/* ********************** variant page **************** */
 	// common
 	VP_SEAT: { singular: 'Seat', plural: 'Seats' },
 	VP_UNDO: 'UNDO',
@@ -187,7 +186,7 @@ export const EN = {
 	VP_TITLE_TIME: 'Your starting time',
 	VP_TITLE_SHOWTIME: 'Select a Showtime',
 	VP_TITLE_SELECT_TIME: 'Select your starting time',
-	VP_TITLE_SELECT_VARIANT: 'Select your preference',
+	VP_TITLE_SELECT_PREFERENCE: 'Select your preference',
 	VP_YOUR_STARTING_TIME: 'Your starting time',
 	VP_HAVE_QUESTIONS: 'Have questions?',
 	//productMainSelect.jsx
@@ -223,19 +222,18 @@ export const EN = {
 	TIMELIST_TIMEZONE_DISCLAIMER: '*The start time is in your time zone {0}',
 	// timeListItem.jsx
 	VPTLI_ENTER_INFO: 'Enter anytime within operating hours',
-	VPTLI_ONLY_AVAIL_GIVEN_TIME: 'The event is available only for this time',
 
 	// priceInfo.jsx
 	VPPI_DISCOUNT: '{0}% OFF',
 
-	// variantItem.jsx
+	// tourItem.jsx
 	VPVI_TICKETS_LEFT: 'Only {0} tickets left',
 	VPVI_TICKET_LEFT: 'Only 1 ticket left',
 	VPVI_SELLING_FAST: 'Hurry, selling out fast!',
 	VPVI_NEXT_AVAIL: 'next available at',
 	VPVI_FLEX_ENTRY: 'Flexible entry',
 
-	// variantUtils.js
+	// tourUtils.js
 	VPVD_FIXED: 'Duration: {0}',
 	VPVD_FIX_FLEXI: 'Duration: Flexible hours',
 	VPVD_FLEXI_FLEXI: "Duration: As long as you'd like",
@@ -254,7 +252,7 @@ export const EN = {
 	// orderCard.jsx
 	BPOC_STATUS: {
 		PENDING: {
-			bookingProcessStatus: 'Reservation under Progress...',
+			bookingProcessStatus: 'Reservation under Progress',
 			statusText: 'Tickets sent to email!',
 		},
 		COMPLETED: {
@@ -275,7 +273,7 @@ export const EN = {
 	},
 
 	/* ************** Previous Reservation Details ******************* */
-	// orderCardPopup.jsx
+	// orderDetails.jsx
 	ORDER_DETAILS_HEADERS: {
 		DATE: 'DATE OF RESERVATION',
 		CONTACT: 'CONTACT DETAILS',
@@ -374,8 +372,8 @@ export const EN = {
 			plural: 'Family (2 adults + 3 children)',
 		},
 		FAMILY_2_ADULT_4_CHILDREN: {
-			singular: 'Family (2 adults + 3 children)',
-			plural: 'Family (2 adults + 3 children)',
+			singular: 'Family (2 adults + 4 children)',
+			plural: 'Family (2 adults + 4 children)',
 		},
 		SWISS_TRAVEL_PASS: {
 			singular: 'Swiss Travel Pass',
@@ -403,7 +401,6 @@ export const EN = {
 	CP_FEES_DESC: 'Some Dummy Text Here',
 	CP_SELECT_NUMBER_OF_TIX: 'Select number of tickets',
 	CP_ANY_AGE: 'Any age',
-	CP_GUEST_DETAILS: 'Guests',
 	CP_VALIDATION_TEXT: {
 		SINGULAR: 'Please select at least one ticket to continue',
 		PLURAL: 'Please select at least {0} tickets to continue',
@@ -414,8 +411,8 @@ export const EN = {
 	CP_ADD_DETAILS: 'ADD DETAILS',
 	CP_CONFIRM_BOOKING: 'CONFIRM MY BOOKING',
 	CP_CTA: 'TO FINAL STEP',
-	CP_TOTAL: 'Total Payable',
 	CP_TOTAL_IN_CURRENCY: 'Total (in {0})',
+	CP_YOU_PAY: "You'll pay {0}",
 
 	// bookingSummaryCard.jsx
 	CP_RECEIVE_CASHBACK: "You'll receive {0} cashback",
@@ -487,7 +484,6 @@ export const EN = {
 	CPPC_CASHBACK_APPLIED:
 		'Applied {0}. You will receive {1} additional cashback',
 
-	// userDetails.jsx
 	CPUD_YOUR_DETAILS: 'Enter Guest Details',
 	CPUD_ENTER_DETAILS: 'Enter guest details',
 	CPUD_EMAIL: {
@@ -499,7 +495,7 @@ export const EN = {
 	CPUD_MENTION_COUNTRY: 'Please mention the country code',
 	CPUD_ERROR_NAME: 'Please enter a valid full name',
 	CPUD_ERROR_EMAIL: 'Add valid email ID',
-	CPUD_DROPDOWN_HELP: 'Search or pick your option..',
+	CPUD_DROPDOWN_HELP: 'Search or pick your option',
 	CPUD_NAME_HELPER_TEXT: 'Same as on your ID',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Add full name',
 	CPUD_ERROR_WEIGHT: 'Please enter a valid weight',
@@ -547,9 +543,9 @@ export const EN = {
 	/* ***************** Checkout Page ************** */
 	PMPCMN_RATING: '{0} star rating by {1} customers',
 	PMPCMN_FREE_CANCELLATION: 'Free cancellation upto 24 hours',
-	PMPCMN_ENTER_PAYMENT_DETAILS: 'Enter Payment Details',
+	PMPCMN_ENTER_PAYMENT_DETAILS: 'Enter payment details',
 	PMPCMN_BOOK_TEXT: 'Booking for a friend? Enter their details',
-	PMPCMN_GUESTS: 'Guests',
+	GUESTS: 'Guests',
 	PMPCMN_WALLET_USED: 'Wallet Amount Used',
 	PMPCMN_ENTER_DETAILS: 'Enter your details',
 	PMPCMN_NO_TICKETS_ERROR: 'Please select at least one ticket to continue.',
@@ -603,7 +599,7 @@ export const EN = {
 
 	/* ********** Confirmation Page ******************* */
 	// common
-	CNFCM_RESERVATION: 'RESERVATION ID',
+	BOOKING_ID: 'BOOKING ID',
 	CNFCM_THIS_IS_NOT_FINAL_TICKET:
 		'This is not your final ticket. You will receive a final email confirmation at',
 	CNFCM_SHARE_EXPERIENCE: 'Share this experience',
@@ -772,7 +768,6 @@ export const EN = {
 		description: 'Because one of anything is never enough.',
 	},
 
-	/* ************** Variant Page ******************* */
 	// timesHeader.jsx
 	VPTP_CHOOSE_ONE_OF_THE_BELOW: 'Choose one of the below options',
 
@@ -806,7 +801,6 @@ export const EN = {
 
 	// paymentCardComponent.jsx
 	DCPPD_CARD_EXPIRY: 'Expiry',
-	// groupNumberPicker.jsx
 	/* ************** Review Page ******************* */
 	RP_REVIEWED_IN: 'Reviewed in {0}',
 	RP_SHOW_ALL_REVIEWS: 'Show all reviews',
@@ -955,10 +949,8 @@ export const EN = {
 		CONFIRM_NEW_PASSWORD: 'CONFIRM NEW PASSWORD',
 		ERROR_TEXT: "DOESN'T MATCH",
 	},
-	// CONFIRMATION PAGE
-	CNF_PAGE: {
-		VIEW_TICKETS: 'VIEW TICKETS',
-	},
+
+	VIEW_TICKETS: 'VIEW TICKETS',
 
 	// SEATMAP_SELECT_PAGE
 	SEATMAP_SELECT_PAGE: {
@@ -1086,16 +1078,16 @@ export const EN = {
 			"Unfortunately, we don't support this browser.\n" +
 			'To get the best experience, please download the latest version of Google Chrome, Safari, Firefox or Microsoft Edge.',
 	},
-	//svgVariantWrapper.jsx
+	//svgTourWrapper.jsx
 	SVG_FLOW_VIEW_DESC: 'Your seats will be together with unrestricted view',
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
 	YOU_SAVED: 'You Saved',
-	//variantWrapper.jsx
+	//tourWrapper.jsx
 	SELECT_DATE_AND_TIME: 'Select date and time',
 	//singleDate.jsx
 	NOT_AVAILABLE: 'Not Available',
 
-	//svgVariantScreen.jsx
+	//svgTourScreen.jsx
 	SCREEN_TITLE: {
 		DATE: 'DATE',
 		SHOWTIME: 'SHOWTIME',
@@ -1163,7 +1155,7 @@ export const EN = {
 		CANCELLATION_ANYTIME:
 			'Free cancellation anytime before the start of your experience',
 		CANCELLATION_UNTIL_X_DATE_Y_TIME:
-			'You can cancel for free until {0} on {1} {2} {3}.',
+			'You can cancel for free until {0} on {1} {2} {3}',
 	},
 	LOGIN_MODAL: {
 		TITLE: 'Welcome',
@@ -1240,7 +1232,6 @@ export const EN = {
 		},
 	},
 	TOTAL_PAID: 'Total Paid',
-	ORDER_ID: 'ORDER ID',
 	PURCHASE_AND_GIFT_CREDITS: {
 		HEADING:
 			"Headout Credits is the easiest way to experience the world again with all the flexibility and the saving you'd want.",
@@ -1795,7 +1786,6 @@ export const EN = {
 				'priority access with Headout.',
 		},
 	},
-
 	// FAQs (Selection & Checkout Page)
 	FAQS: {
 		PLACEHOLDERS: {
@@ -2136,4 +2126,21 @@ export const EN = {
 		CARD: 'Credit or Debit Card',
 		IDEAL_CHECKOUT: 'iDEAL',
 	},
+	SELECT_TICKET: 'Select Ticket',
+	SELECT_PREFERRED_DATE: 'Select your preferred date',
+	SELECT_PREFERRED_TIME: 'Select your preferred time',
+	SELECT_TICKET_TYPE: 'Select your ticket type',
+	PROCEED_TO_PAYMENT: 'Proceed To Payment',
+	ITINERARY_ID: 'Itinerary ID',
+	AVAILABLE_ONLY_ON_DATE: 'This experience is available only on this date',
+	AVAILABLE_ONLY_ON_TIME: 'This experience is available only at this time',
+	AVAILABLE_ONLY_ON_DATE_TIME:
+		'This experience is available only on this date and time',
+	UNAVAILABLE_ON_DATE: 'Unavailable on this date',
+	GROUP_PRICE_DISPLAYED: 'Price displayed is total for the group',
+	GROUP_OF: 'Group of {0}',
+	ENTER_DETAILS: 'Enter the details',
+	PRIMARY_GUEST: 'Primary Guest',
+	GUEST_NUMBER: 'Guest {0}',
+	NUMBER_OF_HOURS: '{0} hours',
 };

@@ -37,7 +37,7 @@ const EXCLUDED_PRODUCT_TAGS = {
 		PRODUCT_TAG_TYPE.GIFT_CREDIT,
 		PRODUCT_TAG_TYPE.DISCOUNTED_FUTURES,
 	],
-	[CHECKOUT_SECTIONS.BOOKING_SUMMARY_CARD.VARIANT_INFO]: [
+	[CHECKOUT_SECTIONS.BOOKING_SUMMARY_CARD.TOUR_INFO]: [
 		PRODUCT_TAG_TYPE.SELF_CREDIT,
 		PRODUCT_TAG_TYPE.GIFT_CREDIT,
 	],
@@ -159,11 +159,11 @@ export const showPaxInfoOnBookingSummary = productTags =>
 		),
 	);
 
-export const showVariantInfoOnBookingSummary = productTags =>
+export const showTourInfoOnBookingSummary = productTags =>
 	ifProductHaveValidTags(
 		productTags,
 		getExcludedProductTagsForType(
-			CHECKOUT_SECTIONS.BOOKING_SUMMARY_CARD.VARIANT_INFO,
+			CHECKOUT_SECTIONS.BOOKING_SUMMARY_CARD.TOUR_INFO,
 		),
 	);
 

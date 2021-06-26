@@ -15,7 +15,7 @@ import { fetchUserDetails } from 'Thunks/user';
 import { fetchCities } from 'Thunks/city';
 import { fetchSuperCategoriesAll } from 'Thunks/category';
 import { fetchReferralInformation } from 'Thunks/referral';
-import { injectReducers, withReducers } from 'Store/injectReducers';
+import { injectReducers } from 'Store/injectReducers';
 import { referralStore } from 'Reducers/referral';
 import { categoryStore } from 'Reducers/category';
 import { productStore } from 'Reducers/product';

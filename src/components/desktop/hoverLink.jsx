@@ -3,27 +3,13 @@ import PropTypes from 'prop-types';
 import Link from 'next/link';
 
 class HoverLink extends React.Component {
-	constructor(props) {
-		super(props);
-		this.state = { showPopup: false };
-	}
-
-	shouldComponentUpdate(nextProps, nextState) {
-		return (
-			this.props.to !== nextProps.to ||
-			this.props.className !== nextProps.className ||
-			this.props.onClick !== nextProps.onClick ||
-			this.props.text !== nextProps.text ||
-			this.props.isLink !== nextProps.isLink ||
-			this.props.children !== nextProps.children ||
-			this.state.showPopup !== nextState.showPopup
-		);
-	}
+	state = { showPopup: false };
 
 	onClick = () => {
 		const { showPopup } = this.state;
 		showPopup ? this.hidePopupBox() : this.showPopupBox();
 	};
+
 	getLinkTextElement = () => {
 		const { to, className, text, children, isLink, href } = this.props;
 		const { showPopup } = this.state;
@@ -79,15 +65,18 @@ class HoverLink extends React.Component {
 			</Link>
 		);
 	};
+
 	toggleHover = () => {
 		this.setState({ showHover: !this.state.showHover });
 	};
+
 	showPopupBox = () => {
 		if (this.timer) {
 			clearTimeout(this.timer);
 		}
 		this.setState({ showPopup: true });
 	};
+
 	hidePopupBox = () => {
 		this.timer = setTimeout(() => {
 			this.setState({ showPopup: false });

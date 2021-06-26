@@ -8,14 +8,12 @@ import {
 	PAYMENT_METHOD,
 } from 'Constants/constants';
 
-import {
-	getGifteeEmailFromUserFields,
-	getUserEmailFromUserFields,
-} from './bookingUtils';
+import { getCommonTourUserFields } from './bookingUtils';
 
 import {
 	checkEmail,
 	checkFullName,
+	getCustomerCount,
 	getFieldId,
 	getTotalPassengersFromBooking,
 	getUserFieldErrorMessage,
@@ -83,14 +81,15 @@ export const getUserFieldValidationFunc = ({ name }) => {
 	}
 };
 
-export const validateUserFieldsInBookingData = booking => {
-	const { userFields } = booking;
+export const validateUserFieldsInBookingData = (booking, isCombo) => {
+	let userFields;
+	if (isCombo) {
+		userFields = getCommonTourUserFields(booking);
+	} else {
+		userFields = booking.get('userFields');
+	}
 	const errorsArray = [];
-	const email = getUserEmailFromUserFields({ userFields });
-	const giftRecipientEmail = getGifteeEmailFromUserFields({
-		userFields,
-	});
-	userFields.forEach(user => {
+	userFields.forEach((user, guestIndex) => {
 		user.forEach(field => {
 			const {
 				value: fieldValue,
@@ -99,11 +98,15 @@ export const validateUserFieldsInBookingData = booking => {
 				unFormattedValue,
 				required,
 			} = field;
+
+			if (isCombo && (fieldName === FIELD_NAME.CUSTOM || guestIndex > 0))
+				return;
+
 			const fieldId = getFieldId(field);
 			const validationFunc = getUserFieldValidationFunc(field);
 			const errorMsg = getUserFieldErrorMessage(field);
 			const error = (
-				fieldValue && fieldName === 'PHONE'
+				fieldValue && fieldName === FIELD_NAME.PHONE
 					? checkPhoneNumberValidity({
 							value: unFormattedValue,
 							countryDialCode,
@@ -113,13 +116,6 @@ export const validateUserFieldsInBookingData = booking => {
 			)
 				? ''
 				: errorMsg;
-			if (email === giftRecipientEmail) {
-				errorsArray.push({
-					isValid: false,
-					error: strings.PMPCMN_BUY_CREDITS_SAME_EMAIL,
-					fieldId: getFieldId({ name: FIELD_NAME.EMAIL }),
-				});
-			}
 			if (error && required) {
 				const isValid = !error;
 				errorsArray.push({ isValid, error, fieldId });
@@ -141,7 +137,7 @@ const validateBookingDataOnSelectPage = booking => {
 	const bookingError = () => (booking ? '' : UNKNOWN_ERROR);
 	const bookingIdError = () => (booking.get('id') ? '' : UNKNOWN_ERROR);
 	const tourIdError = () =>
-		booking.get('selectedTourId') ? '' : 'Please select a valid variant';
+		booking.get('selectedTourId') ? '' : 'Please select a valid tour';
 	const dateError = () =>
 		booking.get('selectedDate') ? '' : 'Please select a valid date';
 	const timeError = () =>
@@ -156,6 +152,48 @@ const validateBookingDataOnSelectPage = booking => {
 	return { isValid, error };
 };
 
+const validateCombosBookingDataOnSelectPage = booking => {
+	const bookingError = () => (booking ? '' : UNKNOWN_ERROR);
+	const { comboSelections, id } = booking;
+	const bookingIdError = () => (id ? '' : UNKNOWN_ERROR);
+	const comboSelectionError = () =>
+		comboSelections
+			?.valueSeq()
+			.toArray()
+			.map(tourSelections => {
+				const {
+					selectedTourDate,
+					selectedTourTime,
+					tourSelectionMap,
+					tourGroupSize,
+				} = tourSelections;
+				const customerCount = getCustomerCount({
+					selectionMap: tourSelectionMap,
+					groupSize: tourGroupSize,
+				});
+				switch (true) {
+					case !selectedTourDate:
+						return 'Please select a valid date';
+					case !selectedTourTime:
+						return 'Please select a valid time';
+					case customerCount === 0:
+						return strings.PMPCMN_NO_TICKETS_ERROR;
+					default:
+						return '';
+				}
+			})
+			.find(err => !!err) || '';
+	const variantIdError = () =>
+		booking.get('selectedVariantId') ? '' : 'Please select a valid variant';
+	const error =
+		bookingError() ||
+		bookingIdError() ||
+		variantIdError() ||
+		comboSelectionError();
+	const isValid = !error;
+	return { isValid, error };
+};
+
 const validateBookingDataOnCheckoutPage = ({
 	booking,
 	paymentCard,
@@ -164,31 +202,40 @@ const validateBookingDataOnCheckoutPage = ({
 	maxNumber,
 	paymentMethodsInfo,
 	customPaymentFieldValues,
+	isCombo,
 }) => {
 	const bookingError = () => (booking ? '' : UNKNOWN_ERROR);
+
 	const numberOfTixError = () =>
-		getTotalPassengersFromBooking(booking) > 0
+		isCombo || getTotalPassengersFromBooking(booking) > 0
 			? ''
-			: 'Please select at least one ticket to continue.';
+			: strings.PMPCMN_NO_TICKETS_ERROR;
 
 	const maxNumberOfBookingError = () =>
-		getTotalPassengersFromBooking(booking) > maxNumber
+		!isCombo && getTotalPassengersFromBooking(booking) > maxNumber
 			? strings.formatString(strings.CPUD_ERROR_MAX_PAX, maxNumber)
 			: '';
+
 	const userFieldsError = () => {
-		const userFieldsValidity = validateUserFieldsInBookingData(booking);
+		const userFieldsValidity = validateUserFieldsInBookingData(
+			booking,
+			isCombo,
+		);
 		return userFieldsValidity.isValid ? '' : userFieldsValidity.error;
 	};
+
 	const promoCodeError = () => {
 		const promoCodeValidity = validatePromoCodeInBookingData(booking);
 		return promoCodeValidity.isValid ? '' : promoCodeValidity.error;
 	};
+
 	const paymentDetailsError = () => {
 		if (finalPrice === 0 || paymentMethod !== PAYMENT_METHOD.CARD)
 			return '';
 		const cardValidity = validateCardDetailsInBookingData(paymentCard);
 		return cardValidity.isValid ? '' : cardValidity.error;
 	};
+
 	const customPaymentFieldError = () => {
 		const customFields = paymentMethodsInfo.find(
 			({ paymentMethod: method }) => method === paymentMethod,
@@ -223,9 +270,12 @@ export const validateBookingData = ({
 	maxNumber,
 	paymentMethodsInfo,
 	customPaymentFieldValues,
+	isCombo,
 }) => {
 	const selectPageError = () => {
-		const selectPageValidity = validateBookingDataOnSelectPage(booking);
+		const selectPageValidity = isCombo
+			? validateCombosBookingDataOnSelectPage(booking)
+			: validateBookingDataOnSelectPage(booking);
 		return selectPageValidity.isValid ? '' : selectPageValidity.error;
 	};
 	const checkoutPageError = () => {
@@ -237,6 +287,7 @@ export const validateBookingData = ({
 			maxNumber,
 			paymentMethodsInfo,
 			customPaymentFieldValues,
+			isCombo,
 		});
 		return checkoutPageValidity.isValid ? '' : checkoutPageValidity.error;
 	};

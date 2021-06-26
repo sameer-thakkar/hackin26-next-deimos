@@ -62,7 +62,7 @@ class OrderDetails extends Record(
 		startPoint: null,
 		startTime: null,
 		time: null,
-		variantName: null,
+		tourName: null,
 		wasLoggedIn: null,
 	},
 	'OrderDetails',
@@ -71,7 +71,7 @@ class OrderDetails extends Record(
 	public time: number;
 	public productName: string;
 	public productId: number;
-	public variantName: string;
+	public tourName: string;
 	public startDate: string;
 	public startTime: string;
 	public groupBooking: boolean;

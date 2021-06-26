@@ -1,75 +1,98 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { connect } from 'react-redux';
+import { fromJS, List } from 'immutable';
 import {
 	format,
 	getLocalTimezoneSuffix,
 	localDateTimetoJSDate,
-	toLocalDateTime,
 } from 'Utils/dateUtils';
 import { truncateToWord } from 'Utils/stringUtils';
-import OrderCardPopupContainer from 'Containers/mobile/orderCardPopup';
+import OrderDetails from 'Containers/mobile/orderDetails';
 import {
 	DIGITAL_EXPERIENCE_CITY_CODE,
 	ORDER_STATUS_TYPES,
-	PRODUCT_TAG_TYPE,
 } from 'Constants/constants';
-import EmbedSVG from '../common/embedSVG';
 import { strings } from 'Constants/strings';
-import LSpan from '../common/localizedTags/localizedSpan';
-import Conditional from '../common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import {
 	CrossIconSvg,
 	MailIconSvg,
 	WaitIconSvg,
 } from 'Assets/svg/orderStatusSection';
+import { getOrderDetails } from 'Utils/stateUtils';
+import { fetchOrderDetails } from 'Thunks/order';
+import { Chevron } from 'Assets/commonSvgs';
+import colors from 'Static/typography/colors';
+import { formatPrice } from 'Utils/gen';
+import Conditional from 'Components/common/conditional';
+import { CloseSvg } from 'Assets/svg/alert';
 
-class OrderCardComponent extends React.Component {
-	static propTypes = {
-		orderCard: PropTypes.object,
-		isOpen: PropTypes.bool,
-		onClickOpen: PropTypes.func,
-		onClickClose: PropTypes.func,
+const OrderCardSection = ({
+	itineraryId,
+	orderCard,
+	orderDetailsList,
+	isOpen,
+	onClickOpen,
+	onClickClose,
+	getOrderDetails,
+}) => {
+	React.useEffect(() => {
+		if (!orderDetailsList) {
+			getOrderDetails(itineraryId);
+		}
+	}, [getOrderDetails, itineraryId, orderDetailsList]);
+
+	const [tourIndex, selectTourIndex] = React.useState(0);
+
+	if (!orderCard || !orderDetailsList) return null;
+
+	const {
+		startDate,
+		startTime,
+		cityCode,
+		pricePayed,
+		pricePayedCurrency,
+		productName,
+		variantName,
+		orderStatus,
+		groupSize,
+		groupBooking,
+		bookingSplitUp,
+	} = orderCard;
+	const isDigitalExperience = cityCode === DIGITAL_EXPERIENCE_CITY_CODE;
+	const timezoneSuffix = isDigitalExperience ? getLocalTimezoneSuffix() : '';
+	const dateTime = localDateTimetoJSDate(startDate, startTime);
+	const date = format(dateTime, "d mmm 'yy");
+	const time = format(dateTime, 'h:MM tt');
+	const isComboBooking = orderDetailsList?.size > 1;
+	const splitUp = bookingSplitUp?.toJS();
+	const splitUpInfo = groupBooking
+		? `Group: ${groupSize}`
+		: Object.keys(splitUp)
+				?.map(key => `${splitUp[key]} ${key}`)
+				.join(', ');
+
+	const close = e => {
+		if (isOpen) {
+			e.stopPropagation();
+			onClickClose();
+		}
 	};
 
-	constructor(props, context) {
-		super(props, context);
-	}
-
-	onClickOpen = () => {
-		this.props.onClickOpen(this.props.orderCard.get('id'));
-	};
-
-	onClickClose = e => {
-		e.stopPropagation();
-		this.props.onClickClose(this.props.orderCard.get('id'));
-	};
-
-	getSvg = svgId => <EmbedSVG path={this.bookingPageSvg} symbolID={svgId} />;
-
-	getCloseArrow = () => (
-		<div className='close-card' onClick={this.onClickClose}>
-			{this.getSvg('cross-icon')}
+	const getCloseArrow = () => (
+		<div className='close-card' onClick={close}>
+			<CloseSvg />
 		</div>
 	);
 
-	getOpenArrow = () => (
-		<div className='open-card'>{this.getSvg('right-arrow')}</div>
+	const getOpenArrow = () => (
+		<div className='open-card'>
+			<Chevron orientation='right' strokeColor={colors.PINK} />
+		</div>
 	);
 
-	getBookingSplitUp = splitUpInfo =>
-		Object.keys(splitUpInfo)
-			.map(key => `${splitUpInfo[key]} ${key}`)
-			.join(', ');
-
-	getSplitUpInfo = orderCard => {
-		const isGroupBooking = orderCard.get('groupBooking');
-		if (isGroupBooking) {
-			return `Group: ${orderCard.get('groupSize')}`;
-		}
-		return this.getBookingSplitUp(orderCard.get('bookingSplitUp').toJS());
-	};
-
-	getOrderStatusText = status => {
+	const getOrderStatusText = status => {
 		switch (status) {
 			case ORDER_STATUS_TYPES.PENDING:
 				return (
@@ -103,102 +126,83 @@ class OrderCardComponent extends React.Component {
 		}
 	};
 
-	componentName = 'order-card';
-
-	render() {
-		const { orderCard, isOpen } = this.props;
-		const tempStartDate = orderCard.get('startDate');
-		const tempStartTime = orderCard.get('startTime');
-		const isDigitalExperience =
-			orderCard.get('cityCode') === DIGITAL_EXPERIENCE_CITY_CODE;
-		const { date: startDate, time: startTime } = isDigitalExperience
-			? toLocalDateTime(tempStartDate, tempStartTime, 'UTC')
-			: { date: tempStartDate, time: tempStartTime };
-		const timezoneSuffix = isDigitalExperience
-			? getLocalTimezoneSuffix()
-			: '';
-		const { bookingType } = orderCard;
-		const isDiscountedFutures = bookingType === PRODUCT_TAG_TYPE.FUTURES;
-		const dateTime = localDateTimetoJSDate(
-			orderCard.get('startDate'),
-			orderCard.get('startTime'),
-		);
-		const date = format(dateTime, "d mmm 'yy");
-		const time = format(dateTime, 'h:MM tt');
-		return (
-			<div className='order-card'>
-				<div
-					className={
-						isOpen ? 'open card-container' : 'closed card-container'
-					}
-				>
-					<div className='card-content-wrapper'>
-						<div
-							className='card-small-wrapper'
-							onClick={!isOpen ? this.onClickOpen : null}
-						>
-							<div className='name-arrow-info'>
-								<div className='product-name'>
-									<span>{orderCard.get('productName')}</span>
-								</div>
-								<div className='open-close-arrow'>
-									{isOpen
-										? this.getCloseArrow()
-										: this.getOpenArrow()}
-								</div>
+	return (
+		<div className='order-card'>
+			<div
+				className={
+					isOpen ? 'open card-container' : 'closed card-container'
+				}
+			>
+				<div className='card-content-wrapper'>
+					<div
+						className='card-small-wrapper'
+						onClick={!isOpen ? onClickOpen : null}
+					>
+						<div className='name-arrow-info'>
+							<div className='product-name'>
+								<span>{productName}</span>
 							</div>
-							<Conditional if={!isDiscountedFutures}>
-								<div className='time-variant-info'>
-									<span className='date'>{`${date}, `}</span>
-									<span>{`${time}${timezoneSuffix}, ${truncateToWord(
-										orderCard.get('variantName'),
-										20,
-									)}`}</span>
-								</div>
-							</Conditional>
-							<Conditional if={isDiscountedFutures}>
-								<div className='time-variant-info'>
-									<span>{`${truncateToWord(
-										orderCard.get('variantName'),
-										20,
-									)}`}</span>
-								</div>
-							</Conditional>
-							<div className='splitup-price-info'>
-								<div className='splitup'>
-									{this.getSplitUpInfo(orderCard)}
-								</div>
-								<div className='price'>
-									{`${orderCard.getIn([
-										'pricePayedCurrency',
-										'localSymbol',
-									])}${orderCard.get('pricePayed')}`}
-								</div>
-							</div>
-							<div className='cuts-and-line'>
-								<div className='cut-left' />
-								<div className='cut-right' />
-							</div>
-							<div className='order-status'>
-								{!isOpen
-									? this.getOrderStatusText(
-											orderCard.get('orderStatus'),
-									  )
-									: null}
+							<div className='open-close-arrow'>
+								{isOpen ? getCloseArrow() : getOpenArrow()}
 							</div>
 						</div>
-						{isOpen ? (
-							<OrderCardPopupContainer
-								orderId={orderCard.get('id')}
-								isDiscountedFutures={isDiscountedFutures}
-								isDigitalExperience={isDigitalExperience}
-							/>
-						) : null}
+						<div className='time-tour-info'>
+							<span className='date'>{`${date}, `}</span>
+							<span>{`${time}${timezoneSuffix}, ${truncateToWord(
+								variantName,
+								20,
+							)}`}</span>
+						</div>
+						<div className='splitup-price-info'>
+							<div className='splitup'>{splitUpInfo}</div>
+							<div className='price'>
+								{formatPrice(pricePayed, pricePayedCurrency)}
+							</div>
+						</div>
+						<div className='cuts-and-line'>
+							<div className='cut-left' />
+							<div className='cut-right' />
+						</div>
+						<div className='order-status'>
+							{!isOpen ? getOrderStatusText(orderStatus) : null}
+						</div>
 					</div>
+					<Conditional if={isOpen}>
+						<OrderDetails
+							orderDetails={fromJS(
+								orderDetailsList?.get(tourIndex || 0),
+							)}
+							isComboBooking={isComboBooking}
+							isDigitalExperience={isDigitalExperience}
+						/>
+					</Conditional>
 				</div>
 			</div>
-		);
-	}
-}
+		</div>
+	);
+};
 
-export default OrderCardComponent;
+OrderCardSection.propTypes = {
+	itineraryId: PropTypes.number.isRequired,
+	orderCard: PropTypes.object,
+	isOpen: PropTypes.bool,
+	onClickOpen: PropTypes.func,
+	onClickClose: PropTypes.func,
+	orderDetailsList: PropTypes.instanceOf(List),
+	getOrderDetails: PropTypes.func.isRequired,
+};
+
+const mapStateToProps = (state, ownProps) => ({
+	orderDetailsList: getOrderDetails(state, ownProps.itineraryId),
+});
+
+const mapDispatchToProps = {
+	getOrderDetails: fetchOrderDetails,
+};
+
+const OrderCard = connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(OrderCardSection);
+
+export default OrderCard;

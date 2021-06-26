@@ -1,135 +1,179 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import { Map } from 'immutable';
+import { connect } from 'react-redux';
 import {
-	getCitiesMap,
+	Container,
+	ContainerItem,
+	Link,
+	TextBlock as Text,
+} from '@headout/aer';
+import { getApiString, getLocationObjectFromRouter } from 'Utils/urlUtils';
+import {
+	getBooking,
 	getCurrentCity,
 	getCurrentCityCode,
+	getCurrentPage,
+	getDomainConfig,
+	getHost,
+	getItineraryProductId,
 	getProduct,
+	getUserLandingUrl,
 } from 'Utils/stateUtils';
-import Logo from '../common/logo';
-import SupportOptionsDropdown from 'Components/desktop/supportOptions';
-import HeaderLoginBoxWrapper from './headerLoginBoxWrapper';
+import CheckoutFlowStageDisplay from 'Components/desktop/checkoutFlowStageDisplay';
+import HeaderLoginBox from './headerLoginBox';
+import Logo from 'Containers/common/logo';
 import { strings } from 'Constants/strings';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { getPhoneNumber } from 'Utils/cityUtils';
-import { HEADOUT_SUPPORT_LINE } from 'Constants/constants';
-import { constructCityURL } from 'Utils/urlUtils';
-import { RightArrowSvg, SupportIconSvg } from 'Assets/svg/productPage';
+import Conditional from 'Components/common/conditional';
+import { HelpIcon } from 'Assets/svg/header';
 
-class BookingFlowHeaderElements extends React.PureComponent {
-	static propTypes = {
-		id: PropTypes.number.isRequired,
-		product: PropTypes.object.isRequired,
-		location: PropTypes.object.isRequired,
-		currentCity: PropTypes.object,
-		showBreadCrumbs: PropTypes.bool,
-		currentCityCode: PropTypes.string,
-		citiesMap: PropTypes.instanceOf(Map).isRequired,
-		paramLang: PropTypes.string,
-	};
-
-	getBreadCrumbText = i => {
+class BookingFlowHeaderElement extends React.Component {
+	getFeedClickUrl = () => {
 		const {
-			product: { name },
+			currentCityCode,
+			landingUrl,
+			host,
+			currentCity,
+			lang,
 		} = this.props;
-		switch (i) {
-			case 0:
-				return name.toUpperCase();
-			case 1:
-				return strings.SEATMAP_SELECT_PAGE.SEATS;
-			case 2:
-				return strings.SEATMAP_SELECT_PAGE.CONFIRM_PAY;
-			default:
-				return '';
+		if (landingUrl) {
+			return landingUrl;
 		}
+		if (host.startsWith('book.')) {
+			return `//${host.replace('book.', 'www.')}`;
+		}
+		if (currentCityCode) {
+			return currentCity.getIn(['urlSlugs', getApiString(lang)]);
+		}
+		return '/';
 	};
-
-	getStageIndex = () => {
-		const {
-			location: { pathname },
-		} = this.props;
-		return pathname.includes('checkout') ? 2 : 1;
-	};
-
-	getBreadCrumbs = () =>
-		[...Array(3)].map((_, i) => {
-			const breadCrumbName = this.getBreadCrumbText(i);
-			return (
-				<div className='breadcrumb-single'>
-					<LSpan
-						className={`text ${
-							i === this.getStageIndex() ? 'red' : 'bold-text'
-						} ${i === 0 ? 'bold-text' : ''} ${
-							i === 2 && this.getStageIndex() === 1
-								? 'normal-text'
-								: ''
-						} `}
-					>
-						{`${i + 1}. ${breadCrumbName}`}
-					</LSpan>
-					<RightArrowSvg />
-				</div>
-			);
-		});
 
 	render() {
 		const {
-			currentCity,
-			showBreadCrumbs,
-			currentCityCode,
-			citiesMap,
-			paramLang,
+			product: { id, name, urlSlugs },
+			location,
+			host,
+			loginConfig: { showWrapper },
+			showHelpLink,
+			isConfirmationStage,
+			booking: { instantCheckout },
 		} = this.props;
-		const phoneNumber = currentCity
-			? getPhoneNumber(currentCity)
-			: HEADOUT_SUPPORT_LINE;
 		return (
-			<div className='booking-header-wrapper'>
-				<div className='booking-header'>
-					<div className='logo-container'>
-						<Logo
-							clickUrl={constructCityURL({
-								currentCityCode,
-								citiesMap,
-								paramLang,
-							})}
-						/>
-					</div>
-					{showBreadCrumbs ? (
-						<div className='breadcrumbs-container'>
-							{this.getBreadCrumbs()}
-						</div>
-					) : null}
-					<div className='supportLoginContainer'>
-						<div className='support-container'>
-							<SupportIconSvg />
-							<SupportOptionsDropdown
-								currentCityPhoneNumber={phoneNumber}
+			<div
+				id='checkout-header'
+				className='border-b border-chalk sticky z-full w-full bg-white min-width-1248'
+				style={{ top: 0, zIndex: 999 }}
+			>
+				<Container
+					justify='between'
+					align='center'
+					maxWidth={1248}
+					minWidth={1248}
+					tailwind='py-2.5 ml-auto mr-auto w-full'
+				>
+					<ContainerItem id='header-left-section' width='1/6'>
+						<ContainerItem id='header-logo-section'>
+							<Logo
+								clickUrl={this.getFeedClickUrl()}
+								whitewash={false}
 							/>
-						</div>
-						<div className='login-box-container'>
-							<HeaderLoginBoxWrapper showWishlist={false} />
-						</div>
-					</div>
-				</div>
+						</ContainerItem>
+					</ContainerItem>
+					<ContainerItem width='1/2' tailwind='ml-3'>
+						<Conditional
+							if={!isConfirmationStage && !instantCheckout}
+						>
+							<CheckoutFlowStageDisplay
+								id={id}
+								location={location}
+								productName={name}
+								host={host}
+								urlSlugs={urlSlugs}
+							/>
+						</Conditional>
+					</ContainerItem>
+					<ContainerItem
+						id='header-right-section'
+						width='1/3'
+						tailwind='ml-3'
+					>
+						<Container
+							align='center'
+							justify='end'
+							tailwind='w-full'
+						>
+							<Conditional if={showHelpLink}>
+								<ContainerItem>
+									<Link
+										prefetch={false}
+										href='/help'
+										target='_blank'
+									>
+										<Text size='2' color='davy-grey mr-1.5'>
+											<HelpIcon className='h-2.5 w-2 mr-1 inline' />
+											{strings.HELP_PAGE.HELP}
+										</Text>
+									</Link>
+								</ContainerItem>
+							</Conditional>
+							<Conditional if={showWrapper}>
+								<ContainerItem>
+									<HeaderLoginBox checkoutFlow={true} />
+								</ContainerItem>
+							</Conditional>
+						</Container>
+					</ContainerItem>
+				</Container>
 			</div>
 		);
 	}
 }
 
-const mapStateToProps = (state, ownProps) => ({
-	product: getProduct(state, ownProps.id),
-	currentCity: getCurrentCity(state),
-	currentCityCode: getCurrentCityCode(state),
-	citiesMap: getCitiesMap(state),
-	paramLang: ownProps.router.query.lang,
-});
+BookingFlowHeaderElement.propTypes = {
+	showHeader: PropTypes.bool,
+	location: PropTypes.object.isRequired,
+	host: PropTypes.string.isRequired,
+	landingUrl: PropTypes.string,
+	product: PropTypes.object.isRequired,
+	currentPage: PropTypes.string.isRequired,
+	currentCityCode: PropTypes.string,
+	currentCity: PropTypes.object.isRequired,
+	currentCityPhoneNumber: PropTypes.string,
+	loginConfig: PropTypes.object.isRequired,
+	showHelpLink: PropTypes.bool.isRequired,
+	productTags: PropTypes.array,
+	isConfirmationStage: PropTypes.bool,
+};
+
+const mapStateToProps = (state, ownProps) => {
+	const { query, pathname, asPath } = ownProps.router;
+	const { id, lang = 'en' } = query;
+	return {
+		location: getLocationObjectFromRouter(query, pathname, asPath),
+		host: getHost(state),
+		landingUrl: getUserLandingUrl(state),
+		product: getProduct(
+			state,
+			id || getItineraryProductId(state, query.piid),
+		),
+		booking: getBooking(
+			state,
+			id || getItineraryProductId(state, query.piid),
+		),
+		currentPage: getCurrentPage(state),
+		currentCityCode: getCurrentCityCode(state),
+		currentCity: getCurrentCity(state),
+		lang,
+		currentCityPhoneNumber: getCurrentCity(state)
+			? getCurrentCity(state).get('phoneNumber')
+			: '+1 347-897-0100',
+		loginConfig: getDomainConfig(state, ['login']),
+		showHelpLink: getDomainConfig(state, ['showHelpLink']),
+	};
+};
 
 const BookingFlowHeader = withRouter(
-	connect(mapStateToProps)(BookingFlowHeaderElements),
+	connect(mapStateToProps, null)(BookingFlowHeaderElement),
 );
 
 export default BookingFlowHeader;

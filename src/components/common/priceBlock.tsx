@@ -1,3 +1,4 @@
+import React from 'react';
 import Price from './price';
 import styled from 'styled-components';
 import fonts from 'Static/typography/fonts';
@@ -14,6 +15,7 @@ export const StyledPriceBlock = styled.div`
 	grid-column-gap: 0.8em;
 	align-items: end;
 	text-transform: uppercase;
+
 	.tour-price {
 		grid-column: 1 / 2;
 		font-family: ${fonts.GRAPHIK};
@@ -22,6 +24,7 @@ export const StyledPriceBlock = styled.div`
 		font-size: 1.6em;
 		line-height: 1;
 	}
+
 	.tour-scratch-price {
 		grid-column: 1 / 3;
 		font-family: ${fonts.AVENIR};
@@ -31,6 +34,7 @@ export const StyledPriceBlock = styled.div`
 		line-height: 1.1;
 		color: ${colors.GREY['66']};
 		text-transform: lowercase;
+
 		& > span {
 			text-transform: uppercase;
 			text-decoration: line-through;
@@ -74,6 +78,7 @@ const PriceBlock = ({
 	prefix = true,
 	showSavings = false,
 	hasDf = false,
+	saveStringOverride = '',
 }: {
 	showScratchPrice?: boolean;
 	listingPrice: any;
@@ -81,14 +86,21 @@ const PriceBlock = ({
 	showSavings?: boolean;
 	cashback?: string;
 	hasDf?: boolean;
+	saveStringOverride?: string;
 }) => {
 	if (!listingPrice && hasDf) return null;
+
 	if (!listingPrice) return <UnavailableTag />;
+
 	const { originalPrice, finalPrice, currencyCode, otherPricesExist } =
 		listingPrice || {};
-	const savings =
-		listingPrice && showSavings ? getSavingsPercent(listingPrice) : -1;
-	const savingsString = getSavingsString(savings, cashback);
+	const savingsPercentage = getSavingsPercent(listingPrice);
+	const savings = listingPrice && showSavings ? savingsPercentage : 0;
+	const savingsString = getSavingsString(
+		savings,
+		cashback,
+		saveStringOverride,
+	);
 	const scratchPriceAvailable = originalPrice > finalPrice;
 
 	return (
@@ -99,24 +111,28 @@ const PriceBlock = ({
 		>
 			<meta itemProp='price' content={finalPrice} />
 			<meta itemProp='priceCurrency' content={currencyCode} />
-			<Conditional if={otherPricesExist || scratchPriceAvailable}>
-				<span className='tour-scratch-price'>
-					{prefix ? strings.CMN_FROM + ' ' : ''}
-					<Conditional if={showScratchPrice && scratchPriceAvailable}>
-						<Price
-							currencyCode={currencyCode}
-							amount={originalPrice}
-						/>
-					</Conditional>
-				</span>
-			</Conditional>
+			<span className='tour-scratch-price'>
+				{prefix && otherPricesExist ? strings.CMN_FROM + ' ' : ''}
+				<Conditional
+					if={
+						showScratchPrice &&
+						scratchPriceAvailable &&
+						savingsPercentage >= 3
+					}
+				>
+					<Price currencyCode={currencyCode} amount={originalPrice} />
+				</Conditional>
+			</span>
 			<Price
 				className='tour-price'
 				currencyCode={currencyCode}
 				amount={finalPrice}
 			/>
 			<Conditional
-				if={(savings > 0 || savingsString) && showScratchPrice}
+				if={
+					(savingsPercentage >= 3 || savingsString) &&
+					showScratchPrice
+				}
 			>
 				<SavedTag>{savingsString}</SavedTag>
 			</Conditional>

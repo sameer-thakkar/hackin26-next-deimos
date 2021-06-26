@@ -161,7 +161,7 @@ export const KO = {
 	PPMI_MISSING_ANY_INFO: '누락된 정보가 있나요?',
 	PPMO_LET_US_KNOW: '누락된 정보에 대해 알려주세요',
 
-	/* ********************** variant page **************** */
+	/* ********************** tours page **************** */
 	// common
 	VP_SEAT: { singular: '좌석', plural: '좌석' },
 	VP_UNDO: '취소',
@@ -173,7 +173,7 @@ export const KO = {
 	VP_TITLE_TIME: '희망 시작 시간',
 	VP_TITLE_SHOWTIME: '공연 시간을 선택하세요',
 	VP_TITLE_SELECT_TIME: '시작 시간을 선택하세요',
-	VP_TITLE_SELECT_VARIANT: '선호유형을 선택하세요',
+	VP_TITLE_SELECT_PREFERENCE: '선호유형을 선택하세요',
 	VP_YOUR_STARTING_TIME: '시작 시간',
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
@@ -209,19 +209,18 @@ export const KO = {
 
 	// timeListItem.jsx
 	VPTLI_ENTER_INFO: '운영 시간 내 원하는 시간을 입력하세요',
-	VPTLI_ONLY_AVAIL_GIVEN_TIME: '해당 시간동안 이용이 가능합니다',
 
 	// priceInfo.jsx
 	VPPI_DISCOUNT: '{0}% 할인',
 
-	// variantItem.jsx
+	// tourItem.jsx
 	VPVI_TICKETS_LEFT: '잔여 티켓 수량 {0} ',
 	VPVI_TICKET_LEFT: '단 1개 티켓 남음',
 	VPVI_SELLING_FAST: '서두르세요, 조기 품절이 예상됩니다!',
 	VPVI_NEXT_AVAIL: '다음 가능 예정',
 	VPVI_FLEX_ENTRY: '자유로운 입장',
 
-	// variantUtils.js
+	// tourUtils.js
 	VPVD_FIXED: '기간: {0}',
 	VPVD_FIX_FLEXI: '기간: 자유',
 	VPVD_FLEXI_FLEXI: '기간: 자유',
@@ -261,7 +260,7 @@ export const KO = {
 	},
 
 	/* ************** Previous Reservation Details ******************* */
-	// orderCardPopup.jsx
+	// orderDetails.jsx
 	ORDER_DETAILS_HEADERS: {
 		DATE: '예약 날짜',
 		CONTACT: '연락처 정보',
@@ -326,7 +325,6 @@ export const KO = {
 	CP_FEES_DESC: 'Some Dummy Text Here',
 	CP_SELECT_NUMBER_OF_TIX: '티켓 수량을 선택하세요',
 	CP_ANY_AGE: '전 연령',
-	CP_GUEST_DETAILS: '고객',
 	CP_VALIDATION_TEXT: '계속 진행하려면 적어도 {0} {1} 를 입려갛세요',
 	CP_USER_DETAILS_FORM: '고객 상세 정보를 입력하세요',
 	CP_SUBTEXT_DETAILS_FORM:
@@ -334,7 +332,6 @@ export const KO = {
 	CP_ADD_DETAILS: '상세정보 추가',
 	CP_CONFIRM_BOOKING: '예약 확정하기',
 	CP_CTA: '마지막 단계',
-	CP_TOTAL: '총 예상 지불 금액 ',
 	CP_TOTAL_IN_CURRENCY: '총계 (in {0})',
 
 	// bookingSummaryCard.jsx
@@ -406,7 +403,6 @@ export const KO = {
 	CPPC_DISCOUNT_APPLIED: '적용완료 {0}. {1} 절약',
 	CPPC_CASHBACK_APPLIED: '적용완료 {0}. {1} 추가 캐시백이 적립됩니다',
 
-	// userDetails.jsx
 	CPUD_YOUR_DETAILS: '고객 상세 정보를 입력하세요',
 	CPUD_ENTER_DETAILS: '고객 상세 정보를 입력하세요',
 	CPUD_EMAIL: {
@@ -418,7 +414,7 @@ export const KO = {
 	CPUD_MENTION_COUNTRY: '국가 코드를 입력하세요',
 	CPUD_ERROR_NAME: '유효한 이름을 입력하세요',
 	CPUD_ERROR_EMAIL: '유효한 이메일 주소를 입력하세요',
-	CPUD_DROPDOWN_HELP: '옵션을 검색 또는 선택하세요..',
+	CPUD_DROPDOWN_HELP: '옵션을 검색 또는 선택하세요',
 	CPUD_NAME_HELPER_TEXT: 'ID와 동일하게 입력하세요',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: '이름을 추가하세요',
 	CPUD_ERROR_WEIGHT: '정확한 몸무게를 입력하세요',
@@ -470,7 +466,7 @@ export const KO = {
 	PMPCMN_ENTER_PAYMENT_DETAILS: '결제 세부 정보 입력하기',
 	PMPCMN_BOOK_TEXT:
 		'예약자와 실제 이용 고객이 다르다면 실제 이용객의 정보를 입력해주세요',
-	PMPCMN_GUESTS: '고객',
+	GUESTS: '고객',
 	PMPCMN_WALLET_USED: '사용금액',
 	PMPCMN_ENTER_DETAILS: '상세정보를 입력해주세요',
 	PMPCMN_NO_TICKETS_ERROR:
@@ -522,7 +518,7 @@ export const KO = {
 
 	/* ********** Confirmation Page ******************* */
 	// common
-	CNFCM_RESERVATION: '예약 확인',
+	BOOKING_ID: '예약 확인',
 	CNFCM_THIS_IS_NOT_FINAL_TICKET:
 		'해당 티켓은 최종 사용 가능 티켓이 아닙니다. 최종 확약 이메일이 발송될예정입니다.',
 	CNFCM_SHARE_EXPERIENCE: '해당 체험을 공유하세요',
@@ -690,7 +686,6 @@ export const KO = {
 		description: '그 무엇도 한 가지로는 충분하지 않아요.',
 	},
 
-	/* ************** Variant Page ******************* */
 	// timesHeader.jsx
 	VPTP_CHOOSE_ONE_OF_THE_BELOW: '아래 옵션 중에서 선택해보세요',
 
@@ -723,7 +718,6 @@ export const KO = {
 
 	// paymentCardComponent.jsx
 	DCPPD_CARD_EXPIRY: '만료',
-	// groupNumberPicker.jsx
 	/* ************** Review Page ******************* */
 	RP_REVIEWD_IN: '{0} 개의 후기들',
 	RP_SHOW_ALL_REVIEWS: '모든 후기 보기',
@@ -859,10 +853,8 @@ export const KO = {
 		CONFIRM_NEW_PASSWORD: '신규 비밀번호 확인',
 		ERROR_TEXT: '미일치',
 	},
-	// CONFIRMATION PAGE
-	CNF_PAGE: {
-		VIEW_TICKETS: '티켓 보기',
-	},
+
+	VIEW_TICKETS: '티켓 보기',
 
 	// SEATMAP_SELECT_PAGE
 	SEATMAP_SELECT_PAGE: {
@@ -989,16 +981,16 @@ export const KO = {
 			'해당 브라우저는 지원되지 않습니다.\n' +
 			'최상의 이용을 위하여 가장 최신 버전의 구글 크롬, 사파리, 파이어폭스, 또는 마이크로소프트 엣지를 다운로드하세요.',
 	},
-	//svgVariantWrapper.jsx
+	//svgTourWrapper.jsx
 	SVG_FLOW_VIEW_DESC: '전망이 자유로운 좌석입니다.',
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
 	YOU_SAVED: '저장하였습니다',
-	//variantWrapper.jsx
+	//tourWrapper.jsx
 	SELECT_DATE_AND_TIME: '날짜와 시간을 선택하세요',
 	//singleDate.jsx
 	NOT_AVAILABLE: '이용불가',
 
-	//svgVariantScreen.jsx
+	//svgTourScreen.jsx
 	SCREEN_TITLE: {
 		DATE: '날짜',
 		SHOWTIME: '공연시간',
@@ -1062,7 +1054,7 @@ export const KO = {
 		CANCELLATION_BEFORE_X_HOURS: '상품 이용 최대 {0} 시간 전 무료 취소',
 		CANCELLATION_ANYTIME: '상품 이용 전 상시 무료 취소',
 		CANCELLATION_UNTIL_X_DATE_Y_TIME:
-			'You can cancel for free until {0} on {1} {2} {3}.',
+			'You can cancel for free until {0} on {1} {2} {3}',
 	},
 	LOGIN_MODAL: {
 		TITLE: 'Welcome',
@@ -1139,7 +1131,6 @@ export const KO = {
 		},
 	},
 	TOTAL_PAID: 'Total Paid',
-	ORDER_ID: 'ORDER ID',
 	PURCHASE_AND_GIFT_CREDITS: {
 		HEADING:
 			"Headout Credits is the easiest way to experience the world again with all the flexibility and the saving you'd want.",

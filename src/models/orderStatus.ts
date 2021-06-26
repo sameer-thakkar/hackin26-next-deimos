@@ -18,7 +18,7 @@ class Item extends Record(
 		startDate: null,
 		startTime: null,
 		time: null,
-		variantName: null,
+		tourName: null,
 		wasLoggedIn: null,
 	},
 	'Item',
@@ -29,7 +29,7 @@ class Item extends Record(
 	public cityCode: string;
 	public productId: number;
 	public productName: string;
-	public variantName: string;
+	public tourName: string;
 	public startDate: string;
 	public startTime: string;
 	public groupBooking: boolean;

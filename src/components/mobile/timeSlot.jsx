@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { formatTime } from 'Utils/dateUtils';
 import {
 	formatOriginalPrice,
-	formatPrice,
+	formatTimeSlotPrice,
 	getDiscountText,
 	getSeatsLeftText,
 	hasDiscount,
@@ -41,7 +41,7 @@ class TimeSlot extends React.Component {
 							</span>
 						) : null}
 						<span className='time-slot-price'>
-							{formatPrice(timeSlot)}
+							{formatTimeSlotPrice(timeSlot)}
 						</span>
 					</div>
 					<div className='time-slot-discount'>

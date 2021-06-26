@@ -1,0 +1,629 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
+import { connect } from 'react-redux';
+import {
+	getBooking,
+	getPricing,
+	getProduct,
+	getSelectedTourDate,
+	getSelectedTourTime,
+} from 'Utils/stateUtils';
+import {
+	getAnalyticsFlowType,
+	getInventoryType,
+	getSchedule,
+	isFlexiTour,
+	isSingleTourProduct,
+} from 'Utils/bookingFlowUtils';
+import { timeComparator } from 'Utils/dateUtils';
+import { getPriceTag, getTour } from 'Utils/pricingUtils';
+import { setTourTime } from 'Actions/booking';
+import { FLEXIBLE_START_TIME, TYPE_LABELS } from 'Constants/constants';
+import TourTimeListItem from 'Components/common/tourTimeListItem';
+import { getFontDetailsByLabel, TabularDropdown } from '@headout/aer';
+import fonts from 'Static/typography/fonts';
+import colors from 'Static/typography/colors';
+import { Chevron } from 'Assets/commonSvgs';
+import PlatformUtils from 'Utils/platformUtils';
+import { trackEvent } from 'Utils/analytics';
+import FlexiTourTimeDetails from 'Components/common/flexiTourTimeDetails';
+import { getOpenCloseTime } from 'Utils/tourUtils';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { strings } from 'Constants/strings';
+
+const TourTimeDropdownWrapper = styled.div`
+	.single-time-single-tour-wrapper {
+		margin: 0;
+		width: 40rem;
+
+		.time-list-item-container {
+			display: flex;
+			flex-direction: row;
+			width: 100%;
+			align-items: flex-start;
+			justify-content: flex-start;
+
+			&.single-time-slot-container {
+				padding-top: 0;
+				border: 0;
+				display: initial;
+			}
+
+			.time-availability {
+				display: flex;
+				flex-direction: column;
+
+				.time {
+					font-family: ${fonts.HALYARD.TEXT};
+					font-size: 1.7rem;
+					line-height: 2rem;
+					text-align: left;
+					color: ${colors.GREY['44']};
+				}
+
+				.seats-left {
+					display: flex;
+					align-items: center;
+
+					span {
+						font-size: 1.2rem;
+						text-align: left;
+						color: ${colors.YELLOW};
+						display: flex;
+						align-items: center;
+
+						svg {
+							fill: ${colors.YELLOW};
+							width: 1.2em;
+							height: 1.2em;
+							margin-right: 1em;
+						}
+					}
+				}
+			}
+		}
+
+		.tour-schedule-wrapper {
+			&.single-time-single-tour-flexi {
+				svg {
+					width: 1.4rem;
+					height: 1.4rem;
+					margin-right: 0.6rem;
+					fill: ${colors.OCEAN_BLUE};
+				}
+
+				.open-close-time-wrapper {
+					span {
+						font-size: 1.6rem;
+					}
+				}
+
+				.duration-wrapper {
+					span {
+						font-size: 1.2rem;
+					}
+				}
+			}
+		}
+	}
+
+	@media (max-width: 768px) {
+		margin: 2rem 0;
+
+		.single-time-single-tour-wrapper {
+			width: unset;
+			margin-bottom: 3em;
+		}
+	}
+`;
+
+const TimeListDropdown = styled.div`
+	padding: 0;
+	display: grid;
+
+	.core-dropdown {
+		width: 40rem;
+		height: unset;
+		padding: 0 1.6rem;
+		display: flex;
+		align-items: center;
+		box-sizing: border-box;
+		border-radius: 4px;
+		border: 1px solid ${colors.GREY.E2};
+		background-clip: padding-box;
+
+		&:hover {
+			box-shadow: 0 3px 4px ${colors.GREY.F3};
+		}
+
+		.inner-label {
+			position: sticky;
+			top: 0;
+			z-index: 100;
+			background: ${colors.GREY.F8};
+			width: 100%;
+			font-size: 11px;
+			line-height: 14px;
+			padding: 12px;
+			border-radius: 4px 4px 0 0;
+		}
+
+		.list {
+			position: absolute;
+			top: 6rem;
+			margin-bottom: 5rem;
+			width: 100%;
+			max-height: 40rem;
+			z-index: 99;
+			background: ${colors.WHITE};
+			min-width: 100%;
+			padding: 0 2rem;
+			box-shadow: 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.1);
+			border: 0.5px solid rgba(250, 250, 250, 0.6);
+			border-radius: 8px;
+			overflow: auto;
+			box-sizing: border-box;
+
+			.list-item {
+				position: relative;
+				width: 100%;
+				height: unset;
+				padding: 0;
+				display: flex;
+				align-items: center;
+				border-bottom: 1px solid ${colors.GREY.E2};
+				border-left: 0.4em solid ${colors.WHITE};
+
+				.time-zone {
+					display: none;
+				}
+
+				&:hover {
+					.time-availability {
+						.time {
+							color: ${colors.PINK};
+						}
+					}
+
+					.from-price-wrapper {
+						.right-content {
+							.final-price {
+								color: ${colors.PINK};
+							}
+						}
+					}
+				}
+			}
+		}
+
+		.list {
+			.timezone-suffix {
+				display: none;
+			}
+		}
+
+		.selected-list-item {
+			.price-block {
+				display: none;
+			}
+
+			.core-arrow-wrapper {
+				height: unset;
+				padding: 2rem 0;
+				width: initial;
+
+				svg {
+					height: 0.85rem;
+				}
+			}
+
+			svg.dropdown-arrow {
+				right: 1.5em;
+				width: 1.5em;
+				height: 1.5em;
+			}
+
+			.time-list-item-container {
+				padding-right: 3.6em;
+				border-left: none !important;
+				margin-left: 0 !important;
+
+				.from-price-wrapper {
+					display: none;
+				}
+			}
+
+			.slot-info {
+				display: none;
+			}
+		}
+	}
+
+	.time-list-item-container {
+		display: flex;
+		flex-direction: row;
+		width: 100%;
+		height: unset;
+		padding: 2rem 0;
+		align-items: center;
+		justify-content: flex-start;
+		cursor: pointer;
+
+		&.single-time-slot-container {
+			padding-left: 2rem;
+			padding-right: 2rem;
+			padding-top: 0;
+			border-bottom: none;
+			display: initial;
+		}
+
+		.time-availability {
+			display: flex;
+			flex-direction: column;
+
+			.time {
+				${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+				text-align: left;
+				color: ${colors.GREY['44']};
+			}
+
+			.single-time-slot {
+				font-size: 1.2rem;
+			}
+
+			.seats-left {
+				display: flex;
+				align-items: center;
+				padding-top: 0.2em;
+
+				span {
+					font-size: 1.2rem;
+					text-align: left;
+					color: ${colors.YELLOW};
+					display: flex;
+					align-items: center;
+
+					svg {
+						fill: ${colors.YELLOW};
+						width: 1.2em;
+						height: 1.2em;
+						margin-right: 0.3em;
+					}
+				}
+			}
+		}
+	}
+
+	.time-list-button-container {
+		padding: 0 2em;
+		height: 5.8em;
+		margin-right: 2.4em;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		border: 0.1em solid ${colors.GREY.DA};
+		cursor: pointer;
+
+		&:hover {
+			.time {
+				color: ${colors.PINK};
+			}
+		}
+
+		.time {
+			font-family: ${fonts.HALYARD.TEXT};
+			font-size: 1.7rem;
+			line-height: 2rem;
+			text-align: left;
+			color: ${colors.GREY['44']};
+
+			&.active {
+				color: ${colors.PINK};
+			}
+		}
+
+		&.active {
+			border: 0.1rem solid ${colors.PINK};
+			border-bottom: 0.4rem solid ${colors.PINK};
+		}
+	}
+
+	@media (max-width: 768px) {
+		padding-bottom: 4rem;
+		grid-row-gap: 1.2rem;
+
+		.time-list-item-container {
+			margin: 0.5rem 0;
+			border: 0.1rem solid ${colors.GREY.E2};
+			border-radius: 6px;
+			height: initial;
+			min-height: initial;
+
+			.time-availability {
+				.time {
+					font-family: ${fonts.HALYARD.TEXT};
+					font-size: 1.5rem;
+					line-height: 2rem;
+					color: ${colors.GREY['44']};
+
+					&.active {
+						color: ${colors.PINK};
+					}
+				}
+			}
+
+			&.active {
+				border: 0.1rem solid ${colors.PALE_PINK};
+				background: ${colors.PALE_PINK};
+			}
+		}
+	}
+`;
+
+const TitleText = styled.div`
+	margin: 2rem 0 2.4rem;
+
+	.select-text {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+		color: ${colors.GREY['44']};
+
+		@media (max-width: 768px) {
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+		}
+	}
+`;
+
+class TourTimeList extends React.Component {
+	static propTypes = {
+		id: PropTypes.string.isRequired,
+		tourId: PropTypes.string.isRequired,
+		product: PropTypes.object.isRequired,
+		pricing: PropTypes.object.isRequired,
+		booking: PropTypes.object.isRequired,
+		changeTourTime: PropTypes.func.isRequired,
+		selectedTourDate: PropTypes.string,
+		selectedTourTime: PropTypes.string,
+	};
+
+	state = {
+		isDropdownOpen: false,
+	};
+
+	componentDidMount() {
+		const {
+			selectedTourDate,
+			selectedTourTime,
+			pricing,
+			tourId,
+		} = this.props;
+		if (!selectedTourDate || !pricing) {
+			return;
+		}
+		const { tourMap } = pricing;
+		const hasFlexiStartTime = isFlexiTour(tourMap, tourId);
+		if (!selectedTourTime || hasFlexiStartTime) {
+			this.selectFirstAvailableTimeSlot();
+		}
+	}
+
+	componentDidUpdate(prevProps) {
+		if (this.props.selectedTourDate !== prevProps.selectedTourDate) {
+			this.selectFirstAvailableTimeSlot();
+		}
+	}
+
+	trackTimeSelected = ({ time, id, tourId, tourIds }) => {
+		const { pricing } = this.props;
+		trackEvent({
+			eventName: 'Experience Time Selected',
+			'Experience Time': time,
+			Ranking: tourIds.indexOf(Number(tourId)) + 1,
+			'No of Tours': tourIds?.size,
+			'Tour Group Id': id,
+			'Tour Id': tourId,
+			'Flow Type': getAnalyticsFlowType(pricing),
+		});
+	};
+
+	onTimeSlotClick = (selectedTimeKey, changeQuery) => {
+		const { changeTourTime, id, tourId, pricing } = this.props;
+		const { tourIds } = pricing;
+		if (changeQuery)
+			this.trackTimeSelected({
+				time: selectedTimeKey,
+				id,
+				tourId,
+				tourIds,
+			});
+		changeTourTime(
+			{
+				id,
+				time: selectedTimeKey,
+				tourId,
+				tourIds,
+			},
+			changeQuery,
+		);
+	};
+
+	onDropdownOpen = () => this.setState({ isDropdownOpen: true });
+
+	onDropdownClose = () => this.setState({ isDropdownOpen: false });
+
+	onDropdownSelect = () => this.setState({ isDropdownOpen: false });
+
+	onDropDownItemSelect = selectedTimeSlot =>
+		this.onTimeSlotClick(selectedTimeSlot, true);
+
+	getTimeSlotHTMLVerticalMode = () => {
+		const {
+			selectedTourDate,
+			selectedTourTime,
+			pricing,
+			tourId,
+		} = this.props;
+		const {
+			inventoryMapByTourDate,
+			priceProfileMap,
+			currency,
+			inventoryStructure,
+		} = pricing;
+		const isSingleTour = isSingleTourProduct(inventoryStructure);
+		const tour = getTour(pricing, tourId);
+		const invSlots = inventoryMapByTourDate
+			?.get(tourId)
+			?.get(selectedTourDate);
+		return invSlots
+			?.map(slot => {
+				const { startTime } = slot;
+				const isActive = startTime === selectedTourTime;
+				const { endTime, duration } = getSchedule(tour, slot);
+				const inventoryType = getInventoryType(tour);
+				const openCloseTime = getOpenCloseTime(
+					startTime,
+					endTime,
+					inventoryType,
+				);
+
+				return (
+					<TourTimeListItem
+						key={startTime}
+						timeSlot={startTime}
+						isActive={isActive}
+						priceTag={getPriceTag(slot, priceProfileMap, currency)}
+						singleTimeSlotMode={invSlots?.size === 1}
+						isSingleTour={isSingleTour}
+						onDropDownItemSelect={
+							isActive ? null : this.onDropDownItemSelect
+						}
+						duration={duration}
+						inventoryType={inventoryType}
+						openCloseTime={openCloseTime}
+					/>
+				);
+			})
+			.toArray()
+			.sort((a, b) => timeComparator(a, b));
+	};
+
+	getTimeListDropDown = () => {
+		const {
+			selectedTourTime,
+			pricing,
+			tourId,
+			selectedTourDate,
+		} = this.props;
+		const { isDropdownOpen } = this.state;
+		const isDesktop = PlatformUtils.isDesktop();
+
+		if (selectedTourTime === FLEXIBLE_START_TIME) {
+			return (
+				<FlexiTourTimeDetails
+					pricing={pricing}
+					date={selectedTourDate}
+					tourId={tourId}
+				/>
+			);
+		}
+		const timeSlotsList = this.getTimeSlotHTMLVerticalMode();
+		if (timeSlotsList?.length > 1) {
+			const selectedIndex = timeSlotsList.findIndex(
+				x => x.key === selectedTourTime,
+			);
+			return (
+				<>
+					<TitleText>
+						<LSpan className='select-text'>
+							{strings.SELECT_PREFERRED_TIME}
+						</LSpan>
+					</TitleText>
+					<TimeListDropdown>
+						{isDesktop ? (
+							<TabularDropdown
+								open={isDropdownOpen}
+								selectedIndex={selectedIndex}
+								onOpen={this.onDropdownOpen}
+								onClose={this.onDropdownClose}
+								onSelect={this.onDropdownSelect}
+								Chevron={Chevron}
+							>
+								{timeSlotsList}
+							</TabularDropdown>
+						) : (
+							timeSlotsList
+						)}
+					</TimeListDropdown>
+				</>
+			);
+		} else if (timeSlotsList?.length === 1) {
+			return (
+				<div className='single-time-single-tour-wrapper'>
+					{timeSlotsList}
+				</div>
+			);
+		}
+		return null;
+	};
+
+	getFirstAvailableTimeKey = () => {
+		const {
+			pricing: { inventoryMapByTourDate },
+			tourId,
+			selectedTourDate,
+		} = this.props;
+		return inventoryMapByTourDate
+			?.get(tourId)
+			?.get(selectedTourDate)
+			?.get(0)
+			?.get('startTime');
+	};
+
+	selectFirstAvailableTimeSlot = () => {
+		// If flexible timings the selectedTime should be FLEXIBLE_START_TIME otherwise select the first time slot
+		const {
+			pricing: { tourMap },
+			tourId,
+		} = this.props;
+		const hasFlexiStartTime = isFlexiTour(tourMap, tourId);
+		if (hasFlexiStartTime) {
+			this.onTimeSlotClick(FLEXIBLE_START_TIME, false);
+		} else {
+			const firstAvailTimeKey = this.getFirstAvailableTimeKey();
+			if (firstAvailTimeKey) {
+				this.onTimeSlotClick(firstAvailTimeKey, false);
+			}
+		}
+	};
+
+	render() {
+		const { selectedTourDate } = this.props;
+		if (!selectedTourDate) {
+			return null;
+		}
+		return (
+			<TourTimeDropdownWrapper>
+				{this.getTimeListDropDown()}
+			</TourTimeDropdownWrapper>
+		);
+	}
+}
+
+const mapStateToProps = (state, ownProps) => ({
+	pricing: getPricing(state, ownProps.id),
+	booking: getBooking(state, ownProps.id),
+	product: getProduct(state, ownProps.id),
+	selectedTourDate: getSelectedTourDate(state, ownProps.id, ownProps.tourId),
+	selectedTourTime: getSelectedTourTime(state, ownProps.id, ownProps.tourId),
+});
+
+const mapDispatchToProps = {
+	changeTourTime: setTourTime,
+};
+
+const TourTimeListWrapper = connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(TourTimeList);
+
+export default TourTimeListWrapper;

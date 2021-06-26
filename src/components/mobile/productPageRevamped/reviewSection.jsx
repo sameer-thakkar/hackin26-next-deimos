@@ -17,7 +17,7 @@ import fonts from 'Static/typography/fonts';
 
 const Wrapper = styled.div`
 	margin: 0.8rem 0;
-	font-family: ${fonts.HALYARD_TEXT};
+	font-family: ${fonts.HALYARD.TEXT};
 `;
 
 const ShowMoreButton = styled.button`
@@ -30,7 +30,7 @@ const ShowMoreButton = styled.button`
 	text-align: center;
 	cursor: pointer;
 	.show-more-text {
-		font-family: ${fonts.HALYARD_DISPLAY};
+		font-family: ${fonts.HALYARD.DISPLAY};
 		font-size: 1.6rem;
 		letter-spacing: 0.06rem;
 		color: ${colors.GREY['44']};

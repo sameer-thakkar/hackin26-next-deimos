@@ -24,7 +24,7 @@ const useCaptureClickOutside = (
 			!elementRef.current.contains(event.target) &&
 			!isException
 		) {
-			outsideClickHandler();
+			outsideClickHandler(event);
 		}
 	};
 };

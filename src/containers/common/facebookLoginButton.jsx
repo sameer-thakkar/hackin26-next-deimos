@@ -11,6 +11,8 @@ import { trackEvent } from 'Utils/analytics';
 import { LOGIN_EVENT, LOGIN_TYPE } from 'Constants/constants';
 import embedScript from 'Components/common/embedScript';
 import { FbIconSvg } from 'Assets/svg/signIn';
+import { getUser } from 'Utils/stateUtils';
+import { error as logError } from 'Utils/logUtils';
 
 class FacebookLoginButtonElements extends React.Component {
 	static propTypes = {
@@ -26,6 +28,7 @@ class FacebookLoginButtonElements extends React.Component {
 		children: PropTypes.object,
 		onClick: PropTypes.func,
 		cookies: PropTypes.object,
+		user: PropTypes.object,
 	};
 
 	static defaultProps = {
@@ -45,8 +48,9 @@ class FacebookLoginButtonElements extends React.Component {
 	}
 
 	componentDidMount() {
-		const { onFetchUserDetails, cookies } = this.props;
-		onFetchUserDetails({ cookies });
+		const { onFetchUserDetails, cookies, user } = this.props;
+
+		if (!user) onFetchUserDetails({ cookies });
 
 		if (!window || !window.FB) {
 			embedScript({
@@ -151,7 +155,7 @@ class FacebookLoginButtonElements extends React.Component {
 	handleFailure = error => {
 		this.setState({ isProcessing: false });
 		if (error) {
-			error(error);
+			logError(error);
 			notify.showNetworkError(error);
 		}
 		trackEvent({
@@ -179,6 +183,10 @@ class FacebookLoginButtonElements extends React.Component {
 	};
 }
 
+const mapStateToProps = state => ({
+	user: getUser(state),
+});
+
 const mapDispatchToProps = dispatch => ({
 	onSubmitFbLoginToken: (
 		{ token, cookies },
@@ -199,7 +207,7 @@ const mapDispatchToProps = dispatch => ({
 });
 
 const FacebookLoginButton = withCookies(
-	connect(null, mapDispatchToProps)(FacebookLoginButtonElements),
+	connect(mapStateToProps, mapDispatchToProps)(FacebookLoginButtonElements),
 );
 
 export default FacebookLoginButton;

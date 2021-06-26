@@ -23,7 +23,7 @@ const Wrapper = styled.div`
 `;
 
 const Title = styled.div`
-	font-family: ${fonts.HALYARD_DISPLAY};
+	font-family: ${fonts.HALYARD.DISPLAY};
 	color: ${colors.GREY['44']};
 	letter-spacing: 0.06rem;
 	margin-right: 2em;

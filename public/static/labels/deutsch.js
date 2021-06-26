@@ -163,7 +163,6 @@ export const DE = {
 	PPMI_MISSING_ANY_INFO: 'Fehlende Informationen?',
 	PPMO_LET_US_KNOW: 'Sagen Sie uns, was fehlt',
 
-	/* ********************** variant page **************** */
 	// common
 	VP_SEAT: { singular: 'Sitzplatz', plural: 'Sitzplätze' },
 	VP_UNDO: 'RÜCKGÄNGIG MACHEN',
@@ -175,7 +174,7 @@ export const DE = {
 	VP_TITLE_TIME: 'Beginn Ihres Erlebnisses',
 	VP_TITLE_SHOWTIME: 'Wählen Sie den Vorstellungsbeginn aus',
 	VP_TITLE_SELECT_TIME: 'Wählen Sie die gewünschte Erlebniszeit aus',
-	VP_TITLE_SELECT_VARIANT: 'Wählen Sie die gewünschte Ticketvariante aus',
+	VP_TITLE_SELECT_PREFERENCE: 'Wählen Sie die gewünschte Ticketvariante aus',
 	VP_YOUR_STARTING_TIME: 'Beginn Ihres Erlebnisses',
 	VP_HAVE_QUESTIONS: 'Haben Sie Fragen?',
 	//productMainSelect.jsx
@@ -213,20 +212,18 @@ export const DE = {
 
 	// timeListItem.jsx
 	VPTLI_ENTER_INFO: 'Einlass jederzeit während der Betriebszeiten',
-	VPTLI_ONLY_AVAIL_GIVEN_TIME:
-		'Das Event kann nur zur gebuchten Zeit besucht werden.',
 
 	// priceInfo.jsx
 	VPPI_DISCOUNT: '{0} % RABATT',
 
-	// variantItem.jsx
+	// tourItem.jsx
 	VPVI_TICKETS_LEFT: 'Nur noch {0} Tickets übrig',
 	VPVI_TICKET_LEFT: 'Nur noch 1 Ticket übrig',
 	VPVI_SELLING_FAST: 'Schnell – bald ausverkauft!',
 	VPVI_NEXT_AVAIL: 'Verfügbar ab:',
 	VPVI_FLEX_ENTRY: 'Flexibler Einlass',
 
-	// variantUtils.js
+	// tourUtils.js
 	VPVD_FIXED: 'Dauer: {0}',
 	VPVD_FIX_FLEXI: 'Dauer: flexible Zeiten',
 	VPVD_FLEXI_FLEXI: 'Dauer: beliebig',
@@ -266,7 +263,7 @@ export const DE = {
 	},
 
 	/* ************** Previous Reservation Details ******************* */
-	// orderCardPopup.jsx
+	// orderDetails.jsx
 	ORDER_DETAILS_HEADERS: {
 		DATE: 'BUCHUNGSDATUM',
 		CONTACT: 'KONTAKTDATEN',
@@ -329,7 +326,6 @@ export const DE = {
 	CP_FEES_DESC: 'Some Dummy Text Here',
 	CP_SELECT_NUMBER_OF_TIX: 'Wählen Sie die Anzahl der Tickets aus',
 	CP_ANY_AGE: 'alle Altersklassen',
-	CP_GUEST_DETAILS: 'Gäste',
 	CP_VALIDATION_TEXT: {
 		SINGULAR:
 			'Bitte wählen Sie mindestens ein Ticket aus, um fortzufahren.',
@@ -341,7 +337,6 @@ export const DE = {
 	CP_ADD_DETAILS: 'ANGABEN HINZUFÜGEN',
 	CP_CONFIRM_BOOKING: 'MEINE BUCHUNG BESTÄTIGEN',
 	CP_CTA: 'ZUM LETZTEN SCHRITT',
-	CP_TOTAL: 'Gesamtbetrag',
 	CP_TOTAL_IN_CURRENCY: 'Gesamtbetrag (in {0})',
 
 	// bookingSummaryCard.jsx
@@ -418,7 +413,6 @@ export const DE = {
 	CPPC_CASHBACK_APPLIED:
 		'{0} angewendet. Sie erhalten zusätzlich {1} Cashback',
 
-	// userDetails.jsx
 	CPUD_YOUR_DETAILS: 'Geben Sie die Gästeangaben ein',
 	CPUD_ENTER_DETAILS: 'Geben Sie die Gästeangaben ein',
 	CPUD_EMAIL: {
@@ -486,7 +480,7 @@ export const DE = {
 	PMPCMN_ENTER_PAYMENT_DETAILS: 'Geben Sie Ihre Zahlungsdaten ein',
 	PMPCMN_BOOK_TEXT:
 		'Ist die Buchung für einen Freund? Dann geben Sie seine/ihre Daten ein.',
-	PMPCMN_GUESTS: 'Gäste',
+	GUESTS: 'Gäste',
 	PMPCMN_WALLET_USED: 'Verwendeter Wallet-Betrag',
 	PMPCMN_ENTER_DETAILS: 'Geben Sie Ihre Daten ein',
 	PMPCMN_NO_TICKETS_ERROR: 'Zum Fortfahren mindestens ein Ticket auswählen',
@@ -540,7 +534,7 @@ export const DE = {
 
 	/* ********** Confirmation Page ******************* */
 	// common
-	CNFCM_RESERVATION: 'BUCHUNGSNUMMER',
+	BOOKING_ID: 'BUCHUNGSNUMMER',
 	CNFCM_THIS_IS_NOT_FINAL_TICKET:
 		'Dies ist nicht Ihr Ticket. Sie erhalten eine Bestätigung per E-Mail an',
 	CNFCM_SHARE_EXPERIENCE: 'Dieses Erlebnis teilen',
@@ -714,7 +708,6 @@ export const DE = {
 		description: 'Weil ein Erlebnis einfach nie genug ist.',
 	},
 
-	/* ************** Variant Page ******************* */
 	// timesHeader.jsx
 	VPTP_CHOOSE_ONE_OF_THE_BELOW: 'Wählen Sie eine der untenstehenden Optionen',
 
@@ -747,7 +740,6 @@ export const DE = {
 
 	// paymentCardComponent.jsx
 	DCPPD_CARD_EXPIRY: 'Ablaufdatum',
-	// groupNumberPicker.jsx
 	/* ************** Review Page ******************* */
 	RP_REVIEWED_IN: 'Bewertet in {0}',
 	RP_REVIEWS_FOR: 'Nutzerbewertungen für ',
@@ -891,10 +883,8 @@ export const DE = {
 		CONFIRM_NEW_PASSWORD: 'NEUES PASSWORT BESTÄTIGEN',
 		ERROR_TEXT: 'KEINE ÜBEREINSTIMMUNG',
 	},
-	// CONFIRMATION PAGE
-	CNF_PAGE: {
-		VIEW_TICKETS: 'TICKETS ANZEIGEN',
-	},
+
+	VIEW_TICKETS: 'TICKETS ANZEIGEN',
 
 	// SEATMAP_SELECT_PAGE
 	SEATMAP_SELECT_PAGE: {
@@ -1022,17 +1012,17 @@ export const DE = {
 			'Leider wird dieser Browser nicht unterstützt.\n' +
 			'Um die beste Online-Erfahrung zu erhalten, laden Sie bitte die neueste Version von Google Chrome, Safari, Firefox oder Microsoft Edge herunter.',
 	},
-	//svgVariantWrapper.jsx
+	//svgTourWrapper.jsx
 	SVG_FLOW_VIEW_DESC:
 		'Ihre Sitzplätze sind nebeneinander und mit uneingeschränkter Sicht.',
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
 	YOU_SAVED: 'Ersparnis:',
-	//variantWrapper.jsx
+	//tourWrapper.jsx
 	SELECT_DATE_AND_TIME: 'Zeit und Datum wählen',
 	//singleDate.jsx
 	NOT_AVAILABLE: 'Nicht verfügbar',
 
-	//svgVariantScreen.jsx
+	//svgTourScreen.jsx
 	SCREEN_TITLE: {
 		DATE: 'DATUM',
 		SHOWTIME: 'VORSTELLUNGSBEGINN',

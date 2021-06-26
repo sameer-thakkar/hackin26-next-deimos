@@ -29,6 +29,7 @@ const LoginContainer = styled.div`
 			margin-right: 0;
 			fill: #fff;
 		}
+
 		span {
 			margin-left: 0.75em;
 		}

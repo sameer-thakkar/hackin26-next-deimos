@@ -1,6 +1,5 @@
 import React from 'react';
 import Router, { withRouter } from 'next/router';
-import Link from 'next/link';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import withCookies from 'HOC/withCookies';
@@ -8,18 +7,14 @@ import { connect } from 'react-redux';
 import { strings } from 'Constants/strings';
 import { formatPrice, formatPriceValue } from 'Utils/gen';
 import Conditional from 'Components/common/conditional';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { getFlowType } from 'Utils/bookingFlowUtils';
-import LoginWrapper from 'Components/common/loginWrapper';
 import {
 	getPricesWithSelections as getPricesWithSelectionsfromSeatmapUtils,
 	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
 } from 'Utils/seatmapUtils';
 import {
-	Button,
 	Container,
 	ContainerItem,
-	Icon,
 	Image,
 	TextBlock as Text,
 } from '@headout/aer';
@@ -38,21 +33,12 @@ import {
 	getUser,
 } from 'Utils/stateUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import lock from 'Static/svg/desktop/lock.svg';
-import HeaderLoginBoxWrapper from '../desktop/headerLoginBoxWrapper';
-import Tooltip from 'Components/common/toolTip';
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import LP from 'Components/common/localizedTags/localizedParagraph';
 import { read } from 'Utils/localStoreUtils';
-import {
-	BOOKING_FLOW_TYPE,
-	PLATFORM,
-	PROFILE_PAGE_TAB,
-} from 'Constants/constants';
+import { BOOKING_FLOW_TYPE, PLATFORM } from 'Constants/constants';
 import {
 	showBoosterOnBookingSummary,
 	showDateTimeOnBookingSummary,
-	showVariantInfoOnBookingSummary,
+	showTourInfoOnBookingSummary,
 } from 'Utils/checkoutScreenUtils';
 import { getAddressAsString } from 'Utils/productUtils';
 import {
@@ -65,7 +51,6 @@ import {
 
 import {
 	CalendarSvg,
-	HelpBlackSvg,
 	StarSvg,
 	TicketSvg,
 } from 'Assets/svg/desktop/checkoutPage';
@@ -89,11 +74,7 @@ class NonExperienceSummaryCard extends React.Component {
 		checkboxState: PropTypes.bool.isRequired,
 		onCheckboxToggle: PropTypes.func.isRequired,
 		productTags: PropTypes.array,
-		bookingId: PropTypes.number,
-		isSelfCreditProduct: PropTypes.bool,
-		isGiftCreditProduct: PropTypes.bool,
 		isConfirmationStage: PropTypes.bool,
-		isDiscountedFutureProduct: PropTypes.bool,
 	};
 
 	state = {
@@ -103,6 +84,7 @@ class NonExperienceSummaryCard extends React.Component {
 	componentDidMount() {
 		const { pricing } = this.props;
 		this.flowType = getFlowType(pricing);
+		this.isDesktop = PlatformUtils.isDesktop();
 	}
 
 	getTicketDescription = () =>
@@ -113,8 +95,7 @@ class NonExperienceSummaryCard extends React.Component {
 
 	getBookingCardInfo = () => {
 		const { product, booking, pricing } = this.props;
-
-		const { name, averageRating: avgRating } = product;
+		const { name, averageRating: avgRating, reviewCount } = product;
 		const address = getAddressAsString(product);
 		const slotDesc = getSlotDescription(booking, pricing);
 		const ticketDesc =
@@ -123,7 +104,6 @@ class NonExperienceSummaryCard extends React.Component {
 				: getTicketDescriptionfromBookingUtils(booking, pricing);
 		const scheduleInfo = getScheduleInfo(booking, pricing);
 		const priceProfile = getPriceProfile(pricing, booking);
-
 		const pricesWithSelections =
 			this.flowType === BOOKING_FLOW_TYPE.SEATMAP
 				? getPricesWithSelectionsfromSeatmapUtils(booking)
@@ -132,15 +112,14 @@ class NonExperienceSummaryCard extends React.Component {
 						booking,
 						priceProfile,
 				  );
-
-		const profileType = priceProfile.get('type');
-		const { reviewCount } = product;
+		const profileType = priceProfile?.get('type');
 		const imageUrl =
 			product &&
 			product.get('imageUploads') &&
 			product.get('imageUploads').get(0)
 				? product.get('imageUploads').get(0).get('url')
 				: null;
+
 		return {
 			name,
 			imageUrl,
@@ -154,14 +133,6 @@ class NonExperienceSummaryCard extends React.Component {
 			reviewCount,
 		};
 	};
-
-	helpIcon = (
-		<Container align='center'>
-			<ContainerItem tailwind='ml-1'>
-				<HelpBlackSvg className='cursor-pointer w-2 h-2 mb-.25' />
-			</ContainerItem>
-		</Container>
-	);
 
 	handleLoginUserClick = () => {
 		const platform = read(PLATFORM.QUERY)
@@ -177,7 +148,9 @@ class NonExperienceSummaryCard extends React.Component {
 	};
 
 	renderPricePerUserSelection = () => {
-		const { currency } = this.props.product;
+		const {
+			product: { currency },
+		} = this.props;
 		const { pricesWithSelections, profileType } = this.getBookingCardInfo();
 
 		if (pricesWithSelections.length === 0) {
@@ -206,6 +179,7 @@ class NonExperienceSummaryCard extends React.Component {
 
 	renderTopSection = () => {
 		const { name, imageUrl } = this.getBookingCardInfo();
+
 		return (
 			<Container justify='between'>
 				<ContainerItem width='3/4' tailwind={'flex-col'}>
@@ -238,6 +212,7 @@ class NonExperienceSummaryCard extends React.Component {
 			topMargin = 3,
 			index,
 		} = paramsObject;
+
 		return (
 			<Container
 				tailwind={`mt-${topMargin}`}
@@ -269,150 +244,34 @@ class NonExperienceSummaryCard extends React.Component {
 		);
 	};
 
-	renderBonusBlock = bonusAmount => {
-		return PlatformUtils.isDesktop() ? (
-			<Container tailwind='mt-2' align='center'>
-				<ContainerItem>
-					<Image
-						src={getImgixUrl({
-							url:
-								'https://cdn-s3.headout.com/assets/gif/money.gif',
-						})}
-						width={3}
-						height={3}
-					/>
-				</ContainerItem>
-				<ContainerItem tailwind='ml-1'>
-					<Text size='1' family='ui'>
-						{bonusAmount}
-						{
-							strings.GIFT_CREDIT_SECTION.CONFIRMATION_PAGE
-								.BONUS_AMOUNT
-						}
-					</Text>
-				</ContainerItem>
-			</Container>
-		) : (
-			<div className='non-experience-cashback-main-container'>
-				<Image
-					src={getImgixUrl({
-						url: 'https://cdn-s3.headout.com/assets/gif/money.gif',
-					})}
-					width={3}
-					height={3}
-				/>
-				<LSpan className='bonus-text'>
-					{bonusAmount}
-					{strings.GIFT_CREDIT_SECTION.CONFIRMATION_PAGE.BONUS_AMOUNT}
-				</LSpan>
-			</div>
-		);
-	};
-
 	renderPricingBlock = () => {
+		const { product, booking } = this.props;
+		const { currency } = product;
 		const {
-			product,
-			booking,
-			isSelfCreditProduct,
-			isGiftCreditProduct,
-			isDiscountedFutureProduct,
-		} = this.props;
-		const { currency, precision } = product;
-		const {
-			bookingResponse: { pricePayableUsd, totalCashback },
+			bookingResponse: { pricePayableUsd },
 		} = booking;
-		const bonusAmount = `$${
-			Number.isInteger(totalCashback - pricePayableUsd)
-				? totalCashback - pricePayableUsd
-				: (totalCashback - pricePayableUsd).toFixed(precision || 2)
-		} `;
+
 		return (
 			<div>
 				<hr className='border-chalk mt-3' />
-				{isDiscountedFutureProduct &&
-					this.renderPricePerUserSelection()}
-				<Conditional if={isDiscountedFutureProduct}>
-					<hr className='border-chalk mt-3' />
-				</Conditional>
 				{this.renderPricingInfo({
 					label: strings.TOTAL_PAID,
 					price: `$${formatPriceValue(pricePayableUsd, currency)}`,
 					textWeight: 'bold',
 				})}
-				<Conditional if={isSelfCreditProduct || isGiftCreditProduct}>
-					{this.renderBonusBlock(bonusAmount)}
-				</Conditional>
 			</div>
 		);
 	};
 
-	renderLoginButton = showWrapper => {
-		const { user } = this.props;
-		const { isTooltipOpen } = this.state;
-		const loginPromptSection = (
-			<div>
-				<LH2 className='login-modal-title'>
-					{strings.LOGIN_MODAL.TITLE}
-				</LH2>
-				<LP className='login-modal-subtitle'>
-					{strings.LOGIN_MODAL.SUBTITLE}
-				</LP>
-				<LoginWrapper user={user} />
-			</div>
-		);
-		return (
-			<Button
-				width='full'
-				tailwind='mt-3'
-				handleClick={this.handleLoginUserClick}
-				id='checkout-book-button'
-			>
-				<Container justify='center' align='center'>
-					<ContainerItem>
-						<Icon src={lock} height={2} />
-					</ContainerItem>
-					<Conditional if={showWrapper && PlatformUtils.isDesktop()}>
-						<ContainerItem>
-							<HeaderLoginBoxWrapper
-								checkoutFlow={true}
-								isSelfCreditProduct={
-									this.props.isSelfCreditProduct
-								}
-							/>
-						</ContainerItem>
-					</Conditional>
-					<Conditional if={!PlatformUtils.isDesktop()}>
-						<ContainerItem tailwind='ml-1'>
-							<Text color='white' weight='bold'>
-								{
-									strings.SELF_CREDIT_SECTION
-										.CONFIRMATION_PAGE.CTA_TEXT
-								}
-							</Text>
-						</ContainerItem>
-						<Conditional if={isTooltipOpen}>
-							<Tooltip
-								position={'bc'}
-								className='info-item-tooltip-container'
-								show={isTooltipOpen}
-							>
-								{loginPromptSection}
-							</Tooltip>
-						</Conditional>
-					</Conditional>
-				</Container>
-			</Button>
-		);
-	};
-
-	renderVariantInfo = () => {
+	renderTourInfo = () => {
 		const { ticketDesc } = this.getBookingCardInfo();
 
 		if (!ticketDesc || ticketDesc.length < 1) return null;
+
 		const { productTags } = this.props;
 
 		return (
-			<Conditional if={showVariantInfoOnBookingSummary(productTags)}>
+			<Conditional if={showTourInfoOnBookingSummary(productTags)}>
 				<Container tailwind='mt-3'>
 					<ContainerItem
 						tailwind={'align-center'}
@@ -431,8 +290,9 @@ class NonExperienceSummaryCard extends React.Component {
 	};
 
 	renderEventTimeInfo = () => {
-		const { slotDesc } = this.getBookingCardInfo();
 		const { productTags } = this.props;
+		const { slotDesc } = this.getBookingCardInfo();
+
 		return (
 			<Conditional if={showDateTimeOnBookingSummary(productTags)}>
 				<Container tailwind='mt-2'>
@@ -451,6 +311,7 @@ class NonExperienceSummaryCard extends React.Component {
 
 	renderRatingInfo = () => {
 		const { reviewCount, avgRating } = this.getBookingCardInfo();
+
 		return (
 			<Conditional if={reviewCount > 20}>
 				<Container tailwind='mt-3' align='center'>
@@ -473,6 +334,7 @@ class NonExperienceSummaryCard extends React.Component {
 
 	renderSidebarBoosterInfo = () => {
 		const { reviewCount } = this.getBookingCardInfo();
+
 		return (
 			<Conditional
 				if={
@@ -489,42 +351,19 @@ class NonExperienceSummaryCard extends React.Component {
 
 	render() {
 		const summaryCardClassName = classNames({
-			'p-2': PlatformUtils.isDesktop(),
-			border: PlatformUtils.isDesktop(),
+			'p-2': this.isDesktop,
+			border: this.isDesktop,
 		});
-		const {
-			loginConfig: { showWrapper },
-			isSelfCreditProduct,
-			isDiscountedFutureProduct,
-			user,
-			bookingId,
-		} = this.props;
+
 		return (
 			<>
 				<div
 					className={`w-full ${summaryCardClassName} border-chalk rounded-lg non-experience-summary-card-container`}
 				>
 					{this.renderTopSection()}
-					{this.renderVariantInfo()}
+					{this.renderTourInfo()}
 					{this.renderSidebarBoosterInfo()}
 					{this.renderPricingBlock()}
-					{isSelfCreditProduct && this.renderLoginButton(showWrapper)}
-					<Conditional if={!!user && isDiscountedFutureProduct}>
-						<>
-							<hr className='border-chalk mt-3' />
-							<div className='view-booking'>
-								<Link
-									href={`/profile/${PROFILE_PAGE_TAB.BOOKING}?tab=UPCOMING&orderId=${bookingId}`}
-								>
-									<a>
-										<LSpan>
-											{strings.BPOC_VIEW_RESERVATION}
-										</LSpan>
-									</a>
-								</Link>
-							</div>
-						</>
-					</Conditional>
 				</div>
 			</>
 		);
@@ -542,6 +381,7 @@ const mapStateToProps = (state, ownProps) => {
 	const breakup = getBreakup(state, id);
 	const fetchingStatus = getBreakupFetchingStatus(state, id);
 	const host = getHost(state);
+
 	return {
 		product,
 		pricing,

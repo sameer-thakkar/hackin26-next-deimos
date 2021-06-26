@@ -3,12 +3,12 @@ import requestAnimationFrame from './requestAnimFrameShimLayer';
 // Get the top position of an element in the document
 var getTop = function (element, start) {
 	// return value of html.getBoundingClientRect().top ... IE : 0, other browsers : -pageYOffset
-	if (element.nodeName === 'HTML') return -start;
+	if (element?.nodeName === 'HTML') return -start;
 	return element.getBoundingClientRect().top + start;
 };
 
 var getLeft = function (element, start) {
-	if (element.nodeName === 'HTML') return -start;
+	if (element?.nodeName === 'HTML') return -start;
 	return element.getBoundingClientRect().left + start;
 };
 // ease in out function thanks to:

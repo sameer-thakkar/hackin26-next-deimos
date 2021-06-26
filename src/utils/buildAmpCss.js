@@ -99,9 +99,6 @@ const renderLess = () => {
 				// 						`${basePath}/${cssDirectory}/${itemCssMinFileName}`,
 				// 						result.css,
 				// 					);
-				// 					console.log(
-				// 						`Written ${cssDirectory}/${itemCssMinFileName}`,
-				// 					);
 				// 				});
 				// 		},
 				// 	);
@@ -124,19 +121,10 @@ const renderLess = () => {
 // 	const baseUrl = 'http://localhost:3000/';
 // 	const pageSourcesDirectory = 'pageSources';
 
-// 	console.log(
-// 		consoleBright,
-// 		`\nThis function is used for populating ./amp/pageSources from the given amp urls and building amp css\n`,
-// 	);
-
 // 	const pageSourcesDirectoryPath = `${basePath}/amp/${pageSourcesDirectory}`;
-
-// 	console.log('Deleting pageSources and css');
 
 // 	fs.rmdirSync(pageSourcesDirectoryPath, { recursive: true });
 // 	fs.mkdirSync(pageSourcesDirectoryPath, { recursive: true });
-
-// 	console.log('Starting fetch');
 
 // 	let counter = 0;
 
@@ -150,7 +138,6 @@ const renderLess = () => {
 // 			.then((res) => res.text())
 // 			.then((text) => {
 // 				fs.writeFileSync(`${basePath}/${fileName}`, text);
-// 				console.log(`${fileName} written`);
 // 				counter++;
 
 // 				if (counter === ampPageData.length) {
@@ -158,11 +145,7 @@ const renderLess = () => {
 // 				}
 // 			})
 // 			.catch((err) => {
-// 				console.log(err);
-// 				console.log(
-// 					consoleRed,
-// 					'\n\nHave you started the Next.js dev server?\n',
-// 				);
+// 				//
 // 			});
 // 	});
 // };

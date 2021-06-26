@@ -1,17 +1,17 @@
 import { Record } from 'immutable';
-import PaymentDetails from '../AMBooking/paymentDetails';
+import CardDetails from 'Models/AMBooking/cardDetails';
 
 class MicroauthCreation extends Record(
 	{
 		email: '',
-		paymentDetails: new PaymentDetails(),
+		paymentDetails: new CardDetails(),
 		paymentGatewayCode: null,
 		paymentTransactionId: null,
 	},
 	'MicroauthCreation',
 ) {
 	public email: string;
-	public paymentDetails: PaymentDetails;
+	public paymentDetails: CardDetails;
 	public paymentGatewayCode: string;
 	public paymentTransactionId: number;
 }

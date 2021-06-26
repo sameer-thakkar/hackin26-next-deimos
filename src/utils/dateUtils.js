@@ -1,5 +1,6 @@
 import dateFormat from 'dateformat';
 import moment from 'moment-timezone';
+import { strings } from 'Constants/strings';
 
 /**
  * Converts the given date to format provided
@@ -150,6 +151,7 @@ export const compareTime = (a, b, date) =>
 
 export const computeDaysTillExperience = (experienceDate, timeZone) =>
 	moment(experienceDate).diff(moment().tz(timeZone), 'days');
+
 export const getDurationInHours = duration => Math.round(duration / 60);
 
 export const toLocalDateTime = (dateStr, timeStr, originalTimezone) => {
@@ -218,4 +220,21 @@ export const experienceDateTimeToUTC = ({
 		.tz(`${dateStr} ${timeStr}`, originalTimezone)
 		.tz(targetTimezone);
 	return UTCMomentObj.format();
+};
+
+export const formatToDay = momentDate =>
+	momentDate.format('ddd').replace('.', '');
+
+/* If the first available date is today or tomorrow, replace day with it
+ * */
+export const getDayName = momentDate => {
+	const today = moment().startOf('day');
+	const tomorrow = today.clone().add(1, 'days').startOf('day');
+	if (momentDate.isSame(today, 'd')) {
+		return strings.VPDB_TODAY;
+	}
+	if (momentDate.isSame(tomorrow, 'd')) {
+		return strings.VPDB_TOM;
+	}
+	return formatToDay(momentDate);
 };

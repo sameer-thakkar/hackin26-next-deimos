@@ -27,7 +27,7 @@ const commonFetchSimilarProducts = ({
 	const langParam = getApiLanguageParameter(lang);
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
-	})}/api/v5/tour-group/similar-products/get/${id}?itemCounts=${count}${langParam}${currencyParam}&use-seatmap-prices=${useSeatmapPrices}`;
+	})}/api/v6/tour-groups/${id}/similar-products?itemCounts=${count}${langParam}${currencyParam}&use-seatmap-prices=${useSeatmapPrices}`;
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
 
 	return fetch(url, options)

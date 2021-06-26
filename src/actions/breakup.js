@@ -6,10 +6,15 @@ export const fetchingBreakup = ({ id, promoCode }) => ({
 	promoCode,
 	type: ActionTypes.FETCHING_BREAKUP,
 });
-export const fetchedBreakup = ({ id, couponCode, json, selectedTourId }) => ({
+export const fetchedBreakup = ({
+	id,
+	couponCode,
+	json,
+	selectedVariantId,
+}) => ({
 	id: String(id),
 	couponCode,
 	breakup: fromJS(json),
-	selectedTourId,
+	selectedVariantId,
 	type: ActionTypes.FETCHED_BREAKUP,
 });

@@ -4,23 +4,26 @@ import { ORDER_STATUS_TYPES } from 'Constants/constants';
 import EmbedSVG from '../common/embedSVG';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
+import ConfirmationPageSvg from 'Static/svg/order-status-section.svg';
+import Conditional from 'Components/common/conditional';
 
 class OrderStatusSection extends React.Component {
 	static propTypes = {
 		orderStatusText: PropTypes.string,
 		isFetching: PropTypes.bool,
 		email: PropTypes.string,
-		tickets: PropTypes.object,
+		bookingId: PropTypes.number,
+		ticketMap: PropTypes.object,
+		isCombo: PropTypes.bool,
 	};
 
-	getSvg = svgId => (
-		<EmbedSVG path={this.confirmationPageSvg} symbolID={svgId} />
-	);
+	getSvg = svgId => <EmbedSVG path={ConfirmationPageSvg} symbolID={svgId} />;
 
 	getEmail = () => this.props.email || ' . . . ';
 
 	getOrderStatusSection = () => {
-		const { orderStatusText, tickets } = this.props;
+		const { orderStatusText, bookingId, ticketMap, isCombo } = this.props;
+		const ticketUrl = ticketMap?.get(String(bookingId))?.get('url');
 		let statusText;
 		let statusSectionClass;
 		let processSectionClass;
@@ -33,6 +36,7 @@ class OrderStatusSection extends React.Component {
 			strings.DPBPOC_STATUS.COMPLETED.subStatusText,
 			this.getEmail(),
 		);
+
 		switch (orderStatusText) {
 			case ORDER_STATUS_TYPES.COMPLETED:
 				statusText = strings.formatString(
@@ -118,18 +122,20 @@ class OrderStatusSection extends React.Component {
 							{subStatusText}
 						</LSpan>
 					</div>
-					{orderStatusText === ORDER_STATUS_TYPES.COMPLETED &&
-					tickets &&
-					tickets.get('url') ? (
+					<Conditional
+						if={
+							!isCombo &&
+							orderStatusText === ORDER_STATUS_TYPES.COMPLETED &&
+							ticketUrl
+						}
+					>
 						<div
 							className='view-tickets-button'
-							onClick={() =>
-								this.handleViewTickets(tickets.get('url'))
-							}
+							onClick={() => this.handleViewTickets(ticketUrl)}
 						>
-							<LSpan>{strings.CNF_PAGE.VIEW_TICKETS}</LSpan>
+							<LSpan>{strings.VIEW_TICKETS}</LSpan>
 						</div>
-					) : null}
+					</Conditional>
 				</div>
 				{isCancelled ? (
 					<div>

@@ -2,6 +2,7 @@ import moment from 'moment';
 import {
 	FIELD_DESCRIPTION,
 	FIELD_ERROR,
+	FIELD_LEVEL,
 	FIELD_NAME,
 	PAYMENT_FIELD_NAME,
 } from 'Constants/constants';
@@ -40,6 +41,7 @@ export const isValidJP = id => {
 	const mod = id.substr(8, 1);
 	return Number(sig) % 7 === Number(mod);
 };
+
 export const getCustomerCount = ({ selectionMap, groupSize }) =>
 	selectionMap && selectionMap.size !== 0
 		? selectionMap.valueSeq().reduce((people, total) => total + people)
@@ -129,7 +131,8 @@ export const validatePaymentField = (name, value) => {
  * @param name the user field or just the name of the user field as an object
  * @returns {string} the error message for that user field
  */
-export const getUserFieldErrorMessage = ({ name }) => {
+export const getUserFieldErrorMessage = field => {
+	const { name } = field;
 	switch (name) {
 		case FIELD_NAME.NAME:
 			return FIELD_ERROR.NAME;
@@ -283,4 +286,25 @@ export const parseValidatedAmount = (validatedAmount, scale) => {
 export const isParsedAmountValid = (parsedAmount, scale) => {
 	const regex = scale === 2 ? /^[0-9]\d*((\.\d{0,2})?)$/ : /^[1-9][0-9]*$/;
 	return parsedAmount && regex.test(parsedAmount);
+};
+
+export const getInvalidCustomFields = userFields =>
+	userFields.filter(
+		(userField, guestIndex) =>
+			userField.filter(
+				field =>
+					(field.get('name') === FIELD_NAME.CUSTOM ||
+						(field.get('level') === FIELD_LEVEL.ALL_CUSTOMER &&
+							guestIndex > 0)) &&
+					field.get('required') &&
+					field.get('value')?.length === 0,
+			)?.size > 0,
+	);
+
+export const validateTourPaxSelections = (tourSelectionMap, tourGroupSize) => {
+	const initPaxCount = tourGroupSize ? tourGroupSize : 0;
+	const totalPax = tourSelectionMap
+		.valueSeq()
+		.reduce((acc, val) => acc + val, initPaxCount);
+	return totalPax > 0;
 };

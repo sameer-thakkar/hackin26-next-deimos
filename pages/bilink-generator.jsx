@@ -16,11 +16,11 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import { isServer } from 'Utils/envUtils';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import {
-	encodeBiLink,
 	decodeBiLink,
 	defaultBiLinkConfigObj,
-	getMinifiedBiLinkObject,
+	encodeBiLink,
 	getExpandedBiLinkObject,
+	getMinifiedBiLinkObject,
 } from 'Utils/biLinkHelperUtils';
 
 /* Typography */

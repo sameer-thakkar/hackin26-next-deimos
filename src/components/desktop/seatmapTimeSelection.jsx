@@ -1,7 +1,7 @@
 import React from 'react';
 import { fromJS } from 'immutable';
 import withCookies from 'HOC/withCookies';
-import VariantTimeSelectionBase from '../common/variantTimeSelection';
+import TourTimeSelectionBase from '../common/tourTimeSelection';
 import { log } from 'Utils/logUtils';
 import { getAvailableTourId } from 'Utils/seatmapUtils';
 import PageLoader from '../common/pageLoader';
@@ -11,7 +11,7 @@ import { notify } from '../common/notify';
 import { strings } from 'Constants/strings';
 import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 
-class SeatmapTimeSelection extends VariantTimeSelectionBase {
+class SeatmapTimeSelection extends TourTimeSelectionBase {
 	seatmapListener = {
 		iframeInitCompleted: () => {
 			const {
@@ -118,20 +118,27 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 	componentDidMount() {
 		const {
 			onSlotChange,
+			onVariantChange,
 			filteredTime,
 			date,
 			pricing,
+			booking: { id },
 			cookies,
 		} = this.props;
+		const { tourMap } = pricing;
 		window.addEventListener('resize', this.onIframeResized);
 		if (date && filteredTime) {
+			const tourId = getAvailableTourId(
+				{ time: filteredTime, date },
+				pricing,
+			);
+			const tour = tourMap.getIn([String(tourId), 0]);
+			const variantId = tour?.get('variantId');
 			onSlotChange({
 				time: filteredTime,
-				tourId: getAvailableTourId(
-					{ time: filteredTime, date },
-					pricing,
-				),
+				tourId,
 			});
+			onVariantChange({ id, variantId }, false);
 		}
 		const experimentName = 'SEATS_SELECTION_VALIDATION';
 		this.triggerSeatsValidation =
@@ -139,23 +146,35 @@ class SeatmapTimeSelection extends VariantTimeSelectionBase {
 	}
 
 	componentWillReceiveProps(nextProps) {
+		const {
+			filteredTime,
+			date,
+			onSlotChange,
+			onVariantChange,
+			pricing: { tourMap },
+			booking: { id },
+		} = this.props;
 		if (nextProps.date && nextProps.filteredTime) {
 			if (
-				this.props.filteredTime !== nextProps.filteredTime ||
-				this.props.date !== nextProps.date
+				filteredTime !== nextProps.filteredTime ||
+				date !== nextProps.date
 			) {
 				this.setState({
 					currentInventoryMap: null,
 					currentCurrency: null,
 					currentSelectedSeats: null,
 				});
-				this.props.onSlotChange({
+				const tourId = getAvailableTourId(
+					{ time: nextProps.filteredTime, date: nextProps.date },
+					nextProps.pricing,
+				);
+				const tour = tourMap.getIn([String(tourId), 0]);
+				const variantId = tour?.get('variantId');
+				onSlotChange({
 					time: nextProps.filteredTime,
-					tourId: getAvailableTourId(
-						{ time: nextProps.filteredTime, date: nextProps.date },
-						nextProps.pricing,
-					),
+					tourId,
 				});
+				onVariantChange({ id, variantId }, false);
 			}
 		}
 	}

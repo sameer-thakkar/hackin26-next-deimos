@@ -14,7 +14,7 @@ export default function handler(req, res) {
 		const { accessToken } = response;
 
 		// By default res.cookie sets encoded value due to limited character set.
-		// Setting it to reutrn string. As ideal solution, we should have encoded cookies.
+		// Setting it to return string. As ideal solution, we should have encoded cookies.
 
 		res.cookie(COOKIE.HEADOUT_ACCESS_TOKEN, accessToken, {
 			encode: string => string,
@@ -23,7 +23,7 @@ export default function handler(req, res) {
 		res.cookie(COOKIE.IS_SIGNED_IN, 'true');
 		res.cookie(COOKIE.USER_PROFILE_TYPE, 'CUSTOMER');
 
-		// If redirect url is not presenet redirect to roots
+		// If redirect url is not present, redirect to root url
 		res.redirect(redirectUrl || '/');
 	};
 

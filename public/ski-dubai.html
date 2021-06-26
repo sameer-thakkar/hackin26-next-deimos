@@ -11,7 +11,7 @@
 		});
 	}
 
-	function priceVariant(tour) {
+	function priceTour(tour) {
 		var tgid = tour.tgid;
 		var tid = tour.tid;
 		var elementSelector = '.price' + '_' + tgid + '_' + tid;
@@ -60,7 +60,7 @@
 
 	function iterateTID(idlist) {
 		for (i = 0; i < idlist.length; i++) {
-			priceVariant(idlist[i]);
+			priceTour(idlist[i]);
 		}
 	}
 

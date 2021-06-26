@@ -17,7 +17,7 @@ class Tour extends Record(
 		ticketDeliveryInfo: null,
 		tourGroupId: null,
 		userFields: null,
-		variantInfo: null, // description
+		tourInfo: null, // description
 	},
 	'Tour',
 ) {
@@ -33,7 +33,7 @@ class Tour extends Record(
 	public cashbackType: string;
 	public confirmedTicketInfo?: string;
 	public remaining?: number;
-	public variantInfo?: string; // description
+	public tourInfo?: string; // description
 	public userFields: List<TourUserField>;
 	public ticketDeliveryInfo?: string;
 

@@ -1,22 +1,27 @@
 @import 'common';
 
 .time-list-wrapper {
-	.single-time-single-variant-wrapper {
+	.single-time-single-tour-wrapper {
 		margin: 3em 0;
-		width: 43em;
+		width: 40rem;
+
 		.time-list-item-container {
 			display: flex;
 			flex-direction: row;
 			width: 100%;
 			align-items: flex-start;
 			justify-content: flex-start;
+
 			&.single-time-slot-container {
 				padding-top: 0;
 				border: 0;
+				margin-bottom: 2rem;
 			}
+
 			.time-availability {
 				display: flex;
 				flex-direction: column;
+
 				.time {
 					font-family: @font-family-bold;
 					font-size: 1.8em;
@@ -25,16 +30,19 @@
 					text-align: left;
 					color: @charcoal;
 				}
+
 				// Extract out this, use the one in mobile and make it similar to that.
 				.seats-left {
 					display: flex;
 					align-items: center;
+
 					span {
 						font-size: 1.2rem;
 						text-align: left;
 						color: @yellow;
 						display: flex;
 						align-items: center;
+
 						svg {
 							fill: @yellow;
 							width: 1.2em;
@@ -45,22 +53,26 @@
 				}
 			}
 		}
-		// Overriding styles for flexi SV, ST case. 904
-		.variant-schedule-wrapper {
-			&.single-time-single-variant-flexi {
+
+		// Overriding styles for flexi St, ST case. 904
+		.tour-schedule-wrapper {
+			&.single-time-single-tour-flexi {
 				display: grid;
 				grid-row-gap: 0.8rem;
+
 				svg {
 					width: 1.4rem;
 					height: 1.4rem;
 					margin-right: 0.6rem;
 					fill: @blue;
 				}
+
 				.open-close-time-wrapper {
 					span {
 						font-size: 1.6rem;
 					}
 				}
+
 				.duration-wrapper {
 					span {
 						font-size: 1.6rem;
@@ -77,15 +89,16 @@
 	flex-direction: row;
 
 	.core-dropdown {
-		width: 43em;
+		width: 40em;
 		height: 9.2em;
 		display: flex;
 		align-items: center;
 		box-sizing: border-box;
 		border-radius: 4px;
-		border: 3px solid @gray-eb;
+		border: 1px solid #e2e2e2;
 		background-clip: padding-box;
 		.-transition();
+
 		&:hover {
 			.-box-shadow(0px 3px 4px @gray-light);
 		}
@@ -125,17 +138,22 @@
 				align-items: center;
 				border-bottom: 0.1em solid #d8dadf;
 				border-left: 0.4em solid @white;
+
 				.time-zone {
 					display: none;
 				}
+
 				.-transition();
+
 				&:hover {
 					border-left: 0.4em solid @pink;
+
 					.time-availability {
 						.time {
 							color: @pink;
 						}
 					}
+
 					.from-price-wrapper {
 						.right-content {
 							.final-price {
@@ -148,23 +166,24 @@
 		}
 
 		.list {
-			.timzone-suffix {
+			.timezone-suffix {
 				display: none;
 			}
 		}
+
 		.selected-list-item {
 			.-transition();
+
 			&.open {
 				background: #fafafa;
 			}
-			.core-arrow-wrapper {
-				background: #eee;
-			}
+
 			svg.dropdown-arrow {
 				right: 1.5em;
 				width: 1.5em;
 				height: 1.5em;
 			}
+
 			.time-list-item-container {
 				padding-right: 3.6em;
 				border-left: none !important;
@@ -192,12 +211,14 @@
 			padding-right: 2rem;
 			padding-top: 0;
 			border-bottom: none;
+			display: initial;
 		}
 
 		.time-availability {
 			display: flex;
 			flex-direction: column;
 			.-transition();
+
 			.time {
 				font-family: @font-family-bold;
 				font-size: 1.8em;
@@ -206,19 +227,23 @@
 				text-align: left;
 				color: @charcoal;
 			}
+
 			.single-time-slot {
 				font-size: 1.2rem;
 			}
+
 			.seats-left {
 				display: flex;
 				align-items: center;
 				padding-top: 0.2em;
+
 				span {
 					font-size: 1.2rem;
 					text-align: left;
 					color: @yellow;
 					display: flex;
 					align-items: center;
+
 					svg {
 						fill: @yellow;
 						width: 1.2em;

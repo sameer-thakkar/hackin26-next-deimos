@@ -14,13 +14,13 @@ import {
 	getPriceProfile,
 	getUserEmailFromUserFields,
 } from './bookingUtils';
-import { getBreakup, getDiscount, getPricePayable } from './breakupUtils';
+import { getBreakupObject, getDiscount, getPricePayable } from './breakupUtils';
 import { getAppliedPromoCode } from './promoUtils';
 import {
 	getExtraCharges,
 	getPaxDetails,
-	getPrimaryCategoryId,
-	getPrimaryCategoryName,
+	getPrimaryCollectionId,
+	getPrimaryCollectionName,
 	getProductPropertiesForConversionEvent,
 } from './productUtils';
 import { getFirstLastName } from './stringUtils';
@@ -195,12 +195,12 @@ export const trackOrderCompletion = ({
 }) => {
 	const { bookingResponse: response } = booking;
 	const { id } = booking;
-	const breakup = getBreakup(booking);
+	const breakup = getBreakupObject(booking);
 	const pricePayable = Number(response.pricePayable);
 	const discount =
 		getDiscount(breakup) || Number(response.priceCouponDiscount);
 	const orderValue = pricePayable + discount;
-	const orderId = response.id;
+	const itineraryId = response.id;
 	const priceProfile = getPriceProfile(pricing, booking);
 	const { type: profileType } = priceProfile;
 	let flowType = getAnalyticsFlowType(pricing);
@@ -213,7 +213,7 @@ export const trackOrderCompletion = ({
 		'Flow Type': flowType,
 		'Is Group': profileType === PROFILE_TYPE.PER_GROUP,
 		'Order Value': orderValue,
-		'Order Id': orderId,
+		'Itinerary Id': itineraryId,
 		'Coupon Code': response.coupon ? response.coupon.code : null,
 	});
 };
@@ -221,7 +221,7 @@ export const trackOrderCompletion = ({
 export const trackOrderFailure = (bookingRequest, error) => {
 	const { booking, pricing } = bookingRequest;
 	const { id } = booking;
-	const breakup = getBreakup(booking);
+	const breakup = getBreakupObject(booking);
 	const pricePayable = Number(getPricePayable(breakup));
 	const appliedPromoCode = getAppliedPromoCode(booking) || null;
 	const discount = getDiscount(breakup);
@@ -248,12 +248,12 @@ export const clearLastVisitedCategoryValue = () =>
 export const trackConversion = ({
 	product,
 	pricePayableUsd,
-	bookingId,
+	itineraryId,
 	booking,
 	pricing,
 	pricePayable,
 }) => {
-	const breakup = getBreakup(booking);
+	const breakup = getBreakupObject(booking);
 	const extraCharges = breakup ? getExtraCharges(breakup) : 0;
 	const paxDetails = getPaxDetails({ booking, pricing });
 	const productProps = getProductPropertiesForConversionEvent(product);
@@ -273,7 +273,7 @@ export const trackConversion = ({
 		eventName: 'fireAdwordsConversion',
 		adwords_conversion_value: pricePayableUsd,
 		adwords_currency_code: 'USD',
-		adwords_order_id: bookingId,
+		adwords_order_id: itineraryId,
 	});
 
 	// send BingAds conversion event
@@ -298,8 +298,8 @@ export const setBookingFlowVariablesInDataLayer = (
 ) => {
 	if (!product || !pricing || !currencyCode) return;
 	const { name: productName } = product;
-	const primaryCategoryName = getPrimaryCategoryName(product);
-	const primaryCategoryId = getPrimaryCategoryId(product);
+	const primaryCollectionName = getPrimaryCollectionName(product);
+	const primaryCollectionId = getPrimaryCollectionId(product);
 	sendVariableToDataLayer({
 		name: CUSTOM_DIMENSIONS_KEYS.CURRENCY,
 		value: currencyCode,
@@ -310,11 +310,11 @@ export const setBookingFlowVariablesInDataLayer = (
 	});
 	sendVariableToDataLayer({
 		name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_CATEGORY_NAME,
-		value: primaryCategoryName,
+		value: primaryCollectionName,
 	});
 	sendVariableToDataLayer({
 		name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_CATEGORY_ID,
-		value: primaryCategoryId,
+		value: primaryCollectionId,
 	});
 	sendVariableToDataLayer({
 		name: CUSTOM_DIMENSIONS_KEYS.FLOW_TYPE,

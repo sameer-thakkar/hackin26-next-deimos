@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
 import enhanceWithClickOutside from 'react-click-outside';
 import PlatformUtils from 'Utils/platformUtils';
 import Tooltip from './toolTip';
@@ -7,8 +8,31 @@ import EmbedSvg from './embedSVG';
 import Conditional from './conditional';
 import { InfoIconSvg } from 'Assets/svg/checkout';
 import { trackEvent } from 'Utils/analytics';
+import { getFontDetailsByLabel } from '@headout/aer';
+import { TYPE_LABELS } from 'Constants/constants';
 
 const TRIGGER_CONDITION = { CLICK: 'CLICK', HOVER: 'HOVER' };
+
+const CashbackText = styled.div`
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+
+	@media (max-width: 768px) {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+	}
+`;
+
+const InfoItem = styled.div`
+	display: flex;
+	justify-content: left;
+	column-gap: 0.8rem;
+	align-items: center;
+	margin: 1rem 0;
+
+	svg {
+		height: 1.6rem;
+		width: 1.6rem;
+	}
+`;
 
 class PriceBreakupItemTooltip extends React.Component {
 	static propTypes = {
@@ -16,7 +40,6 @@ class PriceBreakupItemTooltip extends React.Component {
 		tooltipHTML: PropTypes.node.isRequired,
 		position: PropTypes.string,
 		triggerCondition: PropTypes.string,
-		walletIcon: PropTypes.bool,
 		disableToolTipIcon: PropTypes.bool,
 		children: PropTypes.element,
 		className: PropTypes.string,
@@ -70,42 +93,41 @@ class PriceBreakupItemTooltip extends React.Component {
 
 	render() {
 		const {
-			walletIcon,
 			text,
 			position,
 			tooltipHTML,
 			children,
 			className = '',
+			icon,
 		} = this.props;
 		const { isTooltipOpen } = this.state;
+		const isMobile = !PlatformUtils.isDesktop();
 		return (
-			<div className={`breakup-item ${className}`}>
-				<div
-					className='info-item-wrapper cursor-pointer'
-					onClick={this.toggleTooltip}
-				>
-					<div className='info-item'>
-						<Conditional if={walletIcon}>
-							{this.getSvg('wallet')}
-						</Conditional>
-						<span>{text || children}</span>
-						{!PlatformUtils.isDesktop() ? (
-							<InfoIconSvg className='tooltip-svg' />
-						) : null}
-					</div>
-					<Conditional if={isTooltipOpen}>
-						<Tooltip
-							position={position || 'bc'}
-							className='info-item-tooltip-container'
-							show={isTooltipOpen}
-						>
-							{tooltipHTML}
-						</Tooltip>
+			<div
+				className={`info-item-wrapper cursor-pointer ${className}`}
+				onClick={this.toggleTooltip}
+			>
+				<InfoItem>
+					{icon}
+					<CashbackText>{text || children}</CashbackText>
+					<Conditional if={isMobile}>
+						<InfoIconSvg className='tooltip-svg' />
 					</Conditional>
-				</div>
+				</InfoItem>
+				<Conditional if={isTooltipOpen}>
+					<Tooltip
+						position={position || 'bc'}
+						className='info-item-tooltip-container'
+						show={isTooltipOpen}
+					>
+						{tooltipHTML}
+					</Tooltip>
+				</Conditional>
 			</div>
 		);
 	}
 }
 
-export default enhanceWithClickOutside(PriceBreakupItemTooltip);
+const BreakupItemTooltip = enhanceWithClickOutside(PriceBreakupItemTooltip);
+
+export default BreakupItemTooltip;

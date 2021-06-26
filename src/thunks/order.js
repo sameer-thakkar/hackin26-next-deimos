@@ -1,47 +1,39 @@
 import {
 	fetchedOrderDetails,
-	fetchedOrderStatus,
+	fetchedOrderList,
 	fetchedOrderStatusConfirmation,
-	fetchingOrderDetails,
-	fetchingOrderStatus,
 	fetchingOrderStatusConfirmation,
-} from 'Actions/orderStatus';
+} from 'Actions/order';
 import fetch from 'Utils/fetchWrapper';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 import { error } from 'Utils/logUtils';
 import { notify } from 'Components/common/notify';
-import { getPutRequest } from 'Utils/fetchUtils';
 
-export const fetchOrderDetails = id => dispatch => {
-	dispatch(fetchingOrderDetails());
-	return fetch(`${getApiBaseUrl()}/api/v1/order/${id}`)
+export const fetchOrderDetails = itineraryId => dispatch =>
+	fetch(`${getApiBaseUrl()}/api/v3/orders/${itineraryId}`)
 		.then(response => response.json())
 		.then(json => {
-			dispatch(fetchedOrderDetails({ orderDetails: json }));
+			dispatch(fetchedOrderDetails({ orderDetails: json, itineraryId }));
 		})
 		.catch(err => {
 			error(err);
 			notify.showNetworkError(err);
 		});
-};
 
-export const fetchOrderStatus = () => dispatch => {
-	dispatch(fetchingOrderStatus());
-	// Fetching all orders at a time, can be paginated in future
-	return fetch(`${getApiBaseUrl()}/api/v2/order/list/?offset=0&limit=200`)
+export const fetchOrderList = () => dispatch =>
+	fetch(`${getApiBaseUrl()}/api/v2/order/list/?offset=0&limit=200`)
 		.then(response => response.json())
 		.then(json => {
-			dispatch(fetchedOrderStatus({ orderStatus: json }));
+			dispatch(fetchedOrderList({ orderList: json }));
 		})
 		.catch(err => {
 			error(err);
 			notify.showNetworkError(err);
 		});
-};
 
-export const fetchOrderStatusConfirmation = id => dispatch => {
+export const fetchOrderStatusConfirmation = itineraryId => dispatch => {
 	dispatch(fetchingOrderStatusConfirmation());
-	return fetch(`${getApiBaseUrl()}/api/v2/order/status/get/${id}`)
+	return fetch(`${getApiBaseUrl()}/api/v2/order/status/get/${itineraryId}`)
 		.then(response => response.json())
 		.then(json => {
 			dispatch(fetchedOrderStatusConfirmation({ orderStatus: json }));

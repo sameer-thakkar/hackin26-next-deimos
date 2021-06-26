@@ -36,7 +36,11 @@ export const canShowPopup = context => {
 };
 
 export const getExitIntentPopupProps = context => {
-	const imageUrl = getImgixImageUrlFixed(DISCOUNT_COUPON_URL, 900, 600);
+	const imageUrl = getImgixImageUrlFixed({
+		url: DISCOUNT_COUPON_URL,
+		width: 900,
+		height: 600,
+	});
 	const couponCode = 'CHECKOUT';
 	return {
 		onClose: () => {

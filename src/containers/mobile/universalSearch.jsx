@@ -58,6 +58,7 @@ import colors from 'Static/typography/colors';
 /* Styled Components */
 const UniversalSearchWrapper = styled.div`
 	padding-bottom: 6.2em;
+
 	.fixed-container {
 		width: 100%;
 		position: fixed;
@@ -75,10 +76,12 @@ const SearchBoxWrapper = styled.div`
 	align-items: center;
 	transition: width 3s linear;
 	position: relative;
+
 	svg.close-svg {
 		width: 1.6em;
 		height: 1.6em;
 	}
+
 	.cross-icon-container {
 		position: absolute;
 		right: 1.6em;
@@ -96,9 +99,11 @@ const SearchInputContainer = styled.div`
 	background: ${colors.WHITE};
 	width: calc(100vw - 3.2em);
 	transition: width 3s linear;
+
 	&.focused-input {
 		border: 1px solid ${colors.GREY['66']};
 	}
+
 	input {
 		width: calc(100vw - 8em);
 		height: 100%;
@@ -108,9 +113,11 @@ const SearchInputContainer = styled.div`
 		font-family: ${fonts.AVENIR};
 		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
 		color: ${colors.GREY['44']};
+
 		&::placeholder {
 			color: ${colors.GREY['9F']};
 		}
+
 		&:focus {
 			outline: none;
 		}
@@ -120,6 +127,7 @@ const SearchInputContainer = styled.div`
 const ResultSection = styled.div`
 	display: flex;
 	flex-direction: column;
+
 	&.top-collection-section {
 		margin-top: 1.4em;
 	}
@@ -128,6 +136,7 @@ const ResultSection = styled.div`
 const SearchIcon = styled.div`
 	width: 1.6em;
 	height: 1.6em;
+
 	svg {
 		width: 1.6em;
 		height: 1.6em;
@@ -141,14 +150,17 @@ const SearchResultsWrapper = styled.div`
 const SearchResultLinks = styled.a`
 	display: flex;
 	flex: 1;
+
 	img {
 		border-radius: 0.4em;
 		max-width: fit-content;
 	}
+
 	&.city-link {
 		padding: 1em 1.6em;
 		font-size: 10px;
 	}
+
 	.icon-container {
 		display: flex;
 		justify-content: center;
@@ -158,17 +170,20 @@ const SearchResultLinks = styled.a`
 		border: 1px solid ${colors.GREY.E2};
 		background-color: ${colors.GREY.F8};
 		border-radius: 0.4em;
+
 		svg {
 			width: 1.8em;
 			height: 1.8em;
 		}
 	}
+
 	.city-description {
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
 		margin-left: 1.2em;
 		font-size: 10px;
+
 		.city-name {
 			font-size: 1.4em;
 			font-family: ${fonts.GRAPHIK};
@@ -176,6 +191,7 @@ const SearchResultLinks = styled.a`
 			color: ${colors.GREY['44']};
 			line-height: 1.2857142857em;
 		}
+
 		.country-name {
 			margin-top: 0.4em;
 			font-size: 1.1em;
@@ -185,6 +201,7 @@ const SearchResultLinks = styled.a`
 			line-height: 1.0909090909em;
 		}
 	}
+
 	.search-item-container {
 		display: flex;
 		font-size: 10px;
@@ -199,6 +216,7 @@ const SearchResultLinks = styled.a`
 			color: ${colors.GREY['44']};
 			line-height: 1.2857142857em;
 		}
+
 		.search-text {
 			color: ${colors.GREY['88']};
 			margin-right: 0.4em;
@@ -261,7 +279,15 @@ class UniversalSearchElements extends Component {
 							citySearchIndex
 								.search(
 									universalInputValue,
-									getAlgoliaIndexSetting(['displayName', 'country.displayName', 'timeZone' ], 1, true),
+									getAlgoliaIndexSetting(
+										[
+											'displayName',
+											'country.displayName',
+											'timeZone',
+										],
+										1,
+										true,
+									),
 								)
 								.then(({ hits }) => {
 									this.setState({
@@ -285,7 +311,11 @@ class UniversalSearchElements extends Component {
 							collectionSearchIndex
 								.search(
 									universalInputValue,
-									getAlgoliaIndexSetting(['displayName'], 2, false),
+									getAlgoliaIndexSetting(
+										['displayName'],
+										2,
+										false,
+									),
 								)
 								.then(({ hits }) => {
 									this.setState({

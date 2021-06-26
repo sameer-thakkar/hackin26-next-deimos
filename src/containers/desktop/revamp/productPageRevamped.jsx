@@ -3,6 +3,7 @@ import React from 'react';
 import styled from 'styled-components';
 import { List } from 'immutable';
 import { withRouter } from 'next/router';
+import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
 import ProductPageBase, { connectProductPage } from '../../common/productPage';
@@ -18,13 +19,15 @@ import WishlistModal from 'Components/desktop/wishlistModal';
 import PageLoader from 'Components/common/pageLoader';
 import MissingAnyInfo from 'Components/common/productPageRevamped/missingAnyInfo';
 import Alert from 'Components/common/productPageRevamped/alert';
+import BreadCrumb from 'Components/desktop/productPageRevamped/breadCrumb';
+import BookButtonCard from 'Components/desktop/productPageRevamped/bookButtonCard';
+import SelectedVariantBar from 'Components/desktop/selectedVariantBar';
+import VariantCardList from 'Components/common/variantCardList';
 import Conditional from 'Components/common/conditional';
 import FloatingRibbon from 'Components/common/productCardRibbon';
 import SafeFlag from 'Components/common/safeFlag';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import RenderOneOf from 'Components/common/renderOneOf';
-import BookButtonCard from 'Components/desktop/productPageRevamped/bookButtonCard';
-import BreadCrumb from 'Components/desktop/productPageRevamped/breadCrumb';
 import ProductOverview from 'Components/desktop/productPageRevamped/productOverview';
 import VideoCarousel from 'Components/desktop/productPageRevamped/videoCarousel';
 import SafetyBanner from 'Components/common/productPageRevamped/safetyBanner';
@@ -37,15 +40,24 @@ import {
 } from 'Utils/analytics';
 import {
 	getAddressAsString,
-	getPrimaryCategoryId,
-	getPrimaryCategoryName,
+	getPrimaryCollectionId,
+	getPrimaryCollectionName,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
+	isMultiVariantComboProduct,
 	isSafetyDetailsExists,
 } from 'Utils/productUtils';
 import { sendAlertData } from 'Utils/subscriptionUtils';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getApiString } from 'Utils/urlUtils';
+import {
+	getAnalyticsFlowType,
+	routeToBookingFlow,
+} from 'Utils/bookingFlowUtils';
+import {
+	getApiString,
+	getVariantFromUrl,
+	removePageQuery,
+} from 'Utils/urlUtils';
 
 /* Constants */
 import { updateUserAttributes } from 'Actions/user';
@@ -57,30 +69,40 @@ import {
 	INVENTORY_ALERT,
 	PAGE_TYPE,
 	SAFETY_BANNERS_TYPE,
+	TYPE_LABELS,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 /* Typography */
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import { smoothScroll } from 'Utils/scrollUtils';
 
 const ProductPageWrapper = styled.div`
 	position: relative;
 	margin: auto;
 	width: 120rem;
-
-	font-family: ${fonts.HALYARD_TEXT};
+	font-family: ${fonts.HALYARD.TEXT};
 	font-weight: ${fonts.FONT_WEIGHT.LIGHT};
+
 	.short-summary {
 		padding-bottom: 2.4rem;
 		border-bottom: 1px solid ${colors.GREY.E2};
+	}
+
+	.variant-section {
+		margin: 4rem 0;
+		scroll-margin-top: 14rem;
+
+		.variant-card {
+			width: 29rem !important;
+		}
 	}
 `;
 
 const ProductWrapperTop = styled.div`
 	display: flex;
 	justify-content: space-between;
-
 	margin-bottom: 4rem;
 `;
 
@@ -116,17 +138,24 @@ const SimilarProductsListWrapper = styled.div`
 `;
 
 const FeedSectionHeader = styled.div`
-	font-family: ${fonts.HALYARD_DISPLAY};
+	font-family: ${fonts.HALYARD.DISPLAY};
 	font-size: 2.4rem;
 	font-weight: 500;
 	letter-spacing: 0.08rem;
 	color: ${colors.GREY['44']};
 `;
 
+const VariantListHeading = styled.h2`
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+	color: ${colors.GREY['44']};
+	margin: 4rem 0 3.2rem;
+`;
+
 class ProductPageElements extends ProductPageBase {
 	componentDidMount() {
 		super.componentDidMount();
 		const {
+			location,
 			product,
 			topReviews,
 			router,
@@ -138,6 +167,10 @@ class ProductPageElements extends ProductPageBase {
 		const {
 			query: { safeModalActive },
 		} = router;
+		if (getVariantFromUrl(location) === 'UNSELECTED') {
+			this.scrollToVariantSection();
+			removePageQuery('variantId');
+		}
 		if (safeModalActive) {
 			onOpenSafetyDetailsModal();
 		}
@@ -184,15 +217,15 @@ class ProductPageElements extends ProductPageBase {
 		}
 		const { id } = product;
 		const { displayName: cityName } = currentCity;
-		const primaryCategoryName = getPrimaryCategoryName(product);
-		const primaryCategoryId = getPrimaryCategoryId(product);
+		const primaryCollectionName = getPrimaryCollectionName(product);
+		const primaryCollectionId = getPrimaryCollectionId(product);
 		sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_CATEGORY_NAME,
-			value: primaryCategoryName,
+			value: primaryCollectionName,
 		});
 		sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_CATEGORY_ID,
-			value: primaryCategoryId,
+			value: primaryCollectionId,
 		});
 		trackPageView({
 			pageType: PAGE_TYPE.EXPERIENCE,
@@ -207,17 +240,114 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
+	variantSection = React.createRef();
+
+	scrollToVariantSection = () => {
+		const { product, pricing } = this.props;
+		const { id } = product;
+		const variantSectionNode = this.variantSection.current;
+		if (isMultiVariantComboProduct(product) && pricing)
+			trackEvent({
+				eventName: 'Select Tickets CTA Clicked',
+				'Tour Group ID': id,
+				'Flow Type': getAnalyticsFlowType(pricing),
+			});
+
+		// avoiding Element.scrollIntoView ATM, since easing is not supported on Safari.
+		smoothScroll(variantSectionNode, 500, () => {}, null, false, 150);
+	};
+
+	handleVariantBarClick = () => {
+		const { pricing, booking, lang } = this.props;
+		const { id, selectedVariantId } = booking;
+		trackEvent({
+			eventName: 'Lets Go CTA Clicked',
+			'Tour Group ID': id,
+			'Variant ID': selectedVariantId,
+			Position: 'Sticky Footer',
+			'Flow Type': getAnalyticsFlowType(pricing),
+		});
+		routeToBookingFlow(
+			id,
+			pricing,
+			booking,
+			{
+				lang,
+				variantId: selectedVariantId,
+			},
+			true,
+		);
+	};
+
+	getSideBarContent = () => {
+		const { product, host, cookies } = this.props;
+		const { id, listingPrice, city } = product;
+		const { code } = city;
+		const isInventoryAvailable = Boolean(listingPrice);
+
+		return (
+			<>
+				<Conditional if={listingPrice}>
+					<BookButtonCard
+						cookies={cookies}
+						product={product}
+						host={host}
+						scrollToVariantSection={() =>
+							this.scrollToVariantSection()
+						}
+					/>
+				</Conditional>
+
+				<Conditional if={!isInventoryAvailable}>
+					<SideBarAlert
+						tourId={id}
+						imageSvgSymbol='emailBox'
+						alertHeader={strings.INVENTORY_ALERT.ALERT_HEADER}
+						alertContent={strings.INVENTORY_ALERT.ALERT_CONTENT}
+						buttonText={strings.INVENTORY_ALERT.BUTTON_TEXT}
+						inputPlaceholder={
+							strings.INVENTORY_ALERT.INPUT_PLACEHOLDER
+						}
+						buttonColor={INVENTORY_ALERT.BUTTON_COLOR}
+						sendAlertData={sendAlertData}
+						alertType={ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT}
+						currentCityCode={code}
+					/>
+				</Conditional>
+				<HeadoutPitch />
+			</>
+		);
+	};
+
+	getSidebarSection = product =>
+		!isMultiVariantComboProduct(product) ? (
+			<StickyWrapper>{this.getSideBarContent()}</StickyWrapper>
+		) : (
+			this.getSideBarContent()
+		);
+
+	trackVariantSelection = ({ id, variantId }) => {
+		const { pricing } = this.props;
+		trackEvent({
+			eventName: 'Experience Variant Selected',
+			'Tour Group ID': id,
+			'Variant ID': variantId,
+			'Flow Type': getAnalyticsFlowType(pricing),
+		});
+	};
+
 	render() {
 		const {
 			product,
 			topReviews,
 			currentCity,
 			similarProductIds,
-			host,
 			query,
 			helmetFunctions,
 			cookies,
 			citiesMap,
+			selectVariantId,
+			variantId,
 		} = this.props;
 		if (!product || !topReviews || !currentCity) {
 			return <PageLoader />;
@@ -235,11 +365,10 @@ class ProductPageElements extends ProductPageBase {
 			exclusions,
 			additionalInfo,
 			startLocation,
-			listingPrice,
 			reviewsDetails,
 			name,
-			city,
-			discountedFuturesListingPrice,
+			variants,
+			currency,
 			hasFreeCancellation,
 			allTags,
 			imageUploads = new List(),
@@ -249,17 +378,11 @@ class ProductPageElements extends ProductPageBase {
 		);
 		const { longitude, latitude } = startLocation;
 		const { reviewsCount, averageRating } = reviewsDetails;
-		const { code } = city;
-		const isInventoryAvailable = Boolean(listingPrice);
-		const isDiscountedFuturesAvailable = Boolean(
-			discountedFuturesListingPrice,
-		);
 		const disableTranslate = this.shouldDisableTranslate();
 		const { vendorSanitaryInfo, vendorSanitaryImages } = product;
 
 		const {
-			categoriesFromRoot,
-
+			collectionsFromRoot,
 			city: { code: cityCode, displayName },
 		} = product;
 
@@ -269,13 +392,13 @@ class ProductPageElements extends ProductPageBase {
 		const cityFeedLink = citiesMap.getIn([cityCode, 'urlSlugs', apiLang]);
 
 		const linkTexts = [displayName].concat(
-			categoriesFromRoot
-				.map(category => category.get('displayName'))
+			collectionsFromRoot
+				.map(category => category?.get('displayName'))
 				.toJS(),
 		);
 
 		const linkUrls = [cityFeedLink].concat(
-			categoriesFromRoot
+			collectionsFromRoot
 				.map(category => category.getIn(['urlSlugs', apiLang]))
 				.toJS(),
 		);
@@ -333,6 +456,32 @@ class ProductPageElements extends ProductPageBase {
 									<HtmlSection
 										htmlContent={shortSummary}
 										disableTranslate={disableTranslate}
+									/>
+								</div>
+							</Conditional>
+							<Conditional
+								if={isMultiVariantComboProduct(product)}
+							>
+								<div
+									ref={this.variantSection}
+									className='variant-section'
+								>
+									<VariantListHeading>
+										{strings.SELECT_TICKET_TYPE}
+									</VariantListHeading>
+									<VariantCardList
+										variants={variants}
+										selectVariant={selectedVariantId => {
+											this.trackVariantSelection({
+												id,
+												variantId: selectedVariantId,
+											});
+											selectVariantId({
+												id,
+												variantId: selectedVariantId,
+											});
+										}}
+										selectedVariantId={variantId}
 									/>
 								</div>
 							</Conditional>
@@ -461,48 +610,7 @@ class ProductPageElements extends ProductPageBase {
 							<MissingAnyInfo product={product} />
 						</ProductWrapper>
 						<RightColumnWrapper>
-							<StickyWrapper>
-								<Conditional if={listingPrice}>
-									<BookButtonCard
-										cookies={cookies}
-										product={product}
-										host={host}
-									/>
-								</Conditional>
-
-								{isInventoryAvailable ||
-								isDiscountedFuturesAvailable ? (
-									''
-								) : (
-									<SideBarAlert
-										tourId={id}
-										alertHeader={
-											strings.INVENTORY_ALERT.ALERT_HEADER
-										}
-										alertContent={
-											strings.INVENTORY_ALERT
-												.ALERT_CONTENT
-										}
-										buttonText={
-											strings.INVENTORY_ALERT.BUTTON_TEXT
-										}
-										inputPlaceholder={
-											strings.INVENTORY_ALERT
-												.INPUT_PLACEHOLDER
-										}
-										buttonColor={
-											INVENTORY_ALERT.BUTTON_COLOR
-										}
-										sendAlertData={sendAlertData}
-										alertType={
-											ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT
-										}
-										currentCityCode={code}
-									/>
-								)}
-								{/*<SupportCard currentCity={this.props.currentCity} />*/}
-								<HeadoutPitch />
-							</StickyWrapper>
+							{this.getSidebarSection(product)}
 						</RightColumnWrapper>
 					</ProductWrapperTop>
 					{similarProductIds.size ? (
@@ -527,6 +635,13 @@ class ProductPageElements extends ProductPageBase {
 					) : null}
 				</ProductPageWrapper>
 				<WishlistModal />
+				<Conditional if={variantId}>
+					<SelectedVariantBar
+						selectedVariantId={variantId}
+						product={product}
+						onClick={this.handleVariantBarClick}
+					/>
+				</Conditional>
 			</div>
 		);
 	}

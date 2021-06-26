@@ -32,12 +32,12 @@ export const changeStageToMicroauth = (id, changeStage) => {
 }
  */
 export const sendMicroauthEvent = ({ booking, ...eventProps }) => {
-	const { bookingId: orderId, itineraryDetails, stage } = booking;
+	const { bookingId, itineraryDetails, stage } = booking;
 	const source = isFirstVisitToSecureLink({ itineraryDetails, stage })
 		? MICROAUTH_SOURCE.BOOKING
 		: MICROAUTH_SOURCE.EMAIL;
 	trackEvent({
-		orderId,
+		bookingId,
 		source,
 		...eventProps,
 	});

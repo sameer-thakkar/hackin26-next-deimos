@@ -9,30 +9,28 @@ import { getDurationInHours } from 'Utils/dateUtils';
 import { INFORMATION_BANNER_TYPE } from 'Constants/constants';
 import Conditional from './conditional';
 import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
-import { getVariantRelatedExpiryDate } from 'Utils/productUtils';
 import { getCancellationDayAndTime } from 'Utils/dateUtils';
+import { getTourRelatedExpiryDate } from 'Utils/productUtils';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 const InformationalBanner = ({
-	selectedVariantCancellationPolicy,
+	selectedTourCancellationPolicy,
 	type,
 	onOpenDiscountedFuturesModal,
-	isSingleVariantDiscountedFuture,
+	isSingleTourDiscountedFuture,
 	booking,
 	product,
 }) => {
 	const { selectedDate, selectedTime } = booking;
 	if (
-		!selectedVariantCancellationPolicy &&
+		!selectedTourCancellationPolicy &&
 		type === INFORMATION_BANNER_TYPE.CANCELLATION_INFO
 	) {
 		return null;
 	}
 	let durationInHours;
-	if (selectedVariantCancellationPolicy) {
-		const {
-			cancellableUpTo,
-			cancellable,
-		} = selectedVariantCancellationPolicy;
+	if (selectedTourCancellationPolicy) {
+		const { cancellableUpTo, cancellable } = selectedTourCancellationPolicy;
 		if (
 			!cancellable &&
 			type === INFORMATION_BANNER_TYPE.CANCELLATION_INFO
@@ -110,7 +108,7 @@ const InformationalBanner = ({
 				className={`cancellation-upto-banner-container ${
 					isDiscountedFuturesProduct ? 'discounted-futures' : ''
 				}  
-				${isSingleVariantDiscountedFuture ? 'shift-down' : ''}
+				${isSingleTourDiscountedFuture ? 'shift-down' : ''}
 				${isDiscountedFuturesConfirmation ? 'discounted-futures-confirmation' : ''}`}
 			>
 				<Conditional if={!isDiscountedFuturesProduct}>
@@ -131,14 +129,14 @@ const InformationalBanner = ({
 							: ''
 					}`}
 				>
-					<span>{bannerContent}</span>
+					<LSpan>{bannerContent}</LSpan>
 					<Conditional if={isDiscountedFuturesConfirmation}>
 						<br />
 						<p className='expiry-date'>
 							{strings.formatString(
 								strings.DISCOUNTED_FUTURE.CONFIRMATION_PAGE
 									.VISIT,
-								getVariantRelatedExpiryDate({
+								getTourRelatedExpiryDate({
 									product,
 									booking,
 								}),
@@ -164,10 +162,10 @@ const InformationalBanner = ({
 };
 
 InformationalBanner.propTypes = {
-	selectedVariantCancellationPolicy: PropTypes.object,
+	selectedTourCancellationPolicy: PropTypes.object,
 	type: PropTypes.string,
 	onOpenDiscountedFuturesModal: PropTypes.func,
-	isSingleVariantDiscountedFuture: PropTypes.bool,
+	isSingleTourDiscountedFuture: PropTypes.bool,
 	product: PropTypes.object.isRequired,
 	booking: PropTypes.object,
 };

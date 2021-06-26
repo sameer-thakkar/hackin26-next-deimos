@@ -54,7 +54,7 @@
 @import 'product-list-infinite-wrapper';
 @import 'bookings-page';
 @import 'order-card';
-@import 'order-status-popup';
+@import 'order-details';
 @import 'profile-page';
 @import 'credits-section';
 @import 'no-bookings-found';
@@ -79,7 +79,7 @@
 @import 'left-right-content';
 @import 'booking-flow-title';
 @import 'date-list-container';
-@import 'variant-item';
+@import 'tour-item';
 @import 'slideup-popup';
 @import 'time-list';
 @import 'from-price';
@@ -117,18 +117,18 @@
 @import 'discounted-futures';
 @import 'zuck.less';
 @import 'user-stories-list.less';
-@import 'person-selection';
+@import 'src/less/common/person-selection';
 @import 'product-main-checkout';
 @import 'product-checkout-page';
 @import 'checkout-screen';
 @import 'booking-summary-card';
 @import 'booking-summary-promo-code';
-@import 'variant-details';
+@import 'tour-details';
 @import 'seatmap-time-selection';
 @import 'add-to-calendar';
 @import 'share-experience';
 @import 'horizontal-actions';
-@import 'booking-user-details';
+@import 'custom-fields';
 @import 'payment-section';
 @import 'currency-language-popup';
 @import 'group-selection';
@@ -138,6 +138,11 @@
 
 body {
 	height: 100%;
+	&.no-scroll {
+		overflow: hidden;
+		touch-action: none;
+		-ms-touch-action: none;
+	}
 }
 
 .cls-1 {
@@ -201,10 +206,20 @@ body {
 @import '../../../node_modules/@headout/aer/exports/style';
 
 /* clears the ‘X’ from Internet Explorer */
-input[type=search]::-ms-clear { display: none; width : 0; height: 0; }
-input[type=search]::-ms-reveal { display: none; width : 0; height: 0; }
+input[type='search']::-ms-clear {
+	display: none;
+	width: 0;
+	height: 0;
+}
+input[type='search']::-ms-reveal {
+	display: none;
+	width: 0;
+	height: 0;
+}
 /* clears the ‘X’ from Chrome */
-input[type="search"]::-webkit-search-decoration,
-input[type="search"]::-webkit-search-cancel-button,
-input[type="search"]::-webkit-search-results-button,
-input[type="search"]::-webkit-search-results-decoration { display: none; }
+input[type='search']::-webkit-search-decoration,
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-results-button,
+input[type='search']::-webkit-search-results-decoration {
+	display: none;
+}

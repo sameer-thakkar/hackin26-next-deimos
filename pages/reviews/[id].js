@@ -1,14 +1,10 @@
-/* Node Dependencies */
 import React from 'react';
-/* Components/Containers */
 import { strings } from 'Constants/strings';
 import ReviewsPageDesktop from 'Containers/desktop/reviewsPage';
 import ReviewsPageMobile from 'Containers/mobile/reviewsPage';
 
 import { serverFunctions } from 'Containers/common/reviewsPage';
-/* Constants */
 import { PAGE_TYPE } from 'Constants/constants';
-/* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getApiCDNBaseUrl,
@@ -17,7 +13,6 @@ import {
 } from 'Utils/urlUtils';
 import { log } from 'Utils/logUtils';
 import { redirectTo } from 'Utils/redirectUtils';
-/* Redux Store/Thunks */
 import { changeCity } from 'Actions/city';
 import { fetchCities } from 'Thunks/city';
 import { fetchProduct } from 'Thunks/product';
@@ -29,6 +24,7 @@ import { reviewStore } from 'Reducers/review';
 import { pricingStore } from 'Reducers/pricing';
 import { discountedFutures } from 'Reducers/discountedFutures';
 import { injectReducers, withReducers } from 'Store/injectReducers';
+import { bookings } from 'Reducers/booking';
 
 const ReviewsPageElements = props => {
 	return PlatformUtils.isDesktop() ? (
@@ -123,6 +119,7 @@ const reducers = {
 	reviewStore,
 	pricingStore,
 	discountedFutures,
+	bookings,
 };
 
 export default withReducers(ReviewsPageElements, reducers);

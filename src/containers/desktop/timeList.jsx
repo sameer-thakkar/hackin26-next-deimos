@@ -16,7 +16,7 @@ import {
 	getFlexiTours,
 	isFlexiTourInfo,
 	isSingleTimeProduct,
-	isSingleVariantProduct,
+	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
 import { getLocalTimezoneSuffix, timeComparator } from 'Utils/dateUtils';
 /* Actions */
@@ -25,7 +25,7 @@ import { setBookingTime } from 'Actions/booking';
 import TimeListItem from 'Components/desktop/timeListItem';
 import TimeButton from 'Components/desktop/timeButton';
 import Dropdown from 'Components/common/dropdown';
-import VariantSchedule from 'Components/desktop/variantSchedule';
+import TourSchedule from 'Components/desktop/tourSchedule';
 /* Constants */
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
 import { removeSubArrayFromArray, takeOutKeys } from 'Utils/gen';
@@ -137,7 +137,7 @@ class TimeList extends React.PureComponent {
 		priceProfileMap,
 		currency,
 	) => {
-		/* Find flexi variant items possible and pass that inventory list to calculate the min price possible */
+		/* Find flexi tour items possible and pass that inventory list to calculate the min price possible */
 		const flexiToursMap = getFlexiTours(tourMap);
 		const flexiToursIds = takeOutKeys(flexiToursMap);
 		// Doing map here to support the getMinPriceTag func which expects something like
@@ -167,7 +167,7 @@ class TimeList extends React.PureComponent {
 			insertFlexiStartTime,
 			flexiToursTimeInventoryMap,
 		} = this.getTimeItemsToDisplay();
-		const isSingleVariant = isSingleVariantProduct(inventoryStructure);
+		const hasSingleTour = isSingleTourProduct(inventoryStructure);
 		const list = flexiToursTimeInventoryMap
 			.map((invList, timeSlot) => {
 				const isActive = timeSlot === selectedTime;
@@ -176,15 +176,15 @@ class TimeList extends React.PureComponent {
 					priceProfileMap,
 					currency,
 				);
-				const inventory = isSingleVariant ? invList.get(0) : null; // Since single variant
-				const tourObject = isSingleVariant ? tours.get(0) : null; // Since single variant
+				const inventory = hasSingleTour ? invList.get(0) : null; // Since single tour
+				const tourObject = hasSingleTour ? tours.get(0) : null; // Since single tour
 				return this.getVerticalTimeListItem(
 					inventory,
 					timeSlot,
 					isActive,
 					priceTag,
 					this.timeSlotsItemsLength === 1,
-					isSingleVariant,
+					hasSingleTour,
 					false, // isFlexi
 					tourObject,
 				);
@@ -194,7 +194,7 @@ class TimeList extends React.PureComponent {
 		let flexiStartTimeHTML;
 		if (insertFlexiStartTime) {
 			flexiStartTimeHTML = this.getVerticalTimeListItem(
-				null, // We're not showing Only 5 seats left in flexi single variant case for now
+				null, // We're not showing Only 5 seats left in flexi single tour case for now
 				FLEXIBLE_START_TIME,
 				selectedTime === FLEXIBLE_START_TIME,
 				this.getMinPriceTagForFlexiTime(
@@ -205,7 +205,7 @@ class TimeList extends React.PureComponent {
 					currency,
 				),
 				this.timeSlotsItemsLength === 1,
-				isSingleVariant,
+				hasSingleTour,
 				true, // isFlexi
 				null, // Not required in flexi case
 			);
@@ -255,7 +255,7 @@ class TimeList extends React.PureComponent {
 			);
 		} else if (timeSlotsList.length === 1) {
 			return (
-				<div className='single-time-single-variant-wrapper'>
+				<div className='single-time-single-tour-wrapper'>
 					{timeSlotsList}
 				</div>
 			);
@@ -319,7 +319,7 @@ class TimeList extends React.PureComponent {
 		isActive,
 		priceTag,
 		singleTimeSlotMode,
-		isSingleVariant,
+		hasSingleTour,
 		isFlexi,
 		tourObject,
 	) => (
@@ -332,16 +332,16 @@ class TimeList extends React.PureComponent {
 			priceTag={priceTag}
 			singleTimeSlotMode={singleTimeSlotMode}
 			onDropDownItemSelect={this.onDropDownItemSelect}
-			isSingleVariant={isSingleVariant}
+			hasSingleTour={hasSingleTour}
 			isFlexi={isFlexi}
 			tourObject={tourObject}
 		/>
 	);
 
-	getSingleTimeSingleVariantTime = () => {
+	getSingleTimeSingleTourTime = () => {
 		const {
 			booking: { selectedDate },
-			pricing: { tours, tourMap, inventoryList },
+			pricing: { tourMap, inventoryList, tours },
 			isDigitalExperienceCity,
 		} = this.props;
 		const { isFlexiHomo } = isFlexiTourInfo(tourMap);
@@ -353,12 +353,12 @@ class TimeList extends React.PureComponent {
 			: '';
 
 		return (
-			<div className='single-time-single-variant-wrapper'>
+			<div className='single-time-single-tour-wrapper'>
 				{this.getTimeSlotHTMLVerticalMode()}
-				{/* if flexi && single variant && single time, show time and duration below flexible time TourID: 904, 7422 */}
+				{/* if flexi && single tour && single time, show time and duration below flexible time TourID: 904, 7422 */}
 				{isFlexiHomo ? (
-					<VariantSchedule
-						className='single-time-single-variant-flexi'
+					<TourSchedule
+						className='single-time-single-tour-flexi'
 						tour={tours.get(0)}
 						inventory={inventory}
 						timezoneSuffix={timezoneSuffix}
@@ -429,30 +429,30 @@ class TimeList extends React.PureComponent {
 
 	/*
 		Important: Check for TGIDs while making changes.
-			2920 (Single variant case),
+			2920 (Single tour case),
 			3938 (Flexi with horizontal list)
 			617 (Flexi with dropdown)
-			7442 (Single time, single variant and flexi)
+			7442 (Single time, single tour and flexi)
 	*/
 	render() {
 		const {
 			pricing: { inventoryStructure },
 			booking: { selectedDate },
-			isMultiVariantSingleAvailability,
+			isMultiTourSingleAvailability,
 		} = this.props;
 		if (!selectedDate) {
 			return null;
 		}
 		let timeListHtml;
 		if (
-			(isSingleVariantProduct(inventoryStructure) ||
-				isMultiVariantSingleAvailability) &&
+			(isSingleTourProduct(inventoryStructure) ||
+				isMultiTourSingleAvailability) &&
 			isSingleTimeProduct(inventoryStructure)
 		) {
-			timeListHtml = this.getSingleTimeSingleVariantTime();
+			timeListHtml = this.getSingleTimeSingleTourTime();
 		} else if (
 			this.timeSlotsItemsLength <= 7 &&
-			!isSingleVariantProduct(inventoryStructure)
+			!isSingleTourProduct(inventoryStructure)
 		) {
 			timeListHtml = this.getTimeHorizontalList();
 		} else {
@@ -477,4 +477,5 @@ const mapDispatchToProps = dispatch => ({
 });
 
 const TimeListWrapper = connect(mapStateToProps, mapDispatchToProps)(TimeList);
+
 export default TimeListWrapper;

@@ -2,17 +2,14 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 
+/* eslint-disable react/display-name */
 /* Components/Containers */
-const HomePageDesktop = dynamic(
-	() => import('Containers/desktop/homePage'),
-	{
-		loading: () => <PageLoader />,
-	},);
-const HomePageMobile = dynamic(
-	() => import('Containers/mobile/homePage'),
-	{
-		loading: () => <PageLoader />,
-	},);
+const HomePageDesktop = dynamic(() => import('Containers/desktop/homePage'), {
+	loading: () => <PageLoader />,
+});
+const HomePageMobile = dynamic(() => import('Containers/mobile/homePage'), {
+	loading: () => <PageLoader />,
+});
 import PageLoader from 'Components/common/pageLoader';
 
 /* Utilities */
@@ -30,10 +27,10 @@ import {
 } from 'Utils/homePage';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import {
-	isBot as isBotfromStateUtils,
+	getCurrentCityCode,
 	getHost,
 	getUserLandingUrl,
-	getCurrentCityCode,
+	isBot as isBotfromStateUtils,
 } from 'Utils/stateUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 

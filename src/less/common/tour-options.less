@@ -1,0 +1,92 @@
+@import 'common.less';
+
+.tour-selector-wrapper {
+	margin-top: 2em;
+
+	.tour-selector {
+		.tour-option {
+			cursor: pointer;
+			overflow: auto;
+			margin-top: 2em;
+
+			.circle-svg,
+			.tour-name,
+			.bracketed-text {
+				display: inline-block;
+				float: left;
+			}
+
+			.circle-svg {
+				svg {
+					height: 1.7em;
+					width: 1.7em;
+
+					circle {
+						stroke: @charcoal;
+						stroke-width: 1em;
+						.-transition();
+					}
+				}
+			}
+
+			.tour-name {
+				margin-left: 2em;
+
+				span {
+					font-size: 1.4em;
+					font-weight: 500;
+					color: @charcoal;
+					.-transition();
+				}
+			}
+
+			.bracketed-text {
+				margin-left: 1em;
+
+				span {
+					font-size: 1.2em;
+					color: @charcoal;
+					.-transition();
+				}
+			}
+
+			&.disabled {
+				cursor: default;
+				pointer-events: none;
+
+				.tour-name,
+				.bracketed-text {
+					span {
+						color: @gray-light;
+					}
+				}
+
+				.circle-svg {
+					svg {
+						circle {
+							stroke: @gray-light;
+						}
+					}
+				}
+			}
+
+			&.selected {
+				.tour-name,
+				.bracketed-text {
+					span {
+						color: @yellow;
+					}
+				}
+
+				.circle-svg {
+					svg {
+						circle {
+							stroke: @yellow;
+							stroke-width: 2.5em;
+						}
+					}
+				}
+			}
+		}
+	}
+}

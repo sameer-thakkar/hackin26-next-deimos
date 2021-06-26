@@ -14,13 +14,13 @@ class Experiment extends React.Component {
 
 	componentDidMount() {
 		const variant = this.variant;
-		this.selectedVariantIndex = this.getVariantIndex(variant);
-		if (this.selectedVariantIndex === -1) {
-			this.chooseVariant();
+		this.selectedTourIndex = this.getTourIndex(variant);
+		if (this.selectedTourIndex === -1) {
+			this.chooseTour();
 		}
 	}
 
-	getVariantIndex(variantName) {
+	getTourIndex(variantName) {
 		const { children } = this.props;
 		for (let i = 0; i < children.length; i += 1) {
 			if (variantName === children[i].props.name) {
@@ -30,20 +30,20 @@ class Experiment extends React.Component {
 		return -1;
 	}
 
-	chooseVariant() {
+	chooseTour() {
 		const { experiment, cookies, onChoice } = this.props;
 		const variant = resolveBucket(experiment, cookies);
-		const index = this.getVariantIndex(variant);
-		this.selectedVariantIndex = index;
+		const index = this.getTourIndex(variant);
+		this.selectedTourIndex = index;
 		this.variant = variant;
 		onChoice({ experiment: experiment.experimentName, variant, index });
 		return index;
 	}
 
-	selectedVariantIndex = -1;
+	selectedTourIndex = -1;
 
 	render() {
-		return this.props.children[this.selectedVariantIndex];
+		return this.props.children[this.selectedTourIndex];
 	}
 }
 

@@ -85,7 +85,7 @@ const mapStateToProps = (state, ownProps) => {
 		'productStore',
 		'byId',
 		String(bookingId),
-		'collection',
+		'primaryCollection',
 		'id',
 	]);
 	return {
@@ -104,4 +104,5 @@ const FaqSection = connect(
 	mapStateToProps,
 	mapDispatchToProps,
 )(FaqSectionElements);
+
 export default FaqSection;

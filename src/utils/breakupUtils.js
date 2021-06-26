@@ -1,8 +1,5 @@
-export const getBreakup = booking => {
-	if (!booking) return undefined;
-	const tourId = booking.get('selectedTourId');
-	return booking.getIn(['breakup', String(tourId)]);
-};
+export const getBreakupObject = booking =>
+	booking?.getIn(['breakup', String(booking?.get('selectedVariantId'))]);
 
 export const getBreakupByTourId = (booking, tourId) => {
 	if (!booking) return undefined;
@@ -16,12 +13,29 @@ export const getPriceBreakup = breakup => {
 		: undefined;
 };
 
-export const getPricePayableBreakup = breakup => {
-	if (!breakup) return undefined;
-	return breakup.hasIn(['priceBreakup', 'pricePayableBreakup'])
-		? breakup.getIn(['priceBreakup', 'pricePayableBreakup'])
-		: undefined;
-};
+export const getPricePayableBreakup = breakup =>
+	breakup?.get('priceBreakup')?.get('pricePayableBreakup');
+
+export const getVariantBookingPriceBreakupList = breakup =>
+	breakup?.get('priceBreakup')?.get('variantBookingPriceBreakupList');
+
+export const getBookingPriceBreakupList = breakup =>
+	getVariantBookingPriceBreakupList(breakup)
+		?.get(0)
+		?.get('bookingPriceBreakupList');
+
+export const getFirstBookingPricePayableBreakup = breakup =>
+	getBookingPriceBreakupList(breakup)?.get(0)?.get('pricePayableBreakup');
+
+export const getBookingPricePayableBreakup = (breakup, tourIndex) =>
+	getBookingPriceBreakupList(breakup)
+		?.get(tourIndex)
+		?.get('pricePayableBreakup');
+
+export const getBookingPriceBreakupByPaxType = (breakup, tourId) =>
+	getBookingPriceBreakupList(breakup)
+		?.find(paxBreakup => paxBreakup.get('tourId') === Number(tourId))
+		?.get('priceBreakupByPaxType');
 
 export const getPricePayableUsd = booking => {
 	if (!booking) return null;
@@ -111,10 +125,16 @@ export const getInventoryDiscount = breakup => {
 export const getExtraChargesList = breakup => {
 	if (!breakup) return undefined;
 	const pricePayableBreakup = getPricePayableBreakup(breakup);
-	const extraCharges = pricePayableBreakup
-		? pricePayableBreakup.find(item => item.get('type') === 'EXTRA_CHARGES')
-		: undefined;
-	return extraCharges ? extraCharges.get('breakupDetails') : undefined;
+	let extraCharges = pricePayableBreakup?.find(
+		item => item.get('type') === 'EXTRA_CHARGES',
+	);
+	if (!extraCharges) {
+		const bookingPricePayable = getFirstBookingPricePayableBreakup(breakup);
+		extraCharges = bookingPricePayable?.find(
+			item => item.get('type') === 'EXTRA_CHARGES',
+		);
+	}
+	return extraCharges?.get('breakupDetails');
 };
 
 export const getBillableCurrency = breakup => {

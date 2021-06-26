@@ -67,6 +67,7 @@ import {
 
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
+
 const ProductPageDesktopRevamped = dynamic(
 	() => import('Containers/desktop/revamp/productPageRevamped'),
 	{
@@ -264,6 +265,7 @@ ProductPageElements.getInitialProps = async ctx => {
 		lang: lang || 'en',
 		query,
 		product: getProduct(store.getState(), id),
+		location,
 		cookies: fromJS(allCookies),
 		helmetFunctions: {
 			title: getTitle({ store, params: query }),

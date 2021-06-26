@@ -8,7 +8,7 @@ import { getBooking, getPricing } from 'Utils/stateUtils';
 import {
 	bookingFlowPush,
 	isFlexiStart,
-	isSingleVariantProduct,
+	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
 /* Components */
 import Button from 'Components/common/button';
@@ -46,8 +46,8 @@ class SeatmapBottomBarElements extends React.PureComponent {
 		});
 	};
 
-	/* Subtitle displays: 1. Date time in Fixed start case & MV. Only time in Fixed start & SV case.
-	 * Dont display anything if flexi start and SV.
+	/* Subtitle displays: 1. Date time in Fixed start case & Mt. Only time in Fixed start & St case.
+	 * Dont display anything if flexi start and St.
 	 */
 	getSubtitleText = () => {
 		const {
@@ -65,7 +65,7 @@ class SeatmapBottomBarElements extends React.PureComponent {
 
 	getTourFromTourId = tourId =>
 		this.props.pricing.getIn(['tourMap', String(tourId), 0]);
-	// Title displays: 1. Variant name in MV case, 2. Date in SV case
+	// Title displays: 1. Tour name in Mt case, 2. Date in St case
 	getTitleText = () => {
 		const {
 			booking: { selectedDate, selectedTime, selectedTourId },
@@ -77,12 +77,12 @@ class SeatmapBottomBarElements extends React.PureComponent {
 		const isFlexStart = isFlexiStart(
 			this.getTourFromTourId(selectedTourId),
 		);
-		const isSingleVariant = isSingleVariantProduct(inventoryStructure);
+		const hasSingleTour = isSingleTourProduct(inventoryStructure);
 		if (isFlexStart) {
 			return null;
 		}
 		const localDateTime = moment(`${selectedDate} ${selectedTime || ''}`);
-		return isSingleVariant
+		return hasSingleTour
 			? localDateTime.format('hh:mm A')
 			: localDateTime.format('ddd, MMM D, YYYY');
 	};

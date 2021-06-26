@@ -27,10 +27,10 @@ class LanguageSelectorElements extends React.Component {
 	};
 
 	getSelectionList = () =>
-		this.props.languageMap.map(({ code, displayName }) =>
+		this.props.languageMap.map(language =>
 			fromJS({
-				selectionText: displayName,
-				selectionCode: code,
+				selectionText: language.get('displayName'),
+				selectionCode: language.get('code'),
 			}),
 		);
 

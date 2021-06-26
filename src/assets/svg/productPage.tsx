@@ -1007,3 +1007,15 @@ export const ValidityInfoIcon = props => (
 		/>
 	</svg>
 );
+
+export const TickSvg = props => (
+	<svg viewBox='0 0 17 13' fill='none' {...props}>
+		<path
+			d='M16 1L5.6875 11.8333L1 6.90909'
+			stroke='#EC1943'
+			strokeWidth='2'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+	</svg>
+);

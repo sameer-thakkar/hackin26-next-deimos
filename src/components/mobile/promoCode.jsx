@@ -7,11 +7,16 @@ import Button from '../common/button';
 import LSpan from '../common/localizedTags/localizedSpan';
 import TextInput from '../common/textInput';
 import { isAffiliate } from 'Utils/conciergeUtils';
-import { getBreakup, getCouponError, getDiscount } from 'Utils/breakupUtils';
+import {
+	getBreakupObject,
+	getCouponError,
+	getDiscount,
+} from 'Utils/breakupUtils';
 import { getIsApplied, getPromoCode } from 'Utils/promoUtils';
 import { trackEvent } from 'Utils/analytics';
 import Conditional from '../common/conditional';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import { TYPE_LABELS } from 'Constants/constants';
 
 class PromoCode extends React.Component {
 	static propTypes = {
@@ -62,10 +67,10 @@ class PromoCode extends React.Component {
 	componentDidUpdate(prevProps, prevState) {
 		const { booking, onSetPromoCode, onPromoCodeApply } = this.props;
 		const { id, autoAppliedCoupon } = booking;
-		const breakup = getBreakup(booking);
+		const breakup = getBreakupObject(booking);
 		const { showPromoInput: showPromoInputPrev } = prevState;
 		const { showPromoInput, autoApplyAttempted } = this.state;
-		if (breakup !== getBreakup(prevProps.booking)) {
+		if (breakup !== getBreakupObject(prevProps.booking)) {
 			this.sendAnalyticsEvent();
 		}
 		if (showPromoInput !== showPromoInputPrev && showPromoInput === true) {
@@ -111,7 +116,7 @@ class PromoCode extends React.Component {
 
 	getErrorMessage() {
 		const { booking } = this.props;
-		const breakup = getBreakup(booking);
+		const breakup = getBreakupObject(booking);
 		const isApplied = getIsApplied(booking);
 		const couponError = getCouponError(breakup);
 		return !isApplied && couponError
@@ -131,7 +136,7 @@ class PromoCode extends React.Component {
 		if (isAffiliate(cookies)) {
 			return false;
 		}
-		const error = getCouponError(getBreakup(booking));
+		const error = getCouponError(getBreakupObject(booking));
 		if (!error) {
 			return false;
 		}
@@ -190,7 +195,7 @@ class PromoCode extends React.Component {
 	sendAnalyticsEvent = () => {
 		const { booking, pricing } = this.props;
 		const { id } = booking;
-		const breakup = getBreakup(booking);
+		const breakup = getBreakupObject(booking);
 		const isApplied = getIsApplied(booking);
 		const couponError = getCouponError(breakup);
 		const promoCode = getPromoCode(booking);
@@ -246,6 +251,7 @@ class PromoCode extends React.Component {
 							<TextInput
 								className='promo-code-input'
 								label={strings.CPPC_ENTER_PROMO}
+								typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
 								maxLength='15'
 								value={promoCode}
 								required={false}
@@ -259,6 +265,7 @@ class PromoCode extends React.Component {
 							onClick={this.onPromoCodeApply}
 							borderButton={true}
 							styleClassName='promo-code-apply-button'
+							typeSetLabel={TYPE_LABELS.BUTTON_MEDIUM}
 						>
 							{strings.CPPC_APPLY}
 						</Button>

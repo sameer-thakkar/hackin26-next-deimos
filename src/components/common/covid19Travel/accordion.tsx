@@ -1,6 +1,9 @@
 import React from 'react';
 import styled from 'styled-components';
-import { CHEVRON } from 'Assets/commonSvgs';
+import AnimateHeight from 'react-animate-height';
+import { getFontDetailsByLabel } from '@headout/aer';
+import { Chevron } from 'Assets/commonSvgs';
+import { TYPE_LABELS } from 'Constants/constants';
 
 /**
  * TODO: Move this component to Aer
@@ -14,9 +17,11 @@ const StyledAccordion = styled.div<{ isOpen: boolean }>`
 	display: grid;
 	grid-template-rows: max-content max-content;
 	grid-row-gap: ${({ isOpen }) => (isOpen ? '16px' : '')};
+
 	:focus {
 		outline: none;
 	}
+
 	@media (max-width: 768px) {
 		margin-right: 0;
 		padding: 16px;
@@ -28,19 +33,21 @@ const Title = styled.div`
 	grid-template-columns: 1fr auto;
 	grid-column-gap: 10px;
 	cursor: pointer;
+
 	div {
-		font-family: Graphik;
-		font-weight: 600;
-		font-size: 16px;
-		line-height: 24px;
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+
+		@media (max-width: 768px) {
+			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
+		}
 	}
+
 	:focus {
 		outline: none;
 	}
 `;
 
 const ContentBlock = styled.div<{ isOpen: boolean }>`
-	display: ${({ isOpen }) => (isOpen ? 'block' : 'none')};
 	:focus {
 		outline: none;
 	}
@@ -75,10 +82,12 @@ const Accordion: React.FC<{
 						${isOpen && 'transform: rotate(180deg);'}
 					`}
 				>
-					<CHEVRON />
+					<Chevron />
 				</div>
 			</Title>
-			<ContentBlock isOpen={isOpen}>{children}</ContentBlock>
+			<AnimateHeight duration={300} height={isOpen ? 'auto' : 0}>
+				<ContentBlock isOpen={isOpen}>{children}</ContentBlock>
+			</AnimateHeight>
 		</StyledAccordion>
 	);
 };

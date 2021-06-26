@@ -3,6 +3,7 @@ import { pricingActions } from 'Actions/pricing';
 import Pricing from 'Models/pricing';
 import { ActionTypes } from 'Actions/actions';
 import { toLocalDateTime } from 'Utils/dateUtils';
+import { FIELD_NAME } from 'Constants/constants';
 
 /**
  *  Takes in userFields array and returns new userFields after
@@ -35,7 +36,7 @@ const formatUserFields = userFields =>
 		};
 
 		// displayName, dataType
-		if (field.type.name === 'CUSTOM') {
+		if (field.type.name === FIELD_NAME.CUSTOM) {
 			fieldStruct.displayName = field.tourUserCustomField.name;
 			fieldStruct.dataType = field.tourUserCustomField.type;
 			fieldStruct.customFieldType = fieldStruct.dataType;
@@ -47,12 +48,12 @@ const formatUserFields = userFields =>
 	});
 
 // Sorting the timeslots by time, assuming that the startTime values are all in a standard 'HH:MM:SS' format
-const createInventoryMapByDateVariant = inventoryMapByDate =>
+const createInventoryMapByDateTour = inventoryMapByDate =>
 	inventoryMapByDate.map(y =>
 		y
 			.groupBy(z => String(z.get('tourId')))
-			.map(v =>
-				v.sort(
+			.map(t =>
+				t.sort(
 					(a, b) =>
 						parseFloat(
 							String(a.get('startTime')).replace(':', ''),
@@ -65,6 +66,17 @@ const createInventoryMapByDateVariant = inventoryMapByDate =>
 const createInventoryMapByDateTime = inventoryMapByDate =>
 	inventoryMapByDate.map(y => y.groupBy(z => String(z.get('startTime'))));
 
+const createInventoryMapByTourDate = inventoryMapByTour =>
+	inventoryMapByTour
+		.map(y => y.groupBy(z => String(z.get('startDate'))))
+		.map(d =>
+			d.sort(
+				(a, b) =>
+					parseFloat(String(a.get('startTime')).replace(':', '')) -
+					parseFloat(String(b.get('startTime')).replace(':', '')),
+			),
+		);
+
 const formatTourData = tours => fromJS(tours).groupBy(x => String(x.get('id')));
 
 const computeInventoryStructure = ({
@@ -73,7 +85,7 @@ const computeInventoryStructure = ({
 	tourMap,
 }) => {
 	const dateMultiplicity = sortedInventoryDates.size > 1 ? 'MD' : 'SD';
-	const tourMultiplicity = tourMap.keySeq().size > 1 ? 'MV' : 'SV';
+	const tourMultiplicity = tourMap.keySeq().size > 1 ? 'Mt' : 'St';
 	const maxUniqueTimeSlots = inventoryMap
 		.valueSeq()
 		.reduce((maxUniqueTimes, tourInvListMap) => {
@@ -128,24 +140,52 @@ const convertInventoryToLocalTime = (apiJSON, inventoryTimeZone) => {
 	};
 };
 
-const createPricingFromJson = pricingJson => {
-	const { tours: dirtyTours, ...otherPricingProps } = pricingJson;
-	const tours = dirtyTours.map(dirtyTour => {
-		const { userFields: dirtyUserFields, ...otherTourProps } = dirtyTour;
+const createPricingFromJson = (pricingJson, variantId) => {
+	const { variants, ...otherPricingProps } = pricingJson;
+	if (!variants?.length) {
+		return null;
+	}
+	const variantIds = variants.map(({ id }) => id);
+	const hasComboVariants = variants.some(({ tours }) => tours.length > 1);
+	let { tours } = variants.find(({ id }) => id === variantId) || variants[0];
+	if (!hasComboVariants) {
+		tours = variants.map(({ id, tours }) => ({
+			variantId: id,
+			...tours[0],
+		}));
+	}
+	tours = tours.map(tour => {
+		const { userFields: unformattedUserFields, ...otherTourProps } = tour;
 		return {
-			userFields: formatUserFields(dirtyUserFields),
+			userFields: formatUserFields(unformattedUserFields),
 			...otherTourProps,
 		};
 	});
-	const inventoryMapByDate = fromJS(pricingJson.inventoryList).groupBy(x =>
+	const tourIds = tours.map(({ id }) => id);
+	let inventoryMapFromList = fromJS(pricingJson.inventoryList);
+	if (hasComboVariants) {
+		inventoryMapFromList = inventoryMapFromList.filter(inv =>
+			tourIds.includes(inv.get('tourId')),
+		);
+	}
+	const inventoryMapByDate = inventoryMapFromList.groupBy(x =>
 		x.get('startDate'),
 	);
-	const inventoryMap = createInventoryMapByDateVariant(inventoryMapByDate);
+	const inventoryMapByTour = inventoryMapFromList.groupBy(x =>
+		x.get('tourId'),
+	);
+	const inventoryMap = createInventoryMapByDateTour(inventoryMapByDate);
 	const inventoryMapByDateTime = createInventoryMapByDateTime(
 		inventoryMapByDate,
 	);
+	const inventoryMapByTourDate = createInventoryMapByTourDate(
+		inventoryMapByTour,
+	);
 	const sortedInventoryDates = new List(
 		inventoryMap.keySeq().toArray().sort(),
+	);
+	const sortedInventoryDatesByTour = inventoryMapByTourDate.map(tourDateMap =>
+		tourDateMap.keySeq().toArray().sort(),
 	);
 	const tourMap = formatTourData(tours);
 	const inventoryStructure = computeInventoryStructure({
@@ -154,11 +194,16 @@ const createPricingFromJson = pricingJson => {
 		tourMap,
 	});
 	return fromJS({
+		variants,
+		variantIds,
 		tours,
 		tourMap,
+		tourIds,
 		inventoryMap,
 		inventoryMapByDateTime,
+		inventoryMapByTourDate,
 		sortedInventoryDates,
+		sortedInventoryDatesByTour,
 		inventoryStructure,
 		...otherPricingProps,
 	});
@@ -177,6 +222,7 @@ export const pricingStore = (state = new Map({}), action) => {
 			const {
 				payload: {
 					productId,
+					variantId,
 					pricingJSON,
 					isDigitalExperience,
 					inventoryTimeZone,
@@ -185,13 +231,10 @@ export const pricingStore = (state = new Map({}), action) => {
 			const finalPricingJson = isDigitalExperience
 				? convertInventoryToLocalTime(pricingJSON, inventoryTimeZone)
 				: pricingJSON;
-			const pricing = createPricingFromJson(finalPricingJson);
+			const pricing = createPricingFromJson(finalPricingJson, variantId);
 			return state
 				.setIn(['byProductId', String(productId)], pricing)
-				.setIn(
-					['byProductIdCopy', String(productId)],
-					createPricingFromJson(pricingJSON),
-				)
+				.setIn(['byProductIdCopy', String(productId)], pricing)
 				.setIn(['status', 'isFetching', String(productId)], false);
 		}
 		case ActionTypes.RESET_PRICING: {

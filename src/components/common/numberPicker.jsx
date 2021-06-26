@@ -1,11 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { MinusIcon, PlusIcon } from 'Assets/svg/mobile/bookingPage';
 
 class NumberPicker extends React.Component {
 	componentDidMount() {
 		const { value, minValue, maxValue, onChange } = this.props;
 		if (value >= minValue && value <= maxValue) {
-			onChange(value);
+			onChange(value, false);
 		}
 	}
 
@@ -15,7 +16,7 @@ class NumberPicker extends React.Component {
 			return;
 		}
 		const newValue = Math.min(value + step, maxValue);
-		onChange(newValue);
+		onChange(newValue, true);
 	};
 
 	onDecrement = () => {
@@ -24,29 +25,19 @@ class NumberPicker extends React.Component {
 			return;
 		}
 		const newValue = Math.max(value - step, minValue);
-		onChange(newValue);
+		onChange(newValue, true);
 	};
 
 	render() {
 		const { minValue, maxValue, value } = this.props;
 		return (
 			<div className='core-number-picker'>
-				<div
-					className={`action-handle ${
-						value <= minValue ? 'disabled' : ''
-					}`}
-					onClick={this.onDecrement}
-				>
-					&ndash;
+				<div className={`action-handle`} onClick={this.onDecrement}>
+					<MinusIcon disabled={value <= minValue} />
 				</div>
 				<p className='value'>{value}</p>
-				<div
-					className={`action-handle ${
-						value >= maxValue ? 'disabled' : ''
-					}`}
-					onClick={this.onIncrement}
-				>
-					+
+				<div className={`action-handle`} onClick={this.onIncrement}>
+					<PlusIcon disabled={value >= maxValue} />
 				</div>
 			</div>
 		);

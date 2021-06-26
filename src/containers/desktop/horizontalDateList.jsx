@@ -12,11 +12,11 @@ import { trackEvent } from 'Utils/analytics';
 import { setBookingDate } from 'Actions/booking';
 /* Comp */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import DateButton from 'Components/mobile/dateButton';
+import DateButton from 'Components/common/dateButton';
 /* Const */
 import { strings } from 'Constants/strings';
-import { VARIANT_FLOW_TYPE } from 'Constants/constants';
-import { isSingleVariantProduct } from 'Utils/bookingFlowUtils';
+import { TOUR_FLOW_TYPE } from 'Constants/constants';
+import { isSingleTourProduct } from 'Utils/bookingFlowUtils';
 import DualMonthCalendar from './dualMonthBookingCalendar';
 import Conditional from 'Components/common/conditional';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
@@ -279,15 +279,15 @@ class HorizontalDateList extends React.PureComponent {
 			id,
 			pricing: { inventoryStructure },
 		} = this.props;
-		const isMultiVariant = !isSingleVariantProduct(inventoryStructure);
+		const isMultiTour = !isSingleTourProduct(inventoryStructure);
 		// Analytics Desktop Events # Calendar Viewed
 		trackEvent({
 			eventName: 'Calendar Viewed',
 			'Tour Group ID': id,
 			'Calendar Type': 'popup',
-			'Flow Type': isMultiVariant
-				? VARIANT_FLOW_TYPE.MULTI_VARIANT_FLOW
-				: VARIANT_FLOW_TYPE.SINGLE_VARIANT_FLOW,
+			'Flow Type': isMultiTour
+				? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
+				: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW,
 		});
 	};
 

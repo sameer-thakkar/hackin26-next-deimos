@@ -29,7 +29,7 @@ const Container = styled.div`
 const SectionHeading = styled.h2`
 	display: inline-block;
 	color: ${colors.GREY['44']};
-	font-family: ${fonts.HALYARD_DISPLAY};
+	font-family: ${fonts.HALYARD.DISPLAY};
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	letter-spacing: 0.8px;
 	font-size: 2.4rem;
@@ -48,7 +48,7 @@ const HtmlContentWrapper = styled.div`
 		font-weight: ${fonts.FONT_WEIGHT.LIGHT};
 		h3,
 		h2 {
-			font-family: ${fonts.HALYARD_DISPLAY};
+			font-family: ${fonts.HALYARD.DISPLAY};
 			letter-spacing: 0.06rem;
 			color: ${colors.GREY['44']};
 			font-size: 1.8rem;
@@ -93,7 +93,7 @@ const HtmlContentWrapper = styled.div`
 			}
 		}
 		strong {
-			font-family: ${fonts.HALYARD_DISPLAY};
+			font-family: ${fonts.HALYARD.DISPLAY};
 			letter-spacing: 0.06rem;
 			display: block;
 			margin-top: 2.4rem;

@@ -43,7 +43,7 @@ export const fetchCreditsPurchaseRedirection = ({
 				date,
 				time: time,
 				pax: getSanitizedPaxQuery({ selectionMap }),
-				variantId: tourId,
+				tourId,
 				...(source && { source }),
 			})}`;
 		})

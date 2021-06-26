@@ -3,7 +3,7 @@ import styled, { css } from 'styled-components';
 import mapboxgl from 'mapbox-gl';
 import Conditional from '../conditional';
 import StatusText from './statusText';
-import { CHEVRON, CLOSE } from 'Assets/commonSvgs';
+import { Chevron, CLOSE } from 'Assets/commonSvgs';
 import { Markdown } from './elements';
 
 const StyledContainer = styled.div`
@@ -680,7 +680,7 @@ class GlobalMap extends Component<any, any> {
 											}
 										`}
 									>
-										<CHEVRON orientation='right' />
+										<Chevron orientation='right' />
 									</span>
 								</a>
 							</div>

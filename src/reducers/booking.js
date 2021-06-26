@@ -14,8 +14,9 @@ import PromoObject from 'Models/promoObject';
 import {
 	getBookingId,
 	getCustomerCount,
+	getTourSelectionState,
 	getUserFieldIndex,
-	getUserFieldsArray
+	getUserFieldsArray,
 } from 'Utils/bookingUtils';
 import { customMergeDeep } from 'Utils/gen';
 import { getAllBookingsFromStore } from 'Utils/localStoreUtils';
@@ -54,15 +55,12 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 						inventories.first(),
 						pricing,
 					);
-					const customerCount = getCustomerCount({
-						selectionMap,
-						groupSize,
-					});
 					const userFields = getUserFieldsArray({
 						pricing,
-						customerCount,
 						tourId,
 						oldUserFields,
+						selectionMap,
+						groupSize,
 					});
 					booking = booking.merge(
 						new Map({
@@ -100,20 +98,13 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 					pricing,
 				);
 				if (inventories) {
-					const {
-						selectionMap,
-						groupSize,
-					} = booking;
-					const customerCount = getCustomerCount({
-						selectionMap,
-						groupSize,
-					});
+					const { selectionMap, groupSize } = booking;
 					const userFields = getUserFieldsArray({
 						pricing,
-						customerCount,
 						tourId,
 						oldUserFields,
-						doesRetainValues: true,
+						selectionMap,
+						groupSize,
 					});
 					booking = booking.merge(
 						new Map({
@@ -157,9 +148,19 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 			}
 			return state.set(id, booking);
 		}
-		case ActionTypes.SET_BOOKING_TOUR_ID: {
+		case ActionTypes.SET_BOOKING_TIME: {
 			const { id } = action;
-			const { tourId } = action;
+			const { time } = action;
+			let booking = state.get(id);
+			if (booking) {
+				booking = booking.set('selectedTime', time);
+			} else {
+				throw new Error('Booking object not set');
+			}
+			return state.set(id, booking);
+		}
+		case ActionTypes.SET_BOOKING_TOUR_ID: {
+			const { id, tourId } = action;
 			let booking = state.get(id);
 			if (booking) {
 				booking = booking.set('selectedTourId', tourId);
@@ -168,26 +169,149 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 			}
 			return state.set(id, booking);
 		}
-		case ActionTypes.SET_VARIANT_ORDERING: {
-			const { id } = action;
-			const { variantOrdering } = action;
+		case ActionTypes.SET_BOOKING_VARIANT_ID: {
+			const { id, variantId } = action.payload;
 			let booking = state.get(id);
 			if (booking) {
-				booking = booking.set(
-					'variantOrdering',
-					new List(variantOrdering),
+				booking = booking.set('selectedVariantId', variantId);
+			} else {
+				throw new Error('Booking object not set');
+			}
+			return state.set(id, booking);
+		}
+		case ActionTypes.SET_TOUR_DATE: {
+			const { id, date, tourId } = action.payload;
+			let booking = state.get(id);
+			if (booking) {
+				if (!booking.get('comboSelections')) {
+					booking = booking.set('comboSelections', new Map({}));
+				}
+				const comboSelection = new Map({
+					[tourId]: new Map({
+						selectedTourDate: date,
+					}),
+				});
+				booking = booking.mergeDeepIn(
+					['comboSelections'],
+					comboSelection,
 				);
 			} else {
 				throw new Error('Booking object not set');
 			}
 			return state.set(id, booking);
 		}
-		case ActionTypes.SET_BOOKING_TIME: {
-			const { id } = action;
-			const { time } = action;
+		case ActionTypes.SET_TOUR_TIME: {
+			const { id, time, tourId } = action.payload;
 			let booking = state.get(id);
 			if (booking) {
-				booking = booking.set('selectedTime', time);
+				booking = booking.setIn(
+					['comboSelections', tourId, 'selectedTourTime'],
+					time,
+				);
+			} else {
+				throw new Error('Booking object not set');
+			}
+			return state.set(id, booking);
+		}
+		case ActionTypes.SET_TOUR_SLOT: {
+			const { id, tourId, pricing } = action;
+			let booking = state.get(id);
+			if (booking) {
+				const tourSelections = getTourSelectionState(booking, tourId);
+				if (tourSelections) {
+					const {
+						selectedTourDate: date,
+						selectedTourTime: time,
+						tourUserFields: oldUserFields,
+					} = tourSelections;
+					const inventories = getInventoriesForTuple(
+						{ date, time, tourId },
+						pricing,
+					);
+					if (inventories) {
+						const {
+							selectionMap,
+							groupSize,
+						} = getPeopleSelectionsFromProduct(
+							inventories.first(),
+							pricing,
+						);
+						const userFields = getUserFieldsArray({
+							pricing,
+							tourId,
+							oldUserFields,
+							selectionMap,
+							groupSize,
+						});
+						const comboSelection = new Map({
+							[tourId]: new Map({
+								tourUserFields: userFields,
+							}),
+						});
+						booking = booking.mergeDeepIn(
+							['comboSelections'],
+							comboSelection,
+						);
+						booking = booking.merge(
+							new Map({
+								promoObject: new PromoObject(fromJS({})),
+							}),
+						);
+					} else {
+						error(THUNK_ERROR_CODES.INVENTORY_EXPIRED);
+					}
+				}
+			} else {
+				throw new Error('Booking object not set');
+			}
+			return state.set(id, booking);
+		}
+		case ActionTypes.SET_TOUR_PEOPLE: {
+			const { id, tourId, pricing } = action.payload;
+			let { selectionMap, groupSize } = action.payload;
+			let booking = state.get(id);
+			if (booking) {
+				const tourSelections = getTourSelectionState(booking, tourId);
+				if (tourSelections) {
+					const { tourUserFields: oldUserFields } = tourSelections;
+					selectionMap = selectionMap || new Map({});
+					groupSize = groupSize || 0;
+					const userFields = getUserFieldsArray({
+						pricing,
+						tourId,
+						oldUserFields,
+						selectionMap,
+						groupSize,
+					});
+					if (!booking.get('comboSelections')) {
+						booking = booking.set('comboSelections', new Map({}));
+					}
+					const comboSelection = new Map({
+						[tourId]: new Map({
+							tourSelectionMap: selectionMap,
+							tourGroupSize: groupSize,
+						}),
+					});
+					booking = booking.mergeDeepIn(
+						['comboSelections'],
+						comboSelection,
+					);
+					booking = booking.setIn(
+						['comboSelections', tourId, 'tourUserFields'],
+						userFields,
+					);
+				}
+			} else {
+				throw new Error('Booking object not set');
+			}
+			return state.set(id, booking);
+		}
+		case ActionTypes.SET_TOUR_ORDERING: {
+			const { id } = action;
+			const { tourOrdering } = action;
+			let booking = state.get(id);
+			if (booking) {
+				booking = booking.set('tourOrdering', new List(tourOrdering));
 			} else {
 				throw new Error('Booking object not set');
 			}
@@ -258,6 +382,25 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 			}
 			return state.set(id, booking);
 		}
+		case ActionTypes.SET_TOUR_USER_DETAILS: {
+			const { id, tourId, userDetails } = action;
+			let booking = state.get(id);
+			if (booking) {
+				const comboSelections = new Map({
+					[tourId]: new Map({
+						tourUserFields: userDetails,
+					}),
+				});
+				booking = booking.mergeDeepIn(
+					['comboSelections'],
+					comboSelections,
+				);
+				booking = booking.set('userFields', userDetails);
+			} else {
+				throw new Error('Booking object not set');
+			}
+			return state.set(id, booking);
+		}
 		case ActionTypes.SET_COUNTRY_DIAL_CODE: {
 			const { id, code } = action;
 			let booking = state.get(id);
@@ -302,6 +445,52 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 			}
 			return state.set(id, booking);
 		}
+		case ActionTypes.SET_TOUR_USER_FIELD_VALUES: {
+			const { id, tourId, userFieldValues } = action;
+			const { name, email, phone, gifteeEmailAddress } = userFieldValues;
+			let booking = state.get(id);
+			if (booking) {
+				const { tourUserFields: userFields } = getTourSelectionState(
+					booking,
+					tourId,
+				);
+				const nameIndex = getUserFieldIndex(
+					userFields,
+					FIELD_NAME.NAME,
+				);
+				const emailIndex = getUserFieldIndex(
+					userFields,
+					FIELD_NAME.EMAIL,
+				);
+				const phoneIndex = getUserFieldIndex(
+					userFields,
+					FIELD_NAME.PHONE,
+				);
+				let updatedUserFields = userFields
+					.setIn([0, nameIndex, 'value'], name)
+					.setIn([0, emailIndex, 'value'], email)
+					.setIn([0, phoneIndex, 'value'], phone);
+				if (gifteeEmailAddress) {
+					updatedUserFields = updatedUserFields.setIn(
+						[0, 3, 'value'],
+						gifteeEmailAddress,
+					);
+				}
+				const comboSelections = new Map({
+					[tourId]: new Map({
+						tourUserFields: updatedUserFields,
+					}),
+				});
+				booking = booking.mergeDeepIn(
+					['comboSelections'],
+					comboSelections,
+				);
+				booking = booking.set('userFields', updatedUserFields);
+			} else {
+				throw new Error('Booking object not set');
+			}
+			return state.set(id, booking);
+		}
 		case ActionTypes.FETCHING_BREAKUP: {
 			const { id, promoCode } = action;
 			let booking = state.get(id);
@@ -321,11 +510,11 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 			return state.set(id, booking);
 		}
 		case ActionTypes.FETCHED_BREAKUP: {
-			const { id, couponCode, breakup, selectedTourId } = action;
+			const { id, couponCode, breakup, selectedVariantId } = action;
 			const { usingCoupon } = breakup;
 			let booking = state.get(id);
 			if (booking) {
-				const {breakup: previousBreakup} = booking;
+				const { breakup: previousBreakup } = booking;
 				const promoObject = new PromoObject(
 					fromJS({
 						promoCode: couponCode,
@@ -336,12 +525,12 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 				);
 
 				const breakupObject = new BreakupObject(fromJS(breakup));
-				const tourLevelBreakupObject = fromJS({
-					...(previousBreakup && {...previousBreakup.toJS()}),
-					[selectedTourId] : breakupObject.toJS()
-				})
+				const finalBreakupObject = fromJS({
+					...(previousBreakup && { ...previousBreakup.toJS() }),
+					[String(selectedVariantId)]: breakupObject.toJS(),
+				});
 				booking = booking.set('promoObject', promoObject);
-				booking = booking.set('breakup', tourLevelBreakupObject);
+				booking = booking.set('breakup', finalBreakupObject);
 				booking = booking.set('fetchingBreakup', false);
 			} else {
 				throw new Error('Booking object not set');
@@ -405,15 +594,12 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 				} = booking;
 				selectionMap = selectionMap || new Map({});
 				groupSize = groupSize || 0;
-				const customerCount = getCustomerCount({
-					selectionMap,
-					groupSize,
-				});
 				const userFields = getUserFieldsArray({
 					pricing,
-					customerCount,
 					tourId,
 					oldUserFields,
+					selectionMap,
+					groupSize,
 				});
 				booking = booking.merge({
 					selectionMap,
@@ -451,8 +637,25 @@ export const bookings = (state = getAllBookingsFromStore(), action) => {
 			const { id, bookingResponse } = action;
 			let booking = state.get(id);
 			if (booking) {
-				const bookingId = getBookingId(bookingResponse);
-				booking = booking.set('bookingId', bookingId);
+				const isCombo = bookingResponse?.bookings?.length > 1;
+				if (isCombo) {
+					bookingResponse.bookings.forEach(bookingInfo => {
+						const { tourId } = bookingInfo;
+						const bookingId = getBookingId(bookingResponse, tourId);
+						const comboSelections = new Map({
+							[tourId]: new Map({
+								bookingId,
+							}),
+						});
+						booking = booking.mergeDeepIn(
+							['comboSelections'],
+							comboSelections,
+						);
+					});
+				} else {
+					const bookingId = getBookingId(bookingResponse);
+					booking = booking.set('bookingId', bookingId);
+				}
 			} else {
 				throw new Error('Booking object not set');
 			}

@@ -12,6 +12,7 @@ import { SAFETY_BANNERS_TYPE } from 'Constants/constants';
 /* Fonts/Colors */
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+/* Assets */
 import { GreenShieldSvg } from 'Assets/svg/feedPage';
 
 const StyledSafeBanner = styled.div`
@@ -37,6 +38,7 @@ const StyledSafeBanner = styled.div`
 	cursor: pointer;
 	margin-bottom: ${({ bannerType }) =>
 		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE ? '0' : '3em'};
+
 	.shield-icon {
 		height: 2.4em;
 		width: 2.4em;
@@ -51,6 +53,7 @@ const StyledSafeBanner = styled.div`
 				`
 				: ''}
 	}
+
 	@media (max-width: 768px) {
 		${({ isMobile }) => (isMobile ? ', all' : '')} {
 			grid-template-columns: ${({ bannerType, isMobile }) =>
@@ -59,6 +62,9 @@ const StyledSafeBanner = styled.div`
 					: 'auto 1fr'};
 			justify-content: left;
 			grid-gap: 0.8em;
+			margin: 1.6em 0 2.4em;
+			padding: 1.6em;
+
 			.shield-icon {
 				height: 2.4em;
 				margin-left: -0.1rem;
@@ -66,8 +72,6 @@ const StyledSafeBanner = styled.div`
 				grid-row: 1;
 				grid-column: 1 / 2;
 			}
-			margin: 1.6em 0 2.4em;
-			padding: 1.6em;
 		}
 	}
 `;
@@ -76,7 +80,7 @@ const Heading = styled.div`
 	font-family: ${({ bannerType }) =>
 		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE
 			? fonts.AVENIR
-			: fonts.HALYARD_DISPLAY};
+			: fonts.HALYARD.DISPLAY};
 	font-weight: ${({ bannerType }) =>
 		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE
 			? fonts.FONT_WEIGHT.NORMAL
@@ -100,6 +104,7 @@ const Heading = styled.div`
 			grid-column: 2;
 		`
 			: ''};
+
 	@media (max-width: 768px) {
 		${({ isMobile }) => (isMobile ? ', all' : '')} {
 			grid-row: 1;
@@ -119,6 +124,7 @@ const Description = styled.div`
     		max-width: 95%;
 		`
 			: ''};
+
 	@media (max-width: 768px) {
 		${({ isMobile }) => (isMobile ? ', all' : '')} {
 			grid-row: 2;
@@ -129,14 +135,15 @@ const Description = styled.div`
 `;
 
 const DescriptionText = styled.span`
+	font-family: ${fonts.HALYARD.TEXT};
 	margin-right: 0.8rem;
-	font-family: ${fonts.HALYARD_TEXT};
 	font-weight: ${fonts.FONT_WEIGHT.LIGHT} !important;
 	font-size: 1.4rem !important;
 	line-height: 2.2rem !important;
 	color: ${colors.GREY['44']};
 	font-weight: ${({ bold }) =>
 		bold ? fonts.FONT_WEIGHT.SEMI_BOLD : fonts.FONT_WEIGHT.NORMAL};
+
 	@media (max-width: 768px) {
 		${({ isMobile }) => (isMobile ? ', all' : '')} {
 			font-size: 1.2em !important;
@@ -149,7 +156,7 @@ const KnowMore = styled.div`
 	/* margin-left: 0.4rem; */
 	text-decoration: underline;
 	color: ${colors.GREEN_3};
-	font-family: ${fonts.HALYARD_TEXT};
+	font-family: ${fonts.HALYARD.TEXT};
 	font-style: ${fonts.FONT_WEIGHT.NORMAL};
 	font-weight: 300;
 	font-size: 1.2rem;

@@ -2,8 +2,8 @@ import { read, write } from 'Utils/localStoreUtils';
 import { getApiCDNBaseUrl } from './urlUtils';
 import { isServer } from 'Utils/envUtils';
 import {
-	RECENTLY_VIEWED_ENTITIES,
 	RECENTLY_VIEWED_CITIES_KEY,
+	RECENTLY_VIEWED_ENTITIES,
 } from 'Constants/constants';
 
 export const getCity = (citiesMap, cityCode) => citiesMap.get(cityCode);
@@ -11,9 +11,7 @@ export const getCity = (citiesMap, cityCode) => citiesMap.get(cityCode);
 export const getCityUrl = ({ city, paramLang, withBase = false }) => {
 	const urlSlugs = city?.get('urlSlugs');
 	const currentLang = paramLang
-		? paramLang
-			?.toUpperCase()
-			?.replace(/-/g, '_')
+		? paramLang?.toUpperCase()?.replace(/-/g, '_')
 		: 'EN';
 	return urlSlugs?.get(currentLang);
 };

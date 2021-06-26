@@ -54,7 +54,7 @@ import {
 	CalendarIconSvg,
 	CheckIconSvg,
 	SavedMoneySvg,
-	VariantIconSvg,
+	TourIconSvg,
 } from 'Assets/svg/checkout';
 import {
 	FreeCancellationSvg,
@@ -246,7 +246,7 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 		const isFreeCancellation = false;
 		const tooltipText = user ? (
 			<div className='product-page-tooltip'>
-				<LSpan>
+				<LSpan className='block'>
 					{strings.formatString(
 						strings.BBC_CASHBACK_INFO,
 						cashbackAsString || '',
@@ -372,7 +372,7 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 									: null
 							}
 							tooltipHTML={
-								<LP>
+								<LP className='block'>
 									{billableCurrency
 										? strings.formatString(
 												strings.CP_BILLABLE.DESCRIPTION,
@@ -446,14 +446,14 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 		const isLimitedSeats = false;
 		const { inventoryMapByDateTime } = pricing;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
-		const getVariantsInformation = inventoryMapByDateTime.hasIn([
+		const getToursInformation = inventoryMapByDateTime.hasIn([
 			selectedDate,
 			selectedTime,
 		])
 			? inventoryMapByDateTime.getIn([selectedDate, selectedTime])
 			: undefined;
-		const tourInformation = getVariantsInformation
-			? getVariantsInformation.find(
+		const tourInformation = getToursInformation
+			? getToursInformation.find(
 					item => item.get('tourId') === selectedTourId,
 			  )
 			: null;
@@ -485,7 +485,7 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 
 					<Conditional if={ticketDescription}>
 						<LP>
-							<VariantIconSvg />
+							<TourIconSvg />
 							{ticketDescription}
 						</LP>
 					</Conditional>

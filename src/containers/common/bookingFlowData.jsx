@@ -1,11 +1,8 @@
-/* Node Dependencies */
 import React from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import Router, { withRouter } from 'next/router';
-/* Components */
 import PageLoader from 'Components/common/pageLoader';
-/* Redux Store/Thunks/Actions */
 import { fetchPricing } from 'Thunks/pricing';
 import { fetchProduct } from 'Thunks/product';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
@@ -19,9 +16,8 @@ import {
 } from 'Actions/booking';
 import {
 	setProductTypeAsDiscountedFuture,
-	setProductTypeAsSingleVariantDiscountedFuture,
+	setProductTypeAsSingleTourDiscountedFuture,
 } from 'Actions/discountedFutures';
-/* Utilities */
 import {
 	getBooking,
 	getCitiesMap,
@@ -37,20 +33,23 @@ import {
 	getProductPageTitle,
 	getTourCityCode,
 	getTourCountryCode,
+	hasComboVariants,
 } from 'Utils/productUtils';
 import { getLocationObjectFromRouter, getSourceFromUrl } from 'Utils/urlUtils';
 import { write } from 'Utils/localStoreUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
+	checkVariantIdValidity,
 	getAnalyticsFlowType,
 	getCurrentBookingStage,
 	hasValidPax,
+	isComboVariant,
 } from 'Utils/bookingFlowUtils';
 import 'Utils/gen';
 import { trackEvent } from 'Utils/analytics';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
-/* Constants */
 import {
+	ANALYTICS_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
 	PAYMENT_GATEWAY_TYPE,
 	PLATFORM,
@@ -62,7 +61,7 @@ import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
 class BookingFlowData extends React.Component {
 	state = {
 		isDataLoaded: false,
-		sentVariantSelectedEvent: false,
+		sentTourSelectedEvent: false,
 	};
 
 	componentDidMount() {
@@ -76,10 +75,15 @@ class BookingFlowData extends React.Component {
 			onFetchPricing,
 			requestUserGeoLocation,
 			onSetBookingLang,
+			variantId,
 		} = this.props;
 		window.scrollTo(0, 0);
 		this.updateDocumentTitle();
-		onFetchPricing(id);
+		onFetchPricing({
+			id,
+			...(checkVariantIdValidity(product, variantId) &&
+				hasComboVariants(product) && { variantId }),
+		});
 		requestUserGeoLocation();
 		onSetBookingLang(id, lang);
 		if (paymentGatewayType) {
@@ -131,19 +135,15 @@ class BookingFlowData extends React.Component {
 	}
 
 	sendAnalyticsEvents = prevBooking => {
+		const { citiesMap, product, pricing, booking } = this.props;
 		const {
-			citiesMap,
-			product,
-			pricing,
-			booking: {
-				id,
-				selectedDate: date,
-				selectedTime: time,
-				selectedTourId: tourId,
-				selectionMap,
-				groupSize,
-			},
-		} = this.props;
+			id,
+			selectedDate: date,
+			selectedTime: time,
+			selectedTourId: tourId,
+			selectionMap,
+			groupSize,
+		} = booking;
 		if (!pricing) return;
 		const {
 			selectedDate: prevDate,
@@ -151,7 +151,7 @@ class BookingFlowData extends React.Component {
 			selectionMap: prevSelectionMap,
 			groupSize: prevGroupSize,
 		} = prevBooking;
-		const { sentVariantSelectedEvent } = this.state;
+		const { sentTourSelectedEvent } = this.state;
 		const flowType = getAnalyticsFlowType(pricing);
 		if (date && date !== prevDate) {
 			const timeZone = citiesMap.getIn([
@@ -174,17 +174,17 @@ class BookingFlowData extends React.Component {
 				'Experience Time': time,
 			});
 		}
-		if (tourId && !sentVariantSelectedEvent) {
+		if (tourId && !sentTourSelectedEvent) {
 			this.setState(
 				{
-					sentVariantSelectedEvent: true,
+					sentTourSelectedEvent: true,
 				},
 				() => {
 					trackEvent({
 						eventName: 'Experience Variant Selected',
 						'Tour Group ID': Number(id),
 						'Flow Type': flowType,
-						'Experience Variant ID': Number(tourId),
+						'Experience Tour ID': Number(tourId),
 					});
 				},
 			);
@@ -232,6 +232,7 @@ class BookingFlowData extends React.Component {
 					pricing={pricing}
 					booking={booking}
 					host={host}
+					product={product}
 				/>
 			</CustomHeader>
 		);
@@ -284,11 +285,12 @@ BookingFlowData.propTypes = {
 	paymentGatewayKey: PropTypes.string,
 	onCheckApplePayAvailability: PropTypes.func,
 	onSetProductTypeAsDiscountedFuture: PropTypes.func,
-	onSetSingleVariantDiscountedFutures: PropTypes.func,
+	onSetSingleTourDiscountedFutures: PropTypes.func,
 	onDateChange: PropTypes.func,
 	onTimeChange: PropTypes.func,
-	onVariantChange: PropTypes.func,
+	onTourChange: PropTypes.func,
 	helmetFunctions: PropTypes.object,
+	variantId: PropTypes.string,
 };
 
 const mapStateToProps = (state, ownProps) => {
@@ -331,9 +333,13 @@ const mapStateToProps = (state, ownProps) => {
 };
 
 const mapDispatchToProps = (dispatch, ownProps) => ({
-	onFetchPricing(id) {
+	onFetchPricing({ id, variantId }) {
 		dispatch(
-			fetchPricing({ productId: id, lang: ownProps.router.query.lang }),
+			fetchPricing({
+				productId: id,
+				lang: ownProps.router.query.lang,
+				variantId,
+			}),
 		);
 	},
 	onFetchProduct(id) {
@@ -351,14 +357,14 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	onTimeChange({ id, time }) {
 		dispatch(setBookingTime({ id, time }));
 	},
-	onVariantChange({ id, variantId }) {
-		dispatch(setBookingTourId({ id, tourId: Number(variantId) }));
+	onTourChange({ id, tourId }) {
+		dispatch(setBookingTourId({ id, tourId: Number(tourId) }));
 	},
 	onSetProductTypeAsDiscountedFuture() {
 		dispatch(setProductTypeAsDiscountedFuture());
 	},
-	onSetSingleVariantDiscountedFutures() {
-		dispatch(setProductTypeAsSingleVariantDiscountedFuture());
+	onSetSingleTourDiscountedFutures() {
+		dispatch(setProductTypeAsSingleTourDiscountedFuture());
 	},
 	requestUserGeoLocation() {
 		dispatch(fetchUserGeoLocation());

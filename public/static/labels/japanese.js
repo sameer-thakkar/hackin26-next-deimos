@@ -166,7 +166,6 @@ export const JA = {
 	PPMI_MISSING_ANY_INFO: '情報が足りない？',
 	PPMO_LET_US_KNOW: '知りたいことをHeadoutヘルプセンターと連絡する',
 
-	/* ********************** variant page **************** */
 	// common
 	VP_SEAT: { singular: 'シート', plural: 'シート' },
 	VP_UNDO: '撤回',
@@ -178,7 +177,7 @@ export const JA = {
 	VP_TITLE_TIME: '開始時間',
 	VP_TITLE_SHOWTIME: 'ショータイム',
 	VP_TITLE_SELECT_TIME: '開始時間',
-	VP_TITLE_SELECT_VARIANT: 'お好みを選択する',
+	VP_TITLE_SELECT_PREFERENCE: 'お好みを選択する',
 	VP_YOUR_STARTING_TIME: '開始時間',
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
@@ -211,19 +210,18 @@ export const JA = {
 	},
 	// timeListItem.jsx
 	VPTLI_ENTER_INFO: '営業時間内いつでも入場できる',
-	VPTLI_ONLY_AVAIL_GIVEN_TIME: 'イベントはこの時間のみ開催されます',
 
 	// priceInfo.jsx
 	VPPI_DISCOUNT: '{0}%オフ',
 
-	// variantItem.jsx
+	// tourItem.jsx
 	VPVI_TICKETS_LEFT: '{0}残り',
 	VPVI_TICKET_LEFT: 'チケットは1枚しか残っていません',
 	VPVI_SELLING_FAST: '売り切れ必至',
 	VPVI_NEXT_AVAIL: '別の受付可能日',
 	VPVI_FLEX_ENTRY: 'フレキシブル入場',
 
-	// variantUtils.js
+	// tourUtils.js
 	VPVD_FIXED: '期間： {0}',
 	VPVD_FIX_FLEXI: '期間：フレキシブル',
 	VPVD_FLEXI_FLEXI: '期間： 任意の期間',
@@ -263,7 +261,7 @@ export const JA = {
 	},
 
 	/* ************** Previous Reservation Details ******************* */
-	// orderCardPopup.jsx
+	// orderDetails.jsx
 	ORDER_DETAILS_HEADERS: {
 		DATE: '予約日付',
 		CONTACT: '連絡先',
@@ -313,7 +311,6 @@ export const JA = {
 	CP_FEES_DESC: 'ダミーテキスト',
 	CP_SELECT_NUMBER_OF_TIX: 'チケット数',
 	CP_ANY_AGE: 'すべての年齢',
-	CP_GUEST_DETAILS: '旅行者',
 	CP_VALIDATION_TEXT: {
 		SINGULAR:
 			'ご予約を継続するため、少なくとも1つのチケットを選択してください.',
@@ -324,7 +321,6 @@ export const JA = {
 	CP_ADD_DETAILS: '情報追加',
 	CP_CONFIRM_BOOKING: '予約を確認',
 	CP_CTA: '最後へ',
-	CP_TOTAL: '合計金額',
 	CP_TOTAL_IN_CURRENCY: '合計({0})',
 
 	// bookingSummaryCard.jsx
@@ -396,7 +392,6 @@ export const JA = {
 	CPPC_CASHBACK_APPLIED:
 		'{0}を利用し、{1}追加のキャッシュバックを受け取ります',
 
-	// userDetails.jsx
 	CPUD_YOUR_DETAILS: 'ゲストの詳細を入力してください',
 	CPUD_ENTER_DETAILS: 'ゲストの詳細を入力してください',
 	CPUD_EMAIL: {
@@ -408,7 +403,7 @@ export const JA = {
 	CPUD_MENTION_COUNTRY: '国コードを入力してください',
 	CPUD_ERROR_NAME: '有効な氏名を入力してください',
 	CPUD_ERROR_EMAIL: '有効なメールアドレスを入力してください',
-	CPUD_DROPDOWN_HELP: 'オプションを検索または選択してください..',
+	CPUD_DROPDOWN_HELP: 'オプションを検索または選択してください',
 	CPUD_NAME_HELPER_TEXT: 'IDの名前と同じ',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: '氏名を追加',
 	CPUD_ERROR_WEIGHT: '有効な体重を入力してください',
@@ -458,7 +453,7 @@ export const JA = {
 	PMPCMN_FREE_CANCELLATION: '24時間までの無料キャンセル',
 	PMPCMN_ENTER_PAYMENT_DETAILS: '支払い詳細を入力する',
 	PMPCMN_BOOK_TEXT: '友達の予約？ 詳細を入力してください',
-	PMPCMN_GUESTS: 'ゲスト',
+	GUESTS: 'ゲスト',
 	PMPCMN_WALLET_USED: '使用済みの財布金額',
 	PMPCMN_ENTER_DETAILS: '詳細を入力してください',
 	PMPCMN_NO_TICKETS_ERROR:
@@ -511,7 +506,7 @@ export const JA = {
 
 	/* ********** Confirmation Page ******************* */
 	// common
-	CNFCM_RESERVATION: '予約ID',
+	BOOKING_ID: '予約ID',
 	CNFCM_THIS_IS_NOT_FINAL_TICKET:
 		'これは最終チケットではありません。 最終確認メールが届きます',
 	CNFCM_SHARE_EXPERIENCE: 'この体験を共有する',
@@ -669,7 +664,6 @@ export const JA = {
 		description: '1つだけでは不十分なため。',
 	},
 
-	/* ************** Variant Page ******************* */
 	// timesHeader.jsx
 	VPTP_CHOOSE_ONE_OF_THE_BELOW: '以下のオプションを一つ選択してください',
 
@@ -702,7 +696,6 @@ export const JA = {
 
 	// paymentCardComponent.jsx
 	DCPPD_CARD_EXPIRY: '期限切れ',
-	// groupNumberPicker.jsx
 	/* ************** Review Page ******************* */
 	RP_REVIEWED_IN: '{0}件のレビュー',
 	RP_SHOW_ALL_REVIEWS: 'すべてのレビューを表示',
@@ -834,10 +827,8 @@ export const JA = {
 		CONFIRM_NEW_PASSWORD: '新しい暗号を確認する',
 		ERROR_TEXT: '一致しません',
 	},
-	// CONFIRMATION PAGE
-	CNF_PAGE: {
-		VIEW_TICKETS: 'チケットを見る',
-	},
+
+	VIEW_TICKETS: 'チケットを見る',
 
 	// SEATMAP_SELECT_PAGE
 	SEATMAP_SELECT_PAGE: {
@@ -961,15 +952,15 @@ export const JA = {
 			'残念ながら、このブラウザはサポートされていません.\n' +
 			'最高の体験を得るように、Google Chrome、Safari、Firefox、またはMicrosoft Edgeの最新バージョンをダウンロードしてください.',
 	},
-	//svgVariantWrapper.jsx
+	//svgTourWrapper.jsx
 	SVG_FLOW_VIEW_DESC: '座席は無制限地域にあります',
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
 	YOU_SAVED: '保存しました',
-	//variantWrapper.jsx
+	//tourWrapper.jsx
 	SELECT_DATE_AND_TIME: '日付と時間を選択してください',
 	//singleDate.jsx
 	NOT_AVAILABLE: '受付不可',
-	//svgVariantScreen.jsx
+	//svgTourScreen.jsx
 	SCREEN_TITLE: {
 		DATE: '日付',
 		SHOWTIME: 'ショー時間',
@@ -1032,7 +1023,7 @@ export const JA = {
 		CANCELLATION_BEFORE_X_HOURS: '旅行日前の{0}時間まで無料キャンセル',
 		CANCELLATION_ANYTIME: '旅行日前いつでも無料キャンセル',
 		CANCELLATION_UNTIL_X_DATE_Y_TIME:
-			'You can cancel for free until {0} on {1} {2} {3}.',
+			'You can cancel for free until {0} on {1} {2} {3}',
 	},
 	ATTRACTION_TRACKER_PAGE: {
 		CONTENT: {

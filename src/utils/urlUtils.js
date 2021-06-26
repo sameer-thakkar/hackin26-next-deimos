@@ -73,7 +73,7 @@ export const getQueryObject = location => queryParser.parse(location.search);
 export const getQueryObjectFromUrl = url => {
 	if (!url || !url.includes('?')) return {};
 	const queryString = url.slice(url.indexOf('?') + 1);
-	return queryParser.parse(queryString);
+	return queryParser.parse(queryString) || {};
 };
 
 export const getStringifiedQueryFromObject = (queryJson, options) =>
@@ -139,6 +139,13 @@ export const getTimeFromUrl = location => {
 	return null;
 };
 
+export const getTourFromUrl = location => {
+	const query = getQueryObject(location);
+	return isQueryValid(query, QUERY_PARAM.TOUR_ID)
+		? query[QUERY_PARAM.TOUR_ID]
+		: null;
+};
+
 export const getVariantFromUrl = location => {
 	const query = getQueryObject(location);
 	return isQueryValid(query, QUERY_PARAM.VARIANT_ID)
@@ -160,6 +167,56 @@ export const getPaxFromUrl = location => {
 				)
 				.map(([paramKey, paramValue]) => [
 					paramKey.slice(QUERY_PARAM.PAX_PREFIX.length),
+					paramValue,
+				]),
+		);
+	}
+	return null;
+};
+
+export const getTourDateFromUrl = (location, tourId) => {
+	const query = getQueryObject(location);
+	if (query) {
+		const queryParam = `${QUERY_PARAM.DATE}.${tourId}`;
+		return isQueryValid(query, queryParam) &&
+			validateDate(query[queryParam])
+			? query[queryParam]
+			: null;
+	}
+	return null;
+};
+
+export const getTourTimeFromUrl = (location, tourId) => {
+	const query = getQueryObject(location);
+	const queryParam = `${QUERY_PARAM.TIME}.${tourId}`;
+	if (isQueryValid(query, queryParam)) {
+		const time = query[queryParam];
+		if (time === FLEXIBLE_START_TIME) {
+			return time;
+		} else if (validateTime(time)) {
+			return formatToInventoryTime(time);
+		}
+	}
+	return null;
+};
+
+export const getTourPaxFromUrl = (location, tourId) => {
+	const query = getQueryObject(location);
+	const queryParamPrefix = `${QUERY_PARAM.PAX_PREFIX}`;
+	if (query) {
+		return fromEntries(
+			Object.entries(query)
+				.filter(
+					([paramKey, paramValue]) =>
+						paramKey.toLowerCase().startsWith(queryParamPrefix) &&
+						paramKey.toLowerCase().endsWith(tourId) &&
+						!isNaN(Number(paramValue)),
+				)
+				.map(([paramKey, paramValue]) => [
+					paramKey.slice(
+						queryParamPrefix.length,
+						-(String(tourId).length + 1),
+					),
 					paramValue,
 				]),
 		);
@@ -248,6 +305,26 @@ export const getSanitizedPaxQuery = people => {
 	return {};
 };
 
+export const getSanitizedTourPaxQuery = (people, tourId) => {
+	if (hasValidPax(people)) {
+		const { selectionMap, groupSize } = people;
+		if (groupSize) {
+			return {
+				[`${QUERY_PARAM.PAX_PREFIX}groupSize.${tourId}`]: groupSize,
+			};
+		}
+		return fromEntries(
+			Object.entries(
+				selectionMap.toJS(),
+			).map(([paxType, paxSelection]) => [
+				`${QUERY_PARAM.PAX_PREFIX}${paxType.toLowerCase()}.${tourId}`,
+				paxSelection,
+			]),
+		);
+	}
+	return {};
+};
+
 export const getFilters = location => {
 	const queryObject = getQueryObjectFromUrl(
 		decodeURIComponent(location.search),
@@ -280,7 +357,7 @@ export const getRewriteNormalisedHrefFromCurrentHref = href => {
 	return href;
 };
 
-export const replacePageQuery = (query, refreshPage = true) => {
+export const replacePageQuery = (query, refreshPage = true, options) => {
 	const locationPathName = Router.asPath.split('?')[0];
 	const locationHref = Router.pathname;
 	if (refreshPage) {
@@ -292,7 +369,7 @@ export const replacePageQuery = (query, refreshPage = true) => {
 			{ pathname: locationPathName, query },
 		);
 	} else {
-		const queryString = getStringifiedQueryFromObject(query);
+		const queryString = getStringifiedQueryFromObject(query, options);
 		const url = `${locationHref}${queryString ? `?${queryString}` : ''}`;
 		const asPath = `${locationPathName}${
 			queryString ? `?${queryString}` : ''
@@ -314,27 +391,75 @@ export const replacePageQuery = (query, refreshPage = true) => {
 	}
 };
 
+export const pushPageQuery = (query, refreshPage = true, options) => {
+	const currentQuery = getQueryObjectFromUrl(
+		window?.location?.href || Router.asPath,
+	);
+	const newQuery = {
+		...currentQuery,
+		...query,
+	};
+	const locationPathName = (window?.location?.href || Router.asPath).split(
+		'?',
+	)[0];
+	const locationHref = Router.pathname;
+	if (refreshPage) {
+		Router.push(
+			{
+				pathname: locationHref,
+				newQuery,
+			},
+			{ pathname: locationPathName, newQuery },
+		);
+	} else {
+		const queryString = getStringifiedQueryFromObject(newQuery, options);
+		const url = `${locationHref}${queryString ? `?${queryString}` : ''}`;
+		const asPath = `${locationPathName}${
+			queryString ? `?${queryString}` : ''
+		}`;
+
+		// NextJS internally handles routes for popState using this object (nextHistoryState), and renders the page accordingly.
+		// if for any reason popState misbehaves, its probably because NextJS has changed
+		// something under the hood (at the time of writing this NextJS was v9.5),
+		// check the router module in NextJS and reverify the logic there and match it here.
+		const nextHistoryState = {
+			as: asPath,
+			options: {
+				shallow: true,
+			},
+			url: getRewriteNormalisedHrefFromCurrentHref(url),
+			__N: true,
+		};
+
+		history.pushState(nextHistoryState, '', asPath);
+	}
+};
+
 export const changePageQuery = (
 	query,
 	refreshPage = true,
 	isNonBookingFlow = true,
 ) => {
-	const currentQuery = getQueryObjectFromUrl(Router.asPath);
+	const currentQuery = getQueryObjectFromUrl(
+		window?.location?.href || Router.asPath,
+	);
 	const date = read('dateQuery');
 	const time = read('timeQuery');
 	replacePageQuery(
 		{
 			...currentQuery,
 			...query,
-			...(isNonBookingFlow && { date }),
-			...(isNonBookingFlow && { time }),
+			...(isNonBookingFlow && date && { date }),
+			...(isNonBookingFlow && time && { time }),
 		},
 		refreshPage,
 	);
 };
 
 export const removePageQuery = queryParam => {
-	const currentQuery = getQueryObjectFromUrl(Router.asPath);
+	const currentQuery = getQueryObjectFromUrl(
+		window?.location?.href || Router.asPath,
+	);
 	const newQuery = fromEntries(
 		Object.entries(currentQuery).filter(([param]) => param !== queryParam),
 	);
@@ -381,7 +506,9 @@ export const saveAffiliateParamsToCookies = () => {
 	}
 };
 export const removeMultiplePageQueries = (queryParams = []) => {
-	const currentQuery = getQueryObjectFromUrl(Router.asPath);
+	const currentQuery = getQueryObjectFromUrl(
+		window?.location?.href || Router.asPath,
+	);
 	const newQuery = fromEntries(
 		Object.entries(currentQuery).filter(
 			([param]) => !queryParams.includes(param),
@@ -457,8 +584,7 @@ export const constructCityURL = ({
 	const apiLang = getApiString(lang);
 
 	if (currentCityCode) {
-		const urlSLug = citiesMap.getIn([currentCityCode, 'urlSlugs', apiLang]);
-		return urlSLug;
+		return citiesMap.getIn([currentCityCode, 'urlSlugs', apiLang]);
 	}
 	return '/';
 };

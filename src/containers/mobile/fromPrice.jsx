@@ -16,7 +16,7 @@ import { formatPrice } from 'Utils/gen';
 const FromPriceItem = ({
 	booking,
 	pricing,
-	variantId,
+	tourId,
 	isDiscountedFutureProductType,
 	inventory,
 }) => {
@@ -27,7 +27,7 @@ const FromPriceItem = ({
 	if (isDiscountedFutureProductType) {
 		bookingDate = inventory.get('startDate');
 	}
-	const timeSlots = pricing.getIn(['inventoryMap', bookingDate, variantId]);
+	const timeSlots = pricing.getIn(['inventoryMap', bookingDate, tourId]);
 	const { priceProfileMap, currency } = pricing;
 	let showFrom = false;
 	if (timeSlots.size > 1) {
@@ -77,7 +77,7 @@ FromPriceItem.propTypes = {
 	id: PropTypes.string.isRequired,
 	pricing: PropTypes.object.isRequired,
 	booking: PropTypes.object.isRequired,
-	variantId: PropTypes.string.isRequired,
+	tourId: PropTypes.string.isRequired,
 	isDiscountedFutureProductType: PropTypes.bool,
 	inventory: PropTypes.object,
 };

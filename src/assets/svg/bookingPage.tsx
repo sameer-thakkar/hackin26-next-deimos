@@ -37,3 +37,16 @@ export const LongRightArrowSvg = props => {
 		</svg>
 	);
 };
+
+export const RadioButtonSelected = props => (
+	<svg viewBox='0 0 24 24' fill='none' {...props}>
+		<circle cx='12' cy='12' r='12' fill='#EC1943' />
+		<circle cx='12.0002' cy='12.0002' r='4.8' fill='white' />
+	</svg>
+);
+
+export const RadioButtonUnselected = props => (
+	<svg viewBox='0 0 24 24' fill='none' {...props}>
+		<circle cx='12' cy='12' r='11.5' fill='white' stroke='#C4C4C4' />
+	</svg>
+);

@@ -13,6 +13,7 @@ export const requestPricing = productId => ({
 
 export const receivePricing = (
 	productId,
+	variantId,
 	pricingJSON,
 	inventoryTimeZone,
 	isDigitalExperience,
@@ -20,6 +21,7 @@ export const receivePricing = (
 	type: pricingActions.RECEIVE_PRICING,
 	payload: {
 		productId,
+		variantId,
 		pricingJSON,
 		inventoryTimeZone,
 		isDigitalExperience,

@@ -27,6 +27,19 @@ class PricePayableBreakup extends Record(
 	public name: string;
 }
 
+class PriceBreakupByPaxType extends Record(
+	{
+		// count: 0,
+		listingPrice: null,
+		retailPrice: null,
+	},
+	'PriceBreakupByPaxType',
+) {
+	// public count: number;
+	public listingPrice: number;
+	public retailPrice: number;
+}
+
 class AdditionalInfo extends Record(
 	{
 		breakupDetails: null,
@@ -42,23 +55,45 @@ class AdditionalInfo extends Record(
 	public name: string;
 }
 
+class BookingPriceBreakup extends Record(
+	{
+		finalPrice: null,
+		originalPrice: null,
+		priceBreakupByPaxType: null,
+		pricePayableBreakup: List<PricePayableBreakup>([]),
+	},
+	'BookingPriceBreakup',
+) {
+	public finalPrice: number;
+	public originalPrice: number;
+	public priceBreakupByPaxType?: Map<string, PriceBreakupByPaxType>;
+	public pricePayableBreakup?: List<PricePayableBreakup>;
+}
+
+class VariantBookingPriceBreakup extends Record(
+	{
+		bookingPriceBreakupList: List<BookingPriceBreakup>([]),
+	},
+	'VariantBookingPriceBreakup',
+) {
+	public bookingPriceBreakupList?: List<BookingPriceBreakup>;
+}
+
 class PriceBreakup extends Record(
 	{
 		additionalInfo: List<AdditionalInfo>([]),
+		variantBookingPriceBreakupList: List<VariantBookingPriceBreakup>([]),
 		currency: null,
-		finalPrice: null,
-		originalPrice: null,
 		pricePayable: null,
 		pricePayableBreakup: List<PricePayableBreakup>([]),
 	},
 	'PriceBreakup',
 ) {
-	public currency: Currency;
-	public originalPrice: number;
-	public finalPrice: number;
-	public pricePayableBreakup?: List<PricePayableBreakup>;
-	public pricePayable: number;
 	public additionalInfo?: List<AdditionalInfo>;
+	public variantBookingPriceBreakupList?: List<VariantBookingPriceBreakup>;
+	public currency: Currency;
+	public pricePayable: number;
+	public pricePayableBreakup?: List<PricePayableBreakup>;
 }
 
 class ErrorObject extends Record(

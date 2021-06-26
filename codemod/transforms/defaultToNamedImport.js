@@ -93,8 +93,6 @@ export default function transformer(file, api, options) {
 			{},
 		);
 
-	// console.log(collidingMethodNames);
-
 	//--------------------------------------------------------------------------//
 
 	const transform = globalImportName => {

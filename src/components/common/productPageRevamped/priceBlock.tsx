@@ -12,27 +12,29 @@ export const StyledPriceBlock = styled.div`
 	justify-content: left;
 	grid-row-gap: 0.4em;
 	grid-column-gap: 0.8em;
-
 	text-transform: uppercase;
 
 	.tour-price {
 		grid-column: 1 / 2;
-		font-family: ${fonts.HALYARD_TEXT};
+		font-family: ${fonts.HALYARD.TEXT};
+		font-style: normal;
 		color: ${colors.GREY['66']};
 		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 		font-size: 1.6em;
 		line-height: 16px;
 		height: 16px;
 	}
+
 	.tour-scratch-price {
 		grid-column: 1 / 3;
-		font-family: ${fonts.HALYARD_TEXT};
+		font-family: ${fonts.HALYARD.TEXT};
 		font-style: normal;
 		font-weight: normal;
 		font-size: 1.2em;
 		line-height: 1.1;
 		color: ${colors.GREY['66']};
 		text-transform: lowercase;
+
 		& > span {
 			text-transform: uppercase;
 			text-decoration: line-through;
@@ -45,7 +47,7 @@ export const SavedTag = styled.div`
 	padding: 0.2rem 0.4rem 0.25rem;
 	background-color: ${colors.BACKGROUND_GREEN};
 
-	font-family: ${fonts.HALYARD_TEXT};
+	font-family: ${fonts.HALYARD.TEXT};
 	font-weight: ${fonts.FONT_WEIGHT.NORMAL};
 	text-transform: capitalize;
 	grid-column: 2 / 3;
@@ -62,7 +64,7 @@ const StyledUnavailableTag = styled.div`
 	text-transform: uppercase;
 	background: ${colors.GREY.C4};
 	color: ${colors.WHITE};
-	font-family: ${fonts.HALYARD_TEXT};
+	font-family: ${fonts.HALYARD.TEXT};
 	font-weight: 500;
 	font-size: 1em;
 	line-height: 1;
@@ -91,8 +93,8 @@ const PriceBlock = ({
 	if (!listingPrice) return <UnavailableTag />;
 	const { originalPrice, finalPrice, currencyCode, otherPricesExist } =
 		listingPrice || {};
-	const savings =
-		listingPrice && showSavings ? getSavingsPercent(listingPrice) : -1;
+	const savingsPercentage = getSavingsPercent({ originalPrice, finalPrice });
+	const savings = listingPrice && showSavings ? savingsPercentage : 0;
 	const savingsString = getSavingsString(savings, cashback);
 	const scratchPriceAvailable = originalPrice > finalPrice;
 
@@ -120,9 +122,7 @@ const PriceBlock = ({
 				currencyCode={currencyCode}
 				amount={finalPrice}
 			/>
-			<Conditional
-				if={(savings > 0 || savingsString) && showScratchPrice}
-			>
+			<Conditional if={savingsString && showScratchPrice}>
 				<SavedTag>{savingsString}</SavedTag>
 			</Conditional>
 		</StyledPriceBlock>

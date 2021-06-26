@@ -56,7 +56,7 @@ export const triggerBookingRequestMail = (product, pricing, booking, city) => {
 		selectedTourId: tourId,
 	} = booking;
 	const tour = getTour(pricing, tourId);
-	const { name: variantName } = tour;
+	const { name: tourName } = tour;
 	const email = 'concierge@headout.com';
 	const subject = `Booking required for ${name}, ${cityName}`;
 	const tickets = getPeopleDescription(booking);
@@ -67,7 +67,7 @@ export const triggerBookingRequestMail = (product, pricing, booking, city) => {
 			`City: ${cityName}\n`,
 			`Date: ${format(date, 'd mmm, yyyy')}\n`,
 			`Time: ${formatTime(time)}\n`,
-			`Variant: ${variantName}\n`,
+			`Tour: ${tourName}\n`,
 			`Tickets: ${tickets}`,
 		].join(''),
 	);

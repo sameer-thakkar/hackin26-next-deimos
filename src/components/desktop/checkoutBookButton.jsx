@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { BOOKING_STATUS } from 'Constants/constants';
+import { BOOKING_STATUS, TYPE_LABELS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import {
 	Button,
@@ -39,16 +39,16 @@ class CheckoutBookButton extends React.Component {
 
 	onBookNowClick = () => {
 		const { isBookNowClicked } = this.state;
-		if (!isBookNowClicked || !this.checkIfAlreadyMadeSuccessfulBooking()) {
-			this.setState(
-				{
-					isBookNowClicked: true,
-				},
-				() => {
-					this.props.onBookNowClick();
-				},
-			);
-		}
+		// if (!isBookNowClicked || !this.checkIfAlreadyMadeSuccessfulBooking()) {
+		this.setState(
+			{
+				isBookNowClicked: true,
+			},
+			() => {
+				this.props.onBookNowClick();
+			},
+		);
+		// }
 	};
 
 	getOnRequestBookButtonText() {
@@ -86,9 +86,9 @@ class CheckoutBookButton extends React.Component {
 		return (
 			<Button
 				width='full'
-				tailwind='mt-3'
+				tailwind='mt-3 rounded-lg p-1.5'
 				handleClick={this.onBookNowClick}
-				disabled={isButtonDisabled}
+				// disabled={isButtonDisabled}
 				id='checkout-book-button'
 			>
 				<Container justify='center' align='center'>
@@ -96,7 +96,12 @@ class CheckoutBookButton extends React.Component {
 						<Icon src={lock} height={2} />
 					</ContainerItem>
 					<ContainerItem tailwind='ml-1'>
-						<Text color='white' weight='bold'>
+						<Text
+							typeSetLabel={TYPE_LABELS.BUTTON_BIG}
+							className='block'
+							color='white'
+							weight='bold'
+						>
 							{bookingButtonText}
 						</Text>
 					</ContainerItem>

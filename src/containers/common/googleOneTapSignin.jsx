@@ -16,6 +16,7 @@ import {
 	LOGIN_TYPE,
 } from 'Constants/constants';
 import { isSignedIn } from 'Utils/userUtils';
+import { error as logError } from 'Utils/logUtils';
 
 class GoogleOneTapSigninHandler extends React.Component {
 	constructor(props) {
@@ -39,7 +40,7 @@ class GoogleOneTapSigninHandler extends React.Component {
 
 	onLoginFailureCallback(error) {
 		if (error) {
-			error(error);
+			logError(error);
 			notify.showNetworkError(error);
 		}
 		trackEvent({

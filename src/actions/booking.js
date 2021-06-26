@@ -1,6 +1,10 @@
 import { ActionTypes } from 'Actions/actions';
 import { DATA_SOURCE_TYPE, QUERY_PARAM } from 'Constants/constants';
-import { changePageQuery, getSanitizedPaxQuery } from 'Utils/urlUtils';
+import {
+	changePageQuery,
+	getSanitizedPaxQuery,
+	getSanitizedTourPaxQuery,
+} from 'Utils/urlUtils';
 import { hasValidPax } from 'Utils/bookingFlowUtils';
 import { write } from 'Utils/localStoreUtils';
 
@@ -14,6 +18,19 @@ export const setBookingLang = ({ id, lang }) => ({
 	lang,
 	type: ActionTypes.SET_BOOKING_LANG,
 });
+
+export const setBookingVariantId = ({ id, variantId }, changeQuery = true) => {
+	if (changeQuery && variantId) {
+		changePageQuery({ [QUERY_PARAM.VARIANT_ID]: variantId }, false);
+	}
+	return {
+		payload: {
+			id: String(id),
+			variantId,
+		},
+		type: ActionTypes.SET_BOOKING_VARIANT_ID,
+	};
+};
 
 export const setBookingDate = ({ id, date }, changeQuery = true) => {
 	if (changeQuery && date) {
@@ -41,7 +58,7 @@ export const setBookingTime = ({ id, time }, changeQuery = true) => {
 
 export const setBookingTourId = ({ id, tourId }, changeQuery = true) => {
 	if (changeQuery && tourId) {
-		changePageQuery({ [QUERY_PARAM.VARIANT_ID]: tourId }, false);
+		changePageQuery({ [QUERY_PARAM.TOUR_ID]: tourId }, false, true);
 	}
 	return {
 		id: String(id),
@@ -82,6 +99,63 @@ export const setBookingUserFields = ({ id, tourId, time, pricing }) => ({
 	type: ActionTypes.SET_BOOKING_USER_FIELDS,
 });
 
+export const setTourSlot = ({ id, tourId, time, pricing }) => ({
+	id: String(id),
+	tourId,
+	time,
+	pricing,
+	type: ActionTypes.SET_TOUR_SLOT,
+});
+
+export const setTourDate = ({ id, date, tourId }, changeQuery = true) => {
+	if (changeQuery && date) {
+		const dateQueryParam = `${[QUERY_PARAM.DATE]}.${tourId}`;
+		changePageQuery({ [dateQueryParam]: date }, false, false);
+	}
+	return {
+		payload: {
+			id: String(id),
+			date,
+			tourId: String(tourId),
+		},
+		type: ActionTypes.SET_TOUR_DATE,
+	};
+};
+
+export const setTourTime = ({ id, time, tourId }, changeQuery = true) => {
+	if (changeQuery && time) {
+		const timeQueryParam = `${[QUERY_PARAM.TIME]}.${tourId}`;
+		changePageQuery({ [timeQueryParam]: time }, false, false);
+	}
+	return {
+		payload: {
+			id: String(id),
+			time,
+			tourId: String(tourId),
+		},
+		type: ActionTypes.SET_TOUR_TIME,
+	};
+};
+
+export const setTourPeople = (
+	{ id, tourId, pricing, people },
+	changeQuery = true,
+) => {
+	if (changeQuery && hasValidPax(people)) {
+		changePageQuery(getSanitizedTourPaxQuery(people, tourId), false, false);
+	}
+	return {
+		payload: {
+			id: String(id),
+			tourId: String(tourId),
+			pricing,
+			selectionMap: people.selectionMap,
+			groupSize: people.groupSize,
+		},
+		type: ActionTypes.SET_TOUR_PEOPLE,
+	};
+};
+
 export const setBookingSeatMap = ({ id, seatMapInfo, pricing }) => ({
 	id: String(id),
 	seatMapInfo,
@@ -95,10 +169,10 @@ export const setBookingStage = ({ id, stage }) => ({
 	type: ActionTypes.SET_BOOKING_STAGE,
 });
 
-export const setVariantOrdering = ({ id, variantOrdering }) => ({
+export const setTourOrdering = ({ id, tourOrdering }) => ({
 	id: String(id),
-	variantOrdering,
-	type: ActionTypes.SET_VARIANT_ORDERING,
+	tourOrdering,
+	type: ActionTypes.SET_TOUR_ORDERING,
 });
 
 export const setItineraryComment = ({ id, comment }) => ({
@@ -204,6 +278,13 @@ export const setUserDetails = (id, userDetails) => ({
 	type: ActionTypes.SET_USER_DETAILS,
 });
 
+export const setTourUserDetails = (id, tourId, userDetails) => ({
+	id: String(id),
+	tourId,
+	userDetails,
+	type: ActionTypes.SET_TOUR_USER_DETAILS,
+});
+
 export const setCountyDialCode = (id, code) => ({
 	id: String(id),
 	code,
@@ -214,6 +295,13 @@ export const setUserFieldValues = ({ id, userFieldValues }) => ({
 	id: String(id),
 	userFieldValues,
 	type: ActionTypes.SET_USER_FIELD_VALUES,
+});
+
+export const setTourUserFieldValues = ({ id, tourId, userFieldValues }) => ({
+	id: String(id),
+	tourId,
+	userFieldValues,
+	type: ActionTypes.SET_TOUR_USER_FIELD_VALUES,
 });
 
 export const setBookingResponseData = ({ id, json }) => ({

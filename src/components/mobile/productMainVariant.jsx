@@ -34,7 +34,7 @@ class ProductMainVariant extends ProductMainVariantBase {
 		requestFullScreen();
 	}
 
-	isSingleVariant = () => this.props.pricing.get('tours').size === 1;
+	isSingleTour = () => this.props.pricing.get('tours').size === 1;
 
 	render() {
 		const {
@@ -61,7 +61,7 @@ class ProductMainVariant extends ProductMainVariantBase {
 		return (
 			<div className='product-page-wrapper product-booking-wrapper'>
 				<div className='after-date-wrapper'>
-					{this.isSingleVariant() ? (
+					{this.isSingleTour() ? (
 						<TimeSlotSelection onStageChange={onStageChange} />
 					) : (
 						<VariantTimeSelection

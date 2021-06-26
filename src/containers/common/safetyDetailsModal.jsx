@@ -204,7 +204,7 @@ class SafetyDetailsModal extends Component {
 	renderSafetyDetailsSection = (tags, isMobile) =>
 		Object.entries(strings.SAFE_EXPERIENCE.MODAL.DETAILS).map(
 			([key, { HEADING, DESCRIPTION }]) => (
-				<Conditional if={tags.includes(key)} key={key}>
+				<Conditional if={tags?.includes(key)} key={key}>
 					<SafetyDetailsSection>
 						<SafetyHeading isMobile={isMobile}>
 							{HEADING}

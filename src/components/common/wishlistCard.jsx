@@ -15,11 +15,11 @@ const WishlistCard = ({ linkTo, linkHref, wishlist, imageUrl }) => {
 						<div
 							className='image-container'
 							style={{
-								backgroundImage: `url(${getImgixImageUrlFixed(
-									imageUrl,
-									340,
-									180,
-								)})`,
+								backgroundImage: `url(${getImgixImageUrlFixed({
+									url: imageUrl,
+									width: 340,
+									height: 180,
+								})})`,
 							}}
 						/>
 						<div className='text-container'>

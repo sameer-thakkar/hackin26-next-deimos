@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 /* Components */
 import PriceInfo from '../common/priceInfo';
-import VariantDetails from './variantDetails';
+import TourDetails from './tourDetails';
 import LSpan from '../common/localizedTags/localizedSpan';
 /* Const */
 import { strings } from 'Constants/strings';
@@ -57,7 +57,7 @@ class TimeListItem extends React.PureComponent {
 							? strings.VPTLI_ENTER_INFO
 							: getHumanReadableTime(startTime).toUpperCase()}
 					</LSpan>
-					<VariantDetails
+					<TourDetails
 						tour={tour}
 						inventory={inventory}
 						inventoryStructure={inventoryStructure}

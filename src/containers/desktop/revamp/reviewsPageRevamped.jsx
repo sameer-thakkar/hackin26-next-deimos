@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import Router from 'next/router';
 import withCookies from 'HOC/withCookies';
 import styled from 'styled-components';
 
@@ -18,7 +19,11 @@ import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import { getURLSlugForEntity } from 'Utils/productUtils';
 import { sendAlertData } from 'Utils/subscriptionUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { ALERT_TYPE, INVENTORY_ALERT } from 'Constants/constants';
+import {
+	ALERT_TYPE,
+	INVENTORY_ALERT,
+	REWRITE_NORMALISED_HREF_MAP,
+} from 'Constants/constants';
 import fonts from 'Static/typography/fonts';
 import { LeftArrowSvg } from 'Assets/svg/product';
 import colors from 'Static/typography/colors';
@@ -29,7 +34,7 @@ import HeadoutPitch from 'Components/common/productPageRevamped/headoutPitch';
 const ReviewsPageWrapper = styled.div`
 	width: 120rem;
 	margin: 3.2rem auto;
-	font-family: ${fonts.HALYARD_TEXT};
+	font-family: ${fonts.HALYARD.TEXT};
 `;
 
 const ReviewsWrapperTop = styled.div`
@@ -63,7 +68,7 @@ const ProductNav = styled.div`
 	}
 
 	h1 {
-		font-family: ${fonts.HALYARD_DISPLAY};
+		font-family: ${fonts.HALYARD.DISPLAY};
 		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 		font-size: 3rem;
 		letter-spacing: 0.04rem;
@@ -116,6 +121,12 @@ class ReviewsPageElements extends ReviewsPageBase {
 			paramLang: params.lang,
 			relative: true,
 		});
+		const redirectScrollToVariantSection = productLink =>
+			Router.replace(
+				REWRITE_NORMALISED_HREF_MAP.EXPERIENCE_PAGE,
+				`${productLink}?variantId=UNSELECTED`,
+			);
+
 		return (
 			<>
 				<HelmetUtilities {...helmetFunctions} />
@@ -152,6 +163,11 @@ class ReviewsPageElements extends ReviewsPageBase {
 										cookies={cookies}
 										product={product}
 										host={host}
+										scrollToVariantSection={() =>
+											redirectScrollToVariantSection(
+												productLink,
+											)
+										}
 									/>
 								</Conditional>
 

@@ -35,11 +35,6 @@ class ViewAllProducts extends React.Component {
 		remainingCardCount: PropTypes.number,
 	};
 
-	constructor(props) {
-		super(props);
-		this.componentName = 'view-all-products';
-	}
-
 	render() {
 		const {
 			viewAllLink,

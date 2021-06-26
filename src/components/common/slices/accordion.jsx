@@ -14,13 +14,16 @@ const StyledAccordion = styled.div`
 	display: grid;
 	cursor: pointer;
 	grid-row-gap: ${({ isOpen }) => (isOpen ? '8px' : '')};
+
 	&:last-child {
 		border-bottom: none;
 		padding-bottom: 0;
 	}
+
 	&:first-child {
 		padding-top: 0;
 	}
+
 	@media (max-width: 768px) {
 		grid-row-gap: 2em;
 		margin-right: 0;
@@ -49,14 +52,17 @@ const Title = styled.div`
 	outline: none;
 	color: ${colors.GREY[44]};
 	font-size: 1.6em;
+
 	.question-text {
 		cursor: pointer;
 	}
+
 	.with-amp {
 		position: absolute;
 		top: 0;
 		right: 0;
 	}
+
 	@media (max-width: 768px) {
 		${({ isAmp }) => {
 			return isAmp
@@ -76,12 +82,15 @@ const ContentBlock = styled.div`
 	display: ${({ isOpen }) => (isOpen ? 'grid' : 'none')};
 	grid-row-gap: 1em;
 	font-family: ${fonts.AVENIR};
+
 	p {
 		margin: 0;
 	}
+
 	a {
 		color: ${colors.PURPLE};
 	}
+
 	img {
 		width: 100%;
 	}
@@ -107,6 +116,7 @@ const Accordion = ({
 	useEffect(() => {
 		setOpen(isOpenOverride);
 	}, [isOpenOverride]);
+
 	return (
 		<StyledAccordion
 			as={isAmp ? 'section' : 'div'}

@@ -1,11 +1,13 @@
-import { formatPrice as formatPricefromGen } from './gen';
+import { formatPrice } from './gen';
 
 /**
- * @param availability  - just pass in the `TimeSlot` model
+ * @param timeSlot  - just pass in the `TimeSlot` model
  * @returns {string} `Sold Out`, `4 seats left` etc...
  */
-export const getSeatsLeftText = ({ availability }) => {
-	const { isLimited, seatsLeft } = availability;
+export const getSeatsLeftText = timeSlot => {
+	const {
+		availability: { isLimited, seatsLeft },
+	} = timeSlot;
 	let seatsText = '';
 	if (isLimited) {
 		if (seatsLeft === 0) {
@@ -20,46 +22,58 @@ export const getSeatsLeftText = ({ availability }) => {
 };
 
 /**
- * @param availability  - just pass in the `TimeSlot` model
+ * @param timeSlot  - just pass in the `TimeSlot` model
  * @returns {boolean} true if sold out, false o.w
  */
-export const isSoldOut = ({ availability }) => {
-	const { isLimited, seatsLeft } = availability;
+export const isSoldOut = timeSlot => {
+	const {
+		availability: { isLimited, seatsLeft },
+	} = timeSlot;
 	return isLimited && seatsLeft === 0;
 };
 
 /**
- * @param priceTag  - just pass in the `TimeSlot` model
+ * @param timeSlot  - just pass in the `TimeSlot` model
  * @returns {string} formatted price for the time slot
  */
-export const formatPrice = ({ priceTag }) => {
-	const { price, currency } = priceTag;
-	return formatPricefromGen(price, currency);
+export const formatTimeSlotPrice = timeSlot => {
+	const {
+		priceTag: { price, currency },
+	} = timeSlot;
+	return formatPrice(price, currency);
 };
 
 /**
- * @param priceTag  - just pass in the `TimeSlot` model
+ * @param timeSlot  - just pass in the `TimeSlot` model
  * @returns {string} formatted original price for the time slot
  */
-export const formatOriginalPrice = ({ priceTag }) => {
-	const { originalPrice, currency } = priceTag;
-	return formatPricefromGen(originalPrice, currency);
+export const formatOriginalPrice = timeSlot => {
+	const {
+		priceTag: { originalPrice, currency },
+	} = timeSlot;
+	return formatPrice(originalPrice, currency);
 };
 
 /**
- * @param priceTag  - just pass in the `TimeSlot` model
+ * @param timeSlot  - just pass in the `TimeSlot` model
  * @returns {boolean} true if `TimeSlot` has discount, false o.w
  */
-export const hasDiscount = ({ priceTag }) => {
-	const { discountInPercent } = priceTag;
+export const hasDiscount = timeSlot => {
+	const {
+		priceTag: { discountInPercent },
+	} = timeSlot;
 	return discountInPercent > 0;
 };
 
 /**
- * @param priceTag  - just pass in the `TimeSlot` model
+ * @param timeSlot  - just pass in the `TimeSlot` model
  * @returns {string} 'save x%' if `TimeSlot` has discount, empty string o.w
  */
-export const getDiscountText = ({ priceTag }) => {
-	const { discountInPercent } = priceTag;
-	return discountInPercent > 0 ? `save ${discountInPercent.toFixed(0)}%` : '';
+export const getDiscountText = timeSlot => {
+	const {
+		priceTag: { discountInPercent },
+	} = timeSlot;
+	return discountInPercent > 0 && !isNaN(discountInPercent)
+		? `save ${Math.floor(discountInPercent)}%`
+		: '';
 };

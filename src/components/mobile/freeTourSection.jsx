@@ -14,19 +14,19 @@ class FreeTourSection extends React.Component {
 	static propTypes = {
 		freeTourInfo: PropTypes.object.isRequired,
 		currentCity: PropTypes.object.isRequired,
-		orderId: PropTypes.number.isRequired,
+		itineraryId: PropTypes.number.isRequired,
 	};
 
 	componentDidMount() {
 		const {
 			freeTourInfo: { id, code },
-			orderId,
+			itineraryId,
 		} = this.props;
 		trackEvent({
 			eventName: 'FreeTour Section Viewed',
 			FTCouponCode: code,
 			FTTourGroupId: id,
-			orderId,
+			itineraryId,
 		});
 	}
 

@@ -26,6 +26,7 @@ class ProductMainSelect extends ProductMainBookingBase {
 		const {
 			product: { id },
 			params: { lang },
+			booking: { selectedTourId, selectedVariantId },
 		} = this.props;
 		const stage = BOOKING_FLOW_STAGE.SVG_VARIANT;
 		bookingFlowPush({
@@ -33,6 +34,8 @@ class ProductMainSelect extends ProductMainBookingBase {
 			lang,
 			stage,
 			date,
+			tourId: selectedTourId,
+			variantId: selectedVariantId,
 		});
 	};
 

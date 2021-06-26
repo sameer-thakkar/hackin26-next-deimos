@@ -10,7 +10,7 @@ import { EmailBoxSvg, RightTickGreenSvg } from 'Assets/svg/alert';
 class SideBarAlert extends React.Component {
 	static propTypes = {
 		tourId: PropTypes.number.isRequired,
-		imageSvgSymbol: PropTypes.string.isRequired,
+		imageSvgSymbol: PropTypes.string,
 		alertHeader: PropTypes.string.isRequired,
 		alertContent: PropTypes.string.isRequired,
 		buttonText: PropTypes.string.isRequired,

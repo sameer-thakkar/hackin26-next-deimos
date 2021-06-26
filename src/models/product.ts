@@ -1,6 +1,6 @@
 import { List, Record } from 'immutable';
 import { Category } from './category';
-import Collection from './collection';
+import PrimaryCollection from './primaryCollection';
 import Country from './country';
 import Currency from './currency';
 import { Descriptor } from './descriptor';
@@ -28,13 +28,13 @@ class Product extends Record({
 	cancellation: '',
 	cancellationPolicy: null,
 	canonicalUrl: null,
-	categoriesFromRoot: List<string>([]),
+	collectionsFromRoot: List<string>([]),
 	city: null,
-	collection: null,
+	primaryCollection: null,
 	confirmedTicketInfo: null,
 	currency: null,
 	descriptors: List<Descriptor>([]),
-	discountedFutureExpiryDate: null,
+	discountedFuturesExpiryDate: null,
 	discountedFuturesListingPrice: null,
 	displaySeatsLeftDisabled: null,
 	displayTags: List<string>(['']),
@@ -85,7 +85,7 @@ class Product extends Record({
 	public name: string;
 	public neighbourhood?: string;
 	public url: string;
-	public discountedFutureExpiryDate: string;
+	public discountedFuturesExpiryDate: string;
 	public city: ProductCity;
 	public imageUploads: List<Image>;
 	public displaySeatsLeftDisabled: boolean;
@@ -119,8 +119,8 @@ class Product extends Record({
 	public endLocation?: Location;
 	public tourType?: string;
 	public descriptors: List<Descriptor>;
-	public collection: Collection;
-	public categoriesFromRoot: List<Category>;
+	public primaryCollection: PrimaryCollection;
+	public collectionsFromRoot: List<Category>;
 	public reviewsDetails: ReviewsDetails;
 	public listingPrice?: ListingPrice;
 	public currency: Currency;

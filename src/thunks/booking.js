@@ -10,8 +10,9 @@ import {
 	setExtraInformation,
 } from 'Actions/booking';
 import { getPostRequest } from 'Utils/fetchUtils';
-import { getBreakup, getPricePayable } from 'Utils/breakupUtils';
+import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
 import {
+	BOOKING_API_FLOW_EVENTS,
 	BOOKING_STATUS,
 	COOKIE,
 	CUSTOM_DIMENSIONS_KEYS,
@@ -19,32 +20,26 @@ import {
 	PAYMENT_METHOD,
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
-	BOOKING_API_FLOW_EVENTS,
 } from 'Constants/constants';
 import fetch from 'Utils/fetchWrapper';
 import { error as errorfromLogUtils, warn } from 'Utils/logUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
-import {
-	getAMBooking as getAMBookingfromBookingUtils,
-	updateBookingDateTimezone,
-} from 'Utils/bookingUtils';
+import { getBookingData, updateBookingDateTimezone } from 'Utils/bookingUtils';
 import { sendVariableToDataLayer, trackOrderFailure } from 'Utils/analytics';
 import { notify } from 'Components/common/notify';
-import { getAMBooking as getAMBookingfromSeatmapUtils } from 'Utils/seatmapUtils';
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import { setThunkErrorByCategory } from 'Actions/thunkErrors';
 import { fetchPaymentToken } from 'Utils/paymentUtils';
-import { submitJpn } from './jpmiles';
 import { enterMicroauthFlow } from './microauth';
-import PaymentDetails from 'Models/AMBooking/paymentDetails';
 import {
 	getCurrentCityTimeZone,
 	getOriginalPricingObject,
-	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 	getSandboxID,
 	getUser,
+	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 } from 'Utils/stateUtils';
 import { initSentry } from 'Utils/sentryUtils';
+import CardDetails from 'Models/AMBooking/cardDetails';
 
 /**
  * Returns onBookingSuccess function. See usage
@@ -54,7 +49,7 @@ const createOnBookingSuccess = bookingRequest => dispatch => ({
 	json,
 	paymentInfo,
 }) => {
-	const { id, customerEmail: emailId } = bookingRequest;
+	const { id } = bookingRequest;
 	dispatch(decrementAPICount());
 	dispatch(setBookButtonLock({ id, status: true }));
 	dispatch(setBookingResponseData({ id, json }));
@@ -74,7 +69,6 @@ const createOnBookingSuccess = bookingRequest => dispatch => ({
 		return Promise.reject(warn('Risky Payment'));
 	}
 	dispatch(madeBooking({ id, status: BOOKING_STATUS.SUCCESSFUL }));
-	submitJpn(json.id, emailId);
 	return Promise.resolve(json);
 };
 
@@ -128,9 +122,8 @@ const createOnBookingError = (
  *
  * paymentToken = {token, success, failure}
  * @param bookingRequest
- * @param isSeatmap
  */
-const createBookWithToken = (bookingRequest, isSeatmap) => (
+const createBookWithToken = bookingRequest => (
 	dispatch,
 	getState,
 ) => paymentToken => {
@@ -138,7 +131,7 @@ const createBookWithToken = (bookingRequest, isSeatmap) => (
 		pricing,
 		booking,
 		comment,
-		paymentGatewayCode,
+		paymentGateway,
 		paymentCard,
 		paymentMethod,
 		externalPaymentSourceInfo,
@@ -148,7 +141,7 @@ const createBookWithToken = (bookingRequest, isSeatmap) => (
 		name: CUSTOM_DIMENSIONS_KEYS.CARD_ORIGIN_COUNTRY,
 		value: paymentToken.country,
 	});
-	const paymentInfo = new PaymentDetails(
+	const paymentInfo = new CardDetails(
 		fromJS({
 			token: paymentToken.token,
 			country: paymentToken.country,
@@ -158,9 +151,6 @@ const createBookWithToken = (bookingRequest, isSeatmap) => (
 			cardLast4: cardNumber.substr(cardNumber.length - 4),
 		}),
 	);
-	const getAMBooking = isSeatmap
-		? getAMBookingfromSeatmapUtils
-		: getAMBookingfromBookingUtils;
 	const isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
 		getState(),
 	);
@@ -188,13 +178,13 @@ const createBookWithToken = (bookingRequest, isSeatmap) => (
 		);
 	}
 
-	const bookingData = getAMBooking({
+	const bookingData = getBookingData({
 		pricing: finalPricing,
 		booking: finalBooking,
 		paymentInfo,
 		comment,
 		affiliateMetadata,
-		paymentGatewayCode,
+		paymentGateway,
 		paymentMethod,
 		externalPaymentSourceInfo,
 	});
@@ -206,7 +196,7 @@ const createBookWithToken = (bookingRequest, isSeatmap) => (
 		: null;
 
 	const request = getPostRequest(bookingData, headers);
-	return fetch(`${getApiBaseUrl()}/api/v1/itineraries/`, request)
+	return fetch(`${getApiBaseUrl()}/api/v5/booking`, request)
 		.then(response => response.json())
 		.then(json => {
 			if (paymentToken.success) paymentToken.success();
@@ -218,15 +208,12 @@ const createBookWithToken = (bookingRequest, isSeatmap) => (
 /**
  * Sends the booking request to the server
  * @param bookingRequest
- * @param isSeatmap
  */
-const sendBookingRequest = (bookingRequest, isSeatmap) => dispatch => {
+const sendBookingRequest = bookingRequest => dispatch => {
 	const { booking, paymentMethod } = bookingRequest;
-	const breakup = getBreakup(booking);
+	const breakup = getBreakupObject(booking);
 	const finalPrice = getPricePayable(breakup);
-	const bookWithToken = dispatch(
-		createBookWithToken(bookingRequest, isSeatmap),
-	);
+	const bookWithToken = dispatch(createBookWithToken(bookingRequest));
 	if (paymentMethod !== PAYMENT_METHOD.CARD || finalPrice === 0) {
 		return bookWithToken({ token: '' });
 	}
@@ -237,9 +224,8 @@ const sendBookingRequest = (bookingRequest, isSeatmap) => dispatch => {
  * Common make booking function for seatmap and non seatmap bookings
  * @param bookingRequest
  * @param callback - function that is called on booking success
- * @param isSeatmap
  */
-const commonMakeBooking = (bookingRequest, callback, isSeatmap) => (
+const commonMakeBooking = (bookingRequest, callback) => (
 	dispatch,
 	getState,
 ) => {
@@ -253,7 +239,7 @@ const commonMakeBooking = (bookingRequest, callback, isSeatmap) => (
 	}
 	dispatch(makingBooking({ id }));
 	dispatch(incrementAPICount());
-	return dispatch(sendBookingRequest(bookingRequest, isSeatmap))
+	return dispatch(sendBookingRequest(bookingRequest))
 		.then(dispatch(createOnBookingSuccess(bookingRequest)))
 		.then(callback)
 		.catch(e => {
@@ -269,7 +255,7 @@ const commonMakeBooking = (bookingRequest, callback, isSeatmap) => (
 };
 
 export const makeBooking = (bookingRequest, callback) =>
-	commonMakeBooking(bookingRequest, callback, false);
+	commonMakeBooking(bookingRequest, callback);
 
 export const makeSeatmapBooking = (bookingRequest, callback) =>
-	commonMakeBooking(bookingRequest, callback, true);
+	commonMakeBooking(bookingRequest, callback);

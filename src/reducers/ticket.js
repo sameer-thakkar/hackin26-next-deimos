@@ -1,36 +1,19 @@
-import { fromJS } from 'immutable';
-import { TicketStore } from 'Models/store/ticket';
+import { fromJS, List, Map } from 'immutable';
 import TicketDetails from 'Models/ticket';
 import { ActionTypes } from 'Actions/actions';
 
-const initialState = new TicketStore({
-	byId: fromJS({}),
-});
-
-export const ticketStore = (state = initialState, action) => {
+export const ticketStore = (state = new Map({}), action) => {
 	switch (action.type) {
 		case ActionTypes.RECEIVE_TICKETS: {
-			const { ticketJson, bookingId } = action;
-			const ticketMap = state.get('byId');
-			const modifiedTicketJson = { ...ticketJson, isFetching: false };
-			const ticketObj = new TicketDetails(fromJS(modifiedTicketJson));
-			return state.set(
-				'byId',
-				ticketMap.set(String(bookingId), ticketObj),
-			);
-		}
-		case ActionTypes.REQUEST_TICKETS: {
-			const { bookingId } = action;
-			const ticketMap = state.get('byId');
-			const ticketObj = new TicketDetails(
-				fromJS({
-					isFetching: true,
-				}),
-			);
-			return state.set(
-				'byId',
-				ticketMap.set(String(bookingId), ticketObj),
-			);
+			const { ticketJson } = action.payload;
+			const ticketMap = new List(
+				ticketJson.map(
+					ticketDetails => new TicketDetails(fromJS(ticketDetails)),
+				),
+			)
+				.groupBy(ticket => String(ticket.get('bookingId')))
+				.map(x => x.first());
+			return state.mergeDeep(ticketMap);
 		}
 		default:
 			return state;

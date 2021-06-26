@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import { formatPrice } from 'Utils/gen';
 import { strings } from 'Constants/strings';
 import {
@@ -7,9 +8,8 @@ import {
 	Dropdown,
 	TextBlock as Text,
 } from '@headout/aer';
-import Conditional from '../common/conditional';
+import Conditional from 'Components/common/conditional';
 import chevronDown from 'Static/svg/desktop/chevronDown.svg';
-import PropTypes from 'prop-types';
 
 const GroupSelection = ({
 	originalProfileGroups,

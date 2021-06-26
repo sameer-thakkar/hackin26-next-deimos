@@ -54,7 +54,10 @@
 		.product-grid-wrapper {
 			display: grid;
 			grid-gap: @product-card-row-gap @product-card-col-gap;
-			grid-template-columns: repeat(3, minmax(auto, @product-card-v2-width));
+			grid-template-columns: repeat(
+				3,
+				minmax(auto, @product-card-v2-width)
+			);
 			transform: unset;
 			.product-card-wrap {
 				margin: 0;
@@ -82,7 +85,7 @@
 			h5,
 			h6 {
 				margin-bottom: 0;
-				font-size: initial;		
+				font-size: initial;
 			}
 
 			p {
@@ -105,5 +108,4 @@
 			}
 		}
 	}
-
 }

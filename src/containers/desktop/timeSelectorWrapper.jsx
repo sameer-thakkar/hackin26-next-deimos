@@ -4,7 +4,7 @@ import { connect } from 'react-redux';
 /* Utils */
 import { getBooking, getPricing } from 'Utils/stateUtils';
 import { getMinPriceTag } from 'Utils/pricingUtils';
-import { isSingleVariantProduct } from 'Utils/bookingFlowUtils';
+import { isSingleTourProduct } from 'Utils/bookingFlowUtils';
 import { timeComparator } from 'Utils/dateUtils';
 /* Actions */
 import { setBookingTime } from 'Actions/booking';
@@ -80,7 +80,7 @@ class TimeSelectorElement extends React.PureComponent {
 		} = this.props.pricing;
 		const { selectedTime } = this.props.booking;
 		const timeListItems = this.getTimeItemsToDisplay();
-		const isSingleVariant = isSingleVariantProduct(inventoryStructure);
+		const hasSingleTour = isSingleTourProduct(inventoryStructure);
 		const list = timeListItems
 			.map((invList, timeSlot) => {
 				const isActive = timeSlot === selectedTime;
@@ -89,15 +89,15 @@ class TimeSelectorElement extends React.PureComponent {
 					priceProfileMap,
 					currency,
 				);
-				const inventory = isSingleVariant ? invList.get(0) : null; // Since single variant
-				const tourObject = isSingleVariant ? tours.get(0) : null; // Since single variant
+				const inventory = hasSingleTour ? invList.get(0) : null; // Since single tour
+				const tourObject = hasSingleTour ? tours.get(0) : null; // Since single tour
 				return this.getVerticalTimeListItem(
 					inventory,
 					timeSlot,
 					isActive,
 					priceTag,
 					this.timeSlotsItemsLength === 1,
-					isSingleVariant,
+					hasSingleTour,
 					false, // isFlexi
 					tourObject,
 				);
@@ -163,7 +163,7 @@ class TimeSelectorElement extends React.PureComponent {
 		isActive,
 		priceTag,
 		singleTimeSlotMode,
-		isSingleVariant,
+		hasSingleTour,
 		isFlexi,
 		tourObject,
 	) => (
@@ -175,7 +175,7 @@ class TimeSelectorElement extends React.PureComponent {
 			priceTag={priceTag}
 			singleTimeSlotMode={singleTimeSlotMode}
 			onDropDownItemSelect={this.onDropDownItemSelect}
-			isSingleVariant={isSingleVariant}
+			hasSingleTour={hasSingleTour}
 			isFlexi={isFlexi}
 			tourObject={tourObject}
 		/>

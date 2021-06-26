@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Link from 'next/link';
 import Image from '../common/image';
 
 class Banner extends React.PureComponent {

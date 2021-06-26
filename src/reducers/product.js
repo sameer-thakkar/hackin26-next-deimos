@@ -44,15 +44,15 @@ export const productStore = (state = initialState, action) => {
 		}
 		case ActionTypes.RECEIVE_PRODUCT: {
 			const { productJson } = action;
-			const { variants } = productJson;
+			const { id, variants } = productJson;
 			const discountedFuturesExpiryDate = getDiscountedFuturesExpiryDate(
 				variants,
 			);
-			const modifiedProductJSON = { ...productJson };
-			modifiedProductJSON.discountedFutureExpiryDate = discountedFuturesExpiryDate;
-			const { id } = modifiedProductJSON;
 			const productMap = state.get('byId');
-			const productObj = fromJS(modifiedProductJSON);
+			const productObj = fromJS({
+				...productJson,
+				discountedFuturesExpiryDate,
+			});
 			return state
 				.set('byId', productMap.set(String(id), productObj))
 				.mergeIn(

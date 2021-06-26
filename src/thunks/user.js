@@ -71,6 +71,7 @@ export const fetchUserDetails = ({ req, onSuccess }) => (
 	dispatch(requestUserDetails(currencyCode));
 	const url = `${getApiBaseUrl()}/api/v2/account/get/customer-details${currencyParam}`;
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
+
 	return fetch(url, options)
 		.then(response => response.json())
 		.then(json => {
@@ -101,6 +102,7 @@ export const fetchUserDetails = ({ req, onSuccess }) => (
 export const authenticateAffiliate = ({ creds }) => dispatch => {
 	dispatch(requestAffiliateDetails());
 	dispatch(incrementAPICount());
+
 	return fetch(
 		`${getApiBaseUrl()}/api/v2/account/auth/email`,
 		getPostRequest(creds),
@@ -199,6 +201,7 @@ export const submitFbLoginToken = (
 	const state = getState();
 	const currencyCode = getCurrentCurrency(state);
 	dispatch(requestUserDetails(currencyCode));
+
 	return loginFlow(
 		LOGIN_TYPE.FACEBOOK,
 		dispatch,

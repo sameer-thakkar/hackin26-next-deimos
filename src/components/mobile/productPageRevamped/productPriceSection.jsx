@@ -12,7 +12,7 @@ const PriceWrapper = styled.div``;
 
 const OriginalPriceText = styled.div`
 	font-size: 1.2rem;
-	font-family: ${fonts.HALYARD_TEXT};
+	font-family: ${fonts.HALYARD.TEXT};
 	color: ${colors.GREY['88']};
 
 	.original-price {
@@ -22,7 +22,7 @@ const OriginalPriceText = styled.div`
 `;
 
 const FinalPriceWrapper = styled.div`
-	font-family: ${fonts.HALYARD_DISPLAY};
+	font-family: ${fonts.HALYARD.DISPLAY};
 	font-weight: 500;
 	margin-top: 1px;
 	font-family: 500;
@@ -38,7 +38,7 @@ const FinalPriceWrapper = styled.div`
 		border-radius: 0.2rem;
 
 		font-size: 1.1rem;
-		font-family: ${fonts.HALYARD_TEXT};
+		font-family: ${fonts.HALYARD.TEXT};
 		letter-spacing: 0.02rem;
 		line-height: 1.2rem;
 		font-weight: ${fonts.FONT_WEIGHT.NORMAL};

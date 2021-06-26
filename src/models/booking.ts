@@ -1,15 +1,17 @@
 import { List, Map, Record } from 'immutable';
-import BookingResponse from './bookingResponse';
-import Breakup from './breakup';
-import Microauth from './microauth/microauth';
-import PaymentCard from './paymentCard';
-import PromoObject from './promoObject';
+import BookingResponse from 'Models/bookingResponse';
+import Breakup from 'Models/breakup';
+import Microauth from 'Models/microauth/microauth';
+import PaymentCard from 'Models/paymentCard';
+import PromoObject from 'Models/promoObject';
+import TourSelections from 'Models/tourSelections';
 
 class Booking extends Record(
 	{
 		bookingId: null,
 		bookingResponse: new BookingResponse(),
 		breakup: null,
+		comboSelections: null,
 		fetchingBreakup: null,
 		groupSize: 0,
 		id: null,
@@ -25,10 +27,11 @@ class Booking extends Record(
 		selectedDate: null,
 		selectedTime: null,
 		selectedTourId: null,
+		selectedVariantId: null,
 		selectionMap: null,
 		stage: null,
 		userFields: null,
-		variantOrdering: List<string>([]),
+		tourOrdering: List<string>([]),
 	},
 	'Booking',
 ) {
@@ -36,9 +39,11 @@ class Booking extends Record(
 	public bookingId: number;
 	public language: string;
 	public microauth?: Microauth;
+	public comboSelections?: Map<string, TourSelections>;
 	public selectedDate?: string;
 	public selectedTime?: string;
 	public selectedTourId?: number;
+	public selectedVariantId?: number;
 	public seatMapInfo: any;
 	public stage?: string;
 	public selectionMap?: Map<string, number>;
@@ -47,11 +52,11 @@ class Booking extends Record(
 	public paymentCard: PaymentCard;
 	public userFields: any;
 	public bookingResponse: BookingResponse;
-	public breakup: Map<string,Breakup>;
+	public breakup: Map<string, Breakup>;
 	public fetchingBreakup: boolean;
 	public instantCheckout?: boolean;
 	public itineraryComment?: string;
-	public variantOrdering: string[];
+	public tourOrdering: string[];
 	public isBookButtonLocked?: boolean;
 	public itineraryDetails?: BookingResponse;
 }

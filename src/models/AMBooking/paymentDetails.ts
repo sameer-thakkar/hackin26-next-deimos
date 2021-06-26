@@ -1,22 +1,23 @@
 import { Record } from 'immutable';
+import CardDetails from './cardDetails';
 
 class PaymentDetails extends Record(
 	{
-		cardFirst6: null,
-		cardFirst8: null,
-		cardHolderName: null,
-		cardLast4: null,
-		country: null,
-		token: null,
+		cardDetails: new CardDetails(),
+		couponCode: null,
+		externalPaymentSourceInfo: null,
+		paymentGateway: null,
+		paymentMethod: null,
+		usingHeadoutWalletPay: Boolean,
 	},
 	'PaymentDetails',
 ) {
-	public token: string;
-	public country: string;
-	public cardHolderName: string;
-	public cardFirst6: string;
-	public cardFirst8: string;
-	public cardLast4: string;
+	public cardDetails: CardDetails;
+	public couponCode: string;
+	public externalPaymentSourceInfo: object;
+	public paymentGateway: string;
+	public paymentMethod: string;
+	public usingHeadoutWalletPay: boolean;
 }
 
 export default PaymentDetails;

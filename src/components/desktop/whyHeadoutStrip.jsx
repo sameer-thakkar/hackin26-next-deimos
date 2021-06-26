@@ -39,8 +39,8 @@ class WhyHeadoutStrip extends React.Component {
 		return (
 			host.startsWith('book.') ||
 			!showWhyHeadoutBlock ||
-			doesCurrentRouteIncludeString('svg-variant', location) ||
-			doesCurrentRouteIncludeString('seatmap-variant', location) ||
+			doesCurrentRouteIncludeString('svg-tours', location) ||
+			doesCurrentRouteIncludeString('seatmap-tours', location) ||
 			doesCurrentRouteIncludeString('help', location) ||
 			doesCurrentRouteIncludeString('post-covid', location) ||
 			doesCurrentRouteIncludeString(

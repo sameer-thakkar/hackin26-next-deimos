@@ -1,5 +1,4 @@
 import { NextApiRequest, NextApiResponse } from 'next';
-import cookies from 'nookies';
 import { COOKIE, HEADER, TIME } from 'Constants/constants';
 import { getApiBaseUrl, getBaseHost } from 'Utils/urlUtils';
 

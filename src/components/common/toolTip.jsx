@@ -1,65 +1,42 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
+import { TYPE_LABELS } from 'Constants/constants';
+import colors from 'Static/typography/colors';
 
-class ToolTip extends React.Component {
-	static propTypes = {
-		children: PropTypes.object,
-		position: PropTypes.oneOf([
-			'tl',
-			'tr',
-			'bl',
-			'br',
-			'l',
-			'r',
-			'tc',
-			'bc',
-		]),
-		className: PropTypes.string,
-		onShow: PropTypes.func,
-		onHide: PropTypes.func,
-		show: PropTypes.bool,
-	};
-
-	componentWillReceiveProps(nextProps) {
-		const { show } = this.props;
-		if (show !== nextProps.show) {
-			if (show) {
-				this.onShow();
-			} else {
-				this.onHide();
-			}
-		}
+const CoreToolTipText = styled.div`
+	span,
+	p {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		color: ${colors.GREY['44']};
 	}
+`;
 
-	onShow = () => {
-		const { onShow } = this.props;
-		if (onShow) onShow();
-	};
+const ToolTip = ({ children, show, position, className }) => {
+	const pos = position || 'bl';
+	const hide = show ? '' : 'core-tooltip-hide';
 
-	onHide = () => {
-		const { onHide } = this.props;
-		if (onHide) onHide();
-	};
-
-	getClass = () => {
-		const { position, show, className } = this.props;
-		const pos = position || 'bl';
-		const hide = show ? '' : 'core-tooltip-hide';
-		return `${className || ''} ${hide} core-tooltip-${pos}`;
-	};
-
-	render() {
-		const { children } = this.props;
-		return (
-			<div className={`core-tooltip-wrapper ${this.getClass()}`}>
-				<div className='core-tooltip-container'>
-					<div className='core-tooltip'>
-						<div className='core-tooltip-text'>{children}</div>
-					</div>
+	return (
+		<div
+			className={`core-tooltip-wrapper ${
+				className || ''
+			} ${hide} core-tooltip-${pos}`}
+		>
+			<div className='core-tooltip-container'>
+				<div className='core-tooltip'>
+					<CoreToolTipText>{children}</CoreToolTipText>
 				</div>
 			</div>
-		);
-	}
-}
+		</div>
+	);
+};
+
+ToolTip.propTypes = {
+	children: PropTypes.object,
+	position: PropTypes.oneOf(['tl', 'tr', 'bl', 'br', 'l', 'r', 'tc', 'bc']),
+	className: PropTypes.string,
+	show: PropTypes.bool,
+};
 
 export default ToolTip;

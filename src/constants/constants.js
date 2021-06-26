@@ -72,7 +72,7 @@ export const BOOKING_FLOW_TYPE = {
 export const PRODUCT_BOOKING_STAGE = {
 	CONTENT: 'content',
 	SELECT: 'select',
-	VARIANT: 'variant',
+	TOURS: 'tours',
 	CHECKOUT: 'checkout',
 	PAYMENT: 'payment',
 	MICROAUTH: 'payment-verification',
@@ -81,12 +81,10 @@ export const PRODUCT_BOOKING_STAGE = {
 
 export const BOOKING_FLOW_STAGE = {
 	SELECT: 'select',
-	VARIANT: 'variant',
 	CHECKOUT: 'checkout',
 	/* SVG FLOW */
 	SVG_SELECT: 'svg-select',
 	SVG_VARIANT: 'svg-variant',
-	SVG_CHECKOUT: 'svg-checkout',
 	/* SEATMAP FLOW */
 	SEATMAP_SELECT: 'seatmap-select',
 	SEATMAP_VARIANT: 'seatmap-variant',
@@ -151,7 +149,7 @@ export const PAGE_TYPE = {
 	HELP: 'Help Page',
 	BOOKING: 'Booking Page',
 	SELECT: 'Select Page',
-	VARIANT: 'Variant Page',
+	TOURS: 'Tours Page',
 	CHECKOUT: 'Checkout Page',
 	ORDER_CONFIRMATION: 'Order Confirmation Page',
 	REFERRAL: 'Referral Page',
@@ -183,6 +181,16 @@ export const INVENTORY_TYPE = {
 	FIXED_START_FLEXIBLE_DURATION: 'FIXED_START_FLEXIBLE_DURATION',
 	FLEXIBLE_START_FIXED_DURATION: 'FLEXIBLE_START_FIXED_DURATION',
 	FLEXIBLE_START_FLEXIBLE_DURATION: 'FLEXIBLE_START_FLEXIBLE_DURATION',
+};
+
+export const INVENTORY_START_TYPE = {
+	FIXED_START: 'FIXED_START',
+	FLEXIBLE_START: 'FLEXIBLE_START',
+};
+
+export const INVENTORY_DURATION_TYPE = {
+	FIXED_DURATION: 'FIXED_DURATION',
+	FLEXIBLE_DURATION: 'FLEXIBLE_DURATION',
 };
 
 export const AVAILABILITY_TYPE = {
@@ -431,6 +439,11 @@ export const FIELD_DESCRIPTION = {
 	PHONE: strings.CPUD_MENTION_COUNTRY,
 };
 
+export const FIELD_LEVEL = {
+	PRIMARY_CUSTOMER: 'PRIMARY_CUSTOMER',
+	ALL_CUSTOMER: 'ALL_CUSTOMER',
+};
+
 export const MORE_LINKS_LIST = [
 	{
 		displayName: strings.CMN_ABOUT_US,
@@ -638,7 +651,9 @@ export const GEOLOCATION_PROVIDERS = {
 	FREE_GEOIP: 'free_geoip',
 };
 export const EMAIL_CAPTURE_FORM_SHOWN = 'email_capture_form_shown_v1';
+
 export const EMAIL_CAPTURE_SHOW_DELAY = 3000;
+
 export const TIMER_INFO_EXPERIMENT = 'TIMER_INFO_EXPERIMENT';
 
 export const EXIT_INTENT_EXPERIMENT_KEY = 'exit_intent_shown_v1';
@@ -646,14 +661,14 @@ export const EXIT_INTENT_EXPERIMENT_KEY = 'exit_intent_shown_v1';
 export const REFERRAL_LOGIN = 'REFERRAL_LOGIN';
 
 export const INVENTORY_STRUCTURE = {
-	SD_SV_ST: 'SD_SV_ST',
-	SD_SV_MT: 'SD_SV_MT',
-	SD_MV_ST: 'SD_MV_ST',
-	SD_MV_MT: 'SD_MV_MT',
-	MD_SV_ST: 'MD_SV_ST',
-	MD_SV_MT: 'MD_SV_MT',
-	MD_MV_ST: 'MD_MV_ST',
-	MD_MV_MT: 'MD_MV_MT',
+	SD_St_ST: 'SD_St_ST',
+	SD_St_MT: 'SD_St_MT',
+	SD_Mt_ST: 'SD_Mt_ST',
+	SD_Mt_MT: 'SD_Mt_MT',
+	MD_St_ST: 'MD_St_ST',
+	MD_St_MT: 'MD_St_MT',
+	MD_Mt_ST: 'MD_Mt_ST',
+	MD_Mt_MT: 'MD_Mt_MT',
 	UNAVAILABLE: 'Unavailable',
 };
 
@@ -664,7 +679,7 @@ export const FLEXIBLE_START_TIME = 'FLEXIBLE_START_TIME';
 
 export const THUNK_ERROR_TYPES = {
 	CHECKOUT_PAGE: 'checkout',
-	VARIANT_PAGE: 'variantSelection',
+	TOURS_PAGE: 'tourSelection',
 };
 
 export const THUNK_ERROR_CODES = {
@@ -729,9 +744,9 @@ export const LIVE_CHAT_DELAY = 7000;
 
 export const GTM_INITIALIZATION_DELAY = 0;
 
-export const VARIANT_FLOW_TYPE = {
-	MULTI_VARIANT_FLOW: 'multi variant flow',
-	SINGLE_VARIANT_FLOW: 'single variant flow',
+export const TOUR_FLOW_TYPE = {
+	MULTI_TOUR_FLOW: 'multi tour flow',
+	SINGLE_TOUR_FLOW: 'single tour flow',
 };
 
 export const ANALYTICS_PLATFORM = {
@@ -1225,6 +1240,7 @@ export const QUERY_PARAM = {
 	LANGUAGE_CODE: 'languageCode',
 	DATE: 'date',
 	TIME: 'time',
+	TOUR_ID: 'tourId',
 	VARIANT_ID: 'variantId',
 	PAX_PREFIX: 'pax.',
 	SOURCE: 'source',
@@ -1239,6 +1255,7 @@ export const QUERY_PARAM = {
 	INSTANT_CHECKOUT: 'instantCheckout',
 	GA_TRACKER: '_gl',
 	SUB_ID: 'sub_id',
+	EDIT_VARIANT_ID: 'editVariantId',
 };
 
 export const QUERY_PARAM_WHITELIST = [QUERY_PARAM.GA_TRACKER];
@@ -1266,7 +1283,7 @@ export const CHECKOUT_SECTIONS = {
 		BOOSTER_SECTION: 'BOOSTER_SECTION',
 		PAX_INFORMATION: 'PAX_INFORMATION',
 		SUBSCRIPTION_SECTION: 'SUBSCRIPTION_SECTION',
-		VARIANT_INFO: 'VARIANT_INFO',
+		TOUR_INFO: 'TOUR_INFO',
 		CASHBACK_SECTION: 'BOOKING_SUMMARY_CARD_CASHBACK',
 	},
 	USER_DETAILS_SECTION: {
@@ -1294,11 +1311,12 @@ export const SP_SUPPORT_LINK =
 	'https://calendly.com/contact-1553/training-inventory-management-dashboard-1';
 
 export const ANALYTICS_FLOW_TYPE = {
-	SINGLE_VARIANT: 'single-variant',
-	MULTI_VARIANT: 'multi-variant',
+	SINGLE_TOUR: 'single-tour',
+	MULTI_TOUR: 'multi-tour',
 	HIFI_SEATMAP: 'hifi-seatmap',
 	LOFI_SEATMAP: 'lofi-seatmap',
 	GIFT_CREDITS: 'gift-credits',
+	COMBO: 'combo',
 };
 
 export const GIFT_CARD_USER_FIELDS = {
@@ -1691,6 +1709,83 @@ export const FAQS_CONFIRMATION_TYPE = {
 };
 
 export const GLOBAL_CITY_CODE = 'GLOBAL';
+
 export const GLOBAL_HEADOUT_PICKS_TAG = 'GLOBAL-HEADOUT-PICKS';
 
+export const NOTIFY_TOAST_TYPES = {
+	SUCCESS: 'success',
+	WARN: 'warn',
+	ERROR: 'error',
+};
+
 export const SUFFIX_PRODUCT_NAME = 'SFX-';
+
+export const INVENTORY_STATUS = {
+	CLOSED: 'CLOSED',
+};
+
+export const TYPE_LABELS = {
+	DISPLAY_LARGE: 'Display/Large',
+	DISPLAY_REGULAR: 'Display/Regular',
+	DISPLAY_SMALL: 'Display/Small',
+	HEADING_LARGE: 'Heading/Large',
+	HEADING_REGULAR: 'Heading/Regular',
+	HEADING_SMALL: 'Heading/Small',
+	HEADING_XS: 'Heading/XS',
+	HEADING_PRODUCT_CARD: 'Heading/Product Card',
+	SUBHEADING_LARGE: 'Subheading/Large',
+	SUBHEADING_REGULAR: 'Subheading/Regular',
+	SUBHEADING_SMALL: 'Subheading/Small',
+	SUBHEADING_XS: 'Subheading/XS',
+	BUTTON_BIG: 'Button/Big',
+	BUTTON_MEDIUM: 'Button/Medium',
+	BUTTON_SMALL: 'Button/Small',
+	UI_LABEL_LARGE: 'UI/Label Large',
+	UI_LABEL_MEDIUM: 'UI/Label Medium',
+	UI_LABEL_REGULAR: 'UI/Label Regular',
+	UI_LABEL_SMALL: 'UI/Label Small',
+	UI_LABEL_XS: 'UI/Label XS',
+	UI_LABEL_CAPTION: 'UI/Label Caption',
+	UI_LABEL_LARGE_HEAVY: 'UI/Label Large (Heavy)',
+	UI_LABEL_MEDIUM_HEAVY: 'UI/Label Medium (Heavy)',
+	UI_LABEL_REGULAR_HEAVY: 'UI/Label Regular (Heavy)',
+	UI_LABEL_SMALL_HEAVY: 'UI/Label Small (Heavy)',
+	PARAGRAPH_LARGE: 'Paragraph/Large',
+	PARAGRAPH_MEDIUM: 'Paragraph/Medium',
+	PARAGRAPH_REGULAR: 'Paragraph/Regular',
+	PARAGRAPH_SMALL: 'Paragraph/Small',
+	PARAGRAPH_XS: 'Paragraph/XS',
+	PARAGRAPH_CAPTION: 'Paragraph/Caption',
+	PARAGRAPH_BLOCKQUOTE: 'Paragraph/Blockquote',
+	LIST_SMALL: 'List/Small',
+	LIST_REGULAR: 'List/Regular',
+	LIST_MEDIUM: 'List/Medium',
+	LIST_LARGE: 'List/Large',
+	MISC_OVERLINE_LARGE: 'Misc/Overline Large',
+	MISC_OVERLINE: 'Misc/Overline',
+	MISC_TAG_HEAVY: 'Misc/Tag Heavy',
+	MISC_TAG_MEDIUM: 'Misc/Tag Medium',
+	MISC_TAG_REGULAR: 'Misc/Tag Regular',
+	MISC_BADGE_SMALL: 'Misc/Badge Small',
+	MISC_BOOSTER: 'Misc/Booster',
+	TABLE_MEDIUM_HEAVY: 'Table/Medium (Heavy)',
+	TABLE_MEDIUM: 'Table/Medium',
+	TABLE_REGULAR_HEAVY: 'Table/Regular (Heavy)',
+	TABLE_REGULAR: 'Table/Regular',
+	TABLE_LARGE_HEAVY: 'Table/Large (Heavy)',
+	TABLE_LARGE: 'Table/Large',
+	TABLE_SMALL_HEAVY: 'Table/Small (Heavy)',
+	TABLE_SMALL: 'Table/Small',
+};
+
+export const COMBO_SUBSTEP = {
+	DATE_TIME: 'DATE_TIME',
+	PAX_FIELDS: 'PAX_FIELDS',
+};
+
+export const DEFAULT_CANCELLATION_HOURS = 48;
+
+export const RESERVATION_TYPE = {
+	UPCOMING: 'UPCOMING',
+	PREVIOUS: 'PREVIOUS',
+};

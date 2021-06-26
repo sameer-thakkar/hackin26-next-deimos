@@ -29,6 +29,7 @@ class BookingResponse extends Record(
 		totalCashback: 0,
 		totalExtraCharges: 0,
 		transactionAmount: 0,
+		uiOrderId: null,
 	},
 	'BookingResponse',
 ) {
@@ -55,6 +56,7 @@ class BookingResponse extends Record(
 	public totalCashback?: number;
 	public totalExtraCharges?: number;
 	public transactionAmount?: number;
+	public uiOrderId: string;
 }
 
 export default BookingResponse;

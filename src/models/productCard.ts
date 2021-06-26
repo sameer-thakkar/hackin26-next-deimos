@@ -3,7 +3,7 @@ import ListingPrice from './listingPrice';
 import Location from './location';
 import { Descriptor } from './descriptor';
 
-export class ProductPrimaryCategory extends Record({
+export class ProductPrimaryCollection extends Record({
 	displayName: '',
 	id: null,
 	name: '',
@@ -15,10 +15,6 @@ export class ProductPrimaryCategory extends Record({
 	public displayName: string;
 	public tags: List<string>;
 	public url: string;
-
-	constructor(props) {
-		super(props);
-	}
 }
 
 export class ProductCard extends Record({
@@ -34,7 +30,7 @@ export class ProductCard extends Record({
 	discountedFuturesListingPrice: null,
 	name: '',
 	neighbourhood: null,
-	primaryCategory: null,
+	primaryCollection: new ProductPrimaryCollection(),
 	promotionLabel: null,
 	reviewCount: null,
 	startPoint: null,
@@ -42,7 +38,7 @@ export class ProductCard extends Record({
 	tourType: null,
 	minDuration: null,
 	urlSlugs: null,
-	descriptors: null,
+	descriptors: List<Descriptor>([]),
 }) {
 	public id: number;
 	public name: string;
@@ -54,7 +50,7 @@ export class ProductCard extends Record({
 	public discountedFuturesListingPrice?: object;
 	public cancellationPolicy: object;
 	public neighbourhood: string;
-	public primaryCategory: ProductPrimaryCategory;
+	public primaryCollection: ProductPrimaryCollection;
 	public allTags: List<string>;
 	public reviewCount: number;
 	public averageRating?: number;

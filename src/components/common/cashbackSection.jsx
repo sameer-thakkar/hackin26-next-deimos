@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import withCookies from 'HOC/withCookies';
-import { getBreakup, getCashbackAmount } from 'Utils/breakupUtils';
+import { getBreakupObject, getCashbackAmount } from 'Utils/breakupUtils';
 import { isFirstVisitToSecureLink } from 'Utils/bookingFlowUtils';
 import { formatPriceValue } from 'Utils/gen';
 import { USER_STATUS_WHILE_BOOKING } from 'Constants/constants';
@@ -32,7 +32,7 @@ const CashbackSection = ({
 		totalCashback,
 		bookedStatus,
 	} = bookingResponse;
-	const breakup = getBreakup(booking);
+	const breakup = getBreakupObject(booking);
 	const { localSymbol } = currency;
 	const currencyPrefix = pricePayableClientCurrencySymbol || localSymbol;
 	const cashbackAmount = totalCashback || getCashbackAmount(breakup);

@@ -16,7 +16,7 @@ const selectedAndHoveredDate = css`
 	}
 `;
 
-const DateBigWrapper = styled.div`
+export const DateBigWrapper = styled.div`
 	text-align: center;
 	opacity: 1;
 	display: flex;
@@ -24,7 +24,6 @@ const DateBigWrapper = styled.div`
 	width: calc(100% / 7);
 	height: 4em;
 	min-height: 3.1vw;
-
 	box-shadow: none;
 	cursor: pointer;
 	transition: all 0.6 ease;
@@ -85,7 +84,7 @@ const Price = styled.div`
 	}
 `;
 
-class DateBig extends React.PureComponent {
+class DateBig extends React.Component {
 	static propTypes = {
 		dateAsString: PropTypes.string,
 		cutPriceAsString: PropTypes.string,

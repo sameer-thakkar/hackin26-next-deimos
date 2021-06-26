@@ -163,7 +163,7 @@ const fetchApplePayToken = ({ product, booking }) => {
 };
 
 /**
- * @param bookingRequest BookingRequest model that contains all the information regarding the booking
+ * @param bookingRequest BookingRequestDetails model that contains all the information regarding the booking
  * @return Promise a promise that resolves to the stripe token for the paymentCard
  */
 const fetchStripeToken = bookingRequest => {

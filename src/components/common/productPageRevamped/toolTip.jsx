@@ -140,7 +140,6 @@ const CoreToolTip = styled.div`
 		content: '';
 		bottom: -0.6em;
 		left: 56%;
-		display: block;
 		width: 1.2em;
 		height: 1.2em;
 		display: none;
@@ -153,6 +152,7 @@ const CoreToolTip = styled.div`
 const ToolTipText = styled.div`
 	margin: 0;
 	line-height: 1.5em;
+
 	span {
 		font-size: 1.2em !important;
 	}

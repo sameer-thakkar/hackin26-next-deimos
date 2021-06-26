@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { Router, withRouter } from 'next/router';
+import { withRouter } from 'next/router';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import ProductMainCheckout from 'Components/mobile/productMainCheckout';
 import { bookingFlowPush } from 'Utils/bookingFlowUtils';
