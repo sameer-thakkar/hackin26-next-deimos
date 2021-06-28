@@ -149,10 +149,7 @@ const createPricingFromJson = (pricingJson, variantId) => {
 	const hasComboVariants = variants.some(({ tours }) => tours.length > 1);
 	let { tours } = variants.find(({ id }) => id === variantId) || variants[0];
 	if (!hasComboVariants) {
-		tours = variants.map(({ id, tours }) => ({
-			variantId: id,
-			...tours[0],
-		}));
+		tours = variants.map(({ tours }) => tours[0]);
 	}
 	tours = tours.map(tour => {
 		const { userFields: unformattedUserFields, ...otherTourProps } = tour;

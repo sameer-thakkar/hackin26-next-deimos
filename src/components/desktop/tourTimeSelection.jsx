@@ -4,6 +4,7 @@ import { getTour } from 'Utils/pricingUtils';
 import TourTimeSelectionBase from '../common/tourTimeSelection';
 import SeatingChart from '../common/seatingChart';
 import SlotSelection from './slotSelection';
+import Conditional from 'Components/common/conditional';
 
 class TourTimeSelection extends TourTimeSelectionBase {
 	componentWillReceiveProps(nextProps) {
@@ -43,6 +44,7 @@ class TourTimeSelection extends TourTimeSelectionBase {
 		if (highlightedTourId) {
 			highlightedTour = getTour(pricing, highlightedTourId);
 		}
+
 		return (
 			<div className='tour-time-selection-wrapper'>
 				<div className='tour-seat-times-wrapper'>
@@ -59,9 +61,11 @@ class TourTimeSelection extends TourTimeSelectionBase {
 								dynamicallySetHeight={true}
 							/>
 							<div className='tour-name'>
-								{highlightedTour ? (
-									<span>{highlightedTour.get('name')}</span>
-								) : null}
+								<Conditional if={highlightedTour}>
+									<span>
+										{highlightedTour?.get('variantName')}
+									</span>
+								</Conditional>
 							</div>
 						</div>
 					) : null}

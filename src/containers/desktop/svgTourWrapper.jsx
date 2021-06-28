@@ -275,9 +275,11 @@ class SvgTourWrapperElement extends React.Component {
 								onSvgHover={this.onSvgHover}
 							/>
 							<div className='tour-name'>
-								{highlightedTour ? (
-									<span>{highlightedTour.get('name')}</span>
-								) : null}
+								<Conditional if={highlightedTour}>
+									<span>
+										{highlightedTour?.get('variantName')}
+									</span>
+								</Conditional>
 							</div>
 						</div>
 					</Conditional>

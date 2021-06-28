@@ -124,25 +124,23 @@ class TourItem extends React.Component {
 		return null;
 	}
 
-	getPriceInfo() {
-		return (
-			<div className='info-price-wrapper'>
-				<div className='info'>
-					<div className='name m-b-10'>
-						<span className='ff-b-600 fs-16 c-gray'>
-							{this.props.tour.get('name')}
-						</span>
-					</div>
-				</div>
-				<div className='price-wrapper'>
-					<FromPrice
-						tourId={this.props.tourId}
-						inventory={this.props.inventory}
-					/>
+	getPriceInfo = () => (
+		<div className='info-price-wrapper'>
+			<div className='info'>
+				<div className='name m-b-10'>
+					<span className='ff-b-600 fs-16 c-gray'>
+						{this.props.tour?.get('variantName')}
+					</span>
 				</div>
 			</div>
-		);
-	}
+			<div className='price-wrapper'>
+				<FromPrice
+					tourId={this.props.tourId}
+					inventory={this.props.inventory}
+				/>
+			</div>
+		</div>
+	);
 
 	getTourDesc = (info, shouldLineClamp) =>
 		info ? (
@@ -182,8 +180,9 @@ class TourItem extends React.Component {
 
 	render() {
 		const { tour, isAvailable, nextAvailable } = this.props;
-		const { variantInfo, name } = tour;
+		const { variantInfo, variantName: name } = tour;
 		const shouldLineClamp = variantInfo?.length > 100;
+
 		return (
 			<div
 				className={

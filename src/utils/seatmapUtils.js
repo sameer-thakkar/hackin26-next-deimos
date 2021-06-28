@@ -185,7 +185,7 @@ export const getSlotDescription = (booking, pricing) => {
 	return isFixedStart ? `${date},   ${time}` : `${date}`;
 };
 
-export const getTicketDescription = (booking, _pricing) => {
+export const getTicketDescription = booking => {
 	const { seatMapInfo } = booking;
 	let seatsList = '';
 	seatMapInfo

@@ -105,10 +105,11 @@ const BookingFeeSection = ({ breakup, currency, pricing }) => {
 			item => item.get('type') === 'EXTRA_CHARGES',
 		);
 		const tour = getTour(pricing, tourId);
+
 		return {
 			tourId,
 			extraCharges,
-			tourName: tour.get('name'),
+			tourName: tour.get('variantName'),
 		};
 	});
 

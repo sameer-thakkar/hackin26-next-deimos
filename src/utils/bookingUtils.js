@@ -248,8 +248,8 @@ export const getTicketDescription = (booking, pricing) => {
 	const { selectedTourId: tourId } = booking;
 	if (!tourId) return null;
 	const tourCount = pricing.get('tours').size;
-	const { name } = getTour(pricing, tourId);
-	return tourCount > 1 ? name : '';
+	const { variantName } = getTour(pricing, tourId);
+	return tourCount > 1 ? variantName : '';
 };
 
 export const getPeopleDisplayDescription = booking => {

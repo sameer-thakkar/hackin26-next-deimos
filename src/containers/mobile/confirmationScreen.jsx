@@ -451,6 +451,7 @@ class ConfirmationPage extends React.Component {
 				.get('tours')
 				?.some(tour => tourIds.includes(String(tour.get('id')))),
 		);
+
 		return variant?.get('tours').map(tour => {
 			const { id, name } = tour;
 			const selectionState = getTourSelectionState(booking, id);

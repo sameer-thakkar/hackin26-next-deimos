@@ -1183,6 +1183,7 @@ class BookingCardCheckout extends React.Component {
 		const selectionState = getTourSelectionState(booking, tourId);
 		if (!tour || !selectionState) return null;
 		const { name } = tour;
+
 		return (
 			<TourBreakupSection key={tourId}>
 				<TourDetails>

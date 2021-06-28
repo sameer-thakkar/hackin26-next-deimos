@@ -42,7 +42,7 @@ class BottomBarElements extends React.Component {
 		const { booking, show } = this.props;
 		if (show) {
 			const { selectedTourId: tourId } = booking;
-			this.tourName = this.getTourFromTourId(tourId).get('name');
+			this.tourName = this.getTourFromTourId(tourId)?.get('variantName');
 		}
 	}
 
@@ -110,7 +110,7 @@ class BottomBarElements extends React.Component {
 				? moment(selectedDate).format('ddd, MMM D, YYYY')
 				: null;
 		}
-		return this.getTourFromTourId(selectedTourId).get('name');
+		return this.getTourFromTourId(selectedTourId)?.get('variantName');
 	};
 
 	render() {

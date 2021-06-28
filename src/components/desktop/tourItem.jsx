@@ -146,7 +146,7 @@ class TourItem extends React.Component {
 			currency,
 			priceProfileMap,
 		} = this.props;
-		const { variantInfo, name } = tour;
+		const { variantInfo, variantName: name } = tour;
 		const shouldLineClamp = variantInfo?.length > 200;
 		let remaining;
 		let availability;
@@ -159,6 +159,7 @@ class TourItem extends React.Component {
 			nextAvailable,
 			isFlexi,
 		);
+
 		return (
 			<div
 				className={`tour-item-wrapper ${

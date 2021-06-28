@@ -358,7 +358,7 @@ class TourWrapper extends React.Component {
 				isSomeTourUnavailable = true;
 			}
 			if (tour) {
-				const { name } = tour;
+				const { variantName: name } = tour;
 				maxNameLength = Math.max(name.length, maxNameLength);
 			}
 		});

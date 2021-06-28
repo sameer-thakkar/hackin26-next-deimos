@@ -53,7 +53,7 @@ export default class SvgTourSlotComponent extends React.Component {
 			priceProfileMap,
 			currency,
 		} = this.props;
-		const { name } = tour;
+		const { variantName: name } = tour;
 		let remaining;
 		let availability;
 		if (inventory) {
