@@ -14,7 +14,7 @@ import {
 	isDigitalExperienceProductCard as isDigitalExperienceProductCardfromProductUtils,
 	isSafetyDetailsExists,
 } from 'Utils/productUtils';
-import { getCity, getProductCard, getSandboxID } from 'Utils/stateUtils';
+import { getCity, getProductCard } from 'Utils/stateUtils';
 import LazyImage from './lazyImage';
 import WishlistHeart from '../desktop/wishlistHeart';
 import { strings } from 'Constants/strings';
@@ -33,8 +33,6 @@ import withAmp from 'HOC/withAmp';
 import { DESCRIPTORS, PRODUCT_CARD_TYPES } from 'Constants/constants';
 import LSpan from './localizedTags/localizedSpan';
 import fonts from 'Static/typography/fonts';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import PlatformUtils from 'Utils/platformUtils';
 
 export const ProductCard = styled.div`
@@ -132,18 +130,6 @@ const L2Booster = styled.div`
 		height: 1.6em;
 		width: 1.6em;
 	}
-`;
-
-const L2BoosterLegacy = styled(L2Booster)`
-	padding: unset;
-	background: unset;
-	font-family: ${fonts.AVENIR};
-	font-style: normal;
-	font-weight: 500;
-	font-size: 1.2em;
-	line-height: 0.92;
-	align-self: unset;
-	justify-self: unset;
 `;
 
 const ProductTitle = styled.h3`
@@ -281,7 +267,6 @@ class ProductCardComponentElements extends React.Component {
 			amp,
 			cardType,
 			fullWidthCard,
-			experimentVariant,
 			showCityName,
 		} = this.props;
 		const cityName = city && showCityName ? city?.get('displayName') : '';
@@ -311,6 +296,12 @@ class ProductCardComponentElements extends React.Component {
 				productCard,
 				paramLang,
 			});
+		const l2BoosterText = cityName
+			? cityName
+			: truncateWithEllipsis({
+					text: primaryCollectionDisplayName,
+					limit: fullWidthCard ? 40 : 25,
+			  });
 		const isDigitalExperienceProductCard = isDigitalExperienceProductCardfromProductUtils(
 			productCard,
 		);
@@ -324,10 +315,7 @@ class ProductCardComponentElements extends React.Component {
 				descriptors,
 			}) || false;
 		const cashback = getProductCashback(productCard);
-		const isDescriptorsVariant =
-			experimentVariant === VARIANTS.PRODUCT_CARD_WITH_DESCRIPTORS;
-		const hasDescriptors =
-			!!listingPrice && isDescriptorsVariant && hasInstantConfirmation;
+		const hasDescriptors = !!listingPrice && hasInstantConfirmation;
 		const constructStructuralData = averageRating > 0 && reviewCount > 0;
 		return (
 			<ProductCard
@@ -378,28 +366,12 @@ class ProductCardComponentElements extends React.Component {
 						/>
 					</ProductImage>
 					<ProductContent hasDescriptors={hasDescriptors}>
-						<Conditional if={isDescriptorsVariant}>
+						<Conditional if={l2BoosterText}>
 							<L2Booster>
-								<LSpan className='block'>
-									{cityName
-										? cityName
-										: truncateWithEllipsis({
-												text: primaryCollectionDisplayName,
-												limit: fullWidthCard ? 40 : 25,
-										  })}
-								</LSpan>
+								<LSpan className='block'>{l2BoosterText}</LSpan>
 							</L2Booster>
 						</Conditional>
-						<Conditional if={!isDescriptorsVariant}>
-							<L2BoosterLegacy>
-								{cityName
-									? cityName
-									: truncateWithEllipsis({
-											text: primaryCollectionDisplayName,
-											limit: fullWidthCard ? 40 : 25,
-									  })}
-							</L2BoosterLegacy>
-						</Conditional>
+
 
 						<Link prefetch={false} href={productUrl} passHref>
 							<ProductTitle
@@ -416,9 +388,7 @@ class ProductCardComponentElements extends React.Component {
 							</ProductTitle>
 						</Link>
 
-						<Conditional
-							if={hasDescriptors && isDescriptorsVariant}
-						>
+						<Conditional if={hasDescriptors}>
 							<Descriptors>
 								<Conditional if={hasInstantConfirmation}>
 									<Descriptor key={'instant-confirmation'}>
@@ -524,17 +494,11 @@ const mapStateToProps = (state, ownProps) => {
 	const cityCode = productCard.get('cityCode');
 	const city = getCity(state, cityCode);
 	const paramLang = router.query.lang;
-	const experimentVariant = getABTestingVariantBySandboxId(
-		EXPERIMENT_NAMES.PRODUCT_CARD_EXPERIMENT,
-		getSandboxID(state),
-		true,
-	);
 	return {
 		productCard,
 		city,
 		paramLang,
 		cardType: PRODUCT_CARD_TYPES.REGULAR,
-		experimentVariant,
 	};
 };
 

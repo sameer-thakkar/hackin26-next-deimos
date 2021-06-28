@@ -50,7 +50,6 @@ import {
 	isBookingFlowPage,
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 import {
 	checkTimerBannerStrip,
 	getHeightForContainerInPixels,
@@ -107,7 +106,6 @@ import {
 	TIME,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 
 /* Context */
 import AlgoliaSearchContextProvider, {
@@ -197,13 +195,6 @@ class AppElements extends App {
 			store.dispatch(setSandboxID({ hsid }));
 			this.setCustomDimension(state);
 		}
-		const { location } = this.props;
-		const isBookingPage = doesCurrentRouteIncludeString('/book/', location);
-		if (!isBookingPage)
-			getABTestingVariant(
-				EXPERIMENT_NAMES.PRODUCT_CARD_EXPERIMENT,
-				fromJS({ [COOKIE.SANDBOX_ID]: hsid }),
-			);
 		this.setState({ hsidReady: true });
 	}
 
