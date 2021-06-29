@@ -14,7 +14,7 @@ import {
 	isDigitalExperienceProductCard as isDigitalExperienceProductCardfromProductUtils,
 	isSafetyDetailsExists,
 } from 'Utils/productUtils';
-import { getCity, getProductCard, getSandboxID } from 'Utils/stateUtils';
+import { getCity, getProductCard } from 'Utils/stateUtils';
 import LazyImage from '../lazyImage';
 import { strings } from 'Constants/strings';
 import { StarSvg } from 'Assets/svg/feedPage';
@@ -535,17 +535,12 @@ const mapStateToProps = (state, ownProps) => {
 	const cityCode = productCard.get('cityCode');
 	const city = getCity(state, cityCode);
 	const paramLang = router.query.lang;
-	const experimentVariant = getABTestingVariantBySandboxId(
-		EXPERIMENT_NAMES.PRODUCT_CARD_EXPERIMENT,
-		getSandboxID(state),
-		true,
-	);
+
 	return {
 		productCard,
 		city,
 		paramLang,
 		cardType: PRODUCT_CARD_TYPES.REGULAR,
-		experimentVariant,
 	};
 };
 
