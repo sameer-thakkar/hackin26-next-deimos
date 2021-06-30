@@ -1,3 +1,4 @@
+/* eslint-disable  react/display-name */
 /* Node Dependencies */
 import React from 'react';
 import dynamic from 'next/dynamic';
@@ -50,7 +51,6 @@ import { productList } from 'Reducers/productList';
 import { productStore, similarProductStore } from 'Reducers/product';
 import { injectReducers, withReducers } from 'Store/injectReducers';
 
-
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
 const CitiesFeedPageDesktop = dynamic(
@@ -59,8 +59,8 @@ const CitiesFeedPageDesktop = dynamic(
 		loading: () => <PageLoader />,
 	},
 );
-const CitiesFeedPageMobile = dynamic(() =>
-	import('Containers/mobile/citiesFeedPage'),
+const CitiesFeedPageMobile = dynamic(
+	() => import('Containers/mobile/citiesFeedPage'),
 	{
 		loading: () => <PageLoader />,
 	},

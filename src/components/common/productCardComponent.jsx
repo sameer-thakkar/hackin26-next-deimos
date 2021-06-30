@@ -372,7 +372,6 @@ class ProductCardComponentElements extends React.Component {
 							</L2Booster>
 						</Conditional>
 
-
 						<Link prefetch={false} href={productUrl} passHref>
 							<ProductTitle
 								onClick={this.handleClick}

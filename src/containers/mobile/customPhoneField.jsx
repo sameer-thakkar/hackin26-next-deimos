@@ -16,11 +16,9 @@ import {
 	getUserGeoLocation,
 } from 'Utils/stateUtils';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
-import { smoothScroll } from 'Utils/scrollUtils';
 import Conditional from 'Components/common/conditional';
 import { setUserDetails } from 'Actions/booking';
 import { setUserAttributes } from 'Utils/analytics';
-import { getBookingHeaderHeight } from 'Utils/gen';
 
 const ReactTelInput = dynamic(() => import('react-telephone-input'), {
 	ssr: false,
@@ -32,7 +30,6 @@ class CustomPhoneField extends React.Component {
 		label: PropTypes.string.isRequired,
 		onPhoneFieldBlur: PropTypes.func.isRequired,
 		onPhoneFieldChange: PropTypes.func.isRequired,
-		tryAutoScrollToView: PropTypes.func,
 		type: PropTypes.string,
 		booking: PropTypes.object,
 		value: PropTypes.string,
@@ -169,17 +166,6 @@ class CustomPhoneField extends React.Component {
 		} else onPhoneFieldBlur(value);
 	};
 
-	handleScrollToTop = () => {
-		smoothScroll(
-			this.phoneInputComponentRef.current,
-			500,
-			null,
-			window,
-			false,
-			getBookingHeaderHeight() + 10,
-		);
-	};
-
 	isValid = () => {
 		const { value, currentDialCode } = this.state;
 		return checkPhoneNumberValidity({
@@ -221,7 +207,6 @@ class CustomPhoneField extends React.Component {
 			<div
 				className='core-text-input-wrapper'
 				ref={this.phoneInputComponentRef}
-				onClick={this.handleScrollToTop}
 			>
 				{label ? (
 					<div className='core-text-input-label'>{label}</div>

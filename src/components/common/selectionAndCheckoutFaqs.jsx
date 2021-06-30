@@ -25,7 +25,6 @@ const H2 = styled.h2`
 	color: ${colors.GREY['44']};
 	margin: 6rem 0 1rem;
 	${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
-
 	@media (max-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 		margin: 3rem 0 1.5rem;
@@ -38,44 +37,35 @@ const FaqWrapper = styled.div`
 		props.noSeparator ? 'none' : `1px ${colors.GREY.E2} solid`};
 	max-width: 120rem;
 	margin: 0 auto 5em;
-
 	div {
 		max-width: 100em;
 	}
-
 	div[role='button'] {
 		margin: 1em 0;
-
 		div {
 			font-size: 1.8em;
 			font-weight: 500;
 			letter-spacing: 0.0055em;
 			user-select: text;
 		}
-
 		@media (max-width: 768px) {
 			margin: 0;
-
 			div {
 				font-size: 1.6em;
 			}
 		}
 	}
-
 	p {
 		user-select: text;
-
 		button,
 		a {
 			font-size: inherit;
 			color: ${colors.PINK};
 		}
-
 		br {
 			height: 10em;
 		}
 	}
-
 	@media (max-width: 768px) {
 		padding: 0 1em 15vh;
 		margin-bottom: 0;
