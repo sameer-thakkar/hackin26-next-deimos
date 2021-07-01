@@ -17,6 +17,8 @@ const ReviewWrapper = styled.div`
 
 	@media (max-width: 768px) {
 		margin-top: 2.4rem;
+		max-width: 100%;
+		word-break: break-word;
 	}
 `;
 
