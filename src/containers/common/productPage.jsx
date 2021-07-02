@@ -11,10 +11,6 @@ import { changeCity } from 'Actions/city';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
 import { fetchProduct } from 'Thunks/product';
 import { fetchPricing } from 'Thunks/pricing';
-import {
-	fetchReviewsByTgid,
-	FILTER_TYPE as REVIEW_FILTER_TYPE,
-} from 'Thunks/review';
 import { changePage } from 'Actions/page';
 import { CUSTOM_DIMENSIONS_KEYS, PAGE_TYPE } from 'Constants/constants';
 import { getProductPageTitle, getTourCityCode } from 'Utils/productUtils';
@@ -147,11 +143,6 @@ const mapStateToProps = (state, ownProps) => {
 		product: state.getIn(['productStore', 'byId', String(id)]),
 		pricing: state.getIn(['pricingStore', 'byProductId', String(id)]),
 		reviews: getReviewsFromStore(state.getIn(['reviewStore']), id, ''),
-		topReviews: getReviewsFromStore(
-			state.getIn(['reviewStore']),
-			id,
-			REVIEW_FILTER_TYPE.TOP,
-		),
 		user: getUser(state),
 		host: getHost(state),
 		hsid: getSandboxID(state),
@@ -169,15 +160,6 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	onMountDispatch(id, lang) {
 		dispatch(changePage(PAGE_TYPE.EXPERIENCE));
 		dispatch(fetchProduct({ id, lang }));
-		// TODO: Implement pagination in mobile and get rid of limit.
-		// TODO: Implement async fetch of reviews in mobile and get rid of this call itself.
-		dispatch(fetchReviewsByTgid({ tgId: id, limit: 1000 }));
-		dispatch(
-			fetchReviewsByTgid({
-				tgId: id,
-				filterType: REVIEW_FILTER_TYPE.TOP,
-			}),
-		);
 		dispatch(fetchPricing({ productId: id, lang: ownProps.lang }));
 		dispatch(fetchSimilarProducts({ id, lang: ownProps.lang }));
 	},

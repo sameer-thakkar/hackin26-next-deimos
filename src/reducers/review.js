@@ -21,7 +21,7 @@ export const reviewStore = (state = initialState, action) => {
 		}
 
 		case reviewActions.RECEIVE_REVIEWS_BY_TGID: {
-			const { reviews, tgId, filterType } = action;
+			const { reviews, tgId, filterType = '' } = action;
 			const { items } = reviews;
 			const reviewObj = List(items.map(item => new Review(fromJS(item))));
 			return setReviewsToStore(

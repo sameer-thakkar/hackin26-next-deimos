@@ -8,7 +8,6 @@ import { fromJS } from 'immutable';
 import ProductPageBase, {
 	connectProductPage,
 } from 'Containers/common/productPage';
-import embedStructuredData from 'Components/common/embedStructuredData';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
@@ -45,10 +44,7 @@ import { resetBookingStore } from 'Actions/booking';
 import { fetchProduct } from 'Thunks/product';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
 import { fetchSlots } from 'Thunks/slots';
-import {
-	fetchReviewsByTgid,
-	FILTER_TYPE as REVIEW_FILTER_TYPE,
-} from 'Thunks/review';
+import { fetchReviewsByTgid } from 'Thunks/review';
 import { fetchCities } from 'Thunks/city';
 import { changeCity } from 'Actions/city';
 import { productStore, similarProductStore } from 'Reducers/product';
@@ -66,8 +62,8 @@ import {
 } from 'Constants/constants';
 
 /* Components/Containers */
+import embedStructuredData from 'Components/common/embedStructuredData';
 import PageLoader from 'Components/common/pageLoader';
-
 const ProductPageDesktopRevamped = dynamic(
 	() => import('Containers/desktop/revamp/productPageRevamped'),
 	{
@@ -197,14 +193,9 @@ ProductPageElements.getInitialProps = async ctx => {
 	await store.dispatch(fetchProduct({ id, lang, req }));
 	await store.dispatch(fetchSimilarProducts({ id, lang, req }));
 	await store.dispatch(fetchSlots({ id, forDays: 10 }));
-	await store.dispatch(fetchReviewsByTgid({ tgId: id, limit: 10 }));
-	await store.dispatch(
-		fetchReviewsByTgid({
-			tgId: id,
-			filterType: REVIEW_FILTER_TYPE.TOP,
-		}),
-	);
-
+	if (!PlatformUtils.isDesktop()) {
+		await store.dispatch(fetchReviewsByTgid({ tgId: id, limit: 10000 }));
+	}
 	const { urlSlugs, canonicalUrl } = getProduct(store.getState(), id);
 	// In case of multiple nested url and english lang. Lang will be coming wrong.
 	const correctLangUrl =

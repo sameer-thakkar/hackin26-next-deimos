@@ -157,12 +157,11 @@ class ProductPageElements extends ProductPageBase {
 		const {
 			location,
 			product,
-			topReviews,
 			router,
 			onOpenSafetyDetailsModal,
 		} = this.props;
-		if (product && topReviews) {
-			this.preCalculate(this.props);
+		if (product) {
+			this.preCalculate();
 		}
 		const {
 			query: { safeModalActive },
@@ -178,18 +177,19 @@ class ProductPageElements extends ProductPageBase {
 	}
 
 	componentDidUpdate(prevProps, prevState) {
-		const { product, topReviews } = this.props;
+		const { product } = this.props;
 		super.componentDidUpdate(prevProps, prevState);
-		if (product && topReviews) {
-			this.preCalculate(this.props);
+		if (product) {
+			this.preCalculate();
 		}
 	}
 
-	preCalculate = props => {
-		this.address = getAddressAsString(props.product);
+	preCalculate = () => {
+		const { product } = this.props;
+		this.address = getAddressAsString(product);
 		this.userReviews = getReviewsWithImageUrls(
-			props.product.get('id'),
-			props.topReviews,
+			product.get('id'),
+			product.get('topReviews'),
 		);
 	};
 
@@ -339,7 +339,6 @@ class ProductPageElements extends ProductPageBase {
 	render() {
 		const {
 			product,
-			topReviews,
 			currentCity,
 			similarProductIds,
 			query,
@@ -349,7 +348,7 @@ class ProductPageElements extends ProductPageBase {
 			selectVariantId,
 			variantId,
 		} = this.props;
-		if (!product || !topReviews || !currentCity) {
+		if (!product || !currentCity) {
 			return <PageLoader />;
 		}
 		const {
@@ -368,7 +367,7 @@ class ProductPageElements extends ProductPageBase {
 			reviewsDetails,
 			name,
 			variants,
-			currency,
+			topReviews,
 			hasFreeCancellation,
 			allTags,
 			imageUploads = new List(),
@@ -568,7 +567,7 @@ class ProductPageElements extends ProductPageBase {
 											params={query}
 											userReviews={this.userReviews}
 											averageRating={averageRating}
-											showCount={3}
+											showCount={5}
 											collapsed={true}
 											totalReviews={reviewsCount}
 										/>

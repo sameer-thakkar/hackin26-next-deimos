@@ -16,9 +16,7 @@ export const getReviewsWithImageUrls = (tgId, reviews) => {
 				'reviewerImageUrl',
 				`https://cdn-s3-open.headout.com/reviews/${n}.jpg`,
 			);
-		})
-		.sortBy(r => r.get('reviewTime'))
-		.reverse();
+		});
 };
 
 export const getReviewsCount = reviews => {

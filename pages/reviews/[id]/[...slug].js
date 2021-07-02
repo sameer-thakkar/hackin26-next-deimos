@@ -1,12 +1,15 @@
 import React from 'react';
-import { strings } from 'Constants/strings';
+
 /* Components/Containers */
 import ReviewsPageDesktopRevamped from 'Containers/desktop/revamp/reviewsPageRevamped';
 import ReviewsPageMobileRevamped from 'Containers/mobile/revamp/reviewsPageRevamped';
 import { serverFunctions } from 'Containers/common/reviewsPage';
 import { renderError } from 'Server/errors';
+
 /* Constants */
 import { PAGE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -16,6 +19,7 @@ import {
 } from 'Utils/urlUtils';
 import { log } from 'Utils/logUtils';
 import { redirectTo } from 'Utils/redirectUtils';
+
 /* Redux Store/Thunks */
 import { changeCity } from 'Actions/city';
 import { fetchCities } from 'Thunks/city';
@@ -100,7 +104,7 @@ ReviewsPageElements.getInitialProps = async ({
 		});
 	}
 
-	await store.dispatch(changePage(PAGE_TYPE.REVIEWS));
+	await store.dispatch(changePage(PAGE_TYPE.REVIEW));
 	await store.dispatch(fetchProduct({ id, lang }));
 	await store.dispatch(fetchReviewsByTgid({ tgId: id, limit: 1000 }));
 	await store.dispatch(fetchCities());

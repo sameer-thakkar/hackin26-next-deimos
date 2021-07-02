@@ -57,7 +57,7 @@ class ReviewSection extends React.PureComponent {
 	};
 
 	state = {
-		showCount: this.props.collapsed ? 3 : 10,
+		showCount: this.props.collapsed ? 5 : 10,
 		paginationStep: 20,
 	};
 
@@ -72,7 +72,7 @@ class ReviewSection extends React.PureComponent {
 		this.setState({ showCount: count });
 	};
 
-	getProcessedReviews = (showCount = 3) =>
+	getProcessedReviews = (showCount = 5) =>
 		this.props.userReviews.slice(0, showCount);
 
 	getShowAllReviewsCount = () =>
