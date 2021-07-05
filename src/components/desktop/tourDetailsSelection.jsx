@@ -42,6 +42,7 @@ import { formatTime, getDayName } from 'Utils/dateUtils';
 import { trackEvent } from 'Utils/analytics';
 import { notify } from 'Components/common/notify';
 import CustomTourFields from 'Components/desktop/customTourFields';
+import { getPrefixedTourName } from 'Utils/tourUtils';
 
 const TourDetailsWrapper = styled.div`
 	max-width: 120rem;
@@ -97,7 +98,7 @@ const EditSection = styled.div`
 const StepNumber = styled.div`
 	border-radius: 50%;
 	border: 1px solid ${colors.GREY['88']};
-	margin-right: 1rem;
+	margin-right: 0.8rem;
 	height: 3.6rem;
 	width: 3.6rem;
 	color: ${colors.GREY['88']};
@@ -168,7 +169,7 @@ const TourDetailsSelection = ({
 		tourMap,
 	} = pricing;
 	const tour = tourMap?.getIn([String(tourId), 0]);
-	const { name, userFields } = tour;
+	const { userFields } = tour;
 	const isSingleDate = sortedInventoryDatesByTour.get(tourId)?.length === 1;
 	const isSingleTime = doesTourHaveSingleTimeSlot(
 		inventoryMapByTourDate,
@@ -308,7 +309,9 @@ const TourDetailsSelection = ({
 				<TabLeftSection>
 					<StepNumber>{index + 1}</StepNumber>
 					<TourName>
-						<LSpan className='tour-name-text'>{name}</LSpan>
+						<LSpan className='tour-name-text'>
+							{getPrefixedTourName(tour)}
+						</LSpan>
 					</TourName>
 				</TabLeftSection>
 				<TabRightSection>

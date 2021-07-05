@@ -6,7 +6,6 @@ import Conditional from 'Components/common/conditional';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
 import {
 	COMBO_SUBSTEP,
 	FLEXIBLE_START_TIME,
@@ -15,6 +14,7 @@ import {
 import { getTourSelectionState } from 'Utils/bookingUtils';
 import { formatTime, getDayName } from 'Utils/dateUtils';
 import { getFontDetailsByLabel } from '@headout/aer';
+import { getPrefixedTourName } from 'Utils/tourUtils';
 
 const TourSelectionsWrapper = styled.div`
 	width: 100%;
@@ -44,7 +44,7 @@ const StepNumber = styled.div`
 	grid-area: step;
 	border-radius: 50%;
 	border: 1px solid ${colors.GREY['88']};
-	margin-right: 1rem;
+	margin-right: 0.8rem;
 	height: 2.8rem;
 	width: 2.8rem;
 	display: flex;
@@ -98,7 +98,6 @@ const TourSelectionSummary = ({
 
 	const tourSteps = tourIds.map((tourId, index) => {
 		const tour = tourMap?.getIn([String(tourId), 0]);
-		const { name } = tour;
 
 		const getTourSelections = () => {
 			let tourSelectionText = '';
@@ -136,7 +135,9 @@ const TourSelectionSummary = ({
 			>
 				<StepNumber>{index + 1}</StepNumber>
 				<TourName>
-					<LSpan className='tour-name-text'>{name}</LSpan>
+					<LSpan className='tour-name-text'>
+						{getPrefixedTourName(tour)}
+					</LSpan>
 				</TourName>
 				<TourSelections>
 					<span className='tour-selection-text'>

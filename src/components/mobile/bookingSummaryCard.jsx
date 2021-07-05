@@ -100,6 +100,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import Rating from 'Components/common/rating';
 import { CashWings } from 'Assets/commonSvgs';
 import PlatformUtils from 'Utils/platformUtils';
+import { getPrefixedTourName } from 'Utils/tourUtils';
 
 const TourBreakupSection = styled.div`
 	display: flex;
@@ -127,7 +128,7 @@ const TourNumber = styled.div`
 	grid-area: tour-number;
 	border-radius: 50%;
 	border: 1px solid ${colors.GREY['88']};
-	margin-right: 1rem;
+	margin-right: 0.8rem;
 	height: 2.4rem;
 	width: 2.4rem;
 	display: flex;
@@ -142,6 +143,7 @@ const TourNumber = styled.div`
 
 const TourName = styled.div`
 	grid-area: tour-name;
+	margin-right: 0.8rem;
 
 	.tour-name-text {
 		color: ${colors.GREY['44']};
@@ -728,7 +730,6 @@ class BookingSummaryCardElements extends React.PureComponent {
 		const tour = getTour(pricing, tourId);
 		const selectionState = getTourSelectionState(booking, tourId);
 		if (!tour || !selectionState) return null;
-		const { name } = tour;
 
 		return (
 			<TourBreakupSection key={tourId}>
@@ -740,7 +741,9 @@ class BookingSummaryCardElements extends React.PureComponent {
 							</span>
 						</TourNumber>
 						<TourName>
-							<LSpan className='tour-name-text'>{name}</LSpan>
+							<LSpan className='tour-name-text'>
+								{getPrefixedTourName(tour)}
+							</LSpan>
 						</TourName>
 						<EditButton onClick={() => this.editSelection(tourId)}>
 							<div className='edit-text'>{strings.CMN_EDIT}</div>

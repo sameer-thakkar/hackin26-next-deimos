@@ -131,6 +131,7 @@ import { withReducers } from 'Store/injectReducers';
 import { read, write } from 'Utils/localStoreUtils';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import { getPrefixedTourName } from 'Utils/tourUtils';
 
 const TourSegment = styled.div`
 	padding: 1.6rem 0;
@@ -453,7 +454,7 @@ class ConfirmationPage extends React.Component {
 		);
 
 		return variant?.get('tours').map(tour => {
-			const { id, name } = tour;
+			const { id } = tour;
 			const selectionState = getTourSelectionState(booking, id);
 
 			if (!selectionState) return null;
@@ -467,7 +468,7 @@ class ConfirmationPage extends React.Component {
 
 			return (
 				<TourSegment key={id}>
-					<TourName>{name}</TourName>
+					<TourName>{getPrefixedTourName(tour)}</TourName>
 					<TourSlotDetails>
 						{this.getTourSlotDetails(selectionState)}
 					</TourSlotDetails>

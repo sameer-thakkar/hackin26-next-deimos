@@ -38,6 +38,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import { formatTime, getDayName } from 'Utils/dateUtils';
 import { FIELD_NAME, FLEXIBLE_START_TIME } from 'Constants/constants';
 import { handleViewTickets } from 'Utils/confirmationScreen';
+import { getPrefixedTourName } from 'Utils/tourUtils';
 
 const DesktopVoucherWrapper = styled.div`
 	.voucher-wrapper {
@@ -598,7 +599,7 @@ const VoucherConfirmation = ({
 		);
 
 		return variant?.get('tours').map(tour => {
-			const { id, name } = tour;
+			const { id } = tour;
 			const selectionState = getTourSelectionState(booking, id);
 
 			if (!selectionState) return null;
@@ -612,7 +613,7 @@ const VoucherConfirmation = ({
 
 			return (
 				<TourSegment key={id}>
-					<TourName>{name}</TourName>
+					<TourName>{getPrefixedTourName(tour)}</TourName>
 					<TourSlotDetails>
 						{getTourSlotDetails(selectionState)}
 					</TourSlotDetails>

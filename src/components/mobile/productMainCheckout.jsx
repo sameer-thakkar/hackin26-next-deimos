@@ -374,6 +374,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			selectedTourId,
 			pricing,
 		);
+
 		return (
 			<div
 				className={`product-page-wrapper ${

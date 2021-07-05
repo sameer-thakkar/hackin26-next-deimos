@@ -71,7 +71,7 @@ import {
 	getPricesWithSelections as getPricesWithSelectionsfromSeatmapUtils,
 	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
 } from 'Utils/seatmapUtils';
-import { formatPrice, truncateWithEllipsis } from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import {
@@ -90,7 +90,6 @@ import {
 	TickSvg,
 } from 'Assets/svg/desktop/checkoutPage';
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
 import { getAvailableInventory, getTour } from 'Utils/pricingUtils';
 import { formatTime, getDayName } from 'Utils/dateUtils';
 import { getQueryObjectFromUrl } from 'Utils/urlUtils';
@@ -110,6 +109,7 @@ import {
 } from 'Utils/stateUtils';
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
+import { getPrefixedTourName } from 'Utils/tourUtils';
 
 const ComboBreakupSectionWrapper = styled.div`
 	margin-left: -20px;
@@ -1181,8 +1181,8 @@ class BookingCardCheckout extends React.Component {
 		const { pricing, booking } = this.props;
 		const tour = getTour(pricing, tourId);
 		const selectionState = getTourSelectionState(booking, tourId);
+
 		if (!tour || !selectionState) return null;
-		const { name } = tour;
 
 		return (
 			<TourBreakupSection key={tourId}>
@@ -1195,10 +1195,7 @@ class BookingCardCheckout extends React.Component {
 						</TourNumber>
 						<TourName>
 							<LSpan className='tour-name-text'>
-								{truncateWithEllipsis({
-									text: name,
-									limit: 28,
-								})}
+								{getPrefixedTourName(tour)}
 							</LSpan>
 						</TourName>
 						<EditButton onClick={() => this.editSelection(tourId)}>

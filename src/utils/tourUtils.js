@@ -129,3 +129,11 @@ export const getVariantList = (pricing, selectedDate, selectedTime) => {
 	}
 	return availableVariants.concat(unavailableVariants);
 };
+
+export const getPrefixedTourName = tour => {
+	if (!tour) return '';
+
+	const { name, parentProductName } = tour;
+
+	return parentProductName ? `${parentProductName}: ${name}` : name;
+};
