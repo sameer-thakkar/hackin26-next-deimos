@@ -193,9 +193,9 @@ ProductPageElements.getInitialProps = async ctx => {
 	await store.dispatch(fetchProduct({ id, lang, req }));
 	await store.dispatch(fetchSimilarProducts({ id, lang, req }));
 	await store.dispatch(fetchSlots({ id, forDays: 10 }));
-	if (!PlatformUtils.isDesktop()) {
-		await store.dispatch(fetchReviewsByTgid({ tgId: id, limit: 10000 }));
-	}
+
+	await store.dispatch(fetchReviewsByTgid({ tgId: id, limit: 500 }));
+
 	const { urlSlugs, canonicalUrl } = getProduct(store.getState(), id);
 	// In case of multiple nested url and english lang. Lang will be coming wrong.
 	const correctLangUrl =
