@@ -551,7 +551,7 @@ export const ES = {
 		TITLE: {
 			FACEBOOK: 'Continuar con Facebook',
 			GOOGLE: 'Continuar con Google',
-			EMAIL: 'Continuar con Email',
+			EMAIL: 'Continúa con tu correo electrónico',
 		},
 		DESCRIPTION:
 			'Introduce a tu cuenta para ver el estado de tu reserva, tu lista de favoritos y tus Créditos Headout',
@@ -1101,9 +1101,9 @@ export const ES = {
 			'Puedes cancelar gratis hasta las {0} del {1} de {2} de {3}',
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Bienvenido',
+		TITLE: 'Bienvenido(a) 👋',
 		SUBTITLE:
-			'Por favor inicia sesión para conocer nuestras promociones, obtener créditos y aprovechar nuestras ofertas exclusivas',
+			'Inicia sesión para obtener cashback en forma de créditos, ofertas exclusivas y descuentos únicos',
 		CONTINUE_BROWSING: 'Continuar navegando',
 	},
 	EMAIL_LOGIN: {
@@ -1111,7 +1111,7 @@ export const ES = {
 		INPUT_ERROR: 'Por favor, introduce un correo electrónico válido',
 		INVALID: 'Correo electrónico inválido',
 		FIELD_DESC:
-			'Te enviaremos un enlace a tu correo electrónico que te dará acceso inmediato',
+			'Te enviaremos un enlace a tu correo electrónico para que te conectes al instante',
 		SEND_LINK: 'Enviar enlace',
 		CHECK: 'Por favor, revisa tu correo',
 		EMAIL_SENT: 'Correo electrónico enviado',

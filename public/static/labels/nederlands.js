@@ -565,7 +565,7 @@ export const NL = {
 		TITLE: {
 			FACEBOOK: 'Ga verder met Facebook',
 			GOOGLE: 'Ga verder met Google',
-			EMAIL: 'Ga verder met Email',
+			EMAIL: 'Ga door met je email',
 		},
 		DESCRIPTION:
 			'Krijg toegang tot de bestelstatus, verlanglijstjes en nog veel meer extra cashbacks',
@@ -1109,17 +1109,16 @@ export const NL = {
 			'Je kunt gratis annuleren tot {0} op {1} {2} {3}',
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Welkom',
+		TITLE: 'Welkom 👋',
 		SUBTITLE:
-			'Log in om deals te zien, credits te krijgen en gebruik te maken van exclusieve aanbiedingen',
+			'Meld je aan om cashbacks te ontvangen, zoals credits, speciale aanbiedingen en exclusieve deals',
 		CONTINUE_BROWSING: 'Browse verder',
 	},
 	EMAIL_LOGIN: {
 		PLACEHOLDER: 'Emailadres',
 		INPUT_ERROR: 'Voer een geldig emailadres in',
 		INVALID: 'Ongeldig emailadres',
-		FIELD_DESC:
-			'We sturen een link naar je e-mailadres waarmee je je onmiddellijk kunt aanmelden',
+		FIELD_DESC: 'We sturen je een link per mail die je direct aanmeldt',
 		SEND_LINK: 'Verstuur Link',
 		CHECK: 'Check je email!',
 		EMAIL_SENT: 'Email Verstuurd',

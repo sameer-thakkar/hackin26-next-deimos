@@ -1079,9 +1079,9 @@ export const PT = {
 			'Cancele gratuitamente até as {0} do dia {1} de {2} de {3}',
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Bem-vindo',
+		TITLE: 'Bem-vindo(a) 👋',
 		SUBTITLE:
-			'Faça login para ver os melhores preços, ganhar créditos e conferir ofertas exclusivas',
+			'Faça login para obter Cashback em créditos, ofertas únicas e descontos exclusivos',
 		CONTINUE_BROWSING: 'Continue navegando',
 	},
 	EMAIL_LOGIN: {

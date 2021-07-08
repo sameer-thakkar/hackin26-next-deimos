@@ -1093,9 +1093,9 @@ export const DE = {
 			'Kostenlose Stornierung bis um {0} Uhr am {1}. {2} {3}',
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Willkommen,',
+		TITLE: 'Willkommen 👋',
 		SUBTITLE:
-			'Melden Sie sich an, um Erlebnisse zu entdecken, Credits zu erhalten und exklusive Angebote zu nutzen.',
+			'Melden Sie sich an, um Cashback als Guthaben, Insider-Angebote und exklusive Deals zu erhalten.',
 		CONTINUE_BROWSING: 'Weitersuchen',
 	},
 	EMAIL_LOGIN: {

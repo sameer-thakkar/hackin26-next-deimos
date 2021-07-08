@@ -562,7 +562,7 @@ export const FR = {
 		TITLE: {
 			FACEBOOK: 'Continuer avec Facebook',
 			GOOGLE: 'Continuer avec Google',
-			EMAIL: 'Continuer avec votre e-mail',
+			EMAIL: 'Connectez-vous via e-mail',
 		},
 		DESCRIPTION:
 			'Vérifiez le statut de vos commandes et accédez à vos listes de souhaits et à de nombreuses autres réductions supplémentaires.',
@@ -1110,9 +1110,9 @@ export const FR = {
 			"Vous pouvez annuler gratuitement jusqu'à {0} le {1} {2} {3}",
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Bienvenue',
+		TITLE: 'Bienvenue 👋',
 		SUBTITLE:
-			"Connectez-vous pour voir les offres, obtenir des crédits et profiter d'offres exclusives.",
+			'Connectez-vous pour obtenir du cashback sous forme de crédits, des offres exclusives et des réductions spéciales.',
 		CONTINUE_BROWSING: 'Continuer à parcourir',
 	},
 	EMAIL_LOGIN: {
@@ -1120,7 +1120,7 @@ export const FR = {
 		INPUT_ERROR: 'Veuillez entrer une adresse e-mail valide',
 		INVALID: 'Adresse e-mail invalide',
 		FIELD_DESC:
-			'Nous vous enverrons un lien sur votre adresse e-mail qui vous permettra de vous connecter immédiatement.',
+			'Nous vous enverrons un lien par e-mail qui vous permettra de vous connecter immédiatement',
 		SEND_LINK: 'Envoyer le lien',
 		CHECK: 'Vérifiez vos e-mails !',
 		EMAIL_SENT: 'E-mail envoyé',

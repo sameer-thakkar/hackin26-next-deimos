@@ -534,7 +534,7 @@ export const IT = {
 		TITLE: {
 			FACEBOOK: 'Continua con Facebook',
 			GOOGLE: 'Continua con Google',
-			EMAIL: 'Continua con E-mail',
+			EMAIL: 'Accedi con la tua e-mail',
 		},
 		DESCRIPTION:
 			'Accedi allo status del tuo ordine, alla lista dei desideri & ottieni altri Cashback aggiuntivi',
@@ -1109,9 +1109,9 @@ export const IT = {
 			'Puoi cancellare gratuitamente fino alle {0} del {1} {2} {3}',
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Ciao',
+		TITLE: 'Benvenuto(a) 👋',
 		SUBTITLE:
-			'Accedi al tuo account per vedere le offerte, ottenere crediti e prenotare esperienze esclusive',
+			'Accedi per approfittare di crediti Cashback, offerte esclusive e sconti speciali.',
 		CONTINUE_BROWSING: 'Continua la navigazione',
 	},
 	EMAIL_LOGIN: {
@@ -1119,7 +1119,7 @@ export const IT = {
 		INPUT_ERROR: 'Inserisci un indirizzo e-mail valido',
 		INVALID: 'Indirizzo e-mail non valido',
 		FIELD_DESC:
-			'Invieremo alla tua e-mail un link che ti permetterà di accedere immediatamente al tuo account',
+			'Ti invieremo un link via e-mail che ti permetterà di accedere immediatamente.',
 		SEND_LINK: 'Invia il link',
 		CHECK: 'Controlla la tua e-mail!',
 		EMAIL_SENT: 'E-mail inviata',

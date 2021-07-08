@@ -616,7 +616,7 @@ export const EN = {
 		TITLE: {
 			FACEBOOK: 'Continue with Facebook',
 			GOOGLE: 'Continue with Google',
-			EMAIL: 'Continue with Email',
+			EMAIL: 'Continue with email',
 		},
 		DESCRIPTION:
 			'Get access to order-status, wishlists & many more additional cashbacks',
@@ -1158,8 +1158,9 @@ export const EN = {
 			'You can cancel for free until {0} on {1} {2} {3}',
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Welcome',
-		SUBTITLE: 'Sign in to see deals, get credits & avail exclusive offers',
+		TITLE: 'Welcome 👋',
+		SUBTITLE:
+			'Sign in to get cashback as credits, insider-only offers and exclusive deals',
 		CONTINUE_BROWSING: 'Continue browsing',
 	},
 	EMAIL_LOGIN: {
@@ -1167,7 +1168,7 @@ export const EN = {
 		INPUT_ERROR: 'Please enter a valid email address',
 		INVALID: 'Invalid email address',
 		FIELD_DESC:
-			'We’ll send you a link to your email that will instantly sign you in',
+			'We’ll send a link to your email that will instantly sign you in',
 		SEND_LINK: 'Send Link',
 		CHECK: 'Check your email!',
 		EMAIL_SENT: 'Email Sent',
