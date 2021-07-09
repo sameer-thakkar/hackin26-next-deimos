@@ -197,7 +197,25 @@ class AppElements extends App {
 		}
 		this.setState({ hsidReady: true });
 	}
-
+	componentMountedRouteStartHandler = () => {
+		Router.events.off(
+			'routeChangeStart',
+			this.componentMountedRouteStartHandler,
+		);
+		window.scrollTo({
+			top: 0,
+			left: 0,
+			behavior: 'smooth',
+		});
+		this.setState({ pageLoaded: false });
+	};
+	componentMountedRouteStopHandler = () => {
+		Router.events.off(
+			'routeChangeComplete',
+			this.componentMountedRouteStopHandler,
+		);
+		this.setState({ pageLoaded: true });
+	};
 	componentDidMount() {
 		const { store, lang } = this.props;
 		store.dispatch(fetchUserGeoLocation());
@@ -208,16 +226,13 @@ class AppElements extends App {
 			this.onHSIDReady({ hsid: cookieHSID });
 		}
 		this.setState({ pageLoaded: true });
-		Router.events.on('routeChangeStart', () => {
-			window.scrollTo({
-				top: 0,
-				left: 0,
-				behavior: 'smooth',
-			});
-			this.setState({ pageLoaded: false });
-		});
-		Router.events.on('routeChangeComplete', () =>
-			this.setState({ pageLoaded: true }),
+		Router.events.on(
+			'routeChangeStart',
+			this.componentMountedRouteStartHandler,
+		);
+		Router.events.on(
+			'routeChangeComplete',
+			this.componentMountedRouteStopHandler,
 		);
 		saveAffiliateParamsToCookies();
 		removeMultiplePageQueries([
@@ -275,30 +290,45 @@ class AppElements extends App {
 			validatorFn: validateMessage,
 		}).then(onMessageRecieved, onMessageTimeout);
 	}
-
+	componentUpdatedRouteStopHandler = () => {
+		Router.events.off(
+			'routeChangeComplete',
+			this.componentUpdatedRouteStopHandler,
+		);
+		this.setState({
+			pageLoaded: true,
+			searchBarDropdownStatus: SEARCH_LOCATION.NONE,
+		});
+	};
+	componentUpdatedRouterStartHandler = () => {
+		Router.events.off(
+			'routeChangeStart',
+			this.componentUpdatedRouterStartHandler,
+		);
+		window.scrollTo({
+			top: 0,
+			left: 0,
+			behavior: 'smooth',
+		});
+		this.setState({
+			pageLoaded: false,
+			searchBarDropdownStatus: SEARCH_LOCATION.NONE,
+		});
+	};
 	componentDidUpdate() {
 		const { lang } = this.props;
 		const cookies = Cookies.get();
-		Router.events.on('routeChangeStart', () => {
-			window.scrollTo({
-				top: 0,
-				left: 0,
-				behavior: 'smooth',
-			});
-			this.setState({
-				pageLoaded: false,
-				searchBarDropdownStatus: SEARCH_LOCATION.NONE,
-			});
-		});
+		Router.events.on(
+			'routeChangeStart',
+			this.componentUpdatedRouterStartHandler,
+		);
 		initGlobalLocale({
 			lang,
 			cookies,
 		});
-		Router.events.on('routeChangeComplete', () =>
-			this.setState({
-				pageLoaded: true,
-				searchBarDropdownStatus: SEARCH_LOCATION.NONE,
-			}),
+		Router.events.on(
+			'routeChangeComplete',
+			this.componentUpdatedRouteStopHandler,
 		);
 		this.setCustomDimension();
 	}
