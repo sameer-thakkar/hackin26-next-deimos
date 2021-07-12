@@ -14,7 +14,6 @@
 		margin: auto;
 		padding: @vertical-spacing 1.75em @mobile-sticky-footer-height +
 			@vertical-padding;
-		font-family: @font-family-bold;
 
 		.content {
 			margin-top: 0;
@@ -22,9 +21,12 @@
 		}
 
 		.footer-heading {
+			font-family: 'halyard-text', sans-serif;
+			margin-bottom: 1.6em;
+
 			span {
-				font-size: 1.5em;
-				font-weight: 600;
+				font-size: 1.6em;
+				font-weight: 500;
 			}
 		}
 
@@ -64,7 +66,12 @@
 
 				.address-block {
 					margin-bottom: 1em;
-					font-size: 1.1em;
+					font-size: 1.2em;
+					margin-bottom: 0.8em;
+					font-family: 'halyard-text';
+					font-weight: 300;
+					line-height: 1.67;
+					color: #666666;
 				}
 
 				:last-child {
@@ -87,7 +94,10 @@
 				}
 
 				span {
-					font-size: 1.3em;
+					font-size: 1.4em;
+					font-family: 'halyard-text', sans-serif;
+					font-weight: 300;
+					line-height: 1.43;
 				}
 			}
 
@@ -101,18 +111,25 @@
 			}
 		}
 
-		.cities {
-			grid-area: cities;
+		.cities,
+		.about-us,
+		.partner {
 			margin-bottom: @vertical-spacing;
 
-			div {
-				line-height: 3.5em;
-
-				a {
-					font-size: 1.5em;
-				}
+			a {
+				font-family: 'halyard-text', sans-serif;
+				font-weight: 300;
+				font-size: 1.5em;
+				line-height: 1.33;
+				font-feature-settings: 'ss04' on;
+				color: #666666;
+				margin-bottom: 1.2rem;
+				display: block;
 			}
+		}
 
+		.cities {
+			grid-area: cities;
 			.show-more-cities {
 				span {
 					cursor: pointer;
@@ -122,44 +139,33 @@
 
 		.about-us {
 			grid-area: about-us;
-			margin-bottom: @vertical-spacing;
-
-			div {
-				line-height: 3.5em;
-
-				a {
-					font-size: 1.5em;
-				}
-			}
 		}
 
 		.partner {
 			grid-area: partner;
-			padding-bottom: @vertical-padding;
-
-			div {
-				line-height: 3.5em;
-
-				a {
-					font-size: 1.5em;
-				}
-			}
 		}
 
 		.footer-bottom {
 			grid-area: social-media;
-			display: grid;
-			grid-auto-flow: column;
+			display: flex;
+			flex-direction: column-reverse;
+			row-gap: 2em;
 			padding: 1rem 0 3rem;
 
 			.footer-bottom-links {
 				display: flex;
-				justify-content: flex-end;
-				column-gap: 1em;
-			}
+				flex-wrap: wrap;
 
-			.social-media-links {
-				grid-column: 1;
+				a,
+				div {
+					font-family: 'halyard-text', sans-serif;
+					font-weight: 300;
+					font-size: 1.2em;
+					line-height: 1.33;
+					color: #444444;
+					margin-right: 1em;
+					margin-bottom: 1em;
+				}
 			}
 		}
 

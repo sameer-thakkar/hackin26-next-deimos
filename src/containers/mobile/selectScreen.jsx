@@ -9,14 +9,10 @@ import {
 	getAnalyticsFlowType,
 	getBookingFlowRoute,
 	getBookingFlowUrl,
-	getConfirmationType,
-	getExperiencePolicyInfo,
-	getOperationalHours,
 	isSingleDateProduct as isSingleDateProductFromBookingFlowUtils,
 	isSingleTourProduct,
 	isUnavailableProduct,
 } from 'Utils/bookingFlowUtils';
-import { formatTime } from 'Utils/dateUtils';
 import {
 	setBookingTime,
 	setBookingTourId,
@@ -43,7 +39,6 @@ import ValidityStrip from 'Components/common/validityStrip';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import colors from 'Static/typography/colors';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
-import SelectionAndCheckoutFaqs from 'Components/common/selectionAndCheckoutFaqs';
 import JumpToSectionLink from 'Components/common/jumpToSectionLink';
 import { selectPageEvents } from 'Utils/bookingUtils';
 
@@ -247,14 +242,7 @@ class SelectScreen extends React.Component {
 		const { booking, id, children, pricing, product } = this.props;
 		if (!pricing) return <PageLoader />;
 
-		const { cancellation, validity } = product;
-		const confirmationType = getConfirmationType(id, product);
-
-		const {
-			isStrictBookingPolicy,
-			amendableUntil,
-		} = getExperiencePolicyInfo(pricing, booking, product);
-		const operationalHours = getOperationalHours(pricing, booking);
+		const { validity } = product;
 
 		const { inventory, inventoryStructure } = pricing;
 		const isSingleDateProduct = isSingleDateProductFromBookingFlowUtils(
@@ -271,12 +259,7 @@ class SelectScreen extends React.Component {
 									? strings.VP_TITLE_DATE
 									: strings.VP_TITLE_SELECT_DATE
 							}
-						>
-							<JumpToSectionLink
-								title={strings.VP_HAVE_QUESTIONS}
-								to='booking-flow-faqs'
-							/>
-						</BookingFlowTitle>
+						/>
 					}
 					right={isSingleDateProduct ? null : this.getMoreDatesHTML()}
 					className={'p-t-30 p-b-20 p-lr-20'}
@@ -314,22 +297,6 @@ class SelectScreen extends React.Component {
 				{showLoader && !isCalendarOpen && inventory ? (
 					<PageLoader className={'more-date-loader'} />
 				) : null}
-				<SelectionAndCheckoutFaqs
-					id={id}
-					selectionPageData={{
-						cancellationPolicy: cancellation,
-						operationalHours: operationalHours
-							? strings.formatString(
-									strings.FROM_TO_TIME,
-									formatTime(operationalHours.startTime),
-									formatTime(operationalHours.endTime),
-							  )
-							: null,
-						confirmationType,
-						isStrictBookingPolicy,
-						amendableUntil,
-					}}
-				/>
 			</div>
 		);
 	}

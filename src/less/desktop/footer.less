@@ -30,12 +30,12 @@
 		}
 
 		.footer-heading {
-			font-family: @font-family-bold;
-			margin-bottom: 2.4em;
+			font-family: 'halyard-text', sans-serif;
+			margin-bottom: 1.6em;
 
 			span {
-				font-size: 2em;
-				font-weight: 600;
+				font-size: 1.6em;
+				font-weight: 500;
 			}
 		}
 
@@ -44,11 +44,14 @@
 
 			.headout-description > span,
 			.made-with-love > span {
-				font-size: 1.6em;
+				font-size: 1.5em;
+				line-height: 1.6;
+				font-family: 'halyard-text', sans-serif;
+				font-weight: 300;
 			}
 
 			.headout-description {
-				padding-top: 2.4em;
+				padding-top: 1.6em;
 			}
 
 			.logo-wrapper {
@@ -71,12 +74,15 @@
 			}
 
 			.headout-address {
-				margin-top: 4.6em;
+				margin-top: 4.8em;
 
 				.address-block {
 					font-size: 1.2em;
-					margin-bottom: 1em;
-					line-height: 1.92;
+					margin-bottom: 0.8em;
+					font-family: 'halyard-text';
+					font-weight: 300;
+					line-height: 1.67;
+					color: #666666;
 				}
 			}
 
@@ -94,10 +100,6 @@
 		}
 
 		.cities {
-			div {
-				line-height: 3em;
-			}
-
 			.show-more-cities {
 				span {
 					cursor: pointer;
@@ -109,16 +111,17 @@
 			}
 		}
 
-		.about-us {
-			div {
-				line-height: 3em;
-			}
-		}
-
-		.partner {
-			div {
-				line-height: 3em;
-			}
+		.cities a,
+		.partner a,
+		.about-us a {
+			font-family: 'halyard-text', sans-serif;
+			font-weight: 300;
+			font-size: 1.5em;
+			line-height: 1.33;
+			font-feature-settings: 'ss04' on;
+			color: #666666;
+			margin-bottom: 1.2rem;
+			display: block;
 		}
 
 		ul {
@@ -149,6 +152,15 @@
 				display: grid;
 				grid-auto-flow: column;
 				column-gap: 1.6em;
+
+				a,
+				div {
+					font-family: 'halyard-text', sans-serif;
+					font-weight: 300;
+					font-size: 1.2em;
+					line-height: 1.33;
+					color: #444444;
+				}
 			}
 
 			.social-media-links {

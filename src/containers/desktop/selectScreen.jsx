@@ -9,7 +9,6 @@ import Conditional from 'Components/common/conditional';
 import PageLoader from 'Components/common/pageLoader';
 import BookingFlowTitle from 'Components/common/bookingFlowTitle';
 import ValidityStrip from 'Components/common/validityStrip';
-import SelectionAndCheckoutFaqs from 'Components/common/selectionAndCheckoutFaqs';
 import JumpToSectionLink from 'Components/common/jumpToSectionLink';
 import DateListWrapper from './dateListWrapper';
 import ImageModal from 'Components/desktop/imageModal';
@@ -24,9 +23,6 @@ import {
 } from 'Utils/stateUtils';
 import {
 	getAnalyticsFlowType,
-	getConfirmationType,
-	getExperiencePolicyInfo,
-	getOperationalHours,
 	isFlexiTourInfo,
 	isSingleDateProduct,
 	isSingleTimeProduct,
@@ -37,7 +33,6 @@ import {
 	getExitIntentPopupProps,
 	getOnMouseExitBehaviourConfig,
 } from 'Utils/exitIntentExperimentUtils';
-import { formatTime } from 'Utils/dateUtils';
 import { setBookingTime } from 'Actions/booking';
 import TourWrapper from './tourWrapper';
 import { strings } from 'Constants/strings';
@@ -119,18 +114,11 @@ class SelectScreen extends React.Component {
 		if (pricing && product) {
 			const { inventoryStructure, tourMap } = pricing;
 			const { selectedDate, selectedTime } = booking;
-			const { cancellation } = product;
-			const confirmationType = getConfirmationType(id, product);
 			const isSingleTime = isSingleTimeProduct(inventoryStructure);
 			const isSingleDate = isSingleDateProduct(inventoryStructure);
 			const hasSingleTour = isSingleTourProduct(inventoryStructure);
 			const { isFlexiHomo } = isFlexiTourInfo(tourMap);
 			const { validity } = product;
-			const operationalHours = getOperationalHours(pricing, booking);
-			const {
-				isStrictBookingPolicy,
-				amendableUntil,
-			} = getExperiencePolicyInfo(pricing, booking, product);
 			let isMultiTourSingleAvailability = false;
 			if (selectedDate && selectedTime) {
 				const variantList = getVariantList(
@@ -163,12 +151,7 @@ class SelectScreen extends React.Component {
 										? strings.VP_TITLE_DATE
 										: strings.VP_TITLE_SELECT_DATE
 								}
-							>
-								<JumpToSectionLink
-									title={strings.VP_HAVE_QUESTIONS}
-									to='booking-flow-faqs'
-								/>
-							</BookingFlowTitle>
+							/>
 							<Conditional if={validity}>
 								<ValidityStrip
 									validity={validity}
@@ -218,22 +201,7 @@ class SelectScreen extends React.Component {
 							}
 						/>
 					</div>
-					<SelectionAndCheckoutFaqs
-						id={id}
-						selectionPageData={{
-							cancellationPolicy: cancellation,
-							operationalHours: operationalHours
-								? strings.formatString(
-										strings.FROM_TO_TIME,
-										formatTime(operationalHours.startTime),
-										formatTime(operationalHours.endTime),
-								  )
-								: null,
-							confirmationType,
-							isStrictBookingPolicy,
-							amendableUntil,
-						}}
-					/>
+
 					{/* Whitespace for footer */}
 					<PaddingDiv />
 					<ImageModal {...getExitIntentPopupProps(this)} />

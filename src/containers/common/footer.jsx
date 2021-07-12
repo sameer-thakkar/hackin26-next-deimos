@@ -148,7 +148,7 @@ const FooterElements = props => {
 						<div className='address-block'>
 							Headout Technologies - FZE
 							<br />
-							DSO-THUB-1D-FXD-175,Dubai Silicon Oasis, Dubai, UAE
+							DSO-THUB-1D-FXD-175, Dubai Silicon Oasis, Dubai, UAE
 						</div>
 					</div>
 				</div>
@@ -176,140 +176,96 @@ const FooterElements = props => {
 								.toLowerCase()}&lang=${currentLang}`;
 
 							return (
-								<div key={index}>
-									<Link href={pagesHref} as={url} key={index}>
-										<a>
-											{citiesMap
-												.get(item)
-												.get('displayName')}
-										</a>
-									</Link>
-								</div>
+								<Link href={pagesHref} as={url} key={index}>
+									<a>
+										{citiesMap.get(item).get('displayName')}
+									</a>
+								</Link>
 							);
 						})}
-						<div>
-							<Link
-								as={`${
-									languageCode !== 'en'
-										? `/${languageCode}`
-										: ''
-								}/cities`}
-								href={`${
-									languageCode !== 'en' ? `/[lang]` : ''
-								}/cities`}
-								passHref={true}
-							>
-								<a>{getShowMoreText()}</a>
-							</Link>
-						</div>
+						<Link
+							as={`${
+								languageCode !== 'en' ? `/${languageCode}` : ''
+							}/cities`}
+							href={`${
+								languageCode !== 'en' ? `/[lang]` : ''
+							}/cities`}
+						>
+							<a>{getShowMoreText()}</a>
+						</Link>
 					</div>
 				</Conditional>
 				<div className='about-us'>
 					<div className='footer-heading'>
 						<LSpan>{strings.CMN_HEADOUT}</LSpan>
 					</div>
-					<div>
-						<Link
-							prefetch={false}
-							as={'/about-us'}
-							href={'/about-us'}
-						>
-							<a rel='noreferrer noopener' target='_blank'>
-								{strings.FT_ABOUT_US}
-							</a>
-						</Link>
-					</div>
-					<div>
-						<Link
-							as={`${
-								languageCode ? `/${languageCode}` : ''
-							}/help`}
-							href={`${languageCode ? `/[lang]` : ''}/help`}
-						>
-							<a rel='noreferrer noopener' target='_blank'>
-								{strings.HELP_PAGE.HELP}
-							</a>
-						</Link>
-					</div>
-					<div>
-						<Link
-							prefetch={false}
-							href={'/careers'}
-							as={'/careers'}
-						>
-							<a
-								rel='nofollow noreferrer noopener'
-								target='_blank'
-							>
-								{strings.FT_CAREERS}
-							</a>
-						</Link>
-					</div>
-					<div>
-						<Link href={BLOG_LINK} prefetch={false}>
-							<a rel='noreferrer noopener' target='_blank'>
-								{strings.FT_BLOG}
-							</a>
-						</Link>
-					</div>
-					<div>
-						<Link href={COMPANY_BLOG_LINK} prefetch={false}>
-							<a rel='noreferrer noopener' target='_blank'>
-								{strings.FT_COMPANY_BLOG}
-							</a>
-						</Link>
-					</div>
+					<Link prefetch={false} as={'/about-us'} href={'/about-us'}>
+						<a rel='noreferrer noopener' target='_blank'>
+							{strings.FT_ABOUT_US}
+						</a>
+					</Link>
+					<Link
+						as={`${languageCode ? `/${languageCode}` : ''}/help`}
+						href={`${languageCode ? `/[lang]` : ''}/help`}
+					>
+						<a rel='noreferrer noopener' target='_blank'>
+							{strings.HELP_PAGE.HELP}
+						</a>
+					</Link>
+					<Link prefetch={false} href={'/careers'} as={'/careers'}>
+						<a rel='nofollow noreferrer noopener' target='_blank'>
+							{strings.FT_CAREERS}
+						</a>
+					</Link>
+					<Link href={BLOG_LINK} prefetch={false}>
+						<a rel='noreferrer noopener' target='_blank'>
+							{strings.FT_BLOG}
+						</a>
+					</Link>
+					<Link href={COMPANY_BLOG_LINK} prefetch={false}>
+						<a rel='noreferrer noopener' target='_blank'>
+							{strings.FT_COMPANY_BLOG}
+						</a>
+					</Link>
 				</div>
 				<div className='partner'>
 					<div className='footer-heading'>
 						<LSpan>{strings.CMN_PARTNERS}</LSpan>
 					</div>
 
-					<div>
-						<Link href={JOIN_HEADOUT_LINK} prefetch={false}>
-							<a rel='noreferrer noopener' target='_blank'>
-								{strings.FT_JOIN_HEADOUT}
-							</a>
-						</Link>
-					</div>
-					<div>
-						<Link href={HUB_LINK} prefetch={false}>
-							<a rel='noreferrer noopener' target='_blank'>
-								{strings.FT_HUB}
-							</a>
-						</Link>
-					</div>
-					<div>
-						<Link href={AFFILIATES_PORTAL_LINK} prefetch={false}>
-							<a rel='noreferrer noopener' target='_blank'>
-								{strings.FT_AFFILIATES_PORTAL}
-							</a>
-						</Link>
-					</div>
+					<Link href={JOIN_HEADOUT_LINK} prefetch={false}>
+						<a rel='noreferrer noopener' target='_blank'>
+							{strings.FT_JOIN_HEADOUT}
+						</a>
+					</Link>
+					<Link href={HUB_LINK} prefetch={false}>
+						<a rel='noreferrer noopener' target='_blank'>
+							{strings.FT_HUB}
+						</a>
+					</Link>
+					<Link href={AFFILIATES_PORTAL_LINK} prefetch={false}>
+						<a rel='noreferrer noopener' target='_blank'>
+							{strings.FT_AFFILIATES_PORTAL}
+						</a>
+					</Link>
 				</div>
 				<div className='footer-bottom'>
 					<div className='footer-bottom-links'>
-						<div>
-							<Link
-								href={'/privacy-policy'}
-								as={'/privacy-policy'}
-							>
-								<a rel='noreferrer noopener' target='_blank'>
-									{strings.FT_PRIVACY_POLICY}
-								</a>
-							</Link>
-						</div>
-						<div>
-							<Link
-								prefetch={false}
-								href={'/terms-of-use'}
-								as={'/terms-of-use'}
-							>
-								<a rel='noreferrer noopener' target='_blank'>
-									{strings.FT_TERMS_USE}
-								</a>
-							</Link>
-						</div>
+						<div>© Headout Inc</div>
+						<Link href={'/privacy-policy'} as={'/privacy-policy'}>
+							<a rel='noreferrer noopener' target='_blank'>
+								{strings.FT_PRIVACY_POLICY}
+							</a>
+						</Link>
+						<Link
+							prefetch={false}
+							href={'/terms-of-use'}
+							as={'/terms-of-use'}
+						>
+							<a rel='noreferrer noopener' target='_blank'>
+								{strings.FT_TERMS_USE}
+							</a>
+						</Link>
 					</div>
 
 					<SocialMedia />

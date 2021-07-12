@@ -3,11 +3,6 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import exitIntentDetector from 'ouibounce';
-import {
-	getExperiencePolicyInfo,
-	getOperationalHours,
-} from 'Utils/bookingFlowUtils';
-import { formatTime } from 'Utils/dateUtils';
 
 import { getBooking, getHost, getPricing, getProduct } from 'Utils/stateUtils';
 import {
@@ -19,11 +14,9 @@ import TitleSelectScreen from 'Components/desktop/titleSelectScreen';
 import TimeSelectorWrapper from './timeSelectorWrapper';
 import DateSelector from './dateSelector';
 import SvgTourWrapper from './svgTourWrapper';
-import { strings } from 'Constants/strings';
-import { PAGE_TYPE, DESCRIPTORS } from 'Constants/constants';
+import { PAGE_TYPE } from 'Constants/constants';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 import { trackPageView } from 'Utils/analytics';
-import SelectionAndCheckoutFaqs from 'Components/common/selectionAndCheckoutFaqs';
 
 class SvgTourScreen extends React.Component {
 	static propTypes = {
@@ -46,16 +39,8 @@ class SvgTourScreen extends React.Component {
 	};
 
 	render() {
-		const { id, booking, product, pricing } = this.props;
-		const { cancellation } = product;
-		const isInstantlyConfirmable =
-			product.getIn(['descriptors', 0, 'code']) ===
-			DESCRIPTORS.INSTANT_CONFIRMATION;
-		const {
-			isStrictBookingPolicy,
-			amendableUntil,
-		} = getExperiencePolicyInfo(pricing, booking, product);
-		const operationalHours = getOperationalHours(pricing, booking);
+		const { id } = this.props;
+
 		return (
 			<div className={`desktop-booking-flow-entry-wrapper pad-top`}>
 				<BookingFlowHeader />
@@ -80,22 +65,7 @@ class SvgTourScreen extends React.Component {
 							</div>
 						</div>
 					</div>
-					<SelectionAndCheckoutFaqs
-						id={id}
-						selectionPageData={{
-							cancellationPolicy: cancellation,
-							operationalHours: operationalHours
-								? strings.formatString(
-										strings.FROM_TO_TIME,
-										formatTime(operationalHours.startTime),
-										formatTime(operationalHours.endTime),
-								  )
-								: null,
-							isInstantlyConfirmable,
-							isStrictBookingPolicy,
-							amendableUntil,
-						}}
-					/>
+
 					<ImageModal {...getExitIntentPopupProps(this)} />
 				</div>
 			</div>

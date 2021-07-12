@@ -1,5 +1,4 @@
 import React from 'react';
-import cookie from 'nookies';
 import Router, { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import withCookies from 'HOC/withCookies';
@@ -7,7 +6,6 @@ import BookingSummaryCard from './bookingSummaryCard';
 import {
 	getBreakupObject,
 	getPricePayable,
-	getPricePayableBreakup,
 	getRetailPriceInUSD,
 } from 'Utils/breakupUtils';
 import { validateBookingData } from 'Utils/bookingValidationUtils';
@@ -28,24 +26,12 @@ import ContextualErrorCard from './contextualErrorCard';
 import BookingUserDetails from './customFields';
 import Button from '../common/button';
 import WhyHeadoutStrip from './whyHeadoutStrip';
-import {
-	getPeopleSelections,
-	getPriceProfile,
-	isBroadwayShow,
-} from 'Utils/bookingUtils';
+import { getPeopleSelections, isBroadwayShow } from 'Utils/bookingUtils';
 import { sendVariableToDataLayer } from 'Utils/analytics';
 import CheckoutInformationalBanner from '../common/informationalBanner';
 import { getCheckoutInfoBannerType } from 'Utils/checkoutScreenUtils';
-import {
-	bookingFlowReplace,
-	getBookButtonText,
-	getExperienceDurationInHrs,
-	getExperiencePolicyInfo,
-	getMinAgeForTickets,
-	isInfoRequiredForAllPax,
-} from 'Utils/bookingFlowUtils';
+import { bookingFlowReplace, getBookButtonText } from 'Utils/bookingFlowUtils';
 import Conditional from 'Components/common/conditional';
-import SelectionAndCheckoutFaqs from 'Components/common/selectionAndCheckoutFaqs';
 
 class ProductMainCheckout extends ProductMainCheckoutBase {
 	static propTypes = {
@@ -307,10 +293,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		const {
 			booking,
 			host,
-			id,
 			onPromoCodeInputChange,
 			product,
-			pricing,
 			productTags,
 		} = this.props;
 		const {
@@ -321,11 +305,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			forceValidate,
 		} = this.state;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
-		const breakup = getBreakupObject(booking);
-		const priceProfile = getPriceProfile(pricing, booking);
-		const finalProfilePersons = priceProfile?.get('persons');
-		const { minAge, isTicketRequiredForMinAge } =
-			getMinAgeForTickets(id, finalProfilePersons) ?? {};
 
 		if (
 			!this.isCombo &&
@@ -333,47 +312,12 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		) {
 			return <PageLoader />;
 		}
-		const pricePayableBreakup = getPricePayableBreakup(breakup);
 		const { pricePayable, profileType } = this.getProcessedData();
 		const { callToAction, onClickCallback } = this.getButtonAction();
 		const bookingStatus = this.getBookingStatus(booking);
 		const { cancellationPolicy } = product;
 		const selectedTourCancellationPolicy =
 			cancellationPolicy?.get(`${selectedTourId}`) || null;
-
-		const experiencePolicyInfo = getExperiencePolicyInfo(
-			pricing,
-			booking,
-			product,
-			true,
-		);
-		let detailedCancellationPolicy;
-
-		if (
-			!experiencePolicyInfo.isStrictBookingPolicy &&
-			typeof experiencePolicyInfo.amendableUntil === 'object' &&
-			experiencePolicyInfo.isStrictBookingPolicy !== null
-		) {
-			const {
-				date,
-				time,
-				month,
-				year,
-			} = experiencePolicyInfo.amendableUntil;
-			detailedCancellationPolicy = strings.formatString(
-				strings.FREE_CANCELLATION_BANNER
-					.CANCELLATION_UNTIL_X_DATE_Y_TIME,
-				time,
-				date,
-				month,
-				year,
-			);
-		}
-
-		const experienceDuration = getExperienceDurationInHrs(
-			selectedTourId,
-			pricing,
-		);
 
 		return (
 			<div
@@ -402,27 +346,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					<Conditional if={pricePayable}>
 						{this.getPaymentSection()}
 					</Conditional>
-					<Conditional if={!this.isCombo}>
-						<SelectionAndCheckoutFaqs
-							id={id}
-							checkoutPageData={{
-								cancellationPolicy:
-									detailedCancellationPolicy ?? null,
-								bookingFee:
-									pricePayableBreakup?.getIn([3, 'name']) ===
-										'Fees' &&
-									pricePayableBreakup?.getIn([3, 'value']) >
-										0,
-								minAge,
-								isTicketRequiredForMinAge,
-								isFixedDuration: !!experienceDuration,
-								experienceDuration,
-								isInfoRequiredForAllPax: isInfoRequiredForAllPax(
-									booking,
-								),
-							}}
-						/>
-					</Conditional>
+
 					<WhyHeadoutStrip placement='bookingFlow' host={host} />
 					<Conditional if={showBookButton}>
 						<div
