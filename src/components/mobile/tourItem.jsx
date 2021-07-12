@@ -32,6 +32,7 @@ class TourItem extends React.Component {
 		selectedDate: PropTypes.string,
 		getNextAvailableDate: PropTypes.func,
 		onClickNextAvailableDate: PropTypes.func,
+		showFreeAGContent: PropTypes.boolean,
 	};
 
 	onClick = e => {
@@ -179,8 +180,16 @@ class TourItem extends React.Component {
 	};
 
 	render() {
-		const { tour, isAvailable, nextAvailable } = this.props;
-		const { variantInfo, variantName: name } = tour;
+		const {
+			tour,
+			isAvailable,
+			nextAvailable,
+			showFreeAGContent,
+		} = this.props;
+		const { variantInfo: tempVariantInfo, variantName: name } = tour;
+		const variantInfo = showFreeAGContent
+			? `- ${strings.VPVI_FREE_AUDIOGUIDE}<br/>${tempVariantInfo}`
+			: tempVariantInfo;
 		const shouldLineClamp = variantInfo?.length > 100;
 
 		return (

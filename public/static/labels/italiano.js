@@ -224,6 +224,7 @@ export const IT = {
 	VPVI_SELLING_FAST: 'Affrettati, i posti si stanno esaurendo velocemente!',
 	VPVI_NEXT_AVAIL: 'prossima disponibilità:',
 	VPVI_FLEX_ENTRY: 'Ingresso flessibile',
+	VPVI_FREE_AUDIOGUIDE: 'Audio-guida gratuita',
 
 	// tourUtils.js
 	VPVD_FIXED: 'Durata: {0}',

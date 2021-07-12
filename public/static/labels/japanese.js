@@ -220,6 +220,7 @@ export const JA = {
 	VPVI_SELLING_FAST: '売り切れ必至',
 	VPVI_NEXT_AVAIL: '別の受付可能日',
 	VPVI_FLEX_ENTRY: 'フレキシブル入場',
+	VPVI_FREE_AUDIOGUIDE: 'Free audio guide',
 
 	// tourUtils.js
 	VPVD_FIXED: '期間： {0}',

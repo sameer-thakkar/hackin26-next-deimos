@@ -32,8 +32,6 @@ import withAmp from 'HOC/withAmp';
 import { DESCRIPTORS, PRODUCT_CARD_TYPES } from 'Constants/constants';
 import LSpan from '../localizedTags/localizedSpan';
 import fonts from 'Static/typography/fonts';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import WishlistButton from 'Components/desktop/productPageRevamped/wishListButton';
 import PlatformUtils from 'Utils/platformUtils';
 

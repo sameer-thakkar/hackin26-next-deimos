@@ -82,11 +82,10 @@ class SelectScreen extends React.Component {
 	componentDidMount() {
 		const { id, onMountDispatch, pricing, product, router } = this.props;
 		onMountDispatch(id);
+		const { listingPrice } = product;
+		if (!listingPrice) return;
 
-		const {
-			listingPrice: { finalPrice, currencyCode },
-		} = product;
-
+		const { finalPrice, currencyCode } = listingPrice;
 		const flowType = getAnalyticsFlowType(pricing);
 
 		selectPageEvents(

@@ -235,6 +235,7 @@ export const NL = {
 	VPVI_SELLING_FAST: 'Schiet op, snelle uitverkoop!',
 	VPVI_NEXT_AVAIL: 'Weer beschikbaar op',
 	VPVI_FLEX_ENTRY: 'Flexibele toegang',
+	VPVI_FREE_AUDIOGUIDE: 'Gratis audiotour',
 
 	// tourUtils.js
 	VPVD_FIXED: 'Duur: {0}',

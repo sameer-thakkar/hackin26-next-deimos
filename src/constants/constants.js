@@ -1783,6 +1783,8 @@ export const COMBO_SUBSTEP = {
 	PAX_FIELDS: 'PAX_FIELDS',
 };
 
+export const FREE_AG_TAG_PREFIX = 'AUDIO_GUIDE_';
+
 export const DEFAULT_CANCELLATION_HOURS = 48;
 
 export const RESERVATION_TYPE = {

@@ -2,7 +2,13 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
+import { shouldShowFreeAudioguide } from 'Utils/tourUtils';
+import {
+	getBooking,
+	getPricing,
+	getProduct,
+	getSandboxID,
+} from 'Utils/stateUtils';
 import { bookingFlowPush, getTourList } from 'Utils/bookingFlowUtils';
 import {
 	setBookingDate,
@@ -68,6 +74,8 @@ class TourSelectionList extends React.Component {
 			getNextAvailableDate,
 			onClickNextAvailableDate,
 			isDiscountedFutureProduct,
+			hsid,
+			product,
 		} = this.props;
 		if (
 			(!pricing || !selectedDate) &&
@@ -79,6 +87,7 @@ class TourSelectionList extends React.Component {
 		}
 		const { inventoryStructure, tourMap, inventoryMap } = pricing;
 		const tourList = getTourList(pricing, selectedDate);
+		const { allTags: productAllTags } = product;
 		return tourList.map(
 			({
 				id: tourId,
@@ -117,6 +126,11 @@ class TourSelectionList extends React.Component {
 						inventoryStructure={inventoryStructure}
 						selectedDate={selectedDate}
 						getNextAvailableDate={getNextAvailableDate}
+						showFreeAGContent={shouldShowFreeAudioguide({
+							tourId,
+							productAllTags,
+							hsid,
+						})}
 					/>
 				);
 			},
@@ -138,6 +152,7 @@ const mapStateToProps = (state, ownProps) => {
 		pricing,
 		product,
 		params: router.query,
+		hsid: getSandboxID(state),
 	};
 };
 

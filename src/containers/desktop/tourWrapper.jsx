@@ -19,6 +19,8 @@ import { BOOKING_FLOW_STAGE, FLEXIBLE_START_TIME } from 'Constants/constants';
 import {
 	getHost,
 	getPricing,
+	getProduct,
+	getSandboxID,
 	getSelectedDate,
 	getSelectedTime,
 	getSelectedVariantId,
@@ -31,6 +33,7 @@ import {
 	localDateToJsDate,
 } from 'Utils/dateUtils';
 import { log } from 'Utils/logUtils';
+import { shouldShowFreeAudioguide } from 'Utils/tourUtils';
 import { getPriceTag } from 'Utils/pricingUtils';
 import {
 	bookingFlowPush,
@@ -423,7 +426,11 @@ class TourWrapper extends React.Component {
 			saveTourSortingOrder,
 			setNextAvailableDate,
 			setNextAvailableTime,
+			hsid,
+			product,
 		} = this.props;
+		const { allTags: productAllTags } = product;
+
 		let sortedTourList;
 		if (tourOrdering?.size > 0) {
 			// Sort according to previous values
@@ -462,6 +469,11 @@ class TourWrapper extends React.Component {
 					currency={currency}
 					priceProfileMap={priceProfileMap}
 					customStyle={customStyle}
+					showFreeAGContent={shouldShowFreeAudioguide({
+						tourId,
+						productAllTags,
+						hsid,
+					})}
 				/>
 			),
 		);
@@ -543,6 +555,8 @@ const mapStateToProps = (state, ownProps) => ({
 	tourOrdering: getTourOrdering(state, ownProps.id),
 	pricing: getPricing(state, ownProps.id),
 	host: getHost(state),
+	hsid: getSandboxID(state),
+	product: getProduct(state, ownProps.id),
 });
 
 const mapDispatchToProps = dispatch => ({

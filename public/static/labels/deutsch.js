@@ -222,6 +222,7 @@ export const DE = {
 	VPVI_SELLING_FAST: 'Schnell – bald ausverkauft!',
 	VPVI_NEXT_AVAIL: 'Verfügbar ab:',
 	VPVI_FLEX_ENTRY: 'Flexibler Einlass',
+	VPVI_FREE_AUDIOGUIDE: 'Gratis Audioguide',
 
 	// tourUtils.js
 	VPVD_FIXED: 'Dauer: {0}',
