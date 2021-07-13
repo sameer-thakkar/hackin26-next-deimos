@@ -1256,6 +1256,7 @@ export const QUERY_PARAM = {
 	GA_TRACKER: '_gl',
 	SUB_ID: 'sub_id',
 	EDIT_VARIANT_ID: 'editVariantId',
+	CREDIT_CASHBACK: 'creditCashback',
 };
 
 export const QUERY_PARAM_WHITELIST = [QUERY_PARAM.GA_TRACKER];

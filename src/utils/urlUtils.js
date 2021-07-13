@@ -278,6 +278,13 @@ export const getSelectorModalFromUrl = location => {
 		: null;
 };
 
+export const getCreditCashbackFlagFromUrl = location => {
+	const query = getQueryObject(location);
+	return isQueryValid(query, QUERY_PARAM.CREDIT_CASHBACK)
+		? query[QUERY_PARAM.CREDIT_CASHBACK]
+		: null;
+};
+
 export const getRetainParameterFromUrl = location => {
 	const query = getQueryObject(location);
 	return isQueryValid(query, QUERY_PARAM.RETAIN)

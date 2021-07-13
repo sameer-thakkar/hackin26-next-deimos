@@ -37,6 +37,7 @@ import {
 	CUSTOM_DIMENSIONS_KEYS,
 	INVENTORY_ALERT,
 	PAGE_TYPE,
+	QUERY_PARAM,
 	SAFETY_BANNERS_TYPE,
 	TYPE_LABELS,
 } from 'Constants/constants';
@@ -96,7 +97,7 @@ class ProductPageElements extends ProductPageBase {
 		} = router;
 		if (getVariantFromUrl(location) === 'UNSELECTED') {
 			this.scrollToVariantSection();
-			removePageQuery('variantId');
+			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
 		if (safeModalActive) {
 			onOpenSafetyDetailsModal();

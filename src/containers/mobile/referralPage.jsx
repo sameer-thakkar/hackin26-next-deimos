@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import ReferralPageBase, { connectReferralPage } from '../common/referralPage';
 import Heading from 'Components/common/heading';
@@ -122,4 +123,4 @@ const createReferralPage = comp => connectReferralPage(comp);
 
 const ReferralPage = createReferralPage(ReferralElements);
 
-export default withCookies(ReferralPage);
+export default withRouter(withCookies(ReferralPage));

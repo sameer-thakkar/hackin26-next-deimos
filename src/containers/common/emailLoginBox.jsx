@@ -12,6 +12,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
 import { getHost } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import { QUERY_PARAM } from 'Constants/constants';
 
 class EmailLoginBoxSection extends React.Component {
 	state = {
@@ -26,8 +27,16 @@ class EmailLoginBoxSection extends React.Component {
 		const { query, pathname, asPath } = router;
 		const { lang = 'en' } = query;
 		const location = getLocationObjectFromRouter(query, pathname, asPath);
+		const shouldCreditCashback = location.href?.includes('/cashback/');
+		let queryString = location.search;
+		if (shouldCreditCashback) {
+			const cashbackFlag = `${QUERY_PARAM.CREDIT_CASHBACK}=true`;
+			queryString = location.search
+				? `${location.search}&${cashbackFlag}`
+				: `?${cashbackFlag}`;
+		}
 		const redirectUrl = encodeURIComponent(
-			`${location.href}${location.search}`,
+			`${location.href}${queryString}`,
 		);
 		if (checkEmail(email)) {
 			this.setState({ isSending: true });

@@ -4,7 +4,7 @@ import { connect } from 'react-redux';
 import Router from 'next/router';
 import { List } from 'immutable';
 import { notFound } from 'Server/errors';
-import { REFERRAL_LOGIN, SORT_TYPE } from 'Constants/constants';
+import { QUERY_PARAM, REFERRAL_LOGIN, SORT_TYPE } from 'Constants/constants';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchUserDetails } from 'Thunks/user';
 import { fetchCities } from 'Thunks/city';
@@ -20,7 +20,12 @@ import {
 	getProductIdListFromState,
 	getUser,
 } from 'Utils/stateUtils';
-import { getApiBaseUrl } from 'Utils/urlUtils';
+import {
+	getApiBaseUrl,
+	getCreditCashbackFlagFromUrl,
+	getLocationObjectFromRouter,
+	removePageQuery,
+} from 'Utils/urlUtils';
 import { write } from 'Utils/localStoreUtils';
 import { getFirstName } from 'Utils/stringUtils';
 import { getImgixCompressedImageUrl } from 'Utils/imageUtils';
@@ -44,6 +49,7 @@ class ReferralPageElements extends React.PureComponent {
 
 	state = {
 		appDownloadLink: '',
+		cashbackCredited: false,
 	};
 
 	componentDidMount() {
@@ -58,6 +64,16 @@ class ReferralPageElements extends React.PureComponent {
 		this.setState({
 			appDownloadLink: `${getApiBaseUrl()}/invite/${token}`,
 		});
+	}
+
+	componentDidUpdate() {
+		const { user, location } = this.props;
+		const { cashbackCredited } = this.state;
+		const shouldCreditCashback = getCreditCashbackFlagFromUrl(location);
+		if (user && shouldCreditCashback && !cashbackCredited) {
+			this.setState({ cashbackCredited: true }, this.onSuccessLogin);
+			removePageQuery(QUERY_PARAM.CREDIT_CASHBACK);
+		}
 	}
 
 	onSuccessLogin = () => {
@@ -97,7 +113,7 @@ class ReferralPageElements extends React.PureComponent {
 				onResetReferralUsageInformation();
 			})
 			.catch(err => {
-				if (err.response && err.response.status === 500)
+				if (err?.response?.status === 500)
 					return Promise.reject(
 						notFound('Referral usage information not found'),
 					);
@@ -143,6 +159,8 @@ class ReferralPageElements extends React.PureComponent {
 }
 
 const mapStateToProps = (state, ownProps) => {
+	const { query: params, pathname, asPath } = ownProps.router;
+	const location = getLocationObjectFromRouter(params, pathname, asPath);
 	const allCategoryIds = getAllCategoryIds(state);
 	const topCategoryIds = allCategoryIds.slice(0, 8);
 	const citiesMap = getCitiesMap(state);
@@ -155,6 +173,7 @@ const mapStateToProps = (state, ownProps) => {
 		productIds,
 		referralStore: state.get('referralStore'),
 		token: ownProps.params.token,
+		location,
 	};
 };
 
