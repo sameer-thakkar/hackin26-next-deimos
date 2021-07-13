@@ -1101,7 +1101,10 @@ class BookingSummaryCardElements extends React.PureComponent {
 									emptyColor='#fff'
 								/>
 								<p className='review-count'>
-									{reviewCount} reviews
+									{strings.formatString(
+										strings.REVIEW_COUNT,
+										reviewCount,
+									)}
 								</p>
 							</div>
 						</Conditional>

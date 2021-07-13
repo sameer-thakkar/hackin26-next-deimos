@@ -346,7 +346,9 @@ class CategoryPageElements extends React.Component {
 							visible={this.state.sortShow}
 							onClose={this.hideSort}
 						>
-							<h3 className='sort-filter-head'>Sort By</h3>
+							<h3 className='sort-filter-head'>
+								{strings.CPF_SORT_BY}
+							</h3>
 							<SortOrders
 								onChange={this.onSortFiltersChanged}
 								filters={filters}

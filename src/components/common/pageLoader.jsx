@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
+import { strings } from 'Constants/strings';
 
 const PageLoader = ({ className, textToDisplay, shouldOverlay = false }) => (
 	<div
@@ -15,7 +16,7 @@ const PageLoader = ({ className, textToDisplay, shouldOverlay = false }) => (
 		) : (
 			<div className='loader-container'>
 				<div className='spinning-loader' />
-				<div className='loader-text'>Loading...</div>
+				<div className='loader-text'>{strings.LOADING}</div>
 			</div>
 		)}
 	</div>

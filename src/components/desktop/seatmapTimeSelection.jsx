@@ -236,7 +236,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 
 	removedSeatWithId = id => {
 		const { onDeleteSeatFromSelectedSeatsValidationDetails } = this.props;
-		notify.show('Seat Removed', 'success', 2000);
+		notify.show(strings.VPSM_SEAT_REMOVED, 'success', 2000);
 		const { currentSelectedSeats } = this.state || {};
 		if (
 			this.seatmapIframe &&

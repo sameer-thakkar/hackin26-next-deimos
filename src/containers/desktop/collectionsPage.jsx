@@ -7,6 +7,7 @@ import CollectionsPageBase, {
 	connectCollectionsPage,
 } from '../common/collectionsPage';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { strings } from 'Constants/strings';
 
 class CollectionsPageElements extends CollectionsPageBase {
 	render() {
@@ -15,7 +16,7 @@ class CollectionsPageElements extends CollectionsPageBase {
 			this.props.superCategories.size > 8 ? (
 				<div className='sidebar-wrapper'>
 					<Sidebar
-						title='Top Collections'
+						title={strings.TOP_COLLECTIONS}
 						sidebarObjects={this.getSidebarTopCollections()}
 					/>
 				</div>
@@ -27,7 +28,10 @@ class CollectionsPageElements extends CollectionsPageBase {
 				<HelmetUtilities {...this.props.helmetFunctions} />
 				<ShadowHeader
 					className='categories-heading'
-					heading={`Collections in ${this.props.cityDisplayName}`}
+					heading={strings.formatString(
+						strings.COLLECTIONS_IN,
+						this.props.cityDisplayName,
+					)}
 					shadowHeading='Collections'
 				/>
 				<div className='page-content-wrapper'>

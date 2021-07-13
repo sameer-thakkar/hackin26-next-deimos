@@ -23,10 +23,10 @@ export const ES = {
 		description: 'Actividades recomendadas sólo para ti',
 	},
 	CTP_STAY_AT_HOME_GIFT: {
-		title: 'The Perfect Stay-At-Home Gift',
+		title: 'El regalo perfecto para quedarse en casa',
 		description:
-			'Looking for a perfect gift for your loved ones that is equal part awesome, easy to buy and safe? You are welcome.',
-		CTA: "Let's Go",
+			'¿Buscas el regalo perfecto para tus seres queridos que sea impresionante, fácil de comprar y seguro? Tenemos justo lo que estás buscando.',
+		CTA: 'Continuar',
 	},
 
 	/* ************* Tourlist Page *************** */
@@ -36,6 +36,7 @@ export const ES = {
 	CP_PRICE_LOW_HIGH: 'Menor Precio',
 	CP_PRICE_HIGH_LOW: 'Mayor Precio',
 	CP_TOP_CARD_DESC: '{0} Experencias en {1}',
+	WHAT_CUSTOMERS_LOVE: 'Las mejores reseñas de {0} en {1}',
 
 	// mobile expandedCategoryPage.jsx
 	CPEX_TITLE: '¿Aún no te decides? Elige de nuestra lista',
@@ -56,6 +57,8 @@ export const ES = {
 	CPTF_NIGHT: 'Noche',
 	CFP_OUR_COLLECTIONS: 'Nuestras Colecciones',
 	CT_HEADER: 'Ciudades Top',
+	TIME_ONWARDS: 'A partir de las {0}',
+	FROM_TO_TIME: 'De {0} a {1}',
 
 	// Mobile Sticky Footer, image - https://imgur.com/jgvZWiO.jpg
 	STICKY_FOOTER: {
@@ -84,11 +87,13 @@ export const ES = {
 	BBC_LOGIN_INFO:
 		'Regístrate y obtén {0} en Cashback como créditos Headout. ' +
 		'Los puedes utilizar para reservar tu próxima experiencia. Validez ilimitada. ',
-	ONLINE: 'Online',
+	ONLINE: 'En línea',
+	BBC_SAVE_DISCOUNT: 'Ahorras un {0}%',
 
 	//productCard.jsx
 	//Newly Arrived
 	PRODUCT_CARD: {
+		CASHBACK: '{0} en Cashback',
 		PREVIEW_COUNT: '{0} Reseñas',
 		SAVE: 'Ahorra {0}%',
 	},
@@ -125,6 +130,11 @@ export const ES = {
 	PPD_FLEXI_HOURS: 'Horarios Flexibles',
 	PPD_FREE_CANCEL: 'Cancelación Gratuita',
 	PPD_CASHBACK: 'Hasta {0} en créditos',
+	PPD_SUITABLE_FOR_FAMILY: 'Ideal para familia',
+	PPD_SUITABLE_FOR_KIDS: 'Ideal para niños',
+	PPD_SUITABLE_FOR_COUPLE: 'Ideal para parejas',
+	PPD_SUITABLE_FOR_ANYONE: 'Ideal para cualquier público',
+	PPD_GROUP_SIZE: 'Tamaño del grupo {0}',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Lo más Destacado',
@@ -154,6 +164,8 @@ export const ES = {
 		1: 'Malo',
 	},
 	PPPR_LOAD_MORE: 'Cargar {0} más reseñas',
+	CUSTOMER_REVIEWS: '{0} reseñas de clientes',
+	REVIEW_COUNT: '{0} reseñas',
 
 	// productBottomTrsutInfo.jsx PBTI
 	PBTI_TITLE_1: 'PAGO 100% SEGURO',
@@ -173,7 +185,10 @@ export const ES = {
 	YES: 'Sí',
 	NO: 'No',
 	PPMI_MISSING_ANY_INFO: '¿Falta alguna información?',
-	PPMO_LET_US_KNOW: 'Por favor, comunícate con nosotros y lo resolveremos',
+	PPMO_LET_US_KNOW:
+		'¿Te hace falta información? Ponte en contacto con nosotros a través del ',
+	PPMI_CHAT: 'chat',
+	PPMI_THANKS: 'Gracias por tus comentarios.',
 
 	// common
 	VP_SEAT: { singular: 'Asiento', plural: 'Asientos' },
@@ -220,6 +235,8 @@ export const ES = {
 		FOOTNOTE: '*Todos los precios están en {0}',
 		WHICH_DAY: '¿Qué fecha deseas elegir?',
 	},
+	TIMELIST_TIMEZONE_DISCLAIMER:
+		'*La hora de inicio es en tu zona horaria {0}',
 
 	// timeListItem.jsx
 	VPTLI_ENTER_INFO:
@@ -251,6 +268,8 @@ export const ES = {
 
 	// bottomBar.jsx
 	NEXT: 'Continuar',
+	PREVIOUS: 'Anterior',
+
 	/* ************** Booking Page ******************* */
 	// orderCard.jsx
 	BPOC_STATUS: {
@@ -311,6 +330,67 @@ export const ES = {
 		NON_EUR_CHILD: { singular: 'Niño No-UE', plural: 'No UE-Niños' },
 		NON_EUR_ADULT: { singular: 'Adulto No-UE', plural: 'Adultos No-UE' },
 		FAMILY: { singular: 'Familia', plural: 'Familias' },
+		RESIDENT_IN_CATALONIA: {
+			singular: 'residente en Cataluña',
+			plural: 'residentes en Cataluña',
+		},
+		ADULT_REFUNDABLE: {
+			singular: 'entrada reembolsable adulto',
+			plural: 'entrada reembolsable adultos',
+		},
+		CHILD_REFUNDABLE: {
+			singular: 'entrada reembolsable niño',
+			plural: 'entrada reembolsable niños',
+		},
+		GENERAL_REFUNDABLE: {
+			singular: 'entrada general reembolsable',
+			plural: 'entradas generales reembolsables',
+		},
+		SENIOR_REFUNDABLE: {
+			singular: 'entrada reembolsable adulto mayor',
+			plural: 'entrada reembolsable adultos mayores',
+		},
+		RESIDENT: { singular: 'residente', plural: 'residentes' },
+		TOURIST: { singular: 'turista', plural: 'turistas' },
+		DISCOUNTED_TICKETS: {
+			singular: 'entrada con descuento',
+			plural: 'entradas con descuento',
+		},
+		PRIVATE_GROUP: { singular: 'grupo privado', plural: 'grupos privados' },
+		SMALL_GROUP: { singular: 'grupo reducido', plural: 'grupos reducidos' },
+		UNEMPLOYED: { singular: 'desempleado', plural: 'desempleados' },
+		REDUCED_PRICE: {
+			singular: 'precio reducido',
+			plural: 'precios reducidos',
+		},
+		DISABLED_PERSON: {
+			singular: 'persona con discapacidad',
+			plural: 'personas con discapacidad',
+		},
+		FAMILY_2_ADULT_1_CHILD: {
+			singular: 'familia (2 adultos + 1 niño)',
+			plural: 'familias (2 adultos + 1 niño)',
+		},
+		FAMILY_2_ADULT_2_CHILDREN: {
+			singular: 'familia (2 adultos + 2 niños)',
+			plural: 'familias (2 adultos + 2 niños)',
+		},
+		FAMILY_2_ADULT_3_CHILDREN: {
+			singular: 'familia (2 adultos + 3 niños)',
+			plural: 'familias (2 adultos + 3 niños)',
+		},
+		FAMILY_2_ADULT_4_CHILDREN: {
+			singular: 'familia (2 adultos + 4 niños)',
+			plural: 'familias (2 adultos + 4 niños)',
+		},
+		SWISS_TRAVEL_PASS: {
+			singular: 'Swiss Travel Pass',
+			plural: 'Swiss Travel Pass',
+		},
+		SWISS_HALF_FARE_CARD: {
+			singular: 'Swiss Half Fare Card o SBB G.A.',
+			plural: 'Swiss Half Fare Card o SBB G.A.',
+		},
 	},
 	CP_ABOVE_X_YEAR: 'Mayor a {0} años',
 	CP_X_TO_Y_YEAR: 'De {0} a {1} años',
@@ -321,6 +401,11 @@ export const ES = {
 		WALLET: 'Créditos en tu cuenta Headout',
 		EXTRA_CHARGES: 'Cargos',
 		GET: 'Obtén {0} en créditos',
+		CASHBACK: {
+			GUEST: 'Regístrate para obtener {0} en créditos Cashback',
+			LOGGED_IN: '¡Recibirás {0} en créditos Cashback!',
+		},
+		FEES: 'Comisión',
 	},
 	CP_ADD_DETAILS: 'AGREGAR DETALLES',
 	CP_CONFIRM_BOOKING: 'CONFIRMAR MI RESERVA',
@@ -347,6 +432,8 @@ export const ES = {
 		'Si estás reservando para otra persona, por favor escribe sus datos.',
 	CP_CTA: 'Pagar',
 	CP_TOTAL_IN_CURRENCY: 'Coste Total (en {0})',
+	CP_YOU_PAY: 'Importe a pagar {0}',
+
 	// trustIcons.jsx, image- https://imgur.com/K0tyAht.jpg
 
 	// bookingSummaryCard.jsx
@@ -364,6 +451,8 @@ export const ES = {
 			'El precio que se muestra aquí está en {0} conforme al tipo de cambio vigente. El cargo a tu tarjeta se realizará en {1}.',
 	},
 	CP_TOTAL_PAYABLE: 'Total a pagar',
+	CP_TOTAL_PAYABLE_CURRENCY: 'Total a pagar (en {0})',
+
 	CPTI_ENCRYPTION: 'Encriptación de 256 bits',
 
 	CPTI_BEST_PRICE: 'Mejor Precio Garantizado',
@@ -402,6 +491,16 @@ export const ES = {
 		withTitle: '{0} Utiliza el código {1} al finalizar tu reserva',
 		withoutTitle: 'Utiliza el código {0} al finalizar tu reserva',
 	},
+	CPPC_USE_CODE_DISCOUNT: {
+		WITH_TITLE: '{0} Utiliza el código {1} para aplicar el descuento',
+		WITHOUT_TITLE:
+			'Utiliza el código <strong>{0}</strong> para aplicar el descuento',
+	},
+	CPPC_USE_CODE_CHECKOUT: {
+		WITH_TITLE: '{0} Utiliza el código {1} durante el proceso de pago',
+		WITHOUT_TITLE:
+			'Utiliza el código <strong>{0}</strong> durante el proceso de pago',
+	},
 	CPPC_APPLY: 'Aplicar',
 	CPPC_HURRY_OFFER_ENDS_IN: 'Date prisa, la oferta termina en',
 	CPPC_HURRY_LIMITED_TIME:
@@ -412,6 +511,8 @@ export const ES = {
 	CPPC_DISCOUNT_APPLIED: 'Se ha aplicado {0}. Has ahorrado {1}',
 	CPPC_CASHBACK_APPLIED: 'Se ha aplicado {0}. Recibirás {1} en créditos',
 
+	// userDetails.jsx
+	CPUD_YOUR_DETAILS: 'Ingresa los datos del participante',
 	CPUD_ENTER_DETAILS: 'Introduce tus datos de contacto',
 	CPUD_EMAIL: {
 		description: 'Los detalles de tu reserva serán enviados aquí',
@@ -443,6 +544,13 @@ export const ES = {
 	},
 	CPCF_FIRST_NAME: { displayname: 'Nombre(s)', prompt: '' },
 	CPCF_LAST_NAME: { displayname: 'Apellido(s)', prompt: '' },
+
+	CPUD_ERROR_VALUE: 'Por favor, introduce un valor válido', // text input
+	CPUD_CARD_ERROR_NAME: 'Por favor, introduce un nombre válido del titular',
+	CPUD_CARD_ERROR_NUMBER: 'Por favor, introduce un número de tarjeta válido',
+	CPUD_CARD_ERROR_MONTH: 'Mes inválido',
+	CPUD_CARD_ERROR_YEAR: 'Año inválido',
+	CPUD_CARD_ERROR_CVV: 'CVV inválido',
 
 	//checkoutScreen.jsx
 	CPPM_CONTEXT_ERROR_BOARD: {
@@ -496,6 +604,8 @@ export const ES = {
 	CPUD_PHONE_HELPER_TEXT:
 		'Es posible que te enviemos actualizaciones por este medio',
 	CPUD_ERROR_PHONE: 'Por favor introduce un número de teléfono válido',
+	CP_CONFIRM_NAVIGATION:
+		'Tu reserva está en proceso y será interrumpida si te sales de esta página.',
 
 	PMPCMN_PAYMENT_DETAILS: 'Introduce los datos de tu tarjeta',
 	PMPCMN_LIKELY_TO_SELL_OUT:
@@ -644,34 +754,38 @@ export const ES = {
 				PERCENTAGE: 'Porcentaje',
 			},
 		},
-	},
-	INVITE_SECTION: {
-		TITLE: '¡Comparte e invita a tus amigos!',
-		TEXT:
-			'Al invitar a un amigo le regalas $10 de descuento en Headout y tú obtienes $10 de descuento cuando reserves con nosotros.',
-		INVITE_FRIENDS: 'Invitar amigos',
-	},
-	HELP_SECTION: {
-		DESC:
-			'Sólo haz clic aquí y te ayudaremos en seguida. ' +
-			'También puedes buscar la respuesta a tu pregunta en nuestra sección de ayuda.',
-		LINK: 'Obtener ayuda',
-	},
-	CREDITS_SECTION: {
-		EMPTY_CREDITS: {
-			TITLE: 'Total de Créditos Headout',
-			NOTE:
-				'Tienes cero créditos. Empieza a comprar experiencias en Headout y consigue créditos. Así de simple.',
+		INVITE_SECTION: {
+			TITLE: '¡Comparte e invita a tus amigos!',
+			TEXT:
+				'Al invitar a un amigo le regalas $10 de descuento en Headout y tú obtienes $10 de descuento cuando reserves con nosotros.',
+			INVITE_FRIENDS: 'Invitar amigos',
 		},
-		INFO: {
-			TITLE: '¿Cómo funcionan los Créditos Headout?',
+		HELP_SECTION: {
 			DESC:
-				'Puedes usar tus Créditos Headout para comprar cualquier experiencia con nosotros, en cualquier parte del mundo y ahorrar dinero. ' +
-				'Se aplicarán automáticamente en el último paso de tu reserva. Así de simple, ¿qué estás esperando?',
+				'Sólo haz clic aquí y te ayudaremos en seguida. ' +
+				'También puedes buscar la respuesta a tu pregunta en nuestra sección de ayuda.',
+			LINK: 'Obtener ayuda',
 		},
-		EXPLORE: 'Explora los mejores destinos',
-		BROWSE: 'Consulta la mejor selección de Headout',
+		CREDITS_SECTION: {
+			EMPTY_CREDITS: {
+				TITLE: 'Total de Créditos Headout',
+				NOTE:
+					'Tienes cero créditos. Empieza a comprar experiencias en Headout y consigue créditos. Así de simple.',
+			},
+			INFO: {
+				TITLE: '¿Cómo funcionan los Créditos Headout?',
+				DESC:
+					'Puedes usar tus Créditos Headout para comprar cualquier experiencia con nosotros, en cualquier parte del mundo y ahorrar dinero. ' +
+					'Se aplicarán automáticamente en el último paso de tu reserva. Así de simple, ¿qué estás esperando?',
+			},
+			EXPLORE: 'Explora los mejores destinos',
+			BROWSE: 'Consulta la mejor selección de Headout',
+		},
+		NO_RESERVATIONS: 'Todavía no has hecho ninguna reserva',
+		EXPLORE_NEW: 'Explora nuevas experiencias',
+		CITY: 'Ciudad',
 	},
+
 	//wishListModal.jsx
 	DPWL_DESCRIPTION: 'Esta experiencia ha  sido añadida a tu lista de deseos.',
 	DPWL_LOVE_THIS:
@@ -787,6 +901,8 @@ export const ES = {
 	CMN_MODIFY: 'Modificar',
 	CMN_PROMO_CODE: 'Código Promocional',
 	CMN_HEADOUT_DISCOUNT: 'Descuento de Headout',
+	CMN_HEADOUT_CREDITS: 'Créditos Headout',
+	CMN_HEADOUT_GIFT_CREDITS: 'Tarjeta de regalo Headout',
 	CMN_HEADOUT_WALLET: 'Billetera Headout',
 	CMN_FB_SIGN_IN: 'Inicia sesión para reservar más rápido',
 	CMN_CONTIUE_AS_GUEST: 'o continúa como invitado',
@@ -794,6 +910,7 @@ export const ES = {
 		'¿Tienes alguna pregunta? Chatea en vivo con nuestro equipo de atención al cliente 24/7',
 	CMN_NEED_HELP: '¿NECESITAS AYUDA?',
 	CMN_NEWLY_ARRIVED: 'Novedades',
+	CMN_NEW: 'Nuevo',
 	CMN_LOADING: 'Cargando ... ',
 	CMN_UNAVAILABLE: 'No disponible',
 	CMN_FROM: 'Desde',
@@ -845,6 +962,9 @@ export const ES = {
 		DS_TITLE: 'Headout está siempre contigo',
 		DS_SUBTITLE:
 			'Descarga nuestra aplicación móvil para una compra más fácil y rápida.\n¡Podemos enviarte el enlace de descarga para empezar de inmediato!',
+		TITLE: 'Headout en tu móvil',
+		SUBTITLE:
+			'Descárgate nuestra aplicación móvil para que tu compra sea más fácil y rápida.N¡Podemos enviarte el enlace de descarga para que empieces de inmediato!',
 	},
 
 	LANGUAGE: 'Idioma',
@@ -859,6 +979,7 @@ export const ES = {
 
 	// User Profile Page
 	UPP_TABS: {
+		SIGN_OUT: 'Cerrar sesión',
 		RESERVATIONS: 'Mis Reservas',
 		CREDITS: 'Créditos Headout',
 		LOGOUT: 'Cerrar Sesión',
@@ -867,6 +988,7 @@ export const ES = {
 		UPCOMING: 'Próximo',
 		PREV: 'Anterior',
 		MANAGE: 'Gestiona los detalles de todas tus reservas',
+		WISHLISTS: 'Listas De Deseos',
 	},
 	//CVR Boosters
 	CVRB: {
@@ -987,6 +1109,7 @@ export const ES = {
 
 	// Free Tours
 	FREE_TOUR_CONTENT: {
+		CTA: 'RESERVA AHORA',
 		HEADING:
 			'¡OBTÉN GRATIS UNA VISITA GUIADA A PIE! NORMALMENTE, ESTA VISITA COSTARÍA {0}.',
 		INFORMATION:
@@ -1012,6 +1135,7 @@ export const ES = {
 		WORLD_COLLECTION: 'Colecciones alrededor del mundo',
 		WORLD_EXPERIENCES: 'Experiencias alrededor del mundo',
 		SHOWING_RESULTS: 'Resultados para',
+		NOTHING_FOUND: 'No se encontró nada para {0}',
 	},
 	// Browser not supported popup
 	NOT_SUPPORTED_POPUP: {
@@ -1137,7 +1261,49 @@ export const ES = {
 			'Hemos encontrado una manera de salir y explorar el mundo desde la comodidad de tu sofá.',
 		CTA: '¡VÁMONOS!',
 	},
+	GIFT_CREDIT_SECTION: {
+		USER_DETAILS: {
+			HEADING: '¿Para quién es el regalo?',
+			SUB_TEXT: 'Es un regalo para mí',
+			EMAIL_PLACEHOLDER: 'Enviaremos el recibo a este correo electrónico',
+			GIFT_EMAIL_PLACEHOLDER:
+				'Enviaremos los créditos a este correo electrónico',
+			GIFT_MESSAGE: 'Envía un mensaje con tu regalo',
+		},
+		BANNER_CONTENT: 'Some copy gift credits',
+		HEADER_CONTENT: 'Tarjeta de regalo Headout',
+		CONFIRMATION_PAGE: {
+			HEADING: 'Gracias por regalar créditos de Headout',
+			SUB_HEADING:
+				'Hemos enviado tu regalo a {0}. Pide a tu amigo(a) que compruebe su correo electrónico.',
+			BONUS_AMOUNT: 'Créditos recibidos',
+		},
+		BOOSTER: {
+			FREE_CANCELLATION: 'Cancelación gratuita',
+			VALIDITY: 'Validez ilimitada',
+		},
+		GIFT_CREDIT_TERMS: 'Condiciones de uso de los Créditos Headout,',
+	},
+	SELF_CREDIT_SECTION: {
+		HEADER_CONTENT: 'Créditos Headout',
+		CONFIRMATION_PAGE: {
+			HEADING: 'Gracias por comprar Créditos Headout',
+			SUB_HEADING:
+				'Hemos añadido los créditos a tu billetera Headout. Para utilizar estos créditos para tu próxima reserva en Headout o para consultar tu saldo, utiliza el mismo correo electrónico para iniciar sesión.',
+			CTA_TEXT: 'Inicia sesión para ver tus Créditos Headout',
+		},
+		SELF_CREDIT_TERMS: 'Condiciones de uso de los Créditos Headout,',
+	},
+	FUTURE_DISCOUNTS: {
+		CONFIRMATION_PAGE: {
+			HEADING: 'Pago confirmado',
+			SUB_HEADING: 'Has comprado la experiencia ',
+		},
+	},
+	TOTAL_PAID: 'Total pagado',
 	PURCHASE_AND_GIFT_CREDITS: {
+		TOP_CITIES:
+			'Utiliza tus créditos para reservar cualquier experiencia alrededor del mundo',
 		HEADING:
 			'Adquirir Créditos Headout es la forma más fácil de experimentar el mundo de nuevo, con la flexibilidad y el ahorro que estás buscando.',
 		IS_GIFT_CREDITS: '¿Es para regalo?',
@@ -1643,8 +1809,22 @@ export const ES = {
 	HOME_PAGE: {
 		CITIES_HEADING: 'Ciudades más populares',
 	},
+	HEADER: {
+		MORE_ELEMENTS_SECTION: {
+			AFFILIATE_LOGIN: 'Inicio de sesión para afiliados',
+			BLOG: 'Blog',
+			PARTNER: 'Socios',
+			ABOUT_US: 'Conócenos',
+			DOWNLOAD_APP: 'Descargar App',
+		},
+	},
 	SELECT_OPTION: 'Selecciona una opción',
 	PLEASE_SELECT: 'Por favor, selecciona una opción',
+
+	COLLECTIONS_IN: 'Colecciones en {0}',
+	TOP_COLLECTIONS_IN: 'Las mejores colecciones en {0}',
+	TOP_COLLECTIONS: 'Experiencias más populares',
+
 	DOWNLOAD_APPS: {
 		TITLE: '¡El mundo en un solo clic!',
 		SUB_HEADING:
@@ -1689,4 +1869,29 @@ export const ES = {
 		CARD: 'Tarjeta de crédito o débito',
 		IDEAL_CHECKOUT: 'iDEAL',
 	},
+
+	MY_WISHLIST_SINGULAR: 'Mi lista de deseos',
+	MY_WISHLIST_PLURAL: 'Mis listas de deseos',
+	LISTING_SINGULAR: '{0} Experiencia',
+	LISTING_PLURAL: '{0} Experiencias',
+	WISHLIST_CREATE_NEW: 'Crear una nueva lista de deseos',
+	WISHLIST_CREATE_BUTTON: 'Crear',
+	WISHLIST_EXPLORE_MORE: 'EXPLORAR MÁS',
+	WISHLIST_EMPTY_WISHLIST:
+		'¡Uy! Parece que has olvidado llenar tu lista de deseos.',
+	// Wishlist toast notifs
+	WISHLIST_TOAST_NEW_LIST: 'Has creado una nueva lista de deseos',
+	WISHLIST_TOAST_ADDED_TO_LIST: 'Añadido a la lista de deseos',
+	WISHLIST_TOAST_REMOVED_FROM_LIST: 'Eliminado de la lista de deseos',
+	ADD_TO_WISHLIST: 'Agregar a la lista de deseos',
+	// product page
+	WISHLIST_BTN_SAVED: 'Guardado',
+	WISHLIST_BTN_SAVE: 'Guardar',
+
+	// Loading spinner
+	LOADING: 'Cargando...',
+	// Welcome toast
+	WELCOME_TOAST: 'Bienvenido(a) {0}',
+	//collection page/footer
+	PLUS_MORE: 'Ver +{0}',
 };

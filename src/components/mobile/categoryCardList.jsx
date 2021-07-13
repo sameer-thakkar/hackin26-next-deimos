@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import CategoryCard from './categoryCard';
 import { getCategoryUrl } from 'Utils/categoryUtils';
+import { strings } from 'Constants/strings';
 
 const CategoryCardList = ({
 	categoryIds,
@@ -62,9 +63,10 @@ const CategoryCardList = ({
 				clickUrlHref={`/[lang]/category/[id]/?id=${category.get(
 					'id',
 				)}&lang=${paramLang}`}
-				moreText={`+${
-					filteredCategoryIds.size - categoryLimit + 1
-				} more`}
+				moreText={strings.formatString(
+					strings.PLUS_MORE,
+					filteredCategoryIds.size - categoryLimit + 1,
+				)}
 			/>
 		);
 	}

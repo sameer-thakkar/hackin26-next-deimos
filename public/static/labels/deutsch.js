@@ -22,6 +22,12 @@ export const DE = {
 		title: 'Headout Tipps',
 		description: 'Speziell für Sie kuratierte Aktivitäten',
 	},
+	CTP_STAY_AT_HOME_GIFT: {
+		title: 'Das perfekte Geschenk für die Zeit zu Hause',
+		description:
+			'Auf der Suche nach dem perfekten Geschenk für Ihre Liebsten, das sowohl genial als auch einfach zu kaufen und sicher ist? Kein Problem!',
+		CTA: 'Los gehts',
+	},
 	/* ************* Tourlist Page *************** */
 
 	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
@@ -30,6 +36,7 @@ export const DE = {
 	CP_PRICE_LOW_HIGH: 'Niedrigster Preis',
 	CP_PRICE_HIGH_LOW: 'Höchster Preis',
 	CP_TOP_CARD_DESC: '{0} Erlebnisse in {1}',
+	WHAT_CUSTOMERS_LOVE: 'Gästebewertungen: {0} in {1}',
 
 	// mobile expandedCategoryPage.jsx
 	CPEX_TITLE:
@@ -49,6 +56,8 @@ export const DE = {
 	CPTF_NOON: 'nachmittags',
 	CPTF_EVE: 'spätnachmittags',
 	CPTF_NIGHT: 'abends',
+	TIME_ONWARDS: 'Ab {0}',
+	FROM_TO_TIME: '{0} bis {1} Uhr',
 
 	// Mobile Sticky Footer, image - https://imgur.com/jgvZWiO.jpg
 	STICKY_FOOTER: {
@@ -79,6 +88,8 @@ export const DE = {
 	BBC_LOGIN_INFO:
 		'Melden Sie sich an, um {0} Cashback in Form von Headout Credits zu erhalten, und sparen Sie bei Ihrem nächsten Erlebnis. ' +
 		'Unbegrenzte Gültigkeit.',
+	BBC_SAVE_DISCOUNT: 'Sie sparen {0} %',
+	ONLINE: 'Online',
 
 	//productCard.jsx
 	//Newly Arrived
@@ -115,6 +126,11 @@ export const DE = {
 	PPD_FLEXI_HOURS: 'Flexible Zeiten',
 	PPD_FREE_CANCEL: 'Kostenfreie Stornierung',
 	PPD_CASHBACK: 'Bis zu {0} Cashback',
+	PPD_GROUP_SIZE: 'Gruppengröße {0}',
+	PPD_SUITABLE_FOR_FAMILY: 'Für Familien',
+	PPD_SUITABLE_FOR_KIDS: 'Für Kinder',
+	PPD_SUITABLE_FOR_COUPLE: 'Für Paare',
+	PPD_SUITABLE_FOR_ANYONE: 'Für jedermann',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Highlights',
@@ -125,7 +141,7 @@ export const DE = {
 	PP_HEADING_MY_TICKETS: 'Ticketinformationen',
 	PP_HEADING_WHERE: 'Adresse',
 	PP_LABEL_VIEW_GMAP: 'Auf Google Maps einsehen',
-	PP_TRENDING: 'Trending',
+	PP_TRENDING: 'Im Trend',
 
 	// readMoreBox.jsx, PPRM
 	PPRM_READ_MORE: '+ weiterlesen',
@@ -144,6 +160,8 @@ export const DE = {
 		1: 'Furchtbar',
 	},
 	PPPR_LOAD_MORE: '{0} weitere Bewertungen ansehen',
+	CUSTOMER_REVIEWS: '{0} Gästebewertungen',
+	REVIEW_COUNT: '{0} Bewertungen',
 
 	// productBottomTrsutInfo.jsx PBTI
 	PBTI_TITLE_1: '100 % SICHERE ZAHLUNGEN',
@@ -161,7 +179,9 @@ export const DE = {
 	YES: 'Ja',
 	NO: 'Nein',
 	PPMI_MISSING_ANY_INFO: 'Fehlende Informationen?',
-	PPMO_LET_US_KNOW: 'Sagen Sie uns, was fehlt',
+	PPMO_LET_US_KNOW: 'Fehlt etwas? Sagen Sie es uns im ',
+	PPMI_CHAT: 'Chat',
+	PPMI_THANKS: 'Vielen Dank für Ihr Feedback.',
 
 	// common
 	VP_SEAT: { singular: 'Sitzplatz', plural: 'Sitzplätze' },
@@ -208,6 +228,7 @@ export const DE = {
 		FOOTNOTE: '* Alle Preise sind in {0}',
 		WHICH_DAY: 'Welches Datum?',
 	},
+	TIMELIST_TIMEZONE_DISCLAIMER: '* Die Startzeit ist in Ihrer Zeitzone {0}',
 
 	// timeListItem.jsx
 	VPTLI_ENTER_INFO: 'Einlass jederzeit während der Betriebszeiten',
@@ -238,6 +259,7 @@ export const DE = {
 
 	// bottomBar.jsx
 	NEXT: 'Weiter',
+	PREVIOUS: 'Zurück',
 	/* ************** Booking Page ******************* */
 	// orderCard.jsx
 	BPOC_STATUS: {
@@ -307,6 +329,62 @@ export const DE = {
 			singular: 'Half Fare Card oder SBB GA',
 			plural: 'Half Fare Card oder SBB GA',
 		},
+		RESIDENT_IN_CATALONIA: {
+			singular: 'Einwohner Kataloniens',
+			plural: 'Einwohner Kataloniens',
+		},
+		ADULT_REFUNDABLE: {
+			singular: 'Erwachsener (erstattungsfähig)',
+			plural: 'Erwachsene (erstattungsfähig)',
+		},
+		CHILD_REFUNDABLE: {
+			singular: 'Kind (erstattungsfähig)',
+			plural: 'Kinder (erstattungsfähig)',
+		},
+		GENERAL_REFUNDABLE: {
+			singular: 'Allgemein (erstattungsfähig)',
+			plural: 'Personen (erstattungsfähig)',
+		},
+		SENIOR_REFUNDABLE: {
+			singular: 'Senior (erstattungsfähig)',
+			plural: 'Senioren (erstattungsfähig)',
+		},
+		RESIDENT: { singular: 'Einwohner', plural: 'Einwohner' },
+		TOURIST: { singular: 'Tourist', plural: 'Touristen' },
+		DISCOUNTED_TICKETS: {
+			singular: 'Ermäßigtes Ticket',
+			plural: 'Ermäßigte Tickets',
+		},
+		PRIVATE_GROUP: {
+			singular: 'Private Gruppe',
+			plural: 'Private Gruppen',
+		},
+		SMALL_GROUP: { singular: 'Kleine Gruppe', plural: 'Kleine Gruppen' },
+		UNEMPLOYED: { singular: 'Arbeitsloser', plural: 'Arbeitslose' },
+		REDUCED_PRICE: {
+			singular: 'Ermäßigter Preis',
+			plural: 'Ermäßigte Preise',
+		},
+		DISABLED_PERSON: {
+			singular: 'Person mit Behinderung',
+			plural: 'Menschen mit Behinderung',
+		},
+		FAMILY_2_ADULT_1_CHILD: {
+			singular: 'Familie (2 Erwachsene + 1 Kind)',
+			plural: 'Familien (2 Erwachsene + 1 Kind)',
+		},
+		FAMILY_2_ADULT_2_CHILDREN: {
+			singular: 'Familie (2 Erwachsene + 2 Kinder)',
+			plural: 'Familien (2 Erwachsene + 2 Kinder)',
+		},
+		FAMILY_2_ADULT_3_CHILDREN: {
+			singular: 'Familie (2 Erwachsene + 3 Kinder)',
+			plural: 'Familien (2 Erwachsene + 3 Kinder)',
+		},
+		FAMILY_2_ADULT_4_CHILDREN: {
+			singular: 'Familie (2 Erwachsene + 4 Kinder)',
+			plural: 'Familien (2 Erwachsene + 4 Kinder)',
+		},
 	},
 	CP_ABOVE_X_YEAR: 'ab {0} Jahre',
 	CP_X_TO_Y_YEAR: '{0} bis {1} Jahre',
@@ -338,6 +416,7 @@ export const DE = {
 	CP_CONFIRM_BOOKING: 'MEINE BUCHUNG BESTÄTIGEN',
 	CP_CTA: 'ZUM LETZTEN SCHRITT',
 	CP_TOTAL_IN_CURRENCY: 'Gesamtbetrag (in {0})',
+	CP_YOU_PAY: 'Sie zahlen {0} ',
 
 	// bookingSummaryCard.jsx
 	CP_RECEIVE_CASHBACK: 'Sie erhalten {0} Cashback',
@@ -353,6 +432,7 @@ export const DE = {
 			'Der hier angegebene Preis ist in {0} gemäß dem aktuellen Umrechnungskurs. Ihre Karte wird in {1} belastet.',
 	},
 	CP_TOTAL_PAYABLE: 'Gesamtbetrag',
+	CP_TOTAL_PAYABLE_CURRENCY: 'Gesamtbetrag (in {0})',
 
 	// trustIcons.jsx, image- https://imgur.com/K0tyAht.jpg
 	CPTI_ENCRYPTION: '256-Bit-Verschlüsselung',
@@ -443,6 +523,13 @@ export const DE = {
 	},
 	CPCF_FIRST_NAME: { displayname: 'Vorname', prompt: '' },
 	CPCF_LAST_NAME: { displayname: 'Nachname', prompt: '' },
+
+	CPUD_ERROR_VALUE: 'Bitte einen gültigen Wert eingeben', // text input
+	CPUD_CARD_ERROR_NAME: 'Bitte einen gültigen Karteninhabernamen eingeben',
+	CPUD_CARD_ERROR_NUMBER: 'Bitte eine gültige Kartennummer eingeben',
+	CPUD_CARD_ERROR_MONTH: 'Ungültiger Monat',
+	CPUD_CARD_ERROR_YEAR: 'Ungültiges Jahr',
+	CPUD_CARD_ERROR_CVV: 'Ungültiger CVV-Code',
 
 	//checkoutScreen.jsx
 	CPPM_CONTEXT_ERROR_BOARD: {
@@ -669,6 +756,9 @@ export const DE = {
 			EXPLORE: 'Die besten Städte entdecken',
 			BROWSE: 'Headout Tipps ansehen',
 		},
+		NO_RESERVATIONS: 'Sie haben noch keine Buchung vorgenommen.',
+		EXPLORE_NEW: 'Neue Aktivitäten entdecken',
+		CITY: 'Stadt',
 	},
 	//wishListModal.jsx
 	DPWL_DESCRIPTION: 'Diese Angebot wurde zu Ihrer Wunschliste hinzugefügt.',
@@ -770,6 +860,7 @@ export const DE = {
 	FT_COMPANY_BLOG: 'Unternehmensblog',
 	FT_AFFILIATES_PORTAL: 'Affiliates',
 	FT_SP_SUPPORT: 'Partner Support',
+
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'Zur Startseite',
 	CMN_ABOUT_US: 'Über uns',
@@ -817,6 +908,7 @@ export const DE = {
 	},
 	CMN_HELP: 'HILFE',
 	CMN_CLOSE: 'Schließen',
+
 	PRODUCT_META_DESCRIPTION:
 		'Buchen Sie jetzt Ihre {0} {1} Tickets! Die besten Preise und Angebote für {0}. Weitere Informationen, Zeiten, Bewertungen und Fotos finden Sie hier.',
 	TICKETS: 'Tickets',
@@ -862,6 +954,7 @@ export const DE = {
 		UPCOMING: 'Bevorstehend',
 		PREV: 'Vergangen',
 		MANAGE: 'Verwalten Sie Ihre vergangenen und bevorstehenden Buchungen',
+		WISHLISTS: 'Wunschliste',
 	},
 	//CVR Boosters
 	CVRB: {
@@ -1004,6 +1097,7 @@ export const DE = {
 		WORLD_COLLECTION: 'Weltweite Kategorien',
 		WORLD_EXPERIENCES: 'Weltweite Erlebnisse',
 		SHOWING_RESULTS: 'Suchergebnisse für',
+		NOTHING_FOUND: 'Keine Ergebnisse für {0}',
 	},
 	// Browser not supported popup
 	NOT_SUPPORTED_POPUP: {
@@ -1129,6 +1223,8 @@ export const DE = {
 			'Kein Problem – mit Headout können Sie die Welt bequem von Ihrem Sofa aus entdecken.',
 		CTA: 'LOS GEHTS',
 	},
+
+	TOTAL_PAID: 'Gesamtbetrag',
 	PURCHASE_AND_GIFT_CREDITS: {
 		HEADING:
 			'Mit Headout Credits können Sie bald wieder die Welt entdecken – flexibel, einfach, preisgünstig.',
@@ -1353,6 +1449,11 @@ export const DE = {
 				},
 			},
 		},
+		WALLET_PAGE_BUY_CREDITS: {
+			BASE_CURRENCY: 'Das entspricht',
+			VALIDITY: 'Credits haben eine unbegrenzte Gültigkeit',
+		},
+
 		REGULAR_BOOKING: {
 			HEADING: 'Erlebnis sofort buchen',
 			SUB_TEXT:
@@ -1624,8 +1725,22 @@ export const DE = {
 	HOME_PAGE: {
 		CITIES_HEADING: 'Beliebte Städte',
 	},
+	HEADER: {
+		MORE_ELEMENTS_SECTION: {
+			AFFILIATE_LOGIN: 'Affiliate Login',
+			BLOG: 'Blog',
+			PARTNER: 'Partner',
+			ABOUT_US: 'Über uns',
+			DOWNLOAD_APP: 'App herunterladen',
+		},
+	},
 	SELECT_OPTION: 'Option wählen',
 	PLEASE_SELECT: 'Bitte eine Option wählen',
+
+	COLLECTIONS_IN: 'Kategorien in {0}',
+	TOP_COLLECTIONS_IN: 'Top-Kategorien in {0}',
+	TOP_COLLECTIONS: 'Die besten Kategorien',
+
 	DOWNLOAD_APPS: {
 		TITLE: 'Die Welt mit einem Klick',
 		SUB_HEADING:
@@ -1670,4 +1785,27 @@ export const DE = {
 		IDEAL_CHECKOUT: 'iDEAL',
 	},
 	BROWSE_BY_CATEGORIES: 'Kategorien durchstöbern',
+
+	// Wishlist
+	MY_WISHLIST_SINGULAR: 'Meine Wunschliste',
+	MY_WISHLIST_PLURAL: 'Meine Wunschlisten',
+	LISTING_SINGULAR: '{0} Erlebnis',
+	LISTING_PLURAL: '{0} Erlebnisse',
+	WISHLIST_CREATE_NEW: 'Wunschliste erstellen',
+	WISHLIST_EXPLORE_MORE: 'MEHR ENTDECKEN',
+	WISHLIST_EMPTY_WISHLIST: 'Hoppla! Ihre Wunschliste ist leer.',
+	// Wishlist toast notifs
+	WISHLIST_TOAST_NEW_LIST: 'Neue Wunschliste erstellt',
+	WISHLIST_TOAST_ADDED_TO_LIST: 'Zur Wunschliste hinzugefügt',
+	WISHLIST_TOAST_REMOVED_FROM_LIST: 'Von der Wunschliste entfernt',
+	ADD_TO_WISHLIST: 'Zur Wunschliste hinzufügen',
+	WISHLIST_BTN_SAVED: 'Gespeichert',
+	WISHLIST_BTN_SAVE: 'Speichern',
+
+	// Loading spinner
+	LOADING: 'Wird geladen...',
+	// Welcome toast
+	WELCOME_TOAST: 'Willkommen {0}',
+	//collection page/footer
+	PLUS_MORE: 'über {0} mehr',
 };

@@ -1,19 +1,28 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { formatTime } from 'Utils/dateUtils';
+import { formatTimeLocalised } from 'Utils/dateUtils';
+
 import { CheckMarkSvg } from 'Assets/svg/tourListPage';
 import { strings } from 'Constants/strings';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { useRouter } from 'next/router';
 
 const TimeRange = ({ timeRange, onClick, isChecked }) => {
+	const {
+		query: { lang = 'en' },
+	} = useRouter();
 	const { from, to, name } = timeRange;
+
 	const timeRangeText = to
 		? strings.formatString(
 				strings.FROM_TO_TIME,
-				formatTime(from),
-				formatTime(to),
+				formatTimeLocalised(from, lang),
+				formatTimeLocalised(to, lang),
 		  )
-		: strings.formatString(strings.TIME_ONWARDS, formatTime(from));
+		: strings.formatString(
+				strings.TIME_ONWARDS,
+				formatTimeLocalised(from, lang),
+		  );
 
 	return (
 		<div className='time-range' onClick={onClick}>

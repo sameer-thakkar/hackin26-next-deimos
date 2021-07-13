@@ -15,6 +15,7 @@ import { bookingFlowPush } from 'Utils/bookingFlowUtils';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { LongRightArrowSvg, PencilEditSvg } from 'Assets/svg/bookingPage';
 import { setBookingVariantId } from 'Actions/booking';
+import { strings } from 'Constants/strings';
 
 class SeatmapTour extends SeatmapTourBase {
 	static propTypes = {
@@ -26,7 +27,7 @@ class SeatmapTour extends SeatmapTourBase {
 	};
 
 	removedSeatWithId = id => {
-		notify.show('Seat Removed', 'success', 2000);
+		notify.show(strings.VPSM_SEAT_REMOVED, 'success', 2000);
 		const { currentSelectedSeats } = this.state || {};
 		if (
 			this.seatmapIframe &&

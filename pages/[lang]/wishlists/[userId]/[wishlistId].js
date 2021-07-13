@@ -16,6 +16,7 @@ import { productStore } from 'Reducers/product';
 import { injectReducers, withReducers } from 'Store/injectReducers';
 /* Constants */
 import { PAGE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const WishlistPageElements = props => {
 	return PlatformUtils.isDesktop() ? <WishlistPage {...props} /> : null;
@@ -24,7 +25,7 @@ const WishlistPageElements = props => {
 WishlistPageElements.getInitialProps = async ({ store, req, query }) => {
 	const { userId } = query;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
-	const getTitle = () => 'My Wishlists';
+	const getTitle = () => strings.MY_WISHLIST_PLURAL;
 	const getCanonicalUrl = ({ params }) =>
 		`/wishlists/${params.userId}/${params.wishlistId}`;
 	const isNoIndex = () => true;

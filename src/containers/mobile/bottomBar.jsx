@@ -79,8 +79,8 @@ class BottomBarElements extends React.Component {
 			: '';
 		const localDateTime = moment(`${selectedDate} ${selectedTime || ''}`);
 		return hasSingleTour
-			? localDateTime.format(`hh:mm A [${timeZone}]`)
-			: localDateTime.format(`MMM D, hh:mm A [${timeZone}]`);
+			? localDateTime.format(`LT [${timeZone}]`)
+			: localDateTime.format(`MMM D, LT [${timeZone}]`);
 	};
 
 	getTourFromTourId = tourId =>

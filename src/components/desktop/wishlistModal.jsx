@@ -136,7 +136,7 @@ class WishlistModalElements extends React.PureComponent {
 				/>
 				<div className='wishlist-container'>
 					<p className='block core-text core-text-header wishlist-header-text'>
-						Add to Wishlist
+						{strings.ADD_TO_WISHLIST}
 					</p>
 					<hr className='core-section-divider section-divider' />
 					<p className='block core-text wishlist-text'>
@@ -145,7 +145,7 @@ class WishlistModalElements extends React.PureComponent {
 					{userId ? (
 						<div className='wishlist-action-container'>
 							<TextInputBox
-								placeholder='Create new wishlist'
+								placeholder={strings.WISHLIST_CREATE_NEW}
 								name='title'
 								value={this.state.titleInputText}
 								maxLength={100}
@@ -167,7 +167,7 @@ class WishlistModalElements extends React.PureComponent {
 								styleClassName='cta-button'
 								onClick={this.onHandleSubmit}
 							>
-								Create
+								{strings.WISHLIST_CREATE_BUTTON}
 							</Button>
 						</div>
 					) : null}
@@ -296,7 +296,7 @@ const mapDispatchToProps = dispatch => ({
 	},
 	onCreateWishlist(userId, title) {
 		return dispatch(createWishlist(userId, title)).then(json => {
-			notify.show('Created new wishlist', 'success', 2000);
+			notify.show(strings.WISHLIST_TOAST_NEW_LIST, 'success', 2000);
 			return json;
 		});
 	},
@@ -304,7 +304,7 @@ const mapDispatchToProps = dispatch => ({
 		return dispatch(
 			createAndAddToWishlist(userId, title, [productId]),
 		).then(json => {
-			notify.show('Added to wishlist', 'success', 2000);
+			notify.show(strings.WISHLIST_TOAST_ADDED_TO_LIST, 'success', 2000);
 			return json;
 		});
 	},
@@ -312,14 +312,22 @@ const mapDispatchToProps = dispatch => ({
 		return dispatch(
 			removeProductsFromWishlist(wishlistId, productIds),
 		).then(json => {
-			notify.show('Removed from wishlist', 'success', 2000);
+			notify.show(
+				strings.WISHLIST_TOAST_REMOVED_FROM_LIST,
+				'success',
+				2000,
+			);
 			return json;
 		});
 	},
 	onAddProductsToWishlist(wishlistId, productIds) {
 		return dispatch(addProductsToWishlist(wishlistId, productIds)).then(
 			json => {
-				notify.show('Added to wishlist', 'success', 2000);
+				notify.show(
+					strings.WISHLIST_TOAST_ADDED_TO_LIST,
+					'success',
+					2000,
+				);
 				return json;
 			},
 		);

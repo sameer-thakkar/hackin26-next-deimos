@@ -1,13 +1,13 @@
 import moment from 'moment';
 import {
 	FIELD_DESCRIPTION,
-	FIELD_ERROR,
 	FIELD_LEVEL,
 	FIELD_NAME,
 	PAYMENT_FIELD_NAME,
 } from 'Constants/constants';
 import { INPUT_FIELD_IDS } from 'Constants/inputFields';
 import { isEmptyString } from './gen';
+import { strings } from 'Constants/strings';
 
 export const UNKNOWN_ERROR =
 	'Oops. Some error occurred. Try reloading the page';
@@ -135,15 +135,15 @@ export const getUserFieldErrorMessage = field => {
 	const { name } = field;
 	switch (name) {
 		case FIELD_NAME.NAME:
-			return FIELD_ERROR.NAME;
+			return strings.CPUD_ERROR_NAME;
 		case FIELD_NAME.EMAIL:
-			return FIELD_ERROR.EMAIL;
+			return strings.CPUD_ERROR_EMAIL;
 		case FIELD_NAME.PHONE:
-			return FIELD_ERROR.PHONE;
+			return strings.CPUD_ERROR_PHONE;
 		case FIELD_NAME.WEIGHT:
-			return FIELD_ERROR.WEIGHT;
+			return strings.CPUD_ERROR_WEIGHT;
 		default:
-			return 'Please enter a valid value';
+			return strings.CPUD_ERROR_VALUE;
 	}
 };
 
@@ -206,15 +206,15 @@ export const getUserFieldAutocompleteText = ({ name }) => {
 export const getPaymentFieldErrorMessage = name => {
 	switch (name) {
 		case PAYMENT_FIELD_NAME.CARD_HOLDER_NAME:
-			return 'Please enter a valid card holder name';
+			return strings.CPUD_CARD_ERROR_NAME;
 		case PAYMENT_FIELD_NAME.CARD_NUMBER:
-			return 'Please enter a valid card number';
+			return strings.CPUD_CARD_ERROR_NUMBER;
 		case PAYMENT_FIELD_NAME.MONTH:
-			return 'Invalid month';
+			return strings.CPUD_CARD_ERROR_MONTH;
 		case PAYMENT_FIELD_NAME.YEAR:
-			return 'Invalid year';
+			return strings.CPUD_CARD_ERROR_YEAR;
 		case PAYMENT_FIELD_NAME.CVV:
-			return 'Invalid CVV';
+			return strings.CPUD_CARD_ERROR_CVV;
 		default:
 			return '';
 	}
@@ -230,23 +230,21 @@ export const validateCardDetailsInBookingData = cardDetails => {
 	const numberError = () =>
 		checkCardDetail(cardNumber, 1, 19, null, null)
 			? ''
-			: 'Please enter a valid card number';
+			: strings.CPUD_CARD_ERROR_NUMBER;
 	const monthError = () =>
 		checkCardDetail(month, 1, 2, 1, 12)
 			? ''
-			: 'Please enter a valid month for card expiry';
+			: strings.CPUD_CARD_ERROR_MONTH;
 	const yearError = () =>
-		checkCardDetail(year, 2, 2, 17, 99)
-			? ''
-			: 'Please enter a valid year for card expiry';
+		checkCardDetail(year, 2, 2, 17, 99) ? '' : strings.CPUD_CARD_ERROR_YEAR;
 	const cvvError = () =>
 		checkCardDetail(cvv, 3, 4, null, null)
 			? ''
-			: 'Please enter a valid CVV';
+			: strings.CPUD_CARD_ERROR_CVV;
 	const nameError = () =>
 		cardHolderName && cardHolderName.length > 0
 			? ''
-			: 'Please enter Card Holder Name';
+			: strings.CPUD_CARD_ERROR_NAME;
 	const error =
 		numberError() ||
 		monthError() ||

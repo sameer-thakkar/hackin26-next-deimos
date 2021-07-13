@@ -40,7 +40,7 @@ const SingleDateSection = ({
 	const timezone = isDigitalExperienceCity ? getLocalTimezoneSuffix() : '';
 	const isSingleTime = isSingleTimeProduct(inventoryStructure);
 	const dateTimeString = isSingleTime
-		? dateTime.format(`ddd, D MMM YYYY, h:mm A [${timezone}]`)
+		? dateTime.format(`ddd, D MMM YYYY, LT [${timezone}]`)
 		: dateTime.format('ddd, D MMM YYYY');
 
 	return (

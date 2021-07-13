@@ -6,6 +6,7 @@ import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import Accordion from './accordion';
 import { useAmp } from 'next/amp';
+import { useRouter } from 'next/router';
 
 const Container = styled.div`
 	margin-top: 4.4rem;
@@ -33,7 +34,11 @@ const SectionHeading = styled.h2`
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	letter-spacing: 0.8px;
 	font-size: 2.4rem;
-	text-transform: capitalize;
+	${props =>
+		// language specific capitalisation
+		props.isENorDE
+			? 'text-transform: capitalize;'
+			: '&::first-letter { text-transform: uppercase;} '};
 
 	@media (max-width: 768px) {
 		font-size: 2.1rem;
@@ -187,12 +192,18 @@ const AccordionContentSection = ({
 
 	const isAmp = useAmp();
 
+	const {
+		query: { lang = 'en' },
+	} = useRouter();
+
 	return (
 		<Container>
 			<AmpAccordionWrapper isAmp={isAmp}>
 				<Accordion
 					header={
-						<SectionHeading>
+						<SectionHeading
+							isENorDE={lang === 'en' || lang === 'de'}
+						>
 							{extractedHeading?.toLowerCase()}
 						</SectionHeading>
 					}

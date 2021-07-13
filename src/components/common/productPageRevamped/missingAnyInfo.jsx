@@ -8,6 +8,7 @@ import { strings } from 'Constants/strings';
 import { BondSvgSvg, SadSvgSvg } from 'Assets/svg/product';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import { useRouter } from 'next/router';
 
 const Wrapper = styled.div`
 	display: flex;
@@ -79,7 +80,7 @@ const HeaderChatButton = styled.a`
 	padding: 0.8rem 1.2rem;
 	margin-top: 9px;
 	display: block;
-	width: 60px;
+	width: fit-content;
 	text-align: center;
 	span {
 		text-transform: uppercase;
@@ -93,73 +94,73 @@ const HeaderChatButton = styled.a`
 	}
 `;
 
-class MissingAnyInfo extends React.Component {
-	static propTypes = {
-		product: PropTypes.object.isRequired,
-	};
+function MissingAnyInfo() {
+	const [yesClick, setYesClick] = React.useState(false);
+	const [noClick, setNoClick] = React.useState(false);
 
-	state = {
-		noClick: false,
-		yesClick: false,
-	};
+	const {
+		query: { lang = 'en' },
+	} = useRouter();
 
-	onYesClick = () => {
+	const onYesClick = () => {
 		if (PlatformUtils.isDesktop()) {
 			openChat();
 		}
-		this.setState({ noClick: false, yesClick: true });
+		setYesClick(true);
 	};
 
-	onNoClick = () => {
-		this.setState({ noClick: true, yesClick: false });
+	const onNoClick = () => {
+		setNoClick(true);
 	};
 
-	componentName = 'missing-info';
-
-	render() {
-		if (this.state.noClick) {
-			return (
-				<Wrapper>
-					<Title className=' green'>
-						<BondSvgSvg />
-						<span>Thank you for your feedback.</span>
-					</Title>
-				</Wrapper>
-			);
-		} else if (this.state.yesClick) {
-			const chatHtml = (
-				<HeaderChatButton onClick={openChat}>
-					<LSpan>{strings.CMN_CONTACT.chat}</LSpan>
-				</HeaderChatButton>
-			);
-			return (
-				<Wrapper>
-					<Title className=' blue'>
-						<SadSvgSvg />
-						<span>
-							{strings.PPMO_LET_US_KNOW}
-							{PlatformUtils.isDesktop() ? ' chat.' : chatHtml}
-						</span>
-					</Title>
-				</Wrapper>
-			);
-		}
+	if (noClick) {
+		return (
+			<Wrapper>
+				<Title className=' green'>
+					<BondSvgSvg />
+					<span>{strings.PPMI_THANKS}</span>
+				</Title>
+			</Wrapper>
+		);
+	} else if (yesClick) {
+		const chatHtml = (
+			<HeaderChatButton onClick={openChat}>
+				<LSpan>{strings.PPMI_CHAT}</LSpan>
+			</HeaderChatButton>
+		);
 		return (
 			<Wrapper>
 				<Title>
-					<LSpan>{strings.PPMI_MISSING_ANY_INFO}</LSpan>
+					<SadSvgSvg />
+					<span>
+						{strings.PPMO_LET_US_KNOW}
+						{PlatformUtils.isDesktop()
+							? `${lang === 'pt' ? 'chat' : strings.PPMI_CHAT}`
+							: chatHtml}
+					</span>
 				</Title>
-				<ActionItems>
-					<div onClick={this.onYesClick}>
-						<LSpan>{strings.YES}</LSpan>
-					</div>
-					<div onClick={this.onNoClick}>
-						<LSpan>{strings.NO}</LSpan>
-					</div>
-				</ActionItems>
 			</Wrapper>
 		);
 	}
+	return (
+		<Wrapper>
+			<Title>
+				<LSpan>{strings.PPMI_MISSING_ANY_INFO}</LSpan>
+			</Title>
+			<ActionItems>
+				<div onClick={onYesClick}>
+					<LSpan>{strings.YES}</LSpan>
+				</div>
+				<div onClick={onNoClick}>
+					<LSpan>{strings.NO}</LSpan>
+				</div>
+			</ActionItems>
+		</Wrapper>
+	);
 }
+
+MissingAnyInfo.propTypes = {
+	product: PropTypes.object.isRequired,
+};
 
 export default MissingAnyInfo;

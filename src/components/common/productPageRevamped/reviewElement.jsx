@@ -1,12 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+import moment from 'moment-timezone';
 
 import Image from 'Components/common/lazyImage';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Rating from 'Components/common/productPageRevamped/rating';
 
-import { format } from 'Utils/dateUtils';
 import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -116,7 +116,7 @@ export default function ReviewElement({
 	reviewerImageUrl,
 	reviewTime,
 }) {
-	const getReviewTime = () => format(reviewTime, 'mmmm, yyyy');
+	const getReviewTime = () => moment(reviewTime).format('MMMM YYYY');
 
 	const getCapitalizedFirstName = () => {
 		return capitalizeFirstLetter(getFirstName(nonCustomerName));

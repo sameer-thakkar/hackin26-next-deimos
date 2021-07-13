@@ -40,7 +40,10 @@ class SelectorModal extends React.Component {
 			if (!filteredList.length) {
 				return (
 					<LP>
-						Nothing found for <b>{query}</b>
+						{strings.formatString(
+							strings.SEARCH_LIST_PAGE.NOTHING_FOUND,
+							query,
+						)}
 					</LP>
 				);
 			}

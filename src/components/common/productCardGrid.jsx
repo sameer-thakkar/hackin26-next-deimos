@@ -5,6 +5,7 @@ import { List, Map } from 'immutable';
 import ProductCard from './productCardComponent';
 import DummyProductCard from './dummyProductCard';
 import { getMergedQueryParams } from 'Utils/urlUtils';
+import { strings } from 'Constants/strings';
 
 class ProductCardGrid extends React.PureComponent {
 	static propTypes = {
@@ -98,7 +99,7 @@ class ProductCardGrid extends React.PureComponent {
 							>
 								<a className='block'>
 									<div className='show-more'>
-										<span>Previous</span>
+										<span>{strings.PREVIOUS}</span>
 									</div>
 								</a>
 							</Link>
@@ -110,7 +111,7 @@ class ProductCardGrid extends React.PureComponent {
 							>
 								<a className='block'>
 									<div className='show-more'>
-										<span>Next</span>
+										<span>{strings.NEXT}</span>
 									</div>
 								</a>
 							</Link>

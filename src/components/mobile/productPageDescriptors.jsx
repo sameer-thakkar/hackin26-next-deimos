@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import TourDescriptor from '../common/tourDescriptor';
 import { getDescriptorList } from 'Utils/productUtils';
+import { strings } from 'Constants/strings';
 
 class ProductPageDescriptors extends React.Component {
 	state = {
@@ -47,11 +48,10 @@ class ProductPageDescriptors extends React.Component {
 								<TourDescriptor
 									icon='more'
 									isMobile={true}
-									label={[
-										'+',
+									label={strings.formatString(
+										strings.PLUS_MORE,
 										descriptorList.size - 2,
-										' More',
-									].join('')}
+									)}
 									onClick={this.onMoreClick}
 									key='descriptor-more'
 								/>,

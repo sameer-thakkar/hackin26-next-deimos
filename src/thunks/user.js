@@ -25,6 +25,7 @@ import { ProfileType } from 'Models/user';
 import { getFirstName } from 'Utils/stringUtils';
 import { identifyUser, sendUserVariablesToDataLayer } from 'Utils/analytics';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import { strings } from 'Constants/strings';
 
 const setUserProfileTypeCookie = ({ userProfileType, context = {} }) => {
 	if (userProfileType === ProfileType.DISTRIBUTION_PARTNER) {
@@ -163,7 +164,9 @@ const loginFlow = (
 			identifyUser({ email: json.email, attributes: json });
 			const firstName = getFirstName(json.name);
 			notify.show(
-				firstName ? `Welcome, ${firstName}!` : 'Sign In Successful',
+				firstName
+					? strings.formatString(strings.WELCOME_TOAST, firstName)
+					: 'Sign In Successful',
 				'success',
 				4000,
 			);

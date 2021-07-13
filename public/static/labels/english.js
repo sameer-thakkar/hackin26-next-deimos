@@ -36,6 +36,7 @@ export const EN = {
 	CP_PRICE_LOW_HIGH: 'Price (Low to High)',
 	CP_PRICE_HIGH_LOW: 'Price (High to Low)',
 	CP_TOP_CARD_DESC: '{0} Experiences in {1}',
+	WHAT_CUSTOMERS_LOVE: 'What customers love about {0} in {1}',
 
 	// mobile expandedCategoryPage.jsx
 	CPEX_TITLE: "Can't decide? Choose from our curated list",
@@ -158,6 +159,8 @@ export const EN = {
 		1: 'Terrible',
 	},
 	PPPR_LOAD_MORE: 'Load {0} more reviews',
+	CUSTOMER_REVIEWS: '{0} customer reviews',
+	REVIEW_COUNT: '{0} reviews',
 
 	// productBottomTrsutInfo.jsx PBTI
 	PBTI_TITLE_1: '100% SECURE PAYMENTS',
@@ -174,6 +177,8 @@ export const EN = {
 	NO: 'No',
 	PPMI_MISSING_ANY_INFO: 'Missing any information?',
 	PPMO_LET_US_KNOW: "Please let us know what's missing on",
+	PPMI_CHAT: 'Chat',
+	PPMI_THANKS: 'Thank you for your feedback.',
 
 	// common
 	VP_SEAT: { singular: 'Seat', plural: 'Seats' },
@@ -248,6 +253,7 @@ export const EN = {
 
 	// bottomBar.jsx
 	NEXT: 'Next',
+	PREVIOUS: 'Previous',
 	/* ************** Booking Page ******************* */
 	// orderCard.jsx
 	BPOC_STATUS: {
@@ -398,7 +404,6 @@ export const EN = {
 		FEES: 'Fees',
 		GET: 'Get',
 	},
-	CP_FEES_DESC: 'Some Dummy Text Here',
 	CP_SELECT_NUMBER_OF_TIX: 'Select number of tickets',
 	CP_ANY_AGE: 'Any age',
 	CP_VALIDATION_TEXT: {
@@ -428,6 +433,7 @@ export const EN = {
 			'The price shown here is in {0} as per the current conversion rate. Your card will be charged in {1}.',
 	},
 	CP_TOTAL_PAYABLE: 'Total Payable',
+	CP_TOTAL_PAYABLE_CURRENCY: 'Total Payable (in {0})',
 
 	// trustIcons.jsx, image- https://imgur.com/K0tyAht.jpg
 	CPTI_ENCRYPTION: '256-bit Encryption',
@@ -505,6 +511,14 @@ export const EN = {
 	CPUD_MIN_CVV_ERROR: 'Minimum 3 characters required',
 	CPUD_EXPIRED_CARD_ERROR: 'This card is expired, please try another',
 
+	CPUD_ERROR_VALUE: 'Please Enter a valid value', // text input
+	// CARD VALIDATION
+	CPUD_CARD_ERROR_NAME: 'Please enter a valid card holder name',
+	CPUD_CARD_ERROR_NUMBER: 'Please enter a valid card number',
+	CPUD_CARD_ERROR_MONTH: 'Invalid month',
+	CPUD_CARD_ERROR_YEAR: 'Invalid year',
+	CPUD_CARD_ERROR_CVV: 'Invalid CVV',
+
 	CPCF_PHONE: {
 		displayname: 'Mobile Number',
 		prompt: 'Please mention the country code',
@@ -568,7 +582,6 @@ export const EN = {
 	PMPCMN_TERMS_2: 'general terms',
 	PMPCMN_TERMS_3: 'and ',
 	PMPCMN_TERMS_4: 'privacy policy',
-	PMPCMN_TERMS_5: 'Headout credits policy',
 	PMPCMN_PAY_PRICE: 'PAY {0}',
 	PMP_TRUST_ENCRYPTION:
 		'Your sensitive card details are encrypted using SSL before transmission to our secure payment service provider.',
@@ -729,6 +742,9 @@ export const EN = {
 			EXPLORE: 'Explore Top Cities',
 			BROWSE: 'Browse Headout Picks',
 		},
+		NO_RESERVATIONS: 'You have not made any reservations yet',
+		EXPLORE_NEW: 'Explore new activites',
+		CITY: 'City',
 	},
 	//wishListModal.jsx
 	DPWL_DESCRIPTION: 'This experience has been added to your wishlist.',
@@ -776,7 +792,6 @@ export const EN = {
 	CPCB_ON_REQUEST: 'ON REQUEST',
 	CPCB_PENDING: 'PENDING',
 	CPCB_CONFIRM_N_PAY: 'Confirm & Pay',
-	PMPCMN_BUY_CREDITS_SAME_EMAIL: `The email for the recipient and the sender cannot be the same.`,
 	CPCB_COMPLETE_MY_BOOKING: 'COMPLETE MY BOOKING',
 	// conceirgeOnRequest.jsx
 	CPCOR_LIMITED_AVAILABILITY: {
@@ -821,7 +836,6 @@ export const EN = {
 	FT_HEADOUT_EXPERIENCE:
 		'Headout is building the future of how we experience our cities.',
 	FT_CONTACT_EMAIL: 'Feel free to get in touch via email',
-	FT_BUY_GIFT: 'Gift Cards',
 	FT_CAREERS: 'Careers',
 	FT_PRIVACY_POLICY: 'Privacy Policy',
 	FT_TERMS_USE: 'Terms of Usage',
@@ -844,7 +858,6 @@ export const EN = {
 	CMN_NOTIFY_YOU: 'We will notify you.',
 	CMN_SEE_ALL: 'See All',
 	CMN_EDIT: 'EDIT',
-	CMN_HEADOUT_CREDITS: 'Headout Credits',
 	CMN_HEADOUT_GIFT_CREDITS: 'Headout Gift Card',
 	CMN_MODIFY: 'Modify',
 	CMN_PROMO_CODE: 'Promo Code',
@@ -929,6 +942,7 @@ export const EN = {
 		UPCOMING: 'Upcoming',
 		PREV: 'Previous',
 		MANAGE: 'Manage your past & upcoming reservations',
+		WISHLISTS: 'Wishlists',
 	},
 	// CVR Boosters
 	CVRB: {
@@ -1070,6 +1084,7 @@ export const EN = {
 		WORLD_COLLECTION: 'World Wide Collections',
 		WORLD_EXPERIENCES: 'World Wide Experiences',
 		SHOWING_RESULTS: 'Showing results for',
+		NOTHING_FOUND: 'Nothing Found for {0}',
 	},
 	// Browser not supported popup
 	NOT_SUPPORTED_POPUP: {
@@ -1216,7 +1231,6 @@ export const EN = {
 		GIFT_CREDIT_TERMS: 'Headout credits policy,',
 	},
 	SELF_CREDIT_SECTION: {
-		BANNER_CONTENT: 'Some copy self credits',
 		HEADER_CONTENT: 'Headout Credits',
 		CONFIRMATION_PAGE: {
 			HEADING: 'Thank you for purchasing Headout credits',
@@ -1350,147 +1364,10 @@ export const EN = {
 		},
 	},
 	WALLET_PAGE_BUY_CREDITS: {
-		HEADING: 'Get 25% bonus credits!',
-		SUB_TEXT:
-			'You can also buy Headout credits and get upto 25% bonus credits.',
-		CTA_TEXT: 'Buy Now',
 		BASE_CURRENCY: 'That’s worth',
 		VALIDITY: 'Your Credits are valid forever',
 	},
-	DISCOUNTED_FUTURE: {
-		INFO_HEADING: 'Book now, save money & go whenever',
-		INFO_SUBHEADING:
-			'Buy discounted vouchers and visit anytime until {0}. Save money & support travel industry!',
-		HEADING: 'Book Now, Experience Whenever',
-		KNOW_MORE: 'Know More',
-		CTA_TEXT: 'Book Now, Go Whenever',
-		BOOK_NOW_GO: 'Book Now, Go Whenever',
-		CTA_GET_THIS: 'Get This',
-		BANNER_HEADING: 'Not sure about your dates?',
-		BANNER_SUBHEADING: 'Book now, save {0}% & go whenever.',
-		BANNER_DESCRIPTION:
-			'Book this experience at a discount & get the freedom to pick your exact slot later. Applies for any slot after {0}. Voucher is valid until {1}',
-		CHECK_AVAILABILITY: 'Check Availability',
-		SELECT_DATE_TIME: 'Select a specific date for your booking',
-		PITCH: {
-			GO_ANYTIME: {
-				HEADING: 'You can go when you like',
-				SUB_TEXT:
-					"We know it is hard to be definite about your plans right now and that's why you can use these vouchers anytime until {0}.",
-			},
-			SAVE_MONEY: {
-				HEADING: 'Save money because you deserve it',
-				SUB_TEXT:
-					'The steep discounts that you see here are designed to help you save money and give you every reason to want to travel soon',
-			},
-			BUCKET_LIST: {
-				HEADING: 'Tick off your bucket list',
-				SUB_TEXT:
-					"All of us have always wanted to travel the world and the next couple of years is the best time to make this happen - let's do this!",
-			},
-		},
-		GO_WHENEVER: 'Buy Now, Save Money & Go Whenever',
-		BANNER: {
-			TEXT: 'Book now, go whenever.',
-			CTA: 'Learn More',
-		},
-		FAQ: 'FAQ’s',
-		HOW_IT_WORKS: {
-			HEADING: 'How it works?',
-			INFORMATION: {
-				PICK: {
-					HEADING: "Pick the experience you've always wanted",
-					SUB_TEXT:
-						"All of us have always wanted to travel the world and the next couple of years is the best time to make this happen - let's do this!",
-				},
-				VOUCHER: {
-					HEADING: 'Buy your voucher',
-					SUB_TEXT:
-						"All experiences under 'Book Now, Go Whenever' can be bought as a flexible voucher at a steep discount and can be redeemed anytime before {0}.",
-				},
-				REDEEM: {
-					HEADING: 'Redeem and reserve whenever you are ready',
-					SUB_TEXT:
-						'You are in complete control and can reserve your slot on Headout when your plans are firm.',
-				},
-			},
-		},
-		IMAGES_SECTION: {
-			HEADING: "The world is waiting - let's head back out soon",
-		},
-		HAVE_QUESTION: 'Have another question?',
-		CHAT_US: 'Chat with us',
-		FAQ_QUESTIONS: {
-			PARAGRAPH: {
-				WORKING: {
-					QUESTION: 'What is the “Book Now, Go whenever” option?',
-					ANSWER:
-						'Headout now allows you the comfort of booking your favourite experiences, attractions, entertainment tickets without committing to the date and time. You can now buy the eligible products on Headout.com and choose to visit or consume the experience at any future date till 31st December 2021 as per your convenience. All products under this option are at special discounts. Once you are ready to travel and experience the products purchased - you can "Exercise" the booking by choosing a specific date & time slot for the same via Headout.com.',
-				},
-				DATE_TIME: {
-					QUESTION:
-						'How can I buy or use the “Book Now, Go whenever” option on Headout.com? Which products are eligible under this option? ',
-					ANSWER:
-						"For eligible products on Headout.com, you can choose the option of “Book Now, Go whenever” on the website. You don't have to select the date & time of visit right away, you can choose any time & date as per your convenience at a later date.",
-				},
-				USAGE: {
-					QUESTION:
-						'When can I exercise or use the “Book Now, Go whenever”  bookings?',
-					ANSWER:
-						'You can exercise these bookings by finalising the date, time of your visit any time after 30 days from the date of purchase or the venue open date, whichever is later.',
-				},
-				CANCEL: {
-					QUESTION:
-						'What is the cancellation policy for these bookings?',
-					ANSWER:
-						'You can not amend or cancel the bookings made under “Book Now, Go whenever” option.',
-				},
-			},
-			BULLETS_POINT: {
-				LIMITS: {
-					QUESTION:
-						'Are there any restrictions or limits on purchase or use of the “Book Now, Go whenever” bookings? ',
-					ANSWER: [
-						'Any discount coupon/ code will not be applicable for "Book Now, Go whenever" purchases.',
-						'Cashback or headout credits in your Headout wallet can not be used to book/ purchase any experience under Book Now, Go whenever option.',
-						'Once you exercise this booking by choosing a date & time for such booking, you can not amend or cancel the booking. Exercised bookings will not be eligible for any refund as well.',
-					],
-				},
-				EXERCISE: {
-					QUESTION: 'How do I exercise these bookings?',
-					ANSWER: [
-						'You will receive a receipt and a voucher of your booking for the selected product upon successful completion of the payment.',
-						'Once the venue or selected product opens for visit, you will receive an email booking link. Using this link you can select your preferred date & time for the booking i.e. exercise the booking under Book Now, Go whenever option. ',
-						'Once you select the preferred date & time and thereby exercise the booking, you will receive a confirmation voucher & ticket for the same via email.  ',
-						'Visit the venue on the selected date & time and enjoy the experience you have chosen.',
-					],
-				},
-			},
-		},
-		REGULAR_BOOKING: {
-			HEADING: 'Book Now',
-			SUB_TEXT: 'Select a date or time slot to book your experience.',
-		},
-		LEARN_MORE: 'Learn More',
-		CONFIRMATION_PAGE: {
-			VISIT: 'Visit anytime until {0}.',
-			BANNER:
-				'We will email you a link to select a date and time within next 30 days or after the venue opens up for visitors.',
-			NEXT_STEPS: 'Next Steps',
-			PITCH: {
-				LINK: {
-					HEADING:
-						'You will get a booking link in email to select date and time within next 30 days or when the venue opens up',
-				},
-				TIMING: {
-					HEADING: 'Select your preferred date & time',
-				},
-				VISIT: {
-					HEADING: 'Visit the venue',
-				},
-			},
-		},
-	},
+
 	SAFE_EXPERIENCE: {
 		HEADING: 'Best Safety Standards',
 		SHORT_HEADING: 'Best safety standards in place',
@@ -1746,6 +1623,9 @@ export const EN = {
 	PLEASE_SELECT: 'Please make a selection',
 
 	TOP_COLLECTIONS: 'Top Collections',
+	COLLECTIONS_IN: 'Collections in {0}',
+	TOP_COLLECTIONS_IN: 'Top Collections in {0}',
+
 	DOWNLOAD_APPS: {
 		TITLE: 'The world on your tap',
 		SUB_HEADING:
@@ -1792,6 +1672,32 @@ export const EN = {
 		CARD: 'Credit or Debit Card',
 		IDEAL_CHECKOUT: 'iDEAL',
 	},
+
+	// Wishlist
+	MY_WISHLIST_SINGULAR: 'My Wishlist',
+	MY_WISHLIST_PLURAL: 'My Wishlists',
+	LISTING_SINGULAR: '{0} listing',
+	LISTING_PLURAL: '{0} listings',
+	WISHLIST_CREATE_NEW: 'Create new wishlist',
+	WISHLIST_CREATE_BUTTON: 'Create',
+	WISHLIST_EXPLORE_MORE: 'EXPLORE MORE',
+	WISHLIST_EMPTY_WISHLIST:
+		"Oops! Looks like you've forgotten to fill your wishlist.",
+	// Wishlist toast notifs
+	WISHLIST_TOAST_NEW_LIST: 'Created new wishlist',
+	WISHLIST_TOAST_ADDED_TO_LIST: 'Added to wishlist',
+	WISHLIST_TOAST_REMOVED_FROM_LIST: 'Removed from wishlist',
+	ADD_TO_WISHLIST: 'Add to Wishlist',
+	WISHLIST_BTN_SAVED: 'Saved',
+	WISHLIST_BTN_SAVE: 'Save',
+
+	// Loading spinner
+	LOADING: 'Loading...',
+	// Welcome toast
+	WELCOME_TOAST: 'Welcome {0}',
+	//collection page/footer
+	PLUS_MORE: '+{0} more',
+
 	SELECT_TICKET: 'Select Ticket',
 	SELECT_PREFERRED_DATE: 'Select your preferred date',
 	SELECT_PREFERRED_TIME: 'Select your preferred time',

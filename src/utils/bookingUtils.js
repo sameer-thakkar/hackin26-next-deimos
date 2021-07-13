@@ -196,7 +196,7 @@ export const getSlotDescription = (booking, pricing, product) => {
 	const { selectedDate, selectedTime, selectedTourId: tourId } = booking;
 	const dateTime = localDateTimetoMomentDate(selectedDate, selectedTime);
 	const date = formatUsingMoment(dateTime, 'ddd, MMM D');
-	const time = formatUsingMoment(dateTime, 'hh:mm A');
+	const time = formatUsingMoment(dateTime, 'LT');
 	const timezoneSuffix = isDigitalExperienceProduct
 		? getLocalTimezoneSuffix()
 		: '';
@@ -219,10 +219,10 @@ export const getSlotDescription = (booking, pricing, product) => {
 export const getConstructedDateTimeData = (booking, pricing) => {
 	const { selectedDate, selectedTime, selectedTourId: tourId } = booking;
 	const dateTime = localDateTimetoJSDate(selectedDate, selectedTime);
-	const expandedDate = format(dateTime, 'ddd, dS mmm, yyyy');
-	let timeWithoutSeconds = format(dateTime, 'h:MM tt');
-	const monthName = format(dateTime, 'mmm');
-	const dateOfMonth = format(dateTime, 'dd');
+	const expandedDate = formatUsingMoment(dateTime, 'ddd, Do MMM, yyyy');
+	let timeWithoutSeconds = formatUsingMoment(dateTime, 'LT');
+	const monthName = formatUsingMoment(dateTime, 'mmm');
+	const dateOfMonth = formatUsingMoment(dateTime, 'dd');
 
 	// Handle case of embedded seat maps - if no tour selected then simple return the time.
 	if (tourId) {

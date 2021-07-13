@@ -12,6 +12,7 @@ import ProductCard from 'Components/common/productCardComponent';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import { getUser } from 'Utils/stateUtils';
 import { EmptySvg } from 'Assets/svg/wishlistEmpty';
+import { strings } from 'Constants/strings';
 
 class WishlistPageElements extends React.Component {
 	state = {
@@ -28,7 +29,7 @@ class WishlistPageElements extends React.Component {
 			<div className='empty-state-container'>
 				<EmptySvg className='empty-svg' />
 				<h1 className='core-text-header text-header'>
-					Oops! Looks like you've forgotten to fill your wishlist.
+					{strings.WISHLIST_EMPTY_WISHLIST}
 				</h1>
 			</div>
 		);
@@ -93,7 +94,7 @@ class WishlistPageElements extends React.Component {
 								styleClassName='empty-explore'
 								primary={false}
 							>
-								EXPLORE MORE
+								{strings.WISHLIST_EXPLORE_MORE}
 							</Button>
 						</a>
 					</Link>

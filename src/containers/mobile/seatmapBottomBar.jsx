@@ -60,7 +60,7 @@ class SeatmapBottomBarElements extends React.PureComponent {
 			return null;
 		}
 		const localDateTime = moment(`${selectedDate} ${selectedTime || ''}`);
-		return localDateTime.format('hh:mm A');
+		return localDateTime.format('LT');
 	};
 
 	getTourFromTourId = tourId =>
@@ -83,7 +83,7 @@ class SeatmapBottomBarElements extends React.PureComponent {
 		}
 		const localDateTime = moment(`${selectedDate} ${selectedTime || ''}`);
 		return hasSingleTour
-			? localDateTime.format('hh:mm A')
+			? localDateTime.format('LT')
 			: localDateTime.format('ddd, MMM D, YYYY');
 	};
 

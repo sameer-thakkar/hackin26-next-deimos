@@ -3,14 +3,8 @@ import Link from 'next/link';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
-import { getHumanReadableDate, getHumanReadableTime } from 'Utils/dateUtils';
 import { truncateWithEllipsis } from 'Utils/gen';
-import {
-	hasSeatingChart,
-	isFixedTypeProduct,
-	isFlexiProduct,
-	isSeatmap,
-} from 'Utils/bookingFlowUtils';
+
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';

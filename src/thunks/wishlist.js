@@ -19,6 +19,7 @@ import { getUser } from 'Utils/stateUtils';
 import { notify } from 'Components/common/notify';
 import fetch from 'Utils/fetchWrapper';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import { strings } from 'Constants/strings';
 
 export const createWishlist = (userId, title) => dispatch => {
 	dispatch(incrementAPICount());
@@ -76,7 +77,7 @@ export const fetchUserWishlists = userId => dispatch => {
 		})
 		.then(json => {
 			if (json.items.length === 0) {
-				dispatch(createWishlist(userId, 'My Wishlist'));
+				dispatch(createWishlist(userId, strings.MY_WISHLIST_SINGULAR));
 			}
 			return json;
 		})
@@ -175,13 +176,21 @@ export const requestWishlist = (productId, isWishlisted) => (
 				dispatch(
 					removeProductsFromWishlist(wishlistId, [productId]),
 				).then(json => {
-					notify.show('Removed from wishlist', 'success', 3000);
+					notify.show(
+						strings.WISHLIST_TOAST_REMOVED_FROM_LIST,
+						'success',
+						3000,
+					);
 					return json;
 				});
 			} else {
 				dispatch(addProductsToWishlist(wishlistId, [productId])).then(
 					json => {
-						notify.show('Added to wishlist', 'success', 3000);
+						notify.show(
+							strings.WISHLIST_TOAST_ADDED_TO_LIST,
+							'success',
+							3000,
+						);
 						return json;
 					},
 				);

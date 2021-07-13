@@ -9,6 +9,7 @@ import { requestWishlist } from 'Thunks/wishlist';
 import { WishListFlagSvgNew as WishListFlagSvg } from 'Assets/svg/feedPage';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import { strings } from 'Constants/strings';
 
 const WishListButtonWrapper = styled.div`
 	align-self: baseline;
@@ -61,7 +62,11 @@ class WishListButtonElements extends React.PureComponent {
 					strokeColor={strokeColor}
 				/>
 				<Conditional if={showSaveText}>
-					<SaveText>{isWishlisted ? 'Saved' : 'Save'}</SaveText>
+					<SaveText>
+						{isWishlisted
+							? strings.WISHLIST_BTN_SAVED
+							: strings.WISHLIST_BTN_SAVE}
+					</SaveText>
 				</Conditional>
 			</WishListButtonWrapper>
 		);

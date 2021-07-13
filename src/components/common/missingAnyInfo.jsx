@@ -35,7 +35,7 @@ class MissingAnyInfo extends React.Component {
 				<div className='missing-any-info'>
 					<div className='missing-title green'>
 						<BondSvgSvg />
-						<span>Thank you for your feedback.</span>
+						<span>{strings.PPMI_THANKS}</span>
 					</div>
 				</div>
 			);

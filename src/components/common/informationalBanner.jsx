@@ -10,16 +10,12 @@ import { INFORMATION_BANNER_TYPE } from 'Constants/constants';
 import Conditional from './conditional';
 import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
 import { getCancellationDayAndTime } from 'Utils/dateUtils';
-import { getTourRelatedExpiryDate } from 'Utils/productUtils';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 const InformationalBanner = ({
 	selectedTourCancellationPolicy,
 	type,
-	onOpenDiscountedFuturesModal,
-	isSingleTourDiscountedFuture,
 	booking,
-	product,
 }) => {
 	const { selectedDate, selectedTime } = booking;
 	if (
@@ -67,95 +63,20 @@ const InformationalBanner = ({
 		}
 	}
 	let bannerContent = cancellationTypeContent;
-	switch (type) {
-		case INFORMATION_BANNER_TYPE.GIFT_CREDITS:
-			bannerContent = strings.GIFT_CREDIT_SECTION.BANNER_CONTENT;
-			break;
-
-		case INFORMATION_BANNER_TYPE.SELF_CREDITS:
-			bannerContent = strings.SELF_CREDIT_SECTION.BANNER_CONTENT;
-			break;
-
-		case INFORMATION_BANNER_TYPE.DISCOUNTED_FUTURES:
-			bannerContent = strings.DISCOUNTED_FUTURE.BANNER.TEXT;
-			break;
-		case INFORMATION_BANNER_TYPE.DISCOUNTED_FUTURES_CONFIRMATION:
-			bannerContent = strings.DISCOUNTED_FUTURE.CONFIRMATION_PAGE.BANNER;
-			break;
-		default:
-			bannerContent = cancellationTypeContent;
-			break;
-	}
-	const isDiscountedFuturesProduct =
-		type === INFORMATION_BANNER_TYPE.DISCOUNTED_FUTURES;
-	const isDiscountedFuturesConfirmation =
-		type === INFORMATION_BANNER_TYPE.DISCOUNTED_FUTURES_CONFIRMATION;
 	let symbolId = 'safety-icon';
-	if (isDiscountedFuturesProduct) {
-		symbolId = 'info-icon';
-	} else if (isDiscountedFuturesConfirmation) {
-		symbolId = 'message-icon';
-	}
 	return (
-		<Conditional
-			if={
-				type === INFORMATION_BANNER_TYPE.CANCELLATION_INFO ||
-				isDiscountedFuturesProduct ||
-				isDiscountedFuturesConfirmation
-			}
-		>
-			<div
-				className={`cancellation-upto-banner-container ${
-					isDiscountedFuturesProduct ? 'discounted-futures' : ''
-				}  
-				${isSingleTourDiscountedFuture ? 'shift-down' : ''}
-				${isDiscountedFuturesConfirmation ? 'discounted-futures-confirmation' : ''}`}
-			>
-				<Conditional if={!isDiscountedFuturesProduct}>
-					<div className='safety-icon-container'>
-						<EmbedSvg
-							className='safety-icon'
-							path={SafetyIcon}
-							symbolID={symbolId}
-						/>
-					</div>
-				</Conditional>
-				<div
-					className={`content ${
-						isDiscountedFuturesProduct ? 'discounted-futures' : ''
-					} ${
-						isDiscountedFuturesConfirmation
-							? 'discounted-futures-confirmation'
-							: ''
-					}`}
-				>
-					<LSpan>{bannerContent}</LSpan>
-					<Conditional if={isDiscountedFuturesConfirmation}>
-						<br />
-						<p className='expiry-date'>
-							{strings.formatString(
-								strings.DISCOUNTED_FUTURE.CONFIRMATION_PAGE
-									.VISIT,
-								getTourRelatedExpiryDate({
-									product,
-									booking,
-								}),
-							)}
-						</p>
-					</Conditional>
+		<Conditional if={type === INFORMATION_BANNER_TYPE.CANCELLATION_INFO}>
+			<div className={'cancellation-upto-banner-container'}>
+				<div className='safety-icon-container'>
+					<EmbedSvg
+						className='safety-icon'
+						path={SafetyIcon}
+						symbolID={symbolId}
+					/>
 				</div>
-				<Conditional if={isDiscountedFuturesProduct}>
-					<div
-						className={`content ${
-							isDiscountedFuturesProduct
-								? 'discounted-futures text-decoration'
-								: ''
-						}`}
-						onClick={onOpenDiscountedFuturesModal}
-					>
-						{strings.DISCOUNTED_FUTURE.BANNER.CTA}
-					</div>
-				</Conditional>
+				<div className={'content'}>
+					<LSpan>{bannerContent}</LSpan>
+				</div>
 			</div>
 		</Conditional>
 	);
@@ -166,7 +87,6 @@ InformationalBanner.propTypes = {
 	type: PropTypes.string,
 	onOpenDiscountedFuturesModal: PropTypes.func,
 	isSingleTourDiscountedFuture: PropTypes.bool,
-	product: PropTypes.object.isRequired,
 	booking: PropTypes.object,
 };
 

@@ -23,6 +23,12 @@ export const FR = {
 		title: 'Sélection Headout',
 		description: 'Des activités triées sur le volet pour vous',
 	},
+	CTP_STAY_AT_HOME_GIFT: {
+		title: 'Le cadeau idéal pour rester à la maison',
+		description:
+			'Vous voulez offrir un cadeau parfait pour vos proches qui soit à la fois génial, facile à acheter et sûr ? Ne cherchez plus !',
+		CTA: "C'est parti",
+	},
 
 	/* ************* Tourlist Page *************** */
 	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
@@ -31,6 +37,7 @@ export const FR = {
 	CP_PRICE_LOW_HIGH: 'Prix (croissant)',
 	CP_PRICE_HIGH_LOW: 'Prix (décroissant)',
 	CP_TOP_CARD_DESC: '{0} Expériences en matière de {1}',
+	WHAT_CUSTOMERS_LOVE: 'Ce que nos clients aiment à propos des {0} à {1}',
 
 	// mobile expandedCategoryPage.jsx
 	CPEX_TITLE: "Vous n'arrivez pas à choisir ? Consultez notre sélection",
@@ -49,6 +56,8 @@ export const FR = {
 	CPTF_NOON: 'Après-midi',
 	CPTF_EVE: 'Soir',
 	CPTF_NIGHT: 'Nuit',
+	TIME_ONWARDS: 'À partir de {0}',
+	FROM_TO_TIME: 'De {0} à {1}',
 
 	// Mobile Sticky Footer, image - https://imgur.com/jgvZWiO.jpg
 	STICKY_FOOTER: {
@@ -70,6 +79,7 @@ export const FR = {
 	// bookButtonCard.jsx
 	BBC_FROM: 'À partir de',
 	BBC_BEST_DISCOUNT: "jusqu'à moins {0} %",
+	BBC_SAVE_DISCOUNT: 'Vous économisez {0} %',
 	BBC_CTA_PICK_DATE: 'Sélectionnez une date',
 	BBC_CTA_SELECT_DATE: 'Sélectionnez une date',
 	BBC_BEST_PRICE: 'Meilleur prix garanti',
@@ -79,10 +89,12 @@ export const FR = {
 	BBC_LOGIN_INFO:
 		'Inscrivez-vous pour obtenir {0} en cashback sous la forme de crédits Headout. ' +
 		"Utilisez-les pour bénéficier d'une réduction lors de votre prochaine expérience. Ils sont valables indéfiniment.",
+	ONLINE: 'En ligne',
 
 	//productCard.jsx
 	//Newly Arrived
 	PRODUCT_CARD: {
+		CASHBACK: '{0} Cashback',
 		PREVIEW_COUNT: '{0} Notes',
 		SAVE: 'Économisez {0} %',
 	},
@@ -118,6 +130,11 @@ export const FR = {
 	PPD_FLEXI_HOURS: 'Horaires flexibles',
 	PPD_FREE_CANCEL: 'Annulation gratuite',
 	PPD_CASHBACK: "Jusqu'à {0} remboursé",
+	PPD_SUITABLE_FOR_FAMILY: 'Pour les familles',
+	PPD_SUITABLE_FOR_KIDS: 'Pour les enfants',
+	PPD_SUITABLE_FOR_COUPLE: 'Pour les couples',
+	PPD_SUITABLE_FOR_ANYONE: 'Pour tout le monde',
+	PPD_GROUP_SIZE: 'Groupe de {0} personnes',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Points forts',
@@ -147,6 +164,8 @@ export const FR = {
 		1: 'Très mauvais',
 	},
 	PPPR_LOAD_MORE: 'Afficher {0} avis supplémentaires.',
+	CUSTOMER_REVIEWS: '{0} avis de nos clients',
+	REVIEW_COUNT: '{0} avis ',
 
 	// productBottomTrsutInfo.jsx PBTI
 	PBTI_TITLE_1: 'PAIEMENT 100 % SÉCURISÉ ',
@@ -165,7 +184,10 @@ export const FR = {
 	YES: 'Oui',
 	NO: 'Non',
 	PPMI_MISSING_ANY_INFO: 'Il vous manque une information ?',
-	PPMO_LET_US_KNOW: 'Merci de nous préciser laquelle.',
+	PPMO_LET_US_KNOW:
+		'Il vous manque des informations ? Veuillez nous contacter via le ',
+	PPMI_CHAT: 'CHAT',
+	PPMI_THANKS: 'Merci pour vos commentaires.',
 
 	// common
 	VP_SEAT: { singular: 'Siège', plural: 'Sièges' },
@@ -212,6 +234,8 @@ export const FR = {
 		FOOTNOTE: '* Tous les prix sont en {0}',
 		WHICH_DAY: 'Quel jour ?',
 	},
+	TIMELIST_TIMEZONE_DISCLAIMER:
+		"L'heure de début est dans votre fuseau horaire {0}.",
 
 	// timeListItem.jsx
 	VPTLI_ENTER_INFO: "Entrez à tout moment pendant les heures d'ouverture.",
@@ -242,6 +266,7 @@ export const FR = {
 
 	// bottomBar.jsx
 	NEXT: 'PROCHAINE ÉTAPE',
+	PREVIOUS: 'Précédent',
 	/* ************** Booking Page ******************* */
 	// orderCard.jsx
 	BPOC_STATUS: {
@@ -317,6 +342,56 @@ export const FR = {
 			singular: 'Swiss Half Fare Card ou AG CFF',
 			plural: 'Swiss Half Fare Card ou AG CFF',
 		},
+		RESIDENT_IN_CATALONIA: {
+			singular: 'Résident(e) en Catalogne',
+			plural: 'Résident(e)s en Catalogne',
+		},
+		ADULT_REFUNDABLE: {
+			singular: 'Remboursement pour adulte',
+			plural: 'Remboursement pour adultes',
+		},
+		CHILD_REFUNDABLE: {
+			singular: 'Remboursement pour enfant',
+			plural: 'Remboursement pour enfants',
+		},
+		GENERAL_REFUNDABLE: {
+			singular: 'Remboursement général',
+			plural: 'Remboursement pour les personnes',
+		},
+		SENIOR_REFUNDABLE: {
+			singular: 'Remboursement pour senior',
+			plural: 'Remboursement pour seniors',
+		},
+		RESIDENT: { singular: 'Résident(e)', plural: 'Résident(e)s' },
+		TOURIST: { singular: 'Touriste', plural: 'Touristes' },
+		DISCOUNTED_TICKETS: {
+			singular: 'Billet à prix réduit',
+			plural: 'Billets à prix réduit',
+		},
+		PRIVATE_GROUP: { singular: 'Groupe privé', plural: 'Groupes privés' },
+		SMALL_GROUP: { singular: 'Petit groupe', plural: 'Petits groupes' },
+		UNEMPLOYED: { singular: 'Chômeur/euse', plural: 'Chômeurs/euses' },
+		REDUCED_PRICE: { singular: 'Prix réduit', plural: 'Prix réduits' },
+		DISABLED_PERSON: {
+			singular: 'Personne avec un handicap',
+			plural: 'Personnes avec un handicap',
+		},
+		FAMILY_2_ADULT_1_CHILD: {
+			singular: 'Famille (2 adultes + 1 enfant)',
+			plural: 'Famille (2 adultes + 1 enfant)',
+		},
+		FAMILY_2_ADULT_2_CHILDREN: {
+			singular: 'Famille (2 adultes + 2 enfants)',
+			plural: 'Famille (2 adultes + 2 enfants)',
+		},
+		FAMILY_2_ADULT_3_CHILDREN: {
+			singular: 'Famille (2 adultes + 3 enfants)',
+			plural: 'Famille (2 adultes + 3 enfants)',
+		},
+		FAMILY_2_ADULT_4_CHILDREN: {
+			singular: 'Famille (2 adultes + 4 enfants)',
+			plural: 'Famille (2 adultes + 4 enfants)',
+		},
 	},
 	CP_ABOVE_X_YEAR: 'Au dessus de {0} ans',
 	CP_X_TO_Y_YEAR: '{0} à {1} ans',
@@ -363,6 +438,8 @@ export const FR = {
 			'Le prix indiqué ici est en {0} selon le taux de conversion actuel. Votre carte sera débitée en {1}.',
 	},
 	CP_TOTAL_PAYABLE: 'Total à payer',
+	CP_TOTAL_PAYABLE_CURRENCY: 'Montant total (en {0})',
+	CP_YOU_PAY: 'Vous paierez {0}',
 
 	// trustIcons.jsx, image- https://imgur.com/K0tyAht.jpg
 	CPTI_ENCRYPTION: 'Cryptage 256-bit',
@@ -455,6 +532,13 @@ export const FR = {
 	},
 	CPCF_FIRST_NAME: { displayname: 'Prénom', prompt: '' },
 	CPCF_LAST_NAME: { displayname: 'Nom de famille', prompt: '' },
+
+	CPUD_ERROR_VALUE: 'Veuillez saisir une valeur valide ', // text input
+	CPUD_CARD_ERROR_NAME: 'Veuillez saisir un nom de titulaire de carte valide',
+	CPUD_CARD_ERROR_NUMBER: 'Veuillez entrer un numéro de carte valide',
+	CPUD_CARD_ERROR_MONTH: 'Mois non valide',
+	CPUD_CARD_ERROR_YEAR: 'Année non valide',
+	CPUD_CARD_ERROR_CVV: 'CVV non valide',
 
 	//checkoutScreen.jsx
 	CPPM_CONTEXT_ERROR_BOARD: {
@@ -683,6 +767,9 @@ export const FR = {
 			EXPLORE: 'Explorez nos meilleures destinations',
 			BROWSE: 'Parcourez la sélection de Headout',
 		},
+		NO_RESERVATIONS: "Vous n'avez pas encore fait de réservation",
+		EXPLORE_NEW: 'Explorer de nouvelles activités',
+		CITY: 'Ville',
 	},
 	//wishListModal.jsx
 	DPWL_DESCRIPTION:
@@ -796,6 +883,9 @@ export const FR = {
 	CMN_NOTIFY_YOU: 'Nous vous en informerons.',
 	CMN_SEE_ALL: 'Tout voir',
 	CMN_EDIT: 'MODIDIER',
+	CMN_HEADOUT_GIFT_CREDITS: 'Cartes cadeaux Headout',
+	CMN_HEADOUT_DISCOUNT: 'Réductions Headout',
+	CMN_NEW: 'Nouveau',
 	CMN_MODIFY: 'Modifier',
 	CMN_PROMO_CODE: 'Code promo',
 	CMN_HEADOUT_WALLET: 'Crédits Headout',
@@ -877,6 +967,8 @@ export const FR = {
 		UPCOMING: 'Prochainement',
 		PREV: 'Précédent',
 		MANAGE: 'Gérer vos réservations passées et à venir',
+		SIGN_OUT: 'Se déconnecter',
+		WISHLISTS: 'Favoris',
 	},
 	//CVR Boosters
 	CVRB: {
@@ -1022,6 +1114,7 @@ export const FR = {
 		WORLD_COLLECTION: 'Collections dans le monde entier',
 		WORLD_EXPERIENCES: 'Expériences dans le monde entier',
 		SHOWING_RESULTS: 'Résultats pour',
+		NOTHING_FOUND: 'Aucun résultat pour {0}',
 	},
 	// Browser not supported popup
 	NOT_SUPPORTED_POPUP: {
@@ -1146,7 +1239,47 @@ export const FR = {
 			'Ne vous en faites plus. Headout a trouvé un moyen de vous faire voyager et découvrir le monde depuis votre canapé.',
 		CTA: 'ALLONS-Y !',
 	},
+	GIFT_CREDIT_SECTION: {
+		USER_DETAILS: {
+			HEADING: 'À qui offrez-vous ce cadeau ?',
+			SUB_TEXT: 'Un cadeau pour moi.',
+			EMAIL_PLACEHOLDER: 'Nous enverrons le reçu à cet e-mail.',
+			GIFT_EMAIL_PLACEHOLDER: 'Nous enverrons les crédits à cet e-mail.',
+			GIFT_MESSAGE: 'Envoyez un message pour accompagner votre cadeau.',
+		},
+		BANNER_CONTENT: 'Some copy gift credits',
+		HEADER_CONTENT: 'Carte cadeau Headout',
+		CONFIRMATION_PAGE: {
+			HEADING: "Merci d'offrir des crédits Headout.",
+			SUB_HEADING:
+				'Nous avons envoyé votre cadeau à {0}. Demandez à votre ami(e) de vérifier ses e-mails.',
+			BONUS_AMOUNT: 'Bonus reçu',
+		},
+		BOOSTER: {
+			FREE_CANCELLATION: 'Annulation gratuite',
+			VALIDITY: 'Valable pour toujours',
+		},
+		GIFT_CREDIT_TERMS: 'Politique des crédits Headout,',
+	},
+	SELF_CREDIT_SECTION: {
+		HEADER_CONTENT: 'Crédits Headout',
+		CONFIRMATION_PAGE: {
+			HEADING: "Merci d'avoir acheté des crédits Headout.",
+			SUB_HEADING:
+				"Nous avons ajouté les crédits à votre portefeuille. Pour utiliser ces crédits lors de votre prochaine réservation sur Headout ou pour vérifier votre solde, il suffit d'utiliser le même e-mail pour vous connecter.",
+			CTA_TEXT: 'Connectez-vous pour voir vos crédits',
+		},
+		SELF_CREDIT_TERMS: 'Politique des crédits Headout',
+	},
+	FUTURE_DISCOUNTS: {
+		CONFIRMATION_PAGE: {
+			HEADING: 'Paiement confirmé',
+			SUB_HEADING: 'Votre réservation',
+		},
+	},
+	TOTAL_PAID: 'Montant total',
 	PURCHASE_AND_GIFT_CREDITS: {
+		TOP_CITIES: 'Utilisez vos crédits dans le monde entier.',
 		HEADING:
 			'Nos crédits Headout sont le meilleur moyen de partir à nouveau à la découverte du monde en toute tranquillité et en faisant toutes les économies que vous souhaitez.',
 		IS_GIFT_CREDITS: "S'agit-il d'un cadeau ?",
@@ -1264,141 +1397,11 @@ export const FR = {
 			CTA: 'Acheter des crédits Headout',
 		},
 	},
-	DISCOUNTED_FUTURE: {
-		INFO_HEADING:
-			'Réservez pour plus tard et voyagez à tout moment tout en profitant de réductions exceptionnelles',
-		INFO_SUBHEADING:
-			"Achetez des bons à prix réduit et profitez-en jusqu'au {0}. Économisez de l'argent et soutenez l'industrie du voyage !",
-		HEADING:
-			"Réservez aujourd'hui et partez à l'aventure quand bon vous semble",
-		KNOW_MORE: 'En savoir plus',
-		CTA_TEXT: 'Réserver pour plus tard',
-		CHECK_AVAILABILITY: 'Vérifier la disponibilité',
-		SELECT_DATE_TIME:
-			'Sélectionnez une date précise pour votre réservation.',
-		PITCH: {
-			GO_ANYTIME: {
-				HEADING: 'Partez quand vous le voulez',
-				SUB_TEXT:
-					"Nous sommes conscients qu'il est encore difficile de prendre des décisions concernant vos projets de voyage et c'est pourquoi vous pouvez utiliser ces bons jusqu'au {0}.",
-			},
-			SAVE_MONEY: {
-				HEADING: "Économisez de l'argent, parce que vous le valez bien",
-				SUB_TEXT:
-					"Les réductions très intéressantes que vous voyez ici ont pour objectif de vous faire économiser de l'argent et de vous donner toutes les bonnes raisons de vouloir voyager bientôt.",
-			},
-			BUCKET_LIST: {
-				HEADING:
-					'Rayez des expériences de votre liste des choses à faire à tout prix',
-				SUB_TEXT:
-					"Nous avons tous toujours voulu voyager aux quatre coins du monde. Partez au cours des deux prochaines années, ce sera le meilleur moment pour le faire. Allez, c'est parti !",
-			},
-		},
-		BANNER: {
-			TEXT:
-				'Comment fonctionne notre offre « Réserver pour plus tard » ?',
-			CTA: 'En savoir plus',
-		},
-		FAQ: 'Foire aux questions',
-		HOW_IT_WORKS: {
-			HEADING: 'Comment ça marche ?',
-			INFORMATION: {
-				PICK: {
-					HEADING:
-						"Choisissez l'expérience dont vous avez toujours rêvé",
-					SUB_TEXT:
-						"Nous avons tous toujours voulu voyager aux quatre coins du monde. Partez au cours des deux prochaines années, ce sera le meilleur moment pour le faire. Allez, c'est parti !",
-				},
-				VOUCHER: {
-					HEADING: 'Achetez votre bon',
-					SUB_TEXT:
-						"Toutes les expériences proposées dans le cadre de notre action « Réserver pour plus tard » peuvent être achetées sous la forme d'un bon flexible à un prix très réduit et peuvent être échangées à tout moment jusqu'au {0}.",
-				},
-				REDEEM: {
-					HEADING: 'Échangez et réservez dès que vous êtes prêt(e)',
-					SUB_TEXT:
-						'Vous maîtrisez parfaitement la situation et pouvez réserver sur Headout lorsque vos projets de voyage se concrétisent.',
-				},
-			},
-		},
-		IMAGES_SECTION: {
-			HEADING: 'Le monde nous attend, repartons bientôt à sa découverte',
-		},
-		HAVE_QUESTION: 'Vous avez une autre question ?',
-		CHAT_US: 'Chattez avec nous',
-		FAQ_QUESTIONS: {
-			PARAGRAPH: {
-				WORKING: {
-					QUESTION:
-						"Qu'est-ce que l'option « Réserver pour plus tard » ?",
-					ANSWER:
-						"Headout vous permet désormais de réserver vos expériences, attractions et billets de spectacles préférés sans avoir à vous soucier de la date et de l'heure de réservation. Vous pouvez à présent acheter les produits proposés sur Headout.com et choisir de visiter ou de profiter de l'expérience à n'importe quelle date jusqu'au 31 décembre 2021, comme bon vous semble. Tous les produits proposés dans le cadre de cette action sont accompagnés de réductions spéciales. Dès que vous êtes prêt(e) à voyager et à profiter pleinement de vos produits, vous pouvez « confirmer » la réservation en choisissant une date et un créneau horaire spécifiques pour ces produits via notre site Headout.com.",
-				},
-				DATE_TIME: {
-					QUESTION:
-						"Comment puis-je acheter des produits ou utiliser l'option « Réserver pour plus tard » sur Headout.com ? Quels sont les produits concernés par l'action « Réserver pour plus tard » ?",
-					ANSWER:
-						"Pour des produits proposés sur Headout.com, vous pouvez choisir l'option « Réserver pour plus tard » directement sur le site. Vous n'êtes pas obligé(e) de sélectionner la date et l'heure de votre visite pour le moment, vous pouvez choisir n'importe quelle date et heure selon votre préférence à une date ultérieure.",
-				},
-				USAGE: {
-					QUESTION:
-						"Quand puis-je confirmer ou utiliser mes réservations effectuées dans le cadre de l'action « Réserver pour plus tard » ?",
-					ANSWER:
-						"Vous pouvez confirmer votre réservation en précisant la date et l'heure de votre visite à tout moment dans un délai de 30 jours à compter de la date d'achat ou de la date d'ouverture du lieu, si cette date est postérieure.",
-				},
-				CANCEL: {
-					QUESTION:
-						"Quelle est la politique d'annulation pour ces réservations ?",
-					ANSWER:
-						'Vous ne pouvez pas modifier ou annuler les réservations effectuées dans le cadre de notre action « Réserver pour plus tard ».',
-				},
-			},
-			BULLETS_POINT: {
-				LIMITS: {
-					QUESTION:
-						"Y a-t-il des conditions ou des limites à l'achat ou à l'utilisation des réservations faites avec l'option « Réserver pour plus tard » ?",
-					ANSWER: [
-						"Tout coupon ou code de réduction ne peut être utilisé pour les achats effectués avec l'option « Réserver pour plus tard ».",
-						"Les remboursements sous forme de crédits ou les crédits Headout figurant dans votre portefeuille Headout ne peuvent pas être utilisés pour réserver ou acheter une expérience dans le cadre de l'option « Réserver pour plus tard ».",
-						"Une fois que vous confirmez votre réservation en choisissant une date et une heure pour cette réservation, vous ne pouvez plus la modifier ou l'annuler. Les réservations confirmées ne pourront pas non plus faire l'objet d'un remboursement.",
-					],
-				},
-				EXERCISE: {
-					QUESTION: 'Comment puis-je confirmer ces réservations ?',
-					ANSWER: [
-						'Vous recevrez un reçu et un bon de réservation pour le produit sélectionné lorsque le paiement aura été effectué avec succès.',
-						"Une fois que le lieu ou le produit sélectionné sera ouvert au public, vous recevrez un lien par e-mail pour effectuer votre réservation. Ce lien vous permettra de sélectionner la date et l'heure de votre choix pour la réservation, autrement dit de confirmer l'option « Réserver pour plus tard ».",
-						"Une fois que vous aurez sélectionné la date et l'heure souhaitées et que vous aurez ainsi confirmé votre réservation, vous recevrez un bon de confirmation et un billet par e-mail.",
-						"Rendez-vous sur place à la date et à l'heure choisies et profitez pleinement de l'expérience que vous avez choisie !",
-					],
-				},
-			},
-		},
-		REGULAR_BOOKING: {
-			HEADING: 'Partez maintenant avec Headout',
-			SUB_TEXT:
-				'Sélectionnez une date pour effectuer votre réservation. Vous ne pourrez plus modifier la date de votre réservation plus tard.',
-		},
-		LEARN_MORE: 'En savoir plus',
-		CONFIRMATION_PAGE: {
-			BANNER:
-				"Nous vous enverrons par e-mail un lien pour choisir une date et une heure au cours des 30 prochains jours ou après l'ouverture du lieu au public.",
-			NEXT_STEPS: 'Étape suivante',
-			PITCH: {
-				LINK: {
-					HEADING:
-						"Vous recevrez un lien de réservation par e-mail pour choisir une date et une heure au cours des 30 prochains jours ou à l'ouverture du lieu au public.",
-				},
-				TIMING: {
-					HEADING:
-						'Sélectionnez la date et le créneau horaire de votre choix',
-				},
-				VISIT: {
-					HEADING: 'Rendez-vous sur place',
-				},
-			},
-		},
+	WALLET_PAGE_BUY_CREDITS: {
+		BASE_CURRENCY: 'Cela vaut ',
+		VALIDITY: 'Vos crédits sont valables pour toujours.',
 	},
+
 	SAFE_EXPERIENCE: {
 		HEADING: 'Les normes de sécurité et sanitaires',
 		SHORT_HEADING: 'Les normes de sécurité et sanitaires en vigueur',
@@ -1651,8 +1654,22 @@ export const FR = {
 	HOME_PAGE: {
 		CITIES_HEADING: 'Villes populaires',
 	},
+	HEADER: {
+		MORE_ELEMENTS_SECTION: {
+			AFFILIATE_LOGIN: 'Accès affiliés',
+			BLOG: 'Blog',
+			PARTNER: 'Partenaires',
+			ABOUT_US: 'Qui sommes-nous',
+			DOWNLOAD_APP: "Télécharger l'app",
+		},
+	},
 	SELECT_OPTION: 'Sélectionner une option',
 	PLEASE_SELECT: 'Veuillez sélectionner',
+
+	COLLECTIONS_IN: 'Collections à {0}',
+	TOP_COLLECTIONS_IN: 'Meilleures collections à {0}',
+	TOP_COLLECTIONS: 'Meilleures collections',
+
 	DOWNLOAD_APPS: {
 		TITLE: 'Le monde à votre portée',
 		SUB_HEADING:
@@ -1697,4 +1714,29 @@ export const FR = {
 		CARD: 'Carte de crédit ou de débit',
 		IDEAL_CHECKOUT: 'iDEAL',
 	},
+
+	// Wishlist
+	MY_WISHLIST_SINGULAR: 'Favori',
+	MY_WISHLIST_PLURAL: 'Mesfavoris',
+	LISTING_SINGULAR: '{0} élément',
+	LISTING_PLURAL: '{0} éléments',
+	WISHLIST_CREATE_NEW: 'Créer une nouvelle liste de favoris',
+	WISHLIST_CREATE_BUTTON: 'Créer',
+	WISHLIST_EXPLORE_MORE: 'EXPLOREZ PLUS',
+	WISHLIST_EMPTY_WISHLIST:
+		'Oups ! On dirait que vous avez oublié de remplir votre liste de favoris.',
+	// Wishlist toast notifs
+	WISHLIST_TOAST_NEW_LIST: 'Nouvelle liste de favoris créée',
+	WISHLIST_TOAST_ADDED_TO_LIST: 'Ajouté à la liste de favoris',
+	WISHLIST_TOAST_REMOVED_FROM_LIST: 'Retiré de la liste de souhaits',
+	ADD_TO_WISHLIST: 'Ajouter à la liste de favoris',
+	WISHLIST_BTN_SAVED: 'Enregistré',
+	WISHLIST_BTN_SAVE: 'Enregistrer',
+
+	// Loading spinner
+	LOADING: 'Chargement en cours...',
+	// Welcome toast
+	WELCOME_TOAST: 'Bonjour {0}', // {0} -> user's name
+	//collection page/footer
+	PLUS_MORE: '+ {0}',
 };

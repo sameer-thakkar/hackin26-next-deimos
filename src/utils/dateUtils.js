@@ -70,7 +70,7 @@ export const getHumanReadableDate = formattedDate => {
 };
 
 export const getHumanReadableTime = formattedTime => {
-	return moment(formattedTime, 'HH:mm:ss').format('h:mm a');
+	return moment(formattedTime, 'HH:mm:ss').format('LT');
 };
 
 export const getHumanReadableDateTime = inventory => {
@@ -204,7 +204,7 @@ export const getCancellationDayAndTime = ({
 		? null
 		: {
 				date: cancellationDateTimeObj.format('D'),
-				time: cancellationDateTimeObj.format('hh:mm a'),
+				time: cancellationDateTimeObj.format('LT'),
 				month: cancellationDateTimeObj.format('MMMM'),
 				year: cancellationDateTimeObj.format('YYYY'),
 		  };
@@ -220,6 +220,19 @@ export const experienceDateTimeToUTC = ({
 		.tz(`${dateStr} ${timeStr}`, originalTimezone)
 		.tz(targetTimezone);
 	return UTCMomentObj.format();
+};
+
+/**
+ * Converts the given time - HH:MM:SS to localised time - HH:MM
+ * @param {string} timeAsString in HH:MM:SS format
+ * @param {string} [locale] locale/lang - en, fr, it, de, etc.
+ */
+export const formatTimeLocalised = (timeAsString, locale) => {
+	const localLocale = moment(timeAsString, 'hh:mm:ss');
+	if (locale) {
+		localLocale.locale(locale);
+	}
+	return localLocale.format('LT');
 };
 
 export const formatToDay = momentDate =>

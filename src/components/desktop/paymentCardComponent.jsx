@@ -212,6 +212,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 						<Container
 							size='full'
 							tailwind='w-full 2 mb-2 fs-block'
+							align='end'
 						>
 							<ContainerItem width='1/2' tailwind='pr-1.5'>
 								<FormElement

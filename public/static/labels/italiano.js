@@ -23,6 +23,12 @@ export const IT = {
 		title: 'I Consigli di Headout',
 		description: 'Attività scelte e curate apposta per te',
 	},
+	CTP_STAY_AT_HOME_GIFT: {
+		title: 'Il regalo perfetto per chi resta a casa',
+		description:
+			'Stai cercando un regalo perfetto per i tuoi cari che sia in parti uguali fantastico, facile da comprare e sicuro? Abbiamo qualcosa che fa la caso tuo.',
+		CTA: 'Continua',
+	},
 	/* ************* Tourlist Page *************** */
 
 	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
@@ -31,6 +37,7 @@ export const IT = {
 	CP_PRICE_LOW_HIGH: 'Prezzo (dal più basso al più alto)',
 	CP_PRICE_HIGH_LOW: 'Prezzo (dal più alto al più basso)',
 	CP_TOP_CARD_DESC: '{0} Esperienze in {1}',
+	WHAT_CUSTOMERS_LOVE: '{0} a {1}: cosa è piaciuto ai clienti.',
 
 	// mobile expandedCategoryPage.jsx
 	CPEX_TITLE: 'Non riesci a decidere? Scegli tra le offerte in lista',
@@ -49,6 +56,8 @@ export const IT = {
 	CPTF_NOON: 'Pomeriggio',
 	CPTF_EVE: 'Sera',
 	CPTF_NIGHT: 'Notte',
+	TIME_ONWARDS: 'Dalle {0} in poi',
+	FROM_TO_TIME: 'Dalle {0} alle {1}',
 
 	// Mobile Sticky Footer, image - https://imgur.com/jgvZWiO.jpg
 	STICKY_FOOTER: {
@@ -70,26 +79,29 @@ export const IT = {
 	// bookButtonCard.jsx
 	BBC_FROM: 'da',
 	BBC_BEST_DISCOUNT: 'fino a {0}% di sconto',
+	BBC_SAVE_DISCOUNT: '{0}% di risparmio',
 	BBC_CTA_PICK_DATE: 'Scegli una data',
 	BBC_CTA_SELECT_DATE: 'Seleziona una data',
 	BBC_BEST_PRICE: 'Miglior prezzo garantito',
 	BBC_CASHBACK_INFO:
-		'Quando prenoti questa esperienza riceverai un Cashback di {0}' +
-		'il tuo Cashback verrà automaticamente accreditato sul tuo account Headout e potrai utilizzarlo per qualsiasi futura prenotazione con noi.',
+		'Quando prenoti questa esperienza, riceverai un Cashback del {0} ' +
+		'Il tuo Cashback verrà automaticamente accreditato sul tuo account Headout e potrai utilizzarlo per qualsiasi futura prenotazione con noi.',
 	BBC_LOGIN_INFO:
 		'Registrati e riscatta {0} di Cashback sotto forma di Crediti Headout. ' +
 		'Potrai usare i Crediti per acquistare la tua prossima esperienza. I Crediti sono validi per sempre.',
+	ONLINE: 'Online',
 
 	//productCard.jsx
 	//Newly Arrived
 	PRODUCT_CARD: {
 		PREVIEW_COUNT: '{0} Valutazioni',
 		SAVE: 'Risparmi il {0}%',
+		CASHBACK: '{0} di Cashback',
 	},
 
 	// contentBookButton.jsx
 	CBB_CHECK_AVAIL: 'VERIFICA LA DISPONIBILITÀ',
-	CBB_CTA: 'Verifica',
+	CBB_CTA: 'Continua',
 
 	// suppoertcard.jsx, PPSC , pp-> Product page
 	PPSC_CONTACT_TITLE: 'Hai dei dubbi?',
@@ -117,6 +129,11 @@ export const IT = {
 	PPD_FLEXI_HOURS: 'Orari flessibili',
 	PPD_FREE_CANCEL: 'Cancellazione gratuita',
 	PPD_CASHBACK: 'Fino a {0} di Cashback ',
+	PPD_SUITABLE_FOR_FAMILY: 'Ideale per famiglie',
+	PPD_SUITABLE_FOR_KIDS: 'Ideale per bambini',
+	PPD_SUITABLE_FOR_COUPLE: 'Ideale per coppie',
+	PPD_SUITABLE_FOR_ANYONE: 'Ideale per tutti',
+	PPD_GROUP_SIZE: 'Dimensione del gruppo: {0}',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Punti Salienti',
@@ -146,6 +163,8 @@ export const IT = {
 		1: 'Pessimo',
 	},
 	PPPR_LOAD_MORE: 'Mostra altre {0} recensioni',
+	CUSTOMER_REVIEWS: '{0} recensioni dei clienti',
+	REVIEW_COUNT: '{0} recensioni',
 
 	// productBottomTrsutInfo.jsx PBTI
 	PBTI_TITLE_1: 'PAGAMENTO SICURO al 100%',
@@ -164,7 +183,10 @@ export const IT = {
 	YES: 'Sì',
 	NO: 'No',
 	PPMI_MISSING_ANY_INFO: 'Ci sono informazioni mancanti?',
-	PPMO_LET_US_KNOW: 'Per cortesia, facci sapere cosa manca',
+	PPMO_LET_US_KNOW:
+		'Se mancano informazioni, ti preghiamo di contattarci via ',
+	PPMI_CHAT: 'CHAT',
+	PPMI_THANKS: 'Grazie per la tua opinione.',
 
 	// common
 	VP_SEAT: { singular: 'Posto', plural: 'Posti' },
@@ -177,7 +199,7 @@ export const IT = {
 	VP_TITLE_TIME: 'Orario di inizio',
 	VP_TITLE_SHOWTIME: 'Seleziona un orario',
 	VP_TITLE_SELECT_TIME: "Seleziona l'orario di inizio",
-	VP_TITLE_SELECT_PREFERENCE: 'Seleziona la tua preferenza',
+	VP_TITLE_SELECT_VARIANT: 'Seleziona la variante desiderata',
 	VP_YOUR_STARTING_TIME: 'Il tuo orario di inizio',
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
@@ -210,6 +232,8 @@ export const IT = {
 		FOOTNOTE: '* Tutti i prezzi sono in {0}',
 		WHICH_DAY: 'Seleziona una data',
 	},
+	TIMELIST_TIMEZONE_DISCLAIMER:
+		"*L'ora di inizio fa riferimento al tuo fuso orario: {0}",
 
 	// timeListItem.jsx
 	VPTLI_ENTER_INFO: "Entra in qualsiasi momento nell'orario di servizio",
@@ -240,6 +264,7 @@ export const IT = {
 
 	// bottomBar.jsx
 	NEXT: 'Continua',
+	PREVIOUS: 'Precedente',
 	/* ************** Booking Page ******************* */
 	// orderCard.jsx
 	BPOC_STATUS: {
@@ -298,6 +323,65 @@ export const IT = {
 		NON_EUR_CHILD: { singular: 'Bambino Non-EU', plural: 'Bambini Non-EU' },
 		NON_EUR_ADULT: { singular: 'Adulto Non-EU', plural: 'Adulti Non-EU' },
 		FAMILY: { singular: 'Famiglia', plural: 'Famiglie' },
+
+		RESIDENT_IN_CATALONIA: {
+			singular: 'Residente in Catalogna',
+			plural: 'Residenti in Catalogna',
+		},
+		ADULT_REFUNDABLE: {
+			singular: 'Rimborsabile per adulto',
+			plural: 'Rimborsabile per adulti',
+		},
+		CHILD_REFUNDABLE: {
+			singular: 'Rimborsabile per bambino',
+			plural: 'Rimborsabile per bambini',
+		},
+		GENERAL_REFUNDABLE: {
+			singular: 'Rimborsabile regolare',
+			plural: 'Rimborsabile per persone',
+		},
+		SENIOR_REFUNDABLE: {
+			singular: 'Rimborsabile per anziano',
+			plural: 'Rimborsabile per anziani',
+		},
+		RESIDENT: { singular: 'Residente', plural: 'Residenti' },
+		TOURIST: { singular: 'Turista', plural: 'Turisti' },
+		DISCOUNTED_TICKETS: {
+			singular: 'Biglietto scontato',
+			plural: 'Biglietti scontati',
+		},
+		PRIVATE_GROUP: { singular: 'Gruppo privato', plural: 'Gruppi privati' },
+		SMALL_GROUP: { singular: 'Piccolo gruppo', plural: 'Piccoli gruppi' },
+		UNEMPLOYED: { singular: 'Disoccupato', plural: 'Disoccupati' },
+		REDUCED_PRICE: { singular: 'Prezzo ridotto', plural: 'Prezzi ridotti' },
+		DISABLED_PERSON: {
+			singular: 'Persona con disabilità',
+			plural: 'Persone con disabilità',
+		},
+		FAMILY_2_ADULT_1_CHILD: {
+			singular: 'Famiglia (2 adulti + 1 bambino)',
+			plural: 'Famiglie (2 adulti + 1 bambino)',
+		},
+		FAMILY_2_ADULT_2_CHILDREN: {
+			singular: 'Famiglia (2 adulti + 2 bambini)',
+			plural: 'Famiglie (2 adulti + 2 bambini)',
+		},
+		FAMILY_2_ADULT_3_CHILDREN: {
+			singular: 'Famiglia (2 adulti + 3 bambini)',
+			plural: 'Famiglie (2 adulti + 3 bambini)',
+		},
+		FAMILY_2_ADULT_4_CHILDREN: {
+			singular: 'Famiglia (2 adulti + 4 bambini)',
+			plural: 'Famiglie (2 adulti + 4 bambini)',
+		},
+		SWISS_TRAVEL_PASS: {
+			singular: 'Swiss Travel Pass',
+			plural: 'Swiss Travel Pass',
+		},
+		SWISS_HALF_FARE_CARD: {
+			singular: 'Swiss Half Fare card o SBB G.A.',
+			plural: 'Swiss Half Fare card o SBB G.A.',
+		},
 	},
 	CP_ABOVE_X_YEAR: 'Più di {0} anni di età',
 	CP_X_TO_Y_YEAR: 'Tra {0} e {1} anni di età',
@@ -317,7 +401,7 @@ export const IT = {
 	CP_CONFIRM_BOOKING: 'CONFERMA LA MIA PRENOTAZIONE',
 	CP_CTA: 'VAI ALLA FASE FINALE',
 	CP_TOTAL_IN_CURRENCY: 'Totale (in {0})',
-
+	CP_YOU_PAY: 'Somma da pagare: {0}',
 	// bookingSummaryCard.jsx
 	CP_RECEIVE_CASHBACK: 'Riceverai un Cashback di {0}',
 	CP_CASHBACK_DESCRIPTION: {
@@ -334,6 +418,7 @@ export const IT = {
 			'Il prezzo viene qui indicato in {0} in rispetto del tasso di conversione corrente. Ogni addebito sulla tua carta verrà effettuato in {1}.',
 	},
 	CP_TOTAL_PAYABLE: 'Totale da pagare',
+	CP_TOTAL_PAYABLE_CURRENCY: 'Totale da pagare (in {0})',
 
 	// trustIcons.jsx, image- https://imgur.com/K0tyAht.jpg
 	CPTI_ENCRYPTION: 'Crittografia a 256 bit',
@@ -426,6 +511,14 @@ export const IT = {
 	},
 	CPCF_FIRST_NAME: { displayname: 'Nome', prompt: '' },
 	CPCF_LAST_NAME: { displayname: 'Cognome', prompt: '' },
+
+	CPUD_ERROR_VALUE: 'Si prega di inserire un valore valido.', // text input
+	CPUD_CARD_ERROR_NAME:
+		'Si prega di inserire un nome valido per il titolare della carta.',
+	CPUD_CARD_ERROR_NUMBER: 'Inserisci un numero di carta valido.',
+	CPUD_CARD_ERROR_MONTH: 'Mese non valido.',
+	CPUD_CARD_ERROR_YEAR: 'Anno non valido.',
+	CPUD_CARD_ERROR_CVV: 'CVV non valido.',
 
 	//checkoutScreen.jsx
 	CPPM_CONTEXT_ERROR_BOARD: {
@@ -651,11 +744,14 @@ export const IT = {
 				TITLE: 'Come funzionano i Crediti Headout?',
 				DESC:
 					'Puoi usare questi crediti accumulati nel tuo Wallet per acquistare esperienze Headout in ogni angolo del mondo e risparmiare denaro. ' +
-					'I crediti verranno aggiunti automaticamente al tuo Wallet dopo aver effettuato una prenotazione per esperienze che garantiscono un Cashback. Cosa aspetti? Prova subito!?',
+					'I crediti verranno aggiunti automaticamente al tuo Wallet dopo aver effettuato una prenotazione per esperienze che garantiscono un Cashback. Cosa aspetti? Prova subito!',
 			},
 			EXPLORE: 'Esplora le Città Più Importanti',
 			BROWSE: 'Sfoglia Le Scelte dello Staff di Headout',
 		},
+		NO_RESERVATIONS: 'Non hai ancora fatto nessuna prenotazione.',
+		EXPLORE_NEW: 'Esplora nuove attività',
+		CITY: 'Città',
 	},
 	//wishListModal.jsx
 	DPWL_DESCRIPTION:
@@ -710,6 +806,7 @@ export const IT = {
 		WALLET: 'Crediti Portafoglio',
 		EXTRA_CHARGES: 'Commissione',
 		GET: 'Ottieni',
+		FEES: 'Tariffe',
 	},
 	CP_EXTRA_CHARGE_TYPES: {
 		CONVENIENCE_FEE: 'Commissione',
@@ -790,6 +887,7 @@ export const IT = {
 	CMN_NOTIFY_YOU: 'Ti invieremo una notifica.',
 	CMN_SEE_ALL: 'Visualizza tutto',
 	CMN_EDIT: 'MODIFICA',
+	CMN_HEADOUT_GIFT_CREDITS: 'Carta Regalo Headout',
 	CMN_MODIFY: 'Modifica',
 	CMN_PROMO_CODE: 'Codice promozionale',
 	CMN_HEADOUT_DISCOUNT: 'Sconto Headout',
@@ -800,6 +898,7 @@ export const IT = {
 		'Hai dei dubbi? Chatta in diretta con i nostri esperti 24 ore su 24, 7 giorni su 7',
 	CMN_NEED_HELP: 'HAI BISOGNO DIAIUTO?',
 	CMN_NEWLY_ARRIVED: 'Ultimi Arrivi',
+	CMN_NEW: 'Nuovo',
 	CMN_LOADING: 'Caricamento... ',
 	CMN_UNAVAILABLE: 'Non disponibile',
 	CMN_FROM: 'da',
@@ -843,7 +942,7 @@ export const IT = {
 		ALERT_CONTENT:
 			'Ci dispiace! Ti informeremo non appena i biglietti saranno disponibili.',
 		BUTTON_TEXT: 'CREA UN AVVISO',
-		INPUT_PLACEHOLDER: "Inserisci l'email per ricevere l'avviso",
+		INPUT_PLACEHOLDER: "Inserisci l'e-mail per l'avviso",
 	},
 
 	// Download Section
@@ -873,6 +972,7 @@ export const IT = {
 		UPCOMING: 'Imminenti',
 		PREV: 'Precedenti',
 		MANAGE: 'Gestisci le tue prenotazioni passate e future',
+		WISHLISTS: 'Liste dei desideri',
 	},
 	// CVR Boosters
 	CVRB: {
@@ -1019,6 +1119,7 @@ export const IT = {
 		WORLD_COLLECTION: 'Collezioni per tutto il mondo',
 		WORLD_EXPERIENCES: 'Esperienze in tutto il mondo',
 		SHOWING_RESULTS: 'Risultati per',
+		NOTHING_FOUND: 'Nessun risultato per {0}',
 	},
 	// Browser not supported popup
 	NOT_SUPPORTED_POPUP: {
@@ -1147,7 +1248,47 @@ export const IT = {
 			'Beh, smetti pure di sbuffare: abbiamo trovato la soluzione che ti permetterà di esplorare il mondo senza doverti alzare dal divano.',
 		CTA: 'PARTIAMO!',
 	},
+	GIFT_CREDIT_SECTION: {
+		USER_DETAILS: {
+			HEADING: 'A chi stai facendo un regalo?',
+			SUB_TEXT: 'È un regalo per me.',
+			EMAIL_PLACEHOLDER: 'Invieremo la ricevuta a questa e-mail.',
+			GIFT_EMAIL_PLACEHOLDER: 'Invieremo i Crediti a questa e-mail.',
+			GIFT_MESSAGE: 'Invia un messaggio insieme al tuo regalo.',
+		},
+		BANNER_CONTENT: 'Some copy gift credits',
+		HEADER_CONTENT: 'Carta Regalo Headout',
+		CONFIRMATION_PAGE: {
+			HEADING: 'Grazie per aver regalato i Crediti Headout.',
+			SUB_HEADING:
+				'Abbiamo inviato il tuo regalo a {0}. Chiedi al destinatario di controllare la sua e-mail.',
+			BONUS_AMOUNT: 'Bonus ricevuto.',
+		},
+		BOOSTER: {
+			FREE_CANCELLATION: 'Cancellazione gratuita',
+			VALIDITY: 'Validi per sempre',
+		},
+		GIFT_CREDIT_TERMS: 'Termini di utilizzo dei Crediti Headout,',
+	},
+	SELF_CREDIT_SECTION: {
+		HEADER_CONTENT: 'Crediti Headout',
+		CONFIRMATION_PAGE: {
+			HEADING: 'Grazie per aver acquistato Crediti Headout.',
+			SUB_HEADING:
+				'Abbiamo aggiunto i Crediti al tuo Wallet. Per utilizzare questi Crediti con la tua prossima prenotazione Headout o se vuoi controllare il tuo saldo, usa la stessa e-mail per accedere al tuo account.',
+			CTA_TEXT: "Effettua l'accesso per visualizzare i Crediti.",
+		},
+		SELF_CREDIT_TERMS: 'Termini di utilizzo dei Crediti Headout,',
+	},
+	FUTURE_DISCOUNTS: {
+		CONFIRMATION_PAGE: {
+			HEADING: 'Pagamento confermato',
+			SUB_HEADING: 'Hai acquistato una prenotazione',
+		},
+	},
+	TOTAL_PAID: 'Totale pagato',
 	PURCHASE_AND_GIFT_CREDITS: {
+		TOP_CITIES: 'Usa i tuoi Crediti in tutto il mondo',
 		HEADING:
 			"L'acquisto di Crediti Headout è il modo più semplice per ricominciare a scoprire il resto del mondo con tutta la flessibilità e la convenienza che desideri.",
 		IS_GIFT_CREDITS: 'Vuoi regalare questi Crediti a qualcuno?',
@@ -1266,133 +1407,11 @@ export const IT = {
 			CTA: 'Acquista Crediti Headout',
 		},
 	},
-	DISCOUNTED_FUTURE: {
-		INFO_HEADING: 'Prenota Adesso, Viaggia Quando Vuoi, Risparmia Sempre',
-		INFO_SUBHEADING:
-			'Acquista i tuoi voucher scontati e goditi la tua esperienza prima del seguente termine: {0}. Così facendo, risparmi denaro e aiuti il settore turistico!',
-		KNOW_MORE: 'Leggi tutto',
-		CTA_TEXT: 'Prenota per il Futuro',
-		CHECK_AVAILABILITY: 'Verifica la Disponibilità',
-		SELECT_DATE_TIME:
-			'Seleziona una data specifica per la tua prenotazione',
-		PITCH: {
-			GO_ANYTIME: {
-				HEADING: "Puoi recarti all'esperienza quando vuoi",
-				SUB_TEXT:
-					'Sappiamo bene quanto sia difficile in questi mesi pianificare con precisione le proprie vacanze ed è per questo che potrai usare i voucher in qualsiasi momento entro il seguente termine: {0}.',
-			},
-			SAVE_MONEY: {
-				HEADING: 'Risparmia denaro perché te lo meriti',
-				SUB_TEXT:
-					'I grandi sconti elencati in questa sezione sono pensati per aiutarti a risparmiare e darti tutte le ragioni per ricominciare a viaggiare al più presto.',
-			},
-			BUCKET_LIST: {
-				HEADING: 'Visita i luoghi dei tuoi sogni',
-				SUB_TEXT:
-					'Chi non sogna da mesi di lanciarsi alla scoperta dei quattro angoli del globo? I prossimi due anni sono il momento migliore per farlo - partiamo subito!',
-			},
-		},
-		BANNER: {
-			TEXT: 'Come Funziona la tua "Prenotazione Per il Futuro"',
-			CTA: 'Leggi tutto',
-		},
-		FAQ: 'Domande Frequenti',
-		HOW_IT_WORKS: {
-			HEADING: 'Come funziona?',
-			INFORMATION: {
-				PICK: {
-					HEADING: "Scegli l'esperienza che hai sempre desiderato",
-					SUB_TEXT:
-						'Chi non sogna da mesi di lanciarsi alla scoperta dei quattro angoli del globo? I prossimi due anni sono il momento migliore per farlo - partiamo subito!',
-				},
-				VOUCHER: {
-					HEADING: 'Acquista il tuo voucher',
-					SUB_TEXT:
-						"Tutte le esperienze dell'offerta 'Prenota per il Futuro' possono essere acquistate con un forte sconto come voucher flessibili da riscattare in qualsiasi momento prima del seguente termine: {0}.",
-				},
-				REDEEM: {
-					HEADING: 'Riscatta e prenota quando vuoi',
-					SUB_TEXT:
-						'Hai il controllo completo sulla tua esperienza e puoi prenotare il momento della tua visita tramite Headout dopo aver finalizzato i tuoi programmi.',
-				},
-			},
-		},
-		IMAGES_SECTION: {
-			HEADING:
-				'Il mondo ci sta aspettando - ricominciamo a viaggiare al più presto',
-		},
-		HAVE_QUESTION: 'Hai altre domande?',
-		CHAT_US: 'Chatta con noi',
-		FAQ_QUESTIONS: {
-			WORKING: {
-				QUESTION: 'Cosa è l\'opzione "Prenota per il Futuro?"',
-				ANSWER:
-					"Headout ti offre ora la comodità di prenotare le tue esperienze preferite, le visite alle attrazioni e i biglietti per gli spettacoli senza doverti preoccupare di fissare una data e un'ora definitiva. Da oggi è possibile acquistare una serie di prodotti selezionati su Headout.com e scegliere di usufruire dell'esperienza in qualsiasi data entro il 31 dicembre 2021, a seconda delle tue esigenze. Tutti i prodotti che includono questa opzione offrono sconti speciali. Una volta che hai deciso di partire per usufruire dell'attività prescelta, potrai \"attivare\" la tua prenotazione scegliendo una data specifica e una fascia oraria usando il sito Headout.com.",
-			},
-			DATE_TIME: {
-				QUESTION:
-					'Come faccio a comprare o utilizzare l\'opzione "Prenota per il Futuro" sul sito web Headout.com? Quali prodotti permettono l\'utilizzo dell\'opzione "Prenota per il Futuro"?',
-				ANSWER:
-					'I prodotti selezionati inclusi nel servizio "Prenota per il Futuro" sul sito web Headout.com sono quelli che mostrano l\'opzione selezionabile “Prenota per il Futuro”. Non è necessario selezionare subito la data e l\'ora della visita, è possibile scegliere qualsiasi ora e data in un secondo momento.',
-			},
-			USAGE: {
-				QUESTION:
-					'In quale momento posso rendere operativa la mia "Prenotazione per il Futuro"?',
-				ANSWER:
-					"Puoi esercitare queste prenotazioni finalizzando la data e l'ora della tua visita in qualsiasi momento dopo 30 giorni dalla data di acquisto o dalla data di riapertura della sede dell'esperienza.",
-			},
-			CANCEL: {
-				QUESTION:
-					'Qual è la polizza di cancellazione per queste prenotazioni?',
-				ANSWER:
-					'Non è possibile modificare o cancellare le prenotazioni effettuate nell\'ambito dell\'offerta "Prenota per il Futuro".',
-			},
-		},
-		BULLETS_POINT: {
-			LIMITS: {
-				QUESTION:
-					'Ci sono restrizioni relative all\'acquisto o all\'utilizzo delle "Prenotazioni per il Futuro"?',
-				ANSWER: [
-					'I codici sconto e i buoni sconto non sono utilizzabili per gli acquisti delle “Prenotazioni per il Futuro”.',
-					'I Crediti Headout e i Cashback accumulati nel tuo Headout Wallet non possono essere utilizzati per prenotare/acquistare qualsiasi esperienza inclusa nell\'offerta "Prenotazioni per il Futuro".',
-					'Una volta che avrai esercitato il tuo diritto a una "Prenotazione per il Futuro" scegliendo una data e un\'ora, non sarà più possibile modificare o cancellare tale prenotazione. Inoltre, si prega di notare che le "Prenotazioni per il Futuro" già esercitate con selezione ultimata di data e ora non potranno beneficiare di alcun rimborso.',
-				],
-			},
-			EXERCISE: {
-				QUESTION:
-					'Come posso attivare la mia "Prenotazione per il Futuro"?',
-				ANSWER: [
-					'Riceverai una ricevuta e un voucher della tua "Prenotazione per il Futuro" per il prodotto selezionato dopo aver completato con successo il processo di pagamento.',
-					"Una volta che la sede dell'esperienza selezionata avrà riaperto l'accesso ai visitatori, riceverai un link di prenotazione via e-mail. Utilizzando questo link è possibile selezionare la data e l'ora preferita per la prenotazione: così facendo eserciterai il tuo diritto a eseguire una \"Prenotazione per il Futuro\".",
-					'Dopo aver selezionato la data e l\'ora preferita esercitando il tuo diritto a una "Prenotazione per il Futuro", riceverai via e-mail un voucher di conferma e il biglietto per l\'esperienza. ',
-					"Visita la sede dell'attività alla data e all'ora prenotate e goditi l'esperienza prescelta.",
-				],
-			},
-		},
-		REGULAR_BOOKING: {
-			HEADING: 'Headout Now',
-			SUB_TEXT:
-				'Seleziona una data per effettuare la prenotazione. Non potrai cambiare le date per le tue prenotazioni in seguito.',
-		},
-		LEARN_MORE: 'Tutte le Informazioni',
-		CONFIRMATION_PAGE: {
-			BANNER:
-				"Ti invieremo via e-mail un link per selezionare una data e un'ora entro i prossimi 30 giorni o dopo la confermata riapertura ai visitatori della sede dell'esperienza.",
-			NEXT_STEPS: 'Fasi successive',
-			PITCH: {
-				LINK: {
-					HEADING:
-						"Riceverai un link di prenotazione via e-mail per selezionare la data e l'ora entro i prossimi 30 giorni o quando la sede dell'esperienza riapre al pubblico",
-				},
-				TIMING: {
-					HEADING: "Seleziona la data e l'ora che preferisci",
-				},
-				VISIT: {
-					HEADING: 'Visita la sede della tua esperienza',
-				},
-			},
-		},
+	WALLET_PAGE_BUY_CREDITS: {
+		BASE_CURRENCY: 'Il valore è di ',
+		VALIDITY: 'I tuoi Crediti sono validi per sempre.',
 	},
+
 	SAFE_EXPERIENCE: {
 		HEADING: 'I Più Alti Standard di Sicurezza',
 		SHORT_HEADING: 'I migliori standard di sicurezza in vigore',
@@ -1655,8 +1674,22 @@ export const IT = {
 	HOME_PAGE: {
 		CITIES_HEADING: 'Le città più popolari',
 	},
+	HEADER: {
+		MORE_ELEMENTS_SECTION: {
+			AFFILIATE_LOGIN: 'Accesso per Affiliati',
+			BLOG: 'Blog',
+			PARTNER: 'Partner',
+			ABOUT_US: 'Chi siamo',
+			DOWNLOAD_APP: 'Scarica la nostra App',
+		},
+	},
 	SELECT_OPTION: "Seleziona un'opzione",
 	PLEASE_SELECT: 'Si prega di effettuare una selezione',
+
+	COLLECTIONS_IN: 'Collezioni per {0}',
+	TOP_COLLECTIONS_IN: 'Le migliori collezioni per {0}',
+	TOP_COLLECTIONS: 'Le collezioni più apprezzate',
+
 	DOWNLOAD_APPS: {
 		TITLE: 'Tutto il mondo a un tocco di distanza',
 		SUB_HEADING:
@@ -1697,9 +1730,34 @@ export const IT = {
 				'accessi prioritari prenotando offerte con Headout.',
 		},
 	},
-
 	PAYMENT_METHOD: {
 		CARD: 'Carta di credito o di debito',
 		IDEAL_CHECKOUT: 'iDEAL',
 	},
+
+	// Wishlist
+	MY_WISHLIST_SINGULAR: 'La mia lista dei desideri',
+	MY_WISHLIST_PLURAL: 'Le mie liste dei desideri',
+	LISTING_SINGULAR: '{0} esperienza',
+	LISTING_PLURAL: '{0} esperienze',
+	WISHLIST_CREATE_NEW: 'Crea una nuova lista dei desideri',
+	WISHLIST_CREATE_BUTTON: 'Crea',
+	WISHLIST_EXPLORE_MORE: 'SCOPRI DI PIÙ',
+	WISHLIST_EMPTY_WISHLIST:
+		'Oops! Sembra che tu abbia dimenticato di riempire la tua lista dei desideri.',
+	// Wishlist toast notifs
+	WISHLIST_TOAST_NEW_LIST: 'Hai creato una nuova lista dei desideri.',
+	WISHLIST_TOAST_ADDED_TO_LIST: 'Aggiunto alla lista dei desideri',
+	WISHLIST_TOAST_REMOVED_FROM_LIST: 'Rimosso dalla lista dei desideri',
+	ADD_TO_WISHLIST: 'Aggiungi alla Lista dei desideri',
+	// product page
+	WISHLIST_BTN_SAVED: 'Salvato',
+	WISHLIST_BTN_SAVE: 'Salva',
+
+	// Loading spinner
+	LOADING: 'Caricamento...',
+	// Welcome toast
+	WELCOME_TOAST: 'Ciao {0}',
+	//collection page/footer
+	PLUS_MORE: '+{0} da vedere',
 };

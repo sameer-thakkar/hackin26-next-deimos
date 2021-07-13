@@ -155,7 +155,10 @@ class SearchListPageElements extends React.Component {
 				<div className='products-search-results'>
 					<div className='search-count-display'>
 						<span>
-							Nothing found for <b>{query}</b>
+							{strings.formatString(
+								strings.SEARCH_LIST_PAGE.NOTHING_FOUND,
+								<b>{query}</b>,
+							)}
 						</span>
 					</div>
 				</div>

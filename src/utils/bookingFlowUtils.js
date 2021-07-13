@@ -11,8 +11,8 @@ import {
 import {
 	format,
 	formatDurationToHoursMinutes,
-	formatTime,
 	getCancellationDayAndTime,
+	formatTimeLocalised,
 	localDateToJsDate,
 } from 'Utils/dateUtils';
 import { redirectTo } from 'Utils/redirectUtils';
@@ -521,8 +521,8 @@ export const getSchedule = (tour, inventory) => {
 		const { startTime, endTime } = inventory;
 		const { duration } = tour;
 		return {
-			startTime: formatTime(startTime, 'h:MM TT'),
-			endTime: formatTime(endTime, 'h:MM TT'),
+			startTime: formatTimeLocalised(startTime),
+			endTime: formatTimeLocalised(endTime),
 			duration: formatDurationToHoursMinutes(duration),
 		};
 	}

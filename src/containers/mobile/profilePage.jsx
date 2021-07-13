@@ -200,7 +200,7 @@ class ProfilePageElements extends React.Component {
 		return (
 			<div className='profile-page-item city'>
 				<div className='left-side'>
-					<span>City</span>
+					<span>{strings.PROFILE_PAGE.CITY}</span>
 				</div>
 				<div className='right-side'>
 					<Link
@@ -475,13 +475,13 @@ class ProfilePageElements extends React.Component {
 					<SocialMedia />
 					{this.getSimpleLink(
 						'bottom-item',
-						'Privacy Policy',
+						strings.FT_PRIVACY_POLICY,
 						`${lang ? `/${lang}` : ''}/privacy-policy`,
 						`${lang ? '/[lang]' : ''}/profile/privacy-policy`,
 					)}
 					{this.getSimpleLink(
 						'bottom-item',
-						'Terms of Use',
+						strings.FT_TERMS_USE,
 						`${lang ? `/${lang}` : ''}/terms-of-use`,
 						`${lang ? '/[lang]' : ''}/terms-of-use`,
 					)}

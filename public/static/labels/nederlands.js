@@ -1,5 +1,5 @@
 export const NL = {
-	OR: 'or',
+	OR: 'of',
 	/* ************* City Page *************** */
 	CTP_CFP_NOT_IN_YOUR_CITY: 'Niet in jouw stad?',
 	CTP_CFP_FRET_NOT: 'Geen zorgen, we hebben een ruim aanbod',
@@ -36,6 +36,7 @@ export const NL = {
 	CP_PRICE_LOW_HIGH: 'Prijs (Laag naar Hoog)',
 	CP_PRICE_HIGH_LOW: 'Prijs (Hoog naar Laag)',
 	CP_TOP_CARD_DESC: '{0} Ervaringen in {1}',
+	WHAT_CUSTOMERS_LOVE: 'Wat klanten geweldig vinden aan {0} in {1}',
 
 	// mobile expandedCategoryPage.jsx
 	CPEX_TITLE: 'Geen keuze kunnen maken? Kies uit onze samengestelde lijst',
@@ -54,6 +55,8 @@ export const NL = {
 	CPTF_NOON: 'Middag',
 	CPTF_EVE: 'Avond',
 	CPTF_NIGHT: 'Nacht',
+	TIME_ONWARDS: 'vanaf {0}',
+	FROM_TO_TIME: '{0} tot {1}',
 
 	// Mobile Sticky Footer, image - https://imgur.com/jgvZWiO.jpg
 	STICKY_FOOTER: {
@@ -148,7 +151,7 @@ export const NL = {
 	PPRS_RATINGS_AND_REVIEWS: 'Waarderingen & Reviews',
 	PPRS_REVIEWS_WITH_COUNT: 'Waarderingen & Reviews ({0})',
 	PPPR_REVIEWS: 'Waarderingen',
-	PPPR_SHOW_MORE_CTA: 'Show more reviews',
+	PPPR_SHOW_MORE_CTA: 'Toon meer recensies',
 	PPPR_OUT_OF_5: 'van 5',
 	RATING_LEVEL: {
 		5: 'Uitstekend',
@@ -158,6 +161,8 @@ export const NL = {
 		1: 'Slecht',
 	},
 	PPPR_LOAD_MORE: 'Laad {0} meer reviews',
+	CUSTOMER_REVIEWS: '{0} Klantenbeoordelingen',
+	REVIEW_COUNT: '{0} beoordelingen',
 
 	// productBottomTrsutInfo.jsx PBTI
 	PBTI_TITLE_1: '100% VEILIGE BETALINGEN',
@@ -174,7 +179,9 @@ export const NL = {
 	YES: 'Ja',
 	NO: 'Nee',
 	PPMI_MISSING_ANY_INFO: 'Mis je informatie?',
-	PPMO_LET_US_KNOW: 'Laat ons weten wat er mist op',
+	PPMO_LET_US_KNOW: 'Laat ons alsjeblieft weten wat er mist in de ',
+	PPMI_CHAT: 'chat',
+	PPMI_THANKS: 'Bedankt voor je feedback.',
 
 	// common
 	VP_SEAT: { singular: 'Plek', plural: 'Plekken' },
@@ -251,6 +258,7 @@ export const NL = {
 
 	// bottomBar.jsx
 	NEXT: 'Volgende',
+	PREVIOUS: 'Vorige',
 	/* ************** Booking Page ******************* */
 	// orderCard.jsx
 	BPOC_STATUS: {
@@ -332,6 +340,47 @@ export const NL = {
 			singular: 'Gepensioneerde Restitueerbaar',
 			plural: 'Gepensioneerden Restitueerbaar',
 		},
+		RESIDENT: { singular: 'Inwoner', plural: 'Inwoners' },
+		TOURIST: { singular: 'Toerist', plural: 'Toeristen' },
+		DISCOUNTED_TICKETS: {
+			singular: 'Tickets met korting',
+			plural: 'Tickets met korting',
+		},
+		PRIVATE_GROUP: { singular: 'Privégroep', plural: 'Privégroepen' },
+		SMALL_GROUP: { singular: 'Kleine groep', plural: 'Kleine groepen' },
+		UNEMPLOYED: { singular: 'Werkloos', plural: 'Werklozen' },
+		REDUCED_PRICE: {
+			singular: 'Gereduceerde prijs',
+			plural: 'Gereduceerde prijzen',
+		},
+		DISABLED_PERSON: {
+			singular: 'Mindervalide persoon',
+			plural: 'Mindervalide personen',
+		},
+		FAMILY_2_ADULT_1_CHILD: {
+			singular: 'Familie (2 volwassenen + 1 kind)',
+			plural: 'Families (2 volwassenen + 1 kind)',
+		},
+		FAMILY_2_ADULT_2_CHILDREN: {
+			singular: 'Familie (2 volwassenen + 2 kinderen)',
+			plural: 'Familie (2 volwassenen + 2 kinderen)',
+		},
+		FAMILY_2_ADULT_3_CHILDREN: {
+			singular: 'Familie (2 volwassnenen + 3 kinderen)',
+			plural: 'Families (2 volwassnenen + 3 kinderen)',
+		},
+		FAMILY_2_ADULT_4_CHILDREN: {
+			singular: 'Familie (2 volwassenen + 4 kinderen)',
+			plural: 'Families (2 volwassenen + 4 kinderen)',
+		},
+		SWISS_TRAVEL_PASS: {
+			singular: 'Swiss Travel Pass',
+			plural: 'Swiss Travel Passes',
+		},
+		SWISS_HALF_FARE_CARD: {
+			singular: 'Swiss Half Fare pas of SBB G.A.',
+			plural: 'Swiss Half Fare pas of SBB G.A.',
+		},
 	},
 	CP_ABOVE_X_YEAR: 'Ouder dan {0} yrs',
 	CP_X_TO_Y_YEAR: '{0} tot {1} yrs',
@@ -361,6 +410,7 @@ export const NL = {
 	CP_CONFIRM_BOOKING: 'BEVESTIG MIJN RESERVERING',
 	CP_CTA: 'NAAR DE LAATSTE STAP',
 	CP_TOTAL_IN_CURRENCY: 'Totaal (in {0})',
+	CP_YOU_PAY: 'Je betaalt {0}',
 
 	// bookingSummaryCard.jsx
 	CP_RECEIVE_CASHBACK: 'Je ontvangt {0} cashback',
@@ -377,11 +427,12 @@ export const NL = {
 			'De hier getoonde prijs in {0} volgt de huidige conversieratio. Uw kaart wordt in rekening gebracht in {1}.',
 	},
 	CP_TOTAL_PAYABLE: 'Totaal te betalen',
+	CP_TOTAL_PAYABLE_CURRENCY: 'Te betalen (in {0})',
 
 	// trustIcons.jsx, image- https://imgur.com/K0tyAht.jpg
 	CPTI_ENCRYPTION: '256-bit Versleuteling',
 	CPTI_BEST_PRICE: 'Beste Prijsgarantie',
-	CPTI_SUPPORT: '24/7 Support',
+	CPTI_SUPPORT: '24/7 klantenservice',
 	CPTI_GENUINE: 'Authentieke Ervaringen',
 
 	// checkoutDetailsComponent.jx
@@ -461,6 +512,13 @@ export const NL = {
 	CPCF_FIRST_NAME: { displayname: 'Voornaam', prompt: '' },
 	CPCF_LAST_NAME: { displayname: 'Achternaam', prompt: '' },
 
+	CPUD_ERROR_VALUE: 'Vul a.u.b. een geldige waarde in', // text input
+	CPUD_CARD_ERROR_NAME: 'Vul a.u.b. een geldige naam van de kaarthouder in',
+	CPUD_CARD_ERROR_NUMBER: 'Vul a.u.b. een geldig kaartnummer in',
+	CPUD_CARD_ERROR_MONTH: 'Ongeldige maand',
+	CPUD_CARD_ERROR_YEAR: 'Ongeldig jaar',
+	CPUD_CARD_ERROR_CVV: 'Ongeldige CVV',
+
 	//checkoutScreen.jsx
 	CPPM_CONTEXT_ERROR_BOARD: {
 		title: 'Damn, deze plaats/deze prijs is niet meer beschikbaar',
@@ -473,8 +531,8 @@ export const NL = {
 	CPPD_PAY_SECURE: 'Betaal veilig met',
 	CPPD_CARD_DETAILS: 'Voeg kaartgegevens toe',
 	CPPD_CARD_HOLDER_NAME: 'Naam op kaart',
-	CPPD_CARD_EXPIRY_MONTH: 'Exp. Month',
-	CPPD_CARD_EXPIRY_YEAR: 'Exp. Year',
+	CPPD_CARD_EXPIRY_MONTH: 'Verloopdatum maand',
+	CPPD_CARD_EXPIRY_YEAR: 'Verloopdatum jaar',
 	CPPD_PAYMENT_FAILURE: 'Sorry, uw betaling is niet gelukt',
 	CPPD_PAYMENT_FAILURE_DESCRIPTION:
 		'Controleer uw kaartnummer, vervaldatum, CVV en naam op de kaart nogmaals en probeer het opnieuw. U kunt ook een andere kaart proberen. ',
@@ -684,6 +742,9 @@ export const NL = {
 			EXPLORE: 'Verken Topsteden',
 			BROWSE: 'Verken Headouts Tips',
 		},
+		NO_RESERVATIONS: 'Je hebt nog geen boekingen gemaakt',
+		EXPLORE_NEW: 'Ontdek nieuwe activiteiten',
+		CITY: 'Stad',
 	},
 	//wishListModal.jsx
 	DPWL_DESCRIPTION: 'Deze ervaring is toegevoegd aan je verlanglijst.',
@@ -760,7 +821,7 @@ export const NL = {
 	RP_REVIEWED_IN: 'Beoordeeld in {0}',
 	RP_SHOW_ALL_REVIEWS: 'Laat alle recensies zien',
 	RP_REVIEWS_FOR: 'Gebruikersrecensies voor ',
-	BROWSE_PRODUCT: 'Browse Product',
+	BROWSE_PRODUCT: 'Doorzoek product',
 	RP_OUT_OF_FIVE: 'Uit 5',
 	CPGNP_TICKETS: 'Kaartjes',
 
@@ -786,13 +847,13 @@ export const NL = {
 	FT_ABOUT_US: 'Over ons',
 	FT_BLOG: 'Reisblog',
 	FT_COMPANY_BLOG: 'Bedrijfsblog',
-	FT_AFFILIATES_PORTAL: 'Affiliates',
+	FT_AFFILIATES_PORTAL: 'Aangesloten ondernemingen',
 	FT_SP_SUPPORT: 'Partner support',
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'Ga naar Homepage',
 	CMN_ABOUT_US: 'Over ons',
 	CMN_SIGN_IN: 'Inloggen',
-	CMN_DOWNLOAD_APP: 'Download app',
+	CMN_DOWNLOAD_APP: 'Download de app',
 	CMN_BACK: 'TERUG',
 	CMN_AWESOME: 'Geweldig!',
 	CMN_NOTIFY_YOU: 'We zullen je informeren.',
@@ -835,6 +896,7 @@ export const NL = {
 		emailUs: 'Email ons',
 		facebookMessenger: 'Facebook Messenger',
 	},
+	CMN_NEW: 'Nieuw',
 	CMN_HELP: 'HELP',
 	CMN_CLOSE: 'Sluit',
 	PRODUCT_META_DESCRIPTION:
@@ -881,6 +943,7 @@ export const NL = {
 		UPCOMING: 'Aankomend',
 		PREV: 'Vorige',
 		MANAGE: 'Beheer je eerdere en aanstaande reserveringen',
+		WISHLISTS: 'Wenslijsten',
 	},
 	// CVR Boosters
 	CVRB: {
@@ -1002,7 +1065,7 @@ export const NL = {
 		INFORMATION:
 			'Verken {0} met een gratis walking tour met gids ter waarde van {1}.' +
 			'Kies simpelweg een datum en bereid je voor om de geheimen te ontdekken achter enkele van de meest populaire attracties in {2}.',
-		CTA: 'GET IT NOW',
+		CTA: 'NU',
 		POPUP_COPY: 'KOPIEER CODE',
 		MOBILE_BANNER_TITLE: 'Ontvang je gratis tour',
 	},
@@ -1011,7 +1074,7 @@ export const NL = {
 		HEADING: 'KRIJG GRATIS EEN SIM-KAART VAN 5 AED',
 		INFORMATION:
 			'Claim je gratis simkaart met een spreektijd van 5 AED terwijl je landt in Dubai bij Terminal 1 en 3!',
-		CTA: 'GET IT NOW',
+		CTA: 'NU',
 	},
 	//friendsInvite.jsx
 	FI_WAIT: 'Een ogenblik geduld terwijl we je aanmelden.',
@@ -1021,7 +1084,8 @@ export const NL = {
 		SHOW_MORE: 'Laat meer zien',
 		WORLD_COLLECTION: 'Wereldwijde Collecties',
 		WORLD_EXPERIENCES: 'Wereldwijde Ervaringen',
-		SHOWING_RESULTS: 'Showing results for',
+		SHOWING_RESULTS: 'Toon resultaten voor',
+		NOTHING_FOUND: 'Geen resultaten gevonden voor {0}',
 	},
 	// Browser not supported popup
 	NOT_SUPPORTED_POPUP: {
@@ -1061,7 +1125,7 @@ export const NL = {
 	CHECKOUT_PAGE: {
 		SUBSCRIBE_CHECKBOX:
 			'Krijg exclusieve toegang tot insider-only deals, gepersonaliseerde aanbiedingen en updates van {0}. Je kunt je uitschrijven wanneer je maar wilt.',
-		SELECT_PAYMENT_OPTION: 'Selecciona tu opción de pago',
+		SELECT_PAYMENT_OPTION: 'Selecteer uw betaaloptie',
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
@@ -1693,15 +1757,28 @@ export const NL = {
 	HOME_PAGE: {
 		CITIES_HEADING: 'Populaire steden',
 	},
+	HEADER: {
+		MORE_ELEMENTS_SECTION: {
+			AFFILIATE_LOGIN: 'Login voor aangesloten ondernemingen',
+			BLOG: 'Blog',
+			PARTNER: 'Partner',
+			ABOUT_US: 'Over ons',
+			DOWNLOAD_APP: 'Download app',
+		},
+	},
 	SELECT_OPTION: 'Selecteer een optie',
 	PLEASE_SELECT: 'Maak a.u.b. een selectie',
+
+	COLLECTIONS_IN: 'Collecties in {0}',
+	TOP_COLLECTIONS_IN: 'Topcollecties in {0}',
+	TOP_COLLECTIONS: 'Topcollecties',
 
 	DOWNLOAD_APPS: {
 		TITLE: 'De wereld binnen handbereik',
 		SUB_HEADING:
 			'Download de Headout-app om tickets te ontvangen op je mobiel en toegang te krijgen tot app-only deals. Ontdekken loont zich!',
 	},
-	ALL_CATEGORIES: 'All Categories',
+	ALL_CATEGORIES: 'Alle categorieën',
 
 	META_DATA: {
 		GENERIC: {
@@ -1740,4 +1817,30 @@ export const NL = {
 		CARD: 'Creditcard of betaalpas',
 		IDEAL_CHECKOUT: 'iDEAL',
 	},
+
+	// Wishlist
+	MY_WISHLIST_SINGULAR: 'Mijn wenslijst',
+	MY_WISHLIST_PLURAL: 'Mijn wenslijsten',
+	LISTING_SINGULAR: '{0} lijst',
+	LISTING_PLURAL: '{0} lijsten',
+	WISHLIST_CREATE_NEW: 'Maak een nieuwe wenslijst',
+	WISHLIST_CREATE_BUTTON: 'Maak',
+	WISHLIST_EXPLORE_MORE: 'ONTDEK MEER',
+	WISHLIST_EMPTY_WISHLIST:
+		'Oeps! Het lijkt erop dat je vergeten bent om je wenslijst in te vullen.',
+	// Wishlist toast notifs
+	WISHLIST_TOAST_NEW_LIST: 'Nieuwe wenslijst gemaakt',
+	WISHLIST_TOAST_ADDED_TO_LIST: 'Toegevoegd aan wenslijst',
+	WISHLIST_TOAST_REMOVED_FROM_LIST: 'Verwijderd van wenslijst',
+	ADD_TO_WISHLIST: 'Voeg toe aan verlanglijstje',
+	// product page
+	WISHLIST_BTN_SAVED: 'Bewaard',
+	WISHLIST_BTN_SAVE: 'Bewaar',
+
+	// Loading spinner
+	LOADING: 'Laden...',
+	// Welcome toast
+	WELCOME_TOAST: 'Welkom {0}', // {0} -> user's name
+	//collection page/footer
+	PLUS_MORE: '+{0} meer',
 };

@@ -48,8 +48,11 @@ class ViewAllProducts extends React.Component {
 				<a className='block'>
 					<ViewMore>
 						<div className='view-all-button'>
-							+{remainingCardCount}{' '}
-							{buttonText || strings.CMN_MORE}
+							{buttonText ||
+								strings.formatString(
+									strings.PLUS_MORE,
+									remainingCardCount,
+								)}
 						</div>
 					</ViewMore>
 				</a>

@@ -4,6 +4,7 @@ import { connect } from 'react-redux';
 import ReviewCard from 'Components/common/reviewCard';
 
 import { fetchReviewsByCategoryId } from 'Thunks/review';
+import { strings } from 'Constants/strings';
 
 class CategoryReviewSectionElems extends React.PureComponent {
 	static propTypes = {
@@ -68,9 +69,13 @@ class CategoryReviewSectionElems extends React.PureComponent {
 			<div className='core-column-container category-reviews-container'>
 				<hr />
 				<div className='heading'>
-					<span>{`What customers love about ${this.getCategoryName()} in ${
-						this.props.cityName
-					}`}</span>
+					<span>
+						{strings.formatString(
+							strings.WHAT_CUSTOMERS_LOVE,
+							this.getCategoryName(),
+							this.props.cityName,
+						)}
+					</span>
 				</div>
 				<div className='category-reviews-wrapper'>
 					<div

@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import Link from 'next/link';
 import { getWebPathString } from 'Utils/urlUtils';
 import { NoBookingsSvg } from 'Assets/svg/noBooking';
+import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
 
 const NoBookingsFound = ({ stateInfo, currentCityCode }) => {
@@ -23,14 +24,14 @@ const NoBookingsFound = ({ stateInfo, currentCityCode }) => {
 				</div>
 			) : (
 				<div className='normal-text'>
-					<span>You have not made any reservations yet</span>
+					<span>{strings.PROFILE_PAGE.NO_RESERVATIONS}</span>
 				</div>
 			)}
 			<Conditional if={!stateInfo}>
 				<Link prefetch={false} href={exploreClickLink}>
 					<a>
 						<div className='explore-button'>
-							<span>Explore new activites</span>
+							<span>{strings.PROFILE_PAGE.EXPLORE_NEW}</span>
 						</div>
 					</a>
 				</Link>

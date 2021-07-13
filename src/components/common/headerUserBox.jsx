@@ -228,7 +228,8 @@ class HeaderUserBox extends React.Component {
 										>
 											<div className='label'>
 												<span>
-													Wishlists ({wishlistCount})
+													{strings.UPP_TABS.WISHLISTS}{' '}
+													({wishlistCount})
 												</span>
 											</div>
 										</a>

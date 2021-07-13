@@ -524,7 +524,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								)}
 							</Text>
 						</ContainerItem>
-						<ContainerItem>
+						<ContainerItem className='pt-0.5'>
 							<BreakupItemTooltip
 								tooltipHTML={
 									<LP className='block'>

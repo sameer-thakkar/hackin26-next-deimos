@@ -7,6 +7,7 @@ import CollectionsPageBase, {
 import Heading from 'Components/common/heading';
 import CategoryCardList from 'Components/mobile/categoryCardList';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { strings } from 'Constants/strings';
 
 class CollectionsPageElements extends CollectionsPageBase {
 	updateDocumentTitle = () => {
@@ -29,10 +30,15 @@ class CollectionsPageElements extends CollectionsPageBase {
 				<HelmetUtilities {...helmetFunctions} />
 				<div className='feed-container'>
 					<Heading
-						headingDesc='Discover experiences based on these themes'
+						headingDesc={strings.CTP_CFP_COLLECTIONS.description}
 						className='feed-elements-heading'
 					>
-						<h2>{`Top Collections in ${cityDisplayName}`}</h2>
+						<h2>
+							{strings.formatString(
+								strings.TOP_COLLECTIONS_IN,
+								cityDisplayName,
+							)}
+						</h2>
 					</Heading>
 					<CategoryCardList
 						paramLang={lang}

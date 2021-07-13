@@ -133,7 +133,10 @@ class SearchListPageElements extends React.Component {
 		const cityDisplayName = getCityDisplayName(citiesMap, cityCode);
 		const collectionsSearchResultHeading = `<span>${
 			isCityBasedSearch
-				? `Collections in <b>${cityDisplayName}</b>`
+				? `${strings.formatString(
+						strings.COLLECTIONS_IN,
+						'',
+				  )}<b>${cityDisplayName}</b>`
 				: strings.SEARCH_LIST_PAGE.WORLD_COLLECTION
 		}</span>`;
 		const productsSearchResultHeading = `<span>${
@@ -212,7 +215,10 @@ class SearchListPageElements extends React.Component {
 				<div className='products-search-results'>
 					<div className='search-count-display'>
 						<span>
-							Nothing found for <b>{query}</b>
+							{strings.formatString(
+								strings.SEARCH_LIST_PAGE.NOTHING_FOUND,
+								<b>{query}</b>,
+							)}
 						</span>
 					</div>
 					<div className='search-no-results'>

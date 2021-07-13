@@ -13,6 +13,7 @@ import TextInputBox from 'Components/common/textInputBox';
 import WishlistCard from 'Components/common/wishlistCard';
 import { getUser } from 'Utils/stateUtils';
 import { EmptySvg } from 'Assets/svg/wishlistEmpty';
+import { strings } from 'Constants/strings';
 
 class UserWishlistPageElements extends React.Component {
 	state = {
@@ -56,7 +57,7 @@ class UserWishlistPageElements extends React.Component {
 				<Link prefetch={false} href='/'>
 					<a>
 						<Button styleClassName='empty-explore' primary={false}>
-							EXPLORE MORE
+							{strings.WISHLIST_EXPLORE_MORE}
 						</Button>
 					</a>
 				</Link>
@@ -130,12 +131,12 @@ class UserWishlistPageElements extends React.Component {
 
 		return (
 			<div className='core-column-container core-content-container-pad wishlist-wrapper'>
-				<SectionHeader title='Wishlists'>
+				<SectionHeader title={strings.UPP_TABS.WISHLISTS}>
 					{userStore ? (
 						<div>
 							<TextInputBox
 								className='cta-create-textbox'
-								placeholder='Create new wishlist'
+								placeholder={strings.WISHLIST_CREATE_NEW}
 								value={this.state.titleInputText}
 								maxLength={100}
 								onChange={e => {
@@ -157,7 +158,7 @@ class UserWishlistPageElements extends React.Component {
 								disabled={isCreating}
 								onClick={this.onHandleSubmit}
 							>
-								Create
+								{strings.WISHLIST_CREATE_BUTTON}
 							</Button>
 						</div>
 					) : null}

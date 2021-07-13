@@ -28,7 +28,6 @@ import {
 } from 'Utils/stateUtils';
 import {
 	compareTime,
-	format,
 	getHumanReadableTime,
 	localDateToJsDate,
 } from 'Utils/dateUtils';
@@ -42,6 +41,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { takeOutKeys } from 'Utils/gen';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import moment from 'moment';
 
 class TourWrapper extends React.Component {
 	static propTypes = {
@@ -205,10 +205,9 @@ class TourWrapper extends React.Component {
 			const nextAvailableJsTime = nextAvailableTime;
 			const nextAvailableJsDate = nextAvailableDate;
 			if (nextAvailableTime && nextAvailableDate) {
-				nextAvailableDate = format(
+				nextAvailableDate = moment(
 					localDateToJsDate(nextAvailableDate),
-					'ddd, mmm dd',
-				);
+				).format('MMM, D ddd');
 				nextAvailableTime = getHumanReadableTime(nextAvailableTime);
 				return {
 					nextAvailableDate,

@@ -430,7 +430,12 @@ class ProductPageElements extends ProductPageBase {
 			reviewsDetails;
 		const userReviews = getReviewsWithImageUrls(id, reviews);
 		const header = (
-			<SimpleHeader text={`${reviewsCount} customer reviews`} />
+			<SimpleHeader
+				text={strings.formatString(
+					strings.CUSTOMER_REVIEWS,
+					reviewsCount,
+				)}
+			/>
 		);
 		const body = (
 			<ReviewOverlayWrapper>

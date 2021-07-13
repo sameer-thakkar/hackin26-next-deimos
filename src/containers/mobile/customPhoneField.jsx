@@ -19,6 +19,7 @@ import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import Conditional from 'Components/common/conditional';
 import { setUserDetails } from 'Actions/booking';
 import { setUserAttributes } from 'Utils/analytics';
+import { strings } from 'Constants/strings';
 
 const ReactTelInput = dynamic(() => import('react-telephone-input'), {
 	ssr: false,
@@ -158,7 +159,7 @@ class CustomPhoneField extends React.Component {
 		const { onPhoneFieldBlur } = this.props;
 		this.setState({
 			value,
-			errorMessage: this.isValid() ? null : FIELD_ERROR.PHONE,
+			errorMessage: this.isValid() ? null : strings.CPUD_ERROR_PHONE,
 		});
 		if (selectedCountry) {
 			const countryDialCode = selectedCountry.dialCode;

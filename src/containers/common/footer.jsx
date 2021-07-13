@@ -53,7 +53,7 @@ const FooterElements = props => {
 
 	const getShowMoreText = () => {
 		const citiesCount = props.cityCodes.size - 7;
-		return `+${citiesCount} more`;
+		return strings.formatString(strings.PLUS_MORE, citiesCount);
 	};
 
 	const shouldHideFooter = () => {

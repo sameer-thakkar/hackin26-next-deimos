@@ -17,6 +17,7 @@ const StripContainer = styled.div`
 	display: flex;
 	flex-direction: column;
 	background: ${colors.GREY.F7};
+	max-width: 100%;
 `;
 
 const Title = styled.div`
@@ -48,6 +49,10 @@ const BlockTitle = styled.span`
 	font-family: ${fonts.HALYARD.DISPLAY};
 	font-size: 1.3em;
 	padding: 1em 0;
+	text-align: center;
+	span {
+		word-wrap: break-word;
+	}
 
 	.block-svg {
 		width: 4.2em;
