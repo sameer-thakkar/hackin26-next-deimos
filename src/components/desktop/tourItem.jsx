@@ -189,15 +189,6 @@ class TourItem extends React.Component {
 									) : null}
 								</div>
 
-								{isAvailable &&
-								!customStyle.limitedSeats &&
-								customStyle.isSomeTourUnavailable ? (
-									<div
-										className='empty-space'
-										style={{ height: '3em' }}
-									/>
-								) : null}
-
 								{customStyle.limitedSeats && isAvailable ? (
 									<div className='seats-left'>
 										{remaining < 10 &&
