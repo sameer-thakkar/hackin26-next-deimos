@@ -702,7 +702,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						maxWidth={1248}
 						minWidth={1048}
 						tailwind='w-full ml-auto mr-auto'
-						style={{ marginTop: 60 }}
+						style={{ marginTop: 40 }}
 					>
 						<ContainerItem width='2/3'>
 							<Container direction='col' tailwind='w-full'>
