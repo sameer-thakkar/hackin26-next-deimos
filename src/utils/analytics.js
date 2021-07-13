@@ -39,7 +39,6 @@ export const trackEvent = ({ eventName, ...labelProps }) => {
 	}
 	const allProps = {
 		event: eventName,
-		'Is NextJS': true,
 		...labelProps,
 	};
 	window.dataLayer.push(allProps);

@@ -10,6 +10,7 @@ import { trackEvent } from 'Utils/analytics';
 import { showGoogleLoginButton } from 'Utils/stateUtils';
 import { getGoogleAppClientId } from 'Utils/keyUtils';
 import {
+	GOOGLE_ONE_TAP,
 	GOOGLE_ONE_TAP_SCRIPT,
 	LOGIN_EVENT,
 	LOGIN_RECIPES,
@@ -29,13 +30,52 @@ class GoogleOneTapSigninHandler extends React.Component {
 		amp: PropTypes.bool,
 	};
 
+	getPromptStatus = prompt => {
+		switch (prompt?.getMomentType()) {
+			case GOOGLE_ONE_TAP.MOMENT_TYPE.DISPLAY:
+				if (prompt.isNotDisplayed()) {
+					return {
+						status: GOOGLE_ONE_TAP.UI_STATUS.NOT_DISPLAYED,
+						reason: prompt.getNotDisplayedReason(),
+					};
+				}
+				return {
+					status: GOOGLE_ONE_TAP.UI_STATUS.DISPLAYED,
+				};
+			case GOOGLE_ONE_TAP.MOMENT_TYPE.SKIPPED:
+				return {
+					status: GOOGLE_ONE_TAP.UI_STATUS.SKIPPED,
+					reason: prompt.getSkippedReason(),
+				};
+			case GOOGLE_ONE_TAP.MOMENT_TYPE.DISMISSED:
+				return {
+					status: GOOGLE_ONE_TAP.UI_STATUS.DISMISSED,
+					reason: prompt.getDismissedReason(),
+				};
+			default:
+				return {
+					status: '',
+					reason: '',
+				};
+		}
+	};
+
+	trackPrompt = prompt => {
+		const { status, reason } = this.getPromptStatus(prompt);
+		trackEvent({
+			eventName: 'Google One Tap Prompt Initialised',
+			...(status && { 'UI Status': status }),
+			...(reason && { Reason: reason }),
+		});
+	};
+
 	onInitScriptReady(callback) {
 		window.google.accounts.id.initialize({
 			client_id: getGoogleAppClientId(),
 			callback,
 			cancel_on_tap_outside: false,
 		});
-		window.google.accounts.id.prompt();
+		window.google.accounts.id.prompt(this.trackPrompt);
 	}
 
 	onLoginFailureCallback(error) {

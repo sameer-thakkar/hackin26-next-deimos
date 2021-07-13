@@ -790,6 +790,20 @@ export const LOGIN_RECIPES = {
 	GOOGLE_ONE_TAP_SIGNIN: 'GOOGLE_ONE_TAP_SIGNIN',
 };
 
+export const GOOGLE_ONE_TAP = {
+	MOMENT_TYPE: {
+		DISPLAY: 'display',
+		SKIPPED: 'skipped',
+		DISMISSED: 'dismissed',
+	},
+	UI_STATUS: {
+		DISPLAYED: 'Displayed',
+		NOT_DISPLAYED: 'Not Displayed',
+		SKIPPED: 'Skipped',
+		DISMISSED: 'Dismissed',
+	},
+};
+
 export const GOOGLE_ONE_TAP_SCRIPT = 'https://accounts.google.com/gsi/client';
 
 export const GOOGLE_AUTH_CLIENT_ID =
