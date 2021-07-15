@@ -51,11 +51,11 @@ class ContentBookButtonElements extends React.Component {
 	displayName = 'ContentBookButton';
 
 	static propTypes = {
-		product: PropTypes.object.isRequired,
+		product: PropTypes.object,
 		pricing: PropTypes.object,
-		booking: PropTypes.object.isRequired,
-		location: PropTypes.object.isRequired,
-		params: PropTypes.object.isRequired,
+		booking: PropTypes.object,
+		location: PropTypes.object,
+		params: PropTypes.object,
 		handleNextStepModalClick: PropTypes.func,
 		amp: PropTypes.bool,
 	};

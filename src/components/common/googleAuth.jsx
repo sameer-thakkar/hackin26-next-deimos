@@ -8,7 +8,7 @@ import { connect } from 'react-redux';
 
 class GoogleAuth extends React.Component {
 	static propTypes = {
-		showGoogleLogin: PropTypes.bool.isRequired,
+		showGoogleLogin: PropTypes.bool,
 	};
 
 	componentDidMount() {

@@ -11,7 +11,7 @@ const SearchProductCard = ({
 	imageURL,
 	className,
 	listingPrice,
-	category,
+	primaryCollection,
 	neighbourhood,
 }) => (
 	<ProductCardComponent
@@ -22,7 +22,7 @@ const SearchProductCard = ({
 			name,
 			imageUrl: imageURL,
 			listingPrice,
-			primaryCollection: category,
+			primaryCollection,
 			allTags: [],
 			clickEvent,
 			neighbourhood,
@@ -34,9 +34,9 @@ SearchProductCard.propTypes = {
 	cityName: PropTypes.string,
 	category: PropTypes.object,
 	neighbourhood: PropTypes.string,
-	name: PropTypes.string.isRequired,
-	imageURL: PropTypes.string.isRequired,
-	clickUrl: PropTypes.string.isRequired,
+	name: PropTypes.string,
+	imageURL: PropTypes.string,
+	clickUrl: PropTypes.string,
 	listingPrice: PropTypes.object,
 	clickEvent: PropTypes.func,
 };

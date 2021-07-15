@@ -1,20 +1,36 @@
+/* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
 import moment from 'moment-timezone';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Utilities */
 import { format } from 'Utils/dateUtils';
-import MonthView from './monthView';
+
+/* Components */
+import MonthView from 'Components/common/monthView';
+
+/* Assets */
 import {
 	LeftNoTailArrowSvg,
 	RightNoTailArrowSvg,
 } from 'Assets/svg/tourListPage';
 
-class DateFilter extends React.PureComponent {
-	constructor(props, ...args) {
-		super(props, ...args);
-		this.state = {
-			currentDate: props.startDate, // to represent current month
-		};
-	}
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+
+const MonthText = styled.span`
+	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+	color: ${colors.GREY['44']};
+`;
+
+
+class DateFilter extends React.Component {
+	state = {
+		currentDate: this.props.startDate, // to represent current month
+	};
 
 	onDateClick = date => {
 		const dateString = format(date, 'yyyy-mm-dd');
@@ -50,8 +66,22 @@ class DateFilter extends React.PureComponent {
 		this.setState({ currentDate: nextMonthStart });
 	};
 
-	getCurrentMonthText = () =>
-		moment(this.state.currentDate)?.format('MMMM YYYY') || '';
+	getCurrentMonthText = () => {
+		const {lang = 'en'} = this.props;
+		let localeCode = lang;
+		if (!localeCode) {
+			return;
+		}
+		if (localeCode === 'zh-hans') {
+			localeCode = 'zh-cn';
+		} else if (localeCode === 'zh-hant') {
+			localeCode = 'zh-tw';
+		}
+		// Set language from moment JS
+		moment.locale(localeCode);
+		return moment(this.state.currentDate)?.format('MMMM YYYY') || '';
+	}
+
 
 	isPrevMonthEnabled = () => {
 		const firstDate = this.props.startDate;
@@ -82,7 +112,9 @@ class DateFilter extends React.PureComponent {
 						<LeftNoTailArrowSvg />
 					</div>
 					<div className='date-filter-current-month'>
-						<span>{this.getCurrentMonthText()}</span>
+						<MonthText className='month-name-span'>
+							{this.getCurrentMonthText()}
+						</MonthText>
 					</div>
 					<div
 						className={nextMonthClassName}
@@ -102,9 +134,9 @@ class DateFilter extends React.PureComponent {
 }
 
 DateFilter.propTypes = {
-	startDate: PropTypes.object.isRequired,
-	filterDates: PropTypes.object.isRequired,
-	onChange: PropTypes.func.isRequired,
+	startDate: PropTypes.object,
+	filterDates: PropTypes.object,
+	onChange: PropTypes.func,
 };
 
 export default DateFilter;

@@ -26,13 +26,13 @@ import { LeftArrowSvg } from 'Assets/svg/feedPage';
 const MonthScrollDir = { LEFT: -1, RIGHT: +1 };
 class BookingCalendarPopup extends DatePickerBigBase {
 	static propTypes = {
-		id: PropTypes.string.isRequired,
+		id: PropTypes.string,
 		pricing: PropTypes.object,
-		booking: PropTypes.object.isRequired,
+		booking: PropTypes.object,
 		selectedDate: PropTypes.string,
 		inventoryMap: PropTypes.object,
-		onClose: PropTypes.func.isRequired,
-		onDateSelected: PropTypes.func.isRequired,
+		onClose: PropTypes.func,
+		onDateSelected: PropTypes.func,
 		isGetTicketsClicked: PropTypes.bool,
 		useGetTicketsClicked: PropTypes.bool,
 		shouldScrollIntoView: PropTypes.bool,

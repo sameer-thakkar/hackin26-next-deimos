@@ -1,0 +1,303 @@
+/* Node Dependencies */
+import React from 'react';
+import dynamic from 'next/dynamic';
+import { fromJS } from 'immutable';
+
+/* Utilities */
+import PlatformUtils from 'Utils/platformUtils';
+import { getDiscoverableCityCodes } from 'Utils/stateUtils';
+import {
+	getApiString,
+	getCurrentUrl,
+	getLocationObjectFromRouter,
+	getStringifiedQueryFromObject,
+	isAmpUrl
+} from 'Utils/urlUtils';
+import { PrismicClient } from 'config/prismic-config';
+import { groupSlices } from 'Utils/prismicUtils';
+import { trackPageView } from 'Utils/analytics';
+import {
+	getCollectionCanonicalUrl,
+	getLangAlternateTags,
+	getPaginationParams,
+	isNoIndex,
+	getRedirectionCollectionToCategoryInfo,
+	getRedirectedExperienceId, removeCategoryDefaultParamsKeys, getSubCategoryCanonicalUrl
+} from 'Utils/collectionsUtils';
+import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
+import { redirectTo } from 'Utils/redirectUtils';
+
+/* Redux Store */
+import { changePage } from 'Actions/page';
+import { injectReducers, withReducers } from 'Store/injectReducers';
+import { banners } from 'Reducers/banner';
+import { productList } from 'Reducers/productList';
+import { productStore, similarProductStore } from 'Reducers/product';
+import { reviewStore } from 'Reducers/review';
+import { pricingStore } from 'Reducers/pricing';
+import { bookings } from 'Reducers/booking';
+import { categoriesStore } from 'Reducers/categories';
+import {
+	fetchCollectionsInfoById,
+	fetchCollectionsInfoByCityCode,
+} from 'Thunks/collections';
+import { collectionsStore } from 'Reducers/collections';
+import { fetchCategoriesByCityCode } from 'Thunks/categories';
+
+/* Constants */
+import {
+	COLLECTION_PAGE_SECTIONS,
+	COLLECTION_TYPE, NEXT_NEW_PRODUCTS_PAGINATION,
+	PAGE_TYPE,
+	PRISMIC_CUSTOM_TYPES,
+	PRISMIC_LANG_MAP,
+	RECENTLY_VIEWED_ENTITIES
+} from 'Constants/constants';
+
+/* Components/Containers */
+import PageLoader from 'Components/common/pageLoader';
+const CollectionsDesktopPage = dynamic(() =>
+	import('Containers/desktop/collectionsPage'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+const CollectionsMobilePage = dynamic(() =>
+	import('Containers/mobile/collectionsPage'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+
+const CollectionsPage = props => {
+	const { collectionInfo, id, query } = props;
+	const { lang = 'en' } = query;
+	React.useEffect(() => {
+		if (id && collectionInfo) {
+			const {
+				id,
+				cityCode,
+				displayName,
+				urlSlugs,
+				collectionSectionProductMap,
+			} = collectionInfo;
+			const recentlyViewedCollectionObj = {
+				id,
+				pageAsPath: urlSlugs[getApiString(lang) || 'EN'],
+				displayName,
+				cityCode,
+				searchType: 'collections',
+			};
+			if (
+				recentlyViewedCollectionObj &&
+				!recentlyViewedCollectionObj.pageAsPath
+			) {
+				recentlyViewedCollectionObj.pageAsPath =
+					urlSlugs[getApiString(lang) || 'EN'];
+			}
+			saveEntitiesToLocalStorage({
+				key: RECENTLY_VIEWED_ENTITIES,
+				value: recentlyViewedCollectionObj,
+			});
+
+			const comparisonTableInfo =
+				collectionSectionProductMap[
+					COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS
+				];
+			const { tourGroupIds: picksInfoIds } = comparisonTableInfo;
+			const sectionsInfo =
+				collectionSectionProductMap[
+					COLLECTION_PAGE_SECTIONS.COLLECTION
+				];
+			const { tourGroupIds: sectionTourGroupIds } = sectionsInfo;
+
+			trackPageView({
+				pageType: PAGE_TYPE.COLLECTION,
+				'Layout Type': COLLECTION_TYPE.POI,
+				'Headout Picks': picksInfoIds.length,
+				'Experiences Shown': sectionTourGroupIds.length,
+			});
+		}
+	}, [id]);
+	return PlatformUtils.isDesktop() ? (
+		<CollectionsDesktopPage {...props} />
+	) : (
+		<CollectionsMobilePage {...props} />
+	);
+};
+
+CollectionsPage.displayName = 'CollectionPage';
+
+const reducers = {
+	banners,
+	productList,
+	similarProductStore,
+	productStore,
+	reviewStore,
+	pricingStore,
+	bookings,
+	collectionsStore,
+	categoriesStore,
+};
+
+CollectionsPage.getInitialProps = async ({
+	store,
+	query,
+	pathname,
+	asPath,
+	req,
+	res,
+}) => {
+	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
+	const currentUrlPath = asPath.split('?')[0];
+	const { lang, id } = query;
+	const redirectInfo = getRedirectionCollectionToCategoryInfo(id);
+	if(redirectInfo){
+		const {targetPage, targetId, cityId } = redirectInfo;
+		switch (targetPage){
+			case 'Category':
+				redirectTo(
+					res,
+					`/${lang ? `${lang}/` : ''}-ca-${targetId}~${cityId}/`,
+					301,
+				);
+				break;
+			case 'SubCategory':
+				redirectTo(
+					res,
+					`/${lang ? `${lang}/` : ''}-sc-${targetId}~${cityId}/`,
+					301,
+				);
+				break;
+			case 'Collection':
+				redirectTo(
+					res,
+					`/${lang ? `${lang}/` : ''}-c-${targetId}/`,
+					301,
+				);
+				break;
+			default:
+				break;
+		}
+	}
+	const location = getLocationObjectFromRouter(query, pathname, asPath);
+	const isAmp = isAmpUrl(query);
+	injectReducers(store, reducers);
+	const paginationParams = getPaginationParams({
+		query,
+		id,
+		type: COLLECTION_PAGE_SECTIONS.COLLECTION,
+	});
+	await store.dispatch(changePage(PAGE_TYPE.COLLECTION));
+	await store.dispatch(
+		fetchCollectionsInfoById({
+			id,
+			params: paginationParams,
+			lang,
+			limit: NEXT_NEW_PRODUCTS_PAGINATION
+		}),
+	);
+	const collectionInfo = store.getState().toJS()['collectionsStore']['byId'][
+		id
+	];
+	const {
+		cityCode,
+		title,
+		metaDescription,
+		urlSlugs: urlSlugsMutable,
+	} = collectionInfo;
+	const redirectedTourId = getRedirectedExperienceId(collectionInfo);
+	if(redirectedTourId){
+		redirectTo(
+			res,
+			`/${lang ? `${lang}/` : ''}redirect/-e-${redirectedTourId}`,
+			302,
+		);
+	}
+	const correctUrlSlug = urlSlugsMutable[getApiString(lang)|| 'EN'];
+	if(correctUrlSlug !== currentUrlPath){
+		redirectTo(
+			res,
+			`${correctUrlSlug}`,
+			301,
+		);
+	}
+	const urlSlugs = fromJS(urlSlugsMutable);
+	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
+	const isCityDiscoverable = discoverableCityCodes.includes(cityCode);
+	await Promise.all([
+		store.dispatch(
+			fetchCollectionsInfoByCityCode({ cityCode, lang, limit: 20 }),
+		),
+		store.dispatch(fetchCategoriesByCityCode({ cityCode, lang })),
+	]);
+	const queryString = getStringifiedQueryFromObject(removeCategoryDefaultParamsKeys(query));
+	const { slices, categoryHeadingOverride, categorySubtextOverride } =
+		(await PrismicClient(req)
+			.getByUID(PRISMIC_CUSTOM_TYPES.HO_CATEGORY_CONTENT, id, {
+				lang: PRISMIC_LANG_MAP[lang || 'en'] || PRISMIC_LANG_MAP.en,
+			})
+			.then(async prismicDoc => {
+				if (!prismicDoc) return;
+				const { data: categoryBody } = prismicDoc;
+				if (categoryBody && categoryBody.content_framework.id) {
+					const {
+						meta_description_override: metaDescriptionOverride,
+						meta_title_override: metaTitleOverride,
+						category_heading_override: categoryHeadingOverride,
+						category_subtext_override: categorySubtextOverride,
+					} = categoryBody;
+					const contentFramework = await PrismicClient(req).getByID(
+						categoryBody.content_framework.id,
+					);
+					let slices;
+					if (contentFramework) {
+						const {
+							data: { body: cfBody },
+						} = contentFramework;
+						slices = groupSlices(cfBody);
+					}
+					return {
+						slices,
+						metaDescriptionOverride,
+						metaTitleOverride,
+						categoryHeadingOverride,
+						categorySubtextOverride,
+					};
+				}
+			})) || {};
+	return {
+		id,
+		location,
+		query,
+		lang,
+		cityCode,
+		paginationParams,
+		collectionInfo,
+		isAmp,
+		prismicCategoryContent: {
+			slices,
+			categoryHeadingOverride,
+			categorySubtextOverride,
+		},
+		helmetFunctions: {
+			title,
+			metaDescription,
+			canonicalUrl: `${getCollectionCanonicalUrl({
+				urlSlugs,
+				lang,
+			})}${queryString ? `?${queryString}`: ''}`,
+			isNoIndex: isNoIndex({ isCityDiscoverable }),
+			metaTags: getLangAlternateTags({
+				urlSlugs,
+				lang,
+				isAmp: isAmp,
+			}),
+			currentUrl,
+		},
+	};
+};
+
+export const config = { amp: 'hybrid' };
+
+export default withReducers(CollectionsPage, reducers);

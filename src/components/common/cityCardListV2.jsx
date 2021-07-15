@@ -15,6 +15,7 @@ import ArrowButtonList from './arrowButtonList';
 import { fetchCities } from 'Thunks/city';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { sortObjectAlphabetically } from 'Utils/gen';
+import { NEAR_BY_CITIES_COUNT, TOP_DESTINATIONS_COUNT } from 'Constants/constants';
 
 const AllCardsContainer = styled.div`
 	display: flex;
@@ -24,11 +25,11 @@ const AllCardsContainer = styled.div`
 
 class CityCardListElements extends Component {
 	static propTypes = {
-		citiesMap: PropTypes.instanceOf(Map).isRequired,
-		cityCodes: PropTypes.instanceOf(List).isRequired,
+		citiesMap: PropTypes.instanceOf(Map),
+		cityCodes: PropTypes.instanceOf(List),
 		paramLang: PropTypes.string,
 		currentCityCode: PropTypes.string,
-		requestCities: PropTypes.func.isRequired,
+		requestCities: PropTypes.func,
 		renderImagesInServer: PropTypes.bool,
 	};
 
@@ -57,6 +58,8 @@ class CityCardListElements extends Component {
 			preCalculatedCityCodes,
 			showAllCards,
 			showAlphabetically,
+			isHomePage,
+			isNearByCitiesSection
 		} = this.props;
 		const cityCodesToShow = preCalculatedCityCodes
 			? preCalculatedCityCodes
@@ -64,7 +67,10 @@ class CityCardListElements extends Component {
 			? sortObjectAlphabetically(cityCodes)
 			: cityCodes;
 		const isCardsArrowsRequired = cityCodesToShow.size > 6;
-		const cityCards = cityCodesToShow
+		const filteredCityCodes = isHomePage
+			? cityCodesToShow.slice(0, TOP_DESTINATIONS_COUNT) : isNearByCitiesSection ? cityCodesToShow.slice(0, NEAR_BY_CITIES_COUNT)
+			: cityCodesToShow;
+		const cityCards = filteredCityCodes
 			.map(cityCode => citiesMap.get(cityCode))
 			.map((city, index) => (
 				<CityCard

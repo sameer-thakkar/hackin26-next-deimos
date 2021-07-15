@@ -19,7 +19,7 @@ import { strings } from 'Constants/strings';
 
 class SeatmapTour extends SeatmapTourBase {
 	static propTypes = {
-		cookies: PropTypes.object.isRequired,
+		cookies: PropTypes.object,
 	};
 
 	onGoBackClicked = () => {

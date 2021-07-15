@@ -63,8 +63,8 @@ const getRightArrowSvg = () => (
 );
 
 BreadCrumb.propTypes = {
-	linkTexts: PropTypes.array.isRequired,
-	linkUrls: PropTypes.array.isRequired,
+	linkTexts: PropTypes.array,
+	linkUrls: PropTypes.array,
 };
 
 export default BreadCrumb;

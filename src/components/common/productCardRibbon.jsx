@@ -49,7 +49,7 @@ const FloatingRibbon = ({ string, iconSymbolID = false }) => (
 );
 
 FloatingRibbon.propTypes = {
-	string: PropTypes.string.isRequired,
+	string: PropTypes.string,
 	iconSymbolID: PropTypes.string,
 };
 

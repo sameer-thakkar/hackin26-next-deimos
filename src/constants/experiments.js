@@ -30,7 +30,6 @@ export const EXPERIMENTS = {
 		],
 		[50, 50],
 	),
-	MOBILE_NAVIGATION_EXPERIMENT: 'Mobile Navigation Experiment',
 	USER_RECORDING_SCRIPT_RANDOMIZATION: new Experiment(
 		'user_recording_script_randomization',
 		[

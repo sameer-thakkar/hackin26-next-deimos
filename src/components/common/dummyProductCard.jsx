@@ -87,7 +87,7 @@ const DummyProductCard = () => (
 );
 
 DummyProductCard.propTypes = {
-	position: PropTypes.number.isRequired,
+	position: PropTypes.number,
 };
 
 export default DummyProductCard;

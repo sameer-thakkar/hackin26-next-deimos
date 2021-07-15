@@ -974,43 +974,10 @@ export const ZH_HANT = {
 	FREE_CANCELLATION_BANNER: {
 		CANCELLATION_BEFORE_X_HOURS: '出行前{0}小時免費取消',
 		CANCELLATION_ANYTIME: '出行前任意時間免費取消',
-		CANCELLATION_UNTIL_X_DATE_Y_TIME:
-			'You can cancel for free until {0} on {1} {2} {3}',
 	},
-	CITY_DROPDOWN: {
-		DEFAULT_TEXT: 'Where to?',
-		SEARCH_BAR: 'Search experiences',
-		CAROUSEL_HEADING: 'Top Destinations',
-	},
-	CITY_SEARCH_PAGE: {
-		HEADING: 'Where are you heading?',
-		SEARCH_INPUT_PLACEHOLDER: 'Search cities, regions and countries',
-		CLOSE_CITIES: 'Close To You',
-		ALL_LOCATION: 'All Destinations',
-		RECENT_SEARCHES: 'Recently Viewed',
-		USE_MY_LOCATION: 'Use my location',
-		TOP_LOCATION: 'Top Locations',
-		EXPLORE_LOCATIONS: 'Explore all destinations',
-		DIGITAL_EXPERIENCES: {
-			HEADING:
-				"Hmm, we aren't live here yet. Try searching for another city or check out our Digital Experiences.",
-			CTA: 'Explore Digital Experiences',
-		},
-		SEARCHING: 'Searching...',
-	},
-	HOME_PAGE: {
-		CITIES_HEADING: 'Popular Cities',
-	},
-	SELECT_OPTION: 'Select an Option',
-	PLEASE_SELECT: 'Please make a selection',
 	DOWNLOAD_APPS: {
 		TITLE: '點擊打開全世界',
 		SUB_HEADING:
 			' 現在下載Headout APP用手機即可購買票卷并享受APP特別優惠，獲取雙贏',
-	},
-	ALL_CATEGORIES: 'All Categories',
-	PAYMENT_METHOD: {
-		CARD: 'Credit or Debit Card',
-		IDEAL_CHECKOUT: 'iDEAL',
 	},
 };

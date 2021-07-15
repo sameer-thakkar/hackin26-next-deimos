@@ -1076,6 +1076,23 @@ export const JA = {
 			'Get the Headout app to get tickets on your phone and access app-only deals. Talk about win-win.',
 	},
 	ALL_CATEGORIES: 'All Categories',
+	COLLECTIONS_PAGE: {
+		COMPARISON_TABLE: {
+			SELECT_DATE: 'Select a Date',
+			DURATION: 'Duration',
+			MORE_DETAILS: 'More Details',
+			INCLUSIONS: 'Inclusions',
+			FREE_CANCELLATION: {
+				HEADING: 'Free Cancellation',
+				NO_CANCELLATION:
+					'This ticket cannot be canceled but can be rescheduled upon request',
+				PARTIAL_CANCELLATION:
+					'You may cancel up to {0} hours in advance for a full refund.',
+				FULL_CANCELLATION: 'Cancel anytime before the tour starts.',
+			},
+			MORE_INCLUSIONS: 'More Inclusions',
+		},
+	},
 	PAYMENT_METHOD: {
 		CARD: 'Credit or Debit Card',
 		IDEAL_CHECKOUT: 'iDEAL',

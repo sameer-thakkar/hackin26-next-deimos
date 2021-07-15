@@ -9,12 +9,13 @@ import colors from 'Static/typography/colors';
 import {
 	COMBO_SUBSTEP,
 	FLEXIBLE_START_TIME,
-	TYPE_LABELS,
 } from 'Constants/constants';
 import { getTourSelectionState } from 'Utils/bookingUtils';
 import { formatTime, getDayName } from 'Utils/dateUtils';
 import { getFontDetailsByLabel } from '@headout/aer';
+import TYPE_LABELS from 'Static/typography/labels';
 import { getPrefixedTourName } from 'Utils/tourUtils';
+
 
 const TourSelectionsWrapper = styled.div`
 	width: 100%;

@@ -51,7 +51,7 @@ const StyledChevron = styled.div`
 const Chevron = props => <StyledChevron {...props}></StyledChevron>;
 
 Chevron.prototype = {
-	isActive: PropTypes.bool.isRequired,
+	isActive: PropTypes.bool,
 };
 
 export default Chevron;

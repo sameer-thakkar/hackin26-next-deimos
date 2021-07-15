@@ -7,6 +7,7 @@ import { connect } from 'react-redux';
 import { List } from 'immutable';
 import classNames from 'classnames';
 import Link from 'next/link';
+import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Utilities */
 import { getWebPathString } from 'Utils/urlUtils';
@@ -45,6 +46,7 @@ import {
 
 /* Typography */
 import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
 /* Styled Components */
@@ -61,10 +63,8 @@ const UniversalSearchWrapper = styled.div`
 	input {
 		width: 80%;
 		margin-left: 0.5em;
-		font-size: 1.6em;
-		line-height: 1em;
-		font-family: ${fonts.AVENIR};
-		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
+		height: 100%;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 		color: ${colors.GREY['44']};
 		&::placeholder {
 			color: ${colors.GREY['9F']};
@@ -257,15 +257,15 @@ const ImagePlaceholderBlock = styled.div`
 
 class UniversalSelectorElements extends React.Component {
 	static propTypes = {
-		citiesMap: PropTypes.object.isRequired,
-		cityCodes: PropTypes.instanceOf(List).isRequired,
+		citiesMap: PropTypes.object,
+		cityCodes: PropTypes.instanceOf(List),
 		currentCityCode: PropTypes.string,
 		currentPage: PropTypes.string,
-		onCitySelected: PropTypes.func.isRequired,
+		onCitySelected: PropTypes.func,
 		shallNotTransit: PropTypes.bool,
-		location: PropTypes.object.isRequired,
-		handleSearchBarDropdown: PropTypes.func.isRequired,
-		searchBarDropdownStatus: PropTypes.string.isRequired,
+		location: PropTypes.object,
+		handleSearchBarDropdown: PropTypes.func,
+		searchBarDropdownStatus: PropTypes.string,
 	};
 
 	state = {
@@ -376,7 +376,7 @@ class UniversalSelectorElements extends React.Component {
 		}
 	};
 
-	handleClickOutside = e => {
+	handleClickOutside = () => {
 		this.setState({
 			isUniversalSearchInputFocused: false,
 		});
@@ -489,7 +489,7 @@ class UniversalSelectorElements extends React.Component {
 					countryAndCityDescription = countryName;
 					break;
 				case 'collections':
-					pageHref = `${lang ? `/${lang}` : ''}/category/${id}`;
+					pageHref = `${lang ? `/${lang}` : ''}/collection/${id}`;
 					countryAndCityDescription = `${cityName}${
 						countryName ? `, ${countryName}` : ''
 					}`;
@@ -603,7 +603,7 @@ class UniversalSelectorElements extends React.Component {
 									break;
 								case 'collections':
 									searchTypeIcon = <CollectionsSvg />;
-									pageLinkHref = `/[lang]/category/[id]?id=${id}&lang=${
+									pageLinkHref = `/[lang]/collection/[id]?id=${id}&lang=${
 										lang ? lang : 'en'
 									}`;
 									pageLinkAs = isRecentSearches
@@ -645,6 +645,7 @@ class UniversalSelectorElements extends React.Component {
 									displayName || recentSearchDisplayName,
 								)}&lang=${lang ? lang : 'en'}`;
 							}
+
 							return (
 								<Link
 									as={pageLinkAs}

@@ -1,11 +1,22 @@
 @import 'common';
 
 .date-list-wrapper {
+	&.comparison-table{
+		display: flex;
+		flex: 1;
+	}
 	.date-list-container {
 		display: flex;
 		flex-direction: row;
 		align-items: flex-end;
+		&.comparison-table{
+			padding: 0;
+			flex: 1;
+			justify-content: space-between;
+			align-items: center;
+		}
 		padding: 1em 0 3em 0;
+
 	}
 
 	.booking-calendar-container-dual-month {
@@ -13,6 +24,14 @@
 		left: auto;
 		top: 13em;
 		min-height: 30em;
+		&.comparison-table{
+			top: 0;
+			left: 0;
+			right: 0;
+			width: 100%;
+			height: 100%;
+			justify-content: flex-start;
+		}
 	}
 
 	.booking-calendar-container {
@@ -129,6 +148,18 @@
 			height: 1.4em;
 			width: 1.4em;
 			margin-bottom: 4px;
+		}
+	}
+}
+
+.comparison-table-calendar-container{
+	.comparison-table-calendar-content{
+		width: 54vw;
+		height: calc( 236px + 18.6vw);
+		min-width: auto;
+		border-radius: 8px;
+		&.single-month{
+			width: 27vw;
 		}
 	}
 }

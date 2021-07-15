@@ -2,7 +2,6 @@ import { combineReducers } from 'redux-immutable';
 import { applePayStore } from 'Reducers/applePay';
 import { banners } from 'Reducers/banner';
 import { bookings, checkoutExtraInformation, seatSVGs } from 'Reducers/booking';
-import { categoryStore, subCategories } from 'Reducers/category';
 import { city, cityReducer } from 'Reducers/city';
 import { currencies } from 'Reducers/currency';
 import { faqStore } from 'Reducers/faq';
@@ -37,6 +36,8 @@ import { selectedSeatsValidationDetails } from 'Reducers/selectedSeatsValidation
 import { discountedFutures } from 'Reducers/discountedFutures';
 import { creditsDiscountedSlabs } from 'Reducers/creditsDiscountedSlabs';
 import { safetyDetails } from 'Reducers/safetyDetails';
+import { collectionsStore } from 'Reducers/collections';
+import { categoriesStore } from 'Reducers/categories';
 
 const createRootReducer = (injectedReducers = {}) =>
 	combineReducers({
@@ -59,12 +60,10 @@ const createRootReducer = (injectedReducers = {}) =>
 		fetchingStatus,
 		searchResults,
 		similarProductStore,
-		subCategories,
 		orderList,
 		orderDetails,
 		orderStatusConfirmation,
 		paymentGatewayDetails: paymentGatewayStore,
-		categoryStore,
 		ticketStore,
 		wishlistStore,
 		pricingStore,
@@ -82,5 +81,7 @@ const createRootReducer = (injectedReducers = {}) =>
 		discountedFutures,
 		creditsDiscountedSlabs,
 		safetyDetails,
+		collectionsStore,
+		categoriesStore,
 		...injectedReducers,
 	});

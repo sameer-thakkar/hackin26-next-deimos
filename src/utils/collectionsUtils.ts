@@ -1,0 +1,443 @@
+/* Utilities */
+import {
+	getCollectionById,
+	getCategoriesInfoById,
+	getSubCategoriesInfoById,
+	getCategoriesInfoByCityCode,
+	getCollectionCardIdsByCityCode,
+	getCollectionCardById,
+	getCitiesMap,
+	getProductListByCityCode,
+	getCurrenciesMap,
+	getCityIdByCityCode,
+} from 'Utils/stateUtils';
+import {
+	getApiString,
+	getBaseUrl,
+	getSEOLanguageLabel,
+	getStringifiedQueryFromObject,
+} from 'Utils/urlUtils';
+import { replaceNotAlphaNumbericWithHyphen } from 'Utils/stringUtils';
+import {
+	getCityUrlAsPath,
+	getCityUrlHref,
+	getGlobalPageUrlAsPath,
+	getGlobalPageUrlHref,
+} from 'Utils/cityUtils';
+
+/* Redux */
+import { fetchCollectionsInfoById } from 'Thunks/collections';
+
+/* Constants */
+import {
+	GLOBAL_CITY_CODE,
+	ALL_COLLECTIONS,
+	ALL_SUB_CATEGORIES,
+	SEO_INDEXABLE_LANGUAGE_CODES,
+	FILTER_VIEW_PAGE_TYPE,
+	CATEGORY_PAGE_DEFAULT_SORTING_PARAMS,
+	COLLECTION_PAGE_SECTIONS,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+import { redirectionInfo } from 'Constants/collectionToCategoryRedirection';
+
+type OwnPropsType = {
+	id?: string;
+	cityCode?: string;
+	isHeaderDropdown?: boolean;
+	isFilters?: boolean;
+	subCategoryCarousel?: boolean;
+	lang?: string;
+};
+
+export const mapStateToProps = (state: object, ownProps: OwnPropsType) => ({
+	collectionsInfo: getCollectionById(state, ownProps.id).toJS(),
+	citiesMap: getCitiesMap(state),
+	productListInfo: getProductListByCityCode(state, ownProps.cityCode),
+});
+
+export const mapDispatchToProps = {
+	onFetchCollectionsInfoById: fetchCollectionsInfoById,
+};
+
+export const thingsToDoProps = (state: object, ownProps: OwnPropsType) => ({
+	categoriesAndSubCategoriesInfo: getCategoriesAndSubCategoriesInfo(
+		state,
+		ownProps,
+	),
+});
+
+export const categoryDropdownProps = (
+	state: object,
+	ownProps: OwnPropsType,
+) => {
+	const collectionCardIds = getCollectionCardIdsByCityCode(
+		state,
+		ownProps.cityCode,
+	);
+	let collectionInfoByCardIds = [];
+	collectionCardIds &&
+		collectionCardIds.forEach(id =>
+			collectionInfoByCardIds.push(getCollectionCardById(state, id)),
+		);
+	return {
+		categoriesAndSubCategoriesInfo: getCategoriesAndSubCategoriesInfo(
+			state,
+			ownProps,
+		),
+		collectionInfoByCardIds,
+		citiesMap: getCitiesMap(state),
+		currenciesMap: getCurrenciesMap(state),
+	};
+};
+
+export const getCategoriesAndSubCategoriesInfo = (
+	state: object,
+	ownProps: OwnPropsType,
+) => {
+	const {
+		cityCode = GLOBAL_CITY_CODE,
+		isHeaderDropdown,
+		isFilters,
+		subCategoryCarousel,
+		lang,
+	} = ownProps;
+	const categoriesByCityCode = getCategoriesInfoByCityCode(state, cityCode);
+	const cityId = getCityIdByCityCode(state, cityCode);
+	let categoriesAndSubCategoriesInfo = [];
+	if (isHeaderDropdown) {
+		categoriesAndSubCategoriesInfo.push({
+			name: strings.TOP_ATTRACTION.GLOBAL,
+			id: ALL_COLLECTIONS,
+			isCategory: true,
+			href: getAllAttractionsHref({ lang }),
+			as: getAllAttractionsAsPath({ lang, cityCode }),
+		});
+	}
+	if (isFilters && cityCode && cityCode !== GLOBAL_CITY_CODE) {
+		categoriesAndSubCategoriesInfo.push({
+			name: strings.CATEGORY_PAGE.ALL,
+			id: ALL_COLLECTIONS,
+			isCategory: true,
+			href: getTourListPageHref({ lang }),
+			as: getTourListPageAsPath({ lang, cityCode }),
+		});
+	}
+	categoriesByCityCode &&
+		categoriesByCityCode.map(id => {
+			const categoryInfoById = getCategoriesInfoById(state, id, cityCode);
+			const {
+				name,
+				subCategories,
+				urlSlugs,
+				displayName,
+			} = categoryInfoById;
+			const categoryUrlAsPath = getCategoryUrlAsPath({
+				urlSlugs,
+				lang,
+				isAmp: false,
+			});
+			const categoryUrlHref = getCategoryUrlHref({
+				id,
+				lang,
+				cityId,
+			});
+			categoriesAndSubCategoriesInfo.push({
+				name: displayName || name,
+				id,
+				isCategory: true,
+				href: categoryUrlHref,
+				as: categoryUrlAsPath,
+				subCategories,
+			});
+			if (subCategoryCarousel) {
+				categoriesAndSubCategoriesInfo.push({
+					name: strings.CATEGORY_PAGE.ALL,
+					id: ALL_SUB_CATEGORIES,
+					isCategory: false,
+					href: categoryUrlHref,
+					as: categoryUrlAsPath,
+					categoryId: id,
+				});
+			}
+			subCategories.forEach(subCategory => {
+				const subCategoryInfoById = getSubCategoriesInfoById(
+					state,
+					subCategory,
+					cityCode,
+				);
+				const { name, urlSlugs, displayName } = subCategoryInfoById;
+				const subCategoryUrlAsPath = getSubCategoryUrlAsPath({
+					urlSlugs,
+					lang,
+					isAmp: false,
+				});
+				const subCategoryUrlHref = getSubCategoryUrlHref({
+					id: subCategory,
+					lang,
+					cityId,
+				});
+				categoriesAndSubCategoriesInfo.push({
+					name: displayName || name,
+					id: subCategory,
+					isCategory: false,
+					href: subCategoryUrlHref,
+					as: subCategoryUrlAsPath,
+					categoryId: id,
+				});
+			});
+		});
+	return categoriesAndSubCategoriesInfo;
+};
+
+export const getSubCategoriesInfoByCategoryId = (
+	categoriesAndSubCategoriesInfo,
+	selectedCategoryId,
+) => {
+	let subCategoryInfo = [];
+	categoriesAndSubCategoriesInfo.forEach(category => {
+		const { categoryId } = category;
+		if (categoryId === selectedCategoryId) subCategoryInfo.push(category);
+	});
+	return subCategoryInfo;
+};
+
+export const getCollectionUrlAsPath = ({
+	urlSlugs,
+	lang = 'en',
+	isAmp = false,
+}) => `${urlSlugs.get(getApiString(lang) || 'EN')}${isAmp ? '?amp=1' : ''}`;
+
+export const getCollectionUrlHref = ({ id, lang = 'en' }) =>
+	`/[lang]/collection/[id]/?id=${id}&lang=${lang}`;
+
+export const getCategoryUrlAsPath = ({
+	urlSlugs,
+	lang = 'en',
+	isAmp = false,
+}) => `${urlSlugs.get(getApiString(lang) || 'EN')}${isAmp ? '?amp=1' : ''}`;
+
+export const getCategoryUrlHref = ({ id, lang = 'en', cityId }) =>
+	`/[lang]/category/[id]/?id=${id}&lang=${lang}&cityId=${cityId}`;
+
+export const getSubCategoryUrlAsPath = ({
+	urlSlugs,
+	lang = 'en',
+	isAmp = false,
+}) => `${urlSlugs.get(getApiString(lang) || 'EN')}${isAmp ? '?amp=1' : ''}`;
+
+export const getSubCategoryUrlHref = ({ id, lang = 'en', cityId }) =>
+	`/[lang]/subcategory/[id]/?id=${id}&lang=${lang}&cityId=${cityId}`;
+
+export const getAllAttractionsAsPath = ({ lang, cityCode }) =>
+	cityCode &&
+	`${
+		lang && lang !== 'en' ? `/${lang}` : ''
+	}/attractions/${replaceNotAlphaNumbericWithHyphen(
+		cityCode?.toLowerCase(),
+	)}`;
+
+export const getAllAttractionsHref = ({ lang }) =>
+	`${lang && lang !== 'en' ? '/[lang]' : ''}/attractions/[city]`;
+
+export const getTourListPageAsPath = ({ lang, cityCode }) =>
+	cityCode &&
+	`${
+		lang && lang !== 'en' ? `/${lang}` : ''
+	}/tours/${replaceNotAlphaNumbericWithHyphen(cityCode?.toLowerCase())}`;
+
+export const getTourListPageHref = ({ lang }) =>
+	`${lang && lang !== 'en' ? '/[lang]' : ''}/tours/[city]`;
+
+export const getSubCategoryCanonicalUrl = ({ urlSlugs, lang }) =>
+	`${getBaseUrl()}${getSubCategoryUrlAsPath({
+		urlSlugs,
+		lang,
+		isAmp: false,
+	})}`;
+
+export const getCategoryCanonicalUrl = ({ urlSlugs, lang }) =>
+	`${getBaseUrl()}${getCategoryUrlAsPath({
+		urlSlugs,
+		lang,
+		isAmp: false,
+	})}`;
+
+export const getCollectionCanonicalUrl = ({ urlSlugs, lang }) =>
+	`${getBaseUrl()}${getCollectionUrlAsPath({
+		urlSlugs,
+		lang,
+		isAmp: false,
+	})}`;
+
+export const getTopCollectionCardInfoByCityCode = (state, cityCode) => {
+	const collectionIds = getCollectionCardIdsByCityCode(
+		state,
+		cityCode || GLOBAL_CITY_CODE,
+	);
+	return (
+		collectionIds &&
+		collectionIds.size > 0 &&
+		collectionIds
+			.slice(0, 3)
+			.map(collectionId => getCollectionCardById(state, collectionId))
+	);
+};
+
+export const isNoIndex = ({ isCityDiscoverable }) => !isCityDiscoverable;
+
+export const getCityPageCanonicalUrl = ({ urlSlugs, lang, isAmp = false }) =>
+	`${getBaseUrl()}${getCityUrlAsPath({
+		urlSlugs,
+		lang,
+	})}`;
+
+export const getPaginationParams = ({ query, id, type }) => {
+	const { limit, offset } = query;
+	return getStringifiedQueryFromObject({
+		limit,
+		offset,
+		collectionId: id,
+		type,
+	});
+};
+
+export const getLangAlternateTags = ({ urlSlugs, lang, isAmp = false }) => {
+	const tags = SEO_INDEXABLE_LANGUAGE_CODES.map(lang => {
+		return {
+			rel: 'alternate',
+			hreflang: getSEOLanguageLabel(lang),
+			href: `${getBaseUrl()}${urlSlugs.get(getApiString(lang) || 'EN')}${
+				isAmp ? '?amp=1' : ''
+			}`,
+		};
+	});
+	tags.push({
+		rel: 'alternate',
+		hreflang: 'x-default',
+		href: `${getBaseUrl()}${urlSlugs.get(getApiString(lang) || 'EN')}${
+			isAmp ? '?amp=1' : ''
+		}`,
+	});
+	return tags;
+};
+
+export const getBreadCrumbsForFilterViewPage = ({
+	pageType,
+	lang,
+	cityDisplayName,
+	cityUrlSlugs,
+	categoryId,
+	cityId,
+	categoryUrlSlugs,
+	categoryDisplayName,
+	cityCode,
+	name,
+}) => {
+	let breadcrumbsName;
+	let breadcrumbsUrlHref;
+	let breadcrumbsUrlAsPath;
+	const globalPageHref = getGlobalPageUrlHref({ lang });
+	const globalPageAsPath = getGlobalPageUrlAsPath({ lang });
+	const cityUrlHref = cityDisplayName
+		? getCityUrlHref({ lang, cityCode })
+		: '';
+	const cityUrlAsPath = cityDisplayName
+		? getCityUrlAsPath({
+				lang,
+				urlSlugs: cityUrlSlugs,
+		  })
+		: '';
+	const categoryUrlHref = categoryId
+		? getCategoryUrlHref({
+				lang,
+				id: categoryId,
+				cityId,
+		  })
+		: null;
+	const categoryUrlAsPath = categoryUrlSlugs
+		? getCategoryUrlAsPath({
+				lang,
+				urlSlugs: categoryUrlSlugs,
+		  })
+		: null;
+	switch (pageType) {
+		case FILTER_VIEW_PAGE_TYPE.CATEGORY:
+			breadcrumbsName = cityDisplayName
+				? [strings.BREADCRUMB_HOME, cityDisplayName, name]
+				: [strings.BREADCRUMB_HOME, name];
+			breadcrumbsUrlHref = cityDisplayName
+				? [globalPageHref, cityUrlHref, '']
+				: [globalPageHref, ''];
+			breadcrumbsUrlAsPath = cityDisplayName
+				? [globalPageAsPath, cityUrlAsPath, '']
+				: [globalPageAsPath, ''];
+			break;
+		case FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY:
+			breadcrumbsName = cityDisplayName
+				? [
+						strings.BREADCRUMB_HOME,
+						cityDisplayName,
+						categoryDisplayName,
+						name,
+				  ]
+				: [strings.BREADCRUMB_HOME, categoryDisplayName, name];
+			breadcrumbsUrlHref = cityDisplayName
+				? [globalPageHref, cityUrlHref, categoryUrlHref, '']
+				: [globalPageHref, categoryUrlHref, ''];
+			breadcrumbsUrlAsPath = cityDisplayName
+				? [globalPageAsPath, cityUrlAsPath, categoryUrlAsPath, '']
+				: [globalPageAsPath, categoryUrlAsPath, ''];
+			break;
+		default:
+			breadcrumbsName = [];
+			breadcrumbsUrlHref = [];
+			breadcrumbsUrlAsPath = [];
+			break;
+	}
+	return {
+		breadcrumbsName,
+		breadcrumbsUrlAsPath,
+		breadcrumbsUrlHref,
+	};
+};
+
+export const getRedirectionCollectionToCategoryInfo = collectionId => {
+	let targetDestinationInfo = null;
+	redirectionInfo.every(redirectInfo => {
+		const { id } = redirectInfo;
+		const isIdToRedirection = Number(collectionId) === Number(id);
+		targetDestinationInfo = isIdToRedirection ? redirectInfo : null;
+		if (isIdToRedirection) return false;
+	});
+	return targetDestinationInfo;
+};
+
+export const removeCategoryDefaultParamsKeys = query => {
+	const newQuery = Object.assign({}, query);
+	CATEGORY_PAGE_DEFAULT_SORTING_PARAMS.forEach(key => {
+		delete newQuery[key];
+	});
+	return newQuery;
+};
+
+export const getRedirectedExperienceId = collectionInfo => {
+	const { collectionSectionProductMap } = collectionInfo;
+	let redirectedTourId = null;
+	let tourCount = 0;
+	const headoutPicksIds =
+		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS]
+			?.tourGroupIds;
+	const genericSectionIds =
+		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.COLLECTION]
+			?.tourGroupIds;
+	tourCount = headoutPicksIds.length + genericSectionIds.length;
+	if (tourCount === 1) {
+		if (headoutPicksIds.length === 1) {
+			redirectedTourId = headoutPicksIds[0];
+		} else {
+			redirectedTourId = genericSectionIds[0];
+		}
+	}
+	return redirectedTourId;
+};

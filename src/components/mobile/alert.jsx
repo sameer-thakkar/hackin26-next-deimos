@@ -9,8 +9,8 @@ import { CrossSvg, ShieldSvg } from 'Assets/svg/productPage';
 
 class Alert extends React.Component {
 	static propTypes = {
-		info: PropTypes.string.isRequired,
-		images: PropTypes.array.isRequired,
+		info: PropTypes.string,
+		images: PropTypes.array,
 	};
 
 	state = {

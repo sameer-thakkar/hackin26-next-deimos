@@ -1,10 +1,18 @@
+/* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Constants */
 import { strings } from 'Constants/strings';
+
+/* Components */
 import Conditional from './conditional';
+
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
 
 const CancellationRibbon = styled.div`
 	position: absolute;
@@ -13,9 +21,8 @@ const CancellationRibbon = styled.div`
 	display: flex;
 	align-self: center;
 	background: ${colors.WHITE};
-	font-family: ${fonts.GRAPHIK};
-	font-style: normal;
-	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+	${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_HEAVY)};
+
 	${({ isProductPage }) =>
 		isProductPage
 			? `
@@ -43,7 +50,7 @@ const FreeCancellationRibbon = ({
 );
 
 FreeCancellationRibbon.propTypes = {
-	hasFreeCancellation: PropTypes.bool.isRequired,
+	hasFreeCancellation: PropTypes.bool,
 };
 
 export default FreeCancellationRibbon;

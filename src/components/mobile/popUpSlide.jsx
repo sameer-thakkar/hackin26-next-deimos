@@ -1,6 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import classNames from 'classnames';
+
 import { CancelSvg } from 'Assets/svg/product';
+import Conditional from 'Components/common/conditional';
 
 class PopUpSlide extends React.Component {
 	/**
@@ -22,7 +25,18 @@ class PopUpSlide extends React.Component {
 	};
 
 	render() {
-		const { visible, heading, children } = this.props;
+		const {
+			visible,
+			heading,
+			children,
+			isCategoriesModal,
+			isFiltersModal,
+		} = this.props;
+		const contentClassName = classNames({
+			'core-popup-slide-body': true,
+			'modal-categories-selection': isCategoriesModal,
+			'modal-filters-selection': isFiltersModal,
+		});
 		return (
 			<div
 				className={`core-popup-container ${
@@ -30,13 +44,22 @@ class PopUpSlide extends React.Component {
 				}`}
 			>
 				<div className='core-popup-background' />
-				<div className='core-popup-slide-header'>
-					<span className='core-popup-slide-heading'>{heading}</span>
-					<span onClick={this.clickEvent}>
-						<CancelSvg />
-					</span>
+				<Conditional if={!(isCategoriesModal || isFiltersModal)}>
+					<div className='core-popup-slide-header'>
+						<span className='core-popup-slide-heading'>
+							{heading}
+						</span>
+						<span onClick={this.clickEvent}>
+							<CancelSvg />
+						</span>
+					</div>
+				</Conditional>
+				<div className={contentClassName}>
+					<Conditional if={isCategoriesModal || isFiltersModal}>
+						<div className={'top-notch'} />
+					</Conditional>
+					{children}
 				</div>
-				<div className='core-popup-slide-body'>{children}</div>
 			</div>
 		);
 	}
@@ -47,6 +70,8 @@ PopUpSlide.propTypes = {
 	heading: PropTypes.string,
 	visible: PropTypes.bool,
 	onClose: PropTypes.func,
+	isCategoriesModal: PropTypes.bool,
+	isFiltersModal: PropTypes.bool,
 };
 
 export default PopUpSlide;

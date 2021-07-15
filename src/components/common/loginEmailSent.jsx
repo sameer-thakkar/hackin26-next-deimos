@@ -15,7 +15,7 @@ const LoginEmailSent = ({ email }) => (
 );
 
 LoginEmailSent.propTypes = {
-	email: PropTypes.string.isRequired,
+	email: PropTypes.string,
 };
 
 export default LoginEmailSent;

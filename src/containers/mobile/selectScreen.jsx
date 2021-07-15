@@ -50,15 +50,15 @@ const ValidityContainer = styled.div`
 
 class SelectScreen extends React.Component {
 	static propTypes = {
-		id: PropTypes.string.isRequired,
+		id: PropTypes.string,
 		children: PropTypes.node,
-		params: PropTypes.object.isRequired,
-		location: PropTypes.object.isRequired,
-		product: PropTypes.object.isRequired,
-		pricing: PropTypes.object.isRequired,
-		booking: PropTypes.object.isRequired,
-		onMountDispatch: PropTypes.func.isRequired,
-		onTimeListClose: PropTypes.func.isRequired,
+		params: PropTypes.object,
+		location: PropTypes.object,
+		product: PropTypes.object,
+		pricing: PropTypes.object,
+		booking: PropTypes.object,
+		onMountDispatch: PropTypes.func,
+		onTimeListClose: PropTypes.func,
 		selectedDate: PropTypes.string,
 		selectedTourId: PropTypes.number,
 		selectedVariantId: PropTypes.number,

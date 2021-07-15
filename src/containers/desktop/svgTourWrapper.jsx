@@ -40,12 +40,12 @@ import { SeatIconSvg } from 'Assets/svg/productPage';
 
 class SvgTourWrapperElement extends React.Component {
 	static propTypes = {
-		id: PropTypes.string.isRequired,
+		id: PropTypes.string,
 		paramLang: PropTypes.string,
-		pricing: PropTypes.object.isRequired,
-		booking: PropTypes.object.isRequired,
-		product: PropTypes.object.isRequired,
-		location: PropTypes.object.isRequired,
+		pricing: PropTypes.object,
+		booking: PropTypes.object,
+		product: PropTypes.object,
+		location: PropTypes.object,
 		currentCity: PropTypes.object,
 		seatSVG: PropTypes.string,
 		seatMap: PropTypes.object,
@@ -105,13 +105,8 @@ class SvgTourWrapperElement extends React.Component {
 	};
 
 	onTourItemClick = (tourId, variantId) => {
-		const {
-			booking,
-			pricing,
-			id,
-			onTourClick,
-			onVariantChange,
-		} = this.props;
+		const { booking, pricing, id, onTourClick, onVariantChange } =
+			this.props;
 		const { selectedTime } = booking;
 		onTourClick(Number(id), selectedTime, pricing, Number(tourId));
 		onVariantChange({ id: Number(id), variantId });

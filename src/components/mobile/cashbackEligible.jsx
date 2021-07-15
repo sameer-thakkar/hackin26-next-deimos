@@ -63,7 +63,7 @@ const CashbackEligible = ({ user, cashbackAsString }) => {
 };
 
 CashbackEligible.propTypes = {
-	cashbackAsString: PropTypes.string.isRequired,
+	cashbackAsString: PropTypes.string,
 	user: PropTypes.object,
 };
 

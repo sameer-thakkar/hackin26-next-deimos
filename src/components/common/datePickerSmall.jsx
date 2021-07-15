@@ -9,9 +9,9 @@ import { getInventoriesForTuple } from 'Utils/pricingUtils';
 class DatePickerSmall extends React.PureComponent {
 	static propTypes = {
 		className: PropTypes.string,
-		pricing: PropTypes.object.isRequired,
+		pricing: PropTypes.object,
 		selectedDate: PropTypes.string,
-		onDateChange: PropTypes.func.isRequired,
+		onDateChange: PropTypes.func,
 	};
 
 	onDateClicked = dateObject => {

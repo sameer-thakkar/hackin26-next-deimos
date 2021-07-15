@@ -18,16 +18,16 @@ const TimeBubble = ({ selected, time, onClick }) => (
 );
 
 TimeBubble.propTypes = {
-	selected: PropTypes.bool.isRequired,
-	time: PropTypes.string.isRequired,
-	onClick: PropTypes.func.isRequired,
+	selected: PropTypes.bool,
+	time: PropTypes.string,
+	onClick: PropTypes.func,
 };
 
 class TimeSelector extends React.Component {
 	static propTypes = {
-		onTimeSlotChange: PropTypes.func.isRequired,
+		onTimeSlotChange: PropTypes.func,
 		location: PropTypes.object,
-		timeSlots: PropTypes.object.isRequired,
+		timeSlots: PropTypes.object,
 		autoSelect: PropTypes.bool,
 		filteredTime: PropTypes.string,
 	};

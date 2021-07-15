@@ -311,12 +311,12 @@ class SafetyDetailsModal extends Component {
 }
 
 SafetyDetailsModal.propTypes = {
-	location: PropTypes.object.isRequired,
-	host: PropTypes.string.isRequired,
+	location: PropTypes.object,
+	host: PropTypes.string,
 	modalStatus: PropTypes.bool,
 	closeSafetyDetailsModal: PropTypes.func,
-	product: PropTypes.object.isRequired,
-	params: PropTypes.object.isRequired,
+	product: PropTypes.object,
+	params: PropTypes.object,
 	bannerType: PropTypes.string,
 };
 

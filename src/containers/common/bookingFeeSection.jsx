@@ -13,7 +13,7 @@ import Conditional from 'Components/common/conditional';
 import { getBreakup, getPricing, getProduct } from 'Utils/stateUtils';
 import { HelpIcon } from 'Assets/svg/header';
 import { getFontDetailsByLabel } from '@headout/aer';
-import { TYPE_LABELS } from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const BreakupContainer = styled.div`
 	margin: 1.2rem -16px 0;

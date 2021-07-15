@@ -1,5 +1,6 @@
 import React from 'react';
-import { withRouter } from 'next/router';
+import Router, { withRouter } from 'next/router';
+import { getFontDetailsByLabel } from '@headout/aer';
 import { connect } from 'react-redux';
 import { fromJS, OrderedMap } from 'immutable';
 import moment from 'moment';
@@ -17,6 +18,7 @@ import {
 	getInventoryMap,
 	getPricing,
 	getProduct,
+	getProductCard,
 	getSelectedDate,
 } from 'Utils/stateUtils';
 import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
@@ -28,6 +30,10 @@ import { PAGE_TYPE } from 'Constants/constants';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import Conditional from 'Components/common/conditional';
+import { CrossSvg } from 'Assets/svg/crossIcon';
+import classNames from 'classnames';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const Calendar = styled.div`
 	display: grid;
@@ -60,6 +66,7 @@ const CalendarContainerDualMonth = styled.div`
 	box-shadow: 0px -1px 2px rgba(0, 0, 0, 0.08),
 		0px 4px 8px rgba(0, 0, 0, 0.12);
 	min-height: 30em;
+	font-family: ${fonts.HALYARD.TEXT};
 
 	&.single-month {
 		.first-month {
@@ -201,6 +208,32 @@ const CalendarBody = styled.div`
 	}
 `;
 
+const CrossIconContainer = styled.div`
+	position: absolute;
+	top: 2.2em;
+	right: 1.6em;
+	cursor: pointer;
+	svg {
+		width: 2.4em;
+		height: 2.4em;
+	}
+`;
+
+const ProductNameContainer = styled.div`
+	height: 6.8em;
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	border-bottom: 1px solid ${colors.GREY['E2']};
+	font-size: 10px;
+	padding-left: 1.6em;
+	position: relative;
+	.product-name-text {
+		color: ${colors.CHARCOAL};
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
+	}
+`;
+
 const MonthScrollDir = { LEFT: -1, RIGHT: +1 };
 
 class BookingCalendarPopup extends DatePickerBigBase {
@@ -227,10 +260,14 @@ class BookingCalendarPopup extends DatePickerBigBase {
 	}
 
 	computeMonthDateMap() {
+		const {setSingleCalendarMonth} = this.props;
 		this.computeMinInventoryMap();
 		this.monthDateMap = new OrderedMap(
 			this.getDateLists().map(item => [item.name, item.dates]),
 		);
+		if(this.monthDateMap.size === 1 && setSingleCalendarMonth){
+			setSingleCalendarMonth(true);
+		}
 		if (this.props.selectedDate) {
 			const currentVisibleMonth = formatInMonthTitleFormat(
 				this.props.selectedDate,
@@ -289,14 +326,22 @@ class BookingCalendarPopup extends DatePickerBigBase {
 			onClose,
 			currentPage,
 			router,
+			isComparisonTable,
 		} = this.props;
 		const { id } = booking;
 		const timeInventoryMap = pricing.getIn(['inventoryMap', dateString]);
 		const changeQuery = currentPage === PAGE_TYPE.BOOKING;
-		onDateSelected({ id, date: dateString }, changeQuery);
+		onDateSelected(
+			{ id, date: dateString, isComparisonTable },
+			changeQuery,
+		);
 		// set the first available date on date change
 		onTimeSelected(
-			{ id, time: this.getFirstAvailableTimeKey(timeInventoryMap) },
+			{
+				id,
+				time: this.getFirstAvailableTimeKey(timeInventoryMap),
+				isComparisonTable,
+			},
 			changeQuery,
 		);
 		onClose();
@@ -342,6 +387,19 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		);
 	};
 
+	goToBookingFlow = dateStr => {
+		const { id, lang, sendComparisonTableDateSelectedEvent } = this.props;
+		sendComparisonTableDateSelectedEvent(dateStr);
+		Router.push(
+			`/${
+				lang && lang !== 'en' ? `[lang]/` : ''
+			}book/[id]/select?date=${dateStr}`,
+			`/${
+				lang && lang !== 'en' ? `${lang}/` : ''
+			}book/${id}/select?date=${dateStr}`,
+		);
+	};
+
 	onClickDateBig = (priceTag, date) => {
 		const { selectedDate, onClose } = this.props;
 		const selectedDateAsString = String(selectedDate);
@@ -354,7 +412,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 	};
 
 	getDateComp = (date, priceTag, key) => {
-		const { selectedDate } = this.props;
+		const { selectedDate, isComparisonTable } = this.props;
 		let priceAsString = '';
 		if (priceTag) {
 			const { price, currency } = priceTag;
@@ -377,12 +435,17 @@ class BookingCalendarPopup extends DatePickerBigBase {
 				dateAsString={String(date.getDate())}
 				priceAsString={priceAsString}
 				cutPriceAsString={''}
-				onClick={() => this.onClickDateBig(priceTag, date)}
+				onClick={
+					isComparisonTable
+						? () => this.goToBookingFlow(fullDateAsString)
+						: () => this.onClickDateBig(priceTag, date)
+				}
 				isEmpty={false}
 				key={key}
 				isSeatMap={true}
 				fullDate={fullDateAsString}
 				selectedDate={selectedDateAsString}
+				isComparisonTable={isComparisonTable}
 			/>
 		);
 	};
@@ -479,9 +542,8 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		}
 	};
 
-	getValidityStrip = () => {
-		const { product, currentPage } = this.props;
-		const { validity } = product;
+	getValidityStrip = validity => {
+		const { currentPage } = this.props;
 		if (validity && currentPage !== PAGE_TYPE.BOOKING)
 			return <ValidityStrip validity={validity} />;
 	};
@@ -489,21 +551,46 @@ class BookingCalendarPopup extends DatePickerBigBase {
 	selfRef = React.createRef();
 
 	render() {
+		const {
+			isComparisonTable,
+			productName,
+			onClose,
+			comparisonTableProductInfo,
+		} = this.props;
 		if (!this.monthDateMap) {
 			return this.getCalendarLoaderView();
 		}
-		const {
-			product: { validity },
-		} = this.props;
+		const bookingCalendarClass = classNames({
+			'booking-calendar-container-dual-month': true,
+			'comparison-table': isComparisonTable,
+			'single-month': this.monthDateMap.size === 1,
+		});
+		let validity;
+		if (isComparisonTable) {
+			validity = comparisonTableProductInfo.validity;
+		} else {
+			const {
+				product: { validity: productValidity },
+			} = this.props;
+			validity = productValidity;
+		}
 
 		return (
 			<CalendarContainerDualMonth
-				className={`${
-					this.monthDateMap.size === 1 ? 'single-month' : ''
-				}`}
+				className={bookingCalendarClass}
 				onClick={e => this.onOutsideClick(e)}
 			>
 				<Calendar>
+					<Conditional if={isComparisonTable}>
+						<ProductNameContainer>
+							<LSpan className={'product-name-text'}>
+								{productName}
+							</LSpan>
+							<CrossIconContainer onClick={onClose}>
+								<CrossSvg />
+							</CrossIconContainer>
+						</ProductNameContainer>
+					</Conditional>
 					<CalendarContainer hasValidityStrip={!!validity}>
 						<CalendarWrapperDualMonth
 							className=' first-month notranslate'
@@ -532,7 +619,22 @@ class BookingCalendarPopup extends DatePickerBigBase {
 
 const mapStateToProps = (state, ownProps) => {
 	const { id } = ownProps;
+	let productName;
+	let productNameFromId;
+	let productNameFromCard;
+	const product = getProduct(state, id) || {};
+	const productCard = getProductCard(state, id);
+	if (productCard) {
+		const { name } = productCard;
+		productNameFromCard = name;
+	}
+	if (product) {
+		const { name } = product;
+		productNameFromId = name;
+	}
+	productName = productNameFromId || productNameFromCard;
 	return {
+		productName,
 		pricing: getPricing(state, id),
 		booking: getBooking(state, id),
 		inventoryMap: getPricing(state, id) ? getInventoryMap(state, id) : null,
@@ -543,11 +645,11 @@ const mapStateToProps = (state, ownProps) => {
 };
 
 const mapDispatchToProps = dispatch => ({
-	onDateSelected({ id, date }, changeQuery) {
-		dispatch(setBookingDate({ id, date }, changeQuery));
+	onDateSelected({ id, date, isComparisonTable }, changeQuery) {
+		dispatch(setBookingDate({ id, date, isComparisonTable }, changeQuery));
 	},
-	onTimeSelected({ id, time }, changeQuery) {
-		dispatch(setBookingTime({ id, time }, changeQuery));
+	onTimeSelected({ id, time, isComparisonTable }, changeQuery) {
+		dispatch(setBookingTime({ id, time, isComparisonTable }, changeQuery));
 	},
 });
 

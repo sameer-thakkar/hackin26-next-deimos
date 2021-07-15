@@ -146,7 +146,6 @@ const RichContent = ({ render, noMargin = false }) => (
 	<StyledRichContent noMargin={noMargin}>
 		<RichText
 			render={render}
-			className={'block'}
 			elements={{
 				paragraph: StyledParagraph,
 				heading2: StyledH2,

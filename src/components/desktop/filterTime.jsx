@@ -12,12 +12,12 @@ import { strings } from 'Constants/strings';
 
 class FilterTime extends React.Component {
 	static propTypes = {
-		product: PropTypes.object.isRequired,
-		pricing: PropTypes.object.isRequired,
-		date: PropTypes.string.isRequired,
+		product: PropTypes.object,
+		pricing: PropTypes.object,
+		date: PropTypes.string,
 		filteredTime: PropTypes.string,
 		location: PropTypes.object,
-		onTimeChange: PropTypes.func.isRequired,
+		onTimeChange: PropTypes.func,
 		autoSelect: PropTypes.bool,
 	};
 

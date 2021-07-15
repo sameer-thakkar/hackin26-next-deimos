@@ -12,7 +12,7 @@ import {
 	RadioButtonUnselected,
 } from 'Assets/svg/bookingPage';
 import Conditional from 'Components/common/conditional';
-import { TYPE_LABELS } from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const TourGroupSelectionWrapper = styled.div`
 	width: 100%;

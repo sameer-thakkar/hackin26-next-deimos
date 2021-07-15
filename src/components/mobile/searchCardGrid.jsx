@@ -8,11 +8,11 @@ import { DownArrowSvg } from 'Assets/svg/product';
 
 class SearchCardGridElements extends React.Component {
 	static propTypes = {
-		citiesMap: PropTypes.object.isRequired,
+		citiesMap: PropTypes.object,
 		className: PropTypes.string,
 		products: PropTypes.object,
-		showMoreClickCallback: PropTypes.func.isRequired,
-		showCityName: PropTypes.bool.isRequired,
+		showMoreClickCallback: PropTypes.func,
+		showCityName: PropTypes.bool,
 		showMore: PropTypes.bool,
 	};
 
@@ -45,7 +45,7 @@ class SearchCardGridElements extends React.Component {
 					name={name}
 					neighbourhood={neighbourhood}
 					cityName={this.props.showCityName ? cityName : ''}
-					category={primaryCollection}
+					primaryCollection={primaryCollection}
 					imageURL={imageUrl}
 					listingPrice={listingPrice}
 					clickUrl={`/tour/${id}`}

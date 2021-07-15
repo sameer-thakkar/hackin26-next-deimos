@@ -12,12 +12,9 @@ import {
 	getCurrentUrl,
 	getLocationObjectFromRouter,
 } from 'Utils/urlUtils';
-import { getHost } from 'Utils/stateUtils';
+import { getDiscoverableCityCodes, getHost } from 'Utils/stateUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { redirectTo } from 'Utils/redirectUtils';
-
-/* Redux Store/Thunks */
-import { fetchCities } from 'Thunks/city';
 
 /* Context */
 import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
@@ -47,48 +44,46 @@ CitiesPage.getInitialProps = async ({
 	localizedStrings,
 }) => {
 	const getCanonicalUrl = () => `${getBaseUrl()}`;
+	const state = store.getState();
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
+	const host = getHost(store.getState());
+	const redirectUrl = getWhitelistedCategoryUrl({ host });
 	const { lang = 'en' } = query;
-	await store.dispatch(changePage(PAGE_TYPE.CITIES));
+
 	if (localizedStrings) {
 		strings.setContent({
 			default: localizedStrings,
 		});
 	}
 
-	if (!PlatformUtils.isDesktop()) {
-		/* PrePush Server Functions */
-		const host = getHost(store.getState());
-		const redirectUrl = getWhitelistedCategoryUrl({ host });
-		if (redirectUrl) {
-			redirectTo(res, redirectUrl);
-		}
+	await store.dispatch(changePage(PAGE_TYPE.CITIES));
 
-		/* PreRender Server Functions */
-		await store.dispatch(fetchCities());
-		const getTitle = () => 'Experience the world with Headout';
-		/* eslint-disable max-len */
-		const getMetaDescription = () =>
-			'Hand-picked experiences that you can browse & book on Headout in  New York, Las Vegas, San Francisco, Los Angeles, Dubai, Abu Dhabi, London, Orlando, Hawaii, Paris, Rome, Amsterdam, Barcelona, Madrid,. ✔ Best Price Guaranteed  ✔ No hidden fees/taxes ✔ Last-minute deals ✔ User reviews ✔ Hassle-free booking process ✔ 24x7 Customer Support';
-		/* eslint-enable max-len */
-		return {
-			location,
-			lang,
-			params: query,
-			helmetFunctions: {
-				title: getTitle(),
-				canonicalUrl: getCanonicalUrl(),
-				metaDescription: getMetaDescription(),
-				currentUrl,
-			},
-		};
+	if (redirectUrl) {
+		redirectTo(res, redirectUrl);
 	}
+
+	const discoverableCityCodes = getDiscoverableCityCodes(state);
+	const numberOfLiveCities =
+		discoverableCityCodes && discoverableCityCodes.size;
+	const getTitle = () =>
+		strings.formatString(
+			strings.META_DATA.GLOBAL_CITIES_PAGE.TITLE,
+			numberOfLiveCities,
+		);
+	const getMetaDescription = () =>
+		strings.formatString(
+			strings.META_DATA.GLOBAL_CITIES_PAGE.DESCRIPTION,
+			numberOfLiveCities - 7,
+		);
+
 	return {
 		location,
 		lang,
 		params: query,
 		helmetFunctions: {
+			title: getTitle(),
+			metaDescription: getMetaDescription(),
 			canonicalUrl: getCanonicalUrl(),
 			currentUrl,
 		},

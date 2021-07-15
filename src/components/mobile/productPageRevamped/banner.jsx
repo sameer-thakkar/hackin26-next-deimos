@@ -114,7 +114,7 @@ const Banner = ({ banner, swipeOnly, style, pageType }) => {
 };
 
 Banner.propTypes = {
-	banner: PropTypes.object.isRequired,
+	banner: PropTypes.object,
 	swipeOnly: PropTypes.bool,
 	style: PropTypes.object,
 	pageType: PropTypes.string,

@@ -10,11 +10,14 @@ import { fromEntries } from './gen';
 import { formatToInventoryTime } from './dateUtils';
 import {
 	COOKIE,
+	FILTER_AND_SORT_KEYS,
 	FILTER_KEYS,
+	FILTER_SORT_AND_OFFSET_KEYS,
 	FLEXIBLE_START_TIME,
 	PRODUCT_BOOKING_STAGE,
 	QUERY_PARAM,
 	REWRITE_NORMALISED_HREF_MAP,
+	SORT_FILTER_KEYS,
 } from 'Constants/constants';
 import { hasValidPax } from './bookingFlowUtils';
 import { getUserProfileType } from './stateUtils';
@@ -345,9 +348,25 @@ export const getFilters = location => {
 	return filters;
 };
 
+export const removeFilterAndSortingKeys = query => {
+	const newQuery = Object.assign({}, query);
+	FILTER_AND_SORT_KEYS.forEach(key => {
+		delete newQuery[key];
+	});
+	return newQuery;
+};
+
 export const removeFilterKeys = query => {
 	const newQuery = Object.assign({}, query);
 	FILTER_KEYS.forEach(key => {
+		delete newQuery[key];
+	});
+	return newQuery;
+};
+
+export const removeSortFilterKeys = query => {
+	const newQuery = Object.assign({}, query);
+	SORT_FILTER_KEYS.forEach(key => {
 		delete newQuery[key];
 	});
 	return newQuery;
@@ -622,3 +641,13 @@ export const isAmpUrl = query => {
 
 export const getURLLanguagePrefix = language =>
 	language && language !== 'en' ? `/${language}` : '';
+
+export const addFilterAndSortingKeys = query => {
+	const newQuery = {};
+	FILTER_SORT_AND_OFFSET_KEYS.forEach(key => {
+		if (query[key]) newQuery[key] = query[key];
+	});
+	return newQuery;
+};
+
+export const getUrlWithBase = (url) => `${getBaseUrl()}${url}`

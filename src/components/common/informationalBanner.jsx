@@ -86,6 +86,8 @@ InformationalBanner.propTypes = {
 	selectedTourCancellationPolicy: PropTypes.object,
 	type: PropTypes.string,
 	onOpenDiscountedFuturesModal: PropTypes.func,
+	isSingleVariantDiscountedFuture: PropTypes.bool,
+	product: PropTypes.object,
 	isSingleTourDiscountedFuture: PropTypes.bool,
 	booking: PropTypes.object,
 };

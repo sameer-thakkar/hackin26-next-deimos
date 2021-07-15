@@ -19,7 +19,7 @@ export const SidePopup = props => (
 );
 
 SidePopup.propTypes = {
-	closeSidePopup: PropTypes.func.isRequired,
+	closeSidePopup: PropTypes.func,
 };
 
 export default class HelpStrip extends React.Component {

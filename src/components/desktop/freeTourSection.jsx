@@ -98,9 +98,9 @@ const FreeTourButtonText = styled.span`
 
 class FreeTourSection extends React.Component {
 	static propTypes = {
-		freeTourInfo: PropTypes.object.isRequired,
-		currentCity: PropTypes.object.isRequired,
-		itineraryId: PropTypes.number.isRequired,
+		freeTourInfo: PropTypes.object,
+		currentCity: PropTypes.object,
+		itineraryId: PropTypes.number,
 	};
 
 	componentDidMount() {

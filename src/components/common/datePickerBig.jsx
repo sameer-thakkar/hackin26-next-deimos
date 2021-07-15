@@ -31,9 +31,9 @@ export class DatePickerBig extends React.Component {
 		product: PropTypes.object,
 		booking: PropTypes.object,
 		pricing: PropTypes.object,
-		location: PropTypes.object.isRequired,
+		location: PropTypes.object,
 		inventoryMap: PropTypes.object,
-		onDateSelected: PropTypes.func.isRequired,
+		onDateSelected: PropTypes.func,
 		goToNextStage: PropTypes.func,
 		selectedDate: PropTypes.string,
 		onClose: PropTypes.func,
@@ -177,6 +177,7 @@ export class DatePickerBig extends React.Component {
 	getMinInventoryMap = () => this.minInventoryMap;
 
 	getDateComp = (date, priceTag, key) => {
+		const { isComparisonTable, product } = this.props;
 		let priceAsString = '';
 		let cutPriceAsString = '';
 		let isMinPriceDate = false;
@@ -187,8 +188,7 @@ export class DatePickerBig extends React.Component {
 				originalPrice > price
 					? formatPrice(floorPrice(originalPrice), currency, true)
 					: '';
-			isMinPriceDate =
-				price === getProductListingPriceValue(this.props.product);
+			isMinPriceDate = price === getProductListingPriceValue(product);
 		}
 		return (
 			<DateBig
@@ -203,6 +203,7 @@ export class DatePickerBig extends React.Component {
 				}
 				isEmpty={false}
 				isMinPrice={isMinPriceDate}
+				isComparisonTable={isComparisonTable}
 				key={key}
 			/>
 		);

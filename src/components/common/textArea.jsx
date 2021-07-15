@@ -10,7 +10,7 @@ const TextArea = props => {
 
 TextArea.propTypes = {
 	className: PropTypes.string,
-	value: PropTypes.string.isRequired,
+	value: PropTypes.string,
 };
 
 TextArea.defaultProps = {

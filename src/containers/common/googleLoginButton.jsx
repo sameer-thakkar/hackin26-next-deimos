@@ -18,8 +18,8 @@ import { error as logError } from 'Utils/logUtils';
 
 class GoogleLoginButtonElements extends React.Component {
 	static propTypes = {
-		host: PropTypes.string.isRequired,
-		sendToken: PropTypes.func.isRequired,
+		host: PropTypes.string,
+		sendToken: PropTypes.func,
 		onSuccess: PropTypes.func,
 		onFetchUserDetails: PropTypes.func,
 		onClick: PropTypes.func,

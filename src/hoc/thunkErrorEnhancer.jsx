@@ -8,7 +8,7 @@ const enhanceWithThunkErrors = (WrappedComponent, errorCategory) => {
 
 	const EnhancedComponentElems = class extends React.Component {
 		static propTypes = {
-			clearThunkError: PropTypes.func.isRequired,
+			clearThunkError: PropTypes.func,
 			error: PropTypes.object,
 		};
 		componentDidUpdate() {

@@ -48,7 +48,7 @@ const HtmlSectionFragment = props => {
 HtmlSectionFragment.propTypes = {
 	id: PropTypes.string,
 	heading: PropTypes.string,
-	htmlContent: PropTypes.string.isRequired,
+	htmlContent: PropTypes.string,
 	disableTranslate: PropTypes.bool,
 	isCustomPage: PropTypes.bool,
 };

@@ -36,7 +36,7 @@ const ErrorElements = ({ errorInfo }) => (
 );
 
 ErrorElements.propTypes = {
-	errorInfo: PropTypes.string.isRequired,
+	errorInfo: PropTypes.string,
 };
 
 const mapStateToProps = state => ({

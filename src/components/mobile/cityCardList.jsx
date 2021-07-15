@@ -9,8 +9,8 @@ import { getCitiesMap, getDiscoverableCityCodes } from 'Utils/stateUtils';
 
 class CityCardListElements extends React.PureComponent {
 	static propTypes = {
-		cityCodes: PropTypes.instanceOf(List).isRequired,
-		citiesMap: PropTypes.instanceOf(Map).isRequired,
+		cityCodes: PropTypes.instanceOf(List),
+		citiesMap: PropTypes.instanceOf(Map),
 		paramLang: PropTypes.string,
 		excludeCityCode: PropTypes.string,
 	};

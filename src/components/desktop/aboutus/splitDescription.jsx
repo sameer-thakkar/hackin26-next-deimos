@@ -4,10 +4,10 @@ import EmbedSvg from '../../common/embedSVG';
 
 class SplitDescription extends React.PureComponent {
 	static propTypes = {
-		symbolID: PropTypes.string.isRequired,
-		width: PropTypes.string.isRequired,
-		title: PropTypes.string.isRequired,
-		content: PropTypes.string.isRequired,
+		symbolID: PropTypes.string,
+		width: PropTypes.string,
+		title: PropTypes.string,
+		content: PropTypes.string,
 	};
 
 	constructor(props, context) {

@@ -1,15 +1,34 @@
+/* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import LazyImage from './lazyImage';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 
-/*
- * City card component throughout the app
- */
+/* Components */
+import LazyImage from 'Components/common/lazyImage';
+
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+
+const CityDisplayName = styled.h3`
+	&.city-display-name {
+		color: ${colors.GREY['44']};
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
+	}
+`;
+
+const CityCountryName = styled.span`
+	&.city-country-name{
+		color: ${colors.GREY['66']};
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+	}
+`;
 
 class CityCard extends React.PureComponent {
 	static propTypes = {
-		city: PropTypes.object.isRequired,
+		city: PropTypes.object,
 		className: PropTypes.string,
 		clickUrl: PropTypes.string,
 		pageHref: PropTypes.string,
@@ -40,10 +59,10 @@ class CityCard extends React.PureComponent {
 							</div>
 							<div className='city-bottom-wrapper'>
 								<div className='city-title'>
-									<span>{displayName}</span>
+									<CityDisplayName className={'city-display-name'}>{displayName}</CityDisplayName>
 								</div>
 								<div className='city-tag-line'>
-									<span>{countryDisplayName}</span>
+									<CityCountryName className={'city-country-name'}>{countryDisplayName}</CityCountryName>
 								</div>
 							</div>
 						</div>

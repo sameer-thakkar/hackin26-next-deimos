@@ -11,7 +11,7 @@ import {
 
 class TimeSlot extends React.Component {
 	static propTypes = {
-		timeSlot: PropTypes.object.isRequired,
+		timeSlot: PropTypes.object,
 		onClick: PropTypes.func,
 	};
 

@@ -7,7 +7,7 @@ const FeedSectionHeader = props => {
 	return (
 		<SectionHeader
 			title={title}
-			titleStyleClassName='feed-section-header-title'
+			titleStyleClassName={'feed-section-header-title'}
 			{...otherProps}
 		>
 			{children}
@@ -16,8 +16,12 @@ const FeedSectionHeader = props => {
 };
 
 FeedSectionHeader.propTypes = {
-	title: PropTypes.string.isRequired,
+	title: PropTypes.string,
+	headingType: PropTypes.string,
+	subtitle: PropTypes.string,
+	description: PropTypes.string,
 	children: PropTypes.node,
+	newDesignSystem: PropTypes.bool,
 };
 
 export default FeedSectionHeader;

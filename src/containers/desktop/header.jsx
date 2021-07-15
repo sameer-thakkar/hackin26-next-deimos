@@ -1,21 +1,48 @@
+/* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Components/Containers */
 import UniversalSearchStrip from 'Components/common/universalSearchStrip';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
-import { fetchProductList } from 'Thunks/productList';
-import { changeCity } from 'Actions/city';
 import Conditional from 'Components/common/conditional';
+import Loader from 'Components/common/loader';
+import HoverLink from 'Components/desktop/hoverLink';
+import CurrencySelector from 'Containers/desktop/currencySelector';
+import LanguageSelector from 'Containers/desktop/languageSelector';
+import Logo from 'Containers/common/logo';
+import HeaderLoginBox from 'Containers/desktop/headerLoginBox';
+const CategoriesDropdownInformation = dynamic(
+	() => import('Containers/desktop/categoriesDropdownInformation'),
+	{
+		ssr: false,
+	},
+);
+
+/* Redux Store */
+import { changeCity } from 'Actions/city';
+import { fetchCategoriesByCityCode } from 'Thunks/categories';
+import { fetchCollectionsInfoByCityCode } from 'Thunks/collections';
+import { withReducers } from 'Store/injectReducers';
+import { userStore } from 'Reducers/user';
+import { wishlistStore } from 'Reducers/wishlist';
+
+/* Constants */
+import { strings } from 'Constants/strings';
 import {
+	GLOBAL_CITY_CODE,
 	HEADOUT_SUPPORT_LINE,
 	PAGE_TYPE,
 	SEARCH_LOCATION,
 	SORT_TYPE,
 } from 'Constants/constants';
-import { getWhitelistedCategoryIds } from 'Utils/hostUtils';
+
+/* Utilities */
 import { error } from 'Utils/logUtils';
 import {
 	constructCityURL,
@@ -23,9 +50,7 @@ import {
 	getWebPathString,
 } from 'Utils/urlUtils';
 import {
-	getAllCategoryIds,
-	getCategory,
-	getCategoryIdsByCityCode,
+	getCategoriesInfoByCityCode,
 	getCitiesMap,
 	getCurrenciesMap,
 	getCurrentCity,
@@ -37,44 +62,33 @@ import {
 	getFetchingStatus,
 	getHost,
 	getLanguages,
-	getSuperCategoryIdsByCityCode,
 	getUser,
 	getUserLandingUrl,
 	isBot,
 } from 'Utils/stateUtils';
-import Loader from 'Components/common/loader';
-import HoverLink from 'Components/desktop/hoverLink';
-import LinksDropdown from 'Components/desktop/linksDropdown';
-import BrowseByCategories from 'Components/desktop/browseByCategories';
 import {
-	fetchCategoriesByCityCodeWithDepth,
-	fetchSuperCategoriesAll,
-} from 'Thunks/category';
-import CurrencySelector from 'Containers/desktop/currencySelector';
-import LanguageSelector from 'Containers/desktop/languageSelector';
-import Logo from 'Containers/common/logo';
-import { getCategoryUrl, showCategories } from 'Utils/categoryUtils';
-import HeaderLoginBox from 'Containers/desktop/headerLoginBox';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
+	getCollectionUrlAsPath,
+	getCollectionUrlHref,
+	getTopCollectionCardInfoByCityCode,
+} from 'Utils/collectionsUtils';
+import { showCategories } from 'Utils/categoryUtils';
 import {
 	checkIfClassNameExistsInList,
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
 import { isServer } from 'Utils/envUtils';
-import { withReducers } from 'Store/injectReducers';
-import { categoryStore, subCategories } from 'Reducers/category';
-import { userStore } from 'Reducers/user';
-import { wishlistStore } from 'Reducers/wishlist';
 import {
 	AppIconSvg,
+	HelpIcon,
 	GlobeIcon,
 	HamburgerIcon,
-	HelpIcon,
 } from 'Assets/svg/header';
-import fonts from 'Static/typography/fonts';
+
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import dynamic from 'next/dynamic';
 
 const HeaderElementSection = styled.div`
 	display: flex;
@@ -83,33 +97,35 @@ const HeaderElementSection = styled.div`
 	padding: 1.2em;
 	position: relative;
 	background: ${colors.WHITE};
+	align-items: center;
+	justify-content: center;
 
 	.descriptionIcon {
 		width: 1.6em;
 		height: 1.6em;
 	}
-
 	.elementText {
-		font-size: 1.6em;
-		font-family: ${fonts.AVENIR};
-		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
 		color: ${colors.GREY['66']};
-		line-height: 1em;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 		margin-left: 0.4em;
 	}
-
 	.no-margin {
 		margin-left: 0;
 	}
-
 	&:hover {
 		background: ${colors.GREY['F8']};
 		border-radius: 0.4em;
 	}
-
 	.helpIcon {
 		width: 1.6em;
 		height: 1.6em;
+	}
+`;
+
+const StyledSpan = styled.span`
+	&.header-element-text {
+		color: ${colors.GREY['66']};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 	}
 `;
 
@@ -133,15 +149,12 @@ const DropdownContainer = styled.div`
 	z-index: 99999;
 	max-height: 60em;
 	overflow-y: scroll;
-
 	&.fixed-width {
 		width: 14.8em;
 	}
-
 	&.full-width {
 		width: 100vw;
 	}
-
 	&.app-download-section {
 		display: flex;
 		flex: 1;
@@ -149,14 +162,12 @@ const DropdownContainer = styled.div`
 		height: 0;
 		border: 0;
 		padding: 0;
-		transition: height 200ms ease-in-out;
+		transition: height 200ms ease-in-out !important;
 	}
-
 	&.show-app-section {
 		height: 25.5em;
 		border-bottom: 1px solid ${colors.GREY['E2']};
 	}
-
 	&.scrollable {
 		&::-webkit-scrollbar-track {
 			background-color: transparent;
@@ -175,29 +186,24 @@ const DropdownContainer = styled.div`
 
 const AppDownloadSection = styled.div`
 	display: flex;
-
+	justify-content: center;
+	align-items: center;
 	&:hover {
 		.elementText {
 			color: ${colors.PINK};
 		}
-
 		svg path {
 			stroke: ${colors.PINK};
 		}
 	}
-
 	.app-icon {
 		width: 1.6em;
 		height: 1.6em;
 		cursor: pointer;
 	}
-
 	.elementText {
-		font-size: 1.6em;
-		font-family: ${fonts.AVENIR};
-		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
 		color: ${colors.GREY['66']};
-		line-height: 1em;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 		margin-left: 0.4em;
 		cursor: pointer;
 	}
@@ -213,8 +219,20 @@ class HeaderElements extends React.Component {
 	};
 
 	componentDidMount() {
-		const { onMountDispatch, currentCityCode } = this.props;
-		onMountDispatch(currentCityCode);
+		const {
+			currentCityCode,
+			onFetchCategoriesByCityCode,
+			onFetchCollectionsInfoByCityCode,
+			paramLang
+		} = this.props;
+		onFetchCategoriesByCityCode({
+			cityCode: currentCityCode || GLOBAL_CITY_CODE,
+			lang:paramLang,
+		});
+		onFetchCollectionsInfoByCityCode({
+			cityCode: currentCityCode || GLOBAL_CITY_CODE,
+			lang: paramLang
+		});
 		const elem = this.selfRef.current;
 		if (!isServer()) {
 			const observer = new MutationObserver(
@@ -259,12 +277,18 @@ class HeaderElements extends React.Component {
 
 	componentDidUpdate(prevProps, prevState) {
 		const { additionalPopupNodeLoaded } = this.state;
-		const { dispatchFromNonCities, currentCityCode } = this.props;
+		const {
+			onFetchCategoriesByCityCode,
+			currentCityCode,
+			onFetchCollectionsInfoByCityCode,
+			paramLang
+		} = this.props;
 		if (
 			typeof prevProps.currentCityCode === 'undefined' &&
 			currentCityCode
 		) {
-			dispatchFromNonCities(currentCityCode);
+			onFetchCategoriesByCityCode({ cityCode: currentCityCode, lang: paramLang });
+			onFetchCollectionsInfoByCityCode({ cityCode: currentCityCode, lang: paramLang });
 		}
 		if (
 			prevState.additionalPopupNodeLoaded !== additionalPopupNodeLoaded &&
@@ -274,13 +298,11 @@ class HeaderElements extends React.Component {
 			const additionalPopUpNode = getNodeFromClassName(
 				'webengage-push-down',
 			);
-			let additionalPopUpHeight = getHeightForContainerInPixels(
-				additionalPopUpNode,
-			);
+			let additionalPopUpHeight =
+				getHeightForContainerInPixels(additionalPopUpNode);
 			const heightChangeInterval = setInterval(() => {
-				const newAdditionalPopUpHeight = getHeightForContainerInPixels(
-					additionalPopUpNode,
-				);
+				const newAdditionalPopUpHeight =
+					getHeightForContainerInPixels(additionalPopUpNode);
 				if (
 					newAdditionalPopUpHeight === additionalPopUpHeight &&
 					newAdditionalPopUpHeight
@@ -359,94 +381,77 @@ class HeaderElements extends React.Component {
 		)}?sort-type=${SORT_TYPE.POPULARITY}`;
 	};
 
-	getTopCategoriesLink = (numCategories = 3, filterCategoryIds) => {
-		const { categoriesList, superCategories, paramLang } = this.props;
-		const categories = superCategories || categoriesList;
-		return categories
-			.filter(
-				cat =>
-					!filterCategoryIds ||
-					filterCategoryIds.contains(cat.get('id').toString()),
-			)
-			.slice(0, numCategories)
-			.map(item => (
-				<a
-					href={getCategoryUrl({
-						category: item,
-						paramLang,
-					})}
-					key={item.get('id')}
-					className={'header-element-wrapper'}
-				>
-					<div className='header-element'>
-						<LSpan className={'header-element-text'}>
-							{item.get('displayName')}
-						</LSpan>
-					</div>
-				</a>
-			));
+	getTopCollectionsLink = () => {
+		const { topCollectionsInfoByCityCode, paramLang: lang } = this.props;
+		return (
+			topCollectionsInfoByCityCode &&
+			topCollectionsInfoByCityCode
+				.map(collectionCardInfo => {
+					const { id, displayName, urlSlugs } = collectionCardInfo;
+					const collectionUrlAsPath = getCollectionUrlAsPath({
+						urlSlugs,
+						lang,
+						isAmp: false,
+					});
+					const collectionUrlHref = getCollectionUrlHref({
+						id,
+						lang,
+					});
+					return (
+						<Link
+							href={collectionUrlHref}
+							as={collectionUrlAsPath}
+							passHref
+							key={id}
+						>
+							<a className={'header-element-wrapper'}>
+								<div className='header-element'>
+									<StyledSpan
+										className={'header-element-text'}
+									>
+										{displayName}
+									</StyledSpan>
+								</div>
+							</a>
+						</Link>
+					);
+				})
+				.toArray()
+		);
 	};
 
 	getHeaderLeftItems = () => {
-		const {
-			superCategories,
-			currentCityCode,
-			host,
-			currentPage,
-			paramLang,
-		} = this.props;
-		if (!showCategories({ host }))
-			return this.getTopCategoriesLink(
-				3,
-				new List(getWhitelistedCategoryIds({ host })),
-			);
-		const text = currentCityCode ? (
+		const { currentCityCode, host, currentPage, paramLang } = this.props;
+		if (!showCategories({ host })) return null;
+		const text = (
 			<div className='categories-dropdown-header'>
 				<div className='categories-dropdown-large-text'>
-					<HamburgerIcon className={'menu-icon'} />
-					<LSpan className={'header-element-text'}>
+					<HamburgerIcon classsName={'menu-icon'} />
+					<StyledSpan className={'header-element-text'}>
 						{strings.ALL_CATEGORIES}
-					</LSpan>
+					</StyledSpan>
 				</div>
 			</div>
-		) : (
-			<a
-				className={`header-element-wrapper ${
-					currentPage === PAGE_TYPE.COLLECTION ? 'selected' : ''
-				}`}
-				href={this.getProductClickUrl()}
-			>
-				<div className='header-element'>
-					<LSpan className='header-element-text'>
-						{strings.HD_HEADOUT_PICKS}
-					</LSpan>
-				</div>
-			</a>
 		);
-
 		const headoutPicks = (
 			<HoverLink
 				href={this.getCollectionsClickHref()}
 				to={this.getCollectionsClickUrl()}
-				className={`header-element-wrapper headout-picks-popup-div${
-					currentCityCode ? ' browse-by-categories-popup' : ''
-				} ${currentPage === PAGE_TYPE.COLLECTION ? 'selected' : ''}`}
+				className={`header-element-wrapper headout-picks-popup-div browse-by-categories-popup ${
+					currentPage === PAGE_TYPE.COLLECTION ? 'selected' : ''
+				}`}
 				text={text}
 				isLink={false}
 				key='headout-picks'
+				isHeaderDropdown
 			>
-				{currentCityCode ? (
-					<BrowseByCategories
-						paramLang={paramLang}
-						currentCityCode={currentCityCode}
-						superCategories={superCategories}
+				<Conditional if={!isServer()}>
+					<CategoriesDropdownInformation
+						lang={paramLang}
+						cityCode={currentCityCode || GLOBAL_CITY_CODE}
+						isHeaderDropdown
 					/>
-				) : (
-					<LinksDropdown
-						categoriesList={superCategories}
-						paramLang={paramLang}
-					/>
-				)}
+				</Conditional>
 			</HoverLink>
 		);
 		const bestSellers = (
@@ -461,17 +466,20 @@ class HeaderElements extends React.Component {
 					}`}
 				>
 					<div className='header-element'>
-						<LSpan className='header-element-text'>
+						<StyledSpan className='header-element-text'>
 							{strings.HD_BEST_SELLERS}
-						</LSpan>
+						</StyledSpan>
 					</div>
 				</a>
 			</Link>
 		);
 
-		const topThreeCategories = this.getTopCategoriesLink(3);
-
-		return new List([headoutPicks, bestSellers, ...topThreeCategories]);
+		const topThreeCollections = this.getTopCollectionsLink();
+		return new List([
+			headoutPicks,
+			bestSellers,
+			topThreeCollections && [...topThreeCollections],
+		]);
 	};
 
 	cityChange = ({ cityCode: nextCityCode }) => {
@@ -723,28 +731,28 @@ class HeaderElements extends React.Component {
 
 HeaderElements.propTypes = {
 	paramLang: PropTypes.string,
-	currentPage: PropTypes.string.isRequired,
+	currentPage: PropTypes.string,
 	currentCityCode: PropTypes.string,
 	currencyCode: PropTypes.string,
 	languageCode: PropTypes.string,
 	landingUrl: PropTypes.string,
 	currentCityPhoneNumber: PropTypes.string,
-	onMountDispatch: PropTypes.func.isRequired,
-	onCitySelected: PropTypes.func.isRequired,
+	onMountDispatch: PropTypes.func,
+	onCitySelected: PropTypes.func,
 	dispatchFromNonCities: PropTypes.func,
 	booking: PropTypes.object,
-	fetchingStatus: PropTypes.number.isRequired,
-	onCityChange: PropTypes.func.isRequired,
-	categoriesList: PropTypes.object,
+	fetchingStatus: PropTypes.number,
+	onCityChange: PropTypes.func,
+	categoriesByCityCode: PropTypes.object,
 	location: PropTypes.object,
 	superCategories: PropTypes.object,
 	languageMap: PropTypes.array,
 	citiesMap: PropTypes.object,
-	host: PropTypes.string.isRequired,
-	showDownloadHeadoutApp: PropTypes.bool.isRequired,
-	showSearch: PropTypes.bool.isRequired,
-	handleSearchBarDropdown: PropTypes.func.isRequired,
-	searchBarDropdownStatus: PropTypes.string.isRequired,
+	host: PropTypes.string,
+	showDownloadHeadoutApp: PropTypes.bool,
+	showSearch: PropTypes.bool,
+	handleSearchBarDropdown: PropTypes.func,
+	searchBarDropdownStatus: PropTypes.string,
 };
 
 const mapStateToProps = (state, ownProps) => {
@@ -752,37 +760,11 @@ const mapStateToProps = (state, ownProps) => {
 	const { location } = ownProps;
 	const { query } = location;
 	const { lang: paramLang } = query;
-	// fallback to default number on non-cities page
-	let categories;
-	let superCategories;
-	let categoryIds;
-	let superCategoryIds;
-	if (currentCityCode) {
-		superCategoryIds =
-			getSuperCategoryIdsByCityCode(state, currentCityCode) || new List();
-		categoryIds =
-			getCategoryIdsByCityCode(state, currentCityCode) || new List();
-		superCategories = superCategoryIds
-			.map(x => getCategory(state, x) || null)
-			.filter(x => x !== null)
-			.slice(0, 11);
-		categories = categoryIds
-			.map(x => getCategory(state, x) || null)
-			.filter(x => x !== null);
-	} else {
-		categoryIds = getAllCategoryIds(state) || new List();
-		categories = categoryIds
-			.map(x => getCategory(state, x) || null)
-			.filter(x => x !== null);
-	}
-	// limit categories to 16 max
-	categories = categories.slice(0, 16);
 	const user = getUser(state);
 	return {
 		currentCityCode,
 		user,
 		query,
-		superCategories,
 		paramLang,
 		location,
 		currentPage: getCurrentPage(state),
@@ -792,12 +774,19 @@ const mapStateToProps = (state, ownProps) => {
 			? getCurrentCity(state).get('phoneNumber')
 			: HEADOUT_SUPPORT_LINE,
 		fetchingStatus: getFetchingStatus(state),
-		categoriesList: categories,
 		languageMap: getLanguages(state),
 		citiesMap: getCitiesMap(state),
 		host: getHost(state),
 		landingUrl: getUserLandingUrl(state),
 		currenciesMap: getCurrenciesMap(state),
+		categoriesByCityCode: getCategoriesInfoByCityCode(
+			state,
+			currentCityCode,
+		),
+		topCollectionsInfoByCityCode: getTopCollectionCardInfoByCityCode(
+			state,
+			currentCityCode,
+		),
 		isBot: isBot(state),
 		showDownloadHeadoutApp: getDomainConfig(state, [
 			'showDownloadHeadoutApp',
@@ -806,62 +795,14 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const mapDispatchToProps = (dispatch, ownProps) => ({
-	onMountDispatch(cityCode) {
-		if (cityCode) {
-			dispatch(
-				fetchCategoriesByCityCodeWithDepth({
-					cityCode,
-					depth: 3,
-					lang: ownProps.paramLang,
-				}),
-			);
-		} else {
-			dispatch(fetchSuperCategoriesAll({ lang: ownProps.paramLang }));
-		}
-	},
-	onCitySelected: ({ cityCode }) => {
-		dispatch(changeCity({ cityCode }));
-	},
-	onCityChange({ cityCode }) {
-		dispatch(changeCity({ cityCode }));
-		dispatch(
-			fetchCategoriesByCityCodeWithDepth({
-				cityCode,
-				depth: 3,
-				lang: ownProps.paramLang,
-			}),
-		);
-		dispatch(
-			fetchProductList({
-				cityCode,
-				params: `sort-type=${SORT_TYPE.TRENDING}`,
-				lang: ownProps.paramLang,
-			}),
-		);
-		dispatch(
-			fetchProductList({
-				cityCode,
-				params: `sort-type=${SORT_TYPE.POPULARITY}`,
-				lang: ownProps.paramLang,
-			}),
-		);
-	},
-	dispatchFromNonCities(cityCode) {
-		dispatch(
-			fetchCategoriesByCityCodeWithDepth({
-				cityCode,
-				depth: 3,
-				lang: ownProps.paramLang,
-			}),
-		);
-	},
-});
+const mapDispatchToProps = {
+	onFetchCategoriesByCityCode: fetchCategoriesByCityCode,
+	onCitySelected: changeCity,
+	onFetchCollectionsInfoByCityCode: fetchCollectionsInfoByCityCode,
+};
 
 const reducers = {
 	user: userStore,
-	subCategories,
-	categoryStore,
 	wishlistStore,
 };
 

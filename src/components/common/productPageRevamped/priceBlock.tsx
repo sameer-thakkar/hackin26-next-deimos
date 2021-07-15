@@ -46,7 +46,6 @@ export const StyledPriceBlock = styled.div`
 export const SavedTag = styled.div`
 	padding: 0.2rem 0.4rem 0.25rem;
 	background-color: ${colors.BACKGROUND_GREEN};
-
 	font-family: ${fonts.HALYARD.TEXT};
 	font-weight: ${fonts.FONT_WEIGHT.NORMAL};
 	text-transform: capitalize;

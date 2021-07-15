@@ -10,7 +10,7 @@ import NumberPicker from 'Components/common/numberPicker';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import { getFontDetailsByLabel } from '@headout/aer';
-import { TYPE_LABELS } from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const TourPersonSelectionWrapper = styled.div`
 	width: 100%;

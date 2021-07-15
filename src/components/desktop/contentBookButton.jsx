@@ -17,10 +17,10 @@ import { trackEvent } from 'Utils/analytics';
 
 class ContentBookButton extends React.Component {
 	static propTypes = {
-		product: PropTypes.object.isRequired,
+		product: PropTypes.object,
 		pricing: PropTypes.object,
-		booking: PropTypes.object.isRequired,
-		openDateCalendar: PropTypes.func.isRequired,
+		booking: PropTypes.object,
+		openDateCalendar: PropTypes.func,
 		onClick: PropTypes.func,
 		scrollToVariantSection: PropTypes.func,
 	};

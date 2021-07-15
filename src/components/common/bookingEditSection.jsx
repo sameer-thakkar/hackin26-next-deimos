@@ -4,7 +4,7 @@ import { LongRightArrowSvg } from 'Assets/svg/bookingPage';
 
 class BookingEditSection extends React.PureComponent {
 	static propTypes = {
-		title: PropTypes.string.isRequired,
+		title: PropTypes.string,
 		subTitle: PropTypes.string,
 		onEditClick: PropTypes.func,
 	};

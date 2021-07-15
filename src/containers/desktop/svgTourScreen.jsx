@@ -20,11 +20,11 @@ import { trackPageView } from 'Utils/analytics';
 
 class SvgTourScreen extends React.Component {
 	static propTypes = {
-		id: PropTypes.string.isRequired,
-		product: PropTypes.object.isRequired,
-		pricing: PropTypes.object.isRequired,
-		booking: PropTypes.object.isRequired,
-		host: PropTypes.string.isRequired,
+		id: PropTypes.string,
+		product: PropTypes.object,
+		pricing: PropTypes.object,
+		booking: PropTypes.object,
+		host: PropTypes.string,
 	};
 
 	state = {

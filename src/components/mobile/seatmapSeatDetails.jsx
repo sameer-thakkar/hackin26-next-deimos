@@ -6,7 +6,7 @@ import { CrossSvg } from 'Assets/svg/product';
 
 class SeatmapSeatDetails extends React.Component {
 	static propTypes = {
-		id: PropTypes.string.isRequired,
+		id: PropTypes.string,
 		row: PropTypes.string,
 		seat: PropTypes.string,
 		section: PropTypes.string,

@@ -8,7 +8,7 @@ class ContextualErrorCard extends React.Component {
 		title: PropTypes.string,
 		description: PropTypes.string,
 		ctaText: PropTypes.string,
-		onClickCta: PropTypes.func.isRequired,
+		onClickCta: PropTypes.func,
 		showCta: PropTypes.bool,
 	};
 

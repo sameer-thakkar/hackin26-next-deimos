@@ -53,8 +53,8 @@ const CategoryCard = ({
 );
 
 CategoryCard.propTypes = {
-	title: PropTypes.string.isRequired,
-	imageURL: PropTypes.string.isRequired,
+	title: PropTypes.string,
+	imageURL: PropTypes.string,
 	className: PropTypes.string,
 	cityName: PropTypes.string,
 	clickUrl: PropTypes.string,

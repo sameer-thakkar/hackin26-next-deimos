@@ -198,11 +198,11 @@ class ConfirmationPage extends React.Component {
 		product: PropTypes.object,
 		pricing: PropTypes.object,
 		booking: PropTypes.object,
-		location: PropTypes.object.isRequired,
-		params: PropTypes.object.isRequired,
+		location: PropTypes.object,
+		params: PropTypes.object,
 		user: PropTypes.object,
-		host: PropTypes.string.isRequired,
-		cookies: PropTypes.object.isRequired,
+		host: PropTypes.string,
+		cookies: PropTypes.object,
 		currentCity: PropTypes.object,
 		currentCityCode: PropTypes.string,
 		isFetchingOrderStatusConfirmation: PropTypes.bool,
@@ -210,10 +210,10 @@ class ConfirmationPage extends React.Component {
 		fetchOrderStatusConfirmation: PropTypes.func.isRequired,
 		ticketMap: PropTypes.object,
 		fetchTickets: PropTypes.func,
-		fetchProductList: PropTypes.func.isRequired,
-		setBookingStage: PropTypes.func.isRequired,
-		fetchItineraryDetails: PropTypes.func.isRequired,
-		trendingProductIds: PropTypes.instanceOf(List).isRequired,
+		fetchProductList: PropTypes.func,
+		setBookingStage: PropTypes.func,
+		fetchItineraryDetails: PropTypes.func,
+		trendingProductIds: PropTypes.instanceOf(List),
 		citiesMap: PropTypes.object,
 		city: PropTypes.object,
 		productTags: PropTypes.array,
@@ -318,14 +318,8 @@ class ConfirmationPage extends React.Component {
 	}
 
 	onBookingStoreHydration = () => {
-		const {
-			product,
-			booking,
-			pricing,
-			params,
-			location,
-			setBookingStage,
-		} = this.props;
+		const { product, booking, pricing, params, location, setBookingStage } =
+			this.props;
 		const { bookingResponse } = booking;
 		const { pricePayableClientCurrencyCode } = bookingResponse;
 		setBookingFlowVariablesInDataLayer(
@@ -459,11 +453,8 @@ class ConfirmationPage extends React.Component {
 
 			if (!selectionState) return null;
 
-			const {
-				bookingId,
-				tourSelectionMap,
-				tourGroupSize,
-			} = selectionState;
+			const { bookingId, tourSelectionMap, tourGroupSize } =
+				selectionState;
 			const ticketUrl = ticketMap?.get(String(bookingId))?.get('url');
 
 			return (
@@ -509,9 +500,8 @@ class ConfirmationPage extends React.Component {
 		const isCombo =
 			isComboVariant(pricing, selectedVariantId) ||
 			comboSelections?.size > 1;
-		const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
-			product,
-		);
+		const isDigitalExperienceProduct =
+			isDigitalExperienceProductfromProductUtils(product);
 		const timezoneSuffix = isDigitalExperienceProduct
 			? getLocalTimezoneSuffix()
 			: '';
@@ -676,9 +666,8 @@ class ConfirmationPage extends React.Component {
 			},
 		} = booking;
 		const { storeHasData } = this.state;
-		const shouldTrackConversion = getConversionTrackingParameterFromUrl(
-			location,
-		);
+		const shouldTrackConversion =
+			getConversionTrackingParameterFromUrl(location);
 		const orderStatus = getStatusText(
 			orderStatusConfirmation,
 			bookingStatus,

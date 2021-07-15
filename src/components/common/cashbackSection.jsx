@@ -77,13 +77,13 @@ const mapStateToProps = state => ({
 });
 
 CashbackSection.propTypes = {
-	product: PropTypes.object.isRequired,
-	booking: PropTypes.object.isRequired,
+	product: PropTypes.object,
+	booking: PropTypes.object,
 	user: PropTypes.object,
-	host: PropTypes.string.isRequired,
-	cookies: PropTypes.object.isRequired,
-	city: PropTypes.object.isRequired,
-	showCashbackInfo: PropTypes.bool.isRequired,
+	host: PropTypes.string,
+	cookies: PropTypes.object,
+	city: PropTypes.object,
+	showCashbackInfo: PropTypes.bool,
 };
 
 export default withCookies(connect(mapStateToProps, null)(CashbackSection));

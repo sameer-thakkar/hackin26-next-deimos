@@ -1,26 +1,32 @@
+/* Node Dependencies */
 import { List } from 'immutable';
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Constants */
 import { SORT_ORDER, SORT_TYPE } from 'Constants/constants';
-import { trackEvent } from 'Utils/analytics';
-
-import LSpan from '../common/localizedTags/localizedSpan';
-/* Const */
 import { strings } from 'Constants/strings';
-import { StarSvg } from 'Assets/svg/feedPage';
-import { SortIconSvg } from 'Assets/svg/tourListPage';
-/* Comp */
 
-const { POPULARITY, PRICE } = SORT_TYPE;
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+
+const { POPULARITY, PRICE, RECOMMENDED } = SORT_TYPE;
 const { ASC, DESC } = SORT_ORDER;
 
-/**
- * The component that allows user to change the sorting order
- * of the product cards in tour list page
- */
-class SortOrders extends React.PureComponent {
+/* Styled Components */
+const SortTypeText = styled.span`
+	&.sort-type-text{
+		color: ${colors.GREY['44']};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+	}
+`
+
+class SortOrders extends React.Component {
 	static propTypes = {
-		productIds: PropTypes.instanceOf(List).isRequired,
+		productIds: PropTypes.instanceOf(List),
 		filterPage: PropTypes.bool,
 	};
 
@@ -29,17 +35,18 @@ class SortOrders extends React.PureComponent {
 	}
 
 	onPopularityClicked = () => {
-		this.trackClick('Popularity');
 		this.changeFiltersTo(POPULARITY, DESC);
 	};
 
+	onRecommendedClicked = () => {
+		this.changeFiltersTo(null, null);
+	};
+
 	onPriceLowToHighClicked = () => {
-		this.trackClick('Price(Low to High)');
 		this.changeFiltersTo(PRICE, ASC);
 	};
 
 	onPriceHighToLowClicked = () => {
-		this.trackClick('Price(High to Low)');
 		this.changeFiltersTo(PRICE, DESC);
 	};
 
@@ -55,35 +62,38 @@ class SortOrders extends React.PureComponent {
 		this.getSortType() === POPULARITY &&
 		(!this.getSortOrder() || this.getSortOrder() === DESC);
 
+	isRecommendedOrder = () => !this.getSortType() ||
+		(this.getSortType() && this.getSortType() === RECOMMENDED);
+
 	isPriceLowToHighOrder = () =>
 		this.getSortType() === PRICE && this.getSortOrder() === ASC;
 
 	isPriceHighToLowOrder = () =>
 		this.getSortType() === PRICE && this.getSortOrder() === DESC;
 
-	trackClick = order => {
-		const { filterPage } = this.props;
-		// Analytics Mobile Events # Category Sorted
-		if (!filterPage) {
-			trackEvent({
-				eventName: 'Category Sorted',
-				sortType: order,
-				productList: this.props.productIds.toJS(),
-			});
-		}
-	};
-
 	render() {
 		return (
 			<div className='sort-orders'>
+				<div
+					className={`sort-orders-item ${
+						this.isRecommendedOrder() ? 'highlighted' : ''
+					}`}
+					onClick={this.onRecommendedClicked}
+				>
+					<SortTypeText className={'sort-type-text'}>
+						{strings.CP_OUR_RECOMMENDATION}
+					</SortTypeText>
+					<div className='sort-radio' />
+				</div>
 				<div
 					className={`sort-orders-item ${
 						this.isPopularityOrder() ? 'highlighted' : ''
 					}`}
 					onClick={this.onPopularityClicked}
 				>
-					<StarSvg className='star-svg' />
-					<LSpan>{strings.CP_SORT_POPULARITY}</LSpan>
+					<SortTypeText className={'sort-type-text'}>
+						{strings.CP_SORT_POPULARITY}
+					</SortTypeText>
 					<div className='sort-radio' />
 				</div>
 				<div
@@ -92,8 +102,9 @@ class SortOrders extends React.PureComponent {
 					}`}
 					onClick={this.onPriceLowToHighClicked}
 				>
-					<SortIconSvg />
-					<LSpan>{strings.CP_PRICE_LOW_HIGH}</LSpan>
+					<SortTypeText className={'sort-type-text'}>
+						{strings.CP_PRICE_LOW_HIGH}
+					</SortTypeText>
 					<div className='sort-radio' />
 				</div>
 				<div
@@ -102,8 +113,9 @@ class SortOrders extends React.PureComponent {
 					}`}
 					onClick={this.onPriceHighToLowClicked}
 				>
-					<SortIconSvg className='flipped-svg' />
-					<LSpan>{strings.CP_PRICE_HIGH_LOW}</LSpan>
+					<SortTypeText className={'sort-type-text'}>
+						{strings.CP_PRICE_HIGH_LOW}
+					</SortTypeText>
 					<div className='sort-radio' />
 				</div>
 			</div>
@@ -112,8 +124,8 @@ class SortOrders extends React.PureComponent {
 }
 
 SortOrders.propTypes = {
-	filters: PropTypes.object.isRequired,
-	onChange: PropTypes.func.isRequired,
+	filters: PropTypes.object,
+	onChange: PropTypes.func,
 };
 
 export default SortOrders;

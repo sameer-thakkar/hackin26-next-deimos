@@ -38,7 +38,7 @@ const LinkWrapper = ({
 };
 
 LinkWrapper.propTypes = {
-	url: PropTypes.string.isRequired,
+	url: PropTypes.string,
 	isExternalLink: PropTypes.bool,
 	noLinkCondition: PropTypes.any,
 	children: PropTypes.node,

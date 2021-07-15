@@ -1,5 +1,5 @@
 import { NEXT_LOCATION_PAGE_PATH } from 'Constants/constants';
-import { getCategory, getCity, getProduct } from 'Utils/stateUtils';
+import { getCategoryInfo, getCity, getProduct } from 'Utils/stateUtils';
 import { getCategoryId, getCityFromLocationObject } from 'Utils/categoryUtils';
 import { getProductIdFromLocation } from 'Utils/productUtils';
 
@@ -36,7 +36,7 @@ export const getAppMetaTags = () => {
 export const getPageDataFromLocation = (state, location) => {
 	switch (location.pathname) {
 		case NEXT_LOCATION_PAGE_PATH.CATEGORY_PAGE:
-			return getCategory(state, getCategoryId({ location }));
+			return getCategoryInfo(state, getCategoryId({ location }));
 		case NEXT_LOCATION_PAGE_PATH.CITY_PAGE:
 			return getCity(state, getCityFromLocationObject(location));
 		case NEXT_LOCATION_PAGE_PATH.EXPERIENCE_PAGE:

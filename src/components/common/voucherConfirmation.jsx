@@ -747,9 +747,9 @@ const VoucherConfirmation = ({
 };
 
 VoucherConfirmation.propTypes = {
-	product: PropTypes.object.isRequired,
-	pricing: PropTypes.object.isRequired,
-	booking: PropTypes.object.isRequired,
+	product: PropTypes.object,
+	pricing: PropTypes.object,
+	booking: PropTypes.object,
 	imageNumber: PropTypes.number,
 	showViewBooking: PropTypes.bool,
 	ticketMap: PropTypes.object,

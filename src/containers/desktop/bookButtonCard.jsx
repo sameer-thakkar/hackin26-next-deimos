@@ -30,11 +30,11 @@ import { DropdownArrowSolidSvg } from 'Assets/svg/productPage';
 
 class BookButtonCardElements extends React.Component {
 	static propTypes = {
-		product: PropTypes.object.isRequired,
+		product: PropTypes.object,
 		pricing: PropTypes.object,
 		booking: PropTypes.object,
-		onDateChange: PropTypes.func.isRequired,
-		citiesMap: PropTypes.object.isRequired,
+		onDateChange: PropTypes.func,
+		citiesMap: PropTypes.object,
 		user: PropTypes.object,
 		cookies: PropTypes.object,
 		host: PropTypes.string.isRequired,

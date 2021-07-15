@@ -53,10 +53,10 @@ class ProfilePageElements extends React.Component {
 		onSignOut: PropTypes.func,
 		languageCode: PropTypes.string,
 		currencyCode: PropTypes.string,
-		onUpdateAffiliateDetails: PropTypes.func.isRequired,
+		onUpdateAffiliateDetails: PropTypes.func,
 		languages: PropTypes.array,
 		currenciesMap: PropTypes.object,
-		onFetchUserDetails: PropTypes.func.isRequired,
+		onFetchUserDetails: PropTypes.func,
 		cookies: PropTypes.object,
 		location: PropTypes.object,
 	};

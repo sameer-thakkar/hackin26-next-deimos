@@ -1,126 +1,154 @@
+/* Node Dependencies */
 import React from 'react';
-import Link from 'next/link';
-import PropTypes from 'prop-types';
-import { List, Map } from 'immutable';
-import ProductCard from './productCardComponent';
-import DummyProductCard from './dummyProductCard';
-import { getMergedQueryParams } from 'Utils/urlUtils';
+import classNames from 'classnames';
+
+/* Components/common/ */
+import ProductCard from 'Components/common/productCardComponent';
+import LoadingButton from 'Components/common/loadingButton';
+
+/* Utilities */
+import {
+	getQueryObject,
+	getStringifiedQueryFromObject,
+	replacePageQuery,
+} from 'Utils/urlUtils';
+import { trackEvent } from 'Utils/analytics';
+
+/* Constants */
+import { NEXT_NEW_PRODUCTS_PAGINATION } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-class ProductCardGrid extends React.PureComponent {
-	static propTypes = {
-		location: PropTypes.object.isRequired,
-		productIds: PropTypes.instanceOf(List).isRequired,
-		limit: PropTypes.number,
-		offset: PropTypes.number,
-		nextOffset: PropTypes.number,
-		prevOffset: PropTypes.number,
-		showMoreItem: PropTypes.node,
-		showMoreText: PropTypes.string,
-		showMoreClickCallback: PropTypes.func,
-		className: PropTypes.string,
-		showCityName: PropTypes.bool.isRequired,
-		showShowMore: PropTypes.bool,
-		isLoading: PropTypes.bool,
-		listNameInAnalytics: PropTypes.string,
-	};
-
-	getProductCards() {
-		const {
-			productIds: inputProductIds,
-			showMoreItem,
-			isLoading,
-		} = this.props;
-		const limit = this.props.limit || inputProductIds.size;
-		const productIds = inputProductIds.slice(0, limit);
-		const className = productIds.size
-			? 'product-card-v2'
-			: 'dummy-product-card';
-		let productCardComponents = productIds.map((productId, i) => {
+const ProductCardGrid = props => {
+	const {
+		cityCode,
+		categoryId,
+		location,
+		nextOffset,
+		showMoreItem,
+		isLoading,
+		productIds: inputProductIds,
+		showCityName,
+		pageSortingParams,
+		showMoreClickCallback,
+		isMobile,
+		setPageSortingParams,
+		collectionId,
+		isCollectionGrid,
+		totalItems,
+		isFilterPage,
+	} = props;
+	const [stateProductIds, setStateProductIds] = React.useState(
+		inputProductIds,
+	);
+	React.useEffect(() => {
+		setStateProductIds(
+			inputProductIds.size === 0 ? stateProductIds : inputProductIds,
+		);
+	}, [inputProductIds]);
+	const getProductCards = () => {
+		return stateProductIds.map((productId, i) => {
 			const props = {
 				id: productId,
-				className,
-				showCityName: this.props.showCityName,
+				className: 'product-card-v2',
+				showCityName,
 			};
 			return (
 				<ProductCard
 					key={productId}
 					cardIndex={i}
 					{...props}
-					renderImageInServer={true}
+					fullWidthCards={isMobile}
+					renderImageInServer={false}
+					verticalGapBetweenCard
 				/>
 			);
 		});
-		if (isLoading) {
-			const dummyProductCards = [1, 2, 3, 4].map(i => (
-				<DummyProductCard key={i} position={i} />
-			));
-			productCardComponents = productCardComponents.concat(
-				dummyProductCards,
-			);
-		} else if (showMoreItem && inputProductIds.size > limit) {
-			productCardComponents = productCardComponents.concat(
-				React.cloneElement(showMoreItem, { key: 'view-all' }),
-			);
-		}
-		return productCardComponents;
-	}
-
-	render() {
-		const {
-			location,
-			nextOffset,
-			prevOffset,
-			className,
-			showMoreItem,
-		} = this.props;
-		const { pathname, href } = location;
-		const nextPageQueryMap = new Map({ offset: nextOffset });
-		const prevPageQueryMap = new Map({ offset: prevOffset });
-		const nextPageQueryPath = getMergedQueryParams(
-			location,
-			nextPageQueryMap,
-		);
-		const prevPageQueryPath = getMergedQueryParams(
-			location,
-			prevPageQueryMap,
-		);
-		return (
-			<div className={`product-list-wrapper ${className || ''}`}>
-				<div className='product-grid-wrapper'>
-					{this.getProductCards()}
+	};
+	const {
+		href,
+		query: { lang },
+	} = location;
+	const query = getQueryObject({
+		search: pageSortingParams,
+	});
+	const { limit = NEXT_NEW_PRODUCTS_PAGINATION } = query;
+	const nextPageLimit = limit
+		? Number(limit) + NEXT_NEW_PRODUCTS_PAGINATION
+		: NEXT_NEW_PRODUCTS_PAGINATION;
+	const nextPageAPIQueryObj = Object.assign({}, query, {
+		offset: 0,
+		limit: nextPageLimit,
+	});
+	const nextPageAPIQueryObjForBot = Object.assign({}, query, {
+		offset: nextPageLimit - NEXT_NEW_PRODUCTS_PAGINATION,
+		limit: nextPageLimit,
+	});
+	const nextPageAPIQuery = getStringifiedQueryFromObject(nextPageAPIQueryObj);
+	const nextPageAPIQueryForBot = getStringifiedQueryFromObject(
+		nextPageAPIQueryObjForBot,
+	);
+	const nextPageUrlForBot = `${href}?${nextPageAPIQueryForBot}`;
+	const onShowMoreClick = e => {
+		e.preventDefault();
+		setPageSortingParams(nextPageAPIQuery);
+		!isCollectionGrid
+			? showMoreClickCallback({
+					cityCode,
+					queryParams: nextPageAPIQuery,
+					limit: nextPageLimit,
+					nextPageUrl: null,
+					categoryId,
+			  })
+			: showMoreClickCallback({
+					id: collectionId,
+					lang,
+					params: nextPageAPIQuery,
+			  });
+		trackEvent({
+			eventName: 'Pagination Clicked',
+			Type: 'Show More',
+			'Next Items Count':
+				nextPageLimit > totalItems
+					? totalItems - limit
+					: NEXT_NEW_PRODUCTS_PAGINATION,
+		});
+		// Remove this after final testing
+		replacePageQuery(nextPageAPIQueryObj, false);
+	};
+	const productListWrapperClass = classNames({
+		'product-list-wrapper': true,
+		'mobile-list-wrapper': isMobile,
+	});
+	const productGridWrapperClass = classNames({
+		'product-grid-wrapper': true,
+		'mobile-grid-wrapper': isMobile,
+	});
+	const loadingButtonClass = classNames({
+		'margin-adjust': isFilterPage,
+		'loading-state': isLoading && !isMobile,
+		'loader-button-container': true,
+		'is-mobile-loading-button': isMobile,
+		'collection-grid-show-more': isMobile && isCollectionGrid,
+	});
+	return (
+		<div className={productListWrapperClass}>
+			<div className={productGridWrapperClass}>{getProductCards()}</div>
+			{showMoreItem ? null : (
+				<div className='display-flex'>
+					{(nextOffset !== null && nextOffset > 0) || isLoading ? (
+						<LoadingButton
+							text={strings.SHOW_MORE}
+							isLoading={isLoading}
+							nextPageUrl={nextPageUrlForBot}
+							onClick={onShowMoreClick}
+							classNames={loadingButtonClass}
+							isMobile={isMobile}
+						/>
+					) : null}
 				</div>
-				{showMoreItem ? null : (
-					<div className='display-flex'>
-						{prevOffset !== null && prevOffset >= 0 ? (
-							<Link
-								as={`${href}?${prevPageQueryPath}`}
-								href={`${href}?${prevPageQueryPath}`}
-							>
-								<a className='block'>
-									<div className='show-more'>
-										<span>{strings.PREVIOUS}</span>
-									</div>
-								</a>
-							</Link>
-						) : null}
-						{nextOffset !== null && nextOffset > 0 ? (
-							<Link
-								as={`${href}?${nextPageQueryPath}`}
-								href={`${href}?${nextPageQueryPath}`}
-							>
-								<a className='block'>
-									<div className='show-more'>
-										<span>{strings.NEXT}</span>
-									</div>
-								</a>
-							</Link>
-						) : null}
-					</div>
-				)}
-			</div>
-		);
-	}
-}
+			)}
+		</div>
+	);
+};
 
 export default ProductCardGrid;

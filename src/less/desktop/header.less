@@ -37,7 +37,7 @@
 			height: 4.8em;
 			flex: 1;
 			align-items: center;
-			margin-bottom: 2.8em;
+			margin-bottom: 2.4em;
 
 			.logo-wrapper {
 				margin-right: 1.6em;
@@ -87,7 +87,7 @@
 		.header-second-row {
 			display: flex;
 			justify-content: space-between;
-			height: 2.8em;
+			height: 3.2em;
 			.-transition(all, 0.3s, linear);
 			animation: overflow 300ms 1;
 
@@ -191,14 +191,6 @@
 				&:hover {
 					color: @pink;
 				}
-
-				span {
-					font-size: 1.6em;
-					color: @gray-66;
-					line-height: 1em;
-					font-weight: normal;
-					font-family: @font-family;
-
 					&:hover {
 						color: @pink;
 					}
@@ -206,7 +198,6 @@
 			}
 		}
 	}
-}
 
 .shrink-header {
 	.header-first-row {
@@ -222,40 +213,4 @@
 
 .no-padding-left {
 	padding-left: 0;
-}
-
-.minimal-header-second-row {
-	width: 60%;
-	position: initial;
-	display: flex;
-	box-shadow: none;
-
-	.header {
-		width: 100%;
-		max-width: none;
-		min-width: auto;
-		margin: 0;
-		padding: 0;
-		background: transparent;
-
-		.header-second-row {
-			margin-top: 0;
-			justify-content: flex-end;
-			align-items: center;
-
-			.right {
-				align-items: center;
-			}
-
-			.header-login-box-wrapper {
-				margin-left: 2.4em;
-
-				.login-text {
-					span {
-						margin-left: 0;
-					}
-				}
-			}
-		}
-	}
 }

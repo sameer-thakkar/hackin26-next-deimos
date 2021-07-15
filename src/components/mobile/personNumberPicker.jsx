@@ -6,17 +6,17 @@ import { DownArrowSvg } from 'Assets/svg/product';
 
 class PersonNumberPicker extends PersonNumberPickerBase {
 	static propTypes = {
-		personType: PropTypes.string.isRequired,
-		displayName: PropTypes.string.isRequired,
-		profileText: PropTypes.string.isRequired,
-		selectedNumber: PropTypes.number.isRequired,
-		minNumber: PropTypes.number.isRequired,
-		maxNumber: PropTypes.number.isRequired,
-		priceNum: PropTypes.number.isRequired,
-		currency: PropTypes.object.isRequired,
-		price: PropTypes.string.isRequired,
+		personType: PropTypes.string,
+		displayName: PropTypes.string,
+		profileText: PropTypes.string,
+		selectedNumber: PropTypes.number,
+		minNumber: PropTypes.number,
+		maxNumber: PropTypes.number,
+		priceNum: PropTypes.number,
+		currency: PropTypes.object,
+		price: PropTypes.string,
 		cutPrice: PropTypes.number,
-		onSelectionChange: PropTypes.func.isRequired,
+		onSelectionChange: PropTypes.func,
 	};
 
 	getSelectionOptions = () => {

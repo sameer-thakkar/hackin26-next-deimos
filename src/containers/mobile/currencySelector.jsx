@@ -1,29 +1,36 @@
+/* Node Dependencies */
 import React from 'react';
 import Cookies from 'nookies';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { fromJS, Map } from 'immutable';
 import withCookies from 'HOC/withCookies';
+
+/* Components */
+import { notify } from 'Components/common/notify';
+import SelectorModal from 'Components/mobile/selectorModal';
+import SelectionListItem from 'Models/selectionListItem';
+
+/* Utilities */
 import { changeCurrency } from 'Actions/currency';
-import { COOKIE, CURRENCY_CODES } from 'Constants/constants';
 import {
 	getCurrenciesMap,
 	getCurrentCurrency,
 	getGeolocationCurrency,
 } from 'Utils/stateUtils';
-import SelectorModal from 'Components/mobile/selectorModal';
-import SelectionListItem from 'Models/selectionListItem';
 import { filterPredicateFactory } from 'Utils/gen';
-import { notify } from 'Components/common/notify';
+
+/* Constants */
 import { strings } from 'Constants/strings';
+import { COOKIE, CURRENCY_CODES } from 'Constants/constants';
 
 class CurrencySelectorElements extends React.Component {
 	static propTypes = {
 		currenciesMap: PropTypes.object,
-		onCurrencySelected: PropTypes.func.isRequired,
+		onCurrencySelected: PropTypes.func,
 		deactivateModal: PropTypes.func,
 		currencyCode: PropTypes.string,
-		cookies: PropTypes.object.isRequired,
+		cookies: PropTypes.object,
 	};
 
 	getSelectionList = () => {

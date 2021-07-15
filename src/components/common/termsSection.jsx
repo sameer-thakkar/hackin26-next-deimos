@@ -9,7 +9,7 @@ import { connect } from 'react-redux';
 import Conditional from './conditional';
 import { showCreditsTermsAndCondition } from 'Utils/checkoutScreenUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { TYPE_LABELS } from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
 const StyledTermsSection = styled.div`
@@ -63,8 +63,8 @@ const TermsSection = ({
 );
 
 TermsSection.propTypes = {
-	termsOfUsageLink: PropTypes.string.isRequired,
-	privacyPolicyLink: PropTypes.string.isRequired,
+	termsOfUsageLink: PropTypes.string,
+	privacyPolicyLink: PropTypes.string,
 	productTags: PropTypes.array,
 	isGiftCreditProduct: PropTypes.bool,
 	isSelfCreditProduct: PropTypes.bool,

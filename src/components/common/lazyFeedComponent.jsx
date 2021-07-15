@@ -19,7 +19,7 @@ LazyFeedComponent.defaultProps = {
 
 LazyFeedComponent.propTypes = {
 	visible: PropTypes.bool,
-	children: PropTypes.node.isRequired,
+	children: PropTypes.node,
 };
 
 const LazyFeedElement = wrapWithOnVisible(LazyFeedComponent, {

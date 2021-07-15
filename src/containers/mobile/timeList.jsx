@@ -31,10 +31,10 @@ import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
 
 class VerticalTimeList extends React.Component {
 	static propTypes = {
-		id: PropTypes.string.isRequired,
-		pricing: PropTypes.object.isRequired,
-		booking: PropTypes.object.isRequired,
-		onTimeChange: PropTypes.func.isRequired,
+		id: PropTypes.string,
+		pricing: PropTypes.object,
+		booking: PropTypes.object,
+		onTimeChange: PropTypes.func,
 		tour: PropTypes.object,
 		showFrom: PropTypes.object,
 		isSeatmapFlow: PropTypes.bool,

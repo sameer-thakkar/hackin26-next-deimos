@@ -60,19 +60,19 @@ const UserForm = props => {
 };
 
 UserForm.propTypes = {
-	handleBlur: PropTypes.func.isRequired,
-	handleSubmit: PropTypes.func.isRequired,
-	error: PropTypes.object.isRequired,
-	bookingIdExists: PropTypes.bool.isRequired,
-	handleHelperLineClick: PropTypes.func.isRequired,
-	userValidated: PropTypes.bool.isRequired,
-	handleRadioClick: PropTypes.func.isRequired,
-	selectedFlow: PropTypes.string.isRequired,
-	submitButtonText: PropTypes.string.isRequired,
-	helperLineText: PropTypes.string.isRequired,
-	email: PropTypes.string.isRequired,
-	bookingId: PropTypes.string.isRequired,
-	handleInputChange: PropTypes.func.isRequired,
+	handleBlur: PropTypes.func,
+	handleSubmit: PropTypes.func,
+	error: PropTypes.object,
+	bookingIdExists: PropTypes.bool,
+	handleHelperLineClick: PropTypes.func,
+	userValidated: PropTypes.bool,
+	handleRadioClick: PropTypes.func,
+	selectedFlow: PropTypes.string,
+	submitButtonText: PropTypes.string,
+	helperLineText: PropTypes.string,
+	email: PropTypes.string,
+	bookingId: PropTypes.string,
+	handleInputChange: PropTypes.func,
 };
 
 const Form = props => {
@@ -101,9 +101,9 @@ const Form = props => {
 };
 
 Form.propTypes = {
-	errorMessage: PropTypes.string.isRequired,
-	userNeedsHelp: PropTypes.bool.isRequired,
-	handleHappyToHelpClick: PropTypes.func.isRequired,
+	errorMessage: PropTypes.string,
+	userNeedsHelp: PropTypes.bool,
+	handleHappyToHelpClick: PropTypes.func,
 };
 
 export default Form;

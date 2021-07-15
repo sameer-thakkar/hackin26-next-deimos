@@ -67,11 +67,11 @@ const GridWrapper = styled.div`
 
 class ProductCardGrid extends React.PureComponent {
 	static propTypes = {
-		productIds: PropTypes.instanceOf(List).isRequired,
+		productIds: PropTypes.instanceOf(List),
 		showMoreText: PropTypes.string,
 		showMoreLink: PropTypes.string,
 		className: PropTypes.string,
-		showCityName: PropTypes.bool.isRequired,
+		showCityName: PropTypes.bool,
 		horizontal: PropTypes.bool,
 		showMoreLinkHref: PropTypes.string,
 		amp: PropTypes.bool,

@@ -56,7 +56,7 @@ class YouTubeVideo extends React.PureComponent {
 }
 
 YouTubeVideo.propTypes = {
-	videoId: PropTypes.string.isRequired,
+	videoId: PropTypes.string,
 	loop: PropTypes.oneOf([0, 1]),
 	onReady: PropTypes.func,
 	onPlay: PropTypes.func,

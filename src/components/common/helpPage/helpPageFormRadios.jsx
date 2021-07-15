@@ -120,6 +120,6 @@ export default class FormRadios extends React.PureComponent {
 }
 
 FormRadios.propTypes = {
-	handleRadioClick: PropTypes.func.isRequired,
-	checkedRadio: PropTypes.string.isRequired,
+	handleRadioClick: PropTypes.func,
+	checkedRadio: PropTypes.string,
 };

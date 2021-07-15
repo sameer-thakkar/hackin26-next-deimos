@@ -7,8 +7,8 @@ import { DEVICE_TYPE } from 'Constants/constants';
 
 class TopReviews extends React.Component {
 	static propTypes = {
-		userReviews: PropTypes.object.isRequired,
-		productName: PropTypes.string.isRequired,
+		userReviews: PropTypes.object,
+		productName: PropTypes.string,
 		numberOfReviews: PropTypes.number,
 	};
 

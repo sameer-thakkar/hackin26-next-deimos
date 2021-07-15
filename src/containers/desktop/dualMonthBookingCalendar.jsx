@@ -1,9 +1,9 @@
 import React from 'react';
-import { withRouter } from 'next/router';
+import styled from 'styled-components';
+import Router, { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import { OrderedMap } from 'immutable';
 import moment from 'moment';
-import styled from 'styled-components';
 import {
 	getBooking,
 	getCurrentPage,
@@ -25,6 +25,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import ValidityStrip from 'Components/common/validityStrip';
 import { PAGE_TYPE } from 'Constants/constants';
 import { LeftArrowSvg } from 'Assets/svg/productPage';
+import classNames from 'classnames';
 
 const Calendar = styled.div`
 	display: grid;
@@ -136,7 +137,10 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		onDateSelected({ id, date: dateString }, changeQuery);
 		// set the first available date on date change
 		onTimeSelected(
-			{ id, time: this.getFirstAvailableTimeKey(timeInventoryMap) },
+			{
+				id,
+				time: this.getFirstAvailableTimeKey(timeInventoryMap),
+			},
 			changeQuery,
 		);
 		onClose();
@@ -315,9 +319,8 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		}
 	};
 
-	getValidityStrip = () => {
-		const { product, currentPage } = this.props;
-		const { validity } = product;
+	getValidityStrip = validity => {
+		const { currentPage } = this.props;
 		if (validity && currentPage !== PAGE_TYPE.BOOKING)
 			return <ValidityStrip validity={validity} />;
 	};
@@ -328,15 +331,16 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		if (!this.monthDateMap) {
 			return this.getCalendarLoaderView();
 		}
+		const bookingCalendarClass = classNames({
+			'booking-calendar-container-dual-month': true,
+			'single-month': this.monthDateMap.size === 1,
+		});
 		const {
 			product: { validity },
 		} = this.props;
-
 		return (
 			<div
-				className={`booking-calendar-container-dual-month ${
-					this.monthDateMap.size === 1 ? 'single-month' : ''
-				}`}
+				className={bookingCalendarClass}
 				onClick={e => this.onOutsideClick(e)}
 			>
 				<Calendar>
@@ -359,7 +363,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 							{this.getCalendarHTML(true)}
 						</div>
 					</CalendarContainer>
-					{this.getValidityStrip()}
+					{this.getValidityStrip(validity)}
 				</Calendar>
 			</div>
 		);
@@ -369,12 +373,12 @@ class BookingCalendarPopup extends DatePickerBigBase {
 const mapStateToProps = (state, ownProps) => {
 	const { id } = ownProps;
 	return {
+		product: getProduct(state, id) || {},
 		pricing: getPricing(state, id),
 		booking: getBooking(state, id),
 		inventoryMap: getPricing(state, id) ? getInventoryMap(state, id) : null,
 		selectedDate: getSelectedDate(state, id),
 		currentPage: getCurrentPage(state),
-		product: getProduct(state, id),
 	};
 };
 

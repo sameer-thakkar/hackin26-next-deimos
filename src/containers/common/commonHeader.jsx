@@ -1,7 +1,15 @@
+/* Node Dependencies */
 import React from 'react';
 import { withRouter } from 'next/router';
-import DesktopHeader from '../desktop/header';
-import StickyHeaderFooter from '../mobile/stickyHeaderFooter';
+import dynamic from 'next/dynamic';
+
+/* Components/Containers */
+const DesktopHeader = dynamic(() => import('Containers/desktop/header'));
+const StickyHeaderFooter = dynamic(() =>
+	import('Containers/mobile/stickyHeaderFooter'),
+);
+
+/* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	doesCurrentRouteIncludeString,

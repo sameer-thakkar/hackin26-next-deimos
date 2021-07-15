@@ -14,10 +14,10 @@ import { CallSvg, ChatSvg, MailSvg } from 'Assets/svg/product';
 
 class ConciergeOnRequestElements extends React.Component {
 	static propTypes = {
-		currentCity: PropTypes.object.isRequired,
-		product: PropTypes.object.isRequired,
-		pricing: PropTypes.object.isRequired,
-		booking: PropTypes.object.isRequired,
+		currentCity: PropTypes.object,
+		product: PropTypes.object,
+		pricing: PropTypes.object,
+		booking: PropTypes.object,
 	};
 
 	componentDidMount() {}

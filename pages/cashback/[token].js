@@ -13,11 +13,9 @@ import { getCurrentUrl } from 'Utils/urlUtils';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchUserDetails } from 'Thunks/user';
 import { fetchCities } from 'Thunks/city';
-import { fetchSuperCategoriesAll } from 'Thunks/category';
 import { fetchReferralInformation } from 'Thunks/referral';
 import { injectReducers } from 'Store/injectReducers';
 import { referralStore } from 'Reducers/referral';
-import { categoryStore } from 'Reducers/category';
 import { productStore } from 'Reducers/product';
 import { productList } from 'Reducers/productList';
 
@@ -45,7 +43,6 @@ ReferralElements.getInitialProps = async ctx => {
 	await store.dispatch(fetchReferralInformation({ req, token }));
 	await store.dispatch(fetchCities());
 	await store.dispatch(fetchUserDetails({ req, cookies: fromJS(cookies) }));
-	await store.dispatch(fetchSuperCategoriesAll({ lang }));
 	await store.dispatch(
 		fetchProductList({
 			cityCode: 'DUBAI',
@@ -85,7 +82,6 @@ ReferralElements.getInitialProps = async ctx => {
 
 const reducers = {
 	referralStore,
-	categoryStore,
 	productStore,
 	productList,
 };

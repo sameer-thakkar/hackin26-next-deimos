@@ -2,12 +2,16 @@
 import React from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
+import { getFontDetailsByLabel } from '@headout/aer';
+
 /* Constants */
 import { strings } from 'Constants/strings';
-/* Fonts/Colors */
-import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
 
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+
+/* Assets */
 import { GreenShieldSvg } from 'Assets/svg/feedPage';
 
 const StyledSafeFlag = styled.div`
@@ -46,7 +50,7 @@ const StyledSafeFlag = styled.div`
 				: isProductPage
 				? '1.2em'
 				: '1.1em'};
-		transform: translateX(-50%) scale(2.545);
+		transform: translateX(-50%) scale(2.636363636);
 	}
 
 	@media (max-width: 768px) {
@@ -56,10 +60,10 @@ const StyledSafeFlag = styled.div`
 `;
 
 const Label = styled.div`
-	font-family: inherit;
-	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-	font-size: 1.2rem;
-	color: ${colors.BEACH};
+	${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_HEAVY)};
+	font-size: ${({ isProductPage, isMobile }) =>
+		isMobile ? '1.2em' : isProductPage ? '1.4em' : '1.2em'};
+	color: ${colors.GREY['44']};
 	margin-left: 0.7rem;
 	transform: translateY(-0.05rem);
 `;

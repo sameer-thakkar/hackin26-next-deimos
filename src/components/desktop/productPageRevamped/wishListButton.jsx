@@ -74,12 +74,12 @@ class WishListButtonElements extends React.PureComponent {
 }
 
 WishListButtonElements.propTypes = {
-	productId: PropTypes.number.isRequired,
-	productName: PropTypes.string.isRequired,
-	isWishlisted: PropTypes.bool.isRequired,
+	productId: PropTypes.number,
+	productName: PropTypes.string,
+	isWishlisted: PropTypes.bool,
 	strokeColor: PropTypes.string,
-	showSaveText: PropTypes.bool.isRequired,
-	onRequestWishlist: PropTypes.func.isRequired,
+	showSaveText: PropTypes.bool,
+	onRequestWishlist: PropTypes.func,
 };
 
 const mapStateToProps = (state, ownProps) => {
@@ -123,7 +123,7 @@ const WishlistButton = connect(
 )(WishListButtonElements);
 
 WishlistButton.propTypes = {
-	productId: PropTypes.number.isRequired,
+	productId: PropTypes.number,
 };
 
 export default WishlistButton;

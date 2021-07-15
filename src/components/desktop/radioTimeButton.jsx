@@ -4,11 +4,11 @@ import { getHumanReadableTime } from 'Utils/dateUtils';
 
 class RadioTimeButton extends React.PureComponent {
 	static propTypes = {
-		timeSlot: PropTypes.string.isRequired,
+		timeSlot: PropTypes.string,
 		isSeatMap: PropTypes.bool,
-		isActive: PropTypes.bool.isRequired,
-		timeSlotKey: PropTypes.string.isRequired,
-		onTimeSlotClick: PropTypes.func.isRequired,
+		isActive: PropTypes.bool,
+		timeSlotKey: PropTypes.string,
+		onTimeSlotClick: PropTypes.func,
 	};
 
 	onClick = () => {

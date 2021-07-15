@@ -2,11 +2,25 @@ import React from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import fonts from 'Static/typography/fonts';
-import colors from 'Static/typography/colors';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Components/Containers */
 import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
+
+/* Utilities */
 import { getApiString } from 'Utils/urlUtils';
 import { getPageDataFromLocation } from 'Utils/appUtils';
+
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+
+const StyledSpan = styled.span`
+	&.text-element{
+		color: ${colors.GREY['66']};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+	}
+`;
 
 export const UIList = styled.ul`
 	display: flex;
@@ -19,13 +33,6 @@ export const UIList = styled.ul`
 export const ListItem = styled.li`
 	&:hover {
 		background: ${colors.GREY['F8']};
-	}
-	span.text-element{
-		font-size: 14px;!important;
-		font-family: ${fonts.AVENIR};
-		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
-		color: ${colors.GREY['44']};
-		line-height: 1.1428571429em !important;
 	}
 	padding: 1.0666666667em;
 `;
@@ -47,7 +54,7 @@ class LanguageSelectorElements extends React.PureComponent {
 			return (
 				<ListItem key={code}>
 					<a href={url} className='block core-language-link'>
-						<span className='text-element'>{displayName}</span>
+						<StyledSpan className='text-element'>{displayName}</StyledSpan>
 					</a>
 				</ListItem>
 			);

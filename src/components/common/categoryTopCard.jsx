@@ -7,12 +7,12 @@ class CategoryTopCard extends React.Component {
 	 */
 
 	static propTypes = {
-		heading: PropTypes.string.isRequired,
-		imageURL: PropTypes.string.isRequired,
+		heading: PropTypes.string,
+		imageURL: PropTypes.string,
 		className: PropTypes.string,
 		cityName: PropTypes.string,
-		imageWidth: PropTypes.number.isRequired,
-		imageHeight: PropTypes.number.isRequired,
+		imageWidth: PropTypes.number,
+		imageHeight: PropTypes.number,
 	};
 
 	getCategoryTopCard = () => (

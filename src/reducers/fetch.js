@@ -1,6 +1,5 @@
 import { Map } from 'immutable';
 import { ActionTypes } from 'Actions/actions';
-import { categoryActions } from 'Actions/category';
 import { reviewActions } from 'Actions/review';
 import { wishlistActions } from 'Actions/wishlist';
 
@@ -10,15 +9,19 @@ export const fetchStore = (state = new Map({}), action) => {
 		case ActionTypes.RECEIVE_PRODUCT:
 		case reviewActions.RECEIVE_REVIEWS_BY_TGID:
 		case reviewActions.RECEIVE_REVIEWS_BY_CATEGORY_ID:
-		case categoryActions.RECEIVE_CATEGORIES:
 		case ActionTypes.RECEIVE_PRODUCT_LIST:
 		case ActionTypes.RECEIVE_CURRENCIES:
 		case ActionTypes.RECEIVE_PRODUCTS:
 		case ActionTypes.RECEIVE_CITIES:
+		case ActionTypes.RECEIVE_NEARBY_CITIES_FROM_LAT_LONG:
 		case wishlistActions.RECEIVE_USER_WISHLISTS:
 		case ActionTypes.RECEIVE_BANNERS:
 		case ActionTypes.RECEIVE_USER_GEO_LOCATION:
 		case ActionTypes.RECEIVE_LANGUAGES:
+		case ActionTypes.RECEIVE_COLLECTIONS_DATA_BY_CITY_CODE:
+		case ActionTypes.RECEIVE_CATEGORY_FEED:
+		case ActionTypes.RECEIVE_CATEGORIES_AND_SUBCATEGORIES:
+		case ActionTypes.RECEIVE_COLLECTIONS_CARD_DATA_BY_ID:
 			return fetched(action.url);
 		default:
 			return state;
@@ -36,6 +39,7 @@ export const fetchingStatus = (state = new Map({ isFetching: 0 }), action) => {
 		case ActionTypes.REQUEST_USER_GEO_LOCATION:
 		case ActionTypes.REQUEST_CURRENCIES:
 		case ActionTypes.REQUEST_PRODUCTS:
+		case ActionTypes.REQUEST_NEARBY_CITIES_FROM_LAT_LONG:
 		case wishlistActions.REQUEST_USER_WISHLISTS:
 		case ActionTypes.INCREMENT_API_COUNT:
 		case ActionTypes.REQUEST_LANGUAGES: {
@@ -46,6 +50,7 @@ export const fetchingStatus = (state = new Map({ isFetching: 0 }), action) => {
 		case reviewActions.RECEIVE_REVIEWS_BY_CATEGORY_ID:
 		case ActionTypes.RECEIVE_PRODUCT_LIST:
 		case ActionTypes.RECEIVE_CITIES:
+		case ActionTypes.RECEIVE_NEARBY_CITIES_FROM_LAT_LONG:
 		case ActionTypes.RECEIVE_USER_GEO_LOCATION:
 		case ActionTypes.RECEIVE_CURRENCIES:
 		case ActionTypes.RECEIVE_PRODUCTS:

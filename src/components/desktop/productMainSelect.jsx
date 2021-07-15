@@ -23,7 +23,7 @@ import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 class ProductMainSelect extends ProductMainSelectBase {
 	static propTypes = {
-		cookies: PropTypes.object.isRequired,
+		cookies: PropTypes.object,
 	};
 
 	svg = require('Static/svg/booking-page.svg');

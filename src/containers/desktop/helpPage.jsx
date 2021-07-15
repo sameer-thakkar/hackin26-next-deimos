@@ -9,21 +9,21 @@ import closeSvg from 'Static/svg/desktop/close.svg';
 
 class HelpPageDesktop extends React.Component {
 	static propTypes = {
-		error: PropTypes.object.isRequired,
-		submitButtonText: PropTypes.string.isRequired,
-		helperLineText: PropTypes.string.isRequired,
-		handleBlur: PropTypes.func.isRequired,
-		handleSubmit: PropTypes.func.isRequired,
-		bookingIdExists: PropTypes.bool.isRequired,
-		bookingId: PropTypes.string.isRequired,
-		handleRadioClick: PropTypes.func.isRequired,
-		handleHelperLineClick: PropTypes.func.isRequired,
-		userValidated: PropTypes.bool.isRequired,
-		selectedFlow: PropTypes.string.isRequired,
-		errorMessage: PropTypes.string.isRequired,
-		email: PropTypes.string.isRequired,
-		handleInputChange: PropTypes.func.isRequired,
-		children: PropTypes.node.isRequired,
+		error: PropTypes.object,
+		submitButtonText: PropTypes.string,
+		helperLineText: PropTypes.string,
+		handleBlur: PropTypes.func,
+		handleSubmit: PropTypes.func,
+		bookingIdExists: PropTypes.bool,
+		bookingId: PropTypes.string,
+		handleRadioClick: PropTypes.func,
+		handleHelperLineClick: PropTypes.func,
+		userValidated: PropTypes.bool,
+		selectedFlow: PropTypes.string,
+		errorMessage: PropTypes.string,
+		email: PropTypes.string,
+		handleInputChange: PropTypes.func,
+		children: PropTypes.node,
 	};
 	constructor(props) {
 		super(props);

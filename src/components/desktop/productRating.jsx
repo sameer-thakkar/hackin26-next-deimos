@@ -40,9 +40,9 @@ class ProductRating extends React.PureComponent {
 }
 
 ProductRating.propTypes = {
-	avgRating: PropTypes.number.isRequired,
-	numRatings: PropTypes.number.isRequired,
-	reviewsCount: PropTypes.number.isRequired,
+	avgRating: PropTypes.number,
+	numRatings: PropTypes.number,
+	reviewsCount: PropTypes.number,
 };
 
 export default ProductRating;

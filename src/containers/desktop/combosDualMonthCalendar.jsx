@@ -35,7 +35,8 @@ import colors from 'Static/typography/colors';
 import PlatformUtils from 'Utils/platformUtils';
 import Conditional from 'Components/common/conditional';
 import { strings } from 'Constants/strings';
-import { INVENTORY_STATUS, TYPE_LABELS } from 'Constants/constants';
+import { INVENTORY_STATUS } from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const CalendarWrapper = styled.div`
 	display: flex;

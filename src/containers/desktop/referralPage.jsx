@@ -102,14 +102,6 @@ class ReferralElements extends ReferralPageBase {
 					</div>
 					<hr className='core-section-divider' />
 				</div>
-				<div className='core-column-container'>
-					<FeedSectionHeader
-						title={strings.REFERRAL_PAGE.CITY_CARDS_SECTION.TITLE}
-					>
-						<ViewAllLink to='/' href={'/'} />
-					</FeedSectionHeader>
-					<CityCircleListSection cities={this.getCitiesAsArray()} />
-				</div>
 			</div>
 		);
 	}

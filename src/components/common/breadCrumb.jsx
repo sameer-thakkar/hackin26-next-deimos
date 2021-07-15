@@ -1,42 +1,82 @@
+/* Node Dependencies */
 import React from 'react';
-import PropTypes from 'prop-types';
+import Link from 'next/link';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Components */
+import Conditional from 'Components/common/conditional';
+
+/* Utilities */
 import { clone } from 'Utils/gen';
+import { ChevronRight } from 'Assets/svg/productCard';
 
-class BreadCrumb extends React.PureComponent {
-	static propTypes = {
-		linkTexts: PropTypes.array.isRequired,
-		linkUrls: PropTypes.array.isRequired,
-	};
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
 
-	getRightArrowSvg = () => (
-		<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 451.8 451.8'>
-			<path
-				d='M345.4 248.3L151.2 442.6c-12.4 12.4-32.4 12.4-44.7 0 -12.4-12.4-12.4-32.4 0-44.7L278.3 225.9 106.4 54c-12.4-12.4-12.4-32.4 0-44.7 12.4-12.4 32.4-12.4 44.8 0l194.3 194.3c6.2 6.2 9.3 14.3 9.3 22.4C354.7 234 351.6 242.1 345.4 248.3z'
-				fill='#b5b5b5'
-			/>
-		</svg>
-	);
-
-	componentName = 'bread-crumb';
-
-	render() {
-		const { linkTexts, linkUrls } = this.props;
-		const size = Math.min(linkTexts.length, linkUrls.length);
-		const linkTextsCopy = clone(linkTexts);
-		const links = linkTextsCopy.splice(0, size).map((text, index) => {
-			const link = linkUrls[index];
-			return (
-				<span className='link-wrapper' key={index}>
-					<a href={link} className='block'>
-						{text}
-					</a>
-					{index < size - 1 ? this.getRightArrowSvg() : null}
-				</span>
-			);
-		});
-
-		return <div className='bread-crumb-wrapper notranslate'>{links}</div>;
+const BreadCrumbWrapper = styled.div`
+	&.bread-crumb-wrapper {
+		display: flex;
+		.breadcrumb {
+			font-size: 10px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			.breadcrumb-text {
+				color: ${colors.GREY['88']};
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+				cursor: pointer;
+			}
+			.fade-text {
+				color: ${colors.GREY['44']};
+				cursor: default;
+			}
+			svg.breadcrumb-icon {
+				width: 0.6em;
+				height: 0.6em;
+				margin: 0.3em 0.8em 0 0.8em;
+			}
+		}
 	}
-}
+`;
+
+const BreadCrumb = props => {
+	const { linkTexts, linkUrls, linkHrefs, lastUrlClickable = false } = props;
+	const size = Math.min(linkTexts.length, linkUrls.length);
+	const linkTextsCopy = clone(linkTexts);
+	const links = linkTextsCopy.splice(0, size).map((text, index) => {
+		const linkHref = linkHrefs ? linkHrefs[index] : linkUrls[index];
+		const linkAsPath = linkUrls[index];
+		return (
+			<span className='link-wrapper breadcrumb' key={index}>
+				<Conditional if={index === size - 1 && !lastUrlClickable}>
+					<span className={'block breadcrumb-text fade-text'}>
+						{text}
+					</span>
+				</Conditional>
+				<Conditional if={index === size - 1 && lastUrlClickable}>
+					<Link href={linkHref} as={linkAsPath} passHref>
+						<a className={`block breadcrumb-text`}>{text}</a>
+					</Link>
+				</Conditional>
+				<Conditional if={index !== size - 1}>
+					<Link href={linkHref} as={linkAsPath} passHref>
+						<a className={`block breadcrumb-text`}>{text}</a>
+					</Link>
+				</Conditional>
+				{index < size - 1 ? (
+					<ChevronRight className={'breadcrumb-icon'} />
+				) : null}
+			</span>
+		);
+	});
+
+	return (
+		<BreadCrumbWrapper className='bread-crumb-wrapper notranslate'>
+			{links}
+		</BreadCrumbWrapper>
+	);
+};
 
 export default BreadCrumb;

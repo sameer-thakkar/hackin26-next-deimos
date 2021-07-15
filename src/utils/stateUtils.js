@@ -59,7 +59,7 @@ export const getCurrentCity = state => {
 };
 
 export const getCitiesMap = state => {
-	return state.get('city').get('citiesMap');
+	return state.getIn(['city', 'citiesMap']);
 };
 
 export const getDiscoverableCityCodes = state => {
@@ -273,71 +273,17 @@ export const getErrorInfo = state =>
 export const getAPIServerError = state =>
 	state.getIn(['serverStatus', 'APIStatus']);
 
-export const getAllCategoryIds = state => {
-	const categoriesByCity = state.getIn(['categoryStore', 'byId']);
-	return categoriesByCity
-		.valueSeq()
-		.sortBy(
-			x => x.get('name'),
-			(x, y) => x.localeCompare(y),
-		)
-		.reduce((acc, x) => acc.push(x.get('id')), new List());
+export const getAllCollectionIds = state => {
+	const currentCity = getCurrentCity(state);
+	let currentCityCode = GLOBAL_CITY_CODE;
+	if (currentCity) {
+		currentCityCode = currentCity.get('cityCode');
+	}
+	return getCollectionCardIdsByCityCode(state, currentCityCode);
 };
 
-export const getSuperCategoryIdsByCityCode = (state, cityCode) => {
-	return state.getIn([
-		'categoryStore',
-		'byCityCode',
-		cityCode,
-		'superCategoryIds',
-	]);
-};
-
-export const getCategoryMap = state => {
-	return state.getIn(['categoryStore', 'byId']);
-};
-
-export const getCategory = (state, categoryId) => {
-	return state.getIn(['categoryStore', 'byId', String(categoryId)]);
-};
-
-export const getSafeCategoryIds = state => {
-	return state.getIn(['categoryStore', 'safetyCategories']);
-};
-
-export const getCategoryName = category => {
-	return category.get('displayName');
-};
-
-export const getCategoryID = category => {
-	return category.get('id');
-};
-
-export const getCategoryIdsByCityCode = (state, cityCode) => {
-	return state.getIn(['categoryStore', 'byCityCode', cityCode, 'ids']);
-};
-
-export const getCategoryChildren = (state, categoryId) => {
-	const category = getCategory(state, categoryId);
-	const childrenIds = category ? category.get('childrenIds') : new List();
-	const categoryMap = state.getIn(['categoryStore', 'byId']);
-	return childrenIds
-		.filter(id => categoryMap.has(id))
-		.map(id => getCategory(state, id))
-		.filter(c => Boolean(c));
-};
-
-export const isCategoryFetching = (state, categoryId, depth = 0) => {
-	const statusKey = `${categoryId}:${depth}`;
-	return Boolean(
-		state.getIn(['categoryStore', 'status', 'isFetching', statusKey]),
-	);
-};
-
-export const getMockStore = state => {
-	const mockStore = {};
-	mockStore.getState = () => state;
-	return mockStore;
+export const getCollectionsMap = state => {
+	return state.getIn(['collectionsStore', 'byCardIds']);
 };
 
 // sortType could be 'Trending' or 'Popularity'
@@ -600,6 +546,89 @@ export const getCloseByCityCodes = state => {
 	return state.getIn(['city', 'closeByCityCodes']);
 };
 
+export const getNearByCityCodes = state => {
+	return state.getIn(['city', 'nearByCityCodes']);
+};
+
 export const getSandboxID = state => {
 	return state.getIn(['user', 'hsid'], '');
+};
+
+export const getCollectionById = (state, id) => {
+	return state.getIn(['collectionsStore', 'byId', id]);
+};
+
+export const getCollectionCardIdsByCityCode = (state, cityCode) => {
+	return state.getIn(['collectionsStore', 'byCityCode', cityCode]);
+};
+
+export const getCollectionCardById = (state, id) => {
+	return state.getIn(['collectionsStore', 'byCardIds', String(id)]);
+};
+
+export const getCategoriesInfoById = (
+	state,
+	id,
+	cityCode = GLOBAL_CITY_CODE,
+) => {
+	return state.getIn(['categoriesStore', 'categories', cityCode, String(id)]);
+};
+
+export const getSubCategoriesInfoById = (
+	state,
+	id,
+	cityCode = GLOBAL_CITY_CODE,
+) => {
+	return state.getIn([
+		'categoriesStore',
+		'subCategories',
+		cityCode,
+		String(id),
+	]);
+};
+
+export const getCategoriesInfoByCityCode = (
+	state,
+	cityCode = GLOBAL_CITY_CODE,
+) => {
+	return state.getIn(['categoriesStore', 'byCityCode', cityCode]);
+};
+
+export const getProductListByCityCode = (
+	state,
+	cityCode = GLOBAL_CITY_CODE,
+) => {
+	return state.getIn(['productList', cityCode]);
+};
+
+export const getCategoryIdsByCityCode = (state, cityCode) => {
+	return state.getIn(['categoriesStore', 'byCityCode', cityCode]);
+};
+
+export const getCategoryInfo = (state, categoryId) => {
+	return state.getIn(['categoriesStore', 'categories', `${categoryId}`]);
+};
+
+export const getSubCategoryInfo = (state, subCategoryId) => {
+	return state.getIn([
+		'categoriesStore',
+		'subCategories',
+		`${subCategoryId}`,
+	]);
+};
+
+export const getCategoryProductMap = (state, categoryId) => {
+	return state.getIn(['categoriesStore', 'categoriesMap', `${categoryId}`]);
+};
+
+export const getCityCodeFromCityId = ({ state, cityId }) => {
+	const cityCodes = state.getIn(['city', 'cityCodes']);
+	return cityCodes.find(cityCode => {
+		const { id } = getCity(state, cityCode);
+		return Number(id) === Number(cityId);
+	});
+};
+
+export const getCityIdByCityCode = (state, cityCode) => {
+	return state.getIn(['city', 'citiesMap', cityCode, 'id']);
 };

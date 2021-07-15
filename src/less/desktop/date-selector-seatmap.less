@@ -57,6 +57,7 @@
 .booking-calendar-container-dual-month {
 	display: flex;
 	justify-content: center;
+	flex-direction: column;
 	position: absolute;
 	background: none;
 	z-index: 999;
@@ -67,7 +68,6 @@
 	border-radius: 0.4em;
 	box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.06);
 	min-height: 30em;
-
 	&.single-month {
 		.first-month {
 			padding-right: 4em;
@@ -397,4 +397,8 @@
 	.page-loader {
 		height: 100%;
 	}
+}
+
+.booking-calendar-content{
+	display: flex;
 }

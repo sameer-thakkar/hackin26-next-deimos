@@ -141,8 +141,8 @@ class HeadoutFromHome extends React.Component {
 }
 
 HeadoutFromHome.propTypes = {
-	location: PropTypes.object.isRequired,
-	host: PropTypes.string.isRequired,
+	location: PropTypes.object,
+	host: PropTypes.string,
 };
 
 const mapStateToProps = (state, ownProps) => ({

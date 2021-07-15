@@ -88,7 +88,7 @@ const CashbackMissed = ({ currency, cashback }) => {
 };
 
 CashbackMissed.propTypes = {
-	currency: PropTypes.object.isRequired,
+	currency: PropTypes.object,
 	cashback: PropTypes.string,
 };
 

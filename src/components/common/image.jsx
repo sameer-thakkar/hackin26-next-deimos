@@ -107,7 +107,7 @@ class Image extends React.PureComponent {
 }
 
 Image.propTypes = {
-	url: PropTypes.string.isRequired,
+	url: PropTypes.string,
 	width: PropTypes.number,
 	height: PropTypes.number,
 	render: PropTypes.bool,

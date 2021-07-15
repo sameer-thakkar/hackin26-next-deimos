@@ -30,8 +30,8 @@ const SupportCard = ({ currentCity, cookies }) => {
 };
 
 SupportCard.propTypes = {
-	currentCity: PropTypes.object.isRequired,
-	cookies: PropTypes.object.isRequired,
+	currentCity: PropTypes.object,
+	cookies: PropTypes.object,
 };
 
 export default withCookies(SupportCard);

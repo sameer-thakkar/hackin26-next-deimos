@@ -1,27 +1,60 @@
+/* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
 import moment from 'moment';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Utilities */
 import { range } from 'Utils/gen';
 import { addDay, format } from 'Utils/dateUtils';
-/* Const */
-import LSpan from './localizedTags/localizedSpan';
+
+/* Components */
+import Conditional from 'Components/common/conditional';
+
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+
+const DayText = styled.span`
+	${getFontDetailsByLabel(TYPE_LABELS.TABLE_REGULAR_HEAVY)};
+	color: ${colors.GREY['88']};
+`;
+
+const DateText = styled.span`
+	${getFontDetailsByLabel(TYPE_LABELS.TABLE_MEDIUM_HEAVY)};
+	color: ${colors.GREY['66']};
+`;
+
 
 const getWeekDays = () =>
 	moment.weekdaysMin().map((wd, index) => (
 		<div key={index} className='week-day'>
-			<LSpan>{wd}</LSpan>
+			<DayText className={'week-text'}>{wd}</DayText>
 		</div>
 	));
 
-const getDate = (date, className = '', onDateClick) => (
-	<div
-		key={date.getTime()}
-		className={`month-view-day ${className}`}
-		onClick={() => onDateClick(date)}
-	>
-		<span>{format(date, 'd')}</span>
-	</div>
-);
+const getDate = (date, className = '', onDateClick) => {
+	return (
+		<div
+			key={date.getTime()}
+			className={`month-view-day ${className}`}
+			onClick={() => onDateClick(date)}
+		>
+			<DateText className={'day-text'}>
+				{format(date, 'd')}
+			</DateText>
+			<Conditional
+				if={
+					moment(date).format('MMMM Do YYYY') ===
+					moment().format('MMMM Do YYYY')
+				}
+			>
+				<div className={'today-date'} />
+			</Conditional>
+		</div>
+	);
+};
 
 const getDates = ({ startDate, highlightedDates, onDateClick }) => {
 	const isHighlighted = date =>
@@ -71,15 +104,15 @@ const getDates = ({ startDate, highlightedDates, onDateClick }) => {
 
 const MonthView = props => (
 	<div className='month-view'>
-		{getWeekDays()}
+		<div className={'week-container'}>{getWeekDays()}</div>
 		{getDates(props)}
 	</div>
 );
 
 MonthView.propTypes = {
-	startDate: PropTypes.object.isRequired,
-	onDateClick: PropTypes.func.isRequired,
-	highlightedDates: PropTypes.object.isRequired,
+	startDate: PropTypes.object,
+	onDateClick: PropTypes.func,
+	highlightedDates: PropTypes.object,
 };
 
 export default MonthView;

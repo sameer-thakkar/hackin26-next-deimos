@@ -1,3 +1,4 @@
+@import '../common/colors';
 @keyframes parent-hide {
 	99% {
 		visibility: visible;
@@ -20,6 +21,17 @@
 	&.core-popup-show {
 		visibility: visible;
 		animation: none;
+	}
+
+	.top-notch{
+		width: 3.2em;
+		height: 0.4em;
+		background: @gray-f0;
+		border-radius: 0.4em;
+		position: absolute;
+		top: -8px;
+		left: 50%;
+		transform: translateX(-50%);
 	}
 }
 
@@ -75,6 +87,7 @@
 .core-popup-slide-body {
 	background: white;
 	height: 100%;
+	width: 100%;
 	padding: 0 0 6.5rem;
 	margin-top: 6.5rem;
 	transform: translate3d(0, 100%, 0);

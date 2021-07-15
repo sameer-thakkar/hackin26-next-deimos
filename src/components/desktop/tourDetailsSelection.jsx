@@ -36,12 +36,12 @@ import {
 	FLEXIBLE_START_TIME,
 	NOTIFY_TOAST_TYPES,
 	QUERY_PARAM,
-	TYPE_LABELS,
 } from 'Constants/constants';
 import { formatTime, getDayName } from 'Utils/dateUtils';
 import { trackEvent } from 'Utils/analytics';
 import { notify } from 'Components/common/notify';
 import CustomTourFields from 'Components/desktop/customTourFields';
+import TYPE_LABELS from 'Static/typography/labels';
 import { getPrefixedTourName } from 'Utils/tourUtils';
 
 const TourDetailsWrapper = styled.div`

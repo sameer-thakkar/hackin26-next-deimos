@@ -1,0 +1,101 @@
+/* Node Dependencies */
+import React from 'react';
+import dynamic from 'next/dynamic';
+
+/* Components/Containers */
+import PageLoader from 'Components/common/pageLoader';
+const CityCollectionsPageDesktop = dynamic(() =>
+	import('Containers/desktop/cityCollectionsPage'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+const CityCollectionsPageMobile = dynamic(() =>
+	import('Containers/mobile/cityCollectionsPage'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+import { serverFunctions } from 'Containers/common/cityCollectionsPage';
+
+/* Constants */
+import { strings } from 'Constants/strings';
+
+/* Utilities */
+import PlatformUtils from 'Utils/platformUtils';
+import { getCurrentUrl } from 'Utils/urlUtils';
+import { getSanitizedCityName } from 'Utils/gen';
+import { isNoIndex } from 'Utils/collectionsUtils';
+import { getDiscoverableCityCodes } from 'Utils/stateUtils';
+
+/* Redux Store/Thunks */
+import { changeCity } from 'Actions/city';
+import { injectReducers, withReducers } from 'Store/injectReducers';
+import { fetchCollectionsInfoByCityCode } from 'Thunks/collections';
+import { collectionsStore } from 'Reducers/collections';
+import { categoriesStore } from 'Reducers/categories';
+
+const CityCollectionsPageElements = props => {
+	return PlatformUtils.isDesktop() ? (
+		<CityCollectionsPageDesktop {...props} />
+	) : (
+		<CityCollectionsPageMobile {...props} />
+	);
+};
+
+CityCollectionsPageElements.getInitialProps = async ({
+	store,
+	query,
+	req,
+	localizedStrings,
+}) => {
+	const { city, lang } = query;
+	const {
+		getTitle,
+		getCanonicalUrl,
+		getMetaTags,
+		getMetaDescription,
+	} = serverFunctions;
+	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
+	const currentCityCode = getSanitizedCityName(city);
+	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
+	const isCityDiscoverable = discoverableCityCodes.includes(currentCityCode);
+	injectReducers(store, reducers);
+
+	if (localizedStrings) {
+		strings.setContent({
+			default: localizedStrings,
+		});
+	}
+
+	await Promise.all([
+		store.dispatch(changeCity({ cityCode: currentCityCode })),
+		store.dispatch(
+			fetchCollectionsInfoByCityCode({
+				cityCode: currentCityCode,
+				lang,
+				includeChildCollection: true,
+			}),
+		),
+	]);
+
+	return {
+		cityCode: currentCityCode,
+		helmetFunctions: {
+			title: getTitle({ store }),
+			canonicalUrl: getCanonicalUrl({ params: query, store }),
+			metaDescription: getMetaDescription({ store }),
+			metaTags: getMetaTags({ params: query }),
+			isNoIndex: isNoIndex({ isCityDiscoverable }),
+			currentUrl,
+		},
+	};
+};
+
+const reducers = {
+	collectionsStore,
+	categoriesStore,
+};
+
+const CityCollectionsPage = withReducers(CityCollectionsPageElements, reducers);
+export default CityCollectionsPage;

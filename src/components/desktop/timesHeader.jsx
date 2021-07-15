@@ -6,7 +6,7 @@ import { strings } from 'Constants/strings';
 
 class TimesHeader extends React.Component {
 	static propTypes = {
-		pricing: PropTypes.object.isRequired,
+		pricing: PropTypes.object,
 		clickedTourId: PropTypes.number,
 		onRemoveClickedTour: PropTypes.func,
 	};

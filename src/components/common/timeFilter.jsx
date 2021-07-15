@@ -1,10 +1,15 @@
+/* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Set } from 'immutable';
-import TimeRange from './timeRange';
+
+/* Components */
+import TimeRange from 'Components/common/timeRange';
+
+/* Constants */
 import { strings } from 'Constants/strings';
 
-class TimeFilter extends React.PureComponent {
+class TimeFilter extends React.Component {
 	onTimeRangeClicked = ({ id }) => {
 		const { filterTimes, onChange } = this.props;
 		const newFilterTimes = filterTimes.has(id)
@@ -61,8 +66,8 @@ class TimeFilter extends React.PureComponent {
 }
 
 TimeFilter.propTypes = {
-	filterTimes: PropTypes.instanceOf(Set).isRequired,
-	onChange: PropTypes.func.isRequired,
+	filterTimes: PropTypes.instanceOf(Set),
+	onChange: PropTypes.func,
 };
 
 export default TimeFilter;

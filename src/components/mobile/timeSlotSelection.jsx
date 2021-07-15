@@ -21,9 +21,9 @@ class TimeSlotSelectionElements extends React.Component {
 		product: PropTypes.object,
 		pricing: PropTypes.object,
 		booking: PropTypes.object,
-		location: PropTypes.object.isRequired,
-		onSlotSelected: PropTypes.func.isRequired,
-		onStageChange: PropTypes.func.isRequired,
+		location: PropTypes.object,
+		onSlotSelected: PropTypes.func,
+		onStageChange: PropTypes.func,
 	};
 
 	componentDidMount() {

@@ -1,34 +1,5 @@
 import * as React from 'react';
 
-export const SearchIconMobileSvg = props => {
-	return (
-		<svg viewBox='0 0 17.69 17.69' {...props}>
-			<g transform='translate(-2.3 -2.3)'>
-				<circle
-					id='Ellipse_4'
-					cx={7.097}
-					cy={7.097}
-					r={7.097}
-					className='cls-1'
-					strokeLinecap='round'
-					fill='none'
-					strokeWidth={1}
-					transform='translate(3 3)'
-				/>
-				<path
-					id='Line_12'
-					d='M3.93 3.93L0 0'
-					className='cls-1'
-					strokeLinecap='round'
-					fill='none'
-					strokeWidth={1}
-					transform='translate(15.07 15.07)'
-				/>
-			</g>
-		</svg>
-	);
-};
-
 export const HelpIconMobileSvg = props => {
 	return (
 		<svg
@@ -104,53 +75,31 @@ export const MoreIconSvg = props => {
 	);
 };
 
-export const CollectionsSvg = props => {
-	return (
-		<svg
-			xmlns='http://www.w3.org/2000/svg'
-			viewBox='0 0 17 19.022'
-			{...props}
-		>
-			<g transform='translate(-1148.268 -2608.721)'>
-				<path
-					fill='none'
-					strokeLinejoin='round'
-					d='M1168.759,2610.629v-1.408h14.009v10.662h-1.137'
-					transform='translate(-18)'
-				/>
-				<path
-					fill='none'
-					strokeLinecap='round'
-					strokeLinejoin='round'
-					d='M1180.775,2621.826h0v-10.3h-14.007v15.691s.7.056,3.015,0c5.977-.144,4.745-5.042,10.992-5.39'
-					transform='translate(-18)'
-				/>
-			</g>
-		</svg>
-	);
-};
-
 export const ExploreSvg = props => {
 	return (
-		<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19' {...props}>
-			<g id='compass' transform='translate(-1.5 -1.5)'>
-				<circle
-					id='Ellipse_7'
-					cx={9}
-					cy={9}
-					r={9}
-					fill='none'
-					strokeLinejoin='round'
-					transform='translate(2 2)'
-				/>
-				<path
-					id='Path_817'
-					d='M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z'
-					fill='none'
-					strokeLinejoin='round'
-					transform='translate(-1 -1)'
-				/>
-			</g>
+		<svg
+			width='21'
+			height='20'
+			viewBox='0 0 21 20'
+			fill='none'
+			xmlns='http://www.w3.org/2000/svg'
+			{...props}
+		>
+			<path
+				d='M10.4998 18.3334C15.1022 18.3334 18.8332 14.6024 18.8332 10C18.8332 5.39765 15.1022 1.66669 10.4998 1.66669C5.89746 1.66669 2.1665 5.39765 2.1665 10C2.1665 14.6024 5.89746 18.3334 10.4998 18.3334Z'
+				stroke='#666666'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+				{...props}
+			/>
+			<path
+				d='M14.033 6.46667L12.2663 11.7667L6.96631 13.5333L8.73298 8.23334L14.033 6.46667Z'
+				stroke='#666666'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+				{...props}
+				className={'compass'}
+			/>
 		</svg>
 	);
 };
@@ -178,23 +127,110 @@ export const CitySvg = props => {
 export const AccountSvg = props => {
 	return (
 		<svg
-			viewBox='0 0 18 20'
+			width='21'
+			height='20'
+			viewBox='0 0 21 20'
 			fill='none'
 			xmlns='http://www.w3.org/2000/svg'
 			{...props}
 		>
-			<g>
+			<g clipPath='url(#clip0)'>
 				<path
-					d='M17 19V17C17 15.9391 16.5786 14.9217 15.8284 14.1716C15.0783 13.4214 14.0609 13 13 13H5C3.93913 13 2.92172 13.4214 2.17157 14.1716C1.42143 14.9217 1 15.9391 1 17V19'
+					d='M17.1668 17.5V15.8333C17.1668 14.9493 16.8156 14.1014 16.1905 13.4763C15.5654 12.8512 14.7175 12.5 13.8335 12.5L7.16683 12.5C6.28277 12.5 5.43493 12.8512 4.80981 13.4763C4.18469 14.1014 3.8335 14.9493 3.8335 15.8333L3.8335 17.5'
+					stroke='#666666'
 					strokeLinecap='round'
 					strokeLinejoin='round'
+					{...props}
 				/>
 				<path
-					d='M9 9C11.2091 9 13 7.20914 13 5C13 2.79086 11.2091 1 9 1C6.79086 1 5 2.79086 5 5C5 7.20914 6.79086 9 9 9Z'
+					d='M10.4998 9.16667C12.3408 9.16667 13.8332 7.67428 13.8332 5.83333C13.8332 3.99238 12.3408 2.5 10.4998 2.5C8.65889 2.5 7.1665 3.99238 7.1665 5.83333C7.1665 7.67428 8.65889 9.16667 10.4998 9.16667Z'
+					stroke='#666666'
 					strokeLinecap='round'
 					strokeLinejoin='round'
+					{...props}
 				/>
 			</g>
+			<defs>
+				<clipPath id='clip0'>
+					<rect
+						width='20'
+						height='20'
+						fill='white'
+						transform='translate(0.5)'
+						{...props}
+					/>
+				</clipPath>
+			</defs>
+		</svg>
+	);
+};
+
+export const CollectionsGridSvg = props => {
+	return (
+		<svg
+			width='21'
+			height='20'
+			viewBox='0 0 21 20'
+			fill='none'
+			xmlns='http://www.w3.org/2000/svg'
+			{...props}
+		>
+			<path
+				d='M8.83333 2.5H3V8.33333H8.83333V2.5Z'
+				stroke='#666666'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+				{...props}
+			/>
+			<path
+				d='M18 2.5H12.1667V8.33333H18V2.5Z'
+				stroke='#666666'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+				{...props}
+			/>
+			<path
+				d='M18 11.6667H12.1667V17.5001H18V11.6667Z'
+				stroke='#666666'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+				{...props}
+			/>
+			<path
+				d='M8.83333 11.6667H3V17.5001H8.83333V11.6667Z'
+				stroke='#666666'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+				{...props}
+			/>
+		</svg>
+	);
+};
+
+export const SearchIconSvg = props => {
+	return (
+		<svg
+			width='21'
+			height='20'
+			viewBox='0 0 21 20'
+			fill='none'
+			xmlns='http://www.w3.org/2000/svg'
+			{...props}
+		>
+			<path
+				d='M9.66667 15.8333C13.3486 15.8333 16.3333 12.8486 16.3333 9.16667C16.3333 5.48477 13.3486 2.5 9.66667 2.5C5.98477 2.5 3 5.48477 3 9.16667C3 12.8486 5.98477 15.8333 9.66667 15.8333Z'
+				stroke='#666666'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+				{...props}
+			/>
+			<path
+				d='M18 17.5L14.375 13.875'
+				stroke='#666666'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+				{...props}
+			/>
 		</svg>
 	);
 };

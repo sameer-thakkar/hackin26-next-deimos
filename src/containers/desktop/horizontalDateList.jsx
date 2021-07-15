@@ -1,27 +1,74 @@
+/* Node Dependencies */
 import React from 'react';
+import Router from 'next/router';
+import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { List } from 'immutable';
+import styled from 'styled-components';
+import { List, Map } from 'immutable';
 import moment from 'moment';
 import withCookies from 'HOC/withCookies';
-/* Utils */
-import PlatformUtils from 'Utils/platformUtils';
-import { getBooking, getPricing } from 'Utils/stateUtils';
-import { trackEvent } from 'Utils/analytics';
-/* Actions */
-import { setBookingDate } from 'Actions/booking';
-/* Comp */
+import classNames from 'classnames';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Components/Containers */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import DateButton from 'Components/common/dateButton';
-/* Const */
+import DualMonthCalendar from 'Containers/desktop/dualMonthBookingCalendar';
+const DualMonthNewCalendar = dynamic(() =>
+	import('Components/desktop/productPageRevamped/dualMonthBookingCalendar'),
+);
+import Conditional from 'Components/common/conditional';
+import DateBlock from 'Components/desktop/dateBlocks';
+import Modal from 'Components/common/modal';
+
+/* Utilities */
+import PlatformUtils from 'Utils/platformUtils';
+import { isSingleTourProduct } from 'Utils/bookingFlowUtils';
+import { getBooking, getCitiesMap, getPricing } from 'Utils/stateUtils';
+import { trackEvent } from 'Utils/analytics';
+import {
+	getListingPriceFromPriceProfile,
+	getPriceTag,
+} from 'Utils/pricingUtils';
+import { floorPrice, formatPrice } from 'Utils/gen';
+import { computeDaysTillExperience } from 'Utils/dateUtils';
+import { getTourCityCode } from 'Utils/productUtils';
+
+/* Actions */
+import { setBookingDate } from 'Actions/booking';
+
+/* Constants */
 import { strings } from 'Constants/strings';
 import { TOUR_FLOW_TYPE } from 'Constants/constants';
-import { isSingleTourProduct } from 'Utils/bookingFlowUtils';
-import DualMonthCalendar from './dualMonthBookingCalendar';
-import Conditional from 'Components/common/conditional';
+
+/* Assets */
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
+import { CalendarSvg } from 'Assets/svg/calendar';
+
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
 
 const SHOW_MAX_DATES = 7;
+const SHOW_MAX_DATES_COMPARISION_TABLE = 4;
+
+const MoreDatesBlock = styled.div`
+	display: flex;
+	width: 4em;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+	cursor: pointer;
+	span.more-dates-text {
+		width: 4em;
+		margin-top: 0.6666666667em;
+		color: ${colors.GREY['66']};
+		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_SMALL)};
+		text-decoration: underline;
+		text-align: center;
+	}
+`;
 
 class HorizontalDateList extends React.PureComponent {
 	static getDateStrFromMomentDate(date) {
@@ -35,14 +82,14 @@ class HorizontalDateList extends React.PureComponent {
 	}
 
 	static propTypes = {
-		id: PropTypes.string.isRequired,
-		pricing: PropTypes.object.isRequired,
+		id: PropTypes.string,
+		pricing: PropTypes.object,
 		selectedDate: PropTypes.string,
-		onDateChange: PropTypes.func.isRequired,
+		onDateChange: PropTypes.func,
 		onClickMoreDates: PropTypes.func,
 		onClose: PropTypes.func,
 		isCalendarOpen: PropTypes.bool,
-		cookies: PropTypes.object.isRequired,
+		cookies: PropTypes.object,
 	};
 
 	constructor(props) {
@@ -51,7 +98,7 @@ class HorizontalDateList extends React.PureComponent {
 		const toStartDate = this.computeToStartDateFromSelectedDate(
 			selectedDate,
 		);
-		// Calculate dates that acutally should be displayed in horizontal date list
+		// Calculate dates that actually should be displayed in horizontal date list
 		this.datesToDisplay = this.getDatesToDisplay({ toStartDate });
 
 		// Compute is each date sold out or not to avoid computation
@@ -70,6 +117,10 @@ class HorizontalDateList extends React.PureComponent {
 				onClickMoreDates();
 			}
 		}
+	}
+
+	state = {
+		isSingleCalendarMonth : false
 	}
 
 	componentDidMount() {
@@ -123,13 +174,42 @@ class HorizontalDateList extends React.PureComponent {
 	}
 
 	onDateBlockClick = key => {
-		const { id, pricing, onDateChange } = this.props;
+		const { id, pricing, onDateChange, isComparisonTable } = this.props;
 		const { inventoryMap } = pricing;
 		const invList = inventoryMap.get(key);
 		if (!invList) {
 			return;
 		}
-		onDateChange({ id, date: key });
+		onDateChange({ id, date: key, isComparisonTable });
+	};
+
+	sendComparisonTableDateSelectedEvent = dateStr => {
+		const {
+			id,
+			citiesMap,
+			comparisonTableProductInfo: { cityCode },
+		} = this.props;
+		const timeZone = citiesMap.getIn([cityCode, 'timeZone']);
+		trackEvent({
+			eventName: 'Experience Date Selected',
+			'Tour Group ID': Number(id),
+			'Flow Type': 'Comparison Table',
+			'Experience Date': dateStr,
+			'Lead Time Days': computeDaysTillExperience(dateStr, timeZone),
+		});
+	};
+
+	goToBookingFlow = dateStr => {
+		const { id, lang } = this.props;
+		this.sendComparisonTableDateSelectedEvent(dateStr);
+		Router.push(
+			`/${
+				lang && lang !== 'en' ? `[lang]/` : ''
+			}book/[id]/select?date=${dateStr}`,
+			`/${
+				lang && lang !== 'en' ? `${lang}/` : ''
+			}book/${id}/select?date=${dateStr}`,
+		);
 	};
 
 	onClickMoreDates = () => {
@@ -141,11 +221,17 @@ class HorizontalDateList extends React.PureComponent {
 	};
 
 	getDateBlocks = () => {
-		const { selectedDate, pricing } = this.props;
+		const { selectedDate, pricing, isComparisonTable } = this.props;
 		const dateBlocks = [];
 		const datesToDisplay = this.datesToDisplay.toArray();
+		const priceOf = inventory => {
+			if (!inventory) return Number.MAX_SAFE_INTEGER;
+			return getListingPriceFromPriceProfile(
+				inventory.get('finalPriceProfile'),
+			);
+		};
 		datesToDisplay.forEach((dateStr, i) => {
-			const { inventoryMap } = pricing;
+			const { inventoryMap, priceProfileMap, currency } = pricing;
 			const invList = inventoryMap.get(dateStr);
 			const showMonth = HorizontalDateList.shouldShowMonth(
 				datesToDisplay[i - 1],
@@ -154,25 +240,109 @@ class HorizontalDateList extends React.PureComponent {
 			const isSoldOut = invList
 				? this.isDateSoldOutMap.get(dateStr)
 				: false;
+			let minInventoryMap = new Map();
+			inventoryMap.forEach((tourInvMap, dateKey) => {
+				const allInv = new List(tourInvMap.valueSeq().flatten(true));
+				const minPriceInv = allInv.minBy(inv => priceOf(inv));
+				minInventoryMap = minInventoryMap.set(dateKey, minPriceInv);
+			});
+			const minInventory = minInventoryMap.get(dateStr);
+			const priceTag = getPriceTag(
+				minInventory,
+				priceProfileMap,
+				currency,
+			);
+			let priceAsString;
+			if (priceTag) {
+				const { price, currency: priceTagCurrency } = priceTag;
+				priceAsString = formatPrice(
+					floorPrice(price),
+					priceTagCurrency,
+					true,
+				);
+			}
 			dateBlocks.push(
-				<DateButton
-					id={dateStr}
-					key={dateStr}
-					date={moment(dateStr)}
-					isAvailable={Boolean(invList)}
-					isSoldOut={isSoldOut}
-					showMonth={showMonth}
-					onClick={id => this.onDateBlockClick(id)}
-					isHighlighted={selectedDate === dateStr}
-				/>,
+				isComparisonTable ? (
+					<DateBlock
+						id={dateStr}
+						key={dateStr}
+						dateObj={moment(dateStr)}
+						isAvailable={Boolean(invList)}
+						isSoldOut={isSoldOut}
+						priceAsString={priceAsString}
+						onClick={() => this.goToBookingFlow(dateStr)}
+					/>
+				) : (
+					<DateButton
+						id={dateStr}
+						key={dateStr}
+						date={moment(dateStr)}
+						isAvailable={Boolean(invList)}
+						isSoldOut={isSoldOut}
+						showMonth={showMonth}
+						onClick={id => this.onDateBlockClick(id)}
+						isHighlighted={selectedDate === dateStr}
+					/>
+				),
 			);
 		});
 		return dateBlocks;
 	};
 
+	setSingleCalendarMonth  = (val) => {
+		this.setState({
+			isSingleCalendarMonth : val
+		})
+	}
+
 	getMoreDatesButton() {
-		const { id, isCalendarOpen, onClose, onClickMoreDates } = this.props;
-		return (
+		const {
+			id,
+			isCalendarOpen,
+			onClose,
+			onClickMoreDates,
+			isComparisonTable,
+			lang,
+			comparisonTableProductInfo,
+		} = this.props;
+		const {isSingleCalendarMonth} = this.state;
+		return isComparisonTable ? (
+			<MoreDatesBlock
+				onClick={onClickMoreDates}
+				className={'more-dates-block'}
+			>
+				<CalendarSvg className={'calendar-icon'} />
+				<LSpan className={'more-dates-text'}>
+					{strings.HORIZONTAL_DATE_LIST.MORE_DATES}
+				</LSpan>
+				<Conditional if={isCalendarOpen}>
+					<Modal
+						open={isCalendarOpen}
+						containerClassName='comparison-table-calendar-container'
+						contentClassName={`comparison-table-calendar-content ${isSingleCalendarMonth ? 'single-month' :'' }`}
+					>
+						<DualMonthNewCalendar
+							id={id}
+							onClose={onClose}
+							isComparisonTable={isComparisonTable}
+							excludedClassesForClosingCalendar={[
+								'more-dates-block',
+								'calendar-icon',
+								'more-dates-text',
+							]}
+							comparisonTableProductInfo={
+								comparisonTableProductInfo
+							}
+							lang={lang}
+							sendComparisonTableDateSelectedEvent={
+								this.sendComparisonTableDateSelectedEvent
+							}
+							setSingleCalendarMonth={this.setSingleCalendarMonth}
+						/>
+					</Modal>
+				</Conditional>
+			</MoreDatesBlock>
+		) : (
 			<div className='more-dates-button-wrapper'>
 				<div className='more-dates-button' onClick={onClickMoreDates}>
 					<CalendarIconSvg />
@@ -200,11 +370,12 @@ class HorizontalDateList extends React.PureComponent {
 		// TODO: The naming conv is fucked up repair it
 		// Our date list start with day which has first available inventory
 		// Or with the date selected in booking
+		const { isComparisonTable, pricing } = this.props;
 		let startHorizontalListWithDate;
 		if (toStartDate) {
 			startHorizontalListWithDate = moment(toStartDate);
 		} else {
-			const { sortedInventoryDates, inventoryMap } = this.props.pricing;
+			const { sortedInventoryDates, inventoryMap } = pricing;
 			const firstAvailDate = sortedInventoryDates.find(
 				date =>
 					inventoryMap
@@ -218,7 +389,13 @@ class HorizontalDateList extends React.PureComponent {
 				: moment();
 		}
 		const datesToDisplay = [];
-		[...Array(SHOW_MAX_DATES)].forEach((_, i) => {
+		[
+			...Array(
+				isComparisonTable
+					? SHOW_MAX_DATES_COMPARISION_TABLE
+					: SHOW_MAX_DATES,
+			),
+		].forEach((_, i) => {
 			const key = startHorizontalListWithDate
 				.clone()
 				.add(i, 'days')
@@ -292,16 +469,24 @@ class HorizontalDateList extends React.PureComponent {
 	};
 
 	render() {
-		const { pricing } = this.props;
+		const { pricing, isComparisonTable } = this.props;
 		if (!pricing) return <span>No pricing</span>;
+		const dateListWrapperClassName = classNames({
+			'date-list-wrapper': true,
+			'comparison-table': isComparisonTable,
+		});
+		const dateListContainerClassName = classNames({
+			'date-list-container': true,
+			'comparison-table': isComparisonTable,
+		});
 		return (
 			<div
-				className='date-list-wrapper'
+				className={dateListWrapperClassName}
 				ref={node => {
 					this.dateScroll = node;
 				}}
 			>
-				<div className='date-list-container'>
+				<div className={dateListContainerClassName}>
 					{this.getDateBlocks()}
 					{this.shouldShowMoreDatesButton()
 						? this.getMoreDatesButton()
@@ -315,12 +500,15 @@ class HorizontalDateList extends React.PureComponent {
 const mapStateToProps = (state, ownProps) => ({
 	id: ownProps.id,
 	pricing: getPricing(state, ownProps.id),
-	selectedDate: getBooking(state, ownProps.id).get('selectedDate'),
+	citiesMap: getCitiesMap(state),
+	selectedDate: ownProps.isComparisonTable
+		? null
+		: getBooking(state, ownProps.id).get('selectedDate'),
 });
 
 const mapDispatchToProps = dispatch => ({
-	onDateChange({ id, date }) {
-		dispatch(setBookingDate({ id, date }));
+	onDateChange({ id, date, isComparisonTable }) {
+		dispatch(setBookingDate({ id, date, isComparisonTable }));
 	},
 });
 

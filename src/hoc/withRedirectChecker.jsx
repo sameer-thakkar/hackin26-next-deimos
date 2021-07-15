@@ -6,8 +6,8 @@ export default Component =>
 	class WithRedirectChecker extends React.Component {
 		static propTypes = {
 			booking: PropTypes.object,
-			router: PropTypes.object.isRequired,
-			route: PropTypes.object.isRequired,
+			router: PropTypes.object,
+			route: PropTypes.object,
 		};
 
 		componentDidMount() {

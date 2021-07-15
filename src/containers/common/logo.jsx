@@ -74,16 +74,16 @@ const LogoSection = ({
 };
 
 LogoSection.propTypes = {
-	host: PropTypes.string.isRequired,
-	currentPage: PropTypes.string.isRequired,
-	clickUrl: PropTypes.string.isRequired,
+	host: PropTypes.string,
+	currentPage: PropTypes.string,
+	clickUrl: PropTypes.string,
 	linkProps: PropTypes.object,
 	ampWidth: PropTypes.number,
 	ampHeight: PropTypes.number,
 	layout: PropTypes.string,
 	whitewash: PropTypes.bool,
 	forceFullyWhitewash: PropTypes.bool,
-	logo: PropTypes.object.isRequired,
+	logo: PropTypes.object,
 	confirmationPageLogo: PropTypes.bool,
 };
 

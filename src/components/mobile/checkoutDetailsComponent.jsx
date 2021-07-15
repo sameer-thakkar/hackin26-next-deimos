@@ -8,16 +8,16 @@ import { DiscountAppliedSvg, DownArrowSvg } from 'Assets/svg/product';
 
 class CheckoutDetailsComponent extends React.PureComponent {
 	static propTypes = {
-		name: PropTypes.string.isRequired,
+		name: PropTypes.string,
 		ticketDesc: PropTypes.string,
-		pricePayableAsString: PropTypes.string.isRequired,
-		pricesWithSelections: PropTypes.array.isRequired,
+		pricePayableAsString: PropTypes.string,
+		pricesWithSelections: PropTypes.array,
 		promoCodeDiscount: PropTypes.number,
 		walletCreditsUsed: PropTypes.number,
-		profileType: PropTypes.string.isRequired,
-		currency: PropTypes.object.isRequired,
-		totalGuests: PropTypes.number.isRequired,
-		condensed: PropTypes.bool.isRequired,
+		profileType: PropTypes.string,
+		currency: PropTypes.object,
+		totalGuests: PropTypes.number,
+		condensed: PropTypes.bool,
 		extraChargesList: PropTypes.object,
 	};
 

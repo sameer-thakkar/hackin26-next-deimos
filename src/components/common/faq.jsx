@@ -4,8 +4,8 @@ import DangerousHTML from './dangerousHTML';
 
 class Faq extends React.Component {
 	static propTypes = {
-		question: PropTypes.string.isRequired,
-		answerInHtml: PropTypes.string.isRequired,
+		question: PropTypes.string,
+		answerInHtml: PropTypes.string,
 	};
 
 	shouldComponentUpdate(nextProps) {

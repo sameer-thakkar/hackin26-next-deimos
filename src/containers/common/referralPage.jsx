@@ -8,14 +8,12 @@ import { QUERY_PARAM, REFERRAL_LOGIN, SORT_TYPE } from 'Constants/constants';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchUserDetails } from 'Thunks/user';
 import { fetchCities } from 'Thunks/city';
-import { fetchSuperCategoriesAll } from 'Thunks/category';
 import {
 	fetchReferralInformation,
 	getReferralUsageInformation,
 	resetReferralUsageInformation,
 } from 'Thunks/referral';
 import {
-	getAllCategoryIds,
 	getCitiesMap,
 	getProductIdListFromState,
 	getUser,
@@ -32,19 +30,19 @@ import { getImgixCompressedImageUrl } from 'Utils/imageUtils';
 
 class ReferralPageElements extends React.PureComponent {
 	static propTypes = {
-		token: PropTypes.string.isRequired,
-		onMountDispatch: PropTypes.func.isRequired,
-		getReferralInformation: PropTypes.func.isRequired,
-		onGetReferralUsageInformation: PropTypes.func.isRequired,
-		referralStore: PropTypes.object.isRequired,
+		token: PropTypes.string,
+		onMountDispatch: PropTypes.func,
+		getReferralInformation: PropTypes.func,
+		onGetReferralUsageInformation: PropTypes.func,
+		referralStore: PropTypes.object,
 		onResetReferralUsageInformation: PropTypes.func,
 		updateUserDetails: PropTypes.func,
 		cityStore: PropTypes.object,
 		citiesMap: PropTypes.object,
-		productIds: PropTypes.instanceOf(List).isRequired,
-		topCategories: PropTypes.instanceOf(List).isRequired,
+		productIds: PropTypes.instanceOf(List),
+		topCategories: PropTypes.instanceOf(List),
 		userStore: PropTypes.object,
-		cookies: PropTypes.object.isRequired,
+		cookies: PropTypes.object,
 	};
 
 	state = {
@@ -161,15 +159,12 @@ class ReferralPageElements extends React.PureComponent {
 const mapStateToProps = (state, ownProps) => {
 	const { query: params, pathname, asPath } = ownProps.router;
 	const location = getLocationObjectFromRouter(params, pathname, asPath);
-	const allCategoryIds = getAllCategoryIds(state);
-	const topCategoryIds = allCategoryIds.slice(0, 8);
 	const citiesMap = getCitiesMap(state);
 	const productIds = getProductIdListFromState(state, SORT_TYPE.POPULARITY);
 	return {
 		cityStore: state.get('cityStore'),
 		citiesMap,
 		userStore: getUser(state),
-		topCategoryIds,
 		productIds,
 		referralStore: state.get('referralStore'),
 		token: ownProps.params.token,
@@ -181,7 +176,6 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	onMountDispatch({ cookies }) {
 		dispatch(fetchCities());
 		dispatch(fetchUserDetails({ cookies }));
-		dispatch(fetchSuperCategoriesAll({ lang: ownProps.params.lang }));
 		dispatch(
 			fetchProductList({
 				cityCode: 'DUBAI',
@@ -218,60 +212,6 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 });
 
-const fetchData = ({ store, params, cookies, req }) => {
-	const { token } = params;
-	return Promise.all([
-		store.dispatch(fetchReferralInformation({ req, token })),
-		store.dispatch(fetchCities()),
-		store.dispatch(fetchUserDetails({ req, cookies })),
-		store.dispatch(fetchSuperCategoriesAll({ lang: params.lang })),
-		store.dispatch(
-			fetchProductList({
-				cityCode: 'DUBAI',
-				params: `sort-type=${SORT_TYPE.POPULARITY}`,
-				lang: params.lang,
-				req,
-			}),
-		),
-		store.dispatch(
-			fetchProductList({
-				cityCode: 'PARIS',
-				params: `sort-type=${SORT_TYPE.POPULARITY}`,
-				lang: params.lang,
-				req,
-			}),
-		),
-		store.dispatch(
-			fetchProductList({
-				cityCode: 'NEW_YORK',
-				params: `sort-type=${SORT_TYPE.POPULARITY}`,
-				lang: params.lang,
-				req,
-			}),
-		),
-	]);
-};
-
-const checkForRedirect = ({ params }) => {
-	const { token } = params;
-	return fetch(`${getApiBaseUrl()}/api/v1/referral-info/get/${token}`)
-		.then(response => response.json())
-		.then(json => {
-			if (json.error) {
-				Promise.reject(json.error);
-			} else {
-				Promise.resolve();
-			}
-		})
-		.catch(err => {
-			if (err.response && err.response.status === 500)
-				return Promise.reject(notFound());
-			return Promise.reject(err);
-		});
-};
-
-const prePush = pageInfo => checkForRedirect(pageInfo);
-
 const getTitle = () => 'Headout - Your City On-Demand';
 
 const getCanonicalUrl = ({ params }) => `/invite/${params.token}`;
@@ -282,8 +222,6 @@ const serverFunctions = {
 	getTitle,
 	getCanonicalUrl,
 	isNoIndex,
-	prePush,
-	preRender: fetchData,
 };
 
 const connectReferralPage = connect(mapStateToProps, mapDispatchToProps);

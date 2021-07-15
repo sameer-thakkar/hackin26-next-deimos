@@ -1,5 +1,11 @@
 import { decrementAPICount } from 'Actions/apiCount';
-import { receiveCities, receiveCitiesV2, requestCities } from 'Actions/city';
+import {
+	receiveCities,
+	receiveCitiesV2,
+	requestCities,
+	requestNearbyCities,
+	receiveNearByCities,
+} from 'Actions/city';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
@@ -19,6 +25,33 @@ export const fetchCities = () => (dispatch, getState) => {
 		.then(json => {
 			dispatch(receiveCities(json, url));
 			dispatch(receiveCitiesV2(json, url));
+		})
+		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
+			error(err);
+			dispatch(decrementAPICount());
+			notify.showNetworkError(err);
+		});
+};
+
+export const fetchNearByCities = ({
+	cityLatitude,
+	cityLongitude,
+	cityCode,
+}) => (dispatch, getState) => {
+	const url = `${getApiCDNBaseUrl({
+		state: getState(),
+	})}/api/v2/city/list/location?latitude=${cityLatitude}&longitude=${cityLongitude}`;
+	if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
+	dispatch(requestNearbyCities());
+
+	return fetch(url)
+		.then(response => response.json())
+		.then(json => {
+			const cityCodes = json
+				.filter(city => city.discoverable && city.cityCode !== cityCode)
+				.map(city => city.cityCode);
+			dispatch(receiveNearByCities(cityCodes, url));
 		})
 		.catch(err => {
 			dispatch(setAPIServerAPIStatus(url, err.status));

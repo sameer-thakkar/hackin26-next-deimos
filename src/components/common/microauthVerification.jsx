@@ -157,13 +157,13 @@ const MicroauthVerification = props => {
 };
 
 MicroauthVerification.propTypes = {
-	microauthFailed: PropTypes.bool.isRequired,
-	maxAttempts: PropTypes.number.isRequired,
-	remainingAttempts: PropTypes.number.isRequired,
-	isVerifying: PropTypes.bool.isRequired,
-	handleBlur: PropTypes.func.isRequired,
-	handleVerifyClick: PropTypes.func.isRequired,
-	onChange: PropTypes.func.isRequired,
+	microauthFailed: PropTypes.bool,
+	maxAttempts: PropTypes.number,
+	remainingAttempts: PropTypes.number,
+	isVerifying: PropTypes.bool,
+	handleBlur: PropTypes.func,
+	handleVerifyClick: PropTypes.func,
+	onChange: PropTypes.func,
 	onTextFieldFocus: PropTypes.func,
 	microauthAmount: PropTypes.string,
 	microauthDetails: PropTypes.object,

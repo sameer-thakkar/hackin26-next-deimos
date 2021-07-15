@@ -106,13 +106,13 @@ class WishlistPageElements extends React.Component {
 }
 
 WishlistPageElements.propTypes = {
-	params: PropTypes.object.isRequired,
+	params: PropTypes.object,
 	userStore: PropTypes.object,
 	wishlistStore: PropTypes.object,
 	productCardStore: PropTypes.object,
 	cityStore: PropTypes.object,
-	onMountDispatch: PropTypes.func.isRequired,
-	onRequestCreateWishlist: PropTypes.func.isRequired,
+	onMountDispatch: PropTypes.func,
+	onRequestCreateWishlist: PropTypes.func,
 };
 
 const mapStateToProps = state => ({

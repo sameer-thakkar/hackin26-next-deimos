@@ -38,18 +38,22 @@ import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
 
 /* Redux Store/Thunks */
-import { fetchCities } from 'Thunks/city';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchBanners } from 'Thunks/banner';
 import { changePage } from 'Actions/page';
 import { changeCity } from 'Actions/city';
-import { fetchCityFeed } from 'Thunks/feed';
-import { fetchSuperCategoriesAll } from 'Thunks/category';
-import { categoryStore, subCategories } from 'Reducers/category';
 import { banners } from 'Reducers/banner';
 import { productList } from 'Reducers/productList';
 import { productStore, similarProductStore } from 'Reducers/product';
 import { injectReducers, withReducers } from 'Store/injectReducers';
+import { collectionsStore } from 'Reducers/collections';
+import { categoriesStore } from 'Reducers/categories';
+import { fetchCollectionsInfoByCityCode } from 'Thunks/collections';
+import {
+	fetchCategoriesByCityCode,
+	fetchCategoryFeed,
+} from 'Thunks/categories';
+import { fetchNearByCities } from 'Thunks/city';
 
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
@@ -98,10 +102,7 @@ CityPage.getInitialProps = async ({
 	injectReducers(store, reducers);
 
 	/* PrePush Server Functions */
-	await store.dispatch(fetchCities());
-
 	const host = getHost(store.getState());
-
 	const redirectUrl = getWhitelistedCategoryUrl({ host });
 	if (redirectUrl) {
 		redirectTo(res, redirectUrl, 301);
@@ -118,9 +119,9 @@ CityPage.getInitialProps = async ({
 	const currentUrlPath = asPath.split('?')[0];
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const apiLang = getApiString(lang);
-
 	const correctLangUrl = citiesMap.getIn([cityCode, 'urlSlugs', apiLang]);
-
+	const cityLatitude = citiesMap.getIn([cityCode, 'latitude']);
+	const cityLongitude = citiesMap.getIn([cityCode, 'longitude']);
 	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
 		redirectTo(res, `${correctLangUrl}${location.search}`);
 	}
@@ -133,60 +134,51 @@ CityPage.getInitialProps = async ({
 	}
 
 	const currentCityCode = getSanitizedCityName(city);
-	await store.dispatch(changePage(PAGE_TYPE.CITY_PAGE));
+	await store.dispatch(changePage(PAGE_TYPE.CITY));
 	await store.dispatch(changeCity({ cityCode: currentCityCode }));
 	await Promise.all([
-		store.dispatch(fetchCities()),
 		store.dispatch(
-			fetchCityFeed({
+			fetchCategoryFeed({
 				cityCode: currentCityCode,
-				depth: 1,
 				lang,
 			}),
 		),
+		store.dispatch(
+			fetchCollectionsInfoByCityCode({
+				cityCode: currentCityCode,
+				lang,
+				limit: 20,
+			}),
+		),
+		store.dispatch(
+			fetchCategoriesByCityCode({ cityCode: currentCityCode, lang }),
+		),
+		store.dispatch(
+			fetchNearByCities({
+				cityLatitude,
+				cityLongitude,
+				cityCode: currentCityCode,
+			}),
+		),
+		store.dispatch(
+			fetchProductList({
+				cityCode: currentCityCode,
+				params: `sort-type=${SORT_TYPE.RECOMMENDED}`,
+				lang,
+				req,
+			}),
+		),
+		store.dispatch(
+			fetchBanners({
+				cityCode: currentCityCode,
+				params: `platform=${
+					PlatformUtils.isDesktop()
+						? BANNERS_PLATFORM.DESKTOP
+						: BANNERS_PLATFORM.MOBILE
+				}`,
+			}),
+		),
 	]);
-	if (PlatformUtils.isDesktop()) {
-		await Promise.all([
-			store.dispatch(fetchSuperCategoriesAll({ lang })),
-			store.dispatch(
-				fetchProductList({
-					cityCode: currentCityCode,
-					params: `sort-type=${SORT_TYPE.RECOMMENDED}`,
-					lang,
-					req,
-				}),
-			),
-			store.dispatch(
-				fetchBanners({
-					cityCode: currentCityCode,
-					params: `platform=${BANNERS_PLATFORM.DESKTOP}`,
-				}),
-			),
-		]);
-	} else {
-		await Promise.all([
-			store.dispatch(
-				fetchProductList({
-					cityCode: currentCityCode,
-					params: `sort-type=${SORT_TYPE.TRENDING}`,
-					lang,
-				}),
-			),
-			store.dispatch(
-				fetchProductList({
-					cityCode: currentCityCode,
-					params: `sort-type=${SORT_TYPE.POPULARITY}`,
-					lang,
-				}),
-			),
-			store.dispatch(
-				fetchBanners({
-					cityCode: currentCityCode,
-					params: `platform=${BANNERS_PLATFORM.MOBILE}`,
-				}),
-			),
-		]);
-	}
 	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
 	return {
 		params: query,
@@ -206,9 +198,9 @@ const reducers = {
 	banners,
 	productList,
 	similarProductStore,
-	subCategories,
-	categoryStore,
 	productStore,
+	collectionsStore,
+	categoriesStore,
 };
 
 export default withReducers(CityPage, reducers);

@@ -79,7 +79,9 @@ const initialState = new Map({
 	citiesMap: new OrderedMap(),
 	cityCodes: new List(),
 	closeByCityCodes: new List(),
+	nearByCityCodes: new List(),
 	isFetching: false,
+	isFetchingNearBy: false,
 });
 
 export const city = (state = initialState, action) => {
@@ -89,6 +91,9 @@ export const city = (state = initialState, action) => {
 		}
 		case cityActions.REQUEST_CITIES: {
 			return state.set('isFetching', true);
+		}
+		case ActionTypes.REQUEST_NEARBY_CITIES_FROM_LAT_LONG: {
+			return state.set('isFetchingNearBy', true);
 		}
 		case cityActions.RECEIVE_CITIES: {
 			const { json, receivedAt } = action;
@@ -110,6 +115,12 @@ export const city = (state = initialState, action) => {
 		case ActionTypes.RECEIVE_NEARBY_CITY_CODES: {
 			const { codes } = action;
 			return state.set('closeByCityCodes', new List(codes));
+		}
+		case ActionTypes.RECEIVE_NEARBY_CITIES_FROM_LAT_LONG: {
+			const { codes } = action;
+			return state
+				.set('nearByCityCodes', new List(codes))
+				.set('isFetchingNearBy', false);
 		}
 		default:
 			return state;

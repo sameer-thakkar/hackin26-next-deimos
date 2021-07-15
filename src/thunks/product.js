@@ -30,7 +30,7 @@ export const fetchProductCards = ({
 	const unavailableTours = '&include-unavailable=true';
 	const url = `${getApiCDNBaseUrl({
 		state: getState(),
-	})}/api/v6/tour-groups/?ids[]=${productIds.join(
+	})}/api/v6/tour-groups?ids[]=${productIds.join(
 		',',
 	)}${langParam}${currencyParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};

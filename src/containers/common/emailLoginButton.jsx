@@ -15,7 +15,7 @@ const EmailLoginButtonElements = ({ openModal }) => (
 );
 
 EmailLoginButtonElements.propTypes = {
-	openModal: PropTypes.func.isRequired,
+	openModal: PropTypes.func,
 };
 
 const mapDispatchToProps = {

@@ -17,7 +17,7 @@ export default class SeatmapTour extends React.Component {
 		onVariantChange: PropTypes.func.isRequired,
 		onSeatMapChange: PropTypes.func.isRequired,
 		seatSVG: PropTypes.string,
-		onStageChange: PropTypes.func.isRequired,
+		onStageChange: PropTypes.func,
 		availableSeatsMap: PropTypes.object,
 	};
 

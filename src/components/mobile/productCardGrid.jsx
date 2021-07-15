@@ -12,14 +12,16 @@ import { ChevronRightSvg } from 'Assets/svg/feedPage';
 
 class ProductCardGrid extends React.PureComponent {
 	static propTypes = {
-		productIds: PropTypes.instanceOf(List).isRequired,
+		productIds: PropTypes.instanceOf(List),
 		showMoreText: PropTypes.string,
 		showMoreLink: PropTypes.string,
 		className: PropTypes.string,
-		showCityName: PropTypes.bool.isRequired,
+		showCityName: PropTypes.bool,
 		horizontal: PropTypes.bool,
 		showMoreLinkHref: PropTypes.string,
 		amp: PropTypes.bool,
+		fullWidthCards: PropTypes.bool,
+		showAsVerticalList: PropTypes.bool,
 	};
 
 	onContainerMount = el => {
@@ -41,7 +43,9 @@ class ProductCardGrid extends React.PureComponent {
 
 	ProductCard = wrapWithOnVisible(ProductCardComp, {
 		percent: -20,
-		className: 'product-card-on-visible',
+		className: `product-card-on-visible ${
+			this.props.fullWidthCards ? 'full-width-mobile-wrapper' : ''
+		}`,
 		registerOnContainerMount: this.props.horizontal
 			? this.registerOnMountListener
 			: null,
@@ -62,15 +66,21 @@ class ProductCardGrid extends React.PureComponent {
 			showMoreText,
 			showMoreLinkHref,
 			amp,
+			showAsVerticalList,
+			fullWidthCards,
 		} = this.props;
 		const ProductCard = amp ? ProductCardComp : this.ProductCard;
 		let productCardComps = productIds
 			.map(this.mapProductIdToProps)
 			.map(props => (
 				<ProductCard
-					className={classNames({ 'amp-product-card-wrapper': amp })}
+					className={classNames({
+						'amp-product-card-wrapper': amp,
+						'full-width-mobile-card': fullWidthCards,
+					})}
 					key={props.id}
 					{...props}
+					fullWidthCards={fullWidthCards}
 				/>
 			));
 
@@ -82,8 +92,12 @@ class ProductCardGrid extends React.PureComponent {
 		const viewAllLink = showMoreLink ? (
 			<Link prefetch={false} as={showMoreLink} href={showMoreLinkHref}>
 				<a className='show-more'>
-					<LSpan>{showMoreText}</LSpan>
-					<ChevronRightSvg />
+					<div className={'show-more-container-mobile'}>
+						<LSpan className={'view-all-text'}>
+							{showMoreText}
+						</LSpan>
+						<ChevronRightSvg />
+					</div>
 				</a>
 			</Link>
 		) : (
@@ -103,18 +117,18 @@ class ProductCardGrid extends React.PureComponent {
 				{productCardComps}
 			</amp-carousel>
 		);
-
+		const productGripWrapperClass = classNames({
+			'amp-product-grid-wrapper': amp,
+			'product-grid-wrapper': !amp,
+			'vertical-list': showAsVerticalList,
+		});
 		return (
 			<div className={`product-list-wrapper ${className || ''}`}>
 				<div
 					ref={el => {
 						this.onContainerMount(el);
 					}}
-					className={`${
-						amp
-							? `amp-product-grid-wrapper`
-							: `product-grid-wrapper`
-					}`}
+					className={productGripWrapperClass}
 				>
 					{amp ? productCardAmp : productCardComps}
 				</div>

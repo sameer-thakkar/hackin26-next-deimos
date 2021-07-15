@@ -11,12 +11,12 @@ import Conditional from './conditional';
 class Dropdown extends React.PureComponent {
 	static propTypes = {
 		label: PropTypes.string,
-		open: PropTypes.bool.isRequired,
-		children: PropTypes.array.isRequired,
-		selectedIndex: PropTypes.number.isRequired,
-		onOpen: PropTypes.func.isRequired,
-		onClose: PropTypes.func.isRequired,
-		onSelect: PropTypes.func.isRequired,
+		open: PropTypes.bool,
+		children: PropTypes.array,
+		selectedIndex: PropTypes.number,
+		onOpen: PropTypes.func,
+		onClose: PropTypes.func,
+		onSelect: PropTypes.func,
 		userFields: PropTypes.bool,
 		isSeatMap: PropTypes.bool,
 		dropdownLabel: PropTypes.string,

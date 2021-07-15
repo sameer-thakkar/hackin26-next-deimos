@@ -28,9 +28,10 @@ const ReactTelInput = dynamic(() => import('react-telephone-input'), {
 class CustomPhoneField extends React.Component {
 	static propTypes = {
 		id: PropTypes.string,
-		label: PropTypes.string.isRequired,
-		onPhoneFieldBlur: PropTypes.func.isRequired,
-		onPhoneFieldChange: PropTypes.func.isRequired,
+		label: PropTypes.string,
+		onPhoneFieldBlur: PropTypes.func,
+		onPhoneFieldChange: PropTypes.func,
+		tryAutoScrollToView: PropTypes.func,
 		type: PropTypes.string,
 		booking: PropTypes.object,
 		value: PropTypes.string,
@@ -42,7 +43,7 @@ class CustomPhoneField extends React.Component {
 		requestUserGeoLocation: PropTypes.func,
 		userGeoLocation: PropTypes.object,
 		currentCountryCode: PropTypes.string,
-		onUserDetailsChange: PropTypes.func.isRequired,
+		onUserDetailsChange: PropTypes.func,
 	};
 
 	state = {

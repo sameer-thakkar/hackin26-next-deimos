@@ -24,11 +24,11 @@ import { getImgixUrl } from 'Utils/imageUtils';
 import {
 	CARD_NUMBER_PLACEHOLDER,
 	SECURITY_COMPLIANCE_SVG,
-	TYPE_LABELS,
 } from 'Constants/constants';
 import AcceptedPaymentMethods from 'Components/common/acceptedPaymentMethods';
 import Conditional from 'Components/common/conditional';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 class PaymentCardComponentElements extends PaymentCardComponentBase {
 	icon = creditFront;

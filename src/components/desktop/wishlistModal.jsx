@@ -229,20 +229,20 @@ class WishlistModalElements extends React.PureComponent {
 }
 
 WishlistModalElements.propTypes = {
-	open: PropTypes.bool.isRequired,
+	open: PropTypes.bool,
 	userId: PropTypes.string,
 	productCard: PropTypes.object,
 	wishlists: PropTypes.object,
 	wishlistIds: PropTypes.object,
 	pendingProductId: PropTypes.string,
-	onClose: PropTypes.func.isRequired,
-	onRemoveProductsFromWishlist: PropTypes.func.isRequired,
-	onAddPendingWishlistProduct: PropTypes.func.isRequired,
-	onAddProductsToWishlist: PropTypes.func.isRequired,
-	onCreateWishlist: PropTypes.func.isRequired,
-	onCreateAndAddToWishlist: PropTypes.func.isRequired,
+	onClose: PropTypes.func,
+	onRemoveProductsFromWishlist: PropTypes.func,
+	onAddPendingWishlistProduct: PropTypes.func,
+	onAddProductsToWishlist: PropTypes.func,
+	onCreateWishlist: PropTypes.func,
+	onCreateAndAddToWishlist: PropTypes.func,
 	isAnyWishlisted: PropTypes.bool,
-	wishlistStore: PropTypes.object.isRequired,
+	wishlistStore: PropTypes.object,
 };
 
 const mapStateToProps = state => {

@@ -3,16 +3,16 @@ import PropTypes from 'prop-types';
 
 export default class PersonNumberPicker extends React.Component {
 	static propTypes = {
-		id: PropTypes.number.isRequired,
-		personType: PropTypes.string.isRequired,
-		displayName: PropTypes.string.isRequired,
-		profileText: PropTypes.string.isRequired,
-		selectedNumber: PropTypes.number.isRequired,
-		minNumber: PropTypes.number.isRequired,
-		maxNumber: PropTypes.number.isRequired,
-		price: PropTypes.string.isRequired,
+		id: PropTypes.number,
+		personType: PropTypes.string,
+		displayName: PropTypes.string,
+		profileText: PropTypes.string,
+		selectedNumber: PropTypes.number,
+		minNumber: PropTypes.number,
+		maxNumber: PropTypes.number,
+		price: PropTypes.string,
 		cutPrice: PropTypes.string,
-		onSelectionChange: PropTypes.func.isRequired,
+		onSelectionChange: PropTypes.func,
 	};
 
 	componentDidMount() {

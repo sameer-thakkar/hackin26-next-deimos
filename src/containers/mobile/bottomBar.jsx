@@ -18,9 +18,9 @@ import Conditional from 'Components/common/conditional';
 
 class BottomBarElements extends React.Component {
 	static propTypes = {
-		id: PropTypes.string.isRequired,
-		booking: PropTypes.object.isRequired,
-		pricing: PropTypes.object.isRequired,
+		id: PropTypes.string,
+		booking: PropTypes.object,
+		pricing: PropTypes.object,
 		nextUrl: PropTypes.string,
 		nextRoute: PropTypes.string,
 		replaceUrl: PropTypes.bool,

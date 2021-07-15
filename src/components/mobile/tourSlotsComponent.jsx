@@ -13,8 +13,8 @@ import ReadMore from './readMore';
 // TODO: refactor this and its parents until TourTimeSelection
 export default class TourSlotsComponent extends React.Component {
 	static propTypes = {
-		id: PropTypes.string.isRequired,
-		tour: PropTypes.object.isRequired,
+		id: PropTypes.string,
+		tour: PropTypes.object,
 		filteredTime: PropTypes.string,
 		timeSlots: PropTypes.object.isRequired,
 		onTourHighlight: PropTypes.func.isRequired,
@@ -27,8 +27,8 @@ export default class TourSlotsComponent extends React.Component {
 		shouldScrollIntoView: PropTypes.bool,
 		onMouseEnter: PropTypes.func,
 		onMouseLeave: PropTypes.func,
-		showScheduleInfo: PropTypes.bool.isRequired,
-		seatSelection: PropTypes.bool.isRequired,
+		showScheduleInfo: PropTypes.bool,
+		seatSelection: PropTypes.bool,
 	};
 
 	onSlotClick = (time, tourId, variantId) => {

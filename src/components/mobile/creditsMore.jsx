@@ -68,9 +68,9 @@ class CreditsMore extends React.Component {
 }
 
 CreditsMore.propTypes = {
-	priceString: PropTypes.string.isRequired,
-	productId: PropTypes.number.isRequired,
-	url: PropTypes.string.isRequired,
+	priceString: PropTypes.string,
+	productId: PropTypes.number,
+	url: PropTypes.string,
 };
 
 export default CreditsMore;

@@ -65,8 +65,8 @@ import {
 	FLEXIBLE_START_TIME,
 	PROFILE_TYPE,
 	QUERY_PARAM,
-	TYPE_LABELS,
 } from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
 import {
 	getPricesWithSelections as getPricesWithSelectionsfromSeatmapUtils,
 	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
@@ -260,11 +260,11 @@ class BookingCardCheckout extends React.Component {
 		user: PropTypes.object,
 		onEditClick: PropTypes.func,
 		bookingStatus: PropTypes.string,
-		onBookNowClick: PropTypes.func.isRequired,
+		onBookNowClick: PropTypes.func,
 		breakup: PropTypes.object,
 		fetchingStatus: PropTypes.bool,
-		onFetchBreakup: PropTypes.func.isRequired,
-		bookButtonLockStatus: PropTypes.bool.isRequired,
+		onFetchBreakup: PropTypes.func,
+		bookButtonLockStatus: PropTypes.bool,
 		getProcessedData: PropTypes.func,
 		cookies: PropTypes.object.isRequired,
 		host: PropTypes.string.isRequired,
@@ -296,12 +296,8 @@ class BookingCardCheckout extends React.Component {
 	}
 
 	componentDidUpdate(prevProps) {
-		const {
-			booking,
-			pricing,
-			onFetchBreakup,
-			onFetchSeatmapBreakup,
-		} = this.props;
+		const { booking, pricing, onFetchBreakup, onFetchSeatmapBreakup } =
+			this.props;
 		const { id } = booking;
 		const isSeatmap = this.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 		if (
@@ -373,11 +369,8 @@ class BookingCardCheckout extends React.Component {
 	};
 
 	renderTopSection = () => {
-		const {
-			isSelfCreditProduct,
-			isGiftCreditProduct,
-			breakup,
-		} = this.props;
+		const { isSelfCreditProduct, isGiftCreditProduct, breakup } =
+			this.props;
 		const { name, imageUrl } = this.getBookingCardInfo();
 		const priceSavedAmount = getPriceSaved(breakup);
 		const currency = getCurrency(breakup);
@@ -805,8 +798,7 @@ class BookingCardCheckout extends React.Component {
 				<ContainerItem>
 					<Image
 						src={getImgixUrl({
-							url:
-								'https://cdn-s3.headout.com/assets/gif/money.gif',
+							url: 'https://cdn-s3.headout.com/assets/gif/money.gif',
 						})}
 						width={3}
 						height={3}
@@ -850,9 +842,8 @@ class BookingCardCheckout extends React.Component {
 
 	renderPricePerUserSelection = () => {
 		const { breakup } = this.props;
-		const bookingPriceBreakup = getBookingPriceBreakupList(
-			breakup,
-		)?.first();
+		const bookingPriceBreakup =
+			getBookingPriceBreakupList(breakup)?.first();
 		const finalPrice = bookingPriceBreakup?.get('finalPrice');
 		const currency = getCurrency(breakup);
 		const { pricesWithSelections, profileType } = this.getBookingCardInfo();
@@ -1404,9 +1395,8 @@ const mapStateToProps = (state, ownProps) => {
 	const fetchingStatus = getBreakupFetchingStatus(state, id);
 	const host = getHost(state);
 	const showCashbackInfo = getDomainConfig(state, ['showCashbackInfo']);
-	const isDiscountedFutureProductType = isDiscountedFutureProductTypefromStateUtils(
-		state,
-	);
+	const isDiscountedFutureProductType =
+		isDiscountedFutureProductTypefromStateUtils(state);
 	return {
 		id,
 		product,

@@ -32,8 +32,8 @@ const HorizontalAction = ({ addToCalendar, shareExperience }) => {
 };
 
 HorizontalAction.propTypes = {
-	addToCalendar: PropTypes.func.isRequired,
-	shareExperience: PropTypes.func.isRequired,
+	addToCalendar: PropTypes.func,
+	shareExperience: PropTypes.func,
 };
 
 export default HorizontalAction;

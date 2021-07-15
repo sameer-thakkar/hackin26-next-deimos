@@ -132,7 +132,7 @@ const WhyHeadoutStrip = ({ showWhyHeadoutBlock }) => {
 };
 
 WhyHeadoutStrip.propTypes = {
-	showWhyHeadoutBlock: PropTypes.bool.isRequired,
+	showWhyHeadoutBlock: PropTypes.bool,
 };
 
 const mapStateToProps = state => ({

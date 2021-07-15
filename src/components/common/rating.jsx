@@ -5,7 +5,7 @@ import { StartIcon } from 'Constants/descriptorSvg';
 
 export default class Rating extends React.Component {
 	static propTypes = {
-		value: PropTypes.number.isRequired,
+		value: PropTypes.number,
 		fillColor: PropTypes.string,
 		emptyColor: PropTypes.string,
 		isMobile: PropTypes.bool,

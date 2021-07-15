@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
+import { isServer } from 'Utils/envUtils';
 
 class HoverLink extends React.Component {
 	state = { showPopup: false };
@@ -11,8 +12,25 @@ class HoverLink extends React.Component {
 	};
 
 	getLinkTextElement = () => {
-		const { to, className, text, children, isLink, href } = this.props;
+		const {
+			to,
+			className,
+			text,
+			children,
+			isLink,
+			href,
+			isHeaderDropdown,
+		} = this.props;
 		const { showPopup } = this.state;
+		let style = {};
+		if (isHeaderDropdown) {
+			const headerWidth =
+				(document &&
+					document.querySelector('.header') &&
+					document.querySelector('.header').offsetWidth) ||
+				1200;
+			style = { left: (headerWidth - window.innerWidth) / 2 };
+		}
 		if (!isLink) {
 			return (
 				<div
@@ -30,6 +48,7 @@ class HoverLink extends React.Component {
 						className={`popup-container ${
 							showPopup ? 'show-popup' : ''
 						}`}
+						style={style}
 					>
 						<div
 							className='popup-div'
@@ -84,7 +103,7 @@ class HoverLink extends React.Component {
 	};
 
 	render() {
-		return this.getLinkTextElement();
+		return !isServer() && this.getLinkTextElement();
 	}
 }
 
@@ -92,9 +111,10 @@ HoverLink.propTypes = {
 	href: PropTypes.string,
 	className: PropTypes.string,
 	onClick: PropTypes.func,
-	text: PropTypes.node.isRequired,
+	text: PropTypes.node,
 	children: PropTypes.node,
 	isLink: PropTypes.bool,
+	isHeaderDropdown: PropTypes.bool,
 };
 
 export default HoverLink;

@@ -78,10 +78,10 @@ const BookButtonCard = ({ product, cookies, showCashbackInfo }) => {
 };
 
 BookButtonCard.propTypes = {
-	product: PropTypes.object.isRequired,
-	cookies: PropTypes.object.isRequired,
-	host: PropTypes.string.isRequired,
-	showCashbackInfo: PropTypes.bool.isRequired,
+	product: PropTypes.object,
+	cookies: PropTypes.object,
+	host: PropTypes.string,
+	showCashbackInfo: PropTypes.bool,
 };
 
 const mapStateToProps = state => ({

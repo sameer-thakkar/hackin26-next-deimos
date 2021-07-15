@@ -120,7 +120,7 @@ class Carousel extends React.PureComponent {
 Carousel.propTypes = {
 	defaultIndex: PropTypes.number,
 	defaultTransitionDuration: PropTypes.number,
-	children: PropTypes.node.isRequired,
+	children: PropTypes.node,
 	onChange: PropTypes.func,
 	isMobile: PropTypes.bool,
 	safetyDetailsCarousel: PropTypes.bool,

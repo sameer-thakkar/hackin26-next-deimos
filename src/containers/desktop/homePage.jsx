@@ -1,25 +1,36 @@
+/* Node Modules */
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
 import exitIntentDetector from 'ouibounce';
+import styled from 'styled-components';
+
+/* Components/Containers */
 import withCookies from 'HOC/withCookies';
 import CityCardList from 'Components/common/cityCardListV2';
-import CategoryCardList from 'Components/common/categoryCardList';
 import ProductCardList from 'Components/common/productCardList';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 import DownloadSection from 'Components/desktop/downloadSection';
 import UniversalSearchStrip from 'Components/common/universalSearchStrip';
 import BannerCarousel from 'Components/desktop/bannerCarousel';
+import WishlistModal from 'Components/desktop/wishlistModal';
+import TopAttractionSection from 'Components/desktop/topAttractionSection';
+import SafeBanner from 'Components/common/safeBanner';
+import ThingsToDoSection from 'Components/desktop/thingsToDoSection';
+
+/* Constants */
 import {
 	BANNERS_PLATFORM,
+	GLOBAL_CITY_CODE,
 	SAFETY_BANNERS_TYPE,
 	SEARCH_LOCATION,
 	SORT_TYPE,
 } from 'Constants/constants';
-import WishlistModal from 'Components/desktop/wishlistModal';
 import { strings } from 'Constants/strings';
+
+/* Utils */
 import {
 	mapDispatchToProps,
 	mapStateToProps,
@@ -27,24 +38,28 @@ import {
 	sendHomePageViewEvent,
 } from 'Utils/homePage';
 import HelmetUtilities from 'Utils/helmetUtils';
-import SafeBanner from 'Components/common/safeBanner';
 import { getExitIntentConfiguration } from 'Utils/analytics';
+
+/* Styled Components */
+const SpaceBlock = styled.div`
+	width: 100vw;
+	height: 9.6em;
+`;
 
 class HomePage extends React.Component {
 	static propTypes = {
-		citiesMap: PropTypes.object.isRequired,
-		categoryIds: PropTypes.instanceOf(List).isRequired,
+		citiesMap: PropTypes.object,
 		bannerImages: PropTypes.array,
 		bannerImageClickUrls: PropTypes.array,
-		trendingProductIds: PropTypes.instanceOf(List).isRequired,
-		bestSellerProductIds: PropTypes.instanceOf(List).isRequired,
-		onMountDispatch: PropTypes.func.isRequired,
-		onUpdateDispatch: PropTypes.func.isRequired,
+		trendingProductIds: PropTypes.instanceOf(List),
+		bestSellerProductIds: PropTypes.instanceOf(List),
+		onMountDispatch: PropTypes.func,
+		onUpdateDispatch: PropTypes.func,
 		inTransition: PropTypes.bool,
 		user: PropTypes.object,
-		cookies: PropTypes.object.isRequired,
-		host: PropTypes.string.isRequired,
-		handleSearchBarDropdown: PropTypes.func.isRequired,
+		cookies: PropTypes.object,
+		host: PropTypes.string,
+		handleSearchBarDropdown: PropTypes.func,
 	};
 
 	componentDidMount() {
@@ -62,7 +77,6 @@ class HomePage extends React.Component {
 			host,
 			inTransition,
 			headoutPicksProductIds,
-			categoryIds,
 			cookies,
 			location,
 			helmetFunctions,
@@ -102,9 +116,7 @@ class HomePage extends React.Component {
 					/>
 				</div>
 				<div className='core-column-container'>
-					<FeedSectionHeader
-						title={strings.CITY_DROPDOWN.CAROUSEL_HEADING}
-					>
+					<FeedSectionHeader title={strings.HOME_PAGE.CITIES_HEADING}>
 						<ViewAllLink
 							href={`${
 								lang && lang !== 'en' ? `/[lang]` : ''
@@ -114,25 +126,16 @@ class HomePage extends React.Component {
 							}/cities`}
 						/>
 					</FeedSectionHeader>
-
 					<CityCardList
-						renderImagesInServer={true}
+						renderImagesInServer
+						isHomePage
 						paramLang={lang}
 					/>
 				</div>
 				<div className='core-column-container'>
 					<FeedSectionHeader
 						title={strings.CTP_CFP_HEADOUT_PICKS.title}
-					>
-						<ViewAllLink
-							href={`${
-								lang && lang !== 'en' ? `/${lang}` : ''
-							}/tours/[city]?sort-type=${SORT_TYPE.POPULARITY}`}
-							to={`${
-								lang && lang !== 'en' ? `/${lang}` : ''
-							}/tours/new-york?sort-type=${SORT_TYPE.POPULARITY}`}
-						/>
-					</FeedSectionHeader>
+					></FeedSectionHeader>
 					<ProductCardList
 						productIds={headoutPicksProductIds}
 						showCityName
@@ -140,15 +143,18 @@ class HomePage extends React.Component {
 						listNameInAnalytics='Headout Picks'
 					/>
 				</div>
-				<div className='core-column-container'>
-					<FeedSectionHeader title={strings.CFP_OUR_COLLECTIONS} />
-					<CategoryCardList
-						categoryIds={categoryIds}
-						limit={16}
-						className='category-card-list'
-						categoryClickTarget='_blank'
-					/>
-				</div>
+				<TopAttractionSection
+					lang={lang}
+					isGlobalHomePage
+					cityCode={GLOBAL_CITY_CODE}
+					isHomePage
+				/>
+				<ThingsToDoSection
+					isGlobalHomePage
+					cityCode={GLOBAL_CITY_CODE}
+					lang={lang}
+				/>
+				<SpaceBlock />
 				<DownloadSection />
 				<WishlistModal />
 			</div>

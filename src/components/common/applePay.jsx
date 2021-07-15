@@ -26,8 +26,8 @@ const ApplePayElements = props => {
 };
 
 ApplePayElements.propTypes = {
-	isApplePayAvailable: PropTypes.bool.isRequired,
-	onApplePayClick: PropTypes.func.isRequired,
+	isApplePayAvailable: PropTypes.bool,
+	onApplePayClick: PropTypes.func,
 };
 
 const mapStateToProps = state => ({
@@ -37,7 +37,7 @@ const mapStateToProps = state => ({
 const ApplePay = connect(mapStateToProps)(ApplePayElements);
 
 ApplePay.propTypes = {
-	onApplePayClick: PropTypes.func.isRequired,
+	onApplePayClick: PropTypes.func,
 };
 
 export default ApplePay;

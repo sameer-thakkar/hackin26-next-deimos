@@ -74,13 +74,13 @@ class MicroauthPage extends React.Component {
 		product: PropTypes.object,
 		pricing: PropTypes.object,
 		booking: PropTypes.object,
-		params: PropTypes.object.isRequired,
-		location: PropTypes.object.isRequired,
-		resetBookingStore: PropTypes.func.isRequired,
-		fetchItineraryDetails: PropTypes.func.isRequired,
-		setBookingStage: PropTypes.func.isRequired,
-		verifyMicroauth: PropTypes.func.isRequired,
-		changeMicroauthStatus: PropTypes.func.isRequired,
+		params: PropTypes.object,
+		location: PropTypes.object,
+		resetBookingStore: PropTypes.func,
+		fetchItineraryDetails: PropTypes.func,
+		setBookingStage: PropTypes.func,
+		verifyMicroauth: PropTypes.func,
+		changeMicroauthStatus: PropTypes.func,
 	};
 
 	static getDerivedStateFromProps(props, state) {

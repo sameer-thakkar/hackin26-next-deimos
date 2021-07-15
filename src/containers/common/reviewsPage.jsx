@@ -33,19 +33,19 @@ import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
 
 class ReviewsPageElements extends React.Component {
 	static propTypes = {
-		citiesMap: PropTypes.object.isRequired,
+		citiesMap: PropTypes.object,
 		currentCity: PropTypes.object,
 		currentCityCode: PropTypes.string,
 		product: PropTypes.object,
 		reviews: PropTypes.object,
-		id: PropTypes.string.isRequired,
-		location: PropTypes.object.isRequired,
-		params: PropTypes.object.isRequired,
+		id: PropTypes.string,
+		location: PropTypes.object,
+		params: PropTypes.object,
 		user: PropTypes.object,
-		preMountDispatch: PropTypes.func.isRequired,
-		onMountDispatch: PropTypes.func.isRequired,
-		onUrlChange: PropTypes.func.isRequired,
-		host: PropTypes.string.isRequired,
+		preMountDispatch: PropTypes.func,
+		onMountDispatch: PropTypes.func,
+		onUrlChange: PropTypes.func,
+		host: PropTypes.string,
 	};
 
 	componentDidMount() {

@@ -1,116 +1,52 @@
+/* Node Dependencies */
 import React from 'react';
-import { List, Record } from 'immutable';
-import PropTypes from 'prop-types';
-import { connect } from 'react-redux';
-import { getFilters, removeFilterKeys, replacePageQuery } from 'Utils/urlUtils';
+import styled from 'styled-components';
 
-import { SORT_MODE } from 'Models/sort';
+/* Components/Containers */
+import SortingDropdown from 'Components/desktop/sortingDropdown';
+
+/* Utilities */
+import {
+	getFilters,
+	getQueryObject,
+	getStringifiedQueryFromObject,
+	removeSortFilterKeys,
+	replacePageQuery
+} from 'Utils/urlUtils';
 import { trackEvent } from 'Utils/analytics';
-import LSpan from '../common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
+
+/* Redux Store */
+import { SORT_MODE } from 'Models/sort';
+
+/* Constants */
 import { EN } from 'Static/labels/english';
 
-/**
- * The component that allows user to change the sorting order
- * of the product cards in tour list page
- */
-class SortOrdersElements extends React.PureComponent {
-	static propTypes = {
-		productIds: PropTypes.instanceOf(List).isRequired,
-	};
+/* Styled Components */
+const SortOrdersContainer = styled.div`
+	position: absolute;
+	right: -1.2em;
+`;
 
-	onModeClicked = newMode => {
-		this.trackClick(newMode.get('label'));
-		this.changeMode(newMode);
-	};
-
-	changeMode = newMode => {
-		const { mode, location } = this.props;
-		if (mode !== newMode) {
-			const queryWithoutFilters = removeFilterKeys(location.query);
-			const filters = {};
-			if (
-				newMode.get('type') &&
-				newMode.getIn(['type', 'urlParamValue'])
-			) {
-				filters['sort-type'] = newMode.getIn(['type', 'urlParamValue']);
-			}
-			if (
-				newMode.get('order') &&
-				newMode.getIn(['order', 'urlParamValue'])
-			) {
-				filters['sort-order'] = newMode.getIn([
-					'order',
-					'urlParamValue',
-				]);
-			}
-			const newQuery = Object.assign({}, queryWithoutFilters, filters);
-			replacePageQuery(newQuery);
-		}
-	};
-
-	trackClick = sortLabel => {
-		// Analytics Desktop Events # Category Sorted
-		trackEvent({
-			eventName: 'Category Sorted',
-			sortType: EN[sortLabel],
-			productList: this.props.productIds.toJS(),
-		});
-	};
-
-	render() {
-		const { mode } = this.props;
-		const sortModesUI = SORT_MODE.valueSeq()
-			.toList()
-			.map(sortMode => (
-				<div
-					key={sortMode.get('key')}
-					className={`sort-orders-item ${
-						mode === sortMode ? 'highlighted' : ''
-					}`}
-					onClick={() => this.onModeClicked(sortMode)}
-				>
-					<LSpan>{strings[sortMode.get('label')]}</LSpan>
-				</div>
-			))
-			.interpose(<span className='sort-orders-item-divider'>|</span>);
-		return (
-			<div className='sort-orders'>
-				<div key='sort-orders-header' className='sort-orders-header'>
-					<LSpan>{strings.CPF_SORT_BY}</LSpan>
-				</div>
-				{sortModesUI}
-			</div>
-		);
-	}
-}
-
-SortOrdersElements.propTypes = {
-	mode: PropTypes.instanceOf(Record),
-	location: PropTypes.object.isRequired,
-};
-
-const mapStateToProps = (state, ownProps) => {
-	const { location } = ownProps;
-	const filters = getFilters(location);
-	// `|| null` is required cause our models define no value urlParamValue as NULL and we do a '===' comparison.
+const SortOrdersElements = props => {
+	const { location, productIds, setPageSortingParams, onFetchProductList,  cityCode, pageSortingParams} = props;
+	const query = getQueryObject({
+		search: pageSortingParams
+	});
+	const [filters, setFilters] = React.useState(
+		getFilters(location)
+	);
+	const [isSortDropdownOpen, setIsSortDropdownOpen] = React.useState(false);
 	const sortType = filters.get('sort-type') || null;
 	const sortOrder = filters.get('sort-order') || null;
-	// TODO: There is a logical flaw with the case when sort order is specified and it correlates to the default order for the type
-	// but the mode has not specified any order. Maybe we need to consider having a default order for mode or a diff concept.
-	// This case is not required right now so ignoring it.
-	const sortMode = SORT_MODE.valueSeq()
+	const mode = SORT_MODE.valueSeq()
 		.toList()
 		.filter(mode => {
-			// Does the Type urlParamValue match?
 			if (mode.getIn(['type', 'urlParamValue']) === sortType) {
-				// If we have a valid sort-order specified, does it match the order's urlParamValue?
 				if (sortOrder) {
 					return mode.get('order')
 						? mode.getIn(['order', 'urlParamValue']) === sortOrder
 						: false;
 				}
-				// If not then is the mode order also not specified OR is the current mode order equal to the default order for the type?
 				return (
 					mode.get('order') === sortOrder ||
 					mode.get('order') === mode.getIn(['type', 'defaultOrder'])
@@ -119,10 +55,79 @@ const mapStateToProps = (state, ownProps) => {
 			return false;
 		})
 		.first();
-	return {
-		mode: sortMode,
-		location,
+
+	const onModeClicked = newMode => {
+		trackClick(newMode.get('label'));
+		changeMode(newMode);
 	};
+
+	const changeMode = newMode => {
+		if (mode !== newMode) {
+			let newFilters = filters;
+			if (
+				newMode.get('type') &&
+				newMode.getIn(['type', 'urlParamValue'])
+			) {
+				newFilters = newFilters.set('sort-type' , newMode.getIn(['type', 'urlParamValue']));
+			}else{
+				newFilters =  newFilters.delete('sort-type')
+			}
+			if (
+				newMode.get('order') &&
+				newMode.getIn(['order', 'urlParamValue'])
+			) {
+				newFilters = newFilters.set('sort-order' , newMode.getIn([
+					'order',
+					'urlParamValue',
+				]));
+			}else{
+				newFilters =  newFilters.delete('sort-order')
+			}
+			setFilters(newFilters);
+			const queryWithoutSortFilters = removeSortFilterKeys(query);
+			const newQuery = Object.assign({}, queryWithoutSortFilters, newFilters.toJS());
+			replacePageQuery(newQuery, false);
+		}
+	};
+
+	React.useEffect(() => {
+		const queryWithoutSortFilters = removeSortFilterKeys(query);
+		const newQuery = getStringifiedQueryFromObject(Object.assign({}, queryWithoutSortFilters, filters.toJS()));
+		setPageSortingParams(newQuery);
+		onFetchProductList({
+			cityCode,
+			queryParams: newQuery,
+			nextPageUrl: null,
+		});
+		window.scrollTo({
+			top: 0,
+			left: 0,
+			behavior: 'smooth',
+		});
+		setIsSortDropdownOpen(false);
+	}, [filters]);
+
+	const trackClick = sortLabel => {
+		trackEvent({
+			eventName: 'Category Sorted',
+			sortType: EN[sortLabel],
+			productList: productIds.toJS(),
+		});
+	};
+	const sortModesItemList = SORT_MODE.valueSeq()
+		.toList()
+		.map(sortMode => sortMode);
+	return (
+		<SortOrdersContainer className='sort-orders'>
+			<SortingDropdown
+				isSortDropdownOpen={isSortDropdownOpen}
+				setIsSortDropdownOpen={setIsSortDropdownOpen}
+				sortModesList={sortModesItemList}
+				selectedMode={mode}
+				onModeClick={onModeClicked}
+			/>
+		</SortOrdersContainer>
+	);
 };
 
-export const SortOrders = connect(mapStateToProps)(SortOrdersElements);
+export const SortOrders = SortOrdersElements;

@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
-import { TYPE_LABELS } from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
 const CoreToolTipText = styled.div`

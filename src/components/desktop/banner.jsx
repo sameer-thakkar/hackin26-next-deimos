@@ -4,9 +4,9 @@ import Image from '../common/image';
 
 class Banner extends React.PureComponent {
 	static propTypes = {
-		banner: PropTypes.object.isRequired,
-		widthAsString: PropTypes.string.isRequired,
-		isActive: PropTypes.bool.isRequired,
+		banner: PropTypes.object,
+		widthAsString: PropTypes.string,
+		isActive: PropTypes.bool,
 		renderImage: PropTypes.bool,
 	};
 

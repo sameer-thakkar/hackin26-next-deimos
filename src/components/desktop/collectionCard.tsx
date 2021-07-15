@@ -1,0 +1,165 @@
+/* Node Dependencies */
+import React from 'react';
+import styled from 'styled-components';
+import { connect } from 'react-redux';
+import { withRouter } from 'next/router';
+import Link from 'next/link';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Components/Containers */
+import LazyImage from 'Components/common/lazyImage';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+/* Constants */
+import { strings } from 'Constants/strings';
+import { GLOBAL_CITY_CODE } from 'Constants/constants';
+
+/* Utilities */
+import {
+	getCitiesMap,
+	getCollectionCardById,
+	getCurrenciesMap,
+	getCurrentCityCode,
+} from 'Utils/stateUtils';
+import {
+	getCollectionUrlAsPath,
+	getCollectionUrlHref,
+} from 'Utils/collectionsUtils';
+import { getCityDisplayName } from 'Utils/cityUtils';
+import { formatPrice } from 'Utils/gen';
+
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+
+/* Styled Components */
+const CollectionContainerWrapper = styled.div`
+	display: flex;
+	margin: 1.2em;
+	cursor: pointer;
+	&.collection-card {
+		font-size: 10px;
+		line-height: 1em;
+	}
+	&:hover {
+		transform: translateY(-0.3em);
+	}
+`;
+const CollectionCardContainer = styled.div`
+	display: flex;
+	flex-direction: column;
+`;
+
+const ImageContainer = styled.div`
+	width: 18em;
+	height: 24em;
+	border-radius: 0.4em;
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		border-radius: 0.4em;
+	}
+`;
+
+const CollectionName = styled.div`
+	margin-top: 1.2em;
+	width: 18em;
+	.collection-name {
+		color: ${colors.GREY['44']};
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
+	}
+`;
+
+const CollectionPrice = styled.div`
+	margin-top: 0.4em;
+	.collection-price {
+		color: ${colors.GREY['66']};
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+	}
+`;
+
+const CollectionCard = ({
+	collectionCardInfo,
+	lang,
+	id,
+	citiesMap,
+	currentCityCode,
+	currenciesMap,
+}) => {
+	const {
+		displayName,
+		heroImageUrl,
+		startingPrice,
+		urlSlugs,
+		cityCode,
+	} = collectionCardInfo;
+	const collectionUrlAsPath = getCollectionUrlAsPath({
+		urlSlugs,
+		lang,
+		isAmp: false,
+	});
+	const collectionUrlHref = getCollectionUrlHref({
+		id,
+		lang,
+	});
+	const cityDisplayName = getCityDisplayName(citiesMap, cityCode);
+	let collectionStartingPrice;
+	if (startingPrice) {
+		const { listingPrice, currency } = startingPrice;
+		const currencyObj = currenciesMap.get(currency);
+		collectionStartingPrice = formatPrice(listingPrice, currencyObj);
+	}
+	const subHeading =
+		currentCityCode &&
+		currentCityCode !== GLOBAL_CITY_CODE &&
+		collectionStartingPrice
+			? `${strings.TOP_ATTRACTION.FROM} ${collectionStartingPrice}`
+			: cityDisplayName;
+	return (
+		<Link
+			as={collectionUrlAsPath}
+			href={collectionUrlHref}
+			key={id}
+			passHref
+		>
+			<CollectionContainerWrapper className={'collection-card'} as={'a'}>
+				<CollectionCardContainer>
+					<ImageContainer>
+						<LazyImage
+							url={heroImageUrl}
+							width={180}
+							height={240}
+							alt={displayName}
+							render={false}
+						/>
+					</ImageContainer>
+					<CollectionName>
+						<LSpan className='collection-name'>{displayName}</LSpan>
+					</CollectionName>
+					<CollectionPrice>
+						<LSpan className='collection-price'>{subHeading}</LSpan>
+					</CollectionPrice>
+				</CollectionCardContainer>
+			</CollectionContainerWrapper>
+		</Link>
+	);
+};
+
+const mapStateToProps = (state, ownProps) => {
+	const {
+		id,
+		router: {
+			query: { lang = 'en' },
+		},
+	} = ownProps;
+	return {
+		collectionCardInfo: getCollectionCardById(state, id),
+		citiesMap: getCitiesMap(state),
+		currentCityCode: getCurrentCityCode(state),
+		currenciesMap: getCurrenciesMap(state),
+		lang,
+	};
+};
+
+export default withRouter(connect(mapStateToProps)(CollectionCard));

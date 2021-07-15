@@ -15,7 +15,7 @@ const TIME_ONE_MONTH = 30 * 24 * 3600; // in secs
 
 class HasOffers extends React.Component {
 	static propTypes = {
-		location: PropTypes.object.isRequired,
+		location: PropTypes.object,
 	};
 
 	componentDidMount() {

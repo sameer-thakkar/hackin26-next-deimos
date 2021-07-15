@@ -1,23 +1,12 @@
 @import '../../common/common';
 
 .collapsible-section {
-	padding: 0.6em 0 0.6em;
 	.collapsible-section-header {
 		padding: 1em 0;
 		display: flex;
 		align-items: center;
 		cursor: pointer;
-		h3 {
-			.-bold();
-			flex: 1;
-			font-size: 1.6rem;
-			margin: 0;
-		}
 		svg {
-			width: 1.4em;
-			height: 1.4em;
-			stroke: @charcoal;
-			fill: @charcoal;
 			.-transition();
 			.-transform(rotateX(180deg));
 			transform-origin: 50% 50%;

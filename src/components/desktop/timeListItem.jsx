@@ -24,7 +24,7 @@ class TimeListItem extends React.PureComponent {
 		isFlexi: PropTypes.bool.isRequired,
 		isSeatMap: PropTypes.bool,
 		tourObject: PropTypes.object,
-		showTimezone: PropTypes.bool.isRequired,
+		showTimezone: PropTypes.bool,
 	};
 
 	constructor(props) {

@@ -90,10 +90,10 @@ class ProductCardList extends React.Component {
 }
 
 ProductCardList.propTypes = {
-	productIds: PropTypes.instanceOf(List).isRequired,
+	productIds: PropTypes.instanceOf(List),
 	className: PropTypes.string,
-	showCityName: PropTypes.bool.isRequired,
-	listNameInAnalytics: PropTypes.string.isRequired,
+	showCityName: PropTypes.bool,
+	listNameInAnalytics: PropTypes.string,
 	renderImagesInServer: PropTypes.bool,
 	elementsToShow: PropTypes.number,
 	elementsToSlide: PropTypes.number,

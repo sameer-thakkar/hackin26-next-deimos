@@ -16,8 +16,8 @@ const ProductFooterButton = ({ className, text, onClick }) => (
 
 ProductFooterButton.propTypes = {
 	className: PropTypes.string,
-	text: PropTypes.string.isRequired,
-	onClick: PropTypes.func.isRequired,
+	text: PropTypes.string,
+	onClick: PropTypes.func,
 };
 
 export default ProductFooterButton;

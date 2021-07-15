@@ -11,7 +11,7 @@ import LazyImage from '../common/lazyImage';
 
 class CityCard extends React.Component {
 	static propTypes = {
-		city: PropTypes.object.isRequired,
+		city: PropTypes.object,
 		className: PropTypes.string,
 		clickUrl: PropTypes.string,
 	};

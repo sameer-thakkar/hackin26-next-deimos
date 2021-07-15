@@ -52,11 +52,11 @@ NumberPicker.defaultProps = {
 };
 
 NumberPicker.propTypes = {
-	onChange: PropTypes.func.isRequired,
-	step: PropTypes.number.isRequired,
-	minValue: PropTypes.number.isRequired,
-	maxValue: PropTypes.number.isRequired,
-	value: PropTypes.number.isRequired,
+	onChange: PropTypes.func,
+	step: PropTypes.number,
+	minValue: PropTypes.number,
+	maxValue: PropTypes.number,
+	value: PropTypes.number,
 };
 
 export default NumberPicker;

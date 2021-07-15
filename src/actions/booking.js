@@ -32,8 +32,12 @@ export const setBookingVariantId = ({ id, variantId }, changeQuery = true) => {
 	};
 };
 
-export const setBookingDate = ({ id, date }, changeQuery = true) => {
-	if (changeQuery && date) {
+
+export const setBookingDate = (
+	{ id, date, isComparisonTable },
+	changeQuery = true,
+) => {
+	if (changeQuery && date && !isComparisonTable) {
 		write('dateQuery', date);
 		changePageQuery({ [QUERY_PARAM.DATE]: date }, false);
 	}
@@ -44,9 +48,12 @@ export const setBookingDate = ({ id, date }, changeQuery = true) => {
 	};
 };
 
-export const setBookingTime = ({ id, time }, changeQuery = true) => {
+export const setBookingTime = (
+	{ id, time, isComparisonTable },
+	changeQuery = true,
+) => {
 	write('timeQuery', time);
-	if (changeQuery && time) {
+	if (changeQuery && time && !isComparisonTable) {
 		changePageQuery({ [QUERY_PARAM.TIME]: time }, false);
 	}
 	return {

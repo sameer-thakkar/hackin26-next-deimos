@@ -32,8 +32,8 @@ import {
 
 /* Utilities */
 import {
-	getAllCategoryIds,
-	getCategoryMap,
+	getAllCollectionIds,
+	getCollectionsMap,
 	getCitiesMap,
 	getCloseByCityCodes,
 	getCurrentCity,
@@ -48,7 +48,7 @@ import {
 	getDetailedCityData,
 	getRecentEntitiesFromLocalStore,
 } from 'Utils/cityUtils';
-import { getDetailedCategoryData } from 'Utils/categoryUtils';
+import { getDetailedCollectionData } from 'Utils/categoryUtils';
 import { getWebPathString } from 'Utils/urlUtils';
 
 /* Typography */
@@ -233,14 +233,14 @@ const ImagePlaceholderBlock = styled.div`
 
 class UniversalSearchElements extends Component {
 	static propTypes = {
-		citiesMap: PropTypes.object.isRequired,
-		cityCodes: PropTypes.object.isRequired,
-		closeByCityCodes: PropTypes.object.isRequired,
-		onMountDispatch: PropTypes.func.isRequired,
-		onCitySelected: PropTypes.func.isRequired,
+		citiesMap: PropTypes.object,
+		cityCodes: PropTypes.object,
+		closeByCityCodes: PropTypes.object,
+		onMountDispatch: PropTypes.func,
+		onCitySelected: PropTypes.func,
 		user: PropTypes.object,
 		params: PropTypes.object,
-		host: PropTypes.string.isRequired,
+		host: PropTypes.string,
 		cookies: PropTypes.object,
 	};
 
@@ -380,7 +380,7 @@ class UniversalSearchElements extends Component {
 					countryAndCityDescription = countryName;
 					break;
 				case 'collections':
-					pageHref = `${lang ? `/${lang}` : ''}/category/${id}`;
+					pageHref = `${lang ? `/${lang}` : ''}/collection/${id}`;
 					countryAndCityDescription = `${cityName}${
 						countryName ? `, ${countryName}` : ''
 					}`;
@@ -494,7 +494,7 @@ class UniversalSearchElements extends Component {
 									break;
 								case 'collections':
 									searchTypeIcon = <CollectionsSvg />;
-									pageLinkHref = `/[lang]/category/[id]?id=${id}&lang=${
+									pageLinkHref = `/[lang]/collection/[id]?id=${id}&lang=${
 										lang ? lang : 'en'
 									}`;
 									pageLinkAs = isRecentSearches
@@ -537,7 +537,7 @@ class UniversalSearchElements extends Component {
 							}
 							if (isTopCollections) {
 								searchTypeIcon = <CollectionsSvg />;
-								pageLinkHref = `/[lang]/category/[id]?id=${id}&lang=${
+								pageLinkHref = `/[lang]/collection/[id]?id=${id}&lang=${
 									lang ? lang : 'en'
 								}`;
 								pageLinkAs =
@@ -604,8 +604,8 @@ class UniversalSearchElements extends Component {
 			closeByCityCodes,
 			lang,
 			currentCity,
-			categoryMap,
-			categoryIds,
+			collectionsMap,
+			collectionIds,
 		} = this.props;
 		let cityDisplayName = '';
 		if (currentCity) {
@@ -691,9 +691,9 @@ class UniversalSearchElements extends Component {
 						<Conditional if={showCloseByCities}>
 							{this.renderSearchResults({
 								title: strings.TOP_COLLECTIONS,
-								results: getDetailedCategoryData(
-									categoryIds,
-									categoryMap,
+								results: getDetailedCollectionData(
+									collectionIds,
+									collectionsMap,
 								),
 								numberOfResults: 5,
 								isNearBy: true,
@@ -757,8 +757,8 @@ const mapStateToProps = state => ({
 	closeByCityCodes: getCloseByCityCodes(state),
 	user: getUser(state),
 	currentCity: getCurrentCity(state),
-	categoryMap: getCategoryMap(state),
-	categoryIds: getAllCategoryIds(state),
+	collectionsMap: getCollectionsMap(state),
+	collectionIds: getAllCollectionIds(state),
 	host: getHost(state),
 });
 

@@ -9,7 +9,8 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import styled from 'styled-components';
 import PriceInfo from 'Components/common/priceInfo';
 import colors from 'Static/typography/colors';
-import { INVENTORY_DURATION_TYPE, TYPE_LABELS } from 'Constants/constants';
+import { INVENTORY_DURATION_TYPE } from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const TourTimeList = styled.div`
 	display: grid;

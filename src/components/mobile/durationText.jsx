@@ -6,8 +6,8 @@ import { DurationIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 class DurationText extends React.PureComponent {
 	static propTypes = {
-		inventoryType: PropTypes.string.isRequired,
-		duration: PropTypes.string.isRequired,
+		inventoryType: PropTypes.string,
+		duration: PropTypes.string,
 	};
 
 	constructor(props) {

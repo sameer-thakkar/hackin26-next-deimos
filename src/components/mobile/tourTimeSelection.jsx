@@ -12,14 +12,14 @@ import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 
 class TourTimeSelection extends TourTimeSelectionBase {
 	static propTypes = {
-		id: PropTypes.string.isRequired,
+		id: PropTypes.string,
 		seatSVG: PropTypes.string,
-		pricing: PropTypes.object.isRequired,
-		date: PropTypes.string.isRequired,
+		pricing: PropTypes.object,
+		date: PropTypes.string,
 		filteredTime: PropTypes.string,
-		onTimeChange: PropTypes.func.isRequired,
-		onSlotChange: PropTypes.func.isRequired,
-		onStageChange: PropTypes.func.isRequired,
+		onTimeChange: PropTypes.func,
+		onSlotChange: PropTypes.func,
+		onStageChange: PropTypes.func,
 		availableSeatsMap: PropTypes.object,
 	};
 

@@ -7,27 +7,16 @@ import { SEO_INDEXABLE_LANGUAGE_CODES } from 'Constants/constants';
 import { getWhitelistedCategoryUrl } from './categoryUtils';
 import { strings } from 'Constants/strings';
 
-const getTitleForCity = cityName => {
-	let title = strings.formatString(
-		strings.META_DATA.CITIES_FEED.TITLE,
-		cityName,
-		new Date().getFullYear(),
-	);
-	if (title.length > 69)
-		title = strings.formatString(
-			strings.META_DATA.CITIES_FEED.TITLE_SHORT,
-			cityName,
-		);
-	return title;
-};
-
-// To be called from server end
 const getTitle = ({ store }) => {
 	const currentCityCode = store.getState().getIn(['city', 'currentCityCode']);
 	const cityName = store
 		.getState()
 		.getIn(['city', 'citiesMap', currentCityCode, 'displayName']);
-	return getTitleForCity(cityName);
+	return strings.formatString(
+		strings.META_DATA.CITIES_FEED.TITLE,
+		cityName,
+		new Date().getFullYear(),
+	);
 };
 
 const getMetaDescription = ({ store }) => {
@@ -44,10 +33,9 @@ const getMetaDescription = ({ store }) => {
 const getCanonicalUrl = ({ store, params: { lang } }) => {
 	const currentCityCode = store.getState().getIn(['city', 'currentCityCode']);
 	const apiLang = getApiString(lang);
-	const urlSlug = store
+	return store
 		.getState()
 		.getIn(['city', 'citiesMap', currentCityCode, 'urlSlugs', apiLang]);
-	return urlSlug;
 };
 
 const prePush = ({ store, params }) =>
@@ -88,11 +76,4 @@ const getMetaTags = ({ store }) => {
 	return tags;
 };
 
-export {
-	getTitle,
-	getMetaDescription,
-	getCanonicalUrl,
-	prePush,
-	getTitleForCity,
-	getMetaTags,
-};
+export { getTitle, getMetaDescription, getCanonicalUrl, prePush, getMetaTags };

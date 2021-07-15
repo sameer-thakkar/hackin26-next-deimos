@@ -192,8 +192,8 @@ const Alert = ({ images, info }) => {
 };
 
 Alert.propTypes = {
-	info: PropTypes.string.isRequired,
-	images: PropTypes.array.isRequired,
+	info: PropTypes.string,
+	images: PropTypes.array,
 };
 
 export default Alert;

@@ -1,11 +1,24 @@
+
+/* Node Dependencies */
 import React from 'react';
-import Price from './price';
 import styled from 'styled-components';
-import fonts from 'Static/typography/fonts';
-import colors from 'Static/typography/colors';
-import Conditional from './conditional';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Components/Containers */
+import Price from 'Components/common/price';
+import Conditional from 'Components/common/conditional';
+
+/* Constants */
 import { strings } from 'Constants/strings';
+
+/* Utilities */
 import { getSavingsPercent, getSavingsString } from 'Utils/productUtils';
+
+/* Typography */
+
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
 
 export const StyledPriceBlock = styled.div`
 	display: grid;
@@ -18,40 +31,34 @@ export const StyledPriceBlock = styled.div`
 
 	.tour-price {
 		grid-column: 1 / 2;
-		font-family: ${fonts.GRAPHIK};
-		font-style: normal;
-		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-		font-size: 1.6em;
-		line-height: 1;
+		color: ${colors.GREY['66']};
+		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+		line-height: 16px;
 	}
 
 	.tour-scratch-price {
 		grid-column: 1 / 3;
-		font-family: ${fonts.AVENIR};
-		font-style: normal;
-		font-weight: normal;
-		font-size: 1.2em;
-		line-height: 1.1;
-		color: ${colors.GREY['66']};
+		color: ${colors.GREY['88']};
+		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_XS)};
 		text-transform: lowercase;
 
 		& > span {
+			color: ${colors.GREY['88']};
+			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_XS)};
 			text-transform: uppercase;
 			text-decoration: line-through;
-			color: ${colors.GREY['66']};
 		}
 	}
 `;
 
 export const SavedTag = styled.div`
-	font-family: ${fonts.AVENIR};
+	padding: 0.2rem 0.4rem;
+	background-color: ${colors.BACKGROUND_GREEN};
 	grid-column: 2 / 3;
-	font-weight: 500;
-	font-size: 1em;
-	line-height: 1.2;
-	border-radius: 0.3em;
-	color: ${colors.GREY['66']};
-	margin-bottom: 0.1em; // hack to align text with price.
+	border-radius: 0.2em;
+	${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
+	color: ${colors.GREEN_3};
+	text-transform: none;
 `;
 
 const StyledUnavailableTag = styled.div`

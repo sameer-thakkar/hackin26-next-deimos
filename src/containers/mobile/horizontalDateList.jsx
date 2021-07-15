@@ -34,18 +34,18 @@ class HorizontalDateList extends React.Component {
 	}
 
 	static propTypes = {
-		id: PropTypes.string.isRequired,
-		pricing: PropTypes.object.isRequired,
+		id: PropTypes.string,
+		pricing: PropTypes.object,
 		selectedDate: PropTypes.string,
-		onDateChange: PropTypes.func.isRequired,
+		onDateChange: PropTypes.func,
 		onClickMoreDates: PropTypes.func,
 		isCalendarOpen: PropTypes.bool,
 		onClickNextAvailableDate: PropTypes.func,
 		isNextAvailableDateClick: PropTypes.bool,
-		inventoryStructure: PropTypes.string.isRequired,
+		inventoryStructure: PropTypes.string,
 		isSeatMap: PropTypes.bool,
-		location: PropTypes.object.isRequired,
-		cookies: PropTypes.object.isRequired,
+		location: PropTypes.object,
+		cookies: PropTypes.object,
 	};
 
 	constructor(props) {

@@ -14,13 +14,13 @@ import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
 
 class HeaderUserBox extends React.Component {
 	static propTypes = {
-		user: PropTypes.object.isRequired,
+		user: PropTypes.object,
 		onSignOut: PropTypes.func,
 		currentPage: PropTypes.string,
-		wishlistCount: PropTypes.number.isRequired,
+		wishlistCount: PropTypes.number,
 		showWishlist: PropTypes.bool,
 		host: PropTypes.string,
-		loginConfig: PropTypes.object.isRequired,
+		loginConfig: PropTypes.object,
 		checkoutFlow: PropTypes.bool,
 	};
 

@@ -35,8 +35,8 @@ class ConciergeCommentElements extends React.PureComponent {
 
 ConciergeCommentElements.propTypes = {
 	comment: PropTypes.string,
-	onCommentChange: PropTypes.func.isRequired,
-	cookies: PropTypes.object.isRequired,
+	onCommentChange: PropTypes.func,
+	cookies: PropTypes.object,
 };
 
 const mapStateToProps = (state, ownProps) => {

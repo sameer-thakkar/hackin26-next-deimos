@@ -55,10 +55,10 @@ const mapDispatchToProps = dispatch => ({
 });
 
 NotFoundElements.propTypes = {
-	currentPage: PropTypes.string.isRequired,
-	onCityChange: PropTypes.func.isRequired,
+	currentPage: PropTypes.string,
+	onCityChange: PropTypes.func,
 	cookies: PropTypes.object,
-	host: PropTypes.string.isRequired,
+	host: PropTypes.string,
 };
 
 const NotFound = withCookies(

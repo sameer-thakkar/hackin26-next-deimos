@@ -8,13 +8,13 @@ const ShowAllElement = props => (
 );
 
 ShowAllElement.propTypes = {
-	showAllListicles: PropTypes.func.isRequired,
+	showAllListicles: PropTypes.func,
 };
 
 export default class ExpandableCategoryListicle extends React.Component {
 	static propTypes = {
-		listicles: PropTypes.array.isRequired,
-		maxElementsVisible: PropTypes.number.isRequired,
+		listicles: PropTypes.array,
+		maxElementsVisible: PropTypes.number,
 	};
 
 	constructor(props) {

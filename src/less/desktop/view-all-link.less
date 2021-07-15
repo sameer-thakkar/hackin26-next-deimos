@@ -9,18 +9,10 @@
 	display: inline-flex;
 	align-items: center;
 	cursor: pointer;
-
-	.view-all-link-text {
-		font-size: 1.6rem;
-		color: @core-charcoal;
-		line-height: 1.6rem;
-	}
-
 	.view-all-link-arrow {
 		width: 2rem;
 		height: 2rem;
 		margin: 0 1rem;
-		.core-transition(all 0.2s ease);
 	}
 
 	svg {
@@ -28,16 +20,5 @@
 		width: 1.0666666667em;
 		margin-left: 0.533333335em;
 		stroke: @core-charcoal;
-	}
-
-	&:hover {
-		span {
-			color: @core-blue;
-		}
-
-		svg {
-			stroke: @core-blue;
-			.core-transform(translateX(0.1em));
-		}
 	}
 }

@@ -234,15 +234,15 @@ const SideBarAlert = ({
 };
 
 SideBarAlert.propTypes = {
-	tourId: PropTypes.number.isRequired,
-	imageSvgSymbol: PropTypes.string.isRequired,
-	alertHeader: PropTypes.string.isRequired,
-	alertContent: PropTypes.string.isRequired,
-	buttonText: PropTypes.string.isRequired,
-	buttonColor: PropTypes.string.isRequired,
-	sendAlertData: PropTypes.func.isRequired,
-	alertType: PropTypes.string.isRequired,
-	currentCityCode: PropTypes.string.isRequired,
+	tourId: PropTypes.number,
+	imageSvgSymbol: PropTypes.string,
+	alertHeader: PropTypes.string,
+	alertContent: PropTypes.string,
+	buttonText: PropTypes.string,
+	buttonColor: PropTypes.string,
+	sendAlertData: PropTypes.func,
+	alertType: PropTypes.string,
+	currentCityCode: PropTypes.string,
 };
 
 export default SideBarAlert;

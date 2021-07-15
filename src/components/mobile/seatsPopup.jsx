@@ -11,8 +11,8 @@ const SeatsPopup = ({ show, text }) => (
 );
 
 SeatsPopup.propTypes = {
-	show: PropTypes.bool.isRequired,
-	text: PropTypes.string.isRequired,
+	show: PropTypes.bool,
+	text: PropTypes.string,
 };
 
 export default SeatsPopup;

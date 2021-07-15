@@ -155,9 +155,9 @@ export default function ReviewElement({
 
 ReviewElement.propTypes = {
 	nonCustomerName: PropTypes.string,
-	rating: PropTypes.number.isRequired,
-	title: PropTypes.string.isRequired,
-	content: PropTypes.string.isRequired,
+	rating: PropTypes.number,
+	title: PropTypes.string,
+	content: PropTypes.string,
 	reviewerImageUrl: PropTypes.string,
 	reviewTime: PropTypes.number,
 };

@@ -1,0 +1,421 @@
+/* Node Dependencies */
+import React from 'react';
+import { connect } from 'react-redux';
+import classNames from 'classnames';
+
+/* Components/Containers */
+import ProductCard from 'Components/common/productCardComponent';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import Conditional from 'Components/common/conditional';
+import ShimmerBlock from 'Components/desktop/shimmerBlock';
+import DateListWrapper from 'Containers/desktop/dateListWrapper';
+import ReadMoreBox from 'Components/common/readMoreBox';
+
+/* Assets */
+import {
+	TickSvg,
+	ClockSvg,
+	CrossCircleSvg,
+	TickCircleSvg,
+} from 'Assets/svg/collections';
+import { ChevronRight } from 'Assets/svg/productCard';
+
+/* Utilities */
+import { getProductCard } from 'Utils/stateUtils';
+import { trackButtonClick } from 'Utils/analytics';
+import {
+	formatDurationToHoursMinutes,
+	getDurationInHours,
+} from 'Utils/dateUtils';
+import { getApiString } from 'Utils/urlUtils';
+
+/* Redux Store */
+import { fetchPricing } from 'Thunks/pricing';
+import { resetBookingStore } from 'Actions/booking';
+
+/* Constants */
+import { strings } from 'Constants/strings';
+import { EN } from 'Static/labels/english';
+import { CANCELLATION_POLICY } from 'Constants/constants';
+
+/* Styled Components */
+import {
+	TableContainer,
+	TableRow,
+	TableRowSection,
+	RowHeading,
+	TableRowElement,
+	TableRowDivider,
+	SvgContainer,
+	BookNowButton,
+	TableText,
+	MoreDetailsSection,
+	AvailabilityContainer,
+	AvailabilitySection,
+	InclusionsContainer,
+} from 'Containers/desktop/comparisonTableStyles';
+
+const BookNowLink = ({ lang, id }) => {
+	const booingFlowUrl = `/${
+		lang && lang !== 'en' ? `${lang}/` : ''
+	}book/${id}/select`;
+	return (
+		<BookNowButton
+			href={booingFlowUrl}
+			className={'link-wrapper'}
+			onClick={() =>
+				trackButtonClick({
+					buttonText: EN.CBB_BOOK_NOW,
+					intent: 'Book',
+				})
+			}
+		>
+			<LSpan className={'link-text'}>{strings.CBB_BOOK_NOW}</LSpan>
+		</BookNowButton>
+	);
+};
+
+const InclusionElement = ({ children }) => (
+	<InclusionsContainer>
+		<SvgContainer className={'inclusion-container'}>
+			<TickSvg className={'tick-icon'} />
+		</SvgContainer>
+		<TableText className={'table-text'}>{children}</TableText>
+	</InclusionsContainer>
+);
+
+const MoreDetailsLink = ({ urlSlug }) => {
+	return (
+		<a
+			href={urlSlug}
+			target={'_blank'}
+			className={'product-page-link'}
+			rel='noreferrer'
+		>
+			<MoreDetailsSection>
+				<TableText className={'table-text more-details'}>
+					{strings.COLLECTIONS_PAGE.COMPARISON_TABLE.MORE_DETAILS}
+				</TableText>
+				<SvgContainer>
+					<ChevronRight className={'tick-icon'} />
+				</SvgContainer>
+			</MoreDetailsSection>
+		</a>
+	);
+};
+
+const fetchPricingForPicks = async (
+	picksInfoIds,
+	onFetchPricing,
+	onResetBookingStore,
+) => {
+	await Promise.all(
+		picksInfoIds.map(id =>
+			onResetBookingStore({
+				id,
+			}),
+		),
+	);
+	await Promise.all(
+		picksInfoIds.map(id =>
+			onFetchPricing({
+				productId: id,
+			}),
+		),
+	);
+};
+
+const productDetailsSection = ({ picksInfoIds }) =>
+	picksInfoIds.map((id, index) => {
+		const elementClassName = classNames({
+			'no-margin-right': index === picksInfoIds.length - 1,
+			'margin-adjust': true,
+		});
+		return (
+			<TableRowElement className={elementClassName} key={id}>
+				<ProductCard id={id} isComparisonTable />
+			</TableRowElement>
+		);
+	});
+
+const productAvailabilitySection = ({
+	picksInfoIds,
+	hasInventoryLoaded,
+	lang,
+	picksTourInfo,
+}) =>
+	picksInfoIds.map((id, index) => {
+		const elementClassName = classNames({
+			'no-margin-right': index === picksInfoIds.length - 1,
+		});
+		return (
+			<TableRowElement className={elementClassName} key={id}>
+				<AvailabilityContainer>
+					<Conditional if={!hasInventoryLoaded}>
+						<AvailabilitySection>
+							{Array.from(new Array(5), _ => (
+								<ShimmerBlock />
+							))}
+						</AvailabilitySection>
+					</Conditional>
+					<Conditional if={hasInventoryLoaded}>
+						<AvailabilitySection>
+							<DateListWrapper
+								id={id}
+								isComparisonTable
+								lang={lang}
+								comparisonTableProductInfo={picksTourInfo[id]}
+							/>
+						</AvailabilitySection>
+					</Conditional>
+					<BookNowLink id={id} lang={lang} />
+				</AvailabilityContainer>
+			</TableRowElement>
+		);
+	});
+
+const productDurationSection = ({ picksInfoIds, picksTourInfo }) =>
+	picksInfoIds.map((id, index) => {
+		const elementClassName = classNames({
+			'no-margin-right': index === picksInfoIds.length - 1,
+		});
+		const minDuration = picksTourInfo[id]?.minDuration;
+		const maxDuration = picksTourInfo[id]?.maxDuration;
+		let duration;
+		if (minDuration === maxDuration) {
+			if (minDuration) {
+				duration = formatDurationToHoursMinutes(minDuration);
+			}
+		} else {
+			if (minDuration && maxDuration) {
+				duration = `${formatDurationToHoursMinutes(
+					minDuration,
+				)} - ${formatDurationToHoursMinutes(maxDuration)}`;
+			}
+		}
+		if (!duration) {
+			duration =
+				strings.COLLECTIONS_PAGE.COMPARISON_TABLE.FLEXIBLE_DURATION;
+		}
+		return (
+			<TableRowElement className={elementClassName} key={id}>
+				<TableText className={'table-text'}>{duration}</TableText>
+			</TableRowElement>
+		);
+	});
+
+const productInclusionsSection = ({ picksInfoIds, picksTourInfo }) =>
+	picksInfoIds.map((id, index) => {
+		const inclusionInfo = picksTourInfo[id]?.inclusions
+			.replace(/<li>/g, '')
+			.replace(/<[/]li>/g, ':')
+			.replace(/<ul>/g, '')
+			.replace(/<[/]ul>/g, '')
+			.split(':');
+		if (inclusionInfo) inclusionInfo.splice(-1, 1);
+		const elementClassName = classNames({
+			'no-margin-right': index === picksInfoIds.length - 1,
+			inclusions: true,
+			'opaque-background': true,
+		});
+		return (
+			<TableRowElement className={elementClassName} key={id}>
+				<ReadMoreBox
+					height={100}
+					isInclusions
+					expandedClassName={`inclusion_${id}`}
+				>
+					{inclusionInfo.map(info => (
+						<InclusionElement key={id}>{info}</InclusionElement>
+					))}
+				</ReadMoreBox>
+			</TableRowElement>
+		);
+	});
+
+const productCancellationSection = ({ picksInfoIds, picksTourInfo }) =>
+	picksInfoIds.map((id, index) => {
+		const elementClassName = classNames({
+			'no-margin-right': index === picksInfoIds.length - 1,
+		});
+		const cancellationPolicyInfo = picksTourInfo[id].cancellationPolicy;
+		let cancellationPolicy;
+		let cancellationTime;
+		if (cancellationPolicyInfo) {
+			const { cancellableUpTo, cancellable } = cancellationPolicyInfo;
+			if (cancellable) {
+				cancellationPolicy = cancellableUpTo === 0 ? 'FULL' : 'PARTIAL';
+				cancellationTime = getDurationInHours(cancellableUpTo);
+			} else {
+				cancellationPolicy = 'NONE';
+			}
+		}
+		let cancellationSvg;
+		let cancellationInfoText;
+		switch (cancellationPolicy) {
+			case CANCELLATION_POLICY.FULL: {
+				cancellationSvg = (
+					<TickCircleSvg className={'cancellation-icon'} />
+				);
+				cancellationInfoText =
+					strings.COLLECTIONS_PAGE.COMPARISON_TABLE.FREE_CANCELLATION
+						.FULL_CANCELLATION;
+				break;
+			}
+			case CANCELLATION_POLICY.PARTIAL: {
+				cancellationSvg = <ClockSvg className={'cancellation-icon'} />;
+				cancellationInfoText = strings.formatString(
+					strings.COLLECTIONS_PAGE.COMPARISON_TABLE.FREE_CANCELLATION
+						.PARTIAL_CANCELLATION,
+					cancellationTime,
+				);
+				break;
+			}
+			default:
+				cancellationSvg = (
+					<CrossCircleSvg className={'cancellation-icon'} />
+				);
+				cancellationInfoText =
+					strings.COLLECTIONS_PAGE.COMPARISON_TABLE.FREE_CANCELLATION
+						.NO_CANCELLATION;
+				break;
+		}
+		return (
+			<TableRowElement className={elementClassName} key={id}>
+				<SvgContainer className={'cancellation-icon'}>
+					{cancellationSvg}
+				</SvgContainer>
+				<TableText className={'table-text'}>
+					{cancellationInfoText}
+				</TableText>
+			</TableRowElement>
+		);
+	});
+
+const productBookNowSection = ({ picksInfoIds, picksTourInfo, lang }) =>
+	picksInfoIds.map((id, index) => {
+		const elementClassName = classNames({
+			'no-margin-right': index === picksInfoIds.length - 1,
+			'no-heading-element': true,
+			'more-details': true,
+		});
+		const urlSlug =
+			picksTourInfo[id]?.urlSlugs[getApiString(lang) || 'EN'];
+		return (
+			<TableRowElement className={elementClassName} key={id}>
+				<BookNowLink id={id} lang={lang} />
+				<MoreDetailsLink urlSlug={urlSlug} />
+			</TableRowElement>
+		);
+	});
+
+const ComparisonTable = props => {
+	const {
+		onFetchPricing,
+		picksInfoIds,
+		onResetBookingStore,
+		picksTourInfo,
+		lang,
+	} = props;
+	const [hasInventoryLoaded, setHasInventoryLoaded] = React.useState(false);
+	React.useEffect(() => {
+		fetchPricingForPicks(
+			picksInfoIds,
+			onFetchPricing,
+			onResetBookingStore,
+		).then(() => setHasInventoryLoaded(true));
+	}, []);
+	return (
+		<TableContainer>
+			<TableRow className={'sticky-wrapper'}>
+				<TableRowSection>
+					{productDetailsSection({ picksInfoIds })}
+				</TableRowSection>
+			</TableRow>
+			<TableRowDivider />
+			<TableRow>
+				<RowHeading className={'row-heading'}>
+					{strings.COLLECTIONS_PAGE.COMPARISON_TABLE.SELECT_DATE}
+				</RowHeading>
+				<TableRowSection>
+					{productAvailabilitySection({
+						picksInfoIds,
+						hasInventoryLoaded,
+						picksTourInfo,
+						lang,
+					})}
+				</TableRowSection>
+			</TableRow>
+			<TableRowDivider />
+			<TableRow>
+				<RowHeading className={'row-heading'}>
+					{strings.COLLECTIONS_PAGE.COMPARISON_TABLE.DURATION}
+				</RowHeading>
+				<TableRowSection>
+					{productDurationSection({
+						picksInfoIds,
+						picksTourInfo,
+					})}
+				</TableRowSection>
+			</TableRow>
+			<TableRowDivider />
+			<TableRow>
+				<RowHeading className={'row-heading'}>
+					{strings.COLLECTIONS_PAGE.COMPARISON_TABLE.INCLUSIONS}
+				</RowHeading>
+				<TableRowSection>
+					{productInclusionsSection({
+						picksInfoIds,
+						picksTourInfo,
+					})}
+				</TableRowSection>
+			</TableRow>
+			<TableRowDivider />
+			<TableRow>
+				<RowHeading className={'row-heading'}>
+					{
+						strings.COLLECTIONS_PAGE.COMPARISON_TABLE
+							.FREE_CANCELLATION.HEADING
+					}
+				</RowHeading>
+				<TableRowSection>
+					{productCancellationSection({
+						picksInfoIds,
+						picksTourInfo,
+					})}
+				</TableRowSection>
+			</TableRow>
+			<TableRowDivider />
+			<TableRow>
+				<TableRowSection>
+					{productBookNowSection({
+						picksInfoIds,
+						picksTourInfo,
+						lang,
+					})}
+				</TableRowSection>
+			</TableRow>
+		</TableContainer>
+	);
+};
+
+const mapStateToProps = (state, ownProps) => {
+	const {
+		comparisonTableInfo: { tourGroupIds: picksInfoIds },
+	} = ownProps;
+	let picksTourInfo = {};
+	picksInfoIds.forEach(id => {
+		picksTourInfo[id] = getProductCard(state, id).toJS();
+	});
+	return {
+		picksInfoIds,
+		picksTourInfo,
+	};
+};
+
+const mapDispatchToProps = {
+	onFetchPricing: fetchPricing,
+	onResetBookingStore: resetBookingStore,
+};
+
+export default connect(mapStateToProps, mapDispatchToProps)(ComparisonTable);

@@ -15,9 +15,9 @@ import { TrustpilotStarsSvg } from 'Assets/svg/trust';
 class WhyHeadoutStrip extends React.Component {
 	static propTypes = {
 		footerMode: PropTypes.bool,
-		host: PropTypes.string.isRequired,
-		location: PropTypes.object.isRequired,
-		showWhyHeadoutBlock: PropTypes.bool.isRequired,
+		host: PropTypes.string,
+		location: PropTypes.object,
+		showWhyHeadoutBlock: PropTypes.bool,
 	};
 
 	getWhyBlock = (symbol, title, description) => {

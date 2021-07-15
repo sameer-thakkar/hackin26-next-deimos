@@ -12,9 +12,9 @@ import { takeOutKeys } from 'Utils/gen';
 
 class SvgTourSlotList extends React.Component {
 	static propTypes = {
-		tourGroupId: PropTypes.string.isRequired,
-		pricing: PropTypes.object.isRequired,
-		selectedDate: PropTypes.string.isRequired,
+		tourGroupId: PropTypes.string,
+		pricing: PropTypes.object,
+		selectedDate: PropTypes.string,
 		selectedTime: PropTypes.string,
 		highlightedTourId: PropTypes.number,
 		onTourHover: PropTypes.func.isRequired,

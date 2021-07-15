@@ -1,21 +1,32 @@
+/* Node Modules */
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Components/Containers */
+import Conditional from 'Components/common/conditional';
+
+/* Utilities */
 import { getApiString, getWebPathString } from 'Utils/urlUtils';
 import { getCurrentPage } from 'Utils/stateUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { PAGE_TYPE, SEARCH_EVENT, SEARCH_LOCATION } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 import { trackEvent } from 'Utils/analytics';
 import { SmallSearchIconSvg } from 'Assets/svg/feedPage';
+
+/* Constants */
+import { PAGE_TYPE, SEARCH_EVENT, SEARCH_LOCATION } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import Conditional from 'Components/common/conditional';
 
 const SearchInputWrapper = styled.div`
-	border-radius: 4px !important;
-	background: ${colors.WHITE} !important;
+	border-radius: 8px;
+	background: ${colors.WHITE};
 	border: 1px solid ${colors.GREY['E2']};
 	${props =>
 		props.searchLocation === SEARCH_LOCATION.MID
@@ -31,6 +42,12 @@ const SearchInputWrapper = styled.div`
 		svg {
 			width: 1.6em;
 			height: 1.6em;
+		}
+	}
+	input {
+		&::placeholder {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+			color: ${colors.GREY['9F']};
 		}
 	}
 	input {

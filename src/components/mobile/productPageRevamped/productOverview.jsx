@@ -109,7 +109,7 @@ const ProductOverview = ({ product, cookies }) => {
 };
 
 ProductOverview.propTypes = {
-	product: PropTypes.object.isRequired,
+	product: PropTypes.object,
 	cookies: PropTypes.object,
 	disableTranslate: PropTypes.bool.isRequired,
 };

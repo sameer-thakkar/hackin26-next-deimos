@@ -9,10 +9,10 @@ import { formatDateToYYYYMMDD } from 'Utils/dateUtils';
 
 class DateList extends React.Component {
 	static propTypes = {
-		dateList: PropTypes.object.isRequired,
+		dateList: PropTypes.object,
 		selectedDate: PropTypes.object,
-		clickable: PropTypes.object.isRequired,
-		onDateChange: PropTypes.func.isRequired,
+		clickable: PropTypes.object,
+		onDateChange: PropTypes.func,
 	};
 
 	getSearchedDatesComponent() {

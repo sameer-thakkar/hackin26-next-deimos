@@ -20,13 +20,13 @@ if (!isServer()) {
 
 class SurveyModal extends React.PureComponent {
 	static propTypes = {
-		surveyName: PropTypes.string.isRequired,
-		onClose: PropTypes.func.isRequired,
-		onSubmit: PropTypes.func.isRequired,
-		isOpen: PropTypes.bool.isRequired,
+		surveyName: PropTypes.string,
+		onClose: PropTypes.func,
+		onSubmit: PropTypes.func,
+		isOpen: PropTypes.bool,
 		imageUrl: PropTypes.string,
-		choiceList: PropTypes.array.isRequired,
-		title: PropTypes.string.isRequired,
+		choiceList: PropTypes.array,
+		title: PropTypes.string,
 		subtitle: PropTypes.string,
 	};
 

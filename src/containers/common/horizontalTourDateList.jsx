@@ -18,7 +18,7 @@ import CombosDualMonthCalendar from '../desktop/combosDualMonthCalendar';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { trackEvent } from 'Utils/analytics';
 import { getFontDetailsByLabel } from '@headout/aer';
-import { TYPE_LABELS } from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
 import { formatPrice } from 'Utils/gen';
 import {
 	getListingPriceFromPriceProfile,

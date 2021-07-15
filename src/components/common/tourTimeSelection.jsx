@@ -6,14 +6,14 @@ import { filterSeatMapBySlot } from 'Utils/seatmapUtils';
 class TourTimeSelection extends React.Component {
 	static propTypes = {
 		seatSVG: PropTypes.string,
-		pricing: PropTypes.object.isRequired,
-		booking: PropTypes.object.isRequired,
-		date: PropTypes.string.isRequired,
+		pricing: PropTypes.object,
+		booking: PropTypes.object,
+		date: PropTypes.string,
 		filteredTime: PropTypes.string,
-		onTimeChange: PropTypes.func.isRequired,
-		onSlotChange: PropTypes.func.isRequired,
+		onTimeChange: PropTypes.func,
+		onSlotChange: PropTypes.func,
 		availableSeatsMap: PropTypes.object,
-		cookies: PropTypes.object.isRequired,
+		cookies: PropTypes.object,
 	};
 
 	state = {

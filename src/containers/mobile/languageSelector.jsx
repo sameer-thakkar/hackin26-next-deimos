@@ -1,21 +1,29 @@
+/* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import { fromJS, Map } from 'immutable';
+
+/* Components */
+import SelectorModal from 'Components/mobile/selectorModal';
+import { notify } from 'Components/common/notify';
+
+/* Utilities */
 import {
 	getApiString,
 	getLocationObjectFromRouter,
 	getStringifiedQueryFromObject,
 } from 'Utils/urlUtils';
-import SelectorModal from 'Components/mobile/selectorModal';
 import { filterPredicateFactory } from 'Utils/gen';
-import { notify } from 'Components/common/notify';
-import { strings } from 'Constants/strings';
 import { getLocalizationLabels } from 'Utils/localizationUtils';
 import { changeLanguage } from 'Actions/language';
 import { getPageDataFromLocation } from 'Utils/appUtils';
+
+/* Constants */
+import { strings } from 'Constants/strings';
+
 
 class LanguageSelectorElements extends React.Component {
 	static propTypes = {
@@ -23,7 +31,7 @@ class LanguageSelectorElements extends React.Component {
 		location: PropTypes.object,
 		paramLang: PropTypes.string,
 		deactivateModal: PropTypes.func,
-		cookies: PropTypes.object.isRequired,
+		cookies: PropTypes.object,
 	};
 
 	getSelectionList = () =>

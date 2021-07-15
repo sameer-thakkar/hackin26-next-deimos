@@ -33,11 +33,11 @@ import { strings } from 'Constants/strings';
 
 class TimeList extends React.PureComponent {
 	static propTypes = {
-		id: PropTypes.string.isRequired,
-		pricing: PropTypes.object.isRequired,
-		booking: PropTypes.object.isRequired,
-		onTimeChange: PropTypes.func.isRequired,
-		product: PropTypes.object.isRequired,
+		id: PropTypes.string,
+		pricing: PropTypes.object,
+		booking: PropTypes.object,
+		onTimeChange: PropTypes.func,
+		product: PropTypes.object,
 		isDigitalExperienceCity: PropTypes.bool,
 	};
 

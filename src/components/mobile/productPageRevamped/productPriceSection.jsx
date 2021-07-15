@@ -81,7 +81,7 @@ const ProductPriceSection = ({ currency, listingPrice }) => {
 };
 
 ProductPriceSection.propTypes = {
-	currency: PropTypes.object.isRequired,
+	currency: PropTypes.object,
 	listingPrice: PropTypes.object,
 };
 

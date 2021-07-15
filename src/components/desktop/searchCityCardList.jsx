@@ -11,7 +11,7 @@ import ArrowButtonList from '../common/arrowButtonList';
 
 class SearchCityCardList extends React.Component {
 	static propTypes = {
-		cities: PropTypes.array.isRequired,
+		cities: PropTypes.array,
 		query: PropTypes.string,
 	};
 

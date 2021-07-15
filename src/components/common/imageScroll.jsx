@@ -10,7 +10,7 @@ class ImageScroll extends React.Component {
 		className: PropTypes.string,
 		elementsToSlide: PropTypes.number,
 		showScrollbar: PropTypes.bool,
-		itemsInView: PropTypes.number.isRequired,
+		itemsInView: PropTypes.number,
 		children: PropTypes.array,
 		arrowProps: PropTypes.object,
 	};

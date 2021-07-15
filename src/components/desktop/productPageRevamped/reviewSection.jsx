@@ -179,8 +179,8 @@ const ReviewSection = ({
 };
 
 ReviewSection.propTypes = {
-	product: PropTypes.object.isRequired,
-	params: PropTypes.object.isRequired,
+	product: PropTypes.object,
+	params: PropTypes.object,
 	userReviews: PropTypes.object,
 	collapsed: PropTypes.bool,
 	showCount: PropTypes.number,

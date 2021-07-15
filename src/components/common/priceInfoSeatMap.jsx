@@ -44,7 +44,7 @@ const PriceInfoSeatMap = ({ priceTag, showFrom }) => {
 };
 
 PriceInfoSeatMap.propTypes = {
-	priceTag: PropTypes.object.isRequired,
+	priceTag: PropTypes.object,
 	showFrom: PropTypes.bool,
 };
 

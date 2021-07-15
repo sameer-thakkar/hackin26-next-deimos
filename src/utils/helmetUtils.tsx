@@ -3,10 +3,11 @@ import React from 'react';
 import Head from 'next/head';
 import { connect } from 'react-redux';
 import stringToReactElement from 'htmr';
+
 /* Utilities */
-import { replaceTestingEnvURLwithProductionURL } from './urlUtils';
-import { checkNoIndex } from './hostUtils';
-import { getHost } from './stateUtils';
+import { replaceTestingEnvURLwithProductionURL } from 'Utils/urlUtils';
+import { checkNoIndex } from 'Utils/hostUtils';
+import { getHost } from 'Utils/stateUtils';
 
 const HelmetUtilities = props => {
 	const {
@@ -14,7 +15,6 @@ const HelmetUtilities = props => {
 		isNoIndex,
 		title,
 		metaTags,
-		ampUrl,
 		canonicalUrl,
 		scripts,
 		currentUrl = '',
@@ -22,6 +22,7 @@ const HelmetUtilities = props => {
 		metaDescriptionTags,
 		metaTagString,
 		children,
+		removeCanonical = false
 	} = props;
 	return (
 		<Head>
@@ -31,12 +32,12 @@ const HelmetUtilities = props => {
 					rel='canonical'
 					href={replaceTestingEnvURLwithProductionURL(canonicalUrl)}
 				/>
-			) : (
+			) : !removeCanonical ? (
 				<link
 					rel='canonical'
 					href={replaceTestingEnvURLwithProductionURL(currentUrl)}
 				/>
-			)}
+			) : null}
 			{metaTags
 				? metaTags.map((item, index) => <link key={index} {...item} />)
 				: null}

@@ -19,8 +19,8 @@ import {
 
 class TourItem extends React.Component {
 	static propTypes = {
-		id: PropTypes.string.isRequired,
-		tour: PropTypes.object.isRequired,
+		id: PropTypes.string,
+		tour: PropTypes.object,
 		inventory: PropTypes.object, // can be null also
 		isAvailable: PropTypes.bool.isRequired,
 		tourId: PropTypes.string.isRequired,

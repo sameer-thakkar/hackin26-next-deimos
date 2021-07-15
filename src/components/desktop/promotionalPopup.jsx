@@ -7,7 +7,7 @@ import ImageModal from './imageModal';
 
 class PromotionalPopup extends React.PureComponent {
 	static propTypes = {
-		location: PropTypes.object.isRequired,
+		location: PropTypes.object,
 	};
 
 	constructor(props) {

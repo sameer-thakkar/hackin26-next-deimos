@@ -78,9 +78,9 @@ GMap.defaultProps = {
 };
 
 GMap.propTypes = {
-	lat: PropTypes.number.isRequired,
-	lng: PropTypes.number.isRequired,
-	visible: PropTypes.bool.isRequired,
+	lat: PropTypes.number,
+	lng: PropTypes.number,
+	visible: PropTypes.bool,
 	width: PropTypes.string,
 	height: PropTypes.string,
 	zoom: PropTypes.number,

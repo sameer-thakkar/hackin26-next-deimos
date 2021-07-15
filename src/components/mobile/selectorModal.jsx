@@ -11,11 +11,11 @@ import { SEARCHABLE_MODAL_MIN_ITEMS } from 'Constants/constants';
 class SelectorModal extends React.Component {
 	static propTypes = {
 		className: PropTypes.string,
-		selection: PropTypes.string.isRequired,
-		selectionList: PropTypes.array.isRequired,
-		onSelectionChange: PropTypes.func.isRequired,
-		filterPredicate: PropTypes.func.isRequired,
-		deactivateModal: PropTypes.func.isRequired,
+		selection: PropTypes.string,
+		selectionList: PropTypes.array,
+		onSelectionChange: PropTypes.func,
+		filterPredicate: PropTypes.func,
+		deactivateModal: PropTypes.func,
 	};
 
 	state = {

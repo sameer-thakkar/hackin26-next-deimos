@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 
 class ProductIconList extends React.Component {
 	static propTypes = {
-		icons: PropTypes.array.isRequired,
+		icons: PropTypes.array,
 	};
 
 	shouldComponentUpdate(nextProps) {

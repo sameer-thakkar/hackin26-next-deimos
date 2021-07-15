@@ -4,7 +4,7 @@ import DropdownField from './dropdownField';
 
 class DropdownFieldValidated extends React.PureComponent {
 	static propTypes = {
-		className: PropTypes.string.isRequired,
+		className: PropTypes.string,
 		label: PropTypes.string,
 		autoComplete: PropTypes.string,
 		autoFocus: PropTypes.bool,

@@ -18,7 +18,6 @@ import { setServerPageStatus } from 'Actions/serverStatus';
 import { fetchCities } from 'Thunks/city';
 import { fetchCurrencies } from 'Thunks/currency';
 import { fetchLanguages } from 'Thunks/language';
-import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
 import { setUserAgent } from 'Actions/device';
 import { changeCity } from 'Actions/city';
 import { changeCurrency } from 'Actions/currency';
@@ -32,7 +31,6 @@ import { ProfileType } from 'Models/user';
 /* Utilities */
 import {
 	getAPIServerError,
-	getCurrentCityCode,
 	getCurrentCurrency,
 	getCurrentPage,
 	getHost,
@@ -58,7 +56,6 @@ import {
 import { isServer as isServerfromEnvUtils } from 'Utils/envUtils';
 import {
 	doesCurrentRouteIncludeString,
-	getApiString,
 	getCurrencyFromUrl,
 	getLanguageFromUrl,
 	getLocationObjectFromRouter,
@@ -68,12 +65,12 @@ import {
 } from 'Utils/urlUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
-	getLastVisitedCategoryId,
-	getLastVisitedCategoryName,
+	getLastVisitedCollectionId,
+	getLastVisitedCollectionName,
 	setCustomDimensions,
 } from 'Utils/analytics';
-import { isSignedIn } from 'Utils/userUtils';
 import { ErrorCode } from 'Server/errors';
+import { isSignedIn } from 'Utils/userUtils';
 
 /* Components/Containers */
 import Footer from 'Containers/common/footer';
@@ -88,6 +85,28 @@ import Conditional from 'Components/common/conditional';
 import CloseByCities from 'Containers/common/closeByIndices';
 import PageLoader from 'Components/common/pageLoader';
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
+const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
+	ssr: false,
+});
+const TimeUrgencyBanner = dynamic(
+	() => import('Containers/common/timeUrgencyBanner'),
+	{ ssr: false },
+);
+const TimeUrgencyPopup = dynamic(
+	() => import('Containers/common/timeUrgencyPopup'),
+	{ ssr: false },
+);
+const FacebookSDK = dynamic(() => import('Components/common/facebookSDK'));
+const SafetyDetailsModal = dynamic(
+	() => import('Containers/common/safetyDetailsModal'),
+	{ ssr: false },
+);
+const GoogleOneTapSignin = dynamic(
+	() => import('Containers/common/googleOneTapSignin'),
+	{ ssr: false },
+);
+const SmartLook = dynamic(() => import('Components/common/smartLook'));
+const Analytics = dynamic(() => import('Components/common/analytics'));
 
 /* Constants */
 import {
@@ -111,30 +130,6 @@ import { strings } from 'Constants/strings';
 import AlgoliaSearchContextProvider, {
 	AlgoliaSearchContext,
 } from 'Contexts/algoliaSearchContext';
-
-/* Dynamic Imports */
-const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
-	ssr: false,
-});
-const TimeUrgencyBanner = dynamic(
-	() => import('Containers/common/timeUrgencyBanner'),
-	{ ssr: false },
-);
-const TimeUrgencyPopup = dynamic(
-	() => import('Containers/common/timeUrgencyPopup'),
-	{ ssr: false },
-);
-const FacebookSDK = dynamic(() => import('Components/common/facebookSDK'));
-const SafetyDetailsModal = dynamic(
-	() => import('Containers/common/safetyDetailsModal'),
-	{ ssr: false },
-);
-const GoogleOneTapSignin = dynamic(
-	() => import('Containers/common/googleOneTapSignin'),
-	{ ssr: false },
-);
-const SmartLook = dynamic(() => import('Components/common/smartLook'));
-const Analytics = dynamic(() => import('Components/common/analytics'));
 
 const NonAmpAnalytics = ({ host }) => {
 	const isAmp = useAmp();
@@ -382,8 +377,8 @@ class AppElements extends App {
 			currentPageType: currentPage,
 			currentLanguage: lang ? lang.toUpperCase() : 'EN',
 			pageId: (query && id) || null,
-			lastVisitedCategoryId: getLastVisitedCategoryId(),
-			lastVisitedCategoryName: getLastVisitedCategoryName(),
+			lastVisitedCollectionId: getLastVisitedCollectionId(),
+			lastVisitedCollectionName: getLastVisitedCollectionName(),
 			currencyCode: currencyCode,
 		});
 	};
@@ -612,7 +607,6 @@ class AppElements extends App {
 						<Footer />
 					</Conditional>
 					<SmartLook cookies={fromJS(cookies)} />
-
 					<ServiceWorker key='service-worker' />
 					<Conditional if={!isBiLinkGeneratorPage}>
 						<TimeUrgencyBanner
@@ -778,25 +772,12 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 
 		const domainConfig = getDomainConfig(`https://${host}`);
 		await store.dispatch(domainConfig);
+		await Promise.all([
+			store.dispatch(fetchCities()),
+			store.dispatch(fetchCurrencies()),
+			store.dispatch(fetchLanguages()),
+		]);
 	}
-	const cityCode =
-		getApiString(query.city || '') ||
-		getCurrentCityCode(store.getState()) ||
-		'';
-	if (cityCode) {
-		await store.dispatch(
-			fetchCategoriesByCityCodeWithDepth({
-				cityCode,
-				depth: 3,
-				lang: query.lang,
-			}),
-		);
-	}
-	await Promise.all([
-		store.dispatch(fetchCities()),
-		store.dispatch(fetchCurrencies()),
-		store.dispatch(fetchLanguages()),
-	]);
 	// lang set in url slug takes precedence over cookie value
 	// as cookie gets set *after* the user has manually changed language
 	// which happens via url slug
@@ -816,7 +797,6 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const APIServerStatus = getAPIServerError(store.getState());
 	const APIServerStatusCode = APIServerStatus.statusCode;
 	const serverStatusCode = ErrorCode(pageStatusCode, APIServerStatusCode);
-
 	const isNoIndexPage =
 		pageProps?.helmetFunctions?.isNoIndex ||
 		SEO_NON_INDEXABLE_LANGUAGE_CODES.includes(lang);

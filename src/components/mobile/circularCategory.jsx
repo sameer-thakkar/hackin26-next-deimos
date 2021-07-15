@@ -32,8 +32,8 @@ const CircularCategory = ({
 );
 
 CircularCategory.propTypes = {
-	title: PropTypes.string.isRequired,
-	imageURL: PropTypes.string.isRequired,
+	title: PropTypes.string,
+	imageURL: PropTypes.string,
 	className: PropTypes.string,
 	clickUrl: PropTypes.string,
 	moreText: PropTypes.string,

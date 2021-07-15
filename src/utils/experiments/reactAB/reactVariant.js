@@ -14,7 +14,7 @@ const Variant = () => {
 };
 
 Variant.propTypes = {
-	name: PropTypes.string.isRequired,
+	name: PropTypes.string,
 	children: PropTypes.node,
 };
 

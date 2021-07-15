@@ -97,9 +97,9 @@ class EmailLoginBoxSection extends React.Component {
 }
 
 EmailLoginBoxSection.propTypes = {
-	onSend: PropTypes.func.isRequired,
-	sendLoginEmail: PropTypes.func.isRequired,
-	host: PropTypes.string.isRequired,
+	onSend: PropTypes.func,
+	sendLoginEmail: PropTypes.func,
+	host: PropTypes.string,
 };
 
 const mapStateToProps = state => ({

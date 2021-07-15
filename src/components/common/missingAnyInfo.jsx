@@ -8,7 +8,7 @@ import { BondSvgSvg, SadSvgSvg } from 'Assets/svg/product';
 
 class MissingAnyInfo extends React.Component {
 	static propTypes = {
-		product: PropTypes.object.isRequired,
+		product: PropTypes.object,
 	};
 
 	state = {

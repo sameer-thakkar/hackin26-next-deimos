@@ -1,41 +1,73 @@
 @import 'common';
 
-@date-width: 3em;
-@date-margin: 0.175em;
+@date-width: 3.22857142857em;
+
 
 .month-view {
 	overflow: auto;
 	cursor: pointer;
-	width: (@date-width + (2 * @date-margin)) * 7;
+	width: 28.2em;
+
+	.week-container{
+		display: flex;
+		width: 28.2em;
+		background: @gray-f8;
+		border-radius: 0.4em;
+	}
 
 	.week-day,
 	.month-view-day {
 		display: inline-block;
 		text-align: center;
 		width: @date-width;
-		height: @date-width;
-		margin: @date-margin;
+		margin: 0 0.4em;
+		height: 3.2em;
 		vertical-align: middle;
 		line-height: @date-width;
 		text-transform: capitalize;
+		position: relative;
 	}
-
-	.week-day {
-		font-weight: 600;
+	.today-date{
+		width: 0.4em;
+		height: 0.4em;
+		border-radius: 50%;
+		background: @pink;
+		position: absolute;
+		top: 2.4em;
+		left: 1.414285715em;
 	}
 
 	.month-view-day {
 		cursor: pointer;
+		margin-top: 1.2em;
 
 		&.prev,
 		&.next {
-			opacity: 0.6;
+			visibility: hidden;
 		}
 
 		&.highlighted {
-			border-radius: 50%;
-			background: @pink;
-			color: white;
+			border-radius: 0.6em;
+			background: @lightest-pink;
+			span.day-text {
+				color: @pink;
+			}
 		}
+
+		&:hover{
+			border-radius: 0.6em;
+			background: @gray-f0;
+		}
+	}
+
+	.week-text{
+		font-size: 1.4em;
+		color: @gray-88;
+		line-height: 1.1428571429em;
+	}
+	.day-text{
+		font-size: 1.5em;
+		color: @gray-66;
+		line-height: 1.3333333333em;
 	}
 }

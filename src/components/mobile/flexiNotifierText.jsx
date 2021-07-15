@@ -6,7 +6,7 @@ import { InfoIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 class FlexiNotifierText extends React.PureComponent {
 	static propTypes = {
-		inventoryType: PropTypes.string.isRequired,
+		inventoryType: PropTypes.string,
 	};
 
 	constructor(props) {

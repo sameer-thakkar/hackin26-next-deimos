@@ -8,10 +8,12 @@ import {
 } from 'Utils/paymentUtils';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
-import { PAYMENT_METHOD_ICONS, TYPE_LABELS } from 'Constants/constants';
+import { PAYMENT_METHOD_ICONS } from 'Constants/constants';
 import SelectionModal from 'Components/mobile/selectionModal';
 import AcceptedPaymentMethods from 'Components/common/acceptedPaymentMethods';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
 
 const PaymentMethodSelection = ({
 	selectedPaymentMethod,
@@ -109,11 +111,11 @@ const PaymentMethodSelection = ({
 };
 
 PaymentMethodSelection.propTypes = {
-	selectedPaymentMethod: PropTypes.string.isRequired,
-	paymentMethodsInfo: PropTypes.array.isRequired,
-	onChange: PropTypes.func.isRequired,
-	setFieldValue: PropTypes.func.isRequired,
-	toggleBookButton: PropTypes.func.isRequired,
+	selectedPaymentMethod: PropTypes.string,
+	paymentMethodsInfo: PropTypes.array,
+	onChange: PropTypes.func,
+	setFieldValue: PropTypes.func,
+	toggleBookButton: PropTypes.func,
 	customFieldValues: PropTypes.object,
 	forceValidate: PropTypes.bool,
 };

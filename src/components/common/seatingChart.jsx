@@ -5,7 +5,7 @@ import { getMaxSubarrayIncreasingByN } from 'Utils/arrayUtils';
 
 export default class SeatingChart extends React.Component {
 	static propTypes = {
-		svg: PropTypes.string.isRequired,
+		svg: PropTypes.string,
 		className: PropTypes.string,
 		onRefreshCallback: PropTypes.func,
 		onSvgClick: PropTypes.func,

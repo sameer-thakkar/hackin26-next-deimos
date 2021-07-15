@@ -47,12 +47,12 @@ const FormInputs = props => {
 };
 
 FormInputs.propTypes = {
-	handleBlur: PropTypes.func.isRequired,
-	error: PropTypes.object.isRequired,
-	bookingIdExists: PropTypes.bool.isRequired,
-	email: PropTypes.string.isRequired,
-	bookingId: PropTypes.string.isRequired,
-	handleInputChange: PropTypes.func.isRequired,
+	handleBlur: PropTypes.func,
+	error: PropTypes.object,
+	bookingIdExists: PropTypes.bool,
+	email: PropTypes.string,
+	bookingId: PropTypes.string,
+	handleInputChange: PropTypes.func,
 };
 
 export default FormInputs;

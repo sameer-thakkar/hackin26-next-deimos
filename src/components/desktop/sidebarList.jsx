@@ -62,9 +62,9 @@ class SidebarListElements extends React.PureComponent {
 }
 
 SidebarListElements.propTypes = {
-	cityCode: PropTypes.string.isRequired,
-	categories: PropTypes.object.isRequired,
-	currentPageUrl: PropTypes.string.isRequired,
+	cityCode: PropTypes.string,
+	categories: PropTypes.object,
+	currentPageUrl: PropTypes.string,
 };
 
 const mapStateToProps = (state, ownProps) => {

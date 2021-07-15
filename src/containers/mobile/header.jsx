@@ -1,8 +1,19 @@
+/* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Components/Containers */
+import Logo from 'Containers/common/logo';
+import Modal from 'Components/common/modal';
+import CurrencySelector from 'Containers/mobile/currencySelector';
+import LanguageSelector from 'Containers/mobile/languageSelector';
+import Conditional from 'Components/common/conditional';
+
+/* Utilities */
 import { isServer } from 'Utils/envUtils';
 import {
 	getCitiesMap,
@@ -20,11 +31,7 @@ import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
 } from 'Utils/urlUtils';
-import Logo from '../common/logo';
-import { PAGE_TYPE, PROFILE_PAGE_MODAL } from 'Constants/constants';
-import Conditional from 'Components/common/conditional';
 import { getExperimentVariables } from 'Utils/experiments/experimentUtils';
-import { EXPERIMENTS } from 'Constants/experiments';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import { setGTMExperimentData } from 'Thunks/gtm';
 import {
@@ -32,37 +39,41 @@ import {
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
+
+/* Assets */
 import { GlobeIcon } from 'Assets/svg/header';
+
+/* Constants */
+import { EXPERIMENTS } from 'Constants/experiments';
+import { PAGE_TYPE, PROFILE_PAGE_MODAL } from 'Constants/constants';
+
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
-import Modal from 'Components/common/modal';
-import CurrencySelector from 'Containers/mobile/currencySelector';
-import LanguageSelector from 'Containers/mobile/languageSelector';
 
 const HeaderElementSection = styled.div`
 	display: flex;
 	margin-left: 1.6em;
 	cursor: pointer;
 	position: relative;
+	justify-content: center;
+	align-items: center;
 
 	.descriptionIcon {
-		width: 1.2em;
-		height: 1.2em;
+		width: 1.6em;
+		height: 1.6em;
 	}
 	.elementText {
-		font-size: 1.2em;
-		font-family: ${fonts.AVENIR};
-		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		color: ${colors.GREY['44']};
-		line-height: 1em;
 		margin-left: 0.3333333333em;
 	}
 	.no-margin {
 		margin-left: 0;
 	}
 	.helpIcon {
-		width: 1.2em;
-		height: 1.2em;
+		width: 1.6em;
+		height: 1.6em;
 	}
 	.modal-content {
 		overflow-y: auto;
@@ -72,6 +83,10 @@ const HeaderElementSection = styled.div`
 	.core-modal-content {
 		height: 100%;
 		width: 100%;
+	}
+	.selection-text{
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+		color: ${colors.GREY['44']};
 	}
 `;
 
@@ -83,10 +98,10 @@ class HeaderElements extends React.Component {
 		currentPage: PropTypes.string,
 		lang: PropTypes.string,
 		location: PropTypes.object,
-		host: PropTypes.string.isRequired,
+		host: PropTypes.string,
 		setGTMData: PropTypes.func,
 		gtm: PropTypes.object,
-		showSearch: PropTypes.bool.isRequired,
+		showSearch: PropTypes.bool,
 	};
 
 	state = {

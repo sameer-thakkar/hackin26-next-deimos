@@ -19,15 +19,15 @@ import PlatformUtils from 'Utils/platformUtils';
 function propsGetterWrapper(WrappedComponent) {
 	class PropsGetterComponent extends React.Component {
 		static propTypes = {
-			id: PropTypes.string.isRequired,
-			pricing: PropTypes.object.isRequired,
-			booking: PropTypes.object.isRequired,
-			onPromoCodeInputChange: PropTypes.func.isRequired,
-			onPeopleChange: PropTypes.func.isRequired,
-			onStageChange: PropTypes.func.isRequired,
-			onFetchPricing: PropTypes.func.isRequired,
-			product: PropTypes.object.isRequired,
-			location: PropTypes.object.isRequired,
+			id: PropTypes.string,
+			pricing: PropTypes.object,
+			booking: PropTypes.object,
+			onPromoCodeInputChange: PropTypes.func,
+			onPeopleChange: PropTypes.func,
+			onStageChange: PropTypes.func,
+			onFetchPricing: PropTypes.func,
+			product: PropTypes.object,
+			location: PropTypes.object,
 		};
 
 		componentDidMount() {

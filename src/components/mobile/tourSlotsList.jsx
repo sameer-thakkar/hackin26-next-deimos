@@ -8,9 +8,9 @@ const PAGE_TRANSITION = 400;
 
 export default class TourSlotsList extends TourSlotsListBase {
 	static propTypes = {
-		id: PropTypes.string.isRequired,
-		pricing: PropTypes.object.isRequired,
-		date: PropTypes.string.isRequired,
+		id: PropTypes.string,
+		pricing: PropTypes.object,
+		date: PropTypes.string,
 		highlightedTourId: PropTypes.number,
 		clickedTourId: PropTypes.number,
 		filteredTime: PropTypes.string,

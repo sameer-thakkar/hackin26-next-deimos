@@ -35,10 +35,49 @@ const internalRewrites = [
 	},
 	{ source: '/:slug/(.*)e-:id(\\d+)/', destination: '/en/tour/:id' },
 	// https://github.com/vercel/next.js/issues/8757
-	// { source: '/(.*)-c-:id(\\d+)', destination: '/category/:id' },
-	{ source: '/:lang/(.*)c-:id(\\d+)/', destination: '/:lang/category/:id' },
-	{ source: '/(.*)c-:id(\\d+)/', destination: '/en/category/:id' },
-	// cities page
+	// Collection Pages
+	{
+		source: '/:lang/(.*)-c-:id(\\d+)/',
+		destination: '/:lang/collection/:id',
+	},
+	{ source: '/(.*)-c-:id(\\d+)/', destination: '/en/collection/:id' },
+	// Category Pages
+	{
+		source: '/:lang/(.*)-ca-:id(\\d+)~:cityId(\\d+)/',
+		destination: '/:lang/category/:id?cityId=:cityId',
+	},
+	{
+		source: '/(.*)-ca-:id(\\d+)~:cityId(\\d+)/',
+		destination: '/en/category/:id?cityId=:cityId',
+	},
+	// Sub-Category Pages
+	{
+		source: '/:lang/(.*)-sc-:id(\\d+)~:cityId(\\d+)/',
+		destination: '/:lang/subcategory/:id?cityId=:cityId',
+	},
+	{
+		source: '/(.*)-sc-:id(\\d+)~:cityId(\\d+)/',
+		destination: '/en/subcategory/:id?cityId=:cityId',
+	},
+	// Global Category Pages
+	{
+		source: '/:lang/(.*)-glca-:id(\\d+)/',
+		destination: '/:lang/category/:id',
+	},
+	{
+		source: '/(.*)-glca-:id(\\d+)/',
+		destination: '/en/category/:id',
+	},
+	// Global Sub-Category Pages
+	{
+		source: '/:lang/(.*)-glsc-:id(\\d+)/',
+		destination: '/:lang/subcategory/:id',
+	},
+	{
+		source: '/(.*)-glsc-:id(\\d+)/',
+		destination: '/en/subcategory/:id',
+	},
+	// Cities Pages
 	{ source: '/:lang/(.*)city-:city/', destination: '/:lang/cities/:city' },
 	{ source: '/(.*)city-:city/', destination: '/en/cities/:city' },
 	{
@@ -101,6 +140,18 @@ const oldURLToNewURLRedirects = [
 		permanent: true,
 	},
 	{
+		source: '/:lang/cities/:city_name/',
+		destination: '/:lang/tours-city-:city_name/',
+		permanent: true,
+	},
+	{
+		source: '/cities/:city_name/',
+		destination: '/tours-city-:city_name/',
+		permanent: true,
+	},
+
+	// // Category to Collection Page
+	{
 		source: '/:lang/category/:id/:path*/',
 		destination: '/:lang/-c-:id/',
 		permanent: true,
@@ -120,14 +171,26 @@ const oldURLToNewURLRedirects = [
 		destination: '/-c-:id/',
 		permanent: true,
 	},
+
+	// Correct Collection Path
 	{
-		source: '/:lang/cities/:city_name/',
-		destination: '/:lang/tours-city-:city_name/',
+		source: '/:lang/collection/:id/:path*/',
+		destination: '/:lang/-c-:id/',
 		permanent: true,
 	},
 	{
-		source: '/cities/:city_name/',
-		destination: '/tours-city-:city_name/',
+		source: '/:lang/collection/:id/',
+		destination: '/:lang/-c-:id/',
+		permanent: true,
+	},
+	{
+		source: '/collection/:id/:path*/',
+		destination: '/-c-:id/',
+		permanent: true,
+	},
+	{
+		source: '/collection/:id/',
+		destination: '/-c-:id/',
 		permanent: true,
 	},
 ];

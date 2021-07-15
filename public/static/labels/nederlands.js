@@ -1811,8 +1811,71 @@ export const NL = {
 				'en dingen om te doen in jouw stad. Krijg exclusieve kortingen en ' +
 				'prioritaire toegang met Headout.',
 		},
+		GLOBAL_CITIES_PAGE: {
+			TITLE:
+				'Find Tours, Attractions & Event Tickets in {0} cities at Headout',
+			DESCRIPTION:
+				'Book top attractions & experiences in Dubai, Singapore, Rome, NYC, Sydney, Paris, Bangkok, and {0} more cities around the world only at Headout.',
+		},
+		ALL_EXPERIENCES_PAGE: {
+			TITLE: 'Top Attractions & Things to Do in {0} | Headout',
+			DESCRIPTION:
+				' Looking for things to do in {0}? Book through our extensive collections of activities, events, tours & other attractions in {0}.',
+		},
 	},
-
+	VIEW_ALL: 'Bekijk alles',
+	COLLECTIONS_PAGE: {
+		TOP_EXPERIENCES: 'Top Ervaringen',
+		COMPARISON_TABLE: {
+			SELECT_DATE: 'Selecteer een datum',
+			DURATION: 'Duur',
+			FLEXIBLE_DURATION: 'Flexibel',
+			INCLUSIONS: 'Inclusief',
+			MORE_DETAILS: 'Meer details',
+			FREE_CANCELLATION: {
+				HEADING: 'Gratis annuleren',
+				NO_CANCELLATION:
+					'Dit ticket kan niet worden geannuleerd, maar kan op verzoek worden verplaatst',
+				PARTIAL_CANCELLATION:
+					'Je kunt tot {0} uur van tevoren annuleren voor een volledige terugbetaling.',
+				FULL_CANCELLATION:
+					'Annuleren kan op elk moment voor de tour begint.',
+			},
+			MORE_INCLUSIONS: 'Meer inclusies',
+			LESS_INCLUSIONS: 'Minder inclusies',
+			NEXT_AVAILABLE: 'Volgende beschikbare optie',
+		},
+	},
+	TOP_ATTRACTION: {
+		GLOBAL: 'Top Attractions & Landmarks',
+		CITY: 'Top Attractions in {0}',
+		FROM: 'From',
+		ALL: 'All Attractions in {0}',
+	},
+	THINGS_TO_DO: {
+		CITY: 'Dingen om te doen in {0}',
+		GLOBAL: 'Dingen om te doen',
+	},
+	CATEGORY_PAGE: {
+		RESET: 'Reset',
+		ALL: 'alle',
+		FILTER: 'filters',
+		APPLY: 'Pas toe',
+		CATEGORIES_CITY: 'Categorieën in {0}',
+		CATEGORIES_GLOBAL: 'Categorieën wereldwijd',
+		WORLDWIDE: 'Wereldwijd',
+		NUMBERS_OF_EXPERIENCES: '{0} ervaringen',
+		NUMBERS_OF_EXPERIENCE: '{0} ervaring',
+		NO_RESULTS_FOUND: 'Geen resultaten gevonden',
+		ALL_CATEGORIES: 'Alle categorieën',
+		MIN_PRICE: 'Minimale prijs',
+		MAX_PRICE: 'Maximale prijs',
+	},
+	SHOW_MORE: 'Toon meer',
+	BREADCRUMB_HOME: 'Thuis',
+	WORLDWIDE: 'Wereldwijd',
+	NEARBY_DESTINATION: 'Bestemmingen in de buurt',
+	IN: 'in',
 	PAYMENT_METHOD: {
 		CARD: 'Creditcard of betaalpas',
 		IDEAL_CHECKOUT: 'iDEAL',

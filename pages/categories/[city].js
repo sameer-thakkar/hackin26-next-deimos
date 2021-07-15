@@ -1,48 +1,48 @@
 /* Node Dependencies */
 import React from 'react';
+import dynamic from 'next/dynamic';
+
 /* Components/Containers */
-import CollectionsPageDesktop from 'Containers/desktop/collectionsPage';
-import CollectionsPageMobile from 'Containers/mobile/collectionsPage';
-import { serverFunctions } from 'Containers/common/collectionsPage';
+import PageLoader from 'Components/common/pageLoader';
+const CategoriesPageMobile = dynamic(() =>
+	import('Containers/mobile/categoriesPage'),
+	{
+		loading: () => <PageLoader />,
+	}
+);
+
 /* Constants */
-import { PAGE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+import { GLOBAL_CITY_CODE } from 'Constants/constants';
+
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentUrl } from 'Utils/urlUtils';
 import { getSanitizedCityName } from 'Utils/gen';
-/* Redux Store/Thunks */
-import { fetchCities } from 'Thunks/city';
-import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
-import { changePage } from 'Actions/page';
-import { changeCity } from 'Actions/city';
-import { categoryStore } from 'Reducers/category';
-import { injectReducers, withReducers } from 'Store/injectReducers';
-import { strings } from 'Constants/strings';
 
-const CollectionsPageElements = props => {
-	return PlatformUtils.isDesktop() ? (
-		<CollectionsPageDesktop {...props} />
-	) : (
-		<CollectionsPageMobile {...props} />
+/* Redux Store/Thunks */
+import { changeCity } from 'Actions/city';
+import { injectReducers, withReducers } from 'Store/injectReducers';
+import { fetchCollectionsInfoByCityCode } from 'Thunks/collections';
+import { collectionsStore } from 'Reducers/collections';
+import { categoriesStore } from 'Reducers/categories';
+import { fetchCategoriesByCityCode } from 'Thunks/categories';
+
+const CategoriesPageElements = props => {
+	return PlatformUtils.isDesktop() ? null : (
+		<CategoriesPageMobile {...props} />
 	);
 };
 
-CollectionsPageElements.getInitialProps = async ({
+CategoriesPageElements.getInitialProps = async ({
 	store,
 	query,
 	req,
 	localizedStrings,
 }) => {
-	const { city, lang = 'en' } = query;
-	const {
-		isNoIndex,
-		getTitle,
-		getCanonicalUrl,
-		getMetaTags,
-		getMetaDescription,
-	} = serverFunctions;
+	const { city, lang } = query;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
-	const currentCityCode = getSanitizedCityName(city);
+	const currentCityCode = city && getSanitizedCityName(city);
 
 	injectReducers(store, reducers);
 
@@ -51,33 +51,46 @@ CollectionsPageElements.getInitialProps = async ({
 			default: localizedStrings,
 		});
 	}
-
-	await store.dispatch(changePage(PAGE_TYPE.COLLECTIONS));
-	await store.dispatch(fetchCities());
-	await store.dispatch(changeCity({ cityCode: currentCityCode }));
-	await store.dispatch(
-		fetchCategoriesByCityCodeWithDepth({
-			cityCode: currentCityCode,
-			depth: 3,
-			lang,
-		}),
-	);
+	if (currentCityCode) {
+		await store.dispatch(changeCity({ cityCode: currentCityCode }));
+	}
+	await Promise.all([
+		store.dispatch(
+			fetchCollectionsInfoByCityCode({
+				cityCode: currentCityCode || GLOBAL_CITY_CODE,
+				lang,
+				limit: 20,
+			}),
+		),
+		store.dispatch(
+			fetchCategoriesByCityCode({
+				cityCode: currentCityCode || GLOBAL_CITY_CODE,
+				lang,
+			}),
+		),
+		store.dispatch(
+			fetchCategoriesByCityCode({
+				cityCode: GLOBAL_CITY_CODE,
+				lang
+			}),
+		),
+	]);
 
 	return {
-		params: query,
+		cityCode: currentCityCode,
+		lang,
 		helmetFunctions: {
-			title: getTitle({ store }),
-			canonicalUrl: getCanonicalUrl({ params: query, store }),
-			metaDescription: getMetaDescription({ store }),
-			metaTags: getMetaTags({ params: query }),
-			isNoIndex: isNoIndex(),
+			isNoIndex: true,
 			currentUrl,
+			removeCanonical: true
 		},
 	};
 };
 
 const reducers = {
-	categoryStore,
+	collectionsStore,
+	categoriesStore,
 };
 
-export default withReducers(CollectionsPageElements, reducers);
+const CategoriesPage = withReducers(CategoriesPageElements, reducers);
+export default CategoriesPage;

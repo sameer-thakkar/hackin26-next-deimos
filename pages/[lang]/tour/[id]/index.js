@@ -193,7 +193,6 @@ ProductPageElements.getInitialProps = async ctx => {
 	await store.dispatch(fetchProduct({ id, lang, req }));
 	await store.dispatch(fetchSimilarProducts({ id, lang, req }));
 	await store.dispatch(fetchSlots({ id, forDays: 10 }));
-
 	await store.dispatch(fetchReviewsByTgid({ tgId: id, limit: 500 }));
 
 	const { urlSlugs, canonicalUrl } = getProduct(store.getState(), id);

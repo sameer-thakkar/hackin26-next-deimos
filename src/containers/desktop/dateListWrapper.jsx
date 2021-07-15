@@ -1,15 +1,23 @@
+/* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { getPricing } from 'Utils/stateUtils';
-import { isSingleDateProduct } from 'Utils/bookingFlowUtils';
-import HorizontalDateList from './horizontalDateList';
-import SingleDateBlock from '../common/singleDate';
+import classNames from 'classnames';
 
-class DateListWrapperElem extends React.Component {
+/* Components/Containers */
+import HorizontalDateList from 'Containers/desktop/horizontalDateList';
+import SingleDateBlock from 'Containers/common/singleDate';
+
+/* Utilities */
+import { getPricing, getProduct } from 'Utils/stateUtils';
+import { isSingleDateProduct } from 'Utils/bookingFlowUtils';
+
+// whyDidYouUpdate(React, {include: /^HorizontalDateList/, exclude: /^Connect/});
+
+class DateListWrapperElem extends React.PureComponent {
 	static propTypes = {
-		id: PropTypes.string.isRequired,
-		pricing: PropTypes.object.isRequired,
+		id: PropTypes.string,
+		inventoryStructure: PropTypes.string,
 		isDiscountedFutureProduct: PropTypes.bool,
 	};
 
@@ -33,11 +41,18 @@ class DateListWrapperElem extends React.Component {
 	render() {
 		const {
 			id,
+			isComparisonTable,
+			lang,
+			comparisonTableProductInfo,
 			pricing: { inventoryStructure },
 		} = this.props;
 		const { isCalendarOpen } = this.state;
+		const dateListWrapperClassName = classNames({
+			'date-list-wrapper': true,
+			'comparison-table': isComparisonTable,
+		});
 		return (
-			<div className='date-list-wrapper'>
+			<div className={dateListWrapperClassName}>
 				{isSingleDateProduct(inventoryStructure) ? (
 					<SingleDateBlock id={id} />
 				) : (
@@ -46,6 +61,9 @@ class DateListWrapperElem extends React.Component {
 						onClickMoreDates={this.onMoreDatesClick}
 						isCalendarOpen={isCalendarOpen}
 						onClose={this.onCalendarClose}
+						isComparisonTable={isComparisonTable}
+						lang={lang}
+						comparisonTableProductInfo={comparisonTableProductInfo}
 					/>
 				)}
 			</div>

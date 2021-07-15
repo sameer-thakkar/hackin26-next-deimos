@@ -11,16 +11,16 @@ import { getHumanReadableTime } from 'Utils/dateUtils';
 
 class TimeListItem extends React.PureComponent {
 	static propTypes = {
-		inventory: PropTypes.object.isRequired,
-		isActive: PropTypes.bool.isRequired,
-		isFlexibleStart: PropTypes.bool.isRequired,
-		onTimeSlotClick: PropTypes.func.isRequired,
-		timeSlotKey: PropTypes.string.isRequired,
-		priceTag: PropTypes.object.isRequired,
+		inventory: PropTypes.object,
+		isActive: PropTypes.bool,
+		isFlexibleStart: PropTypes.bool,
+		onTimeSlotClick: PropTypes.func,
+		timeSlotKey: PropTypes.string,
+		priceTag: PropTypes.object,
 		isSeatmapFlow: PropTypes.bool,
-		tour: PropTypes.object.isRequired,
-		inventoryStructure: PropTypes.string.isRequired,
-		showTimezone: PropTypes.bool.isRequired,
+		tour: PropTypes.object,
+		inventoryStructure: PropTypes.string,
+		showTimezone: PropTypes.bool,
 	};
 
 	onClick = () => {

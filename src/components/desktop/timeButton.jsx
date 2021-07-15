@@ -19,10 +19,10 @@ const TimeButton = ({ isActive, timeSlot, onTimeSlotClick, timeSlotKey }) => (
 );
 
 TimeButton.propTypes = {
-	timeSlot: PropTypes.string.isRequired,
-	isActive: PropTypes.bool.isRequired,
-	timeSlotKey: PropTypes.string.isRequired,
-	onTimeSlotClick: PropTypes.func.isRequired,
+	timeSlot: PropTypes.string,
+	isActive: PropTypes.bool,
+	timeSlotKey: PropTypes.string,
+	onTimeSlotClick: PropTypes.func,
 };
 
 export default TimeButton;

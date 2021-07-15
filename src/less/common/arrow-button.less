@@ -4,16 +4,19 @@
 .arrow-button-wrapper {
 	position: relative;
 	height: 100%;
-	width: 4em;
+	width: 3.6em;
 	z-index: 10;
 
 	.arrow-button {
 		position: absolute;
 		top: 50%;
 		margin-top: -2em;
-		width: 4em;
-		height: 4em;
+		width: 3.6em;
+		height: 3.6em;
 		border-radius: 2em;
+		display: flex;
+		justify-content: center;
+		align-items: center;
 		.core-transition;
 
 		&:not(.flat-arrows) {
@@ -22,11 +25,10 @@
 		}
 
 		svg {
-			width: 1.5em;
-			height: 1.5em;
-			margin: 1.3em;
-			fill: @charcoal;
-			stroke: @charcoal;
+			width: 1.6em;
+			height: 1.6em;
+			fill: @gray-44;
+			stroke: @gray-44;
 			.-transition;
 		}
 
@@ -46,11 +48,6 @@
 		&:hover {
 			&:not(.flat-arrows) {
 				.-box-shadow(0 3px 10px 0 rgba(0, 0, 0, 0.2));
-			}
-
-			svg {
-				fill: @blue;
-				stroke: @blue;
 			}
 
 			&.next-button {

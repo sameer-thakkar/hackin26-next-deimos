@@ -74,8 +74,8 @@ class ShareExperience extends React.Component {
 }
 
 ShareExperience.propTypes = {
-	onClose: PropTypes.func.isRequired,
-	shareUrl: PropTypes.string.isRequired,
+	onClose: PropTypes.func,
+	shareUrl: PropTypes.string,
 };
 
 export default ShareExperience;

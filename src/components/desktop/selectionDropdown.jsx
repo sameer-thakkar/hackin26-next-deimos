@@ -87,10 +87,10 @@ const SelectionDropdown = ({
 SelectionDropdown.propTypes = {
 	className: PropTypes.string,
 	SelectedIcon: PropTypes.func,
-	selectedValue: PropTypes.string.isRequired,
-	selectedLabel: PropTypes.string.isRequired,
-	options: PropTypes.array.isRequired,
-	onChange: PropTypes.func.isRequired,
+	selectedValue: PropTypes.string,
+	selectedLabel: PropTypes.string,
+	options: PropTypes.array,
+	onChange: PropTypes.func,
 	prefixSvg: PropTypes.func,
 	forceValidate: PropTypes.bool,
 };

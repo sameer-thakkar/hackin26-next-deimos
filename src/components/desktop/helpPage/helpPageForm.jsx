@@ -70,19 +70,19 @@ const Form = props => {
 };
 
 Form.propTypes = {
-	handleBlur: PropTypes.func.isRequired,
-	handleSubmit: PropTypes.func.isRequired,
-	error: PropTypes.object.isRequired,
-	bookingIdExists: PropTypes.bool.isRequired,
-	handleHelperLineClick: PropTypes.func.isRequired,
-	userValidated: PropTypes.bool.isRequired,
-	handleRadioClick: PropTypes.func.isRequired,
-	selectedFlow: PropTypes.string.isRequired,
-	submitButtonText: PropTypes.string.isRequired,
-	helperLineText: PropTypes.string.isRequired,
-	errorMessage: PropTypes.string.isRequired,
-	email: PropTypes.string.isRequired,
-	bookingId: PropTypes.string.isRequired,
+	handleBlur: PropTypes.func,
+	handleSubmit: PropTypes.func,
+	error: PropTypes.object,
+	bookingIdExists: PropTypes.bool,
+	handleHelperLineClick: PropTypes.func,
+	userValidated: PropTypes.bool,
+	handleRadioClick: PropTypes.func,
+	selectedFlow: PropTypes.string,
+	submitButtonText: PropTypes.string,
+	helperLineText: PropTypes.string,
+	errorMessage: PropTypes.string,
+	email: PropTypes.string,
+	bookingId: PropTypes.string,
 	handleInputChange: PropTypes.func,
 };
 

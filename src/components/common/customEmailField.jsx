@@ -6,14 +6,14 @@ import { strings } from 'Constants/strings';
 
 class CustomEmailField extends React.Component {
 	static propTypes = {
-		field: PropTypes.object.isRequired,
-		className: PropTypes.string.isRequired,
-		label: PropTypes.string.isRequired,
-		onBlur: PropTypes.func.isRequired,
-		index: PropTypes.number.isRequired,
-		customerIndex: PropTypes.number.isRequired,
-		forceValidate: PropTypes.bool.isRequired,
-		validationFunc: PropTypes.func.isRequired,
+		field: PropTypes.object,
+		className: PropTypes.string,
+		label: PropTypes.string,
+		onBlur: PropTypes.func,
+		index: PropTypes.number,
+		customerIndex: PropTypes.number,
+		forceValidate: PropTypes.bool,
+		validationFunc: PropTypes.func,
 		prompt: PropTypes.string,
 		type: PropTypes.string,
 		autoComplete: PropTypes.string,

@@ -12,10 +12,10 @@ import {
 class SeatmapSeatsColumn extends React.Component {
 	static propTypes = {
 		inventoryMap: PropTypes.object,
-		selectedSeats: PropTypes.array.isRequired,
-		currency: PropTypes.string.isRequired,
-		onSeatRemoved: PropTypes.func.isRequired,
-		onNextClick: PropTypes.func.isRequired,
+		selectedSeats: PropTypes.array,
+		currency: PropTypes.string,
+		onSeatRemoved: PropTypes.func,
+		onNextClick: PropTypes.func,
 		invalidBookableFromSelectedSeats: PropTypes.object,
 		nextButtonClicked: PropTypes.bool,
 	};

@@ -6,10 +6,10 @@ class Experiment extends React.Component {
 	displayName = 'Experiment';
 
 	static propTypes = {
-		children: PropTypes.array.isRequired,
-		onChoice: PropTypes.func.isRequired,
-		experiment: PropTypes.object.isRequired,
-		cookies: PropTypes.object.isRequired,
+		children: PropTypes.array,
+		onChoice: PropTypes.func,
+		experiment: PropTypes.object,
+		cookies: PropTypes.object,
 	};
 
 	componentDidMount() {

@@ -8,16 +8,16 @@ import ProductMainSelect from 'Components/mobile/productMainSelect';
 function propsGetterWrapper(WrappedComponent) {
 	class PropsGetterComponent extends React.Component {
 		static propTypes = {
-			id: PropTypes.string.isRequired,
-			pricing: PropTypes.object.isRequired,
-			booking: PropTypes.object.isRequired,
-			product: PropTypes.object.isRequired,
-			location: PropTypes.object.isRequired,
-			params: PropTypes.object.isRequired,
-			onFetchPricing: PropTypes.func.isRequired,
-			onDateChange: PropTypes.func.isRequired,
-			onTimeChange: PropTypes.func.isRequired,
-			onSlotChange: PropTypes.func.isRequired,
+			id: PropTypes.string,
+			pricing: PropTypes.object,
+			booking: PropTypes.object,
+			product: PropTypes.object,
+			location: PropTypes.object,
+			params: PropTypes.object,
+			onFetchPricing: PropTypes.func,
+			onDateChange: PropTypes.func,
+			onTimeChange: PropTypes.func,
+			onSlotChange: PropTypes.func,
 		};
 
 		componentDidMount() {

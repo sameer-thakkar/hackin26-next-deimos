@@ -18,8 +18,9 @@ class CircularList extends React.PureComponent {
 	}
 
 	componentDidMount() {
-		this.setInnerWrapperLeft();
 		const { registerNext, registerPrev } = this.props;
+		this.setInnerWrapperLeft();
+
 		if (registerNext) {
 			registerNext(this.onNext);
 		}
@@ -38,36 +39,48 @@ class CircularList extends React.PureComponent {
 	}
 
 	onPrev = () => {
+		const { isSubCategoryCarousel, elementsToSlide } = this.props;
+		const { startIndex } = this.state;
 		if (!this.isAnimating) {
 			this.isAnimating = true;
 			this.innerWrapper.style.left = '0';
-			this.innerWrapper.style.transition = 'left 500ms ease-in-out';
-			this.animateTimeout = setTimeout(() => {
-				this.setState({
-					startIndex:
-						this.state.startIndex - this.props.elementsToSlide,
-				});
-				this.innerWrapper.style.transition = 'none';
-				this.isAnimating = false;
-			}, 516);
+			this.innerWrapper.style.transition = isSubCategoryCarousel
+				? 'left 280ms ease-in-out'
+				: 'left 500ms ease-in-out';
+			this.animateTimeout = setTimeout(
+				() => {
+					this.setState({
+						startIndex: startIndex - elementsToSlide,
+					});
+					this.innerWrapper.style.transition = 'none';
+					this.isAnimating = false;
+				},
+				isSubCategoryCarousel ? 250 : 516,
+			);
 		}
 	};
 
 	onNext = () => {
+		const { isSubCategoryCarousel, elementsToSlide } = this.props;
+		const { startIndex } = this.state;
 		if (!this.isAnimating) {
 			this.isAnimating = true;
 			this.innerWrapper.style.left = `${
 				-2 * this.props.elementsToSlide * this.getChildWidth()
 			}px`;
-			this.innerWrapper.style.transition = 'left 500ms ease-in-out';
-			this.animateTimeout = setTimeout(() => {
-				this.setState({
-					startIndex:
-						this.state.startIndex + this.props.elementsToSlide,
-				});
-				this.innerWrapper.style.transition = 'none';
-				this.isAnimating = false;
-			}, 516);
+			this.innerWrapper.style.transition = isSubCategoryCarousel
+				? 'left 280ms ease-in-out'
+				: 'left 500ms ease-in-out';
+			this.animateTimeout = setTimeout(
+				() => {
+					this.setState({
+						startIndex: startIndex + elementsToSlide,
+					});
+					this.innerWrapper.style.transition = 'none';
+					this.isAnimating = false;
+				},
+				isSubCategoryCarousel ? 250 : 516,
+			);
 		}
 	};
 
@@ -116,10 +129,16 @@ class CircularList extends React.PureComponent {
 	}
 
 	setInnerWrapperLeft() {
+		const { numberOfSlidingElementWidth, isSubCategoryCarousel } =
+			this.props;
 		if (this.hasOverflowingChildren()) {
-			this.innerWrapper.style.left = `${
-				-this.props.elementsToSlide * this.getChildWidth()
-			}px`;
+			if (isSubCategoryCarousel) {
+				this.innerWrapper.style.left = `${-numberOfSlidingElementWidth}px`;
+			} else {
+				this.innerWrapper.style.left = `${
+					-this.props.elementsToSlide * this.getChildWidth()
+				}px`;
+			}
 		} else {
 			this.innerWrapper.style.left = '0px';
 		}
@@ -130,14 +149,15 @@ class CircularList extends React.PureComponent {
 	}
 
 	render() {
+		const { innerWrapperClassName, className } = this.props;
 		const innerWrapperStyles = {
 			display: 'inline-flex',
 			position: 'relative',
 		};
 		return (
-			<div className={`circular-list-wrapper ${this.props.className}`}>
+			<div className={`circular-list-wrapper ${className}`}>
 				<div
-					className='circular-list-inner-wrapper'
+					className={`circular-list-inner-wrapper ${innerWrapperClassName}`}
 					ref={node => (this.innerWrapper = node)}
 					style={innerWrapperStyles}
 				>

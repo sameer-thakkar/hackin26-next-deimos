@@ -7,7 +7,10 @@ class City extends Record({
 	countryDisplayName: '',
 	discoverable: false,
 	displayName: null,
+	id: null,
 	imageURL: '',
+	latitude: '',
+	longitude: '',
 	phoneNumber: '+1 347 897 0100',
 	smsNumber: '', // TODO:: replace this with our default sms number
 	tagLine: '',
@@ -18,6 +21,9 @@ class City extends Record({
 	public displayName: string;
 	public discoverable: boolean;
 	public countryDisplayName: string;
+	public id: number;
+	public latitude: number;
+	public longitude: number;
 	public imageURL: string;
 	public tagLine: string;
 	public phoneNumber: string;

@@ -32,11 +32,11 @@ class WishlistHeartElements extends React.PureComponent {
 }
 
 WishlistHeartElements.propTypes = {
-	productId: PropTypes.number.isRequired,
-	productName: PropTypes.string.isRequired,
-	isWishlisted: PropTypes.bool.isRequired,
-	strokeSymbolId: PropTypes.string.isRequired,
-	onRequestWishlist: PropTypes.func.isRequired,
+	productId: PropTypes.number,
+	productName: PropTypes.string,
+	isWishlisted: PropTypes.bool,
+	strokeSymbolId: PropTypes.string,
+	onRequestWishlist: PropTypes.func,
 };
 
 const mapStateToProps = (state, ownProps) => {
@@ -80,7 +80,7 @@ const WishlistHeart = connect(
 )(WishlistHeartElements);
 
 WishlistHeart.propTypes = {
-	productId: PropTypes.number.isRequired,
+	productId: PropTypes.number,
 };
 
 export default WishlistHeart;

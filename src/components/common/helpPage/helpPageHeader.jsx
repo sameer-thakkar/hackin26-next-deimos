@@ -49,7 +49,7 @@ const Header = ({ router: location }) => (
 );
 
 Header.propTypes = {
-	location: PropTypes.object.isRequired,
+	location: PropTypes.object,
 };
 
 export default withRouter(Header);

@@ -61,7 +61,6 @@ import {
 	FLEXIBLE_START_TIME,
 	PROFILE_TYPE,
 	QUERY_PARAM,
-	TYPE_LABELS,
 } from 'Constants/constants';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LP from 'Components/common/localizedTags/localizedParagraph';
@@ -100,6 +99,7 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import Rating from 'Components/common/rating';
 import { CashWings } from 'Assets/commonSvgs';
 import PlatformUtils from 'Utils/platformUtils';
+import TYPE_LABELS from 'Static/typography/labels';
 import { getPrefixedTourName } from 'Utils/tourUtils';
 
 const TourBreakupSection = styled.div`
@@ -398,22 +398,22 @@ const BreakupValue = styled.div`
 
 class BookingSummaryCardElements extends React.PureComponent {
 	static propTypes = {
-		product: PropTypes.object.isRequired,
-		booking: PropTypes.object.isRequired,
-		pricing: PropTypes.object.isRequired,
+		product: PropTypes.object,
+		booking: PropTypes.object,
+		pricing: PropTypes.object,
 		paxSelections: PropTypes.array,
 		profileType: PropTypes.string,
 		priceProfile: PropTypes.object,
-		currency: PropTypes.object.isRequired,
-		onSetPromoCode: PropTypes.func.isRequired,
+		currency: PropTypes.object,
+		onSetPromoCode: PropTypes.func,
 		originalPriceProfileId: PropTypes.number,
 		breakup: PropTypes.object,
-		onFetchBreakup: PropTypes.func.isRequired,
-		onFetchSeatmapBreakup: PropTypes.func.isRequired,
+		onFetchBreakup: PropTypes.func,
+		onFetchSeatmapBreakup: PropTypes.func,
 		user: PropTypes.object,
 		onPromoCodeApply: PropTypes.func,
-		onPromoCodeInputChange: PropTypes.func.isRequired,
-		cookies: PropTypes.object.isRequired,
+		onPromoCodeInputChange: PropTypes.func,
+		cookies: PropTypes.object,
 		productTags: PropTypes.array,
 		host: PropTypes.string.isRequired,
 		showCashbackInfo: PropTypes.bool.isRequired,

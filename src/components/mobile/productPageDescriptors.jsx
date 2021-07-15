@@ -62,8 +62,8 @@ class ProductPageDescriptors extends React.Component {
 }
 
 ProductPageDescriptors.propTypes = {
-	product: PropTypes.object.isRequired,
-	cookies: PropTypes.object.isRequired,
+	product: PropTypes.object,
+	cookies: PropTypes.object,
 };
 
 export default ProductPageDescriptors;

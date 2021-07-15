@@ -83,10 +83,10 @@ const ProductOverview = ({ product, cookies }) => {
 };
 
 ProductOverview.propTypes = {
-	product: PropTypes.object.isRequired,
+	product: PropTypes.object,
 	cookies: PropTypes.object,
-	params: PropTypes.object.isRequired,
-	disableTranslate: PropTypes.bool.isRequired,
+	params: PropTypes.object,
+	disableTranslate: PropTypes.bool,
 	reviewSectionRef: PropTypes.any,
 };
 

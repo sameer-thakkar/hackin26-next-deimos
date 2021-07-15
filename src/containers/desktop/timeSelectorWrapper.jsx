@@ -15,10 +15,10 @@ import Dropdown from 'Components/common/dropdown';
 
 class TimeSelectorElement extends React.PureComponent {
 	static propTypes = {
-		id: PropTypes.string.isRequired,
-		pricing: PropTypes.object.isRequired,
-		booking: PropTypes.object.isRequired,
-		onTimeChange: PropTypes.func.isRequired,
+		id: PropTypes.string,
+		pricing: PropTypes.object,
+		booking: PropTypes.object,
+		onTimeChange: PropTypes.func,
 	};
 
 	constructor(props) {

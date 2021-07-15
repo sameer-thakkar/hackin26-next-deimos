@@ -985,77 +985,10 @@ export const ZH_HANS = {
 	FREE_CANCELLATION_BANNER: {
 		CANCELLATION_BEFORE_X_HOURS: '出行前{0}小时免费取消',
 		CANCELLATION_ANYTIME: '出行前任意时间免费取消',
-		CANCELLATION_UNTIL_X_DATE_Y_TIME:
-			'You can cancel for free until {0} on {1} {2} {3}',
 	},
-	LOGIN_MODAL: {
-		TITLE: 'Welcome',
-		SUBTITLE: 'Sign in to see deals, get credits & avail exclusive offers',
-		CONTINUE_BROWSING: 'Continue browsing',
-	},
-	EMAIL_LOGIN: {
-		PLACEHOLDER: 'Email Address',
-		INPUT_ERROR: 'Please enter a valid email address',
-		INVALID: 'Invalid email address',
-		FIELD_DESC:
-			'We’ll send you a link to your email that will instantly sign you in',
-		SEND_LINK: 'Send Link',
-		CHECK: 'Check your email!',
-		EMAIL_SENT: 'Email Sent',
-		INSTRUCTIONS: 'To sign in, tap the button in the email we sent to {0}',
-	},
-	ATTRACTION_TRACKER_PAGE: {
-		CONTENT: {
-			TOP:
-				'This is a list of all the important attractions and cultural hot-spots of the world and their current status. Theme parks, museums and attractions in countries such as Japan, Australia, Italy and more have started to open up with new ticketing and safety guidelines.',
-			MIDDLE:
-				'While some landmarks are still closed, we can’t wait to see their status turn green to open. And when it does, you can bet Headout will be there to help you experience the best of it.',
-			END: 'Until then, stay safe and be healthy.',
-		},
-		OPEN_IN_NEW_TAB: 'Open in a new tab',
-		LIVE: 'Live Status Updates',
-		TRACK_ATTRACTION: 'Check Attraction Status',
-	},
-	HEADOUT_FROM_HOME: {
-		TITLE: "Bored inside? Don't be.",
-		DESC:
-			'We have found a way to head out from home and see the world from your couch.',
-		CTA: 'TAKE ME THERE',
-	},
-	CITY_DROPDOWN: {
-		DEFAULT_TEXT: 'Where to?',
-		SEARCH_BAR: 'Search experiences',
-		CAROUSEL_HEADING: 'Top Destinations',
-	},
-	CITY_SEARCH_PAGE: {
-		HEADING: 'Where are you heading?',
-		SEARCH_INPUT_PLACEHOLDER: 'Search cities, regions and countries',
-		CLOSE_CITIES: 'Close To You',
-		ALL_LOCATION: 'All Destinations',
-		RECENT_SEARCHES: 'Recently Viewed',
-		USE_MY_LOCATION: 'Use my location',
-		TOP_LOCATION: 'Top Locations',
-		EXPLORE_LOCATIONS: 'Explore all destinations',
-		DIGITAL_EXPERIENCES: {
-			HEADING:
-				"Hmm, we aren't live here yet. Try searching for another city or check out our Digital Experiences.",
-			CTA: 'Explore Digital Experiences',
-		},
-		SEARCHING: 'Searching...',
-	},
-	HOME_PAGE: {
-		CITIES_HEADING: 'Popular Cities',
-	},
-	SELECT_OPTION: 'Select an Option',
-	PLEASE_SELECT: 'Please make a selection',
 	DOWNLOAD_APPS: {
 		TITLE: '轻轻一点开启全世界',
 		SUB_HEADING:
 			'现在下载Headout APP用手机即可购买票卷并享受APP专属优惠，获取双赢',
-	},
-	ALL_CATEGORIES: 'All Categories',
-	PAYMENT_METHOD: {
-		CARD: 'Credit or Debit Card',
-		IDEAL_CHECKOUT: 'iDEAL',
 	},
 };

@@ -24,7 +24,7 @@ const BookingFlowTitle = ({ title, children }) => (
 );
 
 BookingFlowTitle.propTypes = {
-	title: PropTypes.string.isRequired,
+	title: PropTypes.string,
 };
 
 export default BookingFlowTitle;

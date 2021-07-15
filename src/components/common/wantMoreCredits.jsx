@@ -80,7 +80,7 @@ class WantMoreCredits extends React.Component {
 }
 
 WantMoreCredits.propTypes = {
-	referralToken: PropTypes.string.isRequired,
+	referralToken: PropTypes.string,
 };
 
 export default WantMoreCredits;

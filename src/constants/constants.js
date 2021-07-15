@@ -39,18 +39,6 @@ export const STORE_ENTITY_TYPE = {
 	STORE_VERSION: 'STORE_VERSION',
 };
 
-export const CHAT_WINDOW_SIZE = {
-	HEIGHT: 450,
-	WIDTH: 350,
-};
-
-export const MIDAS_PRODUCT_IMAGE_SIZE = {
-	// Images are uploaded in 16:10 ratio, aspect ratio should remain the same
-	// NOTE: do not reduce size
-	HEIGHT: 280,
-	WIDTH: 448,
-};
-
 export const BANNER_IMAGE_SIZE = {
 	// Banners are uploaded in 10:7 ratio, aspect ratio should remain the same
 	// NOTE: do not reduce size
@@ -106,11 +94,6 @@ export const BOOKING_FLOW_SUBSTAGE = {
 	PAX: 'pax',
 };
 
-export const BOOKING_FLOW_STAGES_WITH_HEADER = [
-	BOOKING_FLOW_STAGE.SVG_SELECT,
-	BOOKING_FLOW_STAGE.SVG_VARIANT,
-];
-
 export const BOOKING_STATUS = {
 	ON_REQUEST: 'ON_REQUEST',
 	PENDING: 'PENDING',
@@ -132,6 +115,7 @@ export const PAGE_TYPE = {
 	SEARCH_LIST: 'SEARCH_LIST',
 	TOUR_LIST: 'TOUR_LIST',
 	COLLECTION: 'Collection Page',
+	CATEGORY: 'Category Page',
 	EXPERIENCE: 'Experience Page',
 	SEARCH: 'Search Page',
 	REVIEW: 'Review Page',
@@ -159,8 +143,12 @@ export const PAGE_TYPE = {
 };
 
 export const COLLECTION_TYPE = {
-	CATEGORY: 'collection-v1',
-	SUPER_CATEGORY: 'collection-v2',
+	POI: 'POI',
+};
+
+export const CATEGORY_TYPE = {
+	CATEGORY: 'Category',
+	SUB_CATEGORY: 'Sub-Category',
 };
 
 export const PROFILE_TYPE = {
@@ -219,20 +207,6 @@ export const EVENTS = {
 	},
 };
 
-export const GA_DEVICE_DIMENSION = {
-	DESKTOP: 'DESKTOP',
-	MOBILE: 'MIDAS',
-};
-
-export const GA_KEY_PROD = {
-	DESKTOP: 'UA-42390692-1',
-	MOBILE: 'UA-42390692-1',
-};
-export const GA_KEY_DEV = {
-	DESKTOP: 'UA-42390692-6',
-	MOBILE: 'UA-42390692-5',
-};
-
 export const GTM_KEY_PROD = {
 	COMMON: 'GTM-NPMNPB',
 };
@@ -246,21 +220,8 @@ export const GTM_AUTH_PROD = 'gjKqx84Vs2f3zwF3HUVSdg';
 export const GTM_PREVIEW_DEV = 'env-305';
 export const GTM_PREVIEW_PROD = 'env-1';
 
-export const GTM_KEY_DEV = {
-	COMMON: 'GTM-W7V7MT',
-};
-
 export const GTM_KEY_EXT = {
 	LTD: 'GTM-KRXWM4G',
-};
-
-export const SEGMENT_KEY_PROD = {
-	DESKTOP: '22VSmJQ83ckLkzb39QskR1kgODEbL2F4',
-	MOBILE: 'zKmqHMwnNZLRsE32CNRhXs4n8MekaJq7',
-};
-export const SEGMENT_KEY_DEV = {
-	DESKTOP: '2SYheF48Bh6cTEOK51NDqIcwffCRdjAf',
-	MOBILE: 't837OGeDO76XycwS731i235KwT82adWM',
 };
 
 export const SMARTLOOK_KEY = '17ca818c8a439f21ae5591ffe88899bdd1b690e3';
@@ -274,11 +235,6 @@ export const GCLOUD_KEY = {
 export const AMPLITUDE_KEY = {
 	PROD: '0d0bf3b04d91a9a79926398eca5cac45',
 	SANDBOX: '9d33325a1028921e1dc2174dc0527722',
-};
-
-export const PAPERTRAIL_CONFIG = {
-	PAPER_TRAIL_HOST: 'logs5.papertrailapp.com',
-	PAPER_TRAIL_PORT: 35776,
 };
 
 export const BANNER_NON_CITY_KEY = 'NON_CITY_SPECIFIC';
@@ -333,10 +289,6 @@ export const SESSION_TIME = {
 	START_TIME: 'start_time',
 	LAST_UPDATE_TIME: 'last_update_time',
 };
-
-export const MOBILE_SITE = 'mobile-site';
-
-export const FEEFO_KEY = '07c36e8a-dad3-40ab-886f-78ead35cd87e';
 
 export const SEO_META_DESC =
 	'✔ Best Price Guaranteed ✔ Last-minute deals ✔ User reviews ✔ Hassle-free booking process ✔ 24x7 Customer Support';
@@ -541,11 +493,16 @@ export const SORT_ORDER = {
 	DESC: 'DESC',
 };
 
-export const VENDOR_CODE = {
-	LTD: 'London Theatre Direct',
-};
-
 export const FILTER_KEYS = [
+	'filter-dates[]',
+	'filter-times[]',
+	'filter-price-low',
+	'filter-price-high',
+];
+
+export const SORT_FILTER_KEYS = ['sort-type', 'sort-order'];
+
+export const FILTER_AND_SORT_KEYS = [
 	'filter-dates[]',
 	'filter-times[]',
 	'filter-price-low',
@@ -553,7 +510,19 @@ export const FILTER_KEYS = [
 	'sort-type',
 	'sort-order',
 ];
-export const SESSION_COOKIE_NAME = 'session-id';
+
+export const CATEGORY_PAGE_DEFAULT_SORTING_PARAMS = ['cityId', 'id', 'lang'];
+
+export const FILTER_SORT_AND_OFFSET_KEYS = [
+	'filter-dates[]',
+	'filter-times[]',
+	'filter-price-low',
+	'filter-price-high',
+	'sort-type',
+	'sort-order',
+	'offset',
+	'limit',
+];
 
 export const HSID_COOKIE_NAME = 'h-sid';
 
@@ -642,18 +611,6 @@ export const CALENDAR = {
 	ICAL: 'ICAL',
 };
 
-export const BACKEND_EXPERIMENT_COOKIE_NAME = 'server_exp';
-
-export const FREE_GEOIP_ENDPOINT = '//freegeoip.net/json/';
-
-export const GEOLOCATION_PROVIDERS = {
-	CALIPSO: 'calipso',
-	FREE_GEOIP: 'free_geoip',
-};
-export const EMAIL_CAPTURE_FORM_SHOWN = 'email_capture_form_shown_v1';
-
-export const EMAIL_CAPTURE_SHOW_DELAY = 3000;
-
 export const TIMER_INFO_EXPERIMENT = 'TIMER_INFO_EXPERIMENT';
 
 export const EXIT_INTENT_EXPERIMENT_KEY = 'exit_intent_shown_v1';
@@ -671,9 +628,6 @@ export const INVENTORY_STRUCTURE = {
 	MD_Mt_MT: 'MD_Mt_MT',
 	UNAVAILABLE: 'Unavailable',
 };
-
-export const PRESS_LOGOS_IMAGE =
-	'//cdn-s3-open.headout.com/checkout-screen/press-logos-1.png';
 
 export const FLEXIBLE_START_TIME = 'FLEXIBLE_START_TIME';
 
@@ -694,16 +648,6 @@ export const SURVEY = {
 export const READ_MORE_BOX_MAX_HEIGHT = '4000px';
 
 export const SALES_TRACKER_ID = 'xKAt5wZBBFuxqR7H2oMHEdeZksNqY2VL';
-
-export const CUSTOM_LANDING_PAGE_CATEGORIES = {
-	BURJ_KHALIFA: '158',
-	FERRARI_WORLD: '293',
-	NIGHT_SAFARI: '522',
-	SKI_DUBAI: '295',
-};
-
-export const SELECT_SEATS_IMAGE =
-	'https://cdn-s3-open.headout.com/seatmap/select-illustration@3x.png';
 
 export const POWERED_BY_HEADOUT =
 	'https://cdn-imgix-open.headout.com/logo/powered-by-headout-desktop-33467732.png?w=240&h=40&fit=fill';
@@ -853,10 +797,10 @@ export const CUSTOM_DIMENSIONS_KEYS = {
 	LANGUAGE: 'Language',
 	DOMAIN: 'Domain',
 	PAGE_URL: 'Page Url',
-	CATEGORY_ID: 'Category ID',
-	CATEGORY_NAME: 'Category Name',
-	PRIMARY_CATEGORY_ID: 'Primary Category ID',
-	PRIMARY_CATEGORY_NAME: 'Primary Category Name',
+	COLLECTION_ID: 'Collection ID',
+	COLLECTION_NAME: 'Collection Name',
+	PRIMARY_COLLECTION_ID: 'Primary Collection ID',
+	PRIMARY_COLLECTION_NAME: 'Primary Collection Name',
 	PAGE_TYPE: 'Page Type',
 	PAGE_ID: 'Page ID',
 	CURRENCY: 'Currency',
@@ -1269,6 +1213,8 @@ export const QUERY_PARAM = {
 	INSTANT_CHECKOUT: 'instantCheckout',
 	GA_TRACKER: '_gl',
 	SUB_ID: 'sub_id',
+	OPEN_FILTER_TRAY: 'filterSelectionTray',
+	OPEN_CATEGORIES_TRAY: 'categorySelectionTray',
 	EDIT_VARIANT_ID: 'editVariantId',
 	CREDIT_CASHBACK: 'creditCashback',
 };
@@ -1550,35 +1496,6 @@ export const SLAB_TEXT_DISCOUNT_COLORS = [
 	'#088943',
 ];
 
-export const HEADOUT_BUY_CREDITS = {
-	LOCAL_SPLASH_SCREEN_KEY: 'buy_headout_credits_splash_screen',
-	LOCAL_SCROLL_DEPTH: 'buy_headout_credits_scroll_width',
-	IS_GIFT_CREDITS: 'is-gift-credits',
-};
-
-export const BUY_CREDITS_CATEGORIES_IDS = [
-	'1294',
-	'262',
-	'1664',
-	'47',
-	'189',
-	'1592',
-	'167',
-	'1878',
-	'212',
-	'229',
-	'191',
-	'243',
-	'1449',
-	'327',
-	'220',
-	'1876',
-	'511',
-	'1293',
-	'1642',
-	'1819',
-];
-
 export const PRISMIC_CUSTOM_TYPES = {
 	HO_CATEGORY_CONTENT: 'ho_category_content',
 };
@@ -1659,6 +1576,16 @@ export const NEXT_LOCATION_PAGE_PATH = {
 	EXPERIENCE_PAGE: '/[lang]/tour/[id]',
 };
 
+export const COLLECTION_PAGE_SECTIONS = {
+	HEADOUT_PICKS: 'HEADOUT_PICKS',
+	COLLECTION: 'GENERIC',
+	CATEGORY: 'CATEGORY',
+	SUB_CATEGORY: 'SUB_CATEGORY',
+};
+
+export const GLOBAL_CITY_CODE = 'GLOBAL';
+export const ALL_COLLECTIONS = 'ALL_COLLECTIONS';
+export const ALL_SUB_CATEGORIES = 'ALL_SUB_CATEGORIES';
 export const BOOKING_API_FLOW_EVENTS = {
 	FAILURE: 'Booking API Failure',
 };
@@ -1686,6 +1613,17 @@ export const FAQ_POI_IDS = {
 	floralFantasy: ['13841'],
 	phillipIslandNaturePark: ['13942', '14496'],
 	interlakenTandemParagliding: ['13884'],
+};
+
+export const FILTER_VIEW_PAGE_TYPE = {
+	CATEGORY: 'Category Page',
+	SUB_CATEGORY: 'Sub Category Page',
+	TOUR_LIST_PAGE: 'Tour List Page',
+};
+
+export const CANCELLATION_POLICY = {
+	FULL: 'FULL',
+	PARTIAL: 'PARTIAL',
 };
 
 // Tgids for which "Free tickets for children" question should be hidden
@@ -1723,8 +1661,6 @@ export const FAQS_CONFIRMATION_TYPE = {
 	HOURS_24_TO_48: 'HOURS_24_TO_48',
 };
 
-export const GLOBAL_CITY_CODE = 'GLOBAL';
-
 export const GLOBAL_HEADOUT_PICKS_TAG = 'GLOBAL-HEADOUT-PICKS';
 
 export const NOTIFY_TOAST_TYPES = {
@@ -1735,62 +1671,21 @@ export const NOTIFY_TOAST_TYPES = {
 
 export const SUFFIX_PRODUCT_NAME = 'SFX-';
 
-export const INVENTORY_STATUS = {
-	CLOSED: 'CLOSED',
+export const MAX_COLLECTION_CARDS_IN_HEADER = 15;
+
+export const PRODUCT_CARD_TYPE = {
+	COMPARISON: 'Comparison',
+	STANDARD: 'Standard',
 };
 
-export const TYPE_LABELS = {
-	DISPLAY_LARGE: 'Display/Large',
-	DISPLAY_REGULAR: 'Display/Regular',
-	DISPLAY_SMALL: 'Display/Small',
-	HEADING_LARGE: 'Heading/Large',
-	HEADING_REGULAR: 'Heading/Regular',
-	HEADING_SMALL: 'Heading/Small',
-	HEADING_XS: 'Heading/XS',
-	HEADING_PRODUCT_CARD: 'Heading/Product Card',
-	SUBHEADING_LARGE: 'Subheading/Large',
-	SUBHEADING_REGULAR: 'Subheading/Regular',
-	SUBHEADING_SMALL: 'Subheading/Small',
-	SUBHEADING_XS: 'Subheading/XS',
-	BUTTON_BIG: 'Button/Big',
-	BUTTON_MEDIUM: 'Button/Medium',
-	BUTTON_SMALL: 'Button/Small',
-	UI_LABEL_LARGE: 'UI/Label Large',
-	UI_LABEL_MEDIUM: 'UI/Label Medium',
-	UI_LABEL_REGULAR: 'UI/Label Regular',
-	UI_LABEL_SMALL: 'UI/Label Small',
-	UI_LABEL_XS: 'UI/Label XS',
-	UI_LABEL_CAPTION: 'UI/Label Caption',
-	UI_LABEL_LARGE_HEAVY: 'UI/Label Large (Heavy)',
-	UI_LABEL_MEDIUM_HEAVY: 'UI/Label Medium (Heavy)',
-	UI_LABEL_REGULAR_HEAVY: 'UI/Label Regular (Heavy)',
-	UI_LABEL_SMALL_HEAVY: 'UI/Label Small (Heavy)',
-	PARAGRAPH_LARGE: 'Paragraph/Large',
-	PARAGRAPH_MEDIUM: 'Paragraph/Medium',
-	PARAGRAPH_REGULAR: 'Paragraph/Regular',
-	PARAGRAPH_SMALL: 'Paragraph/Small',
-	PARAGRAPH_XS: 'Paragraph/XS',
-	PARAGRAPH_CAPTION: 'Paragraph/Caption',
-	PARAGRAPH_BLOCKQUOTE: 'Paragraph/Blockquote',
-	LIST_SMALL: 'List/Small',
-	LIST_REGULAR: 'List/Regular',
-	LIST_MEDIUM: 'List/Medium',
-	LIST_LARGE: 'List/Large',
-	MISC_OVERLINE_LARGE: 'Misc/Overline Large',
-	MISC_OVERLINE: 'Misc/Overline',
-	MISC_TAG_HEAVY: 'Misc/Tag Heavy',
-	MISC_TAG_MEDIUM: 'Misc/Tag Medium',
-	MISC_TAG_REGULAR: 'Misc/Tag Regular',
-	MISC_BADGE_SMALL: 'Misc/Badge Small',
-	MISC_BOOSTER: 'Misc/Booster',
-	TABLE_MEDIUM_HEAVY: 'Table/Medium (Heavy)',
-	TABLE_MEDIUM: 'Table/Medium',
-	TABLE_REGULAR_HEAVY: 'Table/Regular (Heavy)',
-	TABLE_REGULAR: 'Table/Regular',
-	TABLE_LARGE_HEAVY: 'Table/Large (Heavy)',
-	TABLE_LARGE: 'Table/Large',
-	TABLE_SMALL_HEAVY: 'Table/Small (Heavy)',
-	TABLE_SMALL: 'Table/Small',
+export const NEXT_NEW_PRODUCTS_PAGINATION = 12;
+export const HEADOUT_PICKS_EXPERIENCES = 20;
+export const TOP_DESTINATIONS_COUNT = 25;
+export const TOP_ATTRACTIONS_COUNT = 10;
+export const NEAR_BY_CITIES_COUNT = 10;
+
+export const INVENTORY_STATUS = {
+	CLOSED: 'CLOSED',
 };
 
 export const COMBO_SUBSTEP = {

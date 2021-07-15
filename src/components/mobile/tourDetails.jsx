@@ -18,8 +18,8 @@ import { TimeIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 class TourDetails extends React.Component {
 	static propTypes = {
-		tour: PropTypes.object.isRequired,
-		inventory: PropTypes.object.isRequired,
+		tour: PropTypes.object,
+		inventory: PropTypes.object,
 		className: PropTypes.string,
 		inventoryStructure: PropTypes.string,
 		showStartTimeInfo: PropTypes.bool,

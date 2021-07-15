@@ -61,10 +61,10 @@ class SlideUpPopup extends React.Component {
 }
 
 SlideUpPopup.propTypes = {
-	children: PropTypes.object.isRequired,
-	heading: PropTypes.string.isRequired,
-	visible: PropTypes.bool.isRequired,
-	onClose: PropTypes.func.isRequired,
+	children: PropTypes.object,
+	heading: PropTypes.string,
+	visible: PropTypes.bool,
+	onClose: PropTypes.func,
 	isFullWidthSlider: PropTypes.bool,
 };
 

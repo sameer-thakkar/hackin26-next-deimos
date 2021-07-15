@@ -8,8 +8,8 @@ import { BoltIconSvg } from 'Assets/svg/desktop/bookingPage';
 
 export default class SvgTourSlotComponent extends React.Component {
 	static propTypes = {
-		tourGroupId: PropTypes.string.isRequired,
-		tour: PropTypes.object.isRequired,
+		tourGroupId: PropTypes.string,
+		tour: PropTypes.object,
 		inventory: PropTypes.object, // can be null also
 		isAvailable: PropTypes.bool.isRequired,
 		tourId: PropTypes.string.isRequired,

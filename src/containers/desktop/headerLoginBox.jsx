@@ -1,19 +1,35 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import styled from 'styled-components';
 import withCookies from 'HOC/withCookies';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Components/Containers */
+import HeaderUserBox from 'Components/common/headerUserBox';
+import LoadingDots from 'Components/common/loadingDots';
+import { strings } from 'Constants/strings';
+
+/* Utilities */
 import {
 	getCurrentPage,
 	getUser,
 	getUserFetchStatus,
 	getWishlistCount,
 } from 'Utils/stateUtils';
+
+/* Redux Store */
 import { fetchUserDetails, signOut } from 'Thunks/user';
-import HeaderUserBox from 'Components/common/headerUserBox';
-import LoadingDots from 'Components/common/loadingDots';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
 import { openLoginModal } from 'Actions/user';
+
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+
+const LoginText = styled.span`
+	color: ${colors.GREY['66']};
+	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+`;
 
 const HeaderLogin = ({
 	onFetchUserDetails,
@@ -47,7 +63,7 @@ const HeaderLogin = ({
 	return !isUserInfoLoading ? (
 		<div className='header-login-box-wrapper'>
 			<div className='login-text' onClick={openModal}>
-				<LSpan>{strings.CMN_SIGN_IN}</LSpan>
+				<LoginText>{strings.CMN_SIGN_IN}</LoginText>
 			</div>
 		</div>
 	) : (
@@ -58,14 +74,14 @@ const HeaderLogin = ({
 HeaderLogin.propTypes = {
 	currentPage: PropTypes.string.isRequired,
 	user: PropTypes.object,
-	wishlistCount: PropTypes.number.isRequired,
-	onSignOut: PropTypes.func.isRequired,
+	wishlistCount: PropTypes.number,
+	onSignOut: PropTypes.func,
 	checkoutFlow: PropTypes.bool,
 	showWishlist: PropTypes.bool,
-	onFetchUserDetails: PropTypes.func.isRequired,
+	onFetchUserDetails: PropTypes.func,
 	isFetchingUser: PropTypes.bool,
-	cookies: PropTypes.object.isRequired,
-	openModal: PropTypes.func.isRequired,
+	cookies: PropTypes.object,
+	openModal: PropTypes.func,
 	isUserInfoLoading: PropTypes.bool,
 	isSelfCreditProduct: PropTypes.bool,
 	ignoreWishList: PropTypes.bool,

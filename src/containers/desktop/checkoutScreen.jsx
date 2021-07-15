@@ -18,7 +18,6 @@ import {
 	CUSTOM_DIMENSIONS_KEYS,
 	PAYMENT_METHOD,
 	PROFILE_TYPE,
-	TYPE_LABELS,
 } from 'Constants/constants';
 import { identifyGuestUser, sendVariableToDataLayer } from 'Utils/analytics';
 import { getSelectedInventory, isOnRequest } from 'Utils/bookingUtils';
@@ -61,6 +60,7 @@ import { getBookButtonText, isComboVariant } from 'Utils/bookingFlowUtils';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import { HelpBlackSvg } from 'Assets/svg/desktop/checkoutPage';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const Separator = styled.hr`
 	border-color: ${colors.GREY.E2};

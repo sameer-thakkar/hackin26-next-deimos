@@ -12,9 +12,9 @@ import LSpan from '../common/localizedTags/localizedSpan';
 
 class BookingSummaryElements extends React.Component {
 	static propTypes = {
-		product: PropTypes.object.isRequired,
-		pricing: PropTypes.object.isRequired,
-		booking: PropTypes.object.isRequired,
+		product: PropTypes.object,
+		pricing: PropTypes.object,
+		booking: PropTypes.object,
 	};
 	getProductName = () => this.props.product.get('name');
 	getTicketDesc = () =>

@@ -105,7 +105,7 @@ const HeadoutPitch = ({ showHeadoutPitch }) => (
 );
 
 HeadoutPitch.propTypes = {
-	showHeadoutPitch: PropTypes.bool.isRequired,
+	showHeadoutPitch: PropTypes.bool,
 };
 
 const mapStateToProps = state => ({

@@ -34,7 +34,7 @@ const CityCardCircle = props => (
 );
 
 CityCardCircle.propTypes = {
-	city: PropTypes.object.isRequired,
+	city: PropTypes.object,
 	className: PropTypes.string,
 	clickUrl: PropTypes.string,
 };

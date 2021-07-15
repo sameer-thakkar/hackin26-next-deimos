@@ -9,11 +9,11 @@ import { getOrderedSeatSelection } from 'Utils/seatmapUtils';
 class SeatmapSeatsColumn extends React.Component {
 	static propTypes = {
 		inventoryMap: PropTypes.object,
-		selectedSeats: PropTypes.array.isRequired,
-		currency: PropTypes.string.isRequired,
-		onSeatRemoved: PropTypes.func.isRequired,
-		onNextClick: PropTypes.func.isRequired,
-		onSeatAdd: PropTypes.func.isRequired,
+		selectedSeats: PropTypes.array,
+		currency: PropTypes.string,
+		onSeatRemoved: PropTypes.func,
+		onNextClick: PropTypes.func,
+		onSeatAdd: PropTypes.func,
 		lastAddedSeat: PropTypes.object,
 		lastRemovedSeat: PropTypes.object,
 		enableUndoMode: PropTypes.func,

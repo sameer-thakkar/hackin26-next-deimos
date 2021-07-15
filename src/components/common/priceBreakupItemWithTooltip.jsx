@@ -9,7 +9,7 @@ import Conditional from './conditional';
 import { InfoIconSvg } from 'Assets/svg/checkout';
 import { trackEvent } from 'Utils/analytics';
 import { getFontDetailsByLabel } from '@headout/aer';
-import { TYPE_LABELS } from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const TRIGGER_CONDITION = { CLICK: 'CLICK', HOVER: 'HOVER' };
 
@@ -37,7 +37,7 @@ const InfoItem = styled.div`
 class PriceBreakupItemTooltip extends React.Component {
 	static propTypes = {
 		text: PropTypes.any,
-		tooltipHTML: PropTypes.node.isRequired,
+		tooltipHTML: PropTypes.node,
 		position: PropTypes.string,
 		triggerCondition: PropTypes.string,
 		disableToolTipIcon: PropTypes.bool,

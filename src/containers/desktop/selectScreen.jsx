@@ -46,7 +46,7 @@ const PaddingDiv = styled.div`
 
 class SelectScreen extends React.Component {
 	static propTypes = {
-		id: PropTypes.string.isRequired,
+		id: PropTypes.string,
 		product: PropTypes.object,
 		pricing: PropTypes.object,
 		booking: PropTypes.object,

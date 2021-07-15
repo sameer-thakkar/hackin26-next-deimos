@@ -5,15 +5,14 @@ import { getScheduleInfo, getTimeSlot } from 'Utils/bookingUtils';
 
 class TourSlotsList extends React.PureComponent {
 	static propTypes = {
-		pricing: PropTypes.object.isRequired,
-		date: PropTypes.string.isRequired,
+		pricing: PropTypes.object,
+		date: PropTypes.string,
 		highlightedTourId: PropTypes.number,
 		clickedTourId: PropTypes.number,
 		filteredTime: PropTypes.string,
-		onSlotChange: PropTypes.func.isRequired,
 		onTourHover: PropTypes.func,
 		availableSeatsMap: PropTypes.object,
-		showScheduleInfo: PropTypes.bool.isRequired,
+		showScheduleInfo: PropTypes.bool,
 	};
 
 	constructor(props) {

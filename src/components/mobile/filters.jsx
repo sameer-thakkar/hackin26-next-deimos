@@ -1,90 +1,102 @@
+/* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
-import { List, Map, Set } from 'immutable';
+import { Map, Set } from 'immutable';
 import { connect } from 'react-redux';
-import wrapFilters from '../common/wrapFilters';
-import { getArrayFromString } from 'Utils/stringUtils';
-import { getCityCode } from 'Utils/categoryUtils';
-import { getMockStore } from 'Utils/stateUtils';
-import { getFilters, removeFilterKeys, replacePageQuery } from 'Utils/urlUtils';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Components/Containers */
+import wrapFilters from 'Components/common/wrapFilters';
+import SortOrders from 'Components/mobile/sortOrders';
+import TimeFilter from 'Components/common/timeFilter';
+import DateFilter from 'Components/common/dateFilter';
+import PriceFilter from 'Components/common/priceFilter';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import LH3 from 'Components/common/localizedTags/localizedHeading3';
+import Conditional from 'Components/common/conditional';
+
+/* Utilities */
+import { capitalizeFirstLetter, getArrayFromString } from 'Utils/stringUtils';
+import {
+	getFilters,
+	getQueryObject, getStringifiedQueryFromObject,
+	removeFilterAndSortingKeys,
+	replacePageQuery
+} from 'Utils/urlUtils';
 import { localDateToJsDate } from 'Utils/dateUtils';
-import { log } from 'Utils/logUtils';
-import SortOrders from './sortOrders';
-import TimeFilter from '../common/timeFilter';
-import DateFilter from '../common/dateFilter';
-import PriceFilter from '../common/priceFilter';
 import { trackEvent } from 'Utils/analytics';
-import Conditional from '../common/conditional';
-/* Const */
-import LSpan from '../common/localizedTags/localizedSpan';
-/* Const */
-import { strings } from 'Constants/strings';
-import LH3 from '../common/localizedTags/localizedHeading3';
 import { getStructuredFilters } from 'Utils/productUtils';
 
-class FiltersElements extends React.PureComponent {
-	static propTypes = {
-		categoryId: PropTypes.number,
-		productIds: PropTypes.instanceOf(List).isRequired,
-	};
+/* Constants */
+import { strings } from 'Constants/strings';
+import { FILTER_AND_SORT_KEYS } from 'Constants/constants';
 
-	state = {
-		filters: new Map(),
-	};
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
 
-	componentWillReceiveProps(nextProps) {
-		this.setState({ filters: this.props.filters });
-		if (nextProps.metaData) {
-			// clear the price filters if they don't make sense anymore
-			const { filters } = this.props;
-			const { minPrice, maxPrice } = nextProps.metaData.get(
-				'unFilteredMetaData',
-			);
-			let newFilters = filters;
-			if (filters.get('filter-price-low') > maxPrice)
-				newFilters = newFilters.delete('filter-price-low');
-			if (filters.get('filter-price-high') < minPrice)
-				newFilters = newFilters.delete('filter-price-high');
-			if (newFilters !== filters) {
-				this.setState({ filters: newFilters });
-				this.applyFilter();
-			}
-		}
+
+/* Styled Components */
+const FilterWrapper = styled.div`
+	height: calc(100vh - 12.1em);
+	h3.section-name {
+		color: ${colors.GREY['44']};
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	}
+	.cta-text{
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+	}
+`;
 
-	onTimeFiltersChanged = filterTimesSet => {
-		const filters = this.state.filters;
+const FiltersSection = props => {
+	const {
+		metaData,
+		location,
+		productIds,
+		onFetchProductList,
+		cityCode,
+		setPageSortingParams,
+		pageSortingParams,
+		onApply,
+		lang
+	} = props;
+	if (!metaData) return null;
+	const query = getQueryObject({
+		search: pageSortingParams
+	});
+	const [filters, setFilters] = React.useState(
+		getFilters(location) || new Map(),
+	);
+	const onTimeFiltersChanged = filterTimesSet => {
 		if (filterTimesSet.size === 0) {
 			const newFilters = filters.delete('filter-times[]');
-			this.setState({ filters: newFilters });
+			onFiltersChanged(newFilters);
 			return;
 		}
 		const filterTimes = `${filterTimesSet.toArray().join(',')}`;
 		const newFilters = filters.set('filter-times[]', filterTimes);
-		this.setState({ filters: newFilters });
+		onFiltersChanged(newFilters);
 	};
 
-	onDateFiltersChanged = filterDatesSet => {
-		const filters = this.state.filters;
+	const onDateFiltersChanged = filterDatesSet => {
 		if (filterDatesSet.size === 0) {
 			const newFilters = filters.delete('filter-dates[]');
-			this.setState({ filters: newFilters });
+			onFiltersChanged(newFilters);
 			return;
 		}
 		const filterDates = `${filterDatesSet.toArray().join(',')}`;
 		const newFilters = filters.set('filter-dates[]', filterDates);
-		this.setState({ filters: newFilters });
+		onFiltersChanged(newFilters);
 	};
 
-	onPriceFiltersChanged = filterRange => {
-		log('filter-range', filterRange);
-		const { minPrice, maxPrice } = this.props.metaData;
-		const filters = this.state.filters;
+	const onPriceFiltersChanged = filterRange => {
+		const { minPrice, maxPrice } = metaData;
 		if (filterRange.min === minPrice && filterRange.max === maxPrice) {
 			const newFilters = filters
 				.delete('filter-price-low')
 				.delete('filter-price-high');
-			this.setState({ filters: newFilters });
+			onFiltersChanged(newFilters);
 			return;
 		}
 		let newFilters = filters;
@@ -95,184 +107,168 @@ class FiltersElements extends React.PureComponent {
 		if (filterRange.max)
 			newFilters = newFilters.set('filter-price-high', filterRange.max);
 		else newFilters = newFilters.delete('filter-price-high');
-
-		this.setState({ filters: newFilters });
+		onFiltersChanged(newFilters);
 	};
 
-	onSortFiltersChanged = (sortType, sortOrder) => {
-		let newFilters = this.state.filters;
+	const onSortFiltersChanged = (sortType, sortOrder) => {
+		let newFilters = filters;
 		if (!sortType || !sortOrder) {
 			newFilters = newFilters.delete('sort-type').delete('sort-order');
 		}
 		newFilters = newFilters
 			.set('sort-type', sortType)
 			.set('sort-order', sortOrder);
-		this.setState({ filters: newFilters });
+		if(!sortOrder) newFilters = newFilters.delete('sort-order');
+		if(!sortType) newFilters = newFilters.delete('sort-type');
+		onFiltersChanged(newFilters);
 	};
 
-	onFiltersResetClick = () => {
-		this.setState({ filters: new Map() });
+	const onFiltersResetClick = () => {
+		if(filters.size !== 0) {
+			let newFilters = filters;
+			FILTER_AND_SORT_KEYS.forEach(filterKey => {
+				newFilters = newFilters.delete(filterKey);
+			})
+			onFiltersChanged(newFilters);
+			const queryWithoutFilters = removeFilterAndSortingKeys(query);
+			const newQueryObj = Object.assign({}, queryWithoutFilters, newFilters.toJS());
+			const newQuery = getStringifiedQueryFromObject(newQueryObj);
+			setPageSortingParams(newQuery);
+			replacePageQuery(newQueryObj, false);
+			onApply();
+
+		}
 	};
 
-	getFilterTimesAsSet = () =>
-		new Set(getArrayFromString(this.state.filters.get('filter-times[]')));
+	const getFilterTimesAsSet = () =>
+		new Set(getArrayFromString(filters.get('filter-times[]')));
 
-	getFilterDatesAsSet = () =>
-		new Set(getArrayFromString(this.state.filters.get('filter-dates[]')));
+	const getFilterDatesAsSet = () =>
+		new Set(getArrayFromString(filters.get('filter-dates[]')));
 
-	getStartDate = () => {
-		if (!this.props.metaData) return new Date();
-		const { fromDate } = this.props.metaData.get('unFilteredMetaData');
+	const getStartDate = () => {
+		if (!metaData) return new Date();
+		const { fromDate } = metaData.get('unFilteredMetaData');
 		return localDateToJsDate(fromDate);
 	};
 
-	applyFilter = () => {
-		const { query } = this.props.location;
-		const { filters } = this.state;
-		const queryWithoutFilters = removeFilterKeys(query);
-		const newQuery = Object.assign({}, queryWithoutFilters, filters.toJS());
-		this.sendAnalyticsEvent(filters);
-		replacePageQuery(newQuery);
-		this.closeFiltersPopUp();
+	const applyFilter = () => {
+		const queryWithoutFilters = removeFilterAndSortingKeys(query);
+		const newQueryObj = Object.assign({}, queryWithoutFilters, filters.toJS());
+		const newQuery = getStringifiedQueryFromObject(newQueryObj);
+		setPageSortingParams(newQuery);
+		sendAnalyticsEvent(filters);
+		replacePageQuery(newQueryObj, false);
+		onFetchProductList({
+			cityCode,
+			queryParams: newQuery,
+			nextPageUrl: null,
+		});
+		onApply();
 	};
 
-	sendAnalyticsEvent = filters => {
-		const { categoryId } = this.props;
+	const onFiltersChanged = filters => {
+		setFilters(filters);
+	};
+
+	const sendAnalyticsEvent = filters => {
 		const structuredFilters = getStructuredFilters(filters);
-		// Analytics Mobile Events # Category Filtered
+		// Analytics Mobile Events # Category Filtered/Sorted
+		const {isSortedFilter} = structuredFilters;
 		trackEvent({
-			eventName: 'Category Filtered',
-			categoryId,
+			eventName: isSortedFilter ? 'Category Sorted' : 'Category Filtered',
 			...structuredFilters.toJS(),
 		});
 	};
 
-	closeFiltersPopUp = () => {
-		const { onApply } = this.props;
-		if (onApply) {
-			onApply();
-		}
-	};
-
-	render() {
-		const { productIds, metaData } = this.props;
-		if (!metaData) return null;
-
-		const filters = this.state.filters;
-		const { unFilteredMetaData, currency } = metaData;
-		const { minPrice, maxPrice } = unFilteredMetaData;
-		const startPrice = Number(filters.get('filter-price-low'));
-		const endPrice = Number(filters.get('filter-price-high'));
-		return (
-			<div className='filters-container'>
-				<div className='filters-wrapper'>
-					<div className='filters-header'>
-						<div
-							className={`filters-reset ${
-								filters.size === 0 ? 'disabled' : ''
-							}`}
-							onClick={this.onFiltersResetClick}
-						>
-							<LSpan>{strings.CPF_RESET}</LSpan>
-						</div>
-					</div>
-					<LSpan className='filter-section-head'>
-						{strings.CPF_SORT_BY}
-					</LSpan>
-					<div className='filter-section-content'>
-						<SortOrders
-							onChange={this.onSortFiltersChanged}
-							filters={filters}
-							productIds={productIds}
-							filterPage={true}
-						/>
-					</div>
-					<Conditional if={minPrice < maxPrice}>
-						<div>
-							<LSpan className='filter-section-head'>
-								{strings.CPF_PRICE_RANGE}
-							</LSpan>
-							<div className='filter-section-content'>
-								<PriceFilter
-									min={minPrice}
-									max={maxPrice}
-									start={startPrice}
-									end={endPrice}
-									currency={currency}
-									onChange={this.onPriceFiltersChanged}
-								/>
-							</div>
-						</div>
-					</Conditional>
-					<LSpan className='filter-section-head'>
-						{strings.CPF_EVENT_DATE}
-					</LSpan>
-					<div className='filter-section-content'>
-						<DateFilter
-							filterDates={this.getFilterDatesAsSet()}
-							onChange={this.onDateFiltersChanged}
-							startDate={this.getStartDate()}
-						/>
-					</div>
-					<LH3 className='filter-section-head'>
-						{strings.CPF_EVENT_TIME}
-					</LH3>
-					<div className='filter-section-content'>
-						<TimeFilter
-							filterTimes={this.getFilterTimesAsSet()}
-							onChange={this.onTimeFiltersChanged}
-						/>
-					</div>
+	const { unFilteredMetaData, currency } = metaData;
+	const { minPrice, maxPrice } = unFilteredMetaData;
+	const startPrice = Number(filters.get('filter-price-low'));
+	const endPrice = Number(filters.get('filter-price-high'));
+	return (
+		<FilterWrapper className='filters-container'>
+			<div className='filters-wrapper'>
+				<LH3 className='section-name'>{strings.CPF_SORT_BY}</LH3>
+				<div className='filter-section-content'>
+					<SortOrders
+						onChange={onSortFiltersChanged}
+						filters={filters}
+						productIds={productIds}
+						filterPage={true}
+					/>
 				</div>
-				<div className='filter-apply-wrapper'>
-					<div className='filter-apply' onClick={this.applyFilter}>
-						<LSpan>{strings.CPF_CTA}</LSpan>
+				<LH3 className='section-name'>{strings.CPF_EVENT_DATE}</LH3>
+				<div className='filter-section-content'>
+					<DateFilter
+						filterDates={getFilterDatesAsSet()}
+						onChange={onDateFiltersChanged}
+						startDate={getStartDate()}
+						lang={lang}
+					/>
+				</div>
+				<LH3 className='section-name'>{strings.CPF_EVENT_TIME}</LH3>
+				<div className='filter-section-content'>
+					<TimeFilter
+						filterTimes={getFilterTimesAsSet()}
+						onChange={onTimeFiltersChanged}
+					/>
+				</div>
+				<Conditional if={minPrice < maxPrice}>
+					<div>
+						<LH3 className='section-name'>
+							{strings.CPF_PRICE_RANGE}
+						</LH3>
+						<div className='filter-section-content'>
+							<PriceFilter
+								min={minPrice}
+								max={maxPrice}
+								start={startPrice}
+								end={endPrice}
+								currency={currency}
+								onChange={onPriceFiltersChanged}
+							/>
+						</div>
 					</div>
+				</Conditional>
+			</div>
+			<div className='filter-apply-wrapper'>
+				<div className='filter-reset' onClick={onFiltersResetClick}>
+					<LSpan className={'cta-text text'}>{capitalizeFirstLetter(strings.CATEGORY_PAGE.RESET)}</LSpan>
+				</div>
+				<div className='filter-apply' onClick={applyFilter}>
+					<LSpan className={'cta-text text'}>{strings.CATEGORY_PAGE.APPLY}</LSpan>
 				</div>
 			</div>
-		);
-	}
+		</FilterWrapper>
+	);
 }
 
-FiltersElements.propTypes = {
-	location: PropTypes.object.isRequired,
+FiltersSection.propTypes = {
+	location: PropTypes.object,
 	metaData: PropTypes.object,
-	filters: PropTypes.object.isRequired,
+	filters: PropTypes.object,
 	onApply: PropTypes.func,
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const { location } = ownProps;
+	const { location, cityCode, pageSortingParams } = ownProps;
 	const { query } = location;
+	const {lang} = query;
 	const params = query;
-	const { pageParams } = ownProps;
-	const cityCode = getCityCode({
-		store: getMockStore(state),
-		location,
-		params,
-	});
 	const metaData = state.getIn([
 		'productList',
 		cityCode,
-		pageParams,
+		pageSortingParams,
 		'metaData',
 	]);
 	return {
-		filters: getFilters(location),
 		metaData,
 		location,
+		params,
+		lang
 	};
 };
 
-const Filters = connect(mapStateToProps)(wrapFilters(FiltersElements));
-
-// params/pageParams is the part of the tourList url (string) after the ?
-// including the filters. Therefore it is important have a single source of
-// truth for this string instead of constructing it here again.
-// So, get it from the parent
-Filters.propTypes = {
-	pageParams: PropTypes.string.isRequired,
-	location: PropTypes.object.isRequired,
-};
+const Filters = connect(mapStateToProps)(wrapFilters(FiltersSection));
 
 export default Filters;

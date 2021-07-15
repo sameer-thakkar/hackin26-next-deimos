@@ -52,14 +52,14 @@ class ProfilePageElements extends React.Component {
 		user: PropTypes.object,
 		onSignOut: PropTypes.func,
 		onResetAffiliatePassword: PropTypes.func,
-		location: PropTypes.object.isRequired,
+		location: PropTypes.object,
 		currentCityCode: PropTypes.string,
-		recommendedProductIds: PropTypes.instanceOf(List).isRequired,
-		onUpdateAffiliateDetails: PropTypes.func.isRequired,
+		recommendedProductIds: PropTypes.instanceOf(List),
+		onUpdateAffiliateDetails: PropTypes.func,
 		currenciesMap: PropTypes.object,
 		cookies: PropTypes.object,
 		resetPassword: PropTypes.object,
-		params: PropTypes.object.isRequired,
+		params: PropTypes.object,
 	};
 
 	componentDidMount() {

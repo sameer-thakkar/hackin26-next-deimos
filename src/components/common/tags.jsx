@@ -4,8 +4,8 @@ import Link from 'next/link';
 
 class Tags extends React.Component {
 	static propTypes = {
-		tags: PropTypes.array.isRequired,
-		urls: PropTypes.array.isRequired,
+		tags: PropTypes.array,
+		urls: PropTypes.array,
 		openInNewTab: PropTypes.bool,
 	};
 

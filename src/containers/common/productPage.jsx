@@ -31,7 +31,7 @@ import { sendVariableToDataLayer } from 'Utils/analytics';
 
 class ProductPageElements extends React.Component {
 	static propTypes = {
-		citiesMap: PropTypes.object.isRequired,
+		citiesMap: PropTypes.object,
 		currentCity: PropTypes.object,
 		currentCityCode: PropTypes.string,
 		product: PropTypes.object,
@@ -42,10 +42,10 @@ class ProductPageElements extends React.Component {
 		// unnecessary overhead.
 		reviews: PropTypes.object,
 		topReviews: PropTypes.object,
-		id: PropTypes.string.isRequired,
+		id: PropTypes.string,
 		lang: PropTypes.string,
-		params: PropTypes.object.isRequired,
-		location: PropTypes.object.isRequired,
+		params: PropTypes.object,
+		location: PropTypes.object,
 		user: PropTypes.object,
 		similarProductIds: PropTypes.object,
 		preMountDispatch: PropTypes.func.isRequired,

@@ -21,9 +21,9 @@ const STAGES = {
 
 class FlowStageDisplay extends React.Component {
 	static propTypes = {
-		tourId: PropTypes.number.isRequired,
-		productName: PropTypes.string.isRequired,
-		location: PropTypes.object.isRequired,
+		tourId: PropTypes.number,
+		productName: PropTypes.string,
+		location: PropTypes.object,
 	};
 
 	getStage = () => {

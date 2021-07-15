@@ -9,7 +9,7 @@ const TitleSelectScreen = ({ text }) => (
 );
 
 TitleSelectScreen.propTypes = {
-	text: PropTypes.string.isRequired,
+	text: PropTypes.string,
 };
 
 export default TitleSelectScreen;

@@ -4,9 +4,9 @@ import { getHHMM } from 'Utils/dateUtils';
 
 class TimeList extends React.Component {
 	static propTypes = {
-		timeList: PropTypes.object.isRequired,
+		timeList: PropTypes.object,
 		selectedTime: PropTypes.string,
-		onTimeChange: PropTypes.func.isRequired,
+		onTimeChange: PropTypes.func,
 	};
 
 	getSearchedTimeComponent = () =>

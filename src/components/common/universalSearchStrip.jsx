@@ -21,14 +21,14 @@ import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
 
 class UniversalSearchStrip extends React.Component {
 	static propTypes = {
-		searchLocation: PropTypes.string.isRequired,
+		searchLocation: PropTypes.string,
 		onCityChange: PropTypes.func,
 		shallNotTransit: PropTypes.bool,
-		host: PropTypes.string.isRequired,
-		showCitiesList: PropTypes.bool.isRequired,
-		showSearch: PropTypes.bool.isRequired,
-		handleSearchBarDropdown: PropTypes.func.isRequired,
-		searchBarDropdownStatus: PropTypes.string.isRequired,
+		host: PropTypes.string,
+		showCitiesList: PropTypes.bool,
+		showSearch: PropTypes.bool,
+		handleSearchBarDropdown: PropTypes.func,
+		searchBarDropdownStatus: PropTypes.string,
 	};
 
 	static defaultProps = {

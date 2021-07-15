@@ -71,8 +71,8 @@ CircularCategoryList.defaultProps = {
 };
 
 CircularCategoryList.propTypes = {
-	categoryMap: PropTypes.instanceOf(Map).isRequired,
-	categoryIds: PropTypes.object.isRequired,
+	categoryMap: PropTypes.instanceOf(Map),
+	categoryIds: PropTypes.object,
 	showCityName: PropTypes.bool,
 	limit: PropTypes.number,
 	paramLang: PropTypes.string,

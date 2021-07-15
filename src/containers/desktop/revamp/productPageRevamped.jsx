@@ -55,6 +55,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import {
 	getApiString,
+	getBaseUrl,
 	getVariantFromUrl,
 	removePageQuery,
 } from 'Utils/urlUtils';
@@ -69,9 +70,9 @@ import {
 	INVENTORY_ALERT,
 	PAGE_TYPE,
 	SAFETY_BANNERS_TYPE,
-	TYPE_LABELS,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+import TYPE_LABELS from 'Static/typography/labels';
 
 /* Typography */
 import colors from 'Static/typography/colors';
@@ -220,11 +221,11 @@ class ProductPageElements extends ProductPageBase {
 		const primaryCollectionName = getPrimaryCollectionName(product);
 		const primaryCollectionId = getPrimaryCollectionId(product);
 		sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_CATEGORY_NAME,
+			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_COLLECTION_NAME,
 			value: primaryCollectionName,
 		});
 		sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_CATEGORY_ID,
+			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_COLLECTION_ID,
 			value: primaryCollectionId,
 		});
 		trackPageView({
@@ -389,19 +390,31 @@ class ProductPageElements extends ProductPageBase {
 		const apiLang = getApiString(lang);
 
 		const cityFeedLink = citiesMap.getIn([cityCode, 'urlSlugs', apiLang]);
+		const linkUrl = collection =>
+			`${getBaseUrl()}${collection.getIn(['urlSlugs', apiLang])}`;
+		let linkTexts;
+		let linkUrls;
+		if (collectionsFromRoot.size > 0) {
+			linkTexts = [displayName].concat(
+				collectionsFromRoot
+					.map(collection => collection.get('displayName'))
+					.toJS(),
+			);
+			linkUrls = [cityFeedLink].concat(
+				collectionsFromRoot
+					.map(collection => linkUrl(collection))
+					.toJS(),
+			);
+		} else {
+			const { primaryCategory, primarySubCategory } = product;
 
-		const linkTexts = [displayName].concat(
-			collectionsFromRoot
-				.map(category => category?.get('displayName'))
-				.toJS(),
-		);
-
-		const linkUrls = [cityFeedLink].concat(
-			collectionsFromRoot
-				.map(category => category.getIn(['urlSlugs', apiLang]))
-				.toJS(),
-		);
-
+			linkTexts = [displayName]
+				.concat(primaryCategory.get('displayName'))
+				.concat(primarySubCategory.get('displayName'));
+			linkUrls = [cityFeedLink]
+				.concat(linkUrl(primaryCategory))
+				.concat(linkUrl(primarySubCategory));
+		}
 		return (
 			<div>
 				<HelmetUtilities {...helmetFunctions} />

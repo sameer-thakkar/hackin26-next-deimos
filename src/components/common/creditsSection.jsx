@@ -224,14 +224,14 @@ class CreditsSectionElements extends React.Component {
 CreditsSectionElements.propTypes = {
 	user: PropTypes.object,
 	isFetchingUserInfo: PropTypes.bool,
-	params: PropTypes.object.isRequired,
-	cookies: PropTypes.object.isRequired,
-	location: PropTypes.object.isRequired,
-	bestSellerProductIds: PropTypes.instanceOf(List).isRequired,
-	citiesMap: PropTypes.object.isRequired,
-	cityCodes: PropTypes.instanceOf(List).isRequired,
-	onFetchUser: PropTypes.func.isRequired,
-	fetchProducts: PropTypes.func.isRequired,
+	params: PropTypes.object,
+	cookies: PropTypes.object,
+	location: PropTypes.object,
+	bestSellerProductIds: PropTypes.instanceOf(List),
+	citiesMap: PropTypes.object,
+	cityCodes: PropTypes.instanceOf(List),
+	onFetchUser: PropTypes.func,
+	fetchProducts: PropTypes.func,
 };
 
 const mapStateToProps = (state, ownProps) => ({

@@ -9,8 +9,8 @@ import { DownArrowSvg } from 'Assets/svg/product';
 
 class SlotSelection extends React.PureComponent {
 	static propTypes = {
-		pricing: PropTypes.object.isRequired,
-		date: PropTypes.string.isRequired,
+		pricing: PropTypes.object,
+		date: PropTypes.string,
 		filteredTime: PropTypes.string,
 		highlightedTourId: PropTypes.number,
 		clickedTourId: PropTypes.number,
@@ -18,7 +18,7 @@ class SlotSelection extends React.PureComponent {
 		onTimeChange: PropTypes.func.isRequired,
 		onSlotChange: PropTypes.func.isRequired,
 		availableSeatsMap: PropTypes.object,
-		onRemoveClickedTour: PropTypes.func.isRequired,
+		onRemoveClickedTour: PropTypes.func,
 	};
 
 	componentDidMount() {

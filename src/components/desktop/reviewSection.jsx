@@ -12,8 +12,8 @@ import { strings } from 'Constants/strings';
 
 export default class ReviewSection extends React.PureComponent {
 	static propTypes = {
-		product: PropTypes.object.isRequired,
-		params: PropTypes.object.isRequired,
+		product: PropTypes.object,
+		params: PropTypes.object,
 		userReviews: PropTypes.object,
 		collapsed: PropTypes.bool,
 		showCount: PropTypes.number,

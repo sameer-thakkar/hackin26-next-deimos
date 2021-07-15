@@ -5,8 +5,8 @@ import ProductCardComp from '../common/productCardComponent';
 
 class VerticalProductCards extends React.PureComponent {
 	static propTypes = {
-		productIds: PropTypes.instanceOf(List).isRequired,
-		showCityName: PropTypes.bool.isRequired,
+		productIds: PropTypes.instanceOf(List),
+		showCityName: PropTypes.bool,
 	};
 	mapProductCardToProps = productId => {
 		const { showCityName } = this.props;

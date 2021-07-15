@@ -1,19 +1,11 @@
 import Router from 'next/router';
-import { PAGE_TYPE, SEARCH_EVENT } from 'Constants/constants';
+import { SEARCH_EVENT } from 'Constants/constants';
 import {
 	getCitiesMap,
-	getCurrentCityCode,
 	getFetchingStatusFromSearchResults,
 	getSearchResults,
 } from './stateUtils';
 import { fetchSearchResults } from 'Thunks/search';
-import {
-	fetchCategoriesByCityCodeWithDepth,
-	fetchSuperCategoriesAll,
-} from 'Thunks/category';
-import { changePage } from 'Actions/page';
-import { changeCity } from 'Actions/city';
-import { fetchCities } from 'Thunks/city';
 import { getApiString } from './urlUtils';
 import { trackEvent } from './analytics';
 
@@ -194,17 +186,6 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 				}),
 			);
 		}
-		if (cityCode) {
-			dispatch(
-				fetchCategoriesByCityCodeWithDepth({
-					cityCode,
-					depth: 0,
-					lang: ownProps.params.lang,
-				}),
-			);
-		} else {
-			dispatch(fetchSuperCategoriesAll({ lang: ownProps.params.lang }));
-		}
 	},
 	showMorePressed({ query, cityCode, nextPageUrl, isWorldWideSearch }) {
 		if (query) {
@@ -237,17 +218,6 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 				}),
 			);
 		}
-		if (cityCode) {
-			dispatch(
-				fetchCategoriesByCityCodeWithDepth({
-					cityCode,
-					depth: 0,
-					lang: ownProps.params.lang,
-				}),
-			);
-		} else {
-			dispatch(fetchSuperCategoriesAll({ lang: ownProps.params.lang }));
-		}
 	},
 	onAddWorldWideProduct({ query }) {
 		if (query) {
@@ -270,41 +240,6 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 });
 
-const fetchData = ({ store, location, params, cookies, req }) => {
-	const query = location.query.q;
-	const cityCode =
-		getApiString(location.query.c || '') ||
-		getCurrentCityCode(store.getState()) ||
-		'';
-	const categoriesDispatch = cityCode
-		? store.dispatch(
-				fetchCategoriesByCityCodeWithDepth({
-					cityCode,
-					depth: 0,
-					lang: params.lang,
-				}),
-		  )
-		: store.dispatch(fetchSuperCategoriesAll({ lang: params.lang }));
-	return Promise.all([
-		store.dispatch(changeCity({ cityCode, cookies })),
-		categoriesDispatch,
-		store.dispatch(fetchCities()),
-		store.dispatch(
-			fetchSearchResults({ query, cityCode, lang: params.lang, req }),
-		),
-		store.dispatch(
-			fetchSearchResults({
-				query,
-				cityCode,
-				productOnly: false,
-				lang: params.lang,
-				req,
-			}),
-		),
-		store.dispatch(changePage(PAGE_TYPE.SEARCH)),
-	]);
-};
-
 export {
 	isNoIndex,
 	backClick,
@@ -316,5 +251,4 @@ export {
 	haveSearchResultsLoaded,
 	mapStateToProps,
 	mapDispatchToProps,
-	fetchData,
 };

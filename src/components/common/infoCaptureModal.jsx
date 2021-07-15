@@ -13,19 +13,19 @@ const STAGE = {
 
 class InfoCaptureModal extends React.Component {
 	static propTypes = {
-		onCapture: PropTypes.func.isRequired,
-		onClose: PropTypes.func.isRequired,
+		onCapture: PropTypes.func,
+		onClose: PropTypes.func,
 		onSkip: PropTypes.func,
-		isOpen: PropTypes.bool.isRequired,
+		isOpen: PropTypes.bool,
 		buttonText: PropTypes.string,
 		fieldHintText: PropTypes.string,
 		imageUrl: PropTypes.string,
-		title: PropTypes.string.isRequired,
-		description: PropTypes.string.isRequired,
-		succeededTitle: PropTypes.string.isRequired,
-		succeededDescription: PropTypes.string.isRequired,
-		showLoginButtons: PropTypes.bool.isRequired,
-		showEnterEmailField: PropTypes.bool.isRequired,
+		title: PropTypes.string,
+		description: PropTypes.string,
+		succeededTitle: PropTypes.string,
+		succeededDescription: PropTypes.string,
+		showLoginButtons: PropTypes.bool,
+		showEnterEmailField: PropTypes.bool,
 		user: PropTypes.object,
 	};
 

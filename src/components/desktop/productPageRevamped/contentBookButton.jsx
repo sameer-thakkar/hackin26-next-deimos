@@ -126,7 +126,7 @@ const mapStateToProps = (state, ownProps) => {
 };
 
 ContentBookButton.propTypes = {
-	product: PropTypes.object.isRequired,
+	product: PropTypes.object,
 	pricing: PropTypes.object,
 	booking: PropTypes.object.isRequired,
 	openDateCalendar: PropTypes.func.isRequired,

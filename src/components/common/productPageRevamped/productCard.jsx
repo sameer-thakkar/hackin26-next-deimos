@@ -512,8 +512,8 @@ class ProductCardComponentElements extends React.Component {
 
 ProductCardComponentElements.propTypes = {
 	productCard: PropTypes.object,
-	city: PropTypes.object.isRequired, // NOTE: this is specific to this product card, irrespective of current city
-	showCityName: PropTypes.bool.isRequired,
+	city: PropTypes.object, // NOTE: this is specific to this product card, irrespective of current city
+	showCityName: PropTypes.bool,
 	className: PropTypes.string,
 	paramLang: PropTypes.string,
 	renderImageInServer: PropTypes.bool,

@@ -10,8 +10,9 @@ import { strings } from 'Constants/strings';
 import SelectionDropdown from 'Components/desktop/selectionDropdown';
 import AcceptedPaymentMethods from 'Components/common/acceptedPaymentMethods';
 import Conditional from 'Components/common/conditional';
-import { PAYMENT_METHOD_ICONS, TYPE_LABELS } from 'Constants/constants';
+import { PAYMENT_METHOD_ICONS } from 'Constants/constants';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const PaymentMethodSelection = ({
 	selectedPaymentMethod,
@@ -92,10 +93,10 @@ const PaymentMethodSelection = ({
 };
 
 PaymentMethodSelection.propTypes = {
-	selectedPaymentMethod: PropTypes.string.isRequired,
-	paymentMethodsInfo: PropTypes.array.isRequired,
-	onChange: PropTypes.func.isRequired,
-	setFieldValue: PropTypes.func.isRequired,
+	selectedPaymentMethod: PropTypes.string,
+	paymentMethodsInfo: PropTypes.array,
+	onChange: PropTypes.func,
+	setFieldValue: PropTypes.func,
 	customFieldValues: PropTypes.object,
 	forceValidate: PropTypes.bool,
 };

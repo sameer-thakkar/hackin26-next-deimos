@@ -2,21 +2,43 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { Map } from 'immutable';
+import Cookies from 'nookies';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Components/Containers */
+import { UIList, ListItem } from 'Containers/desktop/languageSelector';
+import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
+
+/* Redux */
 import { changeCurrency } from 'Actions/currency';
+
+/* Constants */
 import { COOKIE, CURRENCY_CODES } from 'Constants/constants';
+
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+
+/* Utilities */
 import {
 	getCurrenciesMap,
 	getCurrentCurrency,
 	getGeolocationCurrency,
 } from 'Utils/stateUtils';
-import { UIList, ListItem } from 'Containers/desktop/languageSelector';
-import Cookies from 'nookies';
-import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
+
+const StyledSpan = styled.span`
+	&.text-element{
+		color: ${colors.GREY['66']};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+	}
+`;
+
 
 class CurrencySelectorElements extends React.PureComponent {
 	static propTypes = {
 		currenciesMap: PropTypes.object,
-		onCurrencySelected: PropTypes.func.isRequired,
+		onCurrencySelected: PropTypes.func,
 		onChange: PropTypes.func,
 		currencyCode: PropTypes.string,
 	};
@@ -49,9 +71,9 @@ class CurrencySelectorElements extends React.PureComponent {
 			if (code === currentCurrencyCode) return null;
 			return (
 				<ListItem key={key} onClick={() => this.changeCurrency(code)}>
-					<span className='text-element'>
+					<StyledSpan className='text-element'>
 						{currencyName} ({symbolString})
-					</span>
+					</StyledSpan>
 				</ListItem>
 			);
 		});

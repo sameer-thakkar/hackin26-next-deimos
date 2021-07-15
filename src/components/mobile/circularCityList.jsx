@@ -57,8 +57,8 @@ const CircularCityList = ({
 );
 
 CircularCityList.propTypes = {
-	cityCodes: PropTypes.instanceOf(List).isRequired,
-	citiesMap: PropTypes.object.isRequired,
+	cityCodes: PropTypes.instanceOf(List),
+	citiesMap: PropTypes.object,
 	paramLang: PropTypes.string,
 	showMoreLink: PropTypes.string,
 	imagesInView: PropTypes.number,

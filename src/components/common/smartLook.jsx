@@ -32,7 +32,7 @@ class SmartLook extends React.Component {
 
 	static propTypes = {
 		cookies: PropTypes.object,
-		isBot: PropTypes.bool.isRequired,
+		isBot: PropTypes.bool,
 		currentPage: PropTypes.string,
 	};
 

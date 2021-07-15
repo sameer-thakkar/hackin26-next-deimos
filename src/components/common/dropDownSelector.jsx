@@ -7,10 +7,10 @@ import { SEARCH_LOCATION } from 'Constants/constants';
 
 class DropDownSelector extends React.Component {
 	static propTypes = {
-		items: PropTypes.arrayOf(PropTypes.node.isRequired).isRequired,
-		defaultSelectedIndex: PropTypes.number.isRequired,
+		items: PropTypes.arrayOf(PropTypes.node),
+		defaultSelectedIndex: PropTypes.number,
 		onSelected: PropTypes.func,
-		defaultText: PropTypes.string.isRequired,
+		defaultText: PropTypes.string,
 		mainText: PropTypes.string,
 		className: PropTypes.string,
 		onBlurExit: PropTypes.bool,

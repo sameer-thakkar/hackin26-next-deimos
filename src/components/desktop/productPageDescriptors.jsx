@@ -18,7 +18,7 @@ const ProductPageDescriptors = ({ product, cookies }) => (
 );
 
 ProductPageDescriptors.propTypes = {
-	product: PropTypes.object.isRequired,
+	product: PropTypes.object,
 };
 
 export default ProductPageDescriptors;

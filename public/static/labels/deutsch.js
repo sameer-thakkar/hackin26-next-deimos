@@ -19,7 +19,7 @@ export const DE = {
 	},
 	CTP_CFP_THIS_WEEK_ONLY: 'Nur diese Woche',
 	CTP_CFP_HEADOUT_PICKS: {
-		title: 'Headout Tipps',
+		title: 'Headouts Top-Empfehlungen',
 		description: 'Speziell für Sie kuratierte Aktivitäten',
 	},
 	CTP_STAY_AT_HOME_GIFT: {
@@ -44,7 +44,7 @@ export const DE = {
 	CPEX_VIEW_ALL: 'Alle Erlebnisse ansehen',
 	// filters.jsx , image - https://imgur.com/YOtHkS2.jpg
 	CPF_TITLE: 'Filter',
-	CPF_SORT_BY: 'Sortieren nach:',
+	CPF_SORT_BY: 'Sortieren nach',
 	CPF_PRICE_RANGE: 'Preis',
 	CPF_EVENT_TIME: 'Zeit des Erlebnisses',
 	CPF_EVENT_DATE: 'Datum des Erlebnisses',
@@ -1707,10 +1707,10 @@ export const DE = {
 		CAROUSEL_HEADING: 'Top-Reiseziele',
 	},
 	CITY_SEARCH_PAGE: {
-		HEADING: ' Wohin reisen Sie?',
+		HEADING: 'Wohin geht es als nächstes?',
 		SEARCH_INPUT_PLACEHOLDER: 'Finden Sie Ihr nächstes Abenteuer',
-		CLOSE_CITIES: 'Reiseziele in der Nähe',
-		ALL_LOCATION: 'Alle Reiseziele',
+		CLOSE_CITIES: 'Top-Reiseziele in Ihrer Nähe',
+		ALL_LOCATION: 'Entdecken Sie Städte auf der ganzen Welt',
 		RECENT_SEARCHES: 'Letzte Suchen',
 		USE_MY_LOCATION: 'Meinen Standort verwenden',
 		TOP_LOCATION: 'Top-Reiseziele',
@@ -1723,7 +1723,7 @@ export const DE = {
 		SEARCHING: 'Wird gesucht...',
 	},
 	HOME_PAGE: {
-		CITIES_HEADING: 'Beliebte Städte',
+		CITIES_HEADING: 'Die weltbesten Reiseziele',
 	},
 	HEADER: {
 		MORE_ELEMENTS_SECTION: {
@@ -1758,28 +1758,89 @@ export const DE = {
 			DESCRIPTION: `Erleben Sie die besten Attraktionen in {0} mit Headout. {1}`,
 		},
 		CITIES_FEED: {
-			TITLE: `Die 10 besten Touren, Attraktionen und Aktivitäten in {0} in {1} | Headout`,
-			TITLE_SHORT: `Die 10 besten Touren, Attraktionen und Aktivitäten in {0} | Headout`,
-			DESCRIPTION: `Entdecken Sie die besten Erlebnisse in {0} mit Headout. Buchen Sie Tickets und Touren online für ein sorgloses Erlebnis zum besten Preis.`,
+			TITLE: `Erlebnisse in {0}: Attraktionen, Touren, Aktivitäten {1} | Headout`,
+			DESCRIPTION: `Finden Sie die besten Erlebnisse in {0}. Buchen Sie Tickets für Touren und Attraktionen mit flexibler Stornierung, Cashback und 24-Stunden Support.`,
 		},
 		CATEGORY: {
 			TITLE: '',
 			DESCRIPTION: `Buchen Sie {0}-Tickets online und sparen Sie Zeit und Geld. Hier finden Sie Informationen, Zeiten, Bewertungen und Fotos für {0}.`,
 		},
 		COLLECTIONS: {
-			TITLE:
-				'Die besten Erlebnisse in {0} | Touren und Tickets mit Headout',
-			DESCRIPTION: '',
+			TITLE: 'Die besten Attraktionen in {0} {1} | Headout',
+			DESCRIPTION:
+				'Finden Sie Top-Attraktionen in {0} bei Headout. Unsere umfangreichen Sammlungen umfassen Tickets für Aktivitäten, Events, Touren und Erlebnisse.',
 		},
 		HOMEPAGE: {
-			TITLE: 'Headout: Erlebnisse und Events in Ihrer Stadt entdecken',
+			TITLE: 'Headout: Erlebnisse, Attraktionen, Touren und Events',
 			DESCRIPTION:
-				'Buchen Sie die besten Attraktionen, Sightseeing-Touren, Events ' +
-				'und Erlebnisse in Ihrer Stadt. Holen Sie sich exklusive Rabatte und ' +
-				'bevorzugten Einlass mit Headout.',
+				'Entdecken Sie die weltweit besten Erlebnisse, Touren, Attraktionen und Events mit Headout. Günstige Preise, schnelle Buchungen und lukratives Cashback.',
+		},
+		GLOBAL_CITIES_PAGE: {
+			TITLE:
+				'Erlebnisse, Touren, Attraktionen in {0] Städten bei Headout',
+			DESCRIPTION:
+				'Buchen Sie Tickets für Attraktionen und Erlebnisse in Dubai, Rom, Paris, New York, Sydney, Singapur, Bangkok & {0} weiteren Städten auf der ganzen Welt bei Headout.',
+		},
+		ALL_EXPERIENCES_PAGE: {
+			TITLE: 'Die besten Erlebnisse in {0} ({1}) 10 % Rabatt | Headout',
+			DESCRIPTION:
+				'Sehenswürdigkeiten, Museen, Touren, Schifffahrten, Erlebnisparks uvm! Die besten Erlebnisse in {0} bei Headout mit 10 % Rabatt, kostenloser Stornierung & 24-Std. Support.',
 		},
 	},
-
+	VIEW_ALL: 'Alle anzeigen',
+	COLLECTIONS_PAGE: {
+		TOP_EXPERIENCES: 'Top-Erlebnisse',
+		COMPARISON_TABLE: {
+			SELECT_DATE: 'Datum wählen',
+			DURATION: 'Dauer',
+			FLEXIBLE_DURATION: 'Flexibel',
+			INCLUSIONS: 'Inklusive',
+			MORE_DETAILS: 'Weitere Infos',
+			FREE_CANCELLATION: {
+				HEADING: 'Kostenlose Stornierung',
+				NO_CANCELLATION:
+					'Dieses Ticket kann nicht storniert, aber auf Anfrage verschoben werden.',
+				PARTIAL_CANCELLATION:
+					'Dieses Ticket kann bis zu {0} Stunden vor dem Erlebnis gegen eine volle Rückerstattung storniert werden.',
+				FULL_CANCELLATION:
+					'Dieses Ticket kann jederzeit vor Beginn des Erlebnisses storniert werden.',
+			},
+			MORE_INCLUSIONS: 'Mehr anzeigen',
+			LESS_INCLUSIONS: 'Weniger anzeigen',
+			NEXT_AVAILABLE: 'Verfügbar ab',
+		},
+	},
+	TOP_ATTRACTION: {
+		GLOBAL: 'Die besten Attraktionen und Wahrzeichen',
+		CITY: 'Top-Attraktionen in {0}',
+		FROM: 'Ab',
+		ALL: 'Alle Attraktionen in {0}',
+	},
+	THINGS_TO_DO: {
+		CITY: 'Erlebnisse in {0}',
+		GLOBAL: 'Weltweite Erlebnisse',
+	},
+	CATEGORY_PAGE: {
+		RESET: 'Zurücksetzen',
+		ALL: 'Alle',
+		FILTER: 'Filter',
+		APPLY: 'Anwenden',
+		CATEGORIES_CITY: 'Kategorien in {0}',
+		CATEGORIES_GLOBAL: 'Kategorien weltweit',
+		WORLDWIDE: 'Weltweit',
+		NUMBERS_OF_EXPERIENCES: '{0} Erlebnisse',
+		NUMBERS_OF_EXPERIENCE: '{0} Erlebnis',
+		NO_RESULTS_FOUND:
+			'Keine Produkte verfügbar. Bitte die Suchkriterien erweitern.',
+		ALL_CATEGORIES: 'Alle Erlebnisse',
+		MIN_PRICE: 'Mindestpreis',
+		MAX_PRICE: 'Höchstpreis',
+	},
+	SHOW_MORE: 'Mehr anzeigen',
+	BREADCRUMB_HOME: 'Hauptmenü',
+	WORLDWIDE: 'Weltweit',
+	NEARBY_DESTINATION: 'Reiseziele in der Nähe',
+	IN: 'in',
 	PAYMENT_METHOD: {
 		CARD: 'Kredit- oder Debitkarte',
 		IDEAL_CHECKOUT: 'iDEAL',

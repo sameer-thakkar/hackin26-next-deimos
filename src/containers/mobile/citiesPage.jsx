@@ -149,14 +149,14 @@ const ExploreDigitalExperienceLink = styled.div`
 
 class CitiesPageElements extends Component {
 	static propTypes = {
-		citiesMap: PropTypes.object.isRequired,
-		cityCodes: PropTypes.object.isRequired,
-		closeByCityCodes: PropTypes.object.isRequired,
-		onMountDispatch: PropTypes.func.isRequired,
-		onCitySelected: PropTypes.func.isRequired,
+		citiesMap: PropTypes.object,
+		cityCodes: PropTypes.object,
+		closeByCityCodes: PropTypes.object,
+		onMountDispatch: PropTypes.func,
+		onCitySelected: PropTypes.func,
 		user: PropTypes.object,
 		params: PropTypes.object,
-		host: PropTypes.string.isRequired,
+		host: PropTypes.string,
 		cookies: PropTypes.object,
 	};
 

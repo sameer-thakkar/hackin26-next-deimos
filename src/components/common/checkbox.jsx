@@ -19,7 +19,7 @@ const Checkbox = ({ text, checked, onToggle, className }) => (
 );
 
 Checkbox.propTypes = {
-	text: PropTypes.string.isRequired,
+	text: PropTypes.string,
 	checked: PropTypes.bool,
 	onToggle: PropTypes.func,
 };

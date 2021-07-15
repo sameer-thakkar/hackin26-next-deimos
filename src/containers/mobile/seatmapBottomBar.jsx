@@ -19,10 +19,10 @@ import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 
 class SeatmapBottomBarElements extends React.PureComponent {
 	static propTypes = {
-		id: PropTypes.string.isRequired,
-		params: PropTypes.object.isRequired,
-		booking: PropTypes.object.isRequired,
-		pricing: PropTypes.object.isRequired,
+		id: PropTypes.string,
+		params: PropTypes.object,
+		booking: PropTypes.object,
+		pricing: PropTypes.object,
 		show: PropTypes.bool,
 		onClick: PropTypes.func,
 	};

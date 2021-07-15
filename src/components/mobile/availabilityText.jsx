@@ -9,8 +9,8 @@ import { BoltIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 class AvailabilityText extends React.PureComponent {
 	static propTypes = {
-		availability: PropTypes.string.isRequired,
-		remaining: PropTypes.number.isRequired,
+		availability: PropTypes.string,
+		remaining: PropTypes.number,
 		isSeatmapFlow: PropTypes.bool,
 	};
 

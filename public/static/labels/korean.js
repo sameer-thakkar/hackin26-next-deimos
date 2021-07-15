@@ -1531,16 +1531,4 @@ export const KO = {
 	HOME_PAGE: {
 		CITIES_HEADING: 'Popular Cities',
 	},
-	SELECT_OPTION: 'Select an Option',
-	PLEASE_SELECT: 'Please make a selection',
-	DOWNLOAD_APPS: {
-		TITLE: 'The world on your tap',
-		SUB_HEADING:
-			'Get the Headout app to get tickets on your phone and access app-only deals. Talk about win-win.',
-	},
-	ALL_CATEGORIES: 'All Categories',
-	PAYMENT_METHOD: {
-		CARD: 'Credit or Debit Card',
-		IDEAL_CHECKOUT: 'iDEAL',
-	},
 };

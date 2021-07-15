@@ -16,7 +16,7 @@ import { error as logError } from 'Utils/logUtils';
 
 class FacebookLoginButtonElements extends React.Component {
 	static propTypes = {
-		onSubmitFbLoginToken: PropTypes.func.isRequired,
+		onSubmitFbLoginToken: PropTypes.func,
 		onSuccess: PropTypes.func,
 		failureCallback: PropTypes.func,
 		onFetchUserDetails: PropTypes.func,

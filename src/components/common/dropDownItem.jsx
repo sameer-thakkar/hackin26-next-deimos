@@ -5,9 +5,9 @@ import { CheckIconSvg } from 'Assets/svg/alert';
 class DropDownItem extends React.Component {
 	static propTypes = {
 		className: PropTypes.string,
-		index: PropTypes.number.isRequired,
-		item: PropTypes.node.isRequired,
-		onItemClick: PropTypes.func.isRequired,
+		index: PropTypes.number,
+		item: PropTypes.node,
+		onItemClick: PropTypes.func,
 		selected: PropTypes.bool,
 	};
 

@@ -20,7 +20,7 @@ const InfoItem = styled.div`
 class PriceBreakupItemTooltip extends React.Component {
 	static propTypes = {
 		text: PropTypes.any,
-		tooltipHTML: PropTypes.node.isRequired,
+		tooltipHTML: PropTypes.node,
 		position: PropTypes.string,
 		triggerCondition: PropTypes.string,
 		disableToolTipIcon: PropTypes.bool,

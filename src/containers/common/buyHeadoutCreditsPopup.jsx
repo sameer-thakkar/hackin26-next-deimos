@@ -159,8 +159,8 @@ class BuyHeadoutCredits extends React.Component {
 }
 
 BuyHeadoutCredits.propTypes = {
-	location: PropTypes.object.isRequired,
-	host: PropTypes.string.isRequired,
+	location: PropTypes.object,
+	host: PropTypes.string,
 };
 
 const mapStateToProps = (state, ownProps) => ({

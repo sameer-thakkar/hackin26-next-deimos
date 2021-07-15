@@ -8,7 +8,7 @@ import { setTourDate, setTourTime } from 'Actions/booking';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
-import { TYPE_LABELS } from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const SingleTourDateSectionWrapper = styled.div`
 	width: 40rem;

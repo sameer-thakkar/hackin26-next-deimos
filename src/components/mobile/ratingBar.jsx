@@ -8,9 +8,9 @@ import { strings } from 'Constants/strings';
 
 export default class RatingBar extends React.Component {
 	static propTypes = {
-		rating: PropTypes.number.isRequired,
-		count: PropTypes.number.isRequired,
-		totalCount: PropTypes.number.isRequired,
+		rating: PropTypes.number,
+		count: PropTypes.number,
+		totalCount: PropTypes.number,
 	};
 	state = {};
 	getBaseLength = () => `${100}%`;

@@ -14,14 +14,14 @@ import { strings } from 'Constants/strings';
 
 class ReviewSection extends React.PureComponent {
 	static propTypes = {
-		userReviews: PropTypes.object.isRequired,
-		averageRating: PropTypes.number.isRequired,
-		collapsed: PropTypes.bool.isRequired,
+		userReviews: PropTypes.object,
+		averageRating: PropTypes.number,
+		collapsed: PropTypes.bool,
 		onShowMoreClick: PropTypes.func,
-		reviewsCount: PropTypes.number.isRequired,
-		ratingsCount: PropTypes.number.isRequired,
-		ratingsSplit: PropTypes.object.isRequired,
-		product: PropTypes.object.isRequired,
+		reviewsCount: PropTypes.number,
+		ratingsCount: PropTypes.number,
+		ratingsSplit: PropTypes.object,
+		product: PropTypes.object,
 		amp: PropTypes.bool,
 	};
 

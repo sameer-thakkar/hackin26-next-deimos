@@ -20,7 +20,7 @@ const Star = ({ fillValue }) => {
 };
 
 Star.propTypes = {
-	fillValue: PropTypes.number.isRequired,
+	fillValue: PropTypes.number,
 	fillColor: PropTypes.string,
 	emptyColor: PropTypes.string,
 };

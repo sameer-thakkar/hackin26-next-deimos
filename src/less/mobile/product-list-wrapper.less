@@ -16,7 +16,7 @@
 
 		&::-webkit-scrollbar-track {
 			border-radius: 10px;
-			background-color: rgba(186, 186, 186, 0.2);
+			background-color: transparent;
 			margin: 0 20px;
 		}
 
@@ -29,11 +29,15 @@
 		&::-webkit-scrollbar-thumb {
 			border-radius: 10px;
 			width: 75px;
-			background-color: rgb(79, 195, 247);
+			background-color: transparent;
 		}
 
 		.product-card-on-visible {
 			margin-right: 1em;
+			&.full-width-mobile-wrapper{
+				width: 100vw;
+				margin-bottom: 3.2em;
+			}
 
 			&:active {
 				color: @charcoal;
@@ -52,13 +56,10 @@
 
 	.show-more {
 		position: absolute;
-		top: -3.3rem;
+		top: -4.5rem;
 		right: 2rem;
-		font-family: @font-family;
 		display: inline-flex;
 		align-items: center;
-		font-style: normal;
-		font-size: 1.2rem;
 		width: auto;
 		height: auto;
 		background: none;
@@ -66,10 +67,10 @@
 		padding: 0;
 		text-decoration: none;
 		color: #444;
-		font-weight: 500;
-
-		span {
-			line-height: 1;
+		.show-more-container-mobile{
+			display: flex;
+			justify-content: center;
+			align-items: center;
 		}
 
 		svg {
@@ -78,7 +79,6 @@
 			stroke: #444;
 			margin-left: 0.6em;
 			stroke-width: 0.13rem;
-			transform: translateY(-0.5px);
 		}
 
 		&:hover {

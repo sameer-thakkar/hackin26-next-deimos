@@ -6,8 +6,8 @@ import SidebarComponent from './sidebarComponent';
 
 class Sidebar extends React.Component {
 	static propTypes = {
-		title: PropTypes.string.isRequired,
-		sidebarObjects: PropTypes.array.isRequired,
+		title: PropTypes.string,
+		sidebarObjects: PropTypes.array,
 		currentPageUrl: PropTypes.string,
 		className: PropTypes.string,
 	};

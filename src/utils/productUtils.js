@@ -12,7 +12,12 @@ import {
 	SUFFIX_PRODUCT_NAME,
 	TOUR_TYPE,
 	VARIABLE_DESCRIPTORS,
+	SORT_ORDER,
+	SORT_TYPE,
+	COOKIE,
 } from 'Constants/constants';
+/* Constants */
+import { EN } from 'Static/labels/english';
 import { formatPrice, getFirstOccurringDate, htmlToString } from './gen';
 import {
 	format,
@@ -593,11 +598,11 @@ export const getProductListingPriceValue = product => {
 };
 
 export const getPrimaryCollectionId = product => {
-	return product.getIn(['primaryCollection', 'id']);
+	return product.get('primaryCollection') ? product.getIn(['primaryCollection', 'id']): null;
 };
 
 export const getPrimaryCollectionName = product => {
-	return product.getIn(['primaryCollection', 'displayName']);
+	return product.get('primaryCollection') ? product.getIn(['primaryCollection', 'displayName']) : null;
 };
 
 export const getReviewsSchema = ({ topReviews, name }) => {
@@ -657,44 +662,71 @@ export const getPaxDetails = ({ booking, pricing }) => {
 };
 
 export const getStructuredFilters = filters => {
-	let structuredFilter = new Map({});
-	let priceFilter = new Map({});
-	let timeFilter = new Map({});
-	let dateFilter = new Map({});
+	const { POPULARITY, PRICE, RECOMMENDED } = SORT_TYPE;
+	const { ASC } = SORT_ORDER;
+	if (filters.get('sort-type')) {
+		const sortOrder = filters.get('sort-order');
+		const sortType = filters.get('sort-type');
+		let sortLabel;
+		switch (sortType){
+			case POPULARITY:
+				sortLabel = EN['CP_SORT_POPULARITY'];
+				break;
+			case PRICE:
+				if(sortOrder === ASC) {
+					sortLabel = EN['CP_PRICE_LOW_HIGH'];
+				} else{
+					sortLabel = EN['CP_PRICE_HIGH_LOW'];
+				}
+				break;
+			default:
+				sortLabel = EN['CP_OUR_RECOMMENDATION'];
+				break;
+		}
+		return fromJS({
+			isSortedFilter : true,
+			sortType: sortLabel
+		});
+	}else {
+		let structuredFilter = new Map({});
+		let priceFilter = new Map({});
+		let timeFilter = new Map({});
+		let dateFilter = new Map({});
 
-	// structuring the price filter
-	if (filters.get('filter-price-high')) {
-		priceFilter = priceFilter
-			.set('selected', true)
-			.set('minPrice', filters.get('filter-price-low'))
-			.set('maxPrice', filters.get('filter-price-high'));
-	} else {
-		priceFilter = priceFilter.set('selected', false);
+		// structuring the price filter
+		if (filters.get('filter-price-high')) {
+			priceFilter = priceFilter
+				.set('selected', true)
+				.set('minPrice', filters.get('filter-price-low'))
+				.set('maxPrice', filters.get('filter-price-high'));
+		} else {
+			priceFilter = priceFilter.set('selected', false);
+		}
+
+		// structuring the date filter
+		if (filters.get('filter-dates[]')) {
+			dateFilter = dateFilter
+				.set('selected', true)
+				.set('datesSelected', filters.get('filter-dates[]'));
+		} else {
+			dateFilter = dateFilter.set('selected', false);
+		}
+
+		// structuring the time filter
+		if (filters.get('filter-times[]')) {
+			timeFilter = timeFilter
+				.set('selected', true)
+				.set('timeSelected', filters.get('filter-times[]'));
+		} else {
+			timeFilter = timeFilter.set('selected', false);
+		}
+
+		structuredFilter = structuredFilter
+			.set('priceFilter', priceFilter)
+			.set('timeFilter', timeFilter)
+			.set('dateFilter', dateFilter);
+		return structuredFilter;
 	}
-
-	// structuring the date filter
-	if (filters.get('filter-dates[]')) {
-		dateFilter = dateFilter
-			.set('selected', true)
-			.set('datesSelected', filters.get('filter-dates[]'));
-	} else {
-		dateFilter = dateFilter.set('selected', false);
-	}
-
-	// structuring the time filter
-	if (filters.get('filter-times[]')) {
-		timeFilter = timeFilter
-			.set('selected', true)
-			.set('timeSelected', filters.get('filter-times[]'));
-	} else {
-		timeFilter = timeFilter.set('selected', false);
-	}
-
-	structuredFilter = structuredFilter
-		.set('priceFilter', priceFilter)
-		.set('timeFilter', timeFilter)
-		.set('dateFilter', dateFilter);
-	return structuredFilter;
 };
 
 export const getStructuredTourList = (selectedDate, selectedTime, pricing) => {

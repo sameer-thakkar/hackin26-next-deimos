@@ -5,14 +5,14 @@ import 'Utils/gen';
 
 export default class PersonSelection extends React.Component {
 	static propTypes = {
-		tourGroupId: PropTypes.number.isRequired,
-		finalProfilePersons: PropTypes.object.isRequired,
-		originalProfilePersons: PropTypes.object.isRequired,
-		selectionMap: PropTypes.object.isRequired,
-		minNumber: PropTypes.number.isRequired,
-		maxNumber: PropTypes.number.isRequired,
-		currency: PropTypes.object.isRequired,
-		onPersonSelectionChange: PropTypes.func.isRequired,
+		tourGroupId: PropTypes.number,
+		finalProfilePersons: PropTypes.object,
+		originalProfilePersons: PropTypes.object,
+		selectionMap: PropTypes.object,
+		minNumber: PropTypes.number,
+		maxNumber: PropTypes.number,
+		currency: PropTypes.object,
+		onPersonSelectionChange: PropTypes.func,
 	};
 
 	getTotalSelections() {

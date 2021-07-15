@@ -5,7 +5,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { formatPrice } from 'Utils/gen';
-import { TYPE_LABELS } from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
 import { getFontDetailsByLabel } from '@headout/aer';
 import Conditional from 'Components/common/conditional';
 

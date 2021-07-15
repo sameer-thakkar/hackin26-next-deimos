@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { BOOKING_STATUS, TYPE_LABELS } from 'Constants/constants';
+import { BOOKING_STATUS } from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
 import { strings } from 'Constants/strings';
 import {
 	Button,
@@ -13,10 +14,10 @@ import lock from 'Static/svg/desktop/lock.svg';
 
 class CheckoutBookButton extends React.Component {
 	static propTypes = {
-		bookButtonLockStatus: PropTypes.bool.isRequired,
+		bookButtonLockStatus: PropTypes.bool,
 		className: PropTypes.string,
-		bookingStatus: PropTypes.string.isRequired,
-		onBookNowClick: PropTypes.func.isRequired,
+		bookingStatus: PropTypes.string,
+		onBookNowClick: PropTypes.func,
 		bookButtonText: PropTypes.string,
 	};
 

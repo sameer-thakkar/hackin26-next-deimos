@@ -26,7 +26,6 @@ import {
 	FIELD_NAME,
 	GIFT_CARD_USER_FIELDS,
 	PREFERRED_COUNTRIES_CODES,
-	TYPE_LABELS,
 } from 'Constants/constants';
 import { checkEmail } from 'Utils/validationUtils';
 import {
@@ -50,6 +49,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Conditional from 'Components/common/conditional';
 import styled from 'styled-components';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const CustomFieldsWrapper = styled.div`
 	padding-top: 2rem;

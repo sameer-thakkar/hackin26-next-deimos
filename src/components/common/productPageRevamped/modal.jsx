@@ -139,8 +139,8 @@ Modal.propTypes = {
 	containerClassName: PropTypes.string,
 	containerHideClassName: PropTypes.string,
 	contentClassName: PropTypes.string,
-	open: PropTypes.bool.isRequired,
-	children: PropTypes.any.isRequired,
+	open: PropTypes.bool,
+	children: PropTypes.any,
 	onRequestClose: PropTypes.func,
 };
 

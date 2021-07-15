@@ -28,6 +28,7 @@ const CategoryLongForm = ({ slices, parentProps }) => (
 
 CategoryLongForm.prototype = {
 	slices: PropTypes.array,
+	parentProps: PropTypes.any,
 };
 
 export default CategoryLongForm;

@@ -80,8 +80,8 @@ class AddToCalendar extends React.Component {
 
 AddToCalendar.propTypes = {
 	orderDetails: PropTypes.object,
-	onClose: PropTypes.func.isRequired,
-	event: PropTypes.object.isRequired,
+	onClose: PropTypes.func,
+	event: PropTypes.object,
 };
 
 export default AddToCalendar;

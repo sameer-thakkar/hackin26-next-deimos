@@ -111,13 +111,69 @@ export const SortIconSvg = props => {
 	);
 };
 
-export const FilterIcon2Svg = props => {
+export const FilterSliderSvg = props => {
 	return (
-		<svg viewBox='0 0 26 25' {...props}>
+		<svg
+			width='12'
+			height='12'
+			viewBox='0 0 12 12'
+			fill='none'
+			xmlns='http://www.w3.org/2000/svg'
+			{...props}
+		>
 			<path
-				fillRule='evenodd'
-				strokeWidth={0.55}
-				d='M4.607 19.44c.364-1.82 1.947-3.19 3.842-3.19 1.896 0 3.478 1.37 3.842 3.19h12.102c.433 0 .784.357.784.797 0 .44-.351.797-.784.797H12.29c-.364 1.82-1.946 3.19-3.842 3.19-1.895 0-3.478-1.37-3.842-3.19H1.392a.791.791 0 0 1-.784-.797c0-.44.351-.798.784-.798h3.215zm3.842 3.19c-1.297 0-2.352-1.074-2.352-2.393 0-1.32 1.055-2.393 2.352-2.393s2.352 1.074 2.352 2.393c0 1.319-1.055 2.393-2.352 2.393zm5.045-11.166c.363-1.82 1.946-3.19 3.842-3.19 1.895 0 3.478 1.37 3.842 3.19h3.215c.433 0 .784.357.784.798 0 .44-.351.797-.784.797h-3.215c-.364 1.82-1.947 3.19-3.842 3.19-1.896 0-3.479-1.37-3.842-3.19H1.392a.791.791 0 0 1-.784-.797c0-.44.351-.798.784-.798h12.102zm3.842 3.19c-1.297 0-2.353-1.073-2.353-2.392 0-1.32 1.056-2.393 2.353-2.393 1.297 0 2.352 1.073 2.352 2.393 0 1.319-1.055 2.392-2.352 2.392zM4.606 3.49C4.972 1.669 6.555.299 8.45.299c1.896 0 3.478 1.37 3.842 3.19h12.102c.433 0 .784.357.784.797 0 .44-.351.798-.784.798H12.29c-.364 1.82-1.946 3.19-3.842 3.19-1.895 0-3.478-1.37-3.842-3.19H1.392a.791.791 0 0 1-.784-.798c0-.44.351-.797.784-.797h3.215zm3.843 3.19c-1.297 0-2.352-1.074-2.352-2.393 0-1.319 1.055-2.392 2.352-2.392s2.352 1.073 2.352 2.392c0 1.32-1.055 2.393-2.352 2.393z'
+				d='M2 10.5V7.00003'
+				stroke='#444444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+			<path
+				d='M2 5V1.5'
+				stroke='#444444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+			<path
+				d='M6 10.5V6'
+				stroke='#444444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+			<path
+				d='M6 4V1.5'
+				stroke='#444444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+			<path
+				d='M10 10.5V7.99997'
+				stroke='#444444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+			<path
+				d='M10 6V1.5'
+				stroke='#444444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+			<path
+				d='M0.5 7.00003H3.5'
+				stroke='#444444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+			<path
+				d='M4.5 4.00003H7.5'
+				stroke='#444444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+			<path
+				d='M8.5 7.99997H11.5'
+				stroke='#444444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
 			/>
 		</svg>
 	);

@@ -1,10 +1,11 @@
 import { read, write } from 'Utils/localStoreUtils';
-import { getApiCDNBaseUrl } from './urlUtils';
+import { getApiCDNBaseUrl, getApiString } from './urlUtils';
 import { isServer } from 'Utils/envUtils';
 import {
 	RECENTLY_VIEWED_CITIES_KEY,
 	RECENTLY_VIEWED_ENTITIES,
 } from 'Constants/constants';
+import { replaceNotAlphaNumbericWithHyphen } from 'Utils/stringUtils';
 
 export const getCity = (citiesMap, cityCode) => citiesMap.get(cityCode);
 
@@ -16,7 +17,7 @@ export const getCityUrl = ({ city, paramLang, withBase = false }) => {
 	return urlSlugs?.get(currentLang);
 };
 
-export const getCityPageHref = ({ city, paramLang, withBase = false }) => {
+export const getCityPageHref = ({ city, paramLang }) => {
 	const cityCode = city?.get('cityCode').toLowerCase();
 	return `/[lang]/cities/[city]?city=${cityCode}&lang=${paramLang}`;
 };
@@ -118,3 +119,17 @@ export const getRecentCitiesFromLocalStore = noOfHits => {
 		? recentlyViewedCitiesArray.splice(0, 5)
 		: recentlyViewedCitiesArray;
 };
+
+export const getCityUrlHref = ({ lang, cityCode }) =>
+	`/[lang]/cities/[city]?city=${replaceNotAlphaNumbericWithHyphen(
+		cityCode,
+	)}&lang=${lang}`;
+
+export const getCityUrlAsPath = ({ lang, urlSlugs }) =>
+	`${urlSlugs.get(getApiString(lang) || 'EN')}`;
+
+export const getGlobalPageUrlHref = ({ lang }) =>
+	`${lang && lang !== 'en' ? '/[lang]/' : '/'}`;
+
+export const getGlobalPageUrlAsPath = ({ lang }) =>
+	`${lang && lang !== 'en' ? `/${lang}` : '/'}`;

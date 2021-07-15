@@ -170,11 +170,11 @@ class UserWishlistPageElements extends React.Component {
 }
 
 UserWishlistPageElements.propTypes = {
-	params: PropTypes.object.isRequired,
+	params: PropTypes.object,
 	userStore: PropTypes.object,
 	wishlistStore: PropTypes.object,
 	productCardStore: PropTypes.object,
-	onMountDispatch: PropTypes.func.isRequired,
+	onMountDispatch: PropTypes.func,
 	onRequestCreateWishlist: PropTypes.func,
 };
 

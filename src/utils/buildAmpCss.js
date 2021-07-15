@@ -19,10 +19,15 @@ const ampPageData = [
 		less: 'category.less',
 	},
 	{
+		type: 'collection',
+		less: 'collection.less',
+	},
+	{
 		type: 'tour',
 		url: 'tour/9162',
 		less: 'tour.less',
 	},
+
 ];
 
 const postCssPlugins = [

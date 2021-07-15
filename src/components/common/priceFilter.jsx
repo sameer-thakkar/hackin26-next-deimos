@@ -1,14 +1,66 @@
+/* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
 import InputRange from 'react-input-range';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Constants */
+import { strings } from 'Constants/strings';
+
+/* Components */
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+
+/* Styled Components */
+const InputPriceSection = styled.div`
+	border: 1px solid ${colors.GREY['E2']};
+	width: 13.3em;
+	display: flex;
+	flex-direction: column;
+	padding: 1.2em 0.8em;
+	height: 6.2em;
+	border-radius: 0.4em;
+	cursor: default;
+	.heading {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
+		color: ${colors.GREY['88']};
+	}
+	.value {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		color: ${colors.GREY['66']};
+	}
+`;
+
+const PriceDisplaySection = styled.div`
+	display: flex;
+	justify-content: space-between;
+	margin-top: 3em;
+	margin-bottom: 1.2em;
+`;
 
 class PriceFilter extends React.Component {
-	constructor(props, ...args) {
-		super(props, ...args);
-		this.state = {
-			start: props.start || props.min,
-			end: props.end || props.max,
-		};
+	state = {
+		start: this.props.start || this.props.min,
+		end: this.props.end || this.props.max,
+	};
+
+	componentDidMount() {
+		const sliderDivList = document.querySelectorAll('.input-range__slider');
+		sliderDivList &&
+			sliderDivList.forEach(node => {
+				const lineText = document.createElement('span');
+				lineText.style.fontSize = '10px';
+				lineText.style.color = '#9f9f9f';
+				lineText.style.letterSpacing = '2px';
+				lineText.style.marginLeft = '2px';
+				lineText.style.marginBottom = '1px';
+				lineText.innerText = '||';
+				node.appendChild(lineText);
+			});
 	}
 
 	componentWillReceiveProps(nextProps) {
@@ -35,18 +87,6 @@ class PriceFilter extends React.Component {
 		this.props.onChange(range);
 	};
 
-	onMinPriceEdited = minPrice => {
-		const max = this.getEndFromProps();
-		const min = minPrice < max ? minPrice : this.getStartFromProps();
-		this.props.onChange({ min, max });
-	};
-
-	onMaxPriceEdited = maxPrice => {
-		const min = this.getStartFromProps();
-		const max = maxPrice > min ? maxPrice : this.getEndFromProps();
-		this.props.onChange({ min, max });
-	};
-
 	getStartFromProps = (props = this.props) => {
 		const { min, max, start } = props;
 		if (!start) return min;
@@ -62,7 +102,8 @@ class PriceFilter extends React.Component {
 	};
 
 	render() {
-		const value = { min: this.state.start, max: this.state.end };
+		const { start, end } = this.state;
+		const value = { min: start, max: end };
 		const { currency, min, max } = this.props;
 		const currencySymbol = currency.get('localSymbol');
 		return (
@@ -74,28 +115,44 @@ class PriceFilter extends React.Component {
 					onChange={this.onSliderChange}
 					onChangeComplete={this.onSliderChangeComplete}
 				/>
-				<div className='price-filter-input'>
-					<span>
-						{currencySymbol}
-						{value.min}
-					</span>
-					<span>
-						{currencySymbol}
-						{value.max}
-					</span>
-				</div>
+				<PriceDisplaySection>
+					<InputPriceSection>
+						<div>
+							<LSpan className={'heading'}>
+								{strings.CATEGORY_PAGE.MIN_PRICE}
+							</LSpan>
+						</div>
+						<div>
+							<LSpan className={'value'}>
+								{currencySymbol} {value.min}
+							</LSpan>
+						</div>
+					</InputPriceSection>
+					<InputPriceSection>
+						<div>
+							<LSpan className={'heading'}>
+								{strings.CATEGORY_PAGE.MAX_PRICE}
+							</LSpan>
+						</div>
+						<div>
+							<LSpan className={'value'}>
+								{currencySymbol} {value.max}
+							</LSpan>
+						</div>
+					</InputPriceSection>
+				</PriceDisplaySection>
 			</div>
 		);
 	}
 }
 
 PriceFilter.propTypes = {
-	min: PropTypes.number.isRequired,
-	max: PropTypes.number.isRequired,
-	currency: PropTypes.object.isRequired,
+	min: PropTypes.number,
+	max: PropTypes.number,
+	currency: PropTypes.object,
 	start: PropTypes.number,
 	end: PropTypes.number,
-	onChange: PropTypes.func.isRequired,
+	onChange: PropTypes.func,
 };
 
 export default PriceFilter;

@@ -4,7 +4,7 @@ import InputFieldAnimated from './inputFieldAnimated';
 
 class InputFieldValidated extends React.Component {
 	static propTypes = {
-		className: PropTypes.string.isRequired,
+		className: PropTypes.string,
 		type: PropTypes.string,
 		label: PropTypes.string,
 		autoComplete: PropTypes.string,

@@ -18,7 +18,8 @@ import { setTourUserDetails } from 'Actions/booking';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import Conditional from 'Components/common/conditional';
 import { getBooking } from 'Utils/stateUtils';
-import { FIELD_NAME, TYPE_LABELS } from 'Constants/constants';
+import { FIELD_NAME } from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
 const CustomTourFieldsWrapper = styled.div`

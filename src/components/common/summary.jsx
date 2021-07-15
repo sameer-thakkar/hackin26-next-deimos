@@ -6,7 +6,7 @@ import PlatformUtils from 'Utils/platformUtils';
 
 class Summary extends React.PureComponent {
 	static propTypes = {
-		sectionMaxHeights: PropTypes.number.isRequired, // height in px
+		sectionMaxHeights: PropTypes.number, // height in px
 		content: PropTypes.string,
 		disableTranslate: PropTypes.bool,
 	};

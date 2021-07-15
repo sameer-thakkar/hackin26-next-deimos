@@ -1,17 +1,15 @@
 const withOffline = require('next-offline');
-
 const withImages = require('next-images');
-// const { StatsWriterPlugin } = require('webpack-stats-plugin');
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
 	enabled: process.env.ANALYZE === 'true',
 });
 const withCSS = require('@zeit/next-css');
-const CopyWebpackPlugin = require('copy-webpack-plugin');
 const cssLoaderConfig = require('@zeit/next-css/css-loader-config');
-const less = require('less');
-const path = require('path');
-// next.config.js
 const withTM = require('next-transpile-modules')(['@headout/aer']); // pass the modules you would like to see transpiled
+// const less = require('less');
+// const path = require('path');
+// const CopyWebpackPlugin = require('copy-webpack-plugin');
+// const { StatsWriterPlugin } = require('webpack-stats-plugin');
 
 const {
 	apiRewrites,
@@ -215,17 +213,16 @@ module.exports = withBundleAnalyzer(
 							// 			},
 							// 		],
 							// 	}),
-							// 	// new StatsWriterPlugin({
-							// 	// 	filename: 'stats.json',
-							// 	// 	stats: {
-							// 	// 		assets: true,
-							// 	// 		entrypoints: true,
-							// 	// 		chunks: true,
-							// 	// 		modules: true,
-							// 	// 	},
-							// 	// }),
+							// new StatsWriterPlugin({
+							// 	filename: 'stats.json',
+							// 	stats: {
+							// 		assets: true,
+							// 		entrypoints: true,
+							// 		chunks: true,
+							// 		modules: true,
+							// 	},
+							// }),
 							// );
-
 							config.module.rules.push({
 								test: /\.css$/,
 								use: 'raw-loader',

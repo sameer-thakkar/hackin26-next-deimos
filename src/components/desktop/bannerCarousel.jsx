@@ -112,7 +112,7 @@ const mapStateToProps = (state, ownProps) => ({
 const BannerCarousel = connect(mapStateToProps)(BannerCarouselElements);
 
 BannerCarousel.propTypes = {
-	bannerParams: PropTypes.string.isRequired,
+	bannerParams: PropTypes.string,
 };
 
 export default BannerCarousel;

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 
 class CustomFieldWrapper extends React.Component {
 	static propTypes = {
-		className: PropTypes.string.isRequired,
+		className: PropTypes.string,
 		children: PropTypes.node,
 	};
 

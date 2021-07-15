@@ -60,10 +60,10 @@ const ProductOverview = ({
 };
 
 ProductOverview.propTypes = {
-	params: PropTypes.object.isRequired,
-	product: PropTypes.object.isRequired,
-	citiesMap: PropTypes.object.isRequired,
-	disableTranslate: PropTypes.bool.isRequired,
+	params: PropTypes.object,
+	product: PropTypes.object,
+	citiesMap: PropTypes.object,
+	disableTranslate: PropTypes.bool,
 	reviewSectionRef: PropTypes.any,
 };
 

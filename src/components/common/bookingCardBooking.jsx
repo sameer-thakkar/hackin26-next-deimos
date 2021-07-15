@@ -77,8 +77,8 @@ const BookingCardBooking = ({
 };
 
 BookingCardBooking.propTypes = {
-	name: PropTypes.string.isRequired,
-	address: PropTypes.string.isRequired,
+	name: PropTypes.string,
+	address: PropTypes.string,
 	cta: PropTypes.string,
 	avgRating: PropTypes.number,
 	selectedDate: PropTypes.string,

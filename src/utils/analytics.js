@@ -74,6 +74,14 @@ export const trackPageView = ({ pageType, ...otherProps }) => {
 	});
 };
 
+export const trackButtonClick = ({ buttonText, intent }) => {
+	trackEvent({
+		eventName: 'ButtonClicked',
+		'Button Text': buttonText,
+		Intent: intent,
+	});
+};
+
 /**
  *  These two functions send user attributes to ECommerceAnalytics + other sources
  *  WARNING: Do not send sessionId. It is auto managed.
@@ -238,11 +246,11 @@ export const trackOrderFailure = (bookingRequest, error) => {
 	});
 };
 
-export const clearLastVisitedCategoryId = () =>
-	remove(CUSTOM_DIMENSIONS_KEYS.CATEGORY_ID);
+export const clearLastVisitedCollectionId = () =>
+	remove(CUSTOM_DIMENSIONS_KEYS.COLLECTION_ID);
 
-export const clearLastVisitedCategoryValue = () =>
-	remove(CUSTOM_DIMENSIONS_KEYS.CATEGORY_NAME);
+export const clearLastVisitedCollectionValue = () =>
+	remove(CUSTOM_DIMENSIONS_KEYS.COLLECTION_NAME);
 
 export const trackConversion = ({
 	product,
@@ -286,8 +294,8 @@ export const trackConversion = ({
 		gc: 'USD',
 	});
 	// Clearing the lastVisitedCategory from localStorage
-	clearLastVisitedCategoryId();
-	clearLastVisitedCategoryValue();
+	clearLastVisitedCollectionId();
+	clearLastVisitedCollectionValue();
 };
 
 export const setBookingFlowVariablesInDataLayer = (
@@ -308,11 +316,11 @@ export const setBookingFlowVariablesInDataLayer = (
 		value: productName,
 	});
 	sendVariableToDataLayer({
-		name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_CATEGORY_NAME,
+		name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_COLLECTION_NAME,
 		value: primaryCollectionName,
 	});
 	sendVariableToDataLayer({
-		name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_CATEGORY_ID,
+		name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_COLLECTION_ID,
 		value: primaryCollectionId,
 	});
 	sendVariableToDataLayer({
@@ -332,8 +340,8 @@ export const setCustomDimensions = values => {
 		currentLanguage = 'en',
 		currencyCode,
 		pageId,
-		lastVisitedCategoryId,
-		lastVisitedCategoryName,
+		lastVisitedCollectionId,
+		lastVisitedCollectionName,
 		experiment,
 	} = values;
 	const dimensionsMap = {
@@ -343,8 +351,8 @@ export const setCustomDimensions = values => {
 		[CUSTOM_DIMENSIONS_KEYS.CITY]: currentCity,
 		[CUSTOM_DIMENSIONS_KEYS.LANGUAGE]: currentLanguage.toLowerCase(),
 		[CUSTOM_DIMENSIONS_KEYS.CURRENCY]: currencyCode || null,
-		[CUSTOM_DIMENSIONS_KEYS.CATEGORY_ID]: lastVisitedCategoryId,
-		[CUSTOM_DIMENSIONS_KEYS.CATEGORY_NAME]: lastVisitedCategoryName,
+		[CUSTOM_DIMENSIONS_KEYS.COLLECTION_ID]: lastVisitedCollectionId,
+		[CUSTOM_DIMENSIONS_KEYS.COLLECTION_NAME]: lastVisitedCollectionName,
 		[CUSTOM_DIMENSIONS_KEYS.PAGE_ID]: pageId,
 		[CUSTOM_DIMENSIONS_KEYS.DOMAIN]: host,
 		[CUSTOM_DIMENSIONS_KEYS.PAGE_URL]: `${host}${path}`,
@@ -361,25 +369,25 @@ export const setCustomDimensions = values => {
 };
 
 // Updating Custom Dimension by saving it to local Storage  : Last Visited Category
-export const storeLastVisitedCategory = category => {
-	const { displayName, id } = category;
-	write(CUSTOM_DIMENSIONS_KEYS.CATEGORY_ID, id);
+export const storeLastVisitedCollection = collection => {
+	const { displayName, id } = collection;
+	write(CUSTOM_DIMENSIONS_KEYS.COLLECTION_ID, id);
 	sendVariableToDataLayer({
-		name: CUSTOM_DIMENSIONS_KEYS.CATEGORY_ID,
+		name: CUSTOM_DIMENSIONS_KEYS.COLLECTION_ID,
 		value: id,
 	});
-	write(CUSTOM_DIMENSIONS_KEYS.CATEGORY_NAME, displayName);
+	write(CUSTOM_DIMENSIONS_KEYS.COLLECTION_NAME, displayName);
 	sendVariableToDataLayer({
-		name: CUSTOM_DIMENSIONS_KEYS.CATEGORY_NAME,
+		name: CUSTOM_DIMENSIONS_KEYS.COLLECTION_NAME,
 		value: displayName,
 	});
 };
 
-export const getLastVisitedCategoryId = () =>
-	read(CUSTOM_DIMENSIONS_KEYS.CATEGORY_ID);
+export const getLastVisitedCollectionId = () =>
+	read(CUSTOM_DIMENSIONS_KEYS.COLLECTION_ID);
 
-export const getLastVisitedCategoryName = () =>
-	read(CUSTOM_DIMENSIONS_KEYS.CATEGORY_NAME);
+export const getLastVisitedCollectionName = () =>
+	read(CUSTOM_DIMENSIONS_KEYS.COLLECTION_NAME);
 
 export const getTopProductIds = productIds => {
 	if (productIds) {

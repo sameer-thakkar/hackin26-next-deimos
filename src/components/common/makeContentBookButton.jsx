@@ -14,10 +14,10 @@ const getContentBookButton = (Comp, goToNextStage) => {
 		displayName = `makeContentBookButton(${Comp.displayName || Comp.name}`;
 
 		static propTypes = {
-			product: PropTypes.object.isRequired,
+			product: PropTypes.object,
 			pricing: PropTypes.object,
-			booking: PropTypes.object.isRequired,
-			location: PropTypes.object.isRequired,
+			booking: PropTypes.object,
+			location: PropTypes.object,
 			onDateSelected: PropTypes.func,
 			onTimeSelected: PropTypes.func,
 			onSlotSelected: PropTypes.func,

@@ -1,8 +1,15 @@
+/* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
-import Conditional from './conditional';
-import LH1 from 'Components/common/localizedTags/localizedHeading1';
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Components/Containers */
+import Conditional from 'Components/common/conditional';
+
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
 
 /**
  * This core component implements a section header with the
@@ -10,6 +17,14 @@ import LH2 from 'Components/common/localizedTags/localizedHeading2';
  *
  * @NOTE: Use "block" classes to allow overrides
  */
+
+const TitleText = styled.h1`
+	&.feed-section-header-title{
+		color: ${colors.GREY['44']};
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
+	}
+`;
+
 const SectionHeader = props => {
 	const {
 		title,
@@ -26,13 +41,13 @@ const SectionHeader = props => {
 				<div className='core-section-text-container'>
 					<Conditional if={title}>
 						{headingType === 'h1' ? (
-							<LH1 className={computedTitleClassName}>
+							<TitleText className={computedTitleClassName}>
 								{title}
-							</LH1>
+							</TitleText>
 						) : (
-							<LH2 className={computedTitleClassName}>
+							<TitleText className={computedTitleClassName} as={'h2'}>
 								{title}
-							</LH2>
+							</TitleText>
 						)}
 					</Conditional>
 					<Conditional if={subtitle}>
@@ -55,7 +70,7 @@ const SectionHeader = props => {
 };
 
 SectionHeader.propTypes = {
-	title: PropTypes.string.isRequired,
+	title: PropTypes.string,
 	subtitle: PropTypes.string,
 	description: PropTypes.string,
 	children: PropTypes.node,

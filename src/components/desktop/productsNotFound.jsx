@@ -56,7 +56,7 @@ class ProductsNotFoundElements extends React.Component {
 					}`}
 				>
 					<a className='text-link'>
-						<LSpan>{strings.CMN_GO_HOME}</LSpan>
+						<LSpan>{' '}{strings.CMN_GO_HOME}</LSpan>
 					</a>
 				</Link>
 				.
@@ -76,7 +76,7 @@ class ProductsNotFoundElements extends React.Component {
 
 ProductsNotFoundElements.propTypes = {
 	city: PropTypes.string,
-	filters: PropTypes.object.isRequired,
+	filters: PropTypes.object,
 };
 
 const mapStateToProps = (state, ownProps) => ({

@@ -29,8 +29,8 @@ const ViewMore = styled.div`
 class ViewAllProducts extends React.Component {
 	static propTypes = {
 		buttonText: PropTypes.string,
-		viewAllLink: PropTypes.string.isRequired,
-		href: PropTypes.string.isRequired,
+		viewAllLink: PropTypes.string,
+		href: PropTypes.string,
 		filterQuery: PropTypes.bool,
 		remainingCardCount: PropTypes.number,
 	};

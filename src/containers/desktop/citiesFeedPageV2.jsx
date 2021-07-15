@@ -1,17 +1,22 @@
+/* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { List, Map } from 'immutable';
+import styled from 'styled-components';
+import { List } from 'immutable';
 import Router, { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import exitIntentDetector from 'ouibounce';
+
+/* Redux Store */
 import { changeCity } from 'Actions/city';
-import { fetchCityFeed } from 'Thunks/feed';
+import { fetchCategoryFeed } from 'Thunks/categories';
 import { fetchBanners } from 'Thunks/banner';
 import { fetchProductList } from 'Thunks/productList';
-import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
 import { changePage } from 'Actions/page';
-import { getTitleForCity } from 'Utils/citiesFeedPage';
+import { updateUserAttributes } from 'Actions/user';
+
+/* Utilities */
 import {
 	getApiString,
 	getCategoryParams,
@@ -20,68 +25,77 @@ import {
 } from 'Utils/urlUtils';
 import {
 	getAvailableProductIds,
-	getCategoryMap,
+	getCategoryIdsByCityCode,
 	getCitiesMap,
 	getHost,
-	getSuperCategoryIdsByCityCode,
+	getNearByCityCodes,
 	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
-import ProductCardList from 'Components/common/productCardList';
-import CategoryCardList from 'Components/common/categoryCardList';
-import DownloadSection from 'Components/desktop/downloadSection';
-import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import ViewAllLink from 'Components/desktop/viewAllLink';
-import BannerCarousel from 'Components/desktop/bannerCarousel';
-import UniversalSearchStrip from 'Components/common/universalSearchStrip';
-import {
-	BANNERS_PLATFORM,
-	PAGE_TYPE,
-	SAFETY_BANNERS_TYPE,
-	SEARCH_LOCATION,
-	SORT_TYPE,
-} from 'Constants/constants';
 import {
 	getExitIntentConfiguration,
 	getTopProductIds,
 	trackPageView,
 } from 'Utils/analytics';
-import ExpandedSubCategory from 'Components/desktop/expandedSubCategory';
-import WishlistModal from 'Components/desktop/wishlistModal';
-import { updateUserAttributes } from 'Actions/user';
-import { strings } from 'Constants/strings';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
+
+/* Components/Containers */
+import ProductCardList from 'Components/common/productCardList';
+import DownloadSection from 'Components/desktop/downloadSection';
+import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import ViewAllLink from 'Components/desktop/viewAllLink';
+import BannerCarousel from 'Components/desktop/bannerCarousel';
+import UniversalSearchStrip from 'Components/common/universalSearchStrip';
+import ExpandedCategoryView from 'Components/desktop/expandedCategoryView';
+import WishlistModal from 'Components/desktop/wishlistModal';
 import Conditional from 'Components/common/conditional';
 import SafeBanner from 'Components/common/safeBanner';
 import StayHomeGiftBanner from 'Containers/desktop/stayHomeGiftBanner';
+import TopAttractionSection from 'Components/desktop/topAttractionSection';
+import ThingsToDoSection from 'Components/desktop/thingsToDoSection';
+import CityCardList from 'Components/common/cityCardListV2';
+
+/* Constants */
+import {
+	BANNERS_PLATFORM,
+	PAGE_TYPE,
+	SAFETY_BANNERS_TYPE,
+	SEARCH_LOCATION,
+	SORT_TYPE
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+/* Styled Components */
+const SpaceBlock = styled.div`
+	width: 100%;
+	height: 9.6em;
+`;
 
 class CitiesPageElements extends React.Component {
 	static propTypes = {
-		location: PropTypes.object.isRequired,
+		location: PropTypes.object,
 		citiesMap: PropTypes.object,
 		cityDisplayName: PropTypes.string,
-		categoryIds: PropTypes.instanceOf(List).isRequired,
-		categoryMap: PropTypes.instanceOf(Map).isRequired,
-		cityCode: PropTypes.string.isRequired,
-		recommendedProductIds: PropTypes.instanceOf(List).isRequired,
-		onMountDispatch: PropTypes.func.isRequired,
-		expandCategories: PropTypes.func.isRequired,
-		onCityChange: PropTypes.func.isRequired,
-		sendUserAttributes: PropTypes.func.isRequired,
+		categoryIds: PropTypes.instanceOf(List),
+		cityCode: PropTypes.string,
+		recommendedProductIds: PropTypes.instanceOf(List),
+		onMountDispatch: PropTypes.func,
+		expandCategories: PropTypes.func,
+		onCityChange: PropTypes.func,
+		sendUserAttributes: PropTypes.func,
 		cookies: PropTypes.object,
-		host: PropTypes.string.isRequired,
-		handleSearchBarDropdown: PropTypes.func.isRequired,
-		searchBarDropdownStatus: PropTypes.string.isRequired,
+		host: PropTypes.string,
+		handleSearchBarDropdown: PropTypes.func,
+		searchBarDropdownStatus: PropTypes.string,
 	};
 
 	componentDidMount() {
 		const { cityCode, cookies, onMountDispatch } = this.props;
 		onMountDispatch({ cityCode, cookies });
-		this.updateDocumentTitle();
 		this.sendAnalyticsEvents();
 	}
 
-	componentWillUpdate(nextProps) {
+	UNSAFE_componentWillUpdate(nextProps) {
 		const { cityCode, onCityChange } = this.props;
 		if (cityCode !== nextProps.cityCode) {
 			onCityChange({
@@ -95,16 +109,17 @@ class CitiesPageElements extends React.Component {
 		if (!prevProps.recommendedProductIds.equals(recommendedProductIds)) {
 			this.sendAnalyticsEvents();
 		}
-		this.updateDocumentTitle();
 	}
 
 	getExpandedCategories() {
-		const { categoryIds, location } = this.props;
-		return categoryIds.slice(0, 7).map(categoryId => (
+		const { categoryIds, location, cityCode, cityDisplayName } = this.props;
+		return categoryIds.map(categoryId => (
 			<div className='core-column-container' key={categoryId}>
-				<ExpandedSubCategory
+				<ExpandedCategoryView
 					location={location}
-					subCategoryId={categoryId}
+					categoryId={categoryId}
+					cityCode={cityCode}
+					cityDisplayName={cityDisplayName}
 				/>
 			</div>
 		));
@@ -126,13 +141,6 @@ class CitiesPageElements extends React.Component {
 		exitIntentDetector(false, getExitIntentConfiguration({}));
 	}
 
-	updateDocumentTitle() {
-		const { cityDisplayName } = this.props;
-		document.title = cityDisplayName
-			? getTitleForCity(cityDisplayName) || document.title
-			: document.title;
-	}
-
 	componentName = 'cities-page';
 
 	render() {
@@ -143,7 +151,6 @@ class CitiesPageElements extends React.Component {
 			host,
 			onCityChange,
 			cityCode,
-			categoryIds,
 			location,
 			query,
 			lang,
@@ -152,6 +159,7 @@ class CitiesPageElements extends React.Component {
 			setFetchNearbyCities,
 			handleSearchBarDropdown,
 			searchBarDropdownStatus,
+			nearByCityCodes,
 		} = this.props;
 		return (
 			<div className='feed-wrapper'>
@@ -196,14 +204,22 @@ class CitiesPageElements extends React.Component {
 										: cityDisplayName,
 								)}
 							>
-								<ViewAllLink
-									href={`${
-										lang && lang !== 'en' ? '/[lang]' : ''
-									}/tours/[city]`}
-									to={`${
-										lang && lang !== 'en' ? `/${lang}` : ''
-									}/tours/${getWebPathString(cityCode)}`}
-								/>
+								<Conditional
+									if={recommendedProductIds.size > 4}
+								>
+									<ViewAllLink
+										href={`${
+											lang && lang !== 'en'
+												? '/[lang]'
+												: ''
+										}/tours/[city]`}
+										to={`${
+											lang && lang !== 'en'
+												? `/${lang}`
+												: ''
+										}/tours/${getWebPathString(cityCode)}`}
+									/>
+								</Conditional>
 							</FeedSectionHeader>
 							<ProductCardList
 								productIds={recommendedProductIds}
@@ -219,24 +235,40 @@ class CitiesPageElements extends React.Component {
 							<StayHomeGiftBanner lang={lang} />
 						</div>
 					</Conditional>
+					<TopAttractionSection
+						lang={lang}
+						cityCode={cityCode}
+						cityName={cityDisplayName}
+					/>
+					<SpaceBlock />
+					{this.getExpandedCategories()}
+					<ThingsToDoSection
+						cityDisplayName={cityDisplayName}
+						cityCode={cityCode}
+						lang={lang}
+					/>
+					<SpaceBlock />
 					<div className='core-column-container'>
-						<FeedSectionHeader title={strings.CFP_OUR_COLLECTIONS}>
+						<FeedSectionHeader
+							headingType={'h1'}
+							title={strings.NEARBY_DESTINATION}
+						>
 							<ViewAllLink
 								href={`${
-									lang && lang !== 'en' ? '/[lang]' : ''
-								}/categories/[city]`}
+									lang && lang !== 'en' ? `/[lang]` : ''
+								}/cities`}
 								to={`${
 									lang && lang !== 'en' ? `/${lang}` : ''
-								}/categories/${getWebPathString(cityCode)}`}
+								}/cities`}
 							/>
 						</FeedSectionHeader>
-						<CategoryCardList
-							categoryIds={categoryIds}
-							limit={8}
-							className='category-card-list'
+						<CityCardList
+							renderImagesInServer={false}
+							paramLang={lang}
+							preCalculatedCityCodes={nearByCityCodes}
+							isNearByCitiesSection
 						/>
 					</div>
-					{this.getExpandedCategories()}
 					<DownloadSection />
 					<WishlistModal />
 				</div>
@@ -250,8 +282,7 @@ const mapStateToProps = (state, ownProps) => {
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang } = query;
 	const cityCode = getApiString(ownProps.router.query.city);
-	const categoryIds =
-		getSuperCategoryIdsByCityCode(state, cityCode) || new List();
+	const categoryIds = getCategoryIdsByCityCode(state, cityCode) || new List();
 	const cityDisplayName = state.getIn([
 		'city',
 		'citiesMap',
@@ -272,7 +303,6 @@ const mapStateToProps = (state, ownProps) => {
 		query,
 		citiesMap: getCitiesMap(state),
 		categoryIds,
-		categoryMap: getCategoryMap(state) || new Map({}),
 		isDigitalExperienceCity: isDigitalExperienceCity(state),
 		cityCode,
 		cityDisplayName,
@@ -281,25 +311,17 @@ const mapStateToProps = (state, ownProps) => {
 			recommendedProductIds,
 		),
 		host: getHost(state),
+		nearByCityCodes: getNearByCityCodes(state),
 	};
 };
 
 const mapDispatchToProps = (dispatch, ownProps) => ({
 	onMountDispatch({ cityCode }) {
 		dispatch(changePage(PAGE_TYPE.CITY));
-		// TODO: We should look forward to combine all these api calls
 		dispatch(changeCity({ cityCode }));
 		dispatch(
-			fetchCategoriesByCityCodeWithDepth({
+			fetchCategoryFeed({
 				cityCode,
-				depth: 0,
-				lang: ownProps.router.query.lang,
-			}),
-		);
-		dispatch(
-			fetchCityFeed({
-				cityCode,
-				depth: 1,
 				lang: ownProps.router.query.lang,
 			}),
 		);
@@ -331,16 +353,8 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	onCityChange({ cityCode }) {
 		dispatch(changeCity({ cityCode }));
 		dispatch(
-			fetchCityFeed({
+			fetchCategoryFeed({
 				cityCode,
-				depth: 1,
-				lang: ownProps.router.query.lang,
-			}),
-		);
-		dispatch(
-			fetchCategoriesByCityCodeWithDepth({
-				cityCode,
-				depth: 0,
 				lang: ownProps.router.query.lang,
 			}),
 		);

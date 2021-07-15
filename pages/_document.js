@@ -17,6 +17,7 @@ import { getConfigs, getHost } from 'Utils/stateUtils';
 import schemaMetaData from 'Constants/schema';
 import DocumentHead, { AmpAnalytics } from 'Components/common/documentHead';
 import ampTourCss from '!raw-loader!../src/css/amp/tour.min.css';
+import ampCollectionCss from '!raw-loader!../src/css/amp/collection.min.css';
 import ampCategoryCss from '!raw-loader!../src/css/amp/category.min.css';
 import desktopCss from '!raw-loader!../src/css/generated/desktopStyles.css';
 import mobileCss from '!raw-loader!../src/css/generated/mobileStyles.css';
@@ -47,19 +48,25 @@ class MyDocument extends Document {
 			if (isAmp) {
 				let pathName;
 				let ampCss;
-
 				if (lang) {
 					pathName = pathname.split('/')[2];
 				} else {
 					pathName = pathname.split('/')[1];
 				}
-
-				if (pathName === 'category') {
-					ampCss = ampCategoryCss;
-				} else if (pathName === 'tour') {
-					ampCss = ampTourCss;
+				switch (pathName) {
+					case 'collection':
+						ampCss = ampCollectionCss;
+						break;
+					case 'tour':
+						ampCss = ampTourCss;
+						break;
+					case 'category':
+						ampCss = ampCategoryCss;
+						break;
+					case 'subcategory':
+						ampCss = ampCategoryCss;
+						break;
 				}
-
 				stylesElement = (
 					<>
 						{initialProps.styles}
@@ -132,7 +139,7 @@ class MyDocument extends Document {
 						rel='preconnect dns-prefetch'
 						href='//api.headout.com'
 					/>
-
+					<link rel='preconnect' href='https://use.typekit.net' />
 					<link
 						rel='apple-touch-icon'
 						type='image/png'
@@ -152,10 +159,6 @@ class MyDocument extends Document {
 						sizes='16x16'
 					/>
 					<link rel='shortcut icon' href={favicon} />
-					<link
-						rel='stylesheet'
-						href='https://use.typekit.net/uet6lwb.css'
-					/>
 					{isWhitelabelHost ? null : (
 						<link
 							rel='mask-icon'
@@ -202,6 +205,10 @@ class MyDocument extends Document {
 							content={`${getFBPageId()}`}
 						/>
 					)}
+					<link
+						rel='stylesheet'
+						href='https://use.typekit.net/uet6lwb.css'
+					/>
 					<meta
 						name='google-signin-client_id'
 						content={`${getGoogleAppClientId()}`}

@@ -64,18 +64,18 @@ import {
 
 class BookingSummarySeatmapCardElements extends React.PureComponent {
 	static propTypes = {
-		product: PropTypes.object.isRequired,
-		booking: PropTypes.object.isRequired,
-		pricing: PropTypes.object.isRequired,
-		breakup: PropTypes.object.isRequired,
-		onFetchSeatmapBreakup: PropTypes.func.isRequired,
+		product: PropTypes.object,
+		booking: PropTypes.object,
+		pricing: PropTypes.object,
+		breakup: PropTypes.object,
+		onFetchSeatmapBreakup: PropTypes.func,
 		user: PropTypes.object,
 		onSetPromoCode: PropTypes.func,
 		onPromoCodeApply: PropTypes.func,
-		onPromoCodeInputChange: PropTypes.func.isRequired,
-		cookies: PropTypes.object.isRequired,
-		host: PropTypes.string.isRequired,
-		showCashbackInfo: PropTypes.bool.isRequired,
+		onPromoCodeInputChange: PropTypes.func,
+		cookies: PropTypes.object,
+		host: PropTypes.string,
+		showCashbackInfo: PropTypes.bool,
 	};
 
 	componentDidMount() {

@@ -40,8 +40,10 @@ export const receiveProductList = ({
 	const { unFilteredMetaData, pageData, currency } = response;
 	const { items } = pageData;
 	const productIdList = items.map(item => item.id);
-	const metaData = { unFilteredMetaData, currency };
-
+	const metaData = {
+		unFilteredMetaData,
+		currency,
+	};
 	return {
 		cityCode,
 		params,

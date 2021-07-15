@@ -10,7 +10,8 @@ import colors from 'Static/typography/colors';
 import { getInventoryType, getSchedule } from 'Utils/bookingFlowUtils';
 import { getTour } from 'Utils/pricingUtils';
 import Conditional from 'Components/common/conditional';
-import { INVENTORY_DURATION_TYPE, TYPE_LABELS } from 'Constants/constants';
+import { INVENTORY_DURATION_TYPE } from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const FlexiTimeDetailsWrapper = styled.div`
 	background-color: ${colors.FADED_PALE};

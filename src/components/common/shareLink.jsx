@@ -5,8 +5,8 @@ import { error } from 'Utils/logUtils';
 
 class ShareLink extends React.Component {
 	static propTypes = {
-		url: PropTypes.string.isRequired,
-		productId: PropTypes.number.isRequired,
+		url: PropTypes.string,
+		productId: PropTypes.number,
 	};
 
 	constructor(props, context) {

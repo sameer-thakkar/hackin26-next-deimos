@@ -24,7 +24,7 @@ const PushNotificationPermission = ({ onClick }) => {
 };
 
 PushNotificationPermission.propTypes = {
-	onClick: PropTypes.func.isRequired,
+	onClick: PropTypes.func,
 };
 
 export default PushNotificationPermission;

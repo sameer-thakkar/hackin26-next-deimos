@@ -21,7 +21,7 @@ const SeatsInfo = ({ seats }) => {
 };
 
 SeatsInfo.propTypes = {
-	seats: PropTypes.string.isRequired,
+	seats: PropTypes.string,
 };
 
 export default SeatsInfo;

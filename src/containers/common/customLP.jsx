@@ -17,7 +17,7 @@ const CustomLandingPage = props => {
 };
 
 CustomLandingPage.propTypes = {
-	categoryId: PropTypes.string.isRequired,
+	categoryId: PropTypes.string,
 };
 
 export default CustomLandingPage;

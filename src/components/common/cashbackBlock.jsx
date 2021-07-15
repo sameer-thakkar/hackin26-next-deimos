@@ -63,9 +63,9 @@ export const CashbackBlock = props => {
 };
 
 CashbackBlock.propTypes = {
-	product: PropTypes.any.isRequired,
-	cookies: PropTypes.any.isRequired,
-	host: PropTypes.any.isRequired,
-	user: PropTypes.any.isRequired,
+	product: PropTypes.any,
+	cookies: PropTypes.any,
+	host: PropTypes.any,
+	user: PropTypes.any,
 	isProductPage: PropTypes.bool,
 };

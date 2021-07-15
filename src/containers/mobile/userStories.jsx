@@ -32,7 +32,7 @@ class UserStoriesListElements extends React.PureComponent {
 	static propTypes = {
 		categoryId: PropTypes.string,
 		productId: PropTypes.number,
-		mode: PropTypes.string.isRequired,
+		mode: PropTypes.string,
 		fetchStoriesByCategory: PropTypes.func,
 		fetchStoriesByTourGroup: PropTypes.func,
 		userIdToUploadsMap: PropTypes.object,

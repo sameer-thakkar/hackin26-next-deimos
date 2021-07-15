@@ -181,10 +181,10 @@ const VideoCarousel = ({ videoId, images, className, width, height }) => {
 
 VideoCarousel.propTypes = {
 	videoId: PropTypes.string,
-	images: PropTypes.object.isRequired,
+	images: PropTypes.object,
 	className: PropTypes.string,
-	width: PropTypes.number.isRequired,
-	height: PropTypes.number.isRequired,
+	width: PropTypes.number,
+	height: PropTypes.number,
 };
 
 export default VideoCarousel;

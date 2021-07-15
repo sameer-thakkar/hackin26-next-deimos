@@ -8,7 +8,7 @@ import { getBannerDimensions } from 'Utils/gen';
 
 class BannerComp extends React.Component {
 	static propTypes = {
-		banner: PropTypes.object.isRequired,
+		banner: PropTypes.object,
 		swipeOnly: PropTypes.bool,
 		style: PropTypes.object,
 		renderImage: PropTypes.bool,

@@ -28,7 +28,6 @@ import {
 	FLEXIBLE_START_TIME,
 	NOTIFY_TOAST_TYPES,
 	QUERY_PARAM,
-	TYPE_LABELS,
 } from 'Constants/constants';
 import { notify } from 'Components/common/notify';
 import { truncateWithEllipsis } from 'Utils/gen';
@@ -39,6 +38,7 @@ import {
 	getInvalidCustomFields,
 	validateTourPaxSelections,
 } from 'Utils/validationUtils';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const TourDetailsWrapper = styled.div`
 	width: 100%;

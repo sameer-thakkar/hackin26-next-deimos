@@ -11,7 +11,7 @@ import { strings } from 'Constants/strings';
 class AffiliatesPreferences extends React.Component {
 	static propTypes = {
 		user: PropTypes.object,
-		updateAffiliateDetails: PropTypes.func.isRequired,
+		updateAffiliateDetails: PropTypes.func,
 		currencies: PropTypes.object,
 		currenciesMap: PropTypes.object,
 	};

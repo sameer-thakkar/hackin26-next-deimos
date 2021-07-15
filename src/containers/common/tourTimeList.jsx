@@ -19,7 +19,8 @@ import {
 import { timeComparator } from 'Utils/dateUtils';
 import { getPriceTag, getTour } from 'Utils/pricingUtils';
 import { setTourTime } from 'Actions/booking';
-import { FLEXIBLE_START_TIME, TYPE_LABELS } from 'Constants/constants';
+import { FLEXIBLE_START_TIME } from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
 import TourTimeListItem from 'Components/common/tourTimeListItem';
 import { getFontDetailsByLabel, TabularDropdown } from '@headout/aer';
 import fonts from 'Static/typography/fonts';

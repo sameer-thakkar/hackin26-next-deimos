@@ -43,8 +43,8 @@ const NeedToKnow = ({ addToCalendar, shareExperience }) => (
 );
 
 NeedToKnow.propTypes = {
-	addToCalendar: PropTypes.func.isRequired,
-	shareExperience: PropTypes.func.isRequired,
+	addToCalendar: PropTypes.func,
+	shareExperience: PropTypes.func,
 };
 
 export default NeedToKnow;

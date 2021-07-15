@@ -27,13 +27,13 @@ import { trackEvent } from 'Utils/analytics';
 import {
 	BOOKING_FLOW_TYPE,
 	TOUR_FLOW_TYPE,
-	TYPE_LABELS,
 } from 'Constants/constants';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import colors from 'Static/typography/colors';
 import { getFontDetailsByLabel } from '@headout/aer';
 import styled from 'styled-components';
 import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const CorePersonSelection = styled.div`
 	position: relative;
@@ -366,19 +366,19 @@ const TourPersonSelectionWrapper = styled.div`
 
 class PersonSelectionElements extends React.Component {
 	static propTypes = {
-		id: PropTypes.string.isRequired,
-		product: PropTypes.object.isRequired,
-		pricing: PropTypes.object.isRequired,
+		id: PropTypes.string,
+		product: PropTypes.object,
+		pricing: PropTypes.object,
 		breakup: PropTypes.object,
-		booking: PropTypes.object.isRequired,
-		inventory: PropTypes.object.isRequired,
-		selectionMap: PropTypes.object.isRequired,
-		onPeopleChange: PropTypes.func.isRequired,
-		finalProfilePersons: PropTypes.object.isRequired,
-		originalProfilePersons: PropTypes.object.isRequired,
-		currency: PropTypes.object.isRequired,
-		groupSize: PropTypes.number.isRequired,
-		cookies: PropTypes.object.isRequired,
+		booking: PropTypes.object,
+		inventory: PropTypes.object,
+		selectionMap: PropTypes.object,
+		onPeopleChange: PropTypes.func,
+		finalProfilePersons: PropTypes.object,
+		originalProfilePersons: PropTypes.object,
+		currency: PropTypes.object,
+		groupSize: PropTypes.number,
+		cookies: PropTypes.object,
 	};
 
 	onPickerChange = (type, value) => {

@@ -8,7 +8,7 @@ import { LIVE_CHAT_DELAY } from 'Constants/constants';
 
 class LiveChat extends React.Component {
 	static propTypes = {
-		isBot: PropTypes.bool.isRequired,
+		isBot: PropTypes.bool,
 		isHelpPage: PropTypes.bool,
 		hideForm: PropTypes.func,
 	};

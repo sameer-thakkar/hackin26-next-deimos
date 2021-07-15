@@ -32,8 +32,8 @@ const TourDescriptor = ({ icon, label, onClick, isMobile = true }) => {
 };
 
 TourDescriptor.propTypes = {
-	icon: PropTypes.string.isRequired,
-	label: PropTypes.string.isRequired,
+	icon: PropTypes.string,
+	label: PropTypes.string,
 	onClick: PropTypes.func,
 	isMobile: PropTypes.bool,
 };

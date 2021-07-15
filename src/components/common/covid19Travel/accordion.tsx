@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import AnimateHeight from 'react-animate-height';
 import { getFontDetailsByLabel } from '@headout/aer';
 import { Chevron } from 'Assets/commonSvgs';
-import { TYPE_LABELS } from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
 
 /**
  * TODO: Move this component to Aer

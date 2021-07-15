@@ -7,15 +7,15 @@ import { setBookingVariantId } from 'Actions/booking';
 
 class SeatmapTour extends SeatmapTourBase {
 	static propTypes = {
-		product: PropTypes.object.isRequired,
-		pricing: PropTypes.object.isRequired,
-		booking: PropTypes.object.isRequired,
-		currentCity: PropTypes.object.isRequired,
-		onDateChange: PropTypes.func.isRequired,
-		onTimeChange: PropTypes.func.isRequired,
-		onSlotChange: PropTypes.func.isRequired,
+		product: PropTypes.object,
+		pricing: PropTypes.object,
+		booking: PropTypes.object,
+		currentCity: PropTypes.object,
+		onDateChange: PropTypes.func,
+		onTimeChange: PropTypes.func,
+		onSlotChange: PropTypes.func,
 		seatSVG: PropTypes.string,
-		onStageChange: PropTypes.func.isRequired,
+		onStageChange: PropTypes.func,
 		availableSeatsMap: PropTypes.object,
 		bookingFlowStage: PropTypes.string,
 	};

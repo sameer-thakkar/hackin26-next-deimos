@@ -21,7 +21,7 @@ const CreditsShare = ({ priceString, user }) => {
 };
 
 CreditsShare.propTypes = {
-	priceString: PropTypes.string.isRequired,
+	priceString: PropTypes.string,
 	user: PropTypes.object,
 };
 

@@ -63,7 +63,6 @@ import {
 	SORT_TYPE,
 } from 'Constants/constants';
 import { fetchUserDetails } from 'Thunks/user';
-import { fetchCategoriesByCityCodeWithDepth } from 'Thunks/category';
 import { fetchProductList } from 'Thunks/productList';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
 import { makeBooking, makeSeatmapBooking } from 'Thunks/booking';
@@ -108,12 +107,6 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 		dispatch(changePage(PAGE_TYPE.BOOKING));
 		dispatch(fetchProduct({ id }));
 		dispatch(fetchPricing({ productId: id }));
-		dispatch(
-			fetchCategoriesByCityCodeWithDepth({
-				cityCode: currentCity.get('cityCode'),
-				depth: 1,
-			}),
-		);
 		dispatch(
 			fetchProductList({
 				cityCode: currentCity.get('cityCode'),

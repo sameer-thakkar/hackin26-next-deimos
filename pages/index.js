@@ -12,6 +12,7 @@ const HomePageMobile = dynamic(() => import('Containers/mobile/homePage'), {
 });
 import PageLoader from 'Components/common/pageLoader';
 
+
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -19,12 +20,7 @@ import {
 	getLocationObjectFromRouter,
 	getWebPathString,
 } from 'Utils/urlUtils';
-import {
-	getCanonicalUrl,
-	getMetaDescription,
-	getMetaTags,
-	getTitle,
-} from 'Utils/homePage';
+import { getCanonicalUrl, getMetaTags } from 'Utils/homePage';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import {
 	getCurrentCityCode,
@@ -36,15 +32,14 @@ import { redirectTo } from 'Utils/redirectUtils';
 
 /* Redux Store/Thunks */
 import { fetchCities } from 'Thunks/city';
-import { fetchSuperCategoriesAll } from 'Thunks/category';
 import { fetchProductListByTag } from 'Thunks/productList';
 import { fetchBanners } from 'Thunks/banner';
 import { banners } from 'Reducers/banner';
 import { productList } from 'Reducers/productList';
 import { productStore, similarProductStore } from 'Reducers/product';
-import { categoryStore, subCategories } from 'Reducers/category';
 import { injectReducers, withReducers } from 'Store/injectReducers';
-import { strings } from 'Constants/strings';
+import { fetchCollectionsInfoByCityCode } from 'Thunks/collections';
+import { fetchCategoriesByCityCode } from 'Thunks/categories';
 
 /* Constants */
 import {
@@ -53,6 +48,7 @@ import {
 	GLOBAL_CITY_CODE,
 	GLOBAL_HEADOUT_PICKS_TAG,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const HomePage = props => {
 	return PlatformUtils.isDesktop() ? (
@@ -97,7 +93,16 @@ HomePage.getInitialProps = async ({
 	}
 	/* PreRender Server Functions */
 	await store.dispatch(fetchCities());
-	await store.dispatch(fetchSuperCategoriesAll({ lang }));
+	await store.dispatch(
+		fetchCollectionsInfoByCityCode({
+			cityCode: GLOBAL_CITY_CODE,
+			lang,
+			limit: 20,
+		}),
+	);
+	await store.dispatch(
+		fetchCategoriesByCityCode({ cityCode: GLOBAL_CITY_CODE, lang }),
+	);
 	await store.dispatch(
 		fetchProductListByTag({
 			cityCode: GLOBAL_CITY_CODE,
@@ -123,12 +128,11 @@ HomePage.getInitialProps = async ({
 			default: localizedStrings,
 		});
 	}
-
 	return {
 		helmetFunctions: {
-			title: getTitle(),
+			title: strings.META_DATA.HOMEPAGE.TITLE,
 			canonicalUrl: getCanonicalUrl({ params: query }),
-			metaDescription: getMetaDescription(),
+			metaDescription: strings.META_DATA.HOMEPAGE.DESCRIPTION,
 			metaTags: getMetaTags(),
 			currentUrl,
 		},
@@ -141,8 +145,6 @@ const reducers = {
 	banners,
 	productList,
 	similarProductStore,
-	subCategories,
-	categoryStore,
 	productStore,
 };
 

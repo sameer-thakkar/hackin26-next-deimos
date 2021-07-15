@@ -16,11 +16,11 @@ import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
 
 class DateSelectorElement extends React.PureComponent {
 	static propTypes = {
-		id: PropTypes.string.isRequired,
+		id: PropTypes.string,
 		selectedDate: PropTypes.string,
-		pricing: PropTypes.object.isRequired,
-		booking: PropTypes.object.isRequired,
-		onDateChange: PropTypes.func.isRequired,
+		pricing: PropTypes.object,
+		booking: PropTypes.object,
+		onDateChange: PropTypes.func,
 		isSeatMap: PropTypes.bool,
 	};
 

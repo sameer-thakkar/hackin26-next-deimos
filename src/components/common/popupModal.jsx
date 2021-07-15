@@ -5,8 +5,8 @@ import DangerousHTML from './dangerousHTML';
 
 class PopupModal extends React.Component {
 	static propTypes = {
-		modalHtml: PropTypes.string.isRequired,
-		modalClass: PropTypes.string.isRequired,
+		modalHtml: PropTypes.string,
+		modalClass: PropTypes.string,
 	};
 
 	shouldComponentUpdate() {

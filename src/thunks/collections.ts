@@ -1,0 +1,135 @@
+/* Node Dependencies */
+import { ThunkAction } from 'redux-thunk';
+import { Action } from 'redux';
+
+/* Actions */
+import {
+	requestCollectionById,
+	receiveCollectionById,
+	requestCollectionByCityCode,
+	receiveCollectionByCityCode,
+	receiveCollectionCardById,
+} from 'Actions/collections';
+import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import { receiveProductList, receiveProducts } from 'Actions/product';
+
+/* Utilities */
+import fetch from 'Utils/fetchWrapper';
+import { error } from 'Utils/logUtils';
+import { getCurrentCurrency, shouldFetch } from 'Utils/stateUtils';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
+import {
+	getApiCurrencyParameter,
+	getApiLanguageParameter,
+} from 'Utils/fetchUtils';
+
+/* Components */
+import { notify } from 'Components/common/notify';
+
+/* Constants */
+import {
+	COLLECTION_PAGE_SECTIONS,
+	GLOBAL_CITY_CODE,
+	NEXT_NEW_PRODUCTS_PAGINATION,
+} from 'Constants/constants';
+
+export const fetchCollectionsInfoById = ({
+	id,
+	params,
+	lang,
+	limit = NEXT_NEW_PRODUCTS_PAGINATION,
+}): ThunkAction<void, any, unknown, Action<string>> => (dispatch, getState) => {
+	const currencyCode = getCurrentCurrency(getState());
+	const currencyParam = getApiCurrencyParameter(currencyCode);
+	const langParam = getApiLanguageParameter(lang);
+	const limitParam = `&limit=${limit}`;
+	const unavailableTours = '&include-unavailable=true';
+	const url = `${getApiCDNBaseUrl({
+		state: getState(),
+	})}/api/v1/collection/${id}/sections?${params}${currencyParam}${langParam}${limitParam}${unavailableTours}`;
+	if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
+	dispatch(requestCollectionById(Number(id)));
+
+	return fetch(url)
+		.then(response => response.json())
+		.then(json => {
+			const {
+				collection,
+				sections,
+				city: { cityCode },
+			} = json;
+			const { id } = collection;
+			const collectionSections = Object.assign([], sections);
+			delete json.sections;
+			let collectionSectionProductMap = {};
+			collectionSections.forEach(section => {
+				const { name, type, tourGroups: pageData } = section;
+				const { items, nextUrl } = pageData;
+				if (type === COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS) {
+					dispatch(receiveProducts({ productCards: items }));
+				} else {
+					dispatch(
+						receiveProductList({
+							cityCode,
+							params,
+							response: { pageData },
+							nextPage: nextUrl !== null,
+							url,
+						}),
+					);
+				}
+				const tourGroupIds = items.map(({ id }) => id);
+				collectionSectionProductMap[type] = {
+					name,
+					type,
+					tourGroupIds,
+				};
+			});
+			json.collection.collectionSectionProductMap = collectionSectionProductMap;
+			dispatch(receiveCollectionById(Number(id), collection, url));
+		})
+		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
+			error(err);
+			notify.showNetworkError(err);
+		});
+};
+
+export const fetchCollectionsInfoByCityCode = ({
+	cityCode = GLOBAL_CITY_CODE,
+	lang = 'en',
+	limit = 20,
+	includeChildCollection = false,
+}): ThunkAction<void, any, unknown, Action<string>> => (dispatch, getState) => {
+	const cityCodeParam =
+		cityCode && cityCode !== GLOBAL_CITY_CODE ? `city=${cityCode}` : '';
+	const langParam = getApiLanguageParameter(lang);
+	const limitParam = `&limit=${limit}`;
+	const childCollectionParam = includeChildCollection
+		? `&include-child-collections=1`
+		: '';
+	const url = `${getApiCDNBaseUrl({
+		state: getState(),
+	})}/api/v1/collection/top/list?${cityCodeParam}${langParam}${limitParam}${childCollectionParam}`;
+	if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
+	dispatch(requestCollectionByCityCode(cityCode));
+
+	return fetch(url)
+		.then(response => response.json())
+		.then(json => {
+			const {
+				pageData: { items: collections },
+			} = json;
+			const collectionIds = collections.map(({ id }) => id);
+			collections.forEach(collection => {
+				const { id } = collection;
+				dispatch(receiveCollectionCardById(id, collection));
+			});
+			dispatch(receiveCollectionByCityCode(cityCode, collectionIds, url));
+		})
+		.catch(err => {
+			dispatch(setAPIServerAPIStatus(url, err.status));
+			error(err);
+			notify.showNetworkError(err);
+		});
+};

@@ -4,10 +4,10 @@ import Modal from '../common/modal';
 
 class ImageModal extends React.Component {
 	static propTypes = {
-		onClose: PropTypes.func.isRequired,
-		onBodyClick: PropTypes.func.isRequired,
-		isOpen: PropTypes.bool.isRequired,
-		imageUrl: PropTypes.string.isRequired,
+		onClose: PropTypes.func,
+		onBodyClick: PropTypes.func,
+		isOpen: PropTypes.bool,
+		imageUrl: PropTypes.string,
 	};
 
 	close = e => {

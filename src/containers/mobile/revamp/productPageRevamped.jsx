@@ -11,8 +11,11 @@ import HtmlSection from 'Components/common/productPageRevamped/htmlSection';
 import ReviewSection from 'Components/mobile/productPageRevamped/reviewSection';
 import {
 	getAddressAsString,
+	getExperienceLinkHref,
+	getExperiencePageUrl,
 	getPrimaryCollectionId,
 	getPrimaryCollectionName,
+	getVariantRelatedExpiryDate,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 	isMultiVariantComboProduct,
 	isSafetyDetailsExists,
@@ -23,7 +26,6 @@ import {
 	GMAPS_AMP_IFRAME_SRC_URL,
 	PAGE_TYPE,
 	SAFETY_BANNERS_TYPE,
-	TYPE_LABELS,
 } from 'Constants/constants';
 import Banner from 'Models/banner';
 import CustomHeader from 'Components/mobile/productPageRevamped/customHeader';
@@ -68,6 +70,7 @@ import colors from 'Static/typography/colors';
 import VariantCardList from 'Components/common/variantCardList';
 import { getFontDetailsByLabel } from '@headout/aer';
 import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const ProductPageWrapper = styled.div`
 	position: relative;
@@ -265,12 +268,12 @@ class ProductPageElements extends ProductPageBase {
 		product: PropTypes.object, // product might not exist on navigation from one product to another
 		reviews: PropTypes.object,
 		topReviews: PropTypes.object,
-		currentCity: PropTypes.object.isRequired,
+		currentCity: PropTypes.object,
 		similarProductIds: PropTypes.object,
-		citiesMap: PropTypes.object.isRequired,
-		params: PropTypes.object.isRequired,
-		location: PropTypes.object.isRequired,
-		host: PropTypes.string.isRequired,
+		citiesMap: PropTypes.object,
+		params: PropTypes.object,
+		location: PropTypes.object,
+		host: PropTypes.string,
 		amp: PropTypes.bool,
 	};
 
@@ -426,8 +429,12 @@ class ProductPageElements extends ProductPageBase {
 			return;
 		}
 		const { id, reviewsDetails } = product;
-		const { reviewsCount, ratingsCount, averageRating, ratingsSplit } =
-			reviewsDetails;
+		const {
+			reviewsCount,
+			ratingsCount,
+			averageRating,
+			ratingsSplit,
+		} = reviewsDetails;
 		const userReviews = getReviewsWithImageUrls(id, reviews);
 		const header = (
 			<SimpleHeader
@@ -530,11 +537,11 @@ class ProductPageElements extends ProductPageBase {
 		const primaryCollectionName = getPrimaryCollectionName(product);
 		const primaryCollectionId = getPrimaryCollectionId(product);
 		sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_CATEGORY_NAME,
+			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_COLLECTION_NAME,
 			value: primaryCollectionName,
 		});
 		sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_CATEGORY_ID,
+			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_COLLECTION_ID,
 			value: primaryCollectionId,
 		});
 		trackPageView({
@@ -620,11 +627,16 @@ class ProductPageElements extends ProductPageBase {
 			vendorSanitaryImages,
 			topReviews,
 		} = product;
-		const isDigitalExperienceProduct =
-			isDigitalExperienceProductfromProductUtils(product);
+		const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
+			product,
+		);
 		const topUserReviews = getReviewsWithImageUrls(id, topReviews);
-		const { reviewsCount, ratingsCount, averageRating, ratingsSplit } =
-			reviewsDetails;
+		const {
+			reviewsCount,
+			ratingsCount,
+			averageRating,
+			ratingsSplit,
+		} = reviewsDetails;
 		const disableTranslate = this.shouldDisableTranslate();
 
 		return (

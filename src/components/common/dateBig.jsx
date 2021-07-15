@@ -18,6 +18,7 @@ const DateBig = ({
 	unavailableText,
 	onClick,
 	isSoldOut = false,
+	isComparisonTable
 }) => {
 	const hasLocalSymbol = !!(localSymbol && localSymbol.length === 1);
 	const cutPriceDiv = cutPriceAsString ? (
@@ -34,6 +35,7 @@ const DateBig = ({
 		<>
 			<div className='date-label'>
 				<LSpan>{dateAsString}</LSpan>
+
 			</div>
 			{isAvailable ? (
 				<div className='price-wrapper'>
@@ -49,6 +51,7 @@ const DateBig = ({
 			)}{' '}
 		</>
 	);
+
 
 	if (isSoldOut) {
 		dateElementContent = (
@@ -69,7 +72,7 @@ const DateBig = ({
 			className={`${
 				isSeatMap ? 'date-big-wrapper-dual-month' : 'date-big-wrapper'
 			} ${isAvailable ? '' : 'unavailable'} ${
-				isSeatMap && selected ? 'selected-date' : ''
+				isSeatMap && selected && !isComparisonTable ? 'selected-date' : ''
 			} `}
 			onClick={() => {
 				if (onClick) onClick();

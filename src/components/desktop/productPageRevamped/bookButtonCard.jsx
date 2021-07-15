@@ -51,7 +51,7 @@ const BookNowCard = styled.div`
 		transition: all 0.7s ease;
 
 		:hover {
-			box-shadow: 0px 3px 4px ${colors.GREY.LIGHTEST};
+			box-shadow: 0 3px 4px ${colors.GREY.LIGHTEST};
 		}
 
 		.date-selection-button {
@@ -91,11 +91,11 @@ const BookerBottomWrapper = styled.div`
 
 class BookButtonCardElements extends React.Component {
 	static propTypes = {
-		product: PropTypes.object.isRequired,
+		product: PropTypes.object,
 		pricing: PropTypes.object,
 		booking: PropTypes.object,
-		onDateChange: PropTypes.func.isRequired,
-		citiesMap: PropTypes.object.isRequired,
+		onDateChange: PropTypes.func,
+		citiesMap: PropTypes.object,
 		user: PropTypes.object,
 		cookies: PropTypes.object,
 		host: PropTypes.string.isRequired,

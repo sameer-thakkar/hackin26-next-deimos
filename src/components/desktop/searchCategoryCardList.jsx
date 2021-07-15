@@ -51,8 +51,8 @@ const SearchCategoryCardList = ({ categories, categoryClickTarget, lang }) => {
 };
 
 SearchCategoryCardList.propTypes = {
-	categories: PropTypes.array.isRequired,
-	lang: PropTypes.string.isRequired,
+	categories: PropTypes.array,
+	lang: PropTypes.string,
 	categoryClickTarget: PropTypes.oneOf(['_blank', '_self']),
 };
 

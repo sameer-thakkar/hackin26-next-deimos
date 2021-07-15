@@ -4,7 +4,9 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 import { List, Map } from 'immutable';
-/* Components */
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Components/Containers */
 import BannerCarousel from 'Components/mobile/bannerCarousel';
 import SearchBox from 'Components/common/searchBox';
 import Banner from 'Models/banner';
@@ -13,9 +15,11 @@ import PageLoader from 'Components/common/pageLoader';
 import Heading from 'Components/common/heading';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import ProductCardGrid from 'Components/mobile/productCardGrid';
-import CategoryCardList from 'Components/mobile/categoryCardList';
+import TopAttractionSection from 'Components/mobile/topAttractionSection';
 import SafeBanner from 'Components/common/safeBanner';
-/* Utils */
+import ThingsToDoSection from 'Components/mobile/thingsToDoSection';
+
+/* Utilities */
 import {
 	mapDispatchToProps,
 	mapStateToProps,
@@ -23,43 +27,69 @@ import {
 	sendHomePageViewEvent,
 } from 'Utils/homePage';
 import HelmetUtilities from 'Utils/helmetUtils';
+
 /* Constants */
 import {
 	BANNER_IMAGE_URLS_MOBILE,
+	GLOBAL_CITY_CODE,
 	PAGE_TYPE,
 	SAFETY_BANNERS_TYPE,
 	SEARCH_LOCATION,
 	SORT_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
 /* Typography */
-import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
 /* Styled Components */
+const HomePageWrapper = styled.div`
+	.view-all-text {
+		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
+		color: ${colors.GREY['44']};
+	}
+
+	.heading-text {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		color: ${colors.GREY['44']};
+	}
+
+	.heading-desc-text {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		color: ${colors.GREY['66']};
+	}
+	.headout-picks-title {
+		margin-top: 4.8em;
+	}
+`;
+
 const StyledHeading = styled.div`
 	padding: 0 1.6em;
 	margin-bottom: 1.6em;
+	max-width: 75%;
 	h2 {
-		font-size: 1.6em;
-		font-family: ${fonts.GRAPHIK};
-		font-weight: ${fonts.FONT_WEIGHT.SEMI_BOLD};
 		color: ${colors.GREY['44']};
-		line-height: 1.5em;
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	}
+`;
+
+const SpaceBlock = styled.div`
+	width: 100vw;
+	height: 2.4em;
 `;
 
 class HomePage extends React.Component {
 	static propTypes = {
 		paramLang: PropTypes.string,
-		cityCodes: PropTypes.instanceOf(List).isRequired,
-		citiesMap: PropTypes.instanceOf(Map).isRequired,
-		categoryIds: PropTypes.instanceOf(List).isRequired,
-		categoryMap: PropTypes.instanceOf(Map).isRequired,
-		bestSellerProductIds: PropTypes.instanceOf(List).isRequired,
-		onMountDispatch: PropTypes.func.isRequired,
-		onUpdateDispatch: PropTypes.func.isRequired,
-		host: PropTypes.string.isRequired,
+		cityCodes: PropTypes.instanceOf(List),
+		citiesMap: PropTypes.instanceOf(Map),
+		categoryIds: PropTypes.instanceOf(List),
+		categoryMap: PropTypes.instanceOf(Map),
+		bestSellerProductIds: PropTypes.instanceOf(List),
+		onMountDispatch: PropTypes.func,
+		onUpdateDispatch: PropTypes.func,
+		host: PropTypes.string,
 	};
 
 	componentDidMount() {
@@ -90,14 +120,12 @@ class HomePage extends React.Component {
 			paramLang,
 			cityCodes,
 			citiesMap,
-			categoryIds,
-			categoryMap,
 			helmetFunctions,
 			headoutPicksProductIds,
 		} = this.props;
 		if (!citiesMap) return <PageLoader />;
 		return (
-			<div className='feed-page-wrapper'>
+			<HomePageWrapper className='feed-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
 				<BannerCarousel
 					banners={this.getBanners()}
@@ -121,6 +149,7 @@ class HomePage extends React.Component {
 						imageInView={4}
 						showViewAll={true}
 						showChevron={true}
+						isHomePage
 					/>
 				</div>
 				<div className='feed-container'>
@@ -134,42 +163,29 @@ class HomePage extends React.Component {
 					/>
 				</div>
 				<div className='feed-container no-top-padding'>
-					<Heading
-						headingDesc={strings.CTP_CFP_HEADOUT_PICKS.description}
-						className='feed-elements-heading'
-					>
-						<LH2>{strings.CTP_CFP_HEADOUT_PICKS.title}</LH2>
+					<Heading className='feed-elements-heading headout-picks-title'>
+						<LH2 className={'heading-text'}>
+							{strings.CTP_CFP_HEADOUT_PICKS.title}
+						</LH2>
 					</Heading>
 					<ProductCardGrid
 						productIds={headoutPicksProductIds}
 						showCityName={false}
-						showMoreText={strings.CMN_SEE_ALL}
-						showMoreLink={`${
-							paramLang && paramLang !== 'en'
-								? `/${paramLang}`
-								: ''
-						}/tours/new-york?sort-type=${SORT_TYPE.POPULARITY}`}
-						showMoreLinkHref={`${
-							paramLang && paramLang !== 'en' ? '/[lang]' : ''
-						}/tours/[city]?sort-type=${SORT_TYPE.POPULARITY}`}
 						horizontal={true}
 					/>
 				</div>
-				<div className='feed-container'>
-					<Heading
-						headingDesc={strings.CTP_CFP_COLLECTIONS.description}
-						className='feed-elements-heading'
-					>
-						<LH2>{strings.CTP_CFP_COLLECTIONS.title}</LH2>
-					</Heading>
-					<CategoryCardList
-						paramLang={paramLang}
-						categoryMap={categoryMap}
-						categoryIds={categoryIds}
-						showViewMore={false}
-					/>
-				</div>
-			</div>
+				<TopAttractionSection
+					lang={paramLang}
+					isGlobalHomePage
+					cityCode={GLOBAL_CITY_CODE}
+				/>
+				<ThingsToDoSection
+					isGlobalHomePage
+					cityCode={GLOBAL_CITY_CODE}
+					lang={paramLang}
+				/>
+				<SpaceBlock />
+			</HomePageWrapper>
 		);
 	}
 }

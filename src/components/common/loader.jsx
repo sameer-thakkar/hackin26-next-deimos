@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 
 class Loader extends React.Component {
 	static propTypes = {
-		fetchingStatus: PropTypes.number.isRequired,
+		fetchingStatus: PropTypes.number,
 	};
 
 	constructor(props, context) {

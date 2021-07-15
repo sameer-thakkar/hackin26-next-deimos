@@ -24,9 +24,9 @@ import { getImgixUrl } from 'Utils/imageUtils';
 import {
 	CARD_NUMBER_PLACEHOLDER,
 	SECURITY_COMPLIANCE_SVG,
-	TYPE_LABELS,
 } from 'Constants/constants';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 	icon = creditFront;

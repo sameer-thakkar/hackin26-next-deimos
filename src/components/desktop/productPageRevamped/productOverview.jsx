@@ -60,8 +60,11 @@ const ProductOverview = ({ product, disableTranslate, cookies }) => {
 };
 
 ProductOverview.propTypes = {
-	product: PropTypes.object.isRequired,
-	disableTranslate: PropTypes.bool.isRequired,
+	params: PropTypes.object,
+	product: PropTypes.object,
+	citiesMap: PropTypes.object,
+	disableTranslate: PropTypes.bool,
+	reviewSectionRef: PropTypes.any,
 };
 
 export default ProductOverview;

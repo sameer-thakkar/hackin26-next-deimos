@@ -16,7 +16,7 @@ import { getIsApplied, getPromoCode } from 'Utils/promoUtils';
 import { trackEvent } from 'Utils/analytics';
 import Conditional from '../common/conditional';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
-import { TYPE_LABELS } from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
 
 class PromoCode extends React.Component {
 	static propTypes = {
@@ -24,10 +24,10 @@ class PromoCode extends React.Component {
 		booking: PropTypes.object,
 		pricing: PropTypes.object,
 		user: PropTypes.object,
-		onSetPromoCode: PropTypes.func.isRequired,
-		onPromoCodeApply: PropTypes.func.isRequired,
-		onPromoCodeInputChange: PropTypes.func.isRequired,
-		cookies: PropTypes.object.isRequired,
+		onSetPromoCode: PropTypes.func,
+		onPromoCodeApply: PropTypes.func,
+		onPromoCodeInputChange: PropTypes.func,
+		cookies: PropTypes.object,
 	};
 
 	state = {

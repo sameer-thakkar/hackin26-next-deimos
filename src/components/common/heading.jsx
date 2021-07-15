@@ -5,13 +5,10 @@ import Conditional from './conditional';
 
 const Heading = ({ className, children, headingDesc }) => (
 	<div className={`heading-wrapper ${className}`}>
-		<div className='heading'>
-			<span className='heading-spacing' />
-			{children}
-		</div>
+		<div className='heading'>{children}</div>
 		<Conditional if={headingDesc}>
 			<p className='heading-desc'>
-				<LSpan>{headingDesc}</LSpan>
+				<LSpan className={'heading-desc-text'}>{headingDesc}</LSpan>
 			</p>
 		</Conditional>
 	</div>
@@ -21,7 +18,7 @@ Heading.propTypes = {
 	headingDesc: PropTypes.string,
 	children: PropTypes.node,
 	headingType: PropTypes.oneOf(['h1', 'h2']),
-	className: PropTypes.string.isRequired,
+	className: PropTypes.string,
 };
 
 Heading.defaultProps = {

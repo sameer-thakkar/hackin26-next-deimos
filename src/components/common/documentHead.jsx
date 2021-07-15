@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React from 'react';
 import { useAmp } from 'next/amp';
 import {
@@ -53,44 +54,50 @@ export const AmpAnalytics = () => {
 
 const Fonts = ({ amp }) => {
 	return (
-		<Conditional if={!amp}>
+		<>
+			<Conditional if={!amp}>
+				<link
+					rel='preload'
+					as='font'
+					href='https://cdn-s3.headout.com/assets/fonts/avenir-roman.woff2'
+					type='font/woff2'
+					crossOrigin='anonymous'
+				/>
+				<link
+					rel='preload'
+					as='font'
+					href='https://cdn-s3.headout.com/assets/fonts/avenir-black.woff2'
+					type='font/woff2'
+					crossOrigin='anonymous'
+				/>
+				<link
+					rel='preload'
+					as='font'
+					href='https://cdn-s3.headout.com/assets/fonts/Graphik-Regular-Web.woff2'
+					type='font/woff2'
+					crossOrigin='anonymous'
+				/>
+				<link
+					rel='preload'
+					as='font'
+					href='https://cdn-s3.headout.com/assets/fonts/Graphik-Medium-Web.woff2'
+					type='font/woff2'
+					crossOrigin='anonymous'
+				/>
+				<link
+					rel='preload'
+					as='font'
+					href='https://cdn-s3.headout.com/assets/fonts/Graphik-Semibold-Web.woff'
+					type='font/woff'
+					crossOrigin='anonymous'
+				/>
+			</Conditional>
 			<link
 				rel='preload'
-				as='font'
-				href='https://cdn-s3.headout.com/assets/fonts/avenir-roman.woff2'
-				type='font/woff2'
-				crossOrigin='anonymous'
+				href='https://use.typekit.net/uet6lwb.css'
+				as='style'
 			/>
-			<link
-				rel='preload'
-				as='font'
-				href='https://cdn-s3.headout.com/assets/fonts/avenir-black.woff2'
-				type='font/woff2'
-				crossOrigin='anonymous'
-			/>
-			<link
-				rel='preload'
-				as='font'
-				href='https://cdn-s3.headout.com/assets/fonts/Graphik-Regular-Web.woff2'
-				type='font/woff2'
-				crossOrigin='anonymous'
-			/>
-			<link
-				rel='preload'
-				as='font'
-				href='https://cdn-s3.headout.com/assets/fonts/Graphik-Medium-Web.woff2'
-				type='font/woff2'
-				crossOrigin='anonymous'
-			/>
-			<link
-				rel='preload'
-				as='font'
-				href='https://cdn-s3.headout.com/assets/fonts/Graphik-Semibold-Web.woff'
-				type='font/woff'
-				crossOrigin='anonymous'
-			/>
-			<link rel='stylesheet' href='https://use.typekit.net/uet6lwb.css' />
-		</Conditional>
+		</>
 	);
 };
 

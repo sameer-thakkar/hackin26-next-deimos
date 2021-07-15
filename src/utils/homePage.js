@@ -1,7 +1,5 @@
 import Router from 'next/router';
 import {
-	getAllCategoryIds,
-	getCategoryMap,
 	getCitiesMap,
 	getCurrentCityCode,
 	getDiscoverableCityCodes,
@@ -16,18 +14,17 @@ import {
 	BANNERS_PLATFORM,
 	GLOBAL_CITY_CODE,
 	GLOBAL_HEADOUT_PICKS_TAG,
+	HEADOUT_PICKS_EXPERIENCES,
 	PAGE_TYPE,
 	SEO_INDEXABLE_LANGUAGE_CODES,
 	SORT_TYPE,
 } from 'Constants/constants';
 import { changePage } from 'Actions/page';
-import { fetchSuperCategoriesAll } from 'Thunks/category';
 import { fetchProductListByTag } from 'Thunks/productList';
 import { fetchBanners } from 'Thunks/banner';
 import PlatformUtils from './platformUtils';
 import { trackPageView } from './analytics';
 import { getWhitelistedCategoryUrl } from './categoryUtils';
-import { strings } from 'Constants/strings';
 
 export const getMetaTags = () => {
 	const tags = SEO_INDEXABLE_LANGUAGE_CODES.map(lang => {
@@ -47,14 +44,10 @@ export const getMetaTags = () => {
 	return tags;
 };
 
-export const getTitle = () => strings.META_DATA.HOMEPAGE.TITLE;
-
 export const getCanonicalUrl = ({ params: { lang } }) => {
 	const langPrefix = lang && lang.toUpperCase() !== 'EN' ? `/${lang}` : ``;
 	return `${getBaseUrl()}${langPrefix}`;
 };
-
-export const getMetaDescription = () => strings.META_DATA.HOMEPAGE.DESCRIPTION;
 
 export const sendHomePageViewEvent = () => {
 	trackPageView({
@@ -65,8 +58,6 @@ export const sendHomePageViewEvent = () => {
 export const mapStateToProps = (state, ownProps) => ({
 	cityCodes: getDiscoverableCityCodes(state),
 	citiesMap: getCitiesMap(state),
-	categoryMap: getCategoryMap(state),
-	categoryIds: getAllCategoryIds(state),
 	currentCityCode: getCurrentCityCode(state),
 	user: getUser(state),
 	host: getHost(state),
@@ -78,14 +69,13 @@ export const mapStateToProps = (state, ownProps) => ({
 	headoutPicksProductIds: getProductIdListFromTag(
 		state,
 		GLOBAL_HEADOUT_PICKS_TAG,
-	),
+	).slice(0, HEADOUT_PICKS_EXPERIENCES),
 	paramLang: ownProps.params && ownProps.params.lang,
 });
 
 export const mapDispatchToProps = (dispatch, ownProps) => ({
 	onMountDispatch() {
 		dispatch(changePage(PAGE_TYPE.HOME));
-		dispatch(fetchSuperCategoriesAll({ lang: ownProps.params.lang }));
 		dispatch(
 			fetchBanners({
 				cityCode: BANNER_NON_CITY_KEY,

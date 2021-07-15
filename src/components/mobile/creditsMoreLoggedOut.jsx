@@ -18,7 +18,7 @@ const CreditsMoreLoggedOut = ({ priceString, user }) => (
 );
 
 CreditsMoreLoggedOut.propTypes = {
-	priceString: PropTypes.string.isRequired,
+	priceString: PropTypes.string,
 	user: PropTypes.object,
 };
 

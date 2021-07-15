@@ -4,7 +4,6 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { truncateWithEllipsis } from 'Utils/gen';
-
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';

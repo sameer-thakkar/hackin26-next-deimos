@@ -13,9 +13,9 @@ const ShadowHeading = ({ className, shadowHeading, heading }) => (
 );
 
 ShadowHeading.propTypes = {
-	heading: PropTypes.string.isRequired,
-	shadowHeading: PropTypes.string.isRequired,
-	className: PropTypes.string.isRequired,
+	heading: PropTypes.string,
+	shadowHeading: PropTypes.string,
+	className: PropTypes.string,
 };
 
 export default ShadowHeading;

@@ -45,8 +45,8 @@ import moment from 'moment';
 
 class TourWrapper extends React.Component {
 	static propTypes = {
-		id: PropTypes.string.isRequired,
-		params: PropTypes.object.isRequired,
+		id: PropTypes.string,
+		params: PropTypes.object,
 		pricing: PropTypes.object,
 		selectedDate: PropTypes.string,
 		selectedTime: PropTypes.string,
@@ -55,7 +55,7 @@ class TourWrapper extends React.Component {
 		tourOrdering: PropTypes.instanceOf(List),
 		setNextAvailableDate: PropTypes.func,
 		setNextAvailableTime: PropTypes.func,
-		host: PropTypes.string.isRequired,
+		host: PropTypes.string,
 		isDiscountedFutureProduct: PropTypes.func,
 		onDateChange: PropTypes.func,
 		onTimeChange: PropTypes.func,

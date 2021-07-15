@@ -2,13 +2,12 @@
 @import 'mixins';
 
 .core-read-more-container {
-	position: relative;
 	overflow: hidden;
+	position: relative;
 	padding-bottom: 20px;
 
 	.core-read-more-box {
 		overflow: hidden;
-		.core-transition(max-height 2500ms ease-out);
 	}
 
 	.core-read-more-text {
@@ -39,6 +38,18 @@
 			transform: translateY(-100%);
 			pointer-events: none;
 			z-index: -1;
+		}
+	}
+
+	.inclusion-text{
+		&:hover {
+			text-decoration: none;
+		}
+	}
+	.expanded-read-more-text{
+		margin-top: 1.6em;
+		&:before {
+			height: 0;
 		}
 	}
 

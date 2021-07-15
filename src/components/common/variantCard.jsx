@@ -9,8 +9,9 @@ import { TickSvg } from 'Assets/svg/productPage';
 import Conditional from 'Components/common/conditional';
 import withAmp from 'HOC/withAmp';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
-import { BOOKING_FLOW_STAGE, TYPE_LABELS } from 'Constants/constants';
+import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { getFontDetailsByLabel } from '@headout/aer';
+import TYPE_LABELS from 'Static/typography/labels';
 import PriceBlock, { StyledPriceBlock, SavedTag } from './priceBlock';
 
 const VariantCardWrapper = styled.div`

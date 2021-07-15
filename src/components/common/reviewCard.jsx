@@ -9,13 +9,13 @@ import LP from './localizedTags/localizedParagraph';
 
 class ReviewCard extends React.PureComponent {
 	static propTypes = {
-		nonCustomerName: PropTypes.string.isRequired,
-		rating: PropTypes.number.isRequired,
-		title: PropTypes.string.isRequired,
-		content: PropTypes.string.isRequired,
+		nonCustomerName: PropTypes.string,
+		rating: PropTypes.number,
+		title: PropTypes.string,
+		content: PropTypes.string,
 		reviewerImageUrl: PropTypes.string,
 		reviewTime: PropTypes.number,
-		onReadMoreClick: PropTypes.func.isRequired,
+		onReadMoreClick: PropTypes.func,
 		className: PropTypes.string,
 	};
 

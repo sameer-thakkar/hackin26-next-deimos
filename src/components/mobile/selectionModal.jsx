@@ -90,11 +90,11 @@ const SelectionModal = ({
 SelectionModal.propTypes = {
 	className: PropTypes.string,
 	SelectedIcon: PropTypes.func,
-	selectedValue: PropTypes.string.isRequired,
-	selectedLabel: PropTypes.string.isRequired,
-	options: PropTypes.array.isRequired,
-	onChange: PropTypes.func.isRequired,
-	toggleBookButton: PropTypes.func.isRequired,
+	selectedValue: PropTypes.string,
+	selectedLabel: PropTypes.string,
+	options: PropTypes.array,
+	onChange: PropTypes.func,
+	toggleBookButton: PropTypes.func,
 	prefixSvg: PropTypes.func,
 	forceValidate: PropTypes.bool,
 };

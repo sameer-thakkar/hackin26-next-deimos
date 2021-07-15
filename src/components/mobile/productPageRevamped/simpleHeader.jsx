@@ -40,7 +40,7 @@ const SimpleHeader = ({ text, icon, onIconClick, className }) => (
 );
 
 SimpleHeader.propTypes = {
-	text: PropTypes.string.isRequired,
+	text: PropTypes.string,
 	icon: PropTypes.string,
 	onIconClick: PropTypes.func,
 	className: PropTypes.string,

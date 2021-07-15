@@ -1,3 +1,18 @@
+/*
+    Disable animations on all elements to disable weird behaviour.
+    If we want to show transition, add !important (CSS specificity takes precedence) to enable transition
+    After successful migration to NextJS remove.
+    1.) Remove all the transitions without !important
+    2.) Remove the block below.
+    3.) Remove !important.
+*/
+*:not(.circular-list-inner-wrapper) {
+	-webkit-transition: none !important;
+	-moz-transition: none !important;
+	-o-transition: none !important;
+	transition: none !important;
+}
+
 @import '../core/desktop/main';
 @import 'common';
 @import 'bootstrap';
@@ -32,7 +47,6 @@
 @import '../common/review-card';
 @import 'review-element';
 @import 'faq';
-@import 'breadcrumbs';
 @import 'headout-pitch';
 @import 'date-big';
 @import 'date-picker-small';

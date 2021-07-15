@@ -8,9 +8,9 @@ import { strings } from 'Constants/strings';
 
 class CategoryReviewSectionElems extends React.PureComponent {
 	static propTypes = {
-		category: PropTypes.object.isRequired,
+		category: PropTypes.object,
 		cityName: PropTypes.string,
-		fetchReviewsByCategory: PropTypes.func.isRequired,
+		fetchReviewsByCategory: PropTypes.func,
 		reviews: PropTypes.object,
 	};
 

@@ -97,8 +97,8 @@ const renderVerticalCityCard = ({
 						render={false}
 					/>
 					<div className='city-description'>
-						<h2 className='city-name'>{displayName}</h2>
-						<h2 className='country-name'>{countryDisplayName}</h2>
+						<h3 className='city-name'>{displayName}</h3>
+						<h3 className='country-name'>{countryDisplayName}</h3>
 					</div>
 				</CityCardLink>
 			</Link>

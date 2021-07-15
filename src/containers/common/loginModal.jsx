@@ -107,10 +107,10 @@ class LoginModal extends React.Component {
 }
 
 LoginModal.propTypes = {
-	onClose: PropTypes.func.isRequired,
+	onClose: PropTypes.func,
 	isOpen: PropTypes.bool,
 	user: PropTypes.object,
-	location: PropTypes.object.isRequired,
+	location: PropTypes.object,
 };
 
 const mapStateToProps = state => ({

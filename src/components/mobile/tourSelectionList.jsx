@@ -22,19 +22,19 @@ import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
 
 class TourSelectionList extends React.Component {
 	static propTypes = {
-		id: PropTypes.string.isRequired,
+		id: PropTypes.string,
 		pricing: PropTypes.object,
 		selectedDate: PropTypes.string,
 		onTourClick: PropTypes.func.isRequired,
 		setBookingVariant: PropTypes.func.isRequired,
 		getNextAvailableDate: PropTypes.func,
 		onClickNextAvailableDate: PropTypes.func,
-		params: PropTypes.object.isRequired,
+		params: PropTypes.object,
 		isDiscountedFutureProduct: PropTypes.bool,
 		onDateChange: PropTypes.func,
 		onTimeChange: PropTypes.func,
 		product: PropTypes.object,
-		onSlotSelected: PropTypes.func.isRequired,
+		onSlotSelected: PropTypes.func,
 	};
 
 	onTourItemClick = (

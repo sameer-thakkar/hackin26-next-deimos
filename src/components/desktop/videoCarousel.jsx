@@ -143,10 +143,10 @@ class VideoCarousel extends React.Component {
 
 VideoCarousel.propTypes = {
 	videoId: PropTypes.string,
-	images: PropTypes.object.isRequired,
+	images: PropTypes.object,
 	className: PropTypes.string,
-	width: PropTypes.number.isRequired,
-	height: PropTypes.number.isRequired,
+	width: PropTypes.number,
+	height: PropTypes.number,
 };
 
 export default VideoCarousel;

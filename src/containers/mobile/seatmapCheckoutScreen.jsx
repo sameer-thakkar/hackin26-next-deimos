@@ -11,24 +11,24 @@ import { BOOKING_FLOW_STAGE, POST_CHECKOUT_STAGES } from 'Constants/constants';
 function propsGetterWrapper(WrappedComponent) {
 	class PropsGetterComponent extends React.Component {
 		static propTypes = {
-			id: PropTypes.string.isRequired,
-			pricing: PropTypes.object.isRequired,
-			booking: PropTypes.object.isRequired,
-			onPromoCodeInputChange: PropTypes.func.isRequired,
-			onPeopleChange: PropTypes.func.isRequired,
-			onDateChange: PropTypes.func.isRequired,
-			onStageChange: PropTypes.func.isRequired,
-			product: PropTypes.object.isRequired,
-			location: PropTypes.object.isRequired,
+			id: PropTypes.string,
+			pricing: PropTypes.object,
+			booking: PropTypes.object,
+			onPromoCodeInputChange: PropTypes.func,
+			onPeopleChange: PropTypes.func,
+			onDateChange: PropTypes.func,
+			onStageChange: PropTypes.func,
+			product: PropTypes.object,
+			location: PropTypes.object,
 			user: PropTypes.object,
-			onUserNameComplete: PropTypes.func.isRequired,
-			onPromoCodeApply: PropTypes.func.isRequired,
-			onUserDetailsChange: PropTypes.func.isRequired,
+			onUserNameComplete: PropTypes.func,
+			onPromoCodeApply: PropTypes.func,
+			onUserDetailsChange: PropTypes.func,
 			currentCity: PropTypes.string,
-			makeSeatmapBooking: PropTypes.func.isRequired,
+			makeSeatmapBooking: PropTypes.func,
 			paymentGateway: PropTypes.string,
 			seatMap: PropTypes.object,
-			paymentCard: PropTypes.object.isRequired,
+			paymentCard: PropTypes.object,
 		};
 
 		componentDidMount() {

@@ -18,6 +18,7 @@ import {
 } from 'Utils/cityUtils';
 /* Constants */
 import { strings } from 'Constants/strings';
+import { NEAR_BY_CITIES_COUNT, TOP_DESTINATIONS_COUNT } from 'Constants/constants';
 /* Assets */
 import { ChevronRight } from 'Assets/svg/productCard';
 
@@ -29,6 +30,8 @@ const HorizontalCityCardList = ({
 	showViewAll,
 	showChevron,
 	cityFeedPage,
+	isHomePage,
+	isNearbyCities,
 }) => (
 	<div
 		className={`circular-categories-container ${
@@ -39,7 +42,7 @@ const HorizontalCityCardList = ({
 			<div
 				className={`view-all-link-wrapper ${
 					cityFeedPage ? 'city-feed-page' : ''
-				}`}
+				} ${isNearbyCities ? 'nearby-cities-see-all' : ''}`}
 			>
 				<Link
 					prefetch={false}
@@ -47,7 +50,9 @@ const HorizontalCityCardList = ({
 					as={`${paramLang ? `/${paramLang}` : ''}/cities`}
 				>
 					<a className='view-all-link'>
-						<LSpan>{strings.CMN_SEE_ALL}</LSpan>
+						<LSpan className={'view-all-text'}>
+							{strings.CMN_SEE_ALL}
+						</LSpan>
 						<Conditional if={showChevron}>
 							<ChevronRight />
 						</Conditional>
@@ -56,30 +61,34 @@ const HorizontalCityCardList = ({
 			</div>
 		</Conditional>
 		<div className='circular-categories-wrapper clearfix'>
-			{cityCodes.map((cityCode, index) => (
-				<HorizontalCards
-					title={getCityDisplayName(citiesMap, cityCode)}
-					countryName={getCityCountryName(citiesMap, cityCode)}
-					imageURL={getCityImage(citiesMap, cityCode)}
-					key={index}
-					clickUrl={getCityUrl({
-						city: getCity(citiesMap, cityCode),
-						paramLang,
-					})}
-					hrefPage={getCityPageHref({
-						city: getCity(citiesMap, cityCode),
-						paramLang,
-					})}
-					renderImageInServer={index < (imagesInView || 0)}
-				/>
-			))}
+			{cityCodes.map((cityCode, index) => {
+				if (isHomePage && index > TOP_DESTINATIONS_COUNT - 1) return;
+				if (isNearbyCities && index > NEAR_BY_CITIES_COUNT - 1) return;
+				return (
+					<HorizontalCards
+						title={getCityDisplayName(citiesMap, cityCode)}
+						countryName={getCityCountryName(citiesMap, cityCode)}
+						imageURL={getCityImage(citiesMap, cityCode)}
+						key={index}
+						clickUrl={getCityUrl({
+							city: getCity(citiesMap, cityCode),
+							paramLang,
+						})}
+						hrefPage={getCityPageHref({
+							city: getCity(citiesMap, cityCode),
+							paramLang,
+						})}
+						renderImageInServer={index < (imagesInView || 0)}
+					/>
+				);
+			})}
 		</div>
 	</div>
 );
 
 HorizontalCityCardList.propTypes = {
-	cityCodes: PropTypes.instanceOf(List).isRequired,
-	citiesMap: PropTypes.object.isRequired,
+	cityCodes: PropTypes.instanceOf(List),
+	citiesMap: PropTypes.object,
 	paramLang: PropTypes.string,
 	showMoreLink: PropTypes.string,
 	imagesInView: PropTypes.number,

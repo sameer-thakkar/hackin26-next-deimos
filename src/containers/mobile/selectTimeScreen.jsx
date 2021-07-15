@@ -22,13 +22,13 @@ import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 class SelectTimeScreen extends React.PureComponent {
 	static propTypes = {
-		id: PropTypes.string.isRequired,
-		params: PropTypes.object.isRequired,
-		location: PropTypes.object.isRequired,
-		product: PropTypes.object.isRequired,
-		pricing: PropTypes.object.isRequired,
-		booking: PropTypes.object.isRequired,
-		onTimeListClose: PropTypes.func.isRequired,
+		id: PropTypes.string,
+		params: PropTypes.object,
+		location: PropTypes.object,
+		product: PropTypes.object,
+		pricing: PropTypes.object,
+		booking: PropTypes.object,
+		onTimeListClose: PropTypes.func,
 		selectedDate: PropTypes.string,
 		selectedTourId: PropTypes.number,
 		selectedVariantId: PropTypes.number,

@@ -12,10 +12,10 @@ import { getCitiesMap } from 'Utils/stateUtils';
 
 class AffiliatesLogin extends React.PureComponent {
 	static propTypes = {
-		authenticateAffiliate: PropTypes.func.isRequired,
-		cookies: PropTypes.object.isRequired,
+		authenticateAffiliate: PropTypes.func,
+		cookies: PropTypes.object,
 		currentCityCode: PropTypes.string,
-		citiesMap: PropTypes.instanceOf(Map).isRequired,
+		citiesMap: PropTypes.instanceOf(Map),
 		paramLang: PropTypes.string,
 	};
 

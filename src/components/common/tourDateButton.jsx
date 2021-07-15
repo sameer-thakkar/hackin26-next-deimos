@@ -7,7 +7,7 @@ import { DateListItem, getFontDetailsByLabel } from '@headout/aer';
 import { formatToDay } from 'Utils/dateUtils';
 import LSpan from './localizedTags/localizedSpan';
 import Conditional from './conditional';
-import { TYPE_LABELS } from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const TourDateButtonContainer = styled.div`
 	background: none;

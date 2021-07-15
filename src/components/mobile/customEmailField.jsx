@@ -6,13 +6,13 @@ import TextInput from '../common/textInput';
 class CustomEmailField extends React.Component {
 	static propTypes = {
 		value: PropTypes.string,
-		label: PropTypes.string.isRequired,
-		onBlur: PropTypes.func.isRequired,
-		onFocus: PropTypes.func.isRequired,
-		errorMessage: PropTypes.string.isRequired,
+		label: PropTypes.string,
+		onBlur: PropTypes.func,
+		onFocus: PropTypes.func,
+		errorMessage: PropTypes.string,
 		description: PropTypes.string,
 		type: PropTypes.string,
-		validationFunc: PropTypes.func.isRequired,
+		validationFunc: PropTypes.func,
 		autoComplete: PropTypes.string,
 		disableTranslate: PropTypes.bool,
 		shouldConfirm: PropTypes.bool,

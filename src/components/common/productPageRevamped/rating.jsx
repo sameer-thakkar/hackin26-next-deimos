@@ -41,7 +41,7 @@ function Rating({ value, fillColor, emptyColor, isMobile }) {
 }
 
 Rating.propTypes = {
-	value: PropTypes.number.isRequired,
+	value: PropTypes.number,
 	isMobile: PropTypes.bool,
 };
 

@@ -1,252 +1,263 @@
+/* Node Dependencies */
 import React, { Component } from 'react';
-import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { List } from 'immutable';
 import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
-import exitIntentDetector from 'ouibounce';
-import { changeCity } from 'Actions/city';
-import { fetchProductList } from 'Thunks/productList';
-import {
-	fetchCategoriesByCityCodeWithDepth,
-	fetchCategoriesByIdWithDepth,
-} from 'Thunks/category';
-import { getApiQuery, getCityAndCategoryId } from 'Utils/categoryUtils';
-import { getFilters } from 'Utils/urlUtils';
-import {
-	getCategory,
-	getCity,
-	getMockStore,
-	getSafeCategoryIds,
-} from 'Utils/stateUtils';
-import { changePage } from 'Actions/page';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Components/Containers */
+import LH1 from 'Components/common/localizedTags/localizedHeading1';
+import ProductsNotFound from 'Components/desktop/productsNotFound';
+import WishlistModal from 'Components/desktop/wishlistModal';
 import Filters from 'Components/desktop/filters';
 import { SortOrders } from 'Components/desktop/sortOrders';
 import ProductCardGrid from 'Components/common/productCardGrid';
-import CategoryTopCard from 'Components/common/categoryTopCard';
-import DangerousHTML from 'Components/common/dangerousHTML';
-import {
-	COLLECTION_TYPE,
-	PAGE_TYPE,
-	SAFETY_BANNERS_TYPE,
-} from 'Constants/constants';
-import {
-	getExitIntentConfiguration,
-	getTopProductIds,
-	storeLastVisitedCategory,
-	trackPageView,
-} from 'Utils/analytics';
-import ProductsNotFound from 'Components/desktop/productsNotFound';
-import WishlistModal from 'Components/desktop/wishlistModal';
-import HelmetUtilities from 'Utils/helmetUtils';
+import SubCategoryCarousel from 'Components/desktop/subCategoryCarousel';
+import ThingsToDoSection from 'Components/desktop/thingsToDoSection';
 import Conditional from 'Components/common/conditional';
-import SafeBanner from 'Components/common/safeBanner';
+import BreadCrumb from 'Components/common/breadCrumb';
+
+/* Redux Store */
+import {
+	fetchProductListBySubCategoryId,
+	fetchProductListByCategoryId,
+	fetchProductList,
+} from 'Thunks/productList';
+
+/* Utilities */
+import { getProductListDetails } from 'Utils/categoryUtils';
+import { getFilters } from 'Utils/urlUtils';
+import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
+import {
+	getCategoriesInfoById,
+	getCity,
+	getProductListByCityCode,
+	getSubCategoriesInfoById,
+} from 'Utils/stateUtils';
+import { trackPageView } from 'Utils/analytics';
+import HelmetUtilities from 'Utils/helmetUtils';
+
+/* Constants */
 import { strings } from 'Constants/strings';
-import CategoryLongForm from 'Components/common/categoryLongForm';
+import {
+	CATEGORY_TYPE,
+	FILTER_VIEW_PAGE_TYPE,
+	GLOBAL_CITY_CODE,
+	NEXT_NEW_PRODUCTS_PAGINATION,
+	PAGE_TYPE,
+} from 'Constants/constants';
+
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+
+/* Styled Components */
+const CategoryPageWrapper = styled.div`
+	.products-not-found {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		svg {
+			height: 40em;
+			width: 40em;
+		}
+	}
+`;
+const CategoryNameAndSortingContainer = styled.div`
+	display: flex;
+	justify-content: space-between;
+	position: relative;
+	.category-name {
+		color: ${colors.GREY['44']};
+		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
+	}
+`;
+
+const ProductCountContainer = styled.div`
+	&.tour-list-page {
+		margin-top: 2.4em;
+	}
+	.product-count-text {
+		color: ${colors.GREY['66']};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+	}
+`;
+
+const BreadCrumbContainer = styled.div`
+	width: 100%;
+	max-width: 120em;
+	min-width: 100em;
+	margin: 9.6em auto;
+`;
 
 class CategoryPageElements extends Component {
-	static propTypes = {
-		params: PropTypes.object.isRequired,
-		location: PropTypes.object.isRequired,
-		city: PropTypes.object.isRequired,
-		queryParams: PropTypes.string.isRequired,
-		offset: PropTypes.number,
-		limit: PropTypes.number,
-		categoryId: PropTypes.string.isRequired,
-		onMountDispatch: PropTypes.func.isRequired,
-		productIds: PropTypes.instanceOf(List).isRequired,
-		showMorePressed: PropTypes.func.isRequired,
-		onUrlChange: PropTypes.func.isRequired,
-		filters: PropTypes.object.isRequired,
-		nextPageUrl: PropTypes.string,
-		prevPageUrl: PropTypes.string,
-		nextOffset: PropTypes.number,
-		prevOffset: PropTypes.number,
-		currentPageUrl: PropTypes.string,
-		isLoading: PropTypes.bool.isRequired,
-		category: PropTypes.object,
-		cookies: PropTypes.object,
-	};
-
 	state = {
 		sentPageViewEvent: false,
+		pageSortingParams: this.props.pageSortingParams,
 	};
 
 	componentDidMount() {
-		const {
-			city,
-			queryParams,
-			nextPageUrl,
-			offset,
-			category,
-			cookies,
-		} = this.props;
-		const cityCode = city.get('cityCode');
-		this.setLastVisitedCategory(category);
-		this.props.onMountDispatch({
-			cityCode,
-			queryParams,
-			offset,
-			nextPageUrl,
-			category,
-			cookies,
-		});
-		this.updateDocumentTitle();
 		this.sendPageViewEvent();
 	}
 
-	componentDidUpdate(prevProps) {
-		const {
-			category,
-			categoryId,
-			city,
-			onUrlChange,
-			offset,
-			filters,
-			queryParams,
-		} = this.props;
-		this.updateDocumentTitle();
-		if (
-			offset !== prevProps.offset ||
-			filters !== prevProps.filters ||
-			queryParams !== prevProps.queryParams
-		) {
-			window.scrollTo(0, 0);
-		}
-		if (
-			prevProps.category &&
-			category &&
-			prevProps.category.get('id') !== category.get('id')
-		) {
-			this.setLastVisitedCategory(category);
-		}
-		if (
-			prevProps.city?.get('cityCode') !== city?.get('cityCode') ||
-			prevProps.queryParams !== queryParams ||
-			prevProps.categoryId !== categoryId
-		) {
-			const {
-				city: nextCity,
-				queryParams: nextQueryParams,
-				category: nextCategory,
-			} = this.props;
-			onUrlChange({
-				nextCityCode: nextCity.get('cityCode'),
-				nextQueryParams,
-				nextCategory,
-			});
-		}
-	}
-
-	getTopCategoryCard = () => {
-		const { city, category } = this.props;
-
-		// FIXME: This whole CategoryTopCard thing is wrong. There are 3 diff less files for each for Desktop, mobile and amp.
-		// Each of them work differently. Why even have a common component, if things are so different.
-		// Although right now the design is similar, but should we use a common component if the component
-		// is nothing but html/css with potentially different content in the future and different design specs?
-		// For now I'm just following the current flow.
-		return category ? (
-			<div className='top-category-card-wrapper'>
-				<CategoryTopCard
-					heading={category.get('displayName')}
-					cityName={city.get('displayName')}
-					imageURL={category.get('cardImageUrl')}
-					imageWidth={850}
-					imageHeight={110}
-				/>
-			</div>
-		) : null;
-	};
-
-	getMetaDataContent = () => {
-		const { category } = this.props;
-		return (category && category.get('longFormDescription')) || '';
-	};
-
-	setLastVisitedCategory = category => {
-		if (category) {
-			storeLastVisitedCategory(category);
-		}
+	setPageSortingParams = pageSortingParams => {
+		this.setState({
+			pageSortingParams,
+		});
 	};
 
 	sendPageViewEvent = () => {
-		const { categoryId, productIds } = this.props;
-		const top10Products = getTopProductIds(productIds);
+		const { pageType } = this.props;
 		trackPageView({
-			pageType: PAGE_TYPE.COLLECTION,
-			'Collection Type': COLLECTION_TYPE.CATEGORY,
-			'Category Id': categoryId,
-			...(Array.isArray(top10Products) &&
-				top10Products.length && { 'Top 10 Products': top10Products }),
+			pageType: PAGE_TYPE.CATEGORY,
+			'Entity Type':
+				FILTER_VIEW_PAGE_TYPE.CATEGORY === pageType
+					? CATEGORY_TYPE.CATEGORY
+					: CATEGORY_TYPE.SUB_CATEGORY,
 		});
-		exitIntentDetector(false, getExitIntentConfiguration({}));
-	};
-
-	updateDocumentTitle = () => {
-		const { category, params } = this.props;
-		const { lang = 'en' } = params;
-		if (!category) {
-			return;
-		}
-		const { language: categoryLang, title: categoryTitle } = category;
-		if (
-			categoryLang.toUpperCase() === lang.toUpperCase() &&
-			categoryTitle
-		) {
-			document.title = categoryTitle;
-		}
 	};
 
 	render() {
 		const {
 			location,
 			city,
-			queryParams,
-			limit,
-			offset,
-			nextOffset,
-			prevOffset,
+			pageType,
+			helmetFunctions,
+			onFetchProductList,
+			lang,
+			categoryId,
+			productListInfo,
+			entityDetails,
+			isSubCategoryPage,
+			subCategoryId,
+			categoryDetails,
+		} = this.props;
+		const { pageSortingParams } = this.state;
+		const { displayName: name, name: nameFromEntityInfo } = entityDetails;
+		let categoryUrlSlugs;
+		let categoryDisplayName;
+		if (categoryDetails) {
+			const { urlSlugs, displayName, name } = categoryDetails;
+			categoryUrlSlugs = urlSlugs;
+			categoryDisplayName = displayName || name;
+		}
+		let cityCode = GLOBAL_CITY_CODE;
+		let cityDisplayName = '';
+		let locationDisplayName = strings.WORLDWIDE;
+		let cityUrlSlugs;
+		let cityId;
+		if (city) {
+			const {
+				cityCode: currentCityCode,
+				displayName,
+				urlSlugs,
+				id,
+			} = city;
+			cityCode = currentCityCode;
+			cityDisplayName = displayName;
+			locationDisplayName = `${strings.IN} ${displayName}`;
+			cityUrlSlugs = urlSlugs;
+			cityId = id;
+		}
+		const {
+			isLoading,
 			nextPageUrl,
 			productIds,
-			isLoading,
-			showMorePressed,
-			helmetFunctions,
-			categoryId,
-			safeCategoryIds,
-			prismicCategoryContent,
-		} = this.props;
-		const { cityCode } = city;
-		const { slices } = prismicCategoryContent || {};
-		const metaDataContent = this.getMetaDataContent();
+			nextOffset,
+			totalItems,
+		} = getProductListDetails(productListInfo, pageSortingParams);
 		const productsNotFound = !isLoading && productIds.size === 0;
+		const {
+			breadcrumbsName,
+			breadcrumbsUrlHref,
+			breadcrumbsUrlAsPath,
+		} = getBreadCrumbsForFilterViewPage({
+			pageType,
+			lang,
+			cityDisplayName,
+			cityUrlSlugs,
+			categoryId,
+			cityId,
+			categoryUrlSlugs,
+			categoryDisplayName,
+			cityCode,
+			name: name || nameFromEntityInfo,
+		});
 		return (
 			<>
-				<div className='tourlist-wrapper'>
+				<CategoryPageWrapper className='tourlist-wrapper'>
 					<HelmetUtilities {...helmetFunctions} />
 
 					<div className='pane-wrapper'>
-						<Filters pageParams={queryParams} location={location} />
-
+						<Filters
+							categoryId={categoryId}
+							pageSortingParams={pageSortingParams}
+							location={location}
+							cityCode={cityCode}
+							pageType={pageType}
+							onFetchProductList={onFetchProductList}
+							isSubCategoryPage={isSubCategoryPage}
+							subCategoryId={subCategoryId}
+							setPageSortingParams={this.setPageSortingParams}
+						/>
 						<div className='main-content-wrapper'>
-							{this.getTopCategoryCard()}
+							<CategoryNameAndSortingContainer>
+								<LH1 className={'category-name'}>
+									{`${
+										name || nameFromEntityInfo
+									} ${locationDisplayName}`}
+								</LH1>
+								<SortOrders
+									cityCode={cityCode}
+									categoryId={categoryId}
+									productIds={productIds}
+									location={location}
+									onFetchProductList={onFetchProductList}
+									pageSortingParams={pageSortingParams}
+									setPageSortingParams={
+										this.setPageSortingParams
+									}
+								/>
+							</CategoryNameAndSortingContainer>
 							<Conditional
-								if={safeCategoryIds.includes(categoryId)}
+								if={
+									pageType !==
+									FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE
+								}
 							>
-								<div className='safe-banner-wrapper'>
-									<SafeBanner
-										type={SAFETY_BANNERS_TYPE.CATEGORY_PAGE}
-										heading={
-											strings.SAFE_EXPERIENCE
-												.SHORT_HEADING
-										}
-									/>
-								</div>
+								<SubCategoryCarousel
+									lang={lang}
+									cityCode={cityCode}
+									selectedCategoryId={Number(categoryId)}
+									subCategoryCarousel
+									isSubCategoryPage={isSubCategoryPage}
+									subCategoryId={subCategoryId}
+								/>
 							</Conditional>
-							<SortOrders
-								productIds={productIds}
-								location={location}
-							/>
+							<ProductCountContainer
+								className={
+									pageType ===
+									FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE
+										? 'tour-list-page'
+										: ''
+								}
+							>
+								<span className={'product-count-text'}>
+									{totalItems > 1
+										? strings.formatString(
+												strings.CATEGORY_PAGE
+													.NUMBERS_OF_EXPERIENCES,
+												totalItems || 0,
+										  )
+										: strings.formatString(
+												strings.CATEGORY_PAGE
+													.NUMBERS_OF_EXPERIENCE,
+												totalItems || 0,
+										  )}
+								</span>
+							</ProductCountContainer>
 							<div className='products-wrapper'>
 								{productsNotFound ? (
 									<ProductsNotFound location={location} />
@@ -254,202 +265,128 @@ class CategoryPageElements extends Component {
 									<ProductCardGrid
 										location={location}
 										productIds={productIds}
-										limit={limit}
-										offset={offset}
+										pageSortingParams={pageSortingParams}
 										nextOffset={nextOffset}
-										prevOffset={prevOffset}
 										isLoading={isLoading}
+										nextPageUrl={nextPageUrl}
 										showCityName={false}
-										showMoreText='Show More'
-										showShowMore={!!nextOffset} // dont simply return nextPageUrl
-										showMoreClickCallback={() => {
-											showMorePressed({
-												cityCode,
-												queryParams,
-												nextPageUrl,
-											});
-										}}
-										className='category-page'
+										cityCode={cityCode}
+										categoryId={categoryId}
+										showShowMore={!!nextOffset}
+										showMoreClickCallback={
+											onFetchProductList
+										}
+										setPageSortingParams={
+											this.setPageSortingParams
+										}
+										totalItems={totalItems}
 									/>
 								)}
 							</div>
 						</div>
 					</div>
-					<Conditional if={!slices}>
-						<div className='bottom-wrapper'>
-							<Conditional if={metaDataContent}>
-								<div className='collection-content-wrapper'>
-									<DangerousHTML
-										html={metaDataContent}
-										className='collection-content'
-									/>
-								</div>
-							</Conditional>
-						</div>
-					</Conditional>
 					<WishlistModal />
-				</div>
-				<Conditional if={slices}>
-					<CategoryLongForm slices={slices} />
-				</Conditional>
+					<ThingsToDoSection
+						cityDisplayName={cityDisplayName}
+						cityCode={cityCode}
+						lang={lang}
+					/>
+					<BreadCrumbContainer>
+						<BreadCrumb
+							linkTexts={breadcrumbsName}
+							linkUrls={breadcrumbsUrlAsPath}
+							linkHrefs={breadcrumbsUrlHref}
+						/>
+					</BreadCrumbContainer>
+				</CategoryPageWrapper>
 			</>
 		);
 	}
 }
 
 export const mapStateToProps = (state, ownProps) => {
-	const { location } = ownProps;
-	const { query } = location;
-	const params = query;
-	const { offset, limit } = query;
-	const { cityCode, categoryId } = getCityAndCategoryId({
-		store: getMockStore(state),
+	const {
 		location,
-		params,
-	});
-	const category = categoryId ? getCategory(state, categoryId) : null;
-	const filters = getFilters(location);
-	const queryParams = getApiQuery({
-		store: getMockStore(state),
-		location,
-		params,
-	});
-	const city = getCity(state, cityCode);
-	const productIds =
-		state.getIn(['productList', cityCode, queryParams, 'productIdList']) ||
-		new List();
-	const nextPageUrl = state.getIn([
-		'productList',
 		cityCode,
-		queryParams,
-		'lastUpdatedPageInfo',
-		'nextUrl',
-	]);
-	const prevPageUrl = state.getIn([
-		'productList',
-		cityCode,
-		queryParams,
-		'lastUpdatedPageInfo',
-		'prevUrl',
-	]);
-	const nextOffset = state.getIn([
-		'productList',
-		cityCode,
-		queryParams,
-		'lastUpdatedPageInfo',
-		'nextOffset',
-	]);
-	const prevOffset = state.getIn([
-		'productList',
-		cityCode,
-		queryParams,
-		'lastUpdatedPageInfo',
-		'prevOffset',
-	]);
-	const currentPageUrl = location.href + location.search;
-	const isFetching = state.getIn([
-		'productList',
-		cityCode,
-		queryParams,
-		'isFetching',
-	]);
-	const isLoading = isFetching === undefined ? true : isFetching;
-	const safeCategoryIds = getSafeCategoryIds(state);
-	return {
-		params,
-		queryParams,
-		offset: offset ? parseInt(offset, 10) : null,
-		limit: limit ? parseInt(limit, 10) : null,
-		productIds,
-		city,
-		isLoading,
-		nextPageUrl,
-		prevPageUrl,
-		nextOffset,
-		prevOffset,
-		currentPageUrl,
-		filters,
-		category,
+		query,
 		categoryId,
+		subCategoryId,
+		pageType,
+	} = ownProps;
+	const { offset, limit, lang } = query;
+	let entityDetails;
+	const categoryDetails = categoryId
+		? getCategoriesInfoById(state, categoryId, cityCode)
+		: null;
+	switch (pageType) {
+		case FILTER_VIEW_PAGE_TYPE.CATEGORY:
+			entityDetails = categoryDetails;
+			break;
+		case FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY:
+			entityDetails = getSubCategoriesInfoById(
+				state,
+				subCategoryId,
+				cityCode,
+			);
+			break;
+		default:
+			entityDetails = {
+				displayName: strings.CATEGORY_PAGE.ALL_CATEGORIES,
+			};
+			break;
+	}
+	const filters = getFilters(location);
+	const city =
+		cityCode && cityCode !== GLOBAL_CITY_CODE
+			? getCity(state, cityCode)
+			: null;
+	const productListInfo = getProductListByCityCode(state, cityCode);
+	return {
+		productListInfo,
+		query,
+		city,
+		filters,
+		entityDetails,
+		categoryId,
+		subCategoryId,
 		location,
-		safeCategoryIds,
+		lang,
+		offset,
+		limit,
+		categoryDetails,
 	};
 };
 
-export const mapDispatchToProps = (dispatch, ownProps) => ({
-	onMountDispatch({ cityCode, queryParams, nextPageUrl, category, cookies }) {
-		dispatch(
-			fetchCategoriesByCityCodeWithDepth({
-				cityCode,
-				depth: 3,
-				lang: ownProps.params.lang,
-			}),
-		);
-		dispatch(changePage(PAGE_TYPE.COLLECTION));
-		if (!nextPageUrl) {
+export const mapDispatchToProps = (dispatch, ownProps) => {
+	const { lang, subCategoryId, categoryId, pageType } = ownProps;
+	let fetchProductListFunc;
+	switch (pageType) {
+		case FILTER_VIEW_PAGE_TYPE.CATEGORY:
+			fetchProductListFunc = fetchProductListByCategoryId;
+			break;
+		case FILTER_VIEW_PAGE_TYPE.SUB_CATEGORY:
+			fetchProductListFunc = fetchProductListBySubCategoryId;
+			break;
+		default:
+			fetchProductListFunc = fetchProductList;
+			break;
+	}
+	return {
+		onFetchProductList({ cityCode, queryParams, nextPageUrl }) {
 			dispatch(
-				fetchProductList({
+				fetchProductListFunc({
 					cityCode,
+					subCategoryId,
+					categoryId,
 					params: queryParams,
 					nextPageUrl,
-					limit: 24,
-					lang: ownProps.params.lang,
+					limit: NEXT_NEW_PRODUCTS_PAGINATION,
+					lang,
 				}),
 			);
-		}
-		dispatch(changeCity({ cityCode, cookies }));
-		if (category) {
-			dispatch(
-				fetchCategoriesByIdWithDepth({
-					categoryId: category.get('id'),
-					depth: 1,
-					lang: ownProps.params.lang,
-				}),
-			);
-		}
-	},
-	showMorePressed({ cityCode, queryParams, nextPageUrl }) {
-		dispatch(
-			fetchProductList({
-				cityCode,
-				params: queryParams,
-				nextPageUrl,
-				limit: 24,
-				lang: ownProps.params.lang,
-			}),
-		);
-	},
-	onUrlChange({
-		nextCityCode: cityCode,
-		nextQueryParams: queryParams,
-		nextCategory: category,
-	}) {
-		dispatch(
-			fetchCategoriesByCityCodeWithDepth({
-				cityCode,
-				depth: 3,
-				lang: ownProps.params.lang,
-			}),
-		);
-		if (category) {
-			dispatch(
-				fetchCategoriesByIdWithDepth({
-					categoryId: category.get('id'),
-					depth: 1,
-					lang: ownProps.params.lang,
-				}),
-			);
-		}
-		dispatch(
-			fetchProductList({
-				cityCode,
-				params: queryParams,
-				limit: 24,
-				lang: ownProps.params.lang,
-			}),
-		);
-	},
-});
+		},
+	};
+};
 
 const connectCategoryPage = connect(mapStateToProps, mapDispatchToProps);
 

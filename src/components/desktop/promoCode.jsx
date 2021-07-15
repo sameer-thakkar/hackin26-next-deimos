@@ -29,18 +29,18 @@ import LoginWrapper from '../common/loginWrapper';
 import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { PromoSvg } from 'Assets/svg/desktop/checkoutPage';
-import { TYPE_LABELS } from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
 
 class PromoCode extends React.Component {
 	static propTypes = {
 		product: PropTypes.object,
 		pricing: PropTypes.object,
 		booking: PropTypes.object,
-		onPromoCodeApply: PropTypes.func.isRequired,
-		onPromoCodeInputChange: PropTypes.func.isRequired,
-		onSetPromoCode: PropTypes.func.isRequired,
+		onPromoCodeApply: PropTypes.func,
+		onPromoCodeInputChange: PropTypes.func,
+		onSetPromoCode: PropTypes.func,
 		user: PropTypes.object,
-		cookies: PropTypes.object.isRequired,
+		cookies: PropTypes.object,
 	};
 
 	state = { showPromoInput: false, autoApplyAttempted: false };

@@ -97,7 +97,6 @@ const HeaderChatButton = styled.a`
 function MissingAnyInfo() {
 	const [yesClick, setYesClick] = React.useState(false);
 	const [noClick, setNoClick] = React.useState(false);
-
 	const {
 		query: { lang = 'en' },
 	} = useRouter();

@@ -25,7 +25,8 @@
 			"Thunks/*": ["src/thunks/*"],
 			"Actions/*": ["src/actions/*"],
 			"Reducers/*": ["src/reducers/*"],
-			"Models/*": ["src/models/*"]
+			"Models/*": ["src/models/*"],
+			"ReduxTypes/*": ["src/reduxTypes/*"]
 		},
 		"skipLibCheck": true,
 		"strict": false,

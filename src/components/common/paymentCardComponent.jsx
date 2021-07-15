@@ -26,12 +26,12 @@ export default class PaymentCardComponent extends React.Component {
 		isSeatMap: PropTypes.bool,
 		profileType: PropTypes.string,
 		onShowPayment: PropTypes.func,
-		onCardHolderNameChange: PropTypes.func.isRequired,
-		onCardNumberChange: PropTypes.func.isRequired,
-		onMonthChange: PropTypes.func.isRequired,
-		onYearChange: PropTypes.func.isRequired,
-		onCVVChange: PropTypes.func.isRequired,
-		fetchPaymentGateway: PropTypes.func.isRequired,
+		onCardHolderNameChange: PropTypes.func,
+		onCardNumberChange: PropTypes.func,
+		onMonthChange: PropTypes.func,
+		onYearChange: PropTypes.func,
+		onCVVChange: PropTypes.func,
+		fetchPaymentGateway: PropTypes.func,
 	};
 
 	componentDidUpdate(prevProps) {

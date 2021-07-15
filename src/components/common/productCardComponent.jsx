@@ -1,3 +1,4 @@
+/* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
@@ -5,8 +6,10 @@ import Link from 'next/link';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 import withCookies from 'HOC/withCookies';
-import { truncateNumber, truncateWithEllipsis } from 'Utils/gen';
+import { getFontDetailsByLabel } from '@headout/aer';
 
+/* Utilities */
+import { truncateNumber, truncateWithEllipsis } from 'Utils/gen';
 import {
 	getDescriptorByType,
 	getProductCardClickUrl,
@@ -15,30 +18,51 @@ import {
 	isSafetyDetailsExists,
 } from 'Utils/productUtils';
 import { getCity, getProductCard } from 'Utils/stateUtils';
-import LazyImage from './lazyImage';
-import WishlistHeart from '../desktop/wishlistHeart';
-import { strings } from 'Constants/strings';
-import { StarSvg } from 'Assets/svg/feedPage';
 import { trackEvent } from 'Utils/analytics';
-import { InstantConfirmationSvg } from 'Assets/svg/product';
+import { formatDurationToHoursMinutes } from 'Utils/dateUtils';
+import PlatformUtils from 'Utils/platformUtils';
+
+/* Components/Containers */
+import LazyImage from 'Components/common/lazyImage';
+import WishlistHeart from 'Components/desktop/wishlistHeart';
 import SafeFlag from 'Components/common/safeFlag';
 import FloatingRibbon from 'Components/common/productCardRibbon';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
-import { formatDurationToHoursMinutes } from 'Utils/dateUtils';
 import RenderOneOf from 'Components/common/renderOneOf';
-import PriceBlock from './priceBlock';
-import Conditional from './conditional';
-import colors from 'Static/typography/colors';
+import PriceBlock from 'Components/common/priceBlock';
+import Conditional from 'Components/common/conditional';
 import withAmp from 'HOC/withAmp';
-import { DESCRIPTORS, PRODUCT_CARD_TYPES } from 'Constants/constants';
-import LSpan from './localizedTags/localizedSpan';
-import fonts from 'Static/typography/fonts';
-import PlatformUtils from 'Utils/platformUtils';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+/* Constants */
+import { strings } from 'Constants/strings';
+import {
+	DESCRIPTORS,
+	PRODUCT_CARD_TYPE,
+	PRODUCT_CARD_TYPES,
+} from 'Constants/constants';
+
+/* Assets */
+import { StarSvg } from 'Assets/svg/feedPage';
+import { InstantConfirmationSvg } from 'Assets/svg/product';
+
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
 
 export const ProductCard = styled.div`
 	position: relative;
 	display: flex;
-	width: ${({ isAmp }) => (isAmp ? '100%' : '28.3em')};
+	width: ${({ isAmp, isComparisonTable, fullWidthCards, isTopPicks }) =>
+		isAmp
+			? '100%'
+			: fullWidthCards && isTopPicks
+			? 'calc(100vw - 3.4em)'
+			: fullWidthCards
+			? 'calc(100vw - 3.2em)'
+			: isComparisonTable
+			? '38.4em'
+			: '28.3em'};
 	cursor: pointer;
 	outline: none;
 	&:hover {
@@ -51,13 +75,16 @@ export const ProductCard = styled.div`
 
 	@media (max-width: 768px) {
 		margin: 0;
+		${({ verticalGapBetweenCard }) =>
+			verticalGapBetweenCard && `margin-bottom: 3.2em;`};
 	}
 `;
 
 const CardContainer = styled.div`
 	display: grid;
-	grid-row-gap: 1.2em;
-	grid-template-rows: 18.3em auto;
+	grid-row-gap: 0.6em;
+	grid-template-rows: ${({ isComparisonTable }) =>
+		isComparisonTable ? `auto` : '18.3em auto'};
 	width: 100%;
 	align-content: start;
 	.wishlist-icon {
@@ -79,6 +106,8 @@ const CardContainer = styled.div`
 		.wishlist-icon {
 			display: none;
 		}
+		grid-template-rows: ${({ fullWidthCards }) =>
+			fullWidthCards ? `auto` : '18.3em auto'};
 	}
 `;
 
@@ -95,11 +124,19 @@ const ProductImage = styled.div`
 		height: 100%;
 		width: 100%;
 	}
+	${({ isTopPicks }) =>
+		isTopPicks &&
+		`
+		border-top-right-radius: 0.4em;
+		border-top-left-radius: 0.4em;
+		border-bottom-right-radius: 0;
+		border-bottom-left-radius: 0;
+  	`}
 `;
 
 const ProductContent = styled.div`
 	display: grid;
-	grid-gap: 0.6em;
+	grid-gap: 0.4em;
 	grid-template-columns: 1fr auto;
 	grid-template-areas:
 		'tour-l2booster tour-rating'
@@ -107,24 +144,19 @@ const ProductContent = styled.div`
 		${({ hasDescriptors }) =>
 			hasDescriptors ? `'tour-descriptors tour-descriptors'` : ''}
 		'tour-price tour-price';
+	${({ isTopPicks }) =>
+		isTopPicks &&
+		`
+		padding: 0 1.6em;
+  	`}
 `;
 
 const L2Booster = styled.div`
 	grid-area: tour-l2booster;
-	letter-spacing: 0.04166666em;
-	padding: 0.2em 0.4em;
-	margin-bottom: 0.2em;
-	color: ${colors.GREY['66']};
-	background: ${colors.GREY['G7']};
-	border-radius: 0.2em;
-	align-self: start;
-	justify-self: left;
+	align-self: center;
 	span {
-		font-family: ${fonts.AVENIR};
-		font-style: normal;
-		font-weight: 800;
-		font-size: 1.2em;
-		line-height: 1.1em;
+		color: ${colors.GREY['88']};
+		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_XS)};
 	}
 	svg {
 		height: 1.6em;
@@ -134,13 +166,9 @@ const L2Booster = styled.div`
 
 const ProductTitle = styled.h3`
 	grid-area: tour-name;
-	font-family: ${fonts.AVENIR};
-	font-style: normal;
-	font-weight: 500;
 	color: ${colors.GREY[44]};
-	font-size: 1.6em;
-	line-height: 1.25;
 	white-space: break-spaces;
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
 `;
 
 const ProductRatingContainer = styled.div`
@@ -148,42 +176,37 @@ const ProductRatingContainer = styled.div`
 	justify-self: right;
 	display: flex;
 	align-items: center;
-	span {
-		font-family: ${fonts.AVENIR};
-		font-style: normal;
-		font-weight: 500;
-		font-size: 1.2em;
-		line-height: 0.9em;
+	span.rating-count {
+		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
 	}
 	svg {
-		height: 0.856em;
-		width: 0.9em;
-		margin-left: 0.4em;
-		fill: ${colors.JOY_MUSTARD};
+		margin: 0.2em 0 0 0.4em;
+		height: 1em;
+		width: 1em;
+		fill: ${colors.CANDY_PINK};
 	}
 `;
 
 const Ratings = styled.div`
 	display: grid;
 	grid-template-columns: auto auto;
-	grid-column-gap: 0.4em;
 	.product-rating {
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
 		display: flex;
-		color: ${colors.JOY_MUSTARD};
+		justify-content: center;
+		align-items: center;
+		color: ${colors.CANDY_PINK};
 	}
 `;
 
-const Reviews = styled.div`
-	font-family: ${fonts.AVENIR};
-	font-style: normal;
-	font-weight: normal;
-	letter-spacing: 0.05em;
-	text-transform: uppercase;
-	font-size: 1.1em;
-	color: ${colors.GREY['66']};
-	line-height: 1;
+const Reviews = styled.span`
+	&.review-count {
+		margin-left: 0.4em;
+		text-transform: uppercase;
+		color: ${colors.GREY['88']};
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
+	}
 `;
 
 const PriceContainer = styled.div`
@@ -197,20 +220,17 @@ const Descriptors = styled.div`
 	display: grid;
 	align-items: flex-start;
 	grid-row-gap: 0.6em;
-	margin: 0.6em 0;
-	margin-bottom: 0.1em;
+	margin: 0.6em 0 0.1em 0;
 `;
 
 const Descriptor = styled.div`
 	display: grid;
 	grid-template-columns: 1.6em auto;
-	color: ${colors.GREY['66']};
 	grid-column-gap: 0.8em;
-	align-items: center;
+	align-items: end;
 	span {
-		font-size: 1.4em;
-		line-height: 1.45em;
-		font-weight: 500;
+		color: ${colors.GREY['66']};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	}
 	svg {
 		height: 1.6em;
@@ -246,13 +266,15 @@ class ProductCardComponentElements extends React.Component {
 		const {
 			productCard: { id },
 			cardIndex,
-			listType,
+			isComparisonTable,
 		} = this.props;
 		trackEvent({
 			eventName: 'Experience Card Clicked',
 			'Tour Group ID': id,
 			Position: cardIndex,
-			'Div Type': listType,
+			'Card Type': isComparisonTable
+				? PRODUCT_CARD_TYPE.COMPARISON
+				: PRODUCT_CARD_TYPE.STANDARD,
 		});
 	};
 
@@ -267,6 +289,10 @@ class ProductCardComponentElements extends React.Component {
 			amp,
 			cardType,
 			fullWidthCard,
+			isComparisonTable,
+			fullWidthCards,
+			isTopPicks,
+			verticalGapBetweenCard,
 			showCityName,
 		} = this.props;
 		const cityName = city && showCityName ? city?.get('displayName') : '';
@@ -330,13 +356,21 @@ class ProductCardComponentElements extends React.Component {
 				role={'button'}
 				tabIndex={0}
 				isAmp={amp}
+				isComparisonTable={isComparisonTable}
+				fullWidthCards={fullWidthCards}
+				isTopPicks={isTopPicks}
+				verticalGapBetweenCard={verticalGapBetweenCard}
 			>
-				<Conditional if={constructStructuralData}>
-					<meta itemProp='url' content={productUrl} />
-					<meta itemProp='name' content={name} />
-					<meta itemProp='image' content={`https:${imageUrl}`} />
-				</Conditional>
-				<CardContainer isAmp={amp} className='product-card'>
+				<meta itemProp='url' content={productUrl} />
+				<meta itemProp='name' content={name} />
+				<meta itemProp='image' content={`https:${imageUrl}`} />
+
+				<CardContainer
+					isAmp={amp}
+					className='product-card'
+					fullWidthCards={fullWidthCards}
+					isComparisonTable={isComparisonTable}
+				>
 					<RenderOneOf
 						positionalConditions={[
 							isSafetyDetailsExists(allTags),
@@ -354,7 +388,7 @@ class ProductCardComponentElements extends React.Component {
 						/>
 					</RenderOneOf>
 
-					<ProductImage>
+					<ProductImage isTopPicks={isTopPicks}>
 						<LazyImage
 							className='product-image'
 							alt={name}
@@ -365,7 +399,10 @@ class ProductCardComponentElements extends React.Component {
 							layout={amp ? 'responsive' : null}
 						/>
 					</ProductImage>
-					<ProductContent hasDescriptors={hasDescriptors}>
+					<ProductContent
+						hasDescriptors={hasDescriptors}
+						isTopPicks={isTopPicks}
+					>
 						<Conditional if={l2BoosterText}>
 							<L2Booster>
 								<LSpan className='block'>{l2BoosterText}</LSpan>
@@ -392,7 +429,7 @@ class ProductCardComponentElements extends React.Component {
 								<Conditional if={hasInstantConfirmation}>
 									<Descriptor key={'instant-confirmation'}>
 										<InstantConfirmationSvg />
-										<LSpan className='block'>
+										<LSpan>
 											{strings.PPD_INSTANT_CONFIRMATION}
 										</LSpan>
 									</Descriptor>
@@ -412,7 +449,7 @@ class ProductCardComponentElements extends React.Component {
 							>
 								<Ratings>
 									<div className='product-rating'>
-										<LSpan className='block'>
+										<LSpan className={'rating-count'}>
 											{averageRating
 												? averageRating.toFixed(1)
 												: strings.CMN_NEW}
@@ -442,7 +479,7 @@ class ProductCardComponentElements extends React.Component {
 											itemProp='reviewCount'
 											content={reviewCount}
 										/>
-										<Reviews>
+										<Reviews className={'review-count'}>
 											({truncateNumber(reviewCount)})
 										</Reviews>
 									</Conditional>
@@ -472,13 +509,16 @@ class ProductCardComponentElements extends React.Component {
 
 ProductCardComponentElements.propTypes = {
 	productCard: PropTypes.object,
-	city: PropTypes.object.isRequired, // NOTE: this is specific to this product card, irrespective of current city
-	showCityName: PropTypes.bool.isRequired,
+	city: PropTypes.object, // NOTE: this is specific to this product card, irrespective of current city
+	showCityName: PropTypes.bool,
 	className: PropTypes.string,
 	paramLang: PropTypes.string,
 	renderImageInServer: PropTypes.bool,
 	cookies: PropTypes.object,
 	amp: PropTypes.bool,
+	isComparisonTable: PropTypes.bool,
+	fullWidthCards: PropTypes.bool,
+	isTopPicks: PropTypes.bool,
 };
 
 const mapStateToProps = (state, ownProps) => {

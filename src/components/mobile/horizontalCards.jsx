@@ -3,10 +3,13 @@ import React from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
+import { getFontDetailsByLabel } from '@headout/aer';
+
 /* Components */
 import Image from '../common/lazyImage';
+
 /* Typography */
-import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
 /* Styled Components */
@@ -32,11 +35,8 @@ const CityName = styled.div`
 	width: 100%;
 	margin: 0.4em 0;
 	.city-name {
-		font-size: 1.5em;
-		font-family: ${fonts.GRAPHIK};
-		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 		color: ${colors.GREY['44']};
-		line-height: 1.4em;
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 	}
 `;
 
@@ -44,11 +44,8 @@ const CountryName = styled.div`
 	width: 100%;
 	.country-name {
 		white-space: normal;
-		font-size: 1.2em;
-		font-family: ${fonts.AVENIR};
-		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 		color: ${colors.GREY['66']};
-		line-height: 1em;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 	}
 `;
 
@@ -86,8 +83,8 @@ const HorizontalCards = ({
 );
 
 HorizontalCards.propTypes = {
-	title: PropTypes.string.isRequired,
-	imageURL: PropTypes.string.isRequired,
+	title: PropTypes.string,
+	imageURL: PropTypes.string,
 	className: PropTypes.string,
 	clickUrl: PropTypes.string,
 	moreText: PropTypes.string,

@@ -71,11 +71,11 @@ const CheckoutFootnote = ({
 );
 
 CheckoutFootnote.propTypes = {
-	host: PropTypes.string.isRequired,
-	checkboxState: PropTypes.bool.isRequired,
-	onCheckboxToggle: PropTypes.func.isRequired,
-	showTermsSection: PropTypes.bool.isRequired,
-	showUserSubscriptionCheckbox: PropTypes.bool.isRequired,
+	host: PropTypes.string,
+	checkboxState: PropTypes.bool,
+	onCheckboxToggle: PropTypes.func,
+	showTermsSection: PropTypes.bool,
+	showUserSubscriptionCheckbox: PropTypes.bool,
 	domainLabel: PropTypes.string,
 	productTags: PropTypes.array,
 	isGiftCreditProduct: PropTypes.bool,

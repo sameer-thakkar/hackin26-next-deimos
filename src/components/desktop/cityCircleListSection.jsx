@@ -9,7 +9,7 @@ import ArrowButtonList from '../common/arrowButtonList';
 
 class CityCircleListSection extends React.PureComponent {
 	static propTypes = {
-		cities: PropTypes.array.isRequired,
+		cities: PropTypes.array,
 	};
 	onNext = () => {
 		if (this.nextCallback) {

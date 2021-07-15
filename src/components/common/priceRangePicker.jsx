@@ -80,12 +80,12 @@ class PriceRangePicker extends React.PureComponent {
 }
 
 PriceRangePicker.propTypes = {
-	min: PropTypes.number.isRequired,
-	max: PropTypes.number.isRequired,
-	start: PropTypes.number.isRequired,
-	end: PropTypes.number.isRequired,
-	currency: PropTypes.object.isRequired,
-	onPriceRangeClick: PropTypes.func.isRequired,
+	min: PropTypes.number,
+	max: PropTypes.number,
+	start: PropTypes.number,
+	end: PropTypes.number,
+	currency: PropTypes.object,
+	onPriceRangeClick: PropTypes.func,
 };
 
 export default PriceRangePicker;

@@ -5,7 +5,7 @@ import { DownArrowSvg } from 'Assets/svg/product';
 
 class DropdownField extends React.Component {
 	static propTypes = {
-		className: PropTypes.string.isRequired,
+		className: PropTypes.string,
 		label: PropTypes.string,
 		autoComplete: PropTypes.string,
 		value: PropTypes.string,

@@ -44,7 +44,7 @@ Button.propTypes = {
 	primary: PropTypes.bool,
 	borderButton: PropTypes.bool,
 	disabled: PropTypes.bool,
-	children: PropTypes.node.isRequired,
+	children: PropTypes.node,
 	onClick: PropTypes.func,
 };
 

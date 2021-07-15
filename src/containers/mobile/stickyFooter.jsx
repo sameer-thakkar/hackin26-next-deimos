@@ -1,14 +1,34 @@
+/* Node Dependencies */
 import React from 'react';
 import { withRouter } from 'next/router';
 import Link from 'next/link';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { getWebPathString } from 'Utils/urlUtils';
-import { SEARCH_EVENT, SEARCH_LOCATION } from 'Constants/constants';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Components/Containers */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import Conditional from 'Components/common/conditional';
+
+/* Assets */
+import {
+	AccountSvg,
+	ExploreSvg,
+	CollectionsGridSvg,
+	SearchIconSvg,
+} from 'Assets/svg/footer';
+
+/* Constants */
 import { strings } from 'Constants/strings';
-import { getExperimentVariables } from 'Utils/experiments/experimentUtils';
-import { EXPERIMENTS } from 'Constants/experiments';
+import {
+	GLOBAL_CITY_CODE,
+	SEARCH_EVENT,
+	SEARCH_LOCATION,
+} from 'Constants/constants';
+
+/* Utilities */
+import { getWebPathString } from 'Utils/urlUtils';
 import {
 	getCitiesMap,
 	getCurrentCityCode,
@@ -17,17 +37,73 @@ import {
 } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import { hideMobileStickyFooter } from 'Utils/bookingFlowUtils';
-import Conditional from 'Components/common/conditional';
 import { getCityDisplayName } from 'Utils/cityUtils';
-import { setGTMExperimentData } from 'Thunks/gtm';
-import { AccountSvg, CollectionsSvg, ExploreSvg } from 'Assets/svg/footer';
-import { SmallSearchIconSvg } from 'Assets/svg/feedPage';
+
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+
+/* Styled Components */
+const StickyFooterWrapper = styled.div`
+	.icon {
+		font-size: 10px;
+	}
+	.footer-element-text {
+		margin-top: 0.4em;
+		font-size: 10px;
+		height: 1.6em;
+		.text {
+			color: ${colors.GREY['66']};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		}
+	}
+
+	.active-tab {
+		.text {
+			color: ${colors.GREY['22']};
+		}
+		&.feed-tab {
+			svg {
+				fill: ${colors.GREY['22']};
+			}
+			.compass {
+				stroke: ${colors.WHITE};
+				fill: ${colors.WHITE};
+			}
+		}
+		&.categories-tab {
+			svg {
+				path {
+					fill: ${colors.GREY['22']};
+					stroke: ${colors.GREY['22']};
+				}
+			}
+		}
+		&.account-tab {
+			svg {
+				fill: ${colors.GREY['22']};
+				path {
+					fill: ${colors.GREY['22']};
+					stroke: ${colors.GREY['22']};
+				}
+			}
+		}
+		&.search-tab {
+			svg {
+				path {
+					stroke: ${colors.GREY['22']};
+					stroke-width: 2;
+				}
+			}
+		}
+	}
+`;
 
 class StickyFooterElements extends React.Component {
 	static propTypes = {
-		location: PropTypes.object.isRequired,
-		host: PropTypes.string.isRequired,
-		currentPage: PropTypes.string.isRequired,
+		location: PropTypes.object,
+		host: PropTypes.string,
+		currentPage: PropTypes.string,
 		citiesMap: PropTypes.object,
 		currentCityCode: PropTypes.string,
 		setGTMData: PropTypes.func,
@@ -40,22 +116,6 @@ class StickyFooterElements extends React.Component {
 	};
 
 	componentDidMount() {
-		const { gtm } = this.props;
-		// If showSearchInStickyFooter already in store, pick it.
-		const { showSearchInStickyFooter } =
-			typeof gtm !== 'undefined' && gtm && gtm.showSearchInStickyFooter
-				? gtm.showSearchInStickyFooter
-				: getExperimentVariables(
-						EXPERIMENTS.MOBILE_NAVIGATION_EXPERIMENT,
-				  );
-		// Save optimize in state.
-		if (typeof window !== 'undefined' && window.google_optimize) {
-			this.props.setGTMData({
-				gtmLoaded: true,
-				showSearchInStickyFooter,
-			});
-		}
-		this.setState({ showSearchInStickyFooter });
 		this.updateActiveTab();
 		this.initialInnerHeight = window.innerHeight;
 		window.addEventListener('resize', this.toggleFooterVisiblity);
@@ -87,9 +147,9 @@ class StickyFooterElements extends React.Component {
 			]);
 		}
 		if (pageType === 'categories') {
-			return `${
-				paramLang ? `/${paramLang}` : ''
-			}/${pageType}/${getWebPathString(currentCityCode)}`;
+			return `${paramLang ? `/${paramLang}` : ''}/${pageType}/${
+				getWebPathString(currentCityCode) || ''
+			}`;
 		}
 		return `${paramLang ? `/${paramLang}/${pageType}` : `/${pageType}`}`;
 	};
@@ -108,7 +168,9 @@ class StickyFooterElements extends React.Component {
 			)}&lang=${paramLang ? paramLang : 'en'}`;
 		}
 		if (pageType === 'categories') {
-			return `${paramLang ? '/[lang]' : ''}/${pageType}/[city]`;
+			return `${paramLang ? '/[lang]' : ''}/${pageType}/${
+				currentCityCode ? '[city]' : ''
+			}`;
 		}
 		return `${paramLang ? `/[lang]/${pageType}` : `/${pageType}`}`;
 	};
@@ -162,7 +224,7 @@ class StickyFooterElements extends React.Component {
 				this.activateTab('search-tab');
 				break;
 			case pathname.includes('/categories'):
-				this.activateTab('collections-tab');
+				this.activateTab('categories-tab');
 				break;
 			case pathname.includes('/profile'):
 				this.activateTab('account-tab');
@@ -189,7 +251,7 @@ class StickyFooterElements extends React.Component {
 			<Conditional
 				if={!hideMobileStickyFooter({ currentPage, location, host })}
 			>
-				<div
+				<StickyFooterWrapper
 					className={`sticky-footer ${
 						this.state.hideFooter ? 'hidden' : ''
 					}`}
@@ -202,15 +264,34 @@ class StickyFooterElements extends React.Component {
 						)}
 					>
 						<a
-							className={'tile block feed-tab'}
+							className={'tile feed-tab'}
 							onClick={this.switchActiveTab}
 						>
 							<div className='icon'>
 								<ExploreSvg />
 							</div>
-							<div className='text'>
-								<LSpan>
+							<div className='footer-element-text'>
+								<LSpan className={'text'}>
 									{strings.STICKY_FOOTER.HEADING.EXPLORE}
+								</LSpan>
+							</div>
+						</a>
+					</Link>
+					<Link
+						prefetch={false}
+						as={this.getClickUrl('categories')}
+						href={this.getClickUrlHref('categories')}
+					>
+						<a
+							className={'tile categories-tab'}
+							onClick={this.switchActiveTab}
+						>
+							<div className='icon'>
+								<CollectionsGridSvg />
+							</div>
+							<div className='footer-element-text'>
+								<LSpan className={'text'}>
+									{strings.STICKY_FOOTER.HEADING.CATEGORIES}
 								</LSpan>
 							</div>
 						</a>
@@ -220,84 +301,51 @@ class StickyFooterElements extends React.Component {
 						href={this.getClickUrlHref('search')}
 					>
 						<a
-							className={'tile block search-tab'}
+							className={'tile search-tab'}
 							onClick={this.handleSearchTabClick}
 						>
 							<div className='icon'>
-								<SmallSearchIconSvg />
+								<SearchIconSvg />
 							</div>
-							<div className='text'>
-								<LSpan>
+							<div className='footer-element-text'>
+								<LSpan className={'text'}>
 									{strings.STICKY_FOOTER.HEADING.SEARCH}
 								</LSpan>
 							</div>
 						</a>
 					</Link>
-					<Conditional if={currentCityCode}>
-						<Link
-							prefetch={false}
-							as={this.getClickUrl('categories')}
-							href={this.getClickUrlHref('categories')}
-						>
-							<a
-								className={'tile block collections-tab'}
-								onClick={this.switchActiveTab}
-							>
-								<div className='icon'>
-									<CollectionsSvg />
-								</div>
-								<div className='text'>
-									<LSpan>
-										{
-											strings.STICKY_FOOTER.HEADING
-												.COLLECTIONS
-										}
-									</LSpan>
-								</div>
-							</a>
-						</Link>
-					</Conditional>
 					<Link
 						href={`${paramLang ? '/[lang]' : ''}/profile`}
 						as={`${paramLang ? `/${paramLang}` : ''}/profile`}
 					>
 						<a
-							className={'tile block account-tab'}
+							className={'tile account-tab'}
 							onClick={this.switchActiveTab}
 						>
 							<div className='icon'>
 								<AccountSvg />
 							</div>
-							<div className='text'>
-								<LSpan>
+							<div className='footer-element-text'>
+								<LSpan className={'text'}>
 									{strings.STICKY_FOOTER.HEADING.ACCOUNT}
 								</LSpan>
 							</div>
 						</a>
 					</Link>
-				</div>
+				</StickyFooterWrapper>
 			</Conditional>
 		);
 	}
 }
 
-const mapDispatchToProps = dispatch => ({
-	setGTMData(data) {
-		dispatch(setGTMExperimentData(data));
-	},
-});
-
 const mapStateToProps = (state, ownProps) => ({
 	host: getHost(state),
 	currentPage: getCurrentPage(state),
 	citiesMap: getCitiesMap(state),
-	gtm: state.get('gtm'),
 	currentCityCode: getCurrentCityCode(state),
 	paramLang: ownProps.router.query.lang,
 });
 
-const StickyFooter = withRouter(
-	connect(mapStateToProps, mapDispatchToProps)(StickyFooterElements),
-);
+const StickyFooter = withRouter(connect(mapStateToProps)(StickyFooterElements));
 
 export default StickyFooter;

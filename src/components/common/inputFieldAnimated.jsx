@@ -5,7 +5,7 @@ import { PREFIX_TOGGLE_CLASS } from 'Constants/constants';
 
 class InputFieldAnimated extends React.Component {
 	static propTypes = {
-		className: PropTypes.string.isRequired,
+		className: PropTypes.string,
 		label: PropTypes.string,
 		type: PropTypes.string,
 		autoComplete: PropTypes.string,

@@ -9,9 +9,9 @@ import embedScript from './embedScript';
 
 class GoogleMerchantSurvey extends React.PureComponent {
 	static propTypes = {
-		booking: PropTypes.object.isRequired,
-		product: PropTypes.object.isRequired,
-		pricing: PropTypes.object.isRequired,
+		booking: PropTypes.object,
+		product: PropTypes.object,
+		pricing: PropTypes.object,
 	};
 
 	constructor(props) {

@@ -545,9 +545,9 @@ class CitiesPage extends Component {
 }
 
 CitiesPage.propTypes = {
-	citiesMap: PropTypes.object.isRequired,
-	cityCodes: PropTypes.object.isRequired,
-	user: PropTypes.object.isRequired,
+	citiesMap: PropTypes.object,
+	cityCodes: PropTypes.object,
+	user: PropTypes.object,
 	currentCityCode: PropTypes.string,
 	params: PropTypes.object,
 };

@@ -39,7 +39,6 @@ import {
 	PAGE_TYPE,
 	QUERY_PARAM,
 	SAFETY_BANNERS_TYPE,
-	TYPE_LABELS,
 } from 'Constants/constants';
 import Sticky from 'Components/common/sticky';
 import { updateUserAttributes } from 'Actions/user';
@@ -72,6 +71,7 @@ import {
 import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
 import { smoothScroll } from 'Utils/scrollUtils';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const VariantListHeading = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -164,11 +164,11 @@ class ProductPageElements extends ProductPageBase {
 		const primaryCollectionName = getPrimaryCollectionName(product);
 		const primaryCollectionId = getPrimaryCollectionId(product);
 		sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_CATEGORY_NAME,
+			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_COLLECTION_NAME,
 			value: primaryCollectionName,
 		});
 		sendVariableToDataLayer({
-			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_CATEGORY_ID,
+			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_COLLECTION_ID,
 			value: primaryCollectionId,
 		});
 		trackPageView({

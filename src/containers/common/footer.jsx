@@ -276,16 +276,16 @@ const FooterElements = props => {
 };
 
 FooterElements.propTypes = {
-	city: PropTypes.object.isRequired,
-	host: PropTypes.string.isRequired,
-	currentPage: PropTypes.string.isRequired,
+	city: PropTypes.object,
+	host: PropTypes.string,
+	currentPage: PropTypes.string,
 	landingUrl: PropTypes.string,
 	currentCityCode: PropTypes.string,
-	cityCodes: PropTypes.instanceOf(List).isRequired,
+	cityCodes: PropTypes.instanceOf(List),
 	languageCode: PropTypes.string,
-	logo: PropTypes.object.isRequired,
-	showFooter: PropTypes.bool.isRequired,
-	showCitiesList: PropTypes.bool.isRequired,
+	logo: PropTypes.object,
+	showFooter: PropTypes.bool,
+	showCitiesList: PropTypes.bool,
 };
 
 const mapStateToProps = state => ({

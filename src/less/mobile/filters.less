@@ -35,12 +35,6 @@
 	}
 }
 
-.sort-filter-head {
-	font-family: 'Graphik', 'Arial', 'San Fransisco', sans-serif;
-	font-size: 2em !important;
-	font-weight: 600;
-}
-
 .filters-container {
 	height: 100%;
 	position: relative;
@@ -50,7 +44,7 @@
 		height: 100%;
 		overflow-y: auto;
 		-webkit-overflow-scrolling: touch;
-		padding: 2em 2em 0;
+		padding: 1.6em;
 
 		.filters-header {
 			text-align: right;
@@ -65,23 +59,46 @@
 }
 
 .filter-apply-wrapper {
-	position: absolute;
-	left: 5px;
-	right: 5px;
-	bottom: 5px;
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 66px;
+	border-top: 1px solid @gray-e2;
+	display: flex;
+	padding: 1.2em 1.6em;
+	background: @white;
+	z-index: 9999999999999;
 
 	.filter-apply {
-		-webkit-backdrop-filter: blur(15px);
-		backdrop-filter: blur(15px);
-		background-image: linear-gradient(111deg, #ff2b74, #ec1943);
-		background-color: #ec1943;
-		border-radius: 3px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		background-color: @pink;
+		border-radius: 4px;
+		height: 4.8em;
+		width: calc(50vw - 2.4em);
+		&.with-filters{
+			width: calc(50vw - 2.4em);
+		}
+		.text {
+			color: @white;
+		}
+	}
+
+	.filter-reset {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		border: 1px solid @gray-e2;
+		border-radius: 4px;
 		text-align: center;
-		color: white;
-		text-transform: uppercase;
-		height: 5em;
-		line-height: 5.3em;
-		transition: all 0.3s ease-in-out;
+		height: 4.8em;
+		width: calc(50vw - 2.4em);
+		margin-right: 16px;
+		.text {
+			color: @gray-44;
+		}
+
 	}
 }
 
@@ -93,131 +110,63 @@
 }
 
 .filter-section-content {
-	padding-bottom: 3em;
-	border-bottom: 1px solid #e7e7e7;
-	margin-bottom: 2em;
+	padding-bottom: 3.2em;
+	border-bottom: 1px solid #e2e2e2;
+	margin-bottom: 2.2em;
 }
 
 .sort-orders {
-	padding: 0 1em;
-
+	margin-top: 2.4em;
 	.sort-orders-item {
-		margin-top: 2.5em;
-
-		svg {
-			width: 1.8em;
-			height: 1.8em;
-			display: inline-block;
-			margin-right: 1.5em;
-			fill: @charcoal;
-
-			&.star-svg {
-				fill: none;
-				stroke: @charcoal;
-				stroke-width: 20px;
-			}
-
-			&.flipped-svg {
-				transform: rotate3d(0.5, 0, 0, 180deg);
-			}
-		}
-
-		span {
-			font-size: 1.6em;
-			line-height: 1.25em;
-			vertical-align: top;
-			display: inline-block;
-		}
-
+		margin-top: 1.2em;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
 		.sort-radio {
 			float: right;
-			width: 1.6em;
-			height: 1.6em;
-			border: solid 1px @charcoal;
+			width: 1.8em;
+			height: 1.8em;
+			border: solid 1px @gray-c4;
 			border-radius: 50%;
+			position: relative;
 		}
 
 		&.highlighted {
-			color: @pink;
-			font-weight: 500;
-
-			svg {
-				fill: red;
-
-				&.star-svg {
-					fill: none;
-					stroke: @pink;
+			.sort-radio {
+				border: solid 1px @pink;
+				&:after{
+					content: "";
+					position: absolute;
+					top: 50%;
+					left: 50%;
+					width: .675em;
+					height: .675em;
+					background-color: @pink;
+					border-radius: 50%;
+					transform: translate(-50%, -50%);
 				}
 			}
 
-			.sort-radio {
-				border: 4px solid @pink;
-			}
 		}
 	}
 }
 
 .price-filter {
-	margin-top: 2.5em;
+	margin-top: 4.1em;
+	.input-range {
+		margin: 1.6em;
+		width: auto;
 
-	.input-range__track--background {
-		padding: 1rem 0;
-		background: linear-gradient(
-			to bottom,
-			white 50%,
-			#e7e7e7 50%,
-			#e7e7e7 65%,
-			white 65%,
-			white 100%
-		);
-		margin-top: -0.5rem;
-	}
-
-	.input-range__slider {
-		background: @pink;
-		margin-top: -1.15rem;
-		height: 2rem;
-		width: 2rem;
-	}
-
-	.price-filter-input {
-		margin-top: 3em;
-
-		.editable-price {
-			font-size: 0;
-			padding: 0.4rem 0.8rem;
-
-			.editable-price-currency,
-			.editable-price-input {
-				font-size: 1.4rem;
-			}
-		}
-	}
-
-	.price-range-picker {
-		display: none;
-	}
-}
-
-.date-filter {
-	margin-top: 2.5em;
-
-	.month-view {
-		width: 100%;
-
-		.week-day,
-		.month-view-day {
-			margin-left: ~'calc(50% * (1/7) - 17px)';
-			margin-right: ~'calc(50% * (1/7) - 17px)';
+		.input-range__label {
+			display: none;
 		}
 	}
 }
 
 .time-filter {
-	margin-top: 0.5em;
+	margin-top: 2.4em;
 
 	.time-range {
-		padding: 2em 1em 0;
 
 		.time-range-checkbox {
 			order: 2;
@@ -255,3 +204,125 @@
 		}
 	}
 }
+
+@date-width: calc( 14.2857142857vw - 0.4571428571em - 0.8em );
+
+.month-view {
+	overflow: auto;
+	cursor: pointer;
+	width: calc(100vw - 3.2em);
+
+	.week-container{
+		display: flex;
+		width: calc(100vw - 3.2em);
+		background: @gray-f8;
+		border-radius: 0.4em;
+	}
+
+	.week-day,
+	.month-view-day {
+		display: inline-block;
+		text-align: center;
+		width: @date-width;
+		margin: 0 0.4em;
+		height: 3.2em;
+		vertical-align: middle;
+		line-height: @date-width;
+		text-transform: capitalize;
+		position: relative;
+	}
+	.today-date{
+		width: 0.4em;
+		height: 0.4em;
+		border-radius: 50%;
+		background: @pink;
+		position: absolute;
+		top: 2.75em;
+		left: calc(7.142855vw - 0.82857em);
+	}
+
+	.month-view-day {
+		cursor: pointer;
+		margin-top: 1.2em;
+
+		&.prev,
+		&.next {
+			visibility: hidden;
+		}
+
+		&.highlighted {
+			border-radius: 0.6em;
+			background: @lightest-pink;
+			span.day-text {
+				color: @pink;
+			}
+		}
+		&:hover{
+			border-radius: 0.6em;
+			background: @lightest-pink;
+		}
+	}
+
+	.week-text{
+		font-size: 1.4em;
+		color: @gray-88;
+		line-height: 1.1428571429em;
+	}
+	.day-text{
+		font-size: 1.5em;
+		color: @gray-66;
+		line-height: 1.3333333333em;
+	}
+}
+.date-filter-section.collapsible-section {
+	.collapsible-section-content {
+		max-height: 43em;
+	}
+
+	&.collapsed {
+		.collapsible-section-content {
+			max-height: 0;
+		}
+	}
+}
+
+.date-filter {
+	margin-top: 2.4em;
+	.date-filter-month-bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 1.8em;
+
+		.date-filter-prev-month,
+		.date-filter-next-month {
+			cursor: pointer;
+
+			svg {
+				width: 2.4em;
+				height: 2.4em;
+				padding: 0.6em;
+				fill: @gray-44;
+			}
+
+			&.disabled {
+				cursor: auto;
+				pointer-events: none;
+				svg {
+					fill: @gray-light;
+				}
+			}
+		}
+		.month-name-span{
+			font-size: 1.4em;
+			line-height: 1.4285714286em;
+			color: @gray-44;
+		}
+	}
+}
+
+.halyard-content{
+	font-family: 'halyard-text';
+	font-weight: 400;
+}
+

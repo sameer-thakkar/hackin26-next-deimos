@@ -16,7 +16,7 @@ import LSpan from '../common/localizedTags/localizedSpan';
 
 export default class TourSlotsComponent extends React.Component {
 	static propTypes = {
-		tour: PropTypes.object.isRequired,
+		tour: PropTypes.object,
 		filteredTime: PropTypes.string,
 		timeSlots: PropTypes.object.isRequired,
 		showTour: PropTypes.bool.isRequired,
@@ -26,7 +26,7 @@ export default class TourSlotsComponent extends React.Component {
 		shouldScrollIntoView: PropTypes.bool,
 		onMouseEnter: PropTypes.func,
 		onMouseLeave: PropTypes.func,
-		showScheduleInfo: PropTypes.bool.isRequired,
+		showScheduleInfo: PropTypes.bool,
 	};
 
 	getTimeSlotList = (timeSlots, filteredTime, showTour) => {

@@ -1,9 +1,19 @@
+/* Node Dependencies */
 import React from 'react';
 import { connect } from 'react-redux';
+import styled from 'styled-components';
+import PropTypes from 'prop-types';
+
+/* Utilities */
 import { getApiString, getBaseUrl } from 'Utils/urlUtils';
 import { getCitiesMap, getProduct } from 'Utils/stateUtils';
+
+/* Components */
 import BreadCrumb from 'Components/common/breadCrumb';
-import PropTypes from 'prop-types';
+
+const BreadCrumbWrapper = styled.div`
+	padding: 0 2.4em 2.4em 2.4em;
+`;
 
 const BreadCrumbs = ({ params, product, citiesMap }) => {
 	if (!product) return null;
@@ -17,24 +27,43 @@ const BreadCrumbs = ({ params, product, citiesMap }) => {
 	const cityFeedLink = citiesMap.getIn([cityCode, 'urlSlugs', apiLang]);
 	const linkUrl = category =>
 		`${getBaseUrl()}${category.getIn(['urlSlugs', apiLang])}`;
-	const linkTexts = [displayName].concat(
-		collectionsFromRoot.map(category => category.get('displayName')).toJS(),
-	);
-	const linkUrls = [cityFeedLink].concat(
-		collectionsFromRoot.map(category => linkUrl(category)).toJS(),
-	);
+	let linkTexts;
+	let linkUrls;
+	if (collectionsFromRoot.size > 0) {
+		linkTexts = [displayName].concat(
+			collectionsFromRoot
+				.map(collection => collection.get('displayName'))
+				.toJS(),
+		);
+		linkUrls = [cityFeedLink].concat(
+			collectionsFromRoot.map(collection => linkUrl(collection)).toJS(),
+		);
+	} else {
+		const { primaryCategory, primarySubCategory } = product;
+
+		linkTexts = [displayName]
+			.concat(primaryCategory.get('displayName'))
+			.concat(primarySubCategory.get('displayName'));
+		linkUrls = [cityFeedLink]
+			.concat(linkUrl(primaryCategory))
+			.concat(linkUrl(primarySubCategory));
+	}
 	return (
-		<div>
-			<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
-		</div>
+		<BreadCrumbWrapper className={'bread-crumb-container'}>
+			<BreadCrumb
+				linkTexts={linkTexts}
+				linkUrls={linkUrls}
+				lastUrlClickable
+			/>
+		</BreadCrumbWrapper>
 	);
 };
 
 BreadCrumbs.propTypes = {
-	product: PropTypes.object.isRequired,
+	product: PropTypes.object,
 	currentPage: PropTypes.string,
-	params: PropTypes.object.isRequired,
-	citiesMap: PropTypes.object.isRequired,
+	params: PropTypes.object,
+	citiesMap: PropTypes.object,
 };
 
 const mapStateToProps = (state, ownProps) => ({
