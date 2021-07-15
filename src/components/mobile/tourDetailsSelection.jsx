@@ -24,6 +24,7 @@ import {
 import {
 	BOOKING_FLOW_STAGE,
 	COMBO_SUBSTEP,
+	FIELD_LEVEL,
 	FIELD_NAME,
 	FLEXIBLE_START_TIME,
 	NOTIFY_TOAST_TYPES,
@@ -37,6 +38,7 @@ import {
 	getUserFieldErrorMessage,
 	getInvalidCustomFields,
 	validateTourPaxSelections,
+	getCustomerCount,
 } from 'Utils/validationUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -134,8 +136,15 @@ const TourDetailsSelection = ({
 	);
 	const tour = tourMap?.getIn([String(tourId), 0]);
 	const { name, userFields } = tour;
+	const customerCount = getCustomerCount({
+		selectionMap: selectionState?.get('tourSelectionMap'),
+		groupSize: selectionState?.get('tourGroupSize'),
+	});
 	const hasCustomTourFields = userFields.some(
-		userField => userField?.get('name') === FIELD_NAME.CUSTOM,
+		userField =>
+			userField?.get('name') === FIELD_NAME.CUSTOM ||
+			(userField.get('level') === FIELD_LEVEL.ALL_CUSTOMER &&
+				customerCount > 1),
 	);
 
 	React.useEffect(() => {

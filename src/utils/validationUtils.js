@@ -43,8 +43,8 @@ export const isValidJP = id => {
 };
 
 export const getCustomerCount = ({ selectionMap, groupSize }) =>
-	selectionMap && selectionMap.size !== 0
-		? selectionMap.valueSeq().reduce((people, total) => total + people)
+	selectionMap?.size
+		? selectionMap?.valueSeq().reduce((people, total) => total + people)
 		: groupSize;
 
 export const getTotalPassengersFromBooking = booking => {

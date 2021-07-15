@@ -19,8 +19,9 @@ import {
 	getBookingFlowRoutes,
 } from 'Utils/bookingFlowUtils';
 import {
-	getUserFieldErrorMessage,
+	getCustomerCount,
 	getInvalidCustomFields,
+	getUserFieldErrorMessage,
 	validateTourPaxSelections,
 } from 'Utils/validationUtils';
 import { Chevron } from 'Assets/commonSvgs';
@@ -32,6 +33,7 @@ import {
 } from 'Utils/urlUtils';
 import {
 	BOOKING_FLOW_STAGE,
+	FIELD_LEVEL,
 	FIELD_NAME,
 	FLEXIBLE_START_TIME,
 	NOTIFY_TOAST_TYPES,
@@ -74,6 +76,7 @@ const TabLeftSection = styled.div`
 `;
 
 const TabRightSection = styled.div`
+	flex-shrink: 0;
 	display: flex;
 	align-items: center;
 	justify-content: flex-start;
@@ -96,6 +99,7 @@ const EditSection = styled.div`
 `;
 
 const StepNumber = styled.div`
+	flex-shrink: 0;
 	border-radius: 50%;
 	border: 1px solid ${colors.GREY['88']};
 	margin-right: 0.8rem;
@@ -175,8 +179,15 @@ const TourDetailsSelection = ({
 		inventoryMapByTourDate,
 		tourId,
 	);
+	const customerCount = getCustomerCount({
+		selectionMap: selectionState?.get('tourSelectionMap'),
+		groupSize: selectionState?.get('tourGroupSize'),
+	});
 	const hasCustomTourFields = userFields.some(
-		userField => userField?.get('name') === FIELD_NAME.CUSTOM,
+		userField =>
+			userField?.get('name') === FIELD_NAME.CUSTOM ||
+			(userField.get('level') === FIELD_LEVEL.ALL_CUSTOMER &&
+				customerCount > 1),
 	);
 	const tourLength = tourMap?.keySeq().toArray().length;
 	const isActiveTab = currentStep === index + 1;
