@@ -311,7 +311,11 @@ class ProductCardComponentElements extends React.Component {
 		const hasFreeCancellation = cancellationPolicy
 			? cancellationPolicy.get('cancellable')
 			: false;
-		const { displayName: primaryCollectionDisplayName } = primaryCollection;
+		let primaryCollectionDisplayName;
+		if (primaryCollection) {
+			const { displayName } = primaryCollection;
+			primaryCollectionDisplayName = displayName;
+		}
 		let productUrl =
 			productURL ||
 			getProductCardClickUrl({
