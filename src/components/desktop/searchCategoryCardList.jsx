@@ -44,7 +44,7 @@ const SearchCategoryCardList = ({ categories, categoryClickTarget, lang }) => {
 		},
 	};
 	return (
-		<div className='horizontal-scroll-wrapper categories-card-scroll-wrapper'>
+		<div className='horizontal-scroll-wrapper collection-wrapper-search'>
 			<HorizontalScroll {...settings}>{categoryCards}</HorizontalScroll>
 		</div>
 	);
