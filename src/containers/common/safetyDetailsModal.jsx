@@ -8,6 +8,7 @@ import Modal from 'Components/common/modal';
 import Conditional from 'Components/common/conditional';
 import SafeFlag from 'Components/common/safeFlag';
 import SafetyMediaCarousel from 'Containers/common/safetyMediaCarousel';
+import { getFontDetailsByLabel } from '@headout/aer';
 /* Constants */
 import { strings } from 'Constants/strings';
 import {
@@ -22,6 +23,7 @@ import {
 	getProduct,
 	getSafetyDetailsModalStatus,
 	getSafetyDetailsModalType,
+	isCurrentCountryFrance,
 } from 'Utils/stateUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -31,6 +33,7 @@ import { closeSafetyDetailsModal } from 'Actions/safetyDetails';
 /* Fonts/Colors */
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 
 import { LightCancelIconSvg } from 'Assets/svg/feedPage';
 import { withReducers } from 'Store/injectReducers';
@@ -196,6 +199,16 @@ const SafetyImage = styled.img`
 	}
 `;
 
+const AttentionStrip = styled.div`
+	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
+	padding: 1.2rem 1.6rem;
+	border-radius: 0.4rem;
+	background-color: ${colors.GENTLE_WARN_BG};
+	color: ${colors.GENTLE_WARN_FG};
+	margin-top: -0.8rem;
+	margin-bottom: 3.2rem;
+`;
+
 class SafetyDetailsModal extends Component {
 	onOutsideClick = () => {
 		this.props.closeSafetyDetailsModal();
@@ -225,7 +238,12 @@ class SafetyDetailsModal extends Component {
 		);
 
 	render() {
-		const { modalStatus, product, bannerType } = this.props;
+		const {
+			modalStatus,
+			product,
+			bannerType,
+			showFranceSafety,
+		} = this.props;
 		const isMobile = !PlatformUtils.isDesktop();
 		const isExperiencePageBanner =
 			bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE;
@@ -263,6 +281,11 @@ class SafetyDetailsModal extends Component {
 											.HEADING_PRODUCT
 									: strings.SAFE_EXPERIENCE.MODAL.HEADING}
 							</Heading>
+							<Conditional if={showFranceSafety}>
+								<AttentionStrip>
+									{strings.SAFE_EXPERIENCE.EU_DESCRIPTION}
+								</AttentionStrip>
+							</Conditional>
 							<SubHeading
 								className='info-sub-heading'
 								isMobile={isMobile}
@@ -331,6 +354,7 @@ const mapStateToProps = (state, ownProps) => ({
 			getItineraryProductId(state, ownProps.router.query.piid),
 	),
 	bannerType: getSafetyDetailsModalType(state),
+	showFranceSafety: isCurrentCountryFrance(state),
 });
 
 const mapDispatchToProps = {

@@ -1554,6 +1554,10 @@ export const ES = {
 		HEADING: 'Estándares de Seguridad',
 		SHORT_HEADING: 'Los mejores estándares de seguridad en vigor',
 		MOBILE_HEADING: 'Experiencias Seguras en Headout',
+		EU_HEADING: 'Se requiere el certificado COVID de la UE',
+		EU_PREFIX: 'Atención: ',
+		EU_DESCRIPTION:
+			'A partir del 21 de julio, todos los visitantes mayores de 11 años deben presentar un certificado COVID de la UE',
 		GENERAL_DESCRIPTION: {
 			START: 'Headout ha lanzado la campaña',
 			MID: 'Experiencias Seguras',

@@ -54,6 +54,8 @@ const colors = {
 	},
 	LIGHT_BLUE: '#d6f8ff',
 	DARK_BLUE: '#1A4D57',
+	GENTLE_WARN_FG: '#922727',
+	GENTLE_WARN_BG: '#FFD8D8',
 	GREEN_3: '#088943',
 	SOOTHING_GREEN: '#DBFDDB',
 	JOY_MUSTARD: '#ffbc00',

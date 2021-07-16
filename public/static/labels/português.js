@@ -1515,6 +1515,10 @@ export const PT = {
 		HEADING: 'Melhores medidas de segurança',
 		SHORT_HEADING: 'As melhores medidas de segurança em vigor',
 		MOBILE_HEADING: 'Experiências seguras da Headout',
+		EU_HEADING: 'Certificado Covid da UE necessário',
+		EU_PREFIX: 'Atenção: ',
+		EU_DESCRIPTION:
+			'A partir de 21 de julho, todos os visitantes acima de 11 anos devem apresentar um Certificado COVID da UE.',
 		GENERAL_DESCRIPTION: {
 			START: 'Headout apresenta ',
 			MID: 'Experiências Seguras',

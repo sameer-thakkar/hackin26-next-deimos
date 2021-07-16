@@ -26,7 +26,7 @@ const StyledSafeBanner = styled.div`
 		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE
 			? '1em'
 			: '2.8em'};
-	justify-content: left;
+	justify-content: stretch;
 	padding: ${({ bannerType }) =>
 		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
 			? '1.6em 2.4em'
@@ -155,12 +155,14 @@ const KnowMore = styled.div`
 	align-items: center;
 	grid-column-gap: 0.5em;
 	height: max-content;
+	justify-self: end;
 	svg {
 		height: 0.833em;
 		width: 0.41em;
 	}
 	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		justify-content: left;
+		justify-self: left;
 		margin-top: 0.4em;
 		font-size: 1.2em;
 		grid-column-gap: 0.8em;
@@ -214,7 +216,8 @@ const SafeBanner = ({
 			</Heading>
 			<Conditional if={description}>
 				<Description bannerType={type} isMobile={isMobile}>
-					{type === SAFETY_BANNERS_TYPE.CITY_PAGE ? (
+					{type === SAFETY_BANNERS_TYPE.CITY_PAGE &&
+					typeof description !== 'string' ? (
 						getDescriptionText(description)
 					) : (
 						<DescriptionText isMobile={isMobile}>

@@ -1484,6 +1484,10 @@ export const DE = {
 		HEADING: 'Beste Sicherheitsstandards',
 		SHORT_HEADING: 'Beste Sicherheitsstandards vor Ort',
 		MOBILE_HEADING: 'Sichere Erlebnisse von Headout',
+		EU_HEADING: 'COVID-Zertifikat der EU erforderlich',
+		EU_PREFIX: 'Hinweis: ',
+		EU_DESCRIPTION:
+			'Ab dem 21. Juli müssen alle Besucher ab 11 Jahren ein COVID-Zertifikat der EU vorlegen.',
 		GENERAL_DESCRIPTION: {
 			START: 'Headout hat ',
 			MID: 'Sichere Erlebnisse',

@@ -32,6 +32,7 @@ import {
 	getHost,
 	getCategoryIdsByCityCode,
 	isDigitalExperienceCity,
+	isCurrentCountryFrance,
 	getNearByCityCodes,
 } from 'Utils/stateUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -179,6 +180,8 @@ class CitiesPageElements extends React.Component {
 			recommendedProductIds,
 			helmetFunctions,
 			isDigitalExperienceCity,
+			cityCodes,
+			showFranceSafety,
 			nearByCityCodes,
 		} = this.props;
 		if (!citiesMap) return null;
@@ -201,9 +204,16 @@ class CitiesPageElements extends React.Component {
 						<SafeBanner
 							isMobile
 							type={SAFETY_BANNERS_TYPE.CITY_PAGE}
-							heading={strings.SAFE_EXPERIENCE.HEADING}
+							heading={
+								showFranceSafety
+									? strings.SAFE_EXPERIENCE.EU_HEADING
+									: strings.SAFE_EXPERIENCE.HEADING
+							}
 							description={
-								strings.SAFE_EXPERIENCE.GENERAL_DESCRIPTION
+								showFranceSafety
+									? strings.SAFE_EXPERIENCE.EU_DESCRIPTION
+									: strings.SAFE_EXPERIENCE
+											.GENERAL_DESCRIPTION
 							}
 						/>
 					</div>
@@ -314,6 +324,7 @@ const mapStateToProps = (state, ownProps) => {
 		host: getHost(state),
 		isDigitalExperienceCity: isDigitalExperienceCity(state),
 		cityCodes: getDiscoverableCityCodes(state),
+		showFranceSafety: isCurrentCountryFrance(state),
 		nearByCityCodes: getNearByCityCodes(state),
 	};
 };

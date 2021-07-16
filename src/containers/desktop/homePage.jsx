@@ -83,6 +83,7 @@ class HomePage extends React.Component {
 			setFetchNearbyCities,
 			handleSearchBarDropdown,
 			searchBarDropdownStatus,
+			showFranceSafety,
 		} = this.props;
 		const { query } = location;
 		if (inTransition) {
@@ -109,9 +110,15 @@ class HomePage extends React.Component {
 				<div className='core-column-container'>
 					<SafeBanner
 						type={SAFETY_BANNERS_TYPE.CITY_PAGE}
-						heading={strings.SAFE_EXPERIENCE.HEADING}
+						heading={
+							showFranceSafety
+								? strings.SAFE_EXPERIENCE.EU_HEADING
+								: strings.SAFE_EXPERIENCE.HEADING
+						}
 						description={
-							strings.SAFE_EXPERIENCE.GENERAL_DESCRIPTION
+							showFranceSafety
+								? strings.SAFE_EXPERIENCE.EU_DESCRIPTION
+								: strings.SAFE_EXPERIENCE.GENERAL_DESCRIPTION
 						}
 					/>
 				</div>

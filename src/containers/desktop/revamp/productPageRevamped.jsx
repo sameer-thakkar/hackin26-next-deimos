@@ -348,6 +348,7 @@ class ProductPageElements extends ProductPageBase {
 			citiesMap,
 			selectVariantId,
 			variantId,
+			showFranceSafety,
 		} = this.props;
 		if (!product || !currentCity) {
 			return <PageLoader />;
@@ -453,11 +454,18 @@ class ProductPageElements extends ProductPageBase {
 											SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
 										}
 										heading={
-											strings.SAFE_EXPERIENCE.HEADING
+											showFranceSafety
+												? strings.SAFE_EXPERIENCE
+														.EU_HEADING
+												: strings.SAFE_EXPERIENCE
+														.HEADING
 										}
 										description={
-											strings.SAFE_EXPERIENCE
-												.EXPERIENCE_DESCRIPTION
+											showFranceSafety
+												? strings.SAFE_EXPERIENCE
+														.EU_DESCRIPTION
+												: strings.SAFE_EXPERIENCE
+														.EXPERIENCE_DESCRIPTION
 										}
 									/>
 								</MarginTopWrapper>

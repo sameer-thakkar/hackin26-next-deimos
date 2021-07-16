@@ -595,6 +595,7 @@ class ProductPageElements extends ProductPageBase {
 			amp,
 			selectVariantId,
 			variantId,
+			showFranceSafety,
 		} = this.props;
 		const {
 			overlayVisible,
@@ -638,7 +639,6 @@ class ProductPageElements extends ProductPageBase {
 			ratingsSplit,
 		} = reviewsDetails;
 		const disableTranslate = this.shouldDisableTranslate();
-
 		return (
 			<ProductPageWrapper key='content-page'>
 				<HelmetUtilities {...helmetFunctions} />
@@ -675,9 +675,16 @@ class ProductPageElements extends ProductPageBase {
 						<SafeBanner
 							isMobile
 							type={SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE}
-							heading={strings.SAFE_EXPERIENCE.HEADING}
+							heading={
+								showFranceSafety
+									? strings.SAFE_EXPERIENCE.EU_HEADING
+									: strings.SAFE_EXPERIENCE.HEADING
+							}
 							description={
-								strings.SAFE_EXPERIENCE.EXPERIENCE_DESCRIPTION
+								showFranceSafety
+									? strings.SAFE_EXPERIENCE.EU_DESCRIPTION
+									: strings.SAFE_EXPERIENCE
+											.EXPERIENCE_DESCRIPTION
 							}
 						/>
 					</Conditional>

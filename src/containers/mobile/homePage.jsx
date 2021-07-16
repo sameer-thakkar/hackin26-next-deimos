@@ -122,6 +122,7 @@ class HomePage extends React.Component {
 			citiesMap,
 			helmetFunctions,
 			headoutPicksProductIds,
+			showFranceSafety,
 		} = this.props;
 		if (!citiesMap) return <PageLoader />;
 		return (
@@ -156,9 +157,15 @@ class HomePage extends React.Component {
 					<SafeBanner
 						isMobile
 						type={SAFETY_BANNERS_TYPE.CITY_PAGE}
-						heading={strings.SAFE_EXPERIENCE.HEADING}
+						heading={
+							showFranceSafety
+								? strings.SAFE_EXPERIENCE.EU_HEADING
+								: strings.SAFE_EXPERIENCE.HEADING
+						}
 						description={
-							strings.SAFE_EXPERIENCE.GENERAL_DESCRIPTION
+							showFranceSafety
+								? strings.SAFE_EXPERIENCE.EU_DESCRIPTION
+								: strings.SAFE_EXPERIENCE.GENERAL_DESCRIPTION
 						}
 					/>
 				</div>

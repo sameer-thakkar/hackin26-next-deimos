@@ -382,6 +382,7 @@ class ConfirmationPage extends React.Component {
 			productTags,
 			logoConfig,
 			originalTimezone,
+			showFranceSafety,
 		} = this.props;
 		const {
 			faq,
@@ -532,8 +533,11 @@ class ConfirmationPage extends React.Component {
 									type={SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE}
 									heading={strings.SAFE_EXPERIENCE.HEADING}
 									description={
-										strings.SAFE_EXPERIENCE
-											.EXPERIENCE_DESCRIPTION
+										showFranceSafety
+											? strings.SAFE_EXPERIENCE
+													.EU_DESCRIPTION
+											: strings.SAFE_EXPERIENCE
+													.EXPERIENCE_DESCRIPTION
 									}
 								/>
 							</div>

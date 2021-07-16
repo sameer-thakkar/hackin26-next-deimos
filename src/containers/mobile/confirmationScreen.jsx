@@ -742,6 +742,7 @@ class ConfirmationPage extends React.Component {
 			cookies,
 			host,
 			productTags,
+			showFranceSafety,
 		} = this.props;
 		const {
 			faq,
@@ -854,9 +855,16 @@ class ConfirmationPage extends React.Component {
 						<SafeBanner
 							isMobile
 							type={SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE}
-							heading={strings.SAFE_EXPERIENCE.HEADING}
+							heading={
+								showFranceSafety
+									? strings.SAFE_EXPERIENCE.EU_HEADING
+									: strings.SAFE_EXPERIENCE.HEADING
+							}
 							description={
-								strings.SAFE_EXPERIENCE.EXPERIENCE_DESCRIPTION
+								showFranceSafety
+									? strings.SAFE_EXPERIENCE.EU_DESCRIPTION
+									: strings.SAFE_EXPERIENCE
+											.EXPERIENCE_DESCRIPTION
 							}
 						/>
 					</div>

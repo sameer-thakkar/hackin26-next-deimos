@@ -1514,6 +1514,10 @@ export const NL = {
 		HEADING: 'Beste Veiligheidsnormen',
 		SHORT_HEADING: 'De beste veiligheidsnormen',
 		MOBILE_HEADING: 'Veilige Ervaringen met Headout',
+		EU_HEADING: 'EU Covid-certificaat vereist',
+		EU_PREFIX: 'Opmerking: ',
+		EU_DESCRIPTION:
+			'Vanaf 21 juli moeten alle bezoekers ouder dan 11 jaar een EU COVID-certificaat kunnen tonen.',
 		GENERAL_DESCRIPTION: {
 			START: 'Headout presenteert ',
 			MID: 'Veilige Ervaringen',

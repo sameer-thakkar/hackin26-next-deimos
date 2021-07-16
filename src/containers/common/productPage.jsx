@@ -21,6 +21,7 @@ import {
 	getSandboxID,
 	getSelectedVariantId,
 	getUser,
+	isCurrentCountryFrance,
 } from 'Utils/stateUtils';
 import { getReviewsFromStore } from 'Utils/reviewUtils';
 import { formatPrice } from 'Utils/gen';
@@ -150,6 +151,7 @@ const mapStateToProps = (state, ownProps) => {
 		cookies: fromJS(ownProps.cookies),
 		booking: getBooking(state, String(id)),
 		variantId: getSelectedVariantId(state, String(id)),
+		showFranceSafety: isCurrentCountryFrance(state),
 	};
 };
 

@@ -1406,6 +1406,10 @@ export const FR = {
 		HEADING: 'Les normes de sécurité et sanitaires',
 		SHORT_HEADING: 'Les normes de sécurité et sanitaires en vigueur',
 		MOBILE_HEADING: 'Expériences classées sans risque par Headout',
+		EU_HEADING: 'Certificat Covid numérique UE requis',
+		EU_PREFIX: 'Attention : ',
+		EU_DESCRIPTION:
+			'À partir du 21 juillet, tous les visiteurs de plus de 11 ans doivent présenter un certificat Covid numérique UE.',
 		GENERAL_DESCRIPTION: {
 			START: 'Headout a dressé une liste',
 			MID: " d'expériences sans risque",

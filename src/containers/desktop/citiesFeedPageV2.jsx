@@ -30,6 +30,7 @@ import {
 	getHost,
 	getNearByCityCodes,
 	isDigitalExperienceCity,
+	isCurrentCountryFrance,
 } from 'Utils/stateUtils';
 import {
 	getExitIntentConfiguration,
@@ -159,6 +160,7 @@ class CitiesPageElements extends React.Component {
 			setFetchNearbyCities,
 			handleSearchBarDropdown,
 			searchBarDropdownStatus,
+			showFranceSafety,
 			nearByCityCodes,
 		} = this.props;
 		return (
@@ -184,9 +186,16 @@ class CitiesPageElements extends React.Component {
 						<div className='core-column-container'>
 							<SafeBanner
 								type={SAFETY_BANNERS_TYPE.CITY_PAGE}
-								heading={strings.SAFE_EXPERIENCE.HEADING}
+								heading={
+									showFranceSafety
+										? strings.SAFE_EXPERIENCE.EU_HEADING
+										: strings.SAFE_EXPERIENCE.HEADING
+								}
 								description={
-									strings.SAFE_EXPERIENCE.GENERAL_DESCRIPTION
+									showFranceSafety
+										? strings.SAFE_EXPERIENCE.EU_DESCRIPTION
+										: strings.SAFE_EXPERIENCE
+												.GENERAL_DESCRIPTION
 								}
 							/>
 						</div>
@@ -311,6 +320,7 @@ const mapStateToProps = (state, ownProps) => {
 			recommendedProductIds,
 		),
 		host: getHost(state),
+		showFranceSafety: isCurrentCountryFrance(state),
 		nearByCityCodes: getNearByCityCodes(state),
 	};
 };

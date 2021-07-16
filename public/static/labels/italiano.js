@@ -1210,7 +1210,7 @@ export const IT = {
 			'Puoi cancellare gratuitamente fino alle {0} del {1} {2} {3}',
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Benvenuto(a) 👋',
+		TITLE: 'Ciao 👋',
 		SUBTITLE:
 			'Accedi per approfittare di crediti Cashback, offerte esclusive e sconti speciali.',
 		CONTINUE_BROWSING: 'Continua la navigazione',
@@ -1416,6 +1416,10 @@ export const IT = {
 		HEADING: 'I Più Alti Standard di Sicurezza',
 		SHORT_HEADING: 'I migliori standard di sicurezza in vigore',
 		MOBILE_HEADING: 'Le Esperienze Sicure di Headout',
+		EU_HEADING: "Certificato COVID dell'UE richiesto",
+		EU_PREFIX: 'Nota bene: ',
+		EU_DESCRIPTION:
+			"a partire dal 21 luglio tutti i visitatori sopra gli 11 anni di età devono presentare un Certificato COVID dell'UE.",
 		GENERAL_DESCRIPTION: {
 			START: "Headout ha inaugurato l'iniziativa ",
 			MID: 'Esperienze Sicure',
