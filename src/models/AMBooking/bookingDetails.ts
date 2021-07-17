@@ -10,6 +10,7 @@ class BookingDetails extends Record(
 		clientCurrency: null,
 		clientLanguage: null,
 		clientTimezone: null,
+		couponCode: null,
 		comment: '',
 		inventoryDate: null,
 		inventoryTime: null,
@@ -23,22 +24,23 @@ class BookingDetails extends Record(
 	},
 	'BookingDetails',
 ) {
+	public billableValue?: number;
+	public bookables: List<Bookable>;
+	public calipsoPriceProfileHid: number;
+	public clientCurrency: string;
+	public clientLanguage: string;
+	public clientTimezone?: string;
 	public comment: string;
+	public couponCode?: string;
+	public itineraryComment?: string;
 	public inventoryDate: string;
 	public inventoryTime: string;
-	public calipsoPriceProfileHid: number;
-	public tourGroupId: number;
-	public tourId: number;
-	public tourHid: number;
 	public peopleProfile: PeopleProfile;
 	public pricePayable: number;
 	public seatInfos: any;
-	public bookables: List<Bookable>;
-	public clientCurrency: string;
-	public clientLanguage: string;
-	public billableValue?: number;
-	public itineraryComment?: string;
-	public clientTimezone?: string;
+	public tourGroupId: number;
+	public tourHid: number;
+	public tourId: number;
 }
 
 export default BookingDetails;
