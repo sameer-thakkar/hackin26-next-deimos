@@ -1,6 +1,7 @@
 import { fromJS, List } from 'immutable';
 import {
 	BANNER_IMAGE_SIZE,
+	BANNER_PLATFORM,
 	PAGE_TYPE,
 	PRODUCT_BANNER_SIZE,
 	STORE_ENTITY_TYPE,
@@ -265,14 +266,17 @@ export const fromEntries = iterable =>
 
 export const isEmptyString = val => val && val.length > 0;
 
-export const getBannerDimensions = pageType => {
+export const getBannerDimensions = (pageType, isMobile = false) => {
+	const platformType = isMobile
+		? BANNER_PLATFORM.MOBILE
+		: BANNER_PLATFORM.DESKTOP;
 	if (pageType === PAGE_TYPE.EXPERIENCE) {
-		const height = PRODUCT_BANNER_SIZE.HEIGHT;
-		const width = PRODUCT_BANNER_SIZE.WIDTH;
+		const height = PRODUCT_BANNER_SIZE[platformType].HEIGHT;
+		const width = PRODUCT_BANNER_SIZE[platformType].WIDTH;
 		return { height, width };
 	}
-	const height = BANNER_IMAGE_SIZE.HEIGHT;
-	const width = BANNER_IMAGE_SIZE.WIDTH;
+	const height = BANNER_IMAGE_SIZE[platformType].HEIGHT;
+	const width = BANNER_IMAGE_SIZE[platformType].WIDTH;
 	return { height, width };
 };
 

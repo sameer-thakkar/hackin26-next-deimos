@@ -662,6 +662,7 @@ class ProductPageElements extends ProductPageBase {
 							className='main-page-banner'
 							onClick={this.showPhotosOverlay}
 							pageType={PAGE_TYPE.EXPERIENCE}
+							isMobile
 						/>
 					</BannerContainer>
 				) : null}

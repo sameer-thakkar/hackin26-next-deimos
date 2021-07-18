@@ -192,6 +192,7 @@ class CitiesPageElements extends React.Component {
 					banners={banners}
 					className='main-page-banner'
 					pageType={PAGE_TYPE.CITY}
+					isMobile
 				/>
 				<div className='feed-container search-feed-container'>
 					<SearchBox

@@ -42,13 +42,25 @@ export const STORE_ENTITY_TYPE = {
 export const BANNER_IMAGE_SIZE = {
 	// Banners are uploaded in 10:7 ratio, aspect ratio should remain the same
 	// NOTE: do not reduce size
-	HEIGHT: 504,
-	WIDTH: 720,
+	DESKTOP: {
+		HEIGHT: 504,
+		WIDTH: 720,
+	},
+	MOBILE: {
+		HEIGHT: 350,
+		WIDTH: 500,
+	},
 };
 
 export const PRODUCT_BANNER_SIZE = {
-	HEIGHT: 450,
-	WIDTH: 720,
+	DESKTOP: {
+		HEIGHT: 450,
+		WIDTH: 720,
+	},
+	MOBILE: {
+		HEIGHT: 310,
+		WIDTH: 496,
+	},
 };
 
 export const BOOKING_FLOW_TYPE = {

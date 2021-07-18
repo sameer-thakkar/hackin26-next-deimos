@@ -76,7 +76,7 @@ class BannerCarousel extends React.PureComponent {
 	};
 
 	getBannerComponents() {
-		const { banners, pageType } = this.props;
+		const { banners, pageType, isMobile } = this.props;
 		const { curIndex } = this.state;
 		const style = { transform: `translateX(${-1 * curIndex * 100}%)` };
 		return banners.map((banner, i) => (
@@ -86,6 +86,7 @@ class BannerCarousel extends React.PureComponent {
 				swipeOnly={true}
 				style={style}
 				pageType={pageType}
+				isMobile={isMobile}
 			/>
 		));
 	}

@@ -21,9 +21,10 @@ class BannerComp extends React.Component {
 			swipeOnly,
 			style,
 			pageType,
+			isMobile,
 		} = this.props;
-		const height = getBannerDimensions(pageType).height;
-		const width = getBannerDimensions(pageType).width;
+		const height = getBannerDimensions(pageType, isMobile).height;
+		const width = getBannerDimensions(pageType, isMobile).width;
 		const heightOverrideClass =
 			pageType === PAGE_TYPE.EXPERIENCE ? 'product-banner' : '';
 		return (

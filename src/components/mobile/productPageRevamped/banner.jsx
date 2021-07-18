@@ -75,11 +75,11 @@ const getImageHtml = imageHtml =>
 		<DangerousHTML className='banner-content' html={imageHtml} />
 	) : null;
 
-const getBannerHtml = ({ banner, pageType, style, swipeOnly }) => {
+const getBannerHtml = ({ banner, pageType, style, swipeOnly, isMobile }) => {
 	const { imageUrl, imageHtml, alt } = banner;
 
-	const height = getBannerDimensions(pageType).height;
-	const width = getBannerDimensions(pageType).width;
+	const height = getBannerDimensions(pageType, isMobile).height;
+	const width = getBannerDimensions(pageType, isMobile).width;
 
 	return (
 		<BannerImage
@@ -101,15 +101,23 @@ const getBannerHtml = ({ banner, pageType, style, swipeOnly }) => {
 	);
 };
 
-const Banner = ({ banner, swipeOnly, style, pageType }) => {
+const Banner = ({ banner, swipeOnly, style, pageType, isMobile }) => {
 	const { redirectUrl } = banner;
 
 	return redirectUrl ? (
 		<Link prefetch={false} href={redirectUrl}>
-			<a>{getBannerHtml({ banner, pageType, swipeOnly, style })}</a>
+			<a>
+				{getBannerHtml({
+					banner,
+					pageType,
+					swipeOnly,
+					style,
+					isMobile,
+				})}
+			</a>
 		</Link>
 	) : (
-		getBannerHtml({ banner, pageType, swipeOnly, style })
+		getBannerHtml({ banner, pageType, swipeOnly, style, isMobile })
 	);
 };
 

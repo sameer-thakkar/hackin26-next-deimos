@@ -82,11 +82,6 @@ const SpaceBlock = styled.div`
 class HomePage extends React.Component {
 	static propTypes = {
 		paramLang: PropTypes.string,
-		cityCodes: PropTypes.instanceOf(List),
-		citiesMap: PropTypes.instanceOf(Map),
-		categoryIds: PropTypes.instanceOf(List),
-		categoryMap: PropTypes.instanceOf(Map),
-		bestSellerProductIds: PropTypes.instanceOf(List),
 		onMountDispatch: PropTypes.func,
 		onUpdateDispatch: PropTypes.func,
 		host: PropTypes.string,
@@ -132,6 +127,7 @@ class HomePage extends React.Component {
 					banners={this.getBanners()}
 					className='main-page-banner'
 					pageType={PAGE_TYPE.HOME}
+					isMobile
 				/>
 				<div className='feed-container search-feed-container'>
 					<SearchBox
