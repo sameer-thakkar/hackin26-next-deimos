@@ -408,7 +408,7 @@ export const getRedirectionCollectionToCategoryInfo = collectionId => {
 		const { id } = redirectInfo;
 		const isIdToRedirection = Number(collectionId) === Number(id);
 		targetDestinationInfo = isIdToRedirection ? redirectInfo : null;
-		if (isIdToRedirection) return false;
+		return !isIdToRedirection;
 	});
 	return targetDestinationInfo;
 };
