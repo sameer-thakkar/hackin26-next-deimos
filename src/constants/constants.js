@@ -523,7 +523,12 @@ export const FILTER_AND_SORT_KEYS = [
 	'sort-order',
 ];
 
-export const CATEGORY_PAGE_DEFAULT_SORTING_PARAMS = ['cityId', 'id', 'lang'];
+export const CATEGORY_PAGE_DEFAULT_SORTING_PARAMS = [
+	'cityId',
+	'id',
+	'lang',
+	'amp',
+];
 
 export const FILTER_SORT_AND_OFFSET_KEYS = [
 	'filter-dates[]',
