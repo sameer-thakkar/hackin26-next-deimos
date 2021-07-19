@@ -24,6 +24,7 @@ import { productStore, similarProductStore } from 'Reducers/product';
 import { reviewStore } from 'Reducers/review';
 import { injectReducers, withReducers } from 'Store/injectReducers';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
+import { changeCity } from 'Actions/city';
 
 /* Constants */
 import {
@@ -68,6 +69,7 @@ CategoryPage.getInitialProps = async ({
 	const { lang, city } = query;
 	injectReducers(store, reducers);
 	const cityCode = getApiString(city);
+
 	const citiesMap = getCitiesMap(store.getState());
 	const cityDisplayName = getCityDisplayName(citiesMap, cityCode);
 	if (localizedStrings) {
@@ -82,6 +84,7 @@ CategoryPage.getInitialProps = async ({
 		addFilterAndSortingKeys(query),
 	);
 	await Promise.all([
+		store.dispatch(changeCity({ cityCode })),
 		store.dispatch(fetchCategoriesByCityCode({ cityCode, lang })),
 		store.dispatch(
 			fetchCategoriesByCityCode({ cityCode: GLOBAL_CITY_CODE, lang }),

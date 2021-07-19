@@ -33,6 +33,8 @@ import { reviewStore } from 'Reducers/review';
 import { injectReducers, withReducers } from 'Store/injectReducers';
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { changePage } from 'Actions/page';
+import { changeCity } from 'Actions/city';
+
 
 /* Constants */
 import {
@@ -102,8 +104,12 @@ CategoryPage.getInitialProps = async ({
 			...addFilterAndSortingKeys(query)
 		},
 	);
+	if(cityCode && cityCode !== GLOBAL_CITY_CODE){
+		await store.dispatch(changeCity({ cityCode }));
+	}
 	await Promise.all([
 		store.dispatch(changePage(PAGE_TYPE.CATEGORY)),
+
 		store.dispatch(fetchCategoriesByCityCode({ cityCode, lang })),
 		store.dispatch(
 			fetchCategoriesByCityCode({ cityCode: GLOBAL_CITY_CODE, lang }),

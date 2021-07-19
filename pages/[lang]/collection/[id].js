@@ -36,6 +36,7 @@ import { productStore, similarProductStore } from 'Reducers/product';
 import { reviewStore } from 'Reducers/review';
 import { pricingStore } from 'Reducers/pricing';
 import { bookings } from 'Reducers/booking';
+import { changeCity } from 'Actions/city';
 import { categoriesStore } from 'Reducers/categories';
 import {
 	fetchCollectionsInfoById,
@@ -226,6 +227,7 @@ CollectionsPage.getInitialProps = async ({
 	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
 	const isCityDiscoverable = discoverableCityCodes.includes(cityCode);
 	await Promise.all([
+		store.dispatch(changeCity({ cityCode })),
 		store.dispatch(
 			fetchCollectionsInfoByCityCode({ cityCode, lang, limit: 20 }),
 		),
