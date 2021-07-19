@@ -26,7 +26,6 @@ const ThingsToDoSectionWrapper = styled.div`
 	display: flex;
 	flex-direction: column;
 	width: 100%;
-	font-size: 10px;
 	.horizontalTabSection {
 		margin-top: 3.2em;
 	}

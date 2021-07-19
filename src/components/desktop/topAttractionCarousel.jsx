@@ -48,7 +48,7 @@ class TopAttractionCarouselElement extends React.Component {
 			.splice(0, TOP_ATTRACTIONS_COUNT);
 		const settings = {
 			className: 'cities-card-list',
-			elementsToSlide: 6,
+			elementsToSlide: 2,
 			elementsToShow: 6,
 			registerNext: this.registerNext,
 			registerPrev: this.registerPrev,
