@@ -42,6 +42,7 @@ import {
 	getAddressAsString,
 	getPrimaryCollectionId,
 	getPrimaryCollectionName,
+	hasComboVariants,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 	isMultiVariantComboProduct,
 	isSafetyDetailsExists,
@@ -65,7 +66,6 @@ import { updateUserAttributes } from 'Actions/user';
 import PRODUCT_VIDEOS from 'Constants/productVideos';
 import {
 	ALERT_TYPE,
-	COOKIE,
 	CUSTOM_DIMENSIONS_KEYS,
 	INVENTORY_ALERT,
 	PAGE_TYPE,
@@ -227,6 +227,10 @@ class ProductPageElements extends ProductPageBase {
 		sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_COLLECTION_ID,
 			value: primaryCollectionId,
+		});
+		sendVariableToDataLayer({
+			name: CUSTOM_DIMENSIONS_KEYS.HAS_COMBO_VARIANTS,
+			value: hasComboVariants(product),
 		});
 		trackPageView({
 			pageType: PAGE_TYPE.EXPERIENCE,

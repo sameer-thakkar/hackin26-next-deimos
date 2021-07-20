@@ -33,15 +33,6 @@ export const checkCardDetail = (
 	return isValid;
 };
 
-export const isValidJP = id => {
-	if (id.length !== 9) {
-		return false;
-	}
-	const sig = id.substr(0, 8);
-	const mod = id.substr(8, 1);
-	return Number(sig) % 7 === Number(mod);
-};
-
 export const getCustomerCount = ({ selectionMap, groupSize }) =>
 	selectionMap?.size
 		? selectionMap?.valueSeq().reduce((people, total) => total + people)

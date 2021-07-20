@@ -44,13 +44,6 @@ const initCookies = async (req, res, context) => {
 					path: '/',
 				});
 			}
-			if (query.jpn) {
-				cookies.set(context, COOKIE.JPN_SESSION_ID, query.jpn, {
-					httpOnly: false,
-					path: '/',
-					maxAge: 10 * TIME.IN_DAYS,
-				});
-			}
 		}
 		// sanitize cookies
 		new Map(allCookies).forEach((value, key) => {

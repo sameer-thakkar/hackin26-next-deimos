@@ -41,7 +41,7 @@ class ReferralPageElements extends React.PureComponent {
 		citiesMap: PropTypes.object,
 		productIds: PropTypes.instanceOf(List),
 		topCategories: PropTypes.instanceOf(List),
-		userStore: PropTypes.object,
+		user: PropTypes.object,
 		cookies: PropTypes.object,
 	};
 
@@ -85,7 +85,7 @@ class ReferralPageElements extends React.PureComponent {
 		} = this.props;
 		onGetReferralUsageInformation(token)
 			.then(data => {
-				const success = data.success;
+				const success = data?.success;
 				const obj = {
 					success,
 					name: '', // Disabling name like in old flow
@@ -164,7 +164,7 @@ const mapStateToProps = (state, ownProps) => {
 	return {
 		cityStore: state.get('cityStore'),
 		citiesMap,
-		userStore: getUser(state),
+		user: getUser(state),
 		productIds,
 		referralStore: state.get('referralStore'),
 		token: ownProps.params.token,

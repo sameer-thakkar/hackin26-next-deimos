@@ -20,6 +20,7 @@ import {
 	getPrimaryCollectionId,
 	getPrimaryCollectionName,
 	getTourRelatedExpiryDate,
+	hasComboVariants,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 	isMultiVariantComboProduct,
 	isSafetyDetailsExists,
@@ -407,6 +408,10 @@ class ProductPageElements extends ProductPageBase {
 		sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_COLLECTION_ID,
 			value: primaryCollectionId,
+		});
+		sendVariableToDataLayer({
+			name: CUSTOM_DIMENSIONS_KEYS.HAS_COMBO_VARIANTS,
+			value: hasComboVariants(product),
 		});
 		trackPageView({
 			pageType: PAGE_TYPE.EXPERIENCE,

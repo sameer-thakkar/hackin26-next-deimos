@@ -11,11 +11,9 @@ import HtmlSection from 'Components/common/productPageRevamped/htmlSection';
 import ReviewSection from 'Components/mobile/productPageRevamped/reviewSection';
 import {
 	getAddressAsString,
-	getExperienceLinkHref,
-	getExperiencePageUrl,
 	getPrimaryCollectionId,
 	getPrimaryCollectionName,
-	getVariantRelatedExpiryDate,
+	hasComboVariants,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 	isMultiVariantComboProduct,
 	isSafetyDetailsExists,
@@ -543,6 +541,10 @@ class ProductPageElements extends ProductPageBase {
 		sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_COLLECTION_ID,
 			value: primaryCollectionId,
+		});
+		sendVariableToDataLayer({
+			name: CUSTOM_DIMENSIONS_KEYS.HAS_COMBO_VARIANTS,
+			value: hasComboVariants(product),
 		});
 		trackPageView({
 			pageType: PAGE_TYPE.EXPERIENCE,

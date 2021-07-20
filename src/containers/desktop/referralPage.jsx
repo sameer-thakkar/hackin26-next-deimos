@@ -38,7 +38,6 @@ class ReferralElements extends ReferralPageBase {
 
 	render() {
 		const {
-			firstName,
 			referrerImage,
 			credit,
 			primaryBannerImgUrl,
@@ -51,7 +50,6 @@ class ReferralElements extends ReferralPageBase {
 				<HelmetUtilities {...this.props.helmetFunctions} />
 				<ReferralBanner
 					align='center'
-					user={firstName}
 					credit={credit}
 					isCashback={isCashback}
 					imgUrl={primaryBannerImgUrl}

@@ -20,6 +20,7 @@ import {
 	getAddressAsString,
 	getPrimaryCollectionId,
 	getPrimaryCollectionName,
+	hasComboVariants,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 	isMultiVariantComboProduct,
 	isSafetyDetailsExists,
@@ -62,7 +63,6 @@ import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { MapsIconSvg } from 'Assets/svg/product';
 import VariantCardList from 'Components/common/variantCardList';
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import SelectedVariantBar from 'Components/desktop/selectedVariantBar';
 import {
 	getAnalyticsFlowType,
@@ -155,10 +155,10 @@ class ProductPageElements extends ProductPageBase {
 
 	sendAnalyticsEvents = () => {
 		const { product, currentCity } = this.props;
+
 		// product might not exist on navigation from one product to another
-		if (!product || !currentCity) {
-			return;
-		}
+		if (!product || !currentCity) return;
+
 		const { id } = product;
 		const { displayName: cityName } = currentCity;
 		const primaryCollectionName = getPrimaryCollectionName(product);
@@ -170,6 +170,10 @@ class ProductPageElements extends ProductPageBase {
 		sendVariableToDataLayer({
 			name: CUSTOM_DIMENSIONS_KEYS.PRIMARY_COLLECTION_ID,
 			value: primaryCollectionId,
+		});
+		sendVariableToDataLayer({
+			name: CUSTOM_DIMENSIONS_KEYS.HAS_COMBO_VARIANTS,
+			value: hasComboVariants(product),
 		});
 		trackPageView({
 			pageType: PAGE_TYPE.EXPERIENCE,

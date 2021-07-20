@@ -276,7 +276,6 @@ export const COOKIE = {
 	IS_DISPLAY_TRAFFIC: 'isDisplayTraffic',
 	LOCATION_POPUP: 'locationPopup',
 	CONTENT_LANG: 'content_lang',
-	JPN_SESSION_ID: 'jet-privilege-number',
 	USER_AGENT: 'user-agent',
 	REDIRECTION_TO_NEXT_JS: 'redirection_to_nextjs',
 	DEBUG_MODE: 'debug_mode',
@@ -831,6 +830,7 @@ export const CUSTOM_DIMENSIONS_KEYS = {
 	EXPERIMENT: 'experiment',
 	FB_PIXEL_VALUE: 'FB Pixel Value',
 	FB_PIXEL_CURRENCY: 'FB Pixel Currency',
+	HAS_COMBO_VARIANTS: 'Has Combo Variants',
 };
 
 export const LOCAL_STORAGE_VALID_RESPONSE_KEY = 'aq-valid-status';

@@ -29,7 +29,6 @@ class ReferralElements extends ReferralPageBase {
 		const { citiesMap } = this.props;
 		const {
 			referrerImage,
-			firstName,
 			credit,
 			primaryBannerImgUrl,
 			secondaryBannerImgUrl,
@@ -44,7 +43,6 @@ class ReferralElements extends ReferralPageBase {
 					credit={credit}
 					showLoginButtons={true}
 					appDownloadLink={appDownloadLink}
-					user={firstName}
 					imgUrl={primaryBannerImgUrl}
 					componentName='primary-banner'
 					trackClick={this.trackClick}
@@ -71,7 +69,6 @@ class ReferralElements extends ReferralPageBase {
 				<ReferralBanner
 					type='secondary'
 					credit={credit}
-					user={firstName}
 					showLoginButtons={true}
 					isCashback={isCashback}
 					appDownloadLink={appDownloadLink}
