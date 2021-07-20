@@ -415,8 +415,10 @@ export const getRedirectionCollectionToCategoryInfo = collectionId => {
 
 export const removeCategoryDefaultParamsKeys = query => {
 	const newQuery = Object.assign({}, query);
-	CATEGORY_PAGE_DEFAULT_SORTING_PARAMS.forEach(key => {
-		delete newQuery[key];
+	Object.keys(newQuery).forEach(key => {
+		if (!CATEGORY_PAGE_DEFAULT_SORTING_PARAMS.includes(key)) {
+			delete newQuery[key];
+		}
 	});
 	return newQuery;
 };

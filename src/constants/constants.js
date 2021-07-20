@@ -523,10 +523,18 @@ export const FILTER_AND_SORT_KEYS = [
 ];
 
 export const CATEGORY_PAGE_DEFAULT_SORTING_PARAMS = [
-	'cityId',
-	'id',
-	'lang',
-	'amp',
+	'filter-dates[]',
+	'filter-times[]',
+	'filter-price-low',
+	'filter-price-high',
+	'sort-type',
+	'sort-order',
+	'subCategoryId',
+	'limit',
+	'offset',
+	'categoryId',
+	'collectionId',
+	'type',
 ];
 
 export const FILTER_SORT_AND_OFFSET_KEYS = [

@@ -33,7 +33,7 @@ export const getMetaTags = () => {
 			rel: 'alternate',
 			hreflang: getSEOLanguageLabel(lang),
 			href: `${getBaseUrl()}${
-				lang.toLowerCase() !== 'en' ? `/${lang}` : ``
+				lang.toLowerCase() !== 'en' ? `/${lang}/` : ``
 			}`,
 		};
 	});
