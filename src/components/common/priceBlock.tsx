@@ -1,4 +1,3 @@
-
 /* Node Dependencies */
 import React from 'react';
 import styled from 'styled-components';
@@ -101,7 +100,7 @@ const PriceBlock = ({
 
 	const { originalPrice, finalPrice, currencyCode, otherPricesExist } =
 		listingPrice || {};
-	const savingsPercentage = getSavingsPercent(listingPrice);
+	const savingsPercentage = getSavingsPercent({ originalPrice, finalPrice });
 	const savings = listingPrice && showSavings ? savingsPercentage : 0;
 	const savingsString = getSavingsString(
 		savings,
