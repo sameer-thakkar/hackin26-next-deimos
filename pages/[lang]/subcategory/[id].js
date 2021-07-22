@@ -158,7 +158,7 @@ SubCategoryPage.getInitialProps = async ({
 				urlSlugs,
 				lang,
 			})}${queryString ? `?${queryString}`: ''}`,
-			isNoIndex: isNoIndex({ isCityDiscoverable }),
+			isNoIndex:(cityCode && cityCode !== GLOBAL_CITY_CODE) ?  isNoIndex({ isCityDiscoverable }) : false,
 			metaTags: getLangAlternateTags({
 				urlSlugs,
 				lang,
