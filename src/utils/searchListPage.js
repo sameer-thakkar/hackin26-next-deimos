@@ -62,29 +62,22 @@ const getTotalSearchResults = searchResults => {
 		.reduce((count, list) => count + list.length, 0);
 };
 
-const getTop10Products = searchResults => {
-	if (!searchResults) {
-		return [];
-	}
-	let top10ProductIds;
-	const cityBasedExperiencesIds = searchResults.cityBasedExperiences;
-	const worldWideExperiencesIds = searchResults.worldWideExperiences;
-	top10ProductIds = cityBasedExperiencesIds.concat(worldWideExperiencesIds);
-	if (top10ProductIds.length > 10) {
-		top10ProductIds = top10ProductIds.splice(0, 10);
-	}
-	return top10ProductIds;
-};
-
 const sendAnalyticsSearchEvents = (
 	query,
 	cityBasedSearchResults,
 	worldWideSearchResults,
+	cityCode,
+	isMobile = false,
 ) => {
-	const cityBasedExperiences = getProductIds(cityBasedSearchResults);
-	const cityBasedCollections = getCategoryIds(cityBasedSearchResults);
+	const cityBasedExperiences = cityCode
+		? getProductIds(cityBasedSearchResults)
+		: [];
+	const cityBasedCollections =
+		cityCode && !isMobile ? getCategoryIds(cityBasedSearchResults) : [];
 	const worldWideExperiences = getProductIds(worldWideSearchResults);
-	const worldWideCollections = getCategoryIds(worldWideSearchResults);
+	const worldWideCollections = !isMobile
+		? getCategoryIds(worldWideSearchResults)
+		: [];
 	const searchResults = {
 		cityBasedExperiences,
 		cityBasedCollections,
@@ -92,17 +85,14 @@ const sendAnalyticsSearchEvents = (
 		worldWideCollections,
 	};
 	const totalSearchResults = getTotalSearchResults(searchResults);
-	const top10Products = getTop10Products(searchResults);
 	trackEvent({
-		eventName: SEARCH_EVENT.SEARCH_RESULTS_VIEWED,
-		'Search Query': query,
-		'Total Results': totalSearchResults,
-		'Num City Experiences': cityBasedExperiences.length,
-		'Num City Collections': cityBasedCollections.length,
-		'Num Non City Experiences': worldWideExperiences.length,
-		'Num Non City Collections': worldWideCollections.length,
-		...(Array.isArray(top10Products) &&
-			top10Products.length && { 'Top 10 Products': top10Products }),
+		eventName: 'Search Results Viewed',
+		Query: query,
+		'Number of Results': totalSearchResults,
+		'Number of City based Experiences': cityBasedExperiences.length,
+		'Number of City based Collections': cityBasedCollections.length,
+		'Number of Worldwide based Experiences': worldWideExperiences.length,
+		'Number of Worldwide based Collections': worldWideCollections.length,
 	});
 };
 

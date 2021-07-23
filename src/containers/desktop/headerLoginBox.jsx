@@ -17,6 +17,7 @@ import {
 	getUserFetchStatus,
 	getWishlistCount,
 } from 'Utils/stateUtils';
+import { trackEvent } from 'Utils/analytics';
 
 /* Redux Store */
 import { fetchUserDetails, signOut } from 'Thunks/user';
@@ -47,6 +48,12 @@ const HeaderLogin = ({
 		onFetchUserDetails({ cookies });
 	}, []);
 
+	const handleSignInButtonClick = () => {
+		trackEvent({
+			eventName: 'Sign In Clicked Step1',
+		});
+		openModal();
+	};
 	if (user) {
 		return (
 			<HeaderUserBox
@@ -62,7 +69,7 @@ const HeaderLogin = ({
 
 	return !isUserInfoLoading ? (
 		<div className='header-login-box-wrapper'>
-			<div className='login-text' onClick={openModal}>
+			<div className='login-text' onClick={handleSignInButtonClick}>
 				<LoginText>{strings.CMN_SIGN_IN}</LoginText>
 			</div>
 		</div>

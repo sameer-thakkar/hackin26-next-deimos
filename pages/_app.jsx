@@ -45,7 +45,7 @@ import {
 import {
 	hasValidCurrencyCode,
 	hasValidLanguageCode,
-	isBookingFlowPage,
+	isBookingFlowPage
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -67,7 +67,7 @@ import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getLastVisitedCollectionId,
 	getLastVisitedCollectionName,
-	setCustomDimensions,
+	setCustomDimensions, trackEvent
 } from 'Utils/analytics';
 import { ErrorCode } from 'Server/errors';
 import { isSignedIn } from 'Utils/userUtils';
@@ -398,6 +398,10 @@ class AppElements extends App {
 	};
 
 	handleSearchBarDropdown = val => {
+		trackEvent({
+			eventName: 'Search Started',
+			Placement: val,
+		});
 		this.setState({
 			searchBarDropdownStatus: val,
 		});

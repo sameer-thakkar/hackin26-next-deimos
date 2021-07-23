@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import SearchProductCard from './searchProductCard';
 import { trackEvent } from 'Utils/analytics';
-import { SEARCH_ENTITY_TYPE, SEARCH_EVENT } from 'Constants/constants';
+import { SEARCH_ENTITY_TYPE } from 'Constants/constants';
 import { DownArrowSvg } from 'Assets/svg/product';
 
 class SearchCardGridElements extends React.Component {
@@ -52,9 +52,10 @@ class SearchCardGridElements extends React.Component {
 					key={index}
 					clickEvent={() => {
 						trackEvent({
-							eventName: SEARCH_EVENT.SEARCH_RESULTS_CLICKED,
-							entityType: SEARCH_ENTITY_TYPE.EXPERIENCE,
-							entityId: id,
+							eventName: 'Search Results Clicked',
+							'Result Type': SEARCH_ENTITY_TYPE.EXPERIENCE,
+							Placement: 'Results Page',
+							Id: id,
 						});
 					}}
 				/>

@@ -52,9 +52,10 @@ class SearchCardGridElements extends React.PureComponent {
 						key={index}
 						clickEvent={() => {
 							trackEvent({
-								eventName: SEARCH_EVENT.SEARCH_RESULTS_CLICKED,
-								entityType: SEARCH_ENTITY_TYPE.EXPERIENCE,
-								entityId: id,
+								eventName: 'Search Results Clicked',
+								'Result Type': SEARCH_ENTITY_TYPE.EXPERIENCE,
+								Placement: 'Results Page',
+								Id: id,
 							});
 						}}
 					/>

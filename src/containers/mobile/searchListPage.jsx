@@ -80,6 +80,8 @@ class SearchListPageElements extends React.Component {
 				query,
 				cityBasedSearchResults,
 				worldWideSearchResults,
+				cityCode,
+				true,
 			);
 		}
 	}

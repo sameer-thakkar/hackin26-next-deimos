@@ -92,7 +92,7 @@ class GoogleOneTapSigninHandler extends React.Component {
 
 	onLoginSuccessCallback() {
 		trackEvent({
-			eventName: LOGIN_EVENT.SUCCESSFUL,
+			eventName: 'Sign In Successful',
 			source: LOGIN_TYPE.GOOGLE,
 			recipe: LOGIN_RECIPES.GOOGLE_ONE_TAP_SIGNIN,
 		});

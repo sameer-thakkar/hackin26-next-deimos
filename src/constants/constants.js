@@ -780,7 +780,7 @@ export const GOOGLE_AUTH_CLIENT_ID =
 export const LOGIN_EVENT = {
 	ATTEMPTED: 'Login Attempted',
 	SUCCESSFUL: 'Login Successful',
-	FAILED: 'Login Failed',
+	FAILED: 'Sign In Failed',
 };
 
 export const ORDER_STATUS_API_POLLING_INTERVAL = 5000;
@@ -841,14 +841,10 @@ export const CUSTOM_DIMENSIONS_KEYS = {
 	HAS_COMBO_VARIANTS: 'Has Combo Variants',
 };
 
-export const LOCAL_STORAGE_VALID_RESPONSE_KEY = 'aq-valid-status';
-
 export const PERSONA = {
 	TOURIST: 'tourist',
 	LOCAL: 'local',
 };
-
-export const NONE_OF_ABOVE_CITY_OPTIONS = 'Other ...';
 
 export const SEARCH_LOCATION = {
 	TOP: 'top',
@@ -864,8 +860,11 @@ export const SEARCH_EVENT = {
 };
 
 export const SEARCH_ENTITY_TYPE = {
-	CATEGORY: 'category',
-	EXPERIENCE: 'experience',
+	CATEGORY: 'Category',
+	SUB_CATEGORY: 'Sub Category',
+	COLLECTION: 'Collection',
+	EXPERIENCE: 'Product',
+	CITY: 'City',
 };
 
 export const APPLIED_PROMO_CODE = 'appliedCouponCode';

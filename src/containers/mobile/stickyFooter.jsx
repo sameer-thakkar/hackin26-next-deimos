@@ -182,8 +182,8 @@ class StickyFooterElements extends React.Component {
 
 	sendAnalyticsEvent = () => {
 		trackEvent({
-			eventName: SEARCH_EVENT.SEARCH_INITIATED,
-			searchLocation: SEARCH_LOCATION.TAB,
+			eventName: 'Search Started',
+			Placement: SEARCH_LOCATION.TAB,
 		});
 	};
 

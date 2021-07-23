@@ -243,7 +243,8 @@ class ProductCardComponentElements extends React.Component {
 		e.stopPropagation();
 		e.preventDefault();
 		const { productCard, paramLang } = this.props;
-		const { productURL } = productCard;
+		const { productURL, clickEvent } = productCard;
+		if (clickEvent) clickEvent();
 		this.sendAnalyticsEvent();
 		const clickUrl =
 			productURL ||

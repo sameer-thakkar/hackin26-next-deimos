@@ -83,7 +83,7 @@ class GoogleLoginButtonElements extends React.Component {
 			onSuccess();
 		}
 		trackEvent({
-			eventName: LOGIN_EVENT.SUCCESSFUL,
+			eventName: 'Sign In Successful',
 			source: LOGIN_TYPE.GOOGLE,
 		});
 	};
@@ -119,8 +119,8 @@ class GoogleLoginButtonElements extends React.Component {
 		this.setState({ isProcessing: true });
 		this.onSignIn();
 		trackEvent({
-			eventName: LOGIN_EVENT.ATTEMPTED,
-			source: LOGIN_TYPE.GOOGLE,
+			eventName: 'Sign In Clicked Step2',
+			type: LOGIN_TYPE.GOOGLE,
 		});
 	};
 

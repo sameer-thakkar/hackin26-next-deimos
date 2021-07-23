@@ -12,7 +12,8 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
 import { getHost } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-import { QUERY_PARAM } from 'Constants/constants';
+import { LOGIN_TYPE, QUERY_PARAM } from 'Constants/constants';
+import { trackEvent } from 'Utils/analytics';
 
 class EmailLoginBoxSection extends React.Component {
 	state = {
@@ -57,6 +58,10 @@ class EmailLoginBoxSection extends React.Component {
 		const { onSend } = this.props;
 		const { email } = this.state;
 		onSend(email);
+		trackEvent({
+			eventName: 'Sign In Clicked Step2',
+			type: LOGIN_TYPE.EMAIL,
+		});
 		notify.show(strings.EMAIL_LOGIN.EMAIL_SENT, 'success', 3000);
 	};
 

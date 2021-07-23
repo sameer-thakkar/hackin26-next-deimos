@@ -323,7 +323,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 						src={getImgixUrl({
 							url: SECURITY_COMPLIANCE_SVG,
 							height: 16,
-							quality: 50,
+							quality: 70,
 						})}
 					/>
 				</Container>

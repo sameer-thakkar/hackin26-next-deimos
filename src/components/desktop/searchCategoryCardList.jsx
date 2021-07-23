@@ -1,30 +1,31 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import CategoryCard from '../common/categoryCard';
+import CollectionCard from '../common/categoryCard';
 import HorizontalScroll from '../common/horizontalScroll';
 import { trackEvent } from 'Utils/analytics';
-import { SEARCH_ENTITY_TYPE, SEARCH_EVENT } from 'Constants/constants';
+import { SEARCH_ENTITY_TYPE } from 'Constants/constants';
 
-const SearchCategoryCardList = ({ categories, categoryClickTarget, lang }) => {
-	const categoryCards = categories.map((category, index) => {
-		if (category.get('isHidden')) {
+const SearchCategoryCardList = ({ collections, categoryClickTarget, lang }) => {
+	const collectionCards = collections.map((collection, index) => {
+		if (collection.get('isHidden')) {
 			return null;
 		}
 
-		const categoryUrl = `/${lang}/-c-${category.get('id')}/`;
+		const categoryUrl = `/${lang}/-c-${collection.get('id')}/`;
 		return (
-			<CategoryCard
-				title={category.get('displayName')}
-				imageURL={category.get('imageUrl')}
+			<CollectionCard
+				title={collection.get('displayName')}
+				imageURL={collection.get('imageUrl')}
 				key={index}
-				cityName={category.get('cityName')}
+				cityName={collection.get('cityName')}
 				clickUrl={categoryUrl}
 				clickTarget={categoryClickTarget}
 				clickEvent={() => {
 					trackEvent({
-						eventName: SEARCH_EVENT.SEARCH_RESULTS_CLICKED,
-						entityType: SEARCH_ENTITY_TYPE.CATEGORY,
-						entityId: category.get('id'),
+						eventName: 'Search Results Clicked',
+						'Result Type': SEARCH_ENTITY_TYPE.COLLECTION,
+						Placement: 'Results Page',
+						Id: collection.get('id'),
 					});
 				}}
 			/>
@@ -45,13 +46,13 @@ const SearchCategoryCardList = ({ categories, categoryClickTarget, lang }) => {
 	};
 	return (
 		<div className='horizontal-scroll-wrapper collection-wrapper-search'>
-			<HorizontalScroll {...settings}>{categoryCards}</HorizontalScroll>
+			<HorizontalScroll {...settings}>{collectionCards}</HorizontalScroll>
 		</div>
 	);
 };
 
 SearchCategoryCardList.propTypes = {
-	categories: PropTypes.array,
+	collections: PropTypes.array,
 	lang: PropTypes.string,
 	categoryClickTarget: PropTypes.oneOf(['_blank', '_self']),
 };

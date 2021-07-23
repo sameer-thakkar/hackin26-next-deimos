@@ -72,7 +72,7 @@ class FacebookLoginButtonElements extends React.Component {
 			onSuccess();
 		}
 		trackEvent({
-			eventName: LOGIN_EVENT.SUCCESSFUL,
+			eventName: 'Sign In Successful',
 			source: LOGIN_TYPE.FACEBOOK,
 		});
 	};
@@ -147,8 +147,8 @@ class FacebookLoginButtonElements extends React.Component {
 			auth_type: 'rerequest',
 		});
 		trackEvent({
-			eventName: LOGIN_EVENT.ATTEMPTED,
-			source: LOGIN_TYPE.FACEBOOK,
+			eventName: 'Sign In Clicked Step2',
+			type: LOGIN_TYPE.FACEBOOK,
 		});
 	};
 

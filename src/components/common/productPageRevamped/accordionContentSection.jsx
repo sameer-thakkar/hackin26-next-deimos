@@ -7,6 +7,7 @@ import fonts from 'Static/typography/fonts';
 import Accordion from './accordion';
 import { useAmp } from 'next/amp';
 import { useRouter } from 'next/router';
+import { trackEvent } from 'Utils/analytics';
 
 const Container = styled.div`
 	margin-top: 4.4rem;
@@ -189,12 +190,17 @@ const AccordionContentSection = ({
 	const extractedHeading = heading
 		? heading
 		: htmlContent.match(/<h[1-6]>([^>]*)</)?.[1] || null;
-
 	const isAmp = useAmp();
-
 	const {
 		query: { lang = 'en' },
 	} = useRouter();
+	const trackSectionInteraction = action => {
+		trackEvent({
+			eventName: 'Experience Page Section Clicked',
+			Section: extractedHeading,
+			Action: !action ? 'Open' : 'Close',
+		});
+	};
 
 	return (
 		<Container>
@@ -210,6 +216,7 @@ const AccordionContentSection = ({
 					isOpenOverride={isOpenOverride}
 					clickableRegion='header'
 					isAmp={isAmp}
+					clickEvent={trackSectionInteraction}
 				>
 					{htmlContent ? (
 						<HtmlContent

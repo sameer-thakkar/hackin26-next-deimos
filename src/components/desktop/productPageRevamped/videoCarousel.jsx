@@ -5,6 +5,7 @@ import PropTypes from 'prop-types';
 import Carousel from './carousel';
 import YT from 'Constants/youtube';
 import Image from 'Components/common/image';
+import { trackEvent } from 'Utils/analytics';
 
 const Youtube = dynamic(() => import('Components/common/youtubeVideo'));
 
@@ -112,6 +113,9 @@ const VideoCarousel = ({ videoId, images, className, width, height }) => {
 				setShowVideo(false);
 				break;
 			case YT.State.PLAYING:
+				trackEvent({
+					eventName: 'Experience Page Video Viewed',
+				});
 				setShowVideo(true);
 				break;
 			case YT.State.PAUSED:

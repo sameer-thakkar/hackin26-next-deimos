@@ -104,6 +104,7 @@ class SearchListPageElements extends React.Component {
 				query,
 				cityBasedSearchResults,
 				worldWideSearchResults,
+				cityCode,
 			);
 		}
 	}
@@ -156,7 +157,7 @@ class SearchListPageElements extends React.Component {
 							)}`}
 						/>
 						<SearchCategoryCardList
-							categories={filteredCollectionHits.toArray()}
+							collections={filteredCollectionHits.toArray()}
 							lang={lang}
 						/>
 					</div>

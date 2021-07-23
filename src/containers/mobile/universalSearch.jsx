@@ -21,6 +21,7 @@ import { changeCity } from 'Actions/city';
 
 /* Constants */
 import { strings } from 'Constants/strings';
+import { SEARCH_ENTITY_TYPE, SEARCH_LOCATION } from 'Constants/constants';
 
 /* Assets */
 import {
@@ -41,6 +42,7 @@ import {
 	getHost,
 	getUser,
 } from 'Utils/stateUtils';
+import { trackEvent } from 'Utils/analytics';
 import { getAlgoliaIndexSetting } from 'Utils/algoliaUtils';
 import { truncateToWord } from 'Utils/stringUtils';
 import {
@@ -256,6 +258,74 @@ class UniversalSearchElements extends Component {
 		topCollectionsSearchCodeResults: [],
 	};
 
+	sendAnalyticsEvent = () => {
+		const {
+			universalInputValue,
+			topCitySearchCodeResults,
+			topProductSearchCodeResults,
+			topCollectionsSearchCodeResults,
+		} = this.state;
+		const numOfSuggestions =
+			topCitySearchCodeResults.length +
+			topProductSearchCodeResults.length +
+			topCollectionsSearchCodeResults.length;
+		trackEvent({
+			eventName: 'Search Suggestions Viewed',
+			Placement: SEARCH_LOCATION.TOP,
+			'Numbers of Suggestions': numOfSuggestions,
+			Query: universalInputValue,
+		});
+	};
+
+	componentDidUpdate(prevProps, prevState, snapshot) {
+		const {
+			universalInputValue,
+			isFetchingCityResults,
+			isFetchingCollectionsResults,
+			isFetchingExperiencesResults,
+			topCitySearchCodeResults,
+			topProductSearchCodeResults,
+			topCollectionsSearchCodeResults,
+		} = this.state;
+		if (
+			!isFetchingCollectionsResults &&
+			!isFetchingExperiencesResults &&
+			!isFetchingCityResults &&
+			universalInputValue &&
+			(topCollectionsSearchCodeResults !==
+				prevState.topCollectionsSearchCodeResults ||
+				topProductSearchCodeResults !==
+					prevState.topProductSearchCodeResults ||
+				topCitySearchCodeResults !== prevState.topCitySearchCodeResults)
+		) {
+			this.sendAnalyticsEvent();
+		}
+	}
+
+	handleResultsClick = searchType => {
+		let entityType = SEARCH_ENTITY_TYPE.EXPERIENCE;
+		switch (searchType) {
+			case 'city':
+				entityType = SEARCH_ENTITY_TYPE.CITY;
+				break;
+			case 'collections':
+				entityType = SEARCH_ENTITY_TYPE.COLLECTION;
+				break;
+			case 'product':
+				entityType = SEARCH_ENTITY_TYPE.EXPERIENCE;
+				break;
+			default:
+				entityType = SEARCH_ENTITY_TYPE.EXPERIENCE;
+				break;
+		}
+		trackEvent({
+			eventName: 'Search Results Clicked',
+			'Result Type': entityType,
+			Placement: 'Suggestions',
+			Query: this.state.universalInputValue,
+		});
+	};
+
 	handleUniversalSearchInput = e => {
 		this.setState(
 			{
@@ -328,6 +398,7 @@ class UniversalSearchElements extends Component {
 				}
 			},
 		);
+		this.sendAnalyticsEvent();
 	};
 
 	handleCitySearchFocus = () => {
@@ -560,6 +631,9 @@ class UniversalSearchElements extends Component {
 										key={`${searchType}_${
 											displayName || name
 										}_${id || cityCode}`}
+										onClick={() =>
+											this.handleResultsClick(searchType)
+										}
 									>
 										<div className={'icon-container'}>
 											{searchTypeIcon}

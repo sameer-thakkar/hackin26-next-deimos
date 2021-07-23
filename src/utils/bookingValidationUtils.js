@@ -130,6 +130,7 @@ export const validateUserFieldsInBookingData = (booking, isCombo) => {
 		isValid: true,
 		fieldId: '',
 		error: '',
+		userFieldsSize: userFields?.size,
 	};
 };
 

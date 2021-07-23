@@ -1,9 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Link from 'next/link';
 import { getImgixCategoryCardImageUrl } from 'Utils/imageUtils';
 
-const CategoryCard = ({
+const CollectionCard = ({
 	clickUrl,
 	clickTarget,
 	className,
@@ -12,47 +11,45 @@ const CategoryCard = ({
 	title,
 	clickEvent,
 }) => (
-	<Link
+	<a
 		className='category-card-link-wrapper block'
 		href={clickUrl}
 		target={clickTarget}
 		rel='noopener noreferrer'
 		onClick={clickEvent}
 	>
-		<a className='category-card-link-wrapper block'>
-			<div
-				className={`category-card-wrapper ${className || ''} ${
-					cityName ? '' : 'no-city-name'
-				}`}
-			>
-				<div className='category-card'>
-					<div
-						className='category-image'
-						style={{
-							backgroundImage: `url(${getImgixCategoryCardImageUrl(
-								imageURL,
-							)})`,
-						}}
-					/>
-					<div className='category-content-wrapper'>
-						<div className='category-title'>
-							<span>{title}</span>
-						</div>
-						{cityName ? (
-							<div className='category-cityName'>
-								<span>{cityName}</span>
-							</div>
-						) : (
-							''
-						)}
+		<div
+			className={`category-card-wrapper ${className || ''} ${
+				cityName ? '' : 'no-city-name'
+			}`}
+		>
+			<div className='category-card'>
+				<div
+					className='category-image'
+					style={{
+						backgroundImage: `url(${getImgixCategoryCardImageUrl(
+							imageURL,
+						)})`,
+					}}
+				/>
+				<div className='category-content-wrapper'>
+					<div className='category-title'>
+						<span>{title}</span>
 					</div>
+					{cityName ? (
+						<div className='category-cityName'>
+							<span>{cityName}</span>
+						</div>
+					) : (
+						''
+					)}
 				</div>
 			</div>
-		</a>
-	</Link>
+		</div>
+	</a>
 );
 
-CategoryCard.propTypes = {
+CollectionCard.propTypes = {
 	title: PropTypes.string,
 	imageURL: PropTypes.string,
 	className: PropTypes.string,
@@ -62,4 +59,4 @@ CategoryCard.propTypes = {
 	clickEvent: PropTypes.func,
 };
 
-export default CategoryCard;
+export default CollectionCard;

@@ -108,8 +108,8 @@ class SearchBoxElements extends React.PureComponent {
 		}
 		if (searchLocation) {
 			trackEvent({
-				eventName: SEARCH_EVENT.SEARCH_INITIATED,
-				searchLocation,
+				eventName: 'Search Started',
+				Placement: searchLocation,
 			});
 		}
 	};

@@ -19,9 +19,16 @@ import {
 	PAYMENT_METHOD,
 	PROFILE_TYPE,
 } from 'Constants/constants';
-import { identifyGuestUser, sendVariableToDataLayer } from 'Utils/analytics';
+import {
+	identifyGuestUser,
+	sendVariableToDataLayer,
+	trackEvent,
+} from 'Utils/analytics';
 import { getSelectedInventory, isOnRequest } from 'Utils/bookingUtils';
-import { validateBookingData } from 'Utils/bookingValidationUtils';
+import {
+	validateBookingData,
+	validateUserFieldsInBookingData,
+} from 'Utils/bookingValidationUtils';
 import {
 	getBreakupObject,
 	getPricePayable,
@@ -56,11 +63,16 @@ import {
 	showUserDetailsSubtextElement,
 } from 'Utils/checkoutScreenUtils';
 import PaymentMethodSelection from 'Components/desktop/paymentMethodSelection';
-import { getBookButtonText, isComboVariant } from 'Utils/bookingFlowUtils';
+import {
+	getAnalyticsFlowType,
+	getBookButtonText,
+	isComboVariant,
+} from 'Utils/bookingFlowUtils';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import { HelpBlackSvg } from 'Assets/svg/desktop/checkoutPage';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 
 const Separator = styled.hr`
 	border-color: ${colors.GREY.E2};
@@ -137,6 +149,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			onFetchBreakup,
 			pricing,
 			paymentMethodsInfo,
+			paymentCard,
+			customPaymentFieldValues,
 		} = this.props;
 		const { checkoutStarted, paymentMethod } = this.state;
 		const { selectionMap, groupSize, id } = booking;
@@ -166,6 +180,46 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			groupSize !== prevBooking.get('groupSize')
 		) {
 			onFetchBreakup({ id, booking, pricing });
+		}
+		const userFieldsValidity = validateUserFieldsInBookingData(
+			booking,
+			this.isCombo,
+		);
+		const cartValue = getRetailPriceInUSD(breakup);
+		if (userFieldsValidity.isValid) {
+			trackEvent({
+				eventName: 'Checkout Customer Details Added',
+				'Tour Group Id': id,
+				'Flow Type': getAnalyticsFlowType(pricing),
+				'Cart Value': cartValue,
+				'Is Primary Guest Only':
+					userFieldsValidity.userFieldsSize === 1,
+			});
+		}
+		let paymentDetailsValidity;
+		if (paymentMethod === PAYMENT_METHOD.CARD) {
+			const cardValidity = validateCardDetailsInBookingData(paymentCard);
+			paymentDetailsValidity = cardValidity.isValid;
+		} else if (paymentMethod) {
+			const customFields = paymentMethodsInfo.find(
+				({ paymentMethod: method }) => method === paymentMethod,
+			)?.customFields;
+			paymentDetailsValidity = !(
+				customFields?.length > 0 &&
+				customFields.some(
+					({ id }) =>
+						!customPaymentFieldValues?.get(paymentMethod)?.get(id),
+				)
+			);
+		}
+		if (paymentDetailsValidity) {
+			trackEvent({
+				eventName: 'Checkout Payment Details Added',
+				'Tour Group Id': id,
+				'Flow Type': getAnalyticsFlowType(pricing),
+				'Cart Value': cartValue,
+				'Payment Type': paymentMethod,
+			});
 		}
 	}
 

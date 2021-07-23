@@ -27,6 +27,7 @@ import {
 } from 'Utils/cityUtils';
 import { getAlgoliaIndexSetting } from 'Utils/algoliaUtils';
 import { truncateToWord } from 'Utils/stringUtils';
+import { trackEvent } from 'Utils/analytics';
 
 /* Components/Containers */
 import Conditional from 'Components/common/conditional';
@@ -35,7 +36,11 @@ import Image from 'Components/common/image';
 
 /* Constants */
 import { strings } from 'Constants/strings';
-import { SEARCH_LOCATION, PAGE_TYPE } from 'Constants/constants';
+import {
+	SEARCH_LOCATION,
+	PAGE_TYPE,
+	SEARCH_ENTITY_TYPE,
+} from 'Constants/constants';
 
 /* Assets */
 import {
@@ -280,6 +285,51 @@ class UniversalSelectorElements extends React.Component {
 		hoveredItem: 0,
 	};
 
+	sendAnalyticsEvent = () => {
+		const { searchLocation } = this.props;
+		const {
+			universalInputValue,
+			topCitySearchCodeResults,
+			topProductSearchCodeResults,
+			topCollectionsSearchCodeResults,
+		} = this.state;
+		const numOfSuggestions =
+			topCitySearchCodeResults.length +
+			topProductSearchCodeResults.length +
+			topCollectionsSearchCodeResults.length;
+		trackEvent({
+			eventName: 'Search Suggestions Viewed',
+			Placement: searchLocation,
+			'Numbers of Suggestions': numOfSuggestions,
+			Query: universalInputValue,
+		});
+	};
+
+	componentDidUpdate(prevProps, prevState, snapshot) {
+		const {
+			universalInputValue,
+			isFetchingCityResults,
+			isFetchingCollectionsResults,
+			isFetchingExperiencesResults,
+			topCitySearchCodeResults,
+			topProductSearchCodeResults,
+			topCollectionsSearchCodeResults,
+		} = this.state;
+		if (
+			!isFetchingCollectionsResults &&
+			!isFetchingExperiencesResults &&
+			!isFetchingCityResults &&
+			universalInputValue &&
+			(topCollectionsSearchCodeResults !==
+				prevState.topCollectionsSearchCodeResults ||
+				topProductSearchCodeResults !==
+					prevState.topProductSearchCodeResults ||
+				topCitySearchCodeResults !== prevState.topCitySearchCodeResults)
+		) {
+			this.sendAnalyticsEvent();
+		}
+	}
+
 	handleUniversalSearchInput = e => {
 		this.setState(
 			{
@@ -328,7 +378,7 @@ class UniversalSelectorElements extends React.Component {
 								.then(({ hits }) => {
 									this.setState({
 										topProductSearchCodeResults: hits,
-										isFetchingExperiencesResults: true,
+										isFetchingExperiencesResults: false,
 									});
 								});
 
@@ -344,7 +394,7 @@ class UniversalSelectorElements extends React.Component {
 								.then(({ hits }) => {
 									this.setState({
 										topCollectionsSearchCodeResults: hits,
-										isFetchingCollectionsResults: true,
+										isFetchingCollectionsResults: false,
 									});
 								});
 						},
@@ -384,6 +434,30 @@ class UniversalSelectorElements extends React.Component {
 
 	handleSearchButton = searchPageUrl => {
 		if (searchPageUrl) Router.push(searchPageUrl);
+	};
+
+	handleResultsClick = searchType => {
+		let entityType = SEARCH_ENTITY_TYPE.EXPERIENCE;
+		switch (searchType) {
+			case 'city':
+				entityType = SEARCH_ENTITY_TYPE.CITY;
+				break;
+			case 'collections':
+				entityType = SEARCH_ENTITY_TYPE.COLLECTION;
+				break;
+			case 'product':
+				entityType = SEARCH_ENTITY_TYPE.EXPERIENCE;
+				break;
+			default:
+				entityType = SEARCH_ENTITY_TYPE.EXPERIENCE;
+				break;
+		}
+		trackEvent({
+			eventName: 'Search Results Clicked',
+			'Result Type': entityType,
+			Placement: 'Suggestions',
+			Query: this.state.universalInputValue,
+		});
 	};
 
 	handleKeyBoardKeys = event => {
@@ -658,7 +732,12 @@ class UniversalSelectorElements extends React.Component {
 										}`
 									}
 								>
-									<SearchResultLinks className='city-link-desktop'>
+									<SearchResultLinks
+										className='city-link-desktop'
+										onClick={() =>
+											this.handleResultsClick(searchType)
+										}
+									>
 										<div className={'icon-container'}>
 											{searchTypeIcon}
 										</div>
