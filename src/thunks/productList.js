@@ -13,13 +13,13 @@ import {
 import { GLOBAL_CITY_CODE } from 'Constants/constants';
 
 export const fetchProductList = ({
-	 cityCode,
-	 params,
-	 nextPageUrl = null,
-	 limit = 12,
-	 useSeatmapPrices = false,
-	 lang = 'en',
-	 req,
+	cityCode,
+	params,
+	nextPageUrl = null,
+	limit = 12,
+	useSeatmapPrices = false,
+	lang = 'en',
+	req,
 }) => (dispatch, getState) => {
 	const currencyCode = getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currencyCode);
@@ -29,8 +29,8 @@ export const fetchProductList = ({
 	const url = nextPageUrl
 		? `${getApiCDNBaseUrl({ state: getState() })}${nextPageUrl}`
 		: `${getApiCDNBaseUrl({
-			state: getState(),
-		})}/api/v6/tour-groups/list-by/city/${cityCode}?${params}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
+				state: getState(),
+		  })}/api/v6/tour-groups/list-by/city/${cityCode}?${params}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
 	if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 	dispatch(requestProductList({ cityCode, params }));
@@ -57,14 +57,14 @@ export const fetchProductList = ({
 };
 
 export const fetchProductListByCategoryId = ({
-	 cityCode = GLOBAL_CITY_CODE,
-	 categoryId,
-	 params,
-	 nextPageUrl = null,
-	 limit = 12,
-	 useSeatmapPrices = false,
-	 lang = 'en',
-	 req,
+	cityCode = GLOBAL_CITY_CODE,
+	categoryId,
+	params,
+	nextPageUrl = null,
+	limit = 12,
+	useSeatmapPrices = false,
+	lang = 'en',
+	req,
 }) => (dispatch, getState) => {
 	const currencyCode = getCurrentCurrency(getState());
 	const currencyParam = getApiCurrencyParameter(currencyCode);
@@ -76,8 +76,8 @@ export const fetchProductListByCategoryId = ({
 	const url = nextPageUrl
 		? `${getApiCDNBaseUrl({ state: getState() })}${nextPageUrl}`
 		: `${getApiCDNBaseUrl({
-			state: getState(),
-		})}/api/v6/tour-groups/list-by/category/${categoryId}?${params}${cityParams}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
+				state: getState(),
+		  })}/api/v6/tour-groups/list-by/category/${categoryId}?${params}${cityParams}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
 	if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 	dispatch(requestProductList({ cityCode, params }));
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
@@ -122,8 +122,8 @@ export const fetchProductListBySubCategoryId = ({
 	const url = nextPageUrl
 		? `${getApiCDNBaseUrl({ state: getState() })}${nextPageUrl}`
 		: `${getApiCDNBaseUrl({
-			state: getState(),
-		})}/api/v6/tour-groups/list-by/sub-category/${subCategoryId}?${params}${cityParams}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
+				state: getState(),
+		  })}/api/v6/tour-groups/list-by/sub-category/${subCategoryId}?${params}${cityParams}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
 	if (!shouldFetch(getState(), url, 120)) return Promise.resolve();
 
 	dispatch(requestProductList({ cityCode, params }));
@@ -168,7 +168,7 @@ export const fetchProductListByTag = ({
 		? `${getApiCDNBaseUrl({ state: getState() })}${nextPageUrl}`
 		: `${getApiCDNBaseUrl({
 				state: getState(),
-		  })}/api/v5/tour-group/list-by/tag/${tag}?${params}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
+		  })}/api/v6/tour-groups/list-by/tag/${tag}?${params}${limitParam}${currencyParam}${langParam}&use-seatmap-prices=${useSeatmapPrices}${unavailableTours}`;
 
 	dispatch(requestProductList({ cityCode, params }));
 	const options = req ? { headers: { cookie: req.headers.cookie } } : {};
