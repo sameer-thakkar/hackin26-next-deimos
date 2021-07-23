@@ -10,6 +10,7 @@ import Conditional from 'Components/common/conditional';
 import ShimmerBlock from 'Components/desktop/shimmerBlock';
 import DateListWrapper from 'Containers/desktop/dateListWrapper';
 import ReadMoreBox from 'Components/common/readMoreBox';
+import DangerousHTML from 'Components/common/dangerousHTML';
 
 /* Assets */
 import {
@@ -208,10 +209,10 @@ const productInclusionsSection = ({ picksInfoIds, picksTourInfo }) =>
 	picksInfoIds.map((id, index) => {
 		const inclusionInfo = picksTourInfo[id]?.inclusions
 			.replace(/<li>/g, '')
-			.replace(/<[/]li>/g, ':')
+			.replace(/<[/]li>/g, '--')
 			.replace(/<ul>/g, '')
 			.replace(/<[/]ul>/g, '')
-			.split(':');
+			.split('--');
 		if (inclusionInfo) inclusionInfo.splice(-1, 1);
 		const elementClassName = classNames({
 			'no-margin-right': index === picksInfoIds.length - 1,
@@ -226,7 +227,12 @@ const productInclusionsSection = ({ picksInfoIds, picksTourInfo }) =>
 					expandedClassName={`inclusion_${id}`}
 				>
 					{inclusionInfo.map(info => (
-						<InclusionElement key={id}>{info}</InclusionElement>
+						<InclusionElement key={id}>
+							<DangerousHTML
+								html={info}
+								className={`content-html table-text`}
+							/>
+						</InclusionElement>
 					))}
 				</ReadMoreBox>
 			</TableRowElement>
@@ -299,8 +305,7 @@ const productBookNowSection = ({ picksInfoIds, picksTourInfo, lang }) =>
 			'no-heading-element': true,
 			'more-details': true,
 		});
-		const urlSlug =
-			picksTourInfo[id]?.urlSlugs[getApiString(lang) || 'EN'];
+		const urlSlug = picksTourInfo[id]?.urlSlugs[getApiString(lang) || 'EN'];
 		return (
 			<TableRowElement className={elementClassName} key={id}>
 				<BookNowLink id={id} lang={lang} />

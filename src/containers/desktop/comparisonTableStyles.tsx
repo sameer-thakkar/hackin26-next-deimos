@@ -144,4 +144,12 @@ export const InclusionsContainer = styled.div`
 	width: 100%;
 	margin-bottom: 0.8em;
 	align-items: center;
+	.table-text {
+		color: ${colors.GREY['44']};
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+	}
+	.table-text.a {
+		color: ${colors.GREY['44']};
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+	}
 `;
