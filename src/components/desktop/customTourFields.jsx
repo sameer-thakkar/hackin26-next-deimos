@@ -205,10 +205,15 @@ const CustomTourFieldsSection = ({
 		const primaryGuestFields = userFields
 			?.get(0)
 			?.map((field, index) => getField(field, index, 0));
+		const hasPrimaryGuestFields = primaryGuestFields?.some(
+			field => !!field,
+		);
 
 		return (
 			<>
-				<Conditional if={requiresMultipleGuestDetails}>
+				<Conditional
+					if={hasPrimaryGuestFields && requiresMultipleGuestDetails}
+				>
 					<GuestTitle>{strings.PRIMARY_GUEST}</GuestTitle>
 				</Conditional>
 				<FieldsContainer>{primaryGuestFields}</FieldsContainer>
