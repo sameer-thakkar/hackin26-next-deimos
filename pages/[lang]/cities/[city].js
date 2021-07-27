@@ -123,7 +123,7 @@ CityPage.getInitialProps = async ({
 	const cityLatitude = citiesMap.getIn([cityCode, 'latitude']);
 	const cityLongitude = citiesMap.getIn([cityCode, 'longitude']);
 	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
-		redirectTo(res, `${correctLangUrl}${location.search}`);
+		redirectTo(res, `${correctLangUrl}${location.search}`, 301);
 	}
 	/* PreRender Server Functions */
 

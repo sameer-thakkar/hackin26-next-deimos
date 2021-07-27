@@ -212,7 +212,7 @@ CollectionsPage.getInitialProps = async ({
 		redirectTo(
 			res,
 			`/${lang ? `${lang}/` : ''}redirect/-e-${redirectedTourId}`,
-			302,
+			301,
 		);
 	}
 	const correctUrlSlug = urlSlugsMutable[getApiString(lang)|| 'EN'];
