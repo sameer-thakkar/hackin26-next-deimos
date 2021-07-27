@@ -1557,7 +1557,7 @@ export const ES = {
 		EU_HEADING: 'Se requiere el certificado COVID de la UE',
 		EU_PREFIX: 'Atención: ',
 		EU_DESCRIPTION:
-			'A partir del 21 de julio, todos los visitantes mayores de 11 años deben presentar un certificado COVID de la UE',
+			'A partir del 21 de julio, todos los visitantes mayores de 18 años deben presentar un certificado COVID de la UE',
 		GENERAL_DESCRIPTION: {
 			START: 'Headout ha lanzado la campaña',
 			MID: 'Experiencias Seguras',

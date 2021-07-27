@@ -1517,7 +1517,7 @@ export const NL = {
 		EU_HEADING: 'EU Covid-certificaat vereist',
 		EU_PREFIX: 'Opmerking: ',
 		EU_DESCRIPTION:
-			'Vanaf 21 juli moeten alle bezoekers ouder dan 11 jaar een EU COVID-certificaat kunnen tonen.',
+			'Vanaf 21 juli moeten alle bezoekers ouder dan 18 jaar een EU COVID-certificaat kunnen tonen.',
 		GENERAL_DESCRIPTION: {
 			START: 'Headout presenteert ',
 			MID: 'Veilige Ervaringen',
