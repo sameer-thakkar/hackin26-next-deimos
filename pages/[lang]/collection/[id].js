@@ -5,7 +5,7 @@ import { fromJS } from 'immutable';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
-import { getDiscoverableCityCodes } from 'Utils/stateUtils';
+import { getDiscoverableCityCodes, getProductCard } from 'Utils/stateUtils';
 import {
 	getApiString,
 	getCurrentUrl,
@@ -209,9 +209,10 @@ CollectionsPage.getInitialProps = async ({
 	} = collectionInfo;
 	const redirectedTourId = getRedirectedExperienceId(collectionInfo);
 	if(redirectedTourId){
+		const tourUrlSlug = getProductCard(store.getState(), redirectedTourId)?.getIn(['urlSlugs', getApiString(lang) || 'EN' ]);
 		redirectTo(
 			res,
-			`/${lang ? `${lang}/` : ''}redirect/-e-${redirectedTourId}`,
+			tourUrlSlug,
 			301,
 		);
 	}

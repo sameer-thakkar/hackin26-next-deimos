@@ -39,7 +39,7 @@ import {
 	COLLECTION_PAGE_SECTIONS,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import { redirectionInfo } from 'Constants/collectionToCategoryRedirection';
+import { redirectionInfo } from 'Static/json/collectionToCategoryRedirection';
 
 type OwnPropsType = {
 	id?: string;
