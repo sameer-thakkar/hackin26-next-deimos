@@ -1,7 +1,16 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+
 import ArrowButton from './arrowButton';
 import Conditional from 'Components/common/conditional';
+
+const ArrowButtonWrapper = styled.div`
+	position: relative;
+	height: 100%;
+	width: 3.6em;
+	z-index: 10;
+`;
 
 const ArrowButtonList = ({
 	children,
@@ -14,24 +23,24 @@ const ArrowButtonList = ({
 }) => (
 	<div className='arrow-button-list-wrapper'>
 		<Conditional if={!hidePrev}>
-			<div
-				className={`prev-button-wrapper arrow-button-wrapper ${
+			<ArrowButtonWrapper
+				className={`arrow-button-wrapper prev-button-wrapper ${
 					isCollectionCarousel ? 'adjust-top' : ''
 				}`}
 				onClick={onPrev}
 			>
 				<ArrowButton className='prev-button' flatArrows={flatArrows} />
-			</div>
+			</ArrowButtonWrapper>
 		</Conditional>
 		<Conditional if={!hideNext}>
-			<div
-				className={`next-button-wrapper arrow-button-wrapper ${
+			<ArrowButtonWrapper
+				className={`arrow-button-wrapper next-button-wrapper ${
 					isCollectionCarousel ? 'adjust-top' : ''
 				}`}
 				onClick={onNext}
 			>
 				<ArrowButton className='next-button' flatArrows={flatArrows} />
-			</div>
+			</ArrowButtonWrapper>
 		</Conditional>
 		<Conditional if={children}>
 			<div
