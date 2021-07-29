@@ -134,7 +134,7 @@ function MissingAnyInfo() {
 					<span>
 						{strings.PPMO_LET_US_KNOW}
 						{PlatformUtils.isDesktop()
-							? `${lang === 'pt' ? 'chat' : strings.PPMI_CHAT}`
+							? ` ${strings.PPMI_CHAT.toLowerCase()}.`
 							: chatHtml}
 					</span>
 				</Title>

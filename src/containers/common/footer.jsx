@@ -36,6 +36,202 @@ import {
 } from 'Utils/urlUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
+import styled from 'styled-components';
+import TYPE_LABELS from 'Static/typography/labels';
+import { tokens, getFontDetailsByLabel } from '@headout/aer';
+
+const breakpoint = 700;
+
+const FooterHeading = styled.div`
+	margin-bottom: 1.6em;
+
+	&& > span {
+		${() => getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
+		color: ${tokens.colors.GRAY.G2};
+	}
+`;
+
+const PoweredByLogo = styled.div`
+	margin-top: 1em;
+`;
+
+const FooterColumn = styled.div`
+	&& > a {
+		${() => getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
+		color: ${tokens.colors.GRAY.G3};
+		margin-bottom: 1.2rem;
+		display: block;
+	}
+
+	@media (max-width: ${breakpoint}px) {
+		margin-bottom: 4rem;
+	}
+`;
+
+const FooterBottom = styled.div`
+	@media (min-width: 700px) {
+		width: 100%;
+		grid-row: 2;
+		border-top: 1px solid ${tokens.colors.GRAY.G6};
+		grid-column: 1 / span all;
+		padding: 1.6em 0;
+		display: flex;
+		justify-content: space-between;
+		margin-top: 6.4em;
+
+		.social-media-links {
+			svg {
+				margin-right: 0;
+				margin-left: 1.6em;
+			}
+		}
+	}
+
+	@media (max-width: ${breakpoint}px) {
+		grid-area: bottom;
+		display: flex;
+		flex-direction: column-reverse;
+		padding: 1rem 0 3rem;
+	}
+`;
+
+const FooterBottomLinks = styled.div`
+	&& > a,
+	&& > div {
+		${() => getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
+		color: ${tokens.colors.GRAY.G2};
+	}
+
+	@media (min-width: ${breakpoint}px) {
+		display: grid;
+		grid-auto-flow: column;
+		column-gap: 1.6em;
+	}
+
+	@media (max-width: ${breakpoint}px) {
+		margin-top: 2em;
+		display: flex;
+		flex-wrap: wrap;
+
+		a,
+		div {
+			margin-right: 1em;
+			margin-bottom: 1em;
+		}
+	}
+`;
+
+const Branding = styled.div`
+	.logo-wrapper {
+		display: flex;
+		justify-content: center;
+		flex-direction: column;
+
+		@media (min-width: ${breakpoint}px) {
+			margin-right: 4em;
+		}
+
+		@media (max-width: ${breakpoint}px) {
+			grid-area: logo;
+			margin-bottom: 4rem;
+		}
+
+		.main-logo-wrapper {
+			height: 1.6em;
+
+			img {
+				height: 100%;
+			}
+		}
+	}
+
+	// desktop
+	@media (min-width: ${breakpoint}px) {
+		max-width: 36em;
+	}
+
+	// mobile
+	@media (max-width: ${breakpoint}px) {
+		display: contents;
+
+		.headout-description {
+			display: none;
+		}
+
+		.made-with-love {
+			grid-area: love;
+			padding-top: 3rem;
+			border-top: 1px solid ${tokens.colors.GRAY.G6};
+		}
+	}
+`;
+
+const BrandingPara = styled.div`
+	padding-top: 1.6em;
+
+	&& > span {
+		${() => getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)}
+		color: ${tokens.colors.GRAY.G3};
+	}
+`;
+
+const AddressContainer = styled.div`
+	margin-top: 4.8em;
+
+	@media (max-width: ${breakpoint}px) {
+		grid-area: address;
+	}
+`;
+
+const AddressBlock = styled.div`
+	${() => getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)}
+	color: ${tokens.colors.GRAY.G3};
+	margin-bottom: 0.8em;
+`;
+
+const FooterBody = styled.div`
+	a {
+		text-decoration: none;
+		color: ${tokens.colors.GRAY.G3};
+		transition: color 0.2s ease;
+
+		&:hover {
+			color: #ec1943;
+		}
+	}
+
+	display: grid;
+	margin: auto;
+
+	// desktop
+	@media (min-width: ${breakpoint}px) {
+		width: 120em;
+		padding: 1em;
+		padding-top: 6.4em;
+		grid-template-columns: 2fr 1fr 1fr 1fr;
+		justify-items: flex-start;
+		column-gap: 4em;
+	}
+
+	// mobile
+	@media (max-width: ${breakpoint}px) {
+		grid-template-areas: 'logo logo' 'cities about' 'partner partner' 'bottom bottom' 'love love' 'address address';
+		border-top: 1px solid ${tokens.colors.GRAY.G6};
+		padding: 4rem 1.75em 5rem 3rem;
+
+		.footer-cities {
+			grid-area: cities;
+		}
+
+		.footer-about {
+			grid-area: about;
+		}
+
+		.footer-partner {
+			grid-area: partner;
+		}
+	}
+`;
 
 const FooterElements = props => {
 	const {
@@ -97,9 +293,9 @@ const FooterElements = props => {
 	if (shouldHideFooter()) return null;
 
 	return (
-		<div className='footer-wrapper' itemScope>
-			<div className='footer'>
-				<div className='branding'>
+		<div>
+			<FooterBody>
+				<Branding>
 					<Logo
 						clickUrl={
 							getWhitelistedCategoryUrl({ host }) ||
@@ -115,50 +311,47 @@ const FooterElements = props => {
 						ampHeight={22}
 					/>
 					<Conditional if={showLogo && showPoweredLogo}>
-						<div className='powered-by-logo-image-wrapper'>
+						<PoweredByLogo>
 							<img
 								src={POWERED_BY_HEADOUT}
 								className='powered-by-logo-image'
 								alt='Powered By Headout'
 							/>
-						</div>
+						</PoweredByLogo>
 					</Conditional>
-					<div className='headout-description'>
+					<BrandingPara className='headout-description'>
 						<span>{strings.FT_HEADOUT_EXPERIENCE}</span>
-					</div>
-					<div className='made-with-love'>
-						<LSpan className='text'>
-							{strings.FT_MADE_WITH_LOVE_IN_HEADOUT}
-						</LSpan>
-					</div>
+					</BrandingPara>
+					<BrandingPara className='made-with-love'>
+						<LSpan>{strings.FT_MADE_WITH_LOVE_IN_HEADOUT}</LSpan>
+					</BrandingPara>
 
-					<div className='headout-address'>
-						<div className='address-block'>
+					<AddressContainer>
+						<AddressBlock>
 							Headout, Inc.
 							<br />
 							1501 Broadway, 12th Floor, Suite 12036, New York, NY
 							10036
-						</div>
-
-						<div className='address-block'>
+						</AddressBlock>
+						<AddressBlock>
 							Headout UK Ltd
 							<br />
 							14 Grays Inn Road, London, WC1X 8HN, UK
-						</div>
-						<div className='address-block'>
+						</AddressBlock>
+						<AddressBlock>
 							Headout Technologies - FZE
 							<br />
 							DSO-THUB-1D-FXD-175, Dubai Silicon Oasis, Dubai, UAE
-						</div>
-					</div>
-				</div>
+						</AddressBlock>
+					</AddressContainer>
+				</Branding>
 				<Conditional if={showCitiesList}>
-					<div className='cities'>
-						<div className='footer-heading'>
+					<FooterColumn className='footer-cities'>
+						<FooterHeading>
 							<LSpan>
 								{strings.STICKY_FOOTER.HEADING.CITIES}
 							</LSpan>
-						</div>
+						</FooterHeading>
 						{TOP_PERFORMING_CITIES.map((item, index) => {
 							const currentLang = languageCode
 								? languageCode
@@ -193,12 +386,12 @@ const FooterElements = props => {
 						>
 							<a>{getShowMoreText()}</a>
 						</Link>
-					</div>
+					</FooterColumn>
 				</Conditional>
-				<div className='about-us'>
-					<div className='footer-heading'>
+				<FooterColumn className='footer-about'>
+					<FooterHeading>
 						<LSpan>{strings.CMN_HEADOUT}</LSpan>
-					</div>
+					</FooterHeading>
 					<Link prefetch={false} as={'/about-us'} href={'/about-us'}>
 						<a rel='noreferrer noopener' target='_blank'>
 							{strings.FT_ABOUT_US}
@@ -227,12 +420,11 @@ const FooterElements = props => {
 							{strings.FT_COMPANY_BLOG}
 						</a>
 					</Link>
-				</div>
-				<div className='partner'>
-					<div className='footer-heading'>
+				</FooterColumn>
+				<FooterColumn className='footer-partner'>
+					<FooterHeading>
 						<LSpan>{strings.CMN_PARTNERS}</LSpan>
-					</div>
-
+					</FooterHeading>
 					<Link href={JOIN_HEADOUT_LINK} prefetch={false}>
 						<a rel='noreferrer noopener' target='_blank'>
 							{strings.FT_JOIN_HEADOUT}
@@ -248,9 +440,9 @@ const FooterElements = props => {
 							{strings.FT_AFFILIATES_PORTAL}
 						</a>
 					</Link>
-				</div>
-				<div className='footer-bottom'>
-					<div className='footer-bottom-links'>
+				</FooterColumn>
+				<FooterBottom>
+					<FooterBottomLinks>
 						<div>© Headout Inc</div>
 						<Link href={'/privacy-policy'} as={'/privacy-policy'}>
 							<a rel='noreferrer noopener' target='_blank'>
@@ -266,11 +458,10 @@ const FooterElements = props => {
 								{strings.FT_TERMS_USE}
 							</a>
 						</Link>
-					</div>
-
+					</FooterBottomLinks>
 					<SocialMedia />
-				</div>
-			</div>
+				</FooterBottom>
+			</FooterBody>
 		</div>
 	);
 };
