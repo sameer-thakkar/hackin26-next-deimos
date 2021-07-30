@@ -30,12 +30,7 @@ const LogoSection = ({
 		PlatformUtils.isDesktop() &&
 		host.startsWith('book.');
 
-	const {
-		logoUrl = 'https://cdn-imgix-open.headout.com/logo/svg/headout_logo_new.svg',
-		showLogo = true,
-		showPoweredLogo,
-		redirectUrl,
-	} = {};
+	const { logoUrl, showLogo = true, showPoweredLogo, redirectUrl } = logo;
 
 	const linkUrl = redirectUrl || clickUrl;
 
