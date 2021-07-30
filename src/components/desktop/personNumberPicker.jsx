@@ -11,6 +11,8 @@ import {
 
 import chevronDown from 'Static/svg/desktop/chevronDown.svg';
 import { isBroadwayShow } from 'Utils/bookingUtils';
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
 
 export default class PersonNumberPicker extends PersonNumberPickerBase {
 	onChange = selectedItem => {
@@ -79,17 +81,25 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 		const selectedIndex = this.findSelectedIndex(options, selectedNumber);
 
 		return (
-			<Container justify='between' tailwind='mb-4 w-full'>
+			<Container justify='between' tailwind='mb-3 w-full'>
 				<ContainerItem width='1/2'>
 					<Container direction='col' justify='center'>
 						<ContainerItem>
-							<Text size='2' weight='bold'>
+							<Text
+								className='block'
+								color={colors.GREY_DS.G2}
+								typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
+							>
 								{displayName}
 							</Text>
 						</ContainerItem>
 
-						<ContainerItem>
-							<Text size='2' color='grey'>
+						<ContainerItem tailwind='mt-1'>
+							<Text
+								className='block'
+								typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+								color={colors.GREY_DS.G3}
+							>
 								{profileText}
 							</Text>
 						</ContainerItem>
@@ -99,17 +109,22 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 				<ContainerItem width='1/4' tailwind='ml-3 justify-end pr-3'>
 					<Container direction='col' justify='center' align='end'>
 						<ContainerItem>
-							<Text size='2' weight='bold'>
+							<Text
+								typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
+								className='block'
+								color={colors.GREY_DS.G2}
+							>
 								{price}
 							</Text>
 						</ContainerItem>
 
 						<Conditional if={cutPrice}>
-							<ContainerItem>
+							<ContainerItem tailwind='mt-1'>
 								<Text
-									size='2'
-									color='grey'
+									color={colors.GREY_DS.G4}
 									tailwind='line-through'
+									typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+									className='block'
 								>
 									{cutPrice}
 								</Text>
@@ -119,12 +134,13 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 				</ContainerItem>
 
 				<ContainerItem width='1/8' tailwind='ml-3 justify-end'>
-					<Container tailwind='w-full'>
+					<Container tailwind='w-full justify-end'>
 						<Dropdown
 							value={options[selectedIndex]}
 							options={options}
 							handleChange={this.onChange}
 							iconSrc={chevronDown}
+							color={colors.GREY_DS.G2}
 						/>
 					</Container>
 				</ContainerItem>

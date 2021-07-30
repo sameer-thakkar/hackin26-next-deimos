@@ -2,6 +2,7 @@ import { List } from 'immutable';
 import {
 	FLEXIBLE_START_TIME,
 	FREE_AG_TAG_PREFIX,
+	INFORMATION_BANNER_TYPE,
 	INVENTORY_TYPE,
 	PRODUCT_TAG_TYPE,
 } from 'Constants/constants';
@@ -10,6 +11,7 @@ import { takeOutKeys } from 'Utils/gen';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getFlexiTours } from 'Utils/bookingFlowUtils';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
+import { getCancellationDayAndTime, getDurationInHours } from './dateUtils';
 
 export const getDuration = (duration, inventoryType) => {
 	if (inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION) {
@@ -153,4 +155,57 @@ export const shouldShowFreeAudioguide = ({ tourId, productAllTags, hsid }) => {
 			false,
 		) === 'SHOW'
 	);
+};
+
+export const getCancellationPolicy = ({
+	selectedTourCancellationPolicy,
+	selectedDate,
+	selectedTime,
+	type = INFORMATION_BANNER_TYPE.CANCELLATION_INFO,
+}) => {
+	if (
+		!selectedTourCancellationPolicy &&
+		type === INFORMATION_BANNER_TYPE.CANCELLATION_INFO
+	) {
+		return null;
+	}
+	let durationInHours;
+	if (selectedTourCancellationPolicy) {
+		const { cancellableUpTo, cancellable } = selectedTourCancellationPolicy;
+		if (
+			!cancellable &&
+			type === INFORMATION_BANNER_TYPE.CANCELLATION_INFO
+		) {
+			return null;
+		}
+		durationInHours =
+			cancellableUpTo !== null
+				? getDurationInHours(cancellableUpTo)
+				: undefined;
+	}
+	let cancellationTypeContent = null;
+	if (durationInHours !== undefined) {
+		let cancellationDateTime = getCancellationDayAndTime({
+			selectedDate,
+			selectedTime,
+			durationInHours,
+		});
+		if (!cancellationDateTime) {
+			return null;
+		} else {
+			const { date, time, year, month } = cancellationDateTime;
+			cancellationTypeContent =
+				durationInHours === 0
+					? strings.FREE_CANCELLATION_BANNER.CANCELLATION_ANYTIME
+					: strings.formatString(
+							strings.FREE_CANCELLATION_BANNER
+								.CANCELLATION_UNTIL_X_DATE_Y_TIME,
+							time,
+							date,
+							month,
+							year,
+					  );
+		}
+		return cancellationTypeContent;
+	}
 };

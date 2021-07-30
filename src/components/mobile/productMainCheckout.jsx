@@ -309,7 +309,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 
 	getButtonAction = () => ({
 		callToAction: this.state.isBookingDetailsError
-			? strings.CP_ADD_DETAILS
+			? strings.CP_ADD_DETAILS.toLowerCase()
 			: this.getButtonText(),
 		onClickCallback: this.onClickBook,
 	});
@@ -340,13 +340,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 	}
 
 	render() {
-		const {
-			booking,
-			host,
-			onPromoCodeInputChange,
-			product,
-			productTags,
-		} = this.props;
+		const { booking, host, onPromoCodeInputChange } = this.props;
 		const {
 			isKeyBoardOpen,
 			isErrorCardShown,
@@ -365,9 +359,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		const { pricePayable, profileType } = this.getProcessedData();
 		const { callToAction, onClickCallback } = this.getButtonAction();
 		const bookingStatus = this.getBookingStatus(booking);
-		const { cancellationPolicy } = product;
-		const selectedTourCancellationPolicy =
-			cancellationPolicy?.get(`${selectedTourId}`) || null;
 
 		return (
 			<div
@@ -376,13 +367,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				}`}
 			>
 				<div className='checkout-page-container'>
-					<CheckoutInformationalBanner
-						selectedTourCancellationPolicy={
-							selectedTourCancellationPolicy
-						}
-						booking={booking}
-						type={getCheckoutInfoBannerType({ productTags })}
-					/>
 					<BookingSummaryCard
 						onPromoCodeApply={this.handlePromoCodeApply}
 						onPromoCodeInputChange={onPromoCodeInputChange}

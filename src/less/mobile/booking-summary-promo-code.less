@@ -40,8 +40,8 @@
 
 			&.shown {
 				display: grid;
-				grid-template-columns: 2fr 1fr;
-				grid-template-rows: 1fr;
+				grid-template-columns: 1fr 9.8rem;
+				grid-column-gap: 1.6rem;
 				grid-template-areas: 'promo-input promo-button';
 				margin-top: 1.7em;
 			}
@@ -49,13 +49,6 @@
 			.promo-code-field-wrapper {
 				grid-area: promo-input;
 				justify-self: start;
-			}
-
-			.promo-code-apply-button {
-				grid-area: promo-button;
-				justify-self: stretch;
-				align-self: start;
-				font-size: 1.4em;
 			}
 		}
 

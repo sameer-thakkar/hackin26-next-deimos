@@ -11,17 +11,22 @@
 		display: flex;
 
 		&.selection-wrapper {
-			border: 1px solid @gray-e2;
+			border: .1rem solid @gray-e2;
+			border-radius: .4rem;
 
 			.icon {
-				margin-right: 32px;
+				margin-right: 16px;
 			}
 		}
 
 		span {
-			font-family: @font-family;
-			font-size: 16px;
-			line-height: 16px;
+			font-family: halyard-text, sans-serif;
+			font-size: 15px;
+			font-weight: 300;
+			font-style: normal;
+			font-feature-settings: "SS04";
+			line-height: 20px;
+			letter-spacing: 0px;
 		}
 
 		svg {
@@ -43,7 +48,7 @@
 
 	&.modal-open {
 		.selection-wrapper {
-			border: 1px solid @cyan;
+			border: 1px solid @gray-44;
 
 			.down-arrow {
 				transform: rotate(180deg);

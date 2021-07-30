@@ -1,11 +1,28 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
 import Conditional from '../common/conditional';
+import { getFontDetailsByLabel } from '@headout/aer';
 /* Comp */
 import LSpan from '../common/localizedTags/localizedSpan';
 /* Const */
+import TYPE_LABELS from 'Static/typography/labels';
 import { strings } from 'Constants/strings';
 import { BoltIconSvg } from 'Assets/svg/mobile/bookingPage';
+
+const Booster = styled.div`
+	display: grid;
+	grid-template-columns: 1.4rem auto;
+	grid-column-gap: 0.8rem;
+	align-items: center;
+	svg {
+		height: 1.4rem;
+		width: 1.4rem;
+	}
+	span {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+	}
+`;
 
 class AvailabilityText extends React.PureComponent {
 	static propTypes = {
@@ -22,9 +39,9 @@ class AvailabilityText extends React.PureComponent {
 		const { availability, remaining, isSeatmapFlow } = this.props;
 		if (availability === 'LIMITED' && remaining < 10 && remaining > 0) {
 			return (
-				<div className='availability-wrapper tour-info-text'>
+				<Booster>
 					<BoltIconSvg />
-					<LSpan className='availability info-text'>
+					<LSpan className='availability info-text block'>
 						<Conditional if={isSeatmapFlow}>
 							{strings.VPVI_SELLING_FAST}
 						</Conditional>
@@ -37,7 +54,7 @@ class AvailabilityText extends React.PureComponent {
 								  )}
 						</Conditional>
 					</LSpan>
-				</div>
+				</Booster>
 			);
 		}
 		return null;

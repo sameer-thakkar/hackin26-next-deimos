@@ -67,7 +67,7 @@ const HeadingBlock = styled.div`
 
 const SectionSubtext = styled.div`
 	.subtext {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 		color: ${colors.GREY['44']};
 	}
 `;
@@ -130,19 +130,35 @@ class CustomFields extends React.Component {
 			const nameIndex = userFields
 				.get(0)
 				.findIndex(item => item.get('name') === FIELD_NAME.NAME);
+			const isStoreNameEdited = userFields.getIn([
+				0,
+				nameIndex,
+				'edited',
+			]);
 			const nameInStore = userFields.getIn([0, nameIndex, 'value']);
 			const emailIndex = userFields
 				.get(0)
 				.findIndex(item => item.get('name') === FIELD_NAME.EMAIL);
+			const isMailInStoreEdited = userFields.getIn([
+				0,
+				emailIndex,
+				'edited',
+			]);
 			const emailInStore = userFields.getIn([0, emailIndex, 'value']);
-			if (nameInStore === '' || nameInStore === undefined) {
+			if (
+				nameInStore === '' ||
+				(nameInStore === undefined && !isStoreNameEdited)
+			) {
 				userFieldsName = userFields.setIn(
 					[0, nameIndex, 'value'],
 					name,
 				);
 				onSetUserDetails(id, userFieldsName);
 			}
-			if (emailInStore === '' || emailInStore === undefined) {
+			if (
+				emailInStore === '' ||
+				(emailInStore === undefined && !isMailInStoreEdited)
+			) {
 				userFieldsEmail = userFields.setIn(
 					[0, emailIndex, 'value'],
 					email,
@@ -511,7 +527,7 @@ class CustomFields extends React.Component {
 		// Showing nothing on correct HTML
 		if (name === FIELD_NAME.NAME) {
 			return (
-				<ContainerItem tailwind={`mb-4`} key={index}>
+				<ContainerItem tailwind={`mb-3`} key={index}>
 					<FormElement
 						size='full'
 						title={strings.PMPCMN_FULL_NAME}
@@ -554,7 +570,7 @@ class CustomFields extends React.Component {
 				blurHandler(phoneNoObject);
 			};
 			return (
-				<ContainerItem tailwind='mb-4' key={index}>
+				<ContainerItem tailwind='mb-3' key={index}>
 					<FormElement
 						size='full'
 						title={displayNameLabel}
@@ -602,7 +618,7 @@ class CustomFields extends React.Component {
 			};
 
 			return (
-				<ContainerItem tailwind={`mb-4`} key={index}>
+				<ContainerItem tailwind={`mb-3`} key={index}>
 					<FormElement
 						size='full'
 						title={displayNameLabel}
@@ -642,7 +658,7 @@ class CustomFields extends React.Component {
 		}
 
 		return (
-			<ContainerItem tailwind='mb-4' key={index}>
+			<ContainerItem tailwind='mb-3' key={index}>
 				<FormElement
 					size='full'
 					title={displayNameLabel}
@@ -748,7 +764,7 @@ class CustomFields extends React.Component {
 		const giftCardSameEmailError = strings.PMPCMN_BUY_CREDITS_SAME_EMAIL;
 		return (
 			<React.Fragment key='email'>
-				<ContainerItem tailwind={`mb-4`} key={index}>
+				<ContainerItem tailwind={`mb-3`} key={index}>
 					<FormElement
 						size='full'
 						title={displayNameLabel}
@@ -773,7 +789,7 @@ class CustomFields extends React.Component {
 					</FormElement>
 				</ContainerItem>
 
-				<ContainerItem tailwind={`mb-4`} key={`verify`}>
+				<ContainerItem tailwind={`mb-3`} key={`verify`}>
 					<FormElement
 						size='full'
 						title={strings.PMPCMN_CONFIRM_EMAIL}
@@ -829,7 +845,7 @@ class CustomFields extends React.Component {
 				<Conditional if={requiresMultipleGuestDetails && !this.isCombo}>
 					<GuestTitle>{strings.PRIMARY_GUEST}</GuestTitle>
 				</Conditional>
-				<ContainerItem tailwind='w-full mt-2.5'>
+				<ContainerItem tailwind='w-full mt-1.5'>
 					<Container tailwind='w-full flex-col'>
 						{primaryCustomerFormData}
 					</Container>
@@ -919,7 +935,7 @@ class CustomFields extends React.Component {
 		if (!userFields) return null;
 
 		return (
-			<Container tailwind='mr-2.5 mt-4 ml-2.5 flex-col'>
+			<Container tailwind='mr-3 mt-6 ml-3 flex-col'>
 				<HeadingBlock>
 					<SectionHeading id='user-details-title'>
 						{strings.CPUD_YOUR_DETAILS}

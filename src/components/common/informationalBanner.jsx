@@ -1,16 +1,35 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import { getFontDetailsByLabel } from '@headout/aer';
 import { strings } from 'Constants/strings';
-import EmbedSvg from './embedSVG';
-import SafetyIcon from 'Static/svg/product-card.svg';
 import { getDurationInHours } from 'Utils/dateUtils';
 import { INFORMATION_BANNER_TYPE } from 'Constants/constants';
 import Conditional from './conditional';
 import { openDiscountedFuturesModal } from 'Actions/discountedFutures';
 import { getCancellationDayAndTime } from 'Utils/dateUtils';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+import { getCancellationPolicy } from 'Utils/tourUtils';
+
+const InfoBanner = styled.div`
+	display: grid;
+	grid-template-columns: auto 1fr;
+	grid-column-gap: 0.4rem;
+	align-items: center;
+	background-color: ${colors.GREY_DS.G8};
+	color: ${colors.GREY_DS.G3};
+	padding: 1.2rem;
+	padding-right: 1.4rem;
+	border-radius: 0.4rem;
+	margin-bottom: 4rem;
+	span {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
+	}
+`;
 
 const InformationalBanner = ({
 	selectedTourCancellationPolicy,
@@ -18,66 +37,21 @@ const InformationalBanner = ({
 	booking,
 }) => {
 	const { selectedDate, selectedTime } = booking;
-	if (
-		!selectedTourCancellationPolicy &&
-		type === INFORMATION_BANNER_TYPE.CANCELLATION_INFO
-	) {
-		return null;
-	}
-	let durationInHours;
-	if (selectedTourCancellationPolicy) {
-		const { cancellableUpTo, cancellable } = selectedTourCancellationPolicy;
-		if (
-			!cancellable &&
-			type === INFORMATION_BANNER_TYPE.CANCELLATION_INFO
-		) {
-			return null;
-		}
-		durationInHours =
-			cancellableUpTo !== null
-				? getDurationInHours(cancellableUpTo)
-				: undefined;
-	}
-	let cancellationTypeContent = null;
-	if (durationInHours !== undefined) {
-		let cancellationDateTime = getCancellationDayAndTime({
-			selectedDate,
-			selectedTime,
-			durationInHours,
-		});
-		if (!cancellationDateTime) {
-			return null;
-		} else {
-			const { date, time, year, month } = cancellationDateTime;
-			cancellationTypeContent =
-				durationInHours === 0
-					? strings.FREE_CANCELLATION_BANNER.CANCELLATION_ANYTIME
-					: strings.formatString(
-							strings.FREE_CANCELLATION_BANNER
-								.CANCELLATION_UNTIL_X_DATE_Y_TIME,
-							time,
-							date,
-							month,
-							year,
-					  );
-		}
-	}
-	let bannerContent = cancellationTypeContent;
-	let symbolId = 'safety-icon';
+	const bannerContent = getCancellationPolicy({
+		selectedDate,
+		selectedTime,
+		selectedTourCancellationPolicy,
+		type,
+	});
+	if (!bannerContent) return null;
+
 	return (
 		<Conditional if={type === INFORMATION_BANNER_TYPE.CANCELLATION_INFO}>
-			<div className={'cancellation-upto-banner-container'}>
-				<div className='safety-icon-container'>
-					<EmbedSvg
-						className='safety-icon'
-						path={SafetyIcon}
-						symbolID={symbolId}
-					/>
-				</div>
+			<InfoBanner>
 				<div className={'content'}>
-					<LSpan>{bannerContent}</LSpan>
+					<LSpan className='block'>{bannerContent}</LSpan>
 				</div>
-			</div>
+			</InfoBanner>
 		</Conditional>
 	);
 };

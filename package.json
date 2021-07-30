@@ -24,7 +24,7 @@
 		}
 	},
 	"dependencies": {
-		"@headout/aer": "git+https://79a51ca7a1dd4d382d4719fc1e4f50f24605ab7a:x-oauth-basic@github.com/headout/aer.git#aa28c168bdcaca7db5e83a4a3ca99b70c191ec32",
+		"@headout/aer": "git+https://79a51ca7a1dd4d382d4719fc1e4f50f24605ab7a:x-oauth-basic@github.com/headout/aer.git#6443a633bca2062a0a9bc2d9aefc21cb355f87f9",
 		"@next/bundle-analyzer": "^9.4.1",
 		"@sentry/browser": "^6.2.1",
 		"@sentry/tracing": "^6.2.1",
@@ -93,7 +93,6 @@
 		"react-markdown": "^4.3.1",
 		"react-redux": "^7.1.1",
 		"react-scroll": "^1.7.16",
-		"react-select": "^2.3.0",
 		"react-share": "^4.2.0",
 		"react-telephone-input": "^4.73.4",
 		"react-youtube": "^7.3.0",

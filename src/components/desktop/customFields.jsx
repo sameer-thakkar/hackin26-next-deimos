@@ -108,18 +108,34 @@ class CustomFields extends React.Component {
 				.get(0)
 				.findIndex(item => item.get('name') === FIELD_NAME.NAME);
 			const nameInStore = userFields.getIn([0, nameIndex, 'value']);
+			const isStoreNameEdited = userFields.getIn([
+				0,
+				nameIndex,
+				'edited',
+			]);
 			const emailIndex = userFields
 				.get(0)
 				.findIndex(item => item.get('name') === FIELD_NAME.EMAIL);
 			const emailInStore = userFields.getIn([0, emailIndex, 'value']);
-			if (nameInStore === '' || nameInStore === undefined) {
+			const isMailInStoreEdited = userFields.getIn([
+				0,
+				emailIndex,
+				'edited',
+			]);
+			if (
+				nameInStore === '' ||
+				(nameInStore === undefined && !isStoreNameEdited)
+			) {
 				userFieldsName = userFields.setIn(
 					[0, nameIndex, 'value'],
 					name,
 				);
 				onSetUserDetails(id, userFieldsName);
 			}
-			if (emailInStore === '' || emailInStore === undefined) {
+			if (
+				emailInStore === '' ||
+				(emailInStore === undefined && !isMailInStoreEdited)
+			) {
 				userFieldsEmail = userFields.setIn(
 					[0, emailIndex, 'value'],
 					email,
@@ -490,7 +506,7 @@ class CustomFields extends React.Component {
 			return (
 				<ContainerItem
 					style={{ width: `calc(50% - 12px)` }}
-					tailwind={`mt-4 pb-2.5`}
+					tailwind={`mt-5`}
 					key={index}
 				>
 					<FormElement
@@ -537,7 +553,7 @@ class CustomFields extends React.Component {
 			return (
 				<ContainerItem
 					style={{ width: `calc(50% - 12px)` }}
-					tailwind={`mt-4 pb-2.5`}
+					tailwind={`mt-5`}
 					key={index}
 				>
 					<FormElement
@@ -589,7 +605,7 @@ class CustomFields extends React.Component {
 			return (
 				<ContainerItem
 					style={{ width: `calc(50% - 12px)` }}
-					tailwind={`mt-4 pb-2.5`}
+					tailwind={`mt-5`}
 					key={index}
 				>
 					<FormElement
@@ -633,7 +649,7 @@ class CustomFields extends React.Component {
 		return (
 			<ContainerItem
 				style={{ width: `calc(50% - 12px)` }}
-				tailwind='mt-4 pb-2.5'
+				tailwind='mt-5'
 				key={index}
 			>
 				<FormElement
@@ -743,7 +759,7 @@ class CustomFields extends React.Component {
 			<React.Fragment key='email'>
 				<ContainerItem
 					style={{ width: `calc(50% - 12px)` }}
-					tailwind={`mt-4 pb-2.5`}
+					tailwind={`mt-5`}
 					key={index}
 				>
 					<FormElement
@@ -768,7 +784,7 @@ class CustomFields extends React.Component {
 
 				<ContainerItem
 					style={{ width: `calc(50% - 12px)` }}
-					tailwind={`mt-4 pb-2.5`}
+					tailwind={`mt-5`}
 					key={`verify`}
 				>
 					<FormElement

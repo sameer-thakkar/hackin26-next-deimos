@@ -18,6 +18,7 @@ const SelectionModal = ({
 	onChange,
 	forceValidate,
 	toggleBookButton,
+	heading,
 }) => {
 	const [isModalActive, toggleModalActivation] = React.useState(false);
 	const onSelectionChange = selection => {
@@ -79,6 +80,7 @@ const SelectionModal = ({
 								toggleModalActivation(false);
 								toggleBookButton();
 							}}
+							heading={heading}
 						/>
 					</div>
 				</Modal>

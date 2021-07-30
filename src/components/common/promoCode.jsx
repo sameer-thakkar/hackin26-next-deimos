@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import withCookies from 'HOC/withCookies';
 import { formatPrice } from 'Utils/gen';
+import styled from 'styled-components';
 import {
 	getBreakupObject,
 	getCouponCashbackAmount,
@@ -30,6 +31,42 @@ import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { PromoSvg } from 'Assets/svg/desktop/checkoutPage';
 import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+
+const PromocodeContainer = styled.div`
+	display: grid;
+	grid-template-columns: auto auto;
+	grid-column-gap: 1.2rem;
+	justify-content: left;
+	margin-top: 1.2rem;
+	width: 100%;
+	input {
+		min-width: 28.2rem;
+	}
+
+	@media (max-width: 768px) {
+		grid-template-columns: auto 9.8rem;
+		justify-content: unset;
+		input {
+			min-width: unset;
+			width: 100%;
+		}
+	}
+`;
+
+const PromoCodeText = styled.div`
+	@media (max-width: 768px) {
+		svg {
+			display: none;
+		}
+		.promo-label {
+			margin: 0 !important;
+			p {
+				text-decoration: underline;
+			}
+		}
+	}
+`;
 
 class PromoCode extends React.Component {
 	static propTypes = {
@@ -122,8 +159,8 @@ class PromoCode extends React.Component {
 					<ContainerItem tailwind='items-center'>
 						<Text
 							size='1.5'
-							tailwind='ml-1 w-full'
-							style={{ minHeight: 16 }}
+							tailwind='ml-1 w-full block'
+							typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 						>
 							{getSuccessMessage()}
 						</Text>
@@ -133,10 +170,9 @@ class PromoCode extends React.Component {
 		} else if (couponError) {
 			return (
 				<Text
-					size='1.5'
-					color='rhapsody'
-					tailwind='mt-1 w-full'
-					style={{ minHeight: 16 }}
+					color={colors.PINK}
+					tailwind='mt-1 w-full block'
+					typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 				>
 					{couponError.getIn(['error', 'message'])}
 				</Text>
@@ -209,68 +245,61 @@ class PromoCode extends React.Component {
 		const breakup = getBreakupObject(booking);
 		const couponError = getCouponError(breakup);
 		return (
-			<Container direction='row' type='flex' tailwind='mt-3'>
-				<ContainerItem width='full'>
-					<Container tailwind='w-full'>
-						<ContainerItem style={{ width: '36%' }}>
-							<Input
-								size='full'
-								value={promoCode}
-								placeholder={strings.CPPC_ENTER_PROMO}
-								typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
-								handleChange={onPromoCodeInputChange}
-								maxLength='15'
-								handleReturnFun={this.onPromoCodeApply}
-								id='promo-code-input'
-								icon={isApplied ? Close : null}
-								onIconClick={this.clearPromoCode}
-								tailwind={
-									couponError ? 'border-rhapsody h-full ' : ''
-								}
-								disabled={isApplied}
-							/>
-						</ContainerItem>
+			<PromocodeContainer>
+				<Input
+					size='full'
+					value={promoCode}
+					placeholder={strings.CPPC_ENTER_PROMO}
+					typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+					handleChange={onPromoCodeInputChange}
+					maxLength='15'
+					handleReturnFun={this.onPromoCodeApply}
+					id='promo-code-input'
+					icon={promoCode ? Close : null}
+					onIconClick={this.clearPromoCode}
+					tailwind={couponError ? 'border-rhapsody h-full ' : ''}
+					disabled={isApplied}
+				/>
 
-						<ContainerItem tailwind={'ml-2 pr-1.5'}>
-							<Button
-								bgcolor={isApplied ? 'daddy-grey' : 'teal'}
-								handleClick={this.onPromoCodeApply}
-								width='full'
-								id='apply-promo'
-							>
-								<Text
-									color='white'
-									className='block'
-									typeSetLabel={TYPE_LABELS.BUTTON_MEDIUM}
-								>
-									{strings.CPPC_APPLY}
-								</Text>
-							</Button>
-						</ContainerItem>
-					</Container>
-				</ContainerItem>
-			</Container>
+				<Button
+					bgcolor={isApplied ? colors.GREY.DA : colors.BEACH}
+					handleClick={this.onPromoCodeApply}
+					width='full'
+					id='apply-promo'
+					tailwind={`pl-3 pr-3 capitalize rounded-ds-sm`}
+					typeSetLabel={TYPE_LABELS.BUTTON_MEDIUM}
+				>
+					<Text
+						color='white'
+						className='block'
+						typeSetLabel={TYPE_LABELS.BUTTON_MEDIUM}
+					>
+						{strings.CPPC_APPLY?.toLowerCase()}
+					</Text>
+				</Button>
+			</PromocodeContainer>
 		);
 	};
 
 	showPromoInputText = () => (
-		<Container tailwind='mt-2' align='center'>
-			<div
+		<Container tailwind='mt-3' align='center'>
+			<PromoCodeText
 				onClick={this.showPromoCode}
 				style={{ cursor: 'pointer', display: 'flex' }}
 			>
 				<ContainerItem style={{ marginTop: 3 }}>
 					<PromoSvg className='w-2 h-2 mb-.25' />
 				</ContainerItem>
-				<ContainerItem tailwind='ml-1'>
+				<ContainerItem tailwind='ml-1 promo-label'>
 					<Text
 						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
-						color='teal'
+						color={colors.BEACH}
+						className='block'
 					>
 						{strings.CPPC_HAVE_COUPON}
 					</Text>
 				</ContainerItem>
-			</div>
+			</PromoCodeText>
 		</Container>
 	);
 
@@ -288,8 +317,8 @@ class PromoCode extends React.Component {
 
 		const cashBackHTML = (
 			<Text
-				size='1.5'
-				color='rhapsody'
+				typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+				color={colors.PINK}
 				tailwind='mt-1 w-full'
 				style={{ minHeight: 16 }}
 			>

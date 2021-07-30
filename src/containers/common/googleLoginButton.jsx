@@ -15,6 +15,40 @@ import embedScript from 'Components/common/embedScript';
 import { getGoogleAppClientId } from 'Utils/keyUtils';
 import { GoogleIconSvg } from 'Assets/svg/signIn';
 import { error as logError } from 'Utils/logUtils';
+import colors from 'Static/typography/colors';
+import { getFontDetailsByLabel } from '@headout/aer';
+import TYPE_LABELS from 'Static/typography/labels';
+import styled from 'styled-components';
+
+const GoogleButton = styled.div`
+	&.google-login-btn {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 1.4rem 1rem;
+		background: ${colors.WHITE};
+		cursor: pointer;
+		border-radius: 0.6rem;
+		transition: all 0.2s ease-in-out 0;
+		border: 1px solid ${colors.GREY_DS.G6};
+		column-gap: 0.8rem;
+
+		svg {
+			width: 1.6rem;
+			height: 1.6rem;
+		}
+
+		span {
+			color: ${colors.GREY_DS.G2} !important;
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		}
+	}
+
+	&.google-login-btn-disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
+`;
 
 class GoogleLoginButtonElements extends React.Component {
 	static propTypes = {
@@ -142,15 +176,15 @@ class GoogleLoginButtonElements extends React.Component {
 		return (
 			<Conditional if={showGoogleLogin}>
 				<GoogleAuth key='google-auth' host={host} />
-				<div
+				<GoogleButton
 					onClick={() => this.handleClick()}
-					className={`login-button google-login-button ${
-						loading ? 'google-login-button-disabled' : ''
+					className={`login-btn google-login-btn ${
+						loading ? 'google-login-btn-disabled' : ''
 					}`}
 				>
 					<GoogleIconSvg className='google-svg' />
 					<LSpan>{strings.CNF_CONTINUE.TITLE.GOOGLE}</LSpan>
-				</div>
+				</GoogleButton>
 			</Conditional>
 		);
 	};

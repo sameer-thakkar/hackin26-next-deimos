@@ -7,6 +7,7 @@ import {
 	ContainerItem,
 	Link,
 	TextBlock as Text,
+	getFontDetailsByLabel,
 } from '@headout/aer';
 import { getApiString, getLocationObjectFromRouter } from 'Utils/urlUtils';
 import {
@@ -26,7 +27,41 @@ import Logo from 'Containers/common/logo';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
 import { HelpIcon } from 'Assets/svg/header';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+import styled from 'styled-components';
 
+const HeaderElementSection = styled.div`
+	display: flex;
+	margin-left: 0.6rem;
+	cursor: pointer;
+	padding: 1.2rem;
+	position: relative;
+	background: ${colors.WHITE};
+	align-items: center;
+	justify-content: center;
+
+	.descriptionIcon {
+		width: 1.6em;
+		height: 1.6em;
+	}
+	.elementText {
+		color: ${colors.GREY['66']};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		margin-left: 0.4rem;
+	}
+	.no-margin {
+		margin-left: 0;
+	}
+	&:hover {
+		background: ${colors.GREY['F8']};
+		border-radius: 0.4rem;
+	}
+	.helpIcon {
+		width: 1.6rem;
+		height: 1.6rem;
+	}
+`;
 class BookingFlowHeaderElement extends React.Component {
 	getFeedClickUrl = () => {
 		const {
@@ -61,7 +96,7 @@ class BookingFlowHeaderElement extends React.Component {
 		return (
 			<div
 				id='checkout-header'
-				className='border-b border-chalk sticky z-full w-full bg-white min-width-1248'
+				className='border-b-default border-b border-chalk sticky z-full w-full bg-white min-width-1248'
 				style={{ top: 0, zIndex: 999 }}
 			>
 				<Container
@@ -69,7 +104,7 @@ class BookingFlowHeaderElement extends React.Component {
 					align='center'
 					maxWidth={1248}
 					minWidth={1248}
-					tailwind='py-2.5 ml-auto mr-auto w-full'
+					tailwind='py-2.75 ml-auto mr-auto w-full'
 				>
 					<ContainerItem id='header-left-section' width='1/6'>
 						<ContainerItem id='header-logo-section'>
@@ -109,10 +144,12 @@ class BookingFlowHeaderElement extends React.Component {
 										href='/help'
 										target='_blank'
 									>
-										<Text size='2' color='davy-grey mr-1.5'>
-											<HelpIcon className='h-2.5 w-2 mr-1 inline' />
-											{strings.HELP_PAGE.HELP}
-										</Text>
+										<HeaderElementSection>
+											<HelpIcon className='h-2.5 w-2 inline' />
+											<span className='elementText'>
+												{strings.HELP_PAGE.HELP}
+											</span>
+										</HeaderElementSection>
 									</Link>
 								</ContainerItem>
 							</Conditional>

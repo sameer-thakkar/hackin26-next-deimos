@@ -16,7 +16,7 @@ import {
 	getTourSelectionMap,
 } from 'Utils/stateUtils';
 import { setTourPeople } from 'Actions/booking';
-import TourGroupSelection from 'Components/common/tourGroupSelection';
+import TourGroupSelection from 'Components/common/groupSelection';
 import { trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 

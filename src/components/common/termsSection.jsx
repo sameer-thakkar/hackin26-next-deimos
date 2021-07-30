@@ -17,6 +17,12 @@ const StyledTermsSection = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 		color: ${colors.TEXT_BEACH};
 	}
+	@media (max-width: 768px) {
+		&& a {
+			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
+			color: ${colors.TEXT_BEACH};
+		}
+	}
 `;
 
 const TermsSection = ({
@@ -29,8 +35,11 @@ const TermsSection = ({
 }) => (
 	<StyledTermsSection>
 		<Text
-			size={PlatformUtils.isDesktop() ? '1.5' : '1.6'}
-			typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+			typeSetLabel={
+				PlatformUtils.isDesktop()
+					? TYPE_LABELS.UI_LABEL_SMALL
+					: TYPE_LABELS.PARAGRAPH_SMALL
+			}
 			className='block'
 			color={colors.GREY['44']}
 		>

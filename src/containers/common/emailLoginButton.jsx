@@ -7,11 +7,41 @@ import { openLoginModal } from 'Actions/user';
 
 import { EmailIconSvg } from 'Assets/svg/signIn';
 
+import colors from 'Static/typography/colors';
+import { getFontDetailsByLabel } from '@headout/aer';
+import TYPE_LABELS from 'Static/typography/labels';
+import styled from 'styled-components';
+
+const EmailButton = styled.div`
+	&.email-login-btn {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 1.4rem 1rem;
+		background: ${colors.WHITE};
+		cursor: pointer;
+		border-radius: 0.6rem;
+		transition: all 0.2s ease-in-out 0;
+		border: 1px solid ${colors.GREY_DS.G6};
+		column-gap: 0.8rem;
+
+		svg {
+			width: 1.6rem;
+			height: 1.6rem;
+		}
+
+		span {
+			color: ${colors.GREY_DS.G2} !important;
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		}
+	}
+`;
+
 const EmailLoginButtonElements = ({ openModal }) => (
-	<div onClick={openModal} className='login-button email-login-button'>
+	<EmailButton onClick={openModal} className='login-btn email-login-btn'>
 		<EmailIconSvg className='email-svg' />
 		<LSpan>{strings.CNF_CONTINUE.TITLE.EMAIL}</LSpan>
-	</div>
+	</EmailButton>
 );
 
 EmailLoginButtonElements.propTypes = {

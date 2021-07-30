@@ -38,7 +38,7 @@ const CheckoutFootnote = ({
 				(showUserSubscriptionCheckbox || showTermsSection)
 			}
 		>
-			<Separator className={isBookingCard ? 'mt-2.5' : 'mt-4 mb-1'} />
+			<Separator className={isBookingCard ? 'mt-2.5' : 'mt-4'} />
 		</Conditional>
 		<Conditional
 			if={
@@ -56,7 +56,7 @@ const CheckoutFootnote = ({
 			/>
 		</Conditional>
 		<Conditional if={showTermsSection}>
-			<ContainerItem tailwind='mt-1.5'>
+			<ContainerItem tailwind='mt-2'>
 				<TermsSection
 					host={host}
 					productTags={productTags}

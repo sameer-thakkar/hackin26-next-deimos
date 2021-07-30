@@ -237,21 +237,27 @@ const EditLink = styled.a`
 	align-self: center;
 	text-align: right;
 	margin-left: 0.8rem;
-	color: ${colors.BEACH};
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+	&& {
+		color: ${colors.BEACH};
+	}
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
 `;
 
 const PricingBlockWrapper = styled.div`
 	margin-top: 2rem;
 	padding-top: ${props => (props.isCombo ? '0.8rem' : '0')};
-	border-top: ${props =>
-		props.isCombo ? `1px dashed ${colors.GREY.E2}` : 'none'};
 `;
 
-const Separator = styled.hr`
-	border-color: ${colors.GREY.E2};
+const Separator = styled.div`
+	border-top: 1px ${({ dashed }) => (dashed ? 'dashed' : 'solid')}
+		${colors.GREY['E2']};
 `;
 
+const CVRBoosterContainer = styled.div`
+	display: grid;
+	grid-row-gap: 1.2rem;
+	margin: 2rem 0;
+`;
 class BookingCardCheckout extends React.Component {
 	static propTypes = {
 		product: PropTypes.object,
@@ -296,8 +302,12 @@ class BookingCardCheckout extends React.Component {
 	}
 
 	componentDidUpdate(prevProps) {
-		const { booking, pricing, onFetchBreakup, onFetchSeatmapBreakup } =
-			this.props;
+		const {
+			booking,
+			pricing,
+			onFetchBreakup,
+			onFetchSeatmapBreakup,
+		} = this.props;
 		const { id } = booking;
 		const isSeatmap = this.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 		if (
@@ -327,7 +337,7 @@ class BookingCardCheckout extends React.Component {
 
 	getBookingCardInfo = () => {
 		const { product, booking, pricing } = this.props;
-		const { name, averageRating: avgRating } = product;
+		const { name, averageRating: avgRating, hasFreeCancellation } = product;
 		const address = getAddressAsString(product);
 		const slotDesc = getSlotDescription(booking, pricing, product);
 		const ticketDesc =
@@ -365,12 +375,16 @@ class BookingCardCheckout extends React.Component {
 			profileType,
 			avgRating,
 			reviewCount,
+			hasFreeCancellation,
 		};
 	};
 
 	renderTopSection = () => {
-		const { isSelfCreditProduct, isGiftCreditProduct, breakup } =
-			this.props;
+		const {
+			isSelfCreditProduct,
+			isGiftCreditProduct,
+			breakup,
+		} = this.props;
 		const { name, imageUrl } = this.getBookingCardInfo();
 		const priceSavedAmount = getPriceSaved(breakup);
 		const currency = getCurrency(breakup);
@@ -427,19 +441,19 @@ class BookingCardCheckout extends React.Component {
 
 		return (
 			<Container justify='between'>
-				<ContainerItem width='3/4' tailwind={'flex-col'}>
+				<ContainerItem width='2/3' tailwind={'flex-col'}>
 					<Title name={name} />
 				</ContainerItem>
-				<ContainerItem width='1/4' tailwind='ml-2'>
+				<ContainerItem width='1/3' tailwind='ml-2'>
 					<Image
 						src={getImgixUrl({
 							url: imageUrl,
-							width: 100,
+							height: 120,
 							quality: 25,
 						})}
 						style={{
-							maxHeight: 54,
-							width: '100%',
+							maxHeight: 66,
+							aspectRatio: '16 / 10',
 							borderRadius: '4px',
 						}}
 						fit='cover'
@@ -488,24 +502,27 @@ class BookingCardCheckout extends React.Component {
 					!instantCheckout
 				}
 			>
-				<Container tailwind='mt-2' style={{ alignItems: 'center' }}>
-					<ContainerItem style={{ minWidth: 24 }}>
-						<CalendarSvg className='w-2 h-2 mt-.25' />
-					</ContainerItem>
-					<ContainerItem>
+				<Container tailwind='mt-3 align items-center justify-between'>
+					<ContainerItem tailwind='flex items-center'>
+						<CalendarSvg
+							style={{ minWidth: '1.4rem' }}
+							className='w-2 h-2 mt-.25'
+						/>
 						<Text
-							className='block'
+							className='block ml-1'
 							typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
 							color={colors.GREY['44']}
 						>
 							{slotDesc}
 						</Text>
+					</ContainerItem>
+					<ContainerItem>
 						<Link
 							prefetch={false}
 							as={dateEditURL}
 							href={dateEditRoute}
 						>
-							<EditLink className='edit-text'>
+							<EditLink className='edit-text block'>
 								{strings.CMN_EDIT}
 							</EditLink>
 						</Link>
@@ -560,18 +577,21 @@ class BookingCardCheckout extends React.Component {
 
 		return (
 			<Conditional if={showTourInfoOnBookingSummary(productTags)}>
-				<Container tailwind='mt-2' style={{ alignItems: 'center' }}>
-					<ContainerItem style={{ minWidth: 24 }}>
-						<TicketSvg className='w-2 h-2' />
-					</ContainerItem>
-					<ContainerItem>
+				<Container tailwind='mt-2 align items-center justify-between'>
+					<ContainerItem tailwind='items-center'>
+						<TicketSvg
+							style={{ minWidth: '1.4rem' }}
+							className='w-2 h-2'
+						/>
 						<Text
-							className='block'
+							className='block ml-1'
 							typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
 							color={colors.GREY['44']}
 						>
 							{ticketDesc}
 						</Text>
+					</ContainerItem>
+					<ContainerItem>
 						<Conditional
 							if={
 								!isSingleTourDiscountedFuture &&
@@ -584,7 +604,7 @@ class BookingCardCheckout extends React.Component {
 								href={lastStageRoute}
 							>
 								<EditLink
-									className='edit-text'
+									className='edit-text block'
 									onClick={this.clearTourSelection}
 								>
 									{strings.CMN_EDIT}
@@ -607,7 +627,7 @@ class BookingCardCheckout extends React.Component {
 		const { reviewCount, avgRating } = this.getBookingCardInfo();
 		return (
 			<Conditional if={reviewCount > 20}>
-				<Container tailwind='mt-2.5' align='center'>
+				<Container align='center'>
 					<ContainerItem>
 						<StarSvg className='w-2 h-2' />
 					</ContainerItem>
@@ -634,7 +654,7 @@ class BookingCardCheckout extends React.Component {
 		const { hasFreeCancellation } = product;
 		return (
 			<Conditional if={hasFreeCancellation}>
-				<Container tailwind='mt-3' align='center' family='ui'>
+				<Container align='center' family='ui'>
 					<ContainerItem>
 						<TickSvg className='w-2 h-2' />
 					</ContainerItem>
@@ -659,6 +679,8 @@ class BookingCardCheckout extends React.Component {
 			topMargin = 1.5,
 			index,
 			textColor,
+			labelTypeSetLabel = TYPE_LABELS.UI_LABEL_MEDIUM,
+			valueTypeSetLabel = TYPE_LABELS.TABLE_MEDIUM,
 		} = paramsObject;
 		return (
 			<Container
@@ -670,7 +692,7 @@ class BookingCardCheckout extends React.Component {
 				<ContainerItem>
 					<Text
 						color={textColor || colors.GREY['44']}
-						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+						typeSetLabel={labelTypeSetLabel}
 						className='block'
 					>
 						{label}
@@ -679,7 +701,7 @@ class BookingCardCheckout extends React.Component {
 				<ContainerItem>
 					<Text
 						color={textColor || colors.GREY['44']}
-						typeSetLabel={TYPE_LABELS.TABLE_MEDIUM}
+						typeSetLabel={valueTypeSetLabel}
 						className='block'
 					>
 						{price}
@@ -706,7 +728,7 @@ class BookingCardCheckout extends React.Component {
 			if (name === 'Fees') {
 				itemName = strings.EXTRA_CHARGES.SERVICE_FEE.TEXT;
 				tooltip = (
-					<ContainerItem key={itemName}>
+					<ContainerItem key={itemName} tailwind='items-center'>
 						<BreakupItemTooltip
 							tooltipHTML={
 								<LP className='block'>
@@ -757,17 +779,51 @@ class BookingCardCheckout extends React.Component {
 		});
 	};
 
+	renderNoFeesBooster = () => {
+		const { breakup } = this.props;
+		const extraChargesList = getExtraChargesList(breakup);
+		if (extraChargesList?.size > 0) return null;
+
+		return (
+			<Container align='center' family='ui'>
+				<ContainerItem>
+					<SavedMoneySvg
+						height='16px'
+						width='16px'
+						className='saved-money'
+					/>{' '}
+				</ContainerItem>
+				<ContainerItem tailwind='ml-1'>
+					<Text
+						color={colors.GREY['44']}
+						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+						className='block'
+					>
+						{strings.CVRB.NO_ADDITIONAL_FEE}
+					</Text>
+				</ContainerItem>
+			</Container>
+		);
+	};
+
 	renderSidebarBoosterInfo = () => {
-		const { reviewCount } = this.getBookingCardInfo();
+		const { reviewCount, hasFreeCancellation } = this.getBookingCardInfo();
+		const noFeesBooster = this.renderNoFeesBooster();
 		return (
 			<Conditional
 				if={
-					reviewCount &&
+					(reviewCount > 20 ||
+						hasFreeCancellation ||
+						noFeesBooster) &&
 					showBoosterOnBookingSummary(this.props.productTags)
 				}
 			>
+				<CVRBoosterContainer>
+					{this.renderRatingInfo()}
+					{this.renderCancellationInfo()}
+					{noFeesBooster}
+				</CVRBoosterContainer>
 				<Separator className='mt-2.5' />
-				{this.renderRatingInfo()}
 			</Conditional>
 		);
 	};
@@ -798,7 +854,8 @@ class BookingCardCheckout extends React.Component {
 				<ContainerItem>
 					<Image
 						src={getImgixUrl({
-							url: 'https://cdn-s3.headout.com/assets/gif/money.gif',
+							url:
+								'https://cdn-s3.headout.com/assets/gif/money.gif',
 						})}
 						width={3}
 						height={3}
@@ -813,7 +870,6 @@ class BookingCardCheckout extends React.Component {
 					<Container>
 						<ContainerItem tailwind='ml-1'>
 							<Text
-								size='1'
 								typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
 								className='block'
 								color={colors.GREY['44']}
@@ -842,8 +898,9 @@ class BookingCardCheckout extends React.Component {
 
 	renderPricePerUserSelection = () => {
 		const { breakup } = this.props;
-		const bookingPriceBreakup =
-			getBookingPriceBreakupList(breakup)?.first();
+		const bookingPriceBreakup = getBookingPriceBreakupList(
+			breakup,
+		)?.first();
 		const finalPrice = bookingPriceBreakup?.get('finalPrice');
 		const currency = getCurrency(breakup);
 		const { pricesWithSelections, profileType } = this.getBookingCardInfo();
@@ -907,9 +964,15 @@ class BookingCardCheckout extends React.Component {
 		const discountLabel = isNonHeadoutWhitelabel({ host })
 			? strings.CP_BREAKUP_SECTION_TYPES.DISCOUNT
 			: strings.CMN_HEADOUT_DISCOUNT;
+		const hasFeeDiscountSection =
+			isSelfCreditProduct ||
+			isGiftCreditProduct ||
+			inventoryDiscount > 0 ||
+			walletCreditsUsed > 0 ||
+			breakup.get('usingCoupon');
 
 		return (
-			<PricingBlockWrapper isCombo={this.isCombo}>
+			<PricingBlockWrapper>
 				<Conditional
 					if={
 						showPaxInfoOnBookingSummary(productTags) &&
@@ -928,6 +991,10 @@ class BookingCardCheckout extends React.Component {
 						textColor: 'davy-grey',
 						textMargin: 1.5,
 					})}
+				</Conditional>
+
+				<Conditional if={hasFeeDiscountSection}>
+					<Separator dashed className='mt-2.5 mb-2.5' />
 				</Conditional>
 
 				<Conditional if={isSelfCreditProduct || isGiftCreditProduct}>
@@ -975,7 +1042,8 @@ class BookingCardCheckout extends React.Component {
 				{this.renderPricingInfo({
 					label: strings.CP_TOTAL_PAYABLE,
 					price: priceAsString,
-					textWeight: 'bold',
+					labelTypeSetLabel: TYPE_LABELS.HEADING_SMALL,
+					valueTypeSetLabel: TYPE_LABELS.HEADING_SMALL,
 					...(showTwoSeparators && { topMargin: 2.5 }),
 				})}
 				<Conditional
@@ -1227,6 +1295,7 @@ class BookingCardCheckout extends React.Component {
 			<>
 				{this.renderEventTimeInfo()}
 				{this.renderTourInfo()}
+				<Separator className='mt-2.5' />
 				{this.renderSidebarBoosterInfo()}
 			</>
 		);
@@ -1257,13 +1326,15 @@ class BookingCardCheckout extends React.Component {
 	};
 
 	renderCheckoutBookButton = () => (
-		<CheckoutBookButton
-			className='product-checkout-button'
-			bookingStatus={this.props.bookingStatus}
-			onBookNowClick={this.props.onBookNowClick}
-			bookButtonLockStatus={this.props.bookButtonLockStatus}
-			bookButtonText={this.props.bookButtonText}
-		/>
+		<Container tailwind='w-full mt-5'>
+			<CheckoutBookButton
+				className='product-checkout-button'
+				bookingStatus={this.props.bookingStatus}
+				onBookNowClick={this.props.onBookNowClick}
+				bookButtonLockStatus={this.props.bookButtonLockStatus}
+				bookButtonText={this.props.bookButtonText}
+			/>
+		</Container>
 	);
 
 	getLtdFaceValue = price => Math.ceil((price / 1.2) * 4) / 4;
@@ -1370,7 +1441,7 @@ class BookingCardCheckout extends React.Component {
 		return (
 			<>
 				<Sticky buffer={-32}>
-					<div className='w-full p-2.5 border border-chalk rounded-lg'>
+					<div className='w-full p-2.5 border-default border border-chalk rounded-lg'>
 						{this.renderTopSection()}
 						{this.renderMiddleSection()}
 						{this.renderPricingBlock()}
@@ -1395,8 +1466,9 @@ const mapStateToProps = (state, ownProps) => {
 	const fetchingStatus = getBreakupFetchingStatus(state, id);
 	const host = getHost(state);
 	const showCashbackInfo = getDomainConfig(state, ['showCashbackInfo']);
-	const isDiscountedFutureProductType =
-		isDiscountedFutureProductTypefromStateUtils(state);
+	const isDiscountedFutureProductType = isDiscountedFutureProductTypefromStateUtils(
+		state,
+	);
 	return {
 		id,
 		product,

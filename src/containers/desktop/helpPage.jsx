@@ -65,7 +65,7 @@ class HelpPageDesktop extends React.Component {
 					direction='col'
 					maxWidth={1248}
 					minWidth={1048}
-					tailwind='py-2.5 pt-6.5 ml-auto mr-auto w-full'
+					tailwind='py-2.75 pt-6.5 ml-auto mr-auto w-full'
 				>
 					{showAlert && (
 						<a

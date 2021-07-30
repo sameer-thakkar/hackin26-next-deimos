@@ -5,6 +5,9 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { ChevronDownSvg } from 'Assets/svg/product';
 import { TickSvg } from 'Assets/svg/checkout';
 import { strings } from 'Constants/strings';
+import { TextBlock as Text } from '@headout/aer';
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
 
 const SelectionDropdown = ({
 	className,
@@ -40,7 +43,13 @@ const SelectionDropdown = ({
 				<Icon className='icon' />
 			</Conditional>
 			<div className='option-label'>
-				<LSpan>{label}</LSpan>
+				<Text
+					color={colors.GREY_DS.G2}
+					tailwind='block'
+					typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+				>
+					{label}
+				</Text>
 			</div>
 			<Conditional if={selectedValue === value}>
 				<TickSvg className='tick-svg' />
@@ -62,17 +71,26 @@ const SelectionDropdown = ({
 					<SelectedIcon className='icon' />
 				</Conditional>
 				<div className='current-selection'>
-					<LSpan>
+					<Text
+						color={colors.GREY_DS.G2}
+						tailwind='block'
+						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+					>
 						{selectedLabel ||
 							selectedValue ||
 							strings.SELECT_OPTION}
-					</LSpan>
+					</Text>
 				</div>
 				<ChevronDownSvg className='down-arrow' />
 			</div>
 			<Conditional if={showError}>
 				<div className='error-tooltip'>
-					<LSpan>{strings.PLEASE_SELECT}</LSpan>
+					<Text
+						tailwind='block'
+						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
+					>
+						{strings.PLEASE_SELECT}
+					</Text>
 				</div>
 			</Conditional>
 			<Conditional if={isOpen && dropdownOptions}>

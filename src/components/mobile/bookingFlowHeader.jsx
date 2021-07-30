@@ -1,17 +1,60 @@
 import React from 'react';
 import Link from 'next/link';
+import styled from 'styled-components';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { truncateWithEllipsis } from 'Utils/gen';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
-import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { getDomainConfig } from 'Utils/stateUtils';
 import Conditional from 'Components/common/conditional';
+import { getFontDetailsByLabel } from '@headout/aer';
 
 import { HelpIconMobileSvg } from 'Assets/svg/feedPage';
 import { getApiString } from 'Utils/urlUtils';
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+
+const HeaderTitle = styled.div`
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+`;
+
+const HeaderWrapper = styled.div`
+	display: flex;
+	align-items: center;
+	width: 100%;
+
+	.header-chat-button {
+		position: absolute;
+		right: 2rem;
+		text-decoration: none;
+		line-height: 1em;
+		z-index: 999;
+		height: 2rem;
+		width: 2rem;
+	}
+`;
+
+const HeaderContainer = styled.div`
+	display: flex;
+	vertical-align: middle;
+	align-items: center;
+	height: 4em;
+	margin: 0 auto;
+	position: relative;
+
+	.close-button-wrapper {
+		width: 5em;
+		padding: 1.5em;
+		z-index: 1;
+	}
+`;
+
+const HeaderContent = styled.div`
+	color: ${colors.GREY_DS.G2};
+	text-align: center;
+`;
 
 const BookingFlowHeader = ({ stage, showHelpLink, product, router, title }) => {
 	const {
@@ -25,30 +68,28 @@ const BookingFlowHeader = ({ stage, showHelpLink, product, router, title }) => {
 			: truncateWithEllipsis({ text: title, limit: 25 });
 
 	return (
-		<div className='booking-flow-header-wrapper'>
-			<div className='booking-flow-header-container'>
-				<div className='booking-flow-header-content'>
+		<HeaderWrapper>
+			<HeaderContainer>
+				<HeaderContent>
 					<Link
 						passHref
 						prefetch={false}
 						href={urlSlugs?.get(getApiString(lang))}
 					>
 						<a>
-							<LSpan className='booking-flow-header-title'>
-								{getTitle()}
-							</LSpan>
+							<HeaderTitle>{getTitle()}</HeaderTitle>
 						</a>
 					</Link>
-				</div>
-			</div>
+				</HeaderContent>
+			</HeaderContainer>
 			<Conditional if={showHelpLink}>
 				<Link prefetch={false} href={'/help'} to={'/help'}>
-					<a className='header-chat-button' href={'/help'}>
+					<a className='header-chat-button block' href={'/help'}>
 						<HelpIconMobileSvg />
 					</a>
 				</Link>
 			</Conditional>
-		</div>
+		</HeaderWrapper>
 	);
 };
 

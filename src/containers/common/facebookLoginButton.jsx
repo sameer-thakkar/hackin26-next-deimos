@@ -13,7 +13,41 @@ import embedScript from 'Components/common/embedScript';
 import { FbIconSvg } from 'Assets/svg/signIn';
 import { getUser } from 'Utils/stateUtils';
 import { error as logError } from 'Utils/logUtils';
+import colors from 'Static/typography/colors';
+import { getFontDetailsByLabel } from '@headout/aer';
+import TYPE_LABELS from 'Static/typography/labels';
+import styled from 'styled-components';
 
+const FacebookButton = styled.div`
+	&.fb-login-btn {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 1.4rem 1rem;
+		background: ${colors.WHITE};
+		cursor: pointer;
+		border-radius: 0.6rem;
+		transition: all 0.2s ease-in-out 0;
+		border: 1px solid ${colors.GREY_DS.G6};
+		column-gap: 0.8rem;
+
+		svg {
+			width: 1.6rem;
+			height: 1.6rem;
+			fill: #4267b2;
+		}
+
+		span {
+			color: ${colors.GREY_DS.G2} !important;
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		}
+	}
+
+	&.fb-login-btn-disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
+`;
 class FacebookLoginButtonElements extends React.Component {
 	static propTypes = {
 		onSubmitFbLoginToken: PropTypes.func,
@@ -168,17 +202,21 @@ class FacebookLoginButtonElements extends React.Component {
 		const { children } = this.props;
 		const { loading } = this.state;
 		return children ? (
-			<div onClick={() => this.handleClick()}>{children}</div>
+			<FacebookButton onClick={() => this.handleClick()}>
+				{children}
+			</FacebookButton>
 		) : (
-			<div
+			<FacebookButton
 				onClick={() => this.handleClick()}
-				className={`login-button fb-login-button ${
-					loading ? 'fb-login-button-disabled' : ''
+				className={`login-btn fb-login-btn ${
+					loading ? 'fb-login-btn-disabled' : ''
 				}`}
 			>
 				<FbIconSvg className='fb-svg' />
-				<LSpan>{strings.CNF_CONTINUE.TITLE.FACEBOOK}</LSpan>
-			</div>
+				<LSpan className='block'>
+					{strings.CNF_CONTINUE.TITLE.FACEBOOK}
+				</LSpan>
+			</FacebookButton>
 		);
 	};
 }

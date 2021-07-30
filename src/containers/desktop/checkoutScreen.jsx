@@ -41,9 +41,9 @@ import {
 	getOnMouseExitBehaviourConfig,
 } from 'Utils/exitIntentExperimentUtils';
 import PaymentCardComponent from 'Components/desktop/paymentCardComponent';
-import GroupSelection from 'Components/desktop/groupSelection';
+import GroupSelection from 'Components/common/groupSelection';
 import PersonSelection from 'Components/desktop/personSelection';
-import PromoCode from 'Components/desktop/promoCode';
+import PromoCode from 'Components/common/promoCode';
 import BookingEditSection from 'Components/common/bookingEditSection';
 import ImageModal from 'Components/desktop/imageModal';
 import CustomFieldsContainer from 'Components/desktop/customFields';
@@ -330,11 +330,13 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		if (this.isCombo) return null;
 		if (profileType === PROFILE_TYPE.PER_PERSON) {
 			return (
-				<PersonSelection
-					{...personSelectionProps}
-					tourGroupId={this.props.product.get('id')}
-					onPersonSelectionChange={this.onPersonSelectionChange}
-				/>
+				<Container tailwind='mt-5'>
+					<PersonSelection
+						{...personSelectionProps}
+						tourGroupId={this.props.product.get('id')}
+						onPersonSelectionChange={this.onPersonSelectionChange}
+					/>
+				</Container>
 			);
 		}
 		return (
@@ -371,8 +373,14 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				<ContainerItem>
 					<Icon src={Lightning} height={2} />
 				</ContainerItem>
-				<ContainerItem tailwind='ml-1'>
-					<Text size='2'>{remainingText}</Text>
+				<ContainerItem tailwind='ml-.5'>
+					<Text
+						className='block'
+						color={colors.GREY_DS.G2}
+						typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
+					>
+						{remainingText}
+					</Text>
 				</ContainerItem>
 			</Container>
 		);
@@ -380,6 +388,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 	renderUserCountSelection = childrenProps => {
 		const { productTags } = this.props;
+		const seatsInfoContent = this.renderSeatsInfo();
 		return (
 			<Conditional
 				if={
@@ -396,10 +405,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				>
 					{strings.GUESTS}
 				</Text>
-				<Container tailwind='mt-1'>{this.renderSeatsInfo()}</Container>
-				<Container tailwind='mt-4'>
-					{this.getPeopleSectionSection(childrenProps)}
-				</Container>
+				<Conditional if={seatsInfoContent}>
+					<Container tailwind='mt-1'>{seatsInfoContent}</Container>
+				</Conditional>
+				{this.getPeopleSectionSection(childrenProps)}
 			</Conditional>
 		);
 	};
@@ -454,7 +463,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			<>
 				<Text
 					tailwind={
-						isNotSeatmap && showPaxSelectionElem ? 'mt-6' : ''
+						isNotSeatmap && showPaxSelectionElem ? 'mt-5' : ''
 					}
 					className='block'
 					color={colors.GREY['44']}
@@ -466,7 +475,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				</Text>
 				<Conditional if={showUserDetailsSubtextElement(productTags)}>
 					<Text
-						className='mt-1 block'
+						className='mt-.5 block'
 						color={colors.GREY['44']}
 						typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
 					>
@@ -514,7 +523,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			<>
 				<Conditional if={pricePayable > 0}>
 					<Text
-						tailwind='mt-6'
+						tailwind='mt-8'
 						typeSetLabel={TYPE_LABELS.HEADING_LARGE}
 						color={colors.GREY['44']}
 						className='block'
@@ -544,7 +553,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					</Conditional>
 				</Conditional>
 
-				<hr className='border-chalk mt-5' />
+				<hr className='border-chalk mt-3' />
 				<Container tailwind='mt-4'>
 					<Text
 						typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
@@ -662,7 +671,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	};
 
 	renderBookButton = () => (
-		<Container tailwind='w-full mt-4 mb-10'>
+		<Container tailwind='w-full mt-6 mb-10'>
 			<ContainerItem width='1/2' tailwind='pr-1.5'>
 				<CheckoutBookButton
 					className='product-checkout-button'
@@ -686,9 +695,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			{this.renderPaymentSection()}
 			{this.renderFootnote(childrenProps)}
 			{this.renderBookButton()}
-			<Conditional if={!this.isCombo}>
-				<Separator />
-			</Conditional>
 		</>
 	);
 
@@ -776,7 +782,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						<ContainerItem
 							width='1/3'
 							tailwind='ml-3 items-start mb-8'
-							style={{ maxWidth: 360 }}
+							style={{ maxWidth: 384 }}
 						>
 							<BookingCardCheckout
 								productTags={productTags}

@@ -146,16 +146,16 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 		const expiryText = this.getExpiryText();
 		return (
 			<>
-				<Container direction='col' tailwind='mt-4'>
+				<Container direction='col' tailwind='mt-5'>
 					<ContainerItem>
 						<FormElement
 							size='full'
 							title={strings.PMP_HOLDER_NAME.title}
-							error={this.cardError}
+							error={this.cardHolderError}
 							noSubtitle
 						>
 							<Container tailwind='w-full' direction='col'>
-								<Container tailwind='mb-2'>
+								<Container>
 									<ContainerItem
 										width='1/2'
 										tailwind='relative pr-1.5'
@@ -179,19 +179,6 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 											autoComplete='cc-name'
 											noSubtitle
 										/>
-										{this.cardHolderError ? (
-											<Text
-												size='1.5'
-												color='rhapsody'
-												tailwind='mt-1 absolute'
-												style={{
-													bottom: -24,
-													position: 'absolute',
-												}}
-											>
-												{this.cardHolderError}
-											</Text>
-										) : null}
 									</ContainerItem>
 									<Conditional
 										if={paymentMethodsInfo?.length <= 1}
@@ -212,7 +199,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 						<Container
 							size='full'
 							tailwind='w-full 2 mb-2 fs-block'
-							align='end'
+							align='start'
 						>
 							<ContainerItem width='1/2' tailwind='pr-1.5'>
 								<FormElement

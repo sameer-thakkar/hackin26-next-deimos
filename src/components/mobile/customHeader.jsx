@@ -10,6 +10,7 @@ import {
 import { isServer } from 'Utils/envUtils';
 import productPageSvg from 'Static/svg/product.svg';
 import Conditional from 'Components/common/conditional';
+import { ChevronBack } from 'Assets/commonSvgs';
 
 class CustomHeader extends React.Component {
 	state = {
@@ -134,10 +135,7 @@ class CustomHeader extends React.Component {
 								/>
 							</Link>
 						) : (
-							<EmbedSvg
-								path={productPageSvg}
-								symbolID={svgSymbolId || 'cancel'}
-							/>
+							<ChevronBack />
 						)}
 					</div>
 				</Conditional>

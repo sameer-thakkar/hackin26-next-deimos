@@ -5,8 +5,56 @@ import Conditional from '../common/conditional';
 import LP from '../common/localizedTags/localizedParagraph';
 import { CheckIconSvg } from 'Assets/svg/alert';
 import { SearchIconMobileSvg } from 'Assets/svg/feedPage';
-import { ClearSvg, CloseSvg } from 'Assets/svg/profilePage';
+import { ClearSvg } from 'Assets/svg/profilePage';
 import { SEARCHABLE_MODAL_MIN_ITEMS } from 'Constants/constants';
+import { getFontDetailsByLabel } from '@headout/aer';
+import TYPE_LABELS from 'Static/typography/labels';
+import styled from 'styled-components';
+import colors from 'Static/typography/colors';
+import { CloseIcon } from 'Assets/svg/checkout';
+
+const Separator = styled.div`
+	border-top: 1px solid ${colors.GREY_DS.G6};
+`;
+
+const HeadingContainer = styled.div`
+	display: grid;
+	grid-template-columns: 1fr 1.6rem;
+	grid-row-gap: 1.6rem;
+	grid-column-gap: 2.4rem;
+	align-items: center;
+
+	${Separator} {
+		grid-column: 1 / 3;
+	}
+	.close-icon {
+		${({ searchable }) =>
+			searchable
+				? `
+			height: 2rem;
+			width: 2rem;
+		`
+				: ``}
+		grid-column: 2 / 3;
+		grid-row: 1;
+	}
+`;
+
+const HeadingText = styled.div`
+	grid-column: 1 / 2;
+	justify-self: left;
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+`;
+
+const ListContainer = styled.ul`
+	&&.payment-method-selector {
+		.selection-list-item {
+			span {
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+			}
+		}
+	}
+`;
 
 class SelectorModal extends React.Component {
 	static propTypes = {
@@ -84,39 +132,54 @@ class SelectorModal extends React.Component {
 	};
 
 	render() {
-		const { className, deactivateModal, selectionList } = this.props;
+		const {
+			className,
+			deactivateModal,
+			selectionList,
+			heading,
+		} = this.props;
 		const { query } = this.state;
 		const searchable =
 			selectionList.length >= SEARCHABLE_MODAL_MIN_ITEMS ||
 			selectionList.size >= SEARCHABLE_MODAL_MIN_ITEMS;
 		return (
 			<div className={`selector-modal ${className || ''}`}>
-				<div className='modal-header'>
+				<HeadingContainer searchable={searchable}>
+					<Conditional if={heading}>
+						<HeadingText>{heading}</HeadingText>
+						<Separator className='mb-2' />
+					</Conditional>
+					<CloseIcon
+						onClick={deactivateModal}
+						className='close-icon'
+					/>
 					<Conditional if={searchable}>
-						<div className='search-bar'>
-							<SearchIconMobileSvg className='search-icon' />
-							<input
-								type='text'
-								placeholder={
-									strings.STICKY_FOOTER.HEADING.SEARCH
-								}
-								onChange={this.onSearchInputChange}
-							/>
-							<Conditional if={query}>
-								<div
-									className='clear-search'
-									onClick={this.clearSearchQuery}
-								>
-									<ClearSvg />
-								</div>
-							</Conditional>
+						<div className='modal-header'>
+							<div className='search-bar'>
+								<SearchIconMobileSvg className='search-icon' />
+								<input
+									type='text'
+									placeholder={
+										strings.STICKY_FOOTER.HEADING.SEARCH
+									}
+									onChange={this.onSearchInputChange}
+								/>
+								<Conditional if={query}>
+									<div
+										className='clear-search'
+										onClick={this.clearSearchQuery}
+									>
+										<ClearSvg />
+									</div>
+								</Conditional>
+							</div>
 						</div>
 					</Conditional>
-					<div className='close-modal' onClick={deactivateModal}>
-						<CloseSvg className='close-icon' />
-					</div>
-				</div>
-				<ul className='selection-list'>{this.getFilteredList()}</ul>
+				</HeadingContainer>
+
+				<ListContainer className={`selection-list ${className}`}>
+					{this.getFilteredList()}
+				</ListContainer>
 			</div>
 		);
 	}

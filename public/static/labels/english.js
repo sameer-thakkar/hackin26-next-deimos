@@ -1373,7 +1373,7 @@ export const EN = {
 		HEADING: 'Best Safety Standards',
 		SHORT_HEADING: 'Best safety standards in place',
 		MOBILE_HEADING: 'Safe Experiences by Headout',
-		EU_HEADING: 'EU Covid Certificate Required',
+		EU_HEADING: 'EU COVID Certificate Required',
 		EU_PREFIX: 'Note : ',
 		EU_DESCRIPTION:
 			'From July 21st, all visitors over 18 must present a EU COVID Certificate',

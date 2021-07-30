@@ -28,6 +28,7 @@ import {
 	getBillablePrice,
 	getBreakupObject,
 	getCashbackAmount,
+	getCurrency,
 	getDiscount,
 	getExtraChargesList,
 	getOriginalPrice,
@@ -40,7 +41,6 @@ import {
 	trackEvent,
 	trackPageView,
 } from 'Utils/analytics';
-import { getImgixImageUrlFixed } from 'Utils/imageUtils';
 import { getCustomFieldEmail } from 'Utils/userFieldUtils';
 import { checkEmail } from 'Utils/validationUtils';
 import { isSurveyDone, markSurveyShown } from 'Utils/surveyUtils';
@@ -63,7 +63,6 @@ import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
 import PaymentMethodSelection from 'Components/mobile/paymentMethodSelection';
 import BookingPaymentDetails from 'Components/mobile/bookingPaymentDetails';
-import { TrustElementSvg } from 'Assets/svg/boosters';
 import CheckoutFootnote from 'Components/common/checkoutFootnote';
 import {
 	computeDaysTillExperience,
@@ -72,6 +71,8 @@ import {
 import { getFontDetailsByLabel } from '@headout/aer';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import BreakupItemTooltip from './priceBreakupItemWithTooltip';
+import PlatformUtils from 'Utils/platformUtils';
 
 const SectionHeading = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
@@ -81,7 +82,23 @@ const SectionHeading = styled.div`
 const HeadingBlock = styled.div`
 	display: grid;
 	grid-row-gap: 0.4rem;
-	margin-bottom: 4rem;
+	margin-bottom: 3.2rem;
+`;
+
+const TotalPayableBlock = styled.div`
+	display: grid;
+	grid-template-columns: auto auto;
+	justify-content: space-between;
+	.payable-value,
+	.payable-title {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+	}
+`;
+
+const TotalPayableWrapper = styled.div`
+	padding-top: 3.2rem;
+	margin-bottom: 2rem;
+	border-top: 0.1rem solid ${colors.GREY_DS.G6};
 `;
 
 export class ProductMainCheckout extends React.Component {
@@ -413,6 +430,70 @@ export class ProductMainCheckout extends React.Component {
 		);
 	}
 
+	getBreakupInfo() {
+		const { booking } = this.props;
+		if (!booking) return;
+		const breakup = getBreakupObject(booking);
+		const currency = getCurrency(breakup);
+		if (!currency || !breakup) return;
+
+		const pricePayable = getPricePayable(breakup);
+		const priceAsString = formatPrice(pricePayable, currency);
+		const billableCurrency = getBillableCurrency(breakup);
+
+		return {
+			currency,
+			priceAsString,
+			billableCurrency,
+		};
+	}
+
+	renderTotalPayableSection = () => {
+		const { priceAsString, billableCurrency, currency } =
+			this.getBreakupInfo() ?? {};
+		const isDesktop = PlatformUtils.isDesktop();
+		if (!billableCurrency || isDesktop) return null;
+
+		return (
+			<TotalPayableWrapper>
+				<TotalPayableBlock>
+					<div className='payable-title'>
+						{strings.CP_TOTAL_PAYABLE}
+					</div>
+					<div className='payable-value'>{priceAsString}</div>
+				</TotalPayableBlock>
+				<Conditional
+					if={billableCurrency.get('code') !== currency.get('code')}
+				>
+					<BreakupItemTooltip
+						text={
+							billableCurrency
+								? strings.formatString(
+										strings.CP_BILLABLE.CURRENCY,
+										billableCurrency.get('code'),
+								  )
+								: null
+						}
+						tooltipHTML={
+							<LP className='block'>
+								{billableCurrency
+									? strings.formatString(
+											strings.CP_BILLABLE.DESCRIPTION,
+											<b>{currency.get('code')}</b>,
+											<b>
+												{billableCurrency.get('code')}
+											</b>,
+									  )
+									: null}
+							</LP>
+						}
+						tooltipType='billable currency'
+					/>
+				</Conditional>{' '}
+			</TotalPayableWrapper>
+		);
+	};
+
 	getBookButtonLockStatus = () =>
 		this.props.booking.get('isBookButtonLocked');
 
@@ -453,12 +534,8 @@ export class ProductMainCheckout extends React.Component {
 				<Conditional if={paymentMethod === PAYMENT_METHOD.CARD}>
 					<BookingPaymentDetails forceValidate={forceValidate} />
 				</Conditional>
-				<div className='booking-payment-trust-wrapper'>
-					<TrustElementSvg className='trust-element-svg' />
-					<LP className='booking-payment-trust fs-15'>
-						{strings.CVRB.TRUST_ELEMENT}
-					</LP>
-				</div>
+
+				{this.renderTotalPayableSection()}
 				<CheckoutFootnote
 					onCheckboxToggle={this.onCheckboxToggle}
 					host={host}

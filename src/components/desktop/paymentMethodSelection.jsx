@@ -35,10 +35,14 @@ const PaymentMethodSelection = ({
 				customFieldValues?.get(selectedPaymentMethod)?.get(id) || '';
 			return (
 				<Container direction='col' tailwind='w-1/2 mt-4' key={id}>
-					<Text size='2' color='davy-grey'>
+					<Text
+						tailwind='block'
+						color={colors.GREY_DS.G2}
+						typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
+					>
 						{label}
 					</Text>
-					<ContainerItem tailwind='relative mt-2'>
+					<ContainerItem tailwind='relative mt-1'>
 						<SelectionDropdown
 							className='payment-custom-field'
 							selectedValue={selectedFieldValue}
@@ -64,7 +68,7 @@ const PaymentMethodSelection = ({
 			>
 				{strings.CHECKOUT_PAGE.SELECT_PAYMENT_OPTION}
 			</Text>
-			<Container tailwind='mt-2'>
+			<Container tailwind='mt-1'>
 				<ContainerItem width='1/2' tailwind='relative'>
 					<SelectionDropdown
 						className='payment-method-selection'

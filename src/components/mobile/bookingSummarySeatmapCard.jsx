@@ -3,7 +3,10 @@ import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
-import { DISNEY_SHOWS_PRODUCT_IDS } from 'Constants/constants';
+import {
+	BOOKING_FLOW_STAGE,
+	DISNEY_SHOWS_PRODUCT_IDS,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import {
 	getBooking,
@@ -14,6 +17,7 @@ import {
 	getProduct,
 	getUser,
 } from 'Utils/stateUtils';
+import { getFontDetailsByLabel, Image } from '@headout/aer';
 import Rating from '../common/rating';
 import { formatPrice } from 'Utils/gen';
 import { getConstructedDateTimeData } from 'Utils/bookingUtils';
@@ -39,9 +43,10 @@ import {
 	getWalletCreditsUsedForBooking,
 } from 'Utils/breakupUtils';
 import { fetchSeatmapBreakup } from 'Thunks/breakup';
-import PromoCode from './promoCode';
+import PromoCode from 'Components/common/promoCode';
 /* Components */
 import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
+import styled from 'styled-components';
 import LP from '../common/localizedTags/localizedParagraph';
 import AvailabilityText from './availabilityText';
 import LSpan from '../common/localizedTags/localizedSpan';
@@ -51,16 +56,249 @@ import { setPromoCode } from 'Actions/booking';
 import { isNormalUser } from 'Utils/userUtils';
 
 import {
-	CalendarIconSvg,
-	CheckIconSvg,
+	CalendarIconMin,
+	GreenCheck,
+	RatingStarMin,
 	SavedMoneySvg,
-	TourIconSvg,
+	TicketSvg,
 } from 'Assets/svg/checkout';
-import {
-	FreeCancellationSvg,
-	NoAdditonalFeeSvg,
-	TimerSvg,
-} from 'Assets/svg/boosters';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+import { getImgixUrl } from 'Utils/imageUtils';
+import { getCancellationPolicy } from 'Utils/tourUtils';
+import { getBookingFlowRoute, getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import Link from 'next/link';
+
+const BookingSummaryWrapper = styled.div``;
+
+const IconTextWrapper = styled.div`
+	display: grid;
+	grid-template-columns: auto auto ${({ threeColumn }) =>
+			threeColumn ? '1fr' : ''};
+	justify-content: left;
+	column-gap: 0.6rem;
+	align-items: center;
+
+	span {
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+	}
+
+	svg {
+		height: 1.4rem;
+		width: 1.4rem;
+	}
+`;
+
+const ProductSummary = styled.div`
+	display: grid;
+	grid-template-columns: 1fr 10.4rem;
+	grid-column-gap: 0.8rem;
+	padding: 2.4rem 2rem 0;
+	align-items: flex-start;
+
+	.review {
+		margin-top: -0.8rem;
+	}
+
+	.title-container {
+		display: grid;
+		grid-row-gap: 0.8rem;
+		.name {
+			margin-bottom: 0.8rem;
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		}
+	}
+
+	.image-container {
+		img {
+			aspect-ratio: 16 / 10;
+			border-radius: 0.4rem;
+			object-fit: cover;
+		}
+	}
+`;
+
+const DateTicketTypeContainer = styled.div`
+	margin: 2.4rem;
+	display: grid;
+	grid-row-gap: 1.2rem;
+	&:empty {
+		display: none;
+	}
+`;
+
+const BookingSummaryContainer = styled.div`
+	padding: 0 2.4rem;
+
+	.info-item-wrapper {
+		margin-top: 1.6rem;
+
+		.info-item {
+			display: grid;
+			grid-template-columns: auto auto auto;
+			justify-content: left;
+			grid-gap: 0.4rem;
+			align-items: center;
+		}
+	}
+
+	.promo-code-call {
+		margin-top: 3.2rem;
+	}
+
+	.tooltip-svg {
+		height: 1.4rem;
+		width: 1.4rem;
+	}
+
+	.booking-summary-promo-code-wrapper {
+		border-bottom: 1px solid ${colors.GREY['E2']};
+		padding-bottom: 0.6rem;
+	}
+
+	.promo-code-applied {
+		display: grid;
+		grid-template-columns: auto auto;
+		justify-content: space-between;
+		padding: 0;
+		margin-bottom: 2rem;
+
+		.item-name {
+			display: grid;
+			grid-auto-flow: column;
+			align-items: center;
+			grid-gap: 0.4rem;
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		}
+
+		.value {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		}
+	}
+
+	@media (max-width: 768px) {
+		.availability-wrapper {
+			margin-bottom: 2rem;
+		}
+	}
+`;
+
+const SavedBooster = styled.div`
+	display: grid;
+	grid-column-gap: 0.4rem;
+	padding: 0.4rem 0.6rem;
+	border-radius: 0.2rem;
+	background: ${colors.SOOTHING_GREEN};
+	width: max-content;
+	grid-template-columns: auto auto;
+	align-items: center;
+
+	svg {
+		height: 1.3rem;
+		width: 1.3rem;
+	}
+
+	span {
+		color: ${colors.GREEN_3};
+		${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
+	}
+`;
+
+const BoosterContainer = styled.div`
+	display: grid;
+	grid-row-gap: 1.6rem;
+	padding: 2.4rem 0;
+	border-top: 1px solid ${colors.GREY['E2']};
+	border-bottom: 1px solid ${colors.GREY['E2']};
+	margin: 2.4rem;
+
+	${({ hasCVRBooster }) =>
+		!hasCVRBooster ? `border-bottom: none; padding: 0;` : ''};
+`;
+
+const Booster = styled.div`
+	display: grid;
+	grid-template-columns: 1.4rem auto;
+	grid-column-gap: 0.8rem;
+	align-items: center;
+	svg {
+		height: 1.4rem;
+		width: 1.4rem;
+	}
+	span {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+	}
+`;
+
+const EditLink = styled.a`
+	align-self: start;
+	text-align: right;
+	&& {
+		color: ${colors.BEACH};
+	}
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
+	line-height: 2rem; // overriden to center the element with IconTextWrapper's first line.
+`;
+
+const TotalPayableWrapper = styled.div`
+	display: grid;
+	grid-template-columns: auto auto;
+	justify-content: space-between;
+	.payable-value,
+	.payable-title {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+	}
+`;
+
+const Separator = styled.div`
+	border-top: 1px ${({ dashed }) => (dashed ? 'dashed' : 'solid')}
+		${colors.GREY['E2']};
+	margin: ${({ noMargin }) => (noMargin ? `2.4rem 0` : `2.4rem 2rem`)};
+`;
+
+const BreakupRow = styled.div`
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 1rem;
+	cursor: pointer;
+
+	@media (max-width: 768px) {
+		margin-bottom: 1.2rem;
+	}
+`;
+
+const BreakupLabel = styled.div`
+	display: grid;
+	grid-template-columns: auto 1rem;
+	grid-gap: 0.8rem;
+	align-items: center;
+	color: ${colors.GREY['44']};
+	&.tea-green {
+		color: ${colors.GREEN_3};
+		path {
+			fill: ${colors.GREEN_3};
+		}
+	}
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+	${({ hasIcon }) =>
+		hasIcon
+			? `
+		display: flex;
+		svg {
+			height: 1.6rem;
+			width: 1.6rem;
+		}
+	`
+			: ``};
+`;
+
+const BreakupValue = styled.div`
+	color: ${colors.GREY['44']};
+	&.tea-green {
+		color: ${colors.GREEN_3};
+	}
+	${getFontDetailsByLabel(TYPE_LABELS.TABLE_MEDIUM)};
+`;
 
 class BookingSummarySeatmapCardElements extends React.PureComponent {
 	static propTypes = {
@@ -129,6 +367,7 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 	getBreakupInfo = () => {
 		const { breakup, booking, user } = this.props;
 		const currency = getCurrency(breakup);
+		if (!currency) return null;
 		const walletCreditsUsed = getWalletCreditsUsedForBooking(breakup);
 		const pricePayable = getPricePayable(breakup);
 		const priceAsString = formatPrice(pricePayable, currency);
@@ -192,16 +431,14 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 					const { name: itemName, value } = item;
 					const valueAsString = formatPrice(value, currency);
 					return (
-						<div className='breakup-item-wrapper'>
-							<div className='breakup-item' key={index}>
-								<span className='block item-name'>
-									{itemName}
-								</span>
-								<span className='block value'>
-									{valueAsString}
-								</span>
-							</div>
-						</div>
+						<BreakupRow key={index}>
+							<BreakupLabel className='block item-name'>
+								{itemName}
+							</BreakupLabel>
+							<BreakupValue className='block value'>
+								{valueAsString}
+							</BreakupValue>
+						</BreakupRow>
 					);
 			  })
 			: null;
@@ -217,7 +454,6 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 			product,
 			booking,
 			pricing,
-			breakup,
 			onPromoCodeApply,
 			onPromoCodeInputChange,
 			onSetPromoCode,
@@ -230,7 +466,6 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 			priceAsString,
 			billableCurrency,
 			promoCodeDiscount,
-			appliedPromoCode,
 			couponCashback,
 			cashbackAmount,
 			cashbackAsString,
@@ -239,11 +474,8 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 			walletCreditsUsed,
 			walletCreditsAsString,
 			pricesWithSelections,
-			priceSavedAmount,
-			priceSavedAsString,
 		} = this.getBreakupInfo();
-		const extraChargesList = getExtraChargesList(breakup);
-		const isFreeCancellation = false;
+
 		const tooltipText = user ? (
 			<div className='product-page-tooltip'>
 				<LSpan className='block'>
@@ -254,7 +486,7 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 				</LSpan>
 			</div>
 		) : (
-			<div>
+			<div className='content-wrapper'>
 				<LSpan>
 					{strings.formatString(
 						strings.BBC_LOGIN_INFO,
@@ -265,185 +497,148 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 			</div>
 		);
 		return (
-			<div className='price-summary'>
-				<div className='price-summary-container'>
-					{pricesWithSelections.map(({ type, number, price }, i) => (
-						<div className='breakup-item-wrapper' key={i}>
-							<div className='breakup-item'>
-								<span className='block item-name'>
-									{number} {type.toLowerCase()}
-								</span>
-								<span className='block value'>
-									{formatPrice(number * price, currency)}
-								</span>
-							</div>
-							{this.showFaceValue() ? (
-								<div className='breakup-item-description'>
-									<span className='block face-value'>
-										Face Value{' '}
-										{formatPrice(
-											this.getLtdFaceValue(price),
-											currency,
-										)}{' '}
-										(Per Ticket)
-									</span>
-								</div>
-							) : null}
-						</div>
-					))}
+			<div className='price-summary-container'>
+				{pricesWithSelections.map(({ type, number, price }, i) => (
+					<div className='breakup-item-wrapper' key={i}>
+						<BreakupRow>
+							<BreakupLabel className='block item-name'>
+								{number} {type.toLowerCase()}
+							</BreakupLabel>
+							<BreakupValue className='block value'>
+								{formatPrice(number * price, currency)}
+							</BreakupValue>
+						</BreakupRow>
+						{this.showFaceValue() ? (
+							<BreakupRow>
+								<BreakupLabel className='block face-value'>
+									Face Value{' '}
+									{formatPrice(
+										this.getLtdFaceValue(price),
+										currency,
+									)}{' '}
+									(Per Ticket)
+								</BreakupLabel>
+							</BreakupRow>
+						) : null}
+					</div>
+				))}
 
-					{this.getExtraChargesHTML()}
+				{this.getExtraChargesHTML()}
 
-					<Conditional if={walletCreditsUsed}>
-						<div className='breakup-item-wrapper'>
-							<div className='breakup-item'>
-								<p className='block item-name'>
-									Headout Wallet
-								</p>
-								<p className='block value'>
-									- {walletCreditsAsString}
-								</p>
-							</div>
-						</div>
-					</Conditional>
+				<Conditional if={walletCreditsUsed}>
+					<BreakupRow>
+						<BreakupLabel className='tea-green'>
+							Headout Wallet
+						</BreakupLabel>
+						<BreakupValue className='block tea-green'>
+							- {walletCreditsAsString}
+						</BreakupValue>
+					</BreakupRow>
+				</Conditional>
 
-					<Conditional if={promoCodeDiscount || couponCashback}>
-						<div className='breakup-item-wrapper'>
-							<div className='breakup-item promo-code-applied'>
-								<p className='block item-name'>
-									<span className='promo-code'>
-										{appliedPromoCode}
-									</span>{' '}
-									Applied
-									<CheckIconSvg />
-								</p>
-								<p className='block value'>
-									{promoCodeDiscount
-										? `- ${discountAsString}`
-										: `${
-												billableCurrency
-													? billableCurrency.get(
-															'localSymbol',
-													  )
-													: ''
-										  }0`}
-								</p>
-							</div>
-						</div>
-					</Conditional>
+				<Conditional if={promoCodeDiscount || couponCashback}>
+					<BreakupRow>
+						<BreakupLabel className='block item-name tea-green'>
+							<span className='promo-code'>
+								{strings.CMN_PROMO_CODE}
+							</span>
+						</BreakupLabel>
+						<BreakupValue className='block value tea-green'>
+							{promoCodeDiscount
+								? `- ${discountAsString}`
+								: `${
+										billableCurrency
+											? billableCurrency.get(
+													'localSymbol',
+											  )
+											: ''
+								  }0`}
+						</BreakupValue>
+					</BreakupRow>
+				</Conditional>
 
-					<PromoCode
-						booking={booking}
-						product={product}
-						pricing={pricing}
-						onSetPromoCode={onSetPromoCode}
-						onPromoCodeApply={onPromoCodeApply}
-						onPromoCodeInputChange={onPromoCodeInputChange}
-					/>
+				<Separator noMargin />
 
-					{/* Todo: below will include product & coupon cashback */}
-					<Conditional
-						if={
-							cashbackAmount &&
-							isNormalUser(cookies) &&
-							showCashbackInfo
+				<TotalPayableWrapper>
+					<div className='payable-title'>
+						{strings.CP_TOTAL_PAYABLE}
+					</div>
+					<p className='payable-value'>{priceAsString}</p>
+				</TotalPayableWrapper>
+
+				<Conditional
+					if={billableCurrency.get('code') !== currency.get('code')}
+				>
+					<BreakupItemTooltip
+						text={
+							billableCurrency
+								? strings.formatString(
+										strings.CP_BILLABLE.CURRENCY,
+										billableCurrency.get('code'),
+								  )
+								: null
 						}
-					>
-						<BreakupItemTooltip
-							text={cashbackText}
-							tooltipHTML={tooltipText}
-							tooltipType='cashback'
-						/>
-					</Conditional>
-
-					<Conditional
-						if={
-							billableCurrency.get('code') !==
-							currency.get('code')
-						}
-					>
-						<BreakupItemTooltip
-							text={
-								billableCurrency
+						tooltipHTML={
+							<LP className='block'>
+								{billableCurrency
 									? strings.formatString(
-											strings.CP_BILLABLE.CURRENCY,
-											billableCurrency.get('code'),
+											strings.CP_BILLABLE.DESCRIPTION,
+											<b>{currency.get('code')}</b>,
+											<b>
+												{billableCurrency.get('code')}
+											</b>,
 									  )
-									: null
-							}
-							tooltipHTML={
-								<LP className='block'>
-									{billableCurrency
-										? strings.formatString(
-												strings.CP_BILLABLE.DESCRIPTION,
-												<b>{currency.get('code')}</b>,
-												<b>
-													{billableCurrency.get(
-														'code',
-													)}
-												</b>,
-										  )
-										: null}
-								</LP>
-							}
-							tooltipType='billable currency'
-						/>
-					</Conditional>
-
-					<Conditional
-						if={!(extraChargesList && extraChargesList.size > 0)}
-					>
-						<LP className='cvr-boosters no-additional-fee'>
-							<NoAdditonalFeeSvg />
-							{strings.CVRB.NO_ADDITIONAL_FEE}
-						</LP>
-					</Conditional>
-
-					<Conditional if={isFreeCancellation}>
-						<LP className='cvr-boosters free-cancellation'>
-							<FreeCancellationSvg />
-							{`${
-								strings.CVRB.FREE_CANCELLATION
-							} ${new Date().toJSON().slice(0, 10)}`}
-						</LP>
-					</Conditional>
-				</div>
-				<div className='price-summary-inner-wrapper'>
-					<div className='breakup-item-wrapper'>
-						<div className='breakup-item total-payable'>
-							<LP className='block bolder fs-19 item-name'>
-								{strings.CP_TOTAL_PAYABLE}
+									: null}
 							</LP>
-							<p className='block bolder fs-19 value'>
-								{priceAsString}
-							</p>
-						</div>
-					</div>
-					<div className='breakup-item-wrapper'>
-						<div className='breakup-item'>
-							{priceSavedAmount > 0 ? (
-								<div className='value discount-box'>
-									<SavedMoneySvg className='saved-money' />
-									<LSpan>
-										{strings.YOU_SAVED}&nbsp;
-									</LSpan>{' '}
-									<span className='bold'>
-										{priceSavedAsString}
-									</span>
-								</div>
-							) : null}
-						</div>
-					</div>
-				</div>
+						}
+						tooltipType='billable currency'
+					/>
+				</Conditional>
+
+				{/* Todo: below will include product & coupon cashback */}
+				<Conditional
+					if={
+						cashbackAmount &&
+						isNormalUser(cookies) &&
+						showCashbackInfo
+					}
+				>
+					<BreakupItemTooltip
+						text={cashbackText}
+						tooltipHTML={tooltipText}
+						tooltipType='cashback'
+					/>
+				</Conditional>
+
+				<PromoCode
+					booking={booking}
+					product={product}
+					pricing={pricing}
+					onSetPromoCode={onSetPromoCode}
+					onPromoCodeApply={onPromoCodeApply}
+					onPromoCodeInputChange={onPromoCodeInputChange}
+				/>
+				<Separator noMargin />
 			</div>
 		);
 	};
 
 	render() {
-		const { product, breakup, booking, pricing } = this.props;
+		const { product, breakup, booking, pricing, lang } = this.props;
 		const priceBreakup = getPriceBreakup(breakup);
-		const { name, averageRating, reviewCount } = product;
-		const isLimitedSeats = false;
+		const {
+			id,
+			cancellationPolicy,
+			name,
+			averageRating,
+			reviewCount,
+			media,
+		} = product;
+		const { priceSavedAmount, priceSavedAsString } =
+			this.getBreakupInfo() ?? {};
+		const extraChargesList = getExtraChargesList(breakup);
+		const { productImages = [] } = media;
+		const [productImage] = productImages;
 		const { inventoryMapByDateTime } = pricing;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
 		const getToursInformation = inventoryMapByDateTime.hasIn([
@@ -459,56 +654,145 @@ class BookingSummarySeatmapCardElements extends React.PureComponent {
 			: null;
 		const { availability, remaining } = tourInformation;
 		const ticketDescription = this.getTicketDescription();
+		const selectedTourCancellationPolicy = cancellationPolicy?.get(
+			`${selectedTourId}`,
+		)
+			? cancellationPolicy?.get(`${selectedTourId}`)
+			: null;
+
+		const cancellationPolicyString = getCancellationPolicy({
+			selectedDate,
+			selectedTime,
+			selectedTourCancellationPolicy,
+		});
+		const hasCVRBooster =
+			reviewCount > 20 ||
+			cancellationPolicyString ||
+			!(extraChargesList?.size > 0) ||
+			(availability === 'LIMITED' && remaining < 10 && remaining > 0);
+
+		const dateEditRoute = getBookingFlowRoute({
+			lang,
+			stage: BOOKING_FLOW_STAGE.SEATMAP_SELECT,
+		});
+		const dateEditURL = getBookingFlowUrl({
+			id,
+			lang,
+			stage: BOOKING_FLOW_STAGE.SEATMAP_SELECT,
+		});
+
+		const lastStageRoute = getBookingFlowRoute({
+			lang,
+			stage: BOOKING_FLOW_STAGE.SEATMAP_VARIANT,
+			date: selectedDate,
+			time: selectedTime,
+		});
+		const lastStageUrl = getBookingFlowUrl({
+			id,
+			lang,
+			stage: BOOKING_FLOW_STAGE.SEATMAP_VARIANT,
+			date: selectedDate,
+			time: selectedTime,
+		});
 
 		return (
-			<div className='booking-summary-container'>
-				<div className='product-summary'>
-					<p className='name'>{name}</p>
-					<Conditional if={reviewCount > 0}>
-						<div className='review'>
-							<Rating
-								value={averageRating}
-								fillColor='#ffbb58'
-								emptyColor='#fff'
+			<BookingSummaryWrapper>
+				<ProductSummary>
+					<div className='title-container'>
+						<p className='name'>{name}</p>
+						<Conditional if={priceSavedAmount > 0}>
+							<SavedBooster>
+								<SavedMoneySvg className='saved-money' />
+								<span className='block'>
+									{strings.YOU_SAVED} {priceSavedAsString}
+								</span>
+							</SavedBooster>
+						</Conditional>
+					</div>
+					<Conditional if={productImage}>
+						<div className='image-container'>
+							<Image
+								src={getImgixUrl({
+									url: productImage?.get('url'),
+									width: 100,
+									quality: 25,
+								})}
+								style={{ maxHeight: 62 }}
+								fit='cover'
+								tailwind='rounded '
 							/>
-							<p className='review-count'>
-								{strings.formatString(
-									strings.REVIEW_COUNT,
-									reviewCount,
-								)}
-							</p>
 						</div>
 					</Conditional>
-				</div>
-				<div className='booking-summary'>
-					<p>
-						<CalendarIconSvg />
-						{this.getDateTime()}
-					</p>
+				</ProductSummary>
+				<DateTicketTypeContainer>
+					<IconTextWrapper threeColumn>
+						<CalendarIconMin />
+						<LSpan className='block'>{this.getDateTime()}</LSpan>
+						<Link href={dateEditRoute} as={dateEditURL} passHref>
+							<EditLink className='block'>
+								{strings.CMN_EDIT}
+							</EditLink>
+						</Link>
+					</IconTextWrapper>
 
 					<Conditional if={ticketDescription}>
-						<LP>
-							<TourIconSvg />
-							{ticketDescription}
-						</LP>
+						<IconTextWrapper threeColumn>
+							<TicketSvg />
+							<LSpan className='block'>{ticketDescription}</LSpan>
+							<Link
+								href={lastStageRoute}
+								as={lastStageUrl}
+								passHref
+							>
+								<EditLink className='block'>
+									{strings.CMN_EDIT}
+								</EditLink>
+							</Link>
+						</IconTextWrapper>
+					</Conditional>
+				</DateTicketTypeContainer>
+				<BoosterContainer hasCVRBooster={hasCVRBooster}>
+					<Conditional if={reviewCount > 20}>
+						<Booster>
+							<RatingStarMin />
+							<LSpan className='block'>
+								{strings.formatString(
+									strings.PMPCMN_RATING,
+									averageRating,
+									reviewCount,
+								)}
+							</LSpan>
+						</Booster>
+					</Conditional>
+					<Conditional if={cancellationPolicyString}>
+						<Booster>
+							<GreenCheck />
+							<LSpan className='block'>
+								{cancellationPolicyString}
+							</LSpan>
+						</Booster>
+					</Conditional>
+					<Conditional if={!extraChargesList?.size > 0}>
+						<Booster className='cvr-boosters no-additional-fee'>
+							<SavedMoneySvg />
+							<LSpan className='block'>
+								{strings.CVRB.NO_ADDITIONAL_FEE}
+							</LSpan>
+						</Booster>
 					</Conditional>
 
-					<AvailabilityText
-						availability={availability}
-						remaining={remaining}
-						isSeatmapFlow={true}
-					/>
-					<Conditional if={isLimitedSeats}>
-						<LP className='cvr-boosters timer'>
-							<TimerSvg />
-							{strings.CVRB.SELL_OUT_SOON}
-						</LP>
+					<Conditional if={availability}>
+						<AvailabilityText
+							availability={availability}
+							remaining={remaining}
+							isSeatmapFlow={false}
+						/>
 					</Conditional>
-					<div className='bite bite-left' />
-					<div className='bite bite-right' />
-				</div>
-				{priceBreakup ? this.renderPriceSummary() : null}
-			</div>
+				</BoosterContainer>
+				<BookingSummaryContainer>
+					{priceBreakup ? this.renderPriceSummary() : null}
+				</BookingSummaryContainer>
+			</BookingSummaryWrapper>
 		);
 	}
 }

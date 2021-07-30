@@ -1173,7 +1173,7 @@ export const DE = {
 		READ_MORE: 'Weiterlesen',
 	},
 	EMERGENCY_BANNER: {
-		MAIN_HEADING: 'Update Covid-19',
+		MAIN_HEADING: 'Update COVID-19',
 		SUB_HEADING:
 			'Ihr Wohlergehen ist unsere Priorität. Weitere Informationen zu unseren flexiblen Stornierungsbedingungen finden Sie auf unserer Hilfeseite.',
 		READ_MORE: 'Weiterlesen',
@@ -1208,7 +1208,7 @@ export const DE = {
 		HEADING: 'Live-Status: die größten Attraktionen auf der ganzen Welt',
 		CONTENT: {
 			TOP:
-				'Während der Covid-19-Pandemie führen wir eine Liste mit den aktuellen Status aller großen kulturellen Brennpunkte der Welt.',
+				'Während der COVID-19-Pandemie führen wir eine Liste mit den aktuellen Status aller großen kulturellen Brennpunkte der Welt.',
 			MIDDLE:
 				'Der Großteil dieser Wahrzeichen ist derzeit GESCHLOSSEN. Wir können es allerdings kaum erwarten, dass die Status geändert und die Attraktionen wieder GEÖFFNET werden. Und wenn das geschieht, können Sie sich darauf verlassen, dass Sie mit Headout das beste Erlebnis erhalten werden.',
 			END: 'Bis dahin, bleiben Sie gesund.',

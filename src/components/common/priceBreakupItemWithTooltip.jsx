@@ -10,6 +10,7 @@ import { InfoIconSvg } from 'Assets/svg/checkout';
 import { trackEvent } from 'Utils/analytics';
 import { getFontDetailsByLabel } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';
+import Drawer from 'Components/mobile/drawer';
 
 const TRIGGER_CONDITION = { CLICK: 'CLICK', HOVER: 'HOVER' };
 
@@ -17,7 +18,7 @@ const CashbackText = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 
 	@media (max-width: 768px) {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 	}
 `;
 
@@ -26,9 +27,9 @@ const InfoItem = styled.div`
 	justify-content: left;
 	column-gap: 0.8rem;
 	align-items: center;
-	margin: 1rem 0;
 
 	svg {
+		margin-top: 0.1rem;
 		height: 1.6rem;
 		width: 1.6rem;
 	}
@@ -99,30 +100,36 @@ class PriceBreakupItemTooltip extends React.Component {
 			children,
 			className = '',
 			icon,
+			heading = '',
 		} = this.props;
-		const { isTooltipOpen } = this.state;
+		const { isTooltipOpen: isActive } = this.state;
 		const isMobile = !PlatformUtils.isDesktop();
-		return (
-			<div
-				className={`info-item-wrapper cursor-pointer ${className}`}
-				onClick={this.toggleTooltip}
+		const renderElement = isMobile ? (
+			<Drawer
+				closeHandler={this.toggleTooltip}
+				contents={tooltipHTML}
+				isActive={isActive}
+				heading={heading}
+			/>
+		) : (
+			<Tooltip
+				position={position || 'bc'}
+				className='info-item-tooltip-container'
+				show={isActive}
 			>
-				<InfoItem>
+				{tooltipHTML}
+			</Tooltip>
+		);
+		return (
+			<div className={`info-item-wrapper cursor-pointer ${className}`}>
+				<InfoItem onClick={this.toggleTooltip}>
 					{icon}
 					<CashbackText>{text || children}</CashbackText>
 					<Conditional if={isMobile}>
 						<InfoIconSvg className='tooltip-svg' />
 					</Conditional>
 				</InfoItem>
-				<Conditional if={isTooltipOpen}>
-					<Tooltip
-						position={position || 'bc'}
-						className='info-item-tooltip-container'
-						show={isTooltipOpen}
-					>
-						{tooltipHTML}
-					</Tooltip>
-				</Conditional>
+				<Conditional if={isActive}>{renderElement}</Conditional>
 			</div>
 		);
 	}

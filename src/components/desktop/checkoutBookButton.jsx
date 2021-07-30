@@ -87,7 +87,7 @@ class CheckoutBookButton extends React.Component {
 		return (
 			<Button
 				width='full'
-				tailwind='mt-3 rounded-lg p-1.5'
+				tailwind='rounded-lg p-1.5'
 				handleClick={this.onBookNowClick}
 				// disabled={isButtonDisabled}
 				id='checkout-book-button'

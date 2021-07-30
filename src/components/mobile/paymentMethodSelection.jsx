@@ -14,7 +14,6 @@ import AcceptedPaymentMethods from 'Components/common/acceptedPaymentMethods';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-
 const PaymentMethodSelection = ({
 	selectedPaymentMethod,
 	paymentMethodsInfo,
@@ -69,6 +68,7 @@ const PaymentMethodSelection = ({
 							options={selectionList}
 							forceValidate={forceValidate}
 							toggleBookButton={toggleBookButton}
+							heading={label}
 						/>
 					</ContainerItem>
 				</Container>
@@ -85,7 +85,7 @@ const PaymentMethodSelection = ({
 			>
 				{strings.CHECKOUT_PAGE.SELECT_PAYMENT_OPTION}
 			</Text>
-			<ContainerItem tailwind='relative mt-2'>
+			<ContainerItem tailwind='relative mt-1'>
 				<SelectionModal
 					className='payment-method-selection'
 					selectedValue={selectedPaymentMethod}
@@ -98,9 +98,10 @@ const PaymentMethodSelection = ({
 					options={paymentOptions}
 					forceValidate={forceValidate}
 					toggleBookButton={toggleBookButton}
+					heading={strings.CPPD_PAY_SECURE}
 				/>
 			</ContainerItem>
-			<ContainerItem tailwind='mt-2'>
+			<ContainerItem tailwind='mt-1'>
 				<AcceptedPaymentMethods />
 			</ContainerItem>
 			<Conditional if={customFieldsSection}>

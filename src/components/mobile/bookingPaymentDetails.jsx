@@ -144,7 +144,7 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 		return (
 			<>
 				<Container tailwind='mt-4' direction='col'>
-					<ContainerItem tailwind='mb-4'>
+					<ContainerItem tailwind='mb-3'>
 						<FormElement
 							size='full'
 							title={strings.PMP_HOLDER_NAME.title}
@@ -175,7 +175,7 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 						</FormElement>
 					</ContainerItem>
 
-					<ContainerItem tailwind='mb-4'>
+					<ContainerItem tailwind='mb-3'>
 						<FormElement
 							size='full'
 							title={strings.PMP_CARD_NUMBER.title}
@@ -201,11 +201,11 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 						</FormElement>
 					</ContainerItem>
 
-					<ContainerItem tailwind='mb-4'>
+					<ContainerItem tailwind='mb-3'>
 						<Container
 							size='full'
 							tailwind='w-full 2 mb-2 fs-block'
-							align='end'
+							align='start'
 						>
 							<ContainerItem width='1/2' tailwind='relative'>
 								<FormElement

@@ -315,6 +315,23 @@ export const CashWings = ({ staticWings, height = null, width = null }) => (
 		})}
 		width={width || staticWings ? 3 : 2}
 		height={height || staticWings ? 3 : 2}
-		tailwind='mr-.75'
 	/>
+);
+
+export const ChevronBack = props => (
+	<svg
+		width='20'
+		height='20'
+		viewBox='0 0 20 20'
+		fill='none'
+		xmlns='http://www.w3.org/2000/svg'
+		{...props}
+	>
+		<path
+			d='M14.1666 1.66671L5.83329 10L14.1666 18.3334'
+			stroke='#444444'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+	</svg>
 );

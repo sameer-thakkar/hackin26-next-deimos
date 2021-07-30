@@ -16,6 +16,8 @@ import { truncateToWord } from 'Utils/stringUtils';
 import { getDomainConfig, getPricing } from 'Utils/stateUtils';
 import { getApiString, getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { isComboVariant } from 'Utils/bookingFlowUtils';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const STAGES = {
 	PRODUCT: {
@@ -65,8 +67,8 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 			src={
 				this.getCurrentStage() === STAGES.PAY ? chevron : chevronGallery
 			}
-			height={1.75}
-			width={2.5}
+			height={1.5}
+			width={1.5}
 		/>
 	);
 
@@ -102,10 +104,10 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 				<ContainerItem>
 					{showCheckoutFlow ? (
 						<Text
-							size='1.5'
-							color='teal'
-							weight='bold'
+							color={colors.GREY_DS.G3}
 							tailwind={'cursor-pointer'}
+							typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+							className='block'
 						>
 							1. {truncateToWord(productName, 34)}
 						</Text>
@@ -114,10 +116,10 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 							href={`${productLink}?${productLinkSearchParams.toString()}`}
 						>
 							<Text
-								size='1.5'
-								color='teal'
-								weight='bold'
-								tailwind={'cursor-pointer'}
+								color={colors.GREY_DS.G3}
+								tailwind={'cursor-pointer hover:underline'}
+								typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+								className='block'
 							>
 								1. {experienceName}
 							</Text>
@@ -130,10 +132,10 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 				<ContainerItem>
 					<a href={`/book/${id}/?${ticketsSearchParams.toString()}`}>
 						<Text
-							size='1.5'
-							color='teal'
-							weight='bold'
-							tailwind={'cursor-pointer'}
+							color={colors.GREY_DS.G3}
+							tailwind={'cursor-pointer hover:underline'}
+							typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+							className='block'
 						>
 							2. {strings.TICKETS}
 						</Text>
@@ -144,13 +146,13 @@ class CheckoutFlowStageDisplay extends React.PureComponent {
 				</ContainerItem>
 				<ContainerItem>
 					<Text
-						size='1.5'
 						color={
 							this.getCurrentStage() === STAGES.PAY
-								? 'teal'
-								: 'gallery'
+								? colors.GREY_DS.G3
+								: colors.GREY_DS.G4a
 						}
-						weight='bold'
+						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+						className='block'
 					>
 						{strings.CPCB_CONFIRM_N_PAY}
 					</Text>
