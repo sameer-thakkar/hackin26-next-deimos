@@ -36,13 +36,6 @@ const CollectionCard = ({
 					<div className='category-title'>
 						<span>{title}</span>
 					</div>
-					{cityName ? (
-						<div className='category-cityName'>
-							<span>{cityName}</span>
-						</div>
-					) : (
-						''
-					)}
 				</div>
 			</div>
 		</div>
