@@ -43,7 +43,7 @@ export const collectionsStore = (state = initialState, action) => {
 		}
 		case ActionTypes.RECEIVE_COLLECTIONS_DATA_BY_CITY_CODE: {
 			const { data, cityCode } = action;
-			return state.mergeIn(
+			return state.mergeDeepIn(
 				['byCityCode'],
 				fromJS({
 					[cityCode]: data,

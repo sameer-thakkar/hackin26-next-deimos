@@ -206,6 +206,7 @@ CollectionsPage.getInitialProps = async ({
 		title,
 		metaDescription,
 		urlSlugs: urlSlugsMutable,
+		noIndex
 	} = collectionInfo;
 	const redirectedTourId = getRedirectedExperienceId(collectionInfo);
 	if(redirectedTourId){
@@ -290,7 +291,7 @@ CollectionsPage.getInitialProps = async ({
 				urlSlugs,
 				lang,
 			})}${queryString ? `?${queryString}`: ''}`,
-			isNoIndex: isNoIndex({ isCityDiscoverable }),
+			isNoIndex: isNoIndex({ isCityDiscoverable, noIndex }),
 			metaTags: getLangAlternateTags({
 				urlSlugs,
 				lang,

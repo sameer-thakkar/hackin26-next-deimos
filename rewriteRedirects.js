@@ -33,6 +33,10 @@ const internalRewrites = [
 		source: '/:lang/:slug/(.*)e-:id(\\d+)/',
 		destination: '/:lang/tour/:id',
 	},
+	{
+		source: '/:lang/bilink-generator/',
+		destination: '/bilink-generator',
+	},
 	{ source: '/:slug/(.*)e-:id(\\d+)/', destination: '/en/tour/:id' },
 	// https://github.com/vercel/next.js/issues/8757
 	// Collection Pages

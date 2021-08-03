@@ -284,7 +284,9 @@ export const getTopCollectionCardInfoByCityCode = (state, cityCode) => {
 	);
 };
 
-export const isNoIndex = ({ isCityDiscoverable }) => !isCityDiscoverable;
+export const isNoIndex = ({ isCityDiscoverable, noIndex = false }) => {
+	return noIndex ? true : !isCityDiscoverable;
+}
 
 export const getCityPageCanonicalUrl = ({ urlSlugs, lang, isAmp = false }) =>
 	`${getBaseUrl()}${getCityUrlAsPath({

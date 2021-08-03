@@ -75,6 +75,7 @@ CityCollectionsPageElements.getInitialProps = async ({
 				cityCode: currentCityCode,
 				lang,
 				includeChildCollection: true,
+				limit: 100
 			}),
 		),
 	]);

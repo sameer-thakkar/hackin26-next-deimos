@@ -149,6 +149,14 @@ export const defaultBiLinkConfigObj = [
 		options: ['COUPON', 'ACTION', 'FORM'],
 	},
 	{
+		keyProp: 'background:url',
+		valueProp: '',
+		description:
+			'Background Image Url',
+		enabled: false,
+		type: 'input',
+	},
+	{
 		keyProp: 'displayType',
 		valueProp: 'PARTIAL',
 		description:
@@ -211,18 +219,39 @@ export const modifyBiLinkState = (keyValue, value, biLinkObj, modifyEnable) => {
 export const getMinifiedBiLinkObject = biLinkObj => {
 	let modifiedBiLink = {};
 	biLinkObj.forEach(({ keyProp, valueProp, enabled }) => {
-		if (enabled) modifiedBiLink[keyProp] = valueProp;
+		const keyPropArray = keyProp.split(':');
+		if (enabled){
+			const result = keyPropArray.reverse().reduce((res, key) => ({[key]: res}), valueProp);
+			modifiedBiLink = {
+				...modifiedBiLink,
+				...result
+			}
+		}
 	});
 	return modifiedBiLink;
 };
+
+const checkIfPropertyExists = (keyPropArray, minifiedBiLink) => {
+	let valueIfExists
+	for(let i = 0 ; i< keyPropArray.length; i++){
+		if(minifiedBiLink && !minifiedBiLink.hasOwnProperty(keyPropArray[i])){
+			return { isKeyExists: false, valueIfExists: '' };
+		}
+		valueIfExists = minifiedBiLink[keyPropArray[i]];
+		minifiedBiLink = minifiedBiLink[keyPropArray[i]];
+	}
+	return { isKeyExists: true, valueIfExists:valueIfExists };
+}
 
 export const getExpandedBiLinkObject = minifiedBiLink => {
 	let expandedBiLinkObject = [...defaultBiLinkConfigObj];
 	expandedBiLinkObject.forEach(configObject => {
 		const { keyProp } = configObject;
-		if (Object.prototype.hasOwnProperty.call(minifiedBiLink, keyProp)) {
+		const keyPropArray = keyProp.split(':');
+		let { isKeyExists, valueIfExists } = checkIfPropertyExists(keyPropArray, minifiedBiLink);
+		if (isKeyExists) {
 			configObject.enabled = true;
-			configObject.valueProp = minifiedBiLink[keyProp];
+			configObject.valueProp = valueIfExists;
 		} else {
 			configObject.enabled = false;
 		}
