@@ -60,6 +60,10 @@ import {
 	getVariantFromUrl,
 	removePageQuery,
 } from 'Utils/urlUtils';
+import {
+	getSafetyBannerDescription,
+	getSafetyBannerHeading,
+} from 'Utils/safetyLabelUtils';
 
 /* Constants */
 import { updateUserAttributes } from 'Actions/user';
@@ -352,7 +356,7 @@ class ProductPageElements extends ProductPageBase {
 			citiesMap,
 			selectVariantId,
 			variantId,
-			showFranceSafety,
+			countryCode,
 		} = this.props;
 		if (!product || !currentCity) {
 			return <PageLoader />;
@@ -420,6 +424,8 @@ class ProductPageElements extends ProductPageBase {
 				.concat(linkUrl(primaryCategory))
 				.concat(linkUrl(primarySubCategory));
 		}
+		const safetyBannerDescription = getSafetyBannerDescription(countryCode);
+		const safetyBannerHeading = getSafetyBannerHeading(countryCode);
 		return (
 			<div>
 				<HelmetUtilities {...helmetFunctions} />
@@ -457,20 +463,8 @@ class ProductPageElements extends ProductPageBase {
 										type={
 											SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
 										}
-										heading={
-											showFranceSafety
-												? strings.SAFE_EXPERIENCE
-														.EU_HEADING
-												: strings.SAFE_EXPERIENCE
-														.HEADING
-										}
-										description={
-											showFranceSafety
-												? strings.SAFE_EXPERIENCE
-														.EU_DESCRIPTION
-												: strings.SAFE_EXPERIENCE
-														.EXPERIENCE_DESCRIPTION
-										}
+										heading={safetyBannerHeading}
+										description={safetyBannerDescription}
 									/>
 								</MarginTopWrapper>
 							</Conditional>

@@ -27,6 +27,10 @@ import {
 	sendHomePageViewEvent,
 } from 'Utils/homePage';
 import HelmetUtilities from 'Utils/helmetUtils';
+import {
+	getSafetyBannerDescription,
+	getSafetyBannerHeading,
+} from 'Utils/safetyLabelUtils';
 
 /* Constants */
 import {
@@ -117,9 +121,11 @@ class HomePage extends React.Component {
 			citiesMap,
 			helmetFunctions,
 			headoutPicksProductIds,
-			showFranceSafety,
+			countryCode,
 		} = this.props;
 		if (!citiesMap) return <PageLoader />;
+		const safetyBannerDescription = getSafetyBannerDescription(countryCode);
+		const safetyBannerHeading = getSafetyBannerHeading(countryCode);
 		return (
 			<HomePageWrapper className='feed-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
@@ -153,16 +159,8 @@ class HomePage extends React.Component {
 					<SafeBanner
 						isMobile
 						type={SAFETY_BANNERS_TYPE.CITY_PAGE}
-						heading={
-							showFranceSafety
-								? strings.SAFE_EXPERIENCE.EU_HEADING
-								: strings.SAFE_EXPERIENCE.HEADING
-						}
-						description={
-							showFranceSafety
-								? strings.SAFE_EXPERIENCE.EU_DESCRIPTION
-								: strings.SAFE_EXPERIENCE.GENERAL_DESCRIPTION
-						}
+						heading={safetyBannerHeading}
+						description={safetyBannerDescription}
 					/>
 				</div>
 				<div className='feed-container no-top-padding'>

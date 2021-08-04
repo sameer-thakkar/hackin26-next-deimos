@@ -32,11 +32,15 @@ import {
 	getHost,
 	getCategoryIdsByCityCode,
 	isDigitalExperienceCity,
-	isCurrentCountryFrance,
 	getNearByCityCodes,
+	getCurrentCountryCode,
 } from 'Utils/stateUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
+import {
+	getSafetyBannerDescription,
+	getSafetyBannerHeading,
+} from 'Utils/safetyLabelUtils';
 
 /* Components/Containers */
 import ProductCardGrid from 'Components/mobile/productCardGrid';
@@ -169,7 +173,6 @@ class CitiesPageElements extends React.Component {
 	};
 
 	componentName = 'cities-page';
-
 	render() {
 		const {
 			citiesMap,
@@ -181,10 +184,12 @@ class CitiesPageElements extends React.Component {
 			helmetFunctions,
 			isDigitalExperienceCity,
 			cityCodes,
-			showFranceSafety,
+			countryCode,
 			nearByCityCodes,
 		} = this.props;
 		if (!citiesMap) return null;
+		const safetyBannerDescription = getSafetyBannerDescription(countryCode);
+		const safetyBannerHeading = getSafetyBannerHeading(countryCode);
 		return (
 			<CityPageWrapper className='feed-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
@@ -205,17 +210,8 @@ class CitiesPageElements extends React.Component {
 						<SafeBanner
 							isMobile
 							type={SAFETY_BANNERS_TYPE.CITY_PAGE}
-							heading={
-								showFranceSafety
-									? strings.SAFE_EXPERIENCE.EU_HEADING
-									: strings.SAFE_EXPERIENCE.HEADING
-							}
-							description={
-								showFranceSafety
-									? strings.SAFE_EXPERIENCE.EU_DESCRIPTION
-									: strings.SAFE_EXPERIENCE
-											.GENERAL_DESCRIPTION
-							}
+							heading={safetyBannerHeading}
+							description={safetyBannerDescription}
 						/>
 					</div>
 				</Conditional>
@@ -325,8 +321,8 @@ const mapStateToProps = (state, ownProps) => {
 		host: getHost(state),
 		isDigitalExperienceCity: isDigitalExperienceCity(state),
 		cityCodes: getDiscoverableCityCodes(state),
-		showFranceSafety: isCurrentCountryFrance(state),
 		nearByCityCodes: getNearByCityCodes(state),
+		countryCode: getCurrentCountryCode(state),
 	};
 };
 

@@ -12,18 +12,19 @@ import { getFontDetailsByLabel } from '@headout/aer';
 /* Constants */
 import { strings } from 'Constants/strings';
 import {
+	COUNTRY_CODES,
 	DEFAULT_SAFETY_TYPES,
 	SAFETY_BANNERS_TYPE,
 	SAFETY_DETAILS_IMAGES,
 } from 'Constants/constants';
 /* Utilities */
 import {
+	getCurrentCountryCode,
 	getHost,
 	getItineraryProductId,
 	getProduct,
 	getSafetyDetailsModalStatus,
 	getSafetyDetailsModalType,
-	isCurrentCountryFrance,
 } from 'Utils/stateUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -238,12 +239,7 @@ class SafetyDetailsModal extends Component {
 		);
 
 	render() {
-		const {
-			modalStatus,
-			product,
-			bannerType,
-			showFranceSafety,
-		} = this.props;
+		const { modalStatus, product, bannerType, countryCode } = this.props;
 		const isMobile = !PlatformUtils.isDesktop();
 		const isExperiencePageBanner =
 			bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE;
@@ -255,6 +251,7 @@ class SafetyDetailsModal extends Component {
 			if (media) ifMediaImages = media.get('safetyImages').size > 0;
 			tags = getFilteredSafetyTags(allTags);
 		}
+
 		return (
 			<div onClick={this.onOutsideClick}>
 				<Modal
@@ -281,9 +278,18 @@ class SafetyDetailsModal extends Component {
 											.HEADING_PRODUCT
 									: strings.SAFE_EXPERIENCE.MODAL.HEADING}
 							</Heading>
-							<Conditional if={showFranceSafety}>
+							<Conditional
+								if={countryCode === COUNTRY_CODES.FR.ISO2}
+							>
 								<AttentionStrip>
 									{strings.SAFE_EXPERIENCE.EU_DESCRIPTION}
+								</AttentionStrip>
+							</Conditional>
+							<Conditional
+								if={countryCode === COUNTRY_CODES.IT.ISO2}
+							>
+								<AttentionStrip>
+									{strings.SAFE_EXPERIENCE.IT_DESCRIPTION}
 								</AttentionStrip>
 							</Conditional>
 							<SubHeading
@@ -354,7 +360,7 @@ const mapStateToProps = (state, ownProps) => ({
 			getItineraryProductId(state, ownProps.router.query.piid),
 	),
 	bannerType: getSafetyDetailsModalType(state),
-	showFranceSafety: isCurrentCountryFrance(state),
+	countryCode: getCurrentCountryCode(state),
 });
 
 const mapDispatchToProps = {

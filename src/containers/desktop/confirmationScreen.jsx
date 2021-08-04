@@ -98,6 +98,7 @@ import { selectedSeatsValidationDetails } from 'Reducers/selectedSeatsValidation
 import { discountedFutures } from 'Reducers/discountedFutures';
 import { creditsDiscountedSlabs } from 'Reducers/creditsDiscountedSlabs';
 import { read, write } from 'Utils/localStoreUtils';
+import { getSafetyBannerDescription } from 'Utils/safetyLabelUtils';
 
 const VoucherAndFreeTourWrapper = styled.div`
 	position: relative;
@@ -382,7 +383,7 @@ class ConfirmationPage extends React.Component {
 			productTags,
 			logoConfig,
 			originalTimezone,
-			showFranceSafety,
+			countryCode,
 		} = this.props;
 		const {
 			faq,
@@ -446,6 +447,8 @@ class ConfirmationPage extends React.Component {
 				/>
 			);
 		}
+
+		const safetyBannerDescription = getSafetyBannerDescription(countryCode);
 
 		return (
 			<div className='product-booking-wrapper'>
@@ -532,13 +535,7 @@ class ConfirmationPage extends React.Component {
 								<SafeBanner
 									type={SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE}
 									heading={strings.SAFE_EXPERIENCE.HEADING}
-									description={
-										showFranceSafety
-											? strings.SAFE_EXPERIENCE
-													.EU_DESCRIPTION
-											: strings.SAFE_EXPERIENCE
-													.EXPERIENCE_DESCRIPTION
-									}
+									description={safetyBannerDescription}
 								/>
 							</div>
 						</Conditional>

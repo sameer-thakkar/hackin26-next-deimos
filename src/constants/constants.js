@@ -312,6 +312,18 @@ export const HASOFFER_TRANSACTION_ID_COOKIE_KEY = 'hasoffer_transaction_id';
 
 export const HASOFFER_OFFER_ID_COOKIE_KEY = 'hasoffer_offer_id';
 
+export const COUNTRY_CODES = {
+	FR: {
+		ISO2: 'FR',
+		ISO3: 'FRA',
+		NAME: 'France',
+	},
+	IT: {
+		ISO2: 'IT',
+		ISO3: 'ITA',
+		NAME: 'Italy',
+	},
+};
 export const CITIES = {
 	NEW_YORK: 'NEW_YORK',
 	LAS_VEGAS: 'LAS_VEGAS',

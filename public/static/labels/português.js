@@ -1517,6 +1517,9 @@ export const PT = {
 		MOBILE_HEADING: 'Experiências seguras da Headout',
 		EU_HEADING: 'Certificado COVID da UE necessário',
 		EU_PREFIX: 'Atenção: ',
+		IT_PREFIX: 'Atenção: ',
+		IT_DESCRIPTION:
+			'A partir de 6 de agosto, todos os visitantes com mais de 11 anos devem apresentar um Passe Verde ou um Certificado de COVID da UE.',
 		EU_DESCRIPTION:
 			'A partir de 21 de julho, todos os visitantes acima de 18 anos devem apresentar um Certificado COVID da UE.',
 		GENERAL_DESCRIPTION: {

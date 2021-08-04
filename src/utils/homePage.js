@@ -2,12 +2,12 @@ import Router from 'next/router';
 import {
 	getCitiesMap,
 	getCurrentCityCode,
+	getCurrentCountryCode,
 	getDiscoverableCityCodes,
 	getHost,
 	getProductIdListFromState,
 	getProductIdListFromTag,
 	getUser,
-	isCurrentCountryFrance,
 } from './stateUtils';
 import { getBaseUrl, getSEOLanguageLabel } from './urlUtils';
 import {
@@ -72,7 +72,7 @@ export const mapStateToProps = (state, ownProps) => ({
 		GLOBAL_HEADOUT_PICKS_TAG,
 	).slice(0, HEADOUT_PICKS_EXPERIENCES),
 	paramLang: ownProps.params && ownProps.params.lang,
-	showFranceSafety: isCurrentCountryFrance(state),
+	countryCode: getCurrentCountryCode(state),
 });
 
 export const mapDispatchToProps = (dispatch, ownProps) => ({

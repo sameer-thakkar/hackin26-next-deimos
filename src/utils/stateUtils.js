@@ -554,9 +554,6 @@ export const getSandboxID = state => {
 	return state.getIn(['user', 'hsid'], '');
 };
 
-export const isCurrentCountryFrance = state =>
-	getCurrentCountryCode(state) === 'FR';
-
 export const getCollectionById = (state, id) => {
 	return state.getIn(['collectionsStore', 'byId', id]);
 };

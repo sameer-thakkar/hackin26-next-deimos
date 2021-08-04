@@ -68,6 +68,10 @@ import colors from 'Static/typography/colors';
 import VariantCardList from 'Components/common/variantCardList';
 import { getFontDetailsByLabel } from '@headout/aer';
 import { getVariantFromUrl, removePageQuery } from 'Utils/urlUtils';
+import {
+	getSafetyBannerDescription,
+	getSafetyBannerHeading,
+} from 'Utils/safetyLabelUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const ProductPageWrapper = styled.div`
@@ -597,7 +601,7 @@ class ProductPageElements extends ProductPageBase {
 			amp,
 			selectVariantId,
 			variantId,
-			showFranceSafety,
+			countryCode,
 		} = this.props;
 		const {
 			overlayVisible,
@@ -641,6 +645,8 @@ class ProductPageElements extends ProductPageBase {
 			ratingsSplit,
 		} = reviewsDetails;
 		const disableTranslate = this.shouldDisableTranslate();
+		const safetyBannerDescription = getSafetyBannerDescription(countryCode);
+		const safetyBannerHeading = getSafetyBannerHeading(countryCode);
 		return (
 			<ProductPageWrapper key='content-page'>
 				<HelmetUtilities {...helmetFunctions} />
@@ -678,17 +684,8 @@ class ProductPageElements extends ProductPageBase {
 						<SafeBanner
 							isMobile
 							type={SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE}
-							heading={
-								showFranceSafety
-									? strings.SAFE_EXPERIENCE.EU_HEADING
-									: strings.SAFE_EXPERIENCE.HEADING
-							}
-							description={
-								showFranceSafety
-									? strings.SAFE_EXPERIENCE.EU_DESCRIPTION
-									: strings.SAFE_EXPERIENCE
-											.EXPERIENCE_DESCRIPTION
-							}
+							heading={safetyBannerHeading}
+							description={safetyBannerDescription}
 						/>
 					</Conditional>
 					{shortSummary ? (

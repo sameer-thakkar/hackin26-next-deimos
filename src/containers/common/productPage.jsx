@@ -17,11 +17,11 @@ import { getProductPageTitle, getTourCityCode } from 'Utils/productUtils';
 import {
 	getBooking,
 	getCitiesMap,
+	getCurrentCountryCode,
 	getHost,
 	getSandboxID,
 	getSelectedVariantId,
 	getUser,
-	isCurrentCountryFrance,
 } from 'Utils/stateUtils';
 import { getReviewsFromStore } from 'Utils/reviewUtils';
 import { formatPrice } from 'Utils/gen';
@@ -58,6 +58,7 @@ class ProductPageElements extends React.Component {
 		onOpenSafetyDetailsModal: PropTypes.func.isRequired,
 		selectVariantId: PropTypes.func.isRequired,
 		variantId: PropTypes.number,
+		countryCode: PropTypes.string,
 	};
 
 	componentDidMount() {
@@ -151,7 +152,7 @@ const mapStateToProps = (state, ownProps) => {
 		cookies: fromJS(ownProps.cookies),
 		booking: getBooking(state, String(id)),
 		variantId: getSelectedVariantId(state, String(id)),
-		showFranceSafety: isCurrentCountryFrance(state),
+		countryCode: getCurrentCountryCode(state),
 	};
 };
 

@@ -98,6 +98,10 @@ import {
 	getLocalTimezone,
 	getLocalTimezoneSuffix,
 } from 'Utils/dateUtils';
+import {
+	getSafetyBannerDescription,
+	getSafetyBannerHeading,
+} from 'Utils/safetyLabelUtils';
 
 import {
 	CalendarIconSvg,
@@ -318,8 +322,14 @@ class ConfirmationPage extends React.Component {
 	}
 
 	onBookingStoreHydration = () => {
-		const { product, booking, pricing, params, location, setBookingStage } =
-			this.props;
+		const {
+			product,
+			booking,
+			pricing,
+			params,
+			location,
+			setBookingStage,
+		} = this.props;
 		const { bookingResponse } = booking;
 		const { pricePayableClientCurrencyCode } = bookingResponse;
 		setBookingFlowVariablesInDataLayer(
@@ -453,8 +463,11 @@ class ConfirmationPage extends React.Component {
 
 			if (!selectionState) return null;
 
-			const { bookingId, tourSelectionMap, tourGroupSize } =
-				selectionState;
+			const {
+				bookingId,
+				tourSelectionMap,
+				tourGroupSize,
+			} = selectionState;
 			const ticketUrl = ticketMap?.get(String(bookingId))?.get('url');
 
 			return (
@@ -500,8 +513,9 @@ class ConfirmationPage extends React.Component {
 		const isCombo =
 			isComboVariant(pricing, selectedVariantId) ||
 			comboSelections?.size > 1;
-		const isDigitalExperienceProduct =
-			isDigitalExperienceProductfromProductUtils(product);
+		const isDigitalExperienceProduct = isDigitalExperienceProductfromProductUtils(
+			product,
+		);
 		const timezoneSuffix = isDigitalExperienceProduct
 			? getLocalTimezoneSuffix()
 			: '';
@@ -666,8 +680,9 @@ class ConfirmationPage extends React.Component {
 			},
 		} = booking;
 		const { storeHasData } = this.state;
-		const shouldTrackConversion =
-			getConversionTrackingParameterFromUrl(location);
+		const shouldTrackConversion = getConversionTrackingParameterFromUrl(
+			location,
+		);
 		const orderStatus = getStatusText(
 			orderStatusConfirmation,
 			bookingStatus,
@@ -742,7 +757,7 @@ class ConfirmationPage extends React.Component {
 			cookies,
 			host,
 			productTags,
-			showFranceSafety,
+			countryCode,
 		} = this.props;
 		const {
 			faq,
@@ -807,6 +822,9 @@ class ConfirmationPage extends React.Component {
 			);
 		}
 
+		const safetyBannerDescription = getSafetyBannerDescription(countryCode);
+		const safetyBannerHeading = getSafetyBannerHeading(countryCode);
+
 		return (
 			<div className='product-page-wrapper product-confirm-wrapper'>
 				<div className='product-confirm-top'>
@@ -855,17 +873,8 @@ class ConfirmationPage extends React.Component {
 						<SafeBanner
 							isMobile
 							type={SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE}
-							heading={
-								showFranceSafety
-									? strings.SAFE_EXPERIENCE.EU_HEADING
-									: strings.SAFE_EXPERIENCE.HEADING
-							}
-							description={
-								showFranceSafety
-									? strings.SAFE_EXPERIENCE.EU_DESCRIPTION
-									: strings.SAFE_EXPERIENCE
-											.EXPERIENCE_DESCRIPTION
-							}
+							heading={safetyBannerHeading}
+							description={safetyBannerDescription}
 						/>
 					</div>
 				</Conditional>

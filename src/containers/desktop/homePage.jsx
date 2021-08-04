@@ -39,6 +39,10 @@ import {
 } from 'Utils/homePage';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getExitIntentConfiguration } from 'Utils/analytics';
+import {
+	getSafetyBannerDescription,
+	getSafetyBannerHeading,
+} from 'Utils/safetyLabelUtils';
 
 /* Styled Components */
 const SpaceBlock = styled.div`
@@ -83,13 +87,15 @@ class HomePage extends React.Component {
 			setFetchNearbyCities,
 			handleSearchBarDropdown,
 			searchBarDropdownStatus,
-			showFranceSafety,
+			countryCode,
 		} = this.props;
 		const { query } = location;
 		if (inTransition) {
 			return null;
 		}
 		const { lang } = query;
+		const safetyBannerDescription = getSafetyBannerDescription(countryCode);
+		const safetyBannerHeading = getSafetyBannerHeading(countryCode);
 		return (
 			<div className='feed-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
@@ -110,16 +116,8 @@ class HomePage extends React.Component {
 				<div className='core-column-container'>
 					<SafeBanner
 						type={SAFETY_BANNERS_TYPE.CITY_PAGE}
-						heading={
-							showFranceSafety
-								? strings.SAFE_EXPERIENCE.EU_HEADING
-								: strings.SAFE_EXPERIENCE.HEADING
-						}
-						description={
-							showFranceSafety
-								? strings.SAFE_EXPERIENCE.EU_DESCRIPTION
-								: strings.SAFE_EXPERIENCE.GENERAL_DESCRIPTION
-						}
+						heading={safetyBannerHeading}
+						description={safetyBannerDescription}
 					/>
 				</div>
 				<div className='core-column-container'>

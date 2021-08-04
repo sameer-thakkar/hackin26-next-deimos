@@ -30,7 +30,7 @@ import {
 	getHost,
 	getNearByCityCodes,
 	isDigitalExperienceCity,
-	isCurrentCountryFrance,
+	getCurrentCountryCode,
 } from 'Utils/stateUtils';
 import {
 	getExitIntentConfiguration,
@@ -62,9 +62,13 @@ import {
 	PAGE_TYPE,
 	SAFETY_BANNERS_TYPE,
 	SEARCH_LOCATION,
-	SORT_TYPE
+	SORT_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+import {
+	getSafetyBannerDescription,
+	getSafetyBannerHeading,
+} from 'Utils/safetyLabelUtils';
 
 /* Styled Components */
 const SpaceBlock = styled.div`
@@ -160,9 +164,12 @@ class CitiesPageElements extends React.Component {
 			setFetchNearbyCities,
 			handleSearchBarDropdown,
 			searchBarDropdownStatus,
-			showFranceSafety,
+			countryCode,
 			nearByCityCodes,
 		} = this.props;
+
+		const safetyBannerDescription = getSafetyBannerDescription(countryCode);
+		const safetyBannerHeading = getSafetyBannerHeading(countryCode);
 		return (
 			<div className='feed-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
@@ -186,17 +193,8 @@ class CitiesPageElements extends React.Component {
 						<div className='core-column-container'>
 							<SafeBanner
 								type={SAFETY_BANNERS_TYPE.CITY_PAGE}
-								heading={
-									showFranceSafety
-										? strings.SAFE_EXPERIENCE.EU_HEADING
-										: strings.SAFE_EXPERIENCE.HEADING
-								}
-								description={
-									showFranceSafety
-										? strings.SAFE_EXPERIENCE.EU_DESCRIPTION
-										: strings.SAFE_EXPERIENCE
-												.GENERAL_DESCRIPTION
-								}
+								heading={safetyBannerHeading}
+								description={safetyBannerDescription}
 							/>
 						</div>
 					</Conditional>
@@ -320,7 +318,7 @@ const mapStateToProps = (state, ownProps) => {
 			recommendedProductIds,
 		),
 		host: getHost(state),
-		showFranceSafety: isCurrentCountryFrance(state),
+		countryCode: getCurrentCountryCode(state),
 		nearByCityCodes: getNearByCityCodes(state),
 	};
 };

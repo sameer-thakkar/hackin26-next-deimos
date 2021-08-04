@@ -10,6 +10,7 @@ import {
 	getBooking,
 	getCitiesMap,
 	getCurrentCityTimeZone,
+	getCurrentCountryCode,
 	getDomainLogoConfig,
 	getHost,
 	getIsFetchingOrderStatusConfirmation,
@@ -20,7 +21,6 @@ import {
 	getProductTags,
 	getTicketMap,
 	getUser,
-	isCurrentCountryFrance,
 } from './stateUtils';
 import liveChatSalesTracker from './liveChatSalesTracker';
 import { setBookingStage, setInstantCheckoutType } from 'Actions/booking';
@@ -219,7 +219,7 @@ export const mapStateToProps = (state, ownProps) => {
 		host: getHost(state),
 		logoConfig: getDomainLogoConfig(state),
 		originalTimezone,
-		showFranceSafety: isCurrentCountryFrance(state),
+		countryCode: getCurrentCountryCode(state),
 	};
 };
 
