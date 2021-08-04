@@ -102,6 +102,6 @@ app.prepare().then(() => {
 		if (err) throw err;
 	});
 
-	serverInstance.keepAliveTimeout = 61 * 1000;
-	serverInstance.headersTimeout = 65 * 1000;
+	serverInstance.keepAliveTimeout = 122 * 1000;
+	serverInstance.headersTimeout = 130 * 1000;
 });
