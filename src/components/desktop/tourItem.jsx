@@ -34,7 +34,6 @@ class TourItem extends React.Component {
 		selectedTime: PropTypes.string.isRequired,
 		setNextAvailableTime: PropTypes.func,
 		setNextAvailableDate: PropTypes.func,
-		showFreeAGContent: PropTypes.boolean,
 	};
 
 	state = {
@@ -146,12 +145,8 @@ class TourItem extends React.Component {
 			nextAvailable,
 			currency,
 			priceProfileMap,
-			showFreeAGContent,
 		} = this.props;
-		const { variantInfo: tempVariantInfo, variantName: name } = tour;
-		const variantInfo = showFreeAGContent
-			? `- ${strings.VPVI_FREE_AUDIOGUIDE}<br/>${tempVariantInfo}`
-			: tempVariantInfo;
+		const { variantInfo, variantName: name } = tour;
 		const shouldLineClamp = variantInfo?.length > 200;
 		let remaining;
 		let availability;

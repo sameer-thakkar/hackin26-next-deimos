@@ -32,7 +32,6 @@ import {
 	localDateToJsDate,
 } from 'Utils/dateUtils';
 import { log } from 'Utils/logUtils';
-import { shouldShowFreeAudioguide } from 'Utils/tourUtils';
 import { getPriceTag } from 'Utils/pricingUtils';
 import {
 	bookingFlowPush,
@@ -468,11 +467,6 @@ class TourWrapper extends React.Component {
 					currency={currency}
 					priceProfileMap={priceProfileMap}
 					customStyle={customStyle}
-					showFreeAGContent={shouldShowFreeAudioguide({
-						tourId,
-						productAllTags,
-						hsid,
-					})}
 				/>
 			),
 		);

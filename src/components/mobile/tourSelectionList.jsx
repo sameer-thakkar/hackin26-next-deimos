@@ -2,7 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-import { shouldShowFreeAudioguide } from 'Utils/tourUtils';
 import {
 	getBooking,
 	getPricing,
@@ -126,11 +125,6 @@ class TourSelectionList extends React.Component {
 						inventoryStructure={inventoryStructure}
 						selectedDate={selectedDate}
 						getNextAvailableDate={getNextAvailableDate}
-						showFreeAGContent={shouldShowFreeAudioguide({
-							tourId,
-							productAllTags,
-							hsid,
-						})}
 					/>
 				);
 			},

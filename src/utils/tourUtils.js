@@ -1,16 +1,13 @@
 import { List } from 'immutable';
 import {
 	FLEXIBLE_START_TIME,
-	FREE_AG_TAG_PREFIX,
 	INFORMATION_BANNER_TYPE,
 	INVENTORY_TYPE,
 	PRODUCT_TAG_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { takeOutKeys } from 'Utils/gen';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getFlexiTours } from 'Utils/bookingFlowUtils';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { getCancellationDayAndTime, getDurationInHours } from './dateUtils';
 
 export const getDuration = (duration, inventoryType) => {
@@ -141,20 +138,6 @@ export const getPrefixedTourName = tour => {
 	const { name, parentProductName } = tour;
 
 	return parentProductName ? `${parentProductName}: ${name}` : name;
-};
-
-export const shouldShowFreeAudioguide = ({ tourId, productAllTags, hsid }) => {
-	const hasMatchingFreeAGTag = productAllTags?.includes(
-		FREE_AG_TAG_PREFIX + tourId,
-	);
-	return (
-		hasMatchingFreeAGTag &&
-		getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.AUDIO_GUIDE_EXPERIMENT,
-			hsid,
-			false,
-		) === 'SHOW'
-	);
 };
 
 export const getCancellationPolicy = ({
