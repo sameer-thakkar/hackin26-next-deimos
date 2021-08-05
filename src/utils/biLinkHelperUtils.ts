@@ -163,7 +163,7 @@ export const defaultBiLinkConfigObj = [
 			'The size of the Banner Popup. Full width or partial view.',
 		enabled: false,
 		type: 'dropdown',
-		options: ['PARTIAL', 'FULL'],
+		options: ['PARTIAL', 'FULL', 'TOP', 'BOTTOM'],
 	},
 	{
 		keyProp: 'onClose',
