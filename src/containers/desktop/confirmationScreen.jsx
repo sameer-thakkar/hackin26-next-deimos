@@ -448,7 +448,10 @@ class ConfirmationPage extends React.Component {
 			);
 		}
 
-		const safetyBannerDescription = getSafetyBannerDescription(countryCode);
+		const safetyBannerDescription = getSafetyBannerDescription({
+			countryCode,
+			type: SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE,
+		});
 
 		return (
 			<div className='product-booking-wrapper'>

@@ -124,7 +124,10 @@ class HomePage extends React.Component {
 			countryCode,
 		} = this.props;
 		if (!citiesMap) return <PageLoader />;
-		const safetyBannerDescription = getSafetyBannerDescription(countryCode);
+		const safetyBannerDescription = getSafetyBannerDescription({
+			countryCode,
+			type: SAFETY_BANNERS_TYPE.CITY_PAGE,
+		});
 		const safetyBannerHeading = getSafetyBannerHeading(countryCode);
 		return (
 			<HomePageWrapper className='feed-page-wrapper'>

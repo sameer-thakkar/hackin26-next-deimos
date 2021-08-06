@@ -424,7 +424,10 @@ class ProductPageElements extends ProductPageBase {
 				.concat(linkUrl(primaryCategory))
 				.concat(linkUrl(primarySubCategory));
 		}
-		const safetyBannerDescription = getSafetyBannerDescription(countryCode);
+		const safetyBannerDescription = getSafetyBannerDescription({
+			countryCode,
+			type: SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE,
+		});
 		const safetyBannerHeading = getSafetyBannerHeading(countryCode);
 		return (
 			<div>

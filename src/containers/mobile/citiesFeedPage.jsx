@@ -188,7 +188,10 @@ class CitiesPageElements extends React.Component {
 			nearByCityCodes,
 		} = this.props;
 		if (!citiesMap) return null;
-		const safetyBannerDescription = getSafetyBannerDescription(countryCode);
+		const safetyBannerDescription = getSafetyBannerDescription({
+			countryCode,
+			type: SAFETY_BANNERS_TYPE.CITY_PAGE,
+		});
 		const safetyBannerHeading = getSafetyBannerHeading(countryCode);
 		return (
 			<CityPageWrapper className='feed-page-wrapper'>

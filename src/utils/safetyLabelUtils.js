@@ -1,14 +1,16 @@
 import { strings } from 'Constants/strings';
 import { COUNTRY_CODES } from 'Constants/constants';
 
-export const getSafetyBannerDescription = countryCode => {
+export const getSafetyBannerDescription = ({ countryCode, type }) => {
 	switch (true) {
 		case countryCode === COUNTRY_CODES.FR.ISO2:
 			return strings.SAFE_EXPERIENCE.EU_DESCRIPTION;
 		case countryCode === COUNTRY_CODES.IT.ISO2:
 			return strings.SAFE_EXPERIENCE.IT_DESCRIPTION;
 		default:
-			return strings.SAFE_EXPERIENCE.GENERAL_DESCRIPTION;
+			return type === 'SAFETY_BANNERS_TYPE_EXPERIENCE_PAGE'
+				? strings.SAFE_EXPERIENCE.EXPERIENCE_DESCRIPTION
+				: strings.SAFE_EXPERIENCE.GENERAL_DESCRIPTION;
 	}
 };
 export const getSafetyBannerHeading = countryCode => {

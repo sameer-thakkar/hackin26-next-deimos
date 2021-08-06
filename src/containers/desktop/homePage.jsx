@@ -64,6 +64,7 @@ class HomePage extends React.Component {
 		cookies: PropTypes.object,
 		host: PropTypes.string,
 		handleSearchBarDropdown: PropTypes.func,
+		countryCode: PropTypes.string,
 	};
 
 	componentDidMount() {
@@ -94,7 +95,10 @@ class HomePage extends React.Component {
 			return null;
 		}
 		const { lang } = query;
-		const safetyBannerDescription = getSafetyBannerDescription(countryCode);
+		const safetyBannerDescription = getSafetyBannerDescription({
+			countryCode,
+			type: SAFETY_BANNERS_TYPE.CITY_PAGE,
+		});
 		const safetyBannerHeading = getSafetyBannerHeading(countryCode);
 		return (
 			<div className='feed-page-wrapper'>
