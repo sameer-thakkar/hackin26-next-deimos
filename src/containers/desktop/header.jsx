@@ -223,15 +223,15 @@ class HeaderElements extends React.Component {
 			currentCityCode,
 			onFetchCategoriesByCityCode,
 			onFetchCollectionsInfoByCityCode,
-			paramLang
+			paramLang,
 		} = this.props;
 		onFetchCategoriesByCityCode({
 			cityCode: currentCityCode || GLOBAL_CITY_CODE,
-			lang:paramLang,
+			lang: paramLang,
 		});
 		onFetchCollectionsInfoByCityCode({
 			cityCode: currentCityCode || GLOBAL_CITY_CODE,
-			lang: paramLang
+			lang: paramLang,
 		});
 		const elem = this.selfRef.current;
 		if (!isServer()) {
@@ -281,14 +281,20 @@ class HeaderElements extends React.Component {
 			onFetchCategoriesByCityCode,
 			currentCityCode,
 			onFetchCollectionsInfoByCityCode,
-			paramLang
+			paramLang,
 		} = this.props;
 		if (
 			typeof prevProps.currentCityCode === 'undefined' &&
 			currentCityCode
 		) {
-			onFetchCategoriesByCityCode({ cityCode: currentCityCode, lang: paramLang });
-			onFetchCollectionsInfoByCityCode({ cityCode: currentCityCode, lang: paramLang });
+			onFetchCategoriesByCityCode({
+				cityCode: currentCityCode,
+				lang: paramLang,
+			});
+			onFetchCollectionsInfoByCityCode({
+				cityCode: currentCityCode,
+				lang: paramLang,
+			});
 		}
 		if (
 			prevState.additionalPopupNodeLoaded !== additionalPopupNodeLoaded &&
@@ -298,11 +304,13 @@ class HeaderElements extends React.Component {
 			const additionalPopUpNode = getNodeFromClassName(
 				'webengage-push-down',
 			);
-			let additionalPopUpHeight =
-				getHeightForContainerInPixels(additionalPopUpNode);
+			let additionalPopUpHeight = getHeightForContainerInPixels(
+				additionalPopUpNode,
+			);
 			const heightChangeInterval = setInterval(() => {
-				const newAdditionalPopUpHeight =
-					getHeightForContainerInPixels(additionalPopUpNode);
+				const newAdditionalPopUpHeight = getHeightForContainerInPixels(
+					additionalPopUpNode,
+				);
 				if (
 					newAdditionalPopUpHeight === additionalPopUpHeight &&
 					newAdditionalPopUpHeight
@@ -445,13 +453,11 @@ class HeaderElements extends React.Component {
 				key='headout-picks'
 				isHeaderDropdown
 			>
-				<Conditional if={!isServer()}>
-					<CategoriesDropdownInformation
-						lang={paramLang}
-						cityCode={currentCityCode || GLOBAL_CITY_CODE}
-						isHeaderDropdown
-					/>
-				</Conditional>
+				<CategoriesDropdownInformation
+					lang={paramLang}
+					cityCode={currentCityCode || GLOBAL_CITY_CODE}
+					isHeaderDropdown
+				/>
 			</HoverLink>
 		);
 		const bestSellers = (

@@ -4,33 +4,27 @@ import Link from 'next/link';
 import { isServer } from 'Utils/envUtils';
 
 class HoverLink extends React.Component {
-	state = { showPopup: false };
+	state = { showPopup: false, style: {} };
 
 	onClick = () => {
 		const { showPopup } = this.state;
 		showPopup ? this.hidePopupBox() : this.showPopupBox();
 	};
-
-	getLinkTextElement = () => {
-		const {
-			to,
-			className,
-			text,
-			children,
-			isLink,
-			href,
-			isHeaderDropdown,
-		} = this.props;
-		const { showPopup } = this.state;
-		let style = {};
-		if (isHeaderDropdown) {
+	componentDidMount() {
+		const { isHeaderDropdown } = this.props;
+		if (isHeaderDropdown && typeof window !== 'undefined') {
 			const headerWidth =
-				(document &&
-					document.querySelector('.header') &&
-					document.querySelector('.header').offsetWidth) ||
+				(typeof document !== 'undefined' &&
+					document.querySelector('.header')?.offsetWidth) ||
 				1200;
-			style = { left: (headerWidth - window.innerWidth) / 2 };
+			this.setState({
+				style: { left: (headerWidth - (window?.innerWidth || 0)) / 2 },
+			});
 		}
+	}
+	getLinkTextElement = () => {
+		const { to, className, text, children, isLink, href } = this.props;
+		const { showPopup } = this.state;
 		if (!isLink) {
 			return (
 				<div
@@ -48,7 +42,7 @@ class HoverLink extends React.Component {
 						className={`popup-container ${
 							showPopup ? 'show-popup' : ''
 						}`}
-						style={style}
+						style={this.state.style}
 					>
 						<div
 							className='popup-div'
@@ -103,7 +97,7 @@ class HoverLink extends React.Component {
 	};
 
 	render() {
-		return !isServer() && this.getLinkTextElement();
+		return this.getLinkTextElement();
 	}
 }
 
