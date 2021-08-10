@@ -23,7 +23,7 @@ const CashbackText = styled.div`
 `;
 
 const InfoItem = styled.div`
-	display: flex;
+	display: grid;
 	justify-content: left;
 	column-gap: 0.8rem;
 	align-items: center;

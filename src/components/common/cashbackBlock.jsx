@@ -13,7 +13,7 @@ import { CashWings } from 'Assets/commonSvgs';
 export const CashbackBlock = props => {
 	const { product, cookies, host, user, isProductPage } = props;
 	const cashbackText = (
-		<div className='tooltip-container'>
+		<div className='tooltip-container flex'>
 			{getCashbackString(product)}
 			<HelpBlackSvg className='cursor-pointer w-2 h-2 ml-1' />
 		</div>
@@ -47,9 +47,10 @@ export const CashbackBlock = props => {
 			}
 		>
 			<div className='cashback-info-section'>
-				<div className='display-flex'>
+				<div className='flex'>
 					<CashWings staticWings={isProductPage} />
 					<BreakupItemTooltip
+						className='ml-.5'
 						text={cashbackText}
 						tooltipHTML={tooltipText}
 						position='tr'
