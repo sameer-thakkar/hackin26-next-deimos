@@ -45,7 +45,7 @@ import {
 import {
 	hasValidCurrencyCode,
 	hasValidLanguageCode,
-	isBookingFlowPage
+	isBookingFlowPage,
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -67,10 +67,16 @@ import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getLastVisitedCollectionId,
 	getLastVisitedCollectionName,
-	setCustomDimensions, trackEvent
+	setCustomDimensions,
+	trackEvent,
 } from 'Utils/analytics';
 import { ErrorCode } from 'Server/errors';
 import { isSignedIn } from 'Utils/userUtils';
+import {
+	isCriticalPath,
+	loadCSSAsynchronously,
+	initCriticalPath,
+} from 'Utils/criticalCssUtils';
 
 /* Components/Containers */
 import Footer from 'Containers/common/footer';
@@ -211,7 +217,21 @@ class AppElements extends App {
 		);
 		this.setState({ pageLoaded: true });
 	};
+	loadCriticalCSS(c) {
+		if (isCriticalPath(c)) {
+			window.addEventListener('load', () => {
+				loadCSSAsynchronously(
+					PlatformUtils.isDesktop()
+						? '/static/css/desktopStyles.css'
+						: '/static/css/mobileStyles.css',
+					document.getElementById('critical-style'),
+				);
+				initCriticalPath(this.props, true);
+			});
+		}
+	}
 	componentDidMount() {
+		this.loadCriticalCSS(this.props);
 		const { store, lang } = this.props;
 		store.dispatch(fetchUserGeoLocation());
 		const cookies = Cookies.get();
@@ -530,7 +550,13 @@ class AppElements extends App {
 					<Conditional if={!isSignedIn(fromJS(cookies))}>
 						<GoogleOneTapSignin />
 					</Conditional>
-					<Conditional if={!(pageLoaded && hsidReady)}>
+					<Conditional
+						if={
+							// TODO: fix page break on no-critical path when loader is removed
+							// !isCriticalPath(this.props) &&
+							!(pageLoaded && hsidReady)
+						}
+					>
 						<PageLoader shouldOverlay={!hsidReady} />
 					</Conditional>
 					<Notifications key='notifications' />

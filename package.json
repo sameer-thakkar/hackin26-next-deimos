@@ -5,7 +5,7 @@
 	"license": "UNLICENSED",
 	"scripts": {
 		"dev": "NODE_TLS_REJECT_UNAUTHORIZED=0 next dev -p 4000",
-		"build": "yarn buildCss:nonAmp && NODE_OPTIONS=--max-old-space-size=4096 next build",
+		"build": "yarn buildCss:nonAmp && yarn buildCss:critical && NODE_OPTIONS=--max-old-space-size=4096 next build",
 		"start": "node server.js",
 		"analyze": "cross-env ANALYZE=true next build",
 		"analyze:server": "cross-env BUNDLE_ANALYZE=server next build",
@@ -13,6 +13,7 @@
 		"performanceChecks:prod": "NODE_ENV=production lhci autorun",
 		"performanceChecks:test": "NODE_ENV=test lhci autorun",
 		"performanceChecks:stage": "NODE_ENV=stage lhci autorun",
+		"buildCss:critical": "node src/utils/buildCriticalCss.js",
 		"buildCss:amp": "node src/utils/buildAmpCss.js",
 		"buildCss:nonAmp": "node src/utils/buildNonAmpCss.js",
 		"commit": "cz"
@@ -106,6 +107,7 @@
 		"styled-components": "^5.1.0",
 		"svg-inline-react": "^3.2.0",
 		"terser-webpack-plugin": "^2.3.5",
+		"uncss": "^0.17.3",
 		"universal-cookie-express": "^2.1.5",
 		"why-did-you-update": "0.0.8",
 		"winston": "^2.4.0",

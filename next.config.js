@@ -148,6 +148,18 @@ module.exports = withBundleAnalyzer(
 										},
 									],
 								},
+								{
+									source: '/static/:slug*',
+									headers: [
+										{
+											key: 'Cache-Control',
+											value:
+												'public, max-age=' +
+												24 * 60 * 60 +
+												', must-revalidate',
+										},
+									],
+								},
 							];
 						},
 						trailingSlash: true,

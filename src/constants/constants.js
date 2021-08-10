@@ -200,6 +200,7 @@ export const AVAILABILITY_TYPE = {
 
 export const TIME = {
 	SECONDS_IN_YEARS: 365 * 24 * 60 * 60,
+	SECONDS_IN_DAY: 24 * 60 * 60,
 	IN_YEARS: 365 * 24 * 60 * 60 * 1000,
 	IN_DAYS: 24 * 60 * 60 * 1000,
 	IN_HOURS: 60 * 60 * 1000,
@@ -284,6 +285,7 @@ export const COOKIE = {
 	AFFILIATE_CODE: 'affiliate_code',
 	AFFILIATE_UTM_INFO: 'affiliate_utm_info',
 	TRAVELPAYOUTS_SUB_ID: 'sub_id',
+	CRITICAL_CSS: 'critical-css-set',
 };
 
 export const CUSTOM_HEADER = {

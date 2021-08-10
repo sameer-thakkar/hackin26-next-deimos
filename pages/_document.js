@@ -19,32 +19,37 @@ import DocumentHead, { AmpAnalytics } from 'Components/common/documentHead';
 import ampTourCss from '!raw-loader!../src/css/amp/tour.min.css';
 import ampCollectionCss from '!raw-loader!../src/css/amp/collection.min.css';
 import ampCategoryCss from '!raw-loader!../src/css/amp/category.min.css';
-import desktopCss from '!raw-loader!../src/css/generated/desktopStyles.css';
-import mobileCss from '!raw-loader!../src/css/generated/mobileStyles.css';
+import desktopCss from '!raw-loader!../public//static/css/desktopStyles.css';
+import mobileCss from '!raw-loader!../public/static/css/mobileStyles.css';
+import mobileCollectionsCriticalCSS from '!raw-loader!../public/static/css/critical/collections-mobile-critical-styles.css';
+import desktopCollectionsCriticalCSS from '!raw-loader!../public/static/css/critical/collections-desktop-critical-styles.css';
 import { getSEOLanguageLabel, isAmpUrl } from 'Utils/urlUtils';
-
+import {
+	isCriticalPath,
+	initCriticalPath,
+	isCriticalEnabledPath,
+} from 'Utils/criticalCssUtils';
 class MyDocument extends Document {
 	static async getInitialProps(ctx) {
-		const { store, req, query, pathname } = ctx;
+		const { store, req, res, query, pathname } = ctx;
 		const { lang } = query;
 		const sheet = new ServerStyleSheet();
 		const originalRenderPage = ctx.renderPage;
-
 		try {
 			ctx.renderPage = () =>
 				originalRenderPage({
 					enhanceApp: App => props =>
 						sheet.collectStyles(<App {...props} />),
 				});
-
 			const deviceType = PlatformUtils.cdnDetectDevice(req);
 			const host = getHost(store.getState());
 			const favicon = getConfigs(store.getState()).getIn(['faviconUrl']);
 			const initialProps = await Document.getInitialProps(ctx);
 
 			const isAmp = isAmpUrl(query);
+			const isCritical = isCriticalPath(ctx, true);
+			const isCriticalEnabledForPath = isCriticalEnabledPath(pathname);
 			let stylesElement;
-
 			if (isAmp) {
 				let pathName;
 				let ampCss;
@@ -84,20 +89,48 @@ class MyDocument extends Document {
 					</>
 				);
 			} else {
-				stylesElement = (
-					<>
-						{initialProps.styles}
-						<style
-							dangerouslySetInnerHTML={{
-								__html:
-									deviceType === DEVICE_TYPE.DESKTOP
-										? desktopCss
-										: mobileCss,
-							}}
-						/>
-						{sheet.getStyleElement()}
-					</>
-				);
+				if (isCriticalEnabledForPath) {
+					if (isCritical) {
+						initCriticalPath(res);
+						stylesElement = (
+							<>
+								{initialProps.styles}
+								<style
+									id='critical-style'
+									dangerouslySetInnerHTML={{
+										__html:
+											deviceType === DEVICE_TYPE.DESKTOP
+												? desktopCollectionsCriticalCSS
+												: mobileCollectionsCriticalCSS,
+									}}
+								/>
+								{sheet.getStyleElement()}
+							</>
+						);
+					} else {
+						stylesElement = (
+							<>
+								{initialProps.styles}
+								{sheet.getStyleElement()}
+							</>
+						);
+					}
+				} else {
+					stylesElement = (
+						<>
+							{initialProps.styles}
+							<style
+								dangerouslySetInnerHTML={{
+									__html:
+										deviceType === DEVICE_TYPE.DESKTOP
+											? desktopCss
+											: mobileCss,
+								}}
+							/>
+							{sheet.getStyleElement()}
+						</>
+					);
+				}
 			}
 
 			return {
@@ -107,6 +140,8 @@ class MyDocument extends Document {
 				deviceType,
 				lang: lang || 'en',
 				styles: stylesElement,
+				isCritical: isCritical,
+				isCriticalEnabledForPath: isCriticalEnabledForPath,
 			};
 		} finally {
 			sheet.seal();
@@ -114,7 +149,14 @@ class MyDocument extends Document {
 	}
 
 	render() {
-		const { host, deviceType, favicon, lang } = this.props;
+		const {
+			host,
+			deviceType,
+			favicon,
+			lang,
+			isCritical,
+			isCriticalEnabledForPath,
+		} = this.props;
 		const isWhitelabelHost = isWhitelabel({ host });
 		return (
 			<Html lang={getSEOLanguageLabel(lang)}>
@@ -122,6 +164,24 @@ class MyDocument extends Document {
 					<meta charSet='UTF-8' />
 					<link rel='alternate' href={APP_DEEP_LINKS.ANDROID} />
 					<link rel='alternate' href={APP_DEEP_LINKS.IOS} />
+					{(() => {
+						if (!isCritical && isCriticalEnabledForPath) {
+							if (this.props.deviceType == DEVICE_TYPE.MOBILE)
+								return (
+									<link
+										rel='stylesheet'
+										href='/static/css/mobileStyles.css'
+									/>
+								);
+							else
+								return (
+									<link
+										rel='stylesheet'
+										href='/static/css/desktopStyles.css'
+									/>
+								);
+						}
+					})()}
 					<DocumentHead host={host} deviceType={deviceType} />
 					<link
 						rel='preconnect dns-prefetch'
@@ -205,6 +265,7 @@ class MyDocument extends Document {
 							content={`${getFBPageId()}`}
 						/>
 					)}
+
 					<link
 						rel='stylesheet'
 						href='https://use.typekit.net/uet6lwb.css'

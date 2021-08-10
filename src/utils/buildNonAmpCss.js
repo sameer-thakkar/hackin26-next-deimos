@@ -8,7 +8,7 @@ const consoleBright = '\x1b[1m%s\x1b[0m';
 
 const basePath = path.resolve('.');
 const lessDirectory = 'src/less';
-const cssDirectory = 'src/css/generated';
+const cssDirectory = 'public/static/css/';
 
 const postCssPlugins = [
 	require('cssnano')({
