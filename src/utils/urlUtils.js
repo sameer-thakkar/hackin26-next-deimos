@@ -418,16 +418,14 @@ export const replacePageQuery = (query, refreshPage = true, options) => {
 };
 
 export const pushPageQuery = (query, refreshPage = true, options) => {
-	const currentQuery = getQueryObjectFromUrl(
-		window?.location?.href || Router.asPath,
-	);
+	const url =
+		typeof window !== 'undefined' ? window.location?.href : Router.asPath;
+	const currentQuery = getQueryObjectFromUrl(url);
 	const newQuery = {
 		...currentQuery,
 		...query,
 	};
-	const locationPathName = (window?.location?.href || Router.asPath).split(
-		'?',
-	)[0];
+	const locationPathName = url.split('?')[0];
 	const locationHref = Router.pathname;
 	if (refreshPage) {
 		Router.push(
@@ -467,7 +465,7 @@ export const changePageQuery = (
 	isNonBookingFlow = true,
 ) => {
 	const currentQuery = getQueryObjectFromUrl(
-		window?.location?.href || Router.asPath,
+		typeof window !== 'undefined' ? window.location?.href : Router.asPath,
 	);
 	const date = read('dateQuery');
 	const time = read('timeQuery');
@@ -484,7 +482,7 @@ export const changePageQuery = (
 
 export const removePageQuery = queryParam => {
 	const currentQuery = getQueryObjectFromUrl(
-		window?.location?.href || Router.asPath,
+		typeof window !== 'undefined' ? window.location?.href : Router.asPath,
 	);
 	const newQuery = fromEntries(
 		Object.entries(currentQuery).filter(([param]) => param !== queryParam),
@@ -533,7 +531,7 @@ export const saveAffiliateParamsToCookies = () => {
 };
 export const removeMultiplePageQueries = (queryParams = []) => {
 	const currentQuery = getQueryObjectFromUrl(
-		window?.location?.href || Router.asPath,
+		typeof window !== 'undefined' ? window.location?.href : Router.asPath,
 	);
 	const newQuery = fromEntries(
 		Object.entries(currentQuery).filter(
@@ -650,4 +648,4 @@ export const addFilterAndSortingKeys = query => {
 	return newQuery;
 };
 
-export const getUrlWithBase = (url) => `${getBaseUrl()}${url}`
+export const getUrlWithBase = url => `${getBaseUrl()}${url}`;
