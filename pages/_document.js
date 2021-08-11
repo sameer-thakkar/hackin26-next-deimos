@@ -11,6 +11,7 @@ import {
 	getGTMKey,
 	getGTMPreview,
 } from 'Utils/keyUtils';
+import { prodLog } from 'Utils/logUtils';
 import { initializeNoScriptGTM } from 'Server/initializeTrackingScripts';
 import { isWhitelabel } from 'Utils/hostUtils';
 import { getConfigs, getHost } from 'Utils/stateUtils';
@@ -29,6 +30,15 @@ import {
 	initCriticalPath,
 	isCriticalEnabledPath,
 } from 'Utils/criticalCssUtils';
+
+process.on('unhandledRejection', err => {
+	prodLog('Node JS unhandledRejection', err);
+});
+
+process.on('uncaughtException', err => {
+	prodLog('Node JS uncaughtException', err);
+});
+
 class MyDocument extends Document {
 	static async getInitialProps(ctx) {
 		const { store, req, res, query, pathname } = ctx;

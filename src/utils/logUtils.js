@@ -10,6 +10,10 @@ export const log = (...printStatement) => {
 	}
 };
 
+export const prodLog = (...printStatement) => {
+	console.log(...printStatement); // eslint-disable-line no-console
+};
+
 export const warn = (...printStatement) => {
 	if (isLogEnabled() && !isProductionEnvironment()) {
 		console.warn(...printStatement); // eslint-disable-line no-console
