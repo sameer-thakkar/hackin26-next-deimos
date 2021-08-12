@@ -99,7 +99,7 @@ export const EN = {
 	},
 
 	// contentBookButton.jsx
-	CBB_CHECK_AVAIL: 'CHECK AVAILABILITY',
+	CBB_CHECK_AVAIL: 'Check Availability',
 	CBB_BOOK_NOW: 'Book Now',
 	CBB_CTA: "Let's Go",
 

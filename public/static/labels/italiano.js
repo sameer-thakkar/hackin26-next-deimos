@@ -100,7 +100,7 @@ export const IT = {
 	},
 
 	// contentBookButton.jsx
-	CBB_CHECK_AVAIL: 'VERIFICA LA DISPONIBILITÀ',
+	CBB_CHECK_AVAIL: 'Verifica la disponibilità',
 	CBB_CTA: 'Continua',
 
 	// suppoertcard.jsx, PPSC , pp-> Product page

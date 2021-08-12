@@ -1,5 +1,5 @@
 import React from 'react';
-import PropTypes from 'prop-types';
+import PropTypes, { string } from 'prop-types';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
@@ -16,7 +16,10 @@ import withAmp from 'HOC/withAmp';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-import { isMultiVariantComboProduct } from 'Utils/productUtils';
+import {
+	hasComboVariants,
+	isMultiVariantComboProduct,
+} from 'Utils/productUtils';
 
 const BookNowButton = styled.div`
 	background: ${colors.PINK};
@@ -115,13 +118,16 @@ class ContentBookButtonElements extends React.Component {
 		const isMultiVariantCombo = isMultiVariantComboProduct(product);
 		const isProductAvailable = this.isProductAvailable();
 		const isDiscountedFuturesAvailable = this.isDiscountedFuturesAvailable();
+		const isCombo = hasComboVariants(product);
 		switch (true) {
 			case isMultiVariantCombo && !selectedVariantId:
 				return strings.SELECT_TICKET;
 			case isDiscountedFuturesAvailable && !isProductAvailable:
 				return strings.DISCOUNTED_FUTURE.CTA_TEXT;
-			default:
+			case isCombo:
 				return strings.CBB_CTA;
+			default:
+				return strings.CBB_CHECK_AVAIL;
 		}
 	};
 
