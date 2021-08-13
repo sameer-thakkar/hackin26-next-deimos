@@ -33,7 +33,7 @@ cat > Dockerrun.aws.json << EOL
       "name": "next-deimos",
       "image": "$ECR_DOCKER_REPO_HOST/headout/next-deimos:$DOCKER_IMAGE_TAG",
       "essential": true,
-      "memoryReservation": 1536,
+      "memoryReservation": 4096,
       "dockerLabels": {
         "git_hash": "$(git show -s --format=%h)",
         "git_version": "${TRAVIS_TAG:-$TRAVIS_BRANCH}",
