@@ -234,8 +234,8 @@ const TourSelectionPageWrapper = styled.div`
 			}
 
 			.tour-select-button {
-				color: ${colors.PINK}
-				border: 1px solid ${colors.PINK}
+				color: ${colors.PINK};
+				border: 1px solid ${colors.PINK};
 			}
 
 			.tour-unavailable-button {
