@@ -4,6 +4,8 @@ import withCookies from 'HOC/withCookies';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
+import styled from 'styled-components';
+
 import {
 	setBookingDate,
 	setBookingSlot,
@@ -12,6 +14,8 @@ import {
 	setBookingVariantId,
 	setTourOrdering,
 } from 'Actions/booking';
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
 import { strings } from 'Constants/strings';
 import TourItem from 'Components/desktop/tourItem';
 import Button from 'Components/common/button';
@@ -42,27 +46,278 @@ import { takeOutKeys } from 'Utils/gen';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import moment from 'moment';
 
-class TourWrapper extends React.Component {
-	static propTypes = {
-		id: PropTypes.string,
-		params: PropTypes.object,
-		pricing: PropTypes.object,
-		selectedDate: PropTypes.string,
-		selectedTime: PropTypes.string,
-		onTourClick: PropTypes.func.isRequired,
-		saveTourSortingOrder: PropTypes.func.isRequired,
-		tourOrdering: PropTypes.instanceOf(List),
-		setNextAvailableDate: PropTypes.func,
-		setNextAvailableTime: PropTypes.func,
-		host: PropTypes.string,
-		isDiscountedFutureProduct: PropTypes.func,
-		onDateChange: PropTypes.func,
-		onTimeChange: PropTypes.func,
-		cookies: PropTypes.object.isRequired,
-		selectedVariantId: PropTypes.number,
-		onVariantChange: PropTypes.func.isRequired,
-	};
+const TourSelectionPageWrapper = styled.div`
+	width: 100%;
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
 
+	.tour-item-wrapper {
+		margin: 2em 3.5em 0 0;
+		width: 26em;
+		position: relative;
+		transition: all 0.2s ease-in-out 0s;
+		border: solid 1px #eee;
+		background: ${colors.GREY.FA};
+		cursor: pointer;
+
+		.tour-item-content {
+			height: 100%;
+
+			.content {
+				height: 100%;
+				display: flex;
+				flex-direction: column;
+
+				.center-section {
+					flex: 1;
+					display: flex;
+					flex-direction: column;
+				}
+			}
+		}
+
+		&.is-available {
+			&:hover {
+				box-shadow: 0px 3px 4px #cbcbcb;
+
+				.button-wrapper {
+					.tour-select-button {
+						background-image: linear-gradient(
+							109deg,
+							#fd6280,
+							${colors.PINK}
+						);
+						color: ${colors.WHITE};
+
+						.chevron-white {
+							display: initial;
+						}
+
+						.chevron-red {
+							display: none;
+						}
+					}
+				}
+			}
+		}
+
+		&.is-unavailable {
+			background-color: ${colors.WHITE};
+		}
+
+		.top-section {
+			width: 100%;
+			background: ${colors.GREY.FA};
+			padding: 2rem;
+			display: flex;
+			justify-content: space-between;
+			flex-direction: column;
+
+			.name {
+				span {
+					font-family: ${fonts.GRAPHIK};
+					font-size: 1.8em;
+					font-weight: bold;
+					line-height: 1.28;
+					text-align: left;
+					color: ${colors.CHARCOAL};
+				}
+			}
+
+			.top-bottom {
+				.price-spacing {
+					display: flex;
+					align-items: center;
+				}
+
+				.seats-left {
+					display: flex;
+					align-items: center;
+					padding-top: 1.5em;
+
+					span {
+						font-size: 1.5rem;
+						text-align: left;
+						color: ${colors.YELLOW};
+						display: flex;
+						align-items: center;
+
+						svg {
+							fill: ${colors.YELLOW};
+							width: 1.2em;
+							height: 1.2em;
+							margin-right: 1em;
+						}
+					}
+				}
+			}
+		}
+
+		.center-section {
+			width: 100%;
+			background: ${colors.WHITE};
+
+			.desc {
+				> span {
+					margin: 2rem;
+					display: block;
+					font-family: ${fonts.AVENIR};
+					font-size: 1.5rem;
+					font-weight: 400;
+					line-height: 1.77;
+					text-align: left;
+					color: ${colors.CHARCOAL};
+				}
+			}
+
+			.tour-schedule-wrapper {
+				padding: 0 0 2rem 0;
+				margin: 2rem 2rem 0 2rem;
+				border-bottom: 1px dotted #eee;
+				display: grid;
+				grid-row-gap: 0.8rem;
+
+				svg {
+					fill: #4fc3f7;
+					width: 1.4em;
+					height: 1.3em;
+					margin-right: 0.8em;
+				}
+
+				.duration-wrapper {
+					.duration-text {
+						font-size: 1.5rem;
+					}
+				}
+			}
+		}
+
+		.button-wrapper {
+			width: 100%;
+			background: ${colors.WHITE};
+			transition: all 0.2s ease-in-out 0s;
+			height: auto;
+			padding: 2rem 0;
+
+			.tour-button {
+				width: 22.2rem;
+				margin: 0 auto;
+				line-height: 4.8rem;
+				height: 4.8rem;
+				text-transform: uppercase;
+				background-image: linear-gradient(
+					109deg,
+					${colors.WHITE},
+					${colors.WHITE}
+				);
+				font-size: 1.6rem;
+				font-family: ${fonts.GRAPHIK};
+				display: flex;
+				align-items: center;
+				justify-content: center;
+
+				span {
+					line-height: 1;
+				}
+
+				svg {
+					height: 0.8em;
+					width: 0.8em;
+					margin-left: 0.3em;
+					transform: translateY(-0.5px);
+
+					&.chevron-white {
+						display: none;
+					}
+				}
+			}
+
+			.tour-select-button {
+				color: ${colors.PINK}
+				border: 1px solid ${colors.PINK}
+			}
+
+			.tour-unavailable-button {
+				cursor: default;
+				pointer-events: none;
+				opacity: 0.5;
+				color: ${colors.CHARCOAL};
+				border: 1px solid ${colors.CHARCOAL};
+			}
+		}
+
+		.next-available {
+			margin: 2rem 2rem 0 2rem;
+			display: block !important;
+			cursor: pointer;
+
+			.text-copy {
+				span {
+					font-size: 1.2rem;
+					font-weight: 300;
+					color: #777777;
+				}
+			}
+
+			.exact-time {
+				span {
+					font-size: 1.5rem;
+					font-family: ${fonts.GRAPHIK};
+					font-weight: 500;
+					text-decoration: underline;
+					color: ${colors.CYAN};
+				}
+			}
+		}
+
+		.content {
+			> .next-available {
+				display: none;
+			}
+		}
+
+		&.is-unavailable {
+			cursor: default;
+		}
+	}
+
+	.checkout-button-single-tour {
+		width: 40em;
+		height: 6em;
+		margin-top: 0;
+		background: ${colors.WHITE};
+		transition: all 0.2s ease-in-out 0s;
+
+		.tour-select-button {
+			width: 100%;
+			line-height: 6rem;
+			text-transform: capitalize;
+			height: 6rem;
+			font-size: 1.6rem;
+			font-family: ${fonts.GRAPHIK};
+		}
+	}
+`;
+
+const TourWrapper = ({
+	id,
+	params,
+	pricing,
+	product,
+	selectedDate,
+	selectedTime,
+	onTourClick,
+	saveTourSortingOrder,
+	tourOrdering,
+	setNextAvailableDate,
+	host,
+	onDateChange,
+	onTimeChange,
+	cookies,
+	selectedVariantId,
+	onVariantChange,
+}) => {
 	/*
 		In all the cases time, tour id will be taken from the tour item when we will click on it.
 		In case we have single tour then we have only checkout button which will have the tour id,
@@ -71,48 +326,34 @@ class TourWrapper extends React.Component {
 		find out the time and select it.
 		Check for case where it is Single Tour + Flexi Start
 	*/
-	onCheckoutClick = (tourId, variantId, selectedTime) => {
+	const onCheckoutClick = (tourId, variantId, selectedTime) => {
 		if (selectedTime === FLEXIBLE_START_TIME) {
 			// Is Single Time Single Tour and Flexi product
 			// select the first available time.
-			const { pricing, selectedDate } = this.props;
 			const firstAvailStartTime = getFirstAvailableTimeAcrossTours(
 				pricing,
 				selectedDate,
 				selectedTime,
 			);
-			this.onTourItemClick(tourId, variantId, firstAvailStartTime);
+			onTourItemClick(tourId, variantId, firstAvailStartTime);
 		} else {
-			this.onTourItemClick(tourId, variantId, selectedTime);
+			onTourItemClick(tourId, variantId, selectedTime);
 		}
 	};
 
-	onTourItemClick = (
+	const onTourItemClick = (
 		tourId,
 		variantId,
 		selectedTimeFromCard,
 		selectedDateFromCard,
 	) => {
-		const {
-			id,
-			pricing,
-			params: { lang },
-			onTourClick,
-			selectedDate,
-			selectedTime,
-			isDiscountedFutureProduct,
-			onDateChange,
-			onTimeChange,
-			onVariantChange,
-		} = this.props;
-		if (isDiscountedFutureProduct) {
-			onDateChange({ id, date: selectedDateFromCard });
-			onTimeChange({ id, time: selectedTimeFromCard });
-		}
+		const { lang } = params;
+
 		if (selectedTimeFromCard) {
+			const stage = BOOKING_FLOW_STAGE.CHECKOUT;
+
 			onTourClick(id, selectedTimeFromCard, pricing, tourId);
 			onVariantChange({ id, variantId });
-			const stage = BOOKING_FLOW_STAGE.CHECKOUT;
 			bookingFlowPush({
 				id,
 				lang,
@@ -127,8 +368,7 @@ class TourWrapper extends React.Component {
 		}
 	};
 
-	getNextDatesAvailable = id => {
-		const { selectedDate, pricing } = this.props;
+	const getNextDatesAvailable = id => {
 		const { sortedInventoryDates, inventoryMap } = pricing;
 		let nextDatesAvailable = new List();
 		sortedInventoryDates.forEach(date => {
@@ -142,12 +382,8 @@ class TourWrapper extends React.Component {
 		return nextDatesAvailable;
 	};
 
-	setNextAvailableTime = (nextDatesAvailable, id) => {
-		const {
-			pricing: { inventoryMap },
-			selectedTime,
-			selectedDate,
-		} = this.props;
+	const setNextAvailableTime = (nextDatesAvailable, id) => {
+		const { inventoryMap } = pricing;
 		let nextAvailableDate = '';
 		let nextAvailableTime = '';
 		let isNextAvailableTime = false;
@@ -185,17 +421,15 @@ class TourWrapper extends React.Component {
 		return { nextAvailableDate, nextAvailableTime };
 	};
 
-	getNextAvailableInventory = (nextAvailableDate, id) => {
-		const {
-			pricing: { inventoryMap },
-		} = this.props;
+	const getNextAvailableInventory = (nextAvailableDate, id) => {
+		const { inventoryMap } = pricing;
 		return inventoryMap.getIn([nextAvailableDate, id, 0]);
 	};
 
-	getNextAvailableInfo = id => {
-		const nextDatesAvailable = this.getNextDatesAvailable(id);
+	const getNextAvailableInfo = id => {
+		const nextDatesAvailable = getNextDatesAvailable(id);
 		if (nextDatesAvailable.size > 0) {
-			const nextAvailableInfo = this.setNextAvailableTime(
+			const nextAvailableInfo = setNextAvailableTime(
 				nextDatesAvailable,
 				id,
 			);
@@ -211,7 +445,7 @@ class TourWrapper extends React.Component {
 				return {
 					nextAvailableDate,
 					nextAvailableTime,
-					nextAvailableInventory: this.getNextAvailableInventory(
+					nextAvailableInventory: getNextAvailableInventory(
 						nextAvailableDateInfo,
 						id,
 					),
@@ -223,7 +457,7 @@ class TourWrapper extends React.Component {
 		return null;
 	};
 
-	getTourList = (pricing, selectedDate, selectedTime) => {
+	const getTourList = (pricing, selectedDate, selectedTime) => {
 		const { inventoryMap, inventoryMapByDateTime, tourMap } = pricing;
 		const allKeys = tourMap ? takeOutKeys(tourMap) : [];
 		const availableTours = [];
@@ -291,7 +525,7 @@ class TourWrapper extends React.Component {
 					const tourId = String(id);
 					const tour = tourMap.getIn([String(tourId), 0]);
 					const variantId = tour?.get('variantId');
-					const nextInfo = this.getNextAvailableInfo(id);
+					const nextInfo = getNextAvailableInfo(id);
 					return {
 						id: tourId,
 						variantId,
@@ -335,7 +569,7 @@ class TourWrapper extends React.Component {
 		need some empty space in tours where we have a lot of seats
 		but we don't want to show only 5 seats left
 	*/
-	getCustomStyles = tourList => {
+	const getCustomStyles = tourList => {
 		let maxNameLength = 0;
 		let limitedSeats = false;
 		let isSomeTourUnavailable = false;
@@ -378,18 +612,8 @@ class TourWrapper extends React.Component {
 		};
 	};
 
-	getToursHTML = (
-		pricing,
-		selectedDate,
-		selectedTime,
-		isDiscountedFutureProduct,
-	) => {
-		const tourList = this.getTourList(
-			pricing,
-			selectedDate,
-			selectedTime,
-			isDiscountedFutureProduct,
-		);
+	const getToursHTML = (pricing, selectedDate, selectedTime) => {
+		const tourList = getTourList(pricing, selectedDate, selectedTime);
 		// For single tour
 		if (tourList.length === 1) {
 			const item = tourList[0];
@@ -397,7 +621,7 @@ class TourWrapper extends React.Component {
 				<div className='checkout-button-single-tour'>
 					<Button
 						onClick={() =>
-							this.onCheckoutClick(
+							onCheckoutClick(
 								item.id,
 								item.variantId,
 								selectedTime,
@@ -405,7 +629,7 @@ class TourWrapper extends React.Component {
 						}
 						styleClassName='tour-select-button'
 					>
-						{strings.CMN_NEXT}
+						{strings.CMN_NEXT.toLowerCase()}
 					</Button>
 				</div>
 			) : (
@@ -416,25 +640,16 @@ class TourWrapper extends React.Component {
 		}
 		// For multi tour case
 		const { currency, priceProfileMap } = pricing;
-		const customStyle = this.getCustomStyles(tourList);
+		const customStyle = getCustomStyles(tourList);
 		// Sort tour list
-		const {
-			id,
-			tourOrdering,
-			saveTourSortingOrder,
-			setNextAvailableDate,
-			setNextAvailableTime,
-			hsid,
-			product,
-		} = this.props;
 		const { allTags: productAllTags } = product;
 
 		let sortedTourList;
 		if (tourOrdering?.size > 0) {
 			// Sort according to previous values
-			sortedTourList = tourList.sort(this.tourSortBySavedOrder);
+			sortedTourList = tourList.sort(tourSortBySavedOrder);
 		} else {
-			sortedTourList = tourList.sort(this.tourSortingLogic);
+			sortedTourList = tourList.sort(tourSortingLogic);
 			// save sorted order in store
 			saveTourSortingOrder(
 				id,
@@ -459,7 +674,7 @@ class TourWrapper extends React.Component {
 					inventory={inventory}
 					isAvailable={isAvailable}
 					nextAvailable={nextAvailable}
-					onTourItemClick={this.onTourItemClick}
+					onTourItemClick={onTourItemClick}
 					setNextAvailableDate={setNextAvailableDate}
 					setNextAvailableTime={setNextAvailableTime}
 					selectedDate={selectedDate}
@@ -472,22 +687,22 @@ class TourWrapper extends React.Component {
 		);
 	};
 
-	tourSortBySavedOrder = (a, b) =>
-		this.props.tourOrdering.findIndex(tourId => tourId === a.id) -
-		this.props.tourOrdering.findIndex(tourId => tourId === b.id);
+	const tourSortBySavedOrder = (a, b) =>
+		tourOrdering.findIndex(tourId => tourId === a.id) -
+		tourOrdering.findIndex(tourId => tourId === b.id);
 
 	/* Sorting logic:
 		1. Sort by Price (if unavailable sort by next available price)
 		2. If next available not present, keep at last
 	*/
-	tourSortingLogic = (a, b) => {
+	const tourSortingLogic = (a, b) => {
 		if (a.isAvailable && !b.isAvailable) {
 			return -1; // a < b
 		} else if (!a.isAvailable && b.isAvailable) {
 			return 1; // // a > b
 		} else if (a.isAvailable && b.isAvailable) {
 			// Both Available case: Sort by price
-			const { currency, priceProfileMap } = this.props.pricing;
+			const { currency, priceProfileMap } = pricing;
 			const { price: priceOfA } = getPriceTag(
 				a.inventory,
 				priceProfileMap,
@@ -513,31 +728,37 @@ class TourWrapper extends React.Component {
 		return 0;
 	};
 
-	render() {
-		const {
-			pricing,
-			selectedDate,
-			selectedTime,
-			isDiscountedFutureProduct,
-		} = this.props;
-		if ((!selectedDate || !selectedTime) && !isDiscountedFutureProduct) {
-			return <LSpan>{strings.SELECT_DATE_AND_TIME}</LSpan>;
-		}
-		if (!pricing) {
-			return <span>Pricing object not found.</span>;
-		}
-		return (
-			<div className='tour-selection-page-wrapper'>
-				{this.getToursHTML(
-					pricing,
-					selectedDate,
-					selectedTime,
-					isDiscountedFutureProduct,
-				)}
-			</div>
-		);
+	if (!selectedDate || !selectedTime) {
+		return <LSpan>{strings.SELECT_DATE_AND_TIME}</LSpan>;
 	}
-}
+	if (!pricing) {
+		return <span>Pricing object not found.</span>;
+	}
+	return (
+		<TourSelectionPageWrapper>
+			{getToursHTML(pricing, selectedDate, selectedTime)}
+		</TourSelectionPageWrapper>
+	);
+};
+
+TourWrapper.propTypes = {
+	id: PropTypes.string,
+	params: PropTypes.object,
+	pricing: PropTypes.object,
+	product: PropTypes.object,
+	selectedDate: PropTypes.string,
+	selectedTime: PropTypes.string,
+	onTourClick: PropTypes.func.isRequired,
+	saveTourSortingOrder: PropTypes.func.isRequired,
+	tourOrdering: PropTypes.instanceOf(List),
+	setNextAvailableDate: PropTypes.func,
+	host: PropTypes.string,
+	onDateChange: PropTypes.func,
+	onTimeChange: PropTypes.func,
+	cookies: PropTypes.object.isRequired,
+	selectedVariantId: PropTypes.number,
+	onVariantChange: PropTypes.func.isRequired,
+};
 
 const mapStateToProps = (state, ownProps) => ({
 	id: ownProps.id,
