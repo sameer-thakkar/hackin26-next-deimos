@@ -557,7 +557,7 @@ export const NL = {
 	PMPCMN_ENTER_DETAILS: 'Voeg je gegevens toe',
 	PMPCMN_NO_TICKETS_ERROR: 'Selecteer minstens 1 kaartje om verder te gaan.',
 	PMPCMN_NO_TICKETS_MESSAGE: 'Geen kaartje geselecteerd',
-	PMPCMN_CONFIRM_EMAIL: 'Bevestig je email',
+	PMPCMN_CONFIRM_EMAIL: 'Bevestig Je Email',
 	PMPCMN_VERIFY_EMAIL_ERROR: `Oeps! De email IDs komen niet overeen`,
 	PMPCMN_PHONE_NO_ERROR: 'Voeg een geldig mobiel nummer toe',
 	PMPCMN_FULL_NAME: 'Volledige naam',

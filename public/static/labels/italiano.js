@@ -561,7 +561,7 @@ export const IT = {
 	PMPCMN_NO_TICKETS_ERROR:
 		'Si prega di selezionare almeno un biglietto per continuare.',
 	PMPCMN_NO_TICKETS_MESSAGE: 'Nessun biglietto selezionato',
-	PMPCMN_CONFIRM_EMAIL: "Conferma l'e-mail",
+	PMPCMN_CONFIRM_EMAIL: "Conferma L'e-mail",
 	PMPCMN_VERIFY_EMAIL_ERROR: 'Ops! gli indirizzi e-mail non corrispondono',
 	PMPCMN_PHONE_NO_ERROR: 'Aggiungi un numero di cellulare valido',
 	PMPCMN_FULL_NAME: 'Nome e cognome',

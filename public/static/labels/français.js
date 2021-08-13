@@ -580,7 +580,7 @@ export const FR = {
 	PMPCMN_NO_TICKETS_ERROR:
 		'Veuillez sélectionner au moins un billet pour continuer.',
 	PMPCMN_NO_TICKETS_MESSAGE: 'Aucun billet sélectionné',
-	PMPCMN_CONFIRM_EMAIL: "Confirmer l'adresse e-mail",
+	PMPCMN_CONFIRM_EMAIL: "Confirmer L'adresse E-mail",
 	PMPCMN_VERIFY_EMAIL_ERROR: `Oups ! Les identifiants e-mail ne correspondent pas.`,
 	PMPCMN_PHONE_NO_ERROR: 'Ajouter un numéro de téléphone valide',
 	PMPCMN_FULL_NAME: 'Nom complet',

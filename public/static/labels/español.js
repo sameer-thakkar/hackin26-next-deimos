@@ -593,7 +593,7 @@ export const ES = {
 	PMPCMN_NO_TICKETS_ERROR:
 		'Por favor, selecciona al menos un tipo de entrada para continuar.',
 	PMPCMN_NO_TICKETS_MESSAGE: 'No has seleccionado ninguna entrada',
-	PMPCMN_CONFIRM_EMAIL: 'Confirmar correo electrónico',
+	PMPCMN_CONFIRM_EMAIL: 'Confirmar Correo Electrónico',
 	PMPCMN_VERIFY_EMAIL_ERROR:
 		'¡Lo sentimos! la dirección de correo electrónico no coincide',
 	PMPCMN_PHONE_NO_ERROR: 'Por favor introduce un número de teléfono válido',

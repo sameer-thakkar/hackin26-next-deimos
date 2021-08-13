@@ -565,7 +565,7 @@ export const PT = {
 	PMPCMN_ENTER_DETAILS: 'Insira seus detalhes',
 	PMPCMN_NO_TICKETS_ERROR: 'Selecione pelo menos um ingresso para continuar',
 	PMPCMN_NO_TICKETS_MESSAGE: 'Não há ingressos selecionados',
-	PMPCMN_CONFIRM_EMAIL: 'Confirme o e-mail',
+	PMPCMN_CONFIRM_EMAIL: 'Confirme O E-mail',
 	PMPCMN_VERIFY_EMAIL_ERROR: `Ops! E-mails inseridos não correspondem`,
 	PMPCMN_PHONE_NO_ERROR: 'Insira um número de telefone celular válido',
 	PMPCMN_FULL_NAME: 'Nome Completo',

@@ -222,6 +222,7 @@ class CustomFields extends React.Component {
 					.setIn([customerIndex, index, 'edited'], true);
 		const emailUserFieldValue = userFields.getIn([0, 2, 'value']);
 		const gifteeEmailUserFieldValue = userFields.getIn([0, 3, 'value']);
+
 		if (
 			emailUserFieldValue &&
 			emailUserFieldValue === gifteeEmailUserFieldValue &&
@@ -692,7 +693,7 @@ class CustomFields extends React.Component {
 			if (!validateFunction(inputValue)) {
 				this.verifyEmailError =
 					inputValue.length > 0 ? customErrorMessage : null;
-				blurHandler(inputValue);
+				blurHandler('');
 			} else if (
 				this.state.email.value &&
 				inputValue.toLowerCase() !==

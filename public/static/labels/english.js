@@ -565,7 +565,7 @@ export const EN = {
 	PMPCMN_ENTER_DETAILS: 'Enter your details',
 	PMPCMN_NO_TICKETS_ERROR: 'Please select at least one ticket to continue.',
 	PMPCMN_NO_TICKETS_MESSAGE: 'No ticket selected',
-	PMPCMN_CONFIRM_EMAIL: 'Confirm email',
+	PMPCMN_CONFIRM_EMAIL: 'Confirm Email',
 	PMPCMN_VERIFY_EMAIL_ERROR: `Oops! email IDs don't match`,
 	PMPCMN_PHONE_NO_ERROR: 'Add valid mobile number',
 	PMPCMN_FULL_NAME: 'Full Name',

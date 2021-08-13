@@ -572,7 +572,7 @@ export const DE = {
 	PMPCMN_ENTER_DETAILS: 'Geben Sie Ihre Daten ein',
 	PMPCMN_NO_TICKETS_ERROR: 'Zum Fortfahren mindestens ein Ticket auswählen',
 	PMPCMN_NO_TICKETS_MESSAGE: 'Keine Tickets ausgewählt',
-	PMPCMN_CONFIRM_EMAIL: 'E-Mail-Adresse bestätigen',
+	PMPCMN_CONFIRM_EMAIL: 'E-mail-adresse Bestätigen',
 	PMPCMN_VERIFY_EMAIL_ERROR:
 		'Hoppla! Die E-Mail-Adressen stimmen nicht überein.',
 	PMPCMN_PHONE_NO_ERROR: 'Geben Sie eine gültige Handynummer an',
