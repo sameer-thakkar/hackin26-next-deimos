@@ -25,7 +25,7 @@ ProfilePageElements.getInitialProps = async ctx => {
 	const { store, query, req, pathname, asPath, res } = ctx;
 	const { lang } = query;
 	if (PlatformUtils.isDesktop()) {
-		redirectTo(
+		return redirectTo(
 			res,
 			`${lang ? `/${lang}` : ''}/profile/${PROFILE_PAGE_TAB.BOOKING}`,
 		);

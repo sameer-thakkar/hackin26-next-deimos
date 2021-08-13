@@ -89,6 +89,12 @@ export const fetchCollectionsInfoById = ({
 			dispatch(receiveCollectionById(Number(id), collection, url));
 		})
 		.catch(err => {
+			dispatch(receiveCollectionById(Number(id), {
+					apiError: {
+						statusCode: err.status
+					}
+				}
+			 , url));
 			dispatch(setAPIServerAPIStatus(url, err.status));
 			error(err);
 			notify.showNetworkError(err);

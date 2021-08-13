@@ -82,7 +82,7 @@ ReviewsPageElements.getInitialProps = async ({
 				'/reviews/',
 			);
 			if (computedUrl !== url) {
-				redirectTo(res, computedUrl);
+				return redirectTo(res, computedUrl);
 			}
 			log(computedUrl, url);
 		})

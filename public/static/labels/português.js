@@ -1785,47 +1785,7 @@ export const PT = {
 	},
 	ALL_CATEGORIES: 'Todas as categorias ',
 
-	META_DATA: {
-		GENERIC: {
-			TITLE: '',
-			DESCRIPTION: `Descubra as melhores coisas para fazer em {0}. Reserve experiências como {1}. Melhor preço garantido.`,
-			CATEGORY_NAMES: `{0} e muito mais`,
-		},
-		GENERIC_COLLECTIONS: {
-			TITLE: ``,
-			DESCRIPTION: `Explore as melhores coisas para fazer em {0} com a Headout. {1}`,
-		},
-		CITIES_FEED: {
-			TITLE: `O que fazer em {0}: atrações, tours e atividades em {1} | Headout`,
-			DESCRIPTION: `Aqui estão as melhores coisas a fazer em {0}. Reserve para tours, atrações, eventos e mais. Cancelamentos flexíveis, cashback adicional e suporte 24x7.`,
-		},
-		CATEGORY: {
-			TITLE: '',
-			DESCRIPTION: `Reserve experiências como {0} online para poupar tempo e dinheiro. Encontre informações sobre {0}, horários, avaliações e fotos aqui.`,
-		},
-		COLLECTIONS: {
-			TITLE: 'Melhores atrações em {0} [{1}] | Headout',
-			DESCRIPTION:
-				'Procurando as melhores atrações em {0}? Navegue por nossas extensas coleções e reserve ingressos para atividades, eventos, tours e atrações na Headout.',
-		},
-		HOMEPAGE: {
-			TITLE:
-				'Headout: atividades, atrações, tours, eventos e experiências',
-			DESCRIPTION:
-				'Selecionamos as melhores experiências e coisas para fazer - tours, atrações, viagens e eventos na Headout. Preços mais baixos, reservas mais rápidas e cashback.',
-		},
-		GLOBAL_CITIES_PAGE: {
-			TITLE:
-				'Encontre tours, atrações e eventos em {0} cidades na Headout',
-			DESCRIPTION:
-				'Reserve as melhores atrações e experiências em Dubai, Singapura, Roma, NYC, Sydney, Paris, Bangkok e mais {0} cidades ao redor do mundo somente na Headout.',
-		},
-		ALL_EXPERIENCES_PAGE: {
-			TITLE: 'As melhores experiências em {0} [{1}] Poupe 10% | Headout',
-			DESCRIPTION:
-				'Museus, tours, cruzeiros, parques temáticos e mais! Reserve para o melhor em {0} na Headout. Economize 10%, cancele gratuitamente e obtenha suporte 24x7.',
-		},
-	},
+
 	VIEW_ALL: 'Ver tudo',
 	COLLECTIONS_PAGE: {
 		TOP_EXPERIENCES: 'Melhores experiências',

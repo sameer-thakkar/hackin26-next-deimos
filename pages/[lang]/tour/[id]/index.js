@@ -171,7 +171,7 @@ ProductPageElements.getInitialProps = async ctx => {
 					const computedUrl = `${getBookingLandingStageUrl(
 						sanitizedUrl,
 					)}${location.search}`;
-					redirectTo(res, computedUrl);
+					return redirectTo(res, computedUrl);
 				}
 				const langParam = lang ? `/${lang.toLowerCase()}` : '';
 				const computedUrl = `${langParam}${sanitizedUrl}${location.search}`;
@@ -202,7 +202,7 @@ ProductPageElements.getInitialProps = async ctx => {
 			? urlSlugs.get(apiLang)
 			: urlSlugs.get('EN');
 	if (currentUrlPath !== correctLangUrl) {
-		redirectTo(res, `${correctLangUrl}${location.search}`, 301);
+		return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
 	}
 
 	const getTitle = ({ store, params }) =>

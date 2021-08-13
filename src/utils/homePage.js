@@ -7,7 +7,7 @@ import {
 	getHost,
 	getProductIdListFromState,
 	getProductIdListFromTag,
-	getUser,
+	getUser
 } from './stateUtils';
 import { getBaseUrl, getSEOLanguageLabel } from './urlUtils';
 import {
@@ -18,7 +18,7 @@ import {
 	HEADOUT_PICKS_EXPERIENCES,
 	PAGE_TYPE,
 	SEO_INDEXABLE_LANGUAGE_CODES,
-	SORT_TYPE,
+	SORT_TYPE
 } from 'Constants/constants';
 import { changePage } from 'Actions/page';
 import { fetchProductListByTag } from 'Thunks/productList';
@@ -26,6 +26,7 @@ import { fetchBanners } from 'Thunks/banner';
 import PlatformUtils from './platformUtils';
 import { trackPageView } from './analytics';
 import { getWhitelistedCategoryUrl } from './categoryUtils';
+import { getLocalizedMetaTags } from 'Utils/localizationUtils';
 
 export const getMetaTags = () => {
 	const tags = SEO_INDEXABLE_LANGUAGE_CODES.map(lang => {
@@ -55,6 +56,10 @@ export const sendHomePageViewEvent = () => {
 		pageType: PAGE_TYPE.HOME,
 	});
 };
+
+export const getTitle = ({ lang }) => getLocalizedMetaTags(lang, 'HOMEPAGE.TITLE');
+
+export const getMetaDescription = ({  lang }) => getLocalizedMetaTags(lang, 'HOMEPAGE.TITLE');
 
 export const mapStateToProps = (state, ownProps) => ({
 	cityCodes: getDiscoverableCityCodes(state),

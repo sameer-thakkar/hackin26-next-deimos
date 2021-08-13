@@ -105,7 +105,7 @@ CityPage.getInitialProps = async ({
 	const host = getHost(store.getState());
 	const redirectUrl = getWhitelistedCategoryUrl({ host });
 	if (redirectUrl) {
-		redirectTo(res, redirectUrl, 301);
+		return redirectTo(res, redirectUrl, 301);
 	}
 	const citiesMap = getCitiesMap(store.getState());
 	const cityCode = getApiString(query.city);
@@ -123,7 +123,7 @@ CityPage.getInitialProps = async ({
 	const cityLatitude = citiesMap.getIn([cityCode, 'latitude']);
 	const cityLongitude = citiesMap.getIn([cityCode, 'longitude']);
 	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
-		redirectTo(res, `${correctLangUrl}${location.search}`, 301);
+		return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
 	}
 	/* PreRender Server Functions */
 
@@ -184,9 +184,9 @@ CityPage.getInitialProps = async ({
 		params: query,
 		cityCode,
 		helmetFunctions: {
-			title: getTitle({ store }),
-			canonicalUrl: getCanonicalUrl({ store, params: query }),
-			metaDescription: getMetaDescription({ store }),
+			title: getTitle({ store, lang }),
+			canonicalUrl: getCanonicalUrl({ store, lang }),
+			metaDescription: getMetaDescription({ store, lang }),
 			metaTags: getMetaTags({ params: query, store }),
 			currentUrl,
 			isNoIndex: !discoverableCityCodes.includes(currentCityCode),

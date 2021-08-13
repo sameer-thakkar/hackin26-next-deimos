@@ -9,13 +9,13 @@ import {
 	getCollectionCardIdsByCityCode,
 	getCurrentCity,
 } from 'Utils/stateUtils';
+import { getLocalizedMetaTags } from 'Utils/localizationUtils';
 
 /* Constants */
 import {
 	SEO_INDEXABLE_LANGUAGE_CODES,
-	SEO_META_DESC,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
+
 
 const mapStateToProps = (state, ownProps) => {
 	const { cityCode } = ownProps;
@@ -32,15 +32,6 @@ const mapStateToProps = (state, ownProps) => {
 	};
 };
 
-const retrieveTitle = cityDisplayName =>
-	cityDisplayName
-		? strings.formatString(
-				strings.META_DATA.COLLECTIONS.TITLE,
-				cityDisplayName,
-				new Date().getFullYear()
-		  )
-		: 'Headout';
-
 const getCityDisplayName = ({ store }) => {
 	const currentCityCode = store.getState().getIn(['city', 'currentCityCode']);
 	return store
@@ -48,9 +39,12 @@ const getCityDisplayName = ({ store }) => {
 		.getIn(['city', 'citiesMap', currentCityCode, 'displayName']);
 };
 
-const getTitle = ({ store }) => retrieveTitle(getCityDisplayName({ store }));
+const getTitle = ({ store, lang }) => getLocalizedMetaTags(lang, 'COLLECTIONS.TITLE')(
+		getCityDisplayName({store}),
+		new Date().getFullYear(),
+	);
 
-const getCanonicalUrl = ({ params: { lang = 'en' }, store }) => {
+const getCanonicalUrl = ({  lang = 'en', store }) => {
 	const urlSlug = getCurrentCity(store.getState()).getIn([
 		'urlSlugs',
 		getApiString(lang),
@@ -58,12 +52,9 @@ const getCanonicalUrl = ({ params: { lang = 'en' }, store }) => {
 	return `${getBaseUrl()}${urlSlug}`;
 };
 
-const getMetaDescription = ({ store }) =>
-	strings.formatString(
-		strings.META_DATA.COLLECTIONS.DESCRIPTION,
-		getCityDisplayName({
-			store,
-		}),
+const getMetaDescription = ({ store, lang }) =>
+	 getLocalizedMetaTags(lang, 'COLLECTIONS.DESCRIPTION')(
+		getCityDisplayName({ store }),
 	);
 
 const getMetaTags = ({ params }) => {

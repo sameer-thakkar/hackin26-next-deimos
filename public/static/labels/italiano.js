@@ -1704,48 +1704,7 @@ export const IT = {
 	},
 	ALL_CATEGORIES: 'Tutte le categorie',
 
-	META_DATA: {
-		GENERIC: {
-			TITLE: '',
-			DESCRIPTION: `Scopri le cose migliori da fare a {0}. Prenotando con noi, puoi scegliere tra {1}. Miglior prezzo garantito.`,
-			CATEGORY_NAMES: `{0} e tanto altro`,
-		},
-		GENERIC_COLLECTIONS: {
-			TITLE: ``,
-			DESCRIPTION: `Scopri le cose migliori da fare a {0} con Headout. {1}`,
-		},
-		CITIES_FEED: {
-			TITLE: `Cose da fare a {0}: Attrazioni, Tour, Attività nel {1} | Headout`,
-			DESCRIPTION: `Ecco le migliori cose da fare a {0}. Prenota biglietti per tour, attrazioni ed eventi. Goditi la cancellazioni flessibili, Cashback e supporto online 24/7`,
-		},
-		CATEGORY: {
-			TITLE: '',
-			DESCRIPTION: `Risparmia tempo e denaro prenotando online i tuoi biglietti per {0}. Troverai qui informazioni, orari, recensioni e foto per {0}.`,
-		},
-		COLLECTIONS: {
-			TITLE: 'Tutte le migliori attrazioni a {0} [{1}] | Headout',
-			DESCRIPTION:
-				'Vuoi visitare le migliori attrazioni a {0}? Naviga tra le nostre collezioni e prenota biglietti per attività, eventi, tour e altre attrazioni con Headout.',
-		},
-		HOMEPAGE: {
-			TITLE:
-				'Headout: Cose da fare, Attrazioni, Tour, Eventi ed Esperienze',
-			DESCRIPTION:
-				'Headout ha selezionato le migliori esperienze e cose da fare in giro per il mondo - tour, attrazioni, viaggi, eventi. Prezzi bassi, prenotazioni veloci e Cashback da riscattare.',
-		},
-		GLOBAL_CITIES_PAGE: {
-			TITLE:
-				'Scegli con Headout tra tour, attrazioni e biglietti per eventi in {0} città ',
-			DESCRIPTION:
-				'Prenota con Headout le migliori attrazioni ed esperienze a Dubai, Singapore, Roma, NYC, Sydney, Parigi, Bangkok e in altre {0} città del mondo.',
-		},
-		ALL_EXPERIENCES_PAGE: {
-			TITLE:
-				'Tutte le migliori esperienze a {0} [{1}] Risparmia il 10% | Headout',
-			DESCRIPTION:
-				'Musei, siti storici, tour, crociere, parchi a tema e altro ancora! Prenota le migliori esperienze a {0} con Headout. Risparmia il 10%, cancellazioni gratis e supporto 24/7.',
-		},
-	},
+
 	VIEW_ALL: 'Visualizza tutto',
 	COLLECTIONS_PAGE: {
 		TOP_EXPERIENCES: 'Le migliori esperienze',

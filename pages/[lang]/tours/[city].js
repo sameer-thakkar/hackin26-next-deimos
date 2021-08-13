@@ -15,6 +15,7 @@ import {
 	getStringifiedQueryFromObject,
 } from 'Utils/urlUtils';
 import { getCityPageCanonicalUrl, isNoIndex } from 'Utils/collectionsUtils';
+import { getLocalizedMetaTags } from 'Utils/localizationUtils';
 
 /* Redux Store */
 import { fetchProductList } from 'Thunks/productList';
@@ -107,13 +108,11 @@ CategoryPage.getInitialProps = async ({
 		cityCode,
 		pageType: FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE,
 		helmetFunctions: {
-			title: strings.formatString(
-				strings.META_DATA.ALL_EXPERIENCES_PAGE.TITLE,
+			title: getLocalizedMetaTags(lang, 'ALL_EXPERIENCES_PAGE.TITLE')(
 				cityDisplayName,
 				new Date().getFullYear()
 			),
-			metaDescription: strings.formatString(
-				strings.META_DATA.ALL_EXPERIENCES_PAGE.DESCRIPTION,
+			metaDescription: getLocalizedMetaTags(lang, 'ALL_EXPERIENCES_PAGE.DESCRIPTION')(
 				cityDisplayName,
 			),
 			canonicalUrl: getCityPageCanonicalUrl({

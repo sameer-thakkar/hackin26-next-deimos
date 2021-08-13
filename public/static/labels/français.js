@@ -1683,46 +1683,7 @@ export const FR = {
 			"Téléchargez l'application Headout pour réserver vos billets sur votre téléphone et accéder aux offres exclusives de l'application. Tout le monde y gagne !",
 	},
 	ALL_CATEGORIES: 'Toutes les catégories',
-	META_DATA: {
-		GENERIC: {
-			TITLE: '',
-			DESCRIPTION: `Découvrez les meilleures expériences à {0}. Réservez des billets et des visites « {1} ». Meilleurs prix garantis.`,
-			CATEGORY_NAMES: `{0} et plus`,
-		},
-		GENERIC_COLLECTIONS: {
-			TITLE: ``,
-			DESCRIPTION: `Découvrez les meilleures expériences à {0} avec Headout. {1}`,
-		},
-		CITIES_FEED: {
-			TITLE: `Expériences à {0} : Attractions, visites, activités en {1} | Headout`,
-			DESCRIPTION: `Meilleures expériences à {0}. Réservez des billets pour des visites, des attractions etc. Annulation flexible, cashbacks et assistance 24/7. C'est parti !`,
-		},
-		CATEGORY: {
-			TITLE: '',
-			DESCRIPTION: `Réservez vos billets et visites « {0} » en ligne pour économiser du temps et de l'argent. Retrouvez toutes les informations, les horaires, les avis et les photos concernant les {0}.`,
-		},
-		COLLECTIONS: {
-			TITLE: 'Meilleures attractions à {0}[{1}] | Headout',
-			DESCRIPTION:
-				'Trouvez les meilleures attractions de {1}. Parcourez nos collections et réservez des billets pour des activités, visites et autres attractions avec Headout.',
-		},
-		HOMEPAGE: {
-			TITLE: 'Headout : Expériences, attractions, visites, et événements',
-			DESCRIPTION:
-				"Découvrez les meilleures visites, attractions et escapades à travers monde avec Headout.  Meilleurs prix, réservation rapide et cashbacks. C'est parti !",
-		},
-		GLOBAL_CITIES_PAGE: {
-			TITLE:
-				'Expériences, visites, attractions dans {0} villes avec Headout',
-			DESCRIPTION:
-				'Réservez des billets pour des attractions et des expériences à Dubaï, Rome, Paris, New York, Sydney, Singapour, Bangkok et {0} autres villes du monde avec Headout.',
-		},
-		ALL_EXPERIENCES_PAGE: {
-			TITLE: 'Meilleures expériences à {0} [{1}] - 10 % | Headout',
-			DESCRIPTION:
-				'Musées, visites, croisières, et plus ! Réservez les meilleures expériences à {0}avec Headout. Annulation gratuite, réduction de 10 %, assistance 24/7.',
-		},
-	},
+
 	VIEW_ALL: 'Tout voir',
 	COLLECTIONS_PAGE: {
 		TOP_EXPERIENCES: 'Meilleures expériences',

@@ -11,7 +11,6 @@ import {
 import {
 	format,
 	formatDurationToHoursMinutes,
-	getCancellationDayAndTime,
 	formatTimeLocalised,
 	localDateToJsDate,
 } from 'Utils/dateUtils';
@@ -23,14 +22,8 @@ import {
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
 	CITIES_EXCLUDED_FROM_VIEWING_TICKETS,
-	CONFIRMATION_24_TO_48_TGIDS,
 	CURRENCY_CODES,
-	DESCRIPTORS,
-	FAQS_CONFIRMATION_TYPE,
-	FIELD_LEVEL,
-	FIELD_NAME,
 	FLEXIBLE_START_TIME,
-	HIDDEN_TGIDS_TICKETS_CHILDREN,
 	INVENTORY_START_TYPE,
 	INVENTORY_STRUCTURE,
 	INVENTORY_TYPE,
@@ -40,8 +33,6 @@ import {
 	PRODUCT_TAG_TYPE,
 	PROFILE_TYPE,
 	QUERY_PARAM_WHITELIST,
-	SECONDS_IN_HOURS,
-	SHOW_TGIDS_TICKETS_CHILDREN,
 } from 'Constants/constants';
 import fetch from 'Utils/fetchWrapper';
 import {
@@ -338,7 +329,7 @@ export const checkForRedirect = ({ params, location }) => {
 					...query,
 				});
 				return Promise.reject(
-					redirectTo(
+					 redirectTo(
 						null,
 						redirectQuery
 							? `${redirectPathname}?${redirectQuery}`
@@ -862,7 +853,7 @@ export const replaceRouteToBookingFlow = (
 	const newRoute = `${route}${query}`;
 	const newLocation = `${pathname}${query}`;
 	if (isServer) {
-		redirectTo(res, newLocation);
+		return redirectTo(res, newLocation);
 	}
 	Router.push(newRoute, newLocation);
 };

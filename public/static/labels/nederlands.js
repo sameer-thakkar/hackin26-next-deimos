@@ -1786,50 +1786,6 @@ export const NL = {
 			'Download de Headout-app om tickets te ontvangen op je mobiel en toegang te krijgen tot app-only deals. Ontdekken loont zich!',
 	},
 	ALL_CATEGORIES: 'Alle categorieën',
-
-	META_DATA: {
-		GENERIC: {
-			TITLE: '',
-			DESCRIPTION: `Ontdek de leukste dingen om te doen in {0}. Boek tickets & tours voor {1}. Gegarandeerd de beste prijs.`,
-			CATEGORY_NAMES: `{0} en meer`,
-		},
-		GENERIC_COLLECTIONS: {
-			TITLE: ``,
-			DESCRIPTION: `Ontdek de leukste dingen om te doen in {0} met Headout. {1}`,
-		},
-		CITIES_FEED: {
-			TITLE: `De 10 beste tours, attracties & activititeit in {0} in {1} | Headout`,
-			TITLE_SHORT: `De 10 beste tours, attracties & activiteiten in {0} | Headout`,
-			DESCRIPTION: `Ontdek de leukste dingen om te doen in {0} met Headout. Boek je {0} tours & tickets online met onze beste prijsgarantie voor een zorgeloze ervaring.`,
-		},
-		CATEGORY: {
-			TITLE: '',
-			DESCRIPTION: `Boek je {0} tickets & tours online om tijd en geld te besparen. Vind {0} hier meer informatie, tijden, reviews en foto's.`,
-		},
-		COLLECTIONS: {
-			TITLE: 'Topcollecties in {0} | Lokale tours & tickets bij Headout',
-			DESCRIPTION: '',
-		},
-		HOMEPAGE: {
-			TITLE:
-				'Headout: Ontdek attracties, activititeiten & evenementen in jouw stad',
-			DESCRIPTION:
-				'ontdek en boek topattracties, sightseeing tours, evenementen ' +
-				'en dingen om te doen in jouw stad. Krijg exclusieve kortingen en ' +
-				'prioritaire toegang met Headout.',
-		},
-		GLOBAL_CITIES_PAGE: {
-			TITLE:
-				'Find Tours, Attractions & Event Tickets in {0} cities at Headout',
-			DESCRIPTION:
-				'Book top attractions & experiences in Dubai, Singapore, Rome, NYC, Sydney, Paris, Bangkok, and {0} more cities around the world only at Headout.',
-		},
-		ALL_EXPERIENCES_PAGE: {
-			TITLE: 'Top Attractions & Things to Do in {0} | Headout',
-			DESCRIPTION:
-				' Looking for things to do in {0}? Book through our extensive collections of activities, events, tours & other attractions in {0}.',
-		},
-	},
 	VIEW_ALL: 'Bekijk alles',
 	COLLECTIONS_PAGE: {
 		TOP_EXPERIENCES: 'Top Ervaringen',

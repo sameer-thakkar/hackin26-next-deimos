@@ -109,12 +109,6 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 6280,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 192,
-	},
-	{
-		cityId: 6280,
 		targetId: 1026,
 		targetPage: 'SubCategory',
 		id: 196,
@@ -139,33 +133,15 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 6280,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 1165,
-	},
-	{
-		cityId: 6280,
 		targetId: 1019,
 		targetPage: 'SubCategory',
 		id: 1236,
 	},
 	{
 		cityId: 6280,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 1414,
-	},
-	{
-		cityId: 6280,
 		targetId: 6,
 		targetPage: 'Category',
 		id: 1450,
-	},
-	{
-		cityId: 6280,
-		targetId: 1,
-		targetPage: 'Category',
-		id: 1509,
 	},
 	{
 		cityId: 6280,
@@ -181,12 +157,6 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 6280,
-		targetId: 1006,
-		targetPage: 'SubCategory',
-		id: 1866,
-	},
-	{
-		cityId: 6280,
 		targetId: 8,
 		targetPage: 'Category',
 		id: 1889,
@@ -196,12 +166,6 @@ export const redirectionInfo = [
 		targetId: 1026,
 		targetPage: 'SubCategory',
 		id: 1890,
-	},
-	{
-		cityId: 6280,
-		targetId: 1003,
-		targetPage: 'SubCategory',
-		id: 1954,
 	},
 	{
 		cityId: 6280,
@@ -303,36 +267,6 @@ export const redirectionInfo = [
 		cityId: 6682,
 		targetId: 1032,
 		targetPage: 'SubCategory',
-		id: 1319,
-	},
-	{
-		cityId: 6682,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 1320,
-	},
-	{
-		cityId: 6682,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 1324,
-	},
-	{
-		cityId: 6682,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 1327,
-	},
-	{
-		cityId: 6682,
-		targetId: 1026,
-		targetPage: 'SubCategory',
-		id: 1328,
-	},
-	{
-		cityId: 6682,
-		targetId: 1032,
-		targetPage: 'SubCategory',
 		id: 1329,
 	},
 	{
@@ -346,12 +280,6 @@ export const redirectionInfo = [
 		targetId: 7,
 		targetPage: 'Category',
 		id: 1689,
-	},
-	{
-		cityId: 6682,
-		targetId: 1069,
-		targetPage: 'SubCategory',
-		id: 1762,
 	},
 	{
 		cityId: 6682,
@@ -400,12 +328,6 @@ export const redirectionInfo = [
 		targetId: 8,
 		targetPage: 'Category',
 		id: 109,
-	},
-	{
-		cityId: 6,
-		targetId: 1060,
-		targetPage: 'SubCategory',
-		id: 110,
 	},
 	{
 		cityId: 6,
@@ -463,12 +385,6 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 6,
-		targetId: 1003,
-		targetPage: 'SubCategory',
-		id: 367,
-	},
-	{
-		cityId: 6,
 		targetId: '158',
 		targetPage: 'Collection',
 		id: 368,
@@ -490,18 +406,6 @@ export const redirectionInfo = [
 		targetId: '158',
 		targetPage: 'Collection',
 		id: 373,
-	},
-	{
-		cityId: 6,
-		targetId: 1001,
-		targetPage: 'SubCategory',
-		id: 378,
-	},
-	{
-		cityId: 6,
-		targetId: 1,
-		targetPage: 'Category',
-		id: 384,
 	},
 	{
 		cityId: 6,
@@ -561,12 +465,6 @@ export const redirectionInfo = [
 		cityId: 6,
 		targetId: 1073,
 		targetPage: 'SubCategory',
-		id: 407,
-	},
-	{
-		cityId: 6,
-		targetId: 1073,
-		targetPage: 'SubCategory',
 		id: 408,
 	},
 	{
@@ -609,12 +507,6 @@ export const redirectionInfo = [
 		cityId: 6,
 		targetId: 1073,
 		targetPage: 'SubCategory',
-		id: 415,
-	},
-	{
-		cityId: 6,
-		targetId: 1073,
-		targetPage: 'SubCategory',
 		id: 416,
 	},
 	{
@@ -645,12 +537,6 @@ export const redirectionInfo = [
 		cityId: 6,
 		targetId: 1060,
 		targetPage: 'SubCategory',
-		id: 424,
-	},
-	{
-		cityId: 6,
-		targetId: 1060,
-		targetPage: 'SubCategory',
 		id: 425,
 	},
 	{
@@ -658,12 +544,6 @@ export const redirectionInfo = [
 		targetId: 1067,
 		targetPage: 'SubCategory',
 		id: 426,
-	},
-	{
-		cityId: 6,
-		targetId: 1061,
-		targetPage: 'SubCategory',
-		id: 427,
 	},
 	{
 		cityId: 6,
@@ -733,21 +613,9 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 6,
-		targetId: 1007,
-		targetPage: 'SubCategory',
-		id: 1230,
-	},
-	{
-		cityId: 6,
 		targetId: 1049,
 		targetPage: 'SubCategory',
 		id: 1241,
-	},
-	{
-		cityId: 6,
-		targetId: 1052,
-		targetPage: 'SubCategory',
-		id: 1302,
 	},
 	{
 		cityId: 6,
@@ -826,12 +694,6 @@ export const redirectionInfo = [
 		targetId: 8,
 		targetPage: 'Category',
 		id: 1698,
-	},
-	{
-		cityId: 6,
-		targetId: 1060,
-		targetPage: 'SubCategory',
-		id: 1891,
 	},
 	{
 		cityId: 6,
@@ -919,18 +781,6 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 7426,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 1125,
-	},
-	{
-		cityId: 7426,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 1126,
-	},
-	{
-		cityId: 7426,
 		targetId: 1019,
 		targetPage: 'SubCategory',
 		id: 1268,
@@ -952,12 +802,6 @@ export const redirectionInfo = [
 		targetId: 1008,
 		targetPage: 'SubCategory',
 		id: 1310,
-	},
-	{
-		cityId: 7426,
-		targetId: 1060,
-		targetPage: 'SubCategory',
-		id: 1331,
 	},
 	{
 		cityId: 7426,
@@ -1015,12 +859,6 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 7426,
-		targetId: 1003,
-		targetPage: 'SubCategory',
-		id: 1491,
-	},
-	{
-		cityId: 7426,
 		targetId: 1038,
 		targetPage: 'SubCategory',
 		id: 1539,
@@ -1048,30 +886,6 @@ export const redirectionInfo = [
 		targetId: 1019,
 		targetPage: 'SubCategory',
 		id: 1883,
-	},
-	{
-		cityId: 7426,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 1946,
-	},
-	{
-		cityId: 7426,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 1948,
-	},
-	{
-		cityId: 7426,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 1949,
-	},
-	{
-		cityId: 7426,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 1950,
 	},
 	{
 		cityId: 7426,
@@ -1141,12 +955,6 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 7426,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 2604,
-	},
-	{
-		cityId: 7426,
 		targetId: 1056,
 		targetPage: 'SubCategory',
 		id: 2747,
@@ -1198,12 +1006,6 @@ export const redirectionInfo = [
 		targetId: 1036,
 		targetPage: 'SubCategory',
 		id: 210,
-	},
-	{
-		cityId: 21553,
-		targetId: 1038,
-		targetPage: 'SubCategory',
-		id: 300,
 	},
 	{
 		cityId: 21553,
@@ -1380,36 +1182,6 @@ export const redirectionInfo = [
 		id: 1345,
 	},
 	{
-		cityId: 23208,
-		targetId: 6,
-		targetPage: 'Category',
-		id: 1346,
-	},
-	{
-		cityId: 23208,
-		targetId: 6,
-		targetPage: 'Category',
-		id: 1347,
-	},
-	{
-		cityId: 23208,
-		targetId: 6,
-		targetPage: 'Category',
-		id: 1348,
-	},
-	{
-		cityId: 23208,
-		targetId: 6,
-		targetPage: 'Category',
-		id: 1353,
-	},
-	{
-		cityId: 23208,
-		targetId: 6,
-		targetPage: 'Category',
-		id: 1470,
-	},
-	{
 		cityId: 6192,
 		targetId: 1,
 		targetPage: 'Category',
@@ -1453,21 +1225,9 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 6192,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 1680,
-	},
-	{
-		cityId: 6192,
 		targetId: 1011,
 		targetPage: 'SubCategory',
 		id: 1732,
-	},
-	{
-		cityId: 6192,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 1867,
 	},
 	{
 		cityId: 6192,
@@ -1492,12 +1252,6 @@ export const redirectionInfo = [
 		targetId: 1003,
 		targetPage: 'SubCategory',
 		id: 2810,
-	},
-	{
-		cityId: 6192,
-		targetId: 1003,
-		targetPage: 'SubCategory',
-		id: 2870,
 	},
 	{
 		cityId: 23214,
@@ -1536,22 +1290,10 @@ export const redirectionInfo = [
 		id: 2551,
 	},
 	{
-		cityId: 23214,
-		targetId: 1003,
-		targetPage: 'SubCategory',
-		id: 2850,
-	},
-	{
 		cityId: 23213,
 		targetId: 1012,
 		targetPage: 'SubCategory',
 		id: 1463,
-	},
-	{
-		cityId: 23213,
-		targetId: 1006,
-		targetPage: 'SubCategory',
-		id: 1464,
 	},
 	{
 		cityId: 23213,
@@ -1570,12 +1312,6 @@ export const redirectionInfo = [
 		targetId: 1012,
 		targetPage: 'SubCategory',
 		id: 1888,
-	},
-	{
-		cityId: 23213,
-		targetId: 1012,
-		targetPage: 'SubCategory',
-		id: 2312,
 	},
 	{
 		cityId: 23213,
@@ -1615,12 +1351,6 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 15096,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 1554,
-	},
-	{
-		cityId: 15096,
 		targetId: 1022,
 		targetPage: 'SubCategory',
 		id: 1690,
@@ -1642,24 +1372,6 @@ export const redirectionInfo = [
 		targetId: 1,
 		targetPage: 'Category',
 		id: 1872,
-	},
-	{
-		cityId: 15096,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 1938,
-	},
-	{
-		cityId: 15096,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 1939,
-	},
-	{
-		cityId: 15096,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 1940,
 	},
 	{
 		cityId: 15096,
@@ -1849,12 +1561,6 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 415,
-		targetId: 6,
-		targetPage: 'Category',
-		id: 1643,
-	},
-	{
-		cityId: 415,
 		targetId: 3,
 		targetPage: 'Category',
 		id: 1780,
@@ -1903,12 +1609,6 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 389,
-		targetId: 8,
-		targetPage: 'Category',
-		id: 1564,
-	},
-	{
-		cityId: 389,
 		targetId: 1,
 		targetPage: 'Category',
 		id: 1565,
@@ -1918,30 +1618,6 @@ export const redirectionInfo = [
 		targetId: 1035,
 		targetPage: 'SubCategory',
 		id: 1580,
-	},
-	{
-		cityId: 389,
-		targetId: 1035,
-		targetPage: 'SubCategory',
-		id: 1581,
-	},
-	{
-		cityId: 389,
-		targetId: 1061,
-		targetPage: 'SubCategory',
-		id: 1584,
-	},
-	{
-		cityId: 389,
-		targetId: 1061,
-		targetPage: 'SubCategory',
-		id: 1585,
-	},
-	{
-		cityId: 389,
-		targetId: 1038,
-		targetPage: 'SubCategory',
-		id: 1592,
 	},
 	{
 		cityId: 389,
@@ -1966,12 +1642,6 @@ export const redirectionInfo = [
 		targetId: 1011,
 		targetPage: 'SubCategory',
 		id: 1731,
-	},
-	{
-		cityId: 389,
-		targetId: 1067,
-		targetPage: 'SubCategory',
-		id: 1766,
 	},
 	{
 		cityId: 389,
@@ -2299,12 +1969,6 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 5120,
-		targetId: 1003,
-		targetPage: 'SubCategory',
-		id: 2387,
-	},
-	{
-		cityId: 5120,
 		targetId: 1009,
 		targetPage: 'SubCategory',
 		id: 2394,
@@ -2338,12 +2002,6 @@ export const redirectionInfo = [
 		targetId: 1,
 		targetPage: 'Category',
 		id: 50,
-	},
-	{
-		cityId: 22323,
-		targetId: 1057,
-		targetPage: 'SubCategory',
-		id: 520,
 	},
 	{
 		cityId: 22323,
@@ -2539,12 +2197,6 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 23211,
-		targetId: 1060,
-		targetPage: 'SubCategory',
-		id: 1448,
-	},
-	{
-		cityId: 23211,
 		targetId: 1,
 		targetPage: 'Category',
 		id: 2160,
@@ -2605,27 +2257,9 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 18463,
-		targetId: 1010,
-		targetPage: 'SubCategory',
-		id: 2400,
-	},
-	{
-		cityId: 18463,
 		targetId: 1042,
 		targetPage: 'SubCategory',
 		id: 2401,
-	},
-	{
-		cityId: 18463,
-		targetId: 1012,
-		targetPage: 'SubCategory',
-		id: 2402,
-	},
-	{
-		cityId: 18463,
-		targetId: 1005,
-		targetPage: 'SubCategory',
-		id: 2403,
 	},
 	{
 		cityId: 18463,
@@ -2635,27 +2269,9 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 18463,
-		targetId: 1012,
-		targetPage: 'SubCategory',
-		id: 2405,
-	},
-	{
-		cityId: 18463,
-		targetId: 1007,
-		targetPage: 'SubCategory',
-		id: 2406,
-	},
-	{
-		cityId: 18463,
 		targetId: 1062,
 		targetPage: 'SubCategory',
 		id: 2407,
-	},
-	{
-		cityId: 18463,
-		targetId: 1005,
-		targetPage: 'SubCategory',
-		id: 2408,
 	},
 	{
 		cityId: 18463,
@@ -2671,27 +2287,9 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 18463,
-		targetId: 1007,
-		targetPage: 'SubCategory',
-		id: 2411,
-	},
-	{
-		cityId: 18463,
-		targetId: 1002,
-		targetPage: 'SubCategory',
-		id: 2412,
-	},
-	{
-		cityId: 18463,
 		targetId: 1074,
 		targetPage: 'SubCategory',
 		id: 2524,
-	},
-	{
-		cityId: 23235,
-		targetId: 1007,
-		targetPage: 'SubCategory',
-		id: 2571,
 	},
 	{
 		cityId: 19076,
@@ -2710,12 +2308,6 @@ export const redirectionInfo = [
 		targetId: 1,
 		targetPage: 'Category',
 		id: 1874,
-	},
-	{
-		cityId: 19076,
-		targetId: 10,
-		targetPage: 'Category',
-		id: 1875,
 	},
 	{
 		cityId: 19076,
@@ -2803,12 +2395,6 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 8325,
-		targetId: 1060,
-		targetPage: 'SubCategory',
-		id: 2520,
-	},
-	{
-		cityId: 8325,
 		targetId: 1011,
 		targetPage: 'SubCategory',
 		id: 2522,
@@ -2845,12 +2431,6 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 16561,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 1898,
-	},
-	{
-		cityId: 16561,
 		targetId: 1008,
 		targetPage: 'SubCategory',
 		id: 1953,
@@ -2863,12 +2443,6 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 16561,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 1963,
-	},
-	{
-		cityId: 16561,
 		targetId: 9,
 		targetPage: 'Category',
 		id: 2352,
@@ -2878,24 +2452,6 @@ export const redirectionInfo = [
 		targetId: 1003,
 		targetPage: 'SubCategory',
 		id: 2628,
-	},
-	{
-		cityId: 14116,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 2449,
-	},
-	{
-		cityId: 14116,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 2450,
-	},
-	{
-		cityId: 14116,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 2451,
 	},
 	{
 		cityId: 14116,
@@ -3186,12 +2742,6 @@ export const redirectionInfo = [
 		id: 2591,
 	},
 	{
-		cityId: 5893,
-		targetId: 1007,
-		targetPage: 'SubCategory',
-		id: 2845,
-	},
-	{
 		cityId: 14095,
 		targetId: 1011,
 		targetPage: 'SubCategory',
@@ -3205,21 +2755,9 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 14095,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 2063,
-	},
-	{
-		cityId: 14095,
 		targetId: 1010,
 		targetPage: 'SubCategory',
 		id: 2064,
-	},
-	{
-		cityId: 14095,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 2075,
 	},
 	{
 		cityId: 14095,
@@ -3241,33 +2779,9 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 13555,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 2222,
-	},
-	{
-		cityId: 13555,
-		targetId: 1033,
-		targetPage: 'SubCategory',
-		id: 2444,
-	},
-	{
-		cityId: 13555,
-		targetId: 1033,
-		targetPage: 'SubCategory',
-		id: 2454,
-	},
-	{
-		cityId: 13555,
 		targetId: 1012,
 		targetPage: 'SubCategory',
 		id: 2505,
-	},
-	{
-		cityId: 13555,
-		targetId: 1033,
-		targetPage: 'SubCategory',
-		id: 2512,
 	},
 	{
 		cityId: 13555,
@@ -3325,12 +2839,6 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 11497,
-		targetId: 1035,
-		targetPage: 'SubCategory',
-		id: 570,
-	},
-	{
-		cityId: 11497,
 		targetId: 8,
 		targetPage: 'Category',
 		id: 571,
@@ -3340,24 +2848,6 @@ export const redirectionInfo = [
 		targetId: 1056,
 		targetPage: 'SubCategory',
 		id: 582,
-	},
-	{
-		cityId: 11497,
-		targetId: 1035,
-		targetPage: 'SubCategory',
-		id: 584,
-	},
-	{
-		cityId: 11497,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 1295,
-	},
-	{
-		cityId: 11497,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 1299,
 	},
 	{
 		cityId: 11497,
@@ -3376,12 +2866,6 @@ export const redirectionInfo = [
 		targetId: 1002,
 		targetPage: 'SubCategory',
 		id: 2423,
-	},
-	{
-		cityId: 11497,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 2432,
 	},
 	{
 		cityId: 11497,
@@ -3468,12 +2952,6 @@ export const redirectionInfo = [
 		id: 2519,
 	},
 	{
-		cityId: 14248,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 2732,
-	},
-	{
 		cityId: 6761,
 		targetId: 1,
 		targetPage: 'Category',
@@ -3508,18 +2986,6 @@ export const redirectionInfo = [
 		targetId: 6,
 		targetPage: 'Category',
 		id: 2670,
-	},
-	{
-		cityId: 8209,
-		targetId: 10,
-		targetPage: 'Category',
-		id: 2671,
-	},
-	{
-		cityId: 8209,
-		targetId: 2,
-		targetPage: 'Category',
-		id: 2672,
 	},
 	{
 		cityId: 8209,
@@ -3601,12 +3067,6 @@ export const redirectionInfo = [
 	},
 	{
 		cityId: 15096,
-		targetId: 1032,
-		targetPage: 'SubCategory',
-		id: 3132,
-	},
-	{
-		cityId: 15096,
 		targetId: 1014,
 		targetPage: 'SubCategory',
 		id: 3121,
@@ -3658,12 +3118,6 @@ export const redirectionInfo = [
 		targetId: 3,
 		targetPage: 'Category',
 		id: 3266,
-	},
-	{
-		cityId: 6280,
-		targetId: 1033,
-		targetPage: 'SubCategory',
-		id: 3176,
 	},
 	{
 		cityId: 5120,
@@ -3819,18 +3273,6 @@ export const redirectionInfo = [
 		cityId: 23209,
 		targetId: 1060,
 		targetPage: 'SubCategory',
-		id: 2912,
-	},
-	{
-		cityId: 23209,
-		targetId: 1060,
-		targetPage: 'SubCategory',
-		id: 2911,
-	},
-	{
-		cityId: 23209,
-		targetId: 1060,
-		targetPage: 'SubCategory',
 		id: 2910,
 	},
 	{
@@ -3844,12 +3286,6 @@ export const redirectionInfo = [
 		targetId: 6,
 		targetPage: 'Category',
 		id: 1217,
-	},
-	{
-		cityId: 4139,
-		targetId: 1060,
-		targetPage: 'SubCategory',
-		id: 1918,
 	},
 	{
 		cityId: 4139,

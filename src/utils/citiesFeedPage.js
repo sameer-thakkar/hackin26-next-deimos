@@ -1,36 +1,30 @@
-import { getApiString, getBaseUrl, getSEOLanguageLabel } from './urlUtils';
-import { getCitiesMap, getHost } from './stateUtils';
-import { fetchCities } from 'Thunks/city';
-import { renderError } from 'Server/errors';
-import { redirectTo } from './redirectUtils';
+/* Utilities */
+import { getApiString, getBaseUrl, getSEOLanguageLabel } from 'Utils/urlUtils';
+import { getLocalizedMetaTags } from 'Utils/localizationUtils';
+
+/* Constants */
 import { SEO_INDEXABLE_LANGUAGE_CODES } from 'Constants/constants';
-import { getWhitelistedCategoryUrl } from './categoryUtils';
-import { strings } from 'Constants/strings';
 
-const getTitle = ({ store }) => {
+
+const getCityDisplayName = ({ store }) => {
 	const currentCityCode = store.getState().getIn(['city', 'currentCityCode']);
-	const cityName = store
+	return store
 		.getState()
 		.getIn(['city', 'citiesMap', currentCityCode, 'displayName']);
-	return strings.formatString(
-		strings.META_DATA.CITIES_FEED.TITLE,
-		cityName,
-		new Date().getFullYear(),
-	);
 };
 
-const getMetaDescription = ({ store }) => {
-	const currentCityCode = store.getState().getIn(['city', 'currentCityCode']);
-	const cityName = store
-		.getState()
-		.getIn(['city', 'citiesMap', currentCityCode, 'displayName']);
-	return strings.formatString(
-		strings.META_DATA.CITIES_FEED.DESCRIPTION,
-		cityName,
+const getTitle = ({ store, lang }) =>
+	getLocalizedMetaTags(lang, 'CITIES_FEED.TITLE')(
+		getCityDisplayName({ store }),
+		new Date().getFullYear()
 	);
-};
 
-const getCanonicalUrl = ({ store, params: { lang } }) => {
+const getMetaDescription = ({ store, lang }) =>
+	getLocalizedMetaTags(lang, 'CITIES_FEED.DESCRIPTION')(
+		getCityDisplayName({ store })
+	);
+
+const getCanonicalUrl = ({ store, lang }) => {
 	const currentCityCode = store.getState().getIn(['city', 'currentCityCode']);
 	const apiLang = getApiString(lang);
 	return store
@@ -38,21 +32,6 @@ const getCanonicalUrl = ({ store, params: { lang } }) => {
 		.getIn(['city', 'citiesMap', currentCityCode, 'urlSlugs', apiLang]);
 };
 
-const prePush = ({ store, params }) =>
-	store.dispatch(fetchCities()).then(() => {
-		const host = getHost(store.getState());
-		const redirectUrl = getWhitelistedCategoryUrl({ host });
-		if (redirectUrl) {
-			return Promise.reject(redirectTo(null, redirectUrl));
-		}
-		const citiesMap = getCitiesMap(store.getState());
-		const cityCode = getApiString(params.city);
-		if (!citiesMap.get(cityCode))
-			return Promise.reject(
-				renderError(null, `Couldn't find the City: ${cityCode}`),
-			);
-		return Promise.resolve();
-	});
 
 const getMetaTags = ({ store }) => {
 	const tags = SEO_INDEXABLE_LANGUAGE_CODES.map(lang => {
@@ -61,8 +40,8 @@ const getMetaTags = ({ store }) => {
 			hreflang: getSEOLanguageLabel(lang),
 			href: `${getBaseUrl()}${getCanonicalUrl({
 				store,
-				params: { lang },
-			})}`,
+				params: { lang }
+			})}`
 		};
 	});
 	tags.push({
@@ -70,10 +49,10 @@ const getMetaTags = ({ store }) => {
 		hreflang: 'x-default',
 		href: `${getBaseUrl()}${getCanonicalUrl({
 			store,
-			params: { lang: 'en' },
-		})}`,
+			params: { lang: 'en' }
+		})}`
 	});
 	return tags;
 };
 
-export { getTitle, getMetaDescription, getCanonicalUrl, prePush, getMetaTags };
+export { getTitle, getMetaDescription, getCanonicalUrl, getMetaTags };

@@ -10,8 +10,9 @@ import 'moment/locale/ja';
 import 'moment/locale/ko';
 import 'moment/locale/zh-cn';
 import 'moment/locale/zh-tw';
-import { COOKIE } from 'Constants/constants';
+import { COOKIE, SEO_NON_INDEXABLE_LANGUAGE_CODES } from 'Constants/constants';
 import { EN } from 'Static/labels/english';
+import { localizedMetaDataLabels } from 'Static/json/localisedMetaData';
 
 export const initGlobalLocale = ({ lang, cookies }) => {
 	let localeCode = lang || cookies[COOKIE.CONTENT_LANG];
@@ -62,4 +63,12 @@ export const getLocalizationLabels = async ({ lang }) => {
 	}
 	const localeStrings = (await langStrings[lang]())[langExportNameMap[lang]];
 	return defaultsDeep(localeStrings, EN);
+};
+
+
+export const getLocalizedMetaTags = (lang, labelKey) => {
+	if (!lang || SEO_NON_INDEXABLE_LANGUAGE_CODES.includes(lang)) lang = 'en';
+	return labelKey
+		.split('.')
+		.reduce((prev, current) => prev && prev[current], localizedMetaDataLabels[lang]);
 };

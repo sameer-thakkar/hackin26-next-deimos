@@ -690,7 +690,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 			}),
 		);
 		if (paramLang && paramLang !== 'en') {
-			redirectTo(
+			return redirectTo(
 				res,
 				`${location.asPath.replace(
 					`/${paramLang}`,
@@ -698,7 +698,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 				)}`,
 			);
 		} else {
-			redirectTo(res, `/${languageFromUrl}${location.asPath}`);
+			return redirectTo(res, `/${languageFromUrl}${location.asPath}`);
 		}
 	} else if (paramLang) {
 		if (ACTIVE_LANGUAGE_CODES.includes(paramLang)) {
@@ -719,12 +719,12 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 					context: ctx,
 				}),
 			);
-			redirectTo(
+			return redirectTo(
 				res,
 				`${location.asPath.replace(`/${paramLang}`, `/${cookieLang}`)}`,
 			);
 		} else {
-			redirectTo(res, `${location.asPath.replace(`/${paramLang}`, '')}`);
+			return redirectTo(res, `${location.asPath.replace(`/${paramLang}`, '')}`);
 		}
 	} else if (
 		cookieLang &&
@@ -737,7 +737,7 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 				context: ctx,
 			}),
 		);
-		redirectTo(res, `/${cookieLang}${location.asPath}`);
+		return redirectTo(res, `/${cookieLang}${location.asPath}`);
 	}
 
 	if (isServer) {
@@ -749,10 +749,10 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 			)
 		) {
 			if (host.startsWith('book.')) {
-				redirectTo(res, `https://${host.replace('book.', 'www.')}`);
+				return redirectTo(res, `https://${host.replace('book.', 'www.')}`);
 			}
 			if (host.startsWith('barcelonapass.')) {
-				redirectTo(res, BARCELONA_PASS_URL);
+				return redirectTo(res, BARCELONA_PASS_URL);
 			}
 		}
 

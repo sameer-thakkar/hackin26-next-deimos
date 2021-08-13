@@ -1642,49 +1642,6 @@ export const EN = {
 	ALL_CATEGORIES: 'All Categories',
 
 	/** Fallback Meta Data */
-
-	META_DATA: {
-		GENERIC: {
-			DESCRIPTION: `Discover the best things to do in {0}. Book tickets & tours to {1}. Best price guaranteed.`,
-			CATEGORY_NAMES: `{0} and more`,
-			TITLE: '',
-		},
-		GENERIC_COLLECTIONS: {
-			TITLE: ``,
-			DESCRIPTION: `Explore the best things to do in {0} with Headout. {1}`,
-		},
-		CITIES_FEED: {
-			TITLE:
-				'Things To Do In {0}: Attractions, Tours, Activities in {1} | Headout',
-			DESCRIPTION:
-				"Here are the best things to do in {0}. Book tickets to tours, attractions, events & more. Enjoy flexible cancelation, additional cashback and 24/7 support. Let's go.",
-		},
-		CATEGORY: {
-			TITLE: '',
-			DESCRIPTION: `Book your {0} tickets & tours online to save time and money. Find {0} information, timings, reviews and photos here.`,
-		},
-		COLLECTIONS: {
-			TITLE: 'All The Best Attractions in {0} [{1}] | Headout',
-			DESCRIPTION:
-				'Looking for top attractions in {0}? Browse through our extensive collections and book tickets to activities, events, tours & other attractions with Headout.',
-		},
-		HOMEPAGE: {
-			TITLE:
-				'Headout: Things To Do, Attractions, Tours, Events & Experiences',
-			DESCRIPTION:
-				"We've curated the world's best experiences and things to do - tours, attractions, trips, events at Headout. Lowest prices, fastest booking and cashbacks. Let's go!",
-		},
-		GLOBAL_CITIES_PAGE: {
-			TITLE:
-				'Find Tours, Attractions & Event Tickets in {0} cities at Headout',
-			DESCRIPTION:
-				'Book top attractions & experiences in Dubai, Singapore, Rome, NYC, Sydney, Paris, Bangkok, and {0} more cities around the world only at Headout.',
-		},
-		ALL_EXPERIENCES_PAGE: {
-			TITLE: 'All The Best Experiences in {0} [{1}] Save 10% | Headout',
-			DESCRIPTION: `Museums, historic landmarks, tours, cruises, theme parks & more! Book top experiences in {0} at Headout. Save 10%, cancel for free & get 24/7 support. Let\'s go.`,
-		},
-	},
 	VIEW_ALL: 'View All',
 	COLLECTIONS_PAGE: {
 		TOP_EXPERIENCES: 'Top Experiences',

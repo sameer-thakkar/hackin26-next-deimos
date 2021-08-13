@@ -16,13 +16,14 @@ import {
 import { PrismicClient } from 'config/prismic-config';
 import { groupSlices } from 'Utils/prismicUtils';
 import { trackPageView } from 'Utils/analytics';
+import { renderError } from 'Server/errors';
 import {
 	getCollectionCanonicalUrl,
 	getLangAlternateTags,
 	getPaginationParams,
 	isNoIndex,
 	getRedirectionCollectionToCategoryInfo,
-	getRedirectedExperienceId, removeCategoryDefaultParamsKeys, getSubCategoryCanonicalUrl
+	getRedirectedExperienceId, removeCategoryDefaultParamsKeys,
 } from 'Utils/collectionsUtils';
 import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
 import { redirectTo } from 'Utils/redirectUtils';
@@ -157,26 +158,23 @@ CollectionsPage.getInitialProps = async ({
 		const {targetPage, targetId, cityId } = redirectInfo;
 		switch (targetPage){
 			case 'Category':
-				redirectTo(
+				return redirectTo(
 					res,
 					`/${lang ? `${lang}/` : ''}-ca-${targetId}~${cityId}/`,
 					301,
 				);
-				break;
 			case 'SubCategory':
-				redirectTo(
+				return redirectTo(
 					res,
 					`/${lang ? `${lang}/` : ''}-sc-${targetId}~${cityId}/`,
 					301,
 				);
-				break;
 			case 'Collection':
-				redirectTo(
+				return redirectTo(
 					res,
 					`/${lang ? `${lang}/` : ''}-c-${targetId}/`,
 					301,
 				);
-				break;
 			default:
 				break;
 		}
@@ -201,6 +199,10 @@ CollectionsPage.getInitialProps = async ({
 	const collectionInfo = store.getState().toJS()['collectionsStore']['byId'][
 		id
 	];
+	if(collectionInfo && collectionInfo.apiError){
+		const {apiError : {statusCode}} = collectionInfo;
+		return renderError(res, statusCode);
+	}
 	const {
 		cityCode,
 		title,
@@ -211,7 +213,7 @@ CollectionsPage.getInitialProps = async ({
 	const redirectedTourId = getRedirectedExperienceId(collectionInfo);
 	if(redirectedTourId){
 		const tourUrlSlug = getProductCard(store.getState(), redirectedTourId)?.getIn(['urlSlugs', getApiString(lang) || 'EN' ]);
-		redirectTo(
+		return redirectTo(
 			res,
 			tourUrlSlug,
 			301,
@@ -219,7 +221,7 @@ CollectionsPage.getInitialProps = async ({
 	}
 	const correctUrlSlug = urlSlugsMutable[getApiString(lang)|| 'EN'];
 	if(correctUrlSlug !== currentUrlPath){
-		redirectTo(
+		return redirectTo(
 			res,
 			`${correctUrlSlug}`,
 			301,

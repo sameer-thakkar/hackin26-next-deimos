@@ -1754,46 +1754,6 @@ export const DE = {
 			'Mit der Headout-App erhalten Sie Tickets direkt auf Ihr Handy und exklusive App-Angebote. Entdecken lohnt sich!',
 	},
 	ALL_CATEGORIES: 'Alle Kategorien',
-	META_DATA: {
-		GENERIC: {
-			TITLE: '',
-			DESCRIPTION: `Entdecken Sie die besten Erlebnisse in {0}. Buchen Sie {1}. Mit Bestpreisgarantie.`,
-			CATEGORY_NAMES: `{0} und mehr`,
-		},
-		GENERIC_COLLECTIONS: {
-			TITLE: ``,
-			DESCRIPTION: `Erleben Sie die besten Attraktionen in {0} mit Headout. {1}`,
-		},
-		CITIES_FEED: {
-			TITLE: `Erlebnisse in {0}: Attraktionen, Touren, Aktivitäten {1} | Headout`,
-			DESCRIPTION: `Finden Sie die besten Erlebnisse in {0}. Buchen Sie Tickets für Touren und Attraktionen mit flexibler Stornierung, Cashback und 24-Stunden Support.`,
-		},
-		CATEGORY: {
-			TITLE: '',
-			DESCRIPTION: `Buchen Sie {0}-Tickets online und sparen Sie Zeit und Geld. Hier finden Sie Informationen, Zeiten, Bewertungen und Fotos für {0}.`,
-		},
-		COLLECTIONS: {
-			TITLE: 'Die besten Attraktionen in {0} {1} | Headout',
-			DESCRIPTION:
-				'Finden Sie Top-Attraktionen in {0} bei Headout. Unsere umfangreichen Sammlungen umfassen Tickets für Aktivitäten, Events, Touren und Erlebnisse.',
-		},
-		HOMEPAGE: {
-			TITLE: 'Headout: Erlebnisse, Attraktionen, Touren und Events',
-			DESCRIPTION:
-				'Entdecken Sie die weltweit besten Erlebnisse, Touren, Attraktionen und Events mit Headout. Günstige Preise, schnelle Buchungen und lukratives Cashback.',
-		},
-		GLOBAL_CITIES_PAGE: {
-			TITLE:
-				'Erlebnisse, Touren, Attraktionen in {0] Städten bei Headout',
-			DESCRIPTION:
-				'Buchen Sie Tickets für Attraktionen und Erlebnisse in Dubai, Rom, Paris, New York, Sydney, Singapur, Bangkok & {0} weiteren Städten auf der ganzen Welt bei Headout.',
-		},
-		ALL_EXPERIENCES_PAGE: {
-			TITLE: 'Die besten Erlebnisse in {0} ({1}) 10 % Rabatt | Headout',
-			DESCRIPTION:
-				'Sehenswürdigkeiten, Museen, Touren, Schifffahrten, Erlebnisparks uvm! Die besten Erlebnisse in {0} bei Headout mit 10 % Rabatt, kostenloser Stornierung & 24-Std. Support.',
-		},
-	},
 	VIEW_ALL: 'Alle anzeigen',
 	COLLECTIONS_PAGE: {
 		TOP_EXPERIENCES: 'Top-Erlebnisse',

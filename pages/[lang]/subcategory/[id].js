@@ -19,7 +19,6 @@ import {
 	isAmpUrl
 } from 'Utils/urlUtils';
 import {
-	getCategoryCanonicalUrl,
 	getLangAlternateTags,
 	getSubCategoryCanonicalUrl,
 	isNoIndex, removeCategoryDefaultParamsKeys
@@ -125,6 +124,9 @@ SubCategoryPage.getInitialProps = async ({
 		),
 	]);
 	const subCategoryInfo = getSubCategoriesInfoById(store.getState(), id, cityCode);
+	if(!subCategoryInfo){
+		return renderError(res, 404);
+	}
 	const {
 		metaTitle,
 		metaDescription,
@@ -133,7 +135,7 @@ SubCategoryPage.getInitialProps = async ({
 	} = subCategoryInfo;
 	const correctUrlSlug = urlSlugs.get(getApiString(lang) || 'EN');
 	if(correctUrlSlug !== currentUrlPath){
-		redirectTo(
+		return redirectTo(
 			res,
 			`${correctUrlSlug}`,
 			301,

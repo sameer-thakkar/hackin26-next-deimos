@@ -35,7 +35,6 @@ import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { changePage } from 'Actions/page';
 import { changeCity } from 'Actions/city';
 
-
 /* Constants */
 import {
 	FILTER_VIEW_PAGE_TYPE,
@@ -125,10 +124,13 @@ CategoryPage.getInitialProps = async ({
 		),
 	]);
 	const categoryInfo = getCategoriesInfoById(store.getState(), id, cityCode);
+	if(!categoryInfo){
+		return renderError(res, 404);
+	}
 	const { metaTitle, metaDescription, urlSlugs } = categoryInfo;
 	const correctUrlSlug = urlSlugs.get(getApiString(lang) || 'EN');
 	if(correctUrlSlug !== currentUrlPath){
-		redirectTo(
+		return redirectTo(
 			res,
 			`${correctUrlSlug}`,
 			301,

@@ -83,9 +83,9 @@ CityCollectionsPageElements.getInitialProps = async ({
 	return {
 		cityCode: currentCityCode,
 		helmetFunctions: {
-			title: getTitle({ store }),
-			canonicalUrl: getCanonicalUrl({ params: query, store }),
-			metaDescription: getMetaDescription({ store }),
+			title: getTitle({ store, lang}),
+			canonicalUrl: getCanonicalUrl({ lang, store }),
+			metaDescription: getMetaDescription({ store, lang }),
 			metaTags: getMetaTags({ params: query }),
 			isNoIndex: isNoIndex({ isCityDiscoverable }),
 			currentUrl,

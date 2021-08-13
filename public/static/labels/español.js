@@ -1838,46 +1838,6 @@ export const ES = {
 			'Descarga la App de Headout para reservar tus entradas directamente en tu móvil y aprovechar las ofertas exclusivas. Todas las ventajas en un mismo lugar.',
 	},
 	ALL_CATEGORIES: 'Todas las categorías',
-	META_DATA: {
-		GENERIC: {
-			TITLE: '',
-			DESCRIPTION: `Descubre las mejores experiencias en {0}. Reserva entradas y tours para {1}. El mejor precio garantizado.`,
-			CATEGORY_NAMES: `{0} y más`,
-		},
-		GENERIC_COLLECTIONS: {
-			TITLE: ``,
-			DESCRIPTION: `Explora las mejores cosas que hacer en {0} con Headout. {1}`,
-		},
-		CITIES_FEED: {
-			TITLE: `Qué hacer en {0}: Atracciones, tours y entradas {1} | Headout`,
-			DESCRIPTION: `Descubre las mejores cosas que hacer en {0}. Reserva tus entradas tours, eventos y mucho más. Disfruta de cancelación flexible, Cashbask adicional y asistencia 24/7.`,
-		},
-		CATEGORY: {
-			TITLE: '',
-			DESCRIPTION: `Reserva en línea tus entradas y tours en {0} y ahorra tiempo y dinero. Encuentra toda la información de {0}, horarios, reseñas y fotos aquí.`,
-		},
-		COLLECTIONS: {
-			TITLE: 'Las mejores atracciones en {0} [{1}] | Headout',
-			DESCRIPTION:
-				'¿Estás buscando entradas a las mejores atracciones en {0}? Checa nuestra selección y reserva tus entradas para actividades, eventos, tours y atracciones con Headout.',
-		},
-		HOMEPAGE: {
-			TITLE: 'Headout: atracciones, tours, eventos y experiencias',
-			DESCRIPTION:
-				'Hemos seleccionado las mejores experiencias para ti: excursiones, atracciones, viajes y eventos en Headout. ¡El mejor precio, reserva rápida y cashback!',
-		},
-		GLOBAL_CITIES_PAGE: {
-			TITLE:
-				'Tours, atracciones y entradas en {0} ciudades sólo en Headout',
-			DESCRIPTION:
-				'Reserva las mejores atracciones y experiencias en Dubai, Singapur, Roma, Nueva York, Sydney, París, Bangkok y {0} ciudades más en todo el mundo, sólo en Headout.',
-		},
-		ALL_EXPERIENCES_PAGE: {
-			TITLE: 'Las mejores experiencias en {0} [{1}] Ahorra 10% | Headout',
-			DESCRIPTION:
-				'Museos, tours, cruceros, parques temáticos y mucho más. Reserva las mejores experiencias en {0} con Headout. Ahorra 10%, cancelación gratis y asistencia 24/7.',
-		},
-	},
 	VIEW_ALL: 'Ver todo',
 	COLLECTIONS_PAGE: {
 		TOP_EXPERIENCES: 'Las mejores experiencias',

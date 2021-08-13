@@ -15,12 +15,16 @@ import {
 import { getDiscoverableCityCodes, getHost } from 'Utils/stateUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { redirectTo } from 'Utils/redirectUtils';
+import { getLocalizedMetaTags } from 'Utils/localizationUtils';
 
 /* Context */
 import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
 import { changePage } from 'Actions/page';
+
+/* Constants */
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
 
 const CitiesPage = props => (
 	<AlgoliaSearchContext.Consumer>
@@ -60,30 +64,20 @@ CitiesPage.getInitialProps = async ({
 	await store.dispatch(changePage(PAGE_TYPE.CITIES));
 
 	if (redirectUrl) {
-		redirectTo(res, redirectUrl);
+		return redirectTo(res, redirectUrl);
 	}
 
 	const discoverableCityCodes = getDiscoverableCityCodes(state);
 	const numberOfLiveCities =
 		discoverableCityCodes && discoverableCityCodes.size;
-	const getTitle = () =>
-		strings.formatString(
-			strings.META_DATA.GLOBAL_CITIES_PAGE.TITLE,
-			numberOfLiveCities,
-		);
-	const getMetaDescription = () =>
-		strings.formatString(
-			strings.META_DATA.GLOBAL_CITIES_PAGE.DESCRIPTION,
-			numberOfLiveCities - 7,
-		);
 
 	return {
 		location,
 		lang,
 		params: query,
 		helmetFunctions: {
-			title: getTitle(),
-			metaDescription: getMetaDescription(),
+			title: getLocalizedMetaTags(lang, 'GLOBAL_CITIES_PAGE.TITLE')(numberOfLiveCities),
+			metaDescription: getLocalizedMetaTags(lang, 'GLOBAL_CITIES_PAGE.DESCRIPTION')(numberOfLiveCities - 7),
 			canonicalUrl: getCanonicalUrl(),
 			currentUrl,
 		},

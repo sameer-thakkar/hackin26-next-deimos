@@ -20,7 +20,7 @@ import {
 	getLocationObjectFromRouter,
 	getWebPathString,
 } from 'Utils/urlUtils';
-import { getCanonicalUrl, getMetaTags } from 'Utils/homePage';
+import { getCanonicalUrl, getMetaTags, getTitle, getMetaDescription } from 'Utils/homePage';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import {
 	getCurrentCityCode,
@@ -77,11 +77,11 @@ HomePage.getInitialProps = async ({
 
 	/* PrePush Server Functions */
 	if (redirectUrl) {
-		redirectTo(res, redirectUrl);
+		return redirectTo(res, redirectUrl);
 	}
 	const userLandingUrl = getUserLandingUrl(state);
 	if (userLandingUrl) {
-		redirectTo(res, userLandingUrl);
+		return redirectTo(res, userLandingUrl);
 	}
 	const cityCode = getCurrentCityCode(state);
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
@@ -130,9 +130,9 @@ HomePage.getInitialProps = async ({
 	}
 	return {
 		helmetFunctions: {
-			title: strings.META_DATA.HOMEPAGE.TITLE,
+			title: getTitle({lang}),
 			canonicalUrl: getCanonicalUrl({ params: query }),
-			metaDescription: strings.META_DATA.HOMEPAGE.DESCRIPTION,
+			metaDescription: getMetaDescription({lang}),
 			metaTags: getMetaTags(),
 			currentUrl,
 		},
