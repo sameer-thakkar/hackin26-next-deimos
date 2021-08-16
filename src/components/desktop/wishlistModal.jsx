@@ -3,9 +3,6 @@ import PropTypes from 'prop-types';
 import { List, Map } from 'immutable';
 import { connect } from 'react-redux';
 import Modal from '../common/modal';
-import TextInputBox from '../common/textInputBox';
-import Button from '../common/button';
-import EmbedSvg from '../common/embedSVG';
 import {
 	addProductsToWishlist,
 	createAndAddToWishlist,
@@ -20,7 +17,7 @@ import { strings } from 'Constants/strings';
 import LoginWrapper from '../common/loginWrapper';
 import { CloseSvg } from 'Assets/svg/productCard';
 
-class WishlistModalElements extends React.PureComponent {
+class WishlistModalElements extends React.Component {
 	state = {
 		titleInputText: '',
 	};
@@ -28,24 +25,6 @@ class WishlistModalElements extends React.PureComponent {
 	componentDidUpdate() {
 		this.onHandlePendingProduct();
 	}
-
-	componentDidCatch(_error) {
-		// Display fallback UI
-		this.setState({
-			hasError: true,
-		});
-	}
-
-	onHandleSubmit = e => {
-		e.preventDefault();
-		const { userId, productCard, onCreateAndAddToWishlist } = this.props;
-		const { titleInputText } = this.state;
-		const { id: productId } = productCard;
-		if (titleInputText.length) {
-			onCreateAndAddToWishlist(userId, titleInputText, productId);
-			this.setState({ titleInputText: '' });
-		}
-	};
 
 	onHandleWishlist = (wishlistId, wishlist) => {
 		const {
@@ -73,9 +52,11 @@ class WishlistModalElements extends React.PureComponent {
 			onClose,
 			wishlistStore,
 		} = this.props;
+
 		if (!pendingProductId || !userId) {
 			return;
 		}
+
 		const { isAdding, isRemoving } = wishlistStore.get('status');
 		if (wishlistIds.size === 1 && !isAdding && !isRemoving) {
 			const wishlistId = wishlistIds.get(0);
@@ -102,14 +83,14 @@ class WishlistModalElements extends React.PureComponent {
 			open,
 			userId,
 			productCard,
-			wishlistIds,
-			wishlists,
 			onClose,
 			onAddPendingWishlistProduct,
 		} = this.props;
-		if (!productCard) {
+
+		if (!productCard || userId) {
 			return null;
 		}
+
 		const { id: productId, imageUrl } = productCard;
 		let srcImageUrl = imageUrl;
 		// it could be from the product map where the model is different
@@ -121,6 +102,7 @@ class WishlistModalElements extends React.PureComponent {
 			width: 290,
 			height: 440,
 		});
+
 		return (
 			<Modal
 				open={open}
@@ -142,79 +124,14 @@ class WishlistModalElements extends React.PureComponent {
 					<p className='block core-text wishlist-text'>
 						{this.getDescriptionCopy()}
 					</p>
-					{userId ? (
-						<div className='wishlist-action-container'>
-							<TextInputBox
-								placeholder={strings.WISHLIST_CREATE_NEW}
-								name='title'
-								value={this.state.titleInputText}
-								maxLength={100}
-								onChange={value => {
-									this.setState({
-										titleInputText: value,
-									});
-								}}
-								onKeyPress={e => {
-									const keyCode = e.keyCode
-										? e.keyCode
-										: e.which;
-									if (keyCode === 13) {
-										this.onHandleSubmit(e);
-									}
+					<div className='title-container'>
+						<div className='login-button-container'>
+							<LoginWrapper
+								onClick={() => {
+									onAddPendingWishlistProduct(productId);
 								}}
 							/>
-							<Button
-								styleClassName='cta-button'
-								onClick={this.onHandleSubmit}
-							>
-								{strings.WISHLIST_CREATE_BUTTON}
-							</Button>
 						</div>
-					) : null}
-					<div className='title-container'>
-						{userId ? (
-							wishlistIds.map((wishlistId, i) => {
-								const wishlist = wishlists.get(wishlistId);
-								const { title, tourGroupIds } = wishlist;
-								const isWishlisted =
-									tourGroupIds.indexOf(
-										productId.toString(),
-									) !== -1;
-								return (
-									<div
-										key={i}
-										className='title-item'
-										onClick={() => {
-											this.onHandleWishlist(
-												wishlistId,
-												wishlist,
-											);
-										}}
-									>
-										<p className='block core-text title-text'>
-											{title}
-										</p>
-										<EmbedSvg
-											className='heart-svg'
-											path={this.heartSvg}
-											symbolID={
-												isWishlisted === true
-													? 'filled'
-													: 'grey-stroke'
-											}
-										/>
-									</div>
-								);
-							})
-						) : (
-							<div className='login-button-container'>
-								<LoginWrapper
-									onClick={() => {
-										onAddPendingWishlistProduct(productId);
-									}}
-								/>
-							</div>
-						)}
 					</div>
 				</div>
 				<CloseSvg
@@ -275,6 +192,7 @@ const mapStateToProps = state => {
 		);
 		isAnyWishlisted = productIds.indexOf(targetProductId.toString()) !== -1;
 	}
+
 	return {
 		open,
 		userId,
@@ -338,4 +256,5 @@ const WishlistModal = connect(
 	mapStateToProps,
 	mapDispatchToProps,
 )(WishlistModalElements);
+
 export default WishlistModal;

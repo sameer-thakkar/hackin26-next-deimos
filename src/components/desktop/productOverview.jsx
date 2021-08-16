@@ -3,8 +3,6 @@ import PropTypes from 'prop-types';
 import BreadCrumb from '../common/breadCrumb';
 import ProductRating from './productRating';
 import ProductPageDescriptors from './productPageDescriptors';
-import WishlistModal from './wishlistModal';
-import WishlistHeart from './wishlistHeart';
 import { getApiString } from 'Utils/urlUtils';
 import { getSuffixNameFromTag } from 'Utils/productUtils';
 
@@ -16,7 +14,6 @@ const ProductOverview = ({
 	citiesMap,
 }) => {
 	const {
-		id,
 		collectionsFromRoot,
 		name,
 		reviewsDetails,
@@ -44,7 +41,6 @@ const ProductOverview = ({
 			<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
 			<div className='product-name-wrapper'>
 				<h1 className='product-name'>{`${name}${suffixProductName}`}</h1>
-				<WishlistHeart productId={id} strokeSymbolId='grey-stroke' />
 			</div>
 			{ratingsCount > 0 ? (
 				<ProductRating
@@ -54,7 +50,6 @@ const ProductOverview = ({
 				/>
 			) : null}
 			<ProductPageDescriptors product={product} cookies={cookies} />
-			<WishlistModal />
 		</div>
 	);
 };
