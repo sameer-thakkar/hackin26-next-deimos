@@ -15,6 +15,10 @@ jobs:
         exclude:
           - hasTag: false
             env: "production"
+          - hasTag: true
+            env: "test"
+          - hasTag: true
+            env: "stage"
     steps:
       - uses: actions/checkout@v2
         with:
@@ -44,6 +48,7 @@ jobs:
         with:
           path: |
             ./.next
+            ./public
             ./node_modules
           key: ${{ runner.os }}-buildnext-${{ matrix.env }}-${{ github.sha }}
       - name: Prepare version label
@@ -67,6 +72,10 @@ jobs:
         exclude:
           - hasTag: false
             env: "production"
+          - hasTag: true
+            env: "test"
+          - hasTag: true
+            env: "stage"
     env:
       AWS_EB_S3_BUCKET: ${{ secrets.AWS_EB_S3_BUCKET }}
       APP_ENV: ${{ matrix.env }}
@@ -77,6 +86,7 @@ jobs:
         with:
           path: |
             ./.next
+            ./public
             ./node_modules
           key: ${{ runner.os }}-buildnext-${{ matrix.env }}-${{ github.sha }}
       - name: Set up Docker Buildx
