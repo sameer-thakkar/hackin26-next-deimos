@@ -1,25 +1,23 @@
 name: Release
 on:
-    push:
-        branches:
-            - master
+  push:
+    branches:
+      - master
 jobs:
-    release:
-        name: Release
-        runs-on: ubuntu-18.04
-        steps:
-            - name: Checkout
-              uses: actions/checkout@v1
-            - name: Setup Node.js
-              uses: actions/setup-node@v1
-              with:
-                  node-version: 12
-            - name: Install yarn
-              run: npm install -g yarn
-            - name: Install dependencies
-              run: yarn add -D semantic-release @regalstreak/conventional-release-notes semantic-release-slack-bot --frozen-lockfile
-            - name: Release
-              env:
-                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-                  SLACK_RELEASE_NOTIF_PT_WEB: ${{ secrets.SLACK_RELEASE_NOTIF_PT_WEB }}
-              run: yarn semantic-release
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v1
+        with:
+          persist-credentials: false
+      - name: Install dependencies
+        run: |
+          git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf ssh://git@github.com/
+          yarn add -D semantic-release @regalstreak/conventional-release-notes semantic-release-slack-bot --frozen-lockfile
+      - name: Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SLACK_RELEASE_NOTIF_PT_WEB: ${{ secrets.SLACK_RELEASE_NOTIF_PT_WEB }}
+        run: yarn semantic-release
