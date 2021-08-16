@@ -113,9 +113,9 @@ export const EN = {
 	PPHP_PITCH_3: 'Discover and connect with 10,000+ experiences',
 	PPHP_PITCH_4: 'Browse verified reviews and professional photographs',
 
-	// productRating.jsx, PPPR,
+	// productRating.jsx, PPPR
 	PPPR_SEE_TOP: 'See top reviews',
-	PPPR_RATINGS: { singular: 'Rating', plural: 'Ratings' },
+	RATINGS: { singular: 'Rating', plural: 'Ratings' },
 
 	// productPageDescriptors.jsx, PPD
 	PPD_SHOW_TICKETS: 'Show Tickets on Your Phone',
@@ -149,7 +149,6 @@ export const EN = {
 	// reviewSection.jsx, image - https://imgur.com/bQPs06G.jpg
 	PPRS_RATINGS_AND_REVIEWS: 'Ratings & Reviews',
 	PPRS_REVIEWS_WITH_COUNT: 'Ratings & Reviews ({0})',
-	PPPR_REVIEWS: 'Ratings',
 	PPPR_SHOW_MORE_CTA: 'Show more reviews',
 	PPPR_OUT_OF_5: 'out of 5',
 	RATING_LEVEL: {

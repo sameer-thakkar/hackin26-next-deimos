@@ -113,7 +113,7 @@ export const PT = {
 
 	// productRating.jsx, PPPR,
 	PPPR_SEE_TOP: 'Ver melhores comentários',
-	PPPR_RATINGS: { singular: 'Avaliação', plural: 'Avaliações' },
+	RATINGS: { singular: 'Avaliação', plural: 'Avaliações' },
 
 	// productPageDescriptors.jsx, PPD
 	PPD_SHOW_TICKETS: 'Acesse os ingressos no celular',
@@ -147,7 +147,6 @@ export const PT = {
 	// reviewSection.jsx, image - https://imgur.com/bQPs06G.jpg
 	PPRS_RATINGS_AND_REVIEWS: 'Avaliações e comentários',
 	PPRS_REVIEWS_WITH_COUNT: 'Avaliações e comentários ({0})',
-	PPPR_REVIEWS: 'Avaliações',
 	PPPR_SHOW_MORE_CTA: 'Ver mais comentários',
 	PPPR_OUT_OF_5: 'de 5',
 	RATING_LEVEL: {
@@ -1784,7 +1783,6 @@ export const PT = {
 			'Baixe o aplicativo da Headout e reserve ingressos em seu celular com ofertas especiais para o app. Somente vantagens para você!',
 	},
 	ALL_CATEGORIES: 'Todas as categorias ',
-
 
 	VIEW_ALL: 'Ver tudo',
 	COLLECTIONS_PAGE: {

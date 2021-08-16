@@ -119,7 +119,7 @@ export const ES = {
 
 	// productRating.jsx, PPPR,
 	PPPR_SEE_TOP: 'Ver las mejores reseñas',
-	PPPR_RATINGS: { singular: 'Puntuación', plural: 'Puntuaciones' },
+	RATINGS: { singular: 'Puntuación', plural: 'Puntuaciones' },
 
 	// productPageDescriptors.jsx, PPD
 	PPD_SHOW_TICKETS: 'Muestra las entradas en tu dispositivo móvil',
@@ -153,7 +153,6 @@ export const ES = {
 	// reviewSection.jsx, image - https://imgur.com/bQPs06G.jpg
 	PPRS_RATINGS_AND_REVIEWS: 'Puntuación y Reseñas',
 	PPRS_REVIEWS_WITH_COUNT: 'Puntuación y Reseñas ({0})',
-	PPPR_REVIEWS: 'Puntuación',
 	PPPR_SHOW_MORE_CTA: 'Mostrar más Reseñas',
 	PPPR_OUT_OF_5: 'De 5',
 	RATING_LEVEL: {

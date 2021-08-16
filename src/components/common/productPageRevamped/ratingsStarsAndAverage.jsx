@@ -1,3 +1,4 @@
+import React from 'react';
 import { strings } from 'Constants/strings';
 import styled from 'styled-components';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -49,7 +50,10 @@ const RatingsStarsAndAverage = ({ averageRating, ratingsCount }) => (
 			<StarIcon />
 		</RatingsAverage>
 		<LSpan className='ratings-count'>
-			{ratingsCount} {ratingsCount > 1 ? strings.PPPR_REVIEWS : 'Review'}
+			{ratingsCount}{' '}
+			{ratingsCount > 1
+				? strings.RATINGS.plural
+				: strings.RATINGS.singular}
 		</LSpan>
 	</Wrapper>
 );

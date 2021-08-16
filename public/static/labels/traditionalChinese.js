@@ -97,7 +97,7 @@ export const ZH_HANT = {
 
 	// productRating.jsx, PPPR,
 	PPPR_SEE_TOP: '查看最佳評論',
-	PPPR_RATINGS: { singular: '評分', plural: '評分' },
+	RATINGS: { singular: '評分', plural: '評分' },
 
 	// productPageDescriptors.jsx, PPD
 	PPD_SHOW_TICKETS: '在時間上查看票券',
@@ -126,7 +126,6 @@ export const ZH_HANT = {
 	// reviewSection.jsx, image - https://imgur.com/bQPs06G.jpg
 	PPRS_RATINGS_AND_REVIEWS: '評分與評價',
 	PPRS_REVIEWS_WITH_COUNT: '評分與評價 ({0})',
-	PPPR_REVIEWS: '評分',
 	PPPR_SHOW_MORE_CTA: '查看更多評價',
 	PPPR_OUT_OF_5: '在1到5之間選擇',
 	RATING_LEVEL: {

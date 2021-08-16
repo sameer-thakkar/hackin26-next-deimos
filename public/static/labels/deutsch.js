@@ -115,7 +115,7 @@ export const DE = {
 
 	// productRating.jsx, PPPR,
 	PPPR_SEE_TOP: 'Top Bewertungen anzeigen',
-	PPPR_RATINGS: { singular: 'Bewertung', plural: 'Bewertungen' },
+	RATINGS: { singular: 'Bewertung', plural: 'Bewertungen' },
 
 	// productPageDescriptors.jsx, PPD
 	PPD_SHOW_TICKETS: 'Digitale Tickets bequem auf dem Handy abrufen',
@@ -149,7 +149,6 @@ export const DE = {
 	// reviewSection.jsx, image - https://imgur.com/bQPs06G.jpg
 	PPRS_RATINGS_AND_REVIEWS: 'Bewertungen und Berichte',
 	PPRS_REVIEWS_WITH_COUNT: 'Bewertungen und Berichte ({0})',
-	PPPR_REVIEWS: 'Bewertungen',
 	PPPR_SHOW_MORE_CTA: 'Mehr Berichte anzeigen',
 	PPPR_OUT_OF_5: 'von 5',
 	RATING_LEVEL: {

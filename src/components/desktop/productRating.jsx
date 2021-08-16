@@ -2,7 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Rating from '../common/rating';
 import { smoothScroll } from 'Utils/scrollUtils';
-import Conditional from '../common/conditional';
 /* Comps */
 import LSpan from '../common/localizedTags/localizedSpan';
 /* Constants */
@@ -16,7 +15,7 @@ class ProductRating extends React.PureComponent {
 		}
 	};
 	render() {
-		const { avgRating, numRatings, reviewsCount } = this.props;
+		const { avgRating, numRatings } = this.props;
 		return (
 			<div
 				className='product-rating-wrapper'
@@ -26,14 +25,14 @@ class ProductRating extends React.PureComponent {
 					<span>{avgRating.toFixed(1)}</span>
 				</div>
 				<Rating value={avgRating} />
-				<Conditional if={reviewsCount > 0}>
-					<div className='product-review-link'>
-						<LSpan>
-							{numRatings}{' '}
-							{numRatings > 1 ? strings.PPPR_REVIEWS : 'Review'}
-						</LSpan>
-					</div>
-				</Conditional>
+				<div className='product-review-link'>
+					<LSpan>
+						{numRatings}{' '}
+						{numRatings > 1
+							? strings.RATINGS.plural
+							: strings.RATINGS.singular}
+					</LSpan>
+				</div>
 			</div>
 		);
 	}

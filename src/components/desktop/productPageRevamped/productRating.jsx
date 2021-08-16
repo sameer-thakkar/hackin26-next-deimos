@@ -2,7 +2,6 @@ import React from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import { smoothScroll } from 'Utils/scrollUtils';
-import Conditional from 'Components/common/conditional';
 /* Comps */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 /* Constants */
@@ -16,7 +15,7 @@ const RatingWrapper = styled.div`
 	align-items: center;
 	width: fit-content;
 	margin: 1em 0 2em 0;
-	cursor: pointer;
+	cursor: ${props => (props.hasReviewsSection ? 'pointer' : 'default')};
 `;
 
 const RatingValue = styled.div`
@@ -30,36 +29,46 @@ const RatingValue = styled.div`
 const ReviewLink = styled.div`
 	margin-left: 1rem;
 	font-size: 1.7rem;
-
 	color: ${colors.GREY['66']};
+
 	.rating-link {
 		font-size: 1.7rem;
-		text-decoration: underline;
+
+		&.active-link {
+			text-decoration: underline;
+		}
 	}
 `;
 
 const ProductRating = ({ avgRating, numRatings, reviewsCount }) => {
 	const onRatingClick = () => {
-		const domElement = document.querySelector('#reviews-section');
-		if (domElement) {
-			smoothScroll(domElement, 200, () => {}, null, false, 120);
+		const reviewSectionNode = document?.querySelector('#reviews-section');
+		if (reviewSectionNode) {
+			smoothScroll(reviewSectionNode, 200, () => {}, null, false, 120);
 		}
 	};
 
 	return (
-		<RatingWrapper onClick={onRatingClick}>
+		<RatingWrapper
+			onClick={onRatingClick}
+			hasReviewsSection={reviewsCount > 0}
+		>
 			<StarIcon />
 			<RatingValue>{avgRating.toFixed(1)}</RatingValue>
-			<Conditional if={reviewsCount > 0}>
-				<ReviewLink>
-					(
-					<LSpan className='rating-link'>
-						{numRatings}{' '}
-						{numRatings > 1 ? strings.PPPR_REVIEWS : 'Review'}
-					</LSpan>
-					)
-				</ReviewLink>
-			</Conditional>
+			<ReviewLink>
+				(
+				<LSpan
+					className={`rating-link ${
+						reviewsCount > 0 ? 'active-link' : ''
+					}`}
+				>
+					{numRatings}{' '}
+					{numRatings > 1
+						? strings.RATINGS.plural
+						: strings.RATINGS.singular}
+				</LSpan>
+				)
+			</ReviewLink>
 		</RatingWrapper>
 	);
 };

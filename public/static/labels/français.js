@@ -119,7 +119,7 @@ export const FR = {
 
 	// productRating.jsx, PPPR,
 	PPPR_SEE_TOP: 'Voir les meilleurs commentaires',
-	PPPR_RATINGS: { singular: 'Note', plural: 'Notes' },
+	RATINGS: { singular: 'Note', plural: 'Notes' },
 
 	// productPageDescriptors.jsx, PPD
 	PPD_SHOW_TICKETS: 'Affichez vos billets sur votre téléphone',
@@ -153,7 +153,6 @@ export const FR = {
 	// reviewSection.jsx, image - https://imgur.com/bQPs06G.jpg
 	PPRS_RATINGS_AND_REVIEWS: 'Notes et avis',
 	PPRS_REVIEWS_WITH_COUNT: 'Notes et avis ({0})',
-	PPPR_REVIEWS: 'Avis',
 	PPPR_SHOW_MORE_CTA: "Voir plus d'avis",
 	PPPR_OUT_OF_5: 'sur 5',
 	RATING_LEVEL: {

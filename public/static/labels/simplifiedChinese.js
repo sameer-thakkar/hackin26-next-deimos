@@ -104,7 +104,7 @@ export const ZH_HANS = {
 
 	// productRating.jsx, PPPR,
 	PPPR_SEE_TOP: '查看最佳评论',
-	PPPR_RATINGS: { singular: '评分', plural: '评分' },
+	RATINGS: { singular: '评分', plural: '评分' },
 
 	// productPageDescriptors.jsx, PPD
 	PPD_SHOW_TICKETS: '在手机上查看票券',
@@ -133,7 +133,6 @@ export const ZH_HANS = {
 	// reviewSection.jsx, image - https://imgur.com/bQPs06G.jpg
 	PPRS_RATINGS_AND_REVIEWS: '评分与评价',
 	PPRS_REVIEWS_WITH_COUNT: '评分与评价 ({0})',
-	PPPR_REVIEWS: '评分',
 	PPPR_SHOW_MORE_CTA: '查看更多评价',
 	PPPR_OUT_OF_5: '在1到5之间选择',
 	RATING_LEVEL: {

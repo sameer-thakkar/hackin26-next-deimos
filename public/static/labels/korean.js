@@ -102,7 +102,7 @@ export const KO = {
 
 	// productRating.jsx, PPPR,
 	PPPR_SEE_TOP: '인기 후기 보기',
-	PPPR_RATINGS: { singular: '평점', plural: '평점' },
+	RATINGS: { singular: '평점', plural: '평점' },
 
 	// productPageDescriptors.jsx, PPD
 	PPD_SHOW_TICKETS: '휴대폰으로 티켓을 제시하세요',
@@ -131,7 +131,6 @@ export const KO = {
 	// reviewSection.jsx, image - https://imgur.com/bQPs06G.jpg
 	PPRS_RATINGS_AND_REVIEWS: '평점 & 후기',
 	PPRS_REVIEWS_WITH_COUNT: '평점 & 후기 ({0})',
-	PPPR_REVIEWS: '평점',
 	PPPR_SHOW_MORE_CTA: '더 많은 후기 보기',
 	PPPR_OUT_OF_5: '5점 만점',
 	RATING_LEVEL: {

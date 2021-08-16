@@ -108,7 +108,7 @@ export const JA = {
 
 	// productRating.jsx, PPPR,
 	PPPR_SEE_TOP: 'トップ体験談を読む',
-	PPPR_RATINGS: { singular: '採点', plural: '採点' },
+	RATINGS: { singular: '採点', plural: '採点' },
 
 	// productPageDescriptors.jsx, PPD
 	PPD_SHOW_TICKETS: '携帯にチケットを表示する',
@@ -137,7 +137,6 @@ export const JA = {
 	// reviewSection.jsx, image - https://imgur.com/bQPs06G.jpg
 	PPRS_RATINGS_AND_REVIEWS: '採点とレビュー',
 	PPRS_REVIEWS_WITH_COUNT: '採点とレビュー ({0})',
-	PPPR_REVIEWS: '採点',
 	PPPR_SHOW_MORE_CTA: '他のレビュー',
 	PPPR_OUT_OF_5: '1から5の間で選びます',
 	RATING_LEVEL: {

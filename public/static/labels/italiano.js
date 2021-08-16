@@ -118,7 +118,7 @@ export const IT = {
 
 	// productRating.jsx, PPPR,
 	PPPR_SEE_TOP: 'Leggi le recensioni più utili',
-	PPPR_RATINGS: { singular: 'Valutazione', plural: 'Valutazioni' },
+	RATINGS: { singular: 'Valutazione', plural: 'Valutazioni' },
 
 	// productPageDescriptors.jsx, PPD
 	PPD_SHOW_TICKETS: 'Biglietti elettronici per dispositivo mobile',
@@ -152,7 +152,6 @@ export const IT = {
 	// reviewSection.jsx, image - https://imgur.com/bQPs06G.jpg
 	PPRS_RATINGS_AND_REVIEWS: 'Valutazioni e Recensioni',
 	PPRS_REVIEWS_WITH_COUNT: 'Valutazioni e Recensioni ({0})',
-	PPPR_REVIEWS: 'Recensioni',
 	PPPR_SHOW_MORE_CTA: 'Mostra altre recensioni',
 	PPPR_OUT_OF_5: 'su 5',
 	RATING_LEVEL: {
@@ -1703,7 +1702,6 @@ export const IT = {
 			"Scarica l'app di Headout per ricevere i biglietti direttamente sul tuo telefono e approfitta di offerte accessibili solo tramite la nostra applicazione. Vantaggi e privilegi per tutti.",
 	},
 	ALL_CATEGORIES: 'Tutte le categorie',
-
 
 	VIEW_ALL: 'Visualizza tutto',
 	COLLECTIONS_PAGE: {

@@ -116,7 +116,7 @@ export const NL = {
 
 	// productRating.jsx, PPPR,
 	PPPR_SEE_TOP: 'Bekijk topwaarderingen',
-	PPPR_RATINGS: { singular: 'Waardering', plural: 'Waarderingen' },
+	RATINGS: { singular: 'Waardering', plural: 'Waarderingen' },
 
 	// productPageDescriptors.jsx, PPD
 	PPD_SHOW_TICKETS: 'Toon kaartjes op je telefoon',
@@ -150,7 +150,6 @@ export const NL = {
 	// reviewSection.jsx, image - https://imgur.com/bQPs06G.jpg
 	PPRS_RATINGS_AND_REVIEWS: 'Waarderingen & Reviews',
 	PPRS_REVIEWS_WITH_COUNT: 'Waarderingen & Reviews ({0})',
-	PPPR_REVIEWS: 'Waarderingen',
 	PPPR_SHOW_MORE_CTA: 'Toon meer recensies',
 	PPPR_OUT_OF_5: 'van 5',
 	RATING_LEVEL: {
