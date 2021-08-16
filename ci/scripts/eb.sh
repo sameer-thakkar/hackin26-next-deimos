@@ -13,6 +13,11 @@ option_settings:
     'Application Healthcheck URL': 'HTTP:80/api/health-check'
 EOC
 
+MEMORY_RESERVATION=1536
+if [[ "$APP_ENV" = "production" ]]; then
+  MEMORY_RESERVATION=4096
+fi
+
 cat > Dockerrun.aws.json << EOL
 {
   "AWSEBDockerrunVersion": 2,
@@ -33,10 +38,10 @@ cat > Dockerrun.aws.json << EOL
       "name": "next-deimos",
       "image": "$ECR_DOCKER_REPO_HOST/headout/next-deimos:$DOCKER_IMAGE_TAG",
       "essential": true,
-      "memoryReservation": 4096,
+      "memoryReservation": $MEMORY_RESERVATION,
       "dockerLabels": {
         "git_hash": "$(git show -s --format=%h)",
-        "git_version": "${TRAVIS_TAG:-$TRAVIS_BRANCH}",
+        "git_version": "${GITHUB_REF#refs/*/}",
         "app_env": "$APP_ENV"
       },
       "portMappings": [
