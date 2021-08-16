@@ -65,10 +65,7 @@ export const ProductCard = styled.div`
 			: '28.3em'};
 	cursor: pointer;
 	outline: none;
-	&:hover {
-		transform: translateY(-0.3em);
-		transition: all 0.2s ease-in-out 0s;
-	}
+
 	a {
 		color: ${colors.GREY['44']};
 	}
@@ -77,6 +74,13 @@ export const ProductCard = styled.div`
 		margin: 0;
 		${({ verticalGapBetweenCard }) =>
 			verticalGapBetweenCard && `margin-bottom: 3.2em;`};
+	}
+
+	@media (min-width: 768px) {
+		&:hover {
+			transform: translateY(-0.3em);
+			transition: all 0.2s ease-in-out 0s;
+		}
 	}
 `;
 
@@ -87,6 +91,7 @@ const CardContainer = styled.div`
 		isComparisonTable ? `auto` : '18.3em auto'};
 	width: 100%;
 	align-content: start;
+
 	.wishlist-icon {
 		position: absolute;
 		cursor: pointer;
@@ -97,6 +102,7 @@ const CardContainer = styled.div`
 		fill: ${colors.GREY[74]};
 		fill-opacity: 0.3;
 	}
+
 	.wishlist-icon.filled {
 		fill: ${colors.PINK};
 		fill-opacity: unset;
@@ -106,6 +112,7 @@ const CardContainer = styled.div`
 		.wishlist-icon {
 			display: none;
 		}
+
 		grid-template-rows: ${({ fullWidthCards }) =>
 			fullWidthCards ? `auto` : '18.3em auto'};
 	}
@@ -114,6 +121,7 @@ const CardContainer = styled.div`
 const ProductImage = styled.div`
 	overflow: hidden;
 	border-radius: 0.4em;
+
 	img {
 		background: linear-gradient(
 			249.08deg,
@@ -154,10 +162,12 @@ const ProductContent = styled.div`
 const L2Booster = styled.div`
 	grid-area: tour-l2booster;
 	align-self: center;
+
 	span {
 		color: ${colors.GREY['88']};
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_XS)};
 	}
+
 	svg {
 		height: 1.6em;
 		width: 1.6em;
@@ -176,9 +186,11 @@ const ProductRatingContainer = styled.div`
 	justify-self: right;
 	display: flex;
 	align-items: center;
+
 	span.rating-count {
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
 	}
+
 	svg {
 		margin: 0.2em 0 0 0.4em;
 		height: 1em;
@@ -190,6 +202,7 @@ const ProductRatingContainer = styled.div`
 const Ratings = styled.div`
 	display: grid;
 	grid-template-columns: auto auto;
+
 	.product-rating {
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
@@ -228,10 +241,12 @@ const Descriptor = styled.div`
 	grid-template-columns: 1.6em auto;
 	grid-column-gap: 0.8em;
 	align-items: end;
+
 	span {
 		color: ${colors.GREY['66']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	}
+
 	svg {
 		height: 1.6em;
 		width: 1.6em;
@@ -278,8 +293,6 @@ class ProductCardComponentElements extends React.Component {
 				: PRODUCT_CARD_TYPE.STANDARD,
 		});
 	};
-
-	componentName = 'product-card';
 
 	render() {
 		const {
@@ -344,6 +357,7 @@ class ProductCardComponentElements extends React.Component {
 		const cashback = getProductCashback(productCard);
 		const hasDescriptors = !!listingPrice && hasInstantConfirmation;
 		const constructStructuralData = averageRating > 0 && reviewCount > 0;
+
 		return (
 			<ProductCard
 				className={`product-card-wrap ${className}`}

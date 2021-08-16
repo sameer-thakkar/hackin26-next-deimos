@@ -19,7 +19,7 @@ const BannerImage = styled.div`
 		background-position: 50%;
 		opacity: 0;
 		top: 0;
-		transition: 0.5s;
+		transition: transform 0.5s;
 
 		${props => props.isVisible && `opacity: 1;`}
 		${props =>

@@ -21,7 +21,7 @@ import fonts from 'Static/typography/fonts';
 
 export const StyledPriceBlock = styled.div`
 	display: grid;
-	grid-template-columns: auto auto;
+	grid-template-columns: max-content max-content;
 	justify-content: left;
 	grid-row-gap: 0.4em;
 	grid-column-gap: 0.8em;

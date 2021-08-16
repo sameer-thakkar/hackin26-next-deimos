@@ -32,7 +32,7 @@ const PaginatorWrapper = styled.ul`
 `;
 
 const Paginator = styled.li`
-	transition: 0.5s;
+	transition: transform 0.5s;
 	opacity: 0.5;
 	width: 0.75rem;
 	height: 0.75rem;
@@ -44,70 +44,39 @@ const Paginator = styled.li`
 	${props => props.isActive && `opacity: 1;`}
 `;
 
-class BannerCarousel extends React.PureComponent {
-	static propTypes = {
-		banners: PropTypes.array,
-		className: PropTypes.string,
-		onClick: PropTypes.func,
-		pageType: PropTypes.string,
-		amp: PropTypes.bool,
-		isOverlay: PropTypes.bool,
-	};
+const BannerCarouselSection = ({
+	onClick,
+	banners,
+	pageType,
+	isMobile,
+	className,
+	amp,
+	isOverlay,
+}) => {
+	const [curIndex, setIndex] = React.useState(0);
+	const bannerRef = React.useRef(null);
+	const xPosRef = React.useRef(null);
+	const yPosRef = React.useRef(null);
 
-	state = { curIndex: 0 };
-
-	componentDidMount() {
-		const { banners } = this.props;
-		if (banners.size > 1) {
-			this.swiper();
-		}
-	}
-
-	componentDidUpdate(prevProps) {
-		const { banners } = this.props;
-		if (banners.size !== prevProps.banners.size) {
-			this.swiper();
-		}
-	}
-
-	onClick = () => {
-		const { onClick } = this.props;
-		onClick();
-	};
-
-	getBannerComponents() {
-		const { banners, pageType, isMobile } = this.props;
-		const { curIndex } = this.state;
-		const style = { transform: `translateX(${-1 * curIndex * 100}%)` };
-		return banners.map((banner, i) => (
-			<BannerComp
-				key={i}
-				banner={banner}
-				swipeOnly={true}
-				style={style}
-				pageType={pageType}
-				isMobile={isMobile}
-			/>
-		));
-	}
-
-	swiper() {
-		const banner = this.bannerWrapper;
-		banner.addEventListener('touchstart', event => {
-			this.xPos = event.touches[0].clientX;
-			this.yPos = event.touches[0].clientY;
+	const swiper = React.useCallback(() => {
+		const bannerNode = bannerRef.current;
+		let xPos = xPosRef.current;
+		let yPos = yPosRef.current;
+		bannerNode?.addEventListener('touchstart', event => {
+			xPos = event.touches[0].clientX;
+			yPos = event.touches[0].clientY;
 		});
-		banner.addEventListener('touchmove', event => {
-			let xCount = this.state.curIndex;
-			if (!this.xPos || !this.yPos) {
+		bannerNode?.addEventListener('touchmove', event => {
+			let xCount = curIndex;
+			if (!xPos || !yPos) {
 				return;
 			}
 
-			const images = banner.querySelectorAll('.banner-image');
+			const images = bannerNode?.querySelectorAll('.banner-image');
 			const x = event.touches[0].clientX;
 			const y = event.touches[0].clientY;
-			const xDiff = this.xPos - x;
-			const yDiff = this.yPos - y;
+			const xDiff = xPos - x;
+			const yDiff = yPos - y;
 
 			if (
 				xDiff > 0 &&
@@ -125,15 +94,35 @@ class BannerCarousel extends React.PureComponent {
 				return;
 			}
 
-			this.setState({ curIndex: xCount });
+			setIndex(xCount);
 
-			this.xPos = null;
+			xPos = null;
 		});
-	}
+		xPosRef.current = xPos;
+		yPosRef.current = yPos;
+	}, [curIndex]);
 
-	createPagination(isOverlay) {
-		const { banners } = this.props;
-		const { curIndex } = this.state;
+	React.useEffect(() => {
+		if (banners.size > 1) {
+			swiper();
+		}
+	}, [banners.size, swiper]);
+
+	const getBannerComponents = () => {
+		const style = { transform: `translateX(${-1 * curIndex * 100}%)` };
+		return banners.map((banner, i) => (
+			<BannerComp
+				key={i}
+				banner={banner}
+				swipeOnly={true}
+				style={style}
+				pageType={pageType}
+				isMobile={isMobile}
+			/>
+		));
+	};
+
+	const createPagination = () => {
 		const size = banners.size;
 		if (size <= 1) {
 			return '';
@@ -150,10 +139,10 @@ class BannerCarousel extends React.PureComponent {
 				{paginator}
 			</PaginatorWrapper>
 		);
-	}
+	};
 
-	getBannersAmp() {
-		return this.props.banners.map((banner, i) => (
+	const getBannersAmp = () => {
+		return banners.map((banner, i) => (
 			<Image
 				key={i}
 				url={banner.get('imageUrl')}
@@ -163,37 +152,39 @@ class BannerCarousel extends React.PureComponent {
 				layout='fill'
 			/>
 		));
-	}
+	};
 
-	render() {
-		const { className, onClick, amp, isOverlay } = this.props;
-		return (
-			<BannerWrapper
-				className={className}
-				onClick={onClick}
-				ref={div => {
-					this.bannerWrapper = div;
-				}}
-			>
-				<Conditional if={amp}>
-					<amp-carousel
-						width='400'
-						height='250'
-						layout='responsive'
-						type='slides'
-						autoplay=''
-						delay='1500'
-					>
-						{this.getBannersAmp()}
-					</amp-carousel>
-				</Conditional>
-				<Conditional if={!amp}>
-					{this.getBannerComponents()}
-					{this.createPagination(isOverlay)}
-				</Conditional>
-			</BannerWrapper>
-		);
-	}
-}
+	return (
+		<BannerWrapper className={className} onClick={onClick} ref={bannerRef}>
+			<Conditional if={amp}>
+				<amp-carousel
+					width='400'
+					height='250'
+					layout='responsive'
+					type='slides'
+					autoplay=''
+					delay='1500'
+				>
+					{getBannersAmp()}
+				</amp-carousel>
+			</Conditional>
+			<Conditional if={!amp}>
+				{getBannerComponents()}
+				{createPagination()}
+			</Conditional>
+		</BannerWrapper>
+	);
+};
 
-export default withAmp(BannerCarousel);
+BannerCarouselSection.propTypes = {
+	banners: PropTypes.array,
+	className: PropTypes.string,
+	onClick: PropTypes.func,
+	pageType: PropTypes.string,
+	amp: PropTypes.bool,
+	isOverlay: PropTypes.bool,
+};
+
+const BannerCarousel = withAmp(BannerCarouselSection);
+
+export default BannerCarousel;
