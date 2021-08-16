@@ -311,11 +311,7 @@ const TourWrapper = ({
 	saveTourSortingOrder,
 	tourOrdering,
 	setNextAvailableDate,
-	host,
-	onDateChange,
-	onTimeChange,
-	cookies,
-	selectedVariantId,
+	setNextAvailableTime,
 	onVariantChange,
 }) => {
 	/*
@@ -341,12 +337,7 @@ const TourWrapper = ({
 		}
 	};
 
-	const onTourItemClick = (
-		tourId,
-		variantId,
-		selectedTimeFromCard,
-		selectedDateFromCard,
-	) => {
+	const onTourItemClick = (tourId, variantId, selectedTimeFromCard) => {
 		const { lang } = params;
 
 		if (selectedTimeFromCard) {
@@ -382,7 +373,7 @@ const TourWrapper = ({
 		return nextDatesAvailable;
 	};
 
-	const setNextAvailableTime = (nextDatesAvailable, id) => {
+	const getNextAvailableTime = (nextDatesAvailable, id) => {
 		const { inventoryMap } = pricing;
 		let nextAvailableDate = '';
 		let nextAvailableTime = '';
@@ -429,7 +420,7 @@ const TourWrapper = ({
 	const getNextAvailableInfo = id => {
 		const nextDatesAvailable = getNextDatesAvailable(id);
 		if (nextDatesAvailable.size > 0) {
-			const nextAvailableInfo = setNextAvailableTime(
+			const nextAvailableInfo = getNextAvailableTime(
 				nextDatesAvailable,
 				id,
 			);
