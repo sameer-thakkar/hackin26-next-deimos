@@ -147,7 +147,9 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 		return (
 			<>
 				<Container direction='col' tailwind='mt-5'>
-					<ContainerItem>
+					<ContainerItem
+						tailwind={this.cardHolderError ? 'mb-2.5' : ''}
+					>
 						<FormElement
 							size='full'
 							title={strings.PMP_HOLDER_NAME.title}
@@ -195,7 +197,15 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 						</FormElement>
 					</ContainerItem>
 
-					<ContainerItem tailwind='mt-4'>
+					<ContainerItem
+						tailwind={
+							this.cardError ||
+							this.cardExpiryError ||
+							this.cardCVVError
+								? 'mt-4 mb-2.5'
+								: 'mt-4'
+						}
+					>
 						<Container
 							size='full'
 							tailwind='w-full 2 mb-2 fs-block'
