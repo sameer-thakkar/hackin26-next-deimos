@@ -6,8 +6,7 @@ import classNames from 'classnames';
 
 /* Components/Containers */
 import CollectionCard from 'Components/desktop/collectionCard';
-import CircularList from 'Components/common/circularList';
-import ArrowButtonList from 'Components/common/arrowButtonList';
+import LateralCarousel from 'Components/common/lateralCarousel';
 import Conditional from 'Components/common/conditional';
 
 /* Utilities */
@@ -17,26 +16,6 @@ import { getCollectionCardIdsByCityCode } from 'Utils/stateUtils';
 import { TOP_ATTRACTIONS_COUNT } from 'Constants/constants';
 
 class TopAttractionCarouselElement extends React.Component {
-	onNext = () => {
-		if (this.nextCallback) {
-			this.nextCallback();
-		}
-	};
-
-	onPrev = () => {
-		if (this.prevCallback) {
-			this.prevCallback();
-		}
-	};
-
-	registerNext = func => {
-		this.nextCallback = func;
-	};
-
-	registerPrev = func => {
-		this.prevCallback = func;
-	};
-
 	render() {
 		const { collectionIds } = this.props;
 		const isCardsArrowsRequired = collectionIds.size > 6;
@@ -48,31 +27,26 @@ class TopAttractionCarouselElement extends React.Component {
 			.splice(0, TOP_ATTRACTIONS_COUNT);
 		const settings = {
 			className: 'cities-card-list',
-			elementsToSlide: 2,
+			elementsToSlide: 5,
 			elementsToShow: 6,
-			registerNext: this.registerNext,
-			registerPrev: this.registerPrev,
 		};
 		const containerClass = classNames({
 			'horizontal-scroll-wrapper': true,
 			'cities-list-v2-scroll-wrapper': true,
 			'no-arrow-button-city-search': !isCardsArrowsRequired,
 		});
+
 		return (
 			<div className={containerClass}>
 				<Conditional if={isCardsArrowsRequired}>
-					<ArrowButtonList
-						onNext={this.onNext}
-						onPrev={this.onPrev}
-						isCollectionCarousel
-					>
-						<CircularList {...settings}>
-							{collectionCards}
-						</CircularList>
-					</ArrowButtonList>
+					<LateralCarousel isCollectionCarousel {...settings}>
+						{collectionCards}
+					</LateralCarousel>
 				</Conditional>
 				<Conditional if={!isCardsArrowsRequired}>
-					<CircularList {...settings}>{collectionCards}</CircularList>
+					<LateralCarousel {...settings}>
+						{collectionCards}
+					</LateralCarousel>
 				</Conditional>
 			</div>
 		);

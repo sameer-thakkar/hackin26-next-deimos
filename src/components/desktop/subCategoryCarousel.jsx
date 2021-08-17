@@ -7,8 +7,7 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
-import CircularList from 'Components/common/circularList';
-import ArrowButtonList from 'Components/common/arrowButtonList';
+import LateralCarousel from 'Components/common/lateralCarousel';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
@@ -117,26 +116,6 @@ class SubCategoryCarouselElement extends React.Component {
 		});
 	}
 
-	onNext = () => {
-		if (this.nextCallback) {
-			this.nextCallback();
-		}
-	};
-
-	onPrev = () => {
-		if (this.prevCallback) {
-			this.prevCallback();
-		}
-	};
-
-	registerNext = func => {
-		this.nextCallback = func;
-	};
-
-	registerPrev = func => {
-		this.prevCallback = func;
-	};
-
 	render() {
 		const {
 			categoriesAndSubCategoriesInfo,
@@ -174,8 +153,6 @@ class SubCategoryCarouselElement extends React.Component {
 			innerWrapperClassName: 'sub-category-carousel-wrapper',
 			elementsToSlide: NUM_OF_SLIDING_ELEMENT,
 			elementsToShow: 7,
-			registerNext: this.registerNext,
-			registerPrev: this.registerPrev,
 			numberOfSlidingElementWidth: initialOffset,
 			isSubCategoryCarousel: true,
 		};
@@ -187,20 +164,14 @@ class SubCategoryCarouselElement extends React.Component {
 		return (
 			<SubCategoryCarouselContainer className={containerClass}>
 				<Conditional if={isCardsArrowsRequired}>
-					<ArrowButtonList
-						onNext={this.onNext}
-						onPrev={this.onPrev}
-						isSubCategoryCarousel
-					>
-						<CircularList {...settings}>
-							{subCollectionCards}
-						</CircularList>
-					</ArrowButtonList>
+					<LateralCarousel {...settings}>
+						{subCollectionCards}
+					</LateralCarousel>
 				</Conditional>
 				<Conditional if={!isCardsArrowsRequired}>
-					<CircularList {...settings}>
+					<LateralCarousel {...settings}>
 						{subCollectionCards}
-					</CircularList>
+					</LateralCarousel>
 				</Conditional>
 			</SubCategoryCarouselContainer>
 		);

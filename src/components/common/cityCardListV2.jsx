@@ -10,12 +10,14 @@ import {
 	getCurrentCityCode,
 	getDiscoverableCityCodes,
 } from 'Utils/stateUtils';
-import CircularList from './circularList';
-import ArrowButtonList from './arrowButtonList';
-import { fetchCities } from 'Thunks/city';
-import RenderOneOf from 'Components/common/renderOneOf';
 import { sortObjectAlphabetically } from 'Utils/gen';
-import { NEAR_BY_CITIES_COUNT, TOP_DESTINATIONS_COUNT } from 'Constants/constants';
+import { fetchCities } from 'Thunks/city';
+import LateralCarousel from 'Components/common/lateralCarousel';
+import RenderOneOf from 'Components/common/renderOneOf';
+import {
+	NEAR_BY_CITIES_COUNT,
+	TOP_DESTINATIONS_COUNT,
+} from 'Constants/constants';
 
 const AllCardsContainer = styled.div`
 	display: flex;
@@ -38,18 +40,6 @@ class CityCardListElements extends Component {
 		if (!cityCodes || cityCodes.size === 0) requestCities();
 	}
 
-	onNext = () => {
-		if (this.nextCallback) {
-			this.nextCallback();
-		}
-	};
-
-	onPrev = () => {
-		if (this.prevCallback) {
-			this.prevCallback();
-		}
-	};
-
 	getCityCardList() {
 		const {
 			paramLang,
@@ -59,7 +49,7 @@ class CityCardListElements extends Component {
 			showAllCards,
 			showAlphabetically,
 			isHomePage,
-			isNearByCitiesSection
+			isNearByCitiesSection,
 		} = this.props;
 		const cityCodesToShow = preCalculatedCityCodes
 			? preCalculatedCityCodes
@@ -68,7 +58,9 @@ class CityCardListElements extends Component {
 			: cityCodes;
 		const isCardsArrowsRequired = cityCodesToShow.size > 6;
 		const filteredCityCodes = isHomePage
-			? cityCodesToShow.slice(0, TOP_DESTINATIONS_COUNT) : isNearByCitiesSection ? cityCodesToShow.slice(0, NEAR_BY_CITIES_COUNT)
+			? cityCodesToShow.slice(0, TOP_DESTINATIONS_COUNT)
+			: isNearByCitiesSection
+			? cityCodesToShow.slice(0, NEAR_BY_CITIES_COUNT)
 			: cityCodesToShow;
 		const cityCards = filteredCityCodes
 			.map(cityCode => citiesMap.get(cityCode))
@@ -93,11 +85,10 @@ class CityCardListElements extends Component {
 			.toArray();
 		const settings = {
 			className: 'cities-card-list',
-			elementsToSlide: 6,
+			elementsToSlide: 5,
 			elementsToShow: 6,
-			registerNext: this.registerNext,
-			registerPrev: this.registerPrev,
 		};
+
 		return (
 			<div
 				className={`horizontal-scroll-wrapper cities-list-v2-scroll-wrapper ${
@@ -105,17 +96,9 @@ class CityCardListElements extends Component {
 				}`}
 			>
 				<RenderOneOf
-					positionalConditions={[
-						isCardsArrowsRequired && !showAllCards,
-						!isCardsArrowsRequired && !showAllCards,
-						true,
-						showAllCards,
-					]}
+					positionalConditions={[!showAllCards, showAllCards]}
 				>
-					<ArrowButtonList onNext={this.onNext} onPrev={this.onPrev}>
-						<CircularList {...settings}>{cityCards}</CircularList>
-					</ArrowButtonList>
-					<CircularList {...settings}>{cityCards}</CircularList>
+					<LateralCarousel {...settings}>{cityCards}</LateralCarousel>
 					<AllCardsContainer>{cityCards}</AllCardsContainer>
 				</RenderOneOf>
 			</div>

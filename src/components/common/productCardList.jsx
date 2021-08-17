@@ -1,37 +1,16 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
+
 import ProductCard from './productCardComponent';
-import CircularList from './circularList';
-import ArrowButtonList from './arrowButtonList';
 import DummyProductCard from './dummyProductCard';
+import LateralCarousel from './lateralCarousel';
 
 class ProductCardList extends React.Component {
-	onNextClick = () => {
-		if (this.nextCallback) {
-			this.nextCallback();
-		}
-	};
-
-	onPrevClick = () => {
-		if (this.prevCallback) {
-			this.prevCallback();
-		}
-	};
-
-	registerNextCallback = func => {
-		this.nextCallback = func;
-	};
-
-	registerPrevCallback = func => {
-		this.prevCallback = func;
-	};
-
 	render() {
 		const {
 			productIds,
 			renderImagesInServer,
-			elementsToSlide,
 			elementsToShow,
 			className,
 			showCityName,
@@ -56,7 +35,7 @@ class ProductCardList extends React.Component {
 					/>
 				);
 			})
-			.toArray(); // circular list expects children as array;
+			.toArray();
 		if (!productCardComponents.length) {
 			productCardComponents = [1, 2, 3, 4].map(i => (
 				<DummyProductCard key={i} position={i} />
@@ -64,26 +43,14 @@ class ProductCardList extends React.Component {
 		}
 		const settings = {
 			className: `product-card-list ${className || ''}`,
-			elementsToSlide,
+			elementsToSlide: elementsToShow - 1,
 			elementsToShow,
-			registerNext: this.registerNextCallback,
-			registerPrev: this.registerPrevCallback,
 		};
-		const hideArrows = productCardComponents.length <= elementsToShow;
 		return (
-			<div
-				className={`product-card-list-wrapper ${
-					hideArrows ? 'hide-arrows' : ''
-				}`}
-			>
-				<ArrowButtonList
-					onPrev={this.onPrevClick}
-					onNext={this.onNextClick}
-				>
-					<CircularList {...settings}>
-						{productCardComponents}
-					</CircularList>
-				</ArrowButtonList>
+			<div className='product-card-list-wrapper'>
+				<LateralCarousel {...settings}>
+					{productCardComponents}
+				</LateralCarousel>
 			</div>
 		);
 	}

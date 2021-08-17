@@ -1,25 +1,14 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import CircularList from '../common/circularList';
-import CityCardCircle from '../common/cityCardCircle';
+
 import { getWebPathString } from 'Utils/urlUtils';
 import { isServer } from 'Utils/envUtils';
-
-import ArrowButtonList from '../common/arrowButtonList';
+import LateralCarousel from 'Components/common/lateralCarousel';
+import CityCardCircle from 'Components/common/cityCardCircle';
 
 class CityCircleListSection extends React.PureComponent {
 	static propTypes = {
 		cities: PropTypes.array,
-	};
-	onNext = () => {
-		if (this.nextCallback) {
-			this.nextCallback();
-		}
-	};
-	onPrev = () => {
-		if (this.prevCallback) {
-			this.prevCallback();
-		}
 	};
 
 	getCityCardList() {
@@ -41,8 +30,6 @@ class CityCircleListSection extends React.PureComponent {
 		return {
 			elementsToShow,
 			elementsToSlide: elementsToShow - 1,
-			registerNext: this.registerNextCallback,
-			registerPrev: this.registerPrevCallback,
 		};
 	}
 	getCityList() {
@@ -50,13 +37,9 @@ class CityCircleListSection extends React.PureComponent {
 		const cityCards = this.getCityCardList();
 		return (
 			<div className='horizontal-scroll-wrapper card-list-wrapper'>
-				<ArrowButtonList
-					onNext={this.onNext}
-					onPrev={this.onPrev}
-					flatArrows={true}
-				>
-					<CircularList {...settings}>{cityCards}</CircularList>
-				</ArrowButtonList>
+				<LateralCarousel flatArrows={true} {...settings}>
+					{cityCards}
+				</LateralCarousel>
 			</div>
 		);
 	}
