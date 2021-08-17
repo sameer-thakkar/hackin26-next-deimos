@@ -286,7 +286,7 @@ export const getTopCollectionCardInfoByCityCode = (state, cityCode) => {
 
 export const isNoIndex = ({ isCityDiscoverable, noIndex = false }) => {
 	return noIndex || !isCityDiscoverable;
-}
+};
 
 export const getCityPageCanonicalUrl = ({ urlSlugs, lang, isAmp = false }) =>
 	`${getBaseUrl()}${getCityUrlAsPath({
@@ -317,9 +317,7 @@ export const getLangAlternateTags = ({ urlSlugs, lang, isAmp = false }) => {
 	tags.push({
 		rel: 'alternate',
 		hreflang: 'x-default',
-		href: `${getBaseUrl()}${urlSlugs.get(getApiString(lang) || 'EN')}${
-			isAmp ? '?amp=1' : ''
-		}`,
+		href: `${getBaseUrl()}${urlSlugs.get('EN')}${isAmp ? '?amp=1' : ''}`,
 	});
 	return tags;
 };

@@ -187,7 +187,7 @@ CityPage.getInitialProps = async ({
 			title: getTitle({ store, lang }),
 			canonicalUrl: getCanonicalUrl({ store, lang }),
 			metaDescription: getMetaDescription({ store, lang }),
-			metaTags: getMetaTags({ params: query, store }),
+			metaTags: getMetaTags({ store }),
 			currentUrl,
 			isNoIndex: !discoverableCityCodes.includes(currentCityCode),
 		},
