@@ -1599,7 +1599,7 @@ export const EN = {
 		CAROUSEL_HEADING: 'Top Destinations',
 	},
 	CITY_SEARCH_PAGE: {
-		HEADING: 'Where are you headed to next?',
+		HEADING: 'Search all experiences and destination',
 		SEARCH_INPUT_PLACEHOLDER: 'Find your next adventure here',
 		CLOSE_CITIES: 'Top Destinations Near You',
 		ALL_LOCATION: 'Discover All Cities Worldwide',
