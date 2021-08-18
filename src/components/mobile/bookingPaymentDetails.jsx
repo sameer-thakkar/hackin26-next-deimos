@@ -192,7 +192,7 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 								type='tel'
 								handleBlur={this.validateCardNo}
 								handleChange={this.handleCardNumberChange}
-								value={this.getCardNumberText()}
+								value={paymentCard.get('cardNumber')}
 								maxLength={19}
 								icon={this.icon}
 								tailwind={`fs-block ${

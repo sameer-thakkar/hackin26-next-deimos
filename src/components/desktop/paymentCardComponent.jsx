@@ -226,7 +226,7 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 										handleChange={
 											this.handleCardNumberChange
 										}
-										value={this.getCardNumberText()}
+										value={paymentCard.get('cardNumber')}
 										maxLength={19}
 										icon={this.icon}
 										tailwind={`fs-block ${
