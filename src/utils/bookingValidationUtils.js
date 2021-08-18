@@ -238,9 +238,12 @@ const validateBookingDataOnCheckoutPage = ({
 	};
 
 	const customPaymentFieldError = () => {
+		if (finalPrice === 0) return '';
+
 		const customFields = paymentMethodsInfo.find(
 			({ paymentMethod: method }) => method === paymentMethod,
 		)?.customFields;
+
 		return customFields?.length > 0 &&
 			customFields.some(
 				({ id }) =>

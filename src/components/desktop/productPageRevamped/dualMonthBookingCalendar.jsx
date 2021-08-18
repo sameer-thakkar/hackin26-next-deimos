@@ -260,12 +260,12 @@ class BookingCalendarPopup extends DatePickerBigBase {
 	}
 
 	computeMonthDateMap() {
-		const {setSingleCalendarMonth} = this.props;
+		const { setSingleCalendarMonth } = this.props;
 		this.computeMinInventoryMap();
 		this.monthDateMap = new OrderedMap(
 			this.getDateLists().map(item => [item.name, item.dates]),
 		);
-		if(this.monthDateMap.size === 1 && setSingleCalendarMonth){
+		if (this.monthDateMap.size === 1 && setSingleCalendarMonth) {
 			setSingleCalendarMonth(true);
 		}
 		if (this.props.selectedDate) {
