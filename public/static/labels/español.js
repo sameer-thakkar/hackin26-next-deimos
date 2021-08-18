@@ -17,7 +17,7 @@ export const ES = {
 		title: 'Las Mejores Experiencias en {0}',
 		description: 'Actividades elegidas especialmente para ti',
 	},
-	CTP_CFP_THIS_WEEK_ONLY: 'Sólo esta semana',
+	CTP_CFP_THIS_WEEK_ONLY: 'Solo esta semana',
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Principales recomendaciones de Headout',
 		description: 'Actividades recomendadas sólo para ti',
@@ -44,7 +44,7 @@ export const ES = {
 	// filters.jsx , image - https://imgur.com/YOtHkS2.jpg
 	CPF_TITLE: 'Filtros',
 	CPF_SORT_BY: 'Ordenar por',
-	CPF_PRICE_RANGE: 'Rango de Precios',
+	CPF_PRICE_RANGE: 'Rango de precios',
 	CPF_EVENT_DATE: 'Fecha',
 	CPF_EVENT_TIME: 'Horario',
 	CPF_CTA: 'Aplicar Ahora',
@@ -109,7 +109,7 @@ export const ES = {
 
 	// headoutPitch.jsx, PPHP
 	PPHP_PITCH_1:
-		'Somos una plataforma confiable, con reservas de más de 100,000 usuarios al mes',
+		'Somos una plataforma confiable, con reservas de más de 100.000 usuarios al mes',
 	PPHP_PITCH_2:
 		'Obtienes los mejores precios y la mejor disponibilidad en todo momento',
 	PPHP_PITCH_3:
@@ -119,15 +119,15 @@ export const ES = {
 
 	// productRating.jsx, PPPR,
 	PPPR_SEE_TOP: 'Ver las mejores reseñas',
-	RATINGS: { singular: 'Puntuación', plural: 'Puntuaciones' },
+	RATINGS: { singular: 'Reseña', plural: 'Valoraciones' },
 
 	// productPageDescriptors.jsx, PPD
 	PPD_SHOW_TICKETS: 'Muestra las entradas en tu dispositivo móvil',
 	PPD_HOTEL_PICKUP: 'Traslados de Hotel',
 	PPD_INSTANT_CONFIRMATION: 'Confirmación Instantánea',
 	PPD_SKIP_LINE: 'Sáltate las filas y ahorra tiempo',
-	PPD_FLEXI_DATE: 'Fechas Flexibles',
-	PPD_FLEXI_HOURS: 'Horarios Flexibles',
+	PPD_FLEXI_DATE: 'Fechas flexibles',
+	PPD_FLEXI_HOURS: 'Horarios flexibles',
 	PPD_FREE_CANCEL: 'Cancelación Gratuita',
 	PPD_CASHBACK: 'Hasta {0} en créditos',
 	PPD_SUITABLE_FOR_FAMILY: 'Ideal para familia',
@@ -151,8 +151,10 @@ export const ES = {
 	PPRM_READ_MORE: 'Leer más',
 
 	// reviewSection.jsx, image - https://imgur.com/bQPs06G.jpg
-	PPRS_RATINGS_AND_REVIEWS: 'Puntuación y Reseñas',
+	PPRS_RATINGS_AND_REVIEWS: 'Valoraciones y reseñas',
 	PPRS_REVIEWS_WITH_COUNT: 'Puntuación y Reseñas ({0})',
+	PPPR_REVIEWS: 'Reseñas',
+
 	PPPR_SHOW_MORE_CTA: 'Mostrar más Reseñas',
 	PPPR_OUT_OF_5: 'De 5',
 	RATING_LEVEL: {
@@ -202,6 +204,12 @@ export const ES = {
 	VP_TITLE_SELECT_TIME: 'Selecciona una hora de inicio',
 	VP_TITLE_SELECT_PREFERENCE: 'Selecciona la opción deseada',
 	VP_YOUR_STARTING_TIME: 'Hora de inicio',
+	BOOKING_PAGE_TIME: {
+		HOUR: 'h',
+		HOURS: 'h',
+		MINUTE: 'min',
+		MINUTES: 'min',
+	},
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
 		normal: 'No hay disponibilidad',
@@ -245,8 +253,8 @@ export const ES = {
 	VPPI_DISCOUNT: '{0}% de descuento',
 
 	// tourItem.jsx
-	VPVI_TICKETS_LEFT: 'Sólo quedan {0} entradas',
-	VPVI_TICKET_LEFT: 'Sólo queda 1 entrada',
+	VPVI_TICKETS_LEFT: 'Solo quedan {0} entradas',
+	VPVI_TICKET_LEFT: 'Solo queda 1 entrada',
 	VPVI_SELLING_FAST: '¡Date prisa, las entradas se están agotando!',
 	VPVI_NEXT_AVAIL: 'Disponible para',
 	VPVI_FLEX_ENTRY: 'Entrada flexible',
@@ -529,7 +537,7 @@ export const ES = {
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Por favor introduce el nombre completo',
 	CPUD_ERROR_WEIGHT: 'Por favor introduce un peso válido',
 	CPUD_ERROR_MAX_PAX:
-		'Sólo se permite hasta un máximo de {0} personas en este tour',
+		'Solo se permite hasta un máximo de {0} personas en este tour',
 	CPUD_ENTER_CREDIT_CARD_EROR:
 		'Por favor introduce el nombre tal y como aparece en la tarjeta',
 	CPUD_ENTER_VALID_CARD: 'Por favor introduce un número de tarjeta válido',
@@ -661,7 +669,7 @@ export const ES = {
 		TITLE: {
 			FACEBOOK: 'Continuar con Facebook',
 			GOOGLE: 'Continuar con Google',
-			EMAIL: 'Continúa con tu correo electrónico',
+			EMAIL: 'Acceder con correo electrónico',
 		},
 		DESCRIPTION:
 			'Introduce a tu cuenta para ver el estado de tu reserva, tu lista de favoritos y tus Créditos Headout',
@@ -762,7 +770,7 @@ export const ES = {
 		},
 		HELP_SECTION: {
 			DESC:
-				'Sólo haz clic aquí y te ayudaremos en seguida. ' +
+				'Solo haz clic aquí y te ayudaremos en seguida. ' +
 				'También puedes buscar la respuesta a tu pregunta en nuestra sección de ayuda.',
 			LINK: 'Obtener ayuda',
 		},
@@ -980,7 +988,7 @@ export const ES = {
 	// User Profile Page
 	UPP_TABS: {
 		SIGN_OUT: 'Cerrar sesión',
-		RESERVATIONS: 'Mis Reservas',
+		RESERVATIONS: 'Mis reservas',
 		CREDITS: 'Créditos Headout',
 		LOGOUT: 'Cerrar Sesión',
 		UPCOMING_RESERVATIONS: 'Próximas Reservas',
@@ -988,13 +996,13 @@ export const ES = {
 		UPCOMING: 'Próximo',
 		PREV: 'Anterior',
 		MANAGE: 'Gestiona los detalles de todas tus reservas',
-		WISHLISTS: 'Listas De Deseos',
+		WISHLISTS: 'Listas de deseos',
 	},
 	//CVR Boosters
 	CVRB: {
 		TRUST_ELEMENT:
 			'¡Realiza tu pedido de forma segura y reserva al mejor precio ahora!',
-		ONLY: 'Sólo',
+		ONLY: 'Solo',
 		SEATS_LEFT: '¡Asiento disponible!',
 		SEAT_LEFT: '¡Asientos disponibles!',
 		SELL_OUT_SOON: 'Es probable que las entradas se agoten rápidamente',
@@ -1114,7 +1122,7 @@ export const ES = {
 			'¡OBTÉN GRATIS UNA VISITA GUIADA A PIE! NORMALMENTE, ESTA VISITA COSTARÍA {0}.',
 		INFORMATION:
 			'Explora {0} con una visita guiada a pie GRATIS que normalmente costaría {1}.' +
-			'Sólo elige la fecha y prepárate para descubrir los secretos de algunas de las atracciones más populares en {2}.',
+			'Solo elige la fecha y prepárate para descubrir los secretos de algunas de las atracciones más populares en {2}.',
 		CNF_CTA: 'OBTENER AHORA',
 		POPUP_COPY: 'COPIAR CÓDIGO',
 		MOBILE_BANNER_TITLE: 'Obtén el tour gratis',
@@ -1403,8 +1411,8 @@ export const ES = {
 					'Recibirás hasta un 20% de descuento en el monto total a pagar',
 			},
 			CREDITS_GAINED_TEXT: {
-				SELF_CREDIT: 'Sólo tienes que pagar',
-				GIFT_CREDIT: 'Sólo tienes que pagar',
+				SELF_CREDIT: 'Solo tienes que pagar',
+				GIFT_CREDIT: 'Solo tienes que pagar',
 				TO_GET: 'y obtendrás',
 				DISCOUNT_PERCENT: '. ¡Te ahorras {0}%!',
 			},
@@ -1527,7 +1535,7 @@ export const ES = {
 			},
 		},
 		REGULAR_BOOKING: {
-			HEADING: 'Reserva Ahora',
+			HEADING: 'Reserva ahora',
 			SUB_TEXT:
 				'Selecciona una fecha para hacer tu reserva. No podrás cambiar las fechas de tu reserva más tarde.',
 		},
@@ -1551,9 +1559,9 @@ export const ES = {
 		},
 	},
 	SAFE_EXPERIENCE: {
-		HEADING: 'Estándares de Seguridad',
+		HEADING: 'Estándares de seguridad',
 		SHORT_HEADING: 'Los mejores estándares de seguridad en vigor',
-		MOBILE_HEADING: 'Experiencias Seguras en Headout',
+		MOBILE_HEADING: 'Experiencias seguras en Headout',
 		EU_HEADING: 'Se requiere el certificado COVID de la UE',
 		EU_PREFIX: 'Atención: ',
 		IT_PREFIX: 'Importante : ',
@@ -1562,15 +1570,15 @@ export const ES = {
 		EU_DESCRIPTION:
 			'A partir del 21 de julio, todos los visitantes mayores de 18 años deben presentar un certificado COVID de la UE',
 		GENERAL_DESCRIPTION: {
-			START: 'Headout ha lanzado la campaña',
+			START: 'Headout ha lanzado la campaña ',
 			MID: 'Experiencias Seguras',
 			END:
 				'. Nos hemos dado a la tarea de verificar que las experiencias con esta insignia siguen los estándares de seguridad más estrictos, según las directrices de la OMS.',
 		},
-		CTA_TEXT: 'Estándares de Seguridad',
+		CTA_TEXT: 'Estándares de seguridad',
 		EXPERIENCE_DESCRIPTION:
 			'Se ha verificado que esta experiencia cumple con los estándares de seguridad más estrictos, conforme a las regulaciones locales y de la OMS.',
-		FLAG_TEXT: 'Seguridad Verificada',
+		FLAG_TEXT: 'Seguridad verificada',
 		MODAL: {
 			HEADING_PRODUCT:
 				'Los estándares de seguridad de esta experiencia han sido verificados por Headout',
@@ -1584,7 +1592,7 @@ export const ES = {
 					HEADING:
 						'Todos los participantes deben usar mascarillas por seguridad, ',
 					DESCRIPTION:
-						'Nuestros socios verificados con la insignia "Experiencia Segura" siguen las regulaciones locales sobre el uso de mascarillas. Si es obligatorio, todos los participantes y personal deberán llevar mascarilla. Tomarán todas las medidas posibles para asegurar tu comodidad y seguridad.',
+						'Nuestros socios verificados con la insignia "Experiencia segura" siguen las regulaciones locales sobre el uso de mascarillas. Si es obligatorio, todos los participantes y personal deberán llevar mascarilla. Tomarán todas las medidas posibles para asegurar tu comodidad y seguridad.',
 				},
 				SAFETY_MASK_STAFF: {
 					HEADING:
@@ -1622,7 +1630,7 @@ export const ES = {
 					HEADING:
 						'Instalaciones sanitarias y estaciones de aseo disponibles en sitio',
 					DESCRIPTION:
-						'Al ser verificada como Experiencia Segura, tendrás acceso a estaciones de aseo y saneamiento durante todo el tiempo de tu visita. No te preocupes, tu seguridad es primero. ',
+						'Al ser verificada como Experiencia segura, tendrás acceso a estaciones de aseo y saneamiento durante todo el tiempo de tu visita. No te preocupes, tu seguridad es primero. ',
 				},
 				SAFETY_CLEANED_EQUIPMENTS: {
 					HEADING:
@@ -1640,7 +1648,7 @@ export const ES = {
 					HEADING:
 						'Todos los equipos y superficies son constantemente desinfectados',
 					DESCRIPTION:
-						'Todos los equipos, vehículos y áreas de alto contacto se desinfectan minuciosamente después de cada uso. Sólo siéntate y disfruta de tu experiencia.',
+						'Todos los equipos, vehículos y áreas de alto contacto se desinfectan minuciosamente después de cada uso. Solo siéntate y disfruta de tu experiencia.',
 				},
 				SAFETY_TRAINED_STAFF: {
 					HEADING:
@@ -1689,7 +1697,7 @@ export const ES = {
 				'Cualquier experiencia con esta insignia confirma que los estándares de seguridad han sido verificados por Headout.',
 		},
 	},
-	CBB_BOOK_NOW: 'Reserva Ahora',
+	CBB_BOOK_NOW: 'Reserva ahora',
 	REFERRAL_PAGE: {
 		GET_INSPIRED_SECTION: {
 			TITLE: '¡Inspírate con estas increíbles experiencias de Headout!',
@@ -1921,4 +1929,13 @@ export const ES = {
 	WELCOME_TOAST: 'Bienvenido(a) {0}',
 	//collection page/footer
 	PLUS_MORE: 'Ver +{0}',
+
+	// Combos
+	AVAILABLE_ONLY_ON_DATE:
+		'Esta experiencia solo está disponible en esta fecha',
+	AVAILABLE_ONLY_ON_TIME:
+		'Esta experiencia solo está disponible en este horario',
+	AVAILABLE_ONLY_ON_DATE_TIME:
+		'Esta experiencia solo está disponible en esta fecha y este horario',
+	UNAVAILABLE_ON_DATE: 'No disponible en esta fecha',
 };

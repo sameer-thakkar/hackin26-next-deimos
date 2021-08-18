@@ -195,6 +195,12 @@ export const DE = {
 	VP_TITLE_SELECT_TIME: 'Wählen Sie die gewünschte Erlebniszeit aus',
 	VP_TITLE_SELECT_PREFERENCE: 'Wählen Sie die gewünschte Ticketvariante aus',
 	VP_YOUR_STARTING_TIME: 'Beginn Ihres Erlebnisses',
+	BOOKING_PAGE_TIME: {
+		HOUR: ' Std.',
+		HOURS: ' Std.',
+		MINUTE: ' Min',
+		MINUTES: ' Min',
+	},
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
 		normal: 'Tickets nicht verfügbar ',
@@ -233,7 +239,7 @@ export const DE = {
 	VPTLI_ENTER_INFO: 'Einlass jederzeit während der Betriebszeiten',
 
 	// priceInfo.jsx
-	VPPI_DISCOUNT: '{0} % RABATT',
+	VPPI_DISCOUNT: '{0} % Rabatt',
 
 	// tourItem.jsx
 	VPVI_TICKETS_LEFT: 'Nur noch {0} Tickets übrig',
@@ -571,7 +577,7 @@ export const DE = {
 	PMPCMN_ENTER_DETAILS: 'Geben Sie Ihre Daten ein',
 	PMPCMN_NO_TICKETS_ERROR: 'Zum Fortfahren mindestens ein Ticket auswählen',
 	PMPCMN_NO_TICKETS_MESSAGE: 'Keine Tickets ausgewählt',
-	PMPCMN_CONFIRM_EMAIL: 'E-mail-adresse Bestätigen',
+	PMPCMN_CONFIRM_EMAIL: 'E-Mail-Adresse bestätigen',
 	PMPCMN_VERIFY_EMAIL_ERROR:
 		'Hoppla! Die E-Mail-Adressen stimmen nicht überein.',
 	PMPCMN_PHONE_NO_ERROR: 'Geben Sie eine gültige Handynummer an',
@@ -587,10 +593,11 @@ export const DE = {
 
 	PMPCMN_PAYMENT_DETAILS: 'Zahlungsdaten eingeben',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Bald ausverkauft',
-	PMPCMN_TERMS_1: "Wenn Sie auf '{0}' klicken, stimmen Sie dem Folgenden zu:",
-	PMPCMN_TERMS_2: 'unseren AGB',
+	PMPCMN_TERMS_1: 'Wenn Sie auf „ {0}” klicken, stimmen Sie unseren ',
+	PMPCMN_TERMS_2: 'AGB',
 	PMPCMN_TERMS_3: 'und unserer ',
-	PMPCMN_TERMS_4: 'Datenschutzrichtlinie.',
+	PMPCMN_TERMS_4: 'Datenschutzrichtlinie',
+	PMPCMN_TERMS_5: ' zu.', // DE only
 	PMPCMN_PAY_PRICE: '{0} BEZAHLEN',
 	PMP_TRUST_ENCRYPTION:
 		'Ihre sensiblen Kartendaten werden vor der Übertragung an unseren sicheren Zahlungsdienstleister per SSL verschlüsselt.',
@@ -638,7 +645,7 @@ export const DE = {
 		TITLE: {
 			FACEBOOK: 'Mit Facebook anmelden',
 			GOOGLE: 'Mit Google anmelden',
-			EMAIL: 'Mit Ihrer E-Mail-Adresse anmelden',
+			EMAIL: 'Mit E-Mail-Adresse anmelden',
 		},
 		DESCRIPTION:
 			'Sehen Sie den Status Ihrer Buchung, erstellen Sie Wunschlisten und erhalten Sie zusätzliches Cashback.',
@@ -1820,6 +1827,7 @@ export const DE = {
 	LISTING_SINGULAR: '{0} Erlebnis',
 	LISTING_PLURAL: '{0} Erlebnisse',
 	WISHLIST_CREATE_NEW: 'Wunschliste erstellen',
+	WISHLIST_CREATE_BUTTON: 'Erstellen',
 	WISHLIST_EXPLORE_MORE: 'MEHR ENTDECKEN',
 	WISHLIST_EMPTY_WISHLIST: 'Hoppla! Ihre Wunschliste ist leer.',
 	// Wishlist toast notifs
@@ -1836,4 +1844,12 @@ export const DE = {
 	WELCOME_TOAST: 'Willkommen {0}',
 	//collection page/footer
 	PLUS_MORE: 'über {0} mehr',
+
+	// Combos
+	AVAILABLE_ONLY_ON_DATE:
+		'Dieses Erlebnis ist nur an diesem Datum verfügbar.',
+	AVAILABLE_ONLY_ON_TIME: 'Dieses Erlebnis ist nur zu dieser Zeit verfügbar.',
+	AVAILABLE_ONLY_ON_DATE_TIME:
+		'Dieses Erlebnis ist nur an diesem Datum und zu dieser Zeit verfügbar.',
+	UNAVAILABLE_ON_DATE: 'An diesem Datum nicht verfügbar.',
 };

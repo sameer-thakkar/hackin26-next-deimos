@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 
 import LSpan from './localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
+import { formatPrice } from 'Utils/gen';
 
 const DateBig = ({
 	dateAsString,
@@ -18,14 +19,16 @@ const DateBig = ({
 	unavailableText,
 	onClick,
 	isSoldOut = false,
-	isComparisonTable
+	isComparisonTable,
 }) => {
 	const hasLocalSymbol = !!(localSymbol && localSymbol.length === 1);
 	const cutPriceDiv = cutPriceAsString ? (
 		<div className='cut-price'>
-			<span>{`${
-				hasLocalSymbol ? localSymbol : ''
-			}${cutPriceAsString}`}</span>
+			<span>
+				{formatPrice(cutPriceAsString, {
+					localSymbol: hasLocalSymbol ? localSymbol : '',
+				})}
+			</span>
 		</div>
 	) : (
 		''
@@ -35,14 +38,15 @@ const DateBig = ({
 		<>
 			<div className='date-label'>
 				<LSpan>{dateAsString}</LSpan>
-
 			</div>
 			{isAvailable ? (
 				<div className='price-wrapper'>
 					<div className={`price ${isMinPrice ? 'min-price' : ''}`}>
-						<span>{`${
-							hasLocalSymbol ? localSymbol : ''
-						}${priceAsString}`}</span>
+						<span>
+							{formatPrice(priceAsString, {
+								localSymbol: hasLocalSymbol ? localSymbol : '',
+							})}
+						</span>
 					</div>
 					{cutPriceDiv}
 				</div>
@@ -51,7 +55,6 @@ const DateBig = ({
 			)}{' '}
 		</>
 	);
-
 
 	if (isSoldOut) {
 		dateElementContent = (
@@ -72,7 +75,9 @@ const DateBig = ({
 			className={`${
 				isSeatMap ? 'date-big-wrapper-dual-month' : 'date-big-wrapper'
 			} ${isAvailable ? '' : 'unavailable'} ${
-				isSeatMap && selected && !isComparisonTable ? 'selected-date' : ''
+				isSeatMap && selected && !isComparisonTable
+					? 'selected-date'
+					: ''
 			} `}
 			onClick={() => {
 				if (onClick) onClick();

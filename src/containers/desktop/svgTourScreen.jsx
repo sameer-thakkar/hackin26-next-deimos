@@ -1,5 +1,5 @@
 import React from 'react';
-import PropTypes from 'prop-types';
+import PropTypes, { string } from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import exitIntentDetector from 'ouibounce';
@@ -17,6 +17,7 @@ import SvgTourWrapper from './svgTourWrapper';
 import { PAGE_TYPE } from 'Constants/constants';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 import { trackPageView } from 'Utils/analytics';
+import { strings } from 'Constants/strings';
 
 class SvgTourScreen extends React.Component {
 	static propTypes = {
@@ -49,18 +50,24 @@ class SvgTourScreen extends React.Component {
 						<div className='date-time-wrapper'>
 							<div className='date-time-content'>
 								<div className='wrap-with-title date-wrap'>
-									<TitleSelectScreen text='Date' />
+									<TitleSelectScreen
+										text={strings.SCREEN_TITLE.DATE}
+									/>
 									<DateSelector />
 								</div>
 								<div className='wrap-with-title time-wrap'>
-									<TitleSelectScreen text='Showtime' />
+									<TitleSelectScreen
+										text={strings.SCREEN_TITLE.SHOWTIME}
+									/>
 									<TimeSelectorWrapper id={id} />
 								</div>
 							</div>
 						</div>
 						<div className='preference-wrapper'>
 							<div className='wrap-with-title tour-wrap'>
-								<TitleSelectScreen text='Preference' />
+								<TitleSelectScreen
+									text={strings.SCREEN_TITLE.PREFERENCE}
+								/>
 								<SvgTourWrapper />
 							</div>
 						</div>

@@ -2,6 +2,8 @@ import { fromJS, List } from 'immutable';
 import {
 	BROADWAY_SHOWS_LISTS,
 	CUSTOM_DIMENSIONS_KEYS,
+	DAY_DATE_MONTH_FORMAT,
+	DE_TIME_SUFFIX,
 	FIELD_ERROR,
 	FIELD_LEVEL,
 	FIELD_NAME,
@@ -20,7 +22,6 @@ import {
 } from 'Utils/pricingUtils';
 import {
 	datetimeStrToTimezone,
-	format,
 	formatDurationToHoursMinutes,
 	formatTime,
 	formatUsingMoment,
@@ -190,12 +191,13 @@ export const getScheduleInfoList = (pricing, date) => {
 		.map(booking => getScheduleInfo(booking, pricing));
 };
 
-export const getSlotDescription = (booking, pricing, product) => {
+export const getSlotDescription = (booking, pricing, product, lang = 'en') => {
 	const isDigitalExperienceProduct =
 		product && isDigitalExperienceProductfromProductUtils(product);
 	const { selectedDate, selectedTime, selectedTourId: tourId } = booking;
 	const dateTime = localDateTimetoMomentDate(selectedDate, selectedTime);
-	const date = formatUsingMoment(dateTime, 'ddd, MMM D');
+
+	const date = formatUsingMoment(dateTime, DAY_DATE_MONTH_FORMAT);
 	const time = formatUsingMoment(dateTime, 'LT');
 	const timezoneSuffix = isDigitalExperienceProduct
 		? getLocalTimezoneSuffix()
@@ -208,8 +210,11 @@ export const getSlotDescription = (booking, pricing, product) => {
 			inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION ||
 			inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION;
 	}
+	const trailingTextForDE = lang === 'de' ? DE_TIME_SUFFIX : '';
 
-	return isFixedStart ? `${date}, ${time}${timezoneSuffix}` : `${date}`;
+	return isFixedStart
+		? `${date}, ${time}${trailingTextForDE}${timezoneSuffix}`
+		: `${date}`;
 };
 
 /*

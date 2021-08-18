@@ -14,6 +14,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import { formatPrice } from 'Utils/gen';
 
 /* Styled Components */
 const InputPriceSection = styled.div`
@@ -124,7 +125,9 @@ class PriceFilter extends React.Component {
 						</div>
 						<div>
 							<LSpan className={'value'}>
-								{currencySymbol} {value.min}
+								{formatPrice(value.min, {
+									localSymbol: currencySymbol,
+								})}
 							</LSpan>
 						</div>
 					</InputPriceSection>
@@ -136,7 +139,9 @@ class PriceFilter extends React.Component {
 						</div>
 						<div>
 							<LSpan className={'value'}>
-								{currencySymbol} {value.max}
+								{formatPrice(value.max, {
+									localSymbol: currencySymbol,
+								})}
 							</LSpan>
 						</div>
 					</InputPriceSection>

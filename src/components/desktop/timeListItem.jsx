@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { getHumanReadableTime, getLocalTimezoneSuffix } from 'Utils/dateUtils';
 import PriceInfo from '../common/priceInfo';
 import PriceInfoSeatMap from '../common/priceInfoSeatMap';
-import { FLEXIBLE_START_TIME } from 'Constants/constants';
+import { DE_TIME_SUFFIX, FLEXIBLE_START_TIME } from 'Constants/constants';
 import TourSchedule from './tourSchedule';
 /* Comp */
 import LSpan from '../common/localizedTags/localizedSpan';
@@ -100,6 +100,7 @@ class TimeListItem extends React.PureComponent {
 			tourObject,
 			isSeatMap,
 			showTimezone,
+			lang,
 		} = this.props;
 		const localTimezoneSuffix = showTimezone
 			? getLocalTimezoneSuffix()
@@ -116,7 +117,11 @@ class TimeListItem extends React.PureComponent {
 					<LSpan className={`time ${isActive ? 'active' : ''}`}>
 						{timeSlot === FLEXIBLE_START_TIME
 							? strings.VPTLI_ENTER_INFO
-							: getHumanReadableTime(timeSlot).toUpperCase()}
+							: `${getHumanReadableTime(
+									timeSlot,
+							  ).toUpperCase()} ${
+									lang === 'de' ? DE_TIME_SUFFIX : ''
+							  }`}
 
 						<Conditional
 							if={

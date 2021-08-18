@@ -201,6 +201,12 @@ export const FR = {
 	VP_TITLE_SELECT_TIME: 'Choisissez un horaire de début',
 	VP_TITLE_SELECT_PREFERENCE: 'Indiquez votre préférence',
 	VP_YOUR_STARTING_TIME: 'Votre horaire de début',
+	BOOKING_PAGE_TIME: {
+		HOUR: ' h',
+		HOURS: ' h',
+		MINUTE: ' min',
+		MINUTES: ' min',
+	},
 
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
@@ -240,7 +246,7 @@ export const FR = {
 	VPTLI_ENTER_INFO: "Entrez à tout moment pendant les heures d'ouverture.",
 
 	// priceInfo.jsx
-	VPPI_DISCOUNT: 'MOINS {0} %',
+	VPPI_DISCOUNT: 'Réduction de {0} %',
 
 	// tourItem.jsx
 	VPVI_TICKETS_LEFT: 'Plus que {0} billets disponibles',
@@ -594,7 +600,7 @@ export const FR = {
 		'Votre réservation est en cours et ne sera pas traitée si vous quittez cette page.',
 
 	PMPCMN_PAYMENT_DETAILS: 'Entrer les détails du paiement',
-	PMPCMN_LIKELY_TO_SELL_OUT: 'Peut-être bientôt en rupture de stock',
+	PMPCMN_LIKELY_TO_SELL_OUT: 'Expérience bientôt épuisée"',
 	PMPCMN_TERMS_1: 'En cliquant sur « {0} », vous acceptez ',
 	PMPCMN_TERMS_2: 'nos conditions générales',
 	PMPCMN_TERMS_3: 'et ',
@@ -614,7 +620,7 @@ export const FR = {
 		title: 'Numéro de carte',
 		hint: 'Entrez votre numéro de carte bancaire',
 	},
-	PMP_CARD_EXPIRY: { title: 'Expiration', hint: 'MM/YY' },
+	PMP_CARD_EXPIRY: { title: 'Expiration', hint: 'MM/AA' },
 	PMP_CARD_CVV: { title: 'CVV', hint: '' },
 	PMP_HOLDER_NAME: {
 		title: 'Nom du titulaire',
@@ -676,11 +682,11 @@ export const FR = {
 	// whyHeadoutStrip.jsx
 	GMHS_WHY_HEADOUT: 'Pourquoi choisir Headout ?',
 	GWHS_TITLE_DESKTOP:
-		'Nous avons été choisi par plus cinq millions de personnes et vous pouvez compter sur nous',
+		'Nous avons été choisi par plus de cinq millions de personnes, vous pouvez compter sur nous',
 	GWHS_TITLE_MOBILE: 'Pourquoi faire confiance à Headout ?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: "+ d'5 millions de clients",
+			title: '+ de 5 millions de clients',
 			description:
 				'Des clients satisfaits grâce à plus de 10 000 expériences.',
 		},
@@ -882,7 +888,7 @@ export const FR = {
 	CMN_AWESOME: 'Génial !',
 	CMN_NOTIFY_YOU: 'Nous vous en informerons.',
 	CMN_SEE_ALL: 'Tout voir',
-	CMN_EDIT: 'MODIDIER',
+	CMN_EDIT: 'MODIFIER',
 	CMN_HEADOUT_GIFT_CREDITS: 'Cartes cadeaux Headout',
 	CMN_HEADOUT_DISCOUNT: 'Réductions Headout',
 	CMN_NEW: 'Nouveau',
@@ -1756,7 +1762,7 @@ export const FR = {
 	// Wishlist toast notifs
 	WISHLIST_TOAST_NEW_LIST: 'Nouvelle liste de favoris créée',
 	WISHLIST_TOAST_ADDED_TO_LIST: 'Ajouté à la liste de favoris',
-	WISHLIST_TOAST_REMOVED_FROM_LIST: 'Retiré de la liste de souhaits',
+	WISHLIST_TOAST_REMOVED_FROM_LIST: 'Retiré de la liste de favoris',
 	ADD_TO_WISHLIST: 'Ajouter à la liste de favoris',
 	WISHLIST_BTN_SAVED: 'Enregistré',
 	WISHLIST_BTN_SAVE: 'Enregistrer',
@@ -1767,4 +1773,13 @@ export const FR = {
 	WELCOME_TOAST: 'Bonjour {0}', // {0} -> user's name
 	//collection page/footer
 	PLUS_MORE: '+ {0}',
+
+	// Combos
+	AVAILABLE_ONLY_ON_DATE:
+		"Cette expérience n'est disponible qu'à cette date.",
+	AVAILABLE_ONLY_ON_TIME:
+		"Cette expérience n'est disponible qu'à ce moment-là.",
+	AVAILABLE_ONLY_ON_DATE_TIME:
+		"Cette expérience n'est disponible qu'à cette date et à cette heure.",
+	UNAVAILABLE_ON_DATE: 'Non disponible à cette date.',
 };

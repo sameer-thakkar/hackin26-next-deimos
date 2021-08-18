@@ -10,6 +10,7 @@ import { DurationIconSvg, TimeIconSvg } from 'Assets/svg/mobile/bookingPage';
 const TourSchedule = ({ tour, inventory, timezoneSuffix, className }) => {
 	if (tour.size <= 0 || !inventory || inventory.size <= 0) return null;
 	const { startTime, endTime, duration } = getSchedule(tour, inventory);
+
 	const inventoryType = getInventoryType(tour);
 	let openCloseTimeText;
 	if (

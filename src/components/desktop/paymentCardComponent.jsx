@@ -251,7 +251,9 @@ class PaymentCardComponentElements extends PaymentCardComponentBase {
 									noSubtitle
 								>
 									<Input
-										placeholder='MM/YY'
+										placeholder={
+											strings.PMP_CARD_EXPIRY.hint
+										}
 										size='full'
 										label={strings.DCPPD_CARD_EXPIRY}
 										maxLength={5}

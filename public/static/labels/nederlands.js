@@ -195,6 +195,12 @@ export const NL = {
 	VP_TITLE_SELECT_TIME: 'Kies je aanvangstijd',
 	VP_TITLE_SELECT_PREFERENCE: 'Selecteer je voorkeur',
 	VP_YOUR_STARTING_TIME: 'Je aanvangstijd',
+	BOOKING_PAGE_TIME: {
+		HOUR: 'uur',
+		HOURS: 'uur',
+		MINUTE: 'min',
+		MINUTES: 'min',
+	},
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
 		normal: 'Kaartjes niet beschikbaar ',
@@ -232,7 +238,7 @@ export const NL = {
 	VPTLI_ENTER_INFO: 'Voer elk moment binnen de openingstijden in',
 
 	// priceInfo.jsx
-	VPPI_DISCOUNT: '{0}% KORTING',
+	VPPI_DISCOUNT: '{0}% Korting',
 
 	// tourItem.jsx
 	VPVI_TICKETS_LEFT: 'Slechts {0} kaartjes beschikbaar',
@@ -1869,4 +1875,12 @@ export const NL = {
 	WELCOME_TOAST: 'Welkom {0}', // {0} -> user's name
 	//collection page/footer
 	PLUS_MORE: '+{0} meer',
+
+	// Combos
+	AVAILABLE_ONLY_ON_DATE: 'Deze ervaring is alleen beschikbaar op deze datum',
+	AVAILABLE_ONLY_ON_TIME:
+		'Deze ervaring is alleen beschikbaar op dit tijdstip',
+	AVAILABLE_ONLY_ON_DATE_TIME:
+		'Deze ervaring is alleen beschikbaar op deze datum en tijd',
+	UNAVAILABLE_ON_DATE: 'Niet beschikbaar op deze datum',
 };

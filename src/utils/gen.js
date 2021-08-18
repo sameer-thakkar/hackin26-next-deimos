@@ -2,6 +2,8 @@ import { fromJS, List } from 'immutable';
 import {
 	BANNER_IMAGE_SIZE,
 	BANNER_PLATFORM,
+	LANGS_WITH_COMMA_IN_PRICE,
+	TRAILING_CURRENCY_SYMBOLS_LANGS,
 	PAGE_TYPE,
 	PRODUCT_BANNER_SIZE,
 	STORE_ENTITY_TYPE,
@@ -9,9 +11,14 @@ import {
 	UNIT_ABBREVIATIONS,
 } from 'Constants/constants';
 import { clear, read, write } from './localStoreUtils';
-import { isAlphabeticString, stripUnnecessaryDecimals } from './stringUtils';
+import {
+	isAlphabeticString,
+	replaceDotByComma,
+	stripUnnecessaryDecimals,
+} from './stringUtils';
 import { strings } from 'Constants/strings';
 import { format, localDateToJsDate } from 'Utils/dateUtils';
+import Router from 'next/router';
 
 export const truncateWithEllipsis = ({ text = '', limit = 54 }) => {
 	if (text?.length < limit) {
@@ -54,12 +61,23 @@ export const formatPrice = (
 	const { localSymbol } = currency;
 	let space = '';
 	if (isAlphabeticString(localSymbol)) space = ' ';
-	return `${localSymbol}${space}${formatPriceValue(
+
+	// check to show currency before / after the amount
+	const lang = Router?.router?.query?.lang || 'en';
+	const showCurrencySymbolAfterAmount = TRAILING_CURRENCY_SYMBOLS_LANGS.includes(
+		lang,
+	);
+
+	const leadingSymbol = showCurrencySymbolAfterAmount ? '' : localSymbol;
+	const trailingSymbol = showCurrencySymbolAfterAmount ? localSymbol : '';
+
+	return `${leadingSymbol}${space}${formatPriceValue(
 		price,
 		currency,
 		truncate,
 		truncateAfter,
-	)}`;
+		lang,
+	)} ${trailingSymbol}`;
 };
 
 export const floorPrice = price => {
@@ -71,16 +89,33 @@ export const formatPriceValue = (
 	currency,
 	truncate = false,
 	truncateAfter = 3,
+	lang,
 ) => {
 	const { precision } = currency;
 	const priceAsString = toFixedWithPrecision(
 		parseFloat(price),
 		precision || 2,
 	);
+
+	const replaceDotByCommaInPrice = LANGS_WITH_COMMA_IN_PRICE.includes(lang);
+
 	if (truncate) {
-		return truncateNumber(parseFloat(priceAsString), truncateAfter);
+		const truncatedPrice = truncateNumber(
+			parseFloat(priceAsString),
+			truncateAfter,
+		);
+		return replaceDotByCommaInPrice
+			? replaceDotByComma(truncatedPrice)
+			: truncatedPrice;
 	}
-	return stripUnnecessaryDecimals(parseFloat(priceAsString).toLocaleString());
+
+	const priceWithUnNecessaryDecimalsStripped = stripUnnecessaryDecimals(
+		parseFloat(priceAsString).toFixed(precision).toLocaleString(),
+	);
+
+	return replaceDotByCommaInPrice
+		? replaceDotByComma(priceWithUnNecessaryDecimalsStripped)
+		: priceWithUnNecessaryDecimalsStripped;
 };
 
 export const truncateNumber = (num = 0, truncateAfter = 3) => {

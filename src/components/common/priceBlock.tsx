@@ -27,6 +27,7 @@ export const StyledPriceBlock = styled.div`
 	grid-column-gap: 0.8em;
 	align-items: end;
 	text-transform: uppercase;
+	margin-right: 1rem;
 
 	.tour-price {
 		grid-column: 1 / 2;

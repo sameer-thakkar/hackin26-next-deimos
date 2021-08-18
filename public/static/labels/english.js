@@ -193,6 +193,12 @@ export const EN = {
 	VP_TITLE_SELECT_TIME: 'Select your starting time',
 	VP_TITLE_SELECT_PREFERENCE: 'Select your preference',
 	VP_YOUR_STARTING_TIME: 'Your starting time',
+	BOOKING_PAGE_TIME: {
+		HOUR: ' hr',
+		HOURS: ' hrs',
+		MINUTE: ' min',
+		MINUTES: ' mins',
+	},
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
 		normal: 'Tickets unavailable ',
@@ -1724,6 +1730,7 @@ export const EN = {
 	//collection page/footer
 	PLUS_MORE: '+{0} more',
 
+	// Combos
 	SELECT_TICKET: 'Select Ticket',
 	SELECT_PREFERRED_DATE: 'Select your preferred date',
 	SELECT_PREFERRED_TIME: 'Select your preferred time',

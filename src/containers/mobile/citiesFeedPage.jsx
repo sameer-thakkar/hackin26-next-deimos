@@ -74,6 +74,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 const CityPageWrapper = styled.div`
 	.heading-text {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		max-width: 69%;
 		color: ${colors.GREY['44']};
 	}
 

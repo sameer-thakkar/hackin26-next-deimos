@@ -36,11 +36,19 @@ export const formatDurationToHoursMinutes = durationInMillis => {
 	}
 
 	if (hours > 0) {
-		res = `${res} ${hours} hr${hours > 1 ? 's' : ''}`;
+		res = `${res} ${hours}${
+			hours > 1
+				? strings.BOOKING_PAGE_TIME.HOURS
+				: strings.BOOKING_PAGE_TIME.HOUR
+		}`;
 	}
 
 	if (minutes > 0) {
-		res = `${res} ${minutes} min${minutes > 1 ? 's' : ''}`;
+		res = `${res} ${minutes}${
+			minutes > 1
+				? strings.BOOKING_PAGE_TIME.MINUTES
+				: strings.BOOKING_PAGE_TIME.MINUTE
+		}`;
 	}
 
 	return res.trim();

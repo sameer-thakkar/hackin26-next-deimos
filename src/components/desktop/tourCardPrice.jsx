@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { getPriceTag } from 'Utils/pricingUtils';
 import { formatPrice } from 'Utils/gen';
+import { strings } from 'Constants/strings';
 
 const TourCardPrice = ({ inventory, priceProfileMap, currency }) => {
 	const { price, originalPrice, discount, discountInPercent } = getPriceTag(
@@ -23,7 +24,12 @@ const TourCardPrice = ({ inventory, priceProfileMap, currency }) => {
 			</div>
 			{discount && discount >= 3 ? (
 				<div className='discount'>
-					<span>{`${discountInPercent.toFixed()}% OFF`}</span>
+					<span>
+						{strings.formatString(
+							strings.VPPI_DISCOUNT,
+							discountInPercent.toFixed(),
+						)}
+					</span>
 				</div>
 			) : null}
 		</div>

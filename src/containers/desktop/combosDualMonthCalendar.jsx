@@ -18,7 +18,7 @@ import {
 	getLastAndFirstDayOfMonthAndYear,
 	localDateToJsDate,
 } from 'Utils/dateUtils';
-import { formatPrice, formatPriceValue } from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import DateBig, {
 	DateBigWrapper,
 } from 'Components/desktop/productPageRevamped/dateBig';

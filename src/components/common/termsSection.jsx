@@ -67,6 +67,8 @@ const TermsSection = ({
 			<Link href={privacyPolicyLink} target='_blank'>
 				<a>{strings.PMPCMN_TERMS_4}</a>
 			</Link>
+			{/* Only for DE */}
+			{strings.PMPCMN_TERMS_5}
 		</Text>
 	</StyledTermsSection>
 );

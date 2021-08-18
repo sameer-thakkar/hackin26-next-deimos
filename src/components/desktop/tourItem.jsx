@@ -100,7 +100,7 @@ class TourItem extends React.Component {
 					<LSpan>
 						{isFlexi
 							? `${nextAvailable.nextAvailableDate}, ${strings.VPVI_FLEX_ENTRY} →`
-							: `${nextAvailable.nextAvailableDate} ${nextAvailable.nextAvailableTime} →`}
+							: `${nextAvailable.nextAvailableDate}, ${nextAvailable.nextAvailableTime} →`}
 					</LSpan>
 				</div>
 			</div>

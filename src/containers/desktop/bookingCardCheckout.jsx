@@ -336,10 +336,12 @@ class BookingCardCheckout extends React.Component {
 		);
 
 	getBookingCardInfo = () => {
-		const { product, booking, pricing } = this.props;
+		const { product, booking, pricing, lang = 'en' } = this.props;
 		const { name, averageRating: avgRating, hasFreeCancellation } = product;
 		const address = getAddressAsString(product);
-		const slotDesc = getSlotDescription(booking, pricing, product);
+
+		const slotDesc = getSlotDescription(booking, pricing, product, lang);
+
 		const ticketDesc =
 			this.flowType === BOOKING_FLOW_TYPE.SEATMAP
 				? getTicketDescriptionfromSeatmapUtils(booking, pricing)
@@ -1455,7 +1457,7 @@ class BookingCardCheckout extends React.Component {
 }
 
 const mapStateToProps = (state, ownProps) => {
-	const { id } = ownProps.router.query;
+	const { id, lang } = ownProps.router.query;
 	const product = getProduct(state, id);
 	const pricing = getPricing(state, id);
 	const booking = getBooking(state, id);
@@ -1471,6 +1473,7 @@ const mapStateToProps = (state, ownProps) => {
 	);
 	return {
 		id,
+		lang,
 		product,
 		pricing,
 		booking,

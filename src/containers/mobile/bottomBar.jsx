@@ -7,6 +7,7 @@ import styled from 'styled-components';
 
 import {
 	getBooking,
+	getCurrentLanguageCode,
 	getPricing,
 	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
@@ -14,7 +15,7 @@ import { isFlexiStart, isSingleTourProduct } from 'Utils/bookingFlowUtils';
 import Button from 'Components/common/button';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
-import { BOOKING_FLOW_STAGE } from 'Constants/constants';
+import { BOOKING_FLOW_STAGE, DAY_DATE_MONTH_FORMAT } from 'Constants/constants';
 import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
 import Conditional from 'Components/common/conditional';
 import { notify } from 'Components/common/notify';
@@ -133,6 +134,7 @@ const BottomBarElements = ({
 	 * 1. Tour name in Mt case
 	 * 2. Date in St case
 	 */
+
 	const getTitleText = () => {
 		const { selectedDate, selectedTourId } = booking;
 
@@ -141,7 +143,7 @@ const BottomBarElements = ({
 		}
 		if (isSingleTourProduct(pricing.get('inventoryStructure'))) {
 			return selectedDate && !instantCheckout
-				? moment(selectedDate).format('ddd, MMM D, YYYY')
+				? moment(selectedDate).format(`${DAY_DATE_MONTH_FORMAT}, YYYY`)
 				: null;
 		}
 		return getTourFromTourId(selectedTourId)?.get('variantName');

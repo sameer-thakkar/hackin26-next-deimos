@@ -1741,5 +1741,13 @@ export const RESERVATION_TYPE = {
 	PREVIOUS: 'PREVIOUS',
 };
 
+export const DAY_DATE_MONTH_FORMAT = 'ddd, D MMM';
+
+export const TRAILING_CURRENCY_SYMBOLS_LANGS = ['it', 'de', 'fr', 'es'];
+export const LANGS_WITH_COMMA_IN_PRICE = ['de', 'es', 'fr', 'pt', 'it', 'nl'];
+
+export const DE_TIME_SUFFIX = 'Uhr';
+
 export const DEFAULT_REVIEWER_DP =
 	'https://cdn-s3-open.headout.com/reviews/default.png';
+

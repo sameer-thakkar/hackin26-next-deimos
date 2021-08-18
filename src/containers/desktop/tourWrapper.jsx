@@ -19,7 +19,11 @@ import fonts from 'Static/typography/fonts';
 import { strings } from 'Constants/strings';
 import TourItem from 'Components/desktop/tourItem';
 import Button from 'Components/common/button';
-import { BOOKING_FLOW_STAGE, FLEXIBLE_START_TIME } from 'Constants/constants';
+import {
+	BOOKING_FLOW_STAGE,
+	DAY_DATE_MONTH_FORMAT,
+	FLEXIBLE_START_TIME,
+} from 'Constants/constants';
 import {
 	getHost,
 	getPricing,
@@ -417,8 +421,10 @@ const TourWrapper = ({
 		return inventoryMap.getIn([nextAvailableDate, id, 0]);
 	};
 
+
 	const getNextAvailableInfo = id => {
 		const nextDatesAvailable = getNextDatesAvailable(id);
+    
 		if (nextDatesAvailable.size > 0) {
 			const nextAvailableInfo = getNextAvailableTime(
 				nextDatesAvailable,
@@ -431,7 +437,7 @@ const TourWrapper = ({
 			if (nextAvailableTime && nextAvailableDate) {
 				nextAvailableDate = moment(
 					localDateToJsDate(nextAvailableDate),
-				).format('MMM, D ddd');
+				).format(DAY_DATE_MONTH_FORMAT);
 				nextAvailableTime = getHumanReadableTime(nextAvailableTime);
 				return {
 					nextAvailableDate,
@@ -718,6 +724,7 @@ const TourWrapper = ({
 		// both inventory unavailable case, assume equal, no sorting logic
 		return 0;
 	};
+
 
 	if (!selectedDate || !selectedTime) {
 		return <LSpan>{strings.SELECT_DATE_AND_TIME}</LSpan>;

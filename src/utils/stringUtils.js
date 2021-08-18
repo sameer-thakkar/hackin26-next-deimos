@@ -85,6 +85,8 @@ export const stripUnnecessaryDecimals = string => {
 	return string.replace(/\.0+$/, '');
 };
 
+export const replaceDotByComma = string => string.replace(/\./, ',');
+
 export const joinScripts = scripts =>
 	scripts.reduce((script, allScripts) => `${allScripts} \n ${script}`, '');
 

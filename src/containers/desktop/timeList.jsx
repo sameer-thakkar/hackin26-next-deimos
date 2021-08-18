@@ -5,6 +5,7 @@ import moment from 'moment';
 /* Utils */
 import {
 	getBooking,
+	getCurrentLanguageCode,
 	getPricing,
 	getProduct,
 	isDigitalExperienceCity,
@@ -322,21 +323,25 @@ class TimeList extends React.PureComponent {
 		hasSingleTour,
 		isFlexi,
 		tourObject,
-	) => (
-		<TimeListItem
-			key={timeSlot}
-			showTimezone={this.props.isDigitalExperienceCity}
-			inventory={inventory}
-			timeSlot={timeSlot}
-			isActive={isActive}
-			priceTag={priceTag}
-			singleTimeSlotMode={singleTimeSlotMode}
-			onDropDownItemSelect={this.onDropDownItemSelect}
-			hasSingleTour={hasSingleTour}
-			isFlexi={isFlexi}
-			tourObject={tourObject}
-		/>
-	);
+	) => {
+		const { lang = 'en', isDigitalExperienceCity } = this.props;
+		return (
+			<TimeListItem
+				key={timeSlot}
+				showTimezone={isDigitalExperienceCity}
+				inventory={inventory}
+				timeSlot={timeSlot}
+				isActive={isActive}
+				priceTag={priceTag}
+				singleTimeSlotMode={singleTimeSlotMode}
+				onDropDownItemSelect={this.onDropDownItemSelect}
+				hasSingleTour={hasSingleTour}
+				isFlexi={isFlexi}
+				tourObject={tourObject}
+				lang={lang}
+			/>
+		);
+	};
 
 	getSingleTimeSingleTourTime = () => {
 		const {
@@ -464,6 +469,7 @@ class TimeList extends React.PureComponent {
 
 const mapStateToProps = (state, ownProps) => ({
 	pricing: getPricing(state, ownProps.id),
+	lang: getCurrentLanguageCode(state),
 	booking: getBooking(state, ownProps.id),
 	product: getProduct(state, ownProps.id),
 	isDigitalExperienceCity: isDigitalExperienceCity(state),

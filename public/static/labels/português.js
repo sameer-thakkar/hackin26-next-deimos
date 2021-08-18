@@ -78,12 +78,12 @@ export const PT = {
 	// bookButtonCard.jsx
 	BBC_FROM: 'a partir de',
 	BBC_BEST_DISCOUNT: 'até {0}% de desconto',
-	BBC_SAVE_DISCOUNT: 'Você economizou {0}%',
+	BBC_SAVE_DISCOUNT: 'Economize {0}%',
 	BBC_CTA_SELECT_DATE: 'Selecione uma data',
 	BBC_CTA_PICK_DATE: 'Escolha uma data',
 	BBC_BEST_PRICE: 'Garantia de melhor preço',
 	BBC_CASHBACK_INFO:
-		'Você recebe {0} em cashback ao comprar esta experiência ' +
+		'Você recebe {0} em cashback ao comprar esta experiência. ' +
 		'O valor em cashback será automaticamente adicionado a sua conta Headout e poderá ser utilizado em sua próxima reserva com a Headout.',
 	BBC_LOGIN_INFO:
 		'Faça login e receba {0} em Cashback como créditos Headout. ' +
@@ -195,6 +195,12 @@ export const PT = {
 	VP_TITLE_SELECT_TIME: 'Selecione um horário de início',
 	VP_TITLE_SELECT_PREFERENCE: 'Selecione uma opção',
 	VP_YOUR_STARTING_TIME: 'Horário de início',
+	BOOKING_PAGE_TIME: {
+		HOUR: 'h',
+		HOURS: 'h',
+		MINUTE: 'min',
+		MINUTES: 'min',
+	},
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
 		normal: 'Ingressos não disponíveis',
@@ -232,13 +238,13 @@ export const PT = {
 	VPTLI_ENTER_INFO: 'Entre quando preferir no horário de funcionamento',
 
 	// priceInfo.jsx
-	VPPI_DISCOUNT: '{0}% DE DESCONTO',
+	VPPI_DISCOUNT: 'Desconto de {0}%',
 
 	// tourItem.jsx
 	VPVI_TICKETS_LEFT: 'Apenas {0} ingressos restantes',
 	VPVI_TICKET_LEFT: 'Apenas 1 ingresso restante',
 	VPVI_SELLING_FAST: 'Rápido, está esgotando!',
-	VPVI_NEXT_AVAIL: 'próxima disponibilidade às',
+	VPVI_NEXT_AVAIL: 'próxima disponibilidade',
 	VPVI_FLEX_ENTRY: 'Entrada flexível',
 	VPVI_FREE_AUDIOGUIDE: 'Guia de áudio gratuito',
 
@@ -599,7 +605,7 @@ export const PT = {
 		title: 'Número do cartão',
 		hint: 'Insira o número do cartão',
 	},
-	PMP_CARD_EXPIRY: { title: 'Vencimento', hint: 'MV/AV' },
+	PMP_CARD_EXPIRY: { title: 'Vencimento', hint: 'MM/AA' },
 	PMP_CARD_CVV: { title: 'CVV', hint: '' },
 	PMP_HOLDER_NAME: {
 		title: 'Nome do titular',
@@ -858,8 +864,8 @@ export const PT = {
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'Ir para a Home',
 	CMN_ABOUT_US: 'Sobre nós',
-	CMN_SIGN_IN: 'Faça login',
-	CMN_DOWNLOAD_APP: 'Baixe o app',
+	CMN_SIGN_IN: 'Fazer login',
+	CMN_DOWNLOAD_APP: 'Baixar o app',
 	CMN_BACK: 'VOLTAR',
 	CMN_AWESOME: 'Incrível!',
 	CMN_NOTIFY_YOU: 'Entraremos em contato com você.',
@@ -886,7 +892,7 @@ export const PT = {
 	CMN_NOTE: 'NOTA:',
 	CMN_PROCESSING: 'Processando',
 	CMN_NEXT: 'CONTINUAR',
-	CMN_SELECT: 'SELECIONE',
+	CMN_SELECT: 'SELECIONAR',
 	CMN_SOLD_OUT: 'ESGOTADO',
 	CMN_BOOK: 'RESERVAR',
 	CMN_DETAILS: { view: 'Ver detalhes', hide: 'Ocultar detalhes' },
@@ -1869,4 +1875,12 @@ export const PT = {
 	WELCOME_TOAST: 'Bem-vindo(a) {0}',
 	//collection page/footer
 	PLUS_MORE: '+{0} mais',
+
+	// Combos
+	AVAILABLE_ONLY_ON_DATE: 'A experiência está disponível apenas nesta data.',
+	AVAILABLE_ONLY_ON_TIME:
+		'A experiência está disponível apenas neste horário.',
+	AVAILABLE_ONLY_ON_DATE_TIME:
+		'A experiência está disponível apenas nesta data e horário.',
+	UNAVAILABLE_ON_DATE: 'Indisponível nesta data.',
 };

@@ -84,7 +84,7 @@ export const IT = {
 	BBC_CTA_SELECT_DATE: 'Seleziona una data',
 	BBC_BEST_PRICE: 'Miglior prezzo garantito',
 	BBC_CASHBACK_INFO:
-		'Quando prenoti questa esperienza, riceverai un Cashback del {0} ' +
+		'Quando prenoti questa esperienza, riceverai un Cashback del {0}. ' +
 		'Il tuo Cashback verrà automaticamente accreditato sul tuo account Headout e potrai utilizzarlo per qualsiasi futura prenotazione con noi.',
 	BBC_LOGIN_INFO:
 		'Registrati e riscatta {0} di Cashback sotto forma di Crediti Headout. ' +
@@ -198,8 +198,15 @@ export const IT = {
 	VP_TITLE_TIME: 'Orario di inizio',
 	VP_TITLE_SHOWTIME: 'Seleziona un orario',
 	VP_TITLE_SELECT_TIME: "Seleziona l'orario di inizio",
+	VP_TITLE_SELECT_PREFERENCE: "Seleziona l'opzione che preferisci",
 	VP_TITLE_SELECT_VARIANT: 'Seleziona la variante desiderata',
 	VP_YOUR_STARTING_TIME: 'Il tuo orario di inizio',
+	BOOKING_PAGE_TIME: {
+		HOUR: ' ora',
+		HOURS: ' ore',
+		MINUTE: ' min',
+		MINUTES: ' min',
+	},
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
 		normal: 'I biglietti non sono disponibili ',
@@ -238,7 +245,7 @@ export const IT = {
 	VPTLI_ENTER_INFO: "Entra in qualsiasi momento nell'orario di servizio",
 
 	// priceInfo.jsx
-	VPPI_DISCOUNT: '{0}% DI SCONTO`',
+	VPPI_DISCOUNT: 'Sconto del {0}%',
 
 	// tourItem.jsx
 	VPVI_TICKETS_LEFT: 'Solo {0} biglietti rimasti',
@@ -800,6 +807,7 @@ export const IT = {
 	CP_BREAKUP_SECTION_TYPES: {
 		CASHBACK: {
 			GUEST: 'Registrati e riscatta {0} in Cashback',
+			LOGGED_IN: 'Riceverai {0} in Cashback!',
 		},
 		COUPON_DISCOUNT: 'Buono sconto',
 		DISCOUNT: 'Sconto',
@@ -881,7 +889,7 @@ export const IT = {
 	CMN_GO_HOME: 'Vai alla Home Page',
 	CMN_ABOUT_US: 'Chi siamo',
 	CMN_SIGN_IN: 'Accedi',
-	CMN_DOWNLOAD_APP: "Scarica l'applicazione",
+	CMN_DOWNLOAD_APP: "Scarica l'App",
 	CMN_BACK: 'INDIETRO',
 	CMN_AWESOME: 'Fantastico!',
 	CMN_NOTIFY_YOU: 'Ti invieremo una notifica.',
@@ -1132,7 +1140,7 @@ export const IT = {
 	SVG_FLOW_VIEW_DESC:
 		'I tuoi posti a sedere saranno vicini e con vista non ostruita da ostacoli',
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
-	YOU_SAVED: 'Salvataggio effettuato',
+	YOU_SAVED: 'Puoi risparmiare',
 	//tourWrapper.jsx
 	SELECT_DATE_AND_TIME: 'Seleziona data e ora',
 	//singleDate.jsx
@@ -1788,4 +1796,13 @@ export const IT = {
 	WELCOME_TOAST: 'Ciao {0}',
 	//collection page/footer
 	PLUS_MORE: '+{0} da vedere',
+
+	//Combos
+	AVAILABLE_ONLY_ON_DATE:
+		'Questa esperienza è disponibile solo in questa data',
+	AVAILABLE_ONLY_ON_TIME:
+		'Questa esperienza è disponibile solo in questo orario',
+	AVAILABLE_ONLY_ON_DATE_TIME:
+		'Questa esperienza è disponibile solo in questa data e ora',
+	UNAVAILABLE_ON_DATE: 'Non disponibile in questa data',
 };
