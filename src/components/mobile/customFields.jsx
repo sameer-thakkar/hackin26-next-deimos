@@ -793,9 +793,8 @@ class CustomFields extends React.Component {
 					<FormElement
 						size='full'
 						title={strings.PMPCMN_CONFIRM_EMAIL}
-						subtitle={' '}
+						subtitle={strings.CPUD_CONFIRM_EMAIL_HELPER_TEXT}
 						error={this.verifyEmailError}
-						noSubtitle
 					>
 						<Input
 							key={index}

@@ -586,6 +586,7 @@ export const FR = {
 	PMPCMN_CARD_SECURE_TEXT:
 		'Les détails de votre carte sont sécurisés grâce à un cryptage SSL 2048 bits.',
 	CPUD_EMAIL_HELPER_TEXT: 'Nous vous enverrons vos billets ici.',
+	CPUD_CONFIRM_EMAIL_HELPER_TEXT: 'Pour être sûr que tout est correct',
 	CPUD_PHONE_HELPER_TEXT:
 		'Nous vous tiendrons au courant des mises à jour ici.',
 	CPUD_ERROR_PHONE: 'Veuillez introduire un numéro de téléphone valide.',

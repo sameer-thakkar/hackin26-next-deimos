@@ -579,6 +579,7 @@ export const DE = {
 	PMPCMN_CARD_SECURE_TEXT:
 		'Ihre Kartendaten werden mit 2048-bit SSL-Verschlüsselung gesichert.',
 	CPUD_EMAIL_HELPER_TEXT: 'Ihre Tickets werden an diese Adresse geschickt',
+	CPUD_CONFIRM_EMAIL_HELPER_TEXT: 'Und zur Sicherheit gleich noch einmal',
 	CPUD_PHONE_HELPER_TEXT: 'Für etwaige Updates',
 	CPUD_ERROR_PHONE: 'Bitte eine gültige Telefonnummer eingeben',
 	CP_CONFIRM_NAVIGATION:

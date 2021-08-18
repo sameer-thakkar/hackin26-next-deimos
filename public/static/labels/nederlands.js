@@ -563,6 +563,7 @@ export const NL = {
 	PMPCMN_CARD_SECURE_TEXT:
 		'Uw kaartgegevens zijn beveiligd met 2048-bits SSL-codering.',
 	CPUD_EMAIL_HELPER_TEXT: 'We sturen je kaartjes hierheen',
+	CPUD_CONFIRM_EMAIL_HELPER_TEXT: 'Zo weten we zeker dat het correct is',
 	CPUD_PHONE_HELPER_TEXT: 'We kunnen hier contact opnemen voor updates',
 	CPUD_ERROR_PHONE: 'Voer een geldig telefoonnummer in',
 	CP_CONFIRM_NAVIGATION:

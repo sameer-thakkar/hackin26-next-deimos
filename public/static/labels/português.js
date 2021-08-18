@@ -570,6 +570,7 @@ export const PT = {
 	PMPCMN_FULL_NAME: 'Nome Completo',
 	PMPCMN_CARD_SECURE_TEXT:
 		'Os detalhes do seu cartão estão protegidos com criptografia SSL de 2048 bits.',
+	CPUD_CONFIRM_EMAIL_HELPER_TEXT: 'Só para garantir que está correto',
 	CPUD_EMAIL_HELPER_TEXT: 'Enviaremos seus ingressos aqui',
 	CPUD_PHONE_HELPER_TEXT:
 		'Podemos entrar em contato para atualizações por aqui',

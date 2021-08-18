@@ -600,6 +600,7 @@ export const ES = {
 	PMPCMN_CARD_SECURE_TEXT:
 		'Los datos de tu tarjeta están protegidos con cifrado SSL de 2048 bits.',
 	CPUD_EMAIL_HELPER_TEXT: 'Enviaremos tus entradas a este correo',
+	CPUD_CONFIRM_EMAIL_HELPER_TEXT: 'Para asegurarnos de que está correcto',
 	CPUD_PHONE_HELPER_TEXT:
 		'Es posible que te enviemos actualizaciones por este medio',
 	CPUD_ERROR_PHONE: 'Por favor introduce un número de teléfono válido',
