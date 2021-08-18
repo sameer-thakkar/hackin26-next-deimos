@@ -17,6 +17,7 @@ import { strings } from 'Constants/strings';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
 import Conditional from 'Components/common/conditional';
+import { notify } from 'Components/common/notify';
 
 const BottomBarWrapper = styled.div`
 	width: 100%;
@@ -84,13 +85,15 @@ const BottomBarElements = ({
 	pricing,
 	nextUrl,
 	nextRoute,
-	replaceUrl,
+	error,
 	show,
 	isDigitalExperienceCity,
 	instantCheckout,
 }) => {
 	const onClick = () => {
-		if (nextUrl) {
+		if (error) {
+			notify.show(error, 'error', 3000);
+		} else if (nextUrl) {
 			Router.push(nextRoute, nextUrl);
 		} else {
 			const stage = BOOKING_FLOW_STAGE.CHECKOUT;

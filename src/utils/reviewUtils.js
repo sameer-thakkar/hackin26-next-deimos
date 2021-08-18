@@ -3,15 +3,22 @@ import {
 	getCityDisplayName,
 	getURLSlugForEntity as getCanonicalURLfromProductUtils,
 } from './productUtils';
+import { DEFAULT_REVIEWER_DP } from 'Constants/constants';
 
 export const getReviewsWithImageUrls = (tgId, reviews) => {
 	if (!reviews) return null;
 
-	// we have images from 1-200 for https://cdn-s3-open.headout.com/reviews/<NUM>.jpg
 	return reviews
 		.filter(review => !!review.get('content').length)
 		.map((review, index) => {
+			// Sets a default DP for 50% of the reviewers
+			if (Math.random() >= 0.5) {
+				return review.set('reviewerImageUrl', DEFAULT_REVIEWER_DP);
+			}
+
+			// we have images from 1-200 for https://cdn-s3-open.headout.com/reviews/<NUM>.jpg
 			const n = ((tgId + index) % 200) + 1;
+
 			return review.set(
 				'reviewerImageUrl',
 				`https://cdn-s3-open.headout.com/reviews/${n}.jpg`,

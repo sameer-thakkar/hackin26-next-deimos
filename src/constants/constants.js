@@ -1740,3 +1740,6 @@ export const RESERVATION_TYPE = {
 	UPCOMING: 'UPCOMING',
 	PREVIOUS: 'PREVIOUS',
 };
+
+export const DEFAULT_REVIEWER_DP =
+	'https://cdn-s3-open.headout.com/reviews/default.png';

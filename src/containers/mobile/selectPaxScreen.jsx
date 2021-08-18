@@ -51,6 +51,7 @@ import {
 	getLocationObjectFromRouter,
 	getSanitizedPaxQuery,
 } from 'Utils/urlUtils';
+import { getCustomerCount } from 'Utils/validationUtils';
 
 class selectPaxScreen extends React.PureComponent {
 	static propTypes = {
@@ -183,9 +184,16 @@ class selectPaxScreen extends React.PureComponent {
 			pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 			isDiscountedFutures: isDiscountedFutureProduct,
 		});
+
 		if (!selectedDate || !selectedTime) {
 			return null;
 		}
+
+		let paxError = '';
+		if (getCustomerCount({ selectionMap, groupSize }) < 1) {
+			paxError = strings.CP_VALIDATION_TEXT.SINGULAR;
+		}
+
 		return (
 			<div className='p-lr-20 p-b-20'>
 				<SlideUpPopup
@@ -227,6 +235,7 @@ class selectPaxScreen extends React.PureComponent {
 					replaceUrl={true}
 					isDiscountedFutureProduct={isDiscountedFutureProduct}
 					instantCheckout={instantCheckout}
+					error={paxError}
 				/>
 			</div>
 		);
