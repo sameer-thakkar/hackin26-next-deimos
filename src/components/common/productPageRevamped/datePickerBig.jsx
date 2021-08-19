@@ -177,16 +177,16 @@ export class DatePickerBig extends React.Component {
 	getMinInventoryMap = () => this.minInventoryMap;
 
 	getDateComp = (date, priceTag, key) => {
-		let priceAsString = '';
-		let cutPriceAsString = '';
+		let displayPrice;
+		let displayCutPrice;
+		let displayCurrency;
 		let isMinPriceDate = false;
 		if (priceTag) {
 			const { price, originalPrice, currency } = priceTag;
-			priceAsString = formatPrice(floorPrice(price), currency, true);
-			cutPriceAsString =
-				originalPrice > price
-					? formatPrice(floorPrice(originalPrice), currency, true)
-					: '';
+			displayCurrency = currency;
+			displayPrice = floorPrice(price);
+			displayCutPrice =
+				originalPrice > price ? floorPrice(originalPrice) : null;
 			isMinPriceDate =
 				price === getProductListingPriceValue(this.props.product);
 		}
@@ -194,8 +194,9 @@ export class DatePickerBig extends React.Component {
 			<DateBig
 				isAvailable={Boolean(priceTag)}
 				dateAsString={String(date.getDate())}
-				priceAsString={priceAsString}
-				cutPriceAsString={cutPriceAsString}
+				price={displayPrice}
+				cutPrice={displayCutPrice}
+				currency={displayCurrency}
 				onClick={
 					priceTag
 						? () => this.onDateSelected(format(date, 'yyyy-mm-dd'))

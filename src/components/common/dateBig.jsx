@@ -12,23 +12,18 @@ const DateBig = ({
 	isSeatMap,
 	selectedDate,
 	fullDate,
-	priceAsString,
-	cutPriceAsString,
-	localSymbol,
+	price,
+	cutPrice,
+	currency,
 	isMinPrice,
 	unavailableText,
 	onClick,
 	isSoldOut = false,
 	isComparisonTable,
 }) => {
-	const hasLocalSymbol = !!(localSymbol && localSymbol.length === 1);
-	const cutPriceDiv = cutPriceAsString ? (
+	const cutPriceDiv = cutPrice ? (
 		<div className='cut-price'>
-			<span>
-				{formatPrice(cutPriceAsString, {
-					localSymbol: hasLocalSymbol ? localSymbol : '',
-				})}
-			</span>
+			<span>{formatPrice(cutPrice, currency)}</span>
 		</div>
 	) : (
 		''
@@ -42,11 +37,7 @@ const DateBig = ({
 			{isAvailable ? (
 				<div className='price-wrapper'>
 					<div className={`price ${isMinPrice ? 'min-price' : ''}`}>
-						<span>
-							{formatPrice(priceAsString, {
-								localSymbol: hasLocalSymbol ? localSymbol : '',
-							})}
-						</span>
+						<span>{formatPrice(price, currency)}</span>
 					</div>
 					{cutPriceDiv}
 				</div>
@@ -90,12 +81,12 @@ const DateBig = ({
 
 DateBig.propTypes = {
 	dateAsString: PropTypes.string,
-	cutPriceAsString: PropTypes.string,
-	priceAsString: PropTypes.string,
+	cutPrice: PropTypes.number,
+	price: PropTypes.number,
 	isAvailable: PropTypes.bool.isRequired,
 	isEmpty: PropTypes.bool.isRequired,
 	isMinPrice: PropTypes.bool,
-	localSymbol: PropTypes.string,
+	currency: PropTypes.object,
 	onClick: PropTypes.func,
 	isSeatMap: PropTypes.bool,
 	fullDate: PropTypes.string,

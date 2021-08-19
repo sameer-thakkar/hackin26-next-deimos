@@ -47,8 +47,8 @@ export const getProfileText = (ageFrom, ageTo) => {
 
 /**
  * Formats the price with currency symbol and its precision
- * @param price: Price Value as a Number
- * @param currency: Currency object with localSymbol and precision
+ * @param {number} price: Price Value as a Number
+ * @param {object} currency: Currency object with localSymbol and precision
  * @param truncate: Boolean value which governs whether the resulting price is truncated or not
  * @param truncateAfter: Integer that specifies the minimum digits a number should be for it to be truncated (truncate parameter should be true)
  */
@@ -58,6 +58,8 @@ export const formatPrice = (
 	truncate = false,
 	truncateAfter = 3,
 ) => {
+	if (!price) return;
+
 	const { localSymbol } = currency;
 	let space = '';
 	if (isAlphabeticString(localSymbol)) space = ' ';

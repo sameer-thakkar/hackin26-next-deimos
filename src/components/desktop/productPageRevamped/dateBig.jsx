@@ -5,6 +5,7 @@ import styled, { css } from 'styled-components';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import { formatPrice } from 'Utils/gen';
 
 const selectedAndHoveredDate = css`
 	border-radius: 0.8rem;
@@ -87,12 +88,12 @@ const Price = styled.div`
 class DateBig extends React.Component {
 	static propTypes = {
 		dateAsString: PropTypes.string,
-		cutPriceAsString: PropTypes.string,
-		priceAsString: PropTypes.string,
+		cutPrice: PropTypes.number,
+		price: PropTypes.number,
 		isAvailable: PropTypes.bool,
 		isEmpty: PropTypes.bool,
 		isMinPrice: PropTypes.bool,
-		localSymbol: PropTypes.string,
+		currency: PropTypes.object,
 		onClick: PropTypes.func,
 		isSeatMap: PropTypes.bool,
 		fullDate: PropTypes.string,
@@ -106,18 +107,15 @@ class DateBig extends React.Component {
 
 	getPriceDiv = () => {
 		const {
-			priceAsString,
-			cutPriceAsString,
+			price,
+			cutPrice,
 			isAvailable,
-			localSymbol,
+			currency,
 			isMinPrice,
 		} = this.props;
-		const hasLocalSymbol = !!(localSymbol && localSymbol.length === 1);
-		const cutPriceDiv = cutPriceAsString ? (
+		const cutPriceDiv = cutPrice ? (
 			<div className='cut-price'>
-				<span>{`${
-					hasLocalSymbol ? localSymbol : ''
-				}${cutPriceAsString}`}</span>
+				<span>{formatPrice(price, currency)}</span>
 			</div>
 		) : (
 			''
@@ -125,9 +123,9 @@ class DateBig extends React.Component {
 		return isAvailable ? (
 			<PriceWrapper>
 				<Price className={`${isMinPrice ? 'min-price' : ''}`}>
-					<span className='price'>{`${
-						hasLocalSymbol ? localSymbol : ''
-					}${priceAsString}`}</span>
+					<span className='price'>
+						{formatPrice(price, currency)}
+					</span>
 				</Price>
 				{cutPriceDiv}
 			</PriceWrapper>

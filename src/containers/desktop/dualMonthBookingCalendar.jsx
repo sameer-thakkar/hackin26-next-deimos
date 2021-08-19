@@ -199,10 +199,12 @@ class BookingCalendarPopup extends DatePickerBigBase {
 
 	getDateComp = (date, priceTag, key) => {
 		const { selectedDate } = this.props;
-		let priceAsString = '';
+		let displayPrice;
+		let displayCurrency;
 		if (priceTag) {
 			const { price, currency } = priceTag;
-			priceAsString = formatPrice(price, currency, true);
+			displayPrice = price;
+			displayCurrency = currency;
 		}
 		const selectedDateAsString = String(selectedDate);
 		const fullDateAsString = format(date, 'yyyy-mm-dd');
@@ -210,8 +212,8 @@ class BookingCalendarPopup extends DatePickerBigBase {
 			<DateBig
 				isAvailable={Boolean(priceTag)}
 				dateAsString={String(date.getDate())}
-				priceAsString={priceAsString}
-				cutPriceAsString={''}
+				price={displayPrice}
+				currency={displayCurrency}
 				onClick={() => this.onClickDateBig(priceTag, date)}
 				isEmpty={false}
 				key={key}

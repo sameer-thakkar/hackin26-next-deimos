@@ -400,10 +400,12 @@ const BookingCalendarPopup = ({
 					onClose();
 				}
 			};
-			let priceAsString = '';
+			let displayPrice;
+			let displayCurrency;
 			if (priceTag) {
 				const { price, currency } = priceTag;
-				priceAsString = formatPrice(price, currency, true);
+				displayPrice = price;
+				displayCurrency = currency;
 			}
 			const selectedDateAsString = String(selectedDate);
 			const fullDateAsString = format(date, 'yyyy-mm-dd');
@@ -412,9 +414,9 @@ const BookingCalendarPopup = ({
 					isAvailable={Boolean(priceTag)}
 					unavailableText={''}
 					dateAsString={String(date.getDate())}
-					priceAsString={priceAsString}
+					price={displayPrice}
+					currency={displayCurrency}
 					isSoldOut={availability === INVENTORY_STATUS.CLOSED}
-					cutPriceAsString={''}
 					onClick={() => onDateSelected(fullDateAsString)}
 					isEmpty={false}
 					key={key}

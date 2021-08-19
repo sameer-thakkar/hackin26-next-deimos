@@ -178,29 +178,30 @@ export class DatePickerBig extends React.Component {
 
 	getDateComp = (date, priceTag, key) => {
 		const { isComparisonTable, product } = this.props;
-		let priceAsString = '';
-		let cutPriceAsString = '';
+		let priceToShow;
+		let cutPriceToShow;
 		let isMinPriceDate = false;
+		let displayCurrency;
 		if (priceTag) {
 			const { price, originalPrice, currency } = priceTag;
-			priceAsString = formatPrice(floorPrice(price), currency, true);
-			cutPriceAsString =
-				originalPrice > price
-					? formatPrice(floorPrice(originalPrice), currency, true)
-					: '';
+			displayCurrency = currency;
+			priceToShow = floorPrice(price);
+			cutPriceToShow =
+				originalPrice > price ? floorPrice(originalPrice) : null;
 			isMinPriceDate = price === getProductListingPriceValue(product);
 		}
 		return (
 			<DateBig
 				isAvailable={Boolean(priceTag)}
 				dateAsString={String(date.getDate())}
-				priceAsString={priceAsString}
-				cutPriceAsString={cutPriceAsString}
+				price={priceToShow}
+				cutPrice={cutPriceToShow}
 				onClick={
 					priceTag
 						? () => this.onDateSelected(format(date, 'yyyy-mm-dd'))
 						: null
 				}
+				currency={displayCurrency}
 				isEmpty={false}
 				isMinPrice={isMinPriceDate}
 				isComparisonTable={isComparisonTable}

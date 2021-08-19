@@ -65,24 +65,27 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		const {
 			currency: { localSymbol },
 		} = pricing;
-		let priceAsString = '';
+
+		let displayPrice;
 		if (priceTag) {
-			const { price, currency } = priceTag;
-			priceAsString = formatPriceValue(price, currency, true);
+			const { price } = priceTag;
+			displayPrice = price;
 		}
+		const showLocalSymbol = localSymbol?.length === 1;
+		const displayLocalSymbol = showLocalSymbol ? localSymbol : '';
+
 		return (
 			<DateBig
 				isAvailable={Boolean(priceTag)}
 				dateAsString={String(date.getDate())}
-				priceAsString={priceAsString}
-				cutPriceAsString={''}
+				price={displayPrice}
 				onClick={
 					priceTag
 						? () => this.onDateSelected(format(date, 'yyyy-mm-dd'))
 						: null
 				}
 				isEmpty={false}
-				localSymbol={localSymbol}
+				currency={{ localSymbol: displayLocalSymbol }}
 				key={key}
 			/>
 		);

@@ -413,28 +413,22 @@ class BookingCalendarPopup extends DatePickerBigBase {
 
 	getDateComp = (date, priceTag, key) => {
 		const { selectedDate, isComparisonTable } = this.props;
-		let priceAsString = '';
+		let displayPrice;
+		let displayCurrency;
 		if (priceTag) {
 			const { price, currency } = priceTag;
-			const currencyWithPrecisionAsOne = {
-				...currency.toJS(),
-				precision: 1,
-			};
-			priceAsString = formatPrice(
-				price,
-				fromJS(currencyWithPrecisionAsOne),
-				true,
-				0,
-			);
+			displayCurrency = { ...currency.toJS(), precision: 1 };
+			displayPrice = price;
 		}
+
 		const selectedDateAsString = String(selectedDate);
 		const fullDateAsString = format(date, 'yyyy-mm-dd');
 		return (
 			<DateBig
 				isAvailable={Boolean(priceTag)}
 				dateAsString={String(date.getDate())}
-				priceAsString={priceAsString}
-				cutPriceAsString={''}
+				price={displayPrice}
+				currency={displayCurrency}
 				onClick={
 					isComparisonTable
 						? () => this.goToBookingFlow(fullDateAsString)
