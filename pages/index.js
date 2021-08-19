@@ -12,7 +12,6 @@ const HomePageMobile = dynamic(() => import('Containers/mobile/homePage'), {
 });
 import PageLoader from 'Components/common/pageLoader';
 
-
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -20,7 +19,12 @@ import {
 	getLocationObjectFromRouter,
 	getWebPathString,
 } from 'Utils/urlUtils';
-import { getCanonicalUrl, getMetaTags, getTitle, getMetaDescription } from 'Utils/homePage';
+import {
+	getCanonicalUrl,
+	getMetaTags,
+	getTitle,
+	getMetaDescription,
+} from 'Utils/homePage';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import {
 	getCurrentCityCode,
@@ -29,6 +33,7 @@ import {
 	isBot as isBotfromStateUtils,
 } from 'Utils/stateUtils';
 import { redirectTo } from 'Utils/redirectUtils';
+import { isServer } from 'Utils/envUtils';
 
 /* Redux Store/Thunks */
 import { fetchCities } from 'Thunks/city';
@@ -85,7 +90,7 @@ HomePage.getInitialProps = async ({
 	}
 	const cityCode = getCurrentCityCode(state);
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	if (cityCode && !isBot) {
+	if (cityCode && !isBot && isServer()) {
 		return redirectTo(
 			res,
 			`/${lang}/-city-${getWebPathString(cityCode)}${location.search}`,
@@ -130,9 +135,9 @@ HomePage.getInitialProps = async ({
 	}
 	return {
 		helmetFunctions: {
-			title: getTitle({lang}),
+			title: getTitle({ lang }),
 			canonicalUrl: getCanonicalUrl({ params: query }),
-			metaDescription: getMetaDescription({lang}),
+			metaDescription: getMetaDescription({ lang }),
 			metaTags: getMetaTags(),
 			currentUrl,
 		},

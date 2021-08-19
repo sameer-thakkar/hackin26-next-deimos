@@ -300,11 +300,7 @@ const FooterElements = props => {
 						clickUrl={
 							getWhitelistedCategoryUrl({ host }) ||
 							landingUrl ||
-							constructCityURL({
-								currentCityCode,
-								citiesMap,
-								lang,
-							})
+							'/'
 						}
 						whitewash={false}
 						ampWidth={138}
