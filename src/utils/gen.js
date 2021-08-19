@@ -58,8 +58,6 @@ export const formatPrice = (
 	truncate = false,
 	truncateAfter = 3,
 ) => {
-	if (!price) return;
-
 	const { localSymbol } = currency;
 	let space = '';
 	if (isAlphabeticString(localSymbol)) space = ' ';

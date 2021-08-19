@@ -852,49 +852,51 @@ class BookingCardCheckout extends React.Component {
 		);
 
 		return (
-			<Container tailwind='mt-2' align='center'>
-				<ContainerItem>
-					<Image
-						src={getImgixUrl({
-							url:
-								'https://cdn-s3.headout.com/assets/gif/money.gif',
-						})}
-						width={3}
-						height={3}
-					/>
-				</ContainerItem>
-				<BreakupItemTooltip
-					tooltipHTML={loginPromptSection}
-					disableToolTipIcon={false}
-					triggerCondition='click'
-					tooltipType='cashback'
-				>
-					<Container>
-						<ContainerItem tailwind='ml-1'>
-							<Text
-								typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
-								className='block'
-								color={colors.GREY['44']}
-							>
-								{user
-									? strings.formatString(
-											strings.CP_BREAKUP_SECTION_TYPES
-												.CASHBACK.LOGGED_IN,
-											cashbackAsString,
-									  )
-									: strings.formatString(
-											strings.CP_BREAKUP_SECTION_TYPES
-												.CASHBACK.GUEST,
-											cashbackAsString,
-									  )}
-							</Text>
-						</ContainerItem>
-						<ContainerItem tailwind='items-center flex'>
-							{this.helpIcon}
-						</ContainerItem>
-					</Container>
-				</BreakupItemTooltip>
-			</Container>
+			<Conditional if={cashbackAsString}>
+				<Container tailwind='mt-2' align='center'>
+					<ContainerItem>
+						<Image
+							src={getImgixUrl({
+								url:
+									'https://cdn-s3.headout.com/assets/gif/money.gif',
+							})}
+							width={3}
+							height={3}
+						/>
+					</ContainerItem>
+					<BreakupItemTooltip
+						tooltipHTML={loginPromptSection}
+						disableToolTipIcon={false}
+						triggerCondition='click'
+						tooltipType='cashback'
+					>
+						<Container>
+							<ContainerItem tailwind='ml-1'>
+								<Text
+									typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
+									className='block'
+									color={colors.GREY['44']}
+								>
+									{user
+										? strings.formatString(
+												strings.CP_BREAKUP_SECTION_TYPES
+													.CASHBACK.LOGGED_IN,
+												cashbackAsString,
+										  )
+										: strings.formatString(
+												strings.CP_BREAKUP_SECTION_TYPES
+													.CASHBACK.GUEST,
+												cashbackAsString,
+										  )}
+								</Text>
+							</ContainerItem>
+							<ContainerItem tailwind='items-center flex'>
+								{this.helpIcon}
+							</ContainerItem>
+						</Container>
+					</BreakupItemTooltip>
+				</Container>
+			</Conditional>
 		);
 	};
 
