@@ -175,7 +175,6 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 	onCardNumberChange(cardNumber) {
 		dispatch(setCardNumber(cardNumber));
-		return Promise.resolve();
 	},
 	onMonthChange(month) {
 		dispatch(setCardMonthExpiry(month));

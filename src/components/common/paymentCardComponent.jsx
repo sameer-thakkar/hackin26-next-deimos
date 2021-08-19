@@ -105,10 +105,7 @@ export default class PaymentCardComponent extends React.Component {
 		fetchPaymentGateway(countryCode, cardBin);
 	};
 
-	handleCardNumberChange = (value, event) => {
-		const element = event.target;
-		let cursor = element.selectionStart;
-
+	handleCardNumberChange = value => {
 		const { onCardNumberChange } = this.props;
 		if (
 			value === '' ||
@@ -120,33 +117,12 @@ export default class PaymentCardComponent extends React.Component {
 				// if user pressed backspace when text is xxxx-
 				newValue = value.slice(0, value.length - 1);
 			}
-
-			if (formatCardNumber(newValue) === currentCardNumberText) {
-				newValue =
-					value.slice(0, cursor - 1) +
-					value.slice(cursor, value.length);
-				cursor -= 1;
-			}
-
 			const normalizedNewValue = normalizeCardNumber(newValue);
-			const formattedNewValue = formatCardNumber(newValue);
-
-			// shift cursor position by 1 when the formatting changes the string before cursor
-			const valueBeforeCursor = value.slice(0, cursor);
-			const formattedValue = formatCardNumber(value);
-
-			if (formattedValue.slice(0, cursor) !== valueBeforeCursor) {
-				cursor += 1;
-			}
-
 			if (
 				normalizeCardNumber(currentCardNumberText) !==
 				normalizedNewValue
 			) {
-				onCardNumberChange(formattedNewValue).then(() => {
-					element.selectionStart = cursor;
-					element.selectionEnd = cursor;
-				});
+				onCardNumberChange(normalizedNewValue);
 			}
 			this.setPaymentCardIcon(normalizedNewValue);
 		}
