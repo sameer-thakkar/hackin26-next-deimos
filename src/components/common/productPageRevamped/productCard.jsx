@@ -361,12 +361,12 @@ class ProductCardComponentElements extends React.Component {
 				<CardContainer isAmp={amp} className='product-card'>
 					<RenderOneOf
 						positionalConditions={[
-							isSafetyDetailsExists(allTags),
+							// isSafetyDetailsExists(allTags),
 							isDigitalExperienceProductCard && duration,
 							hasFreeCancellation,
 						]}
 					>
-						<SafeFlag isProductCard />
+						{/*<SafeFlag isProductCard />*/}
 						<FloatingRibbon
 							string={duration}
 							iconSymbolID={'timer-clock'}
