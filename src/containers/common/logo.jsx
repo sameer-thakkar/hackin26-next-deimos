@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import classNames from 'classnames';
 import { useRouter } from 'next/router';
 import { connect } from 'react-redux';
 import { getCurrentPage, getDomainLogoConfig, getHost } from 'Utils/stateUtils';
@@ -7,6 +8,7 @@ import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import LinkWrapper from 'Components/common/linkWrapper';
 import { useAmp } from 'next/amp';
+import { isWhitelabel } from 'Utils/hostUtils';
 
 const LogoSection = ({
 	logo,
@@ -23,6 +25,7 @@ const LogoSection = ({
 }) => {
 	const location = useRouter();
 	const amp = useAmp();
+	const isWhitelabelHost = isWhitelabel({ host });
 
 	const whitewashLogo =
 		whitewash &&
@@ -37,6 +40,15 @@ const LogoSection = ({
 	if (!showLogo || !logoUrl) return null;
 
 	const optimizedLogoURI = `${logoUrl}?w=300&h=50&fit=fill`;
+
+	const logoClassNames = classNames('logo-image-wrapper', {
+		whitewash:
+			whitewashLogo ||
+			(showPoweredLogo && PlatformUtils.isDesktop()) ||
+			forceFullyWhitewash ||
+			confirmationPageLogo,
+		'whitelabel-logo': isWhitelabelHost,
+	});
 
 	return (
 		<LinkWrapper
@@ -56,15 +68,7 @@ const LogoSection = ({
 				) : (
 					<img
 						src={optimizedLogoURI}
-						className={`logo-image-wrapper ${
-							whitewashLogo ||
-							(showPoweredLogo && PlatformUtils.isDesktop()) ||
-							forceFullyWhitewash
-								? 'whitewash'
-								: ''
-						}
-						${confirmationPageLogo ? 'whitewash' : ''}
-						`}
+						className={logoClassNames}
 						alt='logo'
 					/>
 				)}

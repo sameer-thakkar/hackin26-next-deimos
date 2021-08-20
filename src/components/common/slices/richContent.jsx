@@ -117,7 +117,8 @@ const StyledRichContent = styled.div`
 	}
 
 	& div a,
-	& p a {
+	& p a,
+	& li a {
 		font-size: inherit;
 		font-family: ${fonts.AVENIR};
 		font-style: normal;

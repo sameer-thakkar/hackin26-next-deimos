@@ -433,7 +433,8 @@ class UniversalSelectorElements extends React.Component {
 	};
 
 	handleSearchButton = searchPageUrl => {
-		if (searchPageUrl) Router.push(searchPageUrl);
+		const { universalInputValue } = this.state;
+		if (searchPageUrl && universalInputValue) Router.push(searchPageUrl);
 	};
 
 	handleResultsClick = searchType => {
