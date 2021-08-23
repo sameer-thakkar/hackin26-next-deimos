@@ -1805,4 +1805,16 @@ export const IT = {
 	AVAILABLE_ONLY_ON_DATE_TIME:
 		'Questa esperienza è disponibile solo in questa data e ora',
 	UNAVAILABLE_ON_DATE: 'Non disponibile in questa data',
+	SELECT_TICKET: 'Seleziona il biglietto',
+	PROCEED_TO_PAYMENT: 'Procedi al pagamento',
+	SELECT_TICKET_TYPE: 'Seleziona il tuo tipo di biglietto',
+	ITINERARY_ID: 'Codice itinerario',
+	SELECT_PREFERRED_DATE: 'Seleziona la data preferita',
+	SELECT_PREFERRED_TIME: "Seleziona l'orario preferito",
+	GROUP_PRICE_DISPLAYED: 'Il prezzo visualizzato è il totale per il gruppo',
+	GROUP_OF: 'Gruppo di {0}',
+	ENTER_DETAILS: 'Inserisci i dati',
+	PRIMARY_GUEST: 'Ospite principale',
+	GUEST_NUMBER: 'Ospite n. {0}',
+	NUMBER_OF_HOURS: '{0} ore',
 };

@@ -1883,4 +1883,17 @@ export const NL = {
 	AVAILABLE_ONLY_ON_DATE_TIME:
 		'Deze ervaring is alleen beschikbaar op deze datum en tijd',
 	UNAVAILABLE_ON_DATE: 'Niet beschikbaar op deze datum',
+	SELECT_TICKET: 'Kies ticket',
+	PROCEED_TO_PAYMENT: 'Ga verder naar betalen',
+	SELECT_TICKET_TYPE: 'Selecteer je type ticket',
+	ITINERARY_ID: 'Code reisroute',
+	SELECT_PREFERRED_DATE: 'Kies je gewenste datum',
+	SELECT_PREFERRED_TIME: 'Kies je gewenste tijd',
+
+	GROUP_PRICE_DISPLAYED: 'De weergegeven prijs is het totaal voor de groep',
+	GROUP_OF: 'Groep van {0}',
+	ENTER_DETAILS: 'Voer de gegevens in',
+	PRIMARY_GUEST: 'Hoofdgast',
+	GUEST_NUMBER: 'Gast {0}',
+	NUMBER_OF_HOURS: '{0} uren',
 };

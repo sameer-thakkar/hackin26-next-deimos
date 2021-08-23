@@ -1883,4 +1883,16 @@ export const PT = {
 	AVAILABLE_ONLY_ON_DATE_TIME:
 		'A experiência está disponível apenas nesta data e horário.',
 	UNAVAILABLE_ON_DATE: 'Indisponível nesta data.',
+	SELECT_TICKET: 'Selecionar ingresso',
+	PROCEED_TO_PAYMENT: 'Pagar',
+	ITINERARY_ID: 'Número do itinerário',
+	SELECT_TICKET_TYPE: 'Selecione o tipo de ingresso',
+	SELECT_PREFERRED_DATE: 'Selecione a data de sua preferência',
+	SELECT_PREFERRED_TIME: 'Selecione o horário de sua preferência',
+	GROUP_PRICE_DISPLAYED: 'O preço apresentado é o total para o grupo',
+	GROUP_OF: 'Grupo de {0}',
+	ENTER_DETAILS: 'Insira os detalhes',
+	PRIMARY_GUEST: 'Visitante principal',
+	GUEST_NUMBER: 'Visitante {0}',
+	NUMBER_OF_HOURS: '{0} horas',
 };

@@ -1782,4 +1782,17 @@ export const FR = {
 	AVAILABLE_ONLY_ON_DATE_TIME:
 		"Cette expérience n'est disponible qu'à cette date et à cette heure.",
 	UNAVAILABLE_ON_DATE: 'Non disponible à cette date.',
+	SELECT_TICKET: 'Sélectionner votre billet',
+	PROCEED_TO_PAYMENT: 'Payer',
+	SELECT_TICKET_TYPE: 'Sélectionner le type de billet',
+	ITINERARY_ID: "Numéro de l'itinéraire",
+	SELECT_PREFERRED_DATE: 'Sélectionnez votre date préférée',
+	SELECT_PREFERRED_TIME: 'Sélectionnez votre heure préférée',
+
+	GROUP_PRICE_DISPLAYED: 'Le prix affiché est le total pour le groupe',
+	GROUP_OF: 'Groupe de {0} personnes',
+	ENTER_DETAILS: 'Entrez les détails',
+	PRIMARY_GUEST: 'Visiteur principal',
+	GUEST_NUMBER: 'Visiteur {0}',
+	NUMBER_OF_HOURS: '{0} heures',
 };

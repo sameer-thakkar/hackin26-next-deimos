@@ -1852,4 +1852,17 @@ export const DE = {
 	AVAILABLE_ONLY_ON_DATE_TIME:
 		'Dieses Erlebnis ist nur an diesem Datum und zu dieser Zeit verfügbar.',
 	UNAVAILABLE_ON_DATE: 'An diesem Datum nicht verfügbar.',
+	SELECT_TICKET: 'Ticket wählen',
+	PROCEED_TO_PAYMENT: 'Zur Kasse',
+	SELECT_TICKET_TYPE: 'Wählen Sie die Ticketvariante aus',
+	ITINERARY_ID: 'Reiseroutennummer',
+	SELECT_PREFERRED_DATE: 'Wunschdatum wählen',
+	SELECT_PREFERRED_TIME: 'Wunschzeit wählen',
+
+	GROUP_PRICE_DISPLAYED: 'Der angezeigte Preis gilt für die gesamte Gruppe.',
+	GROUP_OF: 'Gruppe mit {0} Personen',
+	ENTER_DETAILS: 'Details eingeben',
+	PRIMARY_GUEST: 'Hauptgast',
+	GUEST_NUMBER: 'Gast {0}',
+	NUMBER_OF_HOURS: '{0} Stunden',
 };
