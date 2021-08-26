@@ -21,6 +21,7 @@ const PaymentMethodSelection = ({
 	setFieldValue,
 	customFieldValues,
 	forceValidate,
+	sendPaymentOptionSelectionEvent
 }) => {
 	const customFields = paymentMethodsInfo.find(
 		({ paymentMethod }) => paymentMethod === selectedPaymentMethod,
@@ -53,6 +54,7 @@ const PaymentMethodSelection = ({
 							onChange={onFieldValueChange}
 							options={options}
 							forceValidate={forceValidate}
+
 						/>
 					</ContainerItem>
 				</Container>
@@ -83,6 +85,7 @@ const PaymentMethodSelection = ({
 						onChange={onChange}
 						options={getPaymentOptions(paymentMethodsInfo)}
 						forceValidate={forceValidate}
+						sendPaymentOptionSelectionEvent={sendPaymentOptionSelectionEvent}
 					/>
 				</ContainerItem>
 				<ContainerItem width='1/2' tailwind='pl-1.5 items-center'>

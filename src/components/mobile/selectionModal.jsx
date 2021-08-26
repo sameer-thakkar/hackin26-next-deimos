@@ -38,6 +38,7 @@ const SelectionModal = ({
 				onClick={() => {
 					toggleModalActivation(!isModalActive);
 					toggleBookButton();
+
 				}}
 			>
 				{SelectedIcon ? <SelectedIcon className='icon' /> : null}

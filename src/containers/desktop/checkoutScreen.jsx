@@ -536,16 +536,18 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					<Conditional if={paymentMethodsInfo?.length > 1}>
 						<PaymentMethodSelection
 							selectedPaymentMethod={paymentMethod}
-							onChange={paymentMethod =>
+							onChange={paymentMethod => {
 								this.setState({
 									paymentMethod,
 									forceValidate: false,
 								})
-							}
+								this.sendPaymentSelectedEvent(paymentMethod, paymentMethodsInfo);
+							}}
 							paymentMethodsInfo={paymentMethodsInfo}
 							setFieldValue={onSettingCustomPaymentFieldValue}
 							customFieldValues={customPaymentFieldValues}
 							forceValidate={forceValidate}
+							sendPaymentOptionSelectionEvent={this.sendPaymentOptionSelectionEvent}
 						/>
 					</Conditional>
 					<Conditional if={paymentMethod === PAYMENT_METHOD.CARD}>

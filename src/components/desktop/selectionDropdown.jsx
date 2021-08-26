@@ -17,6 +17,7 @@ const SelectionDropdown = ({
 	options,
 	onChange,
 	forceValidate,
+	sendPaymentOptionSelectionEvent
 }) => {
 	const [isOpen, toggleDropdown] = React.useState(false);
 	const dropdown = React.useRef(null);
@@ -65,7 +66,12 @@ const SelectionDropdown = ({
 		>
 			<div
 				className='selection-wrapper dropdown-item'
-				onClick={() => toggleDropdown(!isOpen)}
+				onClick={() => {
+					toggleDropdown(!isOpen)
+					if(!isOpen){
+						sendPaymentOptionSelectionEvent();
+					}
+				}}
 			>
 				<Conditional if={SelectedIcon}>
 					<SelectedIcon className='icon' />

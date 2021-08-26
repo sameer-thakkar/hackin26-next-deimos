@@ -270,7 +270,11 @@ export class ProductMainCheckout extends React.Component {
 	};
 
 	toggleBookButton = () => {
-		this.setState({ showBookButton: !this.state.showBookButton });
+		const {showBookButton} = this.state;
+		if(showBookButton){
+			this.sendPaymentOptionSelectionEvent();
+		}
+		this.setState({ showBookButton: !showBookButton });
 	};
 
 	getProcessedData = () => {
@@ -518,12 +522,13 @@ export class ProductMainCheckout extends React.Component {
 				<Conditional if={paymentMethodsInfo?.length > 1}>
 					<PaymentMethodSelection
 						selectedPaymentMethod={paymentMethod}
-						onChange={paymentMethod =>
+						onChange={paymentMethod => {
 							this.setState({
 								paymentMethod,
 								forceValidate: false,
 							})
-						}
+							this.sendPaymentSelectedEvent(paymentMethod, paymentMethodsInfo);
+						}}
 						paymentMethodsInfo={paymentMethodsInfo}
 						setFieldValue={onSettingCustomPaymentFieldValue}
 						customFieldValues={customPaymentFieldValues}
@@ -589,6 +594,31 @@ export class ProductMainCheckout extends React.Component {
 				originalTimezone: timeZone,
 				targetTimezone: 'UTC',
 			}),
+		});
+	};
+
+	sendPaymentOptionSelectionEvent = () => {
+		const { booking, pricing, paymentMethodsInfo } = this.props;
+		const { id } = booking;
+		trackEvent({
+			eventName: 'Payment Options Dropdown Clicked',
+			'Tour Group ID': id,
+			'Flow Type': getAnalyticsFlowType(pricing),
+			'Number Of Payment Options' : paymentMethodsInfo?.length
+
+		});
+	};
+
+	sendPaymentSelectedEvent = (selectedPaymentMethod, paymentMethodsInfo) => {
+		const index = paymentMethodsInfo?.findIndex(({ paymentMethod }) => paymentMethod === selectedPaymentMethod);
+		const { booking, pricing } = this.props;
+		const { id } = booking;
+		trackEvent({
+			eventName: 'Payment Option Selected',
+			'Tour Group ID': id,
+			'Flow Type': getAnalyticsFlowType(pricing),
+			'Payment Option Selected ' : selectedPaymentMethod,
+			Rank : index + 1
 		});
 	};
 

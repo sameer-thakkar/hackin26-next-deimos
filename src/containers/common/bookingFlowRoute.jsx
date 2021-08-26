@@ -3,32 +3,126 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
+
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
 import { notify } from 'Components/common/notify';
-import SelectScreenDesktop from 'Containers/desktop/selectScreen';
-import ComboSelectScreenDesktop from 'Containers/desktop/comboSelectScreen';
-import ComboSelectScreenMobile from 'Containers/mobile/comboSelectScreen';
-import CheckoutScreenDesktop from 'Containers/desktop/checkoutWrapper';
-import SvgSelectScreenDesktop from 'Containers/desktop/svgSelectScreen';
-import SvgTourScreenDesktop from 'Containers/desktop/svgTourScreen';
-import SeatmapSelectScreenDesktop from 'Containers/desktop/seatmapSelectScreen';
-import SeatmapTourScreenDesktop from 'Containers/desktop/seatmapTourScreen';
-import SeatmapCheckoutScreenMobile from 'Containers/mobile/seatmapCheckoutScreen';
-import SelectScreenMobile from 'Containers/mobile/selectScreen';
-import SelectTimeScreenMobile from 'Containers/mobile/selectTimeScreen';
-import SelectPaxScreenMobile from 'Containers/mobile/selectPaxScreen';
-import SvgSelectScreenMobile from 'Containers/mobile/svgSelectScreen';
-import SvgTourScreenMobile from 'Containers/mobile/svgTourScreen';
-import SvgSelectPaxScreen from 'Containers/mobile/svgSelectPaxScreen';
-import SeatmapSelectScreenMobile from 'Containers/mobile/seatmapSelectScreen';
-import SeatmapTourScreenMobile from 'Containers/mobile/seatmapTourScreen';
-import CheckoutScreenMobile from 'Containers/mobile/checkoutScreen';
+const SelectScreenDesktop = dynamic(
+	() => import('Containers/desktop/selectScreen'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+const ComboSelectScreenDesktop = dynamic(
+	() => import('Containers/desktop/comboSelectScreen'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+const ComboSelectScreenMobile = dynamic(
+	() => import('Containers/mobile/comboSelectScreen'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+const CheckoutScreenDesktop = dynamic(
+	() => import('Containers/desktop/checkoutWrapper'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+const SvgSelectScreenDesktop = dynamic(
+	() => import('Containers/desktop/svgSelectScreen'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+const SvgTourScreenDesktop = dynamic(
+	() => import('Containers/desktop/svgTourScreen'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+const SeatmapSelectScreenDesktop = dynamic(
+	() => import('Containers/desktop/seatmapSelectScreen'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+const SeatmapTourScreenDesktop = dynamic(
+	() => import('Containers/desktop/seatmapTourScreen'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+const SeatmapCheckoutScreenMobile = dynamic(
+	() => import('Containers/mobile/seatmapCheckoutScreen'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+const SelectScreenMobile = dynamic(
+	() => import('Containers/mobile/selectScreen'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+const SelectTimeScreenMobile = dynamic(
+	() => import('Containers/mobile/selectTimeScreen'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+const SelectPaxScreenMobile = dynamic(
+	() => import('Containers/mobile/selectPaxScreen'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+const SvgSelectScreenMobile = dynamic(
+	() => import('Containers/mobile/svgSelectScreen'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+const SvgTourScreenMobile = dynamic(
+	() => import('Containers/mobile/svgTourScreen'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+const SvgSelectPaxScreen = dynamic(
+	() => import('Containers/mobile/svgSelectPaxScreen'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+const SeatmapSelectScreenMobile = dynamic(
+	() => import('Containers/mobile/seatmapSelectScreen'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+const SeatmapTourScreenMobile = dynamic(
+	() => import('Containers/mobile/seatmapTourScreen'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+const CheckoutScreenMobile = dynamic(
+	() => import('Containers/mobile/checkoutScreen'),
+	{
+		loading: () => <PageLoader />,
+	},
+);
+
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+
 /* Constants */
 import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
+import dynamic from 'next/dynamic';
 
 const BookingFlowRouteScreen = props => {
 	const {
