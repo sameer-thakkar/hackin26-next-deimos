@@ -598,11 +598,15 @@ export const getProductListingPriceValue = product => {
 };
 
 export const getPrimaryCollectionId = product => {
-	return product.get('primaryCollection') ? product.getIn(['primaryCollection', 'id']): null;
+	return product.get('primaryCollection')
+		? product.getIn(['primaryCollection', 'id'])
+		: null;
 };
 
 export const getPrimaryCollectionName = product => {
-	return product.get('primaryCollection') ? product.getIn(['primaryCollection', 'displayName']) : null;
+	return product.get('primaryCollection')
+		? product.getIn(['primaryCollection', 'displayName'])
+		: null;
 };
 
 export const getReviewsSchema = ({ topReviews, name }) => {
@@ -668,14 +672,14 @@ export const getStructuredFilters = filters => {
 		const sortOrder = filters.get('sort-order');
 		const sortType = filters.get('sort-type');
 		let sortLabel;
-		switch (sortType){
+		switch (sortType) {
 			case POPULARITY:
 				sortLabel = EN['CP_SORT_POPULARITY'];
 				break;
 			case PRICE:
-				if(sortOrder === ASC) {
+				if (sortOrder === ASC) {
 					sortLabel = EN['CP_PRICE_LOW_HIGH'];
-				} else{
+				} else {
 					sortLabel = EN['CP_PRICE_HIGH_LOW'];
 				}
 				break;
@@ -684,10 +688,10 @@ export const getStructuredFilters = filters => {
 				break;
 		}
 		return fromJS({
-			isSortedFilter : true,
-			sortType: sortLabel
+			isSortedFilter: true,
+			sortType: sortLabel,
 		});
-	}else {
+	} else {
 		let structuredFilter = new Map({});
 		let priceFilter = new Map({});
 		let timeFilter = new Map({});
@@ -988,7 +992,10 @@ export const getDescriptorList = (product, cookies) => {
 		.map(descriptor => getDescriptorObject(descriptor.get('code')))
 		.toJS()
 		.concat([flexiDateDescriptor, cashbackDescriptor]);
-	if (descriptorList.filter(x => x).length > 0) {
+	if (
+		descriptorList.filter(x => x).length > 0 &&
+		!hasComboVariants(product)
+	) {
 		const DurationDescriptor = { icon: 'clock', label: durationText };
 		descriptorList.push(DurationDescriptor);
 	}
