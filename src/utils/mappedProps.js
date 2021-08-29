@@ -201,7 +201,13 @@ export const mapDispatchToProps = (dispatch, ownProps) => ({
 		dispatch(fetchOrderStatusConfirmation(itineraryId));
 	},
 	fetchPaymentGateway(tourCountry, bin) {
-		dispatch(fetchPaymentGateway(tourCountry, bin));
+		dispatch(
+			fetchPaymentGateway({
+				tourCountry,
+				lang: ownProps.router.query.lang,
+				cardBin: bin,
+			}),
+		);
 	},
 	fetchTickets(secureId) {
 		dispatch(fetchTickets({ secureId }));

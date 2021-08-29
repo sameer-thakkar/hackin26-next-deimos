@@ -346,7 +346,12 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 		dispatch(fetchProduct({ id, lang: ownProps.router.query.lang }));
 	},
 	onFetchPaymentGateway(country) {
-		dispatch(fetchPaymentGateway(country));
+		dispatch(
+			fetchPaymentGateway({
+				tourCountry: country,
+				lang: ownProps.router.query.lang,
+			}),
+		);
 	},
 	onCheckApplePayAvailability() {
 		dispatch(checkApplePayAvailability());
