@@ -540,14 +540,19 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								this.setState({
 									paymentMethod,
 									forceValidate: false,
-								})
-								this.sendPaymentSelectedEvent(paymentMethod, paymentMethodsInfo);
+								});
+								this.sendPaymentSelectedEvent(
+									paymentMethod,
+									paymentMethodsInfo,
+								);
 							}}
 							paymentMethodsInfo={paymentMethodsInfo}
 							setFieldValue={onSettingCustomPaymentFieldValue}
 							customFieldValues={customPaymentFieldValues}
 							forceValidate={forceValidate}
-							sendPaymentOptionSelectionEvent={this.sendPaymentOptionSelectionEvent}
+							sendPaymentOptionSelectionEvent={
+								this.sendPaymentOptionSelectionEvent
+							}
 						/>
 					</Conditional>
 					<Conditional if={paymentMethod === PAYMENT_METHOD.CARD}>
@@ -661,7 +666,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				onCheckboxToggle={this.onCheckboxToggle}
 				host={host}
 				productTags={productTags}
-				checkboxState={this.state.userSubscribed}
+				checkboxState={!this.state.userSubscribed}
 				isGiftCreditProduct={isGiftCreditProduct}
 				isSelfCreditProduct={isSelfCreditProduct}
 				bookButtonText={getBookButtonText(
@@ -793,7 +798,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								onBookNowClick={this.onBookNowClick}
 								bookingStatus={this.getBookingStatus()}
 								bookButtonLockStatus={this.getBookButtonLockStatus()}
-								checkboxState={userSubscribed}
+								checkboxState={!userSubscribed}
 								onCheckboxToggle={this.onCheckboxToggle}
 								isSingleTourDiscountedFuture={
 									isSingleTourDiscountedFuture

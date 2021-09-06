@@ -414,7 +414,6 @@ export const ES = {
 		},
 		FEES: 'Comisión',
 	},
-	CP_ADD_DETAILS: 'AGREGAR DETALLES',
 	CP_CONFIRM_BOOKING: 'CONFIRMAR MI RESERVA',
 
 	CP_EXTRA_CHARGE_TYPES: {
@@ -1182,9 +1181,10 @@ export const ES = {
 	},
 	// Checkout Page
 	CHECKOUT_PAGE: {
-		SUBSCRIBE_CHECKBOX:
-			'Obtén acceso a descuentos exclusivos, ofertas especiales y las últimas novedades de {0}. Cancela tu suscripción en cualquier momento.',
 		SELECT_PAYMENT_OPTION: 'Selecciona tu opción de pago',
+		SUBSCRIPTION_TEXT:
+			'Tendrás acceso exclusivo a descuentos únicos, ofertas personalizadas y actualizaciones. Puedes darte de baja en cualquier momento.',
+		UNSUB_CHECKBOX_TEXT: 'No deseo recibir actualizaciones y ofertas.',
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {

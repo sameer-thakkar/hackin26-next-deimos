@@ -81,6 +81,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		checkoutStarted: false,
 		paymentMethod: null,
 		showBookButton: true,
+		userSubscribed: true,
 	};
 
 	componentDidMount() {
@@ -309,7 +310,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 
 	getButtonAction = () => ({
 		callToAction: this.state.isBookingDetailsError
-			? strings.CP_ADD_DETAILS.toLowerCase()
+			? strings.CPCB_CONFIRM_N_PAY
 			: this.getButtonText(),
 		onClickCallback: this.onClickBook,
 	});

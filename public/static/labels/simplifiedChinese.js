@@ -308,7 +308,6 @@ export const ZH_HANS = {
 	CP_VALIDATION_TEXT: '请至少选择 {0} {1}以继续预定',
 	CP_USER_DETAILS_FORM: '输入客人信息',
 	CP_SUBTEXT_DETAILS_FORM: '如果您是为他人预定，请添加其具体信息',
-	CP_ADD_DETAILS: '添加信息',
 	CP_CONFIRM_BOOKING: '确定我的预定',
 	CP_CTA: '最后一步',
 	CP_TOTAL_IN_CURRENCY: '共计({0})',
@@ -941,7 +940,6 @@ export const ZH_HANS = {
 	},
 	// Checkout Page
 	CHECKOUT_PAGE: {
-		SUBSCRIBE_CHECKBOX: '让我随时了解{0}的所有最新独家优惠',
 		SELECT_PAYMENT_OPTION: 'Select your payment option',
 	},
 	// Don't change the keyNames as API provides that

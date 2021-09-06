@@ -417,7 +417,6 @@ export const PT = {
 	CP_USER_DETAILS_FORM: 'Insira os dados do participante',
 	CP_SUBTEXT_DETAILS_FORM:
 		'Se estiver comprando para outra pessoa, insira os dados dela',
-	CP_ADD_DETAILS: 'ADICIONAR INFORMAÇÕES',
 	CP_CONFIRM_BOOKING: 'CONFIRMAR MINHA RESERVA',
 	CP_CTA: 'ÚLTIMO PASSO DA RESERVA',
 	CP_TOTAL_IN_CURRENCY: 'Total (em {0})',
@@ -564,13 +563,14 @@ export const PT = {
 	PMPCMN_FREE_CANCELLATION:
 		'Cancelamento gratuito até 24 horas antes da experiência',
 	PMPCMN_ENTER_PAYMENT_DETAILS: 'Insira detalhes do pagamento',
-	PMPCMN_BOOK_TEXT: 'Reservando para um amigo? Insira os detalhes dele',
+	PMPCMN_BOOK_TEXT:
+		'Reservando para um(a) amigo(a)? Insira os detalhes dele(a)',
 	GUESTS: 'Participantes',
 	PMPCMN_WALLET_USED: 'Total usado da carteira',
 	PMPCMN_ENTER_DETAILS: 'Insira seus detalhes',
 	PMPCMN_NO_TICKETS_ERROR: 'Selecione pelo menos um ingresso para continuar',
 	PMPCMN_NO_TICKETS_MESSAGE: 'Não há ingressos selecionados',
-	PMPCMN_CONFIRM_EMAIL: 'Confirme O E-mail',
+	PMPCMN_CONFIRM_EMAIL: 'Confirme o e-mail',
 	PMPCMN_VERIFY_EMAIL_ERROR: `Ops! E-mails inseridos não correspondem`,
 	PMPCMN_PHONE_NO_ERROR: 'Insira um número de telefone celular válido',
 	PMPCMN_FULL_NAME: 'Nome Completo',
@@ -1138,9 +1138,10 @@ export const PT = {
 	},
 	// Checkout Page
 	CHECKOUT_PAGE: {
-		SUBSCRIBE_CHECKBOX:
-			'Obtenha acesso exclusivo a preços únicos, ofertas personalizadas e novidades da {0}. Cancele sua inscrição a qualquer momento.',
 		SELECT_PAYMENT_OPTION: 'Selecione sua forma de pagamento',
+		SUBSCRIPTION_TEXT:
+			'Você terá acesso a ofertas exclusivas e personalizadas e a atualizações. E pode cancelar a inscrição a qualquer momento.',
+		UNSUB_CHECKBOX_TEXT: 'Não desejo receber atualizações e ofertas.',
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {

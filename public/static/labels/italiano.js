@@ -403,7 +403,6 @@ export const IT = {
 	CP_USER_DETAILS_FORM: 'Inserisci i dettagli del partecipante',
 	CP_SUBTEXT_DETAILS_FORM:
 		'Se stai prenotando per qualcun altro, ti preghiamo di inserire i suoi dati',
-	CP_ADD_DETAILS: 'AGGIUNGI I DATI',
 	CP_CONFIRM_BOOKING: 'CONFERMA LA MIA PRENOTAZIONE',
 	CP_CTA: 'VAI ALLA FASE FINALE',
 	CP_TOTAL_IN_CURRENCY: 'Totale (in {0})',
@@ -1166,9 +1165,10 @@ export const IT = {
 	},
 	// Checkout Page
 	CHECKOUT_PAGE: {
-		SUBSCRIBE_CHECKBOX:
-			"Assicurati l'accesso esclusivo a offerte riservate, offerte personalizzate e aggiornamenti da {0}. Puoi annullare l'iscrizione in qualsiasi momento.",
 		SELECT_PAYMENT_OPTION: 'Seleziona la tua opzione di pagamento',
+		SUBSCRIPTION_TEXT:
+			"Avrai accesso esclusivo a offerte riservate agli specialisti, sconti personalizzati e aggiornamenti. Puoi annullare l'iscrizione in qualsiasi momento.",
+		UNSUB_CHECKBOX_TEXT: 'Non voglio ricevere aggiornamenti e offerte.',
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {

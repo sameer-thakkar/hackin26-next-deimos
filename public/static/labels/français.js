@@ -423,7 +423,6 @@ export const FR = {
 	CP_USER_DETAILS_FORM: 'Entrez les coordonnées des invités.',
 	CP_SUBTEXT_DETAILS_FORM:
 		"Si vous réservez pour quelqu'un d'autre, veuillez mentionner ses coordonnées.",
-	CP_ADD_DETAILS: 'AJOUTER DES COORDONNÉES',
 	CP_CONFIRM_BOOKING: 'CONFIRMER MA RÉSERVATION',
 	CP_CTA: "PASSER À L'ÉTAPE FINALE",
 	CP_TOTAL_IN_CURRENCY: 'Total (en {0})',
@@ -1158,9 +1157,11 @@ export const FR = {
 	},
 	// Checkout Page
 	CHECKOUT_PAGE: {
-		SUBSCRIBE_CHECKBOX:
-			'Recevez tous les informations sur les offres exclusives, personnalisées et les dernières nouveautés de {0}. Désinscrivez-vous à tout moment.',
 		SELECT_PAYMENT_OPTION: 'Sélectionnez votre mode de paiement',
+		SUBSCRIPTION_TEXT:
+			'Vous aurez accès à des offres exclusives, personnalisées et aux dernières mises à jour. Vous pouvez vous désabonner à tout moment.',
+		UNSUB_CHECKBOX_TEXT:
+			"Je ne souhaite pas recevoir de mises à jour ni d'offres.",
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {

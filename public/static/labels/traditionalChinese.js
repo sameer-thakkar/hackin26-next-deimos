@@ -301,7 +301,6 @@ export const ZH_HANT = {
 	CP_VALIDATION_TEXT: '請至少選擇 {0} {1}以繼續預訂',
 	CP_USER_DETAILS_FORM: '輸入客人信息',
 	CP_SUBTEXT_DETAILS_FORM: '如果您是為他人預訂，請添加其具体信息',
-	CP_ADD_DETAILS: '添加信息',
 	CP_CONFIRM_BOOKING: '確認我的預訂',
 	CP_CTA: '最後一步',
 	CP_TOTAL_IN_CURRENCY: '共計({0})',
@@ -930,7 +929,6 @@ export const ZH_HANT = {
 	},
 	// Checkout Page
 	CHECKOUT_PAGE: {
-		SUBSCRIBE_CHECKBOX: '讓我隨時了解{0}的所有最新獨家優惠',
 		SELECT_PAYMENT_OPTION: 'Select your payment option',
 	},
 	// Don't change the keyNames as API provides that

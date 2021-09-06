@@ -417,7 +417,6 @@ export const DE = {
 	CP_USER_DETAILS_FORM: 'Geben Sie hier Ihre Daten ein',
 	CP_SUBTEXT_DETAILS_FORM:
 		'Wenn Sie Tickets für eine andere Person buchen, geben Sie bitte deren Angaben ein.',
-	CP_ADD_DETAILS: 'ANGABEN HINZUFÜGEN',
 	CP_CONFIRM_BOOKING: 'MEINE BUCHUNG BESTÄTIGEN',
 	CP_CTA: 'ZUM LETZTEN SCHRITT',
 	CP_TOTAL_IN_CURRENCY: 'Gesamtbetrag (in {0})',
@@ -1143,9 +1142,10 @@ export const DE = {
 	},
 	// Checkout Page
 	CHECKOUT_PAGE: {
-		SUBSCRIBE_CHECKBOX:
-			'Erhalten Sie exklusiven Zugang zu Insider-Deals, personalisierten Angeboten und Updates von {0}. Jederzeit abbestellbar.',
 		SELECT_PAYMENT_OPTION: 'Zahlungsmethode',
+		SUBSCRIPTION_TEXT:
+			'Jetzt exklusiven Zugang zu Insider-Deals, personalisierten Angeboten und Updates sichern – jederzeit abbestellbar.',
+		UNSUB_CHECKBOX_TEXT: 'Ich möchte keine Updates und Angebote erhalten.',
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {

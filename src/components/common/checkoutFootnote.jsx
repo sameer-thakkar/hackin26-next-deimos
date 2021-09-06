@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
@@ -6,16 +7,24 @@ import Conditional from './conditional';
 import Checkbox from './checkbox';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import TermsSection from './termsSection';
-import PlatformUtils from 'Utils/platformUtils';
 import { getDomainConfig } from 'Utils/stateUtils';
 import { connect } from 'react-redux';
 import { showSubscriptionSectionOnBookingSummary } from 'Utils/checkoutScreenUtils';
 import { CREDITS_TERMS_AND_CONDITIONS_LINK } from 'Constants/constants';
 import { ContainerItem } from '@headout/aer';
 import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
 
 const Separator = styled.hr`
 	border-color: ${colors.GREY.E2};
+`;
+
+const SubscriptionInfo = styled.div`
+	max-width: ${props => (props.isBookingCard ? '100%' : '65rem')};
+	font-size: 1.3rem;
+	font-family: ${fonts.HALYARD.TEXT};
+	font-weight: ${fonts.FONT_WEIGHT.LIGHT};
+	line-height: 2rem;
 `;
 
 const CheckoutFootnote = ({
@@ -24,51 +33,54 @@ const CheckoutFootnote = ({
 	onCheckboxToggle,
 	showTermsSection,
 	showUserSubscriptionCheckbox,
-	domainLabel,
 	productTags,
 	isGiftCreditProduct,
 	isSelfCreditProduct,
 	bookButtonText,
 	isBookingCard = false,
-}) => (
-	<>
-		<Conditional
-			if={
-				PlatformUtils.isDesktop() &&
-				(showUserSubscriptionCheckbox || showTermsSection)
-			}
-		>
-			<Separator className={isBookingCard ? 'mt-2.5' : 'mt-4'} />
-		</Conditional>
-		<Conditional
-			if={
-				showUserSubscriptionCheckbox &&
-				showSubscriptionSectionOnBookingSummary(productTags)
-			}
-		>
-			<Checkbox
-				text={strings.formatString(
-					strings.CHECKOUT_PAGE.SUBSCRIBE_CHECKBOX,
-					capitalizeFirstLetter(domainLabel),
-				)}
-				checked={checkboxState}
-				onToggle={onCheckboxToggle}
-			/>
-		</Conditional>
-		<Conditional if={showTermsSection}>
-			<ContainerItem tailwind='mt-2'>
-				<TermsSection
-					host={host}
-					productTags={productTags}
-					isGiftCreditProduct={isGiftCreditProduct}
-					isSelfCreditProduct={isSelfCreditProduct}
-					headoutCreditsTermsLink={CREDITS_TERMS_AND_CONDITIONS_LINK}
-					bookButtonText={bookButtonText}
+}) => {
+	return (
+		<>
+			<Conditional if={showUserSubscriptionCheckbox || showTermsSection}>
+				<Separator className={isBookingCard ? 'mt-2.5' : 'mt-4'} />
+			</Conditional>
+			<Conditional
+				if={
+					showUserSubscriptionCheckbox &&
+					showSubscriptionSectionOnBookingSummary(productTags)
+				}
+			>
+				<ContainerItem tailwind='mt-2'>
+					<SubscriptionInfo isBookingCard={isBookingCard}>
+						{strings.CHECKOUT_PAGE.SUBSCRIPTION_TEXT}
+					</SubscriptionInfo>
+				</ContainerItem>
+
+				<Checkbox
+					text={strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT}
+					checked={checkboxState}
+					onToggle={onCheckboxToggle}
 				/>
-			</ContainerItem>
-		</Conditional>
-	</>
-);
+				<Separator className='mt-2' />
+			</Conditional>
+
+			<Conditional if={showTermsSection}>
+				<ContainerItem tailwind='mt-2'>
+					<TermsSection
+						host={host}
+						productTags={productTags}
+						isGiftCreditProduct={isGiftCreditProduct}
+						isSelfCreditProduct={isSelfCreditProduct}
+						headoutCreditsTermsLink={
+							CREDITS_TERMS_AND_CONDITIONS_LINK
+						}
+						bookButtonText={bookButtonText}
+					/>
+				</ContainerItem>
+			</Conditional>
+		</>
+	);
+};
 
 CheckoutFootnote.propTypes = {
 	host: PropTypes.string,
@@ -76,7 +88,6 @@ CheckoutFootnote.propTypes = {
 	onCheckboxToggle: PropTypes.func,
 	showTermsSection: PropTypes.bool,
 	showUserSubscriptionCheckbox: PropTypes.bool,
-	domainLabel: PropTypes.string,
 	productTags: PropTypes.array,
 	isGiftCreditProduct: PropTypes.bool,
 	isSelfCreditProduct: PropTypes.bool,
@@ -89,7 +100,6 @@ const mapStateToProps = state => ({
 		'show',
 	]),
 	showTermsSection: getDomainConfig(state, ['termsOfUsage', 'show']),
-	domainLabel: getDomainConfig(state, ['domainLabel']),
 });
 
 export default connect(mapStateToProps, null)(CheckoutFootnote);

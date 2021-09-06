@@ -419,7 +419,6 @@ export const EN = {
 	CP_USER_DETAILS_FORM: 'Enter guest details',
 	CP_SUBTEXT_DETAILS_FORM:
 		'If you are booking for someone else, please mention their details',
-	CP_ADD_DETAILS: 'ADD DETAILS',
 	CP_CONFIRM_BOOKING: 'CONFIRM MY BOOKING',
 	CP_CTA: 'TO FINAL STEP',
 	CP_TOTAL_IN_CURRENCY: 'Total (in {0})',
@@ -1129,8 +1128,9 @@ export const EN = {
 	},
 	// Checkout Page
 	CHECKOUT_PAGE: {
-		SUBSCRIBE_CHECKBOX:
-			'Get exclusive access to insider-only deals, personalised offers and updates from {0}. Unsubscribe anytime.',
+		SUBSCRIPTION_TEXT:
+			'You will get exclusive access to insider only deals, personalised offers and updates. You can unsubscribe anytime.',
+		UNSUB_CHECKBOX_TEXT: "I don't want to receive updates and offers",
 		SELECT_PAYMENT_OPTION: 'Select your payment option',
 	},
 	// Don't change the keyNames as API provides that

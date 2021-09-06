@@ -145,13 +145,12 @@ export class ProductMainCheckout extends React.Component {
 		productTags: PropTypes.array,
 		isSelfCreditProduct: PropTypes.bool,
 		isGiftCreditProduct: PropTypes.bool,
-		geolocationCurrency: PropTypes.string,
 	};
 
 	state = {
 		forceValidate: false,
 		exitSurveyVisible: false,
-		userSubscribed: false,
+		userSubscribed: true,
 		checkoutStarted: false,
 		paymentMethod: null,
 		showBookButton: true,
@@ -161,11 +160,9 @@ export class ProductMainCheckout extends React.Component {
 		const {
 			pricing,
 			paymentMethodsInfo,
-			geolocationCurrency,
 			booking: { selectedVariantId },
 		} = this.props;
 		const { paymentMethod } = this.state;
-		let isEUCountry = false;
 		this.flowType = getFlowType(pricing);
 		this.isCombo = isComboVariant(pricing, selectedVariantId);
 		const analyticsFlowType = getAnalyticsFlowType(pricing);
@@ -179,16 +176,9 @@ export class ProductMainCheckout extends React.Component {
 					paymentMethodsInfo[0]?.paymentMethod || PAYMENT_METHOD.CARD,
 			});
 		}
-		if (geolocationCurrency) {
-			isEUCountry =
-				geolocationCurrency === 'EUR' || geolocationCurrency === 'GBP';
-			this.setState(
-				{ userSubscribed: !isEUCountry },
-				this.setUserSubscriptionStatus,
-			);
-		} else {
-			this.setUserSubscriptionStatus();
-		}
+
+		this.setUserSubscriptionStatus();
+
 		if (this.flowType === BOOKING_FLOW_TYPE.SEATMAP) {
 			return;
 		}
@@ -270,8 +260,8 @@ export class ProductMainCheckout extends React.Component {
 	};
 
 	toggleBookButton = () => {
-		const {showBookButton} = this.state;
-		if(showBookButton){
+		const { showBookButton } = this.state;
+		if (showBookButton) {
 			this.sendPaymentOptionSelectionEvent();
 		}
 		this.setState({ showBookButton: !showBookButton });
@@ -526,8 +516,11 @@ export class ProductMainCheckout extends React.Component {
 							this.setState({
 								paymentMethod,
 								forceValidate: false,
-							})
-							this.sendPaymentSelectedEvent(paymentMethod, paymentMethodsInfo);
+							});
+							this.sendPaymentSelectedEvent(
+								paymentMethod,
+								paymentMethodsInfo,
+							);
 						}}
 						paymentMethodsInfo={paymentMethodsInfo}
 						setFieldValue={onSettingCustomPaymentFieldValue}
@@ -544,7 +537,7 @@ export class ProductMainCheckout extends React.Component {
 				<CheckoutFootnote
 					onCheckboxToggle={this.onCheckboxToggle}
 					host={host}
-					checkboxState={userSubscribed}
+					checkboxState={!userSubscribed}
 					productTags={productTags}
 					isGiftCreditProduct={isGiftCreditProduct}
 					isSelfCreditProduct={isSelfCreditProduct}
@@ -604,21 +597,22 @@ export class ProductMainCheckout extends React.Component {
 			eventName: 'Payment Options Dropdown Clicked',
 			'Tour Group ID': id,
 			'Flow Type': getAnalyticsFlowType(pricing),
-			'Number Of Payment Options' : paymentMethodsInfo?.length
-
+			'Number Of Payment Options': paymentMethodsInfo?.length,
 		});
 	};
 
 	sendPaymentSelectedEvent = (selectedPaymentMethod, paymentMethodsInfo) => {
-		const index = paymentMethodsInfo?.findIndex(({ paymentMethod }) => paymentMethod === selectedPaymentMethod);
+		const index = paymentMethodsInfo?.findIndex(
+			({ paymentMethod }) => paymentMethod === selectedPaymentMethod,
+		);
 		const { booking, pricing } = this.props;
 		const { id } = booking;
 		trackEvent({
 			eventName: 'Payment Option Selected',
 			'Tour Group ID': id,
 			'Flow Type': getAnalyticsFlowType(pricing),
-			'Payment Option Selected ' : selectedPaymentMethod,
-			Rank : index + 1
+			'Payment Option Selected ': selectedPaymentMethod,
+			Rank: index + 1,
 		});
 	};
 

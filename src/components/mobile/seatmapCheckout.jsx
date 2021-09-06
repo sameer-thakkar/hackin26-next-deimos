@@ -267,7 +267,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 
 	getButtonAction = () => ({
 		callToAction: this.state.isBookingDetailsError
-			? strings.CP_ADD_DETAILS
+			? strings.PROCEED_TO_PAYMENT
 			: strings.CPCB_CONFIRM_N_PAY,
 		onClickCallback: this.onClickBook,
 	});

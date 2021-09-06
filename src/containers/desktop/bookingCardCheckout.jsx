@@ -110,6 +110,7 @@ import {
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
 import { getPrefixedTourName } from 'Utils/tourUtils';
+import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 
 const ComboBreakupSectionWrapper = styled.div`
 	margin-left: -20px;
@@ -258,6 +259,7 @@ const CVRBoosterContainer = styled.div`
 	grid-row-gap: 1.2rem;
 	margin: 2rem 0;
 `;
+
 class BookingCardCheckout extends React.Component {
 	static propTypes = {
 		product: PropTypes.object,
@@ -515,7 +517,7 @@ class BookingCardCheckout extends React.Component {
 							typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
 							color={colors.GREY['44']}
 						>
-							{slotDesc}
+							{capitalizeOnlyFirstLetter(slotDesc)}
 						</Text>
 					</ContainerItem>
 					<ContainerItem>
@@ -1129,6 +1131,7 @@ class BookingCardCheckout extends React.Component {
 			const momentDate = moment(selectedTourDate);
 			const day = getDayName(momentDate);
 			const formattedDate = momentDate.format('D MMMM, YYYY');
+
 			if (selectedTourTime === FLEXIBLE_START_TIME) {
 				editSectionText = `${day}, ${formattedDate}`;
 			} else {

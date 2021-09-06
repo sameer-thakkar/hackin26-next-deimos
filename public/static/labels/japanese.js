@@ -318,7 +318,6 @@ export const JA = {
 	},
 	CP_USER_DETAILS_FORM: '旅行者の詳細',
 	CP_SUBTEXT_DETAILS_FORM: '他の参加者の詳細',
-	CP_ADD_DETAILS: '情報追加',
 	CP_CONFIRM_BOOKING: '予約を確認',
 	CP_CTA: '最後へ',
 	CP_TOTAL_IN_CURRENCY: '合計({0})',
@@ -980,8 +979,6 @@ export const JA = {
 	},
 	// Checkout Page
 	CHECKOUT_PAGE: {
-		SUBSCRIBE_CHECKBOX:
-			'{0}についての最新限定オファーをすべてお知らせください',
 		SELECT_PAYMENT_OPTION: 'Select your payment option',
 	},
 	// Don't change the keyNames as API provides that

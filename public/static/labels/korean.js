@@ -328,7 +328,6 @@ export const KO = {
 	CP_USER_DETAILS_FORM: '고객 상세 정보를 입력하세요',
 	CP_SUBTEXT_DETAILS_FORM:
 		'예약자가 이용객 본인이 아니라면 실제 이용객의 상세정보를 입력하세요',
-	CP_ADD_DETAILS: '상세정보 추가',
 	CP_CONFIRM_BOOKING: '예약 확정하기',
 	CP_CTA: '마지막 단계',
 	CP_TOTAL_IN_CURRENCY: '총계 (in {0})',
@@ -1009,7 +1008,6 @@ export const KO = {
 	},
 	// Checkout Page
 	CHECKOUT_PAGE: {
-		SUBSCRIBE_CHECKBOX: '{0}이후 모든 최근의 혜택들을 업데이트해주세요',
 		SELECT_PAYMENT_OPTION: 'Select your payment option',
 	},
 	// Don't change the keyNames as API provides that

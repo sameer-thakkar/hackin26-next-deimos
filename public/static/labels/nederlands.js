@@ -411,7 +411,6 @@ export const NL = {
 	CP_USER_DETAILS_FORM: 'Voeg gastgegevens toe',
 	CP_SUBTEXT_DETAILS_FORM:
 		'Wanneer u voor iemand anders reserveert, vermeld hun gegevens',
-	CP_ADD_DETAILS: 'VOEG GEGEVENS TOE',
 	CP_CONFIRM_BOOKING: 'BEVESTIG MIJN RESERVERING',
 	CP_CTA: 'NAAR DE LAATSTE STAP',
 	CP_TOTAL_IN_CURRENCY: 'Totaal (in {0})',
@@ -1129,9 +1128,11 @@ export const NL = {
 	},
 	// Checkout Page
 	CHECKOUT_PAGE: {
-		SUBSCRIBE_CHECKBOX:
-			'Krijg exclusieve toegang tot insider-only deals, gepersonaliseerde aanbiedingen en updates van {0}. Je kunt je uitschrijven wanneer je maar wilt.',
 		SELECT_PAYMENT_OPTION: 'Selecteer uw betaaloptie',
+		SUBSCRIPTION_TEXT:
+			"Je krijgt exclusieve toegang tot 'insider-only-deals', persoonlijke aanbiedingen en updates. Je kunt je op elk moment uitschrijven.",
+		UNSUB_CHECKBOX_TEXT:
+			'Ik wil geen updates en aanbiedingen meer ontvangen.',
 	},
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
