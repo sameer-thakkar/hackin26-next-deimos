@@ -147,7 +147,7 @@ class BookingFlowHeaderElement extends React.Component {
 										<HeaderElementSection>
 											<HelpIcon className='h-2.5 w-2 inline' />
 											<span className='elementText'>
-												{strings.HELP_PAGE.HELP}
+												{strings.HELP}
 											</span>
 										</HeaderElementSection>
 									</Link>

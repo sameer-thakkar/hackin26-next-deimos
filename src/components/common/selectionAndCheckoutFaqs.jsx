@@ -93,9 +93,7 @@ const SelectionAndCheckoutFaqs = ({
 	return (
 		<FaqWrapper id='booking-flow-faqs' noSeparator={noSeparator}>
 			<div>
-				<H2 className='faq-heading-text'>
-					{strings.PURCHASE_AND_GIFT_CREDITS.FAQ}
-				</H2>
+				<H2 className='faq-heading-text'>{strings.FAQ}</H2>
 				{questions
 					.filter(qa => qa !== null)
 					.map((qa, i) => (

@@ -182,7 +182,7 @@ class DiscountedFuturesModal extends Component {
 							</div>
 							<div className='faq-section'>
 								<LH2 className='faq-heading-text'>
-									{strings.DISCOUNTED_FUTURE.FAQ}
+									{strings.FAQ}
 								</LH2>
 								<div className='faq-questions-section'>
 									{this.renderFAQSection(

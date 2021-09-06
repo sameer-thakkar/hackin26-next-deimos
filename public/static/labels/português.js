@@ -902,14 +902,17 @@ export const PT = {
 		help: 'Ajuda',
 		text: 'Contato',
 		chat: 'Chat',
+		chatWithUs: 'Chat with us',
 		liveChat: 'Chat Ao Vivo',
 		call: 'Ligue no {0}',
-		callUs: 'Ligue-nos pelo {0}',
+		callUs: 'Call us',
+		callUsAt: 'Ligue-nos pelo {0}',
+		callOurHelpline: 'Call us on our 24/7 helpline',
 		email: 'E-mail',
 		emailUs: 'Envie-nos um e-mail',
-		facebookMessanger: 'Facebook Messenger',
+		facebookMessenger: 'Facebook Messenger',
 	},
-	CMN_HELP: 'AJUDA',
+	HELP: 'Ajuda',
 	CMN_CLOSE: 'Fechar',
 	PRODUCT_META_DESCRIPTION:
 		'Compre seus ingressos para {0} {1} agora! Melhores ofertas e preços para {0}. Mais informações, horários, avaliações e fotos aqui.',
@@ -1068,11 +1071,6 @@ export const PT = {
 		},
 	},
 
-	// HELP PAGE
-	HELP_PAGE: {
-		HELP: 'Ajuda',
-	},
-
 	// Free Tours
 	FREE_TOUR_CONTENT: {
 		HEADING: 'GANHE UMA EXCURSÃO A PÉ NO VALOR DE {0} DE GRAÇA',
@@ -1226,13 +1224,13 @@ export const PT = {
 			'Não fique mais. Nós da Headout encontramos uma maneira para você explorar o mundo do seu sofá.',
 		CTA: 'VAMOS LÁ!',
 	},
+	FAQ: 'Perguntas frequentes',
 	PURCHASE_AND_GIFT_CREDITS: {
 		TOP_CITIES: 'Use seus créditos em qualquer lugar do mundo',
 		HEADING:
 			'Com os Créditos Headout você explora o mundo novamente da maneira mais fácil e flexível, além de fazer economia.',
 		IS_GIFT_CREDITS: 'É um presente?',
 		SELECT_CURRENCY: 'Selecione a moeda e o valor',
-		FAQ: 'Perguntas frequentes',
 		CHAT_SECTION: {
 			HEADING: 'Entre em nosso chat',
 			SUB_TEXT: 'Caso tenha alguma pergunta',
@@ -1373,7 +1371,6 @@ export const PT = {
 			TEXT: 'Como funciona a opção “Reservar pra depois”.',
 			CTA: 'Saiba mais',
 		},
-		FAQ: 'Perguntas frequentes',
 		HOW_IT_WORKS: {
 			HEADING: 'Como funciona?',
 			INFORMATION: {
@@ -1877,7 +1874,6 @@ export const PT = {
 	//collection page/footer
 	PLUS_MORE: '+{0} mais',
 
-	// Combos
 	AVAILABLE_ONLY_ON_DATE: 'A experiência está disponível apenas nesta data.',
 	AVAILABLE_ONLY_ON_TIME:
 		'A experiência está disponível apenas neste horário.',
@@ -1896,4 +1892,25 @@ export const PT = {
 	PRIMARY_GUEST: 'Visitante principal',
 	GUEST_NUMBER: 'Visitante {0}',
 	NUMBER_OF_HOURS: '{0} horas',
+	SHOW_ALL: 'Show all',
+
+	// Help Page
+	HELP_PAGE: {
+		MANAGE: 'Manage',
+		NEED_HELP_TITLE: 'Do you need help with an existing reservation?',
+		MANAGE_TITLE: 'How would you like to manage your existing reservation?',
+		CANT_FIND: "Can't find your reservation details?",
+		HAVE_BOOKING_ID: 'I have a booking ID',
+		PLEASE_ENTER_BOOKING_ID: 'Please enter a booking ID',
+		START_OVER: 'Start Over',
+		CANT_FIND_RESEND:
+			"Can't find your reservation?\n" +
+			"We'll resend the tickets to your email.",
+		RESEND_TICKETS: 'Resend Tickets',
+		CHECK_STATUS: 'Check Status',
+		CANCEL_RESERVATION: 'Cancel Reservation',
+		MODIFY_RESERVATION: 'Modify Reservation',
+		MANAGE_RESERVATION: 'Manage Reservation',
+		STILL_NEED_HELP: 'Still need help?',
+	},
 };

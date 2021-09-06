@@ -82,7 +82,7 @@ import {
 import Footer from 'Containers/common/footer';
 import CommonHeader from 'Containers/common/commonHeader';
 import Notifications from 'Components/common/notify';
-import LiveChat from 'Containers/common/liveChat';
+import LiveChat from 'Components/common/liveChat';
 import StickyBanner from 'Containers/common/stickyBanners';
 import HasOffers from 'Components/common/hasOffers';
 import ServiceWorker from 'Components/common/serviceWorker';
@@ -467,6 +467,7 @@ class AppElements extends App {
 			cookies,
 			host,
 			serverStatusCode,
+			isBot,
 		} = this.props;
 		const showComponent = !serverStatusCode;
 		const {
@@ -573,13 +574,9 @@ class AppElements extends App {
 						/>
 					</Conditional>
 					<Conditional
-						if={
-							!isHelpPage &&
-							!isPostCovid19Page &&
-							!isSupplyPartnerPage
-						}
+						if={!isPostCovid19Page && !isSupplyPartnerPage}
 					>
-						<LiveChat />
+						<LiveChat isBot={isBot} location={location} />
 					</Conditional>
 					<StickyBanner location={location} />
 					<Conditional if={showComponent && pageLoaded}>
@@ -724,7 +721,10 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 				`${location.asPath.replace(`/${paramLang}`, `/${cookieLang}`)}`,
 			);
 		} else {
-			return redirectTo(res, `${location.asPath.replace(`/${paramLang}`, '')}`);
+			return redirectTo(
+				res,
+				`${location.asPath.replace(`/${paramLang}`, '')}`,
+			);
 		}
 	} else if (
 		cookieLang &&
@@ -749,7 +749,10 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 			)
 		) {
 			if (host.startsWith('book.')) {
-				return redirectTo(res, `https://${host.replace('book.', 'www.')}`);
+				return redirectTo(
+					res,
+					`https://${host.replace('book.', 'www.')}`,
+				);
 			}
 			if (host.startsWith('barcelonapass.')) {
 				return redirectTo(res, BARCELONA_PASS_URL);

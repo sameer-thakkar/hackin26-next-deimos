@@ -925,14 +925,17 @@ export const IT = {
 		help: 'Aiuto',
 		text: 'Contatti',
 		chat: 'Chat',
+		chatWithUs: 'Chat with us',
 		liveChat: 'Chat in diretta',
 		call: 'Chiama {0}',
-		callUs: 'Chiamaci al numero {0}',
+		callUs: 'Call us',
+		callUsAt: 'Chiamaci al numero {0}',
+		callOurHelpline: 'Call us on our 24/7 helpline',
 		email: 'E-mail',
 		emailUs: 'Contattaci via E-mail',
-		facebookMessanger: 'Facebook Messenger',
+		facebookMessenger: 'Facebook Messenger',
 	},
-	CMN_HELP: 'AIUTO',
+	HELP: 'Aiuto',
 	CMN_CLOSE: 'Chiudi',
 	PRODUCT_META_DESCRIPTION:
 		'Prenota adesso i tuoi biglietti per {0} {1}! I migliori prezzi e le migliori offerte per {0}. Troverai qui informazioni, orari, recensioni e foto.',
@@ -1092,11 +1095,6 @@ export const IT = {
 		RETRY: {
 			ATTEMPTS_REMAINING_TEXT: '{0} di {1} tentativi rimasti',
 		},
-	},
-
-	// HELP PAGE
-	HELP_PAGE: {
-		HELP: 'Aiuto',
 	},
 
 	// Free Tours
@@ -1295,13 +1293,13 @@ export const IT = {
 		},
 	},
 	TOTAL_PAID: 'Totale pagato',
+	FAQ: 'Domande Frequenti',
 	PURCHASE_AND_GIFT_CREDITS: {
 		TOP_CITIES: 'Usa i tuoi Crediti in tutto il mondo',
 		HEADING:
 			"L'acquisto di Crediti Headout è il modo più semplice per ricominciare a scoprire il resto del mondo con tutta la flessibilità e la convenienza che desideri.",
 		IS_GIFT_CREDITS: 'Vuoi regalare questi Crediti a qualcuno?',
 		SELECT_CURRENCY: "Seleziona la tua valuta e l'importo",
-		FAQ: 'Domande Frequenti',
 		CHAT_SECTION: {
 			HEADING: 'Chatta con noi',
 			SUB_TEXT: 'Per qualsiasi domanda',
@@ -1817,4 +1815,25 @@ export const IT = {
 	PRIMARY_GUEST: 'Ospite principale',
 	GUEST_NUMBER: 'Ospite n. {0}',
 	NUMBER_OF_HOURS: '{0} ore',
+	SHOW_ALL: 'Show all',
+
+	// Help Page
+	HELP_PAGE: {
+		MANAGE: 'Manage',
+		NEED_HELP_TITLE: 'Do you need help with an existing reservation?',
+		MANAGE_TITLE: 'How would you like to manage your existing reservation?',
+		CANT_FIND: "Can't find your reservation details?",
+		HAVE_BOOKING_ID: 'I have a booking ID',
+		PLEASE_ENTER_BOOKING_ID: 'Please enter a booking ID',
+		START_OVER: 'Start Over',
+		CANT_FIND_RESEND:
+			"Can't find your reservation?\n" +
+			"We'll resend the tickets to your email.",
+		RESEND_TICKETS: 'Resend Tickets',
+		CHECK_STATUS: 'Check Status',
+		CANCEL_RESERVATION: 'Cancel Reservation',
+		MODIFY_RESERVATION: 'Modify Reservation',
+		MANAGE_RESERVATION: 'Manage Reservation',
+		STILL_NEED_HELP: 'Still need help?',
+	},
 };

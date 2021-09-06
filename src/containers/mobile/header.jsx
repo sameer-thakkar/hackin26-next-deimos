@@ -1,7 +1,7 @@
 /* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
-import { withRouter } from 'next/router';
+import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -42,6 +42,7 @@ import {
 
 /* Assets */
 import { GlobeIcon } from 'Assets/svg/header';
+import { ChevronBack } from 'Assets/commonSvgs';
 
 /* Constants */
 import { EXPERIMENTS } from 'Constants/experiments';
@@ -84,7 +85,7 @@ const HeaderElementSection = styled.div`
 		height: 100%;
 		width: 100%;
 	}
-	.selection-text{
+	.selection-text {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		color: ${colors.GREY['44']};
 	}
@@ -202,7 +203,6 @@ class HeaderElements extends React.Component {
 		return (
 			(currentPage === PAGE_TYPE.BOOKING &&
 				!doesCurrentRouteIncludeString('confirmation', location)) ||
-			doesCurrentRouteIncludeString('help', location) ||
 			doesCurrentRouteIncludeString('buy-gift-credits', location) ||
 			doesCurrentRouteIncludeString('post-covid', location) ||
 			doesCurrentRouteIncludeString('save', location) ||
@@ -289,9 +289,14 @@ class HeaderElements extends React.Component {
 				.find(({ code }) => code === languageCode)
 				?.get('code')
 				.toUpperCase() || (lang ? lang.toUpperCase() : 'EN');
+		const isHelpPage = doesCurrentRouteIncludeString('/help', location);
+
 		return (
 			<div className='mobile-header' ref={this.selfRef}>
-				<div className='left confirmation-header'>
+				<div className='left'>
+					<Conditional if={isHelpPage}>
+						<ChevronBack onClick={() => Router.back()} />
+					</Conditional>
 					<Logo
 						clickUrl={constructCityURL({
 							currentCityCode,

@@ -1,3 +1,4 @@
+import Router from 'next/router';
 import { fromJS, List } from 'immutable';
 import {
 	BANNER_IMAGE_SIZE,
@@ -18,7 +19,6 @@ import {
 } from './stringUtils';
 import { strings } from 'Constants/strings';
 import { format, localDateToJsDate } from 'Utils/dateUtils';
-import Router from 'next/router';
 
 export const truncateWithEllipsis = ({ text = '', limit = 54 }) => {
 	if (text?.length < limit) {

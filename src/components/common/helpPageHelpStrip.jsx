@@ -1,0 +1,194 @@
+import React from 'react';
+import styled from 'styled-components';
+import Conditional from 'Components/common/conditional';
+import fonts from 'Static/typography/fonts';
+import colors from 'Static/typography/colors';
+import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import { strings } from 'Constants/strings';
+
+const HelpStripWrapper = styled.div`
+	display: flex;
+	justify-content: space-between;
+	padding: 5rem 0;
+	margin-top: 8.89rem;
+	align-items: center;
+	position: relative;
+
+	.need-help-btn-wrapper {
+		display: grid;
+		grid-template-columns: repeat(3, 19.34rem);
+		grid-column-gap: 20px;
+		position: relative;
+
+		a {
+			height: 5.55rem;
+			border-radius: 4px;
+			border: solid 1px ${colors.GREY.EB};
+			background-color: ${colors.WHITE};
+			display: grid;
+			place-items: center;
+			font-family: ${fonts.GRAPHIK};
+			font-size: 1.56rem;
+			line-height: 1.29;
+			color: ${colors.CHARCOAL};
+			cursor: pointer;
+			text-transform: uppercase;
+		}
+	}
+
+	.help-popup-wrapper {
+		position: absolute;
+		display: grid;
+		bottom: calc(100% - 20px);
+		right: 0;
+		background-color: ${colors.WHITE};
+		z-index: 1;
+		padding: 2em 3em;
+		width: max-content;
+		grid-row-gap: 2em;
+		box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.08);
+
+		h2 {
+			display: none;
+		}
+
+		.pop-up-cancel-cta {
+			position: absolute;
+			filter: invert(1);
+			top: 1.67rem;
+			right: 1.67rem;
+			cursor: pointer;
+
+			img {
+				width: 1rem;
+				height: 1rem;
+			}
+		}
+
+		a {
+			display: inherit;
+			place-items: center;
+			grid-template-columns: 3rem auto;
+			grid-column-gap: 2rem;
+
+			&:first-of-type {
+				padding-top: 2rem;
+			}
+		}
+	}
+
+	@media (max-width: 768px) {
+		margin-top: 0;
+		padding: 2.8rem 0 1.6rem;
+		border-top: 1px solid ${colors.GREY.DA};
+		flex-direction: column;
+
+		.need-help-btn-wrapper {
+			margin-top: 1.5rem;
+			grid-template-columns: unset;
+			grid-row-gap: 1.5rem;
+			place-items: center;
+			min-width: 18rem;
+
+			a {
+				width: 100%;
+				text-decoration: none;
+			}
+		}
+
+		.help-popup-wrapper {
+			position: fixed;
+			grid-template-rows: repeat(5, 5em);
+			place-items: center;
+			grid-row-gap: 2.5em;
+			border-radius: 1px;
+			grid-template-columns: max-content;
+			box-shadow: none;
+			border: none;
+			width: 100vw;
+			height: 100vh;
+			top: 0;
+			background: ${colors.WHITE};
+			padding-top: 15rem;
+
+			h2 {
+				display: block;
+			}
+
+			.pop-up-cancel-cta {
+				position: absolute;
+				filter: invert(1);
+				top: 7rem;
+				right: 1.67rem;
+				cursor: pointer;
+
+				img {
+					width: 2rem;
+					height: 2rem;
+				}
+			}
+
+			a {
+				width: 100%;
+				height: 100%;
+				display: inherit;
+				place-items: center;
+				border-radius: 1px;
+				border: solid 0.5px ${colors.GREY.EB};
+				padding: 0 2rem;
+				text-decoration: none;
+				color: @charcoal;
+
+				img {
+					width: 100%;
+				}
+			}
+		}
+	}
+`;
+
+const HelpStrip = () => {
+	const [isSidePopupActive, setSidePopupState] = React.useState(false);
+
+	return (
+		<HelpStripWrapper>
+			<LH2>{strings.HELP_PAGE.STILL_NEED_HELP}</LH2>
+			<div className='need-help-btn-wrapper'>
+				<a href='mailto:support@headout.com'>
+					{strings.CMN_CONTACT.emailUs}
+				</a>
+				<a
+					href='https://secure.livechatinc.com/licence/8339531/v2/open_chat.cgi?groups=0'
+					target='_blank'
+					rel='noopener noreferrer'
+				>
+					{strings.CMN_CONTACT.chatWithUs}
+				</a>
+				<a onClick={() => setSidePopupState(true)}>
+					{strings.CMN_CONTACT.callUs}
+				</a>
+			</div>
+			<Conditional if={isSidePopupActive}>
+				<div className='help-popup-wrapper'>
+					<div
+						className='pop-up-cancel-cta'
+						onClick={() => setSidePopupState(false)}
+					>
+						<img src='https://cdn-imgix-open.headout.com/Home%20Page/noun-cancel-1580467@3x.png' />
+					</div>
+					<LH2>{strings.CMN_CONTACT.callOurHelpline}</LH2>
+					<a href='tel:+1 347 897 0100'>
+						<img src='https://cdn-imgix-open.headout.com/Home%20Page/ea-96390-badabde-0-fcca-95-c-181-f-4-c-40-fe@3x.png' />
+						<span>+1 347 897 0100</span>
+					</a>
+					<a href='tel:+44 117 325 5305'>
+						<img src='https://cdn-imgix-open.headout.com/Home%20Page/1280-px-flag-of-the-united-kingdom-svg@3x.png' />
+						<span>+44 117 325 5305</span>
+					</a>
+				</div>
+			</Conditional>
+		</HelpStripWrapper>
+	);
+};
+
+export default HelpStrip;

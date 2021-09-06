@@ -398,7 +398,7 @@ const FooterElements = props => {
 						href={`${languageCode ? `/[lang]` : ''}/help`}
 					>
 						<a rel='noreferrer noopener' target='_blank'>
-							{strings.HELP_PAGE.HELP}
+							{strings.HELP}
 						</a>
 					</Link>
 					<Link prefetch={false} href={'/careers'} as={'/careers'}>

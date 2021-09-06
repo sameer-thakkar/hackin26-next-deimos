@@ -11,13 +11,16 @@ const StyledValidityStrip = styled.div`
 	justify-content: left;
 	align-items: center;
 	grid-column-gap: 0.8rem;
+
 	svg {
 		height: 1.6rem;
 		width: 1.6rem;
+
 		path {
 			stroke: ${colors.GREY['44']};
 		}
 	}
+
 	span {
 		font-family: ${fonts.AVENIR};
 		font-style: normal;
@@ -26,6 +29,7 @@ const StyledValidityStrip = styled.div`
 		line-height: 1.92rem;
 		color: ${colors.GREY['44']};
 	}
+
 	${({ isSelectScreen }) =>
 		!isSelectScreen
 			? `
@@ -51,10 +55,12 @@ const StyledValidityStrip = styled.div`
 		align-items: flex-start;
 		margin-top: 0;
 		grid-column-gap: 0.4rem;
+
 		span {
 			font-size: 1.1rem;
 			line-height: 1.4rem;
 		}
+
 		svg {
 			height: 1.2rem;
 			width: 1.2rem;
@@ -62,13 +68,11 @@ const StyledValidityStrip = styled.div`
 	}
 `;
 
-const ValidityStrip = ({ validity, isSelectScreen }) => {
-	return (
-		<StyledValidityStrip isSelectScreen={isSelectScreen}>
-			<ValidityInfoIcon />
-			<LSpan className='block'>{validity}</LSpan>
-		</StyledValidityStrip>
-	);
-};
+const ValidityStrip = ({ validity, isSelectScreen }) => (
+	<StyledValidityStrip isSelectScreen={isSelectScreen}>
+		<ValidityInfoIcon />
+		<LSpan className='block'>{validity}</LSpan>
+	</StyledValidityStrip>
+);
 
 export default ValidityStrip;

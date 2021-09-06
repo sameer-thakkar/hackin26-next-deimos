@@ -894,14 +894,17 @@ export const EN = {
 		help: 'Help',
 		text: 'Contact',
 		chat: 'Chat',
+		chatWithUs: 'Chat with us',
 		liveChat: 'Live Chat',
 		call: 'Call {0}',
-		callUs: 'Call us at {0}',
+		callUs: 'Call us',
+		callUsAt: 'Call us at {0}',
+		callOurHelpline: 'Call us on our 24/7 helpline',
 		email: 'Email',
 		emailUs: 'Email us',
 		facebookMessenger: 'Facebook Messenger',
 	},
-	CMN_HELP: 'HELP',
+	HELP: 'Help',
 	CMN_CLOSE: 'Close',
 	PRODUCT_META_DESCRIPTION:
 		'Book your {0} {1} tickets now! Best prices and deals for {0}. Find more information, timings, reviews and photos here.',
@@ -1057,11 +1060,6 @@ export const EN = {
 		RETRY: {
 			ATTEMPTS_REMAINING_TEXT: '{0} of {1} attempts remaining',
 		},
-	},
-
-	// HELP PAGE
-	HELP_PAGE: {
-		HELP: 'Help',
 	},
 
 	// Free Tours
@@ -1254,12 +1252,12 @@ export const EN = {
 		},
 	},
 	TOTAL_PAID: 'Total Paid',
+	FAQ: 'Frequently asked questions',
 	PURCHASE_AND_GIFT_CREDITS: {
 		HEADING:
 			"Headout Credits is the easiest way to experience the world again with all the flexibility and the saving you'd want.",
 		IS_GIFT_CREDITS: 'Is this a Gift?',
 		SELECT_CURRENCY: 'Select your currency and amount',
-		FAQ: 'Frequently asked questions',
 		CHAT_SECTION: {
 			HEADING: 'Chat with us',
 			SUB_TEXT: 'If you have any queries',
@@ -1730,7 +1728,6 @@ export const EN = {
 	//collection page/footer
 	PLUS_MORE: '+{0} more',
 
-	// Combos
 	SELECT_TICKET: 'Select Ticket',
 	SELECT_PREFERRED_DATE: 'Select your preferred date',
 	SELECT_PREFERRED_TIME: 'Select your preferred time',
@@ -1748,4 +1745,25 @@ export const EN = {
 	PRIMARY_GUEST: 'Primary Guest',
 	GUEST_NUMBER: 'Guest {0}',
 	NUMBER_OF_HOURS: '{0} hours',
+	SHOW_ALL: 'Show all',
+
+	// Help Page
+	HELP_PAGE: {
+		MANAGE: 'Manage',
+		NEED_HELP_TITLE: 'Do you need help with an existing reservation?',
+		MANAGE_TITLE: 'How would you like to manage your existing reservation?',
+		CANT_FIND: "Can't find your reservation details?",
+		HAVE_BOOKING_ID: 'I have a booking ID',
+		PLEASE_ENTER_BOOKING_ID: 'Please enter a booking ID',
+		START_OVER: 'Start Over',
+		CANT_FIND_RESEND:
+			"Can't find your reservation?\n" +
+			"We'll resend the tickets to your email.",
+		RESEND_TICKETS: 'Resend Tickets',
+		CHECK_STATUS: 'Check Status',
+		CANCEL_RESERVATION: 'Cancel Reservation',
+		MODIFY_RESERVATION: 'Modify Reservation',
+		MANAGE_RESERVATION: 'Manage Reservation',
+		STILL_NEED_HELP: 'Still need help?',
+	},
 };

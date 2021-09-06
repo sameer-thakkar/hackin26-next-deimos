@@ -710,14 +710,17 @@ export const ZH_HANT = {
 		help: '幫助',
 		text: '聯絡',
 		chat: '聊天',
+		chatWithUs: 'Chat with us',
 		liveChat: '在線聊天',
 		call: '撥打{0}',
-		callUs: '聯繫我們請撥打{0}',
+		callUs: 'Call us',
+		callUsAt: '聯繫我們請撥打{0}',
+		callOurHelpline: 'Call us on our 24/7 helpline',
 		email: '電子郵件',
 		emailUs: '通過電子郵件聯繫我們',
-		facebookMessanger: '臉書 Messenger',
+		facebookMessenger: '臉書 Messenger',
 	},
-	CMN_HELP: '幫助',
+	HELP: '幫助',
 	CMN_CLOSE: '關閉',
 	PRODUCT_META_DESCRIPTION:
 		'立即預訂您的{0} {1}票券！我們會{0}提供最優價格。更多信息，時間，評價及照片請在這裏查看',
@@ -863,10 +866,6 @@ export const ZH_HANT = {
 			ATTEMPTS_REMAINING_TEXT: '剩餘{1}的{0}次嘗試',
 		},
 	},
-	// HELP PAGE
-	HELP_PAGE: {
-		HELP: '幫助及問答',
-	},
 	// Free Tours
 	FREE_TOUR_CONTENT: {
 		HEADING: '免費獲得價值{0}的徒步遊',
@@ -976,5 +975,24 @@ export const ZH_HANT = {
 		TITLE: '點擊打開全世界',
 		SUB_HEADING:
 			' 現在下載Headout APP用手機即可購買票卷并享受APP特別優惠，獲取雙贏',
+	},
+	// Help Page
+	HELP_PAGE: {
+		MANAGE: 'Manage',
+		NEED_HELP_TITLE: 'Do you need help with an existing reservation?',
+		MANAGE_TITLE: 'How would you like to manage your existing reservation?',
+		CANT_FIND: "Can't find your reservation details?",
+		HAVE_BOOKING_ID: 'I have a booking ID',
+		PLEASE_ENTER_BOOKING_ID: 'Please enter a booking ID',
+		START_OVER: 'Start Over',
+		CANT_FIND_RESEND:
+			"Can't find your reservation?\n" +
+			"We'll resend the tickets to your email.",
+		RESEND_TICKETS: 'Resend Tickets',
+		CHECK_STATUS: 'Check Status',
+		CANCEL_RESERVATION: 'Cancel Reservation',
+		MODIFY_RESERVATION: 'Modify Reservation',
+		MANAGE_RESERVATION: 'Manage Reservation',
+		STILL_NEED_HELP: 'Still need help?',
 	},
 };

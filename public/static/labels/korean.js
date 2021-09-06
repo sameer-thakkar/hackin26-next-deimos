@@ -778,14 +778,17 @@ export const KO = {
 		help: '도움말',
 		text: '연락처',
 		chat: '채팅',
+		chatWithUs: 'Chat with us',
 		liveChat: '실시간 채팅',
 		call: '전화 {0}',
-		callUs: '{0}로 전화걸기',
+		callUs: 'Call us',
+		callUsAt: '{0}로 전화걸기',
+		callOurHelpline: 'Call us on our 24/7 helpline',
 		email: '이메일',
 		emailUs: '이메일 보내기',
-		facebookMessanger: '페이스북 메신저',
+		facebookMessenger: '페이스북 메신저',
 	},
-	CMN_HELP: '도움말',
+	HELP: '도움말',
 	CMN_CLOSE: '종료',
 	PRODUCT_META_DESCRIPTION:
 		'여러분의 {0} {1} 티켓을 지금 예약하세요! {0}에 대한 딜과 최저가가 준비되어 있습니다. 여기에서 더 많은 정보, 타이밍, 후기와 사진을 찾아보세요.',
@@ -938,11 +941,6 @@ export const KO = {
 		RETRY: {
 			ATTEMPTS_REMAINING_TEXT: '{0} 의 {1} 시도중',
 		},
-	},
-
-	// HELP PAGE
-	HELP_PAGE: {
-		HELP: '도움말 & 자주 묻는 질문들',
 	},
 
 	// Free Tours
@@ -1128,12 +1126,12 @@ export const KO = {
 		},
 	},
 	TOTAL_PAID: 'Total Paid',
+	FAQ: 'Frequently asked questions',
 	PURCHASE_AND_GIFT_CREDITS: {
 		HEADING:
 			"Headout Credits is the easiest way to experience the world again with all the flexibility and the saving you'd want.",
 		IS_GIFT_CREDITS: 'Is this a Gift?',
 		SELECT_CURRENCY: 'Select your currency and amount',
-		FAQ: 'Frequently asked questions',
 		CHAT_SECTION: {
 			HEADING: 'Chat with us',
 			SUB_TEXT: 'If you have any queries',
@@ -1289,7 +1287,6 @@ export const KO = {
 			TEXT: 'Book now, go whenever.',
 			CTA: 'Learn More',
 		},
-		FAQ: 'FAQ’s',
 		HOW_IT_WORKS: {
 			HEADING: 'How it works?',
 			INFORMATION: {
@@ -1527,5 +1524,25 @@ export const KO = {
 	},
 	HOME_PAGE: {
 		CITIES_HEADING: 'Popular Cities',
+	},
+
+	// Help Page
+	HELP_PAGE: {
+		MANAGE: 'Manage',
+		NEED_HELP_TITLE: 'Do you need help with an existing reservation?',
+		MANAGE_TITLE: 'How would you like to manage your existing reservation?',
+		CANT_FIND: "Can't find your reservation details?",
+		HAVE_BOOKING_ID: 'I have a booking ID',
+		PLEASE_ENTER_BOOKING_ID: 'Please enter a booking ID',
+		START_OVER: 'Start Over',
+		CANT_FIND_RESEND:
+			"Can't find your reservation?\n" +
+			"We'll resend the tickets to your email.",
+		RESEND_TICKETS: 'Resend Tickets',
+		CHECK_STATUS: 'Check Status',
+		CANCEL_RESERVATION: 'Cancel Reservation',
+		MODIFY_RESERVATION: 'Modify Reservation',
+		MANAGE_RESERVATION: 'Manage Reservation',
+		STILL_NEED_HELP: 'Still need help?',
 	},
 };

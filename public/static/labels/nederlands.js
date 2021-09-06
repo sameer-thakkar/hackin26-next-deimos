@@ -894,15 +894,18 @@ export const NL = {
 		help: 'Help',
 		text: 'Contact',
 		chat: 'Chat',
+		chatWithUs: 'Chat with us',
 		liveChat: 'Live Chat',
 		call: 'Bel {0}',
-		callUs: 'Bel ons op {0}',
+		callUs: 'Call us',
+		callUsAt: 'Bel ons op {0}',
+		callOurHelpline: 'Call us on our 24/7 helpline',
 		email: 'Email',
 		emailUs: 'Email ons',
 		facebookMessenger: 'Facebook Messenger',
 	},
 	CMN_NEW: 'Nieuw',
-	CMN_HELP: 'HELP',
+	HELP: 'Help',
 	CMN_CLOSE: 'Sluit',
 	PRODUCT_META_DESCRIPTION:
 		"Reserveer nu je {0} {1} kaartjes! De beste prijzen en aanbiedingen voor {0}. Vind hier meer informatie, tijdstippen, recensies en foto's.",
@@ -1057,11 +1060,6 @@ export const NL = {
 		RETRY: {
 			ATTEMPTS_REMAINING_TEXT: '{0} van {1} resterende pogingen',
 		},
-	},
-
-	// HELP PAGE
-	HELP_PAGE: {
-		HELP: 'Hulp',
 	},
 
 	// Free Tours
@@ -1255,12 +1253,12 @@ export const NL = {
 		},
 	},
 	TOTAL_PAID: 'Totaal Betaald',
+	FAQ: 'Veelgestelde vragen',
 	PURCHASE_AND_GIFT_CREDITS: {
 		HEADING:
 			'Headout Credits is de gemakkelijkste manier om de wereld opnieuw te ervaren met alle flexibiliteit en besparing die je maar wilt.',
 		IS_GIFT_CREDITS: 'Is dit een Cadeau?',
 		SELECT_CURRENCY: 'Kies je valuta en bedrag',
-		FAQ: 'Veelgestelde vragen',
 		CHAT_SECTION: {
 			HEADING: 'Chat met ons',
 			SUB_TEXT: 'Als je vragen hebt',
@@ -1419,7 +1417,6 @@ export const NL = {
 			TEXT: 'Reserveer nu, ga wanneer jij dat wilt.',
 			CTA: 'Meer Info',
 		},
-		FAQ: 'FAQ’s',
 		HOW_IT_WORKS: {
 			HEADING: 'Hoe werkt het?',
 			INFORMATION: {
@@ -1877,7 +1874,6 @@ export const NL = {
 	//collection page/footer
 	PLUS_MORE: '+{0} meer',
 
-	// Combos
 	AVAILABLE_ONLY_ON_DATE: 'Deze ervaring is alleen beschikbaar op deze datum',
 	AVAILABLE_ONLY_ON_TIME:
 		'Deze ervaring is alleen beschikbaar op dit tijdstip',
@@ -1890,11 +1886,31 @@ export const NL = {
 	ITINERARY_ID: 'Code reisroute',
 	SELECT_PREFERRED_DATE: 'Kies je gewenste datum',
 	SELECT_PREFERRED_TIME: 'Kies je gewenste tijd',
-
 	GROUP_PRICE_DISPLAYED: 'De weergegeven prijs is het totaal voor de groep',
 	GROUP_OF: 'Groep van {0}',
 	ENTER_DETAILS: 'Voer de gegevens in',
 	PRIMARY_GUEST: 'Hoofdgast',
 	GUEST_NUMBER: 'Gast {0}',
 	NUMBER_OF_HOURS: '{0} uren',
+	SHOW_ALL: 'Show all',
+
+	// Help Page
+	HELP_PAGE: {
+		MANAGE: 'Manage',
+		NEED_HELP_TITLE: 'Do you need help with an existing reservation?',
+		MANAGE_TITLE: 'How would you like to manage your existing reservation?',
+		CANT_FIND: "Can't find your reservation details?",
+		HAVE_BOOKING_ID: 'I have a booking ID',
+		PLEASE_ENTER_BOOKING_ID: 'Please enter a booking ID',
+		START_OVER: 'Start Over',
+		CANT_FIND_RESEND:
+			"Can't find your reservation?\n" +
+			"We'll resend the tickets to your email.",
+		RESEND_TICKETS: 'Resend Tickets',
+		CHECK_STATUS: 'Check Status',
+		CANCEL_RESERVATION: 'Cancel Reservation',
+		MODIFY_RESERVATION: 'Modify Reservation',
+		MANAGE_RESERVATION: 'Manage Reservation',
+		STILL_NEED_HELP: 'Still need help?',
+	},
 };

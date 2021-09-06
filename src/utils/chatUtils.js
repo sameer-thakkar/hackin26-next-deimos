@@ -59,13 +59,7 @@ const triggerOnChatWindowOpen = hideForm => {
 	}
 };
 
-const loadLiveChatScript = (
-	isDelayed,
-	trackSales,
-	customVariables,
-	isHelpPage,
-	hideForm,
-) => {
+const loadLiveChatScript = (isDelayed, trackSales, customVariables) => {
 	const lc = document.createElement('script');
 	lc.type = 'text/javascript';
 	lc.defer = true;
@@ -80,17 +74,12 @@ const loadLiveChatScript = (
 			triggerSalesTracking(customVariables),
 		);
 	}
-	if (isHelpPage) {
-		lc.addEventListener('load', () => triggerOnChatWindowOpen(hideForm));
-	}
 };
 
 export const loadChat = ({
 	isDelayed,
 	trackSales,
 	customVariables,
-	isHelpPage,
-	hideForm,
 	hideChatBubble,
 }) => {
 	/* eslint-disable */
@@ -108,20 +97,8 @@ export const loadChat = ({
 		window.LC_API.on_chat_window_minimized = function () {
 			window.LC_API.hide_chat_window();
 		};
-		loadLiveChatScript(
-			isDelayed,
-			trackSales,
-			customVariables,
-			isHelpPage,
-			hideForm,
-		);
+		loadLiveChatScript(isDelayed, trackSales, customVariables);
 	} else if (!window.LC_API) {
-		loadLiveChatScript(
-			isDelayed,
-			trackSales,
-			customVariables,
-			isHelpPage,
-			hideForm,
-		);
+		loadLiveChatScript(isDelayed, trackSales, customVariables);
 	}
 };

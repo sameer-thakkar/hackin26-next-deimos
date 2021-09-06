@@ -937,14 +937,17 @@ export const ES = {
 		help: 'Ayuda',
 		text: 'Contacto',
 		chat: 'Chatea con nosotros',
+		chatWithUs: 'Chat with us',
 		liveChat: 'Chat en vivo',
 		call: 'Por teléfono {0}',
-		callUs: 'Llámanos al {0}',
+		callUs: 'Call us',
+		callUsAt: 'Llámanos al {0}',
+		callOurHelpline: 'Call us on our 24/7 helpline',
 		email: 'Por correo electrónico',
 		emailUs: 'Escríbenos a',
-		facebookMessanger: 'Facebook Messenger',
+		facebookMessenger: 'Facebook Messenger',
 	},
-	CMN_HELP: 'AYUDA',
+	HELP: 'Ayuda',
 	CMN_CLOSE: 'Cerrar',
 	PRODUCT_META_DESCRIPTION:
 		'Reserva tus entradas para {0} en {1} ahora! Los mejores precios y ofertas para {0}. Encuentra más información, horarios, reseñas y fotos aquí.',
@@ -1107,11 +1110,6 @@ export const ES = {
 		RETRY: {
 			ATTEMPTS_REMAINING_TEXT: 'Quedan {0} de {1} intentos restantes',
 		},
-	},
-
-	// HELP PAGE
-	HELP_PAGE: {
-		HELP: 'Ayuda',
 	},
 
 	// Free Tours
@@ -1309,6 +1307,7 @@ export const ES = {
 		},
 	},
 	TOTAL_PAID: 'Total pagado',
+	FAQ: 'Preguntas Frecuentes',
 	PURCHASE_AND_GIFT_CREDITS: {
 		TOP_CITIES:
 			'Utiliza tus créditos para reservar cualquier experiencia alrededor del mundo',
@@ -1316,7 +1315,6 @@ export const ES = {
 			'Adquirir Créditos Headout es la forma más fácil de experimentar el mundo de nuevo, con la flexibilidad y el ahorro que estás buscando.',
 		IS_GIFT_CREDITS: '¿Es para regalo?',
 		SELECT_CURRENCY: 'Selecciona la divisa y el monto',
-		FAQ: 'Preguntas Frecuentes',
 		CHAT_SECTION: {
 			HEADING: 'Chatea con nosotros',
 			SUB_TEXT: 'Si tienes alguna otra pregunta',
@@ -1460,7 +1458,6 @@ export const ES = {
 			TEXT: '¿Cómo funciona nuestra "Reserva Flexible"?',
 			CTA: 'Conoce más',
 		},
-		FAQ: 'Preguntas Frecuentes',
 		HOW_IT_WORKS: {
 			HEADING: '¿Cómo funciona?',
 			INFORMATION: {
@@ -1930,7 +1927,6 @@ export const ES = {
 	//collection page/footer
 	PLUS_MORE: 'Ver +{0}',
 
-	// Combos
 	AVAILABLE_ONLY_ON_DATE:
 		'Esta experiencia solo está disponible en esta fecha',
 	AVAILABLE_ONLY_ON_TIME:
@@ -1944,11 +1940,31 @@ export const ES = {
 	ITINERARY_ID: 'Número de itinerario',
 	SELECT_PREFERRED_DATE: 'Selecciona una fecha',
 	SELECT_PREFERRED_TIME: 'Elige una hora de visita',
-
 	GROUP_PRICE_DISPLAYED: 'El precio que se muestra es el total del grupo',
 	GROUP_OF: 'Grupo de {0}',
 	ENTER_DETAILS: 'Introduce los datos',
 	PRIMARY_GUEST: 'Visitante principal',
 	GUEST_NUMBER: 'Visitante {0}',
 	NUMBER_OF_HOURS: '{0} horas',
+	SHOW_ALL: 'Show all',
+
+	// Help Page
+	HELP_PAGE: {
+		MANAGE: 'Manage',
+		NEED_HELP_TITLE: 'Do you need help with an existing reservation?',
+		MANAGE_TITLE: 'How would you like to manage your existing reservation?',
+		CANT_FIND: "Can't find your reservation details?",
+		HAVE_BOOKING_ID: 'I have a booking ID',
+		PLEASE_ENTER_BOOKING_ID: 'Please enter a booking ID',
+		START_OVER: 'Start Over',
+		CANT_FIND_RESEND:
+			"Can't find your reservation?\n" +
+			"We'll resend the tickets to your email.",
+		RESEND_TICKETS: 'Resend Tickets',
+		CHECK_STATUS: 'Check Status',
+		CANCEL_RESERVATION: 'Cancel Reservation',
+		MODIFY_RESERVATION: 'Modify Reservation',
+		MANAGE_RESERVATION: 'Manage Reservation',
+		STILL_NEED_HELP: 'Still need help?',
+	},
 };

@@ -942,10 +942,59 @@ export const HELP_PAGE = {
 	BOOKING_FLOW: {
 		CHECK_STATUS: 'CHECK_STATUS',
 		RESEND: 'RESEND_TICKETS',
-		CANCEL_BOOKING: 'CANCEL_BOOKING',
-		MODIFY_BOOKING: 'MODIFY_BOOKING',
+		CANCEL_RESERVATION: 'CANCEL_RESERVATION',
+		MODIFY_RESERVATION: 'MODIFY_RESERVATION',
 	},
 	LISTICLES: [
+		{
+			HEADING: 'Cancellations',
+			OPTIONS: [
+				{
+					NAME: 'Coronavirus Outbreak',
+					SRC: 'https://headout.kb.help/8-coronavirus-outbreak/',
+				},
+				{
+					NAME: 'Cancel Reservation',
+					SRC:
+						'https://headout.kb.help/3-cancellation-refunds/cancel-reservation/',
+				},
+				{
+					NAME: 'Cancellation Deadline',
+					SRC:
+						'https://headout.kb.help/3-cancellation-refunds/cancellation-deadline/',
+				},
+				{
+					NAME: 'Refund Information',
+					SRC:
+						'https://headout.kb.help/3-cancellation-refunds/refund-information/',
+				},
+			],
+		},
+		{
+			HEADING: 'Changes',
+			OPTIONS: [
+				{
+					NAME: 'Add/Remove Participant',
+					SRC:
+						'https://headout.kb.help/4-booking-modification/addremove-participant/',
+				},
+				{
+					NAME: 'Changing tour options',
+					SRC:
+						'https://headout.kb.help/4-booking-modification/changing-tour-options/',
+				},
+				{
+					NAME: 'Rescheduling a reservation',
+					SRC:
+						'https://headout.kb.help/4-booking-modification/rescheduling-a-reservation/',
+				},
+				{
+					NAME: 'Update Participant Information',
+					SRC:
+						'https://headout.kb.help/4-booking-modification/update-participant-information/',
+				},
+			],
+		},
 		{
 			HEADING: 'Booking Details',
 			OPTIONS: [
@@ -982,7 +1031,7 @@ export const HELP_PAGE = {
 			],
 		},
 		{
-			HEADING: 'Payment',
+			HEADING: 'Payments',
 			OPTIONS: [
 				{
 					NAME: 'Best Price Guarantee',
@@ -1023,55 +1072,6 @@ export const HELP_PAGE = {
 			],
 		},
 		{
-			HEADING: 'Cancellation & Refunds',
-			OPTIONS: [
-				{
-					NAME: 'Coronavirus Outbreak',
-					SRC: 'https://headout.kb.help/8-coronavirus-outbreak/',
-				},
-				{
-					NAME: 'Cancel Reservation',
-					SRC:
-						'https://headout.kb.help/3-cancellation-refunds/cancel-reservation/',
-				},
-				{
-					NAME: 'Cancellation Deadline',
-					SRC:
-						'https://headout.kb.help/3-cancellation-refunds/cancellation-deadline/',
-				},
-				{
-					NAME: 'Refund Information',
-					SRC:
-						'https://headout.kb.help/3-cancellation-refunds/refund-information/',
-				},
-			],
-		},
-		{
-			HEADING: 'Booking Modification',
-			OPTIONS: [
-				{
-					NAME: 'Add/Remove Participant',
-					SRC:
-						'https://headout.kb.help/4-booking-modification/addremove-participant/',
-				},
-				{
-					NAME: 'Changing tour options',
-					SRC:
-						'https://headout.kb.help/4-booking-modification/changing-tour-options/',
-				},
-				{
-					NAME: 'Rescheduling a reservation',
-					SRC:
-						'https://headout.kb.help/4-booking-modification/rescheduling-a-reservation/',
-				},
-				{
-					NAME: 'Update Participant Information',
-					SRC:
-						'https://headout.kb.help/4-booking-modification/update-participant-information/',
-				},
-			],
-		},
-		{
 			HEADING: 'Coupons & Cashback',
 			OPTIONS: [
 				{
@@ -1097,7 +1097,7 @@ export const HELP_PAGE = {
 			],
 		},
 		{
-			HEADING: 'General Queries',
+			HEADING: 'General',
 			OPTIONS: [
 				{
 					NAME: 'Group Bookings',
@@ -1750,4 +1750,3 @@ export const DE_TIME_SUFFIX = 'Uhr';
 
 export const DEFAULT_REVIEWER_DP =
 	'https://cdn-s3-open.headout.com/reviews/default.png';
-

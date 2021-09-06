@@ -905,14 +905,17 @@ export const DE = {
 		help: 'Hilfe',
 		text: 'Kontakt',
 		chat: 'Chat',
+		chatWithUs: 'Chat with us',
 		liveChat: 'Live-Chat',
 		call: 'Telefon {0}',
-		callUs: 'Rufen Sie uns an unter: {0}',
+		callUs: 'Call us',
+		callUsAt: 'Rufen Sie uns an unter: {0}',
+		callOurHelpline: 'Call us on our 24/7 helpline',
 		email: 'E-Mail',
 		emailUs: 'Senden Sie uns eine E-Mail',
-		facebookMessanger: 'Facebook Messenger',
+		facebookMessenger: 'Facebook Messenger',
 	},
-	CMN_HELP: 'HILFE',
+	HELP: 'Hilfe',
 	CMN_CLOSE: 'Schließen',
 
 	PRODUCT_META_DESCRIPTION:
@@ -1072,11 +1075,6 @@ export const DE = {
 		},
 	},
 
-	// HELP PAGE
-	HELP_PAGE: {
-		HELP: 'Hilfe',
-	},
-
 	// Free Tours
 	FREE_TOUR_CONTENT: {
 		HEADING: 'ERHALTEN SIE EINEN GRATIS RUNDGANG IM WERT VON {0}',
@@ -1232,13 +1230,13 @@ export const DE = {
 	},
 
 	TOTAL_PAID: 'Gesamtbetrag',
+	FAQ: 'Häufig gestellte Fragen',
 	PURCHASE_AND_GIFT_CREDITS: {
 		HEADING:
 			'Mit Headout Credits können Sie bald wieder die Welt entdecken – flexibel, einfach, preisgünstig.',
 		IS_GIFT_CREDITS: 'Möchten Sie die Credits verschenken?',
 		SELECT_CURRENCY:
 			'Wählen Sie die Währung und den gewünschten Betrag aus',
-		FAQ: 'Häufig gestellte Fragen',
 		CHAT_SECTION: {
 			HEADING: 'Nutzen Sie unseren Live-Chat',
 			SUB_TEXT: 'Sollten Sie Fragen haben,',
@@ -1380,7 +1378,6 @@ export const DE = {
 			TEXT: 'So funktioniert die Option',
 			CTA: 'Für später reservieren.',
 		},
-		FAQ: 'Häufig gestellte Fragen',
 		HOW_IT_WORKS: {
 			HEADING: 'So funktionierts:',
 			INFORMATION: {
@@ -1845,7 +1842,6 @@ export const DE = {
 	//collection page/footer
 	PLUS_MORE: 'über {0} mehr',
 
-	// Combos
 	AVAILABLE_ONLY_ON_DATE:
 		'Dieses Erlebnis ist nur an diesem Datum verfügbar.',
 	AVAILABLE_ONLY_ON_TIME: 'Dieses Erlebnis ist nur zu dieser Zeit verfügbar.',
@@ -1858,11 +1854,31 @@ export const DE = {
 	ITINERARY_ID: 'Reiseroutennummer',
 	SELECT_PREFERRED_DATE: 'Wunschdatum wählen',
 	SELECT_PREFERRED_TIME: 'Wunschzeit wählen',
-
 	GROUP_PRICE_DISPLAYED: 'Der angezeigte Preis gilt für die gesamte Gruppe.',
 	GROUP_OF: 'Gruppe mit {0} Personen',
 	ENTER_DETAILS: 'Details eingeben',
 	PRIMARY_GUEST: 'Hauptgast',
 	GUEST_NUMBER: 'Gast {0}',
 	NUMBER_OF_HOURS: '{0} Stunden',
+	SHOW_ALL: 'Show all',
+
+	// Help Page
+	HELP_PAGE: {
+		MANAGE: 'Manage',
+		NEED_HELP_TITLE: 'Do you need help with an existing reservation?',
+		MANAGE_TITLE: 'How would you like to manage your existing reservation?',
+		CANT_FIND: "Can't find your reservation details?",
+		HAVE_BOOKING_ID: 'I have a booking ID',
+		PLEASE_ENTER_BOOKING_ID: 'Please enter a booking ID',
+		START_OVER: 'Start Over',
+		CANT_FIND_RESEND:
+			"Can't find your reservation?\n" +
+			"We'll resend the tickets to your email.",
+		RESEND_TICKETS: 'Resend Tickets',
+		CHECK_STATUS: 'Check Status',
+		CANCEL_RESERVATION: 'Cancel Reservation',
+		MODIFY_RESERVATION: 'Modify Reservation',
+		MANAGE_RESERVATION: 'Manage Reservation',
+		STILL_NEED_HELP: 'Still need help?',
+	},
 };

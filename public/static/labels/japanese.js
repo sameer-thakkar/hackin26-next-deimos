@@ -756,14 +756,17 @@ export const JA = {
 		help: 'ヘルプ',
 		text: '連絡',
 		chat: 'チャット',
+		chatWithUs: 'Chat with us',
 		liveChat: 'オンラインチャット',
 		call: 'ダイアル{0}',
-		callUs: '{0}までお電話ください',
+		callUs: 'Call us',
+		callUsAt: '{0}までお電話ください',
+		callOurHelpline: 'Call us on our 24/7 helpline',
 		email: 'メール',
 		emailUs: 'メールでお問い合わせする',
-		facebookMessanger: 'facebook Messenger',
+		facebookMessenger: 'facebook Messenger',
 	},
-	CMN_HELP: 'ヘルプ',
+	HELP: 'ヘルプ',
 	CMN_CLOSE: '閉じる',
 	PRODUCT_META_DESCRIPTION:
 		'{0}{1}チケットをすぐ予約します。 {0}のお得な価格と情報を提供するので、  詳細、タイミング、レビュー、写真などはこちらからご覧ください。 ',
@@ -912,10 +915,6 @@ export const JA = {
 		RETRY: {
 			ATTEMPTS_REMAINING_TEXT: '{1}から{0}の残り',
 		},
-	},
-	// HELP PAGE
-	HELP_PAGE: {
-		HELP: 'ヘルプ＆問合せ',
 	},
 	// Free Tours
 	FREE_TOUR_CONTENT: {
@@ -1092,5 +1091,24 @@ export const JA = {
 	PAYMENT_METHOD: {
 		CARD: 'Credit or Debit Card',
 		IDEAL_CHECKOUT: 'iDEAL',
+	},
+	// Help Page
+	HELP_PAGE: {
+		MANAGE: 'Manage',
+		NEED_HELP_TITLE: 'Do you need help with an existing reservation?',
+		MANAGE_TITLE: 'How would you like to manage your existing reservation?',
+		CANT_FIND: "Can't find your reservation details?",
+		HAVE_BOOKING_ID: 'I have a booking ID',
+		PLEASE_ENTER_BOOKING_ID: 'Please enter a booking ID',
+		START_OVER: 'Start Over',
+		CANT_FIND_RESEND:
+			"Can't find your reservation?\n" +
+			"We'll resend the tickets to your email.",
+		RESEND_TICKETS: 'Resend Tickets',
+		CHECK_STATUS: 'Check Status',
+		CANCEL_RESERVATION: 'Cancel Reservation',
+		MODIFY_RESERVATION: 'Modify Reservation',
+		MANAGE_RESERVATION: 'Manage Reservation',
+		STILL_NEED_HELP: 'Still need help?',
 	},
 };
