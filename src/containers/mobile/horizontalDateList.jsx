@@ -117,12 +117,13 @@ class HorizontalDateList extends React.Component {
 			const width = this.dateScroll.scrollWidth;
 			this.dateScroll.scrollLeft =
 				((index - 1.5) / (datesToDisplay.length + 1)) * width; // To align it to center
-			const scrollElem = document.querySelector('#app');
-			scrollElem.scrollIntoView({
-				behavior: 'smooth',
-				block: 'start',
-				inline: 'nearest',
-			});
+			const bodyNode = document.querySelector('body');
+			if (bodyNode)
+				bodyNode.scrollIntoView({
+					behavior: 'smooth',
+					block: 'start',
+					inline: 'nearest',
+				});
 		}
 	}
 
