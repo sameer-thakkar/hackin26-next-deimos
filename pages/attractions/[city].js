@@ -4,6 +4,9 @@ import dynamic from 'next/dynamic';
 
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
+
+/* Utilities */
+import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
 const CityCollectionsPageDesktop = dynamic(() =>
 	import('Containers/desktop/cityCollectionsPage'),
 	{
@@ -48,11 +51,11 @@ CityCollectionsPageElements.getInitialProps = async ({
 	query,
 	req,
 	localizedStrings,
+	asPath,
 }) => {
 	const { city, lang } = query;
 	const {
 		getTitle,
-		getCanonicalUrl,
 		getMetaTags,
 		getMetaDescription,
 	} = serverFunctions;
@@ -84,7 +87,7 @@ CityCollectionsPageElements.getInitialProps = async ({
 		cityCode: currentCityCode,
 		helmetFunctions: {
 			title: getTitle({ store, lang}),
-			canonicalUrl: getCanonicalUrl({ lang, store }),
+			canonicalUrl: getLocalizedSelfCanonicalUrl(lang,asPath),
 			metaDescription: getMetaDescription({ store, lang }),
 			metaTags: getMetaTags({ params: query }),
 			isNoIndex: isNoIndex({ isCityDiscoverable }),

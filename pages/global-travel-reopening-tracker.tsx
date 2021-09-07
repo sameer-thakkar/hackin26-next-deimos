@@ -255,7 +255,7 @@ const InternationalPage = ({
 	}, [setAttractions, filter, attractionData.attractions]);
 
 	const isMobile = !PlatformUtils.isDesktop();
-	const pageUrl = `${getBaseUrl()}/global-travel-reopening-tracker`;
+	const pageUrl = `${getBaseUrl()}/global-travel-reopening-tracker/`;
 
 	const [showMobileWarning, setShowWarning] = React.useState(
 		isMobile ? true : false,
@@ -342,9 +342,9 @@ const InternationalPage = ({
 							isHeaderSticky
 								? { marginLeft: '0%', opacity: '1' }
 								: {
-										marginLeft: 'calc(-100% - 64px - 24px)',
-										opacity: '0',
-								  }
+									marginLeft: 'calc(-100% - 64px - 24px)',
+									opacity: '0',
+								}
 						}
 					/>
 					<SubHeaderItem to='tourist-destinations'>
@@ -415,9 +415,8 @@ const InternationalPage = ({
 						facebookQuote={`The world is reopening and it's time to plan your first post-COVID vacation.`}
 						facebookHashtag={`#headout`}
 						shareUrl={pageUrl}
-						embedCode={`<div><iframe title='top-attractions-tracker-table' src='${getBaseUrl()}/attractions-tracker-table${
-							isMobile ? '?mobile=1' : ''
-						}' frameBorder='0' width='100%' height='533'></iframe><a href="${pageUrl}" style="display: block;margin-top: 16px;font-size: 12px;line-height: 19px;color: #666666;">Data compiled by <span style="color: #ec1943;">Headout</span></a></div>`}
+						embedCode={`<div><iframe title='top-attractions-tracker-table' src='${getBaseUrl()}/attractions-tracker-table${isMobile ? '?mobile=1' : ''
+							}' frameBorder='0' width='100%' height='533'></iframe><a href="${pageUrl}" style="display: block;margin-top: 16px;font-size: 12px;line-height: 19px;color: #666666;">Data compiled by <span style="color: #ec1943;">Headout</span></a></div>`}
 					/>
 					<iframe
 						title='airtable-embed'
@@ -613,8 +612,7 @@ InternationalPage.getInitialProps = async () => {
 	let allCountries = [];
 	const fetchRestrictionsRecords = async (offset = null) => {
 		const response = await fetch(
-			`https://api.airtable.com/v0/appCiV6q7KyN8meXg/tbl5C8Pqzu6oOMS9y?fields%5B%5D=Country&fields%5B%5D=ISO3&fields%5B%5D=Travel+Restrictions&fields%5B%5D=Who+can+enter&fields%5B%5D=Quarantine+Rule+Details&fields%5B%5D=Health+Check+Up+on+Arrival&fields%5B%5D=Free+Text+Content&fields%5B%5D=Covid+19+negative+certificate&fields%5B%5D=New+Forms%2FDocuments+Required&fields%5B%5D=Travel+Health+Insurance&fields%5B%5D=Download+Apps&fields%5B%5D=Quarantine+Restrictions&fields%5B%5D=Tourist+Attractions&fields%5B%5D=Public+Transport&fields%5B%5D=Dining+and+Bars&fields%5B%5D=Land+Borders&view=Travel+Restrictions+Master+-+DNT${
-				offset ? `&offset=${offset}` : ''
+			`https://api.airtable.com/v0/appCiV6q7KyN8meXg/tbl5C8Pqzu6oOMS9y?fields%5B%5D=Country&fields%5B%5D=ISO3&fields%5B%5D=Travel+Restrictions&fields%5B%5D=Who+can+enter&fields%5B%5D=Quarantine+Rule+Details&fields%5B%5D=Health+Check+Up+on+Arrival&fields%5B%5D=Free+Text+Content&fields%5B%5D=Covid+19+negative+certificate&fields%5B%5D=New+Forms%2FDocuments+Required&fields%5B%5D=Travel+Health+Insurance&fields%5B%5D=Download+Apps&fields%5B%5D=Quarantine+Restrictions&fields%5B%5D=Tourist+Attractions&fields%5B%5D=Public+Transport&fields%5B%5D=Dining+and+Bars&fields%5B%5D=Land+Borders&view=Travel+Restrictions+Master+-+DNT${offset ? `&offset=${offset}` : ''
 			}`,
 			{
 				headers: {
@@ -684,8 +682,7 @@ InternationalPage.getInitialProps = async () => {
 	let attractions = [];
 	const fetchRecords = async (offset = null) => {
 		const response: any = await fetch(
-			`${attractionDataUrl}&sort%5B0%5D%5Bfield%5D=Tripadvisor+Reviews&sort%5B0%5D%5Bdirection%5D=desc${
-				offset ? `&offset=${offset}` : ``
+			`${attractionDataUrl}&sort%5B0%5D%5Bfield%5D=Tripadvisor+Reviews&sort%5B0%5D%5Bdirection%5D=desc${offset ? `&offset=${offset}` : ``
 			}`,
 			{
 				headers: {
@@ -756,11 +753,11 @@ InternationalPage.getInitialProps = async () => {
 		mainHeading: internationalData['H1'],
 		liveStatusHeading:
 			internationalPageHeadings[
-				'Live Status: Major Attractions Reopening Around the World'
+			'Live Status: Major Attractions Reopening Around the World'
 			],
 		liveStatusContent:
 			internationalData[
-				'Live Status: Major Attractions Reopening Around the World'
+			'Live Status: Major Attractions Reopening Around the World'
 			],
 		internationalTravelRecommendationsContent:
 			internationalData['International Travel Recommendations'],

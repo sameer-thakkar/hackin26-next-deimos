@@ -7,15 +7,12 @@ import CitiesPageMobile from 'Containers/mobile/citiesPage';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
-import {
-	getBaseUrl,
-	getCurrentUrl,
-	getLocationObjectFromRouter,
-} from 'Utils/urlUtils';
+import { getCurrentUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { getDiscoverableCityCodes, getHost } from 'Utils/stateUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import { getLocalizedMetaTags } from 'Utils/localizationUtils';
+import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
 
 /* Context */
 import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
@@ -24,7 +21,6 @@ import { changePage } from 'Actions/page';
 /* Constants */
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
 
 const CitiesPage = props => (
 	<AlgoliaSearchContext.Consumer>
@@ -47,7 +43,6 @@ CitiesPage.getInitialProps = async ({
 	asPath,
 	localizedStrings,
 }) => {
-	const getCanonicalUrl = () => `${getBaseUrl()}`;
 	const state = store.getState();
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
@@ -70,15 +65,23 @@ CitiesPage.getInitialProps = async ({
 	const discoverableCityCodes = getDiscoverableCityCodes(state);
 	const numberOfLiveCities =
 		discoverableCityCodes && discoverableCityCodes.size;
-
 	return {
 		location,
 		lang,
 		params: query,
 		helmetFunctions: {
-			title: getLocalizedMetaTags(lang, 'GLOBAL_CITIES_PAGE.TITLE')(numberOfLiveCities),
-			metaDescription: getLocalizedMetaTags(lang, 'GLOBAL_CITIES_PAGE.DESCRIPTION')(numberOfLiveCities - 7),
-			canonicalUrl: getCanonicalUrl(),
+			title: getLocalizedMetaTags(
+				lang,
+				'GLOBAL_CITIES_PAGE.TITLE',
+			)(numberOfLiveCities),
+			metaDescription: getLocalizedMetaTags(
+				lang,
+				'GLOBAL_CITIES_PAGE.DESCRIPTION',
+			)(numberOfLiveCities - 7),
+			canonicalUrl: getLocalizedSelfCanonicalUrl(
+				lang,
+				asPath,
+			),
 			currentUrl,
 		},
 	};

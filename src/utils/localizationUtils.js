@@ -13,6 +13,7 @@ import 'moment/locale/zh-tw';
 import { COOKIE, SEO_NON_INDEXABLE_LANGUAGE_CODES } from 'Constants/constants';
 import { EN } from 'Static/labels/english';
 import { localizedMetaDataLabels } from 'Static/json/localisedMetaData';
+import { getBaseUrl } from 'Utils/urlUtils';
 
 export const initGlobalLocale = ({ lang, cookies }) => {
 	let localeCode = lang || cookies[COOKIE.CONTENT_LANG];
@@ -65,10 +66,22 @@ export const getLocalizationLabels = async ({ lang }) => {
 	return defaultsDeep(localeStrings, EN);
 };
 
-
 export const getLocalizedMetaTags = (lang, labelKey) => {
 	if (!lang || SEO_NON_INDEXABLE_LANGUAGE_CODES.includes(lang)) lang = 'en';
 	return labelKey
 		.split('.')
-		.reduce((prev, current) => prev && prev[current], localizedMetaDataLabels[lang]);
+		.reduce(
+			(prev, current) => prev && prev[current],
+			localizedMetaDataLabels[lang],
+		);
+};
+
+export const getLocalizedSelfCanonicalUrl = (lang, path) => {
+	const langPrefix = lang && lang.toUpperCase() !== 'EN' ? `/${lang}` : ``;
+	let pathLang=path;
+	if(lang && pathLang.indexOf(lang)>=0)
+		pathLang=pathLang.replace(`/${lang}`,"");
+	if(pathLang[pathLang.length-1]=="/")
+		pathLang=pathLang.substring(0,pathLang.length-1)
+	return `${getBaseUrl()}${langPrefix+pathLang}/`;
 };

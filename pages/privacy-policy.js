@@ -7,7 +7,7 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
 
 const getTitle = () => 'Privacy Policy';
-const getCanonicalUrl = () => `${getBaseUrl()}/privacy-policy`;
+const getCanonicalUrl = () => `${getBaseUrl()}/privacy-policy/`;
 const isNoIndex = () => false;
 
 const PrivacyPolicyElements = () => {

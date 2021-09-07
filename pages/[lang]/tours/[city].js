@@ -14,8 +14,9 @@ import {
 	getLocationObjectFromRouter,
 	getStringifiedQueryFromObject,
 } from 'Utils/urlUtils';
-import { getCityPageCanonicalUrl, isNoIndex } from 'Utils/collectionsUtils';
+import { isNoIndex } from 'Utils/collectionsUtils';
 import { getLocalizedMetaTags } from 'Utils/localizationUtils';
+import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
 
 /* Redux Store */
 import { fetchProductList } from 'Thunks/productList';
@@ -70,7 +71,6 @@ CategoryPage.getInitialProps = async ({
 	const { lang, city } = query;
 	injectReducers(store, reducers);
 	const cityCode = getApiString(city);
-
 	const citiesMap = getCitiesMap(store.getState());
 	const cityDisplayName = getCityDisplayName(citiesMap, cityCode);
 	if (localizedStrings) {
@@ -80,7 +80,6 @@ CategoryPage.getInitialProps = async ({
 	}
 	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
 	const isCityDiscoverable = discoverableCityCodes.includes(cityCode);
-	const cityPageUrlSlugs = citiesMap.getIn([cityCode, 'urlSlugs']);
 	const pageSortingParams = getStringifiedQueryFromObject(
 		addFilterAndSortingKeys(query),
 	);
@@ -115,11 +114,10 @@ CategoryPage.getInitialProps = async ({
 			metaDescription: getLocalizedMetaTags(lang, 'ALL_EXPERIENCES_PAGE.DESCRIPTION')(
 				cityDisplayName,
 			),
-			canonicalUrl: getCityPageCanonicalUrl({
-				urlSlugs: cityPageUrlSlugs,
+			canonicalUrl: getLocalizedSelfCanonicalUrl(
 				lang,
-				isAmp: false,
-			}),
+				asPath,
+			),
 			isNoIndex: isNoIndex({ isCityDiscoverable }),
 			currentUrl,
 		},

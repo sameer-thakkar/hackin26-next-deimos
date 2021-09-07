@@ -25,7 +25,7 @@ const AttractionTrackerPage = ({
 				</LP>
 			),
 		);
-	const pageUrl = `${getBaseUrl()}/post-covid-19-tourist-attractions-reopening`;
+	const pageUrl = `${getBaseUrl()}/post-covid-19-tourist-attractions-reopening/`;
 	return (
 		<>
 			<HelmetUtilities

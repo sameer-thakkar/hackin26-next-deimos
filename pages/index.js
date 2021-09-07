@@ -19,12 +19,7 @@ import {
 	getLocationObjectFromRouter,
 	getWebPathString,
 } from 'Utils/urlUtils';
-import {
-	getCanonicalUrl,
-	getMetaTags,
-	getTitle,
-	getMetaDescription,
-} from 'Utils/homePage';
+import { getMetaTags, getTitle, getMetaDescription } from 'Utils/homePage';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import {
 	getCurrentCityCode,
@@ -33,6 +28,7 @@ import {
 	isBot as isBotfromStateUtils,
 } from 'Utils/stateUtils';
 import { redirectTo } from 'Utils/redirectUtils';
+import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
 import { isServer } from 'Utils/envUtils';
 
 /* Redux Store/Thunks */
@@ -79,7 +75,6 @@ HomePage.getInitialProps = async ({
 	const host = getHost(state);
 	const redirectUrl = getWhitelistedCategoryUrl({ host });
 	injectReducers(store, reducers);
-
 	/* PrePush Server Functions */
 	if (redirectUrl) {
 		return redirectTo(res, redirectUrl);
@@ -136,7 +131,7 @@ HomePage.getInitialProps = async ({
 	return {
 		helmetFunctions: {
 			title: getTitle({ lang }),
-			canonicalUrl: getCanonicalUrl({ params: query }),
+			canonicalUrl: getLocalizedSelfCanonicalUrl(lang, asPath),
 			metaDescription: getMetaDescription({ lang }),
 			metaTags: getMetaTags(),
 			currentUrl,
