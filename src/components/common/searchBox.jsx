@@ -14,7 +14,7 @@ import { getApiString, getWebPathString } from 'Utils/urlUtils';
 import { getCurrentPage } from 'Utils/stateUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { trackEvent } from 'Utils/analytics';
-import { SmallSearchIconSvg } from 'Assets/svg/feedPage';
+import { SearchBoxIcon } from 'Assets/svg/feedPage';
 
 /* Constants */
 import { PAGE_TYPE, SEARCH_EVENT, SEARCH_LOCATION } from 'Constants/constants';
@@ -35,21 +35,49 @@ const SearchInputWrapper = styled.div`
 	${props =>
 		props.isMobile
 			? `
-			margin: 0 1.6em!important;
+			margin: 0 4em!important;
 		`
 			: ''}
-	.search-button-icon {
-		svg {
-			width: 1.6em;
-			height: 1.6em;
+
+	&.search-input-wrapper {
+		position: relative;
+		z-index: 1;
+		height: 5.2em;
+		overflow: hidden;
+		top: -2.4em;
+		white-space: nowrap;
+		box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1),
+			0px 2px 8px rgba(0, 0, 0, 0.1);
+		display: flex;
+		padding: 4px;
+
+		input {
+			font-size: 1.4em;
+			line-height: 1.43em;
+			margin: 1.2rem 0.8571428571em;
+			border: 0;
+			display: inline-block;
+			width: 100%;
+			outline: none;
 		}
 	}
+
+	.search-button-icon {
+		background: ${colors.PINK};
+		padding: 1.2rem;
+		border-radius: 0.8rem;
+		width: 4.4rem;
+		height: 4.4rem;
+		margin-top: -0.2rem;
+	}
+
 	input {
 		&::placeholder {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 			color: ${colors.GREY['9F']};
 		}
 	}
+
 	input {
 		&:focus {
 			&::placeholder {
@@ -83,7 +111,7 @@ class SearchBoxElements extends React.PureComponent {
 		}
 	}
 
-	getSearchSvg = () => <SmallSearchIconSvg className='search-svg' />;
+	getSearchSvg = () => <SearchBoxIcon className='search-svg' />;
 
 	getPlaceholder = () => strings.CITY_SEARCH_PAGE.HEADING;
 
@@ -167,9 +195,6 @@ class SearchBoxElements extends React.PureComponent {
 			isMobile={!PlatformUtils.isDesktop()}
 			searchLocation={this.props.searchLocation}
 		>
-			<Conditional if={!this.props.hideSearchSvg}>
-				<div className='search-button-icon'>{this.getSearchSvg()}</div>
-			</Conditional>
 			<input
 				type='text'
 				value={this.state.query || ''}
@@ -184,6 +209,11 @@ class SearchBoxElements extends React.PureComponent {
 				onBlur={this.handleBlur}
 				onFocus={this.handleFocus}
 			/>
+			<Conditional if={!this.props.hideSearchSvg}>
+				<div className='search-button-icon' onClick={this.handleFocus}>
+					{this.getSearchSvg()}
+				</div>
+			</Conditional>
 		</SearchInputWrapper>
 	);
 }

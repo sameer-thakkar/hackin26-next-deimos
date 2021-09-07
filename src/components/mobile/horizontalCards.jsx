@@ -17,11 +17,12 @@ const HorizontalCardWrapper = styled.div`
 	display: inline-block;
 	font-size: 10px;
 	vertical-align: top;
-	width: 13em;
+	width: 14em;
 	margin: 0 0.6em;
+
 	.city-image {
-		width: 13em;
-		height: 13em;
+		width: 14em;
+		height: 14em;
 		object-fit: cover;
 		border-radius: 0.4em;
 	}
@@ -33,19 +34,21 @@ const ContentDescription = styled.div`
 
 const CityName = styled.div`
 	width: 100%;
-	margin: 0.4em 0;
+	margin: 0.8rem 0 0.4rem 0;
+
 	.city-name {
 		color: ${colors.GREY['44']};
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
 	}
 `;
 
 const CountryName = styled.div`
 	width: 100%;
+
 	.country-name {
 		white-space: normal;
 		color: ${colors.GREY['66']};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	}
 `;
 

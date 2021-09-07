@@ -1,100 +1,53 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+import Slider from 'react-slick';
 import BannerComp from 'Components/mobile/banner';
 import withAmp from 'HOC/withAmp';
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
+import StaticBanner from 'Components/common/staticBanner';
+import { PAGE_TYPE, BANNER_HOMEPAGE_MOBILE } from 'Constants/constants';
 
-const BannerWrapper = styled.div`
-	width: 100%;
+const slideWidth = 34.3,
+	paddingX = 0.4;
+
+const SliderWrapper = styled.div`
 	position: relative;
+	margin-top: 0.4rem;
+	height: 40rem;
 
-	.banner-image {
-		width: 100%;
-		height: calc(100vw * 7 / 10);
+	.slick-slide > div {
+		padding: 0 ${paddingX}rem;
+	}
+
+	.slick-track {
+		display: inline-flex;
 		background-size: cover;
 		background-position: center;
-		opacity: 0;
-		position: absolute;
-		top: 0;
-		transition: transform 1s linear;
+		transform: translate3d(
+			calc(
+				-${slideWidth + 2 * paddingX}rem * ${({ noOfSlides }) =>
+						noOfSlides} + ((100vw - ${slideWidth + 2 * paddingX}rem) /
+							2)
+			),
+			0,
+			0
+		);
+	}
+
+	.banner-image {
+		width: ${slideWidth}rem;
+		height: 40rem;
+		margin: ${({ isSingleBanner }) => (isSingleBanner ? 'auto' : '0')};
+		background-size: cover;
+		background-position: center;
 
 		img {
-			position: absolute;
-			top: 0;
-			left: 0;
-			width: 100%;
-			height: 100%;
+			height: 40rem;
+			width: ${slideWidth}rem;
+			border-radius: 1.2rem;
 			object-fit: cover;
-		}
-
-		.banner-content {
-			position: absolute;
-			top: 0;
-			left: 0;
-			right: 0;
-			bottom: 0;
-			color: white;
-
-			.banner-head-1,
-			.banner-head-2 {
-				color: white;
-				margin: 0;
-				padding: 4em 0.8em 0;
-				font-weight: 600;
-				white-space: normal;
-			}
-
-			.banner-head-2 {
-				padding: 3.6em 0.8em 0;
-			}
-
-			.banner-text-1,
-			.banner-text-2 {
-				font-size: 1.6em;
-				padding: 0.5em 1.6em;
-				margin: 0;
-				white-space: normal;
-			}
-
-			.banner-text-2 {
-				font-size: 1.4em;
-			}
-		}
-
-		&.visible {
-			opacity: 1;
-		}
-	}
-
-	.product-banner {
-		height: 100vw / @product-banner-image-ratio;
-	}
-
-	.banner-gallery {
-		position: absolute;
-		bottom: 0;
-		left: 50px;
-		padding-top: 40px;
-		cursor: pointer;
-
-		.banner-gallery-image-wrapper {
-			position: absolute;
-			border: 1px solid white;
-			border-radius: 2px;
-
-			.banner-gallery-image {
-				width: 80px;
-				padding-top: 50%;
-				background-size: cover;
-				background-position: center;
-			}
-		}
-
-		.banner-gallery-text {
-			color: white;
-			font-weight: 500;
 		}
 	}
 
@@ -103,7 +56,7 @@ const BannerWrapper = styled.div`
 		text-align: center;
 		display: inline-block;
 		position: absolute;
-		bottom: 10px;
+		bottom: 3.2rem;
 		margin: 0;
 		padding: 0;
 		left: 0;
@@ -111,37 +64,19 @@ const BannerWrapper = styled.div`
 
 		.paginator {
 			background: transparent;
-			width: 6px;
-			height: 6px;
-			border: 2px solid rgba(255, 255, 255, 0.8);
+			width: 8px;
+			height: 8px;
+			background: rgba(255, 255, 255, 0.5);
 			border-radius: 50%;
 			display: inline-block;
 			margin: 0 3px;
-			transition: 1s linear;
+			transition: 0.2s ease-in-out;
 			cursor: pointer;
 			opacity: 0.5;
 
 			&.active {
 				background: white;
 				opacity: 1;
-			}
-		}
-	}
-
-	&.banner-swipe {
-		padding: 0;
-		white-space: nowrap;
-		overflow: hidden;
-
-		.banner-image {
-			position: relative;
-			display: inline-block;
-			transition: transform 500ms;
-		}
-
-		.paginator-wrapper {
-			.paginator {
-				transition: transform 500ms;
 			}
 		}
 	}
@@ -155,72 +90,16 @@ const BannerCarouselSection = ({
 	className,
 	amp,
 }) => {
-	const [curIndex, setIndex] = React.useState(0);
-	const bannerRef = React.useRef(null);
-	const xPosRef = React.useRef(null);
-	const yPosRef = React.useRef(null);
-
-	const swiper = React.useCallback(() => {
-		const bannerNode = bannerRef.current;
-		let xPos = xPosRef.current;
-		let yPos = yPosRef.current;
-		bannerNode?.addEventListener('touchstart', event => {
-			xPos = event.touches[0].clientX;
-			yPos = event.touches[0].clientY;
-		});
-		bannerNode?.addEventListener('touchmove', event => {
-			let xCount = curIndex;
-			if (!xPos || !yPos) {
-				return;
-			}
-
-			const images = bannerNode?.querySelectorAll('.banner-image');
-			const x = event.touches[0].clientX;
-			const y = event.touches[0].clientY;
-			const xDiff = xPos - x;
-			const yDiff = yPos - y;
-
-			if (
-				xDiff > 0 &&
-				xCount < images.length - 1 &&
-				Math.abs(xDiff) > Math.abs(yDiff)
-			) {
-				xCount++;
-			} else if (
-				xDiff < 0 &&
-				xCount > 0 &&
-				Math.abs(xDiff) > Math.abs(yDiff)
-			) {
-				xCount--;
-			} else {
-				return;
-			}
-
-			setIndex(xCount);
-
-			xPos = null;
-		});
-		xPosRef.current = xPos;
-		yPosRef.current = yPos;
-	}, [curIndex]);
-
-	React.useEffect(() => {
-		if (banners.size > 1) {
-			swiper();
-		}
-	}, [banners.size, swiper]);
+	const slider = useRef(null);
+	const [currentIndex, setCurrentIndex] = React.useState(0);
 
 	const getBannerComponents = () => {
-		const style = { transform: `translateX(${-1 * curIndex * 100}%)` };
 		return banners.map((banner, i) => (
 			<BannerComp
 				key={i}
 				banner={banner}
 				swipeOnly={true}
-				renderImage={
-					curIndex === i || curIndex - i === 1 || i - curIndex === 1
-				}
-				style={style}
+				renderImage={true}
 				pageType={pageType}
 				isMobile={isMobile}
 			/>
@@ -237,10 +116,11 @@ const BannerCarouselSection = ({
 			paginator.push(
 				<li
 					className={
-						i === curIndex ? 'paginator active' : 'paginator'
+						i === currentIndex ? 'paginator active' : 'paginator'
 					}
 					key={i}
 					data-num={i}
+					onClick={() => slider.current.slickGoTo(i)}
 				/>,
 			);
 			return true;
@@ -261,12 +141,43 @@ const BannerCarouselSection = ({
 		));
 	};
 
+	const sliderSettings = {
+		infinite: true,
+		slidesToShow: 1,
+		centerMode: true,
+		variableWidth: true,
+		centerPadding: '0px',
+		arrows: false,
+		autoplay: true,
+		autoplaySpeed: 5000,
+		afterChange: index => setCurrentIndex(index),
+	};
+
+	if (pageType === PAGE_TYPE.HOME) {
+		return (
+			<StaticBanner
+				isMobile={true}
+				banner={BANNER_HOMEPAGE_MOBILE}
+				renderImage={true}
+			/>
+		);
+	}
+
+	if (banners.size === 1) {
+		return (
+			<SliderWrapper isSingleBanner={true}>
+				<BannerComp
+					banner={banners.first()}
+					renderImage={true}
+					pageType={pageType}
+					isMobile={isMobile}
+				/>
+			</SliderWrapper>
+		);
+	}
+
 	return (
-		<BannerWrapper
-			className={`banner-wrapper banner-swipe ${className}`}
-			onClick={onClick}
-			ref={bannerRef}
-		>
+		<SliderWrapper noOfSlides={banners.size}>
 			<Conditional if={amp}>
 				<amp-carousel
 					width='400'
@@ -280,10 +191,17 @@ const BannerCarouselSection = ({
 				</amp-carousel>
 			</Conditional>
 			<Conditional if={!amp}>
-				{getBannerComponents()}
-				{createPagination()}
+				<Slider
+					className={className}
+					onClick={onClick}
+					ref={slider}
+					{...sliderSettings}
+				>
+					{getBannerComponents()}
+				</Slider>
 			</Conditional>
-		</BannerWrapper>
+			<Conditional if={!amp}>{createPagination()}</Conditional>
+		</SliderWrapper>
 	);
 };
 

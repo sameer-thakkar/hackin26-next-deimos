@@ -11,11 +11,18 @@ class Banner extends React.PureComponent {
 	};
 
 	render() {
-		const { banner, widthAsString, isActive, renderImage } = this.props;
+		const {
+			banner,
+			widthAsString,
+			isActive,
+			renderImage,
+			singleBannerStyles,
+		} = this.props;
 		const { imageUrl, redirectUrl } = banner;
 		const style = {
 			width: widthAsString,
 			display: 'block',
+			...singleBannerStyles,
 		};
 		return redirectUrl ? (
 			<a

@@ -2,10 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import styled from 'styled-components';
-import ProductCard from './productCard';
-import CircularList from './circularList';
-import ArrowButtonList from './arrowButtonList';
-import DummyProductCard from '../dummyProductCard';
+import ProductCardComponent from 'Components/common/productCardComponent';
+import LateralCarousel from 'Components/common/lateralCarousel';
+import DummyProductCard from 'Components/common/dummyProductCard';
 
 const ListWrapper = styled.div`
 	width: 120em;
@@ -13,31 +12,10 @@ const ListWrapper = styled.div`
 `;
 
 class ProductCardList extends React.Component {
-	onNextClick = () => {
-		if (this.nextCallback) {
-			this.nextCallback();
-		}
-	};
-
-	onPrevClick = () => {
-		if (this.prevCallback) {
-			this.prevCallback();
-		}
-	};
-
-	registerNextCallback = func => {
-		this.nextCallback = func;
-	};
-
-	registerPrevCallback = func => {
-		this.prevCallback = func;
-	};
-
 	render() {
 		const {
 			productIds,
 			renderImagesInServer,
-			elementsToSlide,
 			elementsToShow,
 			className,
 			showCityName,
@@ -54,15 +32,16 @@ class ProductCardList extends React.Component {
 				};
 				const renderImage = renderImagesInServer && index < 4;
 				return (
-					<ProductCard
+					<ProductCardComponent
 						{...props}
+						isProductPage={true}
 						key={productId}
 						cardIndex={index}
 						renderImageInServer={renderImage}
 					/>
 				);
 			})
-			.toArray(); // circular list expects children as array;
+			.toArray(); // lateral list expects children as array;
 		if (!productCardComponents.length) {
 			productCardComponents = [1, 2, 3, 4].map(i => (
 				<DummyProductCard key={i} position={i} />
@@ -70,23 +49,17 @@ class ProductCardList extends React.Component {
 		}
 		const settings = {
 			className: `product-card-list ${className || ''}`,
-			elementsToSlide,
+			elementsToSlide: elementsToShow - 1,
 			elementsToShow,
 			registerNext: this.registerNextCallback,
 			registerPrev: this.registerPrevCallback,
 		};
-		const hideArrows = productCardComponents.length <= elementsToShow;
+
 		return (
 			<ListWrapper>
-				<ArrowButtonList
-					hideArrows={hideArrows}
-					onPrev={this.onPrevClick}
-					onNext={this.onNextClick}
-				>
-					<CircularList {...settings}>
-						{productCardComponents}
-					</CircularList>
-				</ArrowButtonList>
+				<LateralCarousel {...settings}>
+					{productCardComponents}
+				</LateralCarousel>
 			</ListWrapper>
 		);
 	}

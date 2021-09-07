@@ -2,6 +2,7 @@ import React from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
+import styled from 'styled-components';
 import Router, { withRouter } from 'next/router';
 import { PAGE_TYPE, PROFILE_PAGE_TAB } from 'Constants/constants';
 import { formatPrice } from 'Utils/gen';
@@ -11,6 +12,180 @@ import Conditional from './conditional';
 import { getDomainConfig, getHost } from 'Utils/stateUtils';
 import LinkWrapper from './linkWrapper';
 import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
+import colors from 'Static/typography/colors';
+
+const HeaderUserBoxWrapper = styled.div`
+	position: relative;
+	margin-left: 12px;
+	display: flex;
+	align-items: center;
+
+	.user-info-wrapper {
+		height: 100%;
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+
+		.user-image {
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			overflow: hidden;
+
+			svg,
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+		}
+	}
+	.user-popup {
+		position: absolute;
+		width: 30em;
+		transform: scaleY(0);
+		transform-origin: top;
+		top: 6em;
+		right: 0;
+		box-shadow: 0 -1px 12px rgba(0, 0, 0, 0.1);
+		transition: all 0.2s ease-in-out 0s;
+		max-height: 0;
+		overflow: hidden;
+		z-index: 300;
+		background-color: white;
+		opacity: 0;
+		pointer-events: none;
+
+		&.hovered {
+			z-index: 9999;
+			top: 3.8em;
+			max-height: 50em;
+			transform: scaleY(1);
+			opacity: 1;
+			pointer-events: auto;
+		}
+
+		.divider {
+			margin: 0 2em;
+			border: 0;
+			border-bottom: 1px ${colors.GREY.E7} solid;
+		}
+
+		.user-details-wrapper {
+			margin: 2em;
+			display: flex;
+			.user-image {
+				width: 5em;
+				height: 5em;
+				flex-shrink: 0;
+				overflow: hidden;
+				border-radius: 50%;
+
+				svg,
+				img {
+					width: 100%;
+					height: 100%;
+					object-fit: cover;
+				}
+			}
+
+			.user-name-email-wrapper {
+				display: flex;
+				flex-direction: column;
+				flex: 1;
+				margin-left: 1.2em;
+
+				.user-name {
+					width: 100%;
+					margin-bottom: 0.6em;
+					span {
+						font-weight: 500;
+					}
+				}
+
+				.user-email {
+					width: 100%;
+
+					span {
+						color: ${colors.GREY['9A']};
+					}
+				}
+			}
+
+			.user-image-large {
+				cursor: pointer;
+			}
+		}
+
+		.account-items {
+			margin: 1em 2em;
+
+			.account-item {
+				padding: 1em 0;
+				cursor: pointer;
+				display: flex;
+				align-items: center;
+				text-decoration: none;
+
+				&:hover {
+					.label {
+						color: ${colors.PINK};
+					}
+				}
+
+				.label {
+					flex: 1;
+					color: ${colors.CHARCOAL};
+					text-align: left;
+
+					span {
+						font-size: 1.4rem;
+					}
+				}
+
+				&.wallet-wrapper {
+					cursor: auto;
+
+					&:hover {
+						.label {
+							color: ${colors.CHARCOAL};
+						}
+					}
+
+					.wallet-amount {
+						color: ${colors.PINK};
+
+						span {
+							font-size: 1.4em;
+							font-weight: 500;
+						}
+					}
+
+					a {
+						display: contents;
+					}
+				}
+
+				&.sign-out-wrapper {
+					.label {
+						color: ${colors.GREY['9A']};
+						transition: all 0.2s ease-in-out 0s;
+					}
+
+					&:hover {
+						.label {
+							color: ${colors.PINK};
+						}
+					}
+				}
+			}
+		}
+
+		.extra-items-list {
+			margin: 0 20px 25px;
+		}
+	}
+`;
 
 class HeaderUserBox extends React.Component {
 	static propTypes = {
@@ -138,7 +313,7 @@ class HeaderUserBox extends React.Component {
 		);
 
 		return (
-			<div className='header-user-box-wrapper'>
+			<HeaderUserBoxWrapper className='header-user-box-wrapper'>
 				<Conditional if={showWrapper}>
 					<div
 						className='header-user-wrapper'
@@ -249,7 +424,7 @@ class HeaderUserBox extends React.Component {
 						</div>
 					</div>
 				</Conditional>
-			</div>
+			</HeaderUserBoxWrapper>
 		);
 	}
 }

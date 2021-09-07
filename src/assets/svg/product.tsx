@@ -3112,19 +3112,19 @@ export const SuitableSvg = props => {
 
 export const InstantConfirmationSvg = ({ strokeColor, otherProps }) => (
 	<svg
-		width='16'
-		height='16'
-		viewBox='0 0 16 16'
-		fill='none'
 		xmlns='http://www.w3.org/2000/svg'
+		width='14'
+		height='16'
+		fill='none'
+		viewBox='0 0 14 16'
 		{...otherProps}
 	>
 		<path
-			d='M8.66667 1.33325L2 9.33325H8L7.33333 14.6666L14 6.66659H8L8.66667 1.33325Z'
 			stroke={strokeColor ?? '#666666'}
 			strokeLinecap='round'
 			strokeLinejoin='round'
-		/>
+			d='M7.667 1.333L1 9.333h6l-.667 5.334 6.667-8H7l.667-5.334z'
+		></path>
 	</svg>
 );
 

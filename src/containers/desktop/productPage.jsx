@@ -644,7 +644,7 @@ class ProductPageElements extends ProductPageBase {
 									productIds={similarProductIds}
 									showCityName={false}
 									listNameInAnalytics='Similar Products'
-									elementsToShow={3}
+									elementsToShow={4}
 									elementsToSlide={2}
 								/>
 							</div>

@@ -112,7 +112,7 @@ const SearchInputContainer = styled.div`
 		margin-left: 0.75em;
 		font-size: 1.6em;
 		line-height: 1em;
-		font-family: ${fonts.AVENIR};
+		font-family: ${fonts.HALYARD.TEXT};
 		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
 		color: ${colors.GREY['44']};
 
@@ -187,8 +187,8 @@ const SearchResultLinks = styled.a`
 		font-size: 10px;
 
 		.city-name {
-			font-size: 1.4em;
-			font-family: ${fonts.GRAPHIK};
+			font-size: 1.6em;
+			font-family: ${fonts.HALYARD.DISPLAY};
 			font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 			color: ${colors.GREY['44']};
 			line-height: 1.2857142857em;
@@ -197,7 +197,7 @@ const SearchResultLinks = styled.a`
 		.country-name {
 			margin-top: 0.4em;
 			font-size: 1.1em;
-			font-family: ${fonts.AVENIR};
+			font-family: ${fonts.HALYARD.TEXT};
 			font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 			color: ${colors.GREY['88']};
 			line-height: 1.0909090909em;
@@ -212,8 +212,8 @@ const SearchResultLinks = styled.a`
 		align-items: center;
 
 		.input-text {
-			font-size: 1.4em;
-			font-family: ${fonts.GRAPHIK};
+			font-size: 1.6em;
+			font-family: ${fonts.HALYARD.DISPLAY};
 			font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 			color: ${colors.GREY['44']};
 			line-height: 1.2857142857em;

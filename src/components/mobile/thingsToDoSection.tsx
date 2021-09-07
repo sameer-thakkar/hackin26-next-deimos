@@ -23,9 +23,11 @@ const ThingsToDoSectionWrapper = styled.div`
 	margin: 4.8em 1.6em;
 	display: flex;
 	flex-direction: column;
+
 	.horizontalTabSection {
-		margin-top: 2.8em;
+		margin-top: 2.4em;
 	}
+
 	.feed-section-header-title {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		color: ${colors.GREY['44']};

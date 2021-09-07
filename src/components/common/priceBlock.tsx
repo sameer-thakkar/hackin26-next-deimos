@@ -17,14 +17,13 @@ import { getSavingsPercent, getSavingsString } from 'Utils/productUtils';
 
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
 
 export const StyledPriceBlock = styled.div`
 	display: grid;
 	grid-template-columns: max-content max-content;
 	justify-content: left;
-	grid-row-gap: 0.4em;
-	grid-column-gap: 0.8em;
+	grid-row-gap: 0.4rem;
+	grid-column-gap: 0.4rem;
 	align-items: end;
 	text-transform: uppercase;
 	margin-right: 1rem;
@@ -32,8 +31,7 @@ export const StyledPriceBlock = styled.div`
 	.tour-price {
 		grid-column: 1 / 2;
 		color: ${colors.GREY['66']};
-		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
-		line-height: 16px;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
 	}
 
 	.tour-scratch-price {
@@ -63,15 +61,13 @@ export const SavedTag = styled.div`
 
 const StyledUnavailableTag = styled.div`
 	padding: 0.4em 0.8em;
+	margin-top: -0.3rem;
 	display: inline-block;
 	border-radius: 0.2em;
 	text-transform: uppercase;
-	background: ${colors.GREY.C4};
-	color: ${colors.WHITE};
-	font-family: ${fonts.GRAPHIK};
-	font-weight: 500;
-	font-size: 1em;
-	line-height: 1;
+	background: ${colors.GREY.G7};
+	color: ${colors.GREY['88']};
+	${getFontDetailsByLabel(TYPE_LABELS.MISC_OVERLINE)};
 `;
 
 const UnavailableTag = () => (
@@ -118,18 +114,23 @@ const PriceBlock = ({
 		>
 			<meta itemProp='price' content={finalPrice} />
 			<meta itemProp='priceCurrency' content={currencyCode} />
-			<span className='tour-scratch-price'>
-				{prefix && otherPricesExist ? strings.CMN_FROM + ' ' : ''}
-				<Conditional
-					if={
-						showScratchPrice &&
-						scratchPriceAvailable &&
-						savingsPercentage >= 3
-					}
-				>
-					<Price currencyCode={currencyCode} amount={originalPrice} />
-				</Conditional>
-			</span>
+			<Conditional if={otherPricesExist || scratchPriceAvailable}>
+				<span className='tour-scratch-price'>
+					{prefix && otherPricesExist ? strings.CMN_FROM + ' ' : ''}
+					<Conditional
+						if={
+							showScratchPrice &&
+							scratchPriceAvailable &&
+							savingsPercentage >= 3
+						}
+					>
+						<Price
+							currencyCode={currencyCode}
+							amount={originalPrice}
+						/>
+					</Conditional>
+				</span>
+			</Conditional>
 			<Price
 				className='tour-price'
 				currencyCode={currencyCode}

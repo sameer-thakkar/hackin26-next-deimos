@@ -1,7 +1,7 @@
 /* Node Dependencies */
 import React from 'react';
 import PropTypes from 'prop-types';
-import Router, { withRouter } from 'next/router';
+import { withRouter } from 'next/router';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -42,7 +42,6 @@ import {
 
 /* Assets */
 import { GlobeIcon } from 'Assets/svg/header';
-import { ChevronBack } from 'Assets/commonSvgs';
 
 /* Constants */
 import { EXPERIMENTS } from 'Constants/experiments';
@@ -51,40 +50,201 @@ import { PAGE_TYPE, PROFILE_PAGE_MODAL } from 'Constants/constants';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+
+const MobileHeader = styled.div`
+	&.mobile-header {
+		position: fixed;
+		top: 0;
+		display: flex;
+		justify-content: space-between;
+		width: 100%;
+		height: 5.6rem;
+		background-color: ${colors.WHITE};
+		z-index: 100;
+		padding: 0 2.4em;
+		border-bottom: ${({ currentPage }) =>
+			currentPage === PAGE_TYPE.HOME || currentPage === PAGE_TYPE.CITY
+				? 'none'
+				: `1px solid ${colors.GREY.EB}`};
+
+		&.with-box-shadow {
+			box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+			border-bottom: none;
+		}
+
+		.confirmation-header {
+			.separator-logo {
+				background-color: ${colors.CHARCOAL};
+				width: 2px;
+				margin: 0 10px;
+			}
+		}
+
+		.left,
+		.right,
+		.center {
+			height: 5.6rem;
+		}
+
+		.left {
+			display: flex;
+			width: 50%;
+			justify-content: flex-start;
+			align-items: center;
+
+			.back-button {
+				display: flex;
+				height: 100%;
+				width: 4em;
+				align-items: center;
+
+				svg {
+					width: 1.6em;
+					height: 1.6em;
+					fill: ${colors.CHARCOAL};
+					margin: auto;
+				}
+			}
+
+			.logo-wrapper {
+				display: flex;
+				cursor: pointer;
+				font-size: 1em;
+
+				.main-logo-wrapper {
+					display: flex;
+					align-items: center;
+					height: 5.6rem;
+
+					img {
+						width: 11.25em;
+						height: 1.8em;
+						margin-top: 0.2rem;
+
+						&.whitewash {
+							filter: brightness(0) invert(1);
+						}
+					}
+				}
+			}
+		}
+
+		.right {
+			display: flex;
+			width: 50%;
+			align-items: center;
+			justify-content: flex-end;
+
+			.header-search-icon {
+				height: 100%;
+
+				svg {
+					fill: ${colors.CHARCOAL};
+					width: 1.4em;
+					height: 3.6em;
+				}
+			}
+
+			.help-icon-mobile {
+				line-height: 1em;
+
+				svg {
+					fill: ${colors.CHARCOAL};
+					width: 1.4em;
+					height: 3.6em;
+				}
+			}
+
+			.header-telephone,
+			.header-help {
+				height: 5.6rem;
+				display: flex;
+				align-items: center;
+
+				span {
+					font-family: ${fonts.HALYARD.TEXT};
+					font-size: 1.4em;
+					color: ${colors.CHARCOAL};
+					font-weight: 500;
+					line-height: 1.26;
+					letter-spacing: normal;
+					margin-right: 1.5em;
+				}
+			}
+
+			.currency-language-preference {
+				height: 5.6rem;
+				display: flex;
+				align-items: center;
+				margin-right: 1.5em;
+
+				span {
+					font-family: ${fonts.HALYARD.TEXT};
+					font-size: 1.4em;
+					color: ${colors.CHARCOAL};
+					font-weight: 500;
+					line-height: 1.26;
+					letter-spacing: normal;
+				}
+
+				svg {
+					width: 1em;
+					height: 1em;
+					fill: ${colors.CHARCOAL};
+
+					&.right {
+						transform: rotate(270deg);
+					}
+				}
+			}
+		}
+	}
+`;
 
 const HeaderElementSection = styled.div`
 	display: flex;
-	margin-left: 1.6em;
+	margin-left: 1.2em;
 	cursor: pointer;
 	position: relative;
 	justify-content: center;
 	align-items: center;
 
 	.descriptionIcon {
-		width: 1.6em;
-		height: 1.6em;
+		width: 1.2em;
+		height: 1.2em;
 	}
+
+	.currency-local-symbol {
+		margin-right: -0.2rem;
+	}
+
 	.elementText {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		color: ${colors.GREY['44']};
-		margin-left: 0.3333333333em;
+		margin-left: 0.4rem;
 	}
+
 	.no-margin {
 		margin-left: 0;
 	}
+
 	.helpIcon {
 		width: 1.6em;
 		height: 1.6em;
 	}
+
 	.modal-content {
 		overflow-y: auto;
 		height: 100%;
 		width: 100%;
 	}
+
 	.core-modal-content {
 		height: 100%;
 		width: 100%;
 	}
+
 	.selection-text {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		color: ${colors.GREY['44']};
@@ -203,6 +363,7 @@ class HeaderElements extends React.Component {
 		return (
 			(currentPage === PAGE_TYPE.BOOKING &&
 				!doesCurrentRouteIncludeString('confirmation', location)) ||
+			doesCurrentRouteIncludeString('help', location) ||
 			doesCurrentRouteIncludeString('buy-gift-credits', location) ||
 			doesCurrentRouteIncludeString('post-covid', location) ||
 			doesCurrentRouteIncludeString('save', location) ||
@@ -289,14 +450,14 @@ class HeaderElements extends React.Component {
 				.find(({ code }) => code === languageCode)
 				?.get('code')
 				.toUpperCase() || (lang ? lang.toUpperCase() : 'EN');
-		const isHelpPage = doesCurrentRouteIncludeString('/help', location);
 
 		return (
-			<div className='mobile-header' ref={this.selfRef}>
-				<div className='left'>
-					<Conditional if={isHelpPage}>
-						<ChevronBack onClick={() => Router.back()} />
-					</Conditional>
+			<MobileHeader
+				currentPage={currentPage}
+				className='mobile-header'
+				ref={this.selfRef}
+			>
+				<div className='left confirmation-header'>
 					<Logo
 						clickUrl={constructCityURL({
 							currentCityCode,
@@ -312,14 +473,17 @@ class HeaderElements extends React.Component {
 						<HeaderElementSection
 							onClick={this.changeLanguageOnClick}
 						>
-							<GlobeIcon className='descriptionIcon' />
+							<GlobeIcon
+								isMobile={true}
+								className='descriptionIcon'
+							/>
 							<span className='elementText'>{languageText}</span>
 							{this.getLanguageSelectorModal()}
 						</HeaderElementSection>
 						<HeaderElementSection
 							onClick={this.changeCurrencyOnClick}
 						>
-							<span className='elementText no-margin'>
+							<span className='elementText no-margin currency-local-symbol'>
 								{currencyLocalSymbol}
 							</span>
 							<Conditional
@@ -334,7 +498,7 @@ class HeaderElements extends React.Component {
 						</HeaderElementSection>
 					</div>
 				</Conditional>
-			</div>
+			</MobileHeader>
 		);
 	}
 }

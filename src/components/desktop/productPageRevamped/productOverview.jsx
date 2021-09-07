@@ -3,8 +3,6 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
 import ProductRating from './productRating';
-import WishlistModal from '../wishlistModal';
-import WishListButton from './wishListButton';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -44,7 +42,6 @@ const ProductOverview = ({ product, disableTranslate, cookies }) => {
 		<ProductOverviewWrapper className={className}>
 			<ProductNameWrapper>
 				<ProductName>{`${name}${suffixProductName}`}</ProductName>
-				<WishListButton productId={id} showSaveText />
 			</ProductNameWrapper>
 			{ratingsCount > 0 ? (
 				<ProductRating
@@ -54,7 +51,6 @@ const ProductOverview = ({ product, disableTranslate, cookies }) => {
 				/>
 			) : null}
 			<ProductPageDescriptors product={product} cookies={cookies} />
-			<WishlistModal />
 		</ProductOverviewWrapper>
 	);
 };

@@ -49,10 +49,12 @@ const CollectionWrapper = styled.div`
 	flex-direction: column;
 	justify-content: flex-start;
 	overflow: hidden;
+
 	.mobile-grid-wrapper {
 		flex-direction: column;
-		padding: 0 1.6em 1.6em 0;
+		padding: 0 1.6rem 1.6rem 0.4rem;
 	}
+
 	.mobile-list-wrapper {
 		margin: 0;
 	}
@@ -61,6 +63,7 @@ const CollectionWrapper = styled.div`
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	}
+
 	&.is-amp {
 		font-size: 10px;
 		a {

@@ -47,8 +47,8 @@ export const BANNER_IMAGE_SIZE = {
 		WIDTH: 720,
 	},
 	MOBILE: {
-		HEIGHT: 350,
-		WIDTH: 500,
+		HEIGHT: 400,
+		WIDTH: 343,
 	},
 };
 
@@ -252,16 +252,25 @@ export const AMPLITUDE_KEY = {
 
 export const BANNER_NON_CITY_KEY = 'NON_CITY_SPECIFIC';
 
+export const BANNER_HOMEPAGE = {
+	imageUrl:
+		'https://cdn-imgix-open.headout.com/flaps/non-city-specific/desktop/headout-banner-desktop-english-1.png',
+	redirectUrl: '',
+};
+
+export const BANNER_HOMEPAGE_MOBILE = {
+	imageUrl:
+		'https://cdn-imgix-open.headout.com/flaps/non-city-specific/web/headout-banner-mobile-english.png',
+	alt: '',
+	imageHtml: '',
+};
+
 export const BANNER_IMAGE_URLS = [
-	'https://cdn-imgix-open.headout.com/flaps/non-city-specific/desktop/experience-desktop.png',
-	'https://cdn-imgix-open.headout.com/desktop-flaps/cashback-01.jpg',
-	'https://cdn-imgix-open.headout.com/desktop-flaps/about-01-01.jpg',
+	'https://cdn-imgix-open.headout.com/flaps/non-city-specific/desktop/headout-default-banner-desktop.png',
 ];
 
 export const BANNER_IMAGE_URLS_MOBILE = [
-	'https://cdn-imgix-open.headout.com/flaps/non-city-specific/android/about-02-android.jpg',
-	'https://cdn-imgix-open.headout.com/flaps/non-city-specific/android/cashback-android.jpg',
-	'https://cdn-imgix-open.headout.com/flaps/non-city-specific/android/about-01-android.jpg',
+	'https://cdn-imgix-open.headout.com/flaps/non-city-specific/web/headout-default-banner-mobile.png',
 ];
 
 export const COOKIE = {

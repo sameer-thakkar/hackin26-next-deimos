@@ -1,100 +1,185 @@
-import React from 'react';
+import React, { useRef, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import { connect } from 'react-redux';
+import styled from 'styled-components';
+import Slider from 'react-slick';
+import { debounce } from 'lodash';
 import Banner from 'Models/banner';
 import BannerComp from './banner';
-import { getBanners as getBannersfromStateUtils } from 'Utils/stateUtils';
-import { BANNER_IMAGE_URLS } from 'Constants/constants';
+import StaticBanner from 'Components/common/staticBanner';
+import Conditional from 'Components/common/conditional';
+import {
+	getBanners as getBannersfromStateUtils,
+	getCurrentPage,
+} from 'Utils/stateUtils';
+import {
+	PAGE_TYPE,
+	BANNER_HOMEPAGE,
+	BANNER_IMAGE_URLS,
+} from 'Constants/constants';
 
-class BannerCarouselElements extends React.Component {
-	static propTypes = {
-		banners: PropTypes.object,
-	};
+const slideWidth = 120,
+	marginX = 1.2;
 
-	state = { currentImage: 0 };
+const FeedPageBanner = styled.div`
+	width: 100%;
+	height: 50rem;
+	position: relative;
+	margin-top: 0.8rem;
 
-	componentDidMount() {
-		this.startTimer();
+	.slick-track {
+		display: inline-flex;
+		transform: translate3d(
+			calc(
+				-${slideWidth + 2 * marginX}rem * ${({ noOfSlides }) =>
+						noOfSlides} + ((100vw - ${slideWidth + 2 * marginX}rem) /
+							2)
+			),
+			0,
+			0
+		);
 	}
 
-	componentWillUpdate(nextProps) {
-		if (this.props.banners !== nextProps.banners) {
-			clearInterval(this.timer);
-			this.goTo(0);
-			this.startTimer();
+	.slider-image-wrapper {
+		margin: 0 ${marginX}rem;
+		width: ${slideWidth}rem;
+
+		img {
+			height: 50rem;
+			width: ${slideWidth}rem;
+			border-radius: 1.2rem;
+			object-fit: cover;
 		}
 	}
 
-	componentWillUnmount() {
-		clearInterval(this.timer);
+	.slick-list {
+		overflow: hidden !important;
 	}
 
-	getBannerComponents() {
-		const size = this.props.banners.size;
-		const curIndex = this.state.currentImage;
-		return this.props.banners.map((banner, i) => (
-			<BannerComp
-				key={i}
-				isActive={curIndex === i}
-				widthAsString={`${100 / size}%`}
-				banner={banner}
-				renderImage={
-					curIndex === i || curIndex - i === 1 || i - curIndex === 1
-				}
-			/>
-		));
-	}
+	#pager {
+		padding: 0px;
+		position: absolute;
+		z-index: 10;
+		bottom: 1.6rem;
+		right: ${({ dotsPosition }) => `calc(${dotsPosition}px + 2.8rem)`};
 
-	startTimer() {
-		this.timer = setInterval(() => {
-			const newImage =
-				(this.state.currentImage + 1) % this.props.banners.size;
-			this.goTo(newImage);
-		}, 5000);
-	}
+		li {
+			padding: 0px;
+			margin-left: 0.8rem;
+			width: 1rem;
+			height: 1rem;
+			list-style: none;
+			float: left;
+			cursor: pointer;
+			background: rgba(255, 255, 255, 0.6);
+			border-radius: 30px;
 
-	clickLi = index => {
-		clearInterval(this.timer);
-		this.goTo(index);
-		this.startTimer();
+			&:hover {
+				opacity: 0.9;
+			}
+		}
+
+		.active {
+			background: rgba(255, 255, 255, 1);
+		}
+	}
+`;
+
+const BannerCarouselElements = ({ banners, currentPage }) => {
+	const slider = useRef(null);
+	const [currentIndex, setCurrentIndex] = React.useState(0);
+	const [dotsPosition, setDotsPosition] = React.useState(null);
+
+	const sliderSettings = {
+		infinite: true,
+		slidesToShow: 1,
+		centerMode: true,
+		variableWidth: true,
+		centerPadding: '0px',
+		arrows: false,
+		autoplay: true,
+		pauseOnHover: false,
+		autoplaySpeed: 5000,
+		afterChange: index => setCurrentIndex(index),
 	};
 
-	goTo = index => {
-		this.setState({ currentImage: index });
-	};
+	// to calculate dots position according to the size of the viewport
+	const setPagerPosition = debounce(() => {
+		const slickListWidth = document.querySelector('.slick-list')
+				.offsetWidth,
+			centerSlideWidth = document.querySelector('.slick-center')
+				.offsetWidth;
+		const position = (slickListWidth - centerSlideWidth) / 2;
+		setDotsPosition(position);
+	}, 200);
 
-	render() {
-		const innerWrapperStyles = {
-			width: `${this.props.banners.size * 100}%`,
+	useEffect(() => {
+		const slickList = document.querySelector('.slick-list');
+		if (slickList) {
+			setPagerPosition();
+			window.addEventListener('resize', setPagerPosition);
+		}
+
+		return () => {
+			window.removeEventListener('resize', setPagerPosition);
 		};
+	}, [setPagerPosition]);
+
+	const singleBannerStyles = {
+		margin: 'auto',
+	};
+
+	if (currentPage === PAGE_TYPE.HOME) {
+		return <StaticBanner banner={BANNER_HOMEPAGE} renderImage={true} />;
+	}
+
+	if (banners.size === 1) {
 		return (
-			<div id='to-get-li-width' className='feed-page-banner'>
-				<div className='slider-wrapper'>
-					<div
-						className='slider-wrapper-inner'
-						style={innerWrapperStyles}
-					>
-						{this.getBannerComponents()}
-					</div>
-				</div>
+			<FeedPageBanner id='to-get-li-width' className='feed-page-banner'>
+				<BannerComp
+					isActive={true}
+					banner={banners.first()}
+					renderImage={true}
+					singleBannerStyles={singleBannerStyles}
+				/>
+			</FeedPageBanner>
+		);
+	}
+
+	return (
+		<FeedPageBanner
+			id='to-get-li-width'
+			className='feed-page-banner'
+			dotsPosition={dotsPosition}
+			noOfSlides={banners.size}
+		>
+			<Slider ref={slider} {...sliderSettings}>
+				{banners.map((banner, i) => (
+					<BannerComp
+						key={i}
+						isActive={currentIndex === i}
+						banner={banner}
+						renderImage={true}
+					/>
+				))}
+			</Slider>
+			<Conditional if={dotsPosition}>
 				<ul id='pager'>
-					{this.props.banners.map((_, index) => (
+					{banners.map((_, index) => (
 						<li
 							className={`${
-								index === this.state.currentImage
-									? 'active'
-									: ''
+								index === currentIndex ? 'active' : ''
 							}`}
 							key={index}
-							onClick={() => this.clickLi(index)}
+							onClick={() => slider.current.slickGoTo(index)}
 						/>
 					))}
 				</ul>
-			</div>
-		);
-	}
-}
+			</Conditional>
+		</FeedPageBanner>
+	);
+};
 
 const placeHolderBanners = new List(
 	BANNER_IMAGE_URLS.map(
@@ -107,6 +192,7 @@ const getBanners = (state, params) =>
 
 const mapStateToProps = (state, ownProps) => ({
 	banners: getBanners(state, ownProps.bannerParams),
+	currentPage: getCurrentPage(state),
 });
 
 const BannerCarousel = connect(mapStateToProps)(BannerCarouselElements);

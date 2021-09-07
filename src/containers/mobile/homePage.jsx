@@ -144,6 +144,7 @@ class HomePage extends React.Component {
 						searchLocation={SEARCH_LOCATION.MID}
 					/>
 				</div>
+				<SpaceBlock />
 				<div className='feed-container no-top-padding'>
 					<StyledHeading>
 						<LH2>{strings.HOME_PAGE.CITIES_HEADING}</LH2>

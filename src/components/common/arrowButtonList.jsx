@@ -5,6 +5,49 @@ import styled from 'styled-components';
 import ArrowButton from './arrowButton';
 import Conditional from 'Components/common/conditional';
 
+const ArrowButtonListWrapper = styled.div`
+	position: relative;
+
+	.arrow-button-list {
+		width: calc(100% + 1.15em);
+		height: 100%;
+		overflow: hidden;
+		margin: 0;
+		transform: translateX(-1.15em);
+
+		&.flat-arrows {
+			width: 'calc(100% - 10em)';
+		}
+	}
+
+	.prev-button-wrapper,
+	.next-button-wrapper {
+		height: 3.6em;
+		position: absolute;
+		top: 10em;
+		bottom: 100%;
+		cursor: pointer;
+		z-index: 5;
+		transform: translateY(-50%);
+	}
+
+	.prev-button-wrapper {
+		left: -2em;
+	}
+
+	.next-button-wrapper {
+		right: -2em;
+	}
+
+	.adjust-top {
+		top: 133px;
+
+		.arrow-button {
+			margin-top: -2em;
+		}
+	}
+`;
+
 const ArrowButtonWrapper = styled.div`
 	position: relative;
 	height: 100%;
@@ -21,7 +64,7 @@ const ArrowButtonList = ({
 	hidePrev,
 	hideNext,
 }) => (
-	<div className='arrow-button-list-wrapper'>
+	<ArrowButtonListWrapper className='arrow-button-list-wrapper'>
 		<Conditional if={!hidePrev}>
 			<ArrowButtonWrapper
 				className={`arrow-button-wrapper prev-button-wrapper ${
@@ -51,7 +94,7 @@ const ArrowButtonList = ({
 				{children}
 			</div>
 		</Conditional>
-	</div>
+	</ArrowButtonListWrapper>
 );
 
 ArrowButtonList.propTypes = {

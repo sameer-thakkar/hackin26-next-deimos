@@ -90,16 +90,19 @@ const CategoryPageWrapper = styled.div`
 		border-radius: 0.6em;
 		z-index: 1;
 		padding: 0 1.2em;
+
 		.filters-text {
 			color: ${colors.GREY['44']};
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
 		}
+
 		.filters-icon {
 			margin: 0.3em 0 0 0.6em;
 			width: 1.2em;
 			height: 1.2em;
 		}
 	}
+
 	.modal-categories-selection {
 		position: absolute;
 		bottom: 0;
@@ -109,17 +112,22 @@ const CategoryPageWrapper = styled.div`
 		border-top-left-radius: 1em;
 		border-top-right-radius: 1em;
 	}
+
 	.modal-filters-selection {
 		border-top-left-radius: 1em;
 		border-top-right-radius: 1em;
 	}
+
 	.mobile-list-wrapper {
 		margin-top: 1.2em;
 	}
+
 	.mobile-grid-wrapper {
 		flex-direction: column;
 		padding: 0 1.6em;
+		align-items: center;
 	}
+
 	&.is-amp {
 		font-size: 10px;
 		a {

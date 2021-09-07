@@ -5,7 +5,7 @@ import styled from 'styled-components';
 const DummyImage = styled.div`
 	position: relative;
 	width: 100%;
-	min-height: 18.3em;
+	min-height: 17.6rem;
 	overflow: hidden;
 	border-radius: 0.4em;
 `;

@@ -1,25 +1,5 @@
 @import 'common.less';
 
-.feed-page-banner {
-	width: 100%;
-	height: 50em;
-	margin: 0 auto;
-	-webkit-box-sizing: border-box;
-	-moz-box-sizing: border-box;
-	box-sizing: border-box;
-	text-align: center;
-	position: relative;
-
-	.slider-wrapper {
-		overflow: hidden;
-		position: relative;
-		height: 100%;
-		top: auto;
-		max-height: 50em;
-		background: @gray-lighter;
-	}
-}
-
 .large-text {
 	position: absolute;
 	left: 50%;
@@ -30,71 +10,16 @@
 	text-align: left;
 	color: #ffffff;
 	z-index: 1;
+
 	.heading {
 		font-size: 8.8em;
 		margin-top: 1.4em;
 		line-height: 1.1em;
 	}
+
 	.subheading {
 		font-size: 2em;
 		line-height: 2em;
 		margin-left: 0.3em;
-	}
-}
-
-.slider-wrapper-inner {
-	position: relative;
-	height: 100%;
-	list-style: none;
-	overflow: hidden;
-	left: 0;
-	padding: 0;
-	margin: 0;
-	.slider-image-wrapper {
-		position: absolute;
-		top: 0;
-		left: 0;
-		height: 100%;
-		text-align: center;
-		opacity: 0;
-		transition: opacity 1000ms ease-in-out;
-		pointer-events: none;
-		img {
-			width: 100%;
-			height: 100%;
-			object-fit: cover;
-		}
-
-		&.active {
-			opacity: 1;
-			pointer-events: auto;
-		}
-	}
-}
-
-#pager {
-	padding: 0px;
-	position: absolute;
-	z-index: 1;
-	bottom: 3.8em;
-	left: 50%;
-	transform: translateX(-50%);
-	li {
-		padding: 0px;
-		margin: 5px;
-		width: 7px;
-		height: 7px;
-		list-style: none;
-		float: left;
-		cursor: pointer;
-		background: rgba(255, 255, 255, 0.5);
-		opacity: 0.8;
-		border-radius: 30px;
-		&:hover {
-			opacity: 0.9;
-		}
-	}
-	.active {
-		background: rgba(255, 255, 255, 1);
 	}
 }

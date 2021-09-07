@@ -2,7 +2,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -90,11 +90,221 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 import dynamic from 'next/dynamic';
 
+const OverflowAnimation = keyframes`
+	0% {
+		overflow: hidden;
+	}
+	99% {
+		overflow: hidden;
+	}
+	100% {
+		overflow: visible;
+	}
+`;
+
+const HeaderWrapperStyled = styled.div`
+	position: fixed;
+	top: 0;
+	width: 100%;
+	background-color: ${colors.WHITE};
+	z-index: 100;
+	transform: translateZ(0);
+	border-bottom: ${props =>
+		props.currentPage === PAGE_TYPE.HOME ||
+		props.currentPage === PAGE_TYPE.CITY
+			? 'none'
+			: `1px solid ${colors.GREY_DS.G6}`};
+
+	.header {
+		min-width: 100em;
+		max-width: 120em;
+		margin: 0 auto;
+		justify-content: space-between;
+		padding-top: 1.6em;
+
+		.header-first-row {
+			display: flex;
+			height: 4.8em;
+			flex: 1;
+			align-items: center;
+			justify-content: space-between;
+			margin-bottom: 2.8em;
+
+			.logo-wrapper {
+				margin-right: 1.6em;
+				display: flex;
+				justify-content: center;
+				flex-direction: column;
+
+				.main-logo-wrapper {
+					height: 24px;
+
+					img {
+						height: 100%;
+						width: 15.3rem;
+
+						&.whitewash {
+							filter: brightness(0) invert(1);
+						}
+					}
+				}
+			}
+
+			.header-element-section-wrapper {
+				display: flex;
+			}
+
+			.sign-out-link {
+				line-height: 4em;
+				margin-left: 4em;
+
+				&:hover {
+					color: ${colors.PINK};
+				}
+			}
+
+			.core-loading-dots {
+				margin: 0 1.2em;
+				width: auto;
+			}
+		}
+
+		.left,
+		.right {
+			display: flex;
+		}
+
+		.highlightText {
+			svg line {
+				stroke: ${colors.PINK} !important;
+			}
+		}
+
+		.header-second-row {
+			display: flex;
+			justify-content: space-between;
+			align-items: start;
+			margin-top: -1.2rem;
+			height: 4.8rem;
+			transition: all 0.3s linear 0s;
+			animation: ${OverflowAnimation} 300ms 1;
+
+			.categories-dropdown-header {
+				.categories-dropdown-small-text {
+					font-size: 1.2rem;
+				}
+
+				.categories-dropdown-large-text {
+					display: flex;
+					align-items: center;
+					font-size: 10px;
+
+					svg {
+						width: 1.6rem;
+						height: 1.6rem;
+						margin-right: 0.8rem;
+						transform: translateY(1.5px);
+					}
+				}
+
+				&:hover {
+					.categories-dropdown-large-text {
+						svg path {
+							stroke: ${colors.PINK};
+						}
+
+						svg line {
+							stroke: ${colors.PINK} !important;
+						}
+
+						color: ${colors.PINK};
+					}
+				}
+			}
+
+			.popup-container {
+				position: absolute;
+				top: 0;
+				display: flex;
+				flex-direction: column;
+				width: 100%;
+
+				.popup-div {
+					padding: 0;
+					transform: scaleY(0);
+					transform-origin: top;
+					overflow: hidden;
+					transition: all 0.2s ease-in-out 0s !important;
+					opacity: 0;
+
+					&.popup-center-align {
+						align-self: center;
+						left: auto;
+					}
+
+					&.popup-left-align {
+						align-self: flex-start;
+						left: auto;
+					}
+
+					&.popup-right-align {
+						align-self: flex-end;
+						right: auto;
+					}
+				}
+
+				&.show-popup {
+					.popup-div {
+						overflow: visible;
+						opacity: 1;
+						transform: scaleY(1);
+					}
+
+					.currency-popup-div {
+						overflow: auto;
+					}
+				}
+			}
+		}
+
+		.header-element-wrapper {
+			position: relative;
+			font-size: 10px;
+			margin-right: 3em;
+			cursor: pointer !important;
+			padding: 1.2rem 0;
+
+			&:hover {
+				span.header-element-text {
+					color: ${colors.PINK} !important;
+				}
+			}
+
+			.header-element {
+				cursor: pointer;
+				white-space: nowrap;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+
+				&:hover {
+					color: ${colors.PINK};
+				}
+
+				&:hover {
+					color: ${colors.PINK};
+				}
+			}
+		}
+	}
+`;
+
 const HeaderElementSection = styled.div`
 	display: flex;
 	margin-left: 0.6em;
 	cursor: pointer;
-	padding: 1.2em;
+	padding: 0.9rem 1.2rem 1.1rem;
 	position: relative;
 	background: ${colors.WHITE};
 	align-items: center;
@@ -104,18 +314,22 @@ const HeaderElementSection = styled.div`
 		width: 1.6em;
 		height: 1.6em;
 	}
+
 	.elementText {
 		color: ${colors.GREY['66']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-		margin-left: 0.4em;
+		margin-left: 0.4rem;
 	}
+
 	.no-margin {
 		margin-left: 0;
 	}
+
 	&:hover {
 		background: ${colors.GREY['F8']};
 		border-radius: 0.4em;
 	}
+
 	.helpIcon {
 		width: 1.6em;
 		height: 1.6em;
@@ -149,12 +363,15 @@ const DropdownContainer = styled.div`
 	z-index: 99999;
 	max-height: 60em;
 	overflow-y: scroll;
+
 	&.fixed-width {
 		width: 14.8em;
 	}
+
 	&.full-width {
 		width: 100vw;
 	}
+
 	&.app-download-section {
 		display: flex;
 		flex: 1;
@@ -164,10 +381,12 @@ const DropdownContainer = styled.div`
 		padding: 0;
 		transition: height 200ms ease-in-out !important;
 	}
+
 	&.show-app-section {
-		height: 25.5em;
+		height: 25.5rem;
 		border-bottom: 1px solid ${colors.GREY['E2']};
 	}
+
 	&.scrollable {
 		&::-webkit-scrollbar-track {
 			background-color: transparent;
@@ -188,23 +407,28 @@ const AppDownloadSection = styled.div`
 	display: flex;
 	justify-content: center;
 	align-items: center;
+	padding: 1.2rem 0;
+
 	&:hover {
 		.elementText {
 			color: ${colors.PINK};
 		}
+
 		svg path {
 			stroke: ${colors.PINK};
 		}
 	}
+
 	.app-icon {
 		width: 1.6em;
 		height: 1.6em;
 		cursor: pointer;
 	}
+
 	.elementText {
 		color: ${colors.GREY['66']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-		margin-left: 0.4em;
+		margin-left: 0.4rem;
 		cursor: pointer;
 	}
 `;
@@ -584,6 +808,7 @@ class HeaderElements extends React.Component {
 			setFetchNearbyCities,
 			handleSearchBarDropdown,
 			searchBarDropdownStatus,
+			currentPage,
 		} = this.props;
 		const currency =
 			currencyCode ||
@@ -597,8 +822,13 @@ class HeaderElements extends React.Component {
 				?.get('displayName') || strings.LANGUAGE;
 		const { headerClass } = this.state;
 		const showHeaderSecondRow = !this.hideHeaderSecondRow();
+
 		return (
-			<div className='header-wrapper' ref={this.selfRef}>
+			<HeaderWrapperStyled
+				currentPage={currentPage}
+				className='header-wrapper'
+				ref={this.selfRef}
+			>
 				<div className={`header ${headerClass}`.trim()}>
 					<div className='header-first-row'>
 						<Logo
@@ -611,7 +841,14 @@ class HeaderElements extends React.Component {
 								})
 							}
 						/>
-						<Conditional if={showSearch && showHeaderSecondRow}>
+						<Conditional
+							if={
+								showSearch &&
+								showHeaderSecondRow &&
+								currentPage !== PAGE_TYPE.CITY &&
+								currentPage !== PAGE_TYPE.HOME
+							}
+						>
 							<UniversalSearchStrip
 								searchLocation={SEARCH_LOCATION.TOP}
 								onCityChange={this.cityChange}
@@ -628,69 +865,77 @@ class HeaderElements extends React.Component {
 								setFetchNearbyCities={setFetchNearbyCities}
 							/>
 						</Conditional>
-						<Conditional if={!(showSearch && showHeaderSecondRow)}>
-							<GhostViewSection />
-						</Conditional>
-						<HeaderElementSection
-							onClick={() => this.setShowLanguageDropdown()}
-						>
-							<GlobeIcon className='descriptionIcon' />
-							<span className='elementText'>{languageText}</span>
-							<Conditional if={showLanguageDropdown}>
-								<DropdownContainer>
-									<LanguageSelector
-										location={location}
-										query={query}
-										paramLang={paramLang}
-										languageCode={languageCode}
-										onCloseModal={() =>
-											this.setShowLanguageDropdown()
-										}
-									/>
-								</DropdownContainer>
-							</Conditional>
-						</HeaderElementSection>
-						<HeaderElementSection
-							onClick={() => this.setShowCurrencyDropdown()}
-						>
-							<span className='elementText no-margin'>
-								{currencyLocalSymbol}
-							</span>
+						<div className='header-element-section-wrapper'>
 							<Conditional
-								if={
-									currencyLocalSymbol.trim() !==
-									currency.trim()
-								}
+								if={!(showSearch && showHeaderSecondRow)}
 							>
-								<span className='elementText'>{currency}</span>
+								<GhostViewSection />
 							</Conditional>
-							<Conditional if={showCurrencyDropdown}>
-								<DropdownContainer className={'scrollable'}>
-									<CurrencySelector
-										location={location}
-										query={query}
-										paramLang={paramLang}
-										currencyCode={currency}
-										onCloseModal={() =>
-											this.setShowCurrencyDropdown()
-										}
-									/>
-								</DropdownContainer>
-							</Conditional>
-						</HeaderElementSection>
-						<Link
-							href={`${paramLang ? `/[lang]` : ''}/help`}
-							as={`${paramLang ? `/${paramLang}` : ''}/help`}
-						>
-							<HeaderElementSection>
-								<HelpIcon className='helpIcon' />
+							<HeaderElementSection
+								onClick={() => this.setShowLanguageDropdown()}
+							>
+								<GlobeIcon className='descriptionIcon' />
 								<span className='elementText'>
-									{strings.CMN_CONTACT.help}
+									{languageText}
 								</span>
+								<Conditional if={showLanguageDropdown}>
+									<DropdownContainer>
+										<LanguageSelector
+											location={location}
+											query={query}
+											paramLang={paramLang}
+											languageCode={languageCode}
+											onCloseModal={() =>
+												this.setShowLanguageDropdown()
+											}
+										/>
+									</DropdownContainer>
+								</Conditional>
 							</HeaderElementSection>
-						</Link>
-						<HeaderLoginBox showWishlist={true} />
-						<Loader fetchingStatus={fetchingStatus} />
+							<HeaderElementSection
+								onClick={() => this.setShowCurrencyDropdown()}
+							>
+								<span className='elementText no-margin'>
+									{currencyLocalSymbol}
+								</span>
+								<Conditional
+									if={
+										currencyLocalSymbol.trim() !==
+										currency.trim()
+									}
+								>
+									<span className='elementText'>
+										{currency}
+									</span>
+								</Conditional>
+								<Conditional if={showCurrencyDropdown}>
+									<DropdownContainer className={'scrollable'}>
+										<CurrencySelector
+											location={location}
+											query={query}
+											paramLang={paramLang}
+											currencyCode={currency}
+											onCloseModal={() =>
+												this.setShowCurrencyDropdown()
+											}
+										/>
+									</DropdownContainer>
+								</Conditional>
+							</HeaderElementSection>
+							<Link
+								href={`${paramLang ? `/[lang]` : ''}/help`}
+								as={`${paramLang ? `/${paramLang}` : ''}/help`}
+							>
+								<HeaderElementSection>
+									<HelpIcon className='helpIcon' />
+									<span className='elementText'>
+										{strings.CMN_CONTACT.help}
+									</span>
+								</HeaderElementSection>
+							</Link>
+							<HeaderLoginBox showWishlist={true} />
+							<Loader fetchingStatus={fetchingStatus} />
+						</div>
 					</div>
 					{showHeaderSecondRow && (
 						<div className='header-second-row'>
@@ -730,7 +975,7 @@ class HeaderElements extends React.Component {
 						</div>
 					)}
 				</div>
-			</div>
+			</HeaderWrapperStyled>
 		);
 	}
 }

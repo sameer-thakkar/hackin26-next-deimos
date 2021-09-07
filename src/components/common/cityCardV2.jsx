@@ -20,9 +20,9 @@ const CityDisplayName = styled.h3`
 `;
 
 const CityCountryName = styled.span`
-	&.city-country-name{
+	&.city-country-name {
 		color: ${colors.GREY['66']};
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	}
 `;
 
@@ -59,10 +59,18 @@ class CityCard extends React.PureComponent {
 							</div>
 							<div className='city-bottom-wrapper'>
 								<div className='city-title'>
-									<CityDisplayName className={'city-display-name'}>{displayName}</CityDisplayName>
+									<CityDisplayName
+										className={'city-display-name'}
+									>
+										{displayName}
+									</CityDisplayName>
 								</div>
 								<div className='city-tag-line'>
-									<CityCountryName className={'city-country-name'}>{countryDisplayName}</CityCountryName>
+									<CityCountryName
+										className={'city-country-name'}
+									>
+										{countryDisplayName}
+									</CityCountryName>
 								</div>
 							</div>
 						</div>

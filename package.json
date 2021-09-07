@@ -96,6 +96,7 @@
 		"react-redux": "^7.1.1",
 		"react-scroll": "^1.7.16",
 		"react-share": "^4.2.0",
+		"react-slick": "^0.28.1",
 		"react-telephone-input": "^4.73.4",
 		"react-youtube": "^7.3.0",
 		"redux": "^4.0.4",

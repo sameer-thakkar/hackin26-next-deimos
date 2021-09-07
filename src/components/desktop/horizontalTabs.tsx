@@ -28,28 +28,35 @@ const TabContainer = styled.div`
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	margin: 0 1.2em 0.8em 0;
+	margin: 0 1.2em 1.2em 0;
 	cursor: pointer;
+
 	&.tab-container {
 		font-size: 10px;
 		line-height: 1em;
 	}
+
 	.text {
 		color: ${colors.GREY['44']};
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+
 		&.heading {
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 		}
+
 		&:hover {
 			text-decoration: underline;
 		}
+
 		&.text-mobile {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 		}
+
 		&.text-category-mobile {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 		}
 	}
+
 	.divider {
 		margin-left: 1.2em;
 	}

@@ -63,8 +63,9 @@ const ImageContainer = styled.div`
 `;
 
 const CollectionName = styled.div`
-	margin-top: 1.2em;
+	margin-top: 0.8rem;
 	width: 18em;
+
 	.collection-name {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
@@ -72,10 +73,11 @@ const CollectionName = styled.div`
 `;
 
 const CollectionPrice = styled.div`
-	margin-top: 0.4em;
+	margin-top: 0.4rem;
+
 	.collection-price {
 		color: ${colors.GREY['66']};
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	}
 `;
 

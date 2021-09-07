@@ -1,46 +1,5 @@
 @import 'common.less';
 
-.arrow-button-list-wrapper {
-	position: relative;
-
-	.arrow-button-list {
-		width: calc(100% + 1.15em);
-		height: 100%;
-		overflow: hidden;
-		margin: 0;
-		transform: translateX(-1.15em);
-
-		&.flat-arrows {
-			width: ~'calc(100% - 10em)';
-		}
-	}
-
-	.prev-button-wrapper,
-	.next-button-wrapper {
-		height: 3.6em;
-		position: absolute;
-		top: 10.4em;
-		bottom: 100%;
-		cursor: pointer;
-		z-index: 5;
-		transform: translateY(-50%);
-	}
-
-	.prev-button-wrapper {
-		left: -2em;
-	}
-
-	.next-button-wrapper {
-		right: -2em;
-	}
-	.adjust-top{
-		top: 133px;
-		.arrow-button {
-			margin-top: -2em;
-		}
-	}
-}
-
 .hide-arrows {
 	.arrow-button-list-wrapper {
 		.prev-button-wrapper,

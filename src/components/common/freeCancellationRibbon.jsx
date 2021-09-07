@@ -16,22 +16,20 @@ import colors from 'Static/typography/colors';
 
 const CancellationRibbon = styled.div`
 	position: absolute;
-	top: 1.6rem;
-	left: 1.6rem;
+	top: 0.8rem;
+	left: 0.8rem;
 	display: flex;
 	align-self: center;
 	background: ${colors.WHITE};
-	${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_HEAVY)};
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
 
 	${({ isProductPage }) =>
 		isProductPage
 			? `
-		font-size: 1.2em;
 		padding: 0.6rem 0.8rem;
 	`
 			: `
-		font-size: 1.2em;
-		padding: 0.33333333em 0.66666666em;
+		padding: 0.2rem 0.6rem 0.4rem;
 	`}
 	border-radius: 0.2em;
 	color: ${colors.GREY['44']};

@@ -150,8 +150,21 @@ export const SearchIconSvg = props => {
 
 export const StarSvg = props => {
 	return (
-		<svg viewBox='0 0 475.075 475.075' {...props}>
-			<path d='M475.075,186.573c0-7.043-5.328-11.42-15.992-13.135L315.766,152.6L251.529,22.694c-3.614-7.804-8.281-11.704-13.99-11.704 c-5.708,0-10.372,3.9-13.989,11.704L159.31,152.6L15.986,173.438C5.33,175.153,0,179.53,0,186.573c0,3.999,2.38,8.567,7.139,13.706 l103.924,101.068L86.51,444.096c-0.381,2.666-0.57,4.575-0.57,5.712c0,3.997,0.998,7.374,2.996,10.136 c1.997,2.766,4.993,4.142,8.992,4.142c3.428,0,7.233-1.137,11.42-3.423l128.188-67.386l128.197,67.386 c4.004,2.286,7.81,3.423,11.416,3.423c3.819,0,6.715-1.376,8.713-4.142c1.992-2.758,2.991-6.139,2.991-10.136 c0-2.471-0.096-4.374-0.287-5.712l-24.555-142.749l103.637-101.068C472.604,195.33,475.075,190.76,475.075,186.573z' />
+		<svg
+			xmlns='http://www.w3.org/2000/svg'
+			width='12'
+			height='12'
+			fill='none'
+			viewBox='0 0 12 12'
+			{...props}
+		>
+			<path
+				fill='#FF007A'
+				stroke='#FF007A'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+				d='M6.125 1.275l1.545 3.13 3.455.505-2.5 2.435.59 3.44-3.09-1.625-3.09 1.625.59-3.44-2.5-2.435 3.455-.505 1.545-3.13z'
+			></path>
 		</svg>
 	);
 };
@@ -576,37 +589,62 @@ export const WishlistFlagSvg = props => {
 export const WishListFlagSvgNew = ({ strokeColor, otherProps }) => {
 	return (
 		<svg
-			width='11'
-			height='14'
-			viewBox='0 0 11 14'
+			xmlns='http://www.w3.org/2000/svg'
+			width='24'
+			height='24'
 			fill='none'
+			viewBox='0 0 24 24'
 			{...otherProps}
 		>
 			<path
-				d='M10.3333 13L5.66667 9.66667L1 13V2.33333C1 1.97971 1.14048 1.64057 1.39052 1.39052C1.64057 1.14048 1.97971 1 2.33333 1H9C9.35362 1 9.69276 1.14048 9.94281 1.39052C10.1929 1.64057 10.3333 1.97971 10.3333 2.33333V13Z'
-				stroke={strokeColor ?? '#666666'}
+				fill='#747474'
+				fillOpacity='0.3'
+				stroke={strokeColor ?? '#fff'}
 				strokeLinecap='round'
 				strokeLinejoin='round'
-			/>
+				strokeWidth='1.5'
+				d='M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2v16z'
+			></path>
 		</svg>
 	);
 };
 
 export const SmallSearchIconSvg = props => {
 	return (
-		<svg viewBox='0 0 16 16' fill='none' {...props}>
+		<svg
+			xmlns='http://www.w3.org/2000/svg'
+			width='24'
+			height='24'
+			fill='none'
+			viewBox='0 0 24 24'
+			{...props}
+		>
 			<path
-				d='M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z'
-				stroke='#444444'
+				stroke='#444'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-			/>
+				d='M11 19a8 8 0 100-16 8 8 0 000 16zM21 21l-4.35-4.35'
+			></path>
+		</svg>
+	);
+};
+
+export const SearchBoxIcon = props => {
+	return (
+		<svg
+			xmlns='http://www.w3.org/2000/svg'
+			width='20'
+			height='20'
+			fill='none'
+			viewBox='0 0 20 20'
+			{...props}
+		>
 			<path
-				d='M14 14L11.1 11.1'
-				stroke='#444444'
+				stroke='#fff'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-			/>
+				d='M9.167 15.833a6.667 6.667 0 100-13.333 6.667 6.667 0 000 13.333zM17.5 17.5l-3.625-3.625'
+			></path>
 		</svg>
 	);
 };
@@ -638,29 +676,16 @@ export const LocationPinSVG = props => (
 		xmlns='http://www.w3.org/2000/svg'
 		width='16'
 		height='16'
-		viewBox='0 0 16 16'
 		fill='none'
+		viewBox='0 0 16 16'
 		{...props}
 	>
-		<g clipPath='url(#clip0)'>
-			<path
-				d='M14 6.66663C14 11.3333 8 15.3333 8 15.3333C8 15.3333 2 11.3333 2 6.66663C2 5.07533 2.63214 3.5492 3.75736 2.42399C4.88258 1.29877 6.4087 0.666626 8 0.666626C9.5913 0.666626 11.1174 1.29877 12.2426 2.42399C13.3679 3.5492 14 5.07533 14 6.66663Z'
-				stroke='#444444'
-				strokeLinecap='round'
-				strokeLinejoin='round'
-			/>
-			<path
-				d='M8 8.66663C9.10457 8.66663 10 7.7712 10 6.66663C10 5.56206 9.10457 4.66663 8 4.66663C6.89543 4.66663 6 5.56206 6 6.66663C6 7.7712 6.89543 8.66663 8 8.66663Z'
-				stroke='#444444'
-				strokeLinecap='round'
-				strokeLinejoin='round'
-			/>
-		</g>
-		<defs>
-			<clipPath id='clip0'>
-				<rect width='16' height='16' fill='white' />
-			</clipPath>
-		</defs>
+		<path
+			stroke='#666'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+			d='M7.333 12.667A5.333 5.333 0 107.333 2a5.333 5.333 0 000 10.667zM14 14l-2.9-2.9'
+		></path>
 	</svg>
 );
 

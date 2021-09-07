@@ -47,9 +47,10 @@ const CollectionCardContainer = styled.div`
 `;
 
 const ImageContainer = styled.div`
-	width: 15em;
-	height: 20em;
+	width: 15.6em;
+	height: 20.8em;
 	border-radius: 0.4em;
+
 	img {
 		width: 100%;
 		height: 100%;
@@ -60,6 +61,7 @@ const ImageContainer = styled.div`
 
 const CollectionName = styled.div`
 	margin-top: 0.8em;
+
 	.collection-name {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
@@ -67,10 +69,11 @@ const CollectionName = styled.div`
 `;
 
 const CollectionPrice = styled.div`
-	margin-top: 0.2em;
+	margin-top: 0.4em;
+
 	.collection-price {
 		color: ${colors.GREY['66']};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	}
 `;
 

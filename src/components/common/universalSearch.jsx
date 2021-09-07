@@ -57,23 +57,29 @@ import colors from 'Static/typography/colors';
 /* Styled Components */
 const UniversalSearchWrapper = styled.div`
 	border: 1px solid ${colors.GREY['E2']};
-	border-radius: 8px !important;
+	border-radius: 1.2rem !important;
 	background: ${colors.WHITE} !important;
+	height: 6.4rem !important;
+	padding-left: 0.6rem !important;
+
 	.location-pin-icon {
-		width: 1.6em;
-		height: 1.6em;
+		width: 2.4rem;
+		height: 2.4rem;
 		margin-left: 1.6em;
 	}
 
 	input {
-		width: 80%;
-		margin-left: 0.5em;
+		width: 70% !important;
+		margin-left: 0.8rem;
 		height: 100%;
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
 		color: ${colors.GREY['44']};
+
 		&::placeholder {
 			color: ${colors.GREY['9F']};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
 		}
+
 		&:focus {
 			outline: none;
 			&::placeholder {
@@ -85,7 +91,9 @@ const UniversalSearchWrapper = styled.div`
 
 const UniversalSearchResultsDropdown = styled.div`
 	position: absolute;
-	top: ${props => (props.pageType === PAGE_TYPE.CITIES ? '5.6em' : '5.6em')};
+	top: 7rem;
+	left: 0;
+	right: 0rem;
 	border: 1px solid ${colors.GREY.E2};
 	width: ${props =>
 		props.pageType === PAGE_TYPE.CITIES ? '38.4em' : '58.8em'};
@@ -93,8 +101,9 @@ const UniversalSearchResultsDropdown = styled.div`
 	background: ${colors.WHITE};
 	z-index: 99;
 	padding: 1.6em 0 1.2em 0;
+
 	&.top-modified {
-		top: 6.2em;
+		top: 7rem;
 	}
 	${props => (props.pageType === PAGE_TYPE.CITIES ? 'right: 0' : '')}
 `;
@@ -105,8 +114,8 @@ const ResultSection = styled.div`
 `;
 
 export const ResultSectionHeading = styled.div`
-	font-size: 1.2em;
-	font-family: ${fonts.GRAPHIK};
+	font-size: 1.4em;
+	font-family: ${fonts.HALYARD.DISPLAY};
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	color: ${colors.GREY['66']};
 	line-height: 1.3333333333em;
@@ -116,14 +125,17 @@ export const ResultSectionHeading = styled.div`
 export const ResultsItem = styled.div`
 	display: flex;
 	flex-direction: column;
+
 	.city-link-desktop {
 		padding: 0.8em 1.6em;
 		font-size: 10px;
+
 		&:hover,
 		&.hovered {
 			background: ${colors.GREY['F8']};
 		}
 	}
+
 	.city-link {
 		padding: 0.8em 1.6em;
 		font-size: 10px;
@@ -135,21 +147,25 @@ export const NoResultsSection = styled.div`
 	align-items: center;
 	padding: 1.6em;
 	cursor: pointer;
+
 	&:hover {
 		background: ${colors.GREY['F8']};
 	}
+
 	.digital-icon {
 		width: 1.6em;
 		height: 1.6em;
 		margin-right: 0.8em;
 	}
+
 	.explore-dex-text {
 		font-size: 1.4em;
-		font-family: ${fonts.GRAPHIK};
+		font-family: ${fonts.HALYARD.DISPLAY};
 		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 		color: ${colors.GREY['88']};
 		line-height: 1.14em;
 	}
+
 	.mobile-search {
 		padding-top: 4em;
 	}
@@ -158,18 +174,22 @@ export const NoResultsSection = styled.div`
 const SearchResultLinks = styled.a`
 	display: flex;
 	flex: 1;
+
 	img {
 		border-radius: 0.4em;
 		max-width: fit-content;
 	}
+
 	&.city-link-desktop {
 		padding: 0.8em 1.6em;
 		font-size: 10px;
+
 		&:hover,
 		&.hovered {
 			background: ${colors.GREY['F8']};
 		}
 	}
+
 	&.city-link {
 		padding: 0.8em 1.6em;
 		font-size: 10px;
@@ -184,33 +204,38 @@ const SearchResultLinks = styled.a`
 		border: 1px solid ${colors.GREY.E2};
 		background-color: ${colors.GREY.F8};
 		border-radius: 0.4em;
+
 		svg {
 			width: 1.8em;
 			height: 1.8em;
 		}
 	}
+
 	.city-description {
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
 		margin-left: 1.2em;
 		font-size: 10px;
+
 		.city-name {
 			font-size: 1.4em;
-			font-family: ${fonts.GRAPHIK};
+			font-family: ${fonts.HALYARD.DISPLAY};
 			font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 			color: ${colors.GREY['44']};
 			line-height: 1.2857142857em;
 		}
+
 		.country-name {
 			margin-top: 0.4em;
 			font-size: 1.1em;
-			font-family: ${fonts.AVENIR};
+			font-family: ${fonts.HALYARD.TEXT};
 			font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 			color: ${colors.GREY['88']};
 			line-height: 1.0909090909em;
 		}
 	}
+
 	.search-item-container {
 		display: flex;
 		font-size: 10px;
@@ -220,11 +245,12 @@ const SearchResultLinks = styled.a`
 
 		.input-text {
 			font-size: 1.4em;
-			font-family: ${fonts.GRAPHIK};
+			font-family: ${fonts.HALYARD.DISPLAY};
 			font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 			color: ${colors.GREY['44']};
 			line-height: 1.2857142857em;
 		}
+
 		.search-text {
 			color: ${colors.GREY['88']};
 			margin-right: 0.4em;
@@ -236,20 +262,18 @@ const SearchContainer = styled.div`
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	width: 10.5em;
-	height: 4.4em;
+	width: 12.7rem;
+	height: 5.2rem;
 	background-color: ${colors.PINK};
 	border-radius: 6px;
-	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
 	position: absolute;
-	right: 0.6em;
+	right: 0.5rem;
 	cursor: pointer;
+
 	span.search-icon {
-		font-size: 1.6em;
-		font-family: ${fonts.AVENIR};
-		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+		margin-top: -0.2rem;
 		color: ${colors.WHITE};
-		line-height: 1em;
+		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
 	}
 `;
 

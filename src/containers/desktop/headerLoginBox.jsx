@@ -29,7 +29,125 @@ import colors from 'Static/typography/colors';
 
 const LoginText = styled.span`
 	color: ${colors.GREY['66']};
-	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+	&& {
+		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
+	}
+`;
+
+const HeaderLoginBoxWrapper = styled.div`
+	position: relative;
+	margin-left: 1.2rem;
+	display: flex;
+	align-items: center;
+
+	.login-text {
+		border: 1px solid ${colors.GREY['66']};
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		border-radius: 0.4em;
+		justify-content: center;
+		height: 3.6em;
+		width: 6.9rem;
+
+		&:hover {
+			background: ${colors.PINK};
+			border: 1px solid ${colors.PINK};
+
+			span {
+				color: ${colors.WHITE};
+			}
+		}
+
+		svg {
+			width: 1em;
+			height: 1em;
+			margin-left: 1em;
+			fill: ${colors.PINK};
+			vertical-align: middle;
+			margin-top: 0.2em;
+
+			&.default-user-icon {
+				width: 2.5em;
+				height: 2.5em;
+				margin-left: 0;
+				margin-top: 0;
+			}
+		}
+	}
+
+	.login-popup {
+		position: absolute;
+		width: 30em;
+		min-height: 10em;
+		top: 3.8em;
+		right: 0;
+		box-shadow: 0 -1px 12px rgba(0, 0, 0, 0.1);
+		transition: all 0.2s ease-in-out 0s;
+		max-height: 0;
+		overflow: hidden;
+		z-index: 10;
+		background-color: ${colors.WHITE};
+		opacity: 0;
+		pointer-events: none;
+		padding: 25px;
+
+		&.hovered {
+			z-index: 9999;
+			top: 3.8em;
+			max-height: 50em;
+			opacity: 1;
+			pointer-events: auto;
+		}
+
+		.login-button {
+			padding: 1.5em 1em;
+			margin-bottom: 2em;
+		}
+
+		.divider {
+			margin: 0 2em;
+			border: 0;
+			border-bottom: 1px solid ${colors.GREY.E7};
+		}
+
+		.login-pitch {
+			margin-top: 2em;
+
+			.login-pitch-header {
+				span {
+					font-weight: 900;
+					line-height: 0.71;
+					font-size: 1.4em;
+				}
+			}
+
+			.login-pitch-list {
+				.login-pitch-item-wrapper {
+					margin-top: 2em;
+					display: flex;
+					align-items: flex-start;
+					white-space: normal;
+
+					svg {
+						width: 3em;
+						height: 3em;
+						margin-top: 0.2em;
+						flex-shrink: 0;
+					}
+
+					.login-pitch-item {
+						margin-left: 2em;
+
+						span {
+							font-size: 1.2em;
+							font-weight: 300;
+						}
+					}
+				}
+			}
+		}
+	}
 `;
 
 const HeaderLogin = ({
@@ -68,11 +186,11 @@ const HeaderLogin = ({
 	}
 
 	return !isUserInfoLoading ? (
-		<div className='header-login-box-wrapper'>
+		<HeaderLoginBoxWrapper className='header-login-box-wrapper'>
 			<div className='login-text' onClick={handleSignInButtonClick}>
 				<LoginText>{strings.CMN_SIGN_IN}</LoginText>
 			</div>
-		</div>
+		</HeaderLoginBoxWrapper>
 	) : (
 		<LoadingDots />
 	);

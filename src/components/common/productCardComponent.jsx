@@ -24,7 +24,6 @@ import PlatformUtils from 'Utils/platformUtils';
 
 /* Components/Containers */
 import LazyImage from 'Components/common/lazyImage';
-import WishlistHeart from 'Components/desktop/wishlistHeart';
 import SafeFlag from 'Components/common/safeFlag';
 import FloatingRibbon from 'Components/common/productCardRibbon';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
@@ -49,6 +48,7 @@ import { InstantConfirmationSvg } from 'Assets/svg/product';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
 
 export const ProductCard = styled.div`
 	position: relative;
@@ -59,19 +59,31 @@ export const ProductCard = styled.div`
 			: fullWidthCards && isTopPicks
 			? 'calc(100vw - 3.4em)'
 			: fullWidthCards
-			? 'calc(100vw - 3.2em)'
+			? 'calc(100vw - 4em)'
 			: isComparisonTable
 			? '38.4em'
-			: '28.3em'};
+			: '28.2em'};
 	cursor: pointer;
 	outline: none;
+	margin: ${props => (props.isProductPage ? '1.15rem' : 0)};
 
 	a {
 		color: ${colors.GREY['44']};
 	}
 
 	@media (max-width: 768px) {
-		margin: 0;
+		margin: ${props => (props.isProductPage ? '0 1.6rem 0 0' : 0)};
+		width: ${({ isAmp, isComparisonTable, fullWidthCards, isTopPicks }) =>
+			isAmp
+				? '100%'
+				: fullWidthCards && isTopPicks
+				? 'calc(100vw - 3.4em)'
+				: fullWidthCards
+				? 'calc(100vw - 4em)'
+				: isComparisonTable
+				? '38.4em'
+				: '27em'};
+
 		${({ verticalGapBetweenCard }) =>
 			verticalGapBetweenCard && `margin-bottom: 3.2em;`};
 	}
@@ -86,52 +98,21 @@ export const ProductCard = styled.div`
 
 const CardContainer = styled.div`
 	display: grid;
-	grid-row-gap: 0.6em;
+	grid-row-gap: 0.8em;
 	grid-template-rows: ${({ isComparisonTable }) =>
-		isComparisonTable ? `auto` : '18.3em auto'};
+		isComparisonTable ? `auto` : '17.6rem auto'};
 	width: 100%;
 	align-content: start;
 
-	.wishlist-icon {
-		position: absolute;
-		cursor: pointer;
-		top: 8px;
-		right: 8px;
-		height: 1.6em;
-		width: 1.6em;
-		fill: ${colors.GREY[74]};
-		fill-opacity: 0.3;
-	}
-
-	.wishlist-icon.filled {
-		fill: ${colors.PINK};
-		fill-opacity: unset;
-	}
-
 	@media (max-width: 768px) {
-		.wishlist-icon {
-			display: none;
-		}
-
 		grid-template-rows: ${({ fullWidthCards }) =>
-			fullWidthCards ? `auto` : '18.3em auto'};
+			fullWidthCards ? `auto` : '16.8rem auto'};
 	}
 `;
 
 const ProductImage = styled.div`
 	overflow: hidden;
 	border-radius: 0.4em;
-
-	img {
-		background: linear-gradient(
-			249.08deg,
-			#e6e5e5 25.57%,
-			rgba(249, 247, 247, 0.55) 97.08%
-		);
-		min-height: 18.3em;
-		height: 100%;
-		width: 100%;
-	}
 	${({ isTopPicks }) =>
 		isTopPicks &&
 		`
@@ -140,6 +121,21 @@ const ProductImage = styled.div`
 		border-bottom-right-radius: 0;
 		border-bottom-left-radius: 0;
   	`}
+
+	img {
+		background: linear-gradient(
+			249.08deg,
+			#e6e5e5 25.57%,
+			rgba(249, 247, 247, 0.55) 97.08%
+		);
+		min-height: 17.6rem;
+		height: 100%;
+		width: 100%;
+
+		@media (max-width: 768px) {
+			min-height: 16.8rem;
+		}
+	}
 `;
 
 const ProductContent = styled.div`
@@ -188,13 +184,13 @@ const ProductRatingContainer = styled.div`
 	align-items: center;
 
 	span.rating-count {
-		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
 	}
 
 	svg {
-		margin: 0.2em 0 0 0.4em;
-		height: 1em;
-		width: 1em;
+		margin: 1px 0 0 0.2rem;
+		height: 1.2rem;
+		width: 1.2rem;
 		fill: ${colors.CANDY_PINK};
 	}
 `;
@@ -208,22 +204,24 @@ const Ratings = styled.div`
 		text-transform: uppercase;
 		display: flex;
 		justify-content: center;
-		align-items: center;
+		align-items: baseline;
 		color: ${colors.CANDY_PINK};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
 	}
 `;
 
 const Reviews = styled.span`
 	&.review-count {
-		margin-left: 0.4em;
+		margin-top: -0.1rem;
+		margin-left: 0.4rem;
 		text-transform: uppercase;
 		color: ${colors.GREY['88']};
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 	}
 `;
 
 const PriceContainer = styled.div`
-	margin-top: 0.8em;
+	margin-top: 0.8rem;
 	grid-area: tour-price;
 	color: ${colors.GREY['66']};
 `;
@@ -233,18 +231,21 @@ const Descriptors = styled.div`
 	display: grid;
 	align-items: flex-start;
 	grid-row-gap: 0.6em;
-	margin: 0.6em 0 0.1em 0;
+	margin: 0.4em 0 0.1em 0;
 `;
 
 const Descriptor = styled.div`
 	display: grid;
 	grid-template-columns: 1.6em auto;
-	grid-column-gap: 0.8em;
+	grid-column-gap: 0.4rem;
 	align-items: end;
 
 	span {
 		color: ${colors.GREY['66']};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+		font-size: 1.4rem !important;
+		line-height: 16px !important;
+		font-family: ${fonts.HALYARD.TEXT};
+		font-weight: ${fonts.FONT_WEIGHT.LIGHT};
 	}
 
 	svg {
@@ -308,6 +309,7 @@ class ProductCardComponentElements extends React.Component {
 			isTopPicks,
 			verticalGapBetweenCard,
 			showCityName,
+			isProductPage,
 		} = this.props;
 		const cityName = city && showCityName ? city?.get('displayName') : '';
 		const {
@@ -375,6 +377,7 @@ class ProductCardComponentElements extends React.Component {
 				fullWidthCards={fullWidthCards}
 				isTopPicks={isTopPicks}
 				verticalGapBetweenCard={verticalGapBetweenCard}
+				isProductPage={isProductPage}
 			>
 				<meta itemProp='url' content={productUrl} />
 				<meta itemProp='name' content={name} />
@@ -510,12 +513,6 @@ class ProductCardComponentElements extends React.Component {
 							/>
 						</PriceContainer>
 					</ProductContent>
-					<Conditional if={cardType === PRODUCT_CARD_TYPES.REGULAR}>
-						<WishlistHeart
-							productId={id}
-							className='wishlist-flag'
-						/>
-					</Conditional>
 				</CardContainer>
 			</ProductCard>
 		);

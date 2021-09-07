@@ -4,6 +4,8 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
 import UniversalSearch from './universalSearch';
@@ -18,6 +20,37 @@ import { getDomainConfig } from 'Utils/stateUtils';
 
 /* Context */
 import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
+
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+
+const UniversalSearchStripStyled = styled.div`
+	:not(.mid-location) {
+		.city-selector-wrapper {
+			margin: auto;
+			height: 4.8rem !important;
+			border-radius: 0.8rem !important;
+
+			input {
+				width: 80% !important;
+				margin-left: 0.8rem;
+
+				&::placeholder {
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+				}
+			}
+
+			.location-pin-icon {
+				width: 1.6rem;
+				height: 1.6rem;
+			}
+		}
+
+		.universal-dropdown-container {
+			top: 5.6rem;
+		}
+	}
+`;
 
 class UniversalSearchStrip extends React.Component {
 	static propTypes = {
@@ -61,7 +94,9 @@ class UniversalSearchStrip extends React.Component {
 		return (
 			<AlgoliaSearchContext.Consumer>
 				{algoliaSearchIndexes => (
-					<div className={universalSearchStripClassName}>
+					<UniversalSearchStripStyled
+						className={universalSearchStripClassName}
+					>
 						<Conditional if={showCitiesList}>
 							<UniversalSearch
 								onCitySelected={this.onCitySelected}
@@ -79,7 +114,7 @@ class UniversalSearchStrip extends React.Component {
 								}
 							/>
 						</Conditional>
-					</div>
+					</UniversalSearchStripStyled>
 				)}
 			</AlgoliaSearchContext.Consumer>
 		);
