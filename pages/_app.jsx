@@ -76,6 +76,7 @@ import {
 	isCriticalPath,
 	loadCSSAsynchronously,
 	initCriticalPath,
+	isCriticalEnabledPath,
 } from 'Utils/criticalCssUtils';
 
 /* Components/Containers */
@@ -218,7 +219,7 @@ class AppElements extends App {
 		this.setState({ pageLoaded: true });
 	};
 	loadCriticalCSS(c) {
-		if (isCriticalPath(c)) {
+		if (this.props.isCriticalEnabled && this.props.isCritical) {
 			window.addEventListener('load', () => {
 				loadCSSAsynchronously(
 					PlatformUtils.isDesktop()
@@ -553,8 +554,8 @@ class AppElements extends App {
 					</Conditional>
 					<Conditional
 						if={
-							// TODO: fix page break on no-critical path when loader is removed
-							// !isCriticalPath(this.props) &&
+							(!this.props.isCriticalEnabled ||
+								!this.props.isCritical) &&
 							!(pageLoaded && hsidReady)
 						}
 					>
@@ -679,6 +680,8 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 	const cookieLang = cookies[COOKIE.CONTENT_LANG];
 	const paramLang = query.lang;
 	const languageFromUrl = getLanguageFromUrl(location);
+	const isCritical = isCriticalPath(ctx);
+	const isCriticalEnabled = isCriticalEnabledPath(pathname);
 	if (hasValidLanguageCode(languageFromUrl, paramLang)) {
 		store.dispatch(
 			changeLanguage({
@@ -855,6 +858,8 @@ AppElements.getInitialProps = async ({ Component, ctx }) => {
 		host: getHost(store.getState()),
 		localizedStrings,
 		isBot: isUABot,
+		isCritical: isCritical,
+		isCriticalEnabled: isCriticalEnabled,
 	};
 };
 

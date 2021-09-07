@@ -57,7 +57,7 @@ class MyDocument extends Document {
 			const initialProps = await Document.getInitialProps(ctx);
 
 			const isAmp = isAmpUrl(query);
-			const isCritical = isCriticalPath(ctx, true);
+			const isCritical = isCriticalPath(ctx);
 			const isCriticalEnabledForPath = isCriticalEnabledPath(pathname);
 			let stylesElement;
 			if (isAmp) {

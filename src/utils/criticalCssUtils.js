@@ -29,17 +29,10 @@ export const isCriticalEnabledPath = pathname => {
 	return criticalCSSEnabledPaths.includes(pathname);
 };
 
-export const isCriticalPath = (ctx, isServer) => {
-	let req, cookieValue;
-	if (isServer) req = ctx.req;
-	else {
-		req = ctx;
-	}
-	cookieValue = parseCookies({ req })[COOKIE.CRITICAL_CSS];
-	return isServer
-		? cookieValue == undefined
-		: isCriticalEnabledPath(req.location.pathname) &&
-				(cookieValue == undefined || cookieValue === 'false');
+export const isCriticalPath = ctx => {
+	const req = ctx.req,
+		cookieValue = parseCookies({ req })[COOKIE.CRITICAL_CSS];
+	return cookieValue == undefined || cookieValue === 'false';
 };
 
 export const initCriticalPath = (res, value) => {
