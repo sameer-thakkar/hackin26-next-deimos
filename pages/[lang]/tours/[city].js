@@ -19,6 +19,7 @@ import { getLocalizedMetaTags } from 'Utils/localizationUtils';
 import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
 
 /* Redux Store */
+import { changePage } from 'Actions/page';
 import { fetchProductList } from 'Thunks/productList';
 import { banners } from 'Reducers/banner';
 import { productList } from 'Reducers/productList';
@@ -31,6 +32,7 @@ import { changeCity } from 'Actions/city';
 /* Constants */
 import {
 	FILTER_VIEW_PAGE_TYPE,
+	PAGE_TYPE,
 	GLOBAL_CITY_CODE,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 } from 'Constants/constants';
@@ -84,6 +86,7 @@ CategoryPage.getInitialProps = async ({
 		addFilterAndSortingKeys(query),
 	);
 	await Promise.all([
+		store.dispatch(changePage(PAGE_TYPE.TOURS)),
 		store.dispatch(changeCity({ cityCode })),
 		store.dispatch(fetchCategoriesByCityCode({ cityCode, lang })),
 		store.dispatch(
@@ -109,15 +112,13 @@ CategoryPage.getInitialProps = async ({
 		helmetFunctions: {
 			title: getLocalizedMetaTags(lang, 'ALL_EXPERIENCES_PAGE.TITLE')(
 				cityDisplayName,
-				new Date().getFullYear()
+				new Date().getFullYear(),
 			),
-			metaDescription: getLocalizedMetaTags(lang, 'ALL_EXPERIENCES_PAGE.DESCRIPTION')(
-				cityDisplayName,
-			),
-			canonicalUrl: getLocalizedSelfCanonicalUrl(
+			metaDescription: getLocalizedMetaTags(
 				lang,
-				asPath,
-			),
+				'ALL_EXPERIENCES_PAGE.DESCRIPTION',
+			)(cityDisplayName),
+			canonicalUrl: getLocalizedSelfCanonicalUrl(lang, asPath),
 			isNoIndex: isNoIndex({ isCityDiscoverable }),
 			currentUrl,
 		},
