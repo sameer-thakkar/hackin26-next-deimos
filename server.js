@@ -90,6 +90,14 @@ app.prepare().then(() => {
 		);
 	});
 
+	// Careers
+	server.get('/careers/', (req, res) => {
+		res.redirect(
+			301,
+			'https://www.notion.so/headouthub/Why-join-Headout-9da5d0e68b0240c680705356b6227dc6',
+		);
+	});
+
 	// Health Check
 	server.all('/api/health-check', (req, res) => {
 		res.status(200).json({
