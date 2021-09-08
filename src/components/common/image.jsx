@@ -1,6 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { CDN_IMGIX_BASE_SERVER } from 'Constants/constants';
+import {
+	CDN_IMGIX_BASE_SERVER,
+	CDN_IMGIX_OPEN_BASE_SERVER,
+} from 'Constants/constants';
 import { warn } from 'Utils/logUtils';
 import { isDevelopmentEnvironment, isServer } from 'Utils/envUtils';
 import LazyLoad from 'react-lazyload';
@@ -28,21 +31,31 @@ class Image extends React.PureComponent {
 	getRenderedImage = () => {
 		const { url, width, height, format, amp, alt, layout } = this.props;
 		const otherProps = this.getOtherProps();
-		const isImgixUrl = /imgix/.test(url);
+		let updatedUrl = url;
+		updatedUrl = updatedUrl?.replace(
+			's3.amazonaws.com/tourlandish',
+			CDN_IMGIX_BASE_SERVER,
+		);
+		updatedUrl = updatedUrl?.replace(
+			's3.amazonaws.com/headout-open',
+			CDN_IMGIX_OPEN_BASE_SERVER,
+		);
+
+		const isImgixUrl = /imgix/.test(updatedUrl);
 		if (!isImgixUrl) {
 			if (amp)
 				return (
 					<amp-img
-						src={url}
+						src={updatedUrl}
 						height={height}
 						width={width}
 						alt={alt}
 						layout={layout}
 					/>
 				);
-			else return <img src={url} alt={alt} {...otherProps} />;
+			else return <img src={updatedUrl} alt={alt} {...otherProps} />;
 		}
-		const strippedUrl = url ? url.split('?')[0] : '';
+		const strippedUrl = updatedUrl ? updatedUrl.split('?')[0] : '';
 		const cdnUrl = strippedUrl.replace(
 			'headout-s3.imgix.net',
 			CDN_IMGIX_BASE_SERVER,

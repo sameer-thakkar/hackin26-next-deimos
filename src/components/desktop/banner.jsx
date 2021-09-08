@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Image from '../common/image';
+import { getBannerDimensions } from 'Utils/gen';
 
 class Banner extends React.PureComponent {
 	static propTypes = {
@@ -17,6 +18,7 @@ class Banner extends React.PureComponent {
 			isActive,
 			renderImage,
 			singleBannerStyles,
+			pageType,
 		} = this.props;
 		const { imageUrl, redirectUrl } = banner;
 		const style = {
@@ -24,6 +26,10 @@ class Banner extends React.PureComponent {
 			display: 'block',
 			...singleBannerStyles,
 		};
+
+		const height = getBannerDimensions(pageType).height;
+		const width = getBannerDimensions(pageType).width;
+
 		return redirectUrl ? (
 			<a
 				className={`slider-image-wrapper ${isActive ? 'active' : ''}`}
@@ -34,7 +40,8 @@ class Banner extends React.PureComponent {
 			>
 				<Image
 					url={imageUrl}
-					height={334}
+					height={height}
+					width={width}
 					render={renderImage}
 					role='presentation'
 				/>
@@ -46,7 +53,8 @@ class Banner extends React.PureComponent {
 			>
 				<Image
 					url={imageUrl}
-					height={334}
+					height={height}
+					width={width}
 					render={renderImage}
 					role='presentation'
 				/>

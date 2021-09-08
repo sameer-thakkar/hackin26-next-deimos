@@ -40,11 +40,9 @@ export const STORE_ENTITY_TYPE = {
 };
 
 export const BANNER_IMAGE_SIZE = {
-	// Banners are uploaded in 10:7 ratio, aspect ratio should remain the same
-	// NOTE: do not reduce size
 	DESKTOP: {
-		HEIGHT: 504,
-		WIDTH: 720,
+		HEIGHT: 400,
+		WIDTH: 960,
 	},
 	MOBILE: {
 		HEIGHT: 400,
@@ -175,6 +173,8 @@ export const NODE_ENV = {
 };
 
 export const CDN_IMGIX_BASE_SERVER = 'cdn-imgix.headout.com';
+
+export const CDN_IMGIX_OPEN_BASE_SERVER = 'cdn-imgix-open.headout.com';
 
 export const INVENTORY_TYPE = {
 	FIXED_START_FIXED_DURATION: 'FIXED_START_FIXED_DURATION',

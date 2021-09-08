@@ -156,6 +156,7 @@ const BannerCarouselSection = ({
 	if (pageType === PAGE_TYPE.HOME) {
 		return (
 			<StaticBanner
+				pageType={pageType}
 				isMobile={true}
 				banner={BANNER_HOMEPAGE_MOBILE}
 				renderImage={true}

@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import Image from 'Components/common/image';
+import { getBannerDimensions } from 'Utils/gen';
 
 const StaticBannerStyled = styled.div`
 	width: 100%;
@@ -16,8 +17,11 @@ const StaticBannerStyled = styled.div`
 	}
 `;
 
-const StaticBanner = ({ isMobile, banner, renderImage }) => {
+const StaticBanner = ({ isMobile, banner, renderImage, pageType }) => {
 	const { redirectUrl, imageUrl } = banner;
+
+	const height = getBannerDimensions(pageType, isMobile).height;
+	const width = getBannerDimensions(pageType, isMobile).width;
 
 	return (
 		<StaticBannerStyled isMobile={isMobile}>
@@ -25,6 +29,8 @@ const StaticBanner = ({ isMobile, banner, renderImage }) => {
 				<a href={redirectUrl} rel='noreferrer noopener' target='_blank'>
 					<Image
 						url={imageUrl}
+						height={height}
+						width={width}
 						render={renderImage}
 						role='presentation'
 					/>
@@ -33,6 +39,8 @@ const StaticBanner = ({ isMobile, banner, renderImage }) => {
 				<div>
 					<Image
 						url={imageUrl}
+						height={height}
+						width={width}
 						render={renderImage}
 						role='presentation'
 					/>

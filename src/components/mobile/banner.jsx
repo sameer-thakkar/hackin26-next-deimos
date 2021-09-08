@@ -27,6 +27,7 @@ class BannerComp extends React.Component {
 		const width = getBannerDimensions(pageType, isMobile).width;
 		const heightOverrideClass =
 			pageType === PAGE_TYPE.EXPERIENCE ? 'product-banner' : '';
+
 		return (
 			<div
 				className={`banner-image ${heightOverrideClass}${

@@ -131,7 +131,13 @@ const BannerCarouselElements = ({ banners, currentPage }) => {
 	};
 
 	if (currentPage === PAGE_TYPE.HOME) {
-		return <StaticBanner banner={BANNER_HOMEPAGE} renderImage={true} />;
+		return (
+			<StaticBanner
+				pageType={currentPage}
+				banner={BANNER_HOMEPAGE}
+				renderImage={true}
+			/>
+		);
 	}
 
 	if (banners.size === 1) {
@@ -139,6 +145,7 @@ const BannerCarouselElements = ({ banners, currentPage }) => {
 			<FeedPageBanner id='to-get-li-width' className='feed-page-banner'>
 				<BannerComp
 					isActive={true}
+					pageType={currentPage}
 					banner={banners.first()}
 					renderImage={true}
 					singleBannerStyles={singleBannerStyles}
@@ -159,6 +166,7 @@ const BannerCarouselElements = ({ banners, currentPage }) => {
 					<BannerComp
 						key={i}
 						isActive={currentIndex === i}
+						pageType={currentPage}
 						banner={banner}
 						renderImage={true}
 					/>
