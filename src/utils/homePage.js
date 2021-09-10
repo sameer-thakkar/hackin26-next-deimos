@@ -7,7 +7,7 @@ import {
 	getHost,
 	getProductIdListFromState,
 	getProductIdListFromTag,
-	getUser
+	getUser,
 } from './stateUtils';
 import { getBaseUrl, getSEOLanguageLabel } from './urlUtils';
 import {
@@ -18,7 +18,7 @@ import {
 	HEADOUT_PICKS_EXPERIENCES,
 	PAGE_TYPE,
 	SEO_INDEXABLE_LANGUAGE_CODES,
-	SORT_TYPE
+	SORT_TYPE,
 } from 'Constants/constants';
 import { changePage } from 'Actions/page';
 import { fetchProductListByTag } from 'Thunks/productList';
@@ -57,9 +57,11 @@ export const sendHomePageViewEvent = () => {
 	});
 };
 
-export const getTitle = ({ lang }) => getLocalizedMetaTags(lang, 'HOMEPAGE.TITLE');
+export const getTitle = ({ lang }) =>
+	getLocalizedMetaTags(lang, 'HOMEPAGE.TITLE');
 
-export const getMetaDescription = ({  lang }) => getLocalizedMetaTags(lang, 'HOMEPAGE.TITLE');
+export const getMetaDescription = ({ lang }) =>
+	getLocalizedMetaTags(lang, 'HOMEPAGE.DESCRIPTION');
 
 export const mapStateToProps = (state, ownProps) => ({
 	cityCodes: getDiscoverableCityCodes(state),

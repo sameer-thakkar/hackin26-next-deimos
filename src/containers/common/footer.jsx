@@ -402,9 +402,7 @@ const FooterElements = props => {
 						</a>
 					</Link>
 					<Link prefetch={false} href={'/careers'} as={'/careers'}>
-						<a rel='nofollow noreferrer noopener' target='_blank'>
-							{strings.FT_CAREERS}
-						</a>
+						<a target='_blank'>{strings.FT_CAREERS}</a>
 					</Link>
 					<Link href={BLOG_LINK} prefetch={false}>
 						<a rel='noreferrer noopener' target='_blank'>
