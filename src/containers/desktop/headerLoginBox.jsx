@@ -48,7 +48,7 @@ const HeaderLoginBoxWrapper = styled.div`
 		border-radius: 0.4em;
 		justify-content: center;
 		height: 3.6em;
-		width: 6.9rem;
+		padding: 0 1.15rem;
 
 		&:hover {
 			background: ${colors.PINK};

@@ -18,7 +18,7 @@ export const cityActions = {
 	RECEIVE_CITIES_V2: 'RECEIVE_CITIES_V2',
 };
 
-export const changeCity = ({ cityCode = 'NEW_YORK', context = {} }) => {
+export const changeCity = ({ cityCode, context = {} }) => {
 	Cookies.set(context, COOKIE.CURRENT_CITY_CODE, cityCode, {
 		httpOnly: false,
 		path: '/',

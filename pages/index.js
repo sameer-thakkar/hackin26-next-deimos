@@ -50,6 +50,7 @@ import {
 	GLOBAL_HEADOUT_PICKS_TAG,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+import { changeCity } from 'Actions/city';
 
 const HomePage = props => {
 	return PlatformUtils.isDesktop() ? (
@@ -85,11 +86,13 @@ HomePage.getInitialProps = async ({
 	}
 	const cityCode = getCurrentCityCode(state);
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	if (cityCode && !isBot && isServer()) {
+	if (cityCode && cityCode !== 'null' && !isBot && isServer()) {
 		return redirectTo(
 			res,
 			`/${lang}/-city-${getWebPathString(cityCode)}${location.search}`,
 		);
+	} else {
+		await store.dispatch(changeCity({ cityCode: null }));
 	}
 	/* PreRender Server Functions */
 	await store.dispatch(fetchCities());
