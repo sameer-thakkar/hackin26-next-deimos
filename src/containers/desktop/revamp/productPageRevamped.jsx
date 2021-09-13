@@ -100,7 +100,7 @@ const ProductPageWrapper = styled.div`
 		scroll-margin-top: 14rem;
 
 		.variant-card {
-			width: 33rem;
+			width: 29rem;
 		}
 	}
 `;
