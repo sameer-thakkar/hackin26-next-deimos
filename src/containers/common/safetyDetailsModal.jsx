@@ -33,7 +33,6 @@ import { getFilteredSafetyTags } from 'Utils/productUtils';
 import { closeSafetyDetailsModal } from 'Actions/safetyDetails';
 /* Fonts/Colors */
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import { LightCancelIconSvg } from 'Assets/svg/feedPage';
@@ -49,7 +48,7 @@ const SafetyDetailsModalContainer = styled.div`
 
 const CloseButton = styled.div`
 	cursor: pointer;
-	position: fixed;
+	position: absolute;
 	top: 4.5em;
 	right: 4.5em;
 	width: 2.8em;
@@ -58,12 +57,17 @@ const CloseButton = styled.div`
 	justify-content: center;
 	align-items: center;
 	z-index: 9999;
+
 	svg {
 		fill: ${colors.BLACK};
 		width: 2.1em;
 		height: 2.1em;
 	}
+
 	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
+		top: 1.6rem;
+		right: 1.6rem;
+
 		svg {
 			fill: ${colors.BLACK};
 			width: 1.6em;
@@ -74,6 +78,7 @@ const CloseButton = styled.div`
 
 const SafetyDetailsWrapper = styled.div`
 	padding: 3.2em 4em;
+
 	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		padding: 1.6em 0;
 		margin-top: 0;
@@ -81,56 +86,59 @@ const SafetyDetailsWrapper = styled.div`
 `;
 
 const Heading = styled.h1`
-	font-size: 2.4em;
-	font-family: ${fonts.GRAPHIK};
-	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-	line-height: 1.334em;
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	color: ${colors.GREY['44']};
 	margin: 1em 0;
 	max-width: 85%;
+
 	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		max-width: 85%;
-		padding: 0 0.67em;
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		padding: 0 1.6rem;
+		margin: 0.2rem 0 1em;
 	}
 `;
 
 const SubHeading = styled.p`
-	font-size: 1.6em !important;
-	font-family: ${fonts.AVENIR};
-	font-weight: ${fonts.FONT_WEIGHT.NORMAL};
+	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
 	color: ${colors.GREY['44']};
-	line-height: 1.625em !important;
+	line-height: 2.4rem !important;
+
 	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
-		font-size: 1.4em !important;
-		line-height: 1.3em;
-		padding: 0 1em;
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+		line-height: 2rem !important;
+		padding: 0 1.6rem;
 	}
 `;
 
 const SafetyBadge = styled.div`
 	display: grid;
 	grid-template-columns: auto 1fr;
-	grid-gap: 2.4em;
+	grid-gap: 1.6rem;
 	align-items: center;
 	border: 1px solid ${colors.GREY.E2};
-	padding: 1.6em 2.4em 1.6em 3.6em;
+	padding: 1.6em 2.4em 1.6em 3.2em;
 	margin-top: 2.4em;
 	border-radius: 0.4em;
 	background: ${colors.GREY.FE};
+
 	.safe-flag {
 		position: static;
 	}
+
 	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		grid-template-rows: auto 1fr;
 		grid-template-columns: auto auto;
-		padding: 1.6em;
+		padding: 1.6rem;
 		grid-gap: 1.6em;
 		margin: 1.6em;
+
 		.safe-flag {
 			margin-left: 1.2em;
 			grid-column: 1 / 2;
 			grid-row: 1;
 		}
+
 		span {
 			grid-row: 2;
 			grid-column: 1 / 3;
@@ -139,14 +147,8 @@ const SafetyBadge = styled.div`
 `;
 
 const SafetyBadgeText = styled.span`
-	font-size: 1.2em !important;
-	font-family: ${fonts.AVENIR};
-	font-weight: ${fonts.FONT_WEIGHT.NORMAL};
+	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
 	color: ${colors.GREY['44']};
-	line-height: 1.5834em !important;
-	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
-		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-	}
 `;
 
 const SafetyDetailsSection = styled.div`
@@ -165,25 +167,26 @@ const SafetyDetailsSection = styled.div`
 
 const SafetyHeading = styled.h2`
 	grid-area: heading;
-	font-size: 1.6em;
-	font-family: ${fonts.GRAPHIK};
-	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-	line-height: 1.5em;
+	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
 	color: ${colors.GREY['44']};
+
+	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+	}
 `;
 
 const SafetyDescription = styled.span`
 	grid-area: sub-heading;
-	font-size: 1.6em !important;
-	font-family: ${fonts.AVENIR};
-	font-weight: ${fonts.FONT_WEIGHT.NORMAL};
-	line-height: 1.625em !important;
 	color: ${colors.GREY['44']};
+
+	&.safety-description {
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
+	}
+
 	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
-		font-size: 1.4em !important;
-		font-family: ${fonts.AVENIR};
-		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
-		line-height: 1.3em !important;
+		&.safety-description {
+			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+		}
 	}
 `;
 
@@ -193,6 +196,7 @@ const SafetyImage = styled.img`
 	grid-area: image;
 	object-fit: cover;
 	border-radius: 0.4em;
+
 	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		width: 10.4em;
 		height: 12em;
@@ -208,6 +212,15 @@ const AttentionStrip = styled.div`
 	color: ${colors.GENTLE_WARN_FG};
 	margin-top: -0.8rem;
 	margin-bottom: 3.2rem;
+
+	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
+		margin: 0rem 1.6rem 2.4rem;
+	}
+`;
+
+const Divider = styled.hr`
+	margin: 1.6rem;
+	border-color: ${colors.GREY_DS.G7};
 `;
 
 class SafetyDetailsModal extends Component {
@@ -223,7 +236,10 @@ class SafetyDetailsModal extends Component {
 						<SafetyHeading isMobile={isMobile}>
 							{HEADING}
 						</SafetyHeading>
-						<SafetyDescription isMobile={isMobile}>
+						<SafetyDescription
+							isMobile={isMobile}
+							className='safety-description'
+						>
 							{DESCRIPTION}
 						</SafetyDescription>
 						<SafetyImage
@@ -278,6 +294,9 @@ class SafetyDetailsModal extends Component {
 											.HEADING_PRODUCT
 									: strings.SAFE_EXPERIENCE.MODAL.HEADING}
 							</Heading>
+							<Conditional if={isMobile}>
+								<Divider />
+							</Conditional>
 							<Conditional
 								if={countryCode === COUNTRY_CODES.FR.ISO2}
 							>

@@ -113,7 +113,7 @@ class SearchBoxElements extends React.PureComponent {
 
 	getSearchSvg = () => <SearchBoxIcon className='search-svg' />;
 
-	getPlaceholder = () => strings.CITY_SEARCH_PAGE.HEADING;
+	getPlaceholder = () => strings.CITY_SEARCH_PAGE.HEADING_MOBILE;
 
 	checkEnter = target => {
 		if (target.charCode === 13) {

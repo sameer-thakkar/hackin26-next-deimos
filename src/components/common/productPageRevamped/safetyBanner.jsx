@@ -3,6 +3,7 @@ import React from 'react';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
+import { getFontDetailsByLabel } from '@headout/aer';
 import Conditional from 'Components/common/conditional';
 /* Actions */
 import { openSafetyDetailsModal } from 'Actions/safetyDetails';
@@ -11,20 +12,19 @@ import { strings } from 'Constants/strings';
 import { SAFETY_BANNERS_TYPE } from 'Constants/constants';
 /* Fonts/Colors */
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 /* Assets */
 import { GreenShieldSvg } from 'Assets/svg/feedPage';
 
 const StyledSafeBanner = styled.div`
-	background-color: ${colors.FADED_GREEN};
+	background-color: ${colors.GREY_DS.G8};
 	display: grid;
 	grid-template-columns: ${({ bannerType }) =>
 		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
-			? 'min-content auto auto'
+			? 'min-content auto'
 			: 'auto 1fr auto'};
 	grid-gap: ${({ bannerType }) =>
-		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ||
-		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE
+		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
 			? '0.8rem'
 			: '2.8em'};
 	justify-content: left;
@@ -36,9 +36,7 @@ const StyledSafeBanner = styled.div`
 	border-radius: 1.2em;
 	grid-row-gap: 0.8em;
 	cursor: pointer;
-	margin-bottom: ${({ bannerType }) =>
-		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE ? '0' : '3em'};
-
+	margin-bottom: 3em;
 	.shield-icon {
 		height: 2.4em;
 		width: 2.4em;
@@ -53,18 +51,14 @@ const StyledSafeBanner = styled.div`
 				`
 				: ''}
 	}
-
 	@media (max-width: 768px) {
 		${({ isMobile }) => (isMobile ? ', all' : '')} {
-			grid-template-columns: ${({ bannerType, isMobile }) =>
-				bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE && isMobile
-					? 'auto 1fr auto'
-					: 'auto 1fr'};
+			grid-template-columns: ${({ isMobile }) =>
+				isMobile ? 'auto 1fr auto' : 'auto 1fr'};
 			justify-content: left;
 			grid-gap: 0.8em;
 			margin: 1.6em 0 2.4em;
 			padding: 1.6em;
-
 			.shield-icon {
 				height: 2.4em;
 				margin-left: -0.1rem;
@@ -77,25 +71,9 @@ const StyledSafeBanner = styled.div`
 `;
 
 const Heading = styled.div`
-	font-family: ${({ bannerType }) =>
-		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE
-			? fonts.AVENIR
-			: fonts.HALYARD.DISPLAY};
-	font-weight: ${({ bannerType }) =>
-		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE
-			? fonts.FONT_WEIGHT.NORMAL
-			: fonts.FONT_WEIGHT.MEDIUM};
-	font-size: 1.5em;
-	letter-spacing: 0.06rem;
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 	color: ${colors.GREY['44']};
-	line-height: ${({ bannerType }) =>
-		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE ? '1em' : '1.5em'};
-	${({ bannerType }) =>
-		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE
-			? `
-			grid-row: 1 / 3;
-		`
-			: ''};
+	margin-top: -0.4rem;
 	${({ bannerType }) =>
 		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
 			? `
@@ -104,7 +82,6 @@ const Heading = styled.div`
 			grid-column: 2;
 		`
 			: ''};
-
 	@media (max-width: 768px) {
 		${({ isMobile }) => (isMobile ? ', all' : '')} {
 			grid-row: 1;
@@ -121,10 +98,8 @@ const Description = styled.div`
 			? `
 			grid-row: 2;
     		grid-column: span 2;
-    		max-width: 95%;
 		`
 			: ''};
-
 	@media (max-width: 768px) {
 		${({ isMobile }) => (isMobile ? ', all' : '')} {
 			grid-row: 2;
@@ -135,14 +110,12 @@ const Description = styled.div`
 `;
 
 const DescriptionText = styled.span`
-	font-family: ${fonts.HALYARD.TEXT};
 	margin-right: 0.8rem;
-	font-weight: ${fonts.FONT_WEIGHT.LIGHT} !important;
-	font-size: 1.4rem !important;
-	line-height: 2.2rem !important;
 	color: ${colors.GREY['44']};
-	font-weight: ${({ bold }) =>
-		bold ? fonts.FONT_WEIGHT.SEMI_BOLD : fonts.FONT_WEIGHT.NORMAL};
+
+	&.description-text {
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+	}
 
 	@media (max-width: 768px) {
 		${({ isMobile }) => (isMobile ? ', all' : '')} {
@@ -153,16 +126,9 @@ const DescriptionText = styled.span`
 
 const KnowMore = styled.div`
 	display: inline-block;
-	/* margin-left: 0.4rem; */
 	text-decoration: underline;
-	color: ${colors.GREEN_3};
-	font-family: ${fonts.HALYARD.TEXT};
-	font-style: ${fonts.FONT_WEIGHT.NORMAL};
-	font-weight: 300;
-	font-size: 1.2rem;
-	line-height: ${({ bannerType }) =>
-		bannerType === SAFETY_BANNERS_TYPE.CATEGORY_PAGE ? 1 : 1.57};
-
+	color: ${colors.GREY_DS.G2};
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 	@media (max-width: 768px) {
 		${({ isMobile }) => (isMobile ? ', all' : '')} {
 			justify-content: left;
@@ -176,7 +142,11 @@ const getDescriptionText = description =>
 	Object.entries(description).map(([key, text]) => {
 		const isBoldSection = key === Object.keys(description)[1];
 		return (
-			<DescriptionText key={key} bold={isBoldSection}>
+			<DescriptionText
+				key={key}
+				bold={isBoldSection}
+				className='description-text'
+			>
 				{text}
 			</DescriptionText>
 		);
@@ -204,14 +174,15 @@ const SafeBanner = ({
 					{type === SAFETY_BANNERS_TYPE.CITY_PAGE ? (
 						getDescriptionText(description)
 					) : (
-						<DescriptionText isMobile={isMobile}>
+						<DescriptionText
+							isMobile={isMobile}
+							className='description-text'
+						>
 							{description}
 						</DescriptionText>
 					)}
 					<KnowMore bannerType={type} isMobile={isMobile}>
-						{type === SAFETY_BANNERS_TYPE.CATEGORY_PAGE && isMobile
-							? ''
-							: strings.SAFE_EXPERIENCE.CTA_TEXT}
+						{strings.SAFE_EXPERIENCE.CTA_TEXT}
 					</KnowMore>
 				</Description>
 			</Conditional>

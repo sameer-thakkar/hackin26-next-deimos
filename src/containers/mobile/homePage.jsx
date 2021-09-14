@@ -3,7 +3,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
-import { List, Map } from 'immutable';
+import { List } from 'immutable';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
@@ -16,7 +16,6 @@ import Heading from 'Components/common/heading';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import ProductCardGrid from 'Components/mobile/productCardGrid';
 import TopAttractionSection from 'Components/mobile/topAttractionSection';
-import SafeBanner from 'Components/common/safeBanner';
 import ThingsToDoSection from 'Components/mobile/thingsToDoSection';
 
 /* Utilities */
@@ -27,19 +26,13 @@ import {
 	sendHomePageViewEvent,
 } from 'Utils/homePage';
 import HelmetUtilities from 'Utils/helmetUtils';
-import {
-	getSafetyBannerDescription,
-	getSafetyBannerHeading,
-} from 'Utils/safetyLabelUtils';
 
 /* Constants */
 import {
 	BANNER_IMAGE_URLS_MOBILE,
 	GLOBAL_CITY_CODE,
 	PAGE_TYPE,
-	SAFETY_BANNERS_TYPE,
 	SEARCH_LOCATION,
-	SORT_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -121,14 +114,8 @@ class HomePage extends React.Component {
 			citiesMap,
 			helmetFunctions,
 			headoutPicksProductIds,
-			countryCode,
 		} = this.props;
 		if (!citiesMap) return <PageLoader />;
-		const safetyBannerDescription = getSafetyBannerDescription({
-			countryCode,
-			type: SAFETY_BANNERS_TYPE.CITY_PAGE,
-		});
-		const safetyBannerHeading = getSafetyBannerHeading(countryCode);
 		return (
 			<HomePageWrapper className='feed-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
@@ -157,14 +144,6 @@ class HomePage extends React.Component {
 						showViewAll={true}
 						showChevron={true}
 						isHomePage
-					/>
-				</div>
-				<div className='feed-container'>
-					<SafeBanner
-						isMobile
-						type={SAFETY_BANNERS_TYPE.CITY_PAGE}
-						heading={safetyBannerHeading}
-						description={safetyBannerDescription}
 					/>
 				</div>
 				<div className='feed-container no-top-padding'>

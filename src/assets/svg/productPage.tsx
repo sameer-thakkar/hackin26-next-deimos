@@ -965,15 +965,22 @@ export const ConfettiMobileSvg = props => {
 	);
 };
 
-export const GreenChevronSvg = props => {
+export const ChevronSvg = props => {
 	return (
-		<svg viewBox='0 0 8 16' fill='none' {...props}>
+		<svg
+			xmlns='http://www.w3.org/2000/svg'
+			width='12'
+			height='12'
+			fill='none'
+			viewBox='0 0 12 12'
+			{...props}
+		>
 			<path
-				d='M0.666687 14.6666L7.33335 7.99992L0.666687 1.33325'
-				stroke='#088943'
+				stroke='#444'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-			/>
+				d='M3.5 11l5-5-5-5'
+			></path>
 		</svg>
 	);
 };

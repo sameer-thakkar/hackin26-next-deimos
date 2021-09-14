@@ -1751,6 +1751,7 @@ export const NL = {
 	},
 	CITY_SEARCH_PAGE: {
 		HEADING: ' Waar wil je heen?',
+		HEADING_MOBILE: 'Zoek ervaringen',
 		SEARCH_INPUT_PLACEHOLDER: 'Vind hier je volgende avontuur',
 		CLOSE_CITIES: 'Nabije bestemmingen',
 		ALL_LOCATION: 'Alle bestemmingen',

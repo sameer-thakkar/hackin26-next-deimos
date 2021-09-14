@@ -1753,6 +1753,7 @@ export const PT = {
 	},
 	CITY_SEARCH_PAGE: {
 		HEADING: 'Para onde está indo?',
+		HEADING_MOBILE: 'Buscar experiências',
 		SEARCH_INPUT_PLACEHOLDER: 'Encontre sua próxima aventura aqui',
 		CLOSE_CITIES: 'Os melhores destinos perto de você',
 		ALL_LOCATION: 'Explore todas as cidades pelo mundo',

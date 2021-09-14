@@ -1649,6 +1649,7 @@ export const FR = {
 	},
 	CITY_SEARCH_PAGE: {
 		HEADING: 'Où allez-vous maintenant ?',
+		HEADING_MOBILE: 'Rechercher une expérience',
 		SEARCH_INPUT_PLACEHOLDER: 'Trouvez votre prochaine aventure ici',
 		CLOSE_CITIES: 'Meilleures destinations près de chez vous',
 		ALL_LOCATION: 'Découvrez toutes nos villes à travers le monde',

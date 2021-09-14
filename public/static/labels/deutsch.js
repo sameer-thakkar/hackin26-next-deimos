@@ -1719,6 +1719,7 @@ export const DE = {
 	},
 	CITY_SEARCH_PAGE: {
 		HEADING: 'Wohin geht es als nächstes?',
+		HEADING_MOBILE: 'Nach Erlebnissen suchen',
 		SEARCH_INPUT_PLACEHOLDER: 'Finden Sie Ihr nächstes Abenteuer',
 		CLOSE_CITIES: 'Top-Reiseziele in Ihrer Nähe',
 		ALL_LOCATION: 'Entdecken Sie Städte auf der ganzen Welt',

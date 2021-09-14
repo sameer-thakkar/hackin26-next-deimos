@@ -75,6 +75,7 @@ const colors = {
 	FADED_PALE: '#FFF8EF',
 	PEACHY_ORANGE: '#A4563B',
 	SOFT_WHITE: '#FFF9FA',
+	OKAY_GREEN: '#095730',
 };
 
 export default colors;

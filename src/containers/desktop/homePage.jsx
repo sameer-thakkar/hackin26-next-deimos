@@ -17,16 +17,13 @@ import UniversalSearchStrip from 'Components/common/universalSearchStrip';
 import BannerCarousel from 'Components/desktop/bannerCarousel';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
-import SafeBanner from 'Components/common/safeBanner';
 import ThingsToDoSection from 'Components/desktop/thingsToDoSection';
 
 /* Constants */
 import {
 	BANNERS_PLATFORM,
 	GLOBAL_CITY_CODE,
-	SAFETY_BANNERS_TYPE,
 	SEARCH_LOCATION,
-	SORT_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -39,15 +36,11 @@ import {
 } from 'Utils/homePage';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getExitIntentConfiguration } from 'Utils/analytics';
-import {
-	getSafetyBannerDescription,
-	getSafetyBannerHeading,
-} from 'Utils/safetyLabelUtils';
 
 /* Styled Components */
 const SpaceBlock = styled.div`
 	width: 100vw;
-	height: 9.6em;
+	height: ${props => props.space}rem;
 `;
 
 class HomePage extends React.Component {
@@ -88,18 +81,12 @@ class HomePage extends React.Component {
 			setFetchNearbyCities,
 			handleSearchBarDropdown,
 			searchBarDropdownStatus,
-			countryCode,
 		} = this.props;
 		const { query } = location;
 		if (inTransition) {
 			return null;
 		}
 		const { lang } = query;
-		const safetyBannerDescription = getSafetyBannerDescription({
-			countryCode,
-			type: SAFETY_BANNERS_TYPE.CITY_PAGE,
-		});
-		const safetyBannerHeading = getSafetyBannerHeading(countryCode);
 		return (
 			<div className='feed-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
@@ -117,13 +104,7 @@ class HomePage extends React.Component {
 					searchBarDropdownStatus={searchBarDropdownStatus}
 					handleSearchBarDropdown={handleSearchBarDropdown}
 				/>
-				<div className='core-column-container'>
-					<SafeBanner
-						type={SAFETY_BANNERS_TYPE.CITY_PAGE}
-						heading={safetyBannerHeading}
-						description={safetyBannerDescription}
-					/>
-				</div>
+				<SpaceBlock space={5.6} />
 				<div className='core-column-container'>
 					<FeedSectionHeader title={strings.HOME_PAGE.CITIES_HEADING}>
 						<ViewAllLink
@@ -163,7 +144,7 @@ class HomePage extends React.Component {
 					cityCode={GLOBAL_CITY_CODE}
 					lang={lang}
 				/>
-				<SpaceBlock />
+				<SpaceBlock space={9.6} />
 				<DownloadSection />
 				<WishlistModal />
 			</div>

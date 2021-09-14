@@ -60,12 +60,15 @@ const StyledSafeFlag = styled.div`
 `;
 
 const Label = styled.div`
-	${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_HEAVY)};
-	font-size: ${({ isProductPage, isMobile }) =>
-		isMobile ? '1.2em' : isProductPage ? '1.4em' : '1.2em'};
-	color: ${colors.GREY['44']};
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+	font-weight: 400 !important;
+	color: ${colors.OKAY_GREEN};
 	margin-left: 0.7rem;
 	transform: translateY(-0.05rem);
+
+	@media (max-width: 768px) {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
+	}
 `;
 
 const SafeFlag = ({

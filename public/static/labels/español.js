@@ -1804,6 +1804,7 @@ export const ES = {
 	},
 	CITY_SEARCH_PAGE: {
 		HEADING: '¿Cuál es tu próximo destino?',
+		HEADING_MOBILE: 'Buscar experiencias',
 		SEARCH_INPUT_PLACEHOLDER: 'Encuentra tu próxima aventura aquí',
 		CLOSE_CITIES: 'Los mejores destinos cerca de ti',
 		ALL_LOCATION: 'Descubre todas las ciudades en el mundo',
