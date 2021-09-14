@@ -31,6 +31,7 @@ import {
 } from 'Utils/bookingValidationUtils';
 import {
 	getBreakupObject,
+	getHeadoutDiscountPercentage,
 	getPricePayable,
 	getRetailPriceInUSD,
 } from 'Utils/breakupUtils';
@@ -73,6 +74,7 @@ import { HelpBlackSvg } from 'Assets/svg/desktop/checkoutPage';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
+import { hasComboVariants } from 'Utils/productUtils';
 
 const Separator = styled.hr`
 	border-color: ${colors.GREY.E2};
@@ -129,8 +131,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			fetchUserDetails,
 			onFetchSeatmapBreakup,
 			onFetchBreakup,
+			product,
 		} = this.props;
 		const { id } = booking;
+
 		this.setState({ isExitIntentPopupOpen: false });
 		const isSeatmap = this.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 		isSeatmap
@@ -141,6 +145,11 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			fetchUserDetails({ cookies });
 		}
 		exitIntentDetector(false, getOnMouseExitBehaviourConfig(this));
+
+		sendVariableToDataLayer({
+			name: CUSTOM_DIMENSIONS_KEYS.HAS_COMBO_VARIANTS,
+			value: hasComboVariants(product),
+		});
 	}
 
 	componentDidUpdate(prevProps) {
@@ -167,6 +176,15 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				sendVariableToDataLayer({
 					name: CUSTOM_DIMENSIONS_KEYS.CART_VALUE,
 					value: getRetailPriceInUSD(breakup),
+				});
+
+				const headoutDiscountPercentage = getHeadoutDiscountPercentage(
+					booking,
+				);
+
+				sendVariableToDataLayer({
+					name: 'headoutDiscountPercentage',
+					value: headoutDiscountPercentage,
 				});
 			}
 			if (!checkoutStarted) {

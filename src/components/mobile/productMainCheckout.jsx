@@ -5,6 +5,7 @@ import withCookies from 'HOC/withCookies';
 import BookingSummaryCard from './bookingSummaryCard';
 import {
 	getBreakupObject,
+	getHeadoutDiscountPercentage,
 	getPricePayable,
 	getRetailPriceInUSD,
 } from 'Utils/breakupUtils';
@@ -40,6 +41,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import Conditional from 'Components/common/conditional';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
+import { hasComboVariants } from 'Utils/productUtils';
 
 class ProductMainCheckout extends ProductMainCheckoutBase {
 	static propTypes = {
@@ -93,6 +95,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			user,
 			onFetchBreakup,
 			fetchUserDetails,
+			product,
 		} = this.props;
 		const { id } = booking;
 
@@ -107,6 +110,11 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		if (isBroadwayShow(id) && paxSelections[0].number % 2 === 1) {
 			bookingFlowReplace({ id });
 		}
+
+		sendVariableToDataLayer({
+			name: CUSTOM_DIMENSIONS_KEYS.HAS_COMBO_VARIANTS,
+			value: hasComboVariants(product),
+		});
 	}
 
 	componentDidUpdate(prevProps, prevState) {
@@ -151,6 +159,15 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				sendVariableToDataLayer({
 					name: CUSTOM_DIMENSIONS_KEYS.CART_VALUE,
 					value: getRetailPriceInUSD(breakup),
+				});
+
+				const headoutDiscountPercentage = getHeadoutDiscountPercentage(
+					booking,
+				);
+
+				sendVariableToDataLayer({
+					name: 'headoutDiscountPercentage',
+					value: headoutDiscountPercentage,
 				});
 			}
 			if (!checkoutStarted) {

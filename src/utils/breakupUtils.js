@@ -233,3 +233,17 @@ export const getTotalPriceOfSeats = (seats, currency) => {
 	}
 	return '';
 };
+
+export const getHeadoutDiscountPercentage = booking => {
+	if (!booking) return 0;
+
+	const breakup = getBreakupObject(booking);
+	const pricePayable = getPricePayable(breakup);
+	const inventoryDiscount = getInventoryDiscount(breakup);
+
+	return inventoryDiscount
+		? parseInt(
+				(inventoryDiscount / (pricePayable + inventoryDiscount)) * 100,
+		  )
+		: 0;
+};
