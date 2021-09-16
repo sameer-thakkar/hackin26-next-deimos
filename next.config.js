@@ -160,6 +160,15 @@ module.exports = withBundleAnalyzer(
 										},
 									],
 								},
+								{
+									source: '/((?!api)(?!html)(?!static).*)',
+									headers: [
+										{
+											key: 'Vary',
+											value: 'User-Agent',
+										},
+									],
+								},
 							];
 						},
 						trailingSlash: true,

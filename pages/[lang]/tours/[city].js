@@ -13,9 +13,11 @@ import {
 	getCurrentUrl,
 	getLocationObjectFromRouter,
 	getStringifiedQueryFromObject,
+	getWebPathString,
 } from 'Utils/urlUtils';
 import { isNoIndex } from 'Utils/collectionsUtils';
 import { getLocalizedMetaTags } from 'Utils/localizationUtils';
+import { getHrefLangTags } from 'Utils/metaTagUtils';
 import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
 
 /* Redux Store */
@@ -39,6 +41,7 @@ import {
 
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
+
 const CategoryPageDesktop = dynamic(
 	() => import('Containers/desktop/categoryPage'),
 	{
@@ -119,6 +122,7 @@ CategoryPage.getInitialProps = async ({
 				'ALL_EXPERIENCES_PAGE.DESCRIPTION',
 			)(cityDisplayName),
 			canonicalUrl: getLocalizedSelfCanonicalUrl(lang, asPath),
+			metaTags: getHrefLangTags(`/tours/${getWebPathString(city)}/`),
 			isNoIndex: isNoIndex({ isCityDiscoverable }),
 			currentUrl,
 		},

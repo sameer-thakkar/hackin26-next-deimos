@@ -62,15 +62,14 @@ const getMetaTags = ({ params }) => {
 		return {
 			rel: 'alternate',
 			hreflang: getSEOLanguageLabel(lang),
-			href: `${getBaseUrl()}${
-				lang.toLowerCase() !== 'en' ? `/${lang}` : ``
-			}/attractions/${getWebPathString(params.city)}`,
+			href: `${getBaseUrl()}${lang.toLowerCase() !== 'en' ? `/${lang}` : ``
+				}/attractions/${getWebPathString(params.city)}/`,
 		};
 	});
 	tags.push({
 		rel: 'alternate',
 		hreflang: 'x-default',
-		href: `${getBaseUrl()}/attractions/${getWebPathString(params.city)}`,
+		href: `${getBaseUrl()}/attractions/${getWebPathString(params.city)}/`,
 	});
 	return tags;
 };

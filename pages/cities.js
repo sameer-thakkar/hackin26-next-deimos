@@ -13,6 +13,7 @@ import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import { getLocalizedMetaTags } from 'Utils/localizationUtils';
 import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
+import { getHrefLangTags } from 'Utils/metaTagUtils';
 
 /* Context */
 import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
@@ -78,10 +79,8 @@ CitiesPage.getInitialProps = async ({
 				lang,
 				'GLOBAL_CITIES_PAGE.DESCRIPTION',
 			)(numberOfLiveCities - 7),
-			canonicalUrl: getLocalizedSelfCanonicalUrl(
-				lang,
-				asPath,
-			),
+			canonicalUrl: getLocalizedSelfCanonicalUrl(lang, asPath),
+			metaTags: getHrefLangTags(`/cities/`),
 			currentUrl,
 		},
 	};
