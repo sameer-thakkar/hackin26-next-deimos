@@ -19,8 +19,12 @@ import { getAppliedPromoCode } from './promoUtils';
 import {
 	getExtraCharges,
 	getPaxDetails,
+	getPrimaryCategoryId,
+	getPrimaryCategoryName,
 	getPrimaryCollectionId,
 	getPrimaryCollectionName,
+	getPrimarySubCategoryId,
+	getPrimarySubCategoryName,
 	getProductPropertiesForConversionEvent,
 } from './productUtils';
 import { getFirstLastName } from './stringUtils';
@@ -194,12 +198,7 @@ export const sendUserVariablesToDataLayer = ({ name, userId }) => {
 	});
 };
 
-export const trackOrderCompletion = ({
-	booking,
-	pricing,
-	isSelfCreditProduct,
-	isGiftCreditProduct,
-}) => {
+export const trackOrderCompletion = ({ booking, pricing, product }) => {
 	const { bookingResponse: response } = booking;
 	const { id } = booking;
 	const breakup = getBreakupObject(booking);
@@ -210,10 +209,14 @@ export const trackOrderCompletion = ({
 	const itineraryId = response.id;
 	const priceProfile = getPriceProfile(pricing, booking);
 	const { type: profileType } = priceProfile;
+	const primaryCollectionId = getPrimaryCollectionId(product);
+	const primaryCollectionName = getPrimaryCollectionName(product);
+	const primaryCategoryId = getPrimaryCategoryId(product);
+	const primaryCategoryName = getPrimaryCategoryName(product);
+	const primarySubCategoryId = getPrimarySubCategoryId(product);
+	const primarySubCategoryName = getPrimarySubCategoryName(product);
 	let flowType = getAnalyticsFlowType(pricing);
-	if (isSelfCreditProduct || isGiftCreditProduct) {
-		flowType = ANALYTICS_FLOW_TYPE.GIFT_CREDITS;
-	}
+
 	trackEvent({
 		eventName: 'Order Completed',
 		'Tour Group ID': id,
@@ -222,6 +225,12 @@ export const trackOrderCompletion = ({
 		'Order Value': orderValue,
 		'Itinerary Id': itineraryId,
 		'Coupon Code': response.coupon ? response.coupon.code : null,
+		'Primary Collection Id': primaryCollectionId,
+		'Primary Collection Name': primaryCollectionName,
+		'Primary Category Id': primaryCategoryId,
+		'Primary Category Name': primaryCategoryName,
+		'Primary Subcategory Id': primarySubCategoryId,
+		'Primary Subcategory Name': primarySubCategoryName,
 	});
 };
 

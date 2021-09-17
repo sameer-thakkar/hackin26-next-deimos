@@ -667,8 +667,6 @@ class ConfirmationPage extends React.Component {
 			pricing,
 			orderStatusConfirmation,
 			location,
-			isSelfCreditProduct,
-			isGiftCreditProduct,
 		} = this.props;
 		const { fetchedOrderStatus } = this.state;
 		const {
@@ -709,8 +707,7 @@ class ConfirmationPage extends React.Component {
 					trackOrderCompletion({
 						booking,
 						pricing,
-						isSelfCreditProduct,
-						isGiftCreditProduct,
+						product,
 					});
 					trackLiveChatSales(booking, true);
 				},

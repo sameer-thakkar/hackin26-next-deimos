@@ -597,17 +597,23 @@ export const getProductListingPriceValue = product => {
 	return listingPrice.get('finalPrice');
 };
 
-export const getPrimaryCollectionId = product => {
-	return product.get('primaryCollection')
-		? product.getIn(['primaryCollection', 'id'])
-		: null;
-};
+export const getPrimaryCollectionId = product =>
+	product?.get('primaryCollection')?.get('id') || null;
 
-export const getPrimaryCollectionName = product => {
-	return product.get('primaryCollection')
-		? product.getIn(['primaryCollection', 'displayName'])
-		: null;
-};
+export const getPrimaryCollectionName = product =>
+	product?.get('primaryCollection')?.get('displayName') || null;
+
+export const getPrimaryCategoryId = product =>
+	product?.get('primaryCategory')?.get('id') || null;
+
+export const getPrimaryCategoryName = product =>
+	product?.get('primaryCategory')?.get('name') || null;
+
+export const getPrimarySubCategoryId = product =>
+	product?.get('primarySubCategory')?.get('id') || null;
+
+export const getPrimarySubCategoryName = product =>
+	product?.get('primarySubCategory')?.get('name') || null;
 
 export const getReviewsSchema = ({ topReviews, name }) => {
 	if (!topReviews) return null;

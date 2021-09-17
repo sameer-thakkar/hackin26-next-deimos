@@ -1,13 +1,14 @@
 import { List, Record } from 'immutable';
-import { Category } from './category';
-import PrimaryCollection from './primaryCollection';
-import Country from './country';
-import Currency from './currency';
-import { Descriptor } from './descriptor';
-import Image from './image';
-import ListingPrice from './listingPrice';
-import Location from './location';
-import { Review, ReviewsDetails } from './review';
+import PrimaryCollection from 'Models/primaryCollection';
+import { Collection } from 'Models/collection';
+import Country from 'Models/country';
+import Currency from 'Models/currency';
+import { Descriptor } from 'Models/descriptor';
+import Image from 'Models/image';
+import ListingPrice from 'Models/listingPrice';
+import Location from 'Models/location';
+import { Review, ReviewsDetails } from 'Models/review';
+import { Category } from 'Models/category';
 
 export class ProductCity extends Record({
 	code: null,
@@ -28,9 +29,8 @@ class Product extends Record({
 	cancellation: '',
 	cancellationPolicy: null,
 	canonicalUrl: null,
-	collectionsFromRoot: List<string>([]),
 	city: null,
-	primaryCollection: null,
+	collectionsFromRoot: List<string>([]),
 	confirmedTicketInfo: null,
 	currency: null,
 	descriptors: List<Descriptor>([]),
@@ -62,6 +62,9 @@ class Product extends Record({
 	name: '',
 	neighbourhood: '',
 	noIndex: null,
+	primaryCategory: null,
+	primaryCollection: null,
+	primarySubCategory: null,
 	promotionLabel: null,
 	reviewCount: null,
 	reviewsDetails: null,
@@ -73,12 +76,12 @@ class Product extends Record({
 	topReviews: null,
 	tourType: null,
 	url: null,
+	urlSlugs: null,
+	validity: null,
 	variants: null,
 	vendorSanitaryImages: null,
 	vendorSanitaryInfo: null,
 	venueId: null,
-	urlSlugs: null,
-	validity: null,
 }) {
 	public id: number;
 	public venueId?: number;
@@ -120,7 +123,9 @@ class Product extends Record({
 	public tourType?: string;
 	public descriptors: List<Descriptor>;
 	public primaryCollection: PrimaryCollection;
-	public collectionsFromRoot: List<Category>;
+	public collectionsFromRoot: List<Collection>;
+	public primaryCategory: Category;
+	public primarySubCategory: Category;
 	public reviewsDetails: ReviewsDetails;
 	public listingPrice?: ListingPrice;
 	public currency: Currency;
