@@ -266,6 +266,7 @@ const PRODUCT_VIDEOS = {
 	11984: 'QIPFGyn6AoM',
 	13476: 'QIPFGyn6AoM',
 	11982: 'QIPFGyn6AoM',
+	12045: '-L44U8WRPz0',
 };
 
 export default PRODUCT_VIDEOS;
