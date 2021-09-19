@@ -208,11 +208,11 @@ const productDurationSection = ({ picksInfoIds, picksTourInfo }) =>
 const productInclusionsSection = ({ picksInfoIds, picksTourInfo }) =>
 	picksInfoIds.map((id, index) => {
 		const inclusionInfo = picksTourInfo[id]?.inclusions
-			.replace(/<li>/g, '')
-			.replace(/<[/]li>/g, '--')
-			.replace(/<ul>/g, '')
-			.replace(/<[/]ul>/g, '')
-			.split('--');
+			?.replace(/<li>/g, '')
+			?.replace(/<[/]li>/g, '--')
+			?.replace(/<ul>/g, '')
+			?.replace(/<[/]ul>/g, '')
+			?.split('--');
 		if (inclusionInfo) inclusionInfo.splice(-1, 1);
 		const elementClassName = classNames({
 			'no-margin-right': index === picksInfoIds.length - 1,
@@ -226,7 +226,7 @@ const productInclusionsSection = ({ picksInfoIds, picksTourInfo }) =>
 					isInclusions
 					expandedClassName={`inclusion_${id}`}
 				>
-					{inclusionInfo.map(info => (
+					{inclusionInfo?.map(info => (
 						<InclusionElement key={id}>
 							<DangerousHTML
 								html={info}
