@@ -39,6 +39,11 @@ NEXT_PUBLIC_NODE_ENV = 'development'
 $ yarn dev
 ```
 
+
+> _⚠️ Do `yarn build` before running `yarn dev` for the first time, as required css files are generated on build._
+
+
+
 ## Local build testing
 
 ```
