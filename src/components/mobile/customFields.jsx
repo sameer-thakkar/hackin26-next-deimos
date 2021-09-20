@@ -539,6 +539,7 @@ class CustomFields extends React.Component {
 						}
 					>
 						<Input
+							className={showErrorMessage ? 'input-error' : ''}
 							size='full'
 							tailwind={showErrorMessage ? 'border-rhapsody' : ''}
 							handleBlur={blurHandler}
@@ -578,6 +579,7 @@ class CustomFields extends React.Component {
 						error={showErrorMessage}
 					>
 						<PhoneInput
+							className={showErrorMessage ? 'input-error' : ''}
 							key={index}
 							size='full'
 							isError={showErrorMessage}
@@ -627,6 +629,7 @@ class CustomFields extends React.Component {
 						error={showErrorMessage}
 					>
 						<Dropdown
+							className={showErrorMessage ? 'input-error' : ''}
 							key={index}
 							size='full'
 							handleChange={dropDownChangeHandler}
@@ -776,6 +779,9 @@ class CustomFields extends React.Component {
 						}
 					>
 						<Input
+							className={
+								this.emailErrorMessage ? 'input-error' : ''
+							}
 							key={index}
 							size='full'
 							defaultValue={value}
@@ -797,6 +803,9 @@ class CustomFields extends React.Component {
 						error={this.verifyEmailError}
 					>
 						<Input
+							className={
+								this.verifyEmailError ? 'input-error' : ''
+							}
 							key={index}
 							size='full'
 							defaultValue={value}

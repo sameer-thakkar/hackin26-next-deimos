@@ -156,6 +156,11 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 							<Container tailwind='w-full' direction='col'>
 								<ContainerItem>
 									<Input
+										className={
+											this.cardHolderError
+												? 'input-error'
+												: ''
+										}
 										size='full'
 										id='credit-card-name'
 										handleChange={
@@ -185,6 +190,7 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 							noSubtitle
 						>
 							<Input
+								className={this.cardError ? 'input-error' : ''}
 								placeholder={CARD_NUMBER_PLACEHOLDER}
 								size='full'
 								id='credit-card-number'
@@ -224,6 +230,11 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 									noSubtitle
 								>
 									<Input
+										className={
+											this.cardExpiryError
+												? 'input-error'
+												: ''
+										}
 										placeholder='MM/YY'
 										type='tel'
 										size='full'
@@ -254,6 +265,11 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 									noSubtitle
 								>
 									<Input
+										className={
+											this.cardCVVError
+												? 'input-error'
+												: ''
+										}
 										placeholder=''
 										size='full'
 										type='tel'

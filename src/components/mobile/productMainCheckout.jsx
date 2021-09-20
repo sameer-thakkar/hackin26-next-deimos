@@ -288,9 +288,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			this.makeBooking(onStageChange);
 		} else {
 			// scroll to first error input field
-			const firstError = document.querySelectorAll(
-				'.input-error, .input-empty',
-			);
+			const firstError = document.querySelectorAll('.input-error');
+
 			if (firstError.length) {
 				firstError[0].focus();
 				firstError[0].scrollIntoView({
@@ -298,9 +297,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					block: 'center',
 					inline: 'nearest',
 				});
-			} else {
-				notify.show(bookingDataValidity.error, 'error', 3000);
 			}
+			notify.show(bookingDataValidity.error, 'error', 3000);
 		}
 	};
 

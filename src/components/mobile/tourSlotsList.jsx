@@ -1,10 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import smoothScroll from 'smoothscroll';
 import TourSlotsComponent from './tourSlotsComponent';
 import TourSlotsListBase from '../common/tourSlotsList';
-
-const PAGE_TRANSITION = 400;
 
 export default class TourSlotsList extends TourSlotsListBase {
 	static propTypes = {
@@ -31,11 +28,8 @@ export default class TourSlotsList extends TourSlotsListBase {
 		this.ismounted = true;
 		this.slotRefs = [];
 		super.componentDidMount();
-		if (this.props.seatSelection) {
-			this.attachListeners();
-			setTimeout(this.onScrollChanged, PAGE_TRANSITION);
-		}
-		this.scrollToSlot(800, 0);
+
+		this.scrollToSlot(0);
 	}
 
 	componentDidUpdate(prevProps) {
@@ -44,57 +38,36 @@ export default class TourSlotsList extends TourSlotsListBase {
 				props => props.isHighlighted,
 			);
 			const index = this.sortedTourSlotsProps.indexOf(highlightedSlot);
-			this.scrollToSlot(500, index);
+			this.scrollToSlot(index);
 		}
 	}
 
 	componentWillUnmount() {
 		this.ismounted = false;
-		this.removeListeners();
 	}
 
-	attachListeners = () => {
-		document.addEventListener('scroll', this.onScrollChanged);
-	};
-
-	removeListeners = () => {
-		document.removeEventListener('scroll', this.onScrollChanged);
-	};
-
-	scrollDuration = 800;
-
-	onScrollChanged = () => {
-		const { onTourHover, filteredTime } = this.props;
-		const isTopVisible = slotRef => this.getScrollDiffFor(slotRef) >= 0;
-		let topSlot = null;
-		const wrappers = this.slotRefs;
-		for (let i = 0; i < wrappers.length; i++) {
-			const wrapper = wrappers[i];
-			if (isTopVisible(wrapper)) {
-				topSlot = i;
-				break;
-			}
-		}
-		if (topSlot != null) {
-			onTourHover(
-				this.sortedTourSlotsProps.get(topSlot).tour.get('id'),
-				filteredTime,
-			);
-		} else {
-			onTourHover(null, filteredTime);
-		}
-	};
-
-	scrollToSlot = (scrollDuration, scrollToSlot) => {
-		this.removeListeners();
-
+	scrollToSlot = scrollToSlot => {
 		const slotRef = this.slotRefs[scrollToSlot];
 		const scrollDiff = this.getScrollDiffFor(slotRef);
-		smoothScroll(scrollDiff + pageYOffset, scrollDuration, () => {
-			if (this.ismounted) {
-				this.attachListeners();
-			}
-		});
+
+		const slotBoundingRect = slotRef?.wrapper.getBoundingClientRect();
+
+		/*
+		 * ℹ Element.scrollIntoView() does not have full support on iOS, using window.scrollTo/By
+		 * see - https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView
+		 */
+
+		// ℹ When slot is behind the seatmap
+		if (scrollDiff <= 0) {
+			window.scrollTo({
+				top: scrollDiff + scrollY,
+				behavior: 'smooth',
+			});
+		}
+		// ℹ When slot is out of bottom viewport
+		if (slotBoundingRect?.bottom > window.innerHeight) {
+			window.scrollBy(0, slotBoundingRect.bottom - window.innerHeight);
+		}
 	};
 
 	/**
@@ -108,9 +81,10 @@ export default class TourSlotsList extends TourSlotsListBase {
 				'seat-time-selector-wrapper',
 			)[0];
 			const headerNode = document.getElementsByClassName(
-				'mobile-header',
+				'custom-header-container booking-flow-header',
 			)[0];
 			const boundingRect = slotRef.wrapper.getBoundingClientRect();
+
 			return (
 				boundingRect.top -
 				(seatingSection && headerNode
@@ -163,7 +137,7 @@ export default class TourSlotsList extends TourSlotsListBase {
 					{...tourSlotsProps}
 					onTourHighlight={time => {
 						onTourHover(tour.get('id'), time);
-						this.scrollToSlot(this.scrollDuration, index);
+						this.scrollToSlot(index);
 					}}
 				/>
 			);
