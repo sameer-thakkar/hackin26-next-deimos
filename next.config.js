@@ -209,4 +209,7 @@ const SentryWebpackPluginOptions = {
 	// https://github.com/getsentry/sentry-webpack-plugin#options.
 };
 
-module.exports = withSentryConfig(moduleExports, SentryWebpackPluginOptions);
+module.exports =
+	process.env.NEXT_PUBLIC_NODE_ENV === 'development'
+		? moduleExports
+		: withSentryConfig(moduleExports, SentryWebpackPluginOptions);
