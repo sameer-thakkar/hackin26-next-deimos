@@ -1,6 +1,7 @@
 /* Node Modules */
 import React, { Component, createContext } from 'react';
 import algoliasearch from 'algoliasearch/lite';
+
 /* Utils */
 import { getAlgoliaConfig } from 'Utils/keyUtils';
 

@@ -4,7 +4,6 @@ import { fromJS, List, Map } from 'immutable';
 import Router from 'next/router';
 import styled from 'styled-components';
 import { formatPrice } from 'Utils/gen';
-import SurveyModal from './surveyModal';
 import {
 	getAddressAsString,
 	getPrimaryImageUrl,
@@ -444,7 +443,7 @@ export class ProductMainCheckout extends React.Component {
 
 	renderTotalPayableSection = () => {
 		const { priceAsString, billableCurrency, currency } =
-			this.getBreakupInfo() ?? {};
+		this.getBreakupInfo() ?? {};
 		const isDesktop = PlatformUtils.isDesktop();
 		if (!billableCurrency || isDesktop) return null;
 
@@ -463,21 +462,21 @@ export class ProductMainCheckout extends React.Component {
 						text={
 							billableCurrency
 								? strings.formatString(
-										strings.CP_BILLABLE.CURRENCY,
-										billableCurrency.get('code'),
-								  )
+								strings.CP_BILLABLE.CURRENCY,
+								billableCurrency.get('code'),
+								)
 								: null
 						}
 						tooltipHTML={
 							<LP className='block'>
 								{billableCurrency
 									? strings.formatString(
-											strings.CP_BILLABLE.DESCRIPTION,
-											<b>{currency.get('code')}</b>,
-											<b>
-												{billableCurrency.get('code')}
-											</b>,
-									  )
+										strings.CP_BILLABLE.DESCRIPTION,
+										<b>{currency.get('code')}</b>,
+										<b>
+											{billableCurrency.get('code')}
+										</b>,
+									)
 									: null}
 							</LP>
 						}

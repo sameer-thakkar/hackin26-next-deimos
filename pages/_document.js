@@ -1,4 +1,5 @@
 import React from 'react';
+import * as Sentry from '@sentry/nextjs';
 import Document, { Head, Html, Main, NextScript } from 'next/document';
 import { ServerStyleSheet } from 'styled-components';
 import { APP_DEEP_LINKS, DEVICE_TYPE } from 'Constants/constants';
@@ -11,7 +12,6 @@ import {
 	getGTMKey,
 	getGTMPreview,
 } from 'Utils/keyUtils';
-import { prodLog } from 'Utils/logUtils';
 import { initializeNoScriptGTM } from 'Server/initializeTrackingScripts';
 import { isWhitelabel } from 'Utils/hostUtils';
 import { getConfigs, getHost } from 'Utils/stateUtils';
@@ -32,11 +32,11 @@ import {
 } from 'Utils/criticalCssUtils';
 
 process.on('unhandledRejection', err => {
-	prodLog('Node JS unhandledRejection', err);
+	Sentry.captureException(err);
 });
 
 process.on('uncaughtException', err => {
-	prodLog('Node JS uncaughtException', err);
+	Sentry.captureException(err);
 });
 
 class MyDocument extends Document {

@@ -1,6 +1,9 @@
+/* Node Modules */
 import 'isomorphic-fetch';
 import resolveResponse from './resolveResponse';
-// import PaperTrail from 'Server/paperTrail';
+
+/*Utils */
+import { isProductionEnvironment } from 'Utils/envUtils';
 
 const FETCH_PARAMS = {
 	credentials: 'include',
@@ -8,18 +11,20 @@ const FETCH_PARAMS = {
 
 const fetchWrapper = (source, options = {}) => {
 	return fetch(source, Object.assign({}, FETCH_PARAMS, options))
-		.then(response => {
-			// If code running on node, and api status code >400, then log error
+		.then(async response => {
 			if (
 				response.status >= 400 &&
 				typeof process !== 'undefined' &&
-				!process.browser
+				!process.browser &&
+				isProductionEnvironment()
 			) {
-				// const stringifiedOptions = JSON.stringify(options);
-				//const errorLog = `[API REQUEST FAILED] [${response.status}] - ${source} - ${stringifiedOptions}`;
-				//PaperTrail.logAPIRequest(errorLog);
+				const Papertrail = await import('Server/papertrail');
+				Papertrail.default.logError(
+					`[API REQUEST FAILED] [${
+						response.status
+					}] - ${source} - ${JSON.stringify(options)}`,
+				);
 			}
-
 			return resolveResponse(response);
 		})
 		.catch(err => Promise.reject(err));

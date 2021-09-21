@@ -126,7 +126,6 @@ CityPage.getInitialProps = async ({
 		return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
 	}
 	/* PreRender Server Functions */
-
 	if (localizedStrings) {
 		strings.setContent({
 			default: localizedStrings,

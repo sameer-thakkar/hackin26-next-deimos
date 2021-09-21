@@ -6,10 +6,7 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 const withCSS = require('@zeit/next-css');
 const cssLoaderConfig = require('@zeit/next-css/css-loader-config');
 const withTM = require('next-transpile-modules')(['@headout/aer']); // pass the modules you would like to see transpiled
-// const less = require('less');
-// const path = require('path');
-// const CopyWebpackPlugin = require('copy-webpack-plugin');
-// const { StatsWriterPlugin } = require('webpack-stats-plugin');
+const { withSentryConfig } = require('@sentry/nextjs');
 
 const {
 	apiRewrites,
@@ -124,7 +121,7 @@ const workboxOpts = {
 	],
 };
 
-module.exports = withBundleAnalyzer(
+const moduleExports = withBundleAnalyzer(
 	withOffline(
 		withTM(
 			withCSS(
@@ -184,66 +181,12 @@ module.exports = withBundleAnalyzer(
 							if (!options.isServer) {
 								config.node = {
 									fs: 'empty',
+									net: 'empty',
+									tls: 'empty',
+									winston: 'empty',
+									colors: 'empty',
 								};
 							}
-
-							// config.plugins.push(
-							// 	new CopyWebpackPlugin({
-							// 		patterns: [
-							// 			{
-							// 				from: path.join(
-							// 					__dirname,
-							// 					'/src/less/desktop/DesktopStyle.less',
-							// 				),
-							// 				to: path.join(
-							// 					__dirname +
-							// 						'/src/css/generated/desktopStyles.css',
-							// 				),
-							// 				async transform(content) {
-							// 					const result = await less.render(
-							// 						content.toString('utf8'),
-							// 						{
-							// 							filename:
-							// 								'./src/less/desktop/DesktopStyle.less',
-							// 							compress: true,
-							// 						},
-							// 					);
-							// 					return result.css;
-							// 				},
-							// 			},
-							// 			{
-							// 				from: path.join(
-							// 					__dirname,
-							// 					'/src/less/mobile/MobileStyle.less',
-							// 				),
-							// 				to: path.join(
-							// 					__dirname +
-							// 						'/src/css/generated/mobileStyles.css',
-							// 				),
-							// 				async transform(content) {
-							// 					const result = await less.render(
-							// 						content.toString('utf8'),
-							// 						{
-							// 							filename:
-							// 								'./src/less/mobile/MobileStyle.less',
-							// 							compress: true,
-							// 						},
-							// 					);
-							// 					return result.css;
-							// 				},
-							// 			},
-							// 		],
-							// 	}),
-							// new StatsWriterPlugin({
-							// 	filename: 'stats.json',
-							// 	stats: {
-							// 		assets: true,
-							// 		entrypoints: true,
-							// 		chunks: true,
-							// 		modules: true,
-							// 	},
-							// }),
-							// );
 							config.module.rules.push({
 								test: /\.css$/,
 								use: 'raw-loader',
@@ -257,3 +200,13 @@ module.exports = withBundleAnalyzer(
 		),
 	),
 );
+
+const SentryWebpackPluginOptions = {
+	include: '.',
+	ignore: ['node_modules', 'next.config.js'],
+	configFile: 'sentry.properties',
+	// For all available options, see:
+	// https://github.com/getsentry/sentry-webpack-plugin#options.
+};
+
+module.exports = withSentryConfig(moduleExports, SentryWebpackPluginOptions);

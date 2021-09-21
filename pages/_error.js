@@ -1,16 +1,21 @@
 /* Node Dependencies */
 import React from 'react';
+
 /* Components/Containers */
 import MobileNotFound from 'Containers/mobile/notFound';
 import MobileError from 'Containers/mobile/error';
 import DesktopNotFound from 'Containers/desktop/notFound';
 import DesktopError from 'Containers/desktop/error';
+
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import { isProductionEnvironment } from 'Utils/envUtils';
+
 /*Redux Thunks/Actions */
 import { changePage } from 'Actions/page';
 import { fetchCities } from 'Thunks/city';
+
 /* Constants */
 import { PAGE_TYPE } from 'Constants/constants';
 
@@ -31,7 +36,25 @@ const Error = props => {
 	return PlatformUtils.isDesktop() ? desktopError : mobileError;
 };
 
-Error.getInitialProps = async ({ store, query, pathname, asPath }) => {
+Error.getInitialProps = async ({
+	store,
+	query,
+	pathname,
+	asPath,
+	res,
+	req,
+	err,
+}) => {
+	if (req && res && isProductionEnvironment()) {
+		const Papertrail = await import('Server/papertrail');
+		Papertrail.default.logError(
+			`[PAGE LOADING ERROR] [${res.statusCode}] - ${asPath} ${
+				Object.keys(query).length !== 0 ? JSON.stringify(query) : ''
+			}`,
+			err?.message ?? '',
+			err?.stack ?? '',
+		);
+	}
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	await store.dispatch(changePage(PAGE_TYPE.ERROR));
 	await store.dispatch(fetchCities());

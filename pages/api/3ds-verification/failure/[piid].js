@@ -1,10 +1,14 @@
-import { PAYMENT_FAILURE_MESSAGE, THREE_DS_MESSAGE } from 'Constants/constants';
-import * as Sentry from '@sentry/browser';
-import redirectToLandingPage from 'src/html/redirect3DS';
-import { initSentry } from 'Utils/sentryUtils';
+/* Node Modules */
+import { withSentry } from '@sentry/nextjs';
+
+/* Constants */
+import { PAYMENT_FAILURE_MESSAGE } from 'Constants/constants';
+import redirectToLandingPage from '../../../../src/html/redirect3DS';
+
+/* Utils */
 import { confirmPayment } from 'Utils/paymentUtils';
 
-export default function handler(req, res) {
+function handler(req, res) {
 	const {
 		query: { piid },
 	} = req;
@@ -13,14 +17,6 @@ export default function handler(req, res) {
 	const tourGroupId = req.query.tgid;
 	const status = 'fail';
 	confirmPayment(piid, sessionId, status);
-	initSentry();
-	Sentry.captureMessage(THREE_DS_MESSAGE.FAILURE, {
-		extra: {
-			piid,
-			sessionId,
-			tourGroupId,
-		},
-	});
 	res.send(
 		redirectToLandingPage(
 			`/book/${tourGroupId}?sourcePiid=${piid}&errorMessage=${encodeURIComponent(
@@ -29,3 +25,5 @@ export default function handler(req, res) {
 		),
 	);
 }
+
+export default withSentry(handler);

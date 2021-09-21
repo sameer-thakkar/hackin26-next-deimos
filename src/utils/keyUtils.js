@@ -11,6 +11,7 @@ import {
 	GTM_PREVIEW_PROD,
 	LIVE_CHAT_LICENCE_KEY,
 	SMARTLOOK_KEY,
+	PAPERTRAIL_CONFIG,
 } from 'Constants/constants';
 
 export const getFBAppId = () => {
@@ -79,3 +80,5 @@ export const getAlgoliaConfig = () => ({
 	SEARCH_API: ALGOLIA_API_KEYS.SEARCH_API_KEY,
 	APPLICATION_ID: ALGOLIA_API_KEYS.APPLICATION_KEY,
 });
+
+export const getPapertrailConfig = () => PAPERTRAIL_CONFIG;

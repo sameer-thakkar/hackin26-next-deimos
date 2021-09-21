@@ -1,13 +1,7 @@
 import * as storejs from 'store';
 import { fromJS, Map } from 'immutable';
 import { STORE_ENTITY_TYPE } from 'Constants/constants';
-
-const Sentry =
-	process.env.PLATFORM === 'server'
-		? {
-				captureException: () => {},
-		  }
-		: require('@sentry/browser');
+import * as Sentry from '@sentry/nextjs';
 
 export const isEnabled = () => {
 	return storejs.enabled;

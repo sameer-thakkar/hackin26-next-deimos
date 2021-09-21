@@ -154,7 +154,7 @@ const oldURLToNewURLRedirects = [
 		permanent: true,
 	},
 
-	// // Category to Collection Page
+	// Category to Collection Page
 	{
 		source: '/:lang/category/:id/:path*/',
 		destination: '/:lang/-c-:id/',

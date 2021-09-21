@@ -1,6 +1,6 @@
 import { fromJS } from 'immutable';
+import * as Sentry from '@sentry/nextjs';
 import { parseCookies } from 'nookies';
-import * as Sentry from '@sentry/browser';
 import {
 	madeBooking,
 	makingBooking,
@@ -38,7 +38,6 @@ import {
 	getUser,
 	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
 } from 'Utils/stateUtils';
-import { initSentry } from 'Utils/sentryUtils';
 import CardDetails from 'Models/AMBooking/cardDetails';
 
 /**
@@ -230,7 +229,6 @@ const commonMakeBooking = (bookingRequest, callback) => (
 	getState,
 ) => {
 	const { id, booking } = bookingRequest;
-	initSentry();
 	if (
 		booking.getIn(['bookingResponse', 'status']) ===
 		BOOKING_STATUS.SUCCESSFUL

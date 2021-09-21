@@ -2,13 +2,7 @@
  * Created by shivam on 9/13/17.
  */
 import sessionStore from 'sessionstorage';
-
-const Sentry =
-	process.env.PLATFORM === 'server'
-		? {
-				captureException: () => {},
-		  }
-		: require('@sentry/browser');
+import * as Sentry from '@sentry/nextjs';
 
 /* NOte:
  * Session storage gives at max 5mb, and is supported in mordern browsers only.

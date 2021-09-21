@@ -1746,6 +1746,11 @@ export const RESERVATION_TYPE = {
 	PREVIOUS: 'PREVIOUS',
 };
 
+export const PAPERTRAIL_CONFIG = {
+	PAPER_TRAIL_HOST: 'logs5.papertrailapp.com',
+	PAPER_TRAIL_PORT: 35776,
+};
+
 export const DAY_DATE_MONTH_FORMAT = 'ddd, D MMM';
 
 export const TRAILING_CURRENCY_SYMBOLS_LANGS = ['it', 'de', 'fr', 'es'];

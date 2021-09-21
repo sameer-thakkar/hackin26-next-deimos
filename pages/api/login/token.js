@@ -1,9 +1,15 @@
+/* Node Modules */
+import { withSentry } from '@sentry/nextjs';
+
+/* Constants */
 import { COOKIE } from 'Constants/constants';
+
+/* Utils */
 import { getApiBaseUrl } from 'Utils/urlUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
 import fetchWrapper from 'Utils/fetchWrapper';
 
-export default function handler(req, res) {
+function handler(req, res) {
 	const { token, redirectUrl } = req.query;
 
 	const renderTokenError = () => {
@@ -37,3 +43,5 @@ export default function handler(req, res) {
 		.then(jsonResponse => setUserCookieAndRedirect(jsonResponse))
 		.catch(() => renderTokenError());
 }
+
+export default withSentry(handler);

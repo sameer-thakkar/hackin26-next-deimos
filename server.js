@@ -1,3 +1,4 @@
+require('newrelic');
 const express = require('express');
 const next = require('next');
 const promClient = require('prom-client');
@@ -5,14 +6,6 @@ const port = parseInt(process.env.PORT, 10) || 4000;
 const dev = process.env.NODE_ENV === 'development';
 const app = next({ dev });
 const handle = app.getRequestHandler();
-const morgan = require('morgan');
-// Creating custom token, ones defined in doc doesn't work (Reported in multiple github issues)
-morgan.token('request-headers', function (req, res) {
-	return JSON.stringify(req.headers);
-});
-morgan.token('response-headers', function (req, res) {
-	return JSON.stringify(req.headers);
-});
 
 const registry = new promClient.Registry();
 promClient.collectDefaultMetrics({
@@ -21,17 +14,6 @@ promClient.collectDefaultMetrics({
 
 app.prepare().then(() => {
 	const server = express();
-	// Two break lines for better readability
-	server.use(
-		morgan(
-			'\n\n [NEXT REQUEST FAILED] [:status] [:method] [:date[clf]] url - :url - :response-time ms -  \n request-header :request-headers \n\n response-header :response-headers',
-			{
-				skip: function (req, res) {
-					return res.statusCode < 400;
-				},
-			},
-		),
-	);
 
 	server.get('/covid-travel-restrictions/*', (req, res) => {
 		res.redirect(
