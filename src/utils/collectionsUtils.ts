@@ -301,8 +301,8 @@ export const isOldQueryParameter=(query)=>{
 	return returnValue;
 }
 
-export const isNoIndex = ({ isCityDiscoverable, noIndex = false }) => {
-	return noIndex || !isCityDiscoverable;
+export const isNoIndex = ({ isCityDiscoverable, oldParamNoIndex = false }) => {
+	return oldParamNoIndex || !isCityDiscoverable;
 };
 
 export const getCityPageCanonicalUrl = ({ urlSlugs, lang, isAmp = false }) =>
