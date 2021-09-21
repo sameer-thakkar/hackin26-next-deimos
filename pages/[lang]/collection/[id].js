@@ -23,7 +23,10 @@ import {
 	getPaginationParams,
 	isNoIndex,
 	getRedirectionCollectionToCategoryInfo,
-	getRedirectedExperienceId, removeCategoryDefaultParamsKeys,
+	getRedirectedExperienceId,
+	removeCategoryDefaultParamsKeys,
+	isOldQueryParameter,
+	getQueryParamsFromPath,
 } from 'Utils/collectionsUtils';
 import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
 import { redirectTo } from 'Utils/redirectUtils';
@@ -208,24 +211,21 @@ CollectionsPage.getInitialProps = async ({
 		title,
 		metaDescription,
 		urlSlugs: urlSlugsMutable,
-		noIndex
+		noIndex,
 	} = collectionInfo;
+	const oldParamNoIndex =
+		isOldQueryParameter(getQueryParamsFromPath(asPath)) || noIndex;
 	const redirectedTourId = getRedirectedExperienceId(collectionInfo);
-	if(redirectedTourId){
-		const tourUrlSlug = getProductCard(store.getState(), redirectedTourId)?.getIn(['urlSlugs', getApiString(lang) || 'EN' ]);
-		return redirectTo(
-			res,
-			tourUrlSlug,
-			301,
-		);
+	if (redirectedTourId) {
+		const tourUrlSlug = getProductCard(
+			store.getState(),
+			redirectedTourId,
+		)?.getIn(['urlSlugs', getApiString(lang) || 'EN']);
+		return redirectTo(res, tourUrlSlug, 301);
 	}
-	const correctUrlSlug = urlSlugsMutable[getApiString(lang)|| 'EN'];
-	if(correctUrlSlug !== currentUrlPath){
-		return redirectTo(
-			res,
-			`${correctUrlSlug}`,
-			301,
-		);
+	const correctUrlSlug = urlSlugsMutable[getApiString(lang) || 'EN'];
+	if (correctUrlSlug !== currentUrlPath) {
+		return redirectTo(res, `${correctUrlSlug}`, 301);
 	}
 	const urlSlugs = fromJS(urlSlugsMutable);
 	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
@@ -292,12 +292,16 @@ CollectionsPage.getInitialProps = async ({
 			canonicalUrl: `${getCollectionCanonicalUrl({
 				urlSlugs,
 				lang,
-			})}${queryString ? `?${queryString}`: ''}`,
-			isNoIndex: isNoIndex({ isCityDiscoverable, noIndex }),
+			})}${queryString ? `?${queryString}` : ''}`,
+			isNoIndex: isNoIndex({
+				isCityDiscoverable,
+				oldParamNoIndex,
+			}),
 			metaTags: getLangAlternateTags({
 				urlSlugs,
 				lang,
 				isAmp: isAmp,
+				queryString,
 			}),
 			currentUrl,
 		},

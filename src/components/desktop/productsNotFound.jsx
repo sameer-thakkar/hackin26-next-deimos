@@ -6,20 +6,20 @@ import Link from 'next/link';
 import {
 	getFilters,
 	getLocationObjectFromRouter,
-	removeFilterKeys,
+	removeKeysBasedOnConstant,
 	replacePageQuery,
 } from 'Utils/urlUtils';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 
 import { NotfoundSvg } from 'Assets/svg/alert';
-
+import { FILTER_KEYS } from 'Constants/constants';
 class ProductsNotFoundElements extends React.Component {
 	onFiltersResetClick = () => {
 		const {
 			router: { query },
 		} = this.props;
-		const newQuery = removeFilterKeys(query);
+		const newQuery = removeKeysBasedOnConstant(query, FILTER_KEYS);
 		replacePageQuery(newQuery);
 	};
 

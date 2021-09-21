@@ -283,6 +283,23 @@ export const getTopCollectionCardInfoByCityCode = (state, cityCode) => {
 			.map(collectionId => getCollectionCardById(state, collectionId))
 	);
 };
+export const getQueryParamsFromPath=(queryString)=>{
+	let query={};
+	queryString.split("?")[1]?.split("&").map((param)=>query[param.split("=")[0]]=param.split("=")[1]);
+	return query;
+}
+export const isOldQueryParameter=(query)=>{
+	let returnValue=false;
+	Object.keys(query).every((key)=>{
+		if(!CATEGORY_PAGE_DEFAULT_SORTING_PARAMS.includes(key)){
+			returnValue=true;
+			return false;
+		}
+		else
+			return true;
+	})
+	return returnValue;
+}
 
 export const isNoIndex = ({ isCityDiscoverable, noIndex = false }) => {
 	return noIndex || !isCityDiscoverable;
@@ -304,20 +321,20 @@ export const getPaginationParams = ({ query, id, type }) => {
 	});
 };
 
-export const getLangAlternateTags = ({ urlSlugs, lang, isAmp = false }) => {
+export const getLangAlternateTags = ({ urlSlugs, lang, isAmp = false,queryString }) => {
 	const tags = SEO_INDEXABLE_LANGUAGE_CODES.map(lang => {
 		return {
 			rel: 'alternate',
 			hreflang: getSEOLanguageLabel(lang),
 			href: `${getBaseUrl()}${urlSlugs.get(getApiString(lang) || 'EN')}${
-				isAmp ? '?amp=1' : ''
+				isAmp ? '?amp=1'+(queryString?'&'+queryString:'') : (queryString?'?'+queryString:'')
 			}`,
 		};
 	});
 	tags.push({
 		rel: 'alternate',
 		hreflang: 'x-default',
-		href: `${getBaseUrl()}${urlSlugs.get('EN')}${isAmp ? '?amp=1' : ''}`,
+		href: `${getBaseUrl()}${urlSlugs.get('EN')}${isAmp ? '?amp=1'+(queryString?'&'+queryString:'') : (queryString?'?'+queryString:'')}`,
 	});
 	return tags;
 };

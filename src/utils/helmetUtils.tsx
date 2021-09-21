@@ -39,7 +39,14 @@ const HelmetUtilities = props => {
 				/>
 			) : null}
 			{metaTags
-				? metaTags.map((item, index) => <link key={index} {...item} />)
+				? metaTags.map((item, index) => {
+					/* Workaround to prevent & in query params encoded to &amp; */
+					if(item.hreflang && item.href.indexOf("&")>0)
+						return (
+							<span dangerouslySetInnerHTML={{__html:`<link rel="${item.rel}" hreflang="${item.hreflang}" href="${item.href}"/>`}}></span>
+						);
+				return <link key={index} {...item} />
+			})
 				: null}
 			{metaDescriptionTags
 				? metaDescriptionTags.map((item, index) => (

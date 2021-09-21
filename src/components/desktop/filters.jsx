@@ -27,8 +27,7 @@ import {
 	getFilters,
 	getQueryObject,
 	getStringifiedQueryFromObject,
-	removeFilterKeys,
-	replacePageQuery
+	replacePageQuery,
 } from 'Utils/urlUtils';
 import { localDateToJsDate } from 'Utils/dateUtils';
 import { trackEvent } from 'Utils/analytics';
@@ -150,8 +149,9 @@ const FiltersSection = props => {
 		getFilters(location) || new Map(),
 	);
 	React.useEffect(() => {
-		const queryWithoutFilters = removeFilterKeys(query);
-		const newQuery = getStringifiedQueryFromObject(Object.assign({}, queryWithoutFilters, filters.toJS()));
+		const newQuery = getStringifiedQueryFromObject(
+			Object.assign({}, filters.toJS()),
+		);
 		onFetchProductList({
 			cityCode,
 			queryParams: newQuery,
@@ -214,8 +214,7 @@ const FiltersSection = props => {
 	const onFiltersChanged = filters => {
 		setFilters(filters);
 		sendAnalyticsEvent(filters);
-		const queryWithoutFilters = removeFilterKeys(query);
-		const newQuery = Object.assign({}, queryWithoutFilters, filters.toJS());
+		const newQuery = Object.assign({}, filters.toJS());
 		setPageSortingParams(getStringifiedQueryFromObject(newQuery));
 		replacePageQuery(newQuery, false);
 	};

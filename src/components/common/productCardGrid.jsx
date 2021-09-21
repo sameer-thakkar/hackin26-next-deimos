@@ -10,12 +10,16 @@ import LoadingButton from 'Components/common/loadingButton';
 import {
 	getQueryObject,
 	getStringifiedQueryFromObject,
+	keepKeysBasedOnConstant,
 	replacePageQuery,
 } from 'Utils/urlUtils';
 import { trackEvent } from 'Utils/analytics';
 
 /* Constants */
-import { NEXT_NEW_PRODUCTS_PAGINATION } from 'Constants/constants';
+import {
+	NEXT_NEW_PRODUCTS_PAGINATION,
+	CATEGORY_PAGE_DEFAULT_SORTING_PARAMS,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 const ProductCardGrid = props => {
@@ -68,9 +72,12 @@ const ProductCardGrid = props => {
 		href,
 		query: { lang },
 	} = location;
-	const query = getQueryObject({
-		search: pageSortingParams,
-	});
+	const query = keepKeysBasedOnConstant(
+		getQueryObject({
+			search: pageSortingParams,
+		}),
+		CATEGORY_PAGE_DEFAULT_SORTING_PARAMS,
+	);
 	const { limit = NEXT_NEW_PRODUCTS_PAGINATION } = query;
 	const nextPageLimit = limit
 		? Number(limit) + NEXT_NEW_PRODUCTS_PAGINATION

@@ -553,12 +553,9 @@ export const CATEGORY_PAGE_DEFAULT_SORTING_PARAMS = [
 	'filter-price-high',
 	'sort-type',
 	'sort-order',
-	'subCategoryId',
 	'limit',
 	'offset',
 	'categoryId',
-	'collectionId',
-	'type',
 ];
 
 export const FILTER_SORT_AND_OFFSET_KEYS = [

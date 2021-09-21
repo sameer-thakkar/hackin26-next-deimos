@@ -6,6 +6,8 @@ import { connect } from 'react-redux';
 import { useDispatch } from 'react-redux';
 import { getFontDetailsByLabel } from '@headout/aer';
 import classNames from 'classnames';
+import Head from 'next/head';
+import { useAmp } from 'next/amp';
 
 /* Components/Containers */
 import BreadCrumb from 'Components/common/breadCrumb';
@@ -134,92 +136,97 @@ const CollectionsPage = ({
 		'section-spacer': totalItems || isLoading,
 	});
 	return (
-		<CollectionWrapper>
-			<HelmetUtilities {...helmetFunctions} />
-			<HeadingSection>
-				<LH1 className={'collection-name'}>{collectionDisplayName}</LH1>
-			</HeadingSection>
-			<SectionContainer className={SectionContainerClass}>
-				<Conditional if={totalItems || isLoading}>
-					<>
+		<>
+			<Head>
+				{!useAmp() && <link rel='amphtml' href={location.search==''?`${location.href}?amp=1`:''}/>}
+			</Head>
+			<CollectionWrapper>
+				<HelmetUtilities {...helmetFunctions} />
+				<HeadingSection>
+					<LH1 className={'collection-name'}>{collectionDisplayName}</LH1>
+				</HeadingSection>
+				<SectionContainer className={SectionContainerClass}>
+					<Conditional if={totalItems || isLoading}>
+						<>
+							<FeedSectionHeader
+								title={strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
+								headingType={'h2'}
+								newDesignSystem
+							/>
+							<SpaceBlock />
+						</>
+					</Conditional>
+					<ProductCardGrid
+						isCollectionGrid
+						collectionId={id}
+						listNameInAnalytics={displayName}
+						location={location}
+						productIds={productIds}
+						pageSortingParams={pageSortingParams}
+						nextOffset={nextOffset}
+						isLoading={isLoading}
+						nextPageUrl={nextPageUrl}
+						showCityName={false}
+						cityCode={cityCode}
+						showShowMore={!!nextOffset}
+						showMoreClickCallback={onFetchCollectionsInfoById}
+						setPageSortingParams={setPageSortingParams}
+						totalItems={totalItems}
+					/>
+				</SectionContainer>
+				<Conditional
+					if={
+						picksInfoIds &&
+						picksInfoIds.length >= 1 &&
+						picksInfoIds.length <= 3
+					}
+				>
+					<SectionContainer className={'headout-picks'}>
 						<FeedSectionHeader
-							title={strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
+							title={strings.CTP_CFP_HEADOUT_PICKS.title}
 							headingType={'h2'}
 							newDesignSystem
 						/>
-						<SpaceBlock />
-					</>
+						<ComparisonTable
+							comparisonTableInfo={comparisonTableInfo}
+							lang={lang}
+						/>
+					</SectionContainer>
 				</Conditional>
-				<ProductCardGrid
-					isCollectionGrid
-					collectionId={id}
-					listNameInAnalytics={displayName}
-					location={location}
-					productIds={productIds}
-					pageSortingParams={pageSortingParams}
-					nextOffset={nextOffset}
-					isLoading={isLoading}
-					nextPageUrl={nextPageUrl}
-					showCityName={false}
+				<TopAttractionSection
+					cityName={displayName}
+					lang={lang}
 					cityCode={cityCode}
-					showShowMore={!!nextOffset}
-					showMoreClickCallback={onFetchCollectionsInfoById}
-					setPageSortingParams={setPageSortingParams}
-					totalItems={totalItems}
 				/>
-			</SectionContainer>
-			<Conditional
-				if={
-					picksInfoIds &&
-					picksInfoIds.length >= 1 &&
-					picksInfoIds.length <= 3
-				}
-			>
-				<SectionContainer className={'headout-picks'}>
-					<FeedSectionHeader
-						title={strings.CTP_CFP_HEADOUT_PICKS.title}
-						headingType={'h2'}
-						newDesignSystem
-					/>
-					<ComparisonTable
-						comparisonTableInfo={comparisonTableInfo}
-						lang={lang}
-					/>
-				</SectionContainer>
-			</Conditional>
-			<TopAttractionSection
-				cityName={displayName}
-				lang={lang}
-				cityCode={cityCode}
-			/>
-			<ThingsToDoSection
-				cityDisplayName={displayName}
-				cityCode={cityCode}
-				lang={lang}
-			/>
-			<BreadCrumbContainer>
-				<BreadCrumb
-					linkTexts={[
-						strings.BREADCRUMB_HOME,
-						displayName,
-						collectionDisplayName,
-					]}
-					linkUrls={[
-						getGlobalPageUrlAsPath({ lang }),
-						getCityUrlAsPath({ lang, urlSlugs }),
-						'',
-					]}
-					linkHrefs={[
-						getGlobalPageUrlHref({ lang }),
-						getCityUrlHref({ lang, cityCode }),
-						'',
-					]}
+				<ThingsToDoSection
+					cityDisplayName={displayName}
+					cityCode={cityCode}
+					lang={lang}
 				/>
-			</BreadCrumbContainer>
-			<Conditional if={slices}>
-				<CategoryLongForm slices={slices} />
-			</Conditional>
-		</CollectionWrapper>
+				<BreadCrumbContainer>
+					<BreadCrumb
+						linkTexts={[
+							strings.BREADCRUMB_HOME,
+							displayName,
+							collectionDisplayName,
+						]}
+						linkUrls={[
+							getGlobalPageUrlAsPath({ lang }),
+							getCityUrlAsPath({ lang, urlSlugs }),
+							'',
+						]}
+						linkHrefs={[
+							getGlobalPageUrlHref({ lang }),
+							getCityUrlHref({ lang, cityCode }),
+							'',
+						]}
+					/>
+				</BreadCrumbContainer>
+				<Conditional if={slices}>
+					<CategoryLongForm slices={slices} />
+				</Conditional>
+			</CollectionWrapper>
+		</>
 	);
 };
 

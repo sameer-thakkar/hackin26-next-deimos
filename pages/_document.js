@@ -152,6 +152,7 @@ class MyDocument extends Document {
 				styles: stylesElement,
 				isCritical: isCritical,
 				isCriticalEnabledForPath: isCriticalEnabledForPath,
+				isAmp,
 			};
 		} finally {
 			sheet.seal();
@@ -166,6 +167,7 @@ class MyDocument extends Document {
 			lang,
 			isCritical,
 			isCriticalEnabledForPath,
+			isAmp,
 		} = this.props;
 		const isWhitelabelHost = isWhitelabel({ host });
 		return (
@@ -175,7 +177,7 @@ class MyDocument extends Document {
 					<link rel='alternate' href={APP_DEEP_LINKS.ANDROID} />
 					<link rel='alternate' href={APP_DEEP_LINKS.IOS} />
 					{(() => {
-						if (!isCritical && isCriticalEnabledForPath) {
+						if (!isAmp && !isCritical && isCriticalEnabledForPath) {
 							if (this.props.deviceType == DEVICE_TYPE.MOBILE)
 								return (
 									<link

@@ -20,9 +20,9 @@ import Conditional from 'Components/common/conditional';
 import { capitalizeFirstLetter, getArrayFromString } from 'Utils/stringUtils';
 import {
 	getFilters,
-	getQueryObject, getStringifiedQueryFromObject,
-	removeFilterAndSortingKeys,
-	replacePageQuery
+	getQueryObject,
+	getStringifiedQueryFromObject,
+	replacePageQuery,
 } from 'Utils/urlUtils';
 import { localDateToJsDate } from 'Utils/dateUtils';
 import { trackEvent } from 'Utils/analytics';
@@ -118,25 +118,23 @@ const FiltersSection = props => {
 		newFilters = newFilters
 			.set('sort-type', sortType)
 			.set('sort-order', sortOrder);
-		if(!sortOrder) newFilters = newFilters.delete('sort-order');
-		if(!sortType) newFilters = newFilters.delete('sort-type');
+		if (!sortOrder) newFilters = newFilters.delete('sort-order');
+		if (!sortType) newFilters = newFilters.delete('sort-type');
 		onFiltersChanged(newFilters);
 	};
 
 	const onFiltersResetClick = () => {
-		if(filters.size !== 0) {
+		if (filters.size !== 0) {
 			let newFilters = filters;
 			FILTER_AND_SORT_KEYS.forEach(filterKey => {
 				newFilters = newFilters.delete(filterKey);
-			})
+			});
 			onFiltersChanged(newFilters);
-			const queryWithoutFilters = removeFilterAndSortingKeys(query);
-			const newQueryObj = Object.assign({}, queryWithoutFilters, newFilters.toJS());
+			const newQueryObj = Object.assign({}, newFilters.toJS());
 			const newQuery = getStringifiedQueryFromObject(newQueryObj);
 			setPageSortingParams(newQuery);
 			replacePageQuery(newQueryObj, false);
 			onApply();
-
 		}
 	};
 
@@ -153,8 +151,7 @@ const FiltersSection = props => {
 	};
 
 	const applyFilter = () => {
-		const queryWithoutFilters = removeFilterAndSortingKeys(query);
-		const newQueryObj = Object.assign({}, queryWithoutFilters, filters.toJS());
+		const newQueryObj = Object.assign({}, filters.toJS());
 		const newQuery = getStringifiedQueryFromObject(newQueryObj);
 		setPageSortingParams(newQuery);
 		sendAnalyticsEvent(filters);

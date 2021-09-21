@@ -10,8 +10,8 @@ import {
 	getFilters,
 	getQueryObject,
 	getStringifiedQueryFromObject,
-	removeSortFilterKeys,
-	replacePageQuery
+	removeKeysBasedOnConstant,
+	replacePageQuery,
 } from 'Utils/urlUtils';
 import { trackEvent } from 'Utils/analytics';
 
@@ -20,6 +20,7 @@ import { SORT_MODE } from 'Models/sort';
 
 /* Constants */
 import { EN } from 'Static/labels/english';
+import { SORT_FILTER_KEYS } from 'Constants/constants';
 
 /* Styled Components */
 const SortOrdersContainer = styled.div`
@@ -68,31 +69,46 @@ const SortOrdersElements = props => {
 				newMode.get('type') &&
 				newMode.getIn(['type', 'urlParamValue'])
 			) {
-				newFilters = newFilters.set('sort-type' , newMode.getIn(['type', 'urlParamValue']));
-			}else{
-				newFilters =  newFilters.delete('sort-type')
+				newFilters = newFilters.set(
+					'sort-type',
+					newMode.getIn(['type', 'urlParamValue']),
+				);
+			} else {
+				newFilters = newFilters.delete('sort-type');
 			}
 			if (
 				newMode.get('order') &&
 				newMode.getIn(['order', 'urlParamValue'])
 			) {
-				newFilters = newFilters.set('sort-order' , newMode.getIn([
-					'order',
-					'urlParamValue',
-				]));
-			}else{
-				newFilters =  newFilters.delete('sort-order')
+				newFilters = newFilters.set(
+					'sort-order',
+					newMode.getIn(['order', 'urlParamValue']),
+				);
+			} else {
+				newFilters = newFilters.delete('sort-order');
 			}
 			setFilters(newFilters);
-			const queryWithoutSortFilters = removeSortFilterKeys(query);
-			const newQuery = Object.assign({}, queryWithoutSortFilters, newFilters.toJS());
+			const queryWithoutSortFilters = removeKeysBasedOnConstant(
+				query,
+				SORT_FILTER_KEYS,
+			);
+			const newQuery = Object.assign(
+				{},
+				queryWithoutSortFilters,
+				newFilters.toJS(),
+			);
 			replacePageQuery(newQuery, false);
 		}
 	};
 
 	React.useEffect(() => {
-		const queryWithoutSortFilters = removeSortFilterKeys(query);
-		const newQuery = getStringifiedQueryFromObject(Object.assign({}, queryWithoutSortFilters, filters.toJS()));
+		const queryWithoutSortFilters = removeKeysBasedOnConstant(
+			query,
+			SORT_FILTER_KEYS,
+		);
+		const newQuery = getStringifiedQueryFromObject(
+			Object.assign({}, queryWithoutSortFilters, filters.toJS()),
+		);
 		setPageSortingParams(newQuery);
 		onFetchProductList({
 			cityCode,
