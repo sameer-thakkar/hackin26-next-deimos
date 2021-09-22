@@ -681,11 +681,11 @@ export const FR = {
 	// whyHeadoutStrip.jsx
 	GMHS_WHY_HEADOUT: 'Pourquoi choisir Headout ?',
 	GWHS_TITLE_DESKTOP:
-		'Nous avons été choisi par plus de cinq millions de personnes, vous pouvez compter sur nous',
+		'Nous avons été choisis par plus de 9 millions de personnes, vous pouvez compter sur nous',
 	GWHS_TITLE_MOBILE: 'Pourquoi faire confiance à Headout ?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: '+ de 5 millions de clients',
+			title: '+ de 9 millions de clients',
 			description:
 				'Des clients satisfaits grâce à plus de 10 000 expériences.',
 		},

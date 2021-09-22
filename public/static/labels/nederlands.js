@@ -659,11 +659,11 @@ export const NL = {
 	// whyHeadoutStrip.jsx
 	GMHS_WHY_HEADOUT: 'Waarom Headout?',
 	GWHS_TITLE_DESKTOP:
-		'We hebben meer dan 5 miljoen gasten geholpen en we staan voor je klaar',
+		'We hebben meer dan 9 miljoen gasten geholpen en we staan voor je klaar',
 	GWHS_TITLE_MOBILE: 'Waarom op Headout vertrouwen?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'Meer dan vijf miljoen',
+			title: 'Meer dan 9 miljoen',
 			description:
 				'Tevreden klanten met gezamenlijk meer dan 10.000 ervaringen',
 		},

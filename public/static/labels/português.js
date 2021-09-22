@@ -667,11 +667,11 @@ export const PT = {
 	// whyHeadoutStrip.jsx
 	GMHS_WHY_HEADOUT: 'Por que escolher a Headout?',
 	GWHS_TITLE_DESKTOP:
-		'Já servimos mais de 5 milhões de viajantes e estamos aqui para ajudar',
+		'Já servimos mais de 9 milhões de viajantes e estamos aqui para ajudar',
 	GWHS_TITLE_MOBILE: 'Por que confiar na Headout?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'Mais de 5 milhões',
+			title: 'Mais de 9 milhões',
 			description:
 				'de clientes satisfeitos com mais de 10 mil experiências',
 		},

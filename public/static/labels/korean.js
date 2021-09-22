@@ -562,11 +562,11 @@ export const KO = {
 	/* ********** Generic ******************* */
 	// whyHeadoutStrip.jsx
 	GMHS_WHY_HEADOUT: '왜 헤드아웃을 이용해야 할까요?',
-	GWHS_TITLE_DESKTOP: '5백만 이상의 고객들이 헤드아웃을 이용하고 있습니다',
+	GWHS_TITLE_DESKTOP: '9백만 이상의 고객들이 헤드아웃을 이용하고 있습니다',
 	GWHS_TITLE_MOBILE: '헤드아웃을 통해 검증된 서비스를 받아보세요',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: '5백만 이상의 유저',
+			title: '9백만 이상의 유저',
 			description: '10,000개 이상의 체험에 대한 높은 고객 만족도',
 		},
 		{

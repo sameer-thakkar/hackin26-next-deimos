@@ -663,11 +663,11 @@ export const EN = {
 	// whyHeadoutStrip.jsx
 	GMHS_WHY_HEADOUT: 'Why Headout?',
 	GWHS_TITLE_DESKTOP:
-		"We've served 5 million+ guests and we are here for you",
+		"We've served 9 million+ guests and we are here for you",
 	GWHS_TITLE_MOBILE: 'Why trust Headout?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: '5 million +',
+			title: '9 million +',
 			description: 'Happy customers across 10,000+ experiences',
 		},
 		{
@@ -1526,7 +1526,7 @@ export const EN = {
 				SUB_TEXT_2: 'Headout to discover the new you!',
 			},
 			CUSTOMERS: {
-				START: '5 Million +',
+				START: '9 Million +',
 				END: 'have joined us',
 			},
 			EXPERIENCES: {

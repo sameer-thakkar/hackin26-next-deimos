@@ -675,11 +675,11 @@ export const DE = {
 	// whyHeadoutStrip.jsx
 	GMHS_WHY_HEADOUT: 'Ihre Vorteile mit Headout',
 	GWHS_TITLE_DESKTOP:
-		'Über 5 Millionen zufriedene Kunden – auf uns können Sie sich verlassen.',
+		'Über 9 Millionen zufriedene Kunden – auf uns können Sie sich verlassen.',
 	GWHS_TITLE_MOBILE: 'Was macht Headout so vertrauenswürdig?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'über 5 Millionen',
+			title: 'über 9 Millionen',
 			description: 'zufriedene Kunden bei mehr als 10.000 Erlebnissen',
 		},
 		{
@@ -699,7 +699,7 @@ export const DE = {
 	],
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: 'über 5 Millionen',
+			title: 'über 9 Millionen',
 			description: 'zufriedene Kunden bei mehr als 10.000 Erlebnissen',
 		},
 		{
@@ -1640,7 +1640,7 @@ export const DE = {
 				SUB_TEXT_2: 'Erleben Sie die Welt mit Headout!',
 			},
 			CUSTOMERS: {
-				START: 'Über 5 Millionen',
+				START: 'Über 9 Millionen',
 				END: 'Nutzer',
 			},
 			EXPERIENCES: {
