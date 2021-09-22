@@ -14,7 +14,6 @@ import { strings } from 'Constants/strings';
 import { getSavingsPercent, getSavingsString } from 'Utils/productUtils';
 
 /* Typography */
-
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
@@ -84,6 +83,7 @@ const PriceBlock = ({
 	showSavings = false,
 	hasDf = false,
 	saveStringOverride = '',
+	noPriceFallback = null,
 }: {
 	showScratchPrice?: boolean;
 	listingPrice: any;
@@ -92,10 +92,9 @@ const PriceBlock = ({
 	cashback?: string;
 	hasDf?: boolean;
 	saveStringOverride?: string;
+	noPriceFallback?: React.Component | null;
 }) => {
-	if (!listingPrice && hasDf) return null;
-
-	if (!listingPrice) return <UnavailableTag />;
+	if (!listingPrice) return noPriceFallback ?? <UnavailableTag />;
 
 	const { originalPrice, finalPrice, currencyCode, otherPricesExist } =
 		listingPrice || {};

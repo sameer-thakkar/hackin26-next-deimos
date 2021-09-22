@@ -1,0 +1,360 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import { getFontDetailsByLabel } from '@headout/aer';
+import { getHumanReadableTime } from 'Utils/dateUtils';
+import LSpan from './localizedTags/localizedSpan';
+import { strings } from 'Constants/strings';
+import Conditional from 'Components/common/conditional';
+import LP from 'Components/common/localizedTags/localizedParagraph';
+import styled from 'styled-components';
+import PriceInfo from 'Components/common/priceInfo';
+import colors from 'Static/typography/colors';
+import {
+	FLEXIBLE_START_TIME,
+	INVENTORY_DURATION_TYPE,
+} from 'Constants/constants';
+import TYPE_LABELS from 'Static/typography/labels';
+import TourSchedule from 'Components/desktop/tourScheduleRevamped';
+
+const TimeListWrapper = styled.div`
+	display: grid;
+	justify-content: space-between;
+	grid-template-columns: auto auto;
+	grid-template-areas: 'timeslot price' 'info price';
+	align-items: center;
+	width: 100%;
+	padding: 1.2rem 0.8rem;
+	cursor: pointer;
+	border-bottom: ${({ isSelectedOption }) =>
+		isSelectedOption ? 'none' : `1px solid ${colors.GREY_DS.G7}`};
+
+	.time-availability {
+		display: flex;
+		flex-direction: column;
+		grid-area: timeslot;
+
+		.single-time-slot {
+			margin-top: 0.8rem;
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+			color: ${colors.GREY['66']};
+		}
+
+		.time {
+			text-align: left;
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+			color: ${colors.GREY_DS.G2};
+		}
+	}
+
+	.slot-info {
+		grid-area: info;
+		margin-top: 0.4rem;
+		.slot-info-text {
+			${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
+			color: ${colors.GREY_DS.G3};
+		}
+	}
+
+	&.single-time-slot-mode {
+		padding: 1.6rem 2rem;
+		border-radius: 1.2rem;
+		cursor: default;
+		background-color: ${colors.FADED_PALE};
+		.boosters-list {
+			grid-row-gap: 1rem;
+		}
+		.slot-info {
+			margin-top: 0.8rem;
+		}
+
+		.time-availability {
+			.single-time-slot {
+				margin: 0 0 0.6rem;
+				${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+				color: ${colors.PEACHY_ORANGE};
+			}
+
+			.time {
+				${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+				color: ${colors.PEACHY_ORANGE};
+			}
+		}
+	}
+
+	.from-price-wrapper {
+		display: grid;
+		grid-row-gap: 0.4rem;
+
+		.left-right-content {
+			align-items: flex-end;
+		}
+
+		.discount {
+			background: ${colors.SOOTHING_GREEN};
+			color: ${colors.GREEN_3};
+			${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)};
+			padding: 0.2rem 0.4rem;
+			border-radius: 2px;
+			display: inline-block;
+		}
+	}
+
+	.from-price-wrapper {
+		.final-price {
+			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+			color: ${colors.GREY_DS.G3};
+		}
+
+		.original-price {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
+		}
+	}
+	${({ isActive, isSelectedOption }) =>
+		isActive && !isSelectedOption
+			? `
+      background: ${colors.PALE_PINK};
+      border-radius: .4rem;
+      border-bottom-color: transparent;
+      &:not(.single-time-slot-mode) {
+        .slot-info {
+          .slot-info-text {
+            color: ${colors.PINK};
+          }
+        }
+        .from-price-wrapper {
+          .discount {
+            background: ${colors.WHITE};
+            color: ${colors.PINK};
+          }
+        }
+        .time-availability {
+          .time {
+            color: ${colors.PINK};
+          }
+        }
+    
+        .from-price-wrapper {
+          .right-content {
+            .final-price {
+              color: ${colors.PINK};
+            }
+          }
+        }
+      }
+      `
+			: ''};
+
+	&:hover {
+		&:not(.single-time-slot-mode) {
+			${({ isActive }) =>
+				!isActive
+					? `
+          background: ${colors.GREY_DS.G8}; 
+          border-radius: .4rem;
+      `
+					: `
+      `}
+		}
+	}
+
+	@media (max-width: 768px) {
+		padding: 1.2rem;
+		border: 0.1rem solid;
+
+		.time-availability {
+			.time {
+				font-weight: 500;
+			}
+		}
+
+		.from-price-wrapper {
+			display: grid;
+			grid-row-gap: 0.4rem;
+
+			.discount {
+				background: ${colors.SOOTHING_GREEN};
+				color: ${colors.GREEN_3};
+				${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)};
+				padding: 0.2rem 0.4rem;
+				border-radius: 2px;
+				display: inline-block;
+			}
+		}
+
+		.from-price-wrapper {
+			.final-price {
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+			}
+
+			.original-price {
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
+			}
+		}
+
+		&.single-time-slot-mode {
+			margin-top: 0;
+			width: auto;
+		}
+
+		${({ isActive }) =>
+			isActive
+				? `
+			background: ${colors.PALE_PINK};
+			color: ${colors.PINK};
+			border-color: transparent;
+			
+			.time-availability {
+				.time,
+				.single-time-slot {
+					color: ${colors.PINK};
+				}
+			}
+			
+			.from-price-wrapper {
+				.final-price,
+				.original-price {
+					color: ${colors.PINK};
+				}
+				.discount { 
+					background:${colors.SOFT_WHITE};
+					color: ${colors.PINK};
+				}
+			}
+			
+			&:not(.single-time-slot-mode) {
+				.slot-info {
+					.slot-info-text {
+						color: ${colors.PINK};
+					}
+				}
+			}
+			&.single-time-slot-mode {
+				color: ${colors.PEACHY_ORANGE}
+			}
+		`
+				: `
+			border-color: ${colors.GREY['E2']};
+		`};
+
+		box-sizing: border-box;
+		border-radius: 0.6rem;
+	}
+`;
+
+const SlotInfo = styled.div`
+	margin-bottom: 0.8rem;
+	display: flex;
+	align-items: center;
+	.booster-text {
+		color: ${colors.PEACHY_ORANGE};
+		${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
+	}
+	&& svg {
+		height: 1.2rem;
+		width: 1.2rem;
+	}
+	&& svg.min-clock path {
+		stroke: ${colors.PEACHY_ORANGE};
+	}
+	&& svg.hour-glass path {
+		fill: ${colors.PEACHY_ORANGE};
+	}
+
+	&:last-child {
+		margin-bottom: 0;
+	}
+`;
+
+const PriceBlock = styled.div`
+	display: grid;
+	align-self: start;
+	grid-area: price;
+`;
+
+const TimeListItem = ({
+	isActive,
+	timeSlot,
+	singleTimeSlotMode,
+	onDropDownItemSelect,
+	priceTag = {},
+	isSingleTour = false,
+	duration,
+	inventoryType,
+	openCloseTime,
+	isSelectedOption,
+	inventoryStructure,
+	tour,
+	inventory,
+}) => (
+	<TimeListWrapper
+		isActive={isActive}
+		isSelectedOption={isSelectedOption}
+		className={singleTimeSlotMode ? 'single-time-slot-mode' : ''}
+		onClick={
+			onDropDownItemSelect ? () => onDropDownItemSelect(timeSlot) : null
+		}
+	>
+		<div className='time-availability'>
+			<Conditional if={singleTimeSlotMode}>
+				<LP className='single-time-slot'>
+					{openCloseTime
+						? strings.VPTLI_ENTER_INFO
+						: strings.AVAILABLE_ONLY_ON_TIME}
+				</LP>
+			</Conditional>
+			<Conditional if={timeSlot !== FLEXIBLE_START_TIME}>
+				<LSpan className={`time ${isActive ? 'active' : ''}`}>
+					{getHumanReadableTime(timeSlot)}
+				</LSpan>
+			</Conditional>
+		</div>
+		<div className='slot-info'>
+			<Conditional if={openCloseTime && !singleTimeSlotMode}>
+				<SlotInfo>
+					<span className='slot-info-text'>{openCloseTime}</span>
+				</SlotInfo>
+			</Conditional>
+
+			<Conditional if={singleTimeSlotMode}>
+				<SlotInfo>
+					<TourSchedule
+						inventoryStructure={inventoryStructure}
+						tour={tour}
+						inventory={inventory}
+						singleTimeSlotMode
+					/>
+				</SlotInfo>
+			</Conditional>
+
+			<Conditional
+				if={
+					!singleTimeSlotMode &&
+					duration &&
+					inventoryType?.endsWith(
+						INVENTORY_DURATION_TYPE.FIXED_DURATION,
+					)
+				}
+			>
+				<SlotInfo>
+					<span className='slot-info-text'>
+						{strings.formatString(strings.VPVD_FIXED, duration)}
+					</span>
+				</SlotInfo>
+			</Conditional>
+		</div>
+		<Conditional if={!singleTimeSlotMode}>
+			<PriceBlock className={isActive ? `price-block` : ``}>
+				<PriceInfo priceTag={priceTag} hasSingleTour={isSingleTour} />
+			</PriceBlock>
+		</Conditional>
+	</TimeListWrapper>
+);
+
+TimeListItem.propTypes = {
+	timeSlot: PropTypes.string,
+	isActive: PropTypes.bool,
+	singleTimeSlotMode: PropTypes.bool,
+	onDropDownItemSelect: PropTypes.func,
+};
+
+export default TimeListItem;

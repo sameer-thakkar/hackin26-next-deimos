@@ -316,6 +316,7 @@ export const PlusIcon = ({ disabled }) => (
 		viewBox='0 0 32 32'
 		fill='none'
 		xmlns='http://www.w3.org/2000/svg'
+		className={disabled ? 'disabled-icon' : ''}
 	>
 		<circle
 			cx='16'
@@ -347,6 +348,7 @@ export const MinusIcon = ({ disabled }) => (
 		viewBox='0 0 32 32'
 		fill='none'
 		xmlns='http://www.w3.org/2000/svg'
+		className={disabled ? 'disabled-icon' : ''}
 	>
 		<circle
 			cx='16'

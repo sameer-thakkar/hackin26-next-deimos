@@ -1,0 +1,198 @@
+import { getFontDetailsByLabel } from '@headout/aer';
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { BOOKING_FLOW_STAGE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+import moment from 'moment';
+import Router from 'next/router';
+import PropTypes from 'prop-types';
+import React from 'react';
+import { connect } from 'react-redux';
+import colors from 'Static/typography/colors';
+import styled from 'styled-components';
+import { isFlexiStart, isSingleTourProduct } from 'Utils/bookingFlowUtils';
+import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
+import {
+	getBooking,
+	getPricing,
+	isDigitalExperienceCity,
+} from 'Utils/stateUtils';
+import TYPE_LABELS from 'Static/typography/labels';
+import { notify } from 'Components/common/notify';
+
+const StyledBottomBar = styled.div`
+	width: 100%;
+	border-radius: 1px;
+	background-color: ${colors.WHITE};
+	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
+	z-index: 1000;
+	position: fixed;
+	flex-direction: row;
+	bottom: 0;
+	left: 0;
+	padding: 1.4rem 2.4rem;
+	align-items: center;
+	display: grid;
+	grid-column-gap: 1.6rem;
+	grid-template-columns: 1fr 1fr;
+	justify-content: space-between;
+	.info {
+		display: flex;
+		flex-direction: column;
+		row-gap: 0.4rem;
+		flex: 1;
+	}
+	.tour {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+		text-align: left;
+		color: ${colors.GREY_DS.G2};
+		-webkit-box-orient: vertical;
+		display: inline;
+		-webkit-line-clamp: 1;
+		text-overflow: ellipsis;
+		overflow: hidden;
+		display: -webkit-box;
+	}
+
+	.date-time {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+		color: ${colors.GREY_DS.G3};
+	}
+`;
+
+const Button = styled.div`
+	background-color: ${colors.PINK};
+	display: flex;
+	padding: 1.2rem 5rem;
+	height: fit-content;
+	align-self: center;
+	text-align: center;
+	border-radius: 0.8rem;
+	cursor: pointer;
+	box-shadow: 0px 8px 15px rgba(236, 25, 67, 0.3);
+	justify-content: center;
+
+	.button-text {
+		color: ${colors.WHITE};
+		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+	}
+`;
+
+const BottomBarElements = ({
+	booking,
+	error,
+	show,
+	id,
+	nextUrl,
+	nextRoute,
+	pricing,
+	isDigitalExperienceCity,
+	isDiscountedFutureProduct,
+	instantCheckout,
+}) => {
+	const onClick = () => {
+		if (error) {
+			notify.show(error, 'error', 3000);
+		} else if (nextUrl) {
+			Router.push(nextRoute, nextUrl);
+		} else {
+			const stage = BOOKING_FLOW_STAGE.CHECKOUT;
+			Router.push({ id, stage });
+		}
+	};
+
+	/* Subtitle displays: 1. Date time in Fixed start case & Mt. Only time in Fixed start & St case.
+	 * Don't display anything if flexi start and St.
+	 * */
+	const getSubtitleText = () => {
+		const { selectedDate, selectedTime, selectedTourId } = booking;
+		if (!selectedDate || !selectedTime || !selectedTourId) {
+			return '--:-- --';
+		}
+		const isFlexStart = isFlexiStart(getTourFromTourId(selectedTourId));
+		const hasSingleTour = isSingleTourProduct(
+			pricing.get('inventoryStructure'),
+		);
+		if (isFlexStart) {
+			return null;
+		}
+		const timeZone = isDigitalExperienceCity
+			? getLocalTimezoneSuffix()
+			: '';
+		const localDateTime = moment(`${selectedDate} ${selectedTime || ''}`);
+		return hasSingleTour
+			? localDateTime.format(`LT [${timeZone}]`)
+			: localDateTime.format(`MMM D, LT [${timeZone}]`);
+	};
+
+	const getTourFromTourId = tourId =>
+		pricing.getIn(['tourMap', String(tourId), 0]);
+
+	/**
+	 * Title displays:
+	 * 1. Tour name in Mt case
+	 * 2. Date in St case
+	 */
+	const getTitleText = () => {
+		const { selectedDate, selectedTourId } = booking;
+		if (!selectedTourId) {
+			return null;
+		}
+		if (
+			isSingleTourProduct(pricing.get('inventoryStructure')) &&
+			!isDiscountedFutureProduct
+		) {
+			return selectedDate && !instantCheckout
+				? moment(selectedDate).format('ddd, MMM D, YYYY')
+				: null;
+		}
+		return getTourFromTourId(selectedTourId)?.get('variantName');
+	};
+
+	return (
+		/* Note: Fix: Always append wrapper in class-name for top level div class */
+		<StyledBottomBar className={show ? 'bottom-bar-show' : ''}>
+			<div className='info'>
+				<LSpan className='tour'>{getTitleText()}</LSpan>
+				<Conditional
+					if={!(isDiscountedFutureProduct || instantCheckout)}
+				>
+					<LSpan className='date-time block'>
+						{getSubtitleText()}
+					</LSpan>
+				</Conditional>
+			</div>
+			<Button onClick={onClick}>
+				<LSpan className='block button-text'>{strings.NEXT}</LSpan>
+			</Button>
+		</StyledBottomBar>
+	);
+};
+
+BottomBarElements.PropTypes = {
+	id: PropTypes.string,
+	booking: PropTypes.object,
+	pricing: PropTypes.object,
+	nextUrl: PropTypes.string,
+	nextRoute: PropTypes.string,
+	replaceUrl: PropTypes.bool,
+	show: PropTypes.bool,
+	onClick: PropTypes.func,
+	isDigitalExperienceCity: PropTypes.bool,
+	isDiscountedFutureProduct: PropTypes.bool,
+};
+
+BottomBarElements.defaultProps = {
+	replaceUrl: false,
+};
+
+const mapStateToProps = (state, ownProps) => ({
+	id: ownProps.id,
+	booking: getBooking(state, ownProps.id),
+	pricing: getPricing(state, ownProps.id),
+	isDigitalExperienceCity: isDigitalExperienceCity(state),
+});
+
+const BottomBar = connect(mapStateToProps)(BottomBarElements);
+
+export default BottomBar;

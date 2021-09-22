@@ -1,5 +1,6 @@
 /* Node Dependencies */
 import React from 'react';
+import dynamic from 'next/dynamic';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
@@ -7,112 +8,139 @@ import Router, { withRouter } from 'next/router';
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
 import { notify } from 'Components/common/notify';
-const SelectScreenDesktop = dynamic(
-	() => import('Containers/desktop/selectScreen'),
-	{
-		loading: () => <PageLoader />,
-	},
-);
 const ComboSelectScreenDesktop = dynamic(
 	() => import('Containers/desktop/comboSelectScreen'),
 	{
-		loading: () => <PageLoader />,
+		loading: PageLoader,
 	},
 );
 const ComboSelectScreenMobile = dynamic(
 	() => import('Containers/mobile/comboSelectScreen'),
 	{
-		loading: () => <PageLoader />,
+		loading: PageLoader,
 	},
 );
 const CheckoutScreenDesktop = dynamic(
 	() => import('Containers/desktop/checkoutWrapper'),
 	{
-		loading: () => <PageLoader />,
+		loading: PageLoader,
 	},
 );
 const SvgSelectScreenDesktop = dynamic(
 	() => import('Containers/desktop/svgSelectScreen'),
 	{
-		loading: () => <PageLoader />,
+		loading: PageLoader,
 	},
 );
 const SvgTourScreenDesktop = dynamic(
 	() => import('Containers/desktop/svgTourScreen'),
 	{
-		loading: () => <PageLoader />,
+		loading: PageLoader,
 	},
 );
 const SeatmapSelectScreenDesktop = dynamic(
 	() => import('Containers/desktop/seatmapSelectScreen'),
 	{
-		loading: () => <PageLoader />,
+		loading: PageLoader,
 	},
 );
 const SeatmapTourScreenDesktop = dynamic(
 	() => import('Containers/desktop/seatmapTourScreen'),
 	{
-		loading: () => <PageLoader />,
+		loading: PageLoader,
 	},
 );
 const SeatmapCheckoutScreenMobile = dynamic(
 	() => import('Containers/mobile/seatmapCheckoutScreen'),
 	{
-		loading: () => <PageLoader />,
-	},
-);
-const SelectScreenMobile = dynamic(
-	() => import('Containers/mobile/selectScreen'),
-	{
-		loading: () => <PageLoader />,
-	},
-);
-const SelectTimeScreenMobile = dynamic(
-	() => import('Containers/mobile/selectTimeScreen'),
-	{
-		loading: () => <PageLoader />,
-	},
-);
-const SelectPaxScreenMobile = dynamic(
-	() => import('Containers/mobile/selectPaxScreen'),
-	{
-		loading: () => <PageLoader />,
+		loading: PageLoader,
 	},
 );
 const SvgSelectScreenMobile = dynamic(
 	() => import('Containers/mobile/svgSelectScreen'),
 	{
-		loading: () => <PageLoader />,
+		loading: PageLoader,
 	},
 );
 const SvgTourScreenMobile = dynamic(
 	() => import('Containers/mobile/svgTourScreen'),
 	{
-		loading: () => <PageLoader />,
+		loading: PageLoader,
 	},
 );
 const SvgSelectPaxScreen = dynamic(
 	() => import('Containers/mobile/svgSelectPaxScreen'),
 	{
-		loading: () => <PageLoader />,
+		loading: PageLoader,
 	},
 );
 const SeatmapSelectScreenMobile = dynamic(
 	() => import('Containers/mobile/seatmapSelectScreen'),
 	{
-		loading: () => <PageLoader />,
+		loading: PageLoader,
 	},
 );
 const SeatmapTourScreenMobile = dynamic(
 	() => import('Containers/mobile/seatmapTourScreen'),
 	{
-		loading: () => <PageLoader />,
+		loading: PageLoader,
 	},
 );
 const CheckoutScreenMobile = dynamic(
 	() => import('Containers/mobile/checkoutScreen'),
 	{
-		loading: () => <PageLoader />,
+		loading: PageLoader,
+	},
+);
+const SelectScreenDesktopLegacy = dynamic(
+	() => import('Containers/desktop/selectScreen'),
+	{
+		loading: PageLoader,
+	},
+);
+const SelectScreenDesktopRevamped = dynamic(
+	() => import('Containers/desktop/selectScreenRevamped'),
+	{
+		loading: PageLoader,
+	},
+);
+
+const SelectScreenMobileLegacy = dynamic(
+	() => import('Containers/mobile/selectScreen'),
+	{
+		loading: PageLoader,
+	},
+);
+const SelectScreenMobileRevamped = dynamic(
+	() => import('Containers/mobile/selectScreenRevamped'),
+	{
+		loading: PageLoader,
+	},
+);
+
+const SelectTimeScreenMobileLegacy = dynamic(
+	() => import('Containers/mobile/selectTimeScreen'),
+	{
+		loading: PageLoader,
+	},
+);
+const SelectTimeScreenMobileRevamped = dynamic(
+	() => import('Containers/mobile/selectTimeScreenRevamped'),
+	{
+		loading: PageLoader,
+	},
+);
+
+const SelectPaxScreenMobileLegacy = dynamic(
+	() => import('Containers/mobile/selectPaxScreen'),
+	{
+		loading: PageLoader,
+	},
+);
+const SelectPaxScreenMobileRevamped = dynamic(
+	() => import('Containers/mobile/selectPaxScreenRevamped'),
+	{
+		loading: PageLoader,
 	},
 );
 
@@ -121,8 +149,15 @@ import PlatformUtils from 'Utils/platformUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 /* Constants */
-import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
-import dynamic from 'next/dynamic';
+import {
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_SUBSTAGE,
+	COOKIE,
+} from 'Constants/constants';
+import { getSandboxID } from 'Utils/stateUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import withCookies from 'HOC/withCookies';
 
 const BookingFlowRouteScreen = props => {
 	const {
@@ -132,6 +167,8 @@ const BookingFlowRouteScreen = props => {
 		isCombo,
 		comboStep,
 		comboSubstep,
+		sandboxId,
+		cookies,
 	} = props;
 	if (errorMessageToShow) {
 		notify.show(errorMessageToShow, 'error', 8000);
@@ -142,6 +179,19 @@ const BookingFlowRouteScreen = props => {
 	let finalStage = `${stageAsPerUrl}${
 		subStageAsPerUrl ? subStageAsPerUrl : ''
 	}`;
+	const selectScreenVariantFromCookie = cookies?.get(
+		COOKIE.SELECT_SCREEN_VARIANT,
+	);
+	const showRevampedFlow = React.useMemo(() => {
+		return (
+			(selectScreenVariantFromCookie ||
+				getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.SELECT_SCREEN_REVAMP,
+					sandboxId,
+				)) === VARIANTS.REVAMPED_SELECT_SCREEN
+		);
+	}, [sandboxId, selectScreenVariantFromCookie]);
+
 	if (calculatedLocationFromQuery) {
 		const {
 			calculatedRoute,
@@ -165,16 +215,20 @@ const BookingFlowRouteScreen = props => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const desktopSelectStage = isCombo ? (
 		<ComboSelectScreenDesktop startingStep={comboStep} />
+	) : showRevampedFlow ? (
+		<SelectScreenDesktopRevamped />
 	) : (
-		<SelectScreenDesktop />
+		<SelectScreenDesktopLegacy />
 	);
 	const mobileSelectStage = isCombo ? (
 		<ComboSelectScreenMobile
 			startingStep={comboStep}
 			startingSubstep={comboSubstep}
 		/>
+	) : showRevampedFlow ? (
+		<SelectScreenMobileRevamped />
 	) : (
-		<SelectScreenMobile />
+		<SelectScreenMobileLegacy />
 	);
 
 	switch (finalStage) {
@@ -182,17 +236,25 @@ const BookingFlowRouteScreen = props => {
 			return isDesktop ? desktopSelectStage : mobileSelectStage;
 
 		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.TIME}`:
-			return isDesktop ? null : (
-				<SelectScreenMobile>
-					<SelectTimeScreenMobile />
-				</SelectScreenMobile>
+			return isDesktop ? null : showRevampedFlow ? (
+				<SelectScreenMobileRevamped>
+					<SelectTimeScreenMobileRevamped />
+				</SelectScreenMobileRevamped>
+			) : (
+				<SelectScreenMobileLegacy>
+					<SelectTimeScreenMobileLegacy />
+				</SelectScreenMobileLegacy>
 			);
 
 		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.PAX}`:
-			return isDesktop ? null : (
-				<SelectScreenMobile>
-					<SelectPaxScreenMobile />
-				</SelectScreenMobile>
+			return isDesktop ? null : showRevampedFlow ? (
+				<SelectScreenMobileRevamped>
+					<SelectPaxScreenMobileRevamped />
+				</SelectScreenMobileRevamped>
+			) : (
+				<SelectScreenMobileLegacy>
+					<SelectPaxScreenMobileLegacy />
+				</SelectScreenMobileLegacy>
 			);
 
 		case BOOKING_FLOW_STAGE.CHECKOUT:
@@ -260,11 +322,12 @@ const mapStateToProps = (state, ownProps) => {
 	const location = getLocationObjectFromRouter(params, pathname, asPath);
 	return {
 		location,
+		sandboxId: getSandboxID(state),
 	};
 };
 
 const BookingFlowRoute = withRouter(
-	connect(mapStateToProps, null)(BookingFlowRouteScreen),
+	withCookies(connect(mapStateToProps, null)(BookingFlowRouteScreen)),
 );
 
 export default BookingFlowRoute;

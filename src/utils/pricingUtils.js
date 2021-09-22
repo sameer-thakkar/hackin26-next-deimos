@@ -195,6 +195,26 @@ export const getPriceTag = (inventory, priceProfileMap, currency) => {
 	);
 };
 
+export const getListingPrice = (inventory, priceProfileMap, currency) => {
+	if (!currency) return null;
+	const priceTag = getPriceTag(inventory, priceProfileMap, currency);
+	if (!priceTag) return null;
+	const {
+		price: finalPrice,
+		originalPrice,
+		discount,
+		discountInPercent,
+		currency: { code: currencyCode },
+	} = priceTag;
+	return {
+		finalPrice,
+		originalPrice,
+		discount,
+		discountInPercent,
+		currencyCode,
+	};
+};
+
 export const getMinPriceTag = (inventories, priceProfileMap, currency) => {
 	if (!inventories || inventories.size === 0) return null;
 

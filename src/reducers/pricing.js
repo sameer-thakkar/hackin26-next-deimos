@@ -110,8 +110,10 @@ const convertInventoryToLocalTime = (apiJSON, inventoryTimeZone) => {
 			originalStartTime,
 			...inventory
 		}) => {
-			const { date: localStartDate, time: localStartTime } =
-				toLocalDateTime(startDate, startTime, inventoryTimeZone);
+			const {
+				date: localStartDate,
+				time: localStartTime,
+			} = toLocalDateTime(startDate, startTime, inventoryTimeZone);
 			const { time: localOriginalStartTime } = toLocalDateTime(
 				startDate,
 				originalStartTime,
@@ -170,10 +172,12 @@ const createPricingFromJson = (pricingJson, variantId) => {
 		x.get('tourId'),
 	);
 	const inventoryMap = createInventoryMapByDateTour(inventoryMapByDate);
-	const inventoryMapByDateTime =
-		createInventoryMapByDateTime(inventoryMapByDate);
-	const inventoryMapByTourDate =
-		createInventoryMapByTourDate(inventoryMapByTour);
+	const inventoryMapByDateTime = createInventoryMapByDateTime(
+		inventoryMapByDate,
+	);
+	const inventoryMapByTourDate = createInventoryMapByTourDate(
+		inventoryMapByTour,
+	);
 	const sortedInventoryDates = new List(
 		inventoryMap.keySeq().toArray().sort(),
 	);
@@ -198,6 +202,7 @@ const createPricingFromJson = (pricingJson, variantId) => {
 		sortedInventoryDates,
 		sortedInventoryDatesByTour,
 		inventoryStructure,
+		inventoryMapByDate,
 		...otherPricingProps,
 	});
 };

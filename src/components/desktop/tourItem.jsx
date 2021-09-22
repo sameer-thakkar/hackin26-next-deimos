@@ -16,6 +16,7 @@ import {
 	ChevronRedSvg,
 	ChevronWhiteSvg,
 } from 'Assets/svg/desktop/bookingPage';
+import { VARIANTS } from 'Constants/experiments';
 
 class TourItem extends React.Component {
 	static propTypes = {
@@ -119,6 +120,7 @@ class TourItem extends React.Component {
 		trackEvent({
 			eventName: 'Next Availability Clicked',
 			tourGroupId: id,
+			'Select Screen Variant': VARIANTS.LEGACY_SELECT_SCREEN,
 		});
 		if (selectedDate !== nextAvailableJsDate) {
 			setNextAvailableDate({ id, date: nextAvailableJsDate });

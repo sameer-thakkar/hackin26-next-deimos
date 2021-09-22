@@ -1,0 +1,373 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import { TextBlock, getFontDetailsByLabel } from '@headout/aer';
+import styled from 'styled-components';
+import { connect } from 'react-redux';
+import TourSchedule from './tourScheduleRevamped';
+import Conditional from '../common/conditional';
+import { isFlexiStart } from 'Utils/bookingFlowUtils';
+import { strings } from 'Constants/strings';
+import { FLEXIBLE_START_TIME } from 'Constants/constants';
+import { trackEvent } from 'Utils/analytics';
+import { InfoIcon, TickSvg } from 'Assets/svg/selectScreen';
+import PriceBlock from 'Components/common/priceBlock';
+import ReactMarkdown from 'react-markdown';
+import htmlParser from 'react-markdown/plugins/html-parser';
+
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+import {
+	getSelectedVariantId,
+	isDigitalExperienceCity as isDigitalExperienceCityfromStateUtils,
+} from 'Utils/stateUtils';
+import { getListingPrice } from 'Utils/pricingUtils';
+import { VARIANTS } from 'Constants/experiments';
+import PlatformUtils from 'Utils/platformUtils';
+import useWindowSize from 'Hooks/useWindowSize';
+
+const TourItemWrapper = styled.div`
+	padding: 1.6rem;
+	box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
+	border-radius: 0.8rem;
+	display: grid;
+	grid-template-rows: 1fr ${({ contentHeight, hasContent }) =>
+			contentHeight ? `${contentHeight}px` : hasContent ? 'auto' : ''};
+	grid-row-gap: 1.6rem;
+	align-content: start;
+
+	&.default-auto-height {
+		grid-template-rows: 1fr auto;
+	}
+`;
+
+const PriceWrapper = styled.div`
+	${({ isAvailable }) => (isAvailable ? `` : `filter: grayscale(1);`)};
+	.tour-scratch-price {
+		color: ${colors.GREY_DS.G4};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
+	}
+	.tour-price {
+		color: ${({ isAvailable }) =>
+			isAvailable ? colors.GREY_DS.G2 : colors.GREY_DS.G4};
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+	}
+`;
+
+const Button = styled.button`
+	padding: 1rem 1rem;
+	border: 0.1rem solid
+		${props => (props.selected ? colors.PALE_PINK : colors.PINK)};
+	border-radius: 4px;
+	cursor: pointer;
+	background-color: ${props =>
+		props.selected ? colors.PALE_PINK : colors.WHITE};
+	color: ${colors.PINK};
+	text-align: center;
+	display: grid;
+	grid-column-gap: 0.4rem;
+	grid-auto-flow: column;
+	justify-content: center;
+	align-items: center;
+
+	&:hover {
+		background-color: ${colors.PALE_PINK};
+		color: ${colors.PINK};
+	}
+
+	&:disabled {
+		background-color: ${colors.GREY_DS.G7};
+		color: ${colors.GREY_DS.G4a};
+		border-color: ${colors.GREY_DS.G7};
+	}
+
+	.select-text {
+		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
+		text-transform: capitalize;
+		border: none;
+	}
+
+	.tick-svg {
+		width: 1.6rem;
+		height: 1.6rem;
+		display: ${props => (props.selected ? 'initial' : 'none')};
+		path {
+			stroke: ${colors.PINK};
+		}
+	}
+
+	@media (max-width: 768px) {
+		svg.tick-svg {
+			display: none;
+		}
+	}
+`;
+
+const Content = styled.div`
+	border-top: 0.1rem dashed ${colors.GREY_DS.G6};
+	margin-top: -0.4rem;
+	padding-top: 1.2rem;
+	color: ${colors.GREY_DS.G3};
+	ul {
+		list-style: square;
+		margin-left: 1.6rem;
+		li {
+			margin-bottom: 1rem;
+			::marker {
+				font-size: 10px;
+				color: ${colors.GREY_DS.G2};
+			}
+			${getFontDetailsByLabel(TYPE_LABELS.LIST_REGULAR)};
+		}
+		li:last-child {
+			margin-bottom: 0;
+		}
+	}
+	&& > *,
+	&& a {
+		${getFontDetailsByLabel(TYPE_LABELS.LIST_REGULAR)};
+	}
+	&& a {
+		text-decoration: underline;
+	}
+`;
+
+const SoldoutText = styled.div`
+	color: ${colors.GREY_DS.G2};
+	text-transform: capitalize;
+	margin-bottom: -0.4rem;
+`;
+
+const NextAvailableCTA = styled.div`
+	cursor: pointer;
+	display: grid;
+	grid-template-columns: auto auto;
+	grid-column-gap: 0.4rem;
+	align-items: center;
+	justify-content: left;
+	color: ${colors.PEACHY_ORANGE};
+	svg {
+		height: 1.6rem;
+		width: 1.6rem;
+		path {
+			stroke: ${colors.PEACHY_ORANGE};
+		}
+	}
+`;
+
+const CardHead = styled.div`
+	display: grid;
+	grid-row-gap: 1.6rem;
+	grid-template-rows: auto auto 1fr;
+`;
+
+const PriceCTAWrapper = styled.div`
+	display: grid;
+	grid-row-gap: 1.6rem;
+	align-self: end;
+`;
+
+const Body = styled.div`
+	grid-row-gap: 1.6rem;
+	display: grid;
+`;
+
+const TourItemElements = ({
+	id,
+	selectedDate,
+	setNextAvailableDate,
+	setNextAvailableTime,
+	nextAvailable,
+	onNextAvailableClick,
+	tour,
+	isAvailable,
+	inventory,
+	currency,
+	priceProfileMap,
+	inventoryStructure,
+	isDigitalExperienceCity,
+	tourId,
+	variantId,
+	onTourItemClick,
+	tourBodyHeight,
+	setTourBodyHeight,
+	selectedVariantId,
+}) => {
+	const { variantInfo, variantName: name } = tour;
+	const isFlexi = isFlexiStart(tour);
+	const contentRef = React.useRef(null);
+	const { width: windowWidth } = useWindowSize();
+	const isSelected = selectedVariantId === variantId;
+
+	React.useLayoutEffect(() => {
+		// this effect sets the content height across all cards, to make
+		// all cards consistent. at the time, i exhausted all CSS only methods.
+		// default-auto-height className ensures clientHeight calculated is not contentHeight from prev render.
+		contentRef?.current?.parentElement?.classList?.add(
+			'default-auto-height',
+		);
+		setTimeout(() => {
+			const currentMaxHeight = Math.max(
+				tourBodyHeight || 0,
+				contentRef?.current?.clientHeight,
+			);
+			if (currentMaxHeight !== tourBodyHeight)
+				setTourBodyHeight(currentMaxHeight);
+			contentRef?.current?.parentElement?.classList?.remove(
+				'default-auto-height',
+			);
+		}, 100);
+	}, [contentRef, setTourBodyHeight, windowWidth, tourBodyHeight]);
+
+	const onTourSelect = () => {
+		if (isAvailable) {
+			const { startTime, startDate } = inventory;
+			onTourItemClick(tourId, variantId, startTime, startDate);
+		}
+	};
+
+	// Clicking on the non-available tour will set the next available date and time
+	const handleNonAvailableTour = isFlexi => {
+		const { nextAvailableJsDate, nextAvailableJsTime } = nextAvailable;
+		trackEvent({
+			eventName: 'Next Availability Clicked',
+			tourGroupId: id,
+			'Select Screen Variant': VARIANTS.REVAMPED_SELECT_SCREEN,
+		});
+		onNextAvailableClick();
+		if (selectedDate !== nextAvailableJsDate) {
+			setNextAvailableDate({ id, date: nextAvailableJsDate });
+		} else {
+			setNextAvailableTime({
+				id,
+				time: isFlexi ? FLEXIBLE_START_TIME : nextAvailableJsTime,
+			});
+		}
+	};
+
+	const isTourSelectable = PlatformUtils.isDesktop();
+	const showNextAvailable = !isAvailable && nextAvailable?.nextAvailableDate;
+
+	return (
+		<TourItemWrapper
+			contentHeight={tourBodyHeight}
+			isAvailable={isAvailable}
+			hasContent={!!variantInfo}
+			showNextAvailable={showNextAvailable}
+		>
+			<CardHead>
+				<TextBlock
+					className='block'
+					typeSetLabel={TYPE_LABELS.HEADING_SMALL}
+				>
+					{name}
+				</TextBlock>
+
+				<div className='descriptors'>
+					<TourSchedule
+						showTimezone={isDigitalExperienceCity}
+						inventoryStructure={inventoryStructure}
+						tour={tour}
+						inventory={inventory}
+					/>
+				</div>
+
+				<PriceCTAWrapper>
+					<PriceWrapper isAvailable={isAvailable}>
+						<PriceBlock
+							listingPrice={getListingPrice(
+								inventory,
+								priceProfileMap,
+								currency,
+							)}
+							showSavings
+							noPriceFallback={
+								<SoldoutText>
+									<TextBlock
+										className='block'
+										typeSetLabel={TYPE_LABELS.HEADING_XS}
+									>
+										{strings.CMN_SOLD_OUT?.toLowerCase()}
+									</TextBlock>
+								</SoldoutText>
+							}
+						/>
+					</PriceWrapper>
+
+					<Button
+						selected={isTourSelectable && isAvailable && isSelected}
+						disabled={!isAvailable}
+						onClick={isAvailable ? onTourSelect : null}
+					>
+						<TickSvg className='tick-svg' />
+						<span className='select-text'>
+							{isAvailable
+								? isTourSelectable && isSelected
+									? strings.SELECTED
+									: strings.CMN_SELECT?.toLowerCase()
+								: strings.NOT_AVAILABLE}
+						</span>
+					</Button>
+				</PriceCTAWrapper>
+			</CardHead>
+			<Body ref={contentRef}>
+				<Conditional if={showNextAvailable}>
+					<NextAvailableCTA
+						onClick={() => handleNonAvailableTour(isFlexi)}
+					>
+						<InfoIcon />
+						<TextBlock
+							as='span'
+							color={colors.PEACHY_ORANGE}
+							className='block'
+							typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL_HEAVY}
+						>
+							{`${strings.NEXT_AVAILABLE} ${nextAvailable?.nextAvailableDate}`}
+						</TextBlock>
+					</NextAvailableCTA>
+				</Conditional>
+				<Conditional if={variantInfo}>
+					<Content>
+						<ReactMarkdown
+							escapeHtml={false}
+							astPlugins={[htmlParser()]}
+							source={variantInfo}
+						/>
+					</Content>
+				</Conditional>
+			</Body>
+		</TourItemWrapper>
+	);
+};
+
+TourItemElements.PropTypes = {
+	id: PropTypes.string,
+	tour: PropTypes.object,
+	inventory: PropTypes.object, // can be null also
+	isAvailable: PropTypes.bool.isRequired,
+	tourId: PropTypes.string.isRequired,
+	variantId: PropTypes.string.isRequired,
+	nextAvailable: PropTypes.object,
+	currency: PropTypes.object.isRequired,
+	priceProfileMap: PropTypes.object.isRequired,
+	onTourItemClick: PropTypes.func.isRequired,
+	selectedDate: PropTypes.string.isRequired,
+	selectedTime: PropTypes.string.isRequired,
+	setNextAvailableTime: PropTypes.func,
+	setNextAvailableDate: PropTypes.func,
+	isSelected: PropTypes.bool,
+};
+
+const mapStateToProps = (state, ownProps) => {
+	const selectedVariantId = getSelectedVariantId(state, ownProps.id);
+	const isDigitalExperienceCity = isDigitalExperienceCityfromStateUtils(
+		state,
+	);
+	return {
+		selectedVariantId,
+		isDigitalExperienceCity,
+	};
+};
+
+const TourItem = connect(mapStateToProps, null)(TourItemElements);
+
+export default TourItem;

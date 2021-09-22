@@ -1,0 +1,539 @@
+/* Node Dependencies */
+import React from 'react';
+import Router from 'next/router';
+import PropTypes from 'prop-types';
+import { connect } from 'react-redux';
+import styled from 'styled-components';
+import { List, Map } from 'immutable';
+import moment from 'moment';
+import withCookies from 'HOC/withCookies';
+import { getFontDetailsByLabel } from '@headout/aer';
+
+/* Components/Containers */
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import DualMonthCalendar from 'Containers/desktop/dualMonthCalendarRevamped';
+import TourDateButton from 'Components/common/tourDateButtonRevamped';
+import Conditional from 'Components/common/conditional';
+
+/* Utilities */
+import PlatformUtils from 'Utils/platformUtils';
+import {
+	getAnalyticsFlowType,
+	getBookingFlowRoute,
+	getBookingFlowUrl,
+	isSingleTourProduct,
+} from 'Utils/bookingFlowUtils';
+import { getBooking, getCitiesMap, getPricing } from 'Utils/stateUtils';
+import { trackEvent } from 'Utils/analytics';
+import {
+	getListingPriceFromPriceProfile,
+	getPriceTag,
+} from 'Utils/pricingUtils';
+import { floorPrice, formatPrice } from 'Utils/gen';
+import { computeDaysTillExperience } from 'Utils/dateUtils';
+
+/* Actions */
+import { setBookingDate } from 'Actions/booking';
+
+/* Constants */
+import { strings } from 'Constants/strings';
+import { VARIANTS } from 'Constants/experiments';
+import { BOOKING_FLOW_STAGE, TOUR_FLOW_TYPE } from 'Constants/constants';
+
+/* Assets */
+import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
+
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+
+const SHOW_MAX_DATES = 7;
+const SHOW_MAX_DATES_COMPARISION_TABLE = 4;
+
+const MoreDatesButtonWrapper = styled.div`
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	text-align: center;
+	align-items: center;
+	width: 7.8rem;
+	padding: 1rem 1rem 1.2rem;
+	border: 1px solid ${colors.WHITE};
+	background-color: ${props =>
+		props.isSelected ? colors.PALE_PINK : colors.WHITE};
+	cursor: pointer;
+	border-radius: 8px;
+	position: relative;
+	pointer-events: ${props => (props.isCalendarOpen ? 'none' : 'auto')};
+
+	.more-dates-button {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		text-align: center;
+		align-items: center;
+
+		.more-dates-button-text {
+			margin-top: 0.5rem;
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+		}
+	}
+	.booking-calendar-container-dual-month {
+		right: unset;
+	}
+
+	.more-dates-button-text {
+		span {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+			text-decoration: underline;
+			width: min-content;
+			display: inline-block;
+		}
+	}
+
+	&:hover {
+		border: 1px solid ${colors.GREY['DA']};
+		border-color: ${props =>
+			props.isSelected ? colors.PINK : colors.GREY['DA']};
+	}
+
+	svg {
+		height: 2rem;
+		width: 2rem;
+
+		path {
+			stroke: ${colors.GREY['44']};
+		}
+	}
+
+	@media (min-width: 1024px) and (max-width: 1200px) {
+		svg {
+			height: 2.5rem;
+			width: 2.5rem;
+		}
+	}
+
+	@media (max-width: 768px) {
+		margin-right: 0;
+		right: 0;
+		z-index: 1;
+		width: 5.8rem;
+		height: 7rem;
+
+		.more-dates-button::after {
+			content: '';
+			display: block;
+			height: 100%;
+			background: white;
+			width: 1rem;
+			position: absolute;
+			right: -1.1rem;
+		}
+
+		.more-dates-button {
+			.more-dates-button-text {
+				margin-top: 0.4rem;
+
+				span {
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
+				}
+			}
+		}
+	}
+`;
+
+const DateListWrapper = styled.div`
+	position: relative;
+
+	.date-list-container {
+		padding: 0;
+		display: grid;
+		grid-auto-flow: column;
+		align-items: end;
+		grid-column-gap: 1.4rem;
+		grid-auto-columns: max-content;
+		.month-text {
+			display: none;
+		}
+	}
+
+	@media (max-width: 768px) {
+		padding: 0 2.4rem;
+		margin: 0 -2.4rem;
+		.date-list-container {
+			grid-column-gap: 0;
+			overflow: scroll;
+			padding: 0 2.4rem;
+		}
+	}
+`;
+
+class HorizontalDateList extends React.PureComponent {
+	static getDateStrFromMomentDate(date) {
+		return date.format('YYYY-MM-DD');
+	}
+
+	static shouldShowMonth(prevDate, currDate) {
+		if (!PlatformUtils.isDesktop()) return false;
+		if (!prevDate) return true; // First element always show month
+		if (moment(prevDate).month() !== moment(currDate).month()) return true; // Month changed, assuming sorted.
+		return false;
+	}
+
+	static propTypes = {
+		id: PropTypes.string,
+		pricing: PropTypes.object,
+		selectedDate: PropTypes.string,
+		onDateChange: PropTypes.func,
+		onClickMoreDates: PropTypes.func,
+		onClose: PropTypes.func,
+		isCalendarOpen: PropTypes.bool,
+		cookies: PropTypes.object,
+	};
+
+	constructor(props) {
+		super(props);
+		const { selectedDate, pricing } = this.props;
+		const toStartDate = this.getFirstDateToShow(selectedDate);
+		// Calculate dates that actually should be displayed in horizontal date list
+		this.datesToDisplay = this.getDatesToDisplay({ toStartDate });
+
+		// Compute is each date sold out or not to avoid computation
+		this.isDateSoldOutMap = this.computeIsDateSoldOutMap();
+		// Auto Select First date if available, but only if no date selected
+		const { inventoryMap } = pricing;
+		const firstDateToDisplay = this.datesToDisplay.get(0);
+		// Hack for opening calendar on Desktop for specific TGIDs
+		if (inventoryMap.get(firstDateToDisplay) && !selectedDate) {
+			this.onDateBlockClick(firstDateToDisplay);
+		}
+	}
+
+	state = {
+		isSingleCalendarMonth: false,
+	};
+
+	componentDidMount() {
+		const { selectedDate, pricing } = this.props;
+		const toStartDate = this.getFirstDateToShow(this.props.selectedDate);
+
+		// Calculate dates that acutally should be displayed in horizontal date list
+		this.datesToDisplay = this.getDatesToDisplay({ toStartDate });
+
+		// Compute is each date sold out or not to avoid computation
+		this.isDateSoldOutMap = this.computeIsDateSoldOutMap();
+		// Auto Select First date if available, but only if no date selected
+		const { inventoryMap } = pricing;
+		const firstDateToDisplay = this.datesToDisplay.get(0);
+		// Hack for opening calendar on Desktop for specific TGIDs
+		if (inventoryMap.get(firstDateToDisplay) && !selectedDate) {
+			this.onDateBlockClick(firstDateToDisplay);
+		}
+	}
+
+	componentWillUpdate(nextProps) {
+		// If the user changed selected date via calendar, we will need to update horizontal list.
+		// In the case, list should start with the date selected => date in booking store.
+		const currSelectedDate = nextProps.selectedDate;
+		if (
+			currSelectedDate &&
+			this.datesToDisplay &&
+			!this.datesToDisplay.find(date => date === currSelectedDate)
+		) {
+			const toStartDate = this.getFirstDateToShow(nextProps.selectedDate);
+			this.datesToDisplay = this.getDatesToDisplay({ toStartDate });
+			this.dateScroll.scrollLeft = 0;
+		} else if (!nextProps.isCalendarOpen && this.props.isCalendarOpen) {
+			const datesToDisplay = this.datesToDisplay.toArray();
+			const index = datesToDisplay.indexOf(currSelectedDate);
+			const width = this.dateScroll.scrollWidth;
+			this.dateScroll.scrollLeft =
+				((index - 1.5) / (datesToDisplay.length + 1)) * width; // To align it to center
+		}
+	}
+
+	onDateBlockClick = key => {
+		const { id, pricing, onDateChange, isComparisonTable } = this.props;
+		const { inventoryMap } = pricing;
+		const invList = inventoryMap.get(key);
+		if (!invList) {
+			return;
+		}
+		onDateChange({ id, date: key, isComparisonTable });
+	};
+
+	trackDateSelected = ({ date, tourIds, tourId, id }) => {
+		const { pricing } = this.props;
+		trackEvent({
+			eventName: 'Experience Date Selected',
+			'Experience Date': date,
+			Ranking: tourIds.indexOf(Number(tourId)) + 1,
+			'No of Tours': tourIds?.size,
+			'Tour Group Id': id,
+			'Tour Id': tourId,
+			'Flow Type': getAnalyticsFlowType(pricing),
+			'Select Screen Variant': VARIANTS.REVAMPED_SELECT_SCREEN,
+		});
+	};
+
+	sendComparisonTableDateSelectedEvent = dateStr => {
+		const {
+			id,
+			citiesMap,
+			comparisonTableProductInfo: { cityCode },
+		} = this.props;
+		const timeZone = citiesMap.getIn([cityCode, 'timeZone']);
+		trackEvent({
+			eventName: 'Experience Date Selected',
+			'Tour Group ID': Number(id),
+			'Flow Type': 'Comparison Table',
+			'Experience Date': dateStr,
+			'Lead Time Days': computeDaysTillExperience(dateStr, timeZone),
+		});
+	};
+
+	goToBookingFlow = dateStr => {
+		const { id, lang } = this.props;
+		this.sendComparisonTableDateSelectedEvent(dateStr);
+		const stage = BOOKING_FLOW_STAGE.SELECT;
+
+		Router.push(
+			getBookingFlowRoute({ id, lang, stage, date: dateStr }),
+			getBookingFlowUrl({ id, lang, stage, date: dateStr }),
+		);
+	};
+
+	onClickMoreDates = () => {
+		const { onClickMoreDates } = this.props;
+		if (onClickMoreDates) {
+			this.sendAnalyticsEvent();
+			onClickMoreDates();
+		}
+	};
+
+	getDateBlocks = () => {
+		const { selectedDate, pricing } = this.props;
+		const dateBlocks = [];
+		const datesToDisplay = this.datesToDisplay.toArray();
+		const { inventoryMap, priceProfileMap, currency } = pricing;
+		const priceOf = inventory => {
+			if (!inventory) return Number.MAX_SAFE_INTEGER;
+			return getListingPriceFromPriceProfile(
+				inventory.get('finalPriceProfile'),
+			);
+		};
+		let minInventoryMap = new Map();
+		inventoryMap.forEach((tourInvMap, dateKey) => {
+			const allInv = new List(tourInvMap.valueSeq().flatten(true));
+			const minPriceInv = allInv.minBy(inv => priceOf(inv));
+			minInventoryMap = minInventoryMap.set(dateKey, minPriceInv);
+		});
+
+		datesToDisplay.forEach((dateStr, i) => {
+			const invList = inventoryMap.get(dateStr);
+			const showMonth = HorizontalDateList.shouldShowMonth(
+				datesToDisplay[i - 1],
+				datesToDisplay[i],
+			);
+			const isSoldOut = invList
+				? this.isDateSoldOutMap.get(dateStr)
+				: false;
+
+			const minInventory = minInventoryMap.get(dateStr);
+			const priceTag = getPriceTag(
+				minInventory,
+				priceProfileMap,
+				currency,
+			);
+			let priceAsString = 'NA';
+			if (priceTag) {
+				const { price, currency: priceTagCurrency } = priceTag;
+				priceAsString = formatPrice(
+					floorPrice(price),
+					priceTagCurrency,
+					true,
+				);
+			}
+			dateBlocks.push(
+				<TourDateButton
+					id={dateStr}
+					key={dateStr}
+					showMonth={showMonth}
+					date={moment(dateStr)}
+					isAvailable={Boolean(invList)}
+					isSoldOut={isSoldOut}
+					onClick={() => this.onDateBlockClick(dateStr)}
+					isHighlighted={selectedDate === dateStr}
+					price={priceAsString}
+				/>,
+			);
+		});
+		return dateBlocks;
+	};
+
+	setSingleCalendarMonth = val => {
+		this.setState({
+			isSingleCalendarMonth: val,
+		});
+	};
+
+	getMoreDatesButton() {
+		const { onClickMoreDates } = this.props;
+
+		return (
+			<MoreDatesButtonWrapper onClick={onClickMoreDates}>
+				<div className='more-dates-button'>
+					<CalendarIconSvg />
+					<p className='more-dates-button-text'>
+						<LSpan>{strings.HORIZONTAL_DATE_LIST.MORE_DATES}</LSpan>
+					</p>
+				</div>
+			</MoreDatesButtonWrapper>
+		);
+	}
+
+	getDatesToDisplay = ({ toStartDate }) => {
+		const { isComparisonTable, pricing } = this.props;
+		let firstDateInView;
+		if (toStartDate) {
+			firstDateInView = moment(toStartDate);
+		} else {
+			const { sortedInventoryDates, inventoryMap } = pricing;
+			const firstAvailDate = sortedInventoryDates.find(
+				date =>
+					inventoryMap
+						.get(date)
+						.find(inv => inv.get('availability') !== 'CLOSED') !==
+					'undefined',
+			);
+			// If no date available, let firstAvail Date be today.
+			firstDateInView = firstAvailDate
+				? moment(firstAvailDate)
+				: moment();
+		}
+		const datesToDisplay = [
+			...Array(
+				isComparisonTable
+					? SHOW_MAX_DATES_COMPARISION_TABLE
+					: SHOW_MAX_DATES,
+			),
+		].map((_, i) =>
+			firstDateInView.clone().add(i, 'days').format('YYYY-MM-DD'),
+		);
+
+		return new List(datesToDisplay);
+	};
+
+	/* Show more dates button if any available date not in list*/
+	shouldShowMoreDatesButton = () => {
+		const { sortedInventoryDates, inventoryMap } = this.props.pricing;
+		if (!this.datesToDisplay || !inventoryMap) {
+			return false;
+		}
+		const availableDatesInDisplay = this.datesToDisplay.filter(
+			date => !!inventoryMap.get(date),
+		);
+		return availableDatesInDisplay.size < sortedInventoryDates.size;
+	};
+
+	computeIsDateSoldOutMap() {
+		const {
+			pricing: { inventoryMap },
+		} = this.props;
+		return new Map(
+			inventoryMap
+				.keySeq()
+				.map(date => [
+					date,
+					!inventoryMap
+						.get(date)
+						.some(inv => inv.get('availability') !== 'CLOSED'),
+				]),
+		);
+	}
+
+	getFirstDateToShow(selectedDate) {
+		// If no selected, return nothing.
+		if (!selectedDate) {
+			return null;
+		}
+		// Else first date within selected date - 2 days is the start date.
+		const {
+			pricing: { sortedInventoryDates },
+		} = this.props;
+		const toStartDate = moment(selectedDate).subtract(2, 'days');
+		if (toStartDate.isAfter(moment(sortedInventoryDates[0]))) {
+			return HorizontalDateList.getDateStrFromMomentDate(toStartDate);
+		}
+		return sortedInventoryDates[0];
+	}
+
+	sendAnalyticsEvent = () => {
+		const {
+			id,
+			pricing: { inventoryStructure },
+		} = this.props;
+		const isMultiTour = !isSingleTourProduct(inventoryStructure);
+		// Analytics Desktop Events # Calendar Viewed
+		trackEvent({
+			eventName: 'Calendar Viewed',
+			'Tour Group ID': id,
+			'Calendar Type': 'popup',
+			'Flow Type': isMultiTour
+				? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
+				: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW,
+		});
+	};
+
+	render() {
+		const { pricing, id, isCalendarOpen, onClose } = this.props;
+		if (!pricing) return null;
+
+		return (
+			<DateListWrapper>
+				<div
+					ref={node => {
+						this.dateScroll = node;
+					}}
+					className='date-list-container'
+				>
+					{this.getDateBlocks()}
+					{this.shouldShowMoreDatesButton()
+						? this.getMoreDatesButton()
+						: null}
+				</div>
+				<Conditional if={isCalendarOpen}>
+					<DualMonthCalendar
+						shouldScrollIntoView
+						id={id}
+						onClose={onClose}
+						trackDateSelected={this.trackDateSelected}
+						excludedClassesForClosingCalendar={[
+							'more-dates-button',
+							'more-dates-button-wrapper',
+							'more-dates-button-text',
+						]}
+					/>
+				</Conditional>
+			</DateListWrapper>
+		);
+	}
+}
+
+const mapStateToProps = (state, ownProps) => ({
+	id: ownProps.id,
+	pricing: getPricing(state, ownProps.id),
+	citiesMap: getCitiesMap(state),
+	selectedDate: getBooking(state, ownProps.id).get('selectedDate'),
+});
+
+const mapDispatchToProps = {
+	onDateChange: setBookingDate,
+};
+
+const DateList = connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(HorizontalDateList);
+
+export default withCookies(DateList);

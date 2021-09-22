@@ -247,6 +247,7 @@ export const NL = {
 	VPVI_NEXT_AVAIL: 'Weer beschikbaar op',
 	VPVI_FLEX_ENTRY: 'Flexibele toegang',
 	VPVI_FREE_AUDIOGUIDE: 'Gratis audiotour',
+	VP_DATE_CHANGED: 'De geselecteerde datum is veranderd in',
 
 	// tourUtils.js
 	VPVD_FIXED: 'Duur: {0}',
@@ -1894,6 +1895,8 @@ export const NL = {
 	GUEST_NUMBER: 'Gast {0}',
 	NUMBER_OF_HOURS: '{0} uren',
 	SHOW_ALL: 'Show all',
+	SELECTED: 'Geselecteerd',
+	NEXT_AVAILABLE: 'Volgende beschikbaar op',
 
 	// Help Page
 	HELP_PAGE: {

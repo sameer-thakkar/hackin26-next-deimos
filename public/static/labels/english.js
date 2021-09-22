@@ -193,6 +193,7 @@ export const EN = {
 	VP_TITLE_SELECT_TIME: 'Select your starting time',
 	VP_TITLE_SELECT_PREFERENCE: 'Select your preference',
 	VP_YOUR_STARTING_TIME: 'Your starting time',
+	VP_DATE_CHANGED: 'Selected date has been changed to',
 	BOOKING_PAGE_TIME: {
 		HOUR: ' hr',
 		HOURS: ' hrs',
@@ -1734,6 +1735,8 @@ export const EN = {
 	SELECT_PREFERRED_TIME: 'Select your preferred time',
 	SELECT_TICKET_TYPE: 'Select your ticket type',
 	PROCEED_TO_PAYMENT: 'Proceed To Payment',
+	PROCEED: 'Proceed',
+	HERE: 'Here',
 	ITINERARY_ID: 'Itinerary ID',
 	AVAILABLE_ONLY_ON_DATE: 'This experience is available only on this date',
 	AVAILABLE_ONLY_ON_TIME: 'This experience is available only at this time',
@@ -1747,6 +1750,8 @@ export const EN = {
 	GUEST_NUMBER: 'Guest {0}',
 	NUMBER_OF_HOURS: '{0} hours',
 	SHOW_ALL: 'Show all',
+	SELECTED: 'Selected',
+	NEXT_AVAILABLE: 'Next available on',
 
 	// Help Page
 	HELP_PAGE: {

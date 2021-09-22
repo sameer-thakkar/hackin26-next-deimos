@@ -247,6 +247,7 @@ export const PT = {
 	VPVI_NEXT_AVAIL: 'próxima disponibilidade',
 	VPVI_FLEX_ENTRY: 'Entrada flexível',
 	VPVI_FREE_AUDIOGUIDE: 'Guia de áudio gratuito',
+	VP_DATE_CHANGED: 'A data selecionada mudou para',
 
 	// tourUtils.js
 	VPVD_FIXED: 'Duração: {0}',
@@ -1894,6 +1895,8 @@ export const PT = {
 	GUEST_NUMBER: 'Visitante {0}',
 	NUMBER_OF_HOURS: '{0} horas',
 	SHOW_ALL: 'Show all',
+	SELECTED: 'Selecionada',
+	NEXT_AVAILABLE: 'Próxima disponibilidade em',
 
 	// Help Page
 	HELP_PAGE: {

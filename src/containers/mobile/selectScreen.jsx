@@ -234,12 +234,11 @@ class SelectScreen extends React.Component {
 
 	render() {
 		const {
-			calendarComp: BookingCalendar,
 			isCalendarOpen,
 			showLoader,
 			isNextAvailableDateClick,
 		} = this.state;
-		const { booking, id, children, pricing, product } = this.props;
+		const { id, children, pricing, product } = this.props;
 		if (!pricing) return <PageLoader />;
 
 		const { validity } = product;
@@ -290,9 +289,6 @@ class SelectScreen extends React.Component {
 					className={'p-t-30 p-b-20 p-lr-20'}
 				/>
 				{this.getTourTimeSectionHTML()}
-				{isCalendarOpen && BookingCalendar ? (
-					<BookingCalendar id={id} onClose={this.onCalendarClose} />
-				) : null}
 				{children}
 				{showLoader && !isCalendarOpen && inventory ? (
 					<PageLoader className={'more-date-loader'} />

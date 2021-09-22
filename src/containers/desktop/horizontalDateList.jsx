@@ -49,6 +49,7 @@ import { CalendarSvg } from 'Assets/svg/calendar';
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import { VARIANTS } from 'Constants/experiments';
 
 const SHOW_MAX_DATES = 7;
 const SHOW_MAX_DATES_COMPARISION_TABLE = 4;
@@ -120,8 +121,8 @@ class HorizontalDateList extends React.PureComponent {
 	}
 
 	state = {
-		isSingleCalendarMonth : false
-	}
+		isSingleCalendarMonth: false,
+	};
 
 	componentDidMount() {
 		const { selectedDate, pricing, onClickMoreDates } = this.props;
@@ -289,11 +290,11 @@ class HorizontalDateList extends React.PureComponent {
 		return dateBlocks;
 	};
 
-	setSingleCalendarMonth  = (val) => {
+	setSingleCalendarMonth = val => {
 		this.setState({
-			isSingleCalendarMonth : val
-		})
-	}
+			isSingleCalendarMonth: val,
+		});
+	};
 
 	getMoreDatesButton() {
 		const {
@@ -305,7 +306,7 @@ class HorizontalDateList extends React.PureComponent {
 			lang,
 			comparisonTableProductInfo,
 		} = this.props;
-		const {isSingleCalendarMonth} = this.state;
+		const { isSingleCalendarMonth } = this.state;
 		return isComparisonTable ? (
 			<MoreDatesBlock
 				onClick={onClickMoreDates}
@@ -319,7 +320,9 @@ class HorizontalDateList extends React.PureComponent {
 					<Modal
 						open={isCalendarOpen}
 						containerClassName='comparison-table-calendar-container'
-						contentClassName={`comparison-table-calendar-content ${isSingleCalendarMonth ? 'single-month' :'' }`}
+						contentClassName={`comparison-table-calendar-content ${
+							isSingleCalendarMonth ? 'single-month' : ''
+						}`}
 					>
 						<DualMonthNewCalendar
 							id={id}
@@ -465,6 +468,7 @@ class HorizontalDateList extends React.PureComponent {
 			'Flow Type': isMultiTour
 				? TOUR_FLOW_TYPE.MULTI_TOUR_FLOW
 				: TOUR_FLOW_TYPE.SINGLE_TOUR_FLOW,
+			'Select Screen Variant': VARIANTS.LEGACY_SELECT_SCREEN,
 		});
 	};
 

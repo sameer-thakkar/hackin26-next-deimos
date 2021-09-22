@@ -330,7 +330,7 @@ export const checkForRedirect = ({ params, location }) => {
 					...query,
 				});
 				return Promise.reject(
-					 redirectTo(
+					redirectTo(
 						null,
 						redirectQuery
 							? `${redirectPathname}?${redirectQuery}`

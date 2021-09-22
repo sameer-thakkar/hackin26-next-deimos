@@ -22,16 +22,17 @@ export const Chevron = ({ orientation = 'down', strokeColor = '#444' }) => {
 	return (
 		<svg
 			css={transform}
-			width='20'
-			height='11'
-			viewBox='0 0 20 11'
+			width='16'
+			height='8'
+			viewBox='0 0 16 8'
 			fill='none'
 			xmlns='http://www.w3.org/2000/svg'
 		>
 			<path
-				d='M1 1L10.3333 9L19 1'
+				d='M1.33341 0.666686L8.00008 7.33335L14.6667 0.666687'
 				stroke={strokeColor}
-				strokeWidth='2'
+				strokeLinecap='round'
+				strokeLinejoin='round'
 			/>
 		</svg>
 	);
@@ -330,6 +331,26 @@ export const ChevronBack = props => (
 		<path
 			d='M14.1666 1.66671L5.83329 10L14.1666 18.3334'
 			stroke='#444444'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+	</svg>
+);
+
+export const ChevronBordered = props => (
+	<svg
+		width='40'
+		height='40'
+		viewBox='0 0 40 40'
+		fill='none'
+		xmlns='http://www.w3.org/2000/svg'
+		{...props}
+	>
+		<circle cx='20' cy='20' r='19.5' fill='white' stroke='#E2E2E2' />
+		<path
+			d='M16.6665 28.3333L24.9998 20L16.6665 11.6666'
+			stroke='#444444'
+			strokeWidth='1.5'
 			strokeLinecap='round'
 			strokeLinejoin='round'
 		/>

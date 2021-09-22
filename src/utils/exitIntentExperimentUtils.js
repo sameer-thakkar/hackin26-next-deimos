@@ -35,13 +35,23 @@ export const canShowPopup = context => {
 	);
 };
 
-export const getExitIntentPopupProps = context => {
+export const getExitIntentPopupData = () => {
 	const imageUrl = getImgixImageUrlFixed({
 		url: DISCOUNT_COUPON_URL,
 		width: 900,
 		height: 600,
 	});
 	const couponCode = 'CHECKOUT';
+	return {
+		imageUrl,
+		couponCode,
+	};
+};
+
+export const getExitIntentPopupProps = context => {
+	const { couponCode, imageUrl } = getExitIntentPopupData();
+	const { isExitIntentPopupOpen } = context.state;
+
 	return {
 		onClose: () => {
 			context.setState({ isExitIntentPopupOpen: false });
@@ -50,7 +60,7 @@ export const getExitIntentPopupProps = context => {
 			copyTextToClipboard(couponCode, 'Coupon code copied!');
 			context.setState({ isExitIntentPopupOpen: false });
 		},
-		isOpen: context.state.isExitIntentPopupOpen,
+		isOpen: isExitIntentPopupOpen,
 		imageUrl,
 	};
 };
@@ -63,7 +73,9 @@ export const getOnMouseExitBehaviourConfig = context => {
 			// );
 			const shouldShowPopup = false;
 			if (shouldShowPopup) {
-				context.setState({ isExitIntentPopupOpen: true });
+				if (context.setState)
+					context.setState({ isExitIntentPopupOpen: true });
+				else context.toggleExitIntentPopup(true);
 				write(EXIT_INTENT_EXPERIMENT_KEY, true);
 			}
 		},

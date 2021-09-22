@@ -26,6 +26,7 @@ import {
 	getPaymentGatewayType,
 	getPricing,
 	getProduct,
+	getSandboxID,
 	getUserGeoLocation,
 } from 'Utils/stateUtils';
 import { loadPaymentGateway } from 'Utils/paymentUtils';
@@ -43,13 +44,12 @@ import {
 	getAnalyticsFlowType,
 	getCurrentBookingStage,
 	hasValidPax,
-	isComboVariant,
 } from 'Utils/bookingFlowUtils';
 import 'Utils/gen';
 import { trackEvent } from 'Utils/analytics';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
 import {
-	ANALYTICS_FLOW_TYPE,
+	COOKIE,
 	FLEXIBLE_START_TIME,
 	PAYMENT_GATEWAY_TYPE,
 	PLATFORM,
@@ -57,6 +57,9 @@ import {
 } from 'Constants/constants';
 import CustomHeader from 'Components/mobile/customHeader';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
+import withCookies from 'HOC/withCookies';
 
 class BookingFlowData extends React.Component {
 	state = {
@@ -113,6 +116,7 @@ class BookingFlowData extends React.Component {
 			product,
 			pricing,
 			citiesMap,
+			selectScreenVariant,
 		} = this.props;
 		const { isDataLoaded } = this.state;
 		if (prevProps.pricing !== pricing) {
@@ -123,7 +127,7 @@ class BookingFlowData extends React.Component {
 			}
 		}
 		if (product && pricing && citiesMap) {
-			this.sendAnalyticsEvents(prevProps.booking);
+			this.sendAnalyticsEvents(prevProps.booking, selectScreenVariant);
 		}
 		if (!prevProps.paymentGatewayType && paymentGatewayType) {
 			loadPaymentGateway(
@@ -134,7 +138,7 @@ class BookingFlowData extends React.Component {
 		}
 	}
 
-	sendAnalyticsEvents = prevBooking => {
+	sendAnalyticsEvents = (prevBooking, selectScreenVariant) => {
 		const { citiesMap, product, pricing, booking } = this.props;
 		const {
 			id,
@@ -164,6 +168,7 @@ class BookingFlowData extends React.Component {
 				'Flow Type': flowType,
 				'Experience Date': date,
 				'Lead Time Days': computeDaysTillExperience(date, timeZone),
+				'Select Screen Variant': selectScreenVariant,
 			});
 		}
 		if (time && time !== FLEXIBLE_START_TIME && time !== prevTime) {
@@ -172,6 +177,7 @@ class BookingFlowData extends React.Component {
 				'Tour Group ID': Number(id),
 				'Flow Type': flowType,
 				'Experience Time': time,
+				'Select Screen Variant': selectScreenVariant,
 			});
 		}
 		if (tourId && !sentTourSelectedEvent) {
@@ -185,6 +191,7 @@ class BookingFlowData extends React.Component {
 						'Tour Group ID': Number(id),
 						'Flow Type': flowType,
 						'Experience Tour ID': Number(tourId),
+						'Select Screen Variant': selectScreenVariant,
 					});
 				},
 			);
@@ -296,6 +303,7 @@ BookingFlowData.propTypes = {
 const mapStateToProps = (state, ownProps) => {
 	const { query: params, pathname, asPath } = ownProps.router;
 	const { id, lang } = params;
+	const { cookies } = ownProps;
 	const location = getLocationObjectFromRouter(params, pathname, asPath);
 	const pricing = getPricing(state, id);
 	const product = getProduct(state, id);
@@ -315,6 +323,15 @@ const mapStateToProps = (state, ownProps) => {
 			'currency',
 			'code',
 		]);
+	const sandboxId = getSandboxID(state);
+	const evaluatedSelectScreenVariant = getABTestingVariantBySandboxId(
+		EXPERIMENT_NAMES.SELECT_SCREEN_REVAMP,
+		sandboxId,
+		true,
+	);
+	const selectScreenVariantFromCookie = cookies?.get(
+		COOKIE.SELECT_SCREEN_VARIANT,
+	);
 	return {
 		id,
 		lang,
@@ -329,6 +346,8 @@ const mapStateToProps = (state, ownProps) => {
 		citiesMap,
 		currentCityCode,
 		userGeoLocation,
+		selectScreenVariant:
+			selectScreenVariantFromCookie || evaluatedSelectScreenVariant,
 	};
 };
 
@@ -379,6 +398,6 @@ const mapDispatchToProps = (dispatch, ownProps) => ({
 	},
 });
 
-export default withRouter(
-	connect(mapStateToProps, mapDispatchToProps)(BookingFlowData),
+export default withCookies(
+	withRouter(connect(mapStateToProps, mapDispatchToProps)(BookingFlowData)),
 );

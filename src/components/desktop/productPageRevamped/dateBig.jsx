@@ -1,15 +1,17 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled, { css } from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import { formatPrice } from 'Utils/gen';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const selectedAndHoveredDate = css`
 	border-radius: 0.8rem;
-	background-color: ${colors.BG_PINK};
+	background-color: ${colors.PALE_PINK};
 
 	.date-label span,
 	.price {
@@ -22,6 +24,7 @@ export const DateBigWrapper = styled.div`
 	opacity: 1;
 	display: flex;
 	flex-direction: column;
+	justify-content: center;
 	width: calc(100% / 7);
 	height: 4em;
 	min-height: 3.1vw;
@@ -30,8 +33,7 @@ export const DateBigWrapper = styled.div`
 	transition: all 0.6 ease;
 
 	.date-label span {
-		font-size: 1.7rem;
-		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
 		color: ${colors.CHARCOAL};
 	}
 
@@ -76,10 +78,10 @@ const PriceWrapper = styled.div`
 
 const Price = styled.div`
 	display: inline-block;
+	margin-top: 0.4rem;
 	.price {
 		color: ${colors.GREY['66']};
-		font-size: 1em;
-		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
 		letter-spacing: 0.02em;
 		word-wrap: break-word;
 	}
@@ -115,7 +117,7 @@ class DateBig extends React.Component {
 		} = this.props;
 		const cutPriceDiv = cutPrice ? (
 			<div className='cut-price'>
-				<span>{formatPrice(price, currency)}</span>
+				<span>{formatPrice(price, currency, true)}</span>
 			</div>
 		) : (
 			''
@@ -124,7 +126,7 @@ class DateBig extends React.Component {
 			<PriceWrapper>
 				<Price className={`${isMinPrice ? 'min-price' : ''}`}>
 					<span className='price'>
-						{formatPrice(price, currency)}
+						{formatPrice(price, currency, true)}
 					</span>
 				</Price>
 				{cutPriceDiv}

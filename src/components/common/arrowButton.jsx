@@ -1,7 +1,7 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import styled from 'styled-components';
 import classNames from 'classnames';
+import PropTypes from 'prop-types';
+import React from 'react';
+import styled from 'styled-components';
 
 import EmbedSvg from './embedSVG';
 
@@ -15,6 +15,7 @@ const StyledArrowButton = styled.div`
 	display: flex;
 	justify-content: center;
 	align-items: center;
+	cursor: pointer;
 	transition: all 0.7s ease;
 
 	&:not(.flat-arrows) {
@@ -28,6 +29,10 @@ const StyledArrowButton = styled.div`
 		fill: #444444;
 		stroke: #444444;
 		transition: all 0.2s ease-in-out 0s;
+	}
+
+	&.disabled {
+		display: none;
 	}
 
 	&.prev-button {
@@ -44,18 +49,31 @@ const StyledArrowButton = styled.div`
 	}
 `;
 
-const ArrowButton = ({ className, flatArrows }) => {
+const ArrowButton = ({
+	className,
+	flatArrows,
+	onClick = null,
+	icon,
+	disabled,
+}) => {
 	const arrowSvg = flatArrows
 		? require('Static/svg/rc-invite.svg')
 		: require('Static/svg/feed-page.svg');
+	const arrowClassNames = classNames(className, {
+		'flat-arrows': flatArrows,
+		disabled,
+	});
 	return (
 		<StyledArrowButton
-			className={classNames(className, { 'flat-arrows': flatArrows })}
+			className={arrowClassNames}
+			onClick={!disabled ? onClick : null}
 		>
-			<EmbedSvg
-				path={arrowSvg}
-				symbolID={flatArrows ? 'left-arrow' : 'chevron-right'}
-			/>
+			{icon || (
+				<EmbedSvg
+					path={arrowSvg}
+					symbolID={flatArrows ? 'left-arrow' : 'chevron-right'}
+				/>
+			)}
 		</StyledArrowButton>
 	);
 };

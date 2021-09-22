@@ -63,6 +63,7 @@ const ArrowButtonList = ({
 	isCollectionCarousel,
 	hidePrev,
 	hideNext,
+	icon = null,
 }) => (
 	<ArrowButtonListWrapper className='arrow-button-list-wrapper'>
 		<Conditional if={!hidePrev}>
@@ -72,7 +73,11 @@ const ArrowButtonList = ({
 				}`}
 				onClick={onPrev}
 			>
-				<ArrowButton className='prev-button' flatArrows={flatArrows} />
+				<ArrowButton
+					icon={icon}
+					className='prev-button'
+					flatArrows={flatArrows}
+				/>
 			</ArrowButtonWrapper>
 		</Conditional>
 		<Conditional if={!hideNext}>
@@ -82,7 +87,11 @@ const ArrowButtonList = ({
 				}`}
 				onClick={onNext}
 			>
-				<ArrowButton className='next-button' flatArrows={flatArrows} />
+				<ArrowButton
+					icon={icon}
+					className='next-button'
+					flatArrows={flatArrows}
+				/>
 			</ArrowButtonWrapper>
 		</Conditional>
 		<Conditional if={children}>

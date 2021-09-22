@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import Router, { withRouter } from 'next/router';
+import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import { OrderedMap } from 'immutable';
 import moment from 'moment';
@@ -13,7 +13,6 @@ import {
 	getSelectedDate,
 } from 'Utils/stateUtils';
 import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
-import { formatPrice } from 'Utils/gen';
 import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
 import requestAnimFrame from 'Utils/requestAnimFrameShimLayer';
 import { setBookingDate, setBookingTime } from 'Actions/booking';
@@ -26,6 +25,7 @@ import ValidityStrip from 'Components/common/validityStrip';
 import { PAGE_TYPE } from 'Constants/constants';
 import { LeftArrowSvg } from 'Assets/svg/productPage';
 import classNames from 'classnames';
+import { smoothScroll } from 'Utils/scrollUtils';
 
 const Calendar = styled.div`
 	display: grid;
@@ -54,7 +54,7 @@ class BookingCalendarPopup extends DatePickerBigBase {
 		if (shouldScrollIntoView) {
 			requestAnimFrame(() => {
 				const elem = this.selfRef.current;
-				// elem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+				smoothScroll(elem, 500, () => {}, null, false, 150);
 			});
 		}
 	}

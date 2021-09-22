@@ -1,8 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { notify } from './notify';
-import fonts from 'Static/typography/fonts';
 import { DateListItem, getFontDetailsByLabel } from '@headout/aer';
 import { formatToDay } from 'Utils/dateUtils';
 import LSpan from './localizedTags/localizedSpan';
@@ -11,7 +9,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const TourDateButtonContainer = styled.div`
 	background: none;
-
 	.month-text {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 	}

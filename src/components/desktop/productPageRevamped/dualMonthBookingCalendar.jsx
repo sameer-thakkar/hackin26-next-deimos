@@ -2,7 +2,7 @@ import React from 'react';
 import Router, { withRouter } from 'next/router';
 import { getFontDetailsByLabel } from '@headout/aer';
 import { connect } from 'react-redux';
-import { fromJS, OrderedMap } from 'immutable';
+import { OrderedMap } from 'immutable';
 import moment from 'moment';
 import styled from 'styled-components';
 import DateBig from './dateBig';
@@ -242,12 +242,6 @@ class BookingCalendarPopup extends DatePickerBigBase {
 
 		if (inventoryMap) {
 			this.computeMonthDateMap();
-		}
-		if (shouldScrollIntoView) {
-			requestAnimFrame(() => {
-				const elem = this.selfRef.current;
-				// elem.scrollIntoView({ behavior: 'smooth', block: 'center' });
-			});
 		}
 	}
 

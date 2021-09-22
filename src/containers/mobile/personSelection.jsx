@@ -24,10 +24,7 @@ import { strings } from 'Constants/strings';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import { hasSeatingChart, isSingleTourProduct } from 'Utils/bookingFlowUtils';
 import { trackEvent } from 'Utils/analytics';
-import {
-	BOOKING_FLOW_TYPE,
-	TOUR_FLOW_TYPE,
-} from 'Constants/constants';
+import { BOOKING_FLOW_TYPE, TOUR_FLOW_TYPE } from 'Constants/constants';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import colors from 'Static/typography/colors';
 import { getFontDetailsByLabel } from '@headout/aer';
@@ -35,7 +32,7 @@ import styled from 'styled-components';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const CorePersonSelection = styled.div`
+export const CorePersonSelection = styled.div`
 	position: relative;
 	width: 100%;
 	box-sizing: border-box;
@@ -44,7 +41,7 @@ const CorePersonSelection = styled.div`
 
 	.person-profile {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: 1fr auto 1fr;
 		grid-column-gap: 10em;
 		width: calc(100% - 4em);
 		box-sizing: border-box;
@@ -309,14 +306,12 @@ const CorePersonSelection = styled.div`
 
 			.profile-description {
 				.profile-type {
-					font-weight: 500;
-					font-size: 1.5rem;
-					line-height: 2rem;
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 				}
 
 				.profile-text {
-					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
-					color: ${colors.GREY['88']};
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+					color: ${colors.GREY_DS.G2};
 				}
 			}
 
@@ -338,7 +333,7 @@ const CorePersonSelection = styled.div`
 
 				.value {
 					${getFontDetailsByLabel(TYPE_LABELS.TABLE_REGULAR_HEAVY)};
-					color: ${colors.GREY['44']};
+					color: ${colors.GREY_DS.G2};
 					padding-top: 0;
 				}
 			}
@@ -359,7 +354,7 @@ const TourPersonSelectionWrapper = styled.div`
 	width: 100%;
 	.price-label,
 	.price-value {
-		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		color: ${colors.GREY['44']};
 	}
 `;

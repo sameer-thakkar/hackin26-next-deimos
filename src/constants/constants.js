@@ -275,6 +275,7 @@ export const BANNER_IMAGE_URLS_MOBILE = [
 ];
 
 export const COOKIE = {
+	SELECT_SCREEN_VARIANT: 'select-screen-variant',
 	GOOGLE_TRANSLATE: 'googtrans',
 	CURRENT_CITY_CODE: 'currentCityCode',
 	CURRENT_CURRENCY: 'currentCurrency',
