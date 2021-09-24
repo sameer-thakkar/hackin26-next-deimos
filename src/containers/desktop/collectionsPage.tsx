@@ -32,6 +32,7 @@ import {
 import { getProductListDetails } from 'Utils/categoryUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { storeLastVisitedCollection } from 'Utils/analytics';
+import { getPaginatedPageAmpUrl } from 'Utils/metaTagUtils';
 
 /* Redux Store */
 import { changeCity } from 'Actions/city';
@@ -138,7 +139,7 @@ const CollectionsPage = ({
 	return (
 		<>
 			<Head>
-				{!useAmp() && <link rel='amphtml' href={location.search==''?`${location.href}?amp=1`:''}/>}
+				{!useAmp() && <link rel='amphtml' href={getPaginatedPageAmpUrl(location)}/>}
 			</Head>
 			<CollectionWrapper>
 				<HelmetUtilities {...helmetFunctions} />

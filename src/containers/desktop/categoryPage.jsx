@@ -5,6 +5,8 @@ import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
+import Head from 'next/head';
+import { useAmp } from 'next/amp';
 
 /* Components/Containers */
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
@@ -37,6 +39,7 @@ import {
 } from 'Utils/stateUtils';
 import { trackPageView } from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { getPaginatedPageAmpUrl } from 'Utils/metaTagUtils';
 
 /* Constants */
 import { strings } from 'Constants/strings';
@@ -187,6 +190,12 @@ class CategoryPageElements extends Component {
 		});
 		return (
 			<>
+				<Head>
+					<link
+						rel='amphtml'
+						href={getPaginatedPageAmpUrl(location)}
+					/>
+				</Head>
 				<CategoryPageWrapper className='tourlist-wrapper'>
 					<HelmetUtilities {...helmetFunctions} />
 

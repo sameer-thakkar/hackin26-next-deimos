@@ -29,13 +29,18 @@ const SortOrdersContainer = styled.div`
 `;
 
 const SortOrdersElements = props => {
-	const { location, productIds, setPageSortingParams, onFetchProductList,  cityCode, pageSortingParams} = props;
+	const {
+		location,
+		productIds,
+		setPageSortingParams,
+		onFetchProductList,
+		cityCode,
+		pageSortingParams,
+	} = props;
 	const query = getQueryObject({
-		search: pageSortingParams
+		search: pageSortingParams,
 	});
-	const [filters, setFilters] = React.useState(
-		getFilters(location)
-	);
+	const [filters, setFilters] = React.useState(getFilters(location));
 	const [isSortDropdownOpen, setIsSortDropdownOpen] = React.useState(false);
 	const sortType = filters.get('sort-type') || null;
 	const sortOrder = filters.get('sort-order') || null;
@@ -88,15 +93,7 @@ const SortOrdersElements = props => {
 				newFilters = newFilters.delete('sort-order');
 			}
 			setFilters(newFilters);
-			const queryWithoutSortFilters = removeKeysBasedOnConstant(
-				query,
-				SORT_FILTER_KEYS,
-			);
-			const newQuery = Object.assign(
-				{},
-				queryWithoutSortFilters,
-				newFilters.toJS(),
-			);
+			const newQuery = Object.assign({}, newFilters.toJS());
 			replacePageQuery(newQuery, false);
 		}
 	};

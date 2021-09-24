@@ -11,15 +11,20 @@ import {
 	getDiscoverableCityCodes,
 } from 'Utils/stateUtils';
 import {
-	addFilterAndSortingKeys, getApiString,
+	addFilterAndSortingKeys,
+	getApiString,
 	getCurrentUrl,
 	getLocationObjectFromRouter,
-	getStringifiedQueryFromObject, isAmpUrl
+	getStringifiedQueryFromObject,
+	isAmpUrl,
 } from 'Utils/urlUtils';
 import {
 	getCategoryCanonicalUrl,
 	getLangAlternateTags,
-	isNoIndex, removeCategoryDefaultParamsKeys
+	isNoIndex,
+	removeCategoryDefaultParamsKeys,
+	isOldQueryParameter,
+	getQueryParamsFromPath,
 } from 'Utils/collectionsUtils';
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
@@ -39,19 +44,20 @@ import { changeCity } from 'Actions/city';
 import {
 	FILTER_VIEW_PAGE_TYPE,
 	GLOBAL_CITY_CODE,
-	NEXT_NEW_PRODUCTS_PAGINATION, PAGE_TYPE
+	NEXT_NEW_PRODUCTS_PAGINATION,
+	PAGE_TYPE,
 } from 'Constants/constants';
 
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
-const CategoryPageDesktop = dynamic(() =>
-	import('Containers/desktop/categoryPage'),
+const CategoryPageDesktop = dynamic(
+	() => import('Containers/desktop/categoryPage'),
 	{
 		loading: () => <PageLoader />,
 	},
 );
-const CategoryPageMobile = dynamic(() =>
-	import('Containers/mobile/categoryPage'),
+const CategoryPageMobile = dynamic(
+	() => import('Containers/mobile/categoryPage'),
 	{
 		loading: () => <PageLoader />,
 	},
@@ -72,7 +78,7 @@ CategoryPage.getInitialProps = async ({
 	req,
 	asPath,
 	localizedStrings,
-	res
+	res,
 }) => {
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentUrlPath = asPath.split('?')[0];
@@ -86,24 +92,22 @@ CategoryPage.getInitialProps = async ({
 		});
 	}
 	const cityCode =
-		cityId && cityId !== 'undefined' &&  typeof cityId !== 'undefined'
+		cityId && cityId !== 'undefined' && typeof cityId !== 'undefined'
 			? getCityCodeFromCityId({
 					state: store.getState(),
 					cityId,
 			  })
 			: GLOBAL_CITY_CODE;
-	if(!cityCode){
+	if (!cityCode) {
 		return renderError(res, 404);
 	}
 	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
 	const isCityDiscoverable = discoverableCityCodes.includes(cityCode);
-	const pageSortingParams = getStringifiedQueryFromObject(
-		{
-			categoryId: id,
-			...addFilterAndSortingKeys(query)
-		},
-	);
-	if(cityCode && cityCode !== GLOBAL_CITY_CODE){
+	const pageSortingParams = getStringifiedQueryFromObject({
+		categoryId: id,
+		...addFilterAndSortingKeys(query),
+	});
+	if (cityCode && cityCode !== GLOBAL_CITY_CODE) {
 		await store.dispatch(changeCity({ cityCode }));
 	}
 	await Promise.all([
@@ -124,19 +128,20 @@ CategoryPage.getInitialProps = async ({
 		),
 	]);
 	const categoryInfo = getCategoriesInfoById(store.getState(), id, cityCode);
-	if(!categoryInfo){
+	if (!categoryInfo) {
 		return renderError(res, 404);
 	}
 	const { metaTitle, metaDescription, urlSlugs } = categoryInfo;
 	const correctUrlSlug = urlSlugs.get(getApiString(lang) || 'EN');
-	if(correctUrlSlug !== currentUrlPath){
-		return redirectTo(
-			res,
-			`${correctUrlSlug}`,
-			301,
-		);
+	if (correctUrlSlug !== currentUrlPath) {
+		return redirectTo(res, `${correctUrlSlug}`, 301);
 	}
-	const queryString = getStringifiedQueryFromObject(removeCategoryDefaultParamsKeys(query));
+	const queryParamsString = getStringifiedQueryFromObject(
+		removeCategoryDefaultParamsKeys(query),
+	);
+	const overrideNoIndexForOldQueryParams = isOldQueryParameter(
+		getQueryParamsFromPath(asPath),
+	);
 	return {
 		categoryId: id,
 		location,
@@ -153,8 +158,14 @@ CategoryPage.getInitialProps = async ({
 			canonicalUrl: `${getCategoryCanonicalUrl({
 				urlSlugs,
 				lang,
-			})}${queryString ? `?${queryString}`: ''}`,
-			isNoIndex: (cityCode && cityCode !== GLOBAL_CITY_CODE) ?  isNoIndex({ isCityDiscoverable }) : false,
+			})}${queryParamsString ? `?${queryParamsString}` : ''}`,
+			isNoIndex:
+				cityCode && cityCode !== GLOBAL_CITY_CODE
+					? isNoIndex({
+							isCityDiscoverable,
+							overrideNoIndexForOldQueryParams,
+					  })
+					: false,
 			metaTags: getLangAlternateTags({
 				urlSlugs,
 				lang,

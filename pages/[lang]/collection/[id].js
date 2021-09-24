@@ -213,7 +213,7 @@ CollectionsPage.getInitialProps = async ({
 		urlSlugs: urlSlugsMutable,
 		noIndex,
 	} = collectionInfo;
-	const oldParamNoIndex =
+	const overrideNoIndexForOldQueryParams =
 		isOldQueryParameter(getQueryParamsFromPath(asPath)) || noIndex;
 	const redirectedTourId = getRedirectedExperienceId(collectionInfo);
 	if (redirectedTourId) {
@@ -237,7 +237,9 @@ CollectionsPage.getInitialProps = async ({
 		),
 		store.dispatch(fetchCategoriesByCityCode({ cityCode, lang })),
 	]);
-	const queryString = getStringifiedQueryFromObject(removeCategoryDefaultParamsKeys(query));
+	const queryParamsString = getStringifiedQueryFromObject(
+		removeCategoryDefaultParamsKeys(query),
+	);
 	const { slices, categoryHeadingOverride, categorySubtextOverride } =
 		(await PrismicClient(req)
 			.getByUID(PRISMIC_CUSTOM_TYPES.HO_CATEGORY_CONTENT, id, {
@@ -292,16 +294,16 @@ CollectionsPage.getInitialProps = async ({
 			canonicalUrl: `${getCollectionCanonicalUrl({
 				urlSlugs,
 				lang,
-			})}${queryString ? `?${queryString}` : ''}`,
+			})}${queryParamsString ? `?${queryParamsString}` : ''}`,
 			isNoIndex: isNoIndex({
 				isCityDiscoverable,
-				oldParamNoIndex,
+				overrideNoIndexForOldQueryParams,
 			}),
 			metaTags: getLangAlternateTags({
 				urlSlugs,
 				lang,
 				isAmp: isAmp,
-				queryString,
+				queryParamsString,
 			}),
 			currentUrl,
 		},

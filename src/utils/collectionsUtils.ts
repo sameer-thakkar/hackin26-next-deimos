@@ -301,8 +301,8 @@ export const isOldQueryParameter=(query)=>{
 	return returnValue;
 }
 
-export const isNoIndex = ({ isCityDiscoverable, oldParamNoIndex = false }) => {
-	return oldParamNoIndex || !isCityDiscoverable;
+export const isNoIndex = ({ isCityDiscoverable, overrideNoIndexForOldQueryParams = false }) => {
+	return overrideNoIndexForOldQueryParams || !isCityDiscoverable;
 };
 
 export const getCityPageCanonicalUrl = ({ urlSlugs, lang, isAmp = false }) =>
@@ -321,20 +321,20 @@ export const getPaginationParams = ({ query, id, type }) => {
 	});
 };
 
-export const getLangAlternateTags = ({ urlSlugs, lang, isAmp = false,queryString }) => {
+export const getLangAlternateTags = ({ urlSlugs, lang, isAmp = false,queryParamsString }) => {
 	const tags = SEO_INDEXABLE_LANGUAGE_CODES.map(lang => {
 		return {
 			rel: 'alternate',
 			hreflang: getSEOLanguageLabel(lang),
 			href: `${getBaseUrl()}${urlSlugs.get(getApiString(lang) || 'EN')}${
-				isAmp ? '?amp=1'+(queryString?'&'+queryString:'') : (queryString?'?'+queryString:'')
+				isAmp ? '?amp=1'+(queryParamsString?'&'+queryParamsString:'') : (queryParamsString?'?'+queryParamsString:'')
 			}`,
 		};
 	});
 	tags.push({
 		rel: 'alternate',
 		hreflang: 'x-default',
-		href: `${getBaseUrl()}${urlSlugs.get('EN')}${isAmp ? '?amp=1'+(queryString?'&'+queryString:'') : (queryString?'?'+queryString:'')}`,
+		href: `${getBaseUrl()}${urlSlugs.get('EN')}${isAmp ? '?amp=1'+(queryParamsString?'&'+queryParamsString:'') : (queryParamsString?'?'+queryParamsString:'')}`,
 	});
 	return tags;
 };

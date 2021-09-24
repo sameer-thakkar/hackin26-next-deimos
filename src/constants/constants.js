@@ -556,7 +556,6 @@ export const CATEGORY_PAGE_DEFAULT_SORTING_PARAMS = [
 	'sort-order',
 	'limit',
 	'offset',
-	'categoryId',
 ];
 
 export const FILTER_SORT_AND_OFFSET_KEYS = [

@@ -26,3 +26,6 @@ export const getHrefLangTags=(path) => {
 	});
 	return tags;
 };
+
+export const getPaginatedPageAmpUrl = ({ search, href }) =>
+	search == '' ? `${href}?amp=1` : '';

@@ -12,16 +12,20 @@ import {
 	getSubCategoriesInfoById,
 } from 'Utils/stateUtils';
 import {
-	addFilterAndSortingKeys, getApiString,
+	addFilterAndSortingKeys,
+	getApiString,
 	getCurrentUrl,
 	getLocationObjectFromRouter,
 	getStringifiedQueryFromObject,
-	isAmpUrl
+	isAmpUrl,
 } from 'Utils/urlUtils';
 import {
 	getLangAlternateTags,
 	getSubCategoryCanonicalUrl,
-	isNoIndex, removeCategoryDefaultParamsKeys
+	isNoIndex,
+	removeCategoryDefaultParamsKeys,
+	isOldQueryParameter,
+	getQueryParamsFromPath,
 } from 'Utils/collectionsUtils';
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
@@ -40,19 +44,20 @@ import { changeCity } from 'Actions/city';
 import {
 	FILTER_VIEW_PAGE_TYPE,
 	GLOBAL_CITY_CODE,
-	NEXT_NEW_PRODUCTS_PAGINATION, PAGE_TYPE
+	NEXT_NEW_PRODUCTS_PAGINATION,
+	PAGE_TYPE,
 } from 'Constants/constants';
 
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
-const CategoryPageDesktop = dynamic(() =>
-	import('Containers/desktop/categoryPage'),
+const CategoryPageDesktop = dynamic(
+	() => import('Containers/desktop/categoryPage'),
 	{
 		loading: () => <PageLoader />,
 	},
 );
-const CategoryPageMobile = dynamic(() =>
-	import('Containers/mobile/categoryPage'),
+const CategoryPageMobile = dynamic(
+	() => import('Containers/mobile/categoryPage'),
 	{
 		loading: () => <PageLoader />,
 	},
@@ -73,7 +78,7 @@ SubCategoryPage.getInitialProps = async ({
 	req,
 	asPath,
 	localizedStrings,
-	res
+	res,
 }) => {
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentUrlPath = asPath.split('?')[0];
@@ -87,24 +92,23 @@ SubCategoryPage.getInitialProps = async ({
 			default: localizedStrings,
 		});
 	}
-	const cityCode = cityId && typeof cityId !== 'undefined' && cityId !== 'undefined'
-		? getCityCodeFromCityId({
-				state: store.getState(),
-				cityId,
-		  })
-		: GLOBAL_CITY_CODE;
-	if(!cityCode){
+	const cityCode =
+		cityId && typeof cityId !== 'undefined' && cityId !== 'undefined'
+			? getCityCodeFromCityId({
+					state: store.getState(),
+					cityId,
+			  })
+			: GLOBAL_CITY_CODE;
+	if (!cityCode) {
 		return renderError(res, 404);
 	}
 	const discoverableCityCodes = getDiscoverableCityCodes(store.getState());
 	const isCityDiscoverable = discoverableCityCodes.includes(cityCode);
-	const pageSortingParams = getStringifiedQueryFromObject(
-		{
-			subCategoryId: id,
-			...addFilterAndSortingKeys(query)
-		},
-	);
-	if(cityCode && cityCode !== GLOBAL_CITY_CODE){
+	const pageSortingParams = getStringifiedQueryFromObject({
+		subCategoryId: id,
+		...addFilterAndSortingKeys(query),
+	});
+	if (cityCode && cityCode !== GLOBAL_CITY_CODE) {
 		await store.dispatch(changeCity({ cityCode }));
 	}
 	await Promise.all([
@@ -123,8 +127,12 @@ SubCategoryPage.getInitialProps = async ({
 			}),
 		),
 	]);
-	const subCategoryInfo = getSubCategoriesInfoById(store.getState(), id, cityCode);
-	if(!subCategoryInfo){
+	const subCategoryInfo = getSubCategoriesInfoById(
+		store.getState(),
+		id,
+		cityCode,
+	);
+	if (!subCategoryInfo) {
 		return renderError(res, 404);
 	}
 	const {
@@ -134,14 +142,15 @@ SubCategoryPage.getInitialProps = async ({
 		urlSlugs,
 	} = subCategoryInfo;
 	const correctUrlSlug = urlSlugs.get(getApiString(lang) || 'EN');
-	if(correctUrlSlug !== currentUrlPath){
-		return redirectTo(
-			res,
-			`${correctUrlSlug}`,
-			301,
-		);
+	if (correctUrlSlug !== currentUrlPath) {
+		return redirectTo(res, `${correctUrlSlug}`, 301);
 	}
-	const queryString = getStringifiedQueryFromObject(removeCategoryDefaultParamsKeys(query));
+	const queryString = getStringifiedQueryFromObject(
+		removeCategoryDefaultParamsKeys(query),
+	);
+	const overrideNoIndexForOldQueryParams = isOldQueryParameter(
+		getQueryParamsFromPath(asPath),
+	);
 	return {
 		categoryId,
 		location,
@@ -159,8 +168,14 @@ SubCategoryPage.getInitialProps = async ({
 			canonicalUrl: `${getSubCategoryCanonicalUrl({
 				urlSlugs,
 				lang,
-			})}${queryString ? `?${queryString}`: ''}`,
-			isNoIndex:(cityCode && cityCode !== GLOBAL_CITY_CODE) ?  isNoIndex({ isCityDiscoverable }) : false,
+			})}${queryString ? `?${queryString}` : ''}`,
+			isNoIndex:
+				cityCode && cityCode !== GLOBAL_CITY_CODE
+					? isNoIndex({
+							isCityDiscoverable,
+							overrideNoIndexForOldQueryParams,
+					  })
+					: false,
 			metaTags: getLangAlternateTags({
 				urlSlugs,
 				lang,
