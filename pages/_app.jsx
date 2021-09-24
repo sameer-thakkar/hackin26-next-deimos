@@ -191,12 +191,12 @@ class AppElements extends App {
 	};
 
 	onHSIDReady({ hsid }) {
+		const { store } = this.props;
 		if (hsid) {
-			const { store } = this.props;
 			const state = store.getState();
-			store.dispatch(setSandboxID({ hsid }));
 			this.setCustomDimension(state);
 		}
+		store.dispatch(setSandboxID({ hsid }));
 		this.setState({ hsidReady: true });
 	}
 	componentMountedRouteStartHandler = () => {

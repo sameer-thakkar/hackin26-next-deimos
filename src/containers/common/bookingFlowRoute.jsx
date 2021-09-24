@@ -183,6 +183,7 @@ const BookingFlowRouteScreen = props => {
 		query[COOKIE.SELECT_SCREEN_VARIANT] ||
 		cookies.get(COOKIE.SELECT_SCREEN_VARIANT);
 	const showRevampedFlow = React.useMemo(() => {
+		if (!sandboxId) return;
 		return (
 			(selectScreenVariantFromQuery ||
 				getABTestingVariantBySandboxId(
@@ -191,6 +192,8 @@ const BookingFlowRouteScreen = props => {
 				)) === VARIANTS.REVAMPED_SELECT_SCREEN
 		);
 	}, [sandboxId, selectScreenVariantFromQuery]);
+
+	if (sandboxId === '') return <PageLoader />;
 
 	if (calculatedLocationFromQuery) {
 		const {

@@ -550,6 +550,14 @@ export const getNearByCityCodes = state => {
 	return state.getIn(['city', 'nearByCityCodes']);
 };
 
+/**
+ *
+ * @param {*} state
+ * @returns one of the following,
+ * 1. empty string if hsid is not ready (i.e hsid ensurer iframe still loading)
+ * 2. null in case hsid ensurer timed-out
+ * 3. hsid value.
+ */
 export const getSandboxID = state => {
 	return state.getIn(['user', 'hsid'], '');
 };
