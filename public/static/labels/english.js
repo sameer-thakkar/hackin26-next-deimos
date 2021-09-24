@@ -191,6 +191,7 @@ export const EN = {
 	VP_TITLE_TIME: 'Your starting time',
 	VP_TITLE_SHOWTIME: 'Select a Showtime',
 	VP_TITLE_SELECT_TIME: 'Select your starting time',
+	VP_TITLE_SELECT_TIME_SLOT: 'Select a time slot',
 	VP_TITLE_SELECT_PREFERENCE: 'Select your preference',
 	VP_YOUR_STARTING_TIME: 'Your starting time',
 	VP_DATE_CHANGED: 'Selected date has been changed to',

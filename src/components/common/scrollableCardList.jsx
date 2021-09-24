@@ -117,6 +117,7 @@ const ScrollableCardList = ({
 				}
 				cardWidth={cardWidth}
 				columnGap={columnGap}
+				className='slides-wrapper'
 			>
 				{children}
 			</CardSlider>

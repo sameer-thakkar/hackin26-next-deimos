@@ -195,7 +195,12 @@ export const getPriceTag = (inventory, priceProfileMap, currency) => {
 	);
 };
 
-export const getListingPrice = (inventory, priceProfileMap, currency) => {
+export const getListingPrice = (
+	inventory,
+	priceProfileMap,
+	currency,
+	hasOtherPrices = false,
+) => {
 	if (!currency) return null;
 	const priceTag = getPriceTag(inventory, priceProfileMap, currency);
 	if (!priceTag) return null;
@@ -212,6 +217,7 @@ export const getListingPrice = (inventory, priceProfileMap, currency) => {
 		discount,
 		discountInPercent,
 		currencyCode,
+		otherPricesExist: hasOtherPrices,
 	};
 };
 

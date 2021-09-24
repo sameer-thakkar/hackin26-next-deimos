@@ -193,6 +193,7 @@ export const NL = {
 	VP_TITLE_TIME: 'Je aanvangstijd',
 	VP_TITLE_SHOWTIME: 'Kies een aanvangstijd voor de show',
 	VP_TITLE_SELECT_TIME: 'Kies je aanvangstijd',
+	VP_TITLE_SELECT_TIME_SLOT: 'Kies een tijdslot',
 	VP_TITLE_SELECT_PREFERENCE: 'Selecteer je voorkeur',
 	VP_YOUR_STARTING_TIME: 'Je aanvangstijd',
 	BOOKING_PAGE_TIME: {

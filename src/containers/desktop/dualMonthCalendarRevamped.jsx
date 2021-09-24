@@ -29,7 +29,11 @@ import {
 	getPriceTag,
 } from 'Utils/pricingUtils';
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
-import { setBookingDate } from 'Actions/booking';
+import {
+	setBookingDate,
+	setBookingTourId,
+	setBookingVariantId,
+} from 'Actions/booking';
 import styled from 'styled-components';
 import colors from 'Static/typography/colors';
 import PlatformUtils from 'Utils/platformUtils';
@@ -38,6 +42,10 @@ import { strings } from 'Constants/strings';
 import { INVENTORY_STATUS } from 'Constants/constants';
 import TYPE_LABELS from 'Static/typography/labels';
 import { getProductListingPriceValue } from 'Utils/productUtils';
+import {
+	isSingleTimeProduct,
+	isSingleTourProduct,
+} from 'Utils/bookingFlowUtils';
 
 const CalendarWrapper = styled.div`
 	display: flex;
@@ -306,6 +314,8 @@ const BookingCalendarPopup = ({
 	changeBookingDate,
 	id,
 	trackDateSelected,
+	onTourChange,
+	onVariantChange,
 }) => {
 	const selfRef = React.useRef(null);
 	const isDesktop = PlatformUtils.isDesktop();
@@ -394,7 +404,7 @@ const BookingCalendarPopup = ({
 	const getDateComp = React.useCallback(
 		(date, priceTag, key, inventory) => {
 			const { availability } = inventory || {};
-			const { tourIds } = pricing;
+			const { tourIds, inventoryStructure } = pricing;
 			const onDateSelected = (date, changeQuery) => {
 				const selectedDateAsString = String(selectedDate);
 				const fullDateAsString = format(date, 'yyyy-mm-dd');
@@ -403,6 +413,13 @@ const BookingCalendarPopup = ({
 				} else if (priceTag) {
 					trackDateSelected({ id, date, tourIds });
 					changeBookingDate({ id, date }, changeQuery);
+					if (
+						!isSingleTourProduct(inventoryStructure) &&
+						!isSingleTimeProduct(inventoryStructure)
+					) {
+						onTourChange({ id });
+						onVariantChange({ id });
+					}
 					onClose();
 				}
 			};
@@ -706,6 +723,8 @@ const mapStateToProps = (state, ownProps) => {
 
 const mapDispatchToProps = {
 	changeBookingDate: setBookingDate,
+	onTourChange: setBookingTourId,
+	onVariantChange: setBookingVariantId,
 };
 
 const CombosDualMonthCalendar = withRouter(

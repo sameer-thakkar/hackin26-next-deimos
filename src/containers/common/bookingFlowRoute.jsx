@@ -179,18 +179,18 @@ const BookingFlowRouteScreen = props => {
 	let finalStage = `${stageAsPerUrl}${
 		subStageAsPerUrl ? subStageAsPerUrl : ''
 	}`;
-	const selectScreenVariantFromCookie = cookies?.get(
-		COOKIE.SELECT_SCREEN_VARIANT,
-	);
+	const selectScreenVariantFromQuery =
+		query[COOKIE.SELECT_SCREEN_VARIANT] ||
+		cookies.get(COOKIE.SELECT_SCREEN_VARIANT);
 	const showRevampedFlow = React.useMemo(() => {
 		return (
-			(selectScreenVariantFromCookie ||
+			(selectScreenVariantFromQuery ||
 				getABTestingVariantBySandboxId(
 					EXPERIMENT_NAMES.SELECT_SCREEN_REVAMP,
 					sandboxId,
 				)) === VARIANTS.REVAMPED_SELECT_SCREEN
 		);
-	}, [sandboxId, selectScreenVariantFromCookie]);
+	}, [sandboxId, selectScreenVariantFromQuery]);
 
 	if (calculatedLocationFromQuery) {
 		const {

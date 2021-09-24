@@ -9,6 +9,7 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	COMBO_SUBSTEP,
+	COOKIE,
 	FIELD_LEVEL,
 	FIELD_NAME,
 	INITIAL_INVENTORY_DATE_RANGE,
@@ -198,6 +199,17 @@ BookingFlow.getInitialProps = async ctx => {
 	const { id, lang, [QUERY_PARAM.EDIT_VARIANT_ID]: editVariantId } = query;
 	const cookies = req ? fromJS(cookie.get(ctx)) : fromJS(cookie.get());
 	const isServer = !!req;
+	if (query[COOKIE.SELECT_SCREEN_VARIANT]) {
+		cookie.set(
+			ctx,
+			COOKIE.SELECT_SCREEN_VARIANT,
+			query[COOKIE.SELECT_SCREEN_VARIANT],
+			{
+				httpOnly: false,
+				path: '/',
+			},
+		);
+	}
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	if (!isNumericProductId(id)) {
 		renderError(res, 404);

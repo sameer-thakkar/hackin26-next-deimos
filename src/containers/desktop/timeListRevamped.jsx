@@ -4,6 +4,8 @@ import { connect } from 'react-redux';
 import moment from 'moment';
 import { getFontDetailsByLabel, TabularDropdown } from '@headout/aer';
 import styled from 'styled-components';
+import { animateScroll as reactScroll } from 'react-scroll';
+
 /* Utils */
 import {
 	getBooking,
@@ -288,6 +290,13 @@ const TimeSelectionWrapper = styled.div`
 	align-items: center;
 `;
 
+const Placeholder = styled.div`
+	display: flex;
+	width: 100%;
+	margin-left: 0.8rem;
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+`;
+
 class TimeList extends React.Component {
 	static propTypes = {
 		id: PropTypes.string,
@@ -300,6 +309,7 @@ class TimeList extends React.Component {
 
 	constructor(props) {
 		super(props);
+		this.containerRef = React.createRef();
 		const {
 			booking: { selectedDate, selectedTourId },
 		} = props;
@@ -309,6 +319,19 @@ class TimeList extends React.Component {
 
 	state = {
 		isDropdownOpen: false,
+	};
+
+	scrollToCenter = () => {
+		const containerEl = this.containerRef.current;
+		if (!containerEl) return;
+		const containerRect = containerEl.getBoundingClientRect();
+		const scrollTopDistance = window?.scrollY + containerRect.top;
+		const screenCenterDistance = window?.innerHeight / 2;
+		const elementHeight = containerRect.height;
+
+		reactScroll.scrollTo(
+			scrollTopDistance - screenCenterDistance + elementHeight,
+		);
 	};
 
 	componentDidMount() {
@@ -322,6 +345,7 @@ class TimeList extends React.Component {
 		if (!isSingleTour && !selectedTourId) {
 			return;
 		}
+		this.scrollToCenter();
 		const firstTour = tours?.first();
 		const tourId = isSingleTour
 			? String(firstTour.get('id'))
@@ -366,6 +390,7 @@ class TimeList extends React.Component {
 			thisSelectedDate !== prevSelectedDate ||
 			thisSelectedTourId !== prevSelectedTourId;
 		if (shouldUpdate) {
+			this.scrollToCenter();
 			this.computeTimeInventoryMap(nextProps);
 			this.selectFirstAvailableTimeSlot();
 		}
@@ -594,6 +619,11 @@ class TimeList extends React.Component {
 						onClose={this.onDropdownClose}
 						onSelect={this.onDropdownSelect}
 						Chevron={Chevron}
+						placeholder={
+							<Placeholder>
+								{strings.VP_TITLE_SELECT_TIME_SLOT}
+							</Placeholder>
+						}
 					>
 						{timeSlotsList}
 					</TabularDropdown>
@@ -671,12 +701,6 @@ class TimeList extends React.Component {
 		const flexiToursMap = getFlexiTours(tourMap);
 		if (flexiToursMap.size > 0) {
 			this.onTimeSlotClick(FLEXIBLE_START_TIME);
-		} else {
-			// Refactor this, can be better implemented
-			const firstAvailTimeKey = this.getFirstAvailableTimeKey();
-			if (firstAvailTimeKey) {
-				this.onTimeSlotClick(firstAvailTimeKey);
-			}
 		}
 	}
 
@@ -711,6 +735,7 @@ class TimeList extends React.Component {
 		if (!timeListDropdown) return null;
 		return (
 			<TimeSelectionWrapper
+				ref={this.containerRef}
 				isSingleTimeSingleTour={isSingleTimeSingleTour || isSingleTime}
 			>
 				<Conditional if={showHeading}>

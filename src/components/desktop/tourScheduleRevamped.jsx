@@ -22,7 +22,7 @@ const Booster = styled.div`
 	grid-template-columns: auto auto;
 	grid-column-gap: 0.6rem;
 	justify-content: left;
-	align-items: center;
+	align-items: start;
 	svg {
 		height: 1.6rem;
 		width: 1.6rem;

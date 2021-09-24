@@ -30,8 +30,7 @@ const TourItemWrapper = styled.div`
 	box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
 	border-radius: 0.8rem;
 	display: grid;
-	grid-template-rows: 1fr ${({ contentHeight, hasContent }) =>
-			contentHeight ? `${contentHeight}px` : hasContent ? 'auto' : ''};
+	grid-template-rows: 1fr var(--tour-card-height, auto);
 	grid-row-gap: 1.6rem;
 	align-content: start;
 
@@ -169,6 +168,8 @@ const PriceCTAWrapper = styled.div`
 const Body = styled.div`
 	grid-row-gap: 1.6rem;
 	display: grid;
+	align-items: start;
+	height: max-content;
 `;
 
 const TourItemElements = ({
@@ -188,40 +189,48 @@ const TourItemElements = ({
 	tourId,
 	variantId,
 	onTourItemClick,
-	tourBodyHeight,
-	setTourBodyHeight,
 	selectedVariantId,
+	hasOtherPrices,
 }) => {
 	const { variantInfo, variantName: name } = tour;
+	const finalVariantInfo = variantInfo?.trim()?.startsWith('<li>')
+		? `<ul>${variantInfo}</ul>`
+		: variantInfo;
 	const isFlexi = isFlexiStart(tour);
 	const contentRef = React.useRef(null);
+	const tourItemRef = React.useRef(null);
 	const { width: windowWidth } = useWindowSize();
 	const isSelected = selectedVariantId === variantId;
 
-	React.useLayoutEffect(() => {
+	React.useEffect(() => {
 		// this effect sets the content height across all cards, to make
 		// all cards consistent. at the time, i exhausted all CSS only methods.
 		// default-auto-height className ensures clientHeight calculated is not contentHeight from prev render.
-		contentRef?.current?.parentElement?.classList?.add(
-			'default-auto-height',
-		);
-		setTimeout(() => {
-			const currentMaxHeight = Math.max(
-				tourBodyHeight || 0,
-				contentRef?.current?.clientHeight,
+		if (typeof window === 'undefined' || !tourItemRef?.current) return;
+		tourItemRef?.current?.classList?.add('default-auto-height');
+		const prevMaxHeight =
+			parseFloat(
+				document.documentElement.style.getPropertyValue(
+					'--tour-card-height',
+				),
+			) || 0;
+		const currentHeight = contentRef?.current?.clientHeight;
+		if (currentHeight > prevMaxHeight)
+			document.documentElement.style.setProperty(
+				'--tour-card-height',
+				`${currentHeight}px`,
 			);
-			if (currentMaxHeight !== tourBodyHeight)
-				setTourBodyHeight(currentMaxHeight);
-			contentRef?.current?.parentElement?.classList?.remove(
-				'default-auto-height',
-			);
-		}, 100);
-	}, [contentRef, setTourBodyHeight, windowWidth, tourBodyHeight]);
+		tourItemRef?.current?.classList?.remove('default-auto-height');
+	}, [contentRef, windowWidth]);
 
 	const onTourSelect = () => {
 		if (isAvailable) {
-			const { startTime, startDate } = inventory;
-			onTourItemClick(tourId, variantId, startTime, startDate);
+			const { startDate, startTime } = inventory;
+			if (isSelected) {
+				onTourItemClick(null, null, startDate);
+			} else {
+				onTourItemClick(tourId, variantId, startDate, startTime);
+			}
 		}
 	};
 
@@ -249,10 +258,9 @@ const TourItemElements = ({
 
 	return (
 		<TourItemWrapper
-			contentHeight={tourBodyHeight}
 			isAvailable={isAvailable}
-			hasContent={!!variantInfo}
 			showNextAvailable={showNextAvailable}
+			ref={tourItemRef}
 		>
 			<CardHead>
 				<TextBlock
@@ -278,6 +286,7 @@ const TourItemElements = ({
 								inventory,
 								priceProfileMap,
 								currency,
+								hasOtherPrices,
 							)}
 							showSavings
 							noPriceFallback={
@@ -325,12 +334,12 @@ const TourItemElements = ({
 						</TextBlock>
 					</NextAvailableCTA>
 				</Conditional>
-				<Conditional if={variantInfo}>
+				<Conditional if={finalVariantInfo}>
 					<Content>
 						<ReactMarkdown
 							escapeHtml={false}
 							astPlugins={[htmlParser()]}
-							source={variantInfo}
+							source={finalVariantInfo}
 						/>
 					</Content>
 				</Conditional>

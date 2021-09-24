@@ -34,8 +34,10 @@ import {
 	getHumanReadableTime,
 	localDateToJsDate,
 } from 'Utils/dateUtils';
-import { log } from 'Utils/logUtils';
-import { getPriceTag } from 'Utils/pricingUtils';
+import {
+	getListingPriceFromPriceProfile,
+	getPriceTag,
+} from 'Utils/pricingUtils';
 import { takeOutKeys } from 'Utils/gen';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import moment from 'moment';
@@ -47,6 +49,9 @@ import Conditional from 'Components/common/conditional';
 import {
 	bookingFlowPush,
 	getFirstAvailableTimeAcrossTours,
+	isSingleDateProduct,
+	isSingleTimeProduct,
+	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 
@@ -93,9 +98,9 @@ const TourWrapper = ({
 	setNextAvailableTime,
 	onNextAvailableClick,
 	onVariantChange,
+	clearBookingTime,
+	onSlotSelect,
 }) => {
-	const [tourBodyHeight, setTourBodyHeight] = React.useState(0);
-
 	/*
 		In all the cases time, tour id will be taken from the tour item when we will click on it.
 		In case we have single tour then we have only checkout button which will have the tour id,
@@ -122,30 +127,43 @@ const TourWrapper = ({
 	const onTourItemClick = (
 		tourId,
 		variantId,
-		selectedTimeFromCard,
 		selectedDateFromCard,
+		selectedTimeFromCard,
 	) => {
 		const { lang } = params;
-
-		if (selectedTimeFromCard) {
-			onTourClick(id, selectedTimeFromCard, pricing, tourId);
-			onVariantChange({ id, variantId });
-			const stage = BOOKING_FLOW_STAGE.SELECT;
-			const subStage = BOOKING_FLOW_SUBSTAGE.TIME;
-			if (!PlatformUtils.isDesktop()) {
-				bookingFlowPush({
-					id,
-					lang,
-					stage,
-					subStage,
-					date: selectedDateFromCard,
-					time: selectedTimeFromCard,
-					tourId,
-					variantId,
-				});
-			}
+		onTourClick(id, pricing, tourId);
+		onVariantChange({ id, variantId });
+		const { inventoryStructure } = pricing;
+		const isSingleTimeSlot =
+			pricing.getIn([
+				'inventoryMapByTourDate',
+				Number(tourId),
+				selectedDate,
+			])?.size === 1;
+		if (
+			!(
+				isSingleDateProduct(inventoryStructure) ||
+				isSingleTourProduct(inventoryStructure) ||
+				isSingleTimeProduct(inventoryStructure) ||
+				isSingleTimeSlot
+			)
+		) {
+			clearBookingTime({ id });
 		} else {
-			log('Time not selected!');
+			onSlotSelect({ id, pricing, tourId, time: selectedTimeFromCard });
+		}
+		const stage = BOOKING_FLOW_STAGE.SELECT;
+		const subStage = BOOKING_FLOW_SUBSTAGE.TIME;
+		if (!PlatformUtils.isDesktop()) {
+			bookingFlowPush({
+				id,
+				lang,
+				stage,
+				subStage,
+				date: selectedDateFromCard,
+				tourId,
+				variantId,
+			});
 		}
 	};
 
@@ -249,13 +267,22 @@ const TourWrapper = ({
 				const tourId = String(inv.getIn([0, 'tourId']));
 				const tour = tourMap.getIn([String(tourId), 0]);
 				const variantId = tour?.get('variantId');
+				const priceOf = inventory => {
+					if (!inventory) return Number.MAX_SAFE_INTEGER;
+					return getListingPriceFromPriceProfile(
+						inventory.get('finalPriceProfile'),
+					);
+				};
+				const minPriceInv = inv.minBy(i => priceOf(i));
+				const hasOtherPrices = inv.some(i => i !== minPriceInv);
 				availableTours.push({
 					id: tourId,
 					variantId,
 					isAvailable: true,
 					nextAvailable: null,
 					tour,
-					inventory: inv.get(0),
+					inventory: minPriceInv,
+					hasOtherPrices,
 				});
 			});
 
@@ -349,6 +376,7 @@ const TourWrapper = ({
 				nextAvailable,
 				tour,
 				inventory,
+				hasOtherPrices,
 			}) => (
 				<TourItem
 					id={id}
@@ -367,8 +395,7 @@ const TourWrapper = ({
 					currency={currency}
 					priceProfileMap={priceProfileMap}
 					inventoryStructure={inventoryStructure}
-					setTourBodyHeight={setTourBodyHeight}
-					tourBodyHeight={tourBodyHeight}
+					hasOtherPrices={hasOtherPrices}
 				/>
 			),
 		);
@@ -459,7 +486,10 @@ const mapDispatchToProps = dispatch => ({
 	onVariantChange({ id, variantId }) {
 		dispatch(setBookingVariantId({ id, variantId: Number(variantId) }));
 	},
-	onTourClick(id, time, pricing, tourId) {
+	onTourClick(id, pricing, tourId) {
+		dispatch(setBookingTourId({ id, tourId: parseInt(tourId, 10) }));
+	},
+	onSlotSelect({ id, pricing, tourId, time }) {
 		dispatch(
 			setBookingSlot({
 				id,
@@ -468,7 +498,6 @@ const mapDispatchToProps = dispatch => ({
 				tourId: parseInt(tourId, 10),
 			}),
 		);
-		dispatch(setBookingTourId({ id, tourId: parseInt(tourId, 10) }));
 	},
 	saveTourSortingOrder(id, tourOrdering) {
 		dispatch(setTourOrdering({ id, tourOrdering }));
@@ -478,6 +507,9 @@ const mapDispatchToProps = dispatch => ({
 	},
 	setNextAvailableTime({ id, time }) {
 		dispatch(setBookingTime({ id, time }));
+	},
+	clearBookingTime({ id }) {
+		dispatch(setBookingTime({ id, time: null }));
 	},
 });
 

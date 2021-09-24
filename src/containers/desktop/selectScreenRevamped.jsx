@@ -160,6 +160,7 @@ const SelectScreen = ({
 	setBookingTour,
 	languageCode,
 	setSlot,
+	clearTimeSelection,
 }) => {
 	const {
 		selectedDate,
@@ -174,6 +175,7 @@ const SelectScreen = ({
 		false,
 	);
 	const [dateUpdated, setDateUpdated] = React.useState(false);
+	const pillRef = React.createRef(null);
 
 	React.useEffect(() => {
 		const { listingPrice } = product;
@@ -202,16 +204,28 @@ const SelectScreen = ({
 	}, []);
 
 	React.useEffect(() => {
+		// Reset time selection on date change.
+		const { inventoryStructure } = pricing;
+		if (
+			!(
+				isSingleDateProduct(inventoryStructure) ||
+				isSingleTourProduct(inventoryStructure)
+			)
+		)
+			clearTimeSelection({ id, time: null });
+	}, [clearTimeSelection, id, selectedDate, pricing]);
+
+	React.useEffect(() => {
 		setDateUpdated(true);
-		if (typeof window !== 'undefined') {
-			const pill = document.querySelector('.pointing-finger');
-			if (pill) {
-				const dataset = pill.dataset;
+		if (typeof window !== 'undefined' && pillRef?.current) {
+			const pillEl = pillRef.current;
+			if (pillEl) {
+				const dataset = pillEl.dataset;
 				if (dataset.animationTimeout)
 					clearTimeout(dataset.animationTimeout);
-				pill.classList.add('nudge');
+				pillEl.classList.add('nudge');
 				const timeout = setTimeout(() => {
-					pill.classList.remove('nudge');
+					pillEl.classList.remove('nudge');
 				}, 1500);
 				dataset.animationTimeout = timeout;
 			}
@@ -219,7 +233,11 @@ const SelectScreen = ({
 
 		if (pricing) {
 			const { inventoryStructure } = pricing;
-			if (!selectedTime && isSingleDateProduct(inventoryStructure)) {
+			if (
+				!selectedTime &&
+				(isSingleDateProduct(inventoryStructure) ||
+					isSingleTourProduct(inventoryStructure))
+			) {
 				const defaultInventory = getAvailableInventory(
 					{ date: selectedDate },
 					pricing,
@@ -229,7 +247,7 @@ const SelectScreen = ({
 				}
 			}
 		}
-	}, [pricing, selectedDate]);
+	}, [selectedDate, pricing]);
 
 	if (!pricing || !product) return <PageLoader />;
 
@@ -365,7 +383,7 @@ const SelectScreen = ({
 								{strings.VP_TITLE_SELECT_PREFERENCE}
 							</TextBlock>
 							<Conditional if={dateUpdated}>
-								<Pill className='pointing-finger'>
+								<Pill ref={pillRef} className='pointing-finger'>
 									<PointFinger />
 									<TextBlock
 										as='div'
@@ -468,15 +486,17 @@ SelectScreen.propTypes = {
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const id = ownProps.router.query.id;
+	const { id } = ownProps.router.query;
 	const pricing = getPricing(state, id);
 	const product = getProduct(state, id);
+	const booking = getBooking(state, id);
 	const tourId = getSelectedTourId(state, id);
+
 	return {
 		id,
 		pricing,
 		product,
-		booking: getBooking(state, ownProps.router.query.id),
+		booking,
 		isDiscountedFutureProduct: isDiscountedFutureProductType(state),
 		tourId,
 		languageCode: getCurrentLanguageCode(state),
@@ -485,9 +505,10 @@ const mapStateToProps = (state, ownProps) => {
 
 const mapDispatchToProps = {
 	setSlot: setBookingSlot,
-	setTime: setBookingTime,
 	setBookingTour: setBookingTourId,
+	setTime: setBookingTime,
 	setBookingVariant: setBookingVariantId,
+	clearTimeSelection: setBookingTime,
 };
 
 const SelectPage = withRouter(

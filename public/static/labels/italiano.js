@@ -198,6 +198,7 @@ export const IT = {
 	VP_TITLE_TIME: 'Orario di inizio',
 	VP_TITLE_SHOWTIME: 'Seleziona un orario',
 	VP_TITLE_SELECT_TIME: "Seleziona l'orario di inizio",
+	VP_TITLE_SELECT_TIME_SLOT: 'Seleziona una fascia oraria',
 	VP_TITLE_SELECT_PREFERENCE: "Seleziona l'opzione che preferisci",
 	VP_TITLE_SELECT_VARIANT: 'Seleziona la variante desiderata',
 	VP_YOUR_STARTING_TIME: 'Il tuo orario di inizio',

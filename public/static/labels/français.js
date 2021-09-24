@@ -199,6 +199,7 @@ export const FR = {
 	VP_TITLE_TIME: 'Votre horaire de début',
 	VP_TITLE_SHOWTIME: 'Sélectionnez un horaire de spectacle',
 	VP_TITLE_SELECT_TIME: 'Choisissez un horaire de début',
+	VP_TITLE_SELECT_TIME_SLOT: 'Sélectionner un créneau horaire',
 	VP_TITLE_SELECT_PREFERENCE: 'Indiquez votre préférence',
 	VP_YOUR_STARTING_TIME: 'Votre horaire de début',
 	BOOKING_PAGE_TIME: {

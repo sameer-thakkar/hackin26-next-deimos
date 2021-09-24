@@ -21,6 +21,7 @@ import {
 	getAnalyticsFlowType,
 	getBookingFlowRoute,
 	getBookingFlowUrl,
+	isSingleTimeProduct,
 	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
 import { getBooking, getCitiesMap, getPricing } from 'Utils/stateUtils';
@@ -33,7 +34,11 @@ import { floorPrice, formatPrice } from 'Utils/gen';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
 
 /* Actions */
-import { setBookingDate } from 'Actions/booking';
+import {
+	setBookingDate,
+	setBookingTourId,
+	setBookingVariantId,
+} from 'Actions/booking';
 
 /* Constants */
 import { strings } from 'Constants/strings';
@@ -253,13 +258,28 @@ class HorizontalDateList extends React.PureComponent {
 	}
 
 	onDateBlockClick = key => {
-		const { id, pricing, onDateChange, isComparisonTable } = this.props;
-		const { inventoryMap } = pricing;
+		const {
+			id,
+			pricing,
+			onDateChange,
+			isComparisonTable,
+			onTourChange,
+			onVariantChange,
+		} = this.props;
+		const { inventoryMap, inventoryStructure } = pricing;
 		const invList = inventoryMap.get(key);
 		if (!invList) {
 			return;
 		}
 		onDateChange({ id, date: key, isComparisonTable });
+		// Clear Tour Selection on Date Change.
+		if (
+			!isSingleTourProduct(inventoryStructure) &&
+			!isSingleTimeProduct(inventoryStructure)
+		) {
+			onTourChange({ id });
+			onVariantChange({ id });
+		}
 	};
 
 	trackDateSelected = ({ date, tourIds, tourId, id }) => {
@@ -529,6 +549,8 @@ const mapStateToProps = (state, ownProps) => ({
 
 const mapDispatchToProps = {
 	onDateChange: setBookingDate,
+	onTourChange: setBookingTourId,
+	onVariantChange: setBookingVariantId,
 };
 
 const DateList = connect(

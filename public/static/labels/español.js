@@ -202,6 +202,7 @@ export const ES = {
 	VP_TITLE_TIME: 'Hora de inicio',
 	VP_TITLE_SHOWTIME: 'Selecciona una función',
 	VP_TITLE_SELECT_TIME: 'Selecciona una hora de inicio',
+	VP_TITLE_SELECT_TIME_SLOT: 'Selecciona una hora de inicio',
 	VP_TITLE_SELECT_PREFERENCE: 'Selecciona la opción deseada',
 	VP_YOUR_STARTING_TIME: 'Hora de inicio',
 	BOOKING_PAGE_TIME: {

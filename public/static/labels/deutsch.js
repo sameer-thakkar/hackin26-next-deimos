@@ -193,6 +193,7 @@ export const DE = {
 	VP_TITLE_TIME: 'Beginn Ihres Erlebnisses',
 	VP_TITLE_SHOWTIME: 'Wählen Sie den Vorstellungsbeginn aus',
 	VP_TITLE_SELECT_TIME: 'Wählen Sie die gewünschte Erlebniszeit aus',
+	VP_TITLE_SELECT_TIME_SLOT: 'Zeitfenster auswählen',
 	VP_TITLE_SELECT_PREFERENCE: 'Wählen Sie die gewünschte Ticketvariante aus',
 	VP_YOUR_STARTING_TIME: 'Beginn Ihres Erlebnisses',
 	BOOKING_PAGE_TIME: {
