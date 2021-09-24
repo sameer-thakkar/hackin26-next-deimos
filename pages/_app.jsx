@@ -299,12 +299,13 @@ class AppElements extends App {
 			typeof data !== 'object' &&
 			JSON.parse(data)?.hsid;
 
-		waitForEventWithTimeout({
-			emitter: window,
-			eventName: EVENTS.WINDOW.MESSAGE,
-			timeout: 5000,
-			validatorFn: validateMessage,
-		}).then(onMessageRecieved, onMessageTimeout);
+		if (!cookieHSID)
+			waitForEventWithTimeout({
+				emitter: window,
+				eventName: EVENTS.WINDOW.MESSAGE,
+				timeout: 5000,
+				validatorFn: validateMessage,
+			}).then(onMessageRecieved, onMessageTimeout);
 	}
 	componentUpdatedRouteStopHandler = () => {
 		Router.events.off(
