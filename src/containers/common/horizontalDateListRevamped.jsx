@@ -21,7 +21,6 @@ import {
 	getAnalyticsFlowType,
 	getBookingFlowRoute,
 	getBookingFlowUrl,
-	isSingleTimeProduct,
 	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
 import { getBooking, getCitiesMap, getPricing } from 'Utils/stateUtils';
@@ -273,10 +272,7 @@ class HorizontalDateList extends React.PureComponent {
 		}
 		onDateChange({ id, date: key, isComparisonTable });
 		// Clear Tour Selection on Date Change.
-		if (
-			!isSingleTourProduct(inventoryStructure) &&
-			!isSingleTimeProduct(inventoryStructure)
-		) {
+		if (!isSingleTourProduct(inventoryStructure)) {
 			onTourChange({ id });
 			onVariantChange({ id });
 		}

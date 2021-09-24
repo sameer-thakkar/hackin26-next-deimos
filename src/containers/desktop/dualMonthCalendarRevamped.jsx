@@ -42,10 +42,7 @@ import { strings } from 'Constants/strings';
 import { INVENTORY_STATUS } from 'Constants/constants';
 import TYPE_LABELS from 'Static/typography/labels';
 import { getProductListingPriceValue } from 'Utils/productUtils';
-import {
-	isSingleTimeProduct,
-	isSingleTourProduct,
-} from 'Utils/bookingFlowUtils';
+import { isSingleTourProduct } from 'Utils/bookingFlowUtils';
 
 const CalendarWrapper = styled.div`
 	display: flex;
@@ -413,10 +410,7 @@ const BookingCalendarPopup = ({
 				} else if (priceTag) {
 					trackDateSelected({ id, date, tourIds });
 					changeBookingDate({ id, date }, changeQuery);
-					if (
-						!isSingleTourProduct(inventoryStructure) &&
-						!isSingleTimeProduct(inventoryStructure)
-					) {
+					if (!isSingleTourProduct(inventoryStructure)) {
 						onTourChange({ id });
 						onVariantChange({ id });
 					}

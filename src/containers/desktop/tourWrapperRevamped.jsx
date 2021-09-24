@@ -274,7 +274,9 @@ const TourWrapper = ({
 					);
 				};
 				const minPriceInv = inv.minBy(i => priceOf(i));
-				const hasOtherPrices = inv.some(i => i !== minPriceInv);
+				const hasOtherPrices = inv.some(
+					thisInv => priceOf(thisInv) !== priceOf(minPriceInv),
+				);
 				availableTours.push({
 					id: tourId,
 					variantId,
