@@ -1817,10 +1817,10 @@ export const NL = {
 		},
 	},
 	TOP_ATTRACTION: {
-		GLOBAL: 'Top Attractions & Landmarks',
-		CITY: 'Top Attractions in {0}',
-		FROM: 'From',
-		ALL: 'All Attractions in {0}',
+		GLOBAL: 'Top Attracties & Bezienswaardigheden',
+		CITY: 'Top Attracties in {0}',
+		FROM: 'Vanaf',
+		ALL: 'Alle Attracties in {0}',
 	},
 	THINGS_TO_DO: {
 		CITY: 'Dingen om te doen in {0}',
