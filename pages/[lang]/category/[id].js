@@ -170,6 +170,7 @@ CategoryPage.getInitialProps = async ({
 				urlSlugs,
 				lang,
 				isAmp,
+				queryParamsString,
 			}),
 			currentUrl,
 		},
