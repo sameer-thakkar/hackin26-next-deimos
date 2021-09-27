@@ -78,7 +78,13 @@ export const getURLSlugForEntity = ({
 	isAmp = false,
 }) => {
 	if (!product) return null;
-	const apiLang = getApiString(paramLang);
+	const { supportedLanguages } = product;
+	const apiLang = isProductSupportedInCurrentLanguage({
+		paramLang: paramLang,
+		supportedLanguages,
+	})
+		? getApiString(paramLang)
+		: 'EN';
 	const productUrl = product.getIn(['urlSlugs', apiLang]);
 	const ampQueryParam = isAmp ? '?amp=1' : '';
 	return `${relative ? '' : getBaseUrl()}${productUrl}${ampQueryParam}`;
@@ -110,12 +116,17 @@ export const isNoIndex = ({
 }) => {
 	if (!product) return false;
 	if (!isCityDiscoverable) return true;
-	const { supportedLanguages, noIndex } = product;
+	const { noIndex } = product;
 	if (noIndex === true) return true;
-	if (supportedLanguages.contains(getApiString(paramLang))) {
-		return false;
-	}
-	return true;
+	return false;
+};
+
+export const isProductSupportedInCurrentLanguage = ({
+	paramLang = 'en',
+	supportedLanguages,
+}) => {
+	if (supportedLanguages.contains(getApiString(paramLang))) return true;
+	return false;
 };
 
 export const getProductCardClickAmpUrl = productCard => {
@@ -472,7 +483,7 @@ export const getProductMetaDescription = product => {
 	);
 };
 
-export const getProductMetaTags = ({ product, isAmp = false }) => {
+export const getProductMetaTags = ({ product, isAmp = false, paramLang }) => {
 	if (!product) return null;
 	const { listingPrice, name, displayTags, supportedLanguages } = product;
 	let tags = [
@@ -526,35 +537,43 @@ export const getProductMetaTags = ({ product, isAmp = false }) => {
 		)} ${getCityDisplayName(
 			product,
 		)}, ${name}, tickets, discount, best price, top-rated, reviews" />`,
-		`<link rel="alternate" hreflang="x-default" href="${getURLSlugForEntity(
-			{
-				product,
-				isAmp,
-			},
-		)}" />`,
 	];
+	if (
+		isProductSupportedInCurrentLanguage({
+			paramLang: paramLang,
+			supportedLanguages,
+		})
+	) {
+		tags.push(
+			`<link rel="alternate" hreflang="x-default" href="${getURLSlugForEntity(
+				{
+					product,
+					isAmp,
+				},
+			)}" />`,
+		);
 
-	tags = tags.concat(
-		supportedLanguages
-			.filter(
-				lang =>
-					!SEO_NON_INDEXABLE_LANGUAGE_CODES.includes(
-						getWebPathString(lang),
-					),
-			)
-			.map(
-				lang =>
-					`<link rel="alternate" hreflang="${getSEOLanguageLabel(
-						lang,
-					)}" href="${getURLSlugForEntity({
-						product,
-						paramLang: lang,
-						isAmp,
-					})}" />`,
-			)
-			.toArray(),
-	);
-
+		tags = tags.concat(
+			supportedLanguages
+				.filter(
+					lang =>
+						!SEO_NON_INDEXABLE_LANGUAGE_CODES.includes(
+							getWebPathString(lang),
+						),
+				)
+				.map(
+					lang =>
+						`<link rel="alternate" hreflang="${getSEOLanguageLabel(
+							lang,
+						)}" href="${getURLSlugForEntity({
+							product,
+							paramLang: lang,
+							isAmp,
+						})}" />`,
+				)
+				.toArray(),
+		);
+	}
 	const { imageUploads: image } = product;
 	if (image.size > 0) {
 		tags = tags.concat([

@@ -229,6 +229,7 @@ ProductPageElements.getInitialProps = async ctx => {
 		getProductMetaTags({
 			product: getProduct(store.getState(), params.id),
 			isAmp,
+			paramLang: params.lang,
 		});
 	const state = store.getState();
 	const currentCityCode = state.getIn(['city', 'currentCityCode']);
