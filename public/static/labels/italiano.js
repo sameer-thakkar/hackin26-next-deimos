@@ -950,11 +950,11 @@ export const IT = {
 	BEST_PRICE: 'Prezzo Migliore',
 	CPGNP_GROUP_SIZE: 'Dimensione del Gruppo',
 	INVENTORY_ALERT: {
-		ALERT_HEADER: 'Avvisami quando diventa disponibile',
+		ALERT_HEADER: 'Questa esperienza non è disponibile',
 		ALERT_CONTENT:
-			'Ci dispiace! Ti informeremo non appena i biglietti saranno disponibili.',
-		BUTTON_TEXT: 'CREA UN AVVISO',
-		INPUT_PLACEHOLDER: "Inserisci l'e-mail per l'avviso",
+			'Ti faremo sapere non appena questi biglietti torneranno online.',
+		BUTTON_TEXT: 'Attiva le notifiche',
+		INPUT_PLACEHOLDER: 'Inserisci la tua e-mail',
 	},
 
 	// Download Section

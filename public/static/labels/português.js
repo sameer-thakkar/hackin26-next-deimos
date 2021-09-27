@@ -927,11 +927,11 @@ export const PT = {
 	BEST_PRICE: 'Melhor preço',
 	CPGNP_GROUP_SIZE: 'Tamanho do grupo',
 	INVENTORY_ALERT: {
-		ALERT_HEADER: 'Receber alerta quando disponível',
+		ALERT_HEADER: 'Esta experiência está indisponível',
 		ALERT_CONTENT:
-			'Lamentamos! Você saberá em primeira mão quando a atividade estiver disponível.',
-		BUTTON_TEXT: 'CRIAR ALERTA',
-		INPUT_PLACEHOLDER: 'Insira e-mail para receber alerta',
+			'Enviaremos uma notificação quando os ingressos estiverem disponíveis online.',
+		BUTTON_TEXT: 'Ativar notificação',
+		INPUT_PLACEHOLDER: 'Adicione seu e-mail',
 	},
 
 	// Download Section

@@ -71,7 +71,6 @@ import PRODUCT_VIDEOS from 'Constants/productVideos';
 import {
 	ALERT_TYPE,
 	CUSTOM_DIMENSIONS_KEYS,
-	INVENTORY_ALERT,
 	PAGE_TYPE,
 	SAFETY_BANNERS_TYPE,
 } from 'Constants/constants';
@@ -289,7 +288,7 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	getSideBarContent = () => {
-		const { product, host, cookies } = this.props;
+		const { product, host, cookies, user } = this.props;
 		const { id, listingPrice, city } = product;
 		const { code } = city;
 		const isInventoryAvailable = Boolean(listingPrice);
@@ -317,10 +316,11 @@ class ProductPageElements extends ProductPageBase {
 						inputPlaceholder={
 							strings.INVENTORY_ALERT.INPUT_PLACEHOLDER
 						}
-						buttonColor={INVENTORY_ALERT.BUTTON_COLOR}
+						buttonColor={colors.PINK}
 						sendAlertData={sendAlertData}
 						alertType={ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT}
 						currentCityCode={code}
+						user={user}
 					/>
 				</Conditional>
 				<HeadoutPitch />

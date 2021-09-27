@@ -19,11 +19,7 @@ import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import { getURLSlugForEntity } from 'Utils/productUtils';
 import { sendAlertData } from 'Utils/subscriptionUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
-import {
-	ALERT_TYPE,
-	INVENTORY_ALERT,
-	REWRITE_NORMALISED_HREF_MAP,
-} from 'Constants/constants';
+import { ALERT_TYPE, REWRITE_NORMALISED_HREF_MAP } from 'Constants/constants';
 import fonts from 'Static/typography/fonts';
 import { LeftArrowSvg } from 'Assets/svg/product';
 import colors from 'Static/typography/colors';
@@ -99,7 +95,9 @@ class ReviewsPageElements extends ReviewsPageBase {
 			host,
 			helmetFunctions,
 			cookies,
+			user,
 		} = this.props;
+
 		if (!product || !reviews) {
 			return <PageLoader />;
 		}
@@ -188,14 +186,13 @@ class ReviewsPageElements extends ReviewsPageBase {
 										buttonText={
 											strings.INVENTORY_ALERT.BUTTON_TEXT
 										}
-										buttonColor={
-											INVENTORY_ALERT.BUTTON_COLOR
-										}
+										buttonColor={colors.PINK}
 										sendAlertData={sendAlertData}
 										alertType={
 											ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT
 										}
 										currentCityCode={code}
+										user={user}
 									/>
 								)}
 								<HeadoutPitch />

@@ -17,13 +17,10 @@ import Conditional from 'Components/common/conditional';
 import FuturesBookingCard from 'Components/desktop/futuresBookingCard';
 import { handleDiscountedFuturesCTA } from 'Containers/common/productPage';
 import SideBarAlert from 'Components/desktop/sideBarAlert';
-import {
-	ALERT_TYPE,
-	INVENTORY_ALERT,
-	REWRITE_NORMALISED_HREF_MAP,
-} from 'Constants/constants';
+import { ALERT_TYPE, REWRITE_NORMALISED_HREF_MAP } from 'Constants/constants';
 import { sendAlertData } from 'Utils/subscriptionUtils';
 import Sticky from 'Components/common/sticky';
+import colors from 'Static/typography/colors';
 
 class ReviewsPageElements extends ReviewsPageBase {
 	userReviews = getReviewsWithImageUrls(
@@ -153,9 +150,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 												strings.INVENTORY_ALERT
 													.BUTTON_TEXT
 											}
-											buttonColor={
-												INVENTORY_ALERT.BUTTON_COLOR
-											}
+											buttonColor={colors.PINK}
 											sendAlertData={sendAlertData}
 											alertType={
 												ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT

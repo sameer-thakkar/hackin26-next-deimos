@@ -962,10 +962,10 @@ export const ES = {
 	BEST_PRICE: 'Mejor Precio',
 	CPGNP_GROUP_SIZE: 'Tamaño del Grupo',
 	INVENTORY_ALERT: {
-		ALERT_HEADER: 'Recibir una alerta cuando esté disponible',
+		ALERT_HEADER: 'Esta experiencia no está disponible',
 		ALERT_CONTENT:
-			'¡Lo sentimos! Te informaremos tan pronto las entradas estén disponibles.',
-		BUTTON_TEXT: 'CREAR UNA ALERTA',
+			'Te avisaremos tan pronto como estas entradas vuelvan a estar en línea.',
+		BUTTON_TEXT: 'Enviar notificación',
 		INPUT_PLACEHOLDER: 'Introduce tu correo electrónico',
 	},
 

@@ -782,6 +782,7 @@ export const JA = {
 		ALERT_HEADER: '新着があればお知らせをする',
 		ALERT_CONTENT: 'すみません、 チケットの受付可能日.',
 		BUTTON_TEXT: 'アラートを設定する',
+		INPUT_PLACEHOLDER: 'Your email',
 	},
 
 	// Download Section

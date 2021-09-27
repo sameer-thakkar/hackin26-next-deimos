@@ -919,11 +919,11 @@ export const EN = {
 	BEST_PRICE: 'Best Price',
 	CPGNP_GROUP_SIZE: 'Group Size',
 	INVENTORY_ALERT: {
-		ALERT_HEADER: 'Alert me when this is live',
+		ALERT_HEADER: 'This experience is unavailable',
 		ALERT_CONTENT:
-			'Sorry! You’ll be the first to know when the tickets are available soon.',
-		BUTTON_TEXT: 'CREATE AN ALERT',
-		INPUT_PLACEHOLDER: 'Enter email to get notified',
+			"You'll be the first to know when these tickets are back online.",
+		BUTTON_TEXT: 'Notify Me',
+		INPUT_PLACEHOLDER: 'Your email',
 	},
 
 	// Download Section

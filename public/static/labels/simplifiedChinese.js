@@ -747,6 +747,7 @@ export const ZH_HANS = {
 		ALERT_HEADER: '有新活动上线时通知我',
 		ALERT_CONTENT: '抱歉! 若票卷可卖我们将会第一时间通知您.',
 		BUTTON_TEXT: '提醒设置',
+		INPUT_PLACEHOLDER: 'Your email',
 	},
 
 	// Download Section

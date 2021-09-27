@@ -473,22 +473,6 @@ export const ALERT_TYPE = {
 	PRICE_DROP_ALERT: 'PRICE_DROP_ALERT',
 };
 
-export const INVENTORY_ALERT = {
-	ALERT_HEADER: 'Alert me when this is live',
-	ALERT_CONTENT:
-		'Sorry! You’ll be the first to know when the tickets are available soon.',
-	BUTTON_TEXT: 'CREATE AN ALERT',
-	BUTTON_COLOR: '#24a1b2',
-};
-
-export const PRICE_ALERT = {
-	ALERT_HEADER: 'Notify me when price drops',
-	ALERT_CONTENT:
-		'Drop in your email below and we will notify you when the prices drops.',
-	BUTTON_TEXT: 'Notify me',
-	BUTTON_COLOR: '#24a1b2',
-};
-
 export const TIME_RANGES = [
 	{
 		id: 'MORNING',

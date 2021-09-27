@@ -36,7 +36,6 @@ import PRODUCT_VIDEOS from 'Constants/productVideos';
 import {
 	ALERT_TYPE,
 	CUSTOM_DIMENSIONS_KEYS,
-	INVENTORY_ALERT,
 	PAGE_TYPE,
 	QUERY_PARAM,
 	SAFETY_BANNERS_TYPE,
@@ -283,7 +282,7 @@ class ProductPageElements extends ProductPageBase {
 						inputPlaceholder={
 							strings.INVENTORY_ALERT.INPUT_PLACEHOLDER
 						}
-						buttonColor={INVENTORY_ALERT.BUTTON_COLOR}
+						buttonColor={colors.PINK}
 						sendAlertData={sendAlertData}
 						alertType={ALERT_TYPE.INVENTORY_NOT_AVAILABLE_ALERT}
 						currentCityCode={code}

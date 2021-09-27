@@ -920,11 +920,11 @@ export const NL = {
 	BEST_PRICE: 'Beste Prijs',
 	CPGNP_GROUP_SIZE: 'Groepsgrootte',
 	INVENTORY_ALERT: {
-		ALERT_HEADER: 'Op de hoogte blijven',
+		ALERT_HEADER: 'Deze ervaring is niet beschikbaar',
 		ALERT_CONTENT:
-			'Sorry! Je zult de eerste zijn die het hoort als de tickets binnenkort beschikbaar zijn.',
-		BUTTON_TEXT: 'GEEF ME EEN SEINTJE',
-		INPUT_PLACEHOLDER: 'Voer je email in om bericht te krijgen',
+			'We laten het je meteen weten wanneer deze tickets weer online komen.',
+		BUTTON_TEXT: 'Geef me een seintje',
+		INPUT_PLACEHOLDER: 'Je email',
 	},
 	// Download Section
 	DOWNLOAD_SECTION: {

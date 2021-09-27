@@ -2,17 +2,15 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-
 import { checkEmail } from 'Utils/validationUtils';
-import { read, write } from 'Utils/localStoreUtils';
 import { updateUserAttributes } from 'Actions/user';
-
 import { strings } from 'Constants/strings';
 import { EmailBoxSvg, RightTickGreenSvg } from 'Assets/svg/alert';
 import colors from 'Static/typography/colors';
+import Conditional from 'Components/common/conditional';
 
 const Wrapper = styled.div`
-	box-shadow: 0px 1px 8px rgba(0, 0, 0, 0.18);
+	box-shadow: 0 1px 8px rgba(0, 0, 0, 0.18);
 	border-radius: 0.3em;
 	padding: 2em;
 `;
@@ -29,41 +27,45 @@ const AlertContainer = styled.div`
 `;
 
 const AlertTextContainer = styled.div`
-	display: flex;
-	align-items: center;
+	display: grid;
+	grid-template: 'title title' 'icon body' / min-content auto;
+	grid-gap: 0.8rem 1.2rem;
 `;
 
-const LeftContainer = styled.div`
+const SvgContainer = styled.div`
+	grid-area: icon;
+	align-self: center;
+
 	.email-svg {
-		width: 4.5em;
-		height: 4.5em;
+		width: 3.2rem;
+		height: 3.2rem;
 	}
 `;
 
-const RightContainer = styled.div`
-	margin-left: 1.5em;
-`;
-
 const InfoHeader = styled.div`
+	grid-area: title;
+
 	span {
-		line-height: 2.4em;
+		font-size: 1.8rem;
+		line-height: 2.4rem;
 		font-weight: 500;
 	}
 `;
 
 const InfoContent = styled.div`
+	grid-area: body;
+
 	span {
-		font-size: 0.9em;
+		font-size: 1.4rem;
 		color: ${colors.GREY['88']};
 	}
 `;
 
 const EmailContainer = styled.div`
-	border-radius: 0.3em;
+	border-radius: 0.2rem;
 	text-align: center;
-	margin-top: 1em;
+	margin-top: 2rem;
 	color: ${colors.WHITE};
-	height: 3.8em;
 	line-height: 3.8em;
 
 	input {
@@ -97,12 +99,11 @@ const EmailContainer = styled.div`
 `;
 
 const AlertButton = styled.div`
-	border-radius: 0.3em;
+	border-radius: 0.2rem;
 	text-align: center;
-	margin-top: 3em;
+	margin-top: 2rem;
 	color: ${colors.WHITE};
 	text-transform: uppercase;
-	height: 3.8em;
 	line-height: 3.8em;
 	pointer-events: all;
 	cursor: pointer;
@@ -134,7 +135,8 @@ const SuccessContainer = styled.div`
 			margin-bottom: 1em;
 		}
 	}
-	.sucess-heading {
+
+	.success-heading {
 		font-size: 1.3em;
 	}
 
@@ -153,70 +155,71 @@ const SideBarAlert = ({
 	sendAlertData,
 	alertType,
 	currentCityCode,
+	user,
 }) => {
 	const [email, setEmail] = React.useState('');
 	const [hasShake, setHasShake] = React.useState(false);
 	const [transitioning, setTransistioning] = React.useState(false);
-
-	const key = React.useRef(tourId + alertType).current;
 
 	const onEmailInputChange = e => {
 		setEmail(e.target.value);
 		setHasShake(false);
 	};
 
-	const hasAlreadySubscribed = () => read(key);
-
 	const sendAnalyticsEvent = ({ alertEmail }) => {
 		// Note: Alert email is different from user identify email
 		updateUserAttributes({ alertEmail });
 	};
 
-	const sendData = () => {
-		if (checkEmail(email)) {
+	const sendData = email => {
+		sendAlertData({
+			email,
+			tourId,
+			cityName: currentCityCode,
+			alertType,
+		});
+		sendAnalyticsEvent({ alertEmail: email });
+	};
+
+	const handleClick = () => {
+		if (user) {
+			const { email: userEmail } = user;
+			sendData(userEmail);
+		} else if (checkEmail(email)) {
 			setEmail(email);
 			setHasShake(false);
 			setTransistioning(true);
-			sendAlertData({
-				email: email,
-				tourId: tourId,
-				cityName: currentCityCode,
-				alertType: alertType,
-			});
-			sendAnalyticsEvent({ alertEmail: email });
-			window.setTimeout(() => {
-				write(key, true);
-			}, 1000);
+			sendData(email);
 		} else {
 			setHasShake(true);
 		}
 	};
 
-	return hasAlreadySubscribed() ? null : (
+	return (
 		<Wrapper>
 			<AlertContainer hide={transitioning}>
 				<AlertTextContainer>
-					<LeftContainer>
+					<SvgContainer>
 						<EmailBoxSvg className='email-svg' />
-					</LeftContainer>
-					<RightContainer>
-						<InfoHeader>
-							<span>{alertHeader}</span>
-						</InfoHeader>
-						<InfoContent>
-							<span>{alertContent}</span>
-						</InfoContent>
-					</RightContainer>
+					</SvgContainer>
+					<InfoHeader>
+						<span className='block'>{alertHeader}</span>
+					</InfoHeader>
+					<InfoContent>
+						<span className='block'>{alertContent}</span>
+					</InfoContent>
 				</AlertTextContainer>
-				<EmailContainer shake={hasShake}>
-					<input
-						type='text'
-						placeholder={inputPlaceholder}
-						onChange={onEmailInputChange}
-					/>
-				</EmailContainer>
+				<Conditional if={!user}>
+					<EmailContainer shake={hasShake}>
+						<input
+							type='text'
+							placeholder={inputPlaceholder}
+							onChange={onEmailInputChange}
+						/>
+					</EmailContainer>
+				</Conditional>
 				<AlertButton
-					onClick={sendData}
+					onClick={handleClick}
 					style={{ backgroundColor: buttonColor }}
 				>
 					<span className='alert-button-text'>{buttonText}</span>

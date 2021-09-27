@@ -805,6 +805,7 @@ export const KO = {
 		ALERT_CONTENT:
 			'죄송합니다! 근 시일 내 해당 티켓 이용 가능 시 가장 먼저 알려드리겠습니다.',
 		BUTTON_TEXT: '알림 요청',
+		INPUT_PLACEHOLDER: 'Your email',
 	},
 
 	// Download Section

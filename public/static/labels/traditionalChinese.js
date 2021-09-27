@@ -736,6 +736,7 @@ export const ZH_HANT = {
 		ALERT_HEADER: '有新活動上線時通知我',
 		ALERT_CONTENT: '抱歉! 若票卷可賣我們將會第一時間通知您.',
 		BUTTON_TEXT: '提醒設置',
+		INPUT_PLACEHOLDER: 'Your email',
 	},
 
 	// Download Section

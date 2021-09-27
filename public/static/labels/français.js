@@ -943,11 +943,11 @@ export const FR = {
 	BEST_PRICE: 'Meilleur prix',
 	CPGNP_GROUP_SIZE: 'Taille du groupe',
 	INVENTORY_ALERT: {
-		ALERT_HEADER: 'Prévenez-moi quand ce sera disponible.',
+		ALERT_HEADER: 'Cette expérience est indisponible',
 		ALERT_CONTENT:
-			'Désolé ! Vous serez informé(e) en priorité quand les billets seront disponibles.',
-		BUTTON_TEXT: 'CRÉER UNE ALERTE',
-		INPUT_PLACEHOLDER: 'Saisissez votre e-mail pour être informé(e)',
+			'Vous serez parmi les premiers à être informés quand ces billets seront à nouveau en vente.',
+		BUTTON_TEXT: 'Prévenez-moi',
+		INPUT_PLACEHOLDER: 'Tapez votre adresse e-mail',
 	},
 
 	// Download Section

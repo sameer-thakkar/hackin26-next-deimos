@@ -931,11 +931,11 @@ export const DE = {
 	BEST_PRICE: 'Preisvorteil',
 	CPGNP_GROUP_SIZE: 'Gruppengröße',
 	INVENTORY_ALERT: {
-		ALERT_HEADER: 'Auf dem Laufenden bleiben',
+		ALERT_HEADER: 'Dieses Erlebnis ist nicht verfügbar',
 		ALERT_CONTENT:
-			'Sobald diese Tickets wieder verfügbar sind, schicken wir Ihnen eine E-Mail.',
-		BUTTON_TEXT: 'BENACHRICHTIGT WERDEN',
-		INPUT_PLACEHOLDER: 'E-Mail-Adresse für Benachrichtigungen eingeben',
+			'Wenn diese Tickets wieder online sind, erfahren Sie es zuerst.',
+		BUTTON_TEXT: 'Benachrichtigung erhalten',
+		INPUT_PLACEHOLDER: 'E-Mail-Adresse angeben',
 	},
 
 	// Download Section
