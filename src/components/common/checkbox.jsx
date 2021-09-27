@@ -7,6 +7,8 @@ import Conditional from './conditional';
 
 import { RoundedTickSvg } from 'Assets/svg/product';
 import colors from 'Static/typography/colors';
+import { getFontDetailsByLabel } from '@headout/aer';
+import TYPE_LABELS from 'Static/typography/labels';
 import fonts from 'Static/typography/fonts';
 
 const CheckboxWrapper = styled.div`
@@ -39,11 +41,9 @@ const CheckboxWrapper = styled.div`
 		}
 	}
 
-	span {
-		font-size: 1.3rem !important;
+	.label {
 		font-family: ${fonts.HALYARD.TEXT};
-		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-		line-height: normal !important;
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)}
 		vertical-align: middle;
 	}
 `;
@@ -58,7 +58,7 @@ const Checkbox = ({ text, checked, onToggle, className }) => (
 				<RoundedTickSvg />
 			</Conditional>
 		</div>
-		<LSpan className={className}>{text}</LSpan>
+		<LSpan className={`label ${className}`}>{text}</LSpan>
 	</CheckboxWrapper>
 );
 
