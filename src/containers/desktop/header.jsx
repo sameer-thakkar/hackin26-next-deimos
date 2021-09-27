@@ -401,6 +401,9 @@ const DropdownContainer = styled.div`
 			background-color: ${colors.GREY['75']};
 		}
 	}
+	&.hidden {
+		display: none;
+	}
 `;
 
 const AppDownloadSection = styled.div`
@@ -565,10 +568,13 @@ class HeaderElements extends React.Component {
 		});
 	};
 
-	setShowLanguageDropdown = () => {
+	setShowLanguageDropdown = languageDisplayOverrideFlag => {
 		this.setState({
 			showCurrencyDropdown: false,
-			showLanguageDropdown: !this.state.showLanguageDropdown,
+			showLanguageDropdown:
+				languageDisplayOverrideFlag !== undefined
+					? languageDisplayOverrideFlag
+					: !this.state.showLanguageDropdown,
 			showAppDownloadDropdown: false,
 		});
 	};
@@ -878,19 +884,21 @@ class HeaderElements extends React.Component {
 								<span className='elementText'>
 									{languageText}
 								</span>
-								<Conditional if={showLanguageDropdown}>
-									<DropdownContainer>
-										<LanguageSelector
-											location={location}
-											query={query}
-											paramLang={paramLang}
-											languageCode={languageCode}
-											onCloseModal={() =>
-												this.setShowLanguageDropdown()
-											}
-										/>
-									</DropdownContainer>
-								</Conditional>
+								<DropdownContainer
+									className={
+										!showLanguageDropdown ? 'hidden' : ''
+									}
+								>
+									<LanguageSelector
+										location={location}
+										query={query}
+										paramLang={paramLang}
+										languageCode={languageCode}
+										onCloseModal={() =>
+											this.setShowLanguageDropdown(false)
+										}
+									/>
+								</DropdownContainer>
 							</HeaderElementSection>
 							<HeaderElementSection
 								onClick={() => this.setShowCurrencyDropdown()}
