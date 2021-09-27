@@ -412,6 +412,7 @@ class HeaderElements extends React.Component {
 			<Modal
 				open={this.state.activeModal === PROFILE_PAGE_MODAL.LANGUAGE}
 				contentClassName='confirmation-popup-content language-popup-content'
+				preserveContent={true}
 			>
 				<div className='modal-content'>
 					<LanguageSelector

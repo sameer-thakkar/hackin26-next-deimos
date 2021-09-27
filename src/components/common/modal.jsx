@@ -45,8 +45,9 @@ class Modal extends React.Component {
 			contentClassName,
 			onRequestClose,
 			children,
+			preserveContent,
 		} = this.props;
-		return (
+		return preserveContent || open ? (
 			<div
 				className={`core-modal-container ${containerClassName} ${
 					!open ? `core-modal-hide ${containerHideClassName}` : ''
@@ -69,7 +70,7 @@ class Modal extends React.Component {
 					{children}
 				</div>
 			</div>
-		);
+		) : null;
 	}
 }
 

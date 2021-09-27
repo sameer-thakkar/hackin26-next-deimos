@@ -104,6 +104,10 @@ const TimeUrgencyPopup = dynamic(
 	{ ssr: false },
 );
 const FacebookSDK = dynamic(() => import('Components/common/facebookSDK'));
+const SafetyDetailsModal = dynamic(
+	() => import('Containers/common/safetyDetailsModal'),
+	{ ssr: false },
+);
 const GoogleOneTapSignin = dynamic(
 	() => import('Containers/common/googleOneTapSignin'),
 	{ ssr: false },
@@ -643,6 +647,7 @@ class AppElements extends App {
 						/>
 					</Conditional>
 					<LoginModal location={location} />
+					<SafetyDetailsModal />
 					<AlgoliaSearchContext.Consumer>
 						{algoliaSearchIndexes => (
 							<CloseByCities
