@@ -31,6 +31,10 @@ const TimeListWrapper = styled.div`
 	width: 100%;
 `;
 
+const TimeListContainer = styled.div`
+	padding-bottom: 6.2rem;
+`;
+
 class VerticalTimeList extends React.Component {
 	static propTypes = {
 		id: PropTypes.string,
@@ -205,7 +209,7 @@ class VerticalTimeList extends React.Component {
 			: '';
 
 		return (
-			<div className='time-list'>
+			<TimeListContainer className='time-list'>
 				<Conditional if={isDigitalExperienceCity}>
 					<LSpan className='timezone-info'>
 						{strings.formatString(
@@ -215,10 +219,7 @@ class VerticalTimeList extends React.Component {
 					</LSpan>
 				</Conditional>
 				<TimeListWrapper>{this.getTimeSlotHTML()}</TimeListWrapper>
-				{this.getTimeSlots().size > 5 ? (
-					<div className='padding-div' />
-				) : null}
-			</div>
+			</TimeListContainer>
 		);
 	}
 }
