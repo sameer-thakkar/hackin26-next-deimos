@@ -97,10 +97,10 @@ const ScrollableCardList = ({
 			containerRef?.current !== null
 		) {
 			const baseFontSize =
-				document
-					?.querySelector('html')
-					?.computedStyleMap()
-					?.get('font-size')?.value || 10;
+				parseFloat(
+					window.getComputedStyle(document?.querySelector('html'))
+						?.fontSize,
+				) || 10;
 			setContainerWidth(
 				containerRef?.current?.clientWidth / baseFontSize,
 			); // divided by baseFontSize to convert to rem.
