@@ -201,6 +201,8 @@ const TourItemElements = ({
 	const tourItemRef = React.useRef(null);
 	const { width: windowWidth } = useWindowSize();
 	const isSelected = selectedVariantId === variantId;
+	const isTourSelectable = PlatformUtils.isDesktop();
+	const showNextAvailable = !isAvailable && nextAvailable?.nextAvailableDate;
 
 	React.useEffect(() => {
 		// this effect sets the content height across all cards, to make
@@ -221,7 +223,7 @@ const TourItemElements = ({
 				`${currentHeight}px`,
 			);
 		tourItemRef?.current?.classList?.remove('default-auto-height');
-	}, [contentRef, windowWidth]);
+	}, [contentRef, windowWidth, selectedDate]);
 
 	const onTourSelect = () => {
 		if (isAvailable) {
@@ -252,9 +254,6 @@ const TourItemElements = ({
 			});
 		}
 	};
-
-	const isTourSelectable = PlatformUtils.isDesktop();
-	const showNextAvailable = !isAvailable && nextAvailable?.nextAvailableDate;
 
 	return (
 		<TourItemWrapper
