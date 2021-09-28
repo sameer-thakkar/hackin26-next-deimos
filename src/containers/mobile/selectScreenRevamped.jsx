@@ -40,6 +40,7 @@ import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 import { selectPageEvents } from 'Utils/bookingUtils';
 import TourWrapperSection from 'Containers/desktop/tourWrapperRevamped';
 import TYPE_LABELS from 'Static/typography/labels';
+import { VARIANTS } from 'Constants/experiments';
 
 const SelectScreenWrapper = styled.div`
 	display: flex;
@@ -106,6 +107,8 @@ class SelectScreen extends React.Component {
 		const { listingPrice } = product;
 		if (!listingPrice) return;
 
+		const { tours } = pricing;
+		const toursCount = tours?.size;
 		const { finalPrice, currencyCode } = listingPrice;
 		const flowType = getAnalyticsFlowType(pricing);
 
@@ -114,6 +117,8 @@ class SelectScreen extends React.Component {
 			finalPrice,
 			currencyCode,
 			router.query?.currencyCode,
+			toursCount,
+			VARIANTS.REVAMPED_SELECT_SCREEN,
 		);
 	}
 

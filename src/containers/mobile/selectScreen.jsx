@@ -41,6 +41,7 @@ import colors from 'Static/typography/colors';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 import JumpToSectionLink from 'Components/common/jumpToSectionLink';
 import { selectPageEvents } from 'Utils/bookingUtils';
+import { VARIANTS } from 'Constants/experiments';
 
 const ValidityContainer = styled.div`
 	padding-top: 1rem;
@@ -79,6 +80,8 @@ class SelectScreen extends React.Component {
 		onMountDispatch(id);
 		const { listingPrice } = product;
 		if (!listingPrice) return;
+		const { tours } = pricing;
+		const toursCount = tours?.size;
 
 		const { finalPrice, currencyCode } = listingPrice;
 		const flowType = getAnalyticsFlowType(pricing);
@@ -88,6 +91,8 @@ class SelectScreen extends React.Component {
 			finalPrice,
 			currencyCode,
 			router.query?.currencyCode,
+			toursCount,
+			VARIANTS.LEGACY_SELECT_SCREEN,
 		);
 	}
 

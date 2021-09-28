@@ -39,6 +39,7 @@ import { strings } from 'Constants/strings';
 import { INFORMATION_BANNER_TYPE } from 'Constants/constants';
 import { getAvailableInventory } from 'Utils/pricingUtils';
 import { selectPageEvents } from 'Utils/bookingUtils';
+import { VARIANTS } from 'Constants/experiments';
 
 const PaddingDiv = styled.div`
 	height: 10em;
@@ -65,6 +66,8 @@ class SelectScreen extends React.Component {
 
 		if (!listingPrice) return;
 
+		const { tours } = pricing;
+		const toursCount = tours?.size;
 		const { finalPrice, currencyCode } = listingPrice;
 		const flowType = getAnalyticsFlowType(pricing);
 
@@ -73,6 +76,8 @@ class SelectScreen extends React.Component {
 			finalPrice,
 			currencyCode,
 			router.query?.currencyCode,
+			toursCount,
+			VARIANTS.LEGACY_SELECT_SCREEN,
 		);
 
 		exitIntentDetector(false, getOnMouseExitBehaviourConfig(this));

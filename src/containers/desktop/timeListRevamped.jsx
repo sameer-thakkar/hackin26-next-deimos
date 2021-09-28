@@ -328,10 +328,10 @@ class TimeList extends React.Component {
 		const scrollTopDistance = window?.scrollY + containerRect.top;
 		const screenCenterDistance = window?.innerHeight / 2;
 		const elementHeight = containerRect.height;
+		const scrollPosition =
+			scrollTopDistance - screenCenterDistance + elementHeight;
 
-		reactScroll.scrollTo(
-			scrollTopDistance - screenCenterDistance + elementHeight,
-		);
+		if (elementHeight > 0) reactScroll.scrollTo(scrollPosition);
 	};
 
 	componentDidMount() {

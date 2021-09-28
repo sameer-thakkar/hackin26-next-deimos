@@ -33,6 +33,7 @@ export const getABTestingVariantBySandboxId = (
 	EXPERIMENT_TYPE,
 	sandboxId,
 	noTrack = false,
+	additionalEventProps,
 ) => {
 	const experiment = EXPERIMENTS[EXPERIMENT_TYPE];
 	const variant = experiment.getBucket(new UniqueId(sandboxId));
@@ -41,6 +42,7 @@ export const getABTestingVariantBySandboxId = (
 			eventName: 'Experiment Viewed',
 			'Experiment Name': experiment.experimentName,
 			'Experiment Variant': variant,
+			...additionalEventProps,
 		});
 	return variant;
 };

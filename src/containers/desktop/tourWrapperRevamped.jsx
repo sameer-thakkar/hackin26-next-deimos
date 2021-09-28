@@ -54,6 +54,7 @@ import {
 	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { trackEvent } from 'Utils/analytics';
 
 const StyledWrapper = styled.div`
 	.next-button,
@@ -453,6 +454,13 @@ const TourWrapper = ({
 	const tourList = getTourList(pricing, selectedDate);
 	const toursListComponent = getToursHTML(pricing, selectedDate, tourList);
 
+	const trackCardsScroll = ({ direction }) => {
+		trackEvent({
+			eventName: 'Tour Scroll Button Clicked',
+			direction: direction === 1 ? 'Next' : 'Previous',
+		});
+	};
+
 	return (
 		<StyledWrapper>
 			<Conditional if={tourList?.length > 1}>
@@ -461,6 +469,7 @@ const TourWrapper = ({
 					elementsToShow={3}
 					icon={<ChevronBordered />}
 					flatArrows
+					onScroll={trackCardsScroll}
 				>
 					{toursListComponent}
 				</ScrollableCardList>

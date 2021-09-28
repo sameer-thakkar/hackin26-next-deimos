@@ -74,6 +74,7 @@ const ScrollableCardList = ({
 	icon,
 	flatArrows,
 	containerWidth: providedContainerWidth = 'auto',
+	onScroll,
 }) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const containerRef = React.useRef(null);
@@ -127,9 +128,11 @@ const ScrollableCardList = ({
 	const hideNext = cardsToTheRight < 1;
 	const onPrev = () => {
 		setCardsToTheRight(cardsToTheRight + 1);
+		onScroll({ direction: -1 });
 	};
 	const onNext = () => {
 		setCardsToTheRight(cardsToTheRight - 1);
+		onScroll({ direction: 1 });
 	};
 
 	const sliderContainer =

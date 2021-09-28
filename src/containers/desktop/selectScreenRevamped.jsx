@@ -49,6 +49,7 @@ import { CloseMin, InfoIcon, PointFinger } from 'Assets/svg/selectScreen';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import moment from 'moment';
 import { copyTextToClipboard } from 'Utils/clipboardUtils';
+import { VARIANTS } from 'Constants/experiments';
 
 const PaddingDiv = styled.div`
 	height: 10em;
@@ -185,7 +186,8 @@ const SelectScreen = ({
 
 		const { finalPrice, currencyCode } = listingPrice;
 		const flowType = getAnalyticsFlowType(pricing);
-		const { inventoryStructure } = pricing;
+		const { inventoryStructure, tours } = pricing;
+		const toursCount = tours?.size;
 
 		if (
 			!selectedTourId &&
@@ -200,6 +202,8 @@ const SelectScreen = ({
 			finalPrice,
 			currencyCode,
 			router.query?.currencyCode,
+			toursCount,
+			VARIANTS.REVAMPED_SELECT_SCREEN,
 		);
 	}, []);
 
