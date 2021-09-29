@@ -43,6 +43,6 @@ export const EXPERIMENTS = {
 	[EXPERIMENT_NAMES.SELECT_SCREEN_REVAMP]: new Experiment(
 		'Select Page Revamp',
 		[VARIANTS.LEGACY_SELECT_SCREEN, VARIANTS.REVAMPED_SELECT_SCREEN],
-		[75, 25],
+		[50, 50],
 	),
 };

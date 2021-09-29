@@ -444,7 +444,9 @@ const SelectScreen = ({
 							: selectedTourId
 					}
 					selectedDate={selectedDate}
+					isSingleTour={hasSingleTour}
 					selectedTime={selectedTime}
+					isSingleTime={isSingleTime}
 					onClick={() =>
 						onCheckoutClick(
 							isSingleDate || hasSingleTour

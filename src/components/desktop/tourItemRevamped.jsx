@@ -191,6 +191,7 @@ const TourItemElements = ({
 	onTourItemClick,
 	selectedVariantId,
 	hasOtherPrices,
+	scheduleInventory,
 }) => {
 	const { variantInfo, variantName: name } = tour;
 	const finalVariantInfo = variantInfo?.trim()?.startsWith('<li>')
@@ -274,7 +275,7 @@ const TourItemElements = ({
 						showTimezone={isDigitalExperienceCity}
 						inventoryStructure={inventoryStructure}
 						tour={tour}
-						inventory={inventory}
+						inventory={scheduleInventory}
 					/>
 				</div>
 

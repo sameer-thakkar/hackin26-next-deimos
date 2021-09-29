@@ -278,6 +278,8 @@ const TourWrapper = ({
 				const hasOtherPrices = inv.some(
 					thisInv => priceOf(thisInv) !== priceOf(minPriceInv),
 				);
+				const firstSlot = inv.first();
+
 				availableTours.push({
 					id: tourId,
 					variantId,
@@ -285,6 +287,7 @@ const TourWrapper = ({
 					nextAvailable: null,
 					tour,
 					inventory: minPriceInv,
+					scheduleInventory: firstSlot,
 					hasOtherPrices,
 				});
 			});
@@ -321,6 +324,9 @@ const TourWrapper = ({
 						},
 						tour,
 						inventory: nextInfo
+							? nextInfo.nextAvailableInventory
+							: null,
+						scheduleInventory: nextInfo
 							? nextInfo.nextAvailableInventory
 							: null,
 					};
@@ -380,6 +386,7 @@ const TourWrapper = ({
 				tour,
 				inventory,
 				hasOtherPrices,
+				scheduleInventory,
 			}) => (
 				<TourItem
 					id={id}
@@ -388,6 +395,7 @@ const TourWrapper = ({
 					variantId={variantId}
 					tourId={tourId}
 					inventory={inventory}
+					scheduleInventory={scheduleInventory}
 					isAvailable={isAvailable}
 					nextAvailable={nextAvailable}
 					onNextAvailableClick={onNextAvailableClick}
@@ -432,8 +440,8 @@ const TourWrapper = ({
 			);
 			// if same price then sort according to start time
 			if (priceOfA === priceOfB) {
-				const aStartTime = a.inventory.get('startTime');
-				const bStartTime = b.inventory.get('startTime');
+				const aStartTime = a.scheduleInventory.get('startTime');
+				const bStartTime = b.scheduleInventory.get('startTime');
 				if (aStartTime < bStartTime) {
 					return -1;
 				}

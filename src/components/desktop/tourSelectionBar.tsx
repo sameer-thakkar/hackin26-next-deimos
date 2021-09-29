@@ -2,13 +2,14 @@ import React from 'react';
 import moment from 'moment';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
+import { animateScroll as reactScroll } from 'react-scroll';
 import PropTypes from 'prop-types';
 import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import TYPE_LABELS from 'Static/typography/labels';
 import { TextBlock, getFontDetailsByLabel } from '@headout/aer';
-import { getPricing } from 'Utils/stateUtils';
+import { getPricing, getProduct } from 'Utils/stateUtils';
 
 const TourSelectionBarWrapper = styled.div`
 	width: 100%;
@@ -57,26 +58,51 @@ const Button = styled.div`
 
 const TourSelectionBarElements = ({
 	tourName,
+	tourGroupName,
 	selectedTourId,
 	selectedDate,
 	selectedTime,
 	onClick,
 	isSelectionValid,
+	isSingleTour,
+	isSingleTime,
 }) => {
+	const containerRef = React.useRef(null);
+
+	const scrollToCenter = React.useCallback(() => {
+		const containerEl = containerRef?.current;
+		if (!containerEl) return;
+		const containerRect = containerEl.getBoundingClientRect();
+		const scrollTopDistance = window?.scrollY + containerRect.top;
+		const screenCenterDistance = window?.innerHeight / 2;
+		const elementHeight = containerRect.height;
+		const scrollPosition =
+			scrollTopDistance - screenCenterDistance + elementHeight;
+
+		if (elementHeight > 0) reactScroll.scrollTo(scrollPosition);
+	}, []);
+
+	React.useEffect(() => {
+		// Scroll into view in case single time experience
+		if (isSingleTime) {
+			scrollToCenter();
+		}
+	}, [isSingleTime, selectedTourId, scrollToCenter]);
+
 	if (!selectedDate || !selectedTime || !selectedTourId || !isSelectionValid)
 		return null;
 	const momentDate = moment(selectedDate);
 	const momentTime = moment(selectedTime, 'HH:mm:ss');
 
 	return (
-		<TourSelectionBarWrapper>
+		<TourSelectionBarWrapper ref={containerRef}>
 			<BarContent>
 				<SelectionDetails>
 					<TextBlock
 						typeSetLabel={TYPE_LABELS.SUBHEADING_LARGE}
 						className='block tour-name'
 					>
-						{tourName}
+						{isSingleTour ? tourGroupName : tourName}
 					</TextBlock>
 					<TextBlock
 						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
@@ -108,6 +134,8 @@ TourSelectionBarElements.propTypes = {
 const mapStateToProps = (state, ownProps) => {
 	const { id, selectedTourId, selectedDate } = ownProps;
 	const pricing = getPricing(state, id);
+	const product = getProduct(state, id);
+	const { name: tourGroupName } = product;
 	const { tourMap } = pricing;
 	const tourName = tourMap
 		.get(String(selectedTourId))
@@ -121,6 +149,7 @@ const mapStateToProps = (state, ownProps) => {
 
 	return {
 		tourName,
+		tourGroupName,
 		isSelectionValid,
 	};
 };
