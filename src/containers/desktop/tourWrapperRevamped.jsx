@@ -77,8 +77,6 @@ const StyledWrapper = styled.div`
 
 	@media (max-width: 768px) {
 		max-width: unset;
-		padding: 0 2.4rem;
-		margin: 0 -2.4rem;
 		${CardSlider} {
 			padding: 0 2.4rem;
 			grid-auto-columns: 24.8rem;

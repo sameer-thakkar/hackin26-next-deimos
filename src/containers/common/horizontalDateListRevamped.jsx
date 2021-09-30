@@ -162,12 +162,25 @@ const DateListWrapper = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		padding: 0 2.4rem;
-		margin: 0 -2.4rem;
+		width: 100%;
+		height: 100%;
+
 		.date-list-container {
 			grid-column-gap: 0;
-			overflow: scroll;
+			overflow-x: scroll;
 			padding: 0 2.4rem;
+			-ms-overflow-style: none;
+			scrollbar-width: none;
+			-webkit-overflow-scrolling: touch;
+			padding-bottom: 1.6rem;
+			margin-bottom: -1.6rem;
+			::-webkit-scrollbar {
+				width: 0;
+				background: transparent;
+			}
+			::-webkit-scrollbar-thumb {
+				background: transparent;
+			}
 		}
 	}
 `;
