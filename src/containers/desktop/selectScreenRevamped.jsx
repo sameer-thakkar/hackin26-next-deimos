@@ -24,6 +24,7 @@ import {
 	bookingFlowPush,
 	getAnalyticsFlowType,
 	getFirstAvailableTimeAcrossTours,
+	getFirstSlotForSelectedTour,
 	isFlexiTourInfo,
 	isSingleDateProduct,
 	isSingleTimeProduct,
@@ -295,14 +296,15 @@ const SelectScreen = ({
 			// Is Single Time Single Tour and Flexi product
 			// select the first available time.
 
-			const firstAvailStartTime = getFirstAvailableTimeAcrossTours(
+			const { startTime } = getFirstSlotForSelectedTour({
 				pricing,
 				selectedDate,
-				selectedTime,
-			);
+				tourId,
+			});
+
 			setSlot({
 				id,
-				time: firstAvailStartTime,
+				time: startTime,
 				pricing,
 				tourId: parseInt(tourId),
 			});

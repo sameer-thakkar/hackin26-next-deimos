@@ -1196,3 +1196,14 @@ export const getBookingFlowRoutes = ({ id, lang, query, stage, source }) => {
 		calculatedPagesRoute,
 	};
 };
+
+export const getFirstSlotForSelectedTour = ({
+	pricing,
+	selectedDate,
+	tourId,
+}) => {
+	return pricing.getIn(
+		['inventoryMapByTourDate', tourId, selectedDate, 0],
+		{},
+	);
+};
