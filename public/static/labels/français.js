@@ -272,7 +272,7 @@ export const FR = {
 	SAVE_UPTO_PERCENT: "Économisez jusqu'à {0} %",
 
 	// bottomBar.jsx
-	NEXT: 'PROCHAINE ÉTAPE',
+	NEXT: 'Prochaine étape',
 	PREVIOUS: 'Précédent',
 	/* ************** Booking Page ******************* */
 	// orderCard.jsx

@@ -48,7 +48,7 @@ const CalendarWrapper = styled.div`
 	display: flex;
 	flex-direction: column;
 	width: auto;
-	min-width: 41em;
+	max-width: 41em;
 	padding: 0;
 
 	&& ${DateBigWrapper} {
@@ -169,8 +169,8 @@ const StyledDualMonthCalendar = styled.div`
 	box-shadow: 0 2px 6px 0 rgb(0 0 0 / 6%);
 	top: 10em;
 	min-height: 30em;
-	left: auto;
-	right: unset;
+	left: unset;
+	right: 0;
 	padding: 0;
 	cursor: default;
 
