@@ -138,7 +138,11 @@ class CategoryPageElements extends Component {
 			categoryDetails,
 		} = this.props;
 		const { pageSortingParams } = this.state;
-		const { displayName: name, name: nameFromEntityInfo } = entityDetails;
+		const {
+			displayName: name,
+			name: nameFromEntityInfo,
+			heading,
+		} = entityDetails;
 		let categoryUrlSlugs;
 		let categoryDisplayName;
 		if (categoryDetails) {
@@ -148,7 +152,6 @@ class CategoryPageElements extends Component {
 		}
 		let cityCode = GLOBAL_CITY_CODE;
 		let cityDisplayName = '';
-		let locationDisplayName = strings.WORLDWIDE;
 		let cityUrlSlugs;
 		let cityId;
 		if (city) {
@@ -160,7 +163,6 @@ class CategoryPageElements extends Component {
 			} = city;
 			cityCode = currentCityCode;
 			cityDisplayName = displayName;
-			locationDisplayName = `${strings.IN} ${displayName}`;
 			cityUrlSlugs = urlSlugs;
 			cityId = id;
 		}
@@ -213,11 +215,7 @@ class CategoryPageElements extends Component {
 						/>
 						<div className='main-content-wrapper'>
 							<CategoryNameAndSortingContainer>
-								<LH1 className={'category-name'}>
-									{`${
-										name || nameFromEntityInfo
-									} ${locationDisplayName}`}
-								</LH1>
+								<LH1 className={'category-name'}>{heading}</LH1>
 								<SortOrders
 									cityCode={cityCode}
 									categoryId={categoryId}

@@ -298,6 +298,7 @@ class CategoryPageElements extends React.Component {
 		} = this.state;
 		const {
 			displayName: name,
+			heading,
 			name: nameFromEntityInfo,
 			urlSlugs: entityUrlSlugs,
 		} = entityDetails;
@@ -311,7 +312,6 @@ class CategoryPageElements extends React.Component {
 		let cityCode = GLOBAL_CITY_CODE;
 		let cityDisplayName;
 		let regionName = strings.CATEGORY_PAGE.WORLDWIDE;
-		let locationDisplayName = strings.WORLDWIDE;
 		let cityUrlSlugs;
 		let cityId;
 		if (city) {
@@ -324,7 +324,6 @@ class CategoryPageElements extends React.Component {
 			regionName = displayName;
 			cityDisplayName = displayName;
 			cityCode = currentCityCode;
-			locationDisplayName = `${strings.IN} ${displayName}`;
 			cityUrlSlugs = urlSlugs;
 			cityId = id;
 		}
@@ -438,9 +437,7 @@ class CategoryPageElements extends React.Component {
 						role={'button'}
 						tabIndex={0}
 					>
-						<LH1 className={'category-name'}>{`${
-							name || nameFromEntityInfo
-						} ${locationDisplayName}`}</LH1>
+						<LH1 className={'category-name'}>{heading}</LH1>
 						<ChevronDownSvg />
 					</CategoryNameContainer>
 					<PopUpSlide
