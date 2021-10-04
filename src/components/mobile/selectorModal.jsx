@@ -97,7 +97,12 @@ class SelectorModal extends React.Component {
 			}
 		}
 		return filteredList.map(details => {
-			const { selectionText, selectionCode, Icon } = details;
+			const {
+				selectionText,
+				selectionCode,
+				Icon,
+				selectionLink,
+			} = details;
 			if (!selectionText || !selectionCode) return null;
 			const currentSelection = selection === selectionCode;
 			return (
@@ -109,7 +114,21 @@ class SelectorModal extends React.Component {
 					onClick={() => onSelectionChange(selectionCode)}
 				>
 					{Icon ? <Icon className='icon' /> : null}
-					<span className='selection-text'>{selectionText}</span>
+					{this.props.useAnchorTag ? (
+						<a
+							className='selection-text'
+							href={selectionLink}
+							onClick={e => {
+								e.preventDefault() && e.stopPropagation();
+								return false;
+							}}
+						>
+							{selectionText}
+						</a>
+					) : (
+						<span className='selection-text'>{selectionText}</span>
+					)}
+
 					<Conditional if={currentSelection}>
 						<CheckIconSvg className='selected-check' />
 					</Conditional>

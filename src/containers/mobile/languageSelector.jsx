@@ -34,11 +34,15 @@ class LanguageSelectorElements extends React.Component {
 		cookies: PropTypes.object,
 	};
 
-	getSelectionList = () =>
+	getSelectionList = paramLang =>
 		this.props.languageMap.map(language =>
 			fromJS({
 				selectionText: language.get('displayName'),
 				selectionCode: language.get('code'),
+				selectionLink: this.getLanguageUrl(
+					paramLang,
+					language.get('code'),
+				),
 			}),
 		);
 
@@ -125,10 +129,11 @@ class LanguageSelectorElements extends React.Component {
 			<SelectorModal
 				className='language-selector'
 				selection={paramLang || 'en'}
-				selectionList={this.getSelectionList()}
+				selectionList={this.getSelectionList(paramLang)}
 				onSelectionChange={this.changeLanguage}
 				filterPredicate={filterPredicateFactory()}
 				deactivateModal={deactivateModal}
+				useAnchorTag={true}
 			/>
 		);
 	}
