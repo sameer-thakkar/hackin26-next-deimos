@@ -57,6 +57,7 @@ const SearchBoxWrapper = styled.div`
 	justify-content: space-between;
 	align-items: center;
 	transition: width 3s linear;
+
 	svg.close-svg {
 		width: 1.6em;
 		height: 1.6em;
@@ -74,10 +75,12 @@ const SearchInputContainer = styled.div`
 	border-radius: 0.4em;
 	background: ${colors.WHITE};
 	width: calc(100vw - 3.2em);
+	transition: width 3s linear;
+
 	&.partial-width {
 		width: calc(100vw - 6.4em);
 	}
-	transition: width 3s linear;
+
 	input {
 		width: 100%;
 		margin-left: 0.75em;
@@ -86,12 +89,17 @@ const SearchInputContainer = styled.div`
 		font-family: ${fonts.AVENIR};
 		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
 		color: ${colors.GREY['44']};
+		-webkit-appearance: none;
+		border-radius: 0;
+
 		&::placeholder {
 			color: ${colors.GREY['44']};
 		}
+
 		&.partial-width::placeholder {
 			color: ${colors.GREY['9F']};
 		}
+
 		&:focus {
 			outline: none;
 		}
@@ -101,6 +109,7 @@ const SearchInputContainer = styled.div`
 const SearchIcon = styled.div`
 	width: 1.6em;
 	height: 1.6em;
+
 	svg {
 		width: 1.6em;
 		height: 1.6em;
@@ -116,6 +125,7 @@ const ExploreDigitalExperiencesSection = styled.div`
 	flex-direction: column;
 	margin: 9.6em 1.6em 3.2em 1.6em;
 	width: 80vw;
+
 	.heading {
 		font-size: 1.4em;
 		line-height: 1.428em;
@@ -130,14 +140,17 @@ const ExploreDigitalExperienceLink = styled.div`
 	margin-top: 1.6em;
 	align-items: center;
 	cursor: pointer;
+
 	.chevron-right-icon {
 		width: 1.6em;
 		height: 1.6em;
 		margin-left: 0.8em;
+
 		path {
 			stroke: ${colors.PINK};
 		}
 	}
+
 	.explore-all-text {
 		font-size: 1.6em;
 		font-family: ${fonts.AVENIR};
