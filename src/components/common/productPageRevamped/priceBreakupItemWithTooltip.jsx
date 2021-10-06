@@ -31,18 +31,20 @@ class PriceBreakupItemTooltip extends React.Component {
 
 	state = { isTooltipOpen: false };
 
-	isHoverTheTrigger = () =>
-		this.props.triggerCondition === TRIGGER_CONDITION.HOVER; // Default is click
+	isMobile = !PlatformUtils.isDesktop();
 
-	toggleTooltip = () => {
+	isClickTheTrigger = () =>
+		this.props.triggerCondition === TRIGGER_CONDITION.CLICK; // Default is hover
+
+	onTooltipClick = () => {
 		const { tooltipType } = this.props;
+
+		if (!this.isClickTheTrigger() && !this.isMobile) return;
+
 		trackEvent({
 			eventName: 'Tooltip Viewed',
 			...(tooltipType && { 'Tooltip Type': tooltipType }),
 		});
-		if (this.isHoverTheTrigger()) {
-			return;
-		}
 		if (this.state.isTooltipOpen) {
 			this.setState({ isTooltipOpen: false });
 			this.toggleCursorPointer(true);
@@ -52,10 +54,43 @@ class PriceBreakupItemTooltip extends React.Component {
 		}
 	};
 
-	handleClickOutside() {
+	onTooltipHover = () => {
+		const { tooltipType } = this.props;
+
+		if (this.isMobile || this.isClickTheTrigger()) return;
+
+		trackEvent({
+			eventName: 'Tooltip Viewed',
+			...(tooltipType && { 'Tooltip Type': tooltipType }),
+		});
+		this.setState({ isTooltipOpen: true });
+		this.toggleCursorPointer(false);
+	};
+
+	handleClickOutside = () => {
+		if (!this.isClickTheTrigger() && !this.isMobile) return;
+
 		this.setState({ isTooltipOpen: false });
 		this.toggleCursorPointer(true);
-	}
+	};
+
+	handleHoverOut = () => {
+		if (this.isMobile || this.isClickTheTrigger()) return;
+
+		this.timer();
+	};
+
+	timer = () =>
+		setTimeout(() => {
+			this.setState({ isTooltipOpen: false });
+			this.toggleCursorPointer(true);
+		}, 300);
+
+	onTooltipContentHover = () => {
+		if (this.isMobile || this.isClickTheTrigger()) return;
+
+		clearTimeout(this.timer);
+	};
 
 	// Note: Need to do the following to detect an external click on mobile ios Safari: https://github.com/kentor/react-click-outside/issues/4
 	toggleCursorPointer = isCursorPointer => {
@@ -81,9 +116,14 @@ class PriceBreakupItemTooltip extends React.Component {
 			className = '',
 		} = this.props;
 		const { isTooltipOpen } = this.state;
+
 		return (
-			<div className={`breakup-item ${className}`}>
-				<div className='cursor-pointer' onClick={this.toggleTooltip}>
+			<div
+				className={`breakup-item ${className}`}
+				onMouseEnter={this.onTooltipHover}
+				onMouseLeave={this.handleHoverOut}
+			>
+				<div className='cursor-pointer' onClick={this.onTooltipClick}>
 					<InfoItem>
 						<CashWings />
 						<span>{text || children}</span>
@@ -95,6 +135,7 @@ class PriceBreakupItemTooltip extends React.Component {
 						<Tooltip
 							position={position || 'bc'}
 							show={isTooltipOpen}
+							onHover={this.onTooltipContentHover}
 						>
 							{tooltipHTML}
 						</Tooltip>

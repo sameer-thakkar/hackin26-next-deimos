@@ -206,9 +206,12 @@ class ToolTip extends React.Component {
 	};
 
 	render() {
-		const { children } = this.props;
+		const { children, onHover } = this.props;
 		return (
-			<ToolTipWrapper className={`${this.getClass()}`}>
+			<ToolTipWrapper
+				className={`${this.getClass()}`}
+				onMouseEnter={onHover}
+			>
 				<ToolTipContainer>
 					<CoreToolTip>
 						<ToolTipText>{children}</ToolTipText>

@@ -743,7 +743,6 @@ class BookingCardCheckout extends React.Component {
 								</LP>
 							}
 							disableToolTipIcon={false}
-							triggerCondition='click'
 							position='br'
 							tooltipType='service fee'
 						>
@@ -869,7 +868,6 @@ class BookingCardCheckout extends React.Component {
 					<BreakupItemTooltip
 						tooltipHTML={loginPromptSection}
 						disableToolTipIcon={false}
-						triggerCondition='click'
 						tooltipType='cashback'
 					>
 						<Container>
@@ -1092,7 +1090,6 @@ class BookingCardCheckout extends React.Component {
 									</LP>
 								}
 								disableToolTipIcon={false}
-								triggerCondition='click'
 								tooltipType='billable currency'
 							>
 								{this.helpIcon}

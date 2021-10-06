@@ -54,7 +54,6 @@ export const CashbackBlock = props => {
 						text={cashbackText}
 						tooltipHTML={tooltipText}
 						position='tr'
-						riggerCondition='click'
 						tooltipType='cashback'
 					/>
 				</div>

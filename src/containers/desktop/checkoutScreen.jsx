@@ -635,7 +635,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 									</LP>
 								}
 								disableToolTipIcon={false}
-								triggerCondition='click'
 								tooltipType='billable currency'
 							>
 								{this.helpIcon}

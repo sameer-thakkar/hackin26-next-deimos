@@ -809,8 +809,10 @@ export const getComboBreakupRequest = ({
 			: appliedPromoCode;
 
 	const bookingDetails = tourIds.map(tourId => {
-		const tourSelections = comboSelections.get(String(tourId));
+		const tourSelections = comboSelections?.get(String(tourId));
+
 		if (!tourSelections) return {};
+
 		const {
 			selectedTourDate,
 			selectedTourTime,
@@ -908,8 +910,10 @@ export const getBookingData = ({
 	let bookingRequestList;
 	if (isComboVariant(pricing, selectedVariantId)) {
 		bookingRequestList = tourIds.map(tourId => {
-			const tourSelections = comboSelections.get(String(tourId));
+			const tourSelections = comboSelections?.get(String(tourId));
+
 			if (!tourSelections) return {};
+
 			const {
 				selectedTourDate,
 				selectedTourTime,

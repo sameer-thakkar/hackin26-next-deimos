@@ -250,13 +250,14 @@ const CoreToolTipText = styled.div`
 	}
 `;
 
-const ToolTip = ({ children, show, position, className }) => {
+const ToolTip = ({ children, show, position, className, onHover }) => {
 	const pos = position || 'bl';
 	const hide = show ? '' : 'core-tooltip-hide';
 
 	return (
 		<ToolTipWrapper
 			className={`${className || ''} ${hide} ${`core-tooltip-${pos}`}`}
+			onMouseEnter={onHover}
 		>
 			<div className='core-tooltip-container'>
 				<div className='core-tooltip'>

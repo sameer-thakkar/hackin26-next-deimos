@@ -49,20 +49,22 @@ class PriceBreakupItemTooltip extends React.Component {
 
 	state = { isTooltipOpen: false };
 
+	isMobile = !PlatformUtils.isDesktop();
+
 	getSvg = icon => <EmbedSvg path={this.walletSvg} symbolID={icon} />;
 
-	isHoverTheTrigger = () =>
-		this.props.triggerCondition === TRIGGER_CONDITION.HOVER; // Default is click
+	isClickTheTrigger = () =>
+		this.props.triggerCondition === TRIGGER_CONDITION.CLICK; // Default is hover
 
-	toggleTooltip = () => {
+	onTooltipClick = () => {
 		const { tooltipType } = this.props;
+
+		if (!this.isClickTheTrigger() && !this.isMobile) return;
+
 		trackEvent({
 			eventName: 'Tooltip Viewed',
 			...(tooltipType && { 'Tooltip Type': tooltipType }),
 		});
-		if (this.isHoverTheTrigger()) {
-			return;
-		}
 		if (this.state.isTooltipOpen) {
 			this.setState({ isTooltipOpen: false });
 			this.toggleCursorPointer(true);
@@ -72,10 +74,43 @@ class PriceBreakupItemTooltip extends React.Component {
 		}
 	};
 
-	handleClickOutside() {
+	onTooltipHover = () => {
+		const { tooltipType } = this.props;
+
+		if (this.isMobile || this.isClickTheTrigger()) return;
+
+		trackEvent({
+			eventName: 'Tooltip Viewed',
+			...(tooltipType && { 'Tooltip Type': tooltipType }),
+		});
+		this.setState({ isTooltipOpen: true });
+		this.toggleCursorPointer(false);
+	};
+
+	handleClickOutside = () => {
+		if (!this.isClickTheTrigger() && !this.isMobile) return;
+
 		this.setState({ isTooltipOpen: false });
 		this.toggleCursorPointer(true);
-	}
+	};
+
+	handleHoverOut = () => {
+		if (this.isMobile || this.isClickTheTrigger()) return;
+
+		this.timer();
+	};
+
+	timer = () =>
+		setTimeout(() => {
+			this.setState({ isTooltipOpen: false });
+			this.toggleCursorPointer(true);
+		}, 300);
+
+	onTooltipContentHover = () => {
+		if (this.isMobile || this.isClickTheTrigger()) return;
+
+		clearTimeout(this.timer);
+	};
 
 	// Note: Need to do the following to detect an external click on mobile ios Safari: https://github.com/kentor/react-click-outside/issues/4
 	toggleCursorPointer = isCursorPointer => {
@@ -106,7 +141,7 @@ class PriceBreakupItemTooltip extends React.Component {
 		const isMobile = !PlatformUtils.isDesktop();
 		const renderElement = isMobile ? (
 			<Drawer
-				closeHandler={this.toggleTooltip}
+				closeHandler={this.onTooltipClick}
 				contents={tooltipHTML}
 				isActive={isActive}
 				heading={heading}
@@ -116,13 +151,22 @@ class PriceBreakupItemTooltip extends React.Component {
 				position={position || 'bc'}
 				className='info-item-tooltip-container'
 				show={isActive}
+				onHover={this.onTooltipContentHover}
 			>
 				{tooltipHTML}
 			</Tooltip>
 		);
+
 		return (
-			<div className={`info-item-wrapper cursor-pointer ${className}`}>
-				<InfoItem onClick={this.toggleTooltip}>
+			<div
+				className={`info-item-wrapper cursor-pointer ${className}`}
+				onMouseEnter={this.onTooltipHover}
+				onMouseLeave={this.handleHoverOut}
+			>
+				<InfoItem
+					className='cursor-pointer'
+					onClick={this.onTooltipClick}
+				>
 					{icon}
 					<CashbackText>{text || children}</CashbackText>
 					<Conditional if={isMobile}>
