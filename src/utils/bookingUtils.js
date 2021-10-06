@@ -733,6 +733,12 @@ export const getBreakupRequest = ({
 		.get('tours')
 		.filter(tour => tour.get('id') === selectedTourId);
 	const tourHid = filteredTour.getIn([0, 'hid']);
+	const time = getFirstAvailableTimeInTourDate(
+		pricing,
+		selectedTourId,
+		selectedDate,
+		selectedTime,
+	);
 	const pricePayable = Number(getPricePayable(getBreakupObject(booking)));
 	const clientTimezone = getLocalTimezone();
 	const clientCurrency = getClientCurrency(pricing);
@@ -744,7 +750,7 @@ export const getBreakupRequest = ({
 		fromJS({
 			comment: `${getSmartLookUrl() || ''} ${comment}`,
 			inventoryDate: selectedDate,
-			inventoryTime: selectedTime,
+			inventoryTime: time,
 			calipsoPriceProfileHid,
 			tourGroupId: id,
 			tourId: selectedTourId,
