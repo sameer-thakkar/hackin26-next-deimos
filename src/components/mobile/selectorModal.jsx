@@ -85,7 +85,7 @@ class SelectorModal extends React.Component {
 		let filteredList = selectionList;
 		if (query) {
 			filteredList = filterPredicate({ query, list: selectionList });
-			if (!filteredList.length) {
+			if (!filteredList.length && !filteredList.size) {
 				return (
 					<LP>
 						{strings.formatString(
