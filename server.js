@@ -3,7 +3,7 @@ const express = require('express');
 const next = require('next');
 const promClient = require('prom-client');
 const port = parseInt(process.env.PORT, 10) || 4000;
-const dev = process.env.NODE_ENV === 'development';
+const dev = process.env.APP_ENV === 'development';
 const app = next({ dev });
 const handle = app.getRequestHandler();
 

@@ -1,18 +1,15 @@
-FROM ubuntu:16.04
+FROM node:lts-alpine AS runner
 
-MAINTAINER Tarik "tarik@headout.com"
+LABEL maintainer="Tarik <tarik@headout.com>"
 
-RUN apt-get update && apt-get install -y curl
+ARG APP_ENV
+ENV APP_ENV=${APP_ENV:-development}
+ENV PATH=/opt/app/node_modules/.bin:$PATH
 
-RUN curl -sL https://deb.nodesource.com/setup_8.x | bash
-
-RUN apt-get install -y nodejs
-
-ADD ./ /next-deimos/
-
+WORKDIR /opt/app
 EXPOSE 3000
 
-WORKDIR /next-deimos
+COPY . .
 
-ENTRYPOINT ["/usr/bin/npm"]
+ENTRYPOINT ["npm"]
 CMD ["run", "-s", "start"]

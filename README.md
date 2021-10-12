@@ -33,7 +33,17 @@ NEXT_PUBLIC_CDN_BASE_URL = 'https://assets-web.headout.com'
 NEXT_PUBLIC_NODE_ENV = 'development'
 ```
 
+NPM `build` and `dev` targets are auto set to configure environment variables depending on the `APP_ENV` env variable provided. It generates a new `.env.local` locally that is hard-linked to the relevant env file.
+Mapping of `.env.local` to target env files:
+
+1. `APP_ENV=test` -> .env.test
+2. `APP_ENV=stage` -> .env.stage
+3. `APP_ENV=production` -> .env.production
+4. Missing `APP_ENV` or `APP_ENV=development` -> .env.development
+
 ## Starting dev server
+
+Sets `APP_ENV=development` and `NODE_ENV=development`.
 
 ```
 $ yarn dev
@@ -45,6 +55,9 @@ $ yarn dev
 
 
 ## Local build testing
+
+By default, assumes `APP_ENV=development`. Provide environment variable `APP_ENV` with one of the above values to configure the environment.
+Also sets `NODE_ENV=production`.
 
 ```
 $ yarn build && yarn start

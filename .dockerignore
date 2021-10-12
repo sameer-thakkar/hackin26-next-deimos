@@ -1,0 +1,10 @@
+# ignore all hidden files
+.*
+
+ci/
+codemod/
+tests/
+
+# restore these hidden files
+!.next
+!.env.local

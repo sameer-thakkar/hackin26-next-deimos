@@ -19,6 +19,8 @@ jobs:
             env: "test"
           - hasTag: true
             env: "stage"
+    env:
+      APP_ENV: ${{ matrix.env }}
     steps:
       - uses: actions/checkout@v2
         with:
@@ -50,15 +52,14 @@ jobs:
             ./.next
             ./public
             ./node_modules
+            ./.env.local
           key: ${{ runner.os }}-buildnext-${{ matrix.env }}-${{ github.sha }}
       - name: Prepare version label
         run: |
           echo "GIT_VERSION=${GITHUB_REF#refs/*/}" >> $GITHUB_ENV
       - name: Build NEXT
-        run: npm run build
+        run: yarn build
         env:
-          NODE_ENV: ${{ matrix.env }}
-          DIST_URL_PATH: ${{ env.GIT_VERSION }}
           RELEASE_VERSION: ${{ env.GIT_VERSION }}
   deploy:
     name: "Deploy"
@@ -88,6 +89,7 @@ jobs:
             ./.next
             ./public
             ./node_modules
+            ./.env.local
           key: ${{ runner.os }}-buildnext-${{ matrix.env }}-${{ github.sha }}
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v1
