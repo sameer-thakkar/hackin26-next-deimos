@@ -64,6 +64,7 @@ import {
 /* Components/Containers */
 import embedStructuredData from 'Components/common/embedStructuredData';
 import PageLoader from 'Components/common/pageLoader';
+import Error from 'pages/_error';
 const ProductPageDesktopRevamped = dynamic(
 	() => import('Containers/desktop/revamp/productPageRevamped'),
 	{
@@ -79,7 +80,8 @@ const ProductPageMobileRevamped = dynamic(
 
 class ProductPageElements extends ProductPageBase {
 	componentDidMount() {
-		const { product, lang } = this.props;
+		const { product, lang, error } = this.props;
+		if (error) return;
 		super.componentDidMount();
 		const { id, name, urlSlugs, city, imageUploads } = product;
 		const recentlyViewedProductObj = {
@@ -104,6 +106,9 @@ class ProductPageElements extends ProductPageBase {
 	}
 
 	render() {
+		const { error, statusCode } = this.props;
+		if (error) return <Error statusCode={statusCode} />;
+
 		const isDesktop = PlatformUtils.isDesktop();
 		return isDesktop ? (
 			<ProductPageDesktopRevamped {...this.props} />

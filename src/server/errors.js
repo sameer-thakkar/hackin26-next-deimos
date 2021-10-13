@@ -1,4 +1,3 @@
-import React from 'react';
 import Error from 'next/error';
 
 const redirect = (redirectUrl, permanently = false) => {
@@ -24,7 +23,11 @@ const renderError = (res, statusCode) => {
 		error.statusCode = 404;
 		return error;
 	}
-	return <Error statusCode={statusCode} />;
+
+	return {
+		statusCode,
+		error: true,
+	};
 };
 
 const ErrorCode = (pageStatusCode, APIServerStatusCode) => {

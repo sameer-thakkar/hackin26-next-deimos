@@ -41,21 +41,26 @@ import {
 
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
+import Error from 'pages/_error';
 
 const CategoryPageDesktop = dynamic(
 	() => import('Containers/desktop/categoryPage'),
 	{
-		loading: () => <PageLoader />,
+		loading: PageLoader,
 	},
 );
 const CategoryPageMobile = dynamic(
 	() => import('Containers/mobile/categoryPage'),
 	{
-		loading: () => <PageLoader />,
+		loading: PageLoader,
 	},
 );
 
 const CategoryPage = props => {
+	const { error, statusCode } = props;
+
+	if (error) return <Error statusCode={statusCode} />;
+
 	return PlatformUtils.isDesktop() ? (
 		<CategoryPageDesktop {...props} />
 	) : (

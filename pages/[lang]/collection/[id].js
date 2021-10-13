@@ -11,7 +11,7 @@ import {
 	getCurrentUrl,
 	getLocationObjectFromRouter,
 	getStringifiedQueryFromObject,
-	isAmpUrl
+	isAmpUrl,
 } from 'Utils/urlUtils';
 import { PrismicClient } from 'config/prismic-config';
 import { groupSlices } from 'Utils/prismicUtils';
@@ -52,30 +52,32 @@ import { fetchCategoriesByCityCode } from 'Thunks/categories';
 /* Constants */
 import {
 	COLLECTION_PAGE_SECTIONS,
-	COLLECTION_TYPE, NEXT_NEW_PRODUCTS_PAGINATION,
+	COLLECTION_TYPE,
+	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
 	PRISMIC_CUSTOM_TYPES,
 	PRISMIC_LANG_MAP,
-	RECENTLY_VIEWED_ENTITIES
+	RECENTLY_VIEWED_ENTITIES,
 } from 'Constants/constants';
 
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
-const CollectionsDesktopPage = dynamic(() =>
-	import('Containers/desktop/collectionsPage'),
+import Error from 'pages/_error';
+const CollectionsDesktopPage = dynamic(
+	() => import('Containers/desktop/collectionsPage'),
 	{
-		loading: () => <PageLoader />,
+		loading: PageLoader,
 	},
 );
-const CollectionsMobilePage = dynamic(() =>
-	import('Containers/mobile/collectionsPage'),
+const CollectionsMobilePage = dynamic(
+	() => import('Containers/mobile/collectionsPage'),
 	{
-		loading: () => <PageLoader />,
+		loading: PageLoader,
 	},
 );
 
 const CollectionsPage = props => {
-	const { collectionInfo, id, query } = props;
+	const { collectionInfo, id, query = {} } = props;
 	const { lang = 'en' } = query;
 	React.useEffect(() => {
 		if (id && collectionInfo) {
@@ -124,6 +126,9 @@ const CollectionsPage = props => {
 			});
 		}
 	}, [id]);
+
+	if (props.error) return <Error statusCode={props.statusCode} />;
+
 	return PlatformUtils.isDesktop() ? (
 		<CollectionsDesktopPage {...props} />
 	) : (
@@ -157,9 +162,9 @@ CollectionsPage.getInitialProps = async ({
 	const currentUrlPath = asPath.split('?')[0];
 	const { lang, id } = query;
 	const redirectInfo = getRedirectionCollectionToCategoryInfo(id);
-	if(redirectInfo){
-		const {targetPage, targetId, cityId } = redirectInfo;
-		switch (targetPage){
+	if (redirectInfo) {
+		const { targetPage, targetId, cityId } = redirectInfo;
+		switch (targetPage) {
 			case 'Category':
 				return redirectTo(
 					res,
@@ -196,14 +201,16 @@ CollectionsPage.getInitialProps = async ({
 			id,
 			params: paginationParams,
 			lang,
-			limit: NEXT_NEW_PRODUCTS_PAGINATION
+			limit: NEXT_NEW_PRODUCTS_PAGINATION,
 		}),
 	);
 	const collectionInfo = store.getState().toJS()['collectionsStore']['byId'][
 		id
 	];
-	if(collectionInfo && collectionInfo.apiError){
-		const {apiError : {statusCode}} = collectionInfo;
+	if (collectionInfo && collectionInfo.apiError) {
+		const {
+			apiError: { statusCode },
+		} = collectionInfo;
 		return renderError(res, statusCode);
 	}
 	const {

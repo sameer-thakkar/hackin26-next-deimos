@@ -57,6 +57,7 @@ import { fetchNearByCities } from 'Thunks/city';
 
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
+import Error from 'pages/_error';
 const CitiesFeedPageDesktop = dynamic(
 	() => import('Containers/desktop/citiesFeedPageV2'),
 	{
@@ -71,7 +72,8 @@ const CitiesFeedPageMobile = dynamic(
 );
 
 const CityPage = props => {
-	const { cityCode } = props;
+	const { cityCode, error, statusCode } = props;
+
 	React.useEffect(() => {
 		if (cityCode !== DIGITAL_EXPERIENCE_CITY_CODE && cityCode) {
 			saveEntitiesToLocalStorage({
@@ -83,6 +85,9 @@ const CityPage = props => {
 			});
 		}
 	}, [cityCode]);
+
+	if (error) return <Error statusCode={statusCode} />;
+
 	return PlatformUtils.isDesktop() ? (
 		<CitiesFeedPageDesktop {...props} />
 	) : (
