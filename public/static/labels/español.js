@@ -877,7 +877,7 @@ export const ES = {
 	HD_CHANGE_PLANS: '¿Cambio de planes? No hay problema.',
 	HD_FREE_CANCELLATION:
 		'Cancelación GRATUITA hasta {0} antes del inicio de tu experiencia',
-	HD_BEST_SELLERS: 'Lo más Vendido',
+	HD_BEST_SELLERS: 'Lo más vendido',
 	HD_BROWSE_BY: 'Ordenar por',
 	HD_HEADOUT_PICKS: 'Seleccionados por Headout',
 
@@ -1565,7 +1565,7 @@ export const ES = {
 		EU_PREFIX: 'Atención: ',
 		IT_PREFIX: 'Importante : ',
 		IT_DESCRIPTION:
-			'A partir del 6 de agosto, todos los visitantes deben presentar un certificado Covid válido (Green Pass italiano o certificado europeo)',
+			'A partir del 6 de agosto, todos los visitantes deben presentar un certificado COVID válido (Green Pass italiano o certificado europeo)',
 		EU_DESCRIPTION:
 			'A partir del 21 de julio, todos los visitantes mayores de 18 años deben presentar un certificado COVID de la UE',
 		GENERAL_DESCRIPTION: {

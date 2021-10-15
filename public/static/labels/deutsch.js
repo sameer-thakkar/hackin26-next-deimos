@@ -104,8 +104,7 @@ export const DE = {
 
 	// suppoertcard.jsx, PPSC , pp-> Product page
 	PPSC_CONTACT_TITLE: 'Haben Sie Fragen?',
-	PPSC_CONTACT_DESC:
-		'Unser 24-Stunden Kunden-Support hilft Ihnen gern weiter.',
+	PPSC_CONTACT_DESC: 'Unser 24-Stunden Support hilft Ihnen gern weiter.',
 
 	// headoutPitch.jsx, PPHP
 	PPHP_PITCH_1: 'Zuverlässige Plattform mit über 100.000 Besuchern pro Monat',
@@ -170,7 +169,7 @@ export const DE = {
 	PBTI_DESC_1: 'Alle gängigen Kredit- und Debitkarten werden akzeptiert',
 	PBTI_DESC_2: '100 % Zahlungsschutz und Bestpreisgarantie',
 	PBTI_DESC_3:
-		'Nutzen Sie unseren 24-Stunden Kunden-Support oder rufen Sie unsere Hilfeseite auf.',
+		'Nutzen Sie unseren 24-Stunden Support oder rufen Sie unsere Hilfeseite auf.',
 	PBTI_DESC_4:
 		'Laden Sie die App herunter und erhalten Sie exklusive Angebote auf Knopfdruck.',
 
@@ -681,7 +680,7 @@ export const DE = {
 	GWHS_TITLE_MOBILE: 'Was macht Headout so vertrauenswürdig?',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'über 9 Millionen',
+			title: 'Über 9 Millionen',
 			description: 'zufriedene Kunden bei mehr als 10.000 Erlebnissen',
 		},
 		{
@@ -694,14 +693,14 @@ export const DE = {
 			description: 'von renommierten Marken empfohlen',
 		},
 		{
-			title: '24-Stunden Kunden-Support',
+			title: '24-Stunden Support',
 			description:
 				'Haben Sie Fragen? Nutzen Sie unseren Live-Chat – jederzeit und überall',
 		},
 	],
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: 'über 9 Millionen',
+			title: 'Über 9 Millionen',
 			description: 'zufriedene Kunden bei mehr als 10.000 Erlebnissen',
 		},
 		{
@@ -1169,7 +1168,7 @@ export const DE = {
 		SERVICE_FEE: {
 			TEXT: 'Servicegebühr',
 			TOOLTIP_TEXT:
-				'Die Gebühren beinhalten die Kosten für die Zahlungsabwicklung und die Lieferung. Dadurch können wir einen 24-Stunden Kunden-Support anbieten und einen sicheren, globalen Marktplatz betreiben.',
+				'Die Gebühren beinhalten die Kosten für die Zahlungsabwicklung und die Lieferung. Dadurch können wir einen 24-Stunden Support anbieten und einen sicheren, globalen Marktplatz betreiben.',
 		},
 	},
 	// COVID-19 SANITARY ALERT
