@@ -118,7 +118,7 @@ export const EN = {
 	RATINGS: { singular: 'Rating', plural: 'Ratings' },
 
 	// productPageDescriptors.jsx, PPD
-	MOBILE_TICKET: 'Show Tickets on Your Phone',
+	MOBILE_TICKET: 'Mobile Ticket',
 	PPD_HOTEL_PICKUP: 'Hotel Pickup',
 	PPD_INSTANT_CONFIRMATION: 'Instant Confirmation',
 	PPD_SKIP_LINE: 'Skip the Line and Save Time',
