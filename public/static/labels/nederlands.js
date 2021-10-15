@@ -119,14 +119,14 @@ export const NL = {
 	RATINGS: { singular: 'Waardering', plural: 'Waarderingen' },
 
 	// productPageDescriptors.jsx, PPD
-	PPD_SHOW_TICKETS: 'Toon kaartjes op je telefoon',
+	MOBILE_TICKET: 'Mobiel Ticket',
 	PPD_HOTEL_PICKUP: 'Ophalen bij het Hotel',
 	PPD_INSTANT_CONFIRMATION: 'Directe bevestiging',
 	PPD_SKIP_LINE: 'Sla de rij over en bespaar tijd',
 	PPD_FLEXI_DATE: 'Flexibele Data',
 	PPD_FLEXI_HOURS: 'Flexibele Uren',
 	PPD_FREE_CANCEL: 'Gratis Annulering',
-	PPD_CASHBACK: 'Tot {0} Cashback',
+	GET_CASHBACK: 'Ontvang {0} Cashback',
 	PPD_SUITABLE_FOR_FAMILY: 'Geschikt voor gezinnen',
 	PPD_SUITABLE_FOR_KIDS: 'Geschikt voor kinderen',
 	PPD_SUITABLE_FOR_COUPLE: 'Geschikt voor stellen',

@@ -111,14 +111,14 @@ export const JA = {
 	RATINGS: { singular: '採点', plural: '採点' },
 
 	// productPageDescriptors.jsx, PPD
-	PPD_SHOW_TICKETS: '携帯にチケットを表示する',
+	MOBILE_TICKET: '携帯にチケットを表示する',
 	PPD_HOTEL_PICKUP: 'ホテル送迎',
 	PPD_INSTANT_CONFIRMATION: '即予約確定',
 	PPD_SKIP_LINE: '列を作らず、時間を節約する',
 	PPD_FLEXI_DATE: 'フレキシブル旅行日程',
 	PPD_FLEXI_HOURS: 'フレキシブル訪問時間',
 	PPD_FREE_CANCEL: 'キャンセル無料',
-	PPD_CASHBACK: '最大{0}キャッシュバック',
+	GET_CASHBACK: '最大{0}キャッシュバック',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'ハイライト',

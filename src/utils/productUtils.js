@@ -39,6 +39,7 @@ import {
 } from './urlUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { getImgixImageUrlFixed } from 'Utils/imageUtils';
+import { getLocalizedPercentage } from 'Utils/localizationUtils';
 
 export const getCashbackAmount = product => {
 	const { listingPrice } = product;
@@ -954,21 +955,30 @@ export const isDigitalExperienceProductCard = productCard =>
 
 export const getCashbackString = product => {
 	// show max cashbackValue available
-	const { listingPrice } = product;
+	const { language, listingPrice } = product;
+
 	if (!listingPrice) return null;
+
 	const { cashbackValue, cashbackType } = listingPrice;
 	if (cashbackValue && cashbackValue > 0) {
 		if (cashbackType === 'ABSOLUTE') {
 			const { currency } = product;
 			const priceAsString = formatPrice(cashbackValue, currency);
-			return strings.formatString(strings.PPD_CASHBACK, priceAsString);
+
+			return strings.formatString(strings.GET_CASHBACK, priceAsString);
 		} else if (cashbackType === 'PERCENTAGE') {
+			const formattedCashback = getLocalizedPercentage(
+				cashbackValue,
+				language,
+			);
+
 			return strings.formatString(
-				strings.PPD_CASHBACK,
-				`${cashbackValue}%`,
+				strings.GET_CASHBACK,
+				formattedCashback,
 			);
 		}
 	}
+
 	return null;
 };
 

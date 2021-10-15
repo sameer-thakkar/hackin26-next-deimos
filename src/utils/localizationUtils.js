@@ -10,7 +10,11 @@ import 'moment/locale/ja';
 import 'moment/locale/ko';
 import 'moment/locale/zh-cn';
 import 'moment/locale/zh-tw';
-import { COOKIE, SEO_NON_INDEXABLE_LANGUAGE_CODES } from 'Constants/constants';
+import {
+	COOKIE,
+	LANGS_WITH_SPECIAL_PERCENTAGE_FORMATTING,
+	SEO_NON_INDEXABLE_LANGUAGE_CODES,
+} from 'Constants/constants';
 import { EN } from 'Static/labels/english';
 import { localizedMetaDataLabels } from 'Static/json/localisedMetaData';
 import { getBaseUrl } from 'Utils/urlUtils';
@@ -78,10 +82,18 @@ export const getLocalizedMetaTags = (lang, labelKey) => {
 
 export const getLocalizedSelfCanonicalUrl = (lang, path) => {
 	const langPrefix = lang && lang.toUpperCase() !== 'EN' ? `/${lang}` : ``;
-	let pathLang=path;
-	if(lang && pathLang.indexOf(lang)>=0)
-		pathLang=pathLang.replace(`/${lang}`,"");
-	if(pathLang[pathLang.length-1]=="/")
-		pathLang=pathLang.substring(0,pathLang.length-1)
-	return `${getBaseUrl()}${langPrefix+pathLang}/`;
+	let pathLang = path;
+	if (lang && pathLang.indexOf(lang) >= 0)
+		pathLang = pathLang.replace(`/${lang}`, '');
+	if (pathLang[pathLang.length - 1] === '/')
+		pathLang = pathLang.substring(0, pathLang.length - 1);
+	return `${getBaseUrl()}${langPrefix + pathLang}/`;
+};
+
+export const getLocalizedPercentage = (value, lang) => {
+	const shouldFormat = LANGS_WITH_SPECIAL_PERCENTAGE_FORMATTING.includes(
+		String(lang)?.toLowerCase(),
+	);
+
+	return shouldFormat ? `${value}\u00A0%` : `${value}%`;
 };

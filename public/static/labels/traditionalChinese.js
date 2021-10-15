@@ -100,14 +100,14 @@ export const ZH_HANT = {
 	RATINGS: { singular: '評分', plural: '評分' },
 
 	// productPageDescriptors.jsx, PPD
-	PPD_SHOW_TICKETS: '在時間上查看票券',
+	MOBILE_TICKET: '在時間上查看票券',
 	PPD_HOTEL_PICKUP: '酒店接送',
 	PPD_INSTANT_CONFIRMATION: '即刻確認',
 	PPD_SKIP_LINE: '免排隊並節省時間',
 	PPD_FLEXI_DATE: '彈性出行日期',
 	PPD_FLEXI_HOURS: '彈性參觀時間',
 	PPD_FREE_CANCEL: '免費取消',
-	PPD_CASHBACK: '多達{0}現金返還',
+	GET_CASHBACK: '多達{0}現金返還',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: '亮點特色',

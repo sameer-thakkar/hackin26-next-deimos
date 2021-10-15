@@ -9,7 +9,9 @@ import colors from 'Static/typography/colors';
 
 const LoginContainer = styled.div`
 	width: 100%;
-	margin-top: 1em;
+	margin-top: 1.2rem;
+	display: grid;
+	grid-row-gap: 1.2rem;
 
 	.login-button,
 	.fb-login-button,

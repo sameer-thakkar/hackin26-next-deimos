@@ -1144,7 +1144,7 @@ export const getDescriptorsMap = () => ({
 		icon: 'instant',
 		label: strings.PPD_INSTANT_CONFIRMATION,
 	},
-	MOBILE_TICKET: { icon: 'mobile', label: strings.PPD_SHOW_TICKETS },
+	MOBILE_TICKET: { icon: 'mobile', label: strings.MOBILE_TICKET },
 	SKIP_THE_LINE: { icon: 'skip', label: strings.PPD_SKIP_LINE },
 	GROUP_SIZE: { icon: 'group', label: strings.PPD_GROUP_SIZE },
 	SUITABLE_FOR_FAMILY: {
@@ -1740,7 +1740,10 @@ export const PAPERTRAIL_CONFIG = {
 export const DAY_DATE_MONTH_FORMAT = 'ddd, D MMM';
 
 export const TRAILING_CURRENCY_SYMBOLS_LANGS = ['it', 'de', 'fr', 'es'];
+
 export const LANGS_WITH_COMMA_IN_PRICE = ['de', 'es', 'fr', 'pt', 'it', 'nl'];
+
+export const LANGS_WITH_SPECIAL_PERCENTAGE_FORMATTING = ['de', 'fr'];
 
 export const DE_TIME_SUFFIX = 'Uhr';
 

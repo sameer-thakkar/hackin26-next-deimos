@@ -15,6 +15,10 @@ const InfoItem = styled.div`
 	display: flex;
 	justify-content: center;
 	align-items: center;
+
+	img {
+		margin-right: 0.4rem;
+	}
 `;
 
 class PriceBreakupItemTooltip extends React.Component {

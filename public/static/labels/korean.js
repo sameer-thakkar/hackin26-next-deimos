@@ -105,14 +105,14 @@ export const KO = {
 	RATINGS: { singular: '평점', plural: '평점' },
 
 	// productPageDescriptors.jsx, PPD
-	PPD_SHOW_TICKETS: '휴대폰으로 티켓을 제시하세요',
+	MOBILE_TICKET: '휴대폰으로 티켓을 제시하세요',
 	PPD_HOTEL_PICKUP: '호텔 픽업',
 	PPD_INSTANT_CONFIRMATION: '즉시 확정',
 	PPD_SKIP_LINE: '기다림 없이 시간을 절약하세요',
 	PPD_FLEXI_DATE: 'Flexible Dates',
 	PPD_FLEXI_HOURS: 'Flexible Hours',
 	PPD_FREE_CANCEL: '무료 취소',
-	PPD_CASHBACK: '최대 {0} 캐시백',
+	GET_CASHBACK: '최대 {0} 캐시백',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: '하이라이트',

@@ -107,14 +107,14 @@ export const ZH_HANS = {
 	RATINGS: { singular: '评分', plural: '评分' },
 
 	// productPageDescriptors.jsx, PPD
-	PPD_SHOW_TICKETS: '在手机上查看票券',
+	MOBILE_TICKET: '在手机上查看票券',
 	PPD_HOTEL_PICKUP: '酒店接送',
 	PPD_INSTANT_CONFIRMATION: '即刻确认',
 	PPD_SKIP_LINE: '免排队并节省时间',
 	PPD_FLEXI_DATE: '弹性出行日期',
 	PPD_FLEXI_HOURS: '弹性参观时间',
 	PPD_FREE_CANCEL: '免费取消',
-	PPD_CASHBACK: '多达{0}现金返还',
+	GET_CASHBACK: '多达{0}现金返还',
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: '亮点特色',

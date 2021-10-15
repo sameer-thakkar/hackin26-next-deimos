@@ -122,14 +122,14 @@ export const FR = {
 	RATINGS: { singular: 'Note', plural: 'Notes' },
 
 	// productPageDescriptors.jsx, PPD
-	PPD_SHOW_TICKETS: 'Affichez vos billets sur votre téléphone',
+	MOBILE_TICKET: 'Billet électronique',
 	PPD_HOTEL_PICKUP: "Départ depuis l'hôtel",
 	PPD_INSTANT_CONFIRMATION: 'Confirmation immédiate',
 	PPD_SKIP_LINE: "Coupez la file d'attente et gagnez du temps",
 	PPD_FLEXI_DATE: 'Dates flexibles',
 	PPD_FLEXI_HOURS: 'Horaires flexibles',
 	PPD_FREE_CANCEL: 'Annulation gratuite',
-	PPD_CASHBACK: "Jusqu'à {0} remboursé",
+	GET_CASHBACK: 'Recevez {0} de cashback',
 	PPD_SUITABLE_FOR_FAMILY: 'Pour les familles',
 	PPD_SUITABLE_FOR_KIDS: 'Pour les enfants',
 	PPD_SUITABLE_FOR_COUPLE: 'Pour les couples',

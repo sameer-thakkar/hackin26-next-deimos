@@ -117,14 +117,14 @@ export const DE = {
 	RATINGS: { singular: 'Bewertung', plural: 'Bewertungen' },
 
 	// productPageDescriptors.jsx, PPD
-	PPD_SHOW_TICKETS: 'Digitale Tickets bequem auf dem Handy abrufen',
+	MOBILE_TICKET: 'Digitales Ticket',
 	PPD_HOTEL_PICKUP: 'Hotel-Abholung',
 	PPD_INSTANT_CONFIRMATION: 'Sofortbestätigung',
 	PPD_SKIP_LINE: 'Zeitsparender Schnelleinlass',
 	PPD_FLEXI_DATE: 'Flexible Termine',
 	PPD_FLEXI_HOURS: 'Flexible Zeiten',
 	PPD_FREE_CANCEL: 'Kostenfreie Stornierung',
-	PPD_CASHBACK: 'Bis zu {0} Cashback',
+	GET_CASHBACK: '{0} Cashback sichern',
 	PPD_GROUP_SIZE: 'Gruppengröße {0}',
 	PPD_SUITABLE_FOR_FAMILY: 'Für Familien',
 	PPD_SUITABLE_FOR_KIDS: 'Für Kinder',

@@ -118,14 +118,14 @@ export const EN = {
 	RATINGS: { singular: 'Rating', plural: 'Ratings' },
 
 	// productPageDescriptors.jsx, PPD
-	PPD_SHOW_TICKETS: 'Show Tickets on Your Phone',
+	MOBILE_TICKET: 'Show Tickets on Your Phone',
 	PPD_HOTEL_PICKUP: 'Hotel Pickup',
 	PPD_INSTANT_CONFIRMATION: 'Instant Confirmation',
 	PPD_SKIP_LINE: 'Skip the Line and Save Time',
 	PPD_FLEXI_DATE: 'Flexible Dates',
 	PPD_FLEXI_HOURS: 'Flexible Hours',
 	PPD_FREE_CANCEL: 'Free Cancellation',
-	PPD_CASHBACK: 'Upto {0} Cashback',
+	GET_CASHBACK: 'Get {0} Cashback',
 	PPD_SUITABLE_FOR_FAMILY: 'Suitable for Family',
 	PPD_SUITABLE_FOR_KIDS: 'Suitable for Kids',
 	PPD_SUITABLE_FOR_COUPLE: 'Suitable for Couples',
