@@ -127,38 +127,38 @@ export const CitySvg = props => {
 export const AccountSvg = props => {
 	return (
 		<svg
+			xmlns='http://www.w3.org/2000/svg'
 			width='21'
 			height='20'
-			viewBox='0 0 21 20'
 			fill='none'
-			xmlns='http://www.w3.org/2000/svg'
+			viewBox='0 0 21 20'
 			{...props}
 		>
 			<g clipPath='url(#clip0)'>
 				<path
-					d='M17.1668 17.5V15.8333C17.1668 14.9493 16.8156 14.1014 16.1905 13.4763C15.5654 12.8512 14.7175 12.5 13.8335 12.5L7.16683 12.5C6.28277 12.5 5.43493 12.8512 4.80981 13.4763C4.18469 14.1014 3.8335 14.9493 3.8335 15.8333L3.8335 17.5'
-					stroke='#666666'
-					strokeLinecap='round'
-					strokeLinejoin='round'
 					{...props}
-				/>
+					d='M17.166 17.5v-1.667a3.333 3.333 0 00-3.333-3.333H7.166a3.333 3.333 0 00-3.333 3.333V17.5'
+				></path>
 				<path
-					d='M10.4998 9.16667C12.3408 9.16667 13.8332 7.67428 13.8332 5.83333C13.8332 3.99238 12.3408 2.5 10.4998 2.5C8.65889 2.5 7.1665 3.99238 7.1665 5.83333C7.1665 7.67428 8.65889 9.16667 10.4998 9.16667Z'
-					stroke='#666666'
+					stroke='#222'
+					strokeLinejoin='round'
+					d='M17.166 17.5v-1.667a3.333 3.333 0 00-3.333-3.333H7.166a3.333 3.333 0 00-3.333 3.333V17.5'
+				></path>
+				<path
+					{...props}
+					stroke='#222'
 					strokeLinecap='round'
 					strokeLinejoin='round'
-					{...props}
-				/>
+					d='M10.5 9.167a3.333 3.333 0 100-6.667 3.333 3.333 0 000 6.667z'
+				></path>
 			</g>
 			<defs>
 				<clipPath id='clip0'>
-					<rect
-						width='20'
-						height='20'
-						fill='white'
-						transform='translate(0.5)'
-						{...props}
-					/>
+					<path
+						fill='#fff'
+						d='M0 0H20V20H0z'
+						transform='translate(.5)'
+					></path>
 				</clipPath>
 			</defs>
 		</svg>

@@ -530,8 +530,7 @@ class AppElements extends App {
 				!showStickyHeaderFooter ||
 				isHelpPage ||
 				isCreditsPage ||
-				isPostCovid19Page ||
-				isCitySearchPage,
+				isPostCovid19Page,
 			'bg-white': isHelpPage,
 		});
 		return (

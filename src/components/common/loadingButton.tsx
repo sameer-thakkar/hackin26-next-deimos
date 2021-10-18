@@ -14,38 +14,41 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 /* Styled Components */
 const LoadingButtonContainer = styled.a`
-	&.loader-button-container{
-		font-size: 10px;
-		line-height: 1em;
-		border-radius: 0.8em;
+	&.loader-button-container {
+		border-radius: 0.8rem;
 		display: flex;
 		justify-content: center;
 		align-items: center;
 		cursor: pointer;
-		border: 1px solid ${colors.SLATE_BLACK};
-		height: 4.4em;
-		padding: 0 1.6em;
-		margin: 6.4em auto 0 auto;
+		border: 1px solid ${colors.GREY_DS.G2};
+		height: 4.8rem;
+		padding: 1.1rem 4rem 1.3rem;
+		margin: 4rem auto 0;
 		position: relative;
-		transform: translateX(-16px);
 	}
-	&.is-mobile-loading-button{
-		margin: 0 auto;
-		width: 12em;
+
+	&.is-mobile-loading-button {
+		margin: 0;
+		width: calc(100vw - 4.8rem);
 	}
-	&.margin-adjust{
+
+	&.margin-adjust {
 		transform: translateX(0);
 	}
-	&.loading-state{
+
+	&.loading-state {
 		width: 11.5em;
 	}
-	.button-text{
-		color: ${colors.SLATE_BLACK};
-		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+
+	.button-text {
+		color: ${colors.GREY_DS.G2};
+		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
 	}
-	&.collection-grid-show-more{
-		margin-bottom: 4.8em;
+
+	&.collection-grid-show-more {
+		margin-bottom: 3.2rem;
 	}
+
 	.spinning-loader {
 		position: absolute;
 		left: 50%;
@@ -75,8 +78,7 @@ const LoadingButtonContainer = styled.a`
 		border: 0.3em solid ${colors.SLATE_BLACK};
 	}
 
-	@keyframes spin
-	{
+	@keyframes spin {
 		0% {
 			-webkit-transform: rotate(0deg);
 			-ms-transform: rotate(0deg);
@@ -90,7 +92,6 @@ const LoadingButtonContainer = styled.a`
 			transform: rotate(360deg);
 		}
 	}
-	);
 `;
 
 interface Props {

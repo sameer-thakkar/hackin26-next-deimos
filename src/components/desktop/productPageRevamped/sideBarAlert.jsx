@@ -1,18 +1,21 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
+
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { checkEmail } from 'Utils/validationUtils';
 import { updateUserAttributes } from 'Actions/user';
 import { strings } from 'Constants/strings';
 import { EmailBoxSvg, RightTickGreenSvg } from 'Assets/svg/alert';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 import Conditional from 'Components/common/conditional';
 
 const Wrapper = styled.div`
-	box-shadow: 0 1px 8px rgba(0, 0, 0, 0.18);
-	border-radius: 0.3em;
-	padding: 2em;
+	border-radius: 0.8rem;
+	border: 1px solid ${colors.GREY_DS.G6};
+	padding: 2.4em 2em 2em;
 `;
 
 const AlertContainer = styled.div`
@@ -27,54 +30,54 @@ const AlertContainer = styled.div`
 `;
 
 const AlertTextContainer = styled.div`
-	display: grid;
-	grid-template: 'title title' 'icon body' / min-content auto;
-	grid-gap: 0.8rem 1.2rem;
+	display: flex;
 `;
 
-const SvgContainer = styled.div`
-	grid-area: icon;
-	align-self: center;
-
+const LeftContainer = styled.div`
 	.email-svg {
-		width: 3.2rem;
-		height: 3.2rem;
+		width: 5.2rem;
+		height: 5.2rem;
 	}
 `;
 
-const InfoHeader = styled.div`
-	grid-area: title;
+const RightContainer = styled.div`
+	margin-left: 1rem;
+`;
 
+const InfoHeader = styled.div`
 	span {
-		font-size: 1.8rem;
-		line-height: 2.4rem;
-		font-weight: 500;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+		color: ${colors.GREY_DS.G3};
 	}
 `;
 
 const InfoContent = styled.div`
-	grid-area: body;
+	margin-top: 0.8rem;
 
 	span {
-		font-size: 1.4rem;
-		color: ${colors.GREY['88']};
+		font-size: 1.4rem !important;
+		line-height: 2rem !important;
+		color: ${colors.GREY_DS.G3};
 	}
 `;
 
 const EmailContainer = styled.div`
-	border-radius: 0.2rem;
 	text-align: center;
 	margin-top: 2rem;
 	color: ${colors.WHITE};
-	line-height: 3.8em;
 
 	input {
+		height: 4.4rem;
 		color: ${colors.CHARCOAL};
 		width: 100%;
-		padding: 0.5em 1em;
-		border: solid 1px ${colors.GREY.BA};
-		border-radius: 0.2em;
-		font-size: 1.5em;
+		padding: 1.2rem;
+		border: solid 1px ${colors.GREY_DS.G6};
+		border-radius: 0.4rem;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+
+		&:focus {
+			outline: none;
+		}
 	}
 
 	${props => props.shake && `animation: shake 0.3s 1;`}
@@ -99,18 +102,18 @@ const EmailContainer = styled.div`
 `;
 
 const AlertButton = styled.div`
-	border-radius: 0.2rem;
+	border-radius: 0.4rem;
 	text-align: center;
-	margin-top: 2rem;
+	margin-top: 1.2rem;
 	color: ${colors.WHITE};
-	text-transform: uppercase;
-	line-height: 3.8em;
+	text-transform: capitalize;
 	pointer-events: all;
 	cursor: pointer;
+	padding: 1.1rem 0 1.3rem;
+	background: ${colors.PURPS};
 
 	.alert-button-text {
-		font-size: 1.3em;
-		font-weight: 500;
+		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
 	}
 `;
 
@@ -130,18 +133,21 @@ const SuccessContainer = styled.div`
 
 	.success-svg {
 		> svg {
-			height: 7em;
-			width: 7em;
-			margin-bottom: 1em;
+			height: 10rem;
+			width: 10rem;
+			margin: 0.4rem auto 2.8rem;
 		}
 	}
 
 	.success-heading {
-		font-size: 1.3em;
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		color: ${colors.GREY_DS.G3};
 	}
 
 	.success-text {
-		margin-top: 1em;
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+		margin: 0.4rem auto;
+		color: ${colors.GREY_DS.G3};
 	}
 `;
 
@@ -199,15 +205,17 @@ const SideBarAlert = ({
 		<Wrapper>
 			<AlertContainer hide={transitioning}>
 				<AlertTextContainer>
-					<SvgContainer>
+					<LeftContainer>
 						<EmailBoxSvg className='email-svg' />
-					</SvgContainer>
-					<InfoHeader>
-						<span className='block'>{alertHeader}</span>
-					</InfoHeader>
-					<InfoContent>
-						<span className='block'>{alertContent}</span>
-					</InfoContent>
+					</LeftContainer>
+					<RightContainer>
+						<InfoHeader>
+							<span className='block'>{alertHeader}</span>
+						</InfoHeader>
+						<InfoContent>
+							<span className='block'>{alertContent}</span>
+						</InfoContent>
+					</RightContainer>
 				</AlertTextContainer>
 				<Conditional if={!user}>
 					<EmailContainer shake={hasShake}>
@@ -218,11 +226,10 @@ const SideBarAlert = ({
 						/>
 					</EmailContainer>
 				</Conditional>
-				<AlertButton
-					onClick={handleClick}
-					style={{ backgroundColor: buttonColor }}
-				>
-					<span className='alert-button-text'>{buttonText}</span>
+				<AlertButton onClick={handleClick}>
+					<span className='alert-button-text'>
+						{buttonText.toLowerCase()}
+					</span>
 				</AlertButton>
 			</AlertContainer>
 			<SuccessContainer className={`${transitioning ? 'show' : 'hide'} `}>

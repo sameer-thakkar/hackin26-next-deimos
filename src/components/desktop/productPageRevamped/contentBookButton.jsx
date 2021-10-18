@@ -24,8 +24,9 @@ const BookNowButton = styled.div`
 	height: 5em;
 	line-height: 5.5em;
 	pointer-events: all;
-	background: ${colors.PINK};
+	background: ${colors.PURPS};
 	border-radius: 0.4em;
+	transition: all 0.3s ease-in-out;
 
 	.book-now-btn-text {
 		font-family: ${fonts.HALYARD.DISPLAY};
@@ -43,6 +44,10 @@ const BookNowButton = styled.div`
 		&:hover {
 			cursor: default;
 		}`}
+
+	&:hover {
+		box-shadow: 0px 8px 15px rgba(128, 0, 255, 0.3);
+	}
 `;
 
 const ContentBookButton = ({

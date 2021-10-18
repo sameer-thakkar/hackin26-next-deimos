@@ -21,7 +21,7 @@ const FormWrapper = styled.section`
 		position: relative;
 
 		.error-message {
-			color: ${colors.PINK};
+			color: ${colors.WARNING_RED};
 			display: block;
 			font-size: 1.6rem;
 			margin-top: 1.6rem;

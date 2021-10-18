@@ -126,7 +126,7 @@ const AttractionTrackerPage = ({
 								shareUrl={pageUrl}
 								embedCode={`<div><iframe title='top-attractions-tracker-table' src='${getBaseUrl()}/attractions-tracker-table${
 									isMobile ? '?mobile=1' : ''
-								}' frameBorder='0' width='100%' height='533' /><a href="${pageUrl}" style="display: block;margin-top: 16px;font-size: 12px;line-height: 19px;color: #666666;">Data compiled by <span style="color: #ec1943;">Headout</span></a></div>`}
+								}' frameBorder='0' width='100%' height='533' /><a href="${pageUrl}" style="display: block;margin-top: 16px;font-size: 12px;line-height: 19px;color: #666666;">Data compiled by <span style="color: #8000ff;">Headout</span></a></div>`}
 							/>
 							<iframe
 								title='airtable-embed'

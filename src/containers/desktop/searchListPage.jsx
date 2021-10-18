@@ -31,9 +31,10 @@ const SearchedQueryHeading = styled.div`
 	flex-direction: row;
 	width: 120em;
 	margin: 2.4em auto 0 auto;
+
 	h2 {
 		font-size: 2.4em;
-		font-family: ${fonts.GRAPHIK};
+		font-family: ${fonts.HALYARD.DISPLAY};
 		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 		color: ${colors.GREY['88']};
 		line-height: 1.3333333333em;

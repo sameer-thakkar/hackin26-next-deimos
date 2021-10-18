@@ -1,13 +1,31 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
 import { isServer } from 'Utils/envUtils';
 import LSpan from './localizedTags/localizedSpan';
 import { trackEvent } from 'Utils/analytics';
+import PlatformUtils from 'Utils/platformUtils';
+import { WarningSvg, CloseIcon } from 'Assets/svg/checkout';
 
 const defaultTimeout = 8000; // ms
 // const animationDuration = 300; // ms
 
 let toast = null;
+
+const ToastNotification = styled.div`
+	display: flex;
+	align-items: center;
+
+	.warning-icon {
+		margin-right: 1.2rem;
+	}
+
+	.close-icon {
+		margin-left: 2rem;
+		cursor: pointer;
+		pointer-events: all;
+	}
+`;
 
 /* React Notification Component */
 /* eslint-disable react/no-multi-comp */
@@ -31,12 +49,18 @@ class Toast extends React.Component {
 	render() {
 		const { text, type, className } = this.state;
 		return (
-			<div
+			<ToastNotification
 				className={`toast-notification ${type} ${className}`}
 				id='toast'
 			>
+				{type === 'error' && PlatformUtils.isDesktop() && (
+					<WarningSvg className='warning-icon' />
+				)}
 				<LSpan>{text}</LSpan>
-			</div>
+				{type === 'error' && PlatformUtils.isDesktop() && (
+					<CloseIcon className='close-icon' onClick={this.hide} />
+				)}
+			</ToastNotification>
 		);
 	}
 }

@@ -89,9 +89,10 @@ const NextButton = styled.button`
 	font-size: 1.6rem;
 	letter-spacing: 0.6px;
 	line-height: 2rem;
-	background-color: ${colors.PINK};
+	background-color: ${colors.PURPS};
 	color: ${colors.WHITE};
-	border-radius: 4px;
+	border-radius: 0.8rem;
+	box-shadow: 0px 8px 15px rgba(128, 0, 255, 0.3);
 	cursor: pointer;
 `;
 

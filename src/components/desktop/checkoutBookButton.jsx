@@ -11,6 +11,7 @@ import {
 	TextBlock as Text,
 } from '@headout/aer';
 import lock from 'Static/svg/desktop/lock.svg';
+import colors from 'Static/typography/colors';
 
 class CheckoutBookButton extends React.Component {
 	static propTypes = {
@@ -89,8 +90,8 @@ class CheckoutBookButton extends React.Component {
 				width='full'
 				tailwind='rounded-lg p-1.5'
 				handleClick={this.onBookNowClick}
-				// disabled={isButtonDisabled}
 				id='checkout-book-button'
+				bgcolor={colors.PURPS}
 			>
 				<Container justify='center' align='center'>
 					<ContainerItem>

@@ -40,8 +40,30 @@ const PromocodeContainer = styled.div`
 	justify-content: left;
 	margin-top: 1.2rem;
 	width: 100%;
+
 	input {
 		min-width: 28.2rem;
+	}
+
+	button {
+		border: 1px solid ${colors.OKAY_GREEN} !important;
+		background-color: ${colors.WHITE} !important;
+
+		&:focus {
+			background-color: ${colors.WHITE} !important;
+		}
+
+		&:hover {
+			background-color: ${colors.OKAY_GREEN} !important;
+
+			p {
+				color: ${colors.WHITE} !important;
+			}
+		}
+
+		p {
+			color: ${colors.GREEN_3};
+		}
 	}
 
 	@media (max-width: 768px) {
@@ -170,7 +192,7 @@ class PromoCode extends React.Component {
 		} else if (couponError) {
 			return (
 				<Text
-					color={colors.PINK}
+					color={colors.WARNING_RED}
 					tailwind='mt-1 w-full block'
 					typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 				>
@@ -262,7 +284,7 @@ class PromoCode extends React.Component {
 				/>
 
 				<Button
-					bgcolor={isApplied ? colors.GREY.DA : colors.BEACH}
+					// bgcolor={isApplied ? colors.GREY.DA : colors.BEACH}
 					handleClick={this.onPromoCodeApply}
 					width='full'
 					id='apply-promo'
@@ -270,7 +292,6 @@ class PromoCode extends React.Component {
 					typeSetLabel={TYPE_LABELS.BUTTON_MEDIUM}
 				>
 					<Text
-						color='white'
 						className='block'
 						typeSetLabel={TYPE_LABELS.BUTTON_MEDIUM}
 					>
@@ -293,7 +314,7 @@ class PromoCode extends React.Component {
 				<ContainerItem tailwind='ml-1 promo-label'>
 					<Text
 						typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM}
-						color={colors.BEACH}
+						color={colors.GREEN_3}
 						className='block'
 					>
 						{strings.CPPC_HAVE_COUPON}
@@ -318,7 +339,7 @@ class PromoCode extends React.Component {
 		const cashBackHTML = (
 			<Text
 				typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
-				color={colors.PINK}
+				color={colors.WARNING_RED}
 				tailwind='mt-1 w-full'
 				style={{ minHeight: 16 }}
 			>

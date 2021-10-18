@@ -21,8 +21,8 @@
 }
 
 .date-picker-small.half {
-	@date-item-small-width: 4em;
-	@date-item-small-margin: 1em;
+	@date-item-small-width: 5.4rem;
+	@date-item-small-margin: 0rem;
 
 	.date-list-small {
 		.scroll-container {
@@ -46,31 +46,19 @@
 
 	.date-list-small {
 		.date-small {
-			border-bottom: 2px solid rgba(0, 0, 0, 0);
 			cursor: pointer;
 
 			.day-label {
 				text-transform: uppercase;
 				color: white;
-
-				span {
-					font-size: 1em;
-					.-bold();
-				}
 			}
 
 			.date-label {
 				color: white;
-				margin-top: 0.8em;
-				padding: 0.6em 0;
-				span {
-					font-size: 1.6em;
-					font-family: @font-family-bold;
-				}
+				margin-top: 0.8rem;
 			}
 
 			&.selected {
-				border-bottom: 2px solid white;
 				.date-label {
 					font-size: 1.3em;
 					padding-top: 0;

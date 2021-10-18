@@ -88,7 +88,7 @@ const OrderCardSection = ({
 
 	const getOpenArrow = () => (
 		<div className='open-card'>
-			<Chevron orientation='right' strokeColor={colors.PINK} />
+			<Chevron orientation='right' strokeColor={colors.PURPS} />
 		</div>
 	);
 

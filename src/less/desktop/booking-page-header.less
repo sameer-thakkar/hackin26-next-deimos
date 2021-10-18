@@ -4,7 +4,7 @@
 
 .main-logo-wrapper {
 	img {
-		height: 2rem;
+		width: 15.3rem;
 
 		&.whitewash {
 			filter: brightness(0) invert(1);
@@ -31,17 +31,11 @@
 
 	.booking-slot {
 		max-width: 120em;
-		left: 0;
-		right: 0;
 		margin-left: auto;
 		margin-right: auto;
 		color: white;
-		position: absolute;
-		bottom: 0;
 		display: flex;
 		justify-content: space-between;
-		align-items: center;
-		margin-bottom: 2em;
 
 		.booking-slot-left {
 			margin-right: 2em;
@@ -73,17 +67,8 @@
 					flex-shrink: 0;
 				}
 
-				&:hover {
-					font-weight: 500;
-
-					.go-back {
-						transform: translate(-0.5em, 0) rotate(180deg);
-					}
-				}
-
 				.product-name {
 					color: white;
-					font-size: 2rem;
 				}
 			}
 
@@ -121,7 +106,6 @@
 			.booking-slot-date,
 			.booking-slot-time {
 				align-items: center;
-				min-height: 5em;
 			}
 		}
 	}

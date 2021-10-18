@@ -2,40 +2,22 @@ import * as React from 'react';
 
 export const RightTickGreenSvg = props => {
 	return (
-		<svg width='56px' height='56px' viewBox='0 0 56 56' {...props}>
-			<g
-				id='Alert'
-				stroke='none'
-				strokeWidth={1}
-				fill='none'
-				fillRule='evenodd'
-			>
-				<g
-					id='Ask-a-question_01'
-					transform='translate(-631.000000, -744.000000)'
-				>
-					<g
-						id='Group-11'
-						transform='translate(631.000000, 744.000000)'
-					>
-						<g id='Group-8'>
-							<ellipse
-								id='Oval-81'
-								fill='#29CD57'
-								cx={27.5635235}
-								cy={27.7083333}
-								rx={27.5635235}
-								ry={27.7083333}
-							/>
-							<path
-								d='M25.0817204,30.2954327 C28.4131934,26.899561 31.7464018,23.5056748 35.0859013,20.1181868 C36.3033413,18.8833444 38.1062892,19.0838932 38.9017904,20.5259032 C39.3501953,21.3384679 39.2755696,22.3822484 38.7063318,23.1164909 C38.5614191,23.3031403 38.3965484,23.4752284 38.23081,23.6440072 C34.3088396,27.6349066 30.3860015,31.624703 26.4625126,35.6140581 C25.2765282,36.8197779 23.9523561,36.8233079 22.7615991,35.6158231 C20.7397636,33.5653272 18.725087,31.5075507 16.7028176,29.4574961 C15.9459309,28.6901597 15.6274702,27.8025822 16.0140486,26.7532861 C16.6331815,25.0723384 18.6296355,24.7005839 19.9633528,26.0263242 C21.3849287,27.4392116 23.2217186,29.3403438 24.6196486,30.7779413'
-								id='Fill-1'
-								fill='#FFFFFF'
-							/>
-						</g>
-					</g>
-				</g>
-			</g>
+		<svg
+			xmlns='http://www.w3.org/2000/svg'
+			width='100'
+			height='100'
+			fill='none'
+			viewBox='0 0 100 100'
+			{...props}
+		>
+			<circle cx='50' cy='50' r='50' fill='#DBFDDB'></circle>
+			<path
+				stroke='#088943'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+				strokeWidth='4'
+				d='M67.5 36.389L43.437 61.667 32.5 50.177'
+			></path>
 		</svg>
 	);
 };
@@ -414,157 +396,27 @@ export const NotfoundSvg = props => {
 
 export const EmailBoxSvg = props => {
 	return (
-		<svg width='48px' height='52px' viewBox='0 0 48 52' {...props}>
-			<g
-				id='Alert'
-				stroke='none'
-				strokeWidth={1}
-				fill='none'
-				fillRule='evenodd'
-			>
-				<g id='Alert-' transform='translate(-164.000000, -576.000000)'>
-					<g
-						id='Group-22'
-						transform='translate(136.000000, 547.000000)'
-					>
-						<g
-							id='Group-11'
-							transform='translate(28.000000, 29.000000)'
-						>
-							<g id='Group-20'>
-								<g id='Group-16'>
-									<g id='ic_email'>
-										<g id='Group-26'>
-											<path
-												d='M44.1866794,14.0790482 L25.4769341,0.575481393 C24.4077094,-0.196348802 22.9596604,-0.191313759 21.895706,0.587649415 L3.46949915,14.0790482 L0.834383135,16.0085188 C0.309678834,16.3924409 0,17.0018909 0,17.649943 L0,39.8188195 L47.744086,39.8188195 L47.744086,17.649943 C47.744086,17.0197234 47.4407315,16.4274764 46.9278325,16.0574007 L44.1866794,14.0790482 Z'
-												id='Fill-2'
-												fill='#E3AD00'
-											/>
-											<g
-												id='Group-25'
-												transform='translate(6.974359, 4.094488)'
-											>
-												<g id='Illustration'>
-													<rect
-														id='Mask'
-														fill='#F2F2F2'
-														x={-1.10134124e-13}
-														y={0}
-														width={33.9743703}
-														height={36.2257457}
-														rx={2.05128205}
-													/>
-													<g
-														id='Group-4'
-														transform='translate(4.512821, 7.779528)'
-														fill='#DFDEDE'
-													>
-														<rect
-															id='Rectangle-6'
-															x={0}
-															y={0}
-															width={10.0512821}
-															height={1.22834646}
-															rx={0.614173228}
-														/>
-														<rect
-															id='Rectangle-6-Copy'
-															x={0}
-															y={3.87156605}
-															width={19.6923077}
-															height={1.22834646}
-															rx={0.614173228}
-														/>
-														<rect
-															id='Rectangle-6-Copy-2'
-															x={0}
-															y={7.74313211}
-															width={19.6923077}
-															height={1.22834646}
-															rx={0.614173228}
-														/>
-														<g
-															id='Alert'
-															stroke='none'
-															strokeWidth={1}
-															fill='none'
-															fillRule='evenodd'
-														>
-															<g
-																id='Alert-'
-																transform='translate(-1494.000000, -419.000000)'
-															>
-																<g
-																	id='1-copy-2'
-																	transform='translate(661.000000, 376.000000)'
-																>
-																	<g
-																		id='Group-12-Copy-3'
-																		transform='translate(833.000000, 43.000000)'
-																	>
-																		<g id='Group-11'>
-																			<g id='Group-8'>
-																				<ellipse
-																					id='Oval-81'
-																					fill='#FFFFFF'
-																					cx={
-																						17.2272022
-																					}
-																					cy={
-																						17.3177083
-																					}
-																					rx={
-																						17.2272022
-																					}
-																					ry={
-																						17.3177083
-																					}
-																				/>
-																				<path
-																					d='M15.6760753,18.9346455 C17.7582458,16.8122256 19.8415011,14.6910467 21.9286883,12.5738667 C22.6895883,11.8020902 23.8164308,11.9274333 24.313619,12.8286895 C24.5938721,13.3365424 24.547231,13.9889052 24.1914574,14.4478068 C24.100887,14.5644627 23.9978428,14.6720178 23.8942562,14.7775045 C21.4430248,17.2718166 18.9912509,19.7654394 16.5390704,22.2587863 C15.7978301,23.0123612 14.9702226,23.0145674 14.2259995,22.2598894 C12.9623523,20.9783295 11.7031794,19.6922192 10.439261,18.410935 C9.96620684,17.9313498 9.76716885,17.3766139 10.0087804,16.7208038 C10.3957384,15.6702115 11.6435222,15.437865 12.4770955,16.2664526 C13.3655805,17.1495072 14.5135741,18.3377149 15.3872804,19.2362133'
-																					id='Fill-1'
-																					fill='#EC1943'
-																				/>
-																			</g>
-																		</g>
-																	</g>
-																</g>
-															</g>
-														</g>
-													</g>
-												</g>
-												<polygon
-													id='Fill-4'
-													fill='#FABD00'
-													points='0.0799251343 17.6716328 0.0799251343 49.9863316 21.7806325 34.0972032'
-												/>
-												<polygon
-													id='Fill-7'
-													fill='#FABD00'
-													points='47.8240955 17.6716328 25.9515785 34.2272751 47.8240955 50.0136047'
-												/>
-												<path
-													d='M25.8726636,34.1984615 L25.4780287,33.9137717 C24.408804,33.1419415 22.960755,33.1467668 21.8968006,33.9257299 L21.701802,34.0683895 L0.000883782589,49.9575179 L0.000883782589,49.9847911 C0.000883782589,51.0251569 0.848547903,51.8687365 1.89416194,51.8687365 L45.8519025,51.8687365 C46.8975165,51.8687365 47.7451806,51.0251569 47.7451806,49.9847911 L25.8726636,34.1984615 Z'
-													id='Fill-9'
-													fill='#FEC700'
-												/>
-											</g>
-										</g>
-									</g>
-									<ellipse
-										id='Oval-6'
-										fill='#F52C54'
-										cx={39.7948718}
-										cy={8.18897638}
-										rx={7.38461538}
-										ry={7.37007874}
-									/>
-								</g>
-							</g>
-						</g>
-					</g>
-				</g>
-			</g>
+		<svg
+			xmlns='http://www.w3.org/2000/svg'
+			width='52'
+			height='52'
+			fill='none'
+			viewBox='0 0 52 52'
+			{...props}
+		>
+			<circle cx='26' cy='26' r='26' fill='#F0F0F0'></circle>
+			<path
+				stroke='#444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+				d='M20.667 20.667h10.666c.734 0 1.334.6 1.334 1.333v8c0 .733-.6 1.333-1.334 1.333H20.667c-.734 0-1.334-.6-1.334-1.333v-8c0-.733.6-1.333 1.334-1.333z'
+			></path>
+			<path
+				stroke='#444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+				d='M32.667 22L26 26.667 19.333 22'
+			></path>
 		</svg>
 	);
 };
@@ -617,11 +469,20 @@ export const ErrorSvg = props => {
 
 export const CheckIconSvg = props => {
 	return (
-		<svg viewBox='0 0 26 20' {...props}>
+		<svg
+			xmlns='http://www.w3.org/2000/svg'
+			width='20'
+			height='20'
+			fill='none'
+			viewBox='0 0 20 20'
+			{...props}
+		>
 			<path
-				d='M8.25 15.804L23.92 0 26 2.098 8.25 20 0 11.678 2.08 9.58z'
-				fillRule='evenodd'
-			/>
+				stroke='#8000FF'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+				d='M17.5 4.167L7.187 15 2.5 10.076'
+			></path>
 		</svg>
 	);
 };
@@ -690,19 +551,20 @@ export const EmailSentSvg = props => {
 
 export const CloseSvg = props => {
 	return (
-		<svg viewBox='0 0 12 12' fill='none' {...props}>
+		<svg
+			xmlns='http://www.w3.org/2000/svg'
+			width='16'
+			height='16'
+			fill='none'
+			viewBox='0 0 16 16'
+			{...props}
+		>
 			<path
-				d='M11.3333 0.666656L0.666626 11.3333'
-				stroke='#444444'
+				stroke='#444'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-			/>
-			<path
-				d='M0.666626 0.666656L11.3333 11.3333'
-				stroke='#444444'
-				strokeLinecap='round'
-				strokeLinejoin='round'
-			/>
+				d='M13.333 2.667L2.667 13.333M2.667 2.667l10.666 10.666'
+			></path>
 		</svg>
 	);
 };

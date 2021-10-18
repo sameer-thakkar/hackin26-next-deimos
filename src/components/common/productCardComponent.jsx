@@ -77,9 +77,9 @@ export const ProductCard = styled.div`
 			isAmp
 				? '100%'
 				: fullWidthCards && isTopPicks
-				? 'calc(100vw - 3.4em)'
+				? 'calc(100vw - 5em)'
 				: fullWidthCards
-				? 'calc(100vw - 4em)'
+				? 'calc(100vw - 4.8em)'
 				: isComparisonTable
 				? '38.4em'
 				: '27em'};

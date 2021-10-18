@@ -20,7 +20,7 @@ const TopAttractionCarouselWrapper = styled.div`
 	overflow: scroll;
 	${({ isCategoriesPage }) =>
 		isCategoriesPage ? `margin-bottom: 2.4em;` : `margin-bottom: 2em;`};
-	padding: 0 0.8em;
+	padding: 0 1.6em;
 	&::-webkit-scrollbar {
 		display: none;
 		height: 0;

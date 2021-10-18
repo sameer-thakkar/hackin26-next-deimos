@@ -17,7 +17,6 @@ const FlexiTimeDetailsWrapper = styled.div`
 	background-color: ${colors.FADED_PALE};
 	padding: 1.2rem 1.6rem;
 	border-radius: 6px;
-	width: 40rem;
 
 	.flexi-info {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};

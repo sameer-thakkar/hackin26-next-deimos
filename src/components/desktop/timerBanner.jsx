@@ -88,7 +88,7 @@ const PrimaryButton = styled.div`
 	align-items: center;
 	height: 4.8em;
 	width: ${props => (props.isFreeTour ? '40%' : '20em')};
-	background: ${colors.PINK};
+	background: ${colors.PURPS};
 	border-radius: 0.4em;
 `;
 

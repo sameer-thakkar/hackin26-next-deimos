@@ -46,11 +46,13 @@ const FeedSectionHeader = styled.div`
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	padding: 0 1.6em 1.6em 1.6em;
+	padding: 0 2.4em 1.2em 2.4em;
+
 	h2.heading-text {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	}
+
 	.view-all-link-container {
 		display: flex;
 		font-size: 10px;
@@ -69,7 +71,8 @@ const FeedSectionHeader = styled.div`
 `;
 
 const SectionContainer = styled.div`
-	${({ isCategoriesPage }) => !isCategoriesPage && `padding-top: 3.2em;`};
+	${({ isCategoriesPage }) =>
+		!isCategoriesPage && `padding-top: 3.2em; padding-bottom: 1.2em`};
 	display: flex;
 	flex-direction: column;
 `;

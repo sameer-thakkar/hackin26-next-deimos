@@ -27,7 +27,6 @@ import colors from 'Static/typography/colors';
 const SearchInputWrapper = styled.div`
 	border-radius: 8px;
 	background: ${colors.WHITE};
-	border: 1px solid ${colors.GREY['E2']};
 	${props =>
 		props.searchLocation === SEARCH_LOCATION.MID
 			? 'margin: 0 0.4em!important;'
@@ -44,7 +43,7 @@ const SearchInputWrapper = styled.div`
 		z-index: 1;
 		height: 5.2em;
 		overflow: hidden;
-		top: -2.4em;
+		top: -2em;
 		white-space: nowrap;
 		box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1),
 			0px 2px 8px rgba(0, 0, 0, 0.1);
@@ -52,8 +51,8 @@ const SearchInputWrapper = styled.div`
 		padding: 4px;
 
 		input {
-			font-size: 1.4em;
-			line-height: 1.43em;
+			color: ${colors.GREY_DS.G4a};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 			margin: 1.2rem 0.8571428571em;
 			border: 0;
 			display: inline-block;
@@ -63,12 +62,11 @@ const SearchInputWrapper = styled.div`
 	}
 
 	.search-button-icon {
-		background: ${colors.PINK};
+		background: ${colors.PURPS};
 		padding: 1.2rem;
 		border-radius: 0.8rem;
 		width: 4.4rem;
 		height: 4.4rem;
-		margin-top: -0.2rem;
 	}
 
 	input {

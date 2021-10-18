@@ -77,8 +77,8 @@ const Button = styled.div`
 	padding: 1.2rem 8rem;
 	align-self: center;
 	text-align: center;
-	background-color: ${colors.PINK};
-	border-radius: 2px;
+	background-color: ${colors.PURPS};
+	border-radius: 0.8rem;
 	height: fit-content;
 	cursor: pointer;
 

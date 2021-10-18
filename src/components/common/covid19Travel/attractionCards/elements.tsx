@@ -140,8 +140,8 @@ export const ViewMoreButton = styled.button`
 	font-weight: 500;
 	font-size: 16px;
 	line-height: 24px;
-	color: #ec1943;
-	border: solid 1px #ec1943;
+	color: #8000ff;
+	border: solid 1px #8000ff;
 	padding: 10px 20px;
 	border-radius: 25px;
 	background: transparent;
@@ -150,7 +150,7 @@ export const ViewMoreButton = styled.button`
 		margin-left: 10px;
 		display: inline;
 		path {
-			stroke: #ec1943;
+			stroke: #8000ff;
 		}
 	}
 	@max-width (max-width: 768px) {

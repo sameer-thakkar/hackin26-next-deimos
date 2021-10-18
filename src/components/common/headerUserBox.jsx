@@ -47,7 +47,9 @@ const HeaderUserBoxWrapper = styled.div`
 		transform-origin: top;
 		top: 6em;
 		right: 0;
-		box-shadow: 0 -1px 12px rgba(0, 0, 0, 0.1);
+		box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1),
+			0px 2px 8px rgba(0, 0, 0, 0.1);
+		border-radius: 0.8rem;
 		transition: all 0.2s ease-in-out 0s;
 		max-height: 0;
 		overflow: hidden;
@@ -129,7 +131,7 @@ const HeaderUserBoxWrapper = styled.div`
 
 				&:hover {
 					.label {
-						color: ${colors.PINK};
+						color: ${colors.PURPS};
 					}
 				}
 
@@ -153,7 +155,7 @@ const HeaderUserBoxWrapper = styled.div`
 					}
 
 					.wallet-amount {
-						color: ${colors.PINK};
+						color: ${colors.PURPS};
 
 						span {
 							font-size: 1.4em;
@@ -174,7 +176,7 @@ const HeaderUserBoxWrapper = styled.div`
 
 					&:hover {
 						.label {
-							color: ${colors.PINK};
+							color: ${colors.PURPS};
 						}
 					}
 				}

@@ -55,12 +55,12 @@ const PriceWrapper = styled.div`
 const Button = styled.button`
 	padding: 1rem 1rem;
 	border: 0.1rem solid
-		${props => (props.selected ? colors.PALE_PINK : colors.PINK)};
+		${props => (props.selected ? colors.PURPS_LEVEL_10 : colors.PURPS)};
 	border-radius: 4px;
 	cursor: pointer;
 	background-color: ${props =>
-		props.selected ? colors.PALE_PINK : colors.WHITE};
-	color: ${colors.PINK};
+		props.selected ? colors.PURPS_LEVEL_10 : colors.WHITE};
+	color: ${colors.PURPS};
 	text-align: center;
 	display: grid;
 	grid-column-gap: 0.4rem;
@@ -69,8 +69,8 @@ const Button = styled.button`
 	align-items: center;
 
 	&:hover {
-		background-color: ${colors.PALE_PINK};
-		color: ${colors.PINK};
+		background-color: ${colors.PURPS_LEVEL_10};
+		color: ${colors.PURPS};
 	}
 
 	&:disabled {
@@ -90,7 +90,7 @@ const Button = styled.button`
 		height: 1.6rem;
 		display: ${props => (props.selected ? 'initial' : 'none')};
 		path {
-			stroke: ${colors.PINK};
+			stroke: ${colors.PURPS};
 		}
 	}
 

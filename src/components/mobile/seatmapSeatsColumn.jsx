@@ -1,10 +1,167 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import SeatmapSeatDetails from './seatmapSeatDetails';
 import Conditional from '../common/conditional';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
 import { getOrderedSeatSelection } from 'Utils/seatmapUtils';
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+import { CrossSvg } from 'Assets/svg/product';
+
+const SeatsOverlayWrapper = styled.div`
+	.bottom-bar {
+		height: 7.2rem;
+
+		.seats-view-toggle {
+			padding: 1.6rem 2.4rem;
+		}
+
+		.num-seats-wrapper {
+			.num-seats {
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+			}
+		}
+
+		.details-toggle {
+			margin-top: 0.4rem;
+
+			.details {
+				color: ${colors.CANDY_1};
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+			}
+		}
+
+		.next-button {
+			margin: 1.4rem 2.4rem 1.4rem 0;
+			border-radius: 0.8rem;
+			padding: 1.1rem 6.1rem 1.3rem;
+			max-width: 16rem;
+			display: flex;
+			justify-content: center;
+			box-shadow: 0px 8px 15px rgba(128, 0, 255, 0.3);
+
+			span {
+				color: ${colors.WHITE};
+				text-transform: capitalize;
+				${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+			}
+		}
+	}
+
+	.seats-view {
+		.no-seats-wrapper {
+			height: unset !important;
+			align-items: flex-start;
+			width: 100%;
+			padding: 2rem 2.4rem 0 !important;
+
+			span {
+				color: ${colors.GREY_DS.G2};
+				${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+			}
+		}
+	}
+
+	.seats-wrapper {
+		margin-top: 2.4rem !important;
+	}
+
+	.seat-details-wrapper {
+		padding: 0;
+		border-radius: 0.6rem;
+		margin: 0 2.4rem 1.6rem;
+	}
+
+	.seat-details-info {
+		padding: 1.2rem 1rem;
+	}
+
+	.seat-details-section {
+		.seat {
+			color: ${colors.GREY_DS.G3};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
+		}
+
+		.seat-heading-details {
+			display: flex;
+			align-items: center;
+
+			.seat-color-dot {
+				margin-left: 0.8rem;
+				width: 1.2rem;
+				height: 1.2rem;
+				border-radius: 50%;
+			}
+		}
+
+		.seat-heading {
+			color: ${colors.GREY_DS.G3};
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+		}
+
+		.seat-details-close-undo span {
+			color: ${colors.PURPS};
+		}
+
+		.original-price {
+			color: ${colors.GREY_DS.G4a};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		}
+	}
+
+	.seat-description .seat {
+		margin: 0.4rem 0 0;
+		color: ${colors.GREY_DS.G3};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
+	}
+
+	.seat-details-wrapper-close {
+		width: 2rem;
+		height: 2rem;
+		top: 2.2rem;
+		right: 2.4rem;
+
+		svg {
+			width: 1.33rem;
+			height: 1.33rem;
+		}
+	}
+
+	.seat-details-section-undo {
+		.undoInfo {
+			color: ${colors.GREY_DS.G3};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
+		}
+	}
+
+	.seat-details-close {
+		border-left: 1px solid ${colors.GREY_DS.G6};
+		display: flex;
+		flex-direction: column;
+		padding: 1rem;
+
+		span {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
+		}
+
+		svg {
+			width: 1.4rem;
+			height: 1.4rem;
+			margin-bottom: 0.4rem;
+			fill: ${colors.WHITE};
+		}
+	}
+
+	.seat-details-close-undo {
+		span {
+			color: ${colors.PURPS};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+		}
+	}
+`;
 
 class SeatmapSeatsColumn extends React.Component {
 	static propTypes = {
@@ -227,7 +384,7 @@ class SeatmapSeatsColumn extends React.Component {
 		}
 
 		return (
-			<div
+			<SeatsOverlayWrapper
 				className={`seats-overlay-wrapper ${
 					collapsed ? 'collapsed' : 'expanded'
 				}  overlay `}
@@ -256,7 +413,7 @@ class SeatmapSeatsColumn extends React.Component {
 								className='seat-details-wrapper-close'
 								onClick={this.closeSeatDetails}
 							>
-								<LSpan>{strings.CMN_CLOSE}</LSpan>
+								<CrossSvg />
 							</div>
 							<div
 								className={`seats-wrapper ${
@@ -305,12 +462,12 @@ class SeatmapSeatsColumn extends React.Component {
 							{nextButtonClicked ? (
 								<div className='spinning-loader' />
 							) : (
-								<LSpan>{strings.CMN_NEXT}</LSpan>
+								<LSpan>{strings.CMN_NEXT.toLowerCase()}</LSpan>
 							)}
 						</div>
 					</div>
 				</div>
-			</div>
+			</SeatsOverlayWrapper>
 		);
 	}
 }

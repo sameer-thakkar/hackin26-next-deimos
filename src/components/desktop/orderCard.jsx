@@ -68,7 +68,7 @@ const TourReservation = styled.div`
 		cursor: pointer;
 
 		span {
-			color: ${colors.PINK};
+			color: ${colors.PURPS};
 		}
 
 		svg {
@@ -208,7 +208,7 @@ const OrderCardSection = ({
 						<LSpan>{strings.BPOC_VIEW_RESERVATION}</LSpan>
 						<Chevron
 							orientation='right'
-							strokeColor={colors.PINK}
+							strokeColor={colors.PURPS}
 						/>
 					</div>
 				</TourReservation>

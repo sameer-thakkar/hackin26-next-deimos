@@ -1,63 +1,91 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import { strings } from 'Constants/strings';
 import { getDomainConfig } from 'Utils/stateUtils';
-import {
-	AppleLogoSvg,
-	MedalSvg,
-	TrustpilotLogoSvg,
-	TrustpilotStarsSvg,
-} from 'Assets/svg/trust';
+import TrustSvg from 'Static/svg/trust.svg';
+import EmbedSvg from '../common/embedSVG';
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
 
-const WhyHeadoutSvg = ({ svgSymbol, className }) => {
-	if (svgSymbol === 'medal') {
-		return <MedalSvg className={className} />;
-	} else if (svgSymbol === 'trustpilot-logo') {
-		return <TrustpilotLogoSvg className={className} />;
-	} else {
-		return <AppleLogoSvg className={className} />;
+const WhyHeadoutContainer = styled.div`
+	margin: 0 2.4rem 4.8rem;
+
+	.title {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		color: ${colors.GREY_DS.G2};
 	}
-};
+
+	.content {
+		display: flex;
+		flex-wrap: wrap;
+		margin-top: 2.4rem;
+		justify-content: space-between;
+	}
+
+	.why-headout-block {
+		width: calc(50vw - 3.2rem);
+		margin-bottom: 2.8rem;
+
+		.block-title {
+			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+			margin: 1.2rem 0 0.4rem;
+			display: block;
+			color: ${colors.GREY_DS.G2};
+		}
+
+		.block-description {
+			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
+			color: ${colors.GREY_DS.G3};
+		}
+
+		.block-svg {
+			margin-bottom: 1.2rem;
+			height: 6rem;
+		}
+	}
+`;
 
 const WhyHeadoutStrip = ({ showWhyHeadoutBlock }) => {
 	if (!showWhyHeadoutBlock) {
 		return null;
 	}
 	const getWhyBlock = (svg, title, description) => (
-		<div className='why-block'>
-			<WhyHeadoutSvg svgSymbol={svg} className='block-svg' />
+		<div className='why-headout-block'>
+			<EmbedSvg className='block-svg' path={TrustSvg} symbolID={svg} />
 			<span className='block-title'>{title}</span>
 			<span className='block-description'>{description}</span>
 		</div>
 	);
-	const trustpilotStarsSvg = (
-		<div className='trustpilot-stars'>
-			<span className='trustpilot-stars-text'>{'4.4/5'}</span>
-			<TrustpilotStarsSvg className='block-svg' />
-		</div>
-	);
+
 	return (
-		<div className='why-headout-strip-container'>
-			<span className='title'>{strings.GWHS_TITLE_MOBILE}</span>
+		<WhyHeadoutContainer>
+			<span className='title'>{strings.GWHS_TITLE_DESKTOP}</span>
 			<div className='content'>
 				{getWhyBlock(
-					'medal',
+					'happy-customers-mobile',
 					strings.GWHS_ITEMS_MOBILE[0].title,
 					strings.GWHS_ITEMS_MOBILE[0].description,
 				)}
 				{getWhyBlock(
-					'trustpilot-logo',
-					trustpilotStarsSvg,
+					'trustpilot-logo-mobile',
+					'4.4/5',
 					strings.GWHS_ITEMS_MOBILE[1].description,
 				)}
 				{getWhyBlock(
-					'apple-logo',
+					'feature-media-mobile',
 					strings.GWHS_ITEMS_MOBILE[2].title,
 					strings.GWHS_ITEMS_MOBILE[2].description,
 				)}
+				{getWhyBlock(
+					'customer-support-mobile',
+					strings.GWHS_ITEMS_DESKTOP[3].title,
+					strings.GWHS_ITEMS_DESKTOP[3].description,
+				)}
 			</div>
-		</div>
+		</WhyHeadoutContainer>
 	);
 };
 

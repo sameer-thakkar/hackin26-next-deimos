@@ -18,7 +18,10 @@ import {
 } from 'Utils/cityUtils';
 /* Constants */
 import { strings } from 'Constants/strings';
-import { NEAR_BY_CITIES_COUNT, TOP_DESTINATIONS_COUNT } from 'Constants/constants';
+import {
+	NEAR_BY_CITIES_COUNT,
+	TOP_DESTINATIONS_COUNT,
+} from 'Constants/constants';
 /* Assets */
 import { ChevronRight } from 'Assets/svg/productCard';
 

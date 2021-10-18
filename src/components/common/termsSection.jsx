@@ -17,7 +17,10 @@ const StyledTermsSection = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 		color: ${colors.TEXT_BEACH};
 	}
+
 	@media (max-width: 768px) {
+		margin-bottom: 2.8rem;
+
 		&& a {
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
 			color: ${colors.TEXT_BEACH};

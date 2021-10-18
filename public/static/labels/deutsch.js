@@ -201,6 +201,8 @@ export const DE = {
 		MINUTE: ' Min',
 		MINUTES: ' Min',
 	},
+	SOLD_OUT: 'Ausverkauft',
+	REMOVE: 'Entfernen',
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
 		normal: 'Tickets nicht verfügbar ',
@@ -946,6 +948,8 @@ export const DE = {
 
 	LANGUAGE: 'Sprache',
 	CURRENCY: 'Währung',
+	SELECT_LANGUAGE: 'Sprache auswählen',
+	SELECT_CURRENCY: 'Währung auswählen',
 
 	// Search Bar
 	SEARCH_BAR: {
@@ -965,6 +969,10 @@ export const DE = {
 		PREV: 'Vergangen',
 		MANAGE: 'Verwalten Sie Ihre vergangenen und bevorstehenden Buchungen',
 		WISHLISTS: 'Wunschliste',
+		SETTINGS: 'Einstellungen',
+		LEGAL: 'Rechtliches',
+		FAQ_SHORT: 'Häufig gestellte Fragen',
+		MY_ACCOUNT: 'Mein Konto',
 	},
 	//CVR Boosters
 	CVRB: {
@@ -1193,7 +1201,7 @@ export const DE = {
 			'Kostenlose Stornierung bis um {0} Uhr am {1}. {2} {3}',
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Willkommen 👋',
+		TITLE: 'Willkommen',
 		SUBTITLE:
 			'Melden Sie sich an, um Cashback als Guthaben, Insider-Angebote und exklusive Deals zu erhalten.',
 		CONTINUE_BROWSING: 'Weitersuchen',
@@ -1865,6 +1873,9 @@ export const DE = {
 	SHOW_ALL: 'Show all',
 	SELECTED: 'Ausgewählt',
 	NEXT_AVAILABLE: 'Verfügbar am',
+
+	// Long Form Content
+	LFC_FALLBACK_SUFFIX: '{0} Guide',
 
 	// Help Page
 	HELP_PAGE: {

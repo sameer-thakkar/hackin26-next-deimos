@@ -36,16 +36,69 @@ import { FILTER_AND_SORT_KEYS } from 'Constants/constants';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
-
 /* Styled Components */
 const FilterWrapper = styled.div`
 	height: calc(100vh - 12.1em);
+
 	h3.section-name {
 		color: ${colors.GREY['44']};
+		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
+	}
+
+	.cta-text {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	}
-	.cta-text{
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+`;
+
+const FilterApplyWrapper = styled.div`
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 65px;
+	border-top: 1px solid ${colors.GREY_DS.G6};
+	display: flex;
+	padding: 1.4rem 2.4rem;
+	background: ${colors.WHITE};
+	z-index: 9999999999999;
+
+	.filter-apply {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		background-color: ${colors.PURPS};
+		border-radius: 0.8rem;
+		height: 4.4rem;
+		width: calc(50vw - 2.4em);
+
+		&.with-filters {
+			width: calc(50vw - 2.4em);
+		}
+
+		.text {
+			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+			margin-top: -0.2rem;
+			color: ${colors.WHITE};
+		}
+	}
+
+	.filter-reset {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		background: ${({ filters }) =>
+			filters.size ? colors.GREY_DS.G7 : colors.GREY_DS.G5};
+		border-radius: 0.8rem;
+		text-align: center;
+		height: 4.4rem;
+		width: calc(50vw - 2.4em);
+		margin-right: 16px;
+
+		.text {
+			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+			margin-top: -0.2rem;
+			color: ${({ filters }) =>
+				filters.size ? colors.GREY_DS.G2 : colors.WHITE};
+		}
 	}
 `;
 
@@ -59,11 +112,11 @@ const FiltersSection = props => {
 		setPageSortingParams,
 		pageSortingParams,
 		onApply,
-		lang
+		lang,
 	} = props;
 	if (!metaData) return null;
 	const query = getQueryObject({
-		search: pageSortingParams
+		search: pageSortingParams,
 	});
 	const [filters, setFilters] = React.useState(
 		getFilters(location) || new Map(),
@@ -171,7 +224,7 @@ const FiltersSection = props => {
 	const sendAnalyticsEvent = filters => {
 		const structuredFilters = getStructuredFilters(filters);
 		// Analytics Mobile Events # Category Filtered/Sorted
-		const {isSortedFilter} = structuredFilters;
+		const { isSortedFilter } = structuredFilters;
 		trackEvent({
 			eventName: isSortedFilter ? 'Category Sorted' : 'Category Filtered',
 			...structuredFilters.toJS(),
@@ -228,17 +281,24 @@ const FiltersSection = props => {
 					</div>
 				</Conditional>
 			</div>
-			<div className='filter-apply-wrapper'>
+			<FilterApplyWrapper
+				filters={filters}
+				className='filter-apply-wrapper'
+			>
 				<div className='filter-reset' onClick={onFiltersResetClick}>
-					<LSpan className={'cta-text text'}>{capitalizeFirstLetter(strings.CATEGORY_PAGE.RESET)}</LSpan>
+					<LSpan className={'cta-text text'}>
+						{capitalizeFirstLetter(strings.CATEGORY_PAGE.RESET)}
+					</LSpan>
 				</div>
 				<div className='filter-apply' onClick={applyFilter}>
-					<LSpan className={'cta-text text'}>{strings.CATEGORY_PAGE.APPLY}</LSpan>
+					<LSpan className={'cta-text text'}>
+						{strings.CATEGORY_PAGE.APPLY}
+					</LSpan>
 				</div>
-			</div>
+			</FilterApplyWrapper>
 		</FilterWrapper>
 	);
-}
+};
 
 FiltersSection.propTypes = {
 	location: PropTypes.object,
@@ -250,7 +310,7 @@ FiltersSection.propTypes = {
 const mapStateToProps = (state, ownProps) => {
 	const { location, cityCode, pageSortingParams } = ownProps;
 	const { query } = location;
-	const {lang} = query;
+	const { lang } = query;
 	const params = query;
 	const metaData = state.getIn([
 		'productList',
@@ -262,7 +322,7 @@ const mapStateToProps = (state, ownProps) => {
 		metaData,
 		location,
 		params,
-		lang
+		lang,
 	};
 };
 

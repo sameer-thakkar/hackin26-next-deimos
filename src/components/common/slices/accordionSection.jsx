@@ -1,0 +1,29 @@
+import PropTypes from 'prop-types';
+import RichContent from './richContent';
+import Accordion from './accordion';
+import styled from 'styled-components';
+import RichTextBox from './richTextBox';
+
+const Wrapper = styled.div`
+	width: 100%;
+	display: grid;
+	grid-row-gap: 3.2rem;
+`;
+
+const AccordionSection = ({ heading, body }) => {
+	return (
+		<Wrapper>
+			<Accordion
+				content={<RichTextBox items={body} />}
+				heading={<RichContent render={heading} />}
+			/>
+		</Wrapper>
+	);
+};
+
+AccordionSection.propTypes = {
+	body: PropTypes.array,
+	heading: PropTypes.string,
+};
+
+export default AccordionSection;

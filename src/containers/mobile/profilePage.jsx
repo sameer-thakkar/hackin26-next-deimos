@@ -1,6 +1,8 @@
-import React, { Fragment } from 'react';
+import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import Link from 'next/link';
 import withCookies from 'HOC/withCookies';
 import { getDefaultCurrencyCode } from 'Utils/cityUtils';
@@ -39,10 +41,265 @@ import Conditional from 'Components/common/conditional';
 import LoadingDots from 'Components/common/loadingDots';
 import HelmetUtilities from 'Utils/helmetUtils';
 import SocialMedia from 'Components/common/socialMedia';
+import PopUpSlide from 'Components/mobile/popUpSlide';
 import { formatPrice } from 'Utils/gen';
 import { CrossIconSvg } from 'Assets/svg/mobile/bookingPage';
-import { DefaultUserImageSvg, FlyerSvg } from 'Assets/svg/profilePage';
-import { RightNoTailArrowSvg } from 'Assets/svg/tourListPage';
+import { DefaultUserImageSvg, GiftSvg } from 'Assets/svg/profilePage';
+import { RightNoTailArrow } from 'Assets/svg/profilePage';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const ProfilePageWrapper = styled.div`
+	margin-bottom: 5em;
+	background: ${colors.WHITE};
+	overflow: hidden;
+
+	.core-modal-container {
+		.popup-content {
+			display: block;
+
+			.modal-content {
+				overflow-y: auto;
+				height: 100%;
+			}
+		}
+	}
+`;
+
+const ProfileHeader = styled.div`
+	position: relative;
+`;
+
+const ProfileHeaderContent = styled.div`
+	.logged-in-content {
+		margin: 0 2.4rem;
+		padding: 3.2rem 0;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		border-bottom: 1px solid ${colors.GREY_DS.G6};
+
+		.profile-picture {
+			width: 6.4rem;
+			height: 6.4rem;
+			border-radius: 6.4rem;
+			overflow: hidden;
+
+			.user-image {
+				width: 100%;
+				height: 100%;
+				position: relative;
+
+				img {
+					height: 100%;
+					transform: translateX(-50%);
+					left: 50%;
+					position: absolute;
+				}
+			}
+		}
+
+		.user-info {
+			.user-name {
+				span {
+					${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+				}
+			}
+
+			.user-email {
+				margin-top: 0.4rem;
+
+				span {
+					color: ${colors.GREY_DS.G3};
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+				}
+			}
+		}
+	}
+
+	.logged-out-content {
+		padding: 3.2rem 2.4rem;
+		background: ${colors.GREY.FLOATING};
+
+		.banner {
+			display: flex;
+			justify-content: flex-start;
+			align-items: center;
+			margin-bottom: 3.2rem;
+
+			.gift-svg {
+				margin-left: 2.8rem;
+
+				svg {
+					width: 8.6rem;
+					height: 7.4rem;
+				}
+			}
+
+			.gift-text {
+				color: ${colors.GREY['22']};
+				${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+			}
+		}
+
+		.login-banner {
+		}
+	}
+
+	.core-loading-dots {
+		margin: 3.2rem auto 0 !important;
+		justify-content: center;
+	}
+`;
+
+const ProfilePageBody = styled.div`
+	padding: 3.2rem 2.4rem 6rem;
+
+	.section-header {
+		margin-bottom: 1.2rem;
+		display: inline-block;
+		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
+	}
+
+	> a {
+		font-size: 1em;
+		text-decoration: none;
+		color: ${colors.CHARCOAL};
+	}
+
+	.profile-page-item {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+
+		a.left-side {
+			text-decoration: none;
+			color: ${colors.GREY_DS.G2};
+		}
+
+		.left-side {
+			span {
+				margin: 1.2rem 0;
+				display: inline-block;
+				color: ${colors.GREY_DS.G2};
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+			}
+		}
+
+		.right-side {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+
+			span {
+				margin: 1.2rem 0;
+				display: inline-block;
+				color: ${colors.GREY_DS.G2};
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+			}
+
+			.down-arrow {
+				width: 1.2rem;
+				height: 1.2rem;
+				flex-shrink: 0;
+				margin-left: 0.4rem;
+			}
+		}
+
+		&:first-child {
+			padding-top: 0;
+		}
+
+		&.city {
+			.right-side {
+				a {
+					color: ${colors.CHARCOAL};
+					font-size: 1em;
+					cursor: pointer;
+					text-decoration: none;
+				}
+			}
+		}
+
+		&.sign-out {
+			.left-side {
+				color: ${colors.GREY.BA};
+				cursor: pointer;
+				text-decoration: underline;
+			}
+		}
+
+		&.bottom-item {
+			justify-content: flex-start;
+
+			span {
+				color: ${colors.GREY_DS.G4};
+				${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
+			}
+
+			svg {
+				width: 1.25em;
+				height: 1.25em;
+				fill: ${colors.PURPS};
+				margin: 0 0.75em;
+			}
+		}
+	}
+
+	.help-section {
+		padding: 3.2rem 0 2rem;
+		margin: 2rem 0 3.2rem;
+		border: 1px ${colors.GREY_DS.G6};
+		border-style: solid none;
+
+		.help-link {
+			display: flex;
+
+			a {
+				color: ${colors.CHARCOAL};
+				text-decoration: none;
+				cursor: pointer;
+
+				span {
+					font-size: 1.15em;
+				}
+			}
+
+			svg {
+				margin-left: 1em;
+				width: 1.25em;
+				height: 2.25em;
+				fill: ${colors.GREY_DS.G3};
+			}
+		}
+	}
+
+	.profile-page-item {
+		a {
+			display: flex;
+			justify-content: space-between;
+			width: 100%;
+		}
+	}
+
+	.legal-section {
+		padding-bottom: 2rem;
+		margin-bottom: 3.2rem;
+		border-bottom: 1px solid ${colors.GREY_DS.G6};
+	}
+
+	.bottom-section {
+		margin-top: 1.6rem;
+	}
+
+	.sign-out {
+		.left-side {
+			span {
+				margin: 0;
+			}
+		}
+	}
+`;
 
 class ProfilePageElements extends React.Component {
 	static propTypes = {
@@ -92,6 +349,8 @@ class ProfilePageElements extends React.Component {
 
 	getCrossIconSvg = () => <CrossIconSvg />;
 
+	getUserFirstName = name => name.split(' ')[0];
+
 	getLoginSection(user, cookies) {
 		const isSignedInCookie = cookies.get(COOKIE.IS_SIGNED_IN);
 		if (user) {
@@ -124,7 +383,7 @@ class ProfilePageElements extends React.Component {
 		return (
 			<div className='user-info'>
 				<div className='user-name'>
-					<span>{name}</span>
+					<span>{this.getUserFirstName(name)}</span>
 				</div>
 				<div className='user-email'>
 					<span>{email}</span>
@@ -136,22 +395,22 @@ class ProfilePageElements extends React.Component {
 	getLoggedInContent() {
 		return (
 			<div className='logged-in-content'>
-				<div className='profile-picture'>{this.getUserImage()}</div>
 				{this.getUserInfo()}
+				<div className='profile-picture'>{this.getUserImage()}</div>
 			</div>
 		);
 	}
-
-	getFlyerSvg = () => <FlyerSvg />;
 
 	getLoggedOutContent() {
 		const { user } = this.props;
 		return (
 			<div className='logged-out-content'>
-				<div className='flyer-banner'>
-					<div className='flyer-svg'>{this.getFlyerSvg()}</div>
-					<div className='flyer-text'>
+				<div className='banner'>
+					<div className='gift-text'>
 						{strings.LOGIN_MODAL.SUBTITLE}
+					</div>
+					<div className='gift-svg'>
+						<GiftSvg />
 					</div>
 				</div>
 				<div className='login-banner'>
@@ -211,18 +470,25 @@ class ProfilePageElements extends React.Component {
 							<span>{cityName}</span>
 						</a>
 					</Link>
-					<RightNoTailArrowSvg className='down-arrow' />
+					<RightNoTailArrow className='down-arrow' />
 				</div>
 			</div>
 		);
 	}
 
-	getSimpleLink(className, displayName, url, href) {
+	getSimpleLink(className, displayName, url, href, showRightArrow = false) {
 		return (
 			<div className={`profile-page-item ${className}`}>
 				<Link prefetch={false} href={href} as={url}>
-					<a className={'left-side'} key={displayName}>
-						<span>{displayName}</span>
+					<a className='simple-link' key={displayName}>
+						<div className={'left-side'}>
+							<span>{displayName}</span>
+						</div>
+						{showRightArrow && (
+							<div className='right-side'>
+								<RightNoTailArrow className='down-arrow' />
+							</div>
+						)}
 					</a>
 				</Link>
 			</div>
@@ -246,52 +512,90 @@ class ProfilePageElements extends React.Component {
 
 	getHelpSection = () => (
 		<div className='help-section'>
-			<div className='help-desc'>
-				<LSpan>{strings.PROFILE_PAGE.HELP_SECTION.DESC}</LSpan>
-			</div>
-			<div className='help-link'>
-				<a href='/help' className='left-side'>
-					<LSpan>{strings.PROFILE_PAGE.HELP_SECTION.LINK}</LSpan>
+			<LSpan className='section-header'>{strings.CMN_CONTACT.help}</LSpan>
+			<div className='profile-page-item'>
+				<a
+					href='https://secure.livechatinc.com/licence/8339531/v2/open_chat.cgi?groups=0'
+					target='_blank'
+					rel='noopener noreferrer'
+					className='left-side'
+				>
+					<div className='left-side'>
+						<LSpan>{strings.CMN_CONTACT.chatWithUs}</LSpan>
+					</div>
+					<div className='right-side'>
+						<RightNoTailArrow className='down-arrow' />
+					</div>
 				</a>
-				<RightNoTailArrowSvg className='help-arrow' />
+			</div>
+			<div className='profile-page-item'>
+				<a href='/help' className='left-side'>
+					<div className='left-side'>
+						<LSpan>{strings.UPP_TABS.FAQ_SHORT}</LSpan>
+					</div>
+					<div className='right-side'>
+						<RightNoTailArrow className='down-arrow' />
+					</div>
+				</a>
 			</div>
 		</div>
 	);
 
+	getLegalSection = lang => (
+		<div className='legal-section'>
+			<LSpan className='section-header'>{strings.UPP_TABS.LEGAL}</LSpan>
+			{this.getSimpleLink(
+				'',
+				strings.FT_PRIVACY_POLICY,
+				`${lang ? `/${lang}` : ''}/privacy-policy`,
+				`${lang ? '/[lang]' : ''}/profile/privacy-policy`,
+				true,
+			)}
+			{this.getSimpleLink(
+				'',
+				strings.FT_TERMS_USE,
+				`${lang ? `/${lang}` : ''}/terms-of-use`,
+				`${lang ? '/[lang]' : ''}/terms-of-use`,
+				true,
+			)}
+		</div>
+	);
+
 	getBottomSection = () => (
-		<Fragment>
+		<div className='bottom-section'>
 			<div className='profile-page-item bottom-item'>
-				<span>&copy; Headout Inc.</span>
+				<span>Headout Inc.</span>
 			</div>
 			<div className='profile-page-item bottom-item'>
 				<LSpan>{strings.FT_MADE_WITH_LOVE_IN_HEADOUT}</LSpan>
 			</div>
-		</Fragment>
+		</div>
 	);
 
 	getCurrencySelectorModal() {
 		return (
-			<Modal
-				open={this.state.activeModal === PROFILE_PAGE_MODAL.CURRENCY}
-				contentClassName='popup-content currency-popup-content'
+			<PopUpSlide
+				visible={this.state.activeModal === PROFILE_PAGE_MODAL.CURRENCY}
+				ContainerClassName='confirmation-popup-content currency-popup-content'
+				onClose={this.deactivateModal}
+				isSelectorModal
 			>
-				<div className='modal-content'>
-					<CurrencySelector deactivateModal={this.deactivateModal} />
-				</div>
-			</Modal>
+				<CurrencySelector deactivateModal={this.deactivateModal} />
+			</PopUpSlide>
 		);
 	}
 
 	getLanguageSelectorModal() {
 		return (
-			<Modal
-				open={this.state.activeModal === PROFILE_PAGE_MODAL.LANGUAGE}
-				contentClassName='popup-content language-popup-content'
+			<PopUpSlide
+				visible={this.state.activeModal === PROFILE_PAGE_MODAL.LANGUAGE}
+				ContainerClassName='confirmation-popup-content language-popup-content'
+				onClose={this.deactivateModal}
+				isSelectorModal
+				isLanguageSelector
 			>
-				<div className='modal-content'>
-					<LanguageSelector deactivateModal={this.deactivateModal} />
-				</div>
-			</Modal>
+				<LanguageSelector deactivateModal={this.deactivateModal} />
+			</PopUpSlide>
 		);
 	}
 
@@ -368,7 +672,7 @@ class ProfilePageElements extends React.Component {
 				{currentCurrencyCode ? (
 					<div className='right-side'>
 						<span>{currentCurrencyCode}</span>
-						<RightNoTailArrowSvg className='down-arrow' />
+						<RightNoTailArrow className='down-arrow' />
 					</div>
 				) : null}
 			</div>
@@ -392,7 +696,7 @@ class ProfilePageElements extends React.Component {
 								.find(({ code }) => code === languageCode)
 								?.get('displayName')}
 						</span>
-						<RightNoTailArrowSvg className='down-arrow' />
+						<RightNoTailArrow className='down-arrow' />
 					</div>
 				</Conditional>
 			</div>
@@ -408,6 +712,7 @@ class ProfilePageElements extends React.Component {
 			false,
 		);
 		this.setState({ activeModal: PROFILE_PAGE_MODAL.CURRENCY });
+		window.document.body.style.overflow = 'hidden';
 	};
 
 	changeLanguageOnClick = () => {
@@ -419,11 +724,13 @@ class ProfilePageElements extends React.Component {
 			false,
 		);
 		this.setState({ activeModal: PROFILE_PAGE_MODAL.LANGUAGE });
+		window.document.body.style.overflow = 'hidden';
 	};
 
 	deactivateModal = () => {
 		removePageQuery(QUERY_PARAM.SELECTOR);
 		this.setState({ activeModal: PROFILE_PAGE_MODAL.NONE });
+		window.document.body.style.overflow = 'auto';
 	};
 
 	priceMarkupOnClick = () => {
@@ -445,17 +752,19 @@ class ProfilePageElements extends React.Component {
 		const { user, cookies, helmetFunctions, params } = this.props;
 		const { lang } = params;
 		return (
-			<div className='profile-page-wrapper'>
+			<ProfilePageWrapper className='profile-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
-				<div className='profile-header'>
-					<div className='profile-header-content'>
+				<ProfileHeader className='profile-header'>
+					<ProfileHeaderContent className='profile-header-content'>
 						{this.getLoginSection(user, cookies)}
-					</div>
-				</div>
-				<div className='profile-page-body'>
-					{this.getCityInfo()}
-					{this.getChangeCurrency()}
-					{this.getChangeLanguage()}
+					</ProfileHeaderContent>
+				</ProfileHeader>
+				<ProfilePageBody className='profile-page-body'>
+					<LSpan className='section-header'>
+						{user
+							? strings.UPP_TABS.MY_ACCOUNT
+							: strings.UPP_TABS.SETTINGS}
+					</LSpan>
 					{user
 						? this.getSimpleLink(
 								'bookings-link',
@@ -466,31 +775,29 @@ class ProfilePageElements extends React.Component {
 								`${
 									lang ? '/[lang]' : ''
 								}/profile/[profileTypePage]`,
+								true,
 						  )
 						: null}
+					{this.getCityInfo()}
+					{this.getChangeLanguage()}
+					{this.getChangeCurrency()}
 					{this.getPriceMarkupLink()}
 					{this.getWalletInfo()}
-					{this.getLogoutLink()}
 					{this.getHelpSection()}
-					<SocialMedia />
-					{this.getSimpleLink(
-						'bottom-item',
-						strings.FT_PRIVACY_POLICY,
-						`${lang ? `/${lang}` : ''}/privacy-policy`,
-						`${lang ? '/[lang]' : ''}/profile/privacy-policy`,
+					{this.getLegalSection(lang)}
+					{user ? (
+						this.getLogoutLink()
+					) : (
+						<>
+							<SocialMedia />
+							{this.getBottomSection()}
+						</>
 					)}
-					{this.getSimpleLink(
-						'bottom-item',
-						strings.FT_TERMS_USE,
-						`${lang ? `/${lang}` : ''}/terms-of-use`,
-						`${lang ? '/[lang]' : ''}/terms-of-use`,
-					)}
-					{this.getBottomSection()}
-				</div>
+				</ProfilePageBody>
 				{this.getPriceMarkupModal()}
 				{this.getCurrencySelectorModal()}
 				{this.getLanguageSelectorModal()}
-			</div>
+			</ProfilePageWrapper>
 		);
 	}
 }

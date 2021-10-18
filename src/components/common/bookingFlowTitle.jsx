@@ -1,7 +1,17 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import LSpan from './localizedTags/localizedSpan';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const BookingFlowTitleStyled = styled.div`
+	.booking-title {
+		color: ${colors.GREY_DS.G2};
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
+	}
+`;
 
 const Span = styled.span`
 	margin-left: 1.5rem;
@@ -17,10 +27,10 @@ const Span = styled.span`
 `;
 
 const BookingFlowTitle = ({ title, children }) => (
-	<div className='booking-flow-title'>
-		<LSpan>{title}</LSpan>
+	<BookingFlowTitleStyled className='booking-flow-title'>
+		<LSpan className='booking-title'>{title}</LSpan>
 		<Span>{children}</Span>
-	</div>
+	</BookingFlowTitleStyled>
 );
 
 BookingFlowTitle.propTypes = {

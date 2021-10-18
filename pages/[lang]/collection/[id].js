@@ -247,7 +247,12 @@ CollectionsPage.getInitialProps = async ({
 	const queryParamsString = getStringifiedQueryFromObject(
 		removeCategoryDefaultParamsKeys(query),
 	);
-	const { slices, categoryHeadingOverride, categorySubtextOverride } =
+	const {
+		slices,
+		categoryHeadingOverride,
+		categorySubtextOverride,
+		lfcSuffixOverride,
+	} =
 		(await PrismicClient(req)
 			.getByUID(PRISMIC_CUSTOM_TYPES.HO_CATEGORY_CONTENT, id, {
 				lang: PRISMIC_LANG_MAP[lang || 'en'] || PRISMIC_LANG_MAP.en,
@@ -261,6 +266,7 @@ CollectionsPage.getInitialProps = async ({
 						meta_title_override: metaTitleOverride,
 						category_heading_override: categoryHeadingOverride,
 						category_subtext_override: categorySubtextOverride,
+						lfc_suffix_override: lfcSuffixOverride,
 					} = categoryBody;
 					const contentFramework = await PrismicClient(req).getByID(
 						categoryBody.content_framework.id,
@@ -278,6 +284,7 @@ CollectionsPage.getInitialProps = async ({
 						metaTitleOverride,
 						categoryHeadingOverride,
 						categorySubtextOverride,
+						lfcSuffixOverride,
 					};
 				}
 			})) || {};
@@ -294,6 +301,7 @@ CollectionsPage.getInitialProps = async ({
 			slices,
 			categoryHeadingOverride,
 			categorySubtextOverride,
+			lfcSuffixOverride,
 		},
 		helmetFunctions: {
 			title,

@@ -38,40 +38,43 @@
 			transition: border-color 0.2s ease, color 0.2s ease;
 
 			&.selected {
-				color: @pink;
+				color: @purps;
 				font-weight: 500;
 			}
 		}
 
 		.scroll-padding {
-			min-width: 1.5em;
+			min-width: 2.4em;
 			line-height: 2.1em;
 		}
 
 		.time-radio {
-			width: 1.6em;
-			height: 1.6em;
-			border: solid 1px @charcoal;
+			width: 2rem;
+			height: 2rem;
+			border: solid 1px @gray-c4;
 			border-radius: 50%;
 			display: flex;
 			flex-shrink: 0;
 			justify-content: center;
 			align-items: center;
+
 			.time-radio-inside {
 				.core-transition(all 0.1s);
 				width: 0;
 				height: 0;
 				opacity: 0;
 				border-radius: 50%;
-				background-color: @pink;
+				background-color: @white;
 			}
+
 			&.selected {
-				color: @pink;
+				color: @purps;
 				font-weight: 500;
-				border-color: @pink;
+				border: 6px solid @purps;
+
 				.time-radio-inside {
-					width: 1rem;
-					height: 1rem;
+					width: 0.8rem;
+					height: 0.8rem;
 					opacity: 1;
 				}
 			}

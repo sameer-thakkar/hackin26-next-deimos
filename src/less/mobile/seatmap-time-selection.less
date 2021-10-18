@@ -9,7 +9,7 @@
 	.seatmap-time-selection-wrapper {
 		.seatmap-times-wrapper {
 			position: fixed;
-			top: 5em;
+			top: 5.6rem;
 			bottom: @footer-height;
 			width: 100%;
 
@@ -89,8 +89,8 @@
 					max-height: 70vh;
 
 					&.expanded {
-						border-top-left-radius: 1em;
-						border-top-right-radius: 1em;
+						border-top-left-radius: 2rem;
+						border-top-right-radius: 2rem;
 					}
 				}
 
@@ -100,17 +100,8 @@
 					display: inline-flex;
 					flex-direction: column;
 					justify-content: flex-start;
-					align-items: center;
 					padding: 1em;
 					.-transition();
-
-					span {
-						margin-top: 0.5em;
-						font-size: 2em;
-						color: @charcoal;
-						font-family: @font-family-bold;
-						font-weight: 500;
-					}
 				}
 
 				.seat-details-wrapper-close {
@@ -118,8 +109,6 @@
 					display: flex;
 					justify-content: center;
 					align-items: center;
-					top: 1.5em;
-					right: 2.7em;
 					cursor: pointer;
 
 					span {
@@ -151,34 +140,11 @@
 				}
 
 				.bottom-bar {
-					height: 6em;
-					border-top: solid @gray-eb 1px;
 					display: flex;
 					justify-content: space-between;
 
 					.seats-view-toggle {
-						padding: 1rem 2.5em;
-						flex: 1;
-						margin: 0 auto;
 						text-align: left;
-					}
-
-					.num-seats-wrapper {
-						color: @charcoal;
-
-						span {
-							font-size: 1.5em;
-							font-weight: 500;
-						}
-					}
-
-					.details-toggle {
-						color: @cyan;
-
-						span {
-							font-size: 1.5em;
-							font-weight: 500;
-						}
 					}
 
 					.svg-toggle {
@@ -215,7 +181,7 @@
 						height: 100%;
 						border-radius: 100%;
 						border: 2px solid transparent;
-						border-top-color: @pink;
+						border-top-color: @purps;
 					}
 
 					.spinning-loader:before {
@@ -238,27 +204,17 @@
 					);
 
 					.next-button {
-						flex: 1;
-						margin: 0.5em;
-						background-color: @gray_s;
-						.-border-radius(2px);
-						padding: 1em;
 						.-transition();
+						background-color: @purps;
+						opacity: 0.5;
 
 						&.selectable {
 							cursor: pointer;
-							background-color: @pink;
+							opacity: 1;
 
 							&:hover {
-								background-color: darken(@pink, 10%);
+								background-color: darken(@purps, 10%);
 							}
-						}
-
-						span {
-							font-size: 1.5em;
-							line-height: 2;
-							font-weight: 900;
-							color: white;
 						}
 					}
 				}

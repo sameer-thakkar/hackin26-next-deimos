@@ -5,6 +5,7 @@ import Link from 'next/link';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
+import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
 import withCookies from 'HOC/withCookies';
@@ -27,7 +28,7 @@ import { SEARCH_ENTITY_TYPE, SEARCH_LOCATION } from 'Constants/constants';
 import {
 	CloseSVGIcon,
 	CollectionsSvg,
-	LocationPinSVG,
+	LocationSvg,
 	SmallSearchIconSvg,
 } from 'Assets/svg/feedPage';
 
@@ -56,6 +57,7 @@ import { getWebPathString } from 'Utils/urlUtils';
 /* Typography */
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 /* Styled Components */
 const UniversalSearchWrapper = styled.div`
@@ -72,7 +74,7 @@ const UniversalSearchWrapper = styled.div`
 
 const SearchBoxWrapper = styled.div`
 	display: flex;
-	margin: 1.6em 1.6em 0 1.6em;
+	margin: 1.6em 2.4em 0 2.4em;
 	height: 4.8em;
 	justify-content: space-between;
 	align-items: center;
@@ -97,7 +99,7 @@ const SearchInputContainer = styled.div`
 	align-items: center;
 	padding: 0 1.6em;
 	border: 1px solid ${colors.GREY.E2};
-	border-radius: 0.4em;
+	border-radius: 0.8rem;
 	background: ${colors.WHITE};
 	width: calc(100vw - 3.2em);
 	transition: width 3s linear;
@@ -109,11 +111,8 @@ const SearchInputContainer = styled.div`
 	input {
 		width: calc(100vw - 8em);
 		height: 100%;
-		margin-left: 0.75em;
-		font-size: 1.6em;
-		line-height: 1em;
-		font-family: ${fonts.HALYARD.TEXT};
-		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
+		margin-left: 0.8rem;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 		color: ${colors.GREY['44']};
 
 		&::placeholder {
@@ -133,6 +132,10 @@ const ResultSection = styled.div`
 	&.top-collection-section {
 		margin-top: 1.4em;
 	}
+
+	.result-section-heading {
+		margin: 0.8rem 2.4rem;
+	}
 `;
 
 const SearchIcon = styled.div`
@@ -146,7 +149,7 @@ const SearchIcon = styled.div`
 `;
 
 const SearchResultsWrapper = styled.div`
-	margin-top: 3.2em;
+	margin-top: 2.4rem;
 `;
 
 const SearchResultLinks = styled.a`
@@ -159,7 +162,7 @@ const SearchResultLinks = styled.a`
 	}
 
 	&.city-link {
-		padding: 1em 1.6em;
+		padding: 1em 2.4em;
 		font-size: 10px;
 	}
 
@@ -187,20 +190,14 @@ const SearchResultLinks = styled.a`
 		font-size: 10px;
 
 		.city-name {
-			font-size: 1.6em;
-			font-family: ${fonts.HALYARD.DISPLAY};
-			font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 			color: ${colors.GREY['44']};
-			line-height: 1.2857142857em;
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 		}
 
 		.country-name {
-			margin-top: 0.4em;
-			font-size: 1.1em;
-			font-family: ${fonts.HALYARD.TEXT};
-			font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+			margin-top: 0.2rem;
 			color: ${colors.GREY['88']};
-			line-height: 1.0909090909em;
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 		}
 	}
 
@@ -494,7 +491,9 @@ class UniversalSearchElements extends Component {
 		return (
 			<ResultSection className={resultSectionClassName}>
 				<Conditional if={title}>
-					<ResultSectionHeading>{title}</ResultSectionHeading>
+					<ResultSectionHeading className='result-section-heading'>
+						{title}
+					</ResultSectionHeading>
 				</Conditional>
 				<ResultsItem>
 					{resultsData &&
@@ -552,7 +551,7 @@ class UniversalSearchElements extends Component {
 							let pageLinkAs;
 							switch (searchType) {
 								case 'city':
-									searchTypeIcon = <LocationPinSVG />;
+									searchTypeIcon = <LocationSvg />;
 									pageLinkHref = `/[lang]/cities/[city]?city=${getWebPathString(
 										displayName || recentSearchDisplayName,
 									)}&lang=${lang ? lang : 'en'}`;
@@ -593,7 +592,7 @@ class UniversalSearchElements extends Component {
 										: urlSlug;
 									break;
 								default:
-									searchTypeIcon = <LocationPinSVG />;
+									searchTypeIcon = <LocationSvg />;
 									break;
 							}
 							if (isNearBy) {
@@ -730,12 +729,14 @@ class UniversalSearchElements extends Component {
 								autoComplete='off'
 								value={universalInputValue}
 								onChange={this.handleUniversalSearchInput}
-								placeholder={strings.CITY_SEARCH_PAGE.HEADING}
+								placeholder={
+									strings.CITY_SEARCH_PAGE.HEADING_MOBILE
+								}
 								onFocus={this.handleCitySearchFocus}
 								onBlur={this.handleCitySearchBlur}
 							/>
 						</SearchInputContainer>
-						<Conditional if={isUniversalSearchInputFocused}>
+						<Conditional if={universalInputValue}>
 							<div
 								className={`cross-icon-container`}
 								onTouchStart={this.handleCrossButton}

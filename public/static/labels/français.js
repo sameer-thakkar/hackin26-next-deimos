@@ -208,6 +208,8 @@ export const FR = {
 		MINUTE: ' min',
 		MINUTES: ' min',
 	},
+	SOLD_OUT: 'Épuisé',
+	REMOVE: 'Supprimer',
 
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
@@ -709,7 +711,7 @@ export const FR = {
 	],
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: "+ d'5 millions",
+			title: "+ d'9 millions",
 			description:
 				'Des clients satisfaits grâce à plus de 10 000 expériences.',
 		},
@@ -909,7 +911,7 @@ export const FR = {
 	CMN_NOW: 'Maintenant',
 	CMN_NOTE: 'REMARQUE :',
 	CMN_PROCESSING: 'En cours',
-	CMN_NEXT: 'PROCHAINE ÉTAPE',
+	CMN_NEXT: 'PROCHAINE',
 	CMN_SELECT: 'SÉLECTIONNER',
 	CMN_SOLD_OUT: 'ÉPUISÉ',
 	CMN_BOOK: 'RÉSERVER',
@@ -959,6 +961,8 @@ export const FR = {
 
 	LANGUAGE: 'Langue',
 	CURRENCY: 'Devise',
+	SELECT_LANGUAGE: 'Sélectionnez la langue',
+	SELECT_CURRENCY: 'Sélectionnez la devise',
 
 	// Search Bar
 	SEARCH_BAR: {
@@ -979,6 +983,10 @@ export const FR = {
 		MANAGE: 'Gérer vos réservations passées et à venir',
 		SIGN_OUT: 'Se déconnecter',
 		WISHLISTS: 'Favoris',
+		SETTINGS: 'Paramètres',
+		LEGAL: 'Légal',
+		FAQ_SHORT: 'Foire aux questions',
+		MY_ACCOUNT: 'Mon compte',
 	},
 	//CVR Boosters
 	CVRB: {
@@ -1210,7 +1218,7 @@ export const FR = {
 			"Vous pouvez annuler gratuitement jusqu'à {0} le {1} {2} {3}",
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Bienvenue 👋',
+		TITLE: 'Bienvenue',
 		SUBTITLE:
 			'Connectez-vous pour obtenir du cashback sous forme de crédits, des offres exclusives et des réductions spéciales.',
 		CONTINUE_BROWSING: 'Continuer à parcourir',
@@ -1798,6 +1806,9 @@ export const FR = {
 	SHOW_ALL: 'Show all',
 	SELECTED: 'Sélectionné',
 	NEXT_AVAILABLE: 'Prochaine disponibilité : ',
+
+	// Long Form Content
+	LFC_FALLBACK_SUFFIX: 'Guide : {0}',
 
 	// Help Page
 	HELP_PAGE: {

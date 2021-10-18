@@ -8,29 +8,9 @@
 	.status-section {
 		svg {
 			display: inline-block;
-			width: 2.5em;
-			height: 2.5em;
+			width: 2.4rem;
+			height: 2.4rem;
 			vertical-align: middle;
-			margin-top: 0.2em;
-		}
-
-		.status-text {
-			vertical-align: top;
-			padding-left: 1em;
-			font-size: 1.44em;
-			font-weight: 600;
-			font-family: @font-family-bold;
-			color: @charcoal;
-		}
-
-		.sub-status-text {
-			font-family: @font-family-bold;
-			font-size: 1.12em;
-			line-height: 1.14;
-			color: @charcoal;
-			margin-left: 3.5em;
-			margin-top: 0.4em;
-			display: block;
 		}
 
 		&.green {
@@ -67,30 +47,10 @@
 		position: relative;
 
 		svg {
-			width: 2.5em;
-			height: 2.5em;
+			width: 2.4rem;
+			height: 2.4rem;
 			display: inline;
 			vertical-align: middle;
-			margin-top: 0.2em;
-		}
-
-		.status-text {
-			vertical-align: top;
-			padding-left: 1em;
-			font-size: 1.44em;
-			font-weight: 600;
-			font-family: @font-family-bold;
-			color: @charcoal;
-		}
-
-		.sub-status-text {
-			font-family: @font-family-bold;
-			font-size: 1.12em;
-			line-height: 1.14;
-			color: @charcoal;
-			margin-left: 3.5em;
-			margin-top: 0.4em;
-			display: block;
 		}
 
 		&.green {
@@ -112,7 +72,7 @@
 			border-radius: 2px;
 			text-align: center;
 			cursor: pointer;
-			background: linear-gradient(101deg, #fc7792, #ec1943);
+			background: @purps;
 
 			span {
 				font-weight: 900;
@@ -142,10 +102,5 @@
 		&.red {
 			border-color: @pink;
 		}
-	}
-
-	.bottom-line {
-		padding-bottom: 3.5em;
-		border-bottom: 2px dotted @gray-lighter;
 	}
 }

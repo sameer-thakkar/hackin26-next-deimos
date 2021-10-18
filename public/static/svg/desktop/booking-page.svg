@@ -41,8 +41,8 @@
 			<path fill="#EC9D05" fill-rule="nonzero" d="M17.732 0L6 15.95h7.083L10.648 29 23 13.05h-7.083z" />
 		</g>
 	</symbol>
-	<symbol id="chevron-red" viewBox="0 0 14 27">
-		<path fill="#EC1943" fill-rule="evenodd" stroke="#EC1943" d="M10.648 13.079L.501 24.927l1.425 1.572L13.5 13.08 1.937.499.51 2.072z"/>
+	<symbol id="chevron-purple" viewBox="0 0 14 27">
+		<path fill="#8000ff" fill-rule="evenodd" stroke="#8000ff" d="M10.648 13.079L.501 24.927l1.425 1.572L13.5 13.08 1.937.499.51 2.072z"/>
 	</symbol>
 	<symbol id="chevron-white" viewBox="0 0 14 27">
 		<path fill="#ffffff" fill-rule="evenodd" stroke="#ffffff" d="M10.648 13.079L.501 24.927l1.425 1.572L13.5 13.08 1.937.499.51 2.072z"/>

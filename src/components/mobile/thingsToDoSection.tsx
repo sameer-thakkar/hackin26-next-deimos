@@ -20,7 +20,7 @@ import colors from 'Static/typography/colors';
 
 /* Styled Components */
 const ThingsToDoSectionWrapper = styled.div`
-	margin: 4.8em 1.6em;
+	margin: 4.8em 2.4em;
 	display: flex;
 	flex-direction: column;
 
@@ -42,7 +42,7 @@ interface Props {
 const ThingsToDoSection = (props: Props) => {
 	const { cityDisplayName, categoriesAndSubCategoriesInfo } = props;
 	return (
-		<ThingsToDoSectionWrapper>
+		<ThingsToDoSectionWrapper className='things-to-do-section'>
 			<FeedSectionHeader
 				title={
 					cityDisplayName

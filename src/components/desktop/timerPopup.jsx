@@ -103,7 +103,7 @@ const PrimaryButton = styled.div`
 	cursor: pointer;
 	height: 4.8em;
 	border-radius: 0.4em;
-	background: ${colors.PINK};
+	background: ${colors.PURPS};
 `;
 
 const Title = styled.span`

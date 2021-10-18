@@ -37,9 +37,9 @@ const Tab = styled.div<{ active: boolean }>`
 	${({ active }) =>
 		active &&
 		css`
-			border-bottom: 3px solid #ec1943;
+			border-bottom: 3px solid #8000ff;
 			border-radius: 1px;
-			color: #ec1943;
+			color: #8000ff;
 			@media (max-width: 768px) {
 				border-bottom: none;
 			}

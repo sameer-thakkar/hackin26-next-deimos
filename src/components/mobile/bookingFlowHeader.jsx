@@ -17,7 +17,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
 const HeaderTitle = styled.div`
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 `;
 
 const HeaderWrapper = styled.div`
@@ -27,7 +27,7 @@ const HeaderWrapper = styled.div`
 
 	.header-chat-button {
 		position: absolute;
-		right: 2rem;
+		right: 2.4rem;
 		text-decoration: none;
 		line-height: 1em;
 		z-index: 999;

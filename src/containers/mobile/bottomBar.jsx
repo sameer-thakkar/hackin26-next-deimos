@@ -4,6 +4,7 @@ import Router from 'next/router';
 import { connect } from 'react-redux';
 import moment from 'moment';
 import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 
 import {
 	getBooking,
@@ -19,21 +20,21 @@ import { BOOKING_FLOW_STAGE, DAY_DATE_MONTH_FORMAT } from 'Constants/constants';
 import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
 import Conditional from 'Components/common/conditional';
 import { notify } from 'Components/common/notify';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const BottomBarWrapper = styled.div`
 	width: 100%;
-	height: 6em;
-	border-radius: 1px;
-	background-color: #ffffff;
+	height: 7.2rem;
+	background-color: ${colors.WHITE};
 	box-shadow: 0 -0.2em 0.4em 0 rgba(0, 0, 0, 0.1);
-	border: solid 0.5px #ebebeb;
 	z-index: 1000;
 	position: fixed;
 	flex-direction: row;
+	justify-content: space-between;
 	bottom: 0;
 	left: 0;
-	padding: 0.5rem;
-	align-items: center;
+	padding: 1.2rem 2.4rem;
 	display: none;
 
 	&.bottom-bar-show {
@@ -41,18 +42,14 @@ const BottomBarWrapper = styled.div`
 	}
 
 	.info {
-		padding: 0.5rem 1.5em;
 		display: flex;
 		flex-direction: column;
-		flex: 1;
 	}
 
 	.tour {
-		font-family: 'Avenir', 'proxima-nova', 'arial', sans-serif;
-		font-size: 1.4em;
-		font-weight: 900;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 		text-align: left;
-		color: #545454;
+		color: ${colors.GREY_DS.G2};
 		-webkit-box-orient: vertical;
 		display: inline;
 		-webkit-line-clamp: 1;
@@ -62,20 +59,24 @@ const BottomBarWrapper = styled.div`
 	}
 
 	.date-time {
-		font-family: 'Avenir', 'proxima-nova', 'arial', sans-serif;
-		font-size: 1.4em;
-		font-weight: 300;
-		color: #545454;
+		margin-top: 0.4rem;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+		color: ${colors.GREY_DS.G3};
 	}
 
 	.call-to-action {
-		flex: 1;
-		height: 100%;
-
 		&.call-to-action-button {
-			height: 100%;
-			width: 100%;
+			margin-left: 1.6rem;
+			border-radius: 0.8rem;
 			text-transform: capitalize;
+			padding: 1.1rem 6.1rem 1.3rem;
+			height: 4.4rem;
+			margin-top: 0.2rem;
+			box-shadow: 0px 8px 15px rgba(128, 0, 255, 0.3);
+
+			span {
+				${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+			}
 		}
 	}
 `;

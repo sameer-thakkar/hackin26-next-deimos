@@ -1,13 +1,15 @@
 @import 'common';
 
 .date-selector {
-	width: 24em;
-	height: 4.4em;
+	width: 28.2rem;
+	height: 4.8rem;
 	background: @white;
 	position: relative;
+
 	.date-selection-wrapper {
-		height: 4.4em;
-		border: 0.5px solid #e0e0e0;
+		height: 4.8em;
+		border: 1px solid #e2e2e2;
+		border-radius: 0.2rem;
 		margin: 2.2em 0;
 		display: flex;
 		width: 100%;
@@ -25,6 +27,7 @@
 			font-weight: 500;
 			padding: 0 1em;
 		}
+
 		.dropdown-div {
 			width: 3em;
 			height: ~'calc(100% - 1px)'; // 1px for bottom border
@@ -39,9 +42,6 @@
 			}
 		}
 		.-transition();
-		&:hover {
-			.-box-shadow(0px 3px 4px @gray-light);
-		}
 	}
 	// Changing position relative to date selector
 	.booking-calendar-container {

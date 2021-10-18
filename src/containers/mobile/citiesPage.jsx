@@ -5,6 +5,7 @@ import Router from 'next/router';
 import { List } from 'immutable';
 import Link from 'next/link';
 import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
 /* Components/Containers */
@@ -12,6 +13,8 @@ import withCookies from 'HOC/withCookies';
 import Conditional from 'Components/common/conditional';
 import CityCardsVerticalList from 'Components/mobile/cityCardsVerticalList';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import DownloadSection from 'Components/mobile/downloadSection';
+import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 /* Action Redux Store/Thunks */
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
@@ -38,22 +41,20 @@ import { getRecentCitiesFromLocalStore } from 'Utils/cityUtils';
 /* Typography */
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 /* Styled Components */
 const CitySearchWrapper = styled.div`
 	.fixed-container {
 		width: 100%;
-		position: fixed;
-		top: 0;
-		z-index: 100000;
 		background: ${colors.WHITE};
 	}
 `;
 
 const SearchBoxWrapper = styled.div`
 	display: flex;
-	margin: 1.6em;
-	height: 4.8em;
+	margin: 1.6em 2.4em;
+	height: 5.2rem;
 	justify-content: space-between;
 	align-items: center;
 	transition: width 3s linear;
@@ -67,12 +68,12 @@ const SearchBoxWrapper = styled.div`
 
 const SearchInputContainer = styled.div`
 	display: flex;
-	height: 4.8em;
+	height: 5.2rem;
 	justify-content: center;
 	align-items: center;
 	padding: 0 1.6em;
 	border: 1px solid ${colors.GREY.E2};
-	border-radius: 0.4em;
+	border-radius: 0.8rem;
 	background: ${colors.WHITE};
 	width: calc(100vw - 3.2em);
 	transition: width 3s linear;
@@ -83,21 +84,15 @@ const SearchInputContainer = styled.div`
 
 	input {
 		width: 100%;
-		margin-left: 0.75em;
-		font-size: 1.6em;
-		line-height: 1em;
-		font-family: ${fonts.AVENIR};
-		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
-		color: ${colors.GREY['44']};
-		-webkit-appearance: none;
-		border-radius: 0;
+		color: ${colors.GREY_DS.G2};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 
 		&::placeholder {
-			color: ${colors.GREY['44']};
+			color: ${colors.GREY_DS.G4a};
 		}
 
 		&.partial-width::placeholder {
-			color: ${colors.GREY['9F']};
+			color: ${colors.GREY_DS.G4a};
 		}
 
 		&:focus {
@@ -106,24 +101,14 @@ const SearchInputContainer = styled.div`
 	}
 `;
 
-const SearchIcon = styled.div`
-	width: 1.6em;
-	height: 1.6em;
-
-	svg {
-		width: 1.6em;
-		height: 1.6em;
-	}
-`;
-
 const SearchResultsWrapper = styled.div`
-	margin: 9.6em 1.6em 0 1.6em;
+	margin: 3.2rem 2.4rem 0;
 `;
 
 const ExploreDigitalExperiencesSection = styled.div`
 	display: flex;
 	flex-direction: column;
-	margin: 9.6em 1.6em 3.2em 1.6em;
+	margin: 9.6em 1.6em 3.2em 2.4em;
 	width: 80vw;
 
 	.heading {
@@ -147,7 +132,7 @@ const ExploreDigitalExperienceLink = styled.div`
 		margin-left: 0.8em;
 
 		path {
-			stroke: ${colors.PINK};
+			stroke: ${colors.PURPS};
 		}
 	}
 
@@ -155,7 +140,7 @@ const ExploreDigitalExperienceLink = styled.div`
 		font-size: 1.6em;
 		font-family: ${fonts.AVENIR};
 		font-weight: ${fonts.FONT_WEIGHT.LIGHT};
-		color: ${colors.PINK};
+		color: ${colors.PURPS};
 		line-height: 1em;
 	}
 `;
@@ -287,9 +272,6 @@ class CitiesPageElements extends Component {
 				<div className='fixed-container'>
 					<SearchBoxWrapper className={searchBoxWrapperClass}>
 						<SearchInputContainer>
-							<SearchIcon>
-								<SmallSearchIconSvg />
-							</SearchIcon>
 							<input
 								className={searchBoxWrapperClass}
 								type='search'
@@ -378,6 +360,8 @@ class CitiesPageElements extends Component {
 						</LSpan>
 					</ExploreDigitalExperiencesSection>
 				</Conditional>
+				<DownloadSection />
+				<WhyHeadoutStrip />
 			</CitySearchWrapper>
 		);
 	}

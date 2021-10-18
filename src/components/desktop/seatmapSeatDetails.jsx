@@ -56,25 +56,25 @@ class SeatmapSeatDetails extends React.Component {
 			seatInvalidityDetails,
 		} = this.props;
 		const seatColorStyle = {
-			color,
+			backgroundColor: color,
 		};
-		const seatWrapperStyle = {
-			border: `1px solid ${color}`,
-			borderRadius: '5px',
-		};
+
 		let originalPrice = netPrice;
 		if (!originalPrice) {
 			originalPrice = price;
 		}
 		return (
-			<div className='seat-details-wrapper' style={seatWrapperStyle}>
+			<div className='seat-details-wrapper'>
 				<div className='seat-details'>
 					<div className='seat-details-section start'>
 						<span className='seat section-name'>{section}</span>
-						<span
-							className='seat-heading name'
-							style={seatColorStyle}
-						>{`${row}${seat}`}</span>
+						<div className='seat-heading-wrapper'>
+							<span className='seat-heading name'>{`${row}${seat}`}</span>
+							<span
+								className='seat-color'
+								style={seatColorStyle}
+							/>
+						</div>
 					</div>
 					<div className='seat-details-section end'>
 						<span

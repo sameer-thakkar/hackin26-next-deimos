@@ -1,7 +1,97 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import smoothScroll from 'smoothscroll';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import TourSlotsComponent from './tourSlotsComponent';
 import TourSlotsListBase from '../common/tourSlotsList';
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+
+const PAGE_TRANSITION = 400;
+
+const TourSlotsListWrapper = styled.div`
+	padding: 0 2.4rem;
+
+	.tour-slots-wrapper {
+		border: 1px solid ${colors.GREY_DS.G6};
+		border-radius: 0.6rem;
+		margin-bottom: 1.1rem;
+
+		&.highlighted {
+			background-color: ${colors.PURPS_LEVEL_10};
+
+			.tour-name span,
+			.time-slot-original-price,
+			.time-slot-price,
+			.time-slot-discount span {
+				color: ${colors.PURPS} !important;
+			}
+
+			.time-slot-discount span {
+				background: ${colors.WHITE};
+			}
+
+			.button-wrapper i {
+				border-color: ${colors.PURPS} !important;
+			}
+		}
+
+		&.unavailable {
+			opacity: 1 !important;
+
+			.tour-name span,
+			.time-slot-original-price,
+			.time-slot-price,
+			.time-slot-discount span {
+				color: ${colors.GREY_DS.G4a} !important;
+			}
+
+			.time-slot-discount,
+			.button-wrapper {
+				display: none;
+			}
+		}
+	}
+
+	.tour-name span {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+	}
+
+	.tour-description span,
+	.tour-schedule-info span {
+		${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)};
+	}
+
+	.time-slot-prices {
+		display: flex;
+
+		.time-slot-original-price {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
+			color: ${colors.GREY_DS.G4};
+			margin-right: 0.5rem;
+			margin-top: 0.4rem;
+			text-decoration: line-through;
+		}
+	}
+
+	.time-slot-price {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+	}
+
+	.time-slot-discount {
+		display: flex;
+		justify-content: end;
+
+		span {
+			${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)};
+			color: ${colors.GREEN_3};
+			padding: 0.2rem 0.4rem;
+			margin-top: 0.4rem;
+			background-color: ${colors.SOOTHING_GREEN};
+		}
+	}
+`;
 
 export default class TourSlotsList extends TourSlotsListBase {
 	static propTypes = {
@@ -146,13 +236,13 @@ export default class TourSlotsList extends TourSlotsListBase {
 
 	render() {
 		return (
-			<div
+			<TourSlotsListWrapper
 				className={`tour-slots-list-wrapper ${
 					this.props.seatSelection ? 'selection' : ''
 				}`}
 			>
 				{this.getTourSlotsComponents()}
-			</div>
+			</TourSlotsListWrapper>
 		);
 	}
 }

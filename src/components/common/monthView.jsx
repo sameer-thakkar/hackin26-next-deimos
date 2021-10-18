@@ -26,6 +26,144 @@ const DateText = styled.span`
 	color: ${colors.GREY['66']};
 `;
 
+const MonthViewStyled = styled.div`
+	overflow: auto;
+	cursor: pointer;
+	width: 28.2em;
+
+	.week-container {
+		display: flex;
+		width: 28.2em;
+		background: ${colors.GREY_DS.G8};
+		border-radius: 0.4em;
+	}
+
+	.week-day,
+	.month-view-day {
+		display: inline-block;
+		text-align: center;
+		width: 3.42857142857rem;
+		margin: 0 0.2rem;
+		height: 3.2em;
+		vertical-align: middle;
+		line-height: 3.42857142857em;
+		text-transform: capitalize;
+		position: relative;
+	}
+
+	.today-date {
+		width: 0.4em;
+		height: 0.4em;
+		border-radius: 50%;
+		background: ${colors.PURPS};
+		position: absolute;
+		top: 2.4em;
+		left: 1.414285715em;
+	}
+
+	.month-view-day {
+		cursor: pointer;
+		margin-top: 1.2em;
+
+		&.prev,
+		&.next {
+			visibility: hidden;
+		}
+
+		&.highlighted {
+			border-radius: 0.6em;
+			background: ${colors.PURPS_LEVEL_10};
+
+			span.day-text {
+				color: ${colors.PURPS};
+			}
+		}
+
+		&:hover {
+			border-radius: 0.6em;
+			background: ${colors.GREY_DS.G7};
+		}
+	}
+
+	.week-text {
+		font-size: 1.4em;
+		color: ${colors.GREY_DS.G4};
+		line-height: 1.1428571429em;
+	}
+
+	.day-text {
+		font-size: 1.5em;
+		color: ${colors.GREY_DS.G3};
+		line-height: 1.3333333333em;
+	}
+
+	@media (max-width: 768px) {
+		overflow: auto;
+		cursor: pointer;
+		width: calc(100vw - 4.8em);
+
+		.week-container {
+			display: flex;
+			width: calc(100vw - 4.8em);
+			background: ${colors.GREY_DS.G8};
+			border-radius: 0.4em;
+		}
+
+		.week-day,
+		.month-view-day {
+			display: inline-block;
+			text-align: center;
+			width: calc(14.2857142857vw - 0.6857142857142rem - 0.4rem);
+			margin: 0 0.2rem;
+			height: 3.2em;
+			vertical-align: middle;
+			line-height: calc(14.2857142857vw - 0.6857142857142em - 0.8em);
+			text-transform: capitalize;
+			position: relative;
+		}
+
+		.today-date {
+			width: 0.4em;
+			height: 0.4em;
+			border-radius: 50%;
+			background: ${colors.PURPS};
+			position: absolute;
+			top: 2.75em;
+			left: calc(7.142855vw - 0.82857em);
+		}
+
+		.month-view-day {
+			cursor: pointer;
+			margin-top: 1.2em;
+
+			&.prev,
+			&.next {
+				visibility: hidden;
+			}
+
+			&.highlighted {
+				border-radius: 0.6em;
+				background: ${colors.PURPS};
+
+				span.day-text {
+					color: ${colors.WHITE};
+				}
+			}
+		}
+
+		.week-text {
+			font-size: 1.4em;
+			color: ${colors.GREY_DS.G4};
+			line-height: 1.1428571429em;
+		}
+
+		.day-text {
+			font-size: 1.5em;
+			color: ${colors.GREY_DS.G3};
+			line-height: 1.3333333333em;
+		}
+	}
+`;
 
 const getWeekDays = () =>
 	moment.weekdaysMin().map((wd, index) => (
@@ -41,9 +179,7 @@ const getDate = (date, className = '', onDateClick) => {
 			className={`month-view-day ${className}`}
 			onClick={() => onDateClick(date)}
 		>
-			<DateText className={'day-text'}>
-				{format(date, 'd')}
-			</DateText>
+			<DateText className={'day-text'}>{format(date, 'd')}</DateText>
 			<Conditional
 				if={
 					moment(date).format('MMMM Do YYYY') ===
@@ -103,10 +239,10 @@ const getDates = ({ startDate, highlightedDates, onDateClick }) => {
 };
 
 const MonthView = props => (
-	<div className='month-view'>
+	<MonthViewStyled className='month-view'>
 		<div className={'week-container'}>{getWeekDays()}</div>
 		{getDates(props)}
-	</div>
+	</MonthViewStyled>
 );
 
 MonthView.propTypes = {

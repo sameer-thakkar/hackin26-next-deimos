@@ -91,18 +91,19 @@ const Button = styled.div`
 	justify-self: end;
 	align-self: end;
 	padding: 0.8rem 1.6rem;
-	border: 1px solid ${colors.PINK};
+	border: 1px solid ${colors.PURPS};
 	border-radius: 4px;
 	margin: 0 1.6rem 0 0;
 	background-color: ${props =>
-		props.selected ? colors.PALE_PINK : colors.WHITE};
+		props.selected ? colors.PURPS_LEVEL_10 : colors.WHITE};
 	min-width: 7.5rem;
 	height: 3.35rem;
 	text-align: center;
+	transition: all 0.3s ease-in-out;
 
 	.select-text {
 		display: ${props => (props.selected ? 'none' : 'initial')};
-		color: ${colors.PINK};
+		color: ${colors.PURPS};
 		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
 		text-transform: capitalize;
 	}
@@ -111,6 +112,10 @@ const Button = styled.div`
 		width: 2rem;
 		height: 1rem;
 		display: ${props => (props.selected ? 'initial' : 'none')};
+	}
+
+	&:hover {
+		box-shadow: 0px 8px 15px rgba(128, 0, 255, 0.3);
 	}
 `;
 

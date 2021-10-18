@@ -1,15 +1,10 @@
 import React from 'react';
-import PersonNumberPickerBase from '../common/personNumberPicker';
-import Conditional from '../common/conditional';
+import PersonNumberPickerBase from 'Components/common/personNumberPicker';
+import NumberPicker from 'Components/common/numberPicker';
+import Conditional from 'Components/common/conditional';
 
-import {
-	Container,
-	ContainerItem,
-	Dropdown,
-	TextBlock as Text,
-} from '@headout/aer';
+import { Container, ContainerItem, TextBlock as Text } from '@headout/aer';
 
-import chevronDown from 'Static/svg/desktop/chevronDown.svg';
 import { isBroadwayShow } from 'Utils/bookingUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
@@ -17,7 +12,7 @@ import colors from 'Static/typography/colors';
 export default class PersonNumberPicker extends PersonNumberPickerBase {
 	onChange = selectedItem => {
 		const { onSelectionChange, personType } = this.props;
-		onSelectionChange(personType, Number(selectedItem.value));
+		onSelectionChange(personType, Number(selectedItem));
 	};
 
 	componentDidMount() {
@@ -77,8 +72,6 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 			maxNumber: max,
 			selectedNumber,
 		} = this.props;
-		const options = this.generateOptionsList(min, max);
-		const selectedIndex = this.findSelectedIndex(options, selectedNumber);
 
 		return (
 			<Container justify='between' tailwind='mb-3 w-full'>
@@ -106,7 +99,18 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 					</Container>
 				</ContainerItem>
 
-				<ContainerItem width='1/4' tailwind='ml-3 justify-end pr-3'>
+				<ContainerItem width='1/4' tailwind='ml-3'>
+					<Container tailwind='w-full'>
+						<NumberPicker
+							minValue={min}
+							maxValue={max}
+							value={selectedNumber}
+							onChange={this.onChange}
+						/>
+					</Container>
+				</ContainerItem>
+
+				<ContainerItem width='1/4' tailwind='ml-3 justify-end'>
 					<Container direction='col' justify='center' align='end'>
 						<ContainerItem>
 							<Text
@@ -130,18 +134,6 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 								</Text>
 							</ContainerItem>
 						</Conditional>
-					</Container>
-				</ContainerItem>
-
-				<ContainerItem width='1/8' tailwind='ml-3 justify-end'>
-					<Container tailwind='w-full justify-end'>
-						<Dropdown
-							value={options[selectedIndex]}
-							options={options}
-							handleChange={this.onChange}
-							iconSrc={chevronDown}
-							color={colors.GREY_DS.G2}
-						/>
 					</Container>
 				</ContainerItem>
 			</Container>

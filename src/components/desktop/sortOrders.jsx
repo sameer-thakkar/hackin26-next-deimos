@@ -23,10 +23,7 @@ import { EN } from 'Static/labels/english';
 import { SORT_FILTER_KEYS } from 'Constants/constants';
 
 /* Styled Components */
-const SortOrdersContainer = styled.div`
-	position: absolute;
-	right: -1.2em;
-`;
+const SortOrdersContainer = styled.div``;
 
 const SortOrdersElements = props => {
 	const {

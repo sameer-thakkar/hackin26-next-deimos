@@ -99,7 +99,7 @@ const TourTimeList = styled.div`
 		&:not(.single-time-slot-mode) {
 			.slot-info {
 				.slot-info-text {
-					color: ${colors.PINK};
+					color: ${colors.PURPS};
 				}
 			}
 		}
@@ -146,32 +146,32 @@ const TourTimeList = styled.div`
 		${({ isActive }) =>
 			isActive
 				? `
-			background: ${colors.PALE_PINK};
-			color: ${colors.PINK};
+			background: ${colors.PURPS_LEVEL_10};
+			color: ${colors.PURPS};
 			border-color: transparent;
 			
 			.time-availability {
 				.time,
 				.single-time-slot {
-					color: ${colors.PINK};
+					color: ${colors.PURPS};
 				}
 			}
 			
 			.from-price-wrapper {
 				.final-price,
 				.original-price {
-					color: ${colors.PINK};
+					color: ${colors.PURPS};
 				}
 				.discount { 
 					background:${colors.SOFT_WHITE};
-					color: ${colors.PINK};
+					color: ${colors.PURPS};
 				}
 			}
 			
 			&:not(.single-time-slot-mode) {
 				.slot-info {
 					.slot-info-text {
-						color: ${colors.PINK};
+						color: ${colors.PURPS};
 					}
 				}
 			}

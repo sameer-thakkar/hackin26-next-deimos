@@ -76,8 +76,12 @@ import TYPE_LABELS from 'Static/typography/labels';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 import { hasComboVariants } from 'Utils/productUtils';
 
-const Separator = styled.hr`
-	border-color: ${colors.GREY.E2};
+const ProductBookingWrapper = styled.div`
+	.core-number-picker {
+		.value {
+			margin: 0 1.2rem;
+		}
+	}
 `;
 
 class CheckoutScreen extends ProductMainCheckoutBase {
@@ -780,7 +784,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					isSingleTourDiscountedFuture={isSingleTourDiscountedFuture}
 				/>
 
-				<div className='product-booking-wrapper'>
+				<ProductBookingWrapper className='product-booking-wrapper'>
 					<Container
 						justify='between'
 						maxWidth={1248}
@@ -826,7 +830,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					</Container>
 
 					<ImageModal {...getExitIntentPopupProps(this)} />
-				</div>
+				</ProductBookingWrapper>
 			</>
 		);
 	}

@@ -25,7 +25,7 @@ import colors from 'Static/typography/colors';
 const SubCategoryCarouselContainer = styled.div`
 	display: flex;
 	overflow-x: scroll;
-	padding: 0 1em;
+	padding: 0 1.8rem;
 
 	&::-webkit-scrollbar {
 		width: 0;
@@ -78,11 +78,13 @@ const SubCategoryCardContainer = styled.a`
 	background: ${colors.WHITE};
 	margin: 0 0.6em;
 	cursor: pointer;
+
 	&.sub-category-filters-link {
 		font-size: 10px;
 		line-height: 1em;
 		text-decoration: none;
 	}
+
 	.sub-category-name {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
@@ -90,11 +92,11 @@ const SubCategoryCardContainer = styled.a`
 	}
 
 	&.selected {
-		background: ${colors.WISP_PINK};
-		border: 1px solid ${colors.WISP_PINK};
+		background: ${colors.PURPS_LEVEL_10};
+		border: 1px solid ${colors.PURPS_LEVEL_10};
 
 		.sub-category-name {
-			color: ${colors.PINK};
+			color: ${colors.PURPS};
 		}
 	}
 `;

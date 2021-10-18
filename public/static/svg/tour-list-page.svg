@@ -52,4 +52,7 @@
     <symbol id='back-button-grey' viewBox="0 0 16 27">
       <path fill="#BABABA" fill-rule="evenodd" d="M16 2.7L5.417 13.5 16 24.3 13.333 27 0 13.5 13.333 0z"/>
     </symbol>
+    <svg id="chevron-down" width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M1.33317 4.66675L7.99984 11.3334L14.6665 4.66675" stroke="#444444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
 </svg>

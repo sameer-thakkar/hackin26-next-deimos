@@ -58,10 +58,12 @@ const CategoryNamesContainer = styled.div`
 	display: flex;
 	flex-direction: column;
 	overflow-y: scroll;
+
 	.categoryList {
 		display: flex;
 		flex-direction: column;
 	}
+
 	&::-webkit-scrollbar-track {
 		background-color: ${colors.GREY['G7']};
 	}
@@ -81,41 +83,49 @@ const CategoryContainer = styled.div`
 	justify-content: space-between;
 	align-items: center;
 	margin-bottom: 2.4em;
+
 	&.category-link {
 		font-size: 10px;
 		line-height: 1em;
-		&:last-child  {
+
+		&:last-child {
 			margin-bottom: 0;
 		}
 	}
+
 	&:hover,
 	&.selected {
 		.category-name,
 		.subCategory-name {
-			color: ${colors.PINK};
+			color: ${colors.PURPS};
 		}
+
 		svg {
 			path {
-				stroke: ${colors.PINK};
+				stroke: ${colors.PURPS};
 			}
 		}
 	}
+
 	&.subcategory-section {
-		margin-bottom: 2em;
+		margin-bottom: 1.6rem;
 		margin-right: 2.4em;
 		width: 28.2em;
 		font-size: 10px;
 		line-height: 1em;
 	}
+
 	.category-name {
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
 		color: ${colors.GREY['66']};
 	}
+
 	svg {
 		width: 1.6em;
 		height: 1.6em;
 		margin-right: 2.4em;
 	}
+
 	.subCategory-name {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 		color: ${colors.GREY['66']};
@@ -136,10 +146,12 @@ const CollectionCardWrapper = styled.div`
 	height: 4.8em;
 	margin-right: 2.4em;
 	margin-bottom: 3.2em;
+
 	&.collection-card {
 		font-size: 10px;
 		line-height: 1em;
 	}
+
 	img {
 		border-radius: 0.4em;
 		max-width: fit-content;
@@ -151,10 +163,12 @@ const CollectionContentInfo = styled.div`
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
+
 	.collection-name {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
 		color: ${colors.GREY['44']};
 	}
+
 	.collection-price {
 		margin-top: 0.2857142857em;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
@@ -225,8 +239,14 @@ const CollectionCard = ({
 	index,
 }) => {
 	if (index >= MAX_COLLECTION_CARDS_IN_HEADER) return null;
-	const { displayName, cardImageUrl, id, urlSlugs, startingPrice, cityCode } =
-		collectionInfo;
+	const {
+		displayName,
+		cardImageUrl,
+		id,
+		urlSlugs,
+		startingPrice,
+		cityCode,
+	} = collectionInfo;
 	const collectionUrlAsPath = getCollectionUrlAsPath({
 		urlSlugs,
 		lang,
@@ -240,7 +260,7 @@ const CollectionCard = ({
 	const cityDisplayName = getCityDisplayName(citiesMap, cityCode);
 	let collectionStartingPrice;
 	if (startingPrice) {
-		const {listingPrice , currency } = startingPrice;
+		const { listingPrice, currency } = startingPrice;
 		const currencyObj = currenciesMap.get(currency);
 		collectionStartingPrice = formatPrice(listingPrice, currencyObj);
 	}
@@ -270,8 +290,9 @@ const CollectionCard = ({
 };
 
 const CategoriesDropdownInformation = (props: Props) => {
-	const [selectedCategoryId, setSelectedCategoryId] =
-		React.useState(ALL_COLLECTIONS);
+	const [selectedCategoryId, setSelectedCategoryId] = React.useState(
+		ALL_COLLECTIONS,
+	);
 	const {
 		lang,
 		cityCode,

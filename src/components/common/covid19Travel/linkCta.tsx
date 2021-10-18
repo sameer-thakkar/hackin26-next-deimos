@@ -9,7 +9,7 @@ const Anchor = styled.a`
 	line-height: 24px;
 	align-self: center;
 	justify-self: flex-end;
-	color: #ec1943;
+	color: #8000ff;
 `;
 
 const Icon = styled.span`
@@ -18,7 +18,7 @@ const Icon = styled.span`
 		display: inline;
 		margin-top: -3px;
 		path {
-			stroke: #ec1943;
+			stroke: #8000ff;
 		}
 	}
 `;

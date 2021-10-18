@@ -36,6 +36,7 @@ const Tab = props => {
 				>
 					{sliceHandler(slice, {
 						index,
+						isNested: true,
 						...sliceProps,
 					})}
 				</StyledTabContent>

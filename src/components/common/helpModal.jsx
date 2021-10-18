@@ -47,7 +47,7 @@ const HelpModalWrapper = styled.div`
 			}
 
 			.error-message {
-				color: ${colors.PINK};
+				color: ${colors.WARNING_RED};
 				margin-top: 0.8rem;
 			}
 

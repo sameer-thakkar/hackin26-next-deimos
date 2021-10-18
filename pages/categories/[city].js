@@ -4,16 +4,16 @@ import dynamic from 'next/dynamic';
 
 /* Components/Containers */
 import PageLoader from 'Components/common/pageLoader';
-const CategoriesPageMobile = dynamic(() =>
-	import('Containers/mobile/categoriesPage'),
+const CategoriesPageMobile = dynamic(
+	() => import('Containers/mobile/categoriesPage'),
 	{
 		loading: () => <PageLoader />,
-	}
+	},
 );
 
 /* Constants */
 import { strings } from 'Constants/strings';
-import { GLOBAL_CITY_CODE } from 'Constants/constants';
+import { PAGE_TYPE, GLOBAL_CITY_CODE } from 'Constants/constants';
 
 /* Utilities */
 import PlatformUtils from 'Utils/platformUtils';
@@ -22,6 +22,7 @@ import { getSanitizedCityName } from 'Utils/gen';
 
 /* Redux Store/Thunks */
 import { changeCity } from 'Actions/city';
+import { changePage } from 'Actions/page';
 import { injectReducers, withReducers } from 'Store/injectReducers';
 import { fetchCollectionsInfoByCityCode } from 'Thunks/collections';
 import { collectionsStore } from 'Reducers/collections';
@@ -55,6 +56,7 @@ CategoriesPageElements.getInitialProps = async ({
 		await store.dispatch(changeCity({ cityCode: currentCityCode }));
 	}
 	await Promise.all([
+		store.dispatch(changePage(PAGE_TYPE.CATEGORY_TAB)),
 		store.dispatch(
 			fetchCollectionsInfoByCityCode({
 				cityCode: currentCityCode || GLOBAL_CITY_CODE,
@@ -71,7 +73,7 @@ CategoriesPageElements.getInitialProps = async ({
 		store.dispatch(
 			fetchCategoriesByCityCode({
 				cityCode: GLOBAL_CITY_CODE,
-				lang
+				lang,
 			}),
 		),
 	]);
@@ -82,7 +84,7 @@ CategoriesPageElements.getInitialProps = async ({
 		helmetFunctions: {
 			isNoIndex: true,
 			currentUrl,
-			removeCanonical: true
+			removeCanonical: true,
 		},
 	};
 };

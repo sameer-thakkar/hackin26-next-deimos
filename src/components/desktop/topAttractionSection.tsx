@@ -2,6 +2,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
+import { connect } from 'react-redux';
 import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
@@ -18,6 +19,7 @@ import {
 	getAllAttractionsAsPath,
 	getAllAttractionsHref,
 } from 'Utils/collectionsUtils';
+import { getCollectionCardIdsByCityCode } from 'Utils/stateUtils';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
@@ -25,9 +27,10 @@ import colors from 'Static/typography/colors';
 
 /* Styled Components */
 const TopAttractionSectionWrapper = styled.div`
-	margin-top: 9.6em;
+	margin-top: 6rem;
 	width: 100%;
 	background: ${colors.GREY['F8']};
+
 	.view-all-link-text {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
@@ -38,19 +41,15 @@ const SectionContainer = styled.div`
 	max-width: 120em;
 	min-width: 100em;
 	margin: 0 auto;
-	padding: 6.4em 0;
+	padding: 6.4rem 0 3.2rem;
 	display: flex;
 	flex-direction: column;
 	width: 100%;
+
 	.feed-section-header-title {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	}
-`;
-
-const SpaceBlock = styled.div`
-	width: 100%;
-	height: 0.8em;
 `;
 
 const TopAttractionSection = ({
@@ -58,6 +57,7 @@ const TopAttractionSection = ({
 	cityName,
 	lang,
 	isGlobalHomePage,
+	collectionIds,
 }) => {
 	return (
 		<TopAttractionSectionWrapper>
@@ -74,7 +74,9 @@ const TopAttractionSection = ({
 					headingType={'h2'}
 					newDesignSystem
 				>
-					<Conditional if={!isGlobalHomePage}>
+					<Conditional
+						if={!isGlobalHomePage && collectionIds.size > 6}
+					>
 						<ViewAllLink
 							href={getAllAttractionsHref({ lang })}
 							to={getAllAttractionsAsPath({ lang, cityCode })}
@@ -82,12 +84,15 @@ const TopAttractionSection = ({
 						/>
 					</Conditional>
 				</FeedSectionHeader>
-				<SpaceBlock />
 				<TopAttractionCarousel lang={lang} cityCode={cityCode} />
 			</SectionContainer>
 		</TopAttractionSectionWrapper>
 	);
 };
+
+const mapStateToProps = (state, ownProps) => ({
+	collectionIds: getCollectionCardIdsByCityCode(state, ownProps.cityCode),
+});
 
 TopAttractionSection.propTypes = {
 	cityName: PropTypes.string,
@@ -96,4 +101,4 @@ TopAttractionSection.propTypes = {
 	isGlobalHomePage: PropTypes.bool,
 };
 
-export default TopAttractionSection;
+export default connect(mapStateToProps)(TopAttractionSection);

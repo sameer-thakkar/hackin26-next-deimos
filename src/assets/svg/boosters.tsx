@@ -81,7 +81,7 @@ export const PeopleWatchingSvg = props => {
 				<g
 					id='Checkout-v2_Boosters'
 					transform='translate(-63.000000, -303.000000)'
-					fill='#EC1943'
+					fill='#8000ff'
 					fillRule='nonzero'
 				>
 					<g

@@ -39,10 +39,10 @@ import {
 } from 'Utils/analytics';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
+import { getGlobalPageUrlAsPath, getGlobalPageUrlHref } from 'Utils/cityUtils';
 
 /* Components/Containers */
 import ProductCardList from 'Components/common/productCardList';
-import DownloadSection from 'Components/desktop/downloadSection';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 import BannerCarousel from 'Components/desktop/bannerCarousel';
@@ -55,6 +55,8 @@ import StayHomeGiftBanner from 'Containers/desktop/stayHomeGiftBanner';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import ThingsToDoSection from 'Components/desktop/thingsToDoSection';
 import CityCardList from 'Components/common/cityCardListV2';
+import BreadCrumb from 'Components/common/breadCrumb';
+import DownloadAppSection from 'Components/desktop/downloadAppSection';
 
 /* Constants */
 import {
@@ -72,8 +74,13 @@ import {
 
 /* Styled Components */
 const SpaceBlock = styled.div`
+	height: ${props => props.space}rem;
+`;
+
+const BreadCrumbContainer = styled.div`
 	width: 100%;
-	height: 9.6em;
+	max-width: 120rem;
+	margin: 8.4rem auto 3.2rem;
 `;
 
 class CitiesPageElements extends React.Component {
@@ -173,6 +180,10 @@ class CitiesPageElements extends React.Component {
 			type: SAFETY_BANNERS_TYPE.CITY_PAGE,
 		});
 		const safetyBannerHeading = getSafetyBannerHeading(countryCode);
+		const linkTexts = [strings.BREADCRUMB_HOME, cityDisplayName];
+		const linkUrls = [getGlobalPageUrlAsPath({ lang }), ''];
+		const linkHrefs = [getGlobalPageUrlHref({ lang }), ''];
+
 		return (
 			<div className='feed-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
@@ -192,6 +203,7 @@ class CitiesPageElements extends React.Component {
 						searchBarDropdownStatus={searchBarDropdownStatus}
 						handleSearchBarDropdown={handleSearchBarDropdown}
 					/>
+					<SpaceBlock space={0.8} />
 					<Conditional if={!isDigitalExperienceCity}>
 						<div className='core-column-container'>
 							<SafeBanner
@@ -201,6 +213,7 @@ class CitiesPageElements extends React.Component {
 							/>
 						</div>
 					</Conditional>
+					<SpaceBlock space={!isDigitalExperienceCity ? 1.2 : 3.2} />
 					{recommendedProductIds && recommendedProductIds.size > 0 ? (
 						<div className='core-column-container'>
 							<FeedSectionHeader
@@ -250,14 +263,14 @@ class CitiesPageElements extends React.Component {
 						cityCode={cityCode}
 						cityName={cityDisplayName}
 					/>
-					<SpaceBlock />
+					<SpaceBlock space={7.2} />
 					{this.getExpandedCategories()}
 					<ThingsToDoSection
 						cityDisplayName={cityDisplayName}
 						cityCode={cityCode}
 						lang={lang}
 					/>
-					<SpaceBlock />
+					<SpaceBlock space={6} />
 					<div className='core-column-container'>
 						<FeedSectionHeader
 							headingType={'h1'}
@@ -279,7 +292,14 @@ class CitiesPageElements extends React.Component {
 							isNearByCitiesSection
 						/>
 					</div>
-					<DownloadSection />
+					<BreadCrumbContainer>
+						<BreadCrumb
+							linkTexts={linkTexts}
+							linkUrls={linkUrls}
+							linkHrefs={linkHrefs}
+						/>
+					</BreadCrumbContainer>
+					<DownloadAppSection isMid={true} />
 					<WishlistModal />
 				</div>
 			</div>

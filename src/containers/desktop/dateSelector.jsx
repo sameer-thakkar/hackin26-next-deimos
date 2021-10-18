@@ -11,8 +11,7 @@ import { strings } from 'Constants/strings';
 import { formatUsingMoment } from 'Utils/dateUtils';
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 
-import { DropdownArrowSolidSvg } from 'Assets/svg/productPage';
-import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
+import { CalendarIcon, DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
 
 class DateSelectorElement extends React.PureComponent {
 	static propTypes = {
@@ -29,9 +28,7 @@ class DateSelectorElement extends React.PureComponent {
 	};
 
 	componentDidMount() {
-		this.dropdownArrowSolid = (
-			<DropdownArrowSolidSvg className='dropdown-svg' />
-		);
+		this.dropdownArrowSolid = <CalendarIcon className='dropdown-svg' />;
 		const { selectedDate } = this.props.booking;
 		if (!selectedDate) {
 			this.setState({

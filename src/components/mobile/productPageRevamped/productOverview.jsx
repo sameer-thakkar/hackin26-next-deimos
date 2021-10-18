@@ -43,7 +43,7 @@ const CVRBoosters = styled.p`
 	}
 
 	.people-watching {
-		color: ${colors.PINK};
+		color: ${colors.PURPS};
 		font-weight: 500;
 	}
 `;

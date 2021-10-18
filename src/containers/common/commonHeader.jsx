@@ -23,8 +23,8 @@ const shouldShowStickyHeaderFooter = location =>
 	getSourceFromUrl(location) !== 'android_app';
 
 const shouldHideDesktopHeader = ({ currentPage, location }) =>
-	isBookingFlowPage({ currentPage, location }) ||
-	doesCurrentRouteIncludeString('/confirmation', location) ||
+	(isBookingFlowPage({ currentPage, location }) &&
+		!doesCurrentRouteIncludeString('/confirmation', location)) ||
 	doesCurrentRouteIncludeString('/book/', location) ||
 	doesCurrentRouteIncludeString('post-covid', location) ||
 	doesCurrentRouteIncludeString(

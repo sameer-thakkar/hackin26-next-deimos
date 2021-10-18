@@ -30,16 +30,16 @@ export const CrossCircleSvg = props => {
 			xmlns='http://www.w3.org/2000/svg'
 			{...props}
 		>
-			<circle cx='12' cy='12' r='10.5' stroke='#EC1943' />
+			<circle cx='12' cy='12' r='10.5' stroke='#EF0404' />
 			<path
 				d='M16.005 7.5L7.5 16.005'
-				stroke='#EC1943'
+				stroke='#EF0404'
 				strokeLinecap='round'
 				strokeLinejoin='round'
 			/>
 			<path
 				d='M7.5 7.5L16.005 16.005'
-				stroke='#EC1943'
+				stroke='#EF0404'
 				strokeLinecap='round'
 				strokeLinejoin='round'
 			/>

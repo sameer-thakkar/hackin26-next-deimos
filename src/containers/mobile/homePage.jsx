@@ -17,6 +17,8 @@ import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import ProductCardGrid from 'Components/mobile/productCardGrid';
 import TopAttractionSection from 'Components/mobile/topAttractionSection';
 import ThingsToDoSection from 'Components/mobile/thingsToDoSection';
+import DownloadSection from 'Components/mobile/downloadSection';
+import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 
 /* Utilities */
 import {
@@ -62,8 +64,8 @@ const HomePageWrapper = styled.div`
 `;
 
 const StyledHeading = styled.div`
-	padding: 0 1.6em;
-	margin-bottom: 1.6em;
+	padding: 0 2.4em;
+	margin-bottom: 2.4em;
 	max-width: 75%;
 	h2 {
 		color: ${colors.GREY['44']};
@@ -116,6 +118,7 @@ class HomePage extends React.Component {
 			headoutPicksProductIds,
 		} = this.props;
 		if (!citiesMap) return <PageLoader />;
+
 		return (
 			<HomePageWrapper className='feed-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
@@ -168,7 +171,8 @@ class HomePage extends React.Component {
 					cityCode={GLOBAL_CITY_CODE}
 					lang={paramLang}
 				/>
-				<SpaceBlock />
+				<DownloadSection />
+				<WhyHeadoutStrip />
 			</HomePageWrapper>
 		);
 	}

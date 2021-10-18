@@ -44,7 +44,7 @@ import {
 
 /* Assets */
 import {
-	LocationPinSVG,
+	LocationSvg,
 	SmallSearchIconSvg,
 	CollectionsSvg,
 } from 'Assets/svg/feedPage';
@@ -56,11 +56,10 @@ import colors from 'Static/typography/colors';
 
 /* Styled Components */
 const UniversalSearchWrapper = styled.div`
-	border: 1px solid ${colors.GREY['E2']};
 	border-radius: 1.2rem !important;
 	background: ${colors.WHITE} !important;
 	height: 6.4rem !important;
-	padding-left: 0.6rem !important;
+	padding-left: 0.4rem !important;
 
 	.location-pin-icon {
 		width: 2.4rem;
@@ -77,11 +76,11 @@ const UniversalSearchWrapper = styled.div`
 
 		&::placeholder {
 			color: ${colors.GREY['9F']};
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
 		}
 
 		&:focus {
 			outline: none;
+
 			&::placeholder {
 				color: ${colors.GREY['9F']};
 			}
@@ -91,20 +90,22 @@ const UniversalSearchWrapper = styled.div`
 
 const UniversalSearchResultsDropdown = styled.div`
 	position: absolute;
-	top: 7rem;
+	top: 7.2rem;
 	left: 0;
 	right: 0rem;
-	border: 1px solid ${colors.GREY.E2};
 	width: ${props =>
 		props.pageType === PAGE_TYPE.CITIES ? '38.4em' : '58.8em'};
 	border-radius: 0.8em;
 	background: ${colors.WHITE};
 	z-index: 99;
 	padding: 1.6em 0 1.2em 0;
+	filter: drop-shadow(0px 0px 1px rgba(0, 0, 0, 0.1))
+		drop-shadow(0px 2px 8px rgba(0, 0, 0, 0.1));
 
 	&.top-modified {
-		top: 7rem;
+		top: 7.2rem;
 	}
+
 	${props => (props.pageType === PAGE_TYPE.CITIES ? 'right: 0' : '')}
 `;
 
@@ -114,12 +115,9 @@ const ResultSection = styled.div`
 `;
 
 export const ResultSectionHeading = styled.div`
-	font-size: 1.4em;
-	font-family: ${fonts.HALYARD.DISPLAY};
-	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	color: ${colors.GREY['66']};
-	line-height: 1.3333333333em;
 	margin: 0.6666666667em 1.3333333333em;
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
 `;
 
 export const ResultsItem = styled.div`
@@ -199,15 +197,15 @@ const SearchResultLinks = styled.a`
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		width: 4.4em;
-		height: 4.4em;
+		width: 4.4rem;
+		height: 4.4rem;
 		border: 1px solid ${colors.GREY.E2};
 		background-color: ${colors.GREY.F8};
-		border-radius: 0.4em;
+		border-radius: 0.4rem;
 
 		svg {
-			width: 1.8em;
-			height: 1.8em;
+			width: 1.8rem;
+			height: 1.8rem;
 		}
 	}
 
@@ -219,20 +217,15 @@ const SearchResultLinks = styled.a`
 		font-size: 10px;
 
 		.city-name {
-			font-size: 1.4em;
-			font-family: ${fonts.HALYARD.DISPLAY};
-			font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 			color: ${colors.GREY['44']};
-			line-height: 1.2857142857em;
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 		}
 
 		.country-name {
-			margin-top: 0.4em;
-			font-size: 1.1em;
-			font-family: ${fonts.HALYARD.TEXT};
-			font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+			margin-top: 0.2rem;
+
 			color: ${colors.GREY['88']};
-			line-height: 1.0909090909em;
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 		}
 	}
 
@@ -264,16 +257,21 @@ const SearchContainer = styled.div`
 	align-items: center;
 	width: 12.7rem;
 	height: 5.2rem;
-	background-color: ${colors.PINK};
+	background-color: ${colors.PURPS};
 	border-radius: 6px;
 	position: absolute;
 	right: 0.5rem;
 	cursor: pointer;
+	transition: all 0.3s ease-in-out;
 
 	span.search-icon {
-		margin-top: -0.2rem;
+		margin-top: -0.1rem;
 		color: ${colors.WHITE};
 		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
+	}
+
+	&:hover {
+		box-shadow: 0px 8px 15px rgba(128, 0, 255, 0.3);
 	}
 `;
 
@@ -689,7 +687,7 @@ class UniversalSelectorElements extends React.Component {
 							let pageLinkAs;
 							switch (searchType) {
 								case 'city':
-									searchTypeIcon = <LocationPinSVG />;
+									searchTypeIcon = <LocationSvg />;
 									pageLinkHref = `/[lang]/cities/[city]?city=${getWebPathString(
 										displayName || recentSearchDisplayName,
 									)}&lang=${lang ? lang : 'en'}`;
@@ -731,7 +729,7 @@ class UniversalSelectorElements extends React.Component {
 										: urlSlug;
 									break;
 								default:
-									searchTypeIcon = <LocationPinSVG />;
+									searchTypeIcon = <LocationSvg />;
 									break;
 							}
 							if (isNearBy) {

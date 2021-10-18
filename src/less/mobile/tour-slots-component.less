@@ -24,23 +24,6 @@
 			padding-bottom: ~'calc(100vh - @{tour-slot-height} - @{seat-scroll-padding} - @{header-height})'; // Header(5em) + Seat/TimeSelector(35em) + TourSlot(10em)
 
 			.tour-slots-wrapper {
-				// border-left: .9em solid @white;
-
-				&.highlighted {
-					background: rgba(36, 161, 178, 0.1);
-					padding: 1.5em 1.5em;
-
-					.tour-timeslots-wrapper {
-						.time-slot-price-tag-wrapper {
-							.time-slot-prices {
-								.time-slot-price {
-									color: @blue;
-								}
-							}
-						}
-					}
-				}
-
 				.button-wrapper {
 					padding: 1em 0 1em 0.5em;
 					font-size: 1em;
@@ -74,9 +57,8 @@
 			align-items: center;
 			transition: all 0.3s ease-in-out;
 			position: relative;
-			border-bottom: 1px solid @gray-light;
-			padding: 1.5em 1.5em;
-			min-height: 8em;
+			padding: 1.2rem;
+			min-height: 6.2em;
 			overflow: hidden;
 
 			&.hidden {
@@ -110,7 +92,7 @@
 
 				.tour-schedule-info {
 					font-size: 0.9em;
-					color: @pink;
+					color: @purps;
 				}
 			}
 
@@ -121,28 +103,6 @@
 
 				span {
 					display: block;
-				}
-
-				.time-slot-price {
-					color: @charcoal;
-					font-weight: 600;
-					font-size: 1.4em;
-				}
-
-				.time-slot-original-price {
-					text-decoration: line-through;
-					font-size: 1.1em;
-					color: @gray;
-				}
-
-				.time-slot-discount span {
-					font-size: 1.2em;
-				}
-
-				&.highlighted {
-					.time-slot-price {
-						color: @cyan;
-					}
 				}
 			}
 		}

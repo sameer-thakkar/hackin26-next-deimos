@@ -8,10 +8,10 @@ import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
 import Logo from 'Containers/common/logo';
-import Modal from 'Components/common/modal';
 import CurrencySelector from 'Containers/mobile/currencySelector';
 import LanguageSelector from 'Containers/mobile/languageSelector';
 import Conditional from 'Components/common/conditional';
+import PopUpSlide from 'Components/mobile/popUpSlide';
 
 /* Utilities */
 import { isServer } from 'Utils/envUtils';
@@ -120,7 +120,6 @@ const MobileHeader = styled.div`
 					img {
 						width: 11.25em;
 						height: 1.8em;
-						margin-top: 0.2rem;
 
 						&.whitewash {
 							filter: brightness(0) invert(1);
@@ -371,8 +370,7 @@ class HeaderElements extends React.Component {
 				'global-travel-reopening-tracker',
 				location,
 			) ||
-			doesCurrentRouteIncludeString('supply-partner', location) ||
-			doesCurrentRouteIncludeString('/cities', location)
+			doesCurrentRouteIncludeString('supply-partner', location)
 		);
 	};
 
@@ -380,49 +378,52 @@ class HeaderElements extends React.Component {
 
 	changeCurrencyOnClick = () => {
 		this.setState({ activeModal: PROFILE_PAGE_MODAL.CURRENCY });
+		window.document.body.style.overflow = 'hidden';
 	};
 
 	changeLanguageOnClick = () => {
 		this.setState({ activeModal: PROFILE_PAGE_MODAL.LANGUAGE });
+		window.document.body.style.overflow = 'hidden';
 	};
 
 	deactivateModal = () => {
 		this.setState({ activeModal: PROFILE_PAGE_MODAL.NONE });
+		window.document.body.style.overflow = 'auto';
 	};
 
 	getCurrencySelectorModal() {
 		return (
-			<Modal
-				open={this.state.activeModal === PROFILE_PAGE_MODAL.CURRENCY}
-				contentClassName='confirmation-popup-content currency-popup-content'
+			<PopUpSlide
+				visible={this.state.activeModal === PROFILE_PAGE_MODAL.CURRENCY}
+				ContainerClassName='confirmation-popup-content currency-popup-content'
+				onClose={this.deactivateModal}
+				isSelectorModal
 			>
-				<div className='modal-content'>
-					<CurrencySelector
-						deactivateModal={this.deactivateModal}
-						isHeader
-					/>
-				</div>
-			</Modal>
+				<CurrencySelector
+					deactivateModal={this.deactivateModal}
+					isHeader
+				/>
+			</PopUpSlide>
 		);
 	}
 
 	getLanguageSelectorModal() {
 		const { citiesMap, currentCityCode } = this.props;
 		return (
-			<Modal
-				open={this.state.activeModal === PROFILE_PAGE_MODAL.LANGUAGE}
-				contentClassName='confirmation-popup-content language-popup-content'
-				preserveContent={true}
+			<PopUpSlide
+				visible={this.state.activeModal === PROFILE_PAGE_MODAL.LANGUAGE}
+				ContainerClassName='confirmation-popup-content language-popup-content'
+				onClose={this.deactivateModal}
+				isSelectorModal
+				isLanguageSelector
 			>
-				<div className='modal-content'>
-					<LanguageSelector
-						deactivateModal={this.deactivateModal}
-						isHeader
-						citiesMap={citiesMap}
-						currentCityCode={currentCityCode}
-					/>
-				</div>
-			</Modal>
+				<LanguageSelector
+					deactivateModal={this.deactivateModal}
+					isHeader
+					citiesMap={citiesMap}
+					currentCityCode={currentCityCode}
+				/>
+			</PopUpSlide>
 		);
 	}
 
@@ -469,36 +470,28 @@ class HeaderElements extends React.Component {
 						ampHeight={20}
 					/>
 				</div>
-				<Conditional if={!isBookingFlowPage({ currentPage, location })}>
-					<div className='right'>
-						<HeaderElementSection
-							onClick={this.changeLanguageOnClick}
+				{/* <Conditional if={!isBookingFlowPage({ currentPage, location })}> */}
+				<div className='right'>
+					<HeaderElementSection onClick={this.changeLanguageOnClick}>
+						<GlobeIcon
+							isMobile={true}
+							className='descriptionIcon'
+						/>
+						<span className='elementText'>{languageText}</span>
+					</HeaderElementSection>
+					<HeaderElementSection onClick={this.changeCurrencyOnClick}>
+						<span className='elementText no-margin currency-local-symbol'>
+							{currencyLocalSymbol}
+						</span>
+						<Conditional
+							if={currencyLocalSymbol.trim() !== currency.trim()}
 						>
-							<GlobeIcon
-								isMobile={true}
-								className='descriptionIcon'
-							/>
-							<span className='elementText'>{languageText}</span>
-							{this.getLanguageSelectorModal()}
-						</HeaderElementSection>
-						<HeaderElementSection
-							onClick={this.changeCurrencyOnClick}
-						>
-							<span className='elementText no-margin currency-local-symbol'>
-								{currencyLocalSymbol}
-							</span>
-							<Conditional
-								if={
-									currencyLocalSymbol.trim() !==
-									currency.trim()
-								}
-							>
-								<span className='elementText'>{currency}</span>
-							</Conditional>
-							{this.getCurrencySelectorModal()}
-						</HeaderElementSection>
-					</div>
-				</Conditional>
+							<span className='elementText'>{currency}</span>
+						</Conditional>
+					</HeaderElementSection>
+				</div>
+				{this.getLanguageSelectorModal()}
+				{this.getCurrencySelectorModal()}
 			</MobileHeader>
 		);
 	}

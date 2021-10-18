@@ -11,11 +11,10 @@
 .seat-details-wrapper {
 	padding: 1.2em 0.8em;
 	background-color: white;
-	.-box-shadow(0 3px 6px 0 rgba(0, 0, 0, 0.16));
+	box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
 	display: inline-table;
-	width: 25em;
 	position: relative;
-	margin-bottom: 1.5em;
+	margin-bottom: 1.8em;
 
 	.seat-details {
 		display: flex;
@@ -25,31 +24,9 @@
 			flex-direction: column;
 			flex: 1;
 
-			.seat {
-				font-family: @font-family-bold;
-				font-size: 12px;
-				font-weight: normal;
-				color: @charcoal;
-				line-height: 1.3;
-			}
-
-			.section-name {
-				padding-bottom: 8px;
-			}
-
-			.name {
-				color: #ffbb58;
-			}
-
 			.addInfo {
 				font-family: @font-family;
 				opacity: 0.6;
-			}
-
-			.seat-heading {
-				font-family: @font-family-bold;
-				font-size: 20px;
-				font-weight: 500;
 			}
 
 			.non-visible {
@@ -57,8 +34,6 @@
 			}
 
 			.original-price {
-				font-size: 12px;
-				padding-bottom: 8px;
 				text-decoration: line-through;
 			}
 
@@ -132,14 +107,7 @@
 
 	.seat-description {
 		text-align: initial;
-		padding-top: 8px;
-		.seat {
-			font-family: @font-family-bold;
-			font-size: 12px;
-			font-weight: normal;
-			color: @charcoal;
-			line-height: 1.3;
-		}
+
 		.invalid-seat {
 			color: @core-red;
 		}

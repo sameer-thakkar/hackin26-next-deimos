@@ -84,6 +84,7 @@ CityCollectionsPageElements.getInitialProps = async ({
 
 	return {
 		cityCode: currentCityCode,
+		query,
 		helmetFunctions: {
 			title: getTitle({ store, lang }),
 			canonicalUrl: getLocalizedSelfCanonicalUrl(lang, asPath),

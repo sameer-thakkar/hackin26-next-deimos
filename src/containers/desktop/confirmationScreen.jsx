@@ -3,6 +3,7 @@ import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import Heading from 'Components/common/heading';
 import NonExperienceConfirmationPage from '../common/nonExperienceConfirmationPage';
 import ProductCardList from 'Components/common/productCardList';
@@ -16,21 +17,19 @@ import {
 import { getFirstName } from 'Utils/stringUtils';
 import OrderStatusSection from 'Components/desktop/orderStatusSection';
 import WishlistModal from 'Components/desktop/wishlistModal';
-import ConfirmationPageCTA from 'Components/desktop/confirmationPageCTA';
 import ReadMoreBox from 'Components/common/readMoreBox';
 import HtmlSection from 'Components/common/htmlSection';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
 import PageLoader from 'Components/common/pageLoader';
-import SafeBanner from 'Components/common/safeBanner';
+import SafeBanner from 'Components/common/productPageRevamped/safetyBanner';
+import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import {
 	getAnalyticsFlowType,
 	getQueryStringFromObject,
 	isCityExcludedFromViewingTickets,
 	isComboVariant,
 } from 'Utils/bookingFlowUtils';
-import Logo from '../common/logo';
-import CashbackSection from 'Components/common/cashbackSection';
 import { isBroadwayBTTFProduct } from 'Utils/categoryUtils';
 import { List } from 'immutable';
 import PropTypes from 'prop-types';
@@ -45,7 +44,6 @@ import {
 	SORT_TYPE,
 } from 'Constants/constants';
 import {
-	getProductImage,
 	getTourCityCode,
 	isDigitalExperienceProduct as isDigitalExperienceProductfromProductUtils,
 	isSafetyDetailsExists,
@@ -68,13 +66,11 @@ import {
 } from 'Utils/analytics';
 import { notify } from 'Components/common/notify';
 import {
-	constructCityURL,
 	getConversionTrackingParameterFromUrl,
 	removePageQuery,
 } from 'Utils/urlUtils';
 import { getLocalTimezone } from 'Utils/dateUtils';
 
-import { HandpickedTagSvg } from 'Assets/svg/product';
 import { withReducers } from 'Store/injectReducers';
 import { productStore, similarProductStore } from 'Reducers/product';
 import { productList } from 'Reducers/productList';
@@ -99,11 +95,72 @@ import { discountedFutures } from 'Reducers/discountedFutures';
 import { creditsDiscountedSlabs } from 'Reducers/creditsDiscountedSlabs';
 import { read, write } from 'Utils/localStoreUtils';
 import { getSafetyBannerDescription } from 'Utils/safetyLabelUtils';
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
 
 const VoucherAndFreeTourWrapper = styled.div`
 	position: relative;
-	top: -120px;
-	margin: 1.8em 0 2.8em 4em;
+	margin: 3rem 0 2.8rem 4rem;
+`;
+
+const ProductBookingWrapper = styled.div`
+	margin-top: 9.8rem;
+
+	.confirm-page-heading {
+		.heading > h2 {
+			color: ${colors.GREY_DS.G2};
+			${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
+		}
+	}
+
+	.confirm-ticket-heading .heading h2,
+	.html-section h2 {
+		color: ${colors.GREY_DS.G2};
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
+		font-size: 2.4rem !important;
+		margin-top: 1.2rem;
+	}
+
+	.html-section .html-content {
+		a {
+			color: ${colors.CANDY_1};
+		}
+	}
+
+	.confirm-ticket-heading .heading h2 {
+		margin-top: 0.4rem;
+	}
+
+	.html-content ul li {
+		color: ${colors.GREY_DS.G2};
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
+	}
+
+	.html-content h3,
+	.html-content strong {
+		color: ${colors.GREY_DS.G2};
+	}
+
+	.feed-container {
+		margin: 7.2rem 0 8.45rem;
+
+		.heading {
+			display: none;
+		}
+
+		.heading-desc {
+			span {
+				text-transform: capitalize;
+				${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
+			}
+		}
+	}
+`;
+
+const Divider = styled.div`
+	width: 100%;
+	margin-top: 3rem;
+	border-top: 1px solid ${colors.GREY['E2']};
 `;
 
 class ConfirmationPage extends React.Component {
@@ -410,7 +467,6 @@ class ConfirmationPage extends React.Component {
 		const userName = getFirstName(name);
 		const email = getUserEmailFromUserFields({ userFields });
 		const { phoneNumber } = currentCity;
-		const { showPoweredLogo } = logoConfig;
 		const imageNumber = 1;
 		const {
 			id: itineraryId,
@@ -451,27 +507,7 @@ class ConfirmationPage extends React.Component {
 		});
 
 		return (
-			<div className='product-booking-wrapper'>
-				<div className='booking-page-header'>
-					<img
-						className='product-image-top-banner'
-						role='presentation'
-						src={getProductImage({ product })}
-						alt='banner'
-					/>
-					<div className='booking-slot'>
-						<div className='booking-slot-left logo-container-confirmation'>
-							<Logo
-								confirmationPageLogo={true}
-								clickUrl={constructCityURL(currentCityCode)}
-							/>
-							<Conditional if={showPoweredLogo}>
-								<div className='separator-logo' />
-								<Logo clickUrl='/' showPoweredLogo={true} />
-							</Conditional>
-						</div>
-					</div>
-				</div>
+			<ProductBookingWrapper className='product-booking-wrapper'>
 				<div className='product-page-wrapper product-page-confirm-wrapper'>
 					<div className='product-page-right'>
 						<VoucherAndFreeTourWrapper>
@@ -613,19 +649,10 @@ class ConfirmationPage extends React.Component {
 								/>
 							</ReadMoreBox>
 						</Conditional>
-						<ConfirmationPageCTA phoneNumber={phoneNumber} />
-						<CashbackSection
-							product={product}
-							booking={booking}
-							city={currentCity}
-							user={user}
-							cookies={cookies}
-							host={host}
-						/>
 					</div>
+					<Divider></Divider>
 					<div className='feed-container'>
 						<div className='heading-container'>
-							<HandpickedTagSvg />
 							<Heading
 								heading={strings.DPCP_HANDPICK_ACTIVIY.title}
 								headingDesc={
@@ -638,7 +665,8 @@ class ConfirmationPage extends React.Component {
 					</div>
 					<WishlistModal />
 				</div>
-			</div>
+				<DownloadAppSection isMid={true} />
+			</ProductBookingWrapper>
 		);
 	}
 }

@@ -15,43 +15,56 @@ const DateBlockContainer = styled.div`
 	display: flex;
 	flex-direction: column;
 	height: 7.4em;
-	width: 6.2em;
+	padding: 0.8rem;
 	align-items: center;
 	justify-content: center;
-	&:hover {
-		background-color: ${colors.WISP_PINK};
-		.text {
-			color: ${colors.PINK};
-		}
-	}
 	border-radius: 0.6em;
 	cursor: pointer;
+
+	&:hover {
+		background-color: ${colors.PURPS_LEVEL_10};
+
+		.text {
+			color: ${colors.PURPS};
+		}
+	}
 `;
 
 const ElementSection = styled.div`
-	height: 1.6em;
-	width: 5.4em;
+	width: 5.2em;
 	display: flex;
 	justify-content: center;
 	align-items: center;
+
 	&.date-section {
-		margin: 0.6em 0;
+		margin: 0.4rem 0;
 	}
+
+	.day-name {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
+	}
+
 	.text {
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_SMALL)};
 		color: ${colors.GREY['88']};
 	}
+
 	.date {
 		color: ${colors.GREY['44']};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+
 		&:hover {
-			color: ${colors.PINK};
+			color: ${colors.PURPS};
 		}
 	}
+
 	.price {
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_XS)};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
 		color: ${colors.GREY['66']};
+		margin-top: 0.6rem;
+
 		&:hover {
-			color: ${colors.PINK};
+			color: ${colors.PURPS};
 		}
 	}
 `;

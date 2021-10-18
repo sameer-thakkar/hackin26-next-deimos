@@ -248,15 +248,18 @@ export const HourGlassSvg = props => (
 
 export const BoltIconSvg = props => {
 	return (
-		<svg viewBox='0 0 28 29' {...props}>
-			<g fill='none' fillRule='evenodd'>
-				<path fill='#FAFAFA' d='M0 0h28v28H0z' />
-				<path
-					fill='#EC9D05'
-					fillRule='nonzero'
-					d='M17.732 0L6 15.95h7.083L10.648 29 23 13.05h-7.083z'
-				/>
-			</g>
+		<svg
+			xmlns='http://www.w3.org/2000/svg'
+			width='16'
+			height='16'
+			fill='none'
+			viewBox='0 0 16 16'
+			{...props}
+		>
+			<path
+				fill='#FFBC00'
+				d='M8.667 1.333L2 9.333h6l-.667 5.334 6.667-8H8l.667-5.334z'
+			></path>
 		</svg>
 	);
 };
@@ -322,21 +325,21 @@ export const PlusIcon = ({ disabled }) => (
 			cx='16'
 			cy='16'
 			r='16'
-			fill={disabled ? '#F8F8F8' : '#FDE8EC'}
+			fill={disabled ? '#F8F8F8' : '#F3E9FF'}
 		/>
 		<line
 			x1='16.5'
 			y1='23'
 			x2='16.5'
 			y2='8'
-			stroke={disabled ? '#BDBDBD' : '#EC1943'}
+			stroke={disabled ? '#BDBDBD' : '#8000ff'}
 		/>
 		<line
 			x1='24'
 			y1='15.5'
 			x2='9'
 			y2='15.5'
-			stroke={disabled ? '#BDBDBD' : '#EC1943'}
+			stroke={disabled ? '#BDBDBD' : '#8000ff'}
 		/>
 	</svg>
 );
@@ -354,14 +357,33 @@ export const MinusIcon = ({ disabled }) => (
 			cx='16'
 			cy='16'
 			r='16'
-			fill={disabled ? '#F8F8F8' : '#FDE8EC'}
+			fill={disabled ? '#F8F8F8' : '#F3E9FF'}
 		/>
 		<line
 			x1='24'
 			y1='15.5'
 			x2='9'
 			y2='15.5'
-			stroke={disabled ? '#BDBDBD' : '#EC1943'}
+			stroke={disabled ? '#BDBDBD' : '#8000ff'}
 		/>
+	</svg>
+);
+
+export const CrossCircle = props => (
+	<svg
+		xmlns='http://www.w3.org/2000/svg'
+		width='16'
+		height='16'
+		fill='none'
+		viewBox='0 0 16 16'
+		{...props}
+	>
+		<circle cx='8' cy='8' r='7' stroke='#444'></circle>
+		<path
+			stroke='#444'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+			d='M10.67 5L5 10.67M5 5l5.67 5.67'
+		></path>
 	</svg>
 );

@@ -1,9 +1,82 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 
 import { CancelSvg } from 'Assets/svg/product';
 import Conditional from 'Components/common/conditional';
+
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+
+const CorePopupSlideStyled = styled.div`
+	${({ isSelectorModal }) =>
+		isSelectorModal &&
+		` 
+	.core-popup-slide-body {
+		border-radius: 2rem 2rem 0px 0px;
+
+		.selector-modal {
+			height: 100%;
+		}
+
+		.selection-list {
+			height: calc(100% - 11.1rem);
+			overflow: auto;
+			padding: 0 2.4rem;
+		}
+
+		.modal-header {
+			width: 100vw;
+		}
+
+		.search-bar {
+			height: 5.2rem;
+			width: calc(100vw - 4.8rem);
+			border-radius: 0.8rem;
+			border: 1px solid ${colors.GREY_DS.G6};
+			background: ${colors.WHITE};
+			margin: 0 auto 0.8rem;
+
+			.search-icon {
+				margin: 0 1rem 0 1.8rem;
+				width: 1.2rem;
+				height: 1.2rem;
+				fill: ${colors.GREY_DS.G2};
+			}
+
+			input {
+				background: ${colors.WHITE};
+				color: ${colors.GREY_DS.G4a};
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+			}
+		}
+
+		.selector-modal .close-icon {
+			display: none;
+		}
+
+		.selector-modal {
+			padding: 1.5rem 0 0;
+
+			.selection-list-item {
+				padding: 1.6rem 0;
+				border-bottom: 1px solid ${colors.GREY_DS.G6};
+
+				span {
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+				}
+
+				.selected-check {
+					width: 2rem;
+					height: 2rem;
+				}
+			}
+		}
+	}`}
+`;
 
 class PopUpSlide extends React.Component {
 	/**
@@ -31,6 +104,8 @@ class PopUpSlide extends React.Component {
 			children,
 			isCategoriesModal,
 			isFiltersModal,
+			isSelectorModal,
+			ContainerClassName,
 		} = this.props;
 		const contentClassName = classNames({
 			'core-popup-slide-body': true,
@@ -38,13 +113,22 @@ class PopUpSlide extends React.Component {
 			'modal-filters-selection': isFiltersModal,
 		});
 		return (
-			<div
-				className={`core-popup-container ${
+			<CorePopupSlideStyled
+				isSelectorModal
+				className={`core-popup-container ${ContainerClassName} ${
 					visible ? 'core-popup-show' : ''
 				}`}
 			>
 				<div className='core-popup-background' />
-				<Conditional if={!(isCategoriesModal || isFiltersModal)}>
+				<Conditional
+					if={
+						!(
+							isCategoriesModal ||
+							isFiltersModal ||
+							isSelectorModal
+						)
+					}
+				>
 					<div className='core-popup-slide-header'>
 						<span className='core-popup-slide-heading'>
 							{heading}
@@ -55,12 +139,18 @@ class PopUpSlide extends React.Component {
 					</div>
 				</Conditional>
 				<div className={contentClassName}>
-					<Conditional if={isCategoriesModal || isFiltersModal}>
+					<Conditional
+						if={
+							isCategoriesModal ||
+							isFiltersModal ||
+							isSelectorModal
+						}
+					>
 						<div className={'top-notch'} />
 					</Conditional>
 					{children}
 				</div>
-			</div>
+			</CorePopupSlideStyled>
 		);
 	}
 }
@@ -72,6 +162,7 @@ PopUpSlide.propTypes = {
 	onClose: PropTypes.func,
 	isCategoriesModal: PropTypes.bool,
 	isFiltersModal: PropTypes.bool,
+	isSelectorModal: PropTypes.bool,
 };
 
 export default PopUpSlide;

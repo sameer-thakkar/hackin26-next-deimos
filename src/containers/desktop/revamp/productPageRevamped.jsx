@@ -25,12 +25,12 @@ import SelectedVariantBar from 'Components/desktop/selectedVariantBar';
 import VariantCardList from 'Components/common/variantCardList';
 import Conditional from 'Components/common/conditional';
 import FloatingRibbon from 'Components/common/productCardRibbon';
-import SafeFlag from 'Components/common/safeFlag';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import RenderOneOf from 'Components/common/renderOneOf';
 import ProductOverview from 'Components/desktop/productPageRevamped/productOverview';
 import VideoCarousel from 'Components/desktop/productPageRevamped/videoCarousel';
 import SafetyBanner from 'Components/common/productPageRevamped/safetyBanner';
+import DownloadAppSection from 'Components/desktop/downloadAppSection';
 
 /* Utilities */
 import {
@@ -125,7 +125,7 @@ const MarginTopWrapper = styled.div`
 `;
 
 const RightColumnWrapper = styled.div`
-	width: 28.3rem;
+	width: 28.2rem;
 `;
 
 const StickyWrapper = styled.div`
@@ -134,7 +134,7 @@ const StickyWrapper = styled.div`
 `;
 
 const SimilarProductsContainer = styled.div`
-	margin: 6rem 0;
+	margin: 7.2rem 0;
 `;
 
 const SimilarProductsListWrapper = styled.div`
@@ -443,7 +443,7 @@ class ProductPageElements extends ProductPageBase {
 										isDigitalExperienceProduct,
 									]}
 								>
-									<SafeFlag shadow isProductPage />
+									{/* <SafeFlag shadow isProductPage /> */}
 									<FloatingRibbon string={strings.ONLINE} />
 									<FreeCancellationRibbon
 										isProductPage
@@ -663,6 +663,7 @@ class ProductPageElements extends ProductPageBase {
 						onClick={this.handleVariantBarClick}
 					/>
 				</Conditional>
+				<DownloadAppSection isMid={true} />
 			</div>
 		);
 	}

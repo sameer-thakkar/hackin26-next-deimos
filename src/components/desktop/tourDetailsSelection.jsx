@@ -148,7 +148,7 @@ const NextButton = styled.button`
 	width: 40rem;
 	padding: 1.2rem 0;
 	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
-	background-color: ${colors.PINK};
+	background-color: ${colors.PURPS};
 	color: ${colors.WHITE};
 	border-radius: 4px;
 	cursor: pointer;

@@ -1,28 +1,27 @@
 import React from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
-
 import LSpan from './localizedTags/localizedSpan';
 import Conditional from './conditional';
 
-import { RoundedTickSvg } from 'Assets/svg/product';
+import { CheckMarkSvg } from 'Assets/svg/tourListPage';
 import colors from 'Static/typography/colors';
 import { getFontDetailsByLabel } from '@headout/aer';
 import TYPE_LABELS from 'Static/typography/labels';
 import fonts from 'Static/typography/fonts';
 
 const CheckboxWrapper = styled.div`
-	margin-top: 1.5rem;
+	margin-top: 2rem;
 	display: flex;
 	user-select: none;
 
 	.checkbox {
 		width: 2em;
 		height: 2em;
-		border: 1px solid ${colors.GREY.C4};
+		border: 1px solid ${colors.GREY_DS.G2};
 		background-color: ${colors.WHITE};
 		flex-shrink: 0;
-		margin: 0 1rem 0 0;
+		margin: 0.3em 1em 0 0;
 		cursor: pointer;
 		display: flex;
 		justify-content: center;
@@ -36,8 +35,8 @@ const CheckboxWrapper = styled.div`
 		}
 
 		&.checked {
-			background-color: ${colors.PINK};
-			border: 1px solid ${colors.PINK};
+			background-color: ${colors.PURPS};
+			border: 1px solid ${colors.PURPS};
 		}
 	}
 
@@ -55,7 +54,7 @@ const Checkbox = ({ text, checked, onToggle, className }) => (
 			onClick={onToggle}
 		>
 			<Conditional if={checked}>
-				<RoundedTickSvg />
+				<CheckMarkSvg />
 			</Conditional>
 		</div>
 		<LSpan className={`label ${className}`}>{text}</LSpan>

@@ -107,9 +107,9 @@ const BannerCarouselElements = ({ banners, currentPage }) => {
 	// to calculate dots position according to the size of the viewport
 	const setPagerPosition = debounce(() => {
 		const slickListWidth = document.querySelector('.slick-list')
-				.offsetWidth,
+				?.offsetWidth,
 			centerSlideWidth = document.querySelector('.slick-center')
-				.offsetWidth;
+				?.offsetWidth;
 		const position = (slickListWidth - centerSlideWidth) / 2;
 		setDotsPosition(position);
 	}, 200);

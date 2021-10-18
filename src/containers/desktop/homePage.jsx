@@ -12,12 +12,12 @@ import CityCardList from 'Components/common/cityCardListV2';
 import ProductCardList from 'Components/common/productCardList';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ViewAllLink from 'Components/desktop/viewAllLink';
-import DownloadSection from 'Components/desktop/downloadSection';
 import UniversalSearchStrip from 'Components/common/universalSearchStrip';
 import BannerCarousel from 'Components/desktop/bannerCarousel';
 import WishlistModal from 'Components/desktop/wishlistModal';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import ThingsToDoSection from 'Components/desktop/thingsToDoSection';
+import DownloadAppSection from 'Components/desktop/downloadAppSection';
 
 /* Constants */
 import {
@@ -39,7 +39,6 @@ import { getExitIntentConfiguration } from 'Utils/analytics';
 
 /* Styled Components */
 const SpaceBlock = styled.div`
-	width: 100vw;
 	height: ${props => props.space}rem;
 `;
 
@@ -87,6 +86,7 @@ class HomePage extends React.Component {
 			return null;
 		}
 		const { lang } = query;
+
 		return (
 			<div className='feed-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
@@ -104,7 +104,7 @@ class HomePage extends React.Component {
 					searchBarDropdownStatus={searchBarDropdownStatus}
 					handleSearchBarDropdown={handleSearchBarDropdown}
 				/>
-				<SpaceBlock space={5.6} />
+				<SpaceBlock space={4} />
 				<div className='core-column-container'>
 					<FeedSectionHeader title={strings.HOME_PAGE.CITIES_HEADING}>
 						<ViewAllLink
@@ -144,8 +144,8 @@ class HomePage extends React.Component {
 					cityCode={GLOBAL_CITY_CODE}
 					lang={lang}
 				/>
-				<SpaceBlock space={9.6} />
-				<DownloadSection />
+				<SpaceBlock space={6} />
+				<DownloadAppSection isMid={true} />
 				<WishlistModal />
 			</div>
 		);

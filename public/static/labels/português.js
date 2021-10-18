@@ -202,6 +202,8 @@ export const PT = {
 		MINUTE: 'min',
 		MINUTES: 'min',
 	},
+	SM_SOLD_OUT: 'Esgotado',
+	SM_REMOVE: 'Remover',
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
 		normal: 'Ingressos não disponíveis',
@@ -694,7 +696,7 @@ export const PT = {
 	],
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: 'Mais de 5 milhões',
+			title: 'Mais de 9 milhões',
 			description:
 				'de clientes satisfeitos com mais de 10 mil experiências',
 		},
@@ -943,6 +945,8 @@ export const PT = {
 
 	LANGUAGE: 'Idioma',
 	CURRENCY: 'Moeda',
+	SELECT_LANGUAGE: 'Selecionar idioma',
+	SELECT_CURRENCY: 'Selecionar moeda',
 
 	// Search Bar
 	SEARCH_BAR: {
@@ -962,6 +966,10 @@ export const PT = {
 		PREV: 'Passadas',
 		MANAGE: 'Gerencie suas reservas futuras e passadas',
 		WISHLISTS: 'Lista de desejos',
+		SETTINGS: 'Configurações',
+		LEGAL: 'Informações legais',
+		FAQ_SHORT: 'Preguntas frequentes',
+		MY_ACCOUNT: 'Minha conta',
 	},
 	// CVR Boosters
 	CVRB: {
@@ -1190,7 +1198,7 @@ export const PT = {
 			'Cancele gratuitamente até as {0} do dia {1} de {2} de {3}',
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Bem-vindo(a) 👋',
+		TITLE: 'Bem-vindo(a)',
 		SUBTITLE:
 			'Faça login para obter Cashback em créditos, ofertas únicas e descontos exclusivos',
 		CONTINUE_BROWSING: 'Continue navegando',
@@ -1898,6 +1906,9 @@ export const PT = {
 	SHOW_ALL: 'Show all',
 	SELECTED: 'Selecionada',
 	NEXT_AVAILABLE: 'Próxima disponibilidade em',
+
+	// Long Form Content
+	LFC_FALLBACK_SUFFIX: 'Guia {0}',
 
 	// Help Page
 	HELP_PAGE: {

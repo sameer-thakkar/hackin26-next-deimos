@@ -2,6 +2,8 @@ import React from 'react';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import { strings } from 'Constants/strings';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import InputFieldValidated from 'Components/common/inputFieldValidated';
@@ -14,6 +16,66 @@ import { getHost } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { LOGIN_TYPE, QUERY_PARAM } from 'Constants/constants';
 import { trackEvent } from 'Utils/analytics';
+import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const EmailLoginBoxWrapper = styled.div`
+	h3 {
+		color: ${colors.GREY_DS.G2};
+		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
+	}
+
+	.input-field-validated-wrapper {
+		margin-top: 0.8rem;
+
+		input {
+			padding: 1.6rem 1.4rem;
+			height: 4.8rem;
+			border: 1px solid ${colors.GREY_DS.G6};
+			border-radius: 0.4rem;
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+
+			&::placeholder {
+				color: ${colors.GREY_DS.G4a};
+			}
+		}
+	}
+
+	.error-feedback {
+		color: ${colors.WARNING_RED};
+	}
+
+	p.notranslate {
+		color: ${colors.GREY_DS.G3};
+		margin-top: 0.8rem;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+	}
+
+	.send-email-button {
+		width: 100%;
+		text-align: center;
+		background: ${colors.PURPS};
+		margin-top: 1.6rem;
+		padding: 1.1rem 0 1.3rem;
+		border-radius: 0.8rem;
+
+		span {
+			color: ${colors.WHITE};
+			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
+		}
+
+		&.disabled {
+			cursor: default;
+			background: ${colors.GREY.F0};
+			pointer-events: none;
+
+			span {
+				color: ${colors.GREY_DS.G5};
+			}
+		}
+	}
+`;
 
 class EmailLoginBoxSection extends React.Component {
 	state = {
@@ -72,8 +134,9 @@ class EmailLoginBoxSection extends React.Component {
 	render() {
 		const { isSending, email } = this.state;
 		return (
-			<div className='email-login-box-wrapper'>
+			<EmailLoginBoxWrapper className='email-login-box-wrapper'>
 				<LH3>{strings.CNF_CONTINUE.TITLE.EMAIL}</LH3>
+				<LP>{strings.EMAIL_LOGIN.FIELD_DESC}</LP>
 				<InputFieldValidated
 					className='email-login-input-field'
 					placeholder={strings.EMAIL_LOGIN.PLACEHOLDER}
@@ -87,7 +150,6 @@ class EmailLoginBoxSection extends React.Component {
 					validationFunc={checkEmail}
 					type='email'
 				/>
-				<LP>{strings.EMAIL_LOGIN.FIELD_DESC}</LP>
 				<button
 					className={`send-email-button ${
 						isSending ? 'disabled' : ''
@@ -96,7 +158,7 @@ class EmailLoginBoxSection extends React.Component {
 				>
 					<LSpan>{strings.EMAIL_LOGIN.SEND_LINK}</LSpan>
 				</button>
-			</div>
+			</EmailLoginBoxWrapper>
 		);
 	}
 }

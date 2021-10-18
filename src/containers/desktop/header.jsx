@@ -128,7 +128,7 @@ const HeaderWrapperStyled = styled.div`
 			flex: 1;
 			align-items: center;
 			justify-content: space-between;
-			margin-bottom: 2.8em;
+			margin-bottom: 1.6rem;
 
 			.logo-wrapper {
 				margin-right: 1.6em;
@@ -159,7 +159,7 @@ const HeaderWrapperStyled = styled.div`
 				margin-left: 4em;
 
 				&:hover {
-					color: ${colors.PINK};
+					color: ${colors.PURPS};
 				}
 			}
 
@@ -176,7 +176,7 @@ const HeaderWrapperStyled = styled.div`
 
 		.highlightText {
 			svg line {
-				stroke: ${colors.PINK} !important;
+				stroke: ${colors.PURPS} !important;
 			}
 		}
 
@@ -184,7 +184,6 @@ const HeaderWrapperStyled = styled.div`
 			display: flex;
 			justify-content: space-between;
 			align-items: start;
-			margin-top: -1.2rem;
 			height: 4.8rem;
 			transition: all 0.3s linear 0s;
 			animation: ${OverflowAnimation} 300ms 1;
@@ -210,14 +209,14 @@ const HeaderWrapperStyled = styled.div`
 				&:hover {
 					.categories-dropdown-large-text {
 						svg path {
-							stroke: ${colors.PINK};
+							stroke: ${colors.PURPS};
 						}
 
 						svg line {
-							stroke: ${colors.PINK} !important;
+							stroke: ${colors.PURPS} !important;
 						}
 
-						color: ${colors.PINK};
+						color: ${colors.PURPS};
 					}
 				}
 			}
@@ -276,7 +275,7 @@ const HeaderWrapperStyled = styled.div`
 
 			&:hover {
 				span.header-element-text {
-					color: ${colors.PINK} !important;
+					color: ${colors.PURPS} !important;
 				}
 			}
 
@@ -289,11 +288,11 @@ const HeaderWrapperStyled = styled.div`
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 
 				&:hover {
-					color: ${colors.PINK};
+					color: ${colors.PURPS};
 				}
 
 				&:hover {
-					color: ${colors.PINK};
+					color: ${colors.PURPS};
 				}
 			}
 		}
@@ -302,7 +301,7 @@ const HeaderWrapperStyled = styled.div`
 
 const HeaderElementSection = styled.div`
 	display: flex;
-	margin-left: 0.6em;
+	margin-left: 0.8rem;
 	cursor: pointer;
 	padding: 0.9rem 1.2rem 1.1rem;
 	position: relative;
@@ -325,7 +324,8 @@ const HeaderElementSection = styled.div`
 		margin-left: 0;
 	}
 
-	&:hover {
+	&:hover,
+	&.selected {
 		background: ${colors.GREY['F8']};
 		border-radius: 0.4em;
 	}
@@ -356,13 +356,17 @@ const DropdownContainer = styled.div`
 	top: 4.8em;
 	background: ${colors.WHITE};
 	border-radius: 0.4em;
-	border: 1px solid ${colors.GREY.E2};
 	padding: 1.2em 0;
 	left: 0;
 	width: max-content;
 	z-index: 99999;
 	max-height: 60em;
-	overflow-y: scroll;
+	overflow-y: auto;
+	box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
+
+	&.language-selector {
+		width: 18rem;
+	}
 
 	&.fixed-width {
 		width: 14.8em;
@@ -380,10 +384,11 @@ const DropdownContainer = styled.div`
 		border: 0;
 		padding: 0;
 		transition: height 200ms ease-in-out !important;
+		box-shadow: none;
 	}
 
 	&.show-app-section {
-		height: 25.5rem;
+		height: 38.6rem;
 		border-bottom: 1px solid ${colors.GREY['E2']};
 	}
 
@@ -401,6 +406,7 @@ const DropdownContainer = styled.div`
 			background-color: ${colors.GREY['75']};
 		}
 	}
+
 	&.hidden {
 		display: none;
 	}
@@ -414,11 +420,11 @@ const AppDownloadSection = styled.div`
 
 	&:hover {
 		.elementText {
-			color: ${colors.PINK};
+			color: ${colors.PURPS};
 		}
 
 		svg path {
-			stroke: ${colors.PINK};
+			stroke: ${colors.PURPS};
 		}
 	}
 
@@ -776,7 +782,8 @@ class HeaderElements extends React.Component {
 		return (
 			doesCurrentRouteIncludeString('buy-gift-credits', location) ||
 			doesCurrentRouteIncludeString('/cities', location) ||
-			doesCurrentRouteIncludeString('bilink-generator', location)
+			doesCurrentRouteIncludeString('bilink-generator', location) ||
+			doesCurrentRouteIncludeString('/confirmation', location)
 		);
 	};
 
@@ -850,7 +857,6 @@ class HeaderElements extends React.Component {
 						<Conditional
 							if={
 								showSearch &&
-								showHeaderSecondRow &&
 								currentPage !== PAGE_TYPE.CITY &&
 								currentPage !== PAGE_TYPE.HOME
 							}
@@ -878,6 +884,9 @@ class HeaderElements extends React.Component {
 								<GhostViewSection />
 							</Conditional>
 							<HeaderElementSection
+								className={
+									showLanguageDropdown ? 'selected' : ''
+								}
 								onClick={() => this.setShowLanguageDropdown()}
 							>
 								<GlobeIcon className='descriptionIcon' />
@@ -885,9 +894,9 @@ class HeaderElements extends React.Component {
 									{languageText}
 								</span>
 								<DropdownContainer
-									className={
+									className={`language-selector ${
 										!showLanguageDropdown ? 'hidden' : ''
-									}
+									}`}
 								>
 									<LanguageSelector
 										location={location}
@@ -901,6 +910,9 @@ class HeaderElements extends React.Component {
 								</DropdownContainer>
 							</HeaderElementSection>
 							<HeaderElementSection
+								className={
+									showCurrencyDropdown ? 'selected' : ''
+								}
 								onClick={() => this.setShowCurrencyDropdown()}
 							>
 								<span className='elementText no-margin'>

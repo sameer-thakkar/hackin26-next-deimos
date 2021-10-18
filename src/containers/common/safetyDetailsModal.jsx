@@ -160,6 +160,7 @@ const SafetyDetailsSection = styled.div`
 	grid-template-areas:
 		'heading image'
 		'sub-heading image';
+
 	@media (max-width: 768px) ${({ isMobile }) => (isMobile ? ', all' : '')} {
 		padding: 0 1.6em;
 	}

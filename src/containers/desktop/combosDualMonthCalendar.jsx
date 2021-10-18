@@ -64,7 +64,7 @@ const CalendarWrapper = styled.div`
 	${DateBigWrapper}:hover {
 		.date-label,
 		.price {
-			color: ${colors.PINK};
+			color: ${colors.PURPS};
 		}
 	}
 	${DateBigWrapper}.unavailable {

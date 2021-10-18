@@ -32,7 +32,7 @@
 	],
 	"start_url": "/",
 	"theme_color": "#ffffff",
-	"background_color": "#ec1943",
+	"background_color": "#8000ff",
 	"display": "standalone",
 	"gcm_sender_id": "393639346798",
 	"permissions": ["gcm"]

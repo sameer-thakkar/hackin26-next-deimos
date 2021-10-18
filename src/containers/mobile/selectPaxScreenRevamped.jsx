@@ -72,10 +72,10 @@ const PaxSelectionWrapper = styled.div`
 		.action-handle {
 			svg:not(.disabled-icon) {
 				circle {
-					fill: ${colors.PALE_PINK};
+					fill: ${colors.PURPS_LEVEL_10};
 				}
 				line {
-					stroke: ${colors.PINK};
+					stroke: ${colors.PURPS};
 				}
 			}
 		}

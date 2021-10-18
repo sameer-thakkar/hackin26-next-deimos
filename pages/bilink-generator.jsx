@@ -109,7 +109,7 @@ const GenerateButton = styled.div`
 const ButtonWrapper = styled.div`
 	margin: 1.6em 2.4em;
 	height: 4.8em;
-	background: ${colors.PINK};
+	background: ${colors.PURPS};
 	border-radius: 4px;
 	display: flex;
 	justify-content: center;

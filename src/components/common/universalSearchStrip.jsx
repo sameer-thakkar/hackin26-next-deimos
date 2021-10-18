@@ -3,9 +3,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { connect } from 'react-redux';
-import withCookies from 'HOC/withCookies';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
+import withCookies from 'HOC/withCookies';
 
 /* Components/Containers */
 import UniversalSearch from './universalSearch';
@@ -23,6 +23,7 @@ import { AlgoliaSearchContext } from 'Contexts/algoliaSearchContext';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
 
 const UniversalSearchStripStyled = styled.div`
 	:not(.mid-location) {
@@ -30,6 +31,7 @@ const UniversalSearchStripStyled = styled.div`
 			margin: auto;
 			height: 4.8rem !important;
 			border-radius: 0.8rem !important;
+			border: 1px solid ${colors.GREY['E2']};
 
 			input {
 				width: 80% !important;

@@ -230,6 +230,11 @@ class MyDocument extends Document {
 						href={favicon}
 						sizes='16x16'
 					/>
+					<link
+						rel='icon'
+						href='/static/favicons/favicon-dynamic.svg'
+						sizes='192x192'
+					/>
 					<link rel='shortcut icon' href={favicon} />
 					{isWhitelabelHost ? null : (
 						<link

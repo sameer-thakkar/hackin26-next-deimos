@@ -62,7 +62,7 @@ const CalendarContainerDualMonth = styled.div`
 	background: none;
 	z-index: 999;
 	background: white;
-	border-radius: 0.8em;
+	border-radius: 0.8rem;
 	box-shadow: 0px -1px 2px rgba(0, 0, 0, 0.08),
 		0px 4px 8px rgba(0, 0, 0, 0.12);
 	min-height: 30em;
@@ -70,7 +70,8 @@ const CalendarContainerDualMonth = styled.div`
 
 	&.single-month {
 		.first-month {
-			min-width: 41em;
+			min-width: 40.5rem;
+			padding-right: 0;
 		}
 
 		.next-month {
@@ -91,7 +92,7 @@ const CalendarContainerDualMonth = styled.div`
 const CalendarWrapperDualMonth = styled.div`
 	display: flex;
 	flex-direction: column;
-	width: 27vw;
+	width: 40.5rem;
 	z-index: 9999;
 
 	&.first-month {
@@ -157,15 +158,13 @@ const MonthTitle = styled.div`
 	}
 
 	.monthName {
-		font-size: 1.8em;
-		line-height: 0.94em;
-		font-weight: 500;
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		color: ${colors.GREY['66']};
 		text-transform: capitalize;
 		margin-left: 2.4rem;
 
 		&.first {
-			margin-left: 4rem;
+			margin-left: 3.2rem;
 		}
 	}
 `;
@@ -187,20 +186,18 @@ const CalendarBody = styled.div`
 	z-index: 999;
 	padding: ${props =>
 		props.isFirstMonth
-			? '1.6rem 2rem 2.4rem 3.2rem'
-			: '1.6rem 3.2rem 2.4rem 2rem'};
+			? '1.6rem 1.2rem 2.4rem 3.2rem'
+			: '1.6rem 3.2rem 2.4rem 1.2rem'};
 
 	.day-list-container-dual-month {
 		.day-list {
 			display: flex;
-			margin-top: 1.78em;
+			margin: 1.2rem 0 0.8rem;
 			.day-wrapper {
 				text-align: center;
 				width: 14.28%;
 				span {
-					font-size: 1.5em;
-					line-height: 1.25em;
-					font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+					${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 					color: ${colors.GREY['44']};
 				}
 			}

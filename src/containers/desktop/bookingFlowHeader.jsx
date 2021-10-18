@@ -45,23 +45,34 @@ const HeaderElementSection = styled.div`
 		width: 1.6em;
 		height: 1.6em;
 	}
+
 	.elementText {
 		color: ${colors.GREY['66']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 		margin-left: 0.4rem;
 	}
+
 	.no-margin {
 		margin-left: 0;
 	}
+
 	&:hover {
 		background: ${colors.GREY['F8']};
 		border-radius: 0.4rem;
 	}
+
 	.helpIcon {
 		width: 1.6rem;
 		height: 1.6rem;
 	}
 `;
+
+const CheckoutHeader = styled.div`
+	.core-loading-dots {
+		margin: 0 0 0 24px !important;
+	}
+`;
+
 class BookingFlowHeaderElement extends React.Component {
 	getFeedClickUrl = () => {
 		const {
@@ -94,7 +105,7 @@ class BookingFlowHeaderElement extends React.Component {
 			booking: { instantCheckout },
 		} = this.props;
 		return (
-			<div
+			<CheckoutHeader
 				id='checkout-header'
 				className='border-b-default border-b border-chalk sticky z-full w-full bg-white min-width-1248'
 				style={{ top: 0, zIndex: 999 }}
@@ -161,7 +172,7 @@ class BookingFlowHeaderElement extends React.Component {
 						</Container>
 					</ContainerItem>
 				</Container>
-			</div>
+			</CheckoutHeader>
 		);
 	}
 }

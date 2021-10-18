@@ -1,10 +1,17 @@
 @import 'common';
 
 .circular-categories-wrapper {
-	padding: 0 1em 1em;
+	padding: 0 1.8em 1em;
 	white-space: nowrap;
 	overflow: auto;
 	-webkit-overflow-scrolling: touch;
+
+	-ms-overflow-style: none; /* Internet Explorer 10+ */
+	scrollbar-width: none; /* Firefox */
+
+	&::-webkit-scrollbar {
+		display: none; /* Safari and chrome */
+	}
 
 	.circular-category-wrapper {
 		float: none;
@@ -45,7 +52,7 @@
 			align-items: center;
 			position: absolute;
 			top: 0.8em;
-			right: 2em;
+			right: 2.4em;
 			&.city-feed-page {
 				top: 1.8em;
 			}
@@ -54,7 +61,7 @@
 				display: flex;
 				align-items: center;
 				text-decoration: none;
-				svg{
+				svg {
 					margin-left: 0.2857142857em;
 					width: 0.8571428571em;
 					height: 0.8571428571em;

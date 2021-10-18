@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 import { getDuration } from 'Utils/tourUtils';
-import { DurationIconSvg } from 'Assets/svg/mobile/bookingPage';
+import { ClockCircleSvg } from 'Assets/svg/mobile/bookingPage';
 
 class DurationText extends React.PureComponent {
 	static propTypes = {
@@ -19,7 +19,7 @@ class DurationText extends React.PureComponent {
 		if (!duration) return null;
 		return (
 			<div className='tour-info-text'>
-				<DurationIconSvg />
+				<ClockCircleSvg />
 				<span className='info-text'>
 					{getDuration(duration, inventoryType)}
 				</span>

@@ -37,11 +37,8 @@
 	.product-confirm-left {
 		overflow: hidden;
 		min-height: 25em;
-		border-bottom: 1px solid rgba(186, 186, 186, 0.3);
 
 		.payment-confirm {
-			padding: 3em 15em 0 0;
-
 			p {
 				font-size: 1.6em !important;
 				margin: 1em 0;
@@ -75,7 +72,7 @@
 
 	.cashback-confirm,
 	.payment-confirm {
-		padding: 3em 1em 0 0;
+		padding: 3em 1em 0;
 
 		.cashback-svg,
 		.payment-svg {
@@ -164,16 +161,7 @@
 	}
 
 	.desktop-order-status-wrapper {
-		margin: 4em -3.6em;
-
-		.order-popup-status {
-			// increased the font size to increase all the sizes for status in confirmation page only
-			font-size: 1.25em;
-
-			.sub-status-text {
-				margin-top: 0 !important;
-			}
-		}
+		margin: 3.2em -3.6em 4.8rem;
 	}
 
 	.ticket-details-section {
@@ -214,7 +202,7 @@
 
 .credits-share-wrapper {
 	height: 11.5em;
-	background-image: linear-gradient(117deg, #fd6280, #ec1943);
+	background: @purps;
 	border-radius: 3px;
 
 	.credits-share {

@@ -10,12 +10,12 @@ import { formatPrice } from 'Utils/gen';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const selectedAndHoveredDate = css`
-	border-radius: 0.8rem;
-	background-color: ${colors.PALE_PINK};
+	border-radius: 0.4rem;
+	background-color: ${colors.PURPS_LEVEL_10};
 
 	.date-label span,
 	.price {
-		color: ${colors.PINK};
+		color: ${colors.PURPS};
 	}
 `;
 
@@ -52,6 +52,7 @@ export const DateBigWrapper = styled.div`
 		border: none;
 		cursor: auto;
 	}
+
 	&.unavailable {
 		pointer-events: none;
 		cursor: auto;
@@ -59,6 +60,7 @@ export const DateBigWrapper = styled.div`
 			color: ${colors.GREY.C4};
 		}
 	}
+
 	&.selected-date {
 		${selectedAndHoveredDate}
 	}
@@ -66,7 +68,6 @@ export const DateBigWrapper = styled.div`
 
 const PriceWrapper = styled.div`
 	width: 100%;
-	/* margin-top: -0.2em; */
 
 	${props =>
 		props.unavailable &&
@@ -79,10 +80,10 @@ const PriceWrapper = styled.div`
 const Price = styled.div`
 	display: inline-block;
 	margin-top: 0.4rem;
+
 	.price {
 		color: ${colors.GREY['66']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
-		letter-spacing: 0.02em;
 		word-wrap: break-word;
 	}
 `;

@@ -36,7 +36,7 @@ const MoreDatesButtonWrapper = styled.div`
 	margin-top: 1.2rem;
 	border: 1px solid ${colors.WHITE};
 	background-color: ${props =>
-		props.isSelected ? colors.PALE_PINK : colors.WHITE};
+		props.isSelected ? colors.PURPS_LEVEL_10 : colors.WHITE};
 	cursor: pointer;
 	border-radius: 8px;
 	position: relative;
@@ -70,7 +70,7 @@ const MoreDatesButtonWrapper = styled.div`
 	&:hover {
 		border: 1px solid ${colors.GREY['DA']};
 		border-color: ${props =>
-			props.isSelected ? colors.PINK : colors.GREY['DA']};
+			props.isSelected ? colors.PURPS : colors.GREY['DA']};
 	}
 
 	svg {

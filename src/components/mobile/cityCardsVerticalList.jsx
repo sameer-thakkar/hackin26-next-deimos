@@ -3,13 +3,14 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import Link from 'next/link';
+import { getFontDetailsByLabel } from '@headout/aer';
 /* Components/Containers */
 import LazyImage from 'Components/common/lazyImage';
 /* Utilities */
 import { getCityPageHref, getCityUrl } from 'Utils/cityUtils';
 /* Typography */
-import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 import Conditional from 'Components/common/conditional';
 
 /* Styled Components */
@@ -18,21 +19,22 @@ const CardListWrapper = styled.div`
 `;
 
 const SectionHeading = styled.h2`
-	margin-bottom: 0.8em;
-	font-size: 2em;
-	font-family: ${fonts.GRAPHIK};
-	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-	color: ${colors.GREY['44']};
-	line-height: 1.4em;
+	margin-bottom: 2.4rem;
+	color: ${colors.GREY_DS.G2};
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 `;
 
 const CityCardLink = styled.a`
 	display: flex;
-	margin-bottom: 1.14em;
+	margin-bottom: 1.6rem;
+
 	img {
 		border-radius: 0.4em;
+		width: 6rem;
+		height: 6rem;
 		max-width: fit-content;
 	}
+
 	.city-description {
 		width: 100%;
 		display: flex;
@@ -40,20 +42,16 @@ const CityCardLink = styled.a`
 		justify-content: center;
 		margin-left: 1.2em;
 		font-size: 10px;
+
 		.city-name {
-			font-size: 1.5em;
-			font-family: ${fonts.GRAPHIK};
-			font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-			color: ${colors.GREY['44']};
-			line-height: 1.067em;
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
+			color: ${colors.GREY_DS.G2};
 		}
+
 		.country-name {
-			margin-top: 0.5em;
-			font-size: 1.2em;
-			font-family: ${fonts.AVENIR};
-			font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-			color: ${colors.GREY['66']};
-			line-height: 1em;
+			margin-top: 0.4rem;
+			color: ${colors.GREY_DS.G3};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		}
 	}
 `;

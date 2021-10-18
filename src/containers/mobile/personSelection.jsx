@@ -37,13 +37,12 @@ export const CorePersonSelection = styled.div`
 	width: 100%;
 	box-sizing: border-box;
 	display: grid;
-	grid-row-gap: 2.4rem;
 
 	.person-profile {
 		display: grid;
 		grid-template-columns: 1fr auto 1fr;
 		grid-column-gap: 10em;
-		width: calc(100% - 4em);
+		width: calc(100% - 4.8rem);
 		box-sizing: border-box;
 		font-family: ${fonts.HALYARD.TEXT};
 
@@ -58,7 +57,7 @@ export const CorePersonSelection = styled.div`
 
 			.profile-text {
 				width: 100%;
-				margin-top: 0.8rem;
+				margin-top: 0.4rem;
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 				color: ${colors.GREY['66']};
 			}
@@ -152,7 +151,7 @@ export const CorePersonSelection = styled.div`
 		width: 100%;
 		text-align: left;
 		font-family: ${fonts.HALYARD.TEXT};
-		color: ${colors.PINK};
+		color: ${colors.PURPS};
 		font-size: 1.4em;
 		margin-bottom: 0;
 
@@ -302,7 +301,9 @@ export const CorePersonSelection = styled.div`
 	@media (max-width: 768px) {
 		.person-profile {
 			grid-column-gap: unset;
-			align-items: start;
+			align-items: center;
+			padding-bottom: 2rem;
+			border-bottom: 1px dashed ${colors.GREY_DS.G6};
 
 			.profile-description {
 				.profile-type {
@@ -347,6 +348,10 @@ export const CorePersonSelection = styled.div`
 				}
 			}
 		}
+	}
+
+	.person-profile :last-child {
+		border-bottom: 1px solid ${colors.GREY_DS.G6};
 	}
 `;
 

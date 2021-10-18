@@ -1,6 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Router from 'next/router';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import { connect } from 'react-redux';
 import withCookies from 'HOC/withCookies';
 import { fromJS } from 'immutable';
@@ -13,9 +15,138 @@ import FilterTime from './filterTime';
 import Logo from 'Containers/common/logo';
 import { bookingFlowPush } from 'Utils/bookingFlowUtils';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
-import { LongRightArrowSvg, PencilEditSvg } from 'Assets/svg/bookingPage';
+import { VerticalLineSvg } from 'Assets/svg/bookingPage';
 import { setBookingVariantId } from 'Actions/booking';
 import { strings } from 'Constants/strings';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+const BookingPageHeader = styled.div`
+	background-color: ${colors.GREY_DS.G2};
+	height: 14.4rem;
+	padding: 2.8rem 0 1.6rem;
+
+	.booking-slot {
+		height: 100%auto;
+	}
+
+	.booking-slot-left {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+	}
+
+	.booking-slot-right {
+		margin-top: 0.6rem;
+	}
+
+	.product-name-date-wrapper {
+		display: flex;
+		align-items: center;
+		margin-top: 2rem;
+
+		.product-name-wrapper {
+			margin-top: 0 !important;
+
+			.product-name {
+				${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+			}
+		}
+
+		.selected-date-wrapper span {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+
+			&.edit-button {
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+			}
+		}
+
+		.vertical-line {
+			margin: 0 1.2rem;
+		}
+	}
+
+	.edit-button {
+		cursor: pointer;
+		margin-left: 1.2rem;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+		font-weight: 400 !important;
+	}
+
+	.date-small {
+		padding: 0.8rem 1.4rem;
+		height: 5.4rem;
+		border-radius: 0.4rem;
+
+		.day-label span {
+			${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_HEAVY)};
+		}
+
+		.date-label {
+			padding: 0;
+		}
+
+		&.selected .date-label span,
+		.date-label span {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		}
+
+		&.selected {
+			background: ${colors.GREY_DS.G3};
+		}
+	}
+
+	.filter-time {
+		padding: 0.4rem 1.2rem !important;
+		border: none;
+
+		span {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		}
+
+		&.selected {
+			background-color: ${colors.GREY_DS.G3};
+		}
+	}
+
+	.scroll-next-wrapper,
+	.scroll-prev-wrapper {
+		width: 4.5rem;
+	}
+
+	.time-listing {
+		margin-right: -1.9rem;
+	}
+
+	.scroll-prev,
+	.scroll-next {
+		width: 2.4rem;
+		height: 2.4rem;
+		margin-top: 0.6rem;
+	}
+
+	.scroll-prev svg,
+	.scroll-next svg {
+		width: 2.4rem !important;
+		height: 2.4rem !important;
+	}
+
+	.scroll-prev {
+		left: unset;
+	}
+
+	.scroll-next {
+		right: unset;
+	}
+
+	.date-list-small {
+		.scroll-next-wrapper,
+		.scroll-prev-wrapper {
+			width: 2.4rem;
+		}
+	}
+`;
 
 class SeatmapTour extends SeatmapTourBase {
 	static propTypes = {
@@ -76,34 +207,32 @@ class SeatmapTour extends SeatmapTourBase {
 		const { selectedDate, selectedTime } = booking;
 		return (
 			<div className='product-booking-wrapper'>
-				<div className='booking-page-header'>
-					<img
-						alt='banner'
-						className='product-image-top-banner'
-						role='presentation'
-						src={this.getProductImage()}
-					/>
+				<BookingPageHeader className='booking-page-header'>
 					<div className='booking-slot'>
 						<div className='booking-slot-left'>
 							<Logo forceFullyWhitewash clickUrl='/' />
-							<div
-								className='product-name-wrapper'
-								onClick={this.onGoBackClicked}
-							>
-								<LongRightArrowSvg className='go-back' />
-								<h1 className='product-name'>{name}</h1>
-							</div>
-							<div
-								className='selected-date-wrapper'
-								onClick={this.goToDateSelectionStage}
-							>
-								<span className='selected-date'>
-									{format(
-										localDateToJsDate(selectedDate),
-										'dddd, mmmm d',
-									)}
-								</span>
-								<PencilEditSvg className='booking-slot-date-edit' />
+							<div className='product-name-date-wrapper'>
+								<div
+									className='product-name-wrapper'
+									onClick={this.onGoBackClicked}
+								>
+									<h1 className='product-name'>{name}</h1>
+								</div>
+								<VerticalLineSvg className='vertical-line' />
+								<div
+									className='selected-date-wrapper'
+									onClick={this.goToDateSelectionStage}
+								>
+									<span className='selected-date'>
+										{format(
+											localDateToJsDate(selectedDate),
+											'dddd, mmmm d',
+										)}
+									</span>
+									<LSpan className='edit-button'>
+										{strings.CMN_EDIT}
+									</LSpan>
+								</div>
 							</div>
 						</div>
 						<div className='booking-slot-right'>
@@ -126,7 +255,7 @@ class SeatmapTour extends SeatmapTourBase {
 							</div>
 						</div>
 					</div>
-				</div>
+				</BookingPageHeader>
 				<div className='seatmap-all-elements-wrapper'>
 					<SeatmapTimeSelection
 						seatSVG={seatSVG}

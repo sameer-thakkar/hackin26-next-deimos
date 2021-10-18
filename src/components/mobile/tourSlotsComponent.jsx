@@ -137,7 +137,7 @@ export default class TourSlotsComponent extends React.Component {
 					isAvailable && isHighlighted ? 'highlighted' : ''
 				} ${isAvailable ? '' : 'unavailable'}`}
 				ref={node => (this.wrapper = node)}
-				onClick={this.onTourClick}
+				onClick={isAvailable ? this.onTourClick : null}
 			>
 				<div className='tour-description-wrapper'>
 					<div className='tour-name'>
@@ -167,11 +167,7 @@ export default class TourSlotsComponent extends React.Component {
 					) : null}
 				</div>
 				<div className='tour-timeslots-wrapper'>
-					{isAvailable ? (
-						this.getTimeSlotList(timeSlots, filteredTime, showTour)
-					) : (
-						<span>Unavailable</span>
-					)}
+					{this.getTimeSlotList(timeSlots, filteredTime, showTour)}
 				</div>
 				<div className='button-wrapper'>
 					{isHighlighted && isAvailable ? (

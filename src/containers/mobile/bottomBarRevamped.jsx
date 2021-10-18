@@ -61,7 +61,7 @@ const StyledBottomBar = styled.div`
 `;
 
 const Button = styled.div`
-	background-color: ${colors.PINK};
+	background-color: ${colors.PURPS};
 	display: flex;
 	padding: 1.2rem 5rem;
 	height: fit-content;
@@ -69,7 +69,7 @@ const Button = styled.div`
 	text-align: center;
 	border-radius: 0.8rem;
 	cursor: pointer;
-	box-shadow: 0px 8px 15px rgba(236, 25, 67, 0.3);
+	box-shadow: 0px 8px 15px rgba(128, 0, 255, 0.3);
 	justify-content: center;
 
 	.button-text {

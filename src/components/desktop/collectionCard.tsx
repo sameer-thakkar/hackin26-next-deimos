@@ -37,12 +37,15 @@ const CollectionContainerWrapper = styled.div`
 	display: flex;
 	margin: 1.2em;
 	cursor: pointer;
+
 	&.collection-card {
 		font-size: 10px;
 		line-height: 1em;
 	}
+
 	&:hover {
 		transform: translateY(-0.3em);
+		transition: all 0.2s ease-in-out 0s;
 	}
 `;
 const CollectionCardContainer = styled.div`

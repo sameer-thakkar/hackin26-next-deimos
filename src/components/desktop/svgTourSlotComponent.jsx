@@ -1,10 +1,173 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import TourCardPrice from './tourCardPrice';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import LSpan from '../common/localizedTags/localizedSpan';
 import Button from '../common/button';
 import { strings } from 'Constants/strings';
+import { getPriceTag } from 'Utils/pricingUtils';
+import { formatPrice } from 'Utils/gen';
 import { BoltIconSvg } from 'Assets/svg/desktop/bookingPage';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const SvgToursSlotWrapper = styled.div`
+	margin-bottom: 0;
+
+	&.highlighted {
+		.svg-tours-item-content {
+			background-color: ${colors.GREY.FLOATING};
+		}
+	}
+
+	&.is-unavailable {
+		.name span,
+		.final-price,
+		.original-price {
+			color: ${colors.GREY_DS.G4a};
+		}
+
+		.seats-left,
+		.discount {
+			display: none;
+		}
+
+		.core-button {
+			color: ${colors.GREY_DS.G4a} !important;
+			border-color: ${colors.GREY['9F']} !important;
+			background-color: ${colors.WHITE} !important;
+		}
+	}
+`;
+
+const SvgTourItemContent = styled.div`
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 10.4em;
+	min-width: 61.2rem;
+	padding: 0 2em;
+	background: ${colors.WHITE};
+	border-radius: 0.8rem;
+	padding: 2.4rem 1.6rem 1.6rem;
+
+	.name,
+	.price,
+	.seats-left,
+	.select-cta {
+		flex: none;
+	}
+
+	.name {
+		width: 14em;
+		margin-right: 3.2em;
+
+		span {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+			color: ${colors.GREY_DS.G2};
+		}
+	}
+
+	.price {
+		margin-right: 2rem;
+
+		.tour-card-price-wrapper {
+			padding: 0;
+
+			.final-price {
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+			}
+
+			.original-price {
+				position: relative;
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+				color: ${colors.GREY_DS.G4};
+				text-decoration: line-through;
+			}
+
+			.discount {
+				border-radius: 0.2rem;
+				flex-shrink: 0; // To avoid discount text breaking
+				background: ${colors.SOOTHING_GREEN};
+				padding: 0.2rem 0.4rem;
+				border: none;
+				margin-top: 0.4rem;
+
+				span {
+					${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)};
+					color: ${colors.GREEN_3};
+					display: block;
+					height: 1.2rem;
+				}
+			}
+		}
+	}
+
+	.seats-left {
+		margin-top: 0.8rem;
+
+		span {
+			${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_HEAVY)};
+		}
+
+		svg {
+			width: 1.2rem;
+			height: 1.2rem;
+			margin-right: 0.4rem;
+			display: inline;
+		}
+	}
+
+	.select-cta {
+		.button-wrapper {
+			.core-button {
+				${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+				color: ${colors.PURPS};
+				background: ${colors.WHITE};
+				border: 1px solid ${colors.PURPS};
+				border-radius: 0.4rem;
+				box-shadow: none;
+				height: 4.4rem;
+				padding: 1.1rem 2.3rem 1.3rem;
+				text-transform: capitalize;
+			}
+		}
+
+		&.sold-out {
+			.button-wrapper {
+				.core-button,
+				.core-button:hover {
+					color: ${colors.GREY_DS.G4a};
+					border-color: ${colors.GREY['9F']};
+					background: ${colors.WHITE};
+				}
+			}
+		}
+	}
+
+	.name-and-seats-left-wrapper {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.price-and-cta-wrapper {
+		display: flex;
+		align-items: center;
+	}
+
+	.discount-original-price-wrapper {
+		display: flex;
+		align-items: center;
+
+		.original-price {
+			margin-left: 0.8rem;
+		}
+	}
+
+	.tour-card-price-details {
+		justify-content: end;
+	}
+`;
 
 export default class SvgTourSlotComponent extends React.Component {
 	static propTypes = {
@@ -41,6 +204,43 @@ export default class SvgTourSlotComponent extends React.Component {
 			</div>
 		) : null;
 
+	getTourPriceWrapper = () => {
+		const { inventory, priceProfileMap, currency } = this.props;
+		const {
+			price,
+			originalPrice,
+			discount,
+			discountInPercent,
+		} = getPriceTag(inventory, priceProfileMap, currency);
+
+		return (
+			<div className='tour-card-price-wrapper'>
+				<div className='tour-card-price-details'>
+					<div className='final-price'>
+						{formatPrice(price, currency, true, 6)}
+					</div>
+				</div>
+				<div className='discount-original-price-wrapper'>
+					{discount && discount >= 3 ? (
+						<div className='discount'>
+							<span>
+								{strings.formatString(
+									strings.VPPI_DISCOUNT,
+									discountInPercent.toFixed(),
+								)}
+							</span>
+						</div>
+					) : null}
+					{originalPrice > price ? (
+						<div className='original-price'>
+							{formatPrice(originalPrice, currency, true, 6)}
+						</div>
+					) : null}
+				</div>
+			</div>
+		);
+	};
+
 	render() {
 		const {
 			tour,
@@ -60,8 +260,9 @@ export default class SvgTourSlotComponent extends React.Component {
 			remaining = inventory.get('remaining');
 			availability = inventory.get('availability');
 		}
+
 		return (
-			<div
+			<SvgToursSlotWrapper
 				className={[
 					'svg-tours-slot-wrapper',
 					isAvailable ? 'is-available' : 'is-unavailable',
@@ -72,48 +273,48 @@ export default class SvgTourSlotComponent extends React.Component {
 				onClick={isAvailable ? this.onClick : null}
 				onMouseEnter={() => onTourHover(tourId)}
 			>
-				<div className='svg-tours-item-content'>
-					<div className='name'>
-						<span>{name}</span>
+				<SvgTourItemContent className='svg-tours-item-content'>
+					<div className='name-and-seats-left-wrapper'>
+						<div className='name'>
+							<span>{name}</span>
+						</div>
+						<div className='seats-left'>
+							{isAvailable &&
+							remaining < 10 &&
+							remaining > 0 &&
+							availability === 'LIMITED' ? (
+								<LSpan>
+									<BoltIconSvg />
+									{remaining === 1
+										? strings.VPVI_TICKET_LEFT
+										: strings.formatString(
+												strings.VPVI_TICKETS_LEFT,
+												remaining,
+										  )}
+								</LSpan>
+							) : null}
+						</div>
 					</div>
-					<div className='price'>
-						{inventory ? (
-							<TourCardPrice
-								inventory={inventory}
-								currency={currency}
-								priceProfileMap={priceProfileMap}
-							/>
-						) : null}
-					</div>
-					<div className='seats-left'>
-						{isAvailable &&
-						remaining < 10 &&
-						remaining > 0 &&
-						availability === 'LIMITED' ? (
-							<LSpan>
-								<BoltIconSvg />
-								{remaining === 1
-									? strings.VPVI_TICKET_LEFT
-									: strings.formatString(
-											strings.VPVI_TICKETS_LEFT,
-											remaining,
-									  )}
-							</LSpan>
-						) : null}
-					</div>
-					<div className='select-cta'>
-						{!isAvailable ? (
-							this.getNextAvailableText(nextAvailable)
-						) : (
+					<div className='price-and-cta-wrapper'>
+						<div className='price'>
+							{inventory ? this.getTourPriceWrapper() : null}
+						</div>
+						<div
+							className={`select-cta ${
+								!isAvailable ? 'sold-out' : ''
+							}`}
+						>
 							<div className='button-wrapper'>
 								<Button styleClassName='tour-select-button'>
-									{strings.CMN_SELECT}
+									{isAvailable
+										? strings.CMN_SELECT.toLowerCase()
+										: strings.SOLD_OUT}
 								</Button>
 							</div>
-						)}
+						</div>
 					</div>
-				</div>
-			</div>
+				</SvgTourItemContent>
+			</SvgToursSlotWrapper>
 		);
 	}
 }

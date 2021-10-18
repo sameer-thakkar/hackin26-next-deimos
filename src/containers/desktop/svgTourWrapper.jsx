@@ -1,6 +1,8 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import withCookies from 'HOC/withCookies';
 import { withRouter } from 'next/router';
 import { Image } from '@headout/aer';
@@ -37,6 +39,29 @@ import {
 } from 'Utils/gen';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { SeatIconSvg } from 'Assets/svg/productPage';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const NewTourTimeSelectionWrapper = styled.div`
+	.cashback-info-section {
+		img {
+			height: 2.4rem !important;
+			width: 2.4rem !important;
+		}
+	}
+
+	.tooltip-container {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		align-items: center;
+
+		svg {
+			margin-left: 0.4rem !important;
+		}
+	}
+
+	.tour-slots-scrolling-wrapper {
+		border-top: none !important;
+	}
+`;
 
 class SvgTourWrapperElement extends React.Component {
 	static propTypes = {
@@ -105,8 +130,13 @@ class SvgTourWrapperElement extends React.Component {
 	};
 
 	onTourItemClick = (tourId, variantId) => {
-		const { booking, pricing, id, onTourClick, onVariantChange } =
-			this.props;
+		const {
+			booking,
+			pricing,
+			id,
+			onTourClick,
+			onVariantChange,
+		} = this.props;
 		const { selectedTime } = booking;
 		onTourClick(Number(id), selectedTime, pricing, Number(tourId));
 		onVariantChange({ id: Number(id), variantId });
@@ -235,7 +265,7 @@ class SvgTourWrapperElement extends React.Component {
 			highlightedTour = getTour(pricing, highlightedTourId);
 		}
 		return (
-			<div className='new-tour-time-selection-wrapper'>
+			<NewTourTimeSelectionWrapper className='new-tour-time-selection-wrapper'>
 				<div className='general-info-section'>
 					<CashbackBlock
 						product={product}
@@ -279,7 +309,7 @@ class SvgTourWrapperElement extends React.Component {
 						</div>
 					</Conditional>
 				</div>
-			</div>
+			</NewTourTimeSelectionWrapper>
 		);
 	}
 }

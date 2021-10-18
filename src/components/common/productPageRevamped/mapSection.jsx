@@ -1,9 +1,10 @@
 import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import { MapIconSvgNew } from 'Assets/svg/product';
 import Conditional from 'Components/common/conditional';
 import LazyGMap from 'Components/common/lazyGMap';
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const Wrapper = styled.div`
 	margin: 1rem 0;
@@ -11,10 +12,8 @@ const Wrapper = styled.div`
 
 const AddressWrapper = styled.div`
 	cursor: pointer;
-	color: ${colors.BEACH};
 	display: flex;
 	align-items: center;
-	font-weight: ${fonts.FONT_WEIGHT.LIGHT};
 
 	svg {
 		display: inline-block;
@@ -26,6 +25,11 @@ const AddressWrapper = styled.div`
 			margin-top: 0.5rem;
 			align-self: flex-start;
 		}
+	}
+
+	.address-detail {
+		color: ${colors.BEACH};
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
 	}
 `;
 
@@ -70,8 +74,12 @@ const MapSection = ({
 		<Wrapper onClick={e => e.stopPropagation()}>
 			<Conditional if={latitude}>
 				<AddressWrapper onClick={handleAddressClick}>
-					<MapIconSvgNew stroke={colors.BEACH} />
-					<p className={`${disableTranslate ? 'notranslate' : ''}`}>
+					<MapIconSvgNew stroke={colors.GREY_DS.G2} />
+					<p
+						className={`address-detail ${
+							disableTranslate ? 'notranslate' : ''
+						}`}
+					>
 						{address}
 					</p>
 				</AddressWrapper>

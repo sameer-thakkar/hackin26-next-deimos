@@ -105,7 +105,7 @@ class Dropdown extends React.PureComponent {
 								path={this.tourListPageSVG}
 								symbolID={`${
 									!isSeatMap
-										? 'solid-arrow'
+										? 'chevron-down'
 										: 'down-no-tail-arrow'
 								}`}
 							/>

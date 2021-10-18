@@ -85,26 +85,26 @@ export const ArrowUpSvg = props => {
 
 export const BoltIconSvg = props => {
 	return (
-		<svg viewBox='0 0 28 29' {...props}>
-			<g fill='none' fillRule='evenodd'>
-				<path fill='#FAFAFA' d='M0 0h28v28H0z' />
-				<path
-					fill='#EC9D05'
-					fillRule='nonzero'
-					d='M17.732 0L6 15.95h7.083L10.648 29 23 13.05h-7.083z'
-				/>
-			</g>
+		<svg
+			xmlns='http://www.w3.org/2000/svg'
+			width='12'
+			height='12'
+			fill='none'
+			viewBox='0 0 12 12'
+			{...props}
+		>
+			<path fill='#FFBC00' d='M6.5 1l-5 6H6l-.5 4 5-6H6l.5-4z'></path>
 		</svg>
 	);
 };
 
-export const ChevronRedSvg = props => {
+export const ChevronPurpleSvg = props => {
 	return (
 		<svg viewBox='0 0 14 27' {...props}>
 			<path
-				fill='#EC1943'
+				fill='#8000ff'
 				fillRule='evenodd'
-				stroke='#EC1943'
+				stroke='#8000ff'
 				d='M10.648 13.079L.501 24.927l1.425 1.572L13.5 13.08 1.937.499.51 2.072z'
 			/>
 		</svg>

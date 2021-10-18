@@ -1,14 +1,27 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+import { notify } from './notify';
 import { DateListItem, getFontDetailsByLabel } from '@headout/aer';
 import { formatToDay } from 'Utils/dateUtils';
 import LSpan from './localizedTags/localizedSpan';
 import Conditional from './conditional';
 import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
 
 const TourDateButtonContainer = styled.div`
 	background: none;
+
+	> div {
+		&.selected {
+			background-color: ${colors.PURPS_LEVEL_10};
+
+			&:hover {
+				border-color: ${colors.PURPS};
+			}
+		}
+	}
+
 	.month-text {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 	}
@@ -17,6 +30,12 @@ const TourDateButtonContainer = styled.div`
 		&.unavailable {
 			color: white !important;
 		}
+	}
+
+	.day-name.selected,
+	.date-number.selected,
+	.price.selected {
+		color: ${colors.PURPS} !important;
 	}
 `;
 

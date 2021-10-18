@@ -28,22 +28,25 @@ const NUM_OF_SLIDING_ELEMENT = 2;
 
 /* Styled Components */
 const SubCategoryCarouselContainer = styled.div`
-	margin: 2.4em 0 4.8em 0;
+	margin: 2.4em 0 3.2em 0;
 	width: 89.4em;
+
 	.prev-button-wrapper {
 		left: 0;
-		top: 1.6em;
+		top: 1.8em;
 		height: 4em;
 		width: 3.2em;
 		background: ${colors.WHITE};
 	}
+
 	.next-button-wrapper {
 		right: 0;
-		top: 1.6em;
+		top: 1.8em;
 		height: 4em;
 		width: 3.2em;
 		background: ${colors.WHITE};
 	}
+
 	.arrow-button {
 		width: 3.2em;
 		height: 3.2em;
@@ -56,6 +59,7 @@ const SubCategoryCarouselContainer = styled.div`
 			height: 1.2em;
 		}
 	}
+
 	.arrow-button-list {
 		width: 100%;
 		transform: none;
@@ -67,26 +71,30 @@ const SubCategoryCardContainer = styled.div`
 	border: 1px solid ${colors.GREY['E2']};
 	justify-content: center;
 	align-items: center;
-	padding: 0.8em 1.2em;
+	padding: 0.8rem 1.2rem;
 	border-radius: 0.4em;
 	background: ${colors.WHITE};
 	margin: 0 0.6em;
 	cursor: pointer;
+
 	&.sub-category-filters-link {
 		font-size: 10px;
 		line-height: 1em;
 	}
+
 	.sub-category-name {
 		color: ${colors.GREY['44']};
 		white-space: nowrap;
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 	}
+
 	&:hover,
 	&.selected {
-		background: ${colors.WISP_PINK};
-		border: 1px solid ${colors.WISP_PINK};
+		background: ${colors.PURPS_LEVEL_10};
+		border: 1px solid ${colors.PURPS_LEVEL_10};
+
 		.sub-category-name {
-			color: ${colors.PINK};
+			color: ${colors.PURPS};
 		}
 	}
 `;

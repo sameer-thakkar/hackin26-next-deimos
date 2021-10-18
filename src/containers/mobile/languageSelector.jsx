@@ -3,12 +3,15 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import withCookies from 'HOC/withCookies';
 import { fromJS, Map } from 'immutable';
 
 /* Components */
 import SelectorModal from 'Components/mobile/selectorModal';
 import { notify } from 'Components/common/notify';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 /* Utilities */
 import {
@@ -24,6 +27,30 @@ import { getPageDataFromLocation } from 'Utils/appUtils';
 /* Constants */
 import { strings } from 'Constants/strings';
 
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+
+import { CloseIcon } from 'Assets/svg/checkout';
+
+const LanguageSelectorStyled = styled.div`
+	height: 100%;
+	padding-top: 1.2rem;
+
+	.selector-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin: 0 2.4rem;
+
+		.close-icon {
+			cursor: pointer;
+		}
+	}
+
+	.select-language {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+	}
+`;
 
 class LanguageSelectorElements extends React.Component {
 	static propTypes = {
@@ -126,15 +153,26 @@ class LanguageSelectorElements extends React.Component {
 	render() {
 		const { paramLang, deactivateModal } = this.props;
 		return (
-			<SelectorModal
-				className='language-selector'
-				selection={paramLang || 'en'}
-				selectionList={this.getSelectionList(paramLang)}
-				onSelectionChange={this.changeLanguage}
-				filterPredicate={filterPredicateFactory()}
-				deactivateModal={deactivateModal}
-				useAnchorTag={true}
-			/>
+			<LanguageSelectorStyled>
+				<div className='selector-header'>
+					<LSpan className='select-language'>
+						{strings.SELECT_LANGUAGE}
+					</LSpan>
+					<CloseIcon
+						className='close-icon'
+						onClick={deactivateModal}
+					/>
+				</div>
+				<SelectorModal
+					className='language-selector'
+					selection={paramLang || 'en'}
+					selectionList={this.getSelectionList(paramLang)}
+					onSelectionChange={this.changeLanguage}
+					filterPredicate={filterPredicateFactory()}
+					deactivateModal={deactivateModal}
+					useAnchorTag={true}
+				/>
+			</LanguageSelectorStyled>
 		);
 	}
 }

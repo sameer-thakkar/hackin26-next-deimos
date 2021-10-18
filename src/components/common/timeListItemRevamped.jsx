@@ -112,31 +112,31 @@ const TimeListWrapper = styled.div`
 	${({ isActive, isSelectedOption }) =>
 		isActive && !isSelectedOption
 			? `
-      background: ${colors.PALE_PINK};
+      background: ${colors.PURPS_LEVEL_10};
       border-radius: .4rem;
       border-bottom-color: transparent;
       &:not(.single-time-slot-mode) {
         .slot-info {
           .slot-info-text {
-            color: ${colors.PINK};
+            color: ${colors.PURPS};
           }
         }
         .from-price-wrapper {
           .discount {
             background: ${colors.WHITE};
-            color: ${colors.PINK};
+            color: ${colors.PURPS};
           }
         }
         .time-availability {
           .time {
-            color: ${colors.PINK};
+            color: ${colors.PURPS};
           }
         }
     
         .from-price-wrapper {
           .right-content {
             .final-price {
-              color: ${colors.PINK};
+              color: ${colors.PURPS};
             }
           }
         }
@@ -199,32 +199,32 @@ const TimeListWrapper = styled.div`
 		${({ isActive }) =>
 			isActive
 				? `
-			background: ${colors.PALE_PINK};
-			color: ${colors.PINK};
+			background: ${colors.PURPS_LEVEL_10};
+			color: ${colors.PURPS};
 			border-color: transparent;
 			
 			.time-availability {
 				.time,
 				.single-time-slot {
-					color: ${colors.PINK};
+					color: ${colors.PURPS};
 				}
 			}
 			
 			.from-price-wrapper {
 				.final-price,
 				.original-price {
-					color: ${colors.PINK};
+					color: ${colors.PURPS};
 				}
 				.discount { 
 					background:${colors.SOFT_WHITE};
-					color: ${colors.PINK};
+					color: ${colors.PURPS};
 				}
 			}
 			
 			&:not(.single-time-slot-mode) {
 				.slot-info {
 					.slot-info-text {
-						color: ${colors.PINK};
+						color: ${colors.PURPS};
 					}
 				}
 			}

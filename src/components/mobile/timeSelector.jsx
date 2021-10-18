@@ -1,23 +1,41 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import { getLocationObjectFromRouter, getTimeFromUrl } from 'Utils/urlUtils';
 import { formatTime, getHumanReadableTime } from 'Utils/dateUtils';
 import { notify } from '../common/notify';
 import { strings } from 'Constants/strings';
-import LSpan from '../common/localizedTags/localizedSpan';
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
 
-const TimeBubble = ({ selected, time, onClick }) => (
-	<div
-		className={`time-bubble ${selected ? 'selected' : ''}`}
+const StyledTimeButton = styled.div`
+	padding: 0.8rem;
+	border-radius: 0.4rem;
+	margin-right: 1rem;
+	border: 1px solid ${colors.GREY_DS.G6};
+	height: 3.2rem;
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
+
+	&.selected {
+		background-color: ${colors.PURPS};
+		color: ${colors.WHITE};
+		border-color: ${colors.PURPS};
+	}
+`;
+
+const TimeButton = ({ selected, time, onClick }) => (
+	<StyledTimeButton
+		className={selected ? 'selected' : ''}
 		onClick={() => onClick(time)}
 	>
 		{formatTime(time)}
-	</div>
+	</StyledTimeButton>
 );
 
-TimeBubble.propTypes = {
+TimeButton.propTypes = {
 	selected: PropTypes.bool,
 	time: PropTypes.string,
 	onClick: PropTypes.func,
@@ -83,21 +101,13 @@ class TimeSelector extends React.Component {
 		const selectedTimeSlot = this.props.filteredTime;
 
 		return times.map((time, index) => {
-			const isSelected = selectedTimeSlot
-				? time === selectedTimeSlot
-				: index === 0;
 			return (
 				<div
 					key={index}
 					className='time-bubble-wrapper'
 					ref={node => (this.timeBubbles[time] = node)}
 				>
-					<div
-						className={`time-radio ${isSelected ? 'selected' : ''}`}
-					>
-						<div className='time-radio-inside' />
-					</div>
-					<TimeBubble
+					<TimeButton
 						selected={
 							selectedTimeSlot
 								? time === selectedTimeSlot
@@ -116,7 +126,6 @@ class TimeSelector extends React.Component {
 			<div className='time-selector-wrapper'>
 				<div className='time-list-wrapper scrollable-list'>
 					<div className='scroll-padding'>&nbsp;</div>
-					<LSpan className='title'>{strings.VPTS_SHOW_TIME}</LSpan>
 					{this.getTimeBubbles(this.props.timeSlots)}
 					<div className='scroll-padding'>&nbsp;</div>
 				</div>

@@ -112,6 +112,9 @@ export const saveCityToLocalStorage = ({ key, value }) => {
 export const getRecentCitiesFromLocalStore = noOfHits => {
 	if (isServer()) return;
 	const recentlyViewedCities = read(RECENTLY_VIEWED_CITIES_KEY);
+
+	if (!recentlyViewedCities) return;
+
 	const recentlyViewedCitiesArray = recentlyViewedCities
 		?.split(',')
 		.reverse();

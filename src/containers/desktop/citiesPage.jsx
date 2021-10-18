@@ -2,6 +2,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
+import { getFontDetailsByLabel } from '@headout/aer';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 import Link from 'next/link';
@@ -11,6 +12,7 @@ import classNames from 'classnames';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import CityCardList from 'Components/common/cityCardListV2';
 import Conditional from 'Components/common/conditional';
+import DownloadAppSection from 'Components/desktop/downloadAppSection';
 /* Actions */
 import { changeCity } from 'Actions/city';
 /* Utilities */
@@ -34,22 +36,20 @@ import { DigitalExperienceIcon, SmallSearchIconSvg } from 'Assets/svg/feedPage';
 /* Typography */
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 /* Styled Components */
 const MainContainer = styled.div`
 	display: flex;
 	flex-direction: column;
-	margin-top: -2.8em;
+	margin-top: -4.8em;
+
 	.core-column-container {
 		.cities-list-v2-scroll-wrapper {
 			margin-top: 2rem;
 			margin-bottom: 0;
 		}
-		.no-arrow-button-city-search {
-			.cities-card-list {
-				margin-left: -1.2em;
-			}
-		}
+
 		.margin-to-right {
 			margin: 1.2em 2.4em 1.2em 0;
 		}
@@ -58,9 +58,9 @@ const MainContainer = styled.div`
 
 const CitySearchBanner = styled.div`
 	width: 100vw;
-	height: 23.5em;
-	background: ${colors.GREY.F8};
-	margin-bottom: 6em;
+	height: 23rem;
+	background: ${colors.GREY.FLOATING};
+	margin-bottom: 7.2rem;
 `;
 
 const ContentWrapper = styled.div`
@@ -69,7 +69,7 @@ const ContentWrapper = styled.div`
 	justify-content: flex-start;
 	max-width: 1200px;
 	min-width: 1000px;
-	height: 23.5em;
+	height: 23rem;
 	margin: 0 auto;
 `;
 
@@ -79,66 +79,62 @@ const ContentContainer = styled.div`
 `;
 
 const InfoText = styled.h1`
-	font-size: 3.2em;
-	font-family: ${fonts.GRAPHIK};
-	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-	color: ${colors.GREY['44']};
-	line-height: 1em;
+	${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
 `;
 
 const SearchInputContainer = styled.div`
 	display: flex;
-	height: 5.2em;
-	width: 38.4em;
+	height: 6.4rem;
+	width: 58.8rem;
 	padding: 1.6em;
-	margin-top: 2.4em;
+	margin-top: 3.2em;
 	border: 1px solid ${colors.GREY.E2};
-	border-radius: 0.4em;
+	border-radius: 1.2rem;
 	background: ${colors.WHITE};
 	position: relative;
+
 	input {
 		width: 100%;
 		margin-left: 0.625em;
-		font-size: 1.6em;
-		line-height: 1em;
-		font-family: ${fonts.AVENIR};
-		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
-		color: ${colors.GREY['44']};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		color: ${colors.GREY_DS.G4a};
+
 		&::placeholder {
-			color: ${colors.GREY['44']};
+			color: ${colors.GREY_DS.G4a};
 		}
+
 		&:focus {
 			outline: none;
-			&::placeholder {
-				color: ${colors.GREY['9F']};
-			}
 		}
 	}
 `;
 
 const SearchIcon = styled.div`
 	svg {
-		width: 1.6em;
-		height: 1.6em;
+		width: 2.4rem;
+		height: 2.4rem;
 	}
 `;
 
 const CitySearchResultsDropdown = styled.div`
 	position: absolute;
-	top: ${props => (props.pageType === PAGE_TYPE.CITIES ? '5.6em' : '5.6em')};
+	top: ${props => (props.pageType === PAGE_TYPE.CITIES ? '7rem' : '7rem')};
 	border: 1px solid ${colors.GREY.E2};
 	width: ${props =>
-		props.pageType === PAGE_TYPE.CITIES ? '38.4em' : '23.3em'};
-	box-shadow: 0 0.4em 0.6em rgba(0, 0, 0, 0.08);
-	border-radius: 0.4em;
+		props.pageType === PAGE_TYPE.CITIES ? '58.5em' : '23.3em'};
+	filter: drop-shadow(0px 0px 1px rgba(0, 0, 0, 0.1))
+		drop-shadow(0px 2px 8px rgba(0, 0, 0, 0.1));
+	border-radius: 0.8rem;
 	background: ${colors.WHITE};
 	z-index: 99;
 	padding: 1.2em 0;
+
 	&.top-modified {
-		top: 5.6em;
+		top: 7rem;
 		right: 0;
 	}
-	${props => (props.pageType === PAGE_TYPE.CITIES ? 'right: 0' : '')}
+
+	${props => (props.pageType === PAGE_TYPE.CITIES ? 'left: 0' : '')}
 `;
 
 const ResultSection = styled.div`
@@ -154,12 +150,9 @@ const ResultSection = styled.div`
 `;
 
 const ResultSectionHeading = styled.div`
-	font-size: 1.2em;
-	font-family: ${fonts.AVENIR};
-	font-weight: ${fonts.FONT_WEIGHT.BOLD};
-	color: ${colors.GREY['88']};
-	line-height: 1.3333333333em;
+	color: ${colors.GREY['66']};
 	margin: 0 1.3333333333em 1.3333333333em 1.3333333333em;
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
 `;
 
 const ResultsItem = styled.div`
@@ -172,11 +165,8 @@ const ResultsItem = styled.div`
 			background: ${colors.GREY['F8']};
 		}
 		.city-display-name {
-			font-size: 1.4em;
-			font-family: ${fonts.AVENIR};
-			font-weight: ${fonts.FONT_WEIGHT.LIGHT};
 			color: ${colors.GREY['44']};
-			line-height: 1.1428571429em;
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 		}
 	}
 `;
@@ -208,6 +198,10 @@ const SeparationSection = styled.div`
 	width: calc(100% - 3.2em);
 	height: 0;
 	border-bottom: 1px solid ${colors.GREY['E2']};
+`;
+
+const SpaceBlock = styled.div`
+	height: 2.4rem;
 `;
 
 class CitiesPage extends Component {
@@ -539,6 +533,8 @@ class CitiesPage extends Component {
 						/>
 					</div>
 				</MainContainer>
+				<SpaceBlock />
+				<DownloadAppSection isMid={true} />
 			</>
 		);
 	}

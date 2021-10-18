@@ -436,7 +436,7 @@ const EditLink = styled.a`
 	&& {
 		color: ${colors.BEACH};
 	}
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
 	line-height: 2rem; // overriden to center the element with IconTextWrapper's first line.
 `;
 

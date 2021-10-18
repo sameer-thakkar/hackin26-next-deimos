@@ -35,7 +35,11 @@ import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
 
 /* Constants */
 import { strings } from 'Constants/strings';
-import { ALL_COLLECTIONS, FILTER_KEYS, FILTER_VIEW_PAGE_TYPE } from 'Constants/constants';
+import {
+	ALL_COLLECTIONS,
+	FILTER_KEYS,
+	FILTER_VIEW_PAGE_TYPE,
+} from 'Constants/constants';
 
 /* Typography */
 import TYPE_LABELS from 'Static/typography/labels';
@@ -46,20 +50,21 @@ const FilterSection = styled.div`
 	margin-top: 0.8em;
 `;
 
-const FiltersWrapper = styled.div`
-`;
+const FiltersWrapper = styled.div``;
 
 const FiltersHeader = styled.div`
 	display: flex;
 	justify-content: space-between;
 	padding-bottom: 1.6em;
 	border-bottom: 1px solid ${colors.GREY['E2']};
+
 	.text {
 		color: ${colors.GREY['66']};
 		${getFontDetailsByLabel(TYPE_LABELS.MISC_OVERLINE_LARGE)};
 	}
+
 	.reset {
-		color: ${colors.PINK};
+		color: ${colors.PURPS};
 		cursor: pointer;
 	}
 `;
@@ -67,21 +72,24 @@ const FiltersHeader = styled.div`
 const CategoryFilterSection = styled.div``;
 
 const CategoryContainer = styled.div`
-	&.category-filters-link{
+	&.category-filters-link {
 		font-size: 10px;
 		line-height: 1em;
 	}
+
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
 	margin-bottom: 1.2em;
 	cursor: pointer;
+
 	&:hover,
 	&.selected {
 		.category-name {
-			color: ${colors.PINK};
+			color: ${colors.PURPS};
 		}
 	}
+
 	.category-name {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
@@ -90,7 +98,7 @@ const CategoryContainer = styled.div`
 
 const CategoryNamesSection = ({ category, selectedCategoryId }) => {
 	const { name, as, isCategory, id } = category;
-	const isSelectedCategory = selectedCategoryId == id
+	const isSelectedCategory = selectedCategoryId == id;
 	const categoryClassName = classNames({
 		'category-filters-link': true,
 		selected: isSelectedCategory,
@@ -98,16 +106,21 @@ const CategoryNamesSection = ({ category, selectedCategoryId }) => {
 	return (
 		isCategory && (
 			<>
-			<Conditional if={isSelectedCategory}>
-				<CategoryContainer className={categoryClassName} as={'a'}>
-					<LSpan className={'category-name'}>{name}</LSpan>
-				</CategoryContainer>
-			</Conditional>
-			<Conditional if={!isSelectedCategory}>
-				<CategoryContainer className={categoryClassName} as={'a'} href={as} key={id}>
-					<LSpan className={'category-name'}>{name}</LSpan>
-				</CategoryContainer>
-			</Conditional>
+				<Conditional if={isSelectedCategory}>
+					<CategoryContainer className={categoryClassName} as={'a'}>
+						<LSpan className={'category-name'}>{name}</LSpan>
+					</CategoryContainer>
+				</Conditional>
+				<Conditional if={!isSelectedCategory}>
+					<CategoryContainer
+						className={categoryClassName}
+						as={'a'}
+						href={as}
+						key={id}
+					>
+						<LSpan className={'category-name'}>{name}</LSpan>
+					</CategoryContainer>
+				</Conditional>
 			</>
 		)
 	);
@@ -126,11 +139,11 @@ const FiltersSection = props => {
 		pageSortingParams,
 		subCategoryInfo,
 		pageType,
-		lang
+		lang,
 	} = props;
 	if (!metaData) return <FilterSection style={{ width: '28.2em' }} />;
 	const query = getQueryObject({
-		search: pageSortingParams
+		search: pageSortingParams,
 	});
 	let highlightedCategoryId;
 	switch (pageType) {
@@ -223,7 +236,7 @@ const FiltersSection = props => {
 		let newFilters = filters;
 		FILTER_KEYS.forEach(filterKey => {
 			newFilters = newFilters.delete(filterKey);
-		})
+		});
 		onFiltersChanged(newFilters);
 	};
 
@@ -342,7 +355,13 @@ FiltersSection.propTypes = {
 };
 
 const mapStateToProps = (state, ownProps) => {
-	const { location, cityCode, pageSortingParams, subCategoryId, isSubCategoryPage } = ownProps;
+	const {
+		location,
+		cityCode,
+		pageSortingParams,
+		subCategoryId,
+		isSubCategoryPage,
+	} = ownProps;
 	const { query } = location;
 	const params = query;
 	const { lang, id: categoryId } = query;
@@ -361,7 +380,9 @@ const mapStateToProps = (state, ownProps) => {
 			lang,
 		},
 	);
-	const subCategoryInfo = isSubCategoryPage ? getSubCategoriesInfoById(state, subCategoryId, cityCode) :  null;
+	const subCategoryInfo = isSubCategoryPage
+		? getSubCategoriesInfoById(state, subCategoryId, cityCode)
+		: null;
 	return {
 		lang,
 		location,
@@ -370,7 +391,7 @@ const mapStateToProps = (state, ownProps) => {
 		categoryId,
 		host,
 		categoriesAndSubCategoriesInfo,
-		subCategoryInfo
+		subCategoryInfo,
 	};
 };
 

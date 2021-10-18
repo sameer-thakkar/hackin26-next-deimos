@@ -84,7 +84,7 @@
 }
 
 .time-list {
-	padding: 3.75em 0;
+	padding: 2.2rem 0 3rem;
 	display: flex;
 	flex-direction: row;
 
@@ -100,7 +100,7 @@
 		.-transition();
 
 		&:hover {
-			.-box-shadow(0px 3px 4px @gray-light);
+			box-shadow: none;
 		}
 
 		.inner-label {
@@ -117,7 +117,7 @@
 
 		.list {
 			position: absolute;
-			top: 9em;
+			top: 10em;
 			margin-bottom: 5em;
 			width: 100%;
 			max-height: 40em;
@@ -146,18 +146,18 @@
 				.-transition();
 
 				&:hover {
-					border-left: 0.4em solid @pink;
+					border-left: 0.4em solid @purps;
 
 					.time-availability {
 						.time {
-							color: @pink;
+							color: @purps;
 						}
 					}
 
 					.from-price-wrapper {
 						.right-content {
 							.final-price {
-								color: @pink;
+								color: @purps;
 							}
 						}
 					}
@@ -267,7 +267,7 @@
 
 		&:hover {
 			.time {
-				color: @pink;
+				color: @purps;
 			}
 		}
 
@@ -279,13 +279,14 @@
 			color: @charcoal;
 
 			&.active {
-				color: @pink;
+				color: @purps;
 			}
 		}
 
-		&.active {
-			border: solid 0.1em @pink;
-			border-bottom: solid 0.4em @pink;
+		&.active,
+		&:hover {
+			border: solid 0.1em @purps;
+			border-bottom: solid 0.4em @purps;
 		}
 	}
 }

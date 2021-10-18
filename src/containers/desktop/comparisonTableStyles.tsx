@@ -1,5 +1,4 @@
 /* Node Dependencies */
-import React from 'react';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 
@@ -16,9 +15,11 @@ export const TableRow = styled.div`
 	display: flex;
 	flex-direction: column;
 	padding-top: 2.4em;
+
 	&.sticky-wrapper {
 		position: sticky;
-		top: -152px;
+		padding-bottom: 1.2rem;
+		top: -14.4rem;
 		z-index: 99;
 		background: ${colors.WHITE};
 	}
@@ -26,6 +27,7 @@ export const TableRow = styled.div`
 
 export const TableRowSection = styled.div`
 	display: flex;
+
 	.product-page-link {
 		font-size: 10px;
 	}
@@ -43,28 +45,35 @@ export const TableRowElement = styled.div`
 	margin-right: 2.4em;
 	width: 38.4em;
 	margin-top: 2em;
+
 	&.inclusions {
 		align-items: flex-start;
 		flex-direction: column;
 		justify-content: flex-start;
 	}
+
 	&.no-margin-right {
 		margin-right: 0;
 	}
+
 	&.no-heading-element {
 		margin-top: 0;
 	}
+
 	svg.cancellation-icon {
 		width: 2.4em;
 		height: 2.4em;
 	}
+
 	svg.tick-icon {
 		width: 1.6em;
 		height: 1.6em;
 	}
+
 	&.more-details {
 		flex-direction: column;
 	}
+
 	&.margin-adjust {
 		margin-top: 0.8em;
 	}
@@ -81,6 +90,7 @@ export const SvgContainer = styled.div`
 	width: 1.6em;
 	height: 1.6em;
 	margin-right: 0.8em;
+
 	&.cancellation-icon {
 		width: 2.4em;
 		height: 2.4em;
@@ -94,15 +104,18 @@ export const BookNowButton = styled.a`
 		align-items: center;
 		height: 4.8em;
 		width: 100%;
-		background: ${colors.PINK};
+		background: ${colors.PURPS};
 		border-radius: 0.8em;
 		font-size: 10px;
+
 		&:hover {
-			background: ${colors.DARK_PINK};
+			background: ${colors.PURPS_DARK};
 		}
+
 		span.link-text {
 			color: ${colors.WHITE};
 			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+			margin-top: -0.2rem;
 		}
 	}
 `;
@@ -112,6 +125,7 @@ export const TableText = styled.span`
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 	}
+
 	&.more-details {
 		margin-top: -3px;
 		margin-right: 0.5714285714em;
@@ -144,10 +158,12 @@ export const InclusionsContainer = styled.div`
 	width: 100%;
 	margin-bottom: 0.8em;
 	align-items: center;
+
 	.table-text {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 	}
+
 	.table-text.a {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};

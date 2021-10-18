@@ -1,11 +1,58 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import { ORDER_STATUS_TYPES } from 'Constants/constants';
 import EmbedSVG from '../common/embedSVG';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
 import ConfirmationPageSvg from 'Static/svg/order-status-section.svg';
 import Conditional from 'Components/common/conditional';
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+
+const OrderStatusSectionWrapper = styled.div`
+	padding-bottom: 4.8rem;
+
+	.status-section,
+	.status-section-completed {
+		display: flex;
+		align-items: center;
+		color: ${colors.GREY_DS.G2};
+
+		.status-info {
+			margin-left: 1.6rem;
+		}
+
+		.status-text {
+			display: block;
+			margin-bottom: 0.4rem;
+			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
+		}
+
+		.sub-status-text {
+			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
+		}
+	}
+
+	.view-tickets-button {
+		border-radius: 0.4rem;
+		text-transform: capitalize;
+
+		span {
+			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
+			font-weight: 400 !important;
+		}
+	}
+
+	border-bottom: 1px solid ${colors.GREY_DS.G6};
+
+	.line.gray {
+		margin: 0.8rem 1rem;
+		height: 2.4rem;
+		border-left: 1px dashed ${colors.GREY_DS.G6};
+	}
+`;
 
 class OrderStatusSection extends React.Component {
 	static propTypes = {
@@ -86,37 +133,41 @@ class OrderStatusSection extends React.Component {
 				svgId = 'mail-icon';
 		}
 		return (
-			<div className='order-popup-status'>
+			<OrderStatusSectionWrapper className='order-popup-status'>
 				{!isCancelled ? (
 					<div>
 						<div className={paymentStatusClass}>
 							{this.getSvg('tick-icon')}
-							<LSpan className='status-text'>
-								{paymentStatus}
-							</LSpan>
-							<LSpan className='sub-status-text'>
-								{paymentDescription}
-							</LSpan>
+							<div className='status-info'>
+								<LSpan className='status-text'>
+									{paymentStatus}
+								</LSpan>
+								<LSpan className='sub-status-text'>
+									{paymentDescription}
+								</LSpan>
+							</div>
 						</div>
 						<div className='line gray' />
 						<div className={processSectionClass}>
 							{this.getSvg('wait-icon')}
-							<LSpan className='status-text'>
-								{
-									strings.BPOC_STATUS.PENDING
-										.bookingProcessStatus
-								}
-							</LSpan>
-							<LSpan className='sub-status-text'>
-								{strings.DPBPOC_TEXT.PENDING}
-							</LSpan>
+							<div className='status-info'>
+								<LSpan className='status-text'>
+									{
+										strings.BPOC_STATUS.PENDING
+											.bookingProcessStatus
+									}
+								</LSpan>
+								<LSpan className='sub-status-text'>
+									{strings.DPBPOC_TEXT.PENDING}
+								</LSpan>
+							</div>
 						</div>
 						<div className='line gray' />
 					</div>
 				) : null}
 				<div className={statusSectionClass}>
-					<div>
-						{this.getSvg(svgId)}
+					{this.getSvg(svgId)}
+					<div className='status-info'>
 						<LSpan className='status-text'>{statusText}</LSpan>
 						<LSpan className='sub-status-text'>
 							{subStatusText}
@@ -133,7 +184,7 @@ class OrderStatusSection extends React.Component {
 							className='view-tickets-button'
 							onClick={() => this.handleViewTickets(ticketUrl)}
 						>
-							<LSpan>{strings.VIEW_TICKETS}</LSpan>
+							<LSpan>{strings.VIEW_TICKETS.toLowerCase()}</LSpan>
 						</div>
 					</Conditional>
 				</div>
@@ -142,20 +193,22 @@ class OrderStatusSection extends React.Component {
 						<div className='line gray' />
 						<div className='status-section yellow'>
 							{this.getSvg('wait-icon')}
-							<LSpan className='status-text'>
-								{
-									strings.BPOC_STATUS.CANCELLED
-										.bookingProcessStatus
-								}
-							</LSpan>
-							<LSpan className='sub-status-text'>
-								{strings.DPBPOC_TEXT.CANCELLED}
-							</LSpan>
+							<div className='status-info'>
+								<LSpan className='status-text'>
+									{
+										strings.BPOC_STATUS.CANCELLED
+											.bookingProcessStatus
+									}
+								</LSpan>
+								<LSpan className='sub-status-text'>
+									{strings.DPBPOC_TEXT.CANCELLED}
+								</LSpan>
+							</div>
 						</div>
 					</div>
 				) : null}
 				<div className='bottom-line' />
-			</div>
+			</OrderStatusSectionWrapper>
 		);
 	};
 

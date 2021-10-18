@@ -1,6 +1,7 @@
 import React from 'react';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
+import styled from 'styled-components';
 import PaymentCardComponentBase from '../common/paymentCardComponent';
 import { strings } from 'Constants/strings';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
@@ -27,6 +28,10 @@ import {
 } from 'Constants/constants';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+const PaddingContainer = styled.div`
+	height: 4rem;
+`;
 
 class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 	icon = creditFront;
@@ -315,6 +320,7 @@ class BookingPaymentDetailsElements extends PaymentCardComponentBase {
 						})}
 					/>
 				</Container>
+				<PaddingContainer />
 			</>
 		);
 	}

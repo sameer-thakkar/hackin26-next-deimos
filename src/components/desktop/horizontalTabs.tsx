@@ -96,6 +96,7 @@ const HorizontalTabs = (props: Props) => {
 	return (
 		<HorizontalTabSection className={className}>
 			{tabs}
+			<LineSvg className={'divider'} />
 		</HorizontalTabSection>
 	);
 };

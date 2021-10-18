@@ -6,7 +6,7 @@ export const CheckboxSvg = props => {
 			<g fill='none' fillRule='evenodd'>
 				<circle cx={14.304} cy={14.441} r={13.44} fill='#FBE4B2' />
 				<path
-					fill='#EC1943'
+					fill='#8000ff'
 					fillRule='nonzero'
 					d='M12.6 19.286a1.017 1.017 0 0 1-1.423-.002l-3.269-3.236a.989.989 0 0 1-.009-1.403l.034-.033a1.011 1.011 0 0 1 1.41.002l2.546 2.52 7.504-7.428a1.015 1.015 0 0 1 1.42-.011l.033.033a.986.986 0 0 1-.006 1.4l-8.24 8.158z'
 				/>

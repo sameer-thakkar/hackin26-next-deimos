@@ -4,6 +4,7 @@ import { connect } from 'react-redux';
 import moment from 'moment';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 /* Utils */
 import { getBooking, getPricing } from 'Utils/stateUtils';
 import {
@@ -17,21 +18,22 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 /* Constant */
 import { strings } from 'Constants/strings';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
 
 const BottomBarWrapper = styled.div`
 	width: 100%;
-	height: 6em;
-	border-radius: 1px;
+	height: 7.2em;
 	background-color: #ffffff;
-	box-shadow: 0 -0.2em 0.4em 0 rgba(0, 0, 0, 0.1);
-	border: solid 0.5px #ebebeb;
+	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
 	z-index: 1000;
 	position: fixed;
 	flex-direction: row;
 	bottom: 0;
 	left: 0;
-	padding: 0.5rem;
-	align-items: center;
+	padding: 1.2rem 2.4rem;
+	justify-content: space-between;
 	display: none;
 
 	&.bottom-bar-show {
@@ -39,18 +41,13 @@ const BottomBarWrapper = styled.div`
 	}
 
 	.info {
-		padding: 0.5rem 1.5em;
 		display: flex;
 		flex-direction: column;
-		flex: 1;
 	}
 
 	.tour {
-		font-family: 'Avenir', 'proxima-nova', 'arial', sans-serif;
-		font-size: 1.4em;
-		font-weight: 900;
-		text-align: left;
-		color: #545454;
+		color: ${colors.GREY_DS.G2};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 		-webkit-box-orient: vertical;
 		display: inline;
 		-webkit-line-clamp: 1;
@@ -60,20 +57,25 @@ const BottomBarWrapper = styled.div`
 	}
 
 	.date-time {
-		font-family: 'Avenir', 'proxima-nova', 'arial', sans-serif;
-		font-size: 1.4em;
-		font-weight: 300;
-		color: #545454;
+		color: ${colors.GREY_DS.G3};
+		margin-top: 0.4rem;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	}
 
 	.call-to-action {
-		flex: 1;
 		height: 100%;
+		border-radius: 0.8rem;
+		height: 4.4rem;
+		margin-top: 0.2rem;
+		box-shadow: 0px 8px 15px rgba(128, 0, 255, 0.3);
 
 		&.call-to-action-button {
-			height: 100%;
-			width: 100%;
+			padding: 1.1rem 6.1rem 1.3rem;
 			text-transform: capitalize;
+
+			span {
+				${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
+			}
 		}
 	}
 `;

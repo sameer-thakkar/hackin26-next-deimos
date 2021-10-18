@@ -57,7 +57,7 @@ const grid = css`
 	&::-webkit-scrollbar-thumb {
 		border-radius: 10px;
 		width: 75px;
-		background-color: ${colors.PINK};
+		background-color: ${colors.PURPS};
 	}
 `;
 

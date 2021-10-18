@@ -2,7 +2,7 @@
 
 .time-list {
 	.extra-info-time-list-top {
-		padding: 1em 2em 2em 2em;
+		padding: 1em 2.4em 2em;
 		border-bottom: 0.5px solid @gray-eb;
 	}
 	.timezone-info {
@@ -19,7 +19,7 @@
 	min-height: 6em;
 	display: flex;
 	flex-direction: row;
-	padding: 1.5em 2rem;
+	padding: 1.5em 2.4rem;
 	align-items: flex-start;
 	border-bottom: solid 0.5px @gray-eb;
 
@@ -31,30 +31,33 @@
 	}
 
 	.time-radio {
-		width: 1.6em;
-		height: 1.6em;
-		border: solid 1px @charcoal;
+		width: 2rem;
+		height: 2rem;
+		border: solid 1px @gray-c4;
 		border-radius: 50%;
 		display: flex;
 		flex-shrink: 0;
 		justify-content: center;
 		align-items: center;
 		margin-right: 1.5em;
+
 		.time-radio-inside {
 			.core-transition(all 0.1s);
 			width: 0;
 			height: 0;
 			opacity: 0;
 			border-radius: 50%;
-			background-color: @pink;
+			background-color: @white;
 		}
+
 		&.highlighted {
-			color: @pink;
+			color: @purps;
 			font-weight: 500;
-			border-color: @pink;
+			border: 6px solid @purps;
+
 			.time-radio-inside {
-				width: 1rem;
-				height: 1rem;
+				width: 0.8rem;
+				height: 0.8rem;
 				opacity: 1;
 			}
 		}

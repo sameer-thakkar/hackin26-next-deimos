@@ -1,7 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import styled from 'styled-components';
 import Router, { withRouter } from 'next/router';
+import { getFontDetailsByLabel } from '@headout/aer';
 import { Map } from 'immutable';
 import {
 	setBookingTime,
@@ -52,6 +54,51 @@ import {
 	getSanitizedPaxQuery,
 } from 'Utils/urlUtils';
 import { getCustomerCount } from 'Utils/validationUtils';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const SelectPaxScreenContainer = styled.div`
+	.slideup-popup-content-wrapper {
+		border-radius: 2rem 2rem 0 0;
+	}
+
+	.select-screen-popup-header {
+		padding: 2.4rem 2.4rem 2.2rem;
+		flex-direction: row-reverse;
+		justify-content: space-between;
+
+		.popup-header-text {
+			flex-grow: unset;
+			color: ${colors.GREY_DS.G2};
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		}
+
+		svg {
+			width: 1.6rem;
+			height: 1.6rem;
+		}
+	}
+
+	.mobile-person-selection {
+		.person-profile {
+			margin: 1rem 2.4rem 0.6rem;
+		}
+
+		.total-price-wrapper {
+			margin-top: 0;
+			border-top: none;
+			padding: 1rem 2.4rem 1.6rem;
+			display: flex;
+			align-items: center;
+
+			.price-label span,
+			.price-value span {
+				font-size: 1.8rem;
+				line-height: 2.4rem;
+			}
+		}
+	}
+`;
 
 class selectPaxScreen extends React.PureComponent {
 	static propTypes = {
@@ -195,7 +242,7 @@ class selectPaxScreen extends React.PureComponent {
 		}
 
 		return (
-			<div className='p-lr-20 p-b-20'>
+			<SelectPaxScreenContainer className='p-lr-20 p-b-20'>
 				<SlideUpPopup
 					visible={true}
 					heading={strings.CP_SELECT_NUMBER_OF_TIX}
@@ -237,7 +284,7 @@ class selectPaxScreen extends React.PureComponent {
 					instantCheckout={instantCheckout}
 					error={paxError}
 				/>
-			</div>
+			</SelectPaxScreenContainer>
 		);
 	}
 }

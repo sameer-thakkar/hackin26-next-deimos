@@ -141,7 +141,7 @@ const CorePersonSelection = styled.div`
 		width: 100%;
 		text-align: left;
 		font-family: ${fonts.HALYARD.TEXT};
-		color: ${colors.PINK};
+		color: ${colors.PURPS};
 		font-size: 1.4em;
 		margin-bottom: 0;
 

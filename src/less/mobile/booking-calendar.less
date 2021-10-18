@@ -93,6 +93,7 @@
 
 		.date-label {
 			margin-top: 0;
+
 			span {
 				font-size: 1.7em;
 				font-family: @font-family-bold;
@@ -104,8 +105,10 @@
 		.price-wrapper {
 			width: 100%;
 			margin-top: 0;
+
 			.price {
 				display: inline-block;
+
 				span {
 					color: @charcoal;
 					font-size: 1em;
@@ -117,7 +120,8 @@
 		}
 
 		&:hover {
-			outline: 1px solid @pink;
+			outline: 1px solid @purps;
+
 			&.unavailable {
 				border: 1px solid @gray-lighter;
 				outline: none;
@@ -127,13 +131,14 @@
 			}
 
 			.date-label {
-				color: @pink;
+				color: @purps;
 			}
 		}
 
 		&.unavailable {
 			pointer-events: none;
 			cursor: auto;
+
 			.date-label {
 				span {
 					color: @gray-light;

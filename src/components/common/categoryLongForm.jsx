@@ -2,29 +2,80 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import sliceHandler from './slices/sliceHandler';
 import styled from 'styled-components';
+import {
+	extractH2AsAccordionFromRichText,
+	convertRichTextToAccordion,
+} from 'Utils/prismicUtils';
 import colors from 'Static/typography/colors';
+import { strings } from 'Constants/strings';
 
 const LongformWrapper = styled.div`
 	font-size: 10px;
-	border-top: 1em solid ${colors.GREY.F7};
-	margin-top: 3.25em;
 	display: grid;
-	grid-row-gap: 7.2em;
-	padding: 6em 2rem;
+	grid-row-gap: 2.4rem;
+	padding-top: 7.2rem;
+
+	& > .accordion_row:last-child,
+	& > .accordion:last-child,
+	& > .faq_row:last-child {
+		padding-bottom: 2.4rem;
+		border-bottom: 0.1rem solid ${colors.GREY.E2};
+	}
+
 	@media (max-width: 768px) {
-		padding-left: 1.6em;
-		padding-right: 1.6em;
-		grid-row-gap: 4.8em;
+		padding: 0 2.4rem 4.8rem;
 	}
 `;
 
-const CategoryLongForm = ({ slices, parentProps }) => (
-	<LongformWrapper>
-		{slices
-			.map(slice => sliceHandler(slice, parentProps))
-			.filter(slice => !!slice)}
-	</LongformWrapper>
-);
+const CategoryLongForm = ({
+	slices,
+	parentProps,
+	collectionDisplayName = '',
+	lfcSuffixOverride = '',
+}) => {
+	const finalSlices = slices.reduce((acc, slice, index) => {
+		if (slice.slice_type.startsWith('rich_text')) {
+			let extractedSlices;
+			try {
+				extractedSlices = extractH2AsAccordionFromRichText(
+					slice,
+					index,
+				);
+			} catch (sliceExtractionError) {
+				// eslint-disable-next-line no-console
+				console.log({ sliceExtractionError });
+				extractedSlices = [slice];
+			}
+
+			return [...acc, ...extractedSlices];
+		}
+		return [...acc, slice];
+	}, []);
+
+	// Interim Fix: If First slice is a richtext (i.e orphan text block), convert it into an accordion
+	// and hardcode its heading as `<collectionName> Guide` as specified by content team.
+	if (finalSlices[0]?.slice_type?.startsWith?.('rich_text')) {
+		const fallbackHeading = lfcSuffixOverride
+			? `${collectionDisplayName} ${lfcSuffixOverride}`
+			: strings.formatString(
+					strings.LFC_FALLBACK_SUFFIX,
+					collectionDisplayName,
+			  );
+		const modifiedSlice = convertRichTextToAccordion(
+			finalSlices[0],
+			fallbackHeading,
+		);
+		finalSlices.splice(0, 1, modifiedSlice);
+	}
+
+	return (
+		<LongformWrapper>
+			{finalSlices
+				.map(slice => sliceHandler(slice, parentProps))
+				.filter(slice => !!slice)}
+		</LongformWrapper>
+	);
+};
 
 CategoryLongForm.prototype = {
 	slices: PropTypes.array,

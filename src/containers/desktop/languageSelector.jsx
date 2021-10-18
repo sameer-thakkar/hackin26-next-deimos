@@ -16,7 +16,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
 const StyledSpan = styled.span`
-	&.text-element{
+	&.text-element {
 		color: ${colors.GREY['66']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 	}
@@ -31,10 +31,11 @@ export const UIList = styled.ul`
 `;
 
 export const ListItem = styled.li`
+	padding: 1rem 1.6rem;
+
 	&:hover {
 		background: ${colors.GREY['F8']};
 	}
-	padding: 1.0666666667em;
 `;
 
 class LanguageSelectorElements extends React.PureComponent {
@@ -54,7 +55,9 @@ class LanguageSelectorElements extends React.PureComponent {
 			return (
 				<ListItem key={code}>
 					<a href={url} className='block core-language-link'>
-						<StyledSpan className='text-element'>{displayName}</StyledSpan>
+						<StyledSpan className='text-element'>
+							{displayName}
+						</StyledSpan>
 					</a>
 				</ListItem>
 			);

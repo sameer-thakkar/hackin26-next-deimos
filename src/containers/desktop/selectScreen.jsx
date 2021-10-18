@@ -42,7 +42,7 @@ import { selectPageEvents } from 'Utils/bookingUtils';
 import { VARIANTS } from 'Constants/experiments';
 
 const PaddingDiv = styled.div`
-	height: 10em;
+	height: ${({ space }) => `${space}rem`};
 `;
 
 class SelectScreen extends React.Component {
@@ -195,6 +195,7 @@ class SelectScreen extends React.Component {
 								!hasSingleTour && !isMultiTourSingleAvailability
 							}
 						>
+							<PaddingDiv space={3.4} />
 							<BookingFlowTitle
 								title={strings.VP_TITLE_SELECT_PREFERENCE}
 							/>
@@ -208,7 +209,6 @@ class SelectScreen extends React.Component {
 					</div>
 
 					{/* Whitespace for footer */}
-					<PaddingDiv />
 					<ImageModal {...getExitIntentPopupProps(this)} />
 				</div>
 			);

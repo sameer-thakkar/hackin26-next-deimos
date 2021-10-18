@@ -10,8 +10,8 @@ import { timeComparator } from 'Utils/dateUtils';
 import { setBookingTime } from 'Actions/booking';
 /* Components */
 import TimeListItem from 'Components/desktop/timeListItem';
-import RadioTimeButton from 'Components/desktop/radioTimeButton';
 import Dropdown from 'Components/common/dropdown';
+import TourTimeButton from 'Components/desktop/TourTimeButton';
 
 class TimeSelectorElement extends React.PureComponent {
 	static propTypes = {
@@ -148,7 +148,7 @@ class TimeSelectorElement extends React.PureComponent {
 	}
 
 	getHorizontalTimeBlock = (timeSlot, isActive, slotTimeKey) => (
-		<RadioTimeButton
+		<TourTimeButton
 			key={timeSlot}
 			timeSlot={timeSlot}
 			isActive={isActive}

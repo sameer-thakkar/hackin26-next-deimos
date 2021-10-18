@@ -19,7 +19,7 @@ export const CreditCvvSvg = props => {
 					/>
 					<path
 						d='M11 9L13 9'
-						stroke='#EC1943'
+						stroke='#8000ff'
 						strokeLinecap='round'
 						strokeLinejoin='round'
 					/>

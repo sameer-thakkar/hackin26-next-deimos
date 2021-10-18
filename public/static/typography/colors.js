@@ -3,7 +3,18 @@
  *******************************/
 
 const colors = {
+	PURPS: '#8000ff', // Purps
+	PURPS_DARK: '#6600cc',
+	PURPS_LIGHT: '#9933ff',
+	PURPS_LEVEL_10: '#F3E9FF',
+	HEADOUT_CANDY: {
+		DARK_TONE: '#660031',
+	},
+	BG_PURPS: '#e6d1ff',
+	PURPS_BS: 'rgba(128, 0, 255, 0.16)', // Purps variant to be used for box-shadows
+	HAWKES_BLUE: '#d8d9de',
 	PINK: '#ec1943', // Rhapsody
+	WARNING_RED: '#ef0404',
 	CANDY_PINK: '#FF007A',
 	CANDY_PINK_1: '#D41A73',
 	BG_PINK: '#FDE8EC',
@@ -94,7 +105,9 @@ const colors = {
 		45: '#CC99FF',
 		50: '#C68CFF',
 	},
-	OKAY_GREEN: '#095730',
+	CANDY_1: '#E5006E',
+	OKAY_GREEN: '#13BD68',
+	DADDY: '#DADADA',
 };
 
 export default colors;

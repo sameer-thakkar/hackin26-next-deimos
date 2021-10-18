@@ -1,22 +1,22 @@
 @import 'common';
 
 .date-list-wrapper {
-	&.comparison-table{
+	&.comparison-table {
 		display: flex;
 		flex: 1;
 	}
+
 	.date-list-container {
 		display: flex;
 		flex-direction: row;
 		align-items: flex-end;
-		&.comparison-table{
+		&.comparison-table {
 			padding: 0;
 			flex: 1;
 			justify-content: space-between;
 			align-items: center;
 		}
-		padding: 1em 0 3em 0;
-
+		padding: 1em 0 6.4em 0;
 	}
 
 	.booking-calendar-container-dual-month {
@@ -24,7 +24,8 @@
 		left: auto;
 		top: 13em;
 		min-height: 30em;
-		&.comparison-table{
+
+		&.comparison-table {
 			top: 0;
 			left: 0;
 			right: 0;
@@ -73,17 +74,18 @@
 
 		&:hover {
 			.date-number {
-				color: @pink;
+				color: @purps;
 			}
 
 			.day-name {
-				color: @pink;
+				color: @purps;
 			}
 		}
 
-		&.selected {
-			border: solid 0.1em @pink;
-			border-bottom: 0.3em solid @pink;
+		&.selected,
+		&:hover {
+			border: solid 0.1em @purps;
+			border-bottom: 0.3em solid @purps;
 		}
 
 		.day-name {
@@ -94,7 +96,7 @@
 			font-weight: 200;
 
 			&.selected {
-				color: @pink;
+				color: @purps;
 			}
 
 			&.unavailable {
@@ -110,7 +112,7 @@
 			color: @charcoal;
 
 			&.selected {
-				color: @pink;
+				color: @purps;
 			}
 
 			&.unavailable {
@@ -152,13 +154,13 @@
 	}
 }
 
-.comparison-table-calendar-container{
-	.comparison-table-calendar-content{
+.comparison-table-calendar-container {
+	.comparison-table-calendar-content {
 		width: 54vw;
-		height: calc( 236px + 18.6vw);
+		height: calc(236px + 18.6vw);
 		min-width: auto;
 		border-radius: 8px;
-		&.single-month{
+		&.single-month {
 			width: 27vw;
 		}
 	}

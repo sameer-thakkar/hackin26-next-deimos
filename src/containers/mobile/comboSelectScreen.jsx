@@ -18,7 +18,7 @@ import {
 const ComboSelectScreenWrapper = styled.div``;
 
 const TourSelections = styled.div`
-	padding: 2.4rem;
+	padding: 2.4rem 2.4rem 7.2rem;
 `;
 
 const ComboSelectScreen = ({

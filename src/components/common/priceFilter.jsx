@@ -34,6 +34,10 @@ const InputPriceSection = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		color: ${colors.GREY['66']};
 	}
+
+	@media (max-width: 768px) {
+		width: calc(50vw - 3.2rem);
+	}
 `;
 
 const PriceDisplaySection = styled.div`
@@ -41,6 +45,10 @@ const PriceDisplaySection = styled.div`
 	justify-content: space-between;
 	margin-top: 3em;
 	margin-bottom: 1.2em;
+
+	@media (max-width: 768px) {
+		margin-top: 0;
+	}
 `;
 
 class PriceFilter extends React.Component {

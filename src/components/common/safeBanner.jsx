@@ -53,7 +53,10 @@ const StyledSafeBanner = styled.div`
 		grid-template-columns: auto 1fr;
 		justify-content: left;
 		grid-gap: 0.8em;
-		margin: 1.6em;
+		margin: ${({ bannerType }) =>
+			bannerType === SAFETY_BANNERS_TYPE.CITY_PAGE
+				? '1.2rem 2.4rem 1.6rem'
+				: '1.6rem 2.4rem'};
 		padding: 1.6em;
 		.shield-icon {
 			height: 2.4em;

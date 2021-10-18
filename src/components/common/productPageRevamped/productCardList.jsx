@@ -51,8 +51,6 @@ class ProductCardList extends React.Component {
 			className: `product-card-list ${className || ''}`,
 			elementsToSlide: elementsToShow - 1,
 			elementsToShow,
-			registerNext: this.registerNextCallback,
-			registerPrev: this.registerPrevCallback,
 		};
 
 		return (

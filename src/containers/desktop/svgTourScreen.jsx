@@ -3,6 +3,8 @@ import PropTypes, { string } from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import exitIntentDetector from 'ouibounce';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 
 import { getBooking, getHost, getPricing, getProduct } from 'Utils/stateUtils';
 import {
@@ -18,6 +20,56 @@ import { PAGE_TYPE } from 'Constants/constants';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 import { trackPageView } from 'Utils/analytics';
 import { strings } from 'Constants/strings';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const DateTimeWrapper = styled.div`
+	margin: 5rem 0 3.6rem;
+
+	.date-time-content {
+		display: flex;
+		align-content: flex-start;
+		max-width: 120em;
+		margin: 0 auto;
+		padding: 1em 1em 0 3em;
+
+		.date-wrap,
+		.time-wrap {
+			margin-right: 2.4rem;
+			position: relative;
+		}
+	}
+
+	.date-selection-wrapper {
+		margin-top: 0;
+	}
+
+	.date-selection-button {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+	}
+
+	.dropdown-div {
+		background: ${colors.WHITE} !important;
+
+		svg {
+			width: 1.6rem !important;
+			height: 1.6rem !important;
+			fill: ${colors.WHITE} !important;
+		}
+	}
+
+	.list {
+		.list-item {
+			height: 6.8rem !important;
+		}
+	}
+
+	.time-selector-wrapper {
+		.time-list {
+			margin-top: 0;
+		}
+	}
+`;
 
 class SvgTourScreen extends React.Component {
 	static propTypes = {
@@ -47,7 +99,7 @@ class SvgTourScreen extends React.Component {
 				<BookingFlowHeader />
 				<div className='desktop-svg-select-screen-page-container'>
 					<div className='desktop-svg-select-screen-page-wrapper'>
-						<div className='date-time-wrapper'>
+						<DateTimeWrapper className='date-time-wrapper'>
 							<div className='date-time-content'>
 								<div className='wrap-with-title date-wrap'>
 									<TitleSelectScreen
@@ -62,7 +114,7 @@ class SvgTourScreen extends React.Component {
 									<TimeSelectorWrapper id={id} />
 								</div>
 							</div>
-						</div>
+						</DateTimeWrapper>
 						<div className='preference-wrapper'>
 							<div className='wrap-with-title tour-wrap'>
 								<TitleSelectScreen

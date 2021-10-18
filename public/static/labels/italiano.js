@@ -208,6 +208,8 @@ export const IT = {
 		MINUTE: ' min',
 		MINUTES: ' min',
 	},
+	SOLD_OUT: 'Esauriti',
+	REMOVE: 'Rimuovi',
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
 		normal: 'I biglietti non sono disponibili ',
@@ -691,7 +693,7 @@ export const IT = {
 	],
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: 'Oltre 5 milioni di',
+			title: 'Oltre 9 milioni di',
 			description:
 				'utenti soddifatti che hanno usufruito di 10.000 esperienze',
 		},
@@ -966,6 +968,8 @@ export const IT = {
 
 	LANGUAGE: 'Lingua',
 	CURRENCY: 'Valuta',
+	SELECT_LANGUAGE: 'Seleziona la lingua',
+	SELECT_CURRENCY: 'Seleziona la valuta',
 
 	// Search Bar
 	SEARCH_BAR: {
@@ -985,6 +989,10 @@ export const IT = {
 		PREV: 'Precedenti',
 		MANAGE: 'Gestisci le tue prenotazioni passate e future',
 		WISHLISTS: 'Liste dei desideri',
+		SETTINGS: 'Impostazioni',
+		LEGAL: 'Informazioni legali',
+		FAQ_SHORT: 'Domande frequenti',
+		MY_ACCOUNT: 'Il mio account',
 	},
 	// CVR Boosters
 	CVRB: {
@@ -1218,7 +1226,7 @@ export const IT = {
 			'Puoi cancellare gratuitamente fino alle {0} del {1} {2} {3}',
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Ciao 👋',
+		TITLE: 'Ciao',
 		SUBTITLE:
 			'Accedi per approfittare di crediti Cashback, offerte esclusive e sconti speciali.',
 		CONTINUE_BROWSING: 'Continua la navigazione',
@@ -1821,6 +1829,9 @@ export const IT = {
 	SHOW_ALL: 'Show all',
 	NEXT_AVAILABLE: 'Prossimo disponibile:',
 	SELECTED: 'Selezionato',
+
+	// Long Form Content
+	LFC_FALLBACK_SUFFIX: '{0} - guida rapida',
 
 	// Help Page
 	HELP_PAGE: {

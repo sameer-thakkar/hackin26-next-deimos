@@ -4,21 +4,22 @@ import colors from 'Static/typography/colors';
 import PropTypes from 'prop-types';
 
 const StyledChevron = styled.div`
-	width: 1.25em;
-	height: 1.25em;
+	width: 1.6rem;
+	height: 1.6rem;
 	display: inline-block;
 	position: relative;
 	cursor: pointer;
 	&::before,
 	&::after {
 		content: '';
-		top: 0.5em;
+		top: 0.75rem;
 		position: absolute;
-		width: 0.75em;
-		height: 0.1em;
+		width: 1rem;
+		height: 0.2rem;
 		background-color: ${colors.GREY[44]};
 		display: inline-block;
 		transition: all 0.2s ease !important;
+		border-radius: 0.4rem;
 	}
 	&::before {
 		left: 0;
@@ -43,8 +44,11 @@ const StyledChevron = styled.div`
 			: '';
 	}}
 	@media(max-width: 768px) {
-		width: 1.2em;
-		height: 1.2em;
+		width: 1.6rem;
+		height: 1.6rem;
+		&::before,
+		&::after {
+		}
 	}
 `;
 

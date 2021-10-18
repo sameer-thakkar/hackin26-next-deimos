@@ -22,7 +22,6 @@ const LoginContainer = styled.div`
 		padding: 1em 0.5em;
 		cursor: pointer;
 		border-radius: 2px;
-		margin-bottom: 1em;
 		transition: all 0.2s ease-in-out 0s;
 
 		svg {
@@ -34,6 +33,14 @@ const LoginContainer = styled.div`
 
 		span {
 			margin-left: 0.75em;
+		}
+	}
+
+	.login-btn {
+		margin-bottom: 1.6rem;
+
+		&.email-login-btn {
+			margin-bottom: 0;
 		}
 	}
 

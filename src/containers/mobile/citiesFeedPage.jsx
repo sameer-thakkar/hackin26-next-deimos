@@ -6,6 +6,7 @@ import { List } from 'immutable';
 import styled from 'styled-components';
 import Router, { withRouter } from 'next/router';
 import { getFontDetailsByLabel } from '@headout/aer';
+import Link from 'next/link';
 
 /* Actions/Thunks */
 import withCookies from 'HOC/withCookies';
@@ -41,6 +42,7 @@ import {
 	getSafetyBannerDescription,
 	getSafetyBannerHeading,
 } from 'Utils/safetyLabelUtils';
+import { getGlobalPageUrlAsPath, getGlobalPageUrlHref } from 'Utils/cityUtils';
 
 /* Components/Containers */
 import ProductCardGrid from 'Components/mobile/productCardGrid';
@@ -54,6 +56,10 @@ import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import Conditional from 'Components/common/conditional';
 import SafeBanner from 'Components/common/safeBanner';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
+import BreadCrumb from 'Components/common/breadCrumb';
+import DownloadSection from 'Components/mobile/downloadSection';
+import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 /* Constants */
 import {
@@ -65,6 +71,7 @@ import {
 	SORT_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+import { ChevronRightSvg } from 'Assets/svg/feedPage';
 
 /* Typography */
 import colors from 'Static/typography/colors';
@@ -93,6 +100,42 @@ const CityPageWrapper = styled.div`
 	.circular-categories-container .nearby-cities-see-all {
 		top: 4px;
 	}
+
+	.things-to-do-section {
+		margin-top: 0;
+	}
+`;
+
+const HeadingSection = styled.div`
+	display: flex;
+	margin: 2.4em;
+	justify-content: space-between;
+	align-items: center;
+	.heading-text {
+		max-width: none !important;
+	}
+	.city-page-heading-container {
+		max-width: 70% !important;
+	}
+	a {
+		margin-left: 2.4em;
+		.show-more-container-mobile {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+		svg {
+			height: 1rem;
+			width: 1rem;
+			stroke: #444;
+			margin-left: 0.3em;
+			stroke-width: 0.13rem;
+		}
+		.view-all-text {
+			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
+			color: ${colors.GREY['44']};
+		}
+	}
 `;
 
 const SpaceBlock = styled.div`
@@ -103,6 +146,10 @@ const SpaceBlock = styled.div`
 const SectionSpaceBlock = styled.div`
 	width: 100%;
 	height: 5.6em;
+`;
+
+const BreadCrumbContainer = styled.div`
+	padding: 2.4rem;
 `;
 
 class CitiesPageElements extends React.Component {
@@ -154,7 +201,7 @@ class CitiesPageElements extends React.Component {
 					location={location}
 					categoryId={categoryId}
 					key={categoryId}
-					className='feed-container'
+					className='feed-container no-padding-top'
 					gridClassName={this.componentName}
 					cityDisplayName={cityDisplayName}
 				/>
@@ -194,6 +241,10 @@ class CitiesPageElements extends React.Component {
 			type: SAFETY_BANNERS_TYPE.CITY_PAGE,
 		});
 		const safetyBannerHeading = getSafetyBannerHeading(countryCode);
+		const linkTexts = [strings.BREADCRUMB_HOME, cityDisplayName];
+		const linkUrls = [getGlobalPageUrlAsPath({ paramLang }), ''];
+		const linkHrefs = [getGlobalPageUrlHref({ paramLang }), ''];
+
 		return (
 			<CityPageWrapper className='feed-page-wrapper'>
 				<HelmetUtilities {...helmetFunctions} />
@@ -219,33 +270,45 @@ class CitiesPageElements extends React.Component {
 						/>
 					</div>
 				</Conditional>
-				<div className='feed-container'>
-					<Heading className='feed-elements-heading'>
-						<LH2 className={'heading-text'}>
-							{strings.formatString(
-								isDigitalExperienceCity
-									? strings.CTP_CFP_BESTSELLERS.title
-									: strings.CTP_CFP_TOP_EXP_IN_CITY.title,
-								cityDisplayName,
-							)}
-						</LH2>
-					</Heading>
+				<div className='feed-container no-padding-top'>
+					<HeadingSection>
+						<Heading className='city-page-heading-container'>
+							<LH2 className={'heading-text'}>
+								{strings.formatString(
+									isDigitalExperienceCity
+										? strings.CTP_CFP_BESTSELLERS.title
+										: strings.CTP_CFP_TOP_EXP_IN_CITY.title,
+									cityDisplayName,
+								)}
+							</LH2>
+						</Heading>
+						<Link
+							prefetch={false}
+							as={`${
+								paramLang && paramLang !== 'en'
+									? `/${paramLang}`
+									: ''
+							}/tours/${getWebPathString(cityCode)}`}
+							href={`${
+								paramLang && paramLang !== 'en' ? '/[lang]' : ''
+							}/tours/[city]`}
+						>
+							<a className='show-more'>
+								<div className={'show-more-container-mobile'}>
+									<LSpan className={'view-all-text'}>
+										{strings.CMN_SEE_ALL}
+									</LSpan>
+									<ChevronRightSvg />
+								</div>
+							</a>
+						</Link>
+					</HeadingSection>
 					<ProductCardGrid
 						productIds={recommendedProductIds}
 						showCityName={false}
-						showMoreText={strings.CMN_SEE_ALL}
-						showMoreLink={`${
-							paramLang && paramLang !== 'en'
-								? `/${paramLang}`
-								: ''
-						}/tours/${getWebPathString(cityCode)}`}
-						showMoreLinkHref={`${
-							paramLang && paramLang !== 'en' ? '/[lang]' : ''
-						}/tours/[city]`}
 						horizontal={true}
 					/>
 				</div>
-				<SpaceBlock />
 				<TopAttractionSection
 					lang={paramLang}
 					cityCode={cityCode}
@@ -274,7 +337,15 @@ class CitiesPageElements extends React.Component {
 						isNearbyCities
 					/>
 				</div>
-				<SectionSpaceBlock />
+				<BreadCrumbContainer>
+					<BreadCrumb
+						linkTexts={linkTexts}
+						linkUrls={linkUrls}
+						linkHrefs={linkHrefs}
+					/>
+				</BreadCrumbContainer>
+				<DownloadSection />
+				<WhyHeadoutStrip />
 			</CityPageWrapper>
 		);
 	}

@@ -126,8 +126,7 @@
 			}
 
 			.btn-danger {
-				background: #ec1943;
-				background: linear-gradient(101deg, #fd6280, #ec1943);
+				background: #8000ff;
 				border: none;
 				width: 120px;
 				height: 35px;
@@ -165,7 +164,7 @@
 	<body>
 		<div class="container header">
 			<img
-				src="https://cdn-imgix-open.headout.com/logo/svg/headout_logo_new.svg?h=50&fit=fill"
+				src="https://cdn-imgix-open.headout.com/logo/svg/Headout_logo_purps.svg?h=50&fit=fill"
 				alt="logo"
 			/>
 		</div>
@@ -260,10 +259,10 @@
 					}),
 					contentType: 'application/json; charset=utf-8',
 					dataType: 'json',
-					success: function(result) {
+					success: function (result) {
 						onSuccess(result);
 					},
-					error: function(xhr, textStatus, errorThrown) {
+					error: function (xhr, textStatus, errorThrown) {
 						onFailure(errorThrown);
 					},
 				});
@@ -296,7 +295,7 @@
 				return decodeURIComponent(results[2].replace(/\+/g, ' '));
 			}
 
-			$(document).ready(function() {
+			$(document).ready(function () {
 				var urlEmailId = getParameterByName('email');
 				if (urlEmailId) {
 					$('#headoutEmailId').val(urlEmailId);
@@ -308,10 +307,9 @@
 					bookingAmount > 0
 				) {
 					$('#credits-option-text').text(
-						`Get Headout credits worth $${Math.round(
-							bookingAmount * 125,
-						) /
-							100} that can be used on your next reservation with us.`,
+						`Get Headout credits worth $${
+							Math.round(bookingAmount * 125) / 100
+						} that can be used on your next reservation with us.`,
 					);
 				}
 				$('#responseAlertSuccess').iziModal({
@@ -351,7 +349,7 @@
 					pauseOnHover: true,
 				});
 
-				$('#response').click(function() {
+				$('#response').click(function () {
 					var email = $('#headoutEmailId').val();
 					if (!email) {
 						showFailure('Please enter an Email ID');
@@ -378,7 +376,7 @@
 					sendData(
 						email,
 						selectedOption,
-						function(result) {
+						function (result) {
 							stopWait();
 							if (result.errorCode === 'DUPLICATE') {
 								showFailure(
@@ -392,7 +390,7 @@
 								showSuccess();
 							}
 						},
-						function() {
+						function () {
 							stopWait();
 							showFailure('An unknown error occurred');
 						},

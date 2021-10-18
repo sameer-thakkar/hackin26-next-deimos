@@ -1,27 +1,28 @@
 import React from 'react';
 import styled from 'styled-components';
 import { useAmp } from 'next/amp';
+import { getFontDetailsByLabel } from '@headout/aer';
 import sliceHandler from './sliceHandler';
 import { RichText } from 'prismic-reactjs';
-import RichContent, { H2, TitleTextCombo } from './richContent';
+import Accordion from 'Components/common/slices/accordion';
+import RichContent, { H2, Paragraph, TitleTextCombo } from './richContent';
 import PropTypes from 'prop-types';
-import fonts from 'Static/typography/fonts';
 import Conditional from '../conditional';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const StyledTabWrapper = styled.div`
 	display: grid;
-	grid-row-gap: 2.4em;
+	grid-row-gap: 2.4rem;
 	line-height: 1.5;
-	font-family: ${fonts.GRAPHIK};
+	max-width: 90%;
 	.tabs {
 		display: grid;
 		grid-auto-flow: column;
 		grid-auto-columns: auto;
-		margin-top: 0.444444444em;
-		font-size: 1.8em;
-		line-height: 1.5;
-		grid-column-gap: 3em;
-		border-bottom: 1px solid #ebebeb;
+		margin-top: 0.8rem;
+		grid-column-gap: 2.4rem;
+		border-bottom: 0.1rem solid #ebebeb;
 		justify-content: left;
 	}
 	h1,
@@ -31,7 +32,10 @@ const StyledTabWrapper = styled.div`
 	h5,
 	h6 {
 		margin: 0;
-		margin-bottom: 0.4em;
+		margin-bottom: 1.6rem;
+	}
+	ul {
+		margin-bottom: 2.4rem;
 	}
 	.tabs {
 		h3 {
@@ -39,7 +43,7 @@ const StyledTabWrapper = styled.div`
 		}
 	}
 	${TitleTextCombo} {
-		grid-row-gap: 2em;
+		grid-row-gap: 1.6rem;
 		h2 {
 			margin-bottom: 0;
 		}
@@ -64,20 +68,23 @@ const StyledTabWrapper = styled.div`
 				margin-bottom: 0;
 			}
 		}
+		.tab-content-wrap {
+			max-width: unset;
+		}
 	}
 `;
 
 const StyledTab = styled.div`
 	cursor: pointer;
-	padding-bottom: 0.666666667em;
+	padding-bottom: 1.4rem;
 	display: block;
 	width: 100%;
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	${({ isActive }) => {
 		return isActive
 			? `
-					color: #ec1943;
-					border-bottom: 2px solid;
-					font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+					color: ${colors.BRAND_COLORS.PURPS};
+					border-bottom: 0.1rem solid;
 				`
 			: ``;
 	}}
@@ -87,16 +94,16 @@ const AmpSelectorContainer = styled.div`
 	width: calc(100vw - 40px);
 	amp-selector [role='tab'] {
 		cursor: pointer;
-		padding-bottom: 0.666666667em;
+		padding-bottom: 1.6rem;
 		display: block;
 		width: 100%;
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	}
 
 	amp-selector [role='tab'][selected] {
-		color: #ec1943;
-		border-bottom: 2px solid;
+		color: ${colors.BRAND_COLORS.PURPS};
+		border-bottom: 0.1rem solid;
 		outline: none;
-		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	}
 
 	amp-selector [role='tabpanel'] {
@@ -135,16 +142,15 @@ const TabWrapper = props => {
 		...parentSliceProps,
 	};
 	const hasDescription = RichText.asText(description).length > 1;
-
-	return (
+	const headingComponent = (
+		<TitleTextCombo noMargin={true}>
+			<H2 noMargin={true}>{heading}</H2>
+		</TitleTextCombo>
+	);
+	const contentComponent = (
 		<StyledTabWrapper>
 			<Conditional if={heading || hasDescription}>
-				<TitleTextCombo noMargin={true}>
-					<H2 noMargin={true}>{heading}</H2>
-					{hasDescription ? (
-						<RichContent render={description} />
-					) : null}
-				</TitleTextCombo>
+				{hasDescription ? <RichContent render={description} /> : null}
 			</Conditional>
 			{isAmp ? (
 				<AmpSelectorContainer>
@@ -216,6 +222,8 @@ const TabWrapper = props => {
 			)}
 		</StyledTabWrapper>
 	);
+
+	return <Accordion content={contentComponent} heading={headingComponent} />;
 };
 
 TabWrapper.propTypes = {

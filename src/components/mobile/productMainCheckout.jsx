@@ -396,7 +396,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					<Conditional if={pricePayable}>
 						{this.getPaymentSection()}
 					</Conditional>
-
 					<WhyHeadoutStrip placement='bookingFlow' host={host} />
 					<Conditional if={showBookButton}>
 						<div

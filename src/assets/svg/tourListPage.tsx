@@ -34,11 +34,21 @@ export const RightNoTailArrowSvg = props => {
 
 export const CheckMarkSvg = props => {
 	return (
-		<svg viewBox='0 0 612 612' {...props}>
+		<svg
+			xmlns='http://www.w3.org/2000/svg'
+			width='14'
+			height='11'
+			fill='none'
+			viewBox='0 0 14 11'
+			{...props}
+		>
 			<path
-				d='M595.6 81.6c-21.9-21.9-57.4-21.9-79.3 0L183 414.9l-88.6-76.1c-21.6-21.6-56.6-21.6-78.2 0 -21.6 21.6-21.6 56.6 0 78.2l132.4 113.7c21.6 21.6 56.6 21.6 78.2 0 2.2-2.2 4-4.6 5.7-7 0.3-0.3 0.7-0.5 1-0.8l362.1-362.1C617.5 138.9 617.5 103.4 595.6 81.6z'
-				fill='#FFF'
-			/>
+				stroke='#fff'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+				strokeWidth='2'
+				d='M13 1.333L4.75 10 1 6.06'
+			></path>
 		</svg>
 	);
 };
@@ -213,6 +223,26 @@ export const ChevronDown = props => {
 				strokeLinecap='round'
 				strokeLinejoin='round'
 			/>
+		</svg>
+	);
+};
+
+export const CalendarIcon = props => {
+	return (
+		<svg
+			xmlns='http://www.w3.org/2000/svg'
+			width='16'
+			height='16'
+			fill='none'
+			viewBox='0 0 16 16'
+			{...props}
+		>
+			<path
+				stroke='#444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+				d='M12.667 2.667H3.333C2.597 2.667 2 3.264 2 4v9.333c0 .737.597 1.334 1.333 1.334h9.334c.736 0 1.333-.597 1.333-1.334V4c0-.736-.597-1.333-1.333-1.333zM10.667 1.333V4M5.333 1.333V4M2 6.667h12'
+			></path>
 		</svg>
 	);
 };

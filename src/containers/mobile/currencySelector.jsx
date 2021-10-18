@@ -4,12 +4,15 @@ import Cookies from 'nookies';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { fromJS, Map } from 'immutable';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import withCookies from 'HOC/withCookies';
 
 /* Components */
 import { notify } from 'Components/common/notify';
 import SelectorModal from 'Components/mobile/selectorModal';
 import SelectionListItem from 'Models/selectionListItem';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 /* Utilities */
 import { changeCurrency } from 'Actions/currency';
@@ -23,6 +26,31 @@ import { filterPredicateFactory } from 'Utils/gen';
 /* Constants */
 import { strings } from 'Constants/strings';
 import { COOKIE, CURRENCY_CODES } from 'Constants/constants';
+
+/* Typography */
+import TYPE_LABELS from 'Static/typography/labels';
+
+import { CloseIcon } from 'Assets/svg/checkout';
+
+const CurrencySelectorStyled = styled.div`
+	height: 100%;
+	padding-top: 1.2rem;
+
+	.selector-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin: 0 2.4rem;
+
+		.close-icon {
+			cursor: pointer;
+		}
+	}
+
+	.select-currency {
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+	}
+`;
 
 class CurrencySelectorElements extends React.Component {
 	static propTypes = {
@@ -92,14 +120,25 @@ class CurrencySelectorElements extends React.Component {
 			deactivateModal,
 		} = this.props;
 		return (
-			<SelectorModal
-				className='currency-selector'
-				selection={currentCurrencyCode || 'USD'}
-				selectionList={this.getSelectionList()}
-				onSelectionChange={this.changeCurrency}
-				filterPredicate={filterPredicateFactory()}
-				deactivateModal={deactivateModal}
-			/>
+			<CurrencySelectorStyled>
+				<div className='selector-header'>
+					<LSpan className='select-currency'>
+						{strings.SELECT_CURRENCY}
+					</LSpan>
+					<CloseIcon
+						className='close-icon'
+						onClick={deactivateModal}
+					/>
+				</div>
+				<SelectorModal
+					className='currency-selector'
+					selection={currentCurrencyCode || 'USD'}
+					selectionList={this.getSelectionList()}
+					onSelectionChange={this.changeCurrency}
+					filterPredicate={filterPredicateFactory()}
+					deactivateModal={deactivateModal}
+				/>
+			</CurrencySelectorStyled>
 		);
 	}
 }

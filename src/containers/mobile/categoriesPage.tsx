@@ -38,19 +38,21 @@ const SpaceBlock = styled.div`
 `;
 
 export const CategoryBlock = styled.div`
-	width: calc(50vw - 2.4em);
+	width: calc(50vw - 3.2em);
 	height: 4.4em;
 	display: flex;
 	align-items: center;
 	justify-content: flex-start;
 	border: 1px solid ${colors.GREY['E2']};
 	border-radius: 0.4em;
-	padding: 1.2em;
+	padding: 1.4rem 1.2rem;
 	margin: 1.2em 0.8em 0 0.8em;
 	background: ${colors.WHITE};
+
 	&.category-block {
 		font-size: 10px;
 	}
+
 	.category-name {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
@@ -58,7 +60,7 @@ export const CategoryBlock = styled.div`
 `;
 
 export const HeadingSection = styled.div`
-	margin: 2.4em 1.6em 0 1.6em;
+	margin: 2.4em 2.4em 0 2.4em;
 	.name {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -68,7 +70,7 @@ export const HeadingSection = styled.div`
 export const CategoriesGridSection = styled.div`
 	display: flex;
 	flex-wrap: wrap;
-	margin: 1.2em 0.8em 2.4em 0.8em;
+	margin: 1.2em 1.6em 2.4em 1.6em;
 `;
 
 interface Props {

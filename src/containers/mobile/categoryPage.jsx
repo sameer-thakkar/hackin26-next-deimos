@@ -20,6 +20,8 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Conditional from 'Components/common/conditional';
 import ProductCardGrid from 'Components/common/productCardGrid';
 import BreadCrumb from 'Components/common/breadCrumb';
+import DownloadSection from 'Components/mobile/downloadSection';
+import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 
 /* Constants */
 import {
@@ -134,22 +136,33 @@ const CategoryPageWrapper = styled.div`
 			text-decoration: none;
 		}
 	}
+
+	.loader-button-container {
+		margin: auto;
+	}
+
+	.product-list-wrapper {
+		margin-bottom: 3.2rem;
+	}
 `;
 
 const CategoryNameContainer = styled.div`
 	display: flex;
-	margin: 3.2em 1.6em 2.4em 1.6em;
+	margin: 3.2rem 2.4rem 2.4rem;
 	justify-content: flex-start;
 	align-items: center;
 	outline: none;
+
 	.category-name {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 	}
+
 	svg {
-		width: 1.2em;
-		height: 1.2em;
+		width: 1.6rem;
+		height: 1.6rem;
 		margin-left: 0.8em;
+
 		path {
 			stroke: ${colors.GREY['44']};
 		}
@@ -158,7 +171,7 @@ const CategoryNameContainer = styled.div`
 
 const ResultsDataAndCityName = styled.div`
 	display: flex;
-	margin: 4.8em 1.6em 0 1.6em;
+	margin: 4.8rem 2.4rem 0;
 	justify-content: space-between;
 	align-items: flex-end;
 	.city-name {
@@ -200,7 +213,8 @@ const CategoryHeadingSection = styled.div`
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	margin: 1.6em;
+	margin: 1.6rem 2.4rem;
+
 	svg {
 		width: 1.6em;
 		height: 1.6em;
@@ -211,15 +225,15 @@ const CategoryHeadingSection = styled.div`
 `;
 
 const Divider = styled.div`
-	width: calc(100vw - 3.2em);
+	width: calc(100vw - 4.8rem);
 	height: 1px;
 	background: ${colors.GREY['E2']};
-	margin-left: 1.6em;
+	margin: auto;
 `;
 
 const BreadCrumbContainer = styled.div`
 	width: 100%;
-	margin: 5.2em 1.6em;
+	margin: 5.2em 2.4em;
 `;
 
 class CategoryPageElements extends React.Component {
@@ -511,23 +525,28 @@ class CategoryPageElements extends React.Component {
 								</LP>
 							</ProductsNotFoundContainer>
 						) : (
-							<ProductCardGrid
-								location={location}
-								productIds={productIds}
-								pageSortingParams={pageSortingParams}
-								nextOffset={nextOffset}
-								isLoading={isLoading}
-								nextPageUrl={nextPageUrl}
-								showCityName={false}
-								cityCode={cityCode}
-								categoryId={categoryId}
-								showShowMore={!!nextOffset}
-								showMoreClickCallback={onFetchProductList}
-								totalItems={totalItems}
-								setPageSortingParams={this.setPageSortingParams}
-								isMobile
-								isFilterPage
-							/>
+							<>
+								<ProductCardGrid
+									location={location}
+									productIds={productIds}
+									pageSortingParams={pageSortingParams}
+									nextOffset={nextOffset}
+									isLoading={isLoading}
+									nextPageUrl={nextPageUrl}
+									showCityName={false}
+									cityCode={cityCode}
+									categoryId={categoryId}
+									showShowMore={!!nextOffset}
+									showMoreClickCallback={onFetchProductList}
+									totalItems={totalItems}
+									setPageSortingParams={
+										this.setPageSortingParams
+									}
+									isMobile
+									isFilterPage
+								/>
+								<Divider />
+							</>
 						)}
 					</div>
 					<ThingsToDoSection
@@ -582,6 +601,8 @@ class CategoryPageElements extends React.Component {
 							/>
 						</CategoryModalContent>
 					</PopUpSlide>
+					<DownloadSection />
+					<WhyHeadoutStrip />
 				</CategoryPageWrapper>
 			</>
 		);

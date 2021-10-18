@@ -19,6 +19,7 @@ import { strings } from 'Constants/strings';
 import Conditional from '../common/conditional';
 import { trackEvent } from 'Utils/analytics';
 import { CancelIconSvg } from 'Assets/svg/feedPage';
+import colors from 'Static/typography/colors';
 
 const BannerWrapper = styled.div`
 	display: flex;
@@ -70,7 +71,7 @@ const PrimaryButton = styled.div`
 	align-items: center;
 	padding: 1.6em 9em;
 	cursor: pointer;
-	background-image: linear-gradient(76deg, #fd6280, #ec1943);
+	background: ${colors.PURPS};
 `;
 
 const Title = styled.span`

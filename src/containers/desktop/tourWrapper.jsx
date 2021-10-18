@@ -5,6 +5,7 @@ import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 
 import {
 	setBookingDate,
@@ -16,6 +17,7 @@ import {
 } from 'Actions/booking';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 import { strings } from 'Constants/strings';
 import TourItem from 'Components/desktop/tourItem';
 import Button from 'Components/common/button';
@@ -83,22 +85,16 @@ const TourSelectionPageWrapper = styled.div`
 
 		&.is-available {
 			&:hover {
-				box-shadow: 0px 3px 4px #cbcbcb;
-
 				.button-wrapper {
 					.tour-select-button {
-						background-image: linear-gradient(
-							109deg,
-							#fd6280,
-							${colors.PINK}
-						);
+						background: ${colors.PURPS};
 						color: ${colors.WHITE};
 
 						.chevron-white {
 							display: initial;
 						}
 
-						.chevron-red {
+						.chevron-purple {
 							display: none;
 						}
 					}
@@ -120,10 +116,7 @@ const TourSelectionPageWrapper = styled.div`
 
 			.name {
 				span {
-					font-family: ${fonts.GRAPHIK};
-					font-size: 1.8em;
-					font-weight: bold;
-					line-height: 1.28;
+					${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 					text-align: left;
 					color: ${colors.CHARCOAL};
 				}
@@ -142,6 +135,7 @@ const TourSelectionPageWrapper = styled.div`
 
 					span {
 						font-size: 1.5rem;
+						font-family: ${fonts.HALYARD.TEXT};
 						text-align: left;
 						color: ${colors.YELLOW};
 						display: flex;
@@ -166,7 +160,7 @@ const TourSelectionPageWrapper = styled.div`
 				> span {
 					margin: 2rem;
 					display: block;
-					font-family: ${fonts.AVENIR};
+					font-family: ${fonts.HALYARD.TEXT};
 					font-size: 1.5rem;
 					font-weight: 400;
 					line-height: 1.77;
@@ -192,6 +186,7 @@ const TourSelectionPageWrapper = styled.div`
 				.duration-wrapper {
 					.duration-text {
 						font-size: 1.5rem;
+						font-family: ${fonts.HALYARD.TEXT};
 					}
 				}
 			}
@@ -215,8 +210,7 @@ const TourSelectionPageWrapper = styled.div`
 					${colors.WHITE},
 					${colors.WHITE}
 				);
-				font-size: 1.6rem;
-				font-family: ${fonts.GRAPHIK};
+				${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
 				display: flex;
 				align-items: center;
 				justify-content: center;
@@ -229,7 +223,7 @@ const TourSelectionPageWrapper = styled.div`
 					height: 0.8em;
 					width: 0.8em;
 					margin-left: 0.3em;
-					transform: translateY(-0.5px);
+					transform: translateY(1.5px);
 
 					&.chevron-white {
 						display: none;
@@ -238,8 +232,8 @@ const TourSelectionPageWrapper = styled.div`
 			}
 
 			.tour-select-button {
-				color: ${colors.PINK};
-				border: 1px solid ${colors.PINK};
+				color: ${colors.PURPS};
+				border: 1px solid ${colors.PURPS};
 			}
 
 			.tour-unavailable-button {
@@ -267,7 +261,7 @@ const TourSelectionPageWrapper = styled.div`
 			.exact-time {
 				span {
 					font-size: 1.5rem;
-					font-family: ${fonts.GRAPHIK};
+					font-family: ${fonts.HALYARD.DISPLAY};
 					font-weight: 500;
 					text-decoration: underline;
 					color: ${colors.CYAN};
@@ -299,7 +293,7 @@ const TourSelectionPageWrapper = styled.div`
 			text-transform: capitalize;
 			height: 6rem;
 			font-size: 1.6rem;
-			font-family: ${fonts.GRAPHIK};
+			font-family: ${fonts.HALYARD.DISPLAY};
 		}
 	}
 `;

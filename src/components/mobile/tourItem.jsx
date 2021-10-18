@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
 import LeftRightContent from './leftRightContent';
 import FromPrice from 'Containers/mobile/fromPrice';
 import DangerousHTML from '../common/dangerousHTML';
@@ -16,6 +17,29 @@ import {
 import { INVENTORY_STRUCTURE, INVENTORY_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { trackEvent } from 'Utils/analytics';
+import colors from 'Static/typography/colors';
+
+const CtaTourCard = styled.div`
+	display: flex;
+	flex: 1;
+
+	.cvr-boosters {
+		display: flex;
+		flex-direction: column;
+		flex: 2;
+	}
+
+	.cta {
+		display: flex;
+		padding: 0.5em 1em;
+		justify-content: center;
+		align-items: center;
+		color: ${colors.WHITE};
+		font-weight: 900;
+		box-shadow: 0 1px 2px 0 rgba(162, 162, 162, 0.23);
+		background: ${colors.PURPS};
+	}
+`;
 
 class TourItem extends React.Component {
 	static propTypes = {
@@ -128,7 +152,7 @@ class TourItem extends React.Component {
 		<div className='info-price-wrapper'>
 			<div className='info'>
 				<div className='name m-b-10'>
-					<span className='ff-b-600 fs-16 c-gray'>
+					<span className='ff-b-500 fs-16 c-gray'>
 						{this.props.tour?.get('variantName')}
 					</span>
 				</div>
@@ -145,7 +169,6 @@ class TourItem extends React.Component {
 	getTourDesc = (info, shouldLineClamp) =>
 		info ? (
 			<div className='desc m-b-10 ff-r-300 fs-14'>
-				<hr className='separator' />
 				<br />
 				<span className='b-600  m-t-20 fs-14 c-gray'>
 					<ReadMore lineClamp={3} shouldLineClamp={shouldLineClamp}>
@@ -200,12 +223,12 @@ class TourItem extends React.Component {
 							{this.getPriceInfo()}
 							{this.getTourDesc(variantInfo, shouldLineClamp)}
 							{this.getSchedule()}
-							<div className='cta-tour-card'>
+							<CtaTourCard className='cta-tour-card'>
 								{this.getBoosters()}
 								<div className='cta'>
 									{strings.CVRB.GET_TICKETS}
 								</div>
-							</div>
+							</CtaTourCard>
 						</div>
 					) : (
 						<div
@@ -215,7 +238,7 @@ class TourItem extends React.Component {
 							<LeftRightContent
 								left={
 									<div className='name'>
-										<span className='ff-b-600 fs-16 c-gray-light'>
+										<span className='ff-b-500 fs-16 c-gray-light'>
 											{name}
 										</span>
 									</div>
@@ -238,7 +261,7 @@ class TourItem extends React.Component {
 															strings.VPVI_NEXT_AVAIL
 														}{' '}
 														<br />
-														<span className='fs-12 cyan ff-b-600'>
+														<span className='fs-12 cyan ff-b-500'>
 															{nextAvailable}
 														</span>
 													</LSpan>

@@ -47,7 +47,6 @@
 					right: 0;
 					height: ~'calc(100vh - @{booking-page-header-height})';
 					width: 30em;
-					background-color: @lightgray_s;
 					text-align: center;
 					overflow: hidden;
 
@@ -58,24 +57,19 @@
 						}
 
 						.seats-wrapper {
-							height: ~'calc(100% - 18em)';
+							height: ~'calc(100% - 14.4rem)';
 						}
 					}
 
 					.no-seats-wrapper {
 						height: 8em;
 						.-transition();
-						padding: 2em;
-
-						span {
-							font-size: 1.4em;
-							font-weight: 500;
-						}
+						padding: 1.6rem 2em 1rem;
 					}
 
 					.seats-wrapper {
-						padding: 2em 0;
-						height: ~'calc(100% - 17em)';
+						padding: 1.2rem 0;
+						height: ~'calc(100% - 16.4rem)';
 						overflow-y: auto;
 						.-transition();
 
@@ -102,7 +96,7 @@
 						height: 100%;
 						border-radius: 100%;
 						border: 2.5px solid transparent;
-						border-top-color: @pink;
+						border-top-color: @purps;
 					}
 
 					.spinning-loader:before {
@@ -128,26 +122,16 @@
 						display: flex;
 						justify-content: center;
 						align-items: center;
-						margin: 1em;
-						background-color: @gray_s;
-						.-border-radius(2px);
-						padding: 1.5em;
+						margin: 1.6em;
 						.-transition();
-						height: 5em;
 
 						&.selectable {
 							cursor: pointer;
-							background-color: @pink;
+							background-color: @purps;
 
 							&:hover {
-								background-color: darken(@pink, 10%);
+								background-color: darken(@purps, 10%);
 							}
-						}
-
-						span {
-							font-size: 1.5em;
-							font-weight: 900;
-							color: white;
 						}
 					}
 				}

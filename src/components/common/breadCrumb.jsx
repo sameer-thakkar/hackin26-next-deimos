@@ -18,23 +18,31 @@ import colors from 'Static/typography/colors';
 const BreadCrumbWrapper = styled.div`
 	&.bread-crumb-wrapper {
 		display: flex;
+
 		.breadcrumb {
 			font-size: 10px;
 			display: flex;
 			justify-content: center;
 			align-items: center;
+
 			.breadcrumb-text {
-				color: ${colors.GREY['88']};
+				color: ${colors.GREY_DS.G2};
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 				cursor: pointer;
+
+				&:hover {
+					text-decoration: underline;
+				}
 			}
+
 			.fade-text {
-				color: ${colors.GREY['44']};
 				cursor: default;
+				text-decoration: underline;
 			}
+
 			svg.breadcrumb-icon {
-				width: 0.6em;
-				height: 0.6em;
+				width: 0.8rem;
+				height: 0.8rem;
 				margin: 0.3em 0.8em 0 0.8em;
 			}
 		}

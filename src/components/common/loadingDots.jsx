@@ -20,7 +20,7 @@ const LoadingDotsStyled = styled.div`
 
 		.dot {
 			animation: ${coreLeadingDotsAnimation} 1.5s infinite ease-in-out;
-			background-color: ${colors.PINK};
+			background-color: ${colors.PURPS};
 			border-radius: 8px;
 			display: inline-block;
 			height: 8px;

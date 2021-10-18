@@ -1,11 +1,11 @@
 import React from 'react';
-import DownloadSection from 'Components/mobile/downloadSection';
+import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import HelmetUtilities from 'Utils/helmetUtils';
 
 const AppShowcasePage = ({ helmetFunctions }) => (
 	<>
 		<HelmetUtilities {...helmetFunctions} />
-		<DownloadSection />
+		<DownloadAppSection isMid={true} />
 	</>
 );
 

@@ -37,6 +37,7 @@ const StyledSafeBanner = styled.div`
 	grid-row-gap: 0.8em;
 	cursor: pointer;
 	margin-bottom: 3em;
+
 	.shield-icon {
 		height: 2.4em;
 		width: 2.4em;
@@ -92,7 +93,7 @@ const Heading = styled.div`
 
 const Description = styled.div`
 	max-width: ${({ bannerType }) =>
-		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ? 'none' : '65%'};
+		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE ? '70%' : '65%'};
 	${({ bannerType }) =>
 		bannerType === SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
 			? `
@@ -129,6 +130,7 @@ const KnowMore = styled.div`
 	text-decoration: underline;
 	color: ${colors.GREY_DS.G2};
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+
 	@media (max-width: 768px) {
 		${({ isMobile }) => (isMobile ? ', all' : '')} {
 			justify-content: left;

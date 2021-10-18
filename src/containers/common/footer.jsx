@@ -61,6 +61,10 @@ const FooterColumn = styled.div`
 		color: ${tokens.colors.GRAY.G3};
 		margin-bottom: 1.2rem;
 		display: block;
+
+		&:hover {
+			color: ${tokens.colors.BRAND_COLORS.PURPS};
+		}
 	}
 
 	@media (max-width: ${breakpoint}px) {
@@ -91,7 +95,7 @@ const FooterBottom = styled.div`
 		grid-area: bottom;
 		display: flex;
 		flex-direction: column-reverse;
-		padding: 1rem 0 3rem;
+		padding: 3rem 0 1rem;
 	}
 `;
 
@@ -100,6 +104,12 @@ const FooterBottomLinks = styled.div`
 	&& > div {
 		${() => getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
 		color: ${tokens.colors.GRAY.G2};
+	}
+
+	&& > a {
+		&:hover {
+			color: ${tokens.colors.BRAND_COLORS.PURPS};
+		}
 	}
 
 	@media (min-width: ${breakpoint}px) {
@@ -189,6 +199,10 @@ const AddressBlock = styled.div`
 	margin-bottom: 0.8em;
 `;
 
+const FooterWrapper = styled.div`
+	border-top: 1px solid ${tokens.colors.GRAY.G6};
+`;
+
 const FooterBody = styled.div`
 	a {
 		text-decoration: none;
@@ -196,7 +210,7 @@ const FooterBody = styled.div`
 		transition: color 0.2s ease;
 
 		&:hover {
-			color: #ec1943;
+			color: ${tokens.colors.BRAND_COLORS.PURPS};
 		}
 	}
 
@@ -215,9 +229,8 @@ const FooterBody = styled.div`
 
 	// mobile
 	@media (max-width: ${breakpoint}px) {
-		grid-template-areas: 'logo logo' 'cities about' 'partner partner' 'bottom bottom' 'love love' 'address address';
-		border-top: 1px solid ${tokens.colors.GRAY.G6};
-		padding: 4rem 1.75em 5rem 3rem;
+		grid-template-areas: 'logo logo' 'cities about' 'partner partner' 'love love' 'address address' 'bottom bottom';
+		padding: 4rem 1.75em 10rem 3rem;
 
 		.footer-cities {
 			grid-area: cities;
@@ -293,7 +306,7 @@ const FooterElements = props => {
 	if (shouldHideFooter()) return null;
 
 	return (
-		<div>
+		<FooterWrapper>
 			<FooterBody>
 				<Branding>
 					<Logo
@@ -324,20 +337,9 @@ const FooterElements = props => {
 
 					<AddressContainer>
 						<AddressBlock>
-							Headout, Inc.
+							Headout Inc.
 							<br />
-							1501 Broadway, 12th Floor, Suite 12036, New York, NY
-							10036
-						</AddressBlock>
-						<AddressBlock>
-							Headout UK Ltd
-							<br />
-							14 Grays Inn Road, London, WC1X 8HN, UK
-						</AddressBlock>
-						<AddressBlock>
-							Headout Technologies - FZE
-							<br />
-							DSO-THUB-1D-FXD-175, Dubai Silicon Oasis, Dubai, UAE
+							82 Nassau St #60351 New York, NY 10038
 						</AddressBlock>
 					</AddressContainer>
 				</Branding>
@@ -456,7 +458,7 @@ const FooterElements = props => {
 					<SocialMedia />
 				</FooterBottom>
 			</FooterBody>
-		</div>
+		</FooterWrapper>
 	);
 };
 

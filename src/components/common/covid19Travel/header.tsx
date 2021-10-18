@@ -88,7 +88,7 @@ const HeaderDropdownLinks = styled.div<{ show: boolean }>`
 	}
 	div {
 		:hover {
-			color: #ec1943;
+			color: #8000ff;
 		}
 	}
 	@media (max-width: 768px) {

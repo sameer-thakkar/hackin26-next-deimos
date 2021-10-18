@@ -201,6 +201,8 @@ export const EN = {
 		MINUTE: ' min',
 		MINUTES: ' mins',
 	},
+	SOLD_OUT: 'Sold Out',
+	REMOVE: 'Remove',
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
 		normal: 'Tickets unavailable ',
@@ -688,7 +690,7 @@ export const EN = {
 	],
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: '5 million +',
+			title: '9 million +',
 			description: 'Happy customers across 10,000+ experiences',
 		},
 		{
@@ -935,6 +937,8 @@ export const EN = {
 
 	LANGUAGE: 'Language',
 	CURRENCY: 'Currency',
+	SELECT_LANGUAGE: 'Select Language',
+	SELECT_CURRENCY: 'Select Currency',
 
 	// Search Bar
 	SEARCH_BAR: {
@@ -954,6 +958,10 @@ export const EN = {
 		PREV: 'Previous',
 		MANAGE: 'Manage your past & upcoming reservations',
 		WISHLISTS: 'Wishlists',
+		SETTINGS: 'Settings',
+		LEGAL: 'Legal',
+		FAQ_SHORT: 'FAQs',
+		MY_ACCOUNT: 'My Account',
 	},
 	// CVR Boosters
 	CVRB: {
@@ -1180,7 +1188,7 @@ export const EN = {
 			'You can cancel for free until {0} on {1} {2} {3}',
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Welcome 👋',
+		TITLE: 'Welcome',
 		SUBTITLE:
 			'Sign in to get cashback as credits, insider-only offers and exclusive deals',
 		CONTINUE_BROWSING: 'Continue browsing',
@@ -1753,6 +1761,9 @@ export const EN = {
 	SHOW_ALL: 'Show all',
 	SELECTED: 'Selected',
 	NEXT_AVAILABLE: 'Next available on',
+
+	// Long Form Content
+	LFC_FALLBACK_SUFFIX: '{0} Guide',
 
 	// Help Page
 	HELP_PAGE: {

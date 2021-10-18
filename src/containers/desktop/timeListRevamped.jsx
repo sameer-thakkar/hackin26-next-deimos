@@ -216,7 +216,7 @@ const TimeListDropdown = styled.div`
 
 		&:hover {
 			.time {
-				color: ${colors.PINK};
+				color: ${colors.PURPS};
 			}
 		}
 
@@ -228,13 +228,13 @@ const TimeListDropdown = styled.div`
 			color: ${colors.GREY['44']};
 
 			&.active {
-				color: ${colors.PINK};
+				color: ${colors.PURPS};
 			}
 		}
 
 		&.active {
-			border: 0.1rem solid ${colors.PINK};
-			border-bottom: 0.4rem solid ${colors.PINK};
+			border: 0.1rem solid ${colors.PURPS};
+			border-bottom: 0.4rem solid ${colors.PURPS};
 		}
 	}
 
@@ -257,14 +257,14 @@ const TimeListDropdown = styled.div`
 					color: ${colors.GREY['44']};
 
 					&.active {
-						color: ${colors.PINK};
+						color: ${colors.PURPS};
 					}
 				}
 			}
 
 			&.active {
-				border: 0.1rem solid ${colors.PALE_PINK};
-				background: ${colors.PALE_PINK};
+				border: 0.1rem solid ${colors.PURPS_LEVEL_10};
+				background: ${colors.PURPS_LEVEL_10};
 			}
 		}
 	}

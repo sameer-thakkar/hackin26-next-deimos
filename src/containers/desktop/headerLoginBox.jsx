@@ -28,8 +28,9 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
 const LoginText = styled.span`
-	color: ${colors.GREY['66']};
-	&& {
+	color: ${colors.GREY_DS.G2};
+
+	&.login-text-span {
 		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
 	}
 `;
@@ -41,18 +42,18 @@ const HeaderLoginBoxWrapper = styled.div`
 	align-items: center;
 
 	.login-text {
-		border: 1px solid ${colors.GREY['66']};
+		border: 1px solid ${colors.GREY_DS.G2};
 		cursor: pointer;
 		display: flex;
 		align-items: center;
 		border-radius: 0.4em;
 		justify-content: center;
 		height: 3.6em;
-		padding: 0 1.15rem;
+		padding: 1rem 1.2rem;
 
 		&:hover {
-			background: ${colors.PINK};
-			border: 1px solid ${colors.PINK};
+			background: ${colors.PURPS};
+			border: 1px solid ${colors.PURPS};
 
 			span {
 				color: ${colors.WHITE};
@@ -63,7 +64,7 @@ const HeaderLoginBoxWrapper = styled.div`
 			width: 1em;
 			height: 1em;
 			margin-left: 1em;
-			fill: ${colors.PINK};
+			fill: ${colors.PURPS};
 			vertical-align: middle;
 			margin-top: 0.2em;
 
@@ -188,7 +189,9 @@ const HeaderLogin = ({
 	return !isUserInfoLoading ? (
 		<HeaderLoginBoxWrapper className='header-login-box-wrapper'>
 			<div className='login-text' onClick={handleSignInButtonClick}>
-				<LoginText>{strings.CMN_SIGN_IN}</LoginText>
+				<LoginText className='login-text-span'>
+					{strings.CMN_SIGN_IN}
+				</LoginText>
 			</div>
 		</HeaderLoginBoxWrapper>
 	) : (

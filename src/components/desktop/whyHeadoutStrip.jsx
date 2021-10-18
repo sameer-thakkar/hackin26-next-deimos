@@ -2,6 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import EmbedSvg from '../common/embedSVG';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
@@ -9,8 +11,52 @@ import PlatformUtils from 'Utils/platformUtils';
 import TrustSvg from 'Static/svg/trust.svg';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 import { getDomainConfig, getHost } from 'Utils/stateUtils';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
-import { TrustpilotStarsSvg } from 'Assets/svg/trust';
+const StripContainerStyled = styled.div`
+	display: flex;
+	flex-direction: column;
+	background: ${colors.WHITE};
+	padding: 4rem 0;
+	margin-top: 5.6rem;
+	min-width: 112rem;
+	max-width: 120rem;
+	margin: 5.6rem auto;
+
+	.title {
+		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
+	}
+
+	.content {
+		display: flex;
+		justify-content: space-between;
+		margin: 6.4rem 0 0;
+
+		.why-block {
+			display: flex;
+			flex-direction: column;
+			width: 28.2em;
+
+			.block-svg {
+				height: 9.2rem;
+			}
+
+			.block-title {
+				margin-bottom: 0.4rem;
+				${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+			}
+
+			.block-description {
+				color: ${colors.GREY_DS.G3};
+				display: inline-block;
+				word-wrap: break-word;
+				white-space: normal;
+				${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
+			}
+		}
+	}
+`;
 
 class WhyHeadoutStrip extends React.Component {
 	static propTypes = {
@@ -56,42 +102,33 @@ class WhyHeadoutStrip extends React.Component {
 		if (!PlatformUtils.isDesktop() || this.shouldHideStrip()) {
 			return null;
 		}
-		const trustpilotSubsection = (
-			<div className='trustpilot-stars'>
-				<span className='trustpilot-stars-text'>{'4.4/5'}</span>
-				<TrustpilotStarsSvg className='block-svg' />
-			</div>
-		);
+
 		return (
-			<div className='why-headout-strip-container'>
+			<StripContainerStyled>
 				<LSpan className='title'>{strings.GWHS_TITLE_DESKTOP}</LSpan>
-				<hr className='title-separator' />
 				<div className='content'>
 					{this.getWhyBlock(
-						'medal',
+						'happy-customers',
 						strings.GWHS_ITEMS_DESKTOP[0].title,
 						strings.GWHS_ITEMS_MOBILE[0].description,
 					)}
-					<hr className='vertical-separator' />
 					{this.getWhyBlock(
 						'trustpilot-logo',
-						trustpilotSubsection,
+						'4.4/5',
 						strings.GWHS_ITEMS_MOBILE[1].description,
 					)}
-					<hr className='vertical-separator' />
 					{this.getWhyBlock(
 						'feature-media',
 						strings.GWHS_ITEMS_DESKTOP[2].title,
 						strings.GWHS_ITEMS_DESKTOP[2].description,
 					)}
-					<hr className='vertical-separator' />
 					{this.getWhyBlock(
 						'customer-support-logo',
 						strings.GWHS_ITEMS_DESKTOP[3].title,
 						strings.GWHS_ITEMS_DESKTOP[3].description,
 					)}
 				</div>
-			</div>
+			</StripContainerStyled>
 		);
 	}
 }

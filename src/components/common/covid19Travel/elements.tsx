@@ -9,7 +9,7 @@ export const Markdown = ({ source }) => {
 				a {
 					font-size: 16px !important;
 					line-height: 26px !important;
-					color: #ec1943;
+					color: #8000ff;
 					@media (max-width: 768px) {
 						font-size: unset !important;
 						line-height: unset !important;

@@ -35,7 +35,8 @@ const DescriptiveProductCardWrapper = styled.div`
 	flex-direction: column;
 	margin: 0 3.2em 2.4em 0;
 	border: 1px solid ${colors.GREY['E2']};
-	border-radius: 0.4em;
+	border-radius: 0.8rem;
+	width: calc(100vw - 4.8rem);
 `;
 
 const NextAvailabilityDate = styled.div`
@@ -57,13 +58,14 @@ const ShortSummarySection = styled.div`
 
 const BookNowButton = styled.a`
 	margin: 2.4em 1.6em 0 1.6em;
+
 	&.link-wrapper {
 		display: flex;
 		justify-content: center;
 		align-items: center;
 		height: 4.8em;
 		width: calc(100% - 3.2em);
-		background: ${colors.PINK};
+		background: ${colors.PURPS};
 		border-radius: 0.8em;
 		font-size: 10px;
 		span.link-text {

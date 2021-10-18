@@ -19,6 +19,7 @@ import SubCategoryCarousel from 'Components/desktop/subCategoryCarousel';
 import ThingsToDoSection from 'Components/desktop/thingsToDoSection';
 import Conditional from 'Components/common/conditional';
 import BreadCrumb from 'Components/common/breadCrumb';
+import DownloadAppSection from 'Components/desktop/downloadAppSection';
 
 /* Redux Store */
 import {
@@ -57,6 +58,10 @@ import colors from 'Static/typography/colors';
 
 /* Styled Components */
 const CategoryPageWrapper = styled.div`
+	&.tourlist-wrapper {
+		padding: 4.8rem 0 0;
+	}
+
 	.products-not-found {
 		display: flex;
 		flex-direction: column;
@@ -68,14 +73,22 @@ const CategoryPageWrapper = styled.div`
 		}
 	}
 `;
-const CategoryNameAndSortingContainer = styled.div`
+const CategoryNameContainer = styled.div`
 	display: flex;
 	justify-content: space-between;
 	position: relative;
+
 	.category-name {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
 	}
+`;
+
+const ProductCountAndSortingContainer = styled.div`
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: -0.4rem;
 `;
 
 const ProductCountContainer = styled.div`
@@ -88,11 +101,17 @@ const ProductCountContainer = styled.div`
 	}
 `;
 
+const Divider = styled.hr`
+	width: 100%;
+	margin-top: 7.2rem;
+	border-color: ${colors.GREY_DS.G6};
+`;
+
 const BreadCrumbContainer = styled.div`
 	width: 100%;
 	max-width: 120em;
 	min-width: 100em;
-	margin: 9.6em auto;
+	margin: 6rem auto 4rem;
 `;
 
 class CategoryPageElements extends Component {
@@ -214,20 +233,9 @@ class CategoryPageElements extends Component {
 							setPageSortingParams={this.setPageSortingParams}
 						/>
 						<div className='main-content-wrapper'>
-							<CategoryNameAndSortingContainer>
+							<CategoryNameContainer>
 								<LH1 className={'category-name'}>{heading}</LH1>
-								<SortOrders
-									cityCode={cityCode}
-									categoryId={categoryId}
-									productIds={productIds}
-									location={location}
-									onFetchProductList={onFetchProductList}
-									pageSortingParams={pageSortingParams}
-									setPageSortingParams={
-										this.setPageSortingParams
-									}
-								/>
-							</CategoryNameAndSortingContainer>
+							</CategoryNameContainer>
 							<Conditional
 								if={
 									pageType !==
@@ -243,28 +251,41 @@ class CategoryPageElements extends Component {
 									subCategoryId={subCategoryId}
 								/>
 							</Conditional>
-							<ProductCountContainer
-								className={
-									pageType ===
-									FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE
-										? 'tour-list-page'
-										: ''
-								}
-							>
-								<span className={'product-count-text'}>
-									{totalItems > 1
-										? strings.formatString(
-												strings.CATEGORY_PAGE
-													.NUMBERS_OF_EXPERIENCES,
-												totalItems || 0,
-										  )
-										: strings.formatString(
-												strings.CATEGORY_PAGE
-													.NUMBERS_OF_EXPERIENCE,
-												totalItems || 0,
-										  )}
-								</span>
-							</ProductCountContainer>
+							<ProductCountAndSortingContainer>
+								<SortOrders
+									cityCode={cityCode}
+									categoryId={categoryId}
+									productIds={productIds}
+									location={location}
+									onFetchProductList={onFetchProductList}
+									pageSortingParams={pageSortingParams}
+									setPageSortingParams={
+										this.setPageSortingParams
+									}
+								/>
+								<ProductCountContainer
+									className={
+										pageType ===
+										FILTER_VIEW_PAGE_TYPE.TOUR_LIST_PAGE
+											? 'tour-list-page'
+											: ''
+									}
+								>
+									<span className={'product-count-text'}>
+										{totalItems > 1
+											? strings.formatString(
+													strings.CATEGORY_PAGE
+														.NUMBERS_OF_EXPERIENCES,
+													totalItems || 0,
+											  )
+											: strings.formatString(
+													strings.CATEGORY_PAGE
+														.NUMBERS_OF_EXPERIENCE,
+													totalItems || 0,
+											  )}
+									</span>
+								</ProductCountContainer>
+							</ProductCountAndSortingContainer>
 							<div className='products-wrapper'>
 								{productsNotFound ? (
 									<ProductsNotFound location={location} />
@@ -290,6 +311,7 @@ class CategoryPageElements extends Component {
 									/>
 								)}
 							</div>
+							{!productsNotFound && <Divider />}
 						</div>
 					</div>
 					<WishlistModal />
@@ -305,6 +327,7 @@ class CategoryPageElements extends Component {
 							linkHrefs={breadcrumbsUrlHref}
 						/>
 					</BreadCrumbContainer>
+					<DownloadAppSection isMid={true} />
 				</CategoryPageWrapper>
 			</>
 		);

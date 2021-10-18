@@ -9,12 +9,15 @@ import { getFontDetailsByLabel } from '@headout/aer';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import { mapStateToProps } from 'Containers/common/cityCollectionsPage';
 import CollectionCard from 'Components/desktop/collectionCard';
+import DownloadAppSection from 'Components/desktop/downloadAppSection';
+import BreadCrumb from 'Components/common/breadCrumb';
 
 /* Constants */
 import { strings } from 'Constants/strings';
 
 /* Utilities */
 import HelmetUtilities from 'Utils/helmetUtils';
+import { getGlobalPageUrlAsPath, getGlobalPageUrlHref } from 'Utils/cityUtils';
 
 /* Redux Store/Thunks */
 
@@ -34,7 +37,7 @@ const HeadingSection = styled.div`
 	width: 100%;
 	max-width: 120em;
 	min-width: 100em;
-	margin: 9.6em auto 0 auto;
+	margin: 4.8em auto 0 auto;
 	.collection-name {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 		color: ${colors.GREY['44']};
@@ -56,6 +59,12 @@ const CollectionCardsSection = styled.div`
 	}
 `;
 
+const BreadCrumbContainer = styled.div`
+	width: 100%;
+	max-width: 120rem;
+	margin: 0 auto 3.2rem;
+`;
+
 interface Props {
 	helmetFunctions: object;
 	cityCode: string;
@@ -64,10 +73,15 @@ interface Props {
 }
 
 const CityCollectionsPage = (props: Props) => {
-	const { helmetFunctions, collectionIds, cityDisplayName } = props;
+	const { helmetFunctions, collectionIds, cityDisplayName, query } = props;
+	const { lang } = query;
 	const collectionCards = collectionIds.map(collectionId => (
 		<CollectionCard key={collectionId} id={collectionId} />
 	));
+	const linkTexts = [strings.BREADCRUMB_HOME, cityDisplayName];
+	const linkUrls = [getGlobalPageUrlAsPath({ lang }), ''];
+	const linkHrefs = [getGlobalPageUrlHref({ lang }), ''];
+
 	return (
 		<CityCollectionWrapper>
 			<HelmetUtilities {...helmetFunctions} />
@@ -80,6 +94,14 @@ const CityCollectionsPage = (props: Props) => {
 				</LH1>
 			</HeadingSection>
 			<CollectionCardsSection>{collectionCards}</CollectionCardsSection>
+			<BreadCrumbContainer>
+				<BreadCrumb
+					linkTexts={linkTexts}
+					linkUrls={linkUrls}
+					linkHrefs={linkHrefs}
+				/>
+			</BreadCrumbContainer>
+			<DownloadAppSection isMid />
 		</CityCollectionWrapper>
 	);
 };

@@ -8,7 +8,7 @@ const CarouselWrapper = styled.div`
 	position: relative;
 
 	.product-card-wrap {
-		margin: 1.15rem;
+		margin: 1.2rem;
 	}
 `;
 

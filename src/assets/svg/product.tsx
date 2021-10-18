@@ -70,7 +70,7 @@ export const HeartSvg = props => {
 		<svg viewBox='0 0 492.7 492.7' {...props}>
 			<path
 				d='M492.7 166c0-73.5-59.6-133.1-133.1-133.1 -48 0-89.9 25.5-113.3 63.6 -23.4-38.1-65.3-63.6-113.3-63.6C59.6 33 0 92.5 0 166c0 40 17.7 75.8 45.7 100.2l188.5 188.6c3.2 3.2 7.6 5 12.1 5 4.6 0 8.9-1.8 12.1-5l188.5-188.6C475 241.8 492.7 206 492.7 166z'
-				fill='#ec1943'
+				fill='#8000ff'
 			/>
 		</svg>
 	);
@@ -2615,6 +2615,42 @@ export const PaxSvg = props => {
 		</svg>
 	);
 };
+
+export const PaxSvgNew = props => (
+	<svg
+		xmlns='http://www.w3.org/2000/svg'
+		width='16'
+		height='16'
+		fill='none'
+		viewBox='0 0 16 16'
+		{...props}
+	>
+		<path
+			stroke='#444'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+			d='M11.333 14v-1.333A2.667 2.667 0 008.667 10H3.333a2.667 2.667 0 00-2.666 2.667V14M6 7.333A2.667 2.667 0 106 2a2.667 2.667 0 000 5.333zM15.333 14v-1.333a2.667 2.667 0 00-2-2.58M10.667 2.087a2.666 2.666 0 010 5.166'
+		></path>
+	</svg>
+);
+
+export const CalendarSvgNew = props => (
+	<svg
+		xmlns='http://www.w3.org/2000/svg'
+		width='16'
+		height='16'
+		fill='none'
+		viewBox='0 0 16 16'
+		{...props}
+	>
+		<path
+			stroke='#444'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+			d='M12.667 2.667H3.333C2.597 2.667 2 3.264 2 4v9.333c0 .737.597 1.334 1.333 1.334h9.334c.736 0 1.333-.597 1.333-1.334V4c0-.736-.597-1.333-1.333-1.333zM10.667 1.333V4M5.333 1.333V4M2 6.667h12'
+		></path>
+	</svg>
+);
 
 export const ScheduleSvg = props => {
 	return (

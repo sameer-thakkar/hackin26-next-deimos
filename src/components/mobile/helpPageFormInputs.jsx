@@ -28,7 +28,7 @@ const InputWrapper = styled.div`
 			}
 
 			&.error {
-				border-color: ${colors.PINK};
+				border-color: ${colors.WARNING_RED};
 			}
 		}
 

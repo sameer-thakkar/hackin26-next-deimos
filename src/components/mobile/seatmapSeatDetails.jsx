@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
-import { CrossSvg } from 'Assets/svg/product';
+import { CrossCircle } from 'Assets/svg/mobile/bookingPage';
 
 class SeatmapSeatDetails extends React.Component {
 	static propTypes = {
@@ -68,7 +68,7 @@ class SeatmapSeatDetails extends React.Component {
 		} = this.props;
 		const { isRemovedSeat } = this.state;
 		const seatColorStyle = {
-			color,
+			backgroundColor: color,
 		};
 		let originalPrice = netPrice;
 		if (!originalPrice) {
@@ -84,10 +84,13 @@ class SeatmapSeatDetails extends React.Component {
 					<div className='seat-details'>
 						<div className='seat-details-section start'>
 							<span className='seat section-name'>{section}</span>
-							<span
-								className='seat-heading name'
-								style={seatColorStyle}
-							>{`${row}${seat}`}</span>
+							<div className='seat-heading-details'>
+								<span className='seat-heading name'>{`${row}${seat}`}</span>
+								<span
+									className='seat-color-dot'
+									style={seatColorStyle}
+								/>
+							</div>
 						</div>
 						<div className='seat-details-section end'>
 							<span
@@ -126,7 +129,8 @@ class SeatmapSeatDetails extends React.Component {
 						className='seat-details-close'
 						onClick={this.handleSeatRemove}
 					>
-						<CrossSvg className='cross-svg' />
+						<CrossCircle className='cross-circle' />
+						<LSpan>{strings.REMOVE}</LSpan>
 					</div>
 				) : null}
 			</div>

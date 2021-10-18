@@ -5,29 +5,23 @@ import styled from 'styled-components';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import Chevron from '../chevron';
+import { useAmp } from 'next/amp';
 
 const StyledAccordion = styled.div`
-	padding: 2.4em 0;
 	margin-right: 2.4em;
-	border-bottom: 1px solid ${colors.GREY.E2};
+	border-top: 1px solid ${colors.GREY.E2};
 	width: 100%;
 	display: grid;
-	cursor: pointer;
-	grid-row-gap: ${({ isOpen }) => (isOpen ? '8px' : '')};
 
-	&:last-child {
-		border-bottom: none;
-		padding-bottom: 0;
-	}
-
-	&:first-child {
-		padding-top: 0;
+	grid-row-gap: ${({ isOpen }) => (isOpen ? '2.4em' : '')};
+	.state-icon {
+		display: flex;
+		margin-top: 0.6rem;
+		align-self: start;
 	}
 
 	@media (max-width: 768px) {
-		grid-row-gap: 2em;
 		margin-right: 0;
-		padding: 1.5em 0;
 		&.accordion-container[expanded] header .chevron-icon {
 			&::before {
 				-webkit-transform: rotate(-45deg);
@@ -46,14 +40,20 @@ const Title = styled.div`
 	grid-template-columns: 1fr auto;
 	grid-column-gap: 1.5em;
 	align-items: center;
-	line-height: 1.5;
-	font-weight: ${fonts.FONT_WEIGHT.SEMI_BOLD};
-	font-family: ${fonts.GRAPHIK};
 	outline: none;
 	color: ${colors.GREY[44]};
-	font-size: 1.6em;
+	padding: 3.2rem 0 0 0;
+	position: relative;
+	.heading-text:after {
+		height: 2.4rem;
+		display: block;
+		content: '';
+		position: absolute;
+		top: 100%;
+		width: 100%;
+	}
 
-	.question-text {
+	.heading-text {
 		cursor: pointer;
 	}
 
@@ -64,6 +64,9 @@ const Title = styled.div`
 	}
 
 	@media (max-width: 768px) {
+		.heading-text:after {
+			display: none;
+		}
 		${({ isAmp }) => {
 			return isAmp
 				? `
@@ -74,7 +77,6 @@ const Title = styled.div`
 		`
 				: '';
 		}}
-		font-size: 1.4em;
 	}
 `;
 
@@ -102,9 +104,8 @@ const Accordion = ({
 	isOpenOverride = false,
 	clickHandler = null,
 	useSchema = false,
-	isAmp = false,
-	questionIndex,
 }) => {
+	const isAmp = useAmp();
 	const [isOpen, setOpen] = React.useState(false || isOpenOverride);
 	const chevronContainerClass = classNames({
 		'state-icon': true,
@@ -117,14 +118,11 @@ const Accordion = ({
 		setOpen(isOpenOverride);
 	}, [isOpenOverride]);
 
-	return (
+	const accordionComponent = (
 		<StyledAccordion
 			as={isAmp ? 'section' : 'div'}
 			isAmp={isAmp}
 			isOpen={isOpen}
-			onClick={() => {
-				clickHandler ? clickHandler() : setOpen(!isOpen);
-			}}
 			className={accordionContainerClass}
 			{...(useSchema && {
 				itemProp: 'mainEntity',
@@ -135,12 +133,15 @@ const Accordion = ({
 			<Title
 				role='button'
 				tabIndex={0}
-				className='question'
+				className='heading'
 				as={isAmp ? 'header' : 'div'}
 				isAmp={isAmp}
+				onClick={() => {
+					clickHandler ? clickHandler() : setOpen(!isOpen);
+				}}
 			>
 				<div
-					className='question-text'
+					className='heading-text'
 					{...(useSchema && {
 						itemProp: 'name',
 					})}
@@ -156,7 +157,7 @@ const Accordion = ({
 				</div>
 			</Title>
 			<ContentBlock
-				className={'answer'}
+				className={'content-body'}
 				{...(useSchema && {
 					itemProp: 'acceptedAnswer',
 					itemType: 'https://schema.org/Answer',
@@ -173,6 +174,12 @@ const Accordion = ({
 				</span>
 			</ContentBlock>
 		</StyledAccordion>
+	);
+
+	return isAmp ? (
+		<amp-accordion animate=''>{accordionComponent}</amp-accordion>
+	) : (
+		accordionComponent
 	);
 };
 

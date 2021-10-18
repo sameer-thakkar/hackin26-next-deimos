@@ -44,7 +44,7 @@
 		height: 100%;
 		overflow-y: auto;
 		-webkit-overflow-scrolling: touch;
-		padding: 1.6em;
+		padding: 2.4rem 2.4rem 1.6rem;
 
 		.filters-header {
 			text-align: right;
@@ -58,74 +58,32 @@
 	}
 }
 
-.filter-apply-wrapper {
-	position: fixed;
-	left: 0;
-	right: 0;
-	bottom: 66px;
-	border-top: 1px solid @gray-e2;
-	display: flex;
-	padding: 1.2em 1.6em;
-	background: @white;
-	z-index: 9999999999999;
-
-	.filter-apply {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		background-color: @pink;
-		border-radius: 4px;
-		height: 4.8em;
-		width: calc(50vw - 2.4em);
-		&.with-filters{
-			width: calc(50vw - 2.4em);
-		}
-		.text {
-			color: @white;
-		}
-	}
-
-	.filter-reset {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		border: 1px solid @gray-e2;
-		border-radius: 4px;
-		text-align: center;
-		height: 4.8em;
-		width: calc(50vw - 2.4em);
-		margin-right: 16px;
-		.text {
-			color: @gray-44;
-		}
-
-	}
-}
-
 .filter-section-head {
 	font-size: 2em !important;
 	font-weight: 600;
-	font-family: 'Graphik', 'Arial', 'San Fransisco', sans-serif;
+	font-family: @font-family-bold;
 	padding-top: 0.5em;
 }
 
 .filter-section-content {
-	padding-bottom: 3.2em;
+	padding-bottom: 2.4em;
 	border-bottom: 1px solid #e2e2e2;
-	margin-bottom: 2.2em;
+	margin-bottom: 3.2em;
 }
 
 .sort-orders {
 	margin-top: 2.4em;
+
 	.sort-orders-item {
 		margin-top: 1.2em;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
+
 		.sort-radio {
 			float: right;
-			width: 1.8em;
-			height: 1.8em;
+			width: 2em;
+			height: 2em;
 			border: solid 1px @gray-c4;
 			border-radius: 50%;
 			position: relative;
@@ -133,28 +91,28 @@
 
 		&.highlighted {
 			.sort-radio {
-				border: solid 1px @pink;
-				&:after{
-					content: "";
+				border: solid 6px @purps;
+
+				&:after {
+					content: '';
 					position: absolute;
 					top: 50%;
 					left: 50%;
-					width: .675em;
-					height: .675em;
-					background-color: @pink;
+					width: 0.8rem;
+					height: 0.8rem;
 					border-radius: 50%;
 					transform: translate(-50%, -50%);
 				}
 			}
-
 		}
 	}
 }
 
 .price-filter {
-	margin-top: 4.1em;
+	margin-top: 4.8rem;
+
 	.input-range {
-		margin: 1.6em;
+		margin: 1.6rem 1.6rem 4rem;
 		width: auto;
 
 		.input-range__label {
@@ -167,7 +125,6 @@
 	margin-top: 2.4em;
 
 	.time-range {
-
 		.time-range-checkbox {
 			order: 2;
 			width: 1.6em;
@@ -205,75 +162,6 @@
 	}
 }
 
-@date-width: calc( 14.2857142857vw - 0.4571428571em - 0.8em );
-
-.month-view {
-	overflow: auto;
-	cursor: pointer;
-	width: calc(100vw - 3.2em);
-
-	.week-container{
-		display: flex;
-		width: calc(100vw - 3.2em);
-		background: @gray-f8;
-		border-radius: 0.4em;
-	}
-
-	.week-day,
-	.month-view-day {
-		display: inline-block;
-		text-align: center;
-		width: @date-width;
-		margin: 0 0.4em;
-		height: 3.2em;
-		vertical-align: middle;
-		line-height: @date-width;
-		text-transform: capitalize;
-		position: relative;
-	}
-	.today-date{
-		width: 0.4em;
-		height: 0.4em;
-		border-radius: 50%;
-		background: @pink;
-		position: absolute;
-		top: 2.75em;
-		left: calc(7.142855vw - 0.82857em);
-	}
-
-	.month-view-day {
-		cursor: pointer;
-		margin-top: 1.2em;
-
-		&.prev,
-		&.next {
-			visibility: hidden;
-		}
-
-		&.highlighted {
-			border-radius: 0.6em;
-			background: @lightest-pink;
-			span.day-text {
-				color: @pink;
-			}
-		}
-		&:hover{
-			border-radius: 0.6em;
-			background: @lightest-pink;
-		}
-	}
-
-	.week-text{
-		font-size: 1.4em;
-		color: @gray-88;
-		line-height: 1.1428571429em;
-	}
-	.day-text{
-		font-size: 1.5em;
-		color: @gray-66;
-		line-height: 1.3333333333em;
-	}
-}
 .date-filter-section.collapsible-section {
 	.collapsible-section-content {
 		max-height: 43em;
@@ -313,7 +201,7 @@
 				}
 			}
 		}
-		.month-name-span{
+		.month-name-span {
 			font-size: 1.4em;
 			line-height: 1.4285714286em;
 			color: @gray-44;
@@ -321,8 +209,7 @@
 	}
 }
 
-.halyard-content{
+.halyard-content {
 	font-family: 'halyard-text';
 	font-weight: 400;
 }
-

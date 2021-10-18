@@ -3,10 +3,11 @@ import PropTypes from 'prop-types';
 import { List } from 'immutable';
 import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
-import Link from 'next/link';
 import withCookies from 'HOC/withCookies';
 import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import moment from 'moment';
+import LazyImage from 'Components/common/lazyImage';
 import Heading from 'Components/common/heading';
 import ProductCardGrid from 'Components/mobile/productCardGrid';
 import { formatPrice } from 'Utils/gen';
@@ -16,13 +17,11 @@ import {
 	getApiString,
 	getBaseUrl,
 	getConversionTrackingParameterFromUrl,
-	getWebPathString,
 	removePageQuery,
 } from 'Utils/urlUtils';
 import SafeBanner from 'Components/common/safeBanner';
 import FreeTourSection from 'Components/mobile/freeTourSection';
-import NeedToKnow from 'Components/mobile/needToKnow';
-import { capitalizeFirstLetter, truncateToWord } from 'Utils/stringUtils';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import {
 	getConstructedDateTimeData,
 	getPeopleDisplayDescription,
@@ -42,7 +41,6 @@ import {
 	ORDER_STATUS_API_POLLING_INTERVAL,
 	ORDER_STATUS_TYPES,
 	PAGE_TYPE,
-	PROFILE_PAGE_TAB,
 	QUERY_PARAM,
 	SAFETY_BANNERS_TYPE,
 	SORT_TYPE,
@@ -74,7 +72,6 @@ import {
 	handleViewTickets,
 	mapDispatchToProps,
 	mapStateToProps,
-	onViewMoreTrendingClick,
 	shouldDisableTranslate,
 	showNonExperiencesConfirmationPage,
 	trackLiveChatSales,
@@ -92,6 +89,8 @@ import {
 } from 'Utils/seatmapUtils';
 import { notify } from 'Components/common/notify';
 import NonExperienceConfirmationPage from '../common/nonExperienceConfirmationPage';
+import DownloadSection from 'Components/mobile/downloadSection';
+import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 import {
 	formatTime,
 	getDayName,
@@ -104,10 +103,10 @@ import {
 } from 'Utils/safetyLabelUtils';
 
 import {
-	CalendarIconSvg,
-	MobileHandSvg,
 	PinIconSvg,
 	RightArrowIconSvg,
+	CalendarSvgNew,
+	PaxSvgNew,
 } from 'Assets/svg/product';
 import { DotsIllustrationOneSvg } from 'Assets/svg/mobile/needToKnow';
 import { productStore, similarProductStore } from 'Reducers/product';
@@ -133,67 +132,209 @@ import { discountedFutures } from 'Reducers/discountedFutures';
 import { creditsDiscountedSlabs } from 'Reducers/creditsDiscountedSlabs';
 import { withReducers } from 'Store/injectReducers';
 import { read, write } from 'Utils/localStoreUtils';
-import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
 import { getPrefixedTourName } from 'Utils/tourUtils';
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+import VoucherConfirmation from 'Components/common/voucherConfirmation';
+import { getImgixImageUrl } from 'Utils/imageUtils';
+
+const ProductConfirmWrapper = styled.div`
+	padding-bottom: 2.4rem;
+
+	.product-confirm-top {
+		display: flex;
+		justify-content: space-between;
+		border-bottom: 1px dashed ${colors.GREY_DS.G6};
+		margin: 0 2.4rem;
+
+		.top-data {
+			padding: 0;
+		}
+
+		.product-image-wrapper {
+			flex-shrink: 0;
+			margin: 2.4rem 0 0;
+
+			img {
+				width: 9.8rem;
+				height: 6.2rem;
+				border-radius: 0.4rem;
+			}
+		}
+	}
+
+	.ticket-details {
+		margin: 0 1rem 0 0;
+
+		.line-one {
+			display: flex;
+			flex-direction: column;
+			margin-bottom: 0;
+
+			.product-name {
+				span {
+					${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+				}
+			}
+
+			.price-right {
+				margin-top: 1.6rem;
+				${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
+			}
+		}
+	}
+
+	.html-section {
+		h2 {
+			color: ${colors.GREY_DS.G2};
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+		}
+
+		p {
+			color: ${colors.GREY_DS.G2};
+			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+		}
+
+		h3,
+		p strong {
+			color: ${colors.GREY_DS.G2};
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		}
+
+		li {
+			color: ${colors.GREY_DS.G2};
+			${getFontDetailsByLabel(TYPE_LABELS.LIST_REGULAR)};
+		}
+	}
+
+	.reservation-details-section {
+		padding-bottom: 3.2rem;
+		margin: 2rem 2.4rem 2.4rem;
+		border-bottom: 1px solid ${colors.GREY_DS.G6};
+	}
+
+	.view-tickets-button {
+		padding: 1.1rem 0 1.3rem;
+		margin: 2rem 0 0;
+		border-radius: 0.8rem;
+		background-color: ${colors.PURPS};
+
+		span {
+			text-transform: capitalize;
+			color: ${colors.WHITE};
+			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
+		}
+	}
+
+	.pinned-section {
+		padding: 0;
+		margin: 1.2rem 0 0;
+
+		.pinned-section-content span {
+			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+		}
+	}
+
+	.feed-container {
+		margin-top: 2.8rem;
+
+		.heading-container {
+			margin: 0 2.4rem;
+			padding: 0;
+		}
+
+		.heading h2 {
+			text-transform: capitalize;
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		}
+	}
+
+	.p-lr-20 {
+		padding: 0 2.4rem;
+	}
+
+	.combo-tour-details-section {
+		margin-bottom: 2.4rem;
+	}
+`;
+
+const TopContent = styled.div`
+	margin-top: 2.4rem;
+
+	.small-title span {
+		color: ${colors.GREY_DS.G2};
+		${getFontDetailsByLabel(TYPE_LABELS.MISC_OVERLINE_LARGE)};
+	}
+
+	.ticket-details-heading {
+		.full-date-time {
+			.full-date span,
+			.time span {
+				color: ${colors.GREY_DS.G2} !important;
+			}
+		}
+	}
+`;
 
 const TourSegment = styled.div`
-	padding: 1.6rem 0;
+	padding: 2.4rem 0;
+	margin: 0 2.4rem;
 	border-bottom: 1px dashed ${colors.GREY.E2};
 
 	&:last-child {
-		padding-bottom: 0;
-		border-bottom: none;
+		border-bottom-style: solid;
 	}
 `;
 
 const TourName = styled.div`
-	font-family: ${fonts.GRAPHIK};
-	font-weight: 500;
-	font-size: 1.6rem;
-	line-height: 2.4rem;
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	color: ${colors.GREY['44']};
-	margin-bottom: 0.8rem;
+	margin-bottom: 3.2rem;
 `;
 
 const TourSlotDetails = styled.div`
-	font-family: ${fonts.AVENIR};
-	font-size: 1.2rem;
-	line-height: 1.9rem;
-	color: ${colors.GREY['66']};
-	margin-bottom: 0.4rem;
+	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
+	color: ${colors.GREY['44']};
+	margin-bottom: 1.2rem;
+	display: flex;
+	align-items: center;
+
+	svg {
+		margin-right: 1.2rem;
+	}
 `;
 
 const BookingId = styled.div`
-	font-family: ${fonts.AVENIR};
-	font-size: 1.2rem;
-	line-height: 1.9rem;
-	color: ${colors.GREY['66']};
-	margin-bottom: 1.2rem;
+	${getFontDetailsByLabel(TYPE_LABELS.MISC_OVERLINE_LARGE)};
+	color: ${colors.GREY['44']};
+	margin-bottom: 0.4rem;
 `;
 
 const TourPax = styled.div`
-	font-family: ${fonts.AVENIR};
-	font-size: 1.4rem;
-	line-height: 2rem;
+	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
 	color: ${colors.GREY['44']};
+	display: flex;
+	align-items: center;
+
+	svg {
+		margin-right: 1.2rem;
+	}
 `;
 
 const TicketButton = styled.div`
 	width: 100%;
 	text-align: center;
-	border: 1px solid ${colors.PINK};
+	border: 1px solid ${colors.PURPS};
 	box-sizing: border-box;
-	border-radius: 2px;
-	margin-top: 1.6rem;
-	padding: 1rem 0;
+	border-radius: 0.8rem;
+	padding: 1.1rem 0 1.3rem;
+	margin: 2.4rem 0 0;
 	cursor: pointer;
 
-	span {
-		color: ${colors.PINK};
-		font-weight: 500;
-		font-size: 1.4rem;
-		line-height: 1.4rem;
+	&.combo-ticket-button span {
+		text-transform: capitalize;
+		color: ${colors.PURPS};
+		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
 	}
 `;
 
@@ -381,24 +522,14 @@ class ConfirmationPage extends React.Component {
 	getProductList = () => (
 		<div className='feed-container'>
 			<div className='heading-container'>
-				<Heading
-					headingDesc={strings.CTP_CFP_HEADOUT_PICKS.description}
-					className='confirm-page-heading'
-				>
-					<h2>{strings.CTP_CFP_HEADOUT_PICKS.title}</h2>
+				<Heading className='confirm-page-heading'>
+					<h2>{strings.DPCP_HANDPICK_ACTIVIY.description}</h2>
 				</Heading>
 			</div>
 			<ProductCardGrid
 				productIds={this.props.trendingProductIds}
 				showCityName={false}
-				showMoreText={strings.CMN_SEE_ALL}
-				showMoreClickCallback={() =>
-					onViewMoreTrendingClick(this.props.currentCityCode)
-				}
-				showMoreLink={`/tours/${getWebPathString(
-					this.props.currentCityCode,
-				)}?sort-type=${SORT_TYPE.TRENDING}`}
-				showMoreLinkHref={`/tours/[city]?sort-type=${SORT_TYPE.TRENDING}`}
+				showViewAllLink={false}
 			/>
 		</div>
 	);
@@ -472,21 +603,24 @@ class ConfirmationPage extends React.Component {
 
 			return (
 				<TourSegment key={id}>
-					<TourName>{getPrefixedTourName(tour)}</TourName>
-					<TourSlotDetails>
-						{this.getTourSlotDetails(selectionState)}
-					</TourSlotDetails>
 					<BookingId>
 						{strings.BOOKING_ID}: {bookingId}
 					</BookingId>
+					<TourName>{getPrefixedTourName(tour)}</TourName>
+					<TourSlotDetails>
+						<CalendarSvgNew />
+						{this.getTourSlotDetails(selectionState)}
+					</TourSlotDetails>
 					<TourPax>
+						<PaxSvgNew />
 						{this.getTourPax(tourSelectionMap, tourGroupSize)}
 					</TourPax>
 					<Conditional if={ticketUrl}>
 						<TicketButton
+							className='combo-ticket-button'
 							onClick={() => handleViewTickets(ticketUrl)}
 						>
-							<LSpan>{strings.VIEW_TICKETS}</LSpan>
+							<LSpan>{strings.VIEW_TICKETS.toLowerCase()}</LSpan>
 						</TicketButton>
 					</Conditional>
 				</TourSegment>
@@ -531,54 +665,15 @@ class ConfirmationPage extends React.Component {
 			!isCombo && getConstructedDateTimeData(finalBooking, pricing);
 
 		return (
-			<div className='top-content'>
-				<div className='large-title'>
-					<LSpan>{strings.BPOS_PAYMENT_CONFIRMED}</LSpan>
-				</div>
+			<TopContent className='top-content'>
 				<div className='small-title'>
 					<LSpan>
 						{isCombo ? strings.ITINERARY_ID : strings.BOOKING_ID}
-					</LSpan>
-					&nbsp;&nbsp;
-					<span className='thick-text'>
+						&nbsp;
 						{isCombo ? uiOrderId : bookingId}
-					</span>
+					</LSpan>
 				</div>
-				<Conditional
-					if={(!instantCheckoutParam || !instantCheckout) && !isCombo}
-				>
-					<div className='ticket-details-heading'>
-						<div className='ticket-icon'>
-							<CalendarIconSvg />
-							<div className='date-month-info'>
-								<div className='date'>
-									<span>
-										{constructedDateTimeData.dateOfMonth}
-									</span>
-								</div>
-								<div className='month'>
-									<span>
-										{constructedDateTimeData.monthName}
-									</span>
-								</div>
-							</div>
-						</div>
-						<div className='full-date-time'>
-							<div className='full-date'>
-								<span>
-									{constructedDateTimeData.expandedDate}
-								</span>
-							</div>
-							<div className='time'>
-								<span>
-									{constructedDateTimeData.timeWithoutSeconds}
-									{timezoneSuffix}
-								</span>
-							</div>
-						</div>
-					</div>
-				</Conditional>
-			</div>
+			</TopContent>
 		);
 	};
 
@@ -594,7 +689,7 @@ class ConfirmationPage extends React.Component {
 				className='view-tickets-button'
 				onClick={() => handleViewTickets(ticketUrl)}
 			>
-				<LSpan>{strings.VIEW_TICKETS}</LSpan>
+				<LSpan>{strings.VIEW_TICKETS.toLowerCase()}</LSpan>
 			</div>
 		) : (
 			<div className='pinned-section'>
@@ -610,10 +705,7 @@ class ConfirmationPage extends React.Component {
 	getTicketDetailsSection = () => {
 		const { product, pricing, booking } = this.props;
 		const { name: productName, currency } = product;
-		const { bookingResponse, selectedVariantId, comboSelections } = booking;
-		const isCombo =
-			isComboVariant(pricing, selectedVariantId) ||
-			comboSelections?.size > 1;
+		const { bookingResponse } = booking;
 		const {
 			pricePayableClientCurrencyAmount,
 			pricePayableClientCurrencySymbol,
@@ -638,24 +730,13 @@ class ConfirmationPage extends React.Component {
 			<div className='ticket-details'>
 				<div className='line-one'>
 					<div className='product-name'>
-						<span>{`${truncateToWord(productName, 28)}`}</span>
+						<span>{productName}</span>
 					</div>
 					<div className='price-right'>
 						{price}
 						{this.showViewBooking ? <RightArrowIconSvg /> : null}
 					</div>
 				</div>
-				<Conditional if={isCombo}>
-					{this.getTourDetailsSection()}
-				</Conditional>
-				<Conditional if={!isCombo}>
-					<div className='line-two'>
-						<span>{ticketDesc || ''}</span>
-					</div>
-					<div className='line-two'>
-						<span>{peopleDisplayDesc}</span>
-					</div>
-				</Conditional>
 			</div>
 		);
 	};
@@ -765,6 +846,8 @@ class ConfirmationPage extends React.Component {
 			additionalInfo,
 			confirmedTicketInfo,
 			allTags,
+			name: productName,
+			imageUploads: productImages,
 		} = product;
 		const ticketInfo = confirmedTicketInfo || ticketDeliveryInfo;
 		const {
@@ -824,48 +907,67 @@ class ConfirmationPage extends React.Component {
 			type: SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE,
 		});
 		const safetyBannerHeading = getSafetyBannerHeading(countryCode);
+		const productImage = productImages.toJS()[0].url;
+		const imageUrl = getImgixImageUrl(productImage);
 
 		return (
-			<div className='product-page-wrapper product-confirm-wrapper'>
+			<ProductConfirmWrapper className='product-page-wrapper product-confirm-wrapper'>
 				<div className='product-confirm-top'>
-					<DotsIllustrationOneSvg className='dots-one' />
-					<div className='top-data'>
-						{this.getTopContent()}
-						<div className='mobile-hand-svg'>
-							<MobileHandSvg />
+					<div>
+						<div>
+							<DotsIllustrationOneSvg className='dots-one' />
+							<div className='top-data'>
+								{this.getTopContent()}
+							</div>
 						</div>
+						{this.getTicketDetailsSection()}
+					</div>
+					<div className='product-image-wrapper'>
+						<LazyImage
+							alt={productName}
+							url={imageUrl}
+							height={62}
+							width={98}
+						/>
 					</div>
 				</div>
-				{this.showViewBooking ? (
-					<Link
-						className='link-to-booking'
-						href={`/profile/[profileTypePage]?tab=UPCOMING&itineraryId=${itineraryId}`}
-						as={`/profile/${PROFILE_PAGE_TAB.BOOKING}?tab=UPCOMING&itineraryId=${itineraryId}`}
-					>
-						{this.getTicketDetailsSection()}
-					</Link>
-				) : (
-					this.getTicketDetailsSection()
-				)}
-				{!isBroadwayProduct ? (
+				{!isBroadwayProduct &&
+				getStatusText(orderStatusConfirmation, bookingStatus) !==
+					ORDER_STATUS_TYPES.COMPLETED ? (
 					<div className='mobile-order-status-wrapper'>
 						<OrderStatusSection
 							orderStatusText={getStatusText(
 								orderStatusConfirmation,
 								bookingStatus,
 							)}
+							email={email}
 							className='from-confirmation-page'
 						/>
 					</div>
 				) : null}
-				<Conditional if={!isBroadwayProduct && !isCombo}>
-					<div className='tickets-link-border'>
-						{this.getTicketButton(
-							orderStatusConfirmation,
-							ticketUrl,
-							email,
-							bookingStatus,
-						)}
+				<Conditional if={isCombo}>
+					<div className='combo-tour-details-section'>
+						{this.getTourDetailsSection()}
+					</div>
+				</Conditional>
+				<Conditional if={!isCombo}>
+					<div className='reservation-details-section'>
+						<VoucherConfirmation
+							booking={booking}
+							product={product}
+							pricing={pricing}
+							showViewBooking={false}
+							params={params}
+							ticketMap={ticketMap}
+						/>
+						<Conditional if={!isBroadwayProduct && !isCombo}>
+							{this.getTicketButton(
+								orderStatusConfirmation,
+								ticketUrl,
+								email,
+								bookingStatus,
+							)}
+						</Conditional>
 					</div>
 				</Conditional>
 				<Conditional if={isSafetyDetailsExists(allTags)}>
@@ -953,10 +1055,6 @@ class ConfirmationPage extends React.Component {
 						</ReadMoreBox>
 					</div>
 				) : null}
-				<NeedToKnow
-					shareExperience={this.shareExperience}
-					addToCalendar={this.addToCalendar}
-				/>
 				<div>
 					<CashbackSection
 						product={product}
@@ -984,7 +1082,9 @@ class ConfirmationPage extends React.Component {
 						event={event}
 					/>
 				</PopUpFooter>
-			</div>
+				<DownloadSection />
+				<WhyHeadoutStrip />
+			</ProductConfirmWrapper>
 		);
 	}
 }

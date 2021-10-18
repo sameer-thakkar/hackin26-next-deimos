@@ -1,8 +1,9 @@
 import React from 'react';
-import PropTypes, { string } from 'prop-types';
+import PropTypes from 'prop-types';
 import { withRouter } from 'next/router';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import {
 	getBooking,
@@ -15,23 +16,24 @@ import { strings } from 'Constants/strings';
 import withAmp from 'HOC/withAmp';
 
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
+import TYPE_LABELS from 'Static/typography/labels';
 import {
 	hasComboVariants,
 	isMultiVariantComboProduct,
 } from 'Utils/productUtils';
 
 const BookNowButton = styled.div`
-	background: ${colors.PINK};
-	box-shadow: 0 8px 15px rgba(236, 25, 67, 0.3);
-	border-radius: 0.4em;
+	background: ${colors.PURPS};
+	box-shadow: 0px 8px 15px rgba(128, 0, 255, 0.3);
+	border-radius: 0.8rem;
 	text-align: center;
 	color: ${colors.WHITE};
-	height: 4.4em;
+	height: 4.8rem;
 	pointer-events: none;
 	display: flex;
 	justify-content: center;
 	align-items: center;
+	padding: 1.1rem 0 1.3rem;
 
 	${props =>
 		!props.isAvailable &&
@@ -43,10 +45,7 @@ const BookNowButton = styled.div`
         `}
 
 	.btn-text {
-		font-family: ${fonts.HALYARD.DISPLAY};
-		letter-spacing: 0.06rem;
-		font-size: 1.6em;
-		font-weight: 500;
+		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
 	}
 `;
 

@@ -22,7 +22,7 @@ import colors from 'Static/typography/colors';
 const ThingsToDoSectionWrapper = styled.div`
 	max-width: 120em;
 	min-width: 100em;
-	margin: 9.6em auto 0 auto;
+	margin: 7.2rem auto 0 auto;
 	display: flex;
 	flex-direction: column;
 	width: 100%;

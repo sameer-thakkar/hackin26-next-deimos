@@ -47,7 +47,7 @@ const SelectionDetails = styled.div`
 `;
 
 const Button = styled.div`
-	background-color: ${colors.PINK};
+	background-color: ${colors.PURPS};
 	display: flex;
 	padding: 1.2rem 5rem;
 	height: fit-content;

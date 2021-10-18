@@ -202,6 +202,8 @@ export const NL = {
 		MINUTE: 'min',
 		MINUTES: 'min',
 	},
+	SOLD_OUT: 'Uitverkocht',
+	REMOVE: 'Verwijder',
 	//productMainSelect.jsx
 	VP_TICKET_UNAVAILABLE: {
 		normal: 'Kaartjes niet beschikbaar ',
@@ -686,7 +688,7 @@ export const NL = {
 	],
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: 'Meer dan vijf miljoen',
+			title: 'Meer dan 9 miljoen',
 			description: 'Tevreden klanten met meer dan 10.000 ervaringen',
 		},
 		{
@@ -935,6 +937,8 @@ export const NL = {
 
 	LANGUAGE: 'Taal',
 	CURRENCY: 'Valuta',
+	SELECT_LANGUAGE: 'Taal selecteren',
+	SELECT_CURRENCY: 'Valuta selecteren',
 
 	// Search Bar
 	SEARCH_BAR: {
@@ -954,6 +958,10 @@ export const NL = {
 		PREV: 'Vorige',
 		MANAGE: 'Beheer je eerdere en aanstaande reserveringen',
 		WISHLISTS: 'Wenslijsten',
+		SETTINGS: 'Instellingen',
+		LEGAL: 'Juridische informatie',
+		FAQ_SHORT: 'Veelgestelde vragen',
+		MY_ACCOUNT: 'Mijn account',
 	},
 	// CVR Boosters
 	CVRB: {
@@ -1180,7 +1188,7 @@ export const NL = {
 			'Je kunt gratis annuleren tot {0} op {1} {2} {3}',
 	},
 	LOGIN_MODAL: {
-		TITLE: 'Welkom 👋',
+		TITLE: 'Welkom',
 		SUBTITLE:
 			'Meld je aan om cashbacks te ontvangen, zoals credits, speciale aanbiedingen en exclusieve deals',
 		CONTINUE_BROWSING: 'Browse verder',
@@ -1898,6 +1906,9 @@ export const NL = {
 	SHOW_ALL: 'Show all',
 	SELECTED: 'Geselecteerd',
 	NEXT_AVAILABLE: 'Volgende beschikbaar op',
+
+	// Long Form Content
+	LFC_FALLBACK_SUFFIX: '{0} Gids',
 
 	// Help Page
 	HELP_PAGE: {

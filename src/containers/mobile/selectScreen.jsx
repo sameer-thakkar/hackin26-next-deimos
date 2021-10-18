@@ -267,7 +267,7 @@ class SelectScreen extends React.Component {
 						/>
 					}
 					right={isSingleDateProduct ? null : this.getMoreDatesHTML()}
-					className={'p-t-30 p-b-20 p-lr-20'}
+					className={'p-t-30 p-b-20 p-lr-24'}
 				/>
 				{!isSingleDateProduct ? (
 					<DateList
@@ -282,7 +282,7 @@ class SelectScreen extends React.Component {
 					<SingleDateBlock id={id} />
 				)}
 				<Conditional if={validity}>
-					<ValidityContainer className='p-lr-20'>
+					<ValidityContainer className='p-lr-24'>
 						<ValidityStrip validity={validity} isSelectScreen />
 					</ValidityContainer>
 				</Conditional>
@@ -292,7 +292,7 @@ class SelectScreen extends React.Component {
 							title={this.getTourTimeSectionTitle()}
 						/>
 					}
-					className={'p-t-30 p-b-20 p-lr-20'}
+					className={'p-t-30 p-b-20 p-lr-24'}
 				/>
 				{this.getTourTimeSectionHTML()}
 				{isCalendarOpen && BookingCalendar ? (

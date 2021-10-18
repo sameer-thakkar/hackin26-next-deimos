@@ -302,38 +302,41 @@ export const SearchIconMobileSvg = props => {
 
 export const HelpIconMobileSvg = props => {
 	return (
-		<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 19' {...props}>
-			<g id='help-circle' transform='translate(-1.5 -1.5)'>
-				<circle
-					id='Ellipse_8'
-					fill='none'
-					stroke='#545454'
-					strokeLinecap='round'
-					strokeLinejoin='round'
-					cx={9}
-					cy={9}
-					r={9}
-					strokeWidth={1}
-					transform='translate(2 2)'
-				/>
-				<path
-					fill='none'
-					stroke='#545454'
-					strokeLinecap='round'
-					strokeLinejoin='round'
-					d='M9.09,9a3,3,0,0,1,5.83,1c0,2-3,3-3,3'
-					strokeWidth={1}
-					transform='translate(-1.001 -0.714)'
-				/>
-				<line
-					fill='none'
-					stroke='#545454'
-					strokeLinecap='round'
-					strokeLinejoin='round'
-					strokeWidth={2}
-					transform='translate(11 15.5)'
-				/>
-			</g>
+		<svg
+			xmlns='http://www.w3.org/2000/svg'
+			width='20'
+			height='20'
+			fill='none'
+			viewBox='0 0 20 20'
+			{...props}
+		>
+			<path
+				fill='#444'
+				fillRule='evenodd'
+				d='M10 2.292a7.708 7.708 0 100 15.416 7.708 7.708 0 000-15.416zM1.042 10a8.958 8.958 0 1117.916 0 8.958 8.958 0 01-17.916 0z'
+				clipRule='evenodd'
+			></path>
+			<path
+				stroke='#444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+				d='M7.5 7.504a2.5 2.5 0 014.858.833c0 1.667-2.5 2.5-2.5 2.5'
+			></path>
+			<mask id='path-3-inside-1' fill='#fff'>
+				<ellipse cx='10' cy='14.167' rx='0.833' ry='0.833'></ellipse>
+			</mask>
+			<ellipse
+				cx='10'
+				cy='14.167'
+				fill='#444'
+				rx='0.833'
+				ry='0.833'
+			></ellipse>
+			<path
+				fill='#444'
+				d='M9.833 14.167c0-.092.075-.167.167-.167v2c1.012 0 1.833-.82 1.833-1.833h-2zM10 14c.092 0 .166.075.166.167h-2C8.166 15.179 8.987 16 10 16v-2zm.166.167a.167.167 0 01-.166.166v-2c-1.013 0-1.834.821-1.834 1.834h2zm-.166.166a.167.167 0 01-.167-.166h2c0-1.013-.82-1.834-1.833-1.834v2z'
+				mask='url(#path-3-inside-1)'
+			></path>
 		</svg>
 	);
 };
@@ -544,6 +547,26 @@ export const ChevronRightSvg = props => {
 				strokeLinecap='round'
 				strokeLinejoin='round'
 			/>
+		</svg>
+	);
+};
+
+export const ChevronRightSvgNew = props => {
+	return (
+		<svg
+			xmlns='http://www.w3.org/2000/svg'
+			width='12'
+			height='12'
+			fill='none'
+			viewBox='0 0 12 12'
+			{...props}
+		>
+			<path
+				stroke='#444'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+				d='M3.5 11l5-5-5-5'
+			></path>
 		</svg>
 	);
 };

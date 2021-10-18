@@ -3,6 +3,8 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import { Map } from 'immutable';
+import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import withCookies from 'HOC/withCookies';
 import { BOOKING_FLOW_TYPE, TOUR_FLOW_TYPE } from 'Constants/constants';
 import { setBookingPeople } from 'Actions/booking';
@@ -14,6 +16,57 @@ import { getMinMaxPax } from 'Utils/pricingUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { trackEvent } from 'Utils/analytics';
 import { strings } from 'Constants/strings';
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const MobileGroupSelection = styled.div`
+	margin-top: -0.6rem;
+	padding: 0 2.4rem 2.4rem;
+
+	.group-item-radio {
+		width: 2rem;
+		height: 2rem;
+		margin-right: 0.8rem;
+		border-radius: 50%;
+		border: 1px solid ${colors.GREY_DS.G5};
+
+		&.highlighted {
+			border: 6px solid ${colors.PURPS};
+		}
+	}
+
+	.group-selection-item {
+		padding: 1.6rem 0 2rem;
+		border-bottom: 1px dashed ${colors.GREY_DS.G6};
+
+		&.last-item {
+			border-style: solid;
+		}
+
+		.label {
+			color: ${colors.GREY_DS.G2};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+		}
+
+		.original-price {
+			margin-top: 0.4rem;
+			margin-left: 0.4rem;
+			color: ${colors.GREY_DS.G4};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		}
+
+		.listing-price {
+			color: ${colors.GREY_DS.G2};
+			${getFontDetailsByLabel(TYPE_LABELS.TABLE_MEDIUM_HEAVY)};
+		}
+	}
+
+	.group-selection-info {
+		margin: 1.6rem 0;
+		color: ${colors.GREY_DS.G2};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+	}
+`;
 
 class GroupSelectionElements extends React.Component {
 	static propTypes = {
@@ -96,7 +149,7 @@ class GroupSelectionElements extends React.Component {
 		const validProfileGroups = this.getValidProfileGroups();
 
 		return (
-			<div className='mobile-group-selection'>
+			<MobileGroupSelection className='mobile-group-selection'>
 				{validProfileGroups.map((profile, i) => {
 					const { people, price } = profile;
 					const { price: originalPrice } = originalProfileGroups.get(
@@ -106,7 +159,11 @@ class GroupSelectionElements extends React.Component {
 
 					return (
 						<div
-							className='group-selection-item'
+							className={`group-selection-item ${
+								i === validProfileGroups.size - 1
+									? 'last-item'
+									: ''
+							}`}
 							key={i}
 							onClick={() => this.onGroupSelection(i)}
 						>
@@ -114,9 +171,7 @@ class GroupSelectionElements extends React.Component {
 								className={`group-item-radio ${
 									groupSize === people ? 'highlighted' : ''
 								}`}
-							>
-								<div className='group-item-radio-inside' />
-							</div>
+							></div>
 							<p className='label'>Group of {people}</p>
 							<div className='price-tag'>
 								<p className='original-price'>
@@ -134,7 +189,7 @@ class GroupSelectionElements extends React.Component {
 				<p className='group-selection-info mt-2'>
 					* {strings.GROUP_PRICE_DISPLAYED}
 				</p>
-			</div>
+			</MobileGroupSelection>
 		);
 	}
 }

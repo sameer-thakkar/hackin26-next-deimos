@@ -114,3 +114,60 @@ export const groupSlices = (slices, allowImmediateNesting = false) => {
 export const stringIdfy = string => {
 	return string.trim().replace(/\s/g, '-').toLowerCase();
 };
+
+export const extractH2AsAccordionFromRichText = slice => {
+	let slices = [];
+	const blockCount = slice.items.length;
+	slice.items.forEach((block, i) => {
+		const currentSliceStartIndex = slices.length;
+		const remainingText = block.text.reduce((acc, textLine) => {
+			const isBeforeSlicesContent = slices.length === 0;
+			const isH2 = textLine.type === 'heading2';
+			if (isBeforeSlicesContent && !isH2) {
+				return [...acc, textLine];
+			}
+			if (isH2) {
+				slices.push({
+					slice_type: 'accordion_row',
+					primary: {
+						heading: [textLine],
+					},
+					items: new Array(blockCount)
+						.fill()
+						.map(() => ({ text: new Array() })),
+				});
+			} else {
+				slices[slices.length - 1].items[i].text.push(textLine);
+			}
+			return acc;
+		}, []);
+		if (remainingText?.length) {
+			const beforeContentSlice = {
+				slice_type: 'rich_text',
+				items: [{ text: remainingText }],
+				primary: {
+					renderH2AsAccordion: false,
+				},
+			};
+
+			slices.splice(currentSliceStartIndex, 0, beforeContentSlice);
+		}
+	});
+	return slices;
+};
+
+export const convertRichTextToAccordion = (slice, fallbackHeading) => {
+	return {
+		slice_type: 'accordion_row',
+		primary: {
+			heading: [
+				{
+					type: 'heading2',
+					text: fallbackHeading,
+					spans: [],
+				},
+			],
+		},
+		items: slice.items,
+	};
+};

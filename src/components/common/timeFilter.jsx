@@ -2,12 +2,72 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Set } from 'immutable';
+import styled from 'styled-components';
 
 /* Components */
 import TimeRange from 'Components/common/timeRange';
 
 /* Constants */
 import { strings } from 'Constants/strings';
+
+/* Typography */
+import colors from 'Static/typography/colors';
+
+const TimeFilterStyled = styled.div`
+	display: flex;
+	flex-direction: column;
+
+	.time-range {
+		cursor: pointer;
+		display: flex;
+		padding-bottom: 1.2em;
+		width: 100%;
+		justify-content: space-between;
+		align-items: center;
+
+		.time-range-checkbox {
+			width: 2rem;
+			height: 2rem;
+			border: 1px solid ${colors.GREY_DS.G5};
+			transition: all 0.2s ease-in-out 0s;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			border-radius: 2px;
+			padding: 0.2rem;
+
+			svg {
+				width: 1.6rem;
+				height: 1.6rem;
+			}
+
+			&.checked {
+				background-color: ${colors.PURPS};
+				border: 1px solid ${colors.PURPS};
+			}
+		}
+
+		.time-range-info {
+			.time-range-desc {
+				display: flex;
+				align-items: center;
+				margin-top: 0.4em;
+			}
+		}
+
+		.time-name-span {
+			font-size: 1.5em;
+			color: ${colors.GREY_DS.G2};
+			line-height: 1.3333333333em;
+		}
+
+		.time-range-span {
+			font-size: 1.2em;
+			color: ${colors.GREY_DS.G3};
+			line-height: 1.3333333333em;
+		}
+	}
+`;
 
 class TimeFilter extends React.Component {
 	onTimeRangeClicked = ({ id }) => {
@@ -58,9 +118,9 @@ class TimeFilter extends React.Component {
 
 	render() {
 		return (
-			<div className='time-filter'>
+			<TimeFilterStyled className='time-filter'>
 				{this.getTimeRange().map(this.mapTimeRangeToComp)}
-			</div>
+			</TimeFilterStyled>
 		);
 	}
 }

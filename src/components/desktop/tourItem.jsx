@@ -13,7 +13,7 @@ import { FLEXIBLE_START_TIME } from 'Constants/constants';
 import { trackEvent } from 'Utils/analytics';
 import {
 	BoltIconSvg,
-	ChevronRedSvg,
+	ChevronPurpleSvg,
 	ChevronWhiteSvg,
 } from 'Assets/svg/desktop/bookingPage';
 import { VARIANTS } from 'Constants/experiments';
@@ -213,7 +213,7 @@ class TourItem extends React.Component {
 							<div className='button-wrapper'>
 								<Button styleClassName='tour-button tour-select-button'>
 									<LSpan>{strings.CMN_SELECT}</LSpan>
-									<ChevronRedSvg className='chevron-red' />
+									<ChevronPurpleSvg className='chevron-purple' />
 									<ChevronWhiteSvg className='chevron-white' />
 								</Button>
 							</div>

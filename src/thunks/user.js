@@ -162,14 +162,6 @@ const loginFlow = (
 			dispatch(receiveUserDetails({ json }));
 			sendUserVariablesToDataLayer(json);
 			identifyUser({ email: json.email, attributes: json });
-			const firstName = getFirstName(json.name);
-			notify.show(
-				firstName
-					? strings.formatString(strings.WELCOME_TOAST, firstName)
-					: 'Sign In Successful',
-				'success',
-				4000,
-			);
 			if (successCallback) {
 				successCallback();
 			}

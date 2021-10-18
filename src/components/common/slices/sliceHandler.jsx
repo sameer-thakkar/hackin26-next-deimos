@@ -4,15 +4,17 @@ import styled from 'styled-components';
 // Slices
 import TabWrapper from 'Components/common/slices/tabWrapper';
 import Tab from 'Components/common/slices/tab';
-import AccordionGroup from 'Components/common/slices/accordionGroup';
+import LegacyAccordion from 'Components/common/slices/legacyAccordion';
 import RichTextBox from 'Components/common/slices/richTextBox';
+import AccordionSection from 'Components/common/slices/accordionSection';
+import FaqRow from 'Components/common/slices/faqRow';
 
 const getSlice = (slice, props = {}) => {
 	const { slice_type, primary, items, slices = {} } = slice;
 	switch (slice_type) {
 		case 'rich_text':
 		case 'rich_text_only':
-			return <RichTextBox items={items} />;
+			return <RichTextBox items={items} {...primary} />;
 		case 'tab_wrapper':
 			return (
 				<TabWrapper
@@ -33,12 +35,18 @@ const getSlice = (slice, props = {}) => {
 			);
 		case 'accordion':
 			return (
-				<AccordionGroup
+				<LegacyAccordion
 					accordions={items}
 					heading={primary.heading}
 					useSchema={primary.use_faq_schema}
+					isNested={props?.isNested}
+					isTextBlock
 				/>
 			);
+		case 'accordion_row':
+			return <AccordionSection body={items} heading={primary.heading} />;
+		case 'faq_row':
+			return <FaqRow items={items} heading={primary.heading} />;
 		default:
 			return null;
 	}
@@ -49,7 +57,7 @@ const Wrapper = styled.div`
 	margin: auto;
 	width: 100%;
 	@media (max-width: 768px) {
-		min-width: calc(100vw - 40px);
+		min-width: calc(100vw - 4.8rem);
 		padding: 0;
 	}
 `;

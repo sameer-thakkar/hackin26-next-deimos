@@ -60,7 +60,7 @@ const FaqWrapper = styled.div`
 		button,
 		a {
 			font-size: inherit;
-			color: ${colors.PINK};
+			color: ${colors.PURPS};
 		}
 		br {
 			height: 10em;

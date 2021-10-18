@@ -34,7 +34,8 @@ import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import PageLoader from 'Components/common/pageLoader';
 import Summary from 'Components/common/productPageRevamped/summary';
 import MissingAnyInfo from 'Components/common/productPageRevamped/missingAnyInfo';
-import WhyHeadoutStrip from 'Components/mobile/productPageRevamped/whyHeadoutStrip';
+import DownloadSection from 'Components/mobile/downloadSection';
+import WhyHeadoutStrip from 'Components/mobile/whyHeadoutStrip';
 import { strings } from 'Constants/strings';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
@@ -835,8 +836,9 @@ class ProductPageElements extends ProductPageBase {
 							/>
 						</SimilarProductsContainer>
 					) : null}
-					<WhyHeadoutStrip placement='productPage' host={host} />
 				</ProductWrapper>
+				<DownloadSection />
+				<WhyHeadoutStrip />
 				<BookNowCTA>
 					<ContentBookButton
 						handleNextStepModalClick={() =>

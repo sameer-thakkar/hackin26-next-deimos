@@ -1,27 +1,39 @@
 import React from 'react';
 import styled from 'styled-components';
+import { getFontDetailsByLabel } from '@headout/aer';
 import Image from '../common/lazyImage';
 import LSpan from '../common/localizedTags/localizedSpan';
+
+/* Constants */
 import { strings } from 'Constants/strings';
-import fonts from 'Static/typography/fonts';
+
+/* Typography */
 import colors from 'Static/typography/colors';
-import { getImgixUrl } from 'Utils/imageUtils';
+import TYPE_LABELS from 'Static/typography/labels';
 
 const DownloadAppContainer = styled.div`
 	display: flex;
-	min-width: 100em;
-	max-width: 120em;
-	margin: 0 auto;
-	justify-content: center;
+	justify-content: space-between;
 	align-items: center;
-	height: 25.5em;
+	min-width: 112em;
+	max-width: 120em;
+	height: ${props => (props.isMid ? '34.6rem' : '38.6rem')};
+	margin: 0 auto;
+	background: ${props =>
+		props.isMid ? colors.GREY.FLOATING : 'colors.WHITE'};
+	border-radius: ${props => (props.isMid ? '1.2rem' : 0)};
+	overflow: hidden;
+
 	.phone-wrapper {
-		margin-right: 6em;
 		img {
-			background: ${colors.WHITE};
-			height: 25.5em;
+			background: ${props =>
+				props.isMid ? colors.GREY.FLOATING : colors.WHITE};
 			object-fit: cover;
 		}
+	}
+
+	.on-visible picture > img {
+		background: none;
 	}
 `;
 
@@ -29,38 +41,34 @@ const AppDetailsSection = styled.div`
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
+	margin-top: ${props => (props.isMid ? '0' : '1.4rem')};
+	padding: ${props => (props.isMid ? '6.4rem 7.8rem 8.4rem' : 0)};
+
 	.title {
-		font-size: 2.4em;
-		font-family: ${fonts.GRAPHIK};
-		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-		color: ${colors.GREY['44']};
-		line-height: 1em;
+		color: ${colors.GREY_DS.G2};
 		cursor: default;
+		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
 	}
+
 	.subtitle {
-		padding-top: 0.375em;
-		font-size: 1.6em;
-		font-family: ${fonts.AVENIR};
-		font-weight: ${fonts.FONT_WEIGHT.NORMAL};
-		color: ${colors.GREY['44']};
-		line-height: 1.625em;
-		padding-bottom: 2.125em;
-		width: 24em;
+		margin-top: 1.6rem;
+		color: ${colors.GREY_DS.G2};
+		width: 43.2rem;
 		cursor: default;
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
 	}
+
 	.download-links {
 		display: flex;
-		a {
-			width: 11.8792em;
-			height: 3.825em;
-			img {
-				width: 100%;
-				height: 100%;
-			}
+		margin-top: 4.8rem;
+
+		a img {
+			height: 4rem;
 		}
 	}
+
 	.play-store {
-		margin-left: 1.6em;
+		margin-left: 1.6rem;
 	}
 `;
 
@@ -71,16 +79,12 @@ class DownloadAppSection extends React.Component {
 				<Image
 					alt='iphone'
 					className='image'
-					src={getImgixUrl({
-						url:
-							'https://cdn-imgix.headout.com/assets/images/app/app.png',
-						width: 250,
-						height: 357,
-					})}
+					src='https://cdn-imgix-open.headout.com/assets/images/iPhoneX_mockup.png?auto=format&h=400&w=640&crop=faces&fit=min'
 				/>
 			</div>
 		</div>
 	);
+
 	getDownloadLinks = () => (
 		<div className='download-links'>
 			<a
@@ -90,7 +94,7 @@ class DownloadAppSection extends React.Component {
 			>
 				<Image
 					alt='Download iPhone app'
-					url='https://cdn-imgix.headout.com/assets/images/badges/apple-store-badge.svg'
+					url='https://cdn-imgix-open.headout.com/assets/images/badges/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917 1.svg'
 					height={64}
 				/>
 			</a>
@@ -102,7 +106,7 @@ class DownloadAppSection extends React.Component {
 			>
 				<Image
 					alt='Download Android app'
-					url='https://cdn-imgix.headout.com/assets/images/badges/google-play-store-badge.svg'
+					url='https://cdn-imgix-open.headout.com/assets/images/badges/google-play-badge 2.svg'
 					height={64}
 				/>
 			</a>
@@ -110,18 +114,20 @@ class DownloadAppSection extends React.Component {
 	);
 
 	render() {
+		const { isMid } = this.props;
+
 		return (
-			<DownloadAppContainer>
-				{this.getIPhoneSection()}
-				<AppDetailsSection>
+			<DownloadAppContainer isMid={isMid}>
+				<AppDetailsSection isMid={isMid}>
 					<LSpan className='title'>
-						{strings.DOWNLOAD_APPS.TITLE}
+						{strings.DOWNLOAD_APPS.TITLE}!
 					</LSpan>
 					<LSpan className='subtitle'>
 						{strings.DOWNLOAD_APPS.SUB_HEADING}
 					</LSpan>
 					{this.getDownloadLinks()}
 				</AppDetailsSection>
+				{this.getIPhoneSection()}
 			</DownloadAppContainer>
 		);
 	}

@@ -68,6 +68,7 @@ class ProductCardGrid extends React.PureComponent {
 			amp,
 			showAsVerticalList,
 			fullWidthCards,
+			showViewAllLink = true,
 		} = this.props;
 		const ProductCard = amp ? ProductCardComp : this.ProductCard;
 		let productCardComps = productIds
@@ -132,7 +133,9 @@ class ProductCardGrid extends React.PureComponent {
 				>
 					{amp ? productCardAmp : productCardComps}
 				</div>
-				{productCardComps.size > 1 ? viewAllLink : null}
+				{productCardComps.size > 1 && showViewAllLink
+					? viewAllLink
+					: null}
 			</div>
 		);
 	}

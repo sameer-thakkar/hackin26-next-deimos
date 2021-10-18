@@ -19,6 +19,7 @@ import ProductCardGrid from 'Components/common/productCardGrid';
 import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import ThingsToDoSection from 'Components/desktop/thingsToDoSection';
 import CategoryLongForm from 'Components/common/categoryLongForm';
+import DownloadAppSection from 'Components/desktop/downloadAppSection';
 
 /* Utilities */
 import { mapStateToProps, mapDispatchToProps } from 'Utils/collectionsUtils';
@@ -61,10 +62,11 @@ const HeadingSection = styled.div`
 	width: 100%;
 	max-width: 120em;
 	min-width: 100em;
-	margin: 4em auto 0 auto;
+	margin: 4.8rem auto;
+
 	.collection-name {
 		color: ${colors.GREY['44']};
-		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_REGULAR)};
+		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
 	}
 `;
 
@@ -72,7 +74,7 @@ const BreadCrumbContainer = styled.div`
 	width: 100%;
 	max-width: 120em;
 	min-width: 100em;
-	margin: 9.6em auto;
+	margin: 7.2rem auto 3.2rem;
 `;
 
 const SectionContainer = styled.div`
@@ -82,17 +84,18 @@ const SectionContainer = styled.div`
 	margin: 0 auto;
 	flex-direction: column;
 	width: 100%;
-	&.headout-picks {
-		margin: 9.6em auto 0 auto;
-	}
-	&.section-spacer {
-		margin: 6.4em auto 0 auto;
-	}
 `;
 
 const SpaceBlock = styled.div`
 	width: 100%;
 	height: 1.6em;
+`;
+
+const StyledDivider = styled.div`
+	margin: 7.2rem auto;
+	max-width: 120rem;
+	width: 100%;
+	border-top: 1px solid ${colors.GREY_DS.G6};
 `;
 
 const CollectionsPage = ({
@@ -117,7 +120,7 @@ const CollectionsPage = ({
 	} = collectionsInfo;
 	const city = getCity(citiesMap, cityCode);
 	const { displayName, urlSlugs } = city;
-	const { slices } = prismicCategoryContent || {};
+	const { slices, lfcSuffixOverride } = prismicCategoryContent || {};
 	const dispatch = useDispatch();
 	const comparisonTableInfo =
 		collectionSectionProductMap[COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS];
@@ -139,12 +142,19 @@ const CollectionsPage = ({
 	return (
 		<>
 			<Head>
-				{!useAmp() && <link rel='amphtml' href={getPaginatedPageAmpUrl(location)}/>}
+				{!useAmp() && (
+					<link
+						rel='amphtml'
+						href={getPaginatedPageAmpUrl(location)}
+					/>
+				)}
 			</Head>
 			<CollectionWrapper>
 				<HelmetUtilities {...helmetFunctions} />
 				<HeadingSection>
-					<LH1 className={'collection-name'}>{collectionDisplayName}</LH1>
+					<LH1 className={'collection-name'}>
+						{collectionDisplayName}
+					</LH1>
 				</HeadingSection>
 				<SectionContainer className={SectionContainerClass}>
 					<Conditional if={totalItems || isLoading}>
@@ -182,6 +192,9 @@ const CollectionsPage = ({
 						picksInfoIds.length <= 3
 					}
 				>
+					<Conditional if={productIds.size >= 1 || isLoading}>
+						<StyledDivider />
+					</Conditional>
 					<SectionContainer className={'headout-picks'}>
 						<FeedSectionHeader
 							title={strings.CTP_CFP_HEADOUT_PICKS.title}
@@ -204,6 +217,13 @@ const CollectionsPage = ({
 					cityCode={cityCode}
 					lang={lang}
 				/>
+				<Conditional if={slices}>
+					<CategoryLongForm
+						slices={slices}
+						lfcSuffixOverride={lfcSuffixOverride}
+						collectionDisplayName={collectionDisplayName}
+					/>
+				</Conditional>
 				<BreadCrumbContainer>
 					<BreadCrumb
 						linkTexts={[
@@ -223,10 +243,8 @@ const CollectionsPage = ({
 						]}
 					/>
 				</BreadCrumbContainer>
-				<Conditional if={slices}>
-					<CategoryLongForm slices={slices} />
-				</Conditional>
 			</CollectionWrapper>
+			<DownloadAppSection isMid={true} />
 		</>
 	);
 };

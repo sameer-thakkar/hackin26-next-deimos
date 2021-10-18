@@ -2,13 +2,21 @@ import * as React from 'react';
 
 export const ChevronDownSvg = props => {
 	return (
-		<svg width={16} height={16} viewBox='0 0 16 16' fill='none' {...props}>
+		<svg
+			xmlns='http://www.w3.org/2000/svg'
+			width='16'
+			height='16'
+			fill='none'
+			viewBox='0 0 16 16'
+			{...props}
+		>
 			<path
-				d='M1.33317 4.66699L7.99984 11.3337L14.6665 4.66699'
-				stroke='#545454'
+				stroke='#444'
 				strokeLinecap='round'
 				strokeLinejoin='round'
-			/>
+				strokeWidth='2'
+				d='M1.333 4.667L8 11.333l6.666-6.666'
+			></path>
 		</svg>
 	);
 };
