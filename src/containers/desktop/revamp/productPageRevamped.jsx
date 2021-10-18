@@ -24,7 +24,6 @@ import BookButtonCard from 'Components/desktop/productPageRevamped/bookButtonCar
 import SelectedVariantBar from 'Components/desktop/selectedVariantBar';
 import VariantCardList from 'Components/common/variantCardList';
 import Conditional from 'Components/common/conditional';
-import FloatingRibbon from 'Components/common/productCardRibbon';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import RenderOneOf from 'Components/common/renderOneOf';
 import ProductOverview from 'Components/desktop/productPageRevamped/productOverview';
@@ -444,7 +443,6 @@ class ProductPageElements extends ProductPageBase {
 									]}
 								>
 									{/* <SafeFlag shadow isProductPage /> */}
-									<FloatingRibbon string={strings.ONLINE} />
 									<FreeCancellationRibbon
 										isProductPage
 										hasFreeCancellation={
