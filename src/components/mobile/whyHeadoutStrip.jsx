@@ -5,10 +5,14 @@ import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
 import { strings } from 'Constants/strings';
 import { getDomainConfig } from 'Utils/stateUtils';
-import TrustSvg from 'Static/svg/trust.svg';
-import EmbedSvg from '../common/embedSVG';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
+import {
+	HappyCustomersMobile,
+	TrustPilotLogoMobile,
+	FeatureMediaMobile,
+	CustomerSupportMobile,
+} from 'Assets/svg/trust';
 
 const WhyHeadoutContainer = styled.div`
 	margin: 0 2.4rem 4.8rem;
@@ -52,9 +56,20 @@ const WhyHeadoutStrip = ({ showWhyHeadoutBlock }) => {
 	if (!showWhyHeadoutBlock) {
 		return null;
 	}
+
+	const getSvg = svg => {
+		if (svg === 'happy-customers-mobile')
+			return <HappyCustomersMobile className='block-svg' />;
+		else if (svg === 'trustpilot-logo-mobile')
+			return <TrustPilotLogoMobile className='block-svg' />;
+		else if (svg === 'feature-media-mobile')
+			return <FeatureMediaMobile className='block-svg' />;
+		else return <CustomerSupportMobile className='block-svg' />;
+	};
+
 	const getWhyBlock = (svg, title, description) => (
 		<div className='why-headout-block'>
-			<EmbedSvg className='block-svg' path={TrustSvg} symbolID={svg} />
+			{getSvg(svg)}
 			<span className='block-title'>{title}</span>
 			<span className='block-description'>{description}</span>
 		</div>
