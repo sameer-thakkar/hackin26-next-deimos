@@ -21,7 +21,7 @@ const CheckboxWrapper = styled.div`
 		border: 1px solid ${colors.GREY_DS.G2};
 		background-color: ${colors.WHITE};
 		flex-shrink: 0;
-		margin: 0.3em 1em 0 0;
+		margin: 0 1em 0 0;
 		cursor: pointer;
 		display: flex;
 		justify-content: center;

@@ -15,7 +15,7 @@ import {
 	getProductCardClickUrl,
 	getProductCashback,
 	isDigitalExperienceProductCard as isDigitalExperienceProductCardfromProductUtils,
-	isSafetyDetailsExists,
+	// isSafetyDetailsExists,
 } from 'Utils/productUtils';
 import { getCity, getProductCard } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
@@ -24,7 +24,7 @@ import PlatformUtils from 'Utils/platformUtils';
 
 /* Components/Containers */
 import LazyImage from 'Components/common/lazyImage';
-import SafeFlag from 'Components/common/safeFlag';
+// import SafeFlag from 'Components/common/safeFlag';
 import FloatingRibbon from 'Components/common/productCardRibbon';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
 import RenderOneOf from 'Components/common/renderOneOf';
@@ -66,6 +66,7 @@ export const ProductCard = styled.div`
 	cursor: pointer;
 	outline: none;
 	margin: ${props => (props.isProductPage ? '1.15rem' : 0)};
+	top: 0;
 
 	a {
 		color: ${colors.GREY['44']};
@@ -90,8 +91,8 @@ export const ProductCard = styled.div`
 
 	@media (min-width: 768px) {
 		&:hover {
-			transform: translateY(-0.3em);
-			transition: all 0.2s ease-in-out 0s;
+			top: -0.3em;
+			transition: top 0.2s ease-in-out 0s;
 		}
 	}
 `;
@@ -212,7 +213,6 @@ const Ratings = styled.div`
 
 const Reviews = styled.span`
 	&.review-count {
-		margin-top: -0.1rem;
 		margin-left: 0.4rem;
 		text-transform: uppercase;
 		color: ${colors.GREY['88']};

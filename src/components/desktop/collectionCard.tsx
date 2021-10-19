@@ -37,6 +37,8 @@ const CollectionContainerWrapper = styled.div`
 	display: flex;
 	margin: 1.2em;
 	cursor: pointer;
+	position: relative;
+	top: 0;
 
 	&.collection-card {
 		font-size: 10px;
@@ -44,8 +46,8 @@ const CollectionContainerWrapper = styled.div`
 	}
 
 	&:hover {
-		transform: translateY(-0.3em);
-		transition: all 0.2s ease-in-out 0s;
+		top: -0.3em;
+		transition: top 0.2s ease-in-out 0s;
 	}
 `;
 const CollectionCardContainer = styled.div`

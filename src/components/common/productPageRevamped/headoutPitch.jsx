@@ -10,7 +10,7 @@ import { strings } from 'Constants/strings';
 import { getDomainConfig } from 'Utils/stateUtils';
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-import { GreenTickSvg, LogoSvg } from 'Assets/svg/productPage';
+import { GreenTickSvg } from 'Assets/svg/productPage';
 
 const Wrapper = styled.div`
 	margin-top: 2.4em;
@@ -37,7 +37,6 @@ const Title = styled.div`
 		font-family: ${fonts.HALYARD.DISPLAY};
 		font-weight: 500;
 		line-height: 1.3em;
-		margin-left: 0.5em;
 	}
 `;
 
@@ -75,7 +74,6 @@ const HeadoutPitch = ({ showHeadoutPitch }) => (
 	<Conditional if={showHeadoutPitch}>
 		<Wrapper>
 			<Header>
-				<LogoSvg className='logo' />
 				<Title>
 					<LSpan className='why-headout-title'>
 						{strings.GMHS_WHY_HEADOUT}
