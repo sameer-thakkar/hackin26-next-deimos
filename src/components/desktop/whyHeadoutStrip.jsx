@@ -4,15 +4,19 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
-import EmbedSvg from '../common/embedSVG';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
 import PlatformUtils from 'Utils/platformUtils';
-import TrustSvg from 'Static/svg/trust.svg';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 import { getDomainConfig, getHost } from 'Utils/stateUtils';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import {
+	HappyCustomersSvg,
+	TrustpilotLogoSvg,
+	FeatureMediaSvg,
+	CustomerSupportLogoSvg,
+} from 'Assets/svg/trust';
 
 const StripContainerStyled = styled.div`
 	display: flex;
@@ -39,7 +43,7 @@ const StripContainerStyled = styled.div`
 			width: 28.2em;
 
 			.block-svg {
-				height: 9.2rem;
+				margin-bottom: 1.2rem;
 			}
 
 			.block-title {
@@ -58,30 +62,32 @@ const StripContainerStyled = styled.div`
 	}
 `;
 
-class WhyHeadoutStrip extends React.Component {
-	static propTypes = {
-		footerMode: PropTypes.bool,
-		host: PropTypes.string,
-		location: PropTypes.object,
-		showWhyHeadoutBlock: PropTypes.bool,
+const WhyHeadoutStrip = props => {
+	const getSvg = symbol => {
+		switch (symbol) {
+			case 'happy-customers':
+				return <HappyCustomersSvg className='block-svg' />;
+			case 'trustpilot-logo':
+				return <TrustpilotLogoSvg className='block-svg' />;
+			case 'feature-media':
+				return <FeatureMediaSvg className='block-svg' />;
+			default:
+				return <CustomerSupportLogoSvg className='block-svg' />;
+		}
 	};
 
-	getWhyBlock = (symbol, title, description) => {
+	const getWhyBlock = (symbol, title, description) => {
 		return (
 			<div className='why-block'>
-				<EmbedSvg
-					className='block-svg'
-					path={TrustSvg}
-					symbolID={symbol}
-				/>
+				{getSvg(symbol)}
 				<LSpan className='block-title'>{title}</LSpan>
 				<LSpan className='block-description'>{description}</LSpan>
 			</div>
 		);
 	};
 
-	shouldHideStrip = () => {
-		const { router: location, host, showWhyHeadoutBlock } = this.props;
+	const shouldHideStrip = () => {
+		const { router: location, host, showWhyHeadoutBlock } = props;
 		return (
 			host.startsWith('book.') ||
 			!showWhyHeadoutBlock ||
@@ -98,40 +104,45 @@ class WhyHeadoutStrip extends React.Component {
 		);
 	};
 
-	render() {
-		if (!PlatformUtils.isDesktop() || this.shouldHideStrip()) {
-			return null;
-		}
-
-		return (
-			<StripContainerStyled>
-				<LSpan className='title'>{strings.GWHS_TITLE_DESKTOP}</LSpan>
-				<div className='content'>
-					{this.getWhyBlock(
-						'happy-customers',
-						strings.GWHS_ITEMS_DESKTOP[0].title,
-						strings.GWHS_ITEMS_MOBILE[0].description,
-					)}
-					{this.getWhyBlock(
-						'trustpilot-logo',
-						'4.4/5',
-						strings.GWHS_ITEMS_MOBILE[1].description,
-					)}
-					{this.getWhyBlock(
-						'feature-media',
-						strings.GWHS_ITEMS_DESKTOP[2].title,
-						strings.GWHS_ITEMS_DESKTOP[2].description,
-					)}
-					{this.getWhyBlock(
-						'customer-support-logo',
-						strings.GWHS_ITEMS_DESKTOP[3].title,
-						strings.GWHS_ITEMS_DESKTOP[3].description,
-					)}
-				</div>
-			</StripContainerStyled>
-		);
+	if (!PlatformUtils.isDesktop() || shouldHideStrip()) {
+		return null;
 	}
-}
+
+	return (
+		<StripContainerStyled>
+			<LSpan className='title'>{strings.GWHS_TITLE_DESKTOP}</LSpan>
+			<div className='content'>
+				{getWhyBlock(
+					'happy-customers',
+					strings.GWHS_ITEMS_DESKTOP[0].title,
+					strings.GWHS_ITEMS_MOBILE[0].description,
+				)}
+				{getWhyBlock(
+					'trustpilot-logo',
+					'4.4/5',
+					strings.GWHS_ITEMS_MOBILE[1].description,
+				)}
+				{getWhyBlock(
+					'feature-media',
+					strings.GWHS_ITEMS_DESKTOP[2].title,
+					strings.GWHS_ITEMS_DESKTOP[2].description,
+				)}
+				{getWhyBlock(
+					'customer-support-logo',
+					strings.GWHS_ITEMS_DESKTOP[3].title,
+					strings.GWHS_ITEMS_DESKTOP[3].description,
+				)}
+			</div>
+		</StripContainerStyled>
+	);
+};
+
+WhyHeadoutStrip.propTypes = {
+	footerMode: PropTypes.bool,
+	host: PropTypes.string,
+	location: PropTypes.object,
+	showWhyHeadoutBlock: PropTypes.bool,
+};
 
 const mapStateToProps = state => ({
 	host: getHost(state),

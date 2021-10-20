@@ -37,8 +37,6 @@ const LoginContainer = styled.div`
 	}
 
 	.login-btn {
-		margin-bottom: 1.6rem;
-
 		&.email-login-btn {
 			margin-bottom: 0;
 		}
