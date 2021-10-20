@@ -433,10 +433,12 @@ class TimeList extends React.Component {
 		let insertFlexiStartTime = false;
 		let flexiToursTimeInventoryMap;
 		if (flexiToursMap.size > 0) {
-			insertFlexiStartTime = true;
 			const flexiToursIds = takeOutKeys(flexiToursMap);
 			flexiToursTimeInventoryMap = this.timeInventoryMap.filter(
 				x => flexiToursIds.indexOf(String(x.getIn(['tourId']))) === -1,
+			);
+			insertFlexiStartTime = flexiToursIds.some(tid =>
+				flexiToursTimeInventoryMap.some(inv => inv.tourId === tid),
 			);
 		} else {
 			flexiToursTimeInventoryMap = this.timeInventoryMap;
@@ -571,7 +573,7 @@ class TimeList extends React.Component {
 					duration={[null]}
 				/>
 			);
-			if (list.length > 0) {
+			if (list.size > 0) {
 				// In case of single item, list will be empty if the item is of flexy type.
 				return [flexiStartTimeHTML, ...list.toArray()];
 			}
