@@ -44,6 +44,7 @@ import {
 	getAnalyticsFlowType,
 	getCurrentBookingStage,
 	hasValidPax,
+	getUpdatedPaxDetails,
 } from 'Utils/bookingFlowUtils';
 import 'Utils/gen';
 import { trackEvent } from 'Utils/analytics';
@@ -64,7 +65,6 @@ import withCookies from 'HOC/withCookies';
 class BookingFlowData extends React.Component {
 	state = {
 		isDataLoaded: false,
-		sentTourSelectedEvent: false,
 	};
 
 	componentDidMount() {
@@ -154,8 +154,8 @@ class BookingFlowData extends React.Component {
 			selectedTime: prevTime,
 			selectionMap: prevSelectionMap,
 			groupSize: prevGroupSize,
+			selectedTourId: prevTourId,
 		} = prevBooking;
-		const { sentTourSelectedEvent } = this.state;
 		const flowType = getAnalyticsFlowType(pricing);
 		if (date && date !== prevDate) {
 			const timeZone = citiesMap.getIn([
@@ -180,31 +180,32 @@ class BookingFlowData extends React.Component {
 				'Select Screen Variant': selectScreenVariant,
 			});
 		}
-		if (tourId && !sentTourSelectedEvent) {
-			this.setState(
-				{
-					sentTourSelectedEvent: true,
-				},
-				() => {
-					trackEvent({
-						eventName: 'Experience Variant Selected',
-						'Tour Group ID': Number(id),
-						'Flow Type': flowType,
-						'Experience Tour ID': Number(tourId),
-						'Select Screen Variant': selectScreenVariant,
-					});
-				},
-			);
+		if (tourId && tourId !== prevTourId) {
+			trackEvent({
+				eventName: 'Experience Variant Selected',
+				'Tour Group ID': Number(id),
+				'Flow Type': flowType,
+				'Experience Tour ID': Number(tourId),
+				'Select Screen Variant': selectScreenVariant,
+			});
 		}
 		if (
+			prevSelectionMap &&
 			hasValidPax({ selectionMap, groupSize }) &&
 			(selectionMap !== prevSelectionMap || groupSize !== prevGroupSize)
 		) {
+			const { updatedPaxType, updatePaxCount } = getUpdatedPaxDetails(
+				selectionMap,
+				prevSelectionMap,
+			);
+			if (!updatePaxCount) return;
 			trackEvent({
 				eventName: 'Experience Pax Updated',
 				'Tour Group ID': Number(id),
 				'Flow Type': flowType,
 				'Is Group': !!groupSize,
+				'Pax Type': updatedPaxType,
+				'Pax Count': updatePaxCount,
 			});
 		}
 	};

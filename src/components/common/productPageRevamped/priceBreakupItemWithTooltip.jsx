@@ -41,14 +41,9 @@ class PriceBreakupItemTooltip extends React.Component {
 		this.props.triggerCondition === TRIGGER_CONDITION.CLICK; // Default is hover
 
 	onTooltipClick = () => {
-		const { tooltipType } = this.props;
-
 		if (!this.isClickTheTrigger() && !this.isMobile) return;
+		this.trackTooltip();
 
-		trackEvent({
-			eventName: 'Tooltip Viewed',
-			...(tooltipType && { 'Tooltip Type': tooltipType }),
-		});
 		if (this.state.isTooltipOpen) {
 			this.setState({ isTooltipOpen: false });
 			this.toggleCursorPointer(true);
@@ -58,15 +53,24 @@ class PriceBreakupItemTooltip extends React.Component {
 		}
 	};
 
-	onTooltipHover = () => {
+	trackTooltip = () => {
 		const { tooltipType } = this.props;
+		const { trackTooltipEvent } = this.state;
 
-		if (this.isMobile || this.isClickTheTrigger()) return;
+		if (trackTooltipEvent) return;
 
-		trackEvent({
-			eventName: 'Tooltip Viewed',
-			...(tooltipType && { 'Tooltip Type': tooltipType }),
+		this.setState({ trackTooltipEvent: true }, () => {
+			trackEvent({
+				eventName: 'Tooltip Viewed',
+				...(tooltipType && { 'Tooltip Type': tooltipType }),
+			});
 		});
+	};
+
+	onTooltipHover = () => {
+		if (this.isMobile || this.isClickTheTrigger()) return;
+		this.trackTooltip();
+
 		this.setState({ isTooltipOpen: true });
 		this.toggleCursorPointer(false);
 	};

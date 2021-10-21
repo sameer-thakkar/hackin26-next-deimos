@@ -21,11 +21,30 @@ const PaymentMethodSelection = ({
 	setFieldValue,
 	customFieldValues,
 	forceValidate,
-	sendPaymentOptionSelectionEvent
+	sendPaymentOptionSelectionEvent,
+	trackPaymentDetailsAdded,
 }) => {
 	const customFields = paymentMethodsInfo.find(
 		({ paymentMethod }) => paymentMethod === selectedPaymentMethod,
 	)?.customFields;
+
+	React.useEffect(() => {
+		const jsCustomFields = customFields?.toJS?.();
+		const jsCustomFieldValues = customFieldValues?.toJS?.();
+		const areAllFieldsSet =
+			jsCustomFields?.length > 0 &&
+			jsCustomFields?.every(
+				({ id }) => jsCustomFieldValues?.[selectedPaymentMethod]?.[id],
+			);
+		if (areAllFieldsSet)
+			trackPaymentDetailsAdded({ paymentMethod: selectedPaymentMethod });
+	}, [
+		customFieldValues,
+		customFields,
+		selectedPaymentMethod,
+		trackPaymentDetailsAdded,
+	]);
+
 	let customFieldsSection;
 	if (customFields?.length > 0) {
 		customFieldsSection = customFields?.map(({ label, id, options }) => {
@@ -54,7 +73,6 @@ const PaymentMethodSelection = ({
 							onChange={onFieldValueChange}
 							options={options}
 							forceValidate={forceValidate}
-
 						/>
 					</ContainerItem>
 				</Container>
@@ -85,7 +103,9 @@ const PaymentMethodSelection = ({
 						onChange={onChange}
 						options={getPaymentOptions(paymentMethodsInfo)}
 						forceValidate={forceValidate}
-						sendPaymentOptionSelectionEvent={sendPaymentOptionSelectionEvent}
+						sendPaymentOptionSelectionEvent={
+							sendPaymentOptionSelectionEvent
+						}
 					/>
 				</ContainerItem>
 				<ContainerItem width='1/2' tailwind='pl-1.5 items-center'>

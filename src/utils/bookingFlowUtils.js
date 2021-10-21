@@ -1207,3 +1207,14 @@ export const getFirstSlotForSelectedTour = ({
 		{},
 	);
 };
+
+export const getUpdatedPaxDetails = (selectionMap, prevSelectionMap) => {
+	const jsSelectionMap = selectionMap.toJS();
+	const jsPrevSelectionMap = prevSelectionMap?.toJS?.();
+	if (!jsPrevSelectionMap) return {}; // on mount
+	const [updatedPaxType, updatePaxCount] =
+		Object.entries(jsSelectionMap).find(([paxType, updatePaxCount]) => {
+			return updatePaxCount != jsPrevSelectionMap?.[paxType];
+		}) || [];
+	return { updatedPaxType, updatePaxCount };
+};

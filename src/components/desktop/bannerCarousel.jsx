@@ -4,7 +4,6 @@ import { List } from 'immutable';
 import { connect } from 'react-redux';
 import styled from 'styled-components';
 import Slider from 'react-slick';
-import { debounce } from 'lodash';
 import Banner from 'Models/banner';
 import BannerComp from './banner';
 import StaticBanner from 'Components/common/staticBanner';
@@ -18,6 +17,7 @@ import {
 	BANNER_HOMEPAGE,
 	BANNER_IMAGE_URLS,
 } from 'Constants/constants';
+import { debounce } from 'Utils/gen';
 
 const slideWidth = 120,
 	marginX = 1.2;

@@ -325,7 +325,18 @@ class PromoCode extends React.Component {
 	);
 
 	showPromoCode = () => {
+		const { showPromoInput } = this.state;
 		this.setState({ showPromoInput: true });
+		if (!showPromoInput) {
+			const { pricing, booking } = this.props;
+			const { id } = booking;
+			const flowType = getAnalyticsFlowType(pricing);
+			trackEvent({
+				eventName: 'Checkout Have Promo Code Clicked',
+				'Tour Group ID': id,
+				'Flow Type': flowType,
+			});
+		}
 	};
 
 	showErrorWithLogin = () => {

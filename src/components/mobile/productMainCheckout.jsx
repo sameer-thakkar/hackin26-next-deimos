@@ -10,6 +10,7 @@ import {
 	getRetailPriceInUSD,
 } from 'Utils/breakupUtils';
 import {
+	checkIfUserFieldsUpdated,
 	validateBookingData,
 	validateUserFieldsInBookingData,
 } from 'Utils/bookingValidationUtils';
@@ -19,7 +20,6 @@ import { notify } from '../common/notify';
 import { strings } from 'Constants/strings';
 import {
 	BOOKING_STATUS,
-	COOKIE,
 	CUSTOM_DIMENSIONS_KEYS,
 	PAYMENT_METHOD,
 	THUNK_ERROR_CODES,
@@ -30,10 +30,12 @@ import ContextualErrorCard from './contextualErrorCard';
 import BookingUserDetails from './customFields';
 import Button from '../common/button';
 import WhyHeadoutStrip from './whyHeadoutStrip';
-import { getPeopleSelections, isBroadwayShow } from 'Utils/bookingUtils';
+import {
+	getPeopleSelections,
+	getPrimaryUserTraitsFromBooking,
+	isBroadwayShow,
+} from 'Utils/bookingUtils';
 import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
-import CheckoutInformationalBanner from '../common/informationalBanner';
-import { getCheckoutInfoBannerType } from 'Utils/checkoutScreenUtils';
 import {
 	bookingFlowReplace,
 	getAnalyticsFlowType,
@@ -42,6 +44,8 @@ import {
 import Conditional from 'Components/common/conditional';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 import { hasComboVariants } from 'Utils/productUtils';
+import { identifyCardProvider } from 'Utils/paymentUtils';
+import { debounce } from 'Utils/gen';
 
 class ProductMainCheckout extends ProductMainCheckoutBase {
 	static propTypes = {
@@ -132,7 +136,10 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			checkoutStarted,
 			paymentMethod,
 		} = this.state;
-		const { booking: prevBooking } = prevProps;
+		const {
+			booking: prevBooking,
+			paymentCard: prevPaymentCard,
+		} = prevProps;
 		if (!paymentMethod && paymentMethodsInfo) {
 			this.setState({
 				paymentMethod:
@@ -140,10 +147,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			});
 		}
 		const breakup = getBreakupObject(booking);
-		const prevBreakup = getBreakupObject(prevProps.booking);
-		if (breakup !== prevBreakup) {
-			this.sendCheckoutStartedEvent();
-		}
 		const finalPrice = getPricePayable(breakup);
 		const bookingDataValidity = validateBookingData({
 			booking,
@@ -201,7 +204,16 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		);
 		const { id } = booking;
 		const cartValue = getRetailPriceInUSD(breakup);
-		if (userFieldsValidity.isValid) {
+		const didUserFieldsUpdate = checkIfUserFieldsUpdated({
+			booking,
+			prevBooking,
+			isCombo: this.isCombo,
+		});
+		if (userFieldsValidity.isValid && didUserFieldsUpdate) {
+			const { name, email, phone } = getPrimaryUserTraitsFromBooking({
+				booking,
+				isCombo: this.isCombo,
+			});
 			trackEvent({
 				eventName: 'Checkout Customer Details Added',
 				'Tour Group Id': id,
@@ -209,8 +221,12 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				'Cart Value': cartValue,
 				'Is Primary Guest Only':
 					userFieldsValidity.userFieldsSize === 1,
+				'User Name': name,
+				'User Email': email,
+				'User Phone': phone,
 			});
 		}
+		const didPaymentDetailsUpdate = paymentCard !== prevPaymentCard;
 		let paymentDetailsValidity;
 		if (paymentMethod === PAYMENT_METHOD.CARD) {
 			const cardValidity = validateCardDetailsInBookingData(paymentCard);
@@ -227,16 +243,35 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				)
 			);
 		}
-		if (paymentDetailsValidity) {
+		if (paymentDetailsValidity && didPaymentDetailsUpdate) {
+			this.debouncedTrackPaymentDetailsAdded({
+				pricing,
+				id,
+				cartValue,
+				paymentMethod,
+				paymentCard,
+			});
+		}
+	}
+
+	debouncedTrackPaymentDetailsAdded = debounce(
+		({ pricing, id, cartValue, paymentMethod, paymentCard }) => {
 			trackEvent({
 				eventName: 'Checkout Payment Details Added',
 				'Tour Group Id': id,
 				'Flow Type': getAnalyticsFlowType(pricing),
 				'Cart Value': cartValue,
 				'Payment Type': paymentMethod,
+				...(paymentMethod === PAYMENT_METHOD.CARD && {
+					'Card Name': identifyCardProvider(
+						paymentCard.get('cardNumber'),
+					),
+					'Name On Card': paymentCard.get('cardHolderName'),
+				}),
 			});
-		}
-	}
+		},
+		500,
+	);
 
 	handleResize = () => {
 		this.setState({
@@ -283,8 +318,10 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			customPaymentFieldValues,
 			isCombo: this.isCombo,
 		});
+		this.sendBookButtonClickedEvent({
+			isValid: bookingDataValidity.isValid,
+		});
 		if (bookingDataValidity.isValid) {
-			this.sendBookButtonClickedEvent();
 			this.makeBooking(onStageChange);
 		} else {
 			// scroll to first error input field

@@ -1387,3 +1387,19 @@ export const selectPageEvents = (
 		[CUSTOM_DIMENSIONS_KEYS.SELECT_SCREEN_VARIANT]: selectScreenVariant,
 	});
 };
+
+export const getPrimaryUserTraitsFromBooking = ({ booking, isCombo }) => {
+	if (!booking) return null;
+	let userFields;
+	if (isCombo) {
+		userFields = getCommonTourUserFields(booking);
+	} else {
+		userFields = booking.get('userFields');
+	}
+	const jsUserFields = userFields.toJS()?.[0];
+	return jsUserFields.reduce((acc, field) => {
+		if (field['level'] === FIELD_LEVEL.PRIMARY_CUSTOMER)
+			return { ...acc, [field['name'].toLowerCase()]: field['value'] };
+		return acc;
+	}, {});
+};

@@ -84,6 +84,14 @@ const MoreDatesButtonWrapper = styled.div`
 	}
 	.booking-calendar-container-dual-month {
 		right: unset;
+		&.comparison-table {
+			top: 0;
+			left: 0;
+			right: 0;
+			width: 100%;
+			height: 100%;
+			justify-content: flex-start;
+		}
 	}
 
 	.more-dates-button-text {
@@ -156,6 +164,12 @@ const DateListWrapper = styled.div`
 		align-items: end;
 		grid-column-gap: 1.4rem;
 		grid-auto-columns: max-content;
+		.comparison-table {
+			padding: 0;
+			flex: 1;
+			justify-content: space-between;
+			align-items: center;
+		}
 		.month-text {
 			display: none;
 		}

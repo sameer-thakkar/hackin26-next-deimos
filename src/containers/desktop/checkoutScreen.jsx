@@ -24,10 +24,15 @@ import {
 	sendVariableToDataLayer,
 	trackEvent,
 } from 'Utils/analytics';
-import { getSelectedInventory, isOnRequest } from 'Utils/bookingUtils';
+import {
+	getSelectedInventory,
+	getPrimaryUserTraitsFromBooking,
+	isOnRequest,
+} from 'Utils/bookingUtils';
 import {
 	validateBookingData,
 	validateUserFieldsInBookingData,
+	checkIfUserFieldsUpdated,
 } from 'Utils/bookingValidationUtils';
 import {
 	getBreakupObject,
@@ -75,6 +80,8 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 import { hasComboVariants } from 'Utils/productUtils';
+import { identifyCardProvider } from 'Utils/paymentUtils';
+import { debounce } from 'Utils/gen';
 
 const ProductBookingWrapper = styled.div`
 	.core-number-picker {
@@ -112,11 +119,13 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			isCombo: this.isCombo,
 		});
 		const isSeatmap = this.flowType === BOOKING_FLOW_TYPE.SEATMAP;
+		this.sendBookButtonClickedEvent({
+			isValid: bookingDataValidity.isValid,
+		});
 		if (bookingDataValidity.isValid) {
 			if (!user) {
 				identifyGuestUser(booking);
 			}
-			this.sendBookButtonClickedEvent();
 			isSeatmap
 				? this.makeSeatmapBooking(onStageChange)
 				: this.makeBooking(onStageChange);
@@ -167,7 +176,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		} = this.props;
 		const { checkoutStarted, paymentMethod } = this.state;
 		const { selectionMap, groupSize, id } = booking;
-		const { booking: prevBooking } = prevProps;
+		const {
+			booking: prevBooking,
+			paymentCard: prevPaymentCard,
+		} = prevProps;
 		const breakup = getBreakupObject(booking);
 		if (!paymentMethod && paymentMethodsInfo) {
 			this.setState({
@@ -207,8 +219,18 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			booking,
 			this.isCombo,
 		);
+
+		const didUserFieldsUpdate = checkIfUserFieldsUpdated({
+			booking,
+			prevBooking,
+			isCombo: this.isCombo,
+		});
 		const cartValue = getRetailPriceInUSD(breakup);
-		if (userFieldsValidity.isValid) {
+		if (userFieldsValidity.isValid && didUserFieldsUpdate) {
+			const { name, email, phone } = getPrimaryUserTraitsFromBooking({
+				booking,
+				isCombo: this.isCombo,
+			});
 			trackEvent({
 				eventName: 'Checkout Customer Details Added',
 				'Tour Group Id': id,
@@ -216,8 +238,12 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				'Cart Value': cartValue,
 				'Is Primary Guest Only':
 					userFieldsValidity.userFieldsSize === 1,
+				'User Name': name,
+				'User Email': email,
+				'User Phone': phone,
 			});
 		}
+		const didPaymentDetailsUpdate = paymentCard !== prevPaymentCard;
 		let paymentDetailsValidity;
 		if (paymentMethod === PAYMENT_METHOD.CARD) {
 			const cardValidity = validateCardDetailsInBookingData(paymentCard);
@@ -234,16 +260,36 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				)
 			);
 		}
-		if (paymentDetailsValidity) {
+		if (paymentDetailsValidity && didPaymentDetailsUpdate) {
+			this.debouncedTrackPaymentDetailsAdded({
+				paymentMethod,
+				paymentCard,
+			});
+		}
+	}
+
+	debouncedTrackPaymentDetailsAdded = debounce(
+		({ paymentMethod, paymentCard }) => {
+			const { pricing, booking } = this.props;
+			const { id } = booking;
+			const breakup = getBreakupObject(booking);
+			const cartValue = getRetailPriceInUSD(breakup);
 			trackEvent({
 				eventName: 'Checkout Payment Details Added',
 				'Tour Group Id': id,
 				'Flow Type': getAnalyticsFlowType(pricing),
 				'Cart Value': cartValue,
 				'Payment Type': paymentMethod,
+				...(paymentMethod === PAYMENT_METHOD.CARD && {
+					'Card Name': identifyCardProvider(
+						paymentCard.get('cardNumber'),
+					),
+					'Name On Card': paymentCard.get('cardHolderName'),
+				}),
 			});
-		}
-	}
+		},
+		500,
+	);
 
 	getChildrenProps() {
 		const {
@@ -572,6 +618,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							setFieldValue={onSettingCustomPaymentFieldValue}
 							customFieldValues={customPaymentFieldValues}
 							forceValidate={forceValidate}
+							trackPaymentDetailsAdded={
+								this.debouncedTrackPaymentDetailsAdded
+							}
 							sendPaymentOptionSelectionEvent={
 								this.sendPaymentOptionSelectionEvent
 							}

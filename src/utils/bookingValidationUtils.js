@@ -299,3 +299,25 @@ export const validateBookingData = ({
 	const isValid = !error;
 	return { isValid, error };
 };
+
+export const checkIfUserFieldsUpdated = ({ booking, prevBooking, isCombo }) => {
+	let userFields, prevUserFields;
+	if (isCombo) {
+		userFields = getCommonTourUserFields(booking);
+		prevUserFields = getCommonTourUserFields(prevBooking);
+	} else {
+		userFields = booking.get('userFields');
+		prevUserFields = prevBooking.get('userFields');
+	}
+	const jsUserFields = userFields.toJS();
+	const jsPrevUserFields = prevUserFields.toJS();
+	const updatedUserCount = jsUserFields.filter(
+		(user, userIndex) =>
+			user.filter(
+				(field, fieldIndex) =>
+					field.value !==
+					jsPrevUserFields?.[userIndex]?.[fieldIndex]?.value,
+			).length,
+	).length;
+	return updatedUserCount > 0;
+};
