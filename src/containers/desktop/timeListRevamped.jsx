@@ -52,7 +52,9 @@ const TimeListDropdown = styled.div`
 		align-items: center;
 		box-sizing: border-box;
 		border-radius: 4px;
-		border: 1px solid ${colors.GREY.E2};
+		border: 1px solid
+			${({ highlight }) =>
+				highlight ? colors.DS_WARNING_RED.LIGHT_TONE1 : colors.GREY.E2};
 		background-clip: padding-box;
 
 		&:hover {
@@ -323,11 +325,13 @@ class TimeList extends React.Component {
 
 	scrollToCenter = () => {
 		const containerEl = this.containerRef.current;
-		if (!containerEl) return;
+		const { shouldAutoScroll } = this.props;
+		if (!containerEl || !shouldAutoScroll) return;
 		const containerRect = containerEl.getBoundingClientRect();
+		const offset = 100;
 		const scrollTopDistance = window?.scrollY + containerRect.top;
 		const screenCenterDistance = window?.innerHeight / 2;
-		const elementHeight = containerRect.height;
+		const elementHeight = containerRect.height + offset;
 		const scrollPosition =
 			scrollTopDistance - screenCenterDistance + elementHeight;
 
@@ -359,7 +363,7 @@ class TimeList extends React.Component {
 		}
 		this.computeTimeInventoryMap(this.props);
 		const isFlexiStartTime = this.getTimeItemsToDisplay()
-			.insertFlexiStartTime;
+			.showFlexibleStartBanner;
 		/* using flexibleTiming condition because it will set the selectedTime
 		 to some fixed value and onClicking back other timeSlot will became unavailable*/
 		if (!this.props.booking.get('selectedTime') || isFlexiStartTime) {
@@ -393,6 +397,26 @@ class TimeList extends React.Component {
 			this.scrollToCenter();
 			this.computeTimeInventoryMap(nextProps);
 			this.selectFirstAvailableTimeSlot();
+		}
+	}
+
+	componentDidUpdate() {
+		const { isDropdownOpen } = this.state;
+		if (isDropdownOpen) {
+			try {
+				const containerEl = this.containerRef.current;
+				if (!containerEl) return;
+				const { top, height } = containerEl
+					.querySelector('.list')
+					.getBoundingClientRect();
+				const windowHeight = window?.innerHeight;
+				const isDropdownOffscreen = windowHeight < top + height;
+				const offset = 50;
+				if (isDropdownOffscreen)
+					reactScroll.scrollTo(window.scrollY + height + offset);
+			} catch (e) {
+				//
+			}
 		}
 	}
 
@@ -430,15 +454,13 @@ class TimeList extends React.Component {
 		const { pricing } = this.props;
 		const { tourMap } = pricing;
 		const flexiToursMap = getFlexiTours(tourMap);
-		let insertFlexiStartTime = false;
+		let showFlexibleStartBanner = false;
 		let flexiToursTimeInventoryMap;
 		if (flexiToursMap.size > 0) {
 			const flexiToursIds = takeOutKeys(flexiToursMap);
+			showFlexibleStartBanner = true;
 			flexiToursTimeInventoryMap = this.timeInventoryMap.filter(
 				x => flexiToursIds.indexOf(String(x.getIn(['tourId']))) === -1,
-			);
-			insertFlexiStartTime = flexiToursIds.some(tid =>
-				flexiToursTimeInventoryMap.some(inv => inv.tourId === tid),
 			);
 		} else {
 			flexiToursTimeInventoryMap = this.timeInventoryMap;
@@ -446,7 +468,7 @@ class TimeList extends React.Component {
 		flexiToursTimeInventoryMap = flexiToursTimeInventoryMap.groupBy(inv =>
 			inv.get('startTime'),
 		);
-		return { insertFlexiStartTime, flexiToursTimeInventoryMap };
+		return { showFlexibleStartBanner, flexiToursTimeInventoryMap };
 	};
 
 	getMinPriceTagForFlexiTime = (
@@ -485,7 +507,7 @@ class TimeList extends React.Component {
 		} = this.props.booking;
 		if (!this.timeInventoryMap) return null;
 		const {
-			insertFlexiStartTime,
+			showFlexibleStartBanner,
 			flexiToursTimeInventoryMap,
 		} = this.getTimeItemsToDisplay();
 		const hasSingleTour = isSingleTourProduct(inventoryStructure);
@@ -535,7 +557,7 @@ class TimeList extends React.Component {
 			})
 			.sort((a, b) => timeComparator(a, b));
 		let flexiStartTimeHTML;
-		if (insertFlexiStartTime) {
+		if (showFlexibleStartBanner && list.size === 0) {
 			const inventory = inventoryList.find(
 				x => x.get('startDate') === selectedDate,
 			);
@@ -573,10 +595,6 @@ class TimeList extends React.Component {
 					duration={[null]}
 				/>
 			);
-			if (list.size > 0) {
-				// In case of single item, list will be empty if the item is of flexy type.
-				return [flexiStartTimeHTML, ...list.toArray()];
-			}
 			return [flexiStartTimeHTML];
 		}
 		return [...list.toArray()];
@@ -605,6 +623,7 @@ class TimeList extends React.Component {
 	getTimeListDropDown() {
 		const {
 			booking: { selectedTime },
+			highlight,
 		} = this.props;
 		const { isDropdownOpen } = this.state;
 		const timeSlotsList = this.getTimeSlotsList();
@@ -613,7 +632,7 @@ class TimeList extends React.Component {
 				x => x.key === selectedTime,
 			);
 			return (
-				<TimeListDropdown>
+				<TimeListDropdown highlight={highlight}>
 					<TabularDropdown
 						open={isDropdownOpen}
 						selectedIndex={selectedIndex}

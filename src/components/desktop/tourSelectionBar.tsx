@@ -95,8 +95,7 @@ const TourSelectionBarElements = ({
 		}
 	}, [isSingleTime, selectedTourId, scrollToCenter]);
 
-	if (!selectedDate || !selectedTime || !selectedTourId || !isSelectionValid)
-		return null;
+	if (!selectedDate || !selectedTourId || !isSelectionValid) return null;
 	const momentDate = moment(selectedDate);
 	const momentTime = moment(selectedTime, 'HH:mm:ss');
 

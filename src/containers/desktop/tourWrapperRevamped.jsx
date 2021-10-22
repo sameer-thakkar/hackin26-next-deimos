@@ -99,6 +99,7 @@ const TourWrapper = ({
 	onVariantChange,
 	clearBookingTime,
 	onSlotSelect,
+	onTourItemClick: parentOnTourItemClick,
 }) => {
 	/*
 		In all the cases time, tour id will be taken from the tour item when we will click on it.
@@ -132,6 +133,7 @@ const TourWrapper = ({
 		const { lang } = params;
 		onTourClick(id, pricing, tourId);
 		onVariantChange({ id, variantId });
+		parentOnTourItemClick();
 		const { inventoryStructure } = pricing;
 		const isSingleTimeSlot =
 			pricing.getIn([

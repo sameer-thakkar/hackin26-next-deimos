@@ -88,6 +88,9 @@ const colors = {
 	FADED_PALE: '#FFF8EF',
 	PEACHY_ORANGE: '#A4563B',
 	SOFT_WHITE: '#FFF9FA',
+	DS_WARNING_RED: {
+		LIGHT_TONE1: '#EF4C4C',
+	},
 	BRAND_COLORS: {
 		WHITE: '#ffffff',
 		SLATE_BLACK: '#111111',

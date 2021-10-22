@@ -80,7 +80,7 @@ const TourSchedule = ({ tour, inventory, timezoneSuffix, className }) => {
 			{inventoryType ===
 			INVENTORY_TYPE.FIXED_START_FIXED_DURATION ? null : (
 				<Booster>
-					<ClockMin />
+					<ClockMin className='min-clock' />
 					<TextBlock
 						className='block booster-text'
 						color={colors.GREY_DS.G3}

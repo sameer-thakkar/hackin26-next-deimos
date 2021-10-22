@@ -4,6 +4,7 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import exitIntentDetector from 'ouibounce';
 import styled from 'styled-components';
+import { animateScroll as reactScroll } from 'react-scroll';
 import { getFontDetailsByLabel, TextBlock } from '@headout/aer';
 import Conditional from 'Components/common/conditional';
 import PageLoader from 'Components/common/pageLoader';
@@ -176,13 +177,26 @@ const SelectScreen = ({
 	const [showDateChangeBanner, toggleDateChangeBanner] = React.useState(
 		false,
 	);
+	const [
+		highlightTimeSelection,
+		toggleHighlightTimeSelection,
+	] = React.useState(false);
 	const [dateUpdated, setDateUpdated] = React.useState(false);
+	const [autoScrollTimeEl, toggleAutoScrollTimeEl] = React.useState(false);
 	const pillRef = React.createRef(null);
+
+	React.useEffect(() => {
+		toggleHighlightTimeSelection(false);
+	}, [selectedTime]);
 
 	React.useEffect(() => {
 		const { listingPrice } = product;
 		const { selectedTourId } = booking;
 
+		// reset scroll to 0 on popState from Checkout Page.
+		setTimeout(() => {
+			reactScroll.scrollToTop();
+		}, 0);
 		if (!listingPrice) return;
 
 		const { finalPrice, currencyCode } = listingPrice;
@@ -254,7 +268,15 @@ const SelectScreen = ({
 		}
 	}, [selectedDate, pricing]);
 
+	React.useEffect(() => {
+		toggleAutoScrollTimeEl(false);
+	}, [selectedDate]);
+
 	if (!pricing || !product) return <PageLoader />;
+
+	const onTourItemClick = () => {
+		toggleAutoScrollTimeEl(true);
+	};
 
 	const exitIntentPopupData = getExitIntentPopupData();
 	const { inventoryStructure, tourMap, tours } = pricing;
@@ -292,6 +314,11 @@ const SelectScreen = ({
 
 	const onCheckoutClick = (tourId, variantId, selectedTime, selectedDate) => {
 		const stage = BOOKING_FLOW_STAGE.CHECKOUT;
+		if (!selectedTime) {
+			toggleHighlightTimeSelection(true);
+			return;
+		}
+
 		if (selectedTime === FLEXIBLE_START_TIME) {
 			// Is Single Time Single Tour and Flexi product
 			// select the first available time.
@@ -407,6 +434,7 @@ const SelectScreen = ({
 						<TourWrapper
 							id={id}
 							onNextAvailableClick={onNextAvailableClick}
+							onTourItemClick={onTourItemClick}
 							isDiscountedFutureProduct={
 								isDiscountedFutureProduct
 							}
@@ -435,6 +463,8 @@ const SelectScreen = ({
 							isMultiTourSingleAvailability={
 								isMultiTourSingleAvailability
 							}
+							shouldAutoScroll={autoScrollTimeEl}
+							highlight={highlightTimeSelection}
 						/>
 					</Section>
 				</Conditional>
