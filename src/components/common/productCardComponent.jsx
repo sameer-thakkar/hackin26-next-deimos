@@ -176,6 +176,11 @@ const ProductTitle = styled.h3`
 	color: ${colors.GREY[44]};
 	white-space: break-spaces;
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
+	width: 270px;
+	display: -webkit-box !important;
+	-webkit-box-orient: vertical !important;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
 `;
 
 const ProductRatingContainer = styled.div`
@@ -435,10 +440,7 @@ class ProductCardComponentElements extends React.Component {
 								className='product-title block'
 								as={'a'}
 							>
-								{truncateWithEllipsis({
-									text: name,
-									limit: fullWidthCard ? 85 : 65,
-								})}
+								{name}
 							</ProductTitle>
 						</Link>
 
