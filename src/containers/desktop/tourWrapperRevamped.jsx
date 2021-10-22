@@ -133,7 +133,7 @@ const TourWrapper = ({
 		const { lang } = params;
 		onTourClick(id, pricing, tourId);
 		onVariantChange({ id, variantId });
-		parentOnTourItemClick();
+		if (parentOnTourItemClick) parentOnTourItemClick();
 		const { inventoryStructure } = pricing;
 		const isSingleTimeSlot =
 			pricing.getIn([
