@@ -4,9 +4,9 @@ import StickyFooter from './stickyFooter';
 import Header from './header';
 import Conditional from 'Components/common/conditional';
 
-const StickyHeaderFooter = ({ show, cookies }) => (
+const StickyHeaderFooter = ({ show, cookies, isAMP }) => (
 	<Conditional if={show}>
-		<Header cookies={cookies} />
+		<Header cookies={cookies} isAMP={isAMP} />
 		<StickyFooter />
 	</Conditional>
 );

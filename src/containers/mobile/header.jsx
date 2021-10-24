@@ -408,7 +408,8 @@ class HeaderElements extends React.Component {
 	}
 
 	getLanguageSelectorModal() {
-		const { citiesMap, currentCityCode } = this.props;
+		const { citiesMap, currentCityCode, isAMP } = this.props;
+
 		return (
 			<PopUpSlide
 				visible={this.state.activeModal === PROFILE_PAGE_MODAL.LANGUAGE}
@@ -439,6 +440,7 @@ class HeaderElements extends React.Component {
 			languageMap,
 			languageCode,
 			currenciesMap,
+			isAMP,
 		} = this.props;
 		if (!languageMap) return;
 		const currency =
@@ -452,7 +454,6 @@ class HeaderElements extends React.Component {
 				.find(({ code }) => code === languageCode)
 				?.get('code')
 				.toUpperCase() || (lang ? lang.toUpperCase() : 'EN');
-
 		return (
 			<MobileHeader
 				currentPage={currentPage}
@@ -490,8 +491,12 @@ class HeaderElements extends React.Component {
 						</Conditional>
 					</HeaderElementSection>
 				</div>
-				{this.getLanguageSelectorModal()}
-				{this.getCurrencySelectorModal()}
+				<Conditional if={!isAMP}>
+					<>
+						{this.getLanguageSelectorModal()}
+						{this.getCurrencySelectorModal()}
+					</>
+				</Conditional>
 			</MobileHeader>
 		);
 	}

@@ -2,6 +2,7 @@
 import React from 'react';
 import { withRouter } from 'next/router';
 import dynamic from 'next/dynamic';
+import { useAmp } from 'next/amp';
 
 /* Components/Containers */
 const DesktopHeader = dynamic(() => import('Containers/desktop/header'));
@@ -43,6 +44,7 @@ const CommonHeader = props => {
 	} = props;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang = 'en' } = query;
+	const isAMP = useAmp();
 	const desktopHeader = !shouldHideDesktopHeader({
 		currentPage,
 		location,
@@ -60,6 +62,7 @@ const CommonHeader = props => {
 		<StickyHeaderFooter
 			key='mobile-header'
 			show={shouldShowStickyHeaderFooter(location)}
+			isAMP={isAMP}
 		/>
 	);
 	return PlatformUtils.isDesktop() ? desktopHeader : mobileHeader;
