@@ -1709,7 +1709,7 @@ export const PRODUCT_CARD_TYPE = {
 	STANDARD: 'Standard',
 };
 
-export const NEXT_NEW_PRODUCTS_PAGINATION = 16;
+export const NEXT_NEW_PRODUCTS_PAGINATION = 12;
 export const HEADOUT_PICKS_EXPERIENCES = 20;
 export const TOP_DESTINATIONS_COUNT = 25;
 export const TOP_ATTRACTIONS_COUNT = 10;
