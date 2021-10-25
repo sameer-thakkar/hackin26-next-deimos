@@ -222,7 +222,9 @@ class SeatmapCheckout extends ProductMainCheckout {
 			isCombo: this.isCombo,
 		});
 		if (bookingDataValidity.isValid) {
-			this.sendBookButtonClickedEvent();
+			this.sendBookButtonClickedEvent({
+				isValid: bookingDataValidity.isValid,
+			});
 			this.makeSeatmapBooking(onStageChange);
 		} else {
 			// scroll to first error input field
