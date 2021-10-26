@@ -491,7 +491,7 @@ export const EN = {
 	},
 	CPPC_APPLY: 'APPLY',
 	CPPC_HURRY_OFFER_ENDS_IN: 'Hurry, offer ends in',
-	CPPC_HURRY_LIMITED_TIME: 'Hurry, limited time offer only',
+	CPPC_HURRY_LIMITED_TIME: 'Hurry, limited time offer only.',
 	CPPC_LOGIN_BUTTON: 'Continue with Facebook to apply coupon',
 	CPPC_DISCOUNT_CASHBACK_APPLIED:
 		'Applied {0}. You saved {1} and will receive {2} additional cashback',

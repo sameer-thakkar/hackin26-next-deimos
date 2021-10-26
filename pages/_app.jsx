@@ -95,12 +95,12 @@ import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
 });
-const TimeUrgencyBanner = dynamic(
-	() => import('Containers/common/timeUrgencyBanner'),
+const BiLinkBanner = dynamic(
+	() => import('Containers/common/biLinkBanner'),
 	{ ssr: false },
 );
-const TimeUrgencyPopup = dynamic(
-	() => import('Containers/common/timeUrgencyPopup'),
+const BiLinkPopup = dynamic(
+	() => import('Containers/common/biLinkPopup'),
 	{ ssr: false },
 );
 const FacebookSDK = dynamic(() => import('Components/common/facebookSDK'));
@@ -613,7 +613,7 @@ class AppElements extends App {
 						/>
 					</Conditional>
 					<Conditional if={!isBiLinkGeneratorPage}>
-						<TimeUrgencyPopup
+						<BiLinkPopup
 							showTimerPopUp={showTimerPopUp}
 							setShowTimerPopUp={this.setShowTimerPopUp}
 							location={location}
@@ -637,7 +637,7 @@ class AppElements extends App {
 					<SmartLook cookies={fromJS(cookies)} />
 					<ServiceWorker key='service-worker' />
 					<Conditional if={!isBiLinkGeneratorPage}>
-						<TimeUrgencyBanner
+						<BiLinkBanner
 							callback={() => this.setPaddingForMainContainer()}
 							pageNode={this.selfRef.current}
 							setShowTimerPopUp={this.setShowTimerPopUp}

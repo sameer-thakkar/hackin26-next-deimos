@@ -4,15 +4,16 @@ import TimerPopupDesktop from 'Components/desktop/timerPopup';
 import TimerPopupMobile from 'Components/mobile/timerPopup';
 import PlatformUtils from 'Utils/platformUtils';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
-import { getUserGeoLocation } from 'Utils/stateUtils';
+import { getUser, getUserGeoLocation } from 'Utils/stateUtils';
 import { getBannerInfo } from 'Utils/biLinkHelperUtils';
 
-const TimeUrgencyPopup = ({
+const BiLinkPopup = ({
 	location,
 	city,
 	showTimerPopUp,
 	setShowTimerPopUp,
 	userGeoLocation,
+	user,
 }) => {
 	const { href } = location;
 	const [showTimerBanner, setShowTimerBanner] = React.useState(true);
@@ -42,6 +43,7 @@ const TimeUrgencyPopup = ({
 			location={location}
 			city={city}
 			bannerInfo={bannerInfoFromBiLink}
+			user={user}
 		/>
 	);
 	const mobileTimerPopup = showTimerBanner && bannerInfoFromBiLink && (
@@ -52,6 +54,7 @@ const TimeUrgencyPopup = ({
 			showTimerPopUp={showTimerPopUp}
 			setShowTimerPopUp={setShowTimerPopUp}
 			bannerInfo={bannerInfoFromBiLink}
+			user={user}
 		/>
 	);
 	return PlatformUtils.isDesktop() ? desktopTimerPopup : mobileTimerPopup;
@@ -60,6 +63,7 @@ const TimeUrgencyPopup = ({
 const mapStateToProps = state => ({
 	city: state.get('city'),
 	userGeoLocation: getUserGeoLocation(state),
+	user: getUser(state),
 });
 
 const mapDispatchToProps = dispatch => ({
@@ -68,4 +72,4 @@ const mapDispatchToProps = dispatch => ({
 	},
 });
 
-export default connect(mapStateToProps, mapDispatchToProps)(TimeUrgencyPopup);
+export default connect(mapStateToProps, mapDispatchToProps)(BiLinkPopup);

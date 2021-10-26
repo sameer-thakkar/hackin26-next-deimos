@@ -490,7 +490,7 @@ export const PT = {
 	},
 	CPPC_APPLY: 'ADICIONAR',
 	CPPC_HURRY_OFFER_ENDS_IN: 'Seja rápido, a oferta acaba em',
-	CPPC_HURRY_LIMITED_TIME: 'Seja rápido, oferta por tempo limitado',
+	CPPC_HURRY_LIMITED_TIME: 'Seja rápido, oferta por tempo limitado.',
 	CPPC_LOGIN_BUTTON: 'Entre com o Facebook para usar o cupom',
 	CPPC_DISCOUNT_CASHBACK_APPLIED:
 		'{0} Adicionado. Você economizou {1} e vai receber {2} em cashback',

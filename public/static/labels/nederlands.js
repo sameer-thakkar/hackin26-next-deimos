@@ -484,7 +484,7 @@ export const NL = {
 	},
 	CPPC_APPLY: 'PAS TOE',
 	CPPC_HURRY_OFFER_ENDS_IN: 'Schiet op, het aanbod eindigt om',
-	CPPC_HURRY_LIMITED_TIME: 'Schiet op, aanbod voor beperkte tijd',
+	CPPC_HURRY_LIMITED_TIME: 'Wees snel, het aanbod is beperkt geldig.',
 	CPPC_LOGIN_BUTTON: 'Ga verder met Facebook om de coupon te gebruiken',
 	CPPC_DISCOUNT_CASHBACK_APPLIED:
 		'Toegepast {0}. U bespaart {1} en krijgt {2} aanvullende cashback',

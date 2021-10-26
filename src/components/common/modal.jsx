@@ -46,6 +46,7 @@ class Modal extends React.Component {
 			onRequestClose,
 			children,
 			preserveContent,
+			dimensionsStyle
 		} = this.props;
 		return preserveContent || open ? (
 			<div
@@ -66,6 +67,7 @@ class Modal extends React.Component {
 						e.stopPropagation();
 						e.preventDefault();
 					}}
+					style={dimensionsStyle}
 				>
 					{children}
 				</div>

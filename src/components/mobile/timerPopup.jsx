@@ -39,7 +39,13 @@ const BannerInfoContent = styled.div`
 	flex: 1.25;
 	flex-direction: column;
 	justify-content: center;
-	background: #fff;
+	background: ${props => {
+		const { background } = props;
+		if (background && background.color) {
+			return background.color;
+		}
+		return `${colors.WHITE}`;
+	}};
 	margin: ${props => (props.fullWidth ? '0' : '0')};
 `;
 
@@ -99,6 +105,12 @@ const CloseModal = styled.div`
 	right: ${props => (props.fullWidth ? '2.65em' : '1.65em')};
 	top: ${props => (props.fullWidth ? '2.65em' : '-3.65em')};
 	cursor: pointer;
+	&.informational-banner-close-icon {
+		top: 1.6em;
+		svg {
+			fill: ${colors.GREY['44']}!important;
+		}
+	}
 `;
 
 const TermsAndCondition = styled.span`
@@ -185,9 +197,11 @@ class TimerPopup extends React.PureComponent {
 		this.clearTimer();
 	};
 
-	getCloseIconHTML = displayType => (
+	getCloseIconHTML = (displayType, isInformationTypeBanner) => (
 		<CloseModal
-			className='close-modal'
+			className={`close-modal ${
+				isInformationTypeBanner ? 'informational-banner-close-icon' : ''
+			}`}
 			onClick={this.onModalClose}
 			fullWidth={displayType === BANNER_DISPLAY_SIZE.FULL}
 		>
@@ -220,7 +234,15 @@ class TimerPopup extends React.PureComponent {
 					: actionPrimary.text;
 		}
 		if (!actionText) {
-			actionText = strings.FREE_TOUR_CONTENT.POPUP_COPY;
+			switch (type) {
+				case BANNER_TYPES.INFORMATION: {
+					actionText = 'Close Modal';
+					break;
+				}
+				default:
+					actionText = strings.FREE_TOUR_CONTENT.POPUP_COPY;
+					break;
+			}
 		}
 
 		return (
@@ -323,43 +345,79 @@ class TimerPopup extends React.PureComponent {
 			c: code,
 			d: expiryTime,
 			displayType,
+			background,
 			type,
 		} = this.props.bannerInfo;
 		const fullWidth = displayType === BANNER_DISPLAY_SIZE.FULL;
+		const isInformationTypeBanner = type === BANNER_TYPES.INFORMATION;
 		const { timeRemaining: time, openModal } = this.state;
-		const description =
-			desc ||
-			((type === BANNER_TYPES.COUPON || !type) && code
-				? `${strings.formatString(
+		let fallBackDescriptionBasedOnType = '';
+		let bannerTittle = title;
+		switch (type) {
+			case BANNER_TYPES.COUPON:
+			case undefined: {
+				if (code) {
+					fallBackDescriptionBasedOnType = `${strings.formatString(
 						strings.CPPC_USE_CODE.withoutTitle,
 						code,
-				  )}. ${strings.CPPC_HURRY_LIMITED_TIME}`
-				: '');
+					)}. ${strings.CPPC_HURRY_LIMITED_TIME}`;
+				}
+				break;
+			}
+			case BANNER_TYPES.INFORMATION: {
+				fallBackDescriptionBasedOnType =
+					"The description/sub heading of the banner which will have the information about the total credits and fresh credits deposited to the user's account.";
+				bannerTittle = 'This is the title';
+				break;
+			}
+			default: {
+				if (code) {
+					fallBackDescriptionBasedOnType = `${strings.formatString(
+						strings.CPPC_USE_CODE.withoutTitle,
+						code,
+					)}. ${strings.CPPC_HURRY_LIMITED_TIME}`;
+				}
+				break;
+			}
+		}
+		const description = desc || fallBackDescriptionBasedOnType;
+		let dimensionsStyle;
+		if (background && background.color) {
+			dimensionsStyle = {
+				backgroundColor: background.color,
+			};
+		}
 		return (
 			<Modal
 				open={openModal || this.props.showTimerPopUp}
-				containerClassName='timer-mobile-modal-container'
+				containerClassName={`timer-mobile-modal-container ${
+					isInformationTypeBanner ? 'information-banner-modal' : ''
+				}`}
 				contentClassName={`timer-mobile-modal-content ${
 					displayType === BANNER_DISPLAY_SIZE.FULL
 						? 'full-width-banner'
 						: ''
 				}`}
+				dimensionsStyle={dimensionsStyle}
 				onRequestClose={this.onModalClose}
 			>
 				<BannerWrapper>
-					{this.getCloseIconHTML(displayType)}
+					{this.getCloseIconHTML(
+						displayType,
+						isInformationTypeBanner,
+					)}
 					<BannerSection>
-						{/*<BannerDisplayContent fullWidth={fullWidth}>*/}
-						{/*	{expiryTime && this.getTimerHTML(time)}*/}
-						{/*</BannerDisplayContent>*/}
-						<BannerInfoContent fullWidth={fullWidth}>
+						<BannerInfoContent
+							fullWidth={fullWidth}
+							background={background}
+						>
 							{this.getBannerDescriptionHTML(
-								title,
+								bannerTittle,
 								description,
 								expiryTime,
 								time,
 							)}
-							{this.getActionSection(code)}
+							{this.getActionSection()}
 						</BannerInfoContent>
 					</BannerSection>
 				</BannerWrapper>
@@ -368,7 +426,7 @@ class TimerPopup extends React.PureComponent {
 	};
 
 	handlePrimaryBannerClick = (type, action) => {
-		switch (action) {
+		switch (type) {
 			case BANNER_TYPES.COUPON:
 			case undefined:
 				const { c: code } = this.props.bannerInfo;

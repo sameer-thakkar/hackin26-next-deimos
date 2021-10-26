@@ -486,17 +486,17 @@ export const FR = {
 	CPPC_USE_CODE: {
 		withTitle: '{0} utilisez le code {1} lors du paiement.',
 		withoutTitle:
-			'Utilisez le code <strong>{0}</strong> au moment du paiement.',
+			'Utilisez le code <strong>{0}</strong> au moment du paiement',
 	},
 	CPPC_USE_CODE_CHECKOUT: {
 		WITH_TITLE: '{0} utilisez le code {1} au moment du paiement.',
 		WITHOUT_TITLE:
-			'Utilisez le code <strong>{0}</strong> au moment du paiement.',
+			'Utilisez le code <strong>{0}</strong> au moment du paiement',
 	},
 	CPPC_USE_CODE_DISCOUNT: {
 		WITH_TITLE: "{0} utilisez le code {1} pour béneficier d'une réduction.",
 		WITHOUT_TITLE:
-			"Utilisez le code <strong>{0}</strong> pour béneficier d'une réduction.",
+			"Utilisez le code <strong>{0}</strong> pour béneficier d'une réduction",
 	},
 	CPPC_APPLY: 'Activer',
 	CPPC_HURRY_OFFER_ENDS_IN: "Dépêchez-vous, l'offre prend fin dans",

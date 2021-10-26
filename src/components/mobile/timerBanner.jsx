@@ -312,16 +312,36 @@ class TimerBanner extends React.Component {
 		if (isServer() || this.shouldHideBanner() || !showBanner) {
 			return null;
 		}
-		const description =
-			(type === BANNER_TYPES.COUPON || !type) && code
-				? `${strings.formatString(
+		let description = '';
+		switch (type) {
+			case BANNER_TYPES.COUPON:
+			case undefined: {
+				if (code) {
+					description = `${strings.formatString(
 						strings.CPPC_USE_CODE_DISCOUNT.WITHOUT_TITLE,
 						code,
-				  )}`
-				: '';
-		return type === BANNER_TYPES.COUPON
-			? this.getCouponStickyStrip()
-			: this.getTimeUrgencyStrip(expiryTime, time, description);
+					)}`;
+				}
+				break;
+			}
+			default: {
+				if (code) {
+					description = `${strings.formatString(
+						strings.CPPC_USE_CODE.withoutTitle,
+						code,
+					)}. ${strings.CPPC_HURRY_LIMITED_TIME}`;
+				}
+				break;
+			}
+		}
+		switch (type) {
+			case BANNER_TYPES.COUPON: {
+				return this.getCouponStickyStrip();
+			}
+			default: {
+				return this.getTimeUrgencyStrip(expiryTime, time, description);
+			}
+		}
 	}
 }
 

@@ -4,7 +4,7 @@ import TimerBannerDesktop from 'Components/desktop/timerBanner';
 import TimerBannerMobile from 'Components/mobile/timerBanner';
 import PlatformUtils from 'Utils/platformUtils';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
-import { PAGE_TYPE } from 'Constants/constants';
+import { BANNER_TYPES, PAGE_TYPE } from 'Constants/constants';
 import { getUserGeoLocation } from 'Utils/stateUtils';
 import { getBannerInfo } from 'Utils/biLinkHelperUtils';
 
@@ -23,7 +23,7 @@ const shouldShowTimerBanner = ({ currentPage }) => {
 	return !(currentPage === PAGE_TYPE.HOME_PAGE);
 };
 
-const TimeUrgencyBanner = ({
+const BiLinkBanner = ({
 	location,
 	city,
 	callback,
@@ -35,6 +35,8 @@ const TimeUrgencyBanner = ({
 	const { href } = location;
 	const [showTimerBanner, setShowTimerBanner] = React.useState(true);
 	const bannerInfoFromBiLink = getBannerInfo(location, city);
+	const { type } = bannerInfoFromBiLink;
+	const isInformationTypeBanner = type === BANNER_TYPES.INFORMATION;
 	React.useEffect(() => {
 		const { enableGeoLocationDiscount } = bannerInfoFromBiLink;
 		if (!enableGeoLocationDiscount) {
@@ -57,6 +59,7 @@ const TimeUrgencyBanner = ({
 	const desktopTimerBanner =
 		showTimerBanner &&
 		bannerInfoFromBiLink &&
+		!isInformationTypeBanner &&
 		shouldShowTimerBannerDesktop(location) ? (
 			<TimerBannerDesktop
 				key='desktop-timer-banner'
@@ -69,6 +72,7 @@ const TimeUrgencyBanner = ({
 	const mobileTimerBanner =
 		showTimerBanner &&
 		bannerInfoFromBiLink &&
+		!isInformationTypeBanner &&
 		shouldShowTimerBannerMobile(location) &&
 		shouldShowTimerBanner({ currentPage }) ? (
 			<TimerBannerMobile
@@ -90,4 +94,4 @@ const mapStateToProps = state => ({
 	userGeoLocation: getUserGeoLocation(state),
 });
 
-export default connect(mapStateToProps, null)(TimeUrgencyBanner);
+export default connect(mapStateToProps, null)(BiLinkBanner);

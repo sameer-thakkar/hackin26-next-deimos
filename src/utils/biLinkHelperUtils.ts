@@ -37,6 +37,8 @@ export const checkBannerInfoInLocalStore = (bannerInfo, storeValue) =>
 	storeValue.platform === bannerInfo.platform &&
 	storeValue.tnc === bannerInfo.tnc &&
 	storeValue.desc === bannerInfo.desc &&
+	storeValue.size === bannerInfo.size &&
+	storeValue.shortDesc === bannerInfo.shortDesc &&
 	storeValue.actionPrimary === bannerInfo.actionPrimary &&
 	storeValue.actionSecondary === bannerInfo.actionSecondary &&
 	storeValue.formHint === bannerInfo.formHint &&
@@ -124,6 +126,13 @@ export const defaultBiLinkConfigObj = [
 		enabled: false,
 	},
 	{
+		keyProp: 'shortDesc',
+		valueProp: '',
+		description: 'Short Description/Heading of the banner',
+		type: 'input',
+		enabled: false,
+	},
+	{
 		keyProp: 'd',
 		valueProp: '',
 		description: 'Timestamp when this coupon code will expire',
@@ -146,13 +155,29 @@ export const defaultBiLinkConfigObj = [
 			'Type of the banner Coupon, Timer Urgency, Input Form, Dual CTA banner.',
 		enabled: false,
 		type: 'dropdown',
-		options: ['COUPON', 'ACTION', 'FORM'],
+		options: ['COUPON', 'ACTION', 'FORM', 'INFORMATION'],
+	},
+	{
+		keyProp: 'size',
+		valueProp: '',
+		description:
+			'Size of the desktop popup banner. Mention width*height in pixels. Eg. 300*500',
+		enabled: false,
+		type: 'input',
 	},
 	{
 		keyProp: 'background:url',
 		valueProp: '',
 		description:
 			'Background Image Url',
+		enabled: false,
+		type: 'input',
+	},
+	{
+		keyProp: 'background:color',
+		valueProp: '',
+		description:
+			'Background Color Hexcode(include # as well). eg #8000ff',
 		enabled: false,
 		type: 'input',
 	},

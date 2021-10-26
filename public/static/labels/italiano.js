@@ -479,7 +479,7 @@ export const IT = {
 	},
 	CPPC_APPLY: 'APPLICA',
 	CPPC_HURRY_OFFER_ENDS_IN: "Sbrigati, l'offerta termina tra",
-	CPPC_HURRY_LIMITED_TIME: 'Affrettati, questa è una offerta a tempo',
+	CPPC_HURRY_LIMITED_TIME: 'Affrettati, questa è una offerta a tempo.',
 	CPPC_LOGIN_BUTTON:
 		"Esegui l'accesso con Facebook e potrai applicare il coupon",
 	CPPC_DISCOUNT_CASHBACK_APPLIED:
