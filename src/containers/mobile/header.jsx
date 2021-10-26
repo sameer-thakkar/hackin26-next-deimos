@@ -362,7 +362,6 @@ class HeaderElements extends React.Component {
 		return (
 			(currentPage === PAGE_TYPE.BOOKING &&
 				!doesCurrentRouteIncludeString('confirmation', location)) ||
-			doesCurrentRouteIncludeString('help', location) ||
 			doesCurrentRouteIncludeString('buy-gift-credits', location) ||
 			doesCurrentRouteIncludeString('post-covid', location) ||
 			doesCurrentRouteIncludeString('save', location) ||

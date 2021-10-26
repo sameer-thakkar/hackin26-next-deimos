@@ -8,6 +8,7 @@ import { truncateWithEllipsis } from 'Utils/gen';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { getDomainConfig } from 'Utils/stateUtils';
+import { trackEvent } from 'Utils/analytics';
 import Conditional from 'Components/common/conditional';
 import { getFontDetailsByLabel } from '@headout/aer';
 
@@ -84,7 +85,15 @@ const BookingFlowHeader = ({ stage, showHelpLink, product, router, title }) => {
 			</HeaderContainer>
 			<Conditional if={showHelpLink}>
 				<Link prefetch={false} href={'/help'} to={'/help'}>
-					<a className='header-chat-button block' href={'/help'}>
+					<a
+						className='header-chat-button block'
+						href={'/help'}
+						onClick={() =>
+							trackEvent({
+								eventName: 'Help Navbar Button Clicked',
+							})
+						}
+					>
 						<HelpIconMobileSvg />
 					</a>
 				</Link>

@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import Conditional from 'Components/common/conditional';
+import { trackEvent } from 'Utils/analytics';
 import fonts from 'Static/typography/fonts';
 import colors from 'Static/typography/colors';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
@@ -137,7 +138,7 @@ const HelpStripWrapper = styled.div`
 				border: solid 0.5px ${colors.GREY.EB};
 				padding: 0 2rem;
 				text-decoration: none;
-				color: @charcoal;
+				color: ${colors.GREY_DS.G2};
 
 				img {
 					width: 100%;
@@ -150,23 +151,36 @@ const HelpStripWrapper = styled.div`
 const HelpStrip = () => {
 	const [isSidePopupActive, setSidePopupState] = React.useState(false);
 
+	const sendAnalyticsEvent = type =>
+		trackEvent({
+			eventName: 'Support Options Clicked On Help Page',
+			Type: type,
+		});
+
+	const onCallUsClick = () => {
+		setSidePopupState(true);
+		sendAnalyticsEvent('call support');
+	};
+
 	return (
 		<HelpStripWrapper>
 			<LH2>{strings.HELP_PAGE.STILL_NEED_HELP}</LH2>
 			<div className='need-help-btn-wrapper'>
-				<a href='mailto:support@headout.com'>
+				<a
+					href='mailto:support@headout.com'
+					onClick={() => sendAnalyticsEvent('email support')}
+				>
 					{strings.CMN_CONTACT.emailUs}
 				</a>
 				<a
 					href='https://secure.livechatinc.com/licence/8339531/v2/open_chat.cgi?groups=0'
 					target='_blank'
 					rel='noopener noreferrer'
+					onClick={() => sendAnalyticsEvent('chat support')}
 				>
 					{strings.CMN_CONTACT.chatWithUs}
 				</a>
-				<a onClick={() => setSidePopupState(true)}>
-					{strings.CMN_CONTACT.callUs}
-				</a>
+				<a onClick={onCallUsClick}>{strings.CMN_CONTACT.callUs}</a>
 			</div>
 			<Conditional if={isSidePopupActive}>
 				<div className='help-popup-wrapper'>

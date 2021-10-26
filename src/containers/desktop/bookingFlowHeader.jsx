@@ -21,6 +21,7 @@ import {
 	getProduct,
 	getUserLandingUrl,
 } from 'Utils/stateUtils';
+import { trackEvent } from 'Utils/analytics';
 import CheckoutFlowStageDisplay from 'Components/desktop/checkoutFlowStageDisplay';
 import HeaderLoginBox from './headerLoginBox';
 import Logo from 'Containers/common/logo';
@@ -35,7 +36,7 @@ const HeaderElementSection = styled.div`
 	display: flex;
 	margin-left: 0.6rem;
 	cursor: pointer;
-	padding: 1.2rem;
+	padding: 0.9rem 1.2rem 1.1rem;
 	position: relative;
 	background: ${colors.WHITE};
 	align-items: center;
@@ -154,13 +155,23 @@ class BookingFlowHeaderElement extends React.Component {
 										prefetch={false}
 										href='/help'
 										target='_blank'
+										passHref
 									>
-										<HeaderElementSection>
-											<HelpIcon className='h-2.5 w-2 inline' />
-											<span className='elementText'>
-												{strings.HELP}
-											</span>
-										</HeaderElementSection>
+										<a
+											onClick={() =>
+												trackEvent({
+													eventName:
+														'Help Navbar Button Clicked',
+												})
+											}
+										>
+											<HeaderElementSection>
+												<HelpIcon className='h-2.5 w-2 inline' />
+												<span className='elementText'>
+													{strings.HELP}
+												</span>
+											</HeaderElementSection>
+										</a>
 									</Link>
 								</ContainerItem>
 							</Conditional>

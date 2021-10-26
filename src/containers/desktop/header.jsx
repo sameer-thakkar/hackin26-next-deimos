@@ -78,6 +78,9 @@ import {
 	getNodeFromClassName,
 } from 'Utils/gen';
 import { isServer } from 'Utils/envUtils';
+import { trackEvent } from 'Utils/analytics';
+
+/* Assets */
 import {
 	AppIconSvg,
 	HelpIcon,
@@ -331,8 +334,8 @@ const HeaderElementSection = styled.div`
 	}
 
 	.helpIcon {
-		width: 1.6em;
-		height: 1.6em;
+		width: 1.6rem;
+		height: 1.6rem;
 	}
 `;
 
@@ -945,13 +948,23 @@ class HeaderElements extends React.Component {
 							<Link
 								href={`${paramLang ? `/[lang]` : ''}/help`}
 								as={`${paramLang ? `/${paramLang}` : ''}/help`}
+								passHref
 							>
-								<HeaderElementSection>
-									<HelpIcon className='helpIcon' />
-									<span className='elementText'>
-										{strings.CMN_CONTACT.help}
-									</span>
-								</HeaderElementSection>
+								<a
+									onClick={() =>
+										trackEvent({
+											eventName:
+												'Help Navbar Button Clicked',
+										})
+									}
+								>
+									<HeaderElementSection>
+										<HelpIcon className='helpIcon' />
+										<span className='elementText'>
+											{strings.CMN_CONTACT.help}
+										</span>
+									</HeaderElementSection>
+								</a>
 							</Link>
 							<HeaderLoginBox showWishlist={true} />
 							<Loader fetchingStatus={fetchingStatus} />
