@@ -337,6 +337,16 @@ export const COUNTRY_CODES = {
 		ISO3: 'ITA',
 		NAME: 'Italy',
 	},
+	AU: {
+		NAME: 'Australia',
+		ISO2: 'AU',
+		ISO3: 'AUS',
+	},
+	SG: {
+		NAME: 'Singapore',
+		ISO2: 'SG',
+		ISO3: 'SGP',
+	},
 };
 export const CITIES = {
 	NEW_YORK: 'NEW_YORK',

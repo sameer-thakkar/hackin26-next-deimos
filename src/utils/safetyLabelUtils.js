@@ -7,6 +7,10 @@ export const getSafetyBannerDescription = ({ countryCode, type }) => {
 			return strings.SAFE_EXPERIENCE.EU_DESCRIPTION;
 		case countryCode === COUNTRY_CODES.IT.ISO2:
 			return strings.SAFE_EXPERIENCE.IT_DESCRIPTION;
+		case countryCode === COUNTRY_CODES.SG.ISO2:
+			return strings.SAFE_EXPERIENCE.SG_DESCRIPTION;
+		case countryCode === COUNTRY_CODES.AU.ISO2:
+			return strings.SAFE_EXPERIENCE.AU_DESCRIPTION;
 		default:
 			return type === 'SAFETY_BANNERS_TYPE_EXPERIENCE_PAGE'
 				? strings.SAFE_EXPERIENCE.EXPERIENCE_DESCRIPTION

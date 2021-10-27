@@ -1427,7 +1427,7 @@ export const FR = {
 		IT_DESCRIPTION:
 			'Pour toute visite à partir du 6 août, les visiteurs, dès l’âge de 12 ans, devront présenter un pass sanitaire valable (italien ou européen)',
 		EU_DESCRIPTION:
-			"À partir du 21 juillet, tous les visiteurs de plus de 18 ans doivent présenter un certificat COVID de l'UE.",
+			"À partir du 21 juillet, tous les visiteurs de plus de 12 ans doivent présenter un certificat COVID de l'UE.",
 		GENERAL_DESCRIPTION: {
 			START: 'Headout a dressé une liste',
 			MID: " d'expériences sans risque",

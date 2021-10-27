@@ -1503,7 +1503,7 @@ export const DE = {
 		IT_DESCRIPTION:
 			'Ab dem 6. August müssen alle Besucher über 11 Jahren einen Grünen Pass oder ein COVID-Zertifikat der EU vorlegen',
 		EU_DESCRIPTION:
-			'Ab dem 21. Juli müssen alle Besucher ab 18 Jahren ein COVID-Zertifikat der EU vorlegen.',
+			'Ab dem 21. Juli müssen alle Besucher ab 12 Jahren ein COVID-Zertifikat der EU vorlegen.',
 		GENERAL_DESCRIPTION: {
 			START: 'Headout hat ',
 			MID: 'Sichere Erlebnisse',

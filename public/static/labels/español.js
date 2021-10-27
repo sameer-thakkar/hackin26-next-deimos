@@ -1575,7 +1575,7 @@ export const ES = {
 		IT_DESCRIPTION:
 			'A partir del 6 de agosto, todos los visitantes deben presentar un certificado COVID válido (Green Pass italiano o certificado europeo)',
 		EU_DESCRIPTION:
-			'A partir del 21 de julio, todos los visitantes mayores de 18 años deben presentar un certificado COVID de la UE',
+			'A partir del 21 de julio, todos los visitantes mayores de 12 años deben presentar un certificado COVID de la UE',
 		GENERAL_DESCRIPTION: {
 			START: 'Headout ha lanzado la campaña ',
 			MID: 'Experiencias Seguras',
