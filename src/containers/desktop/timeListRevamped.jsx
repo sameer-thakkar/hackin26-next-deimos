@@ -145,7 +145,8 @@ const TimeListDropdown = styled.div`
 				}
 			}
 
-			.slot-info {
+			.slot-info,
+			.time-slot-booster {
 				display: none;
 			}
 		}

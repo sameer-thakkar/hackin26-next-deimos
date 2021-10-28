@@ -10,6 +10,7 @@ import styled from 'styled-components';
 import PriceInfo from 'Components/common/priceInfo';
 import colors from 'Static/typography/colors';
 import {
+	AVAILABILITY_TYPE,
 	FLEXIBLE_START_TIME,
 	INVENTORY_DURATION_TYPE,
 } from 'Constants/constants';
@@ -20,7 +21,7 @@ const TimeListWrapper = styled.div`
 	display: grid;
 	justify-content: space-between;
 	grid-template-columns: auto auto;
-	grid-template-areas: 'timeslot price' 'info price';
+	grid-template-areas: 'timeslot price' 'info price' 'booster booster';
 	align-items: center;
 	width: 100%;
 	padding: 1.2rem 0.8rem;
@@ -140,6 +141,9 @@ const TimeListWrapper = styled.div`
             }
           }
         }
+				.time-slot-booster {
+					color: ${colors.PURPS};
+				}
       }
       `
 			: ''};
@@ -271,6 +275,20 @@ const PriceBlock = styled.div`
 	grid-area: price;
 `;
 
+const Booster = styled.div`
+	grid-area: booster;
+	color: ${colors.GREY_DS.G3};
+	margin-top: 1.2rem;
+	display: grid;
+	grid-column-gap: 0.4rem;
+	grid-template-columns: auto auto;
+	justify-content: left;
+	&,
+	&& span {
+		${getFontDetailsByLabel(TYPE_LABELS.MISC_TAG_REGULAR)}
+	}
+`;
+
 const TimeListItem = ({
 	isActive,
 	timeSlot,
@@ -285,70 +303,104 @@ const TimeListItem = ({
 	inventoryStructure,
 	tour,
 	inventory,
-}) => (
-	<TimeListWrapper
-		isActive={isActive}
-		isSelectedOption={isSelectedOption}
-		className={singleTimeSlotMode ? 'single-time-slot-mode' : ''}
-		onClick={
-			onDropDownItemSelect ? () => onDropDownItemSelect(timeSlot) : null
+}) => {
+	const getBooster = ({ isSingleTour, inventory }) => {
+		if (isSingleTour && !!inventory) {
+			const { availability, remaining } = inventory;
+			if (
+				availability === AVAILABILITY_TYPE.LIMITED &&
+				remaining < 10 &&
+				remaining > 0
+			) {
+				return (
+					<Booster className={`time-slot-booster`}>
+						<span role='img' aria-label='limited icon'>
+							🔥
+						</span>
+						{remaining === 1
+							? strings.VPVI_TICKET_LEFT
+							: strings.formatString(
+									strings.VPVI_TICKETS_LEFT,
+									remaining,
+							  )}
+					</Booster>
+				);
+			}
 		}
-	>
-		<div className='time-availability'>
-			<Conditional if={singleTimeSlotMode}>
-				<LP className='single-time-slot'>
-					{openCloseTime
-						? strings.VPTLI_ENTER_INFO
-						: strings.AVAILABLE_ONLY_ON_TIME}
-				</LP>
-			</Conditional>
-			<Conditional if={timeSlot !== FLEXIBLE_START_TIME}>
-				<LSpan className={`time ${isActive ? 'active' : ''}`}>
-					{getHumanReadableTime(timeSlot)}
-				</LSpan>
-			</Conditional>
-		</div>
-		<div className='slot-info'>
-			<Conditional if={openCloseTime && !singleTimeSlotMode}>
-				<SlotInfo>
-					<span className='slot-info-text'>{openCloseTime}</span>
-				</SlotInfo>
-			</Conditional>
+		return null;
+	};
 
-			<Conditional if={singleTimeSlotMode}>
-				<SlotInfo>
-					<TourSchedule
-						inventoryStructure={inventoryStructure}
-						tour={tour}
-						inventory={inventory}
-						singleTimeSlotMode
+	return (
+		<TimeListWrapper
+			isActive={isActive}
+			isSelectedOption={isSelectedOption}
+			className={singleTimeSlotMode ? 'single-time-slot-mode' : ''}
+			onClick={
+				onDropDownItemSelect
+					? () => onDropDownItemSelect(timeSlot)
+					: null
+			}
+		>
+			<div className='time-availability'>
+				<Conditional if={singleTimeSlotMode}>
+					<LP className='single-time-slot'>
+						{openCloseTime
+							? strings.VPTLI_ENTER_INFO
+							: strings.AVAILABLE_ONLY_ON_TIME}
+					</LP>
+				</Conditional>
+				<Conditional if={timeSlot !== FLEXIBLE_START_TIME}>
+					<LSpan className={`time ${isActive ? 'active' : ''}`}>
+						{getHumanReadableTime(timeSlot)}
+					</LSpan>
+				</Conditional>
+			</div>
+			<div className='slot-info'>
+				<Conditional if={openCloseTime && !singleTimeSlotMode}>
+					<SlotInfo>
+						<span className='slot-info-text'>{openCloseTime}</span>
+					</SlotInfo>
+				</Conditional>
+
+				<Conditional if={singleTimeSlotMode}>
+					<SlotInfo>
+						<TourSchedule
+							inventoryStructure={inventoryStructure}
+							tour={tour}
+							inventory={inventory}
+							singleTimeSlotMode
+						/>
+					</SlotInfo>
+				</Conditional>
+
+				<Conditional
+					if={
+						!singleTimeSlotMode &&
+						duration &&
+						inventoryType?.endsWith(
+							INVENTORY_DURATION_TYPE.FIXED_DURATION,
+						)
+					}
+				>
+					<SlotInfo>
+						<span className='slot-info-text'>
+							{strings.formatString(strings.VPVD_FIXED, duration)}
+						</span>
+					</SlotInfo>
+				</Conditional>
+			</div>
+			<Conditional if={!singleTimeSlotMode}>
+				<PriceBlock className={isActive ? `price-block` : ``}>
+					<PriceInfo
+						priceTag={priceTag}
+						hasSingleTour={isSingleTour}
 					/>
-				</SlotInfo>
+				</PriceBlock>
 			</Conditional>
-
-			<Conditional
-				if={
-					!singleTimeSlotMode &&
-					duration &&
-					inventoryType?.endsWith(
-						INVENTORY_DURATION_TYPE.FIXED_DURATION,
-					)
-				}
-			>
-				<SlotInfo>
-					<span className='slot-info-text'>
-						{strings.formatString(strings.VPVD_FIXED, duration)}
-					</span>
-				</SlotInfo>
-			</Conditional>
-		</div>
-		<Conditional if={!singleTimeSlotMode}>
-			<PriceBlock className={isActive ? `price-block` : ``}>
-				<PriceInfo priceTag={priceTag} hasSingleTour={isSingleTour} />
-			</PriceBlock>
-		</Conditional>
-	</TimeListWrapper>
-);
+			{getBooster({ isSingleTour, inventory })}
+		</TimeListWrapper>
+	);
+};
 
 TimeListItem.propTypes = {
 	timeSlot: PropTypes.string,
