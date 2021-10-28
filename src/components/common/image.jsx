@@ -29,7 +29,17 @@ class Image extends React.PureComponent {
 	}
 
 	getRenderedImage = () => {
-		const { url, width, height, format, amp, alt, layout } = this.props;
+		const {
+			url,
+			width,
+			height,
+			format,
+			amp,
+			alt,
+			layout,
+			heightRatio,
+			widthRatio,
+		} = this.props;
 		const otherProps = this.getOtherProps();
 		let updatedUrl = url;
 		updatedUrl = updatedUrl?.replace(
@@ -43,17 +53,17 @@ class Image extends React.PureComponent {
 
 		const isImgixUrl = /imgix/.test(updatedUrl);
 		if (!isImgixUrl) {
-			if (amp)
+			if (amp) {
 				return (
 					<amp-img
 						src={updatedUrl}
-						height={height}
-						width={width}
+						height={height || heightRatio}
+						width={width || widthRatio}
 						alt={alt}
 						layout={layout}
 					/>
 				);
-			else return <img src={updatedUrl} alt={alt} {...otherProps} />;
+			} else return <img src={updatedUrl} alt={alt} {...otherProps} />;
 		}
 		const strippedUrl = updatedUrl ? updatedUrl.split('?')[0] : '';
 		const cdnUrl = strippedUrl.replace(
@@ -69,8 +79,8 @@ class Image extends React.PureComponent {
 			return (
 				<amp-img
 					src={makeUrl(1.5, format)}
-					height={height}
-					width={width}
+					height={height || heightRatio}
+					width={width || widthRatio}
 					alt={alt}
 					layout={layout}
 				/>

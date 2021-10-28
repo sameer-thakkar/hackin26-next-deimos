@@ -65,7 +65,8 @@ class DownloadSection extends React.Component {
 				<Image
 					alt='Download iPhone app'
 					url='https://cdn-imgix-open.headout.com/assets/images/badges/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917 1.svg'
-					height={64}
+					height={40}
+					width={120}
 				/>
 			</a>
 			<a
@@ -77,7 +78,8 @@ class DownloadSection extends React.Component {
 				<Image
 					alt='Download Android app'
 					url='https://cdn-imgix-open.headout.com/assets/images/badges/google-play-badge 2.svg'
-					height={64}
+					height={40}
+					width={120}
 				/>
 			</a>
 		</div>
@@ -96,15 +98,20 @@ class DownloadSection extends React.Component {
 		</div>
 	);
 
-	getIPhoneSection = () => (
-		<div className='download-section-iphone-wrapper'>
-			<Image
-				alt='iphone'
-				className='image'
-				src='https://cdn-imgix-open.headout.com/assets/images/iPhoneX_mockup.png?auto=format&h=388&w=446&crop=faces&fit=min'
-			/>
-		</div>
-	);
+	getIPhoneSection = () => {
+		return (
+			<div className='download-section-iphone-wrapper'>
+				<Image
+					alt='iphone'
+					className='image'
+					url='https://cdn-imgix-open.headout.com/assets/images/iPhoneX_mockup.png?auto=format&h=388&w=446&crop=faces&fit=min'
+					heightRatio={1}
+					widthRatio={1.3}
+					layout='responsive'
+				/>
+			</div>
+		);
+	};
 
 	render() {
 		return (
