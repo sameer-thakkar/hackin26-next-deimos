@@ -391,11 +391,7 @@ class HorizontalDateList extends React.PureComponent {
 			let priceAsString = 'NA';
 			if (priceTag) {
 				const { price, currency: priceTagCurrency } = priceTag;
-				priceAsString = formatPrice(
-					floorPrice(price),
-					priceTagCurrency,
-					true,
-				);
+				priceAsString = formatPrice(price, priceTagCurrency, true);
 			}
 			dateBlocks.push(
 				<TourDateButton
