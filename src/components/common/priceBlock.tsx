@@ -84,6 +84,7 @@ const PriceBlock = ({
 	hasDf = false,
 	saveStringOverride = '',
 	noPriceFallback = null,
+	addOfferMetaData=false
 }: {
 	showScratchPrice?: boolean;
 	listingPrice: any;
@@ -93,6 +94,7 @@ const PriceBlock = ({
 	hasDf?: boolean;
 	saveStringOverride?: string;
 	noPriceFallback?: React.Component | null;
+	addOfferMetaData?:boolean;
 }) => {
 	if (!listingPrice) return noPriceFallback ?? <UnavailableTag />;
 
@@ -106,15 +108,9 @@ const PriceBlock = ({
 		saveStringOverride,
 	);
 	const scratchPriceAvailable = originalPrice > finalPrice;
-
-	return (
-		<StyledPriceBlock
-			itemScope
-			itemProp='offers'
-			itemType='https://schema.org/Offer'
-		>
-			<meta itemProp='price' content={finalPrice} />
-			<meta itemProp='priceCurrency' content={currencyCode} />
+	const getStyledPriceBlockInternalMarkup=()=>
+			(
+				<>
 			<Conditional if={otherPricesExist || scratchPriceAvailable}>
 				<span className='tour-scratch-price'>
 					{prefix && otherPricesExist ? strings.CMN_FROM + ' ' : ''}
@@ -145,8 +141,19 @@ const PriceBlock = ({
 			>
 				<SavedTag>{savingsString}</SavedTag>
 			</Conditional>
-		</StyledPriceBlock>
-	);
+			</>
+	)
+	return addOfferMetaData?(<StyledPriceBlock
+			itemScope
+			itemProp='offers'
+			itemType='https://schema.org/Offer'
+		>
+			<meta itemProp='price' content={finalPrice} />
+			<meta itemProp='priceCurrency' content={currencyCode} />
+			{getStyledPriceBlockInternalMarkup()}
+		</StyledPriceBlock>):(<StyledPriceBlock>
+			{getStyledPriceBlockInternalMarkup()}
+		</StyledPriceBlock>);
 };
 
 export default PriceBlock;

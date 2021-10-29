@@ -15,7 +15,6 @@ import {
 import { initializeNoScriptGTM } from 'Server/initializeTrackingScripts';
 import { isWhitelabel } from 'Utils/hostUtils';
 import { getConfigs, getHost } from 'Utils/stateUtils';
-import schemaMetaData from 'Constants/schema';
 import DocumentHead, { AmpAnalytics } from 'Components/common/documentHead';
 import ampTourCss from '!raw-loader!../src/css/amp/tour.min.css';
 import ampCollectionCss from '!raw-loader!../src/css/amp/collection.min.css';
@@ -30,7 +29,7 @@ import {
 	initCriticalPath,
 	isCriticalEnabledPath,
 } from 'Utils/criticalCssUtils';
-
+import { getSchemaMetaData } from 'Utils/metaTagUtils';
 process.on('unhandledRejection', err => {
 	Sentry.captureException(err);
 });
@@ -153,6 +152,7 @@ class MyDocument extends Document {
 				isCritical: isCritical,
 				isCriticalEnabledForPath: isCriticalEnabledForPath,
 				isAmp,
+				pathname,
 			};
 		} finally {
 			sheet.seal();
@@ -168,6 +168,7 @@ class MyDocument extends Document {
 			isCritical,
 			isCriticalEnabledForPath,
 			isAmp,
+			pathname,
 		} = this.props;
 		const isWhitelabelHost = isWhitelabel({ host });
 		return (
@@ -307,7 +308,7 @@ class MyDocument extends Document {
 						id='appSchemaMetaData'
 						type='application/ld+json'
 						dangerouslySetInnerHTML={{
-							__html: JSON.stringify(schemaMetaData),
+							__html: JSON.stringify(getSchemaMetaData(pathname)),
 						}}
 					/>
 				</Head>

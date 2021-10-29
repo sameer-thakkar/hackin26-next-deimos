@@ -281,11 +281,20 @@ export const getSiteMapMetaData = ({
 		listingPrice,
 		reviewsDetails,
 		topReviews,
+		shortSummary,
 	} = product;
+	const imageUrls = [];
+	for (const imgObject of image) {
+		const imageUrl = imgObject.get('url');
+		imageUrls.push(
+			`${
+				imageUrl.indexOf('https:') < 0 ? 'https:' : ''
+			}${imageUrl}?auto=compress&w=768&h=480&fit=min`,
+		);
+	}
 	const imageUrl = image.size
 		? `https:${image.getIn(['0', 'url'])}?auto=compress&w=768&h=480&fit=min`
 		: '';
-	const descriptionString = htmlToString(description);
 	let metaData = null;
 	if (listingPrice) {
 		metaData = {
@@ -297,8 +306,8 @@ export const getSiteMapMetaData = ({
 				name: 'Headout',
 			},
 			name,
-			image: imageUrl,
-			description: descriptionString,
+			image: imageUrls,
+			description: shortSummary,
 			sku,
 			productID: sku,
 			offers: getOffersSchema({ product, lang }),
@@ -324,7 +333,7 @@ export const getSiteMapMetaData = ({
 		}
 		// Adding Reviews as a part of StructuredData
 		if (topReviews) {
-			metaData.reviews = getReviewsSchema({
+			metaData.review = getReviewsSchema({
 				topReviews,
 				name,
 			});
@@ -348,18 +357,20 @@ export const getSiteMapMetaData = ({
 			},
 		].concat(
 			collectionsFromRoot
-				.map((category, index) => ({
-					'@type': 'ListItem',
-					position: index + 2, // start from 2 here since cityName is at pos. 1
-					item: {
-						'@id': `${getBaseUrl()}${category.getIn([
-							'urlSlugs',
-							getApiString(lang),
-						])}`,
-						name: category.get('displayName'),
-						image: `https:${category.get('cardImageUrl')}`,
-					},
-				}))
+				.map((category, index) => {
+					return {
+						'@type': 'ListItem',
+						position: index + 2, // start from 2 here since cityName is at pos. 1
+						item: {
+							'@id': `${getBaseUrl()}${category.getIn([
+								'urlSlugs',
+								getApiString(lang),
+							])}`,
+							name: category.get('displayName'),
+							image: `https:${category.get('cardImageUrl')}`,
+						},
+					};
+				})
 				.toJS(),
 		),
 	};
@@ -442,7 +453,7 @@ export const getOffersSchema = ({ product, lang = 'en' }) => {
 		return null;
 	}
 	return {
-		'@type': 'Offer',
+		'@type': 'AggregateOffer',
 		price: listingPrice.get('finalPrice'),
 		priceCurrency: listingPrice.get('currencyCode'),
 		availability: 'http://schema.org/InStock',
@@ -649,8 +660,8 @@ export const getIndividualReviewSchema = (reviewDetails, name) => {
 	return {
 		'@type': 'Review',
 		author: nonCustomerName,
-		datePublished: format(reviewTime, 'mmmm, yyyy'),
-		description: content,
+		datePublished: format(reviewTime, 'dd, mmmm, yyyy'),
+		reviewBody: content,
 		name,
 		reviewRating: {
 			'@type': 'Rating',

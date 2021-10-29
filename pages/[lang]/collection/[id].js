@@ -30,6 +30,7 @@ import {
 } from 'Utils/collectionsUtils';
 import { saveEntitiesToLocalStorage } from 'Utils/cityUtils';
 import { redirectTo } from 'Utils/redirectUtils';
+import { getListPageScriptMeta } from 'Utils/metaTagUtils';
 
 /* Redux Store */
 import { changePage } from 'Actions/page';
@@ -321,6 +322,11 @@ CollectionsPage.getInitialProps = async ({
 				queryParamsString,
 			}),
 			currentUrl,
+			scripts: await getListPageScriptMeta({
+				store,
+				params: query,
+				listPageInfo: collectionInfo,
+			}),
 		},
 	};
 };

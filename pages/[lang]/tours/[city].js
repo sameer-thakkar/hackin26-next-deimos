@@ -17,7 +17,7 @@ import {
 } from 'Utils/urlUtils';
 import { isNoIndex } from 'Utils/collectionsUtils';
 import { getLocalizedMetaTags } from 'Utils/localizationUtils';
-import { getHrefLangTags } from 'Utils/metaTagUtils';
+import { getHrefLangTags, getListPageScriptMeta } from 'Utils/metaTagUtils';
 import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
 
 /* Redux Store */
@@ -130,6 +130,10 @@ CategoryPage.getInitialProps = async ({
 			metaTags: getHrefLangTags(`/tours/${getWebPathString(city)}/`),
 			isNoIndex: isNoIndex({ isCityDiscoverable }),
 			currentUrl,
+			scripts: await getListPageScriptMeta({
+				store,
+				params: query,
+			}),
 		},
 	};
 };

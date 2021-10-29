@@ -28,6 +28,7 @@ import {
 } from 'Utils/collectionsUtils';
 import { renderError } from 'Server/errors';
 import { redirectTo } from 'Utils/redirectUtils';
+import { getListPageScriptMeta } from 'Utils/metaTagUtils';
 
 /* Redux Store */
 import { fetchProductListByCategoryId } from 'Thunks/productList';
@@ -176,6 +177,11 @@ CategoryPage.getInitialProps = async ({
 				queryParamsString,
 			}),
 			currentUrl,
+			scripts: await getListPageScriptMeta({
+				store,
+				params: query,
+				listPageInfo: categoryInfo.toJS(),
+			}),
 		},
 	};
 };

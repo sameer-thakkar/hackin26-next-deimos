@@ -1,52 +1,47 @@
 import { getBaseUrl } from 'Utils/urlUtils';
 import { HEADOUT_SUPPORT_LINE } from 'Constants/constants';
 
-const schemaMetaData = [
-	{
-		'@context': 'http://www.schema.org',
-		'@type': 'Organization',
-		name: 'Headout',
-		url: getBaseUrl(),
-		logo:
-			'https://cdn-s3.headout.com/assets/images/logos/headout-zeppelin-pink-bkg-512x512.png',
-		image:
-			'https://cdn-s3.headout.com/assets/images/logos/headout-zeppelin-pink-bkg-512x512.png',
-		description:
-			'Headout Inc. is an on-demand mobile concierge service that helps travelers and natives to discover and book tours, local experiences and various other activities on the go.', // eslint-disable-line
-		address: {
-			'@type': 'PostalAddress',
-			streetAddress: '1501 Broadway',
-			addressLocality: 'New York City',
-			addressRegion: 'NY',
-			postalCode: '10036',
-			addressCountry: 'USA',
-		},
-		contactPoint: {
-			'@type': 'ContactPoint',
-			telephone: HEADOUT_SUPPORT_LINE,
-			contactType: 'customer service',
-		},
-		sameAs: [
-			'https://www.wikidata.org/wiki/Q56290808',
-			'https://twitter.com/headout',
-			'https://www.facebook.com/headoutapp',
-			'https://www.pinterest.com/headoutapp/',
-			'https://www.instagram.com/headoutApp/',
-			'https://in.linkedin.com/company/headout-com',
-			'https://www.youtube.com/channel/UCb6JNJlk_HwKF0XWsIEIkDA',
-		],
+export const ORGANIZATION = {
+	NAME: 'Headout',
+	URL: getBaseUrl(),
+	LOGO: 'https://cdn-imgix-open.headout.com/logo/headout-logo.png',
+	IMAGE: 'https://cdn-imgix-open.headout.com/logo/headout-logo.png',
+	DESCRIPTION:
+		'Headout Inc. is an on-demand mobile concierge service that helps travelers and natives to discover and book tours, local experiences and various other activities on the go.',
+	ADDRESS: {
+		STREET_ADDRESS: '82 Nassau St #60351',
+		ADDRESS_LOCALITY: 'New York City',
+		ADDRESS_REGION: 'NY',
+		POSTAL_CODE: '10038',
+		ADDRESS_COUNTRY: 'USA',
 	},
-	{
-		'@context': 'http://www.schema.org',
-		'@type': 'WebSite',
-		name: 'Headout',
-		url: getBaseUrl(),
-		potentialAction: {
-			'@type': 'SearchAction',
-			target: `${getBaseUrl()}/search?q={search_term_string}`,
-			'query-input': 'required name=search_term_string',
-		},
+	CONTACT_POINT: {
+		TELEPHONE: HEADOUT_SUPPORT_LINE,
+		CONTACT_TYPE: 'customer service',
 	},
-];
+	EMAIL: 'contact@headout.com',
+	SAME_AS: [
+		'https://www.wikidata.org/wiki/Q56290808',
+		'https://twitter.com/headout',
+		'https://www.facebook.com/headoutapp',
+		'https://www.pinterest.com/headoutapp/',
+		'https://www.instagram.com/headoutApp/',
+		'https://in.linkedin.com/company/headout-com',
+		'https://www.youtube.com/channel/UCb6JNJlk_HwKF0XWsIEIkDA',
+		'https://www.crunchbase.com/organization/tourlandish',
+	],
+};
+export const WEBSITE = {
+	NAME: 'Headout',
+	URL: getBaseUrl(),
+	POTENTIAL_ACTION: {
+		TARGET: `${getBaseUrl()}/search?q={search_term_string}`,
+		QUERY_INPUT: 'required name=search_term_string',
+	},
+};
+const SCHEMA_ORG_META_DATA = {
+	ORGANIZATION: ORGANIZATION,
+	WEBSITE: WEBSITE,
+};
 
-export default schemaMetaData;
+export default SCHEMA_ORG_META_DATA;

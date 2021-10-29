@@ -21,6 +21,7 @@ import { getCity, getProductCard } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import { formatDurationToHoursMinutes } from 'Utils/dateUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { isListPageUrl, isCityPageUrl } from 'Utils/urlUtils';
 
 /* Components/Containers */
 import LazyImage from 'Components/common/lazyImage';
@@ -315,6 +316,7 @@ class ProductCardComponentElements extends React.Component {
 			verticalGapBetweenCard,
 			showCityName,
 			isProductPage,
+			router,
 		} = this.props;
 		const cityName = city && showCityName ? city?.get('displayName') : '';
 		const {
@@ -364,15 +366,10 @@ class ProductCardComponentElements extends React.Component {
 		const cashback = getProductCashback(productCard);
 		const hasDescriptors = !!listingPrice && hasInstantConfirmation;
 		const constructStructuralData = averageRating > 0 && reviewCount > 0;
-
+		const { pathname } = router;
 		return (
 			<ProductCard
 				className={`product-card-wrap ${className}`}
-				{...(constructStructuralData && {
-					itemProp: 'product',
-					itemScope: true,
-					itemType: 'https://schema.org/Product',
-				})}
 				onClick={amp ? null : this.handleClick}
 				on={amp ? `tap:AMP.navigateTo(url="${productUrl}")` : null}
 				role={'button'}
@@ -384,10 +381,6 @@ class ProductCardComponentElements extends React.Component {
 				verticalGapBetweenCard={verticalGapBetweenCard}
 				isProductPage={isProductPage}
 			>
-				<meta itemProp='url' content={productUrl} />
-				<meta itemProp='name' content={name} />
-				<meta itemProp='image' content={`https:${imageUrl}`} />
-
 				<CardContainer
 					isAmp={amp}
 					className='product-card'
@@ -456,14 +449,7 @@ class ProductCardComponentElements extends React.Component {
 								</Conditional>
 							</Descriptors>
 						</Conditional>
-						<ProductRatingContainer
-							className='product-review-wrapper'
-							{...(constructStructuralData && {
-								itemProp: 'aggregateRating',
-								itemScope: true,
-								itemType: 'https://schema.org/AggregateRating',
-							})}
-						>
+						<ProductRatingContainer className='product-review-wrapper'>
 							<Conditional
 								if={cardType === PRODUCT_CARD_TYPES.REGULAR}
 							>
@@ -479,26 +465,6 @@ class ProductCardComponentElements extends React.Component {
 										</Conditional>
 									</div>
 									<Conditional if={constructStructuralData}>
-										<meta
-											itemProp='bestRating'
-											content={5}
-										/>
-										<meta
-											itemProp='worstRating'
-											content={1}
-										/>
-										<meta
-											itemProp='ratingValue'
-											content={averageRating}
-										/>
-										<meta
-											itemProp='ratingCount'
-											content={reviewCount}
-										/>
-										<meta
-											itemProp='reviewCount'
-											content={reviewCount}
-										/>
 										<Reviews className={'review-count'}>
 											({truncateNumber(reviewCount)})
 										</Reviews>
@@ -512,6 +478,9 @@ class ProductCardComponentElements extends React.Component {
 								showSavings={true}
 								cashback={cashback}
 								hasDf={!!discountedFuturesListingPrice}
+								addOfferMetaData={
+									!(isListPageUrl(pathname) || isCityPageUrl)
+								}
 							/>
 						</PriceContainer>
 					</ProductContent>

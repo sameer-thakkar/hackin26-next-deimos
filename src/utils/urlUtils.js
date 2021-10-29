@@ -639,3 +639,21 @@ export const addFilterAndSortingKeys = query => {
 };
 
 export const getUrlWithBase = url => `${getBaseUrl()}${url}`;
+
+export const isHomePageUrl = pathname =>
+	pathname === '/' || pathname === '/[lang]';
+
+export const isCollectionUrl = pathname =>
+	pathname === '/[lang]/collection/[id]';
+
+export const isSubCategoryUrl = pathname =>
+	pathname === '/[lang]/subcategory/[id]';
+
+export const isCategoryUrl = pathname => pathname === '/[lang]/category/[id]';
+
+export const isListPageUrl = pathname =>
+	isCategoryUrl(pathname) ||
+	isSubCategoryUrl(pathname) ||
+	isCollectionUrl(pathname);
+
+export const isCityPageUrl = pathname => pathname === '/[lang]/cities/[city]';
