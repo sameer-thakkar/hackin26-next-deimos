@@ -126,7 +126,9 @@ export const getListPageScriptMeta = async ({
 					image: currentCity.imageUrl,
 				},
 			},
-			{
+		];
+		if (listPageInfo)
+			breadcrumbData.itemListElement.push({
 				'@type': 'ListItem',
 				position: 2,
 				item: {
@@ -136,8 +138,7 @@ export const getListPageScriptMeta = async ({
 					name: listPageInfo.displayName,
 					image: listPageInfo.heroImageUrl,
 				},
-			},
-		];
+			});
 	}
 	const jsonLDData = [itemList];
 	if (currentCityCode) jsonLDData.push(breadcrumbData);
