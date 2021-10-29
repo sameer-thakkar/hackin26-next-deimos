@@ -302,7 +302,7 @@ export const getSiteMapMetaData = ({
 			'@type': 'Product',
 			url: getURLSlugForEntity({ product, paramLang: lang }),
 			brand: {
-				'@type': 'Thing',
+				'@type': 'Organization',
 				name: 'Headout',
 			},
 			name,
@@ -452,8 +452,9 @@ export const getOffersSchema = ({ product, lang = 'en' }) => {
 	if (!listingPrice) {
 		return null;
 	}
+
 	return {
-		'@type': 'AggregateOffer',
+		'@type': 'Offer',
 		price: listingPrice.get('finalPrice'),
 		priceCurrency: listingPrice.get('currencyCode'),
 		availability: 'http://schema.org/InStock',
@@ -659,7 +660,10 @@ export const getIndividualReviewSchema = (reviewDetails, name) => {
 	const { nonCustomerName, rating, reviewTime, content } = reviewDetails;
 	return {
 		'@type': 'Review',
-		author: nonCustomerName,
+		author: {
+			'@type': 'Person',
+			name: nonCustomerName,
+		},
 		datePublished: format(reviewTime, 'dd, mmmm, yyyy'),
 		reviewBody: content,
 		name,
