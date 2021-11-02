@@ -45,7 +45,6 @@ const DownloadSectionContainer = styled.div`
 	}
 
 	.download-section-iphone-wrapper {
-		height: 22rem;
 		margin-top: 2rem;
 	}
 
@@ -79,7 +78,7 @@ class DownloadSection extends React.Component {
 					alt='Download Android app'
 					url='https://cdn-imgix-open.headout.com/assets/images/badges/google-play-badge 2.svg'
 					height={40}
-					width={120}
+					width={136}
 				/>
 			</a>
 		</div>
@@ -105,8 +104,8 @@ class DownloadSection extends React.Component {
 					alt='iphone'
 					className='image'
 					url='https://cdn-imgix-open.headout.com/assets/images/iPhoneX_mockup.png?auto=format&h=388&w=446&crop=faces&fit=min'
-					heightRatio={1}
-					widthRatio={1.3}
+					height={244}
+					width={286}
 					layout='responsive'
 				/>
 			</div>

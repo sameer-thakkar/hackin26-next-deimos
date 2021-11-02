@@ -47,7 +47,6 @@ import { updateUserAttributes } from 'Actions/user';
 import Alert from 'Components/common/productPageRevamped/alert';
 import Conditional from 'Components/common/conditional';
 import FreeCancellationRibbon from 'Components/common/freeCancellationRibbon';
-import FloatingRibbon from 'Components/common/productCardRibbon';
 
 import {
 	getAnalyticsFlowType,
@@ -55,7 +54,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import withAmp from 'HOC/withAmp';
 import SafeBanner from 'Components/common/productPageRevamped/safetyBanner';
-import SafeFlag from 'Components/common/safeFlag';
+// import SafeFlag from 'Components/common/safeFlag';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { getGCloudApiKey } from 'Utils/keyUtils';
 
@@ -662,8 +661,7 @@ class ProductPageElements extends ProductPageBase {
 								isDigitalExperienceProduct,
 							]}
 						>
-							<SafeFlag shadow isProductPage isMobile />
-							<FloatingRibbon string={strings.ONLINE} />
+							{/* <SafeFlag shadow isProductPage isMobile /> */}
 							<FreeCancellationRibbon
 								hasFreeCancellation={hasFreeCancellation}
 							/>
