@@ -91,6 +91,21 @@ app.prepare().then(() => {
 		return res.send(await registry.metrics());
 	});
 
+	server.get('/:lang/*', (req, res, next) => {
+		const lang = req?.params?.lang;
+		const SEO_NON_INDEXABLE_LANGUAGE_CODES = [
+			'ja',
+			'ko',
+			'zh-hans',
+			'zh-hant',
+		];
+		if (SEO_NON_INDEXABLE_LANGUAGE_CODES.includes(lang)) {
+			return res.sendStatus(404);
+		} else {
+			next();
+		}
+	});
+
 	server.all('*', (req, res) => {
 		return handle(req, res);
 	});
