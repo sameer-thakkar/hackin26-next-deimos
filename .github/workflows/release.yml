@@ -15,11 +15,10 @@ jobs:
       - name: Install dependencies
         run: |
           git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf ssh://git@github.com/
-          yarn add -D semantic-release @regalstreak/conventional-release-notes semantic-release-slack-bot --frozen-lockfile
+          yarn add -D semantic-release @regalstreak/conventional-release-notes --frozen-lockfile
       - name: Release
         env:
           # I'm using PAT instead of GHA token so that the CI/CD workflow can be triggered for the new release tag
           # https://github.community/t/github-actions-workflow-not-triggering-with-tag-push/17053
           GITHUB_TOKEN: ${{ secrets.GHA_PAT }}
-          SLACK_RELEASE_NOTIF_PT_WEB: ${{ secrets.SLACK_RELEASE_NOTIF_PT_WEB }}
         run: yarn semantic-release
