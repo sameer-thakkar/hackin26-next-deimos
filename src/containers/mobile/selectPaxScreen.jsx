@@ -1,9 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { connect } from 'react-redux';
 import styled from 'styled-components';
+import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
-import { getFontDetailsByLabel } from '@headout/aer';
 import { Map } from 'immutable';
 import {
 	setBookingTime,
@@ -32,11 +31,7 @@ import {
 	isDiscountedFutureProductType,
 	isSingleTourDiscountedFuture as isSingleTourDiscountedFuturefromStateUtils,
 } from 'Utils/stateUtils';
-import { isServer } from 'Utils/envUtils';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
-import GroupSelection from './groupSelection';
-import PersonSelection from './personSelection';
-import BottomBar from './bottomBar';
 import { strings } from 'Constants/strings';
 import { trackEvent } from 'Utils/analytics';
 import {
@@ -53,50 +48,40 @@ import {
 	getLocationObjectFromRouter,
 	getSanitizedPaxQuery,
 } from 'Utils/urlUtils';
-import { getCustomerCount } from 'Utils/validationUtils';
 import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
+import PersonSelection, {
+	CorePersonSelection,
+} from 'Containers/mobile/personSelection';
+import GroupSelection from 'Containers/mobile/groupSelection';
+import BottomBar from 'Containers/mobile/bottomBar';
+import { getCustomerCount } from 'Utils/validationUtils';
 
-const SelectPaxScreenContainer = styled.div`
-	.slideup-popup-content-wrapper {
-		border-radius: 2rem 2rem 0 0;
-	}
-
-	.select-screen-popup-header {
-		padding: 2.4rem 2.4rem 2.2rem;
-		flex-direction: row-reverse;
-		justify-content: space-between;
-
-		.popup-header-text {
-			flex-grow: unset;
-			color: ${colors.GREY_DS.G2};
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-		}
-
-		svg {
-			width: 1.6rem;
-			height: 1.6rem;
-		}
-	}
-
-	.mobile-person-selection {
+const PaxSelectionWrapper = styled.div`
+	${CorePersonSelection} {
+		grid-row-gap: 1.6rem;
 		.person-profile {
-			margin: 1rem 2.4rem 0.6rem;
+			margin: 0;
+			width: 100%;
+			padding-bottom: 2rem;
+			border-bottom: 1px dashed ${colors.GREY_DS.G6};
 		}
-
-		.total-price-wrapper {
-			margin-top: 0;
-			border-top: none;
-			padding: 1rem 2.4rem 1.6rem;
-			display: flex;
-			align-items: center;
-
-			.price-label span,
-			.price-value span {
-				font-size: 1.8rem;
-				line-height: 2.4rem;
+		.person-profile:last-child {
+			border-bottom: none;
+			padding-bottom: 0;
+		}
+		.action-handle {
+			svg:not(.disabled-icon) {
+				circle {
+					fill: ${colors.PURPS_LEVEL_10};
+				}
+				line {
+					stroke: ${colors.PURPS};
+				}
 			}
 		}
+	}
+	.total-price-wrapper {
+		padding: 1.6rem 0;
 	}
 `;
 
@@ -127,9 +112,6 @@ class selectPaxScreen extends React.PureComponent {
 	};
 
 	componentDidMount() {
-		if (isServer()) {
-			return;
-		}
 		const {
 			id,
 			booking,
@@ -231,7 +213,6 @@ class selectPaxScreen extends React.PureComponent {
 			pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 			isDiscountedFutures: isDiscountedFutureProduct,
 		});
-
 		if (!selectedDate || !selectedTime) {
 			return null;
 		}
@@ -242,12 +223,11 @@ class selectPaxScreen extends React.PureComponent {
 		}
 
 		return (
-			<SelectPaxScreenContainer className='p-lr-20 p-b-20'>
+			<PaxSelectionWrapper>
 				<SlideUpPopup
 					visible={true}
 					heading={strings.CP_SELECT_NUMBER_OF_TIX}
 					onClose={this.onPaxSelectionClose}
-					isFullWidthSlider={instantCheckout}
 				>
 					<Conditional if={instantCheckout}>
 						<>
@@ -284,7 +264,7 @@ class selectPaxScreen extends React.PureComponent {
 					instantCheckout={instantCheckout}
 					error={paxError}
 				/>
-			</SelectPaxScreenContainer>
+			</PaxSelectionWrapper>
 		);
 	}
 }

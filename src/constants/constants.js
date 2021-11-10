@@ -276,7 +276,6 @@ export const BANNER_IMAGE_URLS_MOBILE = [
 ];
 
 export const COOKIE = {
-	SELECT_SCREEN_VARIANT: 'select-screen-variant',
 	GOOGLE_TRANSLATE: 'googtrans',
 	CURRENT_CITY_CODE: 'currentCityCode',
 	CURRENT_CURRENCY: 'currentCurrency',
@@ -857,7 +856,6 @@ export const CUSTOM_DIMENSIONS_KEYS = {
 	FB_PIXEL_CURRENCY: 'FB Pixel Currency',
 	HAS_COMBO_VARIANTS: 'Has Combo Variants',
 	NO_OF_TOUS: 'No of Tours',
-	SELECT_SCREEN_VARIANT: 'Select Screen Variant',
 };
 
 export const PERSONA = {

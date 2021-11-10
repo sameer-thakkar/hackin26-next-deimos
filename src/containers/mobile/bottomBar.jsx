@@ -1,51 +1,47 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import Router from 'next/router';
-import { connect } from 'react-redux';
-import moment from 'moment';
-import styled from 'styled-components';
 import { getFontDetailsByLabel } from '@headout/aer';
-
+import Conditional from 'Components/common/conditional';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { BOOKING_FLOW_STAGE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+import moment from 'moment';
+import Router from 'next/router';
+import PropTypes from 'prop-types';
+import React from 'react';
+import { connect } from 'react-redux';
+import colors from 'Static/typography/colors';
+import styled from 'styled-components';
+import { isFlexiStart, isSingleTourProduct } from 'Utils/bookingFlowUtils';
+import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
 import {
 	getBooking,
-	getCurrentLanguageCode,
 	getPricing,
 	isDigitalExperienceCity,
 } from 'Utils/stateUtils';
-import { isFlexiStart, isSingleTourProduct } from 'Utils/bookingFlowUtils';
-import Button from 'Components/common/button';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { strings } from 'Constants/strings';
-import { BOOKING_FLOW_STAGE, DAY_DATE_MONTH_FORMAT } from 'Constants/constants';
-import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
-import Conditional from 'Components/common/conditional';
-import { notify } from 'Components/common/notify';
-import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import { notify } from 'Components/common/notify';
 
-const BottomBarWrapper = styled.div`
+const StyledBottomBar = styled.div`
 	width: 100%;
-	height: 7.2rem;
+	border-radius: 1px;
 	background-color: ${colors.WHITE};
-	box-shadow: 0 -0.2em 0.4em 0 rgba(0, 0, 0, 0.1);
+	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
 	z-index: 1000;
 	position: fixed;
 	flex-direction: row;
-	justify-content: space-between;
 	bottom: 0;
 	left: 0;
-	padding: 1.2rem 2.4rem;
-	display: none;
-
-	&.bottom-bar-show {
-		display: flex;
-	}
-
+	padding: 1.4rem 2.4rem;
+	align-items: center;
+	display: grid;
+	grid-column-gap: 1.6rem;
+	grid-template-columns: 1fr 1fr;
+	justify-content: space-between;
 	.info {
 		display: flex;
 		flex-direction: column;
+		row-gap: 0.4rem;
+		flex: 1;
 	}
-
 	.tour {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 		text-align: left;
@@ -59,37 +55,39 @@ const BottomBarWrapper = styled.div`
 	}
 
 	.date-time {
-		margin-top: 0.4rem;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		color: ${colors.GREY_DS.G3};
 	}
+`;
 
-	.call-to-action {
-		&.call-to-action-button {
-			margin-left: 1.6rem;
-			border-radius: 0.8rem;
-			text-transform: capitalize;
-			padding: 1.1rem 6.1rem 1.3rem;
-			height: 4.4rem;
-			margin-top: 0.2rem;
-			box-shadow: 0px 8px 15px rgba(128, 0, 255, 0.3);
+const Button = styled.div`
+	background-color: ${colors.PURPS};
+	display: flex;
+	padding: 1.2rem 5rem;
+	height: fit-content;
+	align-self: center;
+	text-align: center;
+	border-radius: 0.8rem;
+	cursor: pointer;
+	box-shadow: 0px 8px 15px rgba(128, 0, 255, 0.3);
+	justify-content: center;
 
-			span {
-				${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
-			}
-		}
+	.button-text {
+		color: ${colors.WHITE};
+		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
 	}
 `;
 
 const BottomBarElements = ({
-	id,
 	booking,
-	pricing,
-	nextUrl,
-	nextRoute,
 	error,
 	show,
+	id,
+	nextUrl,
+	nextRoute,
+	pricing,
 	isDigitalExperienceCity,
+	isDiscountedFutureProduct,
 	instantCheckout,
 }) => {
 	const onClick = () => {
@@ -135,16 +133,17 @@ const BottomBarElements = ({
 	 * 1. Tour name in Mt case
 	 * 2. Date in St case
 	 */
-
 	const getTitleText = () => {
 		const { selectedDate, selectedTourId } = booking;
-
 		if (!selectedTourId) {
 			return null;
 		}
-		if (isSingleTourProduct(pricing.get('inventoryStructure'))) {
+		if (
+			isSingleTourProduct(pricing.get('inventoryStructure')) &&
+			!isDiscountedFutureProduct
+		) {
 			return selectedDate && !instantCheckout
-				? moment(selectedDate).format(`${DAY_DATE_MONTH_FORMAT}, YYYY`)
+				? moment(selectedDate).format('ddd, MMM D, YYYY')
 				: null;
 		}
 		return getTourFromTourId(selectedTourId)?.get('variantName');
@@ -152,24 +151,25 @@ const BottomBarElements = ({
 
 	return (
 		/* Note: Fix: Always append wrapper in class-name for top level div class */
-		<BottomBarWrapper className={show ? 'bottom-bar-show' : ''}>
+		<StyledBottomBar className={show ? 'bottom-bar-show' : ''}>
 			<div className='info'>
 				<LSpan className='tour'>{getTitleText()}</LSpan>
-				<Conditional if={!instantCheckout}>
-					<LSpan className='date-time'>{getSubtitleText()}</LSpan>
+				<Conditional
+					if={!(isDiscountedFutureProduct || instantCheckout)}
+				>
+					<LSpan className='date-time block'>
+						{getSubtitleText()}
+					</LSpan>
 				</Conditional>
 			</div>
-			<Button
-				styleClassName='call-to-action call-to-action-button'
-				onClick={onClick}
-			>
-				<LSpan>{strings.CMN_NEXT.toLowerCase()}</LSpan>
+			<Button onClick={onClick}>
+				<LSpan className='block button-text'>{strings.NEXT}</LSpan>
 			</Button>
-		</BottomBarWrapper>
+		</StyledBottomBar>
 	);
 };
 
-BottomBarElements.propTypes = {
+BottomBarElements.PropTypes = {
 	id: PropTypes.string,
 	booking: PropTypes.object,
 	pricing: PropTypes.object,
@@ -177,8 +177,9 @@ BottomBarElements.propTypes = {
 	nextRoute: PropTypes.string,
 	replaceUrl: PropTypes.bool,
 	show: PropTypes.bool,
+	onClick: PropTypes.func,
 	isDigitalExperienceCity: PropTypes.bool,
-	instantCheckout: PropTypes.bool,
+	isDiscountedFutureProduct: PropTypes.bool,
 };
 
 BottomBarElements.defaultProps = {
@@ -187,11 +188,6 @@ BottomBarElements.defaultProps = {
 
 const mapStateToProps = (state, ownProps) => ({
 	id: ownProps.id,
-	nextUrl: ownProps.nextUrl,
-	nextRoute: ownProps.nextRoute,
-	replaceUrl: ownProps.replaceUrl,
-	show: ownProps.show,
-	instantCheckout: ownProps.instantCheckout,
 	booking: getBooking(state, ownProps.id),
 	pricing: getPricing(state, ownProps.id),
 	isDigitalExperienceCity: isDigitalExperienceCity(state),

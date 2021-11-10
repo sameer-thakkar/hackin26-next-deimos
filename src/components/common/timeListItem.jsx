@@ -15,7 +15,7 @@ import {
 	INVENTORY_DURATION_TYPE,
 } from 'Constants/constants';
 import TYPE_LABELS from 'Static/typography/labels';
-import TourSchedule from 'Components/desktop/tourScheduleRevamped';
+import TourSchedule from 'Components/desktop/tourSchedule';
 
 const TimeListWrapper = styled.div`
 	display: grid;

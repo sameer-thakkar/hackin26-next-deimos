@@ -10,6 +10,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import { formatUsingMoment } from 'Utils/dateUtils';
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
+import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 
 import { CalendarIcon, DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
 
@@ -46,7 +47,9 @@ class DateSelectorElement extends React.PureComponent {
 	getBookingCalendarHTML = () => (
 		<DualMonthCalendar
 			shouldScrollIntoView
+			isSvgCalendar
 			id={this.props.id}
+			trackDateSelected={this.trackDateSelected}
 			onClose={() => this.setState({ isCalendarOpen: false })}
 			excludedClassesForClosingCalendar={[
 				'date-selection-wrapper',
@@ -56,6 +59,19 @@ class DateSelectorElement extends React.PureComponent {
 			]}
 		/>
 	);
+
+	trackDateSelected = ({ date, tourIds, tourId, id }) => {
+		const { pricing } = this.props;
+		trackEvent({
+			eventName: 'Experience Date Selected',
+			'Experience Date': date,
+			Ranking: tourIds.indexOf(Number(tourId)) + 1,
+			'No of Tours': tourIds?.size,
+			'Tour Group Id': id,
+			'Tour Id': tourId,
+			'Flow Type': getAnalyticsFlowType(pricing),
+		});
+	};
 
 	getDateSelector = () => {
 		const { isCalendarOpen } = this.state;

@@ -92,53 +92,29 @@ const CheckoutScreenMobile = dynamic(
 		loading: PageLoader,
 	},
 );
-const SelectScreenDesktopLegacy = dynamic(
+const SelectScreenDesktop = dynamic(
 	() => import('Containers/desktop/selectScreen'),
 	{
 		loading: PageLoader,
 	},
 );
-const SelectScreenDesktopRevamped = dynamic(
-	() => import('Containers/desktop/selectScreenRevamped'),
-	{
-		loading: PageLoader,
-	},
-);
 
-const SelectScreenMobileLegacy = dynamic(
+const SelectScreenMobile = dynamic(
 	() => import('Containers/mobile/selectScreen'),
 	{
 		loading: PageLoader,
 	},
 );
-const SelectScreenMobileRevamped = dynamic(
-	() => import('Containers/mobile/selectScreenRevamped'),
-	{
-		loading: PageLoader,
-	},
-);
 
-const SelectTimeScreenMobileLegacy = dynamic(
+const SelectTimeScreenMobile = dynamic(
 	() => import('Containers/mobile/selectTimeScreen'),
 	{
 		loading: PageLoader,
 	},
 );
-const SelectTimeScreenMobileRevamped = dynamic(
-	() => import('Containers/mobile/selectTimeScreenRevamped'),
-	{
-		loading: PageLoader,
-	},
-);
 
-const SelectPaxScreenMobileLegacy = dynamic(
+const SelectPaxScreenMobile = dynamic(
 	() => import('Containers/mobile/selectPaxScreen'),
-	{
-		loading: PageLoader,
-	},
-);
-const SelectPaxScreenMobileRevamped = dynamic(
-	() => import('Containers/mobile/selectPaxScreenRevamped'),
 	{
 		loading: PageLoader,
 	},
@@ -149,14 +125,8 @@ import PlatformUtils from 'Utils/platformUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 /* Constants */
-import {
-	BOOKING_FLOW_STAGE,
-	BOOKING_FLOW_SUBSTAGE,
-	COOKIE,
-} from 'Constants/constants';
+import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
 import { getSandboxID } from 'Utils/stateUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import withCookies from 'HOC/withCookies';
 
 const BookingFlowRouteScreen = props => {
@@ -167,8 +137,6 @@ const BookingFlowRouteScreen = props => {
 		isCombo,
 		comboStep,
 		comboSubstep,
-		sandboxId,
-		cookies,
 	} = props;
 	if (errorMessageToShow) {
 		notify.show(errorMessageToShow, 'error', 8000);
@@ -179,21 +147,6 @@ const BookingFlowRouteScreen = props => {
 	let finalStage = `${stageAsPerUrl}${
 		subStageAsPerUrl ? subStageAsPerUrl : ''
 	}`;
-	const selectScreenVariantFromQuery =
-		query[COOKIE.SELECT_SCREEN_VARIANT] ||
-		cookies.get(COOKIE.SELECT_SCREEN_VARIANT);
-	const showRevampedFlow = React.useMemo(() => {
-		if (!sandboxId) return;
-		return (
-			(selectScreenVariantFromQuery ||
-				getABTestingVariantBySandboxId(
-					EXPERIMENT_NAMES.SELECT_SCREEN_REVAMP,
-					sandboxId,
-				)) === VARIANTS.REVAMPED_SELECT_SCREEN
-		);
-	}, [sandboxId, selectScreenVariantFromQuery]);
-
-	if (sandboxId === '') return <PageLoader />;
 
 	if (calculatedLocationFromQuery) {
 		const {
@@ -218,20 +171,16 @@ const BookingFlowRouteScreen = props => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const desktopSelectStage = isCombo ? (
 		<ComboSelectScreenDesktop startingStep={comboStep} />
-	) : showRevampedFlow ? (
-		<SelectScreenDesktopRevamped />
 	) : (
-		<SelectScreenDesktopLegacy />
+		<SelectScreenDesktop />
 	);
 	const mobileSelectStage = isCombo ? (
 		<ComboSelectScreenMobile
 			startingStep={comboStep}
 			startingSubstep={comboSubstep}
 		/>
-	) : showRevampedFlow ? (
-		<SelectScreenMobileRevamped />
 	) : (
-		<SelectScreenMobileLegacy />
+		<SelectScreenMobile />
 	);
 
 	switch (finalStage) {
@@ -239,25 +188,17 @@ const BookingFlowRouteScreen = props => {
 			return isDesktop ? desktopSelectStage : mobileSelectStage;
 
 		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.TIME}`:
-			return isDesktop ? null : showRevampedFlow ? (
-				<SelectScreenMobileRevamped>
-					<SelectTimeScreenMobileRevamped />
-				</SelectScreenMobileRevamped>
-			) : (
-				<SelectScreenMobileLegacy>
-					<SelectTimeScreenMobileLegacy />
-				</SelectScreenMobileLegacy>
+			return isDesktop ? null : (
+				<SelectScreenMobile>
+					<SelectTimeScreenMobile />
+				</SelectScreenMobile>
 			);
 
 		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.PAX}`:
-			return isDesktop ? null : showRevampedFlow ? (
-				<SelectScreenMobileRevamped>
-					<SelectPaxScreenMobileRevamped />
-				</SelectScreenMobileRevamped>
-			) : (
-				<SelectScreenMobileLegacy>
-					<SelectPaxScreenMobileLegacy />
-				</SelectScreenMobileLegacy>
+			return isDesktop ? null : (
+				<SelectScreenMobile>
+					<SelectPaxScreenMobile />
+				</SelectScreenMobile>
 			);
 
 		case BOOKING_FLOW_STAGE.CHECKOUT:

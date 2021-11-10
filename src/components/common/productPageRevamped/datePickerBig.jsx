@@ -21,7 +21,7 @@ import {
 	getProduct,
 } from 'Utils/stateUtils';
 import { getProductListingPriceValue } from 'Utils/productUtils';
-import { floorPrice, formatPrice, takeOutKeys } from 'Utils/gen';
+import { floorPrice, takeOutKeys } from 'Utils/gen';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import { PRODUCT_TAG_TYPE } from 'Constants/constants';
 

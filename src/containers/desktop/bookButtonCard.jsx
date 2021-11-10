@@ -8,7 +8,7 @@ import { setBookingDate } from 'Actions/booking';
 import ContentBookButton from 'Components/desktop/contentBookButton';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import BestPriceGuaranteed from 'Components/desktop/bestPriceGuaranteed';
-import DualMonthCalendar from './dualMonthBookingCalendar';
+import DualMonthCalendar from 'Containers/desktop/dualMonthBookingCalendar';
 import {
 	getBooking,
 	getCitiesMap,
@@ -47,28 +47,21 @@ class BookButtonCardElements extends React.Component {
 		isTooltipOpen: false,
 	};
 
-	componentDidUpdate(prevProps) {
-		const { product, pricing, booking, citiesMap } = this.props;
-		const { booking: prevBooking } = prevProps;
-		if (booking && prevBooking) {
-			const { id, selectedDate: date } = booking;
-			const { selectedDate: prevDate } = prevBooking;
-			if (pricing && date && date !== prevDate) {
-				const flowType = getAnalyticsFlowType(pricing);
-				const timeZone = citiesMap.getIn([
-					getTourCityCode(product),
-					'timeZone',
-				]);
-				trackEvent({
-					eventName: 'Experience Date Selected',
-					'Tour Group ID': Number(id),
-					'Flow Type': flowType,
-					'Experience Date': date,
-					'Lead Time Days': computeDaysTillExperience(date, timeZone),
-				});
-			}
-		}
-	}
+	trackDateSelected = ({ id, date }) => {
+		const { pricing, citiesMap, product } = this.props;
+		const flowType = getAnalyticsFlowType(pricing);
+		const timeZone = citiesMap.getIn([
+			getTourCityCode(product),
+			'timeZone',
+		]);
+		trackEvent({
+			eventName: 'Experience Date Selected',
+			'Tour Group ID': Number(id),
+			'Flow Type': flowType,
+			'Experience Date': date,
+			'Lead Time Days': computeDaysTillExperience(date, timeZone),
+		});
+	};
 
 	onClickDateSelector = () => {
 		this.setState({ isGetTicketsClicked: false });
@@ -104,6 +97,7 @@ class BookButtonCardElements extends React.Component {
 	getBookingCalendarHTML = () => (
 		<DualMonthCalendar
 			shouldScrollIntoView
+			trackDateSelected={this.trackDateSelected}
 			id={String(this.props.product.get('id'))}
 			onClose={() => this.setState({ isCalendarOpen: false })}
 			isGetTicketsClicked={this.state.isGetTicketsClicked}

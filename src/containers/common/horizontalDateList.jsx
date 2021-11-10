@@ -11,8 +11,8 @@ import { getFontDetailsByLabel } from '@headout/aer';
 
 /* Components/Containers */
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import DualMonthCalendar from 'Containers/desktop/dualMonthCalendarRevamped';
-import TourDateButton from 'Components/common/tourDateButtonRevamped';
+import DualMonthCalendar from 'Containers/desktop/dualMonthBookingCalendar';
+import TourDateButton from 'Components/common/tourDateButton';
 import Conditional from 'Components/common/conditional';
 
 /* Utilities */
@@ -315,7 +315,6 @@ class HorizontalDateList extends React.PureComponent {
 			'Tour Group Id': id,
 			'Tour Id': tourId,
 			'Flow Type': getAnalyticsFlowType(pricing),
-			'Select Screen Variant': VARIANTS.REVAMPED_SELECT_SCREEN,
 		});
 	};
 

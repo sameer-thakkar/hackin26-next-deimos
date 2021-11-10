@@ -26,7 +26,6 @@ import {
 	getPaymentGatewayType,
 	getPricing,
 	getProduct,
-	getSandboxID,
 	getUserGeoLocation,
 } from 'Utils/stateUtils';
 import { loadPaymentGateway } from 'Utils/paymentUtils';
@@ -50,7 +49,6 @@ import 'Utils/gen';
 import { trackEvent } from 'Utils/analytics';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
 import {
-	COOKIE,
 	FLEXIBLE_START_TIME,
 	PAYMENT_GATEWAY_TYPE,
 	PLATFORM,
@@ -58,8 +56,6 @@ import {
 } from 'Constants/constants';
 import CustomHeader from 'Components/mobile/customHeader';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import withCookies from 'HOC/withCookies';
 
 class BookingFlowData extends React.Component {
@@ -304,7 +300,6 @@ BookingFlowData.propTypes = {
 const mapStateToProps = (state, ownProps) => {
 	const { query: params, pathname, asPath } = ownProps.router;
 	const { id, lang } = params;
-	const { cookies } = ownProps;
 	const location = getLocationObjectFromRouter(params, pathname, asPath);
 	const pricing = getPricing(state, id);
 	const product = getProduct(state, id);
@@ -324,15 +319,7 @@ const mapStateToProps = (state, ownProps) => {
 			'currency',
 			'code',
 		]);
-	const sandboxId = getSandboxID(state);
-	const evaluatedSelectScreenVariant = getABTestingVariantBySandboxId(
-		EXPERIMENT_NAMES.SELECT_SCREEN_REVAMP,
-		sandboxId,
-		true,
-	);
-	const selectScreenVariantFromCookie = cookies?.get(
-		COOKIE.SELECT_SCREEN_VARIANT,
-	);
+
 	return {
 		id,
 		lang,
@@ -347,8 +334,6 @@ const mapStateToProps = (state, ownProps) => {
 		citiesMap,
 		currentCityCode,
 		userGeoLocation,
-		selectScreenVariant:
-			selectScreenVariantFromCookie || evaluatedSelectScreenVariant,
 	};
 };
 

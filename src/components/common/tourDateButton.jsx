@@ -1,41 +1,27 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import styled from 'styled-components';
-import { notify } from './notify';
 import { DateListItem, getFontDetailsByLabel } from '@headout/aer';
-import { formatToDay } from 'Utils/dateUtils';
-import LSpan from './localizedTags/localizedSpan';
-import Conditional from './conditional';
+import { strings } from 'Constants/strings';
+import PropTypes from 'prop-types';
+import React from 'react';
 import TYPE_LABELS from 'Static/typography/labels';
-import colors from 'Static/typography/colors';
+import styled from 'styled-components';
+import { formatToDay } from 'Utils/dateUtils';
+
+import Conditional from './conditional';
+import LSpan from './localizedTags/localizedSpan';
 
 const TourDateButtonContainer = styled.div`
 	background: none;
-
-	> div {
-		&.selected {
-			background-color: ${colors.PURPS_LEVEL_10};
-
-			&:hover {
-				border-color: ${colors.PURPS};
-			}
-		}
+	& > div {
+		margin-top: 0;
 	}
-
 	.month-text {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 	}
 
 	.price {
 		&.unavailable {
-			color: white !important;
+			text-transform: capitalize;
 		}
-	}
-
-	.day-name.selected,
-	.date-number.selected,
-	.price.selected {
-		color: ${colors.PURPS} !important;
 	}
 `;
 
@@ -47,11 +33,10 @@ const TourDateButton = ({
 	date,
 	onClick,
 	price,
+	isSoldOut,
 }) => {
 	const handleClick = () => {
-		if (isAvailable) {
-			if (onClick) onClick(id);
-		}
+		if (isAvailable && onClick) onClick(id);
 	};
 
 	return (
@@ -66,6 +51,13 @@ const TourDateButton = ({
 				isAvailable={isAvailable}
 				formattedDate={date.format('MMM D')}
 				price={price}
+				priceFallbackString={
+					isSoldOut
+						? strings.CMN_SOLD_OUT?.toLocaleLowerCase()
+						: !isAvailable
+						? '-'
+						: null
+				}
 			/>
 		</TourDateButtonContainer>
 	);

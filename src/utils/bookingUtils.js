@@ -1369,7 +1369,6 @@ export const selectPageEvents = (
 	currencyCode,
 	hasCurrencyParam,
 	toursCount,
-	selectScreenVariant,
 ) => {
 	if (!hasCurrencyParam) {
 		sendVariableToDataLayer({
@@ -1384,7 +1383,6 @@ export const selectPageEvents = (
 		[CUSTOM_DIMENSIONS_KEYS.FB_PIXEL_VALUE]: price,
 		[CUSTOM_DIMENSIONS_KEYS.FB_PIXEL_CURRENCY]: currencyCode,
 		[CUSTOM_DIMENSIONS_KEYS.NO_OF_TOUS]: toursCount,
-		[CUSTOM_DIMENSIONS_KEYS.SELECT_SCREEN_VARIANT]: selectScreenVariant,
 	});
 };
 

@@ -1,12 +1,9 @@
 import React from 'react';
+import styled from 'styled-components';
 import { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 import { connect } from 'react-redux';
-import PropTypes from 'prop-types';
 import { List } from 'immutable';
-import styled from 'styled-components';
-import { getFontDetailsByLabel } from '@headout/aer';
-
 import {
 	setBookingDate,
 	setBookingSlot,
@@ -15,15 +12,12 @@ import {
 	setBookingVariantId,
 	setTourOrdering,
 } from 'Actions/booking';
-import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
-import TYPE_LABELS from 'Static/typography/labels';
 import { strings } from 'Constants/strings';
 import TourItem from 'Components/desktop/tourItem';
 import Button from 'Components/common/button';
 import {
 	BOOKING_FLOW_STAGE,
-	DAY_DATE_MONTH_FORMAT,
+	BOOKING_FLOW_SUBSTAGE,
 	FLEXIBLE_START_TIME,
 } from 'Constants/constants';
 import {
@@ -32,7 +26,6 @@ import {
 	getProduct,
 	getSandboxID,
 	getSelectedDate,
-	getSelectedTime,
 	getSelectedVariantId,
 	getTourOrdering,
 } from 'Utils/stateUtils';
@@ -41,259 +34,52 @@ import {
 	getHumanReadableTime,
 	localDateToJsDate,
 } from 'Utils/dateUtils';
-import { log } from 'Utils/logUtils';
-import { getPriceTag } from 'Utils/pricingUtils';
 import {
-	bookingFlowPush,
-	getFirstAvailableTimeAcrossTours,
-	getFlexiTours,
-} from 'Utils/bookingFlowUtils';
+	getListingPriceFromPriceProfile,
+	getPriceTag,
+} from 'Utils/pricingUtils';
 import { takeOutKeys } from 'Utils/gen';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import moment from 'moment';
+import ScrollableCardList, {
+	CardSlider,
+} from 'Components/common/scrollableCardList';
+import { ChevronBordered } from 'Assets/commonSvgs';
+import Conditional from 'Components/common/conditional';
+import {
+	bookingFlowPush,
+	getFirstAvailableTimeAcrossTours,
+	isSingleDateProduct,
+	isSingleTimeProduct,
+	isSingleTourProduct,
+} from 'Utils/bookingFlowUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import { trackEvent } from 'Utils/analytics';
 
-const TourSelectionPageWrapper = styled.div`
-	width: 100%;
-	position: relative;
-	display: flex;
-	flex-wrap: wrap;
-
-	.tour-item-wrapper {
-		margin: 2em 3.5em 0 0;
-		width: 26em;
-		position: relative;
-		transition: all 0.2s ease-in-out 0s;
-		border: solid 1px #eee;
-		background: ${colors.GREY.FA};
-		cursor: pointer;
-
-		.tour-item-content {
-			height: 100%;
-
-			.content {
-				height: 100%;
-				display: flex;
-				flex-direction: column;
-
-				.center-section {
-					flex: 1;
-					display: flex;
-					flex-direction: column;
-				}
-			}
-		}
-
-		&.is-available {
-			&:hover {
-				.button-wrapper {
-					.tour-select-button {
-						background: ${colors.PURPS};
-						color: ${colors.WHITE};
-
-						.chevron-white {
-							display: initial;
-						}
-
-						.chevron-purple {
-							display: none;
-						}
-					}
-				}
-			}
-		}
-
-		&.is-unavailable {
-			background-color: ${colors.WHITE};
-		}
-
-		.top-section {
-			width: 100%;
-			background: ${colors.GREY.FA};
-			padding: 2rem;
-			display: flex;
-			justify-content: space-between;
-			flex-direction: column;
-
-			.name {
-				span {
-					${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-					text-align: left;
-					color: ${colors.CHARCOAL};
-				}
-			}
-
-			.top-bottom {
-				.price-spacing {
-					display: flex;
-					align-items: center;
-				}
-
-				.seats-left {
-					display: flex;
-					align-items: center;
-					padding-top: 1.5em;
-
-					span {
-						font-size: 1.5rem;
-						font-family: ${fonts.HALYARD.TEXT};
-						text-align: left;
-						color: ${colors.YELLOW};
-						display: flex;
-						align-items: center;
-
-						svg {
-							fill: ${colors.YELLOW};
-							width: 1.2em;
-							height: 1.2em;
-							margin-right: 1em;
-						}
-					}
-				}
-			}
-		}
-
-		.center-section {
-			width: 100%;
-			background: ${colors.WHITE};
-
-			.desc {
-				> span {
-					margin: 2rem;
-					display: block;
-					font-family: ${fonts.HALYARD.TEXT};
-					font-size: 1.5rem;
-					font-weight: 400;
-					line-height: 1.77;
-					text-align: left;
-					color: ${colors.CHARCOAL};
-				}
-			}
-
-			.tour-schedule-wrapper {
-				padding: 0 0 2rem 0;
-				margin: 2rem 2rem 0 2rem;
-				border-bottom: 1px dotted #eee;
-				display: grid;
-				grid-row-gap: 0.8rem;
-
-				svg {
-					fill: #4fc3f7;
-					width: 1.4em;
-					height: 1.3em;
-					margin-right: 0.8em;
-				}
-
-				.duration-wrapper {
-					.duration-text {
-						font-size: 1.5rem;
-						font-family: ${fonts.HALYARD.TEXT};
-					}
-				}
-			}
-		}
-
-		.button-wrapper {
-			width: 100%;
-			background: ${colors.WHITE};
-			transition: all 0.2s ease-in-out 0s;
-			height: auto;
-			padding: 2rem 0;
-
-			.tour-button {
-				width: 22.2rem;
-				margin: 0 auto;
-				line-height: 4.8rem;
-				height: 4.8rem;
-				text-transform: uppercase;
-				background-image: linear-gradient(
-					109deg,
-					${colors.WHITE},
-					${colors.WHITE}
-				);
-				${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
-				display: flex;
-				align-items: center;
-				justify-content: center;
-
-				span {
-					line-height: 1;
-				}
-
-				svg {
-					height: 0.8em;
-					width: 0.8em;
-					margin-left: 0.3em;
-					transform: translateY(1.5px);
-
-					&.chevron-white {
-						display: none;
-					}
-				}
-			}
-
-			.tour-select-button {
-				color: ${colors.PURPS};
-				border: 1px solid ${colors.PURPS};
-			}
-
-			.tour-unavailable-button {
-				cursor: default;
-				pointer-events: none;
-				opacity: 0.5;
-				color: ${colors.CHARCOAL};
-				border: 1px solid ${colors.CHARCOAL};
-			}
-		}
-
-		.next-available {
-			margin: 2rem 2rem 0 2rem;
-			display: block !important;
-			cursor: pointer;
-
-			.text-copy {
-				span {
-					font-size: 1.2rem;
-					font-weight: 300;
-					color: #777777;
-				}
-			}
-
-			.exact-time {
-				span {
-					font-size: 1.5rem;
-					font-family: ${fonts.HALYARD.DISPLAY};
-					font-weight: 500;
-					text-decoration: underline;
-					color: ${colors.CYAN};
-				}
-			}
-		}
-
-		.content {
-			> .next-available {
-				display: none;
-			}
-		}
-
-		&.is-unavailable {
-			cursor: default;
+const StyledWrapper = styled.div`
+	.next-button,
+	.prev-button {
+		svg {
+			height: 4rem;
+			width: 4rem;
+			fill: none;
 		}
 	}
+	max-width: 79.3rem;
 
-	.checkout-button-single-tour {
-		width: 40em;
-		height: 6em;
-		margin-top: 0;
-		background: ${colors.WHITE};
-		transition: all 0.2s ease-in-out 0s;
+	@media (min-width: 1024px) and (max-width: 1280px) {
+		max-width: 99.125rem;
+	}
 
-		.tour-select-button {
-			width: 100%;
-			line-height: 6rem;
-			text-transform: capitalize;
-			height: 6rem;
-			font-size: 1.6rem;
-			font-family: ${fonts.HALYARD.DISPLAY};
+	@media (min-width: 1280px) and (max-width: 1400px) {
+		max-width: 88.11112rem;
+	}
+
+	@media (max-width: 768px) {
+		max-width: unset;
+		${CardSlider} {
+			padding: 0 2.4rem;
+			grid-auto-columns: 24.8rem;
 		}
 	}
 `;
@@ -309,7 +95,11 @@ const TourWrapper = ({
 	tourOrdering,
 	setNextAvailableDate,
 	setNextAvailableTime,
+	onNextAvailableClick,
 	onVariantChange,
+	clearBookingTime,
+	onSlotSelect,
+	onTourItemClick: parentOnTourItemClick,
 }) => {
 	/*
 		In all the cases time, tour id will be taken from the tour item when we will click on it.
@@ -334,25 +124,47 @@ const TourWrapper = ({
 		}
 	};
 
-	const onTourItemClick = (tourId, variantId, selectedTimeFromCard) => {
+	const onTourItemClick = (
+		tourId,
+		variantId,
+		selectedDateFromCard,
+		selectedTimeFromCard,
+	) => {
 		const { lang } = params;
-
-		if (selectedTimeFromCard) {
-			const stage = BOOKING_FLOW_STAGE.CHECKOUT;
-
-			onTourClick(id, selectedTimeFromCard, pricing, tourId);
-			onVariantChange({ id, variantId });
+		onTourClick(id, pricing, tourId);
+		onVariantChange({ id, variantId });
+		if (parentOnTourItemClick) parentOnTourItemClick();
+		const { inventoryStructure } = pricing;
+		const isSingleTimeSlot =
+			pricing.getIn([
+				'inventoryMapByTourDate',
+				Number(tourId),
+				selectedDate,
+			])?.size === 1;
+		if (
+			!(
+				isSingleDateProduct(inventoryStructure) ||
+				isSingleTourProduct(inventoryStructure) ||
+				isSingleTimeProduct(inventoryStructure) ||
+				isSingleTimeSlot
+			)
+		) {
+			clearBookingTime({ id });
+		} else {
+			onSlotSelect({ id, pricing, tourId, time: selectedTimeFromCard });
+		}
+		const stage = BOOKING_FLOW_STAGE.SELECT;
+		const subStage = BOOKING_FLOW_SUBSTAGE.TIME;
+		if (!PlatformUtils.isDesktop()) {
 			bookingFlowPush({
 				id,
 				lang,
 				stage,
-				date: selectedDate,
-				time: selectedTime,
+				subStage,
+				date: selectedDateFromCard,
 				tourId,
 				variantId,
 			});
-		} else {
-			log('Time not selected!');
 		}
 	};
 
@@ -416,7 +228,6 @@ const TourWrapper = ({
 
 	const getNextAvailableInfo = id => {
 		const nextDatesAvailable = getNextDatesAvailable(id);
-
 		if (nextDatesAvailable.size > 0) {
 			const nextAvailableInfo = getNextAvailableTime(
 				nextDatesAvailable,
@@ -429,7 +240,7 @@ const TourWrapper = ({
 			if (nextAvailableTime && nextAvailableDate) {
 				nextAvailableDate = moment(
 					localDateToJsDate(nextAvailableDate),
-				).format(DAY_DATE_MONTH_FORMAT);
+				).format('Do MMM');
 				nextAvailableTime = getHumanReadableTime(nextAvailableTime);
 				return {
 					nextAvailableDate,
@@ -446,64 +257,41 @@ const TourWrapper = ({
 		return null;
 	};
 
-	const getTourList = (pricing, selectedDate, selectedTime) => {
-		const { inventoryMap, inventoryMapByDateTime, tourMap } = pricing;
+	const getTourList = (pricing, selectedDate) => {
+		const { inventoryMap, tourMap } = pricing;
 		const allKeys = tourMap ? takeOutKeys(tourMap) : [];
 		const availableTours = [];
 		let unavailableTours = [];
-		if (selectedDate && selectedTime) {
-			const datedInventory = inventoryMap.get(selectedDate);
-			if (
-				selectedTime === FLEXIBLE_START_TIME ||
-				getFlexiTours(tourMap)?.size > 1
-			) {
-				const flexiTours = getFlexiTours(tourMap);
-				const tourIdsWithFlexibleTime = flexiTours
-					? takeOutKeys(flexiTours)
-					: [];
-				datedInventory
-					.filter(
-						x =>
-							tourIdsWithFlexibleTime.indexOf(
-								String(x.getIn([0, 'tourId'])),
-							) !== -1,
-					)
-					.forEach(inv => {
-						const tourId = String(inv.getIn([0, 'tourId']));
-						const tour = tourMap.getIn([String(tourId), 0]);
-						const variantId = tour?.get('variantId');
-						availableTours.push({
-							id: tourId,
-							variantId,
-							isAvailable: true,
-							nextAvailable: null,
-							tour,
-							inventory: inv.get(0),
-						});
-					});
-			} else {
-				const filteredInventoryByTime = inventoryMapByDateTime.hasIn([
-					selectedDate,
-					selectedTime,
-				])
-					? inventoryMapByDateTime.getIn([selectedDate, selectedTime])
-					: new List();
-				if (filteredInventoryByTime) {
-					filteredInventoryByTime.forEach(inv => {
-						const tourId = String(inv.get('tourId'));
-						const tour = tourMap.getIn([String(tourId), 0]);
-						const variantId = tour?.get('variantId');
-						availableTours.push({
-							id: tourId,
-							variantId,
-							isAvailable: true,
-							nextAvailable: null,
-							tour,
-							inventory: inv,
-						});
-					});
-				}
-			}
+		if (selectedDate) {
+			const inventoryByDate = inventoryMap.get(selectedDate);
+			inventoryByDate.forEach(inv => {
+				const tourId = String(inv.getIn([0, 'tourId']));
+				const tour = tourMap.getIn([String(tourId), 0]);
+				const variantId = tour?.get('variantId');
+				const priceOf = inventory => {
+					if (!inventory) return Number.MAX_SAFE_INTEGER;
+					return getListingPriceFromPriceProfile(
+						inventory.get('finalPriceProfile'),
+					);
+				};
+				const minPriceInv = inv.minBy(i => priceOf(i));
+				const hasOtherPrices = inv.some(
+					thisInv => priceOf(thisInv) !== priceOf(minPriceInv),
+				);
+				const firstSlot = inv.first();
+
+				availableTours.push({
+					id: tourId,
+					variantId,
+					isAvailable: true,
+					nextAvailable: null,
+					tour,
+					inventory: minPriceInv,
+					scheduleInventory: firstSlot,
+					hasOtherPrices,
+				});
+			});
+
 			const availableTourKeys = availableTours.map(tour => tour.id);
 			const unavailableTourKeys = allKeys
 				.filter(x => !availableTourKeys.includes(x))
@@ -538,6 +326,9 @@ const TourWrapper = ({
 						inventory: nextInfo
 							? nextInfo.nextAvailableInventory
 							: null,
+						scheduleInventory: nextInfo
+							? nextInfo.nextAvailableInventory
+							: null,
 					};
 				})
 				.sort(
@@ -550,75 +341,18 @@ const TourWrapper = ({
 		return availableTours.concat(unavailableTours);
 	};
 
-	/*
-		This function should return any information which we want
-		from other tours so that current tour can have styles
-		which depends on other tours.
-		For eg: if any of the tours has limitedSeats then we would
-		need some empty space in tours where we have a lot of seats
-		but we don't want to show only 5 seats left
-	*/
-	const getCustomStyles = tourList => {
-		let maxNameLength = 0;
-		let limitedSeats = false;
-		let isSomeTourUnavailable = false;
-		tourList.forEach(({ isAvailable, tour, inventory, nextAvailable }) => {
-			if (isAvailable) {
-				if (
-					inventory &&
-					inventory.get('remaining') < 10 &&
-					inventory.get('availability') === 'LIMITED'
-				) {
-					limitedSeats = true;
-				}
-			}
-			// Checking values inside nextAvailable object since {} will return true
-			if (
-				!isAvailable &&
-				nextAvailable &&
-				nextAvailable.nextAvailableTime &&
-				nextAvailable.nextAvailableDate
-			) {
-				isSomeTourUnavailable = true;
-			}
-			if (tour) {
-				const { variantName: name } = tour;
-				maxNameLength = Math.max(name.length, maxNameLength);
-			}
-		});
-
-		// Calculating name div height
-		let maxHeight = Math.ceil(maxNameLength / 20);
-		if (maxHeight > 0) {
-			maxHeight = `${maxHeight * 2}em`;
-		} else {
-			maxHeight = 'auto';
-		}
-		return {
-			nameHeight: maxHeight,
-			limitedSeats,
-			isSomeTourUnavailable,
-		};
-	};
-
-	const getToursHTML = (pricing, selectedDate, selectedTime) => {
-		const tourList = getTourList(pricing, selectedDate, selectedTime);
+	const getToursHTML = (pricing, selectedDate, tourList) => {
+		if (!tourList) return null;
 		// For single tour
 		if (tourList.length === 1) {
 			const item = tourList[0];
 			return item.isAvailable ? (
 				<div className='checkout-button-single-tour'>
 					<Button
-						onClick={() =>
-							onCheckoutClick(
-								item.id,
-								item.variantId,
-								selectedTime,
-							)
-						}
+						onClick={() => onCheckoutClick(item.id, item.variantId)}
 						styleClassName='tour-select-button'
 					>
-						{strings.CMN_NEXT.toLowerCase()}
+						{strings.CMN_NEXT}
 					</Button>
 				</div>
 			) : (
@@ -628,9 +362,7 @@ const TourWrapper = ({
 			);
 		}
 		// For multi tour case
-		const { currency, priceProfileMap } = pricing;
-		const customStyle = getCustomStyles(tourList);
-		// Sort tour list
+		const { currency, priceProfileMap, inventoryStructure } = pricing;
 
 		let sortedTourList;
 		if (tourOrdering?.size > 0) {
@@ -644,6 +376,7 @@ const TourWrapper = ({
 				sortedTourList.map(x => x.id),
 			);
 		}
+
 		return sortedTourList.map(
 			({
 				id: tourId,
@@ -652,6 +385,8 @@ const TourWrapper = ({
 				nextAvailable,
 				tour,
 				inventory,
+				hasOtherPrices,
+				scheduleInventory,
 			}) => (
 				<TourItem
 					id={id}
@@ -660,16 +395,18 @@ const TourWrapper = ({
 					variantId={variantId}
 					tourId={tourId}
 					inventory={inventory}
+					scheduleInventory={scheduleInventory}
 					isAvailable={isAvailable}
 					nextAvailable={nextAvailable}
+					onNextAvailableClick={onNextAvailableClick}
 					onTourItemClick={onTourItemClick}
 					setNextAvailableDate={setNextAvailableDate}
 					setNextAvailableTime={setNextAvailableTime}
 					selectedDate={selectedDate}
-					selectedTime={selectedTime}
 					currency={currency}
 					priceProfileMap={priceProfileMap}
-					customStyle={customStyle}
+					inventoryStructure={inventoryStructure}
+					hasOtherPrices={hasOtherPrices}
 				/>
 			),
 		);
@@ -687,7 +424,7 @@ const TourWrapper = ({
 		if (a.isAvailable && !b.isAvailable) {
 			return -1; // a < b
 		} else if (!a.isAvailable && b.isAvailable) {
-			return 1; // // a > b
+			return 1; // a > b
 		} else if (a.isAvailable && b.isAvailable) {
 			// Both Available case: Sort by price
 			const { currency, priceProfileMap } = pricing;
@@ -703,8 +440,8 @@ const TourWrapper = ({
 			);
 			// if same price then sort according to start time
 			if (priceOfA === priceOfB) {
-				const aStartTime = a.inventory.get('startTime');
-				const bStartTime = b.inventory.get('startTime');
+				const aStartTime = a.scheduleInventory.get('startTime');
+				const bStartTime = b.scheduleInventory.get('startTime');
 				if (aStartTime < bStartTime) {
 					return -1;
 				}
@@ -716,43 +453,46 @@ const TourWrapper = ({
 		return 0;
 	};
 
-	if (!selectedDate || !selectedTime) {
+	if (!selectedDate) {
 		return <LSpan>{strings.SELECT_DATE_AND_TIME}</LSpan>;
 	}
 	if (!pricing) {
 		return <span>Pricing object not found.</span>;
 	}
-	return (
-		<TourSelectionPageWrapper>
-			{getToursHTML(pricing, selectedDate, selectedTime)}
-		</TourSelectionPageWrapper>
-	);
-};
+	const tourList = getTourList(pricing, selectedDate);
+	const toursListComponent = getToursHTML(pricing, selectedDate, tourList);
 
-TourWrapper.propTypes = {
-	id: PropTypes.string,
-	params: PropTypes.object,
-	pricing: PropTypes.object,
-	product: PropTypes.object,
-	selectedDate: PropTypes.string,
-	selectedTime: PropTypes.string,
-	onTourClick: PropTypes.func.isRequired,
-	saveTourSortingOrder: PropTypes.func.isRequired,
-	tourOrdering: PropTypes.instanceOf(List),
-	setNextAvailableDate: PropTypes.func,
-	host: PropTypes.string,
-	onDateChange: PropTypes.func,
-	onTimeChange: PropTypes.func,
-	cookies: PropTypes.object.isRequired,
-	selectedVariantId: PropTypes.number,
-	onVariantChange: PropTypes.func.isRequired,
+	const trackCardsScroll = ({ direction }) => {
+		trackEvent({
+			eventName: 'Tour Scroll Button Clicked',
+			direction: direction === 1 ? 'Next' : 'Previous',
+		});
+	};
+
+	return (
+		<StyledWrapper>
+			<Conditional if={tourList?.length > 1}>
+				<ScrollableCardList
+					columnGap='2.3rem'
+					elementsToShow={3}
+					icon={<ChevronBordered />}
+					flatArrows
+					onScroll={trackCardsScroll}
+				>
+					{toursListComponent}
+				</ScrollableCardList>
+			</Conditional>
+			<Conditional if={toursListComponent?.length <= 1}>
+				{toursListComponent}
+			</Conditional>
+		</StyledWrapper>
+	);
 };
 
 const mapStateToProps = (state, ownProps) => ({
 	id: ownProps.id,
 	params: ownProps.router.query,
 	selectedDate: getSelectedDate(state, ownProps.id),
-	selectedTime: getSelectedTime(state, ownProps.id),
 	selectedVariantId: getSelectedVariantId(state, ownProps.id),
 	tourOrdering: getTourOrdering(state, ownProps.id),
 	pricing: getPricing(state, ownProps.id),
@@ -765,7 +505,10 @@ const mapDispatchToProps = dispatch => ({
 	onVariantChange({ id, variantId }) {
 		dispatch(setBookingVariantId({ id, variantId: Number(variantId) }));
 	},
-	onTourClick(id, time, pricing, tourId) {
+	onTourClick(id, pricing, tourId) {
+		dispatch(setBookingTourId({ id, tourId: parseInt(tourId, 10) }));
+	},
+	onSlotSelect({ id, pricing, tourId, time }) {
 		dispatch(
 			setBookingSlot({
 				id,
@@ -774,7 +517,6 @@ const mapDispatchToProps = dispatch => ({
 				tourId: parseInt(tourId, 10),
 			}),
 		);
-		dispatch(setBookingTourId({ id, tourId: parseInt(tourId, 10) }));
 	},
 	saveTourSortingOrder(id, tourOrdering) {
 		dispatch(setTourOrdering({ id, tourOrdering }));
@@ -785,11 +527,8 @@ const mapDispatchToProps = dispatch => ({
 	setNextAvailableTime({ id, time }) {
 		dispatch(setBookingTime({ id, time }));
 	},
-	onDateChange({ id, date }) {
-		dispatch(setBookingDate({ id, date }));
-	},
-	onTimeChange({ id, time }) {
-		dispatch(setBookingTime({ id, time }));
+	clearBookingTime({ id }) {
+		dispatch(setBookingTime({ id, time: null }));
 	},
 });
 

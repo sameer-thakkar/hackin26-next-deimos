@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
+import { TextBlock } from '@headout/aer';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
@@ -19,14 +20,11 @@ import {
 	setBookingVariantId,
 } from 'Actions/booking';
 import { fetchPricing } from 'Thunks/pricing';
-import LeftRightContent from 'Components/mobile/leftRightContent';
-import BookingFlowTitle from 'Components/common/bookingFlowTitle';
 import SingleDateBlock from '../common/singleDate';
 import TimeList from './timeList';
-import TourSelectionList from 'Components/mobile/tourSelectionList';
 import PageLoader from 'Components/common/pageLoader';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import DateList from './horizontalDateList';
+import DateList from 'Containers/common/horizontalDateList';
 import BottomBar from './bottomBar';
 import { strings } from 'Constants/strings';
 import {
@@ -39,14 +37,41 @@ import ValidityStrip from 'Components/common/validityStrip';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import colors from 'Static/typography/colors';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
-import JumpToSectionLink from 'Components/common/jumpToSectionLink';
 import { selectPageEvents } from 'Utils/bookingUtils';
-import { VARIANTS } from 'Constants/experiments';
+import TourWrapperSection from 'Containers/desktop/tourWrapper';
+import TYPE_LABELS from 'Static/typography/labels';
+
+const SelectScreenWrapper = styled.div`
+	display: flex;
+	row-gap: 4rem;
+	flex-direction: column;
+	margin: 3.2rem auto;
+	.page-loader {
+		z-index: 10;
+		position: fixed;
+	}
+`;
+
+const Section = styled.div`
+	display: flex;
+	flex-direction: column;
+	row-gap: 2.4rem;
+	& > p {
+		margin-left: 2.4rem;
+	}
+`;
 
 const ValidityContainer = styled.div`
 	padding-top: 1rem;
 	padding-bottom: 1.2rem;
 	border-bottom: 0.1em solid ${colors.GREY['EC']};
+`;
+
+const SingleTourTimeList = styled.div`
+	margin: 0 2.4rem;
+	.single-time-slot-mode {
+		margin: 0;
+	}
 `;
 
 class SelectScreen extends React.Component {
@@ -80,9 +105,9 @@ class SelectScreen extends React.Component {
 		onMountDispatch(id);
 		const { listingPrice } = product;
 		if (!listingPrice) return;
+
 		const { tours } = pricing;
 		const toursCount = tours?.size;
-
 		const { finalPrice, currencyCode } = listingPrice;
 		const flowType = getAnalyticsFlowType(pricing);
 
@@ -92,11 +117,10 @@ class SelectScreen extends React.Component {
 			currencyCode,
 			router.query?.currencyCode,
 			toursCount,
-			VARIANTS.LEGACY_SELECT_SCREEN,
 		);
 	}
 
-	componentDidUpdate(prevProps) {
+	componentDidUpdate() {
 		const { selectedTourId, pricing } = this.props;
 		if (!pricing) return;
 		const { inventoryStructure } = pricing;
@@ -167,10 +191,9 @@ class SelectScreen extends React.Component {
 		);
 	};
 
-	getTourTimeSectionHTML = () => {
+	getTimeSectionHTML = () => {
 		const {
 			id,
-			pricing: { inventoryStructure },
 			selectedDate,
 			selectedTime,
 			selectedTourId,
@@ -199,16 +222,9 @@ class SelectScreen extends React.Component {
 			variantId: selectedVariantId,
 		});
 
-		return !isSingleTourProduct(inventoryStructure) ? (
-			<div className='p-lr-20 p-b-20'>
-				<TourSelectionList
-					id={id}
-					onClickNextAvailableDate={this.onClickNextAvailableDate}
-				/>
-			</div>
-		) : (
+		return (
 			<Conditional if={!!selectedTourId}>
-				<div>
+				<SingleTourTimeList>
 					<TimeList id={id} tourId={selectedTourId} />
 					<BottomBar
 						id={id}
@@ -216,7 +232,7 @@ class SelectScreen extends React.Component {
 						nextRoute={nextRoute}
 						nextUrl={nextUrl}
 					/>
-				</div>
+				</SingleTourTimeList>
 			</Conditional>
 		);
 	};
@@ -239,7 +255,6 @@ class SelectScreen extends React.Component {
 
 	render() {
 		const {
-			calendarComp: BookingCalendar,
 			isCalendarOpen,
 			showLoader,
 			isNextAvailableDateClick,
@@ -253,56 +268,68 @@ class SelectScreen extends React.Component {
 		const isSingleDateProduct = isSingleDateProductFromBookingFlowUtils(
 			inventoryStructure,
 		);
+		const isSingleTour = isSingleTourProduct(inventoryStructure);
+		const timeSelectionTitle = this.getTourTimeSectionTitle();
 
 		return (
-			<div className='select-screen-page-wrapper m-b-50'>
-				<LeftRightContent
-					left={
-						<BookingFlowTitle
-							title={
-								isSingleDateProduct
-									? strings.VP_TITLE_DATE
-									: strings.VP_TITLE_SELECT_DATE
+			<SelectScreenWrapper className='select-screen-page-wrapper m-b-50'>
+				<Section>
+					<TextBlock
+						className='block'
+						typeSetLabel={TYPE_LABELS.HEADING_XS}
+					>
+						{isSingleDateProduct
+							? strings.VP_TITLE_DATE
+							: strings.VP_TITLE_SELECT_DATE}
+					</TextBlock>
+					{!isSingleDateProduct ? (
+						<DateList
+							id={id}
+							onClickMoreDates={this.onMoreDatesClick}
+							onClickNextAvailableDate={
+								this.onClickNextAvailableDate
 							}
+							onClose={this.onCalendarClose}
+							isNextAvailableDateClick={isNextAvailableDateClick}
+							isCalendarOpen={isCalendarOpen}
+							inventoryStructure={inventoryStructure}
 						/>
-					}
-					right={isSingleDateProduct ? null : this.getMoreDatesHTML()}
-					className={'p-t-30 p-b-20 p-lr-24'}
-				/>
-				{!isSingleDateProduct ? (
-					<DateList
-						id={id}
-						onClickMoreDates={this.onMoreDatesClick}
-						onClickNextAvailableDate={this.onClickNextAvailableDate}
-						isNextAvailableDateClick={isNextAvailableDateClick}
-						isCalendarOpen={isCalendarOpen}
-						inventoryStructure={inventoryStructure}
-					/>
-				) : (
-					<SingleDateBlock id={id} />
-				)}
+					) : (
+						<SingleDateBlock id={id} />
+					)}
+				</Section>
+
 				<Conditional if={validity}>
-					<ValidityContainer className='p-lr-24'>
+					<ValidityContainer className='p-lr-20'>
 						<ValidityStrip validity={validity} isSelectScreen />
 					</ValidityContainer>
 				</Conditional>
-				<LeftRightContent
-					left={
-						<BookingFlowTitle
-							title={this.getTourTimeSectionTitle()}
+
+				<Section>
+					<Conditional if={timeSelectionTitle}>
+						<TextBlock
+							className='block'
+							typeSetLabel={TYPE_LABELS.HEADING_XS}
+						>
+							{timeSelectionTitle}
+						</TextBlock>
+					</Conditional>
+					{/* {this.getTourTimeSectionHTML()} */}
+					<Conditional if={!isSingleTour}>
+						<TourWrapperSection
+							id={id}
+							onNextAvailableClick={this.onClickNextAvailableDate}
 						/>
-					}
-					className={'p-t-30 p-b-20 p-lr-24'}
-				/>
-				{this.getTourTimeSectionHTML()}
-				{isCalendarOpen && BookingCalendar ? (
-					<BookingCalendar id={id} onClose={this.onCalendarClose} />
-				) : null}
+					</Conditional>
+					<Conditional if={isSingleTour}>
+						{this.getTimeSectionHTML()}
+					</Conditional>
+				</Section>
 				{children}
 				{showLoader && !isCalendarOpen && inventory ? (
 					<PageLoader className={'more-date-loader'} />
 				) : null}
-			</div>
+			</SelectScreenWrapper>
 		);
 	}
 }

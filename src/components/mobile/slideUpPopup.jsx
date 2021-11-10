@@ -1,10 +1,12 @@
-import React from 'react';
+import { TextBlock } from '@headout/aer';
+import { CloseMin } from 'Assets/svg/selectScreen';
 import PropTypes from 'prop-types';
-import styled from 'styled-components';
-import SelectScreenPopupHeader from 'Components/mobile/popupHeader';
+import React from 'react';
 import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+import styled from 'styled-components';
 
-const SliderPopupContainer = styled.div`
+const DrawerContainer = styled.div`
 	position: fixed;
 	top: 0;
 	left: 0;
@@ -13,115 +15,106 @@ const SliderPopupContainer = styled.div`
 	display: flex;
 	flex-direction: column;
 	z-index: 999;
-	visibility: hidden;
 
 	.slideup-popup-content {
 		display: flex;
 		flex-direction: column;
-		background: ${colors.WHITE};
 	}
 
-	&.slideup-popup-show {
-		visibility: visible;
+	.slideup-popup-content-wrapper {
+		height: 80%;
+		bottom: 0;
+		position: absolute;
+		width: 100%;
+		background: white;
+		border-top-left-radius: 2rem;
+		border-top-right-radius: 2rem;
+		padding-bottom: 6em;
+		overflow-y: scroll;
 
-		.slideup-popup-background,
 		.slideup-popup-slide-body {
-			opacity: 1;
+			padding: 0 2.4rem;
+			background: white;
+			display: flex;
+
+			position: relative;
+			flex-direction: column;
+			margin-top: auto;
+			overflow-y: scroll;
+			-webkit-overflow-scrolling: touch;
+			.mobile-person-selection {
+				margin-top: 0.8rem;
+			}
+		}
+		&.full-width .slideup-popup-slide-body {
+			padding: 0;
+			width: 100%;
 		}
 	}
 `;
 
-const SlideupPopupContentWrapper = styled.div`
-	height: 80%;
-	bottom: 0;
-	position: absolute;
-	width: 100%;
-	background: ${colors.WHITE};
-	padding-bottom: 6em;
-	overflow-y: scroll;
-
-	&.full-width {
-		height: 100%;
-	}
-
-	.slideup-popup-slide-body {
-		background: ${colors.WHITE};
-		display: flex;
-		width: 100%;
-		position: relative;
-		flex-direction: column;
-		margin-top: auto;
-		overflow-y: scroll;
-		-webkit-overflow-scrolling: touch;
-	}
-`;
-
-const SliderPopupBackground = styled.div`
+const Background = styled.div`
 	position: absolute;
 	height: 100%;
 	width: 100%;
 	background-color: rgba(0, 0, 0, 0.7);
-	opacity: 0;
 	transition: 200ms linear;
 `;
 
-class SlideUpPopup extends React.Component {
-	componentDidMount() {
-		this.toggleBodyOverflow(false);
-	}
+const Header = styled.div`
+	display: grid;
+	grid-template-columns: 1fr 2rem;
+	padding: 2.4rem;
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	background: ${colors.WHITE};
+`;
 
-	componentWillUnmount() {
-		this.toggleBodyOverflow(true);
-	}
+const SlideUpPopup = ({ heading, children, isFullWidthSlider, onClose }) => {
+	React.useEffect(() => {
+		toggleBodyOverflow(false);
+		return () => toggleBodyOverflow(true);
+	});
 
-	closeClickEvent = () => {
-		const { onClose } = this.props;
-		this.toggleBodyOverflow(true);
+	const closeClickEvent = () => {
+		toggleBodyOverflow(true);
 		if (onClose) onClose();
 	};
 
-	toggleBodyOverflow = overflow => {
+	const toggleBodyOverflow = overflow => {
 		if (!overflow) {
-			window.document.body.className +=
-				window.document.body.className === ''
-					? 'overflow-hidden'
-					: ' overflow-hidden';
+			window?.document?.body?.classList?.add('overflow-hidden');
 		} else if (overflow) {
-			window.document.body.className = window.document.body.className.replace(
-				/(?:\soverflow-hidden|overflow-hidden\s|^overflow-hidden)/,
-				'',
-			);
+			window?.document?.body?.classList?.remove('overflow-hidden');
 		}
 	};
 
-	render() {
-		const { visible, heading, children, isFullWidthSlider } = this.props;
-		return (
-			<SliderPopupContainer
-				className={`slideup-popup-container ${
-					visible ? 'slideup-popup-show' : ''
+	return (
+		<DrawerContainer>
+			<Background onClick={closeClickEvent} />
+			<div
+				className={`slideup-popup-content-wrapper ${
+					isFullWidthSlider ? 'full-width' : ''
 				}`}
 			>
-				<SliderPopupBackground
-					className='slideup-popup-background'
-					onClick={this.closeClickEvent}
-				/>
-				<SlideupPopupContentWrapper
-					className={`slideup-popup-content-wrapper ${
-						isFullWidthSlider ? 'full-width' : ''
-					}`}
-				>
-					<SelectScreenPopupHeader
-						onClose={this.closeClickEvent}
-						heading={heading}
-						isFullWidthSlider={isFullWidthSlider}
-					/>
-					<div className='slideup-popup-slide-body'>{children}</div>
-				</SlideupPopupContentWrapper>
-			</SliderPopupContainer>
-		);
-	}
-}
+				<Header>
+					<TextBlock
+						className='block'
+						typeSetLabel={TYPE_LABELS.HEADING_SMALL}
+					>
+						{heading}
+					</TextBlock>
+					<div onClick={closeClickEvent}>
+						<CloseMin />
+					</div>
+				</Header>
+
+				<div className='slideup-popup-slide-body'>{children}</div>
+			</div>
+		</DrawerContainer>
+	);
+};
 
 SlideUpPopup.propTypes = {
 	children: PropTypes.object,

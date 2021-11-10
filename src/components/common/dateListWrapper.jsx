@@ -5,8 +5,8 @@ import { connect } from 'react-redux';
 import classNames from 'classnames';
 
 /* Components/Containers */
-import HorizontalDateList from 'Containers/common/horizontalDateListRevamped';
-import SingleDateBlock from 'Containers/common/singleDateRevamped';
+import HorizontalDateList from 'Containers/common/horizontalDateList';
+import SingleDateBlock from 'Containers/common/singleDate';
 
 /* Utilities */
 import { getPricing } from 'Utils/stateUtils';

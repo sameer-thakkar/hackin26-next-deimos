@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
 import { connect } from 'react-redux';
 import { List } from 'immutable';
 import { setBookingSlot, setBookingTime } from 'Actions/booking';
@@ -10,24 +11,29 @@ import {
 } from 'Utils/stateUtils';
 import { getPriceTag, getStructuredTimeList } from 'Utils/pricingUtils';
 import {
+	getInventoryType,
 	getSchedule,
-	isFlexiStart,
 	isSingleTourProduct,
 } from 'Utils/bookingFlowUtils';
 import { trackEvent } from 'Utils/analytics';
-import TimeListItem from 'Components/mobile/timeListItem';
-import DurationText from 'Components/mobile/durationText';
-import OpenCloseTime from 'Components/mobile/openCloseTime';
 import PageLoader from 'Components/common/pageLoader';
-import {
-	BOOKING_FLOW_TYPE,
-	INVENTORY_TYPE,
-	TOUR_FLOW_TYPE,
-} from 'Constants/constants';
+import { BOOKING_FLOW_TYPE, TOUR_FLOW_TYPE } from 'Constants/constants';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
 import { getLocalTimezoneSuffix } from 'Utils/dateUtils';
+import TimeListItem from 'Components/common/timeListItem';
+import { getOpenCloseTime } from 'Utils/tourUtils';
+
+const TimeListWrapper = styled.div`
+	display: grid;
+	grid-row-gap: 1.2rem;
+	width: 100%;
+`;
+
+const TimeListContainer = styled.div`
+	padding-bottom: 6.2rem;
+`;
 
 class VerticalTimeList extends React.Component {
 	static propTypes = {
@@ -107,83 +113,45 @@ class VerticalTimeList extends React.Component {
 	};
 
 	getTimeSlotHTML() {
-		const {
-			tour,
-			pricing,
-			booking,
-			isSeatmapFlow,
-			isDigitalExperienceCity,
-		} = this.props;
+		const { tour, pricing, booking } = this.props;
 		const { currency, priceProfileMap, inventoryStructure } = pricing;
+		const isSingleTour = isSingleTourProduct(inventoryStructure);
 		const { selectedTime } = booking;
 		const timeSlots = this.getTimeSlots();
-		const isFlexibleStart = isFlexiStart(tour);
-		return timeSlots.map((inventory, index) => {
-			const { startTime: slotTimeKey } = inventory;
+
+		return timeSlots.map((slot, index) => {
+			const { startTime: slotTimeKey } = slot;
+			const { endTime, duration } = getSchedule(tour, slot);
 			const isActive = slotTimeKey === selectedTime;
-			const priceTag = getPriceTag(inventory, priceProfileMap, currency);
+			const priceTag = getPriceTag(slot, priceProfileMap, currency);
+			const inventoryType = getInventoryType(tour);
+			const openCloseTime = getOpenCloseTime(
+				slotTimeKey,
+				endTime,
+				inventoryType,
+			);
+
 			return (
 				<TimeListItem
 					key={index}
-					timeSlotKey={slotTimeKey}
-					showTimezone={isDigitalExperienceCity}
-					inventory={inventory}
-					tour={tour}
-					isSeatmapFlow={isSeatmapFlow}
+					timeSlot={slotTimeKey}
 					isActive={isActive}
 					priceTag={priceTag}
-					isFlexibleStart={isFlexibleStart}
-					onTimeSlotClick={this.onTimeSlotClick}
+					singleTimeSlotMode={timeSlots?.size === 1}
+					isSingleTour={isSingleTour}
+					onDropDownItemSelect={
+						isActive ? null : this.onTimeSlotClick
+					}
+					duration={duration}
+					inventoryType={inventoryType}
+					openCloseTime={openCloseTime}
+					inventory={slot}
 					inventoryStructure={inventoryStructure}
+					tour={tour}
 				/>
 			);
 		});
 	}
-
-	getExtraInfoInSpecialCases = () => {
-		const {
-			pricing: { inventoryStructure, inventoryMap },
-			tour,
-		} = this.props;
-		if (isSingleTourProduct(inventoryStructure)) {
-			const tourId = this.getSelectedTourId();
-			const selectedDate = this.getSelectedDate();
-			/* Supply the first inventory assuming the data for all times available will be same in Single Tour Case */
-			const inventory = inventoryMap.getIn([
-				selectedDate,
-				String(tourId),
-				0,
-			]);
-			const { inventoryType } = tour;
-			const { startTime, endTime, duration } = getSchedule(
-				tour,
-				inventory,
-			);
-			if (inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION) {
-				return (
-					<div className='extra-info-time-list-top'>
-						<DurationText
-							duration={duration}
-							inventoryType={inventoryType}
-						/>
-					</div>
-				);
-			} else if (
-				inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION
-			) {
-				return (
-					<div className='extra-info-time-list-top'>
-						<OpenCloseTime
-							startTime={startTime}
-							endTime={endTime}
-							inventoryType={inventoryType}
-						/>
-					</div>
-				);
-			}
-		}
-		return null;
-	};
 
 	selectFirstAvailableTimeSlot(selectedTime) {
 		const selectedTimeSlot = this.getTimeSlots().find(
@@ -241,7 +209,7 @@ class VerticalTimeList extends React.Component {
 			: '';
 
 		return (
-			<div className='time-list'>
+			<TimeListContainer className='time-list'>
 				<Conditional if={isDigitalExperienceCity}>
 					<LSpan className='timezone-info'>
 						{strings.formatString(
@@ -250,12 +218,8 @@ class VerticalTimeList extends React.Component {
 						)}
 					</LSpan>
 				</Conditional>
-				{this.getExtraInfoInSpecialCases()}
-				{this.getTimeSlotHTML()}
-				{this.getTimeSlots().size > 5 ? (
-					<div className='padding-div' />
-				) : null}
-			</div>
+				<TimeListWrapper>{this.getTimeSlotHTML()}</TimeListWrapper>
+			</TimeListContainer>
 		);
 	}
 }

@@ -1,17 +1,42 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import styled from 'styled-components';
+import { TextBlock } from '@headout/aer';
 import { getInventoryType, getSchedule } from 'Utils/bookingFlowUtils';
 import { getDuration, getOpenCloseTime } from 'Utils/tourUtils';
 import { INVENTORY_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import LSpan from '../common/localizedTags/localizedSpan';
-import { DurationIconSvg, TimeIconSvg } from 'Assets/svg/mobile/bookingPage';
+import { ClockMin, HourGlass } from 'Assets/svg/selectScreen';
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+import Conditional from 'Components/common/conditional';
+
+const Boosters = styled.div`
+	display: grid;
+	row-gap: 0.8rem;
+`;
+
+const Booster = styled.div`
+	display: grid;
+	grid-template-columns: auto auto;
+	grid-column-gap: 0.6rem;
+	justify-content: left;
+	align-items: start;
+	svg {
+		height: 1.6rem;
+		width: 1.6rem;
+	}
+`;
 
 const TourSchedule = ({ tour, inventory, timezoneSuffix, className }) => {
 	if (tour.size <= 0 || !inventory || inventory.size <= 0) return null;
 	const { startTime, endTime, duration } = getSchedule(tour, inventory);
-
 	const inventoryType = getInventoryType(tour);
+	const showStartTimeInfo =
+		inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION ||
+		inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION;
+
 	let openCloseTimeText;
 	if (
 		inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FLEXIBLE_DURATION ||
@@ -37,31 +62,52 @@ const TourSchedule = ({ tour, inventory, timezoneSuffix, className }) => {
 	} else {
 		openCloseTimeText = getOpenCloseTime(startTime, endTime, inventoryType);
 	}
+
 	return (
-		<div className={`tour-schedule-wrapper ${className || ''}`}>
+		<Boosters className={` ${className || ''} boosters-list`}>
+			<Conditional if={showStartTimeInfo}>
+				<Booster>
+					<ClockMin className='min-clock' />
+					<TextBlock
+						className='block booster-text'
+						color={colors.GREY_DS.G3}
+						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+					>
+						{strings.formatString(strings.VPVS_STARTS, startTime)}
+					</TextBlock>
+				</Booster>
+			</Conditional>
 			{inventoryType ===
 			INVENTORY_TYPE.FIXED_START_FIXED_DURATION ? null : (
-				<div className='open-close-time-wrapper'>
-					<TimeIconSvg />
-					<LSpan className='open-close-time-text'>
+				<Booster>
+					<ClockMin className='min-clock' />
+					<TextBlock
+						className='block booster-text'
+						color={colors.GREY_DS.G3}
+						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+					>
 						{openCloseTimeText}
-						<LSpan className='timezone-suffix'>
+						<LSpan className='block timezone-suffix'>
 							{timezoneSuffix}
 						</LSpan>
-					</LSpan>
-				</div>
+					</TextBlock>
+				</Booster>
 			)}
 			{inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION ||
 			inventoryType ===
 				INVENTORY_TYPE.FLEXIBLE_START_FLEXIBLE_DURATION ? null : (
-				<div className='duration-wrapper'>
-					<DurationIconSvg />
-					<span className='duration-text'>
+				<Booster>
+					<HourGlass className='hour-glass' />
+					<TextBlock
+						className='block booster-text'
+						color={colors.GREY_DS.G3}
+						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+					>
 						{getDuration(duration, inventoryType)}
-					</span>
-				</div>
+					</TextBlock>
+				</Booster>
 			)}
-		</div>
+		</Boosters>
 	);
 };
 

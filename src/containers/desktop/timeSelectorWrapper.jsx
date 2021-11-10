@@ -9,7 +9,7 @@ import { timeComparator } from 'Utils/dateUtils';
 /* Actions */
 import { setBookingTime } from 'Actions/booking';
 /* Components */
-import TimeListItem from 'Components/desktop/timeListItem';
+import TimeListItem from 'Components/common/timeListItem';
 import Dropdown from 'Components/common/dropdown';
 import TourTimeButton from 'Components/desktop/TourTimeButton';
 
