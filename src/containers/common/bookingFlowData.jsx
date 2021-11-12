@@ -69,6 +69,7 @@ class BookingFlowData extends React.Component {
 			lang,
 			pricing,
 			product,
+			selectScreenVariant,
 			paymentGatewayType,
 			paymentGatewayKey,
 			onFetchPricing,
@@ -100,6 +101,7 @@ class BookingFlowData extends React.Component {
 				() => {
 					this.postProductFetch();
 					this.hydrateBookingStore();
+					this.sendAnalyticsEvents({}, selectScreenVariant);
 				},
 			);
 		}
@@ -140,17 +142,21 @@ class BookingFlowData extends React.Component {
 			id,
 			selectedDate: date,
 			selectedTime: time,
+			selectedVariantId: variantId,
 			selectedTourId: tourId,
 			selectionMap,
 			groupSize,
 		} = booking;
+
 		if (!pricing) return;
+
 		const {
 			selectedDate: prevDate,
 			selectedTime: prevTime,
+			selectedVariantId: prevVariantId,
+			selectedTourId: prevTourId,
 			selectionMap: prevSelectionMap,
 			groupSize: prevGroupSize,
-			selectedTourId: prevTourId,
 		} = prevBooking;
 		const flowType = getAnalyticsFlowType(pricing);
 		if (date && date !== prevDate) {
@@ -176,12 +182,21 @@ class BookingFlowData extends React.Component {
 				'Select Screen Variant': selectScreenVariant,
 			});
 		}
-		if (tourId && tourId !== prevTourId) {
+		if (variantId && variantId !== prevVariantId) {
 			trackEvent({
 				eventName: 'Experience Variant Selected',
 				'Tour Group ID': Number(id),
 				'Flow Type': flowType,
-				'Experience Tour ID': Number(tourId),
+				'Variant ID': Number(variantId),
+				'Select Screen Variant': selectScreenVariant,
+			});
+		}
+		if (tourId && tourId !== prevTourId) {
+			trackEvent({
+				eventName: 'Experience Tour Selected',
+				'Tour Group ID': Number(id),
+				'Flow Type': flowType,
+				'Tour ID': Number(tourId),
 				'Select Screen Variant': selectScreenVariant,
 			});
 		}

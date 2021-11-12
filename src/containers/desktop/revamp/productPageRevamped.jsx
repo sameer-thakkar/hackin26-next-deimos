@@ -270,9 +270,9 @@ class ProductPageElements extends ProductPageBase {
 		trackEvent({
 			eventName: 'Lets Go CTA Clicked',
 			'Tour Group ID': id,
+			'Flow Type': getAnalyticsFlowType(pricing),
 			'Variant ID': selectedVariantId,
 			Position: 'Sticky Footer',
-			'Flow Type': getAnalyticsFlowType(pricing),
 		});
 		routeToBookingFlow(
 			id,
@@ -337,10 +337,10 @@ class ProductPageElements extends ProductPageBase {
 	trackVariantSelection = ({ id, variantId }) => {
 		const { pricing } = this.props;
 		trackEvent({
-			eventName: 'Experience Variant Selected',
+			eventName: 'Variant Card Selected',
 			'Tour Group ID': id,
-			'Variant ID': variantId,
 			'Flow Type': getAnalyticsFlowType(pricing),
+			'Variant ID': variantId,
 		});
 	};
 

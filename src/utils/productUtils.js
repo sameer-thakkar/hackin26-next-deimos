@@ -957,7 +957,7 @@ export const getPrimaryImageUrl = product =>
 export const getTourCountryCode = product =>
 	product.getIn(['city', 'country', 'code']);
 
-export const getTourCityCode = product => product.getIn(['city', 'code']);
+export const getTourCityCode = product => product?.getIn(['city', 'code']);
 
 export const getCityDisplayName = product =>
 	product.getIn(['city', 'displayName']);

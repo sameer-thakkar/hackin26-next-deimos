@@ -64,12 +64,14 @@ class SmartLook extends React.Component {
 		const updatedHsid = hsid || cookies.get(COOKIE.SANDBOX_ID);
 		const experimentName = 'USER_RECORDING_SCRIPT_RANDOMIZATION';
 		if (updatedHsid) {
-			const abTestingVariant = getABTestingVariant(
-				experimentName,
-				fromJS({ [COOKIE.SANDBOX_ID]: updatedHsid }),
-			);
+			this.abTestingVariant =
+				this.abTestingVariant ||
+				getABTestingVariant(
+					experimentName,
+					fromJS({ [COOKIE.SANDBOX_ID]: updatedHsid }),
+				);
 			// Only proceed if A/B variant allows
-			if (abTestingVariant === 'LOAD') {
+			if (this.abTestingVariant === 'LOAD') {
 				this.initialize();
 			}
 		}
