@@ -219,7 +219,6 @@ export const mapStateToProps = (state, ownProps) => {
 		host: getHost(state),
 		logoConfig: getDomainLogoConfig(state),
 		originalTimezone,
-		countryCode: getCurrentCountryCode(state),
 	};
 };
 

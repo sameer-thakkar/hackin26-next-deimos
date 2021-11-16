@@ -97,10 +97,6 @@ import {
 	getLocalTimezone,
 	getLocalTimezoneSuffix,
 } from 'Utils/dateUtils';
-import {
-	getSafetyBannerDescription,
-	getSafetyBannerHeading,
-} from 'Utils/safetyLabelUtils';
 
 import {
 	PinIconSvg,
@@ -902,11 +898,6 @@ class ConfirmationPage extends React.Component {
 			);
 		}
 
-		const safetyBannerDescription = getSafetyBannerDescription({
-			countryCode,
-			type: SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE,
-		});
-		const safetyBannerHeading = getSafetyBannerHeading(countryCode);
 		const productImage = productImages.toJS()[0].url;
 		const imageUrl = getImgixImageUrl(productImage);
 
@@ -975,8 +966,6 @@ class ConfirmationPage extends React.Component {
 						<SafeBanner
 							isMobile
 							type={SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE}
-							heading={safetyBannerHeading}
-							description={safetyBannerDescription}
 						/>
 					</div>
 				</Conditional>

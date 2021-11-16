@@ -34,14 +34,9 @@ import {
 	getCategoryIdsByCityCode,
 	isDigitalExperienceCity,
 	getNearByCityCodes,
-	getCurrentCountryCode,
 } from 'Utils/stateUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
-import {
-	getSafetyBannerDescription,
-	getSafetyBannerHeading,
-} from 'Utils/safetyLabelUtils';
 import { getGlobalPageUrlAsPath, getGlobalPageUrlHref } from 'Utils/cityUtils';
 
 /* Components/Containers */
@@ -231,16 +226,10 @@ class CitiesPageElements extends React.Component {
 			recommendedProductIds,
 			helmetFunctions,
 			isDigitalExperienceCity,
-			cityCodes,
-			countryCode,
 			nearByCityCodes,
 		} = this.props;
 		if (!citiesMap) return null;
-		const safetyBannerDescription = getSafetyBannerDescription({
-			countryCode,
-			type: SAFETY_BANNERS_TYPE.CITY_PAGE,
-		});
-		const safetyBannerHeading = getSafetyBannerHeading(countryCode);
+
 		const linkTexts = [strings.BREADCRUMB_HOME, cityDisplayName];
 		const linkUrls = [getGlobalPageUrlAsPath({ paramLang }), ''];
 		const linkHrefs = [getGlobalPageUrlHref({ paramLang }), ''];
@@ -265,8 +254,6 @@ class CitiesPageElements extends React.Component {
 						<SafeBanner
 							isMobile
 							type={SAFETY_BANNERS_TYPE.CITY_PAGE}
-							heading={safetyBannerHeading}
-							description={safetyBannerDescription}
 						/>
 					</div>
 				</Conditional>
@@ -397,7 +384,6 @@ const mapStateToProps = (state, ownProps) => {
 		isDigitalExperienceCity: isDigitalExperienceCity(state),
 		cityCodes: getDiscoverableCityCodes(state),
 		nearByCityCodes: getNearByCityCodes(state),
-		countryCode: getCurrentCountryCode(state),
 	};
 };
 

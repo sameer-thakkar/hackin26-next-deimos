@@ -16,6 +16,11 @@ import TYPE_LABELS from 'Static/typography/labels';
 /* Assets */
 import { GreenShieldSvg } from 'Assets/svg/feedPage';
 import { ChevronSvg } from 'Assets/svg/productPage';
+import {
+	getSafetyBannerDescription,
+	getSafetyBannerHeading,
+} from 'Utils/safetyLabelUtils';
+import { getCurrentCountryCode } from 'Utils/stateUtils';
 
 const StyledSafeBanner = styled.div`
 	display: grid;
@@ -142,9 +147,24 @@ const KnowMore = styled.div`
 		text-decoration: underline;
 		margin-top: -0.4rem;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		${({ hasExternalLink }) => (hasExternalLink ? 'display: none;' : '')}
 
 		svg {
 			display: none;
+		}
+	}
+`;
+
+const ExternalLink = styled.a`
+	&& {
+		color: ${colors.GREY_DS.G2};
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+		text-decoration: underline;
+	}
+
+	@media (max-width: 768px) {
+		&& {
+			font-size: inherit;
 		}
 	}
 `;
@@ -164,12 +184,20 @@ const getDescriptionText = description =>
 	});
 
 const SafeBanner = ({
-	heading,
-	description,
 	type,
 	isMobile = false,
 	onOpenSafetyDetailsModal,
+	countryCode,
 }) => {
+	const {
+		TEXT: description,
+		CTA_URL: safetyCtaURL,
+	} = getSafetyBannerDescription({
+		countryCode,
+		type,
+	});
+	const heading = getSafetyBannerHeading(countryCode);
+
 	return (
 		<StyledSafeBanner
 			bannerType={type}
@@ -190,12 +218,27 @@ const SafeBanner = ({
 							isMobile={isMobile}
 							className='description-text'
 						>
-							{description}
+							{description}{' '}
+							{safetyCtaURL ? (
+								<ExternalLink
+									onClick={e => {
+										e.stopPropagation();
+									}}
+									href={safetyCtaURL}
+									target='_blank'
+								>
+									{strings.SAFE_EXPERIENCE.DESCRIPTION_CTA}
+								</ExternalLink>
+							) : null}
 						</DescriptionText>
 					)}
 				</Description>
 			</Conditional>
-			<KnowMore bannerType={type} isMobile={isMobile}>
+			<KnowMore
+				bannerType={type}
+				isMobile={isMobile}
+				hasExternalLink={safetyCtaURL}
+			>
 				{strings.SAFE_EXPERIENCE.CTA_TEXT}
 				<ChevronSvg className='chevron' />
 			</KnowMore>
@@ -211,8 +254,12 @@ SafeBanner.propTypes = {
 	openSafetyDetailsModal: PropTypes.func,
 };
 
+const mapStateToProps = state => ({
+	countryCode: getCurrentCountryCode(state),
+});
+
 const mapDispatchToProps = {
 	onOpenSafetyDetailsModal: openSafetyDetailsModal,
 };
 
-export default connect(null, mapDispatchToProps)(SafeBanner);
+export default connect(mapStateToProps, mapDispatchToProps)(SafeBanner);

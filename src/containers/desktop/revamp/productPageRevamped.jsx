@@ -464,8 +464,6 @@ class ProductPageElements extends ProductPageBase {
 										type={
 											SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE
 										}
-										heading={safetyBannerHeading}
-										description={safetyBannerDescription}
 									/>
 								</MarginTopWrapper>
 							</Conditional>

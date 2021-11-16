@@ -171,15 +171,9 @@ class CitiesPageElements extends React.Component {
 			setFetchNearbyCities,
 			handleSearchBarDropdown,
 			searchBarDropdownStatus,
-			countryCode,
 			nearByCityCodes,
 		} = this.props;
 
-		const safetyBannerDescription = getSafetyBannerDescription({
-			countryCode,
-			type: SAFETY_BANNERS_TYPE.CITY_PAGE,
-		});
-		const safetyBannerHeading = getSafetyBannerHeading(countryCode);
 		const linkTexts = [strings.BREADCRUMB_HOME, cityDisplayName];
 		const linkUrls = [getGlobalPageUrlAsPath({ lang }), ''];
 		const linkHrefs = [getGlobalPageUrlHref({ lang }), ''];
@@ -206,11 +200,7 @@ class CitiesPageElements extends React.Component {
 					<SpaceBlock space={0.8} />
 					<Conditional if={!isDigitalExperienceCity}>
 						<div className='core-column-container'>
-							<SafeBanner
-								type={SAFETY_BANNERS_TYPE.CITY_PAGE}
-								heading={safetyBannerHeading}
-								description={safetyBannerDescription}
-							/>
+							<SafeBanner type={SAFETY_BANNERS_TYPE.CITY_PAGE} />
 						</div>
 					</Conditional>
 					<SpaceBlock space={!isDigitalExperienceCity ? 1.2 : 3.2} />

@@ -94,7 +94,6 @@ import { selectedSeatsValidationDetails } from 'Reducers/selectedSeatsValidation
 import { discountedFutures } from 'Reducers/discountedFutures';
 import { creditsDiscountedSlabs } from 'Reducers/creditsDiscountedSlabs';
 import { read, write } from 'Utils/localStoreUtils';
-import { getSafetyBannerDescription } from 'Utils/safetyLabelUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
@@ -437,7 +436,6 @@ class ConfirmationPage extends React.Component {
 			productTags,
 			logoConfig,
 			originalTimezone,
-			countryCode,
 		} = this.props;
 		const {
 			faq,
@@ -500,11 +498,6 @@ class ConfirmationPage extends React.Component {
 				/>
 			);
 		}
-
-		const safetyBannerDescription = getSafetyBannerDescription({
-			countryCode,
-			type: SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE,
-		});
 
 		return (
 			<ProductBookingWrapper className='product-booking-wrapper'>
@@ -570,8 +563,6 @@ class ConfirmationPage extends React.Component {
 							<div className='safe-banner-wrapper'>
 								<SafeBanner
 									type={SAFETY_BANNERS_TYPE.EXPERIENCE_PAGE}
-									heading={strings.SAFE_EXPERIENCE.HEADING}
-									description={safetyBannerDescription}
 								/>
 							</div>
 						</Conditional>

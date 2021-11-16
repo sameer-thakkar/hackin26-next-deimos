@@ -17,7 +17,6 @@ import { getProductPageTitle, getTourCityCode } from 'Utils/productUtils';
 import {
 	getBooking,
 	getCitiesMap,
-	getCurrentCountryCode,
 	getHost,
 	getSandboxID,
 	getSelectedVariantId,
@@ -152,7 +151,6 @@ const mapStateToProps = (state, ownProps) => {
 		cookies: fromJS(ownProps.cookies),
 		booking: getBooking(state, String(id)),
 		variantId: getSelectedVariantId(state, String(id)),
-		countryCode: getCurrentCountryCode(state),
 	};
 };
 

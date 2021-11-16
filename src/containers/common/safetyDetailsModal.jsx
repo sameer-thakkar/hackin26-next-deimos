@@ -302,14 +302,20 @@ class SafetyDetailsModal extends Component {
 								if={countryCode === COUNTRY_CODES.FR.ISO2}
 							>
 								<AttentionStrip>
-									{strings.SAFE_EXPERIENCE.EU_DESCRIPTION}
+									{
+										strings.SAFE_EXPERIENCE.EU_DESCRIPTION
+											.TEXT
+									}
 								</AttentionStrip>
 							</Conditional>
 							<Conditional
 								if={countryCode === COUNTRY_CODES.IT.ISO2}
 							>
 								<AttentionStrip>
-									{strings.SAFE_EXPERIENCE.IT_DESCRIPTION}
+									{
+										strings.SAFE_EXPERIENCE.IT_DESCRIPTION
+											.TEXT
+									}
 								</AttentionStrip>
 							</Conditional>
 							<SubHeading

@@ -15,6 +15,11 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 /* Assets */
 import { GreenShieldSvg } from 'Assets/svg/feedPage';
+import {
+	getSafetyBannerDescription,
+	getSafetyBannerHeading,
+} from 'Utils/safetyLabelUtils';
+import { getCurrentCityCode, getCurrentCountryCode } from 'Utils/stateUtils';
 
 const StyledSafeBanner = styled.div`
 	background-color: ${colors.GREY_DS.G8};
@@ -140,6 +145,14 @@ const KnowMore = styled.div`
 	}
 `;
 
+const ExternalLink = styled.a`
+	&& {
+		text-decoration: underline;
+		color: ${colors.GREY_DS.G2};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+	}
+`;
+
 const getDescriptionText = description =>
 	Object.entries(description).map(([key, text]) => {
 		const isBoldSection = key === Object.keys(description)[1];
@@ -155,12 +168,20 @@ const getDescriptionText = description =>
 	});
 
 const SafeBanner = ({
-	heading,
-	description,
 	type,
 	isMobile = false,
 	onOpenSafetyDetailsModal,
+	countryCode,
+	cityCode,
 }) => {
+	const { TEXT: description, CTA_URL: safetyCtaURL } =
+		getSafetyBannerDescription({
+			countryCode,
+			type,
+			cityCode,
+		});
+	const heading = getSafetyBannerHeading(countryCode);
+
 	return (
 		<StyledSafeBanner
 			bannerType={type}
@@ -180,12 +201,25 @@ const SafeBanner = ({
 							isMobile={isMobile}
 							className='description-text'
 						>
-							{description}
+							{description}{' '}
+							{safetyCtaURL ? (
+								<ExternalLink
+									onClick={e => {
+										e.stopPropagation();
+									}}
+									href={safetyCtaURL}
+									target='_blank'
+								>
+									{strings.SAFE_EXPERIENCE.DESCRIPTION_CTA}
+								</ExternalLink>
+							) : null}
 						</DescriptionText>
 					)}
-					<KnowMore bannerType={type} isMobile={isMobile}>
-						{strings.SAFE_EXPERIENCE.CTA_TEXT}
-					</KnowMore>
+					<Conditional if={!safetyCtaURL}>
+						<KnowMore bannerType={type} isMobile={isMobile}>
+							{strings.SAFE_EXPERIENCE.CTA_TEXT}
+						</KnowMore>
+					</Conditional>
 				</Description>
 			</Conditional>
 		</StyledSafeBanner>
@@ -200,8 +234,13 @@ SafeBanner.propTypes = {
 	openSafetyDetailsModal: PropTypes.func,
 };
 
+const mapStateToProps = state => ({
+	countryCode: getCurrentCountryCode(state),
+	cityCode: getCurrentCityCode(state),
+});
+
 const mapDispatchToProps = {
 	onOpenSafetyDetailsModal: openSafetyDetailsModal,
 };
 
-export default connect(null, mapDispatchToProps)(SafeBanner);
+export default connect(mapStateToProps, mapDispatchToProps)(SafeBanner);

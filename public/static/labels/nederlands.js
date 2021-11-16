@@ -423,10 +423,8 @@ export const NL = {
 	// bookingSummaryCard.jsx
 	CP_RECEIVE_CASHBACK: 'Je ontvangt {0} cashback',
 	CP_CASHBACK_DESCRIPTION: {
-		line1:
-			'Deze ervaring komt met een cashback beloningsaanbieding ter waarde van',
-		line2:
-			'Je cashback zal automatisch worden bijgeschreven op je Headout account en kan worden gebruikt voor elke toekomstige reservering.',
+		line1: 'Deze ervaring komt met een cashback beloningsaanbieding ter waarde van',
+		line2: 'Je cashback zal automatisch worden bijgeschreven op je Headout account en kan worden gebruikt voor elke toekomstige reservering.',
 		line3: 'Je moet ingelogd zijn om deze aanbieding te verzilveren.',
 	},
 	CP_BILLABLE: {
@@ -726,8 +724,7 @@ export const NL = {
 		},
 		INVITE_SECTION: {
 			TITLE: 'Deel en nodig je vrienden uit!',
-			TEXT:
-				'Geef een vriend $10 op Headout en ontvang $10 wanneer ze bij ons reserveren.',
+			TEXT: 'Geef een vriend $10 op Headout en ontvang $10 wanneer ze bij ons reserveren.',
 			INVITE_FRIENDS: 'Nodig Vrienden uit',
 		},
 		HELP_SECTION: {
@@ -739,8 +736,7 @@ export const NL = {
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: 'Headout Credits',
-				NOTE:
-					'Je hebt nul credits. Begin met het kopen van ervaringen op Headout en ontvang credits. Zo simpel is het!',
+				NOTE: 'Je hebt nul credits. Begin met het kopen van ervaringen op Headout en ontvang credits. Zo simpel is het!',
 			},
 			INFO: {
 				TITLE: 'Hoe werken Headout-credits?',
@@ -807,10 +803,8 @@ export const NL = {
 	CPCOR_LIMITED_AVAILABILITY: {
 		header: 'Kaartjes voor deze datum zijn bijna uitverkocht',
 		content: {
-			line1:
-				'Vanwege de grote vraag naar dit evenement kunt u contact opnemen met ons speciale contactcentrum via de onderstaande opties',
-			line2:
-				'Ons vriendelijke team kan bevestigen welke kaartjes nog beschikbaar zijn en dit voor je kunnen reserveren',
+			line1: 'Vanwege de grote vraag naar dit evenement kunt u contact opnemen met ons speciale contactcentrum via de onderstaande opties',
+			line2: 'Ons vriendelijke team kan bevestigen welke kaartjes nog beschikbaar zijn en dit voor je kunnen reserveren',
 			line3: 'Er is geen wachttijd als je belt',
 		},
 	},
@@ -1011,8 +1005,7 @@ export const NL = {
 			HEADING: 'Verifieer de extra kosten',
 			FAIL_HEADING:
 				'Sorry, het ingevoerde bedrag voor de verificatie was onjuist!',
-			TEXT:
-				'Voer het exacte verificatiebedrag in dat van uw kaart is afgeschreven.',
+			TEXT: 'Voer het exacte verificatiebedrag in dat van uw kaart is afgeschreven.',
 			NOTE_TEXT:
 				'U moet de extra kosten opgeven die op uw kaart zijn gemaakt voor de verificatie en niet de oorspronkelijke betaling die u voor de ervaring heeft gedaan.',
 			FAIL_TEXT:
@@ -1207,10 +1200,8 @@ export const NL = {
 	ATTRACTION_TRACKER_PAGE: {
 		HEADING: 'Live status: Belangrijke Attracties over de hele Wereld',
 		CONTENT: {
-			TOP:
-				'Dit is een lijst met alle belangrijke attracties en culturele hotspots in de wereld en hun huidige status. Themaparken, musea en attracties in onder andere Japan, Australië, Italië en meer beginnen zich open te stellen met nieuwe ticketing- en veiligheidsrichtlijnen.',
-			MIDDLE:
-				'Hoewel sommige iconische hotspots nog gesloten zijn, kunnen we niet wachten tot ze groen licht krijgen om weer te openen. En als dat het geval is, kun je er zeker van zijn dat Headout er is om je te helpen het beste ervan te ervaren.',
+			TOP: 'Dit is een lijst met alle belangrijke attracties en culturele hotspots in de wereld en hun huidige status. Themaparken, musea en attracties in onder andere Japan, Australië, Italië en meer beginnen zich open te stellen met nieuwe ticketing- en veiligheidsrichtlijnen.',
+			MIDDLE: 'Hoewel sommige iconische hotspots nog gesloten zijn, kunnen we niet wachten tot ze groen licht krijgen om weer te openen. En als dat het geval is, kun je er zeker van zijn dat Headout er is om je te helpen het beste ervan te ervaren.',
 			END: 'Blijf tot die tijd veilig en gezond.',
 		},
 		OPEN_IN_NEW_TAB: 'Open in een nieuw tabblad',
@@ -1219,8 +1210,7 @@ export const NL = {
 	},
 	HEADOUT_FROM_HOME: {
 		TITLE: 'Verveeld binnen? Geen zorgen.',
-		DESC:
-			'We hebben een manier gevonden om van huis te gaan en de wereld vanaf je bank te zien.',
+		DESC: 'We hebben een manier gevonden om van huis te gaan en de wereld vanaf je bank te zien.',
 		CTA: 'NEEM ME MEE',
 	},
 	GIFT_CREDIT_SECTION: {
@@ -1322,29 +1312,24 @@ export const NL = {
 		FAQ_QUESTIONS: {
 			WHAT_IS_HEADOUT: {
 				QUESTION: 'Wat is Headout?',
-				ANSWER:
-					'Het ervaren van de wereld waarin we leven is van fundamenteel belang voor ons collectieve geluk. Headout is een online ervaringenplatform en het is onze missie om deze wereld van geluk toegankelijk te maken. Dat doen we door hoogwaardige ervaringen te verbinden met mensen over de hele wereld, waardoor ze de kans krijgen om te worden vermaakt en geïnspireerd.',
+				ANSWER: 'Het ervaren van de wereld waarin we leven is van fundamenteel belang voor ons collectieve geluk. Headout is een online ervaringenplatform en het is onze missie om deze wereld van geluk toegankelijk te maken. Dat doen we door hoogwaardige ervaringen te verbinden met mensen over de hele wereld, waardoor ze de kans krijgen om te worden vermaakt en geïnspireerd.',
 			},
 			REDEEM_CREDITS: {
 				QUESTION: 'Hoe kun je je credits inwisselen of gebruiken?',
-				ANSWER:
-					'Wanneer je credits koopt, ontvang je een e-mail met instructies hoe je deze in kunt wisselen. De credits worden onmiddellijk aan je account toegevoegd en kunnen worden gebruikt om overal en altijd elke ervaring te kopen. Vrij van voorwaarden.',
+				ANSWER: 'Wanneer je credits koopt, ontvang je een e-mail met instructies hoe je deze in kunt wisselen. De credits worden onmiddellijk aan je account toegevoegd en kunnen worden gebruikt om overal en altijd elke ervaring te kopen. Vrij van voorwaarden.',
 			},
 			SEND_AS_GIFT: {
 				QUESTION:
 					'Als ik het als cadeau verstuur, hoe wordt het dan bezorgd?',
-				ANSWER:
-					'Als je de cadeau-optie kiest, kun je de naam en het e-mailadres toevoegen van de persoon aan wie je deze cadeau wilt doen. Ze ontvangen een e-mail van Headout met de cadeaugegevens en instructies voor het gebruik ervan. Jij ontvangt een e-mail ter bevestiging van de aankoop en levering van het geschenk.',
+				ANSWER: 'Als je de cadeau-optie kiest, kun je de naam en het e-mailadres toevoegen van de persoon aan wie je deze cadeau wilt doen. Ze ontvangen een e-mail van Headout met de cadeaugegevens en instructies voor het gebruik ervan. Jij ontvangt een e-mail ter bevestiging van de aankoop en levering van het geschenk.',
 			},
 			EXPIRY: {
 				QUESTION: 'Verlopen deze credits?',
-				ANSWER:
-					'Nee, je kunt ze op elk moment inwisselen en gebruiken.',
+				ANSWER: 'Nee, je kunt ze op elk moment inwisselen en gebruiken.',
 			},
 			TERMS_AND_CONDITION: {
 				QUESTION: 'Wat zijn de voorwaarden?',
-				ANSWER:
-					'Geen. Het enige waar je op moet letten, is dat je je credits pas vanaf 4 weken na aankoop kunt inwisselen.',
+				ANSWER: 'Geen. Het enige waar je op moet letten, is dat je je credits pas vanaf 4 weken na aankoop kunt inwisselen.',
 			},
 			CHAT: {
 				QUESTION: 'Waar kan ik meer antwoorden vinden?',
@@ -1457,26 +1442,22 @@ export const NL = {
 				WORKING: {
 					QUESTION:
 						'Wat houdt de optie "Reserveer nu, ga wanneer jij dat wilt" in?',
-					ANSWER:
-						'Headout biedt je nu het comfort om je favoriete ervaringen, attracties en entertainmentkaartjes te reserveren zonder dat je je aan de datum en tijd hoeft te houden. Je kunt nu de in aanmerking komende producten kopen op Headout.com en ervoor kiezen om de ervaring te hebben op een toekomstige datum tot 31 december 2021. Alle producten onder deze optie hebben speciale kortingen. Als je eenmaal klaar bent om te reizen en de gekochte producten te ervaren, kun je de reservering gebruiken door een specifieke datum en tijd te kiezen voor de betreffende ervaring via Headout.com.',
+					ANSWER: 'Headout biedt je nu het comfort om je favoriete ervaringen, attracties en entertainmentkaartjes te reserveren zonder dat je je aan de datum en tijd hoeft te houden. Je kunt nu de in aanmerking komende producten kopen op Headout.com en ervoor kiezen om de ervaring te hebben op een toekomstige datum tot 31 december 2021. Alle producten onder deze optie hebben speciale kortingen. Als je eenmaal klaar bent om te reizen en de gekochte producten te ervaren, kun je de reservering gebruiken door een specifieke datum en tijd te kiezen voor de betreffende ervaring via Headout.com.',
 				},
 				DATE_TIME: {
 					QUESTION:
 						'Hoe kan ik de optie "Reserveer nu, ga wanneer jij dat wilt" op Headout.com kopen of gebruiken? Welke producten komen in aanmerking voor deze optie? ',
-					ANSWER:
-						'Voor in aanmerking komende producten op Headout.com kunt u op de website de optie “Reserveer nu, ga wanneer jij dat wilt” kiezen. Je hoeft niet meteen de datum en tijd van je bezoek te selecteren. Je kunt altijd op een later tijdstip elke gewenste tijd en datum kiezen.',
+					ANSWER: 'Voor in aanmerking komende producten op Headout.com kunt u op de website de optie “Reserveer nu, ga wanneer jij dat wilt” kiezen. Je hoeft niet meteen de datum en tijd van je bezoek te selecteren. Je kunt altijd op een later tijdstip elke gewenste tijd en datum kiezen.',
 				},
 				USAGE: {
 					QUESTION:
 						'Wanneer kan ik de optie "Reserveer nu, ga wanneer jij dat wilt"-reserveringen gebruiken?',
-					ANSWER:
-						'Je kunt gebruik maken van deze reserveringen door de datum en het tijdstip van je bezoek op elk gewenst moment na 30 dagen vanaf de aankoopdatum of de openingsdatum van de locatie vast te leggen.',
+					ANSWER: 'Je kunt gebruik maken van deze reserveringen door de datum en het tijdstip van je bezoek op elk gewenst moment na 30 dagen vanaf de aankoopdatum of de openingsdatum van de locatie vast te leggen.',
 				},
 				CANCEL: {
 					QUESTION:
 						'Wat is het annuleringsbeleid voor deze reserveringen?',
-					ANSWER:
-						'Je kunt de reserveringen die zijn gemaakt onder de optie "Reserveer nu, ga wanneer jij dat wilt" niet wijzigen of annuleren.',
+					ANSWER: 'Je kunt de reserveringen die zijn gemaakt onder de optie "Reserveer nu, ga wanneer jij dat wilt" niet wijzigen of annuleren.',
 				},
 			},
 			BULLETS_POINT: {
@@ -1507,8 +1488,7 @@ export const NL = {
 		LEARN_MORE: 'Meer Info',
 		CONFIRMATION_PAGE: {
 			VISIT: 'Bezoek elk moment tot {0}.',
-			BANNER:
-				'We sturen je een e-mail met een link om een datum en tijd te kiezen binnen de komende 30 dagen of nadat de locatie opengaat voor bezoekers.',
+			BANNER: 'We sturen je een e-mail met een link om een datum en tijd te kiezen binnen de komende 30 dagen of nadat de locatie opengaat voor bezoekers.',
 			NEXT_STEPS: 'Vervolgstappen',
 			PITCH: {
 				LINK: {
@@ -1531,15 +1511,32 @@ export const NL = {
 		EU_HEADING: 'EU COVID-certificaat vereist',
 		EU_PREFIX: 'Opmerking: ',
 		IT_PREFIX: 'Opmerking: ',
-		IT_DESCRIPTION:
-			'Vanaf 6 augustus moeten alle bezoekers ouder dan 11 jaar een Groene Pas of een EU COVID Certificaat tonen.',
-		EU_DESCRIPTION:
-			'Vanaf 21 juli moeten alle bezoekers ouder dan 12 jaar een EU COVID-certificaat kunnen tonen.',
+		DESCRIPTION_CTA: 'Meer weten.',
+		IT_DESCRIPTION: {
+			TEXT: 'Vanaf 6 augustus 2021 moeten alle bezoekers van 11 jaar en ouder een Green Pass of EU COVID Certificaat kunnen tonen.',
+		},
+		EU_DESCRIPTION: {
+			TEXT: 'Vanaf 21 juli 2021 moeten alle bezoekers van 12 jaar en ouder een EU COVID Certificaat kunnen tonen.',
+		},
+		AU_DESCRIPTION: {
+			TEXT: 'Bezoekers van 16 jaar en ouder moeten een COVID-19 vaccinatiebewijs of medische vrijstelling kunnen tonen.',
+		},
+		SG_DESCRIPTION: {
+			TEXT: 'Vanaf 13 oktober 2021 mogen alleen volledig gevaccineerde bezoekers in groepen van 2 naar binnen. Je moet voor binnenkomst een bewijs van vaccinatiestatus, een recent negatief COVID-19 testresultaat, en/of een documenten ter bewijs van herstel laten zien.',
+		},
+		NL_DESCRIPTION: {
+			TEXT: 'Bezoekers van 13 jaar en ouder zijn verplicht een COVID Certificaat (digitaal of geprint) te tonen waaruit blijkt dat je gevaccineerd, negatief getest, of onlangs hersteld bent van COVID-19. Het dragen van een gezichtsmasker is verplicht.',
+		},
+		BERLIN_DESCRIPTION: {
+			TEXT: 'Het 2G-reglement is van toepassing: alleen volledig gevaccineerde en herstelde bezoekers met een bewijs van genezing krijgen toegang. Bezoekers jonger dan 18 jaar of zij die om medische redenen niet gevaccineerd kunnen worden, dienen bij de ingang een negatief resultaat van de COVID-test te overleggen. Personen die om medische redenen niet gevaccineerd kunnen worden, moeten bij de ingang tevens hun onmogelijkheid tot vaccinatie aantonen aan de hand van een medisch certificaat.',
+		},
+		AT_DESCRIPTION: {
+			TEXT: 'De 2G voorschriften zijn van toepassing: toegang tot accommodaties, culturele instellingen, restaurants/bars en andere plekken is alleen mogelijk met een bewijs van volledige vaccinatie of eerdere besmetting. Een negatieve Covid-19 test is niet langer voldoende.',
+		},
 		GENERAL_DESCRIPTION: {
 			START: 'Headout presenteert ',
 			MID: 'Veilige Ervaringen',
-			END:
-				'. Elke ervaring met deze badge voldoet aan de beste veiligheidsnormen volgens de WHO-richtlijnen.',
+			END: '. Elke ervaring met deze badge voldoet aan de beste veiligheidsnormen volgens de WHO-richtlijnen.',
 		},
 		CTA_TEXT: 'Details omtrent Veiligheid',
 		EXPERIENCE_DESCRIPTION:
@@ -1653,8 +1650,7 @@ export const NL = {
 	},
 	REFERRAL_PAGE: {
 		GET_INSPIRED_SECTION: {
-			TITLE:
-				'Laat je inspireren door deze geweldige ervaringen op Headout',
+			TITLE: 'Laat je inspireren door deze geweldige ervaringen op Headout',
 			TITLE_MOBILE: 'Laat je inspireren',
 		},
 		CITY_CARDS_SECTION: {
@@ -1691,8 +1687,7 @@ export const NL = {
 		HEADOUT_DESCRIPTION: {
 			TITLE: 'Headout is:',
 			PITCH_1: {
-				TEXT:
-					'Een {0} platform dat maandelijks door {1} mensen wordt gebruikt',
+				TEXT: 'Een {0} platform dat maandelijks door {1} mensen wordt gebruikt',
 				SPECIAL_TEXT_0: 'betrouwbaar',
 				SPECIAL_TEXT_1: '+100K',
 			},
@@ -1705,8 +1700,7 @@ export const NL = {
 				SPECIAL_TEXT_0: 'het laatste moment',
 			},
 			PITCH_4: {
-				TEXT:
-					'Een manier om {0} ervaringen te {1} en er mee in contact komen',
+				TEXT: 'Een manier om {0} ervaringen te {1} en er mee in contact komen',
 				SPECIAL_TEXT_0: 'meer dan 10.000',
 				SPECIAL_TEXT_1: 'ontdekken',
 			},

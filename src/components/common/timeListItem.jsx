@@ -16,6 +16,7 @@ import {
 } from 'Constants/constants';
 import TYPE_LABELS from 'Static/typography/labels';
 import TourSchedule from 'Components/desktop/tourSchedule';
+import { LightningSvg } from 'Assets/svg/desktop/lightning';
 
 const TimeListWrapper = styled.div`
 	display: grid;
@@ -315,7 +316,7 @@ const TimeListItem = ({
 				return (
 					<Booster className={`time-slot-booster`}>
 						<span role='img' aria-label='limited icon'>
-							🔥
+							<LightningSvg height='14' width='14' />
 						</span>
 						{remaining === 1
 							? strings.VPVI_TICKET_LEFT
