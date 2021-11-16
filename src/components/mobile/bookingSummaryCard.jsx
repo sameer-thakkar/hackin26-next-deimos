@@ -17,7 +17,7 @@ import {
 	getProductTags,
 	getUser,
 } from 'Utils/stateUtils';
-import { formatPrice } from 'Utils/gen';
+import { formatPrice, truncateWithEllipsis } from 'Utils/gen';
 import {
 	getConstructedDateTimeData,
 	getPeopleDescription,
@@ -321,6 +321,7 @@ const DateTicketTypeContainer = styled.div`
 	margin: 2.4rem;
 	display: grid;
 	grid-row-gap: 1.2rem;
+
 	&:empty {
 		display: none;
 	}
@@ -330,6 +331,7 @@ const TotalPayableWrapper = styled.div`
 	display: grid;
 	grid-template-columns: auto auto;
 	justify-content: space-between;
+
 	.payable-value,
 	.payable-title {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -359,13 +361,15 @@ const BreakupLabel = styled.div`
 	grid-gap: 0.8rem;
 	align-items: center;
 	color: ${colors.GREY['44']};
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+
 	&.tea-green {
 		color: ${colors.GREEN_3};
 		path {
 			fill: ${colors.GREEN_3};
 		}
 	}
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+
 	${({ hasIcon }) =>
 		hasIcon
 			? `
@@ -398,22 +402,26 @@ const IconTextWrapper = styled.div`
 
 const BreakupValue = styled.div`
 	color: ${colors.GREY['44']};
+	${getFontDetailsByLabel(TYPE_LABELS.TABLE_MEDIUM)};
+
 	&.tea-green {
 		color: ${colors.GREEN_3};
 	}
-	${getFontDetailsByLabel(TYPE_LABELS.TABLE_MEDIUM)};
 `;
 
 const BoosterContainer = styled.div`
 	display: grid;
 	grid-row-gap: 1.6rem;
-	padding: 2.4rem 0;
+	padding: 2.4rem 0 0;
 	border-top: 1px solid ${colors.GREY['E2']};
-	border-bottom: 1px solid ${colors.GREY['E2']};
 	margin: 2.4rem;
 
 	${({ hasCVRBooster }) =>
 		!hasCVRBooster ? `border-bottom: none; padding: 0;` : ''};
+
+	&:last-child {
+		border-bottom: none;
+	}
 `;
 
 const Booster = styled.div`
@@ -421,10 +429,12 @@ const Booster = styled.div`
 	grid-template-columns: 1.4rem auto;
 	grid-column-gap: 0.8rem;
 	align-items: center;
+
 	svg {
 		height: 1.4rem;
 		width: 1.4rem;
 	}
+
 	span {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	}
@@ -433,11 +443,12 @@ const Booster = styled.div`
 const EditLink = styled.a`
 	align-self: start;
 	text-align: right;
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
+	line-height: 2rem; // overriden to center the element with IconTextWrapper's first line.
+
 	&& {
 		color: ${colors.BEACH};
 	}
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
-	line-height: 2rem; // overriden to center the element with IconTextWrapper's first line.
 `;
 
 class BookingSummaryCardElements extends React.PureComponent {
@@ -786,7 +797,10 @@ class BookingSummaryCardElements extends React.PureComponent {
 						</TourNumber>
 						<TourName>
 							<LSpan className='tour-name-text'>
-								{getPrefixedTourName(tour)}
+								{truncateWithEllipsis({
+									text: getPrefixedTourName(tour),
+									limit: 38,
+								})}
 							</LSpan>
 						</TourName>
 						<EditButton onClick={() => this.editSelection(tourId)}>

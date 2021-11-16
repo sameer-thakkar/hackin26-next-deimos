@@ -20,16 +20,16 @@ import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
 const CustomTourFieldsWrapper = styled.div`
-	width: calc(50% - 12px);
+	width: 100%;
 
 	@media (max-width: 768px) {
-		width: 100%;
 		margin-bottom: 2.4rem;
 	}
 `;
 
 const FieldWrapper = styled.div`
 	margin-top: 4rem;
+	width: calc(50% - 12px);
 	display: flex;
 	flex-direction: column;
 	justify-content: flex-end;
@@ -40,8 +40,16 @@ const FieldWrapper = styled.div`
 
 	@media (max-width: 768px) {
 		width: 100%;
-		margin-top: 0;
+		margin-top: 2.4rem;
 		margin-right: 0;
+	}
+`;
+
+const GuestFieldsContainer = styled.div`
+	@media (min-width: 768px) {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
 	}
 `;
 
@@ -51,9 +59,12 @@ const GuestTitle = styled.div`
 	color: ${colors.GREY['44']};
 
 	@media (max-width: 768px) {
-		margin-top: 0;
+		margin-top: 3.2rem;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-		padding-bottom: 0.8rem;
+
+		&:first-child {
+			margin-top: 1.6rem;
+		}
 	}
 `;
 
@@ -209,7 +220,9 @@ const CustomTourFields = ({
 				>
 					<GuestTitle>{strings.PRIMARY_GUEST}</GuestTitle>
 				</Conditional>
-				{primaryGuestFields}
+				<GuestFieldsContainer>
+					{primaryGuestFields}
+				</GuestFieldsContainer>
 			</>
 		);
 	};
@@ -235,9 +248,11 @@ const CustomTourFields = ({
 							guestIndex + 2,
 						)}
 				</GuestTitle>
-				{guest.map((field, index) =>
-					getField(field, index, guestIndex + 1),
-				)}
+				<GuestFieldsContainer>
+					{guest.map((field, index) =>
+						getField(field, index, guestIndex + 1),
+					)}
+				</GuestFieldsContainer>
 			</>
 		));
 	};

@@ -855,7 +855,10 @@ class CustomFields extends React.Component {
 					<GuestTitle>{strings.PRIMARY_GUEST}</GuestTitle>
 				</Conditional>
 				<ContainerItem tailwind='w-full mt-1.5'>
-					<Container tailwind='w-full flex-col'>
+					<Container
+						tailwind='w-full flex-col'
+						style={{ marginBottom: '-24px' }}
+					>
 						{primaryCustomerFormData}
 					</Container>
 				</ContainerItem>
@@ -907,6 +910,7 @@ class CustomFields extends React.Component {
 						<Container
 							tailwind='flex-wrap w-full'
 							justify='between'
+							style={{ marginBottom: '-24px' }}
 						>
 							{customer.map((field, index) =>
 								this.getFieldHTML(
