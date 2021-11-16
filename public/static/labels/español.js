@@ -1569,7 +1569,7 @@ export const ES = {
 			TEXT: 'Los visitantes mayores de 13 años deben presentar un certificado COVID (digital o impreso) que demuestre que han sido vacunados, o bien una prueba con un resultado negativo o prueba de recuperación reciente de COVID-19. Es obligatorio llevar una mascarilla facial.',
 		},
 		BERLIN_DESCRIPTION: {
-			TEXT: 'Se aplican las normas "2G": solo se permitirá el acceso a los visitantes totalmente vacunados y a los visitantes con prueba de recuperación de la enfermedad. Las personas menores de 18 años o las que no puedan vacunarse por razones médicas deberán presentar a la entrada un resultado negativo de la prueba COVID. En el caso de las personas que no puedan vacunarse por motivos médicos, deberán también presentar a la entrada un certificado médico que demuestre su imposibilidad de vacunarse. Más información.',
+			TEXT: 'Se aplican las normas "2G": solo se permitirá el acceso a los visitantes totalmente vacunados y a los visitantes con prueba de recuperación de la enfermedad. Las personas menores de 18 años o las que no puedan vacunarse por razones médicas deberán presentar a la entrada un resultado negativo de la prueba COVID. En el caso de las personas que no puedan vacunarse por motivos médicos, deberán también presentar a la entrada un certificado médico que demuestre su imposibilidad de vacunarse.',
 		},
 		AT_DESCRIPTION: {
 			TEXT: 'Se aplican las normas ""2G"": el acceso al alojamiento, a las instituciones culturales y a los restaurantes/bares, entre otros, solo es posible con una prueba de vacunación completa o prueba de recuperación de la enfermedad. Una prueba COVID-19 negativa ya no es suficiente.',
