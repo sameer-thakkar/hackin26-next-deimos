@@ -330,6 +330,10 @@ const TimeListItem = ({
 		return null;
 	};
 
+	const durationText = duration
+		? strings.formatString(strings.VPVD_FIXED, duration)
+		: null;
+
 	return (
 		<TimeListWrapper
 			isActive={isActive}
@@ -375,17 +379,15 @@ const TimeListItem = ({
 
 				<Conditional
 					if={
+						durationText &&
 						!singleTimeSlotMode &&
-						duration &&
 						inventoryType?.endsWith(
 							INVENTORY_DURATION_TYPE.FIXED_DURATION,
 						)
 					}
 				>
 					<SlotInfo>
-						<span className='slot-info-text'>
-							{strings.formatString(strings.VPVD_FIXED, duration)}
-						</span>
+						<span className='slot-info-text'>{durationText}</span>
 					</SlotInfo>
 				</Conditional>
 			</div>

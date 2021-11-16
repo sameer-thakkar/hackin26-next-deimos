@@ -60,7 +60,8 @@ const DateTimeWrapper = styled.div`
 
 	.list {
 		.list-item {
-			height: 6.8rem !important;
+			height: unset !important;
+			border: none;
 		}
 	}
 
