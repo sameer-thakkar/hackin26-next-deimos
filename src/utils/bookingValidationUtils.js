@@ -1,28 +1,24 @@
 import { strings } from 'Constants/strings';
-
 import { parsePhoneNumberFromString } from 'libphonenumber-js/mobile';
-
 import {
 	FIELD_NAME,
 	MAX_LENGTH_FOR_PHONE_NUMBER,
 	PAYMENT_METHOD,
 } from 'Constants/constants';
-
-import { getCommonTourUserFields } from './bookingUtils';
-
+import { getCommonTourUserFields } from 'Utils/bookingUtils';
 import {
 	checkEmail,
 	checkFullName,
 	getCustomerCount,
 	getFieldId,
+	getInvalidCustomFields,
 	getTotalPassengersFromBooking,
 	getUserFieldErrorMessage,
 	UNKNOWN_ERROR,
 	validateCardDetailsInBookingData,
 	validatePromoCodeInBookingData,
-} from './validationUtils';
-
-import { isEmptyString } from './gen';
+} from 'Utils/validationUtils';
+import { isEmptyString } from 'Utils/gen';
 
 const isNumberExcludedFromValidation = (phoneNumber, startsWith, minDigits) => {
 	return !!(
@@ -122,6 +118,43 @@ export const validateUserFieldsInBookingData = (booking, isCombo) => {
 			}
 		});
 	});
+	if (isCombo) {
+		const { comboSelections } = booking;
+		const invalidCustomFields = comboSelections
+			?.valueSeq()
+			.map(tourSelections =>
+				getInvalidCustomFields(tourSelections.get('tourUserFields')),
+			)
+			?.flatten(2);
+		invalidCustomFields.toJS().forEach(field => {
+			const {
+				value: fieldValue,
+				name: fieldName,
+				countryDialCode,
+				unFormattedValue,
+				required,
+			} = field;
+
+			const fieldId = getFieldId(field);
+			const validationFunc = getUserFieldValidationFunc(field);
+			const errorMsg = getUserFieldErrorMessage(field);
+			const error = (
+				fieldValue && fieldName === FIELD_NAME.PHONE
+					? checkPhoneNumberValidity({
+							value: unFormattedValue,
+							countryDialCode,
+							phoneNumber: fieldValue,
+					  })
+					: validationFunc(fieldValue)
+			)
+				? ''
+				: errorMsg;
+			if (error && required) {
+				const isValid = !error;
+				errorsArray.push({ isValid, error, fieldId });
+			}
+		});
+	}
 	if (errorsArray.length) {
 		// for now send first error
 		return errorsArray[0];

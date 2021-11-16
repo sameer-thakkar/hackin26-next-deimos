@@ -539,7 +539,7 @@ export const getAMPeopleProfile = ({ selectionMap, groupSize }) => {
 		groupSize > 0 ? PROFILE_TYPE.PER_GROUP : PROFILE_TYPE.PER_PERSON;
 	const groupProfile = getAMGroupProfile(groupSize);
 	const personProfiles = selectionMap
-		.entrySeq()
+		?.entrySeq()
 		.filter(x => x[1] > 0)
 		.map(x => getAMPersonProfile(x));
 	return new AMPeopleProfile(
@@ -808,6 +808,27 @@ export const getComboBreakupRequest = ({
 			? promoObject.get('promoCode')
 			: appliedPromoCode;
 
+	const hasEmptySelections = tourIds.some(tourId => {
+		const tourSelections = comboSelections?.get(String(tourId));
+
+		if (!tourSelections) return true;
+
+		const {
+			selectedTourDate,
+			selectedTourTime,
+			tourSelectionMap,
+			tourGroupSize,
+		} = tourSelections;
+
+		return (
+			!selectedTourDate ||
+			!selectedTourTime ||
+			!(tourSelectionMap || tourGroupSize)
+		);
+	});
+
+	if (hasEmptySelections) return null;
+
 	const bookingDetails = tourIds.map(tourId => {
 		const tourSelections = comboSelections?.get(String(tourId));
 
@@ -819,6 +840,7 @@ export const getComboBreakupRequest = ({
 			tourSelectionMap,
 			tourGroupSize,
 		} = tourSelections;
+
 		const peopleProfile = getAMPeopleProfile({
 			selectionMap: tourSelectionMap,
 			groupSize: tourGroupSize,

@@ -10,8 +10,6 @@ import {
 	BOOKING_FLOW_TYPE,
 	COMBO_SUBSTEP,
 	COOKIE,
-	FIELD_LEVEL,
-	FIELD_NAME,
 	INITIAL_INVENTORY_DATE_RANGE,
 	INSTANT_CHECKOUT_TOUR_IDS,
 	PAGE_TYPE,
@@ -441,7 +439,7 @@ BookingFlow.getInitialProps = async ctx => {
 
 	if (isCombo && isServer) {
 		let selectionQuery = {};
-		const { tourIds, tours } = pricing;
+		const { tourIds } = pricing;
 		if (hasValidVariant(pricing, variantId)) {
 			selectionQuery = {
 				[QUERY_PARAM.VARIANT_ID]: variantId,
@@ -453,18 +451,6 @@ BookingFlow.getInitialProps = async ctx => {
 		let comboStep = 1;
 		let comboSubstep = COMBO_SUBSTEP.DATE_TIME;
 		let isEditFlow = false;
-		const customFieldTourIndex =
-			tours?.findIndex(tour =>
-				tour
-					?.get('userFields')
-					.some(
-						userField =>
-							(userField?.get('name') === FIELD_NAME.CUSTOM ||
-								userField?.get('level') ===
-									FIELD_LEVEL.ALL_CUSTOMER) &&
-							userField?.get('required'),
-					),
-			) ?? -1;
 
 		tourIds.forEach((tourId, index) => {
 			let tourSelectionQuery = {};
@@ -526,10 +512,7 @@ BookingFlow.getInitialProps = async ctx => {
 							isEditFlow = true;
 							return;
 						}
-						if (
-							comboStep === tourCount &&
-							customFieldTourIndex === -1
-						) {
+						if (comboStep === tourCount) {
 							stage = BOOKING_FLOW_STAGE.CHECKOUT;
 						}
 						if (comboStep === index + 1) {
@@ -550,9 +533,6 @@ BookingFlow.getInitialProps = async ctx => {
 			stage,
 			source: 'index',
 		});
-		if (customFieldTourIndex !== -1) {
-			comboStep = Math.min(comboStep, customFieldTourIndex + 1);
-		}
 
 		return {
 			helmetFunctions,

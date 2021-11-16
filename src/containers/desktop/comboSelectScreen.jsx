@@ -1,25 +1,80 @@
 import React from 'react';
+import Router, { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { connect } from 'react-redux';
-import { withRouter } from 'next/router';
+import { getFontDetailsByLabel } from '@headout/aer';
 import { getBooking, getHost, getPricing, getProduct } from 'Utils/stateUtils';
 import PageLoader from 'Components/common/pageLoader';
 import TourDetailsSelection from 'Components/desktop/tourDetailsSelection';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 import { getTourSelectionState } from 'Utils/bookingUtils';
-import { removePageQuery } from 'Utils/urlUtils';
-import { QUERY_PARAM } from 'Constants/constants';
+import {
+	getQueryObjectFromUrl,
+	getSanitizedTourPaxQuery,
+	removePageQuery,
+} from 'Utils/urlUtils';
+import {
+	BOOKING_FLOW_STAGE,
+	NOTIFY_TOAST_TYPES,
+	QUERY_PARAM,
+} from 'Constants/constants';
+import BookingCardCheckout from 'Containers/desktop/bookingCardCheckout';
+import { strings } from 'Constants/strings';
+import { validateTourPaxSelections } from 'Utils/validationUtils';
+import { notify } from 'Components/common/notify';
+import { trackEvent } from 'Utils/analytics';
+import {
+	getAnalyticsFlowType,
+	getBookingFlowRoutes,
+} from 'Utils/bookingFlowUtils';
+import TYPE_LABELS from 'Static/typography/labels';
+import colors from 'Static/typography/colors';
+import {
+	getBreakupObject,
+	getCurrency,
+	getPricePayable,
+} from 'Utils/breakupUtils';
+import { formatPrice } from 'Utils/gen';
+import fonts from 'Static/typography/fonts';
+import Conditional from 'Components/common/conditional';
 
 const ComboSelectScreenWrapper = styled.div``;
 
-const TourSelections = styled.div`
-	margin: 4.8rem 0 6rem;
+const PageWrapper = styled.div`
+	width: 120rem;
+	margin: 0 auto;
+	display: flex;
 `;
 
-const ComboSelectScreen = ({ pricing, product, booking, startingStep }) => {
-	const [currentStep, jumpToStep] = React.useState(startingStep || 1);
+const TourSelections = styled.div`
+	margin: 3.2rem 0 2rem;
+`;
 
+const NextButton = styled.button`
+	width: 40rem;
+	padding: 1.6rem 0;
+	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
+	font-family: ${fonts.HALYARD.DISPLAY};
+	background-color: ${colors.PURPS};
+	color: ${colors.WHITE};
+	border-radius: 4px;
+	cursor: pointer;
+`;
+
+const SidebarWrapper = styled.div`
+	width: 100%;
+	margin-top: 3.2rem;
+	margin-left: 2.4rem;
+`;
+
+const TotalPayable = styled.div`
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+	font-family: ${fonts.HALYARD.DISPLAY};
+	margin-bottom: 4.8rem;
+`;
+
+const ComboSelectScreen = ({ pricing, product, booking }) => {
 	React.useEffect(() => {
 		removePageQuery(QUERY_PARAM.EDIT_VARIANT_ID);
 	}, []);
@@ -31,12 +86,88 @@ const ComboSelectScreen = ({ pricing, product, booking, startingStep }) => {
 	const { id } = product;
 	const { tourIds } = pricing;
 
-	// early return if tour details section is not ready.
+	// Early return if the tour details section is not ready
 	if (
 		!pricing?.getIn(['sortedInventoryDatesByTour', tourIds?.first()])
 			?.length
 	)
 		return <PageLoader />;
+
+	const breakup = getBreakupObject(booking);
+	let totalPayable;
+	if (breakup) {
+		totalPayable = formatPrice(
+			getPricePayable(breakup),
+			getCurrency(breakup),
+		);
+	}
+
+	const handleNextClick = () => {
+		const hasInvalidSelections = tourIds.some(tourId => {
+			const selectionState = getTourSelectionState(booking, tourId);
+
+			if (!selectionState) return true;
+
+			const { tourSelectionMap, tourGroupSize } = selectionState;
+			if (!validateTourPaxSelections(tourSelectionMap, tourGroupSize)) {
+				notify.show(
+					strings.CP_VALIDATION_TEXT.SINGULAR,
+					NOTIFY_TOAST_TYPES.ERROR,
+					5000,
+				);
+
+				return true;
+			}
+		});
+
+		if (hasInvalidSelections) return;
+
+		trackEvent({
+			eventName: 'Select Screen Proceed To Payment CTA Clicked',
+			'Tour Group Id': id,
+			'Flow Type': getAnalyticsFlowType(pricing),
+		});
+
+		const url = window?.location.href || Router.asPath;
+		const currentQuery = getQueryObjectFromUrl(url);
+
+		const query = tourIds.reduce((query, tourId) => {
+			const selectionState = getTourSelectionState(booking, tourId);
+
+			if (!selectionState) return query;
+
+			const {
+				selectedTourDate,
+				selectedTourTime,
+				tourSelectionMap,
+				tourGroupSize,
+			} = selectionState;
+			const dateQueryParam = `${[QUERY_PARAM.DATE]}.${tourId}`;
+			const timeQueryParam = `${[QUERY_PARAM.TIME]}.${tourId}`;
+			const people = {
+				selectionMap: tourSelectionMap,
+				groupSize: tourGroupSize,
+			};
+
+			return {
+				...query,
+				[dateQueryParam]: selectedTourDate,
+				[timeQueryParam]: selectedTourTime,
+				...getSanitizedTourPaxQuery(people, tourId),
+			};
+		}, currentQuery);
+		const { lang } = Router.query;
+		const {
+			calculatedRoute: checkoutLink,
+			calculatedPagesRoute: checkoutRoute,
+		} = getBookingFlowRoutes({
+			id,
+			lang,
+			query,
+			stage: BOOKING_FLOW_STAGE.CHECKOUT,
+		});
+		Router.push(checkoutRoute, checkoutLink);
+	};
 
 	const tourLevelSelections = tourIds.map((tourId, index) => (
 		<TourDetailsSelection
@@ -44,17 +175,33 @@ const ComboSelectScreen = ({ pricing, product, booking, startingStep }) => {
 			tourId={tourId}
 			key={tourId}
 			pricing={pricing}
-			selectionState={getTourSelectionState(booking, tourId)}
 			index={index}
-			currentStep={currentStep}
-			jumpToStep={jumpToStep}
 		/>
 	));
 
 	return (
 		<ComboSelectScreenWrapper>
 			<BookingFlowHeader />
-			<TourSelections>{tourLevelSelections}</TourSelections>
+			<PageWrapper>
+				<TourSelections>
+					{tourLevelSelections}
+					<Conditional if={totalPayable}>
+						<TotalPayable>
+							{strings.CP_TOTAL_PAYABLE}: {totalPayable}
+						</TotalPayable>
+					</Conditional>
+					<NextButton onClick={handleNextClick}>
+						{strings.PROCEED_TO_PAYMENT}
+					</NextButton>
+				</TourSelections>
+				<SidebarWrapper>
+					<BookingCardCheckout
+						onBookNowClick={handleNextClick}
+						bookButtonText={strings.PROCEED_TO_PAYMENT}
+						isOnSelectPage={true}
+					/>
+				</SidebarWrapper>
+			</PageWrapper>
 		</ComboSelectScreenWrapper>
 	);
 };

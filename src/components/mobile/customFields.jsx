@@ -50,6 +50,7 @@ import Conditional from 'Components/common/conditional';
 import styled from 'styled-components';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import CustomTourFields from 'Components/common/customTourFields';
 
 const CustomFieldsWrapper = styled.div`
 	padding-top: 2rem;
@@ -863,10 +864,27 @@ class CustomFields extends React.Component {
 	};
 
 	getRemainingCustomerFieldsForm = () => {
-		const { booking } = this.props;
+		const {
+			booking,
+			forceValidate,
+			onSetTourUserDetails,
+			pricing: { tourIds },
+		} = this.props;
 		let userFields;
 		if (this.isCombo) {
-			return null;
+			return (
+				<>
+					{tourIds.toJS().map(tourId => (
+						<CustomTourFields
+							tourId={tourId}
+							key={tourId}
+							forceValidate={forceValidate}
+							booking={booking}
+							setUserDetails={onSetTourUserDetails}
+						/>
+					))}
+				</>
+			);
 		} else {
 			userFields = booking.get('userFields');
 		}

@@ -398,7 +398,7 @@ const VoucherConfirmation = ({
 	const { code } = getPricePayable(breakup)
 		? currency
 		: { code: pricePayableClientCurrencyCode };
-	const imageUrl = getImgixImageUrl(productImages.toJS()[0].url);
+	const imageUrl = getImgixImageUrl(productImages.toJS()[0]?.url);
 
 	const getTourSlotDetails = selectionState => {
 		let editSectionText = '';
@@ -516,14 +516,16 @@ const VoucherConfirmation = ({
 									</div>
 								</div>
 							</div>
-							<div className='product-image'>
-								<LazyImage
-									url={imageUrl}
-									width={104}
-									height={66}
-									alt={productName}
-								/>
-							</div>
+							<Conditional if={imageUrl}>
+								<div className='product-image'>
+									<LazyImage
+										url={imageUrl}
+										width={104}
+										height={66}
+										alt={productName}
+									/>
+								</div>
+							</Conditional>
 						</div>
 					</Conditional>
 					<Conditional if={isCombo}>

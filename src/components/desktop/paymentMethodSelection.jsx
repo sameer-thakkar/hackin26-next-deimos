@@ -73,6 +73,9 @@ const PaymentMethodSelection = ({
 							onChange={onFieldValueChange}
 							options={options}
 							forceValidate={forceValidate}
+							sendPaymentOptionSelectionEvent={
+								sendPaymentOptionSelectionEvent
+							}
 						/>
 					</ContainerItem>
 				</Container>

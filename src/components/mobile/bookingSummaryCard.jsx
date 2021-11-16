@@ -1334,9 +1334,9 @@ class BookingSummaryCardElements extends React.PureComponent {
 					</BoosterContainer>
 					<Conditional if={isCombo}>
 						{this.getComboBreakupSection()}
-						<Separator dashed />
 					</Conditional>
 					<Conditional if={isLimitedSeats}>
+						<Separator dashed />
 						<BookingSummaryContainer>
 							<IconTextWrapper className='cvr-boosters timer'>
 								<TimerSvg />

@@ -3,18 +3,17 @@ import withCookies from 'HOC/withCookies';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import styled from 'styled-components';
-import { getFontDetailsByLabel } from '@headout/aer';
-import { strings } from 'Constants/strings';
 import {
 	Container,
 	ContainerItem,
 	Dropdown,
 	FormElement,
+	getFontDetailsByLabel,
 	Input,
 	PhoneInput,
 	TextBlock,
-	TextBlock as Text,
 } from '@headout/aer';
+import { strings } from 'Constants/strings';
 import ChevronDown from 'Static/svg/desktop/chevronDown.svg';
 import {
 	getCommonTourUserFields,
@@ -44,15 +43,22 @@ import { isComboVariant } from 'Utils/bookingFlowUtils';
 import { getUserFieldValidationFunc } from 'Utils/bookingValidationUtils';
 import { CardErrorSvg } from 'Assets/svg/product';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Conditional from 'Components/common/conditional';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import CustomTourFields from 'Components/common/customTourFields';
 
 const GuestTitle = styled.div`
 	margin-top: 4rem;
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
 	color: ${colors.GREY['44']};
+`;
+
+const CustomTourFieldsContainer = styled.div`
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	margin-bottom: 2rem;
 `;
 
 class CustomFields extends React.Component {
@@ -852,13 +858,28 @@ class CustomFields extends React.Component {
 	};
 
 	getRemainingCustomerFieldsForm = () => {
-		const { booking } = this.props;
-		let userFields;
+		const {
+			booking,
+			forceValidate,
+			onSetTourUserDetails,
+			pricing: { tourIds },
+		} = this.props;
 		if (this.isCombo) {
-			return null;
-		} else {
-			userFields = booking.get('userFields');
+			return (
+				<CustomTourFieldsContainer>
+					{tourIds.toJS().map(tourId => (
+						<CustomTourFields
+							tourId={tourId}
+							key={tourId}
+							forceValidate={forceValidate}
+							booking={booking}
+							setUserDetails={onSetTourUserDetails}
+						/>
+					))}
+				</CustomTourFieldsContainer>
+			);
 		}
+		const userFields = booking.get('userFields');
 		const allCustomerForm = userFields
 			.slice(1)
 			.map((customer, customerIndex) => (

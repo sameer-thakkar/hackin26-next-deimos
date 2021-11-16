@@ -18,7 +18,7 @@ export const getImgixImageUrlFixed = ({ url, width, height, compression }) => {
 	if (compression) {
 		return `${urlCopy}?q=${compression}&fm=pjpg${w}${h}&fit=min&crop=faces`;
 	}
-	return `${urlCopy}?auto=compres&fm=pjpg${w}${h}&fit=min&crop=faces`;
+	return `${urlCopy}?auto=compress&fm=pjpg${w}${h}&fit=min&crop=faces`;
 };
 
 // Add the Suffix to Image Url for imgix images

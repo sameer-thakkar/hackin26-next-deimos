@@ -24,8 +24,6 @@ import {
 import {
 	BOOKING_FLOW_STAGE,
 	COMBO_SUBSTEP,
-	FIELD_LEVEL,
-	FIELD_NAME,
 	FLEXIBLE_START_TIME,
 	NOTIFY_TOAST_TYPES,
 	QUERY_PARAM,
@@ -33,13 +31,7 @@ import {
 import { notify } from 'Components/common/notify';
 import { truncateWithEllipsis } from 'Utils/gen';
 import { formatTime } from 'Utils/dateUtils';
-import CustomTourFields from 'Components/desktop/customTourFields';
-import {
-	getUserFieldErrorMessage,
-	getInvalidCustomFields,
-	validateTourPaxSelections,
-	getCustomerCount,
-} from 'Utils/validationUtils';
+import { validateTourPaxSelections } from 'Utils/validationUtils';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const TourDetailsWrapper = styled.div`
@@ -92,7 +84,7 @@ const NextButton = styled.button`
 	background-color: ${colors.PURPS};
 	color: ${colors.WHITE};
 	border-radius: 0.8rem;
-	box-shadow: 0px 8px 15px rgba(128, 0, 255, 0.3);
+	box-shadow: 0 8px 15px rgba(128, 0, 255, 0.3);
 	cursor: pointer;
 `;
 
@@ -124,7 +116,6 @@ const TourDetailsSelection = ({
 	jumpToSubstep,
 }) => {
 	const activeTab = React.useRef(null);
-	const [forceValidate, setForceValidate] = React.useState(false);
 	const {
 		sortedInventoryDatesByTour,
 		inventoryMapByTourDate,
@@ -136,17 +127,7 @@ const TourDetailsSelection = ({
 		tourId,
 	);
 	const tour = tourMap?.getIn([String(tourId), 0]);
-	const { name, userFields } = tour;
-	const customerCount = getCustomerCount({
-		selectionMap: selectionState?.get('tourSelectionMap'),
-		groupSize: selectionState?.get('tourGroupSize'),
-	});
-	const hasCustomTourFields = userFields.some(
-		userField =>
-			userField?.get('name') === FIELD_NAME.CUSTOM ||
-			(userField.get('level') === FIELD_LEVEL.ALL_CUSTOMER &&
-				customerCount > 1),
-	);
+	const { name } = tour;
 
 	React.useEffect(() => {
 		if (selectionState && currentSubstep === COMBO_SUBSTEP.PAX_FIELDS) {
@@ -182,7 +163,6 @@ const TourDetailsSelection = ({
 			selectedTourTime,
 			tourSelectionMap,
 			tourGroupSize,
-			tourUserFields,
 		} = selectionState;
 
 		if (currentSubstep === COMBO_SUBSTEP.DATE_TIME) {
@@ -216,17 +196,6 @@ const TourDetailsSelection = ({
 				);
 				return;
 			}
-			const invalidCustomFields = getInvalidCustomFields(tourUserFields);
-			if (invalidCustomFields.size > 0) {
-				setForceValidate(true);
-				notify.show(
-					getUserFieldErrorMessage(invalidCustomFields.first()),
-					NOTIFY_TOAST_TYPES.ERROR,
-					5000,
-				);
-				return;
-			}
-			setForceValidate(false);
 			const people = {
 				selectionMap: tourSelectionMap,
 				groupSize: tourGroupSize,
@@ -291,18 +260,6 @@ const TourDetailsSelection = ({
 						</LSpan>
 					</TitleText>
 					<TourPeopleSection id={id} tourId={tourId} />
-					<Conditional if={hasCustomTourFields}>
-						<TitleText className='section-spacing'>
-							<LSpan className='select-text'>
-								{strings.ENTER_DETAILS}
-							</LSpan>
-						</TitleText>
-						<CustomTourFields
-							forceValidate={forceValidate}
-							id={id}
-							tourId={tourId}
-						/>
-					</Conditional>
 				</Conditional>
 			</TabContent>
 			<ButtonWrapper

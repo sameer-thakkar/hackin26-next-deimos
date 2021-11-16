@@ -18,6 +18,7 @@ import {
 } from 'Constants/constants';
 import { isSignedIn } from 'Utils/userUtils';
 import { error as logError } from 'Utils/logUtils';
+import { isDevelopmentEnvironment } from 'Utils/envUtils';
 
 class GoogleOneTapSigninHandler extends React.Component {
 	constructor(props) {
@@ -115,7 +116,8 @@ class GoogleOneTapSigninHandler extends React.Component {
 			!amp &&
 			showGoogleLogin &&
 			!isSignedIn(cookies) &&
-			!document.getElementById('google-one-tap-script')
+			!document.getElementById('google-one-tap-script') &&
+			!isDevelopmentEnvironment()
 		) {
 			embedScript({
 				scriptSrc: GOOGLE_ONE_TAP_SCRIPT,

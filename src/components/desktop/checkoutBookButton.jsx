@@ -12,6 +12,7 @@ import {
 } from '@headout/aer';
 import lock from 'Static/svg/desktop/lock.svg';
 import colors from 'Static/typography/colors';
+import Conditional from 'Components/common/conditional';
 
 class CheckoutBookButton extends React.Component {
 	static propTypes = {
@@ -73,7 +74,7 @@ class CheckoutBookButton extends React.Component {
 	};
 
 	render() {
-		const { bookingStatus, bookButtonText } = this.props;
+		const { bookingStatus, bookButtonText, showLock } = this.props;
 		let bookingButtonText =
 			bookButtonText || this.getDefaultBookButtonText();
 		let isButtonDisabled = false;
@@ -94,9 +95,11 @@ class CheckoutBookButton extends React.Component {
 				bgcolor={colors.PURPS}
 			>
 				<Container justify='center' align='center'>
-					<ContainerItem>
-						<Icon src={lock} height={2} />
-					</ContainerItem>
+					<Conditional if={showLock}>
+						<ContainerItem>
+							<Icon src={lock} height={2} />
+						</ContainerItem>
+					</Conditional>
 					<ContainerItem tailwind='ml-1'>
 						<Text
 							typeSetLabel={TYPE_LABELS.BUTTON_BIG}

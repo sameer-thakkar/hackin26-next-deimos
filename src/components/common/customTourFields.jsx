@@ -1,5 +1,4 @@
 import React from 'react';
-import { connect } from 'react-redux';
 import styled from 'styled-components';
 import {
 	Dropdown,
@@ -14,29 +13,22 @@ import {
 	getTourSelectionState,
 	getTourUserFields,
 } from 'Utils/bookingUtils';
-import { setTourUserDetails } from 'Actions/booking';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import Conditional from 'Components/common/conditional';
-import { getBooking } from 'Utils/stateUtils';
 import { FIELD_NAME } from 'Constants/constants';
 import TYPE_LABELS from 'Static/typography/labels';
 import colors from 'Static/typography/colors';
 
 const CustomTourFieldsWrapper = styled.div`
+	width: calc(50% - 12px);
+
 	@media (max-width: 768px) {
-		margin-bottom: 8rem;
+		width: 100%;
+		margin-bottom: 2.4rem;
 	}
 `;
 
-const FieldsContainer = styled.div`
-	display: flex;
-	flex-wrap: wrap;
-`;
-
 const FieldWrapper = styled.div`
-	width: calc(50% - 1rem);
-	max-width: 40rem;
-	margin-right: 2rem;
 	margin-top: 4rem;
 	display: flex;
 	flex-direction: column;
@@ -48,6 +40,7 @@ const FieldWrapper = styled.div`
 
 	@media (max-width: 768px) {
 		width: 100%;
+		margin-top: 0;
 		margin-right: 0;
 	}
 `;
@@ -58,13 +51,13 @@ const GuestTitle = styled.div`
 	color: ${colors.GREY['44']};
 
 	@media (max-width: 768px) {
+		margin-top: 0;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 		padding-bottom: 0.8rem;
-		border-bottom: 1px solid ${colors.GREY.EB};
 	}
 `;
 
-const CustomTourFieldsSection = ({
+const CustomTourFields = ({
 	booking,
 	setUserDetails,
 	tourId,
@@ -216,7 +209,7 @@ const CustomTourFieldsSection = ({
 				>
 					<GuestTitle>{strings.PRIMARY_GUEST}</GuestTitle>
 				</Conditional>
-				<FieldsContainer>{primaryGuestFields}</FieldsContainer>
+				{primaryGuestFields}
 			</>
 		);
 	};
@@ -242,11 +235,9 @@ const CustomTourFieldsSection = ({
 							guestIndex + 2,
 						)}
 				</GuestTitle>
-				<FieldsContainer>
-					{guest.map((field, index) =>
-						getField(field, index, guestIndex + 1),
-					)}
-				</FieldsContainer>
+				{guest.map((field, index) =>
+					getField(field, index, guestIndex + 1),
+				)}
 			</>
 		));
 	};
@@ -258,18 +249,5 @@ const CustomTourFieldsSection = ({
 		</CustomTourFieldsWrapper>
 	);
 };
-
-const mapStateToProps = (state, ownProps) => ({
-	booking: getBooking(state, ownProps.id),
-});
-
-const mapDispatchToProps = {
-	setUserDetails: setTourUserDetails,
-};
-
-const CustomTourFields = connect(
-	mapStateToProps,
-	mapDispatchToProps,
-)(CustomTourFieldsSection);
 
 export default CustomTourFields;

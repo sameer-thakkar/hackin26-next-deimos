@@ -759,6 +759,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						this.props.paymentMethodsInfo,
 						this.state.paymentMethod,
 					)}
+					showLock
 				/>
 			</ContainerItem>
 		</Container>

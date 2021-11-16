@@ -278,16 +278,15 @@ export const isParsedAmountValid = (parsedAmount, scale) => {
 };
 
 export const getInvalidCustomFields = userFields =>
-	userFields.filter(
-		(userField, guestIndex) =>
-			userField.filter(
-				field =>
-					(field.get('name') === FIELD_NAME.CUSTOM ||
-						(field.get('level') === FIELD_LEVEL.ALL_CUSTOMER &&
-							guestIndex > 0)) &&
-					field.get('required') &&
-					field.get('value')?.length === 0,
-			)?.size > 0,
+	userFields.map((userField, guestIndex) =>
+		userField.filter(
+			field =>
+				(field.get('name') === FIELD_NAME.CUSTOM ||
+					(field.get('level') === FIELD_LEVEL.ALL_CUSTOMER &&
+						guestIndex > 0)) &&
+				field.get('required') &&
+				field.get('value')?.length === 0,
+		),
 	);
 
 export const validateTourPaxSelections = (tourSelectionMap, tourGroupSize) => {

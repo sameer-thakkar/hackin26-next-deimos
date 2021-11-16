@@ -9,11 +9,7 @@ import TourDetailsSelection from 'Components/mobile/tourDetailsSelection';
 import { getTourSelectionState } from 'Utils/bookingUtils';
 import TourSelectionSummary from 'Containers/mobile/tourSelectionSummary';
 import { removePageQuery } from 'Utils/urlUtils';
-import { COMBO_SUBSTEP, DESCRIPTORS, QUERY_PARAM } from 'Constants/constants';
-import {
-	getExperiencePolicyInfo,
-	getOperationalHours,
-} from 'Utils/bookingFlowUtils';
+import { COMBO_SUBSTEP, QUERY_PARAM } from 'Constants/constants';
 
 const ComboSelectScreenWrapper = styled.div``;
 
@@ -44,7 +40,7 @@ const ComboSelectScreen = ({
 	const { id } = product;
 	const { tourIds } = pricing;
 
-	// early return if tour details section is not ready.
+	// Early return if the tour details section is not ready
 	if (
 		!pricing?.getIn(['sortedInventoryDatesByTour', tourIds?.first()])
 			?.length

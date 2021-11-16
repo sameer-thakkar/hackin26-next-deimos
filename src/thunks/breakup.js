@@ -50,6 +50,9 @@ export const fetchBreakup = ({
 		pricing: finalPricing,
 		applyingPromo,
 	});
+
+	if (!breakupRequest) return Promise.reject();
+
 	const request = getPostRequest(breakupRequest);
 	dispatch(incrementAPICount());
 

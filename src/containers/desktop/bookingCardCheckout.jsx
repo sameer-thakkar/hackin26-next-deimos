@@ -71,7 +71,7 @@ import {
 	getPricesWithSelections as getPricesWithSelectionsfromSeatmapUtils,
 	getTicketDescription as getTicketDescriptionfromSeatmapUtils,
 } from 'Utils/seatmapUtils';
-import { formatPrice } from 'Utils/gen';
+import { formatPrice, truncateWithEllipsis } from 'Utils/gen';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { isNonHeadoutWhitelabel } from 'Utils/hostUtils';
 import {
@@ -142,7 +142,7 @@ const TourTitle = styled.div`
 const TourNumber = styled.div`
 	grid-area: tour-number;
 	border-radius: 50%;
-	border: 1px solid ${colors.GREY['88']};
+	background-color: ${colors.GREY['44']};
 	margin-right: 1.2rem;
 	display: flex;
 	align-items: center;
@@ -152,7 +152,7 @@ const TourNumber = styled.div`
 
 	.tour-number-text {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)}
-		color: ${colors.GREY['88']};
+		color: ${colors.WHITE};
 	}
 `;
 
@@ -315,7 +315,8 @@ class BookingCardCheckout extends React.Component {
 		if (
 			this.hasUserChanged(prevProps) ||
 			this.hasCustomerCountChanged(prevProps) ||
-			this.shallApplyPromoCode(this.props)
+			this.shallApplyPromoCode(this.props) ||
+			this.haveComboSelectionsChanged(prevProps)
 		) {
 			isSeatmap
 				? onFetchSeatmapBreakup({ id, booking, pricing })
@@ -940,6 +941,7 @@ class BookingCardCheckout extends React.Component {
 			showCashbackInfo,
 			cookies,
 			productTags,
+			isOnSelectPage,
 			isSelfCreditProduct,
 			isGiftCreditProduct,
 		} = this.props;
@@ -1112,7 +1114,8 @@ class BookingCardCheckout extends React.Component {
 						isNormalUser(cookies) &&
 						showCashbackInfo &&
 						cashbackAmount > 0 &&
-						pricesWithSelections.length !== 0
+						pricesWithSelections.length !== 0 &&
+						!isOnSelectPage
 					}
 				>
 					{this.renderCashbackBlock()}
@@ -1241,7 +1244,7 @@ class BookingCardCheckout extends React.Component {
 	};
 
 	getTourBreakupSection = (tourId, index) => {
-		const { pricing, booking } = this.props;
+		const { pricing, booking, isOnSelectPage } = this.props;
 		const tour = getTour(pricing, tourId);
 		const selectionState = getTourSelectionState(booking, tourId);
 
@@ -1258,12 +1261,21 @@ class BookingCardCheckout extends React.Component {
 						</TourNumber>
 						<TourName>
 							<LSpan className='tour-name-text'>
-								{getPrefixedTourName(tour)}
+								{truncateWithEllipsis({
+									text: getPrefixedTourName(tour),
+									limit: 34,
+								})}
 							</LSpan>
 						</TourName>
-						<EditButton onClick={() => this.editSelection(tourId)}>
-							<div className='edit-text'>{strings.CMN_EDIT}</div>
-						</EditButton>
+						<Conditional if={!isOnSelectPage}>
+							<EditButton
+								onClick={() => this.editSelection(tourId)}
+							>
+								<div className='edit-text'>
+									{strings.CMN_EDIT}
+								</div>
+							</EditButton>
+						</Conditional>
 					</TourTitle>
 					<SlotDetails>
 						<span className='slot-details'>
@@ -1314,7 +1326,11 @@ class BookingCardCheckout extends React.Component {
 			isGiftCreditProduct,
 			isSelfCreditProduct,
 			bookButtonText,
+			isOnSelectPage,
 		} = this.props;
+
+		if (isOnSelectPage) return null;
+
 		return (
 			<CheckoutFootnote
 				onCheckboxToggle={onCheckboxToggle}
@@ -1337,6 +1353,7 @@ class BookingCardCheckout extends React.Component {
 				onBookNowClick={this.props.onBookNowClick}
 				bookButtonLockStatus={this.props.bookButtonLockStatus}
 				bookButtonText={this.props.bookButtonText}
+				showLock={!this.props.isOnSelectPage}
 			/>
 		</Container>
 	);
@@ -1432,6 +1449,81 @@ class BookingCardCheckout extends React.Component {
 		return (
 			booking.get('selectionMap') !== prevBooking.get('selectionMap') ||
 			booking.get('groupSize') !== prevBooking.get('groupSize')
+		);
+	};
+
+	haveComboSelectionsChanged = prevProps => {
+		if (!this.isCombo) return false;
+
+		return (
+			this.hasTourDateChanged(prevProps) ||
+			this.hasTourTimeChanged(prevProps) ||
+			this.haveTourPeoplePaxChanged(prevProps) ||
+			this.haveTourGroupPaxChanged(prevProps)
+		);
+	};
+
+	hasTourDateChanged = prevProps => {
+		const {
+			pricing: { tourIds },
+			booking,
+		} = this.props;
+		const { booking: prevBooking } = prevProps;
+		return tourIds.some(
+			tourId =>
+				getTourSelectionState(booking, tourId).get(
+					'selectedTourDate',
+				) !==
+				getTourSelectionState(prevBooking, tourId).get(
+					'selectedTourDate',
+				),
+		);
+	};
+
+	hasTourTimeChanged = prevProps => {
+		const {
+			pricing: { tourIds },
+			booking,
+		} = this.props;
+		const { booking: prevBooking } = prevProps;
+		return tourIds.some(
+			tourId =>
+				getTourSelectionState(booking, tourId).get(
+					'selectedTourTime',
+				) !==
+				getTourSelectionState(prevBooking, tourId).get(
+					'selectedTourTime',
+				),
+		);
+	};
+
+	haveTourPeoplePaxChanged = prevProps => {
+		const {
+			pricing: { tourIds },
+			booking,
+		} = this.props;
+		const { booking: prevBooking } = prevProps;
+		return tourIds.some(
+			tourId =>
+				getTourSelectionState(booking, tourId).get(
+					'tourSelectionMap',
+				) !==
+				getTourSelectionState(prevBooking, tourId).get(
+					'tourSelectionMap',
+				),
+		);
+	};
+
+	haveTourGroupPaxChanged = prevProps => {
+		const {
+			pricing: { tourIds },
+			booking,
+		} = this.props;
+		const { booking: prevBooking } = prevProps;
+		return tourIds.some(
+			tourId =>
+				getTourSelectionState(booking, tourId).get('tourGroupSize') !==
+				getTourSelectionState(prevBooking, tourId).get('tourGroupSize'),
 		);
 	};
 
