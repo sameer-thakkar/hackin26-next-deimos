@@ -71,6 +71,7 @@ import {
 	ALERT_TYPE,
 	CUSTOM_DIMENSIONS_KEYS,
 	PAGE_TYPE,
+	QUERY_PARAM,
 	SAFETY_BANNERS_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -170,8 +171,10 @@ class ProductPageElements extends ProductPageBase {
 			query: { safeModalActive },
 		} = router;
 		if (getVariantFromUrl(location) === 'UNSELECTED') {
-			this.scrollToVariantSection();
-			removePageQuery('variantId');
+			if (isMultiVariantComboProduct(product)) {
+				this.scrollToVariantSection();
+			}
+			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
 		if (safeModalActive) {
 			onOpenSafetyDetailsModal();

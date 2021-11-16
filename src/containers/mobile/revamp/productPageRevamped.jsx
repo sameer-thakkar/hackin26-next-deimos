@@ -23,6 +23,7 @@ import {
 	CUSTOM_DIMENSIONS_KEYS,
 	GMAPS_AMP_IFRAME_SRC_URL,
 	PAGE_TYPE,
+	QUERY_PARAM,
 	SAFETY_BANNERS_TYPE,
 } from 'Constants/constants';
 import Banner from 'Models/banner';
@@ -287,13 +288,20 @@ class ProductPageElements extends ProductPageBase {
 
 	componentDidMount() {
 		super.componentDidMount();
-		const { router, location, onOpenSafetyDetailsModal } = this.props;
+		const {
+			router,
+			product,
+			location,
+			onOpenSafetyDetailsModal,
+		} = this.props;
 		const {
 			query: { safeModalActive },
 		} = router;
 		if (getVariantFromUrl(location) === 'UNSELECTED') {
-			this.scrollToVariantSection();
-			removePageQuery('variantId');
+			if (isMultiVariantComboProduct(product)) {
+				this.scrollToVariantSection();
+			}
+			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
 		if (safeModalActive) {
 			onOpenSafetyDetailsModal();
