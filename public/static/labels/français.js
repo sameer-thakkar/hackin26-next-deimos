@@ -1828,4 +1828,6 @@ export const FR = {
 		MANAGE_RESERVATION: 'Manage Reservation',
 		STILL_NEED_HELP: 'Still need help?',
 	},
+	CHECKOUT_INACTIVITY_DESCRIPTION:
+		'Nous conservons vos billets pendant encore {0}.',
 };

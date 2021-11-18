@@ -1927,4 +1927,6 @@ export const PT = {
 		MANAGE_RESERVATION: 'Manage Reservation',
 		STILL_NEED_HELP: 'Still need help?',
 	},
+	CHECKOUT_INACTIVITY_DESCRIPTION:
+		'Reserva pendente, confirme nos próximos {0}',
 };

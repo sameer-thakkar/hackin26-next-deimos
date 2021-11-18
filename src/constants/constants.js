@@ -275,6 +275,16 @@ export const BANNER_IMAGE_URLS_MOBILE = [
 	'https://cdn-imgix-open.headout.com/flaps/non-city-specific/web/headout-default-banner-mobile.png',
 ];
 
+export const ACTIVITY_TYPES = {
+	KEY_PRESS: 'Key Press',
+	SCROLL: 'Scroll',
+	CLICK: 'Click',
+	TAP: 'Tap',
+	MOUNT: 'Mount',
+	BLUR: 'Blur',
+	FOCUS: 'Focus',
+};
+
 export const COOKIE = {
 	GOOGLE_TRANSLATE: 'googtrans',
 	CURRENT_CITY_CODE: 'currentCityCode',
@@ -297,6 +307,7 @@ export const COOKIE = {
 	AFFILIATE_UTM_INFO: 'affiliate_utm_info',
 	TRAVELPAYOUTS_SUB_ID: 'sub_id',
 	CRITICAL_CSS: 'critical-css-set',
+	TIME_URGENCY_SHOWN: 'time-urgency-shown',
 };
 
 export const CUSTOM_HEADER = {

@@ -1800,4 +1800,6 @@ export const EN = {
 		MANAGE_RESERVATION: 'Manage Reservation',
 		STILL_NEED_HELP: 'Still need help?',
 	},
+	CHECKOUT_INACTIVITY_DESCRIPTION:
+		"We're holding your tickets for the next {0}",
 };

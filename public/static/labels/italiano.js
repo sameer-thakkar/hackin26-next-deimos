@@ -1852,4 +1852,6 @@ export const IT = {
 		MANAGE_RESERVATION: 'Manage Reservation',
 		STILL_NEED_HELP: 'Still need help?',
 	},
+	CHECKOUT_INACTIVITY_DESCRIPTION:
+		'Puoi confermare la prenotazione entro {0} minuti.',
 };

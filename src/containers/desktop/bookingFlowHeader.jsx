@@ -25,6 +25,7 @@ import { trackEvent } from 'Utils/analytics';
 import CheckoutFlowStageDisplay from 'Components/desktop/checkoutFlowStageDisplay';
 import HeaderLoginBox from './headerLoginBox';
 import Logo from 'Containers/common/logo';
+import BookingFlowInactivityBanner from 'Components/common/bookingFlowInactivityBanner';
 import { strings } from 'Constants/strings';
 import Conditional from 'Components/common/conditional';
 import { HelpIcon } from 'Assets/svg/header';
@@ -76,13 +77,8 @@ const CheckoutHeader = styled.div`
 
 class BookingFlowHeaderElement extends React.Component {
 	getFeedClickUrl = () => {
-		const {
-			currentCityCode,
-			landingUrl,
-			host,
-			currentCity,
-			lang,
-		} = this.props;
+		const { currentCityCode, landingUrl, host, currentCity, lang } =
+			this.props;
 		if (landingUrl) {
 			return landingUrl;
 		}
@@ -183,6 +179,7 @@ class BookingFlowHeaderElement extends React.Component {
 						</Container>
 					</ContainerItem>
 				</Container>
+				<BookingFlowInactivityBanner />
 			</CheckoutHeader>
 		);
 	}

@@ -55,6 +55,7 @@ import {
 	POST_CHECKOUT_STAGES,
 } from 'Constants/constants';
 import CustomHeader from 'Components/mobile/customHeader';
+import BookingFlowInactivityBanner from 'Components/common/bookingFlowInactivityBanner';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
 import withCookies from 'HOC/withCookies';
 
@@ -280,6 +281,7 @@ class BookingFlowData extends React.Component {
 		) : (
 			<div className='booking-flow-entry-wrapper'>
 				{this.getMobileBookingFlowHeader()}
+				<BookingFlowInactivityBanner />
 				{children}
 			</div>
 		);

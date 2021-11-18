@@ -10,6 +10,7 @@ import { strings } from 'Constants/strings';
 import { getDomainConfig } from 'Utils/stateUtils';
 import { trackEvent } from 'Utils/analytics';
 import Conditional from 'Components/common/conditional';
+
 import { getFontDetailsByLabel } from '@headout/aer';
 
 import { HelpIconMobileSvg } from 'Assets/svg/feedPage';
