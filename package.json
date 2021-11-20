@@ -7,7 +7,7 @@
 		"dev": "yarn setupEnvLocal && NODE_OPTIONS=--max-old-space-size=10240 NODE_TLS_REJECT_UNAUTHORIZED=0 next dev -p 4000",
 		"build": "yarn setupEnvLocal && yarn buildCss:nonAmp && yarn buildCss:critical && NODE_OPTIONS=--max-old-space-size=4096 next build",
 		"setupEnvLocal": "./ci/scripts/setupEnvLocal.sh",
-		"start": "node server.js",
+		"start": "NODE_OPTIONS=--max-old-space-size=10240 node server.js",
 		"analyze": "cross-env ANALYZE=true yarn build",
 		"analyze:server": "cross-env BUNDLE_ANALYZE=server yarn build",
 		"analyze:browser": "cross-env BUNDLE_ANALYZE=browser yarn build",
