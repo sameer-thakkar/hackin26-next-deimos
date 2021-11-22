@@ -30,12 +30,16 @@ import {
 	isCriticalEnabledPath,
 } from 'Utils/criticalCssUtils';
 import { getSchemaMetaData } from 'Utils/metaTagUtils';
-process.on('unhandledRejection', err => {
-	Sentry.captureException(err);
+process.on('unhandledRejection', unhandledRejection => {
+	// eslint-disable-next-line no-console
+	console.log({ unhandledRejection });
+	Sentry.captureException(unhandledRejection);
 });
 
-process.on('uncaughtException', err => {
-	Sentry.captureException(err);
+process.on('uncaughtException', uncaughtException => {
+	// eslint-disable-next-line no-console
+	console.log({ uncaughtException });
+	Sentry.captureException(uncaughtException);
 });
 
 class MyDocument extends Document {

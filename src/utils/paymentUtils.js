@@ -130,7 +130,8 @@ export const confirmPayment = (secureId, sessionId, status) => {
 	return fetch(
 		`${getApiBaseUrl()}/api/v1/itineraries/${secureId}/payment/confirm?status=${status}`,
 		requestData,
-	);
+		// eslint-disable-next-line no-console
+	).catch(confirmPaymentError => console.trace({ confirmPaymentError }));
 };
 
 export const getPaymentOptions = paymentMethodsInfo =>
